@@ -10,8 +10,13 @@ Prueft die Live-Seite gegen den ausgecheckten Stand von main und meldet je URSAC
 Ausgabe: JSON-Liste [{"schluessel", "titel", "text"}] nach --aus (Standard stdout); der Workflow live.yml macht daraus
 GitHub-Issues, EINES je Schluessel (ein offenes Issue mit gleichem Titel wird nicht doppelt angelegt).
 Nur LESEN: kein POST auf die App, D1 nur SELECT (regeln: Produktions-D1, PLAN_NEUBAU B1).
+Riegel (N42 B1, 28.11.2026): anfrage() lehnt jede Nicht-GET-Anfrage ab, die nicht an api.cloudflare.com geht – auch
+die Versions-Adresse (<id8>-ap1-lernprogramm…workers.dev) laeuft gegen die PRODUKTIONS-D1.
+Rauchtest (N42 B1): --rauchtest --url <Versions-Adresse> prueft 1-3 ohne D1 und endet mit rc 1 bei jedem Befund –
+der Deploy-Job gibt die Version nur bei rc 0 frei. Ein Fehler beim D1-Lesen ist ein Befund, kein Abbruch (B3-Rest).
 
   python3 tools/live_waechter.py [--url U] [--aus datei.json]
+  python3 tools/live_waechter.py --rauchtest --url https://<id8>-ap1-lernprogramm.fisi2026lernapp.workers.dev
   python3 tools/live_waechter.py --probe     # Faelle mit bekannter Antwort, ohne Netz
 """
 import http.client
@@ -78,11 +83,21 @@ def befund(schluessel, titel, text):
     return {"schluessel": schluessel, "titel": "[Live] " + titel, "text": text}
 
 
+SCHREIB_ERLAUBT = {"api.cloudflare.com"}   # nur die D1-Leseabfrage (SQL-SELECT per POST); nie die App
+
+
+def erlaubt(url, methode):
+    """Riegel: an die App (live oder Versions-Adresse) geht nur GET."""
+    return methode == "GET" or urllib.parse.urlsplit(url).hostname in SCHREIB_ERLAUBT
+
+
 def anfrage(url, methode="GET", daten=None, kopf=None):
     """(status, koepfe_klein, text). Nur https (HTTPSConnection kennt kein file: - ruff S310 entfaellt)."""
     teile = urllib.parse.urlsplit(url)
     if teile.scheme != "https":
         raise ValueError("nur https erlaubt: " + url[:60])
+    if not erlaubt(url, methode):
+        raise ValueError(f"nur GET an die App erlaubt (Produktions-D1): {methode} {url[:60]}")
     pfad = teile.path or "/"
     if teile.query:
         pfad += "?" + teile.query
@@ -116,7 +131,16 @@ def d1_lesen():
     return antwort["result"][0]["results"]
 
 
-def lauf(url):
+def fehler_teil(leser):
+    """Befunde aus den Fehlerberichten; ein Lesefehler ist selbst ein Befund (B3-Rest, 28.11.2026)."""
+    try:
+        zeilen = leser()
+    except Exception as e:   # noqa: BLE001 - jeder Lesefehler ist der Befund
+        return [befund("d1", "Fehlerberichte nicht lesbar", f"`{type(e).__name__}: {str(e)[:200]}`")]
+    return fehler_befunde(zeilen) if zeilen else []
+
+
+def lauf(url, mit_d1=True):
     b = []
     try:
         st, kopf, _ = hole(url + "/?v=" + str(int(time.time())))
@@ -133,10 +157,17 @@ def lauf(url):
     soll, ist = cache_name(lies("v2/app-sw.js")), cache_name(sw)
     if sw and soll != ist:
         b.append(befund("version", "Live-Stand weicht von main ab", f"main `{soll}`, live `{ist}`"))
-    zeilen = d1_lesen()
-    if zeilen:
-        b += fehler_befunde(zeilen)
+    if mit_d1:
+        b += fehler_teil(d1_lesen)
     return b
+
+
+def wirft(f):
+    try:
+        f()
+    except Exception as e:   # noqa: BLE001
+        return type(e).__name__
+    return None
 
 
 def probe():
@@ -150,6 +181,13 @@ def probe():
         ("fehler je Ursache", [x["schluessel"] for x in fehler_befunde([{"bereich": "ueben", "meldung": "x  y", "n": 3}])],
          ["fehler-ueben-x y"]),
         ("echte _headers lesbar", "strict-transport-security" in soll_header(lies("v2/_headers")), True),
+        ("GET an App erlaubt", erlaubt(URL + "/app-sw.js", "GET"), True),
+        ("POST an App gesperrt", erlaubt(URL + "/api/meldung", "POST"), False),
+        ("POST an Versions-Adresse gesperrt", erlaubt("https://00997a77-ap1-lernprogramm.fisi2026lernapp.workers.dev/api/fehler", "POST"), False),
+        ("POST an D1-API erlaubt", erlaubt("https://api.cloudflare.com/client/v4/accounts/x/d1/database/y/query", "POST"), True),
+        ("anfrage wirft vor dem Netz", wirft(lambda: anfrage(URL + "/api/meldung", "POST", b"{}")), "ValueError"),
+        ("D1-Fehler = Befund", [x["schluessel"] for x in fehler_teil(lambda: (_ for _ in ()).throw(RuntimeError("D1 weg")))], ["d1"]),
+        ("D1 leer = kein Befund", fehler_teil(list), []),
     ]
     falsch = [(n, ist, soll) for n, ist, soll in faelle if ist != soll]
     for n, ist, soll in falsch:
@@ -163,7 +201,10 @@ def main():
     if "--probe" in a:
         sys.exit(probe())
     url = a[a.index("--url") + 1] if "--url" in a else URL
-    b = lauf(url.rstrip("/"))
+    rauch = "--rauchtest" in a
+    if rauch and "--url" not in a:
+        sys.exit("[live] --rauchtest braucht --url <Versions-Adresse>")
+    b = lauf(url.rstrip("/"), mit_d1=not rauch)
     text = json.dumps(b, ensure_ascii=False, indent=1)
     if "--aus" in a:
         with open(a[a.index("--aus") + 1], "w", encoding="utf-8") as f:
@@ -171,6 +212,11 @@ def main():
     else:
         print(text)
     print(f"[live] {len(b)} Befund(e)", file=sys.stderr)
+    if rauch:
+        for x in b:
+            print(f"[rauchtest] {x['titel']}: {x['text']}", file=sys.stderr)
+        print("[rauchtest] " + ("GRUEN - Freigabe" if not b else "ROT - keine Freigabe"), file=sys.stderr)
+        sys.exit(1 if b else 0)
 
 
 main()
