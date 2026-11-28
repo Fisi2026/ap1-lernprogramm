@@ -4,20 +4,26 @@
   {
    "id": "A17",
    "titel": "►► nach dem Merge Mutation per workflow_dispatch neu starten (Beleg gegen Issue #5 „kein Ergebnis“, dann Issue schliessen)",
-   "status": "offen",
-   "beleg": "BUILD_LOG 318"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 318, 319 (Lauf 46159122843 success 89,91 %, Issue #5 geschlossen)"
   },
   {
    "id": "A18",
-   "titel": "Klausur 3 vorbei (27.11.): welches Klausur-Set folgt? (Inhalt, Nutzer)",
+   "titel": "nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py)",
    "status": "offen",
-   "beleg": "BUILD_LOG 318"
+   "beleg": "BUILD_LOG 318, 319"
   },
   {
    "id": "A19",
    "titel": "Mutanten-Paket (Sonnet): Tests gegen Ueberlebende in `auswahl.ts` (54) und `generatoren.ts` (300), danach Schwelle anheben",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 318, 319 (auswahl.ts 100 %, generatoren.ts 95,0 % lokal; break 88 -> 91)"
+  },
+  {
+   "id": "A20",
+   "titel": "Generator-Text beim Lerner (Sonnet): usv/netzteil-Weg „× 1.2“ mit Komma schreiben; usv-Frage „Server 1 500 W“ liest sich wie 1500 W (z. B. „Server 1: 500 W“) – Soll-Aufgaben in `generatoren.mutanten.test.ts` nachziehen",
    "status": "offen",
-   "beleg": "BUILD_LOG 318"
+   "beleg": "BUILD_LOG 319"
   },
   {
    "id": "A01",
@@ -33,9 +39,9 @@
   },
   {
    "id": "A03",
-   "titel": "Rest N42 (B1 Probelauf, B2 Rollback/Time Travel, B4 DORA – Cloudflare/`gh`); B3: Token `CLOUDFLARE_D1_LESEN` pruefen (Nutzer, Cloudflare 7403), D1-Fehler als Befund statt Abbruch, `live.yml` erneut starten",
+   "titel": "Rest N42 (B1 Probelauf, B2 Rollback/Time Travel, B4 DORA – Cloudflare/`gh`); B3: D1-Fehler als Befund statt Abbruch",
    "status": "offen",
-   "beleg": "BUILD_LOG 316, 317"
+   "beleg": "BUILD_LOG 316, 317, 318 (Token-IP-Filter entfernt, live.yml 46160069908 grün), 319 (Entwurf `_to_delete/helfer/plan_n42_b124.md` (PC) – in PLAN_NEUBAU N42 übernehmen; Reihenfolge B2 -> B1 (Opus) -> B4 (Sonnet))"
   },
   {
    "id": "A04",

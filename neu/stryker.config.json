@@ -14,5 +14,5 @@
   "timeoutMS": 60000,
   "reporters": ["clear-text", "json"],
   "jsonReporter": { "fileName": "../_to_delete/helfer/stryker/mutation.json" },
-  "thresholds": { "high": 80, "low": 60, "break": 88 }
+  "thresholds": { "high": 80, "low": 60, "break": 91 }
 }
