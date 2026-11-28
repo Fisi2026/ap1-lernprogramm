@@ -38,8 +38,8 @@ bash ci2.sh                     # URTEIL-Zeile am Ende ist maßgeblich
 ```
 ⛔ **Seit 26.09.2026 (Audit AUD-A1) liefert die CI aus, nicht mehr Cloudflare selbst:** Job `deploy` in
 `.github/workflows/ci.yml`, `needs: check` – erst `check.sh` + Coverage-Schwelle + Rauchtest grün, dann
-`wrangler d1 migrations apply ap1-meldungen --remote` und `wrangler deploy` (wrangler exakt gepinnt im
-Wurzel-`package.json`). Vorher baute Cloudflare bei JEDEM Push selbst, parallel zur CI – auch rot.
+`wrangler d1 migrations apply ap1-meldungen --remote` und – seit 28.11.2026 (N42 B1) – Probelauf vor Freigabe statt
+`wrangler deploy` (Abschnitt „Deploy mit Probelauf“; wrangler exakt gepinnt im Wurzel-`package.json`). Vorher baute Cloudflare bei JEDEM Push selbst, parallel zur CI – auch rot.
 Bei einem Version-Bump legt die Release-Action zusätzlich den Tag an.
 
 **Einrichtung (einmalig, NUR der Nutzer):**
@@ -63,6 +63,39 @@ Ablaufdatum** (Token → *Edit* → *TTL*, sonst neu erstellen) und vor Ablauf e
 ⛔ Ein Token gehoert NIE in den Chat und nie in den Namen eines Secrets (26.09.: genau das passiert, Token ersetzt).
 
 ⚠️ **Kein `--force`.** Wird ein Push abgelehnt: melden, nichts erzwingen.
+
+## Deploy mit Probelauf, Rollback, D1 Time Travel (N42 B1/B2, gemessen 28.11.2026, BUILD_LOG 320)
+
+**Deploy (Job „Deploy zu Cloudflare“ in `ci.yml`), in dieser Reihenfolge:**
+1. `wrangler d1 migrations apply ap1-meldungen --remote` – Migrationen laufen NICHT mit der Version mit, darum zuerst
+   (neuer Code darf sich auf das neue Schema verlassen; der alte muss es vertragen).
+2. `wrangler versions upload --message "main <sha7>"` – neue Version mit 0 % Verkehr; die Ausgabe nennt
+   `Worker Version ID:` und `Version Preview URL: https://<id8>-ap1-lernprogramm.fisi2026lernapp.workers.dev` (gemessen 28.11.).
+3. Rauchtest `python3 tools/live_waechter.py --rauchtest --url <Versions-Adresse>`: erreichbar, Koepfe aus `v2/_headers`,
+   Cache-Name = `v2/app-sw.js`; rc 1 = keine Freigabe, live bleibt die vorige Version. ⛔ Die Versions-Adresse laeuft gegen
+   die **Produktions-D1** – das Skript sperrt jedes Nicht-GET an die App (`--probe` prueft den Riegel).
+4. `wrangler versions deploy <id>@100% -y` – Freigabe.
+5. `wrangler triggers deploy` – `versions upload` traegt den Cron `23 3 * * *` (`wrangler.jsonc`) nicht mit.
+
+**Rollback (nur Code, nicht D1) – geuebt 28.11.2026:**
+```
+npx wrangler deployments list                      # Version-IDs, neueste unten
+npx wrangler rollback <version-id> -m "<grund>" -y
+curl -s "https://ap1-lernprogramm.fisi2026lernapp.workers.dev/app-sw.js?v=$(date +%s)" | grep -o 'var CACHE = "[^"]*"'
+npx wrangler deployments status                    # aktive Version + Message
+```
+Gemessen: Befehl 10 s, alter Stand live nach ≤ 12 s; zurueck auf main ebenso (live nach 13 s). Eine alte Version vorab ansehen:
+ihre Versions-Adresse `https://<id8>-ap1-lernprogramm…workers.dev` (der Rauchtest dagegen ist rot, weil der Cache-Name von main abweicht).
+Nach einem Rollback liefert der naechste Push auf main wieder aus – vorher die Ursache beheben.
+
+**D1 Time Travel (Daten zurueck) – Frist 30 Tage auf diesem Konto, geuebt 28.11.2026 an der Wegwerf-DB `ap1-tt-probe`:**
+```
+npx wrangler d1 time-travel info ap1-meldungen [--timestamp=<ISO oder Unix>] --json   # Bookmark zum Zeitpunkt
+npx wrangler d1 time-travel restore ap1-meldungen --bookmark=<bookmark>              # kein -y; fragt, nimmt nicht-interaktiv „yes“
+```
+Gemessen: restore 5 s, die geloeschte Zeile war wieder da; die Ausgabe nennt einen Gegen-Bookmark zum Rueckgaengigmachen.
+⛔ restore bricht laufende Anfragen ab und setzt die GANZE Datenbank zurueck (auch Meldungen nach dem Zeitpunkt) – vorher
+den aktuellen Bookmark notieren (`info` ohne `--timestamp`). Ueben nur an einer Wegwerf-DB, nie an `ap1-meldungen`.
 
 ## Herkunft prüfen (ENTWURF N41 S4, Zweig n41-s45 – wirkt erst nach Übernahme in main)
 Der Job `deploy` bescheinigt nach `wrangler deploy` den Inhalt von `v2/` mit `actions/attest-build-provenance`

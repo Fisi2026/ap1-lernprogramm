@@ -554,18 +554,34 @@ vorbehalten" des Katalog-Herausgebers (4 Commits), private Gmail-Adresse als Aut
 * ✅ **S6 – Aufraeumen (ND5)** (09.10., BUILD_LOG 117; `delete_branch_on_merge` im neuen Repo nach V3 neu setzen)**:** PR #15, alte Zweige, `delete_branch_on_merge`. Ziel: Scorecard ≥ 8 (Wert in `docs/befunde/BEFUNDE_AUDIT.md`).
 
 ### N42 — Deploy und Betrieb (E68) · offen
-* **B1 – Probelauf vor Freigabe:** `wrangler versions upload` → Rauchtest gegen die Versions-Adresse → `wrangler versions deploy`. D1-Migrationen laufen
+**Messungen 28.11.2026 (PC, web.de, nur lesend):** Deploy heute = `ci.yml` Job „Deploy zu Cloudflare“: `wrangler d1 migrations apply --remote`
+→ `wrangler deploy` (sofort 100 %) · wrangler 4.166.0, am PC per OAuth angemeldet (`npx wrangler whoami`) · `wrangler deployments list`: ohne
+Message/Quelle („Unknown (deployment)“) · D1 Time Travel `ap1-meldungen`: Frist **30 Tage** (29 Tage → Bookmark, 31 Tage → Fehler) · Cron
+`23 3 * * *` in `wrangler.jsonc:43` · DORA-Datenlage: Laeufe erst ab 26.11.2026 (neues Repo); CI main seit 29.10.: 23 success, 0 failure; 5 PRs.
+**Reihenfolge:** B2 (Rezept + Time-Travel-Probe, Opus) → B1 (Workflow-Umbau, Opus; B3-Rest „D1-Fehler als Befund statt Abbruch“ mit) → B4 (Sonnet).
+* **Plan B1 (28.11.):** Deploy-Job: Migration → `wrangler versions upload --message "<sha7>"` (Version-ID aus der Ausgabe) → Rauchtest NUR GET gegen
+  die Versions-Adresse (`/`, `/app-sw.js` = CACHE aus `v2/app-sw.js`, Header) → `wrangler versions deploy <id>@100% -y` → `wrangler triggers deploy`.
+  Rauchtest lehnt jede Nicht-GET-Anfrage ab (Selbsttest mit POST-Fall, muss rot werden). Vorher messen: liefert `versions upload` eine Preview-URL
+  (braucht workers.dev + Preview-URLs; `preview_urls` fehlt in `wrangler.jsonc`)? `DEPLOY.md`: Migration → Upload → Rauchtest → Freigabe → Trigger.
+* **Plan B2 (28.11.):** Rezept in `DEPLOY.md`: `wrangler deployments list` → `wrangler rollback <version-id> -m "<grund>"` → Live-Beleg `app-sw.js?v=`.
+  Einmal ueben (zurueck und wieder vor), Dauer messen; Zeitpunkt mit dem Nutzer (Lerner sehen kurz den alten Stand). Time Travel: Rezept
+  `wrangler d1 time-travel info|restore`, Frist 30 Tage; geuebt NUR an einer Wegwerf-DB (`wrangler d1 create ap1-tt-probe`, Zeile schreiben, Bookmark,
+  loeschen, restore, pruefen, DB loeschen) – Anlegen/Loeschen vorher vom Nutzer bestaetigen lassen.
+* **Plan B4 (28.11.):** `tools/dora.py` aus `gh api`: Deploy-Haeufigkeit (gruene Deploy-Jobs auf main), Liefertempo (erster PR-Commit → Merge/Deploy),
+  Ausfallquote (rote Deploy-Jobs + Rollbacks / alle), Wiederherstellung (rot → naechstes gruen), Nacharbeit (Fix-Commits ≤ 7 Tage nach Deploy); monatlich.
+  `--probe` an ≥ 5 bekannten Faellen (einer rot, `regeln/messen.md`); Bericht als Workflow (monatlich) → Job-Summary oder Issue; Datenlage ab 26.11.2026 nennen.
+* ✅ **B1 – Probelauf vor Freigabe** (28.11., BUILD_LOG 320: Deploy-Job = Migration → `versions upload` → Rauchtest `live_waechter.py --rauchtest` (nur GET, Riegel + `--probe` 15/15; gruen gegen neue, rot gegen alte Version und 404) → `versions deploy` → `triggers deploy`; Preview-URL gemessen; erster CI-Lauf mit dem neuen Job = Beleg im naechsten Commit)**:** `wrangler versions upload` → Rauchtest gegen die Versions-Adresse → `wrangler versions deploy`. D1-Migrationen laufen
   nicht mit der Version (Cloudflare-Doku) – Reihenfolge Migration → Upload in `DEPLOY.md`.
   ⚠️ **Zwei Stolpersteine (12.10., BUILD_LOG 146, Cloudflare-Doku „Deployment management" / „Version URLs"):**
   (1) `wrangler versions upload` uebertraegt KEINE Trigger – der Cron `23 3 * * *` (Aufraeumen nach `AUFBEWAHRUNG`) braucht
   `wrangler triggers deploy`; sonst bleibt bei einer Cron-Aenderung der alte Zeitplan. Probe: `wrangler triggers deploy` nach einer
   Testaenderung, Cron im Dashboard gemessen. (2) Version-URLs laufen gegen die **Produktions-D1** (keine eigene Datenbank) – der
   Rauchtest an der Versions-Adresse darf nur LESEN (kein POST auf `/api/meldung` oder `/api/fehler`); Waechter im Rauchtest.
-* **B2 – Rollback:** Rezept (`wrangler rollback`) in `DEPLOY.md`, einmal geuebt und gemessen.
+* ✅ **B2 – Rollback** (28.11., BUILD_LOG 320: Rezepte in `DEPLOY.md`; Rollback live geuebt – alter Stand nach ≤ 12 s, zurueck nach 13 s; Time Travel an Wegwerf-DB `ap1-tt-probe` geuebt – restore 5 s, Zeile zurueck, DB geloescht)**:** Rezept (`wrangler rollback`) in `DEPLOY.md`, einmal geuebt und gemessen.
   ⚠️ **Nur Code (12.10., BUILD_LOG 146):** ein Rollback stellt D1 (Meldungen, Fehlerberichte) nicht wieder her. Ergaenzen:
   D1 Time Travel (`wrangler d1 time-travel info` / `restore`) – Frist auf dem Konto NICHT gemessen (Doku-Seite am 12.10. nicht
   erreicht), erst messen, dann Rezept + eine geuebte Wiederherstellung auf einer Wegwerf-Datenbank, nie auf `ap1-meldungen`.
-* **B3 – Live-Waechter (ND7, E68):** Zeitplan-Job taeglich: Erreichbarkeit, Header, Version = main, neue Fehlerberichte (Lesezugang als Secret) →
+* **B3 – Live-Waechter (ND7, E68):** (gebaut 27.11., BUILD_LOG 316; Rest 28.11.: D1-Lesefehler = Befund statt Abbruch, BUILD_LOG 320) Zeitplan-Job taeglich: Erreichbarkeit, Header, Version = main, neue Fehlerberichte (Lesezugang als Secret) →
   GitHub-Issue (eins je Ursache, nicht je Lauf).
 * **B4 – Kennzahlen:** DORA (Liefertempo, Haeufigkeit, Ausfallquote, Wiederherstellung, Nacharbeit) monatlich aus `gh` – Skript + Bericht.
 * ✅ **B5 – CI schneller** (= N51 A2, erledigt 12.10., BUILD_LOG 149; Stand 27.11. BUILD_LOG 302)**:** `check.sh` in parallele Jobs (Ziel < 3 min statt ~5), Ausgabe und Urteil gleich.

@@ -396,9 +396,41 @@ jobs:
         if: env.CLOUDFLARE_API_TOKEN != ''
         run: npx wrangler d1 migrations apply ap1-meldungen --remote
 
-      - name: Worker + v2/ ausliefern
+      # N42 B1 (28.11.2026): Probelauf vor Freigabe. Erst eine Version hochladen (noch 0 % Verkehr), dann den
+      # Rauchtest NUR LESEND gegen ihre Versions-Adresse (die laeuft gegen die Produktions-D1 - live_waechter.py
+      # sperrt jedes Nicht-GET), erst bei Gruen 100 % freigeben. Trigger (Cron) traegt `versions upload` nicht mit:
+      # eigener Schritt. Rezept + Rollback: DEPLOY.md, Abschnitt „Deploy mit Probelauf".
+      - name: Version hochladen (noch ohne Verkehr)
+        id: version
         if: env.CLOUDFLARE_API_TOKEN != ''
-        run: npx wrangler deploy
+        run: |
+          npx wrangler versions upload --message "main ${GITHUB_SHA::7}" 2>&1 | tee upload.txt
+          id=$(sed -n 's/^Worker Version ID: *\([0-9a-f-]\{36\}\).*/\1/p' upload.txt | head -1)
+          url=$(sed -n 's/^Version Preview URL: *\(https:[^ ]*\).*/\1/p' upload.txt | head -1)
+          if [ -z "$id" ] || [ -z "$url" ]; then echo "::error::Version-ID oder Versions-Adresse nicht gefunden - keine Freigabe"; exit 1; fi
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Rauchtest gegen die Versions-Adresse (nur GET)
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        env:
+          VERSION_URL: ${{ steps.version.outputs.url }}
+        run: |
+          for versuch in 1 2 3; do
+            python3 tools/live_waechter.py --rauchtest --url "$VERSION_URL" --aus rauch.json && exit 0
+            echo "Versuch $versuch rot - in 10 s erneut"; sleep 10
+          done
+          echo "::error::Rauchtest rot - Version wird NICHT freigegeben (live bleibt die vorige)"; exit 1
+
+      - name: Version freigeben (100 %)
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        env:
+          VERSION_ID: ${{ steps.version.outputs.id }}
+        run: npx wrangler versions deploy "$VERSION_ID@100%" --message "main ${GITHUB_SHA::7}" -y
+
+      - name: Trigger (Cron) uebertragen
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: npx wrangler triggers deploy
 
       # N41 S4 (18.10.2026): Herkunftsbescheinigung (SLSA-Provenance) fuer genau das, was ausgeliefert wird:
       # den Inhalt von v2/ (assets.directory in wrangler.jsonc). Nach dem Deploy und nur, wenn deployt wurde.
