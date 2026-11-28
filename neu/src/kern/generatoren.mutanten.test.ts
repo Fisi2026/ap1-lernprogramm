@@ -27,8 +27,8 @@ function seed(s: number): () => number {
 }
 
 /* Erzeugt am 28.11.2026 mit genau diesen Samen und danach Zeile fuer Zeile gegengelesen
-   (Rechnung, Einheiten, Lehrtext). Zwei Befunde dabei, NICHT hier behoben (BUILD_LOG 319):
-   „× 1.2" mit Punkt im Weg von usv/netzteil, und „Server 1 500 W" liest sich wie 1500 W. */
+   (Rechnung, Einheiten, Lehrtext). Zwei Befunde dabei (BUILD_LOG 319),
+   behoben mit A20 (BUILD_LOG 321): Faktor mit Komma im Weg von usv/netzteil, „Geraet: Watt" in der usv-Frage. */
 const GOLD: Record<string, unknown> = {
   "raidk3#1": {
     "typ": "generator",
@@ -208,7 +208,7 @@ const GOLD: Record<string, unknown> = {
     "typ": "generator",
     "generator": "usv",
     "hinweis": "USV-Arten und Leistungsfaktor gehen über den AP1-Katalog hinaus – hier für die Klausur K3.",
-    "frage": "Diese Geräte sollen an eine USV: Server 450 W, Switch 60 W, Firewall 50 W, NAS 100 W, Router 30 W. Geplant wird mit 20 % Reserve, der Leistungsfaktor der USV ist 0,8. (1) Benötigte Wirkleistung mit Reserve in W? (2) Mindest-Scheinleistung der USV in VA?",
+    "frage": "Diese Geräte sollen an eine USV: Server: 450 W, Switch: 60 W, Firewall: 50 W, NAS: 100 W, Router: 30 W. Geplant wird mit 20 % Reserve, der Leistungsfaktor der USV ist 0,8. (1) Benötigte Wirkleistung mit Reserve in W? (2) Mindest-Scheinleistung der USV in VA?",
     "antwort2": [
       [
         "828",
@@ -224,7 +224,7 @@ const GOLD: Record<string, unknown> = {
     "einheit": "W · VA",
     "weg": [
       "Summe der Wirkleistung: 450 + 60 + 50 + 100 + 30 = 690 W",
-      "Reserve: 690 W × 1.2 = 828 W",
+      "Reserve: 690 W × 1,2 = 828 W",
       "Scheinleistung: S = P ÷ cos φ = 828 W ÷ 0,8 = 1035 VA",
       "Merke: USVs werden in VA angegeben; die Watt-Angabe (Wirkleistung) ist kleiner. Die Überbrückungszeit hängt am Akku – sie muss fürs geordnete Herunterfahren reichen."
     ]
@@ -233,7 +233,7 @@ const GOLD: Record<string, unknown> = {
     "typ": "generator",
     "generator": "usv",
     "hinweis": "USV-Arten und Leistungsfaktor gehen über den AP1-Katalog hinaus – hier für die Klausur K3.",
-    "frage": "Diese Geräte sollen an eine USV: Server 1 500 W, Server 2 350 W, Switch 120 W, Firewall 40 W, NAS 60 W, Router 30 W. Geplant wird mit 20 % Reserve, der Leistungsfaktor der USV ist 0,6. (1) Benötigte Wirkleistung mit Reserve in W? (2) Mindest-Scheinleistung der USV in VA?",
+    "frage": "Diese Geräte sollen an eine USV: Server 1: 500 W, Server 2: 350 W, Switch: 120 W, Firewall: 40 W, NAS: 60 W, Router: 30 W. Geplant wird mit 20 % Reserve, der Leistungsfaktor der USV ist 0,6. (1) Benötigte Wirkleistung mit Reserve in W? (2) Mindest-Scheinleistung der USV in VA?",
     "antwort2": [
       [
         "1320",
@@ -249,7 +249,7 @@ const GOLD: Record<string, unknown> = {
     "einheit": "W · VA",
     "weg": [
       "Summe der Wirkleistung: 500 + 350 + 120 + 40 + 60 + 30 = 1100 W",
-      "Reserve: 1100 W × 1.2 = 1320 W",
+      "Reserve: 1100 W × 1,2 = 1320 W",
       "Scheinleistung: S = P ÷ cos φ = 1320 W ÷ 0,6 = 2200 VA",
       "Merke: USVs werden in VA angegeben; die Watt-Angabe (Wirkleistung) ist kleiner. Die Überbrückungszeit hängt am Akku – sie muss fürs geordnete Herunterfahren reichen."
     ]
@@ -313,7 +313,7 @@ const GOLD: Record<string, unknown> = {
     "einheit": "W · W",
     "weg": [
       "Summe: 65 + 285 + 40 + 20 + 5 + 15 = 430 W",
-      "Reserve: 430 W × 1.2 = 516 W",
+      "Reserve: 430 W × 1,2 = 516 W",
       "Nächstgrößeres lieferbares Netzteil: 550 W",
       "Merke: Reserve für Lastspitzen (v. a. der Grafikkarte) und Alterung; ein Netzteil mit 80-PLUS-Zertifikat arbeitet bei etwa 50 % Last am effizientesten."
     ]
@@ -389,11 +389,26 @@ describe("Tabellen auf Modulebene (frisch geladen)", () => {
     for (let s = 1; s <= 400; s++) {
       const teile = /USV: (.*?)\. Geplant/.exec(g.genUsv(seed(s)).frage!)![1]!.split(", ");
       for (const t of teile) {
-        const m = /^(\w+)(?: [12])? (\d+) W$/.exec(t)!;
+        const m = /^(\w+)(?: [12])?: (\d+) W$/.exec(t)!;
         (gesehen[m[1]!] ??= new Set()).add(Number(m[2]));
       }
     }
     expect(Object.fromEntries(Object.entries(gesehen).map(([k, v]) => [k, [...v].sort((a, b) => a - b)]))).toEqual(SOLL);
+  });
+});
+
+describe("A20: deutsche Dezimalschreibweise bei usv/netzteil", () => {
+  it("kein Dezimalpunkt in Frage und Weg, jeder Reserve-Faktor mit Komma", async () => {
+    const g = await frisch();
+    const faktoren = new Set<string>();
+    for (const fn of [g.genUsv, g.genNetzteil]) {
+      for (let s = 1; s <= 400; s++) {
+        const a = fn(seed(s));
+        for (const zeile of [a.frage!, ...a.weg!]) expect(zeile).not.toMatch(/\d\.\d/);
+        faktoren.add(/ W × (\S+) = /.exec(a.weg![1]!)![1]!);
+      }
+    }
+    expect([...faktoren].sort()).toEqual(["1,2", "1,25", "1,3", "1,4"]);
   });
 });
 
