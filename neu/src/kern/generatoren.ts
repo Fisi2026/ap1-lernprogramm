@@ -418,6 +418,8 @@ export function genDatenmengen(rng?: Zufall): Generatoraufgabe {
    Alle Zahlen sind so gewuerfelt, dass die Loesung ganzzahlig ist (normAntwort macht aus „1.000" „1").
    ===================================================================== */
 const zahlAntwort = (n: number, einheit: string): string[] => [String(n), String(n) + einheit, String(n) + " " + einheit];
+/* A20: der Reserve-Faktor im Rechenweg mit Komma, wie der Leistungsfaktor. */
+const reserveFaktor = (prozent: number): string => String((100 + prozent) / 100).replace(".", ",");
 
 /* ---- RAID 0/1/5/6/10/0+1: Kapazitaet, Ausfalltoleranz, Mindestanzahl (K3-E38) ---- */
 export const RAID_K3: Record<string, { min: number; n: number[]; netto: (n: number, s: number) => number; formel: string; tol: number; tolText: string }> = {
@@ -477,14 +479,14 @@ export function genUsv(rng?: Zufall): Generatoraufgabe {
     return {
       typ: "generator", generator: "usv",
       hinweis: "USV-Arten und Leistungsfaktor gehen über den AP1-Katalog hinaus – hier für die Klausur K3.",
-      frage: "Diese Geräte sollen an eine USV: " + teile.map((t) => t[0] + " " + t[1] + " W").join(", ") + ". "
+      frage: "Diese Geräte sollen an eine USV: " + teile.map((t) => t[0] + ": " + t[1] + " W").join(", ") + ". "
         + "Geplant wird mit " + reserve + " % Reserve, der Leistungsfaktor der USV ist " + pfText + ". "
         + "(1) Benötigte Wirkleistung mit Reserve in W? (2) Mindest-Scheinleistung der USV in VA?",
       antwort2: [zahlAntwort(mitReserve, "w"), zahlAntwort(va, "va")],
       einheit: "W · VA",
       weg: [
         "Summe der Wirkleistung: " + teile.map((t) => t[1]).join(" + ") + " = " + summe + " W",
-        "Reserve: " + summe + " W × " + (100 + reserve) / 100 + " = " + mitReserve + " W",
+        "Reserve: " + summe + " W × " + reserveFaktor(reserve) + " = " + mitReserve + " W",
         "Scheinleistung: S = P ÷ cos φ = " + mitReserve + " W ÷ " + pfText + " = " + va + " VA",
         "Merke: USVs werden in VA angegeben; die Watt-Angabe (Wirkleistung) ist kleiner. Die Überbrückungszeit hängt am Akku – sie muss fürs geordnete Herunterfahren reichen."
       ]
@@ -565,7 +567,7 @@ export function genNetzteil(rng?: Zufall): Generatoraufgabe {
       einheit: "W · W",
       weg: [
         "Summe: " + teile.map((t) => t[1]).join(" + ") + " = " + summe + " W",
-        "Reserve: " + summe + " W × " + (100 + reserve) / 100 + " = " + mitReserve + " W",
+        "Reserve: " + summe + " W × " + reserveFaktor(reserve) + " = " + mitReserve + " W",
         "Nächstgrößeres lieferbares Netzteil: " + groesse + " W",
         "Merke: Reserve für Lastspitzen (v. a. der Grafikkarte) und Alterung; ein Netzteil mit 80-PLUS-Zertifikat arbeitet bei etwa 50 % Last am effizientesten."
       ]
