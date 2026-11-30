@@ -22,15 +22,15 @@ geschriebene Zahl ist eine Behauptung, kein Messwert.** Der Block unten erzeugt
 
 | Code | Prüfungsteil | Gebiet / Prüfungsbereich | Fragen | Anteil an AP1 |
 |---|---|---|---|---|
-| A1 | AP1 | Kundenbedarfe ermitteln | 176 | 14.38 % |
-| A2 | AP1 | Hard- und Software auswählen & beschaffen | 272 | 22.22 % |
-| A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 496 | 40.52 % |
-| A4 | AP1 | Kunden und Kundinnen einweisen | 71 | 5.80 % |
-| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 209 | 17.08 % |
+| A1 | AP1 | Kundenbedarfe ermitteln | 176 | 14.55 % |
+| A2 | AP1 | Hard- und Software auswählen & beschaffen | 272 | 22.48 % |
+| A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 482 | 39.83 % |
+| A4 | AP1 | Kunden und Kundinnen einweisen | 71 | 5.87 % |
+| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 209 | 17.27 % |
 | B1 | AP2 | Konzeption und Administration von IT-Systemen | 10 | — |
 | B2 | AP2 | Analyse und Entwicklung von Netzwerken | 150 | — |
 | B3 | AP2 | Wirtschafts- und Sozialkunde | 103 | — |
-| | | **Nenner AP1 (A1–A5)** | **1224** | 100 % |
+| | | **Nenner AP1 (A1–A5)** | **1210** | 100 % |
 
 **Ohne Gebiet (so gewollt):** 9 — die Fälle FALL-01, FALL-02, FALL-03, FALL-04, FALL-05, FALL-06, FALL-07, FALL-08, FALL-09.
 
@@ -123,7 +123,7 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | Wirtschaftlichkeit & TCO | M03 | 39 |
 | Lizenzen & Urheberrecht | M04 | 14 |
 
-### A3 – IT-Arbeitsplatz konfigurieren, testen & absichern (AP1, 496 Fragen)
+### A3 – IT-Arbeitsplatz konfigurieren, testen & absichern (AP1, 482 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
@@ -137,12 +137,12 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | Programmiersprachen, Kontrollstrukturen & Systemgrundlagen | M04 | 54 |
 | UML & Schreibtischtest | M04 | 37 |
 | WLAN & VPN | M04 | 15 |
-| Audit & Prüfverfahren | M05 | 9 |
-| PDCA & KVP | M05 | 18 |
-| QM-Begriffe & Normen | M05 | 13 |
+| Audit & Prüfverfahren | M05 | 8 |
+| PDCA & KVP | M05 | 15 |
+| QM-Begriffe & Normen | M05 | 10 |
 | QM-Prozesse | M05 | 9 |
-| Qualitätskosten | M05 | 11 |
-| Testprotokoll | M05 | 13 |
+| Qualitätskosten | M05 | 6 |
+| Testprotokoll | M05 | 11 |
 | BSI-Grundschutz & Schutzbedarf | M06 | 17 |
 | Backup & Verfügbarkeit | M06 | 19 |
 | DSGVO & Datenschutz | M06 | 14 |

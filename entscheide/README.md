@@ -109,3 +109,4 @@ Was sich dadurch aendert, was dafuer in Kauf genommen wird, wo es geprueft wird.
 | E081 | „Kann ich schon“: Fragen ausblenden, als richtig gebucht, zurückholbar unter „Markierte Fragen“ | `E081-kann-ich-schon.md` |
 | E082 | DORA: vier Kennzahlen, ohne Rollback-Erfassung und ohne Nacharbeit | `E082-dora-ohne-rollback-und-nacharbeit.md` |
 | E083 | Qualitätsrunden statt Katalog-Lückensuche; Wichtigkeit je Frage für AP1 und AP2 | `E083-qualitaetsrunden-und-wichtigkeit-je-frage.md` |
+| E084 | Wichtigkeit je Frage: Ebel 0–3 je Prüfungsteil | `E084-wichtigkeit-ebel-0-3.md` |

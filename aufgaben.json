@@ -4,12 +4,12 @@
   {
    "id": "A26",
    "titel": "►► Qualitaetsrunde M05 (73 Fragen, Opus, `docs/plaene/PLAN_INHALT.md` „Qualitaetsrunden ab 30.11.“): jede Frage lesen, Loeschliste mit Grund, Wichtigkeit AP1/AP2 probeweise in BEIDEN Skalen (Ebel 0-3 und 1-5) mit Katalogstelle, Streuung vergleichen und Skala vorlegen",
-   "status": "offen",
-   "beleg": "BUILD_LOG 323, E083"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 323, E083; BUILD_LOG 324 (59 von 73 bleiben, 14 geloescht, 10 geaendert, Skala Ebel 0-3: E084, docs/befunde/QUALITAET_M05.md, v2.13.3)"
   },
   {
    "id": "A27",
-   "titel": "Skala festlegen, dann Kern-Umbau `wichtigkeit` je Frage (Pool-Feld + Waechter, `lernen.ts` Ziehung je Teil, Bereitschafts-Score je Teil, `pruefungsteil` ableiten)",
+   "titel": "Kern-Umbau Wichtigkeit je Frage mit Ebel 0-3 je Teil (E084; M05-Werte stehen in docs/befunde/QUALITAET_M05.md), dann `wichtigkeit` je Frage (Pool-Feld + Waechter, `lernen.ts` Ziehung je Teil, Bereitschafts-Score je Teil, `pruefungsteil` ableiten)",
    "status": "offen",
    "beleg": "BUILD_LOG 323, E083"
   },
