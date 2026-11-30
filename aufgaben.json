@@ -2,6 +2,24 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag.",
  "aufgaben": [
   {
+   "id": "A23",
+   "titel": "►► nach dem Merge von BUILD_LOG 322: `gh workflow run DORA-Bericht` ohne Issue-Haken (Beleg: Job gruen, Summary = Bericht) – Beleg in den naechsten Commit; erster Zeitplan-Lauf mit Issue am 01.12.",
+   "status": "offen",
+   "beleg": "BUILD_LOG 322"
+  },
+  {
+   "id": "A24",
+   "titel": "anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main)",
+   "status": "offen",
+   "beleg": "BUILD_LOG 322"
+  },
+  {
+   "id": "A25",
+   "titel": "`stash@{0}` am PC (alter Entwurf BUILD_LOG 302, durch PR #3 ueberholt): Nutzer fragen, ob loeschen",
+   "status": "offen",
+   "beleg": "BUILD_LOG 322"
+  },
+  {
    "id": "A17",
    "titel": "►► nach dem Merge Mutation per workflow_dispatch neu starten (Beleg gegen Issue #5 „kein Ergebnis“, dann Issue schliessen)",
    "status": "erledigt",
@@ -10,14 +28,14 @@
   {
    "id": "A21",
    "titel": "►► erster CI-Deploy mit Probelauf nach dem Merge von BUILD_LOG 320 pruefen (Job-Log: Version-ID, Rauchtest GRUEN, versions deploy, triggers deploy; live Cache = main) – Beleg in den naechsten Commit",
-   "status": "offen",
-   "beleg": "BUILD_LOG 320"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 320; BUILD_LOG 322 (Lauf 46248755799, Version bedeef2e, Rauchtest gruen, versions deploy 100 %, triggers deploy)"
   },
   {
    "id": "A22",
    "titel": "naechtlichen Mutationslauf auf 5dbc51c pruefen (Schwelle 91, hochgerechnet ≈ 93,4 %)",
-   "status": "offen",
-   "beleg": "BUILD_LOG 319, 320"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 319, 320; BUILD_LOG 322 (Lauf 46254628184 auf 43281e7: 93,32 %, Schwelle 91)"
   },
   {
    "id": "A18",
@@ -52,8 +70,8 @@
   {
    "id": "A03",
    "titel": "N42 B4 DORA (`tools/dora.py`, Sonnet; Plan in PLAN_NEUBAU N42) – B1/B2/B3-Rest erledigt (BUILD_LOG 320)",
-   "status": "offen",
-   "beleg": "BUILD_LOG 316, 317, 318 (Token-IP-Filter entfernt, live.yml 46160069908 grün), 319 (Entwurf `_to_delete/helfer/plan_n42_b124.md` (PC) – in PLAN_NEUBAU N42 übernehmen; Reihenfolge B2 -> B1 (Opus) -> B4 (Sonnet)); BUILD_LOG 320 (B1/B2 gebaut und geuebt)"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 316, 317, 318 (Token-IP-Filter entfernt, live.yml 46160069908 grün), 319 (Entwurf `_to_delete/helfer/plan_n42_b124.md` (PC) – in PLAN_NEUBAU N42 übernehmen; Reihenfolge B2 -> B1 (Opus) -> B4 (Sonnet)); BUILD_LOG 320 (B1/B2 gebaut und geuebt); BUILD_LOG 322 (tools/dora.py, dora.yml, Waechter 4e18, E082)"
   },
   {
    "id": "A04",
@@ -94,8 +112,8 @@
   {
    "id": "A10",
    "titel": "gmail auf fisi 1.3.19? (web.de gemessen 1.3.19, BUILD_LOG 318) – sha1 fisi-lernapp = 6cf5d763 pruefen, `tools/plugin/installiert.txt` nachziehen",
-   "status": "offen",
-   "beleg": "BUILD_LOG 315, 316, 317, 318"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 315, 316, 317, 318; BUILD_LOG 322 (gmail fisi 1.3.19, sha1 6cf5d763 = Repo)"
   },
   {
    "id": "A11",

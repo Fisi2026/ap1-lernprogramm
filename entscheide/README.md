@@ -107,3 +107,4 @@ Was sich dadurch aendert, was dafuer in Kauf genommen wird, wo es geprueft wird.
 | E079 | UP031-Rest: ruff schreibt um, Typ von Hand belegt, format_gleich.py beweist | `E079-up031-mischweg.md` |
 | E080 | Sicherheitsgruppe S als eigene Ratschen-Zahl `ruff_s`, begruendete Ausnahmen statt noqa | `E080-ruff-s-sicherheitsgruppe.md` |
 | E081 | „Kann ich schon“: Fragen ausblenden, als richtig gebucht, zurückholbar unter „Markierte Fragen“ | `E081-kann-ich-schon.md` |
+| E082 | DORA: vier Kennzahlen, ohne Rollback-Erfassung und ohne Nacharbeit | `E082-dora-ohne-rollback-und-nacharbeit.md` |
