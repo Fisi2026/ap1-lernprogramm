@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.14.0
+
+- Neu: Jede Frage kann jetzt eine eigene Wichtigkeit für AP1 und AP2 tragen (nach dem Prüfungskatalog). Bewertet ist bisher Modul 05 (Qualitätssicherung); die übrigen Module folgen. Wichtige Fragen kommen häufiger dran, und unter „Nur AP2“ übst du jetzt auch die Qualitätsmanagement-Fragen, die in Teil 2 vorkommen.
+- Die Bereitschaft steht jetzt getrennt für AP1 und AP2 – in der Statistik als zwei Kacheln, auf der Startseite für den Prüfungsteil, den du in den Einstellungen gewählt hast.
+
 ## v2.13.3
 
 - Qualitätssicherung (Modul 05) überarbeitet: 14 doppelte oder fehlerhafte Fragen entfernt, 10 Fragen korrigiert (Erklärungen, eine mehrdeutige Antwortoption, Grammatik, Bewertung einer Freitextfrage).

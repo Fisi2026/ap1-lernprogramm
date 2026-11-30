@@ -34,7 +34,7 @@ import { anzahlAusgeblendet, alleHilfenZurueck, TYP_HILFE } from "@/kern/typhilf
 const TEILE: Array<{ wert: string; name: string; erklaerung: string }> = [
   { wert: "beide", name: "Beide", erklaerung: "AP1-Stoff und AP2-Zusatz" },
   { wert: "ap1", name: "Nur AP1", erklaerung: "was in Teil 1 drankommt" },
-  { wert: "ap2", name: "Nur AP2", erklaerung: "Subnetting, Datenbanken, WiSo" },
+  { wert: "ap2", name: "Nur AP2", erklaerung: "was in Teil 2 drankommt" },
 ];
 
 /** N31/E28: was `navigator.storage.persist()` ergeben hat - in Worten. */
@@ -156,7 +156,7 @@ function AbschnittUeben({ lernstand: { stand, aendere } }: { lernstand: StandHak
       </Field>
       <FieldSeparator />
       <Schalter an={stand.relevanzGewichtung} name="Prüfungsnah gewichten"
-                erklaerung="IHK-relevante Themen kommen häufiger dran."
+                erklaerung="Wichtige Fragen und Themen kommen häufiger dran."
                 umschalten={() => aendere((s) => ({ ...s, relevanzGewichtung: !s.relevanzGewichtung }))} />
       <Schalter an={stand.abrufAn} name="Abruf-Übung"
                 erklaerung="Auswahlfragen zeigen zuerst nur die Frage – du deckst die Optionen selbst auf. Nicht in der Simulation und nicht in der Einzelfrage."

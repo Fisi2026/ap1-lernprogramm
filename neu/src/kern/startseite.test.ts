@@ -51,7 +51,7 @@ describe("Kacheln", () => {
 describe("Dein Stand", () => {
   it("leer: keine Quote, keine Bereitschaft, keine Simulation", () => {
     expect(standZeile(leer(), JETZT)).toEqual({
-      bereitschaft: null, heute: 0, tagesziel: (leer().tagesziel as number), quote: null, faellig: 0, letzteSimulation: null,
+      bereitschaft: [], heute: 0, tagesziel: (leer().tagesziel as number), quote: null, faellig: 0, letzteSimulation: null,
     });
   });
   it("mit Daten: heute, Quote, letzte Simulation, Bereitschaft", () => {
@@ -66,8 +66,9 @@ describe("Dein Stand", () => {
     expect(z.heute).toBe(7);
     expect(z.quote).toBe(75);
     expect(z.letzteSimulation).toBe(63);
-    expect(z.bereitschaft).not.toBeNull();
-    expect(typeof z.bereitschaft!.score).toBe("number");
+    /* A27: FRAGEN[0] ist ein AP1-Thema -> bei „beide“ steht nur AP1 da (AP2 ohne Daten). */
+    expect(z.bereitschaft.map((b) => b.teil)).toEqual(["AP1"]);
+    expect(typeof z.bereitschaft[0]!.score).toBe("number");
   });
 });
 

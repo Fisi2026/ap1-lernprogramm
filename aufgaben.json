@@ -10,8 +10,8 @@
   {
    "id": "A27",
    "titel": "Kern-Umbau Wichtigkeit je Frage mit Ebel 0-3 je Teil (E084; M05-Werte stehen in docs/befunde/QUALITAET_M05.md), dann `wichtigkeit` je Frage (Pool-Feld + Waechter, `lernen.ts` Ziehung je Teil, Bereitschafts-Score je Teil, `pruefungsteil` ableiten)",
-   "status": "offen",
-   "beleg": "BUILD_LOG 323, E083"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 323, E083; BUILD_LOG 326 (E085, kern/wichtigkeit.ts, tools/wichtigkeit.py, Waechter 4e19, 59 M05-Werte im Pool, v2.14.0)"
   },
   {
    "id": "A28",

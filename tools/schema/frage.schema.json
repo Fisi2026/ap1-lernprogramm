@@ -96,6 +96,37 @@
     "rechner": {
       "type": "boolean"
     },
+    "wichtigkeit": {
+      "type": "object",
+      "required": [
+        "ap1",
+        "ap2",
+        "grund"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ap1": {
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "ap2": {
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "grund": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
     "varianten": {
       "type": "array",
       "items": {

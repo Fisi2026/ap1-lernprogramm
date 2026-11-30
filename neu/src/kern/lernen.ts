@@ -11,6 +11,7 @@
    ============================================================================ */
 import { CONFIG, LEVEL_MAX, LEVEL_MIN, TAG_MS } from "./tabellen/konfig.ts";
 import { GEBIETE, THEMA_GEBIET, THEMA_RELEVANZ } from "./tabellen/gebiete.ts";
+import { wichtigkeitIn, type Teil, type Wichtigkeit } from "./wichtigkeit.ts";
 import { BEREITSCHAFT_AMPEL } from "./tabellen/noten.ts";
 import { pick, pickGewichtet, type Zufall } from "./zufall.ts";
 
@@ -52,7 +53,7 @@ export function deckPick(
   return { id, deckReset, seen: gesehen };
 }
 
-interface MitThema { modul?: unknown; thema?: unknown }
+interface MitThema { modul?: unknown; thema?: unknown; wichtigkeit?: Wichtigkeit | null }
 export function gebietFuer(f: MitThema | null | undefined): string | undefined {
   return (f && f.modul === "M09") ? "M9" : (f ? THEMA_GEBIET[String(f.modul) + "|" + String(f.thema)] : undefined);
 }
@@ -66,6 +67,9 @@ export function gebietName(code: string): string {
           themaStat: f -> {richtig,gesamt}|null, letzteThemen: [thema,...] } */
 export interface GewichtKontext<F extends MitThema = MitThema> {
   relevanzAn?: unknown;
+  /** A27 (E084): der eingestellte Pruefungsteil – bewertete Fragen wiegen mit ihrem Ebel-Wert darin
+      (`wichtigkeit.ts`); fehlt er, gilt „beide“ (max). Unbewertete: `THEMA_RELEVANZ` wie vorher. */
+  teil?: Teil;
   adaptivAktiv?: unknown;
   /* N38 Q1: vorher `unknown` plus Umwandlung beim Aufruf – die verdeckte, dass `ziehen` eine
      Funktion auf `Frage` hineinreicht; jetzt traegt der Kontext den Fragetyp F. */
@@ -74,7 +78,7 @@ export interface GewichtKontext<F extends MitThema = MitThema> {
 }
 export function gewichteFrage<F extends MitThema>(f: F, ctx?: GewichtKontext<F> | null): number {
   const c = ctx ?? {};
-  let w = c.relevanzAn ? (THEMA_RELEVANZ[String(f.thema)] || 2) : 2;
+  let w = c.relevanzAn ? (wichtigkeitIn(f, c.teil ?? "beide") ?? (THEMA_RELEVANZ[String(f.thema)] || 2)) : 2;
   if (c.adaptivAktiv && typeof c.themaStat === "function") {
     const st = c.themaStat(f);
     if (st && st.gesamt >= CONFIG.adaptivMinGesamt) {
@@ -125,7 +129,12 @@ export function statProGebiet(statistik?: Statistik | null): Record<string, { ri
    die T:modul:thema-Einträge; die Zuordnung Thema→Gebiet kommt aus THEMA_GEBIET. Rückgabefeld
    heißt jetzt `gebiete` (Schlüssel = Gebiet-Codes A1..B3). M09 zählt NIE mit. */
 export interface BereitschaftTeil { score: number | null; ampel: Ampel; themen: number; antworten: number }
-export function bereitschaft(statistik?: Statistik | null): { gebiete: Record<string, BereitschaftTeil>; gesamt: BereitschaftTeil } {
+/** A27 (E084): `gewicht(modul, thema)` ersetzt die Themen-Relevanz – je Pruefungsteil aus der Wichtigkeit der Fragen
+    (`wichtigkeit.ts` `bereitschaftsGewicht`); 0 heisst „zaehlt in diesem Teil nicht“. Ohne Funktion wie vorher. */
+export function bereitschaft(
+  statistik?: Statistik | null,
+  gewicht?: ((modul: string, thema: string) => number) | null,
+): { gebiete: Record<string, BereitschaftTeil>; gesamt: BereitschaftTeil } {
   const s = statistik ?? {};
   const geb: Record<string, { wsum: number; rsum: number; themen: number; antworten: number }> = {};
   const g = { wsum: 0, rsum: 0, themen: 0, antworten: 0 };
@@ -137,7 +146,8 @@ export function bereitschaft(statistik?: Statistik | null): { gebiete: Record<st
     if (t.modul === "M09") return;            // „Klausurvorbereitung" zaehlt NIE in die AP1-Bereitschaft (Nutzer-Entscheid 2026-07-20)
     const code = THEMA_GEBIET[String(t.modul) + "|" + t.thema];
     if (!code) return;                        // kein Soll-Gebiet -> nicht werten (Wächter fängt das im Pool ab)
-    const rel = THEMA_RELEVANZ[t.thema] || 2;
+    const rel = gewicht ? gewicht(String(t.modul), t.thema) : (THEMA_RELEVANZ[t.thema] || 2);
+    if (!(rel > 0)) return;                   // A27: im Teil nicht relevant
     const quote = e.richtig / e.gesamt * 100;
     const m = geb[code] ?? (geb[code] = { wsum: 0, rsum: 0, themen: 0, antworten: 0 });
     m.wsum += rel * quote; m.rsum += rel; m.themen += 1; m.antworten += e.gesamt;

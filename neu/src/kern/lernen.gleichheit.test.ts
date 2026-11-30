@@ -97,7 +97,13 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
     for (const f of k2) { expect(K.gebietFuer!(f), f.id).toBe("B2"); expect(L.gebietFuer!(f), f.id).toBeUndefined(); }
     for (const f of FRAGEN.filter((x) => !istK2(x))) {
       expect(K.gebietFuer!(f), f.id).toBe(L.gebietFuer!(f));
-      for (const c of ctxe) expect(K.gewichteFrage!(f, c), f.id).toBe(L.gewichteFrage!(f, c));
+      /* A27 (E084, E60): bewertete Fragen wiegen mit max(ap1, ap2) statt THEMA_RELEVANZ – nur wo relevanzAn;
+         z. B. M05-104: alt 1 (THEMA_RELEVANZ „Audit & Prüfverfahren“), neu max(1, 2) = 2. Ohne Relevanz bleibt alles gleich. */
+      for (const c of ctxe) {
+        if (f.wichtigkeit && c && "relevanzAn" in c) continue;
+        expect(K.gewichteFrage!(f, c), f.id).toBe(L.gewichteFrage!(f, c));
+      }
+      if (f.wichtigkeit) expect(K.gewichteFrage!(f, { relevanzAn: true }), f.id).toBe(Math.max(f.wichtigkeit.ap1, f.wichtigkeit.ap2));
     }
     for (const c of [...GEBIETE.map((g) => g[0]), "XX", ""]) expect(K.gebietName!(c)).toBe(L.gebietName!(c));
     expect(K.gebietFuer!(null)).toBe(L.gebietFuer!(null));
