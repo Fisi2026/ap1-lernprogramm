@@ -21,6 +21,7 @@ import { fileURLToPath } from "node:url";
 import { FRAGEN } from "@/daten/laden";
 import { leererStand } from "./stand";
 import type { Lernstand } from "./stand";
+import { imTeil, teilAus } from "./wichtigkeit";
 import {
   uebenPasst, themaGewaehlt, istWirtschaft, aufStufeFiltern, stufeFuer,
   kandidaten, kandidatenMitTypWechsel, typVon, WIRTSCHAFT_THEMEN,
@@ -151,12 +152,23 @@ function staende(): Array<[string, Lernstand]> {
 
 const STAENDE = staende();
 
+/* ⛔ A27 (E084, Nutzer-Entscheid 30.11.2026) – BEWUSSTE REGELAENDERUNG, E60: Fragen mit `wichtigkeit` (bisher die
+   59 bewerteten M05-Fragen) gehoeren in einen Teil, wenn ihr Ebel-Wert dort > 0 ist. Abweichung zur alten App:
+   bei „nur AP2“ zieht die neue Fassung z. B. M05-001 (ap2 = 3), die alte nie (pruefungsteil AP1).
+   Gleichheit gilt deshalb fuer die UNBEWERTETEN Fragen; die bewerteten haelt `wichtigkeit.test.ts` an der neuen Regel. */
+const BEWERTET = new Set(FRAGEN.filter((f) => f.wichtigkeit).map((f) => f.id));
+const unbewertet = (ids: readonly string[]) => ids.filter((id) => !BEWERTET.has(id));
+it("A27: es gibt bewertete Fragen – sonst misst die Einschraenkung unten nichts", () => {
+  expect(BEWERTET.size).toBeGreaterThanOrEqual(59);
+});
+
 describe("uebenPasst und themaGewaehlt sind zeichengleich", () => {
   it.each(STAENDE)("%s", (_name, stand) => {
     setzeStand(stand);
     const a = FRAGEN.filter((f) => alt<boolean>("uebenPasst", f)).map((f) => f.id);
     const b = FRAGEN.filter((f) => uebenPasst(stand, f)).map((f) => f.id);
-    expect(b).toEqual(a);
+    expect(unbewertet(b)).toEqual(unbewertet(a));
+    expect(b.filter((id) => BEWERTET.has(id))).toEqual(FRAGEN.filter((f) => f.wichtigkeit && imTeil(f, teilAus(stand.uebenAP))).map((f) => f.id));
 
     const ta = FRAGEN.filter((f) => alt<boolean>("themaGewaehlt", f)).map((f) => f.id);
     const tb = FRAGEN.filter((f) => themaGewaehlt(stand, f)).map((f) => f.id);
@@ -205,7 +217,8 @@ describe("kandidaten liefert dieselbe Liste in derselben Reihenfolge", () => {
     if (name !== "Auswahl, die nichts trifft") {
       expect(a.length, `die alte Auswahl liefert nichts — dann misst "${name}" nichts`).toBeGreaterThan(0);
     }
-    expect(b).toEqual(a);
+    expect(unbewertet(b)).toEqual(unbewertet(a));
+    if (stand.uebenAP !== "ap2") expect(b).toEqual(a);   // AP1/beide: alle 59 M05-Fragen haben ap1 >= 1 – voll gleich
   });
 
   it("der Grundzustand liefert eine grosse Menge, kein Rest", () => {
@@ -230,7 +243,8 @@ describe("Die Typwechsel-Sperre ist dieselbe", () => {
       setzeStand(stand);
       const a = alt<string[]>("kandidatenMitTypWechsel");
       const b = kandidatenMitTypWechsel(stand, FRAGEN, (id) => POOL_INDEX[id]);
-      expect(b).toEqual(a);
+      expect(unbewertet(b)).toEqual(unbewertet(a));
+      if (stand.uebenAP !== "ap2") expect(b).toEqual(a);   // A27: nur „Nur AP2“ weicht ab (Pruefer-Hinweis 30.11.)
     }
   });
 

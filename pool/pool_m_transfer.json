@@ -460,6 +460,11 @@
   {
     "id": "M05-770",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 3,
+      "grund": "ZPA 2024: T1-05.02, T2-03.02"
+    },
     "modul": "M05",
     "thema": "Testprotokoll",
     "gebiet": "A3",

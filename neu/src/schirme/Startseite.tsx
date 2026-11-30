@@ -42,7 +42,7 @@ export function Startseite({
   const { stand, aendere } = lernstand;
   const t = jetzt();
   const liste = kacheln(stand, poolDa ? FRAGEN : null, t);
-  const z = standZeile(stand, t);
+  const z = standZeile(stand, t, poolDa ? FRAGEN : []);
   const tage = aktivitaet14(stand, t);
   const maxTag = Math.max(1, ...tage.map((x) => x.anzahl));
   const pool = poolDa ? poolZahlen(FRAGEN) : null;
@@ -99,13 +99,13 @@ export function Startseite({
           </CollapsibleTrigger>
           <CollapsibleContent className="flex flex-col gap-4 px-5 pb-5">
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-[0.875rem]" data-teil="stand-zeile">
-              {z.bereitschaft ? (
-                <span className="inline-flex items-center gap-2">
-                  Bereitschaft
-                  <i aria-hidden className={cn("inline-block size-2.5 rounded-full", AMPEL[z.bereitschaft.ampel] ?? "bg-muted")} />
-                  <b className="tabular-nums">{z.bereitschaft.score} %</b>
+              {z.bereitschaft.length ? z.bereitschaft.map((b) => (
+                <span key={b.teil} className="inline-flex items-center gap-2">
+                  Bereitschaft {b.teil}
+                  <i aria-hidden className={cn("inline-block size-2.5 rounded-full", AMPEL[b.ampel] ?? "bg-muted")} />
+                  <b className="tabular-nums">{b.score} %</b>
                 </span>
-              ) : (
+              )) : (
                 <span className="text-muted-foreground">Bereitschaft: noch keine Daten – leg los.</span>
               )}
               <span>Heute <b className="tabular-nums">{z.heute}/{z.tagesziel}</b> Fragen</span>

@@ -14,6 +14,11 @@ erklaerungKurz: string
 erklaerungLang?: string
 verweis?: string
 rechner?: boolean
+wichtigkeit?: {
+ap1: (0 | 1 | 2 | 3)
+ap2: (0 | 1 | 2 | 3)
+grund: string
+}
 varianten?: {
 
 }[]

@@ -13,7 +13,9 @@ import { Progress } from "@/components/ui/progress";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cn } from "cn";
 import { GEBIETE, GEBIET_KURZ } from "@/daten/typen";
-import { bereitschaft, kennzahlen } from "@/kern/kennzahlen";
+import { bereitschaftJeTeil, kennzahlen, type Bereitschaft } from "@/kern/kennzahlen";
+import type { Frage } from "@/daten/typen";
+import { teilDesGebiets } from "@/kern/wichtigkeit";
 import type { Lernstand } from "@/kern/stand";
 
 /** Die Ampel aus logik.js in eine Farbe uebersetzt — die Namen kommen von dort. */
@@ -25,10 +27,18 @@ const AMPELFARBE: Record<string, string> = {
 
 const KOPF = "h-auto px-0 pb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase";
 
-export function Statistik({ stand }: { stand: Lernstand }) {
-  const b = bereitschaft(stand);
+/* A27 (E084, Nutzer-Entscheid 30.11.2026): die Bereitschaft steht je Pruefungsteil – zwei Kacheln statt
+   „gesamt“; eine Gebietszeile kommt aus dem Teil ihres Gebiets (A* aus AP1, B* aus AP2). ⛔ Der Schirm liest den
+   Pool NICHT selbst (OHNE_POOL in App.tsx): die App reicht `fragen` herein, solange er nicht da ist leer – dann
+   greift der Rueckfall in `bereitschaftsGewicht` (alte Relevanz im Teil des Gebiets). */
+const KEINE: readonly Frage[] = [];
+export function Statistik({ stand, fragen = KEINE }: { stand: Lernstand; fragen?: readonly Frage[] }) {
+  const jeTeil = bereitschaftJeTeil(stand, fragen);
   const k = kennzahlen(stand);
-  const nachCode = new Map(b.gebiete.map((g) => [g.code, g]));
+  const nachCode = new Map([
+    ...jeTeil.ap1.gebiete.filter((g) => teilDesGebiets(g.code) === "ap1"),
+    ...jeTeil.ap2.gebiete.filter((g) => teilDesGebiets(g.code) === "ap2"),
+  ].map((g) => [g.code, g]));
   const faecher = GEBIETE.filter((g) => g.teil !== "M09");
 
   return (
@@ -37,12 +47,8 @@ export function Statistik({ stand }: { stand: Lernstand }) {
     // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollbarer Bereich muss per Tastatur erreichbar sein (axe scrollable-region-focusable)
     <section className="grid min-h-0 auto-rows-max gap-5 overflow-auto p-6" tabIndex={0} aria-label="Statistik">
       <div className="grid grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] gap-4">
-        <Kachel titel="Bereitschaft gesamt"
-                wert={b.gesamt.score === null ? "—" : `${b.gesamt.score} %`}
-                farbe={b.gesamt.score === null ? undefined : AMPELFARBE[b.gesamt.ampel]}
-                fuss={b.gesamt.antworten > 0
-                  ? `${b.gesamt.antworten} Antworten in ${b.gesamt.themen} Themen`
-                  : "noch keine Antwort"} />
+        <BereitschaftKachel titel="Bereitschaft AP1" b={jeTeil.ap1} />
+        <BereitschaftKachel titel="Bereitschaft AP2" b={jeTeil.ap2} />
         <Kachel titel="Heute" wert={`${k.heute} / ${k.tagesziel}`}
                 fuss={k.heute >= k.tagesziel && k.tagesziel > 0 ? "Tagesziel erreicht" : "Tagesziel"} />
         <Kachel titel="Fehler-Deck" wert={String(k.imDeck)}
@@ -91,12 +97,23 @@ export function Statistik({ stand }: { stand: Lernstand }) {
           </TableBody>
         </Table>
         <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-          Die Bereitschaft wird je Feinthema nach IHK-Relevanz gewichtet (logik.js). Die
+          Die Bereitschaft wird je Prüfungsteil und Feinthema nach Wichtigkeit gewichtet. Die
           Klausurvorbereitung (M09) zählt bewusst nicht mit. Gebiete ohne Antwort bleiben leer,
           statt als 0 % zu erscheinen.
         </p>
       </Card>
     </section>
+  );
+}
+
+function BereitschaftKachel({ titel, b }: { titel: string; b: Bereitschaft }) {
+  return (
+    <Kachel titel={titel}
+            wert={b.gesamt.score === null ? "—" : `${b.gesamt.score} %`}
+            farbe={b.gesamt.score === null ? undefined : AMPELFARBE[b.gesamt.ampel]}
+            fuss={b.gesamt.antworten > 0
+              ? `${b.gesamt.antworten} Antworten in ${b.gesamt.themen} Themen`
+              : "noch keine Antwort"} />
   );
 }
 

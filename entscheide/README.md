@@ -110,3 +110,4 @@ Was sich dadurch aendert, was dafuer in Kauf genommen wird, wo es geprueft wird.
 | E082 | DORA: vier Kennzahlen, ohne Rollback-Erfassung und ohne Nacharbeit | `E082-dora-ohne-rollback-und-nacharbeit.md` |
 | E083 | Qualitätsrunden statt Katalog-Lückensuche; Wichtigkeit je Frage für AP1 und AP2 | `E083-qualitaetsrunden-und-wichtigkeit-je-frage.md` |
 | E084 | Wichtigkeit je Frage: Ebel 0–3 je Prüfungsteil | `E084-wichtigkeit-ebel-0-3.md` |
+| E085 | Wirkung der Wichtigkeit je Teil (Ziehung, „Nur AP2“, Bereitschaft, Wächter) | `E085-wichtigkeit-wirkung-je-teil.md` |
