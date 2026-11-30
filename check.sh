@@ -190,6 +190,7 @@ billige_guards(){
     4e12_skillpfade \
     4e15_limits \
     4e17_gitriegel \
+    4e18_dora \
     4e13_geheimnisse \
     4e14_veroeffentlichung \
     4f_buildlog \

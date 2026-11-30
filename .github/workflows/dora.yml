@@ -1,0 +1,58 @@
+name: DORA-Bericht
+
+# N42 B4 (30.11.2026, E082): monatlich die DORA-Kennzahlen des Vormonats aus den GitHub-Daten (tools/dora.py, nur
+# lesend). Ausgabe: Job-Summary und EIN Issue je Titel (Label dora; ein vorhandenes, auch geschlossenes, wird nicht
+# erneut angelegt). Von Hand: Monat waehlbar, Issue nur mit Haken - ein Probelauf schreibt sonst nur die Summary.
+on:
+  schedule:
+    - cron: "17 6 1 * *"
+  workflow_dispatch:
+    inputs:
+      monat:
+        description: "Monat JJJJ-MM (leer = Vormonat)"
+        required: false
+        default: ""
+      issue:
+        description: "Issue anlegen"
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  dora:
+    name: DORA-Bericht erstellen
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read        # CI-Laeufe und Jobs lesen
+      pull-requests: read  # gemergte PRs und ihre Commits lesen
+      issues: write        # Bericht als Issue
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Bericht
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MONAT: ${{ inputs.monat }}
+        run: |
+          if [ -n "$MONAT" ]; then wahl=(--monat "$MONAT"); else wahl=(--vormonat); fi
+          python3 tools/dora.py "${wahl[@]}" --aus dora.md --titel-aus titel.txt
+          cat dora.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Issue je Monat
+        if: github.event_name == 'schedule' || inputs.issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create dora --color 1D76DB --description "Monatlicher DORA-Bericht" 2>/dev/null || true
+          titel=$(cat titel.txt)
+          # Liste zuerst in eine Datei: scheitert gh, ist der Schritt rot statt ein zweites Issue anzulegen.
+          gh issue list --label dora --state all --limit 100 --json title --jq '.[].title' > vorhanden.txt
+          if grep -Fxq -- "$titel" vorhanden.txt; then
+            echo "schon vorhanden: $titel"
+          else
+            gh issue create --title "$titel" --label dora --body-file dora.md
+          fi

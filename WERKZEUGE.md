@@ -261,6 +261,8 @@ Werkzeuge: `tools/requirements-werkzeuge.txt` (mit Hashes, `bash tools/einrichte
 
 `tools/offen.py` (27.11.2026, BUILD_LOG 304/311) – Schlusszeile „Damit offen“ aus `aufgaben.json` (`zeile`) und Pruefung (`--pruefe`): der LETZTE BUILD_LOG-Eintrag traegt genau eine solche Zeile als letzte Zeile, gleich der erzeugten; 0 gleich, 1 Abweichung, 2 stumm. `--probe` = elf bekannte Faelle. Waechter 4h (faehrt Probe und Pruefung).
 
+`tools/dora.py` (30.11.2026, N42 B4, E082) – DORA je Monat aus `gh api`, nur lesend: Deploy-Haeufigkeit, Liefertempo, Ausfallquote, Wiederherstellung (ohne Rollbacks und Nacharbeit). `--monat JJJJ-MM` / `--vormonat` / `--aus`; `--probe` = Faelle mit bekannter Antwort, ohne Netz (Waechter 4e18). Workflow `dora.yml` am 1. des Monats: Job-Summary + Issue (Label `dora`).
+
 ### 11.10.2026 – Vorlauf vor dem vollen check.sh (N51 A1)
 `bash tools/vorlauf.sh` ............... vor JEDEM vollen `check.sh`: `einstieg.py --setze`, Stand-Waechter (4e_versionen,
                                      4e2*, 4e2d, 4f_buildlog, 4g, 4g2, 4f_einstieg), Qualitaets-Ratsche ganz, vitest
