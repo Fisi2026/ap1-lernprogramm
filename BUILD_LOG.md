@@ -555,3 +555,17 @@ Suiten freitext 38/38, didaktik 54/54, matrix 31/31. Pool 1487 -> 1473 Fragen + 
 **Modell:** Opus 5.5 (Desktop, gmail, Sitzung aus Sitzung 323) · 7T 3 % -> 5 % · Kontext 77k -> ~340k (Schwellen Start+150k/+250k).
 
 **Damit offen:** Kern-Umbau Wichtigkeit je Frage mit Ebel 0-3 je Teil (E084; M05-Werte stehen in docs/befunde/QUALITAET_M05.md), dann `wichtigkeit` je Frage (Pool-Feld + Waechter, `lernen.ts` Ziehung je Teil, Bereitschafts-Score je Teil, `pruefungsteil` ableiten) · Qualitaetsrunden der uebrigen Module M01-M04, M06-M08 (je Modul ein Chat, M03/M04 in 2-3 Chats; Reihenfolge nach M05 mit dem Nutzer festlegen) · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
+
+## 30.11.2026 (325) - Hotfix: alter Link /lernprogramm_ap1 leitet wieder auf die App (404 -> 301)
+
+**Befund (curl 30.11.):** `https://ap1-lernprogramm.fisi2026lernapp.workers.dev/lernprogramm_ap1` und `/lernprogramm_ap1/` lieferten
+**404**; `/lernprogramm_ap1.html` und `/v2/` leiteten mit 301 auf `/`. Lerner mit dem alten Link `…/lernprogramm_ap1#start` kamen nicht in die App.
+**Ursache:** `neu/sw/plugin.ts` `weiterleitungen(basis)` erzeugte `_redirects` nur mit `/lernprogramm_ap1.html`.
+**Fix:** zwei Zeilen `/lernprogramm_ap1 / 301` und `/lernprogramm_ap1/ / 301` (kein Platzhalter unter `/v2/*`, Test bleibt);
+Test `neu/src/huelle/sw.test.ts` „Weiterleitungen“ erweitert, Gegenprobe ohne Fix rot (1 failed | 21 passed), mit Fix 22/22.
+Bau: nur `v2/_redirects` geaendert. Kein Version-Bump (Nutzer, AskUserQuestion) – bleibt v2.13.3.
+**Weg:** eigener Worktree `hotfix-weiterleitung` (Sitzung aus der A27-Leitung), node_modules per Junction auf den Hauptordner (Lockfiles gleich).
+A27 holt den Commit danach per `gitc.sh nachziehen`.
+**Modell:** Opus 5.5 (Desktop, gmail) · 5h 70 % · 7T 9 %.
+
+**Damit offen:** Kern-Umbau Wichtigkeit je Frage mit Ebel 0-3 je Teil (E084; M05-Werte stehen in docs/befunde/QUALITAET_M05.md), dann `wichtigkeit` je Frage (Pool-Feld + Waechter, `lernen.ts` Ziehung je Teil, Bereitschafts-Score je Teil, `pruefungsteil` ableiten) · Qualitaetsrunden der uebrigen Module M01-M04, M06-M08 (je Modul ein Chat, M03/M04 in 2-3 Chats; Reihenfolge nach M05 mit dem Nutzer festlegen) · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
