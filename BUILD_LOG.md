@@ -590,3 +590,20 @@ A27 holt den Commit danach per `gitc.sh nachziehen`.
 **Modell:** Opus 5.5 (Desktop, web.de) · 5h 1 % -> 11 % · 7T 2 % -> 3 % · Kontext 89k -> ~350k (Schwellen Start+150k/+250k).
 
 **Damit offen:** Q2 M08 umsetzen nach `docs/befunde/QUALITAET_M08.md` (13 loeschen mit `tools/frage_loeschen.py`, 44 aendern, poolweite Nachscans laut „Umsetzungshinweise“, `wichtigkeit.py --setze`, voller check.sh, PR, live pruefen; Version-Bump vorher fragen), danach Q3 M02 (Reihenfolge E086: M02, M01, M07, M06, M04, M03; je Modul ein Chat, M03/M04 in 2-3 Chats) · im naechsten echten Commit nachtragen: Live-Beleg v2.13.3 + v2.14.0 (Buendel `index-BIfEOLDN.js` live = main, 30.11.) · Hotfix live (`/lernprogramm_ap1` = 301 auf `/`) · Dependabot-PRs #10 (wrangler 4.166.0 → 4.168.0) und #11 (jscpd 4.3.0 → 5.4.3, Major – Ratschen-Selbsttest pruefen) pruefen · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
+
+## 30.11.2026 (328) - A28 Q2 Qualitaetsrunde M08 umgesetzt: 12 geloescht, 44 geaendert, 344 neu; Release v2.14.1
+
+**Was:** Umsetzung von `docs/befunde/QUALITAET_M08.md` (Abschnitt „Umsetzung“). 12 Fragen geloescht (`tools/frage_loeschen.py`), 44 korrigiert
+(`tools/opt_ersatz.py`, 158 Einzelersetzungen, Laengenfenster vom Werkzeug geprueft), Gesetzeswortlaut §§ 11, 13, 15, 22 BBiG am 30.11. nachgelesen.
+**Nutzer-Entscheide (AskUserQuestion, E087):** M08-344 nicht loeschen, sondern neu schreiben (test_matrix verlangt >= 25 matrix-Fragen) – als
+Rechtsformen-Matrix · M08-362–367 bleiben AP2/B3 mit AP1 = 0: ein erster Anlauf AP1/A2 fiel im vollen check.sh (validate_pool Gebiet ≠ Soll,
+2 Tagesserie-Tests; `kern/tabellen/gebiete.ts:60-64` legt das Thema seit 04.08. auf B3), danach drei Wege gemessen, A gewaehlt · `bestand.test.ts`
+B3-Untergrenze 103 -> 91 (genehmigte Loeschungen) · Release v2.14.1.
+**Folgen gemessen:** keine Loesch-ID in `pool/sets/`; Stichprobe 3 IDs ersetzt; `fragen-ids.ts` 1461; Pool 1473 -> 1461 Fragen + 9 Faelle;
+`validate_schema` OK, kein CRLF; Suiten freitext 38/38, didaktik 54/54, matrix 31/31, wirtschaft 32/32; `pool_query` zitate/firmen/begriffe/verrat/svg 0;
+`wichtigkeit.py --pruefe` OK 150 bewertet (M08 91/91 = Tabelle, AP1 alle 0); Gebietsblock neu (B3 91).
+**A29 (Belege):** Tags v2.13.3 (f91001f) und v2.14.0 (f6bc083) auf dem Remote; live `app-sw.js?v=f836f27` = `ap1-app-2.14.0-e8d21920` (vor diesem Push);
+`/lernprogramm_ap1` -> 301 auf `/` (curl 30.11.). Dependabot #10 (wrangler) gruen, #11 (jscpd 5.4.3) rot in `check.sh teil pruefung` -> A31.
+**Modell:** Opus 5.5 (Desktop, web.de, Sitzung aus Sitzung 327) · 5h 20 % -> 37 % · 7T 4 % -> 7 % · Kontext 103k -> ~350k (Schwellen Start+150k/+250k gemeldet).
+
+**Damit offen:** Q3 Qualitaetsrunde M02 (124 Fragen) nach E083/E084 wie M05/M08: jede Frage lesen, Befund + Ebel 0-3 je Teil in `docs/befunde/QUALITAET_M02.md`, Loeschliste/Aenderungen per AskUserQuestion vorlegen, dann umsetzen (Reihenfolge E086: M02, M01, M07, M06, M04, M03) · Dependabot-PR #11 (jscpd 4.3.0 -> 5.4.3, Major) ist rot in `check.sh teil pruefung` – Ursache messen (Ratschen-Selbsttest jscpd), beheben oder schliessen; PR #10 (wrangler 4.168.0) ist gruen – uebernehmen · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)

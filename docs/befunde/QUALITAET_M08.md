@@ -101,7 +101,7 @@ Spalten: E1/E2 = Ebel AP1/AP2 · V = Vorschlag (B behalten, Ä ändern, L lösch
 | M08-341 | 0 | 1 | – | – | B | – | Bezug T2-WiSo-01.14 Führungsfähigkeit; mehrfach kooperativ, sauber |
 | M08-342 | 0 | 1 | – | – | B | – | Bezug T2-WiSo-01.14; zuordnung Führungsstile, sauber |
 | M08-343 | 0 | 1 | – | – | B | – | Bezug nicht im Katalog; matrix Blake/Mouton, Quadranten geprüft, gut |
-| M08-344 | 0 | 1 | – | – | L | – | Bezug nicht im Katalog; **Dublette** zu 347 (gleiches 2×2 Können/Wollen, gleiche vier Figuren: eifrige Azubi, erfahrene Leitung, desinteressierte Aushilfe, demotivierte Fachkraft, gleiche Quadranten); Tippfehler „Beforderung“; 347 bleibt (steht in eingabe.stichprobe.ts) |
+| M08-344 | 0 | 3 | – | – | Ä | T2-WiSo-02.03 | **neu geschrieben statt gelöscht** (Nutzer 30.11.: test_matrix verlangt ≥ 25 matrix-Fragen, 344 war die 25.): Dublette zu 347 ersetzt durch Rechtsformen-Matrix (Gründerzahl × Haftung → e.K., OHG, Ein-Personen-GmbH, GmbH mit mehreren Gesellschaftern); Thema Führung → Rechtsformen |
 | M08-345 | 0 | 1 | – | – | B | – | Bezug T2-WiSo-01.14; erklaeren Führungsstil-Empfehlung, sauber |
 | M08-346 | 0 | 2 | – | – | Ä | T2-WiSo-01.12 (Zeitmanagement) | Paar 1 Grammatik „Mitarbeiter mitgestalten die Ziele“ → „Mitarbeiter gestalten die Ziele mit“ |
 | M08-347 | 0 | 1 | – | – | Ä | – | Bezug nicht im Katalog; Will-Skill, gut; erklaerungLang „zürst“ → „zuerst“ (Umlaut-Überkorrektur – poolweit scannen) |
@@ -111,12 +111,12 @@ Spalten: E1/E2 = Ebel AP1/AP2 · V = Vorschlag (B behalten, Ä ändern, L lösch
 | M08-354 | 0 | 2 | – | – | B | T2-WiSo-02.04 | fehlersuche Reihenfolge, genau eine falsche Zeile, gut |
 | M08-355 | 0 | 1 | – | – | Ä | – | Bezug nicht im Katalog; DistrErkl 4 nennt den Aufgabenträger „Ergebnis der späteren Synthese“ – widerspricht der Lösung, er sei eine Analyse-Dimension; „Aufgabenmenge“ ist kein klassisches Kriterium → Distraktoren auf Kosiol: Verrichtung, Objekt, Rang |
 | M08-361 | 1 | 1 | – | – | L | – | Bezug Verkaufsgespräch: Katalog „nicht Bestandteil der schriftlichen Prüfung“; **Reihenfolge nicht eindeutig:** „Verhaltensmaßnahmen in Verkaufssituationen“ als Schritt 3 beliebig; „Angebotsvergleich mit Konkurrenz“ macht der Käufer, nicht der Anbieter |
-| M08-362 | 1 | 2 | – | – | B | T1-07.01 Vertragsbestandteile; T2-01.02 BGB/HGB | Freizeichnungsklauseln, gut |
-| M08-363 | 1 | 2 | – | – | B | T1-07.01; T2-01.02 | Bindefristen § 147 BGB, sauber |
-| M08-364 | 1 | 2 | – | – | B | T1-07.01; T2-01.02 | Anfrage unverbindlich, sauber |
-| M08-365 | 1 | 2 | – | – | B | T1-07.01; T2-01.02 | Antrag/Annahmefrist, sauber |
-| M08-366 | 1 | 2 | – | – | Ä | T1-07.01; T2-01.02 | erklaerungLang „Wer das Angebot abändert annimmt“ → „Wer das Angebot mit Änderungen annimmt“ (§ 150 Abs. 2 BGB) |
-| M08-367 | 1 | 2 | – | – | B | T1-07.01; T2-01.02 | freibleibend, gut |
+| M08-362 | 0 | 2 | – | – | B | T1-07.01 Vertragsbestandteile; T2-01.02 BGB/HGB | Freizeichnungsklauseln, gut |
+| M08-363 | 0 | 2 | – | – | B | T1-07.01; T2-01.02 | Bindefristen § 147 BGB, sauber |
+| M08-364 | 0 | 2 | – | – | B | T1-07.01; T2-01.02 | Anfrage unverbindlich, sauber |
+| M08-365 | 0 | 2 | – | – | B | T1-07.01; T2-01.02 | Antrag/Annahmefrist, sauber |
+| M08-366 | 0 | 2 | – | – | Ä | T1-07.01; T2-01.02 | erklaerungLang „Wer das Angebot abändert annimmt“ → „Wer das Angebot mit Änderungen annimmt“ (§ 150 Abs. 2 BGB) |
+| M08-367 | 0 | 2 | – | – | B | T1-07.01; T2-01.02 | freibleibend, gut |
 | M08-601 | 0 | 3 | – | – | Ä | T2-WiSo-01.01 | Fall gut (Anwendung zu 105); Merke „Kündigung wäre anfechtbar … Schadensersatz“ – sie ist unwirksam; Weg über den Schlichtungsausschuss der Kammer (§ 111 Abs. 2 ArbGG) |
 | M08-602 | 0 | 3 | – | – | B | T2-WiSo-01.05 | § 622 BGB, gut |
 | M08-603 | 0 | 3 | – | – | Ä | T2-WiSo-01.05 | § 623 BGB richtig (auch nach BEG IV Schriftform); Stamm „bringt … an einen Konkurrenten weiter“ → „gibt … weiter“ |
@@ -135,7 +135,7 @@ Spalten: E1/E2 = Ebel AP1/AP2 · V = Vorschlag (B behalten, Ä ändern, L lösch
 | M08-616 | 0 | 2 | – | – | L | T2-WiSo-01.08 | **mehrdeutige Ziele** („Flächentarifvertrag“ neben „Flächentarifvertrag (typischerweise)“); Dublette zu 615/204; erklaerungLang „gilt für ALLE Metallbetriebe der Region“ falsch |
 | M08-700 | 0 | 3 | – | – | Ä | T2-WiSo-01.01 | Option 1 „schriftlich niederzulegen“ → „schriftlich oder in Textform festzuhalten“ (§ 11 BBiG seit 1.8.2024), Erklärung angleichen |
 | M08-701 | 0 | 3 | – | – | B | T2-WiSo-01.08 | mehrfach Tarifvertrag, gut; Bezugsfrage für 107 |
-| M08-702 | 0 | 3 | – | – | B | T2-WiSo-01.01 | mehrfach Beendigung Ausbildung, gut (Option 2 „elektronische Form ausgeschlossen“: Wortlaut § 22 Abs. 3 BBiG beim Umsetzen nachlesen) |
+| M08-702 | 0 | 3 | – | – | B | T2-WiSo-01.01 | mehrfach Beendigung Ausbildung, gut (Option 2 „elektronische Form ausgeschlossen“: Wortlaut § 22 Abs. 3 BBiG am 30.11. nachgelesen: „die elektronische Form ist ausgeschlossen“ – stimmt) |
 | M08-703 | 0 | 2 | – | – | B | T2-WiSo-01.07 | mehrfach BR/JAV, gut; Bezugsfrage für 106 |
 <!-- BEWERTUNG-ENDE -->
 
@@ -155,3 +155,27 @@ Werkzeug: `tools/frage_loeschen.py` (aus A26).
   („zürst“), Firmen ohne Umlaut („Praezision“), „gilt für alle … der Branche“ beim Tarifvertrag, „Krankenhäuser“ als
   JArbSchG-Ausnahme, verwaiste Merke-Firmen.
 - Danach `python3 tools/wichtigkeit.py --setze docs/befunde/QUALITAET_M08.md` (für Katalog „–“ ggf. `--begriff`).
+
+## Umsetzung (30.11., BUILD_LOG 328)
+
+- Gelöscht (12) mit `tools/frage_loeschen.py`: 004, 005, 009, 102, 106, 107, 201, 307, 326, 337, 361, 616 (`git diff` nach dem Schnitt:
+  nur Löschzeilen, 347). Stichprobe ersetzt: konsole 307→M04-978, 326→M04-590; mc 107→M08-001; `fragen-ids.ts` neu (1461).
+- **344 nicht gelöscht, sondern neu geschrieben** (Nutzer, AskUserQuestion): `tests/test_matrix.js:28` verlangt ≥ 25 matrix-Fragen,
+  344 war die 25. Neu: Rechtsformen-Matrix (Zahl der Gründer × Haftung → e.K., OHG, Ein-Personen-GmbH, GmbH mit mehreren
+  Gesellschaftern), Thema Führung → Rechtsformen (Nutzer-Wahl, E2 3 statt 1), Schwierigkeit 2.
+- Geändert (44) mit `tools/opt_ersatz.py` (Felder, Optionen, Teilstrings im Frageblock; Längenfenster für 101, 113, 355, 700 vom
+  Werkzeug geprüft). Gesetzesstände am Wortlaut (gesetze-im-internet.de, 30.11.): § 11 Abs. 1 BBiG „in Textform abzufassen“;
+  § 13 Satz 2 Nr. 7 „schriftlichen oder elektronischen Ausbildungsnachweis“; § 15 Abs. 2 Nr. 1 „notwendigen Wegezeiten zwischen
+  Berufsschule und Ausbildungsstätte“, Nr. 2 langer Berufsschultag mit der durchschnittlichen täglichen Ausbildungszeit;
+  § 22 Abs. 3 „die elektronische Form ist ausgeschlossen“ (702 stimmt, bleibt B).
+- **362–367 bleiben AP2/B3, AP1 = 0** (Nutzer, AskUserQuestion, nach zwei Messrunden): Die Tabelle gab AP1 = 1 (T1-07.01),
+  `wichtigkeit.py` lehnte das nach E085 Regel 3 ab. Eine Umstellung auf AP1/A2 wurde gebaut und vom vollen `check.sh` verworfen:
+  `neu/src/kern/tabellen/gebiete.ts:60-64` legt das Thema seit 04.08. auf B3 (Katalog: Vertragsanbahnung nicht in AP1). Fachlich:
+  die AP1-Stelle „Angebote … einholen und bewerten“ (OCR Z. 618–627) meint den Angebotsvergleich (M02); die BGB-Bindung (§§ 145–150)
+  führt der AP2-Katalog ausdrücklich (T2-01.02 BGB/HGB). E1 in der Tabelle daher 0 (E087 Punkt 1).
+- `wichtigkeit` gesetzt: 91 von 91 (AP1 0/1/2/3 = 91/0/0/0, AP2 = 0/7/44/40, gleich der Tabelle); Begriff ohne Katalog per
+  `--begriff` für 309, 341–343, 345, 347, 355.
+- Nachscans (ganze Frage-Objekte, alle Pool-Dateien): „schriftlich“ beim Ausbildungsvertrag/Berichtsheft 0 · Umlaut-Überkorrektur
+  (eü/aü/zürst) 0 · „Praezision“ 0 · „Krankenhäuser“ als JArbSchG-Ausnahme 0 (zwei Treffer M01-703/M06-203 themenfremd) ·
+  „gilt für alle … Branche/Region“: nur M08-615 (Lücke „Ein ___ gilt für alle Betriebe einer Branche“ = Geltungsbereich des
+  Flächentarifvertrags – vorgelegt, nicht geändert) · Kursdateien/Spickzettel ohne Fund.
