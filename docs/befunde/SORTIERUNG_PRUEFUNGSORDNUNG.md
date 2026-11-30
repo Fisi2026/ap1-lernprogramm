@@ -22,15 +22,15 @@ geschriebene Zahl ist eine Behauptung, kein Messwert.** Der Block unten erzeugt
 
 | Code | Prüfungsteil | Gebiet / Prüfungsbereich | Fragen | Anteil an AP1 |
 |---|---|---|---|---|
-| A1 | AP1 | Kundenbedarfe ermitteln | 174 | 14.49 % |
-| A2 | AP1 | Hard- und Software auswählen & beschaffen | 267 | 22.23 % |
-| A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 482 | 40.13 % |
+| A1 | AP1 | Kundenbedarfe ermitteln | 173 | 14.42 % |
+| A2 | AP1 | Hard- und Software auswählen & beschaffen | 267 | 22.25 % |
+| A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 482 | 40.17 % |
 | A4 | AP1 | Kunden und Kundinnen einweisen | 69 | 5.75 % |
-| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 209 | 17.40 % |
+| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 209 | 17.42 % |
 | B1 | AP2 | Konzeption und Administration von IT-Systemen | 10 | — |
 | B2 | AP2 | Analyse und Entwicklung von Netzwerken | 150 | — |
 | B3 | AP2 | Wirtschafts- und Sozialkunde | 91 | — |
-| | | **Nenner AP1 (A1–A5)** | **1201** | 100 % |
+| | | **Nenner AP1 (A1–A5)** | **1200** | 100 % |
 
 **Ohne Gebiet (so gewollt):** 9 — die Fälle FALL-01, FALL-02, FALL-03, FALL-04, FALL-05, FALL-06, FALL-07, FALL-08, FALL-09.
 
@@ -88,13 +88,13 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 
 ## Zuordnung: Feinthema -> Gebiet (mit alter Herkunft Modul)
 
-### A1 – Kundenbedarfe ermitteln (AP1, 174 Fragen)
+### A1 – Kundenbedarfe ermitteln (AP1, 173 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
 | Machbarkeit & Kalkulation | M01 | 10 |
 | Projektmerkmale & Meilensteine | M01 | 9 |
-| Risiko & Stakeholder | M01 | 17 |
+| Risiko & Stakeholder | M01 | 16 |
 | SMART-Ziele | M01 | 8 |
 | Scrum & Wasserfall | M01 | 7 |
 | Teambildung & Reflexion | M01 | 12 |

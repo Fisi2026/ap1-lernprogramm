@@ -82,7 +82,7 @@ describe("Der Statistik-Schirm", () => {
       version: 1,
       statistik: {
         M01: { richtig: 9, gesamt: 10 },
-        "T:M01:Netzplan & Puffer": { richtig: 9, gesamt: 10 },
+        "T:M01:Machbarkeit & Kalkulation": { richtig: 9, gesamt: 10 },
       },
     }));
     const nutzer = userEvent.setup({ delay: null });
@@ -92,7 +92,7 @@ describe("Der Statistik-Schirm", () => {
     /* Ein Gebiet hat jetzt einen Wert, die anderen nicht — und das steht auch so da. */
     expect(screen.getAllByText(/%\s·\s10/).length).toBeGreaterThan(0);
     expect(screen.getByText(/1 Themen/)).toBeTruthy();
-    expect(screen.getAllByText("noch keine Antwort")).toHaveLength(1);   // AP2: Netzplan ist AP1-Stoff
+    expect(screen.getAllByText("noch keine Antwort")).toHaveLength(1);   // AP2: Machbarkeit ist AP1-Stoff (ap2 = 0, QUALITAET_M01.md)
   });
 });
 

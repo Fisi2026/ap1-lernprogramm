@@ -2,6 +2,11 @@
   {
     "id": "M01-734",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.03 KI-Unterstützung"
+    },
     "modul": "M01",
     "thema": "KI im Störungsmanagement",
     "gebiet": "A5",
@@ -28,12 +33,17 @@
   {
     "id": "M01-735",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.03 KI-Unterstützung"
+    },
     "modul": "M01",
     "thema": "KI im Störungsmanagement",
     "gebiet": "A5",
     "typ": "mehrfach",
     "schwierigkeit": 3,
-    "frage": "Welche Voraussetzungen müssen erfüllt sein, damit KI sinnvoll im First-/Second-Level-Support (z.B. bei Bad Neustädter Servicecenter) eingesetzt werden kann? (Mehrere Antworten richtig)",
+    "frage": "Welche Voraussetzungen müssen erfüllt sein, damit KI sinnvoll im First-/Second-Level-Support eines Servicecenters eingesetzt werden kann? (Mehrere Antworten richtig)",
     "optionen": [
       "Eine gepflegte, aktualisierte Wissensdatenbank mit häufigen Problemen und bewährten Lösungen",
       "Hohe Datenqualität und Konsistenz in den Trainingsquellen (FAQ, Tickets, Handbücher)",
@@ -55,7 +65,7 @@
       "Falsch: KI unterstützt, ersetzt aber die menschliche Eskalation nicht – komplexe/unbekannte Fälle müssen an Fachkräfte übergeben werden."
     ],
     "erklaerungKurz": "KI im Support braucht Wissensgrundlage, saubere Daten, klare Grenzen und Datenschutz – alles essentiell für sichere Nutzung.",
-    "erklaerungLang": "Damit KI-Assistenten im First-Level-Support effektiv und sicher arbeiten, sind mehrere Faktoren notwendig: (1) Eine zuverlässige, gepflegte Wissensdatenbank (KB), die regelmäßig aktualisiert wird – ohne diese würde die KI \"blind\" arbeiten. (2) Hohe Datenqualität in Trainingsdaten (FAQ, Ticketsystem, Handbücher), denn \"Müll rein, Müll raus\". (3) Klare Eskalationsregeln: Die KI muss wissen, wann sie unsicher ist und an einen Techniker übergeben muss (Confidence-Schwellwert, unbekannte Kategorien). (4) Datenschutz: Bei Bad Neustädter Servicecenter könnte es um Kundendaten gehen – diese dürfen nicht in öffentliche KI-APIs (wie OpenAI) hochgeladen werden, sondern müssen lokal/intern verarbeitet werden. Alle vier Punkte sind notwendig.",
+    "erklaerungLang": "Damit KI-Assistenten im First-Level-Support effektiv und sicher arbeiten, sind mehrere Faktoren notwendig: (1) Eine zuverlässige, gepflegte Wissensdatenbank (KB), die regelmäßig aktualisiert wird – ohne diese würde die KI \"blind\" arbeiten. (2) Hohe Datenqualität in Trainingsdaten (FAQ, Ticketsystem, Handbücher), denn \"Müll rein, Müll raus\". (3) Klare Eskalationsregeln: Die KI muss wissen, wann sie unsicher ist und an einen Techniker übergeben muss (Confidence-Schwellwert, unbekannte Kategorien). (4) Datenschutz: Im Servicecenter geht es um Kundendaten – personenbezogene Daten gehen nur mit Auftragsverarbeitungsvertrag und nach Datenminimierung an einen externen KI-Dienst, sonst werden sie intern verarbeitet. Alle vier Punkte sind notwendig.",
     "verweis": "Modul 01, Abschnitt 1.3 – KI im Störungsmanagement – Rahmenbedingungen"
   },
   {

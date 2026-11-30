@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.14.3
+
+- Projektmanagement (M01) geprüft: 153 Fragen nach Wichtigkeit je Prüfungsteil bewertet, eine doppelte Frage zur Machbarkeit entfernt, 32 Fragen korrigiert (u. a. Toleranz bei Kostenabweichungen, Maßnahmentypen der Risikoanalyse, vier Dimensionen der Machbarkeit, Datenschutz bei KI im Support)
+- Lernunterlage 1.2 ergänzt: magisches Dreieck (Umfang – Zeit – Kosten) und Aufwand-Nutzen-Matrix (Quick Win, strategisches Projekt, Lückenfüller, vermeiden); Spickzettel ebenso
+- Umlaute in vier Fragen aus M03, M05 und M07 berichtigt
+
 ## v2.14.2
 
 - Kundenberatung, Kommunikation und Marketing (Modul 02) überarbeitet: 10 doppelte oder fehlerhafte Fragen entfernt, 19 Fragen korrigiert – unter anderem Bezugskalkulation, aktuelle Partnerprogramme und Distributoren, „business days“ als Arbeitstage Montag bis Freitag
