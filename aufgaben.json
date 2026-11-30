@@ -15,9 +15,15 @@
   },
   {
    "id": "A28",
-   "titel": "Qualitaetsrunden der uebrigen Module M01-M04, M06-M08 (je Modul ein Chat, M03/M04 in 2-3 Chats; Reihenfolge nach M05 mit dem Nutzer festlegen)",
+   "titel": "Q2 M08 umsetzen nach `docs/befunde/QUALITAET_M08.md` (13 loeschen mit `tools/frage_loeschen.py`, 44 aendern, poolweite Nachscans laut „Umsetzungshinweise“, `wichtigkeit.py --setze`, voller check.sh, PR, live pruefen; Version-Bump vorher fragen), danach Q3 M02 (Reihenfolge E086: M02, M01, M07, M06, M04, M03; je Modul ein Chat, M03/M04 in 2-3 Chats)",
    "status": "offen",
-   "beleg": "BUILD_LOG 323, E083"
+   "beleg": "BUILD_LOG 327"
+  },
+  {
+   "id": "A29",
+   "titel": "im naechsten echten Commit nachtragen: Live-Beleg v2.13.3 + v2.14.0 (Buendel `index-BIfEOLDN.js` live = main, 30.11.) · Hotfix live (`/lernprogramm_ap1` = 301 auf `/`) · Dependabot-PRs #10 (wrangler 4.166.0 → 4.168.0) und #11 (jscpd 4.3.0 → 5.4.3, Major – Ratschen-Selbsttest pruefen) pruefen",
+   "status": "offen",
+   "beleg": "BUILD_LOG 327"
   },
   {
    "id": "A23",
