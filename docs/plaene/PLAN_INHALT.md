@@ -79,4 +79,5 @@ Bis zum Kern-Umbau (A27) stehen die Werte nur in der Befunddatei, nicht im Pool.
 | Q1 | M05 | 73 → 59 | erledigt 30.11. (14 gelöscht, 10 geändert; Skala Ebel 0–3, E084; `docs/befunde/QUALITAET_M05.md`) |
 | Q2 | M08 | 103 → 91 | erledigt 30.11. (12 gelöscht, 44 geändert, 344 neu als Rechtsformen-Matrix, Wichtigkeit 91/91; `docs/befunde/QUALITAET_M08.md`, BUILD_LOG 328) |
 | Q3 | M02 | 124 → 115 | erledigt 30.11. (10 gelöscht, 19 geändert, M02-031 neu als Stufe-2-Frage Kommunikationsmodelle (E087), Wichtigkeit 115/115; `docs/befunde/QUALITAET_M02.md`, BUILD_LOG 329) |
-| Q4–Q8 | M01, M07, M06, M04, M03 | 154/179/232/285/337 | Reihenfolge nach Größe (E086) |
+| Q4 | M01 | 154 → 153 | erledigt 30.11. (016 gelöscht, 32 geändert, Kurs 1.2 magisches Dreieck + Aufwand-Nutzen-Matrix, Wichtigkeit 153/153; `docs/befunde/QUALITAET_M01.md`, BUILD_LOG 331) |
+| Q5–Q8 | M07, M06, M04, M03 | 179/232/285/337 | Reihenfolge nach Größe (E086) |

@@ -2,6 +2,11 @@
   {
     "id": "M01-001",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Projektmerkmale"
+    },
     "modul": "M01",
     "thema": "Projektmerkmale & Meilensteine",
     "gebiet": "A1",
@@ -28,6 +33,11 @@
   {
     "id": "M01-002",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 kritischer Weg"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -56,6 +66,11 @@
   {
     "id": "M01-003",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -89,6 +104,11 @@
   {
     "id": "M01-004",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 SMART"
+    },
     "modul": "M01",
     "thema": "SMART-Ziele",
     "gebiet": "A1",
@@ -108,13 +128,18 @@
       "Attraktivität ist gegeben: ein stabiles Netzwerk wird vom Team akzeptiert.",
       "Realismus ist gegeben: Verfügbarkeit ist technisch erreichbar."
     ],
-    "erklaerungKurz": "'Verbessern' ist unspezifisch. Ein SMART-Ziel muss messbar sein, z. B. '99,9 % Verfügbarkeit innerhalb von 6 Monaten'. Ohne Zahlenwert ist Erfolg nicht überprüfbar.",
+    "erklaerungKurz": "'Verbessern' ist nicht messbar. Ein SMART-Ziel muss messbar sein, z. B. '99,9 % Verfügbarkeit innerhalb von 6 Monaten'. Ohne Zahlenwert ist Erfolg nicht überprüfbar.",
     "erklaerungLang": "SMART-Ziele müssen messbar und terminiert sein – nur dann lässt sich Erfolg objektiv prüfen.\n• „Verbessern\" ist subjektiv: niemand kann eindeutig sagen, ob es erreicht wurde.\n• Besser: „99,9 % Netzwerk-Verfügbarkeit (Uptime) bis 30.09.2026 erreichen\".\n• Das M steht für Messbar (Zielwert + Messgröße), das T für Terminiert (fester Stichtag).\nMerke: Ohne Zahl und Datum ist ein Ziel nur ein Wunsch.",
     "verweis": "Modul 01, Abschnitt 1.1 – SMART-Prinzip für Ziele"
   },
   {
     "id": "M01-005",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Wasserfall/Scrum"
+    },
     "modul": "M01",
     "thema": "Scrum & Wasserfall",
     "gebiet": "A1",
@@ -154,6 +179,11 @@
   {
     "id": "M01-006",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Teambildung"
+    },
     "modul": "M01",
     "thema": "Teambildung & Reflexion",
     "gebiet": "A1",
@@ -188,13 +218,18 @@
   {
     "id": "M01-007",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.02 Risikoanalyse"
+    },
     "modul": "M01",
     "thema": "Risiko & Stakeholder",
     "gebiet": "A1",
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Ein IT-Sicherheitsprojekt hat folgende Risiken identifiziert: R1 (Ausfall eines Schlüssel-Mitarbeiters, E=2, S=5, Prio=10) und R2 (Verzögerung bei Hardware-Lieferung, E=3, S=4, Prio=12). Benennen Sie für jedes Risiko eine geeignete Maßnahme und ihren Maßnahmentyp (Vermeiden, Vermindern, Übertragen, Akzeptieren).",
-    "musterloesung": "R1 (E=2, S=5, Prio=10): Maßnahme 'Wissenstransfer und Dokumentation etablieren, Vertretungsregelung definieren' – Maßnahmentyp: Vermindern (die Schadenshöhe S sinkt, weil Wissen verteilt ist und eine Vertretung einspringen kann; der Ausfall selbst — also E — lässt sich dadurch nicht verhindern). R2 (E=3, S=4, Prio=12): Maßnahme 'Zweiter Lieferant als Backup suchen, früher bestellen' – Maßnahmentyp: Vermindern oder Vermeiden (Verminderung der Eintrittswahrscheinlichkeit E durch frühzeitige Bestellung und Backup-Quelle).",
+    "musterloesung": "R1 (E=2, S=5, Prio=10): Maßnahme 'Wissenstransfer und Dokumentation etablieren, Vertretungsregelung definieren' – Maßnahmentyp: Vermindern (die Schadenshöhe S sinkt, weil Wissen verteilt ist und eine Vertretung einspringen kann; der Ausfall selbst — also E — lässt sich dadurch nicht verhindern). R2 (E=3, S=4, Prio=12): Maßnahme 'Zweiter Lieferant als Backup suchen, früher bestellen' – Maßnahmentyp: Vermindern (Verminderung der Eintrittswahrscheinlichkeit E durch frühzeitige Bestellung und Backup-Quelle).",
     "erklaerungKurz": "R1 hat extreme Schadenshöhe (S=5, Projektausfall), daher Maßnahmen zur Verminderung. R2 hat mittlere Priorität und kann durch Planung und Ausweichoptionen gemindert werden.",
     "erklaerungLang": "Risiko = Eintrittswahrscheinlichkeit (E) × Schadensausmaß (S).\n• R1: niedrige Wahrscheinlichkeit (2), aber katastrophaler Schaden (5) → Verminderung (Dokumentation, Wissenstransfer, Vertretung).\n• R2: höhere Wahrscheinlichkeit (3), moderater Schaden (4) → frühe Bestellung und Lieferanten-Backup senken die Wahrscheinlichkeit.\nMerke: Beide Maßnahmen sind präventiv – sie setzen an, bevor das Risiko eintritt.",
     "verweis": "Modul 01, Abschnitt 1.2 – Risikoanalyse und Maßnahmentypen",
@@ -223,6 +258,11 @@
   {
     "id": "M01-008",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.02 Vor-/Nachkalkulation"
+    },
     "modul": "M01",
     "thema": "Machbarkeit & Kalkulation",
     "gebiet": "A1",
@@ -231,8 +271,8 @@
     "rechner": true,
     "frage": "Die Tannbergs Buchhandel KG kalkuliert ein Datenmigrationsprojekt: Vorkalkulation: 120 Std. à 80 €/Std. = 9.600 €. Nachkalkulation: tatsächlich 130 Std. à 80 €/Std. = 10.400 €. Bewerten Sie die Abweichung und geben Sie zwei mögliche Ursachen an.",
     "musterloesung": "Abweichung: 10.400 € − 9.600 € = +800 € (8,3 % über Budget). Die Schätzung war zu optimistisch. Mögliche Ursachen: (1) Datenqualität/Altlasten waren schlechter als erwartet, Reinigung dauerte länger; (2) Unvorhergesehene Kompatibilitätsprobleme bei der Migration, zusätzliche Tests nötig. Lehre: Datenanalyse im Vorfeld intensivieren, Puffer für komplexe Daten einplanen.",
-    "erklaerungKurz": "Die tatsächliche Arbeit war 10 Stunden aufwändiger. Eine 8,3%-ige Überschreitung ist üblich, lässt aber auf Schätzfehler schließen.",
-    "erklaerungLang": "Der Vergleich von Vor- und Nachkalkulation zeigt, wie gut geschätzt wurde.\n• Eine Abweichung von 8,3 % ist noch akzeptabel (unter 10 %).\n• Sie deutet auf unterschätzte Komplexität hin – typisch bei Datenmigrationen, die versteckte Inkonsistenzen offenlegen.\n• Besser: erst eine explorative Phase, Datenvolumen und -struktur analysieren, 10–15 % Puffer für Altlasten einplanen.\nMerke: Kleine Abweichungen sind normal; wichtig ist, die Ursache zu verstehen.",
+    "erklaerungKurz": "Die tatsächliche Arbeit war 10 Stunden aufwändiger. Eine Überschreitung um 8,3 % liegt über der Faustregel von etwa 5 % und deutet auf Schätzfehler hin.",
+    "erklaerungLang": "Der Vergleich von Vor- und Nachkalkulation zeigt, wie gut geschätzt wurde.\n• Eine Abweichung von 8,3 % liegt über der Faustregel (bis etwa 5 % gelten als tolerierbar, Modul 07, Abschnitt 7.7) – die Ursache gehört in die Lessons Learned.\n• Sie deutet auf unterschätzte Komplexität hin – typisch bei Datenmigrationen, die versteckte Inkonsistenzen offenlegen.\n• Besser: erst eine explorative Phase, Datenvolumen und -struktur analysieren, 10–15 % Puffer für Altlasten einplanen.\nMerke: Kleine Abweichungen sind normal; wichtig ist, die Ursache zu verstehen.",
     "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
     "schluesselbegriffe": {
       "pflicht": [
@@ -262,6 +302,11 @@
   {
     "id": "M01-009",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.02 Stakeholder"
+    },
     "modul": "M01",
     "thema": "Risiko & Stakeholder",
     "gebiet": "A1",
@@ -288,6 +333,11 @@
   {
     "id": "M01-010",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 Support-Level"
+    },
     "modul": "M01",
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
@@ -302,7 +352,7 @@
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
-      "L1 hat zu viel Zeit investiert; klare Eskalationskriterien sind besser.",
+      "L1 soll nicht weitersuchen, wenn Spezialwissen (hier SSO) nötig ist – dann wird eskaliert.",
       "",
       "Häufig bedeutet nicht 'einfach' – SSO-Probleme erfordern spezialisiertes Wissen.",
       "Nach 10 Minuten liegt die Eskalation im üblichen Fenster von 15–30 Minuten; 2 Stunden wären unnötige Verzögerung."
@@ -314,6 +364,11 @@
   {
     "id": "M01-011",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Gantt"
+    },
     "modul": "M01",
     "thema": "Gantt & PSP",
     "gebiet": "A5",
@@ -340,6 +395,11 @@
   {
     "id": "M01-012",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 kritischer Weg"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -376,6 +436,11 @@
   {
     "id": "M01-013",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Reflektionsmethoden"
+    },
     "modul": "M01",
     "thema": "Teambildung & Reflexion",
     "gebiet": "A1",
@@ -414,6 +479,11 @@
   {
     "id": "M01-014",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 Support"
+    },
     "modul": "M01",
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
@@ -440,6 +510,11 @@
   {
     "id": "M01-015",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 Ticketsystem"
+    },
     "modul": "M01",
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
@@ -476,38 +551,17 @@
       }
     ],
     "erklaerungKurz": "Priorität ergibt sich aus Dringlichkeit × Auswirkung. Hohe Dringlichkeit + hohe Auswirkung = höchste Priorität und sofortige Bearbeitung.",
-    "erklaerungLang": "Die Prioritätsmatrix kombiniert zwei Dimensionen.\n• Dringlichkeit (Urgency): Wie zeitkritisch ist das Problem?\n• Auswirkung (Impact): Wie viele Nutzer sind betroffen, wie groß der Schaden?\n• System down + unternehmensweite Auswirkung (alle Nutzer) → sofortige Eskalation zu L3, Rund-um-die-Uhr-Support.\n• Kosmetisches Problem (niedrig) + einzelner Nutzer (niedrig) → kann warten.\nMerke: Erst Dringlichkeit und Auswirkung einzeln bewerten, dann kombinieren.",
+    "erklaerungLang": "Die Prioritätsmatrix kombiniert zwei Dimensionen.\n• Dringlichkeit (Urgency): Wie zeitkritisch ist das Problem?\n• Auswirkung (Impact): Wie viele Nutzer sind betroffen, wie groß der Schaden?\n• System down + unternehmensweite Auswirkung (alle Nutzer) → höchste Priorität: sofortige Bearbeitung, ggf. als Major Incident. Die Priorität bestimmt die Reihenfolge, nicht die Support-Stufe.\n• Kosmetisches Problem (niedrig) + einzelner Nutzer (niedrig) → kann warten.\nMerke: Erst Dringlichkeit und Auswirkung einzeln bewerten, dann kombinieren.",
     "verweis": "Modul 01, Abschnitt 1.3 – Ticketsystem und Priorisierung"
-  },
-  {
-    "id": "M01-016",
-    "pruefungsteil": "AP1",
-    "modul": "M01",
-    "thema": "Machbarkeit & Kalkulation",
-    "gebiet": "A1",
-    "typ": "mc",
-    "schwierigkeit": 3,
-    "frage": "Die Weissger Sanitärtechnik GmbH plant ein großes ERP-Migrationsprojekt. Eine Machbarkeitsanalyse zeigt: technisch umsetzbar, wirtschaftlich rentabel (ROI 18 % p.a.), aber der Betriebsrat lehnt die Implementierung ab (Befürchtung von Massenentlassungen). Welche Dimension der Machbarkeitsanalyse ist hier kritisch?",
-    "optionen": [
-      "Technische Machbarkeit",
-      "Wirtschaftliche Machbarkeit",
-      "Organisatorische Machbarkeit",
-      "Rechtliche/zeitliche Machbarkeit"
-    ],
-    "loesungIndex": 2,
-    "distraktorErklaerungen": [
-      "Technisch ist das Projekt umsetzbar.",
-      "Wirtschaftlich ist der ROI positiv.",
-      "",
-      "Zeitlich und rechtlich sind keine Hindernisse genannt."
-    ],
-    "erklaerungKurz": "Die Organisatorische Machbarkeit prüft, ob die Organisation das Projekt tragen kann (Ressourcen, Know-how, Akzeptanz). Ein Betriebsrat-Veto ist ein organisatorisches Hindernis.",
-    "erklaerungLang": "Die Machbarkeitsanalyse hat vier Dimensionen; hier scheitert die organisatorische.\n• Der Betriebsrat ist ein mächtiger interner Stakeholder – ein Veto kann das Projekt stoppen.\n• Das Management hätte Bedenken vorab durch Dialog, Schulung und Zusicherungen ausräumen müssen.\n• Ein technisch und wirtschaftlich sauberes Projekt kann organisatorisch scheitern, wenn nicht alle Beteiligten mitgenommen werden.\nMerke: Betriebsrat früh einbinden, Ängste ernst nehmen, Change Management verstärken.",
-    "verweis": "Modul 01, Abschnitt 1.2 – Machbarkeitsanalyse"
   },
   {
     "id": "M01-017",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Projektmerkmale"
+    },
     "modul": "M01",
     "thema": "Projektmerkmale & Meilensteine",
     "gebiet": "A1",
@@ -534,6 +588,11 @@
   {
     "id": "M01-018",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Projektmerkmale"
+    },
     "modul": "M01",
     "thema": "Projektmerkmale & Meilensteine",
     "gebiet": "A1",
@@ -585,6 +644,11 @@
   {
     "id": "M01-019",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 SMART"
+    },
     "modul": "M01",
     "thema": "SMART-Ziele",
     "gebiet": "A1",
@@ -611,6 +675,11 @@
   {
     "id": "M01-020",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 SMART"
+    },
     "modul": "M01",
     "thema": "SMART-Ziele",
     "gebiet": "A1",
@@ -645,6 +714,11 @@
   {
     "id": "M01-021",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.02 Stakeholder"
+    },
     "modul": "M01",
     "thema": "Risiko & Stakeholder",
     "gebiet": "A1",
@@ -671,6 +745,11 @@
   {
     "id": "M01-022",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.02 Risikoanalyse"
+    },
     "modul": "M01",
     "thema": "Risiko & Stakeholder",
     "gebiet": "A1",
@@ -697,6 +776,11 @@
   {
     "id": "M01-023",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.02 Vor-/Nachkalkulation"
+    },
     "modul": "M01",
     "thema": "Machbarkeit & Kalkulation",
     "gebiet": "A1",
@@ -723,6 +807,11 @@
   {
     "id": "M01-024",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.02 Machbarkeit"
+    },
     "modul": "M01",
     "thema": "Machbarkeit & Kalkulation",
     "gebiet": "A1",
@@ -739,12 +828,12 @@
         "Steht der erwartete Nutzen in einem vertretbaren Verhältnis zu den Kosten?"
       ],
       [
-        "Terminliche Machbarkeit",
+        "Zeitliche Machbarkeit",
         "Reicht die verfügbare Zeit bis zum gewünschten Termin aus?"
       ],
       [
-        "Personelle Machbarkeit",
-        "Sind genügend Mitarbeiter mit der nötigen Qualifikation verfügbar?"
+        "Organisatorische Machbarkeit",
+        "Sind Mitarbeiter mit dem nötigen Know-how frei, und passt das Vorhaben in die Abläufe?"
       ],
       [
         "Rechtliche Machbarkeit",
@@ -754,13 +843,18 @@
     "extra": [
       "Wie soll das Ergebnis nach Abschluss vermarktet werden?"
     ],
-    "erklaerungKurz": "Die Machbarkeitsprüfung fragt vor dem Projektstart aus fünf Richtungen, ob das Vorhaben überhaupt durchführbar ist: technisch, wirtschaftlich, terminlich, personell und rechtlich.",
-    "erklaerungLang": "Die Machbarkeitsstudie klärt vor der Entscheidung über ein Projekt, ob es sich überhaupt durchführen lässt – und zwar aus mehreren Richtungen gleichzeitig.\n• Technisch: Gibt es die nötige Hard- und Software, und beherrscht sie die geforderte Leistung?\n• Wirtschaftlich: Lohnt sich das Vorhaben, wenn man Kosten und erwarteten Nutzen gegenüberstellt?\n• Terminlich: Ist der Wunschtermin einzuhalten, oder kollidiert er mit anderen Vorhaben?\n• Personell: Sind Mitarbeiter mit der passenden Qualifikation im nötigen Umfang frei?\n• Rechtlich: Stehen Datenschutz, Lizenzbedingungen, Arbeitsrecht oder bestehende Verträge entgegen?\nMerke: Ein Projekt scheitert selten an der Technik allein – meist an einer der anderen vier Richtungen.",
+    "erklaerungKurz": "Die Machbarkeitsanalyse prüft vor dem Projektstart vier Dimensionen: technisch, wirtschaftlich, organisatorisch und rechtlich/zeitlich – die vierte steht hier als zwei Leitfragen.",
+    "erklaerungLang": "Die Machbarkeitsanalyse klärt vor der Entscheidung über ein Projekt, ob es sich überhaupt durchführen lässt – in vier Dimensionen.\n• Technisch: Gibt es die nötige Hard- und Software, und beherrscht sie die geforderte Leistung?\n• Wirtschaftlich: Lohnt sich das Vorhaben, wenn man Kosten und erwarteten Nutzen gegenüberstellt?\n• Organisatorisch: Sind Mitarbeiter mit dem nötigen Know-how im nötigen Umfang frei, und passt das Vorhaben zu den Abläufen?\n• Rechtlich/zeitlich: Stehen Datenschutz, Lizenzbedingungen, Arbeitsrecht oder Verträge entgegen – und reicht die Zeit bis zum Wunschtermin?\nMerke: Ein Projekt scheitert selten an der Technik allein – meist an einer der anderen Dimensionen.",
     "verweis": "Modul 01, Abschnitt 1.2 – Machbarkeitsanalyse"
   },
   {
     "id": "M01-025",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.03 KI-Unterstützung"
+    },
     "modul": "M01",
     "thema": "KI im Störungsmanagement",
     "gebiet": "A5",
@@ -787,6 +881,11 @@
   {
     "id": "M01-026",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.03 KI-Unterstützung"
+    },
     "modul": "M01",
     "thema": "KI im Störungsmanagement",
     "gebiet": "A5",
@@ -813,6 +912,11 @@
   {
     "id": "M01-050",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 kritischer Weg"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -865,6 +969,11 @@
   {
     "id": "M01-051",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.02 Stakeholder"
+    },
     "modul": "M01",
     "thema": "Risiko & Stakeholder",
     "gebiet": "A1",
@@ -904,6 +1013,11 @@
   {
     "id": "M01-052",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.02 Machbarkeit mit Budgetvorgabe"
+    },
     "modul": "M01",
     "thema": "Machbarkeit & Kalkulation",
     "gebiet": "A1",
@@ -947,6 +1061,11 @@
   {
     "id": "M01-053",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 Support-Level"
+    },
     "modul": "M01",
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
@@ -981,6 +1100,11 @@
   {
     "id": "M01-054",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 kritischer Weg, Puffer"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -1009,6 +1133,11 @@
   {
     "id": "M01-101",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -1070,6 +1199,11 @@
   {
     "id": "M01-102",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -1096,6 +1230,11 @@
   {
     "id": "M01-103",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Meilensteine"
+    },
     "modul": "M01",
     "thema": "Projektmerkmale & Meilensteine",
     "gebiet": "A1",
@@ -1110,7 +1249,7 @@
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
-      "Meilensteine sind an Dauer nicht gebunden; sie sind Kontrollpunkte.",
+      "Meilensteine haben keine Dauer; sie sind Kontrollpunkte, keine langen Aufgaben.",
       "",
       "Ein Meilenstein markiert ein Ereignis, nicht eine lange Aktivität.",
       "Meilensteine sind Projektereignisse, nicht Risiken (obwohl sie überwacht werden)."
@@ -1122,6 +1261,11 @@
   {
     "id": "M01-104",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Strukturplan/Netzplan/Gantt"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -1157,6 +1301,11 @@
   {
     "id": "M01-105",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Scrum"
+    },
     "modul": "M01",
     "thema": "Scrum & Wasserfall",
     "gebiet": "A1",
@@ -1199,6 +1348,11 @@
   {
     "id": "M01-106",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 SMART"
+    },
     "modul": "M01",
     "thema": "SMART-Ziele",
     "gebiet": "A1",
@@ -1237,6 +1391,11 @@
   {
     "id": "M01-107",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.02 Vorkalkulation"
+    },
     "modul": "M01",
     "thema": "Machbarkeit & Kalkulation",
     "gebiet": "A1",
@@ -1246,7 +1405,7 @@
     "frage": "Die Kolbeck Getränkevertrieb GmbH kalkuliert ein Hardwaremigrationsprojekt. Position 1: Techniker-Stunden, 24 h à 85 €/h. Position 2: Material (Speicher, Netzwerkkomponenten) pauschal 1.200 €. Position 3: Anfahrten, 3 × 40 € (vor Ort). Berechne die Angebotssumme (netto, ohne Umsatzsteuer) Schritt für Schritt.",
     "musterloesung": "Position 1: Techniker 24 h × 85 €/h = 2.040 €. Position 2: Material = 1.200 €. Position 3: Anfahrten 3 × 40 € = 120 €. Angebotssumme (Netto) = 2.040 + 1.200 + 120 = 3.360 €. (Brutto bei 19 % MwSt.: 3.360 × 1,19 = 3.998,40 €, falls verlangt.)",
     "erklaerungKurz": "Vorkalkulation addiert Materialkosten (Wareneinkauf), Personaleinsatz (Stundensätze) und Nebenkosten (Anfahrt). Summe = Angebot.",
-    "erklaerungLang": "Die Vorkalkulation ist die Kostenschätzung vor Projektstart und bildet die Angebotsbasis.\n• Personaleinsatz: qualifizierte Techniker (85 €/h, Standard für IT-Fachkräfte).\n• Material: Hardware zu durchschnittlichen Einkaufspreisen oder pauschal.\n• Nebenkosten: Anfahrten, Übernachtung usw.\n• Die Summe muss konkurrenzfähig sein, aber auch Gewinn ermöglichen (typisch 15–25 % Marge).\nMerke: Nach dem Projekt vergleicht die Nachkalkulation (tatsächliche Kosten) mit der Schätzung.",
+    "erklaerungLang": "Die Vorkalkulation ist die Kostenschätzung vor Projektstart und bildet die Angebotsbasis.\n• Personaleinsatz: Technikerstunden × Stundensatz (hier 24 h × 85 €/h).\n• Material: Hardware zu durchschnittlichen Einkaufspreisen oder pauschal.\n• Nebenkosten: Anfahrten, Übernachtung usw.\n• Die Summe muss konkurrenzfähig sein, aber auch Gewinn ermöglichen.\nMerke: Nach dem Projekt vergleicht die Nachkalkulation (tatsächliche Kosten) mit der Schätzung.",
     "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
     "schluesselbegriffe": {
       "pflicht": [
@@ -1274,6 +1433,11 @@
   {
     "id": "M01-108",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.02 Risikoanalyse"
+    },
     "modul": "M01",
     "thema": "Risiko & Stakeholder",
     "gebiet": "A1",
@@ -1294,7 +1458,7 @@
         "Übertragen"
       ],
       [
-        "Ein möglicher Ausfall des Internetanbieters wird akzeptiert, mit Notfall-Plan (mobiles Hotspot).",
+        "Ein möglicher Ausfall des Internetanbieters wird akzeptiert, mit Notfall-Plan (mobiler Hotspot).",
         "Akzeptieren"
       ],
       [
@@ -1309,6 +1473,11 @@
   {
     "id": "M01-109",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.02 Stakeholder"
+    },
     "modul": "M01",
     "thema": "Risiko & Stakeholder",
     "gebiet": "A1",
@@ -1335,6 +1504,11 @@
   {
     "id": "M01-110",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 Ticketsystem"
+    },
     "modul": "M01",
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
@@ -1395,15 +1569,20 @@
   {
     "id": "M01-111",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 KI-Unterstützung"
+    },
     "modul": "M01",
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Ein IT-Helpdesk plant, einen Chatbot (KI-basiert) zur automatischen Ticket-Klassifizierung und FAQ-Beantwortung einzuführen. Nennen Sie zwei Chancen und zwei Grenzen dieser KI-Anwendung.",
-    "musterloesung": "Chancen: (1) Schnellere Ticket-Bearbeitung: Chatbot klassifiziert häufige Anfragen sofort, leitet richtig weiter, reduziert manuelle Eingabe. (2) 24/7-Verfügbarkeit: Chatbot antwortet nachts/am Wochenende, verbessert Kundenerlebnis. Grenzen: (1) Mehrdeutige oder komplexe Anfragen werden fehlinterpretiert, echte Techniker sind nötig. (2) Emotionale/kritische Tickets brauchen Empathie und Verständnis – KI kann Kundenfrust nicht erkennen und eskaliert zu spät.",
+    "musterloesung": "Chancen: (1) Schnellere Ticket-Bearbeitung: Chatbot klassifiziert häufige Anfragen sofort, leitet richtig weiter, reduziert manuelle Eingabe. (2) 24/7-Verfügbarkeit: Chatbot antwortet nachts/am Wochenende, verbessert Kundenerlebnis. Grenzen: (1) Mehrdeutige oder komplexe Anfragen werden fehlinterpretiert, echte Techniker sind nötig. (2) Emotionale/kritische Tickets brauchen Empathie und Verständnis – KI erkennt Kundenfrust nicht zuverlässig (Stimmungsanalyse hilft nur begrenzt), Empathie fehlt.",
     "erklaerungKurz": "KI automatisiert Routine (FAQ, Klassifizierung), kann aber Komplexes und Emotionales nicht handhaben. Hybrid (KI + Mensch) ist das Ziel.",
-    "erklaerungLang": "KI-Chatbots (KI = Künstliche Intelligenz) skalieren den Support: Sie lösen 60–70 % der FAQ-Fragen sofort und sind rund um die Uhr verfügbar. Aber sie haben Grenzen:\n• Neue Problemtypen erkennen sie nicht (trainiert auf historische Daten).\n• Mehrdeutige Anfragen („E-Mail funktioniert nicht\" – Authentifizierung? Speicher? Netzwerk?) werden falsch klassifiziert.\n• Kundenfrust erkennen sie schlecht – ein frustrierter Kunde braucht einen Menschen, keinen Bot.\nMerke: Chatbot für Standardfälle, Mensch prüft die Fehlklassifizierungen.",
+    "erklaerungLang": "KI-Chatbots (KI = Künstliche Intelligenz) skalieren den Support: Sie beantworten häufige Fragen sofort und sind rund um die Uhr verfügbar. Aber sie haben Grenzen:\n• Neue Problemtypen erkennen sie nicht (trainiert auf historische Daten).\n• Mehrdeutige Anfragen („E-Mail funktioniert nicht\" – Authentifizierung? Speicher? Netzwerk?) werden falsch klassifiziert.\n• Kundenfrust erkennen sie schlecht – ein frustrierter Kunde braucht einen Menschen, keinen Bot.\nMerke: Chatbot für Standardfälle, Mensch prüft die Fehlklassifizierungen.",
     "verweis": "Modul 01, Abschnitt 1.3 – KI im Support",
     "schluesselbegriffe": {
       "pflicht": [
@@ -1432,6 +1611,11 @@
   {
     "id": "M01-112",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 Support-Level"
+    },
     "modul": "M01",
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
@@ -1458,6 +1642,11 @@
   {
     "id": "M01-113",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Gantt, Meilensteine"
+    },
     "modul": "M01",
     "thema": "Gantt & PSP",
     "gebiet": "A5",
@@ -1474,7 +1663,7 @@
     ],
     "loesungIndex": 3,
     "distraktorErklaerungen": [
-      "Der Feinentwurf endet bereits nach Tag 8 - er liegt im ersten Drittel des Plans.",
+      "Der Feinentwurf endet bereits nach Tag 8 - er liegt in der ersten Hälfte des Plans.",
       "Die Implementierung endet nach Tag 13. Sie ist zwar der längste Balken, aber der längste Vorgang ist nicht automatisch der späteste.",
       "Der Abnahmetest endet nach Tag 18. Danach folgt noch ein weiterer Balken.",
       ""
@@ -1486,6 +1675,11 @@
   {
     "id": "M01-114",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Meilensteine"
+    },
     "modul": "M01",
     "thema": "Projektmerkmale & Meilensteine",
     "gebiet": "A1",
@@ -1524,6 +1718,11 @@
   {
     "id": "M01-115",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Scrum"
+    },
     "modul": "M01",
     "thema": "Scrum & Wasserfall",
     "gebiet": "A1",
@@ -1566,6 +1765,11 @@
   {
     "id": "M01-116",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -1583,7 +1787,7 @@
       "",
       "FP(C)=11−8=3, nicht 0. Nur wenn FEZ(C)=FAZ(D) ist FP=0.",
       "Das ist Verwechslung von Termen. FP ist: FAZ(Nachfolger) − FEZ(aktuell).",
-      "FP bezieht sich auf lokale Nachfolger, nicht auf globale Endergebnisse."
+      "FP ist die Differenz FAZ(D) − FEZ(C), nicht FAZ(D) allein."
     ],
     "erklaerungKurz": "Freier Puffer FP(C) = FAZ(D) − FEZ(C) = 11 − 8 = 3 Tage. C kann bis zu 3 Tage später enden, ohne D zu verzögern.",
     "erklaerungLang": "Der Freie Puffer (FP) ist der Spielraum eines Vorgangs, der nicht auf Nachfolger übergreift.\n• Formel: FP = FAZ(nächster Vorgang) − FEZ(aktueller).\n• Beispiel: C endet Tag 8, D kann frühestens an Tag 11 starten → FP(C) = 11 − 8 = 3.\n• C darf sich um 1, 2 oder 3 Tage verzögern und endet immer noch vor dem D-Start; bei 4 Tagen verzögert es auch D.\nMerke: FP ≤ GP – der Freie Puffer ist der „sicherere\" Puffer.",
@@ -1592,6 +1796,11 @@
   {
     "id": "M01-117",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.02 Vorkalkulation"
+    },
     "modul": "M01",
     "thema": "Machbarkeit & Kalkulation",
     "gebiet": "A1",
@@ -1619,6 +1828,11 @@
   {
     "id": "M01-118",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.02 Machbarkeit"
+    },
     "modul": "M01",
     "thema": "Machbarkeit & Kalkulation",
     "gebiet": "A1",
@@ -1645,6 +1859,11 @@
   {
     "id": "M01-119",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 kritischer Weg"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -1671,6 +1890,11 @@
   {
     "id": "M01-120",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 Ticketsystem"
+    },
     "modul": "M01",
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
@@ -1697,6 +1921,11 @@
   {
     "id": "M01-201",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 SMART"
+    },
     "modul": "M01",
     "thema": "SMART-Ziele",
     "gebiet": "A1",
@@ -1716,13 +1945,18 @@
       "Zu vage: „schneller“ hat kein Messkriterium.",
       "Zu vage: „zuverlässiger“ ist subjektiv; keine Metriken, kein Datum."
     ],
-    "erklaerungKurz": "die vollständig SMART formulierte Zielsetzung erfüllt SMART: (S) Spezifisch: Netzwerk-Verfügbarkeit; (M) Messbar: von 95 % auf 99 % via Monitoring; (A) Akzeptiert: mehr Zuverlässigkeit nützt allen; (R) Realistisch: 99 % ist mit moderner Infrastruktur erreichbar; (T) Terminiert: 30.06.2026.",
+    "erklaerungKurz": "Das Ziel mit 95 % → 99 % erfüllt alle fünf Punkte: (S) Spezifisch: Netzwerk-Verfügbarkeit; (M) Messbar: von 95 % auf 99 % via Monitoring; (A) Akzeptiert: mehr Zuverlässigkeit nützt allen; (R) Realistisch: 99 % ist mit moderner Infrastruktur erreichbar; (T) Terminiert: 30.06.2026.",
     "erklaerungLang": "SMART-Ziele sind objektiv überprüfbar; ein schwammiges Ziel führt am Ende zu Streit, ob es erreicht wurde.\n• „Wir werden besser\" lässt sich nicht messen – ein gutes Ziel schon (per Messung oder Audit).\n• Die Grenze von 87,6 Stunden Ausfall pro Jahr ist konkret: 1 % von 8.760 Jahresstunden. (99,9 % wären 8,76 Stunden, 99,99 % nur 53 Minuten.)\n• Ohne Datum, Messkriterium oder Zielwert bleibt es ein Wunsch, kein Projektauftrag.\nMerke: Messbar + terminiert = überprüfbar.",
     "verweis": "Modul 01, Abschnitt 1.1 – SMART-Ziele"
   },
   {
     "id": "M01-202",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 SMART"
+    },
     "modul": "M01",
     "thema": "SMART-Ziele",
     "gebiet": "A1",
@@ -1761,6 +1995,11 @@
   {
     "id": "M01-203",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Teambildung"
+    },
     "modul": "M01",
     "thema": "Teambildung & Reflexion",
     "gebiet": "A1",
@@ -1787,6 +2026,11 @@
   {
     "id": "M01-204",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Reflektionsmethoden"
+    },
     "modul": "M01",
     "thema": "Teambildung & Reflexion",
     "gebiet": "A1",
@@ -1825,6 +2069,11 @@
   {
     "id": "M01-205",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Strukturplan"
+    },
     "modul": "M01",
     "thema": "Gantt & PSP",
     "gebiet": "A5",
@@ -1834,7 +2083,7 @@
     "optionen": [
       "Die Zerlegung des Gesamtprojekts in Arbeitspakete (hierarchisch).",
       "Die zeitliche Reihenfolge und Abhängigkeiten von Vorgängen.",
-      "Kostenverteilung auf Arbeitspakete (wer bezahlt was?).",
+      "Kostenverteilung auf Arbeitspakete (Budget je Arbeitspaket).",
       "Schnittstellenverantwortung (Wer ist Owner welches Pakets?)."
     ],
     "loesungIndex": 1,
@@ -1851,6 +2100,11 @@
   {
     "id": "M01-206",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Gantt"
+    },
     "modul": "M01",
     "thema": "Gantt & PSP",
     "gebiet": "A5",
@@ -1893,6 +2147,11 @@
   {
     "id": "M01-207",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Wasserfall/Scrum"
+    },
     "modul": "M01",
     "thema": "Scrum & Wasserfall",
     "gebiet": "A1",
@@ -1909,7 +2168,7 @@
     "distraktorErklaerungen": [
       "Wasserfall funktioniert, wenn Anforderungen stabil sind. Hier sind sie volatil — passt nicht.",
       "",
-      "Das V-Modell ist ein plananbietendes Modell mit festgeschriebenen Anforderungen und passt daher nicht zu sich ständig ändernden Anforderungen.",
+      "Das V-Modell ist ein plangetriebenes Modell mit festgeschriebenen Anforderungen und passt daher nicht zu sich ständig ändernden Anforderungen.",
       "Ein hybrides Vorgehen ist bei sicherheitsgerichteter Steuerungstechnik durchaus üblich (Normen wie IEC 61508 verlangen feste Nachweise). Gefragt ist hier aber das Modell, das mit den unklaren, sich ändernden Anforderungen am besten umgeht — und das ist Scrum."
     ],
     "erklaerungKurz": "Änderungsfreudige Anforderungen → SCRUM/Agil. Stabile Anforderungen → Wasserfall.",
@@ -1919,6 +2178,11 @@
   {
     "id": "M01-208",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Feedback-Kultur"
+    },
     "modul": "M01",
     "thema": "Teambildung & Reflexion",
     "gebiet": "A1",
@@ -1945,6 +2209,11 @@
   {
     "id": "M01-209",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Feedback-Kultur"
+    },
     "modul": "M01",
     "thema": "Teambildung & Reflexion",
     "gebiet": "A1",
@@ -1976,6 +2245,11 @@
   {
     "id": "M01-210",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Feedback-Kultur"
+    },
     "modul": "M01",
     "thema": "Teambildung & Reflexion",
     "gebiet": "A1",
@@ -2002,6 +2276,11 @@
   {
     "id": "M01-211",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 Fehlermanagement"
+    },
     "modul": "M01",
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
@@ -2022,6 +2301,11 @@
   {
     "id": "M01-212",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 Fehlermanagement"
+    },
     "modul": "M01",
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
@@ -2048,6 +2332,11 @@
   {
     "id": "M01-213",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 Fehlermanagement"
+    },
     "modul": "M01",
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
@@ -2090,6 +2379,11 @@
   {
     "id": "M01-214",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Strukturplan"
+    },
     "modul": "M01",
     "thema": "Gantt & PSP",
     "gebiet": "A5",
@@ -2125,6 +2419,11 @@
   {
     "id": "M01-215",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Strukturplan"
+    },
     "modul": "M01",
     "thema": "Gantt & PSP",
     "gebiet": "A5",
@@ -2151,6 +2450,11 @@
   {
     "id": "M01-216",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Terminprobleme"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -2177,6 +2481,11 @@
   {
     "id": "M01-217",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Terminprobleme"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -2219,6 +2528,11 @@
   {
     "id": "M01-400",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Projektmerkmale"
+    },
     "modul": "M01",
     "thema": "Projektmerkmale & Meilensteine",
     "gebiet": "A1",
@@ -2245,6 +2559,11 @@
   {
     "id": "M01-401",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Projektmerkmale"
+    },
     "modul": "M01",
     "thema": "Projektmerkmale & Meilensteine",
     "gebiet": "A1",
@@ -2280,6 +2599,11 @@
   {
     "id": "M01-402",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 SMART"
+    },
     "modul": "M01",
     "thema": "SMART-Ziele",
     "gebiet": "A1",
@@ -2315,6 +2639,11 @@
   {
     "id": "M01-403",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Projektmerkmale"
+    },
     "modul": "M01",
     "thema": "Projektmerkmale & Meilensteine",
     "gebiet": "A1",
@@ -2341,6 +2670,11 @@
   {
     "id": "M01-431",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Wasserfall"
+    },
     "modul": "M01",
     "thema": "Scrum & Wasserfall",
     "gebiet": "A1",
@@ -2361,6 +2695,11 @@
   {
     "id": "M01-432",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 Support-Level"
+    },
     "modul": "M01",
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
@@ -2380,6 +2719,11 @@
   {
     "id": "M01-433",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Netzplan"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -2393,12 +2737,17 @@
       "Kritischen Pfad identifizieren: Aktivitäten ohne Puffer (Puffer = 0)"
     ],
     "erklaerungKurz": "Netzplan-Analyse erfolgt in vier Schritten: vorwärts rechnen, rückwärts rechnen, Puffer berechnen, kritischen Pfad finden.",
-    "erklaerungLang": "Die Netzplan-Analyse läuft in zwei Richtungen und liefert die Puffer.\n• Vorwärtspfad (bottom-up): früheste Anfangs- und Endzeiten.\n• Rückwärtspfad (top-down): späteste Zeiten.\n• Gesamtpuffer (SAZ − FAZ): zeigt die erlaubte Verzögerung.\n• Vorgänge mit Puffer = 0 sind kritisch – ihre Verzögerung verzögert das ganze Projekt.\nMerke: Das ist der Kern des Terminmanagements.",
+    "erklaerungLang": "Die Netzplan-Analyse läuft in zwei Richtungen und liefert die Puffer.\n• Vorwärtspfad: früheste Anfangs- und Endzeiten.\n• Rückwärtspfad: späteste Zeiten.\n• Gesamtpuffer (SAZ − FAZ): zeigt die erlaubte Verzögerung.\n• Vorgänge mit Puffer = 0 sind kritisch – ihre Verzögerung verzögert das ganze Projekt.\nMerke: Das ist der Kern des Terminmanagements.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplan-Rechnung und kritischer Pfad"
   },
   {
     "id": "M01-461",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Projektmerkmale"
+    },
     "modul": "M01",
     "thema": "Projektmerkmale & Meilensteine",
     "gebiet": "A1",
@@ -2418,8 +2767,8 @@
       {
         "optionen": [
           "routinemäßige",
-          "einmalige",
-          "äußerst lange",
+          "zeitlich begrenzte",
+          "unbefristet laufende",
           "fortlaufende"
         ],
         "loesung": 1
@@ -2441,6 +2790,11 @@
   {
     "id": "M01-462",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -2483,6 +2837,11 @@
   {
     "id": "M01-471",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 kritischer Weg"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -2531,6 +2890,11 @@
   {
     "id": "M01-481",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Gantt"
+    },
     "modul": "M01",
     "thema": "Gantt & PSP",
     "gebiet": "A5",
@@ -2559,6 +2923,11 @@
   {
     "id": "M01-482",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Gantt"
+    },
     "modul": "M01",
     "thema": "Gantt & PSP",
     "gebiet": "A5",
@@ -2587,6 +2956,11 @@
   {
     "id": "M01-483",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Gantt"
+    },
     "modul": "M01",
     "thema": "Gantt & PSP",
     "gebiet": "A5",
@@ -2667,6 +3041,11 @@
   {
     "id": "M01-484",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Gantt"
+    },
     "modul": "M01",
     "thema": "Gantt & PSP",
     "gebiet": "A5",
@@ -2696,12 +3075,17 @@
       }
     ],
     "erklaerungKurz": "Die Kernbohrung endet nach Tag 13, die Montage beginnt zu Tag 17 - dazwischen liegen die Tage 14, 15 und 16 ohne Balken, also 3 Tage. Das Projekt läuft von Tag 1 bis Tag 20, das sind 20 Tage.",
-    "erklaerungLang": "Zwei oft verwechselte Größen: die LÜCKE zwischen zwei Balken und die GESAMTDAUER.\n• Lücke: von der rechten Kante des einen bis zur linken Kante des nächsten Balkens – hier von der Grenze nach Tag 13 bis zur Grenze vor Tag 17, also drei Tagesfelder (14, 15, 16).\n• Gesamtdauer: von der linken Kante des ersten bis zur rechten Kante des letzten Balkens – Tag 1 bis einschließlich Tag 20 = 20 Tage.\n• NICHT 17 Tage: das wäre die Summe aller Balkenlängen (2+3+1+3+2+2+2+2) und unterschlägt die drei Wartetage.\n• Eine solche Lücke deutet meist auf eine äußere Abhängigkeit hin – hier muss der Beton der Kernbohrung aushärten, bevor montiert wird.\nMerke: Aufwand = Summe der Balken, Durchlaufzeit = Gesamtdauer inklusive Wartezeiten.",
+    "erklaerungLang": "Zwei oft verwechselte Größen: die LÜCKE zwischen zwei Balken und die GESAMTDAUER.\n• Lücke: von der rechten Kante des einen bis zur linken Kante des nächsten Balkens – hier von der Grenze nach Tag 13 bis zur Grenze vor Tag 17, also drei Tagesfelder (14, 15, 16).\n• Gesamtdauer: von der linken Kante des ersten bis zur rechten Kante des letzten Balkens – Tag 1 bis einschließlich Tag 20 = 20 Tage.\n• NICHT 17 Tage: das wäre die Summe aller Balkenlängen (2+3+1+3+2+2+2+2) und unterschlägt die drei Wartetage.\n• Eine solche Lücke deutet meist auf eine äußere Abhängigkeit hin – z. B. Wartezeit auf einen Fachbetrieb oder auf Material, bevor montiert wird.\nMerke: Aufwand = Summe der Balken, Durchlaufzeit = Gesamtdauer inklusive Wartezeiten.",
     "verweis": "Modul 01, Abschnitt 1.1 - Gantt-Diagramm lesen"
   },
   {
     "id": "M01-485",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Gantt"
+    },
     "modul": "M01",
     "thema": "Gantt & PSP",
     "gebiet": "A5",
@@ -2730,6 +3114,11 @@
   {
     "id": "M01-486",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Gantt, Terminprobleme"
+    },
     "modul": "M01",
     "thema": "Gantt & PSP",
     "gebiet": "A5",
@@ -2765,6 +3154,11 @@
   {
     "id": "M01-487",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Gantt, Puffer"
+    },
     "modul": "M01",
     "thema": "Gantt & PSP",
     "gebiet": "A5",
@@ -2776,7 +3170,6 @@
     "luecken": [
       [
         "5",
-        "fünf",
         "fünf"
       ],
       [
@@ -2784,13 +3177,18 @@
         "zweiundzwanzig"
       ]
     ],
-    "erklaerungKurz": "Zweig A endet nach Tag 8, Zweig B erst nach Tag 13 - Zweig A hat also 5 Tage Puffer. Weil die Client-Verteilung auf den LAENGEREN Zweig wartet, verschiebt eine Verzögerung der Lizenzprüfung um zwei Tage das Projektende von Tag 20 auf Tag 22.",
+    "erklaerungKurz": "Zweig A endet nach Tag 8, Zweig B erst nach Tag 13 - Zweig A hat also 5 Tage Puffer. Weil die Client-Verteilung auf den LÄNGEREN Zweig wartet, verschiebt eine Verzögerung der Lizenzprüfung um zwei Tage das Projektende von Tag 20 auf Tag 22.",
     "erklaerungLang": "Bei zwei parallelen Zweigen vor einem gemeinsamen Nachfolger bestimmt immer der LÄNGERE den Termin; der kürzere hat Puffer.\n• Planung Tag 1 bis 2.\n• Zweig A: Serverinstallation (Tag 3 bis 6) und Netzwerkanschluss (Tag 7 bis 8), endet nach Tag 8.\n• Zweig B: Softwarepaketierung (Tag 3 bis 9) und Lizenzprüfung (Tag 10 bis 13), endet nach Tag 13.\n• Beide starten an Tag 3; Zweig A ist fünf Tage früher fertig – diese fünf Tage sind sein Puffer.\n• Zweig B hat KEINEN Puffer und liegt auf dem kritischen Weg: eine Verzögerung dort schlägt eins zu eins durch, hier von Tag 20 auf Tag 22. Die Schulungsunterlagen (Tag 14 bis 15) liegen nicht auf dem kritischen Weg.\nMerke: Puffer besitzt nur, wer NICHT auf dem kritischen Weg liegt.",
     "verweis": "Modul 01, Abschnitt 1.1 - Gantt-Diagramm lesen"
   },
   {
     "id": "M01-500",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Netzplan"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -2838,6 +3236,11 @@
   {
     "id": "M01-501",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -2861,7 +3264,7 @@
         "formel": "s1+dauerC"
       },
       {
-        "text": "Berechne den Gesamtpuffer (GP) von Vorgang B (FEZ C minus FEZ B, da C der laengere/kritische Pfad ist und B sich daher verzoegern darf).",
+        "text": "Berechne den Gesamtpuffer (GP) von Vorgang B (FEZ C minus FEZ B, da C der längere/kritische Pfad ist und B sich daher verzögern darf).",
         "einheit": "Tage",
         "formel": "s3-s2"
       }
@@ -2890,12 +3293,17 @@
   {
     "id": "M01-502",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 kritischer Weg"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
     "typ": "rechenassistent",
     "schwierigkeit": 4,
-    "frage": "Der Netzplan eines Projekts der Roththaler Montagebetrieb GmbH enthaelt zwei parallele Pfade vom Start bis zum Projektende: Pfad 1 besteht aus den Vorgängen A1 (Dauer {a1} Tage) und A2 (Dauer {a2} Tage), Pfad 2 aus den Vorgängen B1 (Dauer {b1} Tage) und B2 (Dauer {b2} Tage). Berechne die Dauer beider Pfade, die Gesamtprojektdauer sowie den Puffer des nicht-kritischen Pfades.",
+    "frage": "Der Netzplan eines Projekts der Roththaler Montagebetrieb GmbH enthält zwei parallele Pfade vom Start bis zum Projektende: Pfad 1 besteht aus den Vorgängen A1 (Dauer {a1} Tage) und A2 (Dauer {a2} Tage), Pfad 2 aus den Vorgängen B1 (Dauer {b1} Tage) und B2 (Dauer {b2} Tage). Berechne die Dauer beider Pfade, die Gesamtprojektdauer sowie den Puffer des nicht-kritischen Pfades.",
     "schritte": [
       {
         "text": "Berechne die Dauer von Pfad 1 (A1 + A2).",
@@ -2908,7 +3316,7 @@
         "formel": "b1+b2"
       },
       {
-        "text": "Bestimme die Gesamtprojektdauer (Dauer des kritischen, also laengeren Pfades).",
+        "text": "Bestimme die Gesamtprojektdauer (Dauer des kritischen, also längeren Pfades).",
         "einheit": "Tage",
         "formel": "s1"
       },
@@ -2947,12 +3355,17 @@
   {
     "id": "M01-503",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Netzplan"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
     "typ": "kalkulation",
     "schwierigkeit": 3,
-    "frage": "Ein Netzplan der Cadolzburger Werkzeugtechnik GmbH besteht aus vier Vorgängen: A ist der Startvorgang. B und C folgen beide direkt auf A (parallel). D folgt erst, wenn sowohl B als auch C abgeschlossen sind. Vervollstaendige die Tabelle mit FAZ, FEZ, SAZ, SEZ und GP je Vorgang.",
+    "frage": "Ein Netzplan der Cadolzburger Werkzeugtechnik GmbH besteht aus vier Vorgängen: A ist der Startvorgang. B und C folgen beide direkt auf A (parallel). D folgt erst, wenn sowohl B als auch C abgeschlossen sind. Vervollständige die Tabelle mit FAZ, FEZ, SAZ, SEZ und GP je Vorgang.",
     "kopf": [
       "Vorgang",
       "Dauer",
@@ -3103,6 +3516,11 @@
   {
     "id": "M01-504",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Netzplan"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -3123,6 +3541,11 @@
   {
     "id": "M01-505",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Netzplan"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -3168,6 +3591,11 @@
   {
     "id": "M01-506",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Terminprobleme"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -3204,6 +3632,11 @@
   {
     "id": "M01-507",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Strukturplan"
+    },
     "modul": "M01",
     "thema": "Gantt & PSP",
     "gebiet": "A5",
@@ -3230,6 +3663,11 @@
   {
     "id": "M01-510",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Meilensteine"
+    },
     "modul": "M01",
     "thema": "Gantt & PSP",
     "gebiet": "A5",
@@ -3278,6 +3716,11 @@
   {
     "id": "M01-511",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Gantt"
+    },
     "modul": "M01",
     "thema": "Gantt & PSP",
     "gebiet": "A5",
@@ -3317,6 +3760,11 @@
   {
     "id": "M01-512",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Gantt"
+    },
     "modul": "M01",
     "thema": "Gantt & PSP",
     "gebiet": "A5",
@@ -3352,6 +3800,11 @@
   {
     "id": "M01-513",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Gantt"
+    },
     "modul": "M01",
     "thema": "Gantt & PSP",
     "gebiet": "A5",
@@ -3360,7 +3813,7 @@
     "frage": "Im Gantt-Diagramm der Heppenheimer Elektrobau GmbH sind drei Vorgänge geplant: Vorgang 1 dauert {dauer1} Tage. Vorgang 2 beginnt bereits {ueberlappung} Tage vor dem Ende von Vorgang 1 (Überlappung) und dauert {dauer2} Tage. Vorgang 3 beginnt erst, wenn Vorgang 2 abgeschlossen ist, und dauert {dauer3} Tage. Berechne die Gesamtprojektdauer.",
     "schritte": [
       {
-        "text": "Berechne den Starttag von Vorgang 2 (Dauer Vorgang 1 minus Ueberlappung).",
+        "text": "Berechne den Starttag von Vorgang 2 (Dauer Vorgang 1 minus Überlappung).",
         "einheit": "Tag",
         "formel": "dauer1-ueberlappung"
       },
@@ -3404,16 +3857,21 @@
   {
     "id": "M01-514",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Gantt"
+    },
     "modul": "M01",
     "thema": "Gantt & PSP",
     "gebiet": "A5",
     "typ": "trace",
     "schwierigkeit": 3,
-    "frage": "Ein Gantt-Diagramm der Zwingenberger Anlagenservice GmbH plant drei Vorgaenge. Trage je Woche ein, welcher Vorgang in dieser Woche abgeschlossen wird, und die verbleibende Restdauer bis zum Projektende (Woche 6).",
+    "frage": "Ein Gantt-Diagramm der Zwingenberger Anlagenservice GmbH plant drei Vorgänge. Trage je Woche ein, welcher Vorgang in dieser Woche abgeschlossen wird, und die verbleibende Restdauer bis zum Projektende (Woche 6).",
     "code": [
       "Vorgang A: Start Woche 1, Dauer 2 Wochen (Woche 1-2)",
-      "Vorgang B: Start Woche 2, Dauer 3 Wochen (Woche 2-4, ueberlappt mit A in Woche 2)",
-      "Vorgang C: Start Woche 4, Dauer 3 Wochen (Woche 4-6, beginnt erst nach Ende von B)"
+      "Vorgang B: Start Woche 2, Dauer 3 Wochen (Woche 2-4, überlappt mit A in Woche 2)",
+      "Vorgang C: Start Woche 4, Dauer 3 Wochen (Woche 4-6, überlappt mit B in Woche 4)"
     ],
     "spalten": [
       "Woche",
@@ -3452,13 +3910,18 @@
         "0"
       ]
     ],
-    "erklaerungKurz": "Ein Vorgang gilt als fertig am Ende der Woche, in der seine Dauer ablaeuft. Die Restdauer ergibt sich aus Projektende (Woche 6) minus aktueller Woche.",
-    "erklaerungLang": "Vorgang A laeuft Woche 1-2 und ist am Ende von Woche 2 fertig. Vorgang B beginnt bereits in Woche 2 (Ueberlappung mit A) und laeuft bis Woche 4, ist also am Ende von Woche 4 fertig. Vorgang C beginnt erst nach Ende von B in Woche 4 und laeuft bis Woche 6, ist also am Ende von Woche 6 fertig. Die Restdauer in Woche n betraegt 6-n: Woche 1 -> 5, Woche 2 -> 4, Woche 3 -> 3, Woche 4 -> 2, Woche 5 -> 1, Woche 6 -> 0. In den Wochen 1, 3 und 5 wird kein Vorgang neu abgeschlossen.",
+    "erklaerungKurz": "Ein Vorgang gilt als fertig am Ende der Woche, in der seine Dauer abläuft. Die Restdauer ergibt sich aus Projektende (Woche 6) minus aktueller Woche.",
+    "erklaerungLang": "Vorgang A läuft Woche 1-2 und ist am Ende von Woche 2 fertig. Vorgang B beginnt bereits in Woche 2 (Überlappung mit A) und läuft bis Woche 4, ist also am Ende von Woche 4 fertig. Vorgang C beginnt in Woche 4 (Überlappung mit B) und läuft bis Woche 6, ist also am Ende von Woche 6 fertig. Die Restdauer in Woche n beträgt 6 - n: Woche 1 → 5, Woche 2 → 4, Woche 3 → 3, Woche 4 → 2, Woche 5 → 1, Woche 6 → 0. In den Wochen 1, 3 und 5 wird kein Vorgang neu abgeschlossen.",
     "verweis": "Modul 01, Abschnitt 1.1 – Gantt-Diagramm"
   },
   {
     "id": "M01-515",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Netzplan/Gantt"
+    },
     "modul": "M01",
     "thema": "Gantt & PSP",
     "gebiet": "A5",
@@ -3485,6 +3948,11 @@
   {
     "id": "M01-520",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 SMART"
+    },
     "modul": "M01",
     "thema": "SMART-Ziele",
     "gebiet": "A1",
@@ -3506,6 +3974,11 @@
   {
     "id": "M01-521",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.02 Eisenhower"
+    },
     "modul": "M01",
     "thema": "Risiko & Stakeholder",
     "gebiet": "A1",
@@ -3553,6 +4026,11 @@
   {
     "id": "M01-539",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.02 Vorkalkulation"
+    },
     "modul": "M01",
     "thema": "Machbarkeit & Kalkulation",
     "gebiet": "A1",
@@ -3615,6 +4093,11 @@
   {
     "id": "M01-551",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.02 Stakeholder"
+    },
     "modul": "M01",
     "thema": "Risiko & Stakeholder",
     "gebiet": "A1",
@@ -3654,6 +4137,11 @@
   {
     "id": "M01-552",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.02 Eisenhower"
+    },
     "modul": "M01",
     "thema": "Risiko & Stakeholder",
     "gebiet": "A1",
@@ -3693,6 +4181,11 @@
   {
     "id": "M01-553",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.02 Risikoanalyse"
+    },
     "modul": "M01",
     "thema": "Risiko & Stakeholder",
     "gebiet": "A1",
@@ -3732,6 +4225,11 @@
   {
     "id": "M01-561",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Netzplan"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -3780,12 +4278,17 @@
   {
     "id": "M01-601",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Teambildung"
+    },
     "modul": "M01",
     "thema": "Teambildung & Reflexion",
     "gebiet": "A1",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein neu gegründetes Projektteam in der Sassenberg Möbelwerke GmbH durchlebt folgende Phase: Mitglieder stellen erste Regeln auf, einigen sich auf Arbeitsprozesse und beginnen, sich als Team zu verstehen. Erste Konflikte sind gelöst. Nach welcher Tuckman-Phase befinden sich die Projektmitglieder?",
+    "frage": "Ein neu gegründetes Projektteam in der Sassenberg Möbelwerke GmbH durchlebt folgende Phase: Mitglieder stellen erste Regeln auf, einigen sich auf Arbeitsprozesse und beginnen, sich als Team zu verstehen. Erste Konflikte sind gelöst. In welcher Tuckman-Phase befinden sich die Projektmitglieder?",
     "optionen": [
       "Norming – Team hat Spielregeln etabliert und arbeitet nach geteilten Standards",
       "Forming – Team steckt noch in der Orientierungsphase und sucht seine Rollen",
@@ -3806,6 +4309,11 @@
   {
     "id": "M01-602",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Teambildung"
+    },
     "modul": "M01",
     "thema": "Teambildung & Reflexion",
     "gebiet": "A1",
@@ -3844,6 +4352,11 @@
   {
     "id": "M01-603",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Reflektionsmethoden"
+    },
     "modul": "M01",
     "thema": "Teambildung & Reflexion",
     "gebiet": "A1",
@@ -3886,6 +4399,11 @@
   {
     "id": "M01-604",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Teambildung"
+    },
     "modul": "M01",
     "thema": "Teambildung & Reflexion",
     "gebiet": "A1",
@@ -3924,6 +4442,11 @@
   {
     "id": "M01-700",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Wasserfall"
+    },
     "modul": "M01",
     "thema": "Scrum & Wasserfall",
     "gebiet": "A1",
@@ -3958,6 +4481,11 @@
   {
     "id": "M01-701",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 Support-Level"
+    },
     "modul": "M01",
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
@@ -3998,6 +4526,11 @@
   {
     "id": "M01-702",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.02 Risikoanalyse"
+    },
     "modul": "M01",
     "thema": "Risiko & Stakeholder",
     "gebiet": "A1",
@@ -4030,13 +4563,18 @@
         "quadrant": 3
       }
     ],
-    "erklaerungKurz": "Ein Fall in 2.000 Betriebsjahren bei sechs Wochen Stillstand gehört oben links: übertragen. Ein bereits genehmigter Urlaub ohne Vertretung ist dagegen keine Möglichkeit, sondern eine Gewissheit - und projektkritisch: vermeiden.",
-    "erklaerungLang": "Aus nackten Angaben wird eine Risiko-Einstufung abgeleitet.\n• „Ein Fall in 2.000 Betriebsjahren\" (sehr geringe Wahrscheinlichkeit) + „sechs Wochen Stillstand\" (sehr hoher Schaden) → ÜBERTRAGEN (Versicherung).\n• Urlaub des einzigen Fachadministrators, bereits beantragt (Wahrscheinlichkeit praktisch 1, ohne ihn steht die Einführung) → VERMEIDEN (Urlaub verschieben oder Vertretung einarbeiten).\n• Geräteausfall alle zwei Jahre bei zwei Ersatzgeräten (kostet nichts Nennenswertes) → AKZEPTIEREN.\n• 60 Tippfehler, sicher auftretend, je zwei Minuten → VERMINDERN (Importlauf mit Prüfregeln statt manueller Erfassung).\nMerke: Vermeiden = Ursache beseitigen, Vermindern = Eintritt/Schaden verkleinern, Übertragen = finanzielle Folgen abgeben, Akzeptieren = Risiko bewusst tragen.",
+    "erklaerungKurz": "Ein Fall in 2.000 Betriebsjahren bei sechs Wochen Stillstand gehört oben links: übertragen. Ein beantragter Urlaub ohne Vertretung ist dagegen so gut wie sicher – und projektkritisch: vermeiden.",
+    "erklaerungLang": "Aus nackten Angaben wird eine Risiko-Einstufung abgeleitet.\n• „Ein Fall in 2.000 Betriebsjahren\" (sehr geringe Wahrscheinlichkeit) + „sechs Wochen Stillstand\" (sehr hoher Schaden) → ÜBERTRAGEN (Versicherung).\n• Urlaub des einzigen Fachadministrators, bereits beantragt (Wahrscheinlichkeit praktisch 1, ohne ihn steht die Einführung) → VERMEIDEN (Urlaub in der Einführungswoche verschieben; eine Vertretung einzuarbeiten wäre Vermindern).\n• Geräteausfall alle zwei Jahre bei zwei Ersatzgeräten (kostet nichts Nennenswertes) → AKZEPTIEREN.\n• 60 Tippfehler, sicher auftretend, je zwei Minuten → VERMINDERN (Importlauf mit Prüfregeln statt manueller Erfassung).\nMerke: Vermeiden = Ursache beseitigen, Vermindern = Eintritt/Schaden verkleinern, Übertragen = finanzielle Folgen abgeben, Akzeptieren = Risiko bewusst tragen.",
     "verweis": "Modul 01, Abschnitt 1.2 – Risikoanalyse & Risikostrategien"
   },
   {
     "id": "M01-703",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 Ticketsystem"
+    },
     "modul": "M01",
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
@@ -4076,6 +4614,11 @@
   {
     "id": "M01-704",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.02 Machbarkeit"
+    },
     "modul": "M01",
     "thema": "Machbarkeit & Kalkulation",
     "gebiet": "A1",
@@ -4110,11 +4653,16 @@
     ],
     "erklaerungKurz": "Der Aufwand steht als Zeit oder Geld dabei (zwei Personentage gegen 24 Personenmonate), der Nutzen als eingesparte Arbeit (vier Stunden pro Woche, zwei Vollzeitstellen) oder eben als keine Änderung.",
     "erklaerungLang": "Die Aufwand-Nutzen-Matrix ordnet Vorhaben nach dem Verhältnis von Einsatz zu Ertrag – nicht nach dem absoluten Aufwand.\n• Quick Win: automatische Updateverteilung – winziger Einsatz, dauerhafte Ersparnis, sofort machen.\n• Strategisches Projekt: ERP-Einführung (ERP = Enterprise Resource Planning, unternehmensweite Software) – sehr teuer (18 Monate, 350.000 Euro), beseitigt aber eine doppelte Erfassung, die zwei Stellen bindet; rechnet sich, muss sorgfältig geplant werden.\n• Lückenfüller: Signatur-Hinweis – kostet fast nichts, bewirkt messbar nichts (4.200 gegen 4.150 Euro Druckkosten); nur bei freier Kapazität.\n• Zu vermeiden: Eigenentwicklung einer Textverarbeitung – 24 Personenmonate für etwas, das Standardsoftware bereits liefert.\nMerke: Nicht der absolute Aufwand entscheidet, sondern sein Verhältnis zum Nutzen – deshalb ist das teuerste Vorhaben hier nicht das schlechteste.",
-    "verweis": "Modul 01, Abschnitt 1.2 – Machbarkeit & Priorisierung von Vorhaben"
+    "verweis": "Modul 01, Abschnitt 1.2 – Aufwand-Nutzen-Matrix (Priorisierung von Vorhaben)"
   },
   {
     "id": "M01-705",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 Ticketsystem"
+    },
     "modul": "M01",
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
@@ -4135,7 +4683,7 @@
       2
     ],
     "erklaerungKurz": "Ein Ticketsystem erfasst, priorisiert und verfolgt Meldungen. Reicht die erste Stufe nicht aus, wird eskaliert.",
-    "erklaerungLang": "Der Nutzen eines Ticketsystems liegt in der lückenlosen Nachvollziehbarkeit.\n• Jede Meldung bekommt Nummer und Status – niemand muss sich auf sein Gedächtnis verlassen.\n• Die Priorität entscheidet über die Reihenfolge: eine ausgefallene Produktionsanlage geht einer unbequemen Mausposition vor.\n• Kann die erste Anlaufstelle nicht helfen, wird das Ticket an die nächste Stufe eskaliert.\n• Nicht zutreffend: tiefe Analyse und Eingriffe in den Quellcode liegen bei den höheren Stufen, nicht beim First-Level; ein Ticket wird gerade bei noch unbekannter Ursache erfasst (die Suche ist ja die Arbeit); gelöste Tickets bleiben als Wissensbasis erhalten.\nMerke: Nummer, Status, Priorität und Eskalation machen den Support nachvollziehbar.",
+    "erklaerungLang": "Der Nutzen eines Ticketsystems liegt in der lückenlosen Nachvollziehbarkeit.\n• Jede Meldung bekommt Nummer und Status – niemand muss sich auf sein Gedächtnis verlassen.\n• Die Priorität entscheidet über die Reihenfolge: eine ausgefallene Produktionsanlage geht einer unbequemen Mausposition vor.\n• Kann die erste Anlaufstelle nicht helfen, wird das Ticket an die nächste Stufe eskaliert.\n• Nicht zutreffend: tiefe Analyse und Eingriffe in den Quellcode liegen bei den höheren Stufen, nicht beim First-Level; die Reihenfolge richtet sich nach der Priorität, nicht nach dem Eingang; gelöste Tickets bleiben als Wissensbasis erhalten.\nMerke: Nummer, Status, Priorität und Eskalation machen den Support nachvollziehbar.",
     "verweis": "Modul 01, Abschnitt 1.3 – Support-Levels und Eskalationskriterien",
     "distraktorErklaerungen": [
       "",
@@ -4149,6 +4697,11 @@
   {
     "id": "M01-706",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.02 Stakeholder"
+    },
     "modul": "M01",
     "thema": "Risiko & Stakeholder",
     "gebiet": "A1",
@@ -4176,13 +4729,18 @@
       "",
       "",
       "Entscheidend ist das Zusammenspiel beider Größen: Ein unwahrscheinliches Risiko mit hohem Schadensausmaß bleibt in der Liste und wird beobachtet.",
-      "Stakeholder können auch außerhalb des Unternehmens stehen – zum Beispiel Kunden, Lieferanten, Behörden oder der Betriebsrat.",
+      "Stakeholder können auch außerhalb des Unternehmens stehen – zum Beispiel Kunden, Lieferanten oder Behörden.",
       "Die Risikoliste wird laufend fortgeschrieben: neue Risiken kommen hinzu, eingetretene oder entfallene werden nachgeführt."
     ]
   },
   {
     "id": "M01-707",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Teambildung"
+    },
     "modul": "M01",
     "thema": "Teambildung & Reflexion",
     "gebiet": "A1",
@@ -4217,6 +4775,11 @@
   {
     "id": "M01-731",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.03 KI-Unterstützung"
+    },
     "modul": "M01",
     "thema": "KI im Störungsmanagement",
     "gebiet": "A5",
@@ -4243,6 +4806,11 @@
   {
     "id": "M01-732",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.03 KI-Unterstützung"
+    },
     "modul": "M01",
     "thema": "KI im Störungsmanagement",
     "gebiet": "A5",
@@ -4269,6 +4837,11 @@
   {
     "id": "M01-733",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.03 KI-Unterstützung"
+    },
     "modul": "M01",
     "thema": "KI im Störungsmanagement",
     "gebiet": "A5",
@@ -4308,6 +4881,11 @@
   {
     "id": "M01-950",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.02 Risikoanalyse"
+    },
     "modul": "M01",
     "thema": "Risiko & Stakeholder",
     "gebiet": "A1",
@@ -4347,6 +4925,11 @@
   {
     "id": "M01-951",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.02 Stakeholder"
+    },
     "modul": "M01",
     "thema": "Risiko & Stakeholder",
     "gebiet": "A1",
@@ -4386,6 +4969,11 @@
   {
     "id": "M01-952",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.02 Eisenhower"
+    },
     "modul": "M01",
     "thema": "Risiko & Stakeholder",
     "gebiet": "A1",
@@ -4425,8 +5013,13 @@
   {
     "id": "M01-953",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.02 Machbarkeit"
+    },
     "modul": "M01",
-    "thema": "Risiko & Stakeholder",
+    "thema": "Machbarkeit & Kalkulation",
     "gebiet": "A1",
     "typ": "matrix",
     "schwierigkeit": 3,
@@ -4459,11 +5052,16 @@
     ],
     "erklaerungKurz": "Sechs Stunden Aufwand gegen zwei gesparte Stunden pro Monat ist ein Quick Win. 14 Personenmonate für 9 von 240.000 Sendungen steht in keinem Verhältnis.",
     "erklaerungLang": "Im Projektportfolio werden Vorhaben nach strategischem Nutzen und Umsetzungsaufwand sortiert, damit begrenzte Entwicklerzeit das Meiste bewirkt.\n• Report-Skript: amortisiert sich nach drei Monaten und beseitigt eine Fehlerquelle → Quick Win, sofort mitnehmen.\n• ERP-Einführung (ERP = Enterprise Resource Planning): 2,1 Mio. Euro und drei Jahre, beseitigt aber die Trennung von vier Datenbeständen → strategisches Großprojekt, in Stufen umsetzen.\n• Alphabetische Menüsortierung: eine Konfigurationszeile, von keinem der 30 Anwender gewünscht → nur nebenbei mitnehmen, nicht einplanen.\n• Zollsoftware für 9 von 240.000 Sendungen: hoher Aufwand für einen Sonderfall → vermeiden (von Hand oder per Dienstleister lösen).\nMerke: Der Nutzen bemisst sich daran, wie viel Arbeit oder Risiko ein Vorhaben dauerhaft beseitigt – nicht daran, wie interessant es technisch ist.",
-    "verweis": "Modul 01, Abschnitt 1.2 – Projektmanagement – Projektportfolio-Matrix (Nutzen × Aufwand)"
+    "verweis": "Modul 01, Abschnitt 1.2 – Aufwand-Nutzen-Matrix (Priorisierung von Vorhaben)"
   },
   {
     "id": "M01-960",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Gantt"
+    },
     "modul": "M01",
     "thema": "Gantt & PSP",
     "gebiet": "A5",
@@ -4498,6 +5096,11 @@
   {
     "id": "M01-970",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Netzplan"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",

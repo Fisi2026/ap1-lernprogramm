@@ -77,19 +77,21 @@ describe("Bereitschaft je Teil", () => {
     expect(f("MXX", "unbekannt")).toBe(0);
     expect([teilDesGebiets("A3"), teilDesGebiets("B3"), teilDesGebiets("M9")]).toEqual(["ap1", "ap2", null]);
   });
-  it("echter Pool: M05 (bewertet, ap2 >= 1) zaehlt in AP1 UND AP2, M01 Netzplan nur in AP1", () => {
+  it("echter Pool: M05 (bewertet, ap2 >= 1) zaehlt in AP1 UND AP2, M01 Machbarkeit (bewertet, ap2 = 0) nur in AP1", () => {
     const m05 = FRAGEN.filter((f) => f.modul === "M05" && f.thema === "PDCA & KVP");
     expect(m05.length).toBeGreaterThan(5);
     expect(m05.every((f) => f.wichtigkeit)).toBe(true);
-    const s = stand({ statistik: { "T:M05:PDCA & KVP": { richtig: 8, gesamt: 10 }, "T:M01:Netzplan & Puffer": { richtig: 2, gesamt: 10 } } });
+    const s = stand({ statistik: { "T:M05:PDCA & KVP": { richtig: 8, gesamt: 10 }, "T:M01:Machbarkeit & Kalkulation": { richtig: 2, gesamt: 10 } } });
+    const m01 = FRAGEN.filter((f) => f.modul === "M01" && f.thema === "Machbarkeit & Kalkulation");
+    expect(m01.every((f) => f.wichtigkeit && f.wichtigkeit.ap1 === 3 && f.wichtigkeit.ap2 === 0)).toBe(true);
     const b = bereitschaftJeTeil(s, FRAGEN);
     expect(b.ap1.gesamt.themen).toBe(2);
     expect(b.ap2.gesamt.themen).toBe(1);
     expect(b.ap2.gesamt.score).toBe(80);
-    /* AP1: gewichteter Mittelwert – Gewicht M05 = Mittel der ap1-Werte, M01 = THEMA_RELEVANZ 3. */
+    /* AP1: gewichteter Mittelwert – Gewicht M05 = Mittel der ap1-Werte, M01 = Mittel der ap1-Werte (alle 3, QUALITAET_M01.md). */
     const w = m05.reduce((a, f) => a + f.wichtigkeit!.ap1, 0) / m05.length;
     expect(b.ap1.gesamt.score).toBe(Math.round((w * 80 + 3 * 20) / (w + 3)));
-    expect(b.ap1.gebiete.map((g) => g.code).sort()).toEqual(["A3", THEMA_GEBIET["M01|Netzplan & Puffer"]].sort());
+    expect(b.ap1.gebiete.map((g) => g.code).sort()).toEqual(["A3", THEMA_GEBIET["M01|Machbarkeit & Kalkulation"]].sort());
   });
   it("Startseite: nur der eingestellte Teil, „beide“ zeigt beide mit Daten", () => {
     const s = { statistik: { "T:M05:PDCA & KVP": { richtig: 8, gesamt: 10 } } };

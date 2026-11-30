@@ -48,6 +48,9 @@ Schema nicht.
 > ⛔ **NUTZER-ENTSCHEID 27.07.2026, wörtlich: „aufteilung so lassen".**
 > **Beide Systematiken bleiben unverändert.** M01-016, M01-118 und M01-024 werden NICHT angeglichen.
 > Dieser Befund ist damit erledigt und darf nicht erneut vorgetragen werden.
+> ⚠️ **ÜBERHOLT durch Nutzer-Entscheid 30.11.2026 (Q4 M01, BUILD_LOG 331):** M01-016 gelöscht, M01-024 an die vier
+> Dimensionen aus Kurs 1.2 und M01-118 angeglichen (Personelle → Organisatorische, Terminliche → Zeitliche Machbarkeit).
+> Messung und Herleitung: `docs/befunde/QUALITAET_M01.md`; Anker „Machbarkeit“ in `begriffe_belegt.json`.
 
 ### A2 — M01-016: Betriebsrat-Veto ist auch ein *rechtlicher* Befund
 Szenario: Betriebsrat lehnt ab, weil er Massenentlassungen befürchtet. Die Distraktorerklärung zu
