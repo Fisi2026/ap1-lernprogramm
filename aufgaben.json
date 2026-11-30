@@ -2,10 +2,28 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag.",
  "aufgaben": [
   {
+   "id": "A26",
+   "titel": "►► Qualitaetsrunde M05 (73 Fragen, Opus, `docs/plaene/PLAN_INHALT.md` „Qualitaetsrunden ab 30.11.“): jede Frage lesen, Loeschliste mit Grund, Wichtigkeit AP1/AP2 probeweise in BEIDEN Skalen (Ebel 0-3 und 1-5) mit Katalogstelle, Streuung vergleichen und Skala vorlegen",
+   "status": "offen",
+   "beleg": "BUILD_LOG 323, E083"
+  },
+  {
+   "id": "A27",
+   "titel": "Skala festlegen, dann Kern-Umbau `wichtigkeit` je Frage (Pool-Feld + Waechter, `lernen.ts` Ziehung je Teil, Bereitschafts-Score je Teil, `pruefungsteil` ableiten)",
+   "status": "offen",
+   "beleg": "BUILD_LOG 323, E083"
+  },
+  {
+   "id": "A28",
+   "titel": "Qualitaetsrunden der uebrigen Module M01-M04, M06-M08 (je Modul ein Chat, M03/M04 in 2-3 Chats; Reihenfolge nach M05 mit dem Nutzer festlegen)",
+   "status": "offen",
+   "beleg": "BUILD_LOG 323, E083"
+  },
+  {
    "id": "A23",
    "titel": "►► nach dem Merge von BUILD_LOG 322: `gh workflow run DORA-Bericht` ohne Issue-Haken (Beleg: Job gruen, Summary = Bericht) – Beleg in den naechsten Commit; erster Zeitplan-Lauf mit Issue am 01.12.",
-   "status": "offen",
-   "beleg": "BUILD_LOG 322"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 322; BUILD_LOG 323 (Lauf 46383608790 workflow_dispatch gruen, Schritt Issue skipped)"
   },
   {
    "id": "A24",
@@ -16,8 +34,8 @@
   {
    "id": "A25",
    "titel": "`stash@{0}` am PC (alter Entwurf BUILD_LOG 302, durch PR #3 ueberholt): Nutzer fragen, ob loeschen",
-   "status": "offen",
-   "beleg": "BUILD_LOG 322"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 322; BUILD_LOG 323 (Nutzer: loeschen, stash 7aa5546 entfernt, Liste leer)"
   },
   {
    "id": "A17",
@@ -106,8 +124,8 @@
   {
    "id": "A09",
    "titel": "Inhalt danach: AP1 komplett bis Fruehjahr 2027",
-   "status": "offen",
-   "beleg": "BUILD_LOG 301 R5"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 301 R5; BUILD_LOG 323: ersetzt durch Qualitaetsrunden A26-A28 (E083)"
   },
   {
    "id": "A10",
