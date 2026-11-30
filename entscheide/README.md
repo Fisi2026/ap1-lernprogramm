@@ -112,3 +112,4 @@ Was sich dadurch aendert, was dafuer in Kauf genommen wird, wo es geprueft wird.
 | E084 | Wichtigkeit je Frage: Ebel 0–3 je Prüfungsteil | `E084-wichtigkeit-ebel-0-3.md` |
 | E085 | Wirkung der Wichtigkeit je Teil (Ziehung, „Nur AP2“, Bereitschaft, Wächter) | `E085-wichtigkeit-wirkung-je-teil.md` |
 | E086 | Reihenfolge der Qualitätsrunden nach M05: nach Größe aufsteigend | `E086-reihenfolge-qualitaetsrunden.md` |
+| E087 | AP1-Wichtigkeit nur, wo der AP1-Katalog den Stoff selbst nennt; Löschung unter Wächter-Minimum → neu schreiben | `E087-ap1-wichtigkeit-erzwingt-pruefungsteil.md` |

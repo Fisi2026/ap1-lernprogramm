@@ -29,7 +29,7 @@ geschriebene Zahl ist eine Behauptung, kein Messwert.** Der Block unten erzeugt
 | A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 209 | 17.27 % |
 | B1 | AP2 | Konzeption und Administration von IT-Systemen | 10 | — |
 | B2 | AP2 | Analyse und Entwicklung von Netzwerken | 150 | — |
-| B3 | AP2 | Wirtschafts- und Sozialkunde | 103 | — |
+| B3 | AP2 | Wirtschafts- und Sozialkunde | 91 | — |
 | | | **Nenner AP1 (A1–A5)** | **1210** | 100 % |
 
 **Ohne Gebiet (so gewollt):** 9 — die Fälle FALL-01, FALL-02, FALL-03, FALL-04, FALL-05, FALL-06, FALL-07, FALL-08, FALL-09.
@@ -196,22 +196,22 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | IDS/IPS | M06 | 41 |
 | RAID-Systeme | M06 | 35 |
 
-### B3 – Wirtschafts- und Sozialkunde (AP2, 103 Fragen)
+### B3 – Wirtschafts- und Sozialkunde (AP2, 91 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
-| Arbeitsschutz & Arbeitszeit | M08 | 6 |
+| Arbeitsschutz & Arbeitszeit | M08 | 5 |
 | Aufgabenanalyse & -synthese | M08 | 5 |
-| Ausbildungsvertrag & BBiG | M08 | 14 |
-| Firma & Handelsregister | M08 | 9 |
-| Führung & Managementtechniken | M08 | 7 |
-| Kaufmannseigenschaft | M08 | 8 |
-| Kündigung | M08 | 9 |
-| Mitbestimmung: JAV & Betriebsrat | M08 | 9 |
-| Rechte & Pflichten | M08 | 7 |
+| Ausbildungsvertrag & BBiG | M08 | 13 |
+| Firma & Handelsregister | M08 | 8 |
+| Führung & Managementtechniken | M08 | 6 |
+| Kaufmannseigenschaft | M08 | 7 |
+| Kündigung | M08 | 8 |
+| Mitbestimmung: JAV & Betriebsrat | M08 | 7 |
+| Rechte & Pflichten | M08 | 6 |
 | Rechtsformen | M08 | 12 |
-| Tarifrecht | M08 | 10 |
-| Vertragsanbahnung: Anfrage & Angebot | M08 | 7 |
+| Tarifrecht | M08 | 8 |
+| Vertragsanbahnung: Anfrage & Angebot | M08 | 6 |
 
 <!-- /ZUORDNUNG-BLOCK -->
 

@@ -16,12 +16,12 @@ naechsten Griff. Verbrauch: die `[limits]`-Zeilen des Plugin-Hooks (seit 12.10. 
 
 ## 2. Stand (aus START_PROMPT.md gezogen)
 
-**APP_VERSION 2.14.0 · app-sw ap1-app-2.14.0 · Pool 1473 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
-**LIVE beim Lerner: v2.14.0 · committet auf main: v2.14.0 · PUSH DURCH**
+**APP_VERSION 2.14.1 · app-sw ap1-app-2.14.1 · Pool 1461 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
+**LIVE beim Lerner: v2.14.1 · committet auf main: v2.14.1 · PUSH DURCH**
 
 ## 3. Naechster Griff (letzter BUILD_LOG-Eintrag)
 
-**Damit offen:** Q2 M08 umsetzen nach `docs/befunde/QUALITAET_M08.md` (13 loeschen mit `tools/frage_loeschen.py`, 44 aendern, poolweite Nachscans laut „Umsetzungshinweise“, `wichtigkeit.py --setze`, voller check.sh, PR, live pruefen; Version-Bump vorher fragen), danach Q3 M02 (Reihenfolge E086: M02, M01, M07, M06, M04, M03; je Modul ein Chat, M03/M04 in 2-3 Chats) · im naechsten echten Commit nachtragen: Live-Beleg v2.13.3 + v2.14.0 (Buendel `index-BIfEOLDN.js` live = main, 30.11.) · Hotfix live (`/lernprogramm_ap1` = 301 auf `/`) · Dependabot-PRs #10 (wrangler 4.166.0 → 4.168.0) und #11 (jscpd 4.3.0 → 5.4.3, Major – Ratschen-Selbsttest pruefen) pruefen · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
+**Damit offen:** Q3 Qualitaetsrunde M02 (124 Fragen) nach E083/E084 wie M05/M08: jede Frage lesen, Befund + Ebel 0-3 je Teil in `docs/befunde/QUALITAET_M02.md`, Loeschliste/Aenderungen per AskUserQuestion vorlegen, dann umsetzen (Reihenfolge E086: M02, M01, M07, M06, M04, M03) · Dependabot-PR #11 (jscpd 4.3.0 -> 5.4.3, Major) ist rot in `check.sh teil pruefung` – Ursache messen (Ratschen-Selbsttest jscpd), beheben oder schliessen; PR #10 (wrangler 4.168.0) ist gruen – uebernehmen · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
 
 ## 4. Die harten Grenzen der Bruecke
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.14.1
+
+- Wirtschafts- und Sozialkunde (Modul 08) überarbeitet: 12 doppelte oder fehlerhafte Fragen entfernt, 44 Fragen korrigiert – unter anderem Ausbildungsvertrag in Textform (seit 1.8.2024), Anrechnung der Berufsschulzeit, Tarifbindung und Mindestlohn, Firmengrundsätze nach HGB. Eine doppelte Führungsfrage ist jetzt eine neue Zuordnungsaufgabe zu Rechtsformen.
+- Alle Fragen aus Modul 08 haben jetzt eine Wichtigkeit für AP2 (nach dem Prüfungskatalog).
+
 ## v2.14.0
 
 - Neu: Jede Frage kann jetzt eine eigene Wichtigkeit für AP1 und AP2 tragen (nach dem Prüfungskatalog). Bewertet ist bisher Modul 05 (Qualitätssicherung); die übrigen Module folgen. Wichtige Fragen kommen häufiger dran, und unter „Nur AP2“ übst du jetzt auch die Qualitätsmanagement-Fragen, die in Teil 2 vorkommen.
