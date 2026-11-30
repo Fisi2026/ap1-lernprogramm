@@ -111,3 +111,4 @@ Was sich dadurch aendert, was dafuer in Kauf genommen wird, wo es geprueft wird.
 | E083 | Qualitätsrunden statt Katalog-Lückensuche; Wichtigkeit je Frage für AP1 und AP2 | `E083-qualitaetsrunden-und-wichtigkeit-je-frage.md` |
 | E084 | Wichtigkeit je Frage: Ebel 0–3 je Prüfungsteil | `E084-wichtigkeit-ebel-0-3.md` |
 | E085 | Wirkung der Wichtigkeit je Teil (Ziehung, „Nur AP2“, Bereitschaft, Wächter) | `E085-wichtigkeit-wirkung-je-teil.md` |
+| E086 | Reihenfolge der Qualitätsrunden nach M05: nach Größe aufsteigend | `E086-reihenfolge-qualitaetsrunden.md` |

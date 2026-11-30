@@ -77,3 +77,5 @@ Bis zum Kern-Umbau (A27) stehen die Werte nur in der Befunddatei, nicht im Pool.
 | Runde | Modul | Fragen | Stand |
 |---|---|---:|---|
 | Q1 | M05 | 73 → 59 | erledigt 30.11. (14 gelöscht, 10 geändert; Skala Ebel 0–3, E084; `docs/befunde/QUALITAET_M05.md`) |
+| Q2 | M08 | 103 → 90 | Befund 30.11. (13 löschen, 44 ändern, Nutzer angenommen; `docs/befunde/QUALITAET_M08.md`), Umsetzung offen |
+| Q3–Q8 | M02, M01, M07, M06, M04, M03 | 124/154/179/232/285/337 | Reihenfolge nach Größe (E086) |
