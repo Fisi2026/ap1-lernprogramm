@@ -22,15 +22,15 @@ geschriebene Zahl ist eine Behauptung, kein Messwert.** Der Block unten erzeugt
 
 | Code | Prüfungsteil | Gebiet / Prüfungsbereich | Fragen | Anteil an AP1 |
 |---|---|---|---|---|
-| A1 | AP1 | Kundenbedarfe ermitteln | 176 | 14.55 % |
-| A2 | AP1 | Hard- und Software auswählen & beschaffen | 272 | 22.48 % |
-| A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 482 | 39.83 % |
-| A4 | AP1 | Kunden und Kundinnen einweisen | 71 | 5.87 % |
-| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 209 | 17.27 % |
+| A1 | AP1 | Kundenbedarfe ermitteln | 174 | 14.49 % |
+| A2 | AP1 | Hard- und Software auswählen & beschaffen | 267 | 22.23 % |
+| A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 482 | 40.13 % |
+| A4 | AP1 | Kunden und Kundinnen einweisen | 69 | 5.75 % |
+| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 209 | 17.40 % |
 | B1 | AP2 | Konzeption und Administration von IT-Systemen | 10 | — |
 | B2 | AP2 | Analyse und Entwicklung von Netzwerken | 150 | — |
 | B3 | AP2 | Wirtschafts- und Sozialkunde | 91 | — |
-| | | **Nenner AP1 (A1–A5)** | **1210** | 100 % |
+| | | **Nenner AP1 (A1–A5)** | **1201** | 100 % |
 
 **Ohne Gebiet (so gewollt):** 9 — die Fälle FALL-01, FALL-02, FALL-03, FALL-04, FALL-05, FALL-06, FALL-07, FALL-08, FALL-09.
 
@@ -88,7 +88,7 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 
 ## Zuordnung: Feinthema -> Gebiet (mit alter Herkunft Modul)
 
-### A1 – Kundenbedarfe ermitteln (AP1, 176 Fragen)
+### A1 – Kundenbedarfe ermitteln (AP1, 174 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
@@ -100,17 +100,17 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | Teambildung & Reflexion | M01 | 12 |
 | Bedarfsanalyse & Marktforschung | M02 | 16 |
 | Englische Fachtexte | M02 | 23 |
-| Kommunikationsmodelle | M02 | 14 |
+| Kommunikationsmodelle | M02 | 13 |
 | Marktformen & Marktsituation | M02 | 10 |
-| Nutzwertanalyse | M02 | 19 |
+| Nutzwertanalyse | M02 | 18 |
 | Vertriebsformen | M02 | 7 |
 | Lastenheft & Pflichtenheft | M04 | 24 |
 
-### A2 – Hard- und Software auswählen & beschaffen (AP1, 272 Fragen)
+### A2 – Hard- und Software auswählen & beschaffen (AP1, 267 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
-| Bezugskalkulation & Skonto | M02 | 25 |
+| Bezugskalkulation & Skonto | M02 | 20 |
 | Berechnungen: Daten & Übertragung | M03 | 13 |
 | Berechnungen: Energie | M03 | 18 |
 | Cloud & Virtualisierung | M03 | 13 |
@@ -155,11 +155,11 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | TOM & Rechtsgrundlagen | M06 | 10 |
 | Verschlüsselung & Signaturen | M06 | 15 |
 
-### A4 – Kunden und Kundinnen einweisen (AP1, 71 Fragen)
+### A4 – Kunden und Kundinnen einweisen (AP1, 69 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
-| Präsentation & Quellen | M02 | 10 |
+| Präsentation & Quellen | M02 | 8 |
 | Abnahme & Übergabe | M07 | 28 |
 | Change Management | M07 | 15 |
 | Einweisung & Schulung | M07 | 18 |

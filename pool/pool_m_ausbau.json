@@ -237,40 +237,53 @@
   {
     "id": "M02-750",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 1,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.03 (Eisberg nicht im Kurs)"
+    },
     "modul": "M02",
     "thema": "Kommunikationsmodelle",
     "gebiet": "A1",
     "typ": "freitext",
     "schwierigkeit": 4,
-    "frage": "Ein Techniker der Fritzlarer IT-Service GmbH ist bei der Schlosserei Voss vor Ort, um eine Störung an der Fertigungssteuerungs-Software zu beheben. Der Kunde sagt gereizt: \"Typisch IT – schon wieder funktioniert gar nichts, und ich habe wieder Ausfallzeit an der Maschine!\" Der Techniker antwortet knapp: \"Ich kann doch nichts dafür, dass Ihre Mitarbeiter falsch damit umgehen.\" Die Situation eskaliert, der Kunde droht mit Kündigung des Wartungsvertrags.\n\nAnalysieren Sie die Aussage des Kunden mit Hilfe des Eisberg-Modells UND des Vier-Ohren-Modells (Schulz von Thun). Gehen Sie dabei auf Sach- und Beziehungsebene sowie auf die vier Nachrichten-Ebenen ein, die der Kunde sendet und die der Techniker offenbar missversteht. Entwickeln Sie anschließend eine deeskalierende Reaktion des Technikers, die BEIDE Modelle berücksichtigt.",
-    "musterloesung": "EISBERG-MODELL: Über der Wasseroberfläche (ca. 20%, Sachebene) liegt die reine Fach-/Sachaussage: die Software funktioniert nicht, die Maschine steht still. Unter der Wasseroberfläche (ca. 80%, Beziehungsebene) verbergen sich Emotionen, Werte und Beziehungsaspekte: Frust über wiederholte Ausfälle, Existenzangst wegen Produktionsstillstand und Lieferverzug, das Gefühl, von der IT nicht ernst genommen zu werden, sowie enttäuschte Erwartungen an die Zuverlässigkeit des Dienstleisters. Der Techniker reagiert jedoch ausschließlich auf der Sachebene (Rechtfertigung, Schuldzuweisung an die Mitarbeiter des Kunden) und ignoriert die unter der Oberfläche liegende Beziehungsebene komplett – das verstärkt die Eskalation.\n\nVIER-OHREN-MODELL (Schulz von Thun) zur Kundenaussage:\n- Sachinhalt: 'Die Software funktioniert nicht, die Maschine steht still.'\n- Selbstoffenbarung: 'Ich bin gestresst, überfordert und frustriert von der aktuellen Situation.'\n- Beziehungsebene: 'Ich habe den Eindruck, dass die IT/der Dienstleister meine Probleme nicht ernst nimmt bzw. nicht zuverlässig arbeitet.'\n- Appell: 'Tu jetzt endlich etwas, nimm mich und mein Problem ernst, löse das schnell und zuverlässig.'\n\nDer Techniker hat nur mit seinem 'Sach-Ohr' gehört und mit einer Sach-/Schuld-Aussage geantwortet; er hat weder die Selbstoffenbarung (Stress des Kunden) noch die Beziehungsebene (Vertrauen) noch den Appell (schnelle, verlässliche Hilfe) aufgegriffen. Genau das führt typischerweise zur Eskalation, weil sich der Kunde auf der Beziehungsebene abgewertet fühlt.\n\nDEESKALIERENDE REAKTION: Der Techniker sollte zunächst die Beziehungs- und Selbstoffenbarungsebene ansprechen (aktives Zuhören, Verständnis zeigen, Ich-Botschaften statt Vorwürfe) und erst danach zur Sachebene zurückkehren, z. B.: 'Ich verstehe, dass der Ausfall Sie gerade sehr unter Druck setzt und das schon nicht das erste Mal ist – das ist ärgerlich. Lassen Sie uns das jetzt gemeinsam Schritt für Schritt lösen: Ich sehe mir die Störung sofort an und halte Sie laufend auf dem aktuellen Stand.' Damit wird der Appell erfüllt (sofortiges Handeln), die Beziehungsebene versorgt (Verständnis statt Rechtfertigung) und erst danach sachlich an der Ursache gearbeitet – im Sinne des Eisberg-Modells wird also zuerst der 'unter Wasser' liegende Teil adressiert, bevor die Sachebene weiterbearbeitet wird.",
-    "erklaerungKurz": "Die Kundenaussage enthält weit mehr als die Sachinformation 'Ausfall'. Eisberg-Modell: Beziehungsebene (Frust, Vertrauen) liegt unsichtbar unter der sichtbaren Sachaussage. Vier-Ohren-Modell: Selbstoffenbarung (Stress), Beziehung (Enttäuschung) und Appell (schnelle Hilfe) werden vom Techniker ignoriert, der nur sachlich/rechtfertigend reagiert. Deeskalation gelingt, indem zuerst Beziehungs-/Gefühlsebene aufgegriffen wird, bevor die Sachlage geklärt wird.",
-    "erklaerungLang": "Kommunikationskonflikte lassen sich selten mit einem einzigen Modell vollständig erklären – erst die Kombination macht sichtbar, warum eine Reaktion eskaliert. Das Eisberg-Modell zeigt, dass jede Kommunikation aus einem kleinen sichtbaren Sachanteil und einem großen, meist unbewussten Beziehungs-/Gefühlsanteil besteht. Das Vier-Ohren-Modell von Schulz von Thun differenziert diesen 'unsichtbaren' Anteil weiter in Selbstoffenbarung, Beziehung und Appell. In der Praxis eskalieren Konflikte häufig, weil eine Partei ausschließlich mit dem Sach-Ohr hört bzw. antwortet und die anderen drei Ebenen ignoriert – wie hier der Techniker, der die Kundenäußerung als reinen Vorwurf (Sachebene) auffasst und mit Gegen-Vorwurf reagiert, statt den dahinterliegenden Stress und Appell zu erkennen. Eine professionelle, deeskalierende Reaktion muss deshalb bewusst zuerst die Beziehungs- und Gefühlsebene bedienen (Verständnis, aktives Zuhören, Ich-Botschaften), um überhaupt wieder eine Sachebene herstellen zu können, auf der das eigentliche technische Problem bearbeitet werden kann. Für die AP1-Prüfung ist entscheidend, dass beide Modelle nicht isoliert, sondern ergänzend zueinander angewendet werden können.",
+    "frage": "Ein Techniker der Fritzlarer IT-Service GmbH ist bei der Schlosserei Voss vor Ort, um eine Störung an der Fertigungssteuerungs-Software zu beheben. Der Kunde sagt gereizt: \"Typisch IT – schon wieder funktioniert gar nichts, und ich habe wieder Ausfallzeit an der Maschine!\" Der Techniker antwortet knapp: \"Ich kann doch nichts dafür, dass Ihre Mitarbeiter falsch damit umgehen.\" Die Situation eskaliert, der Kunde droht mit Kündigung des Wartungsvertrags.\n\nAnalysieren Sie die Aussage des Kunden mit dem Vier-Ohren-Modell (Schulz von Thun): Welche vier Botschaften sendet er, und mit welchem Ohr hört der Techniker? Ordnen Sie das Missverständnis außerdem in das Sender-Empfänger-Modell ein. Entwickeln Sie anschließend eine deeskalierende Reaktion des Technikers mit den Mitteln des aktiven Zuhörens.",
+    "musterloesung": "VIER-OHREN-MODELL (Schulz von Thun) – die Aussage des Kunden:\n- Sachinhalt: Die Fertigungssoftware funktioniert nicht, die Maschine steht still.\n- Selbstoffenbarung: Ich bin gestresst und frustriert, der Ausfall kostet mich Geld und Liefertermine.\n- Beziehung: Auf euch als IT-Dienstleister ist kein Verlass ('Typisch IT', 'schon wieder').\n- Appell: Behebt das sofort und sorgt dafür, dass es nicht wieder passiert.\n\nDer Techniker hört vor allem mit dem Beziehungsohr: Er nimmt 'Typisch IT' als persönlichen Vorwurf und antwortet mit einem Gegenvorwurf an die Mitarbeiter des Kunden. Damit sendet er selbst eine Beziehungsbotschaft ('Ihr seid schuld') und überhört Selbstoffenbarung (Stress) und Appell (schnelle Hilfe) – der Konflikt eskaliert.\n\nSENDER-EMPFÄNGER-MODELL: Der Kunde codiert Ärger und Bitte um Hilfe in einen pauschalen Vorwurf; der Techniker decodiert die Nachricht nur als Angriff. Die Störung liegt nicht im Übertragungskanal, sondern in der Decodierung beim Empfänger. Die Rückkopplung (Nachfragen, Bestätigen) fehlt.\n\nDEESKALIERENDE REAKTION (aktives Zuhören): Gefühl spiegeln, Appell aufgreifen, Ich-Botschaft statt Schuldzuweisung, erst danach zur Sache, z. B.: 'Ich verstehe, dass der Stillstand Sie gerade unter Druck setzt – und dass es nicht das erste Mal ist, ist ärgerlich. Ich kümmere mich jetzt sofort darum und sage Ihnen in zehn Minuten, woran es liegt und wie lange es dauert.' Damit sind Selbstoffenbarung (Stress anerkannt), Beziehung (Verlässlichkeit zeigen) und Appell (sofort handeln) bedient; die Ursache (Bedienfehler oder Softwarefehler) wird danach sachlich geklärt und nicht als Vorwurf formuliert.",
+    "erklaerungKurz": "Der Kunde sendet vier Botschaften: Sache (Maschine steht), Selbstoffenbarung (Stress), Beziehung (kein Verlass auf die IT) und Appell (sofort beheben). Der Techniker hört mit dem Beziehungsohr nur den Vorwurf und kontert mit einem Gegenvorwurf. Deeskalation: aktiv zuhören, Gefühl und Appell aufgreifen, Ich-Botschaft statt Schuldzuweisung, dann die Sache klären.",
+    "erklaerungLang": "Konflikte im Kundengespräch eskalieren selten wegen der Sachfrage, sondern weil eine Seite eine andere Botschaft heraushört, als gemeint war. Das Vier-Ohren-Modell zeigt, welche: Wer 'Typisch IT' mit dem Beziehungsohr hört, fühlt sich angegriffen und verteidigt sich – und sendet mit der Schuldzuweisung selbst eine Beziehungsbotschaft. Das Sender-Empfänger-Modell ergänzt den Blick auf den Ablauf: Die Störung liegt in der Decodierung beim Empfänger, nicht im Kanal, und es fehlt die Rückkopplung durch Nachfragen. Aktives Zuhören setzt genau dort an: Gefühle spiegeln, den Inhalt mit eigenen Worten wiederholen, nachfragen. Erst wenn der Kunde sich ernst genommen fühlt, ist das Gespräch wieder auf der Sachebene möglich.\nMerke: Erst die Beziehung klären, dann die Sache – und Vorwürfe nie mit Gegenvorwürfen beantworten.",
     "verweis": "Modul 02, Abschnitt 2.3 – Kommunikationsmodelle in Kundengesprächen",
     "schluesselbegriffe": {
       "pflicht": [
         [
-          "Eisberg",
-          "Sachebene",
-          "Oberfläche"
+          "Beziehungsohr",
+          "Beziehungsebene",
+          "Beziehungsseite",
+          "Vorwurf"
         ],
         [
-          "Emotionen",
+          "Selbstoffenbarung",
+          "Stress",
           "Frust",
-          "Angst",
-          "nicht ernst genommen"
+          "gestresst"
         ],
         [
-          "Verständnis",
+          "Appell",
+          "Aufforderung",
+          "sofort beheben"
+        ],
+        [
           "aktiv zuhören",
-          "Empathie",
-          "zuhören"
+          "aktives Zuhören",
+          "Ich-Botschaft",
+          "spiegeln",
+          "Verständnis"
         ]
       ],
       "kuer": [
-        "Existenzangst",
-        "Selbstoffenbarung",
-        "Schuldzuweisung"
+        "Sachinhalt",
+        "Decodierung",
+        "Gegenvorwurf",
+        "Rückkopplung"
       ]
     }
   },
@@ -604,6 +617,11 @@
   {
     "id": "M02-760",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",

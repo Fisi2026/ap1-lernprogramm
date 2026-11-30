@@ -218,6 +218,11 @@
   {
     "id": "M02-926",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01; T1-03.04 Angebotsvergleich"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",
@@ -226,7 +231,7 @@
     "rechner": true,
     "frage": "Die Borkener Bürotechnik GmbH holt für neue Switches zwei Angebote ein. Angebot A: Listenpreis 4.000,00 EUR netto, 10 % Rabatt, 2 % Skonto, Frachtkosten 120,00 EUR. Angebot B: Listenpreis 3.900,00 EUR netto, 5 % Rabatt, 3 % Skonto, Frachtkosten 80,00 EUR. Skonto wird in beiden Fällen genutzt.",
     "erklaerungKurz": "Verglichen wird der Bezugspreis: Listenpreis minus Rabatt = Zieleinkaufspreis, minus Skonto = Bareinkaufspreis, plus Bezugskosten = Bezugspreis. Angebot A liegt mit 3.648,00 EUR um 25,85 EUR unter Angebot B (3.673,85 EUR).",
-    "erklaerungLang": "Angebot A: 4.000,00 EUR - 10 % = 3.600,00 EUR Zieleinkaufspreis; - 2 % Skonto (72,00 EUR) = 3.528,00 EUR Bareinkaufspreis; + 120,00 EUR Fracht = 3.648,00 EUR Bezugspreis. Angebot B: 3.900,00 EUR - 5 % = 3.705,00 EUR; - 3 % Skonto (111,15 EUR) = 3.593,85 EUR; + 80,00 EUR Fracht = 3.673,85 EUR Bezugspreis. Angebot A ist also um 25,85 EUR günstiger, obwohl sein Listenpreis höher und sein Skontosatz niedriger ist – der höhere Rabatt und die Reihenfolge der Abzüge kehren das Bild um. Wichtig: Skonto wird immer vom bereits um den Rabatt verminderten Betrag berechnet, Bezugskosten werden erst danach addiert und sind nicht skontierfähig.",
+    "erklaerungLang": "Angebot A: 4.000,00 EUR - 10 % = 3.600,00 EUR Zieleinkaufspreis; - 2 % Skonto (72,00 EUR) = 3.528,00 EUR Bareinkaufspreis; + 120,00 EUR Fracht = 3.648,00 EUR Bezugspreis. Angebot B: 3.900,00 EUR - 5 % = 3.705,00 EUR; - 3 % Skonto (111,15 EUR) = 3.593,85 EUR; + 80,00 EUR Fracht = 3.673,85 EUR Bezugspreis. Angebot A ist also um 25,85 EUR günstiger, obwohl sein Listenpreis höher, sein Skontosatz niedriger und seine Fracht höher ist – der doppelt so hohe Rabatt (10 % statt 5 %) gleicht das mehr als aus. Wichtig: Skonto wird immer vom bereits um den Rabatt verminderten Betrag berechnet, Bezugskosten werden erst danach addiert und sind nicht skontierfähig.",
     "verweis": "Modul 02, Abschnitt 2.1 – Angebotsvergleich über den Einstandspreis",
     "schritt1": {
       "frage": "Welche Größe ist für den Angebotsvergleich maßgeblich?",

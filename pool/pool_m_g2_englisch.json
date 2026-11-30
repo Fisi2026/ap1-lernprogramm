@@ -2,6 +2,11 @@
   {
     "id": "M02-958",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",
@@ -28,6 +33,11 @@
   {
     "id": "M02-959",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",
@@ -39,7 +49,7 @@
       "Rücksendungen ohne gültige RMA-Nummer werden zurückgewiesen.",
       "Die Ware ist innerhalb von 14 Tagen nach Ausstellung der RMA-Nummer in der Originalverpackung zurückzusenden.",
       "Die Versandkosten trägt in jedem Fall der Lieferant.",
-      "Die Erstattung erfolgt innerhalb von 10 Werktagen nach Wareneingang, also noch vor der Prüfung."
+      "Die Erstattung erfolgt innerhalb von 10 Arbeitstagen nach Wareneingang, also noch vor der Prüfung."
     ],
     "loesungIndizes": [
       0,
@@ -53,13 +63,18 @@
       "Falsch: „Shipping costs are borne by the customer unless the return is due to a defect covered by the warranty\" – der Kunde zahlt, AUSSER es liegt ein Garantiefall vor.",
       "Falsch: „within 10 business days after inspection\" – die Frist beginnt erst nach der Prüfung der Ware, nicht mit dem Wareneingang."
     ],
-    "erklaerungKurz": "RMA-Nummer vorab anfordern, sonst Zurückweisung; 14 Tage ab Ausstellung, Originalverpackung; Versandkosten trägt der Kunde außer im Garantiefall; Erstattung binnen 10 Werktagen NACH der Prüfung.",
-    "erklaerungLang": "RMA steht für „Return Merchandise Authorization\" – die vorherige Freigabe einer Rücksendung. Zwei Textstellen entscheiden hier über richtig und falsch. Erstens „unless\": „Shipping costs are borne by the customer unless …\" formuliert eine Ausnahme, keine generelle Kostenübernahme durch den Lieferanten – wer „unless\" überliest, dreht die Aussage um. Zweitens „after inspection\": Der Fristbeginn für die Erstattung ist die Prüfung, nicht der Wareneingang; zwischen beidem können Tage liegen. Beachtenswert außerdem „business days\" = Werktage, nicht Kalendertage, und „within 14 days of RMA issuance\" – die Frist läuft ab Ausstellung der Nummer, nicht ab Rechnungs- oder Lieferdatum.",
+    "erklaerungKurz": "RMA-Nummer vorab anfordern, sonst Zurückweisung; 14 Tage ab Ausstellung, Originalverpackung; Versandkosten trägt der Kunde außer im Garantiefall; Erstattung binnen 10 Arbeitstagen NACH der Prüfung.",
+    "erklaerungLang": "RMA steht für „Return Merchandise Authorization\" – die vorherige Freigabe einer Rücksendung. Zwei Textstellen entscheiden hier über richtig und falsch. Erstens „unless\": „Shipping costs are borne by the customer unless …\" formuliert eine Ausnahme, keine generelle Kostenübernahme durch den Lieferanten – wer „unless\" überliest, dreht die Aussage um. Zweitens „after inspection\": Der Fristbeginn für die Erstattung ist die Prüfung, nicht der Wareneingang; zwischen beidem können Tage liegen. Beachtenswert außerdem „business days\" = Arbeitstage (Montag bis Freitag), nicht Kalendertage, und „within 14 days of RMA issuance\" – die Frist läuft ab Ausstellung der Nummer, nicht ab Rechnungs- oder Lieferdatum.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte"
   },
   {
     "id": "M02-960",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",
@@ -86,6 +101,11 @@
   {
     "id": "M02-961",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",
@@ -118,6 +138,11 @@
   {
     "id": "M02-962",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",
@@ -138,12 +163,17 @@
       "Falsch: „on all sides\" heißt an allen Seiten, nicht nur hinten."
     ],
     "erklaerungKurz": "Netztrennung vor dem Öffnen, mindestens fünf Minuten Wartezeit für die Kondensatorentladung, Servicearbeiten nur durch qualifiziertes Personal, 10 cm Freiraum an ALLEN Seiten.",
-    "erklaerungLang": "Sicherheitshinweise in englischen Handbüchern sind gestuft: „WARNING\" warnt vor Gefahren für Personen (hier bis hin zu „serious injury or death\"), „CAUTION\" vor Sach- oder leichteren Schäden, „NOTICE\" enthält reine Hinweise. Die Rangfolge zu kennen hilft bei der Einordnung, welche Anweisung unbedingt einzuhalten ist. Fachlich wichtig ist die Wartezeit: Kondensatoren in Netzteilen speichern Ladung und können auch nach dem Trennen vom Netz noch gefährliche Spannungen führen – deshalb „wait at least five minutes\". „Qualified personnel\" meint eine Elektrofachkraft; als Fachinformatiker öffnet man solche Geräte nicht selbst. „On all sides\" bezieht den geforderten Freiraum von 10 cm auf alle Seiten – ein häufiger Planungsfehler beim Einbau in enge Schränke, der zu Überhitzung führt.",
+    "erklaerungLang": "Sicherheitshinweise in englischen Handbüchern sind gestuft: „WARNING\" warnt vor Gefahren für Personen (hier bis hin zu „serious injury or death\"), „CAUTION\" vor leichten bis mittelschweren Verletzungen, „NOTICE\" vor reinen Sachschäden ohne Verletzungsgefahr. Die Rangfolge zu kennen hilft bei der Einordnung, welche Anweisung unbedingt einzuhalten ist. Fachlich wichtig ist die Wartezeit: Kondensatoren in Netzteilen speichern Ladung und können auch nach dem Trennen vom Netz noch gefährliche Spannungen führen – deshalb „wait at least five minutes\". „Qualified personnel\" meint eine Elektrofachkraft; als Fachinformatiker öffnet man solche Geräte nicht selbst. „On all sides\" bezieht den geforderten Freiraum von 10 cm auf alle Seiten – ein häufiger Planungsfehler beim Einbau in enge Schränke, der zu Überhitzung führt.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte"
   },
   {
     "id": "M02-963",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",

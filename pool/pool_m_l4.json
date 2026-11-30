@@ -349,6 +349,11 @@
   {
     "id": "M02-950",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",
@@ -364,8 +369,8 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Die E-Mail verspricht, den Versand zu melden, gibt aber kein konkretes Ankunftsdatum an.",
-      "Es wird nur von einer Verzögerung von zwei Wochen gesprochen, nicht von sofortigem Versand.",
+      "„immediately“ bezieht sich auf die Benachrichtigung über den Versand, nicht auf die Ankunft – die liegt laut Text zwei Wochen später.",
+      "Von 48 Stunden ist im Text keine Rede; genannt ist eine Verzögerung um zwei Wochen („delayed by two weeks“).",
       "Nichts im Text deutet auf eine Bestätigungspflicht hin."
     ],
     "erklaerungKurz": "\"delayed by two weeks\" bedeutet, dass die Lieferung zwei Wochen später ankommt als geplant.",
@@ -375,6 +380,11 @@
   {
     "id": "M02-951",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",
@@ -407,6 +417,11 @@
   {
     "id": "M02-952",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",
@@ -433,6 +448,11 @@
   {
     "id": "M02-953",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",
@@ -440,7 +460,7 @@
     "schwierigkeit": 3,
     "frage": "Amöneburger Datendienste GmbH lädt ihre Daten in die Cloud. Der SLA-Vertrag enthält: \"Service Availability Guarantee: 99.9% uptime per calendar month, measured between 6:00 AM and 6:00 PM Monday through Friday. Excluded from this guarantee: scheduled maintenance, force majeure events, and network issues outside our data center.\" – Für welchen Zeitraum gilt die 99,9%-Verfügbarkeit?",
     "optionen": [
-      "Nur für Werktage von 6:00 bis 18:00 Uhr",
+      "Nur Montag bis Freitag, 6:00 bis 18:00 Uhr",
       "Für alle 7 Tage der Woche, rund um die Uhr",
       "Für Wochentage, ohne geplante Wartungen",
       "Für jeden Monatstag, außer bei Katastrophen"
@@ -448,17 +468,22 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Die SLA ist bewusst auf Werktage und Geschäftszeiten begrenzt (\"Monday through Friday\", \"6:00 AM and 6:00 PM\").",
+      "Die SLA ist bewusst auf Montag bis Freitag und 6 bis 18 Uhr begrenzt (\"Monday through Friday\", \"6:00 AM and 6:00 PM\").",
       "Richtig ist, dass Wartungen ausgenommen sind, aber die Verfügbarkeit ist auf die genannten Zeiten begrenzt.",
       "Die SLA ist explizit NICHT rund um die Uhr gültig."
     ],
-    "erklaerungKurz": "\"99.9% uptime... measured between 6:00 AM and 6:00 PM Monday through Friday\" – die Garantie gilt nur an Werktagen während Geschäftszeiten.",
+    "erklaerungKurz": "\"99.9% uptime... measured between 6:00 AM and 6:00 PM Monday through Friday\" – die Garantie gilt nur montags bis freitags von 6 bis 18 Uhr.",
     "erklaerungLang": "Cloud-SLAs (Service Level Agreements) definieren Verfügbarkeitszusagen oft differenziert nach Zeit und Ausnahmefällen. \"Monday through Friday\" schließt Wochenenden aus, \"6:00 AM to 6:00 PM\" schließt Nächte aus. \"Excluded from this guarantee\" sind Wartungen und höhere Gewalt – das sind Ausnahmen von der 99,9%-Zusage, nicht Bedingungen dafür. Ein häufiger Fehler: SLAs als rund-um-die-Uhr zu interpretieren, wenn sie zeitlich begrenzt sind.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte"
   },
   {
     "id": "M02-954",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",
@@ -492,6 +517,11 @@
   {
     "id": "M02-955",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",
@@ -518,6 +548,11 @@
   {
     "id": "M02-956",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",
@@ -545,12 +580,17 @@
       "Der Text sagt 2.5 kW (2,5 Kilowatt), nicht unter 2 kW."
     ],
     "erklaerungKurz": "\"150 picks per hour\", \"Operating temperature range -5°C to 45°C\", \"24 months parts and labor\", \"Ready for shipment within 4 weeks\" (= innerhalb von 4 Wochen) – alles korrekt außer dem Stromverbrauch (2,5 kW, nicht unter 2 kW).",
-    "erklaerungLang": "Datenblätter (Datasheets) sind technische Spezifikationen. \"Throughput\" = Leistung pro Stunde, \"Operating temperature range\" = Betriebstemperaturbereich, \"Warranty ... parts and labor\" = Garantie für Teile und Arbeit (Full-Service-Garantie), \"within 4 weeks\" = innerhalb von 4 Wochen (minimal). \"2.5 kW\" ist nicht \"unter 2 kW\".",
+    "erklaerungLang": "Datenblätter (Datasheets) sind technische Spezifikationen. \"Throughput\" = Leistung pro Stunde, \"Operating temperature range\" = Betriebstemperaturbereich, \"Warranty ... parts and labor\" = Garantie für Teile und Arbeit, \"within 4 weeks\" = innerhalb von 4 Wochen (spätestens). \"2.5 kW\" ist nicht \"unter 2 kW\".",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte"
   },
   {
     "id": "M02-957",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",

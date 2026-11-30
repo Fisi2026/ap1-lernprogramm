@@ -17,9 +17,11 @@ main
   banner
     heading "Tagesserie" [Ebene 1]
   heading "Kundenbedarfe ermitteln" [Ebene 2]
-  img "Schwierigkeit 1 von 4"
+  img "Schwierigkeit 3 von 4"
   button "Zum gezielten Wiederholen markieren"
   button "⚑ Frage melden"
-  button "Ich hab's überlegt – Optionen zeigen"
+  textbox "Deine Antwort"
+  button "Antwort prüfen" [gesperrt]
+  button "Aufgeben"
   button "Kann ich schon"
   button "Nächste Frage" [gesperrt]
