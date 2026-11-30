@@ -53,3 +53,27 @@ FEHLT", obwohl das Thema „Ticketsystem & Support-Level" 13 Fragen hat. Pool: 1
 4. Nach Entscheid: Fragen im Batch nach dem bewaehrten Verfahren (LEHREN Teil A, `tools/apply_batch.py`), Verweise,
    Suiten, Bau, `check.sh` voll; Release-Bump vorher erfragen.
 5. Hier die Zeile der Runde nachziehen: Fehlalarme / echte Luecken / neue Fragen, Datum, BUILD_LOG-Nummer.
+
+## Qualitaetsrunden ab 30.11.2026 (E083, BUILD_LOG 323)
+
+**Entscheide (Nutzer, 30.11., AskUserQuestion):** Qualitaet der vorhandenen Fragen heben, schlechte Fragen LOESCHEN
+(vorher pruefen, was daran haengt: Bilder, Typen, Sets in `pool/sets/`, Waechter, Gebietsanteile) und die Wichtigkeit
+JE FRAGE neu bewerten, getrennt fuer AP1 und AP2. Massstab ist der Pruefungskatalog (Teil 1 und Teil 2, beide in
+`../Buch/katalog/pruefungskatalog_ocr.txt`). Ein Modul je Chat, M05 zuerst.
+
+**Ablauf je Modul:**
+1. Messen: `node tools/pool_query.js` (Fragen des Moduls), `pool_query.js laengen <modul>`, `verweise <modul>`.
+2. Jede Frage in Batches von 8–12 lesen (bewaehrtes Verfahren `regeln/pool.md`): Antwort, Distraktoren, Laengen,
+   Erklaerung, Verweis; zusaetzlich Item-Writing-Flaws (N50 Q1: absolute Begriffe nur in Distraktoren, „keine/alle der
+   genannten“, Wortwiederholung Stamm ↔ richtige Antwort).
+3. Je Frage festhalten: Befund · Wichtigkeit AP1 und AP2 mit Katalogstelle · Vorschlag behalten/aendern/loeschen.
+4. Loeschliste und Aenderungen dem Nutzer vorlegen (AskUserQuestion), dann EIN Lauf, Suiten, Bau, `check.sh`.
+5. Befunde in `docs/befunde/QUALITAET_<modul>.md`; hier die Zeile der Runde nachziehen.
+
+**Skala (offen bis M05):** probeweise beide – Ebel 0–3 je Teil (3 essenziell, 2 wichtig, 1 ergaenzend, 0 im Teil nicht
+relevant) und 1–5 je Teil; Streuung je Skala messen, dann entscheidet der Nutzer. Ebel „fraglich“ = Loeschliste.
+Bis zum Kern-Umbau (A27) stehen die Werte nur in der Befunddatei, nicht im Pool.
+
+| Runde | Modul | Fragen | Stand |
+|---|---|---:|---|
+| Q1 | M05 | 73 | offen (A26) |
