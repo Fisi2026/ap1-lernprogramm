@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.13.3
+
+- Qualitätssicherung (Modul 05) überarbeitet: 14 doppelte oder fehlerhafte Fragen entfernt, 10 Fragen korrigiert (Erklärungen, eine mehrdeutige Antwortoption, Grammatik, Bewertung einer Freitextfrage).
+
 ## v2.13.2
 
 - Getippte Antworten: Ein Leerzeichen vor dem Satzzeichen am Ende (z. B. „Router .“) macht eine richtige Antwort nicht mehr falsch.

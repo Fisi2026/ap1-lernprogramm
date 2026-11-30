@@ -536,3 +536,22 @@
 **Modell:** Opus 5.5 (Desktop, gmail) · 7T 0 % -> 2 % · Kontext 74k -> ~250k (Schwelle Start+150k erreicht -> M05 im neuen Chat).
 
 **Damit offen:** ►► Qualitaetsrunde M05 (73 Fragen, Opus, `docs/plaene/PLAN_INHALT.md` „Qualitaetsrunden ab 30.11.“): jede Frage lesen, Loeschliste mit Grund, Wichtigkeit AP1/AP2 probeweise in BEIDEN Skalen (Ebel 0-3 und 1-5) mit Katalogstelle, Streuung vergleichen und Skala vorlegen · Skala festlegen, dann Kern-Umbau `wichtigkeit` je Frage (Pool-Feld + Waechter, `lernen.ts` Ziehung je Teil, Bereitschafts-Score je Teil, `pruefungsteil` ableiten) · Qualitaetsrunden der uebrigen Module M01-M04, M06-M08 (je Modul ein Chat, M03/M04 in 2-3 Chats; Reihenfolge nach M05 mit dem Nutzer festlegen) · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
+
+## 30.11.2026 (324) - A26 Qualitaetsrunde M05: 14 geloescht, 10 geaendert, Skala Ebel 0-3 (E084); Release v2.13.3
+
+**Was:** Alle 73 M05-Fragen gelesen (ganzes JSON, Batches zu 9-10), je Frage Befund, Vorschlag und Wichtigkeit AP1/AP2 in beiden
+Skalen mit Katalogstelle (`../Buch/katalog/pruefungskatalog_ocr.txt` Teil 1 Z. 777-796, Teil 2 Z. 1206-1235) ->
+`docs/befunde/QUALITAET_M05.md`. Nutzer (AskUserQuestion, alle Empfehlungen): 14 loeschen, 10 aendern, Ebel 0-3, Patch v2.13.3.
+**Befundklassen:** Dubletten mit Fehler (12), reine Dubletten (2), Erklaerung widerspricht Stamm (107) oder ist sachlich falsch
+(202 Merke, 204 IHK als Auditor, 306 Fehlschluss), mehrdeutiger Distraktor (307 Auditkosten = Fehlerverhuetung), Grammatik-Tell
+(310 \"Ein ___\" vor femininer Loesung), Stamm verraet Loesung (201), absolute Begriffe nur in Distraktoren (402, 771),
+Pflichtbegriffe aus dem Fragetext (604), Thema falsch (461, 950 \"Fehlerkosten-Matrix\" = Risikomatrix).
+**Werkzeuge:** neu `tools/frage_loeschen.py` (Rohtext-Schnitt, Gegenprobe ueber geparste Objekte, `--probe` 7/7);
+`tools/schluessel_setzen.py` schreibt jetzt mit `newline=\"\"` (schrieb unter Windows CRLF).
+**Folgen gemessen:** keine der 14 in `pool/sets/`; 4 IDs in `eingabe.stichprobe.ts` ersetzt; `fragen-ids.ts` neu (1473);
+Suiten freitext 38/38, didaktik 54/54, matrix 31/31. Pool 1487 -> 1473 Fragen + 9 Faelle.
+**main nachgezogen:** lokaler Commit 323 (a354389) und Squash d140efa haben denselben Baum (bfd635a) -> `gitc.sh reset --soft d140efa`
+(Arbeitsbaum war nicht sauber, `nachziehen` haette abgelehnt).
+**Modell:** Opus 5.5 (Desktop, gmail, Sitzung aus Sitzung 323) · 7T 3 % -> 5 % · Kontext 77k -> ~340k (Schwellen Start+150k/+250k).
+
+**Damit offen:** Kern-Umbau Wichtigkeit je Frage mit Ebel 0-3 je Teil (E084; M05-Werte stehen in docs/befunde/QUALITAET_M05.md), dann `wichtigkeit` je Frage (Pool-Feld + Waechter, `lernen.ts` Ziehung je Teil, Bereitschafts-Score je Teil, `pruefungsteil` ableiten) · Qualitaetsrunden der uebrigen Module M01-M04, M06-M08 (je Modul ein Chat, M03/M04 in 2-3 Chats; Reihenfolge nach M05 mit dem Nutzer festlegen) · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)

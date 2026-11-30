@@ -484,32 +484,6 @@
     "verweis": "Modul 05, Abschnitt 5.2 – Testprotokoll gekoppelt mit PDCA/KVP (Check→Act)"
   },
   {
-    "id": "M05-771",
-    "pruefungsteil": "AP1",
-    "modul": "M05",
-    "thema": "Testprotokoll",
-    "gebiet": "A3",
-    "typ": "mc",
-    "schwierigkeit": 3,
-    "frage": "Welche Angaben gehören in ein aussagekräftiges Testprotokoll, damit im KVP nachvollziehbare Verbesserungen möglich sind?",
-    "optionen": [
-      "Testfall-ID, erwartetes und tatsächliches Ergebnis, Testumgebung/-version, Status sowie Datum und Tester.",
-      "Die persönliche Einschätzung des Testers in eigenen Worten, ohne Gegenüberstellung von Soll-Ergebnis und Ist-Ergebnis.",
-      "Ausschließlich der Name des verantwortlichen Programmierers, damit sich der Fehler später eindeutig zuordnen lässt.",
-      "Keine besonderen Angaben; für den kontinuierlichen Verbesserungsprozess sind Testprotokolle ohne jede Bedeutung."
-    ],
-    "loesungIndex": 0,
-    "distraktorErklaerungen": [
-      "",
-      "Ohne Soll-/Ist-Vergleich ist ein Befund weder nachvollziehbar noch reproduzierbar.",
-      "Der KVP ist sach- und nicht schuldorientiert; es geht um Prozess-, nicht um Schuldsuche.",
-      "Testprotokolle sind gerade die Datenbasis (Check) für Verbesserungen im KVP."
-    ],
-    "erklaerungKurz": "Ein gutes Testprotokoll enthält Testfall, Soll/Ist, Umgebung/Version, Status und Datum/Tester – nur so sind Befunde reproduzierbar und im KVP nutzbar.",
-    "erklaerungLang": "Diese Aufgabe koppelt die formale Anforderung an ein Testprotokoll mit dem KVP-Nutzen. Ein aussagekräftiges Protokoll dokumentiert je Testfall: eindeutige ID, erwartetes (Soll) und tatsächliches (Ist) Ergebnis, Testumgebung/Softwareversion, Status (bestanden/fehlgeschlagen) sowie Datum und Tester. Erst diese Nachvollziehbarkeit macht Befunde reproduzierbar und erlaubt es, im KVP gezielte Verbesserungen abzuleiten. Persönliche Meinungen ohne Soll-/Ist-Vergleich oder reine Schuldzuweisungen widersprechen dem sachorientierten Qualitätsgedanken.",
-    "verweis": "Modul 05, Abschnitt 5.2 – Aufbau Testprotokoll gekoppelt mit KVP-Nutzen"
-  },
-  {
     "id": "M02-770",
     "pruefungsteil": "AP1",
     "modul": "M02",
