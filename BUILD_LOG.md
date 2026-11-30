@@ -607,3 +607,26 @@ B3-Untergrenze 103 -> 91 (genehmigte Loeschungen) · Release v2.14.1.
 **Modell:** Opus 5.5 (Desktop, web.de, Sitzung aus Sitzung 327) · 5h 20 % -> 37 % · 7T 4 % -> 7 % · Kontext 103k -> ~350k (Schwellen Start+150k/+250k gemeldet).
 
 **Damit offen:** Q3 Qualitaetsrunde M02 (124 Fragen) nach E083/E084 wie M05/M08: jede Frage lesen, Befund + Ebel 0-3 je Teil in `docs/befunde/QUALITAET_M02.md`, Loeschliste/Aenderungen per AskUserQuestion vorlegen, dann umsetzen (Reihenfolge E086: M02, M01, M07, M06, M04, M03) · Dependabot-PR #11 (jscpd 4.3.0 -> 5.4.3, Major) ist rot in `check.sh teil pruefung` – Ursache messen (Ratschen-Selbsttest jscpd), beheben oder schliessen; PR #10 (wrangler 4.168.0) ist gruen – uebernehmen · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
+
+## 30.11.2026 (329) - A30 Q3 Qualitaetsrunde M02 umgesetzt: 10 geloescht, 19 geaendert, M02-031 neu; Release v2.14.2
+
+**Was:** Umsetzung von `docs/befunde/QUALITAET_M02.md` (Abschnitt „Umsetzung“; Befund in drei Sitzungen, alle 124 Fragen gelesen). 10 Fragen
+geloescht (`tools/frage_loeschen.py`: 010, 015, 102, 105, 109, 113, 310, 534, 540, 941), 16 laut Tabelle korrigiert (`tools/opt_ersatz.py`,
+750 neu als 4-Ohren + Sender-Empfaenger + aktives Zuhoeren mit `schluessel_setzen.py`), Microsoft Solutions Partner (seit 3.10.2022) und
+TD SYNNEX (Fusion 1.9.2021) per WebSearch geprueft.
+**Nutzer-Entscheide (AskUserQuestion, 30.11.):** Loeschliste alle 7 + Paare 010/113/534 · 750 neu schreiben · alle Aenderungen · Nachscan-Funde
+M02-114 (Tech Data -> TD SYNNEX) und M02-733/959 („business days“ = Arbeitstage Montag bis Freitag statt Werktage, wie 953) aendern · Release v2.14.2.
+**E087 – neue Frage M02-031:** mit 015 und 109 fielen beide Stufe-2-Fragen von „Kommunikationsmodelle“, `test_didaktik` 53/1 („uebersprungene
+Schwierigkeitsstufe: 1“). Neu: mc Stufe 2, Rueckmeldung im Sender-Empfaenger-Modell (Kurs 2.3), `apply_batch.py` wies den ersten Entwurf mit
+Laengen-Tell (76/75) zurueck, danach zehn Pruefklassen bestanden; didaktik 54/0.
+**Folgen gemessen:** Stichprobe 102 -> M02-022, 534 -> M03-726, 941 gestrichen; `klausur_k2.json` ohne 105/113; `fragen-ids.ts` 1452; Pool 1461 ->
+1452 Fragen + 9 Faelle (M02 124 -> 115); `pool_laden.js --pruefe` OK; Suiten didaktik 54/0, freitext 38/0, wirtschaft 32/0; `wichtigkeit.py
+--pruefe` OK 265 bewertet (M02 115/115); Gebietsblock neu. Nachscans (ganze Frage-Objekte + Kurs/Spickzettel): Gold/Silver Partner 0, Tech Data 1
+(114, geaendert), FK0x 1 (M03-743, M03-Runde), Werktag 11 (2 geaendert, 9 im Rechtssinn richtig), kaskadier 4 (richtig verwendet), Eisberg im Inhalt 0.
+**Folgetests:** `schema.deckung.test.ts` – die Stichprobe (erste 12 je Typ) verlor mit 534 den Fall ({sN|N},{sN|N}), M03-541 bringt
+({sN},{sN/jahre|N}) – Liste getauscht; Schnappschuesse ueben (A1 176 -> 174, A2 272 -> 267), serie (andere Tagesfrage), glossar (Begriffe 66 -> 65) nachgezogen.
+**Beleg 328 (M08-Leitung, eingebauter Browser 30.11.):** `app-sw.js?v=f54c635` = `ap1-app-2.14.1-1b7e3280` = main; Buendel `index-5wIpuqfm.js` traegt 2.14.1,
+M08-344 neu, M08-004 fehlt, „in Textform abzufassen“ drin, kein „zürst“, Bild M08-335 mit 7 Textzeilen, Konsole ohne Fehler; PR #18 gemergt (Tag v2.14.1, CI + Deploy gruen).
+**Modell:** Opus 5.5 (Desktop, web.de, Sitzung aus Sitzung 328, Teil 3) · 5h 71 % -> 81 % · 7T 11 % -> 12 % · Kontext 90k -> ~215k.
+
+**Damit offen:** Q4 Qualitaetsrunde M01 (154 Fragen) nach E083/E084/E087 wie M02/M05/M08: jede Frage lesen, Befund + Ebel 0-3 je Teil in `docs/befunde/QUALITAET_M01.md`, Loeschliste/Aenderungen per AskUserQuestion vorlegen, dann umsetzen (danach M07, M06, M04, M03 – dort auch M03-743 „FK03“) · Dependabot-PR #11 (jscpd 4.3.0 -> 5.4.3, Major) ist rot in `check.sh teil pruefung` – Ursache messen (Ratschen-Selbsttest jscpd), beheben oder schliessen; PR #10 (wrangler 4.168.0) ist gruen – uebernehmen · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)

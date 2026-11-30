@@ -491,6 +491,11 @@
   {
     "id": "M02-770",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01; T1-01.02 Vor-/Nachkalkulation"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",
@@ -518,6 +523,11 @@
   {
     "id": "M02-771",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01; T1-01.02 Vor-/Nachkalkulation"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",

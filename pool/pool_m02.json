@@ -2,6 +2,11 @@
   {
     "id": "M02-001",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
     "modul": "M02",
     "thema": "Marktformen & Marktsituation",
     "gebiet": "A1",
@@ -28,12 +33,17 @@
   {
     "id": "M02-002",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
     "modul": "M02",
     "thema": "Marktformen & Marktsituation",
     "gebiet": "A1",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Im Jahr 2021–2023 war die Nachfrage nach Grafikkarten und Servern sehr hoch, das Angebot knapp. Welche Marktseite dominiert, und was ist die Folge für Preise?",
+    "frage": "In den Jahren 2021–2023 war die Nachfrage nach Grafikkarten und Servern sehr hoch, das Angebot knapp. Welche Marktseite dominiert, und was ist die Folge für Preise?",
     "optionen": [
       "Käufermarkt — Preise sinken",
       "Verkäufermarkt — Preise sinken",
@@ -54,6 +64,11 @@
   {
     "id": "M02-003",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.02"
+    },
     "modul": "M02",
     "thema": "Bedarfsanalyse & Marktforschung",
     "gebiet": "A1",
@@ -87,6 +102,11 @@
   {
     "id": "M02-004",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.03"
+    },
     "modul": "M02",
     "thema": "Kommunikationsmodelle",
     "gebiet": "A1",
@@ -118,6 +138,11 @@
   {
     "id": "M02-005",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.03"
+    },
     "modul": "M02",
     "thema": "Kommunikationsmodelle",
     "gebiet": "A1",
@@ -146,6 +171,11 @@
   {
     "id": "M02-006",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05, T1-03.04"
+    },
     "modul": "M02",
     "thema": "Nutzwertanalyse",
     "gebiet": "A1",
@@ -186,6 +216,11 @@
   {
     "id": "M02-007",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01 (quantitative Angebotsbewertung)"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",
@@ -213,6 +248,11 @@
   {
     "id": "M02-008",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
     "modul": "M02",
     "thema": "Marktformen & Marktsituation",
     "gebiet": "A1",
@@ -251,6 +291,11 @@
   {
     "id": "M02-009",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.04"
+    },
     "modul": "M02",
     "thema": "Präsentation & Quellen",
     "gebiet": "A4",
@@ -275,41 +320,13 @@
     "verweis": "Modul 02, Abschnitt 2.4 Informationen aufbereiten und präsentieren sowie Quellen auswerten können"
   },
   {
-    "id": "M02-010",
-    "pruefungsteil": "AP1",
-    "modul": "M02",
-    "thema": "Präsentation & Quellen",
-    "gebiet": "A4",
-    "typ": "dropdown",
-    "schwierigkeit": 2,
-    "frage": "Eine professionelle IT-Präsentation für die Geschäftsführung sollte mit einer ___ beginnen, die das Thema und die Ansprechpartner nennt. Danach folgt eine ___ mit Übersicht. Der Fokus liegt auf ROI und Kostenersparnis, nicht auf technischen Details, und die Dauer sollte etwa 15 Minuten nicht überschreiten.",
-    "luecken": [
-      {
-        "optionen": [
-          "Agenda",
-          "Schlussfolie",
-          "Titelfolie",
-          "Diskussionsrunde"
-        ],
-        "loesung": 2
-      },
-      {
-        "optionen": [
-          "Titelfolie",
-          "Agenda",
-          "Zusammenfassung",
-          "Diskussion"
-        ],
-        "loesung": 1
-      }
-    ],
-    "erklaerungKurz": "Der strukturelle Aufbau einer Präsentation beginnt mit Titel und Agenda. Dies hilft Zuhörern, sich zu orientieren und Zeit optimal zu nutzen.",
-    "erklaerungLang": "Eine professionelle Präsentation folgt einem bewährten Aufbau.\n• Titelfolie (Thema, Datum, Kontakt), Agenda (Übersicht), Problem, Lösung, Handlungsoptionen, Call-to-Action.\n• Für die Geschäftsführung: wirtschaftliche Sprache, Fokus auf ROI (Return on Investment) und Risiken, nicht auf technische Details.\n• Zeitbudget eng (oft 15 Minuten), Folien prägnant (max. 5–7 Zeilen je Folie).\nMerke: Zielgruppenorientierung ist entscheidend.",
-    "verweis": "Modul 02, Abschnitt 2.4 Informationen aufbereiten und präsentieren sowie Quellen auswerten können"
-  },
-  {
     "id": "M02-011",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05"
+    },
     "modul": "M02",
     "thema": "Nutzwertanalyse",
     "gebiet": "A1",
@@ -351,6 +368,11 @@
   {
     "id": "M02-012",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
     "modul": "M02",
     "thema": "Marktformen & Marktsituation",
     "gebiet": "A1",
@@ -391,6 +413,11 @@
   {
     "id": "M02-013",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05"
+    },
     "modul": "M02",
     "thema": "Nutzwertanalyse",
     "gebiet": "A1",
@@ -424,6 +451,11 @@
   {
     "id": "M02-014",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05"
+    },
     "modul": "M02",
     "thema": "Vertriebsformen",
     "gebiet": "A1",
@@ -448,34 +480,13 @@
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können"
   },
   {
-    "id": "M02-015",
-    "pruefungsteil": "AP1",
-    "modul": "M02",
-    "thema": "Kommunikationsmodelle",
-    "gebiet": "A1",
-    "typ": "mc",
-    "schwierigkeit": 2,
-    "frage": "Ein Kunde sagt zu seinem IT-Berater: 'Ihr Angebot ist mir zu teuer.' Auf welcher Ebene des 4-Ohren-Modells liegt die primäre Information?",
-    "optionen": [
-      "Sachebene — der Preis übersteigt das Budget des Kunden",
-      "Beziehungsebene — der Kunde möchte bessere Konditionen",
-      "Appellebene — der Kunde fordert Preisrabatt oder Alternative",
-      "Selbstoffenbarungsebene — sein Budget ist begrenzt"
-    ],
-    "loesungIndex": 0,
-    "distraktorErklaerungen": [
-      "",
-      "Das ist eher eine Interpretation der Beziehung, nicht die primäre Info.",
-      "Das ist eher der implizite Appell, nicht die Sachaussage.",
-      "Das ist ein Aspekt, aber nicht die Sachebene selbst."
-    ],
-    "erklaerungKurz": "Die Sachebene ist die reine Information: 'Das Angebot ist zu teuer = Preis übersteigt mein Budget.' Die anderen Ebenen sind Interpretationen des Empfängers.",
-    "erklaerungLang": "Das 4-Ohren-Modell unterscheidet vier Interpretationsebenen; die Sachebene ist die reine Faktinformation.\n• „Ihr Angebot ist zu teuer\" heißt auf der Sachebene: Der Preis überschreitet mein Budget bzw. meine Kostenerwartung.\n• Der IT-Berater reagiert sachlich: Ist das Budget verhandelbar? Gibt es günstigere Alternativen? Sind längere Zahlungsfristen möglich?\nMerke: Auf der Sachebene mit Lösungen antworten, nicht emotional.",
-    "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können"
-  },
-  {
     "id": "M02-016",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01; T1-03.04 Finanzierungskosten"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",
@@ -511,6 +522,11 @@
   {
     "id": "M02-017",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.02"
+    },
     "modul": "M02",
     "thema": "Bedarfsanalyse & Marktforschung",
     "gebiet": "A1",
@@ -537,12 +553,17 @@
   {
     "id": "M02-018",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.03"
+    },
     "modul": "M02",
     "thema": "Kommunikationsmodelle",
     "gebiet": "A1",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein IT-Support-Techniker schreibt folgende E-Mail an einen Kunden: 'Wir haben das Ticket #12345 erhalten. Wir bearbeiten Ihre Anfrage und werden Sie bis morgen 18 Uhr mit einer Lösung kontaktieren. Falls Rückfragen: schreiben Sie an support@company.de.' Auf welcher Ebene des Sender-Empfänger-Modells liegt hier eine mögliche Störquelle?",
+    "frage": "Ein IT-Support-Techniker schreibt folgende E-Mail an einen Kunden: 'Wir haben das Ticket #12345 erhalten. Wir bearbeiten Ihre Anfrage und werden Sie bis morgen 18 Uhr mit einer Lösung kontaktieren. Falls Rückfragen: schreiben Sie an support@company.de.' Welche Art von Störquelle im Sender-Empfänger-Modell ist hier möglich?",
     "optionen": [
       "Technisch — E-Mail landet im Spam-Ordner",
       "Semantisch — 'Ticket' ist dem Kunden unbekannt",
@@ -563,6 +584,11 @@
   {
     "id": "M02-019",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.02/02.03"
+    },
     "modul": "M02",
     "thema": "Bedarfsanalyse & Marktforschung",
     "gebiet": "A1",
@@ -589,6 +615,11 @@
   {
     "id": "M02-020",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.02"
+    },
     "modul": "M02",
     "thema": "Bedarfsanalyse & Marktforschung",
     "gebiet": "A1",
@@ -623,6 +654,11 @@
   {
     "id": "M02-021",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",
@@ -649,6 +685,11 @@
   {
     "id": "M02-022",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",
@@ -684,6 +725,11 @@
   {
     "id": "M02-023",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03/02.04 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",
@@ -723,6 +769,11 @@
   {
     "id": "M02-024",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",
@@ -744,11 +795,16 @@
     ],
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
     "erklaerungKurz": "„Critical vulnerability\" bezeichnet eine kritische Sicherheitslücke, „strongly recommended\" eine nachdrückliche Empfehlung. Zusammen bedeutet das: zeitnah einspielen, nach den Regeln des Change-Managements.",
-    "erklaerungLang": "Herstellermeldungen zu Sicherheitslücken folgen einem festen Sprachmuster, das man an drei Stellen richtig lesen muss.\n• vulnerability = Schwachstelle, Sicherheitslücke. Zusammen mit „critical\" die höchste der üblichen Einstufungen.\n• fix = Behebung. „This update fixes\" heißt: Die Lücke ist mit dieser Version geschlossen.\n• strongly recommended = nachdrücklich empfohlen. In der Praxis der Herstellersprache ist das die zweitschärfste Stufe nach „required\".\n• Richtige Reaktion: Update einplanen, im Testsystem prüfen, dann zeitnah ausrollen – nicht bis zum nächsten Wartungsfenster in einem halben Jahr warten.\n• Ungepatchte kritische Lücken sind der häufigste Einstiegsweg für Angriffe, weil sie öffentlich dokumentiert sind.\nMerke: „critical\" plus „strongly recommended\" heißt handeln, nicht ablegen."
+    "erklaerungLang": "Herstellermeldungen zu Sicherheitslücken folgen einem festen Sprachmuster, das man an drei Stellen richtig lesen muss.\n• vulnerability = Schwachstelle, Sicherheitslücke. Zusammen mit „critical\" die höchste der üblichen Einstufungen.\n• fix = Behebung. „This update fixes\" heißt: Die Lücke ist mit dieser Version geschlossen.\n• strongly recommended = nachdrücklich empfohlen.\n• Richtige Reaktion: Update einplanen, im Testsystem prüfen, dann zeitnah ausrollen – nicht bis zum nächsten Wartungsfenster in einem halben Jahr warten.\n• Ungepatchte kritische Lücken sind der häufigste Einstiegsweg für Angriffe, weil sie öffentlich dokumentiert sind.\nMerke: „critical\" plus „strongly recommended\" heißt handeln, nicht ablegen."
   },
   {
     "id": "M02-025",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.03"
+    },
     "modul": "M02",
     "thema": "Kommunikationsmodelle",
     "gebiet": "A1",
@@ -775,6 +831,11 @@
   {
     "id": "M02-026",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.03"
+    },
     "modul": "M02",
     "thema": "Kommunikationsmodelle",
     "gebiet": "A1",
@@ -801,6 +862,11 @@
   {
     "id": "M02-027",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.04"
+    },
     "modul": "M02",
     "thema": "Präsentation & Quellen",
     "gebiet": "A4",
@@ -827,6 +893,11 @@
   {
     "id": "M02-028",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.04; T2-01.03"
+    },
     "modul": "M02",
     "thema": "Präsentation & Quellen",
     "gebiet": "A4",
@@ -860,6 +931,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05, T1-03.04"
+    },
     "modul": "M02",
     "thema": "Nutzwertanalyse",
     "id": "M02-029",
@@ -887,6 +963,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "id": "M02-030",
@@ -913,8 +994,44 @@
     "gebiet": "A2"
   },
   {
+    "id": "M02-031",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.03"
+    },
+    "modul": "M02",
+    "thema": "Kommunikationsmodelle",
+    "gebiet": "A1",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Ein Systemintegrator hat einem Kunden am Telefon die Schritte der geplanten Server-Umstellung erklärt. Bevor er auflegt, bittet er den Kunden, die nächsten Schritte kurz in eigenen Worten zu wiederholen. Welches Element des Sender-Empfänger-Modells nutzt er damit?",
+    "optionen": [
+      "Rückmeldung – er prüft, ob der Kunde die Nachricht richtig entschlüsselt hat",
+      "Codierung – er übersetzt seine Nachricht in Worte, die der Kunde versteht",
+      "Kanal – er stellt sicher, dass das Telefon der passende Übertragungsweg ist",
+      "Störquelle – er beseitigt eine technische Störung in der rauschenden Telefonleitung"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Codieren heißt, die eigene Nachricht in Worte zu fassen. Die Bitte um Wiederholung dient dagegen der Kontrolle, ob sie angekommen ist.",
+      "Der Kanal ist das Telefon selbst. Um die Wahl des Übertragungswegs geht es bei der Bitte um Wiederholung nicht.",
+      "Von einer gestörten Verbindung ist keine Rede. Die Wiederholung deckt Verständnisfehler auf, keine technischen."
+    ],
+    "erklaerungKurz": "Lässt der Sender den Empfänger die Nachricht in eigenen Worten wiederholen, holt er eine Rückmeldung (Feedback) ein: Er erkennt, ob die Nachricht so entschlüsselt wurde, wie er sie gemeint hat.",
+    "erklaerungLang": "Im Sender-Empfänger-Modell codiert der Sender seine Nachricht, sie läuft über einen Kanal, und der Empfänger decodiert sie.\n• Auf dem Weg können Störungen wirken: technisch, semantisch (z. B. Fachbegriffe) oder organisatorisch.\n• Ob die Nachricht richtig angekommen ist, weiß der Sender erst durch die Rückmeldung des Empfängers.\n• Die Wiederholung in eigenen Worten ist eine einfache Form davon: Ein Missverständnis fällt auf, bevor die Umstellung beginnt.\nMerke: Ohne Rückmeldung weiß der Sender nur, was er gesagt hat, nicht, was angekommen ist.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Sender-Empfänger-Modell (Shannon & Weaver)"
+  },
+  {
     "id": "M02-050",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",
@@ -938,6 +1055,11 @@
   {
     "id": "M02-101",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",
@@ -973,51 +1095,13 @@
     }
   },
   {
-    "id": "M02-102",
-    "pruefungsteil": "AP1",
-    "modul": "M02",
-    "thema": "Bezugskalkulation & Skonto",
-    "gebiet": "A2",
-    "typ": "zuordnung",
-    "schwierigkeit": 3,
-    "paare": [
-      [
-        "Listenpreis",
-        "Vom Hersteller veröffentlichter Preis (Katalogpreis) ohne Rabatte"
-      ],
-      [
-        "Rabatt",
-        "Mengenermäßigung beim Kauf größerer Stückzahlen (z. B. 10%, 15%)"
-      ],
-      [
-        "Zieleinkaufspreis",
-        "Preis nach Rabattabzug (Listenpreis − Rabatt)"
-      ],
-      [
-        "Skonto",
-        "Zahlungsrabatt für schnelle Bezahlung (z. B. 2%, 3%)"
-      ],
-      [
-        "Bareinkaufspreis",
-        "Preis nach Rabatt und Skonto (endgültiger Kaufpreis ohne Kosten)"
-      ],
-      [
-        "Bezugskosten",
-        "Transport, Versand, Verpackung, Zoll — addiert zum Bareinkaufspreis"
-      ]
-    ],
-    "extra": [
-      "Bezugspreis",
-      "Selbstkostenpreis"
-    ],
-    "erklaerungKurz": "Die Bezugskalkulation zeigt alle Schritte vom Listenpreis zum finalen Bezugspreis. Rabatt und Skonto werden sequenziell abgezogen, nicht addiert.",
-    "erklaerungLang": "Der Weg vom Listenpreis zum Bezugspreis läuft in festen Stufen.\n• Listenpreis (Katalog) → Rabatt (Menge) → Zieleinkaufspreis.\n• → Skonto (Zeit/Zahlung) → Bareinkaufspreis.\n• → Bezugskosten → Bezugspreis (final).\nMerke: Jeder Begriff markiert eine Stufe – das ist das Rückgrat der Kostenrechnung.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Begriffe der Bezugskalkulation",
-    "frage": "Ordnen Sie die Begriffe der Bezugskalkulation der korrekten Definition zu."
-  },
-  {
     "id": "M02-103",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05"
+    },
     "modul": "M02",
     "thema": "Nutzwertanalyse",
     "gebiet": "A1",
@@ -1037,13 +1121,18 @@
       "Die Analyse ist nicht wertlos; die Robustheit wird durch eine Sensitivitätsanalyse geprüft, nicht durch Markenpräferenz.",
       "Vertagung ist möglich, aber Sensitivitätsanalyse gibt erst die Sicherheit, ob die Gewichtung robust ist."
     ],
-    "erklaerungKurz": "Bei sehr knappen Nutzwertanalyse-Ergebnissen (unter 0,5 Punkten Differenz) ist eine Sensitivitätsanalyse sinnvoll: Sie prüft, wie robust die Entscheidung ist, wenn einzelne Gewichtungen um 5 bis 10 % verschoben werden.",
+    "erklaerungKurz": "Bei sehr knappen Nutzwertanalyse-Ergebnissen ist eine Sensitivitätsanalyse sinnvoll: Sie prüft, ob die Entscheidung kippt, wenn einzelne Gewichtungen leicht verschoben werden.",
     "erklaerungLang": "Die Sensitivitätsanalyse prüft, ob kleine Änderungen der Gewichtung das Ergebnis umkehren.\n• Beispiel: Steigt „Preis\" von 35 % auf 40 %, gewinnt dann A statt B?\n• Wenn ja, ist die Entscheidung nicht robust – die Gewichtung neu diskutieren.\n• Auch Verhandlung möglich: Kann Angebot A seinen Preis um 5 % senken?\nMerke: Best Practice bei knappen Entscheidungen in der IT-Beschaffung.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können"
   },
   {
     "id": "M02-104",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05"
+    },
     "modul": "M02",
     "thema": "Nutzwertanalyse",
     "gebiet": "A1",
@@ -1076,34 +1165,13 @@
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können"
   },
   {
-    "id": "M02-105",
-    "pruefungsteil": "AP1",
-    "modul": "M02",
-    "thema": "Nutzwertanalyse",
-    "gebiet": "A1",
-    "typ": "mc",
-    "schwierigkeit": 3,
-    "frage": "Die Pöhlmann Autohaus GmbH vergleicht zwei Angebote für neue Netzwerk-Switches:\n\n| Kriterium | Angebot A | Angebot B |\n|-----------|----------|----------|\n| Preis | 2.200 EUR | 2.800 EUR |\n| Lieferzeit | 6 Wochen | 2 Wochen |\n| Garantie | 1 Jahr | 3 Jahre |\n| Support | Mo–Fr 9–17 | 24/7 |\n\nWelches Angebot ist günstiger und welches hat besseren Support?",
-    "optionen": [
-      "Angebot A günstiger (2.200 EUR), Angebot B besserer Support (24/7)",
-      "Angebot B ist günstiger und hat zugleich den besseren Support",
-      "Angebot A günstiger (2.200 EUR), Angebot A auch mit dem besseren Support",
-      "Beide Angebote sind in Preis und Leistung praktisch gleichwertig"
-    ],
-    "loesungIndex": 0,
-    "distraktorErklaerungen": [
-      "",
-      "Angebot B ist TEURER (2.800 EUR vs. 2.200 EUR).",
-      "Angebot A hat SCHLECHTEREN Support (nur Mo–Fr).",
-      "Sie unterscheiden sich deutlich in Preis und Service."
-    ],
-    "erklaerungKurz": "Angebot A hat niedrigeren Preis (Vorteil für Budget), Angebot B hat besseren Support und längere Garantie (Vorteil für Sicherheit). Die Entscheidung hängt davon ab, welche Kriterien wichtiger sind.",
-    "erklaerungLang": "Ein typischer Angebotsvergleich: billig gegen betriebssicher.\n• Angebot A ist kurzfristig günstiger (spart 600 EUR).\n• Angebot B bietet höhere Betriebssicherheit (24/7-Support, 3 Jahre Garantie).\n• Für kritische Netzwerk-Infrastruktur zahlt sich der Mehrpreis oft aus.\nMerke: Eine Nutzwertanalyse würde beide Seiten strukturiert bewerten.",
-    "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können"
-  },
-  {
     "id": "M02-106",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.02"
+    },
     "modul": "M02",
     "thema": "Bedarfsanalyse & Marktforschung",
     "gebiet": "A1",
@@ -1130,6 +1198,11 @@
   {
     "id": "M02-107",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01 Zielgruppe"
+    },
     "modul": "M02",
     "thema": "Bedarfsanalyse & Marktforschung",
     "gebiet": "A1",
@@ -1156,6 +1229,11 @@
   {
     "id": "M02-108",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.03"
+    },
     "modul": "M02",
     "thema": "Kommunikationsmodelle",
     "gebiet": "A1",
@@ -1180,48 +1258,13 @@
     "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können"
   },
   {
-    "id": "M02-109",
-    "pruefungsteil": "AP1",
-    "modul": "M02",
-    "thema": "Kommunikationsmodelle",
-    "gebiet": "A1",
-    "typ": "erklaeren",
-    "schwierigkeit": 2,
-    "frage": "Erkläre das Eisbergmodell der Kommunikation.",
-    "musterloesung": "Das Eisbergmodell beschreibt, dass in jeder Kommunikation nur ein kleiner Teil sichtbar ist, während der Großteil verborgen bleibt.\n\nSichtbare Ebene (~20%):\n- Die sachliche Botschaft (Wörter, Fakten)\n- Was gesagt wird\n- Beispiel: 'Das Angebot ist zu teuer.'\n\nVerborgene Ebene (~80%):\n- Emotionen (Frustration, Vertrauen, Angst)\n- Beziehungsaspekte (Respekt, Macht)\n- Unstimmigkeiten (unausgesprochene Bedenken, Erwartungen)\n- Kulturelle oder persönliche Hintergründe\n- Beispiel: Der Kunde ist enttäuscht, dass die Lösung teurer ist als erwartet.\n\nRelevanz für IT-Beratung:\nEin Systemintegrator muss hinter die Worte schauen. 'Zu teuer' könnte bedeuten: (1) echtes Budget-Problem, (2) fehlende Überzeugung vom Nutzen, (3) Misstrauen gegenüber dem Anbieter. Nur wenn der Berater die verborgene Ebene erkennt, kann er wirksam reagieren.",
-    "erklaerungKurz": "Das Eisbergmodell zeigt, dass ~20 % der Kommunikation sichtbar (Sachebene) ist, ~80 % verborgen (Gefühle, Beziehung, Unstimmigkeiten). Professionelle Beratung muss beide Ebenen beachten.",
-    "erklaerungLang": "Das Eisbergmodell (oft Sigmund Freud zugeordnet): Die offene Kommunikation ist nur die Spitze.\n• Unter der Oberfläche liegen Emotionen, Bedürfnisse und unbewusste Faktoren – sie entscheiden oft über Erfolg oder Misserfolg.\n• Beispiel: Ein Kunde lehnt eine Lösung ab – nicht wegen des Preises, sondern aus Angst vor der Umstellung oder aus fehlendem Vertrauen.\nMerke: Ein guter IT-Berater erkennt diese verborgenen Signale und spricht sie an.",
-    "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können",
-    "schluesselbegriffe": {
-      "pflicht": [
-        [
-          "sichtbare Ebene",
-          "Sachebene",
-          "Sachinhalt",
-          "sichtbar"
-        ],
-        [
-          "verborgene Ebene",
-          "verborgen",
-          "unsichtbar",
-          "unterschwellig"
-        ],
-        [
-          "Emotionen",
-          "Gefuehle",
-          "Beziehungsaspekte"
-        ]
-      ],
-      "kuer": [
-        "Vertrauen",
-        "Konflikte",
-        "Botschaft"
-      ]
-    }
-  },
-  {
     "id": "M02-110",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.04; T2-01.03"
+    },
     "modul": "M02",
     "thema": "Präsentation & Quellen",
     "gebiet": "A4",
@@ -1256,6 +1299,11 @@
   {
     "id": "M02-111",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",
@@ -1282,6 +1330,11 @@
   {
     "id": "M02-112",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.04"
+    },
     "modul": "M02",
     "thema": "Präsentation & Quellen",
     "gebiet": "A4",
@@ -1322,42 +1375,20 @@
     "verweis": "Modul 02, Abschnitt 2.4 Informationen aufbereiten und präsentieren sowie Quellen auswerten können"
   },
   {
-    "id": "M02-113",
-    "pruefungsteil": "AP1",
-    "modul": "M02",
-    "thema": "Bezugskalkulation & Skonto",
-    "gebiet": "A2",
-    "typ": "mc",
-    "schwierigkeit": 4,
-    "rechner": true,
-    "frage": "Ein Lieferant bietet folgende Zahlungsbedingung: '30 Tage netto, 2% Skonto bei Zahlung innerhalb 10 Tagen.' Ein Unternehmen kann einen Bankkredit zu 8% p.a. erhalten. Sollte es Skonto nutzen oder nicht? Begründung:",
-    "optionen": [
-      "Nein, Skonto nutzen lohnt nicht — der implizite Jahreszins des Skontoverzichts liegt bei rund 2 % p. a. und damit unter dem Bankkredit (8 %)",
-      "Ja, Skonto nutzen ist wirtschaftlich sinnvoll — der implizite Jahreszins des Skontoverzichts liegt bei rund 36,7 % p. a., deutlich über dem Bankkredit (8 %)",
-      "Ja, aber nur dann, wenn das Unternehmen die Zahlung aus vorhandenem Guthaben leisten kann",
-      "Nein, weil der Lieferant sich durch die Inanspruchnahme von Skonto benachteiligt fühlen könnte und bei künftigen Angeboten die Konditionen entsprechend verschlechtern würde"
-    ],
-    "loesungIndex": 1,
-    "distraktorErklaerungen": [
-      "Der implizite Jahreszins liegt bei rund 36,7 %, also weit über 8 %.",
-      "",
-      "Das ist richtig, aber nicht die wirtschaftliche Begründung.",
-      "Lieferanten bieten Skonto freiwillig an."
-    ],
-    "erklaerungKurz": "Skontoverzicht = teurer Lieferantenkredit: 2 % ÷ 98 % × (360 ÷ 20 Tage) ≈ 36,7 % p.a. Ein Bankkredit zu 8 % ist viel günstiger — also Skonto ziehen, notfalls per Kredit.",
-    "erklaerungLang": "Wer das Skonto nicht nutzt, „leiht\" sich den Rechnungsbetrag für die Zeit zwischen Zahlungsziel und Skontofrist – und zahlt dafür einen hohen Aufschlag.\n• Zeitspanne: 30 − 10 = 20 Tage, Aufschlag 2 %.\n• Hochgerechnet: (2 ÷ 98) × (360 ÷ 20) ≈ 36,7 % Jahreszins.\n• Ein Bankkredit kostet nur 8 %.\nMerke: Selbst mit Kreditaufnahme ist es günstiger, innerhalb der Skontofrist zu zahlen.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Zahlungsbedingungen lesen und Skonto bewerten"
-  },
-  {
     "id": "M02-114",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 1,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05 (Vertriebsformen; Multi-Channel ergänzend)"
+    },
     "modul": "M02",
     "thema": "Vertriebsformen",
     "gebiet": "A1",
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Multi-Channel-Vertrieb (Mehrkanal-Vertrieb)",
-    "musterloesung": "Multi-Channel-Vertrieb bedeutet, dass ein Hersteller seine Produkte über mehrere unterschiedliche Kanäle (Vertriebswege) gleichzeitig anbietet — nicht nur direkt oder nur indirekt.\n\nBeispiele von Kanälen:\n1. Direkter Vertrieb: Hersteller-Website, Verkaufsteam, Showroom\n2. Indirekter Vertrieb: Distributoren, Fachhändler, Systemintegratoren\n3. Online-Marktplätze: Amazon, eBay, Spezialisierte B2B-Plattformen\n4. Einzelhandel: Filialen, Franchises\n\nVorteil:\n- Größtmögliche Marktabdeckung (online + offline, direkt + indirekt)\n- Kunden können ihren bevorzugten Kanal wählen\n- Höhere Verkaufsvolumina durch Kanalpluralität\n\nHerausforderung:\n- Kanal-Konflikte (Distributor verdient weniger, wenn Hersteller auch online verkauft)\n- Preis-Konsistenz (gleiche Preise in allen Kanälen?)\n- Marken-Kontrolle (Partner setzen eigene Preise)\n\nIT-Beispiel: Microsoft verkauft Office-Lizenzen direkt (microsoft.com), über Distributoren (Ingram, Tech Data) und über Cloud-Marktplätze (Azure Marketplace).",
+    "musterloesung": "Multi-Channel-Vertrieb bedeutet, dass ein Hersteller seine Produkte über mehrere unterschiedliche Kanäle (Vertriebswege) gleichzeitig anbietet — nicht nur direkt oder nur indirekt.\n\nBeispiele von Kanälen:\n1. Direkter Vertrieb: Hersteller-Website, Verkaufsteam, Showroom\n2. Indirekter Vertrieb: Distributoren, Fachhändler, Systemintegratoren\n3. Online-Marktplätze: Amazon, eBay, Spezialisierte B2B-Plattformen\n4. Einzelhandel: Filialen, Franchises\n\nVorteil:\n- Größtmögliche Marktabdeckung (online + offline, direkt + indirekt)\n- Kunden können ihren bevorzugten Kanal wählen\n- Höhere Verkaufsvolumina durch Kanalpluralität\n\nHerausforderung:\n- Kanal-Konflikte (Distributor verdient weniger, wenn Hersteller auch online verkauft)\n- Preis-Konsistenz (gleiche Preise in allen Kanälen?)\n- Marken-Kontrolle (Partner setzen eigene Preise)\n\nIT-Beispiel: Microsoft verkauft Office-Lizenzen direkt (microsoft.com), über Distributoren (Ingram Micro, TD SYNNEX) und über Cloud-Marktplätze (Azure Marketplace).",
     "erklaerungKurz": "Multi-Channel-Vertrieb kombiniert mehrere Vertriebswege (direkt, indirekt, online, offline) zur maximalen Marktabdeckung.",
     "erklaerungLang": "Multi-Channel ist für Großhersteller strategisch, um Marktanteile zu maximieren.\n• Ein Single-Channel-Ansatz (nur direkt oder nur Distributoren) ist zu begrenzt.\n• Moderne IT-Hersteller kombinieren bewusst: direkt über die Website (hohe Marge), über Distributoren im Fachhandel (breite Abdeckung) und über Marktplätze (Online-Nutzer).\n• Die Balance ist schwierig: zu viele Kanäle führen zu Konflikten und Kannibalismus (Kanäle konkurrieren untereinander).\nMerke: Reichweite gegen Kanalkonflikte abwägen.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
@@ -1388,6 +1419,11 @@
   {
     "id": "M02-115",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.02/02.03"
+    },
     "modul": "M02",
     "thema": "Bedarfsanalyse & Marktforschung",
     "gebiet": "A1",
@@ -1426,6 +1462,11 @@
   {
     "id": "M02-116",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
     "modul": "M02",
     "thema": "Marktformen & Marktsituation",
     "gebiet": "A1",
@@ -1452,12 +1493,17 @@
   {
     "id": "M02-117",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
     "modul": "M02",
     "thema": "Marktformen & Marktsituation",
     "gebiet": "A1",
     "typ": "bild",
     "schwierigkeit": 3,
-    "svg": "<svg viewBox='0 0 800 400' xmlns='http://www.w3.org/2000/svg'><defs><style>.axis { stroke: #22293a; stroke-width: 2; } .gridline { stroke: #e8f0fe; stroke-width: 1; } .line { stroke: #2A4B8D; stroke-width: 3; fill: none; } .label { font-family: Arial, sans-serif; font-size: 14px; fill: #22293a; } .title { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #22293a; } </style></defs><rect x='60' y='30' width='700' height='300' fill='#e8f0fe' stroke='#2A4B8D' stroke-width='2' /><line class='axis' x1='60' y1='330' x2='760' y2='330' /><line class='axis' x1='60' y1='30' x2='60' y2='330' /><text class='label' x='400' y='365' text-anchor='middle'>Zeit (Monate)</text><text class='label' x='25' y='180' text-anchor='middle' transform='rotate(-90 25 180)'>Preis (EUR)</text><polyline class='line' points='80,280 150,260 220,230 290,200 360,180 430,160 500,140 570,120 640,110 710,105' /><circle cx='80' cy='280' r='4' fill='#2A4B8D' /><circle cx='710' cy='105' r='4' fill='#2A4B8D' /><text class='label' x='80' y='305' text-anchor='middle'>Start</text><text class='label' x='710' y='305' text-anchor='middle'>Ende</text><text class='title' x='400' y='20' text-anchor='middle'>Preisentwicklung eines IT-Produkts (6 Monate)</text></svg>",
+    "svg": "<svg viewBox='0 0 800 400' xmlns='http://www.w3.org/2000/svg'><defs><style>.axis { stroke: #22293a; stroke-width: 2; } .gridline { stroke: #e8f0fe; stroke-width: 1; } .line { stroke: #2A4B8D; stroke-width: 3; fill: none; } .label { font-family: Arial, sans-serif; font-size: 14px; fill: #22293a; } .title { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #22293a; } </style></defs><rect x='60' y='30' width='700' height='300' fill='#e8f0fe' stroke='#2A4B8D' stroke-width='2' /><line class='axis' x1='60' y1='330' x2='760' y2='330' /><line class='axis' x1='60' y1='30' x2='60' y2='330' /><text class='label' x='400' y='365' text-anchor='middle'>Zeit (Monate)</text><text class='label' x='25' y='180' text-anchor='middle' transform='rotate(-90 25 180)'>Preis (EUR)</text><polyline class='line' points='80,280 150,260 220,230 290,200 360,180 430,160 500,140 570,120 640,110 710,105' /><circle cx='80' cy='280' r='4' fill='#2A4B8D' /><circle cx='710' cy='105' r='4' fill='#2A4B8D' /><text class='label' x='80' y='305' text-anchor='middle'>Start</text><text class='label' x='710' y='305' text-anchor='middle'>Ende</text><text class='title' x='400' y='20' text-anchor='middle'>Preisentwicklung eines IT-Produkts über mehrere Monate</text></svg>",
     "unterTyp": "mc",
     "frage": "Das Schaubild zeigt die Preisentwicklung eines IT-Produkts über mehrere Monate. Welche Marktsituation passt am besten zu diesem Verlauf?",
     "optionen": [
@@ -1480,6 +1526,11 @@
   {
     "id": "M02-118",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05"
+    },
     "modul": "M02",
     "thema": "Nutzwertanalyse",
     "gebiet": "A1",
@@ -1514,6 +1565,11 @@
   {
     "id": "M02-200",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01 Zielgruppe"
+    },
     "modul": "M02",
     "thema": "Bedarfsanalyse & Marktforschung",
     "gebiet": "A1",
@@ -1540,6 +1596,11 @@
   {
     "id": "M02-201",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05"
+    },
     "modul": "M02",
     "thema": "Vertriebsformen",
     "gebiet": "A1",
@@ -1566,6 +1627,11 @@
   {
     "id": "M02-202",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05"
+    },
     "modul": "M02",
     "thema": "Vertriebsformen",
     "gebiet": "A1",
@@ -1604,6 +1670,11 @@
   {
     "id": "M02-203",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.03"
+    },
     "modul": "M02",
     "thema": "Bedarfsanalyse & Marktforschung",
     "gebiet": "A1",
@@ -1634,6 +1705,11 @@
   {
     "id": "M02-204",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.03; T1-03.04 Angebote einholen"
+    },
     "modul": "M02",
     "thema": "Bedarfsanalyse & Marktforschung",
     "gebiet": "A1",
@@ -1681,6 +1757,11 @@
   {
     "id": "M02-205",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.02; T1-03.04 Wertschöpfung"
+    },
     "modul": "M02",
     "thema": "Bedarfsanalyse & Marktforschung",
     "gebiet": "A1",
@@ -1719,6 +1800,11 @@
   {
     "id": "M02-206",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.03"
+    },
     "modul": "M02",
     "thema": "Bedarfsanalyse & Marktforschung",
     "gebiet": "A1",
@@ -1740,6 +1826,11 @@
   {
     "id": "M02-207",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.04; T2-01.03"
+    },
     "modul": "M02",
     "thema": "Präsentation & Quellen",
     "gebiet": "A4",
@@ -1779,6 +1870,11 @@
   {
     "id": "M02-208",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01 Zielgruppe"
+    },
     "modul": "M02",
     "thema": "Bedarfsanalyse & Marktforschung",
     "gebiet": "A1",
@@ -1810,6 +1906,11 @@
   {
     "id": "M02-209",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01 Zielgruppe"
+    },
     "modul": "M02",
     "thema": "Bedarfsanalyse & Marktforschung",
     "gebiet": "A1",
@@ -1836,6 +1937,11 @@
   {
     "id": "M02-210",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01 Zielgruppe"
+    },
     "modul": "M02",
     "thema": "Bedarfsanalyse & Marktforschung",
     "gebiet": "A1",
@@ -1862,6 +1968,11 @@
   {
     "id": "M02-211",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01 Angebotsbewertung"
+    },
     "modul": "M02",
     "thema": "Nutzwertanalyse",
     "gebiet": "A1",
@@ -1888,6 +1999,11 @@
   {
     "id": "M02-212",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01 Angebotsbewertung"
+    },
     "modul": "M02",
     "thema": "Nutzwertanalyse",
     "gebiet": "A1",
@@ -1914,6 +2030,11 @@
   {
     "id": "M02-213",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01, T1-02.05"
+    },
     "modul": "M02",
     "thema": "Nutzwertanalyse",
     "gebiet": "A1",
@@ -1956,6 +2077,11 @@
   {
     "id": "M02-301",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",
@@ -1983,6 +2109,11 @@
   {
     "id": "M02-302",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01; T1-03.04"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",
@@ -2010,6 +2141,11 @@
   {
     "id": "M02-303",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",
@@ -2052,6 +2188,11 @@
   {
     "id": "M02-304",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05"
+    },
     "modul": "M02",
     "thema": "Nutzwertanalyse",
     "gebiet": "A1",
@@ -2078,6 +2219,11 @@
   {
     "id": "M02-305",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05"
+    },
     "modul": "M02",
     "thema": "Nutzwertanalyse",
     "gebiet": "A1",
@@ -2115,6 +2261,11 @@
   {
     "id": "M02-306",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
     "modul": "M02",
     "thema": "Marktformen & Marktsituation",
     "gebiet": "A1",
@@ -2141,6 +2292,11 @@
   {
     "id": "M02-307",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
     "modul": "M02",
     "thema": "Marktformen & Marktsituation",
     "gebiet": "A1",
@@ -2167,6 +2323,11 @@
   {
     "id": "M02-308",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.03"
+    },
     "modul": "M02",
     "thema": "Kommunikationsmodelle",
     "gebiet": "A1",
@@ -2193,6 +2354,11 @@
   {
     "id": "M02-309",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.03"
+    },
     "modul": "M02",
     "thema": "Kommunikationsmodelle",
     "gebiet": "A1",
@@ -2222,34 +2388,13 @@
     "frage": "Ordnen Sie die vier Ebenen des 4-Ohren-Modells den Aussagen der IT-Kundin zu."
   },
   {
-    "id": "M02-310",
-    "pruefungsteil": "AP1",
-    "modul": "M02",
-    "thema": "Präsentation & Quellen",
-    "gebiet": "A4",
-    "typ": "mc",
-    "schwierigkeit": 3,
-    "frage": "Ein Systemintegrator muss zu DSGVO-Anforderungen recherchieren. Er findet: (A) die offizielle DSGVO-Webseite der EU-Kommission (europa.eu, aktualisiert März 2024) und (B) einen Blog eines IT-Sicherheits-Enthusiasten (privat gehostet, letzte Aktualisierung Januar 2022). Welche Quelle ist für eine Kundenberatung besser?",
-    "optionen": [
-      "Blog (Jan. 2022) - privater Autor hat oft kreativere Erklärungen",
-      "EU-Kommission (März 2024) - Behörde, offiziell, neutral, aktuell",
-      "Beide Quellen sind gleich zuverlässig - Blog ist alternativ",
-      "Blog (Jan. 2022) — ältere Beiträge sind von Lesern geprüft und sicher"
-    ],
-    "loesungIndex": 1,
-    "distraktorErklaerungen": [
-      "Blogs sind privat und können Bias oder Fehler haben - nicht für Rechtsberatung geeignet.",
-      "",
-      "Aktualität und Autorität unterscheiden sich deutlich - kein gleiches Niveau.",
-      "Leserkommentare ersetzen keine Prüfung durch eine offizielle, aktuelle Stelle."
-    ],
-    "erklaerungKurz": "Drei Kriterien: Seriosität (Autorität), Aktualität (Datum), Urheber (Qualifikation). Die EU-Behörde steht damit klar über dem privaten Blog.",
-    "erklaerungLang": "Quellenbewertung nach Seriosität, Aktualität und Urheber.\n• EU-Kommission: sehr seriös (Behörde mit Expertenstab), aktuell (März 2024), Urheber sind Juristen und Datenschutz-Experten → Gewichtung für DSGVO-Beratung SEHR HOCH.\n• Privater Blog: niedrige Seriosität (persönliche Meinung), veraltet (Jan. 2022, vor wichtigen EuGH-Urteilen), Urheber unklar → Gewichtung NIEDRIG.\nMerke: Bei rechtlichen Themen die offizielle, aktuelle Quelle nutzen – ein Blog-Fehler kann Haftungsrisiken auslösen.",
-    "verweis": "Modul 02, Abschnitt 2.4 Informationen aufbereiten und präsentieren sowie Quellen auswerten können"
-  },
-  {
     "id": "M02-311",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.04; T2-01.03"
+    },
     "modul": "M02",
     "thema": "Präsentation & Quellen",
     "gebiet": "A4",
@@ -2292,6 +2437,11 @@
   {
     "id": "M02-312",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05"
+    },
     "modul": "M02",
     "thema": "Vertriebsformen",
     "gebiet": "A1",
@@ -2318,6 +2468,11 @@
   {
     "id": "M02-313",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05"
+    },
     "modul": "M02",
     "thema": "Vertriebsformen",
     "gebiet": "A1",
@@ -2356,13 +2511,18 @@
   {
     "id": "M02-314",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 1,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05 (Distributor/Systemhaus ergänzend)"
+    },
     "modul": "M02",
     "thema": "Vertriebsformen",
     "gebiet": "A1",
     "typ": "erklaeren",
     "schwierigkeit": 2,
     "frage": "Erkläre den Unterschied zwischen einem IT-Distributor und einem IT-Systemintegrator. Welche Rolle spielt jeder im Vertriebsprozess?",
-    "musterloesung": "IT-Distributor:\n\nDefinition: Großhändler für Hardware und Software, Bindeglied zwischen Hersteller und Fachhandel.\n\nRollen und Funktionen:\n- Lagerhaltung und Bestandsverwaltung von Herstellerprodukten\n- Mengenrabatte für Reseller und Systemhäuser verhandeln\n- Logistik und Versand koordinieren\n- Finanzierungsoptionen anbieten (z. B. Konsignationslager)\n- Technischer Support für Reseller (nicht für Endkunden)\n- Preisgestaltung gegenüber Resellern\n\nBeispiele: Ingram Micro, Tech Data, Arrow Electronics\n\nFokus: Transaktionen, Volumen, Effizienz\n\n---\n\nIT-Systemintegrator (Systemhaus):\n\nDefinition: Beratungs- und Integrationsfirma, die maßgeschneiderte IT-Lösungen für Kunden entwickelt.\n\nRollen und Funktionen:\n- Bedarfsanalyse und Konsultation mit Endkunden\n- Auswahl und Konfiguration von Produkten und Services\n- Implementierung und Installation vor Ort\n- Integration mehrerer Komponenten (Hardware, Software, Services)\n- Schulung und Wissenstransfer\n- Laufender Support und Wartung\n- Oft Lizenzpartner bei Herstellern (z. B. Microsoft Gold Partner, Cisco Partner)\n\nBeispiele: Lokale IT-Firmen (z. B. XY-Systemhaus München), große Integratoren (z. B. T-Systems, Capgemini)\n\nFokus: Kundenbeziehung, Lösungsorientierung, Service\n\n---\n\nUnterschiede in der Vertriebskette:\n\nHersteller (z. B. Microsoft, HPE)\n      ↓\n   Distributor (z. B. Tech Data)\n      ↓\n   Systemintegrator (z. B. lokales Systemhaus)\n      ↓\n   Endkunde (z. B. ein mittelständischer Handwerksbetrieb)\n\nAlternativ: Hersteller → Systemintegrator → Endkunde (direktere Beziehung bei größeren Projekten)\n\nÖkonomische Unterschiede:\n- Distributor: Kleine Gewinnmarge (oft 5-15%), aber hohes Volumen\n- Systemintegrator: Höhere Gewinnmarge (oft 15-40%), wegen Beratung und Service, aber weniger Transaktionen\n\nFazit:\nVertriebsprozess erfordert beide: Distributor organisiert Logistik und Massenverteilung, Systemintegrator organisiert Kundenbeziehung und Lösungsanpassung.",
+    "musterloesung": "IT-Distributor:\n\nDefinition: Großhändler für Hardware und Software, Bindeglied zwischen Hersteller und Fachhandel.\n\nRollen und Funktionen:\n- Lagerhaltung und Bestandsverwaltung von Herstellerprodukten\n- Mengenrabatte für Reseller und Systemhäuser verhandeln\n- Logistik und Versand koordinieren\n- Finanzierungsoptionen anbieten (z. B. Konsignationslager)\n- Technischer Support für Reseller (nicht für Endkunden)\n- Preisgestaltung gegenüber Resellern\n\nBeispiele: Ingram Micro, TD SYNNEX, Arrow Electronics\n\nFokus: Transaktionen, Volumen, Effizienz\n\n---\n\nIT-Systemintegrator (Systemhaus):\n\nDefinition: Beratungs- und Integrationsfirma, die maßgeschneiderte IT-Lösungen für Kunden entwickelt.\n\nRollen und Funktionen:\n- Bedarfsanalyse und Konsultation mit Endkunden\n- Auswahl und Konfiguration von Produkten und Services\n- Implementierung und Installation vor Ort\n- Integration mehrerer Komponenten (Hardware, Software, Services)\n- Schulung und Wissenstransfer\n- Laufender Support und Wartung\n- Oft Lizenzpartner bei Herstellern (z. B. Microsoft Solutions Partner, Cisco Partner)\n\nBeispiele: Lokale IT-Firmen (z. B. XY-Systemhaus München), große Integratoren (z. B. T-Systems, Capgemini)\n\nFokus: Kundenbeziehung, Lösungsorientierung, Service\n\n---\n\nUnterschiede in der Vertriebskette:\n\nHersteller (z. B. Microsoft, HPE)\n      ↓\n   Distributor (z. B. TD SYNNEX)\n      ↓\n   Systemintegrator (z. B. lokales Systemhaus)\n      ↓\n   Endkunde (z. B. ein mittelständischer Handwerksbetrieb)\n\nAlternativ: Hersteller → Systemintegrator → Endkunde (direktere Beziehung bei größeren Projekten)\n\nÖkonomische Unterschiede:\n- Distributor: kleine Gewinnmarge, aber hohes Volumen\n- Systemintegrator: höhere Gewinnmarge wegen Beratung und Service, aber weniger Transaktionen\n\nFazit:\nVertriebsprozess erfordert beide: Distributor organisiert Logistik und Massenverteilung, Systemintegrator organisiert Kundenbeziehung und Lösungsanpassung.",
     "erklaerungKurz": "Distributor = Großhändler (Logistik, Bestände). Systemintegrator = Berater und Lösungsintegrator (Kundennähe, Service).",
     "erklaerungLang": "Distributor und Systemintegrator sind komplementär, nicht konkurrierend.\n• Ein Distributor ohne Systemintegratoren verkauft nur Standard-Hardware – keine maßgeschneiderten Lösungen.\n• Ein Systemintegrator ohne Distributoren müsste direkt bei Herstellern beschaffen – ineffizient und teuer.\n• In modernen Märkten nutzen Systemintegratoren Distributoren, um die Kosten niedrig zu halten, und konzentrieren sich auf Beratung und Integration.\nMerke: Distributoren verdienen am Transaktionsvolumen, Systemintegratoren an Lösungskomplexität und Service.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
@@ -2394,6 +2554,11 @@
   {
     "id": "M02-401",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.02"
+    },
     "modul": "M02",
     "thema": "Bedarfsanalyse & Marktforschung",
     "gebiet": "A1",
@@ -2428,6 +2593,11 @@
   {
     "id": "M02-434",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.04; T2-01.03"
+    },
     "modul": "M02",
     "thema": "Präsentation & Quellen",
     "gebiet": "A4",
@@ -2447,6 +2617,11 @@
   {
     "id": "M02-435",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",
@@ -2457,17 +2632,21 @@
       "Listenpreis notieren (z. B. 1000 EUR)",
       "Handelsrabatt abziehen (z. B. 10 % für Großkunden)",
       "Skonto abziehen (z. B. 2 % bei Zahlung innerhalb von 10 Tagen)",
-      "Versand- und Verpackungskosten addieren",
-      "Zölle und Einfuhrsteuern addieren (wenn nötig)",
+      "Bezugskosten addieren (Fracht, Verpackung, ggf. Zoll)",
       "Bezugspreis (Einstandspreis) berechnen"
     ],
-    "erklaerungKurz": "Bezugskalkulation folgt einem festen Schema: Listenpreis minus Rabatte und Skonti, plus Nebenkosten und Steuern ergibt den Einstandspreis.",
-    "erklaerungLang": "Der Weg vom Angebot zum Einstandspreis.\n• Listenpreis: das Angebot.\n• Rabatt: reduziert ihn (Mengen-, Treue-, Konditionsrabatt).\n• Skonto: zeitabhängig (z. B. 2 % bei Zahlung innerhalb von 10 Tagen).\n• Versand und Verpackung: Zusatzkosten; Zölle fallen bei Import an.\n• Bezugspreis, auch Einstandspreis genannt: die Basis der weiteren Kalkulation. Er ist NICHT dasselbe wie die Selbstkosten – dort kommen Handlungs-, Verwaltungs- und Vertriebskosten noch hinzu.\nMerke: Zentral für Beschaffung und Kostencontrolling.",
+    "erklaerungKurz": "Bezugskalkulation folgt einem festen Schema: Listenpreis minus Rabatte und Skonti, plus Bezugskosten (Fracht, Verpackung, Zoll) ergibt den Einstandspreis.",
+    "erklaerungLang": "Der Weg vom Angebot zum Einstandspreis.\n• Listenpreis: das Angebot.\n• Rabatt: reduziert ihn (Mengen-, Treue-, Konditionsrabatt).\n• Skonto: zeitabhängig (z. B. 2 % bei Zahlung innerhalb von 10 Tagen).\n• Bezugskosten: Fracht, Verpackung und bei Import der Zoll. Die Einfuhrumsatzsteuer gehört nicht dazu – sie ist als Vorsteuer abziehbar.\n• Bezugspreis, auch Einstandspreis genannt: die Basis der weiteren Kalkulation. Er ist NICHT dasselbe wie die Selbstkosten – dort kommen Handlungs-, Verwaltungs- und Vertriebskosten noch hinzu.\nMerke: Zentral für Beschaffung und Kostencontrolling.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation Schritt für Schritt"
   },
   {
     "id": "M02-461",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
     "modul": "M02",
     "thema": "Marktformen & Marktsituation",
     "gebiet": "A1",
@@ -2501,6 +2680,11 @@
   {
     "id": "M02-462",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.03"
+    },
     "modul": "M02",
     "thema": "Kommunikationsmodelle",
     "gebiet": "A1",
@@ -2541,60 +2725,13 @@
     "verweis": "Modul 02, Abschnitt 2.3 – Zielgerichtete Methoden zur Kundenberatung"
   },
   {
-    "id": "M02-534",
-    "pruefungsteil": "AP1",
-    "modul": "M02",
-    "thema": "Bezugskalkulation & Skonto",
-    "gebiet": "A2",
-    "typ": "rechenassistent",
-    "schwierigkeit": 3,
-    "frage": "Die Pfeiferling Dachdeckerei GmbH erhält eine Rechnung für IT-Hardware mit einem Nettolistenpreis von {liste} EUR. Es gelten die Zahlungsbedingungen: {rabatt} % Mengenrabatt und {skonto} % Skonto bei Zahlung innerhalb von 10 Tagen. Zusätzlich fallen {liefer} EUR Lieferkosten an (netto). Berechne den endgültigen Bezugspreis (mit kaskadierenden Rabatten).",
-    "schritte": [
-      {
-        "text": "Berechne den Preis nach Mengenrabatt (Listenpreis × (1 - Rabattsatz)).",
-        "einheit": "EUR",
-        "formel": "liste*(1-rabatt/100)"
-      },
-      {
-        "text": "Berechne den Preis nach Skonto (Preis nach Rabatt × (1 - Skontosatz)).",
-        "einheit": "EUR",
-        "formel": "s1*(1-skonto/100)"
-      },
-      {
-        "text": "Berechne den Gesamtbezugspreis einschließlich Lieferkosten (Preis nach Skonto + Lieferkosten).",
-        "einheit": "EUR",
-        "formel": "s2+liefer"
-      }
-    ],
-    "erklaerungKurz": "{liste} × {1-rabatt/100|2} = {s1}; × {1-skonto/100|2} = {s2}; + {liefer} Lieferkosten = {s3} EUR.",
-    "erklaerungLang": "So rechnest du den Bezugspreis Schritt für Schritt:\n• Schritt 1: {liste} EUR × (1 − {rabatt/100|2}) = {liste} × {1-rabatt/100|2} = {s1} EUR (nach Mengenrabatt).\n• Schritt 2: {s1} EUR × (1 − {skonto/100|2}) = {s1} × {1-skonto/100|2} = {s2} EUR (nach Skonto).\n• Schritt 3: {s2} EUR + {liefer} EUR Lieferkosten = {s3} EUR Bezugspreis.\nMerke: Skonto wird nur auf den Warenwert gewährt – die Lieferkosten kommen erst danach hinzu.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation und Skonto",
-    "variablen": {
-      "liste": {
-        "min": 5000,
-        "max": 12000,
-        "schritt": 500
-      },
-      "rabatt": {
-        "min": 5,
-        "max": 20,
-        "schritt": 5
-      },
-      "skonto": {
-        "min": 2,
-        "max": 4,
-        "schritt": 1
-      },
-      "liefer": {
-        "min": 80,
-        "max": 200,
-        "schritt": 10
-      }
-    }
-  },
-  {
     "id": "M02-535",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05"
+    },
     "modul": "M02",
     "thema": "Nutzwertanalyse",
     "gebiet": "A1",
@@ -2704,65 +2841,13 @@
     ]
   },
   {
-    "id": "M02-540",
-    "pruefungsteil": "AP1",
-    "modul": "M02",
-    "thema": "Bezugskalkulation & Skonto",
-    "gebiet": "A2",
-    "typ": "rechenassistent",
-    "schwierigkeit": 3,
-    "frage": "Die Hollerbach Landmaschinen GmbH bestellt Netzwerk-Switches mit einem Nettolistenpreis von {liste} EUR. Der Lieferant gewährt {rabatt} % Mengenrabatt und {skonto} % Skonto bei Zahlung innerhalb von 14 Tagen. Zusätzlich fallen Verpackungskosten von {verpackung} EUR und Versandkosten von {versand} EUR an. Berechne den endgültigen Bezugspreis.",
-    "schritte": [
-      {
-        "text": "Berechne den Preis nach Mengenrabatt (Listenpreis × (1 - Rabattsatz)).",
-        "einheit": "EUR",
-        "formel": "liste*(1-rabatt/100)"
-      },
-      {
-        "text": "Berechne den Preis nach Skonto (Preis nach Rabatt × (1 - Skontosatz)).",
-        "einheit": "EUR",
-        "formel": "s1*(1-skonto/100)"
-      },
-      {
-        "text": "Berechne den Bezugspreis inklusive Nebenkosten (Preis nach Skonto + Verpackung + Versand).",
-        "einheit": "EUR",
-        "formel": "s2+verpackung+versand"
-      }
-    ],
-    "erklaerungKurz": "{liste} × {1-rabatt/100|2} = {s1}; × {1-skonto/100|2} = {s2|1}; + {verpackung+versand} Nebenkosten = {s3|1} EUR.",
-    "erklaerungLang": "So rechnest du den Bezugspreis Schritt für Schritt:\n• Schritt 1: {liste} EUR × (1 − {rabatt/100|2}) = {liste} × {1-rabatt/100|2} = {s1} EUR (nach Mengenrabatt).\n• Schritt 2: {s1} EUR × (1 − {skonto/100|2}) = {s1} × {1-skonto/100|2} = {s2|2} EUR (nach Skonto).\n• Schritt 3: {s2|2} EUR + {verpackung} EUR + {versand} EUR = {s3|2} EUR Bezugspreis.\nMerke: Rabatt und Skonto sparen {liste-s2|2} EUR – das gegen den Zeitdruck der {skonto}-%-Skonto-Frist abwägen.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation und Skonto",
-    "variablen": {
-      "liste": {
-        "min": 8000,
-        "max": 16000,
-        "schritt": 1000
-      },
-      "rabatt": {
-        "min": 5,
-        "max": 12,
-        "schritt": 1
-      },
-      "skonto": {
-        "min": 2,
-        "max": 3,
-        "schritt": 1
-      },
-      "verpackung": {
-        "min": 50,
-        "max": 120,
-        "schritt": 5
-      },
-      "versand": {
-        "min": 100,
-        "max": 220,
-        "schritt": 10
-      }
-    }
-  },
-  {
     "id": "M02-701",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
     "modul": "M02",
     "thema": "Marktformen & Marktsituation",
     "gebiet": "A1",
@@ -2795,13 +2880,18 @@
         "quadrant": 0
       }
     ],
-    "erklaerungKurz": "Die Marktform ergibt sich allein aus der Anzahl auf beiden Marktseiten: 1 Anbieter gegen 4.000 Nachfrager, 40 Anbieter gegen 1 Nachfrager, einer gegen viele, viele gegen einen, viele gegen viele oder einer gegen einen.",
+    "erklaerungKurz": "Die Marktform ergibt sich allein aus der Anzahl auf beiden Marktseiten: 1 Anbieter gegen 4.000 Nachfrager = Angebotsmonopol, 40 Anbieter gegen 1 Nachfrager = Nachfragemonopol, 900 Anbieter gegen Millionen Nachfrager = Polypol, 1 gegen 1 = bilaterales Monopol.",
     "erklaerungLang": "Marktformen werden nach der Zahl der Anbieter und der Nachfrager eingeteilt – die Zahlen im Text sind die einzige Grundlage.\n• Ein Anbieter, viele Nachfrager = ANGEBOTSMONOPOL: der CAD-Hersteller (Computer-Aided Design) setzt den Preis weitgehend selbst, weil 4.000 Betriebe keine Alternative haben.\n• Viele Anbieter, ein Nachfrager = NACHFRAGEMONOPOL (Monopson): die 40 Zulieferer konkurrieren um denselben Abnehmer, der die Preise drückt.\n• Viele auf beiden Seiten = POLYPOL, der stärkste Wettbewerb – die Notebook-Preise unterscheiden sich nur um wenige Euro.\n• Einer auf beiden Seiten = BILATERALES (zweiseitiges) MONOPOL: der Preis entsteht durch Verhandlungsmacht, nicht durch den Markt.\nMerke: Nicht die Größe des Unternehmens entscheidet, sondern die ANZAHL der Marktteilnehmer je Seite.",
     "verweis": "Modul 02, Abschnitt 2.1 – Marktformen"
   },
   {
     "id": "M02-702",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.03 (Kommunikationsmodelle „z. B.“ – offen)"
+    },
     "modul": "M02",
     "thema": "Kommunikationsmodelle",
     "gebiet": "A1",
@@ -2841,6 +2931,11 @@
   {
     "id": "M02-703",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05"
+    },
     "modul": "M02",
     "thema": "Nutzwertanalyse",
     "gebiet": "A1",
@@ -2861,6 +2956,11 @@
   {
     "id": "M02-704",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.03"
+    },
     "modul": "M02",
     "thema": "Kommunikationsmodelle",
     "gebiet": "A1",
@@ -2896,6 +2996,11 @@
   {
     "id": "M02-731",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",
@@ -2916,12 +3021,17 @@
       "Angekündigt sind etwa fünf Minuten Ausfallzeit (\"approximately five minutes\"), nicht fünf Stunden."
     ],
     "erklaerungKurz": "\"Before installing the update, create a backup of the current configuration\" – vor der Installation muss die aktuelle Konfiguration gesichert werden.",
-    "erklaerungLang": "Beim Lesen englischer Herstellertexte sind die Signalwörter entscheidend.\n• „before installing\" markiert die Voraussetzung (Backup der Konfiguration).\n• „after the installation\" die Folge (automatischer Neustart).\n• „approximately five minutes\" die erwartete Ausfallzeit.\nMerke: Solche Verständnisfragen zu englischen Fachtexten sind fester Bestandteil des AP1-Katalogs (FK02).",
+    "erklaerungLang": "Beim Lesen englischer Herstellertexte sind die Signalwörter entscheidend.\n• „before installing\" markiert die Voraussetzung (Backup der Konfiguration).\n• „after the installation\" die Folge (automatischer Neustart).\n• „approximately five minutes\" die erwartete Ausfallzeit.\nMerke: Solche Verständnisfragen zu englischen Fachtexten sind fester Bestandteil des AP1-Katalogs („Interpretation englischsprachiger Texte“).",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte"
   },
   {
     "id": "M02-732",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",
@@ -2948,6 +3058,11 @@
   {
     "id": "M02-733",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",
@@ -2977,19 +3092,24 @@
         "optionen": [
           "Geschäftszeiten",
           "Kalendertage",
-          "Werktage",
+          "Arbeitstage",
           "Feiertage"
         ],
         "loesung": 2
       }
     ],
-    "erklaerungKurz": "warranty = Garantie/Gewährleistung, invoice = Rechnung, business days = Werktage (Arbeitstage). Ersatzgeräte werden also innerhalb von zwei Werktagen versandt.",
-    "erklaerungLang": "Typische kaufmännische Vokabeln aus englischen Herstellertexten.\n• warranty (Garantie), invoice (Rechnung), defect (Mangel/Defekt).\n• business days (Werktage, im Gegensatz zu calendar days = Kalendertage).\n• replacement device (Ersatzgerät), improper use (unsachgemäße Verwendung).\nMerke: Laut Text deckt die Garantie keine Schäden durch unsachgemäße Nutzung; für einen Garantiefall sind Rechnung und Fehlerbeschreibung einzureichen.",
+    "erklaerungKurz": "warranty = Garantie/Gewährleistung, invoice = Rechnung, business days = Arbeitstage (Montag bis Freitag). Ersatzgeräte werden also innerhalb von zwei Arbeitstagen versandt.",
+    "erklaerungLang": "Typische kaufmännische Vokabeln aus englischen Herstellertexten.\n• warranty (Garantie), invoice (Rechnung), defect (Mangel/Defekt).\n• business days (Arbeitstage Montag bis Freitag, im Gegensatz zu calendar days = Kalendertage).\n• replacement device (Ersatzgerät), improper use (unsachgemäße Verwendung).\nMerke: Laut Text deckt die Garantie keine Schäden durch unsachgemäße Nutzung; für einen Garantiefall sind Rechnung und Fehlerbeschreibung einzureichen.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte"
   },
   {
     "id": "M02-734",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",
@@ -3022,6 +3142,11 @@
   {
     "id": "M02-735",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",
@@ -3064,6 +3189,11 @@
   {
     "id": "M02-900",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
     "modul": "M02",
     "thema": "Englische Fachtexte",
     "gebiet": "A1",
@@ -3090,6 +3220,11 @@
   {
     "id": "M02-921",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05"
+    },
     "modul": "M02",
     "thema": "Nutzwertanalyse",
     "gebiet": "A1",
@@ -3179,6 +3314,11 @@
   {
     "id": "M02-922",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",
@@ -3272,6 +3412,11 @@
   {
     "id": "M02-923",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",
@@ -3330,6 +3475,11 @@
   {
     "id": "M02-924",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05"
+    },
     "modul": "M02",
     "thema": "Nutzwertanalyse",
     "gebiet": "A1",
@@ -3419,6 +3569,11 @@
   {
     "id": "M02-925",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01 (Kurs 2.1 „Vom Einstandspreis zum Verkaufspreis“)"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",
@@ -3487,12 +3642,17 @@
   {
     "id": "M02-940",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",
     "typ": "kalkulation",
     "schwierigkeit": 3,
-    "frage": "Ein Großhändler kauft Ware zum Listeneinkaufspreis ein. Es werden 20 % Rabatt und 2 % Skonto gewährt, außerdem fallen Bezugskosten von 80,00 EUR an. Vervollständige die Bezugskalkulation.",
+    "frage": "Ein Großhändler kauft Ware zum Listeneinkaufspreis ein. Es werden 20 % Rabatt und 2 % Skonto gewährt, außerdem fallen Bezugskosten von 120,00 EUR an. Vervollständige die Bezugskalkulation.",
     "kopf": [
       "Position",
       "Wert (EUR)"
@@ -3558,7 +3718,7 @@
           "v": "+ Bezugskosten"
         },
         {
-          "v": "80,00"
+          "v": "120,00"
         }
       ],
       [
@@ -3567,70 +3727,25 @@
         },
         {
           "loesung": [
-            "4.000,00",
-            "4000",
-            "4.000"
+            "4.040,00",
+            "4040",
+            "4.040"
           ]
         }
       ]
     ],
     "erklaerungKurz": "Vom Listeneinkaufspreis werden Rabatt und Skonto nacheinander abgezogen; anschließend werden die Bezugskosten addiert, um den Bezugspreis zu erhalten.",
-    "erklaerungLang": "Bezugspreis in drei Stufen.\n• Rabatt: 5.000,00 × 20 % = 1.000,00 → Zieleinkaufspreis = 5.000,00 − 1.000,00 = 4.000,00 EUR.\n• Skonto: 4.000,00 × 2 % = 80,00 → Bareinkaufspreis = 4.000,00 − 80,00 = 3.920,00 EUR.\n• Bezugspreis = Bareinkaufspreis + Bezugskosten = 3.920,00 + 80,00 = 4.000,00 EUR.\nMerke: Rabatt, dann Skonto, dann Bezugskosten – in dieser Reihenfolge.",
+    "erklaerungLang": "Bezugspreis in drei Stufen.\n• Rabatt: 5.000,00 × 20 % = 1.000,00 → Zieleinkaufspreis = 5.000,00 − 1.000,00 = 4.000,00 EUR.\n• Skonto: 4.000,00 × 2 % = 80,00 → Bareinkaufspreis = 4.000,00 − 80,00 = 3.920,00 EUR.\n• Bezugspreis = Bareinkaufspreis + Bezugskosten = 3.920,00 + 120,00 = 4.040,00 EUR.\nMerke: Rabatt, dann Skonto, dann Bezugskosten – in dieser Reihenfolge.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation"
-  },
-  {
-    "id": "M02-941",
-    "pruefungsteil": "AP1",
-    "modul": "M02",
-    "thema": "Bezugskalkulation & Skonto",
-    "gebiet": "A2",
-    "typ": "kalkulation",
-    "schwierigkeit": 2,
-    "frage": "Ein Kunde begleicht eine Rechnung über 1.800,00 EUR innerhalb der Skontofrist und erhält 3 % Skonto. Berechne den Skontobetrag und den Zahlbetrag.",
-    "kopf": [
-      "Position",
-      "Wert (EUR)"
-    ],
-    "zeilen": [
-      [
-        {
-          "v": "Rechnungsbetrag"
-        },
-        {
-          "v": "1.800,00"
-        }
-      ],
-      [
-        {
-          "v": "− Skonto 3 %"
-        },
-        {
-          "loesung": [
-            "54,00",
-            "54"
-          ]
-        }
-      ],
-      [
-        {
-          "v": "= Zahlbetrag"
-        },
-        {
-          "loesung": [
-            "1.746,00",
-            "1746",
-            "1.746"
-          ]
-        }
-      ]
-    ],
-    "erklaerungKurz": "Der Skontobetrag wird vom Rechnungsbetrag abgezogen, um den tatsächlich zu zahlenden Betrag zu ermitteln.",
-    "erklaerungLang": "Skonto und Zahlbetrag berechnen.\n• Skonto = 1.800,00 × 3 % = 54,00 EUR.\n• Zahlbetrag = 1.800,00 − 54,00 = 1.746,00 EUR.\nMerke: Skontobetrag vom Rechnungsbetrag abziehen ergibt den Zahlbetrag.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Skontoberechnung"
   },
   {
     "id": "M02-942",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01 (Kurs 2.1 Z. 152–165, gleiche Zahlen)"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",
@@ -3705,6 +3820,11 @@
   {
     "id": "M02-943",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05"
+    },
     "modul": "M02",
     "thema": "Nutzwertanalyse",
     "gebiet": "A1",
@@ -3814,6 +3934,11 @@
   {
     "id": "M02-944",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05"
+    },
     "modul": "M02",
     "thema": "Nutzwertanalyse",
     "gebiet": "A1",

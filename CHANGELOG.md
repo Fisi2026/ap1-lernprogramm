@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.14.2
+
+- Kundenberatung, Kommunikation und Marketing (Modul 02) überarbeitet: 10 doppelte oder fehlerhafte Fragen entfernt, 19 Fragen korrigiert – unter anderem Bezugskalkulation, aktuelle Partnerprogramme und Distributoren, „business days“ als Arbeitstage Montag bis Freitag
+- Neue Frage zur Rückmeldung im Sender-Empfänger-Modell; alle Fragen aus Modul 02 haben jetzt eine Wichtigkeit für AP1 (nach dem Prüfungskatalog).
+
 ## v2.14.1
 
 - Wirtschafts- und Sozialkunde (Modul 08) überarbeitet: 12 doppelte oder fehlerhafte Fragen entfernt, 44 Fragen korrigiert – unter anderem Ausbildungsvertrag in Textform (seit 1.8.2024), Anrechnung der Berufsschulzeit, Tarifbindung und Mindestlohn, Firmengrundsätze nach HGB. Eine doppelte Führungsfrage ist jetzt eine neue Zuordnungsaufgabe zu Rechtsformen.

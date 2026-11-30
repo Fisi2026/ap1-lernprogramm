@@ -97,7 +97,9 @@ const NUR_KERN = [
   "lueckentext.luecken:liste | frage (Lücken)", "mehrfach.optionen:liste | loesungIndizes",
   "rechenassistent.schritte:liste | formeln rechenbar (Formel: unbekannte Variable ",
   "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN|N})",
-  "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN|N},{sN|N})",
+  /* A30 (30.11.2026, BUILD_LOG 329): mit M02-534 fiel die Stichprobe ({sN|N},{sN|N}); M03-541 rueckt in die ersten 12
+     rechenassistent-Fragen nach und bringt dieselbe Regel mit ({sN},{sN/jahre|N}). */
+  "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN},{sN/jahre|N})",
   "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN})",
   "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN},{sN|N})",
   "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN},{sN})",
