@@ -4874,7 +4874,7 @@
     "gebiet": "A2",
     "typ": "kalkulation",
     "schwierigkeit": 2,
-    "frage": "Die Marbacher Industriewerke AG gliedert sich in drei Sparten. Vervollstaendige die Tabelle: Berechne die Wertschoepfung je Sparte (Umsatz minus Vorleistungen) sowie die Summenzeile.",
+    "frage": "Die Marbacher Industriewerke AG gliedert sich in drei Sparten. Vervollständige die Tabelle: Berechne die Wertschöpfung je Sparte (Umsatz minus Vorleistungen) sowie die Summenzeile.",
     "kopf": [
       "Sparte",
       "Umsatz (EUR)",
@@ -4969,11 +4969,11 @@
     "gebiet": "A2",
     "typ": "trace",
     "schwierigkeit": 2,
-    "frage": "Ein Bauteil der Lohbachtaler Schmiedetechnik GmbH durchlaeuft drei Fertigungsstufen. Trage fuer jede Stufe den Verkaufswert, die gesamten Vorleistungen und die daraus entstehende Wertschoepfung ein.",
+    "frage": "Ein Bauteil der Lohbachtaler Schmiedetechnik GmbH durchläuft drei Fertigungsstufen. Trage für jede Stufe den Verkaufswert, die gesamten Vorleistungen und die daraus entstehende Wertschöpfung ein.",
     "code": [
       "Stufe 1 (Rohmaterial -> Halbzeug): zugekaufte Vorleistung 20.000 EUR, Verkaufswert 35.000 EUR",
-      "Stufe 2 (Halbzeug -> Bauteil): Vorleistung = Verkaufswert Stufe 1 (Zukauf) + zusaetzliche Vorleistung 10.000 EUR, Verkaufswert 60.000 EUR",
-      "Stufe 3 (Bauteil -> Endprodukt): Vorleistung = Verkaufswert Stufe 2 (Zukauf) + zusaetzliche Vorleistung 15.000 EUR, Verkaufswert 100.000 EUR"
+      "Stufe 2 (Halbzeug -> Bauteil): Vorleistung = Verkaufswert Stufe 1 (Zukauf) + zusätzliche Vorleistung 10.000 EUR, Verkaufswert 60.000 EUR",
+      "Stufe 3 (Bauteil -> Endprodukt): Vorleistung = Verkaufswert Stufe 2 (Zukauf) + zusätzliche Vorleistung 15.000 EUR, Verkaufswert 100.000 EUR"
     ],
     "spalten": [
       "Stufe",
@@ -5001,8 +5001,8 @@
         "25.000"
       ]
     ],
-    "erklaerungKurz": "Wertschöpfung je Stufe = Verkaufswert minus Vorleistungen. In Stufe 2/3 zaehlt der Verkaufswert der Vorstufe als zugekaufte Vorleistung hinzu.",
-    "erklaerungLang": "Stufe 1: Vorleistung 20.000 EUR (Rohmaterial), Verkaufswert 35.000 EUR, Wertschöpfung 35.000-20.000=15.000 EUR. Stufe 2: Vorleistung = 35.000 EUR (Zukauf aus Stufe 1) + 10.000 EUR = 45.000 EUR, Verkaufswert 60.000 EUR, Wertschöpfung 60.000-45.000=15.000 EUR. Stufe 3: Vorleistung = 60.000 EUR (Zukauf aus Stufe 2) + 15.000 EUR = 75.000 EUR, Verkaufswert 100.000 EUR, Wertschöpfung 100.000-75.000=25.000 EUR. Kumuliert ergibt sich 15.000+15.000+25.000=55.000 EUR, was dem Endverkaufswert (100.000 EUR) abzueglich aller wirklich von aussen bezogenen Vorleistungen (20.000+10.000+15.000=45.000 EUR) entspricht.",
+    "erklaerungKurz": "Wertschöpfung je Stufe = Verkaufswert minus Vorleistungen. In Stufe 2/3 zählt der Verkaufswert der Vorstufe als zugekaufte Vorleistung hinzu.",
+    "erklaerungLang": "Stufe 1: Vorleistung 20.000 EUR (Rohmaterial), Verkaufswert 35.000 EUR, Wertschöpfung 35.000-20.000=15.000 EUR. Stufe 2: Vorleistung = 35.000 EUR (Zukauf aus Stufe 1) + 10.000 EUR = 45.000 EUR, Verkaufswert 60.000 EUR, Wertschöpfung 60.000-45.000=15.000 EUR. Stufe 3: Vorleistung = 60.000 EUR (Zukauf aus Stufe 2) + 15.000 EUR = 75.000 EUR, Verkaufswert 100.000 EUR, Wertschöpfung 100.000-75.000=25.000 EUR. Kumuliert ergibt sich 15.000+15.000+25.000=55.000 EUR, was dem Endverkaufswert (100.000 EUR) abzüglich aller wirklich von außen bezogenen Vorleistungen (20.000+10.000+15.000=45.000 EUR) entspricht.",
     "verweis": "Modul 03, Abschnitt 3.4 – Wertschöpfung"
   },
   {

@@ -290,6 +290,33 @@
    "fenster": 200,
    "belegt": "2026-10-18 - N48 P5 B1: M03-115 Musterlösung. Quelle: Microsoft Learn 'Interactive logon: Number of previous logons to cache (in case domain controller is not available)'. Gegenprobe am Ur-Zustand: Treffer in M03-115.",
    "entwarnung": []
+  },
+  {
+   "begriff": "Abweichung",
+   "definition": "Eine Kostenabweichung bis etwa 5 % gilt als tolerierbar (Faustregel, Lehrtext 01 Abschnitt 1.2 und 07 Abschnitt 7.7); darueber gehoert die Ursache in die Lessons Learned.",
+   "abgrenzung": "Nicht „unter 10 % noch akzeptabel“ oder „±10 % Toleranzbereich“ – das widerspricht der Faustregel des Lehrtexts.",
+   "verbotene_nachbarn": ["(unter 10 %)", "±10 % Toleranz"],
+   "fenster": 120,
+   "belegt": "2026-11-30 - Q4 M01 (BUILD_LOG 331): M01-008 erklaerungLang „8,3 % ist noch akzeptabel (unter 10 %)“ und M07-313 „oft ist ±10 % Toleranzbereich“ – Widerspruch ueber Modulgrenzen. Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M01-008, M07-313.",
+   "entwarnung": []
+  },
+  {
+   "begriff": "Machbarkeit",
+   "definition": "Die Machbarkeitsanalyse prueft vier Dimensionen: technisch, wirtschaftlich, organisatorisch (Personal, Know-how, Ablaeufe) und rechtlich/zeitlich (Lehrtext 01 Abschnitt 1.2, M01-118).",
+   "abgrenzung": "Nicht „fuenf Richtungen“ mit „personell“ und „terminlich“ als eigenen Dimensionen – Personal gehoert zur organisatorischen, Termine zur rechtlich/zeitlichen Machbarkeit.",
+   "verbotene_nachbarn": ["Personelle Machbarkeit", "Terminliche Machbarkeit", "aus fünf Richtungen"],
+   "fenster": 200,
+   "belegt": "2026-11-30 - Q4 M01 (BUILD_LOG 331): M01-024 nannte fuenf Richtungen gegen Kurs 1.2 und M01-118; Nutzer-Entscheid 30.11. angleichen (Entscheid 27.07. „aufteilung so lassen“ ueberholt). Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M01-024.",
+   "entwarnung": []
+  },
+  {
+   "begriff": "Vermeiden",
+   "definition": "Vermeiden heisst, das Risiko nicht einzugehen (andere Technologie, Vorhaben streichen); wer Eintrittswahrscheinlichkeit oder Schaden senkt (frueh bestellen, Zweitlieferant, Vertretung), vermindert (Lehrtext 01 Abschnitt 1.2, Risikomatrix).",
+   "abgrenzung": "Nicht „Vermindern oder Vermeiden“ fuer Massnahmen, die nur E oder S senken.",
+   "verbotene_nachbarn": ["Vermindern oder Vermeiden"],
+   "fenster": 60,
+   "belegt": "2026-11-30 - Q4 M01 (BUILD_LOG 331): M01-007 Musterloesung R2 „Vermindern oder Vermeiden“ fuer Zweitlieferant/frueh bestellen. Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M01-007.",
+   "entwarnung": []
   }
  ]
 }

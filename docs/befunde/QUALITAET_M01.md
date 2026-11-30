@@ -100,6 +100,88 @@ Spalten: E1/E2 = Ebel AP1/AP2 · V = Vorschlag (B behalten, Ä ändern, L lösch
 | M01-401 | 3 | 1 | – | – | B | T1-01.01 Projektmerkmale | sauber |
 | M01-402 | 3 | 1 | – | – | B | T1-01.01 SMART | T fehlt in der Auswahl, ausdrücklich erklärt |
 | M01-403 | 3 | 1 | – | – | B | T1-01.01 Projektmerkmale | Zusatzwunsch/Change, sauber |
+| M01-431 | 3 | 1 | – | – | B | T1-01.01 Wasserfall | Phasen wie Kurs 1.1, sauber |
+| M01-432 | 3 | 2 | – | – | B | T1-01.03 Support-Level | Eskalation L1→L2→L3→Rückmeldung wie Kurs-Eskalationsweg |
+| M01-433 | 3 | 1 | – | – | Ä | T1-01.01 Netzplan | Reihenfolge richtig; erklaerungLang „Vorwärtspfad (bottom-up)“/„Rückwärtspfad (top-down)“ erfindet eine Bedeutung (Netzplan rechnet links→rechts bzw. rechts→links, keine Hierarchie) → Klammern streichen |
+| M01-461 | 3 | 1 | – | – | Ä | T1-01.01 Projektmerkmale | Lücke 2 „einmalige Durchführung“ doppelt Lücke 1 „einmalig“ und lässt die zeitliche Begrenzung (DIN 69901, Kurs 1.1) weg → Lücke 2 „zeitlich begrenzte“ (Distraktoren unbefristete/fortlaufende/routinemäßige) |
+| M01-462 | 3 | 1 | – | – | B | T1-01.01 Pufferzeiten | GP = SAZ − FAZ, sauber |
+| M01-471 | 3 | 1 | – | – | B | T1-01.01 kritischer Weg | A–B–D 12, A–C–D 9, GP(C) 3 nachgerechnet |
+| M01-481 | 3 | 1 | – | – | B | T1-01.01 Gantt | SVG nachgemessen (30 px/Tag, Tag 1 ab x=162): Entwicklung 312–612 = Tag 6–15 = 10; Code-Review 11–15; alle DistrErkl stimmen |
+| M01-482 | 3 | 1 | – | – | B | T1-01.01 Gantt | Switch 462–612 = Tag 11–15; Überlappungen 8–9, 11–12, ab 16 nachgemessen |
+| M01-483 | 3 | 1 | – | – | B | T1-01.01 Gantt | Paketierung 342–582 = Tag 7–14, Sicherung 10–11, Image bis 7, Test bis 8 nachgemessen |
+| M01-484 | 3 | 1 | – | – | Ä | T1-01.01 Gantt | Lücke 14–16 = 3, Gesamt 20, Balkensumme 2+3+1+3+2+2+2+2 = 17 nachgemessen; erklaerungLang „der Beton der Kernbohrung muss aushärten“ erfindet eine Bedeutung (Kernbohrung = Bohren, kein Betonguss) → neutral „z. B. Wartezeit auf Fachbetrieb oder Material“ |
+| M01-485 | 3 | 1 | – | – | B | T1-01.01 Gantt | Programmierung 7–14, Testbetrieb 13–17, Migration 12–14, Schulung 15–17, Abnahme 20 nachgemessen |
+| M01-486 | 3 | 1 | – | – | B | T1-01.01 Gantt, Terminprobleme | Plan lückenlos 1–20 nachgemessen; +4 → Echtmigration 20, Ende 24 |
+| M01-487 | 3 | 1 | – | – | Ä | T1-01.01 Gantt, Puffer | Zweig A bis 8, B bis 13 → Puffer 5; +2 → 22 nachgemessen; Lücke 1 akzeptiert „fünf“ doppelt, erklaerungKurz „LAENGEREN“ → „LÄNGEREN“ |
+| M01-500 | 3 | 1 | – | – | B | T1-01.01 Netzplan | Kette FEZ, sauber |
+| M01-501 | 3 | 1 | – | – | Ä | T1-01.01 Pufferzeiten | Formeln stimmen (dauerC 7–11 > dauerB 2–5); Schritt 4 „laengere/kritische … verzoegern“ ASCII-Umlaute → ä/ö |
+| M01-502 | 3 | 1 | – | – | Ä | T1-01.01 kritischer Weg | Pfad 1 (≥12) immer > Pfad 2 (≤8) geprüft; Fragetext „enthaelt“, Schritt 3 „laengeren“ ASCII-Umlaute |
+| M01-503 | 3 | 1 | – | – | Ä | T1-01.01 Netzplan | Tabelle vorwärts/rückwärts nachgerechnet (A-C-D 11, GP B 2); Fragetext „Vervollstaendige“ → „Vervollständige“ |
+| M01-504 | 3 | 1 | – | – | B | T1-01.01 Netzplan | 10 + 3 = 13, Fehlerzeile 3 richtig |
+| M01-505 | 3 | 1 | – | – | B | T1-01.01 Netzplan | Bausteine eindeutig, sauber |
+| M01-506 | 3 | 1 | – | – | B | T1-01.01 Terminprobleme | wie Kurs Z. 56–61, sauber |
+| M01-507 | 3 | 1 | – | – | B | T1-01.01 Strukturplan | PSP vor Gantt wie Kurs Z. 40, sauber |
+| M01-510 | 3 | 1 | – | – | B | T1-01.01 Meilensteine | Raute bei x=460 = Grenze nach W4 nachgemessen; trägt eine der Gantt-Rauten (test_gantt) |
+| M01-511 | 3 | 1 | – | – | B | T1-01.01 Gantt | vier Marker an den richtigen Elementen nachgemessen |
+| M01-512 | 3 | 1 | – | – | B | T1-01.01 Gantt | B 190–550 = W2–W5 = 4 nachgemessen |
+| M01-513 | 3 | 1 | – | – | Ä | T1-01.01 Gantt | Formeln stimmen; Schritt 1 „Ueberlappung“ ASCII-Umlaut |
+| M01-514 | 3 | 1 | – | – | Ä | T1-01.01 Gantt | **Bestand widerspricht sich:** C „Start Woche 4 … beginnt erst nach Ende von B“, B läuft aber bis Woche 4 → „überlappt mit B in Woche 4“ (Tabelle bleibt); dazu durchgehend ASCII-Umlaute (Vorgaenge, ueberlappt, ablaeuft, laeuft, betraegt) |
+| M01-515 | 3 | 1 | – | – | B | T1-01.01 Netzplan/Gantt | sauber |
+| M01-520 | 3 | 1 | – | – | B | T1-01.01 SMART | Fehlerzeile 4 (T) eindeutig |
+| M01-521 | 3 | 1 | – | – | B | T1-01.02 Eisenhower | Quadranten 0–3 geprüft, sechs Einträge eindeutig |
+| M01-539 | 3 | 0 | – | – | B | T1-01.02 Vorkalkulation | Zuschlagsrechnung stimmt, Handelsspanne richtig abgegrenzt |
+| M01-551 | 3 | 1 | – | – | B | T1-01.02 Stakeholder | § 87 Abs. 1 Nr. 6 BetrVG richtig (Eignung genügt), Quadranten geprüft |
+| M01-552 | 3 | 1 | – | – | B | T1-01.02 Eisenhower | wie Kurs-Beispiel (41 Grad), 12.8.→30.11. ≈ 3½ Monate |
+| M01-553 | 3 | 1 | – | – | B | T1-01.02 Risikoanalyse | Quadranten/Strategien geprüft, sauber |
+| M01-561 | 3 | 1 | – | – | B | T1-01.01 Netzplan | Knotenaufbau in der Frage festgelegt, eindeutig |
+| M01-601 | 3 | 1 | – | – | Ä | T1-01.01 Teambildung | Lösung richtig; Fragetext „Nach welcher Tuckman-Phase befinden sich“ → „In welcher“ |
+| M01-602 | 3 | 1 | – | – | B | T1-01.01 Teambildung | sauber |
+| M01-603 | 3 | 1 | – | – | B | T1-01.01 Reflektionsmethoden | Retro/Review/Lessons Learned eindeutig |
+| M01-604 | 3 | 1 | – | – | B | T1-01.01 Teambildung | Pflichtbegriffe passen zur Musterlösung |
+| M01-700 | 3 | 1 | – | – | B | T1-01.01 Wasserfall | sechs Optionen einzeln geprüft |
+| M01-701 | 3 | 2 | – | – | B | T1-01.03 Support-Level | L3 = Hersteller wie Kurs |
+| M01-702 | 3 | 1 | – | – | Ä | T1-01.02 Risikoanalyse | Quadranten richtig; Frage „Urlaub beantragt“, erklaerungKurz „bereits genehmigter Urlaub“ widerspricht; erklaerungLang „VERMEIDEN (… oder Vertretung einarbeiten)“ – Vertretung = Vermindern (Kurs Z. 350, Klasse wie 007) → „oder Vertretung einarbeiten“ streichen, „beantragt“ einheitlich |
+| M01-703 | 3 | 2 | – | – | B | T1-01.03 Ticketsystem | Impact/Urgency-Quadranten geprüft |
+| M01-704 | 3 | 0 | – | – | Ä | T1-01.02 Machbarkeit | Zuordnung stimmig; **Verweisziel leer:** Aufwand-Nutzen-Matrix/Quick Win steht in keiner Kursdatei und nicht im Spickzettel (`grep -il "Aufwand-Nutzen\|Portfolio\|Quick Win" 0*.md 99_Spickzettel.md` = 0); Pool: 704, 953, M05-951 → Kurs 1.2 ergänzen oder Verweis umstellen (Entscheid, wie 052) |
+| M01-705 | 3 | 2 | – | – | Ä | T1-01.03 Ticketsystem | **Erklärung driftet von den Optionen:** erklaerungLang begründet „Ticket bei unbekannter Ursache erfassen“ (keine Option), die Option „Reihenfolge des Eingangs“ fehlt dort → Satz ersetzen |
+| M01-706 | 3 | 1 | – | – | Ä | T1-01.02 Stakeholder | DistrErkl 5 nennt den Betriebsrat als Stakeholder „außerhalb des Unternehmens“ – er ist intern → „oder der Betriebsrat“ streichen |
+| M01-707 | 3 | 1 | – | – | B | T1-01.01 Teambildung | Tuckman 1965/1977 stimmt |
+| M01-731 | 3 | 0 | – | – | B | T1-01.03 KI-Unterstützung | sauber |
+| M01-732 | 3 | 0 | – | – | B | T1-01.03 KI-Unterstützung | sauber |
+| M01-733 | 3 | 0 | – | – | B | T1-01.03 KI-Unterstützung | Pflichtbegriffe passen |
+| M01-734 | 3 | 0 | – | – | B | T1-01.03 KI-Unterstützung | Halluzination, sauber |
+| M01-735 | 3 | 0 | – | – | Ä | T1-01.03 KI-Unterstützung | **Bestand widerspricht sich:** erklaerungLang „dürfen nicht in öffentliche KI-APIs (wie OpenAI) … müssen lokal/intern verarbeitet werden“ gegen M01-733 (Cloud-KI mit Auftragsverarbeitung, Datenminimierung) → „nur mit Auftragsverarbeitungsvertrag und Datenminimierung, sonst intern“, Markenname streichen; Fragetext „z.B. bei Bad Neustädter Servicecenter“ holprig |
+| M01-770 | 3 | 1 | – | – | B | T1-01.01 kritischer Weg + T1-01.02 Risiko | sauber |
+| M01-771 | 3 | 1 | – | – | Ä | T1-01.01 Pufferzeiten | 8 − 5 = 3, 4 − 3 = 1 nachgerechnet; „um die überschießenden 1 Tag“ → „um den überschießenden einen Tag“ |
+| M01-772 | 3 | 1 | – | – | B | T1-01.01/01.02 | fünf Optionen geprüft |
+| M01-773 | 3 | 2 | – | – | B | T1-01.03 Fehlermanagement | fünf Schritte wie Kurs 1.3, Pflichtbegriffe passen |
+| M01-774 | 3 | 1 | – | – | B | T1-01.03 Fehlermanagement | Fehlerbilder wie Kurs-Tabelle |
+| M01-775 | 3 | 1 | – | – | B | T1-01.03 Fehlermanagement | Zuordnungen wie Kurs-Tabelle |
+| M01-776 | 3 | 1 | – | – | B | T1-01.03 Fehlermanagement | POST, sauber |
+| M01-777 | 3 | 1 | – | – | B | T1-01.03 Fehlermanagement | SMART: sichern vor tauschen, sauber |
+| M01-778 | 3 | 1 | – | – | B | T1-01.03 Fehlermanagement | Memtest, sauber |
+| M01-779 | 3 | 1 | – | – | B | T1-01.03 Fehlermanagement | sauber |
+| M01-780 | 3 | 1 | – | – | B | T1-01.03 Fehlermanagement | Rollback, sauber |
+| M01-781 | 3 | 1 | – | – | B | T1-01.03 Fehlermanagement | Reihenfolge wie Kurs Z. 515–520 |
+| M01-782 | 3 | 2 | – | – | B | T1-01.03 Support-Level | wie Kurs Z. 535–537 |
+| M01-783 | 3 | 2 | – | – | B | T1-01.03 Support/SLA | Reaktions-/Lösungszeit wie Kurs |
+| M01-784 | 3 | 2 | – | – | B | T1-01.03 Störungsmanagement | Incident/Problem wie Kurs |
+| M01-785 | 3 | 1 | – | – | B | T1-01.03 Fehlermanagement | ESD wie Kurs |
+| M01-786 | 3 | 1 | – | – | B | T1-01.03 Fehlermanagement | Gewährleistung/Garantie wie Kurs |
+| M01-787 | 3 | 2 | – | – | B | T1-01.03 Support-Level | Priorität und Eskalation stimmig |
+| M01-788 | 3 | 2 | – | – | B | T1-01.03 Support-Level | sauber |
+| M01-950 | 3 | 1 | – | – | B | T1-01.02 Risikoanalyse | Quadranten geprüft |
+| M01-951 | 3 | 1 | – | – | B | T1-01.02 Stakeholder | Quadranten geprüft |
+| M01-952 | 3 | 1 | – | – | B | T1-01.02 Eisenhower | Quadranten geprüft |
+| M01-953 | 3 | 0 | – | – | Ä | T1-01.02 Machbarkeit | Zuordnung stimmig (6 h / 2 h je Monat = 3 Monate); **Verweisziel leer** wie 704 („Projektportfolio-Matrix“ in keiner Kursdatei); Thema „Risiko & Stakeholder“ gegen 704 „Machbarkeit & Kalkulation“ |
+| M01-954 | 3 | 1 | – | – | B | T1-01.01 Wasserfall/Scrum | sauber |
+| M01-955 | 3 | 1 | – | – | B | T1-01.01 Pufferzeiten | „Lage“ (DIN-Begriff) mit akzeptiert-Synonymen, sauber |
+| M01-956 | 3 | 2 | – | – | B | T1-01.03 Support-Level | sauber |
+| M01-960 | 3 | 1 | – | – | B | T1-01.01 Gantt | sauber (Bild nur Textkästen, leicht) |
+| M01-970 | 3 | 1 | – | – | B | T1-01.01 Netzplan | Zonen decken die sechs Felder, sauber |
+| M01-990 | 3 | 1 | – | – | B | T1-01.01 Pufferzeiten | 7 − 5 = 2, Kontrolle 11 − 9 nachgerechnet |
+| M01-991 | 3 | 1 | – | – | B | T1-01.01 Pufferzeiten | 8 + 3 = 11, Kontrolle 17 − 14 nachgerechnet |
+| M01-992 | 3 | 1 | – | – | B | T1-01.01 kritischer Weg | A-B-D 12, GP C 3 nachgerechnet |
 <!-- BEWERTUNG-ENDE -->
 
 ## Stand Teil 1 (72 Fragen)
@@ -109,5 +191,52 @@ Spalten: E1/E2 = Ebel AP1/AP2 · V = Vorschlag (B behalten, Ä ändern, L lösch
   Priorität = Support-Stufe („Eskalation zu L3“, 015) · Machbarkeit „fünf Richtungen“ gegen vier Dimensionen (024) ·
   „Vermeiden“ für Maßnahmen, die E senken (007) · KI „erkennt Kundenfrust nicht“ gegen Stimmungsanalyse im Kurs (111) ·
   unbelegte Margen-/Stundensatz-Zahlen (107) · „magisches Dreieck“ ohne Lehrtext (052).
+## Stand gesamt (154 Fragen, Teil 2 gelesen 30.11.2026, gmail, Opus)
+
+- **Teil 2 (82 Fragen, M01-431 … M01-992): B 65 · Ä 17 · L 0.** Alle Gantt-SVGs nachgemessen (30 px je Tag, Tag 1 ab x = 162),
+  alle Netzpläne vorwärts/rückwärts nachgerechnet, Generator-Wertebereiche (501, 502) gegen die feste Pfadwahl geprüft.
+- **Gesamt: B 120 · Ä 33 · L 1** (Zählung `awk` über den BEWERTUNG-Block).
+- **Neue Fehlerklassen aus Teil 2, poolweit nachgescannt** (`tools/pool_laden.js`, ganzes Frage-Objekt ohne `svg`):
+  ASCII-Umlaute in Anzeige-Texten (M01-501/502/503/513/514, 487 „LAENGEREN“; **Zusatzfunde außerhalb M01: M03-314
+  „Vervollstaendige“, M03-315 „durchlaeuft“, M05-001 kuer „Massnahmen planen“/„Qualitaet“, M07-313 „betraegt“**) ·
+  „bottom-up/top-down“ für Netzplan-Richtungen (nur 433; M05-010/M08-352 nutzen die Begriffe richtig) ·
+  Aufwand-Nutzen-/Portfolio-Matrix ohne Lehrtext (704, 953, **M05-951**) · Vertretung als „Vermeiden“ (702, Klasse 007) ·
+  Betriebsrat „außerhalb des Unternehmens“ (nur 706) · „müssen lokal verarbeitet werden“/Markenname OpenAI (nur 735) ·
+  Erklärung zu einer nicht vorhandenen Option (705) · erfundener Sachgrund „Beton aushärten“ (484; weitere „Beton“-Treffer
+  M02-004/704, M07-228/229, M08-108 sind andere Zusammenhänge, nicht geprüft).
+- **Teil-1-Klassen poolweit:** je genau ein Treffer, jeweils die Teil-1-Fundstelle (unter 10 % → 008, Eskalation L3 → 015,
+  fünf Richtungen → 024, Vermindern oder Vermeiden → 007, Frust nicht erkennen → 111, Stundensatz/Marge → 107, magisch → 052).
 - **Vorzumerken für die Umsetzung:** bei 016 messen, was daran hängt (Stichprobe `eingabe.stichprobe.ts`, `pool/sets/*.json`,
   Stufen des Feinthemas „Machbarkeit & Kalkulation“, Gebiet A1).
+
+## Entscheide des Nutzers (30.11.2026, AskUserQuestion)
+
+- **016 löschen** (Dublette zu 118; hängt nur an der erzeugten `neu/src/server/fragen-ids.ts`, nicht an Stichprobe oder `pool/sets`;
+  im Feinthema „Machbarkeit & Kalkulation“ bleiben 2 mc Stufe 3).
+- **052: Kurs 1.2 um das magische Dreieck ergänzen** (Umfang–Zeit–Kosten, unter Machbarkeit); Pflichtbegriff und Verweis bleiben.
+- **Aufwand-Nutzen-Matrix: Kurs 1.2 ergänzen** (kurzer Abschnitt neben der Eisenhower-Matrix: Quick Win / strategisches Projekt /
+  Lückenfüller / vermeiden); Verweise von 704, 953 und M05-951 dorthin; 953 bekommt das Thema von 704. Grund gegen Löschen:
+  Pool hat genau 25 matrix-Fragen, `tests/test_matrix.js` Z. 28 verlangt ≥ 25.
+- **Alle übrigen Ä wie im BEWERTUNG-Block** (31 in M01) **plus ASCII-Umlaut-Zusatzfunde M03-314, M03-315, M05-001, M07-313**.
+- **Nachtrag 30.11. (Umsetzungssitzung, AskUserQuestion):** M01-024 **angleichen** – der Entscheid vom 27.07. („aufteilung so
+  lassen“, `ETAPPE3_M01_BEFUNDE.md` A1) stand dem Ä entgegen und wurde gemessen vorgelegt (Katalog Z. 377–382 und Lehrbuch LF2-10/LF5-32
+  ohne Schema; Kurs 1.2 und M01-118 vier Dimensionen; 024 einzige Fundstelle für personell/terminlich) – dort als überholt vermerkt.
+  **M07-313** (zweite Schreibweise der Klasse 008: „oft ist ±10 % Toleranzbereich“) mitändern. **Release v2.14.3.**
+
+## Umsetzung (30.11.2026, gmail, Opus)
+
+- **Gelöscht:** M01-016 (`tools/frage_loeschen.py`), `neu/src/server/fragen-ids.ts` neu (`tools/melde_ids.js`, 1451).
+- **Geändert:** alle 33 Ä aus dem BEWERTUNG-Block plus M07-313 (Toleranz und Umlaut), M03-314, M03-315, M05-001 (ASCII-Umlaute) –
+  65 Rohtext-Ersetzungen über `tools/opt_ersatz.Ersatzlauf` (je Stelle genau eine Fundstelle, Längenprüfung; Probelauf ohne Abbruch).
+  M01-205 Option „(Budget je Arbeitspaket)“; M01-461 Lücke 2 „zeitlich begrenzte“ / „unbefristet laufende“; M01-487 doppeltes „fünf“ raus.
+- **Kurs 1.2:** neu „Magisches Dreieck: Umfang – Zeit – Kosten“ (nach der Machbarkeitsanalyse) und „Aufwand-Nutzen-Matrix
+  (Priorisierung von Vorhaben)“ (nach Eisenhower); `99_Spickzettel.md` eine Zeile, `tools/build_spick.py`. Verweise M01-704, M01-953,
+  M05-951 dorthin; M01-953 Thema „Machbarkeit & Kalkulation“ (wie 704).
+- **Wichtigkeit:** `wichtigkeit.py --setze` für 153 M01-Fragen; `--pruefe` OK 418 bewertet von 1451.
+- **Anker `begriffe_belegt.json`:** Abweichung (±10 %/unter 10 %), Machbarkeit (fünf Richtungen), Vermeiden („Vermindern oder Vermeiden“);
+  Gegenprobe im Wegwerf-Klon am Ur-Zustand 4 Treffer (M01-008, M07-313, M01-024, M01-007) → Arbeitsbaum 0.
+- **Gemessen:** `pool_laden.js --pruefe` POOL 1451 9 45 · Suiten wirtschaft 32/0, freitext 38/0, didaktik 54/0, matrix 31/0 ·
+  `pool_query laengen M01` Tell 1 (M01-117, Bestandsausnahme), überlang 0 · vitest daten/fragetypen/huelle grün nach Schnappschuss
+  `-u` (ueben A1 174 → 173, serie andere Tagesfrage).
+- **Nebenbefund, nicht angefasst:** FALL-04-t3/t4/t5 verweisen auf falsche Abschnitte (1.3 „Risikomanagement“, 1.2 „Vorgehensmodelle“,
+  1.2 „SMART-Ziele“) – Folgeaufgabe. M05-951 zeigt gewollt auf Modul 01 (meldet `pool_query verweise M05` als Ausreißer).
