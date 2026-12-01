@@ -778,3 +778,21 @@ liegen vor (a44-kurs03 übernommen, jolly-ellis a3279f1 aus der Top-Sitzung nich
 **Modell:** Opus 5.5 (Desktop, PC, Konto gmail, Unterchat des Orchestrators) · 5h 76 % → 88 % · 7T 40 % → 41 %.
 
 **Damit offen:** `.tooling` unvollständig: `.tooling/node_modules/jscpd/bin/jscpd` fehlt, `bash tools/einrichten.sh --pruefen` meldet `.tooling` OFFEN (jsdom/ajv/axe laden) – Ursache messen und beheben · Live-Beleg v2.14.7 (M03-Umsetzung) im eingebauten Browser in den nächsten Commit übernehmen; doppelten Kurs-Zweig `claude/jolly-ellis-63918b` (a3279f1, nicht übernommen) und Zweig `claude/a44-kurs03-af3710` samt Worktrees aufräumen · Plugin fisi 1.3.21 (Parallel arbeiten = Standard + Orchestrator/Archivieren; 1.3.20 übersprungen) in BEIDEN Konten installieren (gmail und web.de), danach Skill-Prüfsummen gegen die Startausgabe und `tools/plugin/installiert.txt` im nächsten echten Commit nachziehen · M04-904 Längen-Gleichstand 79/79 (Bestand) bei Gelegenheit lösen · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
+
+## 01.12.2026 (347) - A48 `.tooling`-Prüfung auf jscpd 5 · A47 Live-Beleg v2.14.7 + Restzweige · A46 Plugin 1.3.21 in gmail
+
+**Was:** Start nach Postfach (Übergabe gmail → web.de 01.12. ~22:05). A48: Ursache gemessen – jscpd 5.4.3 (PR #11) startet über
+`.tooling/node_modules/jscpd/run-jscpd.js` (package.json `bin`), `bin/jscpd` gibt es nicht mehr; `qualitaet_ratsche.py` war schon
+angepasst, `tools/einrichten.sh` Zeile 81 prüfte noch den alten Pfad → umgestellt. A47: Live-Beleg v2.14.7; die Zweige
+`claude/jolly-ellis-63918b` und `claude/a44-kurs03-af3710` gibt es lokal und auf origin nicht mehr. 6 lokale Restzweige gelöscht
+(Nutzer-Freigabe 01.12.): `a31-jscpd5`, `claude/a31-dependabot-5f6709`, `claude/hotfix-weiterleitung-47435f`, `claude/m03-befund-30cb49`,
+`claude/m04-umsetzung-d31340`, `claude/serene-jemison-fdf5f3` – je gemessen in main (Dateien gleich oder Squash #15/#34/#35, später auf
+main weiter geändert). Restordner unter `.claude/worktrees/` ohne registrierten Worktree → A50. A46: gmail hat 1.3.21,
+`tools/plugin/installiert.txt` nachgezogen; web.de bleibt offen. Etappe nicht teilbar (3 Kleinstücke, eine Datei je Stück) – keine Unterchats.
+**Gemessen:** `bash tools/einrichten.sh --pruefen` vorher `OFFEN .tooling`, nachher `OK .tooling jsdom, ajv, axe-core laden, jscpd da` ·
+Plugin-Prüfsummen gmail `8464fe15`/`7e4ac85b` = SOLL der Startausgabe · Live (eingebauter Browser, Fetch `no-store`): Bündel
+`index-B4_q1pda.js` = `v2/index.html`, trägt 2.14.7, Cache `ap1-app-2.14.7-cc270482`, Konsole ohne Fehler · `git branch -D` nach
+Dateivergleich je Zweig gegen main.
+**Modell:** Opus 5.5 (Desktop, PC, Konto gmail, Orchestrator) · 5h 6 % → 8 % · 7T 48 % → 49 %.
+
+**Damit offen:** Restordner unter `.claude/worktrees/` ohne registrierten Worktree prüfen und mit dem Nutzer löschen: `jolly-ellis-63918b` (nur `neu/`, Rest des Doppel-Kurses a3279f1), `eager-mendeleev-968394` (leer); `Buch` ist ein eigenes Repo – nicht anfassen · Plugin fisi 1.3.21 (Parallel arbeiten = Standard + Orchestrator/Archivieren; 1.3.20 übersprungen) im Konto web.de installieren (gmail erledigt 01.12., Prüfsummen 8464fe15/7e4ac85b = Soll), danach `tools/plugin/installiert.txt` im nächsten echten Commit nachziehen · M04-904 Längen-Gleichstand 79/79 (Bestand) bei Gelegenheit lösen · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
