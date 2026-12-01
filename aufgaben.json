@@ -2,16 +2,22 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag.",
  "aufgaben": [
   {
+   "id": "A38",
+   "titel": "Q7 M04 vorlegen und umsetzen: Befund `docs/befunde/QUALITAET_M04.md` (285/285: 242 B, 43 Ä, 0 L, Klassen A–M, Kurs-Befunde K1–K4) dem Nutzer per AskUserQuestion vorlegen (Ä-Liste, Kursänderungen, Release-Version), Entscheid E090, dann Umsetzung in eigener Sitzung inkl. Zusatz-Ä außerhalb M04 (M06-943 Salt/Hashwert, M07-932 SLA, M05-952 KVP/Plan/Check in `akzeptiert`) und `konsole`-Akzeptanz 981 (`ss -tulpn`); danach Q8 M03 (dort auch M03-743 „FK03“, M03-314 „kontrollrechnung“, M03-612 vier Maßnahmen/pflicht 3, M03-311 Lücke 4 „IT“)",
+   "status": "offen",
+   "beleg": "BUILD_LOG 339"
+  },
+  {
    "id": "A37",
    "titel": "Live-Beleg v2.14.5 (M06-Umsetzung) im eingebauten Browser in den nächsten Commit übernehmen (Bündel live = `v2/index.html`, M06-Frage und Kurs 06 angesehen)",
-   "status": "offen",
-   "beleg": "BUILD_LOG 338"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 339 (live index-BeXaO9TU.js = v2/index.html, curl + eingebauter Browser fetch no-store, 01.12.)"
   },
   {
    "id": "A36",
    "titel": "Q7 Qualitaetsrunde M04 nach E083/E084/E087 wie M01/M02/M05/M06/M07/M08 – jede Frage als ganzes JSON lesen, Kurs 04 ganz, Ebel AP1/AP2, B/Ä/L in `docs/befunde/QUALITAET_M04.md`, Fehlerklassen poolweit nachscannen, Vorlage per AskUserQuestion, Umsetzung in eigener Sitzung (danach M03 – dort auch M03-743 „FK03“ und M03-314 „kontrollrechnung“)",
-   "status": "offen",
-   "beleg": "BUILD_LOG 338"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 339 (285/285 gelesen: 242 B, 43 Ä, 0 L; 12 Bildfragen gerendert; poolweiter Nachscan bewertet; Zusatz-Ä M06-943, M07-932, M05-952)"
   },
   {
    "id": "A35",
@@ -58,8 +64,8 @@
   {
    "id": "A31",
    "titel": "Dependabot-PR #11 (jscpd 4.3.0 -> 5.4.3, Major) ist rot in `check.sh teil pruefung` – Ursache messen (Ratschen-Selbsttest jscpd), beheben oder schliessen; PR #10 (wrangler 4.168.0) ist gruen – uebernehmen",
-   "status": "offen",
-   "beleg": "BUILD_LOG 328"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 339 (#10 wrangler 4.168.0 = f1dfbf1, #11 jscpd 5.4.3 mit Fix = 3e1cf70, beide Squash auf main; CI-Lauf 46610853362 auf main grün inkl. Deploy)"
   },
   {
    "id": "A28",
