@@ -147,3 +147,14 @@ trägt die Regel und die Orchestrator-ID. Einzige Ausnahme: der Orchestrator sel
 Orchestrator-Sitzung. Fertige Unter-Sitzungen (PR gemergt, Zweig übernommen, sauber übergeben) archiviert der Orchestrator sofort mit
 `archive_session`; „Auto-Archiv bei PR-Schluss“ ist seit 01.12. in der App an. Die Regel „Parallel arbeiten = Standard“ (1.3.20) bleibt:
 zerlegen und starten macht der Orchestrator, die Leitung übernimmt die Zweige und pusht.
+
+### 01.12.2026 – die Zerlegung passiert VOR dem ersten Arbeitsschritt und sichtbar; Erinnerung im Hook (Plugin fisi 1.3.22)
+⛔ **Beleg (Nutzer, 01.12.2026):** „und warum arbeitest du gerade nicht parallel? stelle sicher das die neuen regeln greifen“. Anlass: die
+Hauptsitzung begann eine teilbare Etappe (Pool-Fix M04-904 + Regel-Verankerung) seriell, ohne zu zerlegen und ohne die Nicht-Teilbarkeit zu
+begründen – obwohl Skill `fisi-lernapp` 1.3.21 („Parallel arbeiten = Standard“, „Orchestrator“) es verlangte. Die Regel stand im Skill, also
+nur in der Doku (`regeln/messen.md` 0b).
+►► **Regel (Skill `fisi-lernapp`, Block „Parallel arbeiten = Standard“, Schritt 0):** Bevor der Orchestrator in einer Etappe die erste
+Datei ändert, schreibt er dem Nutzer EINEN Satz: welche Teile jetzt als Worktree-Sitzung starten und welchen er selbst macht – oder warum die
+Etappe nicht teilbar ist (Dateien nennen). Ohne diesen Satz kein Arbeitsschritt. **Verankert im Werkzeug:** der Hook
+`tools/plugin/fisi/hooks/limits.ts` hängt jedem Nutzer-Prompt beider Konten die Zeile `[regeln] …` an (Konstante `REGELN`), geprüft durch
+`tools/plugin/limits_probe.mjs` Fälle I (Wächter 4e15 in `check.sh`).
