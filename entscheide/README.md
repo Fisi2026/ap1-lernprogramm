@@ -114,3 +114,4 @@ Was sich dadurch aendert, was dafuer in Kauf genommen wird, wo es geprueft wird.
 | E086 | Reihenfolge der Qualitätsrunden nach M05: nach Größe aufsteigend | `E086-reihenfolge-qualitaetsrunden.md` |
 | E087 | AP1-Wichtigkeit nur, wo der AP1-Katalog den Stoff selbst nennt; Löschung unter Wächter-Minimum → neu schreiben | `E087-ap1-wichtigkeit-erzwingt-pruefungsteil.md` |
 | E088 | M07: Nachkalkulation > 100 % = Mehrkosten, nicht Verlust; Ist ÷ Soll heißt Kostenerreichungsgrad; alle 52 Ä umsetzen | `E088-m07-nachkalkulation-lesart-und-begriff.md` |
+| E089 | M06: alle 39 Ä umsetzen; Kurs 06 korrigieren und ergänzen; Kurs 7.4 um Sparten und Prokura ergänzen; v2.14.5 | `E089-m06-umsetzung-kurs06-und-kurs74.md` |
