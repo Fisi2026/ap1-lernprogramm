@@ -187,12 +187,13 @@ def no_unsafe(ziel: str):
     return aus
 
 
-JSCPD_AUSNAHMEN = "**/*.test.ts,**/*.test.tsx,**/testhilfe/**,**/*generiert*"   # wie bei no_unsafe: nur App-Code (BUILD_LOG 303: 14 Klone, 0,56 %)
+JSCPD_AUSNAHMEN = "**/*.test.ts,**/*.test.tsx,**/testhilfe/**,**/*generiert*"   # wie bei no_unsafe: nur App-Code (BUILD_LOG 303: 14 Klone, 0,56 % mit jscpd 4.3.0; A31 01.12.2026: derselbe Code main 8084ab6 = 17 Klone mit 5.4.3, Grenze 14->17 per Nutzer-Entscheid)
 
 
 def jscpd(ziel: str, cwd=NEU, ausnahmen: str = JSCPD_AUSNAHMEN) -> int:
     """Anzahl Klone (jscpd, ts+tsx, Standardschwellen 5 Zeilen / 50 Token). Werkzeug in .tooling (npm ci)."""
-    exe = WURZEL / ".tooling" / "node_modules" / "jscpd" / "bin" / "jscpd"
+    # jscpd 5.x (Rust-Kern, Plattform-Paket) startet ueber run-jscpd.js; bis 4.x hiess der Einstieg bin/jscpd (A31, PR #11)
+    exe = WURZEL / ".tooling" / "node_modules" / "jscpd" / "run-jscpd.js"
     if not exe.exists():
         raise Stumm("jscpd fehlt in .tooling (bash tools/einrichten.sh)")
     import tempfile
