@@ -2,6 +2,11 @@
   {
     "id": "M01-770",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 kritischer Weg + T1-01.02 Risiko"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -28,6 +33,11 @@
   {
     "id": "M01-771",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -48,12 +58,17 @@
       "Der Gesamtpuffer eines Vorgangs ergibt sich direkt aus SAZ − FAZ (bzw. SEZ − FEZ)."
     ],
     "erklaerungKurz": "GP = SAZ − FAZ = 3 Tage. Eine Verzögerung von 4 Tagen ist 1 Tag größer als der Puffer, also verschiebt sich der Endtermin um 1 Tag.",
-    "erklaerungLang": "Der Gesamtpuffer (GP) eines Vorgangs gibt an, um wie viel er sich verschieben darf, ohne den Projektendtermin zu gefährden: GP = SAZ − FAZ = SEZ − FEZ. Hier GP = 8 − 5 = 3 Tage. Ein Risiko, das den Vorgang um 4 Tage verzögert, verbraucht die 3 Tage Puffer vollständig und schiebt den Endtermin um die überschießenden 1 Tag nach hinten. Diese Kopplung von Puffer-Berechnung (Netzplan) und Risikofolge zeigt, warum Puffergrößen die Risikotoleranz eines Vorgangs bestimmen.",
+    "erklaerungLang": "Der Gesamtpuffer (GP) eines Vorgangs gibt an, um wie viel er sich verschieben darf, ohne den Projektendtermin zu gefährden: GP = SAZ − FAZ = SEZ − FEZ. Hier GP = 8 − 5 = 3 Tage. Ein Risiko, das den Vorgang um 4 Tage verzögert, verbraucht die 3 Tage Puffer vollständig und schiebt den Endtermin um den überschießenden einen Tag nach hinten. Diese Kopplung von Puffer-Berechnung (Netzplan) und Risikofolge zeigt, warum Puffergrößen die Risikotoleranz eines Vorgangs bestimmen.",
     "verweis": "Modul 01, Abschnitt 1.1 – Zeitrechnung im Netzplan (Gesamtpuffer) gekoppelt mit Risikobewertung"
   },
   {
     "id": "M01-772",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01/01.02"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -257,6 +272,11 @@
   {
     "id": "M06-770",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 CIA"
+    },
     "modul": "M06",
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
@@ -283,12 +303,17 @@
   {
     "id": "M06-771",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Datensicherung"
+    },
     "modul": "M06",
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
     "typ": "mehrfach",
     "schwierigkeit": 3,
-    "frage": "Welche Maßnahmen erhöhen die Verfügbarkeit und sind zugleich typischer Bestandteil eines tragfähigen Backup-Konzepts? (Mehrere Antworten richtig)",
+    "frage": "Welche Maßnahmen erhöhen die Verfügbarkeit und gehören zu einem tragfähigen Backup- und Verfügbarkeitskonzept? (Mehrere Antworten richtig)",
     "optionen": [
       "3-2-1-Regel: mindestens 3 Kopien, auf 2 verschiedenen Medien, 1 davon extern/offline.",
       "Regelmäßiges Testen der Wiederherstellung (Restore-Test).",
@@ -309,13 +334,18 @@
       "",
       "Das verstößt gegen die 3-2-1-Regel und erhöht die Verfügbarkeit nicht."
     ],
-    "erklaerungKurz": "3-2-1-Regel, Restore-Tests, Redundanz/USV und eine Offline-Kopie erhöhen die Verfügbarkeit. Zu kurze Aufbewahrung untergräbt sie.",
-    "erklaerungLang": "Ein tragfähiges Backup-/Verfügbarkeitskonzept kombiniert mehrere Bausteine: (1) Die 3-2-1-Regel streut Kopien über Medien und Orte. (2) Restore-Tests beweisen, dass die Sicherung im Ernstfall funktioniert. (3) Redundante Hardware und USV überbrücken Ausfälle. (4) Eine Offline-/Air-Gap-Kopie kann von Ransomware nicht mitverschlüsselt werden. Falsch ist das Löschen aller Backups nach einer Woche: Datenverluste werden oft spät bemerkt; eine gestaffelte Aufbewahrung (Generationenprinzip) ist nötig, sonst leidet gerade die Verfügbarkeit.",
+    "erklaerungKurz": "3-2-1-Regel, Restore-Tests, Redundanz/USV und eine Offline-Kopie erhöhen die Verfügbarkeit. Kopien nur auf demselben Server fallen mit ihm aus.",
+    "erklaerungLang": "Ein tragfähiges Backup-/Verfügbarkeitskonzept kombiniert mehrere Bausteine: (1) Die 3-2-1-Regel streut Kopien über Medien und Orte. (2) Restore-Tests beweisen, dass die Sicherung im Ernstfall funktioniert. (3) Redundante Hardware und USV überbrücken Ausfälle – sie ergänzen die Datensicherung, ersetzen sie aber nicht. (4) Eine Offline-/Air-Gap-Kopie kann von Ransomware nicht mitverschlüsselt werden. Falsch ist es, die Sicherungskopien nur auf demselben Server abzulegen: Fällt der Server aus oder wird er verschlüsselt, sind Original und Kopie zugleich verloren.",
     "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung: 3-2-1-Regel, Restore-Test, Air-Gap"
   },
   {
     "id": "M06-772",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Datensicherung"
+    },
     "modul": "M06",
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
@@ -342,6 +372,11 @@
   {
     "id": "M06-773",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 TOM Art. 32"
+    },
     "modul": "M06",
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
@@ -368,6 +403,11 @@
   {
     "id": "M06-774",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 TOM Art. 32"
+    },
     "modul": "M06",
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
@@ -394,13 +434,18 @@
       "",
       "Das widerspricht dem Need-to-know-Prinzip und ist keine geeignete TOM."
     ],
-    "erklaerungKurz": "Verschlüsselung, Zugriffskontrolle, Pseudonymisierung und Zugriffs-Protokollierung sind klassische TOM. Das Veröffentlichen von Kundendaten ist ein Datenschutzverstoß.",
-    "erklaerungLang": "Art. 32 DSGVO nennt beispielhaft geeignete TOM: Verschlüsselung schützt Daten at rest und in transit. Rollenbasierte Zugriffskontrolle (Need-to-know) begrenzt den Kreis der Zugriffsberechtigten. Pseudonymisierung senkt das Risiko bei einem Datenabfluss. Protokollierung sichert Nachvollziehbarkeit/Rechenschaft (Art. 5 Abs. 2). Die Veröffentlichung aller Kundendaten verletzt Vertraulichkeit und Zweckbindung fundamental und ist keine Schutzmaßnahme, sondern ein Verstoß.",
+    "erklaerungKurz": "Verschlüsselung, Zugriffskontrolle, Pseudonymisierung und Zugriffs-Protokollierung sind klassische TOM. Kundendaten an alle Mitarbeiter weiterzugeben verletzt das Need-to-know-Prinzip.",
+    "erklaerungLang": "Art. 32 DSGVO nennt beispielhaft geeignete TOM: Verschlüsselung schützt Daten at rest und in transit. Rollenbasierte Zugriffskontrolle (Need-to-know) begrenzt den Kreis der Zugriffsberechtigten. Pseudonymisierung senkt das Risiko bei einem Datenabfluss. Protokollierung sichert Nachvollziehbarkeit/Rechenschaft (Art. 5 Abs. 2). Die Weitergabe aller Kundendaten an alle Mitarbeiter verletzt Vertraulichkeit und Zweckbindung und ist keine Schutzmaßnahme, sondern ein Verstoß.",
     "verweis": "Modul 06, Abschnitt 6.1 – TOM nach Art. 32 DSGVO"
   },
   {
     "id": "M07-770",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 Dienstvertrag + SLA"
+    },
     "modul": "M07",
     "thema": "Vertragsarten",
     "gebiet": "A5",
@@ -427,6 +472,11 @@
   {
     "id": "M07-771",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 Vertragsart + SLA"
+    },
     "modul": "M07",
     "thema": "Vertragsarten",
     "gebiet": "A5",
@@ -460,6 +510,11 @@
   {
     "id": "M05-770",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 3,
+      "grund": "ZPA 2024: T1-05.02, T2-03.02"
+    },
     "modul": "M05",
     "thema": "Testprotokoll",
     "gebiet": "A3",
@@ -484,34 +539,13 @@
     "verweis": "Modul 05, Abschnitt 5.2 – Testprotokoll gekoppelt mit PDCA/KVP (Check→Act)"
   },
   {
-    "id": "M05-771",
-    "pruefungsteil": "AP1",
-    "modul": "M05",
-    "thema": "Testprotokoll",
-    "gebiet": "A3",
-    "typ": "mc",
-    "schwierigkeit": 3,
-    "frage": "Welche Angaben gehören in ein aussagekräftiges Testprotokoll, damit im KVP nachvollziehbare Verbesserungen möglich sind?",
-    "optionen": [
-      "Testfall-ID, erwartetes und tatsächliches Ergebnis, Testumgebung/-version, Status sowie Datum und Tester.",
-      "Die persönliche Einschätzung des Testers in eigenen Worten, ohne Gegenüberstellung von Soll-Ergebnis und Ist-Ergebnis.",
-      "Ausschließlich der Name des verantwortlichen Programmierers, damit sich der Fehler später eindeutig zuordnen lässt.",
-      "Keine besonderen Angaben; für den kontinuierlichen Verbesserungsprozess sind Testprotokolle ohne jede Bedeutung."
-    ],
-    "loesungIndex": 0,
-    "distraktorErklaerungen": [
-      "",
-      "Ohne Soll-/Ist-Vergleich ist ein Befund weder nachvollziehbar noch reproduzierbar.",
-      "Der KVP ist sach- und nicht schuldorientiert; es geht um Prozess-, nicht um Schuldsuche.",
-      "Testprotokolle sind gerade die Datenbasis (Check) für Verbesserungen im KVP."
-    ],
-    "erklaerungKurz": "Ein gutes Testprotokoll enthält Testfall, Soll/Ist, Umgebung/Version, Status und Datum/Tester – nur so sind Befunde reproduzierbar und im KVP nutzbar.",
-    "erklaerungLang": "Diese Aufgabe koppelt die formale Anforderung an ein Testprotokoll mit dem KVP-Nutzen. Ein aussagekräftiges Protokoll dokumentiert je Testfall: eindeutige ID, erwartetes (Soll) und tatsächliches (Ist) Ergebnis, Testumgebung/Softwareversion, Status (bestanden/fehlgeschlagen) sowie Datum und Tester. Erst diese Nachvollziehbarkeit macht Befunde reproduzierbar und erlaubt es, im KVP gezielte Verbesserungen abzuleiten. Persönliche Meinungen ohne Soll-/Ist-Vergleich oder reine Schuldzuweisungen widersprechen dem sachorientierten Qualitätsgedanken.",
-    "verweis": "Modul 05, Abschnitt 5.2 – Aufbau Testprotokoll gekoppelt mit KVP-Nutzen"
-  },
-  {
     "id": "M02-770",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01; T1-01.02 Vor-/Nachkalkulation"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",
@@ -539,6 +573,11 @@
   {
     "id": "M02-771",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01; T1-01.02 Vor-/Nachkalkulation"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",

@@ -45,6 +45,10 @@ Die drei Schutzziele bilden das Fundament jeder IT-Sicherheitsstrategie:
 - Zutritts- und Zugriffskontrolle
 - Berichtswesen und Incident Management
 
+**Wirkungszeitpunkt:** Jede TOM wirkt entweder **präventiv** (vorbeugend, bevor etwas passiert – Firewall, Verschlüsselung,
+Schulung) oder **reaktiv** (nach dem Vorfall, um den Schaden zu begrenzen – Backup zurückspielen, Notfallplan aktivieren).
+Art (technisch/organisatorisch) und Zeitpunkt sind unabhängig: Ein gutes Sicherheitskonzept besetzt alle vier Kombinationen.
+
 ### Virenschutz (Malware-Schutz)
 
 Virenschutz ist eine **technische Maßnahme** (TOM) gegen Schadsoftware (Malware: Viren, Würmer, Trojaner, Ransomware). Ein Virenschutzprogramm erkennt Schadsoftware auf drei Wegen:
@@ -79,8 +83,11 @@ Moderne BSI-Empfehlungen (Stand 2024):
 - **Länge statt Komplexität:** Mindestens 12 Zeichen, lieber lange Passphrasen (z. B. „Blauer!Elefant-tanzt7x")
 - **Keine erzwungenen regelmäßigen Wechsel** ohne Anlass (führt zu schwachen Passwörtern)
 - **Keine Wiederverwendung** der letzten 5 Passwörter
-- **Speicherung nur gehashed** (z. B. SHA-256 + Salt)
+- **Speicherung nur gehasht mit Salt** – mit einem bewusst langsamen Verfahren wie **bcrypt, scrypt oder Argon2**;
+  ein schneller Hash wie SHA-256 allein genügt für Passwörter nicht
 - **Multi-Faktor-Authentifizierung (MFA)** bevorzugt (2. Faktor: SMS, Authenticator-App, Hardware-Token)
+- **Passwort-Manager** empfohlen: erzeugt für jeden Dienst ein eigenes zufälliges Passwort und legt alle in einem Tresor ab,
+  der mit dem Master-Passwort verschlüsselt ist – das Master-Passwort selbst wird nirgends gespeichert
 
 ### Social Engineering: der Angriff auf den Menschen
 
@@ -143,8 +150,12 @@ Fünf Merkmale, von denen in einer Prüfungsaufgabe meist drei genannt werden so
 
 **Personenbezogene Daten (Art. 4 DSGVO):** Alle Informationen, die sich auf eine natürliche Person beziehen (Name, Adresse, IP-Adresse, Cookies, Metadaten).
 
+**Geltungsbereich – Marktortprinzip (Art. 3 DSGVO):** Die DSGVO gilt nicht nur für Stellen mit Sitz in der EU, sondern auch
+für Anbieter außerhalb der EU, sobald sie Personen in der EU Waren oder Dienste anbieten oder ihr Verhalten beobachten.
+
 **Rechte der Betroffenen:**
-- **Auskunftspflicht:** Unternehmen muss offenlegen, welche Daten es speichert
+- **Auskunftspflicht:** Unternehmen muss offenlegen, welche Daten es speichert – Antwort **binnen eines Monats**
+  (Art. 12 Abs. 3), bei komplexen oder vielen Anträgen um zwei Monate verlängerbar
 - **Berichtigung:** Fehlerhafte Daten müssen korrigiert werden
 - **Löschung (Recht auf Vergessenwerden):** Daten müssen gelöscht werden, wenn Grund entfällt
 - **Einschränkung der Verarbeitung:** Keine Nutzung, aber Speicherung
@@ -193,6 +204,10 @@ vom Netz trennen, Zuständige informieren, **Beweise sichern statt vernichten**.
 ⛔ **Nicht sofort neu aufsetzen** — das löscht die Spuren, die man für die Ursachenanalyse und
 die Meldung braucht.
 
+**Incident Response in fünf Phasen:** (1) **Erkennen und Melden** → (2) **Eindämmen** (Containment, System isolieren) →
+(3) **Beseitigen** (Eradication, Ursache entfernen) → (4) **Wiederherstellen** (Recovery, aus sauberem Backup zurück in den
+Normalbetrieb) → (5) **Nachbereiten** (Lessons Learned: dokumentieren, Maßnahmen gegen Wiederholung ableiten).
+
 **Auftragsverarbeitung (Art. 28 DSGVO)**
 
 Verarbeitet ein Dienstleister personenbezogene Daten **im Auftrag** — Cloud-Hosting,
@@ -220,7 +235,7 @@ Ein Unternehmen speichert Kundendaten (Name, E-Mail, Kaufhistorie). Maßnahmen:
 
 ### Vorgehen der Schutzbedarfsfeststellung
 
-1. **Objekt definieren:** Anwendung, IT-System, Raum/Infrastruktur, oder Kommunikationsverbindung
+1. **Objekt definieren (Strukturanalyse):** Anwendung, IT-System, Raum/Infrastruktur, oder Kommunikationsverbindung – und welche Daten darauf liegen
 2. **Schutzbedarf je Schutzziel bewerten:**
    - Verfügbarkeit: Wie gravierend ist Ausfall? (Produktionskosten, Rufschaden)
    - Vertraulichkeit: Wie sensibel sind Daten? (Geschäftsgeheimnis, personenbezogene Daten)
@@ -517,6 +532,9 @@ eine **USV**, nicht das RAID.
 - **Asymmetrisch:** RSA-2048 (langsam), für Schlüsselaustausch
 - **Hybrid:** TLS mit temporären Sessionkeys (praktischer Standard) – asymmetrisch für Authentifizierung und
   Schlüsselaustausch, symmetrisch (AES) für die Nutzdaten, weil asymmetrische Verfahren für große Datenmengen zu langsam sind
+- **Schlüsselaustausch seit TLS 1.3:** Client und Server **berechnen** den Sitzungsschlüssel gemeinsam per **ECDHE** (Elliptic
+  Curve Diffie-Hellman Ephemeral); er wird nie übertragen. Daraus folgt **Forward Secrecy (PFS):** Wer später den privaten
+  Serverschlüssel stiehlt, kann alte Mitschnitte nicht entschlüsseln. Den früheren RSA-Schlüsseltransport hat TLS 1.3 gestrichen.
 
 **Unsichere Protokolle und ihr sicherer Ersatz:** Telnet, HTTP, FTP und POP3 übertragen alles im Klartext – auch Passwörter.
 
@@ -534,7 +552,7 @@ eine **USV**, nicht das RAID.
 
 | Konzept | Definition | Einsatz | Beispiel |
 |---|---|---|---|
-| **Hashwert** | Einwegfunktion; gleicher Input → gleicher Hashwert | Integritätsprüfung, Passwort-Speicherung | SHA-256 |
+| **Hashwert** | Einwegfunktion; gleicher Input → gleicher Hashwert | Integritätsprüfung; Passwort-Speicherung nur mit langsamem Verfahren und Salt | SHA-256 (Integrität), bcrypt/scrypt/Argon2 (Passwörter) |
 | **Zertifikat** | Digitale Identität (ausgestellt von CA = Certificate Authority) | Webseiten-Authentizität, Vertrauen | SSL/TLS-Zertifikat |
 | **Digitale Signatur** | Hash wird mit privatem Schlüssel signiert → Authentizität + Integrität | E-Mail-Authentizität, Vertragsunterzeichnung | Signierung mit privatem RSA-Schlüssel |
 
@@ -603,7 +621,8 @@ erreichbar sein muss, steht in der DMZ, nie im LAN.
 > **AP2-Stoff** (Prüfungskatalog Teil 2) – hier für die Klausur im LF3.
 
 Eine Firewall entscheidet nach **Regeln** (Adresse, Port), ob eine Verbindung erlaubt ist. Ein Angriff, der über
-eine **erlaubte** Verbindung kommt (z. B. Port 443 zum Webserver), läuft durch. Dafür gibt es die Angriffserkennung:
+eine **erlaubte** Verbindung kommt (z. B. Port 443 zum Webserver), läuft durch. Dafür gibt es die Angriffserkennung – bei HTTPS sieht sie den Inhalt
+allerdings nur mit **TLS-Inspection** (siehe ⚠️ Verschlüsselung unten):
 
 | | **IDS** – Intrusion Detection System | **IPS** – Intrusion Prevention System |
 |---|---|---|

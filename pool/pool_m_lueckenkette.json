@@ -45,6 +45,11 @@
   {
     "id": "M06-943",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Hash/Zweifaktor"
+    },
     "modul": "M06",
     "thema": "Passwörter & Authentifizierung",
     "gebiet": "A3",
@@ -153,6 +158,11 @@
   {
     "id": "M01-955",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
+    },
     "modul": "M01",
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
@@ -207,6 +217,11 @@
   {
     "id": "M07-932",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA"
+    },
     "modul": "M07",
     "thema": "SLA & Servicevertrag",
     "gebiet": "A5",
@@ -253,6 +268,11 @@
   {
     "id": "M05-952",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-05.02"
+    },
     "modul": "M05",
     "thema": "PDCA & KVP",
     "gebiet": "A3",

@@ -167,7 +167,7 @@ Nettoverkaufspreis.** Wer die USt auf den Bezugspreis rechnet, verschenkt den Ge
 **Zusammenhang mit der Nachkalkulation:** Die Bezugskalkulation rechnet **vor** dem Kauf, die
 Nachkalkulation (Modul 07, Abschnitt 7.7) rechnet **nach** dem Auftrag nach, ob die Annahmen
 gestimmt haben. Wer beim Einkauf mit einem zu niedrigen Bezugspreis kalkuliert hat, sieht das
-erst dort — in der Nachkalkulationsquote.
+erst dort — im Kostenerreichungsgrad (Ist ÷ Soll × 100 %).
 
 ### Typische IHK-Aufgabenstellungen
 

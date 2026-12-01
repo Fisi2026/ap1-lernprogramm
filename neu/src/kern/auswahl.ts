@@ -25,6 +25,7 @@ import type { Lernstand } from "./stand";
 import type { Frage } from "@/daten/typen";
 import { gebietFuer, themaKey, themaStufe } from "./lernen.ts";
 import { istGekonnt } from "./gekonnt.ts";
+import { imTeil, teilAus } from "./wichtigkeit.ts";
 
 /** Aus app_pool.js — der AP1-Querschnitt "Wirtschaft", quer ueber vier Module.
     ⚠️ Abgeschrieben, und deshalb in `auswahl.gleichheit.test.ts` Eintrag fuer
@@ -63,9 +64,9 @@ export function unterrichtsBestand(fragen: readonly Frage[]): number {
 
 export function uebenPasst(stand: Lernstand, f: Frage): boolean {
   if (!f || istUnterrichtsFrage(f)) return false;
-  if (stand.uebenAP === "ap1") return f.pruefungsteil !== "AP2";
-  if (stand.uebenAP === "ap2") return f.pruefungsteil === "AP2";
-  return true;
+  /* A27 (E084): bewertete Fragen ueber ihre Wichtigkeit im Teil (0 = nie), unbewertete wie vorher ueber
+     `pruefungsteil` – die Regel steht in `wichtigkeit.ts` `imTeil`. */
+  return imTeil(f, teilAus(stand.uebenAP));
 }
 
 export function themaGewaehlt(stand: Lernstand, f: Frage): boolean {

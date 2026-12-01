@@ -95,6 +95,11 @@
   {
     "id": "M06-940",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 DSGVO"
+    },
     "modul": "M06",
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
@@ -103,7 +108,7 @@
     "frage": "Bewerte die folgenden Aussagen zur Datenschutz-Grundverordnung (DSGVO) jeweils als wahr oder falsch.",
     "erklaerungKurz": "Meldung an die Aufsichtsbehörde möglichst binnen 72 Stunden (Art. 33). Nach dem Marktortprinzip (Art. 3) gilt die DSGVO auch für Stellen außerhalb der EU, die EU-Betroffene verarbeiten. Auskunftsrecht (Art. 15) und Rechtsgrundlage (Art. 6) sind Pflicht.",
     "erklaerungLang": "Drei Aussagen treffen zu, die falsche schränkt den Geltungsbereich zu Unrecht auf die EU ein.\n• 72 Stunden: Nach Art. 33 DSGVO ist eine meldepflichtige Datenschutzverletzung der Aufsichtsbehörde möglichst binnen 72 Stunden nach Bekanntwerden zu melden. Ist ein hohes Risiko für die Betroffenen zu erwarten, sind zusätzlich diese zu informieren (Art. 34).\n• Marktortprinzip (Art. 3): Die DSGVO gilt auch für Verantwortliche OHNE Sitz in der EU, sobald sie Daten von Personen in der EU verarbeiten, um ihnen Waren oder Dienste anzubieten oder ihr Verhalten zu beobachten. Genau deshalb betrifft sie außereuropäische Anbieter.\n• Auskunftsrecht (Art. 15): Betroffene können erfahren, welche Daten zu ihnen gespeichert sind, woher sie kommen und an wen sie weitergegeben werden.\n• Rechtsgrundlage (Art. 6): Jede Verarbeitung braucht einen Erlaubnistatbestand – Einwilligung, Vertragserfüllung, rechtliche Verpflichtung, berechtigtes Interesse und weitere. Ohne Rechtsgrundlage ist die Verarbeitung verboten, auch wenn niemand widerspricht.\nMerke: Die DSGVO folgt dem Markt, nicht dem Firmensitz – und ohne Rechtsgrundlage geht gar nichts.",
-    "verweis": "Modul 06, Abschnitt 6.1 Datenschutzgesetze DSGVO",
+    "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzgesetze: DSGVO und BDSG",
     "aussagen": [
       {
         "text": "Eine meldepflichtige Verletzung des Schutzes personenbezogener Daten ist der Aufsichtsbehörde möglichst binnen 72 Stunden nach Bekanntwerden zu melden.",
@@ -126,6 +131,11 @@
   {
     "id": "M06-941",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Passwort-Policy"
+    },
     "modul": "M06",
     "thema": "Passwörter & Authentifizierung",
     "gebiet": "A3",
@@ -157,6 +167,11 @@
   {
     "id": "M07-930",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA"
+    },
     "modul": "M07",
     "thema": "SLA & Servicevertrag",
     "gebiet": "A5",

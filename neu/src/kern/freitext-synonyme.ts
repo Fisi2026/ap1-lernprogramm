@@ -158,7 +158,7 @@ const SYNONYME: ReadonlyArray<readonly string[]> = [
   ["inkrement","zwischenergebnis","lauffaehiges ergebnis","teilergebnis"],
   /* "iteration" steht bewusst NUR in der Schleifen-Gruppe – keine Dopplung */
   ["iterativ","in wiederholungen","schrittweise","zyklisch","in iterationen"],
-  /* Eisbergmodell (M02-109): Sach- und Beziehungsebene sind die gaengigen Lehrbuch-Bezeichnungen */
+  /* Sach- und Beziehungsebene (eingefuehrt fuer M02-109 Eisbergmodell, geloescht 30.11.2026 Q3; Gruppen gelten weiter) */
   ["sichtbare ebene","sachebene","sachliche ebene","sichtbarer teil","spitze des eisbergs"],
   ["verborgene ebene","beziehungsebene","verborgener teil","unsichtbare ebene","unter der oberflaeche"],
   ["emotionen","gefuehle","empfindungen","stimmung"],

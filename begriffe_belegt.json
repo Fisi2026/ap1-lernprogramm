@@ -290,6 +290,120 @@
    "fenster": 200,
    "belegt": "2026-10-18 - N48 P5 B1: M03-115 Musterlösung. Quelle: Microsoft Learn 'Interactive logon: Number of previous logons to cache (in case domain controller is not available)'. Gegenprobe am Ur-Zustand: Treffer in M03-115.",
    "entwarnung": []
+  },
+  {
+   "begriff": "Abweichung",
+   "definition": "Eine Kostenabweichung bis etwa 5 % gilt als tolerierbar (Faustregel, Lehrtext 01 Abschnitt 1.2 und 07 Abschnitt 7.7); darueber gehoert die Ursache in die Lessons Learned.",
+   "abgrenzung": "Nicht „unter 10 % noch akzeptabel“ oder „±10 % Toleranzbereich“ – das widerspricht der Faustregel des Lehrtexts.",
+   "verbotene_nachbarn": ["(unter 10 %)", "±10 % Toleranz"],
+   "fenster": 120,
+   "belegt": "2026-11-30 - Q4 M01 (BUILD_LOG 331): M01-008 erklaerungLang „8,3 % ist noch akzeptabel (unter 10 %)“ und M07-313 „oft ist ±10 % Toleranzbereich“ – Widerspruch ueber Modulgrenzen. Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M01-008, M07-313.",
+   "entwarnung": []
+  },
+  {
+   "begriff": "Machbarkeit",
+   "definition": "Die Machbarkeitsanalyse prueft vier Dimensionen: technisch, wirtschaftlich, organisatorisch (Personal, Know-how, Ablaeufe) und rechtlich/zeitlich (Lehrtext 01 Abschnitt 1.2, M01-118).",
+   "abgrenzung": "Nicht „fuenf Richtungen“ mit „personell“ und „terminlich“ als eigenen Dimensionen – Personal gehoert zur organisatorischen, Termine zur rechtlich/zeitlichen Machbarkeit.",
+   "verbotene_nachbarn": ["Personelle Machbarkeit", "Terminliche Machbarkeit", "aus fünf Richtungen"],
+   "fenster": 200,
+   "belegt": "2026-11-30 - Q4 M01 (BUILD_LOG 331): M01-024 nannte fuenf Richtungen gegen Kurs 1.2 und M01-118; Nutzer-Entscheid 30.11. angleichen (Entscheid 27.07. „aufteilung so lassen“ ueberholt). Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M01-024.",
+   "entwarnung": []
+  },
+  {
+   "begriff": "Vermeiden",
+   "definition": "Vermeiden heisst, das Risiko nicht einzugehen (andere Technologie, Vorhaben streichen); wer Eintrittswahrscheinlichkeit oder Schaden senkt (frueh bestellen, Zweitlieferant, Vertretung), vermindert (Lehrtext 01 Abschnitt 1.2, Risikomatrix).",
+   "abgrenzung": "Nicht „Vermindern oder Vermeiden“ fuer Massnahmen, die nur E oder S senken.",
+   "verbotene_nachbarn": ["Vermindern oder Vermeiden"],
+   "fenster": 60,
+   "belegt": "2026-11-30 - Q4 M01 (BUILD_LOG 331): M01-007 Musterloesung R2 „Vermindern oder Vermeiden“ fuer Zweitlieferant/frueh bestellen. Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M01-007.",
+   "entwarnung": []
+  },
+  {
+   "begriff": "Nachkalkulation",
+   "definition": "Ist ÷ Soll × 100 % heisst Kostenerreichungsgrad; (Ist − Soll) ÷ Soll × 100 % ist die Kostenabweichung (Lehrtext 07 Abschnitt 7.7, Kursdatei ist Verweisziel und Anker).",
+   "abgrenzung": "Nicht „Nachkalkulationsquote“ – der Begriff steht in keiner Kursstelle; E088 zieht Pool und Lehrtext auf „Kostenerreichungsgrad“.",
+   "verbotene_nachbarn": ["Nachkalkulationsquote"],
+   "fenster": 30,
+   "belegt": "2026-12-01 - Q5 M07 Umsetzung (E088, BUILD_LOG 336): M07-012, 313, 314, 921, 922 und 02 Abschnitt Bezugskalkulation nannten Ist ÷ Soll „Nachkalkulationsquote“. Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M07-012, M07-313, M07-314, M07-921, M07-922, 02#152 (6).",
+   "entwarnung": []
+  },
+  {
+   "begriff": "Gefahrenübergang",
+   "definition": "Den Gefahruebergang beim Werkvertrag regelt § 644 BGB (Unternehmer traegt die Gefahr bis zur Abnahme); § 640 BGB regelt die Abnahme selbst (Lehrtext 07 Abschnitt 7.6).",
+   "abgrenzung": "Nicht „Gefahrenuebergang (§ 640 BGB)“.",
+   "verbotene_nachbarn": ["Gefahrenübergang bei Abnahme (§ 640", "Abnahme verbunden (§ 640"],
+   "fenster": 60,
+   "belegt": "2026-12-01 - Q5 M07 Umsetzung (E088, BUILD_LOG 336): M07-307 nannte § 640 BGB fuer den Gefahruebergang (Musterloesung und Verweis). Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M07-307.",
+   "entwarnung": []
+  },
+  {
+   "begriff": "Art. 33",
+   "definition": "Art. 33 Abs. 1 DSGVO: Meldung unverzueglich und moeglichst binnen 72 Stunden nach Bekanntwerden; spaeter nur mit Begruendung der Verzoegerung (Lehrtext 06 Abschnitt 6.1).",
+   "abgrenzung": "Nicht „spaetestens nach 72 Stunden“, „Obergrenze“ oder „max. 72 Stunden“.",
+   "verbotene_nachbarn": [
+    "spätestens aber",
+    "Obergrenze",
+    "max. 72"
+   ],
+   "fenster": 200,
+   "belegt": "2026-12-01 - Q6 M06 Umsetzung (E089, BUILD_LOG 338): M06-110, M06-313, M06-945 machten aus „moeglichst binnen 72 Stunden“ eine harte Frist. Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M06-110, M06-945 (2; 313 steht ausserhalb des Fensters, von Hand korrigiert).",
+   "entwarnung": []
+  },
+  {
+   "begriff": "Art. 32",
+   "definition": "Art. 32 DSGVO verlangt angemessene TOM nach dem Stand der Technik und nennt beispielhaft Pseudonymisierung und Verschluesselung – MFA nennt er nicht.",
+   "abgrenzung": "Nicht „nach Art. 32 DSGVO … stark empfohlen“ fuer MFA.",
+   "verbotene_nachbarn": [
+    "stark empfohlen"
+   ],
+   "fenster": 150,
+   "belegt": "2026-12-01 - Q6 M06 Umsetzung (E089, BUILD_LOG 338): M06-016 und M06-302 legten Art. 32 eine MFA-Empfehlung in den Mund. Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M06-016, M06-302 (2).",
+   "entwarnung": []
+  },
+  {
+   "begriff": "eIDAS",
+   "definition": "Nur die qualifizierte elektronische Signatur (qualifiziertes Zertifikat + qualifizierte Signaturerstellungseinheit) ist der eigenhaendigen Unterschrift gleichgestellt.",
+   "abgrenzung": "Eine digitale Signatur ist nicht schon „rechtsverbindlich nach eIDAS“.",
+   "verbotene_nachbarn": [
+    "rechtsverbindlich nach",
+    "rechtlich bindend als"
+   ],
+   "fenster": 100,
+   "belegt": "2026-12-01 - Q6 M06 Umsetzung (E089, BUILD_LOG 338): M06-112 und M06-305 nannten jede digitale Signatur rechtsverbindlich nach eIDAS. Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M06-112, M06-305 (2).",
+   "entwarnung": []
+  },
+  {
+   "begriff": "Salt",
+   "definition": "Passwoerter werden mit einem bewusst langsamen Verfahren (bcrypt, scrypt, Argon2) und Salt gespeichert; ein schneller Hash wie SHA-256 allein genuegt nicht (Lehrtext 06 Abschnitte 6.1 und 6.4).",
+   "abgrenzung": "Nicht „SHA-256 + Salt“ als Passwort-Speicherung.",
+   "verbotene_nachbarn": [
+    "SHA-256 +"
+   ],
+   "fenster": 15,
+   "belegt": "2026-12-01 - Q6 M06 Umsetzung (E089, BUILD_LOG 338): Lehrtext 06 Abschnitt 6.1 Passwort-Policy empfahl „SHA-256 + Salt“ gegen M06-501/941/973. Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer 06#76 (1).",
+   "entwarnung": []
+  },
+  {
+   "begriff": "Eintrittswahrscheinlichkeit",
+   "definition": "Eintrittswahrscheinlichkeit × Schadenshoehe ist die Risikomatrix (Lehrtext 06 Abschnitt 6.3); der Schutzbedarf (6.2) haengt nicht an der Haeufigkeit.",
+   "abgrenzung": "Nicht „Schutzbedarfs-Matrix“.",
+   "verbotene_nachbarn": [
+    "Schutzbedarfs-Matrix"
+   ],
+   "fenster": 120,
+   "belegt": "2026-12-01 - Q6 M06 Umsetzung (E089, BUILD_LOG 338): M06-950 und M06-951 nannten die Risikomatrix „Schutzbedarfs-Matrix“ und verwiesen auf 6.2. Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M06-950, M06-951 (2).",
+   "entwarnung": []
+  },
+  {
+   "begriff": "CEO-Fraud",
+   "definition": "Beim CEO-Fraud gibt sich der Angreifer als Fuehrungskraft aus und draengt Mitarbeitende zu Zahlungen; auf Fuehrungskraefte zielt Whaling (Lehrtext 06 Abschnitt 6.1).",
+   "abgrenzung": "Nicht „CEO-Fraud zielt auf Fuehrungskraefte“.",
+   "verbotene_nachbarn": [
+    "zielt auf Führungskräfte"
+   ],
+   "fenster": 30,
+   "belegt": "2026-12-01 - Q6 M06 Umsetzung (E089, BUILD_LOG 338): M06-311 verwechselte CEO-Fraud mit Whaling. Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M06-311 (1).",
+   "entwarnung": []
   }
  ]
 }

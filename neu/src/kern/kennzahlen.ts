@@ -12,6 +12,7 @@
    ============================================================================ */
 import type { Lernstand } from "./stand";
 import { bereitschaft as bereitschaftRoh, dayKey, fdDue } from "./lernen.ts";
+import { bereitschaftsGewicht, type MitWichtigkeit } from "./wichtigkeit.ts";
 
 /** Dieselben acht Module wie `anzahlBeantwortet` — M09 zaehlt nicht mit. */
 const MODULE = ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08"];
@@ -89,12 +90,22 @@ export interface Bereitschaft {
 /** Die Bereitschaft je Gebiet — gerechnet von `L.bereitschaft`, nicht hier.
     ⚠️ Sie liest NUR die Themen-Zeilen (`T:modul:thema`) und laesst M09 aussen
        vor; das ist ein Nutzer-Entscheid vom 20.07.2026 und steht in logik.js. */
-export function bereitschaft(stand: Lernstand): Bereitschaft {
-  const roh = bereitschaftRoh(stand.statistik);
+export function bereitschaft(stand: Lernstand, gewicht?: ((modul: string, thema: string) => number) | null): Bereitschaft {
+  const roh = bereitschaftRoh(stand.statistik, gewicht);
   return {
     gebiete: Object.entries(roh.gebiete)
       .map(([code, e]) => Object.assign({ code }, e))
       .sort((a, b) => a.code.localeCompare(b.code)),
     gesamt: { code: "gesamt", ...roh.gesamt },
+  };
+}
+
+/** A27 (E084, Nutzer-Entscheid 30.11.2026): die Bereitschaft getrennt je Pruefungsteil. Gewicht eines Themas =
+    Mittel der Fragen-Wichtigkeit im Teil (`wichtigkeit.ts`); unbewertete Themen zaehlen mit ihrer alten Relevanz
+    nur im Teil ihres Gebiets. `fragen` leer (Pool noch nicht geladen) -> genau dieser Rueckfall fuer alle Themen. */
+export function bereitschaftJeTeil(stand: Lernstand, fragen: readonly MitWichtigkeit[]): { ap1: Bereitschaft; ap2: Bereitschaft } {
+  return {
+    ap1: bereitschaft(stand, bereitschaftsGewicht(fragen, "ap1")),
+    ap2: bereitschaft(stand, bereitschaftsGewicht(fragen, "ap2")),
   };
 }

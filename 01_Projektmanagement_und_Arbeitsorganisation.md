@@ -242,6 +242,21 @@ Eine Machbarkeitsanalyse (Feasibility Study) prüft vier zentrale Dimensionen:
    - Reicht die verfügbare Zeit zur Umsetzung?
    - Existieren vertragliche oder regulatorische Fristen?
 
+#### Magisches Dreieck: Umfang – Zeit – Kosten
+
+Drei Größen eines Projekts hängen voneinander ab: der **Umfang** (Leistung und Qualität), die **Zeit** (Termin) und
+die **Kosten** (Budget). Wird eine davon festgelegt, müssen die anderen nachgeben – alle drei lassen sich nicht
+gleichzeitig festhalten, wenn sie nicht zusammenpassen. Manche Darstellungen setzen statt „Umfang“ die **Qualität**
+in die Ecke; gemeint ist dasselbe Spannungsfeld.
+
+- **Budget fest, Umfang zu groß** → Umfang kürzen, stufenweise umsetzen oder Zahlungen strecken
+- **Termin fest, Umfang wächst** → mehr Personal (Kosten steigen) oder Umfang kürzen
+- **Umfang fest, Termin rückt näher** → mehr Kosten (Überstunden, externe Kräfte) oder späterer Termin
+
+⚠️ **Für die Machbarkeit mit Budgetvorgabe heißt das:** Passen Budget, Termin und Umfang nicht zusammen, wird das
+**vor** Vertragsschluss offengelegt und eine Variante schriftlich vereinbart (Angebot, Änderungsvereinbarung) –
+nicht der Auftrag zum Wunschpreis angenommen und auf Nachträge gehofft.
+
 ### Vor- und Nachkalkulation
 
 **Vorkalkulation (Planung):**
@@ -316,6 +331,27 @@ nach zwei Kriterien, die man leicht verwechselt:
 ⚠️ **Die häufigste Falle: dringend mit wichtig gleichzusetzen.** Wer nur nach Dringlichkeit
 arbeitet, erledigt den ganzen Tag Quadrant C und kommt nie zu B — genau dort liegt aber die
 Arbeit, die spätere Notfälle verhindert.
+
+### Aufwand-Nutzen-Matrix (Priorisierung von Vorhaben)
+
+Die Eisenhower-Matrix ordnet **Aufgaben** nach Zeitdruck. Für **Vorhaben und Projekte** – welches packen wir
+überhaupt an? – vergleicht die **Aufwand-Nutzen-Matrix** (auch Projektportfolio-Matrix) Einsatz und Ertrag:
+
+| | **geringer Aufwand** | **hoher Aufwand** |
+|---|---|---|
+| **hoher Nutzen** | **Quick Win** – sofort umsetzen | **Strategisches Projekt** – sorgfältig planen, ggf. in Stufen |
+| **geringer Nutzen** | **Lückenfüller** – nur bei freier Kapazität | **Vermeiden** – lohnt sich nicht |
+
+- **Aufwand** steht in Personentagen, Laufzeit oder Budget.
+- **Nutzen** ist, was das Vorhaben dauerhaft bewirkt: eingesparte Arbeit, eine beseitigte Fehlerquelle, ein
+  vermiedenes Risiko oder eine erfüllte Anforderung (z. B. ein Zertifikat, das Kunden verlangen).
+- Beispiele: Updates per Gruppenrichtlinie verteilen (zwei Tage Einrichtung, spart jede Woche Handarbeit) →
+  **Quick Win** · ERP-Einführung, die doppelte Erfassung beseitigt → **strategisches Projekt** · Menü umsortieren,
+  das niemand vermisst → **Lückenfüller** · eigene Software für einen Sonderfall mit wenigen Vorgängen im Jahr →
+  **vermeiden**.
+
+⚠️ **Entscheidend ist das Verhältnis, nicht der absolute Aufwand:** Das teuerste Vorhaben kann das richtige sein,
+ein billiges kann nichts bewirken. Wer den Nutzen nicht belegen kann (Zahlen, Anforderung), ordnet nach Gefühl.
 
 ### Stakeholderanalyse
 

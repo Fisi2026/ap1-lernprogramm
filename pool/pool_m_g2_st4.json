@@ -110,6 +110,11 @@
   {
     "id": "M05-962",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 3,
+      "grund": "ZPA 2024: T1-05.02, T2-03.02"
+    },
     "modul": "M05",
     "thema": "PDCA & KVP",
     "gebiet": "A3",
@@ -145,6 +150,11 @@
   {
     "id": "M05-963",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 3,
+      "grund": "ZPA 2024: T1-05.02, T1-Abn, T2-03.02"
+    },
     "modul": "M05",
     "thema": "Testprotokoll",
     "gebiet": "A3",
@@ -171,6 +181,11 @@
   {
     "id": "M06-973",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Passwort-Policy bewerten"
+    },
     "modul": "M06",
     "thema": "Passwörter & Authentifizierung",
     "gebiet": "A3",

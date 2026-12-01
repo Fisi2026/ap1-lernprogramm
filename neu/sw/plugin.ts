@@ -61,6 +61,8 @@ export function abschaltQuelltext(vorlage: string, basis: string): string {
 export function weiterleitungen(basis: string): string {
   return [
     `/lernprogramm_ap1.html ${basis} 301`,
+    `/lernprogramm_ap1 ${basis} 301`,
+    `/lernprogramm_ap1/ ${basis} 301`,
     `/v2/index.html ${basis} 301`,
     `/v2/ ${basis} 301`,
     `/v2 ${basis} 301`,

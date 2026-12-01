@@ -14,7 +14,8 @@ import { GEBIETE } from "./tabellen/gebiete.ts";
 import type { Lernstand } from "./stand";
 import type { Frage } from "@/daten/typen";
 import type { Bereich } from "./route";
-import { kennzahlen, bereitschaft } from "./kennzahlen";
+import { kennzahlen, bereitschaftJeTeil } from "./kennzahlen";
+import { teilAus } from "./wichtigkeit.ts";
 import { markierteIds } from "./markiert";
 import { schwaechstesGebiet, serieHeuteErledigt } from "./tagesserie";
 import { abkuerzungenFrei } from "./glossar";
@@ -70,8 +71,9 @@ export function kacheln(stand: Lernstand, alle: readonly Frage[] | null, jetzt: 
 }
 
 export interface StandZeile {
-  /** Bereitschaft gesamt — null ohne Daten. */
-  bereitschaft: { score: number; ampel: string } | null;
+  /** A27 (E084): Bereitschaft je Pruefungsteil – nur der eingestellte Teil („beide“: AP1 und AP2), nur Teile
+      mit Daten. Leer heisst: noch nichts beantwortet. */
+  bereitschaft: Array<{ teil: "AP1" | "AP2"; score: number; ampel: string }>;
   heute: number;
   tagesziel: number;
   quote: number | null;
@@ -80,13 +82,19 @@ export interface StandZeile {
   letzteSimulation: number | null;
 }
 
-export function standZeile(stand: Lernstand, jetzt: number): StandZeile {
+export function standZeile(stand: Lernstand, jetzt: number, fragen: readonly Frage[] = []): StandZeile {
   const k = kennzahlen(stand, jetzt);
-  const b = bereitschaft(stand).gesamt;
+  const jeTeil = bereitschaftJeTeil(stand, fragen);
+  const teil = teilAus(stand.uebenAP);
+  const b: StandZeile["bereitschaft"] = [];
+  for (const [name, schluessel] of [["AP1", "ap1"], ["AP2", "ap2"]] as const) {
+    const g = jeTeil[schluessel].gesamt;
+    if ((teil === "beide" || teil === schluessel) && g.score !== null) b.push({ teil: name, score: g.score, ampel: g.ampel });
+  }
   const hist = stand.simHistorie || [];
   const letzte = hist.at(-1)?.prozent;
   return {
-    bereitschaft: b.score === null ? null : { score: b.score, ampel: b.ampel },
+    bereitschaft: b,
     heute: k.heute,
     tagesziel: k.tagesziel,
     quote: k.quote,

@@ -398,7 +398,10 @@ Admin  Support
   Spez1  Spez2 (jeder hat mehrere "Chefs")
 ```
 
-**Merkmal:** Ein Mitarbeiter hat mehrere Vorgesetzte (z. B. Fachverantwortlicher und Projektleiter).
+**Merkmal:** Ein Mitarbeiter hat mehrere Fachvorgesetzte derselben Dimension, jeder weisungsbefugt für sein Sachgebiet
+(Funktionsmeisterprinzip, z. B. ein Vorgesetzter für Netzwerk und einer für Server).
+⚠️ Kommt die zweite Weisung von einem **Projektleiter**, ist das keine Mehrlinie, sondern die zweite Dimension der
+**Matrixorganisation** (Funktion × Projekt). Nicht die Zahl der Chefs unterscheidet beide, sondern woher sie kommen.
 
 **Vorteile:**
 - Hohe Spezialisierung
@@ -435,6 +438,19 @@ Admin  Support
 - Hohes Konfliktpotenzial
 - Aufwendige Koordination
 - Verwirrung über Prioritäten möglich
+
+**Sparten- / Divisionsorganisation**
+
+**Merkmal:** Gliederung nach **Produktlinien, Geschäftsbereichen oder Regionen** (Sparten); jede Sparte hat ihre eigene
+Struktur mit eigenen Funktionen (Einkauf, Vertrieb, IT) und wird oft als eigenes Ergebniszentrum geführt.
+
+**Vorteile:**
+- Marktnähe und schnelle Entscheidungen je Sparte
+- Klare Ergebnisverantwortung
+
+**Nachteile:**
+- Doppelte Funktionen in jeder Sparte (höhere Kosten)
+- Spartendenken, wenig Austausch zwischen den Sparten
 
 ### Aufbau- und Ablauforganisation
 
@@ -494,6 +510,11 @@ Berechtigung, im Namen des Unternehmens tätig zu werden (z. B. Service-Leiter d
 **Prokura**  
 Umfassende, gesetzlich geregelte Vollmacht (§§ 48 ff. HGB (Handelsgesetzbuch)): berechtigt zu nahezu allen Geschäften, die der Betrieb eines Handelsgewerbes mit sich bringt (ausgenommen z. B. Verkauf des Unternehmens, Grundstücksveräußerung nur mit besonderer Befugnis). Wird ins Handelsregister eingetragen. Seltener in IT-Abteilungen, eher im kaufmännischen Bereich.
 
+⚠️ **Erteilung, Übertragbarkeit, Eintragung:** Prokura erteilt nur der **Inhaber** des Handelsgeschäfts oder sein gesetzlicher
+Vertreter, und nur **ausdrücklich** (§ 48 Abs. 1 HGB). Sie ist **nicht übertragbar** (§ 52 Abs. 2) und **jederzeit widerruflich**
+(§ 52 Abs. 1). Sie ist zur Eintragung ins Handelsregister anzumelden (§ 53), die Eintragung wirkt aber nur **deklaratorisch**:
+Wirksam ist die Prokura schon mit der Erteilung.
+
 ⚠️ **Wie ein Prokurist zeichnet — drei Bestandteile, alle drei nötig:** die **Firma** (der Name
 der Gesellschaft), ein Zusatz, der die Prokura andeutet, und der eigene Name. Üblich und
 anerkannt ist die Abkürzung **`ppa.`** (per procura). *„Meyer GmbH, ppa. Schmidt"* ist damit
@@ -501,6 +522,9 @@ formal richtig. ⚠️ Die **Handlungsvollmacht** zeichnet dagegen mit **`i. V.`
 oder **`i. A.`** (im Auftrag) — sie ist die kleinere, nicht eintragungspflichtige Vollmacht und
 für einen begrenzten Kreis von Geschäften gedacht (**Artvollmacht** für eine bestimmte Art,
 **Einzelvollmacht** für ein einzelnes Geschäft).
+⚠️ **Grenzen der Handlungsvollmacht (§ 54 Abs. 2 HGB):** Ohne besondere Befugnis darf der Handlungsbevollmächtigte
+**keine Grundstücke veräußern oder belasten**, **keine Wechselverbindlichkeiten eingehen**, **keine Darlehen aufnehmen**
+und **keine Prozesse führen**.
 
 **Vertretungsregeln**  
 ⚠️ **Die Aufbauorganisation ist ein Hebel auf die Durchlaufzeit, nicht nur ein Schaubild.**
@@ -536,7 +560,7 @@ Ein Admin wird 50 % für Kunde A (Projektleiter X) und 50 % für Stamm-IT (Admin
 
 <details>
 <summary>Frage 1: Ein Support-Techniker hat zwei Vorgesetzte: den Support-Leiter und den Projektleiter. Welche Organisationsform ist das?</summary>
-Mehrliniensystem oder Matrixorganisation (abhängig von Ausprägung). Beide erlauben mehrere Vorgesetzte.
+Matrixorganisation: Der Support-Leiter steht für die Funktion, der Projektleiter für das Projekt – zwei Dimensionen. Im Mehrliniensystem hätte der Techniker mehrere Fachvorgesetzte derselben Dimension (z. B. je einen für Netzwerk und für Server).
 </details>
 
 <details>
@@ -1041,15 +1065,15 @@ Ohne positive Erfahrung keine Nachfolgeaufträge. Daher:
 ### Merksätze
 
 - **Soll-Ist-Vergleich = Transparenz über die Projektleistung** → Basis für kontinuierliche Verbesserung
-- **Nachkalkulation > 100 % = Geld verloren** → Kalkulationen müssen überprüft und angepasst werden
+- **Nachkalkulation > 100 % = Mehrkosten, Gewinn sinkt** → Verlust erst, wenn die Ist-Kosten den Angebots-/Festpreis übersteigen; Kalkulationen überprüfen und anpassen
 - **Lessons Learned vermeiden Wiederholungsfehler** → Systemisch dokumentieren
 - **Zufriedener Kunde = beste Neukundenquelle** → In Nachbetreuung investieren
 
 ### Selbsttest
 
 <details>
-<summary>Frage 1: Sie bieten Projekt-Stunden für 10.000 EUR an. Nachkalkulation ergibt 11.200 EUR. War das Projekt wirtschaftlich?</summary>
-Nein. (11.200 / 10.000) × 100 % = 112 %. Das Projekt hat 12 % mehr gekostet als kalkuliert → Verlust von 1.200 EUR. Ursache ermitteln und in nächsten Angeboten berücksichtigen.
+<summary>Frage 1: Ihre Vorkalkulation für ein Projekt ergibt Kosten von 10.000 EUR. Die Nachkalkulation ergibt 11.200 EUR. War das Projekt wirtschaftlich?</summary>
+Nein. Kostenerreichungsgrad (11.200 / 10.000) × 100 % = 112 %: Das Projekt hat 1.200 EUR (12 %) mehr gekostet als kalkuliert → Mehrkosten, der Gewinn sinkt. Ein Verlust entsteht erst, wenn die Ist-Kosten den Angebots- bzw. Festpreis übersteigen. Ursache ermitteln und in nächsten Angeboten berücksichtigen.
 </details>
 
 <details>

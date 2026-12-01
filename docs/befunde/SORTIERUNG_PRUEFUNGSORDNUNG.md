@@ -22,15 +22,15 @@ geschriebene Zahl ist eine Behauptung, kein Messwert.** Der Block unten erzeugt
 
 | Code | Prüfungsteil | Gebiet / Prüfungsbereich | Fragen | Anteil an AP1 |
 |---|---|---|---|---|
-| A1 | AP1 | Kundenbedarfe ermitteln | 176 | 14.38 % |
-| A2 | AP1 | Hard- und Software auswählen & beschaffen | 272 | 22.22 % |
-| A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 496 | 40.52 % |
-| A4 | AP1 | Kunden und Kundinnen einweisen | 71 | 5.80 % |
-| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 209 | 17.08 % |
+| A1 | AP1 | Kundenbedarfe ermitteln | 173 | 14.42 % |
+| A2 | AP1 | Hard- und Software auswählen & beschaffen | 267 | 22.25 % |
+| A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 482 | 40.17 % |
+| A4 | AP1 | Kunden und Kundinnen einweisen | 68 | 5.67 % |
+| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 210 | 17.50 % |
 | B1 | AP2 | Konzeption und Administration von IT-Systemen | 10 | — |
 | B2 | AP2 | Analyse und Entwicklung von Netzwerken | 150 | — |
-| B3 | AP2 | Wirtschafts- und Sozialkunde | 103 | — |
-| | | **Nenner AP1 (A1–A5)** | **1224** | 100 % |
+| B3 | AP2 | Wirtschafts- und Sozialkunde | 91 | — |
+| | | **Nenner AP1 (A1–A5)** | **1200** | 100 % |
 
 **Ohne Gebiet (so gewollt):** 9 — die Fälle FALL-01, FALL-02, FALL-03, FALL-04, FALL-05, FALL-06, FALL-07, FALL-08, FALL-09.
 
@@ -88,29 +88,29 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 
 ## Zuordnung: Feinthema -> Gebiet (mit alter Herkunft Modul)
 
-### A1 – Kundenbedarfe ermitteln (AP1, 176 Fragen)
+### A1 – Kundenbedarfe ermitteln (AP1, 173 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
 | Machbarkeit & Kalkulation | M01 | 10 |
 | Projektmerkmale & Meilensteine | M01 | 9 |
-| Risiko & Stakeholder | M01 | 17 |
+| Risiko & Stakeholder | M01 | 16 |
 | SMART-Ziele | M01 | 8 |
 | Scrum & Wasserfall | M01 | 7 |
 | Teambildung & Reflexion | M01 | 12 |
 | Bedarfsanalyse & Marktforschung | M02 | 16 |
 | Englische Fachtexte | M02 | 23 |
-| Kommunikationsmodelle | M02 | 14 |
+| Kommunikationsmodelle | M02 | 13 |
 | Marktformen & Marktsituation | M02 | 10 |
-| Nutzwertanalyse | M02 | 19 |
+| Nutzwertanalyse | M02 | 18 |
 | Vertriebsformen | M02 | 7 |
 | Lastenheft & Pflichtenheft | M04 | 24 |
 
-### A2 – Hard- und Software auswählen & beschaffen (AP1, 272 Fragen)
+### A2 – Hard- und Software auswählen & beschaffen (AP1, 267 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
-| Bezugskalkulation & Skonto | M02 | 25 |
+| Bezugskalkulation & Skonto | M02 | 20 |
 | Berechnungen: Daten & Übertragung | M03 | 13 |
 | Berechnungen: Energie | M03 | 18 |
 | Cloud & Virtualisierung | M03 | 13 |
@@ -123,7 +123,7 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | Wirtschaftlichkeit & TCO | M03 | 39 |
 | Lizenzen & Urheberrecht | M04 | 14 |
 
-### A3 – IT-Arbeitsplatz konfigurieren, testen & absichern (AP1, 496 Fragen)
+### A3 – IT-Arbeitsplatz konfigurieren, testen & absichern (AP1, 482 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
@@ -137,34 +137,34 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | Programmiersprachen, Kontrollstrukturen & Systemgrundlagen | M04 | 54 |
 | UML & Schreibtischtest | M04 | 37 |
 | WLAN & VPN | M04 | 15 |
-| Audit & Prüfverfahren | M05 | 9 |
-| PDCA & KVP | M05 | 18 |
-| QM-Begriffe & Normen | M05 | 13 |
+| Audit & Prüfverfahren | M05 | 8 |
+| PDCA & KVP | M05 | 15 |
+| QM-Begriffe & Normen | M05 | 10 |
 | QM-Prozesse | M05 | 9 |
-| Qualitätskosten | M05 | 11 |
-| Testprotokoll | M05 | 13 |
+| Qualitätskosten | M05 | 6 |
+| Testprotokoll | M05 | 11 |
 | BSI-Grundschutz & Schutzbedarf | M06 | 17 |
 | Backup & Verfügbarkeit | M06 | 19 |
 | DSGVO & Datenschutz | M06 | 14 |
 | Härtung & Zugriffskontrolle | M06 | 25 |
 | IT-Sicherheit und Datenschutz-Vorfall | M06 | 11 |
 | Passwörter & Authentifizierung | M06 | 12 |
-| Phishing & Social Engineering | M06 | 10 |
-| Schutzziele (CIA) | M06 | 16 |
+| Phishing & Social Engineering | M06 | 11 |
+| Schutzziele (CIA) | M06 | 15 |
 | Security by Design | M06 | 7 |
 | TOM & Rechtsgrundlagen | M06 | 10 |
 | Verschlüsselung & Signaturen | M06 | 15 |
 
-### A4 – Kunden und Kundinnen einweisen (AP1, 71 Fragen)
+### A4 – Kunden und Kundinnen einweisen (AP1, 68 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
-| Präsentation & Quellen | M02 | 10 |
+| Präsentation & Quellen | M02 | 8 |
 | Abnahme & Übergabe | M07 | 28 |
-| Change Management | M07 | 15 |
+| Change Management | M07 | 14 |
 | Einweisung & Schulung | M07 | 18 |
 
-### A5 – Leistungserbringung kontrollieren & protokollieren (AP1, 209 Fragen)
+### A5 – Leistungserbringung kontrollieren & protokollieren (AP1, 210 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
@@ -175,7 +175,7 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | Aufbauorganisation & Vollmachten | M07 | 36 |
 | Onsite/Remote & Nachfolgeaufträge | M07 | 11 |
 | SLA & Servicevertrag | M07 | 16 |
-| Soll-Ist & Nachkalkulation | M07 | 14 |
+| Soll-Ist & Nachkalkulation | M07 | 15 |
 | Unternehmensziele & Leitbild | M07 | 9 |
 | Vertragsarten | M07 | 17 |
 | Vertragsstörungen & Mängel | M07 | 15 |
@@ -196,22 +196,22 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | IDS/IPS | M06 | 41 |
 | RAID-Systeme | M06 | 35 |
 
-### B3 – Wirtschafts- und Sozialkunde (AP2, 103 Fragen)
+### B3 – Wirtschafts- und Sozialkunde (AP2, 91 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
-| Arbeitsschutz & Arbeitszeit | M08 | 6 |
+| Arbeitsschutz & Arbeitszeit | M08 | 5 |
 | Aufgabenanalyse & -synthese | M08 | 5 |
-| Ausbildungsvertrag & BBiG | M08 | 14 |
-| Firma & Handelsregister | M08 | 9 |
-| Führung & Managementtechniken | M08 | 7 |
-| Kaufmannseigenschaft | M08 | 8 |
-| Kündigung | M08 | 9 |
-| Mitbestimmung: JAV & Betriebsrat | M08 | 9 |
-| Rechte & Pflichten | M08 | 7 |
+| Ausbildungsvertrag & BBiG | M08 | 13 |
+| Firma & Handelsregister | M08 | 8 |
+| Führung & Managementtechniken | M08 | 6 |
+| Kaufmannseigenschaft | M08 | 7 |
+| Kündigung | M08 | 8 |
+| Mitbestimmung: JAV & Betriebsrat | M08 | 7 |
+| Rechte & Pflichten | M08 | 6 |
 | Rechtsformen | M08 | 12 |
-| Tarifrecht | M08 | 10 |
-| Vertragsanbahnung: Anfrage & Angebot | M08 | 7 |
+| Tarifrecht | M08 | 8 |
+| Vertragsanbahnung: Anfrage & Angebot | M08 | 6 |
 
 <!-- /ZUORDNUNG-BLOCK -->
 

@@ -64,6 +64,12 @@ const base = {
     verweis: { type: "string" },
     /* K3-E65 / P7 (24.11.2026, Lerner-Meldung 15): die Karteikarte zeigt den Rechner auch ausserhalb der Rechen-Typen. */
     rechner: { type: "boolean" },
+    /* A27 (E084, 30.11.2026): Ebel 0-3 je Pruefungsteil, grund = Katalogstelle ZPA 2024 oder "nicht im Katalog: <Begriff>".
+       Querregeln (nicht 0/0, passt zu pruefungsteil) prueft tools/wichtigkeit.py, die Wirkung steht in neu/src/kern/wichtigkeit.ts. */
+    wichtigkeit: {
+      type: "object", required: ["ap1", "ap2", "grund"], additionalProperties: false,
+      properties: { ap1: { enum: [0, 1, 2, 3] }, ap2: { enum: [0, 1, 2, 3] }, grund: S(1) }
+    },
     varianten: { type: "array", items: { type: "object" } }
   },
   /** @type {any[]} */ oneOf: []

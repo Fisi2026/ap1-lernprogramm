@@ -86,6 +86,9 @@ describe("Bau-Plugin", () => {
   it("Weiterleitungen: alte Startseite und /v2/ auf die Basis", () => {
     const w = weiterleitungen("/").trim().split("\n")
     expect(w).toContain("/lernprogramm_ap1.html / 301")
+    /* Alter Link der Lerner `…/lernprogramm_ap1#start` lieferte 404 (gemessen 30.11.2026). */
+    expect(w).toContain("/lernprogramm_ap1 / 301")
+    expect(w).toContain("/lernprogramm_ap1/ / 301")
     expect(w).toContain("/v2/ / 301")
     /* ⛔ KEIN Platzhalter unter /v2/: /v2/sw.js muss den Abschalt-SW liefern, nicht umleiten
        (ein Service-Worker-Skript hinter einer Umleitung wird nicht geladen). */
