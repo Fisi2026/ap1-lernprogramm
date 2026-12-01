@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.14.5
+
+- IT-Sicherheit und Datenschutz (M06) geprüft: 232 Fragen nach Wichtigkeit je Prüfungsteil bewertet, 39 Fragen korrigiert – u. a. Meldung nach Art. 33 DSGVO „unverzüglich, möglichst binnen 72 Stunden“ statt harter Frist; Art. 32 DSGVO nennt keine MFA (sie gilt als Stand der Technik); rechtsverbindlich wie eine Unterschrift ist nur die qualifizierte elektronische Signatur; CEO-Fraud gibt sich als Chef aus; Risikomatrix statt „Schutzbedarfs-Matrix“; bei HTTPS prüfen IDS/IPS den Inhalt nur mit TLS-Inspection
+- Lernunterlage 6: Passwörter mit bcrypt, scrypt oder Argon2 und Salt speichern (nicht SHA-256); Passwort-Manager; Auskunft binnen eines Monats (Art. 12); Marktortprinzip (Art. 3); präventive und reaktive TOM; fünf Phasen der Incident Response; Strukturanalyse; Schlüsselaustausch per ECDHE mit Forward Secrecy (TLS 1.3)
+- Lernunterlage 7.4: Spartenorganisation; Prokura (Erteilung, nicht übertragbar, Eintragung nur deklaratorisch) und die vier Grenzen der Handlungsvollmacht nach § 54 Abs. 2 HGB
+
 ## v2.14.4
 
 - Leistungserbringung und Auftragsabschluss (M07) geprüft: 179 Fragen nach Wichtigkeit je Prüfungsteil bewertet, 52 Fragen korrigiert – u. a. Pönale und Service-Credits nur, wenn vereinbart; Abnahme ohne Vorbehalt kostet Nacherfüllung, Minderung und Rücktritt (Schadensersatz bleibt); Gefahrübergang nach § 644 BGB; fünf Personentypen im Veränderungsprozess; Leitbild, Vision und Mission getrennt

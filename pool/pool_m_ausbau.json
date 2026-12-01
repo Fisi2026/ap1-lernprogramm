@@ -139,6 +139,11 @@
   {
     "id": "M06-737",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Security by Design"
+    },
     "modul": "M06",
     "thema": "Security by Design",
     "gebiet": "A3",
@@ -165,6 +170,11 @@
   {
     "id": "M06-738",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Security/Privacy by Design"
+    },
     "modul": "M06",
     "thema": "Security by Design",
     "gebiet": "A3",
@@ -195,6 +205,11 @@
   {
     "id": "M06-739",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Meldepflicht Art. 33"
+    },
     "modul": "M06",
     "thema": "IT-Sicherheit und Datenschutz-Vorfall",
     "gebiet": "A3",
@@ -221,6 +236,11 @@
   {
     "id": "M06-740",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 / T2 Z. 1242–1352"
+    },
     "modul": "M06",
     "thema": "IT-Sicherheit und Datenschutz-Vorfall",
     "gebiet": "A3",
@@ -433,14 +453,19 @@
   {
     "id": "M06-750",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 CIA"
+    },
     "modul": "M06",
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
     "typ": "mehrfach",
     "schwierigkeit": 4,
-    "frage": "Bei der Treysaer Steuerkanzlei PartG öffnet ein Mitarbeiter einen Phishing-Anhang. In der Folge werden (1) vertrauliche Konstruktionspläne und Kundendaten unbemerkt auf einen externen Server kopiert (Exfiltration), (2) sämtliche Dateien auf dem Fileserver durch Ransomware verschlüsselt, und (3) zusätzlich wurden vor der Verschlüsselung einige Rechnungsdatensätze durch den Angreifer unbemerkt manipuliert (Beträge verändert), um Spuren zu verwischen.\n\nWelche der folgenden Aussagen zur Betroffenheit und Priorisierung der Schutzziele sind zutreffend? (Mehrere Antworten richtig)",
+    "frage": "Bei der Treysaer Steuerkanzlei PartG öffnet ein Mitarbeiter einen Phishing-Anhang. In der Folge werden (1) vertrauliche Mandantenakten und Kundendaten unbemerkt auf einen externen Server kopiert (Exfiltration), (2) sämtliche Dateien auf dem Fileserver durch Ransomware verschlüsselt, und (3) zusätzlich wurden vor der Verschlüsselung einige Rechnungsdatensätze durch den Angreifer unbemerkt manipuliert (Beträge verändert), um Spuren zu verwischen.\n\nWelche der folgenden Aussagen zur Betroffenheit und Priorisierung der Schutzziele sind zutreffend? (Mehrere Antworten richtig)",
     "optionen": [
-      "Durch die Exfiltration der Konstruktionspläne und Kundendaten ist die Vertraulichkeit verletzt, da Unbefugte Kenntnis von schützenswerten Informationen erlangt haben.",
+      "Durch die Exfiltration der Mandantenakten und Kundendaten ist die Vertraulichkeit verletzt, da Unbefugte Kenntnis von schützenswerten Informationen erlangt haben.",
       "Durch die Manipulation der Rechnungsdatensätze ist die Integrität verletzt, da Daten unbemerkt und unautorisiert verändert wurden.",
       "Durch die Verschlüsselung des Fileservers ist die Verfügbarkeit verletzt, da autorisierte Nutzer nicht mehr in angemessener Zeit auf ihre Daten zugreifen können.",
       "Da alle drei Schutzziele betroffen sind, sollte die schnellstmögliche Wiederherstellung der Verfügbarkeit (Fileserver aus dem letzten Backup zurückspielen) automatisch oberste Priorität vor der Analyse der Vertraulichkeits- und Integritätsverletzung haben.",
@@ -460,11 +485,16 @@
     ],
     "erklaerungKurz": "Der Vorfall verletzt alle drei Schutzziele gleichzeitig: Vertraulichkeit (Exfiltration), Integrität (Manipulation der Rechnungsdaten) und Verfügbarkeit (Verschlüsselung). Eine vorschnelle, rein auf Verfügbarkeit fokussierte Wiederherstellung ohne Analyse ist riskant und ein Backup-Restore garantiert nicht automatisch unveränderte Daten, wenn die Manipulation vor dem Sicherungszeitpunkt erfolgte.",
     "erklaerungLang": "Diese Aufgabe verlangt, einen zusammengesetzten Sicherheitsvorfall differenziert nach den drei Schutzzielen der Informationssicherheit zu analysieren: Vertraulichkeit (nur Befugte erhalten Zugriff auf Informationen), Integrität (Daten sind unverändert/korrekt bzw. Änderungen sind nachvollziehbar) und Verfügbarkeit (Daten/Systeme stehen Berechtigten bei Bedarf zur Verfügung). Alle drei sind hier gleichzeitig betroffen. Die beiden Distraktoren prüfen typische Fehlschlüsse im Incident-Management: Erstens darf die Wiederherstellung der Verfügbarkeit nicht reflexhaft und ohne vorherige forensische Sicherung erfolgen, weil sonst Spuren zur Aufklärung der Vertraulichkeits- und Integritätsverletzung verloren gehen und rechtliche Meldepflichten gefährdet werden können. Zweitens ist ein Backup kein automatischer Garant für korrekte Daten – enthält bereits das letzte Backup die manipulierten Werte (weil die Manipulation vor dem Sicherungszeitpunkt lag), würde ein Restore die falschen Daten lediglich reproduzieren. Eine saubere Incident-Response erfordert daher, Backup-Zeitstempel und Integrität der gesicherten Daten aktiv zu prüfen, statt dies anzunehmen.",
-    "verweis": "Modul 06, Abschnitt 6.1: Schutzziele der Informationssicherheit (CIA)"
+    "verweis": "Modul 06, Abschnitt 6.1 – CIA-Schutzziele der Informationssicherheit"
   },
   {
     "id": "M06-751",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 DSGVO/Auftragsverarbeitung"
+    },
     "modul": "M06",
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",

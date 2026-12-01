@@ -355,3 +355,24 @@ Je Klasse alle Treffer gelesen; **außerhalb der schon gelisteten M06-Ä kein ne
   (Strukturanalyse – 030; ECDHE/Forward Secrecy – 304; präventiv/reaktiv – 702; Incident-Response-Phasen – 960; Passwort-Manager – 301).
 - **Kurs 7.4** (offen aus Q5): Sparten (M07-312), Prokura (M07-710/712), § 54 Abs. 2 HGB (M07-714) ergänzen.
 - **Umsetzung** in eigener Sitzung „m06-umsetzung“ (BUILD_LOG 338), **Release v2.14.5**.
+
+## Stand Umsetzung (01.12.2026, web.de, Opus – E089, BUILD_LOG 338, v2.14.5)
+
+- **Alle 39 Ä umgesetzt:** 36 Fragen per Rohtext-Ersatz je Frageblock (`_to_delete/helfer/m06_umsetzung/edits.py`: 82 Eingriffe in 7 Pool-Dateien,
+  je Fundstelle genau einmal im Block, `json.loads`-Probe, Gegenprobe: jede andere Frage unverändert); 006, 030, 702 nur über den Kurs.
+  `pool_query.js laengen M06` Tell 0, überlang 0.
+- **Lesarten, bewusst:** 012 Integrität → „Hashwert und Änderungsprotokoll“ (Kurs-6.1-Tabelle) · 020 Pflichtgruppe 2 „Kontaktdaten“ → „Herkunft der Daten“ ·
+  051 Element 1 = einziges Backup im selben Raum wie der Fileserver (Brand; „Serverraum“ ist Matrix-Motiv, `test_matrix` Wächter 3), Quadranten „Vermeiden oder übertragen“/„Vermindern“ wie Kurs 6.3 ·
+  081 Option bleibt, Erklärungen sprechen von Verbindungen (Inhalt nur mit TLS-Inspection) · 119 Verfügbarkeit Normal, Vertraulichkeit Hoch,
+  Gesamt Hoch (Kür „sehr hoch“ → „Maximumprinzip“) · 301/304/960 Verweis auf die neue Kursstelle · 305 „Ratzeburg Notarkammer“ → „der Händler“ ·
+  501 Zeile 2 → „Passwortwechsel: nur bei Verdacht auf Kompromittierung“ · 620–622 Mehrfachverweis (VLAN Modul 03 Abschnitt 3.1, VPN Modul 04 Abschnitt 4.5) ·
+  771 Frage „Backup- und Verfügbarkeitskonzept“, USV ergänzt die Datensicherung · 951 „zuletzt 2011“ → „seit über zehn Jahren nicht mehr“.
+- **Kurs 06:** TOM-Wirkungszeitpunkt präventiv/reaktiv · Passwort-Speicherung bcrypt/scrypt/Argon2 mit Salt (6.1 und Hash-Tabelle 6.4) · Passwort-Manager ·
+  Marktortprinzip Art. 3 · Auskunft binnen eines Monats (Art. 12 Abs. 3) · Incident Response in fünf Phasen · „(Strukturanalyse)“ in 6.2 Schritt 1 ·
+  ECDHE/Forward Secrecy in 6.4 · IDS-Einleitung mit Hinweis auf TLS-Inspection. **Spickzettel** geprüft: keine der geänderten Aussagen steht dort
+  (`grep` SHA-256/443/Auskunft: nur Hash-Definition Z. 141 und Betroffenenrechte Z. 146, beide richtig).
+- **Kurs 7.4:** Sparten-/Divisionsorganisation (M07-312) · Prokura: Erteilung § 48 Abs. 1, nicht übertragbar § 52 Abs. 2, Eintragung § 53 deklaratorisch (M07-710/712) ·
+  § 54 Abs. 2 HGB vier Grenzen der Handlungsvollmacht (M07-714).
+- **Anker** `begriffe_belegt.json` (6): „Art. 33“ (spätestens aber/Obergrenze/max. 72), „Art. 32“ (stark empfohlen), „eIDAS“ (rechtsverbindlich nach/rechtlich bindend als),
+  „Salt“ (SHA-256 +), „Eintrittswahrscheinlichkeit“ (Schutzbedarfs-Matrix), „CEO-Fraud“ (zielt auf Führungskräfte). Gegenprobe im Wegwerf-Klon am Ur-Zustand
+  10 Treffer (M06-110, 945, 016, 302, 112, 305, 06#76, 950, 951, 311), nach der Korrektur 0. 313 liegt außerhalb des Fensters (von Hand korrigiert).

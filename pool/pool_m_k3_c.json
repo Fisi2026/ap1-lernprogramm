@@ -614,6 +614,11 @@
   {
     "id": "M06-620",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall/VPN/IDS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -623,7 +628,7 @@
     "musterloesung": "• Firewall: prüft den Datenverkehr zwischen Netzen anhand eines Regelwerks (Adressen, Ports, Verbindungszustand) und lässt nur ausdrücklich Erlaubtes durch – Zweck: die Netzgrenze (Internet, DMZ, interne Netze) schützen und unerwünschte Zugriffe blockieren. (1 P.)\n• VLAN: teilt ein physisches Netz an denselben Switches logisch in getrennte virtuelle Netze – Zweck: Abteilungen voneinander trennen, sodass z. B. die Verwaltung nicht direkt auf Daten der Entwicklung zugreift; Übergänge zwischen den VLANs sind nur kontrolliert und mit Regeln erlaubt. (1 P.)\n• VPN: baut über ein öffentliches Netz (Internet, Hotel-WLAN) eine Verbindung auf, deren Daten verschlüsselt und deren Gegenstellen authentifiziert sind – Zweck: abhörsicherer Zugang für den Außendienst oder zwischen Standorten, statt unverschlüsselter Verbindungen. (1 P.)\n• IDS (Intrusion Detection System): überwacht den Netzverkehr passiv, z. B. an einem Spiegelport, auf Angriffsmuster (Signaturen) und Auffälligkeiten (Anomalien) und schlägt Alarm – Zweck: Angriffe erkennen und melden; selbst blockiert es nicht (das tut ein IPS). (1 P.)",
     "erklaerungKurz": "Firewall filtert nach Regeln · VLAN trennt Netze logisch · VPN verschlüsselt im Tunnel · IDS erkennt und meldet Angriffe.",
     "erklaerungLang": "Die vier Maßnahmen setzen an verschiedenen Stellen an und ergänzen sich.\n• Firewall: Regelwerk an der Netzgrenze; Grundsatz „alles verbieten, was nicht erlaubt ist“ (Deny by Default).\n• VLAN: logische Trennung im eigenen Netz – gegen den Zugriff einer Abteilung auf Daten einer anderen.\n• VPN: Verschlüsselung und Authentifizierung auf dem Transportweg – gegen unverschlüsselte Verbindungen über fremde Netze.\n• IDS: Erkennung und Alarm, passiv; ein IPS sitzt dagegen im Datenstrom (inline) und kann blockieren.\nMerke: Firewall filtert, VLAN trennt, VPN verschlüsselt, IDS meldet.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
+    "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2), Angriffserkennung: IDS und IPS (AP2); VLAN siehe Modul 03, Abschnitt 3.1, VPN siehe Modul 04, Abschnitt 4.5",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -665,6 +670,11 @@
   {
     "id": "M06-621",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall/VPN/IDS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -698,11 +708,16 @@
     ],
     "erklaerungKurz": "Firewall filtert · VLAN trennt · VPN verschlüsselt den Weg · IDS meldet (passiv) · IPS blockiert (inline).",
     "erklaerungLang": "Die Maßnahmen unterscheiden sich darin, ob sie trennen, filtern, verschlüsseln oder erkennen.\n• Firewall und VLAN begrenzen, wer wen erreicht – die Firewall nach Regeln, das VLAN durch Netztrennung.\n• Das VPN schützt die Vertraulichkeit auf dem Weg durch fremde Netze.\n• IDS und IPS erkennen Angriffe; nur das IPS greift selbst ein, weil es im Datenstrom liegt.\nMerke: Erkennen (IDS) ist nicht verhindern (IPS).",
-    "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2), Angriffserkennung: IDS und IPS (AP2); VLAN siehe Modul 03, Abschnitt 3.1, VPN siehe Modul 04, Abschnitt 4.5"
   },
   {
     "id": "M06-622",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1551–1582 Netzsegmentierung"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -724,11 +739,16 @@
     ],
     "erklaerungKurz": "Getrennte VLANs machen Verwaltung und Entwicklung zu getrennten Netzen; Regeln am Layer-3-Übergang legen fest, welcher Verkehr erlaubt ist.",
     "erklaerungLang": "Gegen Zugriffe zwischen Abteilungen hilft Segmentierung mit kontrolliertem Übergang.\n• VLANs trennen die Abteilungen auf Schicht 2; ohne Routing erreichen sie sich gar nicht.\n• Am Core-Switch (SVIs) bestimmt ein Regelwerk (ACL), welche Verbindungen doch erlaubt sind, z. B. zum gemeinsamen NAS.\n• IDS, VPN und Internet-Firewall lösen andere Probleme: Erkennen, Vertraulichkeit unterwegs, Schutz nach außen.\nMerke: Trennen (VLAN) plus Regeln am Übergang (ACL) – das ist Netzsegmentierung.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2); VLAN siehe Modul 03, Abschnitt 3.1 – Switch und Router im Detail"
   },
   {
     "id": "M06-623",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -765,6 +785,11 @@
   {
     "id": "M06-624",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Verschlüsselung / Zugangskontrolle"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -801,6 +826,11 @@
   {
     "id": "M06-625",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Verschlüsselung"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -835,6 +865,11 @@
   {
     "id": "M06-626",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 / Kurs 03 OSI"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -907,6 +942,11 @@
   {
     "id": "M06-627",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 3,
+      "grund": "ZPA 2024: T1-06.04 / T2 Z. 1551–1582 Firewall"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -933,6 +973,11 @@
   {
     "id": "M06-628",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 Verschlüsselung hybrid"
+    },
     "modul": "M06",
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
@@ -959,6 +1004,11 @@
   {
     "id": "M06-629",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Zertifikat"
+    },
     "modul": "M06",
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
@@ -985,6 +1035,11 @@
   {
     "id": "M06-630",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
