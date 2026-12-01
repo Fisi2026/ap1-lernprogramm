@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.14.6
+
+- IT-Lösungen und Programmierung (M04) geprüft: 285 Fragen nach Wichtigkeit je Prüfungsteil bewertet, 43 Fragen korrigiert – u. a. die GPL verlangt die Offenlegung erst bei Weitergabe; Apache steht nicht unter der GPL; eine abstrakte Klasse kann abstrakte Methoden enthalten, muss es aber nicht; der Fremdschlüssel steht auf der n-Seite (KundenID in Bestellung); IPv6-Link-Local-Adressen gibt es auf jeder Schnittstelle; Konsolenaufgabe nimmt jetzt auch `ss -tulpn` an
+- Lernunterlage 4: GPL-Beispiele ohne Apache (Apache License ist permissiv); Praxisbeispiel APIPA in sich stimmig (DHCP-Fehler); der `<<extend>>`-Pfeil zeigt vom erweiternden Fall zum Basisfall; abstrakte Klasse „kann abstrakte Methoden enthalten“
+
 ## v2.14.5
 
 - IT-Sicherheit und Datenschutz (M06) geprüft: 232 Fragen nach Wichtigkeit je Prüfungsteil bewertet, 39 Fragen korrigiert – u. a. Meldung nach Art. 33 DSGVO „unverzüglich, möglichst binnen 72 Stunden“ statt harter Frist; Art. 32 DSGVO nennt keine MFA (sie gilt als Stand der Technik); rechtsverbindlich wie eine Unterschrift ist nur die qualifizierte elektronische Signatur; CEO-Fraud gibt sich als Chef aus; Risikomatrix statt „Schutzbedarfs-Matrix“; bei HTTPS prüfen IDS/IPS den Inhalt nur mit TLS-Inspection

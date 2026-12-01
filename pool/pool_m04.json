@@ -2,6 +2,11 @@
   {
     "id": "M04-001",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Lasten-/Pflichtenheft"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
@@ -28,6 +33,11 @@
   {
     "id": "M04-002",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+    },
     "modul": "M04",
     "thema": "Subnetting",
     "gebiet": "B2",
@@ -61,6 +71,11 @@
   {
     "id": "M04-003",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+    },
     "modul": "M04",
     "thema": "Subnetting",
     "gebiet": "B2",
@@ -87,6 +102,11 @@
   {
     "id": "M04-004",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.05 DHCP"
+    },
     "modul": "M04",
     "thema": "DHCP & Netzwerkdienste",
     "gebiet": "A3",
@@ -122,13 +142,18 @@
         "loesung": 3
       }
     ],
-    "erklaerungKurz": "DHCP-DORA ist ein vierschrittiger Prozess der automatischen IP-Vergabe: Discover (Anfrage), Offer (Angebot), Request (Akzeptanz), Acknowledge (Bestätigung). Dies ist ein Merkmerksatz für die IHK-Prüfung.",
+    "erklaerungKurz": "DHCP-DORA ist ein vierschrittiger Prozess der automatischen IP-Vergabe: Discover (Anfrage), Offer (Angebot), Request (Akzeptanz), Acknowledge (Bestätigung). Dies ist ein Merksatz für die IHK-Prüfung.",
     "erklaerungLang": "DHCP vergibt IP-Adressen im vierstufigen DORA-Ablauf (DHCP = Dynamic Host Configuration Protocol; DORA = Discover–Offer–Request–Acknowledge).\n• Discover: Der Client sendet eine Broadcast-Anfrage ins LAN, wer ein DHCP-Server ist.\n• Offer: Der Server antwortet mit einer verfügbaren IP, Gateway und DNS.\n• Request: Der Client sendet eine Bestätigung zurück.\n• Acknowledge: Der Server schließt ab und setzt die Lease-Time (z. B. 24 Stunden); nach Ablauf der Lease erneuert sich der Prozess.\nMerke: DORA = Discover, Offer, Request, Acknowledge – so bekommt ein Client automatisch seine IP.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP-DORA-Ablauf"
   },
   {
     "id": "M04-005",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.05 DHCP"
+    },
     "modul": "M04",
     "thema": "DHCP & Netzwerkdienste",
     "gebiet": "A3",
@@ -166,6 +191,11 @@
   {
     "id": "M04-006",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Konsolenbefehle"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -209,6 +239,11 @@
   {
     "id": "M04-007",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.05 WLAN PSK/Enterprise"
+    },
     "modul": "M04",
     "thema": "WLAN & VPN",
     "gebiet": "A3",
@@ -235,6 +270,11 @@
   {
     "id": "M04-008",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.04 Lizenzarten"
+    },
     "modul": "M04",
     "thema": "Lizenzen & Urheberrecht",
     "gebiet": "A2",
@@ -265,14 +305,19 @@
     "extra": [
       "Darf befristet kostenlos getestet werden, danach ist eine Lizenz nötig"
     ],
-    "erklaerungKurz": "Jedes Lizenzmodell hat unterschiedliche Bedingungen: EULA regelt Nutzung, OEM bindet an Hardware, GPL verpflichtet zur Offenlegung, die Subskription läuft auf Zeit, Freeware ist kostenlos.",
-    "erklaerungLang": "Die Lizenzmodelle unterscheiden sich darin, wer den Quellcode sieht, wie bezahlt wird und ob man weitergeben darf.\n• EULA (End User License Agreement, Endnutzer-Lizenzvertrag): der Vertrag zwischen Hersteller und Endnutzer – regelt z. B. die Zahl der Rechner und die Weitergabe an Dritte.\n• OEM-Lizenzen sind an ein bestimmtes Gerät gebunden (z. B. Windows auf einem Laptop) und günstiger, aber nicht transferierbar (OEM = Original Equipment Manufacturer, Erstausrüster).\n• GPL (General Public License) ist die Copyleft-Lizenz: Der Quellcode ist öffentlich, jeder darf ändern und nutzen – aber Änderungen müssen auch veröffentlicht werden.\n• Subskription (Abo- oder Mietlizenz): Man zahlt eine laufende Gebühr für die Nutzungsdauer, meist monatlich oder jährlich (Microsoft 365, Salesforce) – flexibel und skalierbar, langfristig aber teuer. Häufig wird sie als SaaS bereitgestellt (SaaS = Software as a Service, Software als Mietdienst). Nicht zu verwechseln mit Pay-per-Use: dort richtet sich der Betrag nach der tatsächlichen Nutzung, etwa nach Rechenzeit oder Zahl der Transaktionen.\n• Freeware ist kostenlos (Adobe Reader), aber der Quellcode bleibt privat.\nMerke: Kostenlos heißt nicht quelloffen – Freeware und Open Source sind zwei verschiedene Dinge.",
+    "erklaerungKurz": "Jedes Lizenzmodell hat unterschiedliche Bedingungen: EULA regelt Nutzung, OEM bindet an Hardware, GPL verpflichtet bei Weitergabe zur Offenlegung, die Subskription läuft auf Zeit, Freeware ist kostenlos.",
+    "erklaerungLang": "Die Lizenzmodelle unterscheiden sich darin, wer den Quellcode sieht, wie bezahlt wird und ob man weitergeben darf.\n• EULA (End User License Agreement, Endnutzer-Lizenzvertrag): der Vertrag zwischen Hersteller und Endnutzer – regelt z. B. die Zahl der Rechner und die Weitergabe an Dritte.\n• OEM-Lizenzen sind an ein bestimmtes Gerät gebunden (z. B. Windows auf einem Laptop) und günstiger, aber nicht transferierbar (OEM = Original Equipment Manufacturer, Erstausrüster).\n• GPL (General Public License) ist die Copyleft-Lizenz: Der Quellcode ist öffentlich, jeder darf ändern und nutzen – wer aber eine geänderte Fassung weitergibt, muss deren Quellcode offenlegen.\n• Subskription (Abo- oder Mietlizenz): Man zahlt eine laufende Gebühr für die Nutzungsdauer, meist monatlich oder jährlich (Microsoft 365, Salesforce) – flexibel und skalierbar, langfristig aber teuer. Häufig wird sie als SaaS bereitgestellt (SaaS = Software as a Service, Software als Mietdienst). Nicht zu verwechseln mit Pay-per-Use: dort richtet sich der Betrag nach der tatsächlichen Nutzung, etwa nach Rechenzeit oder Zahl der Transaktionen.\n• Freeware ist kostenlos (Adobe Reader), aber der Quellcode bleibt privat.\nMerke: Kostenlos heißt nicht quelloffen – Freeware und Open Source sind zwei verschiedene Dinge.",
     "verweis": "Modul 04, Abschnitt 4.4: Lizenzmodelle und Urheberrecht",
     "frage": "Ordnen Sie die Lizenzmodelle ihrem Merkmal zu."
   },
   {
     "id": "M04-009",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.04 GPL"
+    },
     "modul": "M04",
     "thema": "Lizenzen & Urheberrecht",
     "gebiet": "A2",
@@ -280,8 +325,8 @@
     "schwierigkeit": 2,
     "frage": "Erkläre den Begriff: Copyleft (GPL)",
     "musterloesung": "Copyleft ist ein Prinzip der GPL-Lizenz: Wenn Sie eine GPL-Software verwenden oder verändern und das Produkt weitergeben, müssen Sie die Änderungen und den Quellcode ebenfalls öffentlich machen — unter GPL. Dies sichert die Freiheit des Codes für alle Nutzer. Beispiel: Linux ist GPL; wer den Kernel verändert und als Produkt verkauft, muss diese Änderungen offenlegen.",
-    "erklaerungKurz": "Copyleft = GPL verpflichtet zur Weitergabe von Änderungen.",
-    "erklaerungLang": "Copyleft ist das Gegenteil von Copyright: Statt Rechte zu beschränken, verpflichtet es dazu, Freiheit zu bewahren.\n• Wenn Sie GPL-Software (z. B. Linux, Apache) verwenden oder modifizieren und als Produkt verkaufen, müssen Sie den Quellcode veröffentlichen (GPL = GNU General Public License).\n• Sie müssen die GPL beibehalten.\n• Und Sie müssen die Änderungen dokumentieren.\n• Das sichert die Gemeinschaft – alle können weiterentwickeln. Unternehmen müssen das beachten, sonst drohen rechtliche Konsequenzen.\nMerke: Proprietäre Software (Windows, SAP) hat keine Copyleft-Pflicht.",
+    "erklaerungKurz": "Copyleft = wer GPL-Software geändert weitergibt, muss den Quellcode offenlegen.",
+    "erklaerungLang": "Copyleft ist das Gegenteil von Copyright: Statt Rechte zu beschränken, verpflichtet es dazu, Freiheit zu bewahren.\n• Wenn Sie GPL-Software (z. B. Linux, GIMP) verwenden oder modifizieren und als Produkt verkaufen, müssen Sie den Quellcode veröffentlichen (GPL = GNU General Public License).\n• Sie müssen die GPL beibehalten.\n• Und Sie müssen die Änderungen dokumentieren.\n• Das sichert die Gemeinschaft – alle können weiterentwickeln. Unternehmen müssen das beachten, sonst drohen rechtliche Konsequenzen.\nMerke: Proprietäre Software (Windows, SAP) hat keine Copyleft-Pflicht.",
     "verweis": "Modul 04, Abschnitt 4.4: GPL und Copyleft-Lizenzen",
     "schluesselbegriffe": {
       "pflicht": [
@@ -313,6 +358,11 @@
   {
     "id": "M04-010",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 Compiler/Interpreter"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -339,6 +389,11 @@
   {
     "id": "M04-011",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 Schleifen"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -365,6 +420,11 @@
   {
     "id": "M04-012",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -399,6 +459,11 @@
   {
     "id": "M04-013",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 UML / T1-04.08 ER"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -433,6 +498,11 @@
   {
     "id": "M04-014",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1113–1175 ER/Kardinalitäten"
+    },
     "modul": "M04",
     "thema": "ER-Modell & Datenbanken",
     "gebiet": "B1",
@@ -459,6 +529,11 @@
   {
     "id": "M04-015",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Fehlersuche"
+    },
     "modul": "M04",
     "thema": "Praxisszenarien",
     "gebiet": "A3",
@@ -498,6 +573,11 @@
   {
     "id": "M04-016",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1113–1175 ER/Kardinalitäten"
+    },
     "modul": "M04",
     "thema": "ER-Modell & Datenbanken",
     "gebiet": "B1",
@@ -520,18 +600,23 @@
       "Produkte können in vielen Bestellungen vorkommen — das ist die m:n-Beziehung."
     ],
     "erklaerungKurz": "Das Diagramm zeigt nur Kunde—Bestellung (1:n), aber nicht die komplexe Beziehung Bestellung—Produkt (m:n). Eine Bestellung mit mehreren Produkten erfordert eine Zwischentabelle wie Auftragsposition, um die m:n-Beziehung datenbankkonform zu speichern.",
-    "erklaerungLang": "Ein 1:n zwischen Kunde und Produkt reicht nicht aus, weil eine Bestellung mehrere Produkte enthalten kann und ein Produkt in mehreren Bestellungen vorkommt.\n• Das Diagramm zeigt 1:n zwischen Kunde und Produkt – das ist vereinfacht.\n• Ein realistisches E-Commerce-Datenmodell braucht: Kunde (1:n) Bestellung und Bestellung (m:n) Produkt.\n• Die m:n-Beziehung wird durch die Zwischentabelle Auftragsposition aufgelöst: Auftragsposition(AuftragID, ProduktID, Menge).\n• Daraus werden zwei 1:n-Beziehungen, und die m:n-Struktur ist in einem relationalen DB-System (DB = Datenbank) handhabbar.\nMerke: Die Kardinalitäten sind zentral für die Datenbankmodellierung.",
+    "erklaerungLang": "Ein 1:n zwischen Kunde und Bestellung reicht nicht aus, weil eine Bestellung mehrere Produkte enthalten kann und ein Produkt in mehreren Bestellungen vorkommt.\n• Das Diagramm zeigt 1:n zwischen Kunde und Bestellung – das ist vereinfacht.\n• Ein realistisches E-Commerce-Datenmodell braucht: Kunde (1:n) Bestellung und Bestellung (m:n) Produkt.\n• Die m:n-Beziehung wird durch die Zwischentabelle Auftragsposition aufgelöst: Auftragsposition(AuftragID, ProduktID, Menge).\n• Daraus werden zwei 1:n-Beziehungen, und die m:n-Struktur ist in einem relationalen DB-System (DB = Datenbank) handhabbar.\nMerke: Die Kardinalitäten sind zentral für die Datenbankmodellierung.",
     "verweis": "Modul 04, Abschnitt 4.8: ER-Modell, Kardinalitäten und Zwischentabellen"
   },
   {
     "id": "M04-017",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Pflichtenheft"
+    },
     "modul": "M04",
     "thema": "Praxisszenarien",
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Die Lauenstein Kurklinik GmbH plant die Migration ihrer Büro-Workstations auf Windows 11 mit lokaler Datenverwaltung. Das Lastenheft wurde von der Geschäftsführung erstellt. Was sollte das anschließende Pflichtenheft enthalten?",
+    "frage": "Die Lauenstein Kurklinik GmbH plant die Migration ihrer Büro-Workstations auf Windows 11 mit zentraler Datenspeicherung. Das Lastenheft wurde von der Geschäftsführung erstellt. Was sollte das anschließende Pflichtenheft enthalten?",
     "optionen": [
       "Technische Details: Installationsschritte, Systemkonfiguration, Netzwerk-IP-Bereich, Backup-Strategie, Termine, Kosten",
       "Dieselben allgemeinen Anforderungen wie im Lastenheft, nur aus Sicht des Dienstleisters neu formuliert und zusammengefasst",
@@ -552,6 +637,11 @@
   {
     "id": "M04-018",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 Fehlerarten"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -578,14 +668,19 @@
   {
     "id": "M04-019",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.04 GPL"
+    },
     "modul": "M04",
     "thema": "Praxisszenarien",
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Die Rickmers Agrarhandel GmbH nutzt für ihre Buchhaltungssoftware eine quelloffene ERP-Lösung basierend auf Linux (GPL). Sie möchten Module anpassen und ein Kundenmodul entwickeln. Welche Verpflichtung haben Sie durch die GPL-Lizenz?",
+    "frage": "Die Rickmers Agrarhandel GmbH nutzt eine quelloffene, GPL-lizenzierte ERP-Lösung. Sie möchte ein Modul anpassen und das angepasste Modul an Partnerbetriebe verkaufen. Welche Verpflichtung haben Sie durch die GPL-Lizenz?",
     "optionen": [
-      "Sie müssen die Änderungen und den modifizierten Quellcode ebenfalls unter GPL veröffentlichen",
+      "Sie müssen den Käufern den geänderten Quellcode ebenfalls unter der GPL zur Verfügung stellen",
       "Sie dürfen die Software beliebig verändern und einsetzen, ohne die Änderungen offenzulegen",
       "GPL-Software darf überhaupt nicht verändert werden; erlaubt ist ausschließlich die unveränderte Nutzung",
       "Sie müssen nur Fehlerkorrekturen offenlegen, eigene Erweiterungen und Zusatzmodule dagegen nicht"
@@ -593,17 +688,22 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Das ist ein häufiges Missverständnis — GPL verpflichtet zur Offenlegung (Copyleft).",
+      "Das ist ein häufiges Missverständnis — beim Verkauf verpflichtet die GPL zur Offenlegung (Copyleft).",
       "GPL erlaubt explizit Modifikationen.",
-      "GPL-Verpflichtungen gelten für Modifikationen, nicht nur für Bugfixes."
+      "Bei Weitergabe gelten die GPL-Pflichten für alle Änderungen, nicht nur für Fehlerkorrekturen."
     ],
     "erklaerungKurz": "Die GPL-Copyleft-Klausel verpflichtet: Wenn Sie GPL-Software modifizieren und das Produkt weitergeben, MÜSSEN Sie Änderungen und Quellcode offenlegen. Das sichert die Gemeinschaft.",
-    "erklaerungLang": "Die GPL ist eine Copyleft-Lizenz: Nutzen und Ändern sind frei, aber die Weitergabe verpflichtet zur Offenlegung (GPL = GNU General Public License).\n• Sie dürfen GPL-Software kostenlos nutzen, kopieren und ändern.\n• Geben Sie das modifizierte Produkt weiter (z. B. an Kunden), müssen Sie den veränderten Quellcode veröffentlichen.\n• Und Sie müssen unter der GPL bleiben.\n• Beispiel: Rickmers ändert das ERP-Modul für die Lagerverwaltung (ERP = Enterprise Resource Planning, Planung der Unternehmensressourcen). Wird das an einen anderen Kunden weitergegeben, müssen diese Änderungen offengelegt werden.\n• Bei proprietärer Software (Windows, SAP) ist das fundamental anders – dort bleiben Änderungen privat.\nMerke: Erst die Weitergabe löst die Pflichten aus – wer sie juristisch nicht einhält, riskiert Schadenersatzforderungen.",
+    "erklaerungLang": "Die GPL ist eine Copyleft-Lizenz: Nutzen und Ändern sind frei, aber die Weitergabe verpflichtet zur Offenlegung (GPL = GNU General Public License).\n• Sie dürfen GPL-Software kostenlos nutzen, kopieren und ändern.\n• Geben Sie das modifizierte Produkt weiter (z. B. an Kunden), müssen Sie den veränderten Quellcode veröffentlichen.\n• Und Sie müssen unter der GPL bleiben.\n• Beispiel: Rickmers ändert ein ERP-Modul (ERP = Enterprise Resource Planning, Planung der Unternehmensressourcen) und verkauft es an Partnerbetriebe – damit müssen diese Änderungen offengelegt werden. Bliebe das Modul im eigenen Haus, entstünde keine Pflicht.\n• Bei proprietärer Software (Windows, SAP) ist das fundamental anders – dort bleiben Änderungen privat.\nMerke: Erst die Weitergabe löst die Pflichten aus – wer sie juristisch nicht einhält, riskiert Schadenersatzforderungen.",
     "verweis": "Modul 04, Abschnitt 4.4: GPL und Copyleft"
   },
   {
     "id": "M04-020",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 Prozedur/Funktion"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -630,6 +730,11 @@
   {
     "id": "M04-021",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.04 Lizenzarten"
+    },
     "modul": "M04",
     "thema": "Lizenzen & Urheberrecht",
     "gebiet": "A2",
@@ -665,6 +770,11 @@
   {
     "id": "M04-022",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.04 UrhG"
+    },
     "modul": "M04",
     "thema": "Lizenzen & Urheberrecht",
     "gebiet": "A2",
@@ -691,6 +801,11 @@
   {
     "id": "M04-023",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 UML"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -725,6 +840,11 @@
   {
     "id": "M04-024",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -751,6 +871,11 @@
   {
     "id": "M04-025",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Fehlersuche"
+    },
     "modul": "M04",
     "thema": "Praxisszenarien",
     "gebiet": "A3",
@@ -777,6 +902,11 @@
   {
     "id": "M04-026",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: Kurs 01 1.3 Support-Level"
+    },
     "modul": "M04",
     "thema": "Praxisszenarien",
     "gebiet": "A3",
@@ -807,6 +937,11 @@
   {
     "id": "M04-027",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Lastenheft"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
@@ -833,6 +968,11 @@
   {
     "id": "M04-028",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Lastenheft"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
@@ -872,6 +1012,11 @@
   {
     "id": "M04-029",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Lasten-/Pflichtenheft"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
@@ -893,6 +1038,11 @@
   {
     "id": "M04-030",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Lastenheft"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
@@ -921,6 +1071,11 @@
   {
     "id": "M04-031",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Lastenheft"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
@@ -947,6 +1102,11 @@
   {
     "id": "M04-032",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Pflichtenheft"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
@@ -973,6 +1133,11 @@
   {
     "id": "M04-033",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Pflichtenheft"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
@@ -999,6 +1164,11 @@
   {
     "id": "M04-034",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.05 WLAN PSK/Enterprise"
+    },
     "modul": "M04",
     "thema": "WLAN & VPN",
     "gebiet": "A3",
@@ -1025,6 +1195,11 @@
   {
     "id": "M04-035",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.05 WLAN Enterprise"
+    },
     "modul": "M04",
     "thema": "WLAN & VPN",
     "gebiet": "A3",
@@ -1064,6 +1239,11 @@
   {
     "id": "M04-036",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+    },
     "modul": "M04",
     "thema": "Subnetting",
     "gebiet": "B2",
@@ -1090,6 +1270,11 @@
   {
     "id": "M04-037",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+    },
     "modul": "M04",
     "thema": "Subnetting",
     "gebiet": "B2",
@@ -1116,6 +1301,11 @@
   {
     "id": "M04-038",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Lastenheft"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
@@ -1150,6 +1340,11 @@
   {
     "id": "M04-039",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Lastenheft"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
@@ -1175,6 +1370,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.05 VPN"
+    },
     "modul": "M04",
     "thema": "WLAN & VPN",
     "gebiet": "A3",
@@ -1201,6 +1401,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.05 VPN"
+    },
     "modul": "M04",
     "thema": "WLAN & VPN",
     "gebiet": "A3",
@@ -1227,6 +1432,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.05 WLAN Enterprise"
+    },
     "modul": "M04",
     "thema": "WLAN & VPN",
     "gebiet": "A3",
@@ -1253,6 +1463,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.05 VPN"
+    },
     "modul": "M04",
     "thema": "WLAN & VPN",
     "gebiet": "A3",
@@ -1279,6 +1494,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Fehlersuche/DHCP"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "id": "M04-044",
@@ -1305,6 +1525,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 nslookup/DNS"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "id": "M04-045",
@@ -1331,6 +1556,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Fehlersuche"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "id": "M04-046",
@@ -1357,6 +1587,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Fehlersuche/DHCP"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "id": "M04-047",
@@ -1383,6 +1618,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Konsolenbefehle"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "id": "M04-048",
@@ -1410,6 +1650,11 @@
   {
     "id": "M04-050",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -1464,6 +1709,11 @@
   {
     "id": "M04-051",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Fehler in Quellcode"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -1486,6 +1736,11 @@
   {
     "id": "M04-052",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Konsolenbefehle (ping, nslookup, tracert)"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -1526,6 +1781,11 @@
   {
     "id": "M04-053",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 ipconfig/DHCP"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -1565,6 +1825,11 @@
   {
     "id": "M04-054",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 Kontrollstrukturen"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -1620,6 +1885,11 @@
   {
     "id": "M04-055",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.04 Lizenzarten"
+    },
     "modul": "M04",
     "thema": "Lizenzen & Urheberrecht",
     "gebiet": "A2",
@@ -1662,6 +1932,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+    },
     "modul": "M04",
     "thema": "Subnetting",
     "id": "M04-056",
@@ -1688,6 +1963,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+    },
     "modul": "M04",
     "thema": "Subnetting",
     "id": "M04-057",
@@ -1714,6 +1994,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+    },
     "modul": "M04",
     "thema": "Subnetting",
     "id": "M04-058",
@@ -1747,6 +2032,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+    },
     "modul": "M04",
     "thema": "Subnetting",
     "id": "M04-059",
@@ -1786,6 +2076,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+    },
     "modul": "M04",
     "thema": "Subnetting",
     "id": "M04-060",
@@ -1812,6 +2107,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+    },
     "modul": "M04",
     "thema": "Subnetting",
     "id": "M04-061",
@@ -1838,6 +2138,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Lastenheft"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "id": "M04-062",
@@ -1864,6 +2169,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Pflichtenheft"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "id": "M04-063",
@@ -1890,6 +2200,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Lastenheft/Abnahme"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "id": "M04-064",
@@ -1924,6 +2239,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Lastenheft"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "id": "M04-065",
@@ -1952,6 +2272,11 @@
   {
     "id": "M04-101",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+    },
     "modul": "M04",
     "thema": "Subnetting",
     "gebiet": "B2",
@@ -1985,6 +2310,11 @@
   {
     "id": "M04-102",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+    },
     "modul": "M04",
     "thema": "Subnetting",
     "gebiet": "B2",
@@ -2011,6 +2341,11 @@
   {
     "id": "M04-103",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+    },
     "modul": "M04",
     "thema": "Subnetting",
     "gebiet": "B2",
@@ -2037,6 +2372,11 @@
   {
     "id": "M04-104",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.01 IPv4/IPv6"
+    },
     "modul": "M04",
     "thema": "IP-Adressierung",
     "gebiet": "A3",
@@ -2064,12 +2404,17 @@
       }
     ],
     "erklaerungKurz": "IPv6 ist 128 Bit (doppelte Länge von IPv4). Link-Local-Adressen beginnen mit fe80 und ermöglichen lokale Kommunikation ohne DHCP.",
-    "erklaerungLang": "IPv6-Adressen sind 128 Bit lang und werden hexadezimal in acht Blöcken geschrieben.\n• 128 Bit = 16 Oktette à 2 Hexziffern, durch Doppelpunkte getrennt (z. B. 2001:0db8:85a3:0000:0000:8a2e:0370:7334).\n• Vereinfachung mit :: (einmalig für längere Nullreihen): 2001:db8:85a3::8a2e:370:7334.\n• Link-Local-Adressen (fe80::/10) werden automatisch vergeben, wenn kein DHCPv6-Server vorhanden ist; sie gelten nur im lokalen Subnetz.\nMerke: IPv6 = 128 Bit hexadezimal; :: kürzt eine Nullfolge (nur einmal pro Adresse).",
+    "erklaerungLang": "IPv6-Adressen sind 128 Bit lang und werden hexadezimal in acht Blöcken geschrieben.\n• 128 Bit = acht Gruppen zu je vier Hexziffern (je 16 Bit), durch Doppelpunkte getrennt (z. B. 2001:0db8:85a3:0000:0000:8a2e:0370:7334).\n• Vereinfachung mit :: (einmalig für längere Nullreihen): 2001:db8:85a3::8a2e:370:7334.\n• Link-Local-Adressen (fe80::/10) werden auf jeder IPv6-Schnittstelle automatisch erzeugt, auch ohne DHCP; sie gelten nur im lokalen Subnetz.\nMerke: IPv6 = 128 Bit hexadezimal; :: kürzt eine Nullfolge (nur einmal pro Adresse).",
     "verweis": "Modul 04, Abschnitt 4.1 – IPv6 und Link-Local-Adressen"
   },
   {
     "id": "M04-105",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.01 IPv4 private Bereiche"
+    },
     "modul": "M04",
     "thema": "IP-Adressierung",
     "gebiet": "A3",
@@ -2105,15 +2450,20 @@
   {
     "id": "M04-106",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
     "typ": "freitext",
     "schwierigkeit": 3,
-    "frage": "Führen Sie einen Schreibtischtest für folgendes Pseudoprogramm durch und geben Sie die Ausgabe an:\n\nEingabe: x = 10\nSOLANGE x > 2:\n  x = x - 3\n  Ausgabe: x\nENDE SOLANGE\nAusgabe: \"Finale Wert: \" + x",
-    "musterloesung": "Schreibtischtest:\n| Iteration | x (Anfang) | x > 2? | x := x-3 | x (Ende) | Ausgabe |\n|---|---|---|---|---|---|\n| Start | 10 | - | - | 10 | - |\n| 1 | 10 | JA | 10-3 | 7 | \"7\" |\n| 2 | 7 | JA | 7-3 | 4 | \"4\" |\n| 3 | 4 | JA | 4-3 | 1 | \"1\" |\n| 4 | 1 | NEIN | - | 1 | Schleife endet |\n| Ende | - | - | - | 1 | \"Finale Wert: 1\" |\n\nGESAMT-AUSGABE:\n7\n4\n1\nFinale Wert: 1",
-    "erklaerungKurz": "Die while-Schleife läuft solange x > 2. Start: x=10. Iteration 1: 10-3=7 (>2, Ausgabe 7). Iteration 2: 7-3=4 (>2, Ausgabe 4). Iteration 3: 4-3=1 (nicht >2, Schleife endet). Finale Wert: 1.",
-    "erklaerungLang": "Der Schreibtischtest verfolgt manuell, wie sich x verändert; da die while-Schleife kopfgesteuert ist, wird x > 2 VOR jeder Iteration geprüft.\n• Iteration 1: x=10, 10>2 ja → x:=10-3=7, Ausgabe 7.\n• Iteration 2: x=7, 7>2 ja → x:=7-3=4, Ausgabe 4.\n• Iteration 3: x=4, 4>2 ja → x:=4-3=1, Ausgabe 1.\n• Iteration 4: x=1, 1>2 nein → Schleife endet. Finale Ausgabe: \"Finale Wert: 1\".\nMerke: Bei einer kopfgesteuerten while-Schleife entscheidet die Prüfung VOR dem Rumpf, ob noch ein Durchlauf folgt.",
+    "frage": "Führen Sie einen Schreibtischtest für folgendes Pseudoprogramm durch und geben Sie die Ausgabe an:\n\nEingabe: x = 10\nSOLANGE x > 2:\n  x = x - 3\n  Ausgabe: x\nENDE SOLANGE\nAusgabe: \"Finaler Wert: \" + x",
+    "musterloesung": "Schreibtischtest:\n| Iteration | x (Anfang) | x > 2? | x := x-3 | x (Ende) | Ausgabe |\n|---|---|---|---|---|---|\n| Start | 10 | - | - | 10 | - |\n| 1 | 10 | JA | 10-3 | 7 | \"7\" |\n| 2 | 7 | JA | 7-3 | 4 | \"4\" |\n| 3 | 4 | JA | 4-3 | 1 | \"1\" |\n| 4 | 1 | NEIN | - | 1 | Schleife endet |\n| Ende | - | - | - | 1 | \"Finaler Wert: 1\" |\n\nGESAMT-AUSGABE:\n7\n4\n1\nFinaler Wert: 1",
+    "erklaerungKurz": "Die while-Schleife läuft solange x > 2. Start: x=10. Iteration 1: 10-3=7 (>2, Ausgabe 7). Iteration 2: 7-3=4 (>2, Ausgabe 4). Iteration 3: 4-3=1 (Ausgabe 1); danach ist 1 > 2 falsch, die Schleife endet. Finaler Wert: 1.",
+    "erklaerungLang": "Der Schreibtischtest verfolgt manuell, wie sich x verändert; da die while-Schleife kopfgesteuert ist, wird x > 2 VOR jeder Iteration geprüft.\n• Iteration 1: x=10, 10>2 ja → x:=10-3=7, Ausgabe 7.\n• Iteration 2: x=7, 7>2 ja → x:=7-3=4, Ausgabe 4.\n• Iteration 3: x=4, 4>2 ja → x:=4-3=1, Ausgabe 1.\n• Iteration 4: x=1, 1>2 nein → Schleife endet. Finale Ausgabe: \"Finaler Wert: 1\".\nMerke: Bei einer kopfgesteuerten while-Schleife entscheidet die Prüfung VOR dem Rumpf, ob noch ein Durchlauf folgt.",
     "verweis": "Modul 04, Abschnitt 4.7: Schreibtischtest und while-Schleifen",
     "schluesselbegriffe": {
       "pflicht": [
@@ -2129,7 +2479,7 @@
         "1"
       ],
       "kuer": [
-        "Finale Wert",
+        "Finaler Wert",
         "Iteration",
         "Schleife",
         "Ausgabe"
@@ -2139,6 +2489,11 @@
   {
     "id": "M04-107",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 Kontrollstrukturen"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -2165,6 +2520,11 @@
   {
     "id": "M04-108",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 Datentypen"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -2203,6 +2563,11 @@
   {
     "id": "M04-109",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Klassendiagramm"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -2229,6 +2594,11 @@
   {
     "id": "M04-110",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Klassendiagramm"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -2271,6 +2641,11 @@
   {
     "id": "M04-111",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Use Case"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -2291,21 +2666,26 @@
       "extend ist optional."
     ],
     "erklaerungKurz": "<<include>> signalisiert obligatorische Abhängigkeit (wird immer ausgeführt). <<extend>> signalisiert optionale Abhängigkeit (kann ausgeführt werden).",
-    "erklaerungLang": "Im Use-Case-Diagramm (UML) unterscheiden sich include und extend in der Stärke der Abhängigkeit.\n• include (volles Dreieck bzw. <<include>>): starke, obligatorische Abhängigkeit – der eingebundene Use-Case wird IMMER mit dem Basis-Use-Case ausgeführt. Beispiel: \"Geld abheben\" include \"PIN prüfen\" – ohne PIN-Prüfung kein Geldabheben (PIN = Personal Identification Number, persönliche Identifikationsnummer).\n• extend (gestrichelt, <<extend>>): schwache, optionale Abhängigkeit – der erweiternde Use-Case KANN, muss aber nicht ausgeführt werden. Beispiel: \"Geld abheben\" extend \"Kontoauszug drucken\" – Geldabheben geht auch ohne Auszug.\nMerke: include = immer (Pflicht), extend = optional (Kann).",
+    "erklaerungLang": "Im Use-Case-Diagramm (UML) unterscheiden sich include und extend in der Stärke der Abhängigkeit.\n• include (gestrichelter Pfeil mit <<include>>): starke, obligatorische Abhängigkeit – der eingebundene Use-Case wird IMMER mit dem Basis-Use-Case ausgeführt. Beispiel: \"Geld abheben\" include \"PIN prüfen\" – ohne PIN-Prüfung kein Geldabheben (PIN = Personal Identification Number, persönliche Identifikationsnummer).\n• extend (gestrichelt, <<extend>>): schwache, optionale Abhängigkeit – der erweiternde Use-Case KANN, muss aber nicht ausgeführt werden. Beispiel: \"Kontoauszug drucken\" erweitert (<<extend>>) \"Geld abheben\" – der Pfeil zeigt vom erweiternden Fall zum Basisfall; Geldabheben geht auch ohne Auszug.\nMerke: include = immer (Pflicht), extend = optional (Kann).",
     "verweis": "Modul 04, Abschnitt 4.7: UML-Use-Case-Diagramm"
   },
   {
     "id": "M04-112",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.05 VPN"
+    },
     "modul": "M04",
     "thema": "WLAN & VPN",
     "gebiet": "A3",
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: VPN (Virtual Private Network)",
-    "musterloesung": "Ein VPN (Virtual Private Network) ist ein Netzwerk-Tunnel, der Datenverkehr verschlüsselt und über unsichere Netze (z. B. das öffentliche Internet oder öffentliches WLAN) leitet. Zweck: Sicherheit und Vertraulichkeit. Anwendung: Remote-Mitarbeiter verbinden sich vom Homeoffice ins Unternehmensnetze, ohne dass Daten abgefangen werden können. Implementierung: OpenVPN, WireGuard, IPsec. Effekt: Der User sieht sich im Unternehmensnetze, obwohl physisch weit entfernt.",
+    "musterloesung": "Ein VPN (Virtual Private Network) ist ein Netzwerk-Tunnel, der Datenverkehr verschlüsselt und über unsichere Netze (z. B. das öffentliche Internet oder öffentliches WLAN) leitet. Zweck: Sicherheit und Vertraulichkeit. Anwendung: Remote-Mitarbeiter verbinden sich vom Homeoffice ins Unternehmensnetz, ohne dass Daten abgefangen werden können. Implementierung: OpenVPN, WireGuard, IPsec. Effekt: Der User sieht sich im Unternehmensnetz, obwohl physisch weit entfernt.",
     "erklaerungKurz": "VPN verschlüsselt und tunnelt Daten über unsichere Netze für sichere Remote-Verbindungen.",
-    "erklaerungLang": "Ein VPN baut eine verschlüsselte Verbindung (Tunnel) über ein unsicheres Netz auf (VPN = Virtual Private Network).\n• Der Client (z. B. Laptop im Homeoffice) stellt eine verschlüsselte Verbindung zu einem VPN-Gateway (Router/Server im Unternehmen) her.\n• Alle Daten laufen verschlüsselt durch den Tunnel; für Außenstehende ist nicht erkennbar, welche Daten übertragen werden.\n• Das schützt vor Man-in-the-Middle-Angriffen in öffentlichen WLANs.\n• Standard-Protokolle: OpenVPN (offen, kostenlos), WireGuard (modern, schnell), IPsec (Unternehmensstandard).\nMerke: Ein VPN verschlüsselt den Transportweg (Tunnel), nicht die Inhalte selbst.",
+    "erklaerungLang": "Ein VPN baut eine verschlüsselte Verbindung (Tunnel) über ein unsicheres Netz auf (VPN = Virtual Private Network).\n• Der Client (z. B. Laptop im Homeoffice) stellt eine verschlüsselte Verbindung zu einem VPN-Gateway (Router/Server im Unternehmen) her.\n• Alle Daten laufen verschlüsselt durch den Tunnel; für Außenstehende ist nicht erkennbar, welche Daten übertragen werden.\n• Das schützt vor Man-in-the-Middle-Angriffen in öffentlichen WLANs.\n• Standard-Protokolle: OpenVPN (offen, kostenlos), WireGuard (modern, schnell), IPsec (Unternehmensstandard).\nMerke: Ein VPN verschlüsselt die Daten auf dem Weg durch das unsichere Netz; hinter dem VPN-Gateway laufen sie wieder unverschlüsselt.",
     "verweis": "Modul 04, Abschnitt 4.5: VPN und sichere Fernzugriffe",
     "schluesselbegriffe": {
       "pflicht": [
@@ -2334,6 +2714,11 @@
   {
     "id": "M04-113",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.03 IDE"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -2372,16 +2757,21 @@
   {
     "id": "M04-114",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.03 Open Source/proprietär"
+    },
     "modul": "M04",
     "thema": "Lizenzen & Urheberrecht",
     "gebiet": "A2",
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Für die Kastenholz Armaturenwerk GmbH, ein mittelständisches Fertigungsunternehmen mit 150 Mitarbeitern, sollen Vorteile und Nachteile einer Open-Source-ERP-Lösung (z. B. Odoo auf Linux) vs. einer proprietären Lösung (z. B. SAP) untersucht werden. Nennen Sie je 2 VORTEILE und 2 NACHTEILE für beide Optionen.",
-    "musterloesung": "OPEN SOURCE (Odoo auf Linux):\nVORTEILE:\n1. Kostenersparnis — Keine Lizenzgebühren, nur Hosting/Support kosten.\n2. Flexibilität/Anpassbarkeit — Quellcode ist offen, Module können selbst entwickelt werden.\n\nNACHTEILE:\n1. Geringerer professioneller Support — Community-basiert, zeitlich verzögert.\n2. Implementierungsaufwand — Oft mehr Eigenentwicklung nötig, längere Go-Live.\n\nPROPRIETÄR (SAP):\nVORTEILE:\n1. Standardisierte Best Practices — Bewährte Prozesslogik für Fertigungsbetriebe.\n2. Professioneller Support — 24/7 Hotline, schnelle Bugfixes, Sicherheitsupdates.\n\nNACHTEILE:\n1. Hohe Lizenzkosten — Millionenbudget für Lizenzen, oft Consulting-Gebühren.\n2. Weniger flexibel — Anpassungen sind teuer und zeitintensiv, Vendor Lock-in.",
+    "musterloesung": "OPEN SOURCE (Odoo auf Linux):\nVORTEILE:\n1. Kostenersparnis — Keine Lizenzgebühren, nur Hosting/Support kosten.\n2. Flexibilität/Anpassbarkeit — Quellcode ist offen, Module können selbst entwickelt werden.\n\nNACHTEILE:\n1. Geringerer professioneller Support — Community-basiert, zeitlich verzögert.\n2. Implementierungsaufwand — Oft mehr Eigenentwicklung nötig, längere Go-Live.\n\nPROPRIETÄR (SAP):\nVORTEILE:\n1. Standardisierte Best Practices — Bewährte Prozesslogik für Fertigungsbetriebe.\n2. Professioneller Support — 24/7 Hotline, schnelle Bugfixes, Sicherheitsupdates.\n\nNACHTEILE:\n1. Hohe Lizenzkosten — dazu oft Beratungs- und Consulting-Gebühren.\n2. Weniger flexibel — Anpassungen sind teuer und zeitintensiv, Vendor Lock-in.",
     "erklaerungKurz": "Open Source: kostengünstig, flexibel, aber weniger Support. Proprietär: teuer, stabil, standardisiert.",
     "erklaerungLang": "Open Source lohnt sich mit eigenem technischem Personal, proprietäre Lösungen bei Standardprozessen und kritischem Support.\n• Open Source (Odoo, Dolibarr) ist ideal, wenn technisches Personal vorhanden ist – die Kostenersparnis ist beachtlich.\n• Proprietär (SAP, Oracle) ist besser, wenn Standardprozesse ausreichen und der Support kritisch ist (Produktionsausfallrisiko).\n• Kastenholz-Spezifika: Die Metallfertigungsprozesse sind komplex, aber oft standardisierbar.\n• Open Source könnte mit einer guten Implementierungspartnerschaft ausreichen; SAP böte schnellere Best Practices, aber hohe Kosten.\n• Auch eine Zwischenlösung ist denkbar: das quelloffene ERP als Basis, ergänzt um zugekaufte Zusatzmodule und einen Wartungsvertrag mit einem Implementierungspartner.\nMerke: Für ein KMU (kleines oder mittleres Unternehmen) wie Kastenholz ist die Wahl entscheidend – sie hängt vor allem am eigenen technischen Personal.",
-    "verweis": "Modul 04, Abschnitt 4.3: Open Source vs. proprietäre Software — Kastenholz Armaturenwerk GmbH Fallstudie",
+    "verweis": "Modul 04, Abschnitt 4.3: Open Source vs. proprietäre Software",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -2412,6 +2802,11 @@
   {
     "id": "M04-115",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.03 Betriebssysteme"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -2438,6 +2833,11 @@
   {
     "id": "M04-116",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 BS-Installation/Partitionierung"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -2464,6 +2864,11 @@
   {
     "id": "M04-117",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Lasten-/Pflichtenheft"
+    },
     "modul": "M04",
     "thema": "Praxisszenarien",
     "gebiet": "A3",
@@ -2483,23 +2888,28 @@
       "Beide Dokumente sind wichtig: Das Lastenheft nennt die Anforderungen, das Pflichtenheft die Lösung.",
       "Sie unterscheiden sich deutlich in Inhalt und Ersteller."
     ],
-    "erklaerungKurz": "Duevelsbeck erstellt das Lastenheft (WAS brauchen wir?), der Dienstleister antwortet mit Pflichtenheft (WIE setzen wir um?).",
+    "erklaerungKurz": "Düvelsbeck erstellt das Lastenheft (WAS brauchen wir?), der Dienstleister antwortet mit Pflichtenheft (WIE setzen wir um?).",
     "erklaerungLang": "Zuerst entsteht das Lastenheft des Auftraggebers, danach das Pflichtenheft des Dienstleisters.\n• Die Geschäftsführung beschreibt im Lastenheft: \"Wir brauchen ein ERP, das Lagerbestände, Aufträge und Buchhaltung verwaltet. Budget: 50.000 EUR, Zeitrahmen: zweites Quartal des Folgejahres.\" (ERP = Enterprise Resource Planning, Planung der Unternehmensressourcen)\n• Der Dienstleister liest das Lastenheft und erstellt daraus das Pflichtenheft: \"Wir implementieren SAP S/4HANA mit den Modulen Materialwirtschaft, Verkauf, Finanzen. Infrastruktur: Server vor Ort, 5 User-Lizenzen, 3 Monate Implementierung, Kosten 45.000 EUR, Go-Live drei Monate nach Auftragserteilung.\"\n• Das Lastenheft nennt Bedarf und Budget, das Pflichtenheft Technik, Mengen, Dauer und Preis.\nMerke: Das Pflichtenheft ist Vertragsbestandteil und bindend.",
     "verweis": "Modul 04, Abschnitt 4.1: Lastenheft vs. Pflichtenheft"
   },
   {
     "id": "M04-118",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 3,
+      "grund": "ZPA 2024: T1-04.05 IP-Adressen / T2 Z. 1360–1440 Subnetting"
+    },
     "modul": "M04",
     "thema": "Praxisszenarien",
     "gebiet": "A3",
     "typ": "freitext",
     "schwierigkeit": 4,
-    "frage": "Die Wenninghoff Kunststoffspritzguss GmbH betreibt einen 50-köpfigen Maschinenpark. Ein neuer Maschinencontroller wird mit IP-Adresse aus dem Netz 192.168.100.0/24 verwaltet. IT-Abteilung plant die Infrastruktur: Das Netz soll in 4 Subnetze aufgeteilt werden — eines für den Maschinenpark, eines für Büro-PCs, eines für Drucker, eines als Reserve. Berechnen Sie: (1) Das neue Präfix, (2) die Anzahl nutzbarer Hosts pro Subnetz, (3) die vier Subnetzadressen und deren Broadcast-Adressen.",
+    "frage": "Die Wenninghoff Kunststoffspritzguss GmbH betreibt einen Maschinenpark mit 50 Maschinen. Ein neuer Maschinencontroller wird mit IP-Adresse aus dem Netz 192.168.100.0/24 verwaltet. IT-Abteilung plant die Infrastruktur: Das Netz soll in 4 Subnetze aufgeteilt werden — eines für den Maschinenpark, eines für Büro-PCs, eines für Drucker, eines als Reserve. Berechnen Sie: (1) Das neue Präfix, (2) die Anzahl nutzbarer Hosts pro Subnetz, (3) die vier Subnetzadressen und deren Broadcast-Adressen.",
     "musterloesung": "BERECHNUNG:\n192.168.100.0/24 in 4 Subnetze:\n\n(1) PRÄFIX:\n256 Adressen ÷ 4 = 64 Adressen pro Subnetz.\n2^6 = 64, also 6 Bits für Hosts.\nPräfix: 32 - 6 = /26\n→ Neues Präfix: /26\n\n(2) NUTZBARE HOSTS PRO SUBNETZ:\n64 Adressen - 2 (Netz + Broadcast) = 62 nutzbare Host-Adressen\n→ 62 Hosts pro Subnetz\n\n(3) VIER SUBNETZADRESSEN UND BROADCAST:\nBlockgröße: 64, Startpunkt: .0\n\nSubnetz 1 (Maschinenpark):\n  Netzadresse: 192.168.100.0/26\n  Broadcast: 192.168.100.63\n  Nutzbare Hosts: 192.168.100.1 – 192.168.100.62\n\nSubnetz 2 (Büro-PCs):\n  Netzadresse: 192.168.100.64/26\n  Broadcast: 192.168.100.127\n  Nutzbare Hosts: 192.168.100.65 – 192.168.100.126\n\nSubnetz 3 (Drucker):\n  Netzadresse: 192.168.100.128/26\n  Broadcast: 192.168.100.191\n  Nutzbare Hosts: 192.168.100.129 – 192.168.100.190\n\nSubnetz 4 (Reserve):\n  Netzadresse: 192.168.100.192/26\n  Broadcast: 192.168.100.255\n  Nutzbare Hosts: 192.168.100.193 – 192.168.100.254",
     "erklaerungKurz": "/24 mit 256 Adressen ÷ 4 = 64 Adressen pro Subnetz = /26. Pro Subnetz: 62 nutzbare Hosts. Vier Subnetze: .0–.63, .64–.127, .128–.191, .192–.255.",
     "erklaerungLang": "Die Subnetz-Aufteilung läuft immer über dieselben vier Schritte: Blockgröße, Bits, Netzadressen, Broadcast.\n• Blockgröße: 256 ÷ 4 = 64 Adressen je Subnetz.\n• Bits: 2^6=64, also Hostbits=6 und Netzpräfix=32-6=26.\n• Netzadressen mit Blockgröße 64: 0×64=0, 1×64=64, 2×64=128, 3×64=192.\n• Broadcast: Netzadr. + 63, das ist die letzte Adresse des Blocks.\nMerke: Zuerst die Blockgröße bestimmen – alles Weitere ergibt sich daraus. Das Vorgehen ist praxisnah für die Infrastrukturplanung.",
-    "verweis": "Modul 04, Abschnitt 4.1 – Subnetting: Praxisszenario Wenninghoff Kunststoffspritzguss GmbH",
+    "verweis": "Modul 04, Abschnitt 4.1 – Subnetting",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -2524,6 +2934,11 @@
   {
     "id": "M04-119",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Aktivitätsdiagramm"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -2552,6 +2967,11 @@
   {
     "id": "M04-120",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.04 Lizenzarten/EULA, T1-04.03 Open Source"
+    },
     "modul": "M04",
     "thema": "Praxisszenarien",
     "gebiet": "A3",
@@ -2573,11 +2993,16 @@
     ],
     "erklaerungKurz": "Microsoft 365-Lizenzen laufen monatlich oder jährlich und enden mit der Kündigung. LibreOffice steht unter MPL 2.0 / LGPLv3: Eine Offenlegungspflicht entsteht erst beim Weitergeben veränderter Software – reines Nutzen im Betrieb löst sie nicht aus. Rechtlich unproblematisch.",
     "erklaerungLang": "Bei der Migration sind drei Dinge zu klären: die Kündbarkeit des Abos, die Open-Source-Lizenz und die Dateikompatibilität.\n• EULA/Lizenzaspekt: Microsoft 365 Enterprise ist eine Subskription (Abo-Lizenz). Sie endet mit dem Ablauf der vereinbarten Laufzeit – bei einem Jahresvertrag zum Laufzeitende, bei monatlicher Laufzeit zum Monatsende. Der Wechsel ist zulässig, die vereinbarte Kündigungsfrist ist aber einzuhalten (EULA = End User License Agreement, Endnutzer-Lizenzvertrag). Ein Abo ist etwas anderes als Pay-per-Use: Beim Abo steht der Betrag je Zeitraum fest, bei Pay-per-Use richtet er sich nach der tatsächlichen Nutzung, etwa nach Rechenzeit oder Zahl der Transaktionen.\n• LibreOffice-Lizenz: LGPL (Lesser General Public License) – der Quellcode ist offen, die Lizenz aber weniger restriktiv als die GPL (General Public License). Sassenhagen darf LibreOffice frei nutzen und sogar anpassen, ohne Änderungen zu veröffentlichen.\n• Datenaspekt: Die vorhandenen Visio-Zeichnungen müssen konvertiert werden (*.vsdx bzw. *.vsd zu *.odg) und nach der Umwandlung geprüft werden.\n• LibreOffice Draw bietet einen Visio-Importfilter, aber keine 100% Kompatibilität – Tests sind erforderlich.\nMerke: Rechtlich ist die Migration unproblematisch, praktisch braucht es Konvertierung und Schulung.",
-    "verweis": "Modul 04, Abschnitt 4.4: Lizenzmodelle und EULA — Sassenhagen Planungsbüro GmbH Migration"
+    "verweis": "Modul 04, Abschnitt 4.4: Lizenzmodelle und EULA"
   },
   {
     "id": "M04-121",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 IP-Adressen"
+    },
     "modul": "M04",
     "thema": "IP-Adressierung",
     "gebiet": "A3",
@@ -2613,6 +3038,11 @@
   {
     "id": "M04-200",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 Sichtbarkeit"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -2647,6 +3077,11 @@
   {
     "id": "M04-201",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Pflichtenheft"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
@@ -2655,7 +3090,7 @@
     "frage": "Welches Dokument ist Vertragsbestandteil zwischen Auftraggeber und Auftragnehmer, und wer erstellt es?",
     "optionen": [
       "Das Lastenheft — erstellt vom Auftraggeber (Kunde). Es enthält die Anforderungen und dient als Grundlage für die Angebote der Anbieter.",
-      "Das Pflichtenheft — erstellt vom Auftragnehmer (Dienstleister, Entwickler). Es ist bindend und Basis für Kostenestimation und Projektplan.",
+      "Das Pflichtenheft — erstellt vom Auftragnehmer (Dienstleister, Entwickler). Es ist bindend und Basis für Kostenschätzung und Projektplan.",
       "Beide Dokumente sind gleichwertig und werden gemeinsam zum Vertragsbestandteil erklärt; eine Rangfolge gibt es nicht, im Streitfall gilt das jüngere.",
       "Keines der beiden ist Vertragsbestandteil; verbindlich ist allein der mündlich erteilte Auftrag des Kunden."
     ],
@@ -2667,12 +3102,17 @@
       "Schriftlichkeit ist in Projekten kritisch; mündliche Absprachen führen zu Konflikten."
     ],
     "erklaerungKurz": "Pflichtenheft ist der Vertragsbestandteil und wird vom Auftragnehmer auf Basis des Lastenhefts erstellt.",
-    "erklaerungLang": "Vertragsbestandteil ist das Pflichtenheft – erstellt vom Auftragnehmer, unterschrieben vom Auftraggeber.\n• Zuerst schreibt die Nordhorner-Geschäftsführung das Lastenheft (WAS): ‚Wir brauchen ein ERP-System für Lagerverwaltung, Auftragsmanagement und Finanzbuchhaltung.' (ERP = Enterprise Resource Planning, Planung der Unternehmensressourcen)\n• Dann liest ein IT-Dienstleister das Lastenheft und antwortet mit dem Pflichtenheft (WIE): ‚Wir implementieren SAP S/4HANA mit den genannten Modulen. Infrastruktur: Cloudgehostet bei AWS. Zeitrahmen: 6 Monate. Kosten: 75.000 EUR.' (AWS = Amazon Web Services, ein Cloud-Anbieter)\n• Nordhorner unterschreibt das Pflichtenheft – erst dadurch wird es Vertragsbestandteil.\n• Weicht die Implementierung vom Pflichtenheft ab, führt das zu Nachbesserungen oder Schadensersatz.\nMerke: Das Lastenheft bleibt Referenzdokument, ist aber nicht direkt bindend – bindend ist das Pflichtenheft.",
+    "erklaerungLang": "Vertragsbestandteil ist das Pflichtenheft – erstellt vom Auftragnehmer, unterschrieben vom Auftraggeber.\n• Zuerst schreibt die Geschäftsführung des Kunden das Lastenheft (WAS): ‚Wir brauchen ein ERP-System für Lagerverwaltung, Auftragsmanagement und Finanzbuchhaltung.' (ERP = Enterprise Resource Planning, Planung der Unternehmensressourcen)\n• Dann liest ein IT-Dienstleister das Lastenheft und antwortet mit dem Pflichtenheft (WIE): ‚Wir implementieren SAP S/4HANA mit den genannten Modulen. Infrastruktur: Cloudgehostet bei AWS. Zeitrahmen: 6 Monate. Kosten: 75.000 EUR.' (AWS = Amazon Web Services, ein Cloud-Anbieter)\n• Der Kunde unterschreibt das Pflichtenheft – erst dadurch wird es Vertragsbestandteil.\n• Weicht die Implementierung vom Pflichtenheft ab, führt das zu Nachbesserungen oder Schadensersatz.\nMerke: Das Lastenheft bleibt Referenzdokument, ist aber nicht direkt bindend – bindend ist das Pflichtenheft.",
     "verweis": "Modul 04, Abschnitt 4.1 – Lastenheft und Pflichtenheft"
   },
   {
     "id": "M04-202",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Lasten-/Pflichtenheft"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
@@ -2715,6 +3155,11 @@
   {
     "id": "M04-203",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 ping/nslookup"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -2741,6 +3186,11 @@
   {
     "id": "M04-204",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Konsolenbefehle"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -2753,8 +3203,8 @@
         "Zeigt die eigene IP-Adresse, Subnetzmaske, Gateway, DHCP-Status"
       ],
       [
-        "ping <IP oder Domain>",
-        "Prüft lokale Netzwerk-Erreichbarkeit (Antwort innerhalb von Millisekunden?)"
+        "ping 127.0.0.1",
+        "Prüft den eigenen TCP/IP-Stack (Loopback)"
       ],
       [
         "ping <Gateway-IP>",
@@ -2777,12 +3227,17 @@
       "Zeigt die ARP-Tabelle (IP → MAC) des eigenen Rechners"
     ],
     "erklaerungKurz": "Diagnose-Kommandos strukturiert: Eigene Config → lokaler Gateway → Internet → DNS → Route.",
-    "erklaerungLang": "Netzwerk-Troubleshooting folgt einer festen Hierarchie – von der eigenen Konfiguration nach außen.\n• ipconfig: Bin ich selbst korrekt konfiguriert?\n• ping Gateway: Erreiche ich das LAN?\n• ping 8.8.8.8: Funktioniert das Internet?\n• nslookup: Kann der DNS-Server auflösen?\n• tracert: Wo genau stockt der Weg?\n• Diese Abfolge geht systematisch durch die unteren OSI-Schichten 1–3 (OSI = Open Systems Interconnection, Schichtenmodell).\nMerke: Systematisch von innen nach außen prüfen spart Zeit gegenüber wildem Ausprobieren.",
+    "erklaerungLang": "Netzwerk-Troubleshooting folgt einer festen Hierarchie – von der eigenen Konfiguration nach außen.\n• ipconfig: Bin ich selbst korrekt konfiguriert?\n• ping 127.0.0.1: Funktioniert der eigene TCP/IP-Stack?\n• ping Gateway: Erreiche ich das LAN?\n• ping 8.8.8.8: Funktioniert das Internet?\n• nslookup: Kann der DNS-Server auflösen?\n• tracert: Wo genau stockt der Weg?\n• Diese Abfolge geht systematisch von Schicht 1 bis zur Namensauflösung (Schichten nach dem OSI-Modell; OSI = Open Systems Interconnection).\nMerke: Systematisch von innen nach außen prüfen spart Zeit gegenüber wildem Ausprobieren.",
     "verweis": "Modul 04, Abschnitt 4.5 – Netzwerk-Troubleshooting-Kommandos"
   },
   {
     "id": "M04-205",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1113–1175 Schlüssel"
+    },
     "modul": "M04",
     "thema": "ER-Modell & Datenbanken",
     "gebiet": "B1",
@@ -2809,6 +3264,11 @@
   {
     "id": "M04-206",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1113–1175 ER/Kardinalitäten"
+    },
     "modul": "M04",
     "thema": "ER-Modell & Datenbanken",
     "gebiet": "B1",
@@ -2847,6 +3307,11 @@
   {
     "id": "M04-207",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 DHCP"
+    },
     "modul": "M04",
     "thema": "DHCP & Netzwerkdienste",
     "gebiet": "A3",
@@ -2873,6 +3338,11 @@
   {
     "id": "M04-208",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Klassendiagramm"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -2899,6 +3369,11 @@
   {
     "id": "M04-209",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Klassendiagramm"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -2918,13 +3393,18 @@
       "Abstrakt bedeutet nicht Sichtbarkeit private; abstrakte Klassen können public/protected-Member haben.",
       "Abstrakte Klassen dürfen Attribute besitzen."
     ],
-    "erklaerungKurz": "Kursiver Name mit {abstract}: Die Klasse kann nicht instanziiert werden und enthält mindestens eine abstrakte Methode.",
-    "erklaerungLang": "Die abstrakte Klasse ist eine unvollständige Oberklasse: Sie sammelt das Gemeinsame, überlässt das Besondere aber ihren Unterklassen.\n• Kennzeichnung in der UML: Klassenname kursiv, zusätzlich der Eigenschaftswert {abstract}.\n• Sie enthält mindestens eine abstrakte Methode, also einen Methodenkopf ohne Rumpf.\n• Weil dieser Rumpf fehlt, lässt sich kein Objekt von ihr erzeugen – instanziiert wird immer eine abgeleitete Klasse.\n• Unterschied zur Schnittstelle (<<interface>>): Die abstrakte Klasse darf auch fertige Methoden und Attribute mitbringen, die Schnittstelle schreibt nur Methodenköpfe vor.\nMerke: Kursiv und {abstract} heißt: Bauplan ja, Objekt nein.",
+    "erklaerungKurz": "Kursiver Name mit {abstract}: Die Klasse kann nicht instanziiert werden; sie kann abstrakte Methoden (Kopf ohne Rumpf) enthalten.",
+    "erklaerungLang": "Die abstrakte Klasse ist eine unvollständige Oberklasse: Sie sammelt das Gemeinsame, überlässt das Besondere aber ihren Unterklassen.\n• Kennzeichnung in der UML: Klassenname kursiv, zusätzlich der Eigenschaftswert {abstract}.\n• Sie kann abstrakte Methoden enthalten, also Methodenköpfe ohne Rumpf; umgekehrt muss jede Klasse mit einer abstrakten Methode selbst abstrakt sein.\n• Von ihr lässt sich kein Objekt erzeugen, weil sie als {abstract} gekennzeichnet ist – instanziiert wird immer eine abgeleitete Klasse.\n• Unterschied zur Schnittstelle (<<interface>>): Die abstrakte Klasse darf auch fertige Methoden und Attribute mitbringen, die Schnittstelle schreibt nur Methodenköpfe vor.\nMerke: Kursiv und {abstract} heißt: Bauplan ja, Objekt nein.",
     "verweis": "Modul 04, Abschnitt 4.7: UML-Klassendiagramm, abstrakte Klassen und Schnittstellen"
   },
   {
     "id": "M04-210",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Klassendiagramm"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -2967,6 +3447,11 @@
   {
     "id": "M04-211",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Klassendiagramm"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -2993,6 +3478,11 @@
   {
     "id": "M04-212",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Klassendiagramm"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -3033,6 +3523,11 @@
   {
     "id": "M04-213",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 Skriptsprachen"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -3067,6 +3562,11 @@
   {
     "id": "M04-214",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 Compiler/Interpreter"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -3093,6 +3593,11 @@
   {
     "id": "M04-215",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.06 Skriptsprachen"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -3112,13 +3617,18 @@
       "C++ müsste erst kompiliert und dann verteilt werden. Für eine wiederkehrende Wartungsaufgabe ist das unverhältnismäßig.",
       "SQL fragt Daten aus einer Datenbank ab. Dateien im Betriebssystem erreicht sie nicht."
     ],
-    "erklaerungKurz": "Wiederkehrende Wartungsaufgaben auf Windows automatisiert man mit PowerShell – der Windows-Gegenstück zum Shell-Skript unter Linux.",
+    "erklaerungKurz": "Wiederkehrende Wartungsaufgaben auf Windows automatisiert man mit PowerShell – das Windows-Gegenstück zum Shell-Skript unter Linux.",
     "erklaerungLang": "Die Wahl der Sprache folgt aus zwei Fragen: Welches Betriebssystem, und wird die Aufgabe wiederholt?\n• Wiederkehrende Wartung spricht für eine Skriptsprache: kein Übersetzungslauf, keine Verteilung einer ausführbaren Datei, Änderungen wirken sofort.\n• Windows spricht für PowerShell; unter Linux oder Unix wäre es ein Shell-Skript in Bash.\n• Python wäre ebenfalls möglich, setzt aber einen installierten Interpreter voraus – PowerShell bringt Windows mit.\n• Eine kompilierte Sprache wie C++ lohnt sich, wenn Geschwindigkeit oder systemnaher Zugriff zählen, nicht bei einem nächtlichen Aufräumlauf.\nMerke: Wiederkehrende Wartung heißt Skriptsprache – unter Windows PowerShell, unter Linux Bash.",
     "verweis": "Modul 04, Abschnitt 4.6: Skriptsprachen"
   },
   {
     "id": "M04-216",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 Skriptsprachen"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -3161,6 +3671,11 @@
   {
     "id": "M04-217",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 Compiler/Linker/Interpreter"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -3195,6 +3710,11 @@
   {
     "id": "M04-218",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 Compiler/Linker"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -3221,6 +3741,11 @@
   {
     "id": "M04-219",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 Bibliotheken/Frameworks"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -3247,6 +3772,11 @@
   {
     "id": "M04-220",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 Bibliotheken/Frameworks"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -3289,6 +3819,11 @@
   {
     "id": "M04-221",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Bildschirmmasken"
+    },
     "modul": "M04",
     "thema": "GUI-Entwurf & Software-Ergonomie",
     "gebiet": "A3",
@@ -3315,6 +3850,11 @@
   {
     "id": "M04-222",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 prozedural/OOP"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -3341,6 +3881,11 @@
   {
     "id": "M04-223",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 prozedural/OOP"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -3369,12 +3914,17 @@
       "Objektorientierung kapselt Daten in Objekten statt globaler Variablen."
     ],
     "erklaerungKurz": "Objektorientiert heißt: Klassen beschreiben Attribute und Methoden, Objekte sind ihre Instanzen. Der Fokus liegt auf dem WAS statt auf dem WIE; Modularität und Wiederverwendung machen große Projekte wartbar.",
-    "erklaerungLang": "Die drei richtigen Aussagen sind genau die Merkmale, an denen die Prüfung die Herangehensweise erkennt.\n• Klasse und Objekt: Die Klasse ist der Bauplan mit Attributen (Daten) und Methoden (Verhalten), das Objekt die daraus erzeugte Instanz.\n• WAS statt WIE: Prozedural beschreibt den Ablauf, objektorientiert die Objekte – deshalb heißt es Herangehensweise und nicht Sprache.\n• Modularität und Wiederverwendung: Sie sind der Grund, warum große Projekte objektorientiert entwickelt werden – die prozedurale Code-Wiederholung entfällt.\n• Nicht zutreffend: der reine Schritt-für-Schritt-Ablauf (prozedural), die Sprachen C, Pascal und Bash (prozedural) und der Wegfall von Variablen und Kontrollstrukturen – die gibt es weiter, nur innerhalb der Methoden.\nMerke: Klasse ist der Bauplan, Objekt die Instanz – und der Blick geht auf das WAS, nicht auf das WIE.",
+    "erklaerungLang": "Die drei richtigen Aussagen sind genau die Merkmale, an denen die Prüfung die Herangehensweise erkennt.\n• Klasse und Objekt: Die Klasse ist der Bauplan mit Attributen (Daten) und Methoden (Verhalten), das Objekt die daraus erzeugte Instanz.\n• WAS statt WIE: Prozedural beschreibt den Ablauf, objektorientiert die Objekte – deshalb heißt es Herangehensweise und nicht Sprache.\n• Modularität und Wiederverwendung: Sie sind der Grund, warum große Projekte objektorientiert entwickelt werden – die prozedurale Code-Wiederholung entfällt.\n• Nicht zutreffend: der reine Schritt-für-Schritt-Ablauf (prozedural), die Sprachen C, Pascal und Bash (prozedural) und Daten in globalen Variablen statt gekapselt in Objekten.\nMerke: Klasse ist der Bauplan, Objekt die Instanz – und der Blick geht auf das WAS, nicht auf das WIE.",
     "verweis": "Modul 04, Abschnitt 4.6: Prozedurale und objektorientierte Programmierung"
   },
   {
     "id": "M04-224",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Remote-Desktop"
+    },
     "modul": "M04",
     "thema": "WLAN & VPN",
     "gebiet": "A3",
@@ -3401,6 +3951,11 @@
   {
     "id": "M04-225",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Remote-Desktop"
+    },
     "modul": "M04",
     "thema": "WLAN & VPN",
     "gebiet": "A3",
@@ -3433,6 +3988,11 @@
   {
     "id": "M04-226",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Remote-Desktop"
+    },
     "modul": "M04",
     "thema": "WLAN & VPN",
     "gebiet": "A3",
@@ -3475,6 +4035,11 @@
   {
     "id": "M04-227",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.03 KI-Software"
+    },
     "modul": "M04",
     "thema": "Lizenzen & Urheberrecht",
     "gebiet": "A2",
@@ -3501,6 +4066,11 @@
   {
     "id": "M04-228",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.03 KI-Software"
+    },
     "modul": "M04",
     "thema": "Lizenzen & Urheberrecht",
     "gebiet": "A2",
@@ -3535,6 +4105,11 @@
   {
     "id": "M04-229",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.03 KI-Software"
+    },
     "modul": "M04",
     "thema": "Lizenzen & Urheberrecht",
     "gebiet": "A2",
@@ -3577,6 +4152,11 @@
   {
     "id": "M04-230",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 alias"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -3603,6 +4183,11 @@
   {
     "id": "M04-231",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 alias"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -3636,6 +4221,11 @@
   {
     "id": "M04-232",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 alias"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -3678,6 +4268,11 @@
   {
     "id": "M04-300",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.05 DHCP"
+    },
     "modul": "M04",
     "thema": "DHCP & Netzwerkdienste",
     "gebiet": "A3",
@@ -3704,6 +4299,11 @@
   {
     "id": "M04-301",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Pflichtenheft"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
@@ -3725,11 +4325,16 @@
     ],
     "erklaerungKurz": "Das Pflichtenheft ist ein verbindliches Dokument, das vom Auftragnehmer erstellt wird und Vertragsbestandteil ist. Das Lastenheft hingegen ist eine Anforderungsvorgabe des Auftraggebers und nicht verbindlich.",
     "erklaerungLang": "Vertragsbestandteil ist das Pflichtenheft; es wird vom Auftragnehmer verbindlich umgesetzt.\n• Lastenheft: vom Auftraggeber (Kunde) erstellt, dokumentiert SEINE Wünsche und Anforderungen – WAS soll gelöst werden.\n• Es ist informativ, aber nicht verbindlich.\n• Pflichtenheft: vom Auftragnehmer (IT-Dienstleister) auf Basis des Lastenhefts erstellt und beschreibt detailliert und technisch, WIE die Lösung implementiert wird.\n• Weicht das Pflichtenheft vom Lastenheft ab, muss das dokumentiert und ggf. verhandelt werden.\nMerke: Das Pflichtenheft ist Vertragsbestandteil und verbindlich, das Lastenheft nicht.",
-    "verweis": "Modul 04, Abschnitt 4.1: Lastenheft und Pflichtenheft als Vertragsbestandteile"
+    "verweis": "Modul 04, Abschnitt 4.1: Lastenheft und Pflichtenheft"
   },
   {
     "id": "M04-302",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Lasten-/Pflichtenheft"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
@@ -3781,6 +4386,11 @@
   {
     "id": "M04-303",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Lasten-/Pflichtenheft"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
@@ -3818,6 +4428,11 @@
   {
     "id": "M04-304",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Lasten-/Pflichtenheft"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
@@ -3857,6 +4472,11 @@
   {
     "id": "M04-305",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Pflichtenheft"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
@@ -3874,7 +4494,7 @@
       "",
       "Das ist falsch: Abweichungen vom Lastenheft müssen dokumentiert und genehmigt sein, sonst gibt es Streitigkeiten.",
       "Das Lastenheft kann nicht nachträglich vom IT-Dienstleister geändert werden; das wäre Eigenständigkeit ohne Rücksicht auf Kundenwünsche.",
-      "Mündliche Vereinbarungen sind nicht dokumentiert und nicht rechtsverbindlich. Alles muss schriftlich festgehalten sein."
+      "Mündliche Absprachen sind schwer nachzuweisen; Abweichungen gehören schriftlich ins Pflichtenheft."
     ],
     "erklaerungKurz": "Abweichungen zwischen Lastenheft und Pflichtenheft müssen dokumentiert, mit dem Auftraggeber geklärt und genehmigt sein (Change-Management). Dies ist best practice und schützt beide Seiten.",
     "erklaerungLang": "Ist eine Anforderung nicht umsetzbar, gilt: dokumentieren, mitteilen, Alternative anbieten, Genehmigung einholen.\n• Ausgangslage: Der IT-Dienstleister erstellt das Pflichtenheft und bemerkt, dass eine Anforderung aus dem Lastenheft technisch nicht oder nur mit großem Aufwand umsetzbar ist.\n• Die Abweichung im Pflichtenheft dokumentieren.\n• Bardenhagen mitteilen – mit Begründung.\n• Eine Alternative anbieten oder die Mehrkosten angeben.\n• Die Genehmigung des Auftraggebers einholen.\nMerke: Das ist Change-Management (Änderungsmanagement) und schützt beide Parteien vor späteren Konflikten – die Dokumentation ist dabei das Wichtigste.",
@@ -3883,6 +4503,11 @@
   {
     "id": "M04-306",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1113–1175 ER/Kardinalitäten"
+    },
     "modul": "M04",
     "thema": "ER-Modell & Datenbanken",
     "gebiet": "B1",
@@ -3909,6 +4534,11 @@
   {
     "id": "M04-307",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1113–1175 Schlüssel"
+    },
     "modul": "M04",
     "thema": "ER-Modell & Datenbanken",
     "gebiet": "B1",
@@ -3951,6 +4581,11 @@
   {
     "id": "M04-308",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1113–1175 ER m:n"
+    },
     "modul": "M04",
     "thema": "ER-Modell & Datenbanken",
     "gebiet": "B1",
@@ -3977,6 +4612,11 @@
   {
     "id": "M04-309",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1113–1175 ER m:n"
+    },
     "modul": "M04",
     "thema": "ER-Modell & Datenbanken",
     "gebiet": "B1",
@@ -4014,6 +4654,11 @@
   {
     "id": "M04-310",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.04 GPL"
+    },
     "modul": "M04",
     "thema": "Lizenzen & Urheberrecht",
     "gebiet": "A2",
@@ -4021,7 +4666,7 @@
     "schwierigkeit": 2,
     "frage": "Welche Aussage zur GPL (General Public License) ist korrekt?",
     "optionen": [
-      "GPL ist eine Copyleft-Lizenz; abgeleitete Werke müssen ebenfalls unter GPL veröffentlicht werden",
+      "GPL ist eine Copyleft-Lizenz; wer abgeleitete Werke weitergibt, muss sie ebenfalls unter die GPL stellen",
       "Die GPL erlaubt die kommerzielle Nutzung und den Verkauf, ohne dass der Quellcode weitergegeben werden muss",
       "Die GPL und die MIT-Lizenz sind inhaltlich identisch und unterscheiden sich nur im Namen",
       "Die GPL schützt den Hersteller davor, dass Nutzer seine Software verändern dürfen"
@@ -4034,12 +4679,17 @@
       "GPL sagt das Gegenteil: Nutzer dürfen Code ändern, müssen die Änderungen aber bei Weitergabe offenlegen (Copyleft)."
     ],
     "erklaerungKurz": "GPL ist eine Copyleft-Lizenz: Quellcode ist offen; wer eine geänderte Fassung weitergibt, legt sie offen, und abgeleitete Werke stehen wieder unter GPL.",
-    "erklaerungLang": "Die GPL verlangt offenen Quellcode und überträgt sich auf jedes Programm, das GPL-Code nutzt (GPL = GNU General Public License).\n• Open Source: Der Quellcode muss verfügbar sein.\n• Copyleft: Jedes Programm, das GPL-Code nutzt, muss ebenfalls unter GPL veröffentlicht werden.\n• Freiheit: Nutzer dürfen den Code nutzen, modifizieren und verteilen.\n• Kommerziell: Die kommerzielle Nutzung ist erlaubt, aber unter denselben GPL-Bedingungen.\n• Beispiele: Linux, GNU Emacs.\nMerke: Im Gegensatz dazu ist die MIT-Lizenz permissiv – sie stellt keine Copyleft-Forderung (MIT = Massachusetts Institute of Technology).",
+    "erklaerungLang": "Die GPL verlangt offenen Quellcode und überträgt sich bei Weitergabe auf jedes Programm, das GPL-Code enthält (GPL = GNU General Public License).\n• Open Source: Der Quellcode muss verfügbar sein.\n• Copyleft: Wer ein Programm weitergibt, das GPL-Code enthält, muss es ebenfalls unter der GPL weitergeben.\n• Freiheit: Nutzer dürfen den Code nutzen, modifizieren und verteilen.\n• Kommerziell: Die kommerzielle Nutzung ist erlaubt, aber unter denselben GPL-Bedingungen.\n• Beispiele: Linux, GNU Emacs.\nMerke: Im Gegensatz dazu ist die MIT-Lizenz permissiv – sie stellt keine Copyleft-Forderung (MIT = Massachusetts Institute of Technology).",
     "verweis": "Modul 04, Abschnitt 4.4 – GPL und Copyleft-Lizenzen"
   },
   {
     "id": "M04-311",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.04 Lizenzarten"
+    },
     "modul": "M04",
     "thema": "Lizenzen & Urheberrecht",
     "gebiet": "A2",
@@ -4075,6 +4725,11 @@
   {
     "id": "M04-312",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.04 GPL/Open Source"
+    },
     "modul": "M04",
     "thema": "Lizenzen & Urheberrecht",
     "gebiet": "A2",
@@ -4082,7 +4737,7 @@
     "schwierigkeit": 3,
     "frage": "Hohenlimburg Lackiererei möchte Linux auf 50 Workstations installieren. Welche Aussage zu Open-Source-Lizenzen ist relevant?",
     "optionen": [
-      "Open-Source-Software ist kostenlos und frei nutzbar, aber GPL-Software muss bei Änderungen offengelegt werden",
+      "Open-Source-Software ist frei nutzbar; wer GPL-Software geändert weitergibt, muss den Quellcode offenlegen",
       "Hohenlimburg muss den gesamten eigenen Quellcode offenlegen, sobald Open-Source-Software im Betrieb eingesetzt wird",
       "Hohenlimburg muss die Linux-Entwickler bezahlen, sobald mehr als zehn Systeme betrieben werden",
       "Open-Source-Software darf in Unternehmen nur eingesetzt werden, wenn die Nutzung beim Rechteinhaber angemeldet wird"
@@ -4090,17 +4745,22 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Nur GPL-abgeleitete Software muss offengelegt werden, nicht alle Open Source. Und nur wenn geändert.",
-      "Linux ist Open Source, aber es gibt Support und kommerzialisierte Varianten (Red Hat, Ubuntu Pro, SUSE).",
+      "Offenlegen muss nur, wer GPL-Software geändert weitergibt – nicht, wer Open Source bloß im Betrieb einsetzt.",
+      "Linux ist lizenzkostenfrei, unabhängig von der Zahl der Systeme; kostenpflichtig ist nur optionaler Support (z. B. Red Hat, SUSE).",
       "Open-Source-Lizenzen erlauben die Nutzung ohne Anmeldung."
     ],
     "erklaerungKurz": "Linux ist Open Source und kostenlos. GPL-Lizenzen sind Copyleft: Nur wenn Hohenlimburg Linux modifiziert und verteilt, muss es Änderungen offenlegen. Reine Nutzung ist unproblematisch.",
-    "erklaerungLang": "Linux intern zu nutzen ist kostenlos und lizenzrechtlich unkritisch – das Copyleft greift erst beim Verteilen einer geänderten Version.\n• Download und Installation auf den 50 Workstations sind erlaubt und kostenlos.\n• Es fallen keine Lizenzgebühren an.\n• Das GPL-Copyleft greift nur, wenn Hohenlimburg Linux ändert UND die geänderte Version verteilt (GPL = GNU General Public License). Reine interne Nutzung ist unkritisch.\n• Professionelle Unterstützung ist optional, aber verfügbar (Red Hat, Canonical).\n• Sicherheitsupdates sind ständig verfügbar.\nMerke: Hier liegt eine häufige Missverständnis-Quelle – viele Unternehmen fürchten GPL-Probleme, die gar nicht zutreffen, solange sie nicht modifizieren.",
+    "erklaerungLang": "Linux intern zu nutzen ist kostenlos und lizenzrechtlich unkritisch – das Copyleft greift erst beim Verteilen einer geänderten Version.\n• Download und Installation auf den 50 Workstations sind erlaubt und kostenlos.\n• Es fallen keine Lizenzgebühren an.\n• Das GPL-Copyleft greift nur, wenn Hohenlimburg Linux ändert UND die geänderte Version verteilt (GPL = GNU General Public License). Reine interne Nutzung ist unkritisch.\n• Professionelle Unterstützung ist optional, aber verfügbar (Red Hat, Canonical).\n• Sicherheitsupdates sind ständig verfügbar.\nMerke: Hier liegt eine häufige Missverständnis-Quelle – viele Unternehmen fürchten GPL-Probleme, die gar nicht zutreffen, solange sie nicht geändert weitergeben.",
     "verweis": "Modul 04, Abschnitt 4.4 – Praktische Bedeutung von Open-Source-Lizenzen für Unternehmen"
   },
   {
     "id": "M04-313",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.05 WLAN PSK/Enterprise"
+    },
     "modul": "M04",
     "thema": "WLAN & VPN",
     "gebiet": "A3",
@@ -4127,6 +4787,11 @@
   {
     "id": "M04-314",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.05 VPN"
+    },
     "modul": "M04",
     "thema": "WLAN & VPN",
     "gebiet": "A3",
@@ -4163,12 +4828,17 @@
       }
     ],
     "erklaerungKurz": "VPN = Virtual Private Network. Tunnel = verschlüsselter Datenpfad. Der Client wird Netzwerk-Mitglied. Site-to-Site = zwei Netzstandorte werden verbunden.",
-    "erklaerungLang": "Ein VPN schafft einen verschlüsselten Tunnel durch ein unsicheres Netz (z. B. das Internet); es gibt zwei Grundformen.\n• Der Tunnel wird verschlüsselt (z. B. IPSec, TLS). Der Client erhält eine IP-Adresse im VPN-Netz und kann auf interne Ressourcen zugreifen, als wäre er lokal im LAN.\n• Remote-Access-VPN (Client–Server): ein einzelner Nutzer/Rechner verbindet sich.\n• Site-to-Site-VPN: zwei ganze Netzwerk-Standorte sind dauerhaft verbunden (z. B. Trostberg Berlin zu Trostberg Hamburg über einen IPSec-Tunnel).\nMerke: Remote-Access = einzelner Nutzer, Site-to-Site = zwei Standorte dauerhaft verbunden.",
+    "erklaerungLang": "Ein VPN schafft einen verschlüsselten Tunnel durch ein unsicheres Netz (z. B. das Internet); es gibt zwei Grundformen.\n• Der Tunnel wird verschlüsselt (z. B. IPSec, TLS). Der Client erhält eine IP-Adresse im VPN-Netz und kann auf interne Ressourcen zugreifen, als wäre er lokal im LAN.\n• Remote-Access-VPN (Client–Server): ein einzelner Nutzer/Rechner verbindet sich.\n• Site-to-Site-VPN: zwei ganze Netzwerk-Standorte sind dauerhaft verbunden (z. B. Standort Berlin zu Standort Hamburg über einen IPSec-Tunnel).\nMerke: Remote-Access = einzelner Nutzer, Site-to-Site = zwei Standorte dauerhaft verbunden.",
     "verweis": "Modul 04, Abschnitt 4.5: VPN-Architektur"
   },
   {
     "id": "M04-315",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.05 VPN / T2 Z. 1360–1440 VPN"
+    },
     "modul": "M04",
     "thema": "WLAN & VPN",
     "gebiet": "A3",
@@ -4195,15 +4865,20 @@
   {
     "id": "M04-316",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.05 VPN"
+    },
     "modul": "M04",
     "thema": "WLAN & VPN",
     "gebiet": "A3",
     "typ": "erklaeren",
     "schwierigkeit": 3,
     "frage": "Erkläre den Begriff: Zero-Trust-Netzwerk im Zusammenhang mit WLAN und VPN.",
-    "musterloesung": "Zero-Trust-Netzwerk (auch Never Trust, Always Verify) ist ein Sicherheitsmodell, das keine implizite Vertrauenswürdigkeit annimmt. Auch wenn ein Nutzer sich mit WLAN oder VPN verbunden hat, wird jede Aktion authentifiziert und autorisiert. Jeder Zugriff auf Ressourcen wird überprüft (Nutzer-ID, Gerätestatus, Ort, Zeit). Dies ist moderner als die alte Annahme: Wer im VPN ist, darf alles (Perimeter-Sicherheit). Zero-Trust ist Standard bei Microsoft Entra ID und Okta.",
+    "musterloesung": "Zero-Trust-Netzwerk (auch Never Trust, Always Verify) ist ein Sicherheitsmodell, das keine implizite Vertrauenswürdigkeit annimmt. Auch wenn ein Nutzer sich mit WLAN oder VPN verbunden hat, wird jede Aktion authentifiziert und autorisiert. Jeder Zugriff auf Ressourcen wird überprüft (Nutzer-ID, Gerätestatus, Ort, Zeit). Dies ist moderner als die alte Annahme: Wer im VPN ist, darf alles (Perimeter-Sicherheit).",
     "erklaerungKurz": "Zero-Trust = Keine implizite Vertrauenswürdigkeit. Jeder Zugriff wird authentifiziert und autorisiert, auch im VPN.",
-    "erklaerungLang": "Zero-Trust ersetzt das alte Perimeter-Modell: Nicht wer im Netz ist, gilt als vertrauenswürdig, sondern jeder Zugriff wird einzeln geprüft.\n• Altes Modell (Perimeter Security): Wer über WLAN/VPN verbunden ist, darf auf alle Ressourcen zugreifen – wird das Passwort gehackt, hat der Angreifer Vollzugriff.\n• Zero-Trust: Jeder Zugriff wird überprüft (Multi-Faktor-Authentifizierung).\n• Gerätekonformität wird kontrolliert (ist das Gerät aktualisiert, nicht infiziert?); Zugriff wird nach Rolle und Kontext gewährt (Least Privilege); Audit-Protokollierung aller Zugriffe.\n• Für Ravenhorst bei Remote-Arbeit besonders wichtig: Eine WLAN-Verbindung bedeutet nicht automatisch Vertrauenswürdigkeit.\nMerke: Zero-Trust = 'niemals vertrauen, immer prüfen' – Zugriff nur nach Identität, Gerät und Rolle.",
+    "erklaerungLang": "Zero-Trust ersetzt das alte Perimeter-Modell: Nicht wer im Netz ist, gilt als vertrauenswürdig, sondern jeder Zugriff wird einzeln geprüft.\n• Altes Modell (Perimeter Security): Wer über WLAN/VPN verbunden ist, darf auf alle Ressourcen zugreifen – wird das Passwort gehackt, hat der Angreifer Vollzugriff.\n• Zero-Trust: Jeder Zugriff wird überprüft (Multi-Faktor-Authentifizierung).\n• Gerätekonformität wird kontrolliert (ist das Gerät aktualisiert, nicht infiziert?); Zugriff wird nach Rolle und Kontext gewährt (Least Privilege); Audit-Protokollierung aller Zugriffe.\n• Bei Remote-Arbeit besonders wichtig: Eine WLAN-Verbindung bedeutet nicht automatisch Vertrauenswürdigkeit.\nMerke: Zero-Trust = 'niemals vertrauen, immer prüfen' – Zugriff nur nach Identität, Gerät und Rolle.",
     "verweis": "Modul 04, Abschnitt 4.5: Zero-Trust und moderne VPN-Architektur",
     "schluesselbegriffe": {
       "pflicht": [
@@ -4234,6 +4909,11 @@
   {
     "id": "M04-317",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 DHCP"
+    },
     "modul": "M04",
     "thema": "DHCP & Netzwerkdienste",
     "gebiet": "A3",
@@ -4260,6 +4940,11 @@
   {
     "id": "M04-318",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.05 DHCP/APIPA"
+    },
     "modul": "M04",
     "thema": "DHCP & Netzwerkdienste",
     "gebiet": "A3",
@@ -4302,6 +4987,11 @@
   {
     "id": "M04-319",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.05 DHCP"
+    },
     "modul": "M04",
     "thema": "DHCP & Netzwerkdienste",
     "gebiet": "A3",
@@ -4319,15 +5009,20 @@
       "",
       "Gleicher Pool bei beiden führt zu Doppelvergabe (zwei Clients bekommen .50).",
       "Das ist kein High Availability; Ausfall von Server 1 = totaler Ausfall.",
-      "Das führt zu Doppelvergaben und Adresskonfikten."
+      "Das führt zu Doppelvergaben und Adresskonflikten."
     ],
     "erklaerungKurz": "High Availability DHCP: Jeder Server hat einen ANDEREN Pool-Bereich, damit Doppelvergaben vermieden werden. Wenn Server 1 ausfällt, antwortet Server 2 mit seinen Adressen.",
-    "erklaerungLang": "Für Ausfallsicherheit (HA = High Availability) teilt man den Adress-Pool auf zwei DHCP-Server auf.\n• Netz 192.168.1.0/24 wird aufgeteilt: DHCP-Server 1 vergibt 192.168.1.1–192.168.1.127 (rund 120 Adressen), DHCP-Server 2 vergibt 192.168.1.128–192.168.1.254 (rund 120 Adressen).\n• Clients versuchen immer, mehrere DHCP-Server zu erreichen; antwortet Server 1 nicht, geht der Client zu Server 2.\n• Beide Server sollten die gleiche Lease-Zeit konfigurieren.\n• Alternative: komplexerer Failover-DHCP mit Synchronisation – die Poolaufteilung ist aber einfacher.\nMerke: Poolaufteilung auf zwei DHCP-Server hält das Netz auch beim Ausfall eines Servers funktionsfähig.",
+    "erklaerungLang": "Für Ausfallsicherheit (HA = High Availability) teilt man den Adress-Pool auf zwei DHCP-Server auf.\n• Netz 192.168.1.0/24 wird aufgeteilt: DHCP-Server 1 vergibt 192.168.1.1–192.168.1.127 (127 Adressen), DHCP-Server 2 vergibt 192.168.1.128–192.168.1.254 (127 Adressen).\n• Clients versuchen immer, mehrere DHCP-Server zu erreichen; antwortet Server 1 nicht, geht der Client zu Server 2.\n• Beide Server sollten die gleiche Lease-Zeit konfigurieren.\n• Alternative: komplexerer Failover-DHCP mit Synchronisation – die Poolaufteilung ist aber einfacher.\nMerke: Poolaufteilung auf zwei DHCP-Server hält das Netz auch beim Ausfall eines Servers funktionsfähig.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP High Availability"
   },
   {
     "id": "M04-320",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 ipconfig/ifconfig"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -4354,6 +5049,11 @@
   {
     "id": "M04-321",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 ping/tracert/nslookup"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -4396,15 +5096,20 @@
   {
     "id": "M04-322",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Konsolenbefehle/Fehlersuche"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Ein Mitarbeiter der Kappelrodeck Winzergenossenschaft eG kann den Server 192.168.20.50 nicht erreichen. Beschreiben Sie die Reihenfolge der Konsolenbefehle zur Fehlersuche.",
-    "musterloesung": "Fehlersuche-Reihenfolge: (1) ipconfig (Windows) oder ifconfig (Linux) – eigene IP prüfen. Hat der Client überhaupt eine IP? Wenn 169.254.x.x, dann DHCP-Problem. (2) ping 192.168.20.50 – kann der Server erreicht werden? Wenn Nein, Konnektivitätsproblem. (3) tracert 192.168.20.50 (Windows) oder traceroute 192.168.20.50 (Linux) – auf welchem Hop stockt es? (4) nslookup server.example.com (falls Hostname statt IP) – DNS-Auflösung prüfen. (5) Falls Firewall verdächtig: ping mit speziellen Parametern (z. B. ping -i TTL) oder arp -a (MAC-Adressen prüfen). Am Ende: Wenn Hardware-IP/Mask korrekt, aber ping fehlschlägt = wahrscheinlich Firewall oder Routing-Problem.",
+    "musterloesung": "Fehlersuche-Reihenfolge: (1) ipconfig (Windows) oder ifconfig (Linux) – eigene IP prüfen. Hat der Client überhaupt eine IP? Wenn 169.254.x.x, dann DHCP-Problem. (2) ping 192.168.20.50 – kann der Server erreicht werden? Wenn Nein, Konnektivitätsproblem. (3) tracert 192.168.20.50 (Windows) oder traceroute 192.168.20.50 (Linux) – auf welchem Hop stockt es? (4) nslookup server.example.com (falls Hostname statt IP) – DNS-Auflösung prüfen. (5) Falls Firewall verdächtig: arp -a (MAC-Zuordnung prüfen) und die Firewall-Regeln am Server prüfen. Am Ende: Wenn IP-Adresse und Netzmaske korrekt, aber ping fehlschlägt = wahrscheinlich Firewall oder Routing-Problem.",
     "erklaerungKurz": "Fehlersuche: ipconfig → ping → tracert/traceroute → nslookup. Schritt für Schritt, von lokal zu remote.",
-    "erklaerungLang": "Die systematische Fehlersuche für Kappelrodeck arbeitet sich Schicht für Schicht vom lokalen Rechner bis zum Server vor.\n• Lokal (ipconfig): Erst weitermachen, wenn der Client eine korrekte DHCP- oder statische IP hat. Eine Link-Local-Adresse (169.254) ist ein DHCP-Fehler, kein Server-Problem.\n• Erreichbarkeit (ping): Antwortet ping, ist der Server online und das Netz reicht hin. Bei Timeouts weitersuchen.\n• Pfad (tracert): zeigt jeden Hop bis zum Server; antwortet Hop 5 (z. B. eine Firewall) nicht, liegt das Problem dort.\n• DNS (nslookup): nur nötig, wenn ein Hostname verwendet wird.\n• Optional: arp -a zeigt den lokalen ARP-Cache (ARP = Address Resolution Protocol) und deckt doppelte Adressen auf.\nMerke: Von lokal (ipconfig) über Erreichbarkeit (ping) und Pfad (tracert) bis DNS (nslookup) – das ist Best Practice.",
+    "erklaerungLang": "Die systematische Fehlersuche für Kappelrodeck arbeitet sich Schicht für Schicht vom lokalen Rechner bis zum Server vor.\n• Lokal (ipconfig): Erst weitermachen, wenn der Client eine korrekte DHCP- oder statische IP hat. Eine Link-Local-Adresse (169.254) ist ein DHCP-Fehler, kein Server-Problem.\n• Erreichbarkeit (ping): Antwortet ping, ist der Server online und das Netz reicht hin. Bei Timeouts weitersuchen.\n• Pfad (tracert): zeigt jeden Hop bis zum Server; bricht die Kette ab Hop 5 (z. B. an einer Firewall) ab, liegt das Problem dort oder dahinter.\n• DNS (nslookup): nur nötig, wenn ein Hostname verwendet wird.\n• Optional: arp -a zeigt den lokalen ARP-Cache (ARP = Address Resolution Protocol) und deckt doppelte Adressen auf.\nMerke: Von lokal (ipconfig) über Erreichbarkeit (ping) und Pfad (tracert) bis DNS (nslookup) – das ist Best Practice.",
     "verweis": "Modul 04, Abschnitt 4.5: Strukturierte Netzwerk-Fehlersuche",
     "schluesselbegriffe": {
       "pflicht": [
@@ -4432,6 +5137,11 @@
   {
     "id": "M04-401",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 IP-Adressen"
+    },
     "modul": "M04",
     "thema": "IP-Adressierung",
     "gebiet": "A3",
@@ -4466,6 +5176,11 @@
   {
     "id": "M04-402",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.05 DHCP"
+    },
     "modul": "M04",
     "thema": "DHCP & Netzwerkdienste",
     "gebiet": "A3",
@@ -4487,7 +5202,7 @@
       4
     ],
     "erklaerungKurz": "DHCP vergibt IP-Adressen, Gateway, DNS und Leasingdauer. Verschlüsselung und Firewall-Updates gehören nicht dazu.",
-    "erklaerungLang": "DHCP (Dynamic Host Configuration Protocol) automatisiert die Konfiguration der Clients im Netzwerk.\n• Der DHCP-Server teilt mit: IP-Adresse aus einem Pool, Subnetzmaske, Gateway/Default-Router und DNS-Server.\n• Die Leasingdauer bestimmt, wie lange die Zuweisung gültig ist (z. B. 24 Stunden).\n• Nach Ablauf muss der Client neu anfragen oder die Leasing verlängern.\n• Ohne DHCP müsste man alle Adressen manuell konfigurieren — sehr fehleranfällig.\nMerke: DHCP vergibt IP, Maske, Gateway und DNS automatisch für eine begrenzte Leasingdauer.",
+    "erklaerungLang": "DHCP (Dynamic Host Configuration Protocol) automatisiert die Konfiguration der Clients im Netzwerk.\n• Der DHCP-Server teilt mit: IP-Adresse aus einem Pool, Subnetzmaske, Gateway/Default-Router und DNS-Server.\n• Die Leasingdauer bestimmt, wie lange die Zuweisung gültig ist (z. B. 24 Stunden).\n• Nach Ablauf muss der Client neu anfragen oder die Lease verlängern.\n• Ohne DHCP müsste man alle Adressen manuell konfigurieren — sehr fehleranfällig.\nMerke: DHCP vergibt IP, Maske, Gateway und DNS automatisch für eine begrenzte Leasingdauer.",
     "verweis": "Modul 04, Abschnitt 4.5 – DHCP und Netzwerkdienste",
     "distraktorErklaerungen": [
       "",
@@ -4501,6 +5216,11 @@
   {
     "id": "M04-437",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.05 DHCP"
+    },
     "modul": "M04",
     "thema": "DHCP & Netzwerkdienste",
     "gebiet": "A3",
@@ -4520,6 +5240,11 @@
   {
     "id": "M04-438",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Konsolenbefehle/Fehlersuche"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -4533,12 +5258,17 @@
       "nslookup oder ping www.google.de: DNS-Auflösung testen, ob Domains in IPs umgewandelt werden"
     ],
     "erklaerungKurz": "Systematische Fehlersuche verläuft von lokal (eigene Config) zu remote (Internet): zuerst ipconfig, dann Gateway, dann Internet, dann DNS.",
-    "erklaerungLang": "Die Befehlsreihenfolge isoliert ein Netzwerkproblem systematisch: lokal, Subnetz, Internet, DNS.\n• ipconfig: zeigt, ob der PC eine gültige IP hat (nicht 169.x.x.x – das ist der APIPA-Fallback bei DHCP-Fehler; APIPA = Automatic Private IP Addressing).\n• ping zum Gateway: prüft die Konnektivität auf Layer-2/3.\n• ping zur externen IP (8.8.8.8): prüft Routing und ISP-Verbindung (ISP = Internet Service Provider, Internetanbieter).\n• nslookup: testet die DNS-Auflösung (ob Domänennamen in IPs aufgelöst werden).\nMerke: Die Hierarchie beantwortet nacheinander: Lokal? Subnet? Internet? DNS?",
+    "erklaerungLang": "Die Befehlsreihenfolge isoliert ein Netzwerkproblem systematisch: lokal, Subnetz, Internet, DNS.\n• ipconfig: zeigt, ob der PC eine gültige IP hat (nicht 169.254.x.x – das ist der APIPA-Fallback bei DHCP-Fehler; APIPA = Automatic Private IP Addressing).\n• ping zum Gateway: prüft die Konnektivität auf Layer-2/3.\n• ping zur externen IP (8.8.8.8): prüft Routing und ISP-Verbindung (ISP = Internet Service Provider, Internetanbieter).\n• nslookup: testet die DNS-Auflösung (ob Domänennamen in IPs aufgelöst werden).\nMerke: Die Hierarchie beantwortet nacheinander: Lokal? Subnet? Internet? DNS?",
     "verweis": "Modul 04, Abschnitt 4.5 – Systematische Netzwerkfehlersuche mit Konsolenbefehlen"
   },
   {
     "id": "M04-439",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 BS-Installation/Partitionierung"
+    },
     "modul": "M04",
     "thema": "Praxisszenarien",
     "gebiet": "A3",
@@ -4559,6 +5289,11 @@
   {
     "id": "M04-461",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Lasten-/Pflichtenheft"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
@@ -4586,7 +5321,7 @@
       },
       {
         "optionen": [
-          "geplante",
+          "unverbindliche",
           "verbindliche",
           "geschätzte",
           "vorläufige"
@@ -4601,6 +5336,11 @@
   {
     "id": "M04-462",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 IP-Adressen"
+    },
     "modul": "M04",
     "thema": "IP-Adressierung",
     "gebiet": "A3",
@@ -4636,13 +5376,18 @@
         "loesung": 0
       }
     ],
-    "erklaerungKurz": "Klasse A: 1–126 (10.0.0.0/8). Klasse C: 192–223 (192.168.0.0/16). Localhost: 127.0.0.1.",
+    "erklaerungKurz": "Klasse A: 1–126 (10.0.0.0/8). Klasse C: 192–223 (z. B. 192.168.1.0/24). Localhost: 127.0.0.1.",
     "erklaerungLang": "IPv4-Adressen werden nach ihrem ersten Byte in Klassen eingeteilt.\n• Klasse A (1–126): 16.777.216 Adressen pro Netzwerk.\n• Klasse C (192–223): 256 Adressen pro Netzwerk.\n• 127.0.0.0/8 ist für Loopback-Tests und die Localhost-Kommunikation innerhalb eines Rechners reserviert.\nMerke: Die Klasse erkennt man am ersten Byte; 127.0.0.0/8 ist immer der eigene Rechner (Loopback).",
     "verweis": "Modul 04, Abschnitt 4.1 – IP-Adressierung und IPv4-Adressklassen"
   },
   {
     "id": "M04-485",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Klassendiagramm"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -4671,6 +5416,11 @@
   {
     "id": "M04-486",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1113–1175 ER/Kardinalitäten"
+    },
     "modul": "M04",
     "thema": "ER-Modell & Datenbanken",
     "gebiet": "B1",
@@ -4692,13 +5442,18 @@
       "N:1 hieße: Mehrere Kunden teilen sich eine Bestellung – das ist hier nicht der Fall.",
       "M:N hieße: Mehrere Kunden zu mehreren Bestellungen. Eine Bestellung gehört aber immer genau einem Kunden."
     ],
-    "erklaerungKurz": "Die Notation 1:N bedeutet: Ein Kunde kann mehrere Bestellungen haben (N), aber eine Bestellung gehört zu genau einem Kunde (1). Dies ist die Standard-Kardinalität für Kundenaufträge.",
-    "erklaerungLang": "Die Kardinalität wird an den Enden der Beziehungslinie notiert.\n• '1' bedeutet 'genau eine', 'N' bedeutet 'null oder mehr'.\n• Manchmal wird zusätzlich min/max angegeben, z. B. 0..N oder 1..N.\n• Die Kardinalität 1:N (auch gelesen als '1 zu N') ist die häufigste Beziehung in Datenbanken.\n• Umgesetzt wird sie mit einem Fremdschlüssel in der N-Tabelle – hier BestellID mit foreign key zu KundenID.\nMerke: Die Kardinalität steht am Ende der Linie, der Fremdschlüssel immer auf der N-Seite.",
+    "erklaerungKurz": "Die Notation 1:N bedeutet: Ein Kunde kann mehrere Bestellungen haben (N), aber eine Bestellung gehört zu genau einem Kunden (1). Dies ist die Standard-Kardinalität für Kundenaufträge.",
+    "erklaerungLang": "Die Kardinalität wird an den Enden der Beziehungslinie notiert.\n• '1' bedeutet 'genau eine', 'N' bedeutet 'null oder mehr'.\n• Manchmal wird zusätzlich min/max angegeben, z. B. 0..N oder 1..N.\n• Die Kardinalität 1:N (auch gelesen als '1 zu N') ist die häufigste Beziehung in Datenbanken.\n• Umgesetzt wird sie mit einem Fremdschlüssel in der N-Tabelle – hier KundenID in der Tabelle Bestellung.\nMerke: Die Kardinalität steht am Ende der Linie, der Fremdschlüssel immer auf der N-Seite.",
     "verweis": "Modul 04, Abschnitt 4.8 – ER-Modell und Kardinalitäten"
   },
   {
     "id": "M04-501",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Fehler in Quellcode"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -4712,12 +5467,17 @@
     ],
     "fehlerZeile": 0,
     "erklaerungKurz": "In C-artigen Sprachen ist '=' die Zuweisung und '==' der Vergleich: 'if (zaehler = 5)' setzt zaehler auf 5 und ist danach immer wahr. Richtig wäre 'if (zaehler == 5)'. ⚠️ In der Pseudocode-Notation mit WENN/DANN ist '=' dagegen der übliche Vergleichsoperator – deshalb steht diese Aufgabe bewusst in C-Syntax.",
-    "erklaerungLang": "Der Fehler ist die Verwechslung von Zuweisung (=) und Vergleich (== bzw. eq).\n• Die Zeile 'WENN zaehler = 5 DANN' weist der Variablen zaehler den Wert 5 zu, statt zu prüfen, ob sie gleich 5 ist.\n• Korrekt ist: 'WENN zaehler == 5 DANN' – das doppelte Gleichheitszeichen vergleicht.\n• Ein einzelnes = in einer Bedingung ist ein häufiger Fehler und führt zu Logikfehlern.\nMerke: Ein Gleichheitszeichen (=) weist zu, zwei (==) vergleichen.",
-    "verweis": "Modul 04, Abschnitt 4.7 – Fehler im Pseudocode finden: Programmiersprachen und Kontrollstrukturen"
+    "erklaerungLang": "Der Fehler ist die Verwechslung von Zuweisung (=) und Vergleich (==).\n• Die Zeile 'if (zaehler = 5)' weist der Variablen zaehler den Wert 5 zu, statt zu prüfen, ob sie gleich 5 ist.\n• Korrekt ist: 'if (zaehler == 5)' – das doppelte Gleichheitszeichen vergleicht.\n• Ein einzelnes = in einer Bedingung ist ein häufiger Fehler und führt zu Logikfehlern.\nMerke: Ein Gleichheitszeichen (=) weist zu, zwei (==) vergleichen.",
+    "verweis": "Modul 04, Abschnitt 4.7 – Fehler in Quellcode finden: Programmiersprachen und Kontrollstrukturen"
   },
   {
     "id": "M04-502",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Fehler in Quellcode"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -4739,6 +5499,11 @@
   {
     "id": "M04-503",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Fehler in Quellcode"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -4754,12 +5519,17 @@
     ],
     "fehlerZeile": 3,
     "erklaerungKurz": "Die Variable 'ergebnis' wird auf den konstanten Wert 5 gesetzt, nicht erhöht. Die Bedingung 'ergebnis != 10' wird niemals falsch und die Schleife läuft endlos.",
-    "erklaerungLang": "Der Fehler ist eine Endlosschleife: Die Variable wird nie verändert, deshalb wird die Abbruchbedingung nie falsch.\n• ergebnis=0, Bedingung 0!=10 ist wahr → ergebnis wird auf 5 gesetzt.\n• Nächster Durchlauf: ergebnis=5, Bedingung 5!=10 ist wahr → ergebnis wird wieder auf 5 gesetzt.\n• Das wiederholt sich endlos.\n• Korrekt ist 'ergebnis = ergebnis + 1' bzw. 'ergebnis += 1', damit die Variable schrittweise steigt, bis sie 10 erreicht.\nMerke: Eine Schleife braucht in jedem Durchlauf eine Änderung, die sie der Abbruchbedingung näherbringt – sonst läuft sie endlos.",
+    "erklaerungLang": "Der Fehler ist eine Endlosschleife: Die Variable bleibt ab dem ersten Durchlauf immer 5 und erreicht die 10 nie, deshalb wird die Abbruchbedingung nie falsch.\n• ergebnis=0, Bedingung 0!=10 ist wahr → ergebnis wird auf 5 gesetzt.\n• Nächster Durchlauf: ergebnis=5, Bedingung 5!=10 ist wahr → ergebnis wird wieder auf 5 gesetzt.\n• Das wiederholt sich endlos.\n• Korrekt ist 'ergebnis = ergebnis + 1' bzw. 'ergebnis += 1', damit die Variable schrittweise steigt, bis sie 10 erreicht.\nMerke: Eine Schleife braucht in jedem Durchlauf eine Änderung, die sie der Abbruchbedingung näherbringt – sonst läuft sie endlos.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest und Fehlersuche in Schleifen"
   },
   {
     "id": "M04-504",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Konsolenbefehle"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -4780,6 +5550,11 @@
   {
     "id": "M04-505",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 chmod"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -4800,6 +5575,11 @@
   {
     "id": "M04-506",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+    },
     "modul": "M04",
     "thema": "Subnetting",
     "gebiet": "B2",
@@ -4821,6 +5601,11 @@
   {
     "id": "M04-507",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Fehler in Quellcode"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -4842,6 +5627,11 @@
   {
     "id": "M04-512",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 Datenstrukturen"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -4862,6 +5652,11 @@
   {
     "id": "M04-513",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Konsolenbefehle"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -4882,6 +5677,11 @@
   {
     "id": "M04-514",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 DHCP"
+    },
     "modul": "M04",
     "thema": "DHCP & Netzwerkdienste",
     "gebiet": "A3",
@@ -4902,6 +5702,11 @@
   {
     "id": "M04-515",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+    },
     "modul": "M04",
     "thema": "Subnetting",
     "gebiet": "B2",
@@ -4923,6 +5728,11 @@
   {
     "id": "M04-516",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.05 nslookup / T2 Z. 1360–1440 DNS"
+    },
     "modul": "M04",
     "thema": "DHCP & Netzwerkdienste",
     "gebiet": "A3",
@@ -4937,12 +5747,17 @@
     ],
     "fehlerZeile": 3,
     "erklaerungKurz": "Ein Name darf nicht gleichzeitig einen A-Record und einen CNAME-Record haben (RFC 1034/2181): 'www' ist bereits in Zeile 2 als A-Record vergeben. Entweder A oder CNAME – beides zusammen ist unzulässig. Dass ein CNAME auf einen Namen außerhalb der eigenen Zone zeigt, ist dagegen völlig normal.",
-    "erklaerungLang": "Der Fehler ist ein Konflikt im DNS: Derselbe Name kann nicht gleichzeitig A-Record und CNAME-Record sein (CNAME = Canonical Name, Alias).\n• Ein Name darf nicht zugleich A- und CNAME-Record sein – Zeile 2 definiert 'www' bereits als A-Record (192.168.1.20).\n• Ein CNAME darf auf einen Namen innerhalb der eigenen Zone oder auf einen externen FQDN zeigen (FQDN = Fully Qualified Domain Name) – nur nicht auf sich selbst und nicht auf einen Namen, der schon einen A-Record hat.\n• Die letzte Zeile ist deshalb redundant und fehlerhaft.\n• Korrekt wäre entweder nur 'www  IN  A  192.168.1.20' oder 'www  IN  CNAME  webserver.example.com.' (wenn webserver ein anderer Host ist).\nMerke: Ein Name ist entweder A-Record (IP) oder CNAME (Alias) – nie beides gleichzeitig.",
+    "erklaerungLang": "Der Fehler ist ein Konflikt im DNS: Derselbe Name kann nicht gleichzeitig A-Record und CNAME-Record sein (CNAME = Canonical Name, Alias).\n• Ein Name darf nicht zugleich A- und CNAME-Record sein – Zeile 2 definiert 'www' bereits als A-Record (192.168.1.20).\n• Ein CNAME darf auf einen Namen innerhalb der eigenen Zone oder auf einen externen FQDN zeigen (FQDN = Fully Qualified Domain Name) – nur darf der Aliasname selbst keinen weiteren Eintrag (z. B. A-Record) haben.\n• Die letzte Zeile ist deshalb redundant und fehlerhaft.\n• Korrekt wäre entweder nur 'www  IN  A  192.168.1.20' oder 'www  IN  CNAME  webserver.example.com.' (wenn webserver ein anderer Host ist).\nMerke: Ein Name ist entweder A-Record (IP) oder CNAME (Alias) – nie beides gleichzeitig.",
     "verweis": "Modul 04, Abschnitt 4.5: DNS-Konfiguration und Zonendateien"
   },
   {
     "id": "M04-538",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+    },
     "modul": "M04",
     "thema": "Subnetting",
     "gebiet": "B2",
@@ -4968,7 +5783,7 @@
         "einheit": ""
       },
       {
-        "text": "Berechne die Anzahl der nutzbaren Hosts pro Subnet (2^(32-neue Präfix) - 2 für Netz- und Broadcast-Adresse).",
+        "text": "Berechne die Anzahl der nutzbaren Hosts pro Subnet (2^(32-neues Präfix) - 2 für Netz- und Broadcast-Adresse).",
         "loesung": [
           "30",
           "30,0",
@@ -4985,7 +5800,7 @@
         "einheit": ""
       }
     ],
-    "erklaerungKurz": "Subnetting teilt ein Netzwerk in kleinere Subnetze. Für 8 Subnets benötigt man 3 Bits (2^3=8). Die neue Präfix ist /27, pro Subnet stehen 30 nutzbare Adressen zur Verfügung.",
+    "erklaerungKurz": "Subnetting teilt ein Netzwerk in kleinere Subnetze. Für 8 Subnets benötigt man 3 Bits (2^3=8). Das neue Präfix ist /27, pro Subnet stehen 30 nutzbare Adressen zur Verfügung.",
     "erklaerungLang": "Um 8 Subnetze zu bilden, braucht man 3 zusätzliche Bits – das ergibt /27 mit je 30 nutzbaren Host-Adressen.\n• Schritt 1: Für 8 Subnetze gilt 2^n = 8, also n = 3 Bits.\n• Schritt 2: Neues Präfix: /24 + 3 = /27.\n• Schritt 3: Pro Subnetz 2^(32-27) = 2^5 = 32 Adressen insgesamt, minus 2 (Netz- und Broadcast-Adresse) = 30 nutzbare Host-Adressen.\n• Schritt 4: Die 8 Subnetze beginnen bei 192.168.10.0/27 (0), 192.168.10.32/27 (32), 192.168.10.64/27 (64), 192.168.10.96/27 (96), 192.168.10.128/27, 192.168.10.160/27, 192.168.10.192/27, 192.168.10.224/27. Jedes Subnetz hat einen Adressbereich von 32 Adressen (Differenz 32).\nMerke: Subnetting segmentiert ein Netz sauberer und sicherer; jedes zusätzliche Bit verdoppelt die Zahl der Subnetze.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting: ein Netz in mehrere Netze teilen",
     "varianten": [
@@ -5010,7 +5825,7 @@
             "einheit": ""
           },
           {
-            "text": "Berechne die Anzahl der nutzbaren Hosts pro Subnet (2^(32-neue Präfix) - 2 für Netz- und Broadcast-Adresse).",
+            "text": "Berechne die Anzahl der nutzbaren Hosts pro Subnet (2^(32-neues Präfix) - 2 für Netz- und Broadcast-Adresse).",
             "loesung": [
               "62",
               "62,0",
@@ -5027,8 +5842,8 @@
             "einheit": ""
           }
         ],
-        "erklaerungKurz": "Subnetting teilt ein Netzwerk in kleinere Subnetze. Für 4 Subnets benötigt man 2 Bits (2^2=4). Die neue Präfix ist /26, pro Subnet stehen 62 nutzbare Adressen zur Verfügung.",
-        "erklaerungLang": "Schritt 1: Um 4 Subnets zu erstellen, brauchen wir 2^n = 4, also n = 2 Bits. Schritt 2: Neue Präfix: /24 + 2 = /26. Schritt 3: Pro Subnet: 2^(32-26) = 2^6 = 64 Adressen insgesamt, minus 2 (Netz- und Broadcast-Adresse) = 62 nutzbare Host-Adressen. Schritt 4: Die Subnets beginnen bei: 192.168.20.0/26, 192.168.20.64/26, 192.168.20.128/26, 192.168.20.192/26. Jedes Subnet hat einen Adressbereich von 64 Adressen (Differenz 64). Subnetting ist essentiell für IP-Netzwerkdesign: Es ermöglicht bessere Segmentierung, Sicherheit und Effizienz."
+        "erklaerungKurz": "Subnetting teilt ein Netzwerk in kleinere Subnetze. Für 4 Subnets benötigt man 2 Bits (2^2=4). Das neue Präfix ist /26, pro Subnet stehen 62 nutzbare Adressen zur Verfügung.",
+        "erklaerungLang": "Schritt 1: Um 4 Subnets zu erstellen, brauchen wir 2^n = 4, also n = 2 Bits. Schritt 2: Neues Präfix: /24 + 2 = /26. Schritt 3: Pro Subnet: 2^(32-26) = 2^6 = 64 Adressen insgesamt, minus 2 (Netz- und Broadcast-Adresse) = 62 nutzbare Host-Adressen. Schritt 4: Die Subnets beginnen bei: 192.168.20.0/26, 192.168.20.64/26, 192.168.20.128/26, 192.168.20.192/26. Jedes Subnet hat einen Adressbereich von 64 Adressen (Differenz 64). Subnetting ist essentiell für IP-Netzwerkdesign: Es ermöglicht bessere Segmentierung, Sicherheit und Effizienz."
       },
       {
         "frage": "Ein Unternehmen nutzt das Netzwerk 172.16.5.0/24. Dieses soll in 16 gleich große Subnets für verschiedene Abteilungen aufgeteilt werden. Berechne die neue Subnetzmaske, die Anzahl der nutzbaren Adressen pro Subnet und gib die ersten vier Subnets an.",
@@ -5051,7 +5866,7 @@
             "einheit": ""
           },
           {
-            "text": "Berechne die Anzahl der nutzbaren Hosts pro Subnet (2^(32-neue Präfix) - 2 für Netz- und Broadcast-Adresse).",
+            "text": "Berechne die Anzahl der nutzbaren Hosts pro Subnet (2^(32-neues Präfix) - 2 für Netz- und Broadcast-Adresse).",
             "loesung": [
               "14",
               "14,0",
@@ -5068,14 +5883,19 @@
             "einheit": ""
           }
         ],
-        "erklaerungKurz": "Subnetting teilt ein Netzwerk in kleinere Subnetze. Für 16 Subnets benötigt man 4 Bits (2^4=16). Die neue Präfix ist /28, pro Subnet stehen 14 nutzbare Adressen zur Verfügung.",
-        "erklaerungLang": "Schritt 1: Um 16 Subnets zu erstellen, brauchen wir 2^n = 16, also n = 4 Bits. Schritt 2: Neue Präfix: /24 + 4 = /28. Schritt 3: Pro Subnet: 2^(32-28) = 2^4 = 16 Adressen insgesamt, minus 2 (Netz- und Broadcast-Adresse) = 14 nutzbare Host-Adressen. Schritt 4: Die Subnets beginnen bei: 172.16.5.0/28, 172.16.5.16/28, 172.16.5.32/28, 172.16.5.48/28, 172.16.5.64/28, 172.16.5.80/28, 172.16.5.96/28, 172.16.5.112/28 usw.. Jedes Subnet hat einen Adressbereich von 16 Adressen (Differenz 16). Subnetting ist essentiell für IP-Netzwerkdesign: Es ermöglicht bessere Segmentierung, Sicherheit und Effizienz."
+        "erklaerungKurz": "Subnetting teilt ein Netzwerk in kleinere Subnetze. Für 16 Subnets benötigt man 4 Bits (2^4=16). Das neue Präfix ist /28, pro Subnet stehen 14 nutzbare Adressen zur Verfügung.",
+        "erklaerungLang": "Schritt 1: Um 16 Subnets zu erstellen, brauchen wir 2^n = 16, also n = 4 Bits. Schritt 2: Neues Präfix: /24 + 4 = /28. Schritt 3: Pro Subnet: 2^(32-28) = 2^4 = 16 Adressen insgesamt, minus 2 (Netz- und Broadcast-Adresse) = 14 nutzbare Host-Adressen. Schritt 4: Die Subnets beginnen bei: 172.16.5.0/28, 172.16.5.16/28, 172.16.5.32/28, 172.16.5.48/28, 172.16.5.64/28, 172.16.5.80/28, 172.16.5.96/28, 172.16.5.112/28 usw.. Jedes Subnet hat einen Adressbereich von 16 Adressen (Differenz 16). Subnetting ist essentiell für IP-Netzwerkdesign: Es ermöglicht bessere Segmentierung, Sicherheit und Effizienz."
       }
     ]
   },
   {
     "id": "M04-562",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1113–1175 ER"
+    },
     "modul": "M04",
     "thema": "ER-Modell & Datenbanken",
     "gebiet": "B1",
@@ -5110,6 +5930,11 @@
   {
     "id": "M04-563",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Klassendiagramm"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -5144,6 +5969,11 @@
   {
     "id": "M04-701",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Pseudocode/PAP"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -5184,6 +6014,11 @@
   {
     "id": "M04-702",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 BS-Installation/UEFI"
+    },
     "modul": "M04",
     "thema": "Praxisszenarien",
     "gebiet": "A3",
@@ -5205,6 +6040,11 @@
   {
     "id": "M04-703",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.04 Lizenzarten/UrhG"
+    },
     "modul": "M04",
     "thema": "Lizenzen & Urheberrecht",
     "gebiet": "A2",
@@ -5216,7 +6056,7 @@
       "Freeware ist automatisch auch Open-Source-Software, weil sie kostenlos abgegeben wird",
       "Bei proprietärer Software erwirbt der Kunde in der Regel nur ein Nutzungsrecht, nicht das Urheberrecht",
       "Das Urheberrecht an einem selbst entwickelten Programm kann in Deutschland vollständig an einen Käufer verkauft werden",
-      "Copyleft-Lizenzen wie die GPL verlangen, dass abgeleitete Werke unter derselben Lizenz veröffentlicht werden",
+      "Copyleft-Lizenzen wie die GPL verlangen, dass abgeleitete Werke bei Weitergabe unter derselben Lizenz stehen",
       "Eine Volumenlizenz erlaubt die Nutzung der Software auf einer vertraglich festgelegten Anzahl von Geräten"
     ],
     "loesungIndizes": [
@@ -5226,7 +6066,7 @@
       5
     ],
     "erklaerungKurz": "Open Source erlaubt Einsicht, Änderung und Weitergabe; gekaufte proprietäre Software gewährt nur Nutzungsrechte; die GPL hat Copyleft; Volumenlizenzen gelten für viele Geräte. Freeware ist nur kostenlos, nicht quelloffen; das Urheberrecht ist nicht übertragbar.",
-    "erklaerungLang": "Open Source heißt einsehbarer Quellcode, Freeware nur kostenlose Nutzung – gekauft wird immer nur ein Nutzungsrecht.\n• Open-Source-Lizenzen gewähren die Freiheit, den Quellcode einzusehen, zu verändern und weiterzugeben.\n• Freeware ist dagegen lediglich kostenlos nutzbar – der Quellcode bleibt meist verschlossen.\n• Beim Kauf proprietärer Software erhält der Kunde nur ein Nutzungsrecht (Lizenz); das Urheberrecht verbleibt beim Hersteller.\n• In Deutschland ist das Urheberrecht als solches nicht übertragbar (§ 29 UrhG = Urheberrechtsgesetz) – verkauft werden können nur Nutzungsrechte.\n• Copyleft-Lizenzen wie die GPL verpflichten dazu, abgeleitete Werke unter derselben Lizenz zu veröffentlichen (GPL = GNU General Public License).\n• Volumenlizenzen decken eine vereinbarte Anzahl von Installationen ab und vereinfachen die Lizenzverwaltung im Unternehmen.\nMerke: Kostenlos heißt nicht quelloffen – und gekauft wird nie das Urheberrecht, sondern nur die Nutzung.",
+    "erklaerungLang": "Open Source heißt einsehbarer Quellcode, Freeware nur kostenlose Nutzung – gekauft wird immer nur ein Nutzungsrecht.\n• Open-Source-Lizenzen gewähren die Freiheit, den Quellcode einzusehen, zu verändern und weiterzugeben.\n• Freeware ist dagegen lediglich kostenlos nutzbar – der Quellcode bleibt meist verschlossen.\n• Beim Kauf proprietärer Software erhält der Kunde nur ein Nutzungsrecht (Lizenz); das Urheberrecht verbleibt beim Hersteller.\n• In Deutschland ist das Urheberrecht als solches nicht übertragbar (§ 29 UrhG = Urheberrechtsgesetz) – verkauft werden können nur Nutzungsrechte.\n• Copyleft-Lizenzen wie die GPL verpflichten dazu, abgeleitete Werke bei Weitergabe unter dieselbe Lizenz zu stellen (GPL = GNU General Public License).\n• Volumenlizenzen decken eine vereinbarte Anzahl von Installationen ab und vereinfachen die Lizenzverwaltung im Unternehmen.\nMerke: Kostenlos heißt nicht quelloffen – und gekauft wird nie das Urheberrecht, sondern nur die Nutzung.",
     "verweis": "Modul 04, Abschnitt 4.4 – Softwarelizenzen & Urheberrecht",
     "distraktorErklaerungen": [
       "",
@@ -5240,6 +6080,11 @@
   {
     "id": "M04-731",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Bildschirmmasken"
+    },
     "modul": "M04",
     "thema": "GUI-Entwurf & Software-Ergonomie",
     "gebiet": "A3",
@@ -5266,6 +6111,11 @@
   {
     "id": "M04-732",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Bildschirmmasken ISO 9241-110"
+    },
     "modul": "M04",
     "thema": "GUI-Entwurf & Software-Ergonomie",
     "gebiet": "A3",
@@ -5292,6 +6142,11 @@
   {
     "id": "M04-733",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Barrierefreiheit"
+    },
     "modul": "M04",
     "thema": "GUI-Entwurf & Software-Ergonomie",
     "gebiet": "A3",
@@ -5324,6 +6179,11 @@
   {
     "id": "M04-734",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 ISO 9241-110"
+    },
     "modul": "M04",
     "thema": "GUI-Entwurf & Software-Ergonomie",
     "gebiet": "A3",
@@ -5359,6 +6219,11 @@
   {
     "id": "M04-735",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Bildschirmmasken/CI"
+    },
     "modul": "M04",
     "thema": "GUI-Entwurf & Software-Ergonomie",
     "gebiet": "A3",
@@ -5382,16 +6247,23 @@
           "nur über Farbe"
         ],
         [
-          "Stern",
-          "Legende",
-          "Text oder Symbol",
-          "zusätzlich Text"
+          "Fehlertoleranz",
+          "Sicherheitsabfrage",
+          "Rückfrage"
+        ],
+        [
+          "Corporate Design",
+          "Corporate Identity",
+          "Styleguide"
         ]
       ],
       "kuer": [
         "Eingabemaske",
         "Ticketstatus",
         "Pflichtfeld",
+        "Stern",
+        "Legende",
+        "zusätzlich Text",
         "wahrnehmbar"
       ]
     }
@@ -5399,6 +6271,11 @@
   {
     "id": "M04-901",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -5446,6 +6323,11 @@
   {
     "id": "M04-902",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -5487,6 +6369,11 @@
   {
     "id": "M04-903",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -5524,6 +6411,11 @@
   {
     "id": "M04-904",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 IP-Adressen"
+    },
     "modul": "M04",
     "thema": "IP-Adressierung",
     "gebiet": "A3",
@@ -5550,12 +6442,17 @@
   {
     "id": "M04-905",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 IP-Adressen"
+    },
     "modul": "M04",
     "thema": "IP-Adressierung",
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 1,
-    "frage": "Welche der folgenden Adressen ist eine private IPv4-Adresse, die im Internet nicht geroutet wird?",
+    "frage": "Welche der folgenden Adressen ist eine private IPv4-Adresse nach RFC 1918?",
     "optionen": [
       "192.168.10.5",
       "8.8.8.8",
@@ -5566,7 +6463,7 @@
     "distraktorErklaerungen": [
       "",
       "8.8.8.8 ist ein öffentlicher DNS-Server von Google und damit weltweit erreichbar.",
-      "203.0.113.0/24 ist ein Dokumentationsbereich nach RFC 5737 – öffentlich vergeben, nur zu Beispielzwecken reserviert.",
+      "203.0.113.0/24 ist ein Dokumentationsbereich nach RFC 5737 – reserviert und nicht vergeben, aber nicht privat im Sinne von RFC 1918.",
       "1.1.1.1 ist ein öffentlicher DNS-Server und keine private Adresse."
     ],
     "erklaerungKurz": "Private Adressbereiche nach RFC 1918 sind 10.0.0.0/8, 172.16.0.0/12 und 192.168.0.0/16. Sie gelten nur im lokalen Netz; ins Internet gelangen die Geräte über NAT im Router.",
@@ -5576,6 +6473,11 @@
   {
     "id": "M04-907",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Pflichtenheft"
+    },
     "modul": "M04",
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
@@ -5603,6 +6505,11 @@
   {
     "id": "M04-911",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Konsolenbefehle"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -5638,6 +6545,11 @@
   {
     "id": "M04-912",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Konsolenbefehle"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -5671,6 +6583,11 @@
   {
     "id": "M04-913",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Konsolenbefehle"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -5706,6 +6623,11 @@
   {
     "id": "M04-914",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 iproute2, ping"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -5747,6 +6669,11 @@
   {
     "id": "M04-915",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 chmod"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -5780,6 +6707,11 @@
   {
     "id": "M04-916",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Kommandozeile"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -5815,6 +6747,11 @@
   {
     "id": "M04-917",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Kommandozeile"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -5848,6 +6785,11 @@
   {
     "id": "M04-931",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Pseudocode"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -5884,6 +6826,11 @@
   {
     "id": "M04-932",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Pseudocode"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -5925,6 +6872,11 @@
   {
     "id": "M04-933",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Pseudocode"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -5962,6 +6914,11 @@
   {
     "id": "M04-934",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Pseudocode"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -5997,6 +6954,11 @@
   {
     "id": "M04-935",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Pseudocode"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -6036,6 +6998,11 @@
   {
     "id": "M04-936",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Pseudocode"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -6072,6 +7039,11 @@
   {
     "id": "M04-937",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 Prozeduren/Funktionen"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -6108,6 +7080,11 @@
   {
     "id": "M04-940",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -6160,6 +7137,11 @@
   {
     "id": "M04-941",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -6212,6 +7194,11 @@
   {
     "id": "M04-942",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -6263,6 +7250,11 @@
   {
     "id": "M04-943",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -6315,6 +7307,11 @@
   {
     "id": "M04-944",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -6368,6 +7365,11 @@
   {
     "id": "M04-945",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -6421,6 +7423,11 @@
   {
     "id": "M04-946",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -6486,6 +7493,11 @@
   {
     "id": "M04-947",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -6532,6 +7544,11 @@
   {
     "id": "M04-948",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -6580,6 +7597,11 @@
   {
     "id": "M04-949",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -6637,6 +7659,11 @@
   {
     "id": "M04-950",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -6704,6 +7731,11 @@
   {
     "id": "M04-951",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -6752,6 +7784,11 @@
   {
     "id": "M04-952",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -6805,6 +7842,11 @@
   {
     "id": "M04-953",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -6853,6 +7895,11 @@
   {
     "id": "M04-954",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -6912,6 +7959,11 @@
   {
     "id": "M04-955",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -6980,6 +8032,11 @@
   {
     "id": "M04-956",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -7032,6 +8089,11 @@
   {
     "id": "M04-960",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Pseudocode"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -7068,6 +8130,11 @@
   {
     "id": "M04-961",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Pseudocode"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -7105,6 +8172,11 @@
   {
     "id": "M04-962",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Pseudocode"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -7141,6 +8213,11 @@
   {
     "id": "M04-963",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Pseudocode"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -7178,6 +8255,11 @@
   {
     "id": "M04-964",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Pseudocode"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -7217,6 +8299,11 @@
   {
     "id": "M04-965",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Pseudocode"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -7254,6 +8341,11 @@
   {
     "id": "M04-966",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Pseudocode"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -7293,6 +8385,11 @@
   {
     "id": "M04-967",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 Prozeduren/Funktionen"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -7328,6 +8425,11 @@
   {
     "id": "M04-968",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 Datenstrukturen (Felder)"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -7364,6 +8466,11 @@
   {
     "id": "M04-969",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Pseudocode"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -7403,6 +8510,11 @@
   {
     "id": "M04-970",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Pseudocode"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -7442,6 +8554,11 @@
   {
     "id": "M04-971",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 Variablen"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -7478,6 +8595,11 @@
   {
     "id": "M04-972",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Pseudocode"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -7517,6 +8639,11 @@
   {
     "id": "M04-975",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Konsolenbefehle"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -7551,6 +8678,11 @@
   {
     "id": "M04-976",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Konsolenbefehle"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -7586,6 +8718,11 @@
   {
     "id": "M04-977",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 1,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.05 Konsolenbefehle"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -7620,6 +8757,11 @@
   {
     "id": "M04-978",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Kommandozeile"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -7654,6 +8796,11 @@
   {
     "id": "M04-979",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Kommandozeile"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -7688,6 +8835,11 @@
   {
     "id": "M04-980",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Konsolenbefehle (iproute2, ping)"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -7728,6 +8880,11 @@
   {
     "id": "M04-981",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Konsolenbefehle"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -7740,7 +8897,11 @@
         "akzeptiert": [
           "ss -tulpen",
           "ss -tulnpe",
-          "ss -tlupen"
+          "ss -tlupen",
+          "ss -tulpn",
+          "ss -tulnp",
+          "ss -tunlp",
+          "ss -lntup"
         ]
       },
       {
@@ -7763,6 +8924,11 @@
   {
     "id": "M04-982",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 1,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Kommandozeile"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -7802,6 +8968,11 @@
   {
     "id": "M04-983",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Konsolenbefehle (ls)"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -7835,6 +9006,11 @@
   {
     "id": "M04-984",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Konsolenbefehle (chmod, cp)"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -7869,6 +9045,11 @@
   {
     "id": "M04-985",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Konsolenbefehle (mkdir)"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -7906,6 +9087,11 @@
   {
     "id": "M04-986",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Konsolenbefehle (del, cp)"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -7941,6 +9127,11 @@
   {
     "id": "M04-987",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Kommandozeile"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -7978,6 +9169,11 @@
   {
     "id": "M04-993",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Fehler in Quellcode finden"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -7998,6 +9194,11 @@
   {
     "id": "M04-994",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Fehler in Quellcode finden"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -8021,6 +9222,11 @@
   {
     "id": "M04-996",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 UML Klassendiagramm"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
@@ -8055,7 +9261,7 @@
       }
     ],
     "erklaerungKurz": "Der dritte Bereich einer UML-Klasse enthält die Methoden (Operationen) der Klasse.",
-    "erklaerungLang": "Eine UML-Klasse wird als Rechteck mit drei Bereichen dargestellt.\n• Oben: der Klassenname.\n• In der Mitte: die Attribute (Eigenschaften).\n• Unten: die Methoden (Operationen), die das Verhalten der Klasse beschreiben, z. B. berechneGehalt() oder anmelden().\n• Beim Schreibtischtest werden anhand dieser Methoden die Abläufe eines Programms manuell nachvollzogen.\nMerke: UML-Klasse = Name / Attribute / Methoden; der Schreibtischtest spielt die Methoden von Hand durch.",
+    "erklaerungLang": "Eine UML-Klasse wird als Rechteck mit drei Bereichen dargestellt.\n• Oben: der Klassenname.\n• In der Mitte: die Attribute (Eigenschaften).\n• Unten: die Methoden (Operationen), die das Verhalten der Klasse beschreiben, hier getName().\nMerke: UML-Klasse = Name / Attribute / Methoden.",
     "verweis": "Modul 04, Abschnitt 4.7 – UML-Klassendiagramm"
   }
 ]

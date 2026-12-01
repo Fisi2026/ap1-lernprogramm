@@ -2,10 +2,28 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag.",
  "aufgaben": [
   {
+   "id": "A41",
+   "titel": "Live-Beleg v2.14.6 (M04-Umsetzung) im eingebauten Browser in den nächsten Commit übernehmen",
+   "status": "offen",
+   "beleg": "BUILD_LOG 342"
+  },
+  {
+   "id": "A42",
+   "titel": "Q8 Qualitaetsrunde M03 nach E083/E084/E087 wie M04 (dort auch M03-743 „FK03“, M03-314 „kontrollrechnung“, M03-612 vier Maßnahmen/pflicht 3, M03-311 Lücke 4 „IT“; Klasse-M-Funde vor dem Melden gegen `dropdownAkzeptiert` prüfen)",
+   "status": "offen",
+   "beleg": "BUILD_LOG 342"
+  },
+  {
+   "id": "A43",
+   "titel": "M04-904 Längen-Gleichstand 79/79 (Bestand) bei Gelegenheit lösen",
+   "status": "offen",
+   "beleg": "BUILD_LOG 342"
+  },
+  {
    "id": "A39",
    "titel": "Q7 M04 umsetzen (E090): alle 43 Ä aus `docs/befunde/QUALITAET_M04.md` (darin 981 `ss -tulpn`) plus Zusatz-Ä M06-943 (Salt/Hashwert), M07-932 (SLA), M05-952 (KVP/Plan/Check) in `akzeptiert`; Kurs 04 K1 (Z. 518 Apache), K2 (Z. 756–766 Praxisbeispiel APIPA), K3 (Z. 1210/1433 extend-Richtung), K4 (Z. 1246–1247 abstrakte Klasse), Spickzettel prüfen; Anker `begriffe_belegt.json` mit Gegenprobe; Release v2.14.6 – in eigener Sitzung (danach Q8 M03: dort auch M03-743 „FK03“, M03-314 „kontrollrechnung“, M03-612 vier Maßnahmen/pflicht 3, M03-311 Lücke 4 „IT“)",
-   "status": "offen",
-   "beleg": "BUILD_LOG 340, E090"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 342, v2.14.6 (43 Ä, Kurs 04 K1–K4, 5 Anker; 3 Zusatz-Ä gemessen Fehlalarm, siehe QUALITAET_M04.md „Stand Umsetzung“)"
   },
   {
    "id": "A38",

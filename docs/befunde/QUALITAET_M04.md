@@ -417,3 +417,33 @@ Spalten: E1/E2 = Ebel AP1/AP2 · V = Vorschlag (B behalten, Ä ändern, L lösch
 - **Kurs 04:** K1 (Z. 518 Apache aus der GPL-Zeile), K2 (Z. 756–766 Praxisbeispiel stimmig), K3 (Z. 1210/1433 extend-Richtung), K4 (Z. 1246–1247
   abstrakte Klasse) korrigieren; ISO-9241-110-Namen bleiben. Spickzettel auf dieselben Sätze prüfen.
 - **Umsetzung** in eigener Sitzung, **Release v2.14.6**.
+
+## Stand Umsetzung (01.12.2026, gmail, Opus – E090, BUILD_LOG 342, v2.14.6)
+
+- **Alle 43 Ä umgesetzt** per Rohtext-Ersatz je Frageblock (`_to_delete/helfer/m04u/edits.py`: 83 Eingriffe in 3 Pool-Dateien – `pool_m04.json`,
+  `pool_m_lueckenkette.json` (922), `pool_m_szenario2.json` (924) –, je Fundstelle genau die erwartete Zahl im Block, `json.loads`-Probe, Gegenprobe:
+  jede andere Frage unverändert, jede der 43 geändert). `pool_query.js laengen M04`: Tell 2 = M04-317 (Längenausnahme, regeln/pool.md) und M04-904
+  (Gleichstand 79/79, Bestand B, nicht angefasst), überlang 0. `pool_laden.js --pruefe` 1451.
+- **Lesarten, bewusst:** 019 Fall jetzt „GPL-lizenzierte ERP-Lösung, angepasstes Modul an Partnerbetriebe verkaufen“, Lösung „den Käufern den
+  geänderten Quellcode unter der GPL zur Verfügung stellen“ · 204 Paar 2 → `ping 127.0.0.1` / eigener TCP/IP-Stack, Lang um die Loopback-Zeile ergänzt ·
+  735 zwei `pflicht`-Gruppen ergänzt (Fehlertoleranz/Sicherheitsabfrage/Rückfrage · Corporate Design/Corporate Identity/Styleguide) · 905 Stamm
+  „private IPv4-Adresse nach RFC 1918“, Distraktor 203.0.113.7 bleibt (Erklärung: reserviert, nicht vergeben, aber nicht privat) · 922 „Zählschleife“
+  (Lücke 2) und „Bedingung“ (Lücke 3) aus `akzeptiert` · 924 Lang: netstat/tracert statt „format C:“ · 008/009 auch die Kurz-Erklärung (gleiche
+  Klasse A) · 538 auch „32-neue Präfix“ in den Schritttexten (3×) · 312 richtige Option ohne „kostenlos“ (sonst Längen-Tell).
+- **3 Zusatz-Ä (M06-943, M07-932, M05-952) NICHT umgesetzt – Fehlalarm, gemessen:** Die Wörter „Salt“, „Hashwert“, „SLA“, „KVP“, „Plan“, „Check“
+  sind jeweils die RICHTIGE OPTION der Lücke. `dropdownAkzeptiert` (`neu/src/kern/bewertung.ts:158–161`) nimmt im Freitextmodus die richtige Option
+  plus `akzeptiert` an – der Eintrag wäre wirkungslos doppelt. Dazu: `gradeDropdownText` wird in `neu/src` nirgends aufgerufen (`grep -rn` nur die
+  Definition); die Registry bewertet `dropdown` mit `gradeDropdown` (Auswahl-Index). Der Nachscan hatte `akzeptiert` ohne die Option gelesen.
+  Folge auch für 922: die Klasse-M-Einträge wirken in der neuen App derzeit nicht (Datenpflege, keine Lernerwirkung).
+- **Kurs 04:** K1 Z. 518 Apache gestrichen (GIMP; Apache HTTP Server unter der permissiven Apache License), dazu Z. 413 „Lizenzen wie GPL, MIT oder
+  Apache License“ (der Anker fand dort Apache neben „Lizenzen wie GPL“) · K2 Praxisbeispiel 2: APIPA ohne Standardgateway, ping 192.168.1.1
+  Zeitüberschreitung, Diagnose DHCP-Fehler (Kabel/Port, DHCP-Dienst, Pool erschöpft, `ipconfig /renew`), ping 8.8.8.8/nslookup erst mit gültiger IP ·
+  K3 beide `<<extend>>`-Pfeile (Z. 1211/1434) vom erweiternden zum Basisfall, dazu Zeile „Pfeilrichtung“ bei den Use-Case-Elementen ·
+  K4 „kann abstrakte Methoden (Kopf ohne Rumpf) enthalten; umgekehrt muss jede Klasse mit einer abstrakten Methode selbst abstrakt sein“.
+  **Spickzettel** geprüft: Z. 109 (UML, include/extend ohne Richtung) und Z. 92 (APIPA) richtig, kein Apache/GPL, keine abstrakte Klasse.
+- **Anker** `begriffe_belegt.json` (5): „Copyleft“ (Klasse A: müssen auch veröffentlicht / ebenfalls unter GPL veröffentlicht / unter derselben Lizenz
+  veröffentlicht|zu veröffentlichen, Fenster 150, ohne Entwarnung – der GPL-Anker schweigt dort wegen seiner Entwarnung „Weitergabe“), „bei Änderungen
+  offengelegt“ (A, Nachbar GPL), „Apache“ (B, Nachbarn GPL/Copyleft, Entwarnung „Apache License“, Fenster 100), „abstrakte Methode“ (I, „mindestens
+  eine“), „foreign key“ (K, „ID mit“). **Gegenprobe im Wegwerf-Worktree am Ur-Zustand (main `30f824c`): 10 Treffer** – M04-008, 310, 703 · 312 ·
+  009, 04#411, 04#516 · 209, 04#1215 · 486; **nach der Korrektur `pool_query.js begriffe` SUMME 0.**
+- **Wichtigkeit** 285/285 gesetzt (`wichtigkeit.py --setze docs/befunde/QUALITAET_M04.md`, 10 Pool-Dateien), `--pruefe` OK 1114 von 1451.

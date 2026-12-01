@@ -170,6 +170,11 @@
   {
     "id": "M04-997",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Konsolenbefehle (ipconfig)"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -218,6 +223,11 @@
   {
     "id": "M04-998",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Netzwerk, ping"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -266,6 +276,11 @@
   {
     "id": "M04-999",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.05 Netzwerk (IP)"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",

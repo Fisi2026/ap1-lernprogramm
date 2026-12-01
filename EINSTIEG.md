@@ -16,12 +16,12 @@ naechsten Griff. Verbrauch: die `[limits]`-Zeilen des Plugin-Hooks (seit 12.10. 
 
 ## 2. Stand (aus START_PROMPT.md gezogen)
 
-**APP_VERSION 2.14.5 · app-sw ap1-app-2.14.5 · Pool 1451 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
-**LIVE beim Lerner: v2.14.5 · committet auf main: v2.14.5 · PUSH DURCH**
+**APP_VERSION 2.14.6 · app-sw ap1-app-2.14.6 · Pool 1451 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
+**LIVE beim Lerner: v2.14.6 · committet auf main: v2.14.6 · PUSH DURCH**
 
 ## 3. Naechster Griff (letzter BUILD_LOG-Eintrag)
 
-**Damit offen:** Q7 M04 umsetzen (E090): alle 43 Ä aus `docs/befunde/QUALITAET_M04.md` (darin 981 `ss -tulpn`) plus Zusatz-Ä M06-943 (Salt/Hashwert), M07-932 (SLA), M05-952 (KVP/Plan/Check) in `akzeptiert`; Kurs 04 K1 (Z. 518 Apache), K2 (Z. 756–766 Praxisbeispiel APIPA), K3 (Z. 1210/1433 extend-Richtung), K4 (Z. 1246–1247 abstrakte Klasse), Spickzettel prüfen; Anker `begriffe_belegt.json` mit Gegenprobe; Release v2.14.6 – in eigener Sitzung (danach Q8 M03: dort auch M03-743 „FK03“, M03-314 „kontrollrechnung“, M03-612 vier Maßnahmen/pflicht 3, M03-311 Lücke 4 „IT“) · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
+**Damit offen:** Live-Beleg v2.14.6 (M04-Umsetzung) im eingebauten Browser in den nächsten Commit übernehmen · Q8 Qualitaetsrunde M03 nach E083/E084/E087 wie M04 (dort auch M03-743 „FK03“, M03-314 „kontrollrechnung“, M03-612 vier Maßnahmen/pflicht 3, M03-311 Lücke 4 „IT“; Klasse-M-Funde vor dem Melden gegen `dropdownAkzeptiert` prüfen) · M04-904 Längen-Gleichstand 79/79 (Bestand) bei Gelegenheit lösen · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
 
 ## 4. Die harten Grenzen der Bruecke
 

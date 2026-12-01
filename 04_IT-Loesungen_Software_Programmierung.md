@@ -410,7 +410,7 @@ Programme, die auf dem Betriebssystem laufen, nicht seine Kernaufgaben.
 
 ### Open Source vs. Proprietäre Software
 
-- **Open Source (z. B. Linux, Apache):** Quellcode öffentlich einsehbar und veränderbar, Lizenzen wie GPL, Community-Support. ⚠️ **Meist ohne Lizenzkosten erhältlich — aber „Open Source" heißt quelloffen, nicht kostenlos.** Es gibt bezahlte Distributionen (z. B. Red Hat Enterprise Linux), und Support kostet in jedem Fall.
+- **Open Source (z. B. Linux, Apache):** Quellcode öffentlich einsehbar und veränderbar, Lizenzen wie GPL, MIT oder Apache License, Community-Support. ⚠️ **Meist ohne Lizenzkosten erhältlich — aber „Open Source" heißt quelloffen, nicht kostenlos.** Es gibt bezahlte Distributionen (z. B. Red Hat Enterprise Linux), und Support kostet in jedem Fall.
 - **Proprietär (z. B. Windows, SAP):** Quellcode verschlossen, kommerzielle Lizenzen, professioneller Support
 
 ### Beurteilungskriterien
@@ -515,7 +515,7 @@ Das Urheberrechtsgesetz (UrhG) schützt automatisch:
 
 #### GNU GPL (General Public License)
 
-- **Zweck:** Copyleft-Lizenz für Open Source (z. B. Linux, Apache)
+- **Zweck:** Copyleft-Lizenz für Open Source (z. B. Linux, GIMP; der Apache HTTP Server steht dagegen unter der permissiven Apache License)
 - **Verpflichtung (Copyleft-Klausel):** Wenn Sie eine geänderte Fassung **weitergeben**, müssen Sie den Quellcode dieser Fassung unter der GPL offenlegen. Wer GPL-Software nur im eigenen Betrieb anpasst und nicht weitergibt, muss nichts veröffentlichen.
 - **Nicht verwechseln:** GPL heißt **nicht kostenlos**. Frei ist der Quellcode, nicht der Preis — GPL-Software darf verkauft werden.
 - **Beispiel:** Linux ist GPL-lizenziert; jeder darf den Code nutzen und ändern. Wer eine geänderte Fassung als Produkt vertreibt, gibt den Quellcode mit heraus.
@@ -756,14 +756,12 @@ nur in der aktuellen Shell-Sitzung**; dauerhaft wird er erst durch einen Eintrag
 Ein Mitarbeiter kann nicht ins Internet:
 ```
 C:\> ipconfig /all
-→ IP ist 169.254.x.x (Fehler: Keine DHCP-IP erhalten)
-C:\> ping 8.8.8.8
-→ Request timed out (Keine Verbindung)
+→ IP ist 169.254.x.x, kein Standardgateway (APIPA: keine Antwort vom DHCP-Server)
 C:\> ping 192.168.1.1
-→ Antwort von 192.168.1.1 (Router antwortet, aber kein Internet)
+→ Zeitüberschreitung (der Router liegt in einem anderen Netz als die APIPA-Adresse)
 ```
 
-**Diagnose:** DHCP-Server erreichbar? `nslookup google.com` → Fehler → DNS-Problem oder DHCP-Lease vorbei.
+**Diagnose:** Der PC hat keine DHCP-Adresse erhalten – ein DHCP-Fehler, kein DNS-Problem. Prüfen: Kabel und Switch-Port, ob der DHCP-Dienst läuft und ob sein Adresspool erschöpft ist; danach `ipconfig /renew`. Erst mit gültiger IP-Adresse lohnen `ping 8.8.8.8` und `nslookup`.
 
 ### Die DNS-Zonendatei
 
@@ -1197,6 +1195,7 @@ darstellen — genau das ist der Zweck: es erzwingt strukturierte Programmierung
 - **Anwendungsfall (Use Case):** Funktionalität (Oval)
 - **include:** Starke Abhängigkeit (wird immer mit ausgeführt, gestrichelter Pfeil, Beschriftung "<<include>>")
 - **extend:** Optionale Abhängigkeit (kann ausgeführt werden, gestrichelt, Label "<<extend>>")
+- **Pfeilrichtung:** <<include>> zeigt vom Basisfall zum eingebundenen Fall, <<extend>> vom erweiternden Fall zum Basisfall
 
 **Beispiel: Online-Shop**
 
@@ -1207,7 +1206,7 @@ darstellen — genau das ist der Zweck: es erzwingt strukturierte Programmierung
             |
             +--- <<include>> ---> (Zahlung verarbeiten)
             |
-            +--- <<extend>> ---> (Rabatt anwenden) [optional]
+            +<-- <<extend>> --- (Rabatt anwenden) [optional]
   
 [Admin] -----> (Benutzer verwalten)
 ```
@@ -1244,7 +1243,8 @@ darstellen — genau das ist der Zweck: es erzwingt strukturierte Programmierung
 
 **Besondere Klassen:**
 - **Abstrakte Klasse:** Name *kursiv* und mit `{abstract}` gekennzeichnet; sie kann nicht selbst
-  instanziiert werden und enthält mindestens eine abstrakte Methode.
+  instanziiert werden und kann abstrakte Methoden (Kopf ohne Rumpf) enthalten. Umgekehrt muss jede
+  Klasse mit einer abstrakten Methode selbst abstrakt sein.
 - **Schnittstelle:** mit `<<interface>>` über dem Namen; sie schreibt nur Methodenköpfe vor.
   Eine Klasse, die sie erfüllt, wird mit einer **gestrichelten** Linie und leerer Pfeilspitze
   verbunden (Implementierung) — im Unterschied zur durchgezogenen Linie bei der Vererbung.
@@ -1430,7 +1430,7 @@ Ausgabe: "Finale Summe: " + Summe
        |
        +-----> (Rezept ausstellen)
                  |
-                 +--- <<extend>> ---> (Nebenwirkungswarnung) [optional]
+                 +<-- <<extend>> --- (Nebenwirkungswarnung) [optional]
 
 [Admin] -----> (Benutzer verwalten)
 ```
