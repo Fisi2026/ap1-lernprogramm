@@ -2,6 +2,11 @@
   {
     "id": "M03-932",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -54,6 +59,11 @@
   {
     "id": "M03-933",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -112,11 +122,11 @@
     "schwierigkeit": 2,
     "frage": "Welches Schutzziel wird durch die jeweilige Maßnahme primär geschützt? Kreuze an.",
     "erklaerungKurz": "Verschlüsselung und Zugriffsberechtigungen sichern die Vertraulichkeit, Signaturen/Hashwerte die Integrität, redundante Server die Verfügbarkeit.",
-    "erklaerungLang": "Jede Maßnahme lässt sich einem der drei Schutzziele zuordnen, wenn man fragt: Was wäre der Schaden, wenn sie fehlt?\n• Verschlüsselung schützt die VERTRAULICHKEIT: Ohne sie könnte ein Unbefugter mitlesen. Sie verhindert nicht, dass Daten verändert werden – dafür braucht es zusätzlich Integritätsschutz.\n• Zugriffsberechtigungen nach Need-to-know schützen ebenfalls die Vertraulichkeit: Wer die Daten nicht braucht, sieht sie nicht.\n• Digitale Signatur und Hashwert schützen die INTEGRITÄT: Sie machen jede nachträgliche Änderung erkennbar. Die Signatur belegt zusätzlich die Herkunft.\n• Redundante Server, Cluster und RAID schützen die VERFÜGBARKEIT: Fällt eine Komponente aus, übernimmt die andere. ⚠️ RAID ist kein Backup – es schützt gegen Hardwareausfall, nicht gegen Löschen oder Verschlüsselungstrojaner.\n• Die drei Ziele stehen teils im Konflikt: Starke Verschlüsselung kann die Verfügbarkeit gefährden, wenn der Schlüssel verloren geht.\nMerke: Vertraulichkeit heißt nicht lesbar, Integrität heißt nicht unbemerkt änderbar, Verfügbarkeit heißt erreichbar.",
+    "erklaerungLang": "Jede Maßnahme lässt sich einem der drei Schutzziele zuordnen, wenn man fragt: Was wäre der Schaden, wenn sie fehlt?\n• Verschlüsselung schützt die VERTRAULICHKEIT: Ohne sie könnte ein Unbefugter mitlesen. Sie verhindert nicht, dass Daten verändert werden – dafür braucht es zusätzlich Integritätsschutz.\n• Zugriffsberechtigungen nach Need-to-know schützen ebenfalls die Vertraulichkeit: Wer die Daten nicht braucht, sieht sie nicht.\n• Digitale Signatur und Hashwert schützen die INTEGRITÄT: Sie machen jede nachträgliche Änderung erkennbar. Die Signatur belegt zusätzlich die Herkunft.\n• Redundante Server im Cluster schützen die VERFÜGBARKEIT: Fällt ein Server aus, übernimmt der andere.\n• Die drei Ziele stehen teils im Konflikt: Starke Verschlüsselung kann die Verfügbarkeit gefährden, wenn der Schlüssel verloren geht.\nMerke: Vertraulichkeit heißt nicht lesbar, Integrität heißt nicht unbemerkt änderbar, Verfügbarkeit heißt erreichbar.",
     "verweis": "Modul 06, Abschnitt 6.1 CIA-Schutzziele",
     "zeilen": [
       "Datenverschlüsselung",
-      "Redundante Server (Cluster/RAID)",
+      "Redundante Server (Cluster)",
       "Digitale Signatur / Hashwert",
       "Zugriffsberechtigungen (Need-to-know)"
     ],

@@ -586,6 +586,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Hardwareplanung"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -634,6 +639,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 SATA/NVMe"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -656,13 +666,10 @@
           "6 Gbit/s",
           "600 MB/s",
           "550 MB/s"
-        ],
-        [
-          "AHCI",
-          "Advanced Host Controller Interface"
         ]
       ],
       "kuer": [
+        "AHCI",
         "Warteschlangen",
         "M.2",
         "Latenz",
@@ -673,6 +680,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Engpässe"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -688,27 +700,26 @@
       "pflicht": [
         [
           "Arbeitsspeicher",
-          "RAM"
-        ],
-        [
-          "Auslagerung",
-          "auslagern",
-          "Swapping",
-          "Auslagerungsdatei",
-          "lagert"
+          "RAM",
+          "VRAM",
+          "Grafikspeicher",
+          "Datenträger",
+          "SSD"
         ],
         [
           "aufrüsten",
           "erweitern",
           "mehr RAM",
           "mehr Arbeitsspeicher",
-          "Aufrüstung"
+          "Aufrüstung",
+          "ersetzen",
+          "NVMe",
+          "Grafikkarte"
         ]
       ],
       "kuer": [
-        "VRAM",
-        "Grafikkarte",
-        "NVMe",
+        "Auslagerung",
+        "Swapping",
         "Engpass",
         "Task-Manager"
       ]
@@ -716,6 +727,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Netzteil"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -762,6 +778,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Hardwareplanung"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -788,6 +809,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Hardwareplanung"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -819,6 +845,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 SATA/NVMe"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -858,6 +889,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 SATA/NVMe"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -884,6 +920,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Engpässe"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -916,6 +957,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Netzteil"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -949,6 +995,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Angebotsvergleich"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -985,6 +1036,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Netzteil/Gütesiegel"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Energie",
     "gebiet": "A2",
@@ -1022,6 +1078,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Netzteil"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Energie",
     "gebiet": "A2",
@@ -1049,6 +1110,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 CPU"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -1082,6 +1148,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 CPU/RAM/GPU"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -1117,6 +1188,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Engpässe"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",

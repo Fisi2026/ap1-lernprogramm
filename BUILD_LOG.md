@@ -751,3 +751,23 @@ M08-344 neu, M08-004 fehlt, „in Textform abzufassen“ drin, kein „zürst“
 **Modell:** Opus 5.5 (Desktop, PC, Konto gmail, Sitzung aus der Leitung gestartet) · 5h 13 % → 23 % · 7T 31 % → 33 %.
 
 **Damit offen:** Plugin fisi 1.3.20 (Parallel arbeiten = Standard) in BEIDEN Konten installieren (gmail und web.de), danach Skill-Prüfsummen gegen die Startausgabe und `tools/plugin/installiert.txt` im nächsten echten Commit nachziehen · Q8 M03 umsetzen (E091): alle 50 Ä aus `docs/befunde/QUALITAET_M03.md` plus 5 Zusatz-Ä (M01-008, M05-109, M06-017, M06-308, M06-942); Klasse N nach Fragentiefe (079, 483, 562, 702, 706, 961; 030, 035, 085, 990, 991, 992; Gebietsanteil vorher rechnen); Kurs 03 K1–K7, Spickzettel prüfen; Anker `begriffe_belegt.json` mit Gegenprobe; Release v2.14.7 – in eigener Sitzung · M04-904 Längen-Gleichstand 79/79 (Bestand) bei Gelegenheit lösen · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
+
+## 01.12.2026 (345) - A44 Q8 Qualitaetsrunde M03 umgesetzt (E091) – 50 Ä + 5 Zusatz-Ä, Klasse N je Frage, Kurs 03 K1–K7, Anker 10 → 0, Wichtigkeit 1451; Release v2.14.7
+
+**Was:** Umsetzung von `docs/befunde/QUALITAET_M03.md` in vier Sitzungen (Teil 1 Werkzeuge, Teil 2 Pool, Teil 3 Messungen/Anker, Teil 4 Abschluss)
+plus Kurs-Sitzung a44-kurs03 im eigenen Worktree (übernommen per `cherry-pick -n 3685d0e`). Pool: 107 Eingriffe in 58 Fragen, 13 Dateien
+(`_to_delete/helfer/m03u/edits.py`, Rohtext-Ersatz je Frageblock), Schlüssel-Nachschärfung `edits2.py` (7 Fragen). Kurs 03 K1–K7 + Teil-Marken
+„Klausur 3 (LF3)“, Spickzettel +3 Zeilen. M03-992 Verweis → „3.1 und 3.3“ (100-m-Grenze steht nach K5 in 3.1). Details: „Stand Umsetzung“.
+**Nutzer-Entscheide (AskUserQuestion, 01.12.):** M06-017 Gruppe [USB-Stick …] bleibt PFLICHT (breiter gefasst) – **weicht von E091 „in die Kür“ ab** ·
+Trennschärfe-HINWEIS 7 → 11 (themengleich: 619 ↔ 116/618/620, 776 ↔ 780) hingenommen; Schärfungskandidat 619 gemessen und verworfen (ließ M04-750
+themenfremd durch) · Release v2.14.7.
+**Gemessen:** `probe.js` Ur-Zustand 18/22 falsch → 22/22 OK · `pool_laden.js --pruefe` POOL 1451 9 45 · `suite.sh freitext` 38/38, `didaktik` 54/54 ·
+`laengen M03` Tell 3 (001/002/020 Bestand; 207 gelöst 1,03×) · `pool_query begriffe` Ur-Zustand (Klon 9426fe9) SUMME 10 → 0 · `verweise M03`
+Ausreißer 47 → 51 (alle gewollt) · `e3_gegenprobe --streng` im Kurs-Zweig 148 → 147 · `wichtigkeit.py --pruefe` OK 1451 von 1451 · Klasse N vorher
+A2 267 / AP1 1200 / A4 5,67 %; AP2/B2: 706, 961, 990 · 964 gerendert, 854 ohne SVG (Matrix geprüft) · `release.sh 2.14.7`: Bündel index-B4_q1pda.js
+trägt 2.14.7 (3×), 2.14.6 0×. `pool_m_l4.json` nach `verweis_setzen.py` mit CRLF (Windows-Python) → auf LF zurück.
+**Nebenbefund:** `bash tools/einrichten.sh --pruefen` meldet `.tooling` OFFEN – `.tooling/node_modules/jscpd/bin/jscpd` fehlt (→ A48). Zwei Kurs-Zweige
+liegen vor (a44-kurs03 übernommen, jolly-ellis a3279f1 aus der Top-Sitzung nicht) → A47. Plugin: Konto gmail hat 1.3.19, Repo 1.3.20 (A46, Nutzer).
+**Modell:** Opus 5.5 (Desktop, PC, Konto gmail, Teil 4 aus Sitzung gestartet) · Teil 4: 5h 64 % → 70 % · 7T 38 % → 39 %.
+
+**Damit offen:** `.tooling` unvollständig: `.tooling/node_modules/jscpd/bin/jscpd` fehlt, `bash tools/einrichten.sh --pruefen` meldet `.tooling` OFFEN (jsdom/ajv/axe laden) – Ursache messen und beheben · Live-Beleg v2.14.7 (M03-Umsetzung) im eingebauten Browser in den nächsten Commit übernehmen; doppelten Kurs-Zweig `claude/jolly-ellis-63918b` (a3279f1, nicht übernommen) und Zweig `claude/a44-kurs03-af3710` samt Worktrees aufräumen · Plugin fisi 1.3.20 (Parallel arbeiten = Standard) in BEIDEN Konten installieren (gmail und web.de), danach Skill-Prüfsummen gegen die Startausgabe und `tools/plugin/installiert.txt` im nächsten echten Commit nachziehen · M04-904 Längen-Gleichstand 79/79 (Bestand) bei Gelegenheit lösen · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)

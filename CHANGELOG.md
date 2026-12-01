@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.14.7
+
+- IT-Systeme, Hardware und Wirtschaftlichkeit (M03) geprüft: 337 Fragen nach Wichtigkeit je Prüfungsteil bewertet, 50 Fragen korrigiert – u. a. die BITV verpflichtet öffentliche Stellen zu barrierefreier IT, den barrierefreien Arbeitsplatz regelt § 164 SGB IX; die BildschArbV ist seit 2016 in der ArbStättV aufgegangen; zur TCO gehören auch Entsorgung und Restwert; APIPA (169.254.x.x) ist kein privater Bereich; das 6-GHz-Band kam erst mit Wi-Fi 6E; Verteilerhierarchie und Topologie-Vergleich zählen zur AP2
+- Bewertung von Freitextantworten fairer: richtige Antworten bei vier Fragen aus Projektmanagement, Qualitätssicherung und IT-Sicherheit werden nicht mehr nur „teilweise“ gewertet; RAID aus einer AP1-Aufgabe entfernt
+- Lernunterlage 3: Wi-Fi 7 in der Standardliste; Bereitstellungsmodelle Public/Private/Hybrid Cloud; Laserdrucker nicht an die USV; Twisted Pair höchstens 100 m mit Cat 5e/6/6a; TCP/IP-Modell neben OSI; Wertschöpfungskette und Wertschöpfungstiefe (Make or Buy); ARP-Grundprinzip und `arp -a` als AP1-Stoff
+
 ## v2.14.6
 
 - IT-Lösungen und Programmierung (M04) geprüft: 285 Fragen nach Wichtigkeit je Prüfungsteil bewertet, 43 Fragen korrigiert – u. a. die GPL verlangt die Offenlegung erst bei Weitergabe; Apache steht nicht unter der GPL; eine abstrakte Klasse kann abstrakte Methoden enthalten, muss es aber nicht; der Fremdschlüssel steht auf der n-Seite (KundenID in Bestellung); IPv6-Link-Local-Adressen gibt es auf jeder Schnittstelle; Konsolenaufgabe nimmt jetzt auch `ss -tulpn` an

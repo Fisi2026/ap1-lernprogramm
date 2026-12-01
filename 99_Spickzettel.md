@@ -64,6 +64,9 @@ Kompakte Gesamtzusammenfassung aller Module. Prüfung: „Einrichten eines IT-ge
 
 **OSI-Modell (7→1):** Anwendung, Darstellung, Sitzung, Transport, Vermittlung (IP), Sicherung (Ethernet/MAC), Bitübertragung. *„Alle Priester Saufen Tequila Nach Der Predigt."*
 DNS/HTTP/SSH = Schicht 7, TCP/UDP = 4, IP/Router = 3, Switch/MAC = 2.
+**TCP/IP-Modell:** Anwendung (OSI 5–7) · Transport (4) · Internet (3) · Netzzugang (1–2).
+
+**Twisted Pair:** max. **100 m** (90 m fest + Patchkabel), darüber Glasfaser. Cat 5e = 1 Gbit/s · Cat 6 = 1 Gbit/s (10 Gbit/s nur bis ~55 m) · Cat 6a = 10 Gbit/s auf 100 m.
 
 **Dateisysteme:** FAT32 (max. 4-GB-Dateien, kompatibel), NTFS (Windows, Rechte/Journaling), APFS (macOS), ext4 (Linux).
 
@@ -81,6 +84,7 @@ DNS/HTTP/SSH = Schicht 7, TCP/UDP = 4, IP/Router = 3, Switch/MAC = 2.
 
 **Wertschöpfung = Output − Vorleistungen** — der *neue* Wert, den das Unternehmen selbst schafft.
 **Wertschöpfungskette:** Beschaffung → Produktion → Absatz (**Kernprozesse**, direkt wertschöpfend). **Unterstützungsprozesse** (IT, Personal, Verwaltung) wirken nur indirekt – nicht weniger wichtig, aber ohne Wert am Produkt selbst.
+**Wertschöpfungstiefe** = Anteil der Eigenleistung; Make or Buy – **Outsourcing senkt sie**.
 
 ---
 

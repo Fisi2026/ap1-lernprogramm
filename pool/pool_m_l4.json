@@ -157,10 +157,15 @@
   },
   {
     "id": "M03-990",
-    "pruefungsteil": "AP1",
+    "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1389 Verkabelung"
+    },
     "modul": "M03",
-    "thema": "Netzwerkkomponenten & Medien",
-    "gebiet": "A2",
+    "thema": "Netzwerktopologien",
+    "gebiet": "B2",
     "typ": "beschriftung",
     "schwierigkeit": 2,
     "frage": "Bei der Kirchhainer Gebäudetechnik GmbH verbindet die strukturierte Verkabelung Standortverteiler, Gebäudeverteiler, Etagenverteiler und Anschlussdose. Ordne den drei nummerierten Verkabelungsstrecken den richtigen Bereich zu.",
@@ -193,6 +198,11 @@
   {
     "id": "M03-991",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Verkabelung"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -228,6 +238,11 @@
   {
     "id": "M03-992",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 LWL"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -271,11 +286,16 @@
     ],
     "erklaerungKurz": "Twisted-Pair-Kupferkabel (Cat 5e/6a) sind auf max. 100 m Segmentlänge begrenzt, Koaxialkabel ist in der strukturierten Verkabelung nicht mehr vorgesehen. Bei 250 m ist ein Lichtwellenleiter (LWL) erforderlich.",
     "erklaerungLang": "Twisted-Pair-Verkabelung (Cat 5e/6a) ist nach Norm auf eine maximale Segmentlänge von 100 m begrenzt (90 m festverlegt + 10 m Patchkabel), da die Signaldämpfung darüber zu hoch wird. Koaxialkabel ist in der modernen strukturierten Verkabelung nicht mehr vorgesehen. Für die geforderte Strecke von 250 m zwischen zwei Verteilern muss daher ein Lichtwellenleiter (LWL) eingesetzt werden, der je nach Fasertyp (Multimode/Singlemode) Reichweiten von mehreren hundert Metern bis zu vielen Kilometern erlaubt und zudem unempfindlich gegen elektromagnetische Störungen ist – auf einem Werksgelände mit Metallverarbeitung ein zusätzlicher Vorteil.",
-    "verweis": "Modul 03, Abschnitt 3.3 – Übertragungsmedien und Reichweiten"
+    "verweis": "Modul 03, Abschnitt 3.1 und 3.3 – Strukturierte Verkabelung, Übertragungsmedien und Reichweiten"
   },
   {
     "id": "M03-993",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Rack"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -316,6 +336,11 @@
   {
     "id": "M03-994",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Rack/HE"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",

@@ -255,7 +255,7 @@ Spalten: E1/E2 = Ebel AP1/AP2 · V = Vorschlag (B behalten, Ä ändern, L lösch
 | M03-703 | 3 | 1 | – | – | B | T1-03.02 OSI | 7 Schichten im SVG, Zone Schicht 4, TCP/UDP/Ports wie Kurs 3.2, sauber. Gerendert 01.12.: vollständig, innerhalb der Zeichenfläche. |
 | M03-704 | 2 | 2 | – | – | B | T1-03.01 USV | SVG-Text USV/Server/Switch/NAS/Laserdrucker, Zonen = rects, Lösung fachlich richtig. Hinweis **Verweisziel ohne Begriff:** „Laserdrucker“/Anlaufstrom steht in keiner Kursdatei (`grep -n -i laserdrucker 0*_*.md 99_*.md` = 0), USV-Konzept Kurs Z. 212–219 → Kurs-Vorschlag K4 (ein Satz „Laserdrucker nicht an die USV – Fixiereinheit zieht hohe Anlaufströme“ in Z. 212 ff.). Gerendert 01.12.: vollständig, innerhalb der Zeichenfläche. |
 | M03-705 | 3 | 1 | – | – | B | T1-03.01 Mainboard | Begriffe wie Kurs Z. 38, extra ATX-Netzteil/VGA trennen; SVG trägt nur Ziffern 1–4 – Zuordnung erst im Rendern prüfbar. Gerendert 01.12.: 1 großes Quadrat = CPU-Sockel, 2 vier Riegel = RAM, 3 langer Schlitz = PCIe x16, 4 kleine Blöcke = SATA – passt. |
-| M03-706 | 3 | 1 | – | – | B | T2 Z. 1381 Topologien | Stern/Bus/Ring, extra Mesh/Baum; SVG nur Ziffern 1–3 – im Rendern prüfen. Hinweis Klasse N: Topologien Katalog Teil 2 (wie 702). Gerendert 01.12.: 1 Stern (Mittelknoten), 2 Bus, 3 Ring – passt. |
+| M03-706 | 0 | 2 | – | – | B | T2 Z. 1381 Topologien | **Klasse N umgesetzt (E091 Punkt 2): AP2/B2, Topologie-Vergleich.** Stern/Bus/Ring, extra Mesh/Baum; SVG nur Ziffern 1–3 – im Rendern prüfen. Hinweis Klasse N: Topologien Katalog Teil 2 (wie 702). Gerendert 01.12.: 1 Stern (Mittelknoten), 2 Bus, 3 Ring – passt. |
 | M03-707 | 3 | 1 | – | – | B | T1-03.03 Ergonomie | Werte wie Kurs Z. 692–703, extra 20–30 cm/über Augenhöhe trennen; SVG nur Ziffern 1–4 (Reihenfolge 1, 3, 2, 4 im Quelltext) – Zuordnung im Rendern prüfen. Gerendert 01.12.: 1 Linie Auge → Monitor (Sehabstand), 2 Ellenbogen, 3 Bildschirmoberkante, 4 Knie – passt. |
 | M03-708 | 3 | 1 | – | – | B | T1-03.03 Ergonomie | [0,1,3,5] richtig wie Kurs Z. 692–703, Distraktorerklärungen treffen, sauber |
 | M03-709 | 3 | 1 | – | – | B | T1-03.03 Datenmengen | 8 × 10¹² ÷ 2⁴⁰ = 7,276 ≈ 7,28 TiB < 7,4 < 7,5 nachgerechnet; Distraktor 4 „8,8 TiB“ = 8 × 1,0995 (multipliziert statt geteilt), Erklärung trifft; Präfixe wie Kurs Z. 641–651, sauber |
@@ -355,7 +355,7 @@ Spalten: E1/E2 = Ebel AP1/AP2 · V = Vorschlag (B behalten, Ä ändern, L lösch
 | M03-952 | 3 | 1 | – | – | B | T1-03.03 Energiekosten | watt × h ÷ 1.000 × preisCent ÷ 100 nachgeprüft, sauber |
 | M03-953 | 3 | 1 | – | – | B | T1-03.03 Präfixe | gib × 1.024³ × 8 nachgeprüft wie Kurs Z. 641–651, sauber |
 | M03-960 | 3 | 1 | – | – | B | T1-03.02 Protokolle/Modelle | Bild: Ziffern 1–4 von oben (y 33/73/113/153), Lösung Anwendung → Netzzugang passt zu „oben = anwendungsnah“, extra Sitzungsschicht trennt, sauber. Hinweis **Verweisziel ohne Begriff:** das TCP/IP-Modell (vier Schichten) steht in keiner Kursdatei (`grep -n -i "tcp/ip\|Netzzugang\|Internetschicht" 0*_*.md 99_*.md` = nur Kurs 04 Z. 124 „TCP/IP-Stack“) → Kurs-Befund K6. Gerendert 01.12.: vier Kästen untereinander, 1 oben – passt. |
-| M03-961 | 3 | 1 | – | – | B | T2 Z. 1381 Topologien | Bild-Text Stern/Bus/Ring eindeutig, extra Masche trennt, sauber. Hinweis Klasse N: Topologien als AP1 (wie 079/483/562/706). Gerendert 01.12.: vollständig, innerhalb der Zeichenfläche. |
+| M03-961 | 0 | 2 | – | – | B | T2 Z. 1381 Topologien | **Klasse N umgesetzt (E091 Punkt 2): AP2/B2, Kurzbeschreibung → Topologie = Vergleich.** Bild-Text Stern/Bus/Ring eindeutig, extra Masche trennt, sauber. Hinweis Klasse N: Topologien als AP1 (wie 079/483/562/706). Gerendert 01.12.: vollständig, innerhalb der Zeichenfläche. |
 | M03-962 | 3 | 1 | – | – | B | T1-03.01 Hardware | Bild-Text CPU/RAM/SSD/Netzteil eindeutig, extra Grafikkarte trennt, sauber. Gerendert 01.12.: vollständig, innerhalb der Zeichenfläche. |
 | M03-963 | 3 | 1 | – | – | B | T1-03.02 OSI | Bild-Text Anwendung/Vermittlung/Sicherung → HTTP/IP/Ethernet, extra TCP trennt, sauber. Gerendert 01.12.: vollständig, innerhalb der Zeichenfläche. |
 | M03-964 | 3 | 1 | – | – | Ä | T1-03.02 OSI | Bild-Text Schicht 1/2/3 → Hub/Switch/Router richtig. **Mehrdeutige Zuordnung (neu für M03):** Zusatz-Label „Repeater“ gehört ebenfalls auf Schicht 1 (Kurs Z. 476; M03-933 kreuzt Hub und Repeater als L1 an) – wer Repeater auf Ziel 1 legt, liegt fachlich richtig und wird als falsch gewertet → Zusatz-Label „Repeater“ durch „Proxy-Server“ (Schicht 7, Kurs Z. 479) ersetzen. Gerendert 01.12.: vollständig, innerhalb der Zeichenfläche. |
@@ -370,7 +370,7 @@ Spalten: E1/E2 = Ebel AP1/AP2 · V = Vorschlag (B behalten, Ä ändern, L lösch
 | M03-980 | 3 | 1 | – | – | B | T1-03.02 IP | Zonen = rects, SVG-Text 192.168.10.50/255.255.255.0, Gateway 192.168.20.1 außerhalb .10.0/24 → Gateway fehlerhaft, erklaerungKurz nachgerechnet, Firma mit Umlaut-Probe ok, sauber. Hinweis: verweis „3.1, Netzwerkkomponenten“ mit Komma statt „ – “. Gerendert 01.12.: vollständig, innerhalb der Zeichenfläche. |
 | M03-981 | 3 | 1 | – | – | B | T1-03.02 IP | Zonen = rects, SVG-Text 192.168.30.87 / 255.255.0.0 / Gateway .30.1: mit /16 gilt 192.168.40.20 als lokal → direkte Zustellung statt Gateway, Maske fehlerhaft; erklaerungKurz nachgeprüft, sauber. Hinweis: verweis „3.1 und 3.2, … Übertragungsmedien“ (Komma, Subnetzmaske dort nicht erklärt). Gerendert 01.12.: vollständig, innerhalb der Zeichenfläche. |
 | M03-982 | 3 | 1 | – | – | B | T1-03.02 IP/DNS | Zonen = rects, DNS-Server 192.168.40.255 = Broadcast von .40.0/24, Symptom (Name nein, IP ja) passt, sauber. Gerendert 01.12.: vollständig, innerhalb der Zeichenfläche. |
-| M03-990 | 3 | 1 | – | – | B | T1-03.01 Verkabelung | Bild-Text Standort-/Gebäude-/Etagenverteiler/Dose mit 1/2/3 dazwischen → Primär/Sekundär/Tertiär wie Kurs Z. 100–104, extra Rangier-/Anschlussbereich trennen, sauber. Hinweis **Bestand uneinheitlich:** dieselbe Gliederung steht in M03-035/085 als AP2 (E1 0), hier und in 991 als AP1 – Kurs Z. 96 markiert sie nicht als AP2 → beim Nachscan `pruefungsteil` der Verkabelungsfragen angleichen. Gerendert 01.12.: vollständig, innerhalb der Zeichenfläche. |
+| M03-990 | 0 | 2 | – | – | B | T2 Z. 1389 Verkabelung | **Klasse N umgesetzt (E091 Punkt 2): AP2/B2, Verteilerhierarchie wie 035/085.** Bild-Text Standort-/Gebäude-/Etagenverteiler/Dose mit 1/2/3 dazwischen → Primär/Sekundär/Tertiär wie Kurs Z. 100–104, extra Rangier-/Anschlussbereich trennen, sauber. Hinweis **Bestand uneinheitlich:** dieselbe Gliederung steht in M03-035/085 als AP2 (E1 0), hier und in 991 als AP1 – Kurs Z. 96 markiert sie nicht als AP2 → beim Nachscan `pruefungsteil` der Verkabelungsfragen angleichen. Gerendert 01.12.: vollständig, innerhalb der Zeichenfläche. |
 | M03-991 | 3 | 1 | – | – | B | T1-03.01 Verkabelung | Dose → Patchpanel → Switch wie Kurs Z. 108–111, extra Router/Medienkonverter trennen; SVG nur Ziffern 1–3 – Reihenfolge im Rendern prüfen. Gerendert 01.12.: drei Kästen links → rechts, 1 links (arbeitsplatznah) – passt. |
 | M03-992 | 3 | 1 | – | – | B | T1-03.03 LWL | Zonen = rects, 250 m → LWL richtig, erklaerungKurz (Twisted Pair max. 100 m) fachlich richtig, sauber. Hinweis: 100-m-Grenze und Cat 5e/6a nicht im Kurs (K5, wie 909/310). Gerendert 01.12.: vollständig, innerhalb der Zeichenfläche. |
 | M03-993 | 3 | 1 | – | – | B | T1-03.01 Rack | Patchpanel/Switch/Server/USV von oben nach unten wörtlich Kurs Z. 78–85, extra Router/Kabelkanal; SVG nur Ziffern 1–4 – im Rendern prüfen. Gerendert 01.12.: vier Kästen von oben, 3 größer (Server) – passt. |
@@ -553,3 +553,40 @@ Spalten: E1/E2 = Ebel AP1/AP2 · V = Vorschlag (B behalten, Ä ändern, L lösch
   706, 961; 030, 035, 085, 990, 991, 992); Gebietsanteil vorher nachrechnen.
 - **Kurs 03:** K1–K7 alle umsetzen (K3 und K5/K6 ausdrücklich mit gewählt); Spickzettel prüfen.
 - **Umsetzung** in eigener Sitzung, **Release v2.14.7**.
+
+## Stand Umsetzung (01.12.2026, gmail, Opus – E091, BUILD_LOG 345, v2.14.7)
+
+- **Alle 50 Ä und die 5 Zusatz-Ä umgesetzt** per Rohtext-Ersatz je Frageblock (`_to_delete/helfer/m03u/edits.py`: 107 Eingriffe, 58 Fragen,
+  13 Pool-Dateien; neue Ops `sb()` Schlüssel ganz ersetzen, `fld()` Feld genau ersetzen, `fj()` Feld als JSON ersetzen, je mit Formatprobe und
+  `json.loads`-Probe). Bewertungsprobe `probe.js` (Antworten VOR dem Schlüsselwechsel geschrieben): Ur-Zustand 18 von 22 Zeilen falsch (= der Befund),
+  danach **22/22 OK**. `pool_laden.js --pruefe` POOL 1451 9 45 · `suite.sh freitext` 38/38 · `suite.sh didaktik` 54/54.
+- **Lesarten, bewusst:** 616 Diagonale √(50²+30²) ≈ 58 m, AP mittig je Hallenhälfte, Punkt One-Channel gestrichen, Kanäle 149–165 gestrichen
+  (gemessen: BNetzA, 5725–5875 MHz nur SRD mit 25 mW, Vfg. 91/2025) · 854 Zeile „Spanning Tree Protocol“ → „Repeater“ (L1), Lösungsmatrix Zeile 6
+  und beide Erklärungen · 908 Variablen 8–12 / 200–300 / 4.000–8.000 (nachgerechnet 87.318 Ziehungen, max. 5,19 Jahre, eine über 5), ×/÷/− nur
+  außerhalb `{…}` · 964 Zusatz-Label Repeater → Proxy-Server samt Erklärung (gerendert: 1 Hub/L1, 2 Switch/L2, 3 Router/L3, Proxy nur Distraktor) ·
+  207 Längen-Tell aus „E-Mail“ gelöst: DaaS-Distraktor „… und unnötig teuer“ (159 → 164 Zeichen, 1,03×); `laengen M03` Tell 3 = 001/002/020
+  (Bestand), überlang 0 · M06-942 „(Cluster/RAID)“ → „(Cluster)“ und RAID-Satz aus der Erklärung · M03-992 Verweis → „3.1 und 3.3“ (die
+  100-m-Grenze steht nach K5 in 3.1 Strukturierte Verkabelung).
+- **M06-017 – weicht von E091 ab (Nutzer-Entscheid 01.12., AskUserQuestion):** die Gruppe [USB-Stick …] bleibt **Pflicht**, breiter gefasst
+  (USB-Stick(s), Datenträger, Wechseldatenträger, portable/mobile Medien); Gruppe 3 um „schulen/Schulung“ erweitert. `probe.js` Zeile M06-017
+  Antwort 2 dafür auf „Soll nicht richtig“.
+- **Klasse N je Frage (E091 Punkt 2), Gebiete vorher A2 267, AP1 1200, A4 5,67 %:** AP1 bleiben 079, 483, 702 (Ausfall/SPOF im Stern), 562
+  (Komponenten im Stern), 991 (Strecke Dose–Patchpanel–Switch), 992 (Medium nach Länge 250 m) · **AP2/B2** mit thema „Netzwerktopologien“:
+  706 (drei Topologien benennen = Vergleich), 961 (Kurzbeschreibung → Topologie = Vergleich), 990 (Primär-/Sekundär-/Tertiärbereich =
+  Verteilerhierarchie) · 030, 035, 085 bleiben AP2 · 052 (VLAN → B2) trägt ebenfalls das thema.
+- **Trennschärfe:** nach `edits.py` 12 themenfremde Durchrutscher bei 7 Fragen → neue Schlüssel (`kand.json`, `edits2.py`: M01-008, M03-743,
+  M05-109, M06-017, M03-010, M03-776, M03-780), danach 0 themenfremd. HINWEIS themengleich **7 (HEAD 9426fe9, Wegwerf-Klon) → 11**: 619 ↔
+  116/618/620 (E091-Erweiterung RAM/VRAM/SSD/NVMe/Grafikkarte), 776 ↔ 780 (Szenario 1B). Schärfungs-Kandidat für 619 gemessen (`k619.json`):
+  sperrt nur 618 und lässt M04-750 themenfremd durch → verworfen. **Nutzer-Entscheid 01.12. (AskUserQuestion): 11 hinnehmen.**
+- **Verweise** `pool_query.js verweise M03`: Ausreißer 47 → 51 – alle gewollt (024, 608 → 4.1, 907 → 3.3, 770/771 → 3.4 TCO, 977 → 6.4; 909 und
+  992 jetzt im Ziel). Anker ist die Kursdatei, nicht die Mehrheit.
+- **Anker** `begriffe_belegt.json`: BITV + Nachbarn „Arbeitsplatz-IT“, „IT-Arbeitsplätze“; neu „Restwert“, „TCO setzt sich aus“, „169.254“,
+  „ArbStättV“, „BildschArbV“, „6 GHz“. **Gegenprobe am Ur-Zustand (Klon 9426fe9): SUMME 10** – M03-008, 020 · 012, 541 · 940 · 774 · 206 ·
+  609, 610 · 613; **nach der Korrektur und mit Kurs 03 SUMME 0** (39 maschinell, 5 dokumentiert).
+- **Wichtigkeit:** Zeilen 706, 961, 990 auf E1 0 / E2 2 (Klasse N → AP2), `wichtigkeit.py --setze` 337 gesetzt, `--pruefe` **OK 1451 von 1451**.
+- **Kurs 03** (Sitzung a44-kurs03, Zweig `claude/a44-kurs03-af3710`, übernommen per `cherry-pick -n 3685d0e`): K1 Wi-Fi-7-Zeile in die
+  Standardliste · K2 Wertschöpfungskette + Wertschöpfungstiefe/Make or Buy in 3.4 · K3 Bereitstellungsmodelle Public (OPEX) / Private (CAPEX) /
+  Hybrid in 3.1 · K4 „Laserdrucker nicht an die USV“ · K5 100 m = 90 m fest + Patchkabel, Cat 5e/6/6a in 3.1 · K6 Tabelle OSI ↔ TCP/IP in 3.2 ·
+  K7 ARP-Marke „AP1: Grundprinzip und `arp -a` (Katalog Z. 708); vertieft AP2“ · Teil-Marken „Klausur 3 (LF3)“ an Strukturierte Verkabelung
+  (Verteilerhierarchie AP2, Strecke AP1) und Netzwerktopologien. **Spickzettel** +3 Zeilen (TCP/IP, Twisted Pair 100 m/Cat, Wertschöpfungstiefe),
+  `spickzettel.ts` per `build_spick.py`. `e3_gegenprobe.py --streng` im Kurs-Zweig 148 → 147 (M03-604 „public“ jetzt belegt).

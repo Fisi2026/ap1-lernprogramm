@@ -291,6 +291,11 @@
   {
     "id": "M03-909",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Ethernet/Verkabelung"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -299,7 +304,7 @@
     "frage": "In der Fertigungshalle der Wabern-Uttershäuser Fertigungstechnik GmbH wird ein neuer Arbeitsplatz eingerichtet. Der Rechner bekommt keine Netzwerkverbindung. Die Messung ergibt: Die Twisted-Pair-Strecke vom Verteilerschrank bis zur Anschlussdose beträgt zusammen mit den Patchkabeln rund 120 m. Switch, Port und Netzwerkkarte sind nachweislich in Ordnung.",
     "erklaerungKurz": "Für Twisted-Pair-Kupferverkabelung gilt eine maximale Gesamtstrecke von 100 m. Bei 120 m hilft nur, die Strecke mit einer aktiven Komponente aufzuteilen oder auf Lichtwellenleiter zu wechseln.",
     "erklaerungLang": "Die Norm begrenzt die Übertragungsstrecke bei Twisted-Pair auf 100 m Gesamtlänge – üblicherweise 90 m fest verlegte Installationsleitung plus zusammen bis zu 10 m Patch- und Anschlusskabel. Wird das überschritten, führen Dämpfung und Laufzeit dazu, dass keine stabile Verbindung mehr zustande kommt; typischerweise bleibt der Link ganz aus oder fällt sporadisch weg. Die Kabelkategorie (Cat 6, Cat 6A, Cat 7) bestimmt die erreichbare Bandbreite, nicht die zulässige Länge – ein höherwertiges Kabel verlängert die 100-m-Grenze also nicht. Auch das Verbinden zweier Kabel über eine Kupplung ändert nichts an der Gesamtstrecke und verschlechtert die Übertragung durch die zusätzliche Steckverbindung sogar. Fachlich richtig ist, einen Zwischenverteiler mit aktiver Komponente (Switch) einzurichten – damit beginnt eine neue 100-m-Strecke – oder die Strecke als Lichtwellenleiter auszuführen, der weit größere Längen erlaubt und in der Halle zusätzlich unempfindlich gegen elektromagnetische Störungen ist.",
-    "verweis": "Modul 03, Abschnitt 3.3 – Übertragungsmedien und Segmentlängen",
+    "verweis": "Modul 03, Abschnitt 3.1 – Strukturierte Verkabelung",
     "schritt1": {
       "frage": "Was ist die wahrscheinlichste Ursache?",
       "optionen": [
@@ -321,12 +326,17 @@
     "feedback1": [
       "Richtig: 120 m liegen deutlich über der zulässigen Gesamtstrecke von 100 m.",
       "Ohne Verbindung auf der Leitung kommt gar kein DHCP zustande – die Ursache liegt eine Schicht tiefer, in der zu langen Strecke.",
-      "Eine höhere Kategorie erhöht die mögliche Bandbreite; für die Endgeräte ist sie abwärtskompatibel und niemals 'zu hoch'."
+      "Eine höhere Kategorie erhöht die mögliche Bandbreite; für die Endgeräte ist sie abwärtskompatibel und niemals „zu hoch“."
     ]
   },
   {
     "id": "M03-910",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 TCO/Angebotsvergleich"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
