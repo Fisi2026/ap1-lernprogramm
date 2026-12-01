@@ -16,12 +16,12 @@ naechsten Griff. Verbrauch: die `[limits]`-Zeilen des Plugin-Hooks (seit 12.10. 
 
 ## 2. Stand (aus START_PROMPT.md gezogen)
 
-**APP_VERSION 2.14.8 · app-sw ap1-app-2.14.8 · Pool 1451 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
-**LIVE beim Lerner: v2.14.8 · committet auf main: v2.14.8 · PUSH DURCH**
+**APP_VERSION 2.14.9 · app-sw ap1-app-2.14.9 · Pool 1451 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
+**LIVE beim Lerner: v2.14.9 · committet auf main: v2.14.9 · PUSH DURCH**
 
 ## 3. Naechster Griff (letzter BUILD_LOG-Eintrag)
 
-**Damit offen:** Plugin fisi 1.3.22 ([regeln]-Zeile im Hook) ausrollen: nach dem Merge `bash tools/werkzeug_release.sh` (+ `--pruefe` signiert), `.plugin` an den Nutzer, in BEIDEN Konten installieren, Prüfsummen gegen die Startausgabe, `tools/plugin/installiert.txt` im nächsten echten Commit; prüfen, dass jeder Nutzer-Prompt die Zeile `[regeln]` trägt · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
+**Damit offen:** Poolweiter Nachscan aller Fehlerklassen aus QUALITAET_M01–M08 (+ FAELLE) über alle pool/*.json, jeden Treffer bewerten → docs/befunde/NACHSCAN_KLASSEN.md; Ä nach Muster umsetzen (Cloud, Opus) · Nutzer: Kurs-Abgleich entscheiden – docs/befunde/KURS_ABGLEICH.md F1–F4 (Fachfehler im Lehrtext, fehlende Begriffe, M07-016, M04-319) · Nutzer: FALL-02-e Subnetting im AP1-Fall (QUALITAET_FAELLE.md N1, Empfehlung: auf AP1-Tiefe umschreiben) · Plugin fisi 1.3.22 ([regeln]-Zeile im Hook) ausrollen: nach dem Merge `bash tools/werkzeug_release.sh` (+ `--pruefe` signiert), `.plugin` an den Nutzer, in BEIDEN Konten installieren, Prüfsummen gegen die Startausgabe, `tools/plugin/installiert.txt` im nächsten echten Commit; prüfen, dass jeder Nutzer-Prompt die Zeile `[regeln]` trägt · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
 
 ## 4. Die harten Grenzen der Bruecke
 

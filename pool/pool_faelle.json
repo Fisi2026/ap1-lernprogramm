@@ -54,7 +54,7 @@
         ],
         "erklaerungKurz": "GeraetNr verweist in der Tabelle Ausleihe auf den Primärschlüssel der Tabelle Geraet und ist dort deshalb ein Fremdschlüssel. Ein Gerät hat mehrere Ausleihen, eine Ausleihe genau ein Gerät: 1:n.",
         "erklaerungLang": "Ein Primärschlüssel identifiziert jeden Datensatz seiner eigenen Tabelle eindeutig. Dasselbe Feld in einer anderen Tabelle ist ein Fremdschlüssel: Es verweist auf den Primärschlüssel und stellt damit die Beziehung her. Die Leserichtung entscheidet über die Bezeichnung – von Geraet aus gesehen hängen mehrere Ausleihen an einem Gerät, also 1:n; von Ausleihe aus gelesen wäre dieselbe Beziehung n:1. Eine n:m-Beziehung ließe sich so nicht abbilden; sie braucht eine eigene Zwischentabelle. Der Fremdschlüssel sichert außerdem die referenzielle Integrität: Eine Ausleihe auf ein Gerät, das es nicht gibt, weist die Datenbank zurück.",
-        "verweis": "Modul 04, Abschnitt 4.2 – Datenmodellierung, Schlüssel und Beziehungen"
+        "verweis": "Modul 04, Abschnitt 4.8 – Datenmodellierung, Schlüssel und Beziehungen"
       },
       {
         "typ": "zuordnung",
@@ -122,7 +122,7 @@
         "frage": "e) Für die Einführung der Werkstattsoftware wird ein Plan aufgestellt. Bewerten Sie die folgenden Aussagen zu Planung, Durchführung und Abschluss jeweils als wahr oder falsch.",
         "aussagen": [
           {
-            "text": "Das Bereinigen und Übernehmen der bisherigen Geräteliste gehört bereits in die Planung und nicht erst in die Umstellung.",
+            "text": "Das Exportieren und Bereinigen der bisherigen Geräteliste gehört bereits in die Planung und nicht erst in die Umstellung.",
             "wahr": true
           },
           {
@@ -283,7 +283,7 @@
         ],
         "erklaerungKurz": "Gebraucht werden 16 Adressen plus Reserve. Ein /27 hat 2^5 = 32 Adressen, davon 30 nutzbar – die Netzadresse und die Broadcastadresse fallen weg. Ein /28 mit 14 nutzbaren reicht nicht.",
         "erklaerungLang": "Der Rechenweg ist immer derselbe: Zuerst den Bedarf zählen, dann die nächstgrößere Zweierpotenz suchen, dann zwei Adressen für Netz und Broadcast abziehen.\nBedarf: 12 Notebooks + 1 Drucker + 2 Kameras + 1 Verteiler = 16 Geräte.\nEin /28 hat 2^(32−28) = 16 Adressen, nutzbar 14 – zu klein, noch vor jeder Reserve.\nEin /27 hat 2^(32−27) = 32 Adressen, nutzbar 30 – 16 belegt, 14 frei als Reserve.\nDaraus folgt die Grundregel: Man wählt nicht das Subnetz, das gerade eben passt, sondern das nächstgrößere mit Luft für Wachstum – aber auch nicht mehr, denn ein eigener Adressbereich je Bereich ist genau dazu da, das Netz zu gliedern.",
-        "verweis": "Modul 03, Abschnitt 3.2 – IP-Adressierung und Subnetting"
+        "verweis": "Modul 04, Abschnitt 4.1 – IP-Adressierung und Subnetting"
       }
     ]
   },
@@ -373,8 +373,8 @@
           }
         ],
         "erklaerungKurz": "Melden ohne unangemessene Verzögerung, Richtwert 72 Stunden ab Bekanntwerden. Betroffene benachrichtigen, wenn ein hohes Risiko besteht – bei verschlüsselten Daten kann das entfallen. Dokumentiert wird jeder Vorfall.",
-        "erklaerungLang": "Ein verlorenes Gerät ist kein Bagatellfall: Sobald personenbezogene Daten betroffen sind, greift die Kette der Pflichten.\n• Der Begriff: Eine Verletzung des Schutzes personenbezogener Daten liegt nach Artikel 4 Nummer 12 DSGVO auch dann vor, wenn Daten nur unbefugt zugänglich WERDEN KÖNNTEN – ein Verlust genügt, ein nachgewiesener Missbrauch ist nicht nötig.\n• Meldung nach Artikel 33 DSGVO: ohne unangemessene Verzögerung, als Richtwert binnen 72 Stunden ab Bekanntwerden – nicht ab Abschluss der Untersuchung. Wer später meldet, muss die Verzögerung begründen. Eine unvollständige Meldung darf nachgereicht werden.\n• Benachrichtigung der Betroffenen nach Artikel 34 DSGVO: nötig bei voraussichtlich hohem Risiko. Nach Absatz 3 Buchstabe a entfällt sie, wenn die Daten durch geeignete Maßnahmen – ausdrücklich genannt: Verschlüsselung – für Unbefugte unzugänglich sind. Genau das ist der wirtschaftliche Wert der Verschlüsselung.\n• Dokumentation nach Artikel 33 Absatz 5 DSGVO: JEDER Vorfall wird festgehalten, mit Art, Umfang, Folgen und ergriffenen Maßnahmen – auch wenn am Ende keine Meldung nötig war. Das ist die Nachweispflicht gegenüber der Aufsicht.\nMerke: Melden, benachrichtigen, dokumentieren – die drei Pflichten hängen nicht voneinander ab.",
-        "verweis": "Modul 06, Abschnitt 6.2 – Meldepflichten nach der DSGVO"
+        "erklaerungLang": "Ein verlorenes Gerät ist kein Bagatellfall: Sobald personenbezogene Daten betroffen sind, greift die Kette der Pflichten.\n• Der Begriff: Nach Artikel 4 Nummer 12 DSGVO ist schon der Verlust personenbezogener Daten eine Verletzung ihres Schutzes – ein nachgewiesener Missbrauch ist nicht nötig.\n• Meldung nach Artikel 33 DSGVO: ohne unangemessene Verzögerung, als Richtwert binnen 72 Stunden ab Bekanntwerden – nicht ab Abschluss der Untersuchung. Wer später meldet, muss die Verzögerung begründen. Eine unvollständige Meldung darf nachgereicht werden.\n• Benachrichtigung der Betroffenen nach Artikel 34 DSGVO: nötig bei voraussichtlich hohem Risiko. Nach Absatz 3 Buchstabe a entfällt sie, wenn die Daten durch geeignete Maßnahmen – ausdrücklich genannt: Verschlüsselung – für Unbefugte unzugänglich sind. Genau das ist der wirtschaftliche Wert der Verschlüsselung.\n• Dokumentation nach Artikel 33 Absatz 5 DSGVO: JEDER Vorfall wird festgehalten, mit Art, Umfang, Folgen und ergriffenen Maßnahmen – auch wenn am Ende keine Meldung nötig war. Das ist die Nachweispflicht gegenüber der Aufsicht.\nMerke: Melden, benachrichtigen, dokumentieren – die drei Pflichten hängen nicht voneinander ab.",
+        "verweis": "Modul 06, Abschnitt 6.1 – Meldepflichten nach der DSGVO"
       },
       {
         "typ": "dropdown",
@@ -402,7 +402,7 @@
         ],
         "erklaerungKurz": "AES verschlüsselt symmetrisch mit einem Schlüssel und ist schnell genug für ganze Datenträger. SHA-256 ist eine Hashfunktion: Sie erzeugt einen Fingerabdruck fester Länge und lässt sich nicht umkehren.",
         "erklaerungLang": "Drei Bausteine werden regelmäßig verwechselt, weil sie alle mit Zahlen und Bitlängen auftreten.\n• Symmetrische Verschlüsselung (AES): EIN Schlüssel für Verschlüsseln und Entschlüsseln. Schnell, deshalb der Standard für große Datenmengen – Datenträger, Archive, Datenströme. Das Problem ist der Austausch des Schlüssels.\n• Asymmetrische Verschlüsselung (RSA, ECC): ein Schlüsselpaar aus öffentlichem und privatem Schlüssel. Rechenaufwändig, deshalb in der Praxis nicht für ganze Datenträger, sondern für den Austausch des symmetrischen Schlüssels und für Signaturen. Die Kombination beider heißt hybride Verschlüsselung und steckt zum Beispiel hinter TLS.\n• Hashfunktion (SHA-256): kein Schlüssel, keine Umkehrung. Aus beliebig langer Eingabe wird ein Wert fester Länge. Ändert sich ein einziges Bit der Datei, ändert sich der Hashwert vollständig – deshalb der Nachweis der Unverändertheit.\nMerke: Verschlüsseln kann man rückgängig machen, hashen nicht. Wer einen Hashwert als Verschlüsselung bezeichnet, verwechselt Integrität mit Vertraulichkeit.",
-        "verweis": "Modul 06, Abschnitt 6.3 – Verschlüsselungsverfahren und Hashfunktionen"
+        "verweis": "Modul 06, Abschnitt 6.4 – Verschlüsselungsverfahren und Hashfunktionen"
       },
       {
         "typ": "mehrfach",
@@ -432,7 +432,7 @@
         ],
         "erklaerungKurz": "Ein Maßnahmenpaket kombiniert Technik (Verschlüsselung), Organisation (Geräteliste, Unterweisung) und Datenminimierung (Testdaten statt echter Daten). Ungeprüftes Patchen und kurze Kennwörter gehören nicht dazu.",
         "erklaerungLang": "Die DSGVO verlangt technische UND organisatorische Maßnahmen – beides zusammen, weil keines allein trägt.\n• Technisch: Verschlüsselung der Datenträger, Mehr-Faktor-Anmeldung, aktuelle Systeme, Fernlöschung für mobile Geräte.\n• Organisatorisch: eine Geräteliste mit Standort und verantwortlicher Person, eine Regelung, welche Daten mobil sein dürfen, Unterweisung der Beteiligten, ein Meldeweg für Vorfälle.\n• Datenminimierung: Der wirksamste Schutz ist die Datei, die gar nicht erst auf dem Gerät liegt. Für eine Übung genügen erfundene Namen und erfundene Noten; echte Auszubildendendaten haben dort nichts zu suchen.\nZwei verbreitete Fehlgriffe stehen in der Aufgabe. Sofortiges Einspielen ohne Prüfung verwechselt Geschwindigkeit mit Sorgfalt – zwischen Verfügbarkeit eines Updates und Verteilung gehört ein Test. Und eine Höchstlänge für Kennwörter kehrt die Anforderung um: Gefordert wird eine Mindestlänge; je länger das Kennwort, desto besser.",
-        "verweis": "Modul 06, Abschnitt 6.3 – Technische und organisatorische Maßnahmen"
+        "verweis": "Modul 06, Abschnitt 6.1 – Technische und organisatorische Maßnahmen"
       }
     ]
   },
@@ -608,7 +608,7 @@
         ],
         "erklaerungKurz": "Das Schema lautet: Listeneinkaufspreis − Rabatt = Zieleinkaufspreis; Zieleinkaufspreis − Skonto = Bareinkaufspreis; Bareinkaufspreis + Bezugskosten = Bezugspreis.",
         "erklaerungLang": "Die Bezugskalkulation führt vom Angebotspreis zum tatsächlichen Einstandspreis. Der Listeneinkaufspreis ist der Katalogpreis. Der Rabatt ist ein Preisnachlass, der sofort abgezogen wird; das Ergebnis heißt Zieleinkaufspreis, weil er bei Zahlung zum vereinbarten Zahlungsziel gilt. Wird früher gezahlt, darf zusätzlich Skonto abgezogen werden – daraus wird der Bareinkaufspreis. Erst die Bezugskosten wie Fracht, Verpackung und Versicherung werden hinzugerechnet, weil sie den Einkauf verteuern; das Ergebnis ist der Bezugspreis (Einstandspreis), mit dem weitergerechnet wird.",
-        "verweis": "Modul 02, Abschnitt 2.2 – Bezugskalkulation"
+        "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation"
       },
       {
         "typ": "mc",
@@ -629,7 +629,7 @@
         ],
         "erklaerungKurz": "1.200,00 € − 15 % = 1.020,00 € (Zieleinkaufspreis). Davon 2 % Skonto: 1.020,00 € × 0,98 = 999,60 € (Bareinkaufspreis). Zuzüglich 20,00 € Bezugskosten ergibt sich ein Bezugspreis von 1.019,60 €.",
         "erklaerungLang": "Gerechnet wird schrittweise, nicht mit einer Summe der Prozentsätze. Schritt 1 – Rabatt: 1.200,00 € × 0,85 = 1.020,00 €. Schritt 2 – Skonto vom bereits rabattierten Betrag: 1.020,00 € × 0,98 = 999,60 €. Schritt 3 – Bezugskosten: 999,60 € + 20,00 € = 1.019,60 €. Wer stattdessen 17 % am Stück abzieht, kommt auf 996,00 € und rechnet damit das Skonto fälschlich auf den vollen Listenpreis. Für alle zwölf Geräte ergibt sich ein Gesamtbezugspreis von 12 × 1.019,60 € = 12.235,20 €.",
-        "verweis": "Modul 02, Abschnitt 2.2 – Bezugskalkulation"
+        "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation"
       },
       {
         "typ": "mtf",
@@ -659,7 +659,7 @@
         ],
         "erklaerungKurz": "Rabatt und Skonto werden nacheinander auf jeweils den verbliebenen Betrag angewendet. Ein Addieren der Prozentsätze führt zu einem zu niedrigen Ergebnis, weil das Skonto sonst auch auf den bereits rabattierten Teil gewährt würde.",
         "erklaerungLang": "Prozentsätze, die auf unterschiedliche Grundwerte wirken, dürfen nicht addiert werden. Der Rabatt bezieht sich auf den Listeneinkaufspreis, das Skonto dagegen auf den Zieleinkaufspreis, also auf den bereits geminderten Betrag. Im Beispiel: 15 % von 1.200,00 € sind 180,00 €, aber 2 % Skonto sind nur 20,40 € (von 1.020,00 €) und nicht 24,00 € (von 1.200,00 €). Die Differenz von 3,60 € je Gerät summiert sich bei zwölf Geräten bereits auf 43,20 €. Bezugskosten werden hinzugerechnet, weil sie den Einkauf tatsächlich verteuern.\nEin letzter Punkt wird oft übersehen: Skonto wird nur auf den Warenwert gewährt, nicht auf die Bezugskosten. Deshalb steht im Schema erst der Skontoabzug und danach die Addition von Fracht und Verpackung – die Reihenfolge ist keine Formsache, sie verändert das Ergebnis.",
-        "verweis": "Modul 02, Abschnitt 2.2 – Rabatt, Skonto, Bezugskosten"
+        "verweis": "Modul 02, Abschnitt 2.1 – Rabatt, Skonto, Bezugskosten"
       },
       {
         "typ": "mehrfach",
@@ -687,7 +687,7 @@
         ],
         "erklaerungKurz": "Die Nutzwertanalyse macht eine Entscheidung mit mehreren, auch nicht in Euro messbaren Kriterien nachvollziehbar: Kriterien festlegen, gewichten, je Anbieter Punkte vergeben, Punkte mal Gewicht summieren. Objektiv ist sie dadurch nicht – Auswahl und Gewichtung bleiben Ermessensentscheidungen.",
         "erklaerungLang": "Der Ablauf ist stets gleich: Zuerst werden die Bewertungskriterien bestimmt (etwa Preis, Lieferzeit, Service, Garantie) und mit Gewichtungen versehen, deren Summe üblicherweise 100 % ergibt. Anschließend erhält jedes Angebot je Kriterium eine Punktzahl auf einer einheitlichen Skala. Punktzahl mal Gewichtung ergibt den Teilnutzen, die Summe aller Teilnutzen den Gesamtnutzwert. Das höchste Ergebnis gewinnt. Wichtig für die Prüfung: Die Methode strukturiert die Entscheidung und macht sie begründbar, verlagert die Subjektivität aber in die Festlegung der Gewichte – wer den Preis mit 70 % gewichtet, erhält ein anderes Ergebnis als bei 30 %. Deshalb müssen Kriterien und Gewichte vor der Bewertung feststehen.",
-        "verweis": "Modul 02, Abschnitt 2.3 – Nutzwertanalyse"
+        "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse"
       },
       {
         "typ": "mc",
@@ -708,7 +708,7 @@
         ],
         "erklaerungKurz": "Zu vergleichen sind nicht nur die Anschaffungspreise, sondern die Gesamtkosten über die Nutzungsdauer einschließlich der Folgen von Ausfallzeiten. 25,00 € je Gerät ergeben 300,00 € Mehrpreis – dem stehen mögliche Ausfalltage in der Ausbildung gegenüber.",
         "erklaerungLang": "Der Denkfehler beim reinen Preisvergleich ist die Beschränkung auf den Anschaffungspreis. Sinnvoll ist die Betrachtung der Total Cost of Ownership: Anschaffung, Betrieb, Wartung, Support und Ausfallkosten über die gesamte Nutzungsdauer. Fällt ein Schulungsrechner ohne Vor-Ort-Service mehrere Tage aus, entstehen Kosten durch nicht nutzbare Ausbildungszeit, Umorganisation und gegebenenfalls Ersatzgeräte. Die Gewährleistung nach § 437 BGB verschafft zwar einen Anspruch auf Nacherfüllung, legt aber keine Reaktionszeit fest – zugesicherte Reaktions- und Wiederherstellungszeiten sind Gegenstand eines Service Level Agreements. Die saubere Argumentation stellt daher den bezifferbaren Mehrpreis den bezifferbaren Ausfallrisiken gegenüber.",
-        "verweis": "Modul 02, Abschnitt 2.3 – Wirtschaftlichkeit und Angebotsvergleich"
+        "verweis": "Modul 02, Abschnitt 2.1 – Wirtschaftlichkeit und Angebotsvergleich"
       }
     ]
   },
@@ -739,7 +739,7 @@
         ],
         "erklaerungKurz": "PDCA steht für Plan – Do – Check – Act: planen, im kleinen Rahmen umsetzen, die Wirkung überprüfen und die erfolgreiche Lösung dauerhaft als Standard festschreiben. Danach beginnt der Zyklus erneut.",
         "erklaerungLang": "Der PDCA-Zyklus (auch Deming-Kreis) ist die Grundlage des kontinuierlichen Verbesserungsprozesses. Plan: Problem analysieren, Ursachen suchen, Maßnahme und Zielgröße festlegen. Do: Die Maßnahme zunächst begrenzt erproben, um Risiken klein zu halten – etwa das korrigierte Image auf zwei Geräten. Check: Prüfen, ob die Maßnahme die erwartete Wirkung hatte, anhand der vorher festgelegten Zielgröße. Act: Bei Erfolg wird die Lösung zum verbindlichen Standard und dokumentiert, bei Misserfolg beginnt der Zyklus mit neuen Erkenntnissen von vorn. Entscheidend ist die sachbezogene Fehlerkultur: Ziel ist die Ursachenbeseitigung, nicht die Schuldzuweisung.",
-        "verweis": "Modul 05, Abschnitt 5.1 – PDCA und KVP"
+        "verweis": "Modul 05, Abschnitt 5.2 – PDCA und KVP"
       },
       {
         "typ": "mtf",
@@ -797,7 +797,7 @@
         ],
         "erklaerungKurz": "Fehlerverhütungskosten (Schulung, Qualitätsplanung, Testfallpflege) und Prüfkosten (die eigentliche Testdurchführung) fallen an, bevor ein Fehler wirksam wird. Nacharbeit nach dem Auftreten des Fehlers zählt dagegen zu den Fehlerkosten.",
         "erklaerungLang": "Die Qualitätskosten werden klassisch in drei Gruppen eingeteilt. Fehlerverhütungskosten entstehen vorbeugend: Qualitätsplanung, Schulung, Prozessverbesserung, Aufbau von Testfällen. Prüfkosten entstehen durch die Kontrolle selbst: Testdurchführung, Abnahmeprüfungen, Prüfmittel. Fehlerkosten entstehen, wenn ein Fehler bereits eingetreten ist – intern, wenn er vor der Auslieferung entdeckt wird (Nacharbeit, Ausschuss), extern, wenn er den Kunden erreicht (Gewährleistung, Imageschaden). Der Grundgedanke: Investitionen in Verhütung und Prüfung senken die deutlich teureren Fehlerkosten. Im Beispiel wären wenige Stunden Testaufwand günstiger gewesen als die Nacharbeit an mehreren Geräten plus ausgefallene Ausbildungszeit.",
-        "verweis": "Modul 05, Abschnitt 5.3 – Qualitätskosten"
+        "verweis": "Modul 05, Abschnitt 5.1 – Qualitätskosten"
       },
       {
         "typ": "dropdown",
@@ -856,7 +856,7 @@
     "thema": "SLA & Servicevertrag",
     "pruefungsteil": "AP1",
     "titel": "Wartungsvertrag für die Werkstatt-IT – Abnahme und Servicezusagen",
-    "szenario": "Die Brunnhuber Metallverarbeitung GmbH lässt das Netzwerk der neuen Ausbildungswerkstatt von einem externen Dienstleister installieren. Anschließend soll derselbe Dienstleister die Anlage laufend betreuen. Ihnen wird der Vertragsentwurf mit einem Service Level Agreement vorgelegt: Verfügbarkeit 99,9 % im Jahr, Reaktionszeit vier Stunden, Servicezeit werktags 8–17 Uhr. Sie sollen den Entwurf prüfen und die Abnahme vorbereiten.",
+    "szenario": "Die Brunnhuber Metallverarbeitung GmbH lässt das Netzwerk der neuen Ausbildungswerkstatt von einem externen Dienstleister installieren. Anschließend soll derselbe Dienstleister die Anlage laufend betreuen. Ihnen wird der Vertragsentwurf mit einem Service Level Agreement vorgelegt: Verfügbarkeit 99,9 % im Jahr, Reaktionszeit vier Stunden, Servicezeit montags bis freitags 8–17 Uhr. Sie sollen den Entwurf prüfen und die Abnahme vorbereiten.",
     "teilaufgaben": [
       {
         "typ": "mc",
@@ -897,8 +897,8 @@
           "Das ist die zulässige Ausfallzeit pro Monat bei 99,9 %, nicht pro Jahr."
         ],
         "erklaerungKurz": "8.760 h × 0,1 % = 8,76 Stunden pro Jahr. Jede weitere Neun verzehnfacht die Anforderung: 99 % sind 87,6 h, 99,99 % nur noch 52,6 Minuten im Jahr.",
-        "erklaerungLang": "Die Verfügbarkeit ist der Anteil der Zeit, in dem ein System vereinbarungsgemäß nutzbar ist. Die zulässige Ausfallzeit ergibt sich aus dem Gegenwert: Ein Jahr hat 365 × 24 = 8.760 Stunden; 100 % − 99,9 % = 0,1 % davon sind 8,76 Stunden. Zum Vergleich: 99 % erlauben 87,6 Stunden, 99,99 % nur 52,56 Minuten und 99,999 % gut fünf Minuten pro Jahr. Praktisch wichtig ist die Bezugsgröße: Bezieht sich die Zusage auf die vereinbarte Servicezeit (hier werktags 8–17 Uhr, also rund 2.350 Stunden im Jahr) statt auf das Kalenderjahr, ist dieselbe Prozentzahl deutlich weniger wert. Genau das gehört beim Prüfen eines SLA hinterfragt.",
-        "verweis": "Modul 07, Abschnitt 7.2 – Verfügbarkeit und Kennzahlen"
+        "erklaerungLang": "Die Verfügbarkeit ist der Anteil der Zeit, in dem ein System vereinbarungsgemäß nutzbar ist. Die zulässige Ausfallzeit ergibt sich aus dem Gegenwert: Ein Jahr hat 365 × 24 = 8.760 Stunden; 100 % − 99,9 % = 0,1 % davon sind 8,76 Stunden. Zum Vergleich: 99 % erlauben 87,6 Stunden, 99,99 % nur 52,56 Minuten und 99,999 % gut fünf Minuten pro Jahr. Praktisch wichtig ist die Bezugsgröße: Bezieht sich die Zusage auf die vereinbarte Servicezeit (hier montags bis freitags 8–17 Uhr, also rund 2.350 Stunden im Jahr) statt auf das Kalenderjahr, ist dieselbe Prozentzahl deutlich weniger wert. Genau das gehört beim Prüfen eines SLA hinterfragt.",
+        "verweis": "Modul 07, Abschnitt 7.1 – Verfügbarkeit und Kennzahlen"
       },
       {
         "typ": "mtf",
@@ -927,8 +927,8 @@
           }
         ],
         "erklaerungKurz": "Reaktionszeit und Wiederherstellungszeit sind zwei verschiedene Zusagen: Die erste betrifft nur den Beginn der Bearbeitung, die zweite die tatsächliche Wiederverfügbarkeit. Wer beides verwechselt, überschätzt den Wert eines SLA erheblich.",
-        "erklaerungLang": "Ein Service Level Agreement konkretisiert die Qualität einer Dienstleistung über messbare Kennzahlen: Servicezeiten (wann überhaupt gearbeitet wird), Reaktionszeit (Zeit von der Störungsmeldung bis zum Beginn der Bearbeitung), Wiederherstellungszeit (Zeit bis zur Wiederverfügbarkeit) und Verfügbarkeit in Prozent. Häufig kommen Eskalationsstufen und Vertragsstrafen (Pönalen) hinzu. Die typische Fehlvorstellung ist die Gleichsetzung von Reaktions- und Wiederherstellungszeit: Eine Zusage „Reaktion in vier Stunden\" verpflichtet lediglich dazu, sich innerhalb der Servicezeit binnen vier Stunden der Sache anzunehmen. Fällt die Meldung auf Freitagabend, beginnt die Frist bei Servicezeiten von 8–17 Uhr erst am Montagmorgen.\nDie Bezugsgröße entscheidet mit: Dieselben 99,9 % bedeuten 8,76 Stunden zulässige Ausfallzeit im Kalenderjahr, aber nur rund 2,3 Stunden, wenn sie sich allein auf die vereinbarte Servicezeit von werktags 8 bis 17 Uhr beziehen. Wer ein SLA prüft, sucht zuerst nach dieser Bezugsgröße.",
-        "verweis": "Modul 07, Abschnitt 7.2 – SLA-Kennzahlen"
+        "erklaerungLang": "Ein Service Level Agreement konkretisiert die Qualität einer Dienstleistung über messbare Kennzahlen: Servicezeiten (wann überhaupt gearbeitet wird), Reaktionszeit (Zeit von der Störungsmeldung bis zum Beginn der Bearbeitung), Wiederherstellungszeit (Zeit bis zur Wiederverfügbarkeit) und Verfügbarkeit in Prozent. Häufig kommen Eskalationsstufen und Vertragsstrafen (Pönalen) hinzu. Die typische Fehlvorstellung ist die Gleichsetzung von Reaktions- und Wiederherstellungszeit: Eine Zusage „Reaktion in vier Stunden\" verpflichtet lediglich dazu, sich innerhalb der Servicezeit binnen vier Stunden der Sache anzunehmen. Fällt die Meldung auf Freitagabend, beginnt die Frist bei Servicezeiten von 8–17 Uhr erst am Montagmorgen.\nDie Bezugsgröße entscheidet mit: Dieselben 99,9 % bedeuten 8,76 Stunden zulässige Ausfallzeit im Kalenderjahr, aber nur rund 2,3 Stunden, wenn sie sich allein auf die vereinbarte Servicezeit von montags bis freitags 8 bis 17 Uhr beziehen. Wer ein SLA prüft, sucht zuerst nach dieser Bezugsgröße.",
+        "verweis": "Modul 07, Abschnitt 7.1 – SLA-Kennzahlen"
       },
       {
         "typ": "mehrfach",
@@ -956,7 +956,7 @@
         ],
         "erklaerungKurz": "Die Abnahme nach § 640 BGB ist der zentrale Wendepunkt des Werkvertrags: Vergütung wird fällig (§ 641), Gefahr geht über (§ 644), die Verjährung beginnt (§ 634a) und die Beweislast kehrt sich um. Mängelansprüche erlöschen dadurch aber nicht.",
         "erklaerungLang": "Mit der Abnahme erklärt der Besteller, das Werk als im Wesentlichen vertragsgemäß entgegenzunehmen. Vier Folgen sind prüfungsrelevant: Erstens wird die Vergütung fällig (§ 641 BGB). Zweitens geht die Leistungsgefahr auf den Besteller über (§ 644 BGB) – ein danach eintretender Zufallsschaden geht zu seinen Lasten. Drittens beginnt die Verjährungsfrist für Mängelansprüche (§ 634a BGB). Viertens muss ab der Abnahme der Besteller beweisen, dass ein Mangel vorliegt und bereits bei Abnahme vorhanden war; vorher trifft diese Last den Unternehmer. Deshalb ist ein sorgfältiges Abnahmeprotokoll so wichtig: Bekannte Mängel müssen ausdrücklich vorbehalten werden, sonst gehen die Rechte aus § 634 Nr. 1 bis 3 BGB insoweit verloren (§ 640 Abs. 3 BGB).",
-        "verweis": "Modul 07, Abschnitt 7.3 – Abnahme und Übergabe"
+        "verweis": "Modul 07, Abschnitt 7.6 – Abnahme und Übergabe"
       },
       {
         "typ": "mc",
@@ -977,7 +977,7 @@
         ],
         "erklaerungKurz": "Das Gesetz gibt der Nacherfüllung den Vorrang: Erst wenn eine angemessene Frist erfolglos verstrichen ist, kommen Selbstvornahme, Minderung, Rücktritt oder Schadensersatz in Betracht.",
         "erklaerungLang": "Die Mängelrechte des Bestellers stehen in § 634 BGB in einer festen Reihenfolge. Zuerst hat der Unternehmer ein Recht zur zweiten Andienung: Der Besteller muss Nacherfüllung verlangen (§ 635 BGB) und dafür eine angemessene Frist setzen. Der Unternehmer wählt dabei zwischen Mangelbeseitigung und Neuherstellung. Erst wenn diese Frist erfolglos abläuft, die Nacherfüllung fehlschlägt oder sie unzumutbar ist, greifen die weiteren Rechte: Selbstvornahme mit Kostenersatz (§ 637), Minderung (§ 638), Rücktritt (§ 634 Nr. 3 in Verbindung mit §§ 636, 323) sowie Schadensersatz. Der Rücktritt scheidet bei unerheblichen Mängeln ohnehin aus. Wer diese Reihenfolge übergeht und sofort einen Drittbetrieb beauftragt, riskiert, auf den Kosten sitzen zu bleiben.",
-        "verweis": "Modul 07, Abschnitt 7.4 – Vertragsstörungen und Mängelrechte"
+        "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörungen und Mängelrechte"
       }
     ]
   },
@@ -1008,7 +1008,7 @@
         ],
         "erklaerungKurz": "Im 2,4-GHz-Band liegen die Kanalmitten nur 5 MHz auseinander, ein Kanal belegt aber rund 20 MHz. Nur die Kanäle 1, 6 und 11 sind daher überlappungsfrei nutzbar.",
         "erklaerungLang": "Das 2,4-GHz-Band stellt in Europa die Kanäle 1 bis 13 bereit, deren Mittenfrequenzen jeweils 5 MHz auseinanderliegen. Da eine Übertragung mit 20 MHz Bandbreite arbeitet, überlappen sich unmittelbar benachbarte Kanäle stark. Nur bei einem Abstand von fünf Kanalnummern ist der Überlappungsbereich vernachlässigbar – daraus ergibt sich das klassische Muster 1/6/11. Benachbarte Funkzellen erhalten unterschiedliche dieser Kanäle, sodass sie sich nicht ins Gehege kommen. Access Points auf identischem Kanal stören sich zwar nicht im engeren Sinn, müssen sich das Medium aber teilen, wodurch der verfügbare Durchsatz je Zelle sinkt. In einer Halle mit vielen Geräten ist zusätzlich das 5-GHz-Band attraktiv, weil es deutlich mehr überlappungsfreie Kanäle bietet.",
-        "verweis": "Modul 03, Abschnitt 3.4 – WLAN-Kanalplanung"
+        "verweis": "Modul 03, Abschnitt 3.3 – WLAN-Kanalplanung"
       },
       {
         "typ": "mc",
@@ -1029,7 +1029,7 @@
         ],
         "erklaerungKurz": "802.3at (PoE+) stellt 30 W am Port und mindestens 25,5 W am Endgerät bereit und deckt damit den Bedarf von 25 W. 802.3af reicht mit 12,95 W am Endgerät nicht aus.",
         "erklaerungLang": "Bei Power over Ethernet ist zwischen der Leistung am speisenden Port und der garantierten Leistung am Endgerät zu unterscheiden – die Differenz deckt die Verluste auf der Leitung ab. Die Stufen: 802.3af (PoE) 15,4 W am Port / 12,95 W am Gerät; 802.3at (PoE+) 30 W / 25,5 W; 802.3bt Type 3 60 W / 51 W; 802.3bt Type 4 90 W / 71,3 W. Für die Auslegung zählt immer der Wert am Endgerät. Bei 25 W Bedarf scheidet 802.3af aus, 802.3at passt. Zu beachten ist außerdem das Leistungsbudget des Switches insgesamt: Ein Switch mit 24 PoE+-Ports kann selten alle Ports gleichzeitig mit voller Leistung versorgen, weshalb die Summe der angeschlossenen Geräte gegen das Gesamtbudget zu rechnen ist.",
-        "verweis": "Modul 03, Abschnitt 3.3 – Power over Ethernet"
+        "verweis": "Modul 03, Abschnitt 3.1 – Power over Ethernet"
       },
       {
         "typ": "mtf",
@@ -1059,7 +1059,7 @@
         ],
         "erklaerungKurz": "Niedrigere Frequenzen reichen weiter und durchdringen Hindernisse besser, höhere bieten mehr Bandbreite und Kanäle. Die Sendeleistung pauschal hochzudrehen schadet in Mehrzellen-Umgebungen, weil sich die Zellen dann gegenseitig stören.",
         "erklaerungLang": "Mit steigender Frequenz nimmt die Dämpfung durch Wände, Maschinen und Regale zu: 2,4 GHz reicht weiter, ist aber schmalbandiger und stark belegt – auch durch Bluetooth und Mikrowellen. 5 GHz bietet deutlich mehr überlappungsfreie Kanäle bei geringerer Reichweite, 6 GHz kam mit Wi-Fi 6E hinzu und ist bislang wenig belegt. Der letzte Punkt ist ein verbreiteter Praxisfehler: Werden alle Access Points auf maximale Sendeleistung gestellt, vergrößern sich die Funkzellen, überlappen stärker und die Clients halten zu lange an einem weit entfernten Access Point fest, statt zum nächstgelegenen zu wechseln. In Mehrzellen-Umgebungen wird die Sendeleistung deshalb bewusst begrenzt und die Zellgröße über Standort und Antennenwahl gesteuert.\nZu beachten ist außerdem die Fremdbelegung: Im 2,4-GHz-Band funken auch Bluetooth-Geräte, schnurlose Telefone und Mikrowellenherde. Sie erscheinen in keiner Kanalplanung, verschlechtern die Lage aber messbar – ein weiterer Grund, dicht genutzte Bereiche auf 5 GHz zu legen.",
-        "verweis": "Modul 03, Abschnitt 3.4 – Frequenzbänder und Ausleuchtung"
+        "verweis": "Modul 03, Abschnitt 3.3 – Frequenzbänder und Ausleuchtung"
       },
       {
         "typ": "mehrfach",
@@ -1087,7 +1087,7 @@
         ],
         "erklaerungKurz": "Gute WLAN-Planung beruht auf Messung, sauberer Kanalverteilung, bewusster Bandwahl und einer tragfähigen Stromversorgung. Pauschal maximale Sendeleistung auf einem gemeinsamen Kanal ist der klassische Fehlgriff.",
         "erklaerungLang": "Eine belastbare Planung beginnt mit der Ausleuchtungsmessung: Sie zeigt Dämpfung durch Regale und Maschinen, Reflexionen und Fremdnetze und liefert die Grundlage für Anzahl und Standorte der Access Points. Danach werden benachbarte Zellen auf überlappungsfreie Kanäle gelegt und die Sendeleistung so eingestellt, dass sich die Zellen nur leicht überlappen – gerade genug für einen sauberen Übergang der Clients. In dicht genutzten Bereichen entlastet das 5-GHz-Band, weil es mehr Kanäle bietet und weniger belegt ist. Auf der Verkabelungsseite ist das Leistungsbudget der PoE-Switches zu prüfen: Nicht die Zahl der Ports entscheidet, sondern ob die Summe der angeschlossenen Geräte im Gesamtbudget bleibt.",
-        "verweis": "Modul 03, Abschnitt 3.4 – WLAN-Planung in Industrieumgebungen"
+        "verweis": "Modul 03, Abschnitt 3.3 – WLAN-Planung in Industrieumgebungen"
       },
       {
         "typ": "mc",
@@ -1103,12 +1103,12 @@
         "distraktorErklaerungen": [
           "",
           "Hier wurde die Umrechnung von Byte in Bit vergessen; ohne den Faktor 8 ergibt sich ein achtfach zu kurzer Wert.",
-          "Hier wurde der Faktor 8 in die falsche Richtung angewendet, das Ergebnis ist achtmal zu groß.",
+          "Hier wurde der Faktor 8 doppelt angewendet (2.560 Sekunden), das Ergebnis ist achtmal zu groß.",
           "Das entspräche der halben Datenmenge oder der doppelten Datenrate."
         ],
         "erklaerungKurz": "20 GB entsprechen 160 Gbit (20 × 8). Bei 500 Mbit/s sind das 160.000 Mbit ÷ 500 Mbit/s = 320 Sekunden, also rund 5 Minuten und 20 Sekunden.",
         "erklaerungLang": "Der häufigste Fehler bei Übertragungsrechnungen ist das Vermischen von Byte und Bit: Dateigrößen werden in Byte angegeben, Datenraten in Bit pro Sekunde. Der Rechenweg lautet daher: 20 GB × 8 = 160 Gbit; 160 Gbit = 160.000 Mbit; 160.000 Mbit ÷ 500 Mbit/s = 320 s = 5 min 20 s. Wer den Faktor 8 vergisst, landet bei 40 Sekunden, wer ihn doppelt anwendet, bei rund 42 Minuten. In der Praxis kommt hinzu, dass die Nettorate im WLAN deutlich unter der Bruttorate liegt – gerechnet wird deshalb sinnvollerweise mit gemessenen Nettowerten wie hier.",
-        "verweis": "Modul 03, Abschnitt 3.2 – Datenmengen und Übertragungszeiten"
+        "verweis": "Modul 03, Abschnitt 3.3 – Datenmengen und Übertragungszeiten"
       }
     ]
   },
@@ -1139,7 +1139,7 @@
         ],
         "erklaerungKurz": "Die Bedingung i MOD 2 = 0 ist für gerade Zahlen erfüllt. Im Bereich 1 bis 5 sind das 2 und 4, die Summe beträgt 6.",
         "erklaerungLang": "Beim Schreibtischtest wird der Code Schritt für Schritt mit einer Wertetabelle durchgespielt. i = 1: 1 MOD 2 = 1, Bedingung falsch, zaehler bleibt 0. i = 2: 2 MOD 2 = 0, Bedingung wahr, zaehler = 0 + 2 = 2. i = 3: Rest 1, unverändert. i = 4: Rest 0, zaehler = 2 + 4 = 6. i = 5: Rest 1, unverändert. Nach dem Schleifenende wird 6 ausgegeben. Der Modulo-Operator liefert den Rest einer ganzzahligen Division und ist das Standardmittel für die Prüfung auf gerade oder ungerade Zahlen sowie für Teilbarkeit allgemein.",
-        "verweis": "Modul 04, Abschnitt 4.3 – Schreibtischtest und Kontrollstrukturen"
+        "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest und Kontrollstrukturen"
       },
       {
         "typ": "mc",
@@ -1160,7 +1160,7 @@
         ],
         "erklaerungKurz": "Bei der fußgesteuerten Schleife steht die Prüfung am Ende, der Rumpf läuft daher immer mindestens einmal. Kopfgesteuerte Schleifen und Zählschleifen können dagegen null Durchläufe haben.",
         "erklaerungLang": "Kopfgesteuerte Schleifen (SOLANGE … TUE, in vielen Sprachen while) prüfen die Bedingung vor dem Rumpf: Ist sie schon zu Beginn falsch, wird der Rumpf nie ausgeführt. Fußgesteuerte Schleifen (WIEDERHOLE … BIS, do-while) prüfen erst danach und garantieren dadurch mindestens einen Durchlauf – sinnvoll etwa bei Eingabeaufforderungen, die einmal erscheinen müssen, bevor die Eingabe geprüft werden kann. Zählschleifen sind ein Sonderfall der kopfgesteuerten Schleife mit vorab bekannter Durchlaufzahl; auch sie können leer bleiben, wenn der Startwert bereits jenseits des Endwerts liegt.",
-        "verweis": "Modul 04, Abschnitt 4.3 – Schleifenarten"
+        "verweis": "Modul 04, Abschnitt 4.6 – Schleifenarten"
       },
       {
         "typ": "mtf",
@@ -1190,7 +1190,7 @@
         ],
         "erklaerungKurz": "Eine Endlosschleife entsteht nicht durch viele Durchläufe, sondern dadurch, dass die Abbruchbedingung nie erfüllt wird – etwa weil die Laufvariable im Rumpf nicht verändert wird.",
         "erklaerungLang": "Die drei Grundstrukturen der strukturierten Programmierung sind Sequenz, Verzweigung und Wiederholung; jedes Programm lässt sich damit ausdrücken. Eine Verzweigung wählt anhand einer Bedingung zwischen Anweisungsblöcken. Der Modulo-Operator gibt den Rest der ganzzahligen Division zurück und dient häufig Teilbarkeitsprüfungen. Datentypen bestimmen Wertebereich, Speicherbedarf und zulässige Operationen – ein Ganzzahltyp erlaubt andere Operationen als eine Zeichenkette. Eine Endlosschleife hat nichts mit der Zahl der Durchläufe zu tun: Sie entsteht, wenn die Abbruchbedingung nie wahr wird, typischerweise weil die geprüfte Variable im Rumpf nicht oder falsch verändert wird. Ein Schreibtischtest deckt genau solche Fehler auf.\nAuch die Zählschleife kann leer bleiben: FÜR i VON 1 BIS 0 führt den Rumpf kein einziges Mal aus. Eine vorher feststehende Durchlaufzahl heißt nicht, dass diese Zahl größer als null ist.",
-        "verweis": "Modul 04, Abschnitt 4.3 – Kontrollstrukturen und Datentypen"
+        "verweis": "Modul 04, Abschnitt 4.6 – Kontrollstrukturen und Datentypen"
       },
       {
         "typ": "mehrfach",
@@ -1218,7 +1218,7 @@
         ],
         "erklaerungKurz": "Lesbarkeit, bewusste Behandlung von Grenzfällen, Fehlerbehandlung und nachvollziehbare Testfälle machen ein Skript wartbar. Möglichst kurze Namen sind kein Qualitätsmerkmal.",
         "erklaerungLang": "Wartbarkeit entsteht vor allem durch Lesbarkeit: Sprechende Bezeichner machen Kommentare oft überflüssig, weil der Code seine Absicht selbst erklärt. Grenzfälle sind die klassische Fehlerquelle – die leere Liste, genau ein Element, der größte zulässige Wert. Fehlerhafte oder unerwartete Eingabedaten müssen abgefangen werden, damit das Programm kontrolliert reagiert statt abzustürzen. Testfälle mit vorab festgelegtem Sollergebnis machen die Prüfung wiederholbar und decken Regressionen auf, wenn das Skript später erweitert wird. Extrem kurze Variablennamen sparen praktisch keine Zeit, kosten aber jeden späteren Leser Verständnisaufwand; lediglich kurzlebige Laufvariablen in Schleifen sind hiervon üblicherweise ausgenommen.",
-        "verweis": "Modul 04, Abschnitt 4.4 – Programmierpraxis und Tests"
+        "verweis": "Modul 04, Abschnitt 4.6 – Programmierpraxis und Tests"
       },
       {
         "typ": "dropdown",
@@ -1246,7 +1246,7 @@
         ],
         "erklaerungKurz": "Das Struktogramm (Nassi-Shneiderman-Diagramm) stellt Algorithmen in geschachtelten Blöcken dar. Der Schreibtischtest spielt den Ablauf von Hand mit einer Wertetabelle durch.",
         "erklaerungLang": "Struktogramme bilden die Strukturen der strukturierten Programmierung unmittelbar ab: Sequenzen als untereinanderliegende Blöcke, Verzweigungen als geteilte Blöcke, Schleifen als umschließende Rahmen. Weil sie keine Sprünge zulassen, führen sie automatisch zu übersichtlichen Abläufen. Programmablaufpläne verwenden stattdessen Symbole und Pfeile. Vom Struktogramm zu unterscheiden sind die UML-Diagramme, die weniger den Ablauf als die Struktur und das Verhalten eines Systems beschreiben – etwa das Klassendiagramm oder das Anwendungsfalldiagramm. Der Schreibtischtest ist die einfachste Testform: Man notiert für jeden Schritt die aktuellen Werte aller Variablen und vergleicht das Ergebnis mit der Erwartung. Lasttests, Regressionstests und Abnahmetests setzen dagegen ein lauffähiges Programm voraus.",
-        "verweis": "Modul 04, Abschnitt 4.3 – Struktogramm und Schreibtischtest"
+        "verweis": "Modul 04, Abschnitt 4.7 – Struktogramm und Schreibtischtest"
       }
     ]
   }

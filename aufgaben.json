@@ -2,6 +2,24 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag.",
  "aufgaben": [
   {
+   "id": "A54",
+   "titel": "Poolweiter Nachscan aller Fehlerklassen aus QUALITAET_M01–M08 (+ FAELLE) über alle pool/*.json, jeden Treffer bewerten → docs/befunde/NACHSCAN_KLASSEN.md; Ä nach Muster umsetzen (Cloud, Opus)",
+   "status": "offen",
+   "beleg": "BUILD_LOG 349: nicht begonnen (5h-Budget); nachscan.js der Vorläufer lag in _to_delete und ist weg – Regexe aus den QUALITAET-Dateien neu bauen, erst --probe an bekannten Fällen"
+  },
+  {
+   "id": "A55",
+   "titel": "Nutzer: Kurs-Abgleich entscheiden – docs/befunde/KURS_ABGLEICH.md F1–F4 (Fachfehler im Lehrtext, fehlende Begriffe, M07-016, M04-319)",
+   "status": "offen",
+   "beleg": "BUILD_LOG 349"
+  },
+  {
+   "id": "A56",
+   "titel": "Nutzer: FALL-02-e Subnetting im AP1-Fall (QUALITAET_FAELLE.md N1, Empfehlung: auf AP1-Tiefe umschreiben)",
+   "status": "offen",
+   "beleg": "BUILD_LOG 349"
+  },
+  {
    "id": "A52",
    "titel": "Plugin fisi 1.3.22 ([regeln]-Zeile im Hook) ausrollen: nach dem Merge `bash tools/werkzeug_release.sh` (+ `--pruefe` signiert), `.plugin` an den Nutzer, in BEIDEN Konten installieren, Prüfsummen gegen die Startausgabe, `tools/plugin/installiert.txt` im nächsten echten Commit; prüfen, dass jeder Nutzer-Prompt die Zeile `[regeln]` trägt",
    "status": "offen",
@@ -306,6 +324,12 @@
    "titel": "PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)",
    "status": "offen",
    "beleg": "BUILD_LOG 314"
+  },
+  {
+   "id": "A53",
+   "titel": "Q9 Fälle-Qualitätsrunde (9 Fälle, 45 Teilaufgaben)",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 349: docs/befunde/QUALITAET_FAELLE.md 18 B / 27 Ä / 0 L, 26 Verweis-Abschnitte korrigiert, Wichtigkeit 45/45"
   }
  ]
 }
