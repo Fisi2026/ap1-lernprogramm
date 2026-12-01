@@ -2,16 +2,22 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag.",
  "aufgaben": [
   {
+   "id": "A44",
+   "titel": "Q8 M03 umsetzen (E091): alle 50 Ä aus `docs/befunde/QUALITAET_M03.md` plus 5 Zusatz-Ä (M01-008, M05-109, M06-017, M06-308, M06-942); Klasse N nach Fragentiefe (079, 483, 562, 702, 706, 961; 030, 035, 085, 990, 991, 992; Gebietsanteil vorher rechnen); Kurs 03 K1–K7, Spickzettel prüfen; Anker `begriffe_belegt.json` mit Gegenprobe; Release v2.14.7 – in eigener Sitzung",
+   "status": "offen",
+   "beleg": "BUILD_LOG 343"
+  },
+  {
    "id": "A41",
    "titel": "Live-Beleg v2.14.6 (M04-Umsetzung) im eingebauten Browser in den nächsten Commit übernehmen",
-   "status": "offen",
-   "beleg": "BUILD_LOG 342"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 343 (live: Bündel index-CvjlrsIB.js trägt 2.14.6, pooldaten-C1Pm7BOk.js enthält „ss -tulpn“; CI main aef692c grün, Deploy erfolgreich)"
   },
   {
    "id": "A42",
    "titel": "Q8 Qualitaetsrunde M03 nach E083/E084/E087 wie M04 (dort auch M03-743 „FK03“, M03-314 „kontrollrechnung“, M03-612 vier Maßnahmen/pflicht 3, M03-311 Lücke 4 „IT“; Klasse-M-Funde vor dem Melden gegen `dropdownAkzeptiert` prüfen)",
-   "status": "offen",
-   "beleg": "BUILD_LOG 342"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 343, E091 (337/337: 287 B, 50 Ä, 0 L; Nachscan Teil 10: 5 Zusatz-Ä, K7)"
   },
   {
    "id": "A43",
