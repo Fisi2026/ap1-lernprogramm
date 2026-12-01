@@ -115,3 +115,4 @@ Was sich dadurch aendert, was dafuer in Kauf genommen wird, wo es geprueft wird.
 | E087 | AP1-Wichtigkeit nur, wo der AP1-Katalog den Stoff selbst nennt; Löschung unter Wächter-Minimum → neu schreiben | `E087-ap1-wichtigkeit-erzwingt-pruefungsteil.md` |
 | E088 | M07: Nachkalkulation > 100 % = Mehrkosten, nicht Verlust; Ist ÷ Soll heißt Kostenerreichungsgrad; alle 52 Ä umsetzen | `E088-m07-nachkalkulation-lesart-und-begriff.md` |
 | E089 | M06: alle 39 Ä umsetzen; Kurs 06 korrigieren und ergänzen; Kurs 7.4 um Sparten und Prokura ergänzen; v2.14.5 | `E089-m06-umsetzung-kurs06-und-kurs74.md` |
+| E090 | M04: alle 43 Ä plus 3 Zusatz-Ä (M06-943, M07-932, M05-952) umsetzen; Kurs 04 K1–K4 korrigieren; v2.14.6 | `E090-m04-umsetzung-kurs04.md` |
