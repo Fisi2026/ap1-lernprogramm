@@ -157,6 +157,11 @@
   {
     "id": "M07-930",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA"
+    },
     "modul": "M07",
     "thema": "SLA & Servicevertrag",
     "gebiet": "A5",

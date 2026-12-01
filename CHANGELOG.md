@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.14.4
+
+- Leistungserbringung und Auftragsabschluss (M07) geprüft: 179 Fragen nach Wichtigkeit je Prüfungsteil bewertet, 52 Fragen korrigiert – u. a. Pönale und Service-Credits nur, wenn vereinbart; Abnahme ohne Vorbehalt kostet Nacherfüllung, Minderung und Rücktritt (Schadensersatz bleibt); Gefahrübergang nach § 644 BGB; fünf Personentypen im Veränderungsprozess; Leitbild, Vision und Mission getrennt
+- Nachkalkulation einheitlich: Ist ÷ Soll heißt Kostenerreichungsgrad; über 100 % bedeutet Mehrkosten und weniger Gewinn – Verlust erst, wenn die Ist-Kosten den Angebots- bzw. Festpreis übersteigen (Lernunterlage 7.7 und Modul 02 angeglichen)
+- Lernunterlage 7.4: Mehrliniensystem (mehrere Fachvorgesetzte) klar von der Matrixorganisation (Funktion × Projekt) abgegrenzt
+- Fallaufgabe 04: drei Verweise auf die richtigen Abschnitte der Lernunterlage gesetzt
+
 ## v2.14.3
 
 - Projektmanagement (M01) geprüft: 153 Fragen nach Wichtigkeit je Prüfungsteil bewertet, eine doppelte Frage zur Machbarkeit entfernt, 32 Fragen korrigiert (u. a. Toleranz bei Kostenabweichungen, Maßnahmentypen der Risikoanalyse, vier Dimensionen der Machbarkeit, Datenschutz bei KI im Support)

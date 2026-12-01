@@ -25,8 +25,8 @@ geschriebene Zahl ist eine Behauptung, kein Messwert.** Der Block unten erzeugt
 | A1 | AP1 | Kundenbedarfe ermitteln | 173 | 14.42 % |
 | A2 | AP1 | Hard- und Software auswählen & beschaffen | 267 | 22.25 % |
 | A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 482 | 40.17 % |
-| A4 | AP1 | Kunden und Kundinnen einweisen | 69 | 5.75 % |
-| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 209 | 17.42 % |
+| A4 | AP1 | Kunden und Kundinnen einweisen | 68 | 5.67 % |
+| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 210 | 17.50 % |
 | B1 | AP2 | Konzeption und Administration von IT-Systemen | 10 | — |
 | B2 | AP2 | Analyse und Entwicklung von Netzwerken | 150 | — |
 | B3 | AP2 | Wirtschafts- und Sozialkunde | 91 | — |
@@ -155,16 +155,16 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | TOM & Rechtsgrundlagen | M06 | 10 |
 | Verschlüsselung & Signaturen | M06 | 15 |
 
-### A4 – Kunden und Kundinnen einweisen (AP1, 69 Fragen)
+### A4 – Kunden und Kundinnen einweisen (AP1, 68 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
 | Präsentation & Quellen | M02 | 8 |
 | Abnahme & Übergabe | M07 | 28 |
-| Change Management | M07 | 15 |
+| Change Management | M07 | 14 |
 | Einweisung & Schulung | M07 | 18 |
 
-### A5 – Leistungserbringung kontrollieren & protokollieren (AP1, 209 Fragen)
+### A5 – Leistungserbringung kontrollieren & protokollieren (AP1, 210 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
@@ -175,7 +175,7 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | Aufbauorganisation & Vollmachten | M07 | 36 |
 | Onsite/Remote & Nachfolgeaufträge | M07 | 11 |
 | SLA & Servicevertrag | M07 | 16 |
-| Soll-Ist & Nachkalkulation | M07 | 14 |
+| Soll-Ist & Nachkalkulation | M07 | 15 |
 | Unternehmensziele & Leitbild | M07 | 9 |
 | Vertragsarten | M07 | 17 |
 | Vertragsstörungen & Mängel | M07 | 15 |

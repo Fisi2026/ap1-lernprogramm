@@ -416,6 +416,11 @@
   {
     "id": "M07-770",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 Dienstvertrag + SLA"
+    },
     "modul": "M07",
     "thema": "Vertragsarten",
     "gebiet": "A5",
@@ -442,6 +447,11 @@
   {
     "id": "M07-771",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 Vertragsart + SLA"
+    },
     "modul": "M07",
     "thema": "Vertragsarten",
     "gebiet": "A5",

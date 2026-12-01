@@ -2,6 +2,11 @@
   {
     "id": "M07-001",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Werkvertrag"
+    },
     "modul": "M07",
     "thema": "Vertragsarten",
     "gebiet": "A5",
@@ -28,6 +33,11 @@
   {
     "id": "M07-002",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Dienstvertrag"
+    },
     "modul": "M07",
     "thema": "Vertragsarten",
     "gebiet": "A5",
@@ -54,6 +64,11 @@
   {
     "id": "M07-003",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Vertragsarten"
+    },
     "modul": "M07",
     "thema": "Vertragsarten",
     "gebiet": "A5",
@@ -92,6 +107,11 @@
   {
     "id": "M07-004",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.06 Mängelarten"
+    },
     "modul": "M07",
     "thema": "Vertragsstörungen & Mängel",
     "gebiet": "A5",
@@ -122,6 +142,11 @@
   {
     "id": "M07-005",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.06 Abnahmeprotokoll"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -148,48 +173,58 @@
   {
     "id": "M07-006",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA"
+    },
     "modul": "M07",
     "thema": "SLA & Servicevertrag",
     "gebiet": "A5",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "Ein Service Level Agreement (SLA) definiert messbare Kennzahlen für Dienstleistungen. Die wichtigsten Kennzahlen sind: Verfügbarkeit (z. B. ___ %), Reaktionszeit (z. B. innerhalb von 1 Stunde), und Lösungszeit (z. B. ___ Stunden bei Tickets hoher Priorität).",
+    "frage": "Ein Service Level Agreement (SLA) definiert messbare Kennzahlen für Dienstleistungen. Die wichtigsten Kennzahlen sind: ___ (z. B. 99,9 %), Reaktionszeit (z. B. innerhalb von 1 Stunde) und ___ (z. B. 4 Stunden bei Standard-Tickets).",
     "luecken": [
       {
         "optionen": [
-          "95",
-          "99,9",
-          "85",
-          "90"
+          "Auslastung",
+          "Verfügbarkeit",
+          "Bandbreite",
+          "Latenz"
         ],
         "loesung": 1
       },
       {
         "optionen": [
-          "8",
-          "4",
-          "48",
-          "72"
+          "Laufzeit",
+          "Lösungszeit",
+          "Lieferzeit",
+          "Kündigungsfrist"
         ],
         "loesung": 1
       }
     ],
-    "erklaerungKurz": "SLAs sind Verträge mit messbaren Zielen. Verfügbarkeit von 99,9 % ist Standard für kritische Services. Bei hoher Priorität sind 4 Stunden üblich, bei Standard-Tickets bis zu 24 Stunden.",
-    "erklaerungLang": "Ein SLA legt messbare Kennzahlen fest: Verfügbarkeit, Reaktionszeit und Lösungszeit (SLA = Service Level Agreement, Dienstgütevereinbarung).\n• Service Level Agreements sind Serviceverträge mit definierten, überprüfbaren Kennzahlen.\n• Eine Verfügbarkeit von 99,9 % bedeutet, dass ein System maximal 43 Minuten pro Monat ausfallen darf.\n• Die Reaktionszeit ist die Zeit bis zur ersten Antwort auf ein Ticket – oft 1 Stunde für kritische Issues.\n• Die Lösungszeit (MTTR – Mean Time to Resolution) ist die Zeit bis zur Problem-Behebung, typisch 4 Stunden bei hoher Priorität und bis zu 24 Stunden bei Standard-Tickets.\nMerke: Ein SLA macht Servicequalität messbar – sonst bleibt sie Verhandlungssache.",
+    "erklaerungKurz": "SLAs sind Verträge mit messbaren Zielen. Verfügbarkeit von 99,9 % ist Standard für kritische Services. Die Lösungszeit legt fest, bis wann ein Problem behoben sein muss, z. B. 4 Stunden bei Standard-Tickets.",
+    "erklaerungLang": "Ein SLA legt messbare Kennzahlen fest: Verfügbarkeit, Reaktionszeit und Lösungszeit (SLA = Service Level Agreement, Dienstgütevereinbarung).\n• Service Level Agreements sind Serviceverträge mit definierten, überprüfbaren Kennzahlen.\n• Eine Verfügbarkeit von 99,9 % bedeutet, dass ein System maximal 43 Minuten pro Monat ausfallen darf.\n• Die Reaktionszeit ist die Zeit bis zur ersten Antwort auf ein Ticket – oft 1 Stunde für kritische Issues.\n• Die Lösungszeit (MTTR – Mean Time to Resolution) ist die Zeit bis zur Problem-Behebung, z. B. 4 Stunden bei Standard-Tickets; den konkreten Wert legt der Vertrag fest.\nMerke: Ein SLA macht Servicequalität messbar – sonst bleibt sie Verhandlungssache.",
     "verweis": "Modul 07, Abschnitt 7.1 – Servicevertrag mit SLA"
   },
   {
     "id": "M07-007",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA"
+    },
     "modul": "M07",
     "thema": "SLA & Servicevertrag",
     "gebiet": "A5",
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Service Level Agreement (SLA)",
-    "musterloesung": "Ein Service Level Agreement (SLA) ist eine Vereinbarung zwischen einem Dienstanbieter und einem Kunden über die Qualität einer Dienstleistung. Das SLA definiert konkrete, messbare Kennzahlen wie Verfügbarkeit (z. B. 99,9 % Uptime), Reaktionszeit (z. B. 1 Stunde bei kritischen Fehlern) und Lösungszeit (z. B. 4 Stunden bei Standard-Tickets). Diese Kennzahlen sind verbindlich und dienen der Überwachung der Servicequalität. Wird das SLA nicht erfüllt, hat der Kunde Anspruch auf Kompensation (z. B. Gutschrift, Service-Credits). SLAs schaffen Transparenz und Verantwortlichkeit für Dienstleister.",
+    "musterloesung": "Ein Service Level Agreement (SLA) ist eine Vereinbarung zwischen einem Dienstanbieter und einem Kunden über die Qualität einer Dienstleistung. Das SLA definiert konkrete, messbare Kennzahlen wie Verfügbarkeit (z. B. 99,9 % Uptime), Reaktionszeit (z. B. 1 Stunde bei kritischen Fehlern) und Lösungszeit (z. B. 4 Stunden bei Standard-Tickets). Diese Kennzahlen sind verbindlich und dienen der Überwachung der Servicequalität. Wird das SLA nicht erfüllt, greifen die vereinbarten Folgen – sofern eine Pönale vereinbart ist, z. B. eine Gutschrift oder Service-Credits. SLAs schaffen Transparenz und Verantwortlichkeit für Dienstleister.",
     "erklaerungKurz": "Ein SLA ist ein Dienstleistungsvertrag mit messbaren Qualitätskriterien wie Verfügbarkeit und Reaktionszeiten.",
-    "erklaerungLang": "Ein SLA verwandelt abstrakte Servicequalität in konkrete, überprüfbare Ziele (SLA = Service Level Agreement, Dienstgütevereinbarung).\n• SLAs sind essenzielle Instrumente für das IT-Servicemanagement (IT = Informationstechnik).\n• Ein SLA verpflichtet den Dienstanbieter, eine bestimmte Verfügbarkeit zu garantieren, z. B. 99,9 %.\n• Verfehlt der Anbieter diese Ziele, greifen Kompensationsmechanismen – die Service-Credits.\n• SLAs fördern die Kundenzufriedenheit durch Klarheit und Rechenschaft (Accountability).\nMerke: Üblich sind sie insbesondere bei 24/7-Services, Helpdesk-Unterstützung und kritischen Systeminfrastrukturen.",
+    "erklaerungLang": "Ein SLA verwandelt abstrakte Servicequalität in konkrete, überprüfbare Ziele (SLA = Service Level Agreement, Dienstgütevereinbarung).\n• SLAs sind essenzielle Instrumente für das IT-Servicemanagement (IT = Informationstechnik).\n• Ein SLA verpflichtet den Dienstanbieter, eine bestimmte Verfügbarkeit zuzusichern, z. B. 99,9 %.\n• Verfehlt der Anbieter diese Ziele, greift eine Kompensation nur, wenn sie vereinbart ist – etwa eine Pönale in Form von Service-Credits.\n• SLAs fördern die Kundenzufriedenheit durch Klarheit und Rechenschaft (Accountability).\nMerke: Üblich sind sie insbesondere bei 24/7-Services, Helpdesk-Unterstützung und kritischen Systeminfrastrukturen.",
     "verweis": "Modul 07, Abschnitt 7.1 – Service Level Agreement",
     "schluesselbegriffe": {
       "pflicht": [
@@ -220,6 +255,11 @@
   {
     "id": "M07-008",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.02 Leitbild"
+    },
     "modul": "M07",
     "thema": "Unternehmensziele & Leitbild",
     "gebiet": "A5",
@@ -246,6 +286,11 @@
   {
     "id": "M07-009",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Aufbauorganisation"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -274,6 +319,11 @@
   {
     "id": "M07-010",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Nachkalkulation"
+    },
     "modul": "M07",
     "thema": "Soll-Ist & Nachkalkulation",
     "gebiet": "A5",
@@ -283,7 +333,7 @@
     "frage": "Ein IT-Unternehmen bietet Projektleistungen für 3.600 EUR an (40 Stunden à 90 EUR/h). Tatsächlich fallen 48 Stunden à 90 EUR/h an. Berechnen Sie die Nachkalkulation in Prozent und bewerten Sie die Wirtschaftlichkeit.",
     "musterloesung": "Angebot: 40 h × 90 EUR/h = 3.600 EUR. Ist-Kosten: 48 h × 90 EUR/h = 4.320 EUR. Nachkalkulation: (4.320 EUR / 3.600 EUR) × 100 % = 120 %. Das Projekt hat 20 % über Plan gekostet. Die Wirtschaftlichkeit ist schlecht – das Unternehmen hat 720 EUR Mehrkosten zu tragen (oder muss dies dem Kunden nachberechnen, wenn ein Change-Request möglich ist). Ursachen sollten analysiert werden: Waren die Anforderungen unklar? War die Personalausstattung ineffizient? Für zukünftige Projekte sollte ein Puffer oder bessere Schätzung eingebaut werden.",
     "erklaerungKurz": "Die Nachkalkulation zeigt, dass das Projekt um 20 % über den geplanten Kosten liegt. Dies deutet auf Schätzungsfehler oder ineffiziente Ausführung hin.",
-    "erklaerungLang": "Die Nachkalkulation vergleicht das Angebot (Soll) mit den tatsächlich entstandenen Kosten (Ist).\n• Sie ist ein zentrales Controlling-Instrument.\n• Ein Wert über 100 % bedeutet Verlust – das Unternehmen hat mehr investiert, als es berechnet hat.\n• Bei 120 % sind 20 % der geplanten Kosten zusätzlich aufgelaufen.\n• Über längere Zeit führt das zu Gewinnerosion.\n• Die Ursachen müssen ermittelt werden: schlechte Schätzung, unklarer Kundenbedarf, technische Probleme.\nMerke: Die Erkenntnisse fließen in zukünftige Kalkulationen ein – Puffer erhöhen, Standards überprüfen.",
+    "erklaerungLang": "Die Nachkalkulation vergleicht das Angebot (Soll) mit den tatsächlich entstandenen Kosten (Ist).\n• Sie ist ein zentrales Controlling-Instrument.\n• Ein Wert über 100 % bedeutet Mehrkosten gegenüber der Kalkulation – der Gewinn sinkt. Ein Verlust liegt erst vor, wenn die Ist-Kosten den Angebots- bzw. Festpreis übersteigen.\n• Bei 120 % sind 20 % der geplanten Kosten zusätzlich aufgelaufen.\n• Über längere Zeit führt das zu Gewinnerosion.\n• Die Ursachen müssen ermittelt werden: schlechte Schätzung, unklarer Kundenbedarf, technische Probleme.\nMerke: Die Erkenntnisse fließen in zukünftige Kalkulationen ein – Puffer erhöhen, Standards überprüfen.",
     "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation und Soll-Ist-Vergleich",
     "schluesselbegriffe": {
       "pflicht": [
@@ -307,6 +357,11 @@
   {
     "id": "M07-011",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.05 Widerstände"
+    },
     "modul": "M07",
     "thema": "Change Management",
     "gebiet": "A4",
@@ -347,12 +402,17 @@
   {
     "id": "M07-012",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Nachkalkulation"
+    },
     "modul": "M07",
     "thema": "Soll-Ist & Nachkalkulation",
     "gebiet": "A5",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "Die Nachkalkulations-Formel lautet: Nachkalkulationsquote in % = (___ Kosten ÷ ___ Kosten) × 100 %. Ein Wert von genau 100 % bedeutet: Das Projekt lief ___ . Ein Wert über 100 % bedeutet: Das Projekt war ___ .",
+    "frage": "Die Formel der Nachkalkulation lautet: Kostenerreichungsgrad in % = (___ Kosten ÷ ___ Kosten) × 100 %. Ein Wert von genau 100 % bedeutet: Das Projekt lief ___ . Ein Wert über 100 % bedeutet: Das Projekt war ___ .",
     "luecken": [
       {
         "optionen": [
@@ -392,12 +452,17 @@
       }
     ],
     "erklaerungKurz": "Die Nachkalkulation vergleicht die tatsächlichen mit den geplanten Kosten. Werte über 100 % zeigen Mehrkosten und ein unwirtschaftliches Projekt.",
-    "erklaerungLang": "Die Nachkalkulations-Formel lautet: (Tatsächliche Kosten ÷ Geplante Kosten) × 100 %.\n• Sie ist zentral für das Projektcontrolling und zeigt, ob ein Projekt wirtschaftlich war.\n• Ein Ergebnis von 100 % bedeutet, dass Realität und Plan identisch sind – eine perfekte Schätzung.\n• Über 100 % zeigt Mehrkosten und Gewinnverlust.\n• Unter 100 % zeigt Effizienzgewinn.\n• Werte deutlich über 100 % (z. B. 120 %) signalisieren Schätzungs- oder Ausführungsprobleme, die analysiert werden müssen.\nMerke: Ist geteilt durch Soll – mehr als hundert Prozent heißt teurer als geplant.",
-    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation"
+    "erklaerungLang": "Der Kostenerreichungsgrad der Nachkalkulation lautet: (Tatsächliche Kosten ÷ Geplante Kosten) × 100 %.\n• Sie ist zentral für das Projektcontrolling und zeigt, ob ein Projekt wirtschaftlich war.\n• Ein Ergebnis von 100 % bedeutet, dass Realität und Plan identisch sind – eine perfekte Schätzung.\n• Über 100 % zeigt Mehrkosten – der Gewinn fällt geringer aus als kalkuliert.\n• Unter 100 % zeigt Effizienzgewinn.\n• Werte deutlich über 100 % (z. B. 120 %) signalisieren Schätzungs- oder Ausführungsprobleme, die analysiert werden müssen.\nMerke: Ist geteilt durch Soll ist der Kostenerreichungsgrad – mehr als hundert Prozent heißt teurer als geplant. Die Kostenabweichung ist derselbe Wert minus 100 Punkte.",
+    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation (Kostenerreichungsgrad)"
   },
   {
     "id": "M07-013",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.06 Mängelarten"
+    },
     "modul": "M07",
     "thema": "Vertragsstörungen & Mängel",
     "gebiet": "A5",
@@ -431,6 +496,11 @@
   {
     "id": "M07-014",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.03 Onsite/Remote"
+    },
     "modul": "M07",
     "thema": "Onsite/Remote & Nachfolgeaufträge",
     "gebiet": "A5",
@@ -440,14 +510,14 @@
     "optionen": [
       "Onsite – vor Ort beim Kunden",
       "Remote – Fernwartung übers Netz",
-      "Hybrid – Remote, dann Onsite",
+      "Remote – Tausch per Anleitung",
       "Ticket-System – Support per Mail"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "Fernwartung/Remote Desktop funktioniert nicht beim Hardware-Austausch – es braucht physischen Zugriff.",
-      "Hybrid ist später möglich, aber zum Austausch muss man Onsite sein.",
+      "Eine Anleitung ersetzt den Techniker nicht: Den Tausch am Server schuldet der Dienstleister, und er braucht physischen Zugriff vor Ort.",
       "Tickets dokumentieren die Anfrage, ersetzen aber nicht die physische Wartung."
     ],
     "erklaerungKurz": "Hardware-Austausch erfordert physischen Zugriff. Remote-Support funktioniert nur bei Software-Problemen. Daher: Onsite.",
@@ -457,6 +527,11 @@
   {
     "id": "M07-015",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Werk-/Dienstvertrag"
+    },
     "modul": "M07",
     "thema": "Vertragsarten",
     "gebiet": "A5",
@@ -483,9 +558,14 @@
   {
     "id": "M07-016",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Lessons Learned"
+    },
     "modul": "M07",
-    "thema": "Change Management",
-    "gebiet": "A4",
+    "thema": "Soll-Ist & Nachkalkulation",
+    "gebiet": "A5",
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Lessons Learned im Kontext eines IT-Projektabschlusses",
@@ -500,17 +580,19 @@
           "Lernpunkte"
         ],
         [
+          "Wiederholung",
+          "wiederholen",
+          "KVP",
+          "kontinuierliche Verbesserung"
+        ],
+        [
           "Nachfolgeaufträge",
           "Kundenbindung",
           "Kundenbeziehung"
-        ],
-        [
-          "Verbesserungsmaßnahmen",
-          "Verbesserungsmassnahmen",
-          "Maßnahmen"
         ]
       ],
       "kuer": [
+        "Verbesserungsmaßnahmen",
         "Projektabschluss",
         "Fehler",
         "zukünftige Projekte"
@@ -520,6 +602,11 @@
   {
     "id": "M07-017",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.02 Zielbeziehungen"
+    },
     "modul": "M07",
     "thema": "Unternehmensziele & Leitbild",
     "gebiet": "A5",
@@ -546,6 +633,11 @@
   {
     "id": "M07-018",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Vertragsbestandteile"
+    },
     "modul": "M07",
     "thema": "Vertragsarten",
     "gebiet": "A5",
@@ -553,7 +645,7 @@
     "schwierigkeit": 3,
     "frage": "Welcher dieser Vertragsbestandteile ist NICHT notwendig, um einen IT-Servicevertrag rechtssicher zu gestalten?",
     "optionen": [
-      "Detaillierte biografische Angaben zur Leitung des Kundenbetriebs",
+      "Das vollständige Organigramm des Auftragnehmers mit allen Stellen",
       "Leistungsbeschreibung, Qualitätsstandards und Abgrenzung des Umfangs",
       "Termine, Lieferfristen und Regelungen zum Verzug",
       "Entgelt, Zahlungsbedingungen und Fälligkeiten"
@@ -565,13 +657,18 @@
       "Termine klären, wann die Leistung erbracht werden muss – notwendig für Verzugsfeststellung.",
       "Entgelt und Zahlungsbedingungen sind die Grundlage der Gegenleistung – ein Kernbestandteil jedes Vertrags."
     ],
-    "erklaerungKurz": "Vertragsbestandteile sind: Leistungsbeschreibung, Termine, Entgelt, Sanktionen. Biografische Angaben zur Leitung des Kundenbetriebs sind nicht erforderlich und nicht relevant für die Rechtssicherheit.",
-    "erklaerungLang": "Nicht notwendig sind biografische Angaben zur Leitung des Kundenbetriebs.\n• Leistungsbeschreibung: genaue Definition von Scope, Qualität und technischen Anforderungen.\n• Termine: Fixtermine oder Lieferfristen.\n• Entgelt: Pauschalpreis oder Stundensatz.\n• Sanktionen: Konventionalstrafen bei Verzug.\n• Diese Kernbestandteile schaffen Rechtssicherheit und reduzieren Streitpotenzial.\nMerke: Es genügt, dass der Kundenvertreter namentlich bekannt und unterschriftsberechtigt ist.",
+    "erklaerungKurz": "Vertragsbestandteile sind: Leistungsbeschreibung, Termine, Entgelt, Sanktionen. Ein Organigramm des Auftragnehmers ist nicht erforderlich – für die Rechtssicherheit genügen benannte Ansprechpartner.",
+    "erklaerungLang": "Nicht notwendig ist ein vollständiges Organigramm des Auftragnehmers.\n• Leistungsbeschreibung: genaue Definition von Scope, Qualität und technischen Anforderungen.\n• Termine: Fixtermine oder Lieferfristen.\n• Entgelt: Pauschalpreis oder Stundensatz.\n• Sanktionen: Konventionalstrafen bei Verzug.\n• Diese Kernbestandteile schaffen Rechtssicherheit und reduzieren Streitpotenzial.\nMerke: Es genügt, Ansprechpartner und Unterschriftsberechtigte beider Seiten zu benennen – die interne Organisation des Auftragnehmers ist kein Vertragsinhalt.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsbestandteile"
   },
   {
     "id": "M07-019",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.03 Onsite/Remote"
+    },
     "modul": "M07",
     "thema": "Onsite/Remote & Nachfolgeaufträge",
     "gebiet": "A5",
@@ -598,6 +695,11 @@
   {
     "id": "M07-020",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.07 Nachfolgeaufträge"
+    },
     "modul": "M07",
     "thema": "Onsite/Remote & Nachfolgeaufträge",
     "gebiet": "A5",
@@ -624,6 +726,11 @@
   {
     "id": "M07-021",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Soll-Ist"
+    },
     "modul": "M07",
     "thema": "Soll-Ist & Nachkalkulation",
     "gebiet": "A5",
@@ -650,6 +757,11 @@
   {
     "id": "M07-022",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Abweichungsanalyse"
+    },
     "modul": "M07",
     "thema": "Soll-Ist & Nachkalkulation",
     "gebiet": "A5",
@@ -684,6 +796,11 @@
   {
     "id": "M07-023",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Vertragsstörungen"
+    },
     "modul": "M07",
     "thema": "Vertragsstörungen & Mängel",
     "gebiet": "A5",
@@ -718,6 +835,11 @@
   {
     "id": "M07-024",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Rangfolge Mängelrechte"
+    },
     "modul": "M07",
     "thema": "Vertragsstörungen & Mängel",
     "gebiet": "A5",
@@ -744,6 +866,11 @@
   {
     "id": "M07-025",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.06 Einweisung"
+    },
     "modul": "M07",
     "thema": "Einweisung & Schulung",
     "gebiet": "A4",
@@ -770,6 +897,11 @@
   {
     "id": "M07-026",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.06 Abschlussdokumente"
+    },
     "modul": "M07",
     "thema": "Einweisung & Schulung",
     "gebiet": "A4",
@@ -804,6 +936,11 @@
   {
     "id": "M07-027",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.06 Einweisung"
+    },
     "modul": "M07",
     "thema": "Einweisung & Schulung",
     "gebiet": "A4",
@@ -830,6 +967,11 @@
   {
     "id": "M07-028",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.06 Übergabeprotokoll"
+    },
     "modul": "M07",
     "thema": "Einweisung & Schulung",
     "gebiet": "A4",
@@ -856,6 +998,11 @@
   {
     "id": "M07-029",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.06 Rückfragen"
+    },
     "modul": "M07",
     "thema": "Einweisung & Schulung",
     "gebiet": "A4",
@@ -882,6 +1029,11 @@
   {
     "id": "M07-030",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.06 Anwenderdokumentation"
+    },
     "modul": "M07",
     "thema": "Einweisung & Schulung",
     "gebiet": "A4",
@@ -908,6 +1060,11 @@
   {
     "id": "M07-031",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.06 Einweisung planen"
+    },
     "modul": "M07",
     "thema": "Einweisung & Schulung",
     "gebiet": "A4",
@@ -928,6 +1085,11 @@
   {
     "id": "M07-032",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.06 Multiplikatoren"
+    },
     "modul": "M07",
     "thema": "Einweisung & Schulung",
     "gebiet": "A4",
@@ -954,6 +1116,11 @@
   {
     "id": "M07-033",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.06 Fernwartung"
+    },
     "modul": "M07",
     "thema": "Einweisung & Schulung",
     "gebiet": "A4",
@@ -980,6 +1147,11 @@
   {
     "id": "M07-034",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.06 Erfolgskontrolle"
+    },
     "modul": "M07",
     "thema": "Einweisung & Schulung",
     "gebiet": "A4",
@@ -1006,6 +1178,11 @@
   {
     "id": "M07-035",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.06 Zugangsdaten"
+    },
     "modul": "M07",
     "thema": "Einweisung & Schulung",
     "gebiet": "A4",
@@ -1032,6 +1209,11 @@
   {
     "id": "M07-036",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.06 Rückfragen"
+    },
     "modul": "M07",
     "thema": "Einweisung & Schulung",
     "gebiet": "A4",
@@ -1066,6 +1248,11 @@
   {
     "id": "M07-037",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.06 Schulungsunterlage"
+    },
     "modul": "M07",
     "thema": "Einweisung & Schulung",
     "gebiet": "A4",
@@ -1092,6 +1279,11 @@
   {
     "id": "M07-038",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.06 Abgrenzung Gewährleistung"
+    },
     "modul": "M07",
     "thema": "Einweisung & Schulung",
     "gebiet": "A4",
@@ -1118,6 +1310,11 @@
   {
     "id": "M07-039",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.06 Abnahme unter Vorbehalt"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -1134,16 +1331,21 @@
     "distraktorErklaerungen": [
       "",
       "Die Abnahme darf nur bei wesentlichen Mängeln verweigert werden. Ein Kratzer am Gehäuse beeinträchtigt die Funktion nicht.",
-      "Ohne Vermerk gilt der Mangel als bei der Abnahme bekannt und nicht gerügt – die Ansprüche daraus gehen verloren.",
+      "Ohne Vermerk gilt der Mangel als bei der Abnahme bekannt und nicht gerügt – Nacherfüllung, Minderung und Rücktritt gehen dafür verloren (§ 640 Abs. 3 BGB); Schadensersatz bleibt.",
       "Eine eigenmächtige Kürzung ist keine Minderung, sondern Zahlungsverzug. Die Minderung setzt eine erfolglose Nachfristsetzung voraus."
     ],
     "erklaerungKurz": "Bei einem unwesentlichen Mangel wird abgenommen und der Mangel als Vorbehalt im Protokoll vermerkt. Verweigern darf man die Abnahme nur bei wesentlichen Mängeln.",
-    "erklaerungLang": "Der Fall zeigt den Unterschied zwischen wesentlichem und unwesentlichem Mangel.\n• Wegen eines unwesentlichen Mangels darf die Abnahme nicht verweigert werden – die Anlage ist funktionsfähig.\n• Entscheidend ist der Vorbehalt im Protokoll: Nur wer den Mangel dort festhält, behält seine Ansprüche.\n• Wird ohne Vorbehalt abgenommen, gilt der bekannte Mangel als hingenommen.\n• Die Minderung der Vergütung ist erst nach erfolgloser Nachfristsetzung möglich, nicht sofort und nicht eigenmächtig.\nMerke: Abnehmen und vermerken – nicht verweigern, aber auch nicht schweigen.",
+    "erklaerungLang": "Der Fall zeigt den Unterschied zwischen wesentlichem und unwesentlichem Mangel.\n• Wegen eines unwesentlichen Mangels darf die Abnahme nicht verweigert werden – die Anlage ist funktionsfähig.\n• Entscheidend ist der Vorbehalt im Protokoll: Nur wer den Mangel dort festhält, behält dafür Nacherfüllung, Minderung und Rücktritt.\n• Wird ohne Vorbehalt abgenommen, gilt der bekannte Mangel als hingenommen.\n• Die Minderung der Vergütung ist erst nach erfolgloser Nachfristsetzung möglich, nicht sofort und nicht eigenmächtig.\nMerke: Abnehmen und vermerken – nicht verweigern, aber auch nicht schweigen.",
     "verweis": "Modul 07, Abschnitt 7.6 – Abnahme unter Vorbehalt"
   },
   {
     "id": "M07-040",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.06 Abnahmeformen"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -1178,6 +1380,11 @@
   {
     "id": "M07-041",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.05 Widerstand"
+    },
     "modul": "M07",
     "thema": "Change Management",
     "gebiet": "A4",
@@ -1204,6 +1411,11 @@
   {
     "id": "M07-042",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.05 Systemeinführung"
+    },
     "modul": "M07",
     "thema": "Change Management",
     "gebiet": "A4",
@@ -1230,6 +1442,11 @@
   {
     "id": "M07-043",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.06 Mängelarten"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -1264,6 +1481,11 @@
   {
     "id": "M07-044",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.05 Blended Learning"
+    },
     "modul": "M07",
     "thema": "Einweisung & Schulung",
     "gebiet": "A4",
@@ -1307,6 +1529,11 @@
   {
     "id": "M07-045",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.05 Roadmap"
+    },
     "modul": "M07",
     "thema": "Change Management",
     "gebiet": "A4",
@@ -1332,6 +1559,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Leasing"
+    },
     "modul": "M07",
     "thema": "Vertragsarten",
     "id": "M07-046",
@@ -1365,6 +1597,11 @@
   {
     "id": "M07-050",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.06 Abnahmeformen"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -1403,6 +1640,11 @@
   {
     "id": "M07-051",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.06 Nachschulung"
+    },
     "modul": "M07",
     "thema": "Einweisung & Schulung",
     "gebiet": "A4",
@@ -1447,6 +1689,11 @@
   {
     "id": "M07-052",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Vertragsarten"
+    },
     "modul": "M07",
     "thema": "Vertragsarten",
     "gebiet": "A5",
@@ -1499,6 +1746,11 @@
   {
     "id": "M07-053",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 Rangfolge Mängelrechte"
+    },
     "modul": "M07",
     "thema": "Vertragsstörungen & Mängel",
     "gebiet": "A5",
@@ -1535,6 +1787,11 @@
   {
     "id": "M07-101",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA"
+    },
     "modul": "M07",
     "thema": "SLA & Servicevertrag",
     "gebiet": "A5",
@@ -1556,12 +1813,17 @@
       "Das ist 99,31% (720 × 0,0069 ≈ 5 h), nicht 99,5%."
     ],
     "erklaerungKurz": "99,5% Verfügbarkeit bedeutet 0,5% Ausfallzeit. 720 h × 0,005 = 3,6 h = 3 Stunden 36 Minuten Ausfallzeit pro Monat erlaubt.",
-    "erklaerungLang": "Bei 99,5% Verfügbarkeit darf das System nur einen kleinen Bruchteil des Monats ausfallen.\n• Erlaubt sind 0,5% Ausfallzeit.\n• Rechnung: 30 Tage × 24 h/Tag = 720 Stunden im Monat.\n• 720 × 0,005 = 3,6 Stunden.\n• 3,6 Stunden = 3 Stunden + 0,6 × 60 Minuten = 3 Stunden 36 Minuten.\n• Das ist eine typische Service-Level-Garantie für kritische IT-Systeme (IT = Informationstechnik).\nMerke: Wird die Ausfallzeit überschritten, kann der Kunde Schadensersatz oder Service-Credits verlangen.",
+    "erklaerungLang": "Bei 99,5% Verfügbarkeit darf das System nur einen kleinen Bruchteil des Monats ausfallen.\n• Erlaubt sind 0,5% Ausfallzeit.\n• Rechnung: 30 Tage × 24 h/Tag = 720 Stunden im Monat.\n• 720 × 0,005 = 3,6 Stunden.\n• 3,6 Stunden = 3 Stunden + 0,6 × 60 Minuten = 3 Stunden 36 Minuten.\n• Das ist eine typische Service-Level-Zusage für kritische IT-Systeme (IT = Informationstechnik).\nMerke: Wird die Ausfallzeit überschritten, kann der Kunde Service-Credits oder eine Gutschrift verlangen – sofern eine Pönale vereinbart ist.",
     "verweis": "Modul 07, Abschnitt 7.1 – Service Level Agreement mit Verfügbarkeitsgarantie"
   },
   {
     "id": "M07-102",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA"
+    },
     "modul": "M07",
     "thema": "SLA & Servicevertrag",
     "gebiet": "A5",
@@ -1590,12 +1852,17 @@
       }
     ],
     "erklaerungKurz": "99,9% Verfügbarkeit erlaubt 0,1% Ausfallzeit. 720 h × 60 min/h × 0,001 = 43,2 Minuten Ausfallzeit pro Monat.",
-    "erklaerungLang": "Bei 99,9% Verfügbarkeit und 720 Stunden im Monat ist nur eine knappe Dreiviertelstunde Ausfall erlaubt.\n• (1 - 0,999) = 0,001 = 0,1% Ausfallzeit sind erlaubt.\n• 720 Stunden × 60 Minuten/Stunde × 0,001 = 43,2 Minuten.\n• Das ist ein sehr hohes Service-Level, das nur für kritische Systeme wie Banken oder Telekommunikations-Infrastruktur üblich ist.\n• Im IT-Kontext bedeutet das: Das Rechenzentrum oder die Cloud-Plattform darf maximal ca. 43 Minuten pro Monat offline sein (IT = Informationstechnik).\nMerke: Je mehr Neunen, desto teurer die dahinterstehende Redundanz.",
+    "erklaerungLang": "Bei 99,9% Verfügbarkeit und 720 Stunden im Monat ist nur eine knappe Dreiviertelstunde Ausfall erlaubt.\n• (1 - 0,999) = 0,001 = 0,1% Ausfallzeit sind erlaubt.\n• 720 Stunden × 60 Minuten/Stunde × 0,001 = 43,2 Minuten.\n• Das ist ein hoher Wert, der Redundanz verlangt – als Ziel für zentrale Dienste wie das Netzwerk aber durchaus üblich.\n• Im IT-Kontext bedeutet das: Das Rechenzentrum oder die Cloud-Plattform darf maximal ca. 43 Minuten pro Monat offline sein (IT = Informationstechnik).\nMerke: Je mehr Neunen, desto teurer die dahinterstehende Redundanz.",
     "verweis": "Modul 07, Abschnitt 7.1 – SLA-Berechnung Verfügbarkeit"
   },
   {
     "id": "M07-103",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Konventionalstrafe"
+    },
     "modul": "M07",
     "thema": "Vertragsstörungen & Mängel",
     "gebiet": "A5",
@@ -1623,6 +1890,11 @@
   {
     "id": "M07-104",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Konventionalstrafe"
+    },
     "modul": "M07",
     "thema": "Vertragsstörungen & Mängel",
     "gebiet": "A5",
@@ -1662,6 +1934,11 @@
   {
     "id": "M07-105",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.01 Gewährleistung/Garantie"
+    },
     "modul": "M07",
     "thema": "Vertragsstörungen & Mängel",
     "gebiet": "A5",
@@ -1679,15 +1956,20 @@
       "",
       "Gewährleistung ist oft 2 Jahre (bei Werkverträgen), Garantie kann kürzer oder länger sein – aber die zeitliche Unterscheidung ist nicht das Kernprinzip.",
       "Gewährleistung gibt es bei Kaufverträgen, Werkverträgen und Mietverträgen – nicht nur Werkverträgen.",
-      "Sie sind NICHT identisch. Gewährleistung ist zwingendes Recht; Garantie ist freiwillige Zusage des Herstellers."
+      "Sie sind NICHT identisch. Gewährleistung ist gesetzlich und gilt automatisch; Garantie ist eine freiwillige Zusage des Herstellers."
     ],
-    "erklaerungKurz": "Gewährleistung ist gesetzlich vorgeschrieben und automatisch. Garantie ist eine freiwillige Zusage des Herstellers oder Verkäufers über die gesetzliche Gewährleistung hinaus.",
-    "erklaerungLang": "Gewährleistung ist gesetzlich zwingend, Garantie ist eine freiwillige Zusage.\n• Gewährleistung (§§ 434 ff. BGB beim Kauf, §§ 633 ff. BGB beim Werkvertrag) ist ZWINGEND (BGB = Bürgerliches Gesetzbuch).\n• Der Käufer bzw. Auftraggeber hat bei Mängeln gesetzliche Ansprüche: Nachbesserung, Minderung, Rücktritt, Schadensersatz. Die Dauer ist typisch 2 Jahre.\n• Garantie hingegen ist eine FREIWILLIGE Zusage des Herstellers, z. B. 'Lifetime-Garantie auf Festplatte' oder 'Erweiterte Garantie 5 Jahre'.\n• Sie geht über die gesetzliche Gewährleistung hinaus und dient Marketing und Kundenbindung.\nMerke: Gewährleistung = automatisch und verbindlich; Garantie = extra und freiwillig.",
+    "erklaerungKurz": "Gewährleistung ist gesetzlich geregelt und gilt automatisch. Garantie ist eine freiwillige Zusage des Herstellers oder Verkäufers über die gesetzliche Gewährleistung hinaus.",
+    "erklaerungLang": "Gewährleistung ist gesetzlich geregelt, Garantie ist eine freiwillige Zusage.\n• Gewährleistung (§§ 434 ff. BGB beim Kauf, §§ 633 ff. BGB beim Werkvertrag) gilt automatisch, ohne dass sie vereinbart werden muss (BGB = Bürgerliches Gesetzbuch). Zwischen Unternehmen kann sie vertraglich verkürzt oder beschränkt werden.\n• Der Käufer bzw. Auftraggeber hat bei Mängeln gesetzliche Ansprüche: Nachbesserung, Minderung, Rücktritt, Schadensersatz. Die Dauer ist typisch 2 Jahre.\n• Garantie hingegen ist eine FREIWILLIGE Zusage des Herstellers, z. B. 'Lifetime-Garantie auf Festplatte' oder 'Erweiterte Garantie 5 Jahre'.\n• Sie geht über die gesetzliche Gewährleistung hinaus und dient Marketing und Kundenbindung.\nMerke: Gewährleistung = gesetzlich und automatisch; Garantie = extra und freiwillig.",
     "verweis": "Modul 07, Abschnitt 7.1 – Gewährleistung vs. Garantie (IHK-Unterscheidung)"
   },
   {
     "id": "M07-106",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.01 Rechtsquellen"
+    },
     "modul": "M07",
     "thema": "Vertragsstörungen & Mängel",
     "gebiet": "A5",
@@ -1697,7 +1979,7 @@
     "paare": [
       [
         "Gewährleistung",
-        "Gesetzlich – zwingend bei Kauf/Werkvertrag"
+        "Gesetzlich – gilt automatisch bei Kauf/Werkvertrag"
       ],
       [
         "Garantie",
@@ -1719,13 +2001,18 @@
     "extra": [
       "Freiwillig – Entgegenkommen aus Kulanz, ohne jede Verpflichtung"
     ],
-    "erklaerungKurz": "Dies sind die wichtigsten Konzepte für Vertragsgestaltung. Gewährleistung ist automatisch; Garantie, SLA, Konventionalstrafe und Skonto sind VEREINBART.",
-    "erklaerungLang": "Die Zuordnung zeigt die rechtliche Quelle eines Anspruchs.\n• Gesetzlich: Das Recht existiert von selbst – die Gewährleistung bei Kauf und Werkvertrag.\n• Vertraglich: nur durch Vereinbarung gültig – SLA, Konventionalstrafen, Skonto (SLA = Service Level Agreement).\n• Freiwillig: über das Gesetzliche hinaus – Garantie, erweiterte Gewährleistung.\n• Das ist zentral für die Gestaltung von IT-Verträgen (IT = Informationstechnik).\nMerke: SLAs, Konventionalstrafen und Skonto kann man beliebig festlegen, die Mindest-Gewährleistung muss man akzeptieren.",
+    "erklaerungKurz": "Die Gewährleistung gilt kraft Gesetzes; SLA, Konventionalstrafe und Skonto entstehen durch Vereinbarung, die Garantie gibt der Hersteller freiwillig.",
+    "erklaerungLang": "Die Zuordnung zeigt die rechtliche Quelle eines Anspruchs.\n• Gesetzlich: Das Recht existiert von selbst – die Gewährleistung bei Kauf und Werkvertrag.\n• Vertraglich: nur durch Vereinbarung gültig – SLA, Konventionalstrafen, Skonto (SLA = Service Level Agreement).\n• Freiwillig: über das Gesetzliche hinaus – Garantie, erweiterte Gewährleistung.\n• Das ist zentral für die Gestaltung von IT-Verträgen (IT = Informationstechnik).\nMerke: SLAs, Konventionalstrafen und Skonto entstehen erst durch Vereinbarung; die Gewährleistung gilt auch ohne – zwischen Unternehmen lässt sie sich aber vertraglich verkürzen.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsbestandteile und deren rechtliche Quellen"
   },
   {
     "id": "M07-107",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.06 Vorbehalt"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -1752,6 +2039,11 @@
   {
     "id": "M07-108",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Einliniensystem"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -1794,6 +2086,11 @@
   {
     "id": "M07-109",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Stabsstelle"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -1820,6 +2117,11 @@
   {
     "id": "M07-110",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.04 Vollmachten"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -1851,6 +2153,11 @@
   {
     "id": "M07-111",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.02 Zielbeziehungen"
+    },
     "modul": "M07",
     "thema": "Unternehmensziele & Leitbild",
     "gebiet": "A5",
@@ -1877,6 +2184,11 @@
   {
     "id": "M07-112",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.05 Multiplikator"
+    },
     "modul": "M07",
     "thema": "Change Management",
     "gebiet": "A4",
@@ -1916,6 +2228,11 @@
   {
     "id": "M07-113",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.07 Wartungsvertrag"
+    },
     "modul": "M07",
     "thema": "SLA & Servicevertrag",
     "gebiet": "A5",
@@ -1955,6 +2272,11 @@
   {
     "id": "M07-114",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.07 Cross-Selling"
+    },
     "modul": "M07",
     "thema": "Onsite/Remote & Nachfolgeaufträge",
     "gebiet": "A5",
@@ -1970,7 +2292,7 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Upselling ist, wenn man sagt 'Jetzt auch 10 Gigabit-Switches statt 1 Gigabit'. Hier ist es ein neues, anderesThema.",
+      "Upselling ist, wenn man sagt 'Jetzt auch 10 Gigabit-Switches statt 1 Gigabit'. Hier ist es ein neues, anderes Thema.",
       "Wartungsvertrag wäre 'Wir übernehmen Ihr Netzwerk-Monitoring'. Das ist nicht das Angebot.",
       "Churn-Prevention ist Retentions-Strategie, nicht konkrete neue Leistung."
     ],
@@ -1981,6 +2303,11 @@
   {
     "id": "M07-115",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Soll-Ist"
+    },
     "modul": "M07",
     "thema": "Soll-Ist & Nachkalkulation",
     "gebiet": "A5",
@@ -1990,7 +2317,7 @@
     "frage": "Ein Projekt für die Alsterkamp Projektservice GmbH war mit 6 Wochen und 50.000 EUR veranschlagt. Tatsächlich hat es 7 Wochen gedauert (1 Woche Verzögerung durch verspätete Anforderungen des Kunden) und hat 48.000 EUR gekostet (2.000 EUR unter Plan). Nennen Sie zwei Abweichungen und je eine mögliche Ursache. Bewerten Sie das Projekt insgesamt.",
     "musterloesung": "Abweichung 1 – ZEIT: Soll 6 Wochen, Ist 7 Wochen. Abweichung: +1 Woche (16,7 % Überschreitung). Ursache: Verspätete Anforderungs-Freigaben durch Kunde (externe Abhängigkeit). Abweichung 2 – KOSTEN: Soll 50.000 EUR, Ist 48.000 EUR. Abweichung: -2.000 EUR (4 % Ersparnis). Ursache: Effiziente Implementierung oder Einsatz von Automation/Templates, dadurch weniger Stunden nötig. Nachkalkulation: (48.000 / 50.000) × 100 % = 96 % → Wirtschaftlicher als geplant! BEWERTUNG: Gemischte Bilanz. Zeitlich überschritten (Kundenrisiko für Integration/Deployment-Window), aber budgetär besser. Insgesamt akzeptabel, wenn Kundenzufriedenheit stimmt. Lessons Learned: (1) Zukünftig Anforderungs-Prozess mit Kunde vorab klären (Checkliste); (2) Automation-Ansätze funktionieren – weiter ausbauen.",
     "erklaerungKurz": "Zeitverzug durch Kunden-Abhängigkeit; Kostenersparnis durch Effizienz. Projekt war budgetär erfolgreich, zeitlich aber kritisch.",
-    "erklaerungLang": "Soll-Ist-Vergleiche müssen beide Abweichungen analysieren – Zeit und Kosten sind oft gegenläufig.\n• Die Verzögerung entstand extern, weil der Kunde nicht erreichbar war → kein Verschulden des Dienstleisters, aber dennoch ein Zeitrisiko.\n• Die Kostenersparnis entstand durch technische Effizienz – das ist gut.\n• Die Nachkalkulation zeigt wirtschaftlichen Erfolg: 96 % liegt unter Plan.\n• ABER: Eine Woche Verspätung kann erhebliche Konsequenzen haben, z. B. ein verpasstes Deployment-Fenster oder ein verschobenes Folgeprojekt.\n• Die Bewertung muss kontextuell sein: Ist der Kunde zufrieden, unabhängig von der Zeit? Können Nachfolgearbeiten noch durchgeführt werden? War die Zeit-Überschreitung verschuldbar?\nMerke: Diese qualitative Bewertung ergänzt die Zahlen.",
+    "erklaerungLang": "Soll-Ist-Vergleiche müssen beide Abweichungen analysieren – Zeit und Kosten sind oft gegenläufig.\n• Die Verzögerung entstand extern, weil der Kunde seine Anforderungen verspätet geliefert hat → kein Verschulden des Dienstleisters, aber dennoch ein Zeitrisiko.\n• Die Kostenersparnis entstand durch technische Effizienz – das ist gut.\n• Die Nachkalkulation zeigt wirtschaftlichen Erfolg: 96 % liegt unter Plan.\n• ABER: Eine Woche Verspätung kann erhebliche Konsequenzen haben, z. B. ein verpasstes Deployment-Fenster oder ein verschobenes Folgeprojekt.\n• Die Bewertung muss kontextuell sein: Ist der Kunde zufrieden, unabhängig von der Zeit? Können Nachfolgearbeiten noch durchgeführt werden? War die Zeit-Überschreitung verschuldbar?\nMerke: Diese qualitative Bewertung ergänzt die Zahlen.",
     "verweis": "Modul 07, Abschnitt 7.7 – Soll-Ist-Vergleich und Abweichungsanalyse",
     "schluesselbegriffe": {
       "pflicht": [
@@ -2019,6 +2346,11 @@
   {
     "id": "M07-116",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.02 Leitbild"
+    },
     "modul": "M07",
     "thema": "Unternehmensziele & Leitbild",
     "gebiet": "A5",
@@ -2026,7 +2358,7 @@
     "schwierigkeit": 2,
     "frage": "Welche Elemente gehören typischerweise in ein Unternehmens-Leitbild?",
     "optionen": [
-      "Vision, Werte, Kundenversprechen, Nachhaltigkeitsziele",
+      "Werte, Grundsätze, Kundenversprechen, messbare Ziele",
       "Die Umsatzziele des Geschäftsjahres und die Quartalszahlen",
       "Stellenbeschreibungen und Gehaltsgruppen der IT-Abteilung",
       "Das Organigramm mit Zuständigkeiten und Vertretungsregeln"
@@ -2034,17 +2366,22 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Ein Leitbild enthält Vision und Werte, keine reinen Jahres- und Quartalszahlen.",
-      "Ein Leitbild beschreibt Vision und Werte, nicht Stellenbeschreibungen und Gehaltsgruppen.",
-      "Ein Organigramm beschreibt den Aufbau der Organisation, nicht Vision, Werte und Versprechen eines Leitbilds."
+      "Ein Leitbild enthält Werte und Grundsätze, keine reinen Jahres- und Quartalszahlen.",
+      "Ein Leitbild beschreibt Werte und Grundsätze, nicht Stellenbeschreibungen und Gehaltsgruppen.",
+      "Ein Organigramm beschreibt den Aufbau der Organisation, nicht die Werte, Grundsätze und Versprechen eines Leitbilds."
     ],
-    "erklaerungKurz": "Ein Leitbild formuliert die Vision, Werte und strategischen Ziele eines Unternehmens über mehrere Jahre. Es sollte ökonomische, ökologische und soziale Aspekte integrieren.",
-    "erklaerungLang": "Ein Unternehmens-Leitbild ist ein strategisches Dokument, das Langziel und -identität definiert.\n• Vision: 'Wo wollen wir in 10 Jahren stehen?'\n• Werte: 'Was ist uns wichtig?' – z. B. Nachhaltigkeit, Kundennähe.\n• Kundenversprechen: 'Was leisten wir für unsere Kunden?'\n• Mitarbeiter-Engagement: 'Wie behandeln wir unser Team?'\n• Nachhaltigkeitsziele: ökonomisch (Gewinn), ökologisch (Green IT), sozial (Mitarbeiterwohlbefinden) (IT = Informationstechnik).\n• Ein konkretes Beispiel: 'Wir sind ein nachhaltiger IT-Dienstleister, der innovative Lösungen mit sozialverantwortlichem Handeln kombiniert' → daraus leiten sich konkrete Ziele ab.\nMerke: Das Leitbild ist der Rahmen für alle nachgelagerten Pläne und Entscheidungen.",
+    "erklaerungKurz": "Ein Leitbild formuliert die Werte und Grundsätze eines Unternehmens und macht sie an messbaren Zielen fest. Es sollte ökonomische, ökologische und soziale Aspekte integrieren.",
+    "erklaerungLang": "Ein Unternehmens-Leitbild beschreibt, nach welchen Grundsätzen ein Unternehmen arbeitet.\n• Werte: 'Was ist uns wichtig?' – z. B. Nachhaltigkeit, Kundennähe.\n• Grundsätze: 'Wie handeln wir?' – gegenüber Kunden, Mitarbeitenden und Umwelt.\n• Kundenversprechen: 'Was leisten wir für unsere Kunden?'\n• Messbare Ziele: ökonomisch (Gewinn), ökologisch (Green IT), sozial (Mitarbeiterwohlbefinden) – erst sie machen das Leitbild prüfbar (IT = Informationstechnik).\n• Abgrenzung: Die Mission sagt, was das Unternehmen heute tut; die Vision, wo es hinwill. Beide stehen neben dem Leitbild, nicht darin.\nMerke: Das Leitbild ist der Rahmen für alle nachgelagerten Pläne und Entscheidungen.",
     "verweis": "Modul 07, Abschnitt 7.2 – Zielsetzungen des Unternehmens und Leitbild"
   },
   {
     "id": "M07-117",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Einliniensystem"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -2066,13 +2403,18 @@
       "Im Mehrliniensystem hat eine Stelle mehrere FACHvorgesetzte (Funktionsmeisterprinzip). Hier führt zu jeder Stelle genau eine Linie.",
       "Sparten-Org teilt nach Produktlinien, nicht funktional linear."
     ],
-    "erklaerungKurz": "Das Organigramm zeigt eine klare linear-hierarchische Struktur: GF → Abteilungsleiter → Teams → Mitarbeiter. Dies ist das Einliniensystem.",
-    "erklaerungLang": "Das Schaubild zeigt ein Einliniensystem – jede Stelle hat genau einen Vorgesetzten.\n• Das Einliniensystem (auch Pyramide oder Hierarchie) ist die klassische Organisationsform.\n• Merkmal: Jeder Mitarbeiter hat genau einen Vorgesetzten – kein Dual-Reporting.\n• Merkmal: klare Befehlskette von oben nach unten.\n• Merkmal: einfach zu verstehen und zu steuern.\n• Im Schaubild: Die GF überwacht IT, Vertrieb und Buchhaltung; der IT-Leiter überwacht Admin, Support und Netzwerk; unter den drei Teams stehen die einzelnen Mitarbeiter (GF = Geschäftsführung; IT = Informationstechnik).\n• Vorteil: Alle kennen ihren Vorgesetzten und ihre Verantwortung. Nachteil: Will Admin mit Netzwerk kommunizieren, geht es über den IT-Leiter – lange Wege.\nMerke: Im Gegensatz zur Matrixorganisation läuft hier zu jeder Stelle genau eine Linie – es gibt keine zweite Weisungsdimension.",
+    "erklaerungKurz": "Das Organigramm zeigt eine klare linear-hierarchische Struktur: GF → Abteilungsleiter → Teams. Dies ist das Einliniensystem.",
+    "erklaerungLang": "Das Schaubild zeigt ein Einliniensystem – jede Stelle hat genau einen Vorgesetzten.\n• Das Einliniensystem (auch Pyramide oder Hierarchie) ist die klassische Organisationsform.\n• Merkmal: Jeder Mitarbeiter hat genau einen Vorgesetzten – kein Dual-Reporting.\n• Merkmal: klare Befehlskette von oben nach unten.\n• Merkmal: einfach zu verstehen und zu steuern.\n• Im Schaubild: Die GF überwacht IT, Vertrieb und Buchhaltung; der IT-Leiter überwacht Admin, Support und Netzwerk (GF = Geschäftsführung; IT = Informationstechnik).\n• Vorteil: Alle kennen ihren Vorgesetzten und ihre Verantwortung. Nachteil: Will Admin mit Netzwerk kommunizieren, geht es über den IT-Leiter – lange Wege.\nMerke: Im Gegensatz zur Matrixorganisation läuft hier zu jeder Stelle genau eine Linie – es gibt keine zweite Weisungsdimension.",
     "verweis": "Modul 07, Abschnitt 7.4 – Einliniensystem Aufbauorganisation"
   },
   {
     "id": "M07-118",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Verzug"
+    },
     "modul": "M07",
     "thema": "Vertragsstörungen & Mängel",
     "gebiet": "A5",
@@ -2081,7 +2423,7 @@
     "rechner": true,
     "frage": "Ein Kunde beauftragt die Rothenmoor Infrastrukturservice GmbH mit einer Infrastruktur-Migration (Auftragswert 80.000 EUR, Lieferfrist 12 Wochen). Nach 16 Wochen ist das Projekt immer noch nicht abgeschlossen (4 Wochen Verzug). Der Kunde hat mit Konventionalstrafen von 500 EUR/Woche und maximaler Deckelung 5 % gerechnet, kündigt jetzt den Vertrag. Welche Rechte und Konsequenzen hat der Kunde?",
     "optionen": [
-      "Rücktritt vom Vertrag wegen Verzug + Konventionalstrafe (2.000 EUR für 4 Wochen Verzug) + Schadensersatz bei Verschulden",
+      "Rücktritt nach erfolgloser Nachfrist + Konventionalstrafe (2.000 EUR für 4 Wochen) + Schadensersatz bei Verschulden",
       "Nur die Konventionalstrafe von 2.000 EUR; ein Rücktritt ist wegen der vereinbarten Deckelung von 5 % ausgeschlossen",
       "Nur Rücktritt, aber keine Konventionalstrafe, weil die Kündigung des Kunden den Strafanspruch rückwirkend entfallen lässt",
       "Keine Rechte, weil ein Verzug von weniger als sechs Wochen bei Infrastrukturprojekten als branchenüblich gilt"
@@ -2093,13 +2435,18 @@
       "Rücktritt und Konventionalstrafen sind parallel möglich – eines schließt das andere nicht aus.",
       "Eine solche Branchenüblichkeit gibt es nicht. Der Verzug beträgt 4 Wochen – die Frist von 12 Wochen ist um vier Wochen überschritten, und damit greifen die vereinbarten Rechte."
     ],
-    "erklaerungKurz": "Lieferverzug nach 16 Wochen (statt 12 geplant) = 4 Wochen zu spät. Der Kunde kann: (1) Konventionalstrafe (4 Wochen × 500 EUR = 2.000 EUR, unter der Deckelung von 5 % = 4.000 EUR); (2) Nacherfüllung mit Fristsetzung; (3) nach erfolglosem Fristablauf Rücktritt vom Vertrag; (4) ggf. Schadensersatz.",
-    "erklaerungLang": "Lieferverzug gibt dem Käufer mehrere Rechte – von der Konventionalstrafe bis zum Rücktritt.\n• KONVENTIONALSTRAFE: 500 EUR pro Woche × 4 Wochen = 2.000 EUR. Die Deckelung liegt bei 5 % von 80.000 EUR = 4.000 EUR und greift hier nicht.\n• ACHTUNG: Gezählt werden die Wochen NACH Ablauf der vereinbarten Frist – von Woche 13 bis Woche 16, also vier Wochen, nicht die 16 Wochen Gesamtdauer.\n• NACHERFÜLLUNG: Setzung einer Nachfrist, z. B. 1 weitere Woche.\n• RÜCKTRITT: wenn die Nacherfüllung unmöglich ist oder die Nachfrist abgelaufen ist.\n• SCHADENSERSATZ: über die Konventionalstrafe hinaus, wenn der Verzug fahrlässig bzw. schuldhaft verschuldet wurde.\n• Die Kündigung durch den Kunden ist rechtlich ein Rücktritt.\nMerke: Der Auftragnehmer schuldet zusätzlich Schadensersatz, wenn der Verzug schuldhaft war – z. B. durch schlechte Planung oder Personalausfall ohne Backup.",
+    "erklaerungKurz": "Lieferverzug nach 16 Wochen (statt 12 geplant) = 4 Wochen zu spät. Der Kunde kann: (1) Konventionalstrafe (4 Wochen × 500 EUR = 2.000 EUR, unter der Deckelung von 5 % = 4.000 EUR); (2) Nachfrist zur Leistung setzen; (3) nach erfolglosem Fristablauf Rücktritt vom Vertrag; (4) ggf. Schadensersatz.",
+    "erklaerungLang": "Lieferverzug gibt dem Käufer mehrere Rechte – von der Konventionalstrafe bis zum Rücktritt.\n• KONVENTIONALSTRAFE: 500 EUR pro Woche × 4 Wochen = 2.000 EUR. Die Deckelung liegt bei 5 % von 80.000 EUR = 4.000 EUR und greift hier nicht.\n• ACHTUNG: Gezählt werden die Wochen NACH Ablauf der vereinbarten Frist – von Woche 13 bis Woche 16, also vier Wochen, nicht die 16 Wochen Gesamtdauer.\n• NACHFRIST: Der Kunde setzt eine angemessene Frist zur Leistung, z. B. 1 weitere Woche. Beim Verzug heißt das nicht Nacherfüllung – die gehört zu den Mängelrechten.\n• RÜCKTRITT: wenn die Nachfrist erfolglos abgelaufen ist.\n• SCHADENSERSATZ: über die Konventionalstrafe hinaus, wenn der Verzug fahrlässig bzw. schuldhaft verschuldet wurde.\n• Die „Kündigung“ des Kunden wirkt als Rücktritt erst, wenn die Nachfrist erfolglos abgelaufen ist.\nMerke: Der Auftragnehmer schuldet zusätzlich Schadensersatz, wenn der Verzug schuldhaft war – z. B. durch schlechte Planung oder Personalausfall ohne Backup.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörung: Verzug und Rechte des Käufers"
   },
   {
     "id": "M07-200",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.03 Kundenvorgaben"
+    },
     "modul": "M07",
     "thema": "Onsite/Remote & Nachfolgeaufträge",
     "gebiet": "A5",
@@ -2134,6 +2481,11 @@
   {
     "id": "M07-201",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.06 konkludente Abnahme"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -2160,12 +2512,17 @@
   {
     "id": "M07-202",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.06 Abnahmefolgen"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
     "typ": "dropdown",
     "schwierigkeit": 3,
-    "frage": "Mit der Abnahme eines IT-Projekts beginnt die ___ und die Zahlungsansprüche des Auftragnehmers werden ___. Nimmt der Auftraggeber das Werk trotz Kenntnis eines Mangels vorbehaltlos ab, verliert er insoweit seine Mängelrechte (§ 640 Abs. 3 BGB).",
+    "frage": "Mit der Abnahme eines IT-Projekts beginnt die ___ und die Zahlungsansprüche des Auftragnehmers werden ___. Nimmt der Auftraggeber das Werk trotz Kenntnis eines Mangels vorbehaltlos ab, verliert er insoweit Nacherfüllung, Minderung und Rücktritt (§ 640 Abs. 3 BGB).",
     "luecken": [
       {
         "optionen": [
@@ -2186,13 +2543,18 @@
         "loesung": 0
       }
     ],
-    "erklaerungKurz": "Abnahme-Effekt: (1) Verjährungsfrist für Mängelansprüche startet (typ. 2 Jahre); (2) Vergütung wird fällig; (3) bei vorbehaltloser Abnahme trotz bekannten Mangels gehen diese Mängelrechte verloren (§ 640 Abs. 3 BGB).",
-    "erklaerungLang": "Mit der Abnahme beginnt die Verjährungsfrist für Mängelansprüche, und die Vergütung wird fällig.\n• Die Abnahme ist ein zentraler Meilenstein im Werkvertrag (§§ 640 ff. BGB = Bürgerliches Gesetzbuch).\n• Beginn der Verjährungsfrist für Mängelansprüche: Der Auftraggeber hat ab Abnahme typisch 2 Jahre Zeit, um Mängel geltend zu machen – im B2B oft vertraglich auf 1 Jahr verkürzt (B2B = Business-to-Business).\n• Fälligkeit der Vergütung: Mit der Abnahme wird die Vergütung fällig; der Auftragnehmer kann in Rechnung stellen.\n• Beweislastumkehr: Nach der Abnahme muss der Auftraggeber beweisen, dass ein Mangel vorliegt – nicht mehr der Auftragnehmer.\n• Vorbehalt bei bekannten Mängeln: Nimmt der Auftraggeber das Werk ab, OBWOHL er einen Mangel kennt, und behält er sich seine Rechte nicht vor, verliert er insoweit die Mängelansprüche (§ 640 Abs. 3 BGB).\n• Wichtig zur Abgrenzung: Eine unverzügliche Rügepflicht (§ 377 HGB) gilt nur beim beiderseitigen Handelskauf von Waren, NICHT beim Werkvertrag (HGB = Handelsgesetzbuch).\nMerke: Beim Werkvertrag können Mängel innerhalb der Verjährungsfrist geltend gemacht werden.",
+    "erklaerungKurz": "Abnahme-Effekt: (1) Verjährungsfrist für Mängelansprüche startet (typ. 2 Jahre); (2) Vergütung wird fällig; (3) bei vorbehaltloser Abnahme trotz bekannten Mangels gehen dafür Nacherfüllung, Minderung und Rücktritt verloren, Schadensersatz bleibt (§ 640 Abs. 3 BGB).",
+    "erklaerungLang": "Mit der Abnahme beginnt die Verjährungsfrist für Mängelansprüche, und die Vergütung wird fällig.\n• Die Abnahme ist ein zentraler Meilenstein im Werkvertrag (§§ 640 ff. BGB = Bürgerliches Gesetzbuch).\n• Beginn der Verjährungsfrist für Mängelansprüche: Der Auftraggeber hat ab Abnahme typisch 2 Jahre Zeit, um Mängel geltend zu machen – im B2B oft vertraglich auf 1 Jahr verkürzt (B2B = Business-to-Business).\n• Fälligkeit der Vergütung: Mit der Abnahme wird die Vergütung fällig; der Auftragnehmer kann in Rechnung stellen.\n• Beweislastumkehr: Nach der Abnahme muss der Auftraggeber beweisen, dass ein Mangel vorliegt – nicht mehr der Auftragnehmer.\n• Vorbehalt bei bekannten Mängeln: Nimmt der Auftraggeber das Werk ab, OBWOHL er einen Mangel kennt, und behält er sich seine Rechte nicht vor, verliert er insoweit Nacherfüllung, Minderung und Rücktritt (§ 640 Abs. 3 BGB).\n• Wichtig zur Abgrenzung: Eine unverzügliche Rügepflicht (§ 377 HGB) gilt nur beim beiderseitigen Handelskauf von Waren, NICHT beim Werkvertrag (HGB = Handelsgesetzbuch).\nMerke: Beim Werkvertrag können Mängel innerhalb der Verjährungsfrist geltend gemacht werden.",
     "verweis": "Modul 07, Abschnitt 7.6 — Abnahme und ihre Rechtswirkung (§ 640 BGB)"
   },
   {
     "id": "M07-203",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.05 Einführungsphasen"
+    },
     "modul": "M07",
     "thema": "Change Management",
     "gebiet": "A4",
@@ -2219,6 +2581,11 @@
   {
     "id": "M07-204",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.05 Personentypen"
+    },
     "modul": "M07",
     "thema": "Change Management",
     "gebiet": "A4",
@@ -2227,7 +2594,7 @@
     "frage": "Ordnen Sie jede Personen-Gruppe im Change-Management dem passenden Umgang zu.",
     "paare": [
       [
-        "Promotor (Unterstützer)",
+        "Promotor",
         "Hat echte Überzeugung vom Change. Einsatz als Multiplikator, um andere zu motivieren. Diese Person ist Multiplikator und Vorbild."
       ],
       [
@@ -2236,7 +2603,7 @@
       ],
       [
         "Bremser",
-        "Fürchtet Nachteile und mahnt zur Bedacht. Mit Verständnis, Sicherheit und individueller Information ansprechen. Bedenken ernsthafte Argumente berücksichtigen."
+        "Fürchtet Nachteile und mahnt zur Vorsicht. Mit Verständnis, Sicherheit und individueller Information ansprechen. Bedenken als ernsthafte Argumente berücksichtigen."
       ],
       [
         "Widerständler",
@@ -2244,15 +2611,20 @@
       ]
     ],
     "extra": [
-      "Ist dem Wandel gegenüber gleichgültig; durch Information und Einbindung aktivieren"
+      "Befürwortet den Wandel, wird aber nicht selbst aktiv; regelmäßig informieren"
     ],
     "erklaerungKurz": "Change-Typen: Promotor als Multiplikator nutzen, Skeptiker mit Fakten adressieren, Bremser mit Empathie motivieren, Widerständler mit Dialog klären.",
-    "erklaerungLang": "Ein Change erreicht vier Personen-Typen, und jeder braucht einen anderen Umgang.\n• Promotor/Early Adopter – diese rund 15 % begeistern sich schnell. Man nutzt sie als Multiplikatoren, um andere zu ziehen: erste Geschulte, erste Anwender, erste Befürworter.\n• Skeptiker – die nächsten rund 35 %. Sie sind offen, aber vorsichtig. Sachliche Argumente, Erfolgsgeschichten aus dem Piloten und eine eigene Testphase gewinnen sie.\n• Bremser – die nächsten rund 35 %. Sie sind nicht gegen den Change, aber sie sorgen sich. Versicherung ('Das funktioniert, wir unterstützen dich'), persönliche Schulung und eine Übergangszeit helfen.\n• Widerständler – die letzten rund 15 %. Sie lehnen aktiv ab. Ursachen können Jobangst, frühere schlechte Change-Erfahrungen oder ideologische Opposition sein. Einzelgespräche sind notwendig, um die Gründe zu verstehen; in extremen Fällen kann eine formale Maßnahme nötig sein.\n• Die Aufteilung in Anteile geht auf die Diffusionstheorie nach Rogers zurück (Innovatoren, frühe Übernehmer, frühe und späte Mehrheit, Nachzügler).\nMerke: Ein großer Fehler ist, nur auf Promotoren zu hören und die anderen 85 % zu ignorieren – das führt zu Widerstand und Scheitern.",
+    "erklaerungLang": "Kurs 7.5 unterscheidet fünf Personen-Typen – Promotoren, Unterstützer, Skeptiker, Bremser und Widerständler. Vier davon stehen in dieser Zuordnung, und jeder braucht einen anderen Umgang.\n• Promotor – treibt die Veränderung aktiv voran. Man nutzt ihn als Multiplikator, um andere zu ziehen: erste Geschulte, erste Anwender, erste Befürworter.\n• Skeptiker – offen, aber vorsichtig. Sachliche Argumente, Erfolgsgeschichten aus dem Piloten und eine eigene Testphase gewinnen ihn.\n• Bremser – nicht grundsätzlich gegen den Change, aber besorgt und passiv-resistent. Zusicherungen ('Das funktioniert, wir unterstützen dich'), persönliche Schulung und eine Übergangszeit helfen.\n• Widerständler – lehnt aktiv ab. Ursachen können Jobangst, Angst vor Kompetenzverlust oder frühere schlechte Change-Erfahrungen sein. Einzelgespräche sind notwendig, um die Gründe zu verstehen; in extremen Fällen kann eine formale Maßnahme nötig sein.\n• Der übrige Text beschreibt den Unterstützer: Er befürwortet den Wandel, wird aber nicht selbst aktiv – ihn hält man mit regelmäßiger Information an Bord.\nMerke: Ein großer Fehler ist, nur auf die Promotoren zu hören und alle anderen zu übergehen – das führt zu Widerstand und Scheitern.",
     "verweis": "Modul 07, Abschnitt 7.5 — Veränderungsmanagement und Stakeholder-Typen"
   },
   {
     "id": "M07-205",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.07 Up-/Cross-Selling"
+    },
     "modul": "M07",
     "thema": "Onsite/Remote & Nachfolgeaufträge",
     "gebiet": "A5",
@@ -2279,6 +2651,11 @@
   {
     "id": "M07-206",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01/07.06 Vertragsstörungen"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -2313,6 +2690,11 @@
   {
     "id": "M07-207",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.06 Minderlieferung"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -2333,12 +2715,17 @@
       "Nicht-Leistung heißt: es kommt gar nichts. Hier wurde geliefert, nur zu wenig."
     ],
     "erklaerungKurz": "Zu wenig vom Richtigen ist eine Minderlieferung – ein rein quantitativer Mangel.",
-    "erklaerungLang": "Die Menge ist das einzige Unterscheidungsmerkmal in diesem Fall.\n• Das Produkt stimmt, die Qualität stimmt, nur die Stückzahl bleibt hinter der Vereinbarung zurück.\n• Damit ist der Vertrag teilweise erfüllt – der Anspruch auf die restlichen 20 Lizenzen bleibt bestehen.\n• Der Auftraggeber kann Nacherfüllung verlangen und die Rechnung nur nach den Regeln der Minderung kürzen, nicht eigenmächtig.\nMerke: Falsche Menge heißt Minderlieferung, falsche Sache heißt Falschlieferung.",
+    "erklaerungLang": "Die Menge ist das einzige Unterscheidungsmerkmal in diesem Fall.\n• Das Produkt stimmt, die Qualität stimmt, nur die Stückzahl bleibt hinter der Vereinbarung zurück.\n• Damit ist der Vertrag teilweise erfüllt – der Anspruch auf die restlichen 20 Lizenzen bleibt bestehen.\n• Der Auftraggeber kann die fehlenden 20 Lizenzen nachfordern (Nacherfüllung); berechnet wurden ohnehin nur die gelieferten 80.\nMerke: Falsche Menge heißt Minderlieferung, falsche Sache heißt Falschlieferung.",
     "verweis": "Modul 07, Abschnitt 7.6 – Mängel und Mängelarten"
   },
   {
     "id": "M07-208",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.06 Falschlieferung"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -2365,6 +2752,11 @@
   {
     "id": "M07-209",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.06 Schlechtleistung"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -2391,6 +2783,11 @@
   {
     "id": "M07-210",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.01 Rechte"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -2423,6 +2820,11 @@
   {
     "id": "M07-211",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Lieferverzug"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -2449,6 +2851,11 @@
   {
     "id": "M07-212",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Zahlungsverzug"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -2475,6 +2882,11 @@
   {
     "id": "M07-213",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.06 Nicht-Leistung"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -2501,6 +2913,11 @@
   {
     "id": "M07-214",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.06 Mängelarten"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -2534,6 +2951,11 @@
   {
     "id": "M07-215",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.06 Falschlieferung"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -2578,6 +3000,11 @@
   {
     "id": "M07-216",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.03 Kundenvorgaben"
+    },
     "modul": "M07",
     "thema": "Onsite/Remote & Nachfolgeaufträge",
     "gebiet": "A5",
@@ -2604,6 +3031,11 @@
   {
     "id": "M07-217",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.06 Abnahme"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -2624,7 +3056,7 @@
         "wahr": false
       },
       {
-        "text": "Wer einen bekannten Mangel bei der Abnahme nicht vorbehält, verliert dafür seine Mängelrechte.",
+        "text": "Wer einen bekannten Mangel bei der Abnahme nicht vorbehält, verliert dafür Nacherfüllung, Minderung und Rücktritt.",
         "wahr": true
       },
       {
@@ -2639,6 +3071,11 @@
   {
     "id": "M07-218",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.06 Dokumente"
+    },
     "modul": "M07",
     "thema": "Einweisung & Schulung",
     "gebiet": "A4",
@@ -2674,6 +3111,11 @@
   {
     "id": "M07-219",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.06 Abnahmeformen"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -2726,6 +3168,11 @@
   {
     "id": "M07-220",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.06 Abnahmeprotokoll"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -2746,6 +3193,11 @@
   {
     "id": "M07-221",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.06 Einweisung"
+    },
     "modul": "M07",
     "thema": "Einweisung & Schulung",
     "gebiet": "A4",
@@ -2766,6 +3218,11 @@
   {
     "id": "M07-222",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.05 Personentypen"
+    },
     "modul": "M07",
     "thema": "Change Management",
     "gebiet": "A4",
@@ -2792,16 +3249,21 @@
     },
     "feedback1": [
       "Richtig: Die offene Ablehnung ist das Kennzeichen des Widerständlers. Bremser und Skeptiker äußern sich zurückhaltender.",
-      "Falsch: Der Bremser sieht Risiken und mahnt zur Bedacht, verhält sich aber passiv. Hier wird die Umstellung ausdrücklich abgelehnt.",
+      "Falsch: Der Bremser sieht Risiken und mahnt zur Vorsicht, verhält sich aber passiv. Hier wird die Umstellung ausdrücklich abgelehnt.",
       "Falsch: Der Skeptiker stellt kritische Fragen und bleibt gesprächsbereit. Hier fehlt genau diese Offenheit."
     ],
     "erklaerungKurz": "Offene Ablehnung kennzeichnet den Widerständler. Er wird im Einzelgespräch abgeholt, nicht in der Großveranstaltung – und schon gar nicht übergangen.",
-    "erklaerungLang": "Der Katalog verlangt, die vier Typen im Veränderungsprozess zu erkennen und passend anzusprechen.\n• Promotor treibt die Veränderung, Skeptiker fragt kritisch, Bremser mahnt zur Bedacht, Widerständler lehnt aktiv ab.\n• Beim Widerständler steht die Ursache im Vordergrund: Angst vor Kompetenzverlust, Wissenslücken oder die persönliche Historie mit früheren Projekten.\n• Deshalb das Einzelgespräch – eine Großveranstaltung erreicht die individuelle Ursache nicht, und Übergehen macht aus zwei Ablehnenden zwei Gegner mit Publikum.\n• Führt das Gespräch nicht weiter, folgen Qualifizierung und, als letztes Mittel, das Aufzeigen von Konsequenzen.\nMerke: Erst die Ursache, dann die Maßnahme – und beim Widerständler unter vier Augen.",
+    "erklaerungLang": "Kurs 7.5 unterscheidet fünf Typen im Veränderungsprozess (Promotoren, Unterstützer, Skeptiker, Bremser, Widerständler); die Aufgabe verlangt, sie zu erkennen und passend anzusprechen.\n• Promotor treibt die Veränderung, Unterstützer befürwortet sie passiv, Skeptiker fragt kritisch, Bremser mahnt zur Vorsicht, Widerständler lehnt aktiv ab.\n• Beim Widerständler steht die Ursache im Vordergrund: Angst vor Kompetenzverlust, Wissenslücken oder die persönliche Historie mit früheren Projekten.\n• Deshalb das Einzelgespräch – eine Großveranstaltung erreicht die individuelle Ursache nicht, und Übergehen macht aus zwei Ablehnenden zwei Gegner mit Publikum.\n• Führt das Gespräch nicht weiter, folgen Qualifizierung und, als letztes Mittel, das Aufzeigen von Konsequenzen.\nMerke: Erst die Ursache, dann die Maßnahme – und beim Widerständler unter vier Augen.",
     "verweis": "Modul 07, Abschnitt 7.5 – Veränderungsprozesse begleiten und unterstützen"
   },
   {
     "id": "M07-223",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.06 Vorbehalt"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -2820,7 +3282,7 @@
     "schritt2": {
       "frage": "Welche Folge hätte es, den Mangel im Protokoll NICHT zu vermerken?",
       "optionen": [
-        "Die Kanzlei verliert für diesen bekannten Mangel ihre Mängelrechte",
+        "Sie verliert für diesen Mangel Nacherfüllung, Minderung und Rücktritt",
         "Die Abnahme wäre insgesamt unwirksam, weil das Protokoll unvollständig ist",
         "Die Gewährleistungsfrist würde erst mit der späteren Montage beginnen"
       ],
@@ -2828,7 +3290,7 @@
     },
     "feedback1": [
       "Richtig: Der Vorbehalt erhält die Mängelrechte und lässt die Kanzlei trotzdem am Montag arbeiten.",
-      "Falsch: Ohne Vermerk verliert die Kanzlei ihre Rechte an genau diesem bekannten Mangel.",
+      "Falsch: Ohne Vermerk verliert die Kanzlei für genau diesen bekannten Mangel Nacherfüllung, Minderung und Rücktritt.",
       "Falsch: Möglich, aber unnötig – der Vorbehalt löst dieselbe Lage, ohne den Arbeitsbeginn zu verschieben."
     ],
     "erklaerungKurz": "Die Abnahme unter Vorbehalt verbindet beides: Der Kunde kann arbeiten, und die Mängelrechte am vermerkten Mangel bleiben erhalten (§ 640 Abs. 3 BGB).",
@@ -2838,6 +3300,11 @@
   {
     "id": "M07-224",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.06 Abnahmeformen"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -2867,6 +3334,11 @@
   {
     "id": "M07-225",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.05 Kompetenzverlust"
+    },
     "modul": "M07",
     "thema": "Change Management",
     "gebiet": "A4",
@@ -2893,6 +3365,11 @@
   {
     "id": "M07-226",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.05 Widerstandsursachen"
+    },
     "modul": "M07",
     "thema": "Change Management",
     "gebiet": "A4",
@@ -2927,6 +3404,11 @@
   {
     "id": "M07-227",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.05 Widerstandsursachen"
+    },
     "modul": "M07",
     "thema": "Change Management",
     "gebiet": "A4",
@@ -2969,6 +3451,11 @@
   {
     "id": "M07-228",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.05 Motivierte Herangehensweise"
+    },
     "modul": "M07",
     "thema": "Change Management",
     "gebiet": "A4",
@@ -2995,6 +3482,11 @@
   {
     "id": "M07-229",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.05 Motivierte Herangehensweise"
+    },
     "modul": "M07",
     "thema": "Change Management",
     "gebiet": "A4",
@@ -3027,41 +3519,51 @@
   {
     "id": "M07-301",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Kauf/Lizenz"
+    },
     "modul": "M07",
     "thema": "Vertragsarten",
     "gebiet": "A5",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Ein Kunde kauft 20 lizenzierte Kopien einer Accounting-Software vom Softwarehaus. Die Software wird sofort übergeben, Eigentum geht auf den Käufer über, die Gewährleistung beträgt 2 Jahre. Um welche Vertragsart handelt es sich?",
+    "frage": "Ein Kunde kauft beim Systemhaus 20 Monitore für seine Arbeitsplätze. Die Geräte werden sofort übergeben, das Eigentum geht auf den Käufer über, die Gewährleistung beträgt 2 Jahre. Um welche Vertragsart handelt es sich?",
     "optionen": [
       "Kaufvertrag",
       "Werkvertrag",
       "Lizenzvertrag",
-      "Softwaremiete"
+      "Mietvertrag"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Ein Werkvertrag würde ein konkretes zu erstellendes Werk voraussetzen, z. B. eine Maßanfertigung. Hier ist es Standardsoftware.",
-      "Ein Lizenzvertrag räumt nur Nutzungsrechte ein; das Eigentum bleibt beim Hersteller. Hier geht Eigentum über.",
-      "Bei Softwaremiete (SaaS) bleibt das Eigentum beim Anbieter; hier erhält der Käufer Eigentumsübertragung."
+      "Ein Werkvertrag setzt ein herzustellendes Werk voraus, z. B. eine Maßanfertigung. Hier werden fertige Geräte geliefert.",
+      "Ein Lizenzvertrag räumt Nutzungsrechte an Software oder immateriellen Gütern ein; das Eigentum bleibt beim Lizenzgeber. Hier geht Eigentum an Sachen über.",
+      "Beim Mietvertrag wird die Sache nur auf Zeit überlassen, das Eigentum bleibt beim Vermieter. Hier geht es auf den Käufer über."
     ],
-    "erklaerungKurz": "Dies ist ein Kaufvertrag. Charakteristisch: Eigentumsübergang auf Käufer, Standardware, 2 Jahre Gewährleistung.",
-    "erklaerungLang": "Ein Kaufvertrag liegt vor, wenn ein Gut gegen Entgelt übergeben wird und das Eigentum auf den Käufer übergeht.\n• Hier sind das die Softwarelizenzen.\n• Bei Softwarekauf tritt dieser Fall ein, wenn der Käufer eine Lizenz zur unbeschränkten Nutzung erhält – nicht nur eine Mietlizenz.\n• Der Gewährleistungsanspruch beträgt beim Kauf 2 Jahre.\n• Im Gegensatz dazu räumt ein Lizenzvertrag nur ein Nutzungsrecht ein, das Eigentum bleibt beim Softwareanbieter – z. B. Microsoft 365 – die Software gehört Microsoft, der Kunde mietet Nutzungsrechte.\nMerke: Kauf heißt, das Eigentum wechselt; Lizenz heißt, nur die Nutzung wird überlassen.",
+    "erklaerungKurz": "Dies ist ein Kaufvertrag. Charakteristisch: Eigentumsübergang auf den Käufer, fertige Ware, 2 Jahre Gewährleistung.",
+    "erklaerungLang": "Ein Kaufvertrag liegt vor, wenn eine Sache gegen Entgelt übergeben wird und das Eigentum auf den Käufer übergeht.\n• Hier sind das 20 Monitore – fertige Ware, nichts wird eigens hergestellt.\n• Der Gewährleistungsanspruch beträgt beim Kauf 2 Jahre.\n• Ein Lizenzvertrag räumt dagegen nur ein Nutzungsrecht an Software ein, das Eigentum bleibt beim Lizenzgeber – z. B. Microsoft 365: Die Software gehört Microsoft, der Kunde erhält Nutzungsrechte.\n• Beim Mietvertrag wird die Sache nur auf Zeit überlassen.\nMerke: Kauf heißt, das Eigentum wechselt; Lizenz heißt, nur die Nutzung wird überlassen.",
     "verweis": "Modul 07, Abschnitt 7.1 – Kaufvertrag vs. Lizenzvertrag"
   },
   {
     "id": "M07-302",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 Servicevertrag/SLA"
+    },
     "modul": "M07",
     "thema": "Vertragsarten",
     "gebiet": "A5",
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Ein Cloud-Service-Anbieter vermietet an die Hehlingen Cloudservice GmbH drei virtuelle Maschinen gegen eine monatliche Gebühr von 2.000 EUR. Die VMs sind konfiguriert und laufen rund um die Uhr. Der Anbieter schuldet eine Verfügbarkeit von 99,5 %. Um welche Vertragsart handelt es sich? Begründen Sie.",
-    "musterloesung": "Dies ist ein Servicevertrag (mit SLA) oder – aus vertragsrechtlicher Perspektive – ein Mietvertrag mit Servicevereinbarung. Es ist NICHT: (1) Werkvertrag – es wird kein Werk erstellt, sondern eine laufende Leistung (Betrieb); (2) Kaufvertrag – es gibt keinen Eigentumsübergang; (3) Dienstvertrag im klassischen Sinne – es ist eine Dauerleistung mit definierten Qualitätsstandards. Begründung: Der Anbieter schuldet die VERFÜGBARKEIT einer Leistung (99,5 %), nicht nur Bemühen (wie beim Dienstvertrag). Die monatliche Gebühr ist wiederkehrend (Miet-Struktur). Das SLA mit Verfügbarkeitsgarantie ist typisch für moderne IT-Service-Verträge und unterscheidet diese von klassischen BGB-Kategorien.",
+    "musterloesung": "Dies ist ein Servicevertrag (mit SLA) oder – aus vertragsrechtlicher Perspektive – ein Mietvertrag mit Servicevereinbarung. Es ist NICHT: (1) Werkvertrag – es wird kein Werk erstellt, sondern eine laufende Leistung (Betrieb); (2) Kaufvertrag – es gibt keinen Eigentumsübergang; (3) Dienstvertrag im klassischen Sinne – es ist eine Dauerleistung mit definierten Qualitätsstandards. Begründung: Der Anbieter schuldet die VERFÜGBARKEIT einer Leistung (99,5 %), nicht nur Bemühen (wie beim Dienstvertrag). Die monatliche Gebühr ist wiederkehrend (Miet-Struktur). Das SLA mit Verfügbarkeitszusage ist typisch für moderne IT-Service-Verträge und unterscheidet diese von klassischen BGB-Kategorien.",
     "erklaerungKurz": "Cloud-Miete mit SLA ist ein moderner Servicevertrag – eine Dauerleistung mit definierten Verfügbarkeitskennzahlen.",
-    "erklaerungLang": "Ein Cloud-Service-Vertrag ist rechtlich eine Mischform aus Miete, Dienstvertrag und Garantie.\n• Moderne IT-Service-Verträge passen nicht immer in klassische BGB-Kategorien (IT = Informationstechnik; BGB = Bürgerliches Gesetzbuch).\n• Miete: monatliche Gebühr, keine Eigentums-Übertragung.\n• Dienstvertrag: Betriebsunterstützung.\n• Garantie: SLA mit 99,5 % Verfügbarkeit (SLA = Service Level Agreement).\n• In der Praxis nennt man solche Verträge oft 'Servicevertrag' oder 'SLA-gestützter Vertrag'.\n• Wichtig: Der Anbieter schuldet eine Leistung – die Verfügbarkeit –, nicht nur Bemühen.\nMerke: Fällt die Verfügbarkeit unter 99,5 %, hat der Kunde Anspruch auf Kompensation (Service-Credits oder Schadensersatz).",
+    "erklaerungLang": "Ein Cloud-Service-Vertrag ist rechtlich eine Mischform aus Miete, Dienstvertrag und vertraglicher Zusage.\n• Moderne IT-Service-Verträge passen nicht immer in klassische BGB-Kategorien (IT = Informationstechnik; BGB = Bürgerliches Gesetzbuch).\n• Miete: monatliche Gebühr, keine Eigentums-Übertragung.\n• Dienstvertrag: Betriebsunterstützung.\n• Zusage: SLA mit 99,5 % Verfügbarkeit (SLA = Service Level Agreement).\n• In der Praxis nennt man solche Verträge oft 'Servicevertrag' oder 'SLA-gestützter Vertrag'.\n• Wichtig: Der Anbieter schuldet eine Leistung – die Verfügbarkeit –, nicht nur Bemühen.\nMerke: Fällt die Verfügbarkeit unter 99,5 %, hat der Kunde Anspruch auf Service-Credits oder eine Gutschrift – sofern eine Pönale vereinbart ist.",
     "verweis": "Modul 07, Abschnitt 7.1 – Moderner Servicevertrag (Cloud, SaaS, Hosting)",
     "schluesselbegriffe": {
       "pflicht": [
@@ -3091,12 +3593,17 @@
   {
     "id": "M07-303",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.06 Falschlieferung"
+    },
     "modul": "M07",
     "thema": "Vertragsstörungen & Mängel",
     "gebiet": "A5",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Der Kunde beauftragt die Sprockhövel Stanztechnik GmbH, 5 Klienten-PCs mit Windows 11 einzurichten. Tatsächlich werden 3 PCs mit Windows 11, 2 PCs mit Windows 10 Pro ausgeliefert (veraltete Lagerbestände). Was ist dies?",
+    "frage": "Der Kunde beauftragt die Sprockhövel Stanztechnik GmbH, 5 Client-PCs mit Windows 11 einzurichten. Tatsächlich werden 3 PCs mit Windows 11, 2 PCs mit Windows 10 Pro ausgeliefert (veraltete Lagerbestände). Was ist dies?",
     "optionen": [
       "Falschlieferung (aliud)",
       "Schlechtleistung",
@@ -3111,12 +3618,17 @@
       "Garantiemangel ist nicht die Bezeichnung – dies wäre Qualitätsmangel/Schlechtleistung."
     ],
     "erklaerungKurz": "Es wurde etwas anderes geliefert als vereinbart (Windows 10 statt Windows 11). Das ist Falschlieferung oder 'aliud' (lat. 'etwas anderes').",
-    "erklaerungLang": "Hier liegt eine Falschlieferung (aliud) vor – geliefert wurde ein anderes Produkt als vereinbart.\n• Falschlieferung (aliud) bedeutet: Ein anderes Produkt bzw. eine andere Art wird geliefert als vereinbart.\n• Hier wurden 2 PCs mit einem anderen Betriebssystem ausgeliefert.\n• Es ist nicht nur mangelhaft in der Qualität, sondern grundsätzlich falsch (Windows 10 ≠ Windows 11).\n• Der Kunde kann diese PCs zurückweisen und Nacherfüllung – also die korrekte Windows-11-Lieferung – oder Rücktritt verlangen.\nMerke: Das ist schwerwiegender als Schlechtleistung, da die Leistung prinzipiell nicht dem Auftrag entspricht.",
+    "erklaerungLang": "Hier liegt eine Falschlieferung (aliud) vor – geliefert wurde ein anderes Produkt als vereinbart.\n• Falschlieferung (aliud) bedeutet: Ein anderes Produkt bzw. eine andere Art wird geliefert als vereinbart.\n• Hier wurden 2 PCs mit einem anderen Betriebssystem ausgeliefert.\n• Es ist nicht nur mangelhaft in der Qualität, sondern grundsätzlich falsch (Windows 10 ≠ Windows 11).\n• Der Kunde verlangt zuerst Nacherfüllung – also die korrekte Windows-11-Einrichtung; erst nach erfolgloser Nachfrist kommen Rücktritt oder Minderung in Betracht.\nMerke: Die Rechtsfolgen sind dieselben wie bei der Schlechtleistung – die Nacherfüllung geht vor.",
     "verweis": "Modul 07, Abschnitt 7.6 – Mängelarten: Falschlieferung (aliud)"
   },
   {
     "id": "M07-304",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 Mängelrechte"
+    },
     "modul": "M07",
     "thema": "Vertragsstörungen & Mängel",
     "gebiet": "A5",
@@ -3172,11 +3684,16 @@
     ],
     "erklaerungKurz": "Nach Mangelfeststellung: (1) Nachbesserungsrecht; (2) bei Nichterfüllung: Minderung oder Rücktritt; (3) Gewährleistung beginnt mit Abnahme und läuft typisch 2 Jahre.",
     "erklaerungLang": "Nach Mängelfeststellung und -mitteilung hat der Auftraggeber zuerst das Recht auf Nachbesserung.\n• Der Auftragnehmer beseitigt den Mangel kostenlos.\n• Wird die Nachbesserung nicht durchgeführt oder schlägt sie fehl, kommt die MINDERUNG in Betracht – die Vergütung wird um den Wert des Mangels reduziert.\n• Oder der RÜCKTRITT vom gesamten Vertrag.\n• Parallel kann der Auftraggeber Schadensersatz verlangen.\n• Die Gewährleistungsdauer beginnt mit der Abnahme, nicht mit der Lieferung, und läuft typisch 2 Jahre (bei Werkverträgen § 634a BGB = Bürgerliches Gesetzbuch).\nMerke: Erst Nachbesserung, dann Minderung oder Rücktritt.",
-    "verweis": "Modul 07, Abschnitt 7.1 – Mängelrechte und Verjährungsfrist für Mängelansprücheen"
+    "verweis": "Modul 07, Abschnitt 7.1 – Mängelrechte und Verjährungsfrist für Mängelansprüche"
   },
   {
     "id": "M07-305",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.06 konkludente Abnahme"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -3203,6 +3720,11 @@
   {
     "id": "M07-306",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.06 Abnahmefolgen"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -3228,29 +3750,34 @@
       ],
       [
         "Ein bei der Abnahme bekannter, nicht vorbehaltener Mangel",
-        "Die Rechte daraus gehen verloren, wenn der Vorbehalt im Protokoll fehlt"
+        "Nacherfüllung, Minderung und Rücktritt entfallen, wenn der Vorbehalt fehlt"
       ]
     ],
     "extra": [
       "Erlischt mit der Abnahme vollständig, auch für verdeckte Mängel"
     ],
-    "erklaerungKurz": "Mit der Abnahme wechselt die Gefahrtragung, die Vergütung wird fällig, die Verjährungsfrist beginnt und die Beweislast geht auf den Auftraggeber über. Ein bekannter Mangel ohne Vorbehalt ist verloren.",
-    "erklaerungLang": "Die Abnahme ist kein Formalakt, sondern der Zeitpunkt, an dem sich vier Dinge gleichzeitig ändern.\n• GEFAHRTRAGUNG: Geht danach etwas kaputt, ohne dass es jemand zu vertreten hat, trägt das der Auftraggeber. Vorher war es das Risiko des Auftragnehmers.\n• VERGÜTUNG: Der Zahlungsanspruch wird fällig. Vor der Abnahme kann der Auftraggeber die Zahlung zurückhalten – das ist sein wirksamstes Druckmittel.\n• VERJÄHRUNG: Die Frist für Mängelansprüche beginnt zu laufen, beim Werkvertrag typisch zwei Jahre. Erst ab hier tickt die Uhr.\n• BEWEISLAST: Vor der Abnahme muss der Auftragnehmer belegen, dass er mangelfrei geleistet hat; danach muss der Auftraggeber den Mangel beweisen. Diese Umkehr wird in der Praxis oft unterschätzt.\n• BEKANNTER MANGEL: Wer abnimmt, obwohl er den Mangel kennt, verliert die Rechte daraus – es sei denn, er behält sie sich im Protokoll ausdrücklich vor.\nMerke: Vor der Abnahme ist der Auftragnehmer in der Pflicht, danach der Auftraggeber im Zugzwang.",
+    "erklaerungKurz": "Mit der Abnahme wechselt die Gefahrtragung, die Vergütung wird fällig, die Verjährungsfrist beginnt und die Beweislast geht auf den Auftraggeber über. Für einen bekannten Mangel ohne Vorbehalt entfallen Nacherfüllung, Minderung und Rücktritt.",
+    "erklaerungLang": "Die Abnahme ist kein Formalakt, sondern der Zeitpunkt, an dem sich vier Dinge gleichzeitig ändern.\n• GEFAHRTRAGUNG: Geht danach etwas kaputt, ohne dass es jemand zu vertreten hat, trägt das der Auftraggeber. Vorher war es das Risiko des Auftragnehmers.\n• VERGÜTUNG: Der Zahlungsanspruch wird fällig. Vor der Abnahme kann der Auftraggeber die Zahlung zurückhalten – das ist sein wirksamstes Druckmittel.\n• VERJÄHRUNG: Die Frist für Mängelansprüche beginnt zu laufen, beim Werkvertrag typisch zwei Jahre. Erst ab hier tickt die Uhr.\n• BEWEISLAST: Vor der Abnahme muss der Auftragnehmer belegen, dass er mangelfrei geleistet hat; danach muss der Auftraggeber den Mangel beweisen. Diese Umkehr wird in der Praxis oft unterschätzt.\n• BEKANNTER MANGEL: Wer abnimmt, obwohl er den Mangel kennt, verliert dafür Nacherfüllung, Minderung und Rücktritt (§ 640 Abs. 3 BGB) – es sei denn, er behält sie sich im Protokoll ausdrücklich vor.\nMerke: Vor der Abnahme ist der Auftragnehmer in der Pflicht, danach der Auftraggeber im Zugzwang.",
     "verweis": "Modul 07, Abschnitt 7.6 – Rechtsfolgen der Abnahme"
   },
   {
     "id": "M07-307",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.06 Gefahrenübergang"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Gefahrenübergang (im Kontext der Abnahme).",
-    "musterloesung": "Der Gefahrenübergang ist der Zeitpunkt, ab dem der AUFTRAGGEBER das Risiko trägt, wenn das Werk beschädigt, zerstört oder verloren geht. VOR Abnahme: Das Risiko trägt der AUFTRAGNEHMER – hat er es zu verschulden, wenn der Server auf der Baustelle durch Wasserschaden zerstört wird, muss er einen neuen beschaffen. NACH Abnahme: Das Risiko trägt der AUFTRAGGEBER – wenn der Server unmittelbar nach Abnahme durch Blitzschlag zerstört wird, trägt der Auftraggeber den Schaden (es sei denn, es war eine Folge von Mängeln). Der Gefahrenübergang ist AUTOMATISCH mit der Abnahme verbunden (§ 640 BGB). Dies ist bedeutsam für Versicherungen: Nach Abnahme sollte der Auftraggeber die Versicherung auf das neue Werk übertragen.",
+    "musterloesung": "Der Gefahrenübergang ist der Zeitpunkt, ab dem der AUFTRAGGEBER das Risiko trägt, wenn das Werk beschädigt, zerstört oder verloren geht. VOR Abnahme: Das Risiko trägt der AUFTRAGNEHMER – wird der Server auf der Baustelle ohne Verschulden eines Beteiligten durch einen Wasserschaden zerstört, muss er trotzdem neu leisten und erhält dafür keine zusätzliche Vergütung. NACH Abnahme: Das Risiko trägt der AUFTRAGGEBER – wenn der Server unmittelbar nach Abnahme durch Blitzschlag zerstört wird, trägt der Auftraggeber den Schaden (es sei denn, es war eine Folge von Mängeln). Der Gefahrenübergang ist AUTOMATISCH mit der Abnahme verbunden (§ 644 BGB). Dies ist bedeutsam für Versicherungen: Nach Abnahme sollte der Auftraggeber die Versicherung auf das neue Werk übertragen.",
     "erklaerungKurz": "Mit Abnahme geht das Risiko vom Auftragnehmer auf den Auftraggeber über. Ab sofort trägt der Auftraggeber den Schaden, wenn das Werk beschädigt wird.",
-    "erklaerungLang": "Der Gefahrenübergang ist der Moment, in dem das Risiko vom Auftragnehmer auf den Auftraggeber wechselt.\n• Solange der Auftragnehmer 'Gefahr trägt', haftet er für Sachschäden – z. B. bei Transport oder Lagerung bei ihm.\n• Mit der Abnahme vollzieht sich der Wechsel: Der Auftraggeber trägt nun das Risiko.\n• Das hat versicherungsrechtliche Konsequenzen – ab der Abnahme sollte der Auftraggeber das Werk selbst versichern.\n• Praktisch ist das oft keine große Änderung, da die Baustelle bereits von der Auftraggeber-Versicherung abgedeckt ist.\nMerke: Rechtlich ist der Gefahrenübergang ein klarer Punkt: Mit Unterschrift des Abnahmeprotokolls geht die Verantwortung über.",
-    "verweis": "Modul 07, Abschnitt 7.6 – Gefahrenübergang bei Abnahme (§ 640 BGB)",
+    "erklaerungLang": "Der Gefahrenübergang ist der Moment, in dem das Risiko vom Auftragnehmer auf den Auftraggeber wechselt.\n• Solange der Auftragnehmer die Gefahr trägt, muss er bei zufälligem Untergang oder Beschädigung neu leisten – auch ohne eigenes Verschulden, z. B. bei Transport oder Lagerung.\n• Mit der Abnahme vollzieht sich der Wechsel: Der Auftraggeber trägt nun das Risiko.\n• Das hat versicherungsrechtliche Konsequenzen – ab der Abnahme sollte der Auftraggeber das Werk selbst versichern.\n• Praktisch ist das oft keine große Änderung, da die Baustelle bereits von der Auftraggeber-Versicherung abgedeckt ist.\nMerke: Rechtlich ist der Gefahrenübergang ein klarer Punkt: Mit der Abnahme – meist durch die Unterschrift unter das Protokoll belegt – geht die Gefahr über (§ 644 BGB).",
+    "verweis": "Modul 07, Abschnitt 7.6 – Gefahrenübergang bei Abnahme (§ 644 BGB)",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -3278,13 +3805,18 @@
   {
     "id": "M07-308",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA"
+    },
     "modul": "M07",
     "thema": "SLA & Servicevertrag",
     "gebiet": "A5",
     "typ": "mc",
     "schwierigkeit": 3,
     "rechner": true,
-    "frage": "Ein Cloud-Dienst garantiert 99,0 % Verfügbarkeit. Der Abrechnungsmonat hat 31 Tage. Wie viele Stunden pro Monat darf der Service maximal offline sein, ohne dass Service-Credits fällig werden?",
+    "frage": "Ein Cloud-Dienst sichert im SLA 99,0 % Verfügbarkeit zu. Der Abrechnungsmonat hat 31 Tage. Wie viele Stunden pro Monat darf der Service maximal offline sein, ohne dass die vereinbarten Service-Credits fällig werden?",
     "optionen": [
       "7,44 Stunden",
       "14,88 Stunden",
@@ -3305,31 +3837,18 @@
   {
     "id": "M07-309",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA"
+    },
     "modul": "M07",
     "thema": "SLA & Servicevertrag",
     "gebiet": "A5",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "Ein Helpdesk-Vertrag definiert: Reaktionszeit ___ Stunden (Zeit bis zur ersten Kontaktaufnahme mit dem Kunden) und Lösungszeit ___ Stunden (Zeit bis zur Behebung des Problems oder Workaround). Die Reaktionszeit ist typisch ___, die Lösungszeit ist typisch ___ .",
+    "frage": "Ein Helpdesk-Vertrag definiert eine Reaktionszeit (Zeit bis zur ersten Kontaktaufnahme mit dem Kunden, im Kursbeispiel 1 Stunde für kritische Fälle) und eine Lösungszeit (Zeit bis zur Behebung des Problems oder Workaround, im Kursbeispiel 4 Stunden bei Standard-Tickets). Die Reaktionszeit ist typisch ___, die Lösungszeit ist typisch ___ .",
     "luecken": [
-      {
-        "optionen": [
-          "2",
-          "1",
-          "8",
-          "24"
-        ],
-        "loesung": 1
-      },
-      {
-        "optionen": [
-          "24",
-          "72",
-          "4",
-          "1"
-        ],
-        "loesung": 2
-      },
       {
         "optionen": [
           "länger",
@@ -3349,22 +3868,27 @@
         "loesung": 0
       }
     ],
-    "erklaerungKurz": "Reaktionszeit = erste Kontaktaufnahme (z. B. 1h). Lösungszeit = Problemlösung (z. B. 4-8h). Reaktion ist immer kürzer als Lösung.",
-    "erklaerungLang": "Die Reaktionszeit ist die Zeit bis zur ersten Kontaktaufnahme, die Lösungszeit die Zeit bis zur Behebung.\n• Beide KPIs sind zentral für IT-Service-Level-Agreements (KPI = Key Performance Indicator, Leistungskennzahl; IT = Informationstechnik).\n• Reaktionszeit (auch MTTA – Mean Time To Acknowledge): die Verpflichtung, dass der Support-Agent den Kunden kontaktiert – egal ob das Problem gelöst ist. Das schafft Sicherheit: 'Es kümmert sich jemand um mein Problem'.\n• Typisch: 1 Stunde für Critical Tickets, 4-8 Stunden für Standard.\n• Lösungszeit (MTTR – Mean Time to Resolution; dieselbe Abkürzung wird auch als Mean Time To Repair für die reine Instandsetzungszeit benutzt): die Zeit bis zur tatsächlichen Behebung oder bis zu einem akzeptablen Workaround.\n• Diese ist länger, z. B. 4 Stunden für Critical und 24 Stunden für Standard, da das Problem oft komplexer zu beheben ist.\nMerke: Reaktion heißt, jemand meldet sich; Lösung heißt, das Problem ist weg.",
+    "erklaerungKurz": "Reaktionszeit = erste Kontaktaufnahme (z. B. 1 h bei kritischen Fällen). Lösungszeit = Problemlösung (z. B. 4 h bei Standard-Tickets). Die Werte legt der Vertrag fest; die Reaktion ist immer kürzer als die Lösung.",
+    "erklaerungLang": "Die Reaktionszeit ist die Zeit bis zur ersten Kontaktaufnahme, die Lösungszeit die Zeit bis zur Behebung.\n• Beide KPIs sind zentral für IT-Service-Level-Agreements (KPI = Key Performance Indicator, Leistungskennzahl; IT = Informationstechnik).\n• Reaktionszeit (auch MTTA – Mean Time To Acknowledge): die Verpflichtung, dass der Support-Agent den Kunden kontaktiert – egal ob das Problem gelöst ist. Das schafft Sicherheit: 'Es kümmert sich jemand um mein Problem'.\n• Beispiel: 1 Stunde für kritische Tickets; den genauen Wert legt der Vertrag fest.\n• Lösungszeit (MTTR – Mean Time to Resolution; dieselbe Abkürzung wird auch als Mean Time To Repair für die reine Instandsetzungszeit benutzt): die Zeit bis zur tatsächlichen Behebung oder bis zu einem akzeptablen Workaround.\n• Diese ist länger, z. B. 4 Stunden bei Standard-Tickets, da das Problem oft komplexer zu beheben ist.\nMerke: Reaktion heißt, jemand meldet sich; Lösung heißt, das Problem ist weg.",
     "verweis": "Modul 07, Abschnitt 7.1 – SLA-Metriken: Reaktionszeit vs. Lösungszeit"
   },
   {
     "id": "M07-310",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 Service-Credits/Pönale"
+    },
     "modul": "M07",
     "thema": "SLA & Servicevertrag",
     "gebiet": "A5",
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Service-Credits im Kontext von Service Level Agreements.",
-    "musterloesung": "Service-Credits sind automatisch fällige, pauschale Kompensationen, wenn ein Dienstleister sein vereinbartes SLA nicht einhält. Beispiel: Ein Cloud-Anbieter garantiert 99,5% Verfügbarkeit. Fällt der Service auf 98,5% (1% Unterschreitung), schuldet der Anbieter automatisch einen Service-Credit, z. B. '2% der monatlichen Gebühr als Gutschrift' oder '50 EUR Rabatt nächste Rechnung'. Service-Credits sind ein Anreiz für den Dienstleister, die SLA einzuhalten, und eine Kompensation für den Kunden ohne komplizierte Schadensersatz-Prozesse. WICHTIG: Service-Credits ersetzen nicht immer den tatsächlichen Schaden – sie sind oft deutlich günstiger. Deshalb: Ein Kunde könnte über Service-Credits hinaus Schadensersatz verlangen, wenn der Ausfallschaden größer ist. Service-Credits sind aber leichter zu berechnen und schneller auszuzahlen.",
+    "musterloesung": "Service-Credits sind im SLA vereinbarte, pauschale Kompensationen, die automatisch fällig werden, wenn ein Dienstleister die zugesicherten Werte nicht einhält. Beispiel: Ein Cloud-Anbieter garantiert 99,5% Verfügbarkeit. Fällt der Service auf 98,5% (1% Unterschreitung), schuldet der Anbieter automatisch einen Service-Credit, z. B. '2% der monatlichen Gebühr als Gutschrift' oder '50 EUR Rabatt nächste Rechnung'. Service-Credits sind ein Anreiz für den Dienstleister, die SLA einzuhalten, und eine Kompensation für den Kunden ohne komplizierte Schadensersatz-Prozesse. WICHTIG: Service-Credits ersetzen nicht immer den tatsächlichen Schaden – sie sind oft deutlich günstiger. Ob der Kunde darüber hinaus Schadensersatz verlangen kann, hängt vom Vertrag ab – oft sind die Service-Credits als abschließende Regelung vereinbart. Service-Credits sind aber leichter zu berechnen und schneller auszuzahlen.",
     "erklaerungKurz": "Service-Credits sind automatische Gutschriften, wenn das SLA verfehlt wird – schnelle und unkomplizierte Kompensation ohne Schadensnachweis.",
-    "erklaerungLang": "Service-Credits sind vorab definierte, automatisch fällige Gutschriften bei SLA-Verfehlung (SLA = Service Level Agreement).\n• Sie sind vorab definiert und automatisch fällig – keine Diskussion, kein Schadensnachweis nötig.\n• Typische Staffel: 'Verfügbarkeit 99,9 %–99,5 %: 5 % der Monatsgebühr zurück'.\n• 'Verfügbarkeit 99,4 %–99,0 %: 10 % zurück'.\n• 'Unter 99,0 %: 15 % zurück'.\n• Das ist für beide Seiten vorteilhaft: Der Kunde erhält schnelle Entschädigung, und der Dienstleister weiß, wie viel Kompensation maximal kostet.\n• Allerdings sind Service-Credits oft ein Bruchteil des tatsächlichen Schadens. Ein Kunde, dessen E-Commerce-Plattform 10 Stunden ausfällt und 500.000 EUR Umsatz verliert, wird von 10% Service-Credit (z. B. 500 EUR bei 5.000 EUR Monatsgebühr) nicht zufrieden sein.\nMerke: Zusätzlich kann Schadensersatz geltend gemacht werden.",
+    "erklaerungLang": "Service-Credits sind vorab definierte, automatisch fällige Gutschriften bei SLA-Verfehlung (SLA = Service Level Agreement).\n• Sie werden im Vertrag vorab festgelegt (Pönale) und sind dann automatisch fällig – keine Diskussion, kein Schadensnachweis nötig.\n• Typische Staffel: 'Verfügbarkeit 99,9 %–99,5 %: 5 % der Monatsgebühr zurück'.\n• 'Verfügbarkeit 99,4 %–99,0 %: 10 % zurück'.\n• 'Unter 99,0 %: 15 % zurück'.\n• Das ist für beide Seiten vorteilhaft: Der Kunde erhält schnelle Entschädigung, und der Dienstleister weiß, wie viel Kompensation maximal kostet.\n• Allerdings sind Service-Credits oft ein Bruchteil des tatsächlichen Schadens. Ein Kunde, dessen E-Commerce-Plattform 10 Stunden ausfällt und 500.000 EUR Umsatz verliert, wird von 10% Service-Credit (z. B. 500 EUR bei 5.000 EUR Monatsgebühr) nicht zufrieden sein.\nMerke: Ob zusätzlich Schadensersatz möglich ist, regelt der Vertrag – Service-Credits sind oft als abschließende Entschädigung vereinbart.",
     "verweis": "Modul 07, Abschnitt 7.1 – Service-Credits bei SLA-Verfehlung",
     "schluesselbegriffe": {
       "pflicht": [
@@ -3394,6 +3918,11 @@
   {
     "id": "M07-311",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Mehrlinie"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -3420,6 +3949,11 @@
   {
     "id": "M07-312",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Organisationsformen"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -3458,13 +3992,18 @@
   {
     "id": "M07-313",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Nachkalkulation"
+    },
     "modul": "M07",
     "thema": "Soll-Ist & Nachkalkulation",
     "gebiet": "A5",
     "typ": "mc",
     "schwierigkeit": 3,
     "rechner": true,
-    "frage": "Eine Software-Implementierung war mit Kosten von 60.000 EUR und Dauer von 12 Wochen geplant. Tatsächlich entstanden Kosten von 63.000 EUR und die Dauer betrug 13 Wochen. Welche Nachkalkulationsquote in Prozent liegt vor?",
+    "frage": "Eine Software-Implementierung war mit Kosten von 60.000 EUR und Dauer von 12 Wochen geplant. Tatsächlich entstanden Kosten von 63.000 EUR und die Dauer betrug 13 Wochen. Welchen Kostenerreichungsgrad in Prozent ergibt die Nachkalkulation?",
     "optionen": [
       "105 % (5 % Überschreitung)",
       "103 % (3 % Überschreitung)",
@@ -3479,22 +4018,27 @@
       "97 % würde bedeuten Ersparnisse, aber es gibt Mehrkosten."
     ],
     "erklaerungKurz": "Nachkalkulation: 63.000 EUR (Ist) / 60.000 EUR (Soll) × 100 % = 105 %. Das Projekt hat 5 % über Plan gekostet.",
-    "erklaerungLang": "Die Nachkalkulations-Formel setzt Ist- und Soll-Kosten ins Verhältnis.\n• Sie ist zentral im Projekt-Controlling.\n• Berechnung: (Ist-Kosten / Soll-Kosten) × 100 %. Ein Wert über 100 % bedeutet Mehrkosten.\n• Hier: (63.000 / 60.000) × 100 = 105 %. Das Projekt hat also 5 % über dem Budget gekostet.\n• Ausgedrückt in EUR: 63.000 - 60.000 = 3.000 EUR Mehrkosten.\n• 5 % liegen an der Grenze dessen, was als tolerierbar gilt (Faustregel bis etwa 5 %, Abschnitt 7.7).\nMerke: Die Quote setzt Ist und Soll ins Verhältnis; die absolute Abweichung beträgt 3.000 EUR. Der Zeitaspekt (13 statt 12 Wochen) wird separat analysiert.",
-    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation und Nachkalkulationsquote"
+    "erklaerungLang": "Die Nachkalkulations-Formel setzt Ist- und Soll-Kosten ins Verhältnis.\n• Sie ist zentral im Projekt-Controlling.\n• Berechnung: (Ist-Kosten / Soll-Kosten) × 100 %. Ein Wert über 100 % bedeutet Mehrkosten.\n• Hier: (63.000 / 60.000) × 100 = 105 %. Das Projekt hat also 5 % über dem Budget gekostet.\n• Ausgedrückt in EUR: 63.000 - 60.000 = 3.000 EUR Mehrkosten.\n• 5 % liegen an der Grenze dessen, was als tolerierbar gilt (Faustregel bis etwa 5 %, Abschnitt 7.7).\nMerke: Der Kostenerreichungsgrad setzt Ist und Soll ins Verhältnis; die absolute Abweichung beträgt 3.000 EUR. Der Zeitaspekt (13 statt 12 Wochen) wird separat analysiert.",
+    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation und Kostenerreichungsgrad"
   },
   {
     "id": "M07-314",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Nachkalkulation"
+    },
     "modul": "M07",
     "thema": "Soll-Ist & Nachkalkulation",
     "gebiet": "A5",
     "typ": "freitext",
     "schwierigkeit": 4,
     "rechner": true,
-    "frage": "Ein IT-Projekt der Windheim Projektbetreuung GmbH wurde mit einem Budget von 40.000 EUR geplant. In der Nachkalkulation stellt sich heraus: Kosten laut Zwischenabrechnung = 34.000 EUR, Kosteneinsparungen durch Automatisierung = 6.000 EUR, aber Nacharbeiten wegen Kundenverzögerungen = 2.000 EUR zusätzlich. Berechnen Sie: (1) Die tatsächlichen Gesamtkosten, (2) die Nachkalkulationsquote und (3) bewerten Sie die Wirtschaftlichkeit.",
-    "musterloesung": "(1) Gesamtkosten: 34.000 EUR (Zwischenabrechnung) − 6.000 EUR (Einsparungen) + 2.000 EUR (Nacharbeiten) = 30.000 EUR. (2) Nachkalkulationsquote: (30.000 EUR / 40.000 EUR) × 100 % = 75 %. Das Projekt hat nur 75 % der geplanten Kosten gekostet – 25 % Ersparnis! (3) Bewertung: Wirtschaftlich erfolgreich, aber erklärungsbedürftig. Mit 75 % liegt das Projekt deutlich unter Budget – das kann für gute Effizienz sprechen oder für eine zu großzügige Vorkalkulation. Ursachen: Durch Automatisierung (z. B. Skripte, Deployment-Werkzeuge) konnten manuelle Arbeiten reduziert werden. Die Nacharbeiten (2.000 EUR) wegen Kundenverzögerungen sind üblich und wurden durch die Automatisierungs-Einsparungen mehr als ausgeglichen. Dies ist ein Fall von effizienter, wirtschaftlicher Abwicklung. Lessons Learned: (1) Automatisierung in zukünftige Projekte stärker einplanen; (2) Kundenverzögerungen akzeptieren, aber mit Puffer kalkulieren.",
-    "erklaerungKurz": "Tatsächliche Kosten 30.000 EUR bei 40.000 EUR Budget = 75 % Nachkalkulationsquote = 25 % Kostenersparnis. Projekt war wirtschaftlich sehr erfolgreich.",
-    "erklaerungLang": "Diese Nachkalkulation zeigt ein komplexes Bild: 30.000 EUR tatsächlich sind nur 75 % des Budgets.\n• Die Zwischenabrechnung weist 34.000 EUR aus und liegt damit bereits unter Budget.\n• Die Automatisierung spart 6.000 EUR zusätzlich ein – das ist Mehrwert und zeigt Fachkompetenz.\n• Nacharbeiten kosten 2.000 EUR extra – bei Kundenprojekten normal.\n• Das ist NICHT automatisch gut: Es könnte gute Effizienz bedeuten (positiv) oder schlechte Planung bzw. einen Kalkulationsfehler (negativ – hätte man andere Qualität abgeben sollen?).\n• Sind Qualität und Kundenzufriedenheit in Ordnung, ist es positiv.\nMerke: Dann kann das überschüssige Budget (10.000 EUR) für Gewinn oder zukünftige Puffer eingesetzt werden.",
+    "frage": "Ein IT-Projekt der Windheim Projektbetreuung GmbH wurde mit einem Budget von 40.000 EUR geplant. In der Nachkalkulation stellt sich heraus: Die Hochrechnung zum Projektstand ergab Gesamtkosten von 34.000 EUR. Davon sind noch nicht angefallene Restarbeiten über 6.000 EUR entfallen, weil eine Automatisierung sie überflüssig gemacht hat; dafür kamen Nacharbeiten wegen Kundenverzögerungen über 2.000 EUR hinzu. Berechnen Sie: (1) Die tatsächlichen Gesamtkosten, (2) den Kostenerreichungsgrad und (3) bewerten Sie die Wirtschaftlichkeit.",
+    "musterloesung": "(1) Gesamtkosten: 34.000 EUR (Hochrechnung) − 6.000 EUR (entfallene Restarbeiten) + 2.000 EUR (Nacharbeiten) = 30.000 EUR. (2) Kostenerreichungsgrad: (30.000 EUR / 40.000 EUR) × 100 % = 75 %. Das Projekt hat nur 75 % der geplanten Kosten gekostet – 25 % Ersparnis! (3) Bewertung: Wirtschaftlich erfolgreich, aber erklärungsbedürftig. Mit 75 % liegt das Projekt deutlich unter Budget – das kann für gute Effizienz sprechen oder für eine zu großzügige Vorkalkulation. Ursachen: Durch Automatisierung (z. B. Skripte, Deployment-Werkzeuge) konnten manuelle Arbeiten reduziert werden. Die Nacharbeiten (2.000 EUR) wegen Kundenverzögerungen sind üblich und wurden durch die Automatisierungs-Einsparungen mehr als ausgeglichen. Dies ist ein Fall von effizienter, wirtschaftlicher Abwicklung. Lessons Learned: (1) Automatisierung in zukünftige Projekte stärker einplanen; (2) Kundenverzögerungen akzeptieren, aber mit Puffer kalkulieren.",
+    "erklaerungKurz": "Tatsächliche Kosten 30.000 EUR bei 40.000 EUR Budget = 75 % Kostenerreichungsgrad = 25 % Kostenersparnis. Projekt war wirtschaftlich sehr erfolgreich.",
+    "erklaerungLang": "Diese Nachkalkulation zeigt ein komplexes Bild: 30.000 EUR tatsächlich sind nur 75 % des Budgets.\n• Die Hochrechnung weist 34.000 EUR aus und liegt damit bereits unter Budget.\n• Die Automatisierung macht Restarbeiten über 6.000 EUR überflüssig – das ist Mehrwert und zeigt Fachkompetenz.\n• Nacharbeiten kosten 2.000 EUR extra – bei Kundenprojekten normal.\n• Das ist NICHT automatisch gut: Es könnte gute Effizienz bedeuten (positiv) oder schlechte Planung bzw. einen Kalkulationsfehler (negativ – hätte man andere Qualität abgeben sollen?).\n• Sind Qualität und Kundenzufriedenheit in Ordnung, ist es positiv.\nMerke: Dann kann das überschüssige Budget (10.000 EUR) für Gewinn oder zukünftige Puffer eingesetzt werden.",
     "verweis": "Modul 07, Abschnitt 7.7 – Soll-Ist-Vergleich mit komplexer Kostenanalyse",
     "schluesselbegriffe": {
       "pflicht": [
@@ -3518,6 +4062,11 @@
   {
     "id": "M07-401",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.01 Vertragsbestandteile"
+    },
     "modul": "M07",
     "thema": "Vertragsarten",
     "gebiet": "A5",
@@ -3553,6 +4102,11 @@
   {
     "id": "M07-402",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Vollmachten"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -3599,6 +4153,11 @@
   {
     "id": "M07-403",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Prokura"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -3636,12 +4195,17 @@
   {
     "id": "M07-404",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.04 Artvollmacht"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
     "typ": "konsole",
     "schwierigkeit": 1,
-    "frage": "Ein Mitarbeiter der Gerolzhofener Bürobedarf GmbH darf ausschließlich Bestellungen von Rohstahl abwickeln – für alle anderen Geschäfte hat er keine Befugnis. Tippe den Fachbegriff für diese Vollmachtsart ein (kein Konsolenbefehl, sondern die Bezeichnung der Vollmacht).",
+    "frage": "Ein Mitarbeiter der Gerolzhofener Metallbau GmbH darf ausschließlich Bestellungen von Rohstahl abwickeln – für alle anderen Geschäfte hat er keine Befugnis. Tippe den Fachbegriff für diese Vollmachtsart ein (kein Konsolenbefehl, sondern die Bezeichnung der Vollmacht).",
     "aufgaben": [
       {
         "prompt": "Wie heißt diese Vollmachtsart?",
@@ -3664,6 +4228,11 @@
   {
     "id": "M07-405",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Handlungsvollmacht"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -3682,7 +4251,7 @@
     "schritt2": {
       "frage": "Wie hätte der Kreditvertrag rechtswirksam abgeschlossen werden können?",
       "optionen": [
-        "Nur mit einer ausdrücklichen besonderen Befugnis des Betriebsinhabers für Kreditgeschäfte",
+        "Mit besonderer Befugnis für Kreditgeschäfte oder durch nachträgliche Genehmigung des Inhabers",
         "Es reicht, wenn die Geschäftsführung den Vertrag nachträglich stillschweigend nicht beanstandet",
         "Handlungsvollmachten gelten automatisch auch für Kredite, solange der Betrag unter 100.000 € liegt"
       ],
@@ -3694,12 +4263,17 @@
       "Falsch: Die Handlungsvollmacht ist – anders als die Prokura – gar nicht eintragungsfähig; eine Registereintragung existiert für Herrn Thoma nicht."
     ],
     "erklaerungKurz": "Eine (General-)Handlungsvollmacht deckt nur gewöhnliche Geschäfte ab; für Kredit-, Wechsel-, Prozess- und Grundstücksgeschäfte ist nach § 54 II HGB eine ausdrückliche besondere Befugnis erforderlich.",
-    "erklaerungLang": "Die Handlungsvollmacht nach § 54 HGB berechtigt – je nach Art (General-, Art-, Einzelvollmacht) – zu den gewöhnlichen Geschäften des jeweiligen Handelsgewerbes. § 54 II HGB nimmt jedoch ausdrücklich Kredit-, Wechsel-, Prozess- und Grundstücksgeschäfte aus; für diese braucht es eine besondere, ausdrücklich erteilte Befugnis des Betriebsinhabers. Herr Thoma durfte den Kreditvertrag daher nicht allein aufgrund seiner Generalhandlungsvollmacht unterschreiben. Zusätzlich gilt: Die Handlungsvollmacht ist – anders als die Prokura – nicht ins Handelsregister eintragungsfähig, sie wird nur durch Zeichnung „i.V.“ nach außen erkennbar.",
+    "erklaerungLang": "Die Handlungsvollmacht nach § 54 HGB berechtigt – je nach Art (General-, Art-, Einzelvollmacht) – zu den gewöhnlichen Geschäften des jeweiligen Handelsgewerbes. § 54 II HGB nimmt jedoch ausdrücklich Kredit-, Wechsel-, Prozess- und Grundstücksgeschäfte aus; für diese braucht es eine besondere, ausdrücklich erteilte Befugnis des Betriebsinhabers. Herr Thoma durfte den Kreditvertrag daher nicht allein aufgrund seiner Generalhandlungsvollmacht unterschreiben. Der Vertrag ist schwebend unwirksam; der Inhaber kann ihn ausdrücklich genehmigen (§ 177 BGB) – bloßes Schweigen genügt nicht. Zusätzlich gilt: Die Handlungsvollmacht ist – anders als die Prokura – nicht ins Handelsregister eintragungsfähig, sie wird nur durch Zeichnung „i.V.“ nach außen erkennbar.",
     "verweis": "Modul 07, Abschnitt 7.4 – Handlungsvollmacht und Prokura"
   },
   {
     "id": "M07-406",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Prokura"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -3736,6 +4310,11 @@
   {
     "id": "M07-407",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Vollmachten"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -3782,6 +4361,11 @@
   {
     "id": "M07-408",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Zeichnung ppa."
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -3819,6 +4403,11 @@
   {
     "id": "M07-409",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Artvollmacht"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -3838,8 +4427,9 @@
           "bestimmte Art"
         ],
         [
-          "Inhaber beziehungsweise bei der GmbH der Geschäftsführer",
-          "durch einen selbst Bevollmächtigten"
+          "Inhaber",
+          "Geschäftsführer",
+          "Bevollmächtigt"
         ]
       ],
       "kuer": [
@@ -3853,6 +4443,11 @@
   {
     "id": "M07-410",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Stabsstelle"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -3893,6 +4488,11 @@
   {
     "id": "M07-411",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Mehrlinie"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -3925,6 +4525,11 @@
   {
     "id": "M07-412",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Leitungssysteme"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -3990,6 +4595,11 @@
   {
     "id": "M07-413",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.04 Organigramm"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -4035,6 +4645,11 @@
   {
     "id": "M07-414",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Mehrlinie"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -4074,6 +4689,11 @@
   {
     "id": "M07-415",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Aufbau/Ablauf"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -4109,6 +4729,11 @@
   {
     "id": "M07-416",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Aufbau/Ablauf"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -4140,6 +4765,11 @@
   {
     "id": "M07-417",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.04 Hebel Aufbauorganisation"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -4178,6 +4808,11 @@
   {
     "id": "M07-418",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Aufbau/Ablauf"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -4205,6 +4840,11 @@
   {
     "id": "M07-441",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.06 Abnahmeprozess"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -4216,15 +4856,20 @@
       "Prüfung: Auftraggeber prüft Leistung gegen Anforderungen/Vertrag",
       "Abnahme oder Mängelrüge: Unterschrift auf Abnahmeprotokoll ODER Mängelliste übermitteln",
       "Nachbesserung (falls nötig): Auftragnehmer behebt Mängel und bietet Nachprüfung an",
-      "Gefahrenübergang: Mit Abnahmeprotokoll gehen Risiken und Verjährungsfrist für Mängelansprüche auf Auftraggeber über"
+      "Nachprüfung: Auftraggeber prüft die behobenen Mängel und bestätigt die Nachbesserung im Protokoll"
     ],
-    "erklaerungKurz": "Abnahme ist ein formaler Prozess: Übergabe → Prüfung → Protokoll → ggf. Nachbesserung → Gefahrenübergang.",
-    "erklaerungLang": "Der formale Abnahmeprozess läuft von der Übergabe über die Prüfung zum Protokoll und zur Nachbesserung.\n• Die Übergabe bestätigt, dass die Leistung erbracht ist.\n• Die Prüfung überprüft Qualität und Erfüllung – Checkliste, funktionale Tests.\n• Das Abnahmeprotokoll ist die rechtliche Bestätigung: Bei Unterschrift gehen die Gefahren über (der Auftraggeber trägt das Risiko), die Verjährungsfrist für Mängelansprüche beginnt (2 Jahre typisch) und der Zahlungsanspruch wird fällig.\n• Mängel können auch nach dem Abnahmeprotokoll noch reklamiert werden, aber die Beweislast liegt dann beim Auftraggeber.\n• Die Nachbesserung behebt die Mängel.\nMerke: Das ist zentral für Werkverträge und Compliance.",
+    "erklaerungKurz": "Abnahme ist ein formaler Prozess: Übergabe → Prüfung → Protokoll → ggf. Nachbesserung → Nachprüfung.",
+    "erklaerungLang": "Der formale Abnahmeprozess läuft von der Übergabe über die Prüfung zum Protokoll und zur Nachbesserung.\n• Die Übergabe bestätigt, dass die Leistung erbracht ist.\n• Die Prüfung überprüft Qualität und Erfüllung – Checkliste, funktionale Tests.\n• Das Abnahmeprotokoll ist die rechtliche Bestätigung: Bei Unterschrift gehen die Gefahren über (der Auftraggeber trägt das Risiko), die Verjährungsfrist für Mängelansprüche beginnt (2 Jahre typisch) und der Zahlungsanspruch wird fällig.\n• Mängel können auch nach dem Abnahmeprotokoll noch reklamiert werden, aber die Beweislast liegt dann beim Auftraggeber.\n• Die Nachbesserung behebt die Mängel; die Nachprüfung bestätigt das im Protokoll und schließt den Prozess.\nMerke: Das ist zentral für Werkverträge und Compliance.",
     "verweis": "Modul 07, Abschnitt 7.6 – Abnahmeprozess und Mängelmanagement"
   },
   {
     "id": "M07-442",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.05 Change-Prozess"
+    },
     "modul": "M07",
     "thema": "Change Management",
     "gebiet": "A4",
@@ -4245,6 +4890,11 @@
   {
     "id": "M07-461",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA"
+    },
     "modul": "M07",
     "thema": "SLA & Servicevertrag",
     "gebiet": "A5",
@@ -4282,18 +4932,23 @@
     ],
     "erklaerungKurz": "SLA = Servicevertrag mit Leistungsstandards (Verfügbarkeit, Reaktionszeit). Typische Kennzahlen: Verfügbarkeit (99,5%), RTO, RPO.",
     "erklaerungLang": "Ein SLA ist ein verbindlicher Vertrag zwischen IT-Service-Provider und Kunde (SLA = Service Level Agreement; IT = Informationstechnik).\n• Es definiert Leistungsstandards wie die Verfügbarkeit (99,9%).\n• Response Time (2 Stunden).\n• RTO – 4 Stunden bis zur Wiederherstellung (RTO = Recovery Time Objective).\n• RPO – maximal 1 Stunde Datenverlust (RPO = Recovery Point Objective).\n• Nicht-Einhaltung führt oft zu Gutschriften oder Strafen.\nMerke: SLAs sind essenziell für die Geschäftskontinuität.",
-    "verweis": "Modul 07, Abschnitt 7.1 – Service Level Agreements (SLA)"
+    "verweis": "Modul 07, Abschnitt 7.1 – Service Level Agreements (SLA); RTO und RPO siehe Modul 06, Abschnitt 6.4"
   },
   {
     "id": "M07-488",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.04 Organigramm"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
     "typ": "bild",
     "unterTyp": "mc",
     "schwierigkeit": 2,
-    "frage": "In diesem Organigramm, welche Position hat die höchste Autorität (direkt unter der Geschäftsführung)?",
+    "frage": "Welche Position im Organigramm hat die höchste Autorität direkt unter der Geschäftsführung?",
     "svg": "<svg viewBox='0 0 620 320' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='12'><style>.gf{fill:#fdecea;stroke:#c0392b;stroke-width:2}.vl{fill:#e8f1fd;stroke:#2A4B8D;stroke-width:2}.ab{fill:#f4ecfa;stroke:#6c3483;stroke-width:2}.t{text-anchor:middle;fill:#1b1f27;font-weight:bold}.v{stroke:#2A2F39;stroke-width:2;fill:none}</style><text x='310' y='24' class='t' font-size='14'>Organigramm – Einliniensystem</text><line class='v' x1='310' y1='76' x2='310' y2='104'/><line class='v' x1='310' y1='146' x2='310' y2='174'/><line class='v' x1='170' y1='174' x2='450' y2='174'/><line class='v' x1='170' y1='174' x2='170' y2='200'/><line class='v' x1='450' y1='174' x2='450' y2='200'/><line class='v' x1='170' y1='242' x2='170' y2='268'/><line class='v' x1='90'  y1='268' x2='250' y2='268'/><line class='v' x1='90'  y1='268' x2='90'  y2='286'/><line class='v' x1='250' y1='268' x2='250' y2='286'/><rect class='gf' x='230' y='46' width='160' height='30' rx='4'/><text x='310' y='66' class='t'>Geschäftsführung</text><rect class='vl' x='230' y='116' width='160' height='30' rx='4'/><text x='310' y='136' class='t'>Vertriebsleiter</text><rect class='ab' x='100' y='200' width='140' height='30' rx='4'/><text x='170' y='220' class='t'>Innendienst</text><rect class='ab' x='380' y='200' width='140' height='30' rx='4'/><text x='450' y='220' class='t'>Außendienst</text><rect class='ab' x='20'  y='286' width='140' height='30' rx='4'/><text x='90'  y='306' class='t'>Sachbearbeiter</text><rect class='ab' x='180' y='286' width='140' height='30' rx='4'/><text x='250' y='306' class='t'>Auftragsbearbeitung</text></svg>",
     "optionen": [
       "Innendienst-Leiter",
@@ -4306,7 +4961,7 @@
       "Der Innendienst ist eine Abteilung unter dem Vertriebsleiter, nicht eine Führungsposition.",
       "",
       "Ein Sachbearbeiter ist ein operatives Team unter dem Innendienst.",
-      "Die Auftragsbearbeitung ist ebenfalls eine operative Stelle unter dem Innendienst."
+      "Einen Buchhalter zeigt das Organigramm nicht – die Buchhaltung gehört nicht zum Vertriebsbereich."
     ],
     "erklaerungKurz": "Der Vertriebsleiter (VL) ist die Position mit der höchsten Autorität direkt unter der Geschäftsführung. Er leitet sowohl Innendienst als auch Außendienst.",
     "erklaerungLang": "Die höchste Autorität direkt unter der Geschäftsführung hat der Vertriebsleiter.\n• Im Organigramm mit Einliniensystem ist die Hierarchie klar definiert: Die Geschäftsführung hat die oberste Autorität.\n• Direkt darunter steht der Vertriebsleiter, der für den ganzen Vertriebsbereich verantwortlich ist.\n• Unter ihm stehen die beiden Teams Innendienst und Außendienst sowie deren Mitarbeiter.\nMerke: Jede Hierarchie-Stufe hat genau eine Führungskraft, der sie untersteht – das ist das Einliniensystem.",
@@ -4315,6 +4970,11 @@
   {
     "id": "M07-536",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA-Rechnung"
+    },
     "modul": "M07",
     "thema": "SLA & Servicevertrag",
     "gebiet": "A5",
@@ -4358,6 +5018,11 @@
   {
     "id": "M07-537",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Nachkalkulation"
+    },
     "modul": "M07",
     "thema": "Soll-Ist & Nachkalkulation",
     "gebiet": "A5",
@@ -4386,7 +5051,7 @@
         "formel": "s1+s3"
       }
     ],
-    "erklaerungKurz": "Nachkalkulation vergleicht Soll- und Istunden. Überschreitungen werden oft mit Zuschlag (z. B. 1,5×) berechnet zur Kompensation von ungeplanten Kosten.",
+    "erklaerungKurz": "Die Abrechnung an den Kunden folgt dem Vertrag: Mehrstunden werden hier vereinbarungsgemäß mit dem 1,5-fachen Satz berechnet. Die Nachkalkulation ist davon getrennt – sie vergleicht intern Soll- und Iststunden.",
     "erklaerungLang": "Die Gesamtabrechnung ergibt sich aus den Sollstunden plus den Überstunden mit Zuschlag.\n• Schritt 1: {soll} × {satz} = {s1} EUR für Sollstunden.\n• Schritt 2: {ist} - {soll} = {s2} Überstunden.\n• Schritt 3: {s2} × {satz} × 1,5 = {s2} × {satz*1.5|2} = {s3} EUR.\n• Schritt 4: {s1} + {s3} = {s4} EUR Gesamtabrechnung.\n• Die Nachkalkulation zeigt, dass der Systemintegrator {(ist-soll)/soll*100|1} % über Plan hinausgegangen ist.\n• Ein Systemintegrator muss solche Abweichungen dokumentieren und Kunden rechtzeitig informieren, um Konflikte zu vermeiden.\nMerke: Für die nächste ähnliche Aufgabe können diese Daten zur Verbesserung der Planung genutzt werden.",
     "verweis": "Modul 07, Abschnitt 7.7 – Soll-Ist-Vergleich und Nachkalkulation",
     "variablen": {
@@ -4410,6 +5075,11 @@
   {
     "id": "M07-543",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA-Rechnung"
+    },
     "modul": "M07",
     "thema": "SLA & Servicevertrag",
     "gebiet": "A5",
@@ -4448,12 +5118,17 @@
   {
     "id": "M07-601",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.03 Onsite/Remote"
+    },
     "modul": "M07",
     "thema": "Onsite/Remote & Nachfolgeaufträge",
     "gebiet": "A5",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein Supporttechniker soll einen fehlerhaften Network-Printer bei Uetersen Bueroservice beheben. Der Fehler ist eine Netzwerk-Konfiguration (IP falsch, DHCP-Problem). Der Techniker kann über einen abgesicherten Fernzugang auf den Drucker im Netz des Kunden zugreifen. Warum ist Remote-Support hier sinnvoll und unter welcher Bedingung soll er Onsite gehen?",
+    "frage": "Ein Supporttechniker soll einen fehlerhaften Network-Printer bei der Uetersener Büroservice GmbH beheben. Der Fehler ist eine Netzwerk-Konfiguration (IP falsch, DHCP-Problem). Der Techniker kann über einen abgesicherten Fernzugang auf den Drucker im Netz des Kunden zugreifen. Warum ist Remote-Support hier sinnvoll und unter welcher Bedingung soll er Onsite gehen?",
     "optionen": [
       "Remote ist sinnvoll (schneller, kostengünstiger); Onsite nur wenn Netzwerk-Zugang fehlt oder Hardware-Tausch nötig",
       "Onsite ist notwendig, um die Hardware zu sehen und den Aufbau vor Ort zu verstehen, auch bei reinen Konfigurationsfehlern",
@@ -4463,8 +5138,8 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Ohne \"immer\" gleich formuliert; bleibt falsch, weil Konfigurationsfehler remote behebbar sind.",
-      "Ohne \"immer\" formuliert; bleibt falsch, da ein Zusatzbesuch bei remote lösbarem Fehler unnötig ist.",
+      "Konfigurationsfehler wie eine falsche IP-Adresse lassen sich per Fernzugang beheben – die Hardware muss dafür niemand sehen.",
+      "Ein zusätzlicher Besuch vor Ort kostet Anfahrt und Zeit, obwohl der Fehler remote lösbar ist.",
       "Netzwerk-Konfigurationsfehler lassen sich per Fernzugang beheben, daher ist die Aussage falsch."
     ],
     "erklaerungKurz": "Remote-Support ist kosteneffizienter für Konfigurationen. Onsite nur wenn Zugang fehlt oder Hardware-Austausch nötig.",
@@ -4474,6 +5149,11 @@
   {
     "id": "M07-602",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.07 Nachfolgeaufträge"
+    },
     "modul": "M07",
     "thema": "Onsite/Remote & Nachfolgeaufträge",
     "gebiet": "A5",
@@ -4490,8 +5170,8 @@
         "Upgrade zu einem höherwertigen Produkt derselben Art (z. B. 8 GB RAM statt 4 GB)"
       ],
       [
-        "Nachfolgeauftrag",
-        "Wiederkehrende Wartung, Betrieb, Support nach Projekt-Abschluss (z. B. monatliche Sicherheits-Patches)"
+        "Folgeprojekt",
+        "Erweiterung des umgesetzten Systems in einem neuen Projekt (z. B. nach der Migration die Anbindung der Außenstelle)"
       ],
       [
         "Wartungsvertrag",
@@ -4501,13 +5181,18 @@
     "extra": [
       "Preisnachlass für Neukunden, um sie vom Wettbewerber abzuwerben"
     ],
-    "erklaerungKurz": "Cross-Selling quer, Up-Selling höher, Nachfolgeauftrag Folge, Wartungsvertrag strukturiert Support.",
-    "erklaerungLang": "Cross-Selling, Up-Selling, Nachfolgeaufträge und Wartungsverträge sind die Wachstumshebel nach dem Hauptauftrag.\n• Cross-Selling erhöht den Customer-Lifetime-Value durch Zusatzgeschäfte – wer einen Drucker kauft, braucht auch eine Server-Sicherung.\n• Up-Selling steigert den Auftragswert durch Premiumisierung: bessere Hardware, erweiterte Optionen.\n• Nachfolgeaufträge entstehen natürlich nach dem Projekt-Abschluss (Betrieb, Wartung) und sollten strukturiert werden.\n• Wartungsverträge formalisieren diese Nachfolge mit klaren Leistungen und SLA (SLA = Service Level Agreement).\nMerke: Der Wartungsvertrag ist die sicherste Einnahmequelle nach dem Projekt.",
+    "erklaerungKurz": "Cross-Selling quer, Up-Selling höher, Folgeprojekt erweitert, Wartungsvertrag betreut laufend.",
+    "erklaerungLang": "Cross-Selling, Up-Selling, Folgeprojekte und Wartungsverträge sind die Wachstumshebel nach dem Hauptauftrag.\n• Cross-Selling erhöht den Customer-Lifetime-Value durch Zusatzgeschäfte – wer einen Drucker kauft, braucht auch eine Server-Sicherung.\n• Up-Selling steigert den Auftragswert durch Premiumisierung: bessere Hardware, erweiterte Optionen.\n• Folgeprojekte erweitern das umgesetzte System – sie sind wie der Wartungsvertrag eine Form des Nachfolgeauftrags.\n• Wartungsverträge sichern die laufende Betreuung mit klaren Leistungen und SLA (SLA = Service Level Agreement).\nMerke: Der Wartungsvertrag ist die sicherste Einnahmequelle nach dem Projekt.",
     "verweis": "Modul 07, Abschnitt 7.7 – Vertriebsstrategien und Nachfolgeaufträge"
   },
   {
     "id": "M07-603",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 Wartungsvertrag"
+    },
     "modul": "M07",
     "thema": "Onsite/Remote & Nachfolgeaufträge",
     "gebiet": "A5",
@@ -4559,13 +5244,18 @@
   {
     "id": "M07-604",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.07 Wartungsvertrag"
+    },
     "modul": "M07",
     "thema": "Onsite/Remote & Nachfolgeaufträge",
     "gebiet": "A5",
     "typ": "freitext",
     "schwierigkeit": 4,
     "frage": "Nach einem erfolgreichen 3-Monats-Projekt (Migration von 50 Arbeitsplätzen auf Windows 11) bieten Sie dem Kunden einen Wartungsvertrag an. Beschreiben Sie, welche Leistungen dieser Vertrag enthalten sollte und welche wirtschaftlichen Vorteile er für Ihr Unternehmen hat.",
-    "musterloesung": "Leistungen: (1) Laufende Sicherheits-Updates: Monatliche Patches, Treiber-Updates, regelmäßige Vulnerability-Scans. (2) Benutzer-Support: Helpdesk (Mo-Fr 8-17:00) für Anfragen, Probleme, Schulung neuer User. (3) Präventive Wartung: quartalsweise Kontrollen vor Ort (Hardware-Zustand, Festplattenbelegung, Backup-Funktion). (4) Hardware-Erneuerung: Budget für Austausch ausgefallener Komponenten (z. B. RAM, HDD). (5) Dokumentation: Aktualisierung der IT-Bestandsliste und Sicherheitsdokumentation. Wirtschaftliche Vorteile: (1) Planbare Einnahmen: Monatlich 2.000–3.000 € (z. B. 50 mal 40–60 €/Monat/PC). (2) Customer Lifetime Value: Wartung über 5 Jahre = 120.000–180.000 € Zusatzerlös. (3) Langzeitbindung: Kunde ist durch Wartung gebunden, Up- und Cross-Selling fallen leichter. (4) Fehler-Minimierung: Präventive Wartung reduziert teure Notfall-Einsätze. (5) Ressourcen-Effizienz: Geplante Arbeit vs. ad-hoc Support ist planbar und kosteneffizient.",
+    "musterloesung": "Leistungen: (1) Laufende Sicherheits-Updates: Monatliche Patches, Treiber-Updates, regelmäßige Vulnerability-Scans. (2) Benutzer-Support und Monitoring: Helpdesk (Mo-Fr 8-17:00) für Anfragen, Probleme, Schulung neuer User; Überwachung der Systeme mit Notfall-Support. (3) Präventive Wartung: quartalsweise Kontrollen vor Ort (Hardware-Zustand, Festplattenbelegung, Backup-Funktion). (4) Hardware-Erneuerung: Budget für Austausch ausgefallener Komponenten (z. B. RAM, HDD). (5) Dokumentation: Aktualisierung der IT-Bestandsliste und Sicherheitsdokumentation. Wirtschaftliche Vorteile: (1) Planbare Einnahmen: Monatlich 2.000–3.000 € (z. B. 50 mal 40–60 €/Monat/PC). (2) Customer Lifetime Value: Wartung über 5 Jahre = 120.000–180.000 € Zusatzerlös. (3) Langzeitbindung: Kunde ist durch Wartung gebunden, Up- und Cross-Selling fallen leichter. (4) Fehler-Minimierung: Präventive Wartung reduziert teure Notfall-Einsätze. (5) Ressourcen-Effizienz: Geplante Arbeit vs. ad-hoc Support ist planbar und kosteneffizient.",
     "erklaerungKurz": "Wartungsvertrag = wiederholbare Einnahmen + Kundenbindung + Fehler-Prävention + Effizienz.",
     "erklaerungLang": "Nach einem großen Projekt ist der optimale Moment für einen Wartungsvertrag.\n• Wartungsverträge sind wirtschaftlich attraktiv, weil sie Einnahmen stabilisieren – unabhängig von Projekten – und die Kundenbeziehung vertiefen.\n• Nach einer Migration hat der Kunde gerade massiv in IT investiert und braucht Kontinuität (IT = Informationstechnik).\n• Ein Supportvertrag für 50 PCs kann 2.000–3.000 €/Monat generieren.\n• Über 5 Jahre sind das 120.000–180.000 € Zusatzumsatz – deutlich effizienter, als ständig neue Projekte zu akquirieren.\nMerke: Präventive Wartung (monatliche Checks, Updates) reduziert außerdem ad-hoc-Notfallkosten und Ausfallzeiten für den Kunden.",
     "verweis": "Modul 07, Abschnitt 7.7 – Service und Wartungsverträge als Geschäftsmodell",
@@ -4578,21 +5268,24 @@
         ],
         [
           "Support",
-          "Helpdesk"
+          "Helpdesk",
+          "Monitoring",
+          "Notfall-Support"
         ],
         [
-          "planbare Kosten",
           "Kundenbindung",
-          "wiederkehrende Einnahmen"
-        ],
-        [
-          "präventive Wartung",
-          "Präventive",
-          "quartalsweise"
+          "Langzeitbindung",
+          "Customer Lifetime Value",
+          "Cross-Selling",
+          "Up-Selling",
+          "Nachfolgeaufträge"
         ]
       ],
       "kuer": [
-        "Monitoring",
+        "planbare Einnahmen",
+        "wiederkehrende Einnahmen",
+        "präventive Wartung",
+        "quartalsweise",
         "Dokumentation",
         "Hardware-Erneuerung"
       ]
@@ -4601,12 +5294,17 @@
   {
     "id": "M07-605",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.02 Zielbeziehungen"
+    },
     "modul": "M07",
     "thema": "Unternehmensziele & Leitbild",
     "gebiet": "A5",
     "typ": "mc",
     "schwierigkeit": 4,
-    "frage": "Die Barmstedt Kunststoffwerke GmbH setzt folgende Ziele: (1) Gewinn +15 % (ökonomisch), (2) CO2-Emissionen -50 % bis 2030 (ökologisch), (3) Mitarbeiter-Schulungen +20 % (sozial). Welcher Art ist die Zielbeziehung zwischen Ziel 1 und Ziel 2?",
+    "frage": "Die Barmstedt Kunststoffwerke GmbH setzt folgende Ziele: (1) Gewinn +15 % durch eine höhere Produktionsmenge (ökonomisch), (2) CO2-Emissionen -50 % bis 2030 (ökologisch), (3) Mitarbeiter-Schulungen +20 % (sozial). Welcher Art ist die Zielbeziehung zwischen Ziel 1 und Ziel 2?",
     "optionen": [
       "Konkurrierend – höheres Gewinnziel erfordert höhere Produktion, was mehr Emissionen erzeugt",
       "Komplementär – beide Ziele unterstützen sich und lassen sich mit derselben Maßnahme erreichen",
@@ -4618,15 +5316,20 @@
       "",
       "Komplementär ist falsch; höhere Produktion und CO2-Reduktion sind schwer zu vereinbaren.",
       "Neutral ist falsch; Produktion hat direkten CO2-Fußabdruck.",
-      "Zielbeziehung lässt sich oft analysieren; hier sind ökonomisches und ökologisches Ziel widersprüchlich."
+      "Die nötige Information steht im Fall: Der Gewinn soll über eine höhere Produktionsmenge steigen, und mehr Produktion erzeugt mehr Emissionen."
     ],
     "erklaerungKurz": "Ökonomisches Wachstum und ökologische Reduktion sind oft konkurrierend; Lösungen: Effizienzsteigerung, erneuerbare Energien.",
-    "erklaerungLang": "Die beiden Ziele stehen im Konflikt, sobald das Wachstum über höhere Produktion erreicht wird.\n• Komplementär: Beide Ziele unterstützen sich – z. B. sparen energieeffiziente Rechenzentren Kosten UND CO2.\n• Konkurrierend: Ein Ziel behindert das andere – maximaler Gewinn ist oft nicht nachhaltig, und Nachhaltigkeit kostet extra.\n• Neutral: Die Ziele beeinflussen sich nicht.\n• Hier: Gewinn +15 % und CO2 -50 % sind konkurrierend, WENN Wachstum durch höhere Produktion erreicht wird.\nMerke: Die Lösung ist Effizienzsteigerung – bessere Prozesse, erneuerbare Energien, Abfallreduktion –, damit Gewinn und Nachhaltigkeit zusammenpassen.",
+    "erklaerungLang": "Die beiden Ziele stehen im Konflikt, sobald das Wachstum über höhere Produktion erreicht wird.\n• Komplementär: Beide Ziele unterstützen sich – z. B. sparen energieeffiziente Rechenzentren Kosten UND CO2.\n• Konkurrierend: Ein Ziel behindert das andere – maximaler Gewinn ist oft nicht nachhaltig, und Nachhaltigkeit kostet extra.\n• Neutral: Die Ziele beeinflussen sich nicht.\n• Hier: Gewinn +15 % und CO2 -50 % sind konkurrierend, weil das Wachstum laut Fall über eine höhere Produktionsmenge kommen soll.\nMerke: Die Lösung ist Effizienzsteigerung – bessere Prozesse, erneuerbare Energien, Abfallreduktion –, damit Gewinn und Nachhaltigkeit zusammenpassen.",
     "verweis": "Modul 07, Abschnitt 7.2 – Zielbeziehungen (komplementär, konkurrierend, neutral)"
   },
   {
     "id": "M07-606",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.02 Vision/Mission/Leitbild"
+    },
     "modul": "M07",
     "thema": "Unternehmensziele & Leitbild",
     "gebiet": "A5",
@@ -4661,6 +5364,11 @@
   {
     "id": "M07-607",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.02 3-Säulen-Modell"
+    },
     "modul": "M07",
     "thema": "Unternehmensziele & Leitbild",
     "gebiet": "A5",
@@ -4703,15 +5411,20 @@
   {
     "id": "M07-608",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.02 Leitbild"
+    },
     "modul": "M07",
     "thema": "Unternehmensziele & Leitbild",
     "gebiet": "A5",
     "typ": "freitext",
     "schwierigkeit": 3,
-    "frage": "Formulieren Sie für die Glückstadt Fischverarbeitung GmbH ein Unternehmensleitbild, das Vision, Mission und mindestens zwei konkrete Nachhaltigkeitsziele (eine ökologische, eine soziale) integriert.",
-    "musterloesung": "Leitbild: 'Die Glückstadt Fischverarbeitung GmbH verarbeitet Fisch aus regionaler und zertifizierter Fischerei zu Frischeprodukten für den Lebensmitteleinzelhandel im norddeutschen Raum (Mission). Wir arbeiten nach den Grundsätzen von Qualität, Rückverfolgbarkeit und Verantwortung gegenüber Mensch und Meer (Leitbild). Unsere Vision ist ein Betrieb, der hochwertige Lebensmittel herstellt, ohne die Bestände zu übernutzen, von denen er lebt (Vision). Konkret verpflichten wir uns: (1) Bis 2030 den Energie- und Wasserverbrauch je Tonne Fertigware um 30 % zu senken, durch Wärmerückgewinnung in der Kühlkette und geschlossene Wasserkreisläufe (ökologisches Ziel). (2) Die Ausbildungsquote auf 10 % zu erhöhen und jeder Beschäftigten mindestens 5 Weiterbildungstage im Jahr zu ermöglichen, auch in der Produktion (soziales Ziel).'",
-    "erklaerungKurz": "Leitbild verbindet Mission, Vision und Nachhaltigkeitsverpflichtungen mit messbaren Zielen.",
-    "erklaerungLang": "Ein gutes Leitbild ist kohärent: Mission konkret, Vision inspirierend, Werte gelebt.\n• Mission beantwortet, was wir für wen tun – und ist konkret.\n• Vision beantwortet, wohin wir gehen – und ist inspirierend.\n• Werte müssen gelebt werden, nicht nur aufgeschrieben.\n• Nachhaltigkeitsziele sollten alle drei Säulen abdecken; hier ökologisch (CO2) und sozial (Mitarbeiter).\n• Der ökologische Aspekt muss zum Betrieb passen: In der Lebensmittelverarbeitung sind das Energie, Wasser und Herkunft der Rohware – nicht allgemeine Digitalisierungsziele.\n• Der soziale Aspekt zeigt den Mitarbeiter-Fokus: Bindung und Kompetenz.\nMerke: Ein Leitbild ist nicht nur Marketing, sondern Verhaltenskompass für Entscheidungen.",
+    "frage": "Formulieren Sie für die Glückstadt Fischverarbeitung GmbH Mission, Vision und Leitbild sowie mindestens zwei konkrete Nachhaltigkeitsziele (ein ökologisches, ein soziales).",
+    "musterloesung": "Mission: 'Die Glückstadt Fischverarbeitung GmbH verarbeitet Fisch aus regionaler und zertifizierter Fischerei zu Frischeprodukten für den Lebensmitteleinzelhandel im norddeutschen Raum.' Vision: 'Wir wollen ein Betrieb sein, der hochwertige Lebensmittel herstellt, ohne die Bestände zu übernutzen, von denen er lebt.' Leitbild: 'Wir arbeiten nach den Grundsätzen von Qualität, Rückverfolgbarkeit und Verantwortung gegenüber Mensch und Meer.' Konkrete Nachhaltigkeitsziele: (1) Bis 2030 den Energie- und Wasserverbrauch je Tonne Fertigware um 30 % senken, durch Wärmerückgewinnung in der Kühlkette und geschlossene Wasserkreisläufe (ökologisches Ziel). (2) Die Ausbildungsquote auf 10 % erhöhen und jeder Beschäftigten mindestens 5 Weiterbildungstage im Jahr ermöglichen, auch in der Produktion (soziales Ziel).",
+    "erklaerungKurz": "Mission, Vision und Leitbild sind drei Ebenen: was wir tun, wohin wir wollen, nach welchen Grundsätzen. Messbare Nachhaltigkeitsziele machen sie prüfbar.",
+    "erklaerungLang": "Mission, Vision und Leitbild sind drei Ebenen, die zusammenpassen müssen: Mission konkret, Vision inspirierend, Leitbild mit gelebten Werten.\n• Mission beantwortet, was wir für wen tun – und ist konkret.\n• Vision beantwortet, wohin wir gehen – und ist inspirierend.\n• Das Leitbild nennt Werte und Grundsätze – sie müssen gelebt werden, nicht nur aufgeschrieben.\n• Nachhaltigkeitsziele sollten alle drei Säulen abdecken; hier ökologisch (Energie und Wasser) und sozial (Ausbildung und Weiterbildung).\n• Der ökologische Aspekt muss zum Betrieb passen: In der Lebensmittelverarbeitung sind das Energie, Wasser und Herkunft der Rohware – nicht allgemeine Digitalisierungsziele.\n• Der soziale Aspekt zeigt den Mitarbeiter-Fokus: Bindung und Kompetenz.\nMerke: Ein Leitbild ist nicht nur Marketing, sondern Verhaltenskompass für Entscheidungen.",
     "verweis": "Modul 07, Abschnitt 7.2 – Leitbild und Nachhaltigkeitsziele",
     "schluesselbegriffe": {
       "pflicht": [
@@ -4744,6 +5457,11 @@
   {
     "id": "M07-700",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.06 Abnahme"
+    },
     "modul": "M07",
     "thema": "Abnahme & Übergabe",
     "gebiet": "A4",
@@ -4764,7 +5482,7 @@
       2
     ],
     "erklaerungKurz": "Die Abnahme bestätigt die im Wesentlichen vertragsgemäße Leistung, setzt die Verjährungsfrist für Mängelansprüche in Gang und wird protokolliert.",
-    "erklaerungLang": "Die Abnahme ist der zentrale Punkt im Werkvertrag – mit weitreichenden Rechtsfolgen.\n• Der Auftraggeber erklärt damit, dass die Leistung im Wesentlichen so erbracht wurde wie vereinbart („Mit der Abnahme erklärt der Auftraggeber …“).\n• Daran hängen mehrere Rechtsfolgen, unter anderem der Beginn der Verjährungsfrist für Mängelansprüche („Mit der Abnahme beginnt die Verjährungsfrist …“).\n• Weil das so weitreichend ist, werden festgestellte Mängel im Abnahmeprotokoll festgehalten („Festgestellte Mängel werden im Abnahmeprotokoll festgehalten …“) – dieses Protokoll ist ein wichtiges Beweismittel.\n• Warum „Nach der Abnahme entfällt jede Verantwortung …“ nicht stimmt: Die Verantwortung endet mit der Abnahme gerade nicht; für Mängel haftet der Auftragnehmer während der Verjährungsfrist weiter.\n• Warum „Die Abnahme ist nur dann wirksam …“ nicht stimmt: Auch eine Leistung mit unwesentlichen Mängeln kann abgenommen werden – die Mängel werden dann im Protokoll vorbehalten.\n• Warum „Ein Abnahmeprotokoll ist rechtlich bedeutungslos und …“ nicht stimmt: Das Protokoll ist alles andere als bedeutungslos – es dokumentiert Zeitpunkt und Zustand der Leistung.\nMerke: Abnahme heißt nicht Haftungsende.",
+    "erklaerungLang": "Die Abnahme ist der zentrale Punkt im Werkvertrag – mit weitreichenden Rechtsfolgen.\n• Der Auftraggeber erklärt damit, dass die Leistung im Wesentlichen so erbracht wurde wie vereinbart („Mit der Abnahme erklärt der Auftraggeber …“).\n• Daran hängen mehrere Rechtsfolgen, unter anderem der Beginn der Verjährungsfrist für Mängelansprüche („Mit der Abnahme beginnt die Verjährungsfrist …“).\n• Weil das so weitreichend ist, werden festgestellte Mängel im Abnahmeprotokoll festgehalten („Festgestellte Mängel werden im Abnahmeprotokoll festgehalten …“) – dieses Protokoll ist ein wichtiges Beweismittel.\n• Warum „Nach der Abnahme entfällt jede Verantwortung …“ nicht stimmt: Die Verantwortung endet mit der Abnahme gerade nicht; für Mängel haftet der Auftragnehmer während der Verjährungsfrist weiter.\n• Warum „Die Abnahme ist nur dann wirksam …“ nicht stimmt: Auch eine Leistung mit unwesentlichen Mängeln kann abgenommen werden – die Mängel werden dann im Protokoll vorbehalten.\n• Warum „Das Abnahmeprotokoll ersetzt den Werkvertrag …“ nicht stimmt: Das Protokoll hält Zeitpunkt, Zustand und Mängel fest – es ersetzt nicht den Vertrag, der Umfang und Vergütung regelt.\nMerke: Abnahme heißt nicht Haftungsende.",
     "verweis": "Modul 07, Abschnitt 7.6 – Rechtliche Bedeutung des Abnahmeprotokolls",
     "distraktorErklaerungen": [
       "",
@@ -4778,6 +5496,11 @@
   {
     "id": "M07-701",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Organigramm"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -4818,6 +5541,11 @@
   {
     "id": "M07-702",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Mängelrüge § 377 HGB"
+    },
     "modul": "M07",
     "thema": "Vertragsstörungen & Mängel",
     "gebiet": "A5",
@@ -4838,6 +5566,11 @@
   {
     "id": "M07-703",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA"
+    },
     "modul": "M07",
     "thema": "SLA & Servicevertrag",
     "gebiet": "A5",
@@ -4859,7 +5592,7 @@
       4
     ],
     "erklaerungKurz": "Ein SLA regelt messbare Servicequalität: Verfügbarkeit, Reaktions- und Wiederherstellungszeiten, Servicezeiten/Wartungsfenster und Sanktionen bei Nichteinhaltung.",
-    "erklaerungLang": "Ein Service Level Agreement definiert die zugesicherte Dienstgüte messbar und überprüfbar (SLA = Service Level Agreement).\n• Die Verfügbarkeit, z. B. 99,5 % pro Monat.\n• Reaktions- und Wiederherstellungszeiten abhängig von der Störungspriorität.\n• Servicezeiten, z. B. Mo–Fr 7–19 Uhr, sowie geplante Wartungsfenster.\n• Vertragsstrafen (Pönalen) geben den Zusagen Gewicht.\n• Der Quellcode der Software gehört nicht ins SLA – er ist Eigentum des Herstellers.\n• Private Kontaktdaten von Mitarbeitern haben dort ebenfalls nichts zu suchen; vereinbart werden stattdessen offizielle Eskalationskontakte.\nMerke: Ins SLA gehört, was messbar zugesichert werden kann – sonst nichts.",
+    "erklaerungLang": "Ein Service Level Agreement definiert die zugesicherte Dienstgüte messbar und überprüfbar (SLA = Service Level Agreement).\n• Die Verfügbarkeit, z. B. 99,5 % pro Monat.\n• Reaktions- und Wiederherstellungszeiten abhängig von der Störungspriorität.\n• Servicezeiten, z. B. Mo–Fr 7–19 Uhr, sowie geplante Wartungsfenster.\n• Vertragsstrafen (Pönalen) geben den Zusagen Gewicht.\n• Der Quellcode der Software gehört nicht ins SLA – er ist Eigentum des Herstellers.\n• Eine Übereignung der Server gehört ebenfalls nicht hinein – das SLA regelt die Servicegüte, keinen Eigentumsübergang.\nMerke: Ins SLA gehört, was messbar zugesichert werden kann – sonst nichts.",
     "verweis": "Modul 07, Abschnitt 7.1 – SLA & Servicevertrag",
     "distraktorErklaerungen": [
       "",
@@ -4873,6 +5606,11 @@
   {
     "id": "M07-704",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.02 Leitbild/Ziele"
+    },
     "modul": "M07",
     "thema": "Unternehmensziele & Leitbild",
     "gebiet": "A5",
@@ -4907,6 +5645,11 @@
   {
     "id": "M07-705",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.01 Mängelrechte Werkvertrag"
+    },
     "modul": "M07",
     "thema": "Vertragsstörungen & Mängel",
     "gebiet": "A5",
@@ -4941,6 +5684,11 @@
   {
     "id": "M07-706",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Aufbauorganisation/Vollmachten"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -4975,6 +5723,11 @@
   {
     "id": "M07-707",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Matrixorganisation"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -5001,6 +5754,11 @@
   {
     "id": "M07-708",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Matrixorganisation"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -5033,6 +5791,11 @@
   {
     "id": "M07-709",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.04 Mehrlinie/Matrix"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -5059,6 +5822,11 @@
   {
     "id": "M07-710",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.04 Prokura"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -5085,6 +5853,11 @@
   {
     "id": "M07-711",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.04 Prokura Umfang"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -5111,6 +5884,11 @@
   {
     "id": "M07-712",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.04 Prokura"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -5143,6 +5921,11 @@
   {
     "id": "M07-713",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.04 Handlungsvollmacht"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -5169,6 +5952,11 @@
   {
     "id": "M07-714",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 1,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.04 Handlungsvollmacht"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -5204,6 +5992,11 @@
   {
     "id": "M07-715",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.04 Prokura/Handlungsvollmacht"
+    },
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
@@ -5230,6 +6023,11 @@
   {
     "id": "M07-716",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Mietvertrag"
+    },
     "modul": "M07",
     "thema": "Vertragsarten",
     "gebiet": "A5",
@@ -5256,6 +6054,11 @@
   {
     "id": "M07-717",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Mietvertrag"
+    },
     "modul": "M07",
     "thema": "Vertragsarten",
     "gebiet": "A5",
@@ -5282,6 +6085,11 @@
   {
     "id": "M07-718",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Miete/Mietkauf/Leasing"
+    },
     "modul": "M07",
     "thema": "Vertragsarten",
     "gebiet": "A5",
@@ -5314,12 +6122,17 @@
   {
     "id": "M07-921",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Nachkalkulation"
+    },
     "modul": "M07",
     "thema": "Soll-Ist & Nachkalkulation",
     "gebiet": "A5",
     "typ": "kalkulation",
     "schwierigkeit": 2,
-    "frage": "Vervollständige die Nachkalkulation eines Projekts. Berechne die Abweichung und die Nachkalkulationsquote.",
+    "frage": "Vervollständige die Nachkalkulation eines Projekts. Berechne die Abweichung und den Kostenerreichungsgrad.",
     "kopf": [
       "Position",
       "Wert"
@@ -5354,7 +6167,7 @@
       ],
       [
         {
-          "v": "Nachkalkulationsquote (%)"
+          "v": "Kostenerreichungsgrad (%)"
         },
         {
           "loesung": [
@@ -5364,19 +6177,24 @@
         }
       ]
     ],
-    "erklaerungKurz": "Abweichung = Ist − Soll = 55.000 − 50.000 = 5.000 EUR. Quote = Ist ÷ Soll × 100 = 55.000 ÷ 50.000 × 100 = 110 %.",
-    "erklaerungLang": "Die Nachkalkulation vergleicht geplante (Soll) und tatsächliche (Ist) Kosten.\n• Absolute Abweichung: 55.000 − 50.000 = 5.000 EUR Mehrkosten.\n• Nachkalkulationsquote: (Ist ÷ Soll) × 100 = (55.000 ÷ 50.000) × 100 = 110 %.\n• Ein Wert über 100 % bedeutet, dass das Projekt teurer war als geplant – hier 10 % über Budget.\nMerke: Das ist Anlass für eine Abweichungsanalyse und Lessons Learned.",
+    "erklaerungKurz": "Abweichung = Ist − Soll = 55.000 − 50.000 = 5.000 EUR. Kostenerreichungsgrad = Ist ÷ Soll × 100 = 55.000 ÷ 50.000 × 100 = 110 %.",
+    "erklaerungLang": "Die Nachkalkulation vergleicht geplante (Soll) und tatsächliche (Ist) Kosten.\n• Absolute Abweichung: 55.000 − 50.000 = 5.000 EUR Mehrkosten.\n• Kostenerreichungsgrad: (Ist ÷ Soll) × 100 = (55.000 ÷ 50.000) × 100 = 110 %.\n• Ein Wert über 100 % bedeutet, dass das Projekt teurer war als geplant – hier 10 % über Budget.\nMerke: Das ist Anlass für eine Abweichungsanalyse und Lessons Learned.",
     "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation und Soll-Ist-Vergleich"
   },
   {
     "id": "M07-922",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Nachkalkulation"
+    },
     "modul": "M07",
     "thema": "Soll-Ist & Nachkalkulation",
     "gebiet": "A5",
     "typ": "kalkulation",
     "schwierigkeit": 2,
-    "frage": "Vervollständige die Nachkalkulation. Berechne die Abweichung und die Nachkalkulationsquote.",
+    "frage": "Vervollständige die Nachkalkulation. Berechne die Abweichung und den Kostenerreichungsgrad.",
     "kopf": [
       "Position",
       "Wert"
@@ -5411,7 +6229,7 @@
       ],
       [
         {
-          "v": "Nachkalkulationsquote (%)"
+          "v": "Kostenerreichungsgrad (%)"
         },
         {
           "loesung": [
@@ -5421,13 +6239,18 @@
         }
       ]
     ],
-    "erklaerungKurz": "Abweichung = Ist − Soll = 63.000 − 60.000 = 3.000 EUR. Quote = 63.000 ÷ 60.000 × 100 = 105 %.",
-    "erklaerungLang": "Die Nachkalkulation vergleicht geplante (Soll) und tatsächliche (Ist) Kosten.\n• Abweichung = 63.000 − 60.000 = 3.000 EUR Mehrkosten.\n• Nachkalkulationsquote = (Ist ÷ Soll) × 100 = (63.000 ÷ 60.000) × 100 = 105 %.\n• Ein Wert über 100 % zeigt eine Budgetüberschreitung – hier 5 %.\nMerke: Das ist Anlass für eine Abweichungsanalyse.",
+    "erklaerungKurz": "Abweichung = Ist − Soll = 63.000 − 60.000 = 3.000 EUR. Kostenerreichungsgrad = 63.000 ÷ 60.000 × 100 = 105 %.",
+    "erklaerungLang": "Die Nachkalkulation vergleicht geplante (Soll) und tatsächliche (Ist) Kosten.\n• Abweichung = 63.000 − 60.000 = 3.000 EUR Mehrkosten.\n• Kostenerreichungsgrad = (Ist ÷ Soll) × 100 = (63.000 ÷ 60.000) × 100 = 105 %.\n• Ein Wert über 100 % zeigt eine Budgetüberschreitung – hier 5 %.\nMerke: Das ist Anlass für eine Abweichungsanalyse.",
     "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation und Soll-Ist-Vergleich"
   },
   {
     "id": "M07-940",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Soll-Ist"
+    },
     "modul": "M07",
     "thema": "Soll-Ist & Nachkalkulation",
     "gebiet": "A5",
@@ -5525,6 +6348,11 @@
   {
     "id": "M07-941",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Abweichungsanalyse"
+    },
     "modul": "M07",
     "thema": "Soll-Ist & Nachkalkulation",
     "gebiet": "A5",
@@ -5585,6 +6413,11 @@
   {
     "id": "M07-942",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Nachkalkulation"
+    },
     "modul": "M07",
     "thema": "Soll-Ist & Nachkalkulation",
     "gebiet": "A5",
@@ -5660,6 +6493,11 @@
   {
     "id": "M07-950",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.03 Ticketsystem"
+    },
     "modul": "M07",
     "thema": "SLA & Servicevertrag",
     "gebiet": "A5",
@@ -5694,11 +6532,16 @@
     ],
     "erklaerungKurz": "Auswirkung liest man an der Zahl der Betroffenen ab (500 gegen 1), Dringlichkeit an der verbleibenden Zeit (fünf Minuten Ausfall gegen vier Wochen bis zum Quartalsabschluss).",
     "erklaerungLang": "Die Priorisierungs-Matrix aus dem Service-Management kombiniert Auswirkung und Dringlichkeit zur Priorität.\n• Die Auswirkung ergibt sich aus der Reichweite: 500 Nutzer gegenüber einer Person oder einem viermal monatlich genutzten Tool.\n• Die Dringlichkeit ergibt sich aus dem Zeitfenster: fünf Minuten laufender Ausfall mit 30 Minuten SLA-Reaktionszeit gegenüber einer Frist in vier Wochen (SLA = Service Level Agreement).\n• Der E-Mail-Ausfall ist groß und akut und hat damit höchste Priorität – hier läuft zusätzlich eine vertragliche Frist.\n• Der Berichtsfehler betrifft ebenso viele Menschen, hat aber vier Wochen Vorlauf und wird geplant behoben.\n• Der Laptop der Geschäftsführerin ist der Fall, an dem sich die Disziplin zeigt: Die Auswirkung ist gering, weil 499 andere Arbeitsplätze laufen, die Dringlichkeit hoch. Er wird schnell gelöst, verdrängt aber nicht den E-Mail-Ausfall.\n• Die zu schmale Namensspalte in einem 4-mal monatlich genutzten Tool ist beides nicht und läuft in der Standardbearbeitung.\nMerke: Hierarchie ist kein Priorisierungskriterium.",
-    "verweis": "Modul 07, Abschnitt 7.1 – Serviceverträge – SLA und Ticket-Priorisierung (Auswirkung × Dringlichkeit)"
+    "verweis": "Modul 07, Abschnitt 7.1 – Serviceverträge und SLA; Ticket-Priorisierung (Auswirkung × Dringlichkeit) siehe Modul 01, Abschnitt 1.3"
   },
   {
     "id": "M07-960",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Vertragsarten"
+    },
     "modul": "M07",
     "thema": "Vertragsarten",
     "gebiet": "A5",
