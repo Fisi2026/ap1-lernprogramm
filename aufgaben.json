@@ -3,9 +3,9 @@
  "aufgaben": [
   {
    "id": "A33",
-   "titel": "Q5 Qualitaetsrunde M07 (179 Fragen) nach E083/E084/E087 wie M01/M02/M05/M08 – Teil 1 + 2a (001–112, 62 Fragen: 50 B, 12 Ä) stehen in `docs/befunde/QUALITAET_M07.md`; Teil 2b (Index 62–178 = M07-113 … M07-960, 117 Fragen, in 2–3 Sitzungen à ~40; Ausgabe `node _to_delete/helfer/m07dump.js 62 102 > datei`, dann Read) lesen und in dieselbe Tabelle, Bildfragen rendern, Fehlerklassen 1–7 aus „Stand Teil 1/2a“ poolweit nachscannen (beide Schreibweisen), Loeschliste/Aenderungen per AskUserQuestion vorlegen (inkl. Lesart „> 100 % = Verlust“ fuer Kurs 7.7 Z. 1044/1052 und M07-010), dann umsetzen (danach M06, M04, M03 – dort auch M03-743 „FK03“ und M03-314 „kontrollrechnung“); Nebenbefund aus Q4: FALL-04-t3/t4/t5 verweisen auf falsche Abschnitte (1.3 „Risikomanagement“, 1.2 „Vorgehensmodelle“, 1.2 „SMART-Ziele“) – richtigstellen",
+   "titel": "Q5 Qualitaetsrunde M07 (179 Fragen) nach E083/E084/E087 wie M01/M02/M05/M08 – Teil 1, 2a, 2b1 (001–304, 102 Fragen: 75 B, 27 Ä) stehen in `docs/befunde/QUALITAET_M07.md`; Teil 2b2 (Index 102–178 = M07-305 … M07-960, 77 Fragen, in 2 Sitzungen à ~40; Ausgabe `node _to_delete/helfer/m07dump.js 102 122 > datei`, dann Read; Bildfragen ueber Browser rendern, cairosvg fehlt – Weg in „Stand Teil 2b1“) lesen und in dieselbe Tabelle, Fehlerklassen 1–10 aus „Stand Teil 1/2a/2b1“ poolweit nachscannen (beide Schreibweisen), Loeschliste/Aenderungen per AskUserQuestion vorlegen (inkl. Lesart „> 100 % = Verlust“ fuer Kurs 7.7 Z. 1044/1052 und M07-010), dann umsetzen (danach M06, M04, M03 – dort auch M03-743 „FK03“ und M03-314 „kontrollrechnung“); Nebenbefund aus Q4: FALL-04-t3/t4/t5 verweisen auf falsche Abschnitte (1.3 „Risikomanagement“, 1.2 „Vorgehensmodelle“, 1.2 „SMART-Ziele“) – richtigstellen",
    "status": "offen",
-   "beleg": "BUILD_LOG 331, 332"
+   "beleg": "BUILD_LOG 331, 332, 333, 334"
   },
   {
    "id": "A26",

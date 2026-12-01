@@ -100,6 +100,46 @@ Spalten: E1/E2 = Ebel AP1/AP2 · V = Vorschlag (B behalten, Ä ändern, L lösch
 | M07-110 | 3 | 0 | – | – | B | T1-07.04 Vollmachten | sauber |
 | M07-111 | 3 | 0 | – | – | B | T1-07.02 Zielbeziehungen | Leistung vs. Energie als konkurrierend vertretbar, Erklärung nennt Ausweg, sauber |
 | M07-112 | 3 | 1 | – | – | B | T1-07.05 Multiplikator | sauber |
+| M07-113 | 3 | 2 | – | – | B | T1-07.07 Wartungsvertrag | Kurs 7.7 „Wartungsverträge“, sauber („Verfügbarkeits-Garantie“ ist Umgangssprache, kein Garantie-Fehler) |
+| M07-114 | 3 | 0 | – | – | Ä | T1-07.07 Cross-Selling | Inhalt wie Kurs 7.7. Tippfehler Distraktorerklärung 1 „anderesThema“ |
+| M07-115 | 3 | 1 | – | – | Ä | T1-07.07 Soll-Ist | 7/6 = +16,7 %, 48/50 = 96 %, −4 % nachgerechnet. erklaerungLang „weil der Kunde nicht erreichbar war“ gegen Fragetext „verspätete Anforderungen des Kunden“ → angleichen |
+| M07-116 | 3 | 0 | – | – | Ä | T1-07.02 Leitbild | **Neue Fehlerklasse 8:** Lösung „Vision, Werte, …“ und Erklärung „Vision: Wo wollen wir in 10 Jahren stehen?“ als Teil des Leitbilds – Kurs 7.2 trennt Mission/Vision/Leitbild ausdrücklich („oft vermischt“) → Option auf „Werte, Grundsätze, Kundenversprechen, messbare Ziele“ |
+| M07-117 | 3 | 2 | – | – | Ä | T1-07.04 Einliniensystem | Bild gerendert (Browser): GF → IT/Vertrieb/Buchhaltung → Admin/Support/Netzwerk, eindeutig Einlinie. erklaerungKurz/-Lang nennen „→ Mitarbeiter“ / „unter den drei Teams stehen die einzelnen Mitarbeiter“ – im Bild nicht vorhanden → streichen |
+| M07-118 | 3 | 0 | – | – | Ä | T1-07.01 Verzug | 4 × 500 = 2.000 €, Deckel 5 % = 4.000 € nachgerechnet. Lösung „Rücktritt wegen Verzug“ ohne Nachfrist, Erklärung nennt aber „Nacherfüllung mit Fristsetzung“ – **Nacherfüllung ist ein Mängelrecht, beim Verzug heißt es Nachfrist zur Leistung**; „Kündigung ist rechtlich ein Rücktritt“ zu pauschal → Option „Rücktritt nach erfolgloser Nachfrist“, Begriff korrigieren |
+| M07-200 | 3 | 0 | – | – | B | T1-07.03 Kundenvorgaben | vier Vorgaben wie Kurs 7.3, sauber |
+| M07-201 | 3 | 2 | – | – | B | T1-07.06 konkludente Abnahme | § 377 HGB richtig abgegrenzt, sauber |
+| M07-202 | 3 | 2 | – | – | Ä | T1-07.06 Abnahmefolgen | Lücken richtig. **Fehlerklasse 7:** Fragetext „verliert er insoweit seine Mängelrechte“, erklaerungKurz „gehen diese Mängelrechte verloren“ – Schadensersatz bleibt → „Nacherfüllung, Minderung und Rücktritt“ |
+| M07-203 | 3 | 1 | – | – | B | T1-07.05 Einführungsphasen | Reihenfolge wie Kurs-Praxisbeispiel 7.5, sauber (nicht mit dem ITIL-Changeprozess verwechseln – Verweistext „Change-Management-Phasen“ unscharf, kein Fehler) |
+| M07-204 | 3 | 0 | – | – | Ä | T1-07.05 Personentypen | **Neue Fehlerklasse 9:** Paar „Promotor (Unterstützer)“ – Kurs 7.5 führt Promotoren und Unterstützer als zwei Typen (fünf statt vier); Extra „gleichgültig, durch Information aktivieren“ liegt nah am Unterstützer. erklaerungLang ordnet 15/35/35/15 % der **Diffusionstheorie nach Rogers** zu – Rogers hat 2,5/13,5/34/34/16 % und andere Kategorien (Quelle erfunden) → Absatz streichen, Label „Promotor“; Grammatik „mahnt zur Bedacht“ |
+| M07-205 | 3 | 0 | – | – | B | T1-07.07 Up-/Cross-Selling | sauber |
+| M07-206 | 3 | 0 | – | – | B | T1-07.01/07.06 Vertragsstörungen | Extra = Lieferverzug, sauber |
+| M07-207 | 3 | 1 | – | – | Ä | T1-07.06 Minderlieferung | Einordnung richtig. erklaerungLang „Rechnung nur nach den Regeln der Minderung kürzen“ – laut Fragetext sind nur 80 Lizenzen berechnet, es gibt nichts zu kürzen → Satz streichen |
+| M07-208 | 3 | 1 | – | – | B | T1-07.06 Falschlieferung | sauber |
+| M07-209 | 3 | 1 | – | – | B | T1-07.06 Schlechtleistung | wie Kurs-Beispiel, sauber |
+| M07-210 | 3 | 1 | – | – | B | T1-07.01 Rechte | Rangfolge in der Erklärung, sauber |
+| M07-211 | 3 | 0 | – | – | B | T1-07.01 Lieferverzug | sauber |
+| M07-212 | 3 | 0 | – | – | B | T1-07.01 Zahlungsverzug | sauber |
+| M07-213 | 3 | 0 | – | – | B | T1-07.06 Nicht-Leistung | sauber |
+| M07-214 | 3 | 1 | – | – | B | T1-07.06 Mängelarten | sauber |
+| M07-215 | 3 | 1 | – | – | B | T1-07.06 Falschlieferung | Pflichtbegriffe kursnah, sauber |
+| M07-216 | 3 | 0 | – | – | B | T1-07.03 Kundenvorgaben | RZ-Standort = technische Voraussetzung wie Kurs 7.3, sauber |
+| M07-217 | 3 | 2 | – | – | Ä | T1-07.06 Abnahme | **Fehlerklasse 7:** Aussage 4 (wahr) „verliert dafür seine Mängelrechte“ – Erklärung sagt richtig „Nacherfüllung, Minderung und Rücktritt“ → Aussage angleichen |
+| M07-218 | 3 | 1 | – | – | B | T1-07.06 Dokumente | sauber |
+| M07-219 | 3 | 2 | – | – | B | T1-07.06 Abnahmeformen | Kreuztabelle eindeutig, sauber |
+| M07-220 | 3 | 2 | – | – | B | T1-07.06 Abnahmeprotokoll | Erklärung präzise (§ 640 Abs. 3), sauber |
+| M07-221 | 3 | 0 | – | – | B | T1-07.06 Einweisung | sauber |
+| M07-222 | 3 | 0 | – | – | Ä | T1-07.05 Personentypen | Lösung richtig. **Fehlerklasse 9:** „Der Katalog verlangt, die **vier** Typen …“ – Katalog Z. ~1005 nennt Ursachen, keine Typen; Kurs 7.5 hat fünf → Satz neu fassen; Grammatik „mahnt zur Bedacht“ (feedback1, Erklärung) |
+| M07-223 | 3 | 2 | – | – | Ä | T1-07.06 Vorbehalt | **Fehlerklasse 7:** Schritt-2-Lösung „verliert … ihre Mängelrechte“ – Erklärung präzise → Option angleichen |
+| M07-224 | 3 | 2 | – | – | B | T1-07.06 Abnahmeformen | sauber |
+| M07-225 | 3 | 1 | – | – | B | T1-07.05 Kompetenzverlust | sauber |
+| M07-226 | 3 | 1 | – | – | B | T1-07.05 Widerstandsursachen | Paare wie Kurs 7.5, sauber |
+| M07-227 | 3 | 1 | – | – | B | T1-07.05 Widerstandsursachen | sauber |
+| M07-228 | 3 | 0 | – | – | B | T1-07.05 Motivierte Herangehensweise | sauber |
+| M07-229 | 3 | 0 | – | – | B | T1-07.05 Motivierte Herangehensweise | sauber |
+| M07-301 | 3 | 0 | – | – | Ä | T1-07.01 Kauf/Lizenz | **Fehlerklasse 5 (mehrdeutig):** „20 lizenzierte Kopien“ + „Eigentum geht über“ – nach Kurs 7.1 ist Software-Überlassung ein Lizenzvertrag (Eigentum bleibt beim Lizenzgeber); Lösung „Kauf“ nur durch die künstliche Eigentumsangabe → Fall als „Standardsoftware auf Dauer gegen Einmalzahlung (wie Kauf behandelt)“ fassen oder Hardware-Kauf |
+| M07-302 | 3 | 2 | – | – | Ä | T1-07.01 Servicevertrag/SLA | **Fehlerklasse 1 bestätigt:** Merke „Fällt die Verfügbarkeit unter 99,5 %, hat der Kunde Anspruch auf Kompensation“ ohne vereinbarte Pönale → „sofern eine Pönale vereinbart ist“; erklaerungLang „Garantie: SLA“ gegen Kurs-Begriff Garantie (freiwillige Herstellerzusage) → „Zusage“ |
+| M07-303 | 3 | 1 | – | – | Ä | T1-07.06 Falschlieferung | Einordnung vertretbar (anderes Produkt). Merke „schwerwiegender als Schlechtleistung“ – Rechtsfolgen gleich (Nacherfüllung zuerst, Kurs 7.1) → streichen; „zurückweisen und … Rücktritt verlangen“ ohne Nachfrist gegen Rangfolge Kurs 7.1 → „nach erfolgloser Nachfrist“; „Klienten-PCs“ → „Client-PCs“ |
+| M07-304 | 3 | 2 | – | – | Ä | T1-07.01 Mängelrechte | Lücken richtig. Tippfehler im Verweis „Mängelansprücheen“ |
 <!-- BEWERTUNG-ENDE -->
 
 ## Stand Teil 1 (22 Fragen)
@@ -126,3 +166,17 @@ Spalten: E1/E2 = Ebel AP1/AP2 · V = Vorschlag (B behalten, Ä ändern, L lösch
      Regex `Gewährleistung.{0,80}zwingend|zwingend.{0,60}Gewährleistung|ZWINGEND` trifft **002, 105**; **106** nur über die
      zweite Schreibweise (Paar-Grenze im JSON) – beim Poolweit-Scan beide Schreibweisen fahren.
   7. **neu (Kandidat):** § 640 Abs. 3 BGB pauschal als „alle Ansprüche verloren“ (039) – Schadensersatz bleibt; Teil 2b mitlesen.
+
+## Stand Teil 2b1 (01.12.2026, gmail, Opus – 40 Fragen, Index 62–101 = M07-113 … M07-304)
+
+- **40 gelesen: 25 B, 15 Ä, 0 L.** Gesamt bisher **102 von 179: 75 B, 27 Ä, 0 L** (aus der Tabelle gezählt, `awk -F'|' '/^\| M07-/{c[$7]++}'`).
+- **Offen: Index 102–178 = M07-305 … M07-960, 77 Fragen** (Hook-Schwelle Start+140k; Ausgabe 102–122 lag schon bereit, ungelesen).
+- **Bildfrage M07-117 gerendert:** `tools/svg_bilder.py` braucht `cairosvg` (fehlt auf dem PC: `ModuleNotFoundError`). Ersatzweg: SVG per
+  `pool_laden.js` in eine HTML-Datei im Scratchpad (mit `<meta charset="utf-8">`!), `python3 -m http.server` auf 127.0.0.1, im eingebauten Browser ansehen
+  (`file://` zeigt nur eine statische Ansicht ohne Screenshot).
+- **Fehlerklassen, neu oder bestätigt:**
+  1. bestätigt an **302** (Merke „Anspruch auf Kompensation“); 308, 310 in Teil 2b2 lesen.
+  7. bestätigt: § 640 Abs. 3 pauschal „Mängelrechte verloren“ in **202, 217, 223** (Erklärungen dort meist präzise – nur Fragetext/Option angleichen); 220 sauber.
+  8. **neu:** Vision als Teil des Leitbilds (**116**) gegen Kurs 7.2 (Mission/Vision/Leitbild getrennt) – poolweit `Leitbild.{0,80}Vision|Vision.{0,80}Leitbild` scannen.
+  9. **neu:** Personentypen „vier“ bzw. „Promotor (Unterstützer)“ gegen Kurs 7.5 (fünf Typen) und erfundene Rogers-Prozente (**204, 222**) – poolweit `Rogers|vier Typen|Promotor \(Unterst` scannen.
+  10. **neu (Kandidat):** Verzug ↔ Mängelrecht vermischt („Nacherfüllung“ beim Verzug, Rücktritt ohne Nachfrist: **118, 303**) – Teil 2b2 mitlesen.
