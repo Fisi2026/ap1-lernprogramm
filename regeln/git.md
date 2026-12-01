@@ -133,3 +133,17 @@ getrennten Dateien (Pool ↔ Kursdatei/Spickzettel ↔ Werkzeug/Doku). Jeder abt
 `git cherry-pick -n`, fährt EIN volles `check.sh`, EINEN Commit über `gitc.sh`, EINEN Push. `BUILD_LOG.md`, `aufgaben.json` und
 `pool/*.json` schreibt nur die Leitung. Jeder Brief an eine Folgesitzung gibt die Regel weiter. Nicht fragen, nicht ankündigen;
 Ausnahme nur bei einer nicht teilbaren Etappe (kurz begründen).
+
+### 01.12.2026 – Nur der Orchestrator startet Sitzungen; fertige Unterchats archiviert er (Plugin fisi 1.3.21)
+⛔ **Beleg:** A44 lief über die Kette Teil 2 → 3 → 4, weil Unterchats an der Schwelle selbst neue Sitzungen starteten; Kurs 03 wurde
+doppelt umgesetzt (`3685d0e` und `a3279f1`), und eine Nachricht zwischen zwei Unterchats sperrte der Auto-Modus. Nutzer, 01.12.2026:
+„für die zukunft bitte untechats starten keine eigenen chats alles läuft über dich als orchestrator“ und „falls möglich das auch immer
+machen wenn ein chat von den unterchats komplett fertig ist danach archivieren“. Bis dahin stand das nur in der gmail-Konto-Erinnerung –
+web.de sah es nicht.
+►► **Regel (steht im Skill `fisi-lernapp`, Block „Orchestrator“; Verweis in `fisi:agenten-orchestrierung`):** Nur die Sitzung, mit der
+der Nutzer spricht, startet Sitzungen, teilt auf und stimmt Zweige ab. Unterchats rufen nie `start_session`/`hand_off_to_session` auf –
+auch nicht an der Schwelle oder für Parallelteile; stattdessen Übergabe-Notiz, `SendMessage` an den Orchestrator, Zug beenden. Jeder Brief
+trägt die Regel und die Orchestrator-ID. Einzige Ausnahme: der Orchestrator selbst an der Schwelle übergibt an EINE neue
+Orchestrator-Sitzung. Fertige Unter-Sitzungen (PR gemergt, Zweig übernommen, sauber übergeben) archiviert der Orchestrator sofort mit
+`archive_session`; „Auto-Archiv bei PR-Schluss“ ist seit 01.12. in der App an. Die Regel „Parallel arbeiten = Standard“ (1.3.20) bleibt:
+zerlegen und starten macht der Orchestrator, die Leitung übernimmt die Zweige und pusht.

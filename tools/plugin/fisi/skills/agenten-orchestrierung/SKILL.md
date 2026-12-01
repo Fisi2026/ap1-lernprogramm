@@ -23,7 +23,9 @@ Der Hauptchat macht Briefing, Integration, fachliche Prüfung, Tests, Commit und
   auf dieselben Limits (5h/7T) wie der Hauptchat. Grundlast je Agent rund 55 000–85 000 Tokens, auch ohne Werkzeugaufruf
   (Messwerte: `TASKLIST.md` 0).
 - **Abgrenzung:** Parallele *Sitzungen* (eigene Worktrees, eigene Zweige) sind keine Subagenten – sie sind Standard
-  jeder Etappe und stehen in `fisi:fisi-lernapp` („Parallel arbeiten = Standard“).
+  jeder Etappe und stehen in `fisi:fisi-lernapp` („Parallel arbeiten = Standard“). Sitzungen startet und archiviert NUR der
+  Orchestrator (`fisi:fisi-lernapp`, Block „Orchestrator“, Nutzer-Entscheid 01.12.2026); ein Unterchat startet keine Sitzung,
+  Subagenten darf er nach diesem Skill nutzen.
 - **Ab 80 % Wochenlimit vor jedem Agenten fragen** – mit geschätztem Verbrauch und der Uhrzeit der letzten Verbrauchsmessung.
 
 ## Welcher Agent – feste Projekt-Agenten zuerst
