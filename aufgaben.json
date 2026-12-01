@@ -10,20 +10,26 @@
   {
    "id": "A48",
    "titel": "`.tooling` unvollständig: `.tooling/node_modules/jscpd/bin/jscpd` fehlt, `bash tools/einrichten.sh --pruefen` meldet `.tooling` OFFEN (jsdom/ajv/axe laden) – Ursache messen und beheben",
-   "status": "offen",
-   "beleg": "BUILD_LOG 345"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 347 (Einstieg jscpd 5 = run-jscpd.js, einrichten.sh angepasst; --pruefen: .tooling OK)"
   },
   {
    "id": "A47",
    "titel": "Live-Beleg v2.14.7 (M03-Umsetzung) im eingebauten Browser in den nächsten Commit übernehmen; doppelten Kurs-Zweig `claude/jolly-ellis-63918b` (a3279f1, nicht übernommen) und Zweig `claude/a44-kurs03-af3710` samt Worktrees aufräumen",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 347 (live index-B4_q1pda.js, Cache ap1-app-2.14.7-cc270482; beide Zweige gab es nicht mehr, 6 lokale Restzweige gelöscht)"
+  },
+  {
+   "id": "A50",
+   "titel": "Restordner unter `.claude/worktrees/` ohne registrierten Worktree prüfen und mit dem Nutzer löschen: `jolly-ellis-63918b` (nur `neu/`, Rest des Doppel-Kurses a3279f1), `eager-mendeleev-968394` (leer); `Buch` ist ein eigenes Repo – nicht anfassen",
    "status": "offen",
-   "beleg": "BUILD_LOG 345"
+   "beleg": "BUILD_LOG 347"
   },
   {
    "id": "A46",
-   "titel": "Plugin fisi 1.3.21 (Parallel arbeiten = Standard + Orchestrator/Archivieren; 1.3.20 übersprungen) in BEIDEN Konten installieren (gmail und web.de), danach Skill-Prüfsummen gegen die Startausgabe und `tools/plugin/installiert.txt` im nächsten echten Commit nachziehen",
+   "titel": "Plugin fisi 1.3.21 (Parallel arbeiten = Standard + Orchestrator/Archivieren; 1.3.20 übersprungen) im Konto web.de installieren (gmail erledigt 01.12., Prüfsummen 8464fe15/7e4ac85b = Soll), danach `tools/plugin/installiert.txt` im nächsten echten Commit nachziehen",
    "status": "offen",
-   "beleg": "BUILD_LOG 346"
+   "beleg": "BUILD_LOG 346, 347"
   },
   {
    "id": "A45",
