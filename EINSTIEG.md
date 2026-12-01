@@ -16,12 +16,12 @@ naechsten Griff. Verbrauch: die `[limits]`-Zeilen des Plugin-Hooks (seit 12.10. 
 
 ## 2. Stand (aus START_PROMPT.md gezogen)
 
-**APP_VERSION 2.13.2 · app-sw ap1-app-2.13.2 · Pool 1487 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
-**LIVE beim Lerner: v2.13.2 · committet auf main: v2.13.2 · PUSH OFFEN**
+**APP_VERSION 2.14.4 · app-sw ap1-app-2.14.4 · Pool 1451 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
+**LIVE beim Lerner: v2.14.4 · committet auf main: v2.14.4 · PUSH DURCH**
 
 ## 3. Naechster Griff (letzter BUILD_LOG-Eintrag)
 
-**Damit offen:** ►► erster CI-Deploy mit Probelauf nach dem Merge von BUILD_LOG 320 pruefen (Job-Log: Version-ID, Rauchtest GRUEN, versions deploy, triggers deploy; live Cache = main) – Beleg in den naechsten Commit · naechtlichen Mutationslauf auf 5dbc51c pruefen (Schwelle 91, hochgerechnet ≈ 93,4 %) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · N42 B4 DORA (`tools/dora.py`, Sonnet; Plan in PLAN_NEUBAU N42) – B1/B2/B3-Rest erledigt (BUILD_LOG 320) · erste Sonnet-Etappe mit `/advisor opus` messen · Inhalt danach: AP1 komplett bis Fruehjahr 2027 · gmail auf fisi 1.3.19? (web.de gemessen 1.3.19, BUILD_LOG 318) – sha1 fisi-lernapp = 6cf5d763 pruefen, `tools/plugin/installiert.txt` nachziehen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
+**Damit offen:** Q6 M06 umsetzen (E089): alle 39 Ä aus `docs/befunde/QUALITAET_M06.md`, Kurs 06 (Widersprüche IDS/Port 443 und Passwort-Hash; Art. 12 Monatsfrist, Marktortprinzip; Strukturanalyse, ECDHE, präventiv/reaktiv, Incident-Response-Phasen, Passwort-Manager), Kurs 7.4 (Sparten, Prokura, § 54 Abs. 2 HGB), Release v2.14.5 – läuft in Sitzung „m06-umsetzung“ (danach Q7 M04, dann M03 – dort auch M03-743 „FK03“ und M03-314 „kontrollrechnung“) · Dependabot-PR #11 (jscpd 4.3.0 -> 5.4.3, Major) ist rot in `check.sh teil pruefung` – Ursache messen (Ratschen-Selbsttest jscpd), beheben oder schliessen; PR #10 (wrangler 4.168.0) ist gruen – uebernehmen · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
 
 ## 4. Die harten Grenzen der Bruecke
 

@@ -41,7 +41,7 @@ function kernFehler(q: Q, s: number): string {
     die Art des Werts (`liste`/`objekt`/`zahl`/`text`). Erst diese Feinheit macht die Menge scharf: ein Schema,
     das `gebiet` nur noch als Pflicht, nicht mehr als Enum prueft, verliert `*.gebiet:"x"`, nicht `*.gebiet:weg`. */
 /** Grundfelder, die bei JEDEM Typ gleich geprueft werden – in der Menge als `*.` zusammengefasst. */
-const GRUND = ["erklaerungLang", "gebiet", "id", "modul", "thema", "verweis", "rechner"];   // rechner: K3-E65 / P7, 24.11.2026
+const GRUND = ["erklaerungLang", "gebiet", "id", "modul", "thema", "verweis", "rechner", "wichtigkeit"];   // rechner: K3-E65 / P7, 24.11.2026; wichtigkeit: A27
 
 function wertArt(w: unknown): string {
   if (w === undefined) return "weg";
@@ -76,6 +76,11 @@ const NUR_SCHEMA = [
   "zuordnung.extra:\"\"", "zuordnung.extra:\"x\"", "zuordnung.extra:-1", "zuordnung.extra:0", "zuordnung.extra:[]",
   "zuordnung.extra:liste", "zuordnung.extra:null", "zuordnung.extra:true", "zuordnung.extra:{}",
   /* K3-E65 / P7 (24.11.2026, BUILD_LOG 246): `rechner` (optional, jeder Typ) prueft nur das Schema – die Karteikarte liest nur `=== true`. */
+  /* A27 (E084, 30.11.2026, BUILD_LOG 326): `wichtigkeit` (optional, jeder Typ) prueft nur das Schema; die Querregeln
+     (nicht 0/0, passt zu pruefungsteil) stehen in tools/wichtigkeit.py (Waechter 4e19). Als Grundfeld gefuehrt, damit die
+     Menge nicht davon abhaengt, welche Typen die Stichprobe bewertet erwischt (waechst mit jeder Runde A28). */
+  "*.wichtigkeit:\"\"", "*.wichtigkeit:\"x\"", "*.wichtigkeit:-1", "*.wichtigkeit:0", "*.wichtigkeit:[]",
+  "*.wichtigkeit:null", "*.wichtigkeit:objekt", "*.wichtigkeit:true", "*.wichtigkeit:{}",
   "*.rechner:\"\"", "*.rechner:\"x\"", "*.rechner:-1", "*.rechner:0", "*.rechner:[]", "*.rechner:null", "*.rechner:{}",
 ];
 
@@ -92,7 +97,9 @@ const NUR_KERN = [
   "lueckentext.luecken:liste | frage (Lücken)", "mehrfach.optionen:liste | loesungIndizes",
   "rechenassistent.schritte:liste | formeln rechenbar (Formel: unbekannte Variable ",
   "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN|N})",
-  "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN|N},{sN|N})",
+  /* A30 (30.11.2026, BUILD_LOG 329): mit M02-534 fiel die Stichprobe ({sN|N},{sN|N}); M03-541 rueckt in die ersten 12
+     rechenassistent-Fragen nach und bringt dieselbe Regel mit ({sN},{sN/jahre|N}). */
+  "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN},{sN/jahre|N})",
   "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN})",
   "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN},{sN|N})",
   "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN},{sN})",

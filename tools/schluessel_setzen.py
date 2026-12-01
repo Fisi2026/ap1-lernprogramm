@@ -110,7 +110,7 @@ def main():
     if a.nullprobe:
         for f in dateien():
             t = roh(f)
-            with open(f, "w", encoding="utf-8") as fh:
+            with open(f, "w", encoding="utf-8", newline="") as fh:
                 fh.write(t)
         print("[schluessel] Nullprobe geschrieben. `git status --porcelain pool/` muss LEER sein.")
         return
@@ -195,7 +195,7 @@ def main():
 
     sicher = os.path.join(tempfile.gettempdir(), f"schluessel_{os.path.basename(pfad)!s}_{int(time.time()):d}.json")
     shutil.copy2(pfad, sicher)
-    with open(pfad, "w", encoding="utf-8") as fh:
+    with open(pfad, "w", encoding="utf-8", newline="") as fh:
         fh.write(neu_text)
     print(f"[schluessel] GESCHRIEBEN (Sicherung: {sicher!s}).")
     print("[schluessel] ⚠️ JETZT NOCH: bash tools/suite.sh freitext")

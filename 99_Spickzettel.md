@@ -26,6 +26,7 @@ Kompakte Gesamtzusammenfassung aller Module. Prüfung: „Einrichten eines IT-ge
 **Managementtechniken:** **MbO** (Führung über vereinbarte Ziele) · **MbE** (Eingriff nur bei Abweichung) · **MbD** (Aufgabe *und* Verantwortung delegieren).
 
 **Eisenhower-Matrix** (Wichtigkeit × Dringlichkeit): wichtig+dringend → sofort selbst · wichtig+nicht dringend → terminieren · nicht wichtig+dringend → delegieren · keins von beidem → weglassen.
+**Aufwand-Nutzen-Matrix** (Vorhaben priorisieren): hoher Nutzen+geringer Aufwand → Quick Win · hoher Nutzen+hoher Aufwand → strategisches Projekt · geringer Nutzen+geringer Aufwand → Lückenfüller · geringer Nutzen+hoher Aufwand → vermeiden. **Magisches Dreieck:** Umfang – Zeit – Kosten; wird eine Größe festgelegt, geben die anderen nach.
 
 **Scrum:** Product Owner (WAS, Backlog), Scrum Master (Prozess), Entwicklungsteam (WIE); Sprint (1–4 Wochen), Daily, Review (Produkt), Retrospektive (Prozess). Wasserfall = sequenziell/planbar, Scrum = iterativ/flexibel.
 

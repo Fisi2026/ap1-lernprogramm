@@ -31,6 +31,7 @@ import { kandidatenMitTypWechsel, typVon } from "./auswahl";
 import { deckPick, fdDue, gewichteFrage } from "./lernen.ts";
 import { pick } from "./zufall.ts";
 import { istGekonnt } from "./gekonnt.ts";
+import { teilAus, type Teil } from "./wichtigkeit.ts";
 
 /** Aus app_pool.js — die acht Module, ueber die `anzahlBeantwortet` zaehlt.
     ⚠️ M09 ist bewusst NICHT dabei: die Klausurvorbereitung zaehlt nicht auf das
@@ -54,6 +55,8 @@ export function anzahlBeantwortet(stand: Lernstand): number {
 
 export interface Gewichtskontext {
   relevanzAn: boolean;
+  /** A27 (E084): Pruefungsteil der Einstellung – bewertete Fragen wiegen mit ihrem Ebel-Wert darin. */
+  teil: Teil;
   adaptivAktiv: boolean;
   themaStat: (f: Frage) => { richtig: number; gesamt: number } | null;
   letzteThemen: string[];
@@ -62,6 +65,7 @@ export interface Gewichtskontext {
 export function gewichtsKontext(stand: Lernstand, letzteThemen: string[]): Gewichtskontext {
   return {
     relevanzAn: stand.relevanzGewichtung,
+    teil: teilAus(stand.uebenAP),
     adaptivAktiv: anzahlBeantwortet(stand) > CONFIG.gate,
     themaStat: (f) =>
       stand.statistik[

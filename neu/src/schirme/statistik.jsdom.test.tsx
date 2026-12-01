@@ -65,8 +65,9 @@ describe("Der Statistik-Schirm", () => {
     render(<App />);
     await nutzer.click(screen.getByRole("button", { name: "Statistik" }));
 
-    expect(screen.getByText("Bereitschaft gesamt")).toBeTruthy();
-    expect(screen.getByText("noch keine Antwort")).toBeTruthy();
+    expect(screen.getByText("Bereitschaft AP1")).toBeTruthy();
+    expect(screen.getByText("Bereitschaft AP2")).toBeTruthy();
+    expect(screen.getAllByText("noch keine Antwort")).toHaveLength(2);
     /* ⛔ Jedes Gebiet sagt "noch nichts geübt" statt einen Balken auf 0 zu zeigen. */
     expect(screen.getAllByText("noch nichts geübt").length).toBeGreaterThan(4);
     /* N25 P6b: die Gebietsliste ist eine Tabelle mit Kopf – Kopfzeile plus 8 Gebiete (ohne M09). */
@@ -81,7 +82,7 @@ describe("Der Statistik-Schirm", () => {
       version: 1,
       statistik: {
         M01: { richtig: 9, gesamt: 10 },
-        "T:M01:Netzplan & Puffer": { richtig: 9, gesamt: 10 },
+        "T:M01:Machbarkeit & Kalkulation": { richtig: 9, gesamt: 10 },
       },
     }));
     const nutzer = userEvent.setup({ delay: null });
@@ -91,7 +92,7 @@ describe("Der Statistik-Schirm", () => {
     /* Ein Gebiet hat jetzt einen Wert, die anderen nicht — und das steht auch so da. */
     expect(screen.getAllByText(/%\s·\s10/).length).toBeGreaterThan(0);
     expect(screen.getByText(/1 Themen/)).toBeTruthy();
-    expect(screen.queryByText("noch keine Antwort")).toBeNull();
+    expect(screen.getAllByText("noch keine Antwort")).toHaveLength(1);   // AP2: Machbarkeit ist AP1-Stoff (ap2 = 0, QUALITAET_M01.md)
   });
 });
 

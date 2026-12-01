@@ -146,12 +146,17 @@
   {
     "id": "M07-933",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Mängelrüge"
+    },
     "modul": "M07",
     "thema": "Vertragsstörungen & Mängel",
     "gebiet": "A5",
     "typ": "szenario2",
     "schwierigkeit": 2,
-    "frage": "Ottrauer Netzwerkhandel bestellt bei einem Lieferanten 10 Industrie-Switches. Bei der Lieferung sind 3 Geräte sichtbar beschädigt (erkennbarer Transportschaden).",
+    "frage": "Ottrauer Netzwerkhandel bestellt bei einem Lieferanten 10 Industrie-Switches. Der Lieferant liefert mit eigenem Fahrzeug an; bei der Anlieferung sind 3 Geräte sichtbar beschädigt.",
     "erklaerungKurz": "Den Mangel dokumentieren und dem Lieferanten unverzüglich anzeigen (Mängelrüge). Beim Sachmangel steht dem Käufer zunächst die Nacherfüllung zu (Nachlieferung oder Nachbesserung); Rücktritt oder Minderung erst nach erfolglosem Fristablauf.",
     "erklaerungLang": "Bei einem Sachmangel (§ 434 BGB) gilt der Vorrang der Nacherfüllung (§§ 437, 439 BGB): Der Käufer kann Nachbesserung oder Nachlieferung verlangen. Erst wenn diese fehlschlägt oder eine gesetzte Frist erfolglos verstreicht, kommen Rücktritt, Minderung oder Schadensersatz in Betracht. Voraussetzung für die Ansprüche ist die dokumentierte, unverzügliche Mängelanzeige (beim Handelskauf § 377 HGB).",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörungen und Mängelarten",
@@ -182,6 +187,11 @@
   {
     "id": "M01-956",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 Support-Level"
+    },
     "modul": "M01",
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
@@ -218,6 +228,11 @@
   {
     "id": "M02-926",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01; T1-03.04 Angebotsvergleich"
+    },
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",
@@ -226,7 +241,7 @@
     "rechner": true,
     "frage": "Die Borkener Bürotechnik GmbH holt für neue Switches zwei Angebote ein. Angebot A: Listenpreis 4.000,00 EUR netto, 10 % Rabatt, 2 % Skonto, Frachtkosten 120,00 EUR. Angebot B: Listenpreis 3.900,00 EUR netto, 5 % Rabatt, 3 % Skonto, Frachtkosten 80,00 EUR. Skonto wird in beiden Fällen genutzt.",
     "erklaerungKurz": "Verglichen wird der Bezugspreis: Listenpreis minus Rabatt = Zieleinkaufspreis, minus Skonto = Bareinkaufspreis, plus Bezugskosten = Bezugspreis. Angebot A liegt mit 3.648,00 EUR um 25,85 EUR unter Angebot B (3.673,85 EUR).",
-    "erklaerungLang": "Angebot A: 4.000,00 EUR - 10 % = 3.600,00 EUR Zieleinkaufspreis; - 2 % Skonto (72,00 EUR) = 3.528,00 EUR Bareinkaufspreis; + 120,00 EUR Fracht = 3.648,00 EUR Bezugspreis. Angebot B: 3.900,00 EUR - 5 % = 3.705,00 EUR; - 3 % Skonto (111,15 EUR) = 3.593,85 EUR; + 80,00 EUR Fracht = 3.673,85 EUR Bezugspreis. Angebot A ist also um 25,85 EUR günstiger, obwohl sein Listenpreis höher und sein Skontosatz niedriger ist – der höhere Rabatt und die Reihenfolge der Abzüge kehren das Bild um. Wichtig: Skonto wird immer vom bereits um den Rabatt verminderten Betrag berechnet, Bezugskosten werden erst danach addiert und sind nicht skontierfähig.",
+    "erklaerungLang": "Angebot A: 4.000,00 EUR - 10 % = 3.600,00 EUR Zieleinkaufspreis; - 2 % Skonto (72,00 EUR) = 3.528,00 EUR Bareinkaufspreis; + 120,00 EUR Fracht = 3.648,00 EUR Bezugspreis. Angebot B: 3.900,00 EUR - 5 % = 3.705,00 EUR; - 3 % Skonto (111,15 EUR) = 3.593,85 EUR; + 80,00 EUR Fracht = 3.673,85 EUR Bezugspreis. Angebot A ist also um 25,85 EUR günstiger, obwohl sein Listenpreis höher, sein Skontosatz niedriger und seine Fracht höher ist – der doppelt so hohe Rabatt (10 % statt 5 %) gleicht das mehr als aus. Wichtig: Skonto wird immer vom bereits um den Rabatt verminderten Betrag berechnet, Bezugskosten werden erst danach addiert und sind nicht skontierfähig.",
     "verweis": "Modul 02, Abschnitt 2.1 – Angebotsvergleich über den Einstandspreis",
     "schritt1": {
       "frage": "Welche Größe ist für den Angebotsvergleich maßgeblich?",
@@ -330,6 +345,11 @@
   {
     "id": "M05-964",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 3,
+      "grund": "ZPA 2024: T1-05.02, T2-02.01"
+    },
     "modul": "M05",
     "thema": "Testprotokoll",
     "gebiet": "A3",
@@ -337,7 +357,7 @@
     "schwierigkeit": 2,
     "frage": "Beim Testdurchlauf der neuen Arbeitsplatzumgebung schlägt der Testfall „Testseite drucken\" fehl. Bei der Untersuchung stellt sich heraus: Der Netzwerkdrucker war während des Tests ausgeschaltet – die in der Testfallbeschreibung geforderte Vorbedingung „Drucker betriebsbereit\" war also nicht erfüllt.",
     "erklaerungKurz": "War eine Vorbedingung nicht erfüllt, ist der Durchlauf ungültig: Der Testfall wird nach Herstellung der Vorbedingung wiederholt. Beide Durchläufe – der abgebrochene mit Begründung und der Wiederholungslauf mit Ergebnis – gehören ins Protokoll.",
-    "erklaerungLang": "Ein Testfall prüft eine Funktion unter definierten Vorbedingungen. Ist eine Vorbedingung nicht hergestellt, sagt das Ergebnis nichts über die getestete Funktion aus – der Durchlauf ist ungültig, nicht „nicht bestanden\". Ein Fehlermeldung an die Entwicklung wäre hier eine Falschmeldung und kostet Zeit auf beiden Seiten. Ebenso falsch wäre „bestanden\", denn die Funktion wurde ja gar nicht geprüft. Richtig ist: Vorbedingung herstellen, Testfall vollständig wiederholen, Ergebnis bewerten. Für die Nachvollziehbarkeit muss das Testprotokoll beide Durchläufe zeigen – mit Datum, Grund des Abbruchs und dem Ergebnis der Wiederholung. Ein Protokoll, das nur die gelungenen Läufe enthält, ist als Nachweis wertlos, weil sich nicht mehr erkennen lässt, unter welchen Umständen getestet wurde und wie oft nachgebessert werden musste.",
+    "erklaerungLang": "Ein Testfall prüft eine Funktion unter definierten Vorbedingungen. Ist eine Vorbedingung nicht hergestellt, sagt das Ergebnis nichts über die getestete Funktion aus – der Durchlauf ist ungültig, nicht „nicht bestanden\". Eine Fehlermeldung an die Entwicklung wäre hier eine Falschmeldung und kostet Zeit auf beiden Seiten. Ebenso falsch wäre „bestanden\", denn die Funktion wurde ja gar nicht geprüft. Richtig ist: Vorbedingung herstellen, Testfall vollständig wiederholen, Ergebnis bewerten. Für die Nachvollziehbarkeit muss das Testprotokoll beide Durchläufe zeigen – mit Datum, Grund des Abbruchs und dem Ergebnis der Wiederholung. Ein Protokoll, das nur die gelungenen Läufe enthält, ist als Nachweis wertlos, weil sich nicht mehr erkennen lässt, unter welchen Umständen getestet wurde und wie oft nachgebessert werden musste.",
     "verweis": "Modul 05, Abschnitt 5.2 – Testprotokoll, Vorbedingungen und Wiederholungsläufe",
     "schritt1": {
       "frage": "Wie ist dieser Testdurchlauf zu bewerten?",

@@ -6,7 +6,8 @@ import { describe, it, expect, afterEach } from "vitest";
 import { render, screen, cleanup, within } from "@testing-library/react";
 import { Statistik } from "./Statistik";
 import { leererStand, type Lernstand } from "@/kern/stand";
-import { bereitschaft, kennzahlen } from "@/kern/kennzahlen";
+import { bereitschaftJeTeil, kennzahlen } from "@/kern/kennzahlen";
+import { FRAGEN } from "@/daten/laden";
 
 afterEach(cleanup);
 
@@ -24,12 +25,13 @@ const mitQuote = (richtig: number, gesamt: number) => stand({
   statistik: { M01: { richtig, gesamt }, "T:M01:Netzplan & Puffer": { richtig, gesamt } },
 });
 
-describe("Kachel 'Bereitschaft gesamt'", () => {
-  it("ohne Antwort: Strich, keine Farbe, 'noch keine Antwort'", () => {
+/* A27 (E084, Nutzer-Entscheid 30.11.2026): statt „Bereitschaft gesamt“ je eine Kachel fuer AP1 und AP2. */
+describe("Kacheln 'Bereitschaft AP1' und 'Bereitschaft AP2'", () => {
+  it.each(["Bereitschaft AP1", "Bereitschaft AP2"])("ohne Antwort: %s zeigt Strich, keine Farbe, 'noch keine Antwort'", (titel) => {
     render(<Statistik stand={stand()} />);
-    expect(wertVon("Bereitschaft gesamt").textContent).toBe("—");
-    expect(wertVon("Bereitschaft gesamt").className).not.toMatch(/text-(chart|destructive)/);
-    expect(fussVon("Bereitschaft gesamt")).toBe("noch keine Antwort");
+    expect(wertVon(titel).textContent).toBe("—");
+    expect(wertVon(titel).className).not.toMatch(/text-(chart|destructive)/);
+    expect(fussVon(titel)).toBe("noch keine Antwort");
   });
 
   it.each([
@@ -38,12 +40,28 @@ describe("Kachel 'Bereitschaft gesamt'", () => {
     [1, 10, "rot", "text-destructive"],
   ])("%i von %i richtig: Ampel %s faerbt die Zahl (%s)", (r, g, ampel, klasse) => {
     const s = mitQuote(r, g);
-    const b = bereitschaft(s);
+    const b = bereitschaftJeTeil(s, FRAGEN).ap1;
     expect(b.gesamt.ampel, "Ausgangslage des Falls").toBe(ampel);
     render(<Statistik stand={s} />);
-    expect(wertVon("Bereitschaft gesamt").textContent).toBe(`${b.gesamt.score} %`);
-    expect(wertVon("Bereitschaft gesamt").className).toContain(klasse);
-    expect(fussVon("Bereitschaft gesamt")).toBe(`${b.gesamt.antworten} Antworten in ${b.gesamt.themen} Themen`);
+    expect(wertVon("Bereitschaft AP1").textContent).toBe(`${b.gesamt.score} %`);
+    expect(wertVon("Bereitschaft AP1").className).toContain(klasse);
+    expect(fussVon("Bereitschaft AP1")).toBe(`${b.gesamt.antworten} Antworten in ${b.gesamt.themen} Themen`);
+    /* Netzplan & Puffer ist AP1-Stoff (A1, unbewertet) – in AP2 zaehlt es nicht. */
+    expect(fussVon("Bereitschaft AP2")).toBe("noch keine Antwort");
+  });
+});
+
+describe("A27: bewertete Fragen zaehlen in beiden Teilen – nur mit dem Pool", () => {
+  const s = stand({ statistik: { M05: { richtig: 8, gesamt: 10 }, "T:M05:PDCA & KVP": { richtig: 8, gesamt: 10 } } });
+  it("mit Pool: M05 (ap2 >= 1) fuellt auch die AP2-Kachel", () => {
+    render(<Statistik stand={s} fragen={FRAGEN} />);
+    expect(wertVon("Bereitschaft AP2").textContent).toBe("80 %");
+    expect(wertVon("Bereitschaft AP1").textContent).toBe("80 %");
+  });
+  it("ohne Pool (App vor dem Laden): Rueckfall auf das Gebiet – A3 zaehlt nur in AP1", () => {
+    render(<Statistik stand={s} />);
+    expect(wertVon("Bereitschaft AP1").textContent).toBe("80 %");
+    expect(fussVon("Bereitschaft AP2")).toBe("noch keine Antwort");
   });
 });
 
@@ -107,7 +125,7 @@ describe("Kachel 'Beantwortet'", () => {
 describe("Gebietstabelle", () => {
   it("ein Gebiet mit Antworten zeigt Balken und 'Quote % · Antworten' in Ampelfarbe, die anderen 'noch nichts geübt' und einen Strich", () => {
     const s = mitQuote(9, 10);
-    const g = bereitschaft(s).gebiete[0]!;
+    const g = bereitschaftJeTeil(s, FRAGEN).ap1.gebiete[0]!;   // A27: A-Gebiete kommen aus AP1
     render(<Statistik stand={s} />);
     const zeile = screen.getAllByRole("row").find((r) => within(r).queryByText(g.code))!;
     const zellen = within(zeile).getAllByRole("cell");
@@ -130,7 +148,7 @@ describe("Gebietstabelle", () => {
 
   it("ein Gebiet mit Wert 0 bekommt einen Balken auf 0 (anders als 'ohne Antwort')", () => {
     const s = mitQuote(0, 10);
-    const g = bereitschaft(s).gebiete[0]!;
+    const g = bereitschaftJeTeil(s, FRAGEN).ap1.gebiete[0]!;   // A27: A-Gebiete kommen aus AP1
     expect(g.score).toBe(0);
     render(<Statistik stand={s} />);
     const zeile = screen.getAllByRole("row").find((r) => within(r).queryByText(g.code))!;

@@ -519,7 +519,7 @@
         ],
         "erklaerungKurz": "Ein Risiko ist ein mögliches künftiges Ereignis mit negativer Auswirkung auf Termin, Kosten oder Qualität. Lieferverzug, Abhängigkeit von Vorgewerken, unklare Lizenzkosten und Personalausfall erfüllen das; die Wichtigkeit des Projekts an sich nicht.",
         "erklaerungLang": "In der Risikoanalyse werden mögliche Störereignisse gesammelt und nach Eintrittswahrscheinlichkeit und Schadenshöhe bewertet; aus dem Produkt beider ergibt sich die Priorität. Für jedes relevante Risiko wird eine Maßnahme festgelegt – vermeiden, vermindern, übertragen oder bewusst tragen. Lieferverzug lässt sich etwa durch frühzeitige Bestellung und Pufferzeiten vermindern, der Personalausfall durch eine eingearbeitete Vertretung. Die strategische Bedeutung des Projekts ist dagegen eine Rahmenbedingung: Sie beeinflusst die Priorisierung von Ressourcen, ist aber selbst kein unsicheres Ereignis.",
-        "verweis": "Modul 01, Abschnitt 1.3 – Risikomanagement"
+        "verweis": "Modul 01, Abschnitt 1.2 – Risikoanalyse und Risikomatrix"
       },
       {
         "typ": "mtf",
@@ -549,7 +549,7 @@
         ],
         "erklaerungKurz": "Das Wasserfallmodell arbeitet phasenweise und passt zu stabilen, vollständig bekannten Anforderungen. Scrum spielt seine Stärke gerade dort aus, wo Anforderungen unklar sind oder sich ändern – bei vollständig feststehenden Anforderungen bringt es wenig Zusatznutzen.",
         "erklaerungLang": "Die Wahl des Vorgehensmodells richtet sich nach der Unsicherheit der Anforderungen. Das Wasserfallmodell durchläuft Analyse, Entwurf, Realisierung, Test und Einführung nacheinander; Rücksprünge sind teuer, dafür sind Termine und Kosten früh planbar. Scrum liefert in Sprints von meist zwei bis vier Wochen lauffähige Zwischenstände und erlaubt es, Anforderungen zwischen den Sprints anzupassen. Die Ausstattung der Werkstatt hat klar umrissene, stabile Anforderungen und einen fixen Endtermin – hier ist ein klassisches, terminorientiertes Vorgehen naheliegender, ohne dass Scrum grundsätzlich falsch wäre.\nDie Modelle lassen sich nicht beliebig mitten im Projekt tauschen: Wasserfall und Scrum unterscheiden sich in Rollen, Artefakten und Abnahmelogik, nicht nur in der Reihenfolge der Phasen. Ein Wechsel ist eine Projektentscheidung mit eigenem Aufwand.",
-        "verweis": "Modul 01, Abschnitt 1.2 – Vorgehensmodelle"
+        "verweis": "Modul 01, Abschnitt 1.1 – Projektphasen: Wasserfallmodell vs. Scrum"
       },
       {
         "typ": "mc",
@@ -570,7 +570,7 @@
         ],
         "erklaerungKurz": "SMART verlangt Ziele, die spezifisch, messbar, attraktiv/akzeptiert, realistisch und terminiert sind. Nur die erste Formulierung nennt eine konkrete Stückzahl, ein überprüfbares Ergebnis, eine Budgetgrenze und einen festen Termin.",
         "erklaerungLang": "SMART ist eine Prüfregel für Zielformulierungen. Spezifisch: Was genau soll erreicht werden (zwölf Arbeitsplätze, betriebsbereit, im Netz erreichbar)? Messbar: Woran wird der Erfolg festgestellt (Stückzahl, Budgeteinhaltung)? Attraktiv beziehungsweise akzeptiert: Tragen die Beteiligten das Ziel mit? Realistisch: Ist es mit den vorhandenen Mitteln erreichbar? Terminiert: Bis wann (31.08.)? Unscharfe Ziele wie „möglichst bald\" oder „deutlich verbessert\" lassen sich am Projektende nicht überprüfen und taugen daher nicht als Abnahmemaßstab.",
-        "verweis": "Modul 01, Abschnitt 1.2 – SMART-Ziele"
+        "verweis": "Modul 01, Abschnitt 1.1 – SMART-Prinzip für Ziele"
       }
     ]
   },

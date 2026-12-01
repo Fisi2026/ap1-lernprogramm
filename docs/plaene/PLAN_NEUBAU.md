@@ -553,7 +553,7 @@ vorbehalten" des Katalog-Herausgebers (4 Commits), private Gmail-Adresse als Aut
   `step-security/harden-runner@*` (SHA-Pflicht aus S2 gilt weiter); Nutzer-Entscheid beim Bau.
 * ✅ **S6 – Aufraeumen (ND5)** (09.10., BUILD_LOG 117; `delete_branch_on_merge` im neuen Repo nach V3 neu setzen)**:** PR #15, alte Zweige, `delete_branch_on_merge`. Ziel: Scorecard ≥ 8 (Wert in `docs/befunde/BEFUNDE_AUDIT.md`).
 
-### N42 — Deploy und Betrieb (E68) · offen
+### N42 — Deploy und Betrieb (E68) · ✅ erledigt 30.11.2026 (B1/B2 BUILD_LOG 320, B3 316/320, B4 322, B5 149/302)
 **Messungen 28.11.2026 (PC, web.de, nur lesend):** Deploy heute = `ci.yml` Job „Deploy zu Cloudflare“: `wrangler d1 migrations apply --remote`
 → `wrangler deploy` (sofort 100 %) · wrangler 4.166.0, am PC per OAuth angemeldet (`npx wrangler whoami`) · `wrangler deployments list`: ohne
 Message/Quelle („Unknown (deployment)“) · D1 Time Travel `ap1-meldungen`: Frist **30 Tage** (29 Tage → Bookmark, 31 Tage → Fehler) · Cron
@@ -583,7 +583,7 @@ Message/Quelle („Unknown (deployment)“) · D1 Time Travel `ap1-meldungen`: F
   erreicht), erst messen, dann Rezept + eine geuebte Wiederherstellung auf einer Wegwerf-Datenbank, nie auf `ap1-meldungen`.
 * **B3 – Live-Waechter (ND7, E68):** (gebaut 27.11., BUILD_LOG 316; Rest 28.11.: D1-Lesefehler = Befund statt Abbruch, BUILD_LOG 320) Zeitplan-Job taeglich: Erreichbarkeit, Header, Version = main, neue Fehlerberichte (Lesezugang als Secret) →
   GitHub-Issue (eins je Ursache, nicht je Lauf).
-* **B4 – Kennzahlen:** DORA (Liefertempo, Haeufigkeit, Ausfallquote, Wiederherstellung, Nacharbeit) monatlich aus `gh` – Skript + Bericht.
+* ✅ **B4 – Kennzahlen** (30.11., BUILD_LOG 322, E082: vier Kennzahlen ohne Rollbacks und Nacharbeit, das kuerzt den „Plan B4“ oben; `tools/dora.py` + `--probe` (Waechter 4e18), Workflow `dora.yml` monatlich, Job-Summary + Issue)**:** DORA monatlich aus `gh` – Skript + Bericht.
 * ✅ **B5 – CI schneller** (= N51 A2, erledigt 12.10., BUILD_LOG 149; Stand 27.11. BUILD_LOG 302)**:** `check.sh` in parallele Jobs (Ziel < 3 min statt ~5), Ausgabe und Urteil gleich.
 
 ### N43 — Code-Qualitaet messbar machen (E67, E71) · offen

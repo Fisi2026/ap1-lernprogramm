@@ -78,7 +78,7 @@ describe("Die Startseite", () => {
     expect(zeile()).toContain("Heute 4/20 Fragen");
     expect(zeile()).toContain("Trefferquote 50 %");
     expect(zeile()).toContain("Letzte Simulation 58 %");
-    expect(zeile()).toMatch(/Bereitschaft\s*\d+ %/);
+    expect(zeile()).toMatch(/Bereitschaft AP[12]\s*\d+ %/);   // A27: je Teil
     /* N25 P6b: „Mehr Statistik" ist ein Collapsible – zugeklappt steht sein Inhalt NICHT im
        DOM (anders als `<details>`). Erst aufklappen, dann zaehlen. */
     expect(document.querySelector('[data-teil="aktivitaet"]')).toBeNull();

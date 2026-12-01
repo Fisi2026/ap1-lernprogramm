@@ -96,9 +96,11 @@ describe("Bestand: daten/laden.ts (neu) gegen tools/pool_laden.js (alt)", () => 
     for (const f of FRAGEN) je[f.gebiet] = (je[f.gebiet] ?? 0) + 1;
     /* ⚠️ Sollwerte, gemessen am 10.09.2026. Sie duerfen wachsen — deshalb wird
        nach UNTEN geprueft, nicht auf Gleichheit. Ein Fach, das schrumpft, ist
-       ein Befund; ein Fach, das waechst, ist Arbeit. */
+       ein Befund; ein Fach, das waechst, ist Arbeit.
+       B3 103 -> 91 am 30.11.2026: 12 M08-Fragen in der Qualitaetsrunde Q2 geloescht
+       (Nutzer-Entscheid, E083/E087, BUILD_LOG 328). */
     const mindestens: Record<string, number> = {
-      A1: 152, A2: 206, A3: 401, A4: 66, A5: 185, B1: 10, B2: 8, B3: 103,
+      A1: 152, A2: 206, A3: 401, A4: 66, A5: 185, B1: 10, B2: 8, B3: 91,
     };
     for (const [g, soll] of Object.entries(mindestens)) {
       expect(je[g] ?? 0, `Fach ${g} ist auf ${je[g] ?? 0} geschrumpft (war ${soll})`)

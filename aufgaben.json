@@ -2,6 +2,84 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag.",
  "aufgaben": [
   {
+   "id": "A35",
+   "titel": "Q6 M06 umsetzen (E089): alle 39 Ä aus `docs/befunde/QUALITAET_M06.md`, Kurs 06 (Widersprüche IDS/Port 443 und Passwort-Hash; Art. 12 Monatsfrist, Marktortprinzip; Strukturanalyse, ECDHE, präventiv/reaktiv, Incident-Response-Phasen, Passwort-Manager), Kurs 7.4 (Sparten, Prokura, § 54 Abs. 2 HGB), Release v2.14.5 – läuft in Sitzung „m06-umsetzung“ (danach Q7 M04, dann M03 – dort auch M03-743 „FK03“ und M03-314 „kontrollrechnung“)",
+   "status": "offen",
+   "beleg": "BUILD_LOG 337, E089"
+  },
+  {
+   "id": "A34",
+   "titel": "Q6 Qualitaetsrunde M06 (232 Fragen) nach E083/E084/E087 wie M01/M02/M05/M07/M08 – jede Frage als ganzes JSON lesen (in Bloecken à ~40, je Sitzung 1–2 Bloecke), Kurs 06 ganz, Ebel AP1/AP2, B/Ä/L in `docs/befunde/QUALITAET_M06.md`, Fehlerklassen poolweit nachscannen, Vorlage per AskUserQuestion, Umsetzung in eigener Sitzung (danach M04, M03 – dort auch M03-743 „FK03“ und M03-314 „kontrollrechnung“); B-Zeilen mit Kursbefund aus M07 nur nach Rueckfrage (z. B. 312 „Sparten nicht in Kurs 7.4“)",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 337 (232/232 gelesen: 193 B, 39 Ä, 0 L; Bildfragen gerendert; poolweiter Nachscan ohne neuen Fall; E089)"
+  },
+  {
+   "id": "A33",
+   "titel": "Q5 M07 umsetzen (E088): alle 179 gelesen, 52 Ä in `docs/befunde/QUALITAET_M07.md` (Tabelle + „Stand“-Abschnitte, Fehlerklassen 1–11, poolweiter Nachscan) umsetzen – Kurs 7.7 Z. 1044/1052 und M07-010 auf „> 100 % = Mehrkosten, Verlust erst über dem Festpreis“, 012/313/314/921/922 und der Satz in `02_…md` auf „Kostenerreichungsgrad“ (danach `begriffe_belegt.json`-Anker mit Gegenprobe), Release-Version vorher erfragen (danach M06, M04, M03 – dort auch M03-743 „FK03“ und M03-314 „kontrollrechnung“); Nebenbefund aus Q4: FALL-04-t3/t4/t5 verweisen auf falsche Abschnitte (1.3 „Risikomanagement“, 1.2 „Vorgehensmodelle“, 1.2 „SMART-Ziele“) – richtigstellen",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 336 (52 Ä umgesetzt, 143 Eingriffe; Kurs 7.4 Mehrlinie/Matrix, 7.7 Merksatz + Selbsttest, 02 Kostenerreichungsgrad; 2 Anker begriffe_belegt, Gegenprobe 7 -> 0; Wichtigkeit 179/179; FALL-04-t3/t4/t5 Verweise; v2.14.4)"
+  },
+  {
+   "id": "A26",
+   "titel": "►► Qualitaetsrunde M05 (73 Fragen, Opus, `docs/plaene/PLAN_INHALT.md` „Qualitaetsrunden ab 30.11.“): jede Frage lesen, Loeschliste mit Grund, Wichtigkeit AP1/AP2 probeweise in BEIDEN Skalen (Ebel 0-3 und 1-5) mit Katalogstelle, Streuung vergleichen und Skala vorlegen",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 323, E083; BUILD_LOG 324 (59 von 73 bleiben, 14 geloescht, 10 geaendert, Skala Ebel 0-3: E084, docs/befunde/QUALITAET_M05.md, v2.13.3)"
+  },
+  {
+   "id": "A27",
+   "titel": "Kern-Umbau Wichtigkeit je Frage mit Ebel 0-3 je Teil (E084; M05-Werte stehen in docs/befunde/QUALITAET_M05.md), dann `wichtigkeit` je Frage (Pool-Feld + Waechter, `lernen.ts` Ziehung je Teil, Bereitschafts-Score je Teil, `pruefungsteil` ableiten)",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 323, E083; BUILD_LOG 326 (E085, kern/wichtigkeit.ts, tools/wichtigkeit.py, Waechter 4e19, 59 M05-Werte im Pool, v2.14.0)"
+  },
+  {
+   "id": "A30",
+   "titel": "Q3 Qualitaetsrunde M02 (124 Fragen) nach E083/E084 wie M05/M08: jede Frage lesen, Befund + Ebel 0-3 je Teil in `docs/befunde/QUALITAET_M02.md`, Loeschliste/Aenderungen per AskUserQuestion vorlegen, dann umsetzen (Reihenfolge E086: M02, M01, M07, M06, M04, M03)",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 329 (10 geloescht, 19 geaendert inkl. Nachscan 114/733/959, M02-031 neu (E087, Stufe 2 Kommunikationsmodelle), Wichtigkeit 115/115, docs/befunde/QUALITAET_M02.md, v2.14.2)"
+  },
+  {
+   "id": "A32",
+   "titel": "Q4 Qualitaetsrunde M01 (154 Fragen) nach E083/E084/E087 wie M02/M05/M08 – Teil 1 (001–403, 72 Fragen) steht in `docs/befunde/QUALITAET_M01.md`; Teil 2 (431–992, 82 Fragen) lesen und in dieselbe Tabelle, Fehlerklassen aus „Stand Teil 1“ poolweit nachscannen, Loeschliste/Aenderungen per AskUserQuestion vorlegen, dann umsetzen (danach M07, M06, M04, M03 – dort auch M03-743 „FK03“)",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 329, 330, 331 (M01-016 geloescht, 32 M01-Fragen + M03-314/315, M05-001, M07-313 geaendert, Kurs 1.2 magisches Dreieck + Aufwand-Nutzen-Matrix, Wichtigkeit 153/153, 3 Anker begriffe_belegt, v2.14.3)"
+  },
+  {
+   "id": "A31",
+   "titel": "Dependabot-PR #11 (jscpd 4.3.0 -> 5.4.3, Major) ist rot in `check.sh teil pruefung` – Ursache messen (Ratschen-Selbsttest jscpd), beheben oder schliessen; PR #10 (wrangler 4.168.0) ist gruen – uebernehmen",
+   "status": "offen",
+   "beleg": "BUILD_LOG 328"
+  },
+  {
+   "id": "A28",
+   "titel": "Q2 M08 umsetzen nach `docs/befunde/QUALITAET_M08.md`",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 327 (Befund); BUILD_LOG 328 (umgesetzt: 12 geloescht, 44 geaendert, 344 neu als Rechtsformen-Matrix, 362-367 AP1 = 0 (E087), 91 wichtigkeit, v2.14.1)"
+  },
+  {
+   "id": "A29",
+   "titel": "im naechsten echten Commit nachtragen: Live-Beleg v2.13.3 + v2.14.0 (Buendel `index-BIfEOLDN.js` live = main, 30.11.) · Hotfix live (`/lernprogramm_ap1` = 301 auf `/`) · Dependabot-PRs #10 (wrangler 4.166.0 → 4.168.0) und #11 (jscpd 4.3.0 → 5.4.3, Major – Ratschen-Selbsttest pruefen) pruefen",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 328: v2.13.3/v2.14.0 als Tags auf dem Remote, live app-sw ap1-app-2.14.0-e8d21920 (30.11.); /lernprogramm_ap1 = 301 auf / (curl 30.11.); Dependabot #10 gruen (offen), #11 rot (check.sh teil pruefung) -> A31"
+  },
+  {
+   "id": "A23",
+   "titel": "►► nach dem Merge von BUILD_LOG 322: `gh workflow run DORA-Bericht` ohne Issue-Haken (Beleg: Job gruen, Summary = Bericht) – Beleg in den naechsten Commit; erster Zeitplan-Lauf mit Issue am 01.12.",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 322; BUILD_LOG 323 (Lauf 46383608790 workflow_dispatch gruen, Schritt Issue skipped)"
+  },
+  {
+   "id": "A24",
+   "titel": "anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main)",
+   "status": "offen",
+   "beleg": "BUILD_LOG 322"
+  },
+  {
+   "id": "A25",
+   "titel": "`stash@{0}` am PC (alter Entwurf BUILD_LOG 302, durch PR #3 ueberholt): Nutzer fragen, ob loeschen",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 322; BUILD_LOG 323 (Nutzer: loeschen, stash 7aa5546 entfernt, Liste leer)"
+  },
+  {
    "id": "A17",
    "titel": "►► nach dem Merge Mutation per workflow_dispatch neu starten (Beleg gegen Issue #5 „kein Ergebnis“, dann Issue schliessen)",
    "status": "erledigt",
@@ -10,14 +88,14 @@
   {
    "id": "A21",
    "titel": "►► erster CI-Deploy mit Probelauf nach dem Merge von BUILD_LOG 320 pruefen (Job-Log: Version-ID, Rauchtest GRUEN, versions deploy, triggers deploy; live Cache = main) – Beleg in den naechsten Commit",
-   "status": "offen",
-   "beleg": "BUILD_LOG 320"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 320; BUILD_LOG 322 (Lauf 46248755799, Version bedeef2e, Rauchtest gruen, versions deploy 100 %, triggers deploy)"
   },
   {
    "id": "A22",
    "titel": "naechtlichen Mutationslauf auf 5dbc51c pruefen (Schwelle 91, hochgerechnet ≈ 93,4 %)",
-   "status": "offen",
-   "beleg": "BUILD_LOG 319, 320"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 319, 320; BUILD_LOG 322 (Lauf 46254628184 auf 43281e7: 93,32 %, Schwelle 91)"
   },
   {
    "id": "A18",
@@ -52,8 +130,8 @@
   {
    "id": "A03",
    "titel": "N42 B4 DORA (`tools/dora.py`, Sonnet; Plan in PLAN_NEUBAU N42) – B1/B2/B3-Rest erledigt (BUILD_LOG 320)",
-   "status": "offen",
-   "beleg": "BUILD_LOG 316, 317, 318 (Token-IP-Filter entfernt, live.yml 46160069908 grün), 319 (Entwurf `_to_delete/helfer/plan_n42_b124.md` (PC) – in PLAN_NEUBAU N42 übernehmen; Reihenfolge B2 -> B1 (Opus) -> B4 (Sonnet)); BUILD_LOG 320 (B1/B2 gebaut und geuebt)"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 316, 317, 318 (Token-IP-Filter entfernt, live.yml 46160069908 grün), 319 (Entwurf `_to_delete/helfer/plan_n42_b124.md` (PC) – in PLAN_NEUBAU N42 übernehmen; Reihenfolge B2 -> B1 (Opus) -> B4 (Sonnet)); BUILD_LOG 320 (B1/B2 gebaut und geuebt); BUILD_LOG 322 (tools/dora.py, dora.yml, Waechter 4e18, E082)"
   },
   {
    "id": "A04",
@@ -88,14 +166,14 @@
   {
    "id": "A09",
    "titel": "Inhalt danach: AP1 komplett bis Fruehjahr 2027",
-   "status": "offen",
-   "beleg": "BUILD_LOG 301 R5"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 301 R5; BUILD_LOG 323: ersetzt durch Qualitaetsrunden A26-A28 (E083)"
   },
   {
    "id": "A10",
    "titel": "gmail auf fisi 1.3.19? (web.de gemessen 1.3.19, BUILD_LOG 318) – sha1 fisi-lernapp = 6cf5d763 pruefen, `tools/plugin/installiert.txt` nachziehen",
-   "status": "offen",
-   "beleg": "BUILD_LOG 315, 316, 317, 318"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 315, 316, 317, 318; BUILD_LOG 322 (gmail fisi 1.3.19, sha1 6cf5d763 = Repo)"
   },
   {
    "id": "A11",

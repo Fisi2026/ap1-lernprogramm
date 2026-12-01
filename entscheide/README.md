@@ -107,3 +107,11 @@ Was sich dadurch aendert, was dafuer in Kauf genommen wird, wo es geprueft wird.
 | E079 | UP031-Rest: ruff schreibt um, Typ von Hand belegt, format_gleich.py beweist | `E079-up031-mischweg.md` |
 | E080 | Sicherheitsgruppe S als eigene Ratschen-Zahl `ruff_s`, begruendete Ausnahmen statt noqa | `E080-ruff-s-sicherheitsgruppe.md` |
 | E081 | „Kann ich schon“: Fragen ausblenden, als richtig gebucht, zurückholbar unter „Markierte Fragen“ | `E081-kann-ich-schon.md` |
+| E082 | DORA: vier Kennzahlen, ohne Rollback-Erfassung und ohne Nacharbeit | `E082-dora-ohne-rollback-und-nacharbeit.md` |
+| E083 | Qualitätsrunden statt Katalog-Lückensuche; Wichtigkeit je Frage für AP1 und AP2 | `E083-qualitaetsrunden-und-wichtigkeit-je-frage.md` |
+| E084 | Wichtigkeit je Frage: Ebel 0–3 je Prüfungsteil | `E084-wichtigkeit-ebel-0-3.md` |
+| E085 | Wirkung der Wichtigkeit je Teil (Ziehung, „Nur AP2“, Bereitschaft, Wächter) | `E085-wichtigkeit-wirkung-je-teil.md` |
+| E086 | Reihenfolge der Qualitätsrunden nach M05: nach Größe aufsteigend | `E086-reihenfolge-qualitaetsrunden.md` |
+| E087 | AP1-Wichtigkeit nur, wo der AP1-Katalog den Stoff selbst nennt; Löschung unter Wächter-Minimum → neu schreiben | `E087-ap1-wichtigkeit-erzwingt-pruefungsteil.md` |
+| E088 | M07: Nachkalkulation > 100 % = Mehrkosten, nicht Verlust; Ist ÷ Soll heißt Kostenerreichungsgrad; alle 52 Ä umsetzen | `E088-m07-nachkalkulation-lesart-und-begriff.md` |
+| E089 | M06: alle 39 Ä umsetzen; Kurs 06 korrigieren und ergänzen; Kurs 7.4 um Sparten und Prokura ergänzen; v2.14.5 | `E089-m06-umsetzung-kurs06-und-kurs74.md` |

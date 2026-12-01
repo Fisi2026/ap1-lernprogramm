@@ -107,7 +107,7 @@ describe("Üben", () => {
     const gruppe = screen.getByRole("radiogroup", { name: "Prüfungsteil" });
     expect(gruppe.getAttribute("aria-describedby")).toBeTruthy();
     expect(gruppe).toHaveAccessibleDescription(/Entscheidet, welche Fragen überhaupt gezogen werden/);
-    const erwartet: [string, string][] = [["Beide", "AP1-Stoff und AP2-Zusatz"], ["Nur AP1", "was in Teil 1 drankommt"], ["Nur AP2", "Subnetting, Datenbanken, WiSo"]];
+    const erwartet: [string, string][] = [["Beide", "AP1-Stoff und AP2-Zusatz"], ["Nur AP1", "was in Teil 1 drankommt"], ["Nur AP2", "was in Teil 2 drankommt"]];
     for (const [name, erklaerung] of erwartet) {
       expect(within(gruppe).getByRole("radio", { name })).toHaveAccessibleDescription(erklaerung);
     }

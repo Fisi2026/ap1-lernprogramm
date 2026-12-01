@@ -1,5 +1,37 @@
 # Changelog
 
+## v2.14.4
+
+- Leistungserbringung und Auftragsabschluss (M07) geprüft: 179 Fragen nach Wichtigkeit je Prüfungsteil bewertet, 52 Fragen korrigiert – u. a. Pönale und Service-Credits nur, wenn vereinbart; Abnahme ohne Vorbehalt kostet Nacherfüllung, Minderung und Rücktritt (Schadensersatz bleibt); Gefahrübergang nach § 644 BGB; fünf Personentypen im Veränderungsprozess; Leitbild, Vision und Mission getrennt
+- Nachkalkulation einheitlich: Ist ÷ Soll heißt Kostenerreichungsgrad; über 100 % bedeutet Mehrkosten und weniger Gewinn – Verlust erst, wenn die Ist-Kosten den Angebots- bzw. Festpreis übersteigen (Lernunterlage 7.7 und Modul 02 angeglichen)
+- Lernunterlage 7.4: Mehrliniensystem (mehrere Fachvorgesetzte) klar von der Matrixorganisation (Funktion × Projekt) abgegrenzt
+- Fallaufgabe 04: drei Verweise auf die richtigen Abschnitte der Lernunterlage gesetzt
+
+## v2.14.3
+
+- Projektmanagement (M01) geprüft: 153 Fragen nach Wichtigkeit je Prüfungsteil bewertet, eine doppelte Frage zur Machbarkeit entfernt, 32 Fragen korrigiert (u. a. Toleranz bei Kostenabweichungen, Maßnahmentypen der Risikoanalyse, vier Dimensionen der Machbarkeit, Datenschutz bei KI im Support)
+- Lernunterlage 1.2 ergänzt: magisches Dreieck (Umfang – Zeit – Kosten) und Aufwand-Nutzen-Matrix (Quick Win, strategisches Projekt, Lückenfüller, vermeiden); Spickzettel ebenso
+- Umlaute in vier Fragen aus M03, M05 und M07 berichtigt
+
+## v2.14.2
+
+- Kundenberatung, Kommunikation und Marketing (Modul 02) überarbeitet: 10 doppelte oder fehlerhafte Fragen entfernt, 19 Fragen korrigiert – unter anderem Bezugskalkulation, aktuelle Partnerprogramme und Distributoren, „business days“ als Arbeitstage Montag bis Freitag
+- Neue Frage zur Rückmeldung im Sender-Empfänger-Modell; alle Fragen aus Modul 02 haben jetzt eine Wichtigkeit für AP1 (nach dem Prüfungskatalog).
+
+## v2.14.1
+
+- Wirtschafts- und Sozialkunde (Modul 08) überarbeitet: 12 doppelte oder fehlerhafte Fragen entfernt, 44 Fragen korrigiert – unter anderem Ausbildungsvertrag in Textform (seit 1.8.2024), Anrechnung der Berufsschulzeit, Tarifbindung und Mindestlohn, Firmengrundsätze nach HGB. Eine doppelte Führungsfrage ist jetzt eine neue Zuordnungsaufgabe zu Rechtsformen.
+- Alle Fragen aus Modul 08 haben jetzt eine Wichtigkeit für AP2 (nach dem Prüfungskatalog).
+
+## v2.14.0
+
+- Neu: Jede Frage kann jetzt eine eigene Wichtigkeit für AP1 und AP2 tragen (nach dem Prüfungskatalog). Bewertet ist bisher Modul 05 (Qualitätssicherung); die übrigen Module folgen. Wichtige Fragen kommen häufiger dran, und unter „Nur AP2“ übst du jetzt auch die Qualitätsmanagement-Fragen, die in Teil 2 vorkommen.
+- Die Bereitschaft steht jetzt getrennt für AP1 und AP2 – in der Statistik als zwei Kacheln, auf der Startseite für den Prüfungsteil, den du in den Einstellungen gewählt hast.
+
+## v2.13.3
+
+- Qualitätssicherung (Modul 05) überarbeitet: 14 doppelte oder fehlerhafte Fragen entfernt, 10 Fragen korrigiert (Erklärungen, eine mehrdeutige Antwortoption, Grammatik, Bewertung einer Freitextfrage).
+
 ## v2.13.2
 
 - Getippte Antworten: Ein Leerzeichen vor dem Satzzeichen am Ende (z. B. „Router .“) macht eine richtige Antwort nicht mehr falsch.

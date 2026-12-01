@@ -33,7 +33,7 @@ import { Updatehinweis } from "@/huelle/Updatehinweis";
 import { Bereichsgrenze } from "@/huelle/Bereichsgrenze";
 import { PoolWartet, SchirmLaedt } from "@/huelle/Ladehuelle";
 import { usePoolStatus } from "@/huelle/usePool";
-import { nochmalPool, poolStatus } from "@/daten/laden";
+import { FRAGEN, nochmalPool, poolStatus } from "@/daten/laden";
 import { kennzahlen } from "@/kern/kennzahlen";
 import type { Messwert } from "@/huelle/Kopf";
 
@@ -75,7 +75,7 @@ const SCHIRME: Record<Bereich, (k: SchirmKontext) => ReactNode> = {
     <Einzelfrage key={route.frageId ?? ""} id={route.frageId} lernstand={lernstand} geheZu={geheZu} />
   ),
   ueben: ({ lernstand }) => <Ueben lernstand={lernstand} />,
-  stat: ({ lernstand }) => <Statistik stand={lernstand.stand} />,
+  stat: ({ lernstand, poolDa }) => <Statistik stand={lernstand.stand} fragen={poolDa ? FRAGEN : []} />,
   einst: ({ lernstand, geheZu }) => <Einstellungen lernstand={lernstand} oeffneMeldungen={() => geheZu("meldungen")} />,
   fd: ({ lernstand, geheZu }) => <Fehlerdeck lernstand={lernstand} oeffneFrage={(id) => geheZu("frage", id)} />,
   meldungen: ({ geheZu }) => <Meldungsliste oeffneFrage={(id) => geheZu("frage", id)} />,
