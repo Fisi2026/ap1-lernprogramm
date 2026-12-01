@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.14.9
+
+Fallaufgaben überarbeitet: 26 Verweise zeigen jetzt auf den Kursabschnitt, der das Thema wirklich erklärt; vier inhaltliche Korrekturen (Datenübernahme im Einführungsplan, DSGVO-Begriff der Datenpanne, Servicezeit „montags bis freitags“, Erklärung zur Übertragungszeit).
+
 ## v2.14.8
 
 - Netzwerke (M04): Bei der Frage zum Aufbau einer IPv4-Adresse ist die richtige Antwort nicht mehr an ihrer Länge zu erkennen – die IPv6-Auswahlmöglichkeit nennt jetzt auch die Gruppengröße (16 Bit)

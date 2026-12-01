@@ -81,3 +81,4 @@ Bis zum Kern-Umbau (A27) stehen die Werte nur in der Befunddatei, nicht im Pool.
 | Q3 | M02 | 124 → 115 | erledigt 30.11. (10 gelöscht, 19 geändert, M02-031 neu als Stufe-2-Frage Kommunikationsmodelle (E087), Wichtigkeit 115/115; `docs/befunde/QUALITAET_M02.md`, BUILD_LOG 329) |
 | Q4 | M01 | 154 → 153 | erledigt 30.11. (016 gelöscht, 32 geändert, Kurs 1.2 magisches Dreieck + Aufwand-Nutzen-Matrix, Wichtigkeit 153/153; `docs/befunde/QUALITAET_M01.md`, BUILD_LOG 331) |
 | Q5–Q8 | M07, M06, M04, M03 | 179/232/285/337 | Reihenfolge nach Größe (E086) |
+| Q9 | Fälle | 9 Fälle / 45 Teilaufgaben | erledigt 01.12. (18 B, 27 Ä, 0 L; 26 Verweis-Abschnitte; Wichtigkeit 45/45 nur im Befund; `docs/befunde/QUALITAET_FAELLE.md`, BUILD_LOG 349) |

@@ -817,3 +817,24 @@ voller `check.sh` siehe Commit.
 **Modell:** Opus 5.5 (Desktop, PC, Konto gmail, Orchestrator) · 5h 8 % → 19 % · 7T 49 % → 50 %.
 
 **Damit offen:** Plugin fisi 1.3.22 ([regeln]-Zeile im Hook) ausrollen: nach dem Merge `bash tools/werkzeug_release.sh` (+ `--pruefe` signiert), `.plugin` an den Nutzer, in BEIDEN Konten installieren, Prüfsummen gegen die Startausgabe, `tools/plugin/installiert.txt` im nächsten echten Commit; prüfen, dass jeder Nutzer-Prompt die Zeile `[regeln]` trägt · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
+
+## 01.12.2026 (349) - A53 Q9 Fälle-Qualitätsrunde (27 Ä, 26 Verweise) · Kurs-Abgleich gesammelt (A55) · Release v2.14.9
+
+**Zerlegung (vor dem 1. Schritt):** Paket 1 Fälle (`pool/pool_faelle.json`) macht die Leitung selbst; Paket 3 Kurs-Abgleich läuft parallel in
+drei `entwurf`-Agenten (Sonnet) auf getrennten Kursblöcken (01/02/05/08 · 03/04 · 06/07), nur Lesen, Ausgabe in Kopien; Paket 2 Nachscan
+nicht parallel, weil es dieselben `pool/*.json` schreibt wie Paket 1. Keine Worktree-Sitzung: die Cloud-Routine hat kein `start_session`.
+**Was:** Selbstständiger Cloud-Lauf (geplante Aufgabe, Nutzer-Freigaben 01.12.). Q9: alle 9 Fälle ganz gelesen (Szenario + 45 Teilaufgaben,
+alle Felder), Wichtigkeit Ebel 0–3 je Teil, `docs/befunde/QUALITAET_FAELLE.md`: **18 B, 27 Ä, 0 L**. Hauptbefund: 26 von 45 Verweisen
+zeigten auf einen Abschnitt, der das Thema nicht führt (u. a. „5.3“, den es nicht gibt) – Wächter 4e2 prüft nur die Existenz. Dazu
+FALL-01-e (Aussage ↔ eigene Erklärung), FALL-03-c (Art. 4 Nr. 12 DSGVO), FALL-07-b/c („werktags“ ↔ Mo–Fr-Rechnung), FALL-08-e
+(Distraktorerklärung „falsche Richtung“ ↔ doppelter Faktor). Keine Bildanteile (`grep -c '"svg"'` = 0). Paket 3: 71 Kurs-Befunde gesammelt
+in `docs/befunde/KURS_ABGLEICH.md` (KA1–29, KB1–21, KC1–21, KF1–6), 6 Stichproben selbst nachgemessen, nichts umgesetzt. KC15 (M07-016,
+E088-Ä halb umgesetzt) probiert und zurückgesetzt: Pflicht-Gruppe in die Kür → `test_freitext` 4 Durchrutscher. Paket 4: aufgaben.json
+hat nichts Offenes ohne Nutzer/PC (A52 braucht `werkzeug_release.sh` über die Training Shell, A08/A12/A16/A18/A24 Nutzer oder PC);
+`tools/plugin/installiert.txt` gmail 1.3.22 (Cloud: sha1 8464fe15/83110cd7 = SOLL). `../Buch` per add_repo geklont (Katalog).
+Release v2.14.9 (Patch, Freigabe des Laufs).
+**Gemessen:** `pool_laden.js --pruefe` POOL 1451 9 45 · `suite.sh didaktik` 54/0 · `suite.sh freitext` 38/0 (nach Rücksetzen M07-016) ·
+`pool_query.js verweise` Fälle nur noch als „Thema zeigt sonst …“-Kandidaten · voller `check.sh` siehe Commit.
+**Modell:** Opus 5.5 (Cloud, Konto gmail, geplante Aufgabe, Orchestrator) · 5h 30 % → 70 % · 7T 52 % → 57 %.
+
+**Damit offen:** Poolweiter Nachscan aller Fehlerklassen aus QUALITAET_M01–M08 (+ FAELLE) über alle pool/*.json, jeden Treffer bewerten → docs/befunde/NACHSCAN_KLASSEN.md; Ä nach Muster umsetzen (Cloud, Opus) · Nutzer: Kurs-Abgleich entscheiden – docs/befunde/KURS_ABGLEICH.md F1–F4 (Fachfehler im Lehrtext, fehlende Begriffe, M07-016, M04-319) · Nutzer: FALL-02-e Subnetting im AP1-Fall (QUALITAET_FAELLE.md N1, Empfehlung: auf AP1-Tiefe umschreiben) · Plugin fisi 1.3.22 ([regeln]-Zeile im Hook) ausrollen: nach dem Merge `bash tools/werkzeug_release.sh` (+ `--pruefe` signiert), `.plugin` an den Nutzer, in BEIDEN Konten installieren, Prüfsummen gegen die Startausgabe, `tools/plugin/installiert.txt` im nächsten echten Commit; prüfen, dass jeder Nutzer-Prompt die Zeile `[regeln]` trägt · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
