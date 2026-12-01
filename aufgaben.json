@@ -2,6 +2,12 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag.",
  "aufgaben": [
   {
+   "id": "A49",
+   "titel": "Orchestrator-Regel (nur die Hauptsitzung startet Sitzungen) und Archivieren fertiger Unterchats in beiden Konten verankern (Skill fisi-lernapp, Verweis agenten-orchestrierung, regeln/git.md), Plugin 1.3.21",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 346"
+  },
+  {
    "id": "A48",
    "titel": "`.tooling` unvollständig: `.tooling/node_modules/jscpd/bin/jscpd` fehlt, `bash tools/einrichten.sh --pruefen` meldet `.tooling` OFFEN (jsdom/ajv/axe laden) – Ursache messen und beheben",
    "status": "offen",
@@ -15,9 +21,9 @@
   },
   {
    "id": "A46",
-   "titel": "Plugin fisi 1.3.20 (Parallel arbeiten = Standard) in BEIDEN Konten installieren (gmail und web.de), danach Skill-Prüfsummen gegen die Startausgabe und `tools/plugin/installiert.txt` im nächsten echten Commit nachziehen",
+   "titel": "Plugin fisi 1.3.21 (Parallel arbeiten = Standard + Orchestrator/Archivieren; 1.3.20 übersprungen) in BEIDEN Konten installieren (gmail und web.de), danach Skill-Prüfsummen gegen die Startausgabe und `tools/plugin/installiert.txt` im nächsten echten Commit nachziehen",
    "status": "offen",
-   "beleg": "BUILD_LOG 344"
+   "beleg": "BUILD_LOG 346"
   },
   {
    "id": "A45",

@@ -174,17 +174,32 @@ und „Semgrep“; nur Squash. Ein direkter Push auf main scheitert („required
   betroffenen vitest-Dateien (Sekunden).
 - **Weiterarbeiten statt warten:** während `check.sh`/CI laufen, das nächste Paketstück bauen; committet wird erst bei Grün.
 - **Belege ohne eigenen Push:** CI-/Live-Nachweise kommen in den nächsten echten Commit, nie als eigener Doku-Push.
-- **Parallel arbeiten = Standard (Nutzer-Entscheid 01.12.2026, Wortlaut `regeln/git.md`) – ohne dass der Nutzer es sagt:**
-  1. Jede Etappe beginnt mit der Zerlegung in unabhängige Teile mit getrennten Dateien (z. B. Pool-Änderungen ↔
+- **Parallel arbeiten = Standard (Nutzer-Entscheid 01.12.2026, Wortlaut `regeln/git.md`) – ohne dass der Nutzer es sagt.
+  Zerlegen und Starten macht NUR der Orchestrator (Block „Orchestrator“ unten):**
+  1. Der Orchestrator zerlegt jede Etappe in unabhängige Teile mit getrennten Dateien (z. B. Pool-Änderungen ↔
      Kursdatei/Spickzettel ↔ Werkzeug/Doku).
-  2. Jeder abtrennbare Teil startet SOFORT als eigene Sitzung: `start_session` mit `initiation: user_asked`,
-     `context: fresh`, `use_worktree: true`, vollständiger Brief (Dateien, Ziel, „fertig“ = …, nur eigener Zweig, kein Push).
-  3. Eine Leitung übernimmt die Zweige per `git cherry-pick -n` und fährt EIN volles `check.sh`, EINEN Commit über
-     `gitc.sh`, EINEN Push.
+  2. Er startet jeden abtrennbaren Teil SOFORT als eigene Sitzung: `start_session` mit `initiation: user_asked`,
+     `context: fresh`, `use_worktree: true`, vollständiger Brief (Dateien, Ziel, „fertig“ = …, nur eigener Zweig, kein Push,
+     Orchestrator-Regel + Orchestrator-ID).
+  3. Eine Leitung (der Orchestrator oder ein von ihm benannter Unterchat) übernimmt die Zweige per `git cherry-pick -n`
+     und fährt EIN volles `check.sh`, EINEN Commit über `gitc.sh`, EINEN Push.
   4. Gemeinsame Dateien (`BUILD_LOG.md`, `aufgaben.json`, `pool/*.json`) schreibt nur die Leitung.
-  5. Jeder Brief an eine Folgesitzung gibt diese Regel weiter.
+  5. Jeder Brief an eine Folgesitzung gibt diese Regel und die Orchestrator-Regel weiter.
   Nicht fragen, nicht ankündigen. Ausnahme nur: die Etappe ist nicht teilbar – das in einem Satz begründen.
   Sitzungen sind keine Subagenten: Subagenten regelt `fisi:agenten-orchestrierung`.
+- **Orchestrator – nur er startet Sitzungen (Nutzer-Entscheid 01.12.2026, Wortlaut `regeln/git.md`):**
+  1. Orchestrator ist die Sitzung, mit der der Nutzer spricht. Nur sie startet Sitzungen, teilt die Arbeit auf und stimmt
+     die Zweige ab.
+  2. Ein Unterchat (jede Sitzung, die ein Brief gestartet hat) ruft NIE `start_session` oder `hand_off_to_session` auf –
+     auch nicht an der Kontext-Schwelle, nicht für Parallelteile, nicht für Folgearbeit. Stattdessen: Übergabe-Notiz in den
+     gemeinsamen Notizordner, eine Meldung per `SendMessage` an die Orchestrator-ID, Zug beenden. Unterchats schreiben
+     einander nicht; alles läuft über den Orchestrator.
+  3. Jeder Brief enthält diese Regel und die Orchestrator-ID (`local_…`).
+  4. Einzige Ausnahme: Erreicht der Orchestrator selbst die Schwelle, übergibt er die Rolle an EINE neue
+     Orchestrator-Sitzung (Brief mit allen laufenden Unterchats, deren IDs und Zweigen) und meldet den Unterchats die neue ID.
+  5. **Archivieren:** Der Orchestrator archiviert jede fertige Unter-Sitzung (PR gemergt, Zweig übernommen oder sauber
+     übergeben) sofort mit `archive_session`. Die App-Einstellung „Auto-Archiv bei PR-Schluss“ ist seit 01.12.2026 an
+     und ersetzt das nicht (Sitzungen ohne eigenen PR bleiben sonst liegen).
 
 - Nur `*.md` / `tools/plugin/` geändert: Schritte 2–8 in EINEM Lauf –
   `bash tools/hinter.sh dc 'bash tools/doku_commit.sh _to_delete/helfer/<msg>.txt <pfade>'`, dann `bash tools/warte.sh dc 45`
@@ -236,7 +251,10 @@ vorher/nachher (`[limits]`-Zeilen) – damit wird „billiger“ gemessen statt 
 
 Nur wenn der Nutzer es in diesem Chat verlangt („Übergabe“, „neuer Chat“, „übergib“). Nie von selbst, auch nicht an einer
 Kontext-Schwelle (dort nur vorschlagen). **Jeder Brief an eine Folgesitzung (Übergabe, `start_session`, Aufgabe) trägt die
-Regel „Parallel arbeiten = Standard“ (Abschnitt „Prüfen, committen, pushen“) mit.** Der neue Chat ist eine geplante Aufgabe, die eine frische Sitzung startet und so
+Regeln „Parallel arbeiten = Standard“ und „Orchestrator“ (Abschnitt „Prüfen, committen, pushen“) mit.**
+⛔ **Ein Unterchat übergibt nie selbst** (kein `start_session`, kein `hand_off_to_session`, keine geplante Aufgabe): an der
+Schwelle schreibt er eine Übergabe-Notiz in den gemeinsamen Notizordner, meldet sich per `SendMessage` beim Orchestrator
+und beendet den Zug; der Orchestrator entscheidet, wer weitermacht. Was folgt, gilt nur für den Orchestrator. Der neue Chat ist eine geplante Aufgabe, die eine frische Sitzung startet und so
 weitermacht, als hätte der Nutzer sie geöffnet und „weiter“ geschrieben.
 ⚠️ Die Übergabe-Sitzung hat **kein Repo** (geplante Aufgaben bekommen keins, `add_repo` fehlt dort – gemessen 17.10.) und
 arbeitet darum über die Training Shell des PCs. Ohne PC-Bedarf stattdessen eine Cloud-Sitzung anlegen (Abschnitt oben).
