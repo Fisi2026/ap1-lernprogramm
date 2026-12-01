@@ -2,10 +2,16 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag.",
  "aufgaben": [
   {
+   "id": "A35",
+   "titel": "Q6 M06 umsetzen (E089): alle 39 Ä aus `docs/befunde/QUALITAET_M06.md`, Kurs 06 (Widersprüche IDS/Port 443 und Passwort-Hash; Art. 12 Monatsfrist, Marktortprinzip; Strukturanalyse, ECDHE, präventiv/reaktiv, Incident-Response-Phasen, Passwort-Manager), Kurs 7.4 (Sparten, Prokura, § 54 Abs. 2 HGB), Release v2.14.5 – läuft in Sitzung „m06-umsetzung“ (danach Q7 M04, dann M03 – dort auch M03-743 „FK03“ und M03-314 „kontrollrechnung“)",
+   "status": "offen",
+   "beleg": "BUILD_LOG 337, E089"
+  },
+  {
    "id": "A34",
    "titel": "Q6 Qualitaetsrunde M06 (232 Fragen) nach E083/E084/E087 wie M01/M02/M05/M07/M08 – jede Frage als ganzes JSON lesen (in Bloecken à ~40, je Sitzung 1–2 Bloecke), Kurs 06 ganz, Ebel AP1/AP2, B/Ä/L in `docs/befunde/QUALITAET_M06.md`, Fehlerklassen poolweit nachscannen, Vorlage per AskUserQuestion, Umsetzung in eigener Sitzung (danach M04, M03 – dort auch M03-743 „FK03“ und M03-314 „kontrollrechnung“); B-Zeilen mit Kursbefund aus M07 nur nach Rueckfrage (z. B. 312 „Sparten nicht in Kurs 7.4“)",
-   "status": "offen",
-   "beleg": "BUILD_LOG 336, E088"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 337 (232/232 gelesen: 193 B, 39 Ä, 0 L; Bildfragen gerendert; poolweiter Nachscan ohne neuen Fall; E089)"
   },
   {
    "id": "A33",
