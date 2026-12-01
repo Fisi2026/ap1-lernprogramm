@@ -83,7 +83,9 @@
     "ArbStättV",
     "Arbeitsschutz",
     "Bildschirmarbeitsplatz",
-    "Bildschirmarbeitsplätze"
+    "Bildschirmarbeitsplätze",
+    "Arbeitsplatz-IT",
+    "IT-Arbeitsplätze"
    ],
    "fenster": 90,
    "belegt": "2026-08-27 - M03-008 und M03-020 loesen korrekt auf, der Merksatz in M03-020 tat es nicht. 27.08. abends: zweite Fehlverwendung in FALL-02-t3 und M03-117 gefunden, nachdem pool_query.js die Faelle mitliest (B80/B84).",
@@ -464,6 +466,77 @@
    ],
    "fenster": 15,
    "belegt": "2026-12-01 - Q7 M04 Umsetzung (E090, BUILD_LOG 342): M04-486 nannte BestellID den Fremdschluessel.",
+   "entwarnung": []
+  },
+  {
+   "begriff": "Restwert",
+   "definition": "TCO = Anschaffung + Betriebskosten über die Nutzungsdauer + Entsorgung − Restwert (Kurs 03 Abschnitt 3.4 TCO). Eine TCO-Formel ohne Entsorgung ist unvollständig.",
+   "abgrenzung": "Formel „Anschaffung + (Betrieb × Jahre) − Restwert“ ohne Entsorgungsposten.",
+   "verbotene_nachbarn": [
+    "Jahren) − Restwert",
+    "Jahren) - Restwert",
+    "Jahre) − Restwert",
+    "Jahre) - Restwert"
+   ],
+   "fenster": 30,
+   "belegt": "2026-12-01 - Q8 M03 Umsetzung (E091, BUILD_LOG 345): M03-012 (musterloesung) und M03-541 (erklaerungKurz) nannten die TCO-Formel ohne Entsorgung.",
+   "entwarnung": []
+  },
+  {
+   "begriff": "TCO setzt sich aus",
+   "definition": "Zur TCO gehören Anschaffung, Betrieb, Entsorgung und der Restwert (Kurs 03 Abschnitt 3.4).",
+   "abgrenzung": "Aufzählung „Anschaffung sowie Wartungs- und Stromkosten“ als vollständige TCO.",
+   "verbotene_nachbarn": [
+    "Stromkosten zusammen; die"
+   ],
+   "fenster": 120,
+   "belegt": "2026-12-01 - Q8 M03 Umsetzung (E091, BUILD_LOG 345): M03-940 (erklaerungKurz) zählte die TCO ohne Entsorgung und Restwert auf.",
+   "entwarnung": []
+  },
+  {
+   "begriff": "169.254",
+   "definition": "169.254.0.0/16 (APIPA) ist link-lokal; „privat“ heißen die RFC-1918-Bereiche 10/8, 172.16/12, 192.168/16.",
+   "abgrenzung": "„169.254.x.x ist eine private Auto-Konfigurationsadresse“.",
+   "verbotene_nachbarn": [
+    "private Auto-Konfigurationsadresse",
+    "ist eine private"
+   ],
+   "fenster": 40,
+   "belegt": "2026-12-01 - Q8 M03 Umsetzung (E091, BUILD_LOG 345): M03-774 (Distraktorerklärung 1) nannte APIPA privat.",
+   "entwarnung": []
+  },
+  {
+   "begriff": "ArbStättV",
+   "definition": "ArbStättV = Arbeitsstättenverordnung (seit 2016 mit Anhang 6 Bildschirmarbeit).",
+   "abgrenzung": "„Arbeitsschutzbestimmung (ArbStättV)“.",
+   "verbotene_nachbarn": [
+    "Arbeitsschutzbestimmung"
+   ],
+   "fenster": 40,
+   "belegt": "2026-12-01 - Q8 M03 Umsetzung (E091, BUILD_LOG 345): M03-206 (frage) löste ArbStättV als Arbeitsschutzbestimmung auf.",
+   "entwarnung": []
+  },
+  {
+   "begriff": "BildschArbV",
+   "definition": "Die Bildschirmarbeitsverordnung ist 2016 in der ArbStättV (Anhang 6) aufgegangen; geltende Quelle ist die ArbStättV.",
+   "abgrenzung": "BildschArbV als geltende Vorschrift im Verweis („nach BildschArbV“, „; BildschArbV“).",
+   "verbotene_nachbarn": [
+    "nach BildschArbV",
+    "; BildschArbV"
+   ],
+   "fenster": 30,
+   "belegt": "2026-12-01 - Q8 M03 Umsetzung (E091, BUILD_LOG 345): M03-609 und M03-610 (verweis) nannten die BildschArbV als geltend.",
+   "entwarnung": []
+  },
+  {
+   "begriff": "6 GHz",
+   "definition": "802.11ax (Wi-Fi 6) nutzt 2,4 und 5 GHz; 6 GHz erst mit Wi-Fi 6E.",
+   "abgrenzung": "„ax auch 6 GHz“.",
+   "verbotene_nachbarn": [
+    "ax auch 6"
+   ],
+   "fenster": 20,
+   "belegt": "2026-12-01 - Q8 M03 Umsetzung (E091, BUILD_LOG 345): M03-613 (Distraktorerklärung 3) gab 802.11ax das 6-GHz-Band.",
    "entwarnung": []
   }
  ]

@@ -2,6 +2,18 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag.",
  "aufgaben": [
   {
+   "id": "A48",
+   "titel": "`.tooling` unvollständig: `.tooling/node_modules/jscpd/bin/jscpd` fehlt, `bash tools/einrichten.sh --pruefen` meldet `.tooling` OFFEN (jsdom/ajv/axe laden) – Ursache messen und beheben",
+   "status": "offen",
+   "beleg": "BUILD_LOG 345"
+  },
+  {
+   "id": "A47",
+   "titel": "Live-Beleg v2.14.7 (M03-Umsetzung) im eingebauten Browser in den nächsten Commit übernehmen; doppelten Kurs-Zweig `claude/jolly-ellis-63918b` (a3279f1, nicht übernommen) und Zweig `claude/a44-kurs03-af3710` samt Worktrees aufräumen",
+   "status": "offen",
+   "beleg": "BUILD_LOG 345"
+  },
+  {
    "id": "A46",
    "titel": "Plugin fisi 1.3.20 (Parallel arbeiten = Standard) in BEIDEN Konten installieren (gmail und web.de), danach Skill-Prüfsummen gegen die Startausgabe und `tools/plugin/installiert.txt` im nächsten echten Commit nachziehen",
    "status": "offen",
@@ -16,8 +28,8 @@
   {
    "id": "A44",
    "titel": "Q8 M03 umsetzen (E091): alle 50 Ä aus `docs/befunde/QUALITAET_M03.md` plus 5 Zusatz-Ä (M01-008, M05-109, M06-017, M06-308, M06-942); Klasse N nach Fragentiefe (079, 483, 562, 702, 706, 961; 030, 035, 085, 990, 991, 992; Gebietsanteil vorher rechnen); Kurs 03 K1–K7, Spickzettel prüfen; Anker `begriffe_belegt.json` mit Gegenprobe; Release v2.14.7 – in eigener Sitzung",
-   "status": "offen",
-   "beleg": "BUILD_LOG 343"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 345, v2.14.7 (50 Ä + 5 Zusatz-Ä, Klasse N je Frage, Kurs 03 K1–K7, Anker 10 → 0, Wichtigkeit 1451/1451; siehe QUALITAET_M03.md „Stand Umsetzung“)"
   },
   {
    "id": "A41",

@@ -2,6 +2,11 @@
   {
     "id": "M03-840",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1391 VLAN"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -44,6 +49,11 @@
   {
     "id": "M03-841",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1391 VLAN"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -85,6 +95,11 @@
   {
     "id": "M03-842",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1391 Inter-VLAN"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -125,6 +140,11 @@
   {
     "id": "M03-843",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1391 Inter-VLAN"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -145,28 +165,34 @@
           "SVI",
           "VLAN-Schnittstelle",
           "Routingtabelle",
-          "Inter-VLAN-Routing"
+          "Inter-VLAN-Routing",
+          "Trunk",
+          "erlaubte VLANs",
+          "ACL",
+          "Firewall",
+          "Subnetzmaske"
         ],
         [
-          "Trunk",
-          "Trunk-Port",
-          "erlaubte VLANs",
-          "allowed"
+          "ipconfig",
+          "ping",
+          "tracert",
+          "show"
         ]
       ],
       "kuer": [
-        "ipconfig",
-        "ping",
-        "ACL",
-        "tracert",
-        "Subnetzmaske",
-        "show"
+        "Trunk-Port",
+        "allowed"
       ]
     }
   },
   {
     "id": "M03-844",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1391 VLAN"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -193,6 +219,11 @@
   {
     "id": "M03-845",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1391 VLAN"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -231,6 +262,11 @@
   {
     "id": "M03-846",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1391 Inter-VLAN"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -252,6 +288,11 @@
   {
     "id": "M03-847",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1391 Inter-VLAN"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -284,6 +325,11 @@
   {
     "id": "M03-848",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1391 Inter-VLAN"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -322,6 +368,11 @@
   {
     "id": "M03-849",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1391 Inter-VLAN"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -358,6 +409,11 @@
   {
     "id": "M03-850",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1391 Trunk"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -394,6 +450,11 @@
   {
     "id": "M03-851",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1391 Trunk"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -422,6 +483,11 @@
   {
     "id": "M03-852",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1391 Inter-VLAN"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -448,6 +514,11 @@
   {
     "id": "M03-853",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1391 VLAN"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -474,6 +545,11 @@
   {
     "id": "M03-854",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -486,7 +562,7 @@
       "Router",
       "Layer-3-Switch",
       "ARP (Address Resolution Protocol)",
-      "Spanning Tree Protocol",
+      "Repeater",
       "DHCP (Dynamic Host Configuration Protocol)"
     ],
     "spalten": [
@@ -527,8 +603,8 @@
         false
       ],
       [
-        false,
         true,
+        false,
         false,
         false
       ],
@@ -539,13 +615,18 @@
         true
       ]
     ],
-    "erklaerungKurz": "Hub L1 · Switch L2 · Router L3 · Layer-3-Switch L2 und L3 · ARP L2 (liefert die MAC-Adresse) · Spanning Tree L2 (zwischen Switches) · DHCP L7 (Anwendungsprotokoll über UDP).",
-    "erklaerungLang": "Eingeordnet wird danach, womit das Gerät oder Protokoll arbeitet.\n• Hub: verteilt nur Signale (L1); Switch: MAC-Adressen (L2); Router: IP-Adressen (L3).\n• Der Layer-3-Switch switcht innerhalb der VLANs (L2) und routet zwischen ihnen (L3).\n• ARP ermittelt zur IP-Adresse die MAC-Adresse für die Zustellung auf Schicht 2.\n• Spanning Tree verhindert Schleifen zwischen Switches und arbeitet auf Schicht 2.\n• DHCP ist ein Anwendungsprotokoll (Schicht 7), transportiert über UDP 67/68.\nMerke: Signal L1 · MAC L2 · IP L3 · Dienst L7.",
+    "erklaerungKurz": "Hub L1 · Switch L2 · Router L3 · Layer-3-Switch L2 und L3 · ARP L2 (liefert die MAC-Adresse) · Repeater L1 (verstärkt nur das Signal) · DHCP L7 (Anwendungsprotokoll über UDP).",
+    "erklaerungLang": "Eingeordnet wird danach, womit das Gerät oder Protokoll arbeitet.\n• Hub: verteilt nur Signale (L1); Switch: MAC-Adressen (L2); Router: IP-Adressen (L3).\n• Der Layer-3-Switch switcht innerhalb der VLANs (L2) und routet zwischen ihnen (L3).\n• ARP ermittelt zur IP-Adresse die MAC-Adresse für die Zustellung auf Schicht 2.\n• Der Repeater verstärkt nur das Signal und arbeitet wie der Hub auf Schicht 1.\n• DHCP ist ein Anwendungsprotokoll (Schicht 7), transportiert über UDP 67/68.\nMerke: Signal L1 · MAC L2 · IP L3 · Dienst L7.",
     "verweis": "Modul 03, Abschnitt 3.2 – OSI-Modell und Protokolle"
   },
   {
     "id": "M03-855",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1391 VLAN"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -588,6 +669,11 @@
   {
     "id": "M03-856",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 IP/MAC"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",

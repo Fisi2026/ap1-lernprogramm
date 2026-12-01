@@ -596,12 +596,16 @@
         [
           "Richtlinie",
           "organisatorisch",
-          "Zugriffskontrolle"
+          "schulen",
+          "Schulung"
         ],
         [
           "USB-Stick",
+          "USB-Sticks",
           "Datenträger",
-          "portable Medien"
+          "Wechseldatenträger",
+          "portable Medien",
+          "mobile Datenträger"
         ]
       ],
       "kuer": [
@@ -5023,10 +5027,16 @@
           "Rechtekonzept",
           "Administratorrechte",
           "Dienste deaktivieren"
+        ],
+        [
+          "Backup",
+          "Passwort",
+          "Protokollierung",
+          "Logging",
+          "Virenschutz"
         ]
       ],
       "kuer": [
-        "Backup",
         "technisch",
         "organisatorisch",
         "Härtung"

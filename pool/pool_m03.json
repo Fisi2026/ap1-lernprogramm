@@ -2,6 +2,11 @@
   {
     "id": "M03-001",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI/DNS"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -28,6 +33,11 @@
   {
     "id": "M03-002",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -54,6 +64,11 @@
   {
     "id": "M03-003",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Switch"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -80,6 +95,11 @@
   {
     "id": "M03-004",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 SSD/HDD"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -106,6 +126,11 @@
   {
     "id": "M03-005",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Peripherie/Schnittstellen"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -145,6 +170,11 @@
   {
     "id": "M03-006",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Übertragungsraten"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Daten & Übertragung",
     "gebiet": "A2",
@@ -170,6 +200,11 @@
   {
     "id": "M03-007",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Energiekosten"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Energie",
     "gebiet": "A2",
@@ -195,6 +230,11 @@
   {
     "id": "M03-008",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Gütesiegel, Barrierefreiheit"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -220,7 +260,7 @@
       ],
       [
         "BITV",
-        "Barrierefreie-Informationstechnik-Verordnung für barrierefreie Arbeitsplatz-IT"
+        "Barrierefreie-Informationstechnik-Verordnung für barrierefreie IT öffentlicher Stellen des Bundes"
       ]
     ],
     "extra": [
@@ -233,6 +273,11 @@
   {
     "id": "M03-009",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Kauf/Leasing"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -269,6 +314,11 @@
   {
     "id": "M03-010",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Ergonomie"
+    },
     "modul": "M03",
     "thema": "Ergonomie & Barrierefreiheit",
     "gebiet": "A3",
@@ -302,9 +352,14 @@
           "Blickrichtung"
         ],
         [
+          "Augen schonen",
+          "Augen geschont",
+          "Augenbelastung",
+          "Ermüdung",
           "Rückenschmerzen",
-          "Lesedistanzen",
-          "Flimmerfreiheit"
+          "Haltung",
+          "Lesedistanz",
+          "Anstrengung"
         ]
       ],
       "kuer": [
@@ -316,6 +371,11 @@
   {
     "id": "M03-011",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Wirkungsgrad"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Energie",
     "gebiet": "A2",
@@ -354,13 +414,18 @@
   {
     "id": "M03-012",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 TCO"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: TCO (Total Cost of Ownership)",
-    "musterloesung": "TCO (Gesamtbetriebskosten) umfasst alle direkten und indirekten Kosten, die während des gesamten Lebenszyklus eines IT-Systems anfallen. Die Formel lautet: TCO = Anschaffungskosten + (Betriebskosten × Laufzeit in Jahren) − Restwert am Ende. Betriebskosten sind Strom, Wartung, Support, Schulung, Lizenzen, Reparaturen. TCO ermöglicht einen fairen Vergleich zwischen verschiedenen Systemen und Erwerbsmodellen (Kauf vs. Leasing).",
+    "musterloesung": "TCO (Gesamtbetriebskosten) umfasst alle direkten und indirekten Kosten, die während des gesamten Lebenszyklus eines IT-Systems anfallen. Die Formel lautet: TCO = Anschaffungskosten + (Betriebskosten × Laufzeit in Jahren) + Entsorgungskosten − Restwert am Ende. Betriebskosten sind Strom, Wartung, Support, Schulung, Lizenzen, Reparaturen. TCO ermöglicht einen fairen Vergleich zwischen verschiedenen Systemen und Erwerbsmodellen (Kauf vs. Leasing).",
     "erklaerungKurz": "TCO berechnet alle Kosten über den gesamten Lebenszyklus hinweg, nicht nur die Anschaffung.",
     "erklaerungLang": "Die TCO-Analyse (Total Cost of Ownership) ist zentral für Managemententscheidungen.\n• Ein günstiger Server mit hohem Stromverbrauch kann in der TCO teurer sein als ein teurer, aber effizienter.\n• TCO berücksichtigt auch Ausfallzeiten (Downtime) und Ausfallkosten.\nMerke: Nicht der Kaufpreis entscheidet, sondern die Gesamtkosten über die Nutzungsdauer.",
     "verweis": "Modul 03, Abschnitt 3.4, Kostenarten und Wirtschaftlichkeit",
@@ -393,6 +458,11 @@
   {
     "id": "M03-013",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 WLAN-Standards"
+    },
     "modul": "M03",
     "thema": "WLAN & Übertragungsstandards",
     "gebiet": "A2",
@@ -419,6 +489,11 @@
   {
     "id": "M03-014",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Filesysteme"
+    },
     "modul": "M03",
     "thema": "Dateisysteme & Software",
     "gebiet": "A2",
@@ -445,6 +520,11 @@
   {
     "id": "M03-015",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Cloud SaaS"
+    },
     "modul": "M03",
     "thema": "Cloud & Virtualisierung",
     "gebiet": "A2",
@@ -471,6 +551,11 @@
   {
     "id": "M03-016",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Energie"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -496,6 +581,11 @@
   {
     "id": "M03-017",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -535,6 +625,11 @@
   {
     "id": "M03-018",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 CPU"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -561,6 +656,11 @@
   {
     "id": "M03-019",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Router"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -589,6 +689,11 @@
   {
     "id": "M03-020",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Barrierefreiheit"
+    },
     "modul": "M03",
     "thema": "Ergonomie & Barrierefreiheit",
     "gebiet": "A3",
@@ -608,13 +713,18 @@
       "ISO 27001 regelt IT-Sicherheit, nicht Barrierefreiheit.",
       "CE-Kennzeichnung bescheinigt Sicherheitskonformität, nicht Barrierefreiheit."
     ],
-    "erklaerungKurz": "Die BITV schreibt vor, dass IT-Arbeitsplätze auch für Menschen mit Behinderungen zugänglich sein müssen.",
+    "erklaerungKurz": "Die BITV verpflichtet öffentliche Stellen des Bundes, ihre Websites und IT-Anwendungen barrierefrei zu gestalten.",
     "erklaerungLang": "Die BITV (Barrierefreie-Informationstechnik-Verordnung) konkretisiert barrierefreie IT.\n• Verbindlich vor allem für öffentliche Stellen, als Orientierung auch für Unternehmen.\n• Fordert u. a. Bildschirmvergrößerung, hohe Kontraste, Tastaturnavigation, Sprachausgabe, Untertitel.\n• Für Webinhalte verweist sie auf die WCAG (Web Content Accessibility Guidelines).\nMerke: Die BITV regelt die Barrierefreiheit in der IT, die WCAG sind die Web-Regeln dazu.",
     "verweis": "Modul 03, Abschnitt 3.3, Barrierefreier Zugriff"
   },
   {
     "id": "M03-021",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Cloud"
+    },
     "modul": "M03",
     "thema": "Cloud & Virtualisierung",
     "gebiet": "A2",
@@ -645,6 +755,11 @@
   {
     "id": "M03-022",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Virtualisierung"
+    },
     "modul": "M03",
     "thema": "Cloud & Virtualisierung",
     "gebiet": "A2",
@@ -671,6 +786,11 @@
   {
     "id": "M03-023",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Filesysteme"
+    },
     "modul": "M03",
     "thema": "Dateisysteme & Software",
     "gebiet": "A2",
@@ -705,6 +825,11 @@
   {
     "id": "M03-024",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Software"
+    },
     "modul": "M03",
     "thema": "Dateisysteme & Software",
     "gebiet": "A2",
@@ -724,13 +849,18 @@
       "Die Zuordnung ist vertauscht.",
       "Der Betriebssystemkern ist Systemsoftware, Büroprogramme sind Anwendungssoftware."
     ],
-    "verweis": "Modul 03, Abschnitt 3.3 – Dateisysteme und Software",
+    "verweis": "Modul 03, Abschnitt 3.1 – Softwareprodukte",
     "erklaerungKurz": "Systemsoftware hält den Rechner am Laufen: Betriebssystem, Treiber, Dienstprogramme. Anwendungssoftware erledigt die fachliche Arbeit des Benutzers, etwa Textverarbeitung oder Warenwirtschaft.",
     "erklaerungLang": "Software wird danach eingeteilt, wem sie dient: dem Rechner selbst oder dem Menschen davor.\n• Systemsoftware: Betriebssystem, Gerätetreiber, Dienstprogramme wie Datensicherung oder Datenträgerprüfung. Sie stellt den Betrieb sicher und macht die Hardware nutzbar.\n• Anwendungssoftware: Textverarbeitung, Tabellenkalkulation, Warenwirtschaft, CAD, Browser. Sie erledigt die eigentliche Arbeitsaufgabe.\n• Die Systemsoftware ist die Voraussetzung: Ohne Betriebssystem und Treiber startet keine Anwendung.\n• Nicht immer ist die Grenze scharf – ein Packprogramm oder ein Virenscanner wird je nach Sichtweise der einen oder anderen Gruppe zugeordnet.\n• Der Preis taugt nicht als Kriterium: Es gibt kostenlose Betriebssysteme und teure Fachanwendungen, aber auch das Umgekehrte.\nMerke: Systemsoftware bedient den Rechner, Anwendungssoftware bedient den Benutzer."
   },
   {
     "id": "M03-025",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Switch"
+    },
     "modul": "M03",
     "thema": "Netzwerk- und Arbeitsplatz-Ausstattung",
     "gebiet": "A2",
@@ -757,6 +887,11 @@
   {
     "id": "M03-026",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Hardware"
+    },
     "modul": "M03",
     "thema": "Netzwerk- und Arbeitsplatz-Ausstattung",
     "gebiet": "A2",
@@ -795,6 +930,11 @@
   {
     "id": "M03-027",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -821,6 +961,11 @@
   {
     "id": "M03-028",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 Protokolle"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -860,6 +1005,11 @@
   {
     "id": "M03-029",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 Topologien"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -886,6 +1036,11 @@
   {
     "id": "M03-030",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 Topologien"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -924,6 +1079,11 @@
   {
     "id": "M03-031",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 Topologien"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -950,6 +1110,11 @@
   {
     "id": "M03-032",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 Netzarten"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -985,6 +1150,11 @@
   {
     "id": "M03-033",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 Vermaschung"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -1011,6 +1181,11 @@
   {
     "id": "M03-034",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 Baum"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -1037,6 +1212,11 @@
   {
     "id": "M03-035",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 Verkabelung"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -1067,6 +1247,11 @@
   {
     "id": "M03-036",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1960 Topologie bewerten"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -1093,6 +1278,11 @@
   {
     "id": "M03-037",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 Ring"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -1119,6 +1309,11 @@
   {
     "id": "M03-038",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 Topologien"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -1152,6 +1347,11 @@
   {
     "id": "M03-039",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 Stern"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -1178,6 +1378,11 @@
   {
     "id": "M03-040",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 Mesh"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -1204,6 +1409,11 @@
   {
     "id": "M03-041",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 Stern"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -1237,6 +1447,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Switch"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "id": "M03-042",
@@ -1263,6 +1478,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Switch/Router"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "id": "M03-043",
@@ -1298,6 +1518,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 IP"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "id": "M03-044",
@@ -1324,6 +1549,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Switch/Router"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "id": "M03-045",
@@ -1370,6 +1600,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-03.01 Router"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "id": "M03-046",
@@ -1396,6 +1631,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Switch/Router"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "id": "M03-047",
@@ -1422,6 +1662,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 VLAN"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "id": "M03-048",
@@ -1448,6 +1693,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 ARP"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "id": "M03-049",
@@ -1475,6 +1725,11 @@
   {
     "id": "M03-050",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Übertragungsraten"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Daten & Übertragung",
     "gebiet": "A2",
@@ -1559,6 +1814,11 @@
   {
     "id": "M03-051",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI/DNS"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -1606,10 +1866,15 @@
   },
   {
     "id": "M03-052",
-    "pruefungsteil": "AP1",
+    "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1391 VLAN"
+    },
     "modul": "M03",
-    "thema": "Netzwerkkomponenten & Medien",
-    "gebiet": "A2",
+    "thema": "Netzwerktopologien",
+    "gebiet": "B2",
     "typ": "hotspot",
     "schwierigkeit": 4,
     "frage": "Im abgebildeten Netz sollen die Abteilungen Buchhaltung und Vertrieb voneinander getrennt werden, damit sie sich gegenseitig nicht erreichen. Klicke das Gerät an, an dem diese Trennung eingerichtet wird.",
@@ -1655,6 +1920,11 @@
   {
     "id": "M03-053",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -1695,6 +1965,11 @@
   {
     "id": "M03-054",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 CPU/RAM/SSD/GPU"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -1735,6 +2010,11 @@
   {
     "id": "M03-055",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Kostenvergleich"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -1819,6 +2099,11 @@
   {
     "id": "M03-056",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Ethernet/Kupfer"
+    },
     "modul": "M03",
     "thema": "Netzwerk- und Arbeitsplatz-Ausstattung",
     "gebiet": "A2",
@@ -1846,6 +2131,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 NAT/PAT"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "id": "M03-057",
@@ -1873,6 +2163,11 @@
   {
     "id": "M03-058",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Amortisation"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -1900,6 +2195,11 @@
   {
     "id": "M03-059",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Amortisation"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -1932,6 +2232,11 @@
   {
     "id": "M03-060",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1371 ARP"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -1958,6 +2263,11 @@
   {
     "id": "M03-061",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 NAT/PAT"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -1984,6 +2294,11 @@
   {
     "id": "M03-062",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 Bridge"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -2010,6 +2325,11 @@
   {
     "id": "M03-063",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1391 VLAN"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -2036,6 +2356,11 @@
   {
     "id": "M03-064",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 STP"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -2062,6 +2387,11 @@
   {
     "id": "M03-065",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -2095,6 +2425,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Switch/Router"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "id": "M03-066",
@@ -2121,12 +2456,17 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1391 VLAN"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "id": "M03-067",
     "typ": "mehrfach",
     "schwierigkeit": 4,
-    "frage": "Ein 24-Port-Switch der Rintelner Metallhandel GmbH ist so eingerichtet: Die Ports 1–8 sind Access-Ports in VLAN 10 (Virtual Local Area Network), die Ports 9–16 Access-Ports in VLAN 20, die Ports 17–24 Access-Ports in VLAN 30. An Port 3 hängt ein Arbeitsplatzrechner, an Port 20 ein Server; Welche Aussagen treffen zu? (Mehrere Antworten richtig)",
+    "frage": "Ein 24-Port-Switch der Rintelner Metallhandel GmbH ist so eingerichtet: Die Ports 1–8 sind Access-Ports in VLAN 10 (Virtual Local Area Network), die Ports 9–16 Access-Ports in VLAN 20, die Ports 17–24 Access-Ports in VLAN 30. An Port 3 hängt ein Arbeitsplatzrechner, an Port 20 ein Server. Welche Aussagen treffen zu? (Mehrere Antworten richtig)",
     "optionen": [
       "Der Switch bildet drei Broadcastdomänen; ein Broadcast von Port 3 erreicht nur die Ports 1–2 und 4–8.",
       "PC und Server tauschen direkt Frames aus, weil beide am selben Switch hängen und dieser nur MAC-Adressen auswertet.",
@@ -2153,6 +2493,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1391 VLAN"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "id": "M03-068",
@@ -2179,6 +2524,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Router"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "id": "M03-069",
@@ -2205,6 +2555,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 IP"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "id": "M03-070",
@@ -2231,6 +2586,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1391 VLAN"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "id": "M03-071",
@@ -2257,6 +2617,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Switch"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "id": "M03-072",
@@ -2283,6 +2648,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 IP"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "id": "M03-073",
@@ -2315,6 +2685,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 TCO"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "id": "M03-074",
@@ -2342,6 +2717,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Amortisation"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "id": "M03-075",
@@ -2375,6 +2755,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Leasing/Kauf"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "id": "M03-076",
@@ -2402,6 +2787,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 Geräteklassen"
+    },
     "modul": "M03",
     "thema": "Netzwerk- und Arbeitsplatz-Ausstattung",
     "id": "M03-077",
@@ -2434,6 +2824,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Wirkungsgrad"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "id": "M03-078",
@@ -2461,6 +2856,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Topologie/Router"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "id": "M03-079",
@@ -2487,6 +2887,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 WLAN-Planung"
+    },
     "modul": "M03",
     "thema": "WLAN & Übertragungsstandards",
     "id": "M03-080",
@@ -2495,7 +2900,7 @@
     "frage": "In einem 40 m langen Bürotrakt der Eschweger Kunststofftechnik GmbH steht ein einziger Access Point am Ende des Flurs. In den Räumen am anderen Ende, rund 35 m entfernt und zwei Wände weiter, ist der Empfang im 5-GHz-Band schwach und bricht ab. Im Besprechungsraum neben dem Access Point sind regelmäßig 25 Notebooks angemeldet; die Datenrate je Gerät ist dort niedrig. Die Mitarbeiter sollen beim Gehen durch den Trakt ohne manuelles Umschalten verbunden bleiben. Welche Maßnahme ist begründet?",
     "optionen": [
       "Weitere Access Points im hinteren Trakt und im Besprechungsraum aufstellen und allen dieselbe SSID geben: Das verbessert Reichweite und Kapazität, und die Geräte wechseln beim Gehen selbstständig zwischen den Access Points (Roaming).",
-      "Den vorhandenen Access Point durch ein leistungsstärkeres Einzelgerät ersetzen, weil ein stärkerer Sender Reichweite und Kapazität gleichzeitig löst; Roaming ist dann überflüssig, weil dann nur noch ein einziger Access Point im ganzen Trakt übrig bleibt.",
+      "Den vorhandenen Access Point durch ein leistungsstärkeres Einzelgerät ersetzen, weil ein stärkerer Sender Reichweite und Kapazität gleichzeitig löst; Roaming ist dann überflüssig, weil nur noch ein einziger Access Point im ganzen Trakt übrig bleibt.",
       "Zusätzliche Access Points aufstellen, aber jedem einen eigenen WLAN-Namen geben, damit sich die Nutzer den nächstgelegenen selbst auswählen; so lässt sich die Last gleichmäßig auf alle Access Points verteilen.",
       "Alle Geräte auf das 2,4-GHz-Band umstellen, weil es weiter trägt; damit sind die schwache Verbindung im hinteren Trakt und die niedrige Datenrate im Besprechungsraum gleichermaßen behoben."
     ],
@@ -2513,6 +2918,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1391 VLAN"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "id": "M03-081",
@@ -2539,6 +2949,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 Vermaschung"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "id": "M03-082",
@@ -2565,6 +2980,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 Baum"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "id": "M03-083",
@@ -2592,6 +3012,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 Topologien"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "id": "M03-084",
@@ -2618,6 +3043,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 Verkabelung"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "id": "M03-085",
@@ -2644,6 +3074,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1499 Redundanz/USV"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "id": "M03-086",
@@ -2671,6 +3106,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 Ring"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "id": "M03-087",
@@ -2697,6 +3137,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "id": "M03-088",
@@ -2723,6 +3168,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "id": "M03-089",
@@ -2749,6 +3199,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "id": "M03-090",
@@ -2784,6 +3239,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "id": "M03-091",
@@ -2844,6 +3304,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 TCP"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "id": "M03-092",
@@ -2870,6 +3335,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 Protokolle"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "id": "M03-093",
@@ -2897,6 +3367,11 @@
   {
     "id": "M03-101",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Datenmengen"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Daten & Übertragung",
     "gebiet": "A2",
@@ -2922,6 +3397,11 @@
   {
     "id": "M03-102",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Übertragungsraten"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Daten & Übertragung",
     "gebiet": "A2",
@@ -2949,6 +3429,11 @@
   {
     "id": "M03-103",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Datenmengen"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Daten & Übertragung",
     "gebiet": "A2",
@@ -2966,13 +3451,18 @@
         "loesung": 3
       }
     ],
-    "erklaerungKurz": "200 Seiten × 3.000 Zeichen = 600.000 Zeichen = 600.000 Byte = 600 KB.",
+    "erklaerungKurz": "200 Seiten × 3.000 Zeichen = 600.000 Zeichen = 600.000 Byte = 600 KB (dezimal, 1 KB = 1.000 Byte); 586 wäre der Wert in KiB (÷ 1.024).",
     "erklaerungLang": "Speicherbedarf eines Textdokuments.\n• Schritt 1: Zeichen = 200 Seiten × 3.000 Zeichen = 600.000 Zeichen.\n• Schritt 2: Speicher = 600.000 × 1 Byte/Zeichen = 600.000 Byte.\n• Schritt 3: in KB = 600.000 ÷ 1.000 = 600 KB (dezimal).\nMerke: Text braucht sehr wenig Platz – 600 KB entsprechen einem großen Buch.",
     "verweis": "Modul 03, Abschnitt 3.3, Datenmengen und Speicherberechnung"
   },
   {
     "id": "M03-104",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Netzteil"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -3000,6 +3490,11 @@
   {
     "id": "M03-105",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 CPU"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -3016,7 +3511,7 @@
     "distraktorErklaerungen": [
       "Das ist die Anzahl der physischen Kerne, nicht Threads.",
       "",
-      "Das ist eine Addition oder Verwechslung; 16 Cores mit Hyperthreading ergeben nicht 56 Threads.",
+      "56 entsteht aus 16 Kernen × 3,5 GHz; der Takt bestimmt nicht die Zahl der Threads.",
       "Das ist die Hälfte der physischen Kerne; Hyperthreading verdoppelt, nicht halbiert."
     ],
     "erklaerungKurz": "Mit Hyperthreading werden aus 16 physischen Kernen 32 logische Threads (16 × 2).",
@@ -3026,6 +3521,11 @@
   {
     "id": "M03-106",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 RAM"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -3052,6 +3552,11 @@
   {
     "id": "M03-107",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 USV"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -3078,6 +3583,11 @@
   {
     "id": "M03-108",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Hardware-Kenngrößen"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -3116,6 +3626,11 @@
   {
     "id": "M03-109",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 LWL/WLAN"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -3145,11 +3660,16 @@
     ],
     "erklaerungKurz": "Netzwerk-Medien unterscheiden sich in Reichweite, Datenrate, Störfestigkeit und Kosten.",
     "erklaerungLang": "Übertragungsmedien im Vergleich.\n• Cat 6-Kupfer: Standard fürs Büro-LAN bis 100 m.\n• Glasfaser Singlemode: lange Strecken und Rechenzentren; eine Faser, ein Lichtsignal → sehr hohe Bandbreite und Distanz.\n• Glasfaser Multimode: mehrere Lichtsignale gleichzeitig → kürzer, aber günstiger.\n• WLAN: flexibel, aber weniger zuverlässig und langsamer als Kabel.\nMerke: Im Gebäude Cat 6, für Verbindungen zwischen Standorten Glasfaser.",
-    "verweis": "Modul 03, Abschnitt 3.1 und 3.2, Netzwerkkomponenten und Übertragungsmedien"
+    "verweis": "Modul 03, Abschnitt 3.1 und 3.3 – Strukturierte Verkabelung, Kenngrößen und Leistungsdaten"
   },
   {
     "id": "M03-110",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Cloud"
+    },
     "modul": "M03",
     "thema": "Cloud & Virtualisierung",
     "gebiet": "A2",
@@ -3184,6 +3704,11 @@
   {
     "id": "M03-111",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 ökologische Aspekte"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -3225,6 +3750,11 @@
   {
     "id": "M03-112",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Angebotsvergleich"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -3251,6 +3781,11 @@
   {
     "id": "M03-113",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 virtuelle Desktops"
+    },
     "modul": "M03",
     "thema": "Cloud & Virtualisierung",
     "gebiet": "A2",
@@ -3267,7 +3802,7 @@
     "distraktorErklaerungen": [
       "VDI verringert tatsächlich den Verwaltungsaufwand (zentralisierte Verwaltung).",
       "",
-      "VDI ist oft teurer in der Infrastruktur (Server, Lizenzen), kann aber OPEX reduzieren und ist somit wirtschaftlicher.",
+      "VDI braucht Server und Lizenzen und ist in der Anschaffung oft teurer; bessere Leistung folgt daraus nicht automatisch.",
       "VDI ist netzwerkabhängig und funktioniert offline nicht."
     ],
     "erklaerungKurz": "VDI zentralisiert IT-Verwaltung und verbessert Sicherheit durch zentrale Datenspeicherung.",
@@ -3277,6 +3812,11 @@
   {
     "id": "M03-114",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 Client-Server"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -3303,6 +3843,11 @@
   {
     "id": "M03-115",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 Domäne"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -3341,6 +3886,11 @@
   {
     "id": "M03-116",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 IOPS"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -3381,6 +3931,11 @@
   {
     "id": "M03-117",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Ergonomie/Energie"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -3410,6 +3965,13 @@
           "Stromverbrauch",
           "Watt",
           "Energy Star"
+        ],
+        [
+          "entspiegelt",
+          "Entspiegelung",
+          "matt",
+          "Blendung",
+          "Reflexion"
         ]
       ],
       "kuer": [
@@ -3422,6 +3984,11 @@
   {
     "id": "M03-118",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Energiekosten"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Energie",
     "gebiet": "A2",
@@ -3450,6 +4017,11 @@
   {
     "id": "M03-119",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Energiekosten"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Energie",
     "gebiet": "A2",
@@ -3475,6 +4047,11 @@
   {
     "id": "M03-120",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Kauf/Leasing"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -3513,6 +4090,11 @@
   {
     "id": "M03-200",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Software"
+    },
     "modul": "M03",
     "thema": "Dateisysteme & Software",
     "gebiet": "A2",
@@ -3547,6 +4129,11 @@
   {
     "id": "M03-201",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 WLAN"
+    },
     "modul": "M03",
     "thema": "WLAN & Übertragungsstandards",
     "gebiet": "A2",
@@ -3573,6 +4160,11 @@
   {
     "id": "M03-202",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 WLAN-Standards"
+    },
     "modul": "M03",
     "thema": "WLAN & Übertragungsstandards",
     "gebiet": "A2",
@@ -3607,6 +4199,11 @@
   {
     "id": "M03-203",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Dateisysteme"
+    },
     "modul": "M03",
     "thema": "Dateisysteme & Software",
     "gebiet": "A2",
@@ -3633,6 +4230,11 @@
   {
     "id": "M03-204",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Dateisysteme"
+    },
     "modul": "M03",
     "thema": "Dateisysteme & Software",
     "gebiet": "A2",
@@ -3666,6 +4268,11 @@
   {
     "id": "M03-205",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI/Router"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -3692,12 +4299,17 @@
   {
     "id": "M03-206",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Ergonomie"
+    },
     "modul": "M03",
     "thema": "Ergonomie & Barrierefreiheit",
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Nach der Arbeitsschutzbestimmung (ArbStättV) und Ergonomie-Richtlinien: Welche Aussage zu Bildschirmarbeitsplätzen ist korrekt?",
+    "frage": "Nach der Arbeitsstättenverordnung (ArbStättV) und Ergonomie-Richtlinien: Welche Aussage zu Bildschirmarbeitsplätzen ist korrekt?",
     "optionen": [
       "Der Monitor kann an jeder Stelle im Raum platziert werden; entscheidend ist allein, dass ein Tisch der passenden Höhe vorhanden ist.",
       "Die obere Displaykante sollte auf oder knapp unter Augenhöhe sein. Blickrichtung zum Fenster ist parallel (nicht frontal), um Spiegelungen zu vermeiden. Sehabstand zum Monitor 50 bis 70 cm.",
@@ -3718,6 +4330,11 @@
   {
     "id": "M03-207",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Cloud SaaS"
+    },
     "modul": "M03",
     "thema": "Cloud & Virtualisierung",
     "gebiet": "A2",
@@ -3727,23 +4344,28 @@
     "optionen": [
       "IaaS (Infrastructure as a Service): Lengerich mietet virtuelle Server und installiert Exchange und Office darauf selbst.",
       "PaaS (Platform as a Service): eine vorkonfigurierte Entwicklungsplattform für selbst entwickelte Anwendungen.",
-      "SaaS (Software as a Service): Lengerich nutzt Microsoft 365 oder Google Workspace — fertiges Email + Office im Browser, keine Installation, zentral verwaltet.",
-      "DaaS (Desktop as a Service): ein vollständiger virtueller Desktop für jeden Mitarbeiter — für reines E-Mail und Office deutlich überdimensioniert und zu teuer."
+      "SaaS (Software as a Service): Lengerich nutzt Microsoft 365 oder Google Workspace — fertiges E-Mail + Office im Browser, keine Installation, zentral verwaltet.",
+      "DaaS (Desktop as a Service): ein vollständiger virtueller Desktop für jeden Mitarbeiter — für reines E-Mail und Office deutlich überdimensioniert und unnötig teuer."
     ],
     "loesungIndex": 2,
     "distraktorErklaerungen": [
       "IaaS würde Lengerich selbst einen Server administrieren lassen; das ist teurer.",
-      "PaaS ist für Entwicklung, nicht für Email/Office-Standardnutzung.",
+      "PaaS ist für Entwicklung, nicht für E-Mail/Office-Standardnutzung.",
       "",
       "DaaS ist möglich, aber für diesen Zweck unnötig komplex und teuer."
     ],
-    "erklaerungKurz": "Email + Office als gehosteter Service = SaaS. Kein Server-Aufwand, zentrale Verwaltung, Browser-Zugriff.",
+    "erklaerungKurz": "E-Mail + Office als gehosteter Service = SaaS. Kein Server-Aufwand, zentrale Verwaltung, Browser-Zugriff.",
     "erklaerungLang": "Cloud-Modelle am Beispiel Lengerich.\n• On-Premise: eigene Server, Exchange + Office selbst installieren und verwalten – teuer, IT-intensiv.\n• IaaS: virtuelle Server mieten (z. B. AWS), Serverkomponenten selbst installieren – weniger Hardware, aber noch Verwaltung.\n• SaaS: Microsoft 365 oder Google Workspace abonnieren – keine Installation, alles im Browser/Thin Client; der Anbieter kümmert sich um Patches, Verfügbarkeit, Sicherheit.\n• Einziger Nachteil: Abhängigkeit vom Anbieter.\nMerke: Für einen Betrieb ohne eigene Serverlandschaft ist SaaS hier wirtschaftlich am sinnvollsten.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Cloud-Service-Modelle und Lengerich-Fallbeispiel"
+    "verweis": "Modul 03, Abschnitt 3.1 – Cloudlösungen"
   },
   {
     "id": "M03-208",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Software CRM"
+    },
     "modul": "M03",
     "thema": "Dateisysteme & Software",
     "gebiet": "A2",
@@ -3770,6 +4392,11 @@
   {
     "id": "M03-209",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Software ERP"
+    },
     "modul": "M03",
     "thema": "Dateisysteme & Software",
     "gebiet": "A2",
@@ -3796,6 +4423,11 @@
   {
     "id": "M03-210",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Software"
+    },
     "modul": "M03",
     "thema": "Dateisysteme & Software",
     "gebiet": "A2",
@@ -3838,6 +4470,11 @@
   {
     "id": "M03-211",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 Kommunikationssysteme"
+    },
     "modul": "M03",
     "thema": "Netzwerk- und Arbeitsplatz-Ausstattung",
     "gebiet": "A2",
@@ -3863,6 +4500,11 @@
   {
     "id": "M03-212",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 Kommunikationssysteme"
+    },
     "modul": "M03",
     "thema": "Netzwerk- und Arbeitsplatz-Ausstattung",
     "gebiet": "A2",
@@ -3889,6 +4531,11 @@
   {
     "id": "M03-213",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 Kommunikationssysteme"
+    },
     "modul": "M03",
     "thema": "Netzwerk- und Arbeitsplatz-Ausstattung",
     "gebiet": "A2",
@@ -3920,6 +4567,11 @@
   {
     "id": "M03-214",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Dateisysteme"
+    },
     "modul": "M03",
     "thema": "Dateisysteme & Software",
     "gebiet": "A2",
@@ -3946,6 +4598,11 @@
   {
     "id": "M03-215",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 UEFI"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -3972,6 +4629,11 @@
   {
     "id": "M03-216",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 UEFI"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -4004,6 +4666,11 @@
   {
     "id": "M03-217",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 BIOS/UEFI"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -4039,6 +4706,11 @@
   {
     "id": "M03-218",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Sensoren"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -4071,6 +4743,11 @@
   {
     "id": "M03-219",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Sensoren/Aktoren"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -4097,6 +4774,11 @@
   {
     "id": "M03-220",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Sensoren/Aktoren"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -4130,6 +4812,11 @@
   {
     "id": "M03-221",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 mobile Geräte"
+    },
     "modul": "M03",
     "thema": "Netzwerk- und Arbeitsplatz-Ausstattung",
     "gebiet": "A2",
@@ -4156,6 +4843,11 @@
   {
     "id": "M03-222",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 mobile Geräte"
+    },
     "modul": "M03",
     "thema": "Netzwerk- und Arbeitsplatz-Ausstattung",
     "gebiet": "A2",
@@ -4188,6 +4880,11 @@
   {
     "id": "M03-223",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 mobile Geräte"
+    },
     "modul": "M03",
     "thema": "Netzwerk- und Arbeitsplatz-Ausstattung",
     "gebiet": "A2",
@@ -4222,6 +4919,11 @@
   {
     "id": "M03-224",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Finanzierungskosten"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -4256,6 +4958,11 @@
   {
     "id": "M03-225",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Kostenvergleich"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -4282,6 +4989,11 @@
   {
     "id": "M03-226",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Kostenvergleich"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -4319,6 +5031,11 @@
   {
     "id": "M03-227",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 Geräteklassen"
+    },
     "modul": "M03",
     "thema": "Netzwerk- und Arbeitsplatz-Ausstattung",
     "gebiet": "A2",
@@ -4345,6 +5062,11 @@
   {
     "id": "M03-228",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 virtuelle Desktops"
+    },
     "modul": "M03",
     "thema": "Netzwerk- und Arbeitsplatz-Ausstattung",
     "gebiet": "A2",
@@ -4376,6 +5098,11 @@
   {
     "id": "M03-229",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 Geräteklassen"
+    },
     "modul": "M03",
     "thema": "Netzwerk- und Arbeitsplatz-Ausstattung",
     "gebiet": "A2",
@@ -4411,6 +5138,11 @@
   {
     "id": "M03-230",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Barrierefreiheit"
+    },
     "modul": "M03",
     "thema": "Ergonomie & Barrierefreiheit",
     "gebiet": "A3",
@@ -4437,6 +5169,11 @@
   {
     "id": "M03-231",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Barrierefreiheit"
+    },
     "modul": "M03",
     "thema": "Ergonomie & Barrierefreiheit",
     "gebiet": "A3",
@@ -4470,6 +5207,11 @@
   {
     "id": "M03-232",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Barrierefreiheit"
+    },
     "modul": "M03",
     "thema": "Ergonomie & Barrierefreiheit",
     "gebiet": "A3",
@@ -4502,6 +5244,11 @@
   {
     "id": "M03-301",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Leistung"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Energie",
     "gebiet": "A2",
@@ -4519,15 +5266,20 @@
       "6 W entsteht, wenn das Ergebnis zusätzlich halbiert wird (24 × 0,5 ÷ 2). Richtig ist P = U × I ohne weitere Division.",
       "",
       "24 W wäre nur der Zahlenwert der Spannung; die Formel P = U × I wird nicht korrekt angewendet.",
-      "48 W wäre das Doppelte der korrekten Leistung."
+      "48 W entsteht aus 24 V ÷ 0,5 A – geteilt statt multipliziert; richtig ist P = U × I."
     ],
-    "erklaerungKurz": "Leistung P = Spannung U x Strom I = 24 V x 0,5 A = 12 W.",
+    "erklaerungKurz": "Leistung P = Spannung U × Strom I = 24 V × 0,5 A = 12 W.",
     "erklaerungLang": "Elektrische Leistung: P = U × I (Watt = Volt × Ampere).\n• Schritt 1: P = 24 V × 0,5 A = 12 W.\n• Ein 12-W-Netzteil ist typisch für Industriesensoren, Magnetventile oder LED-Treiber.\nMerke: Immer auf die Einheiten achten (V, A, W).",
     "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung und Leistung"
   },
   {
     "id": "M03-302",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Leistung"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Energie",
     "gebiet": "A2",
@@ -4552,6 +5304,11 @@
   {
     "id": "M03-303",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Energiekosten"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Energie",
     "gebiet": "A2",
@@ -4577,6 +5334,11 @@
   {
     "id": "M03-304",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Wirkungsgrad"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Energie",
     "gebiet": "A2",
@@ -4595,13 +5357,18 @@
         "loesung": 2
       }
     ],
-    "erklaerungKurz": "Mit Wirkungsgrad η = 90 % wird die Formel P_in = P_out / η = 500 W / 0,90 = 555,56 W.",
+    "erklaerungKurz": "Eingangsleistung P_in = P_out ÷ η = 500 W ÷ 0,90 = 555,56 W ≈ 556 W.",
     "erklaerungLang": "Eingangsleistung und Verlustwärme über den Wirkungsgrad.\n• Schritt 1: Nutzleistung P_out = 500 W.\n• Schritt 2: Wirkungsgrad η = 90 % = 0,90.\n• Schritt 3: P_in = P_out ÷ η = 500 W ÷ 0,90 = 555,56 W ≈ 556 W.\n• Schritt 4: Verlustwärme = 556 − 500 = 56 W.\n• Ein 80-PLUS-Gold-Netzteil erreicht bei Standardlast (z. B. 50 %) 90 % Wirkungsgrad.\nMerke: Je effizienter das Netzteil, desto weniger Abwärme, Kühllast und Stromkosten.",
     "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung, Leistung und Wirkungsgrad"
   },
   {
     "id": "M03-305",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Übertragungsraten"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Daten & Übertragung",
     "gebiet": "A2",
@@ -4627,6 +5394,11 @@
   {
     "id": "M03-306",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Datenmengen"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Daten & Übertragung",
     "gebiet": "A2",
@@ -4634,25 +5406,30 @@
     "schwierigkeit": 3,
     "frage": "Eine Datenbank wird täglich gesichert. Jedes Backup benötigt 8 GB. Nach 45 Tagen Sicherungen ohne Archivierung liegt der Gesamtspeicherbedarf bei ___ GB.",
     "optionen": [
-      "270 GB",
+      "240 GB",
       "320 GB",
       "360 GB",
-      "540 GB"
+      "480 GB"
     ],
     "loesungIndex": 2,
     "distraktorErklaerungen": [
-      "270 ist das Ergebnis von 8 GB x 30 Tage, nicht 45 Tage.",
-      "320 ist keine korrekte Multiplikation.",
+      "240 GB entstehen aus 8 GB × 30 Tage statt 45 Tage.",
+      "320 GB entstehen aus 8 GB × 40 Tage statt 45 Tage.",
       "",
-      "540 entsteht durch die falsche Berechnung 8 GB x 60 Tage (falsche Tageszahl)."
+      "480 GB entstehen aus 8 GB × 60 Tage statt 45 Tage."
     ],
-    "erklaerungKurz": "45 Tage x 8 GB pro Backup = 360 GB Gesamtspeicher.",
+    "erklaerungKurz": "45 Tage × 8 GB pro Backup = 360 GB Gesamtspeicher.",
     "erklaerungLang": "Speicherbedarf einer Backup-Aufbewahrung.\n• Anzahl Backups = 45 (täglich eins über 45 Tage).\n• Speicher je Backup = 8 GB.\n• Gesamt = 45 × 8 GB = 360 GB.\n• In der Praxis begrenzt eine Retention-Policy den Bedarf (z. B. täglich die letzten 7 Tage, wöchentlich 8 Wochen, monatlich ein Jahr).\nMerke: Eine unkontrollierte 45-Tage-Aufbewahrung wird schnell teuer.",
     "verweis": "Modul 03, Abschnitt 3.3, Speicherplanung und Datenmengen"
   },
   {
     "id": "M03-307",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Datenmengen"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Daten & Übertragung",
     "gebiet": "A2",
@@ -4679,6 +5456,11 @@
   {
     "id": "M03-308",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Übertragungsraten"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Daten & Übertragung",
     "gebiet": "A2",
@@ -4703,6 +5485,11 @@
   {
     "id": "M03-309",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Netzwerkkomponenten"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -4737,6 +5524,11 @@
   {
     "id": "M03-310",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 LWL/Ethernet"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -4766,11 +5558,16 @@
     ],
     "erklaerungKurz": "Netzwerk-Medien unterscheiden sich in Datenrate, Reichweite, Störfestigkeit und Kosten.",
     "erklaerungLang": "Kupfer- und Glasfaser-Kabel im Vergleich.\n• Cat 5e: der Standard für Gigabit-Ethernet (1000BASE-T) über 100 m; 100 Mbit/s war noch Cat 5.\n• Cat 6: moderner, 10 Gigabit (10GBase-T) über kürzere Distanzen; bessere Schirmung (S/FTP) senkt Crosstalk.\n• Cat 7: noch besser geschirmt, volle 100 Meter mit 10 Gbit/s.\n• Glasfaser: sehr lange Reichweite, extrem hohe Bandbreite, immun gegen Funkstörungen (RFI/EMI) – aber teurere Installation.\nMerke: Im Büro Cat 6 oder Cat 7, im Rechenzentrum und zwischen Gebäuden Glasfaser.",
-    "verweis": "Modul 03, Abschnitt 3.1 und 3.2, Übertragungsmedien und Netzwerk-Infrastruktur"
+    "verweis": "Modul 03, Abschnitt 3.1 und 3.3 – Strukturierte Verkabelung, Kenngrößen und Leistungsdaten"
   },
   {
     "id": "M03-311",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Wertschöpfung"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -4793,9 +5590,9 @@
       ],
       [
         "Unterstützungsprozesse",
-        "IT",
-        "Personal",
-        "Verwaltung"
+        "Unterstützungsprozesse",
+        "Unterstützungsprozess",
+        "Supportprozesse"
       ]
     ],
     "erklaerungKurz": "Wertschöpfungskette: Beschaffung → Produktion → Absatz, unterstützt durch IT, Personal, Verwaltung.",
@@ -4805,6 +5602,11 @@
   {
     "id": "M03-312",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Wertschöpfung"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -4825,6 +5627,11 @@
   {
     "id": "M03-313",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Wertschöpfung"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -4869,6 +5676,11 @@
   {
     "id": "M03-314",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Wertschöpfung"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -4958,12 +5770,17 @@
       ]
     ],
     "erklaerungKurz": "Wertschöpfung je Sparte = Umsatz minus Vorleistungen; die Summenzeile ergibt sich aus der Addition aller Sparten (bzw. der Summe der Wertschöpfungen).",
-    "erklaerungLang": "Stahlbau: 250.000 - 150.000 = 100.000 EUR. Metallverarbeitung: 180.000 - 120.000 = 60.000 EUR. Service: 90.000 - 50.000 = 40.000 EUR. Die Summenzeile addiert die Spalten: Umsatz 250.000+180.000+90.000 = 520.000 EUR, Vorleistungen 150.000+120.000+50.000 = 320.000 EUR, Wertschöpfung 100.000+60.000+40.000 = 200.000 EUR (kontrollrechnung: 520.000-320.000 = 200.000 EUR).",
+    "erklaerungLang": "Stahlbau: 250.000 − 150.000 = 100.000 EUR. Metallverarbeitung: 180.000 − 120.000 = 60.000 EUR. Service: 90.000 − 50.000 = 40.000 EUR. Die Summenzeile addiert die Spalten: Umsatz 250.000+180.000+90.000 = 520.000 EUR, Vorleistungen 150.000+120.000+50.000 = 320.000 EUR, Wertschöpfung 100.000+60.000+40.000 = 200.000 EUR (Kontrollrechnung: 520.000 − 320.000 = 200.000 EUR).",
     "verweis": "Modul 03, Abschnitt 3.4 – Wertschöpfung"
   },
   {
     "id": "M03-315",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Wertschöpfung"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -5008,6 +5825,11 @@
   {
     "id": "M03-316",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Wertschöpfung"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -5051,6 +5873,11 @@
   {
     "id": "M03-317",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Wertschöpfung"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -5088,6 +5915,11 @@
   {
     "id": "M03-401",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -5123,6 +5955,11 @@
   {
     "id": "M03-436",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 TCP"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -5142,6 +5979,11 @@
   {
     "id": "M03-461",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -5187,6 +6029,11 @@
   {
     "id": "M03-462",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 CPU/Cache/SSD"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -5232,6 +6079,11 @@
   {
     "id": "M03-471",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Router"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -5272,6 +6124,11 @@
   {
     "id": "M03-472",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -5344,6 +6201,11 @@
   {
     "id": "M03-483",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Switch"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -5372,6 +6234,11 @@
   {
     "id": "M03-484",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 CPU/Speicher"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -5416,6 +6283,11 @@
   {
     "id": "M03-501",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 Protokolle"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -5436,6 +6308,11 @@
   {
     "id": "M03-502",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -5456,6 +6333,11 @@
   {
     "id": "M03-531",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Energiekosten"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Energie",
     "gebiet": "A2",
@@ -5508,6 +6390,11 @@
   {
     "id": "M03-532",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Übertragungsraten"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Daten & Übertragung",
     "gebiet": "A2",
@@ -5555,12 +6442,17 @@
   {
     "id": "M03-533",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Datenmengen"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Daten & Übertragung",
     "gebiet": "A2",
     "typ": "rechenassistent",
     "schwierigkeit": 4,
-    "frage": "Eine Backup-Lösung sichert täglich {tagesMB} MB Daten. Die Infrastruktur nutzt {redundanz}-fache Datenredundanz (RAID-Lösung), und die Backups werden {tage} Tage lang aufbewahrt. Berechne den erforderlichen Speicherplatz in GB.",
+    "frage": "Eine Backup-Lösung sichert täglich {tagesMB} MB Daten. Jede Sicherung wird {redundanz}-fach an getrennten Orten abgelegt, und die Backups werden {tage} Tage lang aufbewahrt. Berechne den erforderlichen Speicherplatz in GB.",
     "schritte": [
       {
         "text": "Berechne die tägliche Menge an Daten mit Redundanz (Tägliche Menge × Redundanzfaktor).",
@@ -5579,7 +6471,7 @@
       }
     ],
     "erklaerungKurz": "Speicherbedarf = tägliche Datenmenge × Redundanzfaktor × Aufbewahrungstage ÷ 1.000. MB und GB sind dezimale Präfixe; die binäre Umrechnung mit 1.024 gehört zu MiB und GiB.",
-    "erklaerungLang": "So rechnest du den Speicherbedarf:\n• Schritt 1: {tagesMB} MB × {redundanz} = {s1} MB pro Tag (mit Redundanz).\n• Schritt 2: {s1} MB × {tage} Tage = {s2} MB.\n• Schritt 3: {s2} ÷ 1.000 ≈ {s3|2} GB.\n• MB und GB sind dezimale SI-Präfixe (Faktor 1.000). Wer mit 1.024 rechnet, erhält MiB und GiB – siehe M03-953, das diesen Weg konsequent geht.\nMerke: Die Lösung muss oberhalb von {s3|2} GB liegen (mit Sicherheitspuffer).",
+    "erklaerungLang": "So rechnest du den Speicherbedarf:\n• Schritt 1: {tagesMB} MB × {redundanz} = {s1} MB pro Tag (tägliche Menge × Zahl der Kopien).\n• Schritt 2: {s1} MB × {tage} Tage = {s2} MB.\n• Schritt 3: {s2} ÷ 1.000 ≈ {s3|2} GB.\n• MB und GB sind dezimale SI-Präfixe (Faktor 1.000). Wer mit 1.024 rechnet, erhält MiB und GiB – siehe M03-953, das diesen Weg konsequent geht.\nMerke: Die Lösung muss oberhalb von {s3|2} GB liegen (mit Sicherheitspuffer).",
     "verweis": "Modul 03, Abschnitt 3.3 – Berechnungen: Daten & Übertragung",
     "variablen": {
       "tagesMB": {
@@ -5602,6 +6494,11 @@
   {
     "id": "M03-541",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 TCO"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -5620,13 +6517,13 @@
         "formel": "anschaffung+s1"
       },
       {
-        "text": "Berechne die TCO (Gesamtkosten - Restwert).",
+        "text": "Berechne die TCO (Gesamtkosten − Restwert).",
         "einheit": "EUR",
         "formel": "s2-restwert"
       }
     ],
-    "erklaerungKurz": "TCO = Anschaffung + (jährliche Kosten × Jahre) - Restwert. Die TCO umfasst ALLE Kostenfaktoren über den gesamten Lebenszyklus.",
-    "erklaerungLang": "So rechnest du die TCO Schritt für Schritt:\n• Schritt 1: {jahreskosten} EUR × {jahre} Jahre = {s1} EUR Gesamtbetriebskosten.\n• Schritt 2: {anschaffung} EUR + {s1} EUR = {s2} EUR Summe aller Ausgaben.\n• Schritt 3: {s2} EUR - {restwert} EUR Restwert = {s3} EUR TCO ({s3/jahre|2} EUR pro Jahr im Schnitt).\nMerke: So lassen sich Kauf, Leasing und Cloud objektiv vergleichen.",
+    "erklaerungKurz": "TCO = Anschaffung + Betriebskosten über die Nutzungsdauer + Entsorgung − Restwert (Entsorgungskosten sind hier nicht angegeben).",
+    "erklaerungLang": "So rechnest du die TCO Schritt für Schritt:\n• Schritt 1: {jahreskosten} EUR × {jahre} Jahre = {s1} EUR Gesamtbetriebskosten.\n• Schritt 2: {anschaffung} EUR + {s1} EUR = {s2} EUR Summe aller Ausgaben.\n• Schritt 3: {s2} EUR − {restwert} EUR Restwert = {s3} EUR TCO ({s3/jahre|2} EUR pro Jahr im Schnitt).\nMerke: So lassen sich Kauf, Leasing und Cloud objektiv vergleichen.",
     "verweis": "Modul 03, Abschnitt 3.4 – Wirtschaftlichkeit & TCO",
     "variablen": {
       "anschaffung": {
@@ -5654,6 +6551,11 @@
   {
     "id": "M03-544",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Wirkungsgrad"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Energie",
     "gebiet": "A2",
@@ -5696,6 +6598,11 @@
   {
     "id": "M03-561",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -5749,6 +6656,11 @@
   {
     "id": "M03-562",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Switch"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -5788,6 +6700,11 @@
   {
     "id": "M03-601",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Cloud"
+    },
     "modul": "M03",
     "thema": "Cloud & Virtualisierung",
     "gebiet": "A2",
@@ -5814,6 +6731,11 @@
   {
     "id": "M03-602",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Virtualisierung"
+    },
     "modul": "M03",
     "thema": "Cloud & Virtualisierung",
     "gebiet": "A2",
@@ -5848,6 +6770,11 @@
   {
     "id": "M03-603",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Virtualisierung"
+    },
     "modul": "M03",
     "thema": "Cloud & Virtualisierung",
     "gebiet": "A2",
@@ -5870,11 +6797,14 @@
           "Kompatibilität",
           "Treiber",
           "Legacy",
-          "ältere Software"
+          "ältere Software",
+          "Ressourcen",
+          "fest zuteil",
+          "zugewiesen",
+          "Last"
         ]
       ],
       "kuer": [
-        "Ressourcen",
         "Kernel",
         "Container",
         "Stabilität"
@@ -5884,6 +6814,11 @@
   {
     "id": "M03-604",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Cloud"
+    },
     "modul": "M03",
     "thema": "Cloud & Virtualisierung",
     "gebiet": "A2",
@@ -5910,6 +6845,11 @@
   {
     "id": "M03-605",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Dateisysteme"
+    },
     "modul": "M03",
     "thema": "Dateisysteme & Software",
     "gebiet": "A2",
@@ -5934,6 +6874,11 @@
   {
     "id": "M03-606",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Dateisysteme"
+    },
     "modul": "M03",
     "thema": "Dateisysteme & Software",
     "gebiet": "A2",
@@ -5948,7 +6893,7 @@
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
-      "FAT32 erfüllt Anforderungen 2, 3 nicht (kein Journaling, max 4 GB).",
+      "FAT32 erfüllt die Anforderungen 1, 2 und 4 nicht (keine Rechte, kein Journaling, Dateien nur bis 4 GB).",
       "",
       "exFAT hat bessere Kompatibilität als NTFS, aber keine Dateirechte; für vertrauliche Daten suboptimal.",
       "APFS ist nur macOS/iOS; nicht für Windows-Kompatibilität geeignet."
@@ -5960,6 +6905,11 @@
   {
     "id": "M03-607",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Dateisysteme"
+    },
     "modul": "M03",
     "thema": "Dateisysteme & Software",
     "gebiet": "A2",
@@ -5992,6 +6942,11 @@
   {
     "id": "M03-608",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Filesysteme"
+    },
     "modul": "M03",
     "thema": "Dateisysteme & Software",
     "gebiet": "A2",
@@ -6001,7 +6956,7 @@
     "musterloesung": "Partitionieren: Aufteilung einer physischen Festplatte in mehrere logische Laufwerke/Partitionen. Formatieren: Erstellen eines Dateisystems (FAT32, NTFS, ext4 etc.) auf einer existierenden Partition. Szenario: Ein Admin erhält eine neue 2-TB-Festplatte. Schritt 1 (Partitionieren): Die 2-TB-Platte wird in zwei Partitionen aufgeteilt (z. B. Partition 1 = 1 TB für Betriebssystem, Partition 2 = 1 TB für Benutzerdaten). Dies erstellt nur die logische Struktur, noch keine Dateien. Schritt 2 (Formatieren): Auf Partition 1 wird NTFS erstellt und Windows installiert. Auf Partition 2 wird ebenfalls NTFS erstellt für Datenspeicher. Ohne Formatieren hätte keine Partition ein Dateisystem – der Speicher wäre leer und unbrauchbar.",
     "erklaerungKurz": "Partitionieren = Unterteilung der Festplatte. Formatieren = Dateisystem-Erstellung auf einer Partition.",
     "erklaerungLang": "Partitionieren und Formatieren sind zwei aufeinanderfolgende Schritte.\n• Partitionieren: die Festplatte logisch in Partitionen aufteilen (fdisk, GParted, Datenträgerverwaltung) – danach noch ohne Dateisystem.\n• Formatieren: ein Dateisystem auf einer Partition anlegen (format, mkfs) – danach ist die Partition nutzbar.\n• Praxis: eine 1-TB-SSD in 500 GB (OS) + 500 GB (Daten) partitionieren, beide mit NTFS formatieren, Windows auf die erste installieren.\nMerke: Ohne Formatieren existiert nur eine leere Partitionstabelle.",
-    "verweis": "Modul 03, Abschnitt 3.3 – Dateisysteme und Speicherverwaltung: Partitionieren vs Formatieren",
+    "verweis": "Modul 04, Abschnitt 4.1 – Installation und Einrichtung von Systemen",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -6028,6 +6983,11 @@
   {
     "id": "M03-609",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Ergonomie"
+    },
     "modul": "M03",
     "thema": "Ergonomie & Barrierefreiheit",
     "gebiet": "A3",
@@ -6049,11 +7009,16 @@
     ],
     "erklaerungKurz": "Der Bildschirm sollte ENTSPIEGELT sein, nicht spiegelnd; Spiegelungen verursachen Blendung und Augenschmerzen.",
     "erklaerungLang": "Die Anforderungen an Bildschirmarbeitsplätze stehen seit 2016 im Anhang Nummer 6 der Arbeitsstättenverordnung; die frühere Bildschirmarbeitsverordnung wurde dort aufgenommen und aufgehoben.\n• Sehabstand: 50−70 cm (weniger Akkommodations-Spannung).\n• Blickwinkel: leicht nach unten (15−20° unter Augenhöhe) – entlastet den Nacken; nach oben verspannt.\n• Bildschirm: matt und entspiegelt – Spiegelungen blenden und reizen die Augen.\n• Höhenverstellbarkeit: Tisch und Stuhl anpassbar, Unterarmwinkel ~90°; Beleuchtung indirekt.\nMerke: Abstand, leichter Blick nach unten, entspiegelt und verstellbar.",
-    "verweis": "Modul 03, Abschnitt 3.3 – Bildschirmarbeitsplatz nach BildschArbV und Ergonomie"
+    "verweis": "Modul 03, Abschnitt 3.3 – Ergonomie am Bildschirmarbeitsplatz (ArbStättV Anhang 6)"
   },
   {
     "id": "M03-610",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Ergonomie"
+    },
     "modul": "M03",
     "thema": "Ergonomie & Barrierefreiheit",
     "gebiet": "A3",
@@ -6063,7 +7028,7 @@
     "paare": [
       [
         "Sehabstand 50−70 cm",
-        "Reduziert Augenverspannung (Accommodation); zu nah = Myopie-Reiz, zu weit = Blickermüdung"
+        "Reduziert Augenverspannung (Akkommodation); zu nah strengt an, zu weit = Blickermüdung"
       ],
       [
         "Blickwinkel leicht nach unten (15−20°)",
@@ -6074,7 +7039,7 @@
         "Vermeidet Blendung und Reflexionen, reduziert Augenmüdigkeit und Kopfschmerzen"
       ],
       [
-        "Höhenverstellbar Tisch/Stuhl, Unterarmwinkel ~90°",
+        "Höhenverstellbarer Tisch und Stuhl, Unterarmwinkel ~90°",
         "Verhindert Rückenschmerzen und fördert korrekte Haltung; reduziert Durchblutungsstörungen"
       ],
       [
@@ -6087,11 +7052,16 @@
     ],
     "erklaerungKurz": "Ergonomie am Bildschirmplatz: Abstand, Blickwinkel, matte Oberfläche, höhenverstellbar, indirekte Beleuchtung.",
     "erklaerungLang": "Ergonomie am Bildschirmarbeitsplatz senkt die Belastung.\n• Sehabstand 50−70 cm: optimaler Fokus ohne Überanstrengung.\n• Blickwinkel leicht nach unten (15−20°): natürliche Kopfhaltung, entspannter Nacken.\n• Matte Oberflächen: vermeiden Spiegelungen und Blendung.\n• Höhenverstellbarkeit und Unterarmwinkel ~90°: schützen Rücken und Schultern. Die Beleuchtung wirkt indirekt und seitlich: Licht von vorn blendet, Licht von hinten spiegelt sich im Bildschirm.\nMerke: Diese Standards stehen im Anhang Nummer 6 der Arbeitsstättenverordnung (ArbStättV) und in ergänzenden Regeln wie der ASR A6.",
-    "verweis": "Modul 03, Abschnitt 3.3 – Ergonomie von Bildschirmarbeitsplätzen; BildschArbV"
+    "verweis": "Modul 03, Abschnitt 3.3 – Ergonomie am Bildschirmarbeitsplatz (ArbStättV Anhang 6)"
   },
   {
     "id": "M03-611",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Barrierefreiheit"
+    },
     "modul": "M03",
     "thema": "Ergonomie & Barrierefreiheit",
     "gebiet": "A3",
@@ -6134,6 +7104,11 @@
   {
     "id": "M03-612",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Barrierefreiheit"
+    },
     "modul": "M03",
     "thema": "Ergonomie & Barrierefreiheit",
     "gebiet": "A3",
@@ -6163,10 +7138,16 @@
           "Tastatur-Navigation",
           "Trackball",
           "Spracherkennung"
+        ],
+        [
+          "Kontrast",
+          "dunkle",
+          "Armstütze",
+          "größerer Bildschirm",
+          "Auflösung"
         ]
       ],
       "kuer": [
-        "Kontrast",
         "Alt-Text",
         "Clickable Areas",
         "Tremor"
@@ -6176,6 +7157,11 @@
   {
     "id": "M03-613",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 WLAN-Standards"
+    },
     "modul": "M03",
     "thema": "WLAN & Übertragungsstandards",
     "gebiet": "A2",
@@ -6193,7 +7179,7 @@
       "",
       "802.11g = Wi-Fi 3, nicht Wi-Fi 4; die Zuordnung ist falsch.",
       "Die Nomenklatur ist völlig verdreht.",
-      "802.11b und g arbeiten im 2,4 GHz; 802.11a, ac, ax arbeiten im 5 GHz (ax auch 6 GHz)."
+      "802.11b/g nutzen nur 2,4 GHz, 802.11a/ac nur 5 GHz, 802.11n und ax beide Bänder; 6 GHz erst mit Wi-Fi 6E."
     ],
     "erklaerungKurz": "Wi-Fi 4 (802.11n) = 2,4/5 GHz; Wi-Fi 5 (802.11ac) = 5 GHz; Wi-Fi 6 (802.11ax) = 2,4/5 GHz – 6 GHz erst mit Wi-Fi 6E. Seit 2024 gibt es zudem Wi-Fi 7 (802.11be).",
     "erklaerungLang": "Die Wi-Fi Alliance führte 2018 die Generationsnamen ein, um die Kürzel der IEEE-802.11-Familie für Verbraucher lesbar zu machen.\n• Wi-Fi 1 (802.11b) und Wi-Fi 2 (802.11a): 2,4 bzw. 5 GHz, bis 11 bzw. 54 Mbit/s (veraltet).\n• Wi-Fi 3 (802.11g): 2,4 GHz, bis 54 Mbit/s.\n• Wi-Fi 4 (802.11n): 2,4 + 5 GHz, bis 600 Mbit/s, erstmals MIMO.\n• Wi-Fi 5 (802.11ac): nur 5 GHz, Wave 1 bis 1.300 Mbit/s, Wave 2 bis etwa 3,5 Gbit/s.\n• Wi-Fi 6 (802.11ax): 2,4 + 5 GHz, bis 9.600 Mbit/s (theoretisch), OFDMA, Multi-User; Wi-Fi 6E ergänzt das 6-GHz-Band.\nMerke: n/ac/ax = 4/5/6.",
@@ -6202,6 +7188,11 @@
   {
     "id": "M03-614",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 WLAN"
+    },
     "modul": "M03",
     "thema": "WLAN & Übertragungsstandards",
     "gebiet": "A2",
@@ -6235,6 +7226,11 @@
   {
     "id": "M03-615",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 WLAN"
+    },
     "modul": "M03",
     "thema": "WLAN & Übertragungsstandards",
     "gebiet": "A2",
@@ -6268,15 +7264,20 @@
   {
     "id": "M03-616",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 WLAN-Planung"
+    },
     "modul": "M03",
     "thema": "WLAN & Übertragungsstandards",
     "gebiet": "A2",
     "typ": "freitext",
     "schwierigkeit": 4,
     "frage": "Ein Unternehmen plant ein WLAN in einem 50 m × 30 m großen Bürogebäude (mehrere Wände, dicke Mauern). Der Access Point sollte beide 2,4 GHz und 5 GHz unterstützen. Beschreiben Sie, warum ein einziger Access Point nicht ausreichen wird, und erläutern Sie eine sinnvolle Strategie mit mehreren APs (mindestens zwei).",
-    "musterloesung": "Ein einzelner AP reicht nicht aus, weil: (1) 5-GHz-Reichweite: 15−30 m; bei 50 m Diagonale sind entfernte Ecken außerhalb der 5-GHz-Reichweite. (2) 2,4-GHz-Fallback: Mit Wänden/Mauern könnte 2,4 GHz zwar ausreichend sein, aber nur mit One-Channel-SSID-Übergang → Handover-Latenzen, Voice-Dropouts. (3) Kapazität: Ein AP begrenzt Gesamtdurchsatz; mit vielen Clients sinkt Datenrate. Strategie mit zwei APs: (1) AP1 und AP2 an gegenüberliegenden Ecken (z. B. 35 m Abstand). (2) Beide APs auf GLEICHE SSID und Passphrase einstellen (Roaming-Setup). (3) 5-GHz-Reichweite wird damit auf ~15−30 m pro AP begrenzt, aber Coverage ist jetzt genug für die 50×30-m-Fläche. (4) 2,4-GHz: Gleiche SSID erlaubt Fallback-Roaming, wenn 5 GHz schwach wird. (5) Kanäle: Beide APs im 2,4-GHz auf nicht-überlappenden Kanälen (1 und 11), im 5-GHz auf DFS-freien Kanälen (z. B. 36−48 oder 149−165). Alternative: Sogar 3 APs für großes Gebäude.",
+    "musterloesung": "Ein einzelner AP reicht nicht aus, weil: (1) 5-GHz-Reichweite: 15−30 m; bei rund 58 m Diagonale (√(50² + 30²)) liegen entfernte Ecken außerhalb der 5-GHz-Reichweite. (2) Kapazität: Ein AP begrenzt Gesamtdurchsatz; mit vielen Clients sinkt Datenrate. Strategie mit zwei APs: (1) Je ein AP mittig in jeder Gebäudehälfte (ca. 25 m Abstand). (2) Beide APs auf GLEICHE SSID und Passphrase einstellen (Roaming-Setup). (3) 5-GHz-Reichweite wird damit auf ~15−30 m pro AP begrenzt, aber Coverage ist jetzt genug für die 50×30-m-Fläche. (4) 2,4-GHz: Gleiche SSID erlaubt Fallback-Roaming, wenn 5 GHz schwach wird. (5) Kanäle: Beide APs im 2,4-GHz auf nicht-überlappenden Kanälen (1 und 11), im 5-GHz auf DFS-freien Kanälen (36−48). Alternative: Sogar 3 APs für großes Gebäude.",
     "erklaerungKurz": "5-GHz-Reichweite kurz (15−30 m); 50×30-m-Fläche braucht mehrere APs für Coverage. Roaming-Setup mit gleicher SSID.",
-    "erklaerungLang": "WLAN-Planung in großen Gebäuden braucht mehrere Access Points.\n• Reichweite: 5 GHz nur 15−30 m in Gebäuden; bei 50×30 m reicht ein AP nicht. 2,4 GHz theoretisch 30−50 m, mit dicken Mauern deutlich weniger.\n• Mehrpunkt-Strategie: APs räumlich verteilen, gleiche SSID + Passphrase (Roaming nach 802.11r/k/v).\n• Kanäle: 2,4 GHz nur 1, 6, 11; 5 GHz mit Abstand (z. B. 36−40−44−48 oder 149−153−157−161).\n• Mehr APs erlauben Load-Balancing (mehr Gesamtkapazität) und Handover zu stärkeren APs (802.11r Fast Roaming).\nMerke: Mehrere APs mit gleicher SSID, sauberer Kanalplanung und Roaming abdecken.",
+    "erklaerungLang": "WLAN-Planung in großen Gebäuden braucht mehrere Access Points.\n• Reichweite: 5 GHz nur 15−30 m in Gebäuden; bei 50×30 m reicht ein AP nicht. 2,4 GHz theoretisch 30−50 m, mit dicken Mauern deutlich weniger.\n• Mehrpunkt-Strategie: APs räumlich verteilen, gleiche SSID + Passphrase (Roaming nach 802.11r/k/v).\n• Kanäle: 2,4 GHz nur 1, 6, 11; 5 GHz mit Abstand (z. B. 36−40−44−48).\n• Mehr APs erlauben Load-Balancing (mehr Gesamtkapazität) und Handover zu stärkeren APs (802.11r Fast Roaming).\nMerke: Mehrere APs mit gleicher SSID, sauberer Kanalplanung und Roaming abdecken.",
     "verweis": "Modul 03, Abschnitt 3.3 – WLAN-Planung: Multi-AP-Setups, Roaming, Kanalplanung",
     "schluesselbegriffe": {
       "pflicht": [
@@ -6309,6 +7310,11 @@
   {
     "id": "M03-701",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Mainboard"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -6357,6 +7363,11 @@
   {
     "id": "M03-702",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Switch/SPOF"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -6405,6 +7416,11 @@
   {
     "id": "M03-703",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -6453,6 +7469,11 @@
   {
     "id": "M03-704",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-03.01 USV"
+    },
     "modul": "M03",
     "thema": "Netzwerk- und Arbeitsplatz-Ausstattung",
     "gebiet": "A2",
@@ -6501,6 +7522,11 @@
   {
     "id": "M03-705",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Mainboard"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -6540,10 +7566,15 @@
   },
   {
     "id": "M03-706",
-    "pruefungsteil": "AP1",
+    "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 Topologien"
+    },
     "modul": "M03",
-    "thema": "Netzwerkkomponenten & Medien",
-    "gebiet": "A2",
+    "thema": "Netzwerktopologien",
+    "gebiet": "B2",
     "typ": "beschriftung",
     "schwierigkeit": 1,
     "frage": "Benenne die drei abgebildeten Netzwerk-Topologien. Ziehe den passenden Begriff auf jede Nummer.",
@@ -6576,6 +7607,11 @@
   {
     "id": "M03-707",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Ergonomie"
+    },
     "modul": "M03",
     "thema": "Ergonomie & Barrierefreiheit",
     "gebiet": "A3",
@@ -6616,6 +7652,11 @@
   {
     "id": "M03-708",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Ergonomie"
+    },
     "modul": "M03",
     "thema": "Ergonomie & Barrierefreiheit",
     "gebiet": "A3",
@@ -6651,6 +7692,11 @@
   {
     "id": "M03-709",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Datenmengen"
+    },
     "modul": "M03",
     "thema": "Datenmengen & Präfixe",
     "gebiet": "A2",
@@ -6678,6 +7724,11 @@
   {
     "id": "M03-710",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 fixe/variable Kosten"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -6704,6 +7755,11 @@
   {
     "id": "M03-711",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 fixe/variable Kosten"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -6736,6 +7792,11 @@
   {
     "id": "M03-712",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Angebotsvergleich"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -6762,6 +7823,11 @@
   {
     "id": "M03-713",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Pay-per-Use"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -6788,6 +7854,11 @@
   {
     "id": "M03-714",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Pay-per-Use"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -6820,6 +7891,11 @@
   {
     "id": "M03-715",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Kostenvergleich"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -6847,6 +7923,11 @@
   {
     "id": "M03-716",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Wertschöpfung"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -6873,6 +7954,11 @@
   {
     "id": "M03-717",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Wertschöpfung"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -6900,6 +7986,11 @@
   {
     "id": "M03-720",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Präfixe"
+    },
     "modul": "M03",
     "thema": "Datenmengen & Präfixe",
     "gebiet": "A2",
@@ -6926,6 +8017,11 @@
   {
     "id": "M03-721",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Präfixe"
+    },
     "modul": "M03",
     "thema": "Datenmengen & Präfixe",
     "gebiet": "A2",
@@ -6952,6 +8048,11 @@
   {
     "id": "M03-722",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Präfixe"
+    },
     "modul": "M03",
     "thema": "Datenmengen & Präfixe",
     "gebiet": "A2",
@@ -7003,6 +8104,11 @@
   {
     "id": "M03-723",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Präfixe"
+    },
     "modul": "M03",
     "thema": "Datenmengen & Präfixe",
     "gebiet": "A2",
@@ -7030,13 +8136,18 @@
         "loesung": 2
       }
     ],
-    "erklaerungKurz": "500 GB = 500 × 10^9 Byte. Geteilt durch 2^30 Byte/GiB ergibt das ca. 465,7 GiB. Es fehlt kein Speicher – nur die Umrechnungsbasis unterscheidet sich.",
+    "erklaerungKurz": "500 GB = 500 × 10^9 Byte. Geteilt durch 2^30 Byte/GiB ergibt das ca. 465,7 GiB. 488 entstünde, wenn man nur einmal durch 1.024 teilt; richtig ist ÷ 2^30 = 1.073.741.824. Es fehlt kein Speicher – nur die Umrechnungsbasis unterscheidet sich.",
     "erklaerungLang": "Umrechnung Byte → GiB und die Abweichung zu GB.\n• 500.000.000.000 Byte ÷ 1.073.741.824 Byte/GiB ≈ 465,66 GiB.\n• Faustregel: pro Präfixstufe wächst die Abweichung um ca. 2,4 % – bei GB/GiB rund 6,9 %, bei TB/TiB rund 9,1 %.\nMerke: Der Hersteller handelt korrekt – SI-Präfixe werden normgerecht dezimal verwendet.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen"
   },
   {
     "id": "M03-724",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Präfixe"
+    },
     "modul": "M03",
     "thema": "Datenmengen & Präfixe",
     "gebiet": "A2",
@@ -7075,6 +8186,11 @@
   {
     "id": "M03-725",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Präfixe"
+    },
     "modul": "M03",
     "thema": "Datenmengen & Präfixe",
     "gebiet": "A2",
@@ -7110,6 +8226,11 @@
   {
     "id": "M03-726",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Präfixe"
+    },
     "modul": "M03",
     "thema": "Datenmengen & Präfixe",
     "gebiet": "A2",
@@ -7148,6 +8269,11 @@
   {
     "id": "M03-727",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Datenmengen"
+    },
     "modul": "M03",
     "thema": "Datenmengen & Präfixe",
     "gebiet": "A2",
@@ -7185,6 +8311,11 @@
   {
     "id": "M03-728",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Präfixe"
+    },
     "modul": "M03",
     "thema": "Datenmengen & Präfixe",
     "gebiet": "A2",
@@ -7211,6 +8342,11 @@
   {
     "id": "M03-741",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Wertschöpfung"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -7237,6 +8373,11 @@
   {
     "id": "M03-742",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Wertschöpfung"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -7263,45 +8404,52 @@
   {
     "id": "M03-743",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Wertschöpfung"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
     "typ": "erklaeren",
     "schwierigkeit": 3,
     "frage": "Erklären Sie den Begriff Wertschöpfungskette und nennen Sie zwei Kriterien, nach denen die Brügge Baumarkt GmbH entscheiden kann, ob sie eine IT-Leistung selbst erbringt (Eigenleistung) oder einkauft (Fremdleistung).",
-    "musterloesung": "Wertschöpfungskette: Die Wertschöpfungskette (nach Porter) beschreibt alle Stufen bzw. Tätigkeiten, die ein Produkt oder eine Dienstleistung vom Rohstoff/Einkauf bis zum Kunden durchläuft und auf denen jeweils Wert hinzugefügt wird. Sie unterscheidet primäre Aktivitäten (z. B. Beschaffung/Eingangslogistik, Produktion/Leistungserstellung, Vertrieb, Kundendienst) und unterstützende Aktivitäten (z. B. IT, Personal, Verwaltung). Für jede Stufe kann geprüft werden, wie viel Wertschöpfung sie beiträgt und ob sie selbst erbracht oder fremdvergeben werden soll. Zwei Kriterien für die Make-or-Buy-Entscheidung (zwei genügen): 1. Kostenvergleich: Sind die Kosten der Eigenleistung (Personal, Ausbildung, Infrastruktur) höher oder niedriger als der Einkaufspreis der Fremdleistung? 2. Strategische Bedeutung/Kernkompetenz: Kernleistungen mit wettbewerbsrelevantem Know-how sollten im Haus bleiben, Standardleistungen können ausgelagert werden. Weitere mögliche Kriterien: Qualität und Verfügbarkeit des Dienstleisters, Abhängigkeitsrisiko, Datenschutz/Vertraulichkeit, eigene Kapazitäten.",
+    "musterloesung": "Wertschöpfungskette: Die Wertschöpfungskette beschreibt alle Stufen bzw. Tätigkeiten, die ein Produkt oder eine Dienstleistung vom Rohstoff/Einkauf bis zum Kunden durchläuft und auf denen jeweils Wert hinzugefügt wird. Sie unterscheidet Kernprozesse (Beschaffung, Produktion, Absatz) und Unterstützungsprozesse (z. B. IT, Personal, Verwaltung). Für jede Stufe kann geprüft werden, wie viel Wertschöpfung sie beiträgt und ob sie selbst erbracht oder fremdvergeben werden soll. Zwei Kriterien für die Make-or-Buy-Entscheidung (zwei genügen): 1. Kostenvergleich: Sind die Kosten der Eigenleistung (Personal, Ausbildung, Infrastruktur) höher oder niedriger als der Einkaufspreis der Fremdleistung? 2. Strategische Bedeutung/Kernkompetenz: Kernleistungen mit wettbewerbsrelevantem Know-how sollten im Haus bleiben, Standardleistungen können ausgelagert werden. Weitere mögliche Kriterien: Qualität und Verfügbarkeit des Dienstleisters, Abhängigkeitsrisiko, Datenschutz/Vertraulichkeit, eigene Kapazitäten.",
     "erklaerungKurz": "Die Wertschöpfungskette beschreibt alle wertsteigernden Stufen von der Beschaffung bis zum Kunden (primäre und unterstützende Aktivitäten). Make-or-Buy-Kriterien: u. a. Kostenvergleich, Kernkompetenz, Qualität, Abhängigkeit, Datenschutz.",
-    "erklaerungLang": "In der AP1 wird die Wertschöpfungskette meist kaufmännisch gefragt (FK03).\n• Welche Stufen durchläuft eine Leistung?\n• Wo entsteht der Mehrwert?\n• Welche Stufen lohnen sich als Eigenleistung?\nMerke: Eine gute Antwort definiert den Begriff, trennt primäre und unterstützende Aktivitäten und verbindet ihn mit der Make-or-Buy-Entscheidung.",
+    "erklaerungLang": "In der AP1 wird die Wertschöpfungskette meist kaufmännisch gefragt.\n• Welche Stufen durchläuft eine Leistung?\n• Wo entsteht der Mehrwert?\n• Welche Stufen lohnen sich als Eigenleistung?\nMerke: Eine gute Antwort definiert den Begriff, trennt Kern- und Unterstützungsprozesse und verbindet ihn mit der Make-or-Buy-Entscheidung.",
     "verweis": "Modul 03, Abschnitt 3.4 – Wirtschaftlichkeit & TCO",
     "schluesselbegriffe": {
       "pflicht": [
-        [
-          "Wertschöpfungskette",
-          "Stufen",
-          "Tätigkeiten"
-        ],
+        "Wertschöpfungskette",
         [
           "Kosten",
           "günstiger",
-          "wirtschaftlich"
-        ],
-        [
+          "wirtschaftlich",
           "Kernkompetenz",
           "Kerngeschäft",
-          "Know-how"
+          "Know-how",
+          "Qualität",
+          "Abhängigkeit",
+          "Datenschutz",
+          "Kapazität"
         ]
       ],
       "kuer": [
         "Make-or-Buy",
         "Eigenleistung",
-        "Fremdleistung",
-        "Kapazität"
+        "Fremdleistung"
       ]
     }
   },
   {
     "id": "M03-744",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Hardwareplanung"
+    },
     "modul": "M03",
     "thema": "Netzwerk- und Arbeitsplatz-Ausstattung",
     "gebiet": "A2",
@@ -7328,6 +8476,11 @@
   {
     "id": "M03-745",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Netzwerkkomponenten"
+    },
     "modul": "M03",
     "thema": "Netzwerk- und Arbeitsplatz-Ausstattung",
     "gebiet": "A2",
@@ -7360,6 +8513,11 @@
   {
     "id": "M03-940",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 TCO"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -7427,13 +8585,18 @@
         }
       ]
     ],
-    "erklaerungKurz": "Die TCO setzt sich aus Anschaffungskosten sowie den über die Nutzungsdauer laufenden Wartungs- und Stromkosten zusammen; die Jahreswerte ergeben sich durch Division durch die Anzahl der Jahre.",
+    "erklaerungKurz": "Die TCO setzt sich aus Anschaffungskosten sowie den über die Nutzungsdauer laufenden Wartungs- und Stromkosten zusammen; Entsorgungskosten und Restwert gehören ebenfalls dazu, sind hier aber nicht angegeben. Die Jahreswerte ergeben sich durch Division durch die Anzahl der Jahre.",
     "erklaerungLang": "TCO Schritt für Schritt.\n• Wartungskosten gesamt = 500,00 × 3 = 1.500,00 EUR.\n• Stromkosten gesamt = 300,00 × 3 = 900,00 EUR.\n• TCO gesamt = 6.000,00 + 1.500,00 + 900,00 = 8.400,00 EUR.\n• TCO pro Jahr = 8.400,00 ÷ 3 = 2.800,00 EUR.\nMerke: Anschaffung plus alle laufenden Kosten ergeben die TCO.",
     "verweis": "Modul 03, Abschnitt 3.4 – Total Cost of Ownership"
   },
   {
     "id": "M03-941",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Kauf/Miete"
+    },
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
@@ -7499,6 +8662,11 @@
   {
     "id": "M03-942",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Energiekosten"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Energie",
     "gebiet": "A2",
@@ -7577,6 +8745,11 @@
   {
     "id": "M03-943",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Energiekosten"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Energie",
     "gebiet": "A2",
@@ -7664,6 +8837,11 @@
   {
     "id": "M03-944",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Energiekosten"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Energie",
     "gebiet": "A2",
@@ -7751,6 +8929,11 @@
   {
     "id": "M03-950",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Übertragungsraten"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Daten & Übertragung",
     "gebiet": "A2",
@@ -7793,6 +8976,11 @@
   {
     "id": "M03-951",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Datenmengen"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Daten & Übertragung",
     "gebiet": "A2",
@@ -7845,6 +9033,11 @@
   {
     "id": "M03-952",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Energiekosten"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Energie",
     "gebiet": "A2",
@@ -7892,6 +9085,11 @@
   {
     "id": "M03-953",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Präfixe"
+    },
     "modul": "M03",
     "thema": "Datenmengen & Präfixe",
     "gebiet": "A2",
@@ -7934,6 +9132,11 @@
   {
     "id": "M03-960",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 Protokolle/Modelle"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -7972,10 +9175,15 @@
   },
   {
     "id": "M03-961",
-    "pruefungsteil": "AP1",
+    "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 Topologien"
+    },
     "modul": "M03",
-    "thema": "Netzwerkkomponenten & Medien",
-    "gebiet": "A2",
+    "thema": "Netzwerktopologien",
+    "gebiet": "B2",
     "typ": "beschriftung",
     "schwierigkeit": 2,
     "frage": "Ordne jeder Kurzbeschreibung die richtige Netzwerktopologie zu.",
@@ -8007,6 +9215,11 @@
   {
     "id": "M03-962",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Hardware"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -8046,6 +9259,11 @@
   {
     "id": "M03-963",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -8080,6 +9298,11 @@
   {
     "id": "M03-964",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -8105,15 +9328,20 @@
       "Hub",
       "Switch",
       "Router",
-      "Repeater"
+      "Proxy-Server"
     ],
     "erklaerungKurz": "Hub arbeitet auf Schicht 1, Switch auf Schicht 2, Router auf Schicht 3.",
-    "erklaerungLang": "Netzwerkgeräte nach OSI-Schicht.\n• Hub: Schicht 1 – leitet Signale unverändert an alle Ports, ohne Adressen.\n• Switch: Schicht 2 – leitet Rahmen anhand von MAC-Adressen gezielt an den richtigen Port.\n• Router: Schicht 3 – leitet Pakete anhand von IP-Adressen zwischen Netzen.\n• Repeater: verstärkt nur Signale auf Schicht 1 (hier nur Distraktor).\nMerke: Hub = 1, Switch = 2, Router = 3.",
+    "erklaerungLang": "Netzwerkgeräte nach OSI-Schicht.\n• Hub: Schicht 1 – leitet Signale unverändert an alle Ports, ohne Adressen.\n• Switch: Schicht 2 – leitet Rahmen anhand von MAC-Adressen gezielt an den richtigen Port.\n• Router: Schicht 3 – leitet Pakete anhand von IP-Adressen zwischen Netzen.\n• Proxy-Server: arbeitet auf Schicht 7 (Anwendung) – hier nur Distraktor.\nMerke: Hub = 1, Switch = 2, Router = 3.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.2 – Netzwerkkomponenten und ihre OSI-Schichten"
   },
   {
     "id": "M03-970",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -8186,6 +9414,11 @@
   {
     "id": "M03-971",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -8258,6 +9491,11 @@
   {
     "id": "M03-972",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -8330,6 +9568,11 @@
   {
     "id": "M03-973",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Router"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -8370,6 +9613,11 @@
   {
     "id": "M03-974",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 LWL"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -8410,6 +9658,11 @@
   {
     "id": "M03-975",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Hardware"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -8458,6 +9711,11 @@
   {
     "id": "M03-976",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Hardware"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -8506,6 +9764,11 @@
   {
     "id": "M03-977",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Gateway/Firewall"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -8541,6 +9804,6 @@
     ],
     "erklaerungKurz": "Eine Firewall filtert den Datenverkehr zwischen Netzen anhand definierter Sicherheitsregeln.",
     "erklaerungLang": "Eine Firewall überwacht und steuert den Datenverkehr zwischen zwei Netzen (z. B. Internet und LAN) anhand konfigurierbarer Regeln.\n• Sie kann unerwünschte Verbindungen blockieren.\n• So schützt sie das interne Netz vor unbefugtem Zugriff aus dem Internet.\nMerke: Firewall = regelbasierte Kontrolle an der Netzgrenze.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerksicherheit"
+    "verweis": "Modul 06, Abschnitt 6.4 – Personal Firewall konfigurieren"
   }
 ]

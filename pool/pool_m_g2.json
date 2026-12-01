@@ -2,6 +2,11 @@
   {
     "id": "M03-900",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Virtualisierung"
+    },
     "modul": "M03",
     "thema": "Cloud & Virtualisierung",
     "gebiet": "A2",
@@ -28,6 +33,11 @@
   {
     "id": "M03-901",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Cloud"
+    },
     "modul": "M03",
     "thema": "Cloud & Virtualisierung",
     "gebiet": "A2",
@@ -59,6 +69,11 @@
   {
     "id": "M03-902",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Cloud"
+    },
     "modul": "M03",
     "thema": "Cloud & Virtualisierung",
     "gebiet": "A2",
@@ -212,6 +227,11 @@
   {
     "id": "M03-903",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Peripherie/Schnittstellen"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -238,6 +258,11 @@
   {
     "id": "M03-904",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Peripherie/Schnittstellen"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -271,6 +296,11 @@
   {
     "id": "M03-905",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 WLAN-Standards"
+    },
     "modul": "M03",
     "thema": "WLAN & Übertragungsstandards",
     "gebiet": "A2",
@@ -297,6 +327,11 @@
   {
     "id": "M03-906",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 WLAN-Standards"
+    },
     "modul": "M03",
     "thema": "WLAN & Übertragungsstandards",
     "gebiet": "A2",
@@ -321,7 +356,7 @@
       "",
       "",
       "",
-      "Wi-Fi 7 erlaubt hoechstens 320 MHz Kanalbreite."
+      "Wi-Fi 7 erlaubt höchstens 320 MHz Kanalbreite."
     ],
     "verweis": "Modul 03, Abschnitt 3.3 – WLAN-Standards",
     "erklaerungKurz": "Wi-Fi 7 verdoppelt die maximale Kanalbreite auf 320 MHz, hebt die Modulation auf 4096-QAM an, arbeitet in allen drei Bändern (2,4/5/6 GHz) und führt Multi-Link Operation ein. Die oft genannten Spitzenwerte von rund 46 Gbit/s sind theoretische Bruttoraten unter Idealbedingungen; reale Datenraten liegen wegen Störungen, Entfernung und Geräteausstattung erheblich niedriger.",

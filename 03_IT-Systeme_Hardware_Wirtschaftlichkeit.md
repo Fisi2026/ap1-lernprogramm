@@ -95,7 +95,11 @@ mit 3 HE belegen 11 HE — in einem 42-HE-Schrank bleiben **31 HE** frei.
 
 ### Strukturierte Verkabelung
 
-Die Verkabelung eines Firmengeländes wird in **drei Bereiche** gegliedert — von außen nach innen:
+> **Klausur 3 (LF3).** Die Strecke Anschlussdose → Patchpanel → Switch und die Wahl des Mediums nach der Länge sind
+> AP1-Stoff; die Verteilerhierarchie (Primär-, Sekundär-, Tertiärbereich) geht darüber hinaus (AP2, Prüfungskatalog
+> Teil 2: „Strukturierte Verkabelung“).
+
+**Verteilerhierarchie (AP2):** Die Verkabelung eines Firmengeländes wird in **drei Bereiche** gegliedert — von außen nach innen:
 
 | Bereich | Was er verbindet | Verteiler |
 |---|---|---|
@@ -106,15 +110,24 @@ Die Verkabelung eines Firmengeländes wird in **drei Bereiche** gegliedert — v
 ⚠️ **Merkrichtung: Primär ist das Größte, Tertiär das Kleinste.** Der Primärbereich überbrückt
 die längsten Strecken — dort liegt in der Regel Glasfaser.
 
-**Die Strecke vom Arbeitsplatz zum aktiven Gerät** besteht aus drei Gliedern:
+**Die Strecke vom Arbeitsplatz zum aktiven Gerät (AP1)** besteht aus drei Gliedern:
 
 **Anschlussdose (TO) am Arbeitsplatz → festverlegtes Kabel → Patchpanel im Etagenverteiler →
 Patchkabel → Switch.**
+
+**Länge und Kategorie:** Twisted-Pair-Kupfer trägt Ethernet höchstens **100 m** je Strecke – **90 m festverlegt** plus
+zusammen rund 10 m Patchkabel an beiden Enden; längere Wege, etwa zwischen Gebäuden, laufen über Glasfaser. Die
+**Kategorie** bestimmt die Datenrate: **Cat 5e** reicht für 1 Gbit/s, **Cat 6** für 1 Gbit/s und 10 Gbit/s nur bis
+rund **55 m**, **Cat 6a** für **10 Gbit/s auf vollen 100 m**.
 
 ⚠️ **Das Patchpanel ist passiv** — es rangiert nur Kabel und trifft keine Entscheidung. Aktiv
 ist erst der Switch. Wer im Prüfungsbild das „aktive Gerät" sucht, meint den Switch.
 
 ### Netzwerktopologien
+
+> **Klausur 3 (LF3).** Der Stern mit seinen Komponenten und die Folgen eines Ausfalls (Single Point of Failure) sind
+> AP1-Stoff; mehrere Topologien vergleichen und bewerten geht darüber hinaus (AP2, Prüfungskatalog Teil 2:
+> „Netzwerktopologie“).
 
 Die **Topologie** beschreibt, **wie** die Geräte eines Netzes miteinander verbunden sind. Sie
 entscheidet nicht über die Geschwindigkeit, sondern über zwei andere Fragen: **Was passiert bei
@@ -217,6 +230,7 @@ MAC-Adresse taucht an wechselnden Ports auf (**MAC-Flattern**). Spanning Tree ma
   eine **Shutdown-Software** auf jedem Server fährt bei einem Schwellwert geordnet herunter. Ohne diese Software
   laufen die Server, bis der Akku leer ist, und gehen hart aus.
 - **Redundanz:** eine einzige USV ist selbst ein SPOF.
+- **Nicht an die USV:** Laserdrucker – ihre Fixiereinheit zieht beim Aufheizen hohe Anlaufströme und überlastet die USV.
 
 **USV dimensionieren:** Leistungen addieren → Reserve aufschlagen → in **VA** umrechnen.
 Beispiel: 450 + 550 + 80 + 80 + 4 × 40 + 60 + 180 = **1560 W**; mit 25 % Reserve 1560 W × 1,25 = **1950 W**.
@@ -304,7 +318,7 @@ eine APIPA-Adresse (169.254.x.x).
 in der Broadcasts endlos kreisen (**Broadcast-Sturm**). STP berechnet einen schleifenfreien Baum, **blockiert** die
 überzähligen Ports und gibt einen davon frei, wenn eine aktive Verbindung ausfällt.
 
-**ARP (Address Resolution Protocol – Adressauflösungsprotokoll, AP2):** Um einen Frame im eigenen Netz zuzustellen,
+**ARP (Address Resolution Protocol – Adressauflösungsprotokoll; AP1: Grundprinzip und `arp -a` (Katalog Z. 708); vertieft AP2):** Um einen Frame im eigenen Netz zuzustellen,
 braucht der Sender die **MAC-Adresse** zur bekannten **IP-Adresse**. Er fragt per **ARP-Request** als **Broadcast**
 „Wer hat 192.168.10.1?“; nur das Gerät mit dieser IP antwortet per **ARP-Reply** (Unicast) mit seiner MAC-Adresse.
 Das Paar speichert der Sender im **ARP-Cache** (anzeigen mit `arp -a`). Liegt das Ziel in einem anderen Netz, fragt
@@ -356,6 +370,12 @@ Kunde selbst betreibt.** Von IaaS über PaaS zu SaaS wächst der Anteil des Anbi
 
 ⚠️ **Merkrichtung: von IaaS (viel selbst) bis SaaS (fast nichts selbst).** Wer in der Prüfung
 das Modell bestimmen soll, fragt: *Wo verläuft die Grenze zwischen Anbieter und Kunde?*
+
+**Bereitstellungsmodelle** – unabhängig von IaaS, PaaS oder SaaS: *wem gehört die Infrastruktur?*
+- **Public Cloud:** geteilte Infrastruktur eines Anbieters für viele Kunden; bezahlt wird laufend nach Nutzung (**OPEX**).
+- **Private Cloud:** eigene, nur für ein Unternehmen betriebene Infrastruktur; die Anschaffung ist eine Investition (**CAPEX**).
+- **Hybrid Cloud:** beides kombiniert – sensible Daten bleiben lokal bzw. in der Private Cloud, Lastspitzen und
+  Standarddienste laufen in der Public Cloud.
 
 **SaaS (Software as a Service):** Anwendungen über Internet, keine Installation nötig (z. B.
 Microsoft 365, Google Workspace). Vorteil: skalierbar, wartungsfrei; Nachteil: Abhängigkeit von
@@ -455,6 +475,15 @@ während eine VM ihren Anteil behält.
 **Eselsbrücke für OSI-Schichten (von oben nach unten, Schicht 7 → 1):**  
 *„**A**lle **P**riester **S**aufen **T**equila **N**ach **D**er **P**redigt"*
 (**A**nwendung → **P** Darstellung (Presentation) → **S**itzung → **T**ransport → **N** Vermittlung (Network) → **D** Sicherung (Data Link) → **P** Bitübertragung (Physical))
+
+**TCP/IP-Modell (4 Schichten):** Nach ihm arbeitet das Internet tatsächlich; es fasst OSI-Schichten zusammen.
+
+| TCP/IP-Schicht | OSI-Schichten | Beispiel |
+|---|---|---|
+| Anwendung | 5–7 | HTTP, DNS, SMTP |
+| Transport | 4 | TCP, UDP |
+| Internet | 3 | IP, ICMP |
+| Netzzugang | 1–2 | Ethernet, WLAN |
 
 **Wichtige Protokolle:**
 - **Ethernet (Schicht 2):** Lokale Netzwerkverbindung, adressiert über MAC-Adressen (48 Bit, Format: XX:XX:XX:XX:XX:XX)
@@ -570,6 +599,7 @@ UEFI (Unified Extensible Firmware Interface) ist das moderne Gegenstück zu BIOS
 - **802.11ac (Wi-Fi 5):** bis 3,5 Gbit/s (nur 5 GHz)
 - **802.11ax (Wi-Fi 6):** bis 9.600 Mbit/s (≈ 10 Gbit/s), **2,4 GHz und 5 GHz**, OFDMA
 - **Wi-Fi 6E:** kein eigener Standard, sondern 802.11ax **im zusätzlichen 6-GHz-Band**
+- **802.11be (Wi-Fi 7, seit 2024):** alle drei Bänder **gleichzeitig** (Multi-Link Operation), 4096-QAM
 
 **WLAN-Planung in einem Gebäude — drei Größen entscheiden:**
 - **Reichweite:** 5 GHz trägt rund **15–30 m** und wird von Wänden und dicken Mauern stark
@@ -582,7 +612,6 @@ UEFI (Unified Extensible Firmware Interface) ist das moderne Gegenstück zu BIOS
 ⚠️ **Merke für die Planung:** erst die Fläche und die Wände gegen die 5-GHz-Reichweite rechnen,
 dann die Clientzahl gegen die Kapazität — und in beiden Fällen endet es bei **mehreren APs mit
 einer SSID**, nicht bei einem stärkeren Gerät.
-- **802.11be (Wi-Fi 7, seit 2024):** alle drei Bänder **gleichzeitig** (Multi-Link Operation), 4096-QAM
 
 ⚠️ **Das 6-GHz-Band kam erst mit Wi-Fi 6E, nicht mit Wi-Fi 6.** Das ist die klassische
 Verwechslung: **Wi-Fi 6 = 2,4 + 5 GHz · Wi-Fi 6E = zusätzlich 6 GHz · Wi-Fi 7 = alle drei
@@ -900,6 +929,13 @@ im eigenen Betrieb erzeugt wurde — Hardware, Lizenzen, Fremdleistungen.
 3.000 € Lizenzen einkauft und die installierte Lösung für 22.000 € verkauft, schöpft **7.000 €**
 Wert — das ist die eigene Leistung: Planung, Installation, Einweisung, Gewährleistung.
 ⚠️ **Nicht mit Gewinn verwechseln:** von der Wertschöpfung gehen noch Löhne und Gemeinkosten ab.
+
+**Wertschöpfungskette:** Die Leistung eines Unternehmens entsteht in einer Folge von **Kernprozessen** –
+**Beschaffung → Produktion → Absatz** –, die direkt Wert am Produkt schaffen. **Unterstützungsprozesse** (IT, Personal,
+Verwaltung) wirken nur indirekt: nicht weniger wichtig, aber ohne Wert am Produkt selbst.
+**Wertschöpfungstiefe:** der Anteil der Leistung, den das Unternehmen selbst erbringt. Die Entscheidung **Make or Buy**
+(selbst erstellen oder zukaufen) legt sie fest: **Outsourcing** – z. B. den IT-Betrieb an einen Dienstleister geben – macht
+aus eigener Leistung eine Vorleistung und **senkt die Wertschöpfungstiefe**.
 
 Nicht nur Kosten senken, sondern auch Mehrwert schaffen:
 - Produktivitätssteigerung (Zeit pro Vorgang ↓)

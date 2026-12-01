@@ -16,12 +16,12 @@ naechsten Griff. Verbrauch: die `[limits]`-Zeilen des Plugin-Hooks (seit 12.10. 
 
 ## 2. Stand (aus START_PROMPT.md gezogen)
 
-**APP_VERSION 2.14.6 · app-sw ap1-app-2.14.6 · Pool 1451 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
-**LIVE beim Lerner: v2.14.6 · committet auf main: v2.14.6 · PUSH DURCH**
+**APP_VERSION 2.14.7 · app-sw ap1-app-2.14.7 · Pool 1451 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
+**LIVE beim Lerner: v2.14.7 · committet auf main: v2.14.7 · PUSH DURCH**
 
 ## 3. Naechster Griff (letzter BUILD_LOG-Eintrag)
 
-**Damit offen:** Plugin fisi 1.3.20 (Parallel arbeiten = Standard) in BEIDEN Konten installieren (gmail und web.de), danach Skill-Prüfsummen gegen die Startausgabe und `tools/plugin/installiert.txt` im nächsten echten Commit nachziehen · Q8 M03 umsetzen (E091): alle 50 Ä aus `docs/befunde/QUALITAET_M03.md` plus 5 Zusatz-Ä (M01-008, M05-109, M06-017, M06-308, M06-942); Klasse N nach Fragentiefe (079, 483, 562, 702, 706, 961; 030, 035, 085, 990, 991, 992; Gebietsanteil vorher rechnen); Kurs 03 K1–K7, Spickzettel prüfen; Anker `begriffe_belegt.json` mit Gegenprobe; Release v2.14.7 – in eigener Sitzung · M04-904 Längen-Gleichstand 79/79 (Bestand) bei Gelegenheit lösen · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
+**Damit offen:** `.tooling` unvollständig: `.tooling/node_modules/jscpd/bin/jscpd` fehlt, `bash tools/einrichten.sh --pruefen` meldet `.tooling` OFFEN (jsdom/ajv/axe laden) – Ursache messen und beheben · Live-Beleg v2.14.7 (M03-Umsetzung) im eingebauten Browser in den nächsten Commit übernehmen; doppelten Kurs-Zweig `claude/jolly-ellis-63918b` (a3279f1, nicht übernommen) und Zweig `claude/a44-kurs03-af3710` samt Worktrees aufräumen · Plugin fisi 1.3.20 (Parallel arbeiten = Standard) in BEIDEN Konten installieren (gmail und web.de), danach Skill-Prüfsummen gegen die Startausgabe und `tools/plugin/installiert.txt` im nächsten echten Commit nachziehen · M04-904 Längen-Gleichstand 79/79 (Bestand) bei Gelegenheit lösen · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
 
 ## 4. Die harten Grenzen der Bruecke
 

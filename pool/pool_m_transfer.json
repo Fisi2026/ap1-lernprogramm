@@ -101,6 +101,11 @@
   {
     "id": "M03-770",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 TCO"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -122,11 +127,16 @@
     ],
     "erklaerungKurz": "Beschaffung wird über die TCO entschieden: Anschaffung + Betrieb (Energie, Wartung, Ausfall) über die Nutzungsdauer – nicht nur der Kaufpreis.",
     "erklaerungLang": "Die Kopplung von Hardware-Auswahl und Wirtschaftlichkeit (TCO) verlangt eine Gesamtkostenbetrachtung über die Nutzungsdauer. Ein günstiger Kaufpreis kann durch hohe Energie-, Wartungs- oder Ausfallkosten überkompensiert werden. Die Total Cost of Ownership summiert Anschaffung und alle Betriebs-/Folgekosten. Erst dieser Vergleich zeigt, welches Gerät über z. B. 4–5 Jahre wirtschaftlich ist. Technische Leistung ist nur relevant, soweit sie dem Bedarf entspricht (Nutzwert).",
-    "verweis": "Modul 03, Abschnitt 3.1 – Hardware-Komponenten gekoppelt mit Wirtschaftlichkeit/TCO"
+    "verweis": "Modul 03, Abschnitt 3.4 – Total Cost of Ownership (TCO)"
   },
   {
     "id": "M03-771",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 TCO"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -149,11 +159,16 @@
     ],
     "erklaerungKurz": "TCO_A = 500 + 450 = 950 €; TCO_B = 700 + 125 = 825 €. B ist über 5 Jahre um 125 € günstiger – der höhere Kaufpreis wird durch geringere Energiekosten mehr als ausgeglichen.",
     "erklaerungLang": "Rechenweg: Energie über die Nutzungsdauer = Jahreswert × 5. PC A: 5 × 90 € = 450 €, plus 500 € = 950 €. PC B: 5 × 25 € = 125 €, plus 700 € = 825 €. Differenz 125 € zugunsten B. Dieses Transferbeispiel koppelt Hardware-Kennwerte (Leistungsaufnahme) mit der Wirtschaftlichkeitsrechnung (TCO). Wer nur den Kaufpreis vergleicht, wählt A und zahlt über die Laufzeit drauf. Der häufige Fehler ist, die Energiekosten nur für ein Jahr statt für die volle Nutzungsdauer anzusetzen – dann kommt man auf 590 € und 725 € und entscheidet sich falsch.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Wirtschaftlichkeit/TCO-Berechnung gekoppelt mit Hardware-Leistungsaufnahme"
+    "verweis": "Modul 03, Abschnitt 3.4 – Total Cost of Ownership (TCO)"
   },
   {
     "id": "M03-772",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 TCO"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -180,13 +195,18 @@
       "",
       "Herstellermarketing fällt nicht beim Betreiber an und gehört nicht zur TCO."
     ],
-    "erklaerungKurz": "Zur TCO zählen Anschaffung, Energie, Wartung/Support/Ausfall und Entsorgung – also alle Kosten über den Lebenszyklus. Fremdmodell-Preise gehören nicht dazu.",
-    "erklaerungLang": "Die Total Cost of Ownership erfasst sämtliche Kosten eines Betriebsmittels über seinen Lebenszyklus: (1) einmalige Anschaffung inkl. Lizenzen, (2) laufende Energiekosten, (3) Wartung, Support und die Kosten von Ausfällen, (4) Entsorgung/Recycling. Diese Kopplung von Hardwarewahl und Wirtschaftlichkeit erlaubt einen fairen Vergleich zweier Geräte. Der Listenpreis eines gar nicht betrachteten Fremdmodells ist irrelevant und verfälscht die Rechnung.",
+    "erklaerungKurz": "Zur TCO zählen Anschaffung, Energie, Wartung/Support/Ausfall und Entsorgung – also alle Kosten über den Lebenszyklus. Marketingkosten des Herstellers fallen beim Betreiber nicht an und gehören nicht dazu.",
+    "erklaerungLang": "Die Total Cost of Ownership erfasst sämtliche Kosten eines Betriebsmittels über seinen Lebenszyklus: (1) einmalige Anschaffung inkl. Lizenzen, (2) laufende Energiekosten, (3) Wartung, Support und die Kosten von Ausfällen, (4) Entsorgung/Recycling. Diese Kopplung von Hardwarewahl und Wirtschaftlichkeit erlaubt einen fairen Vergleich zweier Geräte. Marketingkosten des Herstellers fallen beim Betreiber nicht an und verfälschen die Rechnung.",
     "verweis": "Modul 03, Abschnitt 3.4 – Total Cost of Ownership (TCO): Bestandteile über den Lebenszyklus"
   },
   {
     "id": "M03-773",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI/DNS"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -213,6 +233,11 @@
   {
     "id": "M03-774",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 Protokolle"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -228,7 +253,7 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "169.254.x.x ist eine private Auto-Konfigurationsadresse (APIPA), kein regulärer Internetzugang.",
+      "169.254.x.x ist eine link-lokale Auto-Konfigurationsadresse (APIPA), keine öffentliche Internetadresse.",
       "APIPA-Adressen werden automatisch vergeben, nicht manuell; sie signalisieren gerade einen DHCP-Ausfall.",
       "Die Loopback-Adresse ist 127.0.0.1; 169.254.x.x ist APIPA."
     ],
@@ -239,6 +264,11 @@
   {
     "id": "M03-775",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",

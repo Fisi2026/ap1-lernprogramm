@@ -71,6 +71,11 @@
   {
     "id": "M03-746",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Peripherie"
+    },
     "modul": "M03",
     "thema": "Netzwerk- und Arbeitsplatz-Ausstattung",
     "gebiet": "A2",
@@ -97,6 +102,11 @@
   {
     "id": "M03-747",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Serverraum"
+    },
     "modul": "M03",
     "thema": "Netzwerk- und Arbeitsplatz-Ausstattung",
     "gebiet": "A2",
@@ -320,6 +330,11 @@
   {
     "id": "M03-750",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.02 OSI/DNS"
+    },
     "modul": "M03",
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
@@ -588,6 +603,11 @@
   {
     "id": "M03-760",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Energiekosten"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Energie",
     "gebiet": "A2",
@@ -635,6 +655,11 @@
   {
     "id": "M03-761",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Datenmengen"
+    },
     "modul": "M03",
     "thema": "Datenmengen & Präfixe",
     "gebiet": "A2",

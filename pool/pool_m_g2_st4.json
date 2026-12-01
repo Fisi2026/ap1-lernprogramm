@@ -2,6 +2,11 @@
   {
     "id": "M03-907",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01/03.03 Hardwareplanung"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -32,11 +37,16 @@
     ],
     "erklaerungKurz": "CAD ist gleichzeitig grafik-, speicher- und I/O-intensiv: dedizierte GPU mit eigenem Grafikspeicher, mehr RAM, NVMe statt SATA – und ein Netzteil, das die höhere Leistungsaufnahme trägt.",
     "erklaerungLang": "Eine integrierte Grafikeinheit nutzt einen Teil des Systemarbeitsspeichers als Grafikspeicher und konkurriert dabei mit der CPU um Speicherbandbreite; für große 3D-Baugruppen reicht das nicht. Zu wenig Arbeitsspeicher führt zum Auslagern auf den Massenspeicher, was um Größenordnungen langsamer ist als RAM-Zugriffe. SATA III begrenzt auf 6 Gbit/s brutto (etwa 600 MB/s), während NVMe-SSDs über PCIe ein Vielfaches erreichen – beim Laden großer Modelldateien spürbar. Wer eine dedizierte Grafikkarte nachrüstet, muss die zusätzliche Leistungsaufnahme beim Netzteil einplanen (Reserve, passende Anschlüsse). Das Absenken der Auflösung verringert dagegen nur den Aufwand für die Bildausgabe und ersetzt keine Aufrüstung.",
-    "verweis": "Modul 03, Abschnitt 3.1, Hardwareprodukte (Grafik, Speicher, Datenspeicher, Netzteil)"
+    "verweis": "Modul 03, Abschnitt 3.3 – Hardwareplanung: SATA vs. NVMe, Engpässe, Netzteil"
   },
   {
     "id": "M03-908",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03/03.04 Energie/Amortisation"
+    },
     "modul": "M03",
     "thema": "Berechnungen: Energie",
     "gebiet": "A2",
@@ -45,43 +55,43 @@
     "frage": "Die Bad Endbacher Serverdienste GmbH ersetzt im Serverraum {anzahlAlt} Altserver mit je {wattAlt} W Leistungsaufnahme durch {anzahlNeu} neue Server mit je {wattNeu} W. Alle Geräte laufen im Dauerbetrieb (8.760 Betriebsstunden pro Jahr). Der Strompreis beträgt {preisCent/100|2} EUR/kWh, die Investition in die neuen Server {invest} EUR. Nach wie vielen Jahren hat sich die Investition allein über die eingesparten Stromkosten bezahlt gemacht (auf eine Nachkommastelle)?",
     "schritte": [
       {
-        "text": "Berechne die gesamte Leistungsaufnahme des Altbestands (Anzahl x Leistung je Gerät).",
+        "text": "Berechne die gesamte Leistungsaufnahme des Altbestands (Anzahl × Leistung je Gerät).",
         "einheit": "W",
         "formel": "anzahlAlt*wattAlt"
       },
       {
-        "text": "Berechne die gesamte Leistungsaufnahme der neuen Server (Anzahl x Leistung je Gerät).",
+        "text": "Berechne die gesamte Leistungsaufnahme der neuen Server (Anzahl × Leistung je Gerät).",
         "einheit": "W",
         "formel": "anzahlNeu*wattNeu"
       },
       {
-        "text": "Berechne die pro Jahr eingesparte elektrische Energie (Leistungsdifferenz in kW x 8.760 h).",
+        "text": "Berechne die pro Jahr eingesparte elektrische Energie (Leistungsdifferenz in kW × 8.760 h).",
         "einheit": "kWh",
         "formel": "(s1-s2)/1000*8760"
       },
       {
-        "text": "Berechne die jährliche Stromkostenersparnis (eingesparte Energie x Strompreis).",
+        "text": "Berechne die jährliche Stromkostenersparnis (eingesparte Energie × Strompreis).",
         "einheit": "EUR",
         "formel": "s3*preisCent/100"
       },
       {
-        "text": "Berechne die Amortisationszeit (Investition / jährliche Kostenersparnis).",
+        "text": "Berechne die Amortisationszeit (Investition ÷ jährliche Kostenersparnis).",
         "einheit": "Jahre",
         "formel": "invest/s4",
         "dezimalen": 1
       }
     ],
-    "erklaerungKurz": "Leistungsdifferenz x Betriebsstunden = eingesparte Energie; mal Strompreis = jährliche Ersparnis; Investition geteilt durch die jährliche Ersparnis = Amortisationszeit.",
-    "erklaerungLang": "Schritt 1: {anzahlAlt} x {wattAlt} W = {s1} W. Schritt 2: {anzahlNeu} x {wattNeu} W = {s2} W. Schritt 3: Die Leistungsdifferenz beträgt {s1} W - {s2} W = {s1-s2} W = {(s1-s2)/1000|2} kW; im Dauerbetrieb ergibt das {(s1-s2)/1000|2} kW × 8.760 h = {s3} kWh pro Jahr. Schritt 4: {s3} kWh x {preisCent/100|2} EUR/kWh = {s4} EUR pro Jahr. Schritt 5: {invest} EUR / {s4} EUR/Jahr = {s5|1} Jahre. Erst nach dieser Zeit trägt sich die Investition allein aus der Stromersparnis; Kühlbedarf, Wartung und Lizenzkosten sind dabei noch nicht berücksichtigt und würden die Rechnung in der Praxis zugunsten der Modernisierung verschieben.",
+    "erklaerungKurz": "Leistungsdifferenz × Betriebsstunden = eingesparte Energie; mal Strompreis = jährliche Ersparnis; Investition geteilt durch die jährliche Ersparnis = Amortisationszeit.",
+    "erklaerungLang": "Schritt 1: {anzahlAlt} × {wattAlt} W = {s1} W. Schritt 2: {anzahlNeu} × {wattNeu} W = {s2} W. Schritt 3: Die Leistungsdifferenz beträgt {s1} W − {s2} W = {s1-s2} W = {(s1-s2)/1000|2} kW; im Dauerbetrieb ergibt das {(s1-s2)/1000|2} kW × 8.760 h = {s3} kWh pro Jahr. Schritt 4: {s3} kWh × {preisCent/100|2} EUR/kWh = {s4} EUR pro Jahr. Schritt 5: {invest} EUR ÷ {s4} EUR/Jahr = {s5|1} Jahre. Erst nach dieser Zeit trägt sich die Investition allein aus der Stromersparnis; Kühlbedarf, Wartung und Lizenzkosten sind dabei noch nicht berücksichtigt und würden die Rechnung in der Praxis zugunsten der Modernisierung verschieben.",
     "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung, Leistung und Energiekosten",
     "variablen": {
       "anzahlAlt": {
-        "min": 6,
+        "min": 8,
         "max": 12,
         "schritt": 2
       },
       "wattAlt": {
-        "min": 150,
+        "min": 200,
         "max": 300,
         "schritt": 10
       },
@@ -102,7 +112,7 @@
       },
       "invest": {
         "min": 4000,
-        "max": 16000,
+        "max": 8000,
         "schritt": 500
       }
     }

@@ -2,6 +2,11 @@
   {
     "id": "M03-776",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 USV/Redundanz"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -17,10 +22,6 @@
           "einzelne Fehlerquelle"
         ],
         [
-          "gleichzeitig",
-          "zugleich"
-        ],
-        [
           "gemeinsame Stromversorgung",
           "derselben USV",
           "dieselbe USV",
@@ -34,10 +35,8 @@
       ],
       "kuer": [
         "gleichzeitig",
-        "Akku",
-        "zweite USV",
-        "Stromkreis",
-        "Netzteil"
+        "Core-Switch",
+        "Wartung"
       ]
     },
     "erklaerungKurz": "Die Core-Switches sind redundant, ihre gemeinsame USV aber nicht: Sie ist der Single Point of Failure, dessen Ausfall beide Switches gleichzeitig abschaltet.",
@@ -47,6 +46,11 @@
   {
     "id": "M03-777",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 USV"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -94,6 +98,11 @@
   {
     "id": "M03-778",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 USV"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -136,6 +145,11 @@
   {
     "id": "M03-779",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 STP/Redundanz"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -183,6 +197,11 @@
   {
     "id": "M03-780",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 USV/Redundanz"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -196,7 +215,11 @@
           "unzureichend",
           "nicht ausreichend",
           "ungenügend",
-          "mangelhaft"
+          "mangelhaft",
+          "nicht ausfallsicher",
+          "Schwachstelle",
+          "nicht redundant",
+          "ungeeignet"
         ],
         [
           "Single Point of Failure",
@@ -213,10 +236,9 @@
         ]
       ],
       "kuer": [
-        "unzureichend",
         "wirkungslos",
-        "Netzteil",
-        "Stromkreis"
+        "Core-Switch",
+        "Wartung"
       ]
     },
     "erklaerungKurz": "Unzureichend: Die gemeinsame Stromversorgung ist ein Single Point of Failure. Verbesserung: getrennte Stromkreise bzw. zwei USVs, jeder Core-Switch mit zwei Netzteilen an beiden Quellen.",
@@ -226,6 +248,11 @@
   {
     "id": "M03-781",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 STP"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -273,6 +300,11 @@
   {
     "id": "M03-782",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 USV/Redundanz"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -299,6 +331,11 @@
   {
     "id": "M03-783",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 USV"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -330,6 +367,11 @@
   {
     "id": "M03-784",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 USV"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -356,6 +398,11 @@
   {
     "id": "M03-785",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 USV"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -383,6 +430,11 @@
   {
     "id": "M03-786",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1499 USV"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -417,6 +469,11 @@
   {
     "id": "M03-787",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 STP"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -443,6 +500,11 @@
   {
     "id": "M03-788",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 USV/Redundanz"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -469,6 +531,11 @@
   {
     "id": "M03-789",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 STP"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -495,6 +562,11 @@
   {
     "id": "M03-790",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 Redundanz"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -533,6 +605,11 @@
   {
     "id": "M03-791",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 VRRP"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -559,6 +636,11 @@
   {
     "id": "M03-792",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 USV"
+    },
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
@@ -585,6 +667,11 @@
   {
     "id": "M03-793",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 USV/Redundanz"
+    },
     "modul": "M03",
     "thema": "Netzwerkkomponenten & Medien",
     "gebiet": "A2",
@@ -621,6 +708,11 @@
   {
     "id": "M03-794",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 STP"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
@@ -657,6 +749,11 @@
   {
     "id": "M03-795",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1381 LACP"
+    },
     "modul": "M03",
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
