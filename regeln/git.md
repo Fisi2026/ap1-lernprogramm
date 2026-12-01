@@ -122,3 +122,14 @@ Zweig pushen; PR und Auto-Merge macht der Chat über die GitHub-Werkzeuge. „PU
 Arbeitsbaum; sonst rc 1 mit Hinweis (bei einem Commit mit dem Baum von origin/main: `git rebase --onto origin/main <der> main`).
 `ungepusht.py` zählt nur Commits an Pfaden, die sich zwischen origin/main und main unterscheiden (Selbsttest `FAELLE_INHALT`).
 Der Hook `git_riegel.js` sperrt direktes `git push … main`. Gegenprobe: 7 Fälle mit bekannter Antwort im Wegwerf-Repo (BUILD_LOG 316).
+
+### 01.12.2026 – Parallel arbeiten ist Standard jeder Etappe, in beiden Konten (Plugin fisi 1.3.20)
+⛔ **Beleg (Nutzer, 01.12.2026):** „wenn möglich parallel arbeiten und stelle sicher das das auch nächstes mal passiert und ich es nicht
+jedes mal erwähnen muss“. Bis dahin stand die Regel nur in einer Konto-Erinnerung (gmail) und im Postfach – web.de sah sie nicht, und eine
+Regel, die nur in der Doku steht, wird gebrochen (`regeln/messen.md` 0b).
+►► **Regel (steht im Skill `fisi-lernapp`, Block „Weniger warten“):** Jede Etappe beginnt mit der Zerlegung in unabhängige Teile mit
+getrennten Dateien (Pool ↔ Kursdatei/Spickzettel ↔ Werkzeug/Doku). Jeder abtrennbare Teil startet sofort als eigene Sitzung
+(`start_session`, `user_asked`, `fresh`, `use_worktree: true`, vollständiger Brief). Eine Leitung übernimmt die Zweige per
+`git cherry-pick -n`, fährt EIN volles `check.sh`, EINEN Commit über `gitc.sh`, EINEN Push. `BUILD_LOG.md`, `aufgaben.json` und
+`pool/*.json` schreibt nur die Leitung. Jeder Brief an eine Folgesitzung gibt die Regel weiter. Nicht fragen, nicht ankündigen;
+Ausnahme nur bei einer nicht teilbaren Etappe (kurz begründen).

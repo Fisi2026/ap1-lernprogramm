@@ -2,6 +2,18 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag.",
  "aufgaben": [
   {
+   "id": "A46",
+   "titel": "Plugin fisi 1.3.20 (Parallel arbeiten = Standard) in BEIDEN Konten installieren (gmail und web.de), danach Skill-Prüfsummen gegen die Startausgabe und `tools/plugin/installiert.txt` im nächsten echten Commit nachziehen",
+   "status": "offen",
+   "beleg": "BUILD_LOG 344"
+  },
+  {
+   "id": "A45",
+   "titel": "Regel „Parallel arbeiten = Standard“ in beiden Konten verankern (Skill fisi-lernapp, Verweis agenten-orchestrierung, regeln/git.md), Plugin 1.3.20",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 344"
+  },
+  {
    "id": "A44",
    "titel": "Q8 M03 umsetzen (E091): alle 50 Ä aus `docs/befunde/QUALITAET_M03.md` plus 5 Zusatz-Ä (M01-008, M05-109, M06-017, M06-308, M06-942); Klasse N nach Fragentiefe (079, 483, 562, 702, 706, 961; 030, 035, 085, 990, 991, 992; Gebietsanteil vorher rechnen); Kurs 03 K1–K7, Spickzettel prüfen; Anker `begriffe_belegt.json` mit Gegenprobe; Release v2.14.7 – in eigener Sitzung",
    "status": "offen",
