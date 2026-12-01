@@ -174,6 +174,17 @@ und „Semgrep“; nur Squash. Ein direkter Push auf main scheitert („required
   betroffenen vitest-Dateien (Sekunden).
 - **Weiterarbeiten statt warten:** während `check.sh`/CI laufen, das nächste Paketstück bauen; committet wird erst bei Grün.
 - **Belege ohne eigenen Push:** CI-/Live-Nachweise kommen in den nächsten echten Commit, nie als eigener Doku-Push.
+- **Parallel arbeiten = Standard (Nutzer-Entscheid 01.12.2026, Wortlaut `regeln/git.md`) – ohne dass der Nutzer es sagt:**
+  1. Jede Etappe beginnt mit der Zerlegung in unabhängige Teile mit getrennten Dateien (z. B. Pool-Änderungen ↔
+     Kursdatei/Spickzettel ↔ Werkzeug/Doku).
+  2. Jeder abtrennbare Teil startet SOFORT als eigene Sitzung: `start_session` mit `initiation: user_asked`,
+     `context: fresh`, `use_worktree: true`, vollständiger Brief (Dateien, Ziel, „fertig“ = …, nur eigener Zweig, kein Push).
+  3. Eine Leitung übernimmt die Zweige per `git cherry-pick -n` und fährt EIN volles `check.sh`, EINEN Commit über
+     `gitc.sh`, EINEN Push.
+  4. Gemeinsame Dateien (`BUILD_LOG.md`, `aufgaben.json`, `pool/*.json`) schreibt nur die Leitung.
+  5. Jeder Brief an eine Folgesitzung gibt diese Regel weiter.
+  Nicht fragen, nicht ankündigen. Ausnahme nur: die Etappe ist nicht teilbar – das in einem Satz begründen.
+  Sitzungen sind keine Subagenten: Subagenten regelt `fisi:agenten-orchestrierung`.
 
 - Nur `*.md` / `tools/plugin/` geändert: Schritte 2–8 in EINEM Lauf –
   `bash tools/hinter.sh dc 'bash tools/doku_commit.sh _to_delete/helfer/<msg>.txt <pfade>'`, dann `bash tools/warte.sh dc 45`
@@ -224,7 +235,8 @@ vorher/nachher (`[limits]`-Zeilen) – damit wird „billiger“ gemessen statt 
 ## Übergabe an einen neuen Chat – NUR auf Zuruf (Nutzer-Entscheid 14.10., BUILD_LOG 179)
 
 Nur wenn der Nutzer es in diesem Chat verlangt („Übergabe“, „neuer Chat“, „übergib“). Nie von selbst, auch nicht an einer
-Kontext-Schwelle (dort nur vorschlagen). Der neue Chat ist eine geplante Aufgabe, die eine frische Sitzung startet und so
+Kontext-Schwelle (dort nur vorschlagen). **Jeder Brief an eine Folgesitzung (Übergabe, `start_session`, Aufgabe) trägt die
+Regel „Parallel arbeiten = Standard“ (Abschnitt „Prüfen, committen, pushen“) mit.** Der neue Chat ist eine geplante Aufgabe, die eine frische Sitzung startet und so
 weitermacht, als hätte der Nutzer sie geöffnet und „weiter“ geschrieben.
 ⚠️ Die Übergabe-Sitzung hat **kein Repo** (geplante Aufgaben bekommen keins, `add_repo` fehlt dort – gemessen 17.10.) und
 arbeitet darum über die Training Shell des PCs. Ohne PC-Bedarf stattdessen eine Cloud-Sitzung anlegen (Abschnitt oben).

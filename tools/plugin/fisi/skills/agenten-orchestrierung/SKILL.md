@@ -22,6 +22,8 @@ Der Hauptchat macht Briefing, Integration, fachliche Prüfung, Tests, Commit und
 - **Kosten:** Mehr-Agenten-Arbeit braucht laut Anthropic rund 15-mal so viele Tokens; jeder Agent zählt
   auf dieselben Limits (5h/7T) wie der Hauptchat. Grundlast je Agent rund 55 000–85 000 Tokens, auch ohne Werkzeugaufruf
   (Messwerte: `TASKLIST.md` 0).
+- **Abgrenzung:** Parallele *Sitzungen* (eigene Worktrees, eigene Zweige) sind keine Subagenten – sie sind Standard
+  jeder Etappe und stehen in `fisi:fisi-lernapp` („Parallel arbeiten = Standard“).
 - **Ab 80 % Wochenlimit vor jedem Agenten fragen** – mit geschätztem Verbrauch und der Uhrzeit der letzten Verbrauchsmessung.
 
 ## Welcher Agent – feste Projekt-Agenten zuerst
