@@ -505,6 +505,11 @@
   {
     "id": "M07-750",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA-Gestaltung"
+    },
     "modul": "M07",
     "thema": "SLA & Servicevertrag",
     "gebiet": "A5",
@@ -684,6 +689,11 @@
   {
     "id": "M07-760",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Soll-Ist"
+    },
     "modul": "M07",
     "thema": "Soll-Ist & Nachkalkulation",
     "gebiet": "A5",

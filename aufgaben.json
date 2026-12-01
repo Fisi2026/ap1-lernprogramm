@@ -2,10 +2,16 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag.",
  "aufgaben": [
   {
+   "id": "A34",
+   "titel": "Q6 Qualitaetsrunde M06 (232 Fragen) nach E083/E084/E087 wie M01/M02/M05/M07/M08 – jede Frage als ganzes JSON lesen (in Bloecken à ~40, je Sitzung 1–2 Bloecke), Kurs 06 ganz, Ebel AP1/AP2, B/Ä/L in `docs/befunde/QUALITAET_M06.md`, Fehlerklassen poolweit nachscannen, Vorlage per AskUserQuestion, Umsetzung in eigener Sitzung (danach M04, M03 – dort auch M03-743 „FK03“ und M03-314 „kontrollrechnung“); B-Zeilen mit Kursbefund aus M07 nur nach Rueckfrage (z. B. 312 „Sparten nicht in Kurs 7.4“)",
+   "status": "offen",
+   "beleg": "BUILD_LOG 336, E088"
+  },
+  {
    "id": "A33",
    "titel": "Q5 M07 umsetzen (E088): alle 179 gelesen, 52 Ä in `docs/befunde/QUALITAET_M07.md` (Tabelle + „Stand“-Abschnitte, Fehlerklassen 1–11, poolweiter Nachscan) umsetzen – Kurs 7.7 Z. 1044/1052 und M07-010 auf „> 100 % = Mehrkosten, Verlust erst über dem Festpreis“, 012/313/314/921/922 und der Satz in `02_…md` auf „Kostenerreichungsgrad“ (danach `begriffe_belegt.json`-Anker mit Gegenprobe), Release-Version vorher erfragen (danach M06, M04, M03 – dort auch M03-743 „FK03“ und M03-314 „kontrollrechnung“); Nebenbefund aus Q4: FALL-04-t3/t4/t5 verweisen auf falsche Abschnitte (1.3 „Risikomanagement“, 1.2 „Vorgehensmodelle“, 1.2 „SMART-Ziele“) – richtigstellen",
-   "status": "offen",
-   "beleg": "BUILD_LOG 331–335, E088"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 336 (52 Ä umgesetzt, 143 Eingriffe; Kurs 7.4 Mehrlinie/Matrix, 7.7 Merksatz + Selbsttest, 02 Kostenerreichungsgrad; 2 Anker begriffe_belegt, Gegenprobe 7 -> 0; Wichtigkeit 179/179; FALL-04-t3/t4/t5 Verweise; v2.14.4)"
   },
   {
    "id": "A26",

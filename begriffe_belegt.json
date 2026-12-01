@@ -317,6 +317,24 @@
    "fenster": 60,
    "belegt": "2026-11-30 - Q4 M01 (BUILD_LOG 331): M01-007 Musterloesung R2 „Vermindern oder Vermeiden“ fuer Zweitlieferant/frueh bestellen. Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M01-007.",
    "entwarnung": []
+  },
+  {
+   "begriff": "Nachkalkulation",
+   "definition": "Ist ÷ Soll × 100 % heisst Kostenerreichungsgrad; (Ist − Soll) ÷ Soll × 100 % ist die Kostenabweichung (Lehrtext 07 Abschnitt 7.7, Kursdatei ist Verweisziel und Anker).",
+   "abgrenzung": "Nicht „Nachkalkulationsquote“ – der Begriff steht in keiner Kursstelle; E088 zieht Pool und Lehrtext auf „Kostenerreichungsgrad“.",
+   "verbotene_nachbarn": ["Nachkalkulationsquote"],
+   "fenster": 30,
+   "belegt": "2026-12-01 - Q5 M07 Umsetzung (E088, BUILD_LOG 336): M07-012, 313, 314, 921, 922 und 02 Abschnitt Bezugskalkulation nannten Ist ÷ Soll „Nachkalkulationsquote“. Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M07-012, M07-313, M07-314, M07-921, M07-922, 02#152 (6).",
+   "entwarnung": []
+  },
+  {
+   "begriff": "Gefahrenübergang",
+   "definition": "Den Gefahruebergang beim Werkvertrag regelt § 644 BGB (Unternehmer traegt die Gefahr bis zur Abnahme); § 640 BGB regelt die Abnahme selbst (Lehrtext 07 Abschnitt 7.6).",
+   "abgrenzung": "Nicht „Gefahrenuebergang (§ 640 BGB)“.",
+   "verbotene_nachbarn": ["Gefahrenübergang bei Abnahme (§ 640", "Abnahme verbunden (§ 640"],
+   "fenster": 60,
+   "belegt": "2026-12-01 - Q5 M07 Umsetzung (E088, BUILD_LOG 336): M07-307 nannte § 640 BGB fuer den Gefahruebergang (Musterloesung und Verweis). Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M07-307.",
+   "entwarnung": []
   }
  ]
 }

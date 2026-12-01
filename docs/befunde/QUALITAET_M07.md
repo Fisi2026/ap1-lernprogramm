@@ -279,3 +279,21 @@ Spalten: E1/E2 = Ebel AP1/AP2 · V = Vorschlag (B behalten, Ä ändern, L lösch
 
 - **Block B (Index 140–178, M07-604 … M07-960, 39 Fragen): 30 B, 9 Ä, 0 L**, gelesen in der Nebensitzung „M07 Befund Block B“; Zeilen unverändert übernommen, IDs gegen den Dump geprüft (39/39).
 - **Gesamt: 179 von 179 gelesen – 127 B, 52 Ä, 0 L.** Neue Einzelbefunde aus B: veraltete Zitate auf entfernte Optionen (700, 703), § 447 BGB beim Transportschaden (933), Verweis 950 auf eine Prioritätsmatrix, die M07 nicht führt.
+
+## Stand Umsetzung (01.12.2026, gmail, Opus – E088, BUILD_LOG 336, v2.14.4)
+
+- **Alle 52 Ä umgesetzt** (Rohtext-Ersatz je Frageblock, 143 Eingriffe in `pool_m07.json` und `pool_m_szenario2.json`; Gegenprobe: jede andere
+  Frage unverändert, `validate_schema` ok, `pool_query.js laengen M07` Tell 1 = M07-008 (Bestandsentscheid), überlang 0).
+- **Abweichungen von der Zeile, bewusst:** 301 als Hardware-Kauf (20 Monitore, Distraktor „Mietvertrag“ statt „Softwaremiete“) – die Software-Lesart
+  bliebe gegen Kurs 7.1 mehrdeutig · 309 die zwei Zahlenlücken gestrichen, Kursbeispiele (1 h / 4 h) stehen im Fragetext · 006 Zahlenlücken durch
+  Begriffslücken ersetzt (Verfügbarkeit, Lösungszeit) · 604 Thema bleibt „Onsite/Remote & Nachfolgeaufträge“ (Wartungsvertrag = Nachfolgeauftrag,
+  der Thementitel trägt ihn); nur 016 wechselt auf „Soll-Ist & Nachkalkulation“ (Gebiet A4 → A5, Block in `SORTIERUNG_PRUEFUNGSORDNUNG.md` neu) ·
+  602 Paar „Nachfolgeauftrag“ → „Folgeprojekt“ · 950/461 Verweis mit Zweitziel („siehe Modul 01, Abschnitt 1.3“ / „Modul 06, Abschnitt 6.4“).
+- **Kurs:** 7.4 Mehrliniensystem = mehrere Fachvorgesetzte derselben Dimension, Projektleiter = zweite Dimension der Matrix; Selbsttest 1 → Matrix ·
+  7.7 Merksatz und Selbsttest 1 auf „> 100 % = Mehrkosten, Gewinn sinkt; Verlust erst über dem Angebots-/Festpreis“ · `02_…md` „Kostenerreichungsgrad“.
+  Spickzettel geprüft (Z. 182/195 stimmen schon).
+- **Anker** `begriffe_belegt.json`: „Nachkalkulation“ (Nachbar „Nachkalkulationsquote“) und „Gefahrenübergang“ (§ 640) – Gegenprobe im Wegwerf-Klon
+  am Ur-Zustand 6 + 1 Treffer, danach 0.
+- **Wichtigkeit** 179/179 gesetzt (`tools/wichtigkeit.py --setze`). Nebenbefund Q4 FALL-04-t3/t4/t5: Verweise auf 1.2 Risikoanalyse, 1.1 Wasserfall/Scrum, 1.1 SMART.
+- **Trennschärfe nachgeschärft (web.de, Nutzer-Entscheid):** `test_freitext` meldete nach der Umsetzung 4 themenfremde Durchrutscher (016 ← M05-001/M05-604/M06-114, 604 ← M07-113). 016 Pflicht 3 „Maßnahmen“ → „Nachfolgeaufträge/Kundenbindung/Kundenbeziehung“ (Kurs 7.7), 604 Pflicht 3 → „Kundenbindung/Langzeitbindung/Customer Lifetime Value/Cross-/Up-Selling/Nachfolgeaufträge“; danach 0.
+- **Nicht angefasst (B mit Kursbefund, nur nach Rückfrage):** 312 „Sparten nicht in Kurs 7.4“, 710–714 Prokura-Details über Kurs 7.4 hinaus.

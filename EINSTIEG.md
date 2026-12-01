@@ -16,12 +16,12 @@ naechsten Griff. Verbrauch: die `[limits]`-Zeilen des Plugin-Hooks (seit 12.10. 
 
 ## 2. Stand (aus START_PROMPT.md gezogen)
 
-**APP_VERSION 2.14.3 · app-sw ap1-app-2.14.3 · Pool 1451 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
-**LIVE beim Lerner: v2.14.3 · committet auf main: v2.14.3 · PUSH DURCH**
+**APP_VERSION 2.14.4 · app-sw ap1-app-2.14.4 · Pool 1451 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
+**LIVE beim Lerner: v2.14.4 · committet auf main: v2.14.4 · PUSH DURCH**
 
 ## 3. Naechster Griff (letzter BUILD_LOG-Eintrag)
 
-**Damit offen:** Q5 M07 umsetzen (E088): alle 179 gelesen, 52 Ä in `docs/befunde/QUALITAET_M07.md` (Tabelle + „Stand“-Abschnitte, Fehlerklassen 1–11, poolweiter Nachscan) umsetzen – Kurs 7.7 Z. 1044/1052 und M07-010 auf „> 100 % = Mehrkosten, Verlust erst über dem Festpreis“, 012/313/314/921/922 und der Satz in `02_…md` auf „Kostenerreichungsgrad“ (danach `begriffe_belegt.json`-Anker mit Gegenprobe), Release-Version vorher erfragen (danach M06, M04, M03 – dort auch M03-743 „FK03“ und M03-314 „kontrollrechnung“); Nebenbefund aus Q4: FALL-04-t3/t4/t5 verweisen auf falsche Abschnitte (1.3 „Risikomanagement“, 1.2 „Vorgehensmodelle“, 1.2 „SMART-Ziele“) – richtigstellen · Dependabot-PR #11 (jscpd 4.3.0 -> 5.4.3, Major) ist rot in `check.sh teil pruefung` – Ursache messen (Ratschen-Selbsttest jscpd), beheben oder schliessen; PR #10 (wrangler 4.168.0) ist gruen – uebernehmen · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
+**Damit offen:** Q6 Qualitaetsrunde M06 (232 Fragen) nach E083/E084/E087 wie M01/M02/M05/M07/M08 – jede Frage als ganzes JSON lesen (in Bloecken à ~40, je Sitzung 1–2 Bloecke), Kurs 06 ganz, Ebel AP1/AP2, B/Ä/L in `docs/befunde/QUALITAET_M06.md`, Fehlerklassen poolweit nachscannen, Vorlage per AskUserQuestion, Umsetzung in eigener Sitzung (danach M04, M03 – dort auch M03-743 „FK03“ und M03-314 „kontrollrechnung“); B-Zeilen mit Kursbefund aus M07 nur nach Rueckfrage (z. B. 312 „Sparten nicht in Kurs 7.4“) · Dependabot-PR #11 (jscpd 4.3.0 -> 5.4.3, Major) ist rot in `check.sh teil pruefung` – Ursache messen (Ratschen-Selbsttest jscpd), beheben oder schliessen; PR #10 (wrangler 4.168.0) ist gruen – uebernehmen · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
 
 ## 4. Die harten Grenzen der Bruecke
 
