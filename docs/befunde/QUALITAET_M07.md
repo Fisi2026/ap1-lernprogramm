@@ -60,6 +60,46 @@ Spalten: E1/E2 = Ebel AP1/AP2 · V = Vorschlag (B behalten, Ä ändern, L lösch
 | M07-020 | 3 | 0 | – | – | B | T1-07.07 Nachfolgeaufträge | Abgrenzung Gewährleistung sauber |
 | M07-021 | 3 | 1 | – | – | B | T1-07.07 Soll-Ist | sauber |
 | M07-022 | 3 | 1 | – | – | B | T1-07.07 Abweichungsanalyse | sauber |
+| M07-023 | 3 | 0 | – | – | B | T1-07.01 Vertragsstörungen | Annahmeverzug (Gefahrübergang), 30-Tage-Regel Zahlungsverzug richtig, sauber |
+| M07-024 | 3 | 0 | – | – | B | T1-07.01 Rangfolge Mängelrechte | wie Kurs 7.1, sauber |
+| M07-025 | 3 | 0 | – | – | B | T1-07.06 Einweisung | sauber |
+| M07-026 | 3 | 1 | – | – | B | T1-07.06 Abschlussdokumente | vier Dokumente wie Kurs-Tabelle 7.6, sauber |
+| M07-027 | 3 | 0 | – | – | B | T1-07.06 Einweisung | sauber |
+| M07-028 | 3 | 1 | – | – | B | T1-07.06 Übergabeprotokoll | sauber |
+| M07-029 | 3 | 0 | – | – | B | T1-07.06 Rückfragen | sauber |
+| M07-030 | 3 | 0 | – | – | B | T1-07.06 Anwenderdokumentation | sauber |
+| M07-031 | 3 | 0 | – | – | B | T1-07.06 Einweisung planen | fünf Schritte wie Kurs, sauber |
+| M07-032 | 3 | 0 | – | – | B | T1-07.06 Multiplikatoren | sauber |
+| M07-033 | 3 | 0 | – | – | B | T1-07.06 Fernwartung | sauber |
+| M07-034 | 3 | 0 | – | – | B | T1-07.06 Erfolgskontrolle | sauber |
+| M07-035 | 3 | 0 | – | – | B | T1-07.06 Zugangsdaten | sauber |
+| M07-036 | 3 | 0 | – | – | B | T1-07.06 Rückfragen | sauber |
+| M07-037 | 3 | 0 | – | – | B | T1-07.06 Schulungsunterlage | sauber |
+| M07-038 | 3 | 1 | – | – | B | T1-07.06 Abgrenzung Gewährleistung | sauber |
+| M07-039 | 3 | 2 | – | – | Ä | T1-07.06 Abnahme unter Vorbehalt | Distraktorerklärung 3 „die Ansprüche daraus gehen verloren“ zu pauschal: § 640 Abs. 3 BGB nimmt Nacherfüllung, Rücktritt, Minderung – Schadensersatz bleibt (Kurs 7.6: „wesentliche Mängelrechte“) → „die Rechte auf Nacherfüllung, Minderung und Rücktritt“ |
+| M07-040 | 3 | 2 | – | – | B | T1-07.06 Abnahmeformen | sauber |
+| M07-041 | 3 | 1 | – | – | B | T1-07.05 Widerstand | sauber |
+| M07-042 | 3 | 1 | – | – | B | T1-07.05 Systemeinführung | sauber |
+| M07-043 | 3 | 2 | – | – | B | T1-07.06 Mängelarten | Abgrenzung Änderungswunsch gut, sauber |
+| M07-044 | 3 | 0 | – | – | B | T1-07.05 Blended Learning | Stufe 4 passt, Pflichtbegriffe kursnah |
+| M07-045 | 3 | 0 | – | – | B | T1-07.05 Roadmap | sauber |
+| M07-046 | 3 | 0 | – | – | B | T1-07.01 Leasing | Finanzierungsleasing wie Kurs 7.1, sauber |
+| M07-050 | 3 | 2 | – | – | B | T1-07.06 Abnahmeformen | fünf Fälle, Beweislastumkehr richtig, sauber |
+| M07-051 | 3 | 0 | – | – | B | T1-07.06 Nachschulung | deckt Kurs-Abgrenzung „Fehlertyp bestimmen“, sauber |
+| M07-052 | 3 | 0 | – | – | B | T1-07.01 Vertragsarten | Kauf = Erfolg ja / § 437 nur Kauf in der Erklärung begründet, sauber |
+| M07-053 | 3 | 2 | – | – | B | T1-07.01 Rangfolge Mängelrechte | sauber |
+| M07-101 | 3 | 2 | – | – | Ä | T1-07.01 SLA | 3 h 36 min nachgerechnet (720 × 0,005), Distraktoren 7,2/1,8/≈5 h richtig. **Fehlerklasse 1:** Merke „kann der Kunde Schadensersatz oder Service-Credits verlangen“ ohne vereinbarte Pönale → „sofern eine Pönale vereinbart ist“ |
+| M07-102 | 3 | 2 | – | – | Ä | T1-07.01 SLA | 43,2 min nachgerechnet. **Bestand widerspricht sich:** „nur für kritische Systeme wie Banken … üblich“ gegen Kurs 7.1 (99,9 % als Regelbeispiel fürs Netzwerk) → Satz streichen oder „hoher Wert, verlangt Redundanz“ |
+| M07-103 | 3 | 0 | – | – | B | T1-07.01 Konventionalstrafe | 7.500 → Deckel 5.000 nachgerechnet, sauber |
+| M07-104 | 3 | 0 | – | – | B | T1-07.01 Konventionalstrafe | 480 €, Deckel 1.000 €, Schwelle 17 Werktage nachgerechnet, sauber |
+| M07-105 | 3 | 1 | – | – | Ä | T1-07.01 Gewährleistung/Garantie | **Neue Fehlerklasse 6:** „Gewährleistung ist ZWINGEND / zwingendes Recht“ – zwischen Unternehmen vertraglich abdingbar bzw. verkürzbar; Kurs 7.1 sagt „gesetzlich, gilt automatisch“ → so formulieren |
+| M07-106 | 3 | 1 | – | – | Ä | T1-07.01 Rechtsquellen | Fehlerklasse 6 („Gesetzlich – zwingend“, Merke „Mindest-Gewährleistung muss man akzeptieren“); **erklaerungKurz widerspricht der eigenen Zuordnung** („Garantie … VEREINBART“, Paar sagt „Freiwillig“) → Kurz-Erklärung angleichen |
+| M07-107 | 3 | 2 | – | – | B | T1-07.06 Vorbehalt | § 640 Abs. 3 BGB richtig wiedergegeben, sauber |
+| M07-108 | 3 | 2 | – | – | B | T1-07.04 Einliniensystem | sauber |
+| M07-109 | 3 | 2 | – | – | B | T1-07.04 Stabsstelle | CISO als Stab wie Kurs, sauber |
+| M07-110 | 3 | 0 | – | – | B | T1-07.04 Vollmachten | sauber |
+| M07-111 | 3 | 0 | – | – | B | T1-07.02 Zielbeziehungen | Leistung vs. Energie als konkurrierend vertretbar, Erklärung nennt Ausweg, sauber |
+| M07-112 | 3 | 1 | – | – | B | T1-07.05 Multiplikator | sauber |
 <!-- BEWERTUNG-ENDE -->
 
 ## Stand Teil 1 (22 Fragen)
@@ -71,3 +111,18 @@ Spalten: E1/E2 = Ebel AP1/AP2 · V = Vorschlag (B behalten, Ä ändern, L lösch
   3. „über 100 % = Verlust“: nur **M07-010** (Regex `(über|>) ?100 ?%[^.]{0,40}Verlust`; zweite Schreibweise in Teil 2 mitlesen).
   4. SLA-Beispielwerte (4 h Standard vs. hohe Priorität) – Bestand prüfen, sobald Teil 2 die übrigen SLA-Fragen gelesen hat.
   5. Mehrdeutige „z. B. ___“-Zahlenlücken (006) und Hybrid-Distraktor (014) – Teil 2 auf gleiche Muster achten.
+
+## Stand Teil 2a (01.12.2026, gmail, Opus – 40 Fragen, Index 22–61 = M07-023 … M07-112)
+
+- **40 gelesen: 35 B, 5 Ä, 0 L** (039, 101, 102, 105, 106). Gesamt bisher **62 von 179: 50 B, 12 Ä, 0 L** (gezählt aus der Tabelle, `awk -F'|' '/^\| M07-/{c[$7]++}'`; die Zeile „Stand Teil 1“ nennt 13 B/9 Ä, die Tabelle hat dort **15 B/7 Ä** – maßgeblich ist die Tabelle).
+- **Offen: Index 62–178 = M07-113 … M07-960, 117 Fragen** (Kontext-Schwelle; Ausgabe je 20 Fragen ≈ 40 KB).
+- **Fehlerklassen, Nachscan (`pool_laden.js`, `JSON.stringify` je M07-Frage, 01.12.):**
+  1. erweitert: SLA-Verletzung → Schadensersatz/Service-Credits/Kompensation ohne vereinbarte Pönale – Regex
+     `(Ausfallzeit|SLA|Verfügbarkeit).{0,120}(Schadensersatz|Service-Credits|Kompensation)` trifft **007, 101, 302, 308, 310** (302/308/310 in Teil 2b lesen).
+  3. **Der Kurs selbst trägt die Klasse:** `07_…md` Z. 1044 Merksatz „Nachkalkulation > 100 % = Geld verloren“ und Z. 1052
+     Selbsttest „→ Verlust von 1.200 EUR“ gegen Z. 943 (> 100 % = unwirtschaftlicher als geplant). Vor dem Entscheid zu M07-010
+     klären: bei Festpreis-Angebot sind Ist-Kosten über dem Angebotspreis tatsächlich Verlust – Kurs und Pool auf EINE Lesart ziehen.
+  6. **neu:** „Gewährleistung zwingend“ (zwischen Unternehmen abdingbar/verkürzbar; Kurs: „gesetzlich, gilt automatisch“) –
+     Regex `Gewährleistung.{0,80}zwingend|zwingend.{0,60}Gewährleistung|ZWINGEND` trifft **002, 105**; **106** nur über die
+     zweite Schreibweise (Paar-Grenze im JSON) – beim Poolweit-Scan beide Schreibweisen fahren.
+  7. **neu (Kandidat):** § 640 Abs. 3 BGB pauschal als „alle Ansprüche verloren“ (039) – Schadensersatz bleibt; Teil 2b mitlesen.
