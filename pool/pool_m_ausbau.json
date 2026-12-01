@@ -359,6 +359,11 @@
   {
     "id": "M04-750",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-04.05 Konsolenbefehle (ping, traceroute)"
+    },
     "modul": "M04",
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
@@ -401,6 +406,11 @@
   {
     "id": "M04-751",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Fehler in Quellcode finden"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -427,6 +437,11 @@
   {
     "id": "M04-752",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 UML Klassendiagramm"
+    },
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",

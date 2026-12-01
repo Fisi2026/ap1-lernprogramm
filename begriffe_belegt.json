@@ -404,6 +404,67 @@
    "fenster": 30,
    "belegt": "2026-12-01 - Q6 M06 Umsetzung (E089, BUILD_LOG 338): M06-311 verwechselte CEO-Fraud mit Whaling. Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M06-311 (1).",
    "entwarnung": []
+  },
+  {
+   "begriff": "Copyleft",
+   "definition": "Copyleft (GPL): Wer ein abgeleitetes Werk WEITERGIBT, muss es unter derselben Lizenz weitergeben und den Quellcode offenlegen (Lehrtext 04 Abschnitt 4.4).",
+   "abgrenzung": "Klasse A: Die Pflicht wird ohne die Bedingung der Weitergabe genannt („abgeleitete Werke muessen veroeffentlicht werden“). Der GPL-Anker schweigt dort, weil im 160er-Fenster meist irgendwo „Weitergabe“ steht – darum hier ein eigener Anker mit engen Nachbarn und ohne Entwarnung.",
+   "verbotene_nachbarn": [
+    "müssen auch veröffentlicht",
+    "ebenfalls unter GPL veröffentlicht",
+    "unter derselben Lizenz veröffentlicht",
+    "unter derselben Lizenz zu veröffentlichen"
+   ],
+   "fenster": 150,
+   "belegt": "2026-12-01 - Q7 M04 Umsetzung (E090, BUILD_LOG 342): M04-008, M04-310, M04-703 nannten die Offenlegung ohne Weitergabe. Gegenprobe am Ur-Zustand (Wegwerf-Worktree): siehe QUALITAET_M04.md „Stand Umsetzung“.",
+   "entwarnung": []
+  },
+  {
+   "begriff": "bei Änderungen offengelegt",
+   "definition": "GPL-Software muss nicht schon bei Aenderungen offengelegt werden, sondern erst, wenn die geaenderte Fassung weitergegeben wird.",
+   "abgrenzung": "Klasse A in der richtigen Option (M04-312).",
+   "verbotene_nachbarn": [
+    "GPL"
+   ],
+   "fenster": 40,
+   "belegt": "2026-12-01 - Q7 M04 Umsetzung (E090, BUILD_LOG 342): M04-312 Option 1 „GPL-Software muss bei Änderungen offengelegt werden“.",
+   "entwarnung": []
+  },
+  {
+   "begriff": "Apache",
+   "definition": "Der Apache HTTP Server steht unter der Apache License 2.0 – permissiv, kein Copyleft, keine GPL.",
+   "abgrenzung": "Klasse B: Apache als Beispiel fuer GPL-/Copyleft-Software. Wer Apache und GPL in einem Satz richtig trennt, nennt die „Apache License“ (Entwarnung).",
+   "verbotene_nachbarn": [
+    "GPL",
+    "Copyleft"
+   ],
+   "fenster": 100,
+   "belegt": "2026-12-01 - Q7 M04 Umsetzung (E090, BUILD_LOG 342): M04-009 („GPL-Software (z. B. Linux, Apache)“) und Lehrtext 04 Abschnitt 4.4 („Copyleft-Lizenz … (z. B. Linux, Apache)“).",
+   "entwarnung": [
+    "Apache License"
+   ]
+  },
+  {
+   "begriff": "abstrakte Methode",
+   "definition": "Eine abstrakte Klasse KANN abstrakte Methoden enthalten; umgekehrt muss jede Klasse mit einer abstrakten Methode selbst abstrakt sein. Nicht instanziierbar ist sie wegen {abstract}, nicht wegen eines fehlenden Rumpfs.",
+   "abgrenzung": "Klasse I: „enthaelt mindestens eine abstrakte Methode“.",
+   "verbotene_nachbarn": [
+    "mindestens eine"
+   ],
+   "fenster": 25,
+   "belegt": "2026-12-01 - Q7 M04 Umsetzung (E090, BUILD_LOG 342): M04-209 (Kurz und Lang) und Lehrtext 04 Abschnitt 4.7 „Besondere Klassen“.",
+   "entwarnung": []
+  },
+  {
+   "begriff": "foreign key",
+   "definition": "Bei 1:n steht der Fremdschluessel in der n-Tabelle und verweist auf den Primaerschluessel der 1-Seite (Kunde–Bestellung: KundenID in Bestellung).",
+   "abgrenzung": "Klasse K: der Primaerschluessel der n-Seite wird zum Fremdschluessel erklaert („BestellID mit foreign key zu KundenID“).",
+   "verbotene_nachbarn": [
+    "ID mit"
+   ],
+   "fenster": 15,
+   "belegt": "2026-12-01 - Q7 M04 Umsetzung (E090, BUILD_LOG 342): M04-486 nannte BestellID den Fremdschluessel.",
+   "entwarnung": []
   }
  ]
 }

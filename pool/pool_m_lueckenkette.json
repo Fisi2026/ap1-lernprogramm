@@ -104,6 +104,11 @@
   {
     "id": "M04-922",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.06 Kontrollstrukturen"
+    },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
@@ -134,10 +139,7 @@
           "do-while",
           "if"
         ],
-        "loesung": 0,
-        "akzeptiert": [
-          "Zählschleife"
-        ]
+        "loesung": 0
       },
       {
         "optionen": [
@@ -149,7 +151,6 @@
         "loesung": 0,
         "akzeptiert": [
           "Selektion",
-          "Bedingung",
           "if-Anweisung"
         ]
       }
