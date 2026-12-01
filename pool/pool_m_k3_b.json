@@ -690,6 +690,11 @@
   {
     "id": "M06-543",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 RPO/RTO"
+    },
     "modul": "M06",
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
@@ -734,6 +739,11 @@
   {
     "id": "M06-544",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Backup-Verfahren / 3-2-1 / GVS"
+    },
     "modul": "M06",
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
@@ -781,6 +791,11 @@
   {
     "id": "M06-545",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -819,6 +834,11 @@
   {
     "id": "M06-546",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -860,6 +880,11 @@
   {
     "id": "M06-547",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -906,6 +931,11 @@
   {
     "id": "M06-548",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 RPO/RTO"
+    },
     "modul": "M06",
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
@@ -939,6 +969,11 @@
   {
     "id": "M06-549",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 RPO/RTO"
+    },
     "modul": "M06",
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
@@ -965,6 +1000,11 @@
   {
     "id": "M06-550",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 RPO/RTO / 3-2-1"
+    },
     "modul": "M06",
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
@@ -991,6 +1031,11 @@
   {
     "id": "M06-551",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -1020,6 +1065,11 @@
   {
     "id": "M06-552",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -1052,6 +1102,11 @@
   {
     "id": "M06-553",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -1078,6 +1133,11 @@
   {
     "id": "M06-554",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -1104,6 +1164,11 @@
   {
     "id": "M06-555",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -1129,6 +1194,11 @@
   {
     "id": "M06-556",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -1165,6 +1235,11 @@
   {
     "id": "M06-557",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Datensicherung"
+    },
     "modul": "M06",
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
@@ -1201,6 +1276,11 @@
   {
     "id": "M06-558",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Datensicherung"
+    },
     "modul": "M06",
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
@@ -1227,6 +1307,11 @@
   {
     "id": "M06-559",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Datensicherung"
+    },
     "modul": "M06",
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
@@ -1253,6 +1338,11 @@
   {
     "id": "M06-560",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Datensicherung/NAS"
+    },
     "modul": "M06",
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",

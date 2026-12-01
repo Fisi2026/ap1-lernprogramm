@@ -149,8 +149,8 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | Härtung & Zugriffskontrolle | M06 | 25 |
 | IT-Sicherheit und Datenschutz-Vorfall | M06 | 11 |
 | Passwörter & Authentifizierung | M06 | 12 |
-| Phishing & Social Engineering | M06 | 10 |
-| Schutzziele (CIA) | M06 | 16 |
+| Phishing & Social Engineering | M06 | 11 |
+| Schutzziele (CIA) | M06 | 15 |
 | Security by Design | M06 | 7 |
 | TOM & Rechtsgrundlagen | M06 | 10 |
 | Verschlüsselung & Signaturen | M06 | 15 |

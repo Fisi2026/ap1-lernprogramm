@@ -335,6 +335,75 @@
    "fenster": 60,
    "belegt": "2026-12-01 - Q5 M07 Umsetzung (E088, BUILD_LOG 336): M07-307 nannte § 640 BGB fuer den Gefahruebergang (Musterloesung und Verweis). Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M07-307.",
    "entwarnung": []
+  },
+  {
+   "begriff": "Art. 33",
+   "definition": "Art. 33 Abs. 1 DSGVO: Meldung unverzueglich und moeglichst binnen 72 Stunden nach Bekanntwerden; spaeter nur mit Begruendung der Verzoegerung (Lehrtext 06 Abschnitt 6.1).",
+   "abgrenzung": "Nicht „spaetestens nach 72 Stunden“, „Obergrenze“ oder „max. 72 Stunden“.",
+   "verbotene_nachbarn": [
+    "spätestens aber",
+    "Obergrenze",
+    "max. 72"
+   ],
+   "fenster": 200,
+   "belegt": "2026-12-01 - Q6 M06 Umsetzung (E089, BUILD_LOG 338): M06-110, M06-313, M06-945 machten aus „moeglichst binnen 72 Stunden“ eine harte Frist. Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M06-110, M06-945 (2; 313 steht ausserhalb des Fensters, von Hand korrigiert).",
+   "entwarnung": []
+  },
+  {
+   "begriff": "Art. 32",
+   "definition": "Art. 32 DSGVO verlangt angemessene TOM nach dem Stand der Technik und nennt beispielhaft Pseudonymisierung und Verschluesselung – MFA nennt er nicht.",
+   "abgrenzung": "Nicht „nach Art. 32 DSGVO … stark empfohlen“ fuer MFA.",
+   "verbotene_nachbarn": [
+    "stark empfohlen"
+   ],
+   "fenster": 150,
+   "belegt": "2026-12-01 - Q6 M06 Umsetzung (E089, BUILD_LOG 338): M06-016 und M06-302 legten Art. 32 eine MFA-Empfehlung in den Mund. Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M06-016, M06-302 (2).",
+   "entwarnung": []
+  },
+  {
+   "begriff": "eIDAS",
+   "definition": "Nur die qualifizierte elektronische Signatur (qualifiziertes Zertifikat + qualifizierte Signaturerstellungseinheit) ist der eigenhaendigen Unterschrift gleichgestellt.",
+   "abgrenzung": "Eine digitale Signatur ist nicht schon „rechtsverbindlich nach eIDAS“.",
+   "verbotene_nachbarn": [
+    "rechtsverbindlich nach",
+    "rechtlich bindend als"
+   ],
+   "fenster": 100,
+   "belegt": "2026-12-01 - Q6 M06 Umsetzung (E089, BUILD_LOG 338): M06-112 und M06-305 nannten jede digitale Signatur rechtsverbindlich nach eIDAS. Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M06-112, M06-305 (2).",
+   "entwarnung": []
+  },
+  {
+   "begriff": "Salt",
+   "definition": "Passwoerter werden mit einem bewusst langsamen Verfahren (bcrypt, scrypt, Argon2) und Salt gespeichert; ein schneller Hash wie SHA-256 allein genuegt nicht (Lehrtext 06 Abschnitte 6.1 und 6.4).",
+   "abgrenzung": "Nicht „SHA-256 + Salt“ als Passwort-Speicherung.",
+   "verbotene_nachbarn": [
+    "SHA-256 +"
+   ],
+   "fenster": 15,
+   "belegt": "2026-12-01 - Q6 M06 Umsetzung (E089, BUILD_LOG 338): Lehrtext 06 Abschnitt 6.1 Passwort-Policy empfahl „SHA-256 + Salt“ gegen M06-501/941/973. Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer 06#76 (1).",
+   "entwarnung": []
+  },
+  {
+   "begriff": "Eintrittswahrscheinlichkeit",
+   "definition": "Eintrittswahrscheinlichkeit × Schadenshoehe ist die Risikomatrix (Lehrtext 06 Abschnitt 6.3); der Schutzbedarf (6.2) haengt nicht an der Haeufigkeit.",
+   "abgrenzung": "Nicht „Schutzbedarfs-Matrix“.",
+   "verbotene_nachbarn": [
+    "Schutzbedarfs-Matrix"
+   ],
+   "fenster": 120,
+   "belegt": "2026-12-01 - Q6 M06 Umsetzung (E089, BUILD_LOG 338): M06-950 und M06-951 nannten die Risikomatrix „Schutzbedarfs-Matrix“ und verwiesen auf 6.2. Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M06-950, M06-951 (2).",
+   "entwarnung": []
+  },
+  {
+   "begriff": "CEO-Fraud",
+   "definition": "Beim CEO-Fraud gibt sich der Angreifer als Fuehrungskraft aus und draengt Mitarbeitende zu Zahlungen; auf Fuehrungskraefte zielt Whaling (Lehrtext 06 Abschnitt 6.1).",
+   "abgrenzung": "Nicht „CEO-Fraud zielt auf Fuehrungskraefte“.",
+   "verbotene_nachbarn": [
+    "zielt auf Führungskräfte"
+   ],
+   "fenster": 30,
+   "belegt": "2026-12-01 - Q6 M06 Umsetzung (E089, BUILD_LOG 338): M06-311 verwechselte CEO-Fraud mit Whaling. Gegenprobe am Ur-Zustand (Wegwerf-Klon): Treffer M06-311 (1).",
+   "entwarnung": []
   }
  ]
 }

@@ -2,6 +2,11 @@
   {
     "id": "M06-001",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 CIA"
+    },
     "modul": "M06",
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
@@ -28,6 +33,11 @@
   {
     "id": "M06-002",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 CIA / T1-06.04 Hash"
+    },
     "modul": "M06",
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
@@ -54,6 +64,11 @@
   {
     "id": "M06-003",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 TOM"
+    },
     "modul": "M06",
     "thema": "TOM & Rechtsgrundlagen",
     "gebiet": "A3",
@@ -80,6 +95,11 @@
   {
     "id": "M06-004",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Passwort-Policy"
+    },
     "modul": "M06",
     "thema": "Passwörter & Authentifizierung",
     "gebiet": "A3",
@@ -106,6 +126,11 @@
   {
     "id": "M06-005",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Verschlüsselung"
+    },
     "modul": "M06",
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
@@ -132,6 +157,11 @@
   {
     "id": "M06-006",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Rechte der Betroffenen"
+    },
     "modul": "M06",
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
@@ -158,6 +188,11 @@
   {
     "id": "M06-007",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Pseudonymisierung"
+    },
     "modul": "M06",
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
@@ -194,6 +229,11 @@
   {
     "id": "M06-008",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.03 Schutzbedarfskategorien"
+    },
     "modul": "M06",
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
@@ -220,6 +260,11 @@
   {
     "id": "M06-009",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Backup-Verfahren"
+    },
     "modul": "M06",
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
@@ -244,6 +289,11 @@
   {
     "id": "M06-010",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 3-2-1"
+    },
     "modul": "M06",
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
@@ -277,6 +327,11 @@
   {
     "id": "M06-011",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Zugangs-/Zugriffskontrolle"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -303,6 +358,11 @@
   {
     "id": "M06-012",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 CIA"
+    },
     "modul": "M06",
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
@@ -315,7 +375,7 @@
       ],
       [
         "Integrität",
-        "Hashwert und digitale Signatur"
+        "Hashwert und Änderungsprotokoll"
       ],
       [
         "Verfügbarkeit",
@@ -327,13 +387,18 @@
       ]
     ],
     "erklaerungKurz": "Jedes CIA-Schutzziel hat charakteristische Maßnahmen: Vertraulichkeit durch Verschlüsselung, Integrität durch Hashwerte, Verfügbarkeit durch Backups.",
-    "erklaerungLang": "Jedes Schutzziel des CIA-Modells wird durch eigene, charakteristische Maßnahmen erreicht.\n• Vertraulichkeit schützt sensible Daten vor unbefugtem Zugriff: Verschlüsselung, ACL (Access Control List, Zugriffssteuerungsliste).\n• Integrität garantiert, dass Daten unverändert sind: Hashwert SHA-256, digitale Signatur (SHA = Secure Hash Algorithm).\n• Verfügbarkeit sichert, dass Systeme erreichbar sind: redundante Server, Backups.\n• Authentizität – ein eigenständiges Ziel in erweiterten Modellen – belegt die Echtheit: Zertifikat, digitale Signatur.\nMerke: Das CIA-Modell ist das Fundament der Informationssicherheit (CIA = Confidentiality, Integrity, Availability).",
+    "erklaerungLang": "Jedes Schutzziel des CIA-Modells wird durch eigene, charakteristische Maßnahmen erreicht.\n• Vertraulichkeit schützt sensible Daten vor unbefugtem Zugriff: Verschlüsselung, ACL (Access Control List, Zugriffssteuerungsliste).\n• Integrität garantiert, dass Daten unverändert sind: Hashwert SHA-256, Änderungsprotokoll (SHA = Secure Hash Algorithm).\n• Verfügbarkeit sichert, dass Systeme erreichbar sind: redundante Server, Backups.\n• Authentizität – ein eigenständiges Ziel in erweiterten Modellen – belegt die Echtheit: Zertifikat, digitale Signatur.\nMerke: Das CIA-Modell ist das Fundament der Informationssicherheit (CIA = Confidentiality, Integrity, Availability).",
     "verweis": "Modul 06, Abschnitt 6.1 CIA-Schutzziele",
     "frage": "Ordnen Sie jedem Schutzziel der Informationssicherheit die charakteristische Maßnahme zu."
   },
   {
     "id": "M06-013",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Rechte der Betroffenen"
+    },
     "modul": "M06",
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
@@ -372,6 +437,11 @@
   {
     "id": "M06-014",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Verschlüsselung"
+    },
     "modul": "M06",
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
@@ -406,6 +476,11 @@
   {
     "id": "M06-015",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 CIA"
+    },
     "modul": "M06",
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
@@ -448,6 +523,11 @@
   {
     "id": "M06-016",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Zweifaktor"
+    },
     "modul": "M06",
     "thema": "Passwörter & Authentifizierung",
     "gebiet": "A3",
@@ -456,7 +536,7 @@
     "frage": "Erkläre den Begriff: Zwei-Faktor-Authentifizierung (2FA)",
     "musterloesung": "Zwei-Faktor-Authentifizierung (2FA) ist ein Authentifizierungsverfahren, das zwei unterschiedliche Faktoren kombiniert, um die Identität zu prüfen. Die gängigen Faktoren sind: Wissen (z. B. Passwort), Besitz (z. B. Smartphone, Hardware-Token) und Biometrie (z. B. Fingerabdruck). Ein praktisches Beispiel: Der Nutzer gibt sein Passwort ein (Faktor 1: Wissen) und erhält dann einen SMS-Code auf sein Smartphone (Faktor 2: Besitz), den er eingeben muss. Dadurch wird das Risiko deutlich minimiert: Selbst wenn das Passwort gehackt wird, kann der Angreifer ohne das Smartphone nicht eindringen.",
     "erklaerungKurz": "2FA kombiniert mindestens 2 Authentifizierungsfaktoren (z. B. Passwort + SMS-Code) für höhere Sicherheit.",
-    "erklaerungLang": "Die Zwei-Faktor-Authentifizierung (2FA) verlangt zwei unabhängige Nachweise statt nur eines Passworts.\n• Nach Art. 32 DSGVO und modernen Security-Standards ist Multi-Faktor-Authentifizierung (MFA), insbesondere 2FA, stark empfohlen (DSGVO = Datenschutz-Grundverordnung; MFA = Multi-Factor Authentication, Multi-Faktor-Authentifizierung).\n• Faktor Wissen: was der Nutzer weiß – das Passwort.\n• Faktor Besitz: was er besitzt – Smartphone oder Hardware-Token wie ein YubiKey.\n• Faktor Biometrie: was er ist – Fingerabdruck, Iris, Gesicht.\n• Bei 2FA genügen zwei Faktoren, z. B. Passwort + Authenticator-App oder Passwort + Smartcard.\nMerke: Das erhöht die Sicherheit exponentiell, da Angreifer mehrere Faktoren gleichzeitig kompromittieren müssten.",
+    "erklaerungLang": "Die Zwei-Faktor-Authentifizierung (2FA) verlangt zwei unabhängige Nachweise statt nur eines Passworts.\n• Multi-Faktor-Authentifizierung (MFA), insbesondere 2FA, gilt als Stand der Technik im Sinne von Art. 32 DSGVO und wird vom BSI empfohlen (DSGVO = Datenschutz-Grundverordnung; MFA = Multi-Factor Authentication, Multi-Faktor-Authentifizierung; BSI = Bundesamt für Sicherheit in der Informationstechnik).\n• Faktor Wissen: was der Nutzer weiß – das Passwort.\n• Faktor Besitz: was er besitzt – Smartphone oder Hardware-Token wie ein YubiKey.\n• Faktor Biometrie: was er ist – Fingerabdruck, Iris, Gesicht.\n• Bei 2FA genügen zwei Faktoren, z. B. Passwort + Authenticator-App oder Passwort + Smartcard.\nMerke: Das erhöht die Sicherheit deutlich, da Angreifer mehrere Faktoren gleichzeitig kompromittieren müssten.",
     "verweis": "Modul 06, Abschnitt 6.1 und 6.4 – IT-Sicherheitsrichtlinien und Authentifizierung",
     "schluesselbegriffe": {
       "pflicht": [
@@ -487,6 +567,11 @@
   {
     "id": "M06-017",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 CIA/TOM"
+    },
     "modul": "M06",
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
@@ -529,6 +614,11 @@
   {
     "id": "M06-018",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Backup-Verfahren"
+    },
     "modul": "M06",
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
@@ -556,6 +646,11 @@
   {
     "id": "M06-019",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.03 Risiko-Klassifikation"
+    },
     "modul": "M06",
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
@@ -584,13 +679,18 @@
   {
     "id": "M06-020",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Rechte der Betroffenen"
+    },
     "modul": "M06",
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Die Halverscheid Versandapotheke GmbH erhält ein Auskunftsersuchen von einem Kunden nach Art. 15 DSGVO. In welcher Frist muss das Unternehmen antworten? Nennen Sie zwei Daten, die in der Auskunft genannt werden müssen.",
-    "musterloesung": "Frist: 1 Monat ab Erhalt des Auskunftsersuchens (kann um 2 Monate verlängert werden bei komplexen Anfragen). Zwei Beispiel-Daten, die in der Auskunft zu nennen sind: (1) Name und Kontaktdaten des Verarbeiters (Halverscheid Versandapotheke GmbH, Datenschutzbeauftragter); (2) Gespeicherte personenbezogene Daten (z. B. Name, Adresse, E-Mail, Telefon, Kundennummer, Kaufhistorie); (3) Zweck der Verarbeitung (z. B. Vertragserfüllung, Marketing); (4) Empfänger der Daten (z. B. Logistik-Partner, Steuerberater); (5) Speicherdauer; (6) Betroffenenrechte (Berichtigung, Löschung, Widerspruch). Eine vollständige Antwort nennt mindestens 2–3 dieser Punkte.",
+    "musterloesung": "Frist: 1 Monat ab Erhalt des Auskunftsersuchens (kann um 2 Monate verlängert werden bei komplexen Anfragen). Zwei Beispiel-Daten, die in der Auskunft zu nennen sind: (1) Herkunft der Daten, soweit sie nicht beim Kunden selbst erhoben wurden; (2) Gespeicherte personenbezogene Daten (z. B. Name, Adresse, E-Mail, Telefon, Kundennummer, Kaufhistorie); (3) Zweck der Verarbeitung (z. B. Vertragserfüllung, Marketing); (4) Empfänger der Daten (z. B. Logistik-Partner, Steuerberater); (5) Speicherdauer; (6) Betroffenenrechte (Berichtigung, Löschung, Widerspruch). Eine vollständige Antwort nennt mindestens 2–3 dieser Punkte.",
     "erklaerungKurz": "Auskunftspflicht: 1 Monat Frist, Offenlegung aller Daten und Verarbeitungszwecke.",
     "erklaerungLang": "Die Frist beträgt einen Kalendermonat, verlängerbar um 2 Monate (DSGVO = Datenschutz-Grundverordnung).\n• Art. 15 DSGVO gibt Betroffenen das Recht auf Auskunft.\n• Das Unternehmen muss transparent mitteilen, was gespeichert wird und warum.\n• Ebenso, wie lange gespeichert wird und wer die Daten erhält.\n• Verlängert werden darf, wenn viele Anfragen eingehen oder die Anfrage besonders komplex ist.\nMerke: Das ist zentral für Transparenz und Vertrauen in der Datenverarbeitung.",
     "verweis": "Modul 06, Abschnitt 6.1 Rechte der Betroffenen und DSGVO Art. 15",
@@ -607,7 +707,7 @@
           "Empfänger",
           "Speicherdauer",
           "gespeicherte personenbezogene Daten",
-          "Kontaktdaten"
+          "Herkunft der Daten"
         ]
       ],
       "kuer": [
@@ -621,6 +721,11 @@
   {
     "id": "M06-021",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Härtung / Least Privilege"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -647,6 +752,11 @@
   {
     "id": "M06-022",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Härtung"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -681,6 +791,11 @@
   {
     "id": "M06-023",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 Sicherheitsvorfall"
+    },
     "modul": "M06",
     "thema": "IT-Sicherheit und Datenschutz-Vorfall",
     "gebiet": "A3",
@@ -707,6 +822,11 @@
   {
     "id": "M06-024",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Meldepflicht Art. 33"
+    },
     "modul": "M06",
     "thema": "IT-Sicherheit und Datenschutz-Vorfall",
     "gebiet": "A3",
@@ -733,6 +853,11 @@
   {
     "id": "M06-025",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -759,6 +884,11 @@
   {
     "id": "M06-026",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -798,6 +928,11 @@
   {
     "id": "M06-027",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -824,6 +959,11 @@
   {
     "id": "M06-028",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -850,6 +990,11 @@
   {
     "id": "M06-029",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -876,6 +1021,11 @@
   {
     "id": "M06-030",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.02 Schutzbedarfsanalyse"
+    },
     "modul": "M06",
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
@@ -902,6 +1052,11 @@
   {
     "id": "M06-031",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -928,6 +1083,11 @@
   {
     "id": "M06-032",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -954,6 +1114,11 @@
   {
     "id": "M06-033",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -980,6 +1145,11 @@
   {
     "id": "M06-034",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -1006,6 +1176,11 @@
   {
     "id": "M06-035",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -1039,6 +1214,11 @@
   {
     "id": "M06-036",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -1065,6 +1245,11 @@
   {
     "id": "M06-037",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -1104,6 +1289,11 @@
   {
     "id": "M06-038",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -1130,6 +1320,11 @@
   {
     "id": "M06-039",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -1165,6 +1360,11 @@
   {
     "id": "M06-040",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -1184,13 +1384,18 @@
       "Verschlüsselung leistet TLS, nicht das IPS.",
       "Das wäre Aufgabe eines URL- oder Inhaltsfilters, nicht der Angriffserkennung."
     ],
-    "erklaerungKurz": "Eine einfache Firewall entscheidet nach Adresse und Port. Ein Angriff über eine erlaubte Verbindung (z. B. Port 443) kommt durch – das IPS untersucht den Inhalt (Deep Packet Inspection) und kann ihn stoppen.",
-    "erklaerungLang": "Firewall und IPS ergänzen sich.\n• Paketfilter/Stateful Firewall: erlaubt oder sperrt nach IP-Adresse, Port und Verbindungszustand.\n• Ein Angriff innerhalb einer erlaubten Verbindung (z. B. auf die Webanwendung) passiert die Firewall.\n• Das IPS prüft den Inhalt der Pakete und blockiert erkannte Angriffe.\n• Next-Generation-Firewalls (NGFW) bringen ein IPS oft schon mit.\nMerke: Firewall = wer darf rein, IPS = was kommt mit rein.",
+    "erklaerungKurz": "Eine einfache Firewall entscheidet nach Adresse und Port. Ein Angriff über eine erlaubte Verbindung (z. B. Port 443) kommt durch – das IPS untersucht den Inhalt (Deep Packet Inspection) und kann ihn stoppen – bei HTTPS allerdings nur mit TLS-Inspection (Entschlüsselung an der Firewall oder am Proxy).",
+    "erklaerungLang": "Firewall und IPS ergänzen sich.\n• Paketfilter/Stateful Firewall: erlaubt oder sperrt nach IP-Adresse, Port und Verbindungszustand.\n• Ein Angriff innerhalb einer erlaubten Verbindung (z. B. auf die Webanwendung) passiert die Firewall.\n• Das IPS prüft den Inhalt der Pakete und blockiert erkannte Angriffe.\n• Bei HTTPS über Port 443 ist der Inhalt per TLS verschlüsselt: Das IPS sieht ihn nur, wenn der Verkehr vorher entschlüsselt wird (TLS-Inspection); sonst bleiben ihm nur Verbindungsdaten.\n• Next-Generation-Firewalls (NGFW) bringen ein IPS oft schon mit.\nMerke: Firewall = wer darf rein, IPS = was kommt mit rein.",
     "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)"
   },
   {
     "id": "M06-041",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -1224,6 +1429,11 @@
   {
     "id": "M06-042",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -1250,6 +1460,11 @@
   {
     "id": "M06-043",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -1276,6 +1491,11 @@
   {
     "id": "M06-044",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -1302,6 +1522,11 @@
   {
     "id": "M06-045",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -1328,6 +1553,11 @@
   {
     "id": "M06-046",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -1354,6 +1584,11 @@
   {
     "id": "M06-047",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -1385,6 +1620,11 @@
   {
     "id": "M06-048",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -1411,6 +1651,11 @@
   {
     "id": "M06-049",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -1437,6 +1682,11 @@
   {
     "id": "M06-050",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -1457,6 +1707,11 @@
   {
     "id": "M06-051",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.03 Risiko-Klassifikation mit Matrix"
+    },
     "modul": "M06",
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
@@ -1466,14 +1721,14 @@
     "xAchse": "Eintrittswahrscheinlichkeit:  links gering  →  rechts hoch",
     "yAchse": "Schadenshöhe:  oben hoch  →  unten gering",
     "quadranten": [
-      "Vermeiden oder versichern (selten, aber teuer)",
+      "Vermeiden oder übertragen (selten, aber teuer)",
       "Sofort behandeln (häufig und teuer)",
       "Akzeptieren (selten und billig)",
-      "Aufwand begrenzen (häufig, aber billig)"
+      "Vermindern (häufig, aber billig)"
     ],
     "elemente": [
       {
-        "text": "Der Fileserver mit den gesamten Konstruktionsdaten hat kein getestetes Backup. Ein Totalverlust würde die Entwicklung um Jahre zurückwerfen; ein solcher Ausfall ist in 20 Jahren noch nie vorgekommen.",
+        "text": "Das einzige Backup der Konstruktionsdaten liegt im selben Raum wie der Fileserver. Ein Brand würde beide vernichten und die Entwicklung um Jahre zurückwerfen; gebrannt hat es dort in 20 Jahren noch nie.",
         "quadrant": 0
       },
       {
@@ -1497,13 +1752,18 @@
         "quadrant": 1
       }
     ],
-    "erklaerungKurz": "Die Matrix trennt nach Wahrscheinlichkeit und Schadenshöhe: der zwölf Jahre alte Switch ist selten und teuer (vermeiden oder versichern), Phishing ist häufig und teuer (sofort behandeln), die 400-Euro-Kaffeemaschine selten und billig (akzeptieren), vergessene Kennwörter häufig und billig (Aufwand begrenzen).",
-    "erklaerungLang": "Die Einordnung verlangt zwei Urteile je Fall, nicht eines – deshalb ist die Aufgabe Stufe 4.\n• Fileserver ohne Backup und alter Switch: Der Schaden wäre existenziell, der Eintritt aber unwahrscheinlich. Solche Risiken werden vermieden (Backup einrichten, Ersatzgerät vorhalten) oder versichert – „ist noch nie passiert“ ist keine Maßnahme.\n• Phishing ohne Schulung und offene Fernwartungszugänge mit geteiltem Kennwort: beides passiert regelmäßig und kann teuer werden. Das gehört sofort behandelt.\n• Die zerstörte Kaffeemaschine ist der Lehrbuchfall für Akzeptanz: geringer Schaden, geringe Wahrscheinlichkeit.\n• Vergessene Kennwörter sind häufig, aber billig – hier lohnt keine große Maßnahme, sondern eine Begrenzung des Aufwands (Selbstbedienungs-Reset).\nMerke: Nicht die Schadenshöhe allein entscheidet und auch nicht die Häufigkeit allein – erst beide zusammen ergeben die Maßnahme.",
+    "erklaerungKurz": "Die Matrix trennt nach Wahrscheinlichkeit und Schadenshöhe: der zwölf Jahre alte Switch ist selten und teuer (vermeiden oder übertragen), Phishing ist häufig und teuer (sofort behandeln), die 400-Euro-Kaffeemaschine selten und billig (akzeptieren), vergessene Kennwörter häufig und billig (vermindern).",
+    "erklaerungLang": "Die Einordnung verlangt zwei Urteile je Fall, nicht eines – deshalb ist die Aufgabe Stufe 4.\n• Backup im selben Raum und alter Switch: Der Schaden wäre existenziell, der Eintritt aber unwahrscheinlich. Solche Risiken werden vermieden (Backup außer Haus lagern, Ersatzgerät vorhalten) oder übertragen, etwa auf eine Versicherung – „ist noch nie passiert“ ist keine Maßnahme.\n• Phishing ohne Schulung und offene Fernwartungszugänge mit geteiltem Kennwort: beides passiert regelmäßig und kann teuer werden. Das gehört sofort behandelt.\n• Die zerstörte Kaffeemaschine ist der Lehrbuchfall für Akzeptanz: geringer Schaden, geringe Wahrscheinlichkeit.\n• Vergessene Kennwörter sind häufig, aber billig – hier lohnt keine große Maßnahme; man vermindert den Aufwand mit Standardmitteln (Selbstbedienungs-Reset).\nMerke: Nicht die Schadenshöhe allein entscheidet und auch nicht die Häufigkeit allein – erst beide zusammen ergeben die Maßnahme.",
     "verweis": "Modul 06, Abschnitt 6.3 – Risikoanalyse und Risikomatrix"
   },
   {
     "id": "M06-052",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Backup-Verfahren"
+    },
     "modul": "M06",
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
@@ -1562,6 +1822,11 @@
   {
     "id": "M06-053",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Meldepflicht Art. 33/34"
+    },
     "modul": "M06",
     "thema": "IT-Sicherheit und Datenschutz-Vorfall",
     "gebiet": "A3",
@@ -1598,6 +1863,11 @@
   {
     "id": "M06-054",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 NGF"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -1624,6 +1894,11 @@
   {
     "id": "M06-055",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -1650,6 +1925,11 @@
   {
     "id": "M06-056",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -1681,6 +1961,11 @@
   {
     "id": "M06-057",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -1707,6 +1992,11 @@
   {
     "id": "M06-058",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -1733,6 +2023,11 @@
   {
     "id": "M06-059",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -1759,6 +2054,11 @@
   {
     "id": "M06-060",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -1784,6 +2084,11 @@
   {
     "id": "M06-061",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -1810,6 +2115,11 @@
   {
     "id": "M06-062",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -1836,6 +2146,11 @@
   {
     "id": "M06-063",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall/IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -1871,6 +2186,11 @@
   {
     "id": "M06-064",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Personal Firewall"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -1896,6 +2216,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "id": "M06-065",
@@ -1922,6 +2247,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "id": "M06-066",
@@ -1956,6 +2286,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "id": "M06-067",
@@ -1982,6 +2317,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall/DMZ"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "id": "M06-068",
@@ -2008,6 +2348,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall/DMZ"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "id": "M06-069",
@@ -2035,6 +2380,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "id": "M06-070",
@@ -2061,6 +2411,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "id": "M06-071",
@@ -2087,6 +2442,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "id": "M06-072",
@@ -2121,6 +2481,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "id": "M06-073",
@@ -2140,14 +2505,19 @@
       "Das LAN ist ein anderes Segment; ein NIDS sieht nur den Verkehr des Segments, an dem es hängt, nicht den der DMZ.",
       "Ein einzelner Client sieht den Verkehr des Webservers nicht; der Server selbst würde ein HIDS (hostbasiertes IDS) tragen."
     ],
-    "erklaerungKurz": "Das NIDS gehört in das DMZ-Segment hinter die Firewall: Es sieht die Angriffe über den erlaubten Port 443 und bremst als passives System nichts.",
-    "erklaerungLang": "Gesucht ist der Platz, der Angriffe über erlaubte Verbindungen sichtbar macht.\n• Die Firewall lässt Port 443 durch; genau dort kann ein Angriff laufen.\n• In der DMZ sieht das NIDS den Verkehr zu den aus dem Internet erreichbaren Servern.\n• Passiv am Spiegelport bremst es den Betrieb nicht.\nMerke: Ein NIDS sieht nur sein Segment – also dorthin, wo das Ziel steht.",
+    "erklaerungKurz": "Das NIDS gehört in das DMZ-Segment hinter die Firewall: Es sieht den Verkehr über den erlaubten Port 443 und bremst als passives System nichts; den verschlüsselten Inhalt prüft es nur mit TLS-Inspection.",
+    "erklaerungLang": "Gesucht ist der Platz, der Angriffe über erlaubte Verbindungen sichtbar macht.\n• Die Firewall lässt Port 443 durch; genau dort kann ein Angriff laufen.\n• In der DMZ sieht das NIDS den Verkehr zu den aus dem Internet erreichbaren Servern.\n• Bei HTTPS sieht es den Inhalt nur, wenn TLS vorher entschlüsselt wird (TLS-Inspection); sonst ergänzt ein HIDS auf dem Webserver die Prüfung.\n• Passiv am Spiegelport bremst es den Betrieb nicht.\nMerke: Ein NIDS sieht nur sein Segment – also dorthin, wo das Ziel steht.",
     "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
     "gebiet": "B2"
   },
   {
     "id": "M06-074",
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "gebiet": "B2",
@@ -2173,6 +2543,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -2199,6 +2574,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall/DMZ"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -2225,6 +2605,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "gebiet": "B2",
@@ -2251,6 +2636,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Personal Firewall"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -2277,6 +2667,11 @@
   },
   {
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Zugangs-/Zugriffskontrolle"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -2303,6 +2698,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "id": "M06-080",
@@ -2323,12 +2723,17 @@
       "0,4 % von 25.000 sind 100 Verbindungen, nicht 10; ein IPS im Produktionsnetz würde täglich legitime Steuerungsverbindungen blockieren."
     ],
     "erklaerungKurz": "Fehlalarme: 0,4 % von 25.000 = 100 je Tag und Netz – im IPS blockieren sie legitime Verbindungen, im IDS erzeugen sie nur Meldungen. Darum IDS im Produktionsnetz, IPS am Webserver.",
-    "erklaerungLang": "Gesucht ist, wo ein Fehlalarm tragbar ist.\n• 0,4 % von 25.000 Verbindungen = 100 Fehlalarme je Tag und Netz.\n• IDS: passiv am Spiegelport, ein Fehlalarm bleibt eine Meldung, ein Ausfall unterbricht nichts – passend für die Maschinensteuerungen.\n• IPS: inline, blockiert Angriffe über den erlaubten Port 443; ein Fehlalarm kann aber eine legitime Verbindung sperren – am Webserver lässt er sich durch gezielte Ausnahmen beherrschen.\nMerke: Wo ein Fehlalarm nichts unterbrechen darf, meldet ein IDS; wo Angriffe abgewehrt werden müssen, blockiert ein IPS.",
+    "erklaerungLang": "Gesucht ist, wo ein Fehlalarm tragbar ist.\n• 0,4 % von 25.000 Verbindungen = 100 Fehlalarme je Tag und Netz.\n• IDS: passiv am Spiegelport, ein Fehlalarm bleibt eine Meldung, ein Ausfall unterbricht nichts – passend für die Maschinensteuerungen.\n• IPS: inline, blockiert Angriffe über den erlaubten Port 443; ein Fehlalarm kann aber eine legitime Verbindung sperren – am Webserver lässt er sich durch gezielte Ausnahmen beherrschen.\n• Weil Port 443 TLS-verschlüsselt ist, erkennt das IPS Angriffe im Inhalt nur mit TLS-Inspection (Entschlüsselung vor dem IPS).\nMerke: Wo ein Fehlalarm nichts unterbrechen darf, meldet ein IDS; wo Angriffe abgewehrt werden müssen, blockiert ein IPS.",
     "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
     "gebiet": "B2"
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "id": "M06-081",
@@ -2344,17 +2749,22 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Port 443 ist erlaubt: Die Firewall lässt diesen Verkehr durch, und genau diese Angriffe sieht das IDS hinter ihr.",
+      "Port 443 ist erlaubt: Die Firewall lässt diesen Verkehr durch, und genau diese Verbindungen sieht das IDS hinter ihr.",
       "Viele Alarme sind keine bessere Erkennung: Die 1.140 Alarme betreffen Verkehr, den die Firewall ohnehin abweist, und binden Prüfzeit ohne Handlungsbedarf.",
       "1.200 − 1.140 = 60 Alarme, nicht 6; bei 2 Minuten je Alarm sind das 120 Minuten, also 2 Stunden."
     ],
-    "erklaerungKurz": "Hinter der Firewall bleiben 60 Alarme (1.200 − 1.140) = 2 Stunden Prüfaufwand statt 40 Stunden – und Angriffe über den erlaubten Port 443 bleiben sichtbar.",
-    "erklaerungLang": "Gesucht ist der Platz mit aussagekräftigen Alarmen.\n• Vor der Firewall: 1.200 Alarme × 2 Minuten = 2.400 Minuten = 40 Stunden täglich, davon 1.140 Alarme ohne Handlungsbedarf.\n• Hinter der Firewall: 1.200 − 1.140 = 60 Alarme × 2 Minuten = 120 Minuten = 2 Stunden.\n• Dort sieht das IDS genau die Angriffe, die über erlaubte Verbindungen wie Port 443 kommen.\nMerke: Ein NIDS hinter der Firewall liefert wenige, aussagekräftige Alarme.",
+    "erklaerungKurz": "Hinter der Firewall bleiben 60 Alarme (1.200 − 1.140) = 2 Stunden Prüfaufwand statt 40 Stunden – und die Verbindungen über den erlaubten Port 443 bleiben sichtbar (ihren verschlüsselten Inhalt prüft es nur mit TLS-Inspection).",
+    "erklaerungLang": "Gesucht ist der Platz mit aussagekräftigen Alarmen.\n• Vor der Firewall: 1.200 Alarme × 2 Minuten = 2.400 Minuten = 40 Stunden täglich, davon 1.140 Alarme ohne Handlungsbedarf.\n• Hinter der Firewall: 1.200 − 1.140 = 60 Alarme × 2 Minuten = 120 Minuten = 2 Stunden.\n• Dort sieht das IDS genau die Verbindungen, die über erlaubte Ports wie 443 kommen; den Inhalt verschlüsselter HTTPS-Verbindungen prüft es nur mit TLS-Inspection.\nMerke: Ein NIDS hinter der Firewall liefert wenige, aussagekräftige Alarme.",
     "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
     "gebiet": "B2"
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "id": "M06-082",
@@ -2381,6 +2791,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "id": "M06-083",
@@ -2407,6 +2822,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "id": "M06-084",
@@ -2433,6 +2853,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "id": "M06-085",
@@ -2459,6 +2884,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 NGF"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "id": "M06-086",
@@ -2485,6 +2915,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
     "modul": "M06",
     "thema": "IDS/IPS",
     "id": "M06-087",
@@ -2511,6 +2946,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "id": "M06-088",
@@ -2538,6 +2978,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "id": "M06-089",
@@ -2564,6 +3009,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "id": "M06-090",
@@ -2602,6 +3052,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "id": "M06-091",
@@ -2628,6 +3083,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "id": "M06-092",
@@ -2661,6 +3121,11 @@
   },
   {
     "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
     "modul": "M06",
     "thema": "RAID-Systeme",
     "id": "M06-093",
@@ -2688,6 +3153,11 @@
   {
     "id": "M06-101",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 CIA"
+    },
     "modul": "M06",
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
@@ -2714,6 +3184,11 @@
   {
     "id": "M06-102",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 CIA"
+    },
     "modul": "M06",
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
@@ -2740,6 +3215,11 @@
   {
     "id": "M06-103",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 CIA"
+    },
     "modul": "M06",
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
@@ -2766,6 +3246,11 @@
   {
     "id": "M06-104",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 TOM"
+    },
     "modul": "M06",
     "thema": "TOM & Rechtsgrundlagen",
     "gebiet": "A3",
@@ -2805,6 +3290,11 @@
   {
     "id": "M06-105",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.02 Vererbung"
+    },
     "modul": "M06",
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
@@ -2831,8 +3321,13 @@
   {
     "id": "M06-106",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Social Engineering"
+    },
     "modul": "M06",
-    "thema": "Schutzziele (CIA)",
+    "thema": "Phishing & Social Engineering",
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
@@ -2852,21 +3347,26 @@
     ],
     "erklaerungKurz": "CEO-Fraud/Phishing-E-Mail: Verifizierung über bekanntem Kanal + IT-Benachrichtigung ist die sichere Reaktion.",
     "erklaerungLang": "Bei einer angeblichen Chef-Mail gilt: nichts anklicken, den Absender über einen bekannten Kanal verifizieren.\n• Phishing-E-Mails ahmen vertrauenswürdige Personen nach – CEO, Finanzamt, Bank – und erzeugen Druck durch Dringlichkeit (CEO = Chief Executive Officer, oberste Geschäftsführung).\n• Nicht auf Links klicken.\n• Den Absender über einen bekannten Kanal verifizieren, also telefonisch oder persönlich.\n• Das IT-Team informieren (IT = Informationstechnik).\n• Gegebenenfalls alle Mitarbeiter warnen.\nMerke: Ein gutes Awareness-Training schult Mitarbeiter darin, solche Mails zu erkennen.",
-    "verweis": "Modul 06, Abschnitt 6.1 IT-Sicherheitsrichtlinien und Schulungen"
+    "verweis": "Modul 06, Abschnitt 6.1 – Social Engineering: der Angriff auf den Menschen"
   },
   {
     "id": "M06-107",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Phishing-Mail erkennen"
+    },
     "modul": "M06",
     "thema": "Phishing & Social Engineering",
     "gebiet": "A3",
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Nennen Sie 3 Erkennungsmerkmale einer typischen Phishing-Mail und erklären Sie kurz, warum jedes ein Warnsignal ist.",
-    "musterloesung": "(1) Absender-E-Mail wirkt ähnlich, ist aber nicht identisch (z. B. chef@aschhorn.de vs. chef@aschhom.de): Angreifer fälschen Adressen leicht ab. (2) Dringende Aufforderung ('Bitte sofort antworten!', 'Ihr Konto wird gesperrt'): Social Engineering erzeugt Handlungsdruck und zerstört rationales Denken. (3) Verdächtige Links oder Dateianhänge mit unerwartete Dateitypen (.zip, .exe): Malware-Installation möglich. (4) Grammatikfehler und komische Satzstellung (bes. bei gefälschten Bank-E-Mails): Oft schlechte Übersetzung oder Automatismus. (5) Generische Anrede ('Sehr geehrter Kunde' statt Name): Echte Mails von der Bank enthalten Personalisierung.",
+    "musterloesung": "(1) Absender-E-Mail wirkt ähnlich, ist aber nicht identisch (z. B. chef@aschhorn.de vs. chef@aschhom.de): Angreifer fälschen Adressen leicht ab. (2) Dringende Aufforderung ('Bitte sofort antworten!', 'Ihr Konto wird gesperrt'): Social Engineering erzeugt Handlungsdruck und zerstört rationales Denken. (3) Verdächtige Links oder Dateianhänge mit unerwarteten Dateitypen (.zip, .exe): Malware-Installation möglich. (4) Grammatikfehler und komische Satzstellung (bes. bei gefälschten Bank-E-Mails): Oft schlechte Übersetzung oder Automatismus. (5) Generische Anrede ('Sehr geehrter Kunde' statt Name): Echte Mails von der Bank enthalten Personalisierung.",
     "erklaerungKurz": "Phishing-Merkmale: falsche Absender, Dringlichkeit, verdächtige Links/Anhänge, Fehler, generische Anrede.",
     "erklaerungLang": "Phishing ist eine häufige Angriffsform, die nur mit Benutzer-Bewusstsein zu stoppen ist.\n• Organisationen sollten Awareness-Trainings durchführen.\n• Sie sollten auch interne Phishing-Simulationen starten.\n• Die Erkennungsmerkmale sind gute Indikatoren, aber kein 100%iger Schutz.\nMerke: Technische Maßnahmen wie E-Mail-Filter und Zwei-Faktor-Authentifizierung ergänzen das Training.",
-    "verweis": "Modul 06, Abschnitt 6.1 und 6.4 – Schulungen und Awareness, Authentifizierung",
+    "verweis": "Modul 06, Abschnitt 6.1 – Eine Phishing-Mail erkennen",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -2898,6 +3398,11 @@
   {
     "id": "M06-108",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 personenbezogene Daten"
+    },
     "modul": "M06",
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
@@ -2924,6 +3429,11 @@
   {
     "id": "M06-109",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 DSGVO"
+    },
     "modul": "M06",
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
@@ -2950,12 +3460,17 @@
   {
     "id": "M06-110",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Meldepflicht Art. 33"
+    },
     "modul": "M06",
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
     "typ": "dropdown",
     "schwierigkeit": 1,
-    "frage": "Bei einer Datenschutzverletzung (z. B. USB-Stick mit Kundendaten verloren) muss die Aufsichtsbehörde nach Art. 33 DSGVO benachrichtigt werden. Die Meldung erfolgt idealerweise ohne unbegründete Verzögerung, spätestens aber nach ___ Stunden.",
+    "frage": "Bei einer Datenschutzverletzung (z. B. USB-Stick mit Kundendaten verloren) muss die Aufsichtsbehörde nach Art. 33 DSGVO benachrichtigt werden. Die Meldung erfolgt unverzüglich, möglichst binnen ___ Stunden.",
     "luecken": [
       {
         "optionen": [
@@ -2967,13 +3482,18 @@
         "loesung": 2
       }
     ],
-    "erklaerungKurz": "Art. 33 DSGVO: Datenschutzverletzung an Aufsichtsbehörde innerhalb 72 Stunden melden.",
-    "erklaerungLang": "Eine Datenschutzverletzung muss der Aufsichtsbehörde innerhalb einer festen Frist gemeldet werden (DSGVO = Datenschutz-Grundverordnung).\n• Art. 33 DSGVO verpflichtet den Verantwortlichen – z. B. die Ellerbrock Physiotherapie GmbH –, eine Datenschutzverletzung der Aufsichtsbehörde mitzuteilen, etwa der Landesbeauftragten für Datenschutz.\n• Die Frist beträgt 72 Stunden; sie entfällt nur, wenn die Verletzung voraussichtlich nicht zu einem Risiko für die Rechte und Freiheiten natürlicher Personen führt – ein geringes Risiko befreit also gerade nicht.\n• Eine Datenschutzverletzung liegt vor, wenn die Sicherheit von verarbeiteten Daten kompromittiert ist – Vertraulichkeit, Verfügbarkeit oder Integrität.\n• Beispiele: Datenleck, Ransomware, unbefugter Zugriff, Verlust von Geräten.\nMerke: Art. 34 fordert zusätzlich, die betroffenen Personen zu informieren, wenn ein hohes Risiko besteht.",
+    "erklaerungKurz": "Art. 33 DSGVO: Datenschutzverletzung an die Aufsichtsbehörde unverzüglich, möglichst binnen 72 Stunden melden.",
+    "erklaerungLang": "Eine Datenschutzverletzung muss der Aufsichtsbehörde unverzüglich gemeldet werden (DSGVO = Datenschutz-Grundverordnung).\n• Art. 33 DSGVO verpflichtet den Verantwortlichen – z. B. die Ellerbrock Physiotherapie GmbH –, eine Datenschutzverletzung der Aufsichtsbehörde mitzuteilen, etwa der Landesbeauftragten für Datenschutz.\n• Die Meldung soll möglichst binnen 72 Stunden nach Bekanntwerden erfolgen; wer später meldet, muss die Verzögerung begründen. Die Pflicht entfällt nur, wenn die Verletzung voraussichtlich nicht zu einem Risiko für die Rechte und Freiheiten natürlicher Personen führt – ein geringes Risiko befreit also gerade nicht.\n• Eine Datenschutzverletzung liegt vor, wenn die Sicherheit von verarbeiteten Daten kompromittiert ist – Vertraulichkeit, Verfügbarkeit oder Integrität.\n• Beispiele: Datenleck, Ransomware, unbefugter Zugriff, Verlust von Geräten.\nMerke: Art. 34 fordert zusätzlich, die betroffenen Personen zu informieren, wenn ein hohes Risiko besteht.",
     "verweis": "Modul 06, Abschnitt 6.1 DSGVO Art. 33 Datenschutzverletzung"
   },
   {
     "id": "M06-111",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Hash"
+    },
     "modul": "M06",
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
@@ -3007,6 +3527,11 @@
   {
     "id": "M06-112",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Signatur"
+    },
     "modul": "M06",
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
@@ -3027,12 +3552,17 @@
       "Digitale Signaturen nutzen asymmetrische Verschlüsselung, nicht symmetrisch."
     ],
     "erklaerungKurz": "Digitale Signatur: Absender signiert mit privatem Schlüssel → Empfänger prüft mit öffentlichem Schlüssel → Authentizität + Integrität garantiert.",
-    "erklaerungLang": "Signiert wird mit dem PRIVATEN Schlüssel des Absenders – die digitale Signatur stammt aus der asymmetrischen Kryptografie.\n• Der Absender erstellt einen Hash der Nachricht und verschlüsselt diesen Hash mit seinem privaten Schlüssel; das ist die Signatur.\n• Der Empfänger nutzt den öffentlichen Schlüssel des Absenders, um die Signatur zu prüfen.\n• Authentizität: Nur der Absender kann signiert haben, weil der private Schlüssel geheim ist.\n• Integrität: Nach der Signierung ist keine Änderung mehr möglich, sonst würde der Hash nicht mehr passen.\n• Auch die Nicht-Abstreitbarkeit ist damit gewährleistet.\nMerke: Das ist rechtlich bindend als qualifizierte elektronische Signatur nach eIDAS (eIDAS = electronic Identification, Authentication and Trust Services, EU-Verordnung).",
+    "erklaerungLang": "Signiert wird mit dem PRIVATEN Schlüssel des Absenders – die digitale Signatur stammt aus der asymmetrischen Kryptografie.\n• Der Absender erstellt einen Hash der Nachricht und verschlüsselt diesen Hash mit seinem privaten Schlüssel; das ist die Signatur.\n• Der Empfänger nutzt den öffentlichen Schlüssel des Absenders, um die Signatur zu prüfen.\n• Authentizität: Nur der Absender kann signiert haben, weil der private Schlüssel geheim ist.\n• Integrität: Nach der Signierung ist keine Änderung mehr möglich, sonst würde der Hash nicht mehr passen.\n• Auch die Nicht-Abstreitbarkeit ist damit gewährleistet.\nMerke: Der eigenhändigen Unterschrift gleichgestellt ist sie nur als qualifizierte elektronische Signatur nach eIDAS – mit qualifiziertem Zertifikat und qualifizierter Signaturerstellungseinheit (eIDAS = electronic Identification, Authentication and Trust Services, EU-Verordnung).",
     "verweis": "Modul 06, Abschnitt 6.4 Digitale Signaturen"
   },
   {
     "id": "M06-113",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Zertifikat"
+    },
     "modul": "M06",
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
@@ -3071,6 +3601,11 @@
   {
     "id": "M06-114",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.03 ISMS"
+    },
     "modul": "M06",
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
@@ -3106,6 +3641,11 @@
   {
     "id": "M06-115",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Härtung"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -3140,6 +3680,11 @@
   {
     "id": "M06-116",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Personal Firewall"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -3166,6 +3711,11 @@
   {
     "id": "M06-117",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Zweifaktor"
+    },
     "modul": "M06",
     "thema": "Passwörter & Authentifizierung",
     "gebiet": "A3",
@@ -3201,6 +3751,11 @@
   {
     "id": "M06-118",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Backup-Verfahren"
+    },
     "modul": "M06",
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
@@ -3227,15 +3782,20 @@
   {
     "id": "M06-119",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.02 Schutzbedarfsanalyse"
+    },
     "modul": "M06",
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
     "typ": "freitext",
     "schwierigkeit": 4,
     "frage": "Ein Mitarbeiter der Hasselhorst Schmiedewerk GmbH nutzt sein Arbeits-Notebook mit Zugriff auf Kundendaten. Führen Sie eine Schutzbedarfsanalyse für dieses Notebook durch: Bewerten Sie für JEDES CIA-Schutzziel die Kategorie (Normal, Hoch, Sehr hoch) und begründen Sie.",
-    "musterloesung": "Notebook-Schutzbedarfsanalyse Hasselhorst Schmiedewerk GmbH:\n\n(1) VERFÜGBARKEIT: Kategorie Hoch. Begründung: Der Mitarbeiter kann 1–2 Stunden nicht arbeiten, wenn das Notebook ausfällt (z. B. Festplatte defekt). Dies führt zu Produktivitätsverlust und potenziell zu Geschäftsschaden (ausfallende Kundenbetreuung). Ein kompletter Ausfall ist aber nicht existenzbedrohend, da ein Ersatzgerät schnell bereitgestellt werden kann.\n\n(2) VERTRAULICHKEIT: Kategorie Sehr hoch. Begründung: Der Notebook speichert Kundendaten (Namen, Adressen, E-Mails, evtl. Kreditkartendaten), die unter DSGVO fallen. Ein Datenleck (z. B. Diebstahl des Notebooks) könnte personenbezogene Daten unbefugt zugänglich machen → Datenschutzverletzung, Geldbuße, Rufschaden. Dies ist existenzbedrohend.\n\n(3) INTEGRITÄT: Kategorie Hoch. Begründung: Wenn Kundendaten manipuliert werden (z. B. falsche Adresse), entstehen Geschäftsschäden und DSGVO-Verstöße. Dies ist nicht existenzbedrohend, aber beträchtlich.\n\nGESAMTSCHUTZBEDARF nach Maximumprinzip: Sehr hoch (wegen Vertraulichkeit Sehr hoch).\n\nEmpfohlene Maßnahmen: (T) Verschlüsselung aller Festplatten (BitLocker/FileVault), 2FA, Passwortmanager; (O) Zugriffsrichtlinie (min. Rechte), Backup-Policy, DSGVO-Schulung; (P) Awareness-Training (Phishing, USB-Schutz), Incident-Response.",
-    "erklaerungKurz": "Notebook mit Kundendaten: Verfügbarkeit Hoch, Vertraulichkeit Sehr hoch, Integrität Hoch → Gesamtschutz Sehr hoch.",
-    "erklaerungLang": "Die Schutzbedarfsanalyse erfolgt für jedes CIA-Schutzziel einzeln, danach greift das Maximumprinzip.\n• Das ist ein typisches AP1-Szenario (AP1 = Abschlussprüfung Teil 1; CIA = Confidentiality, Integrity, Availability).\n• Das Notebook mit Kundendaten hat das höchste Risiko bei der Vertraulichkeit (DSGVO = Datenschutz-Grundverordnung), daher Sehr hoch.\n• Technisch: Verschlüsselung und 2FA (2FA = Zwei-Faktor-Authentifizierung).\n• Organisatorisch: Richtlinien und Backup.\n• Personell: Schulung.\nMerke: Die Maßnahmen müssen alle drei Säulen abdecken – das ist echte Sicherheit in der Praxis.",
+    "musterloesung": "Notebook-Schutzbedarfsanalyse Hasselhorst Schmiedewerk GmbH:\n\n(1) VERFÜGBARKEIT: Kategorie Normal. Begründung: Fällt das Notebook aus (z. B. Festplatte defekt), kann der Mitarbeiter 1–2 Stunden nicht arbeiten. Das ist verkraftbar, weil ein Ersatzgerät schnell bereitsteht und die Daten zentral gesichert sind; ein nennenswerter Geschäftsschaden entsteht nicht.\n\n(2) VERTRAULICHKEIT: Kategorie Hoch. Begründung: Das Notebook speichert Kundendaten (Namen, Adressen, E-Mails), die unter die DSGVO fallen. Ein Datenleck (z. B. Diebstahl des Notebooks) könnte personenbezogene Daten unbefugt zugänglich machen → Datenschutzverletzung, Geldbuße, Rufschaden. Sehr hoch wäre der Bedarf erst bei besonders schutzwürdigen Daten wie Zahlungs- oder Gesundheitsdaten.\n\n(3) INTEGRITÄT: Kategorie Hoch. Begründung: Wenn Kundendaten manipuliert werden (z. B. falsche Adresse), entstehen Geschäftsschäden und DSGVO-Verstöße. Dies ist nicht existenzbedrohend, aber beträchtlich.\n\nGESAMTSCHUTZBEDARF nach Maximumprinzip: Hoch (wegen Vertraulichkeit und Integrität Hoch).\n\nEmpfohlene Maßnahmen: (T) Verschlüsselung aller Festplatten (BitLocker/FileVault), 2FA, Passwortmanager; (O) Zugriffsrichtlinie (min. Rechte), Backup-Policy, DSGVO-Schulung; (P) Awareness-Training (Phishing, USB-Schutz), Incident-Response.",
+    "erklaerungKurz": "Notebook mit Kundendaten: Verfügbarkeit Normal, Vertraulichkeit Hoch, Integrität Hoch → Gesamtschutz Hoch.",
+    "erklaerungLang": "Die Schutzbedarfsanalyse erfolgt für jedes CIA-Schutzziel einzeln, danach greift das Maximumprinzip.\n• Das ist ein typisches AP1-Szenario (AP1 = Abschlussprüfung Teil 1; CIA = Confidentiality, Integrity, Availability).\n• Das Notebook mit Kundendaten hat das höchste Risiko bei der Vertraulichkeit (DSGVO = Datenschutz-Grundverordnung), daher Hoch – Sehr hoch erst bei Zahlungs- oder Gesundheitsdaten.\n• Technisch: Verschlüsselung und 2FA (2FA = Zwei-Faktor-Authentifizierung).\n• Organisatorisch: Richtlinien und Backup.\n• Personell: Schulung.\nMerke: Die Maßnahmen müssen alle drei Säulen abdecken – das ist echte Sicherheit in der Praxis.",
     "verweis": "Modul 06, Abschnitt 6.2 und 6.4 – Schutzbedarfsanalyse und Umsetzung",
     "schluesselbegriffe": {
       "pflicht": [
@@ -3255,7 +3815,7 @@
       ],
       "kuer": [
         "Schutzbedarf",
-        "sehr hoch",
+        "Maximumprinzip",
         "DSGVO",
         "Ersatzgerät"
       ]
@@ -3264,6 +3824,11 @@
   {
     "id": "M06-120",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 Verschlüsselung hybrid"
+    },
     "modul": "M06",
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
@@ -3292,6 +3857,11 @@
   {
     "id": "M06-200",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.02 Objektarten"
+    },
     "modul": "M06",
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
@@ -3318,6 +3888,11 @@
   {
     "id": "M06-201",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Social Engineering"
+    },
     "modul": "M06",
     "thema": "Phishing & Social Engineering",
     "gebiet": "A3",
@@ -3356,6 +3931,11 @@
   {
     "id": "M06-202",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Social Engineering"
+    },
     "modul": "M06",
     "thema": "Phishing & Social Engineering",
     "gebiet": "A3",
@@ -3396,6 +3976,11 @@
   {
     "id": "M06-203",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 TOM"
+    },
     "modul": "M06",
     "thema": "TOM & Rechtsgrundlagen",
     "gebiet": "A3",
@@ -3422,6 +4007,11 @@
   {
     "id": "M06-204",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 TOM"
+    },
     "modul": "M06",
     "thema": "TOM & Rechtsgrundlagen",
     "gebiet": "A3",
@@ -3464,6 +4054,11 @@
   {
     "id": "M06-205",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Passwort-Policy"
+    },
     "modul": "M06",
     "thema": "Passwörter & Authentifizierung",
     "gebiet": "A3",
@@ -3484,12 +4079,17 @@
       "Biometrie ist gut, aber ein praktischer Schutz ist Passwort-Manager + 2FA heute sofort umsetzbar."
     ],
     "erklaerungKurz": "Credential-Stuffing: Ein gestohlenes Passwort ermöglicht Zugriff auf ALLE Dienste → kritisches Risiko. Prävention: Passwort-Manager (z. B. Bitwarden, 1Password) + 2FA.",
-    "erklaerungLang": "Credential-Stuffing nutzt ein geleaktes Passwort automatisiert bei allen anderen Diensten.\n• Ist ein Passwort bekannt, prüft der Angreifer automatisiert, ob es bei Gmail, LinkedIn, PayPal, Banking usw. funktioniert.\n• Statistisch funktioniert es bei 10-30% der Konten, weil Nutzer Passwörter wiederverwenden.\n• Im Beispiel kompromittiert das Leak die E-Mail (Zugriff auf Resetmails für alle anderen Services), die Bank (Geldtransfer) und die Cloud (Zugriff auf sensible Unternehmensdaten).\n• Lösung 1 – Passwort-Manager: Eindeutige Passwörter für jeden Service kann sich niemand von Hand merken. Ein Passwort-Manager (Bitwarden, 1Password, KeePass) generiert und speichert starke, eindeutige Passwörter; der Nutzer merkt sich nur 1 starkes Masterpasswort.\n• Lösung 2 – Zwei-Faktor-Authentifizierung (2FA): Auch ein gestohlenes Passwort nützt dem Angreifer ohne den zweiten Faktor nichts, z.B. ohne die Authenticator-App.\n• Lösung 3 – Breach-Monitoring: Tools wie 'Have I Been Pwned' benachrichtigen, wenn eine E-Mail in einem Leak ist.\nMerke: Eine Kombination aus Passwort-Manager und 2FA ist heute der Standard-Schutz.",
+    "erklaerungLang": "Credential-Stuffing nutzt ein geleaktes Passwort automatisiert bei allen anderen Diensten.\n• Ist ein Passwort bekannt, prüft der Angreifer automatisiert, ob es bei Gmail, LinkedIn, PayPal, Banking usw. funktioniert.\n• Es funktioniert überall dort, wo Nutzer dasselbe Passwort wiederverwenden.\n• Im Beispiel kompromittiert das Leak die E-Mail (Zugriff auf Resetmails für alle anderen Services), die Bank (Geldtransfer) und die Cloud (Zugriff auf sensible Unternehmensdaten).\n• Lösung 1 – Passwort-Manager: Eindeutige Passwörter für jeden Service kann sich niemand von Hand merken. Ein Passwort-Manager (Bitwarden, 1Password, KeePass) generiert und speichert starke, eindeutige Passwörter; der Nutzer merkt sich nur 1 starkes Masterpasswort.\n• Lösung 2 – Zwei-Faktor-Authentifizierung (2FA): Auch ein gestohlenes Passwort nützt dem Angreifer ohne den zweiten Faktor nichts, z.B. ohne die Authenticator-App.\n• Lösung 3 – Breach-Monitoring: Tools wie 'Have I Been Pwned' benachrichtigen, wenn eine E-Mail in einem Leak ist.\nMerke: Eine Kombination aus Passwort-Manager und 2FA ist heute der Standard-Schutz.",
     "verweis": "Modul 06, Abschnitt 6.4 — Authentifizierung und Passwort-Sicherheit"
   },
   {
     "id": "M06-206",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.02 Objektarten"
+    },
     "modul": "M06",
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
@@ -3516,6 +4116,11 @@
   {
     "id": "M06-207",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.02 Objektarten"
+    },
     "modul": "M06",
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
@@ -3550,6 +4155,11 @@
   {
     "id": "M06-208",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 DSGVO/BDSG"
+    },
     "modul": "M06",
     "thema": "TOM & Rechtsgrundlagen",
     "gebiet": "A3",
@@ -3571,11 +4181,16 @@
     ],
     "erklaerungKurz": "Die DSGVO gilt unmittelbar in der ganzen EU. Das BDSG füllt die Öffnungsklauseln aus, etwa die Pflicht zum Datenschutzbeauftragten nach § 38 BDSG.",
     "erklaerungLang": "Die DSGVO ist eine Verordnung, kein Richtlinienrecht – sie wirkt in jedem Mitgliedstaat unmittelbar und braucht keine Umsetzung.\n• An mehreren Stellen lässt sie den Mitgliedstaaten aber ausdrücklich Spielraum, die sogenannten Öffnungsklauseln.\n• Genau diese füllt das BDSG aus: Beschäftigtendatenschutz, Videoüberwachung, Aufsichtsbehörden.\n• Bekanntestes Beispiel ist die Pflicht zum Datenschutzbeauftragten: nach § 38 BDSG in der Regel ab 20 Personen, die ständig automatisiert personenbezogene Daten verarbeiten – die DSGVO selbst verlangt ihn nur in engeren Fällen nach Art. 37.\n• Widersprechen sich beide, geht das Unionsrecht vor.\nMerke: Die DSGVO gilt überall, das BDSG füllt die Lücken, die sie bewusst lässt.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Datenschutzgesetze: DSGVO und BDSG"
+    "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzgesetze: DSGVO und BDSG"
   },
   {
     "id": "M06-209",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 ITSiBe vs. DSB"
+    },
     "modul": "M06",
     "thema": "TOM & Rechtsgrundlagen",
     "gebiet": "A3",
@@ -3602,6 +4217,11 @@
   {
     "id": "M06-210",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Virenschutz"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -3628,6 +4248,11 @@
   {
     "id": "M06-211",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Virenschutz"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -3662,6 +4287,11 @@
   {
     "id": "M06-212",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Virenschutz"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -3694,6 +4324,11 @@
   {
     "id": "M06-213",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Personal Firewall"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -3720,6 +4355,11 @@
   {
     "id": "M06-214",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Personal Firewall"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -3762,6 +4402,11 @@
   {
     "id": "M06-215",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Personal Firewall"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -3794,6 +4439,11 @@
   {
     "id": "M06-216",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.03 Bausteine"
+    },
     "modul": "M06",
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
@@ -3837,6 +4487,11 @@
   {
     "id": "M06-217",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.03 Bausteine"
+    },
     "modul": "M06",
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
@@ -3863,6 +4518,11 @@
   {
     "id": "M06-218",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.03 Bausteine/Modellierung"
+    },
     "modul": "M06",
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
@@ -3905,6 +4565,11 @@
   {
     "id": "M06-219",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Einwilligung"
+    },
     "modul": "M06",
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
@@ -3931,6 +4596,11 @@
   {
     "id": "M06-220",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Einwilligung"
+    },
     "modul": "M06",
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
@@ -3963,6 +4633,11 @@
   {
     "id": "M06-221",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Einwilligung"
+    },
     "modul": "M06",
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
@@ -4005,6 +4680,11 @@
   {
     "id": "M06-222",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.03 ISMS"
+    },
     "modul": "M06",
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
@@ -4031,6 +4711,11 @@
   {
     "id": "M06-223",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.03 ISMS (PDCA)"
+    },
     "modul": "M06",
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
@@ -4062,6 +4747,11 @@
   {
     "id": "M06-301",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Passwort-Policy"
+    },
     "modul": "M06",
     "thema": "Passwörter & Authentifizierung",
     "gebiet": "A3",
@@ -4081,13 +4771,18 @@
       "Ein starkes Master-Passwort ist das Fundament der Sicherheit.",
       "Das ist ein echter Vorteil: Weil jeder Dienst ein eigenes Passwort bekommt, öffnet ein Leak nicht gleich alle übrigen Konten."
     ],
-    "erklaerungKurz": "Passwort-Manager speichern das Master-Passwort NICHT in der Cloud (Sicherheitsrisiko), sondern lokal oder verschlüsselt im Online-Safe. Das Master-Passwort bleibt Geheimnis des Nutzers.",
-    "erklaerungLang": "Der Vorteil: Der Passwort-Manager legt nur ein verschlüsseltes Abbild ab – das Master-Passwort selbst wird nicht gespeichert.\n• Passwort-Manager sind nach modernen Standards empfohlen, auch vom BSI, da sie sichere Passwörter generieren und speichern (BSI = Bundesamt für Sicherheit in der Informationstechnik).\n• Wichtig ist aber: Das Master-Passwort wird nicht einfach in Cloud-Systemen gespeichert.\n• Stattdessen verschlüsselt der Manager alle Daten mit dem Master-Passwort und speichert nur das verschlüsselte Abbild online.\n• Das Master-Passwort selbst bleibt im Kopf des Nutzers oder lokal.\n• Ohne Master-Passwort können die Cloud-Daten nicht entschlüsselt werden.\nMerke: Ein starkes Master-Passwort, am besten eine Passphrase, ist daher zentral.",
-    "verweis": "Modul 06, Abschnitt 6.1 IT-Sicherheitsrichtlinien und Passwort-Manager"
+    "erklaerungKurz": "Passwort-Manager speichern das Master-Passwort NICHT – weder in der Cloud noch lokal. Sie legen nur den damit verschlüsselten Tresor ab; das Master-Passwort bleibt Geheimnis des Nutzers.",
+    "erklaerungLang": "Die Aussage ist falsch: Der Passwort-Manager legt nur ein verschlüsseltes Abbild ab – das Master-Passwort selbst wird nicht gespeichert.\n• Passwort-Manager sind nach modernen Standards empfohlen, auch vom BSI, da sie sichere Passwörter generieren und speichern (BSI = Bundesamt für Sicherheit in der Informationstechnik).\n• Wichtig ist aber: Das Master-Passwort wird nicht einfach in Cloud-Systemen gespeichert.\n• Stattdessen verschlüsselt der Manager alle Daten mit dem Master-Passwort und speichert nur das verschlüsselte Abbild online.\n• Das Master-Passwort selbst bleibt allein im Kopf des Nutzers.\n• Ohne Master-Passwort können die Cloud-Daten nicht entschlüsselt werden.\nMerke: Ein starkes Master-Passwort, am besten eine Passphrase, ist daher zentral.",
+    "verweis": "Modul 06, Abschnitt 6.1 – IT-Sicherheitsrichtlinien – Passwort-Policy"
   },
   {
     "id": "M06-302",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Zweifaktor"
+    },
     "modul": "M06",
     "thema": "Passwörter & Authentifizierung",
     "gebiet": "A3",
@@ -4115,12 +4810,17 @@
       }
     ],
     "erklaerungKurz": "MFA kombiniert mindestens 2 Faktoren: Was man weiß (Passwort), besitzt (Token) und ist (Biometrie).",
-    "erklaerungLang": "Bei Multi-Faktor-Authentifizierung werden mindestens zwei verschiedene Faktoren kombiniert: Wissen, Besitz und Biometrie.\n• Wissen (Knowledge): Passwort, PIN, Sicherheitsfrage (PIN = Personal Identification Number).\n• Besitz (Possession): Smartphone, Hardware-Token, Smartcard.\n• Inhärenz/Biometrie (Inherence): Fingerabdruck, Iris-Scan, Gesichtserkennung.\n• 2FA kombiniert zwei dieser Faktoren, z. B. Passwort + SMS-Code oder Passwort + Fingerabdruck (SMS = Short Message Service).\n• MFA ist der Oberbegriff: zwei Faktoren oder mehr, aus verschiedenen Kategorien (MFA = Multi-Factor Authentication, Multi-Faktor-Authentifizierung).\n• Nach Art. 32 DSGVO werden MFA-Systeme für sensible Daten stark empfohlen (DSGVO = Datenschutz-Grundverordnung).\nMerke: Ein Angreifer müsste mehrere unabhängige Faktoren gleichzeitig kompromittieren, was deutlich schwerer ist.",
+    "erklaerungLang": "Bei Multi-Faktor-Authentifizierung werden mindestens zwei verschiedene Faktoren kombiniert: Wissen, Besitz und Biometrie.\n• Wissen (Knowledge): Passwort, PIN, Sicherheitsfrage (PIN = Personal Identification Number).\n• Besitz (Possession): Smartphone, Hardware-Token, Smartcard.\n• Inhärenz/Biometrie (Inherence): Fingerabdruck, Iris-Scan, Gesichtserkennung.\n• 2FA kombiniert zwei dieser Faktoren, z. B. Passwort + SMS-Code oder Passwort + Fingerabdruck (SMS = Short Message Service).\n• MFA ist der Oberbegriff: zwei Faktoren oder mehr, aus verschiedenen Kategorien (MFA = Multi-Factor Authentication, Multi-Faktor-Authentifizierung).\n• Für sensible Daten gilt MFA als Stand der Technik im Sinne von Art. 32 DSGVO (DSGVO = Datenschutz-Grundverordnung).\nMerke: Ein Angreifer müsste mehrere unabhängige Faktoren gleichzeitig kompromittieren, was deutlich schwerer ist.",
     "verweis": "Modul 06, Abschnitt 6.1 und 6.4 Multi-Faktor-Authentifizierung"
   },
   {
     "id": "M06-303",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Zweifaktor"
+    },
     "modul": "M06",
     "thema": "Passwörter & Authentifizierung",
     "gebiet": "A3",
@@ -4128,7 +4828,7 @@
     "schwierigkeit": 3,
     "paare": [
       [
-        "Passwort (8+ Zeichen)",
+        "Passwort oder PIN",
         "Faktor Wissen; anfällig für Brute-Force und Phishing"
       ],
       [
@@ -4148,13 +4848,18 @@
       "Faktor Ort; Anmeldung nur aus dem Firmennetz"
     ],
     "erklaerungKurz": "Authentifizierungsmittel haben unterschiedliche Stärken und Schwächen: Passwort bequem aber anfällig, Biometrie stark aber nicht reversibel, Token physisch aber verlierbar, App praktisch aber SIM-Swap-Risiko.",
-    "erklaerungLang": "Bei der Wahl der Authentifizierungsmittel muss man Sicherheit und Usability (Bedienbarkeit) abwägen.\n• Passwörter sind weit verbreitet, aber anfällig für Phishing, Wörterbuchattacken und Brute-Force.\n• Biometrische Verfahren (Fingerabdruck) sind sehr sicher, können aber nicht wie ein Passwort zurückgesetzt werden – ein einmal kompromittiertes Merkmal bleibt es lebenslang.\n• Smartcards und Hardware-Token (z. B. YubiKey) sind sehr sicher und aus der Ferne nicht angreifbar, sind aber physisch verlierbar.\n• SMS und Authenticator-Apps sind praktisch für 2FA, aber SMS ist anfällig für SIM-Swap-Attacken (SMS = Short Message Service; SIM = Subscriber Identity Module).\nMerke: Best Practice ist eine Kombination: starkes Passwort + Biometrie oder Hardware-Token für höchste Sicherheit.",
+    "erklaerungLang": "Bei der Wahl der Authentifizierungsmittel muss man Sicherheit und Usability (Bedienbarkeit) abwägen.\n• Passwörter sind weit verbreitet, aber anfällig für Phishing, Wörterbuchattacken und Brute-Force.\n• Biometrische Verfahren (Fingerabdruck) sind sehr sicher, können aber nicht wie ein Passwort zurückgesetzt werden – ein einmal kompromittiertes Merkmal bleibt es lebenslang.\n• Smartcards und Hardware-Token (z. B. YubiKey) sind sehr sicher und aus der Ferne kaum angreifbar, sind aber physisch verlierbar.\n• SMS und Authenticator-Apps sind praktisch für 2FA, aber SMS ist anfällig für SIM-Swap-Attacken (SMS = Short Message Service; SIM = Subscriber Identity Module).\nMerke: Best Practice ist eine Kombination: starkes Passwort + Biometrie oder Hardware-Token für höchste Sicherheit.",
     "verweis": "Modul 06, Abschnitt 6.4 Authentifizierungsmittel und deren Eigenschaften",
     "frage": "Ordnen Sie jedes Authentifizierungsmittel dem Faktor und seiner Charakteristik zu."
   },
   {
     "id": "M06-304",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Verschlüsselung hybrid"
+    },
     "modul": "M06",
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
@@ -4176,11 +4881,16 @@
     ],
     "erklaerungKurz": "HTTPS bleibt hybrid: asymmetrisch für den Schlüsselaustausch, symmetrisch (AES) für die Daten. Seit TLS 1.3 berechnen beide Seiten den Sitzungsschlüssel per ECDHE selbst - er geht nie über die Leitung. Der frühere RSA-Schlüsseltransport ist gestrichen.",
     "erklaerungLang": "Der AES-Sitzungsschlüssel wird beim TLS-Handshake nicht verschickt, sondern von beiden Seiten getrennt berechnet.\n• Der Client verbindet sich und erhält das Server-Zertifikat mit dem öffentlichen Schlüssel des Servers - damit weist der Server sich aus.\n• Client und Server tauschen je einen kurzlebigen öffentlichen Wert aus. Das Verfahren heißt ECDHE (Elliptic Curve Diffie-Hellman Ephemeral); „ephemeral“ bedeutet: nur für diese eine Sitzung.\n• Aus dem eigenen geheimen und dem fremden öffentlichen Wert rechnet jede Seite denselben Sitzungsschlüssel aus. Der Schlüssel selbst geht nie über die Leitung.\n• Daraus folgt PFS (Perfect Forward Secrecy, vorwärtsgerichtete Geheimhaltung): Wer den privaten Serverschlüssel später stiehlt, kann alte Mitschnitte trotzdem nicht entschlüsseln.\n• Ab hier verschlüsseln beide Seiten alle Daten symmetrisch mit AES (Advanced Encryption Standard) - das ist um ein Vielfaches schneller als asymmetrische Verfahren.\n• Historischer Sonderfall: In TLS 1.0 bis 1.2 durfte der Client den Sitzungsschlüssel auch mit dem öffentlichen RSA-Schlüssel (Rivest-Shamir-Adleman) des Servers verschlüsseln und senden. TLS 1.3 hat diesen RSA-Schlüsseltransport ersatzlos gestrichen, weil ihm PFS fehlt.\nMerke: Hybrid bleibt hybrid - asymmetrisch für den Schlüsselaustausch, symmetrisch für die Daten. Neu ist nur, dass der Schlüssel heute berechnet statt verschickt wird (TLS = Transport Layer Security).",
-    "verweis": "Modul 06, Abschnitt 6.4 Hybrid-Verschlüsselung und TLS (RFC 8446, TLS 1.3)"
+    "verweis": "Modul 06, Abschnitt 6.4 – Verschlüsselungstechniken (Hybrid-Verschlüsselung, TLS 1.3)"
   },
   {
     "id": "M06-305",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Signatur"
+    },
     "modul": "M06",
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
@@ -4189,7 +4899,7 @@
     "frage": "Erkläre, warum eine digitale Signatur SOWOHL Authentizität als AUCH Integrität garantiert, im Gegensatz zu einer einfachen Verschlüsselung.",
     "musterloesung": "Digitale Signatur funktioniert so: (1) Sender erstellt einen Hashwert der Nachricht (z. B. SHA-256). (2) Sender verschlüsselt diesen Hashwert mit seinem PRIVATEN Schlüssel. Dies ist die Signatur. (3) Sender sendet Nachricht + Signatur. (4) Empfänger entschlüsselt die Signatur mit dem öffentlichen Schlüssel des Senders und erhält den Original-Hashwert. (5) Empfänger berechnet selbst den Hashwert der empfangenen Nachricht. (6) Wenn die beiden Hashwerte übereinstimmen, ist garantiert: AUTHENTIZITÄT (nur der Sender konnte mit seinem privaten Schlüssel signieren), INTEGRITÄT (wenn auch nur ein Byte verändert wurde, ist der Hashwert unterschiedlich). Eine einfache Verschlüsselung (z. B. nur mit öffentlichem Schlüssel) schützt nur Vertraulichkeit (nur mit privatem Schlüssel dekodierbar), aber nicht Authentizität und Integrität, da jeder den öffentlichen Schlüssel nutzen kann, um zu verschlüsseln.",
     "erklaerungKurz": "Digitale Signatur = Hashwert mit privatem Schlüssel verschlüsselt → Authentizität (nur Sender hat privaten Schlüssel) + Integrität (Hashwert-Vergleich).",
-    "erklaerungLang": "Die Signatur nutzt den PRIVATEN Schlüssel des Senders und deckt deshalb Authentizität UND Integrität ab.\n• Verschlüsselung mit öffentlichem Schlüssel schützt die Vertraulichkeit (nur mit privatem Schlüssel lesbar), aber nicht die Authentizität – verschlüsseln kann jeder.\n• Die digitale Signatur mit privatem Schlüssel schützt die Authentizität, weil nur der Sender den privaten Schlüssel kennt.\n• Sie schützt zugleich die Integrität, weil der Hashwert jede Veränderung sichtbar macht.\n• Im realen Szenario sendet ein Kunde eine Bestellung mit digitaler Signatur. Die Ratzeburg Notarkammer KdoeR weiß dann sicher: Es war wirklich dieser Kunde (Authentizität), die Bestellung wurde nicht manipuliert (Integrität), und der Kunde kann nicht abstreiten, dass er signiert hat (Nicht-Abstreitbarkeit).\nMerke: Das ist rechtsverbindlich nach der eIDAS-Verordnung (eIDAS = electronic Identification, Authentication and Trust Services).",
+    "erklaerungLang": "Die Signatur nutzt den PRIVATEN Schlüssel des Senders und deckt deshalb Authentizität UND Integrität ab.\n• Verschlüsselung mit öffentlichem Schlüssel schützt die Vertraulichkeit (nur mit privatem Schlüssel lesbar), aber nicht die Authentizität – verschlüsseln kann jeder.\n• Die digitale Signatur mit privatem Schlüssel schützt die Authentizität, weil nur der Sender den privaten Schlüssel kennt.\n• Sie schützt zugleich die Integrität, weil der Hashwert jede Veränderung sichtbar macht.\n• Im realen Szenario sendet ein Kunde eine Bestellung mit digitaler Signatur. Der Händler weiß dann sicher: Es war wirklich dieser Kunde (Authentizität), die Bestellung wurde nicht manipuliert (Integrität), und der Kunde kann nicht abstreiten, dass er signiert hat (Nicht-Abstreitbarkeit).\nMerke: Der eigenhändigen Unterschrift gleichgestellt ist eine Signatur nur als qualifizierte elektronische Signatur nach der eIDAS-Verordnung (eIDAS = electronic Identification, Authentication and Trust Services).",
     "verweis": "Modul 06, Abschnitt 6.4 Digitale Signaturen und asymmetrische Kryptografie",
     "schluesselbegriffe": {
       "pflicht": [
@@ -4218,6 +4928,11 @@
   {
     "id": "M06-306",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Zugangs-/Zugriffskontrolle"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -4244,6 +4959,11 @@
   {
     "id": "M06-307",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Härtung / Least Privilege"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -4270,6 +4990,11 @@
   {
     "id": "M06-308",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Härtung"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -4311,6 +5036,11 @@
   {
     "id": "M06-309",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Social Engineering"
+    },
     "modul": "M06",
     "thema": "Phishing & Social Engineering",
     "gebiet": "A3",
@@ -4337,6 +5067,11 @@
   {
     "id": "M06-310",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Social Engineering"
+    },
     "modul": "M06",
     "thema": "Phishing & Social Engineering",
     "gebiet": "A3",
@@ -4361,6 +5096,11 @@
   {
     "id": "M06-311",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Social Engineering"
+    },
     "modul": "M06",
     "thema": "Phishing & Social Engineering",
     "gebiet": "A3",
@@ -4391,14 +5131,19 @@
     "extra": [
       "Angreifer folgt einer berechtigten Person durch die Tür"
     ],
-    "erklaerungKurz": "Social-Engineering-Angriffe: Phishing (Mass), Spear-Phishing (gezielt), Pretexting (Vorwand), Baiting (Köder), CEO-Fraud (Chef-Imitation).",
-    "erklaerungLang": "Social Engineering ist die Manipulation von Menschen, um Sicherheitsmaßnahmen zu umgehen.\n• Phishing und Spear-Phishing: E-Mail-basiert.\n• Pretexting: falscher Kontext, oft am Telefon.\n• Baiting: nutzt die Neugier aus.\n• CEO-Fraud: zielt auf Führungskräfte ab (CEO = Chief Executive Officer).\n• Alle basieren auf Vertrauen und Dringlichkeit.\nMerke: Gegenmaßnahmen sind Awareness-Schulungen, E-Mail-Filter, 2FA und Verifizierungsprozeduren (2FA = Zwei-Faktor-Authentifizierung).",
+    "erklaerungKurz": "Social-Engineering-Angriffe: Phishing (Masse), Spear-Phishing (gezielt), Pretexting (Vorwand), Baiting (Köder), CEO-Fraud (Chef-Imitation).",
+    "erklaerungLang": "Social Engineering ist die Manipulation von Menschen, um Sicherheitsmaßnahmen zu umgehen.\n• Phishing und Spear-Phishing: E-Mail-basiert.\n• Pretexting: falscher Kontext, oft am Telefon.\n• Baiting: nutzt die Neugier aus.\n• CEO-Fraud: gibt sich als Chef aus und drängt Mitarbeitende zu Zahlungen (CEO = Chief Executive Officer).\n• Alle basieren auf Vertrauen und Dringlichkeit.\nMerke: Gegenmaßnahmen sind Awareness-Schulungen, E-Mail-Filter, 2FA und Verifizierungsprozeduren (2FA = Zwei-Faktor-Authentifizierung).",
     "verweis": "Modul 06, Abschnitt 6.1 Social Engineering und dessen Techniken",
     "frage": "Ordnen Sie jeden Social-Engineering-Angriff seiner Charakteristik zu."
   },
   {
     "id": "M06-312",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 TOM"
+    },
     "modul": "M06",
     "thema": "TOM & Rechtsgrundlagen",
     "gebiet": "A3",
@@ -4427,6 +5172,11 @@
   {
     "id": "M06-313",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Meldepflicht Art. 33"
+    },
     "modul": "M06",
     "thema": "IT-Sicherheit und Datenschutz-Vorfall",
     "gebiet": "A3",
@@ -4447,13 +5197,18 @@
         "Kenntnisnahme"
       ]
     ],
-    "erklaerungKurz": "Meldung an die Aufsichtsbehörde binnen 72 Stunden nach Bekanntwerden, Art. 33 DSGVO.",
-    "erklaerungLang": "Der Fristbeginn ist der Punkt, an dem in der Prüfung die meisten Punkte verloren gehen.\n• Gezählt wird ab Bekanntwerden – ein Vorfall, der drei Wochen unbemerkt lief, löst die Frist erst mit seiner Entdeckung aus.\n• Die 72 Stunden sind die Obergrenze, nicht die Vorgabe: „unverzüglich“ steht davor, eine Meldung nach 60 Stunden ohne Grund für die Verzögerung ist bereits angreifbar.\n• Betroffene Personen sind nach Art. 34 zusätzlich zu benachrichtigen, wenn ein hohes Risiko für ihre Rechte besteht – das ist eine zweite, eigene Pflicht.\nMerke: Verschweigen ist der teuerste Fehler; je später die Meldung, desto größer der Schaden.",
+    "erklaerungKurz": "Meldung an die Aufsichtsbehörde unverzüglich, möglichst binnen 72 Stunden nach Bekanntwerden, Art. 33 DSGVO.",
+    "erklaerungLang": "Der Fristbeginn ist der Punkt, an dem in der Prüfung die meisten Punkte verloren gehen.\n• Gezählt wird ab Bekanntwerden – ein Vorfall, der drei Wochen unbemerkt lief, löst die Frist erst mit seiner Entdeckung aus.\n• Die 72 Stunden sind ein Richtwert, keine starre Frist: „unverzüglich“ steht davor, und wer später meldet, muss die Verzögerung begründen (Art. 33 Abs. 1).\n• Betroffene Personen sind nach Art. 34 zusätzlich zu benachrichtigen, wenn ein hohes Risiko für ihre Rechte besteht – das ist eine zweite, eigene Pflicht.\nMerke: Verschweigen ist der teuerste Fehler; je später die Meldung, desto größer der Schaden.",
     "verweis": "Modul 06, Abschnitt 6.1 – Meldepflicht bei einer Datenschutzverletzung"
   },
   {
     "id": "M06-401",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 CIA"
+    },
     "modul": "M06",
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
@@ -4488,6 +5243,11 @@
   {
     "id": "M06-402",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Zweifaktor"
+    },
     "modul": "M06",
     "thema": "Passwörter & Authentifizierung",
     "gebiet": "A3",
@@ -4522,6 +5282,11 @@
   {
     "id": "M06-403",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 TOM"
+    },
     "modul": "M06",
     "thema": "TOM & Rechtsgrundlagen",
     "gebiet": "A3",
@@ -4543,7 +5308,7 @@
       4
     ],
     "erklaerungKurz": "TOM sind technische Maßnahmen (Verschlüsselung, Zugriffskontrolle, Backups) und organisatorische Maßnahmen (Schulung).",
-    "erklaerungLang": "Art. 32 DSGVO verpflichtet zu 'angemessenen' technischen und organisatorischen Maßnahmen (DSGVO = Datenschutz-Grundverordnung).\n• Technische Maßnahmen: Verschlüsselung, Firewalls, Authentifizierung, Backup, Logging.\n• Organisatorische Maßnahmen: Richtlinien, Schulung, Incident Response, Zugriffskontrolle, Datenschutz-Folgenabschätzung.\n• Angemessenheit bedeutet: risikoadäquat und proportional zur Art und zum Umfang der Datenverarbeitung.\nMerke: Preisverhandlung ist kaufmännisch, aber keine Sicherheitsmaßnahme.",
+    "erklaerungLang": "Art. 32 DSGVO verpflichtet zu 'angemessenen' technischen und organisatorischen Maßnahmen (DSGVO = Datenschutz-Grundverordnung).\n• Technische Maßnahmen: Verschlüsselung, Firewalls, Authentifizierung, Backup, Logging.\n• Organisatorische Maßnahmen: Richtlinien, Schulung, Incident Response, Zugriffskontrolle, Datenschutz-Folgenabschätzung.\n• Angemessenheit bedeutet: risikoadäquat und proportional zur Art und zum Umfang der Datenverarbeitung.\nMerke: Eine Versicherung mildert Folgen, schützt aber keine Daten.",
     "verweis": "Modul 06, Abschnitt 6.1 – Technische und organisatorische Maßnahmen (TOM)",
     "distraktorErklaerungen": [
       "",
@@ -4557,6 +5322,11 @@
   {
     "id": "M06-461",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Verschlüsselung"
+    },
     "modul": "M06",
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
@@ -4599,6 +5369,11 @@
   {
     "id": "M06-462",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Backup-Verfahren"
+    },
     "modul": "M06",
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
@@ -4644,6 +5419,11 @@
   {
     "id": "M06-501",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Passwort-Policy"
+    },
     "modul": "M06",
     "thema": "Passwörter & Authentifizierung",
     "gebiet": "A3",
@@ -4653,7 +5433,7 @@
     "zeilen": [
       "Mindestlänge Passwort: 12 Zeichen",
       "Hash-Algorithmus: Argon2id mit individuellem Salt",
-      "Zeichenmischung: Großbuchstaben, Kleinbuchstaben, Ziffern, Sonderzeichen",
+      "Passwortwechsel: nur bei Verdacht auf Kompromittierung",
       "Speicherung: Passwörter werden im Plaintext in der Datenbank gespeichert"
     ],
     "fehlerZeile": 3,
@@ -4664,6 +5444,11 @@
   {
     "id": "M06-502",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Personal Firewall / Härtung"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -4684,6 +5469,11 @@
   {
     "id": "M06-503",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Zertifikat"
+    },
     "modul": "M06",
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
@@ -4704,6 +5494,11 @@
   {
     "id": "M06-542",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Backup-Verfahren"
+    },
     "modul": "M06",
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
@@ -4756,6 +5551,11 @@
   {
     "id": "M06-701",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Datensicherung"
+    },
     "modul": "M06",
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
@@ -4796,6 +5596,11 @@
   {
     "id": "M06-702",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 TOM"
+    },
     "modul": "M06",
     "thema": "TOM & Rechtsgrundlagen",
     "gebiet": "A3",
@@ -4843,6 +5648,11 @@
   {
     "id": "M06-703",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 Verschlüsselung asymmetrisch"
+    },
     "modul": "M06",
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
@@ -4878,6 +5688,11 @@
   {
     "id": "M06-704",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Datenschutzverletzung"
+    },
     "modul": "M06",
     "thema": "IT-Sicherheit und Datenschutz-Vorfall",
     "gebiet": "A3",
@@ -4899,6 +5714,11 @@
   {
     "id": "M06-705",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Signatur"
+    },
     "modul": "M06",
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
@@ -4919,6 +5739,11 @@
   {
     "id": "M06-706",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 Verschlüsselung"
+    },
     "modul": "M06",
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
@@ -4954,6 +5779,11 @@
   {
     "id": "M06-731",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Security by Design"
+    },
     "modul": "M06",
     "thema": "Security by Design",
     "gebiet": "A3",
@@ -4980,6 +5810,11 @@
   {
     "id": "M06-732",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Security by Default"
+    },
     "modul": "M06",
     "thema": "Security by Design",
     "gebiet": "A3",
@@ -5006,6 +5841,11 @@
   {
     "id": "M06-733",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Security by Design/Default"
+    },
     "modul": "M06",
     "thema": "Security by Design",
     "gebiet": "A3",
@@ -5045,6 +5885,11 @@
   {
     "id": "M06-734",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Security by Design/Default"
+    },
     "modul": "M06",
     "thema": "Security by Design",
     "gebiet": "A3",
@@ -5085,6 +5930,11 @@
   {
     "id": "M06-735",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 Meldepflicht Art. 33"
+    },
     "modul": "M06",
     "thema": "IT-Sicherheit und Datenschutz-Vorfall",
     "gebiet": "A3",
@@ -5111,6 +5961,11 @@
   {
     "id": "M06-736",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T2 Z. 1242–1352 Ransomware / T1-06.04"
+    },
     "modul": "M06",
     "thema": "IT-Sicherheit und Datenschutz-Vorfall",
     "gebiet": "A3",
@@ -5137,6 +5992,11 @@
   {
     "id": "M06-742",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 TOM"
+    },
     "modul": "M06",
     "thema": "TOM & Rechtsgrundlagen",
     "gebiet": "A3",
@@ -5176,6 +6036,11 @@
   {
     "id": "M06-744",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 personelle Maßnahmen"
+    },
     "modul": "M06",
     "thema": "Phishing & Social Engineering",
     "gebiet": "A3",
@@ -5206,6 +6071,11 @@
   {
     "id": "M06-745",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 personelle Maßnahmen"
+    },
     "modul": "M06",
     "thema": "Phishing & Social Engineering",
     "gebiet": "A3",
@@ -5232,6 +6102,11 @@
   {
     "id": "M06-746",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 NAS"
+    },
     "modul": "M06",
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
@@ -5258,6 +6133,11 @@
   {
     "id": "M06-747",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Datensicherung"
+    },
     "modul": "M06",
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
@@ -5284,6 +6164,11 @@
   {
     "id": "M06-752",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Security by Default"
+    },
     "modul": "M06",
     "thema": "Security by Design",
     "gebiet": "A3",
@@ -5310,12 +6195,17 @@
   {
     "id": "M06-950",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.03 Risiko-Klassifikation mit Matrix"
+    },
     "modul": "M06",
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
     "typ": "matrix",
     "schwierigkeit": 3,
-    "frage": "Ordne die Szenarien der Ostermann Klinikbetriebe GmbH in die Schutzbedarfs-Matrix ein.",
+    "frage": "Ordne die Szenarien der Ostermann Klinikbetriebe GmbH in die Risikomatrix ein.",
     "xAchse": "Waagerecht: links geringe Eintrittswahrscheinlichkeit → rechts hohe Eintrittswahrscheinlichkeit",
     "yAchse": "Senkrecht: oben hohe Schadenshöhe → unten geringe Schadenshöhe",
     "quadranten": [
@@ -5343,18 +6233,23 @@
       }
     ],
     "erklaerungKurz": "Eine Stunde Ausfall in zehn Jahren ist selten, 14 Stationen ohne Allergiehinweise ist ein sehr hoher Schaden. 25 Phishing-Mails pro Woche sind häufig, 1.900 Gehaltsdatensätze ein hoher Schaden.",
-    "erklaerungLang": "Die Matrix bereitet die Schutzbedarfs-Einstufung vor, indem sie Häufigkeit und Schadenshöhe getrennt betrachtet.\n• Der BSI-Grundschutz kennt die drei Schutzbedarfskategorien normal, hoch und sehr hoch (BSI = Bundesamt für Sicherheit in der Informationstechnik).\n• Die Häufigkeit ergibt sich hier aus den Angaben: eine Stunde in zehn Jahren, 25 Mails pro Woche, zweimal im Jahr, 40 Meldungen täglich.\n• Die Schadenshöhe ergibt sich aus dem, was betroffen ist: Befunde und Allergiehinweise auf 14 Stationen berühren unmittelbar die Patientensicherheit, 1.900 Gehaltsdatensätze sind besonders geschützte personenbezogene Daten, ein Wegeplan im Foyer und Messspitzen sind unkritisch.\n• Für die Ableitung des Schutzbedarfs gilt im Grundschutz das MAXIMUMPRINZIP: Der Schutzbedarf eines Systems richtet sich nach der höchsten Anforderung der Anwendungen, die darauf laufen – deshalb erbt der Speicher-Cluster den sehr hohen Schutzbedarf der Patientenakte, auch wenn er selten ausfällt.\nMerke: Häufigkeit allein sagt nichts über den Schutzbedarf – das Monitoring-Tool meldet am öftesten und ist am unwichtigsten.",
-    "verweis": "Modul 06, Abschnitt 6.2 – Schutzbedarfsfeststellung"
+    "erklaerungLang": "Die Risikomatrix bewertet jedes Szenario nach Eintrittswahrscheinlichkeit und Schadenshöhe getrennt.\n• Aus beiden zusammen folgt die Behandlung: sofort behandeln, vermindern, vermeiden oder übertragen, akzeptieren.\n• Die Häufigkeit ergibt sich hier aus den Angaben: eine Stunde in zehn Jahren, 25 Mails pro Woche, zweimal im Jahr, 40 Meldungen täglich.\n• Die Schadenshöhe ergibt sich aus dem, was betroffen ist: Befunde und Allergiehinweise auf 14 Stationen berühren unmittelbar die Patientensicherheit, 1.900 Gehaltsdatensätze sind besonders geschützte personenbezogene Daten, ein Wegeplan im Foyer und Messspitzen sind unkritisch.\n• Deshalb gehört der Speicher-Cluster trotz seltener Ausfälle in das obere Feld: Sein Ausfall träfe unmittelbar die Patientensicherheit.\nMerke: Häufigkeit allein sagt nichts über das Risiko – das Monitoring-Tool meldet am öftesten und ist am unwichtigsten.",
+    "verweis": "Modul 06, Abschnitt 6.3 – Risikoanalyse und Risikomatrix"
   },
   {
     "id": "M06-951",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.03 Risiko-Klassifikation mit Matrix"
+    },
     "modul": "M06",
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
     "typ": "matrix",
     "schwierigkeit": 3,
-    "frage": "Ordne die Szenarien eines Zahlungsdienstleisters in die Schutzbedarfs-Matrix ein.",
+    "frage": "Ordne die Szenarien eines Zahlungsdienstleisters in die Risikomatrix ein.",
     "xAchse": "Waagerecht: links geringe Eintrittswahrscheinlichkeit → rechts hohe Eintrittswahrscheinlichkeit",
     "yAchse": "Senkrecht: oben hohe Schadenshöhe → unten geringe Schadenshöhe",
     "quadranten": [
@@ -5365,7 +6260,7 @@
     ],
     "elemente": [
       {
-        "text": "Die Signaturschlüssel für den Zahlungsverkehr liegen in einem Hardware-Sicherheitsmodul im Tresorraum; ein Diebstahl ist in der Branche zuletzt 2011 dokumentiert worden, erlaubte dort aber die Freigabe beliebiger Überweisungen.",
+        "text": "Die Signaturschlüssel für den Zahlungsverkehr liegen in einem Hardware-Sicherheitsmodul im Tresorraum; ein Diebstahl ist in der Branche seit über zehn Jahren nicht mehr dokumentiert worden, erlaubte dort aber die Freigabe beliebiger Überweisungen.",
         "quadrant": 0
       },
       {
@@ -5381,13 +6276,18 @@
         "quadrant": 3
       }
     ],
-    "erklaerungKurz": "Zuletzt 2011 dokumentiert ist selten, 'beliebige Überweisungen freigeben' ist der höchstmögliche Schaden. 34 Versuche seit Jahresbeginn sind häufig, 480.000 Kundenkonten ein sehr hoher Schaden.",
-    "erklaerungLang": "Die Schutzbedarfs-Matrix zwingt dazu, Häufigkeit und Schadenshöhe getrennt zu bewerten – gerade dort, wo das Bauchgefühl beides vermischt.\n• Der Diebstahl der Signaturschlüssel ist das seltenste Ereignis der vier und zugleich das mit Abstand folgenschwerste, weil damit beliebige Überweisungen freigegeben werden könnten.\n• Solche Fälle werden mit sehr hohem Aufwand abgesichert – Hardware-Sicherheitsmodul, Tresorraum, Mehr-Augen-Prinzip –, obwohl sie fast nie eintreten.\n• Die Verschlüsselungsversuche gegen die Kundendatenbank sind häufig UND folgenschwer und haben deshalb die höchste Priorität.\n• Der Übungsserver der Praktikanten fällt selten aus und enthält keine Kundendaten – hier genügt es, den Ausfall hinzunehmen.\n• Der Wiki-Server fällt am öftesten aus, seine Inhalte liegen aber ausgedruckt vor; die Verfügbarkeit ist damit unkritisch.\nMerke: Aus 'fällt oft aus' folgt kein hoher Schutzbedarf, und aus 'ist noch nie passiert' folgt kein niedriger.",
-    "verweis": "Modul 06, Abschnitt 6.2 – Schutzbedarfsfeststellung"
+    "erklaerungKurz": "Seit über zehn Jahren nicht dokumentiert ist selten, 'beliebige Überweisungen freigeben' ist der höchstmögliche Schaden. 34 Versuche seit Jahresbeginn sind häufig, 480.000 Kundenkonten ein sehr hoher Schaden.",
+    "erklaerungLang": "Die Risikomatrix zwingt dazu, Häufigkeit und Schadenshöhe getrennt zu bewerten – gerade dort, wo das Bauchgefühl beides vermischt.\n• Der Diebstahl der Signaturschlüssel ist das seltenste Ereignis der vier und zugleich das mit Abstand folgenschwerste, weil damit beliebige Überweisungen freigegeben werden könnten.\n• Solche Fälle werden mit sehr hohem Aufwand abgesichert – Hardware-Sicherheitsmodul, Tresorraum, Mehr-Augen-Prinzip –, obwohl sie fast nie eintreten.\n• Die Verschlüsselungsversuche gegen die Kundendatenbank sind häufig UND folgenschwer und haben deshalb die höchste Priorität.\n• Der Übungsserver der Praktikanten fällt selten aus und enthält keine Kundendaten – hier genügt es, den Ausfall hinzunehmen.\n• Der Wiki-Server fällt am öftesten aus, seine Inhalte liegen aber ausgedruckt vor; die Verfügbarkeit ist damit unkritisch.\nMerke: Aus 'fällt oft aus' folgt kein hohes Risiko, und aus 'ist noch nie passiert' folgt kein niedriges.",
+    "verweis": "Modul 06, Abschnitt 6.3 – Risikoanalyse und Risikomatrix"
   },
   {
     "id": "M06-952",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 Phishing / T2 Z. 1242–1352"
+    },
     "modul": "M06",
     "thema": "Phishing & Social Engineering",
     "gebiet": "A3",
@@ -5427,6 +6327,11 @@
   {
     "id": "M06-960",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 Incident Management"
+    },
     "modul": "M06",
     "thema": "IT-Sicherheit und Datenschutz-Vorfall",
     "gebiet": "A3",
@@ -5442,11 +6347,16 @@
     ],
     "erklaerungKurz": "Ein IT-Sicherheitsvorfall wird zunächst erkannt und gemeldet, dann eingedämmt, die Ursache beseitigt, die Systeme wiederhergestellt und abschließend im Rahmen von Lessons Learned nachbereitet.",
     "erklaerungLang": "Incident Response folgt einem strukturierten Ablauf, damit Schäden begrenzt und zukünftige Vorfälle vermieden werden.\n• Erkennen und Melden: Der Vorfall wird über Monitoring, IDS/IPS-Meldungen oder Hinweise von Mitarbeitern erkannt und unverzüglich an die zuständige Stelle gemeldet, z. B. den IT-Sicherheitsbeauftragten oder das CERT (IDS = Intrusion Detection System; IPS = Intrusion Prevention System; CERT = Computer Emergency Response Team). Bei personenbezogenen Daten ist ggf. auch eine Meldung an die Aufsichtsbehörde nach Art. 33 DSGVO nötig (DSGVO = Datenschutz-Grundverordnung).\n• Eindämmung (Containment): Betroffene Systeme werden vom Netz getrennt oder isoliert, um eine weitere Ausbreitung – z. B. von Ransomware – zu verhindern.\n• Beseitigung (Eradication): Die eigentliche Ursache – etwa Schadsoftware oder eine ausgenutzte Schwachstelle – wird identifiziert und entfernt bzw. geschlossen.\n• Wiederherstellung (Recovery): Systeme werden aus sauberen Backups wiederhergestellt oder neu aufgesetzt und schrittweise wieder in den Produktivbetrieb überführt, wobei sie zunächst genau beobachtet werden.\n• Nachbereitung (Lessons Learned): Der Vorfall wird vollständig dokumentiert, Ursachen und Reaktionszeiten werden analysiert.\nMerke: Daraus werden Maßnahmen abgeleitet, um vergleichbare Vorfälle künftig zu verhindern oder schneller zu erkennen.",
-    "verweis": "Modul 06, Abschnitt 6.1 – IT-Sicherheit – Incident Response / Umgang mit Sicherheitsvorfällen"
+    "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzverletzung, Auftragsverarbeitung und Drittlandtransfer (Incident Response)"
   },
   {
     "id": "M06-961",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 CIA"
+    },
     "modul": "M06",
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",

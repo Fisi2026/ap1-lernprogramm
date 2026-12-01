@@ -314,6 +314,11 @@
   {
     "id": "M06-970",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Härtung"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -370,6 +375,11 @@
   {
     "id": "M06-971",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Firewall"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -418,6 +428,11 @@
   {
     "id": "M06-972",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Zugriffskontrolle"
+    },
     "modul": "M06",
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
@@ -467,7 +482,7 @@
         "label": "Freigabe-Protokoll"
       }
     ],
-    "erklaerungKurz": "Die Gruppe 'Jeder' mit 'Vollzugriff' auf Freigabeebene erlaubt praktisch allen Netzwerkbenutzern uneingeschränkten Zugriff – das widerspricht dem Minimalprinzip.",
+    "erklaerungKurz": "Die Freigabeberechtigung 'Jeder – Vollzugriff' ist zu weit gefasst und widerspricht dem Minimalprinzip – der Schutz hängt dann allein an den NTFS-Rechten.",
     "erklaerungLang": "Die Freigabeberechtigung 'Jeder – Vollzugriff' gewährt jedem Benutzer, der die Freigabe über das Netz erreichen kann, uneingeschränkten Zugriff einschließlich Lesen, Schreiben, Löschen und Berechtigungen ändern. Selbst wenn die NTFS-Berechtigungen (hier: Gruppe 'Konstruktion' – Ändern) enger gefasst sind, gilt bei kombinierten Freigabe- und NTFS-Berechtigungen stets die jeweils restriktivere Einstellung – eine zu offene Freigabeberechtigung untergräbt aber in der Praxis die Übersichtlichkeit und birgt bei Fehlkonfiguration der NTFS-Ebene ein hohes Risiko. Nach dem Minimalprinzip sollte auf Freigabeebene ebenfalls nur die konkret benötigte Gruppe (z. B. 'Konstruktion') mit den tatsächlich erforderlichen Rechten eingetragen werden, nicht 'Jeder'. Freigabename, NTFS-Berechtigung, SMB-Verschlüsselung und das verwendete Protokoll SMB 3.1.1 sind korrekt.",
     "verweis": "Modul 06, Abschnitt 6.4 Zugangs- vs. Zugriffskontrolle"
   }

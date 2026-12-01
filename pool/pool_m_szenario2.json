@@ -74,6 +74,11 @@
   {
     "id": "M06-944",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 Phishing"
+    },
     "modul": "M06",
     "thema": "Phishing & Social Engineering",
     "gebiet": "A3",
@@ -110,6 +115,11 @@
   {
     "id": "M06-945",
     "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Meldepflicht Art. 33"
+    },
     "modul": "M06",
     "thema": "IT-Sicherheit und Datenschutz-Vorfall",
     "gebiet": "A3",
@@ -117,7 +127,7 @@
     "schwierigkeit": 3,
     "frage": "Bei Willingshaeuser Werksvertrieb wird einem Außendienstmitarbeiter ein Notebook mit einer unverschlüsselten Kundendatenbank (Namen, Adressen, Kontaktdaten) im Zug gestohlen.",
     "erklaerungKurz": "Den Vorfall sofort intern melden und dokumentieren. Besteht ein Risiko für die Betroffenen, ist die Datenpanne nach Art. 33 DSGVO ohne unangemessene Verzögerung, möglichst binnen 72 Stunden, der Aufsichtsbehörde zu melden.",
-    "erklaerungLang": "Der Verlust personenbezogener Daten auf einem unverschlüsselten Gerät ist eine Verletzung des Schutzes personenbezogener Daten. Ablauf: intern melden und dokumentieren, Risiko bewerten, bei Risiko Meldung an die Aufsichtsbehörde nach Art. 33 DSGVO (max. 72 Stunden). Bei hohem Risiko sind zusätzlich die Betroffenen zu benachrichtigen (Art. 34). Verschweigen oder Abwarten verschärft den Verstoß. Verschlüsselung hätte das Risiko deutlich reduziert.",
+    "erklaerungLang": "Der Verlust personenbezogener Daten auf einem unverschlüsselten Gerät ist eine Verletzung des Schutzes personenbezogener Daten. Ablauf: intern melden und dokumentieren, Risiko bewerten, bei Risiko Meldung an die Aufsichtsbehörde nach Art. 33 DSGVO (unverzüglich, möglichst binnen 72 Stunden). Bei hohem Risiko sind zusätzlich die Betroffenen zu benachrichtigen (Art. 34). Verschweigen oder Abwarten verschärft den Verstoß. Verschlüsselung hätte das Risiko deutlich reduziert.",
     "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzvorfall, Meldepflicht (Art. 33, 34 DSGVO)",
     "schritt1": {
       "frage": "Was ist unmittelbar zu tun?",
