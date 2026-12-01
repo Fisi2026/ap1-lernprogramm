@@ -409,3 +409,11 @@ Spalten: E1/E2 = Ebel AP1/AP2 · V = Vorschlag (B behalten, Ä ändern, L lösch
   - Kurs: K1 (04:518 Apache) und K4 (04:1247) bestätigt; Spickzettel ohne Treffer.
 - **Zählung bleibt 285: 242 B, 43 Ä, 0 L** (+ 3 Zusatz-Ä außerhalb M04).
 - **Offen:** Entwurf → `docs/befunde/QUALITAET_M04.md` (Format QUALITAET_M06), Vorlage per AskUserQuestion (Ä-Liste; keine Löschkandidaten), E090, aufgaben.json (A31 erledigt, A35 prüfen, neue Aufgabe M04-Umsetzung), BUILD_LOG (Dependabot #10/#11, Live-Beleg v2.14.5 prüfen), check.sh, Commit, Push. Abbruch hier wegen 5h 89 % (Reset 13:40).
+
+## Entscheide (01.12.2026, gmail, Nutzer per AskUserQuestion – E090)
+
+- **Alle 43 Ä** wie in den Zeilen beschrieben umsetzen (darin 981 `ss -tulpn`), dazu die **3 Zusatz-Ä** außerhalb M04: M06-943 (Salt, Hashwert),
+  M07-932 (SLA), M05-952 (KVP, Plan, Check) in `akzeptiert`.
+- **Kurs 04:** K1 (Z. 518 Apache aus der GPL-Zeile), K2 (Z. 756–766 Praxisbeispiel stimmig), K3 (Z. 1210/1433 extend-Richtung), K4 (Z. 1246–1247
+  abstrakte Klasse) korrigieren; ISO-9241-110-Namen bleiben. Spickzettel auf dieselben Sätze prüfen.
+- **Umsetzung** in eigener Sitzung, **Release v2.14.6**.

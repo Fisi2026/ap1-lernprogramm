@@ -2,10 +2,16 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag.",
  "aufgaben": [
   {
-   "id": "A38",
-   "titel": "Q7 M04 vorlegen und umsetzen: Befund `docs/befunde/QUALITAET_M04.md` (285/285: 242 B, 43 Ä, 0 L, Klassen A–M, Kurs-Befunde K1–K4) dem Nutzer per AskUserQuestion vorlegen (Ä-Liste, Kursänderungen, Release-Version), Entscheid E090, dann Umsetzung in eigener Sitzung inkl. Zusatz-Ä außerhalb M04 (M06-943 Salt/Hashwert, M07-932 SLA, M05-952 KVP/Plan/Check in `akzeptiert`) und `konsole`-Akzeptanz 981 (`ss -tulpn`); danach Q8 M03 (dort auch M03-743 „FK03“, M03-314 „kontrollrechnung“, M03-612 vier Maßnahmen/pflicht 3, M03-311 Lücke 4 „IT“)",
+   "id": "A39",
+   "titel": "Q7 M04 umsetzen (E090): alle 43 Ä aus `docs/befunde/QUALITAET_M04.md` (darin 981 `ss -tulpn`) plus Zusatz-Ä M06-943 (Salt/Hashwert), M07-932 (SLA), M05-952 (KVP/Plan/Check) in `akzeptiert`; Kurs 04 K1 (Z. 518 Apache), K2 (Z. 756–766 Praxisbeispiel APIPA), K3 (Z. 1210/1433 extend-Richtung), K4 (Z. 1246–1247 abstrakte Klasse), Spickzettel prüfen; Anker `begriffe_belegt.json` mit Gegenprobe; Release v2.14.6 – in eigener Sitzung (danach Q8 M03: dort auch M03-743 „FK03“, M03-314 „kontrollrechnung“, M03-612 vier Maßnahmen/pflicht 3, M03-311 Lücke 4 „IT“)",
    "status": "offen",
-   "beleg": "BUILD_LOG 339"
+   "beleg": "BUILD_LOG 340, E090"
+  },
+  {
+   "id": "A38",
+   "titel": "Q7 M04 vorlegen: Befund `docs/befunde/QUALITAET_M04.md` (285/285: 242 B, 43 Ä, 0 L, Klassen A–M, Kurs-Befunde K1–K4) dem Nutzer per AskUserQuestion vorlegen (Ä-Liste, Kursänderungen, Release-Version), Entscheid E090",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 340, E090 (alle 43 Ä + 3 Zusatz-Ä, Kurs 04 K1–K4, v2.14.6, Umsetzung in eigener Sitzung)"
   },
   {
    "id": "A37",
