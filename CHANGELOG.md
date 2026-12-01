@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.14.8
+
+- Netzwerke (M04): Bei der Frage zum Aufbau einer IPv4-Adresse ist die richtige Antwort nicht mehr an ihrer Länge zu erkennen – die IPv6-Auswahlmöglichkeit nennt jetzt auch die Gruppengröße (16 Bit)
+
 ## v2.14.7
 
 - IT-Systeme, Hardware und Wirtschaftlichkeit (M03) geprüft: 337 Fragen nach Wichtigkeit je Prüfungsteil bewertet, 50 Fragen korrigiert – u. a. die BITV verpflichtet öffentliche Stellen zu barrierefreier IT, den barrierefreien Arbeitsplatz regelt § 164 SGB IX; die BildschArbV ist seit 2016 in der ArbStättV aufgegangen; zur TCO gehören auch Entsorgung und Restwert; APIPA (169.254.x.x) ist kein privater Bereich; das 6-GHz-Band kam erst mit Wi-Fi 6E; Verteilerhierarchie und Topologie-Vergleich zählen zur AP2

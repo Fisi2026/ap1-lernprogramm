@@ -50,6 +50,11 @@ const SCHRITT = 5
 const ENG = 80
 const schritt = (v: number) => (v >= ENG ? 1 : SCHRITT)
 /* Was „sichern" heisst (frueher Skill token-wache, Abschnitt „Alarm"). */
+/* 01.12.2026 (Plugin 1.3.22, Lehren 01.12. in regeln/messen.md + regeln/git.md): zwei Nutzer-Regeln, die als Doku-Satz im
+   Skill gebrochen wurden (Hauptsitzung begann eine teilbare Etappe seriell; Rueckfragen ohne gemessene Empfehlung). Darum steht
+   die Erinnerung hier: jeder Nutzer-Prompt traegt sie, in jeder Sitzung beider Konten. Nur prompt.submit (nicht tool.call),
+   damit sie je Runde EINMAL kostet (~60 Tokens). Kurz halten - Wortlaut der Regeln: Skill fisi-lernapp. */
+export const REGELN = '[regeln] Vor dem 1. Schritt jeder Etappe zerlegen: Teile als Worktree-Sitzung (nur Orchestrator) oder in 1 Satz sagen, warum nicht teilbar · Rueckfrage mit Optionen nur nach Messung, (Empfohlen)-Option zuerst mit Beleg'
 const SICHERN = 'sichern (BUILD_LOG-Eintrag mit „Damit offen: …", Entscheide in entscheide/, voller check.sh, nur bei Gruen Commit + Push, dann dem Nutzer Stand und naechsten Griff melden)'
 
 let letzte: SessionUsage | undefined
@@ -147,11 +152,11 @@ export const register: Register = (on) => {
 
   on('prompt.submit', async ($, e, next) => {
     const u = letzte ?? (await $.session.usage().catch(() => undefined))
-    if (!u) return next(e)
+    if (!u) return next({ ...e, context: [...(e.context ?? []), REGELN] })
     await lade($)
     if (pruefe(u)) await sichere($)
     merke(u)
-    const extra = [`[limits] ${zeile(u)}`, ...offen]
+    const extra = [`[limits] ${zeile(u)}`, ...offen, REGELN]
     if (offen.length > 0) {
       offen = []
       await sichere($)

@@ -796,3 +796,24 @@ Dateivergleich je Zweig gegen main.
 **Modell:** Opus 5.5 (Desktop, PC, Konto gmail, Orchestrator) · 5h 6 % → 8 % · 7T 48 % → 49 %.
 
 **Damit offen:** Restordner unter `.claude/worktrees/` ohne registrierten Worktree prüfen und mit dem Nutzer löschen: `jolly-ellis-63918b` (nur `neu/`, Rest des Doppel-Kurses a3279f1), `eager-mendeleev-968394` (leer); `Buch` ist ein eigenes Repo – nicht anfassen · Plugin fisi 1.3.21 (Parallel arbeiten = Standard + Orchestrator/Archivieren; 1.3.20 übersprungen) im Konto web.de installieren (gmail erledigt 01.12., Prüfsummen 8464fe15/7e4ac85b = Soll), danach `tools/plugin/installiert.txt` im nächsten echten Commit nachziehen · M04-904 Längen-Gleichstand 79/79 (Bestand) bei Gelegenheit lösen · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
+
+## 01.12.2026 (348) - A43 M04-904 Längen-Gleichstand gelöst; Release v2.14.8 · A51 Nutzer-Regeln im Hook verankert (Plugin fisi 1.3.22) · A50 Restordner
+
+**Was:** M04-904 („Wie ist eine IPv4-Adresse aufgebaut?“): richtige Antwort und Distraktor „64 Bit … 0 bis 999“ je 79 Zeichen (Gleichstand
+= Tell). Nutzer-Entscheid per AskUserQuestion (Empfehlung gemessen): IPv6-Distraktor + „zu je 16 Bit“ (77 → 90, 1,14×) über
+`opt_ersatz.py`; Kurs 04 Z. 205f. „Gruppen zu je vier Hexadezimalziffern“ (= 16 Bit) – Kurs-Wortlaut selbst wäre 96 Zeichen = 1,22×
+(über 1,15). Release v2.14.8 (Nutzer-Entscheid). A51: Nutzer 01.12. „prüfe und messe und gebe emphelung bei sowas immer“, „stelle
+sicher das du bei fragen immer vorher gemessen und geprüft hast“, „und warum arbeitest du gerade nicht parallel? stelle sicher das die
+neuen regeln greifen“ – die Etappe war teilbar und wurde seriell begonnen. Danach zerlegt: Pool/Release in der Leitung, Regel-Verankerung
+als Unterchat `regeln-hook` im Worktree (Zweig `claude/regeln-hook-cc0c1d` 88a60c2, übernommen per `cherry-pick -n`): Hook `limits.ts`
+hängt jedem Nutzer-Prompt beider Konten die Zeile `[regeln]` an (Zerlegung vor dem 1. Schritt sichtbar · Rückfrage nur mit gemessener
+(Empfohlen)-Option), Skill fisi-lernapp Parallel Schritt 0 + „Rückfrage nie nackt“, Lehren in `regeln/messen.md` und `regeln/git.md`,
+Plugin 1.3.22. A50: beide Restordner gelöscht (nur leeres `neu/`, 0 Dateien, keine Junction). Zwischenstand Qualitätsrunden an den
+Nutzer: 8/8 Module gelesen und umgesetzt, 1488 gelesen = 1160 B + 291 Ä + 37 L, Pool 1451, Wichtigkeit 1451/1451.
+**Gemessen:** `opt_ersatz.py --zeige M04-904` [3] 90 1,14× · `pool_query.js laengen M04` Tell 2 → 1 (317 Ausnahme), poolweit 6 (alle
+Bestandsentscheide) · `suite.sh didaktik` 54/54 · `pool_laden.js --pruefe` POOL 1451 9 45 · `release.sh 2.14.8`: Bündel
+`index-ZNaLkk4p.js` trägt 2.14.8 (3×), 2.14.7 0× · Unterchat: `limits_probe.mjs` 24 ok, Gegenprobe 2/2 rot, `check.sh doku` grün ·
+voller `check.sh` siehe Commit.
+**Modell:** Opus 5.5 (Desktop, PC, Konto gmail, Orchestrator) · 5h 8 % → 19 % · 7T 49 % → 50 %.
+
+**Damit offen:** Plugin fisi 1.3.22 ([regeln]-Zeile im Hook) ausrollen: nach dem Merge `bash tools/werkzeug_release.sh` (+ `--pruefe` signiert), `.plugin` an den Nutzer, in BEIDEN Konten installieren, Prüfsummen gegen die Startausgabe, `tools/plugin/installiert.txt` im nächsten echten Commit; prüfen, dass jeder Nutzer-Prompt die Zeile `[regeln]` trägt · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)

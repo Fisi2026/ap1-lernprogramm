@@ -106,6 +106,24 @@ await h['session.measure'](dollar(SA, machStore()), mess(500, 99), id)
 const r = await h['tool.call'](dollar(SA, machStore()), { agentId: 'a1' }, async () => ({}))
 pruefe('H Hilfsagent ohne Zeile', r.context === undefined, JSON.stringify(r))
 
+// I: [regeln]-Zeile (Plugin 1.3.22, Lehren 01.12.2026) - jeder Prompt genau einmal, Werkzeugaufrufe nie, auch ohne Messwerte
+const { REGELN } = await import(ziel + '?v=' + n++)
+const NL = String.fromCharCode(10)
+const zaehle = (t) => t.split(REGELN).length - 1
+pruefe('I Wortlaut', typeof REGELN === 'string' && REGELN.startsWith('[regeln] ') && REGELN.includes('(Empfohlen)') && REGELN.includes('Orchestrator'), REGELN)
+pruefe('I kurz (<= 250 Zeichen, Kontextkosten je Prompt)', REGELN.length <= 250, REGELN.length)
+h = await lade()
+z = await schritt(h, dollar(SA, machStore()), 138, 50)
+pruefe('I Prompt traegt Zeile genau einmal', zaehle(z) === 1, z)
+pruefe('I limits bleibt erste Zeile', erste(z).startsWith('[limits] Kontext'), erste(z))
+await h['session.measure'](dollar(SA, machStore()), mess(300, 90), id)
+const t = await h['tool.call'](dollar(SA, machStore()), {}, async () => ({}))
+pruefe('I Werkzeugaufruf ohne Zeile', (t.context ?? []).join(NL).includes('[limits]') && !(t.context ?? []).join(NL).includes('[regeln]'), JSON.stringify(t))
+h = await lade()
+const ohne = { ...dollar(SA, machStore()), session: { usage: async () => { throw new Error('keine Messung') } } }
+z = (await h['prompt.submit'](ohne, { context: [] }, id)).context.join(NL)
+pruefe('I ohne Messwerte: Zeile kommt trotzdem', zaehle(z) === 1, z)
+
 if (fehler.length) {
   console.log(`[limits_probe] ${fehler.length} von ${faelle} Faellen falsch:`)
   for (const f of fehler) console.log('  - ' + f)

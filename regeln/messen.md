@@ -310,3 +310,15 @@ verwerfen statt mitteln.
 #   Messzeitpunkt annimmt, misst am Ende sich selbst.** Erst `console.log` des Istwerts, dann die
 #   Behauptung – und den Messpunkt an die Stelle setzen, an der der Zustand entsteht.
 #
+
+### 01.12.2026 – eine Rückfrage ohne gemessene Empfehlung ist eine halbe Rückfrage; die Erinnerung steht im Hook (Plugin fisi 1.3.22)
+⛔ **Beleg (Nutzer, 01.12.2026):** „prüfe und messe und gebe emphelung bei sowas immer“ und „stelle sicher das du bei fragen immer vorher
+gemessen und geprüft hast und dann eine emphelung geben kannst.“ Die Regel vom 10.10. (Empfehlung erst messen, oben) stand seitdem im Skill
+`fisi-lernapp` – und wurde trotzdem gebrochen: Rückfragen kamen als nackte Optionsliste. Eine Regel, die nur in der Doku steht, wird
+gebrochen (0b oben).
+►► **Regel:** Vor jeder `AskUserQuestion` mit Optionen wird gemessen und geprüft. Eine Option steht als „(Empfohlen)“ zuerst, ihre
+Beschreibung nennt den Beleg (Befehl oder Datei mit Ergebnis); die anderen nennen ihren Preis. Ohne gemessene Empfehlung keine Optionsfrage.
+Wortlaut im Skill `fisi-lernapp`, Block „Arbeitsweise“. **Verankert im Werkzeug:** der Hook `tools/plugin/fisi/hooks/limits.ts` hängt jedem
+Nutzer-Prompt beider Konten die Zeile `[regeln] …` an (Konstante `REGELN`, nur `prompt.submit`, ≤ 250 Zeichen); `tools/plugin/limits_probe.mjs`
+Fälle I prüft Wortlaut, Länge, genau einmal je Prompt, nie bei Werkzeugaufrufen, auch ohne Messwerte (Gegenprobe an einer Kopie: Zeile
+entfernt → I rot, Zeile in `tool.call` → I rot).

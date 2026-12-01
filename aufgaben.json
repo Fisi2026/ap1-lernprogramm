@@ -2,6 +2,18 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag.",
  "aufgaben": [
   {
+   "id": "A52",
+   "titel": "Plugin fisi 1.3.22 ([regeln]-Zeile im Hook) ausrollen: nach dem Merge `bash tools/werkzeug_release.sh` (+ `--pruefe` signiert), `.plugin` an den Nutzer, in BEIDEN Konten installieren, Prüfsummen gegen die Startausgabe, `tools/plugin/installiert.txt` im nächsten echten Commit; prüfen, dass jeder Nutzer-Prompt die Zeile `[regeln]` trägt",
+   "status": "offen",
+   "beleg": "BUILD_LOG 348"
+  },
+  {
+   "id": "A51",
+   "titel": "Nutzer-Regeln im Werkzeug verankern (01.12.): Zerlegung jeder Etappe vor dem 1. Schritt sichtbar · Rückfrage nur mit gemessener (Empfohlen)-Option – Hook `limits.ts` ([regeln]-Zeile), Skill fisi-lernapp, Lehren in `regeln/messen.md` + `regeln/git.md`, Plugin 1.3.22",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 348 (Unterchat regeln-hook, Zweig claude/regeln-hook-cc0c1d 88a60c2 per cherry-pick -n; limits_probe 24 ok, Gegenprobe 2/2 rot)"
+  },
+  {
    "id": "A49",
    "titel": "Orchestrator-Regel (nur die Hauptsitzung startet Sitzungen) und Archivieren fertiger Unterchats in beiden Konten verankern (Skill fisi-lernapp, Verweis agenten-orchestrierung, regeln/git.md), Plugin 1.3.21",
    "status": "erledigt",
@@ -22,14 +34,14 @@
   {
    "id": "A50",
    "titel": "Restordner unter `.claude/worktrees/` ohne registrierten Worktree prüfen und mit dem Nutzer löschen: `jolly-ellis-63918b` (nur `neu/`, Rest des Doppel-Kurses a3279f1), `eager-mendeleev-968394` (leer); `Buch` ist ein eigenes Repo – nicht anfassen",
-   "status": "offen",
-   "beleg": "BUILD_LOG 347"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 348 (Nutzer-Freigabe 01.12.; beide Ordner nur leeres `neu/`, 0 Dateien, keine Junction – gelöscht)"
   },
   {
    "id": "A46",
    "titel": "Plugin fisi 1.3.21 (Parallel arbeiten = Standard + Orchestrator/Archivieren; 1.3.20 übersprungen) im Konto web.de installieren (gmail erledigt 01.12., Prüfsummen 8464fe15/7e4ac85b = Soll), danach `tools/plugin/installiert.txt` im nächsten echten Commit nachziehen",
-   "status": "offen",
-   "beleg": "BUILD_LOG 346, 347"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 346, 347, 348 (gmail 1.3.21 installiert; web.de bekommt direkt 1.3.22 – weiter in A52)"
   },
   {
    "id": "A45",
@@ -58,8 +70,8 @@
   {
    "id": "A43",
    "titel": "M04-904 Längen-Gleichstand 79/79 (Bestand) bei Gelegenheit lösen",
-   "status": "offen",
-   "beleg": "BUILD_LOG 342"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 348, v2.14.8 (Option 3 IPv6 „… zu je 16 Bit“ 77 → 90 Zeichen = 1,14×; `laengen M04` Tell nur noch 317)"
   },
   {
    "id": "A39",

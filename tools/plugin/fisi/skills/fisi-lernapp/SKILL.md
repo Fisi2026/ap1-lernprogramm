@@ -61,6 +61,8 @@ lokale Änderungen nicht verwerfen, sondern fragen (Stash + `--ff-only`).
 - Der Hook des Plugins hängt jeder Nachricht eine Zeile `[limits] Kontext … · 5h … · 7T …` an. Dem Nutzer
   zeige ich die Werte NUR bei einer Zeile `[limits] SCHWELLE …` – und tue, was sie sagt. Eine eigene
   Grenze des Nutzers für die Sitzung gilt zusätzlich.
+- Jeder Nutzer-Prompt trägt dazu die Zeile `[regeln] …` (seit 1.3.22): sie erinnert an „Parallel arbeiten = Standard“ und
+  „Rückfrage nur mit gemessener Empfehlung“ (Block „Arbeitsweise“) – befolgen, nicht dem Nutzer zeigen.
 - Kommt keine `[limits]`-Zeile: Notfall `python3 tools/wache.py start --konto <k>` (Schätzung, `--help`)
   und den Plugin-Stand prüfen (`bash tools/plugin/soll.sh <konto>`).
 
@@ -176,6 +178,10 @@ und „Semgrep“; nur Squash. Ein direkter Push auf main scheitert („required
 - **Belege ohne eigenen Push:** CI-/Live-Nachweise kommen in den nächsten echten Commit, nie als eigener Doku-Push.
 - **Parallel arbeiten = Standard (Nutzer-Entscheid 01.12.2026, Wortlaut `regeln/git.md`) – ohne dass der Nutzer es sagt.
   Zerlegen und Starten macht NUR der Orchestrator (Block „Orchestrator“ unten):**
+  0. **Zerlegung VOR dem ersten Arbeitsschritt, sichtbar** (geschärft 01.12.2026, `regeln/git.md`): bevor der Orchestrator in
+     einer Etappe die erste Datei ändert oder den ersten Fix beginnt, schreibt er dem Nutzer EINEN Satz – welche Teile jetzt
+     parallel als Sitzung starten und welchen er selbst macht, oder warum die Etappe nicht teilbar ist (Dateien nennen). Ohne
+     diesen Satz kein Arbeitsschritt. Der Hook erinnert in jedem Prompt daran (`[regeln]`-Zeile).
   1. Der Orchestrator zerlegt jede Etappe in unabhängige Teile mit getrennten Dateien (z. B. Pool-Änderungen ↔
      Kursdatei/Spickzettel ↔ Werkzeug/Doku).
   2. Er startet jeden abtrennbaren Teil SOFORT als eigene Sitzung: `start_session` mit `initiation: user_asked`,
@@ -185,7 +191,7 @@ und „Semgrep“; nur Squash. Ein direkter Push auf main scheitert („required
      und fährt EIN volles `check.sh`, EINEN Commit über `gitc.sh`, EINEN Push.
   4. Gemeinsame Dateien (`BUILD_LOG.md`, `aufgaben.json`, `pool/*.json`) schreibt nur die Leitung.
   5. Jeder Brief an eine Folgesitzung gibt diese Regel und die Orchestrator-Regel weiter.
-  Nicht fragen, nicht ankündigen. Ausnahme nur: die Etappe ist nicht teilbar – das in einem Satz begründen.
+  Nicht um Erlaubnis fragen – nur der Satz aus Schritt 0. Ausnahme nur: die Etappe ist nicht teilbar – das in diesem Satz begründen.
   Sitzungen sind keine Subagenten: Subagenten regelt `fisi:agenten-orchestrierung`.
 - **Orchestrator – nur er startet Sitzungen (Nutzer-Entscheid 01.12.2026, Wortlaut `regeln/git.md`):**
   1. Orchestrator ist die Sitzung, mit der der Nutzer spricht. Nur sie startet Sitzungen, teilt die Arbeit auf und stimmt
@@ -296,6 +302,11 @@ steht – auch was bewusst nicht getan wurde –, ist verloren.
 - **Jede Empfehlung ist gemessen und geprüft, bevor sie fällt** – auch jedes „(Empfohlen)“ in einer
   Rückfrage. Sie nennt den Befehl oder die Datei, auf der sie steht. Was dafür nicht gemessen ist,
   wird erst gemessen; geht das nicht, steht „angenommen“ dabei und keine Empfehlung.
+- **Rückfrage nie nackt (Nutzer 01.12.2026: „prüfe und messe und gebe emphelung bei sowas immer“, Wortlaut
+  `regeln/messen.md`):** vor jeder `AskUserQuestion` mit Optionen erst messen und prüfen (Befehl, Datei, Probe). Eine Option
+  steht als „(Empfohlen)“ an erster Stelle, ihre Beschreibung nennt den Beleg (Befehl oder Datei mit Ergebnis); die anderen
+  nennen ihren Preis. Eine Optionsliste ohne gemessene Empfehlung wird nicht gestellt – erst messen. Der Hook erinnert in
+  jedem Prompt daran (`[regeln]`-Zeile).
 - **Ist der beste Weg versperrt, fragen statt ausweichen:** die Sperre messen, die Alternativen mit
   ihrem Preis nennen, den Nutzer wählen lassen. Ein ungewähltes Ausweichen ist seine Entscheidung,
   von mir getroffen.
