@@ -140,6 +140,83 @@ Spalten: E1/E2 = Ebel AP1/AP2 · V = Vorschlag (B behalten, Ä ändern, L lösch
 | M07-302 | 3 | 2 | – | – | Ä | T1-07.01 Servicevertrag/SLA | **Fehlerklasse 1 bestätigt:** Merke „Fällt die Verfügbarkeit unter 99,5 %, hat der Kunde Anspruch auf Kompensation“ ohne vereinbarte Pönale → „sofern eine Pönale vereinbart ist“; erklaerungLang „Garantie: SLA“ gegen Kurs-Begriff Garantie (freiwillige Herstellerzusage) → „Zusage“ |
 | M07-303 | 3 | 1 | – | – | Ä | T1-07.06 Falschlieferung | Einordnung vertretbar (anderes Produkt). Merke „schwerwiegender als Schlechtleistung“ – Rechtsfolgen gleich (Nacherfüllung zuerst, Kurs 7.1) → streichen; „zurückweisen und … Rücktritt verlangen“ ohne Nachfrist gegen Rangfolge Kurs 7.1 → „nach erfolgloser Nachfrist“; „Klienten-PCs“ → „Client-PCs“ |
 | M07-304 | 3 | 2 | – | – | Ä | T1-07.01 Mängelrechte | Lücken richtig. Tippfehler im Verweis „Mängelansprücheen“ |
+| M07-305 | 3 | 2 | – | – | B | T1-07.06 konkludente Abnahme | sauber |
+| M07-306 | 3 | 2 | – | – | Ä | T1-07.06 Abnahmefolgen | **Fehlerklasse 7:** Paar 5 „Die Rechte daraus gehen verloren“ und erklaerungLang „verliert die Rechte daraus“ – Schadensersatz bleibt → „Nacherfüllung, Minderung und Rücktritt“ |
+| M07-307 | 3 | 2 | – | – | Ä | T1-07.06 Gefahrenübergang | **Neue Fehlerklasse 11 (falsche Paragrafenangabe):** „AUTOMATISCH mit der Abnahme verbunden (§ 640 BGB)“ und Verweis „(§ 640 BGB)“ – den Gefahrübergang beim Werkvertrag regelt **§ 644 BGB**. Musterlösung „hat er es zu verschulden, wenn … Wasserschaden …, muss er einen neuen beschaffen“ vermischt Gefahrtragung (zufälliger Untergang, ohne Verschulden) mit Haftung → „geht das Werk vor der Abnahme ohne Verschulden unter, muss er neu leisten“ |
+| M07-308 | 3 | 2 | – | – | Ä | T1-07.01 SLA | 744 h × 1 % = 7,44 h, Distraktoren 14,88/3,72/1,86 nachgerechnet. Fehlerklasse 1 schwach: Fragetext setzt Service-Credits als vereinbart voraus → „ohne dass die vereinbarten Service-Credits fällig werden“ |
+| M07-309 | 3 | 2 | – | – | Ä | T1-07.01 SLA | **Fehlerklasse 5:** Zahlenlücken „Reaktionszeit ___ Stunden“ (2/1/8/24) und „Lösungszeit ___ Stunden“ (24/72/4/1) – jeder Wert kann vertraglich vereinbart sein, eindeutig sind nur die Lücken 3/4 (kürzer/länger). **Fehlerklasse 4:** erklaerungLang „4 Stunden für Critical und 24 Stunden für Standard“ gegen Kurs 7.1 (4 h = Standard-Tickets) → Zahlenlücken streichen oder als Kursbeispiel kennzeichnen |
+| M07-310 | 3 | 2 | – | – | Ä | T1-07.01 Service-Credits/Pönale | **Fehlerklasse 1 bestätigt:** Merke „Zusätzlich kann Schadensersatz geltend gemacht werden“ pauschal – hängt vom Vertrag ab (Credits oft als abschließende Regelung); „automatisch fällig“ nur, weil vereinbart (Kurs 7.1: Pönale muss ausdrücklich vereinbart sein) → beides so formulieren. 10 % von 5.000 € = 500 € stimmt |
+| M07-311 | 3 | 2 | – | – | B | T1-07.04 Mehrlinie | Abgrenzung Matrix gut, sauber |
+| M07-312 | 3 | 2 | – | – | B | T1-07.04 Organisationsformen | Sparten stehen nicht in Kurs 7.4 (AP2 WiSo Z. 2706 ff.), Rest sauber |
+| M07-313 | 3 | 1 | – | – | Ä | T1-07.07 Nachkalkulation | 63.000/60.000 = 105 % nachgerechnet. **Fehlerklasse 2 bestätigt:** „Nachkalkulationsquote“ (Frage, Verweis) → Kostenerreichungsgrad (Kurs 7.7) |
+| M07-314 | 3 | 1 | – | – | Ä | T1-07.07 Nachkalkulation | 34.000 − 6.000 + 2.000 = 30.000, 75 % nachgerechnet. **Fehlerklasse 2** wie 313. Sachlich schief: „Kosteneinsparungen“ von den Ist-Kosten einer Zwischenabrechnung abziehen – Einsparungen stecken normalerweise schon im Ist → Fall eindeutig fassen (z. B. „noch nicht angefallene Restarbeiten von 6.000 € entfallen durch Automatisierung“) |
+| M07-401 | 3 | 1 | – | – | B | T1-07.01 Vertragsbestandteile | sauber |
+| M07-402 | 3 | 2 | – | – | B | T1-07.04 Vollmachten | § 49 II / § 54 II HGB richtig wiedergegeben, sauber |
+| M07-403 | 3 | 2 | – | – | B | T1-07.04 Prokura | § 49 Abs. 2 HGB, schwebend unwirksam/Genehmigung richtig, sauber |
+| M07-404 | 3 | 1 | – | – | Ä | T1-07.04 Artvollmacht | Begriff richtig. Fall unstimmig: „Gerolzhofener **Bürobedarf** GmbH“ bestellt **Rohstahl** → Branche oder Ware angleichen |
+| M07-405 | 3 | 2 | – | – | Ä | T1-07.04 Handlungsvollmacht | § 54 II HGB richtig. **Bestand widerspricht sich:** Schritt-2-Lösung „**Nur** mit einer ausdrücklichen besonderen Befugnis“ – M07-403 sagt selbst, die nachträgliche Genehmigung macht das Geschäft wirksam (§ 177 BGB) → „mit besonderer Befugnis oder nachträglicher ausdrücklicher Genehmigung“ |
+| M07-406 | 2 | 2 | – | – | B | T1-07.04 Prokura | § 15 Abs. 1, § 53 HGB richtig, sauber; Tiefe eher AP2 |
+| M07-407 | 3 | 2 | – | – | B | T1-07.04 Vollmachten | Erwerb vs. Veräußerung sauber getrennt |
+| M07-408 | 3 | 2 | – | – | B | T1-07.04 Zeichnung ppa. | wie Kurs 7.4, sauber |
+| M07-409 | 3 | 2 | – | – | Ä | T1-07.04 Artvollmacht | Inhalt richtig (§ 54 Abs. 3 HGB). **Pflichtbegriff 3** sind ganze Sätze („Inhaber beziehungsweise bei der GmbH der Geschäftsführer“, „durch einen selbst Bevollmächtigten“) – eine richtige Antwort „der Geschäftsführer“ trifft sie nicht → auf Inhaber / Geschäftsführer / Bevollmächtigt kürzen |
+| M07-410 | 3 | 2 | – | – | B | T1-07.04 Stabsstelle | Bild gerendert (Browser): Stab gestrichelt rechts neben GF; Zone Recht & Controlling (500/20) deckt sich mit dem Rechteck, sauber |
+| M07-411 | 3 | 2 | – | – | B | T1-07.04 Mehrlinie | Bild gerendert: M. hat zwei einlaufende Linien, K. eine; Zonen = Rechtecke, sauber |
+| M07-412 | 3 | 2 | – | – | B | T1-07.04 Leitungssysteme | Kreuztabelle eindeutig, sauber |
+| M07-413 | 3 | 1 | – | – | B | T1-07.04 Organigramm | Aufsichtsrat GmbH (§ 52 GmbHG, DrittelbG ab 500) richtig, sauber |
+| M07-414 | 3 | 2 | – | – | B | T1-07.04 Mehrlinie | sauber |
+| M07-415 | 3 | 2 | – | – | B | T1-07.04 Aufbau/Ablauf | sauber |
+| M07-416 | 3 | 2 | – | – | B | T1-07.04 Aufbau/Ablauf | sauber |
+| M07-417 | 3 | 1 | – | – | B | T1-07.04 Hebel Aufbauorganisation | wie Kurs 7.4 „Vertretungsregeln“, sauber |
+| M07-418 | 3 | 2 | – | – | B | T1-07.04 Aufbau/Ablauf | Lücke 2 akzeptiert auch „Stellenplan“ (keine Grafik) – vertretbar, sauber |
+| M07-441 | 3 | 2 | – | – | Ä | T1-07.06 Abnahmeprozess | **Bestand widerspricht sich selbst:** Schritt 5 „Gefahrenübergang“ kommt NACH der Nachbesserung, die eigene Erklärung sagt „Bei Unterschrift gehen die Gefahren über“ (Schritt 3); „gehen … Verjährungsfrist … auf Auftraggeber über“ ist sinnlos → Schritt 5 ersetzen (z. B. „Nachprüfung und Abnahme der Nachbesserung“) |
+| M07-442 | 3 | 1 | – | – | B | T1-07.05 Change-Prozess | fünf Phasen wie Kurs 7.5, sauber |
+| M07-461 | 3 | 2 | – | – | Ä | T1-07.01 SLA | Lücken eindeutig. **Verweisziel ohne Begriff:** RTO/RPO stehen nicht in Kurs 7.1 → Verweis auf die Kursstelle mit RTO/RPO (vorher grep über die Kursdateien) oder Kurs 7.1 ergänzen |
+| M07-488 | 3 | 1 | – | – | Ä | T1-07.04 Organigramm | Bild gerendert: GF → Vertriebsleiter → Innendienst/Außendienst → …, Lösung eindeutig. distraktorErklaerung zu Option „Buchhalter“ spricht von „Auftragsbearbeitung“ (passt nicht, Buchhalter fehlt im Bild); Satzbau Fragetext → angleichen |
+| M07-536 | 3 | 2 | – | – | B | T1-07.01 SLA-Rechnung | Formeln nachgerechnet (8.760 h × Ausfall %), sauber |
+| M07-537 | 3 | 1 | – | – | Ä | T1-07.07 Nachkalkulation | Rechnung richtig (ist ≥ 65 > soll ≤ 60). erklaerungKurz „Überschreitungen werden **oft** mit Zuschlag (1,5×) berechnet“ – unbelegte Verallgemeinerung; Abrechnung an den Kunden ≠ Nachkalkulation (Kurs 7.7: interner Ist-Soll-Vergleich) → Begriffe trennen; Tippfehler „Istunden“ |
+| M07-543 | 3 | 2 | – | – | B | T1-07.01 SLA-Rechnung | 43.200 min × Ausfall % nachgerechnet, sauber |
+| M07-601 | 3 | 0 | – | – | Ä | T1-07.03 Onsite/Remote | Inhalt richtig. distraktorErklaerungen 2/3 „Ohne ‚immer‘ gleich formuliert; bleibt falsch …“ sind Bearbeitungsnotizen, keine Erklärungen → neu schreiben; Firmenname „Uetersen Bueroservice“ (ue statt ü, ohne Rechtsform) prüfen |
+| M07-602 | 3 | 0 | – | – | Ä | T1-07.07 Nachfolgeaufträge | **Fehlerklasse 5 (mehrdeutig):** „Nachfolgeauftrag = wiederkehrende Wartung, Betrieb, Support“ vs. „Wartungsvertrag = Leistungspaket mit SLA“ – Kurs 7.7 führt Wartungsverträge als eine Form von Nachfolgeaufträgen → Paar „Nachfolgeauftrag“ ersetzen (z. B. „Upgrades und Erweiterungen“) |
+| M07-603 | 3 | 2 | – | – | B | T1-07.01 Wartungsvertrag | Lücken eindeutig, sauber |
+| M07-604 | 3 | 2 | – | – | Ä | T1-07.07 Wartungsvertrag | 50 × 40–60 = 2.000–3.000 €/Monat, × 60 Monate = 120.000–180.000 € nachgerechnet. **Pflichtbegriff 4** „präventive Wartung/quartalsweise“: eine kursgetreue Antwort (Kurs 7.7: „24/7-Monitoring und Notfall-Support“) trifft ihn nicht → in die Kür, „Monitoring“ in Pflicht 1 oder 2 aufnehmen. Thema „Onsite/Remote & Nachfolgeaufträge“ – Onsite/Remote kommt nicht vor (wie 016) → „Soll-Ist & Nachkalkulation“/Nachfolgeaufträge |
+| M07-605 | 3 | 0 | – | – | Ä | T1-07.02 Zielbeziehungen | **Fehlerklasse 5 (mehrdeutig):** Fragetext nennt nur „Gewinn +15 %“, die Lösung setzt „höhere Produktion“ voraus; erklaerungLang selbst: „konkurrierend, WENN Wachstum durch höhere Produktion“ – damit ist Option 4 („ohne Detailinformationen nicht bestimmbar“) vertretbar → Fragetext ergänzen („Gewinnsteigerung über höhere Produktionsmenge“) oder Option 4 ersetzen; Distraktorerklärung 4 („lässt sich oft analysieren“) dann neu |
+| M07-606 | 3 | 0 | – | – | B | T1-07.02 Vision/Mission/Leitbild | trennt Vision, Mission, Leitbild (Werte) wie Kurs 7.2 – Nachscan-Treffer der Klasse 8 ist ein Fehlalarm (nur Aufzählung „Vision, Mission, Leitbild“, jede Ebene eigenes Paar); Ziel-Beispiel „100 % Mitarbeiter-Zufriedenheit“ unrealistisch, kein Fehler; sauber |
+| M07-607 | 3 | 0 | – | – | B | T1-07.02 3-Säulen-Modell | Lücken 1/2/3 = ökonomisch/ökologisch/sozial durch Klammerbeispiele eindeutig, wie Kurs-Merksatz 7.2; „Gesellschaftliches“ klein schreiben (Kleinigkeit), sauber |
+| M07-608 | 3 | 0 | – | – | Ä | T1-07.02 Leitbild | **Fehlerklasse 8 bestätigt:** Fragetext „Leitbild, das Vision, Mission … integriert“ und Musterlösung „Leitbild: ‚… (Mission) … (Leitbild) … (Vision)‘“ machen Vision/Mission zu Teilen des Leitbilds – Kurs 7.2 trennt die drei Ebenen → „Formulieren Sie Mission, Vision und Leitbild …“. ebenso erklaerungKurz „Leitbild verbindet Mission, Vision …“ und erklaerungLang „Ein gutes Leitbild ist kohärent: Mission konkret, Vision inspirierend“ → als drei Ebenen formulieren. erklaerungLang „hier ökologisch (CO2)“ – Musterlösung nennt Energie/Wasser, kein CO2 → angleichen |
+| M07-700 | 3 | 2 | – | – | Ä | T1-07.06 Abnahme | Lösung 0/1/2 richtig. **Veraltetes Zitat:** erklaerungLang „Warum ‚Ein Abnahmeprotokoll ist rechtlich bedeutungslos und …‘ nicht stimmt“ – diese Option gibt es nicht mehr (Option 6: „ersetzt den Werkvertrag und regelt allein die Vergütung“) → Absatz an Option 6 anpassen |
+| M07-701 | 3 | 2 | – | – | B | T1-07.04 Organigramm | SVG an den Koordinaten nachgemessen (nicht gerendert): 1 oben (GL), 2 seitlich gestrichelt (Stab, 2× stroke-dasharray), 3 links unter der Querlinie neben „Abt. Fertigung“, 4 unter 3 – eindeutig; Distraktoren Externer Dienstleister/Kunde gut; sauber |
+| M07-702 | 3 | 0 | – | – | B | T1-07.01 Mängelrüge § 377 HGB | Reihenfolge prüfen → rügen → Nacherfüllung → Frist → Rücktritt/Minderung/SE wie Kurs 7.1; Schritte 3/4 fallen praktisch zusammen (Nacherfüllung „unter Fristsetzung“), Reihenfolge trotzdem eindeutig; sauber |
+| M07-703 | 3 | 2 | – | – | Ä | T1-07.01 SLA | Lösung 0/1/3/4 richtig, Pönale als vereinbarter SLA-Inhalt (Fehlerklasse 1 nicht). **Veraltetes Zitat:** erklaerungLang „Private Kontaktdaten von Mitarbeitern haben dort ebenfalls nichts zu suchen“ – keine solche Option (Option 6: Server übereignen) → Satz auf Eigentumsübergang umschreiben |
+| M07-704 | 3 | 0 | – | – | B | T1-07.02 Leitbild/Ziele | sauber |
+| M07-705 | 3 | 1 | – | – | B | T1-07.01 Mängelrechte Werkvertrag | Vorrang Nacherfüllung, Kosten beim Auftragnehmer (§ 635 Abs. 2 BGB) richtig, sauber |
+| M07-706 | 3 | 2 | – | – | B | T1-07.04 Aufbauorganisation/Vollmachten | sauber |
+| M07-707 | 3 | 2 | – | – | B | T1-07.04 Matrixorganisation | sauber |
+| M07-708 | 3 | 2 | – | – | B | T1-07.04 Matrixorganisation | sauber |
+| M07-709 | 3 | 2 | – | – | B | T1-07.04 Mehrlinie/Matrix | Frage richtig (Literatur: Mehrlinie = mehrere Fachvorgesetzte derselben Dimension, Matrix = Funktion × Projekt). **Kurs widerspricht:** 7.4 Mehrliniensystem „Merkmal: … (z. B. Fachverantwortlicher und Projektleiter)“ und Selbsttest 1 „Mehrlinien oder Matrix“ – nach Kurs wäre Distraktor „Mehrlinie“ vertretbar → **Kurs 7.4 angleichen**, nicht die Frage (neue Fehlerklasse 12; Nummer 11 ist in der Leitung schon § 640/644) |
+| M07-710 | 2 | 0 | – | – | B | T1-07.04 Prokura | §§ 48 Abs. 1, 52, 53 HGB richtig (deklaratorisch), sauber; Erteilung/Übertragbarkeit geht über Kurs 7.4 hinaus |
+| M07-711 | 2 | 0 | – | – | B | T1-07.04 Prokura Umfang | § 49 Abs. 2 HGB wie Kurs 7.4 („Grundstücksveräußerung nur mit besonderer Befugnis“), schwebende Unwirksamkeit richtig, sauber |
+| M07-712 | 2 | 0 | – | – | B | T1-07.04 Prokura | sauber; Übertragbarkeit/deklaratorische Eintragung nicht im Kurs 7.4 |
+| M07-713 | 2 | 0 | – | – | B | T1-07.04 Handlungsvollmacht | § 54 Abs. 1 HGB richtig; „Spezialvollmacht“ = Kurs „Einzelvollmacht“ (Synonym), sauber |
+| M07-714 | 1 | 0 | – | – | B | T1-07.04 Handlungsvollmacht | vier Ausnahmen § 54 Abs. 2 HGB richtig; Detailwissen, das Kurs 7.4 nicht nennt → E1 1 |
+| M07-715 | 3 | 0 | – | – | B | T1-07.04 Prokura/Handlungsvollmacht | Abgrenzung Umfang/Eintragung/Zeichnung (ppa./i. V.) wie Kurs 7.4, sauber |
+| M07-716 | 3 | 0 | – | – | B | T1-07.01 Mietvertrag | § 535 BGB, Leasing-Abgrenzung wie Kurs 7.1, sauber |
+| M07-717 | 3 | 0 | – | – | B | T1-07.01 Mietvertrag | Erhaltungspflicht des Vermieters wie Kurs 7.1, sauber |
+| M07-718 | 3 | 0 | – | – | B | T1-07.01 Miete/Mietkauf/Leasing | sauber („KaufOPTION“ Schreibweise, Kleinigkeit) |
+| M07-750 | 3 | 2 | – | – | B | T1-07.01 SLA-Gestaltung | 99 % Jahr = 87,6 h ≈ 3,65 Tage nachgerechnet; Service Credits als vereinbarte Klausel (Fehlerklasse 1 nicht); erklaerungLang ohne Aufzählungspunkte (Form), sauber |
+| M07-760 | 3 | 1 | – | – | B | T1-07.07 Soll-Ist | Formeln istk−sollk und s1/sollk×100 = Kostenabweichung wie Kurs 7.7; negative Werte möglich und im Merke erklärt, sauber |
+| M07-770 | 3 | 2 | – | – | B | T1-07.01 Dienstvertrag + SLA | „ggf. Pönalen“ – Fehlerklasse 1 nicht, sauber |
+| M07-771 | 3 | 2 | – | – | B | T1-07.01 Vertragsart + SLA | „können vertraglich vereinbart werden“ wie Kurs 7.1 (Pönale ersetzt die Vertragsart nicht), sauber |
+| M07-921 | 3 | 1 | – | – | Ä | T1-07.07 Nachkalkulation | 55.000 − 50.000 = 5.000, 55.000/50.000 = 110 % nachgerechnet. **Fehlerklasse 2 bestätigt:** „Nachkalkulationsquote“ in Fragetext, Zeile 4 und beiden Erklärungen → „Kostenerreichungsgrad“ (Kurs 7.7). „über 100 % = teurer als geplant“ – Fehlerklasse 3 nicht |
+| M07-922 | 3 | 1 | – | – | Ä | T1-07.07 Nachkalkulation | 63.000 − 60.000 = 3.000, 63.000/60.000 = 105 % nachgerechnet. **Fehlerklasse 2 bestätigt** (Frage, Zeile 4, Erklärungen) → „Kostenerreichungsgrad“; „über 100 % = Budgetüberschreitung“ – Fehlerklasse 3 nicht |
+| M07-930 | 3 | 2 | – | – | B | T1-07.01 SLA | 99,9 % = 8,76 h ≈ 8 h 46 min, 99,99 % = 52,6 min ≈ 53 min nachgerechnet, sauber |
+| M07-931 | 3 | 0 | – | – | B | T1-07.01 Vertragsarten | Kreuztabelle eindeutig, sauber |
+| M07-932 | 3 | 2 | – | – | B | T1-07.01 SLA | sauber (freitext: Lücken 2/3 ohne Plural-Varianten, Kleinigkeit) |
+| M07-933 | 3 | 0 | – | – | Ä | T1-07.01 Mängelrüge | Rangfolge richtig. **Fachlich angreifbar:** „erkennbarer Transportschaden“ beim beidseitigen Handelskauf – beim Versendungskauf geht die Gefahr mit Übergabe an den Transporteur über (§ 447 BGB), dann ist der Transportschaden kein Mangel bei Gefahrübergang → Klammer streichen („3 Geräte sichtbar beschädigt geliefert“) oder „mit eigenem Fahrzeug geliefert“ |
+| M07-940 | 3 | 1 | – | – | B | T1-07.07 Soll-Ist | 800/−200/0, Summen 11.000/11.600/600 nachgerechnet, sauber |
+| M07-941 | 3 | 1 | – | – | B | T1-07.07 Abweichungsanalyse | 1.500 €, 1.500/20.000 = 7,5 % nachgerechnet; „Abweichungsquote“ = Kurs „Kostenabweichung“, Formel im Fragetext, sauber |
+| M07-942 | 3 | 1 | – | – | B | T1-07.07 Nachkalkulation | 7.500 + 3.200 + 1.300 = 12.000, 15.000 − 12.000 = 3.000 nachgerechnet, sauber |
+| M07-950 | 3 | 2 | – | – | Ä | T1-07.03 Ticketsystem | Zuordnung eindeutig (Quadranten 0–3 nachgeprüft). **Verweis zeigt ins Leere:** „Abschnitt 7.1 – … Ticket-Priorisierung (Auswirkung × Dringlichkeit)“ – M07 nennt die Prioritätsmatrix nicht (`grep -i Dringlichkeit 07_…md` 0 Treffer), sie steht in `01_…md` Z. 456–500 → Verweis auf Modul 01 (Incident-Priorität) |
+| M07-960 | 3 | 0 | – | – | B | T1-07.01 Vertragsarten | SVG-Texte nachgemessen (1 § 631, 2 § 611, 3 § 433, nicht gerendert), Extra Mietvertrag, sauber |
 <!-- BEWERTUNG-ENDE -->
 
 ## Stand Teil 1 (22 Fragen)
@@ -180,3 +257,25 @@ Spalten: E1/E2 = Ebel AP1/AP2 · V = Vorschlag (B behalten, Ä ändern, L lösch
   8. **neu:** Vision als Teil des Leitbilds (**116**) gegen Kurs 7.2 (Mission/Vision/Leitbild getrennt) – poolweit `Leitbild.{0,80}Vision|Vision.{0,80}Leitbild` scannen.
   9. **neu:** Personentypen „vier“ bzw. „Promotor (Unterstützer)“ gegen Kurs 7.5 (fünf Typen) und erfundene Rogers-Prozente (**204, 222**) – poolweit `Rogers|vier Typen|Promotor \(Unterst` scannen.
   10. **neu (Kandidat):** Verzug ↔ Mängelrecht vermischt („Nacherfüllung“ beim Verzug, Rücktritt ohne Nachfrist: **118, 303**) – Teil 2b2 mitlesen.
+
+## Stand Teil 2b2-A + poolweiter Nachscan (01.12.2026, gmail, Opus)
+
+- **Block A gelesen (Index 102–139, M07-305 … M07-603, 38 Fragen): 22 B, 16 Ä, 0 L.** Bilder 410, 411, 488 im Browser gerendert, Hotspot-Zonen gegen die Rechtecke geprüft.
+  Gesamt **140 von 179: 97 B, 43 Ä, 0 L**. Block B (Index 140–178, M07-604 … M07-960) liest eine Nebensitzung nach `_to_delete/helfer/m07_rows_2b2_b.txt`.
+- **Neu:** Fehlerklasse 11 – falsche Paragrafenangabe „Gefahrübergang § 640 BGB“ (richtig § 644 BGB): **307**. Bestand widerspricht sich: **405** („nur“ mit vorheriger Befugnis) gegen **403** (nachträgliche Genehmigung), **441** (Gefahrübergang als Schritt nach der Nachbesserung).
+- **Poolweiter Nachscan** (`_to_delete/helfer/scan.js`, `pool_laden.js`, `JSON.stringify` je Frage, alle Module):
+  1. SLA → Kompensation: 007, 101, 302, 308, 310, 603 (603 sauber: Credits dort ausdrücklich vereinbart).
+  2. Nachkalkulationsquote: 012, 313, 314, 921, 922 – nur M07.
+  3. > 100 % = Verlust: nur 010 (plus Kurs 7.7 Z. 1044/1052).
+  6. Gewährleistung zwingend: 002, 105, 106; **M03-904** ist Fehlalarm (Thunderbolt „zwingend vor“).
+  7. § 640 Abs. 3 pauschal: 202, 217, 223, 306; 107 und 220 sind Fehlalarme (präzise Formulierung).
+  8. Vision im Leitbild: 116, 606, 608 (606/608 in Block B).
+  9. Rogers/vier Typen: 204, 222.
+  10. Verzug ↔ Nacherfüllung: 053, 118, 209, 213 – 053/209/213 sind Fehlalarme (Abgrenzung korrekt), echt nur 118 (+ 303 über „Rücktritt ohne Nachfrist“).
+  11. Gefahr § 640: nur 307.
+  - RTO/RPO steht nur in `06_IT-Sicherheit_und_Datenschutz.md` → Verweis von **461** dorthin oder Kurs 7.1 ergänzen.
+
+## Stand Teil 2b2-B – alle 179 gelesen (01.12.2026)
+
+- **Block B (Index 140–178, M07-604 … M07-960, 39 Fragen): 30 B, 9 Ä, 0 L**, gelesen in der Nebensitzung „M07 Befund Block B“; Zeilen unverändert übernommen, IDs gegen den Dump geprüft (39/39).
+- **Gesamt: 179 von 179 gelesen – 127 B, 52 Ä, 0 L.** Neue Einzelbefunde aus B: veraltete Zitate auf entfernte Optionen (700, 703), § 447 BGB beim Transportschaden (933), Verweis 950 auf eine Prioritätsmatrix, die M07 nicht führt.
