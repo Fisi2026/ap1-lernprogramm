@@ -359,10 +359,10 @@
       "L1 soll nicht weitersuchen, wenn Spezialwissen (hier SSO) nötig ist – dann wird eskaliert.",
       "",
       "Häufig bedeutet nicht 'einfach' – SSO-Probleme erfordern spezialisiertes Wissen.",
-      "Nach 10 Minuten liegt die Eskalation im üblichen Fenster von 15–30 Minuten; 2 Stunden wären unnötige Verzögerung."
+      "Zwei Stunden Eigenarbeit sind keine Voraussetzung: Die 15–30 Minuten sind nur ein Richtwert. Hier greift das zweite Kriterium – SSO geht über das L1-Basiswissen hinaus –, deshalb ist die Eskalation schon nach 10 Minuten gerechtfertigt."
     ],
-    "erklaerungKurz": "Eskalation zu L2 ist sinnvoll, wenn das Problem über L1-Standard-Troubleshooting hinausgeht. Nach 15–30 Minuten ohne Lösung wird eskaliert.",
-    "erklaerungLang": "Support-Level-Management verhindert, dass Tickets liegen bleiben.\n• L1 (First-Level) löst Standardprobleme: Passwort, Verbindung, Neustart.\n• Komplexes wie eine SSO-Integration (Single Sign-On) gehört zu L2.\n• 15–30-Minuten-Regel: Löst L1 das Problem in dieser Zeit nicht, wird eskaliert.\nMerke: So kommen kritische Tickets schnell zum richtigen Experten.",
+    "erklaerungKurz": "Eskalation zu L2 ist sinnvoll, wenn das Problem über L1-Standard-Troubleshooting hinausgeht. Spätestens nach 15–30 Minuten ohne Lösung wird eskaliert – bei Spezialwissen (hier SSO) sofort.",
+    "erklaerungLang": "Support-Level-Management verhindert, dass Tickets liegen bleiben.\n• L1 (First-Level) löst Standardprobleme: Passwort, Verbindung, Neustart.\n• Komplexes wie eine SSO-Integration (Single Sign-On) gehört zu L2.\n• 15–30-Minuten-Regel: Richtwert – löst L1 das Problem in dieser Zeit nicht, wird eskaliert. Geht es schon vorher über das L1-Basiswissen hinaus (hier SSO), wird sofort eskaliert; der Grund ist dann das Spezialwissen, nicht die Zeit.\nMerke: So kommen kritische Tickets schnell zum richtigen Experten.",
     "verweis": "Modul 01, Abschnitt 1.3 – Support-Levels und Eskalationskriterien"
   },
   {
@@ -2173,7 +2173,7 @@
       "Wasserfall funktioniert, wenn Anforderungen stabil sind. Hier sind sie volatil — passt nicht.",
       "",
       "Das V-Modell ist ein plangetriebenes Modell mit festgeschriebenen Anforderungen und passt daher nicht zu sich ständig ändernden Anforderungen.",
-      "Ein hybrides Vorgehen ist bei sicherheitsgerichteter Steuerungstechnik durchaus üblich (Normen wie IEC 61508 verlangen feste Nachweise). Gefragt ist hier aber das Modell, das mit den unklaren, sich ändernden Anforderungen am besten umgeht — und das ist Scrum."
+      "Ein hybrides Vorgehen ist in der Praxis möglich. Gefragt ist hier aber das Modell, das mit den unklaren, sich ändernden Anforderungen am besten umgeht — und das ist Scrum."
     ],
     "erklaerungKurz": "Änderungsfreudige Anforderungen → SCRUM/Agil. Stabile Anforderungen → Wasserfall.",
     "erklaerungLang": "Wasserfall und Scrum unterscheiden sich im Ablauf und in der Änderbarkeit.\n• Wasserfall: linear (Anforderung → Design → Code → Test → Release); jede Phase dauert lange (3–6 Monate), ein Zurück ist teuer – ein fehlender Sensor am Ende kostet Wochen an Umarbeit.\n• Scrum: in 2-Wochen-Sprints; Sprint 1 liefert z. B. 3 Sensoren plus Grundsteuerung, Sprint 2 bessere Algorithmen und einen weiteren Sensor.\n• Feedback fließt laufend ein.\nMerke: Scrum bringt schnellere Time-to-Value und erkennt falsche Anforderungen früh.",

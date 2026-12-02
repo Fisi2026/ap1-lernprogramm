@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.14.13
+
+Aufgaben und Erklärungen mit dem Kurs in Einklang gebracht: Eskalation im Support (Grund ist das Spezialwissen, nicht das Zeitfenster), WLAN-Reichweite im Gebäude, Cat 6 (höhere Frequenz statt „Schirmung“), Datenschutz-Folgenabschätzung als eigene Pflicht nach Art. 35 DSGVO statt Maßnahme nach Art. 32, Servicevertrag mit SLA in sich stimmig, SLA-Zuordnung „Kennzahlen (und ggf. Pönalen)“, KI im Support nur nach Datenminimierung und mit Auftragsverarbeitungsvertrag extern, Verweis der Einführungsaufgabe auf den passenden Kursabschnitt; Bewertungsbegriffe der Wartungsvertrag-Aufgabe an die Kursinhalte angepasst.
+
 ## v2.14.12
 
 Lernunterlagen ergänzt: Die Kurse zu Projektmanagement (Gantt-Diagramm, Risikomatrix, KI-Datenschutz), Kundenberatung (Marktformen, Englisch-Wortschatz, Rabattarten, aktives Zuhören, Bezugskalkulation), IT-Systeme (PoE-Stufen, Cat 7, Singlemode/Multimode, WLAN-Kanäle), Software (Qualitätssicherung, Testfälle), IT-Sicherheit (Authentizität, Pseudonymisierung, Auskunftsrecht, 72-Stunden-Frist) und Leistungserbringung (Abnahme, Beweislast, Verzug, Haftung bei Kauf und Werkvertrag) erklären jetzt Begriffe, die in den Aufgaben vorkommen. Der Spickzettel ist entsprechend ergänzt.

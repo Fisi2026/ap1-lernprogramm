@@ -158,3 +158,7 @@ Datei ändert, schreibt er dem Nutzer EINEN Satz: welche Teile jetzt als Worktre
 Etappe nicht teilbar ist (Dateien nennen). Ohne diesen Satz kein Arbeitsschritt. **Verankert im Werkzeug:** der Hook
 `tools/plugin/fisi/hooks/limits.ts` hängt jedem Nutzer-Prompt beider Konten die Zeile `[regeln] …` an (Konstante `REGELN`), geprüft durch
 `tools/plugin/limits_probe.mjs` Fälle I (Wächter 4e15 in `check.sh`).
+
+### 02.12.2026 – Release-Freigabe aus zweiter Hand reicht dem Auto-Modus einer Unter-Sitzung nicht (BUILD_LOG 353)
+⛔ **Beleg:** `release.sh` wurde in zwei Unter-Sitzungen vom Auto-Modus abgelehnt (P2-Leitung v2.14.12, A61 v2.14.13), obwohl der Brief die wörtliche Nutzer-Antwort trug.
+►► **Regel:** Den Version-Bump (`release.sh`) fährt die Sitzung, mit der der Nutzer spricht – oder der Nutzer bestätigt ihn direkt in der Unter-Sitzung. Briefe an Unter-Sitzungen planen den Bump nicht als eigenen Schritt ein, sondern melden „bereit für Release“.

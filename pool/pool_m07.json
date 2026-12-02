@@ -1987,7 +1987,7 @@
       ],
       [
         "Service Level Agreement (SLA)",
-        "Vertraglich – vereinbarte Kennzahlen und Strafen"
+        "Vertraglich – vereinbarte Kennzahlen (und ggf. Pönalen)"
       ],
       [
         "Konventionalstrafe",
@@ -3561,9 +3561,9 @@
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Ein Cloud-Service-Anbieter vermietet an die Hehlingen Cloudservice GmbH drei virtuelle Maschinen gegen eine monatliche Gebühr von 2.000 EUR. Die VMs sind konfiguriert und laufen rund um die Uhr. Der Anbieter schuldet eine Verfügbarkeit von 99,5 %. Um welche Vertragsart handelt es sich? Begründen Sie.",
-    "musterloesung": "Dies ist ein Servicevertrag (mit SLA) oder – aus vertragsrechtlicher Perspektive – ein Mietvertrag mit Servicevereinbarung. Es ist NICHT: (1) Werkvertrag – es wird kein Werk erstellt, sondern eine laufende Leistung (Betrieb); (2) Kaufvertrag – es gibt keinen Eigentumsübergang; (3) Dienstvertrag im klassischen Sinne – es ist eine Dauerleistung mit definierten Qualitätsstandards. Begründung: Der Anbieter schuldet die VERFÜGBARKEIT einer Leistung (99,5 %), nicht nur Bemühen (wie beim Dienstvertrag). Die monatliche Gebühr ist wiederkehrend (Miet-Struktur). Das SLA mit Verfügbarkeitszusage ist typisch für moderne IT-Service-Verträge und unterscheidet diese von klassischen BGB-Kategorien.",
+    "musterloesung": "Dies ist ein Servicevertrag (mit SLA) oder – aus vertragsrechtlicher Perspektive – ein Mietvertrag mit Servicevereinbarung. Es ist NICHT: (1) Werkvertrag – es wird kein Werk erstellt, sondern eine laufende Leistung (Betrieb); (2) Kaufvertrag – es gibt keinen Eigentumsübergang; (3) Dienstvertrag im klassischen Sinne – es ist eine Dauerleistung mit definierten Qualitätsstandards. Begründung: Der Anbieter schuldet die VERFÜGBARKEIT einer Leistung (99,5 %), nicht nur Bemühen (wie beim Dienstvertrag). Die monatliche Gebühr ist wiederkehrend (Miet-Struktur). Das SLA mit Verfügbarkeitszusage ist typisch für moderne IT-Service-Verträge und konkretisiert die messbare Servicegüte, ohne die Vertragsart zu ersetzen.",
     "erklaerungKurz": "Cloud-Miete mit SLA ist ein moderner Servicevertrag – eine Dauerleistung mit definierten Verfügbarkeitskennzahlen.",
-    "erklaerungLang": "Ein Cloud-Service-Vertrag ist rechtlich eine Mischform aus Miete, Dienstvertrag und vertraglicher Zusage.\n• Moderne IT-Service-Verträge passen nicht immer in klassische BGB-Kategorien (IT = Informationstechnik; BGB = Bürgerliches Gesetzbuch).\n• Miete: monatliche Gebühr, keine Eigentums-Übertragung.\n• Dienstvertrag: Betriebsunterstützung.\n• Zusage: SLA mit 99,5 % Verfügbarkeit (SLA = Service Level Agreement).\n• In der Praxis nennt man solche Verträge oft 'Servicevertrag' oder 'SLA-gestützter Vertrag'.\n• Wichtig: Der Anbieter schuldet eine Leistung – die Verfügbarkeit –, nicht nur Bemühen.\nMerke: Fällt die Verfügbarkeit unter 99,5 %, hat der Kunde Anspruch auf Service-Credits oder eine Gutschrift – sofern eine Pönale vereinbart ist.",
+    "erklaerungLang": "Ein Cloud-Service-Vertrag mit SLA ist ein Servicevertrag – vertragsrechtlich ein Mietvertrag mit Servicevereinbarung.\n• Das SLA ersetzt die Vertragsart nicht, es konkretisiert die messbare Servicegüte.\n• Miete: monatliche Gebühr, keine Eigentums-Übertragung.\n• Zusage: SLA mit 99,5 % Verfügbarkeit (SLA = Service Level Agreement).\n• Kein Werkvertrag (kein Werk) und kein Kaufvertrag (kein Eigentumsübergang).\n• Wichtig: Der Anbieter schuldet eine Leistung – die Verfügbarkeit –, nicht nur Bemühen.\nMerke: Fällt die Verfügbarkeit unter 99,5 %, hat der Kunde Anspruch auf Service-Credits oder eine Gutschrift – sofern eine Pönale vereinbart ist.",
     "verweis": "Modul 07, Abschnitt 7.1 – Moderner Servicevertrag (Cloud, SaaS, Hosting)",
     "schluesselbegriffe": {
       "pflicht": [
@@ -5259,15 +5259,12 @@
     "schluesselbegriffe": {
       "pflicht": [
         [
-          "Updates",
-          "Patches",
-          "Sicherheits-Updates"
-        ],
-        [
           "Support",
           "Helpdesk",
           "Monitoring",
-          "Notfall-Support"
+          "Notfall-Support",
+          "Notfall",
+          "SLA"
         ],
         [
           "Kundenbindung",
@@ -5284,7 +5281,10 @@
         "präventive Wartung",
         "quartalsweise",
         "Dokumentation",
-        "Hardware-Erneuerung"
+        "Hardware-Erneuerung",
+        "Updates",
+        "Patches",
+        "Sicherheits-Updates"
       ]
     }
   },
