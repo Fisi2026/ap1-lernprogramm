@@ -117,3 +117,4 @@ Was sich dadurch aendert, was dafuer in Kauf genommen wird, wo es geprueft wird.
 | E089 | M06: alle 39 Ä umsetzen; Kurs 06 korrigieren und ergänzen; Kurs 7.4 um Sparten und Prokura ergänzen; v2.14.5 | `E089-m06-umsetzung-kurs06-und-kurs74.md` |
 | E090 | M04: alle 43 Ä plus 3 Zusatz-Ä (M06-943, M07-932, M05-952) umsetzen; Kurs 04 K1–K4 korrigieren; v2.14.6 | `E090-m04-umsetzung-kurs04.md` |
 | E091 | M03: alle 50 Ä plus 5 Zusatz-Ä umsetzen; Klasse N (Topologien, Verkabelung) nach Fragentiefe; Kurs 03 K1–K7; v2.14.7 | `E091-m03-umsetzung-kurs03.md` |
+| E092 | Nachscan N1–N3, FALL-02-e AP1-Tiefe, Kurs-Abgleich F1–F3 umsetzen; Kurs 08 wird angelegt (hebt 24.08. auf); v2.14.11 | `E092-nachscan-faelle-kursabgleich-kurs08.md` |

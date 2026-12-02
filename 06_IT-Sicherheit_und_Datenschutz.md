@@ -261,9 +261,9 @@ Ein Unternehmen speichert Kundendaten (Name, E-Mail, Kaufhistorie). Maßnahmen:
 | **PC** | Vertraulichkeit | Hoch | Kundendaten (DSGVO), Geschäftsdaten |
 | **PC** | Integrität | Hoch | Falsche Kundendaten → Geschäftsschaden |
 | **Netzwerk** | Verfügbarkeit | Hoch | Kundenzugriff zentral abhängig |
-| **Netzwerk** | Vertraulichkeit | Sehr hoch | Datenübertragung über Internet möglich |
+| **Netzwerk** | Vertraulichkeit | Hoch | Kundendaten laufen über das Netz; Verschlüsselung nötig |
 
-**Gesamtschutz: Sehr hoch** (wegen Maximumprinzip)
+**Gesamtschutz: Hoch** (gewählt nach Maximumprinzip)
 
 ---
 

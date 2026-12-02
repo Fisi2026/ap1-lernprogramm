@@ -45,9 +45,9 @@ Ergebnis: eine klare Stellenaufteilung mit definierten Aufgaben.
 | **Kannkaufmann** (§ 2 HGB) | Kleingewerbe, trägt sich **freiwillig** ein | **konstitutiv** (erst dadurch Kaufmann!) |
 | **Formkaufmann** (§ 6 HGB) | kraft **Rechtsform** (GmbH, AG) | unabhängig von der Tätigkeit immer Kaufmann |
 
-**Kaufmännische Einrichtung** zeigt sich vor allem an geordneter Buchführung/Bilanzierung und kaufmännischer Organisation. **Feste Schwellenwerte gibt es nicht** – es ist eine Gesamtbetrachtung.
+**Kaufmännisch eingerichtet** muss der Betrieb sein, wenn **Art und Umfang es erfordern** (§ 1 Abs. 2 HGB; Indizien: Umsatz, Mitarbeiter, Zahl der Geschäftsvorfälle, Lagerhaltung, Buchführungsbedarf). **Feste Schwellenwerte gibt es nicht** – es ist eine Gesamtbetrachtung.
 
-> Ohne kaufmännische Organisation ist jemand **Kleingewerbetreibender**, kein Istkaufmann.
+> Ein Betrieb, der keine kaufmännische Einrichtung erfordert, ist **Kleingewerbe** (Kannkaufmann möglich).
 
 ---
 

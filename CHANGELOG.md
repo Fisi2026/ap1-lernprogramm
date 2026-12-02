@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.14.11
+
+Lehrtexte und Aufgaben berichtigt: Zehnerregel-Beispiel passt jetzt zur Tabelle, Testprotokoll gibt einen Arbeitsplatz mit offenem Fehler nicht frei, Schutzbedarf „Netzwerk“ auf Hoch, Cross-Selling und Up-Selling sauber getrennt, Gewährleistungsbeginn bei Kauf und Werkvertrag, „i. A.“ von der Handlungsvollmacht abgegrenzt, GPL-Pflicht erst bei Weitergabe, Istkaufmann nach „erfordert“. Fallaufgabe 2 e fragt jetzt den privaten Adressbereich statt Subnetting; Art-Handlungsvollmacht als Lückentext; DHCP-Ausfallsicherheit eindeutig; Firewall-Regelwerk zwischen VLANs nur noch in AP2.
+
 ## v2.14.10
 
 Korrekturen aus dem poolweiten Fehlerklassen-Nachscan: Erklärungen zu Abnahme (§ 640 BGB) und Flächentarifvertrag (gilt nur für Tarifgebundene) berichtigt, „Werktage“ in Backup-Aufgaben durch „Arbeitstage“ ersetzt, BITV-Erklärung präzisiert, ein Verweis auf den richtigen Kursabschnitt (Passwort-Policy) und vier Gesetzesverweise bei Rechtsformen-Aufgaben genauer.

@@ -1,4 +1,4 @@
-import{r as e}from"./rolldown-runtime-hePW80VL.js";import{d as t,n,v as r}from"./input-IarGOL-0.js";import{i,n as a,r as o,t as s}from"./accordion-Bud1UKrW.js";import{t as c}from"./search-nJqb3RJz.js";import{A as l,D as u,F as d,M as f,N as p,O as m,P as h,j as g,k as _}from"./index-D8IpOyzG.js";var v=e(r(),1),y=`# AP1-Spickzettel – Die wichtigsten Fakten, Formeln und Merksätze
+import{r as e}from"./rolldown-runtime-hePW80VL.js";import{d as t,n,v as r}from"./input-IarGOL-0.js";import{i,n as a,r as o,t as s}from"./accordion-Dx35mwbb.js";import{t as c}from"./search-CbdHOTLV.js";import{A as l,D as u,F as d,M as f,N as p,O as m,P as h,j as g,k as _}from"./index-ijrGwWbZ.js";var v=e(r(),1),y=`# AP1-Spickzettel – Die wichtigsten Fakten, Formeln und Merksätze
 
 Kompakte Gesamtzusammenfassung aller Module. Prüfung: „Einrichten eines IT-gestützten Arbeitsplatzes", 90 Minuten, 4 ungebundene Aufgaben, 100 Punkte, 20 % der Gesamtprüfung. **Nicht in AP1:** SQL, RAID, Normalformen, Struktogramm/PAP, WiSo als eigener Bereich.
 
@@ -101,7 +101,7 @@ DNS/HTTP/SSH = Schicht 7, TCP/UDP = 4, IP/Router = 3, Switch/MAC = 2.
 
 **Konsolenbefehle:** dir/ls, mkdir, del/rm, copy/cp, ipconfig / ip addr, arp, chmod (Linux-Rechte), ping, tracert/traceroute, nslookup.
 
-**Lizenzen:** EULA (Endnutzer), OEM (an Gerät gebunden), GNU GPL (Copyleft: Änderungen müssen offen bleiben), Pay-per-Use. UrhG: Schutz entsteht automatisch mit der Schöpfung.
+**Lizenzen:** EULA (Endnutzer), OEM (an Gerät gebunden), GNU GPL (Copyleft: wer eine geänderte Fassung weitergibt, muss den Quellcode offenlegen), Pay-per-Use. UrhG: Schutz entsteht automatisch mit der Schöpfung.
 
 **Programmierung:**
 - Compiler (einmal übersetzen, schnell: C/C++) vs. Interpreter (zeilenweise: Python, JS)

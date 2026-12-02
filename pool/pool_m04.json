@@ -4997,22 +4997,22 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Bei Silbermann gibt es mehrere DHCP-Server (HA-Konfiguration). Welche Konfiguration ist sinnvoll?",
+    "frage": "Bei Silbermann sollen zwei DHCP-Server ausfallsicher Adressen vergeben (HA-Konfiguration). Die Server haben keine Failover-Funktion, gleichen ihre Leases also nicht ab. Welche Konfiguration ist sinnvoll?",
     "optionen": [
-      "Jeder DHCP-Server verwaltet einen eigenen Adresspool-Bereich (z. B. Server 1: .1–.127, Server 2: .128–.254)",
-      "Beide DHCP-Server verwalten exakt denselben Adresspool und gleichen sich laufend ab",
+      "Jeder DHCP-Server verwaltet einen eigenen Adresspool-Bereich (z. B. Server 1: .2–.127, Server 2: .128–.254)",
+      "Server 2 erhält denselben Bereich wie Server 1 und wird erst bei dessen Ausfall von Hand eingeschaltet",
       "Nur Server 1 vergibt Adressen; Server 2 bleibt dauerhaft ohne eigene Aufgabe im Netz",
       "Jeder der beiden Server vergibt Adressen aus dem Bereich 1 bis 254, ohne sich mit dem jeweils anderen abzustimmen"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Gleicher Pool bei beiden führt zu Doppelvergabe (zwei Clients bekommen .50).",
+      "Ein kalter Ersatz ist kein Ausfallschutz: Bis jemand umschaltet, bekommen Clients keine Adresse – und ohne Lease-Abgleich kennt Server 2 die schon vergebenen Adressen nicht (Doppelvergabe).",
       "Das ist kein High Availability; Ausfall von Server 1 = totaler Ausfall.",
       "Das führt zu Doppelvergaben und Adresskonflikten."
     ],
-    "erklaerungKurz": "High Availability DHCP: Jeder Server hat einen ANDEREN Pool-Bereich, damit Doppelvergaben vermieden werden. Wenn Server 1 ausfällt, antwortet Server 2 mit seinen Adressen.",
-    "erklaerungLang": "Für Ausfallsicherheit (HA = High Availability) teilt man den Adress-Pool auf zwei DHCP-Server auf.\n• Netz 192.168.1.0/24 wird aufgeteilt: DHCP-Server 1 vergibt 192.168.1.1–192.168.1.127 (127 Adressen), DHCP-Server 2 vergibt 192.168.1.128–192.168.1.254 (127 Adressen).\n• Clients versuchen immer, mehrere DHCP-Server zu erreichen; antwortet Server 1 nicht, geht der Client zu Server 2.\n• Beide Server sollten die gleiche Lease-Zeit konfigurieren.\n• Alternative: komplexerer Failover-DHCP mit Synchronisation – die Poolaufteilung ist aber einfacher.\nMerke: Poolaufteilung auf zwei DHCP-Server hält das Netz auch beim Ausfall eines Servers funktionsfähig.",
+    "erklaerungKurz": "High Availability ohne Failover-Funktion: Jeder Server hat einen ANDEREN Pool-Bereich (Split-Scope), damit Doppelvergaben vermieden werden. Fällt Server 1 aus, antwortet Server 2 mit seinen Adressen.",
+    "erklaerungLang": "Für Ausfallsicherheit (HA = High Availability) teilt man den Adress-Pool auf zwei DHCP-Server auf (Split-Scope).\n• Netz 192.168.1.0/24 wird aufgeteilt: DHCP-Server 1 vergibt 192.168.1.2–192.168.1.127 (die .1 ist meist das Gateway), DHCP-Server 2 vergibt 192.168.1.128–192.168.1.254.\n• Clients fragen per Broadcast; antwortet Server 1 nicht, bekommt der Client die Adresse von Server 2.\n• Beide Server sollten die gleiche Lease-Zeit konfigurieren.\n• Mit Failover-Funktion (Lease-Abgleich) dürfen beide auch aus einem gemeinsamen Bereich vergeben – die fehlt bei Silbermann, deshalb die Aufteilung.\nMerke: Ohne Lease-Abgleich nie zwei Server mit demselben Bereich – sonst Doppelvergabe.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP High Availability"
   },
   {

@@ -4203,23 +4203,20 @@
     "modul": "M07",
     "thema": "Aufbauorganisation & Vollmachten",
     "gebiet": "A5",
-    "typ": "konsole",
+    "typ": "lueckentext",
     "schwierigkeit": 1,
-    "frage": "Ein Mitarbeiter der Gerolzhofener Metallbau GmbH darf ausschließlich Bestellungen von Rohstahl abwickeln – für alle anderen Geschäfte hat er keine Befugnis. Tippe den Fachbegriff für diese Vollmachtsart ein (kein Konsolenbefehl, sondern die Bezeichnung der Vollmacht).",
-    "aufgaben": [
-      {
-        "prompt": "Wie heißt diese Vollmachtsart?",
-        "akzeptiert": [
-          "Arthandlungsvollmacht",
-          "arthandlungsvollmacht",
-          "Art-Handlungsvollmacht",
-          "art-handlungsvollmacht",
-          "Artvollmacht",
-          "artvollmacht",
-          "Art-Vollmacht",
-          "art-vollmacht"
-        ]
-      }
+    "frage": "Ein Mitarbeiter der Gerolzhofener Metallbau GmbH darf ausschließlich Bestellungen von Rohstahl abwickeln – für alle anderen Geschäfte hat er keine Befugnis. Diese Vollmachtsart heißt ___.",
+    "luecken": [
+      [
+        "Arthandlungsvollmacht",
+        "arthandlungsvollmacht",
+        "Art-Handlungsvollmacht",
+        "art-handlungsvollmacht",
+        "Artvollmacht",
+        "artvollmacht",
+        "Art-Vollmacht",
+        "art-vollmacht"
+      ]
     ],
     "erklaerungKurz": "Eine Vollmacht, die auf eine bestimmte Geschäftsart (hier: Rohstahl-Bestellungen) beschränkt ist, heißt Art-Handlungsvollmacht.",
     "erklaerungLang": "Die Handlungsvollmacht nach § 54 HGB kennt drei Ausprägungen: die Generalhandlungsvollmacht (alle gewöhnlichen Geschäfte), die Art-Handlungsvollmacht (eine bestimmte Geschäftsart, z. B. nur Rohstoffbestellungen) und die Einzelhandlungsvollmacht (nur ein einzelnes Geschäft). Da der Mitarbeiter ausschließlich Rohstahl-Bestellungen abwickeln darf, handelt es sich um eine Art-Handlungsvollmacht.",

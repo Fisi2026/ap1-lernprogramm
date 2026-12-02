@@ -266,24 +266,24 @@
       },
       {
         "typ": "mc",
-        "schwierigkeit": 3,
-        "frage": "e) Die Werkstatt bekommt einen eigenen Adressbereich. Anzuschließen sind zwölf Notebooks, ein Drucker, zwei Kameras und der Verteiler; dazu soll Reserve bleiben. Welches Subnetz ist das kleinste, das ausreicht?",
+        "schwierigkeit": 2,
+        "frage": "e) Die Werkstatt bekommt einen eigenen Adressbereich im internen Firmennetz. Anzuschließen sind zwölf Notebooks, ein Drucker, zwei Kameras und der Verteiler; dazu soll Reserve bleiben. Welcher Adressbereich ist dafür geeignet?",
         "optionen": [
-          "10.10.4.0/27 mit 30 nutzbaren Adressen",
-          "10.10.4.0/28 mit 14 nutzbaren Adressen",
-          "10.10.4.0/26 mit 62 nutzbaren Adressen",
-          "10.10.4.0/24 mit 254 nutzbaren Adressen"
+          "192.168.40.0/24 – privater Bereich nach RFC 1918 mit 254 nutzbaren Adressen",
+          "172.32.40.0/24 – privater Bereich nach RFC 1918 mit 254 nutzbaren Adressen",
+          "169.254.40.0/24 – Bereich, aus dem sich die Geräte ihre Adressen selbst zuweisen",
+          "127.0.40.0/24 – Bereich, der nur innerhalb des eigenen Gebäudes erreichbar ist"
         ],
         "loesungIndex": 0,
         "distraktorErklaerungen": [
           "",
-          "Ein /28 bietet nur 14 nutzbare Adressen. Allein die sechzehn Geräte passen nicht hinein.",
-          "Ein /26 reicht aus, ist aber größer als nötig – gefragt war das kleinste ausreichende Subnetz.",
-          "Ein /24 reicht ebenfalls, verschenkt aber 238 Adressen und widerspricht dem Sinn der Aufteilung."
+          "172.32.x.x liegt knapp außerhalb des privaten Bereichs 172.16.0.0/12 (172.16 bis 172.31) – das sind öffentliche Adressen, die einem fremden Netz im Internet gehören.",
+          "169.254.0.0/16 ist APIPA: Diese Adresse nimmt sich ein Client selbst, wenn er keinen DHCP-Server erreicht. Sie ist ein Fehlerbefund, kein geplanter Adressbereich.",
+          "127.0.0.0/8 ist für Loopback reserviert – 127.x.x.x meint immer den eigenen Rechner und lässt sich keinem Gerät im Netz zuweisen."
         ],
-        "erklaerungKurz": "Gebraucht werden 16 Adressen plus Reserve. Ein /27 hat 2^5 = 32 Adressen, davon 30 nutzbar – die Netzadresse und die Broadcastadresse fallen weg. Ein /28 mit 14 nutzbaren reicht nicht.",
-        "erklaerungLang": "Der Rechenweg ist immer derselbe: Zuerst den Bedarf zählen, dann die nächstgrößere Zweierpotenz suchen, dann zwei Adressen für Netz und Broadcast abziehen.\nBedarf: 12 Notebooks + 1 Drucker + 2 Kameras + 1 Verteiler = 16 Geräte.\nEin /28 hat 2^(32−28) = 16 Adressen, nutzbar 14 – zu klein, noch vor jeder Reserve.\nEin /27 hat 2^(32−27) = 32 Adressen, nutzbar 30 – 16 belegt, 14 frei als Reserve.\nDaraus folgt die Grundregel: Man wählt nicht das Subnetz, das gerade eben passt, sondern das nächstgrößere mit Luft für Wachstum – aber auch nicht mehr, denn ein eigener Adressbereich je Bereich ist genau dazu da, das Netz zu gliedern.",
-        "verweis": "Modul 04, Abschnitt 4.1 – IP-Adressierung und Subnetting"
+        "erklaerungKurz": "Im internen Netz nimmt man einen privaten Bereich nach RFC 1918 (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16). 192.168.40.0/24 liegt darin und bietet 254 nutzbare Adressen – genug für 16 Geräte plus Reserve.",
+        "erklaerungLang": "Bedarf: 12 Notebooks + 1 Drucker + 2 Kameras + 1 Verteiler = 16 Geräte.\nIm internen Netz verwendet man private Adressen nach RFC 1918: 10.0.0.0/8, 172.16.0.0/12 (172.16 bis 172.31) und 192.168.0.0/16. Sie werden im Internet nicht weitergeleitet und dürfen in jedem Betrieb frei verwendet werden.\n192.168.40.0/24 liegt im privaten Bereich. Ein /24 hat 256 Adressen, davon 254 nutzbar – die Netzadresse und die Broadcastadresse fallen weg. 16 sind belegt, der Rest ist Reserve.\nDie Fallen: 172.32.x.x liegt knapp außerhalb von 172.16.0.0/12 und ist öffentlich; 169.254.x.x ist APIPA (Selbstzuweisung ohne DHCP); 127.x.x.x ist Loopback.\nMerke: Erst prüfen, ob der Bereich privat ist, dann, ob genug Adressen bleiben.",
+        "verweis": "Modul 04, Abschnitt 4.1 – IP-Adressierung: Aufbau, Klassen und private Bereiche"
       }
     ]
   },

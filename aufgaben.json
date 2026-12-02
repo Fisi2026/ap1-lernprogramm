@@ -9,21 +9,39 @@
   },
   {
    "id": "A57",
-   "titel": "Nutzer: Nachscan-Fragen entscheiden – docs/befunde/NACHSCAN_KLASSEN.md N1 (M06-627 → AP2, 626 bleibt), N2 (M08-615 Lücke „tarifgebundene Betriebe“), N3 (M07-404 Typ konsole → lueckentext); dazu 2 Zweige vom PC löschen (Cloud 403)",
+   "titel": "Nutzer: Nachscan-Fragen entscheiden – docs/befunde/NACHSCAN_KLASSEN.md N1 (M06-627 → AP2, 626 bleibt), N2 (M08-615 Lücke „tarifgebundene Betriebe“), N3 (M07-404 Typ konsole → lueckentext)",
+   "status": "erledigt",
+   "beleg": "E092 (02.12.), BUILD_LOG 351: alle drei nach Empfehlung umgesetzt"
+  },
+  {
+   "id": "A60",
+   "titel": "PC: Zweige claude/eager-fermi-g4yas5, claude/optimistic-feynman-b8gtxx, pr/2026-11-30-6c8e006 löschen (stecken ganz in main; Cloud 403) – git push origin --delete …",
    "status": "offen",
    "beleg": "BUILD_LOG 350"
   },
   {
    "id": "A55",
    "titel": "Nutzer: Kurs-Abgleich entscheiden – docs/befunde/KURS_ABGLEICH.md F1–F4 (Fachfehler im Lehrtext, fehlende Begriffe, M07-016, M04-319)",
+   "status": "erledigt",
+   "beleg": "E092 (02.12.): F1+F3 in Paket 1 umgesetzt (BUILD_LOG 351); F2 = A58, F4 = A59"
+  },
+  {
+   "id": "A58",
+   "titel": "Paket 2 (E092 F2): fehlende Begriffe im Verweisziel – Kurs ergänzen statt Fragen kürzen, je Kursdatei parallel (KURS_ABGLEICH.md KA/KB/KC/KF ohne F1-Befunde)",
    "status": "offen",
-   "beleg": "BUILD_LOG 349"
+   "beleg": "E092"
+  },
+  {
+   "id": "A59",
+   "titel": "Paket 3 (E092 F4): Kurs 08 (WiSo) anlegen – Opus-Plan zuerst (Gliederung aus WISO_SPICK_M08.md + 29 M08-Fragen ohne Lehrtext, Verweis-Wächter erweitern), hebt Entscheid 24.08. auf",
+   "status": "offen",
+   "beleg": "E092"
   },
   {
    "id": "A56",
    "titel": "Nutzer: FALL-02-e Subnetting im AP1-Fall (QUALITAET_FAELLE.md N1, Empfehlung: auf AP1-Tiefe umschreiben)",
-   "status": "offen",
-   "beleg": "BUILD_LOG 349"
+   "status": "erledigt",
+   "beleg": "E092 (02.12.), BUILD_LOG 351: Teil e fragt jetzt den privaten Adressbereich (RFC 1918, /24)"
   },
   {
    "id": "A52",
