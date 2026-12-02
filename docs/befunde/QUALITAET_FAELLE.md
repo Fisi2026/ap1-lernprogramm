@@ -97,3 +97,9 @@ Wichtigkeit 45/45 vergeben (nur hier). E1 = 0 nur bei FALL-02-e.
   Wert genau n-mal, `json.loads` vor dem Schreiben) – 32 Zeilen in `pool/pool_faelle.json` (26 Verweise, FALL-01-e,
   FALL-03-c, FALL-08-e, FALL-07 Szenario/b/c).
 - Gemessen: `node tools/pool_laden.js --pruefe` → `POOL 1451 9 45` · `bash tools/suite.sh didaktik` 54 OK / 0 FEHLER.
+
+## Umsetzung N1 (02.12.2026, E092, BUILD_LOG 351)
+FALL-02-e auf AP1-Tiefe umgeschrieben: „Welcher Adressbereich ist dafür geeignet?“ – richtig 192.168.40.0/24 (RFC 1918, 254 nutzbar);
+Fallen 172.32.40.0/24 (knapp außerhalb 172.16.0.0/12), 169.254.40.0/24 (APIPA), 127.0.40.0/24 (Loopback) – alle drei Begriffe stehen in
+Kurs 04 Z. 117–135. Längen 75/74/80/78 (Faktor 1,067 ≤ 1,15), `schwierigkeit` 3 → 2, Verweis auf die Überschrift „IP-Adressierung: Aufbau,
+Klassen und private Bereiche“.

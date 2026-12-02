@@ -76,7 +76,7 @@ Prüfung sind planbar; Fehlerkosten sind es nicht.
 | bei der internen Prüfung | **100 €** |
 | beim Kunden | **1.000 €** |
 
-**Beispiel:** Ein Konfigurationsfehler, der in der Planung 10 € gekostet hätte, kostet beim Kunden
+**Beispiel:** Ein Konfigurationsfehler, der in der Planung 1 € gekostet hätte, kostet beim Kunden
 etwa **1.000 €** — Anfahrt, Arbeitszeit, Stillstand beim Kunden, Vertrauensverlust.
 ⚠️ **Daraus folgt die ganze Logik des Qualitätsmanagements:** Geld für Prävention und Prüfung
 auszugeben ist billiger, als Fehlerkosten zu tragen. **Wer an der Checkliste spart, zahlt beim
@@ -256,7 +256,7 @@ Der **PDCA-Zyklus (Plan-Do-Check-Act, Deming-Kreis)** ist das Kernmodell des Qua
 **Unterschrift Prüfer:** _______________
 
 **Gesamtergebnis:**
-- ✓ **Arbeitsplatz freigegeben** (mit Vermerk: Drucker-Fehler muss vor Benutzung behoben sein)
+- ✗ **Nicht freigegeben** – Drucker-Fehler beheben, Prüfpunkt wiederholen, danach Freigabe
 
 ---
 

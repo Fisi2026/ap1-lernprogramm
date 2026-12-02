@@ -101,7 +101,7 @@ DNS/HTTP/SSH = Schicht 7, TCP/UDP = 4, IP/Router = 3, Switch/MAC = 2.
 
 **Konsolenbefehle:** dir/ls, mkdir, del/rm, copy/cp, ipconfig / ip addr, arp, chmod (Linux-Rechte), ping, tracert/traceroute, nslookup.
 
-**Lizenzen:** EULA (Endnutzer), OEM (an Gerät gebunden), GNU GPL (Copyleft: Änderungen müssen offen bleiben), Pay-per-Use. UrhG: Schutz entsteht automatisch mit der Schöpfung.
+**Lizenzen:** EULA (Endnutzer), OEM (an Gerät gebunden), GNU GPL (Copyleft: wer eine geänderte Fassung weitergibt, muss den Quellcode offenlegen), Pay-per-Use. UrhG: Schutz entsteht automatisch mit der Schöpfung.
 
 **Programmierung:**
 - Compiler (einmal übersetzen, schnell: C/C++) vs. Interpreter (zeilenweise: Python, JS)

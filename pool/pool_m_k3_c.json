@@ -1027,15 +1027,15 @@
   },
   {
     "id": "M06-627",
-    "pruefungsteil": "AP1",
+    "pruefungsteil": "AP2",
     "wichtigkeit": {
-      "ap1": 2,
+      "ap1": 0,
       "ap2": 3,
-      "grund": "ZPA 2024: T1-06.04 / T2 Z. 1551–1582 Firewall"
+      "grund": "ZPA 2024: T2 Z. 1551–1582 Firewall (Netz-Firewall-Regelwerk erst Teil 2, NACHSCAN N1)"
     },
     "modul": "M06",
-    "thema": "Härtung & Zugriffskontrolle",
-    "gebiet": "A3",
+    "thema": "IDS/IPS",
+    "gebiet": "B2",
     "typ": "mc",
     "schwierigkeit": 4,
     "frage": "Zwischen den VLANs der Hollmann Gerätebau GmbH gilt dieses Regelwerk, geprüft von oben nach unten (erste passende Regel gilt): 1. Erlaube TCP von 192.168.20.0/24 zu 192.168.30.20 Port 445 · 2. Verweigere alles von 192.168.20.0/24 zu 192.168.10.0/24 · 3. Erlaube TCP von 192.168.10.0/24 zu beliebig Port 443 · 4. Verweigere alles. Welche Verbindung wird erlaubt?",

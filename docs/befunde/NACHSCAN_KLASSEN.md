@@ -128,3 +128,10 @@ hochgestuft; M06-626/627 aus Ä zum Nutzer, N1) **· NEU 0 · L 0**, dazu N2/N3 
   löschen: `git push origin --delete claude/eager-fermi-g4yas5 claude/optimistic-feynman-b8gtxx pr/2026-11-30-6c8e006` (auch der alte
   pr-Zweig steckt ganz in main). `claude/luecken-messen-ap1` bleibt (`tools/luecken_messen.py` fehlt auf main). `probe/kopf` gibt es auf dem
   Remote nicht mehr (`git ls-remote`).
+
+### Umsetzung „Für den Nutzer“ (02.12.2026, E092, BUILD_LOG 351)
+- **N1** umgesetzt: M06-627 `pruefungsteil` AP2, `ap1` 0, `gebiet` A3 → B2 (alle 50 M06-AP2-Fragen stehen auf B2), `grund` nur noch T2;
+  M06-626 bleibt. `gebiete_stand.py`: A3 482 → 481, A4 68 = 5,69 % (wie vorhergesagt).
+- **N2** umgesetzt: M08-615 Fragetext „gilt für die tarifgebundenen Betriebe einer Branche in einer Region“.
+- **N3** umgesetzt: M07-404 `konsole` → `lueckentext` („Diese Vollmachtsart heißt ___.“, alle 8 Schreibweisen als `luecken[0]`).
+- Prüfung: `pool_laden.js --pruefe` (1451 / 9 / 45), `suite.sh didaktik` 54/0, `suite.sh freitext` 38/0, `e3_gegenprobe.py --streng` vorher = nachher.

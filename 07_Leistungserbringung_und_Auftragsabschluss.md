@@ -103,7 +103,7 @@ Leistung wird erbracht, entspricht aber nicht den Anforderungen. Beispiel: Netzw
 ⚠️ **Merksatz: Gewährleistung muss, Garantie kann.** Eine Garantie ersetzt die Gewährleistung
 nicht, sie kommt obendrauf.
 
-**Fristen:** Die Gewährleistung beginnt mit der **Abnahme** und beträgt typischerweise
+**Fristen:** Die Gewährleistung beginnt beim Werkvertrag mit der **Abnahme**, beim Kauf mit der **Ablieferung** der Ware (Werkvertrag: § 634a Abs. 2 BGB, Kauf: § 438 Abs. 2 BGB), und beträgt typischerweise
 **zwei Jahre**. Nach Ablauf dieser Frist sind Mängelansprüche **verjährt** — der Auftraggeber
 kann sie dann nicht mehr durchsetzen, auch wenn der Mangel echt ist.
 
@@ -519,7 +519,7 @@ Wirksam ist die Prokura schon mit der Erteilung.
 der Gesellschaft), ein Zusatz, der die Prokura andeutet, und der eigene Name. Üblich und
 anerkannt ist die Abkürzung **`ppa.`** (per procura). *„Meyer GmbH, ppa. Schmidt"* ist damit
 formal richtig. ⚠️ Die **Handlungsvollmacht** zeichnet dagegen mit **`i. V.`** (in Vollmacht)
-oder **`i. A.`** (im Auftrag) — sie ist die kleinere, nicht eintragungspflichtige Vollmacht und
+(**`i. A.`** = im Auftrag, zeichnen Mitarbeiter ohne Vollmachtsstatus) — sie ist die kleinere, nicht eintragungspflichtige Vollmacht und
 für einen begrenzten Kreis von Geschäften gedacht (**Artvollmacht** für eine bestimmte Art,
 **Einzelvollmacht** für ein einzelnes Geschäft).
 ⚠️ **Grenzen der Handlungsvollmacht (§ 54 Abs. 2 HGB):** Ohne besondere Befugnis darf der Handlungsbevollmächtigte
@@ -1001,7 +1001,7 @@ Systematische Dokumentation, was gut und schlecht lief:
 | Budget eingehalten | Schulung wurde unterschätzt | 4 h Schulung immer einkalkulieren |
 | Dokumentation vollständig | – | Standard-Template für nächste Projekte |
 
-**Nutzen:** Lessons Learned verhindern, dass gleiche Fehler wiederholt werden. Kontinuierliche Verbesserung (KVP / Kaizen).
+**Nutzen:** Lessons Learned verhindern, dass gleiche Fehler wiederholt werden. Bessere Folgeprojekte stärken die Kundenbeziehung – das erhöht die Chance auf Nachfolgeaufträge (Kundenbindung). Kontinuierliche Verbesserung (KVP / Kaizen).
 
 ### Generierung von Nachfolgeaufträgen
 
@@ -1013,8 +1013,8 @@ Der Kunde hat Problem A gelöst bekommen → Zeige Lösung für Problem B. Beisp
 **Wartungsverträge**  
 Nach Projektabschluss: Angebot eines SLA-Servicevertrag für laufende Wartung. Beispiel: "Für 500 EUR/Monat übernehmen wir 24/7-Monitoring und Notfall-Support."
 
-**Upgrades und Erweiterungen**  
-Bestehende Systeme erweitern. Beispiel: "Sie haben 100 User-Lizenzen. Mit 200 Lizenzen könnten Sie die Außenstelle anschließen."
+**Upgrades und Erweiterungen (Up-Selling)**  
+Bestehende Systeme erweitern oder aufwerten. Beispiel (höherwertige Variante): "Mit der nächsthöheren Lizenz-Edition bzw. einem leistungsstärkeren Server erhalten Sie mehr Funktionen und Reserven." Eine reine Mengenerweiterung ist etwas anderes: "Sie haben 100 User-Lizenzen. Mit 200 Lizenzen könnten Sie die Außenstelle anschließen."
 
 **Zufriedenheit als Basis**  
 Ohne positive Erfahrung keine Nachfolgeaufträge. Daher:
@@ -1095,7 +1095,7 @@ Nein. Kostenerreichungsgrad (11.200 / 10.000) × 100 % = 112 %: Das Projekt hat 
 
 <details>
 <summary>Frage 4: Welcher Unterschied besteht zwischen Cross-Selling und Wartungsvertrag?</summary>
-Cross-Selling: Ein zusätzliches Problem des Kunden lösen (Upsell zu neuem Produkt/Service). Wartungsvertrag: Laufende Betreuung des bestehenden Systems nach Projektabschluss (Recurring Revenue).
+Cross-Selling: ein ergänzendes Produkt aus einem anderen Bereich (Netzwerk → Sicherheitslösung). Up-Selling (Upselling): eine höherwertige Variante desselben Produkts. Wartungsvertrag: Laufende Betreuung des bestehenden Systems nach Projektabschluss (Recurring Revenue).
 </details>
 
 ---
