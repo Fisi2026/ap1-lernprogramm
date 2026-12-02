@@ -58,8 +58,8 @@ IoT-Geräte (Internet of Things), Bewegungsmelder, Temperaturfühler: Wichtig is
 
 **Netzwerkkomponenten**
 - **WLAN-Router:** Verteilt drahtlose Netzwerksignale. Beurteilung: Frequenzband (2,4 GHz, 5 GHz, 6 GHz), Datenrate (Standard), Reichweite, QoS (Quality of Service)-Funktionen.
-- **Switch (Netzwerk-Switch):** Verbindet Geräte in LAN, leitet Frames nach MAC-Adresse weiter. Wichtig: Anzahl Ports, Durchsatz (Gbps), VLAN-Unterstützung, PoE (Power over Ethernet).
-- **Gateway:** Router an der Grenze zweier Netze, konvertiert Protokolle. Beurteilung: Durchsatzfähigkeit, VPN-Funktionen, Firewall-Leistung, Redundanz.
+- **Switch (Netzwerk-Switch):** Verbindet Geräte in LAN, leitet Frames nach MAC-Adresse weiter. Wichtig: Anzahl Ports, Durchsatz (Gbps), VLAN-Unterstützung, PoE (Power over Ethernet). **PoE-Stufen:** 802.3af 15,4 W am Port / 12,95 W am Gerät · 802.3at (PoE+) 30 / 25,5 W · 802.3bt bis 90 / 71,3 W; ausgelegt wird nach dem Wert am Gerät.
+- **Gateway:** Übergang zwischen Netzen (im Alltag der Router, im engeren Sinn ein Gerät, das Protokollwelten umsetzt, siehe 3.2). Beurteilung: Durchsatzfähigkeit, VPN-Funktionen, Firewall-Leistung, Redundanz.
 - **Access Point (AP):** Wireless-Zugriffspunkt, erweitert WLAN-Reichweite. Wichtig: Standard (802.11n/ac/ax), Antennenkonfiguration, PoE-Verfügbarkeit.
 
 ### Serverraum und 19-Zoll-Rack
@@ -116,9 +116,9 @@ die längsten Strecken — dort liegt in der Regel Glasfaser.
 Patchkabel → Switch.**
 
 **Länge und Kategorie:** Twisted-Pair-Kupfer trägt Ethernet höchstens **100 m** je Strecke – **90 m festverlegt** plus
-zusammen rund 10 m Patchkabel an beiden Enden; längere Wege, etwa zwischen Gebäuden, laufen über Glasfaser. Die
+zusammen rund 10 m Patchkabel an beiden Enden; längere Wege, etwa zwischen Gebäuden, laufen über Glasfaser – oder die Strecke wird durch einen Zwischenverteiler mit aktivem Gerät (Switch) in zwei Strecken geteilt. Die
 **Kategorie** bestimmt die Datenrate: **Cat 5e** reicht für 1 Gbit/s, **Cat 6** für 1 Gbit/s und 10 Gbit/s nur bis
-rund **55 m**, **Cat 6a** für **10 Gbit/s auf vollen 100 m**.
+rund **55 m**, **Cat 6a** für **10 Gbit/s auf vollen 100 m**. **Cat 7** ist durchgehend geschirmt und für 10 Gbit/s bis 100 m ausgelegt; Cat 6 hat gegenüber Cat 5e bessere Übertragungseigenschaften (höhere Frequenz, weniger Übersprechen).
 
 ⚠️ **Das Patchpanel ist passiv** — es rangiert nur Kabel und trifft keine Entscheidung. Aktiv
 ist erst der Switch. Wer im Prüfungsbild das „aktive Gerät" sucht, meint den Switch.
@@ -348,7 +348,7 @@ dort geht es um die Protokolle, hier um den physischen Aufbau.
 - **CRM (Customer Relationship Management):** Verwaltung von Kundenbeziehungen (z. B. Salesforce, HubSpot)
 
 **Systemsoftware**
-Betriebssysteme (Windows, Linux, macOS), Treiber, Firmware, BIOS/UEFI – bildet Basis für Hardwarenutzung.
+Betriebssysteme (Windows, Linux, macOS), Treiber, Firmware, BIOS/UEFI und Dienstprogramme (z. B. Datensicherung, Datenträgerprüfung) – bildet Basis für Hardwarenutzung. Systemsoftware betreibt und verwaltet den Rechner; **Anwendungssoftware** (Standard- und Branchensoftware) löst die Aufgaben des Benutzers.
 
 **Entwicklungssysteme**
 - **Compiler:** Übersetzt Quellcode in Maschinencode (z. B. gcc für C/C++)
@@ -579,7 +579,7 @@ UEFI (Unified Extensible Firmware Interface) ist das moderne Gegenstück zu BIOS
 |---|---|---|---|
 | FAT32 | 4 GB | USB-Sticks, alte Systeme | Kompatibilität, einfach, veraltet |
 | exFAT | 16 EB | Große USB-Sticks, SD-Karten, externe Platten | Nachfolger von FAT32: Dateien > 4 GB und von Windows, macOS und Linux les- und schreibbar — aber **keine Zugriffsrechte und kein Journaling** |
-| NTFS | 16 EB | Windows-Standard | Journaling, Kompression, Verschlüsselung |
+| NTFS | 16 EB | Windows-Standard | Journaling, Kompression, Verschlüsselung; unter macOS nur lesbar ohne Zusatztreiber |
 | APFS | 8 EB | macOS/iOS | Optimiert für SSDs, Snapshots |
 | ext4 | 16 TB | Linux-Standard | Zuverlässig, Journaling, Performance |
 
@@ -587,7 +587,7 @@ UEFI (Unified Extensible Firmware Interface) ist das moderne Gegenstück zu BIOS
 
 **Netzwerkkarte/Gateway/Router:** Durchsatz in Gbps (z. B. Gigabit Ethernet = 1 Gbps, 10 Gigabit = 10 Gbps).
 
-**LWL (Lichtwellenleiter):** Glasfaserkabel für sehr hohe Übertragungsraten (bis mehrere Tbit/s), immun gegenüber elektromagnetischen Störungen.
+**LWL (Lichtwellenleiter):** Glasfaserkabel für sehr hohe Übertragungsraten (bis mehrere Tbit/s), immun gegenüber elektromagnetischen Störungen. **Singlemode**-Faser trägt lange Strecken (zweistellige Kilometer, mit passender Optik 100+ km), **Multimode**-Faser einige hundert Meter bis rund 2 km und ist günstiger.
 
 **Ethernet-Standards:**
 - 100 Base-T: 100 Mbit/s
@@ -595,15 +595,17 @@ UEFI (Unified Extensible Firmware Interface) ist das moderne Gegenstück zu BIOS
 - 10 Gigabit Ethernet: 10 Gbps
 
 **WLAN-Standards:**
+- **Ältere Standards:** 802.11b (Wi-Fi 1) und 802.11g (Wi-Fi 3) nutzen nur 2,4 GHz, 802.11a nur 5 GHz.
 - **802.11n (Wi-Fi 4):** bis 600 Mbit/s (2,4 GHz und 5 GHz)
 - **802.11ac (Wi-Fi 5):** bis 3,5 Gbit/s (nur 5 GHz)
 - **802.11ax (Wi-Fi 6):** bis 9.600 Mbit/s (≈ 10 Gbit/s), **2,4 GHz und 5 GHz**, OFDMA
 - **Wi-Fi 6E:** kein eigener Standard, sondern 802.11ax **im zusätzlichen 6-GHz-Band**
-- **802.11be (Wi-Fi 7, seit 2024):** alle drei Bänder **gleichzeitig** (Multi-Link Operation), 4096-QAM
+- **802.11be (Wi-Fi 7, seit 2024):** alle drei Bänder **gleichzeitig** (Multi-Link Operation), 4096-QAM, Kanalbreite bis **320 MHz** (Wi-Fi 6: 160 MHz), Spitzenrate rund 46 Gbit/s
 
 **WLAN-Planung in einem Gebäude — drei Größen entscheiden:**
 - **Reichweite:** 5 GHz trägt rund **15–30 m** und wird von Wänden und dicken Mauern stark
   gedämpft; 2,4 GHz trägt weiter, bietet aber weniger Kanäle und weniger Durchsatz.
+  Im 2,4-GHz-Band liegen die Kanalmitten 5 MHz auseinander, ein Kanal belegt rund 20 MHz – überlappungsfrei sind nur die Kanäle **1, 6 und 11**.
 - **Kapazität:** Ein einzelner Access Point begrenzt den Gesamtdurchsatz — je mehr Clients, desto
   weniger Datenrate je Client. **Reichweite ist nicht das einzige Argument für einen zweiten AP.**
 - **Nahtloser Übergang:** Mehrere APs bekommen **dieselbe SSID** (den WLAN-Namen), damit Geräte
@@ -630,7 +632,7 @@ darüber braucht eine begründete Freigabe der Mehrkosten – oder ein angepasst
 |---|---|---|
 | CPU | Kerne / Threads (z. B. 12 / 24 durch Simultaneous Multithreading, bei Intel Hyper-Threading), Takt | mehrere Anwendungen und Berechnungen **parallel**; ein Programm, das nur einen Kern nutzt, profitiert kaum von mehr Kernen |
 | RAM | Kapazität (GB), DDR4 / DDR5 | große Modelle, Multitasking; DDR5 ist schneller, aber **nicht steckkompatibel** mit DDR4-Steckplätzen |
-| Grafikkarte (GPU) | VRAM (GB) | 3D-Darstellung, mehrere hochauflösende Monitore – Modelle und Texturen liegen im Grafikspeicher (VRAM) |
+| Grafikkarte (GPU) | VRAM (GB) | 3D-Darstellung, mehrere hochauflösende Monitore – Modelle und Texturen liegen im Grafikspeicher (VRAM); die integrierte Grafik teilt sich den Arbeitsspeicher mit der CPU, eine dedizierte Karte hat eigenen VRAM |
 | SSD | Schnittstelle SATA oder NVMe | Ladezeiten großer Dateien, Auslagerung, viele parallele Zugriffe |
 | Netzteil | Nennleistung (W), 80 PLUS | stabile Versorgung auch in Lastspitzen |
 
@@ -735,6 +737,9 @@ Die Richtwerte, die in Prüfungen abgefragt werden:
 die Augen — das ist die klassische Falschantwort in Prüfungsaufgaben.
 Weiter gefordert: **höhenverstellbarer Tisch** (Wechsel zwischen Sitzen und Stehen),
 blendfreie Beleuchtung und ausreichend Bewegungsfläche.
+
+Weitere Auswahlkriterien für Monitore: ausreichende **Größe und Auflösung** für die Arbeitsaufgabe (z. B. 24 Zoll, Full HD oder höher), **flimmerfrei**, Blaulichtfilter.
+Der Bildschirm steht **seitlich** (im rechten Winkel) zum Fenster, nicht mit Blick zum Fenster und nicht mit dem Fenster im Rücken, sonst blenden oder spiegeln die Lichtquellen.
 
 ### Gütesiegel für Energieeffizienz
 
@@ -936,6 +941,7 @@ Verwaltung) wirken nur indirekt: nicht weniger wichtig, aber ohne Wert am Produk
 **Wertschöpfungstiefe:** der Anteil der Leistung, den das Unternehmen selbst erbringt. Die Entscheidung **Make or Buy**
 (selbst erstellen oder zukaufen) legt sie fest: **Outsourcing** – z. B. den IT-Betrieb an einen Dienstleister geben – macht
 aus eigener Leistung eine Vorleistung und **senkt die Wertschöpfungstiefe**.
+Typische **Kriterien für Make or Buy:** Kostenvergleich, Kernkompetenz (selbst, was Wettbewerbsvorteil bringt), Qualität, Abhängigkeit vom Dienstleister, Datenschutz, vorhandene Kapazität. Kernprozesse heißen auch primäre, Unterstützungsprozesse auch unterstützende Aktivitäten.
 
 Nicht nur Kosten senken, sondern auch Mehrwert schaffen:
 - Produktivitätssteigerung (Zeit pro Vorgang ↓)

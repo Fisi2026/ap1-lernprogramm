@@ -40,14 +40,15 @@ Einräumung von Nutzungsrechten an Software oder immateriellen Gütern. Beispiel
 **Servicevertrag mit SLA (Service Level Agreement)**  
 Vereinbarung über Dienstleistungen mit messbaren Kennzahlen. Typische Größen:
 - Verfügbarkeit: z. B. 99,9 % (Netzwerk sollte mindestens 99,9 % der Zeit erreichbar sein)
-- Reaktionszeit: z. B. "Critical Issues innerhalb von 1 Stunde beantwortet"
-- Lösungszeit (MTTR – **Mean Time to Resolution**): z. B. 4 Stunden bei Standard-Tickets.
+- Reaktionszeit: z. B. "Critical Issues innerhalb von 1 Stunde beantwortet" (= **Beginn der Bearbeitung**)
+- Lösungszeit (MTTR – **Mean Time to Resolution**): z. B. 4 Stunden bei Standard-Tickets. Gleichbedeutend spricht man von **Wiederherstellungszeit**: bis der **Betrieb wieder verfügbar** ist (nicht bis zum Beginn der Bearbeitung).
   ⚠️ Dieselbe Abkürzung wird auch als *Mean Time To Repair* (reine Instandsetzungszeit)
   aufgelöst. **Im SLA ist die Lösungszeit gemeint** — die Zeit, bis der Kunde wieder arbeiten
   kann, nicht die Zeit am Schraubenzieher.
+- **RTO/RPO** (Wiederanlaufzeit/maximaler Datenverlust, siehe Modul 06, 6.4) werden ebenfalls als typische SLA-Kennzahlen vereinbart.
 - Servicezeiten und Wartungsfenster: wann die zugesicherten Werte überhaupt gelten
   (z. B. Mo–Fr 8–18 Uhr) und wann geplant gewartet werden darf.
-- **Pönale (Vertrags- oder Konventionalstrafe):** die im Vertrag vereinbarte Folge, wenn ein
+- **Pönale (Vertrags- oder Konventionalstrafe, in SLAs oft als Service-Credits ausgestaltet):** die im Vertrag vereinbarte Folge, wenn ein
   zugesicherter Wert nicht eingehalten wird — meist eine Gutschrift oder Minderung, gestaffelt
   nach dem Ausmaß der Unterschreitung.
   ⚠️ **Eine Pönale muss ausdrücklich vereinbart sein**; sie entsteht nicht von selbst aus einer
@@ -84,7 +85,9 @@ Leistung wird erbracht, entspricht aber nicht den Anforderungen. Beispiel: Netzw
 - **Lieferverzug:** Ware/Leistung kommt zu spät an.
 - **Zahlungsverzug:** Kunde zahlt nicht pünktlich.
 
-**Rechte des Käufers bei Vertragsstörung (Kurzform):**
+**Rechte bei Verzug:** Nachfrist zur Leistung setzen → bei Fristablauf **Rücktritt**; **Schadensersatz** bei Verschulden; eine vereinbarte **Konventionalstrafe** (z. B. je Woche, meist mit Deckel). **Nacherfüllung ist ein Mängelrecht, kein Verzugsrecht.**
+
+**Rechte des Käufers bei mangelhafter Leistung (Mängelrechte, Kurzform):**
 - Nacherfüllung (Nachbesserung)
 - Minderung der Vergütung
 - Rücktritt vom Vertrag
@@ -98,7 +101,7 @@ Leistung wird erbracht, entspricht aber nicht den Anforderungen. Beispiel: Netzw
 |---|---|---|
 | **Grundlage** | **gesetzlich** vorgeschrieben (BGB), gilt automatisch | **freiwillige** Zusage des Herstellers oder Verkäufers |
 | **Umfang** | gesetzlich festgelegt | frei bestimmbar, geht über die Gewährleistung hinaus |
-| **Wer haftet** | der Verkäufer | wer die Garantie gibt — oft der Hersteller |
+| **Wer haftet** | beim Kauf der Verkäufer, beim Werkvertrag der Unternehmer (Auftragnehmer) | wer die Garantie gibt — oft der Hersteller |
 
 ⚠️ **Merksatz: Gewährleistung muss, Garantie kann.** Eine Garantie ersetzt die Gewährleistung
 nicht, sie kommt obendrauf.
@@ -200,7 +203,7 @@ Fragenkomplex 07, Taxonomiestufe Verständnis. Zeigt, dass IT-Leistungserbringun
 **Vision, Mission und Leitbild — drei Ebenen, die in Prüfungsaufgaben oft vermischt werden:**
 - **Mission:** *Was tun wir, für wen, womit?* Das Geschäft von heute in einem Satz.
 - **Vision:** *Wo wollen wir hin?* Ein anzustrebender Zustand in der Zukunft, bewusst ambitioniert.
-- **Leitbild:** *Nach welchen Grundsätzen?* Die Werte, an denen die Arbeit gemessen wird.
+- **Leitbild:** *Nach welchen Grundsätzen?* Die Werte, an denen die Arbeit gemessen wird, samt **Kundenversprechen** (was wir unseren Kunden zusagen).
 ►► **Ein brauchbares Leitbild wird an messbaren Zielen fest** — „bis 2030 klimaneutral
 produzieren" ist prüfbar, „Verantwortung übernehmen" allein nicht.
 
@@ -526,6 +529,13 @@ für einen begrenzten Kreis von Geschäften gedacht (**Artvollmacht** für eine 
 **keine Grundstücke veräußern oder belasten**, **keine Wechselverbindlichkeiten eingehen**, **keine Darlehen aufnehmen**
 und **keine Prozesse führen**.
 
+⚠️ **Handlungsvollmacht im Überblick:** Erteilt durch den Inhaber, bei der GmbH den Geschäftsführer, oder durch einen
+selbst Bevollmächtigten (anders als die Prokura). **Formfrei** (ausdrücklich oder stillschweigend), **nicht eintragungsfähig**.
+Eine interne Beschränkung wirkt nach außen nur, wenn der Dritte sie kannte oder kennen musste (§ 54 Abs. 3 HGB). Fehlt die
+Befugnis auch nach außen, ist das Geschäft schwebend unwirksam und wird erst durch **nachträgliche Genehmigung** des Inhabers wirksam (§ 177 BGB). Umfasst die Vollmacht
+alle gewöhnlichen Geschäfte des Betriebs, heißt sie **Generalhandlungsvollmacht** (Artvollmacht: eine Art, Einzelvollmacht: ein
+Geschäft). Die **Prokura** ist dagegen nach außen **nicht beschränkbar** (§ 50 HGB).
+
 **Vertretungsregeln**  
 ⚠️ **Die Aufbauorganisation ist ein Hebel auf die Durchlaufzeit, nicht nur ein Schaubild.**
 Zwei Ansatzpunkte, wenn Aufträge liegenbleiben: **(1) Hierarchiestufen verringern** — muss für
@@ -729,15 +739,15 @@ muss man erst darlegen; das unterschriebene Protokoll liegt vor.
 
 **Abnahme unter Vorbehalt:** Der Auftraggeber nimmt ab, **obwohl** er einen Mangel kennt, und
 vermerkt ihn ausdrücklich („unter Vorbehalt der Nachbesserung bis TT.MM.JJJJ"). Dann behält er
-seine Mängelrechte. **Ohne diesen Vorbehalt verliert er sie für bekannte Mängel** (§ 640 Abs. 3
+seine Mängelrechte. **Ohne diesen Vorbehalt verliert er für bekannte Mängel Nacherfüllung, Selbstvornahme, Minderung und Rücktritt; Schadensersatz bleibt** (§ 640 Abs. 3
 BGB) – siehe Merksätze am Ende des Abschnitts.
 
 ### Rechtliche Bedeutung des Abnahmeprotokolls
 
-1. **Gefahrenübergang:** Mit Unterzeichnung gehen Risiken vom Auftragnehmer auf Auftraggeber über. Wenn danach ein Server ausfällt, trägt der Auftraggeber das Risiko.
-2. **Beginn Gewährleistungszeit:** Gewährleistung läuft ab Abnahmeprotokoll (z. B. 2 Jahre bei Werkvertrag).
+1. **Gefahrenübergang:** Mit der Abnahme (auch ohne Unterschrift, § 644 BGB) gehen Risiken vom Auftragnehmer auf Auftraggeber über. Wenn danach ein Server ausfällt, trägt der Auftraggeber das Risiko.
+2. **Beginn Gewährleistungszeit:** Gewährleistung läuft ab Abnahme (z. B. 2 Jahre bei Werkvertrag).
 3. **Fälligkeit der Vergütung:** Mit Abnahme wird die Rechnung fällig. Vor Abnahme kann der Auftraggeber die Zahlung verweigern.
-4. **Beweismittel:** Im Streitfall ist das Protokoll Beweis für Leistungserbringung.
+4. **Beweismittel und Beweislast:** Im Streitfall ist das Protokoll Beweis für Leistungserbringung. Nach der Abnahme muss der Auftraggeber den Mangel beweisen (**Beweislastumkehr**; Beweislast für Mängel geht auf den Besteller über); vorher muss der Auftragnehmer die Mangelfreiheit belegen.
 
 ### Mängel und Mängelarten
 
@@ -888,7 +898,7 @@ und war die Einweisung vertragsgemäß erbracht, ist die Nachschulung ein neuer 
 
 - **Abnahmeprotokoll = Beweis der Leistung** → Ohne Unterschrift kein Nachweis
 - **Mit Abnahme → Gewährleistung läuft + Zahlung fällig** → Kritisch!
-- **Bekannte Mängel immer ins Protokoll aufnehmen** → Wer einen bekannten Mangel bei der Abnahme nicht vorbehält (§ 640 Abs. 3 BGB), verliert dafür wesentliche Mängelrechte
+- **Bekannte Mängel immer ins Protokoll aufnehmen** → Wer einen bekannten Mangel bei der Abnahme nicht vorbehält (§ 640 Abs. 3 BGB), verliert dafür Nacherfüllung, Selbstvornahme, Minderung und Rücktritt (Schadensersatz bleibt)
 
 ### Selbsttest
 
@@ -1011,7 +1021,7 @@ Zufriedene Kunden sind die beste Quelle für neue Aufträge:
 Der Kunde hat Problem A gelöst bekommen → Zeige Lösung für Problem B. Beispiel: "Sie haben jetzt modernes Netzwerk. Wie steht es mit Ihrer Cybersecurity?"
 
 **Wartungsverträge**  
-Nach Projektabschluss: Angebot eines SLA-Servicevertrag für laufende Wartung. Beispiel: "Für 500 EUR/Monat übernehmen wir 24/7-Monitoring und Notfall-Support."
+Nach Projektabschluss: Angebot eines SLA-Servicevertrag für laufende Wartung. Beispiel: "Für 500 EUR/Monat übernehmen wir 24/7-Monitoring, laufende Updates/Patches und Notfall-Support."
 
 **Upgrades und Erweiterungen (Up-Selling)**  
 Bestehende Systeme erweitern oder aufwerten. Beispiel (höherwertige Variante): "Mit der nächsthöheren Lizenz-Edition bzw. einem leistungsstärkeren Server erhalten Sie mehr Funktionen und Reserven." Eine reine Mengenerweiterung ist etwas anderes: "Sie haben 100 User-Lizenzen. Mit 200 Lizenzen könnten Sie die Außenstelle anschließen."

@@ -123,7 +123,7 @@ wie viele der 32 Bit zum Netzanteil gehören.
 ⚠️ **127 fehlt in der Tabelle mit Absicht:** `127.0.0.0/8` ist für **Loopback** reserviert.
 `127.0.0.1` ist immer der eigene Rechner — ein Ping darauf testet den TCP/IP-Stack, nicht das Netz.
 
-**Private Adressbereiche nach RFC 1918** — im Internet nicht routbar, deshalb frei verwendbar:
+**Private Adressbereiche nach RFC 1918** — im Internet nicht routbar, deshalb frei verwendbar (ins Internet gelangen die Geräte über **NAT** im Router, der private Adressen auf eine öffentliche umsetzt; siehe Modul 03, 3.1):
 
 | Bereich | CIDR | Adressen |
 |---|---|---|
@@ -497,6 +497,7 @@ Das Urheberrechtsgesetz (UrhG) schützt automatisch:
 - **Software ist geschützt:** Auch Quellcode unterliegt dem UrhG.
 - **Schutzdauer:** Während des Lebens des Urhebers + 70 Jahre (in der Regel)
 - **Konsequenzen:** Unerlaubte Kopie oder Weitergabe ist strafbar.
+- **Nicht übertragbar, nur Nutzungsrechte:** Das Urheberrecht selbst ist in Deutschland nicht übertragbar (§ 29 UrhG); es bleibt beim Urheber. Übertragen bzw. verkauft werden nur **Nutzungsrechte**. Wer Software kauft, erwirbt in der Regel ein Nutzungsrecht (die Lizenz), nicht das Urheberrecht.
 
 ### Lizenzarten
 
@@ -519,6 +520,7 @@ Das Urheberrechtsgesetz (UrhG) schützt automatisch:
 - **Verpflichtung (Copyleft-Klausel):** Wenn Sie eine geänderte Fassung **weitergeben**, müssen Sie den Quellcode dieser Fassung unter der GPL offenlegen. Wer GPL-Software nur im eigenen Betrieb anpasst und nicht weitergibt, muss nichts veröffentlichen.
 - **Nicht verwechseln:** GPL heißt **nicht kostenlos**. Frei ist der Quellcode, nicht der Preis — GPL-Software darf verkauft werden.
 - **Beispiel:** Linux ist GPL-lizenziert; jeder darf den Code nutzen und ändern. Wer eine geänderte Fassung als Produkt vertreibt, gibt den Quellcode mit heraus.
+- **Weitere freie Lizenzen:** Auch **MPL** und **LGPL** gehören zu den freien Lizenzen mit abgeschwächtem Copyleft; z. B. steht LibreOffice unter MPL 2.0 / LGPLv3. Die Kernregel bleibt: Wer die Software nur einsetzt und nicht weitergibt, muss nichts offenlegen.
 
 #### Pay-per-Use (Abrechnung nach Nutzung)
 
@@ -723,7 +725,7 @@ Site-to-Site kein einziger Arbeitsplatz eine VPN-Software.
 | **Netzwerkrouten tracen** | `tracert 8.8.8.8` | `traceroute 8.8.8.8` |
 | **DNS-Abfrage** | `nslookup example.com` | `nslookup example.com` oder `dig` |
 | **DNS-Zwischenspeicher leeren** | `ipconfig /flushdns` | `resolvectl flush-caches` |
-| **Aktive Verbindungen und offene Ports** | `netstat -an` | `netstat -an` oder `ss -tuln` |
+| **Aktive Verbindungen und offene Ports** | `netstat -an` | `netstat -an` oder `ss -tuln` (mit `-p` zusätzlich der Prozess: `ss -tulpn`) |
 | **Routing-Tabelle anzeigen** | `route print` | `ip route` oder `route -n` |
 | **MAC-Adressen der Adapter** | `getmac` | `ip link` |
 | **NetBIOS-Namen eines Zielrechners** | `nbtstat -a name` | – (Windows-eigen) |
@@ -987,6 +989,12 @@ class Auto {
 - Print-Statements (Variablen ausgeben)
 - Debugger (Breakpoints, Step-Into, Watch-Variablen)
 - Unit-Tests
+
+**Fehler vermeiden und finden:**
+- **Sprechende Bezeichner:** Variablen und Funktionen nach ihrer Aufgabe benennen (`anzahlBestellungen` statt `x`) – so fallen Logikfehler beim Lesen auf.
+- **Grenzfälle testen:** leere Liste, genau ein Element, Höchst- und Mindestwert, Wert direkt an der Grenze.
+- **Eingaben abfangen:** Ungültige oder fehlende Eingaben prüfen, bevor damit gerechnet wird.
+- **Testfälle mit festem Soll:** Zu jeder Eingabe steht das erwartete Ergebnis vorher fest; Abweichung = Fehler.
 
 ### Algorithmen und typische Rechenverfahren
 

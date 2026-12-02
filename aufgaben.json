@@ -28,8 +28,8 @@
   {
    "id": "A58",
    "titel": "Paket 2 (E092 F2): fehlende Begriffe im Verweisziel – Kurs ergänzen statt Fragen kürzen, je Kursdatei parallel (KURS_ABGLEICH.md KA/KB/KC/KF ohne F1-Befunde)",
-   "status": "offen",
-   "beleg": "E092"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 352: Kurs 01–07 + Spickzettel ergänzt (5 Arbeits-Sitzungen + Leitung), e3_gegenprobe --streng ohne Treffer 6 → 5, Begriffe 20 → 16, Release v2.14.12; Pool-Punkte = A61"
   },
   {
    "id": "A59",
@@ -354,6 +354,12 @@
    "titel": "Q9 Fälle-Qualitätsrunde (9 Fälle, 45 Teilaufgaben)",
    "status": "erledigt",
    "beleg": "BUILD_LOG 349: docs/befunde/QUALITAET_FAELLE.md 18 B / 27 Ä / 0 L, 26 Verweis-Abschnitte korrigiert, Wichtigkeit 45/45"
+  },
+  {
+   "id": "A61",
+   "titel": "Nutzer: Pool-Punkte aus Paket 2 entscheiden – docs/befunde/KURS_ABGLEICH.md „Umsetzung Paket 2“, Abschnitt „Für den Nutzer“ (M01-010, M01-735, M01-207, FALL-01-e, M03-109/964/772/310, M05-306, M06-960, M06-403, M07-302/604/106)",
+   "status": "offen",
+   "beleg": "BUILD_LOG 352"
   }
  ]
 }

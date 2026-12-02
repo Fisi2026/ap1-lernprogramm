@@ -1,4 +1,4 @@
-import{r as e}from"./rolldown-runtime-hePW80VL.js";import{d as t,n,v as r}from"./input-IarGOL-0.js";import{i,n as a,r as o,t as s}from"./accordion-Dx35mwbb.js";import{t as c}from"./search-CbdHOTLV.js";import{A as l,D as u,F as d,M as f,N as p,O as m,P as h,j as g,k as _}from"./index-ijrGwWbZ.js";var v=e(r(),1),y=`# AP1-Spickzettel – Die wichtigsten Fakten, Formeln und Merksätze
+import{r as e}from"./rolldown-runtime-hePW80VL.js";import{d as t,n,v as r}from"./input-IarGOL-0.js";import{i,n as a,r as o,t as s}from"./accordion-Pu0I--7i.js";import{t as c}from"./search-BIzbPKnz.js";import{A as l,D as u,F as d,M as f,N as p,O as m,P as h,j as g,k as _}from"./index-BY1WXAj6.js";var v=e(r(),1),y=`# AP1-Spickzettel – Die wichtigsten Fakten, Formeln und Merksätze
 
 Kompakte Gesamtzusammenfassung aller Module. Prüfung: „Einrichten eines IT-gestützten Arbeitsplatzes", 90 Minuten, 4 ungebundene Aufgaben, 100 Punkte, 20 % der Gesamtprüfung. **Nicht in AP1:** SQL, RAID, Normalformen, Struktogramm/PAP, WiSo als eigener Bereich.
 
@@ -21,7 +21,7 @@ Kompakte Gesamtzusammenfassung aller Module. Prüfung: „Einrichten eines IT-ge
 - **Meilenstein = Raute**, ein Ereignis **ohne eigene Dauer**
 - **Abhängigkeitspfeil:** Vorgang startet erst nach seinem Vorgänger
 - **Überschneidung:** nur bei *gemeinsamen* Zeitabschnitten – Balken, die sich an der Grenze berühren, überschneiden sich **nicht**
-- Gantt zeigt Zeit und Auslastung anschaulich, aber **keine Puffer und keinen kritischen Weg** – dafür der Netzplan
+- Gantt zeigt Zeit und Auslastung anschaulich; Puffer und kritischen Weg nur, wenn die Abhängigkeiten bekannt sind (Pfeile oder Text) – berechnet werden sie im **Netzplan**
 
 **Managementtechniken:** **MbO** (Führung über vereinbarte Ziele) · **MbE** (Eingriff nur bei Abweichung) · **MbD** (Aufgabe *und* Verantwortung delegieren).
 
@@ -66,11 +66,11 @@ Kompakte Gesamtzusammenfassung aller Module. Prüfung: „Einrichten eines IT-ge
 DNS/HTTP/SSH = Schicht 7, TCP/UDP = 4, IP/Router = 3, Switch/MAC = 2.
 **TCP/IP-Modell:** Anwendung (OSI 5–7) · Transport (4) · Internet (3) · Netzzugang (1–2).
 
-**Twisted Pair:** max. **100 m** (90 m fest + Patchkabel), darüber Glasfaser. Cat 5e = 1 Gbit/s · Cat 6 = 1 Gbit/s (10 Gbit/s nur bis ~55 m) · Cat 6a = 10 Gbit/s auf 100 m.
+**Twisted Pair:** max. **100 m** (90 m fest + Patchkabel), darüber Glasfaser. Cat 5e = 1 Gbit/s · Cat 6 = 1 Gbit/s (10 Gbit/s nur bis ~55 m) · Cat 6a = 10 Gbit/s auf 100 m. Cat 7 = durchgehend geschirmt, 10 Gbit/s bis 100 m. LWL: Singlemode 100+ km, Multimode bis ca. 2 km (günstiger).
 
-**Dateisysteme:** FAT32 (max. 4-GB-Dateien, kompatibel), NTFS (Windows, Rechte/Journaling), APFS (macOS), ext4 (Linux).
+**Dateisysteme:** FAT32 (max. 4-GB-Dateien, kompatibel), NTFS (Windows, Rechte/Journaling; unter macOS nur lesbar), APFS (macOS), ext4 (Linux).
 
-**WLAN:** 802.11n = Wi-Fi 4 (2,4 + 5 GHz), ac = Wi-Fi 5 (nur 5 GHz), ax = Wi-Fi 6 (2,4 + 5 GHz). **6 GHz erst mit Wi-Fi 6E**; alle drei Bänder gleichzeitig erst mit Wi-Fi 7 (802.11be, seit 2024).
+**WLAN:** 802.11n = Wi-Fi 4 (2,4 + 5 GHz), ac = Wi-Fi 5 (nur 5 GHz), ax = Wi-Fi 6 (2,4 + 5 GHz). **6 GHz erst mit Wi-Fi 6E**; alle drei Bänder gleichzeitig erst mit Wi-Fi 7 (802.11be, seit 2024), Kanalbreite bis 320 MHz.
 
 **Formeln:**
 - **Übertragungszeit = Datenmenge ÷ Übertragungsrate** — Einheiten! 1 Byte = 8 Bit; GB → Mbit: ×8×1000. *Beispiel: 2,5 GB über 50 Mbit/s = 20.000 Mbit ÷ 50 = 400 s ≈ 6:40 min.*
@@ -101,7 +101,7 @@ DNS/HTTP/SSH = Schicht 7, TCP/UDP = 4, IP/Router = 3, Switch/MAC = 2.
 
 **Konsolenbefehle:** dir/ls, mkdir, del/rm, copy/cp, ipconfig / ip addr, arp, chmod (Linux-Rechte), ping, tracert/traceroute, nslookup.
 
-**Lizenzen:** EULA (Endnutzer), OEM (an Gerät gebunden), GNU GPL (Copyleft: wer eine geänderte Fassung weitergibt, muss den Quellcode offenlegen), Pay-per-Use. UrhG: Schutz entsteht automatisch mit der Schöpfung.
+**Lizenzen:** EULA (Endnutzer), OEM (an Gerät gebunden), GNU GPL (Copyleft: wer eine geänderte Fassung weitergibt, muss den Quellcode offenlegen), Pay-per-Use. UrhG: Schutz entsteht automatisch mit der Schöpfung; das Urheberrecht ist nicht übertragbar, nur Nutzungsrechte (§ 29 UrhG).
 
 **Programmierung:**
 - Compiler (einmal übersetzen, schnell: C/C++) vs. Interpreter (zeilenweise: Python, JS)
@@ -126,6 +126,8 @@ DNS/HTTP/SSH = Schicht 7, TCP/UDP = 4, IP/Router = 3, Switch/MAC = 2.
 
 **PDCA:** Plan (Ist/Ziel/Maßnahmen) → Do (umsetzen) → Check (messen) → Act (anpassen, standardisieren) → wieder Plan.
 
+**QM-Phasen:** Planung (Ziele) · Lenkung (laufend steuern) · Sicherung (prüfen, **Audit**) · Verbesserung (aus Befunden lernen). **Testfall:** Vorbedingung + Schritte + Soll/Ist; Vorbedingung fehlt → Durchlauf ungültig, wiederholen, beide Läufe protokollieren.
+
 **Testprotokoll Arbeitsplatz:** Datum, Prüfer, Prüfpunkte (Boot, Netzwerk/Domäne, Peripherie, Software), Ergebnis OK/Fehler, Bemerkung, Unterschrift, Freigabe.
 
 > Merke: „Plan ohne Do ist Theorie, Do ohne Check ist Glücksspiel, Check ohne Act ist sinnlos."
@@ -135,8 +137,10 @@ DNS/HTTP/SSH = Schicht 7, TCP/UDP = 4, IP/Router = 3, Switch/MAC = 2.
 ## Modul 06 – IT-Sicherheit und Datenschutz
 
 **Schutzziele (CIA):** Vertraulichkeit (Verschlüsselung, Rechte), Integrität (Hashwerte, Signaturen), Verfügbarkeit (Backup, Redundanz).
+Viertes Ziel oft: **Authentizität** (Echtheit des Absenders); erweitert auch **Zurechenbarkeit** (wer hat gehandelt – Protokolle, persönliche Konten).
 
 **TOM (Art. 32 DSGVO):** technische (Firewall, Verschlüsselung, Backup) + organisatorische Maßnahmen (Richtlinien, Schulung, Berechtigungskonzept).
+Auch TOM: **Pseudonymisierung** (Art. 32). **DSGVO ↔ BDSG:** BDSG ergänzt die DSGVO über Öffnungsklauseln, Unionsrecht geht vor.
 
 **DSB-Pflicht:** § 38 BDSG — i. d. R. ab 20 Personen mit ständiger automatisierter Verarbeitung. IT-Sicherheitsbeauftragter: meist freiwillig.
 
@@ -177,7 +181,7 @@ DNS/HTTP/SSH = Schicht 7, TCP/UDP = 4, IP/Router = 3, Switch/MAC = 2.
 | Lizenzvertrag | Nutzungsrecht | Microsoft 365 |
 | Servicevertrag/SLA | messbare Servicewerte | 99,9 % Verfügbarkeit, Reaktionszeit |
 
-**Abnahmeprotokoll (Werkvertrag):** Gefahrenübergang, Gewährleistungsbeginn, Vergütung wird fällig, Beweismittel. Bekannte Mängel immer vorbehalten (§ 640 Abs. 3 BGB)!
+**Abnahmeprotokoll (Werkvertrag):** Gefahrenübergang, Gewährleistungsbeginn, Vergütung wird fällig, Beweismittel. Gefahrenübergang mit der Abnahme (auch ohne Unterschrift, § 644 BGB); danach liegt die **Beweislast** für Mängel beim Auftraggeber. Bekannte Mängel immer vorbehalten – sonst gehen Nacherfüllung, Selbstvornahme, Minderung und Rücktritt verloren, Schadensersatz bleibt (§ 640 Abs. 3 BGB)!
 
 **Mängelarten:** Schlechtleistung (schlechte Qualität), Falschlieferung (aliud – etwas anderes), Minderlieferung (zu wenig). Rechte: Nacherfüllung, Minderung, Rücktritt, Schadensersatz.
 

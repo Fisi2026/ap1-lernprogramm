@@ -27,6 +27,8 @@ Die drei Schutzziele bilden das Fundament jeder IT-Sicherheitsstrategie:
 
 **Merksatz:** CIA = Drei Säulen der Sicherheit – keiner darf wegfallen!
 
+Häufig wird als viertes Ziel die **Authentizität** genannt (Echtheit des Absenders; Maßnahmen: digitale Signatur, Zertifikat). Erweitert kommt die **Zurechenbarkeit (Verbindlichkeit)** hinzu – Protokolle, persönliche Konten und Zeitstempel weisen nach, WER gehandelt hat.
+
 ### Technische und organisatorische Maßnahmen (TOM)
 
 **Rechtliche Grundlage:** Art. 32 DSGVO (Datenschutz-Grundverordnung) verpflichtet zur Implementierung angemessener technischer und organisatorischer Maßnahmen.
@@ -37,6 +39,7 @@ Die drei Schutzziele bilden das Fundament jeder IT-Sicherheitsstrategie:
 - Personal Firewall (Softwarezugriff auf Netzwerk limitieren)
 - Backup und Notfallwiederherstellung (Verfügbarkeit)
 - Netzwerk-Segmentierung und DMZ (Demilitarisierte Zone)
+- **Pseudonymisierung** personenbezogener Daten, wo möglich (Art. 32 Abs. 1 lit. a DSGVO; Erklärung siehe unten)
 
 **Organisatorische Maßnahmen (O):**
 - IT-Sicherheitsrichtlinien und Policies (z. B. Passwort-Policy)
@@ -82,7 +85,8 @@ Virenschutz ist eine **technische Maßnahme** (TOM) gegen Schadsoftware (Malware
 Moderne BSI-Empfehlungen (Stand 2024):
 - **Länge statt Komplexität:** Mindestens 12 Zeichen, lieber lange Passphrasen (z. B. „Blauer!Elefant-tanzt7x")
 - **Keine erzwungenen regelmäßigen Wechsel** ohne Anlass (führt zu schwachen Passwörtern)
-- **Keine Wiederverwendung** der letzten 5 Passwörter
+- **Passwort-Historie:** die letzten 5 Passwörter nicht erneut verwenden
+- **Pro Dienst ein eigenes Passwort** – sonst öffnet ein Leak bei einem Dienst alle Konten (Credential-Stuffing: Angreifer probieren gestohlene Zugangsdaten bei vielen anderen Diensten aus)
 - **Speicherung nur gehasht mit Salt** – mit einem bewusst langsamen Verfahren wie **bcrypt, scrypt oder Argon2**;
   ein schneller Hash wie SHA-256 allein genügt für Passwörter nicht
 - **Multi-Faktor-Authentifizierung (MFA)** bevorzugt (2. Faktor: SMS, Authenticator-App, Hardware-Token)
@@ -148,13 +152,15 @@ Fünf Merkmale, von denen in einer Prüfungsaufgabe meist drei genannt werden so
 
 ### Datenschutzgesetze: DSGVO und BDSG
 
+Die DSGVO gilt als EU-Verordnung unmittelbar; das BDSG ergänzt sie dort, wo sie den Mitgliedstaaten Spielraum lässt (Öffnungsklauseln, z. B. Art. 37 Abs. 4 DSGVO → § 38 BDSG). Bei Widerspruch geht das Unionsrecht vor.
+
 **Personenbezogene Daten (Art. 4 DSGVO):** Alle Informationen, die sich auf eine natürliche Person beziehen (Name, Adresse, IP-Adresse, Cookies, Metadaten).
 
 **Geltungsbereich – Marktortprinzip (Art. 3 DSGVO):** Die DSGVO gilt nicht nur für Stellen mit Sitz in der EU, sondern auch
 für Anbieter außerhalb der EU, sobald sie Personen in der EU Waren oder Dienste anbieten oder ihr Verhalten beobachten.
 
 **Rechte der Betroffenen:**
-- **Auskunftspflicht:** Unternehmen muss offenlegen, welche Daten es speichert – Antwort **binnen eines Monats**
+- **Auskunftspflicht:** Unternehmen muss offenlegen, welche Daten es speichert, **wozu** (Zwecke), **woher** sie stammen, **an wen** sie gehen (Empfänger) und **wie lange** sie gespeichert werden (Art. 15) – Antwort **binnen eines Monats**
   (Art. 12 Abs. 3), bei komplexen oder vielen Anträgen um zwei Monate verlängerbar
 - **Berichtigung:** Fehlerhafte Daten müssen korrigiert werden
 - **Löschung (Recht auf Vergessenwerden):** Daten müssen gelöscht werden, wenn Grund entfällt
@@ -194,7 +200,7 @@ das eine **meldepflichtige Verletzung des Schutzes personenbezogener Daten**.
 | **Betroffene Personen** | unverzüglich, **wenn ein hohes Risiko** für sie besteht | Art. 34 DSGVO |
 
 ⚠️ **Die 72 Stunden laufen ab Bekanntwerden, nicht ab dem Vorfall.** Eine Meldung entfällt nur,
-wenn ein Risiko für die Betroffenen **unwahrscheinlich** ist.
+wenn ein Risiko für die Betroffenen **unwahrscheinlich** ist. Wer nach 72 Stunden meldet, muss die Verzögerung begründen.
 ⚠️ **Verschlüsselung ist der Ausweg:** War das Gerät vollständig verschlüsselt, sind die Daten
 für den Finder unzugänglich — das Risiko sinkt, und die Benachrichtigung der Betroffenen kann
 entfallen. **Deshalb ist Geräteverschlüsselung keine Kür.**
@@ -554,7 +560,7 @@ eine **USV**, nicht das RAID.
 |---|---|---|---|
 | **Hashwert** | Einwegfunktion; gleicher Input → gleicher Hashwert | Integritätsprüfung; Passwort-Speicherung nur mit langsamem Verfahren und Salt | SHA-256 (Integrität), bcrypt/scrypt/Argon2 (Passwörter) |
 | **Zertifikat** | Digitale Identität (ausgestellt von CA = Certificate Authority) | Webseiten-Authentizität, Vertrauen | SSL/TLS-Zertifikat |
-| **Digitale Signatur** | Hash wird mit privatem Schlüssel signiert → Authentizität + Integrität | E-Mail-Authentizität, Vertragsunterzeichnung | Signierung mit privatem RSA-Schlüssel |
+| **Digitale Signatur** | Hash wird mit privatem Schlüssel signiert → Authentizität + Integrität (Nicht-Abstreitbarkeit; rechtlich der Unterschrift gleichgestellt nur als qualifizierte Signatur nach eIDAS) | E-Mail-Authentizität, Vertragsunterzeichnung | Signierung mit privatem RSA-Schlüssel |
 
 ### Authentifizierung und Autorisierung
 
