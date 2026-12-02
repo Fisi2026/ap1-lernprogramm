@@ -52,6 +52,8 @@ Häufig wird als viertes Ziel die **Authentizität** genannt (Echtheit des Absen
 Schulung) oder **reaktiv** (nach dem Vorfall, um den Schaden zu begrenzen – Backup zurückspielen, Notfallplan aktivieren).
 Art (technisch/organisatorisch) und Zeitpunkt sind unabhängig: Ein gutes Sicherheitskonzept besetzt alle vier Kombinationen.
 
+**Datenschutz-Folgenabschätzung (DSFA):** Die DSFA ist eine **eigene Pflicht nach Art. 35 DSGVO** und **keine TOM nach Art. 32**. Sie ist durchzuführen, wenn eine Verarbeitung voraussichtlich ein **hohes Risiko** für die Rechte und Freiheiten der betroffenen Personen birgt (z. B. umfangreiche Videoüberwachung oder umfangreiche Verarbeitung besonderer Kategorien personenbezogener Daten nach Art. 9) – und zwar **vor** Beginn der Verarbeitung. Sie bewertet die Risiken und legt fest, welche Maßnahmen (TOM) zur Eindämmung nötig sind; die Maßnahmen selbst bleiben TOM nach Art. 32.
+
 ### Virenschutz (Malware-Schutz)
 
 Virenschutz ist eine **technische Maßnahme** (TOM) gegen Schadsoftware (Malware: Viren, Würmer, Trojaner, Ransomware). Ein Virenschutzprogramm erkennt Schadsoftware auf drei Wegen:
