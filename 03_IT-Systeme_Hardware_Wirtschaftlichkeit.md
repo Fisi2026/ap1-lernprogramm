@@ -118,7 +118,7 @@ Patchkabel → Switch.**
 **Länge und Kategorie:** Twisted-Pair-Kupfer trägt Ethernet höchstens **100 m** je Strecke – **90 m festverlegt** plus
 zusammen rund 10 m Patchkabel an beiden Enden; längere Wege, etwa zwischen Gebäuden, laufen über Glasfaser – oder die Strecke wird durch einen Zwischenverteiler mit aktivem Gerät (Switch) in zwei Strecken geteilt. Die
 **Kategorie** bestimmt die Datenrate: **Cat 5e** reicht für 1 Gbit/s, **Cat 6** für 1 Gbit/s und 10 Gbit/s nur bis
-rund **55 m**, **Cat 6a** für **10 Gbit/s auf vollen 100 m**. **Cat 7** ist durchgehend geschirmt und für 10 Gbit/s bis 100 m ausgelegt; Cat 6 hat gegenüber Cat 5e bessere Übertragungseigenschaften (höhere Frequenz, weniger Übersprechen).
+rund **55 m**, **Cat 6a** für **10 Gbit/s auf vollen 100 m**. **Cat 7** ist durchgehend geschirmt und für 10 Gbit/s bis 100 m ausgelegt; Cat 6 hat gegenüber Cat 5e bessere Übertragungseigenschaften (höhere Frequenz, weniger Übersprechen): Cat 5e ist bis **100 MHz** spezifiziert, Cat 6 bis **250 MHz**, Cat 6a bis **500 MHz**.
 
 ⚠️ **Das Patchpanel ist passiv** — es rangiert nur Kabel und trifft keine Entscheidung. Aktiv
 ist erst der Switch. Wer im Prüfungsbild das „aktive Gerät" sucht, meint den Switch.
