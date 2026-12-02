@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.14.10
+
+Korrekturen aus dem poolweiten Fehlerklassen-Nachscan: Erklärungen zu Abnahme (§ 640 BGB) und Flächentarifvertrag (gilt nur für Tarifgebundene) berichtigt, „Werktage“ in Backup-Aufgaben durch „Arbeitstage“ ersetzt, BITV-Erklärung präzisiert, ein Verweis auf den richtigen Kursabschnitt (Passwort-Policy) und vier Gesetzesverweise bei Rechtsformen-Aufgaben genauer.
+
 ## v2.14.9
 
 Fallaufgaben überarbeitet: 26 Verweise zeigen jetzt auf den Kursabschnitt, der das Thema wirklich erklärt; vier inhaltliche Korrekturen (Datenübernahme im Einführungsplan, DSGVO-Begriff der Datenpanne, Servicezeit „montags bis freitags“, Erklärung zur Übertragungszeit).

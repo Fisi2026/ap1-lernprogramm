@@ -4,8 +4,14 @@
   {
    "id": "A54",
    "titel": "Poolweiter Nachscan aller Fehlerklassen aus QUALITAET_M01–M08 (+ FAELLE) über alle pool/*.json, jeden Treffer bewerten → docs/befunde/NACHSCAN_KLASSEN.md; Ä nach Muster umsetzen (Cloud, Opus)",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 350: tools/nachscan_klassen.js (44 Klassen, --probe 90/90), 271 Treffer bewertet, 12 Fragen geändert, Release v2.14.10; Rest = A57"
+  },
+  {
+   "id": "A57",
+   "titel": "Nutzer: Nachscan-Fragen entscheiden – docs/befunde/NACHSCAN_KLASSEN.md N1 (M06-627 → AP2, 626 bleibt), N2 (M08-615 Lücke „tarifgebundene Betriebe“), N3 (M07-404 Typ konsole → lueckentext); dazu 2 Zweige vom PC löschen (Cloud 403)",
    "status": "offen",
-   "beleg": "BUILD_LOG 349: nicht begonnen (5h-Budget); nachscan.js der Vorläufer lag in _to_delete und ist weg – Regexe aus den QUALITAET-Dateien neu bauen, erst --probe an bekannten Fällen"
+   "beleg": "BUILD_LOG 350"
   },
   {
    "id": "A55",

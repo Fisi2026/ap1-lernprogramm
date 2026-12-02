@@ -31,6 +31,10 @@ Hilfsskript hier nachsehen** – am 28.07. entstanden acht Wegwerf-Skripte, eine
 #                              INNERHALB einer Sitzung, s. Abschnitt 6). Neu 10.09.
 #                              ⚠️ **`--ohne-relevanz` ist die Gegenprobe zu Abschnitt 1:** ohne
 #                              Relevanzgewichtung fallen alle Modul-Abweichungen auf ±0,3 zusammen.
+#   `node tools/nachscan_klassen.js [--klasse K07|--zahlen|--probe]` . **Fehlerklassen-Nachscan** (02.12.2026,
+#                              A54): 44 Klassen aus QUALITAET_M01–M08/FAELLE als Regex über jede Frage, Fall-Teilaufgabe
+#                              und Fall-Szenario; `--probe` 90/90. Kandidatenfilter – jeden Treffer lesen
+#                              (Ergebnis `docs/befunde/NACHSCAN_KLASSEN.md`).
 #   `python3 tools/e3_gegenprobe.py [--alle|--e2|--streng]` . **Gegenprobe zu Verweisen:** kommt ein
 #                              Stichwort des Verweistextes im Zielabschnitt vor?
 #                              ⚠️ **`--streng` (31.08.): JEDES fehlende Stichwort, nach BEGRIFF

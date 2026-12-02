@@ -4084,7 +4084,7 @@
     ],
     "erklaerungKurz": "Credential-Stuffing: Ein gestohlenes Passwort ermöglicht Zugriff auf ALLE Dienste → kritisches Risiko. Prävention: Passwort-Manager (z. B. Bitwarden, 1Password) + 2FA.",
     "erklaerungLang": "Credential-Stuffing nutzt ein geleaktes Passwort automatisiert bei allen anderen Diensten.\n• Ist ein Passwort bekannt, prüft der Angreifer automatisiert, ob es bei Gmail, LinkedIn, PayPal, Banking usw. funktioniert.\n• Es funktioniert überall dort, wo Nutzer dasselbe Passwort wiederverwenden.\n• Im Beispiel kompromittiert das Leak die E-Mail (Zugriff auf Resetmails für alle anderen Services), die Bank (Geldtransfer) und die Cloud (Zugriff auf sensible Unternehmensdaten).\n• Lösung 1 – Passwort-Manager: Eindeutige Passwörter für jeden Service kann sich niemand von Hand merken. Ein Passwort-Manager (Bitwarden, 1Password, KeePass) generiert und speichert starke, eindeutige Passwörter; der Nutzer merkt sich nur 1 starkes Masterpasswort.\n• Lösung 2 – Zwei-Faktor-Authentifizierung (2FA): Auch ein gestohlenes Passwort nützt dem Angreifer ohne den zweiten Faktor nichts, z.B. ohne die Authenticator-App.\n• Lösung 3 – Breach-Monitoring: Tools wie 'Have I Been Pwned' benachrichtigen, wenn eine E-Mail in einem Leak ist.\nMerke: Eine Kombination aus Passwort-Manager und 2FA ist heute der Standard-Schutz.",
-    "verweis": "Modul 06, Abschnitt 6.4 — Authentifizierung und Passwort-Sicherheit"
+    "verweis": "Modul 06, Abschnitt 6.1 – IT-Sicherheitsrichtlinien – Passwort-Policy"
   },
   {
     "id": "M06-206",
@@ -5522,7 +5522,7 @@
         "formel": "tage*vollMB"
       },
       {
-        "text": "Berechne die Anzahl der differenziellen Backups (5 Werktage je Woche, also 5 × {tage} ÷ 7).",
+        "text": "Berechne die Anzahl der differenziellen Backups (5 Arbeitstage je Woche, also 5 × {tage} ÷ 7).",
         "einheit": "Backups",
         "formel": "5*tage/7"
       },
@@ -5538,7 +5538,7 @@
       }
     ],
     "erklaerungKurz": "Speicherbedarf = (Vollbackups × Größe) + (differentielle × Größe), umgerechnet in GB. 1 GB = 1.000 MB – MB und GB sind dezimale Präfixe; die binäre Umrechnung mit 1.024 gehört zu MiB und GiB.",
-    "erklaerungLang": "Der Speicherbedarf ergibt sich aus den Vollbackups plus den differentiellen Backups, umgerechnet in GB.\n• Schritt 1: {tage} Tage × {vollMB} MB = {s1} MB für alle Vollbackups.\n• Schritt 2: 5 Werktage je Woche × ({tage} ÷ 7 Wochen) = {s2} differentielle Backups.\n• Schritt 3: {s2} × {diffMB} MB = {s3} MB für differentielle Backups.\n• Schritt 4: ({s1} + {s3}) MB = {s1+s3} MB ÷ 1.000 ≈ {s4|2} GB.\n• Die Ohligschläger Modevertrieb GmbH sollte daher eine Speicherlösung oberhalb von {s4|2} GB (mit Puffer) bereitstellen.\nMerke: Bei täglicher Vollsicherung sparen die zusätzlichen differenziellen Sicherungen keinen Speicher – sie senken den möglichen Datenverlust zwischen zwei Vollsicherungen (RPO = Recovery Point Objective, zulässiger Datenverlust).",
+    "erklaerungLang": "Der Speicherbedarf ergibt sich aus den Vollbackups plus den differentiellen Backups, umgerechnet in GB.\n• Schritt 1: {tage} Tage × {vollMB} MB = {s1} MB für alle Vollbackups.\n• Schritt 2: 5 Arbeitstage je Woche × ({tage} ÷ 7 Wochen) = {s2} differentielle Backups.\n• Schritt 3: {s2} × {diffMB} MB = {s3} MB für differentielle Backups.\n• Schritt 4: ({s1} + {s3}) MB = {s1+s3} MB ÷ 1.000 ≈ {s4|2} GB.\n• Die Ohligschläger Modevertrieb GmbH sollte daher eine Speicherlösung oberhalb von {s4|2} GB (mit Puffer) bereitstellen.\nMerke: Bei täglicher Vollsicherung sparen die zusätzlichen differenziellen Sicherungen keinen Speicher – sie senken den möglichen Datenverlust zwischen zwei Vollsicherungen (RPO = Recovery Point Objective, zulässiger Datenverlust).",
     "verweis": "Modul 06, Abschnitt 6.4 – Backup & Verfügbarkeit",
     "variablen": {
       "vollMB": {
@@ -5571,7 +5571,7 @@
     "gebiet": "A3",
     "typ": "hotspot",
     "schwierigkeit": 2,
-    "frage": "Die Bruchhausen Giessereitechnik GmbH sichert ihre Daten nach dem Großvater-Vater-Sohn-Prinzip. Klicke die Generation an, die an jedem Werktag neu erstellt wird.",
+    "frage": "Die Bruchhausen Giessereitechnik GmbH sichert ihre Daten nach dem Großvater-Vater-Sohn-Prinzip. Klicke die Generation an, die täglich neu erstellt wird.",
     "svg": "<svg viewBox='0 0 420 180' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='13'><text x='210' y='25' text-anchor='middle' font-weight='bold'>Backup-Rotation (Generationenprinzip)</text><rect x='30' y='70' width='100' height='50' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='80' y='100' text-anchor='middle'>Sohn</text><line x1='130' y1='95' x2='160' y2='95' stroke='#2A2F39' stroke-width='2'/><rect x='160' y='70' width='100' height='50' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='210' y='100' text-anchor='middle'>Vater</text><line x1='260' y1='95' x2='290' y2='95' stroke='#2A2F39' stroke-width='2'/><rect x='290' y='70' width='100' height='50' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='340' y='100' text-anchor='middle'>Großvater</text><text x='210' y='155' text-anchor='middle' font-size='12' fill='#69707D'>Rotation von links nach rechts</text></svg>",
     "zonen": [
       {
@@ -5599,7 +5599,7 @@
         "label": "Großvater"
       }
     ],
-    "erklaerungKurz": "Der Sohn ist die Tagessicherung: Sie wird werktäglich neu erstellt. Vater = Wochensicherung, Großvater = Monatssicherung.",
+    "erklaerungKurz": "Der Sohn ist die Tagessicherung: Sie wird täglich neu erstellt. Vater = Wochensicherung, Großvater = Monatssicherung.",
     "erklaerungLang": "Täglich neu erstellt wird die Sohn-Generation.\n• Beim Generationenprinzip (Großvater-Vater-Sohn) gibt es drei Sicherungsebenen.\n• Die Sohn-Sicherungen entstehen täglich, z. B. Montag bis Donnerstag.\n• Die Vater-Sicherung entsteht wöchentlich, z. B. freitags.\n• Die Großvater-Sicherung entsteht monatlich, z. B. am Monatsende.\n• Ältere Generationen werden länger aufbewahrt und meist ausgelagert.\nMerke: So lassen sich Daten auch dann wiederherstellen, wenn ein Fehler erst nach Tagen oder Wochen bemerkt wird.",
     "verweis": "Modul 06, Abschnitt 6.4 – Backup-Strategien & Generationenprinzip"
   },
