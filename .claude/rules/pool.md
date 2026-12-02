@@ -3,7 +3,6 @@ paths:
   - "pool/**"
   - "0*_*.md"
   - "99_Spickzettel.md"
-  - "WISO_SPICK_M08.md"
   - "begriffe_belegt.json"
   - "zitate_belegt.json"
   - "inhaltstraeger.json"

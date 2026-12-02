@@ -3,7 +3,7 @@
 **Quelle:** IHK-Prüfungskatalog Fachinformatiker/-in Systemintegration, 2. Auflage 2024, AP1-Teil (S. 9–16).
 **Prüfungsbereich AP1:** „Einrichten eines IT-gestützten Arbeitsplatzes" – 90 Minuten, 20 % Gewichtung, 4 ungebundene Aufgaben (je 20–30 Punkte, gesamt 100 Punkte).
 
-**Wichtige Abgrenzung laut Katalog (2. Auflage):** SQL und RAID sind ausschließlich Thema der AP2. Struktogramm und PAP wurden gestrichen (stattdessen Pseudocode und UML). Wirtschafts- und Sozialkunde ist eigener Prüfungsbereich der AP2 – wirtschaftliche Themen tauchen in AP1 nur innerhalb der Fragenkomplexe 02, 03 und 07 auf.
+**Wichtige Abgrenzung laut Katalog (2. Auflage):** SQL und RAID sind ausschließlich Thema der AP2. Struktogramm und PAP wurden gestrichen (stattdessen Pseudocode und UML). Wirtschafts- und Sozialkunde ist eigener Prüfungsbereich der AP2 – wirtschaftliche Themen tauchen in AP1 nur innerhalb der Fragenkomplexe 02, 03 und 07 auf. Kurs 08 (seit 02.12.2026) behandelt WiSo als AP2-Stoff – für AP1 nicht prüfungsrelevant.
 
 ## Kursmodule (= Fragenkomplexe des Katalogs, in Katalog-Reihenfolge = Auftragsdurchlauf)
 
@@ -16,6 +16,7 @@
 | 05 | `05_Qualitaetssicherung.md` | 05 Durchführen und Dokumentieren qualitätssichernder Maßnahmen |
 | 06 | `06_IT-Sicherheit_und_Datenschutz.md` | 06 Umsetzen, Integrieren und Prüfen von Maßnahmen zur IT-Sicherheit und zum Datenschutz |
 | 07 | `07_Leistungserbringung_und_Auftragsabschluss.md` | 07 Erbringen der Leistungen und Auftragsabschluss |
+| 08 | `08_Wirtschafts_und_Sozialkunde.md` | WiSo – Prüfungsbereich der AP2 (nicht AP1) |
 | 99 | `99_Spickzettel.md` | Gesamtzusammenfassung |
 
 ## Themenliste mit Status
@@ -89,3 +90,17 @@ Status: offen → in Arbeit → fertig → geprüft
 | 7.5 | Veränderungsprozesse begleiten und unterstützen: Promotoren/Bremser/Skeptiker/Widerständler, Ursachen von Widerständen, Mitarbeiterqualifizierung (Blended Learning, Multiplikatoren) | geprüft |
 | 7.6 | Leistungsübergabe und Einweisungen (planen, dokumentieren): Abnahmeprotokoll, Mängelarten (Schlechtleistung, Falsch-, Minderlieferung) | geprüft |
 | 7.7 | Leistungserbringung bewerten und dokumentieren: Soll-Ist-Vergleich, Abweichungsanalyse, Nachkalkulation, Lessons Learned, Nachfolgeaufträge | geprüft |
+
+### Modul 08 – Wirtschafts- und Sozialkunde (AP2 / WiSo, für AP1 nicht prüfungsrelevant)
+
+| Nr. | Thema | Status |
+|---|---|---|
+| 8.1 | Berufsausbildung im dualen System und Ausbildungsvertrag: duales System, § 11 BBiG (Textform), Probezeit, Freistellung/Anrechnung (§ 15 BBiG), gestreckte Abschlussprüfung | fertig |
+| 8.2 | Rechte und Pflichten im Ausbildungsverhältnis: §§ 13–17 BBiG, Berichtsheft, ausbildungsfremde Tätigkeiten, Überstunden | fertig |
+| 8.3 | Arbeitsschutz, Arbeitszeit und Urlaub: ArbSchG, ArbZG, JArbSchG, BUrlG, Fürsorgepflicht | fertig |
+| 8.4 | Beendigung und Kündigung: § 22 BBiG, §§ 622, 623, 626 BGB, Abmahnung | fertig |
+| 8.5 | Mitbestimmung: Betriebsrat und JAV (BetrVG, Stand nach 2021) | fertig |
+| 8.6 | Tarifrecht: Tarifautonomie, Tarifbindung, AVE, Günstigkeitsprinzip, Friedenspflicht | fertig |
+| 8.7 | Kaufmann, Firma und Handelsregister (§§ 1–6, 17–19 HGB), Registerauszug, Prokura im Register | fertig |
+| 8.8 | Rechtsformen: e.K., OHG, KG, GmbH, Ein-Personen-GmbH, UG, AG | fertig |
+| 8.9 | Führung, Organisation und Vertragsanbahnung: Führungsstile, Will-Skill, Management-by, Aufgabenanalyse (Vertiefung zu 7.4), Anfrage/Angebot/Annahme | fertig |
