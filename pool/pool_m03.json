@@ -3652,7 +3652,7 @@
       ],
       [
         "WLAN (drahtlos)",
-        "Funksignal 2,4 GHz/5 GHz/6 GHz, mobile Geräte, Reichweite 50−200 Meter"
+        "Funksignal 2,4 GHz/5 GHz/6 GHz, mobile Geräte, Reichweite im Gebäude wenige Meter bis einige zehn Meter"
       ]
     ],
     "extra": [
@@ -5542,7 +5542,7 @@
       ],
       [
         "Cat 6 Twisted Pair (TP)",
-        "Kupferkabel, bis 100 m für Gigabit; 10 Gbit/s nur bis etwa 55 m, bessere Schirmung gegen Störungen"
+        "Kupferkabel, bis 100 m für Gigabit; 10 Gbit/s nur bis etwa 55 m, höhere Frequenz (250 MHz), weniger Übersprechen"
       ],
       [
         "Cat 7 Twisted Pair (TP)",
@@ -5557,7 +5557,7 @@
       "Kupferkabel, bis 100 Mbit/s, älterer Standard"
     ],
     "erklaerungKurz": "Netzwerk-Medien unterscheiden sich in Datenrate, Reichweite, Störfestigkeit und Kosten.",
-    "erklaerungLang": "Kupfer- und Glasfaser-Kabel im Vergleich.\n• Cat 5e: der Standard für Gigabit-Ethernet (1000BASE-T) über 100 m; 100 Mbit/s war noch Cat 5.\n• Cat 6: moderner, 10 Gigabit (10GBase-T) über kürzere Distanzen; bessere Schirmung (S/FTP) senkt Crosstalk.\n• Cat 7: noch besser geschirmt, volle 100 Meter mit 10 Gbit/s.\n• Glasfaser: sehr lange Reichweite, extrem hohe Bandbreite, immun gegen Funkstörungen (RFI/EMI) – aber teurere Installation.\nMerke: Im Büro Cat 6 oder Cat 7, im Rechenzentrum und zwischen Gebäuden Glasfaser.",
+    "erklaerungLang": "Kupfer- und Glasfaser-Kabel im Vergleich.\n• Cat 5e: der Standard für Gigabit-Ethernet (1000BASE-T) über 100 m; 100 Mbit/s war noch Cat 5.\n• Cat 6: moderner, 10 Gigabit (10GBase-T) über kürzere Distanzen; höhere Frequenz (250 MHz), weniger Übersprechen (Crosstalk).\n• Cat 7: durchgehend geschirmt, volle 100 Meter mit 10 Gbit/s.\n• Glasfaser: sehr lange Reichweite, extrem hohe Bandbreite, immun gegen Funkstörungen (RFI/EMI) – aber teurere Installation.\nMerke: Im Büro Cat 6 oder Cat 7, im Rechenzentrum und zwischen Gebäuden Glasfaser.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3 – Strukturierte Verkabelung, Kenngrößen und Leistungsdaten"
   },
   {

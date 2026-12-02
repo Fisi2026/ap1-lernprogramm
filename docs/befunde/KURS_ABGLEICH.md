@@ -684,3 +684,20 @@ Empfehlung für alle: **umsetzen** – jede Zeile gleicht eine Frage an den jetz
 - **M07-302** (KC14): Musterlösung und `erklaerungLang` gleichziehen.
 - **M07-604** (KC16): Gruppe 1 in `kuer`, Pflicht 1 „SLA/Monitoring/Support/Notfall“.
 - **M07-106** (KC21): „vereinbarte Kennzahlen (und ggf. Pönalen)“.
+
+## Umsetzung A61 (02.12.2026)
+
+**Nutzer-Entscheide (02.12., AskUserQuestion im Orchestrator):** alle 6 Korrekturen · alle 4 Angleichungen · M03-964, M03-772, M05-306, M06-960 unverändert · Patch v2.14.13.
+**Umgesetzt (Rohtext-Ersatz über `tools/opt_ersatz.py`, Pool nie per json.dump):**
+- **M01-010** (KA4): distraktorErklaerungen[3], erklaerungLang und erklaerungKurz: Eskalationsgrund ist das Spezialwissen (SSO), die 15–30 min nur Richtwert.
+- **M01-735** (KA6): Option 3 → „… externe KI-Dienste nur nach Datenminimierung und mit Auftragsverarbeitungsvertrag“.
+- **M01-207** (KA7): IEC-61508-Aussage aus distraktorErklaerungen[3] gestrichen.
+- **FALL-01 e** (KF6): verweis → „Modul 01, Abschnitt 1.1 – Projektphasen: Wasserfallmodell vs. Scrum“.
+- **M03-109** (KB5): WLAN „Reichweite im Gebäude wenige Meter bis einige zehn Meter“.
+- **M03-310:** erklaerungLang und zusätzlich das Paar Cat 6: „höhere Frequenz (250 MHz), weniger Übersprechen“.
+- **M06-403:** DSFA aus den organisatorischen TOM genommen, eigener Punkt „eigene Pflicht nach Art. 35 DSGVO“; keine Option wertet die DSFA als TOM.
+- **M07-302** (KC14): erklaerungLang und letzter Satz der Musterlösung: Servicevertrag mit SLA / Mietvertrag mit Servicevereinbarung, „Mischform … Dienstvertrag“ gestrichen.
+- **M07-106** (KC21): „vereinbarte Kennzahlen (und ggf. Pönalen)“; Paar Konventionalstrafe bleibt abgegrenzt (Strafzahlung bei Verzug).
+- **M07-604** (KC16): Gruppe 1 (Updates/Patches/Sicherheits-Updates) in `kuer`. **Abweichung:** die wörtliche Fassung (neue Pflichtgruppe „SLA/Monitoring/Support/Notfall“ neben der alten Gruppe 2) war rot (test_freitext: Pflicht 1 und 2 teilen die Synonymgruppe „support“); stattdessen SLA und Notfall in die bestehende Gruppe 2 aufgenommen. Grün.
+**Nicht geändert (Nutzer-Entscheid):** M03-964, M03-772, M05-306, M06-960.
+**Gemessen:** `pool_laden.js --pruefe` POOL 1451 9 45 · didaktik 54/0, freitext 38/0, wirtschaft 32/0 · `pool_query.js begriffe` SUMME 0 · `e3_gegenprobe.py --streng` vorher = nachher.
