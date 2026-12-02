@@ -33,9 +33,9 @@
   },
   {
    "id": "A59",
-   "titel": "Plan + E093 fertig; Bau nach docs/plaene/PLAN_KURS08.md (S1 Werkzeuge ‖ S2a/S2b/S2c Teile ‖ S3 Leitung, 2 Commits)",
+   "titel": "Kurs 08 Commit 2 (nach Merge von Commit 1): 91 M08-Verweise aus docs/entwurf/kurs08/teil_*_verweise.json über verweis_setzen.py setzen + Pool-Punkte aus BUILD_LOG 356 (JAV 25, AVE, § 14 BBiG, DiRUG …), Patch-Release nur nach Nutzer-Freigabe",
    "status": "offen",
-   "beleg": "E092 (F4); E093 (02.12., Plan + Nutzer-Entscheide), docs/plaene/PLAN_KURS08.md"
+   "beleg": "E092 (F4); E093; docs/plaene/PLAN_KURS08.md; BUILD_LOG 356 (Commit 1: 08_Wirtschafts_und_Sozialkunde.md, Werkzeuge, Trockenprobe 91)"
   },
   {
    "id": "A56",

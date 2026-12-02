@@ -114,7 +114,7 @@
 #   bekannter Antwort VOR dem ersten Urteil.** **5.** „Der Begriff steht in einem anderen Abschnitt"
 #   ≠ „der Verweis ist falsch". ⛔⛔ Ein Wächter daraus ist am 07.09. gemessen und VERWORFEN – nicht
 #   erneut vorschlagen. ⚠️ **M08 hatte ABSICHTLICH keine Kursdatei** (24.08.) – **aufgehoben durch E092 (02.12.): Kurs 08 wird angelegt (A59)**;
-#   bis dahin gibt es keine Kursdatei 08, wer dort misst, misst diesen Stand.
+#   Kurs 08 seit 02.12.2026 (`08_Wirtschafts_und_Sozialkunde.md`, A59); vorher gab es keine Kursdatei 08 – Messungen davor galten diesem Stand.
 #
 #   ⚠️ **M04-317 bleibt ein Fehlalarm** (DHCP-Option). ⛔⛔ **EINE MESSUNG GILT FÜR DAS GEMESSENE** –
 #   „Lernunterlage ohne belegte Lücke (34/34)" galt den VERWEISZIELEN, nicht dem Inhalt.

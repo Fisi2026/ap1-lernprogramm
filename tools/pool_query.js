@@ -449,16 +449,10 @@ if (cmd === "themen") {
                          "ist (Versionsnummer): " + schein.map(f => f.id).join(", "));
   /** @type {Record<string, any>} */ const jeM = {};
   ohne.forEach(f => jeM[f.modul] = (jeM[f.modul] || 0) + 1);
-  /* ⚠️ NUTZER-ENTSCHEID 24.08.2026: M08 ist B3/WiSo und hat bewusst KEINE Kursdatei – es gibt
-     keine 08_*.md und es soll auch keine geben. Seine Fragen KOENNEN keinen Abschnitt nennen.
-     Sie zaehlen deshalb NICHT zu E2, sondern werden getrennt ausgewiesen. Vorher las sich E2
-     als „238 offen", davon waren 103 gar nicht offen. **Nicht wieder zusammenzaehlen.** */
-  const m08 = jeM["M08"] || 0;
-  const e2 = ohne.length - m08;
-  out("E2 (ohne M08): " + e2 + "   +  M08 ausgenommen: " + m08);
-  out("E2 je Modul: " + (Object.keys(jeM).filter(k => k !== "M08").sort()
-        .map(k => k + " " + jeM[k]).join(" \u00b7 ") || "keine"));
-  out("\u26a0 M08 ist per Nutzer-Entscheid 24.08. dauerhaft ausgenommen (B3/WiSo, keine Kursdatei).");
+  /* A59 (02.12.2026): M08 zaehlt wie jedes Modul (seit Kurs 08 gibt es eine Kursdatei; der
+     frueher Nutzer-Entscheid vom 24.08. „M08 ausgenommen" ist durch E093 abgeloest). */
+  out("E2: " + ohne.length);
+  out("E2 je Modul: " + (Object.keys(jeM).sort().map(k => k + " " + jeM[k]).join(" \u00b7 ") || "keine"));
   out("");
   out("--- MATRIX thema -> Abschnitt (Ausreisser sind Kandidaten, kein Urteil) ---");
   /** @type {Record<string, any>} */ const m = {};

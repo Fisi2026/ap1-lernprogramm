@@ -48,7 +48,9 @@ def kursdatei(modul):
     return tr[0] if tr else None
 
 def abschnitte(pfad, praefix):
-    """{'4.6': 'text des abschnitts'} – ohne die globalen Schlussabschnitte."""
+    """{'4.6': 'text des abschnitts'} – ohne die globalen Schlussabschnitte.
+    ⛔ GRENZE: Abschnittsnummern sind ein Ziffernpaar „n.m" – hoechstens 9 je Modul (x.1–x.9); ein „8.10" wuerde
+       als 8.1 gelesen (A59, PLAN_KURS08 2.2). Absichtlich unveraendert."""
     z = Path(pfad).read_text(encoding="utf-8").split("\n")
     erg, akt = {}, None
     for l in z:
@@ -96,7 +98,11 @@ def alle_verweise():
         mm = re.search(r"Modul\s+(\d\d)", v)
         modul = ("M" + mm.group(1)) if mm else f.get("modul", "")
         pfad = kursdatei(modul)
-        if not pfad: continue
+        if not pfad:
+            # A59 (02.12.2026): fehlende Kursdatei = Verweis ins Leere, NICHT still uebersprungen
+            #   (vorher: `continue` -> ein Verweis auf eine noch nicht angelegte Datei blieb unsichtbar).
+            gesamt += 1
+            ohne.append((f["id"], flach, "ABSCHNITT EXISTIERT NICHT", v)); continue
         praefix = modul[2:] if modul[1] == "0" else modul[1:]
         if modul not in cache: cache[modul] = abschnitte(pfad, praefix.lstrip("0") or "0")
         sek = cache[modul]
@@ -158,8 +164,6 @@ def e2_kandidaten():
     cache, klar, unklar, ohne = {}, [], [], []
     for f in F:
         modul = f.get("modul", "")
-        if modul == "M08":                       # Nutzer-Entscheid 24.08.: dauerhaft ausgenommen
-            continue
         v = str(f.get("verweis") or "")
         if re.search(r"Abschnitte?\s+\d\.\d", v, re.IGNORECASE): continue
         pfad = kursdatei(modul)
@@ -177,7 +181,7 @@ def e2_kandidaten():
         elif best[0] > zweit[0]: klar.append((f["id"], best[1], best[0], zweit[0], v))
         else: unklar.append((f["id"], best[1] + "/" + zweit[1], best[0], zweit[0], v))
     ges = len(klar) + len(unklar) + len(ohne)
-    print(f"E2 gesamt (ohne M08): {ges:d}")
+    print(f"E2 gesamt: {ges:d}")
     print(f"  EINDEUTIGER Kandidat (ein Abschnitt fuehrt): {len(klar):d}")
     print(f"  MEHRDEUTIG (zwei Abschnitte gleichauf):      {len(unklar):d}")
     print(f"  KEIN Treffer -> Modul fuehrt den Stoff nicht: {len(ohne):d}")
@@ -304,7 +308,8 @@ def main():
             if not ziele: continue
             modul = "M0" + mods[0]
             pfad = kursdatei(modul)
-            if not pfad: continue                   # M08 hat keine Kursdatei
+            if not pfad: continue                   # Migrationsmodus (alte e3_*.json): fehlende Kursdatei
+                                                    # bleibt hier uebersprungen; die Pool-Pruefung ist --alle
             if modul not in cache: cache[modul] = abschnitte(pfad, mods[0])
             sek = cache[modul]
             gesamt += 1
