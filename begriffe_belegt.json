@@ -538,6 +538,15 @@
    "fenster": 20,
    "belegt": "2026-12-01 - Q8 M03 Umsetzung (E091, BUILD_LOG 345): M03-613 (Distraktorerklärung 3) gab 802.11ax das 6-GHz-Band.",
    "entwarnung": []
+  },
+  {
+   "begriff": "FLÄCHEN-TARIFVERTRAG",
+   "definition": "Tarifvertrag zwischen Gewerkschaft und Arbeitgeberverband fuer eine Branche in einer Region; er gilt unmittelbar nur fuer die Tarifgebundenen (§§ 3, 4 TVG), fuer alle anderen erst nach Allgemeinverbindlicherklaerung (§ 5 TVG).",
+   "abgrenzung": "„gilt fuer ALLE Betriebe einer Branche“ ist falsch – nur fuer Mitglieder des Arbeitgeberverbands (und Gewerkschaftsmitglieder).",
+   "verbotene_nachbarn": ["gilt für ALLE", "gilt für alle"],
+   "fenster": 40,
+   "belegt": "2026-12-02 - Nachscan K41 (NACHSCAN_KLASSEN.md): erklaerungLang M08-615; dieselbe Aussage war Loeschgrund bei M08-107/616 (QUALITAET_M08 Z. 58, 135).",
+   "entwarnung": []
   }
  ]
 }
