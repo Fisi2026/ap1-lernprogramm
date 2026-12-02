@@ -648,3 +648,39 @@ Befunde: 11 Kurs-Befunde mit Widerspruch/Lücke (KC1–KC3, KC5, KC7, KC10–KC1
 
 Geprüfte IDs M06 (39): M06-006, 012, 016, 020, 030, 040, 051, 073, 080, 081, 106, 107, 110, 112, 119, 205, 208, 301, 302, 303, 304, 305, 311, 313, 403, 501, 620, 621, 622, 702, 750, 771, 774, 940, 945, 950, 951, 960, 972.
 Geprüfte IDs M07 (52): M07-006, 007, 010, 012, 014, 016, 018, 039, 101, 102, 105, 106, 114, 115, 116, 117, 118, 202, 204, 207, 217, 222, 223, 301, 302, 303, 304, 306, 308, 309, 310, 313, 314, 404, 405, 409, 441, 461, 488, 537, 601, 602, 604, 605, 700, 703, 921, 922, 933, 950 (+ 2 Zeilen aus QUALITAET_M07.md Z. 145/185 mit nicht lesbarer ID).
+
+## Umsetzung Paket 2 (02.12.2026)
+
+**Wie:** Nutzer-Entscheid E092 F2 „Kurs ergänzen“ (A58). Fünf Arbeits-Sitzungen je Kursdatei (Sonnet), Leitung übernahm per `cherry-pick -n`
+(Kurs 04+05, 07), `apply --3way` (Kurs 01+02) und exaktem Ersatz (Kurs 03, 06; Patch-Transport). Pool-Datei wurde **nicht** angefasst.
+**Gemessen:** `python3 tools/e3_gegenprobe.py --streng` vorher (5cc3e34) → nachher: „Ohne jeden Stichwort-Treffer“ 6 → 5 (M07-750 behoben),
+Begriffe mit fehlenden Stichworten 20 → 16 (Trefferzahl 59 → 47).
+
+### Umgesetzt (im Kurs und, wo genannt, im Spickzettel)
+- **Kurs 01/02:** KA1, KA2, KA3, KA5, KA6 (Kurs-Teil), KA8–KA15 (KA14 Fracht 100 €, Bezugspreis 4.020, Netto 5.025, brutto 5.979,75).
+- **Kurs 03:** KB1–KB4, KB6–KB8, KB10–KB12, KB15, KF1, KF2.
+- **Kurs 04/05:** KB18–KB21, KA18–KA21, KF5, KF6 (Kurs-04-Teil).
+- **Kurs 06:** KC1–KC6, KC8, KF3.
+- **Kurs 07:** KC11, KC12, KC13, KC16 (Kurs-Teil), KC17, KC18, KC21 (Kurs-Teil), KF4, „Wer haftet“ Kauf/Werkvertrag, 7.6 „ab Abnahme“.
+
+### Nicht umgesetzt
+- **KB13:** geprüft, Kurs passt, keine Änderung.
+- **KA4, KA7, KB5, KB9, KB14, KC9, KC14, KC16/KC21 (Pool-Teil), KF6 (Pool-Teil), M05-306, M03-310, M06-403:** betreffen den Pool, nicht den Kurs – siehe unten.
+- **KA22–KA29 (Kurs 08 / WISO_SPICK_M08):** Paket 3 (A59), nicht Teil von Paket 2.
+
+### Für den Nutzer (Pool-Punkte, A61; Beleg je Punkt: die Pool-Zeile mit `node tools/pool_query.js frage <ID>` lesen, Wirkung mit `bash tools/suite.sh didaktik freitext wirtschaft` messen)
+Empfehlung für alle: **umsetzen** – jede Zeile gleicht eine Frage an den jetzt ergänzten Kurswortlaut an. Gemessen sind sie noch nicht (Pool wurde in dieser Runde nicht angefasst); Preis je Punkt: ein Lauf `pool_laden.js --pruefe` + die genannten Suiten, bei Optionen `opt_ersatz.py` (Längen-Tell).
+- **M01-010** (KA4): `distraktorErklaerungen[3]` + `erklaerungLang`: Eskalation wegen SSO über L1-Basis hinaus, nicht wegen der 15–30-Minuten-Regel.
+- **M01-735** (KA6): Option 4 an Kurswortlaut „nur nach Datenminimierung und mit AV-Vertrag extern“.
+- **M01-207** (KA7): Distraktor 3, die IEC-61508-Aussage streichen.
+- **FALL-01, Teilaufgabe e** (KF6): Verweis auf Kurs 01, Abschnitt 1.1 umhängen (die Fall-ID heißt `FALL-01`, `FALL-01-e` gibt es als ID nicht).
+- **M03-109** (KB5): Reichweite „50–200 m“ → „im Gebäude wenige Meter bis einige zehn Meter“.
+- **M03-964** (KB9): `erklaerungLang` „Schicht 7“ → „oberhalb von Schicht 3 (4–7)“.
+- **M03-772** (KB14): Option 1 „Hardware, Lieferung, Installation“, Lizenzen in Option 3.
+- **M03-310:** „Cat 6 … bessere Schirmung“ fachlich ungenau (Kurs 03 sagt jetzt: höhere Frequenz, weniger Übersprechen).
+- **M05-306** (KA21, optional): „vor Gericht“ → „als Beleg im Streitfall“.
+- **M06-960** (KC9): `erklaerungLang` „… nach Beweissicherung aus sauberem Backup oder durch Neuaufsetzen …“.
+- **M06-403:** `erklaerungLang` führt die DSFA unter organisatorischen TOM nach Art. 32; sie ist eine eigene Pflicht nach Art. 35.
+- **M07-302** (KC14): Musterlösung und `erklaerungLang` gleichziehen.
+- **M07-604** (KC16): Gruppe 1 in `kuer`, Pflicht 1 „SLA/Monitoring/Support/Notfall“.
+- **M07-106** (KC21): „vereinbarte Kennzahlen (und ggf. Pönalen)“.

@@ -41,6 +41,15 @@ Marktformen beschreiben die Struktur und Wettbewerbsintensität eines Marktes au
 - Vollständiger Wettbewerb, Anbieter nimmt Marktpreis
 - Beispiel IT: IT-Dienstleistungen, Softwareentwicklung, Systemintegration (regional fragmentiert)
 
+**Raster nach beiden Marktseiten** (Anbieter × Nachfrager):
+
+| | **ein Nachfrager** | **viele Nachfrager** |
+|---|---|---|
+| **ein Anbieter** | **Bilaterales (zweiseitiges) Monopol** | **Angebotsmonopol** (= das Monopol oben) |
+| **viele Anbieter** | **Nachfragemonopol** (Monopson), z. B. 40 Anbieter gegen 1 Nachfrager | **Polypol** |
+
+Wenige Anbieter gegen viele Nachfrager sind das Oligopol (siehe oben). Das Monopol im engeren Sinn ist das Angebotsmonopol; steht der Marktmacht eines Anbieters ein einziger Nachfrager gegenüber, ist es ein bilaterales Monopol.
+
 **Käufermarkt vs. Verkäufermarkt**
 - **Käufermarkt (Buyer's market):** Angebot > Nachfrage → Käufer verhandelt Preise nach unten; typisch in Rezessionen
   - IT-Beispiel: Nach Platzen der Dotcom-Blase (2000–2002), Preise für Hardware sanken
@@ -102,17 +111,17 @@ am Ende im Lager liegt.
 | Stufe | Rechenschritt | Was sie bedeutet |
 |---|---|---|
 | **Listeneinkaufspreis** | | Preis aus der Preisliste des Lieferanten, ohne jeden Abzug |
-| − **Rabatt** | z. B. 20 % vom Listenpreis | **Mengen**ermäßigung: gibt es für die Bestellung, unabhängig vom Zahlungszeitpunkt |
+| − **Rabatt** | z. B. 20 % vom Listenpreis | Preisnachlass auf den Listenpreis, z. B. **Mengen**-, **Treue**- oder **Handelsrabatt** (z. B. 10 % für Großkunden): gibt es für die Bestellung bzw. die Geschäftsbeziehung, unabhängig vom Zahlungszeitpunkt – nicht zu verwechseln mit Skonto |
 | = **Zieleinkaufspreis** | | Preis nach Rabatt, noch vor Skonto |
 | − **Skonto** | z. B. 2 % vom Zieleinkaufspreis | **Zahlungs**ermäßigung: gibt es nur bei schneller Zahlung |
 | = **Bareinkaufspreis** | | der Betrag, der tatsächlich überwiesen wird |
-| + **Bezugskosten** | Fracht, Verpackung, Versicherung, Zoll | Kosten, die die Ware ins Haus bringen |
+| + **Bezugskosten** | Fracht, Verpackung, Versicherung, Zoll | Kosten, die die Ware ins Haus bringen (Zoll gehört dazu, die Einfuhrumsatzsteuer nicht – sie ist als Vorsteuer abziehbar) |
 | = **Bezugspreis (Einstandspreis)** | | **der einzige Wert, mit dem man Angebote vergleicht** |
 
 ⚠️ **Die häufigste Falle: Skonto wird vom Zieleinkaufspreis gerechnet, nicht vom Listenpreis.**
 Rabatt und Skonto lassen sich nicht addieren — 20 % und 2 % ergeben nicht 22 %.
 
-**Rechenbeispiel:** Listeneinkaufspreis 5.000,00 EUR, 20 % Rabatt, 2 % Skonto, 80,00 EUR Fracht.
+**Rechenbeispiel:** Listeneinkaufspreis 5.000,00 EUR, 20 % Rabatt, 2 % Skonto, 100,00 EUR Fracht.
 
 | | EUR |
 |---|---|
@@ -121,8 +130,8 @@ Rabatt und Skonto lassen sich nicht addieren — 20 % und 2 % ergeben nicht 22 %
 | = Zieleinkaufspreis | 4.000,00 |
 | − Skonto 2 % (von 4.000,00) | 80,00 |
 | = Bareinkaufspreis | 3.920,00 |
-| + Bezugskosten | 80,00 |
-| = **Bezugspreis** | **4.000,00** |
+| + Bezugskosten | 100,00 |
+| = **Bezugspreis** | **4.020,00** |
 
 **Bezugspreis je Stück:** Bezugspreis ÷ Bestellmenge. Bei 1.750,00 EUR für 250 Stück sind das
 7,00 EUR je Stück. Erst dieser Wert lässt sich mit dem Stückpreis eines anderen Angebots vergleichen.
@@ -155,11 +164,11 @@ Wer die Ware weiterverkauft, rechnet in dieselbe Richtung weiter:
 
 | | Beispiel EUR |
 |---|---|
-| Bezugspreis | 4.000,00 |
-| + Gewinnzuschlag 25 % | 1.000,00 |
-| = **Nettoverkaufspreis** | **5.000,00** |
-| + Umsatzsteuer 19 % | 950,00 |
-| = **Bruttoverkaufspreis** | **5.950,00** |
+| Bezugspreis | 4.020,00 |
+| + Gewinnzuschlag 25 % | 1.005,00 |
+| = **Nettoverkaufspreis** | **5.025,00** |
+| + Umsatzsteuer 19 % | 954,75 |
+| = **Bruttoverkaufspreis** | **5.979,75** |
 
 ⚠️ **Der Gewinnzuschlag wird auf den Bezugspreis gerechnet, die Umsatzsteuer auf den
 Nettoverkaufspreis.** Wer die USt auf den Bezugspreis rechnet, verschenkt den Gewinn.
@@ -396,6 +405,12 @@ Sender → Nachricht → Kanal → Empfänger → Rückmeldung
 **Feedback (Rückkopplung):** Bestätigung, dass die Botschaft verstanden wurde
 - Beispiel: Kunde wiederholt das Angebot in eigenen Worten → Sender erkennt Missverständnis früh
 
+**Aktives Zuhören im Konflikt (Deeskalation):**
+- **Gefühl spiegeln** („Sie sind verärgert, weil …") und den Inhalt mit eigenen Worten wiederholen – das zeigt **Verständnis**, ohne dem Vorwurf zuzustimmen
+- **Ich-Botschaft statt Schuldzuweisung:** „Ich möchte sicher sein, dass ich Sie richtig verstehe" statt „Sie haben sich unklar ausgedrückt"
+- Erst danach zur Sache kommen; den Appell des Kunden („Machen Sie das heute noch") aufgreifen
+- Die Störung liegt oft nicht im Übertragungskanal, sondern in der **Decodierung beim Empfänger**: Wer mit dem Beziehungsohr hört, versteht eine Sachaussage als Angriff
+
 ### Kundenbedarf ermitteln und Angebote unterbreiten
 
 **Bedarfsermittlung:**
@@ -418,6 +433,40 @@ Englische Fachbegriffe sind in IT-Datenblättern, Fehlermeldungen und Dokumentat
 - **Bandwidth:** Bandbreite (verfügbare Kapazität)
 - **SLA (Service Level Agreement):** Vereinbarung über Service-Qualität
 - **Downtime:** Ausfallzeit
+
+**Wortschatz nach Textsorten (EN → DE):**
+
+| Textsorte | Englisch | Deutsch |
+|---|---|---|
+| Release Notes / Sicherheitsmeldung | vulnerability | Schwachstelle, Sicherheitslücke |
+| | critical | kritisch (höchste der üblichen Einstufungen) |
+| | strongly recommended | nachdrücklich empfohlen (nicht: abgeraten – das wäre „not recommended") |
+| | fix(es) | behebt |
+| | before installing / after the installation | vor der Installation / nach der Installation |
+| | reboot | Neustart |
+| Lieferung / Kaufmännisches | delayed by two weeks | um zwei Wochen verzögert (später als geplant) |
+| | immediately | sofort |
+| | invoice | Rechnung |
+| | business days | Arbeitstage (Montag bis Freitag), Gegenteil: calendar days = Kalendertage |
+| | within 4 weeks | innerhalb von 4 Wochen (spätestens) |
+| Garantie / Rücksendung | warranty | Garantie, Gewährleistung |
+| | parts and labor | Teile und Arbeit |
+| | defect | Mangel, Defekt |
+| | improper use | unsachgemäße Verwendung |
+| | RMA (Return Merchandise Authorization) | Rücksendegenehmigung (RMA-Nummer vor der Rücksendung) |
+| | refund | Erstattung |
+| | borne by the customer | trägt der Kunde |
+| SLA / Betrieb | 99.9 % uptime per calendar month | 99,9 % Verfügbarkeit je Kalendermonat |
+| | Monday through Friday | Montag bis Freitag (einschließlich) |
+| | excluded from this guarantee | von der Zusage ausgenommen (z. B. scheduled maintenance = geplante Wartung, force majeure = höhere Gewalt) |
+| Datenblatt | throughput | Durchsatz, Leistung je Zeiteinheit |
+| | operating temperature range | Betriebstemperaturbereich |
+| | power consumption | Stromverbrauch (2.5 kW = 2,5 Kilowatt) |
+| Sicherheitshinweise | **WARNING** | warnt vor Gefahren für Personen (schwere Verletzung, Tod) |
+| | **CAUTION** | warnt vor leichten bis mittelschweren Verletzungen |
+| | **NOTICE** | warnt vor reinen Sachschäden |
+
+**Signalwörter für Bedingungen und Fristen:** *unless* (es sei denn), *no later than* (spätestens bis), *within* (innerhalb von), *before / after* (vor / nach), *only* (nur), *at least* (mindestens). Wer eine Frist oder Bedingung übersetzt, liest genau, **worauf** sie sich bezieht („immediately" in „notify you immediately once the shipment leaves" gilt für die Benachrichtigung, nicht für die Ankunft).
 
 **Beispiel Fehlermeldung:**
 *„Warning: Disk space low (< 5% free). Backup failed."*
@@ -628,6 +677,8 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 - Angebot A: besser bei Integrationsfähigkeit, aber teurer
 - Angebot B: beste Benutzerfreundlichkeit, aber insgesamt nicht das beste Verhältnis
 
+**Knappes Ergebnis: Sensitivitätsanalyse.** Liegen die Gesamtpunkte nah beieinander, verschiebt man die Gewichtung um einige Prozentpunkte und prüft, ob das Ergebnis kippt. Kippt es, ist die Entscheidung nicht robust: kritische Gewichtungen noch einmal mit dem Auftraggeber klären (ggf. neu verhandeln). Beispiel: Steigt „Preis" von 35 % auf 40 % und sinkt „Support" von 25 % auf 20 %, bleibt C vorn (7,7 gegen 7,5 und 7,3). Wird dagegen „Preis" auf 25 % gesenkt und „Support" auf 35 % erhöht, gewinnt B (7,6 gegen 7,4 und 7,2); bei 30 % / 30 % liegen B und C gleichauf (je 7,5) – die Entscheidung hängt dann an der Gewichtung.
+
 ### Vertriebsformen
 
 **Direkter Vertrieb (Direct Sales / Direct Distribution)**
@@ -645,6 +696,9 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 **Hybridansatz (Multi-Channel):**
 - Kombination aus direktem und indirektem Vertrieb
 - Beispiel: Software als Online-SaaS (direkt) + lokale Implementierungs-Partner (indirekt)
+- **Kanalkonflikt:** Verkauft der Hersteller zusätzlich selbst online, verdient der Distributor weniger an derselben Ware – Partner fürchten dann den eigenen Hersteller als Wettbewerber
+
+**Vertriebskette (indirekter Vertrieb):** Hersteller → **Distributor** (Großhändler: Logistik und hohes Volumen bei kleiner Gewinnmarge je Stück) → **Systemintegrator / Systemhaus** (Beratung, Lösung, Integration, Service; höhere Marge für seine Leistung) → Endkunde. Die „niedrigere Marge" in der Vergleichstabelle ist die des **Herstellers** gegenüber dem Direktvertrieb; die Margen der Händler in der Kette sind davon getrennt zu betrachten.
 
 **Vergleichstabelle:**
 

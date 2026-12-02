@@ -64,6 +64,11 @@ Zur **Terminplanung** werden folgende Parameter berechnet:
 - Balkendiagramm: y-Achse = Vorgänge, x-Achse = Zeit
 - Visualisiert Dauer, Abhängigkeiten, Meilensteine (wichtige Etappenziele)
 - Ideal zur Kommunikation mit Stakeholdern
+- **Meilenstein = Raute (Diamant):** ein Ereignis oder Ergebnis (Deliverable) zu einem festen Termin, **Dauer 0** – er hat keinen Balken
+- **Abhängigkeitspfeil:** ein Vorgang startet erst, wenn sein Vorgänger fertig ist
+- **Überlappung** gibt es nur bei *gemeinsamen* Zeitabschnitten; Balken, die sich an der Grenze berühren, überlappen sich nicht
+- **Lücke ≠ Gesamtdauer:** Die Gesamtdauer reicht vom Start des ersten bis zum Ende des letzten Balkens, die Lücke zwischen zwei Balken ist nur Leerlauf dazwischen – die Gesamtdauer ist nicht die Summe der Balkenlängen
+- Puffer und kritischer Weg lassen sich aus dem Balkenplan nur lesen, wenn die Abhängigkeiten bekannt sind (Pfeile oder Text); berechnet werden sie im Netzplan
 
 #### SMART-Prinzip für Ziele
 - **S**pezifisch: Ziel ist klar und konkret formuliert
@@ -301,7 +306,7 @@ zwei plausible Ursachen, dann die Lehre für die nächste Vorkalkulation.**
 Implementierung waren aufwändiger, die Schulung effizienter als erwartet.
 ⚠️ **11 % sind keine Kleinigkeit:** Als Faustregel gilt eine Abweichung bis etwa **5 %** als
 tolerierbar (siehe Modul 07, Abschnitt 7.7). Hier gehören die Ursachen in die Lessons Learned und
-in die nächste Vorkalkulation — die Schätzung für Implementierung war um 25 % zu niedrig.
+in die nächste Vorkalkulation — die Ist-Stunden für die Implementierung lagen 25 % über der Schätzung (75 h statt 60 h).
 ⚠️ **Nachrechnen ist der Sinn der Übung:** Die Gesamtkosten sind die **Summe der Positionen**
 (3.825 + 2.400 + 6.375 + 1.500), die Abweichung ihre Differenz zur Vorkalkulation
 (14.100 − 12.700). Wer die Summenzeile nicht nachrechnet, übernimmt jeden Fehler darin.
@@ -387,6 +392,15 @@ Klassifizierung:
 | Anforderungsänderung durch Kunden | 4 | 3 | 12 | Akzeptieren: Änderungsprozess (Change Request) vereinbaren |
 | Datenverlust bei Migration | 2 | 5 | 10 | Übertragen/Vermindern: externen Dienstleister mit Haftung beauftragen, Backup vorher |
 | Einsatz ungetesteter Beta-Software | 3 | 4 | 12 | Vermeiden: nur stabile Version einsetzen |
+
+**Grundregel Matrix → Maßnahme** (E = Eintrittswahrscheinlichkeit, S = Schaden):
+
+| | **S niedrig** | **S hoch** |
+|---|---|---|
+| **E hoch** | Vermindern (z. B. 60 Tippfehler à 2 Minuten: Importlauf mit Prüfregeln statt manueller Erfassung) | Vermeiden (z. B. Urlaub des einzigen Administrators ist beantragt, Vertretung fehlt: die Umstellung nicht in die Urlaubswoche legen) |
+| **E niedrig** | Akzeptieren | Übertragen (z. B. Brand, ein Fall in 2.000 Betriebsjahren: Versicherung) |
+
+Die Tabelle ist die Faustregel für die Prüfung; in der Praxis zählt zusätzlich, was die Maßnahme kostet. Deshalb steht „Ausfall der einzigen Fachkraft" oben bei *Vermindern* (eine Vertretung einzuarbeiten senkt die Auswirkung), und „Anforderungsänderung" steht bei *Akzeptieren*, weil sie über einen Change Request beherrschbar ist. Bei mittleren Werten (E 3) entscheidet, ob sich die Ursache beseitigen lässt: Die Beta-Software kann man weglassen (Vermeiden), die Hardware-Lieferung nicht – sie lässt sich nur absichern (Vermindern).
 
 **Vier Maßnahmentypen:**
 1. **Vermeiden (Avoid):** Risiko wird nicht eingegangen (z. B. andere Technologie wählen)
@@ -507,9 +521,9 @@ KI ermöglicht Automatisierung und Effizienzsteigerung:
 - **Automatische Ticket-Klassifizierung**: KI erkennt Ticket-Kategorie, priorisiert und leitet an passende Warteschlange
 - **Predictive Ticketing**: KI vorhersagt ähnliche Probleme, schlägt Lösungsmuster vor
 - **Wissensbase-Integration**: KI durchsucht Lösungsdatenbank, präsentiert passende Artikel
-- **Stimmungsanalyse (Sentiment Analysis)**: erkennt Kundenfrust aus dem Ticket-Text, eskaliert kritische Fälle
+- **Stimmungsanalyse (Sentiment Analysis)**: erkennt Anzeichen von Kundenfrust im Ticket-Text (unsicher, z. B. bei Ironie) und eskaliert kritische Fälle an Menschen – Frust wird nur begrenzt zuverlässig erkannt und nicht verstanden, Empathie fehlt der KI
 
-**Vorsicht:** KI (Künstliche Intelligenz) ersetzt nicht die persönliche Kommunikation bei komplexen Problemen; Datenschutz beachten (DSGVO).
+**Vorsicht:** KI (Künstliche Intelligenz) ersetzt nicht die persönliche Kommunikation bei komplexen Problemen; Datenschutz beachten (DSGVO): Personenbezogene Daten gehen nur nach **Datenminimierung** und nur mit **Auftragsverarbeitungsvertrag** an einen externen KI-Dienst; keine sensiblen Kundendaten in öffentliche KI-APIs, sonst intern verarbeiten.
 
 ### Support-Levels: First-, Second-, Third-Level-Support
 

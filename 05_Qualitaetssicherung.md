@@ -57,7 +57,7 @@ ist die Aussage:
 | Art | Wann sie anfallen | IT-Beispiel |
 |---|---|---|
 | **Fehlerverhütungskosten** (Prävention) | **bevor** etwas passiert | Schulung der Techniker, Checklisten und Standardprozesse entwickeln, Testumgebung aufbauen |
-| **Prüfkosten** | **während** der Herstellung | Testprotokoll je Arbeitsplatz, Abnahmeprüfung, internes Audit, Messmittel |
+| **Prüfkosten** | **während bzw. nach** der Herstellung, vor der Übergabe | Testprotokoll je Arbeitsplatz, Abnahmeprüfung, internes Audit, Messmittel |
 | **Interne Fehlerkosten** | Fehler wird **im Haus** entdeckt | Nacharbeit vor der Übergabe, Neuinstallation eines falsch aufgesetzten PCs, Ausschuss |
 | **Externe Fehlerkosten** | Fehler erreicht den **Kunden** | Vor-Ort-Einsatz zur Nachbesserung, Gewährleistung, Kulanz, Vertragsstrafe, Imageschaden |
 
@@ -75,6 +75,8 @@ Prüfung sind planbar; Fehlerkosten sind es nicht.
 | in der Umsetzung | **10 €** |
 | bei der internen Prüfung | **100 €** |
 | beim Kunden | **1.000 €** |
+
+**Faustregel (Prävention):** 1 € für Fehlerverhütung (Schulung, Checkliste) spart etwa 10 € Fehlerkosten.
 
 **Beispiel:** Ein Konfigurationsfehler, der in der Planung 1 € gekostet hätte, kostet beim Kunden
 etwa **1.000 €** — Anfahrt, Arbeitszeit, Stillstand beim Kunden, Vertrauensverlust.
@@ -199,11 +201,25 @@ Fragenkomplex 05, Taxonomiestufe „kennen, planen und anwenden". Die praktische
 **Qualitätslenkung (Quality Control):**
 - Maßnahmen umsetzen und steuern (Do-Phase)
 - Prozesse korrigieren, wenn Abweichungen entstehen
-- **Beispiel:** Checkliste erstellen, Schulung durchführen, tägliche Qualitätschecks durchführen
+- **Beispiel:** tägliche Qualitätschecks durchführen, bei Abweichung sofort korrigieren
+
+**Qualitätssicherung (Quality Assurance):**
+- Systematisch prüfen, ob Prozesse und Vorgaben eingehalten werden, und Abweichungen dokumentieren
+- **Beispiel:** halbjährliches Audit der Backups – das **Audit ist ein Werkzeug der Qualitätssicherung**
 
 **Qualitätsverbesserung (Quality Improvement):**
 - Langfristige Optimierung aus abgeleiteten Erkenntnissen
 - Prozessoptimierung, Automatisierung, Best-Practice-Dokumentation
+- **Beispiel:** Audit-Befund „Backups unverschlüsselt“ → Verschlüsselung einführen
+
+**Die vier Phasen im Überblick (Beispiel Backup):**
+
+| Phase | Aufgabe | IT-Beispiel |
+|---|---|---|
+| **Planung** | Ziele festlegen, Prozess entwerfen | „Verfügbarkeit mind. 99,5 %“, tägliche Backups, Checkliste festlegen |
+| **Lenkung** | laufend steuern, bei Abweichung eingreifen | Backup-Status täglich prüfen, bei Fehler sofort manuell sichern |
+| **Sicherung** | systematisch prüfen und dokumentieren | Audit alle sechs Monate |
+| **Verbesserung** | aus Befunden lernen | Verschlüsselung einführen |
 
 ### Der PDCA-Zyklus (Deming-Kreis)
 
@@ -223,7 +239,7 @@ Der **PDCA-Zyklus (Plan-Do-Check-Act, Deming-Kreis)** ist das Kernmodell des Qua
 **Zweck eines Testprotokolls:**
 - Dokumentation, dass alle erforderlichen Prüfpunkte durchgeführt wurden
 - Nachweis der Konformität mit Qualitätsstandards
-- Nachvollziehbarkeit bei Fehlern oder Reklamationen
+- Nachvollziehbarkeit bei Fehlern, Reklamationen und im Streitfall (Beleg, dass geprüft wurde; **Haftung** und Fehlerverfolgung)
 - Grundlage für Audits (intern oder extern)
 
 **Typische Inhalte eines Testprotokolls:**
@@ -233,6 +249,10 @@ Der **PDCA-Zyklus (Plan-Do-Check-Act, Deming-Kreis)** ist das Kernmodell des Qua
 - Ergebnis je Prüfpunkt: OK / Fehler
 - Bemerkungen / Abweichungen
 - Gesamtergebnis: Freigegeben ja/nein
+
+**Testfall:** Ein Testfall besteht aus **Vorbedingung** (z. B. „Drucker betriebsbereit“), Schritten bzw. Eingabe, **erwartetem Ergebnis (Soll)** und **tatsächlichem Ergebnis (Ist)**. Bestanden heißt: Ist gleich Soll.
+
+**Vorbedingung nicht erfüllt?** Dann ist der Durchlauf **ungültig** (nicht „Fehler“): Vorbedingung herstellen, den Testfall **wiederholen** und **beide Läufe protokollieren** – den abgebrochenen mit Datum und Grund, den Wiederholungslauf mit Ergebnis.
 
 ### Beispiel: Testprotokoll Büroarbeitsplatz
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.14.12
+
+Lernunterlagen ergänzt: Die Kurse zu Projektmanagement (Gantt-Diagramm, Risikomatrix, KI-Datenschutz), Kundenberatung (Marktformen, Englisch-Wortschatz, Rabattarten, aktives Zuhören, Bezugskalkulation), IT-Systeme (PoE-Stufen, Cat 7, Singlemode/Multimode, WLAN-Kanäle), Software (Qualitätssicherung, Testfälle), IT-Sicherheit (Authentizität, Pseudonymisierung, Auskunftsrecht, 72-Stunden-Frist) und Leistungserbringung (Abnahme, Beweislast, Verzug, Haftung bei Kauf und Werkvertrag) erklären jetzt Begriffe, die in den Aufgaben vorkommen. Der Spickzettel ist entsprechend ergänzt.
+
 ## v2.14.11
 
 Lehrtexte und Aufgaben berichtigt: Zehnerregel-Beispiel passt jetzt zur Tabelle, Testprotokoll gibt einen Arbeitsplatz mit offenem Fehler nicht frei, Schutzbedarf „Netzwerk“ auf Hoch, Cross-Selling und Up-Selling sauber getrennt, Gewährleistungsbeginn bei Kauf und Werkvertrag, „i. A.“ von der Handlungsvollmacht abgegrenzt, GPL-Pflicht erst bei Weitergabe, Istkaufmann nach „erfordert“. Fallaufgabe 2 e fragt jetzt den privaten Adressbereich statt Subnetting; Art-Handlungsvollmacht als Lückentext; DHCP-Ausfallsicherheit eindeutig; Firewall-Regelwerk zwischen VLANs nur noch in AP2.
