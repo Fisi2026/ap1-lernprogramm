@@ -44,6 +44,12 @@ describe("Die Startseite", () => {
     expect(location.hash).toBe("#start");
   });
 
+  it("A66: „Was möchtest du tun?“ steht genau einmal (Kopf-Untertitel), nicht noch als Überschrift", () => {
+    render(<App />);
+    expect(screen.getAllByText("Was möchtest du tun?")).toHaveLength(1);
+    expect(screen.getByRole("navigation", { name: "Kacheln" })).toBeTruthy();
+  });
+
   it("Badges sind gemessen: fällige Karten, Markierungen, Tagesserie offen/erledigt", () => {
     const jetzt = Date.now();
     legeStand({

@@ -59,9 +59,9 @@ describe("Kopf", () => {
     expect(screen.queryByText(/Fehler-Deck/)).toBeNull()
     rerender(<Kopf titel="T" messwerte={[]} faelligeKarten={0} />)
     const badge = screen.getByText(/Fehler-Deck/)
-    expect(badge.textContent).toBe("Fehler-Deck 0")
+    expect(badge.textContent).toBe("Fehler-Deck fällig 0")
     rerender(<Kopf titel="T" messwerte={[]} faelligeKarten={7} />)
-    expect(screen.getByText(/Fehler-Deck/).textContent).toBe("Fehler-Deck 7")
+    expect(screen.getByText(/Fehler-Deck/).textContent).toBe("Fehler-Deck fällig 7")
   })
 })
 

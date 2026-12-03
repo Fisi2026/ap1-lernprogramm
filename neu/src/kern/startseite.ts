@@ -17,7 +17,7 @@ import type { Bereich } from "./route";
 import { kennzahlen, bereitschaftJeTeil } from "./kennzahlen";
 import { teilAus } from "./wichtigkeit.ts";
 import { markierteIds } from "./markiert";
-import { schwaechstesGebiet, serieHeuteErledigt } from "./tagesserie";
+import { schwaechstesGebietMitDaten, serieHeuteErledigt } from "./tagesserie";
 import { abkuerzungenFrei } from "./glossar";
 import { dayKey, gebietName, statProGebiet } from "./lernen.ts";
 
@@ -39,13 +39,17 @@ export function kacheln(stand: Lernstand, alle: readonly Frage[] | null, jetzt: 
   for (const f of alle ?? []) byId[f.id] = f;
   const markiert = alle ? markierteIds(stand, (id) => byId[id]).length : Object.keys(stand.markiert).length;
   const heuteSerie = serieHeuteErledigt(stand, jetzt);
-  const gebiet = alle ? gebietName(schwaechstesGebiet(stand, alle)) : null;
+  const sg = alle ? schwaechstesGebietMitDaten(stand, alle) : null;
+  const gebiet = sg?.mitDaten ? gebietName(sg.gebiet) : null;
+  /* A66: ohne Daten keine Schwaeche behaupten – dann nur „gemischte Fragen“ (das Gebiet waehlt die Serie trotzdem). */
+  const ohneDaten = sg !== null && !sg.mitDaten;
 
   const liste: Kachel[] = [
     { ziel: "ueben", hero: true, titel: "Üben", sub: "Adaptives Training über alle Themen – mit Fehler-Deck-Einstreuung." },
     {
-      ziel: "serie", titel: "Tagesserie: schwächstes Gebiet",
-      sub: (gebiet ? `${gebiet} – 5` : "5") + " Fragen gegen deine größte Schwäche." + (heuteSerie ? " Heute schon absolviert." : ""),
+      ziel: "serie", titel: ohneDaten ? "Tagesserie: 5 Fragen zum Start" : "Tagesserie: schwächstes Gebiet",
+      sub: (ohneDaten ? "5 Fragen zum Einstieg – sobald Daten da sind, zielt die Serie auf deine größte Schwäche."
+        : (gebiet ? `${gebiet} – 5` : "5") + " Fragen gegen deine größte Schwäche.") + (heuteSerie ? " Heute schon absolviert." : ""),
       ...(heuteSerie ? {} : { badge: "heute offen" }),
     },
     ...(markiert > 0

@@ -49,7 +49,7 @@ export function Kopf({
         ))}
         {faelligeKarten !== undefined && (
           <Badge variant="outline" className="ml-1 rounded-full px-3 py-1.5 text-[0.8125rem]">
-            Fehler-Deck <b className="ml-1 text-destructive tabular-nums">{faelligeKarten}</b>
+            Fehler-Deck fällig <b className="ml-1 text-destructive tabular-nums">{faelligeKarten}</b>
           </Badge>
         )}
       </div>

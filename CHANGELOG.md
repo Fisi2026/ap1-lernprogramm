@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.14.15
+
+Kleine Verbesserungen an der Oberfläche: Im Kopf steht jetzt „Fehler-Deck fällig“ – die Zahl zählt nur die heute fälligen Karten. Die Fachgebiete im Üben-Schirm werden nicht mehr abgeschnitten. Ohne Lerndaten verspricht die Tagesserie keine „größte Schwäche“ mehr, sondern 5 Fragen zum Start. „Was möchtest du tun?“ steht auf der Startseite nur noch einmal. Erklärung zu Frage M07-117 (Organigramm) korrigiert.
+
 ## v2.14.14
 
 Neuer Kurs 08 „Wirtschafts- und Sozialkunde“ (AP2): Alle 91 WiSo-Aufgaben verweisen jetzt auf den passenden Kursabschnitt. Dabei auf aktuelles Recht gebracht: Die Jugend- und Auszubildendenvertretung (JAV) gilt seit 2021 für Auszubildende jeden Alters, die Allgemeinverbindlicherklärung eines Tarifvertrags braucht einen gemeinsamen Antrag beider Tarifparteien, bei der GmbH-Gründung gilt die Mindesteinzahlung nach § 7 GmbHG und die Offenlegung im Unternehmensregister, das Berichtsheft sieht der Betrieb nach § 14 BBiG durch, die Bindefrist bei E-Mail ist kürzer als beim Brief; Will-Skill-Raster, Management by Delegation (Aufgabe, Kompetenz und Verantwortung) und Eisenhower-Prinzip einheitlich formuliert.

@@ -565,6 +565,19 @@ describe("Die Themen-Serie nach einer falschen Antwort", () => {
     expect(screen.queryByText("mehr zu diesem Thema")).toBeNull();
   });
 
+  it("A66: Gebiets-Reiter kürzen ihre Namen nicht ab (Umbruch statt `truncate`), Titel und Name bleiben", () => {
+    stelleFrage(serienFrage());
+    render(<App />);
+    const fach = screen.getAllByRole("tab").slice(1);
+    expect(fach.length).toBeGreaterThan(0);
+    for (const t of fach) {
+      expect(t.querySelector(".truncate"), t.textContent ?? "").toBeNull();
+      expect(t.className).toMatch(/whitespace-normal/);
+      expect(t.getAttribute("title")).toBeTruthy();
+    }
+    expect(screen.getByRole("tablist").className).toMatch(/(^|\s)flex-wrap/);
+  });
+
   it("ein zweites Angebot kommt erst, wenn keine Serie mehr laeuft", async () => {
     const frage = serienFrage();
     stelleFrage(frage);

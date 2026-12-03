@@ -41,7 +41,7 @@ const TITEL: Partial<Record<Bereich, { titel: string; untertitel: string }>> = {
   start: { titel: "Start", untertitel: "Was möchtest du tun?" },
   frage: { titel: "Einzelne Frage", untertitel: "Zum Nachschlagen — zählt nicht" },
   ueben: { titel: "Üben", untertitel: "Karteikasten — gezogen, nicht durchgeblättert" },
-  serie: { titel: "Tagesserie", untertitel: "Fünf Fragen gegen deine größte Schwäche" },
+  serie: { titel: "Tagesserie", untertitel: "Fünf Fragen aus einem Gebiet – gezielt auf deine Schwäche, sobald Daten da sind" },
   stat: { titel: "Statistik", untertitel: "Bereitschaft je Prüfungsgebiet" },
   einst: { titel: "Einstellungen", untertitel: "Prüfung, Üben, Anzeige und Hilfe" },
   fd: { titel: "Fehler-Deck", untertitel: "Was ansteht — geübt wird im Karteikasten" },

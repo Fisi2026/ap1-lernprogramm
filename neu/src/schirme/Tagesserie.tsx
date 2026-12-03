@@ -85,11 +85,11 @@ export function Tagesserie({
     <div className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)_auto] gap-3 px-6 pt-4 pb-6">
       <div data-teil="serie-kopf">
         <div className="text-[0.75rem] uppercase tracking-wide text-muted-foreground">
-          5er-Serie · schwächstes Lernfeld
+          5er-Serie · Gebiet der Serie
         </div>
         <h2 className="text-[0.9375rem] font-semibold">{gebietName}</h2>
         <p className="text-[0.8125rem] text-muted-foreground">
-          Beim Start aus deinen gespeicherten Ergebnissen zusammengestellt.
+          Beim Start zusammengestellt – mit Daten gegen deine größte Schwäche, am Anfang aus dem am wenigsten geübten Gebiet.
           {heuteSchon ? " Heute schon absolviert." : ""}
         </p>
       </div>

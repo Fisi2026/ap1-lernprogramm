@@ -22,8 +22,18 @@ describe("Kacheln", () => {
     expect(alle.some((k) => k.badge === "NEU")).toBe(false);
     expect(alle.filter((k) => k.hero).map((k) => k.ziel)).toEqual(["ueben"]);
   });
+  it("A66: ohne Daten keine Schwäche behauptet – weder im Titel noch mit Gebietsname", () => {
+    const k = kachel(leer(), "serie")!;
+    expect(k.titel).not.toMatch(/schwächstes/);
+    expect(k.sub).toMatch(/sobald Daten da sind/);
+    expect(k.sub).not.toContain(gebietName("A1"));
+  });
   it("Tagesserie: Gebiet im Text, nach Abschluss kein Badge, dafür der Hinweis", () => {
-    expect(kachel(leer(), "serie")!.sub).toContain(gebietName("A1"));
+    const f = FRAGEN.find((x) => x.modul !== "M09" && x.pruefungsteil !== "AP2")!;
+    const mitDaten = { ...leer(), statistik: { [`T:${f.modul}:${f.thema}`]: { richtig: 0, gesamt: 6 } } } as Lernstand;
+    const k = kachel(mitDaten, "serie")!;
+    expect(k.titel).toBe("Tagesserie: schwächstes Gebiet");
+    expect(k.sub).toMatch(/ – 5 Fragen gegen deine größte Schwäche\./);
     const s = { ...leer(), serieDone: tagVon(JETZT) };
     expect(kachel(s, "serie")!.badge).toBeUndefined();
     expect(kachel(s, "serie")!.sub).toMatch(/Heute schon absolviert\.$/);

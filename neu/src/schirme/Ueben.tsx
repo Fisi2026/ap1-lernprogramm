@@ -232,7 +232,7 @@ function Fachreiter({ bestand }: { bestand: ReturnType<typeof bestandJeGebiet> }
             blieb 32 px hoch, waehrend ihre Kinder auf scrollHeight 131 umbrachen und SICHTBAR
             ueber die Karte liefen. Deshalb die Variante unter md ausdruecklich aufheben.
             ⚠️ Nutzer-Entscheid 22.09.: umbrechen (alle 9 Gebiete sichtbar), nicht rollen. */}
-        <TabsList className="h-auto w-full gap-0.5 p-1 max-md:flex-wrap max-md:group-data-horizontal/tabs:h-auto">
+        <TabsList className="h-auto w-full gap-0.5 p-1 flex-wrap group-data-horizontal/tabs:h-auto">
           <TabsTrigger value="alle" className="min-w-0 flex-none px-3 text-[0.8125rem]">
             Alles
           </TabsTrigger>
@@ -242,12 +242,12 @@ function Fachreiter({ bestand }: { bestand: ReturnType<typeof bestandJeGebiet> }
               value={g.id}
               title={g.name}
               className={cn(
-                "min-w-0 flex-1 justify-start gap-2 px-3 text-[0.8125rem] max-md:basis-[8.5rem]",
+                "min-w-0 flex-1 justify-start gap-2 whitespace-normal px-3 text-[0.8125rem] basis-[9.5rem]",
                 i > 0 && faecher[i - 1]!.teil !== g.teil && "ml-3",
               )}
             >
               <span className="font-mono text-[0.6875rem] tracking-wide text-muted-foreground">{g.id}</span>
-              <span className="min-w-0 truncate">{GEBIET_KURZ[g.id]}</span>
+              <span className="min-w-0 break-words text-left leading-tight">{GEBIET_KURZ[g.id]}</span>
               <span className="ml-auto font-mono text-[0.6875rem] tabular-nums text-muted-foreground">
                 {bestand[g.id]}
               </span>
