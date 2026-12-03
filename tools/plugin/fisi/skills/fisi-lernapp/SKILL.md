@@ -234,9 +234,12 @@ und „Semgrep“; nur Squash. Ein direkter Push auf main scheitert („required
 
 ## Eine Etappe je Chat (Nutzer-Entscheid 14.10., BUILD_LOG 176)
 
-Ein Chat = eine Etappe (z. B. N44 C2): Start, Arbeit, `check.sh`, Commit, Push, BUILD_LOG – dann Chatwechsel
+Ein Chat = eine Etappe (z. B. N44 C2): Start, Arbeit, `check.sh`, Commit, Push, BUILD_LOG – dann selbst übergeben (Abschnitt „Übergabe“)
 vorschlagen. Grund (Doku costs.md, gemessen 14.10.): jede Anfrage traegt den ganzen bisherigen Verlauf; zehn Etappen in
 einem Chat (535k Tokens Kontext) kosteten ein Vielfaches derselben Arbeit in kurzen Chats. Der Hook meldet ab Start+150k Tokens Kontext (Startwert = erste Messung der Sitzung, im Plugin-Store – übersteht Container-Neustarts; Plugin-Namen „fisi“ nie ändern).
+**Absolute Schwelle 30 % Kontext (Plugin 1.3.24, BUILD_LOG 367):** ab `c.percent ≥ 30` trägt JEDE `[limits]`-Zeile das Präfix
+„⛔ ÜBERGABE FÄLLIG“ – auch wenn der Startwert unsicher ist (gemessen 03.12.: Wiederaufnahme mit Start 267k, erste Start+k-Warnung
+erst bei ~42 %, die Leitung lief über 30 %).
 Modell und Effort vor dem Start waehlen, nicht mittendrin (ein Wechsel kann den Prompt-Cache verwerfen – Blog
 „Maximizing the value of your Claude Code sessions“, 14.08.2026).
 
@@ -249,7 +252,7 @@ more of your quota“ – wie viel, sagt Anthropic nicht):
 | Planung, Architektur, Entscheid-Runden, schweres Debugging, breite Aenderungen | Opus („genuinely stuck or the change is wide“) |
 | rein mechanisch (Umbenennen, Boilerplate) mit Pruefskript | Haiku („quick mechanical work“) |
 
-Beim Chatwechsel-Vorschlag das Modell fuer die naechste Etappe nennen. Jeder BUILD_LOG-Eintrag nennt Modell und 7T-Stand
+Im Übergabe-Brief das Modell fuer die naechste Etappe nennen. Jeder BUILD_LOG-Eintrag nennt Modell und 7T-Stand
 vorher/nachher (`[limits]`-Zeilen) – damit wird „billiger“ gemessen statt angenommen.
 
 ## Arbeit in der Cloud verteilen (Nutzer-Entscheid 17.10., BUILD_LOG 220)
@@ -262,10 +265,13 @@ vorher/nachher (`[limits]`-Zeilen) – damit wird „billiger“ gemessen statt 
 - Wege, Belege, Grenzen: `regeln/bruecke.md` (Lehre 17.10.2026) und `tools/plugin/projekt_einstieg.md`
   („Arbeit in der Cloud verteilen“).
 
-## Übergabe an einen neuen Chat – NUR auf Zuruf (Nutzer-Entscheid 14.10., BUILD_LOG 179)
+## Übergabe an einen neuen Chat – selbst bei 30 % Kontext (Nutzer-Entscheid 25.11.2026, ersetzt „nur auf Zuruf“ vom 14.10.)
 
-Nur wenn der Nutzer es in diesem Chat verlangt („Übergabe“, „neuer Chat“, „übergib“). Nie von selbst, auch nicht an einer
-Kontext-Schwelle (dort nur vorschlagen). **Jeder Brief an eine Folgesitzung (Übergabe, `create_session`, Aufgabe) trägt die
+Auf Zuruf des Nutzers („Übergabe“, „neuer Chat“, „übergib“) UND von selbst, sobald der Kontext 30 % erreicht (Präfix
+„⛔ ÜBERGABE FÄLLIG“ in der `[limits]`-Zeile): laufenden Schritt sichern und selbst übergeben – nicht vorschlagen, nicht fragen
+(Nutzer 25.11.2026: „bei 30% kontext selbständig in einem anderem chat weitermachen den du startest“; bekräftigt 03.12.:
+„stelle sicher das das nicht wieder passiert“). Die Leitung startet die neue Leit-Sitzung (`start_session`, Brief mit allen
+laufenden Unterchats, ihren IDs und Zweigen) und meldet den Unterchats die neue Adresse. **Jeder Brief an eine Folgesitzung (Übergabe, `create_session`, Aufgabe) trägt die
 Regeln „Parallel arbeiten = Standard“ und „Orchestrator“ (Abschnitt „Prüfen, committen, pushen“) mit.**
 ⛔ **Ein Unterchat übergibt nie selbst** (kein `create_session`, kein `hand_off_to_session`, keine geplante Aufgabe): an der
 Schwelle schreibt er eine Übergabe-Notiz in den gemeinsamen Notizordner, meldet sich per `send_message` beim Orchestrator
