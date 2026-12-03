@@ -40,6 +40,7 @@ Einräumung von Nutzungsrechten an Software oder immateriellen Gütern. Beispiel
 **Servicevertrag mit SLA (Service Level Agreement)**  
 Vereinbarung über Dienstleistungen mit messbaren Kennzahlen. Typische Größen:
 - Verfügbarkeit: z. B. 99,9 % (Netzwerk sollte mindestens 99,9 % der Zeit erreichbar sein)
+  **Erlaubte Ausfallzeit = Gesamtzeit × (1 − Verfügbarkeit).** Beispiel: 99,0 % im Monat mit 31 Tagen → 31 × 24 h = 744 h; 744 h × 1 % = **7,44 h**; 99,9 % im Monat mit 30 Tagen → 30 × 24 h = 720 h; 720 h × 0,1 % = 0,72 h = **43,2 Minuten**. Je mehr Neunen, desto kürzer die erlaubte Ausfallzeit.
 - Reaktionszeit: z. B. "Critical Issues innerhalb von 1 Stunde beantwortet" (= **Beginn der Bearbeitung**)
 - Lösungszeit (MTTR – **Mean Time to Resolution**): z. B. 4 Stunden bei Standard-Tickets. Gleichbedeutend spricht man von **Wiederherstellungszeit**: bis der **Betrieb wieder verfügbar** ist (nicht bis zum Beginn der Bearbeitung).
   ⚠️ Dieselbe Abkürzung wird auch als *Mean Time To Repair* (reine Instandsetzungszeit)
@@ -523,8 +524,8 @@ der Gesellschaft), ein Zusatz, der die Prokura andeutet, und der eigene Name. Ü
 anerkannt ist die Abkürzung **`ppa.`** (per procura). *„Meyer GmbH, ppa. Schmidt"* ist damit
 formal richtig. ⚠️ Die **Handlungsvollmacht** zeichnet dagegen mit **`i. V.`** (in Vollmacht)
 (**`i. A.`** = im Auftrag, zeichnen Mitarbeiter ohne Vollmachtsstatus) — sie ist die kleinere, nicht eintragungspflichtige Vollmacht und
-für einen begrenzten Kreis von Geschäften gedacht (**Artvollmacht** für eine bestimmte Art,
-**Einzelvollmacht** für ein einzelnes Geschäft).
+für einen begrenzten Kreis von Geschäften gedacht (**Artvollmacht** – auch **Art-Handlungsvollmacht** – für eine bestimmte Art von Geschäften, z. B. nur Rohstoffbestellungen,
+**Einzelvollmacht** – auch **Einzelhandlungsvollmacht** – für ein einzelnes Geschäft).
 ⚠️ **Grenzen der Handlungsvollmacht (§ 54 Abs. 2 HGB):** Ohne besondere Befugnis darf der Handlungsbevollmächtigte
 **keine Grundstücke veräußern oder belasten**, **keine Wechselverbindlichkeiten eingehen**, **keine Darlehen aufnehmen**
 und **keine Prozesse führen**.
@@ -744,7 +745,9 @@ BGB) – siehe Merksätze am Ende des Abschnitts.
 
 ### Rechtliche Bedeutung des Abnahmeprotokolls
 
-1. **Gefahrenübergang:** Mit der Abnahme (auch ohne Unterschrift, § 644 BGB) gehen Risiken vom Auftragnehmer auf Auftraggeber über. Wenn danach ein Server ausfällt, trägt der Auftraggeber das Risiko.
+**Was die Abnahme ist:** die Erklärung des Auftraggebers, dass die Leistung **im Wesentlichen vertragsgemäß** erbracht ist. Wegen **unwesentlicher Mängel** darf er die Abnahme nicht verweigern (§ 640 Abs. 1 Satz 2 BGB); die Mängel werden im Protokoll festgehalten und vorbehalten. Eine völlig mängelfreie Leistung ist also keine Wirksamkeitsvoraussetzung (gilt für den Werkvertrag; beim Kauf gilt die unverzügliche Mängelrüge, siehe 7.1). ⚠️ **Abnahme heißt nicht Haftungsende:** Für Mängel haftet der Auftragnehmer während der Verjährungsfrist weiter.
+
+1. **Gefahrenübergang:** Mit der Abnahme (auch ohne Unterschrift, § 644 BGB) gehen Risiken vom Auftragnehmer auf Auftraggeber über. **Vor** der Abnahme trägt der Auftragnehmer die Gefahr: Wird das Werk ohne Verschulden eines Beteiligten zerstört (z. B. Wasserschaden), muss er neu leisten und erhält dafür keine zusätzliche Vergütung. **Nach** der Abnahme trägt der Auftraggeber das Risiko – wird der Server danach z. B. durch Blitzschlag zerstört, trägt er den Schaden (außer es war Folge eines schon vorher bestehenden Mangels); er sollte das Werk jetzt selbst versichern.
 2. **Beginn Gewährleistungszeit:** Gewährleistung läuft ab Abnahme (z. B. 2 Jahre bei Werkvertrag).
 3. **Fälligkeit der Vergütung:** Mit Abnahme wird die Rechnung fällig. Vor Abnahme kann der Auftraggeber die Zahlung verweigern.
 4. **Beweismittel und Beweislast:** Im Streitfall ist das Protokoll Beweis für Leistungserbringung. Nach der Abnahme muss der Auftraggeber den Mangel beweisen (**Beweislastumkehr**; Beweislast für Mängel geht auf den Besteller über); vorher muss der Auftragnehmer die Mangelfreiheit belegen.

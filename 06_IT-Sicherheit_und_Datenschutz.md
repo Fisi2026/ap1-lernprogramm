@@ -534,6 +534,8 @@ eine **USV**, nicht das RAID.
 
 **Merksatz:** Zugang ist das Türschloss zum Gebäude/System, Zugriff ist der Schlüssel zum einzelnen Aktenschrank (den Daten)!
 
+**Beispiel Dateiserver (Freigabe und NTFS):** Eine Netzfreigabe hat zwei Ebenen: die **Freigabeberechtigung** (wer über das Netz mit welcher Stufe zugreifen darf) und die **NTFS-Berechtigung** (wer darf im Dateisystem was). Beim Zugriff über das Netz gilt die **jeweils restriktivere**. Nach dem Prinzip der minimalen Rechte trägt auch die Freigabeebene nur die tatsächlich benötigte Gruppe ein; **Jeder – Vollzugriff** ist zu weit gefasst, weil der Schutz dann allein an den NTFS-Rechten hängt.
+
 ### Verschlüsselungstechniken (Wiederholung + Vertiefung)
 
 - **Symmetrisch:** AES-256 (schnell, sicher), für Daten in Ruhe (At-Rest)
@@ -609,6 +611,8 @@ Verkehr nach außen. Die Firewall-Arten unterscheiden sich darin, **wie tief** s
 | **Next-Generation Firewall** (NGFW) | Anwendungen und Inhalte (Deep Packet Inspection) | erkennt Anwendungen unabhängig vom Port, oft mit integriertem IPS (siehe unten) |
 
 Im Netzplan der IHK steht das Firewall-Symbol für eine **Stateful Inspection Firewall** (bis Schicht 4).
+
+Die Firewall arbeitet mit einem **Regelwerk** (Adressen, Ports, Verbindungszustand) und lässt nur ausdrücklich Erlaubtes durch (Deny by Default). ⚠️ **Sie sieht nur Verkehr, der über sie läuft:** Zugriffe zwischen zwei Abteilungen *innerhalb* des LAN laufen nicht über die Firewall am Internetzugang. Dafür trennt man die Abteilungen, z. B. mit VLANs und einer Zugriffsregel (ACL) am Übergang oder mit einer internen Firewall (siehe Modul 03, Abschnitt 3.1, VLAN).
 
 **DMZ (Demilitarisierte Zone):** ein **eigenes Netzsegment** zwischen Internet und LAN für Server, die **aus dem
 Internet erreichbar** sein müssen – Webserver, Mailserver, Shop. Wird ein solcher Server übernommen, steht der Angreifer

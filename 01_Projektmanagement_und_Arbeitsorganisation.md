@@ -527,6 +527,12 @@ Ein Ticketsystem (z. B. Jira Service Desk, osTicket, Zendesk) strukturiert Suppo
 
 **Priorität ergibt sich aus der Kombination von Dringlichkeit und Auswirkung** (Prioritätsmatrix: hohe Dringlichkeit + hohe Auswirkung = höchste Priorität).
 
+⚠️ **Die vereinfachte Matrix (je Achse hoch/gering) sortiert ein Ticket in vier Felder – beide Achsen werden getrennt gemessen:**
+- **Auswirkung** zählt die **Betroffenen**, nicht den Rang des Meldenden: Fällt der Laptop der Geschäftsführung aus, während die übrigen Arbeitsplätze laufen, ist die Auswirkung **gering**; fällt der zentrale Mailserver für alle aus, ist sie **hoch**.
+- **Dringlichkeit** liest man an der **verbleibenden Zeit** ab: ein Termin in einer Stunde oder eine laufende SLA-Reaktionsfrist ist hoch, eine Frist in vier Wochen niedrig.
+- **Hohe Auswirkung, niedrige Dringlichkeit:** geplant beheben. **Geringe Auswirkung, hohe Dringlichkeit:** schnell lösen, verdrängt aber keine größere Störung. **Beides niedrig:** Standardbearbeitung. **Beides hoch:** höchste Priorität.
+- **Hierarchie ist kein Priorisierungskriterium** – der Rang der betroffenen Person ersetzt weder Auswirkung noch Dringlichkeit.
+
 ### KI-Unterstützung im Support
 
 KI ermöglicht Automatisierung und Effizienzsteigerung:

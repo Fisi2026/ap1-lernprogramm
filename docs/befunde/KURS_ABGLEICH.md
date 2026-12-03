@@ -701,3 +701,26 @@ Empfehlung für alle: **umsetzen** – jede Zeile gleicht eine Frage an den jetz
 - **M07-604** (KC16): Gruppe 1 (Updates/Patches/Sicherheits-Updates) in `kuer`. **Abweichung:** die wörtliche Fassung (neue Pflichtgruppe „SLA/Monitoring/Support/Notfall“ neben der alten Gruppe 2) war rot (test_freitext: Pflicht 1 und 2 teilen die Synonymgruppe „support“); stattdessen SLA und Notfall in die bestehende Gruppe 2 aufgenommen. Grün.
 **Nicht geändert (Nutzer-Entscheid):** M03-964, M03-772, M05-306, M06-960.
 **Gemessen:** `pool_laden.js --pruefe` POOL 1451 9 45 · didaktik 54/0, freitext 38/0, wirtschaft 32/0 · `pool_query.js begriffe` SUMME 0 · `e3_gegenprobe.py --streng` vorher = nachher.
+
+## Abschnitt 3 „Nicht geprüft / offen“ – geprüft 03.12.2026 (A65)
+
+**Wie:** je Frage `node tools/pool_query.js frage <ID>` (Musterlösung, richtige Option, Erklärungen, Verweis) gegen das Verweisziel im Kurs gelesen; Agent `pruefer` (Opus) auf den Kurs-Diff, Funde einzeln nachgemessen und übernommen.
+**Gemessen:** `e3_gegenprobe.py --alle` 1451 Verweise, 0 ins Leere, 5 ohne Stichwort (vorher 5) · `--intern` 0/0 · `--streng` „in KEINEM Zielabschnitt“ 140 → 139.
+
+| ID | Ergebnis |
+|---|---|
+| M07-014, 114, 304, 488, 115, 921, 922, 537, 608, 933 | Kurs passt (7.3 Hybrid, 7.7 Cross-Selling/Kostenerreichungsgrad, 7.1 Mängelrechte, 7.4 Organigramm, 7.2 Nachhaltigkeit, 7.1 Nacherfüllung/§ 377 HGB) |
+| M07-404 | Kurs nannte nur „Artvollmacht“, Pool „Art-Handlungsvollmacht“ → Kurs 07 (7.4) um Synonyme ergänzt |
+| M07-703 | Kurs passt (SLA-Inhalte 7.1) |
+| M07-308 | Lücke: Rechnung Ausfallzeit aus Verfügbarkeit fehlte → Kurs 07 (7.1) ergänzt |
+| M07-700, 307 | Lücke: Abnahme als „im Wesentlichen vertragsgemäß“, unwesentliche Mängel, Gefahr vor der Abnahme → Kurs 07 (7.6) ergänzt |
+| M07-117 | Kurs passt (Einlinie 7.4); Pool-Punkt unten |
+| M07-601 | nur Pool-Formulierung (QUALITAET), Kurs 7.3 passt |
+| M07-307 (Tabellenzeile 145), M07-608 (Zeile 185) | IDs aufgelöst, siehe oben |
+| M06-620/621/622 | Lücken: VLAN-Zweck (Abteilungen trennen, ACL am Übergang) → Kurs 03 3.1; Authentifizierung der VPN-Enden → Kurs 04 4.5; Firewall sieht nur Verkehr über sich/Regelwerk → Kurs 06 6.4 |
+| M07-950 | Lücke: Auswirkung = Betroffene, Dringlichkeit = Zeit, Hierarchie kein Kriterium → Kurs 01 1.3 |
+| M06-972 | Lücke: Freigabe- vs. NTFS-Berechtigung → Kurs 06 (Zugang/Zugriff) |
+
+**Pool-/Spickzettel-Punkte (nur melden, nicht geändert):**
+- M07-117 `erklaerungLang`: „der IT-Leiter überwacht Admin, Support und Netzwerk“ – das Bild zeigt „IT-Abteilung“ mit drei Teams; Beleg `pool_query.js frage M07-117` (svg-Texte). Vorschlag: „IT-Abteilung“, Nachteil-Satz entsprechend. Niedrig.
+- Spickzettel: nichts Neues aus diesem Lauf.

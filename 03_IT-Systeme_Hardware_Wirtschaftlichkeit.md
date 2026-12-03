@@ -282,7 +282,7 @@ im Paket bleibt die des Ziels**, nur die Ziel-MAC-Adresse im Frame ist die des R
 
 **VLAN (Virtual Local Area Network – virtuelles LAN, AP2):** teilt einen physischen Switch logisch in getrennte
 **Broadcastdomänen**. Geräte verschiedener VLANs erreichen sich nur über einen **Router oder Layer-3-Switch**, auch wenn
-sie am selben Switch hängen. Ein **Access-Port** gehört zu genau einem VLAN; die Frames zum Endgerät sind **ungetaggt**
+sie am selben Switch hängen. **Typischer Einsatzzweck:** Abteilungen (z. B. Verwaltung und Entwicklung) voneinander trennen, damit eine Abteilung nicht direkt auf die Daten einer anderen zugreift; welcher Verkehr zwischen den VLANs doch erlaubt ist, legt eine Zugriffsregel (ACL) am Übergang fest (z. B. auf dem Layer-3-Switch). Ein **Access-Port** gehört zu genau einem VLAN; die Frames zum Endgerät sind **ungetaggt**
 (untagged). Ein **Trunk-Port** überträgt mehrere VLANs über ein Kabel; jeder Frame trägt dort ein **VLAN-Tag** nach
 IEEE 802.1Q (**tagged**): 4 Byte im Ethernet-Header mit einer 12-Bit-VLAN-ID (nutzbar 1–4094; 0 und 4095 reserviert).
 Das **native VLAN** eines Trunks ist die Ausnahme: seine Frames laufen **ohne Tag**; der Empfänger steckt jeden

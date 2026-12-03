@@ -692,7 +692,7 @@ fragt bei jeder Ressource. Ein gestohlener VPN-Zugang öffnet damit nicht mehr d
 **Der Tunnel — das Grundprinzip.** Ein VPN legt über das unsichere Netz einen **Tunnel**: einen
 verschlüsselten Datenpfad zwischen zwei Endpunkten. Die ursprünglichen Pakete werden dabei in
 neue Pakete verpackt (**Kapselung**) und erst am anderen Ende wieder ausgepackt. Wer unterwegs
-mitliest, sieht nur den äußeren Umschlag.
+mitliest, sieht nur den äußeren Umschlag. Vor dem Aufbau **authentifizieren sich beide Tunnelenden** (z. B. per Zertifikat, Schlüssel oder Benutzername mit zweitem Faktor); so ist der Zugang auch über fremde Netze wie Hotel-WLAN abhörsicher und nur für berechtigte Gegenstellen offen.
 ⚠️ **Das Ergebnis ist der eigentliche Zweck:** Der entfernte Client verhält sich, als wäre er
 **Mitglied des internen Netzes** — mit interner IP-Adresse, Zugriff auf Freigaben und interne
 Server.
