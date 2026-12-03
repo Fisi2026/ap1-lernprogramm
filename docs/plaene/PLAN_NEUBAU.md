@@ -586,7 +586,7 @@ Message/Quelle („Unknown (deployment)“) · D1 Time Travel `ap1-meldungen`: F
 * ✅ **B4 – Kennzahlen** (30.11., BUILD_LOG 322, E082: vier Kennzahlen ohne Rollbacks und Nacharbeit, das kuerzt den „Plan B4“ oben; `tools/dora.py` + `--probe` (Waechter 4e18), Workflow `dora.yml` monatlich, Job-Summary + Issue)**:** DORA monatlich aus `gh` – Skript + Bericht.
 * ✅ **B5 – CI schneller** (= N51 A2, erledigt 12.10., BUILD_LOG 149; Stand 27.11. BUILD_LOG 302)**:** `check.sh` in parallele Jobs (Ziel < 3 min statt ~5), Ausgabe und Urteil gleich.
 
-### N43 — Code-Qualitaet messbar machen (E67, E71) · offen nur M1 (Aufgabe A70; M2–M4 erledigt, gemessen 03.12.2026)
+### N43 — Code-Qualitaet messbar machen (E67, E71) · ✅ erledigt (M2–M4 gemessen 03.12.2026; M1-Luecke per A70 geschlossen, BUILD_LOG 365: oxlint statt lizard, Grenzen 8/3/42/18)
 Messung 09.10. (Kopie von `fa3252a`): jscpd 0,7 % · Komplexitaet > 20: 5 Funktionen (`validierung.ts` 140, `api.ts bearbeite` 49, `testhilfe/verderben.ts` 27,
 `rechner.ts zerlege` 24, `Karteikarte` 21) · 46 Funktionen > 50 Zeilen · knip: 4 Dateien, 34 Exporte, 34 Typen, 1 unbenutztes, 1 nicht gelistetes Paket ·
 Zweige 87,8 % · Mutation nie gemessen · `tools/` ~133 Dateien (py 47, js 33, sh 53, ~17 600 Zeilen) ungeprueft.
