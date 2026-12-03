@@ -45,9 +45,9 @@
   },
   {
    "id": "A52",
-   "titel": "Plugin fisi 1.3.22 ([regeln]-Zeile im Hook) ausrollen: nach dem Merge `bash tools/werkzeug_release.sh` (+ `--pruefe` signiert), `.plugin` an den Nutzer, in BEIDEN Konten installieren, Prüfsummen gegen die Startausgabe, `tools/plugin/installiert.txt` im nächsten echten Commit; prüfen, dass jeder Nutzer-Prompt die Zeile `[regeln]` trägt",
+   "titel": "Plugin fisi 1.3.23 (enthält die [regeln]-Zeile seit 1.3.22 + Release-/Orchestrator-Regeln) ausrollen: nach dem Merge von BUILD_LOG 358 (gh-Login nötig) `bash tools/werkzeug_release.sh` (+ `--pruefe` signiert), `.plugin` an den Nutzer, in BEIDEN Konten installieren, Prüfsummen gegen die Startausgabe, `tools/plugin/installiert.txt` im nächsten echten Commit; prüfen, dass jeder Nutzer-Prompt die Zeile `[regeln]` trägt",
    "status": "offen",
-   "beleg": "BUILD_LOG 348"
+   "beleg": "BUILD_LOG 348, 358"
   },
   {
    "id": "A51",
@@ -364,8 +364,8 @@
   {
    "id": "A62",
    "titel": "Skill fisi-lernapp: Release-Regel aus regeln/git.md 02.12. nachtragen (Plugin 1.3.23)",
-   "status": "offen",
-   "beleg": "BUILD_LOG 353"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 358"
   },
   {
    "id": "A63",
