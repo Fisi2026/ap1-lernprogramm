@@ -26,10 +26,34 @@
    "beleg": "BUILD_LOG 362"
   },
   {
+   "id": "A70",
+   "titel": "N43 M1 Messlücke schließen: `tools/qualitaet_ratsche.py` misst lizard mit `-l typescript` – 0 von 77 .tsx erfasst, `bearbeite` (server/api.ts) fehlt; Ratsche auf oxlint `complexity` 15 + `max-lines-per-function` 80 umstellen, Ist-Wert einfrieren, Probe (~1–2 h, angenommen)",
+   "status": "offen",
+   "beleg": "BUILD_LOG 364"
+  },
+  {
+   "id": "A71",
+   "titel": "N44 App-Code auf 10: 8 Funktionen über CCN 15 (u. a. `bearbeite` 49, `Karteikarte` 28, Hotspot 22) zerlegen, 18 über 80 Zeilen zerlegen oder begründen, Mutation `gekonnt.ts` 77,6 % / `glossartip.ts` 78,6 % heben; danach Release (vorher fragen) (~1–2 Tage, angenommen)",
+   "status": "offen",
+   "beleg": "BUILD_LOG 364"
+  },
+  {
+   "id": "A72",
+   "titel": "N50 Fragenqualität: Q1 Entscheid je Regel (R1 längste=richtig nur mc/szenario2 bewacht – dropdown/mehrfach/bild nicht; R2 absolute Begriffe 176, R3 „keine/alle der genannten“ 1 = M02-018, R4 Wortwiederholung 232; `tools/item_flaws.js`, Vorschlag `tools/item_flaws_befund.md` §5) · Q2 Problemfragen aus dem Lernstand (Fehlversuche je Frage, Leech-Muster) nicht gebaut",
+   "status": "offen",
+   "beleg": "BUILD_LOG 364"
+  },
+  {
+   "id": "A73",
+   "titel": "N46 Abschluss: Neuprüfung OWASP Top 10:2025 + ASVS 5.0 + WCAG 2.2 (axe zuletzt 09.10., nicht in CI), Scorecard-Punkte (Code-Review 0, Maintained 0, CII 0), Ziel-Kennzahlen N43, Opus-Gegenprüfung, dann Release",
+   "status": "offen",
+   "beleg": "BUILD_LOG 364"
+  },
+  {
    "id": "A69",
    "titel": "Zweige claude/luecken-messen-ap1 (tools/luecken_messen.py fehlt auf main) und claude/optimistic-feynman-b8gtxx (BUILD_LOG 313 nicht auf main): Nutzer entscheidet übernehmen oder löschen",
-   "status": "offen",
-   "beleg": "BUILD_LOG 363"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 363, 364 (Nutzer: beide löschen; optimistic-feynman = 30f0589 auf main, luecken-messen durch E083 überholt)"
   },
   {
    "id": "A60",
