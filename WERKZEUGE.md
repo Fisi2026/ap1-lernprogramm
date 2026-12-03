@@ -256,7 +256,7 @@ Hilfsskript hier nachsehen** – am 28.07. entstanden acht Wegwerf-Skripte, eine
 Fehlalarm: `// nosemgrep -- <Begruendung>` an der Zeile (Beispiel `tools/sichtpruefung/rauch.js`).
 
 ### 10.10.2026 – Qualitaets-Ratschen (N43 M1)
-`python3 tools/qualitaet_ratsche.py` .... Kennzahlen lizard, knip, ruff ohne EXE, ruff_s (Gruppe S, E080), shellcheck, tsc gegen
+`python3 tools/qualitaet_ratsche.py` .... Kennzahlen oxlint-Komplexitaet/Funktionslaenge (A70, statt lizard; Konfig tools/oxlint_qualitaet.json), knip, ruff ohne EXE, ruff_s (Gruppe S, E080), shellcheck, tsc gegen
                                      `tools/qualitaet_ratsche.json`; rc 0 gleich/gesunken · 1 gestiegen · 2 stumm. Waechter `4f_qualitaet`.
 `... --selbsttest` / `... --setze` ..... Probe `tools/ratsche_probe/` (bekannte Antwort) / Grenzen auf Ist setzen.
 Werkzeuge: `tools/requirements-werkzeuge.txt` (mit Hashes, `bash tools/einrichten.sh`), knip als devDependency in `neu/`.

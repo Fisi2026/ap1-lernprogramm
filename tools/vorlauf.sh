@@ -10,7 +10,7 @@
 #   1. EINSTIEG.md neu erzeugen (`einstieg.py --setze`) - 3 von 8 Doku-Laeufen am 11.10. fielen daran.
 #   2. die billigen Stand-Waechter aus check.sh: Versionen, Standzeile, Auslieferung, Ungepusht, CI,
 #      Bestands-IDs (4e2d), START_PROMPT-Umfang (4g), Entscheide (4g2), EINSTIEG, BUILD_LOG.
-#   3. die Qualitaets-Ratsche (ruff, shellcheck, lizard, knip) - GANZ, nicht nur auf geaenderten Dateien:
+#   3. die Qualitaets-Ratsche (ruff, shellcheck, oxlint-Komplexitaet/Laenge, knip) - GANZ, nicht nur auf geaenderten Dateien:
 #      sie ist eine Summe ueber den Bestand, und der ganze Lauf kostet gemessen 4,4 s (Linux, 11.10.).
 #   4. vitest, nur wenn neu/ oder pool/ geaendert ist:
 #        - immer der Schnappschuss-Test (src/huelle/schnappschuss.jsdom.test.tsx, gemessen 9,6 s) -

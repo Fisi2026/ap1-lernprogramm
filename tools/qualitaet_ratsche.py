@@ -6,7 +6,11 @@ Werkzeuge gepinnt: knip und typescript in neu/package.json, lizard/ruff/shellche
 Ausgangswerte: BUILD_LOG 118 (lizard, ruff, shellcheck gleich gemessen) und 121 (knip 6 zaehlt anders als knip 5).
 
 Kennzahlen und Nenner:
-  lizard_*   Funktionen in neu/src ohne *.test.* (lizard -l typescript): CCN > 15 / > 20, NLOC > 50 / > 80.
+  ox_*       Funktionen in neu/src (.ts UND .tsx) ohne Tests, testhilfe/ und erzeugte Dateien - oxlint mit
+             tools/oxlint_qualitaet.json: eslint/complexity (CCN > 15 / > 20) und eslint/max-lines-per-function
+             ohne Leer- und Kommentarzeilen (> 50 / > 80). A70 (03.12.2026, BUILD_LOG 365, Nutzer-Entscheid): ersetzt
+             lizard - `lizard -l typescript` erfasste 0 von 77 .tsx-Dateien und sah `bearbeite` (server/api.ts, CCN 49)
+             nicht; die lizard-Grenzen 0/0/2/0 belegten das Ziel darum nicht (oxlint: 8/3/42/18).
   knip_*     neu/ (knip --reporter json): unbenutzte Dateien, Exporte, Typen; Pakete = dependencies +
              devDependencies + unlisted + unresolved + binaries.
   ruff       Befunde in tools/ OHNE die Regelgruppe EXE: EXE prueft das Ausfuehrbar-Bit, das es unter
@@ -30,15 +34,13 @@ Kennzahlen und Nenner:
              Ein Konfigurationsfehler (TS5xxx/TS6xxx) bricht die Pruefung ab, ohne dass tsc Dateien prueft -
              gemessen 13.10. (3 statt 789 Fehler); er macht den Waechter darum STUMM, nicht gruen.
 Selbsttest (bekannte Antwort): tools/ratsche_probe/ (ruff: genau F401 · ruff_s: genau S324 + S602 in probe_s.py · shellcheck: genau SC2148 + SC2086 ·
-lizard: eine Funktion mit CCN 16 · tsc: genau TS2339 + TS2554 in probe_typ.js) und knip muss neu/werkzeug/as_probe/probe.ts als unbenutzte Datei melden.
+ox: genau `sechzehn` CCN 16 + `lang` 82 Zeilen in probe.tsx · tsc: genau TS2339 + TS2554 in probe_typ.js) und knip muss neu/werkzeug/as_probe/probe.ts als unbenutzte Datei melden.
 Die Probe-Dateien sind aus den Zaehlungen ausgenommen.
 
 Urteile: 0 = alles gleich/gesunken (bei gesunken HINWEIS), 1 = mindestens eine Zahl gestiegen,
          2 = Werkzeug stumm (fehlt, kein JSON, Grenze unlesbar). Erste Zeile: `QR: name=zahl/grenze ...`.
 --setze schreibt die gemessenen Zahlen als neue Grenzen (nur nach Nutzer-Entscheid oder bei HINWEIS).
 """
-import csv
-import io
 import json
 import os
 import pathlib
@@ -76,12 +78,35 @@ def pfad(p: str) -> str:
     return p.replace(SCHRAEG, "/")
 
 
-def lizard(ziel: str, cwd=WURZEL):
-    aus = lauf([sys.executable, "-m", "lizard", "-l", "typescript", "-x", "*.test.*", "--csv", ziel], cwd=cwd, ok=(0,))
-    zeilen = list(csv.reader(io.StringIO(aus)))
-    if not zeilen:
-        raise Stumm("lizard lieferte keine Funktion")
-    return [(int(z[0]), int(z[1]), z[7]) for z in zeilen]
+OX_KONFIG = "tools/oxlint_qualitaet.json"
+
+
+def ox_umfang(ziel: str, cwd=NEU):
+    """A70 (BUILD_LOG 365): Komplexitaet und Funktionslaenge je Funktion aus oxlint als (art, wert, name, datei);
+    art = "ccn" oder "zeilen". Gemeldet wird alles ueber 15 bzw. 50 (tools/oxlint_qualitaet.json).
+    oxlint laeuft ohne CLAUDECODE/AI_AGENT (BUILD_LOG 147); Pfade ohne `..` (oxlint lehnt sie ab)."""
+    exe = NEU / "node_modules" / "oxlint" / "bin" / "oxlint"
+    if not exe.exists():
+        raise Stumm("oxlint fehlt in neu/node_modules (cd neu && npm ci)")
+    umg = {k: v for k, v in os.environ.items() if k not in ("CLAUDECODE", "AI_AGENT")}
+    try:
+        r = subprocess.run(["node", str(exe), "-c", str(WURZEL / OX_KONFIG), "-f", "json", ziel], cwd=cwd,
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180, check=False, env=umg)
+        diag = json.loads(r.stdout)["diagnostics"]
+    except Exception as e:  # kein Start, kein JSON (auch: Konfiguration unlesbar) -> stumm, nie gruen
+        raise Stumm(f"oxlint (Komplexitaet/Laenge) lieferte kein JSON ({e})") from e
+    aus = []
+    for x in diag:
+        datei = pfad(x["filename"])
+        name = datei.rsplit("/", 1)[-1]
+        if ziel == "src" and (".test." in name or "generiert" in name or datei.startswith("src/testhilfe/")):
+            continue
+        m = re.search(r"complexity of (\d+)", x["message"]) if "complexity" in x["code"] else re.search(r"too many lines \((\d+)\)", x["message"])
+        if not m:
+            raise Stumm(f"oxlint-Meldung nicht lesbar ({x['code']}: {x['message'][:80]})")
+        f = re.search(r"`([^`]+)`", x["message"])
+        aus.append(("ccn" if "complexity" in x["code"] else "zeilen", int(m.group(1)), f.group(1) if f else "", datei))
+    return aus
 
 
 def ruff(ziel: str, ausnahme: bool = True):
@@ -207,13 +232,15 @@ def jscpd(ziel: str, cwd=NEU, ausnahmen: str = JSCPD_AUSNAHMEN) -> int:
 
 
 def messen():
-    f = lizard("src", cwd=NEU)
+    f = ox_umfang("src")
+    ccn = [w for a, w, _, _ in f if a == "ccn"]
+    zeilen = [w for a, w, _, _ in f if a == "zeilen"]
     k, _ = knip()
     return {
-        "lizard_ccn_ueber_15": sum(c > 15 for _, c, _ in f),
-        "lizard_ccn_ueber_20": sum(c > 20 for _, c, _ in f),
-        "lizard_nloc_ueber_50": sum(n > 50 for n, _, _ in f),
-        "lizard_nloc_ueber_80": sum(n > 80 for n, _, _ in f),
+        "ox_ccn_ueber_15": sum(c > 15 for c in ccn),
+        "ox_ccn_ueber_20": sum(c > 20 for c in ccn),
+        "ox_zeilen_ueber_50": sum(n > 50 for n in zeilen),
+        "ox_zeilen_ueber_80": sum(n > 80 for n in zeilen),
         "knip_dateien": k["dateien"],
         "knip_exporte": k["exporte"],
         "knip_typen": k["typen"],
@@ -236,8 +263,8 @@ def selbsttest() -> int:
         befunde.append(("ruff_s", rs == ["S324", "S602"], rs))
         s = sorted(shellcheck([f"{PROBE}/probe.sh"]))
         befunde.append(("shellcheck", s == [2086, 2148], s))
-        lz = [(c, name) for _, c, name in lizard(f"{PROBE}/probe.ts")]
-        befunde.append(("lizard", lz == [(16, "sechzehn")], lz))
+        ox = sorted((a, w, n) for a, w, n, _ in ox_umfang(f"{PROBE}/probe.tsx", cwd=WURZEL))
+        befunde.append(("ox", ox == [("ccn", 16, "sechzehn"), ("zeilen", 82, "lang")], ox))
         ts = sorted(tsc(f"{PROBE}/tsconfig.json"))
         befunde.append(("tsc", ts == ["TS2339", "TS2554"], ts))
         nu = sorted((c.split("(")[-1].rstrip(")"), z) for c, _, z in no_unsafe(UNSAFE_PROBE))

@@ -48,7 +48,7 @@ jobs:
       - name: Install neu/ dependencies (4f_qualitaet, 4f_architektur)
         working-directory: neu
         run: npm ci --no-fund --no-audit --loglevel=error
-      - name: Messwerkzeuge nach tools/requirements-werkzeuge.txt (lizard, ruff, shellcheck)
+      - name: Messwerkzeuge nach tools/requirements-werkzeuge.txt (ruff, shellcheck)
         run: |
           python3 -m venv --system-site-packages "$RUNNER_TEMP/wz"
           "$RUNNER_TEMP/wz/bin/pip" install --quiet --disable-pip-version-check --require-hashes -r tools/requirements-werkzeuge.txt

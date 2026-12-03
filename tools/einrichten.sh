@@ -104,7 +104,7 @@ while read -r PAKET VER; do
   IST="$(python3 -m pip show "$PAKET" 2>/dev/null | sed -n 's/^Version: //p')"
   [ "$IST" = "$VER" ] || WZ_FALSCH="$WZ_FALSCH $PAKET(${IST:-fehlt}/$VER)"
 done < <(grep -o '^[a-z-]*==[0-9.]*' tools/requirements-werkzeuge.txt | tr '=' ' ' | tr -s ' ')
-if [ -z "$WZ_FALSCH" ] && command -v shellcheck >/dev/null; then ok "Messwerkzeuge" "lizard, ruff, shellcheck nach tools/requirements-werkzeuge.txt"
+if [ -z "$WZ_FALSCH" ] && command -v shellcheck >/dev/null; then ok "Messwerkzeuge" "ruff, shellcheck nach tools/requirements-werkzeuge.txt"
 elif [ $NUR_PRUEFEN = 1 ]; then offen "Messwerkzeuge" "abweichend:$WZ_FALSCH - bash tools/einrichten.sh"
 else
   if python3 -m pip install --disable-pip-version-check -q --require-hashes -r tools/requirements-werkzeuge.txt >/dev/null 2>&1; then

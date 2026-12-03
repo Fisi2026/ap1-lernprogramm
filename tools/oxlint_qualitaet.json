@@ -1,0 +1,22 @@
+{
+  "plugins": [],
+  "categories": {
+    "correctness": "off"
+  },
+  "rules": {
+    "eslint/complexity": [
+      "deny",
+      {
+        "max": 15
+      }
+    ],
+    "eslint/max-lines-per-function": [
+      "deny",
+      {
+        "max": 50,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # shellcheck shell=bash
 # Teil von check.sh (N43 M1, E67) - wird dort ueber `waechter` GESOURCT, nie allein aufgerufen.
-# 4f-qualitaet) N43 M1 (10.10.2026, BUILD_LOG 121): RATSCHEN FUER DIE CODE-QUALITAET - lizard (Komplexitaet,
+# 4f-qualitaet) N43 M1 (10.10.2026, BUILD_LOG 121): RATSCHEN FUER DIE CODE-QUALITAET - oxlint (Komplexitaet, seit A70 statt lizard;
 #    Funktionslaenge), knip (Unbenutztes), ruff (tools/ ohne EXE), shellcheck (*.sh). Jede Zahl darf nur
 #    SINKEN; die Grenzen stehen in tools/qualitaet_ratsche.json. Drei Urteile wie 4f-as. Der Selbsttest
 #    prueft jedes Werkzeug an tools/ratsche_probe/ (bekannte Antwort), knip an neu/werkzeug/as_probe.
