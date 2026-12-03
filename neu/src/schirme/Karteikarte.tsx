@@ -91,13 +91,9 @@ export function Karteikarte({
   const frage = useMemo(() => instanziiere(roh), [roh]);
   const beurteile = useMemo(() => beurteilerFuer(frage), [frage]);
 
-  const Eingabe = eingabeFuer(frage);
   const automatisch = istAutomatischBewertbar(kartenBewerterTyp(frage));
-  const eigenes = EIGENES_URTEIL.has(frage.typ);
   const verdeckt = !ausVerlauf && !aufgedeckt && abrufGilt(frage, abruf);
   const bildtext = bildBeschriftung(frage, !!merk?.stand.ariaAltTexte);
-  /* N24b: die Typ-Hilfe. Ohne Lernstand kein Haken zum Abschalten – dann auch keine Hilfe. */
-  const hilfe = merk ? typHilfeFuer(frage, merk.stand) : null;
   const urteil = geprueft && automatisch ? bewerte(frage, antwort) : null;
   /* `grade` liefert seit N34 T2 nur bool oder null (kein Teilpunkte-Objekt) – T6b, 27.09.2026. */
   const richtig = urteil === true;
@@ -140,46 +136,80 @@ export function Karteikarte({
                      geprueft={geprueft} aufklappen={geprueft && automatisch && !richtig} />
 
         <div className="flex flex-col gap-4 p-6 md:min-h-0 md:overflow-auto">
-          {hilfe && merk && <Typhilfe frage={frage} hilfe={hilfe} merk={merk} />}
-          {Eingabe && verdeckt ? (
-            <Abruf aufdecken={() => tu({ art: "aufdecken" })} kannIchSchon={ueberspringbar ? kannIchSchon : undefined} />
-          ) : Eingabe ? (
-            <>
-              {/* N32: createElement, weil `Eingabe` aus dem Register kommt (stabil je Typ) -
-                  als JSX-Variable hielt oxlint sie fuer eine im Zeichnen gebaute Komponente. */}
-              {createElement(Eingabe, { frage, antwort, gesperrt: geprueft, aufAntwort: (a: unknown) => tu({ art: "antwort", antwort: a }), bildtext })}
-              {geprueft ? (
-                /* Typen mit eigenem Urteil zeigen es in ihrer Eingabe — die Karte
-                   setzt dort nichts darueber. */
-                ausVerlauf ? (
-                  <VerlaufHinweis leer={antwortAusVerlauf === undefined} />
-                ) : (
-                  <>
-                    {eigenes ? null : <Urteilszeile automatisch={automatisch} richtig={richtig} />}
-                    {ueberspringbar && merk && <NichtMehrZeigen id={roh.id} merk={merk} />}
-                  </>
-                )
-              ) : (
-                <div className="flex flex-wrap items-center gap-2">
-                  <Button disabled={!hatGeantwortet(antwort)} onClick={() => tu({ art: "pruefen" })}>
-                    {eigenes ? "Antwort prüfen" : "Lösung prüfen"}
-                  </Button>
-                  <Button variant="secondary" onClick={() => tu({ art: "aufgeben" })}>
-                    Aufgeben
-                  </Button>
-                  {ueberspringbar && <KannIchSchon onClick={kannIchSchon} />}
-                </div>
-              )}
-              {/* N26 T4: der Rechner unter den Eingabefeldern bei den Rechen-Typen; K3-E65 / P7 (Meldung 15):
-                  auch bei jeder anderen Frage mit `rechner: true` (z. B. RAID-Kapazitaet als Lueckentext). */}
-              {(RECHNER_TYPEN.has(wirkTyp(frage)) || frage.rechner === true) && <RechnerKlappe merk={merk} />}
-            </>
-          ) : (
-            <OhneEingabe typ={frage.typ} />
-          )}
+          <TypHilfeFalls frage={frage} merk={merk} />
+          <Antwortbereich frage={frage} poolId={roh.id} zustand={zustand} verdeckt={verdeckt} bildtext={bildtext}
+                          ausVerlauf={ausVerlauf} antwortAusVerlauf={antwortAusVerlauf} automatisch={automatisch}
+                          richtig={richtig} merk={merk} tu={tu}
+                          kannIchSchon={ueberspringbar ? kannIchSchon : undefined} />
         </div>
       </div>
     </Card>
+  );
+}
+
+/** N24b: die Typ-Hilfe. Ohne Lernstand kein Haken zum Abschalten – dann auch keine Hilfe. */
+function TypHilfeFalls({ frage, merk }: { frage: Frage; merk?: MerkHaken | undefined }) {
+  const hilfe = merk ? typHilfeFuer(frage, merk.stand) : null;
+  return hilfe && merk ? <Typhilfe frage={frage} hilfe={hilfe} merk={merk} /> : null;
+}
+
+interface AntwortProps {
+  frage: Frage;
+  /** Die Pool-Kennung (nicht die der instanziierten Frage). */
+  poolId: string;
+  zustand: ReturnType<typeof kartenStart>;
+  ausVerlauf: boolean;
+  antwortAusVerlauf: unknown;
+  automatisch: boolean;
+  richtig: boolean;
+  bildtext: string;
+  merk?: MerkHaken | undefined;
+  tu: (a: KartenAktion) => void;
+  /** Nur gesetzt, wenn die Karte ueberspringbar ist. */
+  kannIchSchon?: (() => void) | undefined;
+}
+
+/** Die rechte Seite: Abruf-Uebung, Eingabe mit Pruefen bzw. Urteil, oder „noch nicht gebaut“. */
+function Antwortbereich(props: AntwortProps & { verdeckt: boolean }) {
+  const { frage, zustand: { antwort, geprueft }, verdeckt, bildtext, merk, tu, kannIchSchon } = props;
+  const Eingabe = eingabeFuer(frage);
+  if (!Eingabe) return <OhneEingabe typ={frage.typ} />;
+  if (verdeckt) return <Abruf aufdecken={() => tu({ art: "aufdecken" })} kannIchSchon={kannIchSchon} />;
+  return (
+    <>
+      {/* N32: createElement, weil `Eingabe` aus dem Register kommt (stabil je Typ) -
+          als JSX-Variable hielt oxlint sie fuer eine im Zeichnen gebaute Komponente. */}
+      {createElement(Eingabe, { frage, antwort, gesperrt: geprueft, aufAntwort: (a: unknown) => tu({ art: "antwort", antwort: a }), bildtext })}
+      {geprueft ? <NachDemPruefen {...props} /> : <Pruefleiste {...props} />}
+      {/* N26 T4: der Rechner unter den Eingabefeldern bei den Rechen-Typen; K3-E65 / P7 (Meldung 15):
+          auch bei jeder anderen Frage mit `rechner: true` (z. B. RAID-Kapazitaet als Lueckentext). */}
+      {(RECHNER_TYPEN.has(wirkTyp(frage)) || frage.rechner === true) && <RechnerKlappe merk={merk} />}
+    </>
+  );
+}
+
+/** Typen mit eigenem Urteil zeigen es in ihrer Eingabe — die Karte setzt dort nichts darueber. */
+function NachDemPruefen({ frage, poolId, ausVerlauf, antwortAusVerlauf, automatisch, richtig, merk, kannIchSchon }: AntwortProps) {
+  if (ausVerlauf) return <VerlaufHinweis leer={antwortAusVerlauf === undefined} />;
+  return (
+    <>
+      {EIGENES_URTEIL.has(frage.typ) ? null : <Urteilszeile automatisch={automatisch} richtig={richtig} />}
+      {kannIchSchon && merk && <NichtMehrZeigen id={poolId} merk={merk} />}
+    </>
+  );
+}
+
+function Pruefleiste({ frage, zustand: { antwort }, tu, kannIchSchon }: AntwortProps) {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <Button disabled={!hatGeantwortet(antwort)} onClick={() => tu({ art: "pruefen" })}>
+        {EIGENES_URTEIL.has(frage.typ) ? "Antwort prüfen" : "Lösung prüfen"}
+      </Button>
+      <Button variant="secondary" onClick={() => tu({ art: "aufgeben" })}>
+        Aufgeben
+      </Button>
+      {kannIchSchon && <KannIchSchon onClick={kannIchSchon} />}
+    </div>
   );
 }
 

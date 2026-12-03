@@ -62,6 +62,84 @@ async function hole(sende: Sende, schluessel: string, filter: Filter, vor?: numb
   }
 }
 
+function SchluesselAbfrage({ entwurf, setEntwurf, oeffne }: {
+  entwurf: string; setEntwurf: (v: string) => void; oeffne: (schluessel: string) => void;
+}) {
+  return (
+    <div className="grid min-h-0 auto-rows-max content-start gap-5 overflow-auto p-6">
+      <Card className="max-w-xl gap-3 p-5">
+        <div className="text-[0.9375rem] font-semibold">Meldungen aller Lerner</div>
+        <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">
+          Diese Ansicht ist geschützt. Den Schlüssel gibst du auf jedem Gerät einmal ein; er bleibt nur hier gespeichert.
+        </p>
+        <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); oeffne(entwurf.trim()); }}>
+          <Input type="password" aria-label="Schlüssel" autoComplete="off" value={entwurf}
+                 onChange={(e) => setEntwurf(e.target.value)} className="w-72" />
+          <Button type="submit" disabled={!entwurf.trim()}>Öffnen</Button>
+        </form>
+      </Card>
+    </div>
+  );
+}
+
+function Listenkopf({ filter, setFilter, neuLaden, vergiss }: {
+  filter: Filter; setFilter: (f: Filter) => void; neuLaden: () => void; vergiss: () => void;
+}) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="text-[0.9375rem] font-semibold">Meldungen aller Lerner</div>
+      <div className="flex gap-2">
+        {/* Vertrag: `radio` je Filter (meldungen.jsdom). ToggleGroup `single`
+            vergibt das; ein zweiter Klick liefert "" – der Filter bleibt stehen. */}
+        <ToggleGroup type="single" variant="outline" size="sm" spacing={1} aria-label="Filter"
+                     value={filter} onValueChange={(f) => { const g = FILTER.find((x) => x === f); if (g) setFilter(g); }}>
+          {FILTER.map((f) => (
+            <ToggleGroupItem key={f} value={f} className="data-[state=on]:border-ring data-[state=on]:bg-accent">
+              {f}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+        <Button size="sm" variant="secondary" onClick={neuLaden}>Neu laden</Button>
+        <Button size="sm" variant="secondary" onClick={vergiss}>
+          Schlüssel vergessen
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function Meldungszeile({ z, oeffneFrage, setzeStatus }: {
+  z: Zeile;
+  oeffneFrage?: ((id: string) => void) | undefined;
+  setzeStatus: (nr: number, status: Zeile["status"]) => Promise<void>;
+}) {
+  const f = FRAGEN.find((x) => x.id === z.frage_id);
+  return (
+    <Item asChild variant="outline" size="sm" className="items-start">
+      <li>
+      <ItemContent className="min-w-0 text-[0.8125rem]">
+        <div className="flex flex-wrap gap-x-3 text-muted-foreground">
+          <span className="tabular-nums">#{z.nr}</span>
+          <span>{new Date(z.erstellt).toLocaleString("de-DE")}</span>
+          <Kennung id={z.frage_id} oeffne={f ? oeffneFrage : undefined} className="text-foreground" />
+          <span>{f?.thema ?? "(nicht im Pool)"}</span>
+          <span>v{z.version || "?"}</span>
+        </div>
+        <ItemTitle className="font-normal"><span><b className="font-medium">{z.grund}</b>{z.text ? `: ${z.text}` : ""}</span></ItemTitle>
+        {f && <ItemDescription className="truncate">{(f.frage ?? "")}</ItemDescription>}
+      </ItemContent>
+      <ItemActions>
+      <Button size="sm" variant={z.status === "offen" ? "default" : "secondary"}
+              aria-label={`Meldung ${z.nr} ${z.status === "offen" ? "erledigt" : "wieder offen"}`}
+              onClick={() => void setzeStatus(z.nr, z.status === "offen" ? "erledigt" : "offen")}>
+        {z.status === "offen" ? "Erledigt" : "Wieder offen"}
+      </Button>
+      </ItemActions>
+      </li>
+    </Item>
+  );
+}
+
 export function Meldungsliste({ sende = netz, oeffneFrage }: { sende?: Sende; oeffneFrage?: (id: string) => void }) {
   const [schluessel, setSchluessel] = useState(liesSchluessel);
   const [entwurf, setEntwurf] = useState("");
@@ -114,45 +192,15 @@ export function Meldungsliste({ sende = netz, oeffneFrage }: { sende?: Sende; oe
   }
 
   if (!schluessel) {
-    return (
-      <div className="grid min-h-0 auto-rows-max content-start gap-5 overflow-auto p-6">
-        <Card className="max-w-xl gap-3 p-5">
-          <div className="text-[0.9375rem] font-semibold">Meldungen aller Lerner</div>
-          <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">
-            Diese Ansicht ist geschützt. Den Schlüssel gibst du auf jedem Gerät einmal ein; er bleibt nur hier gespeichert.
-          </p>
-          <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); merkeSchluessel(entwurf.trim()); setSchluessel(entwurf.trim()); }}>
-            <Input type="password" aria-label="Schlüssel" autoComplete="off" value={entwurf}
-                   onChange={(e) => setEntwurf(e.target.value)} className="w-72" />
-            <Button type="submit" disabled={!entwurf.trim()}>Öffnen</Button>
-          </form>
-        </Card>
-      </div>
-    );
+    return <SchluesselAbfrage entwurf={entwurf} setEntwurf={setEntwurf}
+                              oeffne={(k) => { merkeSchluessel(k); setSchluessel(k); }} />;
   }
 
   return (
     <div className="grid min-h-0 auto-rows-max content-start gap-5 overflow-auto p-6">
       <Card className="gap-3 p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="text-[0.9375rem] font-semibold">Meldungen aller Lerner</div>
-          <div className="flex gap-2">
-            {/* Vertrag: `radio` je Filter (meldungen.jsdom). ToggleGroup `single`
-                vergibt das; ein zweiter Klick liefert "" – der Filter bleibt stehen. */}
-            <ToggleGroup type="single" variant="outline" size="sm" spacing={1} aria-label="Filter"
-                         value={filter} onValueChange={(f) => { const g = FILTER.find((x) => x === f); if (g) setFilter(g); }}>
-              {FILTER.map((f) => (
-                <ToggleGroupItem key={f} value={f} className="data-[state=on]:border-ring data-[state=on]:bg-accent">
-                  {f}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-            <Button size="sm" variant="secondary" onClick={() => void lade()}>Neu laden</Button>
-            <Button size="sm" variant="secondary" onClick={() => { merkeSchluessel(""); setSchluessel(""); setZeilen(null); }}>
-              Schlüssel vergessen
-            </Button>
-          </div>
-        </div>
+        <Listenkopf filter={filter} setFilter={setFilter} neuLaden={() => void lade()}
+                    vergiss={() => { merkeSchluessel(""); setSchluessel(""); setZeilen(null); }} />
         {fehler && <p className="text-[0.8125rem] text-destructive" data-teil="fehler">{fehler}</p>}
         {zeilen && zeilen.length === 0 && (
           <Empty className="border p-4">
@@ -161,33 +209,7 @@ export function Meldungsliste({ sende = netz, oeffneFrage }: { sende?: Sende; oe
         )}
         {zeilen && zeilen.length > 0 && (
           <ItemGroup className="gap-2" data-teil="meldungsliste">
-            {zeilen.map((z) => {
-              const f = FRAGEN.find((x) => x.id === z.frage_id);
-              return (
-                <Item key={z.nr} asChild variant="outline" size="sm" className="items-start">
-                  <li>
-                  <ItemContent className="min-w-0 text-[0.8125rem]">
-                    <div className="flex flex-wrap gap-x-3 text-muted-foreground">
-                      <span className="tabular-nums">#{z.nr}</span>
-                      <span>{new Date(z.erstellt).toLocaleString("de-DE")}</span>
-                      <Kennung id={z.frage_id} oeffne={f ? oeffneFrage : undefined} className="text-foreground" />
-                      <span>{f?.thema ?? "(nicht im Pool)"}</span>
-                      <span>v{z.version || "?"}</span>
-                    </div>
-                    <ItemTitle className="font-normal"><span><b className="font-medium">{z.grund}</b>{z.text ? `: ${z.text}` : ""}</span></ItemTitle>
-                    {f && <ItemDescription className="truncate">{(f.frage ?? "")}</ItemDescription>}
-                  </ItemContent>
-                  <ItemActions>
-                  <Button size="sm" variant={z.status === "offen" ? "default" : "secondary"}
-                          aria-label={`Meldung ${z.nr} ${z.status === "offen" ? "erledigt" : "wieder offen"}`}
-                          onClick={() => void setzeStatus(z.nr, z.status === "offen" ? "erledigt" : "offen")}>
-                    {z.status === "offen" ? "Erledigt" : "Wieder offen"}
-                  </Button>
-                  </ItemActions>
-                  </li>
-                </Item>
-              );
-            })}
+            {zeilen.map((z) => <Meldungszeile key={z.nr} z={z} oeffneFrage={oeffneFrage} setzeStatus={setzeStatus} />)}
           </ItemGroup>
         )}
         {zeilen && weitere && (

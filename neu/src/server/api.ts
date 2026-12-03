@@ -129,12 +129,19 @@ async function berechtigt(req: Request, env: Umgebung): Promise<"ja" | "nein" | 
   return (await gleicherSchluessel(ist, soll)) ? "ja" : "nein";
 }
 
-/** Gemeinsamer Eingang der beiden schreibenden Zugänge. `null` = weiter. */
-async function schreibTor(req: Request, env: Umgebung, pfad: string): Promise<Response | null> {
-  if (req.method !== "POST") return json({ fehler: "nur POST" }, 405);
+/** `eigenerJsonPost` als Antwort. `null` = weiter. */
+function jsonPostTor(req: Request): Response | null {
   const e = eigenerJsonPost(req);
   if (e === "typ") return json({ fehler: "nur application/json" }, 415);
   if (e === "herkunft") return json({ fehler: "fremde Herkunft" }, 403);
+  return null;
+}
+
+/** Gemeinsamer Eingang der beiden schreibenden Zugänge. `null` = weiter. */
+async function schreibTor(req: Request, env: Umgebung, pfad: string): Promise<Response | null> {
+  if (req.method !== "POST") return json({ fehler: "nur POST" }, 405);
+  const falsch = jsonPostTor(req);
+  if (falsch) return falsch;
   if (await gebremst(env.RL_SCHREIBEN, req, pfad)) return json({ fehler: "zu viele Anfragen – bitte später" }, 429);
   return null;
 }
@@ -147,111 +154,134 @@ export async function raeumeAuf(env: Pick<Umgebung, "DB">, jetzt = Date.now()): 
     .bind(jetzt - AUFBEWAHRUNG.erledigtTage * TAG).run();
 }
 
+/** Was die beiden offenen Schreibwege (Meldung, Fehlerbericht) unterscheidet; der Ablauf ist derselbe. */
+interface Annahme<T extends { geraet: string }> {
+  /** feste Textstücke fürs SQL – nie Eingaben */
+  tabelle: "meldungen" | "fehler";
+  spalten: readonly string[];
+  /** die Werte in der Reihenfolge von `spalten` */
+  werte: (wert: T) => unknown[];
+  pruefe: (roh: unknown) => { ok: true; wert: T } | { ok: false; fehler: string };
+  grenzen: { jeGeraetProStunde: number; gesamtProTag: number };
+  zuViele: string;
+  tagVoll: string;
+}
+
+async function zaehle(env: Umgebung, sql: string, ...werte: unknown[]): Promise<number> {
+  const zeile = await env.DB.prepare(sql).bind(...werte).first<{ n: number }>();
+  return zeile?.n ?? 0;
+}
+
+async function nimmAn<T extends { geraet: string }>(a: Annahme<T>, req: Request, env: Umgebung, jetzt: number): Promise<Response> {
+  const tor = await schreibTor(req, env, new URL(req.url).pathname);
+  if (tor) return tor;
+  const roh = await leseJson(req);
+  if (roh === undefined) return json({ fehler: "ungültiger Inhalt" }, 400);
+  const p = a.pruefe(roh);
+  if (!p.ok) return json({ fehler: p.fehler }, 400);
+  const { geraet } = p.wert;
+  const { jeGeraetProStunde, gesamtProTag } = a.grenzen;
+  /* Die Vorprüfungen liefern die genaue Antwort; die EIGENTLICHE Grenze hält die
+     Bedingung im INSERT – dort überholt keine parallele Anfrage die Zählung. */
+  const vomGeraet = await zaehle(env, "SELECT COUNT(*) AS n FROM " + a.tabelle + " WHERE geraet = ? AND erstellt > ?", geraet, jetzt - STUNDE);
+  if (vomGeraet >= jeGeraetProStunde) return json({ fehler: a.zuViele }, 429);
+  const heute = await zaehle(env, "SELECT COUNT(*) AS n FROM " + a.tabelle + " WHERE erstellt > ?", jetzt - TAG);
+  if (heute >= gesamtProTag) return json({ fehler: a.tagVoll }, 429);
+  const neu = await env.DB
+    .prepare("INSERT INTO " + a.tabelle + " (" + a.spalten.join(", ") + ") " +
+      "SELECT " + a.spalten.map(() => "?").join(", ") +
+      " WHERE (SELECT COUNT(*) FROM " + a.tabelle + " WHERE geraet = ? AND erstellt > ?) < ? " +
+      "AND (SELECT COUNT(*) FROM " + a.tabelle + " WHERE erstellt > ?) < ? RETURNING nr")
+    .bind(...a.werte(p.wert), geraet, jetzt - STUNDE, jeGeraetProStunde, jetzt - TAG, gesamtProTag)
+    .first<{ nr: number }>();
+  if (!neu) return json({ fehler: a.zuViele }, 429);
+  return json({ nr: neu.nr }, 201);
+}
+
+function nimmMeldung(req: Request, env: Umgebung, jetzt: number): Promise<Response> {
+  return nimmAn({
+    tabelle: "meldungen",
+    spalten: ["frage_id", "grund", "text", "erstellt", "geraet", "fassung", "version"],
+    werte: (m) => [m.frageId, m.grund, m.text, jetzt, m.geraet, m.fassung, m.version],
+    pruefe: pruefeEingang,
+    grenzen: GRENZEN,
+    zuViele: "zu viele Meldungen – bitte später",
+    tagVoll: "Tagesgrenze erreicht – bitte morgen",
+  }, req, env, jetzt);
+}
+
+function nimmFehler(req: Request, env: Umgebung, jetzt: number): Promise<Response> {
+  return nimmAn({
+    tabelle: "fehler",
+    spalten: ["bereich", "meldung", "stack", "version", "erstellt", "geraet"],
+    werte: (f) => [f.bereich, f.meldung, f.stack, f.version, jetzt, f.geraet],
+    pruefe: pruefeFehler,
+    grenzen: FEHLER_GRENZEN,
+    zuViele: "zu viele Berichte – bitte später",
+    tagVoll: "Tagesgrenze erreicht",
+  }, req, env, jetzt);
+}
+
+/** Die offenen Schreibwege – jeder darf, die Prüfungen stehen in `nimmAn`. */
+const OFFENE_WEGE: ReadonlyMap<string, (req: Request, env: Umgebung, jetzt: number) => Promise<Response>> = new Map([
+  ["/api/meldung", nimmMeldung],
+  ["/api/fehler", nimmFehler],
+]);
+
+/** Eingang der geschützten Ansicht. `null` = weiter. */
+async function adminTor(req: Request, env: Umgebung): Promise<Response | null> {
+  /* ⛔ Die Bremse VOR dem Schlüssel: sonst ließe sich der Schlüssel beliebig oft raten. */
+  if (await gebremst(env.RL_ADMIN, req, "admin")) return json({ fehler: "zu viele Versuche – bitte später" }, 429);
+  const b = await berechtigt(req, env);
+  if (b === "gesperrt") return json({ fehler: "Ansicht nicht eingerichtet" }, 503);
+  if (b === "nein") return json({ fehler: "Schlüssel falsch" }, 401);
+  return null;
+}
+
+async function listeMeldungen(req: Request, env: Umgebung): Promise<Response> {
+  if (req.method !== "GET") return json({ fehler: "nur GET" }, 405);
+  const parameter = new URL(req.url).searchParams;
+  const status = parameter.get("status") ?? "offen";
+  if (!["offen", "erledigt", "alle"].includes(status)) return json({ fehler: "unbekannter Status" }, 400);
+  const vorRoh = parameter.get("vor");
+  const vor = vorRoh === null ? null : Number(vorRoh);
+  if (vor !== null && (!Number.isSafeInteger(vor) || vor < 1)) return json({ fehler: "ungültiges vor" }, 400);
+  /* Zusammengesetzt werden nur FESTE Textstücke – die Werte selbst gehen über bind(). */
+  const bedingungen: string[] = [];
+  const werte: unknown[] = [];
+  if (status !== "alle") { bedingungen.push("status = ?"); werte.push(status); }
+  if (vor !== null) { bedingungen.push("nr < ?"); werte.push(vor); }
+  const sql = "SELECT nr, frage_id, grund, text, erstellt, fassung, version, status, erledigt FROM meldungen" +
+    (bedingungen.length ? " WHERE " + bedingungen.join(" AND ") : "") + " ORDER BY nr DESC LIMIT ?";
+  const erg = await env.DB.prepare(sql).bind(...werte, SEITE + 1).all();
+  /* ⛔ `geraet` geht nicht hinaus – auch nicht an den Betreiber. */
+  return json({ meldungen: erg.results.slice(0, SEITE), weitere: erg.results.length > SEITE });
+}
+
+async function setzeStatus(req: Request, env: Umgebung, jetzt: number): Promise<Response> {
+  const treffer = /^\/api\/meldungen\/(\d+)\/status$/.exec(new URL(req.url).pathname);
+  if (!treffer) return json({ fehler: "unbekannter Pfad" }, 404);
+  if (req.method !== "POST") return json({ fehler: "nur POST" }, 405);
+  /* Audit 26.09.2026 (AUD-C5): dieselbe Pforte wie die offenen Schreibwege – der Bearer-Kopf
+     erzwingt zwar schon eine Vorabanfrage, aber eine Regel fuer alle Schreibwege ist leichter zu halten. */
+  const falsch = jsonPostTor(req);
+  if (falsch) return falsch;
+  const roh = await leseJson(req);
+  const status = istObjekt(roh) ? roh.status : undefined;   // N38 Q1: vorher behauptet
+  if (status !== "offen" && status !== "erledigt") return json({ fehler: "unbekannter Status" }, 400);
+  await env.DB.prepare("UPDATE meldungen SET status = ?, erledigt = ? WHERE nr = ?")
+    .bind(status, status === "erledigt" ? jetzt : null, Number(treffer[1])).run();
+  const zeile = await env.DB.prepare("SELECT nr, status FROM meldungen WHERE nr = ?").bind(Number(treffer[1])).first();
+  if (!zeile) return json({ fehler: "keine solche Meldung" }, 404);
+  return json(zeile);
+}
+
 export async function bearbeite(req: Request, env: Umgebung, jetzt = Date.now()): Promise<Response> {
-  const url = new URL(req.url);
-  const pfad = url.pathname;
-
-  if (pfad === "/api/meldung") {
-    const tor = await schreibTor(req, env, pfad);
-    if (tor) return tor;
-    const roh = await leseJson(req);
-    if (roh === undefined) return json({ fehler: "ungültiger Inhalt" }, 400);
-    const p = pruefeEingang(roh);
-    if (!p.ok) return json({ fehler: p.fehler }, 400);
-    const m = p.wert;
-    /* Die Vorprüfungen liefern die genaue Antwort; die EIGENTLICHE Grenze hält die
-       Bedingung im INSERT – dort überholt keine parallele Anfrage die Zählung. */
-    const geraet = await env.DB
-      .prepare("SELECT COUNT(*) AS n FROM meldungen WHERE geraet = ? AND erstellt > ?")
-      .bind(m.geraet, jetzt - STUNDE).first<{ n: number }>();
-    if ((geraet?.n ?? 0) >= GRENZEN.jeGeraetProStunde) return json({ fehler: "zu viele Meldungen – bitte später" }, 429);
-    const gesamt = await env.DB
-      .prepare("SELECT COUNT(*) AS n FROM meldungen WHERE erstellt > ?")
-      .bind(jetzt - TAG).first<{ n: number }>();
-    if ((gesamt?.n ?? 0) >= GRENZEN.gesamtProTag) return json({ fehler: "Tagesgrenze erreicht – bitte morgen" }, 429);
-    const neu = await env.DB
-      .prepare("INSERT INTO meldungen (frage_id, grund, text, erstellt, geraet, fassung, version) " +
-        "SELECT ?, ?, ?, ?, ?, ?, ? " +
-        "WHERE (SELECT COUNT(*) FROM meldungen WHERE geraet = ? AND erstellt > ?) < ? " +
-        "AND (SELECT COUNT(*) FROM meldungen WHERE erstellt > ?) < ? RETURNING nr")
-      .bind(m.frageId, m.grund, m.text, jetzt, m.geraet, m.fassung, m.version,
-        m.geraet, jetzt - STUNDE, GRENZEN.jeGeraetProStunde, jetzt - TAG, GRENZEN.gesamtProTag)
-      .first<{ nr: number }>();
-    if (!neu) return json({ fehler: "zu viele Meldungen – bitte später" }, 429);
-    return json({ nr: neu.nr }, 201);
-  }
-
-  if (pfad === "/api/fehler") {
-    const tor = await schreibTor(req, env, pfad);
-    if (tor) return tor;
-    const roh = await leseJson(req);
-    if (roh === undefined) return json({ fehler: "ungültiger Inhalt" }, 400);
-    const p = pruefeFehler(roh);
-    if (!p.ok) return json({ fehler: p.fehler }, 400);
-    const f = p.wert;
-    const geraet = await env.DB
-      .prepare("SELECT COUNT(*) AS n FROM fehler WHERE geraet = ? AND erstellt > ?")
-      .bind(f.geraet, jetzt - STUNDE).first<{ n: number }>();
-    if ((geraet?.n ?? 0) >= FEHLER_GRENZEN.jeGeraetProStunde) return json({ fehler: "zu viele Berichte – bitte später" }, 429);
-    const gesamt = await env.DB
-      .prepare("SELECT COUNT(*) AS n FROM fehler WHERE erstellt > ?")
-      .bind(jetzt - TAG).first<{ n: number }>();
-    if ((gesamt?.n ?? 0) >= FEHLER_GRENZEN.gesamtProTag) return json({ fehler: "Tagesgrenze erreicht" }, 429);
-    const neu = await env.DB
-      .prepare("INSERT INTO fehler (bereich, meldung, stack, version, erstellt, geraet) " +
-        "SELECT ?, ?, ?, ?, ?, ? " +
-        "WHERE (SELECT COUNT(*) FROM fehler WHERE geraet = ? AND erstellt > ?) < ? " +
-        "AND (SELECT COUNT(*) FROM fehler WHERE erstellt > ?) < ? RETURNING nr")
-      .bind(f.bereich, f.meldung, f.stack, f.version, jetzt, f.geraet,
-        f.geraet, jetzt - STUNDE, FEHLER_GRENZEN.jeGeraetProStunde, jetzt - TAG, FEHLER_GRENZEN.gesamtProTag)
-      .first<{ nr: number }>();
-    if (!neu) return json({ fehler: "zu viele Berichte – bitte später" }, 429);
-    return json({ nr: neu.nr }, 201);
-  }
-
-  if (pfad === "/api/meldungen" || pfad.startsWith("/api/meldungen/")) {
-    /* ⛔ Die Bremse VOR dem Schlüssel: sonst ließe sich der Schlüssel beliebig oft raten. */
-    if (await gebremst(env.RL_ADMIN, req, "admin")) return json({ fehler: "zu viele Versuche – bitte später" }, 429);
-    const b = await berechtigt(req, env);
-    if (b === "gesperrt") return json({ fehler: "Ansicht nicht eingerichtet" }, 503);
-    if (b === "nein") return json({ fehler: "Schlüssel falsch" }, 401);
-
-    if (pfad === "/api/meldungen") {
-      if (req.method !== "GET") return json({ fehler: "nur GET" }, 405);
-      const status = url.searchParams.get("status") ?? "offen";
-      if (!["offen", "erledigt", "alle"].includes(status)) return json({ fehler: "unbekannter Status" }, 400);
-      const vorRoh = url.searchParams.get("vor");
-      const vor = vorRoh === null ? null : Number(vorRoh);
-      if (vor !== null && (!Number.isSafeInteger(vor) || vor < 1)) return json({ fehler: "ungültiges vor" }, 400);
-      /* Zusammengesetzt werden nur FESTE Textstücke – die Werte selbst gehen über bind(). */
-      const bedingungen: string[] = [];
-      const werte: unknown[] = [];
-      if (status !== "alle") { bedingungen.push("status = ?"); werte.push(status); }
-      if (vor !== null) { bedingungen.push("nr < ?"); werte.push(vor); }
-      const sql = "SELECT nr, frage_id, grund, text, erstellt, fassung, version, status, erledigt FROM meldungen" +
-        (bedingungen.length ? " WHERE " + bedingungen.join(" AND ") : "") + " ORDER BY nr DESC LIMIT ?";
-      const erg = await env.DB.prepare(sql).bind(...werte, SEITE + 1).all();
-      /* ⛔ `geraet` geht nicht hinaus – auch nicht an den Betreiber. */
-      return json({ meldungen: erg.results.slice(0, SEITE), weitere: erg.results.length > SEITE });
-    }
-
-    const treffer = /^\/api\/meldungen\/(\d+)\/status$/.exec(pfad);
-    if (!treffer) return json({ fehler: "unbekannter Pfad" }, 404);
-    if (req.method !== "POST") return json({ fehler: "nur POST" }, 405);
-    /* Audit 26.09.2026 (AUD-C5): dieselbe Pforte wie die offenen Schreibwege – der Bearer-Kopf
-       erzwingt zwar schon eine Vorabanfrage, aber eine Regel fuer alle Schreibwege ist leichter zu halten. */
-    const e = eigenerJsonPost(req);
-    if (e === "typ") return json({ fehler: "nur application/json" }, 415);
-    if (e === "herkunft") return json({ fehler: "fremde Herkunft" }, 403);
-    const roh = await leseJson(req);
-    const status = istObjekt(roh) ? roh.status : undefined;   // N38 Q1: vorher behauptet
-    if (status !== "offen" && status !== "erledigt") return json({ fehler: "unbekannter Status" }, 400);
-    await env.DB.prepare("UPDATE meldungen SET status = ?, erledigt = ? WHERE nr = ?")
-      .bind(status, status === "erledigt" ? jetzt : null, Number(treffer[1])).run();
-    const zeile = await env.DB.prepare("SELECT nr, status FROM meldungen WHERE nr = ?").bind(Number(treffer[1])).first();
-    if (!zeile) return json({ fehler: "keine solche Meldung" }, 404);
-    return json(zeile);
-  }
-
-  return json({ fehler: "unbekannter Pfad" }, 404);
+  const pfad = new URL(req.url).pathname;
+  const offen = OFFENE_WEGE.get(pfad);
+  if (offen) return offen(req, env, jetzt);
+  if (pfad !== "/api/meldungen" && !pfad.startsWith("/api/meldungen/")) return json({ fehler: "unbekannter Pfad" }, 404);
+  const tor = await adminTor(req, env);
+  if (tor) return tor;
+  return pfad === "/api/meldungen" ? listeMeldungen(req, env) : setzeStatus(req, env, jetzt);
 }

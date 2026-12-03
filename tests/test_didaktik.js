@@ -278,6 +278,46 @@ function szenario2Laengste(pool) {
   return { gesamt: gesamt, treffer: auffaellig.length, auffaellig: auffaellig };
 }
 
+/* --- 1c) „laengste Antwort ist die richtige" bei dropdown, mehrfach und bild (A72 / N50 Q1, Nutzer-Entscheid 03.12.2026) ---
+   RATSCHE je Fragetyp auf dem Istwert vom 03.12.2026 - jede Zahl darf nur SINKEN, nie angehoben werden.
+   DEFINITION wie tools/item_flaws.js (R1), damit beide Werkzeuge dieselbe Zahl nennen:
+     * EINHEIT: mehrfach = die Frage · dropdown = JEDE Luecke mit Optionen (ID#l1, #l2 ...) · bild = die Frage mit
+       optionen UND/ODER jede Luecke mit Optionen. Freitext-Luecken (Liste von Schreibweisen) zaehlen nicht.
+       Der Typ ist der der Frage (Fall-Teilaufgaben zaehlen mit, sie stehen in BESTAND).
+     * TREFFER: die laengste Option ist richtig, Gleichstand zaehlt. Bei MEHRFACH mit mehreren richtigen Optionen
+       genuegt, dass EINE der richtigen die laengste ist - die Frage zaehlt hoechstens einmal.
+     * NICHT GEMESSEN: laengste Option unter MIN_OPTIONSLAENGE · alle Optionen gleich lang.
+   ⚠️ Bei mehrfach liegt der Wert nahe an der Zufallserwartung (viele Optionen sind richtig, 90 gegen 85 am
+   03.12.) - die Ratsche haelt den Stand, sie behauptet nicht, jeder Treffer sei ein Fehler
+   (tools/item_flaws_befund.md, Abschnitt 3). */
+const TYP_LAENGSTE_MAX = { dropdown: 15, mehrfach: 90, bild: 6 };
+const TYP_GRUNDMENGE_MIN = { dropdown: 30, mehrfach: 100, bild: 10 };   /* Riegel gegen eine leer laufende Messung */
+function typLaengste(pool, typ) {
+  let gesamt = 0;
+  const auffaellig = [];
+  function einheit(id, optionen, loesung) {
+    if (!Array.isArray(optionen) || optionen.length < 2) return;
+    const richtig = [].concat(loesung);
+    if (!richtig.length || richtig.some(function (i) { return !Number.isInteger(i) || i < 0 || i >= optionen.length; })) return;
+    const len = optionen.map(function (o) { return String(o && o.text !== undefined ? o.text : o).length; });
+    const max = Math.max.apply(null, len);
+    if (max < MIN_OPTIONSLAENGE || len.every(function (l) { return l === len[0]; })) return;
+    gesamt++;
+    if (richtig.some(function (i) { return len[i] === max; })) auffaellig.push(id);
+  }
+  pool.forEach(function (f) {
+    if (f.typ !== typ) return;
+    if (typ === "mehrfach") einheit(f.id, f.optionen, f.loesungIndizes);
+    if (typ === "bild" && f.optionen) einheit(f.id, f.optionen, f.loesungIndex);
+    if ((typ === "dropdown" || typ === "bild") && Array.isArray(f.luecken)) {
+      f.luecken.forEach(function (l, i) {
+        if (l && !Array.isArray(l) && l.optionen) einheit(f.id + "#l" + (i + 1), l.optionen, l.loesung);
+      });
+    }
+  });
+  return { gesamt: gesamt, treffer: auffaellig.length, auffaellig: auffaellig };
+}
+
 /* --- 5) „ein Distraktor ist ueberlang" ---
    Gleiche Grundmenge und gleiche Kurzoptionen-Ausnahme wie Waechter 1, damit beide dieselben
    Fragen bewerten – ein Fenster aus zwei Waechtern mit verschiedenen Grundmengen waere nicht
@@ -514,6 +554,41 @@ function verraeterischeZonen(f) {
   H.t("GEGENPROBE: Nicht-szenario2-Typen zaehlen nicht mit",
     szenario2Laengste([{ typ: "mc", id: "X-M", optionen: ["kurz", "die ausfuehrliche richtige Antwort, deutlich laenger"], loesungIndex: 1 }]).gesamt === 0);
 
+  /* ---------- 1c) Ratschen „laengste=richtig" bei dropdown, mehrfach, bild ---------- */
+  const KURZ = "kurz", LANG = "die ausfuehrliche richtige Antwort, deutlich laenger";
+  /* je Typ eine Frage MIT Tell und eine OHNE; bei mehrfach ist die laengste nur EINE von zwei richtigen */
+  const proben = {
+    dropdown: { id: "X-DD", einheit: "X-DD#l1",
+      boes: { luecken: [{ optionen: [KURZ, LANG], loesung: 1 }] },
+      gut: { luecken: [{ optionen: [LANG, KURZ], loesung: 1 }] } },
+    mehrfach: { id: "X-MF", einheit: "X-MF",
+      boes: { optionen: [KURZ, LANG, "mittel"], loesungIndizes: [0, 1] },
+      gut: { optionen: [KURZ, LANG, "mittel"], loesungIndizes: [0, 2] } },
+    bild: { id: "X-BI", einheit: "X-BI",
+      boes: { optionen: [KURZ, LANG], loesungIndex: 1 },
+      gut: { optionen: [LANG, KURZ], loesungIndex: 1 } }
+  };
+  Object.keys(TYP_LAENGSTE_MAX).forEach(function (typ) {
+    const max = TYP_LAENGSTE_MAX[typ], T = typLaengste(BESTAND, typ), p = proben[typ];
+    console.log("[didaktik] " + typ + " laengste=richtig: " + T.treffer + "/" + T.gesamt + " (Obergrenze " + max + ")");
+    H.t(typ + "-Grundmenge ist vorhanden (" + T.gesamt + " Einheiten)", T.gesamt >= TYP_GRUNDMENGE_MIN[typ]);
+    H.t(typ + ": Einheiten mit laengster=richtig " + T.treffer + " <= Obergrenze " + max +
+      (T.treffer > max ? " -> " + T.auffaellig.join(", ") : ""), T.treffer <= max);
+    /* GEGENPROBE: ein zusaetzlicher Tell hebt den Ist um genau 1; steht der Ist auf der Obergrenze, ist das ROT. */
+    const boes = typLaengste(BESTAND.concat([Object.assign({ typ: typ, id: p.id }, p.boes)]), typ);
+    H.t("GEGENPROBE " + typ + ": Ist +1 ist ROT und die Meldung nennt die ID",
+      boes.treffer === T.treffer + 1 && boes.treffer > max && boes.auffaellig.indexOf(p.einheit) >= 0);
+    const gut = typLaengste([Object.assign({ typ: typ, id: p.id }, p.gut)], typ);
+    H.t("GEGENPROBE " + typ + ": laengste Option ist falsch -> gemessen, aber kein Treffer",
+      gut.gesamt === 1 && gut.treffer === 0);
+  });
+  H.t("GEGENPROBE: bild-Luecke mit laengster richtiger Option zaehlt",
+    typLaengste([{ typ: "bild", id: "X-BL", luecken: [{ optionen: [KURZ, LANG], loesung: 1 }] }], "bild").treffer === 1);
+  H.t("GEGENPROBE: Freitext-Luecke (Liste) zaehlt nicht",
+    typLaengste([{ typ: "dropdown", id: "X-FT", luecken: [[KURZ, LANG]] }], "dropdown").gesamt === 0);
+  H.t("GEGENPROBE: ein anderer Typ zaehlt nicht in die mehrfach-Ratsche",
+    typLaengste([{ typ: "mc", id: "X-MC", optionen: [KURZ, LANG], loesungIndizes: [1] }], "mehrfach").gesamt === 0);
+
   /* ---------- 2) Waechter „Stufenluecke" ---------- */
   const SL = stufenLuecken(FRAGEN);
   console.log("[didaktik] Stufenluecken: " + SL.length + " (Schwelle " + SCHWELLE_STUFENLUECKEN + ")");
@@ -703,7 +778,8 @@ function verraeterischeZonen(f) {
   process.exit(H.report());
 })();
 
-module.exports = { laengsteQuote: laengsteQuote, szenario2Laengste: szenario2Laengste, stufenLuecken: stufenLuecken,
+module.exports = { laengsteQuote: laengsteQuote, szenario2Laengste: szenario2Laengste,
+                   typLaengste: typLaengste, stufenLuecken: stufenLuecken,
                    gebietsAnteile: gebietsAnteile, abkOhneLexikon: abkOhneLexikon,
                    ueberlangeDistraktoren: ueberlangeDistraktoren,
                    verraeterischeZonen: verraeterischeZonen };

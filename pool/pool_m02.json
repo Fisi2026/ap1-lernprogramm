@@ -563,12 +563,12 @@
     "gebiet": "A1",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein IT-Support-Techniker schreibt folgende E-Mail an einen Kunden: 'Wir haben das Ticket #12345 erhalten. Wir bearbeiten Ihre Anfrage und werden Sie bis morgen 18 Uhr mit einer Lösung kontaktieren. Falls Rückfragen: schreiben Sie an support@company.de.' Welche Art von Störquelle im Sender-Empfänger-Modell ist hier möglich?",
+    "frage": "Ein IT-Support-Techniker schreibt folgende E-Mail an einen Kunden: 'Wir haben das Ticket #12345 erhalten. Wir bearbeiten Ihre Anfrage und werden Sie bis morgen 18 Uhr mit einer Lösung kontaktieren. Falls Rückfragen: schreiben Sie an support@company.de.' Welche Antwort nennt die hier möglichen Störquellen im Sender-Empfänger-Modell vollständig?",
     "optionen": [
       "Technisch — E-Mail landet im Spam-Ordner",
       "Semantisch — 'Ticket' ist dem Kunden unbekannt",
       "Organisatorisch — die Frist wird gerissen",
-      "Alle genannten sind mögliche Störquellen"
+      "Technisch, semantisch und organisatorisch"
     ],
     "loesungIndex": 3,
     "distraktorErklaerungen": [

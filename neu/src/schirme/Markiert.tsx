@@ -7,7 +7,7 @@
       auf Klick entfernt, nicht still übergangen (Lehre N10).
    25.11.2026 (Nutzer-Entscheid): darunter „Übersprungen“ – die per „Kann ich schon“ ausgeblendeten
    Fragen (kern/gekonnt.ts), je Frage und alle auf einmal zurückholbar. */
-import { useState } from "react";
+import { useState, type Dispatch, type SetStateAction } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -25,45 +25,86 @@ import { shuffle } from "@/kern/zufall";
 const nachId = (id: string) => frageMitId(id);
 const mische = shuffle as (a: string[]) => string[];
 
+interface Runde { reihe: string[]; pos: number; beantwortet: boolean }
+
+function Uebungsrunde({ lernstand, runde, setRunde }: {
+  lernstand: StandHaken; runde: Runde; setRunde: Dispatch<SetStateAction<Runde | null>>;
+}) {
+  const id = runde.reihe[runde.pos];
+  if (id === undefined) {
+    return (
+      <div className="grid place-items-center p-10 text-center">
+        <div className="flex flex-col items-center gap-3">
+          <p className="text-[0.9375rem]">Fertig – alle markierten Fragen dieser Runde sind durch.</p>
+          <Button variant="secondary" onClick={() => setRunde(null)}>Zur Übersicht</Button>
+        </div>
+      </div>
+    );
+  }
+  const weiter = () => setRunde((r) => (r ? { ...r, pos: r.pos + 1, beantwortet: false } : r));
+  return (
+    <div className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-3 px-6 pt-4 pb-6">
+      <Karteikarte key={`${id}-${runde.pos}`} frage={frageMitId(id)!} /* markierteIds laesst nur Fragen aus dem Pool durch */ nummer={runde.pos + 1}
+                   buche={lernstand.buche} merk={lernstand} abruf={lernstand.stand.abrufAn}
+                   aufErgebnis={() => setRunde((r) => (r ? { ...r, beantwortet: true } : r))}
+                   ueberspringen={weiter} />
+      <div className="flex items-center justify-between gap-3 text-[0.8125rem] text-muted-foreground">
+        <span className="tabular-nums">Markierte Frage {runde.pos + 1} von {runde.reihe.length}</span>
+        <div className="flex gap-2">
+          <Button variant="secondary" onClick={() => setRunde(null)}>Runde beenden</Button>
+          <Button disabled={!runde.beantwortet} onClick={weiter}>
+            Nächste markierte Frage
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Uebersicht({ ids, aendere, oeffneFrage }: {
+  ids: string[]; aendere: StandHaken["aendere"]; oeffneFrage?: ((id: string) => void) | undefined;
+}) {
+  return (
+    <Card className="gap-2 p-5">
+      <h2 className="text-[0.9375rem] font-semibold">Übersicht</h2>
+      {/* Item-Liste (N25 P5): ItemGroup traegt `list`, jedes Item `listitem`. */}
+      <ItemGroup className="gap-2" data-teil="markiert-liste">
+        {ids.map((id) => {
+          const f = frageMitId(id)!; // markierteIds laesst nur Fragen aus dem Pool durch
+          return (
+            <Item key={id} asChild variant="outline" size="sm">
+              <li>
+              <ItemContent className="min-w-0">
+                <ItemTitle className="w-full min-w-0">
+                  <Kennung id={id} oeffne={oeffneFrage} className="text-[0.8125rem] text-muted-foreground" />
+                  <span className="truncate">{modulName(f.modul)} · {f.thema}</span>
+                </ItemTitle>
+                <ItemDescription className="truncate">{(f.frage ?? "").slice(0, 80)}</ItemDescription>
+              </ItemContent>
+              <ItemActions>
+                <Button size="sm" variant="secondary" aria-label={`Markierung ${id} entfernen`}
+                        onClick={() => aendere((s) => entferneMarkierung(s, id))}>
+                  Entfernen
+                </Button>
+              </ItemActions>
+              </li>
+            </Item>
+          );
+        })}
+      </ItemGroup>
+    </Card>
+  );
+}
+
 export function Markiert({ lernstand, oeffneFrage }: { lernstand: StandHaken; oeffneFrage?: (id: string) => void }) {
   const { stand, aendere } = lernstand;
   const ids = markierteIds(stand, nachId);
   const verwaist = verwaisteMarkierungen(stand, nachId);
   /* Die Übungsrunde: feste Reihenfolge beim Start, danach unabhängig davon,
      ob in der Runde Markierungen entfernt werden. */
-  const [runde, setRunde] = useState<{ reihe: string[]; pos: number; beantwortet: boolean } | null>(null);
+  const [runde, setRunde] = useState<Runde | null>(null);
 
-  if (runde) {
-    const id = runde.reihe[runde.pos];
-    if (id === undefined) {
-      return (
-        <div className="grid place-items-center p-10 text-center">
-          <div className="flex flex-col items-center gap-3">
-            <p className="text-[0.9375rem]">Fertig – alle markierten Fragen dieser Runde sind durch.</p>
-            <Button variant="secondary" onClick={() => setRunde(null)}>Zur Übersicht</Button>
-          </div>
-        </div>
-      );
-    }
-    return (
-      <div className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-3 px-6 pt-4 pb-6">
-        <Karteikarte key={`${id}-${runde.pos}`} frage={frageMitId(id)!} /* markierteIds laesst nur Fragen aus dem Pool durch */ nummer={runde.pos + 1}
-                     buche={lernstand.buche} merk={lernstand} abruf={lernstand.stand.abrufAn}
-                     aufErgebnis={() => setRunde((r) => (r ? { ...r, beantwortet: true } : r))}
-                     ueberspringen={() => setRunde((r) => (r ? { ...r, pos: r.pos + 1, beantwortet: false } : r))} />
-        <div className="flex items-center justify-between gap-3 text-[0.8125rem] text-muted-foreground">
-          <span className="tabular-nums">Markierte Frage {runde.pos + 1} von {runde.reihe.length}</span>
-          <div className="flex gap-2">
-            <Button variant="secondary" onClick={() => setRunde(null)}>Runde beenden</Button>
-            <Button disabled={!runde.beantwortet}
-                    onClick={() => setRunde((r) => (r ? { ...r, pos: r.pos + 1, beantwortet: false } : r))}>
-              Nächste markierte Frage
-            </Button>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  if (runde) return <Uebungsrunde lernstand={lernstand} runde={runde} setRunde={setRunde} />;
 
   return (
     <div className="grid min-h-0 auto-rows-max content-start gap-5 overflow-auto p-6">
@@ -90,36 +131,7 @@ export function Markiert({ lernstand, oeffneFrage }: { lernstand: StandHaken; oe
         )}
       </Card>
 
-      {ids.length > 0 && (
-        <Card className="gap-2 p-5">
-          <h2 className="text-[0.9375rem] font-semibold">Übersicht</h2>
-          {/* Item-Liste (N25 P5): ItemGroup traegt `list`, jedes Item `listitem`. */}
-          <ItemGroup className="gap-2" data-teil="markiert-liste">
-            {ids.map((id) => {
-              const f = frageMitId(id)!; // markierteIds laesst nur Fragen aus dem Pool durch
-              return (
-                <Item key={id} asChild variant="outline" size="sm">
-                  <li>
-                  <ItemContent className="min-w-0">
-                    <ItemTitle className="w-full min-w-0">
-                      <Kennung id={id} oeffne={oeffneFrage} className="text-[0.8125rem] text-muted-foreground" />
-                      <span className="truncate">{modulName(f.modul)} · {f.thema}</span>
-                    </ItemTitle>
-                    <ItemDescription className="truncate">{(f.frage ?? "").slice(0, 80)}</ItemDescription>
-                  </ItemContent>
-                  <ItemActions>
-                    <Button size="sm" variant="secondary" aria-label={`Markierung ${id} entfernen`}
-                            onClick={() => aendere((s) => entferneMarkierung(s, id))}>
-                      Entfernen
-                    </Button>
-                  </ItemActions>
-                  </li>
-                </Item>
-              );
-            })}
-          </ItemGroup>
-        </Card>
-      )}
+      {ids.length > 0 && <Uebersicht ids={ids} aendere={aendere} oeffneFrage={oeffneFrage} />}
 
       <Uebersprungen lernstand={lernstand} oeffneFrage={oeffneFrage} />
 

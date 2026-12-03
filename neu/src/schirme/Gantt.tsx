@@ -69,114 +69,148 @@ export function Gantt({ lernstand }: { lernstand: StandHaken }) {
   return (
     <div className="min-h-0 overflow-auto px-6 pt-4 pb-6">
       <div className="flex flex-col gap-4">
-        <Card className="px-5 py-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge className="font-normal">{aufgabe.szenario.titel}</Badge>
-            <span className="text-[0.8125rem] text-muted-foreground">
-              Ende-Start-Beziehung · Tag 1 = Projektstart
-            </span>
-          </div>
-          <p className="mt-2 max-w-[80ch] text-[0.9375rem] leading-relaxed">
-            {aufgabe.szenario.text}
-          </p>
-        </Card>
+        <Szenario aufgabe={aufgabe} />
 
         {/* N25 P6b: `Table` bringt den Rollbereich selbst mit (table-container). */}
-        <Card className="px-5 py-4">
-          <Table className="text-[0.8125rem]">
-            <TableHeader>
-              <TableRow className="hover:bg-transparent">
-                <TableHead className={KOPF}>Vorgang</TableHead>
-                <TableHead className={KOPF}>Dauer</TableHead>
-                <TableHead className={KOPF}>Vorgänger</TableHead>
-                <TableHead className={KOPF}>Start-Tag</TableHead>
-                <TableHead className={KOPF}>End-Tag</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {daten.vorgaenge.map((v) => (
-                <TableRow key={v.id} className="hover:bg-transparent">
-                  <TableCell className={ZELLE}>{v.id} – {v.name}</TableCell>
-                  <TableCell className={cn(ZELLE, "tabular-nums")}>{v.dauer}</TableCell>
-                  <TableCell className={ZELLE}>{v.vorgaenger.join(", ") || "–"}</TableCell>
-                  {(["start", "ende"] as Feld[]).map((feld) => {
-                    const ok = istRichtig(v, feld, eingaben[v.id]?.[feld]);
-                    return (
-                      <TableCell key={feld} className={ZELLE}>
-                        <div className="flex items-center gap-2">
-                          <Input
-                            type="text"
-                            inputMode="numeric"
-                            autoComplete="off"
-                            disabled={geprueft}
-                            value={eingaben[v.id]?.[feld] ?? ""}
-                            onChange={(e) => setze(v.id, feld, e.target.value)}
-                            aria-label={`${feld === "start" ? "Start-Tag" : "End-Tag"} ${v.id}`}
-                            className={cn(FELD, geprueft && (ok ? "border-chart-1/60" : "border-destructive"))}
-                          />
-                          {geprueft && !ok && (
-                            <span className="font-mono text-[0.75rem] text-muted-foreground">
-                              richtig: {feld === "start" ? v.start : v.ende}
-                            </span>
-                          )}
-                        </div>
-                      </TableCell>
-                    );
-                  })}
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </Card>
+        <Planungstabelle daten={daten} eingaben={eingaben} geprueft={geprueft} setze={setze} />
 
         {!geprueft ? (
           <div>
             <Button onClick={aufPruefen}>Planung prüfen</Button>
           </div>
         ) : (
-          <>
-            <Card className={cn("px-5 py-4",
-              ergebnis.quote >= BESTEHENSGRENZE ? "border-chart-1/40" : "border-destructive/50")}>
-              <b className="text-[0.9375rem]">
-                {ergebnis.richtig} von {ergebnis.gesamt} Feldern richtig ({ergebnis.quote} %).
-              </b>
-              <p className="mt-2 text-[0.8125rem] leading-relaxed text-muted-foreground">
-                Projektdauer: <b className="text-foreground">{daten.projektdauer} Tage</b>. Kritischer
-                Pfad (Puffer = 0): <b className="text-foreground">{daten.kritisch.join(" → ")}</b>.
-                {/* ⚠️ Der Puffer-Satz kommt nur, wenn es ueberhaupt einen Puffer gibt —
-                    sonst stuende dort eine Aussage ueber nichts. */}
-                {daten.vorgaenge.some((v) => v.puffer > 0) && (() => {
-                  const p = daten.vorgaenge.find((v) => v.puffer > 0)!;
-                  return (
-                    <> Vorgang {p.id} hat {p.puffer} Tag(e) Puffer (spätester Start Tag {p.spStart}),
-                      ohne das Projektende zu verschieben.</>
-                  );
-                })()}
-              </p>
-            </Card>
-
-            <Balkenplan aufgabe={aufgabe} />
-
-            {/* N25 P6b: `<details>` → `Collapsible`, zu wie vorher. ⚠️ Zugeklappt steht der
-                Weg NICHT im DOM (anders als `<details>`). */}
-            <Collapsible className="group/weg rounded-lg border px-5 py-4" data-teil="loesungsweg">
-              <CollapsibleTrigger className={AUSLOESER}>
-                <ChevronRight className="size-4 transition-transform group-data-[state=open]/weg:rotate-90" aria-hidden />
-                Kompletter Lösungsweg
-              </CollapsibleTrigger>
-              <CollapsibleContent className="mt-2 flex flex-col gap-1 font-mono text-[0.8125rem] leading-relaxed text-muted-foreground">
-                {/* oxlint-disable-next-line react/no-array-index-key -- Loesungsweg, feste Zeilen */}
-                {loesungsweg(daten).map((z, i) => <span key={i}>{z}</span>)}
-              </CollapsibleContent>
-            </Collapsible>
-
-            <div>
-              <Button onClick={aufNeu}>Neue Aufgabe →</Button>
-            </div>
-          </>
+          <Auswertung aufgabe={aufgabe} ergebnis={ergebnis} aufNeu={aufNeu} />
         )}
       </div>
     </div>
+  );
+}
+
+function Szenario({ aufgabe }: { aufgabe: GanttAufgabe }) {
+  return (
+    <Card className="px-5 py-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <Badge className="font-normal">{aufgabe.szenario.titel}</Badge>
+        <span className="text-[0.8125rem] text-muted-foreground">
+          Ende-Start-Beziehung · Tag 1 = Projektstart
+        </span>
+      </div>
+      <p className="mt-2 max-w-[80ch] text-[0.9375rem] leading-relaxed">
+        {aufgabe.szenario.text}
+      </p>
+    </Card>
+  );
+}
+
+/** Die Vorgaenge mit den zwei Eingabefeldern je Zeile. */
+function Planungstabelle({
+  daten, eingaben, geprueft, setze,
+}: {
+  daten: GanttAufgabe["daten"];
+  eingaben: Eingaben;
+  geprueft: boolean;
+  setze: (id: string, feld: Feld, wert: string) => void;
+}) {
+  return (
+    <Card className="px-5 py-4">
+      <Table className="text-[0.8125rem]">
+        <TableHeader>
+          <TableRow className="hover:bg-transparent">
+            <TableHead className={KOPF}>Vorgang</TableHead>
+            <TableHead className={KOPF}>Dauer</TableHead>
+            <TableHead className={KOPF}>Vorgänger</TableHead>
+            <TableHead className={KOPF}>Start-Tag</TableHead>
+            <TableHead className={KOPF}>End-Tag</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {daten.vorgaenge.map((v) => (
+            <TableRow key={v.id} className="hover:bg-transparent">
+              <TableCell className={ZELLE}>{v.id} – {v.name}</TableCell>
+              <TableCell className={cn(ZELLE, "tabular-nums")}>{v.dauer}</TableCell>
+              <TableCell className={ZELLE}>{v.vorgaenger.join(", ") || "–"}</TableCell>
+              {(["start", "ende"] as Feld[]).map((feld) => {
+                const ok = istRichtig(v, feld, eingaben[v.id]?.[feld]);
+                return (
+                  <TableCell key={feld} className={ZELLE}>
+                    <div className="flex items-center gap-2">
+                      <Input
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="off"
+                        disabled={geprueft}
+                        value={eingaben[v.id]?.[feld] ?? ""}
+                        onChange={(e) => setze(v.id, feld, e.target.value)}
+                        aria-label={`${feld === "start" ? "Start-Tag" : "End-Tag"} ${v.id}`}
+                        className={cn(FELD, geprueft && (ok ? "border-chart-1/60" : "border-destructive"))}
+                      />
+                      {geprueft && !ok && (
+                        <span className="font-mono text-[0.75rem] text-muted-foreground">
+                          richtig: {feld === "start" ? v.start : v.ende}
+                        </span>
+                      )}
+                    </div>
+                  </TableCell>
+                );
+              })}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </Card>
+  );
+}
+
+/** Nach dem Pruefen: Ergebnis, Balkenplan, Loesungsweg und die naechste Aufgabe. */
+function Auswertung({
+  aufgabe, ergebnis, aufNeu,
+}: {
+  aufgabe: GanttAufgabe;
+  ergebnis: ReturnType<typeof pruefe>;
+  aufNeu: () => void;
+}) {
+  const daten = aufgabe.daten;
+  return (
+    <>
+      <Card className={cn("px-5 py-4",
+        ergebnis.quote >= BESTEHENSGRENZE ? "border-chart-1/40" : "border-destructive/50")}>
+        <b className="text-[0.9375rem]">
+          {ergebnis.richtig} von {ergebnis.gesamt} Feldern richtig ({ergebnis.quote} %).
+        </b>
+        <p className="mt-2 text-[0.8125rem] leading-relaxed text-muted-foreground">
+          Projektdauer: <b className="text-foreground">{daten.projektdauer} Tage</b>. Kritischer
+          Pfad (Puffer = 0): <b className="text-foreground">{daten.kritisch.join(" → ")}</b>.
+          {/* ⚠️ Der Puffer-Satz kommt nur, wenn es ueberhaupt einen Puffer gibt —
+              sonst stuende dort eine Aussage ueber nichts. */}
+          {daten.vorgaenge.some((v) => v.puffer > 0) && (() => {
+            const p = daten.vorgaenge.find((v) => v.puffer > 0)!;
+            return (
+              <> Vorgang {p.id} hat {p.puffer} Tag(e) Puffer (spätester Start Tag {p.spStart}),
+                ohne das Projektende zu verschieben.</>
+            );
+          })()}
+        </p>
+      </Card>
+
+      <Balkenplan aufgabe={aufgabe} />
+
+      {/* N25 P6b: `<details>` → `Collapsible`, zu wie vorher. ⚠️ Zugeklappt steht der
+          Weg NICHT im DOM (anders als `<details>`). */}
+      <Collapsible className="group/weg rounded-lg border px-5 py-4" data-teil="loesungsweg">
+        <CollapsibleTrigger className={AUSLOESER}>
+          <ChevronRight className="size-4 transition-transform group-data-[state=open]/weg:rotate-90" aria-hidden />
+          Kompletter Lösungsweg
+        </CollapsibleTrigger>
+        <CollapsibleContent className="mt-2 flex flex-col gap-1 font-mono text-[0.8125rem] leading-relaxed text-muted-foreground">
+          {/* oxlint-disable-next-line react/no-array-index-key -- Loesungsweg, feste Zeilen */}
+          {loesungsweg(daten).map((z, i) => <span key={i}>{z}</span>)}
+        </CollapsibleContent>
+      </Collapsible>
+
+      <div>
+        <Button onClick={aufNeu}>Neue Aufgabe →</Button>
+      </div>
+    </>
   );
 }
 

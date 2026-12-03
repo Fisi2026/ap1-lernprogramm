@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.14.16
+
+Die installierte App-Version steht jetzt unten in den Einstellungen. Auf breiten Bildschirmen, die nicht alle Fachgebiete in eine Zeile bekommen, bricht die Reiterleiste an der Grenze AP1/AP2 um – „B3 WiSo“ steht nicht mehr allein in der zweiten Zeile. Frage M02-018 (Störquellen im Sender-Empfänger-Modell) klarer formuliert. Im Hintergrund wurde der Programmcode aufgeräumt (lange Funktionen zerlegt), ohne dass sich an der Bedienung etwas ändert.
+
 ## v2.14.15
 
 Kleine Verbesserungen an der Oberfläche: Im Kopf steht jetzt „Fehler-Deck fällig“ – die Zahl zählt nur die heute fälligen Karten. Die Fachgebiete im Üben-Schirm werden nicht mehr abgeschnitten. Ohne Lerndaten verspricht die Tagesserie keine „größte Schwäche“ mehr, sondern 5 Fragen zum Start. „Was möchtest du tun?“ steht auf der Startseite nur noch einmal. Erklärung zu Frage M07-117 (Organigramm) korrigiert.

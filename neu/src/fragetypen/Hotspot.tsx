@@ -21,6 +21,17 @@ interface Zone {
   label?: string;
 }
 
+/* N48 P4 (11.10.2026, Nutzer-Entscheid „Ziele groesser zeichnen“): bei 390 px war die kleinste
+   Zone in M01-483 nur 7 px hoch (WCAG 2.2 SC 2.5.8 verlangt 24 px). Die Zeichnung bekommt deshalb
+   eine Mindestbreite, bei der die kleinste Zonenseite 24 px misst; schmaler rollt der Kasten
+   waagerecht (`overflow-x-auto` war schon da). Groessere Trefferflaechen haetten sich bei
+   Zeilenabstaenden von 14 Einheiten ueberlappt. Messung: tools/sichtpruefung/n48p4.js. */
+function mindestBreite(viewBox: string | undefined, zonen: readonly Zone[]): number | undefined {
+  const vbBreite = Number((viewBox ?? "").split(/[\s,]+/)[2]) || 320;
+  const kleinsteSeite = Math.min(...zonen.map((z) => Math.min(z.w, z.h)).filter((n) => n > 0));
+  return Number.isFinite(kleinsteSeite) ? Math.ceil((vbBreite * ZIEL_PX) / kleinsteSeite) : undefined;
+}
+
 export function Hotspot({ frage, antwort, aufAntwort, gesperrt, bildtext }: EingabeProps<"hotspot">) {
   const svg = typeof frage.svg === "string" ? frage.svg : "";
   const zonen = (Array.isArray(frage.zonen) ? frage.zonen : []) as Zone[];
@@ -33,14 +44,7 @@ export function Hotspot({ frage, antwort, aufAntwort, gesperrt, bildtext }: Eing
   const viewBox = box ? box[1] : "0 0 320 185";
   /* N24: dieselbe Beschriftungsregel wie auf der Karte (Schalter `ariaAltTexte`). */
   const beschriftung = bildtext ?? `Zeichnung zur Frage ${frage.id}`;
-  /* N48 P4 (11.10.2026, Nutzer-Entscheid „Ziele groesser zeichnen“): bei 390 px war die kleinste
-     Zone in M01-483 nur 7 px hoch (WCAG 2.2 SC 2.5.8 verlangt 24 px). Die Zeichnung bekommt deshalb
-     eine Mindestbreite, bei der die kleinste Zonenseite 24 px misst; schmaler rollt der Kasten
-     waagerecht (`overflow-x-auto` war schon da). Groessere Trefferflaechen haetten sich bei
-     Zeilenabstaenden von 14 Einheiten ueberlappt. Messung: tools/sichtpruefung/n48p4.js. */
-  const vbBreite = Number((viewBox ?? "").split(/[\s,]+/)[2]) || 320;
-  const kleinsteSeite = Math.min(...zonen.map((z) => Math.min(z.w, z.h)).filter((n) => n > 0));
-  const mindestBreite = Number.isFinite(kleinsteSeite) ? Math.ceil((vbBreite * ZIEL_PX) / kleinsteSeite) : undefined;
+  const minWidth = mindestBreite(viewBox, zonen);
 
   return (
     <div className="flex flex-col gap-3">
@@ -51,7 +55,7 @@ export function Hotspot({ frage, antwort, aufAntwort, gesperrt, bildtext }: Eing
         style={{ background: BILDGRUND }}
         className="relative overflow-x-auto rounded-md border border-border p-2"
       >
-        <div className="relative" style={{ minWidth: mindestBreite }}>
+        <div className="relative" style={{ minWidth }}>
         {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- Inhalt ist eingebettetes SVG (dangerouslySetInnerHTML); <img> darf keinen Inhalt haben */}
         <div role="img" aria-label={beschriftung} dangerouslySetInnerHTML={svgInhalt(svg)} />
         <svg
@@ -62,29 +66,10 @@ export function Hotspot({ frage, antwort, aufAntwort, gesperrt, bildtext }: Eing
           aria-label="Anklickbare Bereiche"
         >
           {zonen.map((z, i) => (
-            <rect
+            <ZonenFlaeche
               // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
               key={i}
-              x={z.x} y={z.y} width={z.w} height={z.h} rx={3}
-              // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- SVG-<rect> als Zone: <button> gibt es in SVG nicht; Tastatur (Enter/Leertaste) und aria-pressed sind da
-              role="button"
-              tabIndex={gesperrt ? -1 : 0}
-              aria-label={z.label ? z.label : `Zone ${i + 1}`}
-              aria-pressed={gewaehlt === i}
-              onClick={() => !gesperrt && aufAntwort(i)}
-              onKeyDown={(e) => {
-                if (gesperrt) return;
-                if (e.key === "Enter" || e.key === " ") { e.preventDefault(); aufAntwort(i); }
-              }}
-              className={cn("cursor-pointer outline-none", gesperrt && "cursor-default")}
-              /* N48 P1 (10.10.): nach dem Pruefen die richtige Zone hervorheben, eine falsche Wahl rot. */
-              data-urteil={gesperrt ? (z.richtig === true ? "richtig" : gewaehlt === i ? "falsch" : undefined) : undefined}
-              fill={gesperrt && z.richtig === true ? "rgba(20,160,90,0.22)"
-                    : gesperrt && gewaehlt === i ? "rgba(200,40,40,0.18)"
-                    : gewaehlt === i ? "rgba(20,20,20,0.16)" : "rgba(20,20,20,0.04)"}
-              stroke={gesperrt && z.richtig === true ? "#137a4a" : gesperrt && gewaehlt === i ? "#b42318" : "#2A2F39"}
-              strokeWidth={gewaehlt === i || (gesperrt && z.richtig === true) ? 2.5 : 1.5}
-              strokeDasharray={gewaehlt === i || (gesperrt && z.richtig === true) ? undefined : "4 3"}
+              zone={z} i={i} gewaehlt={gewaehlt === i} gesperrt={gesperrt} aufAntwort={aufAntwort}
             />
           ))}
         </svg>
@@ -102,5 +87,50 @@ export function Hotspot({ frage, antwort, aufAntwort, gesperrt, bildtext }: Eing
           z.richtig === true ? [`${z.label ?? `Zone ${i + 1}`} (in der Zeichnung hervorgehoben)`] : [])} />
       )}
     </div>
+  );
+}
+
+/* Aussehen je Zustand einer Zone. "richtig" und "falsch" gibt es erst nach dem Pruefen. */
+const ZONEN_STIL = {
+  richtig: { fill: "rgba(20,160,90,0.22)", stroke: "#137a4a", strokeWidth: 2.5, strokeDasharray: undefined },
+  falsch: { fill: "rgba(200,40,40,0.18)", stroke: "#b42318", strokeWidth: 2.5, strokeDasharray: undefined },
+  gewaehlt: { fill: "rgba(20,20,20,0.16)", stroke: "#2A2F39", strokeWidth: 2.5, strokeDasharray: undefined },
+  frei: { fill: "rgba(20,20,20,0.04)", stroke: "#2A2F39", strokeWidth: 1.5, strokeDasharray: "4 3" },
+};
+
+function zonenZustand(zone: Zone, gewaehlt: boolean, gesperrt: boolean): keyof typeof ZONEN_STIL {
+  if (gesperrt && zone.richtig === true) return "richtig";
+  if (!gewaehlt) return "frei";
+  return gesperrt ? "falsch" : "gewaehlt";
+}
+
+interface ZonenProps {
+  zone: Zone;
+  i: number;
+  gewaehlt: boolean;
+  gesperrt: boolean;
+  aufAntwort: (antwort: unknown) => void;
+}
+
+function ZonenFlaeche({ zone: z, i, gewaehlt, gesperrt, aufAntwort }: ZonenProps) {
+  const zustand = zonenZustand(z, gewaehlt, gesperrt);
+  return (
+    <rect
+      x={z.x} y={z.y} width={z.w} height={z.h} rx={3}
+      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- SVG-<rect> als Zone: <button> gibt es in SVG nicht; Tastatur (Enter/Leertaste) und aria-pressed sind da
+      role="button"
+      tabIndex={gesperrt ? -1 : 0}
+      aria-label={z.label ? z.label : `Zone ${i + 1}`}
+      aria-pressed={gewaehlt}
+      onClick={() => !gesperrt && aufAntwort(i)}
+      onKeyDown={(e) => {
+        if (gesperrt) return;
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); aufAntwort(i); }
+      }}
+      className={cn("cursor-pointer outline-none", gesperrt && "cursor-default")}
+      /* N48 P1 (10.10.): nach dem Pruefen die richtige Zone hervorheben, eine falsche Wahl rot. */
+      data-urteil={zustand === "richtig" || zustand === "falsch" ? zustand : undefined}
+      {...ZONEN_STIL[zustand]}
+    />
   );
 }

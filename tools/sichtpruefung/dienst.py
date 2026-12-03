@@ -74,4 +74,6 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if not self._umleitung():
             super().do_HEAD()
 
+# axe.js (A73) laedt mehrere Seiten gleichzeitig: mit der Vorgabe 5 wies Windows Verbindungen ab (ERR_CONNECTION_REFUSED)
+http.server.ThreadingHTTPServer.request_queue_size = 128
 http.server.ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()

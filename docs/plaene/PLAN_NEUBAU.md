@@ -598,7 +598,7 @@ ruff 0, shellcheck 0, JS-Werkzeuge typgeprueft.
 * ✅ **M3 – Mutation (E71):** Stryker 10 + vitest-runner nur fuer `kern/` + `server/`; Zeitplan-Job naechtlich und vor jedem Release, Issue wenn der Wert sinkt. ✅ Wert 92,62 % kern+server (18.10., Archiv), `break` 88 -> 91 (Nutzer-Entscheid 28.11., BUILD_LOG 319: auswahl.ts 100 %, generatoren.ts 95,0 %, hochgerechnet ≈ 93,4 %) · 27.11. gebaut, ERSTER LAUF OFFEN (Zeitplan laeuft erst auf main; BUILD_LOG 303): `.github/workflows/mutation.yml` (naechtlich + von Hand, inkrementelle Datei im Actions-Cache, EIN Issue „Mutationstest unter Schwelle“), Urteil `tools/stryker_wert.js` (`--probe` 6/6).
 * **M4 – Werkzeuge:** ruff (Python), shellcheck (sh), `// @ts-check` + tsc fuer `tools/*.js`; erst messen, Ratsche auf Ist. ✅ 13.10. (BUILD_LOG 152): ruff/shellcheck seit M1 in der Ratsche; tsc ueber `tools/tsconfig.tools.json` (checkJs, alle 34 JS-Dateien) – `tsc_tools` 23, `tsc_tools_streng` 789, Probe + Stumm bei TS5xxx/TS6xxx.
 
-### N44 — App-Code auf 10 · offen (Aufgabe A71; C1 trotz ✅ nicht erreicht – gemessen 03.12.2026, BUILD_LOG 364)
+### N44 — App-Code auf 10 · C1 erreicht (A71, BUILD_LOG 366: oxlint CCN>15 0, CCN>20 0, Zeilen>80 0) · Rest Mutation gekonnt/glossartip offen (Aufgabe A74)
 * ✅ **C1** (Ziel erreicht, gemessen 26.11.: `tools/qualitaet_ratsche.json` lizard CCN>15 = 0, CCN>20 = 0; BUILD_LOG 301) die fuenf komplexen Funktionen zerlegen (`api.ts` als Pfad-Tabelle, `validierung.ts` aus dem Schema ableiten statt von Hand) – Schnappschuss unveraendert.
 * ✅ **C2** knip auf 0 – erledigt 14.10. (BUILD_LOG 171): 76 → 0, `neu/knip.jsonc` (sw-Einstiege, Ausnahmeliste components/ui), 7 tote Symbole geloescht · **C3** TS-Schalter `exactOptionalPropertyTypes`, `noImplicitReturns`, `noImplicitOverride`, `noPropertyAccessFromIndexSignature` (je Schalter messen,
   dann an) ✅ 10.10. (BUILD_LOG 118, 120): drei Schalter an, `noPropertyAccessFromIndexSignature` verworfen (Nutzer-Entscheid: reiner Schreibstil, 477 Stellen) · ✅ **C4** oxlint-Kategorien + `jsx-a11y` + `import/no-cycle` – erledigt 14.10. (BUILD_LOG 172): correctness + suspicious + perf als Fehler, jsx-a11y und import an, 120 Befunde → 0 (10 begruendete Ausnahmen); pedantic: 9 Fehler-Regeln an, `prefer-nullish-coalescing` an (ignorePrimitives), `no-unsafe-*` als Ratsche `no_unsafe` 340 (BUILD_LOG 173); 27.11. 338 → 3 (BUILD_LOG 303, Nutzer-Entscheid): `kern/validierung.ts` begruendet ausgenommen (`Roh = any`, Wurf-Meldungen im Gleichheitstest) · ✅ **C5** Mutations-Luecken schliessen (18.10., BUILD_LOG-Archiv: alle Dateien ≥ 80 %; Zweige 94,26 % am 27.11.) · ~~**C6** ND2 Admin-Schluessel nur `sessionStorage`~~ – gestrichen (Nutzer-Entscheid 09.10.: ND2 bleibt).
@@ -689,7 +689,7 @@ Anlass: Auswertung 11.10. – 10 volle `check.sh`-Laeufe, davon 4 rot an vorher 
 * ✅ **A7 Stichprobe fest:** (11.10., BUILD_LOG 145) `eingabe.test.tsx` mit fester ID-Liste je Typ statt „25 aus n“ – Pool-Zuwachs aendert sie nicht mehr.
 * ✅ **A8 zwei Lehren** in `regeln/bruecke.md` (11.10., BUILD_LOG 144): `chr(92)` in Python-Befehlen; Release-Dateien ueber `gh api`.
 
-### N50 — Fragenqualitaet ohne grosse Lerner-Stichprobe (Nutzer-Entscheid 10.10.) · offen (Aufgabe A72)
+### N50 — Fragenqualitaet ohne grosse Lerner-Stichprobe (Nutzer-Entscheid 10.10.) · ✅ Q1 erledigt (A72, BUILD_LOG 366: R1-Waechter auf dropdown/mehrfach/bild, R3 M02-018; R2/R4 nur Befund) · Q2 nach Nutzer-Entscheid 03.12. nicht gebaut · Q3 nur Notiz
 Recherche 10.10.: klassische Item-Analyse (Schwierigkeit, Trennschaerfe ab 0,3, Distraktoren) braucht viele Lerner – alle
 Meldungen kommen von EINEM Geraet, darum vorerst nicht anwendbar. Tragfaehig ohne Stichprobe:
 * **Q1 Regelbasierte Item-Writing-Flaws** (Moore u. a. 2023, arXiv 2307.08161: Regeln 90,9 % Uebereinstimmung mit Menschen,
@@ -699,7 +699,7 @@ Meldungen kommen von EINEM Geraet, darum vorerst nicht anwendbar. Tragfaehig ohn
 * **Q2 Problemfragen aus dem eigenen Lernstand** (Muster Anki-„Leech": 8 Fehlversuche, Warnung je 4 weitere): Fragen mit
   wiederholten Fehlern als Pruefliste – Ursache Frage (unklar, falsch) oder Stoff? Schwelle vorher am Lernstand messen.
 * **Q3 Item-Analyse** erst, wenn mehrere Lerner Daten liefern; bis dahin nur Notiz.
-### N46 — Abschluss · offen (Aufgabe A73)
+### N46 — Abschluss · Teil 1 erledigt (A73, BUILD_LOG 366: axe-Ratsche in CI, Befund `docs/befunde/BEFUNDE_AUDIT_N46.md`) · Fixes offen (Aufgabe A75)
 Neupruefung nach demselben Rahmen (OWASP Top 10:2025, ASVS 5.0, Scorecard, WCAG 2.2, Ziel-Kennzahlen N43) mit einem Opus-Gegenpruef-Agenten; Release.
 
 **Agenten fuer N40–N46 (Skill `fisi:agenten-orchestrierung`):** vor N40–N43 je EIN Haiku-Agent (nur lesen) fuer aktuelle Befehle/Einstellungen, ≤ 15 Zeilen

@@ -128,3 +128,7 @@ Die Zusatzspalte „scharf“ wurde aus den Urteilen oben abgeleitet. In der **g
 | R4 | 35 % Fehlalarm, aber kein Gefälle richtig/falsch | kein Wächter; als Lesehilfe bei der Fragenpflege brauchbar |
 
 Offen: M02-018 ist nicht geändert (keine Pool-Änderung in diesem Auftrag).
+
+## 6. Entscheid und Umsetzung (A72, 03.12.2026)
+
+Nutzer-Entscheid 03.12.2026: R2/R4 nur Befund, kein Wächter; R1 auf dropdown/mehrfach/bild ausgeweitet (`tests/test_didaktik.js`, Ratsche je Typ: dropdown 15 · mehrfach 90 · bild 6; szenario2 unverändert 26); R3 M02-018 behoben (Messung danach: R3 = 0, R1 = 143, R2 = 175, R4 = 231). Die Zahlen in den Abschnitten 1–5 sind der Stand 18.10.2026.

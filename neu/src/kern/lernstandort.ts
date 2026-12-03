@@ -121,7 +121,8 @@ export interface QuelleMitDauer extends Quelle {
   bitteDauerhaft(): void;
 }
 
-export function erzeugeQuelle(u: Umgebung = browserUmgebung()): QuelleMitDauer {
+/** Der Zustand dieses Tabs: halten, melden, schreiben (E27 (2) und (5)). */
+function erzeugeAblage(u: Umgebung) {
   const start = lade(u.speicher, u.jetzt());
   const schreibenErlaubt = start.schreibenErlaubt;
   let z: Zustand = {
@@ -133,46 +134,11 @@ export function erzeugeQuelle(u: Umgebung = browserUmgebung()): QuelleMitDauer {
   };
   const abos = new Set<() => void>();
   const setze = (teil: Partial<Zustand>) => { z = { ...z, ...teil }; for (const cb of [...abos]) cb(); };
-
-  let lebt = false;
-  let gen = 0;
-  let loslassen: (() => void) | null = null;
-  let warten: AbortController | null = null;
-  let kanal: Kanal | null = null;
-  let abmelden: (() => void) | null = null;
-  const laeufe = new Set<Lauf>();
   let dauerGefragt = false;
-  const offen = new Map<string, (l: Lauf | null) => void>();
 
   function uebernimmPlatte() {
     const r = lade(u.speicher, u.jetzt());
     if (r.befund === "gelesen") setze({ stand: r.stand });
-  }
-  function werdeAktiv() { uebernimmPlatte(); setze({ rolle: "aktiv" }); }
-  function halte(): Promise<void> { return new Promise((res) => { loslassen = res; }); }
-  function verloren() { loslassen = null; setze({ rolle: "zuschauer" }); wartend(); }
-
-  /** (2)/(4): in die Schlange stellen - wird die Sperre frei, ist dieser Tab dran. */
-  function wartend() {
-    if (!u.sperren || !lebt) return;
-    const meine = ++gen;
-    const ab = new AbortController();
-    warten = ab;
-    u.sperren.request(SPERRE, { signal: ab.signal }, () => {
-      if (meine !== gen || !lebt) return undefined;
-      warten = null;
-      werdeAktiv();
-      return halte();
-    }).then(() => undefined, () => { if (meine === gen && lebt) verloren(); });
-  }
-
-  function aufNachricht(d: unknown) {
-    const m = (d ?? {}) as { art?: string; id?: string; lauf?: Lauf | null };
-    if (m.art === "frage" && z.rolle === "aktiv") kanal?.postMessage({ art: "status", id: m.id, lauf: [...laeufe][0] ?? null });
-    if (m.art === "status" && m.id !== undefined) {
-      const fertig = offen.get(m.id);
-      if (fertig) { offen.delete(m.id); fertig(m.lauf ?? null); }
-    }
   }
 
   function aendere(fn: (s: Lernstand) => Lernstand) {
@@ -190,42 +156,62 @@ export function erzeugeQuelle(u: Umgebung = browserUmgebung()): QuelleMitDauer {
     setze({ stand: neu, speicherFehler: z.speicherFehler || !ok });
   }
 
-  function starte(): () => void {
-    lebt = true;
-    if (u.kanal) { kanal = u.kanal(); kanal.onmessage = (e) => aufNachricht(e.data); }
-    if (u.aufFremdes) {
-      abmelden = u.aufFremdes(() => {
-        if (!lebt) return;
-        const p = liesRev(u.speicher);
-        if (z.rolle === "zuschauer" || (p !== null && p > z.stand.rev)) uebernimmPlatte();
-      });
-    }
-    if (u.dauerhaft) {
-      void u.dauerhaft.persisted().then((j) => { if (j) setze({ dauerhaft: "ja" }); }, () => undefined);
-    }
-    if (u.sperren) {
-      const meine = ++gen;
-      u.sperren.request(SPERRE, { ifAvailable: true }, (lock) => {
-        if (meine !== gen || !lebt) return undefined;
-        if (!lock) { setze({ rolle: "zuschauer" }); wartend(); return undefined; }
-        werdeAktiv();
-        return halte();
-      }).then(() => undefined, () => { if (meine === gen && lebt) verloren(); });
-    }
-    return function beende() {
-      lebt = false;
-      gen++;
-      loslassen?.(); loslassen = null;
-      warten?.abort(); warten = null;
-      kanal?.close(); kanal = null;
-      abmelden?.(); abmelden = null;
-      setze({ rolle: u.sperren ? "start" : "ohneSperre" });
-    };
+  function bitteDauerhaft() {
+    const d = u.dauerhaft;
+    if (!d || dauerGefragt || z.dauerhaft === "ja" || z.rolle === "zuschauer") return;
+    dauerGefragt = true;
+    void d.persist().then((j) => setze({ dauerhaft: j ? "ja" : "nein" }), () => setze({ dauerhaft: "nein" }));
+  }
+
+  return {
+    zustand: () => z,
+    abonniere: (cb: () => void) => { abos.add(cb); return () => { abos.delete(cb); }; },
+    setze, uebernimmPlatte, aendere, bitteDauerhaft,
+  };
+}
+type Ablage = ReturnType<typeof erzeugeAblage>;
+
+/** Welcher Tab schreibt: die Sperre (E27 (1)-(4)). */
+function erzeugeTabSperre(u: Umgebung, ablage: Ablage) {
+  const { setze } = ablage;
+  let lebt = false;
+  let gen = 0;
+  let loslassen: (() => void) | null = null;
+  let warten: AbortController | null = null;
+
+  function werdeAktiv() { ablage.uebernimmPlatte(); setze({ rolle: "aktiv" }); }
+  function halte(): Promise<void> { return new Promise((res) => { loslassen = res; }); }
+  function verloren() { loslassen = null; setze({ rolle: "zuschauer" }); wartend(); }
+
+  /** (2)/(4): in die Schlange stellen - wird die Sperre frei, ist dieser Tab dran. */
+  function wartend() {
+    if (!u.sperren || !lebt) return;
+    const meine = ++gen;
+    const ab = new AbortController();
+    warten = ab;
+    u.sperren.request(SPERRE, { signal: ab.signal }, () => {
+      if (meine !== gen || !lebt) return undefined;
+      warten = null;
+      werdeAktiv();
+      return halte();
+    }).then(() => undefined, () => { if (meine === gen && lebt) verloren(); });
+  }
+
+  /** beim Start: die freie Sperre nehmen, sonst zuschauen und warten */
+  function greife() {
+    if (!u.sperren) return;
+    const meine = ++gen;
+    u.sperren.request(SPERRE, { ifAvailable: true }, (lock) => {
+      if (meine !== gen || !lebt) return undefined;
+      if (!lock) { setze({ rolle: "zuschauer" }); wartend(); return undefined; }
+      werdeAktiv();
+      return halte();
+    }).then(() => undefined, () => { if (meine === gen && lebt) verloren(); });
   }
 
   async function hierWeiter(): Promise<void> {
     const sp = u.sperren;
-    if (!sp || !lebt || z.rolle === "aktiv") return;
+    if (!sp || !lebt || ablage.zustand().rolle === "aktiv") return;
     warten?.abort(); warten = null;
     const meine = ++gen;
     await new Promise<void>((fertig) => {
@@ -238,6 +224,36 @@ export function erzeugeQuelle(u: Umgebung = browserUmgebung()): QuelleMitDauer {
     });
   }
 
+  function gibFrei() {
+    lebt = false;
+    gen++;
+    loslassen?.(); loslassen = null;
+    warten?.abort(); warten = null;
+  }
+
+  return { lebt: () => lebt, belebe: () => { lebt = true; }, greife, hierWeiter, gibFrei };
+}
+
+/** Was in den Tabs gerade laeuft: eigene Durchgaenge und die Frage an den aktiven Tab. */
+function erzeugeLaufAustausch(u: Umgebung, ablage: Ablage) {
+  let kanal: Kanal | null = null;
+  const laeufe = new Set<Lauf>();
+  const offen = new Map<string, (l: Lauf | null) => void>();
+
+  function aufNachricht(d: unknown) {
+    const m = (d ?? {}) as { art?: string; id?: string; lauf?: Lauf | null };
+    if (m.art === "frage" && ablage.zustand().rolle === "aktiv") kanal?.postMessage({ art: "status", id: m.id, lauf: [...laeufe][0] ?? null });
+    if (m.art === "status" && m.id !== undefined) {
+      const fertig = offen.get(m.id);
+      if (fertig) { offen.delete(m.id); fertig(m.lauf ?? null); }
+    }
+  }
+
+  function oeffne() {
+    if (u.kanal) { kanal = u.kanal(); kanal.onmessage = (e) => aufNachricht(e.data); }
+  }
+  function schliesse() { kanal?.close(); kanal = null; }
+
   function fremderLauf(): Promise<Lauf | null> {
     const k = kanal;
     if (!k) return Promise.resolve(null);
@@ -249,21 +265,52 @@ export function erzeugeQuelle(u: Umgebung = browserUmgebung()): QuelleMitDauer {
     });
   }
 
-  function bitteDauerhaft() {
-    const d = u.dauerhaft;
-    if (!d || dauerGefragt || z.dauerhaft === "ja" || z.rolle === "zuschauer") return;
-    dauerGefragt = true;
-    void d.persist().then((j) => setze({ dauerhaft: j ? "ja" : "nein" }), () => setze({ dauerhaft: "nein" }));
+  function setzeLauf(l: Lauf, an: boolean) {
+    if (an) laeufe.add(l); else laeufe.delete(l);
+    const jetzt = [...laeufe][0] ?? null;
+    if (jetzt !== ablage.zustand().lauf) ablage.setze({ lauf: jetzt });  // nur bei echter Aenderung neu zeichnen
+  }
+
+  return { oeffne, schliesse, fremderLauf, setzeLauf };
+}
+
+export function erzeugeQuelle(u: Umgebung = browserUmgebung()): QuelleMitDauer {
+  const ablage = erzeugeAblage(u);
+  const sperre = erzeugeTabSperre(u, ablage);
+  const austausch = erzeugeLaufAustausch(u, ablage);
+  let abmelden: (() => void) | null = null;
+
+  function starte(): () => void {
+    sperre.belebe();
+    austausch.oeffne();
+    if (u.aufFremdes) {
+      abmelden = u.aufFremdes(() => {
+        if (!sperre.lebt()) return;
+        const p = liesRev(u.speicher);
+        const z = ablage.zustand();
+        if (z.rolle === "zuschauer" || (p !== null && p > z.stand.rev)) ablage.uebernimmPlatte();
+      });
+    }
+    if (u.dauerhaft) {
+      void u.dauerhaft.persisted().then((j) => { if (j) ablage.setze({ dauerhaft: "ja" }); }, () => undefined);
+    }
+    sperre.greife();
+    return function beende() {
+      sperre.gibFrei();
+      austausch.schliesse();
+      abmelden?.(); abmelden = null;
+      ablage.setze({ rolle: u.sperren ? "start" : "ohneSperre" });
+    };
   }
 
   return {
-    zustand: () => z,
-    abonniere: (cb) => { abos.add(cb); return () => { abos.delete(cb); }; },
-    aendere, starte, hierWeiter, fremderLauf, bitteDauerhaft,
-    setzeLauf: (l, an) => {
-      if (an) laeufe.add(l); else laeufe.delete(l);
-      const jetzt = [...laeufe][0] ?? null;
-      if (jetzt !== z.lauf) setze({ lauf: jetzt });  // nur bei echter Aenderung neu zeichnen
-    },
+    zustand: ablage.zustand,
+    abonniere: ablage.abonniere,
+    aendere: ablage.aendere,
+    starte,
+    hierWeiter: sperre.hierWeiter,
+    fremderLauf: austausch.fremderLauf,
+    bitteDauerhaft: ablage.bitteDauerhaft,
+    setzeLauf: austausch.setzeLauf,
   };
 }

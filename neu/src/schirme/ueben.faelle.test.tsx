@@ -125,15 +125,21 @@ describe("Der Schirm", () => {
     expect(a1.textContent).toContain(String(FRAGEN.filter((f) => f.gebiet === erwartet[0]!.id).length));
   });
 
-  it("eine Luecke trennt AP1 von AP2 im Reiterband", () => {
+  it("eine Luecke trennt AP1 von AP2 im Reiterband (breit: Abstand, schmal: Umbruch genau dort)", () => {
     legeStand();
     render(<Buehne />);
     const faecher = GEBIETE.filter((g) => g.teil !== "M09");
     faecher.forEach((g, i) => {
       const r = reiter().find((x) => x.getAttribute("title") === g.name)!;
       const soll = i > 0 && faecher[i - 1]!.teil !== g.teil;
-      expect(r.classList.contains("ml-3"), g.id).toBe(soll);
+      expect(r.classList.contains("@min-[82rem]:ml-3"), g.id).toBe(soll);
+      /* A67: direkt davor steht der Umbruch nur an der Teilgrenze (sonst „B3 WiSo“ allein in Zeile 2) */
+      const davor = r.previousElementSibling;
+      expect(davor?.getAttribute("data-teil") === "reiterumbruch", g.id + " Umbruch").toBe(soll);
     });
+    const umbrueche = document.querySelectorAll('[data-teil="reiterumbruch"]');
+    expect(umbrueche.length).toBe(1);
+    expect(umbrueche[0]!.getAttribute("aria-hidden")).toBe("true");
   });
 
   it("ein Fach waehlen speichert es (ohne Themen), 'Alles' hebt es auf; der Reiter zeigt es", async () => {

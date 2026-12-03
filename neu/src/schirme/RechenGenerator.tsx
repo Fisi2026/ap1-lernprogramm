@@ -86,50 +86,70 @@ export function RechenGenerator({ lernstand }: { lernstand: StandHaken }) {
             : "Zu deiner Auswahl (Prüfungsteil, Gebiete) passt keine Aufgabenart. Ändere sie in den Einstellungen."}
         </Card>
       ) : (
-        <Card className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-0 overflow-hidden py-0">
-          <div className="flex items-center justify-between gap-4 border-b px-5 py-3 text-[0.8125rem] text-muted-foreground">
-            <div className="flex min-w-0 items-center gap-3">
-              <span className="font-mono text-foreground">{aufgabe.id}</span>
-              <span className="truncate">{aufgabe.thema}</span>
-            </div>
-            <Badge variant="secondary" className="font-normal">{aufgabe.modul}</Badge>
-          </div>
-
-          <div className="grid min-h-0 grid-cols-1 max-md:overflow-auto md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-            <div className="grid md:min-h-0 grid-rows-[auto_auto_auto] border-b p-6 md:grid-rows-[auto_minmax(0,1fr)_auto] md:overflow-auto md:border-r md:border-b-0">
-              <div className="mb-4 flex flex-wrap gap-1.5">
-                <Badge className="font-normal">{artName(aufgabe.generatorArt)}</Badge>
-              </div>
-              <p className="max-w-[62ch] text-[1.0625rem] leading-relaxed whitespace-pre-wrap">
-                {aufgabe.frage}
-              </p>
-              {/* ⚠️ Dieselbe Zusage wie auf der Uebungskarte, und sie gilt hier
-                  noch staerker: was hier gerechnet wird, faerbt keine Statistik. */}
-              <div className="max-w-[56ch] border-t pt-3.5 text-[0.8125rem] leading-relaxed text-muted-foreground">
-                Zählt auf deinen Tagesstand, aber nicht auf die Trefferquote eines Moduls —
-                und nie ins Fehler-Deck.
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-4 p-6 md:min-h-0 md:overflow-auto">
-              <Generator frage={aufgabe} antwort={antwort} gesperrt={geprueft}
-                         aufAntwort={(a) => setAntwort(a)} />
-              {geprueft ? (
-                <div>
-                  <Button size="sm" onClick={() => stelle(aufgabe.generatorArt)}>
-                    Neue Aufgabe →
-                  </Button>
-                </div>
-              ) : (
-                <div className="flex flex-wrap items-center gap-2">
-                  <Button disabled={!etwasDa} onClick={pruefe}>Lösung prüfen</Button>
-                  <Button variant="secondary" onClick={pruefe}>Aufgeben</Button>
-                </div>
-              )}
-            </div>
-          </div>
-        </Card>
+        <AufgabenKarte
+          aufgabe={aufgabe} antwort={antwort} setAntwort={setAntwort} geprueft={geprueft}
+          etwasDa={etwasDa} pruefe={pruefe} stelle={stelle}
+        />
       )}
     </div>
+  );
+}
+
+/** Die gestellte Aufgabe: Kopfzeile, Frage links, Eingabe und Knoepfe rechts. */
+function AufgabenKarte({
+  aufgabe, antwort, setAntwort, geprueft, etwasDa, pruefe, stelle,
+}: {
+  aufgabe: Zufallsaufgabe;
+  antwort: unknown;
+  setAntwort: (a: unknown) => void;
+  geprueft: boolean;
+  etwasDa: boolean;
+  pruefe: () => void;
+  stelle: (art: string) => void;
+}) {
+  return (
+    <Card className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-0 overflow-hidden py-0">
+      <div className="flex items-center justify-between gap-4 border-b px-5 py-3 text-[0.8125rem] text-muted-foreground">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="font-mono text-foreground">{aufgabe.id}</span>
+          <span className="truncate">{aufgabe.thema}</span>
+        </div>
+        <Badge variant="secondary" className="font-normal">{aufgabe.modul}</Badge>
+      </div>
+
+      <div className="grid min-h-0 grid-cols-1 max-md:overflow-auto md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <div className="grid md:min-h-0 grid-rows-[auto_auto_auto] border-b p-6 md:grid-rows-[auto_minmax(0,1fr)_auto] md:overflow-auto md:border-r md:border-b-0">
+          <div className="mb-4 flex flex-wrap gap-1.5">
+            <Badge className="font-normal">{artName(aufgabe.generatorArt)}</Badge>
+          </div>
+          <p className="max-w-[62ch] text-[1.0625rem] leading-relaxed whitespace-pre-wrap">
+            {aufgabe.frage}
+          </p>
+          {/* ⚠️ Dieselbe Zusage wie auf der Uebungskarte, und sie gilt hier
+              noch staerker: was hier gerechnet wird, faerbt keine Statistik. */}
+          <div className="max-w-[56ch] border-t pt-3.5 text-[0.8125rem] leading-relaxed text-muted-foreground">
+            Zählt auf deinen Tagesstand, aber nicht auf die Trefferquote eines Moduls —
+            und nie ins Fehler-Deck.
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-4 p-6 md:min-h-0 md:overflow-auto">
+          <Generator frage={aufgabe} antwort={antwort} gesperrt={geprueft}
+                     aufAntwort={setAntwort} />
+          {geprueft ? (
+            <div>
+              <Button size="sm" onClick={() => stelle(aufgabe.generatorArt)}>
+                Neue Aufgabe →
+              </Button>
+            </div>
+          ) : (
+            <div className="flex flex-wrap items-center gap-2">
+              <Button disabled={!etwasDa} onClick={pruefe}>Lösung prüfen</Button>
+              <Button variant="secondary" onClick={pruefe}>Aufgeben</Button>
+            </div>
+          )}
+        </div>
+      </div>
+    </Card>
   );
 }
