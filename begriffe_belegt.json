@@ -547,6 +547,15 @@
    "fenster": 40,
    "belegt": "2026-12-02 - Nachscan K41 (NACHSCAN_KLASSEN.md): erklaerungLang M08-615; dieselbe Aussage war Loeschgrund bei M08-107/616 (QUALITAET_M08 Z. 58, 135).",
    "entwarnung": []
+  },
+  {
+   "begriff": "JAV",
+   "definition": "Jugend- und Auszubildendenvertretung (§§ 60 ff. BetrVG): gewaehlt von Arbeitnehmern unter 18 und von Auszubildenden JEDEN Alters (seit dem Betriebsraetemodernisierungsgesetz 2021); waehlbar sind Arbeitnehmer unter 25 und alle Auszubildenden (§ 61 Abs. 2).",
+   "abgrenzung": "„Auszubildende unter 25“ ist der Stand bis Juni 2021. Wer die alte Grenze nennt, sagt im selben Satz, dass sie 2021 gestrichen wurde (Entwarnung).",
+   "verbotene_nachbarn": ["Auszubildende unter 25", "Auszubildenden unter 25", "Azubis unter 25", "Auszubildende, die das 25. Lebensjahr"],
+   "fenster": 400,
+   "belegt": "2026-12-03 - A59 Commit 2 (BUILD_LOG 357): M08-011, M08-605, M08-607, M08-608 nannten die 2021 gestrichene Altersgrenze 25 fuer Auszubildende (§ 60 Abs. 1 BetrVG, gemessen BUILD_LOG 356 Punkt J).",
+   "entwarnung": ["2021"]
   }
  ]
 }

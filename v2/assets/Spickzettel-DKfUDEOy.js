@@ -1,4 +1,4 @@
-import{r as e}from"./rolldown-runtime-hePW80VL.js";import{d as t,n,v as r}from"./input-IarGOL-0.js";import{i,n as a,r as o,t as s}from"./accordion-VIOxi1Or.js";import{t as c}from"./search-4usODZtu.js";import{A as l,D as u,F as d,M as f,N as p,O as m,P as h,j as g,k as _}from"./index-p8xPvxEj.js";var v=e(r(),1),y=`# AP1-Spickzettel – Die wichtigsten Fakten, Formeln und Merksätze
+import{r as e}from"./rolldown-runtime-hePW80VL.js";import{d as t,n,v as r}from"./input-IarGOL-0.js";import{i,n as a,r as o,t as s}from"./accordion-DtpTaY_w.js";import{t as c}from"./search-YL7HWae9.js";import{A as l,D as u,F as d,M as f,N as p,O as m,P as h,j as g,k as _}from"./index-CuljNJ6r.js";var v=e(r(),1),y=`# AP1-Spickzettel – Die wichtigsten Fakten, Formeln und Merksätze
 
 Kompakte Gesamtzusammenfassung aller Module. Prüfung: „Einrichten eines IT-gestützten Arbeitsplatzes", 90 Minuten, 4 ungebundene Aufgaben, 100 Punkte, 20 % der Gesamtprüfung. **Nicht in AP1:** SQL, RAID, Normalformen, Struktogramm/PAP, WiSo als eigener Bereich.
 
@@ -23,7 +23,7 @@ Kompakte Gesamtzusammenfassung aller Module. Prüfung: „Einrichten eines IT-ge
 - **Überschneidung:** nur bei *gemeinsamen* Zeitabschnitten – Balken, die sich an der Grenze berühren, überschneiden sich **nicht**
 - Gantt zeigt Zeit und Auslastung anschaulich; Puffer und kritischen Weg nur, wenn die Abhängigkeiten bekannt sind (Pfeile oder Text) – berechnet werden sie im **Netzplan**
 
-**Managementtechniken:** **MbO** (Führung über vereinbarte Ziele) · **MbE** (Eingriff nur bei Abweichung) · **MbD** (Aufgabe *und* Verantwortung delegieren).
+**Managementtechniken:** **MbO** (Führung über vereinbarte Ziele) · **MbE** (Eingriff nur bei Abweichung) · **MbD** (Aufgabe, Kompetenz *und* Verantwortung delegieren).
 
 **Eisenhower-Matrix** (Wichtigkeit × Dringlichkeit): wichtig+dringend → sofort selbst · wichtig+nicht dringend → terminieren · nicht wichtig+dringend → delegieren · keins von beidem → weglassen.
 **Aufwand-Nutzen-Matrix** (Vorhaben priorisieren): hoher Nutzen+geringer Aufwand → Quick Win · hoher Nutzen+hoher Aufwand → strategisches Projekt · geringer Nutzen+geringer Aufwand → Lückenfüller · geringer Nutzen+hoher Aufwand → vermeiden. **Magisches Dreieck:** Umfang – Zeit – Kosten; wird eine Größe festgelegt, geben die anderen nach.

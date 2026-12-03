@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.14.14
+
+Neuer Kurs 08 „Wirtschafts- und Sozialkunde“ (AP2): Alle 91 WiSo-Aufgaben verweisen jetzt auf den passenden Kursabschnitt. Dabei auf aktuelles Recht gebracht: Die Jugend- und Auszubildendenvertretung (JAV) gilt seit 2021 für Auszubildende jeden Alters, die Allgemeinverbindlicherklärung eines Tarifvertrags braucht einen gemeinsamen Antrag beider Tarifparteien, bei der GmbH-Gründung gilt die Mindesteinzahlung nach § 7 GmbHG und die Offenlegung im Unternehmensregister, das Berichtsheft sieht der Betrieb nach § 14 BBiG durch, die Bindefrist bei E-Mail ist kürzer als beim Brief; Will-Skill-Raster, Management by Delegation (Aufgabe, Kompetenz und Verantwortung) und Eisenhower-Prinzip einheitlich formuliert.
+
 ## v2.14.13
 
 Aufgaben und Erklärungen mit dem Kurs in Einklang gebracht: Eskalation im Support (Grund ist das Spezialwissen, nicht das Zeitfenster), WLAN-Reichweite im Gebäude, Cat 6 (höhere Frequenz statt „Schirmung“), Datenschutz-Folgenabschätzung als eigene Pflicht nach Art. 35 DSGVO statt Maßnahme nach Art. 32, Servicevertrag mit SLA in sich stimmig, SLA-Zuordnung „Kennzahlen (und ggf. Pönalen)“, KI im Support nur nach Datenminimierung und mit Auftragsverarbeitungsvertrag extern, Verweis der Einführungsaufgabe auf den passenden Kursabschnitt; Bewertungsbegriffe der Wartungsvertrag-Aufgabe an die Kursinhalte angepasst.

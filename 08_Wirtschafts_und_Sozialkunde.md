@@ -1294,8 +1294,8 @@ Das **Will-Skill-Raster** (Reifegrad) kreuzt **Können (Skill, Kompetenz)** und 
 | hoch | niedrig | liefert nur noch, was beauftragt wird | **motivieren**, z. B. über **Zielvereinbarung** (Management by Objectives), Ursachen klären |
 | hoch | hoch | übernimmt von sich aus Verantwortung | **delegieren** (Management by Delegation) |
 
-⚠️ **Wortfalle Anleiten:** Im Raster steht anleiten für *will, kann noch nicht* (Qualifizieren). Das **enge Anleiten mit Kontrolle**
-für *kann nicht, will nicht* ist dagegen das engere Anweisen. Wer nur auf das Wort achtet, ordnet falsch zu.
+⚠️ **Wortfalle Anleiten:** Im Raster steht **anleiten** für *will, kann noch nicht* (Qualifizieren). Für *kann nicht, will nicht*
+heißt es **eng anweisen und kontrollieren**. Wer nur auf das Wort achtet, ordnet falsch zu.
 
 **Merke:** Bei nachlassender Leistung zuerst prüfen, ob das **Können oder das Wollen** fehlt – die Maßnahmen sind gegensätzlich
 (mehr Kontrolle verschlimmert ein Motivationsproblem).
