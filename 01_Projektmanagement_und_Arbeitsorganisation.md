@@ -162,6 +162,20 @@ Zur **Terminplanung** werden folgende Parameter berechnet:
 | Fehler/Risiken | Werden oft erst spät (Testphase) sichtbar | Werden früh sichtbar (jeder Sprint liefert Ergebnis) |
 | Geeignet für | Klare, stabile Anforderungen | Unklare, sich ändernde Anforderungen |
 
+#### Aufgaben je Phase bei einer Softwareeinführung
+
+Ein Einführungsplan ordnet jede Aufgabe einer Phase zu. Beispiel: Werkstattsoftware löst eine bisherige Geräteliste ab.
+
+| Phase | Typische Aufgaben | Typisches Risiko |
+|-------|---|---|
+| Planung | Lastenheft und Pflichtenheft abstimmen; bisherige Geräteliste exportieren und bereinigen; Schulungstermine legen | Unvollständige Anforderungen, Terminverzug |
+| Durchführung | Software installieren; Daten übernehmen; Schnittstellen gegen die vorhandene Inventarliste testen; Anwender schulen | Fehlerhafte Altdaten, Leistungsprobleme, Widerstand der Anwender |
+| Abschluss | Umstellung; Dokumentation; benannter Ansprechpartner; Retrospektive | Ausfall im Betrieb, Datenverlust |
+
+- **Sicherung der Altdaten VOR der Umstellung:** Sie ist die Rückfallebene. Steht sie erst danach, schützt sie nicht in dem Moment, für den sie gedacht ist.
+- **Schulung bleibt nötig, auch bei ähnlicher Oberfläche:** Die Abläufe dahinter ändern sich, nicht die Knöpfe.
+- **Jede Phase endet mit einem Meilenstein und einem Test,** bevor die nächste beginnt.
+
 ### Phasen der Teambildung (Tuckman-Modell)
 
 1. **Forming (Orientierungsphase)**: Team bildet sich, Rollenklärung, höflich-distanziert
