@@ -16,8 +16,8 @@ naechsten Griff. Verbrauch: die `[limits]`-Zeilen des Plugin-Hooks (seit 12.10. 
 
 ## 2. Stand (aus START_PROMPT.md gezogen)
 
-**APP_VERSION 2.14.14 · app-sw ap1-app-2.14.14 · Pool 1451 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
-**LIVE beim Lerner: v2.14.14 · committet auf main: v2.14.14 · PUSH DURCH**
+**APP_VERSION 2.14.15 · app-sw ap1-app-2.14.15 · Pool 1451 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
+**LIVE beim Lerner: v2.14.15 · committet auf main: v2.14.15 · PUSH DURCH**
 
 ## 3. Naechster Griff (letzter BUILD_LOG-Eintrag)
 

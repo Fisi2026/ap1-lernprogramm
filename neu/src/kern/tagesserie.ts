@@ -51,6 +51,12 @@ export function passtAP(stand: Lernstand, f: Frage): boolean {
 /** Das statistisch schwaechste Gebiet. Faellt auf "A1" zurueck, wenn es gar
     keine Fragen gibt (wie die alte App). */
 export function schwaechstesGebiet(stand: Lernstand, alle: readonly Frage[]): string {
+  return schwaechstesGebietMitDaten(stand, alle).gebiet;
+}
+
+/** Wie `schwaechstesGebiet`, sagt aber dazu, ob die Wahl auf Daten beruht (`mitDaten`: mindestens ein Gebiet
+    mit genug Antworten). Ohne Daten ist das Gebiet nur der Start (das am wenigsten geuebte) – keine „Schwaeche“. */
+export function schwaechstesGebietMitDaten(stand: Lernstand, alle: readonly Frage[]): { gebiet: string; mitDaten: boolean } {
   const spg = statProGebiet(stand.statistik);
   const vorhanden = new Set<string>();
   for (const f of alle) {
@@ -69,7 +75,7 @@ export function schwaechstesGebiet(stand: Lernstand, alle: readonly Frage[]): st
     const g = (e && e.gesamt) || 0;
     if (least === null || g < least.g) least = { gebiet: code, g };
   }
-  return best ? best.gebiet : least ? least.gebiet : "A1";
+  return { gebiet: best ? best.gebiet : least ? least.gebiet : "A1", mitDaten: best !== null };
 }
 
 /** Effektiver Typ: eine Bildfrage zaehlt als ihr Unter-Typ. */

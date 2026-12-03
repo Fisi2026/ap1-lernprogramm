@@ -62,7 +62,7 @@ export function Startseite({
 
   return (
     <div className="grid min-h-0 auto-rows-max gap-5 overflow-auto p-6">
-      <div className="text-[0.75rem] uppercase tracking-wide text-muted-foreground">Was möchtest du tun?</div>
+      {/* A66: „Was möchtest du tun?“ steht schon als Untertitel im Kopf – hier nicht noch einmal. */}
       <nav aria-label="Kacheln" className="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-3">
         {liste.map((k) => (
           /* N25 P6b: Kachel als shadcn `Button` (Nutzer-Entscheid 21.09.). ghost, weil die Kachel
