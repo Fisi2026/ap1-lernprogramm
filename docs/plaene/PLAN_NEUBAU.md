@@ -586,7 +586,7 @@ Message/Quelle („Unknown (deployment)“) · D1 Time Travel `ap1-meldungen`: F
 * ✅ **B4 – Kennzahlen** (30.11., BUILD_LOG 322, E082: vier Kennzahlen ohne Rollbacks und Nacharbeit, das kuerzt den „Plan B4“ oben; `tools/dora.py` + `--probe` (Waechter 4e18), Workflow `dora.yml` monatlich, Job-Summary + Issue)**:** DORA monatlich aus `gh` – Skript + Bericht.
 * ✅ **B5 – CI schneller** (= N51 A2, erledigt 12.10., BUILD_LOG 149; Stand 27.11. BUILD_LOG 302)**:** `check.sh` in parallele Jobs (Ziel < 3 min statt ~5), Ausgabe und Urteil gleich.
 
-### N43 — Code-Qualitaet messbar machen (E67, E71) · offen
+### N43 — Code-Qualitaet messbar machen (E67, E71) · offen nur M1 (Aufgabe A70; M2–M4 erledigt, gemessen 03.12.2026)
 Messung 09.10. (Kopie von `fa3252a`): jscpd 0,7 % · Komplexitaet > 20: 5 Funktionen (`validierung.ts` 140, `api.ts bearbeite` 49, `testhilfe/verderben.ts` 27,
 `rechner.ts zerlege` 24, `Karteikarte` 21) · 46 Funktionen > 50 Zeilen · knip: 4 Dateien, 34 Exporte, 34 Typen, 1 unbenutztes, 1 nicht gelistetes Paket ·
 Zweige 87,8 % · Mutation nie gemessen · `tools/` ~133 Dateien (py 47, js 33, sh 53, ~17 600 Zeilen) ungeprueft.
@@ -598,13 +598,13 @@ ruff 0, shellcheck 0, JS-Werkzeuge typgeprueft.
 * ✅ **M3 – Mutation (E71):** Stryker 10 + vitest-runner nur fuer `kern/` + `server/`; Zeitplan-Job naechtlich und vor jedem Release, Issue wenn der Wert sinkt. ✅ Wert 92,62 % kern+server (18.10., Archiv), `break` 88 -> 91 (Nutzer-Entscheid 28.11., BUILD_LOG 319: auswahl.ts 100 %, generatoren.ts 95,0 %, hochgerechnet ≈ 93,4 %) · 27.11. gebaut, ERSTER LAUF OFFEN (Zeitplan laeuft erst auf main; BUILD_LOG 303): `.github/workflows/mutation.yml` (naechtlich + von Hand, inkrementelle Datei im Actions-Cache, EIN Issue „Mutationstest unter Schwelle“), Urteil `tools/stryker_wert.js` (`--probe` 6/6).
 * **M4 – Werkzeuge:** ruff (Python), shellcheck (sh), `// @ts-check` + tsc fuer `tools/*.js`; erst messen, Ratsche auf Ist. ✅ 13.10. (BUILD_LOG 152): ruff/shellcheck seit M1 in der Ratsche; tsc ueber `tools/tsconfig.tools.json` (checkJs, alle 34 JS-Dateien) – `tsc_tools` 23, `tsc_tools_streng` 789, Probe + Stumm bei TS5xxx/TS6xxx.
 
-### N44 — App-Code auf 10 · offen
+### N44 — App-Code auf 10 · offen (Aufgabe A71; C1 trotz ✅ nicht erreicht – gemessen 03.12.2026, BUILD_LOG 364)
 * ✅ **C1** (Ziel erreicht, gemessen 26.11.: `tools/qualitaet_ratsche.json` lizard CCN>15 = 0, CCN>20 = 0; BUILD_LOG 301) die fuenf komplexen Funktionen zerlegen (`api.ts` als Pfad-Tabelle, `validierung.ts` aus dem Schema ableiten statt von Hand) – Schnappschuss unveraendert.
 * ✅ **C2** knip auf 0 – erledigt 14.10. (BUILD_LOG 171): 76 → 0, `neu/knip.jsonc` (sw-Einstiege, Ausnahmeliste components/ui), 7 tote Symbole geloescht · **C3** TS-Schalter `exactOptionalPropertyTypes`, `noImplicitReturns`, `noImplicitOverride`, `noPropertyAccessFromIndexSignature` (je Schalter messen,
   dann an) ✅ 10.10. (BUILD_LOG 118, 120): drei Schalter an, `noPropertyAccessFromIndexSignature` verworfen (Nutzer-Entscheid: reiner Schreibstil, 477 Stellen) · ✅ **C4** oxlint-Kategorien + `jsx-a11y` + `import/no-cycle` – erledigt 14.10. (BUILD_LOG 172): correctness + suspicious + perf als Fehler, jsx-a11y und import an, 120 Befunde → 0 (10 begruendete Ausnahmen); pedantic: 9 Fehler-Regeln an, `prefer-nullish-coalescing` an (ignorePrimitives), `no-unsafe-*` als Ratsche `no_unsafe` 340 (BUILD_LOG 173); 27.11. 338 → 3 (BUILD_LOG 303, Nutzer-Entscheid): `kern/validierung.ts` begruendet ausgenommen (`Roh = any`, Wurf-Meldungen im Gleichheitstest) · ✅ **C5** Mutations-Luecken schliessen (18.10., BUILD_LOG-Archiv: alle Dateien ≥ 80 %; Zweige 94,26 % am 27.11.) · ~~**C6** ND2 Admin-Schluessel nur `sessionStorage`~~ – gestrichen (Nutzer-Entscheid 09.10.: ND2 bleibt).
 * **Release** nach C1–C6 (vorher fragen).
 
-### N45 — Werkzeuge auf 10 (E67) · offen
+### N45 — Werkzeuge auf 10 (E67) · ✅ erledigt (gemessen 03.12.2026, BUILD_LOG 364: shellcheck 0, ruff 0, ruff_s 0, tsc_tools 0; Rest zur Ansicht: `konsolidiere.py` 4 ruff-Funde ausserhalb `tools/`, `tests/*.js` nicht typgeprueft)
 * ✅ **W1** shellcheck 0 · ✅ **W2** ruff 0 (beide erreicht, gemessen 26.11.: Ratsche shellcheck 0, ruff 0, ruff_s 0; BUILD_LOG 301) – ⚠️ **erweitert 12.10. (BUILD_LOG 146):** zusaetzlich die Sicherheitsgruppe `S` (flake8-bandit).
   Gemessen auf einer Kopie von `75f8a3b` (ruff 0.16.8, `ruff check tools --select S`): 41 Funde – S108 12 (`/tmp` fest),
   S607 7 + S603 6 (subprocess), S110 5 + S112 2 (`except: pass/continue`), S101 4, S324 4 (sha1/md5), S602 1 (`shell=True`,
@@ -624,7 +624,7 @@ ruff 0, shellcheck 0, JS-Werkzeuge typgeprueft.
   Fehlerklasse ueber alle `bild`-Fragen pruefen.
 * **Danach:** Meldungen 2–5 auf erledigt (`wrangler d1 execute … --remote`, oder in der App), Release-Bump vorher erfragen.
 
-### N48 — Grobe Pruefung aller Fragen in der App (nach N47) · offen
+### N48 — Grobe Pruefung aller Fragen in der App (nach N47) · ✅ erledigt (gemessen 03.12.2026, BUILD_LOG 364: P1 1451 Fragen 0 falsch gewertet, P4 `n48p4.js` 0 Befunde, P5 per Nutzer-Entscheid 11.10. von Hand, BUILD_LOG 136/141/220/224)
 Anlass: N47 zeigte zwei Fehlerklassen, die kein Waechter sah. Gemessen 10.10.: 21 Fragetypen (mc 352, dropdown 108,
 zuordnung 104, mehrfach 80, freitext 66, erklaeren 57, hotspot 39, bild 29, rechenassistent 29, …); `eingabe.test.tsx`
 bedient jeden Typ nur RICHTIG und nur einmal; `bewertung.gleichheit` vergleicht mit der alten App. **Falsche Antworten
@@ -649,7 +649,7 @@ Reihenfolge laut Nutzer: N47 → N48 → Inhaltsrunde 1.
 **Nutzer-Entscheid 10.10. abends:** eindeutige Fehler einzelner Fragen beseitigt der Chat selbst (Rest als Befundliste);
 wirken sie beim Lerner: eigener Sprung 2.3.4 + Push nach gruenem `check.sh`.
 
-### N49 — Arbeitsablauf schlanker und sicherer (Nutzer-Entscheid 10.10., BUILD_LOG 123) · offen
+### N49 — Arbeitsablauf schlanker und sicherer (Nutzer-Entscheid 10.10., BUILD_LOG 123) · ✅ erledigt (gemessen 03.12.2026, BUILD_LOG 364: W1 Kern 178/200, W2 Push-Sperre, W3 `entscheide/` E001–E093)
 Recherche 10.10.: Claude-Code-Doku „How Claude remembers your project" (Anweisungsdatei unter 200 Zeilen, laengere
 „reduce adherence"; Ablaeufe in Skills, Teilbereiche in Regeln, die nur bei Bedarf laden; Anweisungen sind Kontext,
 Erzwingen per Hook) · Anthropic „Effective context engineering" („smallest possible set of high-signal tokens";
@@ -668,7 +668,7 @@ Skill fisi-lernapp 177; Pool-Arbeit liest START_PROMPT + LEHREN ganz (~60 KB).
 * ✅ **W3 erledigt 11.10. (BUILD_LOG 143): `entscheide/`, E072–E074, Waechter 4g2 (`tools/entscheide.py`).** **W3 Entscheidungen als ADR.** Neue Entscheide als `entscheide/E072-<titel>.md` (Kontext, Entscheid, Folgen, Status);
   die Tabelle E1–E71 in PLAN_NEUBAU bleibt als Verzeichnis, wird nicht umgeschrieben. Waechter: jede E-Nummer genau einmal.
 
-### N51 — Arbeitsweg schneller und billiger (Nutzer-Entscheid 11.10.2026, E075, BUILD_LOG 144) · offen, VOR N43
+### N51 — Arbeitsweg schneller und billiger (Nutzer-Entscheid 11.10.2026, E075, BUILD_LOG 144) · ✅ erledigt (gemessen 03.12.2026, BUILD_LOG 364: A1–A8 umgesetzt, A4/A6 in anderer Form – BUILD_LOG 145–150, E077)
 Anlass: Auswertung 11.10. – 10 volle `check.sh`-Laeufe, davon 4 rot an vorher Erkennbarem; 4 von 8 Doku-Pruefungen umsonst
 (3x `EINSTIEG.md` veraltet); ~70 Bruecken-Aufrufe nur zum Warten; `n48p4.js` 4x ueber 300 Fragen, 2x wegen eigener Fehlalarme;
 `wache.py` ohne eine Ablesung; gestern 2x Fremd-Rot `eingabe.test.tsx` durch Pool-Zuwachs. Zahlen gezaehlt, nicht gemessen.
@@ -689,7 +689,7 @@ Anlass: Auswertung 11.10. – 10 volle `check.sh`-Laeufe, davon 4 rot an vorher 
 * ✅ **A7 Stichprobe fest:** (11.10., BUILD_LOG 145) `eingabe.test.tsx` mit fester ID-Liste je Typ statt „25 aus n“ – Pool-Zuwachs aendert sie nicht mehr.
 * ✅ **A8 zwei Lehren** in `regeln/bruecke.md` (11.10., BUILD_LOG 144): `chr(92)` in Python-Befehlen; Release-Dateien ueber `gh api`.
 
-### N50 — Fragenqualitaet ohne grosse Lerner-Stichprobe (Nutzer-Entscheid 10.10.) · offen, nach N48
+### N50 — Fragenqualitaet ohne grosse Lerner-Stichprobe (Nutzer-Entscheid 10.10.) · offen (Aufgabe A72)
 Recherche 10.10.: klassische Item-Analyse (Schwierigkeit, Trennschaerfe ab 0,3, Distraktoren) braucht viele Lerner – alle
 Meldungen kommen von EINEM Geraet, darum vorerst nicht anwendbar. Tragfaehig ohne Stichprobe:
 * **Q1 Regelbasierte Item-Writing-Flaws** (Moore u. a. 2023, arXiv 2307.08161: Regeln 90,9 % Uebereinstimmung mit Menschen,
@@ -699,7 +699,7 @@ Meldungen kommen von EINEM Geraet, darum vorerst nicht anwendbar. Tragfaehig ohn
 * **Q2 Problemfragen aus dem eigenen Lernstand** (Muster Anki-„Leech": 8 Fehlversuche, Warnung je 4 weitere): Fragen mit
   wiederholten Fehlern als Pruefliste – Ursache Frage (unklar, falsch) oder Stoff? Schwelle vorher am Lernstand messen.
 * **Q3 Item-Analyse** erst, wenn mehrere Lerner Daten liefern; bis dahin nur Notiz.
-### N46 — Abschluss · offen
+### N46 — Abschluss · offen (Aufgabe A73)
 Neupruefung nach demselben Rahmen (OWASP Top 10:2025, ASVS 5.0, Scorecard, WCAG 2.2, Ziel-Kennzahlen N43) mit einem Opus-Gegenpruef-Agenten; Release.
 
 **Agenten fuer N40–N46 (Skill `fisi:agenten-orchestrierung`):** vor N40–N43 je EIN Haiku-Agent (nur lesen) fuer aktuelle Befehle/Einstellungen, ≤ 15 Zeilen
