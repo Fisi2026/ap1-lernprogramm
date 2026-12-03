@@ -184,9 +184,9 @@ und „Semgrep“; nur Squash. Ein direkter Push auf main scheitert („required
      diesen Satz kein Arbeitsschritt. Der Hook erinnert in jedem Prompt daran (`[regeln]`-Zeile).
   1. Der Orchestrator zerlegt jede Etappe in unabhängige Teile mit getrennten Dateien (z. B. Pool-Änderungen ↔
      Kursdatei/Spickzettel ↔ Werkzeug/Doku).
-  2. Er startet jeden abtrennbaren Teil SOFORT als eigene Sitzung: `start_session` mit `initiation: user_asked`,
-     `context: fresh`, `use_worktree: true`, vollständiger Brief (Dateien, Ziel, „fertig“ = …, nur eigener Zweig, kein Push,
-     Orchestrator-Regel + Orchestrator-ID).
+  2. Er startet jeden abtrennbaren Teil SOFORT als eigene Sitzung: `create_session` (MCP `claude-code-remote`; `prompt` =
+     vollständiger Brief: Dateien, Ziel, „fertig“ = …, nur eigener Zweig, Orchestrator-Regel + Orchestrator-ID; `title`, `tags`).
+     Nachrichten an laufende Sitzungen: `send_message`.
   3. Eine Leitung (der Orchestrator oder ein von ihm benannter Unterchat) übernimmt die Zweige per `git cherry-pick -n`
      und fährt EIN volles `check.sh`, EINEN Commit über `gitc.sh`, EINEN Push.
   4. Gemeinsame Dateien (`BUILD_LOG.md`, `aufgaben.json`, `pool/*.json`) schreibt nur die Leitung.
@@ -196,16 +196,25 @@ und „Semgrep“; nur Squash. Ein direkter Push auf main scheitert („required
 - **Orchestrator – nur er startet Sitzungen (Nutzer-Entscheid 01.12.2026, Wortlaut `regeln/git.md`):**
   1. Orchestrator ist die Sitzung, mit der der Nutzer spricht. Nur sie startet Sitzungen, teilt die Arbeit auf und stimmt
      die Zweige ab.
-  2. Ein Unterchat (jede Sitzung, die ein Brief gestartet hat) ruft NIE `start_session` oder `hand_off_to_session` auf –
+  2. Ein Unterchat (jede Sitzung, die ein Brief gestartet hat) ruft NIE `create_session` (früher `start_session`) oder `hand_off_to_session` auf –
      auch nicht an der Kontext-Schwelle, nicht für Parallelteile, nicht für Folgearbeit. Stattdessen: Übergabe-Notiz in den
-     gemeinsamen Notizordner, eine Meldung per `SendMessage` an die Orchestrator-ID, Zug beenden. Unterchats schreiben
+     gemeinsamen Notizordner, eine Meldung per `send_message` an die Orchestrator-ID, Zug beenden. Unterchats schreiben
      einander nicht; alles läuft über den Orchestrator.
   3. Jeder Brief enthält diese Regel und die Orchestrator-ID (`local_…`).
   4. Einzige Ausnahme: Erreicht der Orchestrator selbst die Schwelle, übergibt er die Rolle an EINE neue
      Orchestrator-Sitzung (Brief mit allen laufenden Unterchats, deren IDs und Zweigen) und meldet den Unterchats die neue ID.
   5. **Archivieren:** Der Orchestrator archiviert jede fertige Unter-Sitzung (PR gemergt, Zweig übernommen oder sauber
-     übergeben) sofort mit `archive_session`. Die App-Einstellung „Auto-Archiv bei PR-Schluss“ ist seit 01.12.2026 an
+     übergeben) sofort mit `archive_session` (`claude-code-remote`). Die App-Einstellung „Auto-Archiv bei PR-Schluss“ ist seit 01.12.2026 an
      und ersetzt das nicht (Sitzungen ohne eigenen PR bleiben sonst liegen).
+  6. **Release/Version-Bump (Nutzer-Entscheid 02.12.2026, `regeln/git.md`, BUILD_LOG 353):** den Bump (`release.sh`) fährt nur die
+     Sitzung, mit der der Nutzer spricht – der Auto-Modus einer Unter-Sitzung lehnt ihn trotz zitierter Freigabe ab. Briefe planen
+     ihn nicht ein; die Unter-Sitzung meldet „bereit für Release“. Die Kursdateien `01`–`08` liegen nicht im App-Bündel: Release
+     nur bei Änderung an `pool/` oder `99_Spickzettel.md`.
+  7. **Unter-Sitzung einrichten (gemessen 02./03.12.2026):** `npm ci` in Wurzel, `neu/` und `.tooling/`,
+     `pip install -r tools/requirements-werkzeuge.txt`; `check.sh` als `env -u CLAUDECODE -u AI_AGENT bash check.sh`;
+     `git config user.email 304312238+Fisi2026@users.noreply.github.com` und `user.name Fisi2026` (sonst Wächter 4e14 rot).
+  8. **Push-Fallback:** wird der Push der Unter-Sitzung abgelehnt, schickt sie `git format-patch origin/main --stdout` per
+     `send_message` an den Orchestrator (der Transport maskiert `>`/`<` als `&gt;`/`&lt;` – vor `git am` zurückwandeln).
 
 - Nur `*.md` / `tools/plugin/` geändert: Schritte 2–8 in EINEM Lauf –
   `bash tools/hinter.sh dc 'bash tools/doku_commit.sh _to_delete/helfer/<msg>.txt <pfade>'`, dann `bash tools/warte.sh dc 45`
@@ -256,10 +265,10 @@ vorher/nachher (`[limits]`-Zeilen) – damit wird „billiger“ gemessen statt 
 ## Übergabe an einen neuen Chat – NUR auf Zuruf (Nutzer-Entscheid 14.10., BUILD_LOG 179)
 
 Nur wenn der Nutzer es in diesem Chat verlangt („Übergabe“, „neuer Chat“, „übergib“). Nie von selbst, auch nicht an einer
-Kontext-Schwelle (dort nur vorschlagen). **Jeder Brief an eine Folgesitzung (Übergabe, `start_session`, Aufgabe) trägt die
+Kontext-Schwelle (dort nur vorschlagen). **Jeder Brief an eine Folgesitzung (Übergabe, `create_session`, Aufgabe) trägt die
 Regeln „Parallel arbeiten = Standard“ und „Orchestrator“ (Abschnitt „Prüfen, committen, pushen“) mit.**
-⛔ **Ein Unterchat übergibt nie selbst** (kein `start_session`, kein `hand_off_to_session`, keine geplante Aufgabe): an der
-Schwelle schreibt er eine Übergabe-Notiz in den gemeinsamen Notizordner, meldet sich per `SendMessage` beim Orchestrator
+⛔ **Ein Unterchat übergibt nie selbst** (kein `create_session`, kein `hand_off_to_session`, keine geplante Aufgabe): an der
+Schwelle schreibt er eine Übergabe-Notiz in den gemeinsamen Notizordner, meldet sich per `send_message` beim Orchestrator
 und beendet den Zug; der Orchestrator entscheidet, wer weitermacht. Was folgt, gilt nur für den Orchestrator. Der neue Chat ist eine geplante Aufgabe, die eine frische Sitzung startet und so
 weitermacht, als hätte der Nutzer sie geöffnet und „weiter“ geschrieben.
 ⚠️ Die Übergabe-Sitzung hat **kein Repo** (geplante Aufgaben bekommen keins, `add_repo` fehlt dort – gemessen 17.10.) und
