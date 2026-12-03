@@ -54,7 +54,14 @@ const schritt = (v: number) => (v >= ENG ? 1 : SCHRITT)
    Skill gebrochen wurden (Hauptsitzung begann eine teilbare Etappe seriell; Rueckfragen ohne gemessene Empfehlung). Darum steht
    die Erinnerung hier: jeder Nutzer-Prompt traegt sie, in jeder Sitzung beider Konten. Nur prompt.submit (nicht tool.call),
    damit sie je Runde EINMAL kostet (~60 Tokens). Kurz halten - Wortlaut der Regeln: Skill fisi-lernapp. */
-export const REGELN = '[regeln] Vor dem 1. Schritt jeder Etappe zerlegen: Teile als Worktree-Sitzung (nur Orchestrator) oder in 1 Satz sagen, warum nicht teilbar · Rueckfrage mit Optionen nur nach Messung, (Empfohlen)-Option zuerst mit Beleg'
+export const REGELN = '[regeln] Vor 1. Schritt jeder Etappe zerlegen: Teile als Worktree-Sitzung (nur Orchestrator) oder in 1 Satz sagen, warum nicht teilbar · Rueckfrage mit Optionen nur nach Messung, (Empfohlen)-Option zuerst mit Beleg · 30 % Kontext: selbst übergeben'
+/* 03.12.2026 (Plugin 1.3.24, BUILD_LOG 367): absolute Uebergabe-Schwelle. Nutzer-Regel 25.11.2026 (Memory
+   uebergabe-bei-30-prozent): bei 30 % Kontext selbst in einer neuen Sitzung weitermachen, nicht vorschlagen. Gemessen 03.12.:
+   die Stufen Start+k sind relativ - nach einer Uebergabe/Wiederaufnahme (Start 267k, „unsicher") kam die erste Warnung erst
+   bei ~42 %, die Leitung lief ueber 30 % ohne zu uebergeben. Darum ab UEBERGABE_PROZENT JEDE [limits]-Zeile mit Praefix. */
+export const UEBERGABE_PROZENT = 30
+export const UEBERGABE = '⛔ ÜBERGABE FÄLLIG (Kontext ≥30 %): laufenden Schritt sichern, SELBST übergeben - Leitung: neue Leit-Sitzung starten (start_session, Brief mit laufenden Unterchats + IDs), Unterchat: Notiz + SendMessage an die Leitung - nicht vorschlagen, nicht fragen.'
+const UEBERGEBEN = 'selbst uebergeben (Leitung: neue Leit-Sitzung starten; Unterchat: Notiz + SendMessage an die Leitung) - nicht vorschlagen'
 const SICHERN = 'sichern (BUILD_LOG-Eintrag mit „Damit offen: …", Entscheide in entscheide/, voller check.sh, nur bei Gruen Commit + Push, dann dem Nutzer Stand und naechsten Griff melden)'
 
 let letzte: SessionUsage | undefined
@@ -97,9 +104,10 @@ const sichere = async ($: Hof) => {
   const s: Sitzung = { startK, ueber: [...ueber], unsicher, offen }
   await $.store.set(schluessel, s).catch(() => undefined)
 }
+const faellig = (u: SessionUsage) => (u.context.percent ?? 0) >= UEBERGABE_PROZENT
 const zeile = (u: SessionUsage) => {
   const c = u.context, h5 = fenster(u, 'five_hour'), t7 = fenster(u, 'seven_day')
-  return [
+  return (faellig(u) ? UEBERGABE + ' ' : '') + [
     `Kontext ${c.percent ?? '?'}%` + (c.tokens ? ` (${Math.round(c.tokens / 1000)}k/${Math.round(c.window / 1000)}k, Start+${Math.round(c.tokens / 1000) - (startK ?? Math.round(c.tokens / 1000))}k${unsicher ? ', Start unsicher' : ''})` : ''),
     h5 ? `5h ${h5.percentUsed}%${zeit(h5.resetsAt)}` : '5h ?',
     t7 ? `7T ${t7.percentUsed}%${zeit(t7.resetsAt)}` : '7T ?',
@@ -119,9 +127,14 @@ const pruefe = (u: SessionUsage): boolean => {
       if (k - (startK ?? k) < s || ueber.has('K' + s)) return
       ueber.add('K' + s)
       neu = true
-      const was = i === 2 ? `JETZT ${SICHERN}, dann den Chatwechsel vorschlagen.` : i === 1 ? `Keine neue Etappe beginnen: laufende abschliessen, ${SICHERN}, Chatwechsel vorschlagen.` : 'Nach der laufenden Etappe (Commit + Push) den Chatwechsel vorschlagen.'
+      const was = i === 2 ? `JETZT ${SICHERN}, dann ${UEBERGEBEN}.` : i === 1 ? `Keine neue Etappe beginnen: laufende abschliessen, ${SICHERN}, ${UEBERGEBEN}.` : `Nach der laufenden Etappe (Commit + Push) ${UEBERGEBEN}.`
       offen.push(`[limits] SCHWELLE Kontext Start+${s}k erreicht (jetzt ${k}k, Start ${startK}k) - dem Nutzer die Werte zeigen. ${was}`)
     })
+  }
+  if (faellig(u) && !ueber.has('P' + UEBERGABE_PROZENT)) {
+    ueber.add('P' + UEBERGABE_PROZENT)
+    neu = true
+    offen.push(`[limits] SCHWELLE Kontext ${u.context.percent}% (>= ${UEBERGABE_PROZENT} %) - dem Nutzer die Werte zeigen. JETZT ${SICHERN}, dann ${UEBERGEBEN}.`)
   }
   const w = werte(u)
   for (const [name, stufen] of Object.entries(SCHWELLEN)) {

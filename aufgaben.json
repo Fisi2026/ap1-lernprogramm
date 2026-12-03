@@ -87,7 +87,7 @@
   },
   {
    "id": "A52",
-   "titel": "Plugin fisi 1.3.23 in web.de installieren (gmail/Desktop installiert 03.12., sha1 268d708f/6a73024f = SOLL, BUILD_LOG 363; installiert.txt: web.de 1.3.19) – Prüfsummen messen, `tools/plugin/installiert.txt` nachziehen",
+   "titel": "Plugin fisi 1.3.24 (absolute Übergabe-Schwelle 30 %, BUILD_LOG 367) in gmail UND web.de installieren (nach Merge `bash tools/werkzeug_release.sh` + `--pruefe`, .plugin per SendUserFile) – Prüfsummen messen, `tools/plugin/installiert.txt` nachziehen",
    "status": "offen",
    "beleg": "BUILD_LOG 348, 358, 362"
   },
@@ -436,14 +436,26 @@
   {
    "id": "A74",
    "titel": "N44 Rest: Mutation `gekonnt.ts` 77,6 % / `glossartip.ts` 78,6 % heben (Stryker, Schwelle 91 %), `startseite.ts` 79,7 % / `verbuchen.ts` 88,0 % nachsehen; 36 Funktionen über 50 Zeilen sichten",
-   "status": "offen",
-   "beleg": "BUILD_LOG 366"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 367: Mutation (Stryker, voller Testsatz, Messung in Kopie) gekonnt.ts 82,09→98,51 %, glossartip.ts 92,86→97,62 %, verbuchen.ts 88,03→96,58 %, startseite.ts 96,08 % (nichts zu tun); Überlebende statisch/äquivalent, Handgegenprobe; nur Tests. Rest „36 Funktionen über 50 Zeilen sichten“ → A76"
   },
   {
    "id": "A75",
    "titel": "N46 Fixes aus `docs/befunde/BEFUNDE_AUDIT_N46.md` (je Punkt Nutzer-Entscheid): mittel N46-1 CLOUDFLARE_API_TOKEN nur am Deploy-Schritt statt am ganzen Job (ci.yml), N46-2 sichtbarer Fokus an Hotspot-Zonen (Hotspot.tsx, WCAG 2.4.7) · niedrig N46-3 TLS 1.0/1.1 abschalten, N46-4 HTTP umleiten, N46-5 HSTS/Referrer-Policy an der API, N46-6 Fristen für Abhängigkeits-Lücken, N46-7 ws über wrangler, N46-8 Sicherheitsereignisse protokollieren, N46-9 Tagesgrenze je Absender · Hinweise N46-10…20 (u. a. axe 14+2 einstufen, Fokus beim Bereichswechsel, Seitentitel, Scorecard 7,2)",
    "status": "offen",
    "beleg": "BUILD_LOG 366"
+  },
+  {
+   "id": "A76",
+   "titel": "N44 Rest: 36 Funktionen über 50 Zeilen sichten (oxlint-Ratsche ox_zeilen_ueber_50 = 36), je Funktion zerlegen oder begründet lassen",
+   "status": "offen",
+   "beleg": "BUILD_LOG 367"
+  },
+  {
+   "id": "A77",
+   "titel": "Hook limits.ts: absolute Übergabe-Schwelle 30 % Kontext (Präfix „⛔ ÜBERGABE FÄLLIG“ an jeder [limits]-Zeile), [regeln]-Zeile + Skill fisi-lernapp an Nutzer-Regel 25.11. angeglichen, Plugin 1.3.24",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 367: limits_probe 33 Fälle (J: 29 % ohne, 30 % mit Präfix, Start 267k unsicher; Sabotage Schwelle 101 → 3 rot)"
   }
  ]
 }
