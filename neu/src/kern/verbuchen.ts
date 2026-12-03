@@ -52,6 +52,37 @@ export interface VerbuchOptionen {
   keinFehlerDeck?: boolean;
 }
 
+/** Zaehlt eine Antwort unter `schluessel` (Modul oder Feinthema). */
+function zaehle(statistik: Lernstand["statistik"], schluessel: string, korrekt: boolean): void {
+  const e = (statistik[schluessel] ??= { richtig: 0, gesamt: 0 });
+  e.gesamt++;
+  if (korrekt) e.richtig++;
+}
+
+/* --- Fehler-Deck ---
+   ⚠️ M09 bekommt ein Erstintervall von 0 Tagen: eine falsch beantwortete Frage
+      der Klausurvorbereitung ist SOFORT wieder faellig und kommt noch in
+      derselben Sitzung zurueck. Wer am Vorabend einer Klausur uebt, bekaeme
+      seine Fehler sonst erst am Pruefungsmorgen wieder vorgelegt. */
+function bucheDeck(
+  deck: Lernstand["fehlerDeck"],
+  frage: VerbuchbareFrage,
+  korrekt: boolean,
+  jetzt: number,
+  keinFehlerDeck: boolean | undefined,
+): void {
+  const fdTage = istUnterricht(frage)
+    ? CONFIG.fdTageFehlerUnterricht
+    : undefined;
+
+  if (deck[frage.id]) {
+    if (korrekt) fdOnCorrect(deck, frage.id, jetzt);
+    else fdOnWrong(deck, frage.id, jetzt, fdTage);
+  } else if (!korrekt && !keinFehlerDeck) {
+    fdOnWrong(deck, frage.id, jetzt, fdTage);
+  }
+}
+
 /** Bucht eine beantwortete Frage und liefert den NEUEN Stand.
 
     ⛔ Die Vorlage (`app_verbuchen.js`) aendert den Stand an Ort und Stelle, weil
@@ -69,15 +100,8 @@ export function verbuche(
   const s = jsonKopie(stand);
 
   /* --- Statistik je Modul und je Feinthema --- */
-  const statistik = s.statistik;
-  const modul = (statistik[frage.modul] ??= { richtig: 0, gesamt: 0 });
-  modul.gesamt++;
-  if (korrekt) modul.richtig++;
-
-  const themaSchluessel = "T:" + frage.modul + ":" + frage.thema;
-  const thema = (statistik[themaSchluessel] ??= { richtig: 0, gesamt: 0 });
-  thema.gesamt++;
-  if (korrekt) thema.richtig++;
+  zaehle(s.statistik, frage.modul, korrekt);
+  zaehle(s.statistik, "T:" + frage.modul + ":" + frage.thema, korrekt);
 
   /* --- die letzten 30 Antworten (Adaptivitaet) --- */
   const antworten = s.antworten;
@@ -89,22 +113,7 @@ export function verbuche(
   const tage = s.dailyCounts;
   tage[tag] = (tage[tag] || 0) + 1;
 
-  /* --- Fehler-Deck ---
-     ⚠️ M09 bekommt ein Erstintervall von 0 Tagen: eine falsch beantwortete Frage
-        der Klausurvorbereitung ist SOFORT wieder faellig und kommt noch in
-        derselben Sitzung zurueck. Wer am Vorabend einer Klausur uebt, bekaeme
-        seine Fehler sonst erst am Pruefungsmorgen wieder vorgelegt. */
-  const fdTage = istUnterricht(frage)
-    ? CONFIG.fdTageFehlerUnterricht
-    : undefined;
-  const deck = s.fehlerDeck;
-
-  if (deck[frage.id]) {
-    if (korrekt) fdOnCorrect(deck, frage.id, jetzt);
-    else fdOnWrong(deck, frage.id, jetzt, fdTage);
-  } else if (!korrekt && !opt.keinFehlerDeck) {
-    fdOnWrong(deck, frage.id, jetzt, fdTage);
-  }
+  bucheDeck(s.fehlerDeck, frage, korrekt, jetzt, opt.keinFehlerDeck);
 
   /* --- adaptive Stufe JE THEMA ---
      Nur im Automatik-Modus; "manuell" bleibt Uebersteuerung durch den Lerner.

@@ -29,29 +29,39 @@ export interface Kachel {
   hero?: boolean;
 }
 
+/** Zahl der markierten Fragen. Ohne Pool zaehlen alle Kennungen, mit Pool nur die, die es noch gibt. */
+function markiertZahl(stand: Lernstand, alle: readonly Frage[] | null): number {
+  if (!alle) return Object.keys(stand.markiert).length;
+  const byId: Record<string, Frage> = {};
+  for (const f of alle) byId[f.id] = f;
+  return markierteIds(stand, (id) => byId[id]).length;
+}
+
+function serienKachel(stand: Lernstand, alle: readonly Frage[] | null, jetzt: number): Kachel {
+  const heuteSerie = serieHeuteErledigt(stand, jetzt);
+  const sg = alle ? schwaechstesGebietMitDaten(stand, alle) : null;
+  const gebiet = sg?.mitDaten ? gebietName(sg.gebiet) : null;
+  /* A66: ohne Daten keine Schwaeche behaupten – dann nur „gemischte Fragen“ (das Gebiet waehlt die Serie trotzdem). */
+  const ohneDaten = sg !== null && !sg.mitDaten;
+  return {
+    ziel: "serie", titel: ohneDaten ? "Tagesserie: 5 Fragen zum Start" : "Tagesserie: schwächstes Gebiet",
+    sub: (ohneDaten ? "5 Fragen zum Einstieg – sobald Daten da sind, zielt die Serie auf deine größte Schwäche."
+      : (gebiet ? `${gebiet} – 5` : "5") + " Fragen gegen deine größte Schwäche.") + (heuteSerie ? " Heute schon absolviert." : ""),
+    ...(heuteSerie ? {} : { badge: "heute offen" }),
+  };
+}
+
 /** Die Kacheln in der Reihenfolge der alten App (ohne Unterricht).
     N38 P1 (E63): `alle === null` heisst „Pool noch nicht da" – dann steht nur, was ohne ihn stimmt:
     kein Gebietsname in der Tagesserie, die Markiert-Kachel ohne Zahl (ob die IDs noch im Pool
     stehen, weiss erst der Pool). ⛔ Nicht mit `[]` rufen: das waere ein leerer Pool, kein fehlender. */
 export function kacheln(stand: Lernstand, alle: readonly Frage[] | null, jetzt: number): Kachel[] {
   const k = kennzahlen(stand, jetzt);
-  const byId: Record<string, Frage> = {};
-  for (const f of alle ?? []) byId[f.id] = f;
-  const markiert = alle ? markierteIds(stand, (id) => byId[id]).length : Object.keys(stand.markiert).length;
-  const heuteSerie = serieHeuteErledigt(stand, jetzt);
-  const sg = alle ? schwaechstesGebietMitDaten(stand, alle) : null;
-  const gebiet = sg?.mitDaten ? gebietName(sg.gebiet) : null;
-  /* A66: ohne Daten keine Schwaeche behaupten – dann nur „gemischte Fragen“ (das Gebiet waehlt die Serie trotzdem). */
-  const ohneDaten = sg !== null && !sg.mitDaten;
+  const markiert = markiertZahl(stand, alle);
 
   const liste: Kachel[] = [
     { ziel: "ueben", hero: true, titel: "Üben", sub: "Adaptives Training über alle Themen – mit Fehler-Deck-Einstreuung." },
-    {
-      ziel: "serie", titel: ohneDaten ? "Tagesserie: 5 Fragen zum Start" : "Tagesserie: schwächstes Gebiet",
-      sub: (ohneDaten ? "5 Fragen zum Einstieg – sobald Daten da sind, zielt die Serie auf deine größte Schwäche."
-        : (gebiet ? `${gebiet} – 5` : "5") + " Fragen gegen deine größte Schwäche.") + (heuteSerie ? " Heute schon absolviert." : ""),
-      ...(heuteSerie ? {} : { badge: "heute offen" }),
-    },
+    serienKachel(stand, alle, jetzt),
     ...(markiert > 0
       ? [{ ziel: "markiert" as const, titel: "Markiert ★", sub: "Deine per ★ markierten Fragen gezielt wiederholen.", ...(alle ? { badge: String(markiert) } : {}) }]
       : []),

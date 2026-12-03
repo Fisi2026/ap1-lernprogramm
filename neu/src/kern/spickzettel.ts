@@ -83,11 +83,38 @@ export function teile(zeile: string): Teil[] {
   return raus;
 }
 
+/** Die zusammenhaengenden Zeilen ab `ab`, auf die `muster` passt. */
+function folge(zeilen: readonly string[], ab: number, muster: RegExp): string[] {
+  let i = ab;
+  while (i < zeilen.length && muster.test(zeilen[i]!)) i++;
+  return zeilen.slice(ab, i);
+}
+
+function liste(rohzeilen: readonly string[], muster: RegExp, geordnet: boolean): Block {
+  return { art: "liste", geordnet, punkte: rohzeilen.map((r) => teile(r.replace(muster, ""))) };
+}
+
+function tabelle(rohzeilen: readonly string[]): Block {
+  const zellen = rohzeilen.map((r) =>
+    r.trim().replace(/^\|/, "").replace(/\|\s*$/, "").split("|").map((c) => c.trim()),
+  );
+  /* ⛔ Zeile 2 ist der Trennstrich der Markdown-Tabelle, nicht Inhalt —
+     genau wie `mdTabelle` es haelt (`cells.slice(2)`). */
+  return {
+    art: "tabelle",
+    kopf: (zellen[0] ?? []).map(teile),
+    zeilen: zellen.slice(2).map((r) => r.map(teile)),
+  };
+}
+
 /** Der Koerper eines Abschnitts als Bloecke. Der Absatz ist der Auffangzweig -
     genau wie in `mdToHtml`. Was das absichert, steht im Kopf dieser Datei. */
 export function bloecke(koerper: string): Block[] {
   const zeilen = koerper.split("\n");
   const raus: Block[] = [];
+  const punkt = /^\s*[-*]\s/;
+  const nummer = /^\s*\d+\.\s/;
+  const strich = /^\s*\|/;
   let i = 0;
   while (i < zeilen.length) {
     const z = zeilen[i]!; // i < zeilen.length (Schleife)
@@ -98,34 +125,17 @@ export function bloecke(koerper: string): Block[] {
     if (/^>\s/.test(z)) {
       raus.push({ art: "zitat", teile: teile(z.replace(/^>\s/, "")) }); i++; continue;
     }
-    if (/^\s*[-*]\s/.test(z)) {
-      const punkte: Teil[][] = [];
-      while (i < zeilen.length && /^\s*[-*]\s/.test(zeilen[i]!)) {
-        punkte.push(teile(zeilen[i]!.replace(/^\s*[-*]\s/, ""))); i++;
-      }
-      raus.push({ art: "liste", geordnet: false, punkte }); continue;
+    if (punkt.test(z)) {
+      const l = folge(zeilen, i, punkt);
+      raus.push(liste(l, punkt, false)); i += l.length; continue;
     }
-    if (/^\s*\d+\.\s/.test(z)) {
-      const punkte: Teil[][] = [];
-      while (i < zeilen.length && /^\s*\d+\.\s/.test(zeilen[i]!)) {
-        punkte.push(teile(zeilen[i]!.replace(/^\s*\d+\.\s/, ""))); i++;
-      }
-      raus.push({ art: "liste", geordnet: true, punkte }); continue;
+    if (nummer.test(z)) {
+      const l = folge(zeilen, i, nummer);
+      raus.push(liste(l, nummer, true)); i += l.length; continue;
     }
-    if (/^\s*\|/.test(z)) {
-      const rohzeilen: string[] = [];
-      while (i < zeilen.length && /^\s*\|/.test(zeilen[i]!)) { rohzeilen.push(zeilen[i]!); i++; }
-      const zellen = rohzeilen.map((r) =>
-        r.trim().replace(/^\|/, "").replace(/\|\s*$/, "").split("|").map((c) => c.trim()),
-      );
-      /* ⛔ Zeile 2 ist der Trennstrich der Markdown-Tabelle, nicht Inhalt —
-         genau wie `mdTabelle` es haelt (`cells.slice(2)`). */
-      raus.push({
-        art: "tabelle",
-        kopf: (zellen[0] ?? []).map(teile),
-        zeilen: zellen.slice(2).map((r) => r.map(teile)),
-      });
-      continue;
+    if (strich.test(z)) {
+      const l = folge(zeilen, i, strich);
+      raus.push(tabelle(l)); i += l.length; continue;
     }
     raus.push({ art: "absatz", teile: teile(z) });
     i++;

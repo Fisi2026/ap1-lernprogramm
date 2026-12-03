@@ -187,36 +187,40 @@ function Startschirm({
           <Button onClick={aufStart}>Prüfung starten</Button>
         </Card>
 
-        {historie.length > 0 && (
-          <Card className="px-5 py-4">
-            <b className="mb-3 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
-              Frühere Durchgänge
-            </b>
-            {/* Ein Trend aus Balken — die letzten zwölf, ältester links. */}
-            <div className="flex h-24 items-end gap-1.5" aria-label="Verlauf der Ergebnisse">
-              {historie.slice(-12).map((e, i) => (
-                // oxlint-disable-next-line react/no-array-index-key -- Balken ohne Zustand; das Fenster der letzten 12 verschiebt sich, der Index genuegt
-                <div key={i} className="flex flex-1 flex-col items-center gap-1">
-                  <span className="text-[0.6875rem] tabular-nums text-muted-foreground">
-                    {Math.round(e.prozent)}
-                  </span>
-                  <div
-                    className="w-full rounded-t-[2px] bg-chart-1"
-                    style={{ height: Math.max(3, e.prozent * 0.7) }}
-                    title={String(e.datum) + ": " + e.prozent + " %"}
-                  />
-                </div>
-              ))}
-            </div>
-            <p className="mt-3 text-[0.8125rem] text-muted-foreground">
-              {historie.slice(-5).reverse()
-                .map((e) => String(e.datum) + ": " + e.prozent + " % (Note " + String(e.note) + ")")
-                .join(" · ")}
-            </p>
-          </Card>
-        )}
+        {historie.length > 0 && <Historie historie={historie} />}
       </div>
     </div>
+  );
+}
+
+function Historie({ historie }: { historie: NonNullable<Lernstand["simHistorie"]> }) {
+  return (
+    <Card className="px-5 py-4">
+      <b className="mb-3 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
+        Frühere Durchgänge
+      </b>
+      {/* Ein Trend aus Balken — die letzten zwölf, ältester links. */}
+      <div className="flex h-24 items-end gap-1.5" aria-label="Verlauf der Ergebnisse">
+        {historie.slice(-12).map((e, i) => (
+          // oxlint-disable-next-line react/no-array-index-key -- Balken ohne Zustand; das Fenster der letzten 12 verschiebt sich, der Index genuegt
+          <div key={i} className="flex flex-1 flex-col items-center gap-1">
+            <span className="text-[0.6875rem] tabular-nums text-muted-foreground">
+              {Math.round(e.prozent)}
+            </span>
+            <div
+              className="w-full rounded-t-[2px] bg-chart-1"
+              style={{ height: Math.max(3, e.prozent * 0.7) }}
+              title={String(e.datum) + ": " + e.prozent + " %"}
+            />
+          </div>
+        ))}
+      </div>
+      <p className="mt-3 text-[0.8125rem] text-muted-foreground">
+        {historie.slice(-5).reverse()
+          .map((e) => String(e.datum) + ": " + e.prozent + " % (Note " + String(e.note) + ")")
+          .join(" · ")}
+      </p>
+    </Card>
   );
 }
 
@@ -238,73 +242,13 @@ function Laufschirm({
      Der Schluessel ist die Frage selbst, damit sie nicht unter der Eingabe neu
      wuerfelt, wenn man blaettert. */
   const frage = useMemo(() => instanziiere(roh), [roh]);
-  const Eingabe = eingabeFuer(frage);
-  const bildtext = bildBeschriftung(frage, ariaAltTexte);
-  const bi = aufgabeVon(frage);
-  const aufgabe = AP1_AUFGABEN[bi]!; // aufgabeVon liefert 0..3
-  const knapp = restSek < 300;
 
   return (
     <div className="min-h-0 overflow-auto px-6 pt-4 pb-6">
       <div className="flex flex-col gap-4">
-        <Card className="px-5 py-4">
-          <div className="flex items-center justify-between gap-4">
-            <span
-              aria-label="Restzeit"
-              className={cn("font-mono text-[1.25rem] tabular-nums",
-                knapp ? "text-destructive" : "text-foreground")}
-            >
-              {uhrzeit(restSek)}
-            </span>
-            <span className="text-[0.8125rem] text-muted-foreground tabular-nums">
-              Frage {lauf.idx + 1} / {lauf.fragen.length}
-            </span>
-          </div>
-          <div className="mt-3 text-[0.75rem] font-medium tracking-wider text-muted-foreground uppercase">
-            {aufgabe.nr}. Aufgabe · {lauf.punkte[bi]} Punkte
-          </div>
-          <div className="text-[0.9375rem] font-medium">{aufgabe.titel}</div>
-        </Card>
+        <Laufkopf lauf={lauf} frage={frage} restSek={restSek} />
 
-        {/* Die Navigation zeigt je Aufgabe, was beantwortet und was markiert ist. */}
-        <Card className="px-5 py-4">
-          {AP1_AUFGABEN.map((a, b) => {
-            const idxs = lauf.fragen
-              .map((f, i) => (aufgabeVon(f) === b ? i : -1))
-              .filter((i) => i >= 0);
-            if (!idxs.length) return null;
-            return (
-              <div key={a.nr} className="mb-3 last:mb-0">
-                <div className="mb-1.5 text-[0.75rem] font-medium tracking-wider text-muted-foreground uppercase">
-                  {a.nr}. Aufgabe ({lauf.punkte[b]} P)
-                </div>
-                <div className="flex flex-wrap gap-1">
-                  {idxs.map((i) => (
-                    /* N25 P6b: shadcn `Button` outline/icon-sm. ⚠️ Die Zustandsfarben brauchen
-                       `dark:`, weil outline im Dunkeln eigene Hintergrund- und Randfarben setzt. */
-                    <Button
-                      key={i}
-                      variant="outline"
-                      size="icon-sm"
-                      onClick={() => aufSprung(i)}
-                      aria-label={"Frage " + (i + 1)}
-                      data-beantwortet={lauf.antworten[i] != null ? "ja" : "nein"}
-                      data-markiert={lauf.markiert[i] ? "ja" : "nein"}
-                      className={cn(
-                        "rounded-md text-[0.75rem] font-normal tabular-nums",
-                        lauf.antworten[i] != null && "bg-chart-1/20 dark:bg-chart-1/20",
-                        lauf.markiert[i] && "border-chart-4 dark:border-chart-4",
-                        i === lauf.idx && "ring-2 ring-ring",
-                      )}
-                    >
-                      {i + 1}
-                    </Button>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </Card>
+        <Navigation lauf={lauf} aufSprung={aufSprung} />
 
         {typeof frage.fallSzenario === "string" && (
           <Card className="border-l-4 border-l-chart-4 px-5 py-4">
@@ -318,32 +262,9 @@ function Laufschirm({
           </Card>
         )}
 
-        <Card className="px-5 py-4">
-          <p className="mb-4 max-w-[80ch] text-[1.0625rem] leading-relaxed">{frage.frage}</p>
-          {/* ⛔ N23: die Zeichnung fehlte hier GANZ — `bild` ist simAuto, also kommen
-              Bildfragen in der Pruefung vor und liefen ohne ihr Bild (derselbe Fehler
-              wie im Uebungsschirm vor N19). Tooltips gibt es hier bewusst nicht. */}
-          {"svg" in frage && typeof frage.svg === "string" && !ZEICHNUNG_IST_EINGABE.has(wirkTyp(frage)) && (
-            <Bildflaeche svg={frage.svg} klasse="mb-4 max-w-[80ch]" beschriftung={bildtext} />
-          )}
-          {Eingabe ? (
-            /* ⛔ `gesperrt` ist IMMER falsch: in der Pruefung darf man bis zur
-               Abgabe jede Antwort aendern. Und es wird nichts bewertet. */
-            /* N32: createElement - `Eingabe` kommt stabil aus dem Register (oxlint static-components). */
-            createElement(Eingabe, {
-              key: lauf.idx,
-              frage,
-              antwort: lauf.antworten[lauf.idx],
-              gesperrt: false,
-              bildtext,
-              aufAntwort: (a: unknown) => aufAntwort(lauf.idx, a),
-            })
-          ) : (
-            <div className="rounded-md border border-dashed p-4 text-[0.8125rem] text-muted-foreground">
-              Für den Typ <span className="font-mono">{frage.typ}</span> gibt es noch keine Eingabe.
-            </div>
-          )}
-        </Card>
+        <Fragekarte
+          lauf={lauf} frage={frage} ariaAltTexte={ariaAltTexte} aufAntwort={aufAntwort}
+        />
 
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" size="sm" disabled={lauf.idx === 0}
@@ -357,6 +278,117 @@ function Laufschirm({
         </div>
       </div>
     </div>
+  );
+}
+
+/** Uhr, Fragenzaehler und die laufende Aufgabe. */
+function Laufkopf({ lauf, frage, restSek }: { lauf: Lauf; frage: SimKarte; restSek: number }) {
+  const bi = aufgabeVon(frage);
+  const aufgabe = AP1_AUFGABEN[bi]!; // aufgabeVon liefert 0..3
+  const knapp = restSek < 300;
+  return (
+    <Card className="px-5 py-4">
+      <div className="flex items-center justify-between gap-4">
+        <span
+          aria-label="Restzeit"
+          className={cn("font-mono text-[1.25rem] tabular-nums",
+            knapp ? "text-destructive" : "text-foreground")}
+        >
+          {uhrzeit(restSek)}
+        </span>
+        <span className="text-[0.8125rem] text-muted-foreground tabular-nums">
+          Frage {lauf.idx + 1} / {lauf.fragen.length}
+        </span>
+      </div>
+      <div className="mt-3 text-[0.75rem] font-medium tracking-wider text-muted-foreground uppercase">
+        {aufgabe.nr}. Aufgabe · {lauf.punkte[bi]} Punkte
+      </div>
+      <div className="text-[0.9375rem] font-medium">{aufgabe.titel}</div>
+    </Card>
+  );
+}
+
+/* Die Navigation zeigt je Aufgabe, was beantwortet und was markiert ist. */
+function Navigation({ lauf, aufSprung }: { lauf: Lauf; aufSprung: (i: number) => void }) {
+  return (
+    <Card className="px-5 py-4">
+      {AP1_AUFGABEN.map((a, b) => {
+        const idxs = lauf.fragen
+          .map((f, i) => (aufgabeVon(f) === b ? i : -1))
+          .filter((i) => i >= 0);
+        if (!idxs.length) return null;
+        return (
+          <div key={a.nr} className="mb-3 last:mb-0">
+            <div className="mb-1.5 text-[0.75rem] font-medium tracking-wider text-muted-foreground uppercase">
+              {a.nr}. Aufgabe ({lauf.punkte[b]} P)
+            </div>
+            <div className="flex flex-wrap gap-1">
+              {idxs.map((i) => (
+                /* N25 P6b: shadcn `Button` outline/icon-sm. ⚠️ Die Zustandsfarben brauchen
+                   `dark:`, weil outline im Dunkeln eigene Hintergrund- und Randfarben setzt. */
+                <Button
+                  key={i}
+                  variant="outline"
+                  size="icon-sm"
+                  onClick={() => aufSprung(i)}
+                  aria-label={"Frage " + (i + 1)}
+                  data-beantwortet={lauf.antworten[i] != null ? "ja" : "nein"}
+                  data-markiert={lauf.markiert[i] ? "ja" : "nein"}
+                  className={cn(
+                    "rounded-md text-[0.75rem] font-normal tabular-nums",
+                    lauf.antworten[i] != null && "bg-chart-1/20 dark:bg-chart-1/20",
+                    lauf.markiert[i] && "border-chart-4 dark:border-chart-4",
+                    i === lauf.idx && "ring-2 ring-ring",
+                  )}
+                >
+                  {i + 1}
+                </Button>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </Card>
+  );
+}
+
+function Fragekarte({
+  lauf, frage, ariaAltTexte, aufAntwort,
+}: {
+  lauf: Lauf;
+  frage: ReturnType<typeof instanziiere>;
+  ariaAltTexte: boolean;
+  aufAntwort: (i: number, a: unknown) => void;
+}) {
+  const Eingabe = eingabeFuer(frage);
+  const bildtext = bildBeschriftung(frage, ariaAltTexte);
+  return (
+    <Card className="px-5 py-4">
+      <p className="mb-4 max-w-[80ch] text-[1.0625rem] leading-relaxed">{frage.frage}</p>
+      {/* ⛔ N23: die Zeichnung fehlte hier GANZ — `bild` ist simAuto, also kommen
+          Bildfragen in der Pruefung vor und liefen ohne ihr Bild (derselbe Fehler
+          wie im Uebungsschirm vor N19). Tooltips gibt es hier bewusst nicht. */}
+      {"svg" in frage && typeof frage.svg === "string" && !ZEICHNUNG_IST_EINGABE.has(wirkTyp(frage)) && (
+        <Bildflaeche svg={frage.svg} klasse="mb-4 max-w-[80ch]" beschriftung={bildtext} />
+      )}
+      {Eingabe ? (
+        /* ⛔ `gesperrt` ist IMMER falsch: in der Pruefung darf man bis zur
+           Abgabe jede Antwort aendern. Und es wird nichts bewertet. */
+        /* N32: createElement - `Eingabe` kommt stabil aus dem Register (oxlint static-components). */
+        createElement(Eingabe, {
+          key: lauf.idx,
+          frage,
+          antwort: lauf.antworten[lauf.idx],
+          gesperrt: false,
+          bildtext,
+          aufAntwort: (a: unknown) => aufAntwort(lauf.idx, a),
+        })
+      ) : (
+        <div className="rounded-md border border-dashed p-4 text-[0.8125rem] text-muted-foreground">
+          Für den Typ <span className="font-mono">{frage.typ}</span> gibt es noch keine Eingabe.
+        </div>
+      )}
+    </Card>
   );
 }
 

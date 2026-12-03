@@ -37,6 +37,54 @@ function datumDeutsch(iso: string): string {
   return j && m && t ? `${t}.${m}.${j}` : iso;
 }
 
+/** Ueberschrift mit Termin und die Themenwahl. */
+function Klausurkopf({ set, stand, bestand, themen, gesamt, alle, umschalten }: {
+  set: KlausurSet;
+  stand: StandHaken["stand"];
+  bestand: ReturnType<typeof klausurBestand>;
+  themen: number[];
+  gesamt: number;
+  alle: () => void;
+  umschalten: (nr: number) => void;
+}) {
+  const fortschritt = klausurFortschritt(set, stand);
+  const punkte = new Map(set.themen.map((t) => [t.nr, t.punkte]));
+  const punkteSumme = set.themen.reduce((a, t) => a + (t.punkte ?? 0), 0);
+  return (
+    <div className="px-6 pt-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h2 className="text-[0.9375rem] font-semibold">{set.name}</h2>
+        <span className="text-[0.8125rem] text-muted-foreground tabular-nums">
+          Klausur ca. {datumDeutsch(set.datum)} · {punkteSumme ? `${punkteSumme} Punkte · ` : ""}{gesamt} Fragen aus dem Pool
+        </span>
+      </div>
+      <fieldset className="m-0 mt-2.5 flex min-w-0 flex-wrap gap-1.5 border-0 p-0">
+        <legend className="sr-only">Themen der Klausur</legend>
+        <Button size="sm" variant={themen.length ? "outline" : "secondary"} aria-pressed={!themen.length}
+                onClick={alle}>
+          Alle Themen
+        </Button>
+        {bestand.map((t) => {
+          const an = themen.includes(t.nr);
+          const p = punkte.get(t.nr);
+          const geuebt = fortschritt.get(t.nr) ?? 0;
+          return (
+            <Button key={t.nr} size="sm" variant={an ? "secondary" : "outline"} aria-pressed={an}
+                    aria-label={`${t.titel}, ${p ? `${p} Punkte, ` : ""}${t.anzahl} Fragen, ${geuebt} geübt`}
+                    title={`${geuebt} von ${t.anzahl} Fragen in diesem Durchgang geübt (ohne offene Fehler)`}
+                    className={cn("gap-2", an && "ring-1 ring-ring")}
+                    onClick={() => umschalten(t.nr)}>
+              {t.titel}
+              {p ? <span className="text-[0.6875rem] tabular-nums text-muted-foreground">{p} P.</span> : null}
+              <span className="font-mono text-[0.6875rem] tabular-nums text-muted-foreground">{geuebt}/{t.anzahl}</span>
+            </Button>
+          );
+        })}
+      </fieldset>
+    </div>
+  );
+}
+
 export function Klausurvorbereitung({ lernstand, set = KLAUSUR_SET }: {
   lernstand: StandHaken;
   set?: KlausurSet;
@@ -90,45 +138,13 @@ export function Klausurvorbereitung({ lernstand, set = KLAUSUR_SET }: {
   const gesamt = klausurIds(set, []).size;
   const auswahl = [...klausurIds(set, themen)];
   const allesUebersprungen = auswahl.length > 0 && auswahl.every((id) => istGekonnt(stand, id));
-  const fortschritt = klausurFortschritt(set, stand);
-  const punkte = new Map(set.themen.map((t) => [t.nr, t.punkte]));
-  const punkteSumme = set.themen.reduce((a, t) => a + (t.punkte ?? 0), 0);
 
   return (
     <div className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-0">
       <div>
         <Warnungen lernstand={lernstand} />
-        <div className="px-6 pt-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h2 className="text-[0.9375rem] font-semibold">{set.name}</h2>
-            <span className="text-[0.8125rem] text-muted-foreground tabular-nums">
-              Klausur ca. {datumDeutsch(set.datum)} · {punkteSumme ? `${punkteSumme} Punkte · ` : ""}{gesamt} Fragen aus dem Pool
-            </span>
-          </div>
-          <fieldset className="m-0 mt-2.5 flex min-w-0 flex-wrap gap-1.5 border-0 p-0">
-            <legend className="sr-only">Themen der Klausur</legend>
-            <Button size="sm" variant={themen.length ? "outline" : "secondary"} aria-pressed={!themen.length}
-                    onClick={alle}>
-              Alle Themen
-            </Button>
-            {bestand.map((t) => {
-              const an = themen.includes(t.nr);
-              const p = punkte.get(t.nr);
-              const geuebt = fortschritt.get(t.nr) ?? 0;
-              return (
-                <Button key={t.nr} size="sm" variant={an ? "secondary" : "outline"} aria-pressed={an}
-                        aria-label={`${t.titel}, ${p ? `${p} Punkte, ` : ""}${t.anzahl} Fragen, ${geuebt} geübt`}
-                        title={`${geuebt} von ${t.anzahl} Fragen in diesem Durchgang geübt (ohne offene Fehler)`}
-                        className={cn("gap-2", an && "ring-1 ring-ring")}
-                        onClick={() => umschalten(t.nr)}>
-                  {t.titel}
-                  {p ? <span className="text-[0.6875rem] tabular-nums text-muted-foreground">{p} P.</span> : null}
-                  <span className="font-mono text-[0.6875rem] tabular-nums text-muted-foreground">{geuebt}/{t.anzahl}</span>
-                </Button>
-              );
-            })}
-          </fieldset>
-        </div>
+        <Klausurkopf set={set} stand={stand} bestand={bestand} themen={themen} gesamt={gesamt}
+                     alle={alle} umschalten={umschalten} />
       </div>
 
       <div className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto_auto] px-6 pt-3.5 pb-6 text-base">

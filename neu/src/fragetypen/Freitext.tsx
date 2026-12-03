@@ -47,110 +47,147 @@ function istTeilpunkte(b: AutoBefund | TeilpunkteBefund): b is TeilpunkteBefund 
   return "pflichtGesamt" in b;
 }
 
-/* N37 U4: EIN Props-Typ fuer beide Typen statt Generik – bei generischem `T` loest TS `FrageMitWirkTyp<T>` nicht auf. */
-export function Freitext({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"freitext"> | EingabeProps<"erklaeren">) {
-  /* N38 Q1: vorher `(antwort ?? { text: "" }) as FreitextAntwort` – jetzt aus den gepruefteten Feldern. */
+/* N38 Q1: vorher `(antwort ?? { text: "" }) as FreitextAntwort` – jetzt aus den gepruefteten Feldern. */
+function standAus(antwort: unknown): FreitextAntwort {
   const roh: Record<string, unknown> = istObjekt(antwort) ? antwort : {};
   const text = istText(roh.text) ? roh.text : "";
   const selbst = roh.selbst === true || roh.selbst === false || roh.selbst === null ? roh.selbst : undefined;
-  const stand: FreitextAntwort = selbst === undefined ? { text } : { text, selbst };
+  return selbst === undefined ? { text } : { text, selbst };
+}
+
+function kernText(befund: AutoBefund | TeilpunkteBefund): string {
+  if (!istTeilpunkte(befund)) {
+    return `${befund.treffer} von ${befund.anzahl} Kernpunkten erkannt (${befund.prozent} %)`;
+  }
+  const kuer = befund.kuerGesamt
+    ? ` (+ ${befund.kuerTreffer} von ${befund.kuerGesamt} Zusatzpunkten)`
+    : "";
+  return `${befund.pflichtTreffer} von ${befund.pflichtGesamt} Kernpunkten getroffen` + kuer + ` (${befund.prozent} %)`;
+}
+
+/* Vorschlag wie in der alten App: richtig -> "wusste ich", teilweise -> Mitte,
+   leer/unvollstaendig -> "wusste ich nicht", unklar -> kein Vorschlag.
+   Die Zahl ist die Stelle in KNOEPFE, -1 = keiner. */
+const VORSCHLAG: Record<Stufe, number> = {
+  richtig: 0,
+  teilweise: 1,
+  "unvollständig": 2,
+  unklar: -1,
+  leer: 2,
+};
+
+const KNOEPFE: ReadonlyArray<{ label: string; wert: boolean | null }> = [
+  { label: "Wusste ich", wert: true },
+  { label: "Teilweise", wert: null },
+  { label: "Wusste ich nicht", wert: false },
+];
+
+type Props = EingabeProps<"freitext"> | EingabeProps<"erklaeren">;
+
+/* N37 U4: EIN Props-Typ fuer beide Typen statt Generik – bei generischem `T` loest TS `FrageMitWirkTyp<T>` nicht auf. */
+export function Freitext({ frage, antwort, aufAntwort, gesperrt }: Props) {
+  const stand = standAus(antwort);
 
   if (!gesperrt) {
-    return (
-      <Field className="gap-2">
-        {/* N25 P3: Field + Textarea. Der Name bleibt „Deine Antwort“ (Vertrag). */}
-        <FieldLabel htmlFor="freitext-antwort" className="text-[0.8125rem] font-normal text-muted-foreground">
-          {frage.typ === "erklaeren"
-            ? "Erkläre es in eigenen Worten — vollständige Sätze, keine Stichpunkte."
-            : "Deine Antwort"}
-        </FieldLabel>
-        <Textarea
-          id="freitext-antwort"
-          aria-label="Deine Antwort"
-          rows={8}
-          value={text}
-          onChange={(e) => aufAntwort({ ...stand, text: e.target.value })}
-          className="min-h-40 resize-y text-[0.9375rem] leading-relaxed"
-          placeholder="Schreib auf, was du weißt …"
-        />
-      </Field>
-    );
+    return <Schreibfeld typ={frage.typ} stand={stand} aufAntwort={aufAntwort} />;
   }
 
-  const befund = einschaetzen(text, frage);
-  const kern = istTeilpunkte(befund)
-    ? `${befund.pflichtTreffer} von ${befund.pflichtGesamt} Kernpunkten getroffen` +
-      (befund.kuerGesamt
-        ? ` (+ ${befund.kuerTreffer} von ${befund.kuerGesamt} Zusatzpunkten)`
-        : "") +
-      ` (${befund.prozent} %)`
-    : `${befund.treffer} von ${befund.anzahl} Kernpunkten erkannt (${befund.prozent} %)`;
-
-  /* Vorschlag wie in der alten App: richtig -> "wusste ich", teilweise -> Mitte,
-     leer/unvollstaendig -> "wusste ich nicht", unklar -> kein Vorschlag. */
-  const vorschlag =
-    befund.stufe === "richtig" ? 0
-    : befund.stufe === "teilweise" ? 1
-    : befund.stufe === "leer" || befund.stufe === "unvollständig" ? 2
-    : -1;
-
-  const knoepfe: Array<{ label: string; wert: boolean | null }> = [
-    { label: "Wusste ich", wert: true },
-    { label: "Teilweise", wert: null },
-    { label: "Wusste ich nicht", wert: false },
-  ];
+  const befund = einschaetzen(stand.text, frage);
 
   return (
     <div className="flex flex-col gap-4">
       <div className="rounded-md border border-input px-3 py-2 text-[0.8125rem] whitespace-pre-wrap text-muted-foreground">
-        {text || "— nichts geschrieben —"}
+        {stand.text || "— nichts geschrieben —"}
       </div>
 
-      <div className={cn("rounded-md border px-4 py-3", STUFE_RAHMEN[befund.stufe])}>
-        <div className="text-[0.9375rem]">
-          <b className="font-medium">Automatische Einschätzung:</b> {kern} →{" "}
-          <b className={cn("font-semibold", befund.stufe === "unvollständig" || befund.stufe === "leer"
-            ? "text-destructive" : "text-foreground")}>
-            {STUFE_TEXT[befund.stufe]}
-          </b>
-        </div>
-        {/* ⚠️ Diese Zeile steht so auch in der alten App und bleibt: die Automatik ist
-            ein Begriffs-Abgleich, keine Bedeutungspruefung. Sie darf sich nicht als
-            Urteil ausgeben. */}
-        <div className="mt-1.5 text-xs text-muted-foreground">
-          Näherung über Begriffs-Abgleich — maßgeblich ist deine eigene Einschätzung.
-        </div>
+      <Einschaetzung befund={befund} />
+
+      {typeof frage.musterloesung === "string" && <Musterloesung text={frage.musterloesung} />}
+
+      <Selbsteinschaetzung stand={stand} vorschlag={VORSCHLAG[befund.stufe]} aufAntwort={aufAntwort} />
+    </div>
+  );
+}
+
+interface StandProps {
+  stand: FreitextAntwort;
+  aufAntwort: Props["aufAntwort"];
+}
+
+function Schreibfeld({ typ, stand, aufAntwort }: StandProps & { typ: Props["frage"]["typ"] }) {
+  return (
+    <Field className="gap-2">
+      {/* N25 P3: Field + Textarea. Der Name bleibt „Deine Antwort“ (Vertrag). */}
+      <FieldLabel htmlFor="freitext-antwort" className="text-[0.8125rem] font-normal text-muted-foreground">
+        {typ === "erklaeren"
+          ? "Erkläre es in eigenen Worten — vollständige Sätze, keine Stichpunkte."
+          : "Deine Antwort"}
+      </FieldLabel>
+      <Textarea
+        id="freitext-antwort"
+        aria-label="Deine Antwort"
+        rows={8}
+        value={stand.text}
+        onChange={(e) => aufAntwort({ ...stand, text: e.target.value })}
+        className="min-h-40 resize-y text-[0.9375rem] leading-relaxed"
+        placeholder="Schreib auf, was du weißt …"
+      />
+    </Field>
+  );
+}
+
+function Einschaetzung({ befund }: { befund: AutoBefund | TeilpunkteBefund }) {
+  return (
+    <div className={cn("rounded-md border px-4 py-3", STUFE_RAHMEN[befund.stufe])}>
+      <div className="text-[0.9375rem]">
+        <b className="font-medium">Automatische Einschätzung:</b> {kernText(befund)} →{" "}
+        <b className={cn("font-semibold", befund.stufe === "unvollständig" || befund.stufe === "leer"
+          ? "text-destructive" : "text-foreground")}>
+          {STUFE_TEXT[befund.stufe]}
+        </b>
       </div>
+      {/* ⚠️ Diese Zeile steht so auch in der alten App und bleibt: die Automatik ist
+          ein Begriffs-Abgleich, keine Bedeutungspruefung. Sie darf sich nicht als
+          Urteil ausgeben. */}
+      <div className="mt-1.5 text-xs text-muted-foreground">
+        Näherung über Begriffs-Abgleich — maßgeblich ist deine eigene Einschätzung.
+      </div>
+    </div>
+  );
+}
 
-      {typeof frage.musterloesung === "string" && (
-        <div className="rounded-md border border-input px-4 py-3">
-          <b className="mb-1.5 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
-            Musterlösung
-          </b>
-          <p className="text-[0.9375rem] leading-relaxed whitespace-pre-wrap">
-            {frage.musterloesung}
-          </p>
-        </div>
-      )}
+function Musterloesung({ text }: { text: string }) {
+  return (
+    <div className="rounded-md border border-input px-4 py-3">
+      <b className="mb-1.5 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
+        Musterlösung
+      </b>
+      <p className="text-[0.9375rem] leading-relaxed whitespace-pre-wrap">
+        {text}
+      </p>
+    </div>
+  );
+}
 
-      <div>
-        <div className="mb-2 text-[0.8125rem] text-muted-foreground">
-          Deine Selbsteinschätzung — sie zählt für die Statistik:
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {knoepfe.map((k, i) => (
-            <Button
-              key={k.label}
-              variant={stand.selbst === k.wert && stand.selbst !== undefined ? "default" : "secondary"}
-              onClick={() => aufAntwort({ ...stand, selbst: k.wert })}
-            >
-              {k.label}
-              {i === vorschlag && (
-                <span className="ml-1.5 text-xs opacity-70">(Vorschlag)</span>
-              )}
-            </Button>
-          ))}
-        </div>
+function Selbsteinschaetzung({ stand, vorschlag, aufAntwort }: StandProps & { vorschlag: number }) {
+  return (
+    <div>
+      <div className="mb-2 text-[0.8125rem] text-muted-foreground">
+        Deine Selbsteinschätzung — sie zählt für die Statistik:
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {KNOEPFE.map((k, i) => (
+          <Button
+            key={k.label}
+            variant={stand.selbst === k.wert && stand.selbst !== undefined ? "default" : "secondary"}
+            onClick={() => aufAntwort({ ...stand, selbst: k.wert })}
+          >
+            {k.label}
+            {i === vorschlag && (
+              <span className="ml-1.5 text-xs opacity-70">(Vorschlag)</span>
+            )}
+          </Button>
+        ))}
       </div>
     </div>
   );

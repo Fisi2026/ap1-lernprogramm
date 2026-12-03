@@ -41,66 +41,9 @@ export function Matrix({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"m
         Ordne jedes Element einem der vier Felder zu.
       </p>
 
-      {/* Die Karte: reine Orientierung, hier wird nichts angeklickt. */}
-      <div className="flex flex-col gap-1.5">
-        {xAchse && (
-          <div className="pl-6 text-center text-xs tracking-wider text-muted-foreground uppercase">
-            {xAchse}
-          </div>
-        )}
-        <div className="flex items-stretch gap-1.5">
-          {yAchse && (
-            <div
-              className="flex-none self-center text-xs tracking-wider text-muted-foreground uppercase"
-              style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
-            >
-              {yAchse}
-            </div>
-          )}
-          <div className="grid flex-1 grid-cols-2 gap-1.5">
-            {quadranten.map((q, qi) => {
-              const drin = elemente.filter((_, ei) => stand[ei] === qi);
-              return (
-                // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
-                <div key={qi} className="min-h-20 rounded-md border border-dashed border-input p-2.5">
-                  <div className="text-xs font-medium tracking-wide text-muted-foreground">
-                    {q}
-                  </div>
-                  <div className="mt-1.5 flex flex-col gap-1">
-                    {drin.map((e) => (
-                      <span key={e.text} className="line-clamp-2 text-[0.75rem] leading-snug text-foreground">
-                        {e.text}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
+      <Karte quadranten={quadranten} elemente={elemente} stand={stand} xAchse={xAchse} yAchse={yAchse} />
 
-      <div className="flex flex-col gap-2.5">
-        {elemente.map((e, i) => (
-          // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
-          <div key={i} className="grid grid-cols-[minmax(0,1fr)_minmax(0,13rem)] items-center gap-3">
-            <span className="text-[0.875rem] leading-snug">{e.text}</span>
-            <NativeSelect
-              aria-label={`Element ${i + 1}`}
-              disabled={gesperrt}
-              value={stand[i] === undefined ? "" : String(stand[i])}
-              onChange={(ev) => setze(i, ev.target.value)}
-              className={cn("w-full", gesperrt && stand[i] !== e.quadrant && "[&>select]:border-destructive")}
-            >
-              <NativeSelectOption value="">— wählen —</NativeSelectOption>
-              {quadranten.map((q, qi) => (
-                // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
-                <NativeSelectOption key={qi} value={qi}>{q}</NativeSelectOption>
-              ))}
-            </NativeSelect>
-          </div>
-        ))}
-      </div>
+      <Zuordnen quadranten={quadranten} elemente={elemente} stand={stand} gesperrt={gesperrt} setze={setze} />
 
       {gesperrt && (
         <div className="rounded-md border border-input px-4 py-3 text-[0.8125rem]">
@@ -112,6 +55,82 @@ export function Matrix({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"m
           </span>
         </div>
       )}
+    </div>
+  );
+}
+
+interface FelderProps {
+  quadranten: readonly string[];
+  elemente: readonly Element[];
+  stand: Record<number, number>;
+}
+
+/* Die Karte: reine Orientierung, hier wird nichts angeklickt. */
+function Karte({ quadranten, elemente, stand, xAchse, yAchse }: FelderProps & { xAchse: string; yAchse: string }) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      {xAchse && (
+        <div className="pl-6 text-center text-xs tracking-wider text-muted-foreground uppercase">
+          {xAchse}
+        </div>
+      )}
+      <div className="flex items-stretch gap-1.5">
+        {yAchse && (
+          <div
+            className="flex-none self-center text-xs tracking-wider text-muted-foreground uppercase"
+            style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
+          >
+            {yAchse}
+          </div>
+        )}
+        <div className="grid flex-1 grid-cols-2 gap-1.5">
+          {quadranten.map((q, qi) => {
+            const drin = elemente.filter((_, ei) => stand[ei] === qi);
+            return (
+              // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
+              <div key={qi} className="min-h-20 rounded-md border border-dashed border-input p-2.5">
+                <div className="text-xs font-medium tracking-wide text-muted-foreground">
+                  {q}
+                </div>
+                <div className="mt-1.5 flex flex-col gap-1">
+                  {drin.map((e) => (
+                    <span key={e.text} className="line-clamp-2 text-[0.75rem] leading-snug text-foreground">
+                      {e.text}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Zuordnen({ quadranten, elemente, stand, gesperrt, setze }:
+  FelderProps & { gesperrt: boolean; setze: (i: number, q: string) => void }) {
+  return (
+    <div className="flex flex-col gap-2.5">
+      {elemente.map((e, i) => (
+        // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
+        <div key={i} className="grid grid-cols-[minmax(0,1fr)_minmax(0,13rem)] items-center gap-3">
+          <span className="text-[0.875rem] leading-snug">{e.text}</span>
+          <NativeSelect
+            aria-label={`Element ${i + 1}`}
+            disabled={gesperrt}
+            value={stand[i] === undefined ? "" : String(stand[i])}
+            onChange={(ev) => setze(i, ev.target.value)}
+            className={cn("w-full", gesperrt && stand[i] !== e.quadrant && "[&>select]:border-destructive")}
+          >
+            <NativeSelectOption value="">— wählen —</NativeSelectOption>
+            {quadranten.map((q, qi) => (
+              // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
+              <NativeSelectOption key={qi} value={qi}>{q}</NativeSelectOption>
+            ))}
+          </NativeSelect>
+        </div>
+      ))}
     </div>
   );
 }

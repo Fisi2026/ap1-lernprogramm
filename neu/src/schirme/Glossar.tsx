@@ -30,7 +30,6 @@ export function Glossar({ stand }: { stand: Lernstand }) {
   /* Beide Listen entstehen einmal — der Bestand aendert sich im Betrieb nicht. */
   const BEGRIFFE = useMemo(() => begriffe(FRAGEN), []);
   const ABK = useMemo(() => abkuerzungen(), []);
-  const frei = abkuerzungenFrei(stand);
   const [reiter, setReiter] = useState<Reiter>("begriffe");
   const [suche, setSuche] = useState("");
   /* Welche Begriffe aufgeklappt sind. ⚠️ Beim `<details open={suche !== ""}>` von N14 hielt der
@@ -49,7 +48,6 @@ export function Glossar({ stand }: { stand: Lernstand }) {
   /* N38 Q1: zwei Listen statt einer Union, die unten per Umwandlung wieder getrennt wurde. */
   const begriffTreffer = offen === "begriffe" ? passendeBegriffe(BEGRIFFE, suche) : [];
   const abkTreffer = offen === "begriffe" ? [] : passendeAbk(ABK, suche);
-  const trefferZahl = offen === "begriffe" ? begriffTreffer.length : abkTreffer.length;
 
   function wechsle(r: Reiter) {
     setReiter(r);
@@ -67,25 +65,10 @@ export function Glossar({ stand }: { stand: Lernstand }) {
   return (
     <div className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-4 px-6 pt-4 pb-6">
       <div className="flex flex-col gap-3">
-        <fieldset aria-label="Glossar-Teile" className="min-w-0 flex flex-wrap items-center gap-2">
-          <Button size="sm" variant={offen === "begriffe" ? "default" : "outline"}
-                  onClick={() => wechsle("begriffe")}>
-            Begriffe ({BEGRIFFE.length})
-          </Button>
-          {frei ? (
-            <Button size="sm" variant={offen === "abk" ? "default" : "outline"}
-                    onClick={() => wechsle("abk")}>
-              Abkürzungen ({ABK.length})
-            </Button>
-          ) : (
-            /* ⚠️ Das Tor sagt die ZAHL. "Noch nicht freigeschaltet" allein waere
-               eine Wand ohne Klinke. */
-            <span className="text-[0.8125rem] text-muted-foreground">
-              Abkürzungen: noch {nochBisFrei(stand)}{" "}
-              {nochBisFrei(stand) === 1 ? "Frage" : "Fragen"} bis zur Freischaltung
-            </span>
-          )}
-        </fieldset>
+        <ReiterWahl
+          stand={stand} offen={offen} begriffeZahl={BEGRIFFE.length} abkZahl={ABK.length}
+          wechsle={wechsle}
+        />
         {/* Dasselbe Suchfeld wie im Spickzettel (P6: InputGroup mit Lupe). */}
         <InputGroup className="h-9 bg-card">
           <InputGroupAddon><SearchIcon aria-hidden="true" /></InputGroupAddon>
@@ -102,48 +85,102 @@ export function Glossar({ stand }: { stand: Lernstand }) {
       </div>
 
       <div className="min-h-0 overflow-auto">
-        {trefferZahl === 0 ? (
-          <Card className="grid place-items-center px-8 py-10 text-center text-sm text-muted-foreground">
-            Dazu steht hier nichts. Andere Schreibweise versuchen?
-          </Card>
-        ) : offen === "begriffe" ? (
-          /* Aufklappbar, und bei aktiver Suche offen — wie in der alten App.
-             ⚠️ Anders als `<details>` haengt das Accordion den Inhalt AUS, solange
-             zugeklappt ist: die Definition steht dann nicht im DOM. Fuer die Suche
-             ist das gleichgueltig (sie liest den Bestand, nicht die Seite). */
-          <Accordion type="multiple" className="flex flex-col gap-2"
-                     value={offeneBegriffe} onValueChange={setOffeneBegriffe}>
-            {begriffTreffer.map((b) => (
-              <AccordionItem key={b.term} value={b.term} className="rounded-lg border px-4 py-1">
-                <AccordionTrigger className="text-[0.9375rem] font-medium">
-                  <span>
-                    {b.term}{" "}
-                    <Badge variant="secondary" className="ml-1 font-normal">{b.modul}</Badge>
-                  </span>
-                </AccordionTrigger>
-                <AccordionContent className="max-w-[70ch] text-[0.8125rem] leading-relaxed whitespace-pre-line text-muted-foreground">
-                  {b.def}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        ) : (
-          <div className="flex flex-col gap-2">
-            {abkTreffer.map((a) => (
-              <div key={a.kurz} className="rounded-lg border px-4 py-3">
-                <div className="flex items-center gap-2">
-                  <span className="font-mono text-[0.9375rem] font-medium">{a.kurz}</span>
-                  <Badge variant="secondary" className="font-normal">{a.kat}</Badge>
-                </div>
-                <div className="mt-1 text-[0.875rem]">{a.lang}</div>
-                <div className="mt-1 max-w-[70ch] text-[0.8125rem] leading-relaxed text-muted-foreground">
-                  {a.def}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+        <Trefferliste
+          offen={offen} begriffTreffer={begriffTreffer} abkTreffer={abkTreffer}
+          offeneBegriffe={offeneBegriffe} setOffeneBegriffe={setOffeneBegriffe}
+        />
       </div>
     </div>
+  );
+}
+
+/** Die zwei Reiter — bei geschlossenem Tor statt des zweiten die fehlende Zahl. */
+function ReiterWahl({
+  stand, offen, begriffeZahl, abkZahl, wechsle,
+}: {
+  stand: Lernstand;
+  offen: Reiter;
+  begriffeZahl: number;
+  abkZahl: number;
+  wechsle: (r: Reiter) => void;
+}) {
+  const frei = abkuerzungenFrei(stand);
+  return (
+    <fieldset aria-label="Glossar-Teile" className="min-w-0 flex flex-wrap items-center gap-2">
+      <Button size="sm" variant={offen === "begriffe" ? "default" : "outline"}
+              onClick={() => wechsle("begriffe")}>
+        Begriffe ({begriffeZahl})
+      </Button>
+      {frei ? (
+        <Button size="sm" variant={offen === "abk" ? "default" : "outline"}
+                onClick={() => wechsle("abk")}>
+          Abkürzungen ({abkZahl})
+        </Button>
+      ) : (
+        /* ⚠️ Das Tor sagt die ZAHL. "Noch nicht freigeschaltet" allein waere
+           eine Wand ohne Klinke. */
+        <span className="text-[0.8125rem] text-muted-foreground">
+          Abkürzungen: noch {nochBisFrei(stand)}{" "}
+          {nochBisFrei(stand) === 1 ? "Frage" : "Fragen"} bis zur Freischaltung
+        </span>
+      )}
+    </fieldset>
+  );
+}
+
+function Trefferliste({
+  offen, begriffTreffer, abkTreffer, offeneBegriffe, setOffeneBegriffe,
+}: {
+  offen: Reiter;
+  begriffTreffer: ReturnType<typeof passendeBegriffe>;
+  abkTreffer: ReturnType<typeof passendeAbk>;
+  offeneBegriffe: string[];
+  setOffeneBegriffe: (werte: string[]) => void;
+}) {
+  const trefferZahl = offen === "begriffe" ? begriffTreffer.length : abkTreffer.length;
+  return (
+    <>
+      {trefferZahl === 0 ? (
+        <Card className="grid place-items-center px-8 py-10 text-center text-sm text-muted-foreground">
+          Dazu steht hier nichts. Andere Schreibweise versuchen?
+        </Card>
+      ) : offen === "begriffe" ? (
+        /* Aufklappbar, und bei aktiver Suche offen — wie in der alten App.
+           ⚠️ Anders als `<details>` haengt das Accordion den Inhalt AUS, solange
+           zugeklappt ist: die Definition steht dann nicht im DOM. Fuer die Suche
+           ist das gleichgueltig (sie liest den Bestand, nicht die Seite). */
+        <Accordion type="multiple" className="flex flex-col gap-2"
+                   value={offeneBegriffe} onValueChange={setOffeneBegriffe}>
+          {begriffTreffer.map((b) => (
+            <AccordionItem key={b.term} value={b.term} className="rounded-lg border px-4 py-1">
+              <AccordionTrigger className="text-[0.9375rem] font-medium">
+                <span>
+                  {b.term}{" "}
+                  <Badge variant="secondary" className="ml-1 font-normal">{b.modul}</Badge>
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="max-w-[70ch] text-[0.8125rem] leading-relaxed whitespace-pre-line text-muted-foreground">
+                {b.def}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      ) : (
+        <div className="flex flex-col gap-2">
+          {abkTreffer.map((a) => (
+            <div key={a.kurz} className="rounded-lg border px-4 py-3">
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-[0.9375rem] font-medium">{a.kurz}</span>
+                <Badge variant="secondary" className="font-normal">{a.kat}</Badge>
+              </div>
+              <div className="mt-1 text-[0.875rem]">{a.lang}</div>
+              <div className="mt-1 max-w-[70ch] text-[0.8125rem] leading-relaxed text-muted-foreground">
+                {a.def}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </>
   );
 }

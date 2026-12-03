@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useEffectEvent, useMemo, useReducer } from "react";
+import { Fragment, useCallback, useEffect, useEffectEvent, useMemo, useReducer } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -226,7 +226,7 @@ export function Warnungen({ lernstand }: { lernstand: StandHaken }) {
 function Fachreiter({ bestand }: { bestand: ReturnType<typeof bestandJeGebiet> }) {
   const faecher = GEBIETE.filter((g) => g.teil !== "M09" && bestand[g.id] > 0);
   return (
-    <div className="px-6 pt-4">
+    <div className="@container px-6 pt-4">
         {/* ⛔ N25b, gemessen 22.09.: `h-auto` allein genuegt NICHT - die Liste traegt aus shadcn
             die Variante `group-data-horizontal/tabs:h-8`, die tw-merge nicht ersetzt. Die Leiste
             blieb 32 px hoch, waehrend ihre Kinder auf scrollHeight 131 umbrachen und SICHTBAR
@@ -237,13 +237,19 @@ function Fachreiter({ bestand }: { bestand: ReturnType<typeof bestandJeGebiet> }
             Alles
           </TabsTrigger>
           {faecher.map((g, i) => (
+            <Fragment key={g.id}>
+            {/* A67 (03.12.2026, gemessen bei 1280 px: Leiste 1176 px, eine Zeile braucht ~1308 px):
+                passt nicht alles in eine Zeile, bricht die Leiste an der Teilgrenze A|B um –
+                sonst stand „B3 WiSo“ allein in Zeile 2. */}
+            {i > 0 && faecher[i - 1]!.teil !== g.teil && (
+              <div aria-hidden="true" data-teil="reiterumbruch" className="h-0 basis-full @min-[82rem]:hidden" />
+            )}
             <TabsTrigger
-              key={g.id}
               value={g.id}
               title={g.name}
               className={cn(
                 "min-w-0 flex-1 justify-start gap-2 whitespace-normal px-3 text-[0.8125rem] basis-[9.5rem]",
-                i > 0 && faecher[i - 1]!.teil !== g.teil && "ml-3",
+                i > 0 && faecher[i - 1]!.teil !== g.teil && "@min-[82rem]:ml-3",
               )}
             >
               <span className="font-mono text-[0.6875rem] tracking-wide text-muted-foreground">{g.id}</span>
@@ -252,6 +258,7 @@ function Fachreiter({ bestand }: { bestand: ReturnType<typeof bestandJeGebiet> }
                 {bestand[g.id]}
               </span>
             </TabsTrigger>
+            </Fragment>
           ))}
         </TabsList>
     </div>

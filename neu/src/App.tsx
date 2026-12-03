@@ -99,6 +99,30 @@ const SCHIRME: Record<Bereich, (k: SchirmKontext) => ReactNode> = {
    `app.pool.jsdom.test.tsx` prueft die Liste gegen die Importe. */
 export const OHNE_POOL: ReadonlySet<Bereich> = new Set<Bereich>(["start", "stat", "gen", "gantt", "netzplan", "spickzettel"]);
 
+/* N20b: liegengebliebene Meldungen beim Start und bei wiederhergestellter
+   Verbindung nachschicken. ⚠️ Fehler bleiben still – die Meldung wartet weiter. */
+function useMeldeNachschub() {
+  useEffect(() => {
+    const nach = () => { void sendeAusstehende(localStorage, (u, i) => fetch(u, i), __APP_VERSION__).catch(() => 0); };
+    nach();
+    window.addEventListener("online", nach);
+    return () => window.removeEventListener("online", nach);
+  }, []);
+}
+
+/* Nur, was gemessen ist. `null` heisst: es gibt die Zahl noch nicht. */
+function messwerteAus(k: ReturnType<typeof kennzahlen>): Messwert[] {
+  return [
+    { wert: `${k.heute}/${k.tagesziel}`, bezeichnung: "heute" },
+    ...(k.quote === null
+      ? []
+      : [{ wert: `${k.quote} %`, bezeichnung: `Trefferquote (${k.beantwortet})` }]),
+    ...(k.tageBisPruefung === null
+      ? []
+      : [{ wert: String(k.tageBisPruefung), bezeichnung: "Tage bis zur Prüfung" }]),
+  ];
+}
+
 export default function App() {
   const lernstand = useLernstand();
   const pool = usePoolStatus();
@@ -152,26 +176,10 @@ export default function App() {
     return () => window.removeEventListener("hashchange", nachAdresse);
   }, [wechsle]);
 
-  /* N20b: liegengebliebene Meldungen beim Start und bei wiederhergestellter
-     Verbindung nachschicken. ⚠️ Fehler bleiben still – die Meldung wartet weiter. */
-  useEffect(() => {
-    const nach = () => { void sendeAusstehende(localStorage, (u, i) => fetch(u, i), __APP_VERSION__).catch(() => 0); };
-    nach();
-    window.addEventListener("online", nach);
-    return () => window.removeEventListener("online", nach);
-  }, []);
+  useMeldeNachschub();
   const k = kennzahlen(lernstand.stand);
 
-  /* Nur, was gemessen ist. `null` heisst: es gibt die Zahl noch nicht. */
-  const messwerte: Messwert[] = [
-    { wert: `${k.heute}/${k.tagesziel}`, bezeichnung: "heute" },
-    ...(k.quote === null
-      ? []
-      : [{ wert: `${k.quote} %`, bezeichnung: `Trefferquote (${k.beantwortet})` }]),
-    ...(k.tageBisPruefung === null
-      ? []
-      : [{ wert: String(k.tageBisPruefung), bezeichnung: "Tage bis zur Prüfung" }]),
-  ];
+  const messwerte = messwerteAus(k);
 
   const kopf = TITEL[bereich] ?? { titel: bereich, untertitel: "" };
 

@@ -123,3 +123,13 @@ describe("N25 P2: Name und Beschreibung getrennt", () => {
       .toHaveAccessibleDescription(/Auswahlfragen zeigen zuerst nur die Frage/);
   });
 });
+
+describe("App-Version (A67)", () => {
+  it("zeigt die eingebaute Version – dieselbe, die Fehlerberichte tragen", async () => {
+    const nutzer = userEvent.setup({ delay: null });
+    render(<App />);
+    await nachEinstellungen(nutzer);
+    expect(__APP_VERSION__).toMatch(/^\d+\.\d+\.\d+/);
+    expect(screen.getByText("App-Version " + __APP_VERSION__)).toBeTruthy();
+  });
+});

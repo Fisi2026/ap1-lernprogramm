@@ -15,7 +15,7 @@
   },
   {
    "id": "A67",
-   "titel": "Vorgemerkt aus der Sichtprüfung 03.12. (nur auf Nutzer-Zuruf): App-Version in den Einstellungen anzeigen (klein, Patch) · Desktop: „B3 WiSo“ bricht allein in die 2. Filterzeile um (kosmetisch) · Kurstext in der App – Verweis „Siehe Modul 0X, Abschnitt X.Y“ anklickbar machen (groß: Opus-Plan + Nutzer-Entscheid)",
+   "titel": "Vorgemerkt aus der Sichtprüfung 03.12. (nur auf Nutzer-Zuruf): Kurstext in der App – Verweis „Siehe Modul 0X, Abschnitt X.Y“ anklickbar machen (groß: Opus-Plan + Nutzer-Entscheid); App-Version in den Einstellungen und Umbruch der Gebiets-Reiter an der Teilgrenze A|B erledigt mit BUILD_LOG 366",
    "status": "offen",
    "beleg": "BUILD_LOG 362"
   },
@@ -33,21 +33,21 @@
   },
   {
    "id": "A71",
-   "titel": "N44 App-Code auf 10: 8 Funktionen über CCN 15 (u. a. `bearbeite` 49, `Karteikarte` 28, Hotspot 22) zerlegen, 18 über 80 Zeilen zerlegen oder begründen, Mutation `gekonnt.ts` 77,6 % / `glossartip.ts` 78,6 % heben; danach Release (vorher fragen) (~1–2 Tage, angenommen)",
-   "status": "offen",
-   "beleg": "BUILD_LOG 364"
+   "titel": "N44 App-Code: 26 Funktionen in 4 parallelen Sitzungen zerlegt – Ratsche oxlint CCN>15 8→0, CCN>20 3→0, Zeilen>50 42→36, Zeilen>80 18→0, jscpd 17→15; Mutation kern+server (6 Dateien) 91,04→91,92 %, neuer Test verbuchen.test.ts; Verhalten gleich (Schnappschüsse, DOM-Vergleich, pruefer ohne Fund)",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 366"
   },
   {
    "id": "A72",
-   "titel": "N50 Fragenqualität: Q1 Entscheid je Regel (R1 längste=richtig nur mc/szenario2 bewacht – dropdown/mehrfach/bild nicht; R2 absolute Begriffe 176, R3 „keine/alle der genannten“ 1 = M02-018, R4 Wortwiederholung 232; `tools/item_flaws.js`, Vorschlag `tools/item_flaws_befund.md` §5) · Q2 Problemfragen aus dem Lernstand (Fehlversuche je Frage, Leech-Muster) nicht gebaut",
-   "status": "offen",
-   "beleg": "BUILD_LOG 364"
+   "titel": "N50 Fragenqualität Q1: R1-Wächter längste=richtig auf dropdown/mehrfach/bild ausgeweitet (Ratsche 15/90/6, szenario2 26), R3 M02-018 umformuliert (R3 1→0); R2/R4 nur Befund (`tools/item_flaws_befund.md` §6); Q2 nach Nutzer-Entscheid 03.12. nicht gebaut",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 366"
   },
   {
    "id": "A73",
-   "titel": "N46 Abschluss: Neuprüfung OWASP Top 10:2025 + ASVS 5.0 + WCAG 2.2 (axe zuletzt 09.10., nicht in CI), Scorecard-Punkte (Code-Review 0, Maintained 0, CII 0), Ziel-Kennzahlen N43, Opus-Gegenprüfung, dann Release",
-   "status": "offen",
-   "beleg": "BUILD_LOG 364"
+   "titel": "N46 Abschluss Teil 1: axe-Ratsche WCAG 2.2 A/AA im CI-Rauchtest (`tools/sichtpruefung/axe.js`, 72 Ansichten, 14+2 eingefroren) und Audit-Befund OWASP 2025/ASVS 5.0/WCAG 2.2 (`docs/befunde/BEFUNDE_AUDIT_N46.md`: 0 hoch, 2 mittel, 7 niedrig, 11 Hinweise) – ohne Fixes (Nutzer-Entscheid 03.12.)",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 366"
   },
   {
    "id": "A69",
@@ -432,6 +432,18 @@
    "titel": "Kleine UI-Fixes (Sichtprüfung v2.14.14): Fehler-Deck-Beschriftung, Gebiets-Reiter, Tagesserie ohne Daten, Doppeltext Start, M07-117",
    "status": "erledigt",
    "beleg": "BUILD_LOG 361"
+  },
+  {
+   "id": "A74",
+   "titel": "N44 Rest: Mutation `gekonnt.ts` 77,6 % / `glossartip.ts` 78,6 % heben (Stryker, Schwelle 91 %), `startseite.ts` 79,7 % / `verbuchen.ts` 88,0 % nachsehen; 36 Funktionen über 50 Zeilen sichten",
+   "status": "offen",
+   "beleg": "BUILD_LOG 366"
+  },
+  {
+   "id": "A75",
+   "titel": "N46 Fixes aus `docs/befunde/BEFUNDE_AUDIT_N46.md` (je Punkt Nutzer-Entscheid): mittel N46-1 CLOUDFLARE_API_TOKEN nur am Deploy-Schritt statt am ganzen Job (ci.yml), N46-2 sichtbarer Fokus an Hotspot-Zonen (Hotspot.tsx, WCAG 2.4.7) · niedrig N46-3 TLS 1.0/1.1 abschalten, N46-4 HTTP umleiten, N46-5 HSTS/Referrer-Policy an der API, N46-6 Fristen für Abhängigkeits-Lücken, N46-7 ws über wrangler, N46-8 Sicherheitsereignisse protokollieren, N46-9 Tagesgrenze je Absender · Hinweise N46-10…20 (u. a. axe 14+2 einstufen, Fokus beim Bereichswechsel, Seitentitel, Scorecard 7,2)",
+   "status": "offen",
+   "beleg": "BUILD_LOG 366"
   }
  ]
 }

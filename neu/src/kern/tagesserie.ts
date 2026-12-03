@@ -54,15 +54,21 @@ export function schwaechstesGebiet(stand: Lernstand, alle: readonly Frage[]): st
   return schwaechstesGebietMitDaten(stand, alle).gebiet;
 }
 
-/** Wie `schwaechstesGebiet`, sagt aber dazu, ob die Wahl auf Daten beruht (`mitDaten`: mindestens ein Gebiet
-    mit genug Antworten). Ohne Daten ist das Gebiet nur der Start (das am wenigsten geuebte) – keine „Schwaeche“. */
-export function schwaechstesGebietMitDaten(stand: Lernstand, alle: readonly Frage[]): { gebiet: string; mitDaten: boolean } {
-  const spg = statProGebiet(stand.statistik);
+/** Die Gebiete, zu denen es Fragen im AP-Filter gibt. */
+function vorhandeneGebiete(stand: Lernstand, alle: readonly Frage[]): Set<string> {
   const vorhanden = new Set<string>();
   for (const f of alle) {
     const g = passtAP(stand, f) ? gebietFuer(f) : undefined;
     if (g !== undefined) vorhanden.add(g);   /* N38 Q1: ohne Gebiet fragt `has(code)` ohnehin nie danach */
   }
+  return vorhanden;
+}
+
+/** Wie `schwaechstesGebiet`, sagt aber dazu, ob die Wahl auf Daten beruht (`mitDaten`: mindestens ein Gebiet
+    mit genug Antworten). Ohne Daten ist das Gebiet nur der Start (das am wenigsten geuebte) – keine „Schwaeche“. */
+export function schwaechstesGebietMitDaten(stand: Lernstand, alle: readonly Frage[]): { gebiet: string; mitDaten: boolean } {
+  const spg = statProGebiet(stand.statistik);
+  const vorhanden = vorhandeneGebiete(stand, alle);
   let best: { gebiet: string; q: number } | null = null;
   let least: { gebiet: string; g: number } | null = null;
   for (const [code] of GEBIETE) {

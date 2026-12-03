@@ -231,6 +231,17 @@ jobs:
           PW_KANAL: chrome
         run: node tools/sichtpruefung/rauch.js
 
+      # A73 (N46, 03.12.2026): axe-Ratsche WCAG 2.2 A/AA ueber denselben v2/-Stand; die Zahl je Regel darf nur sinken
+      # (tools/sichtpruefung/axe_grenzen.json). Nur hier, nicht in check.sh: braucht Browser, lokal 108-145 s.
+      - name: axe-core nach Lockfile
+        working-directory: .tooling
+        run: npm ci --no-fund --no-audit --loglevel=error
+
+      - name: axe-Ratsche im echten Browser
+        env:
+          PW_KANAL: chrome
+        run: node tools/sichtpruefung/axe.js
+
   # Sammel-Job = das alte Urteil „ALLES GRÜN". Name und Schluessel `check` bleiben, damit `release`/`deploy` (needs: check)
   # und eine etwaige Branch-Schutz-Regel auf „check.sh (voll)" unveraendert greifen. `if: always()`: ein roter oder
   # uebersprungener Teil macht ihn ROT (ein uebersprungener Job waere sonst „gruen" - die Falle aus R2a).

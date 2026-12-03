@@ -65,6 +65,8 @@ export function Einstellungen({ lernstand, oeffneMeldungen }: {
         <Abschnitt teil="datenschutz" titel="Datenschutz" beschreibung="Wer verantwortlich ist und welche Daten wohin gehen.">
           <DatenschutzHinweis />
         </Abschnitt>
+        {/* A67 (03.12.2026): installierte Version sichtbar – dieselbe Quelle wie Fehlerbericht und Service Worker. */}
+        <p className="text-sm text-muted-foreground" data-teil="version">App-Version {__APP_VERSION__}</p>
       </div>
     </div>
   );
@@ -235,9 +237,34 @@ function AbschnittMeldungen({ lernstand: { stand }, oeffneMeldungen }: {
 }
 
 function AbschnittSpeicher({ lernstand }: { lernstand: StandHaken }) {
-  const { stand, aendere } = lernstand;
   /* N31: einmal beim Oeffnen gezaehlt - die Liste waechst nur beim Laden. */
   const [sicherungenZahl] = useState(() => sicherungen().length);
+  return (
+    <Abschnitt teil="speicher" titel="Speicher" beschreibung="Wie sicher dein Lernstand auf diesem Gerät liegt.">
+      <Field>
+        <FieldTitle>Dauerhafter Speicher</FieldTitle>
+        <FieldDescription data-dauerhaft={lernstand.dauerhaft}>{DAUERHAFT[lernstand.dauerhaft]}</FieldDescription>
+      </Field>
+      <FieldSeparator />
+      <LernstandDatei lernstand={lernstand} />
+      <FieldSeparator />
+      <BeimStartGelesen lernstand={lernstand} sicherungenZahl={sicherungenZahl} />
+      {lernstand.konflikte > 0 && (
+        <>
+          <FieldSeparator />
+          <Field>
+            <FieldTitle>Anderer Tab</FieldTitle>
+            <FieldDescription>
+              {lernstand.konflikte === 1 ? "Einmal" : `${lernstand.konflikte}-mal`} lag schon ein neuerer Stand aus einem anderen Tab vor; er wurde übernommen statt überschrieben.
+            </FieldDescription>
+          </Field>
+        </>
+      )}
+    </Abschnitt>
+  );
+}
+
+function LernstandDatei({ lernstand: { stand, aendere } }: { lernstand: StandHaken }) {
   /* AUD-B2: Lernstand als Datei. Ein gelesener Import WARTET auf die Rueckfrage, bevor er ersetzt. */
   const dateiWahl = useRef<HTMLInputElement>(null);
   const [importBereit, setImportBereit] = useState<Extract<Import, { ok: true }> | null>(null);
@@ -268,85 +295,78 @@ function AbschnittSpeicher({ lernstand }: { lernstand: StandHaken }) {
   }
 
   return (
-    <Abschnitt teil="speicher" titel="Speicher" beschreibung="Wie sicher dein Lernstand auf diesem Gerät liegt.">
-      <Field>
-        <FieldTitle>Dauerhafter Speicher</FieldTitle>
-        <FieldDescription data-dauerhaft={lernstand.dauerhaft}>{DAUERHAFT[lernstand.dauerhaft]}</FieldDescription>
-      </Field>
-      <FieldSeparator />
-      <Field data-teil="lernstanddatei">
-        <FieldTitle>Lernstand als Datei</FieldTitle>
-        <FieldDescription>
-          Der Lernstand liegt nur in diesem Browser. Als Datei nimmst du ihn auf ein anderes Gerät mit
-          oder holst ihn nach dem Löschen der Browserdaten zurück.
-        </FieldDescription>
-        <div className="flex flex-wrap gap-2">
-          <Button size="sm" variant="secondary"
-                  onClick={() => { const zeitpunkt = Date.now(); setDateiMeldung(null);
-                    const f = bieteDateiAn(dateiname(zeitpunkt), alsDatei(stand, zeitpunkt, __APP_VERSION__), "application/json;charset=utf-8");
-                    if (f) setDateiMeldung({ art: "fehler", text: "Speichern nicht möglich: " + f }); }}>
-            Lernstand speichern
-          </Button>
-          <Button size="sm" variant="secondary" onClick={() => dateiWahl.current?.click()}>
-            Lernstand laden …
-          </Button>
-          <input ref={dateiWahl} type="file" accept="application/json,.json" className="hidden"
-                 aria-label="Lernstand-Datei wählen" onChange={(e) => void waehleDatei(e)} />
-        </div>
-        {importBereit && (
-          <fieldset aria-label="Lernstand ersetzen?" className="min-w-0 grid gap-2 rounded-md border border-destructive/40 p-3 text-sm">
-            <p>
-              Den Lernstand auf diesem Gerät durch die Datei ersetzen
-              {importBereit.exportiert ? ` (gespeichert am ${new Date(importBereit.exportiert).toLocaleString("de-DE")})` : ""}?
-              Der bisherige Stand wird vorher auf diesem Gerät gesichert.
-              {importBereit.reparaturen.length > 0 && ` ${importBereit.reparaturen.length === 1 ? "Eine Stelle wird" : `${importBereit.reparaturen.length} Stellen werden`} dabei repariert.`}
-            </p>
-            <div className="flex gap-2">
-              <Button size="sm" variant="destructive" onClick={ersetzeStand}>Ersetzen</Button>
-              <Button size="sm" variant="secondary" onClick={() => setImportBereit(null)}>Abbrechen</Button>
-            </div>
-          </fieldset>
-        )}
-        {dateiMeldung && (
-          <output className={"block text-sm " + (dateiMeldung.art === "fehler" ? "text-destructive" : "text-muted-foreground")}>
-            {dateiMeldung.text}
-          </output>
-        )}
-      </Field>
-      <FieldSeparator />
-      <Field>
-        <FieldTitle>Beim Start gelesen</FieldTitle>
-        {lernstand.reparaturen.length === 0 ? (
-          <FieldDescription>Ohne Reparatur.</FieldDescription>
-        ) : (
-          <>
-            <FieldDescription>
-              {lernstand.reparaturen.length === 1 ? "Eine Stelle" : `${lernstand.reparaturen.length} Stellen`} repariert
-              {lernstand.gesichert ? " – das Original ist auf diesem Gerät gesichert." : "."}
-            </FieldDescription>
-            <ul className="list-disc pl-5 text-sm text-muted-foreground">
-              {lernstand.reparaturen.map((r) => <li key={r}>{r}</li>)}
-            </ul>
-          </>
-        )}
-        {sicherungenZahl > 0 && (
-          <FieldDescription>
-            {sicherungenZahl === 1 ? "Eine Sicherung" : `${sicherungenZahl} Sicherungen`} eines früheren Stands (nicht lesbar, repariert oder vor dem Laden einer Datei) {sicherungenZahl === 1 ? "liegt" : "liegen"} auf diesem Gerät.
-          </FieldDescription>
-        )}
-      </Field>
-      {lernstand.konflikte > 0 && (
+    <Field data-teil="lernstanddatei">
+      <FieldTitle>Lernstand als Datei</FieldTitle>
+      <FieldDescription>
+        Der Lernstand liegt nur in diesem Browser. Als Datei nimmst du ihn auf ein anderes Gerät mit
+        oder holst ihn nach dem Löschen der Browserdaten zurück.
+      </FieldDescription>
+      <div className="flex flex-wrap gap-2">
+        <Button size="sm" variant="secondary"
+                onClick={() => { const zeitpunkt = Date.now(); setDateiMeldung(null);
+                  const f = bieteDateiAn(dateiname(zeitpunkt), alsDatei(stand, zeitpunkt, __APP_VERSION__), "application/json;charset=utf-8");
+                  if (f) setDateiMeldung({ art: "fehler", text: "Speichern nicht möglich: " + f }); }}>
+          Lernstand speichern
+        </Button>
+        <Button size="sm" variant="secondary" onClick={() => dateiWahl.current?.click()}>
+          Lernstand laden …
+        </Button>
+        <input ref={dateiWahl} type="file" accept="application/json,.json" className="hidden"
+               aria-label="Lernstand-Datei wählen" onChange={(e) => void waehleDatei(e)} />
+      </div>
+      {importBereit && <ImportRueckfrage bereit={importBereit} ersetze={ersetzeStand} abbrechen={() => setImportBereit(null)} />}
+      {dateiMeldung && (
+        <output className={"block text-sm " + (dateiMeldung.art === "fehler" ? "text-destructive" : "text-muted-foreground")}>
+          {dateiMeldung.text}
+        </output>
+      )}
+    </Field>
+  );
+}
+
+/** Die Rueckfrage vor dem Ersetzen des Lernstands durch eine gelesene Datei. */
+function ImportRueckfrage({ bereit, ersetze, abbrechen }: {
+  bereit: Extract<Import, { ok: true }>; ersetze: () => void; abbrechen: () => void;
+}) {
+  return (
+    <fieldset aria-label="Lernstand ersetzen?" className="min-w-0 grid gap-2 rounded-md border border-destructive/40 p-3 text-sm">
+      <p>
+        Den Lernstand auf diesem Gerät durch die Datei ersetzen
+        {bereit.exportiert ? ` (gespeichert am ${new Date(bereit.exportiert).toLocaleString("de-DE")})` : ""}?
+        Der bisherige Stand wird vorher auf diesem Gerät gesichert.
+        {bereit.reparaturen.length > 0 && ` ${bereit.reparaturen.length === 1 ? "Eine Stelle wird" : `${bereit.reparaturen.length} Stellen werden`} dabei repariert.`}
+      </p>
+      <div className="flex gap-2">
+        <Button size="sm" variant="destructive" onClick={ersetze}>Ersetzen</Button>
+        <Button size="sm" variant="secondary" onClick={abbrechen}>Abbrechen</Button>
+      </div>
+    </fieldset>
+  );
+}
+
+function BeimStartGelesen({ lernstand, sicherungenZahl }: { lernstand: StandHaken; sicherungenZahl: number }) {
+  return (
+    <Field>
+      <FieldTitle>Beim Start gelesen</FieldTitle>
+      {lernstand.reparaturen.length === 0 ? (
+        <FieldDescription>Ohne Reparatur.</FieldDescription>
+      ) : (
         <>
-          <FieldSeparator />
-          <Field>
-            <FieldTitle>Anderer Tab</FieldTitle>
-            <FieldDescription>
-              {lernstand.konflikte === 1 ? "Einmal" : `${lernstand.konflikte}-mal`} lag schon ein neuerer Stand aus einem anderen Tab vor; er wurde übernommen statt überschrieben.
-            </FieldDescription>
-          </Field>
+          <FieldDescription>
+            {lernstand.reparaturen.length === 1 ? "Eine Stelle" : `${lernstand.reparaturen.length} Stellen`} repariert
+            {lernstand.gesichert ? " – das Original ist auf diesem Gerät gesichert." : "."}
+          </FieldDescription>
+          <ul className="list-disc pl-5 text-sm text-muted-foreground">
+            {lernstand.reparaturen.map((r) => <li key={r}>{r}</li>)}
+          </ul>
         </>
       )}
-    </Abschnitt>
+      {sicherungenZahl > 0 && (
+        <FieldDescription>
+          {sicherungenZahl === 1 ? "Eine Sicherung" : `${sicherungenZahl} Sicherungen`} eines früheren Stands (nicht lesbar, repariert oder vor dem Laden einer Datei) {sicherungenZahl === 1 ? "liegt" : "liegen"} auf diesem Gerät.
+        </FieldDescription>
+      )}
+    </Field>
   );
 }
 

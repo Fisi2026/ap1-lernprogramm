@@ -103,21 +103,7 @@ export function Rechner() {
           className={"block min-h-5 text-right text-sm " + (meldung.fehler ? "text-destructive" : "text-muted-foreground")}>
           {meldung.text}
         </output>
-        <fieldset aria-label="Tasten" className="min-w-0 grid grid-cols-4 gap-1.5">
-          {TASTEN.map((taste) => (
-            <Button
-              key={taste.zeichen}
-              type="button"
-              variant={taste.aktion === "gleich" ? "default" : "outline"}
-              aria-label={taste.name === taste.zeichen ? undefined : taste.name}
-              title={taste.name === taste.zeichen ? undefined : taste.name}
-              onClick={() => fuehreAus(taste)}
-              className="h-9 font-mono"
-            >
-              {taste.zeichen}
-            </Button>
-          ))}
-        </fieldset>
+        <Tastenfeld aufTaste={fuehreAus} />
       </div>
       <p className="text-xs text-muted-foreground">{RECHNER_TEXTE.hinweis}</p>
       <Field>
@@ -126,6 +112,26 @@ export function Rechner() {
           placeholder={RECHNER_TEXTE.notizPlatzhalter} />
       </Field>
     </section>
+  );
+}
+
+function Tastenfeld({ aufTaste }: { aufTaste: (taste: Taste) => void }) {
+  return (
+    <fieldset aria-label="Tasten" className="min-w-0 grid grid-cols-4 gap-1.5">
+      {TASTEN.map((taste) => (
+        <Button
+          key={taste.zeichen}
+          type="button"
+          variant={taste.aktion === "gleich" ? "default" : "outline"}
+          aria-label={taste.name === taste.zeichen ? undefined : taste.name}
+          title={taste.name === taste.zeichen ? undefined : taste.name}
+          onClick={() => aufTaste(taste)}
+          className="h-9 font-mono"
+        >
+          {taste.zeichen}
+        </Button>
+      ))}
+    </fieldset>
   );
 }
 
