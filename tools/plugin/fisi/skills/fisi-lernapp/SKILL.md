@@ -123,8 +123,12 @@ Liste der Überschriften). `regeln/*.md` werden immer ganz gelesen; welche, sagt
   Darum endet jeder Befehl über 4000 Zeichen mit einer eigenen Zeile `#ENDE` (fehlt sie, lehnt der
   Server ab), und alles über ~6000 Zeichen wird in Stücken geschrieben (`cat >`, dann `cat >>`) und
   mit `wc -c` geprüft. Die Kopfzeile nennt die angekommene Länge (`BEFEHL=<n> Zeichen`).
-- **Aufrufe bündeln:** jeder Brücken-Aufruf kostet ~4 s Leerlauf. Messungen zusammenfassen, die
+- **Aufrufe bündeln:** ein Brücken-Aufruf aus Chat/Cowork kostet ~4 s Leerlauf (angenommen), im Code-Tab
+  ≈ 0,5 s je Aufruf (gemessen 04.12.2026, `docs/befunde/BEFUNDE_TRAINING_SHELL.md` M1). Messungen zusammenfassen, die
   Wartezeit eines Hintergrundlaufs mit anderer Arbeit füllen.
+- **Worktree-Sitzungen (V7, Nutzer-Entscheid 04.12.2026):** die Training Shell arbeitet immer im Hauptbaum (`CWD=` der
+  Kopfzeile, Befund M10) – eine Worktree-Sitzung nutzt für git, Tests und `check.sh` ihr eigenes Bash-Werkzeug im
+  Worktree, nie die Training Shell. Jeder Brief an eine Worktree-Sitzung trägt diesen Satz.
 - **Ausgaben klein:** `NO_COLOR=1 npx vitest run <pfad> --reporter=dot`; große Ausgaben nach
   `_to_delete/helfer/` umleiten und mit `grep`/`tail` lesen; `bash ci2.sh` zeigt die Kurzfassung
   (alles in `ci_log.txt`). Kein `rtk vitest` – es verschluckt das Ergebnis.
@@ -221,6 +225,9 @@ und „Semgrep“; nur Squash. Ein direkter Push auf main scheitert („required
      `git config user.email 304312238+Fisi2026@users.noreply.github.com` und `user.name Fisi2026` (sonst Wächter 4e14 rot).
   8. **Push-Fallback:** wird der Push der Unter-Sitzung abgelehnt, schickt sie `git format-patch origin/main --stdout` per
      `send_message` an den Orchestrator (der Transport maskiert `>`/`<` als `&gt;`/`&lt;` – vor `git am` zurückwandeln).
+  9. **Leitung schlank (A79, Nutzer-Entscheid 04.12.2026, BUILD_LOG 369):** die Leitung zerlegt, übernimmt (`cherry-pick -n`),
+     schreibt die gemeinsamen Dateien, fährt den einen `check.sh` und committet/pusht. Messungen, Proben, Live-Prüfungen und
+     Recherchen gibt sie an Unter-Sitzungen (gemessen BUILD_LOG 368: Leitung 55 % Shell-Arbeit, 17 % Kommunikation bei ~200k).
 
 - Nur `*.md` / `tools/plugin/` geändert: Schritte 2–8 in EINEM Lauf –
   `bash tools/hinter.sh dc 'bash tools/doku_commit.sh _to_delete/helfer/<msg>.txt <pfade>'`, dann `bash tools/warte.sh dc 45`

@@ -724,3 +724,9 @@ Empfehlung für alle: **umsetzen** – jede Zeile gleicht eine Frage an den jetz
 **Pool-/Spickzettel-Punkte (nur melden, nicht geändert):**
 - M07-117 `erklaerungLang`: „der IT-Leiter überwacht Admin, Support und Netzwerk“ – das Bild zeigt „IT-Abteilung“ mit drei Teams; Beleg `pool_query.js frage M07-117` (svg-Texte). Vorschlag: „IT-Abteilung“, Nachteil-Satz entsprechend. Niedrig.
 - Spickzettel: nichts Neues aus diesem Lauf.
+
+## Nachlauf 04.12.2026 – Break-even (Paket A80-3)
+
+| ID | Ergebnis |
+|---|---|
+| M03-712, 714, 715, M02-213 | Lücke: „Break-even“ stand in keiner Kursdatei (`grep -ci break.even 0[1-8]_*.md` = 0) → Kurs 03 (3.4) um Abschnitt „Break-even-Punkt“ ergänzt (Fixkosten ÷ Deckungsbeitrag je Stück; Angebotsvergleich mit Beispiel 4.800 € ÷ 0,25 € = 19.200 wie M03-715) |

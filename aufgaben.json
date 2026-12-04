@@ -460,14 +460,26 @@
   {
    "id": "A78",
    "titel": "N46 nach dem Merge von BUILD_LOG 368: Ruleset „main“ um Pflicht-Check CodeQL „Analyse (javascript-typescript)“ ergänzen (N46-14, `gh api`) · live messen: charset an `/` und `/app-sw.js` (N46-10, sonst zurücknehmen), `/.well-known/security.txt` 200 text/plain, `http://…/api/meldungen` 403, HSTS an `/api/*`",
-   "status": "offen",
-   "beleg": "BUILD_LOG 368"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 369: Ruleset „main“ + Pflicht-Check CodeQL „Analyse (javascript-typescript)“ (Nutzer-Ja 04.12.); live gemessen: charset utf-8 an / und /app-sw.js (bleibt), security.txt 200 text/plain, http /api 403, HSTS + Referrer-Policy an /api"
   },
   {
    "id": "A79",
    "titel": "Kommunikation Leitung ↔ Unter-Sitzungen günstiger (Nutzer 04.12.): gemessen Kommunikation 17 % (Leitung) / 6 % (Unter-Sitzung), Hauptposten Shell-Arbeit der Leitung bei ~200k Kontext (55 %); Kontextanzeige App 400k vs. Hook 1000k klären – Hebel nach Nutzer-Entscheid",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 369: Nutzer-Entscheid 04.12. „Leitung schlank halten“ – Skill fisi-lernapp Block „Orchestrator“ 9 (Plugin 1.3.25)"
+  },
+  {
+   "id": "A80",
+   "titel": "Nachlauf-Befunde 04.12. (docs/befunde/NACHLAUF_BEFUNDE_2026-12-04.md): A80-1 Pool M03-533 Frage-ID, M04-019 + Wächter · A80-2 Abkürzungen AVE/AWS in abkuerzungen.ts + AP (ein Eintrag, beide Bedeutungen) · A80-3 Kurs 03 Break-even + newline= in Werkzeugen",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 369: A80-1 9ffa818, A80-2 3282a7a + AP, A80-3 d9458eb; Release v2.14.18"
+  },
+  {
+   "id": "A81",
+   "titel": "Training Shell 1.2.0 einspielen (nach Merge von BUILD_LOG 369): `bash tools/training-shell/einspielen.sh`, `.mcpb` von Hand installieren, App neu starten, Kopfzeile `SERVER=1.2.0` ohne ⚠️, Gegenprobe Befehl > 8186 Zeichen · danach V4: Sentinel auf der Brücke (Chat/Cowork) messen (docs/befunde/BEFUNDE_TRAINING_SHELL.md)",
    "status": "offen",
-   "beleg": "BUILD_LOG 368"
+   "beleg": "BUILD_LOG 369"
   }
  ]
 }

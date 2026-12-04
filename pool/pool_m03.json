@@ -6471,7 +6471,7 @@
       }
     ],
     "erklaerungKurz": "Speicherbedarf = tägliche Datenmenge × Redundanzfaktor × Aufbewahrungstage ÷ 1.000. MB und GB sind dezimale Präfixe; die binäre Umrechnung mit 1.024 gehört zu MiB und GiB.",
-    "erklaerungLang": "So rechnest du den Speicherbedarf:\n• Schritt 1: {tagesMB} MB × {redundanz} = {s1} MB pro Tag (tägliche Menge × Zahl der Kopien).\n• Schritt 2: {s1} MB × {tage} Tage = {s2} MB.\n• Schritt 3: {s2} ÷ 1.000 ≈ {s3|2} GB.\n• MB und GB sind dezimale SI-Präfixe (Faktor 1.000). Wer mit 1.024 rechnet, erhält MiB und GiB – siehe M03-953, das diesen Weg konsequent geht.\nMerke: Die Lösung muss oberhalb von {s3|2} GB liegen (mit Sicherheitspuffer).",
+    "erklaerungLang": "So rechnest du den Speicherbedarf:\n• Schritt 1: {tagesMB} MB × {redundanz} = {s1} MB pro Tag (tägliche Menge × Zahl der Kopien).\n• Schritt 2: {s1} MB × {tage} Tage = {s2} MB.\n• Schritt 3: {s2} ÷ 1.000 ≈ {s3|2} GB.\n• MB und GB sind dezimale SI-Präfixe (Faktor 1.000). Der Faktor 1.024 gehört zu den binären Präfixen KiB, MiB und GiB – beide Reihen nicht mischen.\nMerke: Die Lösung muss oberhalb von {s3|2} GB liegen (mit Sicherheitspuffer).",
     "verweis": "Modul 03, Abschnitt 3.3 – Berechnungen: Daten & Übertragung",
     "variablen": {
       "tagesMB": {

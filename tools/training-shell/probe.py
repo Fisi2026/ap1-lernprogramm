@@ -192,6 +192,24 @@ with tempfile.TemporaryDirectory() as t:
     for wort in ("Projektordner:", "python3", "gh-login", "identitaet", "node_modules", f"SERVER={FASSUNG}/"):
         pruefe("info nennt " + wort, wort in g, True)
 
+    print("13) Ein Befehl ueber 8186 Zeichen laeuft GANZ (1.2.0: Datei statt bash -c)")
+    # Bis 1.1.2 schnitt Git Bash das -c-Argument bei 8186 Zeichen ab - still, rc 0.
+    LANG9 = "echo ANFANG9\n" + "\n".join(["# " + ("g" * 97)] * 92) + "\necho ENDE9\n#ENDE"
+    pruefe("Befehl ist wirklich ueber 9000 Zeichen", len(LANG9) > 9000, True)
+    k = fahre([LANG9], t).get(1, "")
+    pruefe("Anfang lief", "ANFANG9" in k, True)
+    pruefe("ENDE lief (frueher abgeschnitten)", "ENDE9" in k, True)
+    befehlsdateien = [n for n in os.listdir(h) if n.startswith("befehl-")]
+    pruefe("Befehlsdateien werden weggeraeumt", befehlsdateien, [])
+
+    print("14) Python-Umlaute kommen als UTF-8 an (PYTHONUTF8)")
+    u = fahre(["python3 -c \"print('U:' + chr(228) + chr(246) + chr(252))\" || python -c \"print('U:' + chr(228) + chr(246) + chr(252))\""], t).get(1, "")
+    pruefe("U:äöü in der Antwort", "U:äöü" in u, True)
+
+    print("15) stdin ist zu: ein Befehl, der liest, haengt nicht und frisst nichts")
+    s = fahre([{"command": "cat; echo NACH_CAT", "timeout_ms": 5000}], t).get(1, "")
+    pruefe("cat kehrt sofort zurueck, Rest laeuft", "NACH_CAT" in s and "ABGEBROCHEN" not in s, True)
+
 if fehler:
     print("PROBE ROT: " + str(len(fehler)) + " Abweichung(en)")
     sys.exit(1)

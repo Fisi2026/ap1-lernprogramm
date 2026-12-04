@@ -52,6 +52,14 @@ it("ABKUERZUNGEN: genau vier Textfelder je Eintrag, Kuerzel eindeutig", () => {
   expect(new Set(a.map((x) => x.kurz)).size).toBe(a.length);
 });
 
+/* A80-2 (B46): AP mit beiden Bedeutungen in EINEM Eintrag (Kuerzel eindeutig) - Pool: Access Point M03, Abschlusspruefung M08 (Nutzer 04.12.2026). */
+it("ABKUERZUNGEN: AVE, AWS und AP stehen mit ihrer Langform im Lexikon", () => {
+  const lang = new Map(abkuerzungen.ABKUERZUNGEN.map((x) => [x.kurz, x.lang]));
+  expect(lang.get("AVE")).toBe("Allgemeinverbindlicherklärung");
+  expect(lang.get("AWS")).toBe("Amazon Web Services");
+  expect(lang.get("AP")).toBe("Access Point · Abschlussprüfung");
+});
+
 it("SPICKZETTEL ist zeichengleich mit 99_Spickzettel.md (tools/build_spick.py)", () => {
   const md = fs.readFileSync(path.join(WURZEL, "99_Spickzettel.md"), "utf8").split("\r\n").join("\n");
   expect(md.length).toBeGreaterThan(2000);
