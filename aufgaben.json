@@ -87,9 +87,9 @@
   },
   {
    "id": "A52",
-   "titel": "Plugin fisi 1.3.24 (absolute Übergabe-Schwelle 30 %, BUILD_LOG 367) in gmail UND web.de installieren (nach Merge `bash tools/werkzeug_release.sh` + `--pruefe`, .plugin per SendUserFile) – Prüfsummen messen, `tools/plugin/installiert.txt` nachziehen",
+   "titel": "Plugin fisi 1.3.25 (Nutzer-Regeln 04.12.: cherry-pick + archive im selben Zug, neue Leitung selbst starten; BUILD_LOG 368) in gmail UND web.de installieren (nach Merge `bash tools/werkzeug_release.sh` + `--pruefe`, .plugin per SendUserFile) – Prüfsummen messen, `tools/plugin/installiert.txt` nachziehen",
    "status": "offen",
-   "beleg": "BUILD_LOG 348, 358, 362"
+   "beleg": "BUILD_LOG 348, 358, 362, 368 (web.de hat 1.3.24)"
   },
   {
    "id": "A51",
@@ -442,20 +442,32 @@
   {
    "id": "A75",
    "titel": "N46 Fixes aus `docs/befunde/BEFUNDE_AUDIT_N46.md` (je Punkt Nutzer-Entscheid): mittel N46-1 CLOUDFLARE_API_TOKEN nur am Deploy-Schritt statt am ganzen Job (ci.yml), N46-2 sichtbarer Fokus an Hotspot-Zonen (Hotspot.tsx, WCAG 2.4.7) · niedrig N46-3 TLS 1.0/1.1 abschalten, N46-4 HTTP umleiten, N46-5 HSTS/Referrer-Policy an der API, N46-6 Fristen für Abhängigkeits-Lücken, N46-7 ws über wrangler, N46-8 Sicherheitsereignisse protokollieren, N46-9 Tagesgrenze je Absender · Hinweise N46-10…20 (u. a. axe 14+2 einstufen, Fokus beim Bereichswechsel, Seitentitel, Scorecard 7,2)",
-   "status": "offen",
-   "beleg": "BUILD_LOG 366"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 368: Stand je Befund in docs/befunde/BEFUNDE_AUDIT_N46.md „Umsetzung A75“; offen nach Merge: N46-14 Ruleset CodeQL, N46-10/-17/-4/-5 live messen"
   },
   {
    "id": "A76",
-   "titel": "N44 Rest: 36 Funktionen über 50 Zeilen sichten (oxlint-Ratsche ox_zeilen_ueber_50 = 36), je Funktion zerlegen oder begründet lassen",
+   "titel": "N44 Rest: 17 Funktionen über 50 Zeilen zerlegen laut docs/befunde/BEFUNDE_N44_ZEILEN50.md (19 bleiben begründet), Ratsche ox_zeilen_ueber_50 36 → 19",
    "status": "offen",
-   "beleg": "BUILD_LOG 367"
+   "beleg": "BUILD_LOG 367; Sichtung docs/befunde/BEFUNDE_N44_ZEILEN50.md (BUILD_LOG 368): 17 zerlegen, 19 begründet lassen"
   },
   {
    "id": "A77",
    "titel": "Hook limits.ts: absolute Übergabe-Schwelle 30 % Kontext (Präfix „⛔ ÜBERGABE FÄLLIG“ an jeder [limits]-Zeile), [regeln]-Zeile + Skill fisi-lernapp an Nutzer-Regel 25.11. angeglichen, Plugin 1.3.24",
    "status": "erledigt",
    "beleg": "BUILD_LOG 367: limits_probe 33 Fälle (J: 29 % ohne, 30 % mit Präfix, Start 267k unsicher; Sabotage Schwelle 101 → 3 rot)"
+  },
+  {
+   "id": "A78",
+   "titel": "N46 nach dem Merge von BUILD_LOG 368: Ruleset „main“ um Pflicht-Check CodeQL „Analyse (javascript-typescript)“ ergänzen (N46-14, `gh api`) · live messen: charset an `/` und `/app-sw.js` (N46-10, sonst zurücknehmen), `/.well-known/security.txt` 200 text/plain, `http://…/api/meldungen` 403, HSTS an `/api/*`",
+   "status": "offen",
+   "beleg": "BUILD_LOG 368"
+  },
+  {
+   "id": "A79",
+   "titel": "Kommunikation Leitung ↔ Unter-Sitzungen günstiger (Nutzer 04.12.): gemessen Kommunikation 17 % (Leitung) / 6 % (Unter-Sitzung), Hauptposten Shell-Arbeit der Leitung bei ~200k Kontext (55 %); Kontextanzeige App 400k vs. Hook 1000k klären – Hebel nach Nutzer-Entscheid",
+   "status": "offen",
+   "beleg": "BUILD_LOG 368"
   }
  ]
 }

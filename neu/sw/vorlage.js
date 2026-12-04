@@ -52,6 +52,8 @@ self.addEventListener("fetch", function (e) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.indexOf("/api/") === 0) return;
+  /* RFC 9116: security.txt kommt aus dem Netz – auch als Navigation, sonst bekaeme der Browser die Huelle. */
+  if (url.pathname.indexOf("/.well-known/") === 0) return;
   /* Die App steuert Bereiche ueber den Hash – jede Navigation im Geltungsbereich ist die Huelle. */
   if (req.mode === "navigate") {
     e.respondWith(caches.match("./", { cacheName: CACHE }).then(function (hit) {

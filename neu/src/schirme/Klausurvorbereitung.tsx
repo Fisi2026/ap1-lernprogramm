@@ -70,12 +70,14 @@ function Klausurkopf({ set, stand, bestand, themen, gesamt, alle, umschalten }: 
           const geuebt = fortschritt.get(t.nr) ?? 0;
           return (
             <Button key={t.nr} size="sm" variant={an ? "secondary" : "outline"} aria-pressed={an}
-                    aria-label={`${t.titel}, ${p ? `${p} Punkte, ` : ""}${t.anzahl} Fragen, ${geuebt} geübt`}
+                    /* N46-20 (WCAG 2.5.3): der Name beginnt mit dem sichtbaren Text. */
+                    aria-label={`${t.titel} ${p ? `${p} P. ` : ""}${geuebt}/${t.anzahl} – ${p ? `${p} Punkte, ` : ""}${t.anzahl} Fragen, ${geuebt} geübt`}
                     title={`${geuebt} von ${t.anzahl} Fragen in diesem Durchgang geübt (ohne offene Fehler)`}
                     className={cn("gap-2", an && "ring-1 ring-ring")}
                     onClick={() => umschalten(t.nr)}>
-              {t.titel}
-              {p ? <span className="text-[0.6875rem] tabular-nums text-muted-foreground">{p} P.</span> : null}
+              {/* Leerzeichen als Text: im Flex-Kasten unsichtbar, fuer Name und axe die Worttrennung. */}
+              {t.titel}{" "}
+              {p ? <span className="text-[0.6875rem] tabular-nums text-muted-foreground">{p} P.</span> : null}{" "}
               <span className="font-mono text-[0.6875rem] tabular-nums text-muted-foreground">{geuebt}/{t.anzahl}</span>
             </Button>
           );

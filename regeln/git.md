@@ -148,6 +148,16 @@ Orchestrator-Sitzung. Fertige Unter-Sitzungen (PR gemergt, Zweig übernommen, sa
 `archive_session`; „Auto-Archiv bei PR-Schluss“ ist seit 01.12. in der App an. Die Regel „Parallel arbeiten = Standard“ (1.3.20) bleibt:
 zerlegen und starten macht der Orchestrator, die Leitung übernimmt die Zweige und pusht.
 
+### 04.12.2026 – Archivieren im selben Zug wie die Übernahme (Plugin fisi 1.3.25)
+⛔ **Beleg:** A75 (BUILD_LOG 368): drei fertige Unter-Sitzungen blieben nach der Übernahme liegen, bis der Nutzer fragte „warum sind
+die fertigen nicht archiviert“. Nutzer, 04.12.2026: „archivier künftig sofort und stelle sicher das überall geschieht“.
+►► **Regel:** Ist der Zweig einer Unter-Sitzung übernommen (`cherry-pick -n` ohne Konflikt) oder ihr Befund gelesen, ruft der
+Orchestrator in DERSELBEN Antwort `archive_session` für sie auf – nicht sammeln, nicht auf den Commit warten. Erinnerung in jeder
+`[regeln]`-Zeile des Hooks (`tools/plugin/fisi/hooks/limits.ts`, `REGELN`), Wortlaut im Skill `fisi-lernapp`, Block „Orchestrator“ 5.
+►► **Alter Leiter (Nutzer, 04.12.2026: „achte darauf das der alte leiter dann archiviert wird“):** Nach dem Start der neuen
+Leit-Sitzung und dem Melden der neuen ID an alle Unterchats archiviert sich der alte Orchestrator selbst (`archive_session` mit
+„self“); gelingt das nicht, archiviert ihn die neue Leit-Sitzung. Wortlaut im Skill `fisi-lernapp`, Block „Orchestrator“ 4 und „Übergabe“.
+
 ### 01.12.2026 – die Zerlegung passiert VOR dem ersten Arbeitsschritt und sichtbar; Erinnerung im Hook (Plugin fisi 1.3.22)
 ⛔ **Beleg (Nutzer, 01.12.2026):** „und warum arbeitest du gerade nicht parallel? stelle sicher das die neuen regeln greifen“. Anlass: die
 Hauptsitzung begann eine teilbare Etappe (Pool-Fix M04-904 + Regel-Verankerung) seriell, ohne zu zerlegen und ohne die Nicht-Teilbarkeit zu

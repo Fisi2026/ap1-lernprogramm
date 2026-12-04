@@ -551,7 +551,7 @@ vorbehalten" des Katalog-Herausgebers (4 Commits), private Gmail-Adresse als Aut
   ⚠️ **Wie S3 (12.10., BUILD_LOG 146):** `step-security/harden-runner` ist nicht GitHub-eigen → Eintrag `step-security/harden-runner@<voller SHA>`
   in der Erlaubt-Liste, sonst blockiert S2 den Lauf. Jeder SHA-Wechsel (Dependabot) braucht den Eintrag neu – oder ein Muster
   `step-security/harden-runner@*` (SHA-Pflicht aus S2 gilt weiter); Nutzer-Entscheid beim Bau.
-* ✅ **S6 – Aufraeumen (ND5)** (09.10., BUILD_LOG 117; `delete_branch_on_merge` im neuen Repo nach V3 neu setzen)**:** PR #15, alte Zweige, `delete_branch_on_merge`. Ziel: Scorecard ≥ 8 (Wert in `docs/befunde/BEFUNDE_AUDIT.md`).
+* ✅ **S6 – Aufraeumen (ND5)** (09.10., BUILD_LOG 117; `delete_branch_on_merge` im neuen Repo nach V3 neu setzen)**:** PR #15, alte Zweige, `delete_branch_on_merge`. Ziel: Scorecard ≥ 7 (Nutzer-Entscheid 04.12.2026, N46-15: vorher ≥ 8; gemessen 7,2 – Code-Review, Contributors und CII-Best-Practices sind bei einem Einzelentwickler strukturell 0, Maintained steigt mit dem Repo-Alter; Wert in `docs/befunde/BEFUNDE_AUDIT_N46.md`).
 
 ### N42 — Deploy und Betrieb (E68) · ✅ erledigt 30.11.2026 (B1/B2 BUILD_LOG 320, B3 316/320, B4 322, B5 149/302)
 **Messungen 28.11.2026 (PC, web.de, nur lesend):** Deploy heute = `ci.yml` Job „Deploy zu Cloudflare“: `wrangler d1 migrations apply --remote`
@@ -699,7 +699,7 @@ Meldungen kommen von EINEM Geraet, darum vorerst nicht anwendbar. Tragfaehig ohn
 * **Q2 Problemfragen aus dem eigenen Lernstand** (Muster Anki-„Leech": 8 Fehlversuche, Warnung je 4 weitere): Fragen mit
   wiederholten Fehlern als Pruefliste – Ursache Frage (unklar, falsch) oder Stoff? Schwelle vorher am Lernstand messen.
 * **Q3 Item-Analyse** erst, wenn mehrere Lerner Daten liefern; bis dahin nur Notiz.
-### N46 — Abschluss · Teil 1 erledigt (A73, BUILD_LOG 366: axe-Ratsche in CI, Befund `docs/befunde/BEFUNDE_AUDIT_N46.md`) · Fixes offen (Aufgabe A75)
+### N46 — Abschluss · Teil 1 erledigt (A73, BUILD_LOG 366: axe-Ratsche in CI, Befund `docs/befunde/BEFUNDE_AUDIT_N46.md`) · Fixes A75 (BUILD_LOG 368, Nutzer-Entscheide 04.12.2026; Stand je Befund im Abschnitt „Umsetzung A75" des Befunds)
 Neupruefung nach demselben Rahmen (OWASP Top 10:2025, ASVS 5.0, Scorecard, WCAG 2.2, Ziel-Kennzahlen N43) mit einem Opus-Gegenpruef-Agenten; Release.
 
 **Agenten fuer N40–N46 (Skill `fisi:agenten-orchestrierung`):** vor N40–N43 je EIN Haiku-Agent (nur lesen) fuer aktuelle Befehle/Einstellungen, ≤ 15 Zeilen

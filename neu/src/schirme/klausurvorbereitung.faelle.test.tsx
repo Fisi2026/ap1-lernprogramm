@@ -83,8 +83,8 @@ describe("K3-E40: Punkte und Fortschritt", () => {
     expect(screen.getByText((_, el) => el?.tagName === "SPAN" && el.textContent === "Klausur ca. 20.10.2026 · 27 Punkte · 8 Fragen aus dem Pool")).toBeTruthy();
     const gezogen = angezeigt();
     const inA = IDS_A.includes(gezogen);
-    expect(knopf(`Alpha, 21 Punkte, 4 Fragen, ${inA ? 1 : 0} geübt`).textContent).toBe(`Alpha21 P.${inA ? 1 : 0}/4`);
-    expect(knopf(`Beta, 6 Punkte, 4 Fragen, ${inA ? 0 : 1} geübt`)).toBeTruthy();
+    expect(knopf(`Alpha 21 P. ${inA ? 1 : 0}/4 – 21 Punkte, 4 Fragen, ${inA ? 1 : 0} geübt`).textContent).toBe(`Alpha 21 P. ${inA ? 1 : 0}/4`);
+    expect(knopf(`Beta 6 P. ${inA ? 0 : 1}/4 – 6 Punkte, 4 Fragen, ${inA ? 0 : 1} geübt`)).toBeTruthy();
   });
 });
 
@@ -93,38 +93,38 @@ describe("Themenknoepfe", () => {
     const set = baue();
     set.themen[0]!.ids = [...IDS_A, "M99-999"];
     render(<Buehne set={set} />);
-    expect(knopf(/^Alpha, 4 Fragen, [01] geübt$/)).toBeTruthy();
-    expect(knopf(/^Beta, 4 Fragen, [01] geübt$/)).toBeTruthy();
+    expect(knopf(/^Alpha [01]\/4 – 4 Fragen, [01] geübt$/)).toBeTruthy();
+    expect(knopf(/^Beta [01]\/4 – 4 Fragen, [01] geübt$/)).toBeTruthy();
     expect(knopf(/Alle Themen/).getAttribute("aria-pressed")).toBe("true");
-    expect(knopf(/^Alpha, 4 Fragen, /).getAttribute("aria-pressed")).toBe("false");
+    expect(knopf(/^Alpha [0-9]+\/4 /).getAttribute("aria-pressed")).toBe("false");
   });
 
   it("an- und abwaehlen: der Knopf wechselt, 'Alle Themen' folgt, gezogen wird nur aus der Wahl", async () => {
     const n = userEvent.setup({ delay: null });
     render(<Buehne set={baue()} />);
-    await n.click(knopf(/^Beta, 4 Fragen, /));
-    expect(knopf(/^Beta, 4 Fragen, /).getAttribute("aria-pressed")).toBe("true");
+    await n.click(knopf(/^Beta [0-9]+\/4 /));
+    expect(knopf(/^Beta [0-9]+\/4 /).getAttribute("aria-pressed")).toBe("true");
     expect(knopf(/Alle Themen/).getAttribute("aria-pressed")).toBe("false");
     expect(IDS_B).toContain(angezeigt());
-    await n.click(knopf(/^Alpha, 4 Fragen, /));
-    expect(knopf(/^Alpha, 4 Fragen, /).getAttribute("aria-pressed")).toBe("true");
-    expect(knopf(/^Beta, 4 Fragen, /).getAttribute("aria-pressed")).toBe("true");
-    await n.click(knopf(/^Beta, 4 Fragen, /));
-    expect(knopf(/^Beta, 4 Fragen, /).getAttribute("aria-pressed")).toBe("false");
-    expect(knopf(/^Alpha, 4 Fragen, /).getAttribute("aria-pressed")).toBe("true");
+    await n.click(knopf(/^Alpha [0-9]+\/4 /));
+    expect(knopf(/^Alpha [0-9]+\/4 /).getAttribute("aria-pressed")).toBe("true");
+    expect(knopf(/^Beta [0-9]+\/4 /).getAttribute("aria-pressed")).toBe("true");
+    await n.click(knopf(/^Beta [0-9]+\/4 /));
+    expect(knopf(/^Beta [0-9]+\/4 /).getAttribute("aria-pressed")).toBe("false");
+    expect(knopf(/^Alpha [0-9]+\/4 /).getAttribute("aria-pressed")).toBe("true");
     expect(IDS_A).toContain(angezeigt());
-    await n.click(knopf(/^Alpha, 4 Fragen, /));
+    await n.click(knopf(/^Alpha [0-9]+\/4 /));
     expect(knopf(/Alle Themen/).getAttribute("aria-pressed")).toBe("true");
   });
 
   it("'Alle Themen' hebt die Wahl auf und zieht neu", async () => {
     const n = userEvent.setup({ delay: null });
     render(<Buehne set={baue()} />);
-    await n.click(knopf(/^Alpha, 4 Fragen, /));
+    await n.click(knopf(/^Alpha [0-9]+\/4 /));
     await n.click(screen.getByRole("button", { name: "Aufgeben" }));
     expect(screen.queryByRole("button", { name: "Aufgeben" })).toBeNull();
     await n.click(knopf(/Alle Themen/));
-    expect(knopf(/^Alpha, 4 Fragen, /).getAttribute("aria-pressed")).toBe("false");
+    expect(knopf(/^Alpha [0-9]+\/4 /).getAttribute("aria-pressed")).toBe("false");
     expect(knopf(/Alle Themen/).getAttribute("aria-pressed")).toBe("true");
     expect(screen.getByRole("button", { name: "Aufgeben" }), "neue Frage steht offen da").toBeTruthy();
   });
@@ -146,18 +146,18 @@ describe("Auswahl sichtbar", () => {
     render(<Buehne set={baue()} />);
     const sicht = (name: string | RegExp) => [knopf(name).getAttribute("data-variant"), knopf(name).classList.contains("ring-1")];
     expect(sicht(/Alle Themen/)).toEqual(["secondary", false]);
-    expect(sicht(/^Alpha, 4 Fragen, /)).toEqual(["outline", false]);
-    await n.click(knopf(/^Alpha, 4 Fragen, /));
+    expect(sicht(/^Alpha [0-9]+\/4 /)).toEqual(["outline", false]);
+    await n.click(knopf(/^Alpha [0-9]+\/4 /));
     expect(sicht(/Alle Themen/)).toEqual(["outline", false]);
-    expect(sicht(/^Alpha, 4 Fragen, /)).toEqual(["secondary", true]);
-    expect(sicht(/^Beta, 4 Fragen, /)).toEqual(["outline", false]);
+    expect(sicht(/^Alpha [0-9]+\/4 /)).toEqual(["secondary", true]);
+    expect(sicht(/^Beta [0-9]+\/4 /)).toEqual(["outline", false]);
   });
 
   it("ein anderes Set (neu uebergeben) baut die Knoepfe neu", () => {
     const { rerender } = render(<Buehne set={baue()} />);
-    expect(knopf(/^Alpha, 4 Fragen, /)).toBeTruthy();
+    expect(knopf(/^Alpha [0-9]+\/4 /)).toBeTruthy();
     rerender(<Buehne set={baue({ themen: [{ nr: 7, titel: "Gamma", generator: null, ids: IDS_B }] })} />);
-    expect(knopf(/^Gamma, 4 Fragen, /)).toBeTruthy();
+    expect(knopf(/^Gamma [0-9]+\/4 /)).toBeTruthy();
     expect(within(gruppe()).queryByRole("button", { name: /Alpha/ })).toBeNull();
   });
 });

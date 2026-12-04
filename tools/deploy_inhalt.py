@@ -66,7 +66,7 @@ def ausgeschlossen(rel, muster):
 #    beiden Abschalt-SW (abgerufen von Browsern, die dort einen alten SW registriert haben, R9).
 # ⛔ Liefert der Ordner NICHTS, bricht das Skript ab (rc 2) – ein leerer Ordner waere sonst „0
 #    unerreichbare Dateien", also gruen an einer Stelle, an der nichts gemessen wird (LEHREN 4e2b).
-FESTE_EINSTIEGE = ("index.html", "app-sw.js", "sw.js", "v2/sw.js")
+FESTE_EINSTIEGE = ("index.html", "app-sw.js", "sw.js", "v2/sw.js", ".well-known/security.txt")
 NICHT_AUSGELIEFERT = {"_redirects", "_headers"}
 
 

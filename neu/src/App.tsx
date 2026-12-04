@@ -110,6 +110,20 @@ function useMeldeNachschub() {
   }, []);
 }
 
+/* N46-18 (WCAG 2.4.2): der Tab-Titel nennt den Bereich.
+   N46-19 (WCAG 2.4.3): beim Bereichswechsel geht der Fokus auf die h1 – nicht beim ersten Laden. */
+function useTitelUndFokus(bereich: Bereich, titel: string) {
+  const titelRef = useRef<HTMLHeadingElement>(null);
+  const vorher = useRef(bereich);
+  useEffect(() => { document.title = `${titel} – AP1-Lernprogramm`; }, [titel]);
+  useEffect(() => {
+    if (vorher.current === bereich) return;
+    vorher.current = bereich;
+    titelRef.current?.focus();
+  }, [bereich]);
+  return titelRef;
+}
+
 /* Nur, was gemessen ist. `null` heisst: es gibt die Zahl noch nicht. */
 function messwerteAus(k: ReturnType<typeof kennzahlen>): Messwert[] {
   return [
@@ -182,6 +196,7 @@ export default function App() {
   const messwerte = messwerteAus(k);
 
   const kopf = TITEL[bereich] ?? { titel: bereich, untertitel: "" };
+  const titelRef = useTitelUndFokus(bereich, kopf.titel);
 
   return (
     <TooltipProvider delayDuration={300}>
@@ -190,6 +205,7 @@ export default function App() {
         <Schiene aktiv={bereich} aufBereich={geheZu} />
         <main className="grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)]">
           <Kopf
+            titelRef={titelRef}
             titel={kopf.titel}
             untertitel={kopf.untertitel}
             faelligeKarten={k.faellig}

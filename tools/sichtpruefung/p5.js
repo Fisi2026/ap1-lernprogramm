@@ -46,10 +46,14 @@ const ZUSTAENDE = [
         await p.goto(url, { waitUntil: "domcontentloaded" });
         await p.evaluate(([s, k]) => {
           localStorage.setItem("ap1v2_state", JSON.stringify(s));
-          if (k) localStorage.setItem("ap1v2_meldeschluessel", "probe"); else localStorage.removeItem("ap1v2_meldeschluessel");
-        }, [lern, zeilen !== null]);
+        }, [lern]);
         await p.goto(url + adresse, { waitUntil: "networkidle" });
         await p.reload({ waitUntil: "networkidle" });   /* Falle 1: Hash-Wechsel laedt nicht neu */
+        /* N46-11: der Schluessel wird nicht gespeichert – er wird je Aufbau eingetippt. */
+        if (adresse === "#meldungen" && zeilen !== null) {
+          await p.getByLabel("Schlüssel").fill("probe");
+          await p.getByRole("button", { name: "Öffnen" }).click();
+        }
         await p.waitForTimeout(700);
         /** @type {Record<string, any>} */
         const m = await p.evaluate(() => {

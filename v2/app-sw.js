@@ -15,20 +15,20 @@
    * `activate` raeumt NUR eigene alte Caches (`ap1-app-*`). */
 "use strict";
 
-var CACHE = "ap1-app-2.14.16-81065d39";
+var CACHE = "ap1-app-2.14.17-5bfd30be";
 var VORSATZ = "ap1-app-";
 var DATEIEN = [
   "./",
   "apple-touch-icon-180.png",
-  "assets/Einstellungen-ByVMwwAl.js",
-  "assets/Gantt-BLDVjsqz.js",
-  "assets/Glossar-g9UoH1oR.js",
-  "assets/Meldungsliste-C0IN_z-R.js",
-  "assets/Netzplan-Cat2Gmug.js",
-  "assets/RechenGenerator-DiQRKi6e.js",
-  "assets/Simulation-BXaDO6X2.js",
-  "assets/Spickzettel-D1n3EOyi.js",
-  "assets/accordion-DINetNIo.js",
+  "assets/Einstellungen-uZpzV8H6.js",
+  "assets/Gantt-DVdrdHOE.js",
+  "assets/Glossar-Bk9ZAlfP.js",
+  "assets/Meldungsliste-DPK6SQ90.js",
+  "assets/Netzplan-BWO1n4sH.js",
+  "assets/RechenGenerator-Cbze4hEG.js",
+  "assets/Simulation-BqjRXtgP.js",
+  "assets/Spickzettel-CjjgiOV0.js",
+  "assets/accordion-CEcT1YtE.js",
   "assets/badge-BpvriCU-.js",
   "assets/da-BFXaSqua.js",
   "assets/dist--KlWTGLr.js",
@@ -37,13 +37,13 @@ var DATEIEN = [
   "assets/dist-hEVwlKWm.js",
   "assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2",
   "assets/geist-latin-wght-normal-BgDaEnEv.woff2",
-  "assets/index-BNdygu5M.js",
-  "assets/index-DBk0bqxl.css",
+  "assets/index-B6Up2p7a.css",
+  "assets/index-CCzuoNS9.js",
   "assets/input-IarGOL-0.js",
   "assets/pooldaten-D7QJLJsQ.js",
   "assets/pruefe-CDyRw_2D.js",
   "assets/rolldown-runtime-hePW80VL.js",
-  "assets/search-2RmWCA_5.js",
+  "assets/search-s1CqCfKM.js",
   "icon-192.png",
   "icon-512.png",
   "index.html",
@@ -83,6 +83,8 @@ self.addEventListener("fetch", function (e) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.indexOf("/api/") === 0) return;
+  /* RFC 9116: security.txt kommt aus dem Netz – auch als Navigation, sonst bekaeme der Browser die Huelle. */
+  if (url.pathname.indexOf("/.well-known/") === 0) return;
   /* Die App steuert Bereiche ueber den Hash – jede Navigation im Geltungsbereich ist die Huelle. */
   if (req.mode === "navigate") {
     e.respondWith(caches.match("./", { cacheName: CACHE }).then(function (hit) {

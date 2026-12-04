@@ -20,6 +20,19 @@ for (const [k, v] of Object.entries(soll)) {
   if (h.version !== v.version || h.integrity !== v.integrity) abw.push(k);
 }
 const extra = Object.keys(ist).filter((k) => k && !(k in soll));
+// 04.12.2026 (A75): die versteckte node_modules/.package-lock.json kann stimmen, waehrend der Ordner selbst
+// eine andere Fassung traegt (gemessen: wrangler 4.166.0 im Ordner, Lockfile 4.168.0, Pruefung "passt").
+// Darum zusaetzlich die echte package.json jedes direkt genannten Pakets lesen.
+/** @type {{dependencies?: Record<string,string>, devDependencies?: Record<string,string>}} */
+let wurzel = {};
+try { wurzel = JSON.parse(fs.readFileSync(path.join(dir, "package.json"), "utf8")); } catch { /* ohne package.json nichts zu pruefen */ }
+for (const name of Object.keys({ ...wurzel.dependencies, ...wurzel.devDependencies })) {
+  const k = "node_modules/" + name, v = soll[k];
+  if (!v || !v.version) continue;
+  let echt = "";
+  try { echt = JSON.parse(fs.readFileSync(path.join(dir, k, "package.json"), "utf8")).version; } catch { echt = "fehlt"; }
+  if (echt !== v.version && !abw.includes(k)) abw.push(k + " (Ordner " + echt + ", Lockfile " + v.version + ")");
+}
 if (fehlt.length + abw.length + extra.length === 0) process.exit(0);
 console.log(`fehlt ${fehlt.length}, abweichend ${abw.length}, ueberzaehlig ${extra.length}: ${[...fehlt, ...abw, ...extra].slice(0, 3).join(", ")}`);
 process.exit(1);

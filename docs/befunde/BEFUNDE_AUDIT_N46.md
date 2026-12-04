@@ -119,3 +119,31 @@ Nicht einzeln neu geprüft. Beim Lesen mitgeprüft und weiter in Ordnung: AUD-A1
 - Keine Schreib-, Last- oder Rateversuche gegen die Live-API (Grenzen, Ratenbremse, 413/429 live ungeprüft; `api.test.ts` nicht neu gefahren, `check.sh` nicht ausgeführt).
 - `npm audit signatures` (im Worktree ohne `node_modules` nicht lauffähig), Lizenzen, Git-Historie auf Geheimnisse (nur GitHub Secret Scanning abgefragt).
 - Fragenpool inhaltlich; `tools/`-Skripte auf Sicherheit (nur über CodeQL/Semgrep-Alarmstand).
+
+## Umsetzung A75 (04.12.2026)
+
+Nutzer-Entscheide 04.12.2026 je Befund; umgesetzt in parallelen Worktree-Sitzungen (Server, UI-Text, A11y) und von der Leitung,
+übernommen mit BUILD_LOG 368. „Live offen“ heißt: nach dem Deploy noch an der Live-Seite zu messen.
+
+| Nr | Stand | Beleg |
+|---|---|---|
+| N46-1 | erledigt | `.github/workflows/ci.yml`: `CLOUDFLARE_API_TOKEN` nur an den vier wrangler-Schritten, `npm ci --ignore-scripts`; Probe `wrangler 4.168.0 deploy --dry-run` rc 0 |
+| N46-2 | erledigt | `neu/src/fragetypen/Hotspot.tsx` `focus-visible`-Strich (4 px); Test `Hotspot.faelle.jsdom.test.tsx`; Bild im Notizordner der Leitung (`a75_a11y_hotspot_fokus.png`) |
+| N46-3 | Restrisiko (Entscheid) | TLS 1.0/1.1 auf `*.workers.dev` nicht einstellbar ohne eigene Domain; Browser handeln 1.3 aus. Wieder ansehen bei eigener Domain |
+| N46-4 | erledigt | `neu/src/server/api.ts`: `/api/*` über `http:` → 403 außer localhost; `api.test.ts`. Assets laufen nicht durch den Worker (bleibt `.dev`-Preload). Live offen |
+| N46-5 | erledigt | `API_KOEPFE` + `Strict-Transport-Security`, `Referrer-Policy`; `api.test.ts`. Live offen |
+| N46-6 | erledigt | `SECURITY.md` Abschnitt „Fristen für verwundbare Abhängigkeiten“ (7/30/90 Tage Laufzeit, 30/90/regulär Entwicklung) |
+| N46-7 | erledigt | `package.json` `overrides` `ws 8.23.1`; Wurzel `npm audit` → 0; `tools/lock_passt.js` prüft die echte Paketfassung (Sabotage rot) |
+| N46-8 | erledigt | `api.ts`: 401/403/429 → `console.warn` mit `ereignis`, `pfad`, `zeit` (ohne IP, Körper, Kennung); `DEPLOY.md` |
+| N46-9 | Restrisiko (Entscheid) | Tagesgrenze für alle bleibt; Turnstile/Grenze je Merkmal erst bei beobachtetem Missbrauch. Teilweise gemildert durch N46-12 (D1 wächst nicht unbegrenzt) |
+| N46-10 | probiert, live offen | `neu/sw/plugin.ts` setzt `Content-Type … charset=utf-8` in `_headers`; `sw.test.ts` grün, Gegenprobe rot. Übernimmt Cloudflare den Kopf nicht: zurücknehmen |
+| N46-11 | erledigt (Entscheid neu) | Admin-Schlüssel wird gar nicht mehr gespeichert (ersetzt Entscheid 09.10.): `neu/src/kern/meldeschluessel.ts`, `Meldungsliste.tsx` nur im Speicher; Tests `Meldungsliste.faelle`/`meldungen.jsdom` |
+| N46-12 | erledigt | `AUFBEWAHRUNG.offenTage = 365` (ab Eingang); Cron löscht; `api.test.ts`; Datenschutztext `FRIST_TEXT.offenTage` an den Server-Wert gebunden (`datenschutz.jsdom.test.tsx`) |
+| N46-13 | erledigt | `Datenschutz.tsx`: Wiederherstellbarkeit bis 30 Tage (D1 Time Travel), Workers Logs ohne Personenbezug |
+| N46-14 | nach dem Merge | Ruleset „main“ um Pflicht-Check CodeQL „Analyse (javascript-typescript)“ ergänzen (`gh api`) – Stand im nächsten BUILD_LOG |
+| N46-15 | erledigt (Ziel) | Ziel Scorecard ≥ 7 (`docs/plaene/PLAN_NEUBAU.md` S6); gemessen 7,2 |
+| N46-16 | bleibt | Entscheid wie AUD-C8 |
+| N46-17 | erledigt, live offen | `neu/sw/security.txt` → `v2/.well-known/security.txt` (Verweis auf GitHub, `Expires` 2027-12-03; `sw.test.ts` wird danach rot) |
+| N46-18 | erledigt | `document.title` je Bereich (`App.tsx`); `titelfokus.jsdom.test.tsx` |
+| N46-19 | erledigt | Fokus beim Bereichswechsel auf die `h1`; `titelfokus.jsdom.test.tsx` |
+| N46-20 | erledigt | 14 × `label-content-name-mismatch` (Themenknopf-Name beginnt jetzt mit dem sichtbaren Text) und 2 × `scrollable-region-focusable` (Statistik-Tabelle, Trace-Code mit `tabIndex`) behoben; `tools/sichtpruefung/axe_grenzen.json` leer (16 → 0) |

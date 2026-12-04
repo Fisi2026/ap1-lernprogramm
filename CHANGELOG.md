@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.14.17
+
+Barrierefreiheit verbessert: Bei Bildaufgaben mit anklickbaren Bereichen ist der Bereich, den du mit der Tastatur ansteuerst, jetzt deutlich blau umrandet. Jeder Bereich der App hat einen eigenen Seitentitel, und beim Wechsel springt der Fokus auf die Überschrift – hilfreich mit Bildschirmleser. Themenknöpfe, Statistik-Tabelle und Trace-Code sind besser per Tastatur bedienbar. Datenschutzhinweis ergänzt (Wiederherstellungsfrist, Protokolle); offene Fehlermeldungen werden nach 365 Tagen gelöscht. Im Hintergrund mehr Sicherheit: strengere Kopfzeilen an der Schnittstelle, Verbindungen nur verschlüsselt, Sicherheitskontakt unter /.well-known/security.txt.
+
 ## v2.14.16
 
 Die installierte App-Version steht jetzt unten in den Einstellungen. Auf breiten Bildschirmen, die nicht alle Fachgebiete in eine Zeile bekommen, bricht die Reiterleiste an der Grenze AP1/AP2 um – „B3 WiSo“ steht nicht mehr allein in der zweiten Zeile. Frage M02-018 (Störquellen im Sender-Empfänger-Modell) klarer formuliert. Im Hintergrund wurde der Programmcode aufgeräumt (lange Funktionen zerlegt), ohne dass sich an der Bedienung etwas ändert.

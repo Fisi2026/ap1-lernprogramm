@@ -1,9 +1,11 @@
 import * as React from "react"
 import { cn } from "cn"
 
-function Table({ className, ...props }: React.ComponentProps<"table">) {
+/* `rahmen`: Attribute fuer den rollenden Kasten (N46-20: per Tastatur erreichbar, wo er rollt). */
+function Table({ className, rahmen, ...props }: React.ComponentProps<"table"> & { rahmen?: React.ComponentProps<"div"> }) {
   return (
     <div
+      {...rahmen}
       data-slot="table-container"
       className="relative w-full overflow-x-auto"
     >

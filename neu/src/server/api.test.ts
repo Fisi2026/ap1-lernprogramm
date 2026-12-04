@@ -5,7 +5,7 @@
       Migrationen, die in D1 eingespielt werden. Geprüft wird, was wirklich in der
       Tabelle landet – nicht, was eine Attrappe verspricht.
    ============================================================================ */
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -413,7 +413,7 @@ describe("Härtung: Ratenbremse am Rand", () => {
 });
 
 describe("Härtung: Aufbewahrung (Nutzer-Entscheid 26.09.2026)", () => {
-  it("löscht alte Fehlerberichte und lange erledigte Meldungen – offene nie", async () => {
+  it("löscht alte Fehlerberichte, lange erledigte und über 365 Tage alte offene Meldungen", async () => {
     const TAG = 86_400_000;
     const f = db.prepare("INSERT INTO fehler (bereich, meldung, erstellt, geraet) VALUES ('stat', ?, ?, 'g')");
     f.run("alt", T0 - (AUFBEWAHRUNG.fehlerTage + 1) * TAG);
@@ -421,13 +421,14 @@ describe("Härtung: Aufbewahrung (Nutzer-Entscheid 26.09.2026)", () => {
     const m = db.prepare("INSERT INTO meldungen (frage_id, grund, erstellt, geraet, status, erledigt) VALUES (?, 'Sonstiges', ?, 'g', ?, ?)");
     const uralt = T0 - 2000 * TAG;
     m.run("offen-uralt", uralt, "offen", null);
+    m.run("offen-frisch", T0 - (AUFBEWAHRUNG.offenTage - 1) * TAG, "offen", null);
     /* wieder geoeffnet, aber mit altem Datum (Altbestand/Fremdschreiber): der STATUS entscheidet */
-    m.run("offen-altes-datum", uralt, "offen", uralt);
+    m.run("offen-altes-datum", T0, "offen", uralt);
     m.run("erledigt-alt", uralt, "erledigt", T0 - (AUFBEWAHRUNG.erledigtTage + 1) * TAG);
     m.run("erledigt-frisch", uralt, "erledigt", T0 - (AUFBEWAHRUNG.erledigtTage - 1) * TAG);
     await raeumeAuf(env, T0);
     expect((db.prepare("SELECT meldung FROM fehler").all() as { meldung: string }[]).map((z) => z.meldung)).toEqual(["frisch"]);
-    expect(zeilen().map((z) => z.frage_id).sort()).toEqual(["erledigt-frisch", "offen-altes-datum", "offen-uralt"]);
+    expect(zeilen().map((z) => z.frage_id).sort()).toEqual(["erledigt-frisch", "offen-altes-datum", "offen-frisch"]);
   });
   it("der Worker räumt im Cron-Lauf auf", async () => {
     db.prepare("INSERT INTO fehler (bereich, meldung, erstellt, geraet) VALUES ('stat', 'm', 0, 'g')").run();
@@ -931,5 +932,107 @@ describe("Aufräumen: Kanten und Vorgabezeit", () => {
       await raeumeAuf(env);
       expect((db.prepare("SELECT meldung FROM fehler").all() as { meldung: string }[]).map((z) => z.meldung)).toEqual(["frisch"]);
     } finally { vi.useRealTimers(); }
+  });
+});
+
+describe("Audit N46: Köpfe, Klartext, Protokoll, Frist offener Meldungen", () => {
+  const IP = "203.0.113.77";
+  const FALSCH = "falscher-schluessel-9876543210";
+  const voll = { allow: false };
+  const bremse: Ratenbremse = { limit: async () => ({ success: voll.allow }) };
+  const KOPF = { ...JSON_KOPF, "cf-connecting-ip": IP };
+  let warnung: ReturnType<typeof vi.spyOn>;
+  beforeEach(() => { warnung = vi.spyOn(console, "warn").mockImplementation(() => {}); });
+  afterEach(() => { warnung.mockRestore(); });
+
+  const protokoll = () => warnung.mock.calls.map((c: unknown[]) => {
+    expect(c).toHaveLength(1);
+    return String(c[0]);
+  });
+  const erwarte = (ereignis: string, pfad: string) => {
+    const zeilenLog = protokoll();
+    expect(zeilenLog).toHaveLength(1);
+    expect(JSON.parse(zeilenLog[0] ?? "")).toEqual({ ereignis, pfad, zeit: new Date(T0).toISOString() });
+    for (const geheim of [IP, FALSCH, SCHLUESSEL, GERAET, "Komma fehlt"]) expect(zeilenLog[0]).not.toContain(geheim);
+  };
+  const post = (url: string, kopf: Record<string, string> = KOPF) =>
+    bearbeite(new Request(url, { method: "POST", headers: kopf, body: JSON.stringify(gut()) }), env, T0);
+
+  it("N46-5: API-Antworten tragen HSTS und Referrer-Policy", async () => {
+    for (const r of [await melde(gut()), await admin("/api/meldungen"), await admin("/api/unbekannt")]) {
+      expect(r.headers.get("strict-transport-security")).toBe("max-age=31536000");
+      expect(r.headers.get("referrer-policy")).toBe("no-referrer");
+    }
+  });
+
+  it.each(["/api/meldung", "/api/fehler", "/api/meldungen", "/api/meldungen/1/status", "/api/nichts"])(
+    "N46-4: http:// auf %s → 403, ohne Bremse, Datenbank oder Schlüsselvergleich", async (pfad) => {
+      const limit = vi.fn(async () => ({ success: true }));
+      const prepare = vi.fn(() => { throw new Error("DB darf nicht angefasst werden"); });
+      const r = await bearbeite(new Request("http://x" + pfad + "?schluessel=" + FALSCH, {
+        method: "POST", headers: { ...KOPF, authorization: "Bearer " + SCHLUESSEL }, body: JSON.stringify(gut()),
+      }), { DB: { prepare }, MELDE_SCHLUESSEL: SCHLUESSEL, RL_SCHREIBEN: { limit }, RL_ADMIN: { limit } }, T0);
+      expect(r.status).toBe(403);
+      expect(await r.json()).toEqual({ fehler: "nur https" });
+      expect(r.headers.get("content-type")).toContain("application/json");
+      expect(limit).not.toHaveBeenCalled();
+      expect(prepare).not.toHaveBeenCalled();
+      erwarte("http_abgewiesen", pfad);
+    });
+
+  it.each(["http://localhost:8787", "http://127.0.0.1:8787", "http://[::1]:8787"])(
+    "N46-4: %s (wrangler dev) bleibt offen", async (basis) => {
+      expect((await post(basis + "/api/meldung")).status).toBe(201);
+      expect(protokoll()).toEqual([]);
+    });
+
+  it.each(["http://localhost.boese.example", "http://127.0.0.1.boese.example", "http://192.168.0.5:8787"])(
+    "N46-4: %s ist nicht lokal → 403", async (basis) => {
+      expect((await post(basis + "/api/meldung")).status).toBe(403);
+      expect(zeilen()).toHaveLength(0);
+      erwarte("http_abgewiesen", "/api/meldung");
+    });
+
+  it("N46-8: falscher Schlüssel → eine Zeile auth_fehlgeschlagen", async () => {
+    const r = await bearbeite(new Request("https://x/api/meldungen?status=alle", {
+      headers: { authorization: "Bearer " + FALSCH, "cf-connecting-ip": IP },
+    }), env, T0);
+    expect(r.status).toBe(401);
+    erwarte("auth_fehlgeschlagen", "/api/meldungen");
+  });
+
+  it("N46-8: Bremse (offener Weg und Ansicht) → eine Zeile gebremst", async () => {
+    env.RL_SCHREIBEN = bremse;
+    env.RL_ADMIN = bremse;
+    expect((await post("https://x/api/meldung")).status).toBe(429);
+    erwarte("gebremst", "/api/meldung");
+    warnung.mockClear();
+    expect((await admin("/api/meldungen")).status).toBe(429);
+    erwarte("gebremst", "/api/meldungen");
+  });
+
+  it("N46-8: fremde Herkunft (offener Weg und Status) → eine Zeile herkunft_abgewiesen", async () => {
+    const fremd = { ...KOPF, origin: "https://boese.example" };
+    expect((await post("https://x/api/meldung", fremd)).status).toBe(403);
+    erwarte("herkunft_abgewiesen", "/api/meldung");
+    warnung.mockClear();
+    expect((await post("https://x/api/meldungen/1/status", { ...fremd, authorization: "Bearer " + SCHLUESSEL })).status).toBe(403);
+    erwarte("herkunft_abgewiesen", "/api/meldungen/1/status");
+  });
+
+  it("N46-8: angenommene Anfragen schreiben nichts ins Protokoll", async () => {
+    expect((await melde(gut())).status).toBe(201);
+    expect((await admin("/api/meldungen")).status).toBe(200);
+    expect(protokoll()).toEqual([]);
+  });
+
+  it("N46-12: offene Meldung genau 365 Tage alt bleibt, eine Millisekunde älter geht", async () => {
+    expect(AUFBEWAHRUNG.offenTage).toBe(365);
+    const m = db.prepare("INSERT INTO meldungen (frage_id, grund, erstellt, geraet, status) VALUES (?, 'Sonstiges', ?, 'g', 'offen')");
+    const grenze = T0 - AUFBEWAHRUNG.offenTage * 86_400_000;
+    m.run("auf-grenze", grenze);
+    m.run("drueber", grenze - 1);
+    await raeumeAuf(env, T0);
+    expect(zeilen().map((z) => z.frage_id)).toEqual(["auf-grenze"]);
   });
 });

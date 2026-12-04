@@ -47,9 +47,13 @@ export function Trace({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"tr
       <FieldDescription>Führ das im Kopf aus (Schreibtischtest) und trag die Werte je Schritt ein.</FieldDescription>
 
       {code.length > 0 && (
-        <pre className="overflow-x-auto rounded-md border border-input px-3 py-2 font-mono text-[0.8125rem] leading-relaxed text-foreground">
-          {code.join("\n")}
-        </pre>
+        /* N46-20: lange Zeilen rollen waagerecht – dann muss die Tastatur hineinkommen. */
+        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollbarer Bereich muss per Tastatur erreichbar sein (axe scrollable-region-focusable)
+        <section tabIndex={0} aria-label="Programmcode" className="overflow-x-auto rounded-md border border-input">
+          <pre className="w-max px-3 py-2 font-mono text-[0.8125rem] leading-relaxed text-foreground">
+            {code.join("\n")}
+          </pre>
+        </section>
       )}
 
       <Table>
