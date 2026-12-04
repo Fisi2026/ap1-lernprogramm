@@ -38,7 +38,7 @@ const fs = require("fs");
 const path = require("path");
 const os = require("os");
 
-const FASSUNG = "1.1.2";
+const FASSUNG = "1.2.0";
 const MAX_ANTWORT = 40000;          // Zeichen, die in die Antwort passen
 const ZEIT_VORGABE = 600000;        // 10 min bis zum Abbruch (check.sh braucht ~3 min)
 const ZEIT_MAX = 900000;            // 15 min
@@ -81,6 +81,10 @@ const PROJEKT = /** @type {string} */ (projektOrdner());
         Fehlt sie, wird er ABGELEHNT statt ausgefuehrt. Eine Kuerzung frisst
         immer das Ende - also immer den Sentinel. Aus still wird laut.
    Der Sentinel ist ein bash-Kommentar und stoert den Befehl nicht.
+   ⛔ KORREKTUR 04.12.2026 (BEFUNDE_TRAINING_SHELL.md): die Kuerzung lag HINTER dem Server -
+      Git Bash schneidet `-c <befehl>` bei 8186 Zeichen ab (gemessen, ${#BASH_EXECUTION_STRING}).
+      Seit 1.2.0 geht der Befehl als Datei an bash; 9000+ Zeichen laufen ganz (probe.py 13).
+      Der Sentinel bleibt bis zum Nutzer-Entscheid Pflicht (er schadet nicht).
    ============================================================================ */
 const SENTINEL = "#ENDE";
 const LANG_AB = 4000;               // ab hier ist der Sentinel Pflicht
@@ -219,6 +223,7 @@ function baumBeenden(kind) {
 }
 
 let hintergrund = 0;                 // laufende Hintergrund-Laeufe (fuer das Beenden)
+let laufNr = 0;                      // zaehlt die Befehlsdateien dieses Servers (eindeutige Namen)
 
 /**
  * @param {string} befehl @param {number} zeit @param {number} antwortMs
@@ -234,7 +239,20 @@ function fuehreAus(befehl, zeit, antwortMs) {
     /** @type {string | null} */
     let name = null, abgebrochen = false, beantwortet = false;
 
-    const kind = spawn(BASH, ["-lc", befehl], { cwd: PROJEKT, windowsHide: true });
+    /* FASSUNG 1.2.0 (04.12.2026, BEFUNDE_TRAINING_SHELL.md): der Befehl geht als DATEI an bash,
+       nicht mehr als `-lc <befehl>`. Gemessen: Git Bash (MSYS) kuerzt das -c-Argument bei 8186
+       Zeichen still (8193 gesendet -> ${#BASH_EXECUTION_STRING}=8186; ueber stdin kamen 20000 an).
+       DAS war die "stille Kuerzung bei ~8190" - sie lag HINTER dem Server, nicht davor (der Kopf
+       meldete BEFEHL=8726, ausgefuehrt wurde nur der Anfang). stdin bleibt zu ("ignore"), damit
+       kein Befehl das Skript oder eine Eingabe erwartet. PYTHONUTF8: Python schrieb Umlaute als
+       cp1252, die Antwort zeigte Ersatzzeichen (gemessen print('äöü') -> '���'). */
+    const skript = path.join(helferOrdner(), "befehl-" + process.pid + "-" + (++laufNr) + ".sh");
+    fs.writeFileSync(skript, befehl, "utf8");
+    const kind = spawn(BASH, ["-l", skript], {
+      cwd: PROJEKT, windowsHide: true, stdio: ["ignore", "pipe", "pipe"],
+      env: Object.assign({}, process.env, { PYTHONUTF8: "1", PYTHONIOENCODING: "utf-8" })
+    });
+    const skriptWeg = () => { try { fs.unlinkSync(skript); } catch (e) {} };
     /** @param {Buffer} stueck */
     const schreib = stueck => { if (datei) { try { fs.appendFileSync(datei, stueck); } catch (e) {} } else teile.push(stueck); };
     kind.stdout.on("data", schreib);
@@ -269,6 +287,7 @@ function fuehreAus(befehl, zeit, antwortMs) {
     kind.on("error", e => {
       /* Startfehler (bash nicht gefunden): ob danach noch "close" kommt, haengt an der
          Node-Fassung - also hier selbst antworten, statt auf "close" zu vertrauen. */
+      skriptWeg();
       teile.push(Buffer.from("\n### STARTFEHLER: " + e.message + " (Bash: " + BASH + ")\n"));
       if (!beantwortet) {
         beantwortet = true; clearTimeout(abbruch); clearTimeout(wechsel);
@@ -276,7 +295,7 @@ function fuehreAus(befehl, zeit, antwortMs) {
       }
     });
     kind.on("close", code => {
-      clearTimeout(abbruch); clearTimeout(wechsel);
+      clearTimeout(abbruch); clearTimeout(wechsel); skriptWeg();
       const rc = typeof code === "number" ? code : 1;
       if (!beantwortet) {
         beantwortet = true;

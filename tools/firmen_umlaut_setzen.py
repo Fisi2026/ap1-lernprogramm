@@ -67,7 +67,7 @@ def main():
     dateien = sorted(f for f in os.listdir(POOL) if f.endswith(".json"))
     roh = {}
     for d in dateien:
-        with open(os.path.join(POOL, d), encoding="utf-8") as fh:
+        with open(os.path.join(POOL, d), encoding="utf-8", newline="") as fh:
             roh[d] = fh.read()
 
     gesamt, je_muster, geaendert = 0, [], {}
@@ -106,7 +106,7 @@ def main():
     shutil.copytree(POOL, sicherung)
     print("Sicherung: " + sicherung)
     for d in geaendert:
-        with open(os.path.join(POOL, d), "w", encoding="utf-8") as fh:
+        with open(os.path.join(POOL, d), "w", encoding="utf-8", newline="") as fh:
             fh.write(roh[d])
     print("Geschrieben: " + ", ".join(sorted(geaendert)))
     print("► Jetzt: node tools/pool_query.js firmen")

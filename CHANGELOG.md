@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.14.18
+
+Neu im Abkürzungs-Lexikon: AVE (Allgemeinverbindlicherklärung), AWS (Amazon Web Services) und AP – mit beiden Bedeutungen, Access Point und Abschlussprüfung. Kurs 03 erklärt jetzt den Break-even-Punkt mit Rechenweg. Korrigiert: Frage M03-533 (Faktor 1.024 gehört zu KiB, MiB und GiB) und die Schreibweise „Schadensersatzforderungen“ in M04-019.
+
 ## v2.14.17
 
 Barrierefreiheit verbessert: Bei Bildaufgaben mit anklickbaren Bereichen ist der Bereich, den du mit der Tastatur ansteuerst, jetzt deutlich blau umrandet. Jeder Bereich der App hat einen eigenen Seitentitel, und beim Wechsel springt der Fokus auf die Überschrift – hilfreich mit Bildschirmleser. Themenknöpfe, Statistik-Tabelle und Trace-Code sind besser per Tastatur bedienbar. Datenschutzhinweis ergänzt (Wiederherstellungsfrist, Protokolle); offene Fehlermeldungen werden nach 365 Tagen gelöscht. Im Hintergrund mehr Sicherheit: strengere Kopfzeilen an der Schnittstelle, Verbindungen nur verschlüsselt, Sicherheitskontakt unter /.well-known/security.txt.

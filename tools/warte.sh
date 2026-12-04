@@ -15,8 +15,11 @@ case "$SEK$ZEILEN" in *[!0-9]*) echo "[warte] sek und zeilen muessen Zahlen sein
 [ "$SEK" -gt 50 ] && { echo "[warte] sek=$SEK > 50 - der Aufruf liefe in den 60-s-Deckel. Abgelehnt." >&2; exit 2; }
 H=_to_delete/helfer; AUS="$H/$NAME.txt"; MARKE="$H/$NAME.fertig"
 [ -f "$AUS" ] || [ -f "$MARKE" ] || { echo "[warte] kein Lauf '$NAME' ($AUS fehlt)" >&2; exit 2; }
-t=0
-while [ ! -f "$MARKE" ] && [ "$t" -lt "$SEK" ]; do sleep 2; t=$((t+2)); done
+# Wanduhr ($SECONDS), nicht gezaehlte Schlafrunden: unter Last kostete jedes `sleep 2` ~2,4 s,
+# warte.sh 45 brauchte 51,8 s und riss die 50-s-Antwortgrenze (gemessen 04.12.2026, BEFUNDE_TRAINING_SHELL.md).
+SECONDS=0
+while [ ! -f "$MARKE" ] && [ "$SECONDS" -lt "$SEK" ]; do sleep 1; done
+t=$SECONDS
 if [ ! -f "$MARKE" ]; then
   echo "[warte] '$NAME' laeuft noch (seit $(cat "$H/$NAME.laeuft" 2>/dev/null || echo ?), ${t}s gewartet). Letzte Zeilen:"
   tail -n 3 "$AUS"; exit 124

@@ -871,6 +871,22 @@ Beispiel:
 
 → Angebot B ist trotz höherem Preis wirtschaftlicher.
 
+### Break-even-Punkt
+
+**Break-even** ist die Menge, ab der sich etwas rechnet. Klassisch (Gewinnschwelle) decken die
+Erlöse dort genau die Kosten:
+
+> **Break-even-Menge = Fixkosten ÷ Deckungsbeitrag je Stück** (Deckungsbeitrag = Preis je Stück − variable Kosten je Stück)
+
+Im **Angebotsvergleich** ist es der Punkt, an dem zwei Angebote **gleich teuer** sind:
+
+> **Break-even-Menge = Unterschied der Fixkosten ÷ Unterschied der variablen Kosten je Einheit**
+
+**Beispiel:** Angebot A ist ein Kauf für einmalig 4.800 € ohne weitere Kosten, Angebot B kostet
+0,25 € je Auswertung ohne Grundgebühr (Pay-per-Use). 4.800 € ÷ 0,25 € = **19.200 Auswertungen**.
+Darunter ist B günstiger, bei genau 19.200 kosten beide gleich viel, darüber ist der Kauf
+günstiger. Welches Angebot besser ist, hängt also von der erwarteten Nutzungsmenge ab.
+
 ### Total Cost of Ownership (TCO)
 
 **Der Kaufpreis ist nicht der Preis.** Die TCO (Gesamtkosten des Eigentums) rechnet alle Kosten

@@ -35,7 +35,7 @@ def finde(fid):
     marke = f'"id": "{fid}"'
     treffer = []
     for p in dateien():
-        with open(p, encoding="utf-8") as fh:
+        with open(p, encoding="utf-8", newline="") as fh:
             s = fh.read()
         n = s.count(marke)
         if n > 1:
@@ -87,7 +87,7 @@ def setze(fid, neu, trocken=False, gesichert=_GESICHERT):
         shutil.copytree(POOL, ziel)
         print(f"Sicherung: {ziel!s}")
         gesichert[0] = True
-    with open(p, "w", encoding="utf-8") as fh:
+    with open(p, "w", encoding="utf-8", newline="") as fh:
         fh.write(neu_s)
     return True
 
