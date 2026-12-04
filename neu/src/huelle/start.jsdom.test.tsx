@@ -24,6 +24,12 @@ function aufgeschoben() {
 }
 
 describe("Start: App sofort, Pool im Hintergrund (N38 P1, E63)", () => {
+  it("N46-11: ein alter Admin-Schlüssel im localStorage wird beim Start entfernt", async () => {
+    localStorage.setItem("ap1v2_meldeschluessel", "alt-schluessel-123");
+    await act(async () => { await starte(wurzel, () => Promise.resolve()); });
+    expect(localStorage.getItem("ap1v2_meldeschluessel")).toBeNull();
+  });
+
   it("poolfreier Bereich steht sofort; ein Bereich mit Fragen wartet und erscheint mit dem Pool", async () => {
     const a = aufgeschoben();
     let lauf!: Promise<void>;

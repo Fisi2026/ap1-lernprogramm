@@ -1,7 +1,8 @@
 /* „Meldungen aller Lerner" – die geschützte Ansicht (N20b, Entscheid E8).
 
    ⛔ Nur mit dem Schlüssel, der als Worker-Secret `MELDE_SCHLUESSEL` gesetzt ist.
-      Er wird je Gerät EINMAL eingegeben und nur auf diesem Gerät gemerkt.
+      Er lebt nur im Zustand dieser Ansicht – nie in localStorage/sessionStorage
+      (N46-11, Nutzer-Entscheid 04.12.2026). Beim Verlassen ist er weg.
    ⚠️ Nicht in der Schiene: Lerner brauchen diesen Bereich nicht. Erreichbar über
       die Einstellungen. */
 import { Kennung } from "./Kennung";
@@ -13,10 +14,9 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Empty, EmptyDescription, EmptyHeader } from "@/components/ui/empty";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item";
 import { FRAGEN } from "@/daten/laden";
+import { entferneAltschluessel } from "@/kern/meldeschluessel";
 import type { Sende } from "@/kern/meldeversand";
 import { istObjekt, istText, istZahl, listeVon, oderNull } from "@/kern/pruefe";
-
-export const S_SCHLUESSEL = "ap1v2_meldeschluessel";
 
 interface Zeile {
   nr: number; frage_id: string; grund: string; text: string; erstellt: number;
@@ -31,13 +31,6 @@ const istZeile = (x: unknown): x is Zeile =>
   && (x.status === "offen" || x.status === "erledigt") && oderNull(istZahl)(x.erledigt);
 
 const netz: Sende = (url, init) => fetch(url, init);
-
-function liesSchluessel(): string {
-  try { return localStorage.getItem(S_SCHLUESSEL) ?? ""; } catch { return ""; }
-}
-function merkeSchluessel(k: string) {
-  try { if (k) localStorage.setItem(S_SCHLUESSEL, k); else localStorage.removeItem(S_SCHLUESSEL); } catch { /* egal */ }
-}
 
 const FEHLERTEXT: Record<number, string> = {
   401: "Der Schlüssel ist falsch.",
@@ -70,7 +63,7 @@ function SchluesselAbfrage({ entwurf, setEntwurf, oeffne }: {
       <Card className="max-w-xl gap-3 p-5">
         <div className="text-[0.9375rem] font-semibold">Meldungen aller Lerner</div>
         <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">
-          Diese Ansicht ist geschützt. Den Schlüssel gibst du auf jedem Gerät einmal ein; er bleibt nur hier gespeichert.
+          Diese Ansicht ist geschützt. Der Schlüssel wird nicht gespeichert – du gibst ihn bei jedem Öffnen neu ein.
         </p>
         <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); oeffne(entwurf.trim()); }}>
           <Input type="password" aria-label="Schlüssel" autoComplete="off" value={entwurf}
@@ -141,12 +134,13 @@ function Meldungszeile({ z, oeffneFrage, setzeStatus }: {
 }
 
 export function Meldungsliste({ sende = netz, oeffneFrage }: { sende?: Sende; oeffneFrage?: (id: string) => void }) {
-  const [schluessel, setSchluessel] = useState(liesSchluessel);
+  const [schluessel, setSchluessel] = useState("");
   const [entwurf, setEntwurf] = useState("");
   const [filter, setFilter] = useState<Filter>("offen");
   const [zeilen, setZeilen] = useState<Zeile[] | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
   const [weitere, setWeitere] = useState(false);
+  useEffect(entferneAltschluessel, []);
 
   const lade = useCallback(async () => {
     if (!schluessel) return;
@@ -193,14 +187,14 @@ export function Meldungsliste({ sende = netz, oeffneFrage }: { sende?: Sende; oe
 
   if (!schluessel) {
     return <SchluesselAbfrage entwurf={entwurf} setEntwurf={setEntwurf}
-                              oeffne={(k) => { merkeSchluessel(k); setSchluessel(k); }} />;
+                              oeffne={setSchluessel} />;
   }
 
   return (
     <div className="grid min-h-0 auto-rows-max content-start gap-5 overflow-auto p-6">
       <Card className="gap-3 p-5">
         <Listenkopf filter={filter} setFilter={setFilter} neuLaden={() => void lade()}
-                    vergiss={() => { merkeSchluessel(""); setSchluessel(""); setZeilen(null); }} />
+                    vergiss={() => { setSchluessel(""); setEntwurf(""); setZeilen(null); setFehler(null); }} />
         {fehler && <p className="text-[0.8125rem] text-destructive" data-teil="fehler">{fehler}</p>}
         {zeilen && zeilen.length === 0 && (
           <Empty className="border p-4">

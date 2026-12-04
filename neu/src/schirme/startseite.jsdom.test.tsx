@@ -13,7 +13,7 @@ import App from "@/App";
 import { LS_SCHLUESSEL } from "@/kern/stand";
 import { FRAGEN } from "@/daten/laden";
 import type { Sende } from "@/kern/meldeversand";
-import { Meldungsliste, S_SCHLUESSEL } from "./Meldungsliste";
+import { Meldungsliste } from "./Meldungsliste";
 
 const MC = FRAGEN.filter((f) => istTyp(f, "mc")).find((f) => typeof f.loesungIndex === "number")!;
 const [A, B] = FRAGEN.filter((f) => f.typ === "mc" && f.pruefungsteil !== "AP2");
@@ -169,7 +169,6 @@ describe("Die Einzelfrage", () => {
   });
 
   it("Kennungen in der Meldungsliste öffnen die Frage – nur, wenn es sie gibt", async () => {
-    localStorage.setItem(S_SCHLUESSEL, "geheimer-schluessel-123");
     const zeilen = [
       { nr: 1, frage_id: A.id, grund: "Tippfehler", text: "", erstellt: 1789600000000, fassung: "neu", version: "1.30.1", status: "offen", erledigt: null },
       { nr: 2, frage_id: "WEG-1", grund: "Sonstiges", text: "", erstellt: 1789600000000, fassung: "neu", version: "1.30.1", status: "offen", erledigt: null },
@@ -178,6 +177,8 @@ describe("Die Einzelfrage", () => {
     const oeffne = vi.fn();
     const nutzer = userEvent.setup({ delay: null });
     render(<Meldungsliste sende={sende} oeffneFrage={oeffne} />);
+    await nutzer.type(screen.getByLabelText("Schlüssel"), "geheimer-schluessel-123");
+    await nutzer.click(screen.getByRole("button", { name: "Öffnen" }));
     await waitFor(() => expect(document.querySelector('[data-teil="meldungsliste"]')).not.toBeNull());
     expect(screen.queryByRole("button", { name: "Frage WEG-1 öffnen" })).toBeNull();
     await nutzer.click(screen.getByRole("button", { name: `Frage ${A.id} öffnen` }));

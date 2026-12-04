@@ -20,6 +20,10 @@
       • Zählen und Einfügen in EINER Anweisung: parallele Anfragen überholen die
         Grenzen nicht mehr.
       • Der Körper wird gestreamt gelesen und bei der Grenze abgebrochen.
+   ⛔ HÄRTUNG 04.12.2026 (Audit N46): `http:` wird vor allem anderen abgewiesen (403,
+      ausser am eigenen Rechner fuer `wrangler dev`);
+      401, Bremse (429) und 403 schreiben EINE Zeile ins Protokoll – ohne IP, Körper,
+      Kennung oder Schlüssel.
    ⚠️ `D1` ist hier als kleinste Schnittstelle beschrieben, damit die Tests
       dieselben Aufrufe gegen node:sqlite fahren können.
    ============================================================================ */
@@ -51,8 +55,8 @@ const STUNDE = 3600_000;
 const TAG = 24 * STUNDE;
 
 /** Aufbewahrung (Nutzer-Entscheid 26.09.2026): Fehlerberichte 90 Tage, erledigte Meldungen
-    365 Tage ab Erledigung. ⛔ OFFENE Meldungen werden nie gelöscht. Läuft täglich (Cron). */
-export const AUFBEWAHRUNG = { fehlerTage: 90, erledigtTage: 365 } as const;
+    365 Tage ab Erledigung, offene 365 Tage ab Eingang (Entscheid 04.12.2026, N46-12). Läuft täglich (Cron). */
+export const AUFBEWAHRUNG = { fehlerTage: 90, erledigtTage: 365, offenTage: 365 } as const;
 
 /** Seitengroesse der geschuetzten Liste (Audit 26.09.2026, AUD-C5). Weitergeblaettert wird mit
     `?vor=<nr>` – Nummern steigen streng, darum ist `nr` der Zeiger, nicht die Zeit. */
@@ -66,10 +70,24 @@ export const API_KOEPFE: Record<string, string> = {
   "x-content-type-options": "nosniff",
   "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
   "x-frame-options": "DENY",
+  "strict-transport-security": "max-age=31536000",
+  "referrer-policy": "no-referrer",
 };
 
 function json(daten: unknown, status = 200): Response {
   return new Response(JSON.stringify(daten), { status, headers: API_KOEPFE });
+}
+
+/** Nur hier darf Klartext sein: der eigene Rechner (`wrangler dev`). */
+const LOKALE_HOSTS: ReadonlySet<string> = new Set(["localhost", "127.0.0.1", "[::1]"]);
+
+type Ereignis = "auth_fehlgeschlagen" | "gebremst" | "herkunft_abgewiesen" | "http_abgewiesen";
+
+/** Abweisung MIT Protokollzeile (Audit N46-8). ⛔ Ins Protokoll kommen nur Ereignis, Pfad und
+    Zeit – keine IP, kein Körper, keine Kennung, kein Schlüssel, keine Suchparameter. */
+function weiseAb(ereignis: Ereignis, req: Request, jetzt: number, fehler: string, status: number): Response {
+  console.warn(JSON.stringify({ ereignis, pfad: new URL(req.url).pathname, zeit: new Date(jetzt).toISOString() }));
+  return json({ fehler }, status);
 }
 
 /** Liest höchstens `grenze` Byte; darüber `undefined`, ohne den Rest zu lesen. */
@@ -130,19 +148,20 @@ async function berechtigt(req: Request, env: Umgebung): Promise<"ja" | "nein" | 
 }
 
 /** `eigenerJsonPost` als Antwort. `null` = weiter. */
-function jsonPostTor(req: Request): Response | null {
+function jsonPostTor(req: Request, jetzt: number): Response | null {
   const e = eigenerJsonPost(req);
   if (e === "typ") return json({ fehler: "nur application/json" }, 415);
-  if (e === "herkunft") return json({ fehler: "fremde Herkunft" }, 403);
+  if (e === "herkunft") return weiseAb("herkunft_abgewiesen", req, jetzt, "fremde Herkunft", 403);
   return null;
 }
 
 /** Gemeinsamer Eingang der beiden schreibenden Zugänge. `null` = weiter. */
-async function schreibTor(req: Request, env: Umgebung, pfad: string): Promise<Response | null> {
+async function schreibTor(req: Request, env: Umgebung, jetzt: number): Promise<Response | null> {
   if (req.method !== "POST") return json({ fehler: "nur POST" }, 405);
-  const falsch = jsonPostTor(req);
+  const falsch = jsonPostTor(req, jetzt);
   if (falsch) return falsch;
-  if (await gebremst(env.RL_SCHREIBEN, req, pfad)) return json({ fehler: "zu viele Anfragen – bitte später" }, 429);
+  if (await gebremst(env.RL_SCHREIBEN, req, new URL(req.url).pathname))
+    return weiseAb("gebremst", req, jetzt, "zu viele Anfragen – bitte später", 429);
   return null;
 }
 
@@ -152,6 +171,8 @@ export async function raeumeAuf(env: Pick<Umgebung, "DB">, jetzt = Date.now()): 
     .bind(jetzt - AUFBEWAHRUNG.fehlerTage * TAG).run();
   await env.DB.prepare("DELETE FROM meldungen WHERE status = 'erledigt' AND erledigt IS NOT NULL AND erledigt < ?")
     .bind(jetzt - AUFBEWAHRUNG.erledigtTage * TAG).run();
+  await env.DB.prepare("DELETE FROM meldungen WHERE status = 'offen' AND erstellt < ?")
+    .bind(jetzt - AUFBEWAHRUNG.offenTage * TAG).run();
 }
 
 /** Was die beiden offenen Schreibwege (Meldung, Fehlerbericht) unterscheidet; der Ablauf ist derselbe. */
@@ -173,7 +194,7 @@ async function zaehle(env: Umgebung, sql: string, ...werte: unknown[]): Promise<
 }
 
 async function nimmAn<T extends { geraet: string }>(a: Annahme<T>, req: Request, env: Umgebung, jetzt: number): Promise<Response> {
-  const tor = await schreibTor(req, env, new URL(req.url).pathname);
+  const tor = await schreibTor(req, env, jetzt);
   if (tor) return tor;
   const roh = await leseJson(req);
   if (roh === undefined) return json({ fehler: "ungültiger Inhalt" }, 400);
@@ -229,12 +250,12 @@ const OFFENE_WEGE: ReadonlyMap<string, (req: Request, env: Umgebung, jetzt: numb
 ]);
 
 /** Eingang der geschützten Ansicht. `null` = weiter. */
-async function adminTor(req: Request, env: Umgebung): Promise<Response | null> {
+async function adminTor(req: Request, env: Umgebung, jetzt: number): Promise<Response | null> {
   /* ⛔ Die Bremse VOR dem Schlüssel: sonst ließe sich der Schlüssel beliebig oft raten. */
-  if (await gebremst(env.RL_ADMIN, req, "admin")) return json({ fehler: "zu viele Versuche – bitte später" }, 429);
+  if (await gebremst(env.RL_ADMIN, req, "admin")) return weiseAb("gebremst", req, jetzt, "zu viele Versuche – bitte später", 429);
   const b = await berechtigt(req, env);
   if (b === "gesperrt") return json({ fehler: "Ansicht nicht eingerichtet" }, 503);
-  if (b === "nein") return json({ fehler: "Schlüssel falsch" }, 401);
+  if (b === "nein") return weiseAb("auth_fehlgeschlagen", req, jetzt, "Schlüssel falsch", 401);
   return null;
 }
 
@@ -264,7 +285,7 @@ async function setzeStatus(req: Request, env: Umgebung, jetzt: number): Promise<
   if (req.method !== "POST") return json({ fehler: "nur POST" }, 405);
   /* Audit 26.09.2026 (AUD-C5): dieselbe Pforte wie die offenen Schreibwege – der Bearer-Kopf
      erzwingt zwar schon eine Vorabanfrage, aber eine Regel fuer alle Schreibwege ist leichter zu halten. */
-  const falsch = jsonPostTor(req);
+  const falsch = jsonPostTor(req, jetzt);
   if (falsch) return falsch;
   const roh = await leseJson(req);
   const status = istObjekt(roh) ? roh.status : undefined;   // N38 Q1: vorher behauptet
@@ -277,11 +298,13 @@ async function setzeStatus(req: Request, env: Umgebung, jetzt: number): Promise<
 }
 
 export async function bearbeite(req: Request, env: Umgebung, jetzt = Date.now()): Promise<Response> {
-  const pfad = new URL(req.url).pathname;
+  const { protocol, hostname, pathname: pfad } = new URL(req.url);
+  /* ⛔ ZUERST (N46-4): über Klartext wird nichts gelesen, gezählt oder verglichen. */
+  if (protocol === "http:" && !LOKALE_HOSTS.has(hostname)) return weiseAb("http_abgewiesen", req, jetzt, "nur https", 403);
   const offen = OFFENE_WEGE.get(pfad);
   if (offen) return offen(req, env, jetzt);
   if (pfad !== "/api/meldungen" && !pfad.startsWith("/api/meldungen/")) return json({ fehler: "unbekannter Pfad" }, 404);
-  const tor = await adminTor(req, env);
+  const tor = await adminTor(req, env, jetzt);
   if (tor) return tor;
   return pfad === "/api/meldungen" ? listeMeldungen(req, env) : setzeStatus(req, env, jetzt);
 }

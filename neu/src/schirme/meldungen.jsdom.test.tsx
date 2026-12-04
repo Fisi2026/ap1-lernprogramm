@@ -13,7 +13,8 @@ import { LS_SCHLUESSEL } from "@/kern/stand";
 import { FRAGEN } from "@/daten/laden";
 import { S_SCHLANGE, schlange } from "@/kern/meldeversand";
 import type { Sende } from "@/kern/meldeversand";
-import { Meldungsliste, S_SCHLUESSEL } from "./Meldungsliste";
+import { Meldungsliste } from "./Meldungsliste";
+import { S_SCHLUESSEL } from "@/kern/meldeschluessel";
 
 const A = FRAGEN.find((f) => f.typ === "mc")!;
 const antwort = (status: number, daten: unknown = {}) =>
@@ -106,7 +107,36 @@ describe("Die geschützte Ansicht", () => {
     { nr: 2, frage_id: A.id, grund: "Veraltet", text: "Norm neu", erstellt: 1789600000000, fassung: "neu", version: "1.29.0", status: "offen", erledigt: null },
   ];
 
-  it("fragt den Schlüssel ab, merkt ihn, lädt mit Bearer und setzt erledigt", async () => {
+  /** N46-11: der Schlüssel wird nie gemerkt – jeder Aufbau der Ansicht fragt ihn ab. */
+  async function oeffne(nutzer: ReturnType<typeof userEvent.setup>, schluessel: string) {
+    await nutzer.type(screen.getByLabelText("Schlüssel"), schluessel);
+    await nutzer.click(screen.getByRole("button", { name: "Öffnen" }));
+  }
+
+  it("N46-11: schreibt den Schlüssel in keinen Speicher und fragt nach dem Neuaufbau erneut", async () => {
+    const schreibt = vi.spyOn(Storage.prototype, "setItem");
+    const sende = vi.fn<Sende>(() => antwort(200, { meldungen: [] }));
+    const nutzer = userEvent.setup({ delay: null });
+    const { unmount } = render(<Meldungsliste sende={sende} />);
+    await oeffne(nutzer, "geheimer-schluessel-123");
+    await waitFor(() => expect(sende).toHaveBeenCalled());
+    expect(schreibt).not.toHaveBeenCalled();
+    unmount();
+    render(<Meldungsliste sende={sende} />);
+    expect((screen.getByLabelText("Schlüssel") as HTMLInputElement).value).toBe("");
+    schreibt.mockRestore();
+  });
+
+  it("N46-11: ein alter Eintrag wird gelöscht und nicht benutzt", () => {
+    localStorage.setItem(S_SCHLUESSEL, "alt-schluessel-123456");
+    const sende = vi.fn<Sende>(() => antwort(200, { meldungen: [] }));
+    render(<Meldungsliste sende={sende} />);
+    expect(localStorage.getItem(S_SCHLUESSEL)).toBeNull();
+    expect(sende).not.toHaveBeenCalled();
+    expect(screen.getByLabelText("Schlüssel")).toBeTruthy();
+  });
+
+  it("fragt den Schlüssel ab, lädt mit Bearer und setzt erledigt", async () => {
     const sende = vi.fn<Sende>((url) =>
       url.startsWith("/api/meldungen?") ? antwort(200, { meldungen: ZEILEN }) : antwort(200, { nr: 2, status: "erledigt" }));
     const nutzer = userEvent.setup({ delay: null });
@@ -114,7 +144,7 @@ describe("Die geschützte Ansicht", () => {
     expect(sende).not.toHaveBeenCalled();
     await nutzer.type(screen.getByLabelText("Schlüssel"), "geheimer-schluessel-123");
     await nutzer.click(screen.getByRole("button", { name: "Öffnen" }));
-    expect(localStorage.getItem(S_SCHLUESSEL)).toBe("geheimer-schluessel-123");
+    expect(localStorage.getItem(S_SCHLUESSEL)).toBeNull();
     await waitFor(() => expect(document.querySelector('[data-teil="meldungsliste"]')).not.toBeNull());
     expect(sende.mock.calls[0][0]).toBe("/api/meldungen?status=offen");
     expect((sende.mock.calls[0][1].headers as Record<string, string>).authorization).toBe("Bearer geheimer-schluessel-123");
@@ -135,46 +165,48 @@ describe("Die geschützte Ansicht", () => {
   });
 
   it("der Filter lädt mit dem gewählten Status", async () => {
-    localStorage.setItem(S_SCHLUESSEL, "geheimer-schluessel-123");
     const sende = vi.fn<Sende>(() => antwort(200, { meldungen: [] }));
     const nutzer = userEvent.setup({ delay: null });
     render(<Meldungsliste sende={sende} />);
+    await oeffne(nutzer, "geheimer-schluessel-123");
     await waitFor(() => expect(screen.getByText("Keine Meldungen in dieser Auswahl.")).toBeTruthy());
     await nutzer.click(screen.getByRole("radio", { name: "alle" }));
     await waitFor(() => expect(sende.mock.calls.map(([u]) => u)).toContain("/api/meldungen?status=alle"));
   });
 
   it("AUD-C5: „Ältere laden“ holt die nächste Seite mit vor=<kleinste Nummer> und hängt sie an", async () => {
-    localStorage.setItem(S_SCHLUESSEL, "geheimer-schluessel-123");
     const z = (nr: number) => ({ ...ZEILEN[0], nr });
     const sende = vi.fn<Sende>((url) => url.includes("vor=")
       ? antwort(200, { meldungen: [z(3)], weitere: false })
       : antwort(200, { meldungen: [z(5), z(4)], weitere: true }));
     const nutzer = userEvent.setup({ delay: null });
     render(<Meldungsliste sende={sende} />);
+    await oeffne(nutzer, "geheimer-schluessel-123");
     await nutzer.click(await screen.findByRole("button", { name: "Ältere laden" }));
     await waitFor(() => expect(within(document.querySelector('[data-teil="meldungsliste"]') as HTMLElement).getAllByRole("listitem")).toHaveLength(3));
     expect(sende.mock.calls.map(([u]) => u)).toContain("/api/meldungen?status=offen&vor=4");
     expect(screen.queryByRole("button", { name: "Ältere laden" })).toBeNull();
   });
 
-  it("falscher Schlüssel: Satz statt Liste; „Schlüssel vergessen“ löscht ihn", async () => {
-    localStorage.setItem(S_SCHLUESSEL, "falsch-falsch-falsch");
+  it("falscher Schlüssel: Satz statt Liste; „Schlüssel vergessen“ leert ihn", async () => {
     const nutzer = userEvent.setup({ delay: null });
     render(<Meldungsliste sende={() => antwort(401, { fehler: "x" })} />);
+    await oeffne(nutzer, "falsch-falsch-falsch");
     await waitFor(() => expect(screen.getByText("Der Schlüssel ist falsch.")).toBeTruthy());
     expect(document.querySelector('[data-teil="meldungsliste"]')).toBeNull();
     await nutzer.click(screen.getByRole("button", { name: "Schlüssel vergessen" }));
-    expect(localStorage.getItem(S_SCHLUESSEL)).toBeNull();
-    expect(screen.getByLabelText("Schlüssel")).toBeTruthy();
+    expect((screen.getByLabelText("Schlüssel") as HTMLInputElement).value).toBe("");
+    expect(screen.queryByText("Der Schlüssel ist falsch.")).toBeNull();
   });
 
   it("nicht eingerichtet und ohne Netz: jeweils ein eigener Satz", async () => {
-    localStorage.setItem(S_SCHLUESSEL, "irgendein-schluessel-1");
+    const nutzer = userEvent.setup({ delay: null });
     render(<Meldungsliste sende={() => antwort(503)} />);
+    await oeffne(nutzer, "irgendein-schluessel-1");
     await waitFor(() => expect(screen.getByText(/noch nicht eingerichtet/)).toBeTruthy());
     cleanup();
     render(<Meldungsliste sende={() => Promise.reject(new TypeError("x"))} />);
+    await oeffne(nutzer, "irgendein-schluessel-1");
     await waitFor(() => expect(screen.getByText("Keine Verbindung zum Server.")).toBeTruthy());
   });
 

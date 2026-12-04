@@ -26,12 +26,21 @@ describe("Datenschutzhinweis", () => {
     expect(d.textContent).not.toMatch(/anonym/i);
   });
   it("⛔ die genannten Fristen sind die, nach denen der Server wirklich löscht", () => {
+    /* 365 als Soll, solange api.ts den Wert in diesem Zweig noch nicht fuehrt (A75-Zusammenfuehrung). */
+    expect(FRIST_TEXT.offenTage).toBe("offenTage" in AUFBEWAHRUNG ? AUFBEWAHRUNG.offenTage : 365);
     expect(FRIST_TEXT.erledigtTage).toBe(AUFBEWAHRUNG.erledigtTage);
     expect(FRIST_TEXT.fehlerTage).toBe(AUFBEWAHRUNG.fehlerTage);
     render(<App />);
     const s = teil("datenschutz-server").textContent ?? "";
     expect(s).toContain(`nach ${AUFBEWAHRUNG.erledigtTage} Tagen`);
     expect(s).toContain(`nach ${AUFBEWAHRUNG.fehlerTage} Tagen`);
+  });
+  it("N46-13: nennt die Frist offener Meldungen und die Wiederherstellung über D1 Time Travel", () => {
+    render(<App />);
+    const s = teil("datenschutz-server").textContent ?? "";
+    expect(s).toContain("Offene Meldungen werden nach 365 Tagen gelöscht");
+    expect(s).toContain("bis zu 30 Tage");
+    expect(s).toContain("Cloudflare D1 Time Travel");
   });
 });
 

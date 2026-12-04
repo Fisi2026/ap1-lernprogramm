@@ -5,7 +5,29 @@
       ins Buendel.
    ⛔ Wer an Melden, Fehlerbericht, Worker oder Hosting etwas aendert, liest diesen Text mit. */
 import { Field, FieldDescription, FieldTitle } from "@/components/ui/field";
-import { FRIST_TEXT, VERANTWORTLICH } from "@/kern/datenschutz";
+import { FRIST_TEXT, VERANTWORTLICH, WIEDERHERSTELLUNG_TAGE } from "@/kern/datenschutz";
+
+function AnDenServer() {
+  return (
+    <Field data-teil="datenschutz-server">
+      <FieldTitle>An den Server – nur wenn es ausgelöst wird</FieldTitle>
+      <FieldDescription>
+        „Frage melden“: Frage-Kennung, Grund, dein Text, App-Version, Zeitpunkt und eine zufällige
+        Gerätekennung (nur gegen Massen-Meldungen). Kein Name. Offene Meldungen werden
+        nach {FRIST_TEXT.offenTage} Tagen gelöscht, erledigte nach {FRIST_TEXT.erledigtTage} Tagen ab
+        Erledigung. Schreib nichts Persönliches in den Text.
+      </FieldDescription>
+      <FieldDescription>
+        Absturzbericht (automatisch, wenn ein Bereich abstürzt): Bereich, Fehlermeldung ohne Frage und
+        Adresse, App-Version, Zeitpunkt, Gerätekennung. Gelöscht nach {FRIST_TEXT.fehlerTage} Tagen.
+      </FieldDescription>
+      <FieldDescription>
+        Gelöschte Daten lassen sich noch bis zu {WIEDERHERSTELLUNG_TAGE} Tage über die
+        Datenbank-Wiederherstellung (Cloudflare D1 Time Travel) rekonstruieren.
+      </FieldDescription>
+    </Field>
+  );
+}
 
 export function DatenschutzHinweis() {
   return (
@@ -23,19 +45,7 @@ export function DatenschutzHinweis() {
           Lernstand und Einstellungen liegen nur im Speicher dieses Browsers – sie gehen an keinen Server.
         </FieldDescription>
       </Field>
-      <Field data-teil="datenschutz-server">
-        <FieldTitle>An den Server – nur wenn es ausgelöst wird</FieldTitle>
-        <FieldDescription>
-          „Frage melden“: Frage-Kennung, Grund, dein Text, App-Version, Zeitpunkt und eine zufällige
-          Gerätekennung (nur gegen Massen-Meldungen). Kein Name. Offene Meldungen bleiben bis zur
-          Bearbeitung, erledigte werden nach {FRIST_TEXT.erledigtTage} Tagen gelöscht. Schreib nichts
-          Persönliches in den Text.
-        </FieldDescription>
-        <FieldDescription>
-          Absturzbericht (automatisch, wenn ein Bereich abstürzt): Bereich, Fehlermeldung ohne Frage und
-          Adresse, App-Version, Zeitpunkt, Gerätekennung. Gelöscht nach {FRIST_TEXT.fehlerTage} Tagen.
-        </FieldDescription>
-      </Field>
+      <AnDenServer />
       <Field>
         <FieldTitle>Hosting</FieldTitle>
         <FieldDescription>

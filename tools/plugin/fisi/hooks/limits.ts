@@ -54,7 +54,7 @@ const schritt = (v: number) => (v >= ENG ? 1 : SCHRITT)
    Skill gebrochen wurden (Hauptsitzung begann eine teilbare Etappe seriell; Rueckfragen ohne gemessene Empfehlung). Darum steht
    die Erinnerung hier: jeder Nutzer-Prompt traegt sie, in jeder Sitzung beider Konten. Nur prompt.submit (nicht tool.call),
    damit sie je Runde EINMAL kostet (~60 Tokens). Kurz halten - Wortlaut der Regeln: Skill fisi-lernapp. */
-export const REGELN = '[regeln] Vor 1. Schritt jeder Etappe zerlegen: Teile als Worktree-Sitzung (nur Orchestrator) oder in 1 Satz sagen, warum nicht teilbar · Rueckfrage mit Optionen nur nach Messung, (Empfohlen)-Option zuerst mit Beleg · 30 % Kontext: selbst übergeben'
+export const REGELN = '[regeln] Etappe zuerst zerlegen (Worktree-Sitzung, nur Orchestrator) oder 1 Satz warum nicht · Rückfrage nur nach Messung, (Empfohlen) mit Beleg zuerst · Etappe fertig/30 %: Leit-Sitzung STARTEN, nie vorschlagen · Zweig übernommen: sofort archivieren'
 /* 03.12.2026 (Plugin 1.3.24, BUILD_LOG 367): absolute Uebergabe-Schwelle. Nutzer-Regel 25.11.2026 (Memory
    uebergabe-bei-30-prozent): bei 30 % Kontext selbst in einer neuen Sitzung weitermachen, nicht vorschlagen. Gemessen 03.12.:
    die Stufen Start+k sind relativ - nach einer Uebergabe/Wiederaufnahme (Start 267k, „unsicher") kam die erste Warnung erst

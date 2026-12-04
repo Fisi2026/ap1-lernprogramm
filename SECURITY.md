@@ -34,3 +34,17 @@ Lasttests.
   ohne zeigbaren Angriffsweg.
 
 Unterstützt wird nur der jeweils aktuelle Stand auf `main` (= die Live-Seite).
+
+## Fristen für verwundbare Abhängigkeiten
+
+Festgelegt am 04.12.2026 (Audit N46-6, OWASP ASVS 15.1.1). Die Frist läuft ab dem Tag, an dem ein
+Hinweis (Dependabot, `npm audit`, GitHub-Advisory) bekannt wird:
+
+| Schwere (CVSS/GHSA) | Läuft beim Lerner (`neu/` ohne dev, Worker) | Nur Entwicklung/Deploy (Wurzel, `.tooling/`, dev) |
+|---|---|---|
+| kritisch / hoch | 7 Tage | 30 Tage |
+| mittel | 30 Tage | 90 Tage |
+| niedrig | 90 Tage | beim nächsten regulären Update |
+
+Gibt es bis dahin keine behobene Fassung: Umgehung (z. B. `overrides`) oder begründete Ausnahme
+mit Datum in `docs/befunde/`.

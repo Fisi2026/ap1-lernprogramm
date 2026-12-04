@@ -16,8 +16,10 @@ export const ICONS = ["icon-192.png", "icon-512.png", "apple-touch-icon-180.png"
 export const APP_SW = "app-sw.js"
 /** Adressen der alten Service Worker, jeweils relativ zur Basis. */
 export const ABSCHALTEN = ["sw.js", "v2/sw.js"] as const
-/** Nie vorab cachen: die Service Worker selbst und die Weiterleitungsregeln. */
-const NIE_VORAB = new Set<string>([APP_SW, ...ABSCHALTEN, "_redirects", "_headers"])
+/** RFC 9116 (N46-17): Quelle `sw/security.txt`. */
+export const SECURITY_TXT = ".well-known/security.txt"
+/** Nie vorab cachen: die Service Worker selbst, die Weiterleitungsregeln und security.txt. */
+const NIE_VORAB = new Set<string>([APP_SW, ...ABSCHALTEN, "_redirects", "_headers", SECURITY_TXT])
 
 /** NP1 (Nachpruefung 26.09.2026): der Cache-Name traegt neben der Version einen STEMPEL der
     Dateiliste (8 Hex aus SHA-256). Vorher teilten zwei Deploys derselben Version (N34 T1, T2)
@@ -91,6 +93,15 @@ export function sicherheitsKoepfe(): string {
     "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()",
     "  Cross-Origin-Opener-Policy: same-origin",
     "  Content-Security-Policy: " + CSP,
+    /* N46-10 (A75, 04.12.2026): Zeichensatz auch im Kopf, nicht nur per <meta> (ASVS 4.1.1). */
+    "/",
+    "  Content-Type: text/html; charset=utf-8",
+    "/index.html",
+    "  Content-Type: text/html; charset=utf-8",
+    "/*.js",
+    "  Content-Type: text/javascript; charset=utf-8",
+    "/*.css",
+    "  Content-Type: text/css; charset=utf-8",
   ].join("\n") + "\n"
 }
 
@@ -112,7 +123,7 @@ export function manifestText(): string {
   }, null, 2) + "\n"
 }
 
-export interface SwOrte { vorlage: string; abschalten: string; basis: string }
+export interface SwOrte { vorlage: string; abschalten: string; securityTxt: string; basis: string }
 
 export function serviceWorker(wurzel: string, version: string, orte: SwOrte): Plugin {
   return {
@@ -126,6 +137,7 @@ export function serviceWorker(wurzel: string, version: string, orte: SwOrte): Pl
       this.emitFile({ type: "asset", fileName: "manifest.webmanifest", source: manifestText() })
       this.emitFile({ type: "asset", fileName: "_redirects", source: weiterleitungen(orte.basis) })
       this.emitFile({ type: "asset", fileName: "_headers", source: sicherheitsKoepfe() })
+      this.emitFile({ type: "asset", fileName: SECURITY_TXT, source: fs.readFileSync(orte.securityTxt, "utf8") })
       const aus = abschaltQuelltext(fs.readFileSync(orte.abschalten, "utf8"), orte.basis)
       for (const d of ABSCHALTEN) this.emitFile({ type: "asset", fileName: d, source: aus })
       /* index.html ist hier schon im Buendel (vite:build-html laeuft vorher) – sonst waere

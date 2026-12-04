@@ -6,7 +6,7 @@ import path from "node:path"
 import { describe, it, expect, vi } from "vitest"
 import { POLITIK } from "@/lib/vertrauen"
 import { stempelFuer } from "../../sw/plugin"
-import { cacheName, swQuelltext, vorabListe, manifestText, ICONS, abschaltQuelltext, weiterleitungen, APP_SW, ABSCHALTEN, sicherheitsKoepfe, CSP } from "../../sw/plugin"
+import { cacheName, swQuelltext, vorabListe, manifestText, ICONS, abschaltQuelltext, weiterleitungen, APP_SW, ABSCHALTEN, SECURITY_TXT, sicherheitsKoepfe, CSP } from "../../sw/plugin"
 
 const NEU = path.resolve(import.meta.dirname, "../..")
 const VORLAGE = fs.readFileSync(path.join(NEU, "sw/vorlage.js"), "utf8")
@@ -66,7 +66,10 @@ describe("Bau-Plugin", () => {
   it("Sicherheits-Koepfe gelten fuer alle Pfade; die CSP erlaubt nur die eigene Herkunft", () => {
     const k = sicherheitsKoepfe().trimEnd().split("\n")
     expect(k[0]).toBe("/*")
-    for (const z of k.slice(1)) expect(z, z).toMatch(/^  [A-Z][A-Za-z-]+: \S/)
+    for (const z of k.slice(1)) expect(z, z).toMatch(/^(  [A-Z][A-Za-z-]+: \S.*|\/\S*)$/)
+    /* N46-10 (A75): Zeichensatz im Kopf fuer HTML und Skripte */
+    expect(k.join("\n")).toContain("/*.js\n  Content-Type: text/javascript; charset=utf-8")
+    expect(k.join("\n")).toContain("/index.html\n  Content-Type: text/html; charset=utf-8")
     const text = k.join("\n")
     for (const kopf of ["Strict-Transport-Security", "X-Content-Type-Options: nosniff", "X-Frame-Options: DENY",
       "Referrer-Policy", "Content-Security-Policy: "]) expect(text).toContain(kopf)
@@ -149,6 +152,9 @@ describe("Die Vorlage im Betrieb", () => {
     expect(s.abruf(`${HERKUNFT}/api/meldung`, "cors", "POST")).not.toHaveBeenCalled()
     expect(s.abruf(`${HERKUNFT}/api/fehler`, "navigate")).not.toHaveBeenCalled()
   })
+  it("/.well-known/ bleibt im Netz – auch als Navigation (N46-17)", () => {
+    expect(sandbox().abruf(`${HERKUNFT}/.well-known/security.txt`, "navigate")).not.toHaveBeenCalled()
+  })
   it("fremde Herkunft geht am Service Worker vorbei", () => {
     expect(sandbox().abruf("https://anderswo.example/x.js")).not.toHaveBeenCalled()
   })
@@ -220,7 +226,7 @@ describe("Das Bauergebnis v2/ (= der ganze Auslieferungsordner seit N29)", () =>
     const alle = fs.readdirSync(v2, { recursive: true, withFileTypes: true })
       .filter((d) => d.isFile())
       .map((d) => path.relative(v2, path.join(d.parentPath, d.name)).split(path.sep).join("/"))
-      .filter((d) => d !== APP_SW && !(ABSCHALTEN as readonly string[]).includes(d) && d !== "_redirects" && d !== "_headers")
+      .filter((d) => d !== APP_SW && !(ABSCHALTEN as readonly string[]).includes(d) && d !== "_redirects" && d !== "_headers" && d !== SECURITY_TXT)
     expect(alle.length).toBeGreaterThan(8)
     const vorab = vorabListe(alle)
     for (const d of vorab.slice(1)) expect(sw, d).toContain(`"${d}"`)
@@ -237,6 +243,16 @@ describe("Das Bauergebnis v2/ (= der ganze Auslieferungsordner seit N29)", () =>
     /* Pruefbericht 26.09.2026: die Sicherheits-Koepfe liegen im Auslieferungsordner (Cloudflare wertet sie aus) */
     expect(lies("_headers")).toContain("X-Content-Type-Options: nosniff")
     expect(lies(APP_SW)).not.toContain('"_headers"')
+  })
+  it("security.txt liegt bei (RFC 9116): Contact, Canonical, Expires in der Zukunft, nicht vorab", () => {
+    const t = lies(SECURITY_TXT)
+    expect(t).toBe(fs.readFileSync(path.join(NEU, "sw/security.txt"), "utf8"))
+    expect(t).toContain("Contact: https://github.com/Fisi2026/ap1-lernprogramm/security/advisories/new")
+    expect(t).toContain("Preferred-Languages: de, en")
+    expect(t).toContain("Canonical: https://ap1-lernprogramm.fisi2026lernapp.workers.dev/.well-known/security.txt")
+    /* RFC 9116 2.5.5: nach Ablauf ist die Datei ungueltig – dann wird dieser Test rot: Datum erneuern. */
+    expect(Date.parse(/^Expires: (.+)$/m.exec(t)![1]!)).toBeGreaterThan(Date.now())
+    expect(vorabListe([SECURITY_TXT, "a.js"])).toEqual(["./", "a.js"])
   })
   it("index.html verweist unter / (nicht mehr /v2/)", () => {
     const html = lies("index.html")

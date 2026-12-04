@@ -98,6 +98,10 @@ const ZONEN_STIL = {
   frei: { fill: "rgba(20,20,20,0.04)", stroke: "#2A2F39", strokeWidth: 1.5, strokeDasharray: "4 3" },
 };
 
+/* N46-2 (WCAG 2.2 SC 2.4.7): Tastatur-Fokus sichtbar. CSS schlaegt die SVG-Attribute aus ZONEN_STIL.
+   Fester Blauton statt Theme-Farbe: der Bildgrund ist immer hell (BILDGRUND), `--ring` ist grau. */
+const FOKUS_STIL = "focus-visible:[stroke:#1d4ed8] focus-visible:[stroke-width:4px] focus-visible:[stroke-dasharray:none]";
+
 function zonenZustand(zone: Zone, gewaehlt: boolean, gesperrt: boolean): keyof typeof ZONEN_STIL {
   if (gesperrt && zone.richtig === true) return "richtig";
   if (!gewaehlt) return "frei";
@@ -127,7 +131,7 @@ function ZonenFlaeche({ zone: z, i, gewaehlt, gesperrt, aufAntwort }: ZonenProps
         if (gesperrt) return;
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); aufAntwort(i); }
       }}
-      className={cn("cursor-pointer outline-none", gesperrt && "cursor-default")}
+      className={cn("cursor-pointer outline-none", FOKUS_STIL, gesperrt && "cursor-default")}
       /* N48 P1 (10.10.): nach dem Pruefen die richtige Zone hervorheben, eine falsche Wahl rot. */
       data-urteil={zustand === "richtig" || zustand === "falsch" ? zustand : undefined}
       {...ZONEN_STIL[zustand]}

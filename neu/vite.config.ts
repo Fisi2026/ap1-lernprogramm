@@ -17,6 +17,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), serviceWorker(WURZEL, VERSION, {
     vorlage: path.resolve(__dirname, "sw/vorlage.js"),
     abschalten: path.resolve(__dirname, "sw/abschalten.js"),
+    securityTxt: path.resolve(__dirname, "sw/security.txt"),
     basis: BASIS,
   })],
   define: { __APP_VERSION__: JSON.stringify(VERSION) },

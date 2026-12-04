@@ -63,7 +63,8 @@ export function Statistik({ stand, fragen = KEINE }: { stand: Lernstand; fragen?
         {/* N25 P6b: die Gebietsliste ist eine `Table` (Nutzer-Entscheid 21.09.) – vier Spalten mit
             Kopf, damit ein Screenreader Wert und Gebiet zusammen vorliest. Die Texte der Zellen
             ("noch nichts geübt", "… % · n") sind Vertrag (statistik.jsdom). */}
-        <Table className="table-fixed">
+        {/* N46-20: bei 390 px rollt die Tabelle waagerecht – dann muss die Tastatur hineinkommen. */}
+        <Table className="table-fixed" rahmen={{ tabIndex: 0, role: "region", "aria-label": "Tabelle je Prüfungsgebiet" }}>
           <TableHeader>
             <TableRow className="hover:bg-transparent">
               <TableHead className={cn(KOPF, "w-12")}>Code</TableHead>

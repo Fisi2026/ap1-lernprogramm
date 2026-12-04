@@ -22,6 +22,7 @@ main
   button "Begriff: Netzplan"
   button "⚑ Frage melden"
   checkbox "Diese Bedienhilfe nicht mehr zeigen" [checked=false]
+  region "Programmcode"
   table
     row "Vorgang FAZ FEZ"
       columnheader "Vorgang"

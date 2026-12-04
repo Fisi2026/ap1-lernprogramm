@@ -13,8 +13,10 @@ import { StrictMode } from "react";
 import type { Root } from "react-dom/client";
 import App from "@/App";
 import { ladePool, startePool } from "@/daten/laden";
+import { entferneAltschluessel } from "@/kern/meldeschluessel";
 
 export async function starte(wurzel: Root, laden: () => Promise<void> = ladePool): Promise<void> {
+  entferneAltschluessel();   // N46-11: Alt-Eintrag der Meldungsansicht
   wurzel.render(<StrictMode><App /></StrictMode>);
   await startePool(laden).catch(() => undefined);
 }

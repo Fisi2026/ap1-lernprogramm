@@ -161,7 +161,9 @@ Ein Treffer nennt Commit und Lauf; ein Fehler heißt: Datei nicht vom Deploy-Job
   und Zweck. ⛔ Die IP ist nur flüchtiger Zählschlüssel, gespeichert wird sie nicht (E8). Fällt die Bremse
   aus, halten die Grenzen in D1 (jetzt atomar im INSERT).
 - **Aufbewahrung (Cron `23 3 * * *` UTC, `scheduled` in `worker.ts`):** Fehlerberichte nach 90 Tagen, erledigte
-  Meldungen 365 Tage nach Erledigung. Offene Meldungen nie.
+  Meldungen 365 Tage nach Erledigung, offene Meldungen 365 Tage nach Eingang (seit A75, Nutzer-Entscheid 04.12.2026, N46-12).
+- **Nur HTTPS an der API (A75, N46-4):** `/api/*` über `http:` antwortet 403 – ausser für localhost (lokales `wrangler dev`).
+- **Sicherheitsereignisse (A75, N46-8):** 401/403/429 der Bremse schreiben eine Zeile `console.warn` (`ereignis`, `pfad`, `zeit`; ohne IP, Körper, Kennung) in die Workers Logs.
 - **Sicherheits-Köpfe:** `v2/_headers` (erzeugt von `neu/sw/plugin.ts`): HSTS, nosniff, X-Frame-Options, Referrer-
   und Permissions-Policy, COOP; **CSP scharf** (seit 2.1.2; Konsolenprobe 26.09.: 0 Verstöße in allen Bereichen inkl. Bild-/Hotspot-Fragen,
   Positivprobe mit Inline-Skript meldete korrekt `script-src-elem`). **Seit 2.2.0 zusätzlich Trusted Types**

@@ -203,9 +203,15 @@ und „Semgrep“; nur Squash. Ein direkter Push auf main scheitert („required
   3. Jeder Brief enthält diese Regel und die Orchestrator-ID (`local_…`).
   4. Einzige Ausnahme: Erreicht der Orchestrator selbst die Schwelle, übergibt er die Rolle an EINE neue
      Orchestrator-Sitzung (Brief mit allen laufenden Unterchats, deren IDs und Zweigen) und meldet den Unterchats die neue ID.
+     Danach archiviert sich der alte Orchestrator selbst (`archive_session` mit „self“); gelingt das nicht, archiviert ihn die
+     neue Leit-Sitzung (Nutzer 04.12.2026: „achte darauf das der alte leiter dann archiviert wird“).
   5. **Archivieren:** Der Orchestrator archiviert jede fertige Unter-Sitzung (PR gemergt, Zweig übernommen oder sauber
      übergeben) sofort mit `archive_session` (`claude-code-remote`). Die App-Einstellung „Auto-Archiv bei PR-Schluss“ ist seit 01.12.2026 an
      und ersetzt das nicht (Sitzungen ohne eigenen PR bleiben sonst liegen).
+     **Im selben Zug wie die Übernahme (Nutzer 04.12.2026: „archivier künftig sofort und stelle sicher das überall geschieht“):**
+     `cherry-pick -n` gelungen → in derselben Antwort `archive_session` für genau diese Sitzung – nicht sammeln, nicht auf
+     andere Sitzungen oder den Commit warten. Der Hook erinnert in jeder `[regeln]`-Zeile daran (seit 1.3.25). Verweigert
+     der Auto-Modus den Aufruf, dem Nutzer sofort sagen, welche Sitzung offen blieb.
   6. **Release/Version-Bump (Nutzer-Entscheid 02.12.2026, `regeln/git.md`, BUILD_LOG 353):** den Bump (`release.sh`) fährt nur die
      Sitzung, mit der der Nutzer spricht – der Auto-Modus einer Unter-Sitzung lehnt ihn trotz zitierter Freigabe ab. Briefe planen
      ihn nicht ein; die Unter-Sitzung meldet „bereit für Release“. Die Kursdateien `01`–`08` liegen nicht im App-Bündel: Release
@@ -234,8 +240,9 @@ und „Semgrep“; nur Squash. Ein direkter Push auf main scheitert („required
 
 ## Eine Etappe je Chat (Nutzer-Entscheid 14.10., BUILD_LOG 176)
 
-Ein Chat = eine Etappe (z. B. N44 C2): Start, Arbeit, `check.sh`, Commit, Push, BUILD_LOG – dann selbst übergeben (Abschnitt „Übergabe“)
-vorschlagen. Grund (Doku costs.md, gemessen 14.10.): jede Anfrage traegt den ganzen bisherigen Verlauf; zehn Etappen in
+Ein Chat = eine Etappe (z. B. N44 C2): Start, Arbeit, `check.sh`, Commit, Push, BUILD_LOG – dann selbst übergeben: die Leitung STARTET die neue
+Leit-Sitzung (`start_session`, Abschnitt „Übergabe“) – nie nur vorschlagen, nie fragen (Nutzer 04.12.2026: „achte darauf das du
+keinen neuen orch chat vorschlägst sondern startest. das auch überall sicherstellen“). Grund (Doku costs.md, gemessen 14.10.): jede Anfrage traegt den ganzen bisherigen Verlauf; zehn Etappen in
 einem Chat (535k Tokens Kontext) kosteten ein Vielfaches derselben Arbeit in kurzen Chats. Der Hook meldet ab Start+150k Tokens Kontext (Startwert = erste Messung der Sitzung, im Plugin-Store – übersteht Container-Neustarts; Plugin-Namen „fisi“ nie ändern).
 **Absolute Schwelle 30 % Kontext (Plugin 1.3.24, BUILD_LOG 367):** ab `c.percent ≥ 30` trägt JEDE `[limits]`-Zeile das Präfix
 „⛔ ÜBERGABE FÄLLIG“ – auch wenn der Startwert unsicher ist (gemessen 03.12.: Wiederaufnahme mit Start 267k, erste Start+k-Warnung
@@ -271,7 +278,7 @@ Auf Zuruf des Nutzers („Übergabe“, „neuer Chat“, „übergib“) UND vo
 „⛔ ÜBERGABE FÄLLIG“ in der `[limits]`-Zeile): laufenden Schritt sichern und selbst übergeben – nicht vorschlagen, nicht fragen
 (Nutzer 25.11.2026: „bei 30% kontext selbständig in einem anderem chat weitermachen den du startest“; bekräftigt 03.12.:
 „stelle sicher das das nicht wieder passiert“). Die Leitung startet die neue Leit-Sitzung (`start_session`, Brief mit allen
-laufenden Unterchats, ihren IDs und Zweigen) und meldet den Unterchats die neue Adresse. **Jeder Brief an eine Folgesitzung (Übergabe, `create_session`, Aufgabe) trägt die
+laufenden Unterchats, ihren IDs und Zweigen) und meldet den Unterchats die neue Adresse. Danach archiviert sich die alte Leitung selbst (`archive_session` „self“); gelingt das nicht, tut es die neue. **Jeder Brief an eine Folgesitzung (Übergabe, `create_session`, Aufgabe) trägt die
 Regeln „Parallel arbeiten = Standard“ und „Orchestrator“ (Abschnitt „Prüfen, committen, pushen“) mit.**
 ⛔ **Ein Unterchat übergibt nie selbst** (kein `create_session`, kein `hand_off_to_session`, keine geplante Aufgabe): an der
 Schwelle schreibt er eine Übergabe-Notiz in den gemeinsamen Notizordner, meldet sich per `send_message` beim Orchestrator

@@ -265,3 +265,14 @@ describe("Hotspot – Zeichnung und Maße", () => {
     expect(screen.getByRole("dialog")).toBeTruthy();
   });
 });
+
+describe("Hotspot – Tastatur-Fokus (N46-2)", () => {
+  it("jede Zone trägt einen sichtbaren focus-visible-Strich", () => {
+    zeige();
+    for (const name of ["Alpha", "Beta", "Zone 3"]) {
+      const k = screen.getByRole("button", { name }).getAttribute("class") ?? "";
+      expect(k).toContain("focus-visible:[stroke:#1d4ed8]");
+      expect(k).toContain("focus-visible:[stroke-width:4px]");
+    }
+  });
+});
