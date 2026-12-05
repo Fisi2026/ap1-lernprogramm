@@ -38,7 +38,7 @@ const fs = require("fs");
 const path = require("path");
 const os = require("os");
 
-const FASSUNG = "1.2.0";
+const FASSUNG = "1.2.1";
 const MAX_ANTWORT = 40000;          // Zeichen, die in die Antwort passen
 const ZEIT_VORGABE = 600000;        // 10 min bis zum Abbruch (check.sh braucht ~3 min)
 const ZEIT_MAX = 900000;            // 15 min
@@ -171,6 +171,26 @@ function helferOrdner() {
   fs.mkdirSync(ziel, { recursive: true });
   return ziel;
 }
+
+/* FASSUNG 1.2.1 (04.12.2026, BEFUNDE_TRAINING_SHELL.md "Pruefauftrag 04.12."): bei hartem Prozessende
+   (gemessen: taskkill /F mitten in `sleep 20`) bleibt befehl-<pid>-<n>.sh liegen - geloescht wird sonst nur
+   in skriptWeg. Beim Start raeumt der Server alle Befehlsdateien weg, deren pid nicht mehr laeuft.
+   Die eigene pid nie; "pid laeuft" = process.kill(pid, 0) wirft nicht (EPERM heisst: lebt, anderer Nutzer). */
+function verwaisteBefehlsdateienLoeschen() {
+  try {
+    const h = helferOrdner();
+    for (const n of fs.readdirSync(h)) {
+      const m = /^befehl-(\d+)-\d+\.sh$/.exec(n);
+      if (!m) continue;
+      const pid = parseInt(m[1], 10);
+      if (pid === process.pid) continue;
+      let lebt = true;
+      try { process.kill(pid, 0); } catch (e) { lebt = !!(e && /** @type {any} */ (e).code === "EPERM"); }
+      if (!lebt) { try { fs.unlinkSync(path.join(h, n)); } catch (e) {} }
+    }
+  } catch (e) {}
+}
+verwaisteBefehlsdateienLoeschen();
 
 /** @param {string} angekommen @param {number | string} rc @param {number} vollBytes */
 function kladdeSchreiben(angekommen, rc, vollBytes) {
@@ -337,8 +357,9 @@ const WERKZEUGE = [
       "Namen, abzuholen mit 'bash tools/warte.sh <name> 45' (gemessen 12.10.: 45 s Warten kosten unter Git Bash ~47 s, unter dem 50-s-Deckel). timeout_ms ist die Abbruchgrenze (Vorgabe " +
       (ZEIT_VORGABE / 1000) + " s). Die vollstaendige Ausgabe steht in _to_delete/helfer/letzte_ausgabe.txt. " +
       "EIN BEFEHL UEBER " + LANG_AB + " ZEICHEN MUSS MIT EINER EIGENEN ZEILE " + SENTINEL + " ENDEN, " +
-      "sonst wird er abgelehnt: der Weg hierher kuerzt lange Befehle bei rund 8190 Zeichen STILL ab. " +
-      "Alles ueber ~6000 Zeichen besser in Stuecken schicken (cat > ... dann cat >> ..., mit wc -c pruefen).",
+      "sonst wird er abgelehnt (Vorsicht, bis die Laenge auf der Bruecke Chat/Cowork gemessen ist). " +
+      "Seit 1.2.0 geht der Befehl als Datei an bash: im Code-Tab laufen 9000+ Zeichen ganz (gemessen 04.12.2026); " +
+      "auf der Bruecke Chat/Cowork ist die Grenze ungemessen - die Kopfzeile nennt die angekommene Laenge (BEFEHL=<n>).",
     inputSchema: {
       type: "object",
       properties: {
@@ -397,7 +418,7 @@ async function behandle(nachricht) {
     if (name === "run") {
       if (typeof arg.command !== "string" || !arg.command.trim())
         return fehler(id, -32602, "command fehlt oder ist leer");
-      const zeit = Math.min(Math.max(parseInt(arg.timeout_ms || ZEIT_VORGABE, 10), 1000), ZEIT_MAX);
+      const zeit = Math.min(Math.max(parseInt(arg.timeout_ms, 10) || ZEIT_VORGABE, 1000), ZEIT_MAX);
       const laenge = arg.command.length;
       if (laenge > LANG_AB) {
         const zeilen = arg.command.replace(/\s+$/, "").split("\n");
@@ -409,11 +430,11 @@ async function behandle(nachricht) {
               JSON.stringify(letzte.slice(-90)) + "\n" +
             "### Ein Befehl ueber " + LANG_AB + " Zeichen muss mit einer eigenen Zeile " +
               SENTINEL + " schliessen.\n" +
-            "### WARUM: der Weg zu diesem Server kuerzt lange Befehle bei rund 8190 ZEICHEN ab -\n" +
-            "###   still, mit Rueckgabewert 0 (gemessen 18.09.2026, zweimal). Eine Kuerzung frisst\n" +
-            "###   immer das Ende, also immer den Sentinel. Deshalb diese Ablehnung.\n" +
+            "### WARUM: eine Kuerzung frisst immer das Ende, also immer den Sentinel. Seit 1.2.0 geht der\n" +
+            "###   Befehl als Datei an bash (Code-Tab: 9000+ Zeichen laufen ganz, gemessen 04.12.2026); fuer die\n" +
+            "###   Bruecke Chat/Cowork ist die Grenze ungemessen, der Sentinel bleibt bis zum Nutzer-Entscheid Pflicht.\n" +
             "### Entweder war der Befehl ABGESCHNITTEN - dann in Stuecken schicken (cat > datei,\n" +
-            "###   danach cat >> datei, je unter ~6000 Zeichen, mit wc -c pruefen) - oder der\n" +
+            "###   danach cat >> datei, mit wc -c pruefen) - oder der\n" +
             "###   Sentinel wurde vergessen: " + SENTINEL + " anhaengen und neu senden.\n" +
             "### NICHTS WURDE AUSGEFUEHRT."));
         }

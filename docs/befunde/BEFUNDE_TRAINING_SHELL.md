@@ -82,3 +82,15 @@ Damals offen (Stand vor dem Entscheid):
 2. Danach V4: Sentinel auf der Brücke (Chat/Cowork) mit >8186 Zeichen messen, dann Pflicht lockern?
 3. V7 in Skill und Sitzungs-Briefe aufnehmen (Worktree-Sitzungen nutzen ihr eigenes Bash)?
 4. Skill-Satz „jeder Brücken-Aufruf kostet ~4 s“ auf „Brücke ~4 s (angenommen), Code-Tab ≈ 0,5 s (M1)“ ändern? (Skill-Änderung = Plugin-Release, nur Leitung.)
+
+## 6. Prüfauftrag 04.12. – drei Befunde (Fassung 1.2.1)
+
+Gemessen 04.12.2026 von der Leitung an `tools/training-shell/index.js` 1.2.0 (sha1 e6970f1f…); die Fixes sind in 1.2.1, Probe 16–17 in `probe.py`.
+
+| Befund | bestätigt | Beleg | Fix |
+|---|---|---|---|
+| 1. Texte der Werkzeugbeschreibung `run` und des Ablehnungstexts (und Skill „Grenzen der Training Shell“ → „Länge“) sagen noch „kürzt bei ~8190 Zeichen STILL ab“ / „Stücke unter ~6000“ | ja | Seit 1.2.0 geht der Befehl als Datei an bash; 9608 Zeichen kamen ganz an (BEFEHL=9608, letzte Zeile lief); Kürzung lag in Git Bash `-c` bei 8186 | Texte neu: Sentinel `#ENDE` ab 4000 Zeichen bleibt Pflicht (Nutzer-Entscheid offen bis V4 auf der Brücke Chat/Cowork gemessen); Code-Tab 9000+ laufen ganz; Brücke ungemessen. Skill gleich (Plugin 1.3.26) |
+| 2. `timeout_ms` = "abc" → `parseInt` = NaN → Lauf bricht nach ~0,3 s ab („ABGEBROCHEN: Zeitgrenze NaN s“) | ja | Gegenprobe: Probe 16 am Stand 1.2.0 rot für "abc" (für "" und weggelassen ok) | `parseInt(arg.timeout_ms, 10) \|\| ZEIT_VORGABE` vor dem Klemmen |
+| 3. `befehl-<pid>-<n>.sh` in `_to_delete/helfer/` bleiben bei hartem Prozessende liegen (gemessen: `taskkill /F` mitten in `sleep 20`) | ja | Gegenprobe: Probe 17 am Stand 1.2.0 rot (Datei mit toter pid bleibt) | Beim Serverstart alle `befehl-<pid>-*.sh` löschen, deren pid nicht läuft (`process.kill(pid, 0)`; eigene pid nie; EPERM = lebt) |
+
+Probe nach den Fixes: `python3 tools/training-shell/probe.py` → PROBE GRUEN (57 Proben). Nicht gemessen: Verhalten unter Windows/Git Bash (Probe lief in der Cloud, Linux) – das Einspielen und `taskkill`-Wiederholung am PC bleiben offen (A81).

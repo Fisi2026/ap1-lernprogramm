@@ -210,6 +210,29 @@ with tempfile.TemporaryDirectory() as t:
     s = fahre([{"command": "cat; echo NACH_CAT", "timeout_ms": 5000}], t).get(1, "")
     pruefe("cat kehrt sofort zurueck, Rest laeuft", "NACH_CAT" in s and "ABGEBROCHEN" not in s, True)
 
+    print("16) timeout_ms ohne Zahl (\"abc\") faellt auf die Vorgabe zurueck (1.2.1)")
+    # Bis 1.2.0: parseInt("abc") = NaN -> Math.max/min -> NaN -> Abbruch nach ~0,3 s.
+    for wert in ("abc", "", None):
+        r16 = fahre([{"command": "sleep 1; echo OK_ZEIT", "timeout_ms": wert}], t).get(1, "")
+        pruefe("timeout_ms=" + repr(wert) + ": laeuft normal", "OK_ZEIT" in r16 and "ABGEBROCHEN" not in r16, True)
+
+    print("17) Beim Start werden Befehlsdateien toter Server geloescht, lebende und eigene bleiben (1.2.1)")
+    tot = subprocess.Popen([sys.executable, "-c", "pass"])
+    tot.wait()                                   # pid ist jetzt frei (nicht mehr laufend)
+    f_tot = os.path.join(h, "befehl-" + str(tot.pid) + "-1.sh")
+    f_lebt = os.path.join(h, "befehl-" + str(os.getpid()) + "-7.sh")   # diese Probe lebt
+    f_fremd = os.path.join(h, "befehl-abc-1.sh")                        # keine pid -> nicht anfassen
+    f_andere = os.path.join(h, "notiz-" + str(tot.pid) + "-1.sh")      # anderes Muster -> nicht anfassen
+    for p in (f_tot, f_lebt, f_fremd, f_andere):
+        Path(p).write_text("echo alt\n", encoding="utf-8")
+    fahre([KURZ], t)
+    pruefe("Datei mit toter pid ist weg", os.path.exists(f_tot), False)
+    pruefe("Datei mit lebender pid bleibt", os.path.exists(f_lebt), True)
+    pruefe("Datei ohne pid-Muster bleibt", os.path.exists(f_fremd), True)
+    pruefe("Datei mit anderem Namen bleibt", os.path.exists(f_andere), True)
+    for p in (f_lebt, f_fremd, f_andere):
+        os.remove(p)
+
 if fehler:
     print("PROBE ROT: " + str(len(fehler)) + " Abweichung(en)")
     sys.exit(1)
