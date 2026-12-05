@@ -120,9 +120,9 @@ Liste der Überschriften). `regeln/*.md` werden immer ganz gelesen; welche, sagt
   dem 50-s-Deckel; seit Shell 1.1.2 sagt auch ihre Werkzeugbeschreibung 45. Benannte Läufe:
   `bash tools/hinter.sh <name> '<lauf>'`. `sleep` plus Warten je Aufruf unter 50 s halten.
 - **Länge:** seit Shell 1.2.0 geht der Befehl als Datei an bash (die Kürzung bei ~8190 Zeichen lag in Git Bash `-c`, nicht davor;
-  gemessen 04.12.2026: 9608 Zeichen kamen ganz an). Code-Tab: 9000+ Zeichen laufen ganz; Brücke Chat/Cowork: Grenze ungemessen (V4).
-  Darum endet jeder Befehl über 4000 Zeichen weiter mit einer eigenen Zeile `#ENDE` (fehlt sie, lehnt der Server ab; Pflicht, bis der
-  Nutzer nach der V4-Messung entscheidet). Die Kopfzeile nennt die angekommene Länge (`BEFEHL=<n> Zeichen`).
+  gemessen 04.12.2026: 9608 Zeichen kamen ganz an). Code-Tab: 9000+ Zeichen laufen ganz; Brücke: 9381 Zeichen kamen ganz an (gemessen 05.12.2026).
+  Trotzdem endet jeder Befehl über 4000 Zeichen mit einer eigenen Zeile `#ENDE` (fehlt sie, lehnt der Server ab; dauerhaft
+  Pflicht (Nutzer-Entscheid 05.12.2026)). Die Kopfzeile nennt die angekommene Länge (`BEFEHL=<n> Zeichen`).
 - **Aufrufe bündeln:** ein Brücken-Aufruf aus Chat/Cowork kostet ~4 s Leerlauf (angenommen), im Code-Tab
   ≈ 0,5 s je Aufruf (gemessen 04.12.2026, `docs/befunde/BEFUNDE_TRAINING_SHELL.md` M1). Messungen zusammenfassen, die
   Wartezeit eines Hintergrundlaufs mit anderer Arbeit füllen.
@@ -254,6 +254,10 @@ einem Chat (535k Tokens Kontext) kosteten ein Vielfaches derselben Arbeit in kur
 **Absolute Schwelle 30 % Kontext (Plugin 1.3.24, BUILD_LOG 367):** ab `c.percent ≥ 30` trägt JEDE `[limits]`-Zeile das Präfix
 „⛔ ÜBERGABE FÄLLIG“ – auch wenn der Startwert unsicher ist (gemessen 03.12.: Wiederaufnahme mit Start 267k, erste Start+k-Warnung
 erst bei ~42 %, die Leitung lief über 30 %).
+**Riegel „Etappe fertig“ (Plugin 1.3.27, BUILD_LOG 375):** sieht der Hook im Werkzeugergebnis die gitc-Zeile
+`[gitc] Zweig pr/… = HEAD <sha> gepusht`, trägt ab dann JEDE `[limits]`-Zeile vorn „⛔ ETAPPE FERTIG“ – nach Merge und
+`gitc.sh nachziehen` keine neue Etappe in diesem Chat, sondern die neue Leit-Sitzung STARTEN und sich archivieren (gemessen
+05.12.: die Leitung arbeitete nach PR #68 im selben Chat weiter; Nutzer: „stelle sicher das das in zukunft nicht passiert“).
 Modell und Effort vor dem Start waehlen, nicht mittendrin (ein Wechsel kann den Prompt-Cache verwerfen – Blog
 „Maximizing the value of your Claude Code sessions“, 14.08.2026).
 
@@ -284,7 +288,8 @@ vorher/nachher (`[limits]`-Zeilen) – damit wird „billiger“ gemessen statt 
 Auf Zuruf des Nutzers („Übergabe“, „neuer Chat“, „übergib“) UND von selbst, sobald der Kontext 30 % erreicht (Präfix
 „⛔ ÜBERGABE FÄLLIG“ in der `[limits]`-Zeile): laufenden Schritt sichern und selbst übergeben – nicht vorschlagen, nicht fragen
 (Nutzer 25.11.2026: „bei 30% kontext selbständig in einem anderem chat weitermachen den du startest“; bekräftigt 03.12.:
-„stelle sicher das das nicht wieder passiert“). Die Leitung startet die neue Leit-Sitzung (`start_session`, Brief mit allen
+„stelle sicher das das nicht wieder passiert“). Dasselbe gilt beim Präfix „⛔ ETAPPE FERTIG“ (Riegel seit 1.3.27: nach dem
+eigenen PR-Push) – nicht erst bei 30 %. Die Leitung startet die neue Leit-Sitzung (`start_session`, Brief mit allen
 laufenden Unterchats, ihren IDs und Zweigen) und meldet den Unterchats die neue Adresse. Danach archiviert sich die alte Leitung selbst (`archive_session` „self“); gelingt das nicht, tut es die neue. **Jeder Brief an eine Folgesitzung (Übergabe, `create_session`, Aufgabe) trägt die
 Regeln „Parallel arbeiten = Standard“ und „Orchestrator“ (Abschnitt „Prüfen, committen, pushen“) mit.**
 ⛔ **Ein Unterchat übergibt nie selbst** (kein `create_session`, kein `hand_off_to_session`, keine geplante Aufgabe): an der

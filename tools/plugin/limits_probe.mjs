@@ -145,6 +145,34 @@ pruefe('J Werkzeugaufruf traegt Praefix', (tj.context ?? []).join(NL).includes('
 pruefe('J [regeln] nennt die Schwelle', REGELN.includes('30 %'), REGELN)
 pruefe('J kein „Chatwechsel vorschlagen" mehr', !z.includes('Chatwechsel'), z)
 
+// K: Riegel „Etappe fertig" (Plugin 1.3.27, BUILD_LOG 375) - gitc-Push im Werkzeugergebnis -> Praefix in jeder Zeile, uebersteht Neustart
+const { ETAPPE_FERTIG, PUSH_MUSTER } = await import(ziel + '?v=' + n++)
+pruefe('K Wortlaut', ETAPPE_FERTIG.includes('ETAPPE FERTIG') && ETAPPE_FERTIG.includes('STARTEN') && ETAPPE_FERTIG.includes('nicht vorschlagen'), ETAPPE_FERTIG)
+const PUSH = '[gitc] Zweig pr/2026-12-05-b0afe7b = HEAD b0afe7b gepusht (Beleg: git ls-remote origin refs/heads/pr/2026-12-05-b0afe7b)'
+pruefe('K Muster trifft gitc-Zeile', PUSH_MUSTER.test(PUSH), PUSH)
+pruefe('K Muster trifft Doku-Satz nicht', !PUSH_MUSTER.test('Zweig pr/<JJJJ-MM-TT>-<sha7>, PR, Auto-Merge'), '')
+const KS = machStore()
+const SK = 1792300000888
+h = await lade()
+z = await schritt(h, dollar(SK, KS), 140, 50)
+pruefe('K vor dem Push: kein Praefix', !z.includes('ETAPPE FERTIG'), erste(z))
+await h['session.measure'](dollar(SK, KS), mess(141, 50), id)
+let tk = await h['tool.call'](dollar(SK, KS), { tool: 'Bash' }, async () => ({ text: 'irgendwas ohne Push' }))
+pruefe('K fremde Ausgabe: nichts', !(tk.context ?? []).join(NL).includes('ETAPPE FERTIG'), JSON.stringify(tk))
+tk = await h['tool.call'](dollar(SK, KS), { tool: 'Bash' }, async () => ({ text: PUSH, isError: true }))
+pruefe('K Fehlerergebnis: nichts', !(tk.context ?? []).join(NL).includes('ETAPPE FERTIG'), JSON.stringify(tk))
+tk = await h['tool.call'](dollar(SK, KS), { tool: 'mcp__Training_Shell__run' }, async () => ({ text: 'x\n' + PUSH + '\ny' }))
+pruefe('K Push-Ergebnis: Zeile sofort', (tk.context ?? []).join(NL).includes('ETAPPE FERTIG'), JSON.stringify(tk))
+z = await prompt(h, dollar(SK, KS))
+pruefe('K naechster Prompt: Praefix in der limits-Zeile', erste(z).startsWith('[limits] ' + ETAPPE_FERTIG), erste(z))
+pruefe('K Store traegt fertig', typeof KS.m.get('sitzung:' + SK)?.fertig === 'string', JSON.stringify(KS.m.get('sitzung:' + SK)))
+h = await lade()
+z = await schritt(h, dollar(SK, KS), 150, 50)
+pruefe('K nach Neustart: Praefix bleibt', erste(z).startsWith('[limits] ' + ETAPPE_FERTIG), erste(z))
+h = await lade()
+z = await schritt(h, dollar(SK + 1, machStore()), 140, 50)
+pruefe('K andere Sitzung: kein Praefix', !z.includes('ETAPPE FERTIG'), erste(z))
+
 if (fehler.length) {
   console.log(`[limits_probe] ${fehler.length} von ${faelle} Faellen falsch:`)
   for (const f of fehler) console.log('  - ' + f)

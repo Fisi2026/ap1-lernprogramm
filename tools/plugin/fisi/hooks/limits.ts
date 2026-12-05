@@ -34,7 +34,7 @@ let startK: number | undefined
 /* 17.10.2026 (BUILD_LOG 217): auch die noch NICHT zugestellten SCHWELLE-Zeilen (offen) liegen im Store. Gemessen 17.10.:
    7T 95 % fiel nach dem letzten Werkzeugaufruf einer Runde, `ueber` war gesichert, die Zeile nur im Speicher - der
    Container-Neustart 17:54 verschluckte sie. Jetzt: sichern bei jeder Aenderung, leeren erst nach der Zustellung. */
-type Sitzung = { startK: number; ueber: string[]; unsicher?: boolean; offen?: string[] }
+type Sitzung = { startK: number; ueber: string[]; unsicher?: boolean; offen?: string[]; fertig?: string }
 const PREFIX = 'sitzung:'
 const ALT_MS = 7 * 24 * 3600 * 1000
 /* Kein Eintrag, aber schon mehr als UNSICHER_K Tokens: Plugin mitten im Chat installiert - der Startwert ist dann nur
@@ -43,6 +43,14 @@ const UNSICHER_K = 200
 let schluessel: string | undefined
 let unsicher = false
 let geladen: Promise<void> | undefined
+/* 05.12.2026 (Plugin 1.3.27, BUILD_LOG 375): Riegel „Etappe fertig“. Gemessen 05.12.: die Leitung pushte BUILD_LOG 373
+   (PR #68), startete KEINE neue Leit-Sitzung und arbeitete A86 + BUILD_LOG 374 im selben Chat weiter - die Regel stand
+   nur als Satz in [regeln] und im Skill (Nutzer: „warum noch kein neuer orcha chat“ / „stelle sicher das das in zukunft
+   nicht passiert“). Jetzt deterministisch: sieht ein Werkzeugergebnis die Zeile, die tools/gitc.sh nach einem
+   gelungenen PR-Push schreibt, merkt der Hook das im Store; ab dann traegt JEDE [limits]-Zeile das Praefix. */
+export const PUSH_MUSTER = /\[gitc\] Zweig (pr\/\S+) = HEAD ([0-9a-f]{7,40}) gepusht/
+export const ETAPPE_FERTIG = '⛔ ETAPPE FERTIG (Push in dieser Sitzung): keine neue Etappe hier - nach Merge + gitc.sh nachziehen neue Leit-Sitzung STARTEN (start_session, Brief mit laufenden Unterchats + IDs), dann diese archivieren; nicht vorschlagen, nicht fragen.'
+let fertig: string | undefined
 const kNow = (u: SessionUsage) => (u.context.tokens ? Math.round(u.context.tokens / 1000) : undefined)
 const SCHRITT = 5
 /* 14.10.2026 (BUILD_LOG 174): ab ENG Prozent meldet ein Tool-Ergebnis schon bei 1 Punkt Bewegung. Gemessen:
@@ -93,6 +101,7 @@ const lade = ($: Hof) =>
       unsicher = r.unsicher === true
       for (const x of r.ueber ?? []) ueber.add(x)
       for (const x of r.offen ?? []) if (!offen.includes(x)) offen.push(x)
+      fertig ??= r.fertig
     }
     const jetzt = await $.clock.now()
     for (const key of await $.store.keys()) {
@@ -101,13 +110,13 @@ const lade = ($: Hof) =>
   })().catch(() => undefined))
 const sichere = async ($: Hof) => {
   if (!schluessel || startK === undefined) return
-  const s: Sitzung = { startK, ueber: [...ueber], unsicher, offen }
+  const s: Sitzung = { startK, ueber: [...ueber], unsicher, offen, ...(fertig ? { fertig } : {}) }
   await $.store.set(schluessel, s).catch(() => undefined)
 }
 const faellig = (u: SessionUsage) => (u.context.percent ?? 0) >= UEBERGABE_PROZENT
 const zeile = (u: SessionUsage) => {
   const c = u.context, h5 = fenster(u, 'five_hour'), t7 = fenster(u, 'seven_day')
-  return (faellig(u) ? UEBERGABE + ' ' : '') + [
+  return (fertig ? ETAPPE_FERTIG + ' ' : '') + (faellig(u) ? UEBERGABE + ' ' : '') + [
     `Kontext ${c.percent ?? '?'}%` + (c.tokens ? ` (${Math.round(c.tokens / 1000)}k/${Math.round(c.window / 1000)}k, Start+${Math.round(c.tokens / 1000) - (startK ?? Math.round(c.tokens / 1000))}k${unsicher ? ', Start unsicher' : ''})` : ''),
     h5 ? `5h ${h5.percentUsed}%${zeit(h5.resetsAt)}` : '5h ?',
     t7 ? `7T ${t7.percentUsed}%${zeit(t7.resetsAt)}` : '7T ?',
@@ -183,11 +192,17 @@ export const register: Register = (on) => {
        sonst landet eine SCHWELLE im Kontext des Agenten, wird dort verbraucht und erreicht den Hauptchat nie
        (gemessen: SCHWELLE 7T 85 % kam am 14.10. nicht an, waehrend ein Sonnet-Agent lief). */
     if (e.agentId !== undefined) return r
-    if (!letzte || r.deny !== undefined) return r
+    if (r.deny !== undefined) return r
     await lade($)
+    const treffer = !fertig && !r.isError && typeof r.text === 'string' ? PUSH_MUSTER.exec(r.text) : null
+    if (treffer) {
+      fertig = `${treffer[1]} ${treffer[2]}`
+      await sichere($)
+    }
+    if (!letzte) return treffer ? { ...r, context: [...(r.context ?? []), `[limits] ${ETAPPE_FERTIG}`] } as typeof r : r
     const w = werte(letzte)
     const bewegt = Object.entries(w).some(([k, v]) => v !== undefined && v - (gemeldet[k] ?? -100) >= schritt(v))
-    if (!bewegt && offen.length === 0) return r
+    if (!bewegt && offen.length === 0 && !treffer) return r
     merke(letzte)
     const extra = [`[limits] ${zeile(letzte)}`, ...offen]
     if (offen.length > 0) {
