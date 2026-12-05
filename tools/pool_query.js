@@ -597,7 +597,8 @@ if (cmd === "themen") {
     const f = T.filter(x => x.id === z.id)[0];
     return f && !normZ(JSON.stringify(f)).includes(normZ(z.zitat_beginnt));
   }).map(/** @param {any} z */ z => z.id);
-  const zitatMuster = /(Art\. ?[0-9]+|§ ?[0-9]+)[^']{0,150}'[^']{60,}'/;
+  // 06.12.2026 (A87): der Pool zitiert mit „…“ bzw. ‚…‘ - das alte Muster (nur ') fand danach 0 statt 5 Zitate.
+  const zitatMuster = /(Art\. ?[0-9]+|§ ?[0-9]+)[^']{0,150}?(?:'[^']{60,}'|„[^„“]{60,}“|‚[^‚‘]{60,}‘)/;
   const treffer = T.filter(f => zitatMuster.test(JSON.stringify(f))).map(f => f.id);
   const unbelegt = treffer.filter(id => !belegt.has(id));
   const verwaist = [...belegt].filter(id => !treffer.includes(id));

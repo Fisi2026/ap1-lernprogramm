@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.14.20
+
+Anführungszeichen in Fragen und Erklärungen vereinheitlicht: Statt gerader Zeichen stehen jetzt durchgehend deutsche Anführungszeichen. Befehle, Code und Eingaben bleiben unverändert, am Inhalt ändert sich nichts.
+
 ## v2.14.19
 
 Unter der Haube aufgeräumt: 17 lange Bausteine der App (u. a. Üben, Klausurvorbereitung, Karteikarte, Meldungen, Tagesserie, Rechner, Reihenfolge) sind in kleinere, einzeln prüfbare Teile zerlegt. Für dich ändert sich nichts an der Bedienung.

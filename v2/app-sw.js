@@ -15,20 +15,20 @@
    * `activate` raeumt NUR eigene alte Caches (`ap1-app-*`). */
 "use strict";
 
-var CACHE = "ap1-app-2.14.19-f76d6af6";
+var CACHE = "ap1-app-2.14.20-67e60385";
 var VORSATZ = "ap1-app-";
 var DATEIEN = [
   "./",
   "apple-touch-icon-180.png",
-  "assets/Einstellungen-swe581YZ.js",
-  "assets/Gantt-8WPmEeEv.js",
-  "assets/Glossar-ML5CDfyi.js",
-  "assets/Meldungsliste-DAn4FXwb.js",
-  "assets/Netzplan-eUB9ueay.js",
-  "assets/RechenGenerator-BkUjqYfN.js",
-  "assets/Simulation-bMVCaBp6.js",
-  "assets/Spickzettel-BsgvnXGU.js",
-  "assets/accordion-D6puiqj0.js",
+  "assets/Einstellungen-B0xT9RfR.js",
+  "assets/Gantt-CZpsxbI6.js",
+  "assets/Glossar-vZS4jTfU.js",
+  "assets/Meldungsliste-DZQhISxX.js",
+  "assets/Netzplan-7aPTR9Aa.js",
+  "assets/RechenGenerator-qBkkkFxC.js",
+  "assets/Simulation-CtJIsbga.js",
+  "assets/Spickzettel-DzXx9Xc5.js",
+  "assets/accordion-Cqj6R3jp.js",
   "assets/badge-BpvriCU-.js",
   "assets/da-BFXaSqua.js",
   "assets/dist--KlWTGLr.js",
@@ -38,12 +38,12 @@ var DATEIEN = [
   "assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2",
   "assets/geist-latin-wght-normal-BgDaEnEv.woff2",
   "assets/index-B6Up2p7a.css",
-  "assets/index-e5xIkWaj.js",
+  "assets/index-DcDaQi5v.js",
   "assets/input-IarGOL-0.js",
-  "assets/pooldaten-BY_tBpOK.js",
+  "assets/pooldaten-DpSr6VB8.js",
   "assets/pruefe-CDyRw_2D.js",
   "assets/rolldown-runtime-hePW80VL.js",
-  "assets/search-BDuyZX_3.js",
+  "assets/search-W2IWsPJp.js",
   "icon-192.png",
   "icon-512.png",
   "index.html",

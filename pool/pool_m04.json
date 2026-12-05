@@ -881,7 +881,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 1,
-    "frage": "Ein Anwender meldet: „Das Netzwerk geht nicht.\" Womit beginnt eine strukturierte Fehlersuche?",
+    "frage": "Ein Anwender meldet: „Das Netzwerk geht nicht.“ Womit beginnt eine strukturierte Fehlersuche?",
     "optionen": [
       "Mit dem Eingrenzen des Problems: Was genau geht nicht, seit wann, und betrifft es andere Arbeitsplätze auch?",
       "Mit dem sofortigen Austausch der Netzwerkkarte, weil sie erfahrungsgemäß die häufigste Ursache solcher Meldungen ist",
@@ -896,7 +896,7 @@
       "Eine Neuinstallation ist der größtmögliche Eingriff und steht am Ende einer Fehlersuche, nie am Anfang."
     ],
     "erklaerungKurz": "Am Anfang steht immer das Eingrenzen: Was genau funktioniert nicht, seit wann, und sind andere ebenfalls betroffen? Erst danach folgen technische Prüfungen von unten nach oben.",
-    "erklaerungLang": "Eine strukturierte Fehlersuche beginnt mit Fragen, nicht mit Handgriffen.\n• Eingrenzen: Betrifft es nur eine Anwendung oder alles? Nur diesen Arbeitsplatz oder die ganze Abteilung? Seit wann, und was hat sich seitdem geändert?\n• Die Antwort auf „betrifft es andere auch\" halbiert die Suche sofort: Ist nur einer betroffen, liegt es am Arbeitsplatz; sind alle betroffen, an der Infrastruktur.\n• Danach wird von unten nach oben geprüft: Kabel und Verbindungs-LED, dann die eigene IP-Konfiguration, dann das Gateway, dann das Internet, dann die Namensauflösung.\n• Jeder Schritt wird dokumentiert – auch die erfolglosen. Sonst prüft der nächste Kollege dasselbe noch einmal.\n• Eingriffe erfolgen vom kleinsten zum größten. Ein Neustart des Switches trifft alle Anwender und ist bei einem Einzelfall nicht verhältnismäßig.\nMerke: Erst fragen, dann messen, dann eingreifen – und immer vom Kleinen zum Großen.",
+    "erklaerungLang": "Eine strukturierte Fehlersuche beginnt mit Fragen, nicht mit Handgriffen.\n• Eingrenzen: Betrifft es nur eine Anwendung oder alles? Nur diesen Arbeitsplatz oder die ganze Abteilung? Seit wann, und was hat sich seitdem geändert?\n• Die Antwort auf „betrifft es andere auch“ halbiert die Suche sofort: Ist nur einer betroffen, liegt es am Arbeitsplatz; sind alle betroffen, an der Infrastruktur.\n• Danach wird von unten nach oben geprüft: Kabel und Verbindungs-LED, dann die eigene IP-Konfiguration, dann das Gateway, dann das Internet, dann die Namensauflösung.\n• Jeder Schritt wird dokumentiert – auch die erfolglosen. Sonst prüft der nächste Kollege dasselbe noch einmal.\n• Eingriffe erfolgen vom kleinsten zum größten. Ein Neustart des Switches trifft alle Anwender und ist bei einem Einzelfall nicht verhältnismäßig.\nMerke: Erst fragen, dann messen, dann eingreifen – und immer vom Kleinen zum Großen.",
     "verweis": "Modul 04, Abschnitt 4.5: Netzwerkdiagnose und strukturierte Fehlersuche"
   },
   {
@@ -2508,13 +2508,13 @@
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
-      "switch vergleicht auf Gleichheit mit einzelnen, festen Werten und kann keine Bereiche abdecken. Für „100 bis 499 EUR\" bräuchte man 400 case-Zweige – und bei 249,90 EUR versagt es ganz, weil switch in den meisten Sprachen keine Kommazahlen zulässt.",
+      "switch vergleicht auf Gleichheit mit einzelnen, festen Werten und kann keine Bereiche abdecken. Für „100 bis 499 EUR“ bräuchte man 400 case-Zweige – und bei 249,90 EUR versagt es ganz, weil switch in den meisten Sprachen keine Kommazahlen zulässt.",
       "",
       "Eine Schleife wiederholt Anweisungen; hier ist aber keine Wiederholung gefragt, sondern eine einmalige Entscheidung zwischen vier Fällen.",
       "Auch die for-Schleife ist eine Wiederholung. Die vier Stufen müssen nicht durchlaufen, sondern es muss genau eine ausgewählt werden."
     ],
     "erklaerungKurz": "Preisstufen sind WERTEBEREICHE, keine Einzelwerte. Bereiche prüft man mit einer if-else-if-Kette: Ist der Betrag ≥ 1000? Sonst ≥ 500? Sonst ≥ 100? Sonst 0 %. Eine switch-Anweisung vergleicht dagegen auf Gleichheit mit festen Einzelwerten und ist hier ungeeignet.",
-    "erklaerungLang": "Für Wertebereiche ist die if-else-if-Kette die passende Kontrollstruktur, für einzelne feste Werte die switch-Anweisung.\n• Die vier Stufen sind Intervalle: 0–99, 100–499, 500–999 und ab 1000 EUR. Geprüft wird also „liegt der Betrag in diesem Bereich\", nicht „ist der Betrag gleich diesem Wert\".\n• Die if-else-if-Kette fragt der Reihe nach von oben ab: WENN betrag >= 1000 DANN 15 %, SONST WENN betrag >= 500 DANN 10 %, SONST WENN betrag >= 100 DANN 5 %, SONST 0 %.\n• Weil jeder SONST-Zweig nur erreicht wird, wenn alle Bedingungen davor falsch waren, genügt je Stufe eine einzige Grenze – die Untergrenze muss nicht noch einmal geprüft werden.\n• Eine switch-Anweisung vergleicht den Ausdruck auf Gleichheit mit den Werten der case-Zweige. Für den Bereich 100 bis 499 EUR bräuchte man 400 einzelne Zweige.\n• Dazu kommt: Beträge sind Kommazahlen. Bei 249,90 EUR versagt switch vollständig, weil die meisten Sprachen dort nur Ganzzahlen, Zeichen oder Zeichenketten zulassen.\n• Richtig eingesetzt ist switch bei diskreten Einzelwerten, etwa einer Kundengruppe A, B, C oder D.\nMerke: Bereiche prüft man mit if-else-if, feste Einzelwerte mit switch.",
+    "erklaerungLang": "Für Wertebereiche ist die if-else-if-Kette die passende Kontrollstruktur, für einzelne feste Werte die switch-Anweisung.\n• Die vier Stufen sind Intervalle: 0–99, 100–499, 500–999 und ab 1000 EUR. Geprüft wird also „liegt der Betrag in diesem Bereich“, nicht „ist der Betrag gleich diesem Wert“.\n• Die if-else-if-Kette fragt der Reihe nach von oben ab: WENN betrag >= 1000 DANN 15 %, SONST WENN betrag >= 500 DANN 10 %, SONST WENN betrag >= 100 DANN 5 %, SONST 0 %.\n• Weil jeder SONST-Zweig nur erreicht wird, wenn alle Bedingungen davor falsch waren, genügt je Stufe eine einzige Grenze – die Untergrenze muss nicht noch einmal geprüft werden.\n• Eine switch-Anweisung vergleicht den Ausdruck auf Gleichheit mit den Werten der case-Zweige. Für den Bereich 100 bis 499 EUR bräuchte man 400 einzelne Zweige.\n• Dazu kommt: Beträge sind Kommazahlen. Bei 249,90 EUR versagt switch vollständig, weil die meisten Sprachen dort nur Ganzzahlen, Zeichen oder Zeichenketten zulassen.\n• Richtig eingesetzt ist switch bei diskreten Einzelwerten, etwa einer Kundengruppe A, B, C oder D.\nMerke: Bereiche prüft man mit if-else-if, feste Einzelwerte mit switch.",
     "verweis": "Modul 04, Abschnitt 4.6: Kontrollstrukturen — switch-Anweisung"
   },
   {
@@ -2588,7 +2588,7 @@
       "Gestrichelte Linien sind für Abhängigkeiten oder <<uses>>/<<extends>>, nicht für Vererbung."
     ],
     "erklaerungKurz": "UML-Vererbung wird mit leerer Pfeilspitze (Generalisierungspfeil) vom Subtyp zum Supertyp dargestellt. Notebook → Computer (offen, weiß).",
-    "erklaerungLang": "Im UML-Klassendiagramm haben die Beziehungsarten unterschiedliche Pfeil- und Liniensymbole.\n• Vererbung (Generalisierung): leere Pfeilspitze vom Kind-Element (Notebook) zum Parent-Element (Computer) – Bedeutung \"Notebook ist eine Art Computer\".\n• Assoziation (z. B. \"Fahrer fährt Auto\"): einfache Linie mit optionalen Pfeilen.\n• Komposition (z. B. \"Haus besteht aus Zimmer\"): gefüllte Raute.\nMerke: Vererbung = leere Pfeilspitze ('ist-eine-Art'), Assoziation = Linie, Komposition = gefüllte Raute.",
+    "erklaerungLang": "Im UML-Klassendiagramm haben die Beziehungsarten unterschiedliche Pfeil- und Liniensymbole.\n• Vererbung (Generalisierung): leere Pfeilspitze vom Kind-Element (Notebook) zum Parent-Element (Computer) – Bedeutung \"Notebook ist eine Art Computer\".\n• Assoziation (z. B. \"Fahrer fährt Auto\"): einfache Linie mit optionalen Pfeilen.\n• Komposition (z. B. \"Haus besteht aus Zimmer\"): gefüllte Raute.\nMerke: Vererbung = leere Pfeilspitze („ist-eine-Art“), Assoziation = Linie, Komposition = gefüllte Raute.",
     "verweis": "Modul 04, Abschnitt 4.7: UML-Klassendiagramm und Vererbung"
   },
   {
@@ -3102,7 +3102,7 @@
       "Schriftlichkeit ist in Projekten kritisch; mündliche Absprachen führen zu Konflikten."
     ],
     "erklaerungKurz": "Pflichtenheft ist der Vertragsbestandteil und wird vom Auftragnehmer auf Basis des Lastenhefts erstellt.",
-    "erklaerungLang": "Vertragsbestandteil ist das Pflichtenheft – erstellt vom Auftragnehmer, unterschrieben vom Auftraggeber.\n• Zuerst schreibt die Geschäftsführung des Kunden das Lastenheft (WAS): ‚Wir brauchen ein ERP-System für Lagerverwaltung, Auftragsmanagement und Finanzbuchhaltung.' (ERP = Enterprise Resource Planning, Planung der Unternehmensressourcen)\n• Dann liest ein IT-Dienstleister das Lastenheft und antwortet mit dem Pflichtenheft (WIE): ‚Wir implementieren SAP S/4HANA mit den genannten Modulen. Infrastruktur: Cloudgehostet bei AWS. Zeitrahmen: 6 Monate. Kosten: 75.000 EUR.' (AWS = Amazon Web Services, ein Cloud-Anbieter)\n• Der Kunde unterschreibt das Pflichtenheft – erst dadurch wird es Vertragsbestandteil.\n• Weicht die Implementierung vom Pflichtenheft ab, führt das zu Nachbesserungen oder Schadensersatz.\nMerke: Das Lastenheft bleibt Referenzdokument, ist aber nicht direkt bindend – bindend ist das Pflichtenheft.",
+    "erklaerungLang": "Vertragsbestandteil ist das Pflichtenheft – erstellt vom Auftragnehmer, unterschrieben vom Auftraggeber.\n• Zuerst schreibt die Geschäftsführung des Kunden das Lastenheft (WAS): ‚Wir brauchen ein ERP-System für Lagerverwaltung, Auftragsmanagement und Finanzbuchhaltung.‘ (ERP = Enterprise Resource Planning, Planung der Unternehmensressourcen)\n• Dann liest ein IT-Dienstleister das Lastenheft und antwortet mit dem Pflichtenheft (WIE): ‚Wir implementieren SAP S/4HANA mit den genannten Modulen. Infrastruktur: Cloudgehostet bei AWS. Zeitrahmen: 6 Monate. Kosten: 75.000 EUR.‘ (AWS = Amazon Web Services, ein Cloud-Anbieter)\n• Der Kunde unterschreibt das Pflichtenheft – erst dadurch wird es Vertragsbestandteil.\n• Weicht die Implementierung vom Pflichtenheft ab, führt das zu Nachbesserungen oder Schadensersatz.\nMerke: Das Lastenheft bleibt Referenzdokument, ist aber nicht direkt bindend – bindend ist das Pflichtenheft.",
     "verweis": "Modul 04, Abschnitt 4.1 – Lastenheft und Pflichtenheft"
   },
   {
@@ -3149,7 +3149,7 @@
       }
     ],
     "erklaerungKurz": "Lastenheft (WAS) von Kunde, Pflichtenheft (WIE) von Dienstleister.",
-    "erklaerungLang": "Das Lastenheft beschreibt in Kundensprache das WAS, das Pflichtenheft in Fachsprache das WIE.\n• Lastenheft (Auftraggeber): beschreibt Probleme, Ziele, Anforderungen, Budget und Zeithorizont – kundenfreundlich, nicht technisch.\n• Beispiel Lastenheft: ‚Der Maschinenpark soll online überwacht werden, damit der Schichtleiter jederzeit Status und Fehler sieht.'\n• Pflichtenheft (Auftragnehmer): die technische Konkretisierung.\n• Beispiel Pflichtenheft: ‚Wir installieren einen MQTT-Broker auf einem Server, Sensoren an jede Maschine, Dashboard in HTML5, Anbindung an bestehende ERP.' (MQTT = Message Queuing Telemetry Transport, ein sparsames Protokoll für Sensordaten; HTML = Hypertext Markup Language, Sprache für Webseiten; ERP = Enterprise Resource Planning)\nMerke: Das Pflichtenheft zeigt, dass der Auftragnehmer das Lastenheft verstanden und eine Lösung erarbeitet hat.",
+    "erklaerungLang": "Das Lastenheft beschreibt in Kundensprache das WAS, das Pflichtenheft in Fachsprache das WIE.\n• Lastenheft (Auftraggeber): beschreibt Probleme, Ziele, Anforderungen, Budget und Zeithorizont – kundenfreundlich, nicht technisch.\n• Beispiel Lastenheft: ‚Der Maschinenpark soll online überwacht werden, damit der Schichtleiter jederzeit Status und Fehler sieht.‘\n• Pflichtenheft (Auftragnehmer): die technische Konkretisierung.\n• Beispiel Pflichtenheft: ‚Wir installieren einen MQTT-Broker auf einem Server, Sensoren an jede Maschine, Dashboard in HTML5, Anbindung an bestehende ERP.‘ (MQTT = Message Queuing Telemetry Transport, ein sparsames Protokoll für Sensordaten; HTML = Hypertext Markup Language, Sprache für Webseiten; ERP = Enterprise Resource Planning)\nMerke: Das Pflichtenheft zeigt, dass der Auftragnehmer das Lastenheft verstanden und eine Lösung erarbeitet hat.",
     "verweis": "Modul 04, Abschnitt 4.1 – Dokumenten-Rollen"
   },
   {
@@ -3180,7 +3180,7 @@
       "ping schlägt fehl — das ist netzwerkbezogen, nicht lokal."
     ],
     "erklaerungKurz": "ping 8.8.8.8 geht (Internet-Zugang OK) → ping www.seite.de schlägt fehl (URL auflösbar?). Das ist ein DNS-Problem. nslookup www.seite.de zeigt, ob der DNS-Server die Domain auflösen kann.",
-    "erklaerungLang": "Bei 'Webseite nicht erreichbar' arbeitet man ein Diagnose-Flussdiagramm in fester Reihenfolge ab: erst Netzwerk, dann DNS, dann Zielserver.\n• ping 8.8.8.8 (Google DNS): Klappt es, ist die Internet-Anbindung grundsätzlich in Ordnung.\n• ping www.seite.de: Schlägt das fehl, ist entweder DNS schuld (Name nicht auflösbar) oder die Ziel-IP antwortet nicht.\n• nslookup www.seite.de: zeigt, ob DNS die Domain in eine IP übersetzt (z. B. 203.0.113.50). Schlägt nslookup fehl, ist der DNS-Server nicht erreichbar oder kennt die Domain nicht.\n• nslookup OK, aber ping weiterhin fehlgeschlagen: Dann antwortet die Ziel-IP nicht (Firewall der Zielseite oder Server down).\nMerke: Reihenfolge ist entscheidend – erst Netzwerk (ping), dann DNS (nslookup), dann Zielserver.",
+    "erklaerungLang": "Bei „Webseite nicht erreichbar“ arbeitet man ein Diagnose-Flussdiagramm in fester Reihenfolge ab: erst Netzwerk, dann DNS, dann Zielserver.\n• ping 8.8.8.8 (Google DNS): Klappt es, ist die Internet-Anbindung grundsätzlich in Ordnung.\n• ping www.seite.de: Schlägt das fehl, ist entweder DNS schuld (Name nicht auflösbar) oder die Ziel-IP antwortet nicht.\n• nslookup www.seite.de: zeigt, ob DNS die Domain in eine IP übersetzt (z. B. 203.0.113.50). Schlägt nslookup fehl, ist der DNS-Server nicht erreichbar oder kennt die Domain nicht.\n• nslookup OK, aber ping weiterhin fehlgeschlagen: Dann antwortet die Ziel-IP nicht (Firewall der Zielseite oder Server down).\nMerke: Reihenfolge ist entscheidend – erst Netzwerk (ping), dann DNS (nslookup), dann Zielserver.",
     "verweis": "Modul 04, Abschnitt 4.5 – Netzwerk-Diagnostik und Konsolenbefehle"
   },
   {
@@ -3258,7 +3258,7 @@
       "Jede seriöse Tabelle braucht einen Primärschlüssel zur Identifikation."
     ],
     "erklaerungKurz": "Primärschlüssel: eindeutig + NOT NULL. Diese zwei Eigenschaften ermöglichen eindeutige Zeilenidentifikation.",
-    "erklaerungLang": "Ein Primärschlüssel hat zwei Eigenschaften: Er ist eindeutig und er ist nie leer.\n• Eindeutig (UNIQUE): Keine zwei Zeilen haben denselben Primärschlüssel-Wert.\n• Nicht leer (NOT NULL): Jede Zeile muss einen Primärschlüssel haben.\n• Beispiel Mitarbeiter-Tabelle: Primärschlüssel ist die MitarbeiterID (z. B. M001, M002, ...). Ein Name könnte mehrfach vorkommen (mehrere ‚Max Müller'), die MitarbeiterID nie.\n• Eine Zeile ohne MitarbeiterID wäre sinnlos, weil sie nicht identifizierbar ist.\n• Ein Primärschlüssel kann ein Einzelfeld sein (z. B. ID) oder zusammengesetzt (z. B. Abteilung + Mitarbeiter-Nummer). Das DBMS (Datenbank-Management-System) erzwingt beide Eigenschaften.\nMerke: Primärschlüssel = eindeutig UND nicht leer – beides zusammen.",
+    "erklaerungLang": "Ein Primärschlüssel hat zwei Eigenschaften: Er ist eindeutig und er ist nie leer.\n• Eindeutig (UNIQUE): Keine zwei Zeilen haben denselben Primärschlüssel-Wert.\n• Nicht leer (NOT NULL): Jede Zeile muss einen Primärschlüssel haben.\n• Beispiel Mitarbeiter-Tabelle: Primärschlüssel ist die MitarbeiterID (z. B. M001, M002, ...). Ein Name könnte mehrfach vorkommen (mehrere ‚Max Müller‘), die MitarbeiterID nie.\n• Eine Zeile ohne MitarbeiterID wäre sinnlos, weil sie nicht identifizierbar ist.\n• Ein Primärschlüssel kann ein Einzelfeld sein (z. B. ID) oder zusammengesetzt (z. B. Abteilung + Mitarbeiter-Nummer). Das DBMS (Datenbank-Management-System) erzwingt beide Eigenschaften.\nMerke: Primärschlüssel = eindeutig UND nicht leer – beides zusammen.",
     "verweis": "Modul 04, Abschnitt 4.8 – Datenbank-Schlüssel"
   },
   {
@@ -3275,9 +3275,9 @@
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Zeichnen Sie ein Mini-ER-Modell für die Freihoff Tierklinik GmbH mit folgender Anforderung: Ein Mitarbeiter kann mehrere Geräte nutzen, ein Gerät gehört genau einem Mitarbeiter. Nennen Sie: (1) Die zwei Entitäten, (2) je 2–3 Attribute pro Entität, (3) die Kardinalität und Begründung.",
-    "musterloesung": "ER-MODELL:\n\nEntität 1: MITARBEITER\n  Attribute: MitarbeiterID (PK), Name, Abteilung\n\nEntität 2: GERÄT\n  Attribute: GeräteID (PK), Modell, Anschaffungsdatum\n\nBeziehung: Mitarbeiter —nutzt— Gerät\n  Kardinalität: 1:n (ein Mitarbeiter : mehrere Geräte)\n\nBEGRÜNDUNG:\n- ‚1:n' bedeutet: Ein Mitarbeiter kann viele Geräte nutzen (z. B. Laptop + Monitor + Drucker).\n- Umgekehrt: Ein Gerät gehört genau EINEM Mitarbeiter (keine Mehrfachnutzung).\n- Dadurch wird klar: Beim Gerät-Datensatz wird MitarbeiterID als Fremdschlüssel gespeichert, die auf die Mitarbeiter-Tabelle verweist.",
+    "musterloesung": "ER-MODELL:\n\nEntität 1: MITARBEITER\n  Attribute: MitarbeiterID (PK), Name, Abteilung\n\nEntität 2: GERÄT\n  Attribute: GeräteID (PK), Modell, Anschaffungsdatum\n\nBeziehung: Mitarbeiter —nutzt— Gerät\n  Kardinalität: 1:n (ein Mitarbeiter : mehrere Geräte)\n\nBEGRÜNDUNG:\n- ‚1:n‘ bedeutet: Ein Mitarbeiter kann viele Geräte nutzen (z. B. Laptop + Monitor + Drucker).\n- Umgekehrt: Ein Gerät gehört genau EINEM Mitarbeiter (keine Mehrfachnutzung).\n- Dadurch wird klar: Beim Gerät-Datensatz wird MitarbeiterID als Fremdschlüssel gespeichert, die auf die Mitarbeiter-Tabelle verweist.",
     "erklaerungKurz": "Kardinalität 1:n modelliert: einer kann viele haben, aber jedes hat nur einen Besitzer.",
-    "erklaerungLang": "Das ER-Modell (Entity-Relationship-Modell, Gegenstands-Beziehungs-Modell) ist die Grundlage für das Datenbank-Design.\n• Entitäten sind ‚Dinge' – hier Mitarbeiter und Geräte.\n• Attribute sind ‚Eigenschaften' – hier z. B. Name und Modell.\n• Beziehungen zeigen ‚Verbindungen' mit Kardinalitäten, sie beantworten die Frage „wie viele?\".\n• Im Beispiel 1:n steht die ‚1' bei Mitarbeiter (ein MA = ein Mitarbeiter), die ‚n' bei Gerät (viele Geräte).\n• In SQL (Structured Query Language, Datenbank-Abfragesprache) sieht das so aus: Tabelle Mitarbeiter(MitarbeiterID, Name, Abteilung); Tabelle Gerät(GeräteID, Modell, MitarbeiterID_FK, ...).\nMerke: Der Fremdschlüssel MitarbeiterID_FK (FK = Foreign Key, Fremdschlüssel) in der Tabelle Gerät erzwingt die Beziehung.",
+    "erklaerungLang": "Das ER-Modell (Entity-Relationship-Modell, Gegenstands-Beziehungs-Modell) ist die Grundlage für das Datenbank-Design.\n• Entitäten sind ‚Dinge‘ – hier Mitarbeiter und Geräte.\n• Attribute sind ‚Eigenschaften‘ – hier z. B. Name und Modell.\n• Beziehungen zeigen ‚Verbindungen‘ mit Kardinalitäten, sie beantworten die Frage „wie viele?“.\n• Im Beispiel 1:n steht die ‚1‘ bei Mitarbeiter (ein MA = ein Mitarbeiter), die ‚n‘ bei Gerät (viele Geräte).\n• In SQL (Structured Query Language, Datenbank-Abfragesprache) sieht das so aus: Tabelle Mitarbeiter(MitarbeiterID, Name, Abteilung); Tabelle Gerät(GeräteID, Modell, MitarbeiterID_FK, ...).\nMerke: Der Fremdschlüssel MitarbeiterID_FK (FK = Foreign Key, Fremdschlüssel) in der Tabelle Gerät erzwingt die Beziehung.",
     "verweis": "Modul 04, Abschnitt 4.8 – ER-Modell Kardinalität",
     "schluesselbegriffe": {
       "pflicht": [
@@ -4466,7 +4466,7 @@
     ],
     "frage": "Ordnen Sie die Merkmale dem Lastenheft oder Pflichtenheft zu.",
     "erklaerungKurz": "Lastenheft = WAS, Auftraggeber, Anforderungen. Pflichtenheft = WIE, Auftragnehmer, Umsetzung, vertraglich bindend.",
-    "erklaerungLang": "Das Lastenheft ist die Kundensicht, das Pflichtenheft die Sicht der Fachleute.\n• Lastenheft: WAS wird benötigt – aufgeschrieben vom Kunden.\n• Pflichtenheft: WIE wird es gemacht – aufgeschrieben von den Fachleuten.\n• Merksatz: LH = Kundenwunsch, PH = Lösung (LH = Lastenheft, PH = Pflichtenheft).\n• Diese Unterscheidung ist zentral für die tägliche Arbeit im IT-Projektmanagement.\nMerke: Erst fragen „Wer hat das geschrieben?\" – dann ist die Zuordnung eindeutig.",
+    "erklaerungLang": "Das Lastenheft ist die Kundensicht, das Pflichtenheft die Sicht der Fachleute.\n• Lastenheft: WAS wird benötigt – aufgeschrieben vom Kunden.\n• Pflichtenheft: WIE wird es gemacht – aufgeschrieben von den Fachleuten.\n• Merksatz: LH = Kundenwunsch, PH = Lösung (LH = Lastenheft, PH = Pflichtenheft).\n• Diese Unterscheidung ist zentral für die tägliche Arbeit im IT-Projektmanagement.\nMerke: Erst fragen „Wer hat das geschrieben?“ – dann ist die Zuordnung eindeutig.",
     "verweis": "Modul 04, Abschnitt 4.1: Lastenheft vs. Pflichtenheft"
   },
   {
@@ -4878,7 +4878,7 @@
     "frage": "Erkläre den Begriff: Zero-Trust-Netzwerk im Zusammenhang mit WLAN und VPN.",
     "musterloesung": "Zero-Trust-Netzwerk (auch Never Trust, Always Verify) ist ein Sicherheitsmodell, das keine implizite Vertrauenswürdigkeit annimmt. Auch wenn ein Nutzer sich mit WLAN oder VPN verbunden hat, wird jede Aktion authentifiziert und autorisiert. Jeder Zugriff auf Ressourcen wird überprüft (Nutzer-ID, Gerätestatus, Ort, Zeit). Dies ist moderner als die alte Annahme: Wer im VPN ist, darf alles (Perimeter-Sicherheit).",
     "erklaerungKurz": "Zero-Trust = Keine implizite Vertrauenswürdigkeit. Jeder Zugriff wird authentifiziert und autorisiert, auch im VPN.",
-    "erklaerungLang": "Zero-Trust ersetzt das alte Perimeter-Modell: Nicht wer im Netz ist, gilt als vertrauenswürdig, sondern jeder Zugriff wird einzeln geprüft.\n• Altes Modell (Perimeter Security): Wer über WLAN/VPN verbunden ist, darf auf alle Ressourcen zugreifen – wird das Passwort gehackt, hat der Angreifer Vollzugriff.\n• Zero-Trust: Jeder Zugriff wird überprüft (Multi-Faktor-Authentifizierung).\n• Gerätekonformität wird kontrolliert (ist das Gerät aktualisiert, nicht infiziert?); Zugriff wird nach Rolle und Kontext gewährt (Least Privilege); Audit-Protokollierung aller Zugriffe.\n• Bei Remote-Arbeit besonders wichtig: Eine WLAN-Verbindung bedeutet nicht automatisch Vertrauenswürdigkeit.\nMerke: Zero-Trust = 'niemals vertrauen, immer prüfen' – Zugriff nur nach Identität, Gerät und Rolle.",
+    "erklaerungLang": "Zero-Trust ersetzt das alte Perimeter-Modell: Nicht wer im Netz ist, gilt als vertrauenswürdig, sondern jeder Zugriff wird einzeln geprüft.\n• Altes Modell (Perimeter Security): Wer über WLAN/VPN verbunden ist, darf auf alle Ressourcen zugreifen – wird das Passwort gehackt, hat der Angreifer Vollzugriff.\n• Zero-Trust: Jeder Zugriff wird überprüft (Multi-Faktor-Authentifizierung).\n• Gerätekonformität wird kontrolliert (ist das Gerät aktualisiert, nicht infiziert?); Zugriff wird nach Rolle und Kontext gewährt (Least Privilege); Audit-Protokollierung aller Zugriffe.\n• Bei Remote-Arbeit besonders wichtig: Eine WLAN-Verbindung bedeutet nicht automatisch Vertrauenswürdigkeit.\nMerke: Zero-Trust = „niemals vertrauen, immer prüfen“ – Zugriff nur nach Identität, Gerät und Rolle.",
     "verweis": "Modul 04, Abschnitt 4.5: Zero-Trust und moderne VPN-Architektur",
     "schluesselbegriffe": {
       "pflicht": [
@@ -5330,7 +5330,7 @@
       }
     ],
     "erklaerungKurz": "Lastenheft = Kundenseite (Was?). Pflichtenheft = Auftragnehmerseite (Wie und Womit?).",
-    "erklaerungLang": "Das Lastenheft enthält die Anforderungen des Auftraggebers, das Pflichtenheft die technische Antwort des Auftragnehmers.\n• Lastenheft: das Anforderungsdokument des Auftraggebers ('Lasten' = Anforderungen).\n• Es beschreibt, WAS umgesetzt werden soll – ohne den Lösungsweg festzulegen.\n• Pflichtenheft: die Antwort des Auftragnehmers; es konkretisiert, WIE und WOMIT technisch umgesetzt wird.\nMerke: Ein klares Lastenheft und ein konsistentes Pflichtenheft minimieren Missverständnisse in IT-Projekten.",
+    "erklaerungLang": "Das Lastenheft enthält die Anforderungen des Auftraggebers, das Pflichtenheft die technische Antwort des Auftragnehmers.\n• Lastenheft: das Anforderungsdokument des Auftraggebers („Lasten“ = Anforderungen).\n• Es beschreibt, WAS umgesetzt werden soll – ohne den Lösungsweg festzulegen.\n• Pflichtenheft: die Antwort des Auftragnehmers; es konkretisiert, WIE und WOMIT technisch umgesetzt wird.\nMerke: Ein klares Lastenheft und ein konsistentes Pflichtenheft minimieren Missverständnisse in IT-Projekten.",
     "verweis": "Modul 04, Abschnitt 4.1 – Lastenheft und Pflichtenheft"
   },
   {
@@ -5410,7 +5410,7 @@
       "Die Richtung ist umgekehrt: die Unterklasse Auto erbt von der Oberklasse Fahrzeug."
     ],
     "erklaerungKurz": "Vererbung: Die Unterklasse Auto erbt alle Attribute und Methoden der Oberklasse Fahrzeug (marke, baujahr, start, stop) und ergänzt eigene (tueren, oeffneTuer).",
-    "erklaerungLang": "Vererbung (Generalisierung) wird im UML mit einem offenen Dreieck-Pfeil dargestellt und bildet ein 'ist-ein'-Verhältnis ab.\n• Die abgeleitete Klasse (Auto) erbt alle öffentlichen und geschützten Eigenschaften der Basisklasse (Fahrzeug).\n• Auto kann zusätzliche Attribute (tueren, motor) und Methoden definieren.\n• Bedeutung: Ein Auto 'ist-ein' Fahrzeug.\nMerke: Der offene Dreieck-Pfeil zeigt von der abgeleiteten Klasse zur Basisklasse ('ist-ein').",
+    "erklaerungLang": "Vererbung (Generalisierung) wird im UML mit einem offenen Dreieck-Pfeil dargestellt und bildet ein „ist-ein“-Verhältnis ab.\n• Die abgeleitete Klasse (Auto) erbt alle öffentlichen und geschützten Eigenschaften der Basisklasse (Fahrzeug).\n• Auto kann zusätzliche Attribute (tueren, motor) und Methoden definieren.\n• Bedeutung: Ein Auto „ist-ein“ Fahrzeug.\nMerke: Der offene Dreieck-Pfeil zeigt von der abgeleiteten Klasse zur Basisklasse („ist-ein“).",
     "verweis": "Modul 04, Abschnitt 4.7 – UML-Klassendiagramme und Vererbung"
   },
   {
@@ -5443,7 +5443,7 @@
       "M:N hieße: Mehrere Kunden zu mehreren Bestellungen. Eine Bestellung gehört aber immer genau einem Kunden."
     ],
     "erklaerungKurz": "Die Notation 1:N bedeutet: Ein Kunde kann mehrere Bestellungen haben (N), aber eine Bestellung gehört zu genau einem Kunden (1). Dies ist die Standard-Kardinalität für Kundenaufträge.",
-    "erklaerungLang": "Die Kardinalität wird an den Enden der Beziehungslinie notiert.\n• '1' bedeutet 'genau eine', 'N' bedeutet 'null oder mehr'.\n• Manchmal wird zusätzlich min/max angegeben, z. B. 0..N oder 1..N.\n• Die Kardinalität 1:N (auch gelesen als '1 zu N') ist die häufigste Beziehung in Datenbanken.\n• Umgesetzt wird sie mit einem Fremdschlüssel in der N-Tabelle – hier KundenID in der Tabelle Bestellung.\nMerke: Die Kardinalität steht am Ende der Linie, der Fremdschlüssel immer auf der N-Seite.",
+    "erklaerungLang": "Die Kardinalität wird an den Enden der Beziehungslinie notiert.\n• '1' bedeutet „genau eine“, 'N' bedeutet „null oder mehr“.\n• Manchmal wird zusätzlich min/max angegeben, z. B. 0..N oder 1..N.\n• Die Kardinalität 1:N (auch gelesen als „1 zu N“) ist die häufigste Beziehung in Datenbanken.\n• Umgesetzt wird sie mit einem Fremdschlüssel in der N-Tabelle – hier KundenID in der Tabelle Bestellung.\nMerke: Die Kardinalität steht am Ende der Linie, der Fremdschlüssel immer auf der N-Seite.",
     "verweis": "Modul 04, Abschnitt 4.8 – ER-Modell und Kardinalitäten"
   },
   {
@@ -5493,7 +5493,7 @@
     ],
     "fehlerZeile": 1,
     "erklaerungKurz": "Die Bedingung 'i < 10' führt dazu, dass die Schleife bei i=9 endet und die 10 nicht ausgegeben wird. Dies ist ein Off-by-one-Fehler.",
-    "erklaerungLang": "Der Fehler liegt am Vergleichsoperator: '<' schließt die obere Grenze aus.\n• '<' prüft, ob i kleiner als 10 ist – die Schleife läuft also nur für i = 1, 2, 3, …, 9.\n• Wird i = 10, ist die Bedingung falsch und die Schleife endet; die 10 wird nicht ausgegeben.\n• Korrekt ist 'SOLANGE i <= 10 TUE': '<=' bedeutet 'kleiner oder gleich', die Schleife läuft von 1 bis einschließlich 10.\nMerke: '<' zählt bis kurz vor die Grenze, '<=' schließt die Grenze mit ein.",
+    "erklaerungLang": "Der Fehler liegt am Vergleichsoperator: '<' schließt die obere Grenze aus.\n• '<' prüft, ob i kleiner als 10 ist – die Schleife läuft also nur für i = 1, 2, 3, …, 9.\n• Wird i = 10, ist die Bedingung falsch und die Schleife endet; die 10 wird nicht ausgegeben.\n• Korrekt ist 'SOLANGE i <= 10 TUE': '<=' bedeutet „kleiner oder gleich“, die Schleife läuft von 1 bis einschließlich 10.\nMerke: '<' zählt bis kurz vor die Grenze, '<=' schließt die Grenze mit ein.",
     "verweis": "Modul 04, Abschnitt 4.7 – Fehler im Pseudocode finden: Schleifen und Schleifenbedingungen"
   },
   {
@@ -5924,7 +5924,7 @@
       "Primärschlüssel"
     ],
     "erklaerungKurz": "Rechteck = Entität, Oval = Attribut, Raute = Beziehung. Kardinalitäten (1:1, 1:n, m:n) stehen an den Verbindungslinien.",
-    "erklaerungLang": "Das ER-Modell (Entity-Relationship-Modell) kennt drei Grundsymbole: Rechteck, Oval und Raute.\n• Rechteck = Entität, ein Objekt der realen Welt, z. B. Kunde.\n• Oval = Attribut, eine Eigenschaft der Entität, z. B. Name oder KundenID.\n• Raute = Beziehung zwischen Entitäten, z. B. Kunde 'bestellt' Produkt.\n• An den Verbindungslinien stehen die Kardinalitäten (1:1, 1:n, m:n); eine m:n-Beziehung wird über eine Zwischentabelle aufgelöst.\nMerke: Rechteck = Ding, Oval = Eigenschaft, Raute = Beziehung.",
+    "erklaerungLang": "Das ER-Modell (Entity-Relationship-Modell) kennt drei Grundsymbole: Rechteck, Oval und Raute.\n• Rechteck = Entität, ein Objekt der realen Welt, z. B. Kunde.\n• Oval = Attribut, eine Eigenschaft der Entität, z. B. Name oder KundenID.\n• Raute = Beziehung zwischen Entitäten, z. B. Kunde „bestellt“ Produkt.\n• An den Verbindungslinien stehen die Kardinalitäten (1:1, 1:n, m:n); eine m:n-Beziehung wird über eine Zwischentabelle aufgelöst.\nMerke: Rechteck = Ding, Oval = Eigenschaft, Raute = Beziehung.",
     "verweis": "Modul 04, Abschnitt 4.8 – ER-Modell (Entität, Attribut, Beziehung)"
   },
   {

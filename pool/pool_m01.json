@@ -114,7 +114,7 @@
     "gebiet": "A1",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Die Seeliger Bauunternehmung GmbH formuliert ein Projektziel: 'Wir wollen die Netzwerk-Verfügbarkeit verbessern.' Welches SMART-Kriterium ist nicht erfüllt?",
+    "frage": "Die Seeliger Bauunternehmung GmbH formuliert ein Projektziel: „Wir wollen die Netzwerk-Verfügbarkeit verbessern.“ Welches SMART-Kriterium ist nicht erfüllt?",
     "optionen": [
       "Spezifisch – der Gegenstand „Netzwerk-Verfügbarkeit“ ist klar benannt",
       "Messbar – es gibt keine konkrete Kennzahl wie 99,9 % Verfügbarkeit",
@@ -123,13 +123,13 @@
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
-      "Spezifisch ist erfüllt: 'Netzwerk-Verfügbarkeit' ist konkret.",
+      "Spezifisch ist erfüllt: „Netzwerk-Verfügbarkeit“ ist konkret.",
       "",
       "Attraktivität ist gegeben: ein stabiles Netzwerk wird vom Team akzeptiert.",
       "Realismus ist gegeben: Verfügbarkeit ist technisch erreichbar."
     ],
-    "erklaerungKurz": "'Verbessern' ist nicht messbar. Ein SMART-Ziel muss messbar sein, z. B. '99,9 % Verfügbarkeit innerhalb von 6 Monaten'. Ohne Zahlenwert ist Erfolg nicht überprüfbar.",
-    "erklaerungLang": "SMART-Ziele müssen messbar und terminiert sein – nur dann lässt sich Erfolg objektiv prüfen.\n• „Verbessern\" ist subjektiv: niemand kann eindeutig sagen, ob es erreicht wurde.\n• Besser: „99,9 % Netzwerk-Verfügbarkeit (Uptime) bis 30.09.2026 erreichen\".\n• Das M steht für Messbar (Zielwert + Messgröße), das T für Terminiert (fester Stichtag).\nMerke: Ohne Zahl und Datum ist ein Ziel nur ein Wunsch.",
+    "erklaerungKurz": "„Verbessern“ ist nicht messbar. Ein SMART-Ziel muss messbar sein, z. B. „99,9 % Verfügbarkeit innerhalb von 6 Monaten“. Ohne Zahlenwert ist Erfolg nicht überprüfbar.",
+    "erklaerungLang": "SMART-Ziele müssen messbar und terminiert sein – nur dann lässt sich Erfolg objektiv prüfen.\n• „Verbessern“ ist subjektiv: niemand kann eindeutig sagen, ob es erreicht wurde.\n• Besser: „99,9 % Netzwerk-Verfügbarkeit (Uptime) bis 30.09.2026 erreichen“.\n• Das M steht für Messbar (Zielwert + Messgröße), das T für Terminiert (fester Stichtag).\nMerke: Ohne Zahl und Datum ist ein Ziel nur ein Wunsch.",
     "verweis": "Modul 01, Abschnitt 1.1 – SMART-Prinzip für Ziele"
   },
   {
@@ -229,7 +229,7 @@
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Ein IT-Sicherheitsprojekt hat folgende Risiken identifiziert: R1 (Ausfall eines Schlüssel-Mitarbeiters, E=2, S=5, Prio=10) und R2 (Verzögerung bei Hardware-Lieferung, E=3, S=4, Prio=12). Benennen Sie für jedes Risiko eine geeignete Maßnahme und ihren Maßnahmentyp (Vermeiden, Vermindern, Übertragen, Akzeptieren).",
-    "musterloesung": "R1 (E=2, S=5, Prio=10): Maßnahme 'Wissenstransfer und Dokumentation etablieren, Vertretungsregelung definieren' – Maßnahmentyp: Vermindern (die Schadenshöhe S sinkt, weil Wissen verteilt ist und eine Vertretung einspringen kann; der Ausfall selbst — also E — lässt sich dadurch nicht verhindern). R2 (E=3, S=4, Prio=12): Maßnahme 'Zweiter Lieferant als Backup suchen, früher bestellen' – Maßnahmentyp: Vermindern (Verminderung der Eintrittswahrscheinlichkeit E durch frühzeitige Bestellung und Backup-Quelle).",
+    "musterloesung": "R1 (E=2, S=5, Prio=10): Maßnahme „Wissenstransfer und Dokumentation etablieren, Vertretungsregelung definieren“ – Maßnahmentyp: Vermindern (die Schadenshöhe S sinkt, weil Wissen verteilt ist und eine Vertretung einspringen kann; der Ausfall selbst — also E — lässt sich dadurch nicht verhindern). R2 (E=3, S=4, Prio=12): Maßnahme „Zweiter Lieferant als Backup suchen, früher bestellen“ – Maßnahmentyp: Vermindern (Verminderung der Eintrittswahrscheinlichkeit E durch frühzeitige Bestellung und Backup-Quelle).",
     "erklaerungKurz": "R1 hat extreme Schadenshöhe (S=5, Projektausfall), daher Maßnahmen zur Verminderung. R2 hat mittlere Priorität und kann durch Planung und Ausweichoptionen gemindert werden.",
     "erklaerungLang": "Risiko = Eintrittswahrscheinlichkeit (E) × Schadensausmaß (S).\n• R1: niedrige Wahrscheinlichkeit (2), aber katastrophaler Schaden (5) → Verminderung (Dokumentation, Wissenstransfer, Vertretung).\n• R2: höhere Wahrscheinlichkeit (3), moderater Schaden (4) → frühe Bestellung und Lieferanten-Backup senken die Wahrscheinlichkeit.\nMerke: Beide Maßnahmen sind präventiv – sie setzen an, bevor das Risiko eintritt.",
     "verweis": "Modul 01, Abschnitt 1.2 – Risikoanalyse und Maßnahmentypen",
@@ -325,13 +325,13 @@
     ],
     "loesungIndex": 2,
     "distraktorErklaerungen": [
-      "Falsch: Der Geschäftsführer hat zu hohen Einfluss und Interesse für 'Beobachten'.",
-      "Falsch: 'Informieren' ist zu passiv für einen Stakeholder mit hohem Einfluss.",
+      "Falsch: Der Geschäftsführer hat zu hohen Einfluss und Interesse für „Beobachten“.",
+      "Falsch: „Informieren“ ist zu passiv für einen Stakeholder mit hohem Einfluss.",
       "",
-      "Falsch: 'Zufriedenstellen' ist für hohen Einfluss, aber niedriges Interesse vorgesehen."
+      "Falsch: „Zufriedenstellen“ ist für hohen Einfluss, aber niedriges Interesse vorgesehen."
     ],
-    "erklaerungKurz": "Hoher Einfluss + hohes Interesse = 'Eng managen'. Diese Stakeholder sind kritisch und brauchen regelmäßige Abstimmung.",
-    "erklaerungLang": "Die Power-Interest-Matrix priorisiert das Stakeholder-Management.\n• Eine Geschäftsführung mit Entscheidungsmacht und Projektinteresse steht bei beiden Faktoren ganz oben.\n• Strategie „Manage Closely\": regelmäßige Jour-fixes, proaktive Kommunikation von Risiken und Chancen, Beteiligung an kritischen Entscheidungen, schnelle Eskalation.\nMerke: Ein Fehler bei diesen Stakeholdern gefährdet das ganze Projekt.",
+    "erklaerungKurz": "Hoher Einfluss + hohes Interesse = „Eng managen“. Diese Stakeholder sind kritisch und brauchen regelmäßige Abstimmung.",
+    "erklaerungLang": "Die Power-Interest-Matrix priorisiert das Stakeholder-Management.\n• Eine Geschäftsführung mit Entscheidungsmacht und Projektinteresse steht bei beiden Faktoren ganz oben.\n• Strategie „Manage Closely“: regelmäßige Jour-fixes, proaktive Kommunikation von Risiken und Chancen, Beteiligung an kritischen Entscheidungen, schnelle Eskalation.\nMerke: Ein Fehler bei diesen Stakeholdern gefährdet das ganze Projekt.",
     "verweis": "Modul 01, Abschnitt 1.2 – Stakeholderanalyse und Power-Interest-Grid"
   },
   {
@@ -358,7 +358,7 @@
     "distraktorErklaerungen": [
       "L1 soll nicht weitersuchen, wenn Spezialwissen (hier SSO) nötig ist – dann wird eskaliert.",
       "",
-      "Häufig bedeutet nicht 'einfach' – SSO-Probleme erfordern spezialisiertes Wissen.",
+      "Häufig bedeutet nicht „einfach“ – SSO-Probleme erfordern spezialisiertes Wissen.",
       "Zwei Stunden Eigenarbeit sind keine Voraussetzung: Die 15–30 Minuten sind nur ein Richtwert. Hier greift das zweite Kriterium – SSO geht über das L1-Basiswissen hinaus –, deshalb ist die Eskalation schon nach 10 Minuten gerechtfertigt."
     ],
     "erklaerungKurz": "Eskalation zu L2 ist sinnvoll, wenn das Problem über L1-Standard-Troubleshooting hinausgeht. Spätestens nach 15–30 Minuten ohne Lösung wird eskaliert – bei Spezialwissen (hier SSO) sofort.",
@@ -412,7 +412,7 @@
     "frage": "Erkläre den Begriff: Kritischer Weg",
     "musterloesung": "Der kritische Weg ist die längste Vorgangskette (Verkettung von Vorgängen mit Abhängigkeiten) in einem Netzplan, auf der alle Vorgänge Gesamtpuffer = 0 haben. Diese Kette bestimmt die Gesamtprojektdauer. Verzögerungen auf dem kritischen Weg führen unmittelbar zu Projektverzögerungen. Nicht-kritische Vorgänge (mit GP > 0) haben Spielraum und können verzögert werden, ohne das Projekt zu gefährden. Das Projekt ist nur dann pünktlich, wenn der kritische Weg eingehalten wird.",
     "erklaerungKurz": "Der kritische Weg ist die längste ununterbrochene Vorgangskette ohne Puffer (GP = 0) und bestimmt die Gesamtprojektdauer.",
-    "erklaerungLang": "Im Netzplan gibt es oft mehrere Pfade von Start bis Ende; der längste ist der kritische Weg – daher „kritisch\" für die Projektdauer.\n• Alle Vorgänge dort haben GP = 0, also keine zeitliche Flexibilität.\n• Jede Verzögerung auf dem kritischen Weg verlängert das ganze Projekt.\n• Andere Pfade haben Puffer (GP > 0) und dürfen um bis zu dieser Zeit verzögert werden.\nMerke: Die Projektleitung überwacht den kritischen Weg besonders intensiv.",
+    "erklaerungLang": "Im Netzplan gibt es oft mehrere Pfade von Start bis Ende; der längste ist der kritische Weg – daher „kritisch“ für die Projektdauer.\n• Alle Vorgänge dort haben GP = 0, also keine zeitliche Flexibilität.\n• Jede Verzögerung auf dem kritischen Weg verlängert das ganze Projekt.\n• Andere Pfade haben Puffer (GP > 0) und dürfen um bis zu dieser Zeit verzögert werden.\nMerke: Die Projektleitung überwacht den kritischen Weg besonders intensiv.",
     "verweis": "Modul 01, Abschnitt 1.1 – Kritischer Weg",
     "schluesselbegriffe": {
       "pflicht": [
@@ -453,7 +453,7 @@
     "frage": "Erkläre den Begriff: Lessons Learned",
     "musterloesung": "Lessons Learned ist eine systematische Dokumentation von Erfahrungen nach Projektabschluss. Das Team reflektiert: Was lief gut? Was hätte besser laufen können? Welche Fehler möchten wir nicht wiederholen? Welche Best Practices sollten ins nächste Projekt übernommen werden? Diese Erkenntnisse werden dokumentiert und in eine Lessons-Learned-Datenbank aufgenommen, damit andere Projekte daraus lernen können. Das fördert kontinuierliche Verbesserung und Wissenssicherung.",
     "erklaerungKurz": "Lessons Learned ist die dokumentierte Reflexion von Erfolgen und Misserfolgen nach Projektabschluss zur kontinuierlichen Verbesserung.",
-    "erklaerungLang": "Nach Projektende ist die Reflexion wichtig – typische Fragen:\n• Warum gab es Verzögerungen?\n• Welche Anforderungen waren unklar?\n• Welche Risiken hätte man früher erkennen können?\n• Welche Kommunikationsstrukturen waren erfolgreich?\n• „Lessons Learned\" hält diese Einsichten schriftlich und zentral fest.\nMerke: In Scrum heißt diese Praxis „Sprint-Retrospektive\" (nach jedem Sprint) – so lernt das Team laufend.",
+    "erklaerungLang": "Nach Projektende ist die Reflexion wichtig – typische Fragen:\n• Warum gab es Verzögerungen?\n• Welche Anforderungen waren unklar?\n• Welche Risiken hätte man früher erkennen können?\n• Welche Kommunikationsstrukturen waren erfolgreich?\n• „Lessons Learned“ hält diese Einsichten schriftlich und zentral fest.\nMerke: In Scrum heißt diese Praxis „Sprint-Retrospektive“ (nach jedem Sprint) – so lernt das Team laufend.",
     "verweis": "Modul 01, Abschnitt 1.1 – Lessons Learned",
     "schluesselbegriffe": {
       "pflicht": [
@@ -1259,7 +1259,7 @@
       "Meilensteine sind Projektereignisse, nicht Risiken (obwohl sie überwacht werden)."
     ],
     "erklaerungKurz": "Ein Meilenstein ist ein markantes Ereignis (z. B. Anforderungsfreigabe, Testing abgeschlossen) zu einem fest vereinbarten Datum mit Dauer = 0. Es zeigt Projektfortschritt und ermöglicht Kontrolle.",
-    "erklaerungLang": "Meilensteine dienen der Projektkontrolle: Sie markieren wichtige Etappenziele.\n• Beispiele: „Konzept freigegeben\", „Hardware bestellt\", „Test bestanden\".\n• Ein Meilenstein hat keine Dauer – er ist ein Punkt in der Zeit.\n• Im Gantt-Diagramm wird er als Raute (Diamant) dargestellt.\nMerke: Meilensteine erleichtern die Kommunikation mit Stakeholdern und ermöglichen regelmäßige Fortschrittskontrolle.",
+    "erklaerungLang": "Meilensteine dienen der Projektkontrolle: Sie markieren wichtige Etappenziele.\n• Beispiele: „Konzept freigegeben“, „Hardware bestellt“, „Test bestanden“.\n• Ein Meilenstein hat keine Dauer – er ist ein Punkt in der Zeit.\n• Im Gantt-Diagramm wird er als Raute (Diamant) dargestellt.\nMerke: Meilensteine erleichtern die Kommunikation mit Stakeholdern und ermöglichen regelmäßige Fortschrittskontrolle.",
     "verweis": "Modul 01, Abschnitt 1.1 – Meilensteine"
   },
   {
@@ -1362,11 +1362,11 @@
     "gebiet": "A1",
     "typ": "freitext",
     "schwierigkeit": 3,
-    "frage": "Ein Projektziel lautet: 'Wir wollen die Netzwerk-Performance verbessern.' Formulieren Sie dieses Ziel SMART um und benennen Sie, welches SMART-Kriterium Ihre Formulierung jeweils erfüllt.",
+    "frage": "Ein Projektziel lautet: „Wir wollen die Netzwerk-Performance verbessern.“ Formulieren Sie dieses Ziel SMART um und benennen Sie, welches SMART-Kriterium Ihre Formulierung jeweils erfüllt.",
     "erklaerungKurz": "SMART fordert Messbarkeit (ms statt „verbessern“), Terminierung (Datum) und Erfolgskriterium (Messmethode).",
-    "erklaerungLang": "Das Ziel „Performance verbessern\" ist subjektiv – niemand kann prüfen, ob es erfüllt ist. SMART macht es konkret:\n• S – Spezifisch: Latenz unter 50 ms.\n• M – Messbar: in Millisekunden, über Monitoring.\n• A – Attraktiv: ein schnelleres Netzwerk nützt allen.\n• R – Realistisch: moderne Hardware ermöglicht das.\n• T – Terminiert: bis 31.12.2026.\nMerke: Erst wenn alle fünf Kriterien erfüllt sind, ist Erfolg objektiv überprüfbar.",
+    "erklaerungLang": "Das Ziel „Performance verbessern“ ist subjektiv – niemand kann prüfen, ob es erfüllt ist. SMART macht es konkret:\n• S – Spezifisch: Latenz unter 50 ms.\n• M – Messbar: in Millisekunden, über Monitoring.\n• A – Attraktiv: ein schnelleres Netzwerk nützt allen.\n• R – Realistisch: moderne Hardware ermöglicht das.\n• T – Terminiert: bis 31.12.2026.\nMerke: Erst wenn alle fünf Kriterien erfüllt sind, ist Erfolg objektiv überprüfbar.",
     "verweis": "Modul 01, Abschnitt 1.1 – SMART-Ziele",
-    "musterloesung": "Beispiel einer SMART-Formulierung: 'Die durchschnittliche Netzwerk-Latenz zwischen den Arbeitsplätzen und dem Fileserver wird bis zum 31.12. dieses Jahres von 80 ms auf unter 50 ms gesenkt; gemessen wird wöchentlich per Monitoring-Tool.' Spezifisch: Latenz Arbeitsplätze↔Fileserver (nicht 'Performance allgemein'). Messbar: Zielwert unter 50 ms, Messverfahren definiert. Attraktiv/Akzeptiert: schnellere Zugriffe nützen allen Mitarbeitern. Realistisch: von 80 auf 50 ms ist technisch erreichbar (z. B. Switch-Upgrade). Terminiert: Stichtag 31.12.",
+    "musterloesung": "Beispiel einer SMART-Formulierung: „Die durchschnittliche Netzwerk-Latenz zwischen den Arbeitsplätzen und dem Fileserver wird bis zum 31.12. dieses Jahres von 80 ms auf unter 50 ms gesenkt; gemessen wird wöchentlich per Monitoring-Tool.“ Spezifisch: Latenz Arbeitsplätze↔Fileserver (nicht „Performance allgemein“). Messbar: Zielwert unter 50 ms, Messverfahren definiert. Attraktiv/Akzeptiert: schnellere Zugriffe nützen allen Mitarbeitern. Realistisch: von 80 auf 50 ms ist technisch erreichbar (z. B. Switch-Upgrade). Terminiert: Stichtag 31.12.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -1586,7 +1586,7 @@
     "frage": "Ein IT-Helpdesk plant, einen Chatbot (KI-basiert) zur automatischen Ticket-Klassifizierung und FAQ-Beantwortung einzuführen. Nennen Sie zwei Chancen und zwei Grenzen dieser KI-Anwendung.",
     "musterloesung": "Chancen: (1) Schnellere Ticket-Bearbeitung: Chatbot klassifiziert häufige Anfragen sofort, leitet richtig weiter, reduziert manuelle Eingabe. (2) 24/7-Verfügbarkeit: Chatbot antwortet nachts/am Wochenende, verbessert Kundenerlebnis. Grenzen: (1) Mehrdeutige oder komplexe Anfragen werden fehlinterpretiert, echte Techniker sind nötig. (2) Emotionale/kritische Tickets brauchen Empathie und Verständnis – KI erkennt Kundenfrust nicht zuverlässig (Stimmungsanalyse hilft nur begrenzt), Empathie fehlt.",
     "erklaerungKurz": "KI automatisiert Routine (FAQ, Klassifizierung), kann aber Komplexes und Emotionales nicht handhaben. Hybrid (KI + Mensch) ist das Ziel.",
-    "erklaerungLang": "KI-Chatbots (KI = Künstliche Intelligenz) skalieren den Support: Sie beantworten häufige Fragen sofort und sind rund um die Uhr verfügbar. Aber sie haben Grenzen:\n• Neue Problemtypen erkennen sie nicht (trainiert auf historische Daten).\n• Mehrdeutige Anfragen („E-Mail funktioniert nicht\" – Authentifizierung? Speicher? Netzwerk?) werden falsch klassifiziert.\n• Kundenfrust erkennen sie schlecht – ein frustrierter Kunde braucht einen Menschen, keinen Bot.\nMerke: Chatbot für Standardfälle, Mensch prüft die Fehlklassifizierungen.",
+    "erklaerungLang": "KI-Chatbots (KI = Künstliche Intelligenz) skalieren den Support: Sie beantworten häufige Fragen sofort und sind rund um die Uhr verfügbar. Aber sie haben Grenzen:\n• Neue Problemtypen erkennen sie nicht (trainiert auf historische Daten).\n• Mehrdeutige Anfragen („E-Mail funktioniert nicht“ – Authentifizierung? Speicher? Netzwerk?) werden falsch klassifiziert.\n• Kundenfrust erkennen sie schlecht – ein frustrierter Kunde braucht einen Menschen, keinen Bot.\nMerke: Chatbot für Standardfälle, Mensch prüft die Fehlklassifizierungen.",
     "verweis": "Modul 01, Abschnitt 1.3 – KI im Support",
     "schluesselbegriffe": {
       "pflicht": [
@@ -1625,7 +1625,7 @@
     "gebiet": "A5",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein Ticket: Ein Nutzer kann nicht auf die zentrale Datenbank-Abfrage-Anwendung zugreifen (Fehler: ‚Connection timeout'). Der Helpdesk (L1) versucht 20 Min: Neustart, Cache löschen, VPN prüfen – alles erfolglos. Welche Eskalation ist richtig?",
+    "frage": "Ein Ticket: Ein Nutzer kann nicht auf die zentrale Datenbank-Abfrage-Anwendung zugreifen (Fehler: ‚Connection timeout‘). Der Helpdesk (L1) versucht 20 Min: Neustart, Cache löschen, VPN prüfen – alles erfolglos. Welche Eskalation ist richtig?",
     "optionen": [
       "L2 (Spezialist für Datenbanken und Netzwerk): Logs prüfen, Datenbankverbindung debuggen, bei Bedarf L3 (Hersteller-Support) eskalieren",
       "L1 versucht es weitere zwei Stunden lang, bis die eigene Expertise erkennbar nicht mehr ausreicht und der Nutzer erneut nachfragt",
@@ -1690,9 +1690,9 @@
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Meilenstein",
-    "musterloesung": "Ein Meilenstein ist ein zeitpunktbezogenes Ereignis in einem Projekt, das ein wichtiges Zwischenziel oder eine Etappe markiert. Es hat die Dauer 0 (ist ein Punkt in der Zeit, kein Vorgang). Beispiele: ‚Anforderungen freigegeben', ‚Hardware bestellt', ‚Testing abgeschlossen', ‚Go-Live'. Meilensteine dienen der Projekt-Kontrolle: Sie ermöglichen regelmäßige Statusüberprüfungen und Stakeholder-Kommunikation. Im Gantt-Diagramm werden Meilensteine als Rauten oder Diamanten dargestellt.",
+    "musterloesung": "Ein Meilenstein ist ein zeitpunktbezogenes Ereignis in einem Projekt, das ein wichtiges Zwischenziel oder eine Etappe markiert. Es hat die Dauer 0 (ist ein Punkt in der Zeit, kein Vorgang). Beispiele: ‚Anforderungen freigegeben‘, ‚Hardware bestellt‘, ‚Testing abgeschlossen‘, ‚Go-Live‘. Meilensteine dienen der Projekt-Kontrolle: Sie ermöglichen regelmäßige Statusüberprüfungen und Stakeholder-Kommunikation. Im Gantt-Diagramm werden Meilensteine als Rauten oder Diamanten dargestellt.",
     "erklaerungKurz": "Meilenstein = Kontrollpunkt im Projekt mit Dauer 0; markiert ein Zwischenziel oder Deliverable-Freigabe.",
-    "erklaerungLang": "Vorgänge haben eine Dauer und stehen für Arbeit; Meilensteine sind Ereignisse und bedeuten „etwas ist erreicht\".\n• Sie zerlegen ein großes Projekt in kleinere Checkpoints.\n• Beispiel: in einem 12-Monats-Projekt nach Monat 1 (Anforderung), Monat 3 (Design), Monat 6 (Beta-Test), Monat 12 (Go-Live).\n• Verzögert sich ein Meilenstein, werden Maßnahmen eingeleitet.\n• Meilensteine sind oft auch Zahlungsanker („Zahlungsfreigabe nach Beta-Test abgeschlossen\").\nMerke: Meilenstein = Zeitpunkt zur Kontrolle, kein Arbeitspaket.",
+    "erklaerungLang": "Vorgänge haben eine Dauer und stehen für Arbeit; Meilensteine sind Ereignisse und bedeuten „etwas ist erreicht“.\n• Sie zerlegen ein großes Projekt in kleinere Checkpoints.\n• Beispiel: in einem 12-Monats-Projekt nach Monat 1 (Anforderung), Monat 3 (Design), Monat 6 (Beta-Test), Monat 12 (Go-Live).\n• Verzögert sich ein Meilenstein, werden Maßnahmen eingeleitet.\n• Meilensteine sind oft auch Zahlungsanker („Zahlungsfreigabe nach Beta-Test abgeschlossen“).\nMerke: Meilenstein = Zeitpunkt zur Kontrolle, kein Arbeitspaket.",
     "verweis": "Modul 01, Abschnitt 1.1 – Meilensteine",
     "schluesselbegriffe": {
       "pflicht": [
@@ -1794,7 +1794,7 @@
       "FP ist die Differenz FAZ(D) − FEZ(C), nicht FAZ(D) allein."
     ],
     "erklaerungKurz": "Freier Puffer FP(C) = FAZ(D) − FEZ(C) = 11 − 8 = 3 Tage. C kann bis zu 3 Tage später enden, ohne D zu verzögern.",
-    "erklaerungLang": "Der Freie Puffer (FP) ist der Spielraum eines Vorgangs, der nicht auf Nachfolger übergreift.\n• Formel: FP = FAZ(nächster Vorgang) − FEZ(aktueller).\n• Beispiel: C endet Tag 8, D kann frühestens an Tag 11 starten → FP(C) = 11 − 8 = 3.\n• C darf sich um 1, 2 oder 3 Tage verzögern und endet immer noch vor dem D-Start; bei 4 Tagen verzögert es auch D.\nMerke: FP ≤ GP – der Freie Puffer ist der „sicherere\" Puffer.",
+    "erklaerungLang": "Der Freie Puffer (FP) ist der Spielraum eines Vorgangs, der nicht auf Nachfolger übergreift.\n• Formel: FP = FAZ(nächster Vorgang) − FEZ(aktueller).\n• Beispiel: C endet Tag 8, D kann frühestens an Tag 11 starten → FP(C) = 11 − 8 = 3.\n• C darf sich um 1, 2 oder 3 Tage verzögern und endet immer noch vor dem D-Start; bei 4 Tagen verzögert es auch D.\nMerke: FP ≤ GP – der Freie Puffer ist der „sicherere“ Puffer.",
     "verweis": "Modul 01, Abschnitt 1.1 – Freier Puffer"
   },
   {
@@ -1884,7 +1884,7 @@
     "distraktorErklaerungen": [
       "Kürzer bedeutet weniger kritisch, nicht kritischer.",
       "",
-      "Parallel bedeutet nicht ‚beide kritisch'; nur der längere mit GP=0 ist kritisch.",
+      "Parallel bedeutet nicht ‚beide kritisch‘; nur der längere mit GP=0 ist kritisch.",
       "Pfad 1 hat GP=0; das ist das Merkmal des kritischen Weges."
     ],
     "erklaerungKurz": "Kritischer Weg = längste Vorgangskette mit GP=0. Pfad 1 ist länger und hat keine Puffer; daher kritisch. Pfad 2 hat Puffer und ist nicht kritisch.",
@@ -1950,7 +1950,7 @@
       "Zu vage: „zuverlässiger“ ist subjektiv; keine Metriken, kein Datum."
     ],
     "erklaerungKurz": "Das Ziel mit 95 % → 99 % erfüllt alle fünf Punkte: (S) Spezifisch: Netzwerk-Verfügbarkeit; (M) Messbar: von 95 % auf 99 % via Monitoring; (A) Akzeptiert: mehr Zuverlässigkeit nützt allen; (R) Realistisch: 99 % ist mit moderner Infrastruktur erreichbar; (T) Terminiert: 30.06.2026.",
-    "erklaerungLang": "SMART-Ziele sind objektiv überprüfbar; ein schwammiges Ziel führt am Ende zu Streit, ob es erreicht wurde.\n• „Wir werden besser\" lässt sich nicht messen – ein gutes Ziel schon (per Messung oder Audit).\n• Die Grenze von 87,6 Stunden Ausfall pro Jahr ist konkret: 1 % von 8.760 Jahresstunden. (99,9 % wären 8,76 Stunden, 99,99 % nur 53 Minuten.)\n• Ohne Datum, Messkriterium oder Zielwert bleibt es ein Wunsch, kein Projektauftrag.\nMerke: Messbar + terminiert = überprüfbar.",
+    "erklaerungLang": "SMART-Ziele sind objektiv überprüfbar; ein schwammiges Ziel führt am Ende zu Streit, ob es erreicht wurde.\n• „Wir werden besser“ lässt sich nicht messen – ein gutes Ziel schon (per Messung oder Audit).\n• Die Grenze von 87,6 Stunden Ausfall pro Jahr ist konkret: 1 % von 8.760 Jahresstunden. (99,9 % wären 8,76 Stunden, 99,99 % nur 53 Minuten.)\n• Ohne Datum, Messkriterium oder Zielwert bleibt es ein Wunsch, kein Projektauftrag.\nMerke: Messbar + terminiert = überprüfbar.",
     "verweis": "Modul 01, Abschnitt 1.1 – SMART-Ziele"
   },
   {
@@ -1993,7 +1993,7 @@
       "Wer ist für das Ziel verantwortlich? (Welche Person?)"
     ],
     "erklaerungKurz": "Jeder SMART-Buchstabe beantwortet eine zentrale Frage zur Zieldefinition.",
-    "erklaerungLang": "SMART ist ein Akronym für fünf Prüfkriterien der Zieldefinition – alle fünf müssen erfüllt sein:\n• Spezifisch: nicht „Performance verbessern\", sondern „Netzwerk-Latenz < 50 ms\".\n• Messbar: mit welcher Methode und welchem Zielwert prüfe ich es?\n• Attraktiv: warum ist das Ziel sinnvoll, wer unterstützt es?\n• Realistisch: mit Budget und Team überhaupt machbar, nicht utopisch?\n• Terminiert: fester Stichtag – offene Ziele verwässern.\nMerke: Ein Server-Migrations-Ziel heißt „bis 31.12. alle Server migriert, Ausfallquote < 1 %\", nicht „System modernisieren\".",
+    "erklaerungLang": "SMART ist ein Akronym für fünf Prüfkriterien der Zieldefinition – alle fünf müssen erfüllt sein:\n• Spezifisch: nicht „Performance verbessern“, sondern „Netzwerk-Latenz < 50 ms“.\n• Messbar: mit welcher Methode und welchem Zielwert prüfe ich es?\n• Attraktiv: warum ist das Ziel sinnvoll, wer unterstützt es?\n• Realistisch: mit Budget und Team überhaupt machbar, nicht utopisch?\n• Terminiert: fester Stichtag – offene Ziele verwässern.\nMerke: Ein Server-Migrations-Ziel heißt „bis 31.12. alle Server migriert, Ausfallquote < 1 %“, nicht „System modernisieren“.",
     "verweis": "Modul 01, Abschnitt 1.1 – SMART-Ziele und Leitfragen"
   },
   {
@@ -2041,9 +2041,9 @@
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Retrospektive",
-    "musterloesung": "Eine Retrospektive (kurz: Retro) ist ein Reflexions-Meeting am Ende einer Arbeitsphase (z. B. nach einem 2-Wochen-Sprint in SCRUM), in dem das Team gemeinsam überprüft: (1) Was lief gut? (2) Was könnte besser laufen? (3) Was tun wir konkret anders nächstes Mal? Oft wird ein strukturiertes Format verwendet: ‚Start–Stop–Continue': Was sollen wir STARTEN (Neue Praktiken), was STOPPEN (funktioniert nicht), was FORTSETZEN (funktioniert)? Ziel: Kontinuierliche Verbesserung des Prozesses und der Zusammenarbeit.",
+    "musterloesung": "Eine Retrospektive (kurz: Retro) ist ein Reflexions-Meeting am Ende einer Arbeitsphase (z. B. nach einem 2-Wochen-Sprint in SCRUM), in dem das Team gemeinsam überprüft: (1) Was lief gut? (2) Was könnte besser laufen? (3) Was tun wir konkret anders nächstes Mal? Oft wird ein strukturiertes Format verwendet: ‚Start–Stop–Continue‘: Was sollen wir STARTEN (Neue Praktiken), was STOPPEN (funktioniert nicht), was FORTSETZEN (funktioniert)? Ziel: Kontinuierliche Verbesserung des Prozesses und der Zusammenarbeit.",
     "erklaerungKurz": "Retrospektive ist die strukturierte Reflexion nach einer Phase, um Prozesse zu verbessern.",
-    "erklaerungLang": "Im agilen Projektmanagement ist die Retrospektive zentral – sie fragt nicht „Haben wir die Features geschafft?\", sondern „Wie gut war unser PROZESS?\".\n• Start: „Wir wollen täglich 30 Minuten Sync statt E-Mail-Austausch.\"\n• Stop: „Wir speichern Anforderungen nicht mehr im Wiki – alles ist in Tickets.\"\n• Continue: „Die tägliche Standup-Runde bleibt (funktioniert).\"\n• Oft moderiert der Scrum Master, damit die Retro psychologisch sicher ist (keine Schuldzuweisungen).\nMerke: Fokus auf den Prozess und auf Verbesserung, nicht auf Schuld.",
+    "erklaerungLang": "Im agilen Projektmanagement ist die Retrospektive zentral – sie fragt nicht „Haben wir die Features geschafft?“, sondern „Wie gut war unser PROZESS?“.\n• Start: „Wir wollen täglich 30 Minuten Sync statt E-Mail-Austausch.“\n• Stop: „Wir speichern Anforderungen nicht mehr im Wiki – alles ist in Tickets.“\n• Continue: „Die tägliche Standup-Runde bleibt (funktioniert).“\n• Oft moderiert der Scrum Master, damit die Retro psychologisch sicher ist (keine Schuldzuweisungen).\nMerke: Fokus auf den Prozess und auf Verbesserung, nicht auf Schuld.",
     "verweis": "Modul 01, Abschnitt 1.1 – Retrospektive und agile Reflexion",
     "schluesselbegriffe": {
       "pflicht": [
@@ -2098,7 +2098,7 @@
       "Der PSP grenzt die Arbeitspakete voneinander ab; aus dieser Abgrenzung ergibt sich, wer für welches Paket verantwortlich ist."
     ],
     "erklaerungKurz": "PSP ist eine hierarchische Zerlegung (WAS wird getan), NICHT eine zeitliche Abfolge (WANN wird getan). Die zeitliche Reihenfolge kommt durch Netzplan oder Gantt-Diagramm.",
-    "erklaerungLang": "Der PSP beantwortet „Was gehört wozu?\", der Zeitplan „Was kommt vor was?\".\n• PSP-Beispiel: Projekt → Hardware-Migration + Netzwerk-Upgrade + Datensicherung, jeweils in Arbeitspakete zerlegt.\n• Der PSP zeigt die Gliederung, aber KEINE Reihenfolge.\n• Netzplan oder Gantt zeigen die Abfolge: Hardware-Beschaffung (Woche 1) → Installation (Woche 2) → Test (Woche 3).\nMerke: PSP und Gantt nicht verwechseln – ein häufiger Anfängerfehler.",
+    "erklaerungLang": "Der PSP beantwortet „Was gehört wozu?“, der Zeitplan „Was kommt vor was?“.\n• PSP-Beispiel: Projekt → Hardware-Migration + Netzwerk-Upgrade + Datensicherung, jeweils in Arbeitspakete zerlegt.\n• Der PSP zeigt die Gliederung, aber KEINE Reihenfolge.\n• Netzplan oder Gantt zeigen die Abfolge: Hardware-Beschaffung (Woche 1) → Installation (Woche 2) → Test (Woche 3).\nMerke: PSP und Gantt nicht verwechseln – ein häufiger Anfängerfehler.",
     "verweis": "Modul 01, Abschnitt 1.1 – PSP und zeitliche Dimension"
   },
   {
@@ -2634,10 +2634,10 @@
     "distraktorErklaerungen": [
       "",
       "",
-      "Das S in SMART steht für 'Spezifisch', nicht 'Subjektiv'; Ziele sollen objektiv und eindeutig sein.",
+      "Das S in SMART steht für „Spezifisch“, nicht „Subjektiv“; Ziele sollen objektiv und eindeutig sein.",
       "",
       "",
-      "'Vereinfacht' ist kein SMART-Kriterium; korrekt ist 'Terminiert' (mit festem Termin)."
+      "„Vereinfacht“ ist kein SMART-Kriterium; korrekt ist „Terminiert“ (mit festem Termin)."
     ]
   },
   {
@@ -2905,7 +2905,7 @@
     "typ": "bild",
     "unterTyp": "mc",
     "schwierigkeit": 3,
-    "frage": "Wie lange dauert die Aktivität 'Entwicklung' in diesem Gantt-Diagramm? Lies die Dauer an der Breite des Balkens ab.",
+    "frage": "Wie lange dauert die Aktivität „Entwicklung“ in diesem Gantt-Diagramm? Lies die Dauer an der Breite des Balkens ab.",
     "svg": "<svg viewBox='0 0 800 502' xmlns='http://www.w3.org/2000/svg' font-family=\"sans-serif\"><text x='400' y='26' text-anchor='middle' font-size='15' font-weight='bold' fill='#1a1a1a'>Projektplan (Gantt)</text><text x='237' y='44' text-anchor='middle' font-size='12' fill='#69707D'>Woche 1</text><rect x='312' y='72' width='150' height='396' fill='#f2f5f9'/><text x='387' y='44' text-anchor='middle' font-size='12' fill='#69707D'>Woche 2</text><text x='537' y='44' text-anchor='middle' font-size='12' fill='#69707D'>Woche 3</text><rect x='612' y='72' width='150' height='396' fill='#f2f5f9'/><text x='687' y='44' text-anchor='middle' font-size='12' fill='#69707D'>Woche 4</text><line x1='162' y1='72' x2='162' y2='468' stroke='#9aa3ad' stroke-width='1'/><text x='177' y='64' text-anchor='middle' font-size='11' fill='#555'>1</text><line x1='192' y1='72' x2='192' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='207' y='64' text-anchor='middle' font-size='11' fill='#555'>2</text><line x1='222' y1='72' x2='222' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='237' y='64' text-anchor='middle' font-size='11' fill='#555'>3</text><line x1='252' y1='72' x2='252' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='267' y='64' text-anchor='middle' font-size='11' fill='#555'>4</text><line x1='282' y1='72' x2='282' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='297' y='64' text-anchor='middle' font-size='11' fill='#555'>5</text><line x1='312' y1='72' x2='312' y2='468' stroke='#9aa3ad' stroke-width='1'/><text x='327' y='64' text-anchor='middle' font-size='11' fill='#555'>6</text><line x1='342' y1='72' x2='342' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='357' y='64' text-anchor='middle' font-size='11' fill='#555'>7</text><line x1='372' y1='72' x2='372' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='387' y='64' text-anchor='middle' font-size='11' fill='#555'>8</text><line x1='402' y1='72' x2='402' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='417' y='64' text-anchor='middle' font-size='11' fill='#555'>9</text><line x1='432' y1='72' x2='432' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='447' y='64' text-anchor='middle' font-size='11' fill='#555'>10</text><line x1='462' y1='72' x2='462' y2='468' stroke='#9aa3ad' stroke-width='1'/><text x='477' y='64' text-anchor='middle' font-size='11' fill='#555'>11</text><line x1='492' y1='72' x2='492' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='507' y='64' text-anchor='middle' font-size='11' fill='#555'>12</text><line x1='522' y1='72' x2='522' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='537' y='64' text-anchor='middle' font-size='11' fill='#555'>13</text><line x1='552' y1='72' x2='552' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='567' y='64' text-anchor='middle' font-size='11' fill='#555'>14</text><line x1='582' y1='72' x2='582' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='597' y='64' text-anchor='middle' font-size='11' fill='#555'>15</text><line x1='612' y1='72' x2='612' y2='468' stroke='#9aa3ad' stroke-width='1'/><text x='627' y='64' text-anchor='middle' font-size='11' fill='#555'>16</text><line x1='642' y1='72' x2='642' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='657' y='64' text-anchor='middle' font-size='11' fill='#555'>17</text><line x1='672' y1='72' x2='672' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='687' y='64' text-anchor='middle' font-size='11' fill='#555'>18</text><line x1='702' y1='72' x2='702' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='717' y='64' text-anchor='middle' font-size='11' fill='#555'>19</text><line x1='732' y1='72' x2='732' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='747' y='64' text-anchor='middle' font-size='11' fill='#555'>20</text><line x1='762' y1='72' x2='762' y2='468' stroke='#9aa3ad' stroke-width='1'/><line x1='162' y1='72' x2='762' y2='72' stroke='#888' stroke-width='1'/><text x='150' y='64' text-anchor='end' font-size='11' fill='#69707D'>Arbeitstag</text><text x='150' y='109' text-anchor='end' font-size='11' fill='#2A2F39'>Anforderungsaufnahme</text><rect x='162' y='92' width='60' height='26' fill='#cfe3ff' stroke='#2A4B8D' stroke-width='2' /><text x='150' y='149' text-anchor='end' font-size='11' fill='#2A2F39'>Design</text><rect x='222' y='132' width='90' height='26' fill='#cfe3ff' stroke='#2A4B8D' stroke-width='2' /><text x='150' y='189' text-anchor='end' font-size='11' fill='#2A2F39'>Datenbankschema</text><rect x='252' y='172' width='90' height='26' fill='#cfe3ff' stroke='#2A4B8D' stroke-width='2' /><text x='150' y='229' text-anchor='end' font-size='11' fill='#2A2F39'>Entwicklung</text><rect x='312' y='212' width='300' height='26' fill='#cfe3ff' stroke='#2A4B8D' stroke-width='2' /><text x='150' y='269' text-anchor='end' font-size='11' fill='#2A2F39'>Code-Review</text><rect x='462' y='252' width='150' height='26' fill='#cfe3ff' stroke='#2A4B8D' stroke-width='2' /><text x='150' y='309' text-anchor='end' font-size='11' fill='#2A2F39'>Testen</text><rect x='612' y='292' width='60' height='26' fill='#cfe3ff' stroke='#2A4B8D' stroke-width='2' /><text x='150' y='349' text-anchor='end' font-size='11' fill='#2A2F39'>Schulung</text><rect x='612' y='332' width='90' height='26' fill='#cfe3ff' stroke='#2A4B8D' stroke-width='2' /><text x='150' y='389' text-anchor='end' font-size='11' fill='#2A2F39'>Fehlerbehebung</text><rect x='672' y='372' width='60' height='26' fill='#cfe3ff' stroke='#2A4B8D' stroke-width='2' /><text x='150' y='429' text-anchor='end' font-size='11' fill='#2A2F39'>Deployment</text><rect x='732' y='412' width='30' height='26' fill='#cfe3ff' stroke='#2A4B8D' stroke-width='2' /></svg>",
     "optionen": [
       "5 Tage",
@@ -3605,7 +3605,7 @@
     "gebiet": "A5",
     "typ": "szenario2",
     "schwierigkeit": 4,
-    "frage": "Im IT-Projekt der Wallendorfer Systemhaus GmbH verzögert sich der Vorgang ‚Datenmigration testen', der auf dem kritischen Pfad liegt, um 2 Tage. Der Endtermin ist dem Kunden vertraglich zugesagt.",
+    "frage": "Im IT-Projekt der Wallendorfer Systemhaus GmbH verzögert sich der Vorgang ‚Datenmigration testen‘, der auf dem kritischen Pfad liegt, um 2 Tage. Der Endtermin ist dem Kunden vertraglich zugesagt.",
     "schritt1": {
       "frage": "Welche Auswirkung hat die Verzögerung zunächst auf das Projektende?",
       "optionen": [
@@ -3714,7 +3714,7 @@
       }
     ],
     "erklaerungKurz": "Die Raute (Diamant) steht an der Grenze nach Woche 4, direkt hinter Vorgang C: ein Ereignis ohne eigene Dauer, das einen wichtigen Projektpunkt markiert. Balken A, B und C sind dagegen Vorgänge mit Dauer.",
-    "erklaerungLang": "Im Gantt-Diagramm werden Vorgänge als waagerechte Balken über der Zeitachse dargestellt, deren Länge der Dauer entspricht. Ein Meilenstein hat dagegen keine Dauer, sondern markiert einen bestimmten Zeitpunkt (z. B. 'Testphase abgeschlossen') und wird deshalb als Raute statt als Balken gezeichnet. Vorgang A, B und C sind reguläre Balken mit erkennbarer Breite auf der Zeitachse.",
+    "erklaerungLang": "Im Gantt-Diagramm werden Vorgänge als waagerechte Balken über der Zeitachse dargestellt, deren Länge der Dauer entspricht. Ein Meilenstein hat dagegen keine Dauer, sondern markiert einen bestimmten Zeitpunkt (z. B. „Testphase abgeschlossen“) und wird deshalb als Raute statt als Balken gezeichnet. Vorgang A, B und C sind reguläre Balken mit erkennbarer Breite auf der Zeitachse.",
     "verweis": "Modul 01, Abschnitt 1.1 – Gantt-Diagramm"
   },
   {
@@ -4222,7 +4222,7 @@
         "quadrant": 2
       }
     ],
-    "erklaerungKurz": "Aus 'zweimal seit 1998' folgt eine geringe Wahrscheinlichkeit, aus '2,4 Mio. Euro' eine hohe Schadenshöhe - solche Risiken versichert man. Aus '14 Angriffsversuche im Quartal' und 'Netzsteuerung steht still' folgt beides hoch: vermeiden, also das Altsystem ablösen.",
+    "erklaerungKurz": "Aus „zweimal seit 1998“ folgt eine geringe Wahrscheinlichkeit, aus „2,4 Mio. Euro“ eine hohe Schadenshöhe - solche Risiken versichert man. Aus „14 Angriffsversuche im Quartal“ und „Netzsteuerung steht still“ folgt beides hoch: vermeiden, also das Altsystem ablösen.",
     "erklaerungLang": "Die Risikomatrix multipliziert gedanklich Wahrscheinlichkeit und Schadenshöhe.\n• Wahrscheinlichkeit aus der Häufigkeit: zweimal in über 25 Jahren = selten; 14 Angriffsversuche in drei Monaten und 30 Zahlendreher im Monat = häufig; ein Ausfall pro Jahr liegt dazwischen (mit Ersatzgerät folgenlos).\n• Schadenshöhe aus Betrag/Reichweite: 2,4 Mio. Euro und eine stillstehende Netzsteuerung = existenzbedrohend; 8 Euro je Korrektur und ein Ersatzgerät im Schrank = gering.\n• Vier Standardstrategien: großer Schaden + geringe Wahrscheinlichkeit → ÜBERTRAGEN (Versicherung); großer Schaden + hohe Wahrscheinlichkeit → VERMEIDEN (Altsystem ablösen); kleiner Schaden + hohe Wahrscheinlichkeit → VERMINDERN (z. B. Plausibilitätsprüfung); kleiner Schaden + geringe Wahrscheinlichkeit → AKZEPTIEREN.\nMerke: Jede Maßnahme muss billiger sein als der Schaden, den sie verhindert.",
     "verweis": "Modul 01, Abschnitt 1.2 – Risikoanalyse (Risikomatrix, Maßnahmentypen)"
   },
@@ -4471,7 +4471,7 @@
       3
     ],
     "erklaerungKurz": "Das Wasserfallmodell ist plangetrieben: feste Reihenfolge der Phasen, feste Anforderungen, Änderungen nur über ein Änderungsverfahren.",
-    "erklaerungLang": "Das Wasserfallmodell arbeitet sequenziell: Analyse, Entwurf, Umsetzung, Test, Einführung. Jede Phase baut auf der vorigen auf.\n• Deshalb müssen die Anforderungen früh feststehen.\n• Weil der Plan die Vertragsgrundlage ist, laufen spätere Änderungen über ein formales Änderungsverfahren.\n• Nicht dazu gehören: regelmäßige Zwischenlieferungen und laufende Neuplanung von Arbeitspaketen – das sind agile Merkmale (Scrum, dort „Sprints\").\n• Auch im Wasserfall gibt es Abstimmungen, Reviews und Teilabnahmen am Phasenende.\nMerke: Wasserfall = feste Phasen mit früh fixierten Anforderungen, Änderungen nur formal.",
+    "erklaerungLang": "Das Wasserfallmodell arbeitet sequenziell: Analyse, Entwurf, Umsetzung, Test, Einführung. Jede Phase baut auf der vorigen auf.\n• Deshalb müssen die Anforderungen früh feststehen.\n• Weil der Plan die Vertragsgrundlage ist, laufen spätere Änderungen über ein formales Änderungsverfahren.\n• Nicht dazu gehören: regelmäßige Zwischenlieferungen und laufende Neuplanung von Arbeitspaketen – das sind agile Merkmale (Scrum, dort „Sprints“).\n• Auch im Wasserfall gibt es Abstimmungen, Reviews und Teilabnahmen am Phasenende.\nMerke: Wasserfall = feste Phasen mit früh fixierten Anforderungen, Änderungen nur formal.",
     "verweis": "Modul 01, Abschnitt 1.1 – Wasserfallmodell vs. SCRUM",
     "distraktorErklaerungen": [
       "",
@@ -4568,7 +4568,7 @@
       }
     ],
     "erklaerungKurz": "Ein Fall in 2.000 Betriebsjahren bei sechs Wochen Stillstand gehört oben links: übertragen. Ein beantragter Urlaub ohne Vertretung ist dagegen so gut wie sicher – und projektkritisch: vermeiden.",
-    "erklaerungLang": "Aus nackten Angaben wird eine Risiko-Einstufung abgeleitet.\n• „Ein Fall in 2.000 Betriebsjahren\" (sehr geringe Wahrscheinlichkeit) + „sechs Wochen Stillstand\" (sehr hoher Schaden) → ÜBERTRAGEN (Versicherung).\n• Urlaub des einzigen Fachadministrators, bereits beantragt (Wahrscheinlichkeit praktisch 1, ohne ihn steht die Einführung) → VERMEIDEN (Urlaub in der Einführungswoche verschieben; eine Vertretung einzuarbeiten wäre Vermindern).\n• Geräteausfall alle zwei Jahre bei zwei Ersatzgeräten (kostet nichts Nennenswertes) → AKZEPTIEREN.\n• 60 Tippfehler, sicher auftretend, je zwei Minuten → VERMINDERN (Importlauf mit Prüfregeln statt manueller Erfassung).\nMerke: Vermeiden = Ursache beseitigen, Vermindern = Eintritt/Schaden verkleinern, Übertragen = finanzielle Folgen abgeben, Akzeptieren = Risiko bewusst tragen.",
+    "erklaerungLang": "Aus nackten Angaben wird eine Risiko-Einstufung abgeleitet.\n• „Ein Fall in 2.000 Betriebsjahren“ (sehr geringe Wahrscheinlichkeit) + „sechs Wochen Stillstand“ (sehr hoher Schaden) → ÜBERTRAGEN (Versicherung).\n• Urlaub des einzigen Fachadministrators, bereits beantragt (Wahrscheinlichkeit praktisch 1, ohne ihn steht die Einführung) → VERMEIDEN (Urlaub in der Einführungswoche verschieben; eine Vertretung einzuarbeiten wäre Vermindern).\n• Geräteausfall alle zwei Jahre bei zwei Ersatzgeräten (kostet nichts Nennenswertes) → AKZEPTIEREN.\n• 60 Tippfehler, sicher auftretend, je zwei Minuten → VERMINDERN (Importlauf mit Prüfregeln statt manueller Erfassung).\nMerke: Vermeiden = Ursache beseitigen, Vermindern = Eintritt/Schaden verkleinern, Übertragen = finanzielle Folgen abgeben, Akzeptieren = Risiko bewusst tragen.",
     "verweis": "Modul 01, Abschnitt 1.2 – Risikoanalyse & Risikostrategien"
   },
   {
@@ -4647,7 +4647,7 @@
         "quadrant": 1
       },
       {
-        "text": "Die E-Mail-Signatur um den Hinweis 'Muss diese Mail gedruckt werden?' ergänzen: per Vorlage in einer halben Stunde verteilt; die Druckkosten lagen im Jahr davor bei 4.200 Euro und im Jahr danach bei 4.150 Euro.",
+        "text": "Die E-Mail-Signatur um den Hinweis „Muss diese Mail gedruckt werden?“ ergänzen: per Vorlage in einer halben Stunde verteilt; die Druckkosten lagen im Jahr davor bei 4.200 Euro und im Jahr danach bei 4.150 Euro.",
         "quadrant": 2
       },
       {
@@ -4835,7 +4835,7 @@
       "Es gibt kein generelles Verbot; zu beachten sind aber Transparenz, Datenschutz und Kontrollmöglichkeiten."
     ],
     "erklaerungKurz": "KI-Klassifizierung basiert auf Mustern aus historischen Daten. Neue Störungsbilder, ungewöhnliche Formulierungen oder verzerrte Trainingsdaten führen zu Fehlklassifizierungen – deshalb sind Stichproben und eine Prüfschleife für kritische Tickets nötig.",
-    "erklaerungLang": "Eine KI (Künstliche Intelligenz) im Ticketsystem hat klare Grenzen und Risiken:\n• Fehlklassifizierung: falsche Kategorie oder zu niedrige Priorität bei kritischen Störungen.\n• Abhängigkeit von der Qualität der Trainingsdaten (Bias, also verzerrte Daten).\n• Blackbox: die Entscheidungen sind schwer nachvollziehbar.\n• Datenschutz bei personenbezogenen Ticketinhalten und laufender Pflegeaufwand.\nMerke: Bewährt ist „Human in the Loop\" – die KI schlägt Kategorie und Priorität vor, der Mensch entscheidet, und die Trefferquote wird regelmäßig ausgewertet.",
+    "erklaerungLang": "Eine KI (Künstliche Intelligenz) im Ticketsystem hat klare Grenzen und Risiken:\n• Fehlklassifizierung: falsche Kategorie oder zu niedrige Priorität bei kritischen Störungen.\n• Abhängigkeit von der Qualität der Trainingsdaten (Bias, also verzerrte Daten).\n• Blackbox: die Entscheidungen sind schwer nachvollziehbar.\n• Datenschutz bei personenbezogenen Ticketinhalten und laufender Pflegeaufwand.\nMerke: Bewährt ist „Human in the Loop“ – die KI schlägt Kategorie und Priorität vor, der Mensch entscheidet, und die Trefferquote wird regelmäßig ausgewertet.",
     "verweis": "Modul 01, Abschnitt 1.3 – KI im Störungsmanagement"
   },
   {
@@ -4922,7 +4922,7 @@
         "quadrant": 3
       }
     ],
-    "erklaerungKurz": "Aus 'alle 100 Jahre' folgt selten, aus '14 Tage Bestelldaten verloren' hoher Schaden. Aus 'seit acht Wochen offen' und 'wöchentliche Versuche' folgt häufig, aus 'gesamter Kundenbestand' hoher Schaden.",
+    "erklaerungKurz": "Aus „alle 100 Jahre“ folgt selten, aus „14 Tage Bestelldaten verloren“ hoher Schaden. Aus „seit acht Wochen offen“ und „wöchentliche Versuche“ folgt häufig, aus „gesamter Kundenbestand“ hoher Schaden.",
     "erklaerungLang": "Die Risikomatrix bewertet jedes Risiko nach Eintrittswahrscheinlichkeit und Schadenshöhe – beide Größen stehen als nachprüfbare Angabe im Text.\n• Wahrscheinlichkeit: behördlich erwartetes Jahrhundertereignis = selten; acht Wochen offene Sicherheitslücke mit wöchentlich gezählten Angriffen = häufig; Geräteausfall alle 18 Monate = selten; mehrmals tägliche Abbrüche = häufig.\n• Schaden: 14 Tage verlorene Bestelldaten und ein kompletter Kundenbestand = groß; ein Ersatzdrucker in zehn Minuten und eine Pausenküche ohne Arbeitsplatz = klein.\n• Achsen sauber trennen: Das WLAN fällt viel öfter aus als das Verteilzentrum überflutet – trotzdem ist das Hochwasser das gravierendere Risiko.\nMerke: Häufigkeit allein sagt nichts über die Folgen – genau diese Trennung ist der Zweck der Matrix.",
     "verweis": "Modul 01, Abschnitt 1.2 – Risikomanagement – Risikomatrix (Eintrittswahrscheinlichkeit × Schadenshöhe)"
   },
@@ -5011,7 +5011,7 @@
       }
     ],
     "erklaerungKurz": "Der Serverausfall läuft jetzt und kostet 40 Aufträge pro Stunde - sofort selbst. Die Migration entscheidet über die Sicherheit, hat aber sechs Monate Vorlauf - terminieren.",
-    "erklaerungLang": "Wichtigkeit und Dringlichkeit sind zwei verschiedene Fragen – die Eisenhower-Matrix zwingt zur getrennten Antwort.\n• Serverausfall: beides – läuft seit 15 Minuten und kostet 40 Aufträge je Stunde → sofort und persönlich angehen.\n• Migration von 300 Servern: mindestens ebenso folgenreich (ohne Support keine Sicherheitsupdates), aber sechs Monate Vorlauf → fest terminieren, sonst wird in fünf Monaten ein Notfall daraus.\n• Passwort-Zurücksetzen: eilig (jemand wartet), aber anspruchslos und Service-Desk-Routine → delegieren.\n• 2.300 alte Mails ohne Aufbewahrungspflicht: weder eilig noch folgenreich → ersatzlos entfallen.\nMerke: Die Kunst liegt im Feld „wichtig, nicht dringend\" – wer dort nichts einplant, verbringt den Tag dauerhaft im Feuerlösch-Modus.",
+    "erklaerungLang": "Wichtigkeit und Dringlichkeit sind zwei verschiedene Fragen – die Eisenhower-Matrix zwingt zur getrennten Antwort.\n• Serverausfall: beides – läuft seit 15 Minuten und kostet 40 Aufträge je Stunde → sofort und persönlich angehen.\n• Migration von 300 Servern: mindestens ebenso folgenreich (ohne Support keine Sicherheitsupdates), aber sechs Monate Vorlauf → fest terminieren, sonst wird in fünf Monaten ein Notfall daraus.\n• Passwort-Zurücksetzen: eilig (jemand wartet), aber anspruchslos und Service-Desk-Routine → delegieren.\n• 2.300 alte Mails ohne Aufbewahrungspflicht: weder eilig noch folgenreich → ersatzlos entfallen.\nMerke: Die Kunst liegt im Feld „wichtig, nicht dringend“ – wer dort nichts einplant, verbringt den Tag dauerhaft im Feuerlösch-Modus.",
     "verweis": "Modul 01, Abschnitt 1.2 – Projektmanagement – Aufgabenpriorisierung nach dem Eisenhower-Prinzip"
   },
   {

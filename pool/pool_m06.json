@@ -253,8 +253,8 @@
       "Normal ist für unkritische Systeme wie Standard-PCs.",
       "Alle kritischen Systeme erfordern eine Einstufung."
     ],
-    "erklaerungKurz": "Produktionssteuerungssysteme sind existenzbedrohend bei Ausfall → Kategorie 'Sehr hoch' nach BSI-Grundschutz.",
-    "erklaerungLang": "Ein Produktionssteuerungssystem fällt eindeutig in die Kategorie 'Sehr hoch'.\n• Der BSI IT-Grundschutz unterscheidet drei Schutzbedarf-Kategorien (BSI = Bundesamt für Sicherheit in der Informationstechnik; IT = Informationstechnik).\n• Normal: überschaubare Schäden.\n• Hoch: beträchtliche wirtschaftliche Schäden oder Reputationsschäden.\n• Sehr hoch: existenzbedrohende, katastrophale Schäden.\n• Produktionssteuerungssysteme sind kritisch: Ein Ausfall führt zu Produktionsstillstand, wirtschaftlichen Verlusten und möglicherweise zur Insolvenz.\nMerke: Wenn ein Ausfall die Existenz bedroht, ist die Kategorie 'Sehr hoch'.",
+    "erklaerungKurz": "Produktionssteuerungssysteme sind existenzbedrohend bei Ausfall → Kategorie „Sehr hoch“ nach BSI-Grundschutz.",
+    "erklaerungLang": "Ein Produktionssteuerungssystem fällt eindeutig in die Kategorie „Sehr hoch“.\n• Der BSI IT-Grundschutz unterscheidet drei Schutzbedarf-Kategorien (BSI = Bundesamt für Sicherheit in der Informationstechnik; IT = Informationstechnik).\n• Normal: überschaubare Schäden.\n• Hoch: beträchtliche wirtschaftliche Schäden oder Reputationsschäden.\n• Sehr hoch: existenzbedrohende, katastrophale Schäden.\n• Produktionssteuerungssysteme sind kritisch: Ein Ausfall führt zu Produktionsstillstand, wirtschaftlichen Verlusten und möglicherweise zur Insolvenz.\nMerke: Wenn ein Ausfall die Existenz bedroht, ist die Kategorie „Sehr hoch“.",
     "verweis": "Modul 06, Abschnitt 6.2 Schutzbedarfskategorien"
   },
   {
@@ -352,7 +352,7 @@
       "Verschlüsselung schützt Vertraulichkeit, nicht Zugriff."
     ],
     "erklaerungKurz": "Zugriffskontrolle (Authorization) bestimmt, welche Daten ein bereits angemeldeter Nutzer verwenden darf. Die Zugangskontrolle wäre der Login selbst.",
-    "erklaerungLang": "Der Login gelingt (Zugangskontrolle), die Dateien bleiben gesperrt – hier greift die Zugriffskontrolle.\n• Zugangskontrolle (Access Control) beantwortet: 'Wer kommt zum System?' – z. B. Login mit Passwort oder Gebäudezutritt.\n• Zugriffskontrolle (Authorization) beantwortet: 'Wer darf welche Daten sehen und nutzen?'\n• In diesem Szenario ist der Login erfolgreich, die Zugangskontrolle also bestanden.\n• Die Dateiberechtigungen – also die Zugriffskontrolle – verhindern jedoch den Zugriff auf die Personaldaten.\nMerke: Umgesetzt wird das z. B. über ACL (Access Control List, Zugriffssteuerungsliste) oder RBAC (Role-Based Access Control, rollenbasierte Zugriffskontrolle).",
+    "erklaerungLang": "Der Login gelingt (Zugangskontrolle), die Dateien bleiben gesperrt – hier greift die Zugriffskontrolle.\n• Zugangskontrolle (Access Control) beantwortet: „Wer kommt zum System?“ – z. B. Login mit Passwort oder Gebäudezutritt.\n• Zugriffskontrolle (Authorization) beantwortet: „Wer darf welche Daten sehen und nutzen?“\n• In diesem Szenario ist der Login erfolgreich, die Zugangskontrolle also bestanden.\n• Die Dateiberechtigungen – also die Zugriffskontrolle – verhindern jedoch den Zugriff auf die Personaldaten.\nMerke: Umgesetzt wird das z. B. über ACL (Access Control List, Zugriffssteuerungsliste) oder RBAC (Role-Based Access Control, rollenbasierte Zugriffskontrolle).",
     "verweis": "Modul 06, Abschnitt 6.4 Zugangs- vs. Zugriffskontrolle"
   },
   {
@@ -430,7 +430,7 @@
       "Unternehmen muss eine Datenpanne binnen 72 Stunden der Aufsichtsbehörde melden"
     ],
     "erklaerungKurz": "DSGVO räumt Betroffenen fünf Kernrechte ein: Auskunft, Berichtigung, Löschung, Datenübertragbarkeit, Widerspruch.",
-    "erklaerungLang": "Die DSGVO (Art. 12-22) definiert Rechte für Personen, deren Daten verarbeitet werden (DSGVO = Datenschutz-Grundverordnung).\n• Auskunftspflicht: das Recht zu erfahren, was über einen gespeichert ist, z. B. Kundendaten bei einem Online-Shop.\n• Berichtigung: das Recht, falsche Angaben zu korrigieren.\n• Löschung: das 'Recht auf Vergessenwerden'.\n• Datenübertragbarkeit: Daten exportieren und zu einem anderen Anbieter wechseln, z. B. eine E-Mail-Adress-Liste.\n• Widerspruch: sich gegen bestimmte Nutzungen wehren, z. B. gegen Marketing-Emails.\nMerke: Diese Rechte sind zentral für Datenschutz und Transparenz.",
+    "erklaerungLang": "Die DSGVO (Art. 12-22) definiert Rechte für Personen, deren Daten verarbeitet werden (DSGVO = Datenschutz-Grundverordnung).\n• Auskunftspflicht: das Recht zu erfahren, was über einen gespeichert ist, z. B. Kundendaten bei einem Online-Shop.\n• Berichtigung: das Recht, falsche Angaben zu korrigieren.\n• Löschung: das „Recht auf Vergessenwerden“.\n• Datenübertragbarkeit: Daten exportieren und zu einem anderen Anbieter wechseln, z. B. eine E-Mail-Adress-Liste.\n• Widerspruch: sich gegen bestimmte Nutzungen wehren, z. B. gegen Marketing-Emails.\nMerke: Diese Rechte sind zentral für Datenschutz und Transparenz.",
     "verweis": "Modul 06, Abschnitt 6.1 Rechte der Betroffenen DSGVO",
     "frage": "Ordnen Sie die DSGVO-Betroffenenrechte der passenden Beschreibung zu."
   },
@@ -3213,7 +3213,7 @@
       "Authentizität prüft die Echtheit der Quelle, erkennt aber Änderungen im Nachgang nicht."
     ],
     "erklaerungKurz": "Manipulation von Daten während der Übertragung verletzt Integrität. Maßnahme: digitale Signatur oder Hashwert-Prüfung.",
-    "erklaerungLang": "Wird der Zahlbetrag unterwegs manipuliert, ist die Integrität verletzt.\n• Integrität stellt sicher, dass Daten vollständig und unverändert bleiben.\n• Verhindern lässt sich das mit Hashwerten (SHA-256), digitalen Signaturen oder einem MAC (SHA = Secure Hash Algorithm; MAC = Message Authentication Code, Nachrichten-Authentifizierungscode).\n• Im realen Szenario würde der Empfänger bemerken, dass Hashwert und Signatur nicht übereinstimmen.\n• Er würde die geänderte Rechnung dann ablehnen.\nMerke: Integrität heißt nicht „geheim\", sondern „unverfälscht\".",
+    "erklaerungLang": "Wird der Zahlbetrag unterwegs manipuliert, ist die Integrität verletzt.\n• Integrität stellt sicher, dass Daten vollständig und unverändert bleiben.\n• Verhindern lässt sich das mit Hashwerten (SHA-256), digitalen Signaturen oder einem MAC (SHA = Secure Hash Algorithm; MAC = Message Authentication Code, Nachrichten-Authentifizierungscode).\n• Im realen Szenario würde der Empfänger bemerken, dass Hashwert und Signatur nicht übereinstimmen.\n• Er würde die geänderte Rechnung dann ablehnen.\nMerke: Integrität heißt nicht „geheim“, sondern „unverfälscht“.",
     "verweis": "Modul 06, Abschnitt 6.1 und 6.4 – CIA-Schutzziele, Hashwerte und digitale Signaturen"
   },
   {
@@ -3306,10 +3306,10 @@
     "schwierigkeit": 4,
     "frage": "Auf einem Server der Wiedenbrück Rechenzentrum AG laufen 30 Anwendungen mit normalem Schutzbedarf (z. B. Office, E-Mail, Dateifreigabe). Wie wirkt sich dies auf den Gesamtschutzbedarf des Servers aus?",
     "optionen": [
-      "Kumulationseffekt: Der Gesamtschutzbedarf kann auf 'Hoch' ansteigen",
+      "Kumulationseffekt: Der Gesamtschutzbedarf kann auf „Hoch“ ansteigen",
       "Maximumprinzip: Der höchste Einzelbedarf bestimmt den Gesamtbedarf",
       "Verteilungseffekt: Der Schutzbedarf sinkt, weil sich die Last verteilt",
-      "Jede Anwendung bleibt bei 'Normal'; der Server erbt keinen höheren Bedarf"
+      "Jede Anwendung bleibt bei „Normal“; der Server erbt keinen höheren Bedarf"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -3367,7 +3367,7 @@
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Nennen Sie 3 Erkennungsmerkmale einer typischen Phishing-Mail und erklären Sie kurz, warum jedes ein Warnsignal ist.",
-    "musterloesung": "(1) Absender-E-Mail wirkt ähnlich, ist aber nicht identisch (z. B. chef@aschhorn.de vs. chef@aschhom.de): Angreifer fälschen Adressen leicht ab. (2) Dringende Aufforderung ('Bitte sofort antworten!', 'Ihr Konto wird gesperrt'): Social Engineering erzeugt Handlungsdruck und zerstört rationales Denken. (3) Verdächtige Links oder Dateianhänge mit unerwarteten Dateitypen (.zip, .exe): Malware-Installation möglich. (4) Grammatikfehler und komische Satzstellung (bes. bei gefälschten Bank-E-Mails): Oft schlechte Übersetzung oder Automatismus. (5) Generische Anrede ('Sehr geehrter Kunde' statt Name): Echte Mails von der Bank enthalten Personalisierung.",
+    "musterloesung": "(1) Absender-E-Mail wirkt ähnlich, ist aber nicht identisch (z. B. chef@aschhorn.de vs. chef@aschhom.de): Angreifer fälschen Adressen leicht ab. (2) Dringende Aufforderung („Bitte sofort antworten!“, „Ihr Konto wird gesperrt“): Social Engineering erzeugt Handlungsdruck und zerstört rationales Denken. (3) Verdächtige Links oder Dateianhänge mit unerwarteten Dateitypen (.zip, .exe): Malware-Installation möglich. (4) Grammatikfehler und komische Satzstellung (bes. bei gefälschten Bank-E-Mails): Oft schlechte Übersetzung oder Automatismus. (5) Generische Anrede („Sehr geehrter Kunde“ statt Name): Echte Mails von der Bank enthalten Personalisierung.",
     "erklaerungKurz": "Phishing-Merkmale: falsche Absender, Dringlichkeit, verdächtige Links/Anhänge, Fehler, generische Anrede.",
     "erklaerungLang": "Phishing ist eine häufige Angriffsform, die nur mit Benutzer-Bewusstsein zu stoppen ist.\n• Organisationen sollten Awareness-Trainings durchführen.\n• Sie sollten auch interne Phishing-Simulationen starten.\n• Die Erkennungsmerkmale sind gute Indikatoren, aber kein 100%iger Schutz.\nMerke: Technische Maßnahmen wie E-Mail-Filter und Zwei-Faktor-Authentifizierung ergänzen das Training.",
     "verweis": "Modul 06, Abschnitt 6.1 – Eine Phishing-Mail erkennen",
@@ -3414,7 +3414,7 @@
     "schwierigkeit": 2,
     "frage": "Welches der folgenden Datenelemente ist nach DSGVO KEIN personenbezogenes Datum?",
     "optionen": [
-      "Eine anonymisierte Statistik: '5 Kunden kauften Produkt X zwischen Januar und März'",
+      "Eine anonymisierte Statistik: „5 Kunden kauften Produkt X zwischen Januar und März“",
       "Die IP-Adresse, unter der ein Nutzer eine Webseite aufruft, zusammen mit dem Zeitstempel",
       "Das amtliche Kennzeichen eines Kraftfahrzeugs, das auf dem Firmenparkplatz steht",
       "Eine dienstliche E-Mail-Adresse in der Form max.mueller@firma.de mit Vor- und Nachname"
@@ -3427,7 +3427,7 @@
       "E-Mail-Adresse ist ein direktes Identifikationsmittel."
     ],
     "erklaerungKurz": "Anonymisierte Daten (echte Anonymisierung) sind NICHT personenbezogen, da kein Personenbezug mehr herzustellen ist.",
-    "erklaerungLang": "Ein echt anonymisierter statistischer Bericht ist kein personenbezogenes Datum.\n• Nach Art. 4 DSGVO sind personenbezogene Daten 'Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person beziehen' (DSGVO = Datenschutz-Grundverordnung).\n• Dazu zählen Name, Adresse, IP-Adresse, Cookie-IDs und Kfz-Kennzeichen (IP = Internet Protocol).\n• Echte Anonymisierung entfernt den Personenbezug endgültig und irreversibel.\n• Ein statistischer Bericht wie '5 Kunden kauften Produkt X zwischen Januar und März' ohne jegliche Identifizierbarkeit ist deshalb nicht personenbezogen.\nMerke: Pseudonymisierung ist NICHT Anonymisierung – mit dem Schlüssel ist die Person wieder identifizierbar.",
+    "erklaerungLang": "Ein echt anonymisierter statistischer Bericht ist kein personenbezogenes Datum.\n• Nach Art. 4 DSGVO sind personenbezogene Daten „Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person beziehen“ (DSGVO = Datenschutz-Grundverordnung).\n• Dazu zählen Name, Adresse, IP-Adresse, Cookie-IDs und Kfz-Kennzeichen (IP = Internet Protocol).\n• Echte Anonymisierung entfernt den Personenbezug endgültig und irreversibel.\n• Ein statistischer Bericht wie „5 Kunden kauften Produkt X zwischen Januar und März“ ohne jegliche Identifizierbarkeit ist deshalb nicht personenbezogen.\nMerke: Pseudonymisierung ist NICHT Anonymisierung – mit dem Schlüssel ist die Person wieder identifizierbar.",
     "verweis": "Modul 06, Abschnitt 6.1 Personenbezogene Daten und Anonymisierung"
   },
   {
@@ -3573,7 +3573,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Zertifizierungsstelle (Certificate Authority, CA)",
-    "musterloesung": "Eine Zertifizierungsstelle (CA) ist eine vertrauenswürdige Stelle, die digitale Zertifikate ausstellt und verwaltet. Ein Zertifikat ist ein digitales Dokument, das eine öffentlich verfügbare Identität (z. B. www.example.com oder Jan Müller) mit einem öffentlichen Schlüssel verknüpft und durch die CA digital signiert ist. Das Zertifikat versichert: 'Der öffentliche Schlüssel gehört wirklich zu example.com' oder 'Diese Person heißt wirklich Jan Müller'. Dies ist Grundlage für Vertrauen im Internet. Beispiel: Ihr Browser prüft das SSL/TLS-Zertifikat einer Website gegen die Zertifikate bekannter CAs (DigiCert, Let's Encrypt, Sectigo). Ist das Zertifikat gültig und von einer bekannten CA signiert, baut der Browser die Verbindung ohne Warnung auf; die Details zeigt er über das Symbol links in der Adressleiste. Ein grünes Schloss gibt es dort nicht mehr – Chrome hat das Schloss-Symbol 2023 durch ein Einstellungs-Icon ersetzt, weil es Vertrauenswürdigkeit suggerierte.",
+    "musterloesung": "Eine Zertifizierungsstelle (CA) ist eine vertrauenswürdige Stelle, die digitale Zertifikate ausstellt und verwaltet. Ein Zertifikat ist ein digitales Dokument, das eine öffentlich verfügbare Identität (z. B. www.example.com oder Jan Müller) mit einem öffentlichen Schlüssel verknüpft und durch die CA digital signiert ist. Das Zertifikat versichert: „Der öffentliche Schlüssel gehört wirklich zu example.com“ oder „Diese Person heißt wirklich Jan Müller“. Dies ist Grundlage für Vertrauen im Internet. Beispiel: Ihr Browser prüft das SSL/TLS-Zertifikat einer Website gegen die Zertifikate bekannter CAs (DigiCert, Let's Encrypt, Sectigo). Ist das Zertifikat gültig und von einer bekannten CA signiert, baut der Browser die Verbindung ohne Warnung auf; die Details zeigt er über das Symbol links in der Adressleiste. Ein grünes Schloss gibt es dort nicht mehr – Chrome hat das Schloss-Symbol 2023 durch ein Einstellungs-Icon ersetzt, weil es Vertrauenswürdigkeit suggerierte.",
     "erklaerungKurz": "CA verifiziert Identitäten und signiert digitale Zertifikate, um Authentizität und Vertrauen zu schaffen.",
     "erklaerungLang": "Eine CA (Certificate Authority, Zertifizierungsstelle) ist zentral für das Vertrauen in digitale Kommunikation.\n• Sie prüft zuerst die Identität, z. B. über einen Eigentumsnachweis für eine Domain.\n• Dann stellt sie das Zertifikat aus und signiert es mit ihrem privaten CA-Schlüssel.\n• Schließlich veröffentlicht sie das Zertifikat in öffentlichen Verzeichnissen.\n• Wer den öffentlichen Schlüssel der CA kennt, kann das Zertifikat prüfen und dessen Authentizität verifizieren.\n• Root-CAs sind sehr vertrauenswürdige Organisationen (z. B. Deutsche Telekom, DigiCert), deren Zertifikate bereits in Betriebssystemen eingebettet sind.\nMerke: Das ist die Grundlage der Public Key Infrastructure (PKI).",
     "verweis": "Modul 06, Abschnitt 6.4 Zertifikate und Public Key Infrastructure",
@@ -3665,7 +3665,7 @@
         "Schwachstellen schließen"
       ],
       [
-        "Benutzerrechte nach Prinzip 'Least Privilege' vergeben",
+        "Benutzerrechte nach Prinzip „Least Privilege“ vergeben",
         "Schaden durch Kompromittierung minimieren"
       ],
       [
@@ -3694,7 +3694,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Was bedeutet das Firewall-Prinzip 'Deny by Default' (Ablehnung nach Standard)?",
+    "frage": "Was bedeutet das Firewall-Prinzip „Deny by Default“ (Ablehnung nach Standard)?",
     "optionen": [
       "Alle Verbindungen werden standardmäßig blockiert; nur explizit erlaubte Verbindungen werden durchgelassen",
       "Alle Verbindungen werden standardmäßig erlaubt; nur die ausdrücklich als gefährlich benannten werden blockiert",
@@ -3704,12 +3704,12 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Das ist das unsichere 'Blacklist'-Modell (Allow by Default): Geblockt wird nur, was ausdrücklich als gefährlich benannt ist - und diese Liste ist immer unvollständig.",
-      "Das ist unpräzise; 'Deny by Default' ist eine klare Regel, nicht ein Sicherheits-Audit.",
+      "Das ist das unsichere „Blacklist“-Modell (Allow by Default): Geblockt wird nur, was ausdrücklich als gefährlich benannt ist - und diese Liste ist immer unvollständig.",
+      "Das ist unpräzise; „Deny by Default“ ist eine klare Regel, nicht ein Sicherheits-Audit.",
       "Eine Firewall sollte nie standardmäßig deaktiviert sein."
     ],
     "erklaerungKurz": "Deny by Default: Firewall blockiert alles per Standard, nur explizit Erlaubtes wird durchgelassen. Dies ist das sicherere Modell.",
-    "erklaerungLang": "'Deny by Default' heißt: Alles ist blockiert, bis eine Regel es ausdrücklich erlaubt.\n• Statt eine lange Liste von Angriffsmustern zu führen – die immer unvollständig ist –, wird es umgekehrt gemacht.\n• Alle Verbindungen sind blockiert, bis eine Sicherheitsrichtlinie sie explizit erlaubt.\n• Beispiel: Ein Webbrowser darf HTTP/HTTPS (Ports 80, 443), ein P2P-Torrent-Programm wird komplett blockiert (P2P = Peer-to-Peer, direkte Verbindung zwischen Rechnern).\n• Das reduziert das Risiko, da unbekannte oder neue Angriffsvektoren standardmäßig blockiert sind.\nMerke: Eine gute Firewall-Policy kombiniert Eingangsregeln (Inbound) und Ausgangsregeln (Outbound) mit dem Deny-by-Default-Ansatz.",
+    "erklaerungLang": "„Deny by Default“ heißt: Alles ist blockiert, bis eine Regel es ausdrücklich erlaubt.\n• Statt eine lange Liste von Angriffsmustern zu führen – die immer unvollständig ist –, wird es umgekehrt gemacht.\n• Alle Verbindungen sind blockiert, bis eine Sicherheitsrichtlinie sie explizit erlaubt.\n• Beispiel: Ein Webbrowser darf HTTP/HTTPS (Ports 80, 443), ein P2P-Torrent-Programm wird komplett blockiert (P2P = Peer-to-Peer, direkte Verbindung zwischen Rechnern).\n• Das reduziert das Risiko, da unbekannte oder neue Angriffsvektoren standardmäßig blockiert sind.\nMerke: Eine gute Firewall-Policy kombiniert Eingangsregeln (Inbound) und Ausgangsregeln (Outbound) mit dem Deny-by-Default-Ansatz.",
     "verweis": "Modul 06, Abschnitt 6.4 Personal Firewall konfigurieren"
   },
   {
@@ -3929,7 +3929,7 @@
       "Angreifer gibt sich am Telefon als IT-Support aus und erfragt das Passwort"
     ],
     "erklaerungKurz": "Unterscheidung von Social-Engineering-Angriffsarten: Phishing ist massenhaft; Spear-Phishing gezielt; CEO-Fraud geschäftlich; Shoulder-Surfing/Tailgating sind physisch.",
-    "erklaerungLang": "Social-Engineering-Angriffe zählen zu den Top-3-Sicherheitsrisiken, weil sie Psychologie statt Technik nutzen.\n• Phishing ist der häufigste Angriffsvektor – Massen-E-Mails mit falschen Absendern oder gefälschten Webseiten. Der Angreifer hofft, dass eine kleine Quote anbeißt.\n• Spear-Phishing ist persönlicher: Der Angreifer recherchiert das Opfer (Name, Rolle, Projekte) und baut eine besonders glaubwürdige E-Mail ('Lieber Max, bitte prüfe diesen Kundenvertrag für das Projekt XYZ').\n• CEO-Fraud ist ein Spezialfall von Spear-Phishing: Der Angreifer gibt sich als Chef aus und fordert dringend Geld oder Daten (CEO = Chief Executive Officer). Das ist oft erfolgreich, weil Mitarbeiter die Dringlichkeit nicht hinterfragen.\n• Shoulder Surfing und Tailgating sind physische Low-Tech-Angriffe, aber effektiv: Jemand sitzt neben dir im Café und liest mit, welche PIN du eingibst, oder folgt dir in eine gesicherte Zone (PIN = Personal Identification Number).\nMerke: Abwehr sind Awareness-Training, Mehrfaktor-Authentifizierung und physische Kontrollen.",
+    "erklaerungLang": "Social-Engineering-Angriffe zählen zu den Top-3-Sicherheitsrisiken, weil sie Psychologie statt Technik nutzen.\n• Phishing ist der häufigste Angriffsvektor – Massen-E-Mails mit falschen Absendern oder gefälschten Webseiten. Der Angreifer hofft, dass eine kleine Quote anbeißt.\n• Spear-Phishing ist persönlicher: Der Angreifer recherchiert das Opfer (Name, Rolle, Projekte) und baut eine besonders glaubwürdige E-Mail („Lieber Max, bitte prüfe diesen Kundenvertrag für das Projekt XYZ“).\n• CEO-Fraud ist ein Spezialfall von Spear-Phishing: Der Angreifer gibt sich als Chef aus und fordert dringend Geld oder Daten (CEO = Chief Executive Officer). Das ist oft erfolgreich, weil Mitarbeiter die Dringlichkeit nicht hinterfragen.\n• Shoulder Surfing und Tailgating sind physische Low-Tech-Angriffe, aber effektiv: Jemand sitzt neben dir im Café und liest mit, welche PIN du eingibst, oder folgt dir in eine gesicherte Zone (PIN = Personal Identification Number).\nMerke: Abwehr sind Awareness-Training, Mehrfaktor-Authentifizierung und physische Kontrollen.",
     "verweis": "Modul 06, Abschnitt 6.1 — Social Engineering und Phishing-Angriffe"
   },
   {
@@ -3946,9 +3946,9 @@
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Social Engineering",
-    "musterloesung": "Social Engineering ist eine Angriffsmethode der IT-Sicherheit, die menschliche Psychologie und Manipulation nutzt, um Geheimnisse zu erhalten oder unbefugte Zugriffe zu ermöglichen — anstatt technische Schwachstellen auszunutzen. Der Angreifer nutzt Techniken wie: (1) Vortäuschung von Autorität ('Ich bin der IT-Support, bitte gib mir dein Passwort'); (2) Erzeugen von Dringlichkeit ('Dein Konto wird in 1 Stunde gesperrt'); (3) Ausnutzen von Vertrauen ('Ich bin dein Kollege vom Projekt XYZ'); (4) Neugier/Ködern ('Du hast gewonnen! Klick hier'); (5) Angst ('Dein Computer ist infiziert!'); (6) Dankbarkeit ('Ich helfe dir gratis, gib mir nur...'). Beispiele: Phishing-E-Mails, Pretexting (Lügen-Szenario), Baiting (USB-Stick mit Malware am Parkplatz), Tailgating (Hinterher-Schleichen). Social Engineering ist nicht technisch, sondern psychologisch — daher ist Mitarbeiter-Awareness-Training die Hauptverteidigung.",
+    "musterloesung": "Social Engineering ist eine Angriffsmethode der IT-Sicherheit, die menschliche Psychologie und Manipulation nutzt, um Geheimnisse zu erhalten oder unbefugte Zugriffe zu ermöglichen — anstatt technische Schwachstellen auszunutzen. Der Angreifer nutzt Techniken wie: (1) Vortäuschung von Autorität („Ich bin der IT-Support, bitte gib mir dein Passwort“); (2) Erzeugen von Dringlichkeit („Dein Konto wird in 1 Stunde gesperrt“); (3) Ausnutzen von Vertrauen („Ich bin dein Kollege vom Projekt XYZ“); (4) Neugier/Ködern („Du hast gewonnen! Klick hier“); (5) Angst („Dein Computer ist infiziert!“); (6) Dankbarkeit („Ich helfe dir gratis, gib mir nur...“). Beispiele: Phishing-E-Mails, Pretexting (Lügen-Szenario), Baiting (USB-Stick mit Malware am Parkplatz), Tailgating (Hinterher-Schleichen). Social Engineering ist nicht technisch, sondern psychologisch — daher ist Mitarbeiter-Awareness-Training die Hauptverteidigung.",
     "erklaerungKurz": "Social Engineering: Manipulation von Menschen zur Sicherheitsverletzung durch psychologische Tricks statt technische Exploits.",
-    "erklaerungLang": "Social Engineering ist einer der erfolgreichsten Angriffsvektoren, weil Menschen die schwächste Stelle sind.\n• Der weitaus größte Teil erfolgreicher Angriffe beginnt nicht mit einer technischen Lücke, sondern mit einem Menschen: Der Verizon Data Breach Investigations Report führt seit Jahren rund zwei Drittel aller Vorfälle auf den Faktor Mensch zurück.\n• Technische Sicherheit ist umsonst, wenn ein Mitarbeiter aus Gutgläubigkeit sein Passwort an einen Fake-Support gibt.\n• Abwehr 1 – Awareness-Training: Mitarbeiter lernen, verdächtige E-Mails und Anrufe zu erkennen.\n• Abwehr 2 – Zwei-Faktor-Authentifizierung: Selbst wenn das Passwort gestohlen ist, kommt der Angreifer ohne 2FA nicht rein.\n• Abwehr 3 – klare Regeln: 'IT-Support wird niemals Passwörter fragen' (IT = Informationstechnik).\n• Abwehr 4 – Melden-Kultur: Mitarbeiter trauen sich, verdächtige E-Mails dem IT-Team zu melden.\nMerke: Regelmäßiges Phishing-Simulations-Training ist sehr wirksam – wer auf Trainings-Phishing anbeißt, erhält zusätzliche Schulung.",
+    "erklaerungLang": "Social Engineering ist einer der erfolgreichsten Angriffsvektoren, weil Menschen die schwächste Stelle sind.\n• Der weitaus größte Teil erfolgreicher Angriffe beginnt nicht mit einer technischen Lücke, sondern mit einem Menschen: Der Verizon Data Breach Investigations Report führt seit Jahren rund zwei Drittel aller Vorfälle auf den Faktor Mensch zurück.\n• Technische Sicherheit ist umsonst, wenn ein Mitarbeiter aus Gutgläubigkeit sein Passwort an einen Fake-Support gibt.\n• Abwehr 1 – Awareness-Training: Mitarbeiter lernen, verdächtige E-Mails und Anrufe zu erkennen.\n• Abwehr 2 – Zwei-Faktor-Authentifizierung: Selbst wenn das Passwort gestohlen ist, kommt der Angreifer ohne 2FA nicht rein.\n• Abwehr 3 – klare Regeln: „IT-Support wird niemals Passwörter fragen“ (IT = Informationstechnik).\n• Abwehr 4 – Melden-Kultur: Mitarbeiter trauen sich, verdächtige E-Mails dem IT-Team zu melden.\nMerke: Regelmäßiges Phishing-Simulations-Training ist sehr wirksam – wer auf Trainings-Phishing anbeißt, erhält zusätzliche Schulung.",
     "verweis": "Modul 06, Abschnitt 6.1 — Social Engineering und Awareness-Training",
     "schluesselbegriffe": {
       "pflicht": [
@@ -3990,9 +3990,9 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Warum verlangt Artikel 32 DSGVO 'angemessene' technische und organisatorische Maßnahmen, statt eine feste Liste vorzuschreiben?",
+    "frage": "Warum verlangt Artikel 32 DSGVO „angemessene“ technische und organisatorische Maßnahmen, statt eine feste Liste vorzuschreiben?",
     "optionen": [
-      "Weil der Schutzbedarf je nach Datenart und Geschäftskontext unterschiedlich ist. 'Angemessenheit' ist risikobasiert: Die Maßnahmen müssen zum Schutzbedarf und zur Betriebsgröße passen. Stand der Technik und Kosten spielen eine Rolle.",
+      "Weil der Schutzbedarf je nach Datenart und Geschäftskontext unterschiedlich ist. „Angemessenheit“ ist risikobasiert: Die Maßnahmen müssen zum Schutzbedarf und zur Betriebsgröße passen. Stand der Technik und Kosten spielen eine Rolle.",
       "Weil den Aufsichtsbehörden die Mittel fehlen, eine verbindliche Maßnahmenliste zu pflegen und deren Einhaltung bei jedem einzelnen Unternehmen nachzuhalten; die Verordnung überlässt die Auswahl der Maßnahmen deshalb ausdrücklich dem Markt und den Herstellern.",
       "Weil ohnehin alle Unternehmen dieselben Maßnahmen ergreifen müssen und eine Aufzählung deshalb überflüssig wäre; die Angemessenheit ergibt sich von selbst.",
       "Weil technische Maßnahmen erfahrungsgemäß wirkungslos bleiben und allein organisatorische Regeln über das Schutzniveau eines Unternehmens entscheiden."
@@ -4004,8 +4004,8 @@
       "Unterschiedliche Unternehmen haben unterschiedliche Risikolagen — gleiche Maßnahmen sind nicht gerecht.",
       "Technische Maßnahmen sind zentral (Verschlüsselung, Härtung); organisatorische Maßnahmen allein reichen nicht."
     ],
-    "erklaerungKurz": "Art. 32 DSGVO: 'Angemessenheit' bedeutet Risikobasierung. Ein Startup mit 10 Mitarbeitern kann nicht dieselben Maßnahmen wie eine Bank durchführen — aber beide müssen proportional schützen.",
-    "erklaerungLang": "„Angemessen\" heißt: Die Maßnahme muss zum Risiko passen – eine feste Liste könnte das nicht leisten.\n• Art. 32 Abs. 1 DSGVO ist bewusst flexibel geschrieben: 'Unter Berücksichtigung des Stands der Technik, der Implementierungskosten und der Art, des Umfangs, der Umstände und der Zwecke der Verarbeitung sowie der unterschiedlichen Eintrittswahrscheinlichkeit und Schwere des Risikos für die Rechte und Freiheiten natürlicher Personen treffen der Verantwortliche und der Auftragsverarbeiter geeignete technische und organisatorische Maßnahmen, um ein dem Risiko angemessenes Schutzniveau zu gewährleisten.' (DSGVO = Datenschutz-Grundverordnung)\n• Risikobasiert: Eine Krankenhaus-IT mit Patientendaten braucht andere Maßnahmen als ein Einzelhandels-Geschäft (IT = Informationstechnik).\n• Kostenbetrachtung: Ein KMU muss keine Cloud-Infrastruktur mit redundanten Datacentern haben (KMU = kleines oder mittleres Unternehmen).\n• Stand der Technik: Maßnahmen müssen aktuell sein, nicht beliebig veraltet.\n• Kontext: Remote-Arbeit erfordert VPN und Verschlüsselung, Büroarbeit braucht physische Zutrittskontrolle (VPN = Virtual Private Network).\nMerke: Die Aufsichtsbehörde prüft „War die Maßnahme unter den Umständen angemessen?\" – nicht „War sie auf dieser exakten Checkliste?\"",
+    "erklaerungKurz": "Art. 32 DSGVO: „Angemessenheit“ bedeutet Risikobasierung. Ein Startup mit 10 Mitarbeitern kann nicht dieselben Maßnahmen wie eine Bank durchführen — aber beide müssen proportional schützen.",
+    "erklaerungLang": "„Angemessen“ heißt: Die Maßnahme muss zum Risiko passen – eine feste Liste könnte das nicht leisten.\n• Art. 32 Abs. 1 DSGVO ist bewusst flexibel geschrieben: „Unter Berücksichtigung des Stands der Technik, der Implementierungskosten und der Art, des Umfangs, der Umstände und der Zwecke der Verarbeitung sowie der unterschiedlichen Eintrittswahrscheinlichkeit und Schwere des Risikos für die Rechte und Freiheiten natürlicher Personen treffen der Verantwortliche und der Auftragsverarbeiter geeignete technische und organisatorische Maßnahmen, um ein dem Risiko angemessenes Schutzniveau zu gewährleisten.“ (DSGVO = Datenschutz-Grundverordnung)\n• Risikobasiert: Eine Krankenhaus-IT mit Patientendaten braucht andere Maßnahmen als ein Einzelhandels-Geschäft (IT = Informationstechnik).\n• Kostenbetrachtung: Ein KMU muss keine Cloud-Infrastruktur mit redundanten Datacentern haben (KMU = kleines oder mittleres Unternehmen).\n• Stand der Technik: Maßnahmen müssen aktuell sein, nicht beliebig veraltet.\n• Kontext: Remote-Arbeit erfordert VPN und Verschlüsselung, Büroarbeit braucht physische Zutrittskontrolle (VPN = Virtual Private Network).\nMerke: Die Aufsichtsbehörde prüft „War die Maßnahme unter den Umständen angemessen?“ – nicht „War sie auf dieser exakten Checkliste?“",
     "verweis": "Modul 06, Abschnitt 6.1 — DSGVO Art. 32 und TOM-Angemessenheit"
   },
   {
@@ -4083,7 +4083,7 @@
       "Biometrie ist gut, aber ein praktischer Schutz ist Passwort-Manager + 2FA heute sofort umsetzbar."
     ],
     "erklaerungKurz": "Credential-Stuffing: Ein gestohlenes Passwort ermöglicht Zugriff auf ALLE Dienste → kritisches Risiko. Prävention: Passwort-Manager (z. B. Bitwarden, 1Password) + 2FA.",
-    "erklaerungLang": "Credential-Stuffing nutzt ein geleaktes Passwort automatisiert bei allen anderen Diensten.\n• Ist ein Passwort bekannt, prüft der Angreifer automatisiert, ob es bei Gmail, LinkedIn, PayPal, Banking usw. funktioniert.\n• Es funktioniert überall dort, wo Nutzer dasselbe Passwort wiederverwenden.\n• Im Beispiel kompromittiert das Leak die E-Mail (Zugriff auf Resetmails für alle anderen Services), die Bank (Geldtransfer) und die Cloud (Zugriff auf sensible Unternehmensdaten).\n• Lösung 1 – Passwort-Manager: Eindeutige Passwörter für jeden Service kann sich niemand von Hand merken. Ein Passwort-Manager (Bitwarden, 1Password, KeePass) generiert und speichert starke, eindeutige Passwörter; der Nutzer merkt sich nur 1 starkes Masterpasswort.\n• Lösung 2 – Zwei-Faktor-Authentifizierung (2FA): Auch ein gestohlenes Passwort nützt dem Angreifer ohne den zweiten Faktor nichts, z.B. ohne die Authenticator-App.\n• Lösung 3 – Breach-Monitoring: Tools wie 'Have I Been Pwned' benachrichtigen, wenn eine E-Mail in einem Leak ist.\nMerke: Eine Kombination aus Passwort-Manager und 2FA ist heute der Standard-Schutz.",
+    "erklaerungLang": "Credential-Stuffing nutzt ein geleaktes Passwort automatisiert bei allen anderen Diensten.\n• Ist ein Passwort bekannt, prüft der Angreifer automatisiert, ob es bei Gmail, LinkedIn, PayPal, Banking usw. funktioniert.\n• Es funktioniert überall dort, wo Nutzer dasselbe Passwort wiederverwenden.\n• Im Beispiel kompromittiert das Leak die E-Mail (Zugriff auf Resetmails für alle anderen Services), die Bank (Geldtransfer) und die Cloud (Zugriff auf sensible Unternehmensdaten).\n• Lösung 1 – Passwort-Manager: Eindeutige Passwörter für jeden Service kann sich niemand von Hand merken. Ein Passwort-Manager (Bitwarden, 1Password, KeePass) generiert und speichert starke, eindeutige Passwörter; der Nutzer merkt sich nur 1 starkes Masterpasswort.\n• Lösung 2 – Zwei-Faktor-Authentifizierung (2FA): Auch ein gestohlenes Passwort nützt dem Angreifer ohne den zweiten Faktor nichts, z.B. ohne die Authenticator-App.\n• Lösung 3 – Breach-Monitoring: Tools wie „Have I Been Pwned“ benachrichtigen, wenn eine E-Mail in einem Leak ist.\nMerke: Eine Kombination aus Passwort-Manager und 2FA ist heute der Standard-Schutz.",
     "verweis": "Modul 06, Abschnitt 6.1 – IT-Sicherheitsrichtlinien – Passwort-Policy"
   },
   {
@@ -4942,7 +4942,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "In der Diephaus Klinikapotheke GmbH wird eine Zugriffskontrolle mit Rollen implementiert: 'Sachbearbeiter', 'Finanzbuchhalter', 'Admin'. Welches Prinzip wird hier umgesetzt?",
+    "frage": "In der Diephaus Klinikapotheke GmbH wird eine Zugriffskontrolle mit Rollen implementiert: „Sachbearbeiter“, „Finanzbuchhalter“, „Admin“. Welches Prinzip wird hier umgesetzt?",
     "optionen": [
       "Role-Based Access Control (RBAC)",
       "Attribute-Based Access Control (ABAC)",
@@ -4957,7 +4957,7 @@
       "MAC ist eine starke Kontrolle mit Sicherheitsstufen (z. B. militärisch)."
     ],
     "erklaerungKurz": "RBAC (Role-Based Access Control) ordnet Berechtigungen Rollen zu, nicht einzelnen Nutzern. Nutzer bekommen Rollen, und damit automatisch Berechtigungen.",
-    "erklaerungLang": "Rollen statt Einzelrechte – das ist RBAC (Role-Based Access Control, rollenbasierte Zugriffskontrolle).\n• Statt jedem Nutzer einzelne Berechtigungen zu geben, werden Rollen definiert (z. B. Sachbearbeiter, Manager, Admin), und jede Rolle erhält spezifische Berechtigungen.\n• Ein neuer Mitarbeiter wird einfach der Rolle 'Sachbearbeiter' zugeordnet und erhält automatisch alle Berechtigungen – das ist wartbar und skalierbar.\n• RBAC ist besser als das ältere DAC (Discretionary Access Control, benutzerbestimmte Zugriffskontrolle), weil es konsistent ist.\n• ABAC ist ein neuerer Standard, der zusätzlich zu Rollen auch Attribute prüft, z. B. Zeit, Ort, IP-Adresse (ABAC = Attribute-Based Access Control).\n• MAC ist eine starre Kontrolle mit Sicherheitsklassifizierung, z. B. TOP SECRET (MAC = Mandatory Access Control, systembestimmte Zugriffskontrolle).\nMerke: RBAC ist das weit verbreitete Modell, weil es mit der Organisation mitwächst.",
+    "erklaerungLang": "Rollen statt Einzelrechte – das ist RBAC (Role-Based Access Control, rollenbasierte Zugriffskontrolle).\n• Statt jedem Nutzer einzelne Berechtigungen zu geben, werden Rollen definiert (z. B. Sachbearbeiter, Manager, Admin), und jede Rolle erhält spezifische Berechtigungen.\n• Ein neuer Mitarbeiter wird einfach der Rolle „Sachbearbeiter“ zugeordnet und erhält automatisch alle Berechtigungen – das ist wartbar und skalierbar.\n• RBAC ist besser als das ältere DAC (Discretionary Access Control, benutzerbestimmte Zugriffskontrolle), weil es konsistent ist.\n• ABAC ist ein neuerer Standard, der zusätzlich zu Rollen auch Attribute prüft, z. B. Zeit, Ort, IP-Adresse (ABAC = Attribute-Based Access Control).\n• MAC ist eine starre Kontrolle mit Sicherheitsklassifizierung, z. B. TOP SECRET (MAC = Mandatory Access Control, systembestimmte Zugriffskontrolle).\nMerke: RBAC ist das weit verbreitete Modell, weil es mit der Organisation mitwächst.",
     "verweis": "Modul 06, Abschnitt 6.4 Zugriffskontroll-Modelle und RBAC"
   },
   {
@@ -5005,7 +5005,7 @@
     "typ": "freitext",
     "schwierigkeit": 4,
     "frage": "Ein neuer Windows-Server wird in der Kastorf Winterdienst GmbH aufgesetzt. Erstellen Sie einen kurzen Härtungsplan (mind. 4 Maßnahmen) für den Server und kategorisieren Sie jede als Technisch (T) oder Organisatorisch (O).",
-    "musterloesung": "Härtungsplan für Windows-Server: (1) (T) Betriebssystem-Update: Windows auf neueste Version und alle Security Patches einspielen. Begründung: Alte Schwachstellen sind Einstiegspunkt Nummer 1. (2) (T) Firewall aktivieren: Windows Defender Firewall mit 'Deny by Default'-Regeln. Nur erforderliche Ports freigeben (z. B. Port 3389 für RDP nur vom Admin-Netzwerk). Begründung: Minimale Angriffsfläche. (3) (T) Unnötige Dienste deaktivieren: Services wie 'Remote Assistance', 'Print Spooler' deaktivieren wenn nicht nötig. Begründung: Jeder Dienst ist potenzielle Schwachstelle. (4) (T) Benutzerrechte einschränken (Least Privilege): Anwendungen mit minimalen Rechten laufen lassen (nicht als Admin). Dateifreigaben mit restrictiven Berechtigungen. Begründung: Begrenzt Schaden bei Kompromittierung. (5) (T) Logging aktivieren: Audit Policy für Anmeldungen, Dateizugriffe, Privilegien-Änderungen aktivieren. Begründung: Forensik und Früherkennung. (6) (O) Administrations-Richtlinie: Nur autorisierte Administratoren haben Admin-Zugang. RDP nur vom Admin-Netzwerk. Begründung: Risiko von unbefugtem Admin-Zugriff minimieren. (7) (O) Regelmäßige Sicherheitschecks: Monatliche Patches, vierteljährliche Audits, jährliche Penetrationstests. Begründung: Kontinuierliche Verbesserung.",
+    "musterloesung": "Härtungsplan für Windows-Server: (1) (T) Betriebssystem-Update: Windows auf neueste Version und alle Security Patches einspielen. Begründung: Alte Schwachstellen sind Einstiegspunkt Nummer 1. (2) (T) Firewall aktivieren: Windows Defender Firewall mit „Deny by Default“-Regeln. Nur erforderliche Ports freigeben (z. B. Port 3389 für RDP nur vom Admin-Netzwerk). Begründung: Minimale Angriffsfläche. (3) (T) Unnötige Dienste deaktivieren: Services wie „Remote Assistance“, „Print Spooler“ deaktivieren wenn nicht nötig. Begründung: Jeder Dienst ist potenzielle Schwachstelle. (4) (T) Benutzerrechte einschränken (Least Privilege): Anwendungen mit minimalen Rechten laufen lassen (nicht als Admin). Dateifreigaben mit restrictiven Berechtigungen. Begründung: Begrenzt Schaden bei Kompromittierung. (5) (T) Logging aktivieren: Audit Policy für Anmeldungen, Dateizugriffe, Privilegien-Änderungen aktivieren. Begründung: Forensik und Früherkennung. (6) (O) Administrations-Richtlinie: Nur autorisierte Administratoren haben Admin-Zugang. RDP nur vom Admin-Netzwerk. Begründung: Risiko von unbefugtem Admin-Zugriff minimieren. (7) (O) Regelmäßige Sicherheitschecks: Monatliche Patches, vierteljährliche Audits, jährliche Penetrationstests. Begründung: Kontinuierliche Verbesserung.",
     "erklaerungKurz": "Härtungsplan: Patches, Firewall, minimale Dienste, minimale Rechte, Logging, Admin-Policy, regelmäßige Kontrollen.",
     "erklaerungLang": "Ein Härtungsplan deckt technische Härtung, Zugriffskontrolle und Organisation ab.\n• Technische Härtung: Patches, Firewall, Deaktivierung nicht benötigter Dienste, Verschlüsselung.\n• Zugriffskontrolle: Least Privilege (minimale Rechte), Audit-Logging.\n• Organisatorische Härtung: Richtlinien, Schulungen, regelmäßige Überprüfungen.\n• Die Reihenfolge ist wichtig: erst die Konfiguration nach der Installation, dann Patches, dann die Firewall, dann die spezifische Anwendungs-Härtung.\nMerke: System-Härtung ist kein einmaliger Prozess, sondern kontinuierlich – ein gut gehärteter Server widersetzt sich den meisten automatischen Angriffen.",
     "verweis": "Modul 06, Abschnitt 6.4 Härtung von Serversystemen und Best Practices",
@@ -5071,7 +5071,7 @@
       "Der Unterschied liegt in Massenversand versus gezielter Ansprache, nicht in der Opfergruppe."
     ],
     "erklaerungKurz": "Phishing: Massenversand an viele Personen, generisch. Spear-Phishing: gezielt an einzelne Person mit Namen, Abteilung, Geschäftsdetails.",
-    "erklaerungLang": "Phishing geht an die Masse, Spear-Phishing an eine bestimmte Person.\n• Phishing ist ein Massenversand von betrügerischen E-Mails, um Login-Daten oder Geld zu stehlen; die Mails sind generisch ('Sehr geehrter Kunde').\n• Spear-Phishing ist gezielt: Der Angreifer recherchiert das Ziel und sendet eine personalisierte Mail ('Lieber Müller, im Folgeprojekt...'), die glaubwürdiger wirkt.\n• Verwandte Begriffe: Whaling zielt auf Führungskräfte, Vishing läuft über das Telefon, CEO-Fraud nutzt eine gefälschte Chef-Mail (CEO = Chief Executive Officer).\nMerke: Alle sind Social-Engineering-Angriffe, die mit Awareness-Schulung und Verifizierungsmaßnahmen zu stoppen sind.",
+    "erklaerungLang": "Phishing geht an die Masse, Spear-Phishing an eine bestimmte Person.\n• Phishing ist ein Massenversand von betrügerischen E-Mails, um Login-Daten oder Geld zu stehlen; die Mails sind generisch („Sehr geehrter Kunde“).\n• Spear-Phishing ist gezielt: Der Angreifer recherchiert das Ziel und sendet eine personalisierte Mail („Lieber Müller, im Folgeprojekt...“), die glaubwürdiger wirkt.\n• Verwandte Begriffe: Whaling zielt auf Führungskräfte, Vishing läuft über das Telefon, CEO-Fraud nutzt eine gefälschte Chef-Mail (CEO = Chief Executive Officer).\nMerke: Alle sind Social-Engineering-Angriffe, die mit Awareness-Schulung und Verifizierungsmaßnahmen zu stoppen sind.",
     "verweis": "Modul 06, Abschnitt 6.1 Phishing und Social-Engineering-Angriffe"
   },
   {
@@ -5100,7 +5100,7 @@
       }
     ],
     "erklaerungKurz": "Pretexting: Angreifer erfindet falschen Grund/Kontext, um Informationen zu bekommen oder Verhalten zu beeinflussen.",
-    "erklaerungLang": "Pretexting heißt: Der Angreifer schafft einen falschen Kontext (Pretext = Vorwand).\n• IT-Support-Anruf: 'Wir aktualisieren die Systeme, bitte Passwort sagen' (IT = Informationstechnik).\n• Falscher Handwerker: 'Ich bin vom Schlosser'.\n• Falsche Lieferung: 'Ich habe ein Paket für Sie'.\n• Der Angreifer recherchiert vorher oft und wirkt dadurch glaubwürdig.\nMerke: Ein echter IT-Support wird niemals das Passwort am Telefon fragen.",
+    "erklaerungLang": "Pretexting heißt: Der Angreifer schafft einen falschen Kontext (Pretext = Vorwand).\n• IT-Support-Anruf: „Wir aktualisieren die Systeme, bitte Passwort sagen“ (IT = Informationstechnik).\n• Falscher Handwerker: „Ich bin vom Schlosser“.\n• Falsche Lieferung: „Ich habe ein Paket für Sie“.\n• Der Angreifer recherchiert vorher oft und wirkt dadurch glaubwürdig.\nMerke: Ein echter IT-Support wird niemals das Passwort am Telefon fragen.",
     "verweis": "Modul 06, Abschnitt 6.1 Social Engineering und Pretexting"
   },
   {
@@ -5127,7 +5127,7 @@
       ],
       [
         "Pretexting",
-        "Erfundener falscher Grund wie 'Ich bin der IT-Support'"
+        "Erfundener falscher Grund wie „Ich bin der IT-Support“"
       ],
       [
         "Baiting",
@@ -5284,7 +5284,7 @@
       "",
       "",
       "",
-      "'Vertrauen' ist kein anerkannter MFA-Faktor; die drei Kategorien sind Wissen, Besitz und Biometrie.",
+      "„Vertrauen“ ist kein anerkannter MFA-Faktor; die drei Kategorien sind Wissen, Besitz und Biometrie.",
       "Standort ist höchstens ein Zusatzsignal zur Risikobewertung, kein klassischer MFA-Faktor.",
       "Verhaltensbasierte KI-Analyse ist kein klassischer MFA-Faktor, sondern eine ergänzende Risikobewertung."
     ]
@@ -5318,7 +5318,7 @@
       4
     ],
     "erklaerungKurz": "TOM sind technische Maßnahmen (Verschlüsselung, Zugriffskontrolle, Backups) und organisatorische Maßnahmen (Schulung).",
-    "erklaerungLang": "Art. 32 DSGVO verpflichtet zu 'angemessenen' technischen und organisatorischen Maßnahmen (DSGVO = Datenschutz-Grundverordnung).\n• Technische Maßnahmen: Verschlüsselung, Firewalls, Authentifizierung, Backup, Logging.\n• Organisatorische Maßnahmen: Richtlinien, Schulung, Incident Response, Zugriffskontrolle.\n• Die Datenschutz-Folgenabschätzung ist keine TOM nach Art. 32, sondern eine eigene Pflicht nach Art. 35 DSGVO (bei voraussichtlich hohem Risiko).\n• Angemessenheit bedeutet: risikoadäquat und proportional zur Art und zum Umfang der Datenverarbeitung.\nMerke: Eine Versicherung mildert Folgen, schützt aber keine Daten.",
+    "erklaerungLang": "Art. 32 DSGVO verpflichtet zu „angemessenen“ technischen und organisatorischen Maßnahmen (DSGVO = Datenschutz-Grundverordnung).\n• Technische Maßnahmen: Verschlüsselung, Firewalls, Authentifizierung, Backup, Logging.\n• Organisatorische Maßnahmen: Richtlinien, Schulung, Incident Response, Zugriffskontrolle.\n• Die Datenschutz-Folgenabschätzung ist keine TOM nach Art. 32, sondern eine eigene Pflicht nach Art. 35 DSGVO (bei voraussichtlich hohem Risiko).\n• Angemessenheit bedeutet: risikoadäquat und proportional zur Art und zum Umfang der Datenverarbeitung.\nMerke: Eine Versicherung mildert Folgen, schützt aber keine Daten.",
     "verweis": "Modul 06, Abschnitt 6.1 – Technische und organisatorische Maßnahmen (TOM)",
     "distraktorErklaerungen": [
       "",
@@ -5448,7 +5448,7 @@
     ],
     "fehlerZeile": 3,
     "erklaerungKurz": "Passwörter dürfen NIEMALS im Klartext gespeichert werden – das ist der kritische Fehler in dieser Zeile. Richtig ist ein bewusst rechenintensives Verfahren wie Argon2id oder bcrypt mit individuellem Salt; ein schneller Hash wie SHA-256 allein genügt für Passwörter nicht mehr.",
-    "erklaerungLang": "Fehlerhaft ist die Speicherung im Klartext – Passwörter müssen gehasht und gesalzen werden.\n• Passwörter müssen IMMER mit einem sicheren Hash-Verfahren gespeichert werden, z.B. bcrypt, Argon2 oder PBKDF2 – zusammen mit einem Salt (PBKDF2 = Password-Based Key Derivation Function 2).\n• Das Speichern von Passwörtern im Plaintext ist eine schwerwiegende Sicherheitslücke und verstößt gegen alle gängigen Sicherheitsstandards und Datenschutzvorschriften (DSGVO = Datenschutz-Grundverordnung).\n• Wird eine Datenbank kompromittiert und sind die Passwörter im Plaintext gespeichert, können Angreifer sofort alle Benutzerkonten hacken.\n• Die korrekte Zeile lautet: 'Speicherung: Passwörter werden mit bcrypt/Argon2 gehasht und mit Salt in der Datenbank gespeichert'.\nMerke: Klartext-Passwörter in der Datenbank sind der klassische K.-o.-Fehler.",
+    "erklaerungLang": "Fehlerhaft ist die Speicherung im Klartext – Passwörter müssen gehasht und gesalzen werden.\n• Passwörter müssen IMMER mit einem sicheren Hash-Verfahren gespeichert werden, z.B. bcrypt, Argon2 oder PBKDF2 – zusammen mit einem Salt (PBKDF2 = Password-Based Key Derivation Function 2).\n• Das Speichern von Passwörtern im Plaintext ist eine schwerwiegende Sicherheitslücke und verstößt gegen alle gängigen Sicherheitsstandards und Datenschutzvorschriften (DSGVO = Datenschutz-Grundverordnung).\n• Wird eine Datenbank kompromittiert und sind die Passwörter im Plaintext gespeichert, können Angreifer sofort alle Benutzerkonten hacken.\n• Die korrekte Zeile lautet: „Speicherung: Passwörter werden mit bcrypt/Argon2 gehasht und mit Salt in der Datenbank gespeichert“.\nMerke: Klartext-Passwörter in der Datenbank sind der klassische K.-o.-Fehler.",
     "verweis": "Modul 06, Abschnitt 6.4 – Passwort-Sicherheit und sichere Speicherung"
   },
   {
@@ -5473,7 +5473,7 @@
     ],
     "fehlerZeile": 2,
     "erklaerungKurz": "SSH (Port 22) sollte NICHT von überall zugänglich sein. SSH ist ein administratives Zugriffstool und sollte nur von spezifischen Admin-IPs erlaubt sein. Ein offenes SSH ist ein kritisches Sicherheitsrisiko.",
-    "erklaerungLang": "Fehlerhaft ist die SSH-Regel: SSH darf nicht von überall erreichbar sein.\n• SSH (Secure Shell) ist ein Administrationsprotokoll und sollte nach dem Prinzip der minimalen Berechtigung behandelt werden (Principle of Least Privilege).\n• SSH sollte nur von bekannten, vertrauenswürdigen IP-Adressen erreichbar sein, etwa aus dem Admin-Netzwerk – niemals von überall (0.0.0.0/0).\n• Die korrekte Zeile lautet: 'Regel 3: Eingehend SSH (Port 22) nur von Admin-IP-Bereich erlauben' oder ähnlich.\n• HTTPS und HTTP können von überall kommen, weil der Webserver öffentlich ist.\nMerke: Öffentliche Dienste dürfen offen sein, Verwaltungszugänge nie.",
+    "erklaerungLang": "Fehlerhaft ist die SSH-Regel: SSH darf nicht von überall erreichbar sein.\n• SSH (Secure Shell) ist ein Administrationsprotokoll und sollte nach dem Prinzip der minimalen Berechtigung behandelt werden (Principle of Least Privilege).\n• SSH sollte nur von bekannten, vertrauenswürdigen IP-Adressen erreichbar sein, etwa aus dem Admin-Netzwerk – niemals von überall (0.0.0.0/0).\n• Die korrekte Zeile lautet: „Regel 3: Eingehend SSH (Port 22) nur von Admin-IP-Bereich erlauben“ oder ähnlich.\n• HTTPS und HTTP können von überall kommen, weil der Webserver öffentlich ist.\nMerke: Öffentliche Dienste dürfen offen sein, Verwaltungszugänge nie.",
     "verweis": "Modul 06, Abschnitt 6.4 – Firewall-Konfiguration und Zugriffskontrolle"
   },
   {
@@ -5498,7 +5498,7 @@
     ],
     "fehlerZeile": 3,
     "erklaerungKurz": "In der Produktivumgebung darf NICHT mit einem selbstsignierten Zertifikat gearbeitet werden: Browser stufen es als nicht vertrauenswürdig ein, weil keine Zertifizierungsstelle die Identität bestätigt. Selbstsignierte Zertifikate sind nur für Test- und Entwicklungsumgebungen geeignet.",
-    "erklaerungLang": "Fehlerhaft ist das selbstsignierte Zertifikat – im Produktivbetrieb muss eine Zertifizierungsstelle signieren.\n• Selbstsignierte Zertifikate werden von einer nicht-vertrauenswürdigen Stelle signiert und führen zu Sicherheitswarnungen im Browser.\n• Für eine Produktivumgebung ist ein von einer Zertifizierungsstelle signiertes Zertifikat erforderlich, z.B. von DigiCert, Let's Encrypt oder Sectigo (CA = Certificate Authority, Zertifizierungsstelle).\n• Selbstsignierte Zertifikate sind nur für Tests, Entwicklung oder interne Labore akzeptabel.\n• Die korrekte Zeile lautet: 'Zertifikat: Von vertrauenswürdiger Zertifizierungsstelle (CA) signiertes Zertifikat'.\nMerke: Das ist ein kritischer Sicherheitsaspekt – eine Browser-Warnung kostet sofort Vertrauen.",
+    "erklaerungLang": "Fehlerhaft ist das selbstsignierte Zertifikat – im Produktivbetrieb muss eine Zertifizierungsstelle signieren.\n• Selbstsignierte Zertifikate werden von einer nicht-vertrauenswürdigen Stelle signiert und führen zu Sicherheitswarnungen im Browser.\n• Für eine Produktivumgebung ist ein von einer Zertifizierungsstelle signiertes Zertifikat erforderlich, z.B. von DigiCert, Let's Encrypt oder Sectigo (CA = Certificate Authority, Zertifizierungsstelle).\n• Selbstsignierte Zertifikate sind nur für Tests, Entwicklung oder interne Labore akzeptabel.\n• Die korrekte Zeile lautet: „Zertifikat: Von vertrauenswürdiger Zertifizierungsstelle (CA) signiertes Zertifikat“.\nMerke: Das ist ein kritischer Sicherheitsaspekt – eine Browser-Warnung kostet sofort Vertrauen.",
     "verweis": "Modul 06, Abschnitt 6.4: Verschlüsselung, TLS/SSL und digitale Zertifikate"
   },
   {
@@ -5814,7 +5814,7 @@
       "Security by Design umfasst Software, Hardware und Prozesse gleichermaßen."
     ],
     "erklaerungKurz": "Security by Design bedeutet: Sicherheitsanforderungen werden bereits in der Konzeptions- und Entwurfsphase mitgeplant und über den gesamten Entwicklungsprozess umgesetzt – nicht erst nachträglich.",
-    "erklaerungLang": "Security by Design heißt: Sicherheit wird von Anfang an mitentwickelt, nicht am Ende ergänzt.\n• Wer Sicherheit erst am Ende der Entwicklung ergänzt, muss Architekturentscheidungen teuer korrigieren und übersieht Schwachstellen.\n• Gefordert ist deshalb eine Bedrohungsanalyse schon in der Konzeptphase.\n• Dazu eine sichere Architektur, z. B. Rechtekonzept und Verschlüsselung.\n• Dazu sichere Programmierrichtlinien.\n• Und Sicherheitstests während der gesamten Entwicklung.\nMerke: Das Prinzip ist eng verwandt mit „Privacy by Design\" aus Art. 25 DSGVO – Datenschutz durch Technikgestaltung (DSGVO = Datenschutz-Grundverordnung).",
+    "erklaerungLang": "Security by Design heißt: Sicherheit wird von Anfang an mitentwickelt, nicht am Ende ergänzt.\n• Wer Sicherheit erst am Ende der Entwicklung ergänzt, muss Architekturentscheidungen teuer korrigieren und übersieht Schwachstellen.\n• Gefordert ist deshalb eine Bedrohungsanalyse schon in der Konzeptphase.\n• Dazu eine sichere Architektur, z. B. Rechtekonzept und Verschlüsselung.\n• Dazu sichere Programmierrichtlinien.\n• Und Sicherheitstests während der gesamten Entwicklung.\nMerke: Das Prinzip ist eng verwandt mit „Privacy by Design“ aus Art. 25 DSGVO – Datenschutz durch Technikgestaltung (DSGVO = Datenschutz-Grundverordnung).",
     "verweis": "Modul 06, Abschnitt 6.4 – Security by Design und Security by Default"
   },
   {
@@ -5845,7 +5845,7 @@
       "Updates müssen automatisch bzw. proaktiv bereitgestellt werden, nicht nur auf Anfrage."
     ],
     "erklaerungKurz": "Security by Default bedeutet: Der Auslieferungszustand ist die sicherste sinnvolle Einstellung – individuelles Passwort statt Standardpasswort, unnötige Dienste und Fernzugriff deaktiviert.",
-    "erklaerungLang": "Security by Default betrifft die Werkseinstellungen: Ein Produkt muss schon ohne weitere Konfiguration sicher betrieben werden können.\n• Security by Design betrifft den Entwicklungsprozess, Security by Default den Auslieferungszustand.\n• Kein einheitliches Standardpasswort wie „admin/admin\".\n• Unnötige Dienste sind deaktiviert.\n• Verschlüsselung ist aktiviert.\n• Freigaben sind restriktiv gesetzt.\nMerke: Die DSGVO fordert in Art. 25 Abs. 2 analog „datenschutzfreundliche Voreinstellungen\" – Privacy by Default (DSGVO = Datenschutz-Grundverordnung).",
+    "erklaerungLang": "Security by Default betrifft die Werkseinstellungen: Ein Produkt muss schon ohne weitere Konfiguration sicher betrieben werden können.\n• Security by Design betrifft den Entwicklungsprozess, Security by Default den Auslieferungszustand.\n• Kein einheitliches Standardpasswort wie „admin/admin“.\n• Unnötige Dienste sind deaktiviert.\n• Verschlüsselung ist aktiviert.\n• Freigaben sind restriktiv gesetzt.\nMerke: Die DSGVO fordert in Art. 25 Abs. 2 analog „datenschutzfreundliche Voreinstellungen“ – Privacy by Default (DSGVO = Datenschutz-Grundverordnung).",
     "verweis": "Modul 06, Abschnitt 6.4 – Security by Design und Security by Default"
   },
   {
@@ -6286,8 +6286,8 @@
         "quadrant": 3
       }
     ],
-    "erklaerungKurz": "Seit über zehn Jahren nicht dokumentiert ist selten, 'beliebige Überweisungen freigeben' ist der höchstmögliche Schaden. 34 Versuche seit Jahresbeginn sind häufig, 480.000 Kundenkonten ein sehr hoher Schaden.",
-    "erklaerungLang": "Die Risikomatrix zwingt dazu, Häufigkeit und Schadenshöhe getrennt zu bewerten – gerade dort, wo das Bauchgefühl beides vermischt.\n• Der Diebstahl der Signaturschlüssel ist das seltenste Ereignis der vier und zugleich das mit Abstand folgenschwerste, weil damit beliebige Überweisungen freigegeben werden könnten.\n• Solche Fälle werden mit sehr hohem Aufwand abgesichert – Hardware-Sicherheitsmodul, Tresorraum, Mehr-Augen-Prinzip –, obwohl sie fast nie eintreten.\n• Die Verschlüsselungsversuche gegen die Kundendatenbank sind häufig UND folgenschwer und haben deshalb die höchste Priorität.\n• Der Übungsserver der Praktikanten fällt selten aus und enthält keine Kundendaten – hier genügt es, den Ausfall hinzunehmen.\n• Der Wiki-Server fällt am öftesten aus, seine Inhalte liegen aber ausgedruckt vor; die Verfügbarkeit ist damit unkritisch.\nMerke: Aus 'fällt oft aus' folgt kein hohes Risiko, und aus 'ist noch nie passiert' folgt kein niedriges.",
+    "erklaerungKurz": "Seit über zehn Jahren nicht dokumentiert ist selten, „beliebige Überweisungen freigeben“ ist der höchstmögliche Schaden. 34 Versuche seit Jahresbeginn sind häufig, 480.000 Kundenkonten ein sehr hoher Schaden.",
+    "erklaerungLang": "Die Risikomatrix zwingt dazu, Häufigkeit und Schadenshöhe getrennt zu bewerten – gerade dort, wo das Bauchgefühl beides vermischt.\n• Der Diebstahl der Signaturschlüssel ist das seltenste Ereignis der vier und zugleich das mit Abstand folgenschwerste, weil damit beliebige Überweisungen freigegeben werden könnten.\n• Solche Fälle werden mit sehr hohem Aufwand abgesichert – Hardware-Sicherheitsmodul, Tresorraum, Mehr-Augen-Prinzip –, obwohl sie fast nie eintreten.\n• Die Verschlüsselungsversuche gegen die Kundendatenbank sind häufig UND folgenschwer und haben deshalb die höchste Priorität.\n• Der Übungsserver der Praktikanten fällt selten aus und enthält keine Kundendaten – hier genügt es, den Ausfall hinzunehmen.\n• Der Wiki-Server fällt am öftesten aus, seine Inhalte liegen aber ausgedruckt vor; die Verfügbarkeit ist damit unkritisch.\nMerke: Aus „fällt oft aus“ folgt kein hohes Risiko, und aus „ist noch nie passiert“ folgt kein niedriges.",
     "verweis": "Modul 06, Abschnitt 6.3 – Risikoanalyse und Risikomatrix"
   },
   {
