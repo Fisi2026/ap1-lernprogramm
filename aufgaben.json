@@ -477,9 +477,9 @@
   },
   {
    "id": "A81",
-   "titel": "Training Shell 1.2.0 einspielen (nach Merge von BUILD_LOG 369): `bash tools/training-shell/einspielen.sh`, `.mcpb` von Hand installieren, App neu starten, Kopfzeile `SERVER=1.2.0` ohne ⚠️, Gegenprobe Befehl > 8186 Zeichen · danach V4: Sentinel auf der Brücke (Chat/Cowork) messen (docs/befunde/BEFUNDE_TRAINING_SHELL.md)",
+   "titel": "Training Shell 1.2.1 einspielen (nach Merge von BUILD_LOG 370; 1.2.0 wird übersprungen): `bash tools/training-shell/einspielen.sh`, `.mcpb` von Hand installieren, App neu starten, Kopfzeile `SERVER=1.2.1` ohne ⚠️ · danach `bash tools/werkzeug_release.sh` + `--pruefe` (Plugin 1.3.26, Prüfsummen messen), Gegenprobe Befehl > 8186 Zeichen · danach V4: Sentinel auf der Brücke (Chat/Cowork) messen (docs/befunde/BEFUNDE_TRAINING_SHELL.md)",
    "status": "offen",
-   "beleg": "BUILD_LOG 369"
+   "beleg": "BUILD_LOG 369/370"
   }
  ]
 }

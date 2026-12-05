@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "training-shell",
   "display_name": "Training Shell",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Fuehrt Bash-Befehle im FISI-Projektordner aus (Git Bash). Ersatz fuer die Sandbox-Shell, solange der Plan9-Mount durch KB5124008 defekt ist. Laeufe ueber 50 s gehen selbst in den Hintergrund.",
   "author": {
     "name": "Winterberg"

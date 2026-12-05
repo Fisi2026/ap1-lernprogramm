@@ -119,10 +119,10 @@ Liste der Überschriften). `regeln/*.md` werden immer ganz gelesen; welche, sagt
   (rc 124 = läuft noch). Gemessen: `warte.sh <lauf> 45` braucht unter Git Bash ~47 s je Aufruf – unter
   dem 50-s-Deckel; seit Shell 1.1.2 sagt auch ihre Werkzeugbeschreibung 45. Benannte Läufe:
   `bash tools/hinter.sh <name> '<lauf>'`. `sleep` plus Warten je Aufruf unter 50 s halten.
-- **Länge:** Befehle werden bei ~8190 Zeichen still abgeschnitten – rc 0, der Rest läuft trotzdem.
-  Darum endet jeder Befehl über 4000 Zeichen mit einer eigenen Zeile `#ENDE` (fehlt sie, lehnt der
-  Server ab), und alles über ~6000 Zeichen wird in Stücken geschrieben (`cat >`, dann `cat >>`) und
-  mit `wc -c` geprüft. Die Kopfzeile nennt die angekommene Länge (`BEFEHL=<n> Zeichen`).
+- **Länge:** seit Shell 1.2.0 geht der Befehl als Datei an bash (die Kürzung bei ~8190 Zeichen lag in Git Bash `-c`, nicht davor;
+  gemessen 04.12.2026: 9608 Zeichen kamen ganz an). Code-Tab: 9000+ Zeichen laufen ganz; Brücke Chat/Cowork: Grenze ungemessen (V4).
+  Darum endet jeder Befehl über 4000 Zeichen weiter mit einer eigenen Zeile `#ENDE` (fehlt sie, lehnt der Server ab; Pflicht, bis der
+  Nutzer nach der V4-Messung entscheidet). Die Kopfzeile nennt die angekommene Länge (`BEFEHL=<n> Zeichen`).
 - **Aufrufe bündeln:** ein Brücken-Aufruf aus Chat/Cowork kostet ~4 s Leerlauf (angenommen), im Code-Tab
   ≈ 0,5 s je Aufruf (gemessen 04.12.2026, `docs/befunde/BEFUNDE_TRAINING_SHELL.md` M1). Messungen zusammenfassen, die
   Wartezeit eines Hintergrundlaufs mit anderer Arbeit füllen.
