@@ -48,7 +48,7 @@ Tot im Sinne „nie aufgerufen“ ist nichts. Veraltet ist die **Begründung** d
 | V1 **(Empfohlen)** | Befehl als Datei an bash (`bash -l <datei>`), stdin zu (`"ignore"`) – **Prototyp 1.2.0 im Zweig** | 8186-Grenze weg (M3/M3b, Probe 13: 9000+ Zeichen ganz); kein Hängen bei stdin-Lesern (M9, Probe 15); Stückeln mit `cat >>` entfällt | einspielen + App-Neustart (Nutzer); +1 Datei je Aufruf in `_to_delete/helfer/`, danach gelöscht | `$0`/`BASH_EXECUTION_STRING` anders (`git grep BASH_EXECUTION_STRING`: kein Treffer im Repo) |
 | V2 **(Empfohlen)** | `PYTHONUTF8=1`, `PYTHONIOENCODING=utf-8` fürs Kind – **im Prototyp** | Python-Umlaute lesbar (M6, Probe 14) | keiner | Python-`open()` ohne `encoding=` schreibt dann UTF-8 statt cp1252 – passt zum Repo (UTF-8), Zeilenenden unverändert |
 | V3 **(Empfohlen)** | `warte.sh` misst Wanduhr (`$SECONDS`, `sleep 1`) – **im Zweig** | 45 s bleiben 45–46 s statt 51,8 s (M5) | 3 Zeilen | keins erkennbar |
-| V4 | Sentinel `#ENDE` lockern (Warnung statt Ablehnung) | eine Regel weniger in Skill/Doku | Skill, `regeln/bruecke.md`, Beschreibung ändern | Brückenweg (Chat/Cowork) nicht gemessen; 26.09. kamen dort 8813 Zeichen an. **Erst nach V1 auf der Brücke messen** – bis dahin Pflicht lassen (Prototyp lässt sie) |
+| V4 **(verworfen 05.12.2026)** | Sentinel `#ENDE` lockern (Warnung statt Ablehnung) | eine Regel weniger in Skill/Doku | Skill, `regeln/bruecke.md`, Beschreibung ändern | Brückenweg (Chat/Cowork) nicht gemessen; 26.09. kamen dort 8813 Zeichen an. **Erst nach V1 auf der Brücke messen** – bis dahin Pflicht lassen (Prototyp lässt sie) |
 | V5 | Abholen im Server: `run` mit `abholen: <name>` wartet ohne Bash-Forks bis 45 s | kein `warte.sh`-Fork, genaue Zeit | ~30 Zeilen + Proben | gering; V3 löst das Messproblem schon billiger |
 | V6 | `letzte_ausgabe.txt` je Lauf eindeutig (`ausgabe-<pid>-<n>.txt` in der GEKUERZT-Zeile) | keine Fremdausgabe bei parallelen Sitzungen (M8) | ~5 Zeilen | Aufräumen nötig |
 | V7 | Worktree-Sitzungen: Training Shell nicht für git/Tests nutzen, sondern das eigene Bash-Werkzeug (oder `cd <worktree>`) | keine Befehle am falschen Baum (M10) | Satz in Skill/Brief | – |
@@ -76,6 +76,12 @@ Leitung in den Skill. Einspielen nach dem Merge: `bash tools/training-shell/eins
 gepackte `tools/training-shell/training-shell.mcpb` in der Desktop-App von Hand neu installieren → App beenden und neu starten → Kopfzeile
 muss `SERVER=1.2.0/…` ohne ⚠️ zeigen; Gegenprobe: ein Befehl über 8186 Zeichen läuft bis zur letzten Zeile.
 
+**Entschieden (Nutzer 05.12.2026, Leitung Code-Tab web.de): V4 gestrichen – `#ENDE` ab 4000 Zeichen bleibt dauerhaft Pflicht.** Grund: die
+Pflicht kostet eine Zeile je langem Befehl und fängt jede Kürzung ab (ohne `#ENDE` lehnt der Server ab), egal wo sie entsteht; die
+Brücken-Messung hätte nur entschieden, ob sie gelockert wird. Aus dem Code-Tab ist die Brücke nicht messbar (kein Werkzeug startet eine
+Chat-/Cowork-Sitzung; `start_session` startet nur Code-Sitzungen) – der Nutzer hat sie darum selbst gemessen (Abschnitt 7). Der Skill-Satz „Pflicht, bis der Nutzer nach der V4-Messung entscheidet“
+wird beim nächsten Plugin-Release angepasst (A85).
+
 Damals offen (Stand vor dem Entscheid):
 
 1. V1–V3 übernehmen und einspielen (`einspielen.sh`, `.mcpb` neu installieren, App neu starten)? Empfohlen, Beleg M3/M5/M6/M9 + Gegenprobe.
@@ -99,4 +105,6 @@ Probe nach den Fixes: `python3 tools/training-shell/probe.py` → PROBE GRUEN (5
 
 Kopfzeile `SERVER=1.2.1/3fb6251a` ohne ⚠️ (`mcp__Training_Shell__info`). Befehl mit 8468 Zeichen (`echo LAENGE_START`, 85 Kommentarzeilen,
 Marken `MARKE_10`…`MARKE_80`, `echo LAENGE_ENDE`, `#ENDE`): Kopf `BEFEHL=8468`, rc 0, 0,5 s, **alle Marken bis `LAENGE_ENDE` liefen** –
-die 8186-Grenze (M3/M3b) ist im Code-Tab weg. Offen bleibt V4: dieselbe Probe auf der Brücke (Chat/Cowork) – aus dem Code-Tab nicht messbar.
+die 8186-Grenze (M3/M3b) ist im Code-Tab weg. **Brücke (Chat/Cowork), gemessen vom Nutzer 05.12.2026:** Probe `_to_delete/helfer/v4_bruecke_auftrag.txt` (95 Füllzeilen, Marken
+`MARKE_10`…`MARKE_90`, `#ENDE`) → Kopf `BEFEHL=9381 Zeichen`, rc 0, letzte Zeile `LAENGE_ENDE`, alle Marken liefen. Die Brücke kürzt
+mindestens bis 9381 Zeichen nicht. Am Entscheid (Abschnitt 5: `#ENDE` bleibt Pflicht) ändert das nichts.
