@@ -510,6 +510,30 @@
    "titel": "13 lokale Zweige `claude/*` sichten (Inhalt auf main?) und löschen – nur mit Nutzer-Ja",
    "status": "erledigt",
    "beleg": "BUILD_LOG 374: 13 Zweige gesichtet (9 blob-gleich/leer, 4 überarbeitet auf main), alle gelöscht; Namen+SHAs in _to_delete/helfer/a86_zweige.txt"
+  },
+  {
+   "id": "A87",
+   "titel": "Gerade Anführungszeichen im Pool durch „…“ bzw. ‚…‘ ersetzen (Nachlauf 04.12., ETAPPE3_M01 H2)",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 377, Release v2.14.20"
+  },
+  {
+   "id": "A88",
+   "titel": "Katalog-Dünnstellen Medienkompetenz/Kundenbefragung nachmessen (COVERAGE Abschnitt 3)",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 377, docs/befunde/DUENNSTELLEN_2026-12-06.md; Nutzer-Entscheid 06.12.: schließen, keine neuen Fragen"
+  },
+  {
+   "id": "A89",
+   "titel": "Kurs 02 Z. 619 „Kostenvoranschlag … rechtlich bindend“ am Gesetzestext (§ 649 BGB) prüfen, Spickzettel/Pool nachscannen (Fehler angenommen, nicht belegt)",
+   "status": "offen",
+   "beleg": "docs/befunde/DUENNSTELLEN_2026-12-06.md Abschnitt 6"
+  },
+  {
+   "id": "A90",
+   "titel": "BUILD_LOG nach Release v2.14.20 rotieren (tools/rotiere.py)",
+   "status": "offen",
+   "beleg": "BUILD_LOG 377"
   }
  ]
 }

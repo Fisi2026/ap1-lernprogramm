@@ -3899,7 +3899,7 @@
     "frage": "Erkläre den Begriff: IOPS (Input/Output Operations per Second).",
     "musterloesung": "IOPS ist ein Maßstab für die Anzahl von Lese- und Schreibvorgängen, die ein Speichermedium pro Sekunde verarbeiten kann. Typisch: HDD 100−500 IOPS, SSD 10.000−100.000 IOPS, NVMe SSD 100.000−1.000.000 IOPS. Höhere IOPS bedeuten schnellere Dateizugriffe (z. B. schnellere Bootzeit, schnelleres Öffnen von Dateien). IOPS ist besonders wichtig bei Datenbanken und Servern, die viele gleichzeitige Zugriffe verarbeiten müssen. Eine Datenbank auf einem Speicher mit niedrigen IOPS wird zum Engpass und verlangsamt das ganze System.",
     "erklaerungKurz": "IOPS zeigt, wie viele Ein-/Ausgabeoperationen pro Sekunde möglich sind; höhere IOPS = schnellere Datenzugriffe.",
-    "erklaerungLang": "Durchsatz und IOPS messen Verschiedenes.\n• Durchsatz (MB/s beziehungsweise Mbit/s): die Datenmenge je Zeit (z. B. „500 MB/s sequenzielle Leserate\").\n• IOPS: die Häufigkeit von Zugriffen – eine SSD mit 100.000 IOPS greift 100.000× pro Sekunde zu (wichtig für Datenbanken mit vielen kleinen Queries).\n• Beispiel: eine Festplatte mit niedrigen IOPS wird bei Lastspitzen zum Engpass; Zugriffe stauen sich in der Warteschlange.\nMerke: SSDs haben die IOPS-Reserve – deshalb bevorzugt für Server.",
+    "erklaerungLang": "Durchsatz und IOPS messen Verschiedenes.\n• Durchsatz (MB/s beziehungsweise Mbit/s): die Datenmenge je Zeit (z. B. „500 MB/s sequenzielle Leserate“).\n• IOPS: die Häufigkeit von Zugriffen – eine SSD mit 100.000 IOPS greift 100.000× pro Sekunde zu (wichtig für Datenbanken mit vielen kleinen Queries).\n• Beispiel: eine Festplatte mit niedrigen IOPS wird bei Lastspitzen zum Engpass; Zugriffe stauen sich in der Warteschlange.\nMerke: SSDs haben die IOPS-Reserve – deshalb bevorzugt für Server.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen",
     "schluesselbegriffe": {
       "pflicht": [
@@ -4293,7 +4293,7 @@
       "IP-Adressen gehören zu Schicht 3; im Ethernet-Header stehen MAC-Adressen."
     ],
     "erklaerungKurz": "Router arbeitet auf Schicht 3 (IP-Ebene). Er liest die IP-Zieladresse, konsultiert die Routing-Tabelle und entscheidet: Über welchen Port geht das Paket raus?",
-    "erklaerungLang": "Aufgaben der OSI-Schichten beim Weiterleiten eines Pakets.\n• Schicht 1–2: physikalische Übertragung und lokale Frames (MAC-Adressen, Switches).\n• Schicht 3: IP-Routing über Netzgrenzen (IP-Adressen, Subnetz-Entscheidungen).\n• Schicht 4: Ende-zu-Ende-Verbindungen (TCP/UDP, Ports).\n• Ein Router prüft die Ziel-IP (z. B. 192.168.2.50) gegen die Routing-Tabelle: passt die Route „über eth2, Gateway 192.168.1.1\", wird das Paket umadressiert und weitergeleitet.\nMerke: Der Router entscheidet auf Schicht 3 anhand der Ziel-IP.",
+    "erklaerungLang": "Aufgaben der OSI-Schichten beim Weiterleiten eines Pakets.\n• Schicht 1–2: physikalische Übertragung und lokale Frames (MAC-Adressen, Switches).\n• Schicht 3: IP-Routing über Netzgrenzen (IP-Adressen, Subnetz-Entscheidungen).\n• Schicht 4: Ende-zu-Ende-Verbindungen (TCP/UDP, Ports).\n• Ein Router prüft die Ziel-IP (z. B. 192.168.2.50) gegen die Routing-Tabelle: passt die Route „über eth2, Gateway 192.168.1.1“, wird das Paket umadressiert und weitergeleitet.\nMerke: Der Router entscheidet auf Schicht 3 anhand der Ziel-IP.",
     "verweis": "Modul 03, Abschnitt 3.2 – OSI-Modell und Router"
   },
   {
@@ -6302,7 +6302,7 @@
     ],
     "fehlerZeile": 1,
     "erklaerungKurz": "HTTPS (verschlüsseltes HTTP) verwendet den Standard-Port 443, nicht 80. Port 80 ist für unverschlüsseltes HTTP reserviert.",
-    "erklaerungLang": "Standard-Ports für das Web: HTTP unverschlüsselt auf Port 80, HTTPS (mit TLS/SSL) auf Port 443.\n• Ein HTTPS-Server auf Port 80 widerspricht dem Standard und führt zu Kompatibilitätsproblemen.\n• Die korrekte Zeile lautet: „HTTPS-Server lauscht auf Port 443 (TCP)\".\nMerke: HTTP = Port 80, HTTPS = Port 443.",
+    "erklaerungLang": "Standard-Ports für das Web: HTTP unverschlüsselt auf Port 80, HTTPS (mit TLS/SSL) auf Port 443.\n• Ein HTTPS-Server auf Port 80 widerspricht dem Standard und führt zu Kompatibilitätsproblemen.\n• Die korrekte Zeile lautet: „HTTPS-Server lauscht auf Port 443 (TCP)“.\nMerke: HTTP = Port 80, HTTPS = Port 443.",
     "verweis": "Modul 03, Abschnitt 3.2 – Netzwerkprotokolle und Standard-Ports"
   },
   {
@@ -6327,7 +6327,7 @@
     ],
     "fehlerZeile": 2,
     "erklaerungKurz": "TCP gehört zur Schicht 4 (Transport), nicht zur Schicht 3 (Vermittlung). Schicht 3 befasst sich nur mit IP-Adressierung und Routing, nicht mit Transport-Protokollen.",
-    "erklaerungLang": "Das OSI-Modell hat 7 Schichten – TCP gehört zu Schicht 4, nicht zu Schicht 3.\n• Schicht 3 (Network Layer): IP-Adressen, Routing, Protokolle wie IP und ICMP.\n• Schicht 4 (Transport Layer): Ende-zu-Ende-Verbindungen mit TCP und UDP über Portnummern.\n• Die korrekte Zeile lautet: „Schicht 3: IP, Router, ICMP\" (ohne TCP).\nMerke: TCP ist ein Transportprotokoll → Schicht 4.",
+    "erklaerungLang": "Das OSI-Modell hat 7 Schichten – TCP gehört zu Schicht 4, nicht zu Schicht 3.\n• Schicht 3 (Network Layer): IP-Adressen, Routing, Protokolle wie IP und ICMP.\n• Schicht 4 (Transport Layer): Ende-zu-Ende-Verbindungen mit TCP und UDP über Portnummern.\n• Die korrekte Zeile lautet: „Schicht 3: IP, Router, ICMP“ (ohne TCP).\nMerke: TCP ist ein Transportprotokoll → Schicht 4.",
     "verweis": "Modul 03, Abschnitt 3.2: Das OSI-Modell und die Schichten 3 und 4"
   },
   {
@@ -6649,7 +6649,7 @@
       "Sicherungsschicht",
       "Bitübertragungsschicht"
     ],
-    "erklaerungKurz": "Von oben (7) nach unten (1): Anwendung, Darstellung, Sitzung, Transport, Vermittlung, Sicherung, Bitübertragung. Merksatz: „Alle Priester Saufen Tequila Nach Der Predigt.\"",
+    "erklaerungKurz": "Von oben (7) nach unten (1): Anwendung, Darstellung, Sitzung, Transport, Vermittlung, Sicherung, Bitübertragung. Merksatz: „Alle Priester Saufen Tequila Nach Der Predigt.“",
     "erklaerungLang": "Das OSI-Modell hat sieben Schichten, von oben nach unten:\n• 7 Anwendung (HTTP, DNS, SSH), 6 Darstellung (Verschlüsselung, Codierung), 5 Sitzung (Auf-/Abbau).\n• 4 Transport (TCP/UDP, Ports), 3 Vermittlung (IP, Router, Routing).\n• 2 Sicherung (Ethernet, MAC, Switch), 1 Bitübertragung (Kabel, Funk, Signale).\nMerke: Von 7 (Anwendung) bis 1 (physisch) – die Aufgaben je Schicht kennen.",
     "verweis": "Modul 03, Abschnitt 3.2 – OSI-Referenzmodell (7 Schichten)"
   },
@@ -7786,7 +7786,7 @@
       "Eine Pauschale ist gerade dadurch gekennzeichnet, dass sie unabhängig vom tatsächlichen Aufwand gleich hoch bleibt – Fixkosten."
     ],
     "erklaerungKurz": "Variabel sind Toner, nutzungsabhängiger Cloud-Speicher und nach Aufwand abgerechnete Supportstunden. Raummiete und Wartungspauschale bleiben unabhängig von der Nutzung gleich.",
-    "erklaerungLang": "Der Prüfstein: Ändert sich die Kostenposition, wenn mehr oder weniger genutzt wird?\n• VARIABEL: Toner (je Seite), Cloud-Speicher (je Gigabyte), Support (je Stunde) – bei doppelter Nutzung etwa doppelt so hoch.\n• FIX: Raummiete und Wartungspauschale – ändern sich nicht mit der Auslastung; erst ein zusätzlicher Raum oder Vertrag hebt den Betrag auf ein neues Niveau (sprungfixe Kosten).\n• „Monatlich\" allein sagt nichts über fix oder variabel aus.\nMerke: Entscheidend ist, ob der Betrag von der Menge abhängt.",
+    "erklaerungLang": "Der Prüfstein: Ändert sich die Kostenposition, wenn mehr oder weniger genutzt wird?\n• VARIABEL: Toner (je Seite), Cloud-Speicher (je Gigabyte), Support (je Stunde) – bei doppelter Nutzung etwa doppelt so hoch.\n• FIX: Raummiete und Wartungspauschale – ändern sich nicht mit der Auslastung; erst ein zusätzlicher Raum oder Vertrag hebt den Betrag auf ein neues Niveau (sprungfixe Kosten).\n• „Monatlich“ allein sagt nichts über fix oder variabel aus.\nMerke: Entscheidend ist, ob der Betrag von der Menge abhängt.",
     "verweis": "Modul 03, Abschnitt 3.4 – Wirtschaftlichkeit von IT-Systemen (fixe und variable Kosten)"
   },
   {
@@ -8006,12 +8006,12 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Genau umgekehrt: Das kleine 'k' ist der dezimale SI-Präfix (1.000), 'Ki' (Kibi) ist der binäre IEC-Präfix (1.024).",
+      "Genau umgekehrt: Das kleine „k“ ist der dezimale SI-Präfix (1.000), „Ki“ (Kibi) ist der binäre IEC-Präfix (1.024).",
       "Die Schreibweisen sind nicht austauschbar: KiB ist binär (2^10 Byte), kB ist dezimal (10^3 Byte).",
       "KiB und kB beziehen sich auf Byte, nicht auf Bit. 1 Byte = 8 Bit."
     ],
     "erklaerungKurz": "Binäre IEC-Präfixe (Ki, Mi, Gi, Ti) basieren auf Zweierpotenzen: 1 KiB = 2^10 Byte = 1.024 Byte. Dezimale SI-Präfixe (k, M, G, T) basieren auf Zehnerpotenzen: 1 kB = 10^3 Byte = 1.000 Byte.",
-    "erklaerungLang": "Die IEC-Binärpräfixe (Kibi, Mebi, Gibi, Tebi) beseitigen die Mehrdeutigkeit der SI-Präfixe in der IT.\n• Merkhilfe: Das „bi\" steht für „binär\".\n• Binär: 1 KiB = 1.024 Byte, 1 MiB = 1.024 KiB = 1.048.576 Byte.\n• Dezimal: 1 kB = 1.000 Byte, 1 MB = 1.000.000 Byte.\nMerke: Speicherhersteller rechnen dezimal, Windows meist binär.",
+    "erklaerungLang": "Die IEC-Binärpräfixe (Kibi, Mebi, Gibi, Tebi) beseitigen die Mehrdeutigkeit der SI-Präfixe in der IT.\n• Merkhilfe: Das „bi“ steht für „binär“.\n• Binär: 1 KiB = 1.024 Byte, 1 MiB = 1.024 KiB = 1.048.576 Byte.\n• Dezimal: 1 kB = 1.000 Byte, 1 MB = 1.000.000 Byte.\nMerke: Speicherhersteller rechnen dezimal, Windows meist binär.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen"
   },
   {
@@ -8027,7 +8027,7 @@
     "gebiet": "A2",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Ein Kunde beschwert sich: Seine neu gekaufte '1 TB'-Festplatte zeigt im Betriebssystem nur ca. 931 GiB an. Was ist die korrekte Erklärung?",
+    "frage": "Ein Kunde beschwert sich: Seine neu gekaufte „1 TB“-Festplatte zeigt im Betriebssystem nur ca. 931 GiB an. Was ist die korrekte Erklärung?",
     "optionen": [
       "Das Dateisystem reserviert grundsätzlich 7 % der Gesamtkapazität für den Master Boot Record und die internen Verwaltungsstrukturen.",
       "Der Hersteller rechnet dezimal (1 TB = 10^12 Byte), das Betriebssystem binär (1 GiB = 2^30 Byte) – es fehlt kein Speicher.",
@@ -8042,7 +8042,7 @@
       "Die Angabe von 10^12 Byte ist korrekt und zulässig – es handelt sich nur um unterschiedliche Präfix-Systeme."
     ],
     "erklaerungKurz": "1 TB (Hersteller) = 10^12 Byte. Das OS teilt durch 2^30 pro GiB: 10^12 / 2^30 ≈ 931,3 GiB. Beide Angaben beschreiben dieselbe Datenmenge.",
-    "erklaerungLang": "Warum Windows weniger Kapazität anzeigt.\n• 1 TB = 1.000.000.000.000 Byte (dezimal).\n• 1 GiB = 1.073.741.824 Byte (2^30, binär).\n• 1.000.000.000.000 ÷ 1.073.741.824 ≈ 931,32 GiB.\n• Windows zeigt das oft als „GB\" an, meint aber GiB.\nMerke: Es geht kein Speicher verloren – Hersteller (dezimal, SI) und System (binär, IEC) nutzen nur verschiedene Präfix-Systeme.",
+    "erklaerungLang": "Warum Windows weniger Kapazität anzeigt.\n• 1 TB = 1.000.000.000.000 Byte (dezimal).\n• 1 GiB = 1.073.741.824 Byte (2^30, binär).\n• 1.000.000.000.000 ÷ 1.073.741.824 ≈ 931,32 GiB.\n• Windows zeigt das oft als „GB“ an, meint aber GiB.\nMerke: Es geht kein Speicher verloren – Hersteller (dezimal, SI) und System (binär, IEC) nutzen nur verschiedene Präfix-Systeme.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen"
   },
   {
@@ -8098,7 +8098,7 @@
       }
     ],
     "erklaerungKurz": "Binär (IEC): Kibi = 2^10, Mebi = 2^20, Gibi = 2^30, Tebi = 2^40. Dezimal (SI): k = 10^3, M = 10^6, G = 10^9, T = 10^12.",
-    "erklaerungLang": "Binäre und dezimale Präfixe.\n• Binär: 1 KiB = 2^10 Byte = 1.024 Byte; die Reihe Kibi (Ki, 2^10), Mebi (Mi, 2^20), Gibi (Gi, 2^30), Tebi (Ti, 2^40), Pebi (Pi, 2^50).\n• Dezimal: 1 kB = 10^3 Byte = 1.000 Byte; Kilo, Mega, Giga, Tera als Zehnerpotenzen.\n• Das eingeschobene „bi\" signalisiert die binäre Basis.\nMerke: Mit „i\" (Ki, Mi, Gi, Ti) = binär, ohne = dezimal.",
+    "erklaerungLang": "Binäre und dezimale Präfixe.\n• Binär: 1 KiB = 2^10 Byte = 1.024 Byte; die Reihe Kibi (Ki, 2^10), Mebi (Mi, 2^20), Gibi (Gi, 2^30), Tebi (Ti, 2^40), Pebi (Pi, 2^50).\n• Dezimal: 1 kB = 10^3 Byte = 1.000 Byte; Kilo, Mega, Giga, Tera als Zehnerpotenzen.\n• Das eingeschobene „bi“ signalisiert die binäre Basis.\nMerke: Mit „i“ (Ki, Mi, Gi, Ti) = binär, ohne = dezimal.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen"
   },
   {
@@ -8115,7 +8115,7 @@
     "typ": "dropdown",
     "schwierigkeit": 3,
     "rechner": true,
-    "frage": "Eine Festplatte wird vom Hersteller mit 500 GB beworben (dezimal gerechnet). Das Betriebssystem rechnet binär und zeigt daher ca. ___ GiB an. Der 'fehlende' Speicherplatz ist ___.",
+    "frage": "Eine Festplatte wird vom Hersteller mit 500 GB beworben (dezimal gerechnet). Das Betriebssystem rechnet binär und zeigt daher ca. ___ GiB an. Der „fehlende“ Speicherplatz ist ___.",
     "luecken": [
       {
         "optionen": [
@@ -8179,7 +8179,7 @@
     "extra": [
       "10^6 = 1.000.000"
     ],
-    "erklaerungKurz": "IEC-Präfixe (mit 'bi') sind Zweierpotenzen in 10er-Exponentenschritten: 2^10, 2^20, 2^30, 2^40. SI-Präfixe sind Zehnerpotenzen: 10^3, 10^6, 10^9, 10^12.",
+    "erklaerungKurz": "IEC-Präfixe (mit „bi“) sind Zweierpotenzen in 10er-Exponentenschritten: 2^10, 2^20, 2^30, 2^40. SI-Präfixe sind Zehnerpotenzen: 10^3, 10^6, 10^9, 10^12.",
     "erklaerungLang": "Binäre gegen dezimale Präfixe.\n• Binär: Kibi = 2^10 = 1.024; Mebi = 2^20 = 1.024² = 1.048.576; Gibi = 2^30 = 1.024³ ≈ 1,074 Mrd.; Tebi = 2^40 = 1.024⁴ ≈ 1,1 Billionen.\n• Dezimal: Kilo = 1.000, Mega = 1 Mio., Giga = 1 Mrd., Tera = 1 Billion.\nMerke: RAM wird binär angegeben (8-GiB-Modul), Massenspeicher und Übertragungsraten dezimal.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen"
   },
@@ -8199,7 +8199,7 @@
     "frage": "Welche Aussagen zu Datenmengen und Präfixen sind korrekt? (Mehrere Antworten möglich)",
     "optionen": [
       "1 Gibit entspricht 2^30 Bit = 1.073.741.824 Bit.",
-      "Netzwerk-Übertragungsraten wie '1 Gbit/s' verwenden dezimale Präfixe (10^9 Bit/s).",
+      "Netzwerk-Übertragungsraten wie „1 Gbit/s“ verwenden dezimale Präfixe (10^9 Bit/s).",
       "Ein mit 64 GB beworbener USB-Stick zeigt im Betriebssystem ca. 59,6 GiB an, ohne dass Speicherplatz fehlt.",
       "1 MB entspricht 8 Mbit.",
       "GiB und GB bezeichnen exakt dieselbe Datenmenge.",
@@ -8212,7 +8212,7 @@
       3
     ],
     "erklaerungKurz": "Richtig: Gibit = 2^30 Bit; Übertragungsraten sind dezimal; 64 × 10^9 Byte / 2^30 ≈ 59,6 GiB; 1 MB × 8 = 8 Mbit. Falsch: 1 GiB (2^30 Byte) > 1 GB (10^9 Byte) und 1 KiB (1.024) > 1 kB (1.000).",
-    "erklaerungLang": "Richtig und falsch bei Präfixen.\n• 1 GiB = 1.073.741.824 Byte ist rund 7,4 % größer als 1 GB = 1.000.000.000 Byte – die Einheiten sind nicht identisch.\n• 1 KiB = 1.024 Byte ist größer, nicht kleiner als 1 kB = 1.000 Byte.\n• USB-Stick: 64.000.000.000 Byte ÷ 1.073.741.824 ≈ 59,6 GiB.\n• Byte in Bit: mal 8, der Präfix bleibt gleich (1 MB = 10^6 Byte = 8 × 10^6 Bit = 8 Mbit).\nMerke: „i\"-Präfixe sind binär; die Byte→Bit-Umrechnung ändert nur den Faktor 8, nicht den Präfix.",
+    "erklaerungLang": "Richtig und falsch bei Präfixen.\n• 1 GiB = 1.073.741.824 Byte ist rund 7,4 % größer als 1 GB = 1.000.000.000 Byte – die Einheiten sind nicht identisch.\n• 1 KiB = 1.024 Byte ist größer, nicht kleiner als 1 kB = 1.000 Byte.\n• USB-Stick: 64.000.000.000 Byte ÷ 1.073.741.824 ≈ 59,6 GiB.\n• Byte in Bit: mal 8, der Präfix bleibt gleich (1 MB = 10^6 Byte = 8 × 10^6 Bit = 8 Mbit).\nMerke: „i“-Präfixe sind binär; die Byte→Bit-Umrechnung ändert nur den Faktor 8, nicht den Präfix.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen",
     "distraktorErklaerungen": [
       "",
@@ -8256,7 +8256,7 @@
       }
     ],
     "erklaerungKurz": "Hersteller: {tb} TB = {tb} × 10^12 Byte. OS: Byte ÷ 2^30 ≈ {s3|1} GiB. Die Differenz zur Werbeangabe ist reiner Umrechnungseffekt.",
-    "erklaerungLang": "So rechnest du TB in GiB um:\n• Schritt 1: {tb} TB = {s1} Byte (dezimal, SI).\n• Schritt 2: 1 GiB = 2^30 Byte = {s2} Byte (binär, IEC).\n• Schritt 3: {s1} / {s2} ≈ {s3|1} GiB.\nMerke: Bei TB→GiB „schrumpft\" die Anzeige um rund 6,9 %, bei TB→TiB um ca. 9,1 %.",
+    "erklaerungLang": "So rechnest du TB in GiB um:\n• Schritt 1: {tb} TB = {s1} Byte (dezimal, SI).\n• Schritt 2: 1 GiB = 2^30 Byte = {s2} Byte (binär, IEC).\n• Schritt 3: {s1} / {s2} ≈ {s3|1} GiB.\nMerke: Bei TB→GiB „schrumpft“ die Anzeige um rund 6,9 %, bei TB→TiB um ca. 9,1 %.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen",
     "variablen": {
       "tb": {
@@ -8298,7 +8298,7 @@
       }
     ],
     "erklaerungKurz": "MB → Byte: × 10^6. Byte → Bit: × 8. Bit → Mbit: ÷ 10^6. Kurzform: MB × 8 = Mbit ({mb} MB = {s3} Mbit).",
-    "erklaerungLang": "So rechnest du MB in Mbit um:\n• Schritt 1: {mb} MB = {s1} Byte.\n• Schritt 2: × 8 = {s2} Bit.\n• Schritt 3: ÷ 1.000.000 = {s3} Mbit.\n• Da beide Einheiten den dezimalen Präfix „Mega\" tragen, genügt der Faktor 8: MB × 8 = Mbit.\nMerke: Wichtig für Übertragungszeiten, da Bandbreiten in Mbit/s angegeben werden.",
+    "erklaerungLang": "So rechnest du MB in Mbit um:\n• Schritt 1: {mb} MB = {s1} Byte.\n• Schritt 2: × 8 = {s2} Bit.\n• Schritt 3: ÷ 1.000.000 = {s3} Mbit.\n• Da beide Einheiten den dezimalen Präfix „Mega“ tragen, genügt der Faktor 8: MB × 8 = Mbit.\nMerke: Wichtig für Übertragungszeiten, da Bandbreiten in Mbit/s angegeben werden.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen",
     "variablen": {
       "mb": {
@@ -8331,12 +8331,12 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Genau umgekehrt: 'G' (Giga) ist der dezimale SI-Präfix, 'Gi' (Gibi) der binäre IEC-Präfix.",
+      "Genau umgekehrt: „G“ (Giga) ist der dezimale SI-Präfix, „Gi“ (Gibi) der binäre IEC-Präfix.",
       "1 Gibit ist mit 1.073.741.824 Bit rund 7,4 % größer als 1 Gbit (1.000.000.000 Bit).",
-      "Es geht um Bit, nicht um Byte – 'bit' steht in beiden Einheiten explizit dabei."
+      "Es geht um Bit, nicht um Byte – „bit“ steht in beiden Einheiten explizit dabei."
     ],
     "erklaerungKurz": "1 Gbit = 10^9 Bit, 1 Gibit = 2^30 Bit = 1.073.741.824 Bit. Übertragungsraten (z. B. 1 Gbit/s bei Gigabit-Ethernet) werden immer dezimal angegeben.",
-    "erklaerungLang": "Netzwerk-Übertragungsraten nutzen dezimale SI-Präfixe.\n• 1 Gbit/s = 1.000.000.000 Bit/s.\n• Der binäre Gegenwert Gibit (2^30 Bit) spielt praktisch kaum eine Rolle, ist aber für Prüfungen wichtig: Unterschied rund 7,4 %.\nMerke: Präfixe mit „i\" (Ki, Mi, Gi, Ti) sind binär, ohne „i\" dezimal.",
+    "erklaerungLang": "Netzwerk-Übertragungsraten nutzen dezimale SI-Präfixe.\n• 1 Gbit/s = 1.000.000.000 Bit/s.\n• Der binäre Gegenwert Gibit (2^30 Bit) spielt praktisch kaum eine Rolle, ist aber für Prüfungen wichtig: Unterschied rund 7,4 %.\nMerke: Präfixe mit „i“ (Ki, Mi, Gi, Ti) sind binär, ohne „i“ dezimal.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen"
   },
   {

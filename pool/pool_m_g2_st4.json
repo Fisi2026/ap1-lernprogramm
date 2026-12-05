@@ -132,10 +132,10 @@
     "schwierigkeit": 4,
     "frage": "Nach einer Häufung von Störungsmeldungen startet der IT-Support der Lohraer Supportzentrum GmbH einen Verbesserungszyklus nach PDCA. Bewerte die folgenden Aussagen zu diesem konkreten Vorgehen jeweils als wahr oder falsch.",
     "erklaerungKurz": "Plan = Ziel und Maßnahmen festlegen, Do = im kleinen Rahmen erproben, Check = Wirkung an den vorher festgelegten Kennzahlen messen, Act = Bewährtes standardisieren bzw. bei Misserfolg neu planen. Der Zyklus endet nicht mit einem erfolgreichen Check.",
-    "erklaerungLang": "Der Fall prüft nicht die vier Buchstaben, sondern die Zuordnung konkreter Handlungen – und zwei verbreitete Denkfehler.\n• Plan: Hier entsteht das messbare Ziel. „Erstlösungsquote von 55 auf 70 Prozent in sechs Monaten\" nennt Ausgangswert, Zielwert und Termin – ohne diese drei Angaben hätte die Check-Phase keinen Vergleichsmaßstab.\n• Do: Die Erprobung in EINEM Team ist der Kern der Do-Phase. Sie ist bewusst begrenzt, damit ein Fehlschlag nicht den ganzen Support trifft.\n• Der erste Denkfehler: Ein erfolgreicher Check beendet den Zyklus NICHT. Erst die Act-Phase schreibt das Bewährte als Standard fest – ohne sie bleibt die Verbesserung ein Einzelversuch, der nach dem Pilotteam wieder verschwindet.\n• Act hat zwei Ausgänge: standardisieren bei Erfolg, oder mit den gewonnenen Erkenntnissen zurück in die Plan-Phase. Deshalb ist PDCA ein Kreis und keine Linie.\n• Der zweite Denkfehler: KVP setzt auf kleine Schritte, aber nicht auf ungemessene. Gerade weil jeder Schritt klein ist, lässt sich seine Wirkung nur an Kennzahlen erkennen – ohne Messung fehlt die Grundlage für die nächste Runde.\nMerke: Ohne Act wird aus dem Pilotprojekt kein Standard, und ohne Messung aus KVP ein Bauchgefühl.",
+    "erklaerungLang": "Der Fall prüft nicht die vier Buchstaben, sondern die Zuordnung konkreter Handlungen – und zwei verbreitete Denkfehler.\n• Plan: Hier entsteht das messbare Ziel. „Erstlösungsquote von 55 auf 70 Prozent in sechs Monaten“ nennt Ausgangswert, Zielwert und Termin – ohne diese drei Angaben hätte die Check-Phase keinen Vergleichsmaßstab.\n• Do: Die Erprobung in EINEM Team ist der Kern der Do-Phase. Sie ist bewusst begrenzt, damit ein Fehlschlag nicht den ganzen Support trifft.\n• Der erste Denkfehler: Ein erfolgreicher Check beendet den Zyklus NICHT. Erst die Act-Phase schreibt das Bewährte als Standard fest – ohne sie bleibt die Verbesserung ein Einzelversuch, der nach dem Pilotteam wieder verschwindet.\n• Act hat zwei Ausgänge: standardisieren bei Erfolg, oder mit den gewonnenen Erkenntnissen zurück in die Plan-Phase. Deshalb ist PDCA ein Kreis und keine Linie.\n• Der zweite Denkfehler: KVP setzt auf kleine Schritte, aber nicht auf ungemessene. Gerade weil jeder Schritt klein ist, lässt sich seine Wirkung nur an Kennzahlen erkennen – ohne Messung fehlt die Grundlage für die nächste Runde.\nMerke: Ohne Act wird aus dem Pilotprojekt kein Standard, und ohne Messung aus KVP ein Bauchgefühl.",
     "aussagen": [
       {
-        "text": "Die Festlegung des Ziels „Erstlösungsquote innerhalb von sechs Monaten von 55 % auf 70 % steigern\" gehört in die Plan-Phase.",
+        "text": "Die Festlegung des Ziels „Erstlösungsquote innerhalb von sechs Monaten von 55 % auf 70 % steigern“ gehört in die Plan-Phase.",
         "wahr": true
       },
       {
@@ -170,10 +170,10 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 4,
-    "frage": "Beim Abnahmetest einer neuen Arbeitsplatzumgebung fällt auf: Ein Testfall ist im Testprotokoll als „bestanden\" eingetragen, obwohl das dokumentierte Ist-Ergebnis vom Soll-Ergebnis abweicht. Im Bemerkungsfeld steht „Abweichung unkritisch, mündlich mit dem Kunden geklärt\". Wie ist fachlich korrekt damit umzugehen?",
+    "frage": "Beim Abnahmetest einer neuen Arbeitsplatzumgebung fällt auf: Ein Testfall ist im Testprotokoll als „bestanden“ eingetragen, obwohl das dokumentierte Ist-Ergebnis vom Soll-Ergebnis abweicht. Im Bemerkungsfeld steht „Abweichung unkritisch, mündlich mit dem Kunden geklärt“. Wie ist fachlich korrekt damit umzugehen?",
     "optionen": [
       "Der Eintrag bleibt unverändert, weil der Kunde der Abweichung mündlich zugestimmt hat. Das Testprotokoll wird ohnehin nur intern verwendet und dient allein der eigenen Übersicht; eine Änderung würde den Abschluss unnötig verzögern.",
-      "Der Testfall wird als „nicht bestanden\" gewertet, die Abweichung als Mangel dokumentiert und entweder behoben oder mit schriftlicher Freigabe des Auftraggebers als geänderte Sollvorgabe festgeschrieben.",
+      "Der Testfall wird als „nicht bestanden“ gewertet, die Abweichung als Mangel dokumentiert und entweder behoben oder mit schriftlicher Freigabe des Auftraggebers als geänderte Sollvorgabe festgeschrieben.",
       "Das Soll-Ergebnis wird nachträglich an das gemessene Ist-Ergebnis angepasst, damit Testfall und Protokoll übereinstimmen. Der Testfall gilt damit als bestanden und die Abnahme kann ohne Rückfragen abgeschlossen werden.",
       "Der Testfall wird ersatzlos aus dem Protokoll entfernt, weil er zu keinem eindeutigen Ergebnis geführt hat. Ein Testfall, dessen Bewertung strittig ist, hat in einem Abnahmeprotokoll nichts zu suchen und verfälscht die Gesamtquote."
     ],
@@ -184,8 +184,8 @@
       "Falsch: Das Soll-Ergebnis stammt aus den vereinbarten Anforderungen. Wird es nachträglich an das Ist angepasst, verliert der Test seine Aussagekraft – jeder Test wäre dann per Definition bestanden.",
       "Falsch: Das Ergebnis war eindeutig – es wich vom Soll ab. Das Entfernen des Testfalls vernichtet einen Nachweis und lässt die zugehörige Anforderung ungeprüft."
     ],
-    "erklaerungKurz": "Soll ungleich Ist bedeutet „nicht bestanden\". Die Abweichung wird als Mangel dokumentiert und behoben – oder die geänderte Sollvorgabe wird schriftlich vom Auftraggeber freigegeben.",
-    "erklaerungLang": "Ein Testprotokoll hält je Testfall Vorbedingung, Testschritte, Soll-Ergebnis, Ist-Ergebnis und Bewertung fest. Die Bewertung folgt zwingend dem Vergleich von Soll und Ist – ein „bestanden\" trotz Abweichung macht das Protokoll als Nachweis wertlos. Bei der Abnahme nach § 640 BGB ist das Protokoll die zentrale Grundlage dafür, welche Leistungen vertragsgemäß erbracht wurden; Mängel sollten dort vorbehalten werden. Fachlich korrekt ist deshalb: Bewertung „nicht bestanden\", Abweichung als Mangel dokumentieren, dann entweder nachbessern und erneut testen oder – wenn die Abweichung tatsächlich akzeptabel ist – die Anforderung schriftlich ändern und den Testfall mit neuem Soll erneut durchführen. Nachträgliche Anpassungen des Solls an das Ist oder das Löschen unbequemer Testfälle sind Dokumentationsfehler.",
+    "erklaerungKurz": "Soll ungleich Ist bedeutet „nicht bestanden“. Die Abweichung wird als Mangel dokumentiert und behoben – oder die geänderte Sollvorgabe wird schriftlich vom Auftraggeber freigegeben.",
+    "erklaerungLang": "Ein Testprotokoll hält je Testfall Vorbedingung, Testschritte, Soll-Ergebnis, Ist-Ergebnis und Bewertung fest. Die Bewertung folgt zwingend dem Vergleich von Soll und Ist – ein „bestanden“ trotz Abweichung macht das Protokoll als Nachweis wertlos. Bei der Abnahme nach § 640 BGB ist das Protokoll die zentrale Grundlage dafür, welche Leistungen vertragsgemäß erbracht wurden; Mängel sollten dort vorbehalten werden. Fachlich korrekt ist deshalb: Bewertung „nicht bestanden“, Abweichung als Mangel dokumentieren, dann entweder nachbessern und erneut testen oder – wenn die Abweichung tatsächlich akzeptabel ist – die Anforderung schriftlich ändern und den Testfall mit neuem Soll erneut durchführen. Nachträgliche Anpassungen des Solls an das Ist oder das Löschen unbequemer Testfälle sind Dokumentationsfehler.",
     "verweis": "Modul 05, Abschnitt 5.2, Testprotokoll und Abnahme"
   },
   {
@@ -218,7 +218,7 @@
     ],
     "distraktorErklaerungen": [
       "",
-      "Falsch: Das BSI empfiehlt im IT-Grundschutz keinen anlasslosen regelmäßigen Wechsel mehr. Häufige Zwangswechsel führen zu vorhersehbaren Mustern wie „Sommer2026!\". Gewechselt wird bei Verdacht auf Kompromittierung.",
+      "Falsch: Das BSI empfiehlt im IT-Grundschutz keinen anlasslosen regelmäßigen Wechsel mehr. Häufige Zwangswechsel führen zu vorhersehbaren Mustern wie „Sommer2026!“. Gewechselt wird bei Verdacht auf Kompromittierung.",
       "",
       "",
       "",
@@ -256,7 +256,7 @@
       "Falsch: Nicht vereinbarte Zusatzleistungen verschieben Aufwand und Termine unbemerkt, sind nicht vergütet und nicht dokumentiert. Im Streitfall existiert für die Funktion weder eine Anforderung noch ein Testfall."
     ],
     "erklaerungKurz": "Abweichungen zwischen Lastenheft und Pflichtenheft sind zu dokumentieren und mit dem Auftraggeber zu klären; eine Realisierung erfolgt über eine vereinbarte Änderung des Pflichtenhefts inklusive Auswirkung auf Aufwand, Termin und Preis.",
-    "erklaerungLang": "Das Lastenheft beschreibt aus Sicht des Auftraggebers das „Was\" und „Wofür\", das Pflichtenheft die vom Auftragnehmer zugesagte Umsetzung („Wie\") und wird nach Abstimmung zur maßgeblichen Leistungsbeschreibung. Fehlt eine Lastenheft-Anforderung im Pflichtenheft, liegt entweder ein Übertragungsfehler oder eine bewusste, aber nicht dokumentierte Abgrenzung vor – beides muss aufgeklärt werden, statt es einseitig zu entscheiden. Der saubere Weg: Abweichung dokumentieren, dem Auftraggeber vorlegen, gemeinsam bewerten und bei gewünschter Umsetzung einen Änderungsantrag stellen, der Aufwand, Termin und Preis neu festschreibt. So bleiben Leistungsumfang, Kalkulation und die spätere Abnahme konsistent. Stille Zusatzleistungen und einseitiges Weglassen führen dagegen regelmäßig zu Streit bei der Abnahme.",
+    "erklaerungLang": "Das Lastenheft beschreibt aus Sicht des Auftraggebers das „Was“ und „Wofür“, das Pflichtenheft die vom Auftragnehmer zugesagte Umsetzung („Wie“) und wird nach Abstimmung zur maßgeblichen Leistungsbeschreibung. Fehlt eine Lastenheft-Anforderung im Pflichtenheft, liegt entweder ein Übertragungsfehler oder eine bewusste, aber nicht dokumentierte Abgrenzung vor – beides muss aufgeklärt werden, statt es einseitig zu entscheiden. Der saubere Weg: Abweichung dokumentieren, dem Auftraggeber vorlegen, gemeinsam bewerten und bei gewünschter Umsetzung einen Änderungsantrag stellen, der Aufwand, Termin und Preis neu festschreibt. So bleiben Leistungsumfang, Kalkulation und die spätere Abnahme konsistent. Stille Zusatzleistungen und einseitiges Weglassen führen dagegen regelmäßig zu Streit bei der Abnahme.",
     "verweis": "Modul 04, Abschnitt 4.1 – Lastenheft und Pflichtenheft"
   }
 ]

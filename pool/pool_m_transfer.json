@@ -227,7 +227,7 @@
       "Der Fehler liegt bei der Namensauflösung (DNS), nicht bei der Transportschicht."
     ],
     "erklaerungKurz": "IP funktioniert, Name nicht ⇒ DNS-Problem. DNS ist ein Dienst der Anwendungsschicht (Schicht 7); nslookup prüft gezielt die Namensauflösung.",
-    "erklaerungLang": "Die Symptomkopplung 'IP geht, Name geht nicht' isoliert das Problem eindeutig auf die Namensauflösung (DNS). DNS ist ein Anwendungsschicht-Dienst (Schicht 7 des OSI-Modells). Das passende Diagnosewerkzeug ist nslookup, das einen Domainnamen gegen den DNS-Server auflöst und so zeigt, ob und welche Antwort kommt. ping prüft die Erreichbarkeit auf Schicht 3 (funktioniert hier per IP), format und chkdsk sind Datenträgerbefehle ohne Netzwerkbezug. Diese Aufgabe koppelt das OSI-Schichtmodell mit der praktischen Konsolen-Fehlersuche.",
+    "erklaerungLang": "Die Symptomkopplung „IP geht, Name geht nicht“ isoliert das Problem eindeutig auf die Namensauflösung (DNS). DNS ist ein Anwendungsschicht-Dienst (Schicht 7 des OSI-Modells). Das passende Diagnosewerkzeug ist nslookup, das einen Domainnamen gegen den DNS-Server auflöst und so zeigt, ob und welche Antwort kommt. ping prüft die Erreichbarkeit auf Schicht 3 (funktioniert hier per IP), format und chkdsk sind Datenträgerbefehle ohne Netzwerkbezug. Diese Aufgabe koppelt das OSI-Schichtmodell mit der praktischen Konsolen-Fehlersuche.",
     "verweis": "Modul 03, Abschnitt 3.2 – OSI-Schichten (DNS = Schicht 7); Konsolen-Diagnose siehe Modul 04, Abschnitt 4.5"
   },
   {
@@ -427,7 +427,7 @@
       "Auch mit Einwilligung (Art. 6) bleibt die Pflicht zur Sicherheit der Verarbeitung (Art. 32) bestehen."
     ],
     "erklaerungKurz": "Art. 32 DSGVO (Sicherheit der Verarbeitung) fordert risikoangemessene TOM wie Verschlüsselung, Zugriffskontrolle und Pseudonymisierung.",
-    "erklaerungLang": "Diese Aufgabe koppelt die Rechtsgrundlage mit den passenden Schutzmaßnahmen. Art. 32 DSGVO ('Sicherheit der Verarbeitung') verpflichtet Verantwortliche zu geeigneten technischen und organisatorischen Maßnahmen, die dem Risiko angemessen sind – genannt werden u. a. Verschlüsselung, Pseudonymisierung, Sicherstellung von Vertraulichkeit/Integrität/Verfügbarkeit und Belastbarkeit. Die Norm ist technikneutral (kein bestimmtes Produkt). TOM sind verpflichtend, und auch eine Einwilligung nach Art. 6 entbindet nicht von der Pflicht zur Sicherheit der Verarbeitung nach Art. 32.",
+    "erklaerungLang": "Diese Aufgabe koppelt die Rechtsgrundlage mit den passenden Schutzmaßnahmen. Art. 32 DSGVO („Sicherheit der Verarbeitung“) verpflichtet Verantwortliche zu geeigneten technischen und organisatorischen Maßnahmen, die dem Risiko angemessen sind – genannt werden u. a. Verschlüsselung, Pseudonymisierung, Sicherstellung von Vertraulichkeit/Integrität/Verfügbarkeit und Belastbarkeit. Die Norm ist technikneutral (kein bestimmtes Produkt). TOM sind verpflichtend, und auch eine Einwilligung nach Art. 6 entbindet nicht von der Pflicht zur Sicherheit der Verarbeitung nach Art. 32.",
     "verweis": "Modul 06, Abschnitt 6.1 – DSGVO (Art. 32) gekoppelt mit TOM/Rechtsgrundlagen"
   },
   {

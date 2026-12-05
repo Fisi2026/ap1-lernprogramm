@@ -168,6 +168,8 @@ Q1-Gesamtplan in docs/archiv/PLAENE.md. Beides nicht vermischen.
 | 6 | Promoter/Bremser (FK07) | teilweise (2) | 2-3 Fragen: zuordnung (Rollen im Veränderungsprozess) |
 | 7 | Anonymisierung (2), ISMS (3), Virenschutz (3), NAS (3) (FK03/FK06) | teilweise | je 1-2 Fragen ergänzen, Format mc/erklaeren |
 
+> **Nachgemessen 06.12.2026:** Medienkompetenz und Kundenbefragung sind keine Katalog-Lücke mehr (`DUENNSTELLEN_2026-12-06.md`); Nutzer-Entscheid: geschlossen.
+
 **Was gegenüber der alten Liste WEGGEFALLEN ist** (alle am 2026-07-10 geschlossen, in der alten
 Fassung aber nie abgehakt): Englische Fachtexte · Security by Design · Wertschöpfung ·
 GUI-Maskenentwurf · KI im Störungsmanagement · Betroffenenrechte (jetzt 6 Treffer) ·

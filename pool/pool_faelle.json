@@ -113,7 +113,7 @@
           ""
         ],
         "erklaerungKurz": "Funktionale Anforderungen sagen, WAS das System tut. Nicht-funktionale sagen, WIE GUT es das tut: Leistung, Bedienbarkeit, Sicherheit, Portabilität. Beide gehören ins Lastenheft.",
-        "erklaerungLang": "Die Unterscheidung entscheidet später über die Abnahme. Funktional sind Ausleihe erfassen, Bericht ausgeben, Wartungstermin anlegen – jede Aussage der Form „das System tut X\". Nicht-funktional sind Antwortzeit, Bedienbarkeit, Sicherheit, Portabilität, Verfügbarkeit und Wartbarkeit – Aussagen der Form „das System tut es so gut, dass Y\". Nicht-funktionale Anforderungen sind ausdrücklich NICHT nebensächlich: Sie gehören ins Lastenheft und sind der häufigste Streitpunkt bei der Abnahme, weil sie oft unmessbar formuliert werden. „Das System muss schnell sein\" ist wertlos; „antwortet bei dreißig gleichzeitigen Nutzern binnen zwei Sekunden\" ist prüfbar. Wer eine nicht-funktionale Anforderung nicht messbar macht, kann sie nicht einfordern.",
+        "erklaerungLang": "Die Unterscheidung entscheidet später über die Abnahme. Funktional sind Ausleihe erfassen, Bericht ausgeben, Wartungstermin anlegen – jede Aussage der Form „das System tut X“. Nicht-funktional sind Antwortzeit, Bedienbarkeit, Sicherheit, Portabilität, Verfügbarkeit und Wartbarkeit – Aussagen der Form „das System tut es so gut, dass Y“. Nicht-funktionale Anforderungen sind ausdrücklich NICHT nebensächlich: Sie gehören ins Lastenheft und sind der häufigste Streitpunkt bei der Abnahme, weil sie oft unmessbar formuliert werden. „Das System muss schnell sein“ ist wertlos; „antwortet bei dreißig gleichzeitigen Nutzern binnen zwei Sekunden“ ist prüfbar. Wer eine nicht-funktionale Anforderung nicht messbar macht, kann sie nicht einfordern.",
         "verweis": "Modul 04, Abschnitt 4.1 – Funktionale und nicht-funktionale Anforderungen"
       },
       {
@@ -564,12 +564,12 @@
         "loesungIndex": 0,
         "distraktorErklaerungen": [
           "",
-          "„Möglichst bald\" ist weder terminiert noch messbar, „modern und zeitgemäß\" nicht überprüfbar.",
-          "„Deutlich verbessert\" und „zufriedener\" sind nicht messbar und es fehlt ein Termin.",
+          "„Möglichst bald“ ist weder terminiert noch messbar, „modern und zeitgemäß“ nicht überprüfbar.",
+          "„Deutlich verbessert“ und „zufriedener“ sind nicht messbar und es fehlt ein Termin.",
           "Ohne feste Stückzahl und ohne Termin ist das Ziel weder spezifisch noch messbar noch terminiert."
         ],
         "erklaerungKurz": "SMART verlangt Ziele, die spezifisch, messbar, attraktiv/akzeptiert, realistisch und terminiert sind. Nur die erste Formulierung nennt eine konkrete Stückzahl, ein überprüfbares Ergebnis, eine Budgetgrenze und einen festen Termin.",
-        "erklaerungLang": "SMART ist eine Prüfregel für Zielformulierungen. Spezifisch: Was genau soll erreicht werden (zwölf Arbeitsplätze, betriebsbereit, im Netz erreichbar)? Messbar: Woran wird der Erfolg festgestellt (Stückzahl, Budgeteinhaltung)? Attraktiv beziehungsweise akzeptiert: Tragen die Beteiligten das Ziel mit? Realistisch: Ist es mit den vorhandenen Mitteln erreichbar? Terminiert: Bis wann (31.08.)? Unscharfe Ziele wie „möglichst bald\" oder „deutlich verbessert\" lassen sich am Projektende nicht überprüfen und taugen daher nicht als Abnahmemaßstab.",
+        "erklaerungLang": "SMART ist eine Prüfregel für Zielformulierungen. Spezifisch: Was genau soll erreicht werden (zwölf Arbeitsplätze, betriebsbereit, im Netz erreichbar)? Messbar: Woran wird der Erfolg festgestellt (Stückzahl, Budgeteinhaltung)? Attraktiv beziehungsweise akzeptiert: Tragen die Beteiligten das Ziel mit? Realistisch: Ist es mit den vorhandenen Mitteln erreichbar? Terminiert: Bis wann (31.08.)? Unscharfe Ziele wie „möglichst bald“ oder „deutlich verbessert“ lassen sich am Projektende nicht überprüfen und taugen daher nicht als Abnahmemaßstab.",
         "verweis": "Modul 01, Abschnitt 1.1 – SMART-Prinzip für Ziele"
       }
     ]
@@ -702,7 +702,7 @@
         "loesungIndex": 0,
         "distraktorErklaerungen": [
           "",
-          "Wirtschaftlichkeit bedeutet nicht „billigster Preis\", sondern das beste Verhältnis von Aufwand und Ertrag über die Nutzungsdauer.",
+          "Wirtschaftlichkeit bedeutet nicht „billigster Preis“, sondern das beste Verhältnis von Aufwand und Ertrag über die Nutzungsdauer.",
           "Die Gewährleistung verpflichtet zur Nacherfüllung, sagt aber nichts über die Reaktionszeit. Genau diese Zusage ist Gegenstand eines Servicevertrags.",
           "Ein Losentscheid ist keine fachliche Begründung; die Angebote unterscheiden sich gerade in Service und Verfügbarkeit."
         ],
@@ -768,7 +768,7 @@
           }
         ],
         "erklaerungKurz": "Das Testprotokoll dokumentiert jeden durchgeführten Testfall mit Soll- und Ist-Ergebnis, Datum und Prüfer – unabhängig davon, ob der Test bestanden wurde. Nur so ist später nachweisbar, was tatsächlich geprüft wurde.",
-        "erklaerungLang": "Ein Testfall beschreibt die Ausgangslage (Vorbedingungen), die konkreten Eingaben oder Handlungsschritte und das erwartete Ergebnis. Im Testprotokoll wird das tatsächliche Ergebnis gegenübergestellt und der Testfall als bestanden oder nicht bestanden bewertet, ergänzt um Datum, Prüfer und die getestete Version. Die Dokumentation auch bestandener Tests ist wesentlich: Sie belegt gegenüber dem Auftraggeber den Prüfumfang, dient bei der Abnahme als Nachweis und macht bei späteren Fehlern nachvollziehbar, ob ein Fall überhaupt geprüft wurde. Im Werkstatt-Beispiel hätte ein Testfall „Schulungssoftware startet nach Image-Aufspielung\" den Fehler vor dem Rollout aufgedeckt.\nUnd ein Testfall ist nicht schon deshalb bestanden, weil nichts abstürzt. Bestanden heißt: Das tatsächliche Ergebnis stimmt mit dem vorher festgelegten erwarteten Ergebnis überein. Ein Programm, das fehlerfrei durchläuft und dabei den falschen Wert ausgibt, hat den Testfall nicht bestanden.",
+        "erklaerungLang": "Ein Testfall beschreibt die Ausgangslage (Vorbedingungen), die konkreten Eingaben oder Handlungsschritte und das erwartete Ergebnis. Im Testprotokoll wird das tatsächliche Ergebnis gegenübergestellt und der Testfall als bestanden oder nicht bestanden bewertet, ergänzt um Datum, Prüfer und die getestete Version. Die Dokumentation auch bestandener Tests ist wesentlich: Sie belegt gegenüber dem Auftraggeber den Prüfumfang, dient bei der Abnahme als Nachweis und macht bei späteren Fehlern nachvollziehbar, ob ein Fall überhaupt geprüft wurde. Im Werkstatt-Beispiel hätte ein Testfall „Schulungssoftware startet nach Image-Aufspielung“ den Fehler vor dem Rollout aufgedeckt.\nUnd ein Testfall ist nicht schon deshalb bestanden, weil nichts abstürzt. Bestanden heißt: Das tatsächliche Ergebnis stimmt mit dem vorher festgelegten erwarteten Ergebnis überein. Ein Programm, das fehlerfrei durchläuft und dabei den falschen Wert ausgibt, hat den Testfall nicht bestanden.",
         "verweis": "Modul 05, Abschnitt 5.2 – Testfälle und Testprotokoll"
       },
       {
@@ -927,7 +927,7 @@
           }
         ],
         "erklaerungKurz": "Reaktionszeit und Wiederherstellungszeit sind zwei verschiedene Zusagen: Die erste betrifft nur den Beginn der Bearbeitung, die zweite die tatsächliche Wiederverfügbarkeit. Wer beides verwechselt, überschätzt den Wert eines SLA erheblich.",
-        "erklaerungLang": "Ein Service Level Agreement konkretisiert die Qualität einer Dienstleistung über messbare Kennzahlen: Servicezeiten (wann überhaupt gearbeitet wird), Reaktionszeit (Zeit von der Störungsmeldung bis zum Beginn der Bearbeitung), Wiederherstellungszeit (Zeit bis zur Wiederverfügbarkeit) und Verfügbarkeit in Prozent. Häufig kommen Eskalationsstufen und Vertragsstrafen (Pönalen) hinzu. Die typische Fehlvorstellung ist die Gleichsetzung von Reaktions- und Wiederherstellungszeit: Eine Zusage „Reaktion in vier Stunden\" verpflichtet lediglich dazu, sich innerhalb der Servicezeit binnen vier Stunden der Sache anzunehmen. Fällt die Meldung auf Freitagabend, beginnt die Frist bei Servicezeiten von 8–17 Uhr erst am Montagmorgen.\nDie Bezugsgröße entscheidet mit: Dieselben 99,9 % bedeuten 8,76 Stunden zulässige Ausfallzeit im Kalenderjahr, aber nur rund 2,3 Stunden, wenn sie sich allein auf die vereinbarte Servicezeit von montags bis freitags 8 bis 17 Uhr beziehen. Wer ein SLA prüft, sucht zuerst nach dieser Bezugsgröße.",
+        "erklaerungLang": "Ein Service Level Agreement konkretisiert die Qualität einer Dienstleistung über messbare Kennzahlen: Servicezeiten (wann überhaupt gearbeitet wird), Reaktionszeit (Zeit von der Störungsmeldung bis zum Beginn der Bearbeitung), Wiederherstellungszeit (Zeit bis zur Wiederverfügbarkeit) und Verfügbarkeit in Prozent. Häufig kommen Eskalationsstufen und Vertragsstrafen (Pönalen) hinzu. Die typische Fehlvorstellung ist die Gleichsetzung von Reaktions- und Wiederherstellungszeit: Eine Zusage „Reaktion in vier Stunden“ verpflichtet lediglich dazu, sich innerhalb der Servicezeit binnen vier Stunden der Sache anzunehmen. Fällt die Meldung auf Freitagabend, beginnt die Frist bei Servicezeiten von 8–17 Uhr erst am Montagmorgen.\nDie Bezugsgröße entscheidet mit: Dieselben 99,9 % bedeuten 8,76 Stunden zulässige Ausfallzeit im Kalenderjahr, aber nur rund 2,3 Stunden, wenn sie sich allein auf die vereinbarte Servicezeit von montags bis freitags 8 bis 17 Uhr beziehen. Wer ein SLA prüft, sucht zuerst nach dieser Bezugsgröße.",
         "verweis": "Modul 07, Abschnitt 7.1 – SLA-Kennzahlen"
       },
       {

@@ -147,3 +147,5 @@ Nutzer-Entscheide 04.12.2026 je Befund; umgesetzt in parallelen Worktree-Sitzung
 | N46-18 | erledigt | `document.title` je Bereich (`App.tsx`); `titelfokus.jsdom.test.tsx` |
 | N46-19 | erledigt | Fokus beim Bereichswechsel auf die `h1`; `titelfokus.jsdom.test.tsx` |
 | N46-20 | erledigt | 14 × `label-content-name-mismatch` (Themenknopf-Name beginnt jetzt mit dem sichtbaren Text) und 2 × `scrollable-region-focusable` (Statistik-Tabelle, Trace-Code mit `tabIndex`) behoben; `tools/sichtpruefung/axe_grenzen.json` leer (16 → 0) |
+
+**Nachtrag 06.12.2026:** Die mit „Live offen“ geführten Punkte (N46-4, -5, -10, -17) sind an der Live-Seite gemessen (403 bei http auf /api, HSTS und Referrer-Policy, charset=utf-8, security.txt 200); N46-14 steht im Ruleset „main“.

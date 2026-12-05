@@ -566,7 +566,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 1,
-    "frage": "Was ist unter dem Begriff 'Qualität' im Sinne des Qualitätsmanagements zu verstehen?",
+    "frage": "Was ist unter dem Begriff „Qualität“ im Sinne des Qualitätsmanagements zu verstehen?",
     "optionen": [
       "Qualität bedeutet die Erfüllung von vorgegebenen Anforderungen und Kundenerwartungen. Ein günstiges Produkt ist nicht automatisch von geringerer Qualität, wenn es alle Anforderungen erfüllt.",
       "Qualität ist gleichbedeutend mit einem hohen Preis und einer exklusiven Ausstattung. Hohe Qualität weisen vor allem teure Produkte auf; ein günstiges Produkt ist meist von geringerer Qualität.",
@@ -630,7 +630,7 @@
     "schwierigkeit": 2,
     "frage": "Welche Aussage unterscheidet korrekt Verifizierung und Validierung?",
     "optionen": [
-      "Verifizierung prüft, ob ein Produkt oder Prozess den Spezifikationen entspricht ('Produkt richtig gebaut'). Validierung prüft, ob das richtige Produkt für den Zweck des Kunden gebaut wurde ('richtiges Produkt gebaut'). Beides ist notwendig für hohe Qualität.",
+      "Verifizierung prüft, ob ein Produkt oder Prozess den Spezifikationen entspricht („Produkt richtig gebaut“). Validierung prüft, ob das richtige Produkt für den Zweck des Kunden gebaut wurde („richtiges Produkt gebaut“). Beides ist notwendig für hohe Qualität.",
       "Verifizierung und Validierung unterscheiden sich nur im Zeitpunkt: Die Verifizierung erfolgt vor, die Validierung nach der Auslieferung an den Kunden; beide beantworten aber dieselbe Frage, nämlich ob das gelieferte Produkt der vereinbarten technischen Spezifikation entspricht.",
       "Validierung ist nur in der Softwareentwicklung relevant, weil dort der Kundennutzen schwer messbar ist. Bei der Einrichtung von Hardware genügt die Verifizierung, da sich Geräte vollständig anhand ihres Datenblatts beurteilen lassen.",
       "Validierung ist so aufwendig und teuer, dass sie in der Praxis meist entfällt. Üblich ist die Verifizierung, weil sich die Zufriedenheit des Kunden erst nach der Übergabe zeigt."
@@ -642,8 +642,8 @@
       "Falsch: Validierung ist bei allen Produkten und Prozessen wichtig — Hardware, Software, Dienstleistungen.",
       "Beide Schritte sind für hohe Qualität notwendig."
     ],
-    "erklaerungKurz": "Verifizierung = 'Produkt richtig gebaut?' (entspricht Spezifikation). Validierung = 'richtiges Produkt gebaut?' (erfüllt Kundenbedarf). Beide sind notwendig.",
-    "erklaerungLang": "Verifizierung fragt „Richtig gebaut?\", Validierung fragt „Das Richtige gebaut?\".\n• Verifizierung (verify) stellt die Frage 'Haben wir das Produkt nach Spezifikation gebaut?' – technische Tests prüfen, ob jedes Anforderungsdetail erfüllt ist.\n• Validierung (validate) stellt die Frage 'Haben wir das richtige Produkt gebaut – nämlich das, was der Kunde wirklich braucht?' – geprüft wird der praktische Nutzen.\n• Beispiel Arbeitsplatzeinrichtung, Verifizierung: Sind alle Komponenten korrekt installiert (Testprotokoll)?\n• Beispiel Arbeitsplatzeinrichtung, Validierung: Kann der Benutzer mit dem Arbeitsplatz produktiv arbeiten?\nMerke: Idealerweise werden beide durchgeführt – die Unterscheidung ist oft in QM-Fragen enthalten (QM = Qualitätsmanagement).",
+    "erklaerungKurz": "Verifizierung = „Produkt richtig gebaut?“ (entspricht Spezifikation). Validierung = „richtiges Produkt gebaut?“ (erfüllt Kundenbedarf). Beide sind notwendig.",
+    "erklaerungLang": "Verifizierung fragt „Richtig gebaut?“, Validierung fragt „Das Richtige gebaut?“.\n• Verifizierung (verify) stellt die Frage „Haben wir das Produkt nach Spezifikation gebaut?“ – technische Tests prüfen, ob jedes Anforderungsdetail erfüllt ist.\n• Validierung (validate) stellt die Frage „Haben wir das richtige Produkt gebaut – nämlich das, was der Kunde wirklich braucht?“ – geprüft wird der praktische Nutzen.\n• Beispiel Arbeitsplatzeinrichtung, Verifizierung: Sind alle Komponenten korrekt installiert (Testprotokoll)?\n• Beispiel Arbeitsplatzeinrichtung, Validierung: Kann der Benutzer mit dem Arbeitsplatz produktiv arbeiten?\nMerke: Idealerweise werden beide durchgeführt – die Unterscheidung ist oft in QM-Fragen enthalten (QM = Qualitätsmanagement).",
     "verweis": "Modul 05, Abschnitt 5.1 – Verifizierung und Validierung: die Standardverwechslung"
   },
   {
@@ -690,7 +690,7 @@
     "gebiet": "A3",
     "typ": "dropdown",
     "schwierigkeit": 3,
-    "frage": "Im PDCA-Zyklus der Aschendorf Kartonagenwerk GmbH: 'Die Fehlerquote bei Arbeitsplatzbau wird täglich gemessen und mit dem Ziel (2 %) verglichen' — dies ist die Phase ___. 'Die etablierte Checkliste wird um fehlende Punkte ergänzt und als neuer Standard verankert' — dies ist die Phase ___.",
+    "frage": "Im PDCA-Zyklus der Aschendorf Kartonagenwerk GmbH: „Die Fehlerquote bei Arbeitsplatzbau wird täglich gemessen und mit dem Ziel (2 %) verglichen“ — dies ist die Phase ___. „Die etablierte Checkliste wird um fehlende Punkte ergänzt und als neuer Standard verankert“ — dies ist die Phase ___.",
     "luecken": [
       {
         "optionen": [
@@ -803,7 +803,7 @@
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Die Hilkenbach Optikerkette GmbH führt eine Checkliste für die Arbeitsplatz-Einrichtung ein. Nach einem Monat sinkt die Fehlerquote von 8 % auf 4 %. Das Ziel von 2 % ist noch nicht erreicht. Welche PDCA-Phase folgt jetzt? Nennen Sie 2 konkrete Maßnahmen, die eingeleitet werden könnten.",
-    "musterloesung": "Die Phase, die folgt, ist 'Act' — Handlungsphase. Erkenntnisse aus der Check-Phase (Fehlerquote 4 %) werden genutzt, um den Prozess zu optimieren. Zwei konkrete Maßnahmen könnten sein: (1) Checkliste erweitern/vertiefen — fehlende oder unklar formulierte Prüfpunkte hinzufügen, um häufige Fehlerquellen besser zu erfassen. (2) Schulung intensivieren — Techniker gezielt schulen in den Bereichen, wo die restlichen 4 % Fehler auftreten (z.B. Netzwerk-Konfiguration, Peripherie-Treiber). Danach folgt ein neuer PDCA-Zyklus (Plan) mit den angepassten Maßnahmen und verbesserter Checkliste.",
+    "musterloesung": "Die Phase, die folgt, ist „Act“ — Handlungsphase. Erkenntnisse aus der Check-Phase (Fehlerquote 4 %) werden genutzt, um den Prozess zu optimieren. Zwei konkrete Maßnahmen könnten sein: (1) Checkliste erweitern/vertiefen — fehlende oder unklar formulierte Prüfpunkte hinzufügen, um häufige Fehlerquellen besser zu erfassen. (2) Schulung intensivieren — Techniker gezielt schulen in den Bereichen, wo die restlichen 4 % Fehler auftreten (z.B. Netzwerk-Konfiguration, Peripherie-Treiber). Danach folgt ein neuer PDCA-Zyklus (Plan) mit den angepassten Maßnahmen und verbesserter Checkliste.",
     "erklaerungKurz": "Nach Messung (Check) folgt Act — die Optimierungsphase. Aus der Erkenntnis (4 % Fehler noch zu viel) werden Maßnahmen abgeleitet und umgesetzt.",
     "erklaerungLang": "Nach der Check-Phase (Messung: 4 % Fehlerquote) beginnt sofort die Act-Phase.\n• In Act werden nicht nur die positiven Erkenntnisse gewürdigt (Verbesserung von 8 % auf 4 %), sondern auch die verbleibende Lücke analysiert.\n• Checklisten-Optimierung: Die bestehende Checkliste hat bereits gewirkt (Fehler halbiert), hat aber offensichtlich noch Schwachstellen. Die lassen sich gezielt analysieren und in neue Prüfpunkte oder klarere Formulierungen umwandeln.\n• Schulung und Training: Techniker erhalten zusätzliche Schulung in den Bereichen, in denen Fehler weiterhin vorkommen.\n• Arbeitsumgebung: Möglicherweise sind Abläufe zu optimieren oder die Ausrüstung ist zu verbessern.\n• Nach den Act-Maßnahmen folgt sofort ein neuer Plan, in dem die angepassten Prozesse mit dem neuen Ziel (2 %) geplant werden.\nMerke: Ziel nicht erreicht heißt Act, nicht Aufgeben – eine typische IHK-Praxisaufgabe zum PDCA-Verständnis (IHK = Industrie- und Handelskammer).",
     "verweis": "Modul 05, Abschnitt 5.2 — PDCA-Zyklus und kontinuierliche Verbesserung",
@@ -1051,7 +1051,7 @@
       }
     ],
     "erklaerungKurz": "Qualitätsplanung ist strategisch (Was ist das Ziel?). Qualitätslenkung ist operativ (Wie erreichen wir das Ziel?). Beide sind notwendig.",
-    "erklaerungLang": "Die Qualitätsplanung legt die Ziele fest, die Qualitätslenkung setzt sie im laufenden Prozess um.\n• Qualitätsplanung (P wie Plan im PDCA) definiert Qualitätsziele (z.B. 'Fehlerquote unter 2 %'), Qualitätskriterien (was akzeptabel ist), Qualitätsmittel (Prüfmittel, Testabdeckung) und Verantwortlichkeiten.\n• Sie ist strategisch und findet einmalig pro Projekt bzw. Prozess statt.\n• Qualitätslenkung (D wie Do im PDCA) setzt die Planung um: Prozesse werden nach Plan durchgeführt, Abweichungen werden erkannt (z.B. ein Arbeitsplatz erfüllt die Kriterien nicht) und Korrekturmaßnahmen eingeleitet (z.B. Nachbessern, erneute Kalibrierung).\n• Sie ist operativ und findet täglich statt.\nMerke: Ohne gute Planung keine klaren Ziele, ohne gute Lenkung keine Umsetzung – beide sind essentiell.",
+    "erklaerungLang": "Die Qualitätsplanung legt die Ziele fest, die Qualitätslenkung setzt sie im laufenden Prozess um.\n• Qualitätsplanung (P wie Plan im PDCA) definiert Qualitätsziele (z.B. „Fehlerquote unter 2 %“), Qualitätskriterien (was akzeptabel ist), Qualitätsmittel (Prüfmittel, Testabdeckung) und Verantwortlichkeiten.\n• Sie ist strategisch und findet einmalig pro Projekt bzw. Prozess statt.\n• Qualitätslenkung (D wie Do im PDCA) setzt die Planung um: Prozesse werden nach Plan durchgeführt, Abweichungen werden erkannt (z.B. ein Arbeitsplatz erfüllt die Kriterien nicht) und Korrekturmaßnahmen eingeleitet (z.B. Nachbessern, erneute Kalibrierung).\n• Sie ist operativ und findet täglich statt.\nMerke: Ohne gute Planung keine klaren Ziele, ohne gute Lenkung keine Umsetzung – beide sind essentiell.",
     "verweis": "Modul 05, Abschnitt 5.2 — Qualitätsplanung und Qualitätslenkung"
   },
   {
@@ -1067,7 +1067,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein Techniker der Steinbrenner Bestattungen e.K. richtet 12 identische Arbeitsplätze ein und möchte Kosten sparen. Er erstellt ein Testprotokoll für den ersten Arbeitsplatz, unterschreibt es und sagt, dass die anderen 11 'identisch' sind — keine Protokolle nötig. Warum ist diese Vorgehensweise falsch?",
+    "frage": "Ein Techniker der Steinbrenner Bestattungen e.K. richtet 12 identische Arbeitsplätze ein und möchte Kosten sparen. Er erstellt ein Testprotokoll für den ersten Arbeitsplatz, unterschreibt es und sagt, dass die anderen 11 „identisch“ sind — keine Protokolle nötig. Warum ist diese Vorgehensweise falsch?",
     "optionen": [
       "Weil es nicht nachvollziehbar ist, wer die Einrichtung durchgeführt hat, und im Garantiefall und bei Audits jeder Arbeitsplatz separat dokumentiert sein muss. Fehlende Protokolle gefährden die Qualitätsnachweise.",
       "Weil sich dadurch keine Kosten sparen lassen: Das Ausfüllen eines Protokolls dauert nur wenige Minuten und verursacht keinen nennenswerten Aufwand. Der Techniker hätte die elf weiteren Protokolle also ohne Mehrkosten ausfüllen können.",
@@ -1199,7 +1199,7 @@
     "frage": "Beschreiben Sie, warum Testprotokolle für die Brügmann Bauplanung GmbH bei der Arbeitsplatz-Abnahme unverzichtbar sind. Nennen Sie mindestens 3 Gründe und erklären Sie je kurz.",
     "musterloesung": "Testprotokolle sind für die Arbeitsplatz-Abnahme unverzichtbar aus folgenden Gründen: (1) Objektivität und Nachvollziehbarkeit: Das Testprotokoll dokumentiert objektiv, welche Prüfpunkte getestet wurden und mit welchem Ergebnis. Dies wird nicht von der Erinnerung oder subjektiven Einschätzung abhängig, sondern ist schwarz auf weiß nachvollziehbar. (2) Haftung und Fehlerverfolgung: Wenn später ein Fehler bei einem Arbeitsplatz entdeckt wird, kann aus dem Testprotokoll ermittelt werden, ob dieser Fehler bereits bei der Abnahme vorhanden war oder danach entstanden ist. Dies schützt das Unternehmen vor unberechtigten Reklamationen und Gewährleistungsfällen. (3) Audit- und Compliance-Sicherheit: Audits verlangen Belege dafür, dass Qualitätskontrollprozesse durchgeführt werden. Testprotokolle sind dieser Beleg und zeigen, dass das Unternehmen ein funktionierendes QM-System hat. (4) Rechtliche Absicherung: Das unterschriebene Testprotokoll ist eine rechtliche Bestätigung, dass die Abnahme durchgeführt wurde und der Arbeitsplatz freigegeben wurde. Im Streitfall kann das Testprotokoll vor Gericht verwendet werden.",
     "erklaerungKurz": "Testprotokolle sind essenzielle Beweise für korrekte Qualitätskontrolle. Sie schützen das Unternehmen, ermöglichen Fehleranalyse und sind Audit-Nachweis.",
-    "erklaerungLang": "Testprotokolle sind nicht 'nett zu haben', sondern notwendig für ein professionelles Qualitätsmanagementsystem.\n• Qualitätssicherung: Die dokumentierte Abnahme stellt sicher, dass jeder Arbeitsplatz nach gleichen Standards geprüft wird. Das reduziert Fehlerquoten und Benutzer-Frustrationen.\n• Risikomanagement und Haftung: Behauptet ein Benutzer später, der Arbeitsplatz funktioniere nicht, kann das Unternehmen zeigen: 'Im Testprotokoll vom XX.XX.XXXX wurde dies und das geprüft und war OK.' Tritt das Problem jetzt auf, ist es wahrscheinlich nach der Abnahme entstanden. Das stärkt die Position bei unberechtigten Reklamationen.\n• Kontinuierliche Verbesserung: Aus den Testprotokollen lassen sich Trends analysieren ('9/10 Fehler sind Netzwerk-Konfiguration'). Das ist die Grundlage für KVP – Fehlerprävention durch verbesserte Checklisten und Schulung (KVP = Kontinuierlicher Verbesserungsprozess).\n• ISO 9001-Konformität und Audits: Die ISO 9001 verlangt Nachweise dafür, dass Prozesse kontrolliert werden; Testprotokolle sind dieser Nachweis (ISO = International Organization for Standardization).\nMerke: Ohne Testprotokolle fehlt im Audit und im Streitfall der Nachweis, dass geprüft wurde.",
+    "erklaerungLang": "Testprotokolle sind nicht „nett zu haben“, sondern notwendig für ein professionelles Qualitätsmanagementsystem.\n• Qualitätssicherung: Die dokumentierte Abnahme stellt sicher, dass jeder Arbeitsplatz nach gleichen Standards geprüft wird. Das reduziert Fehlerquoten und Benutzer-Frustrationen.\n• Risikomanagement und Haftung: Behauptet ein Benutzer später, der Arbeitsplatz funktioniere nicht, kann das Unternehmen zeigen: „Im Testprotokoll vom XX.XX.XXXX wurde dies und das geprüft und war OK.“ Tritt das Problem jetzt auf, ist es wahrscheinlich nach der Abnahme entstanden. Das stärkt die Position bei unberechtigten Reklamationen.\n• Kontinuierliche Verbesserung: Aus den Testprotokollen lassen sich Trends analysieren („9/10 Fehler sind Netzwerk-Konfiguration“). Das ist die Grundlage für KVP – Fehlerprävention durch verbesserte Checklisten und Schulung (KVP = Kontinuierlicher Verbesserungsprozess).\n• ISO 9001-Konformität und Audits: Die ISO 9001 verlangt Nachweise dafür, dass Prozesse kontrolliert werden; Testprotokolle sind dieser Nachweis (ISO = International Organization for Standardization).\nMerke: Ohne Testprotokolle fehlt im Audit und im Streitfall der Nachweis, dass geprüft wurde.",
     "verweis": "Modul 05, Abschnitt 5.2 — Testprotokoll als QM-Grundinstrument",
     "schluesselbegriffe": {
       "pflicht": [
@@ -1283,7 +1283,7 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Falsch: Interne Audits (Selbstbewertung) und externe Audits (Fremd-Bewertung durch akkreditierte Stelle) sind grundsätzlich unterschiedlich. Das Unternehmen kann sich nicht 'eins aussuchen'.",
+      "Falsch: Interne Audits (Selbstbewertung) und externe Audits (Fremd-Bewertung durch akkreditierte Stelle) sind grundsätzlich unterschiedlich. Das Unternehmen kann sich nicht „eins aussuchen“.",
       "Falsch: Interne Audits sind sehr wertvoll als kontinuierliche Selbstkontrolle. Sie ermöglichen frühzeitige Erkennung von Problemen vor dem externen Audit.",
       "Das externe Audit ist Voraussetzung für das Zertifikat."
     ],
@@ -1335,7 +1335,7 @@
       }
     ],
     "erklaerungKurz": "Verifizierung = technische Konformität. Validierung = praktischer Nutzen. Ohne Validierung kann ein technisch korrektes Produkt trotzdem unbrauchbar sein.",
-    "erklaerungLang": "Verifizierung prüft die technische Spezifikation, Validierung den Geschäftszweck des Kunden.\n• Verifizierung antwortet auf die Frage 'Ist das Produkt technisch korrekt gebaut?' und prüft objektivierbare, messbare Kriterien.\n• Beispiel Arbeitsplatz: Das Netzwerk antwortet auf ping, der Monitor hat 1920x1080, der Drucker druckt.\n• Validierung antwortet auf 'Erfüllt das Produkt den Geschäftszweck des Kunden?' und ist subjektiver und pragmatischer.\n• Beispiel Arbeitsplatz: Der Nutzer kann produktiv arbeiten, die benötigte Software läuft flüssig, die Ergonomie stimmt.\n• Das Risiko bei alleiniger Verifizierung ist real: Ein Arbeitsplatz kann alle technischen Anforderungen erfüllen und trotzdem praktisch wertlos sein, wenn Software und ergonomische Ausstattung nicht zum Benutzer passen.\nMerke: Verifizierung fragt „Was haben wir versprochen?\", Validierung „Was braucht der Kunde wirklich?\" – erst beides zusammen genügt.",
+    "erklaerungLang": "Verifizierung prüft die technische Spezifikation, Validierung den Geschäftszweck des Kunden.\n• Verifizierung antwortet auf die Frage „Ist das Produkt technisch korrekt gebaut?“ und prüft objektivierbare, messbare Kriterien.\n• Beispiel Arbeitsplatz: Das Netzwerk antwortet auf ping, der Monitor hat 1920x1080, der Drucker druckt.\n• Validierung antwortet auf „Erfüllt das Produkt den Geschäftszweck des Kunden?“ und ist subjektiver und pragmatischer.\n• Beispiel Arbeitsplatz: Der Nutzer kann produktiv arbeiten, die benötigte Software läuft flüssig, die Ergonomie stimmt.\n• Das Risiko bei alleiniger Verifizierung ist real: Ein Arbeitsplatz kann alle technischen Anforderungen erfüllen und trotzdem praktisch wertlos sein, wenn Software und ergonomische Ausstattung nicht zum Benutzer passen.\nMerke: Verifizierung fragt „Was haben wir versprochen?“, Validierung „Was braucht der Kunde wirklich?“ – erst beides zusammen genügt.",
     "verweis": "Modul 05, Abschnitt 5.1 – Verifizierung und Validierung als komplementäre Prüfverfahren"
   },
   {
@@ -1352,9 +1352,9 @@
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Qualitätslenkung (Quality Control)",
-    "musterloesung": "Qualitätslenkung ist der operative Prozess, bei dem geplante Maßnahmen umgesetzt und während der Umsetzung kontinuierlich überwacht werden. Im Gegensatz zur Qualitätsplanung (strategisch, am Anfang) und Qualitätssicherung (prüfend, am Ende) ist Qualitätslenkung das 'Lenken' der laufenden Produktion. Qualitätslenkung beinhaltet: (1) Prozessüberwachung — werden die Standards eingehalten? (2) Sofortkorrektur — wenn Abweichungen auftreten, werden diese unmittelbar behoben. (3) Dokumentation von Abweichungen und Korrekturen. Qualitätslenkung ist 'live' — während der Arbeit, nicht nur nachher. Dies reduziert die Anzahl der Fehler insgesamt und macht die Qualitätssicherung ('Prüfung am Ende') einfacher. Im PDCA-Zyklus entspricht Qualitätslenkung der Do-Phase, in der das geplante Verfahren durchgeführt wird, aber nicht unbeobachtet, sondern mit Steuerung.",
+    "musterloesung": "Qualitätslenkung ist der operative Prozess, bei dem geplante Maßnahmen umgesetzt und während der Umsetzung kontinuierlich überwacht werden. Im Gegensatz zur Qualitätsplanung (strategisch, am Anfang) und Qualitätssicherung (prüfend, am Ende) ist Qualitätslenkung das „Lenken“ der laufenden Produktion. Qualitätslenkung beinhaltet: (1) Prozessüberwachung — werden die Standards eingehalten? (2) Sofortkorrektur — wenn Abweichungen auftreten, werden diese unmittelbar behoben. (3) Dokumentation von Abweichungen und Korrekturen. Qualitätslenkung ist „live“ — während der Arbeit, nicht nur nachher. Dies reduziert die Anzahl der Fehler insgesamt und macht die Qualitätssicherung („Prüfung am Ende“) einfacher. Im PDCA-Zyklus entspricht Qualitätslenkung der Do-Phase, in der das geplante Verfahren durchgeführt wird, aber nicht unbeobachtet, sondern mit Steuerung.",
     "erklaerungKurz": "Qualitätslenkung ist die operative Überwachung und Korrektur während der Ausführung. Sie unterscheidet sich von Planung (vorher) und Sicherung (nachher).",
-    "erklaerungLang": "Qualitätslenkung ist das Steuern des Prozesses während der Ausführung – nicht erst die Prüfung am Ende.\n• Sie wird oft missverstanden als 'nur Prüfung'.\n• Beispiel Arbeitsplatz-Einrichtung: Während der Techniker den Arbeitsplatz aufbaut, folgt er der Checkliste, wechselt zwischen Ausführung und Selbstprüfung, erkennt kleine Fehler sofort und behebt sie live.\n• Qualitätslenkung umfasst auch Anpassungen an veränderte Bedingungen, z.B. 'Die Software ist nicht verfügbar, die Priorität muss angepasst werden'.\n• Diese Anpassungen werden dokumentiert und dem Qualitätssicherungs-Bereich mitgeteilt.\n• Dadurch werden viele Fehler gar nicht erst geboren, sondern schon in der Lenkungsphase unterbunden.\nMerke: Fehler früh zu verhindern senkt die Fehlerquote erheblich und ist wirtschaftlicher als Reparatur am Ende.",
+    "erklaerungLang": "Qualitätslenkung ist das Steuern des Prozesses während der Ausführung – nicht erst die Prüfung am Ende.\n• Sie wird oft missverstanden als „nur Prüfung“.\n• Beispiel Arbeitsplatz-Einrichtung: Während der Techniker den Arbeitsplatz aufbaut, folgt er der Checkliste, wechselt zwischen Ausführung und Selbstprüfung, erkennt kleine Fehler sofort und behebt sie live.\n• Qualitätslenkung umfasst auch Anpassungen an veränderte Bedingungen, z.B. „Die Software ist nicht verfügbar, die Priorität muss angepasst werden“.\n• Diese Anpassungen werden dokumentiert und dem Qualitätssicherungs-Bereich mitgeteilt.\n• Dadurch werden viele Fehler gar nicht erst geboren, sondern schon in der Lenkungsphase unterbunden.\nMerke: Fehler früh zu verhindern senkt die Fehlerquote erheblich und ist wirtschaftlicher als Reparatur am Ende.",
     "verweis": "Modul 05, Abschnitt 5.2 — Qualitätslenkung als operative Steuerung im QM-System",
     "schluesselbegriffe": {
       "pflicht": [
@@ -1499,8 +1499,8 @@
       "Durchführung: System wird hochgefahren, kein Ergebnis dokumentiert"
     ],
     "fehlerZeile": 3,
-    "erklaerungKurz": "Das Testprotokoll muss das TATSÄCHLICHE ERGEBNIS dokumentieren. 'Kein Ergebnis dokumentiert' ist keine zulässige Eintragung und verletzt die Dokumentationspflicht.",
-    "erklaerungLang": "Ein Testprotokoll ohne dokumentiertes Testergebnis ist ungültig.\n• Ein Testprotokoll ist ein verbindliches Dokumentationsmittel und muss alle Pflichtangaben enthalten: Tester, Datum, erwartetes Ergebnis UND tatsächliches Ergebnis.\n• Die Zeile 'Durchführung: System wird hochgefahren, kein Ergebnis dokumentiert' ist unvollständig und nicht nachverfolgbar.\n• Korrekt müsste sie lauten: 'Tatsächliches Ergebnis: System startete erfolgreich / System startete mit Fehlern [Fehlerdetails]'.\nMerke: Ohne dokumentiertes Ist-Ergebnis lässt sich nichts vergleichen – dann ist das Protokoll wertlos.",
+    "erklaerungKurz": "Das Testprotokoll muss das TATSÄCHLICHE ERGEBNIS dokumentieren. „Kein Ergebnis dokumentiert“ ist keine zulässige Eintragung und verletzt die Dokumentationspflicht.",
+    "erklaerungLang": "Ein Testprotokoll ohne dokumentiertes Testergebnis ist ungültig.\n• Ein Testprotokoll ist ein verbindliches Dokumentationsmittel und muss alle Pflichtangaben enthalten: Tester, Datum, erwartetes Ergebnis UND tatsächliches Ergebnis.\n• Die Zeile „Durchführung: System wird hochgefahren, kein Ergebnis dokumentiert“ ist unvollständig und nicht nachverfolgbar.\n• Korrekt müsste sie lauten: „Tatsächliches Ergebnis: System startete erfolgreich / System startete mit Fehlern [Fehlerdetails]“.\nMerke: Ohne dokumentiertes Ist-Ergebnis lässt sich nichts vergleichen – dann ist das Protokoll wertlos.",
     "verweis": "Modul 05, Abschnitt 5.2: Testprotokolle und Dokumentation von Testergebnissen"
   },
   {
@@ -1531,7 +1531,7 @@
       "Qualitätslenkung ist operative Steuerung während der laufenden Arbeit, nicht im Audit."
     ],
     "erklaerungKurz": "Qualitätssicherung (QS) ist systematische Überprüfung; der Auditor prüft, ob Prozesse eingehalten werden. Audit ist ein Werkzeug der QS.",
-    "erklaerungLang": "Die vier QM-Teilbereiche nach ISO 9000: Planung, Lenkung, Sicherung, Verbesserung – das Audit gehört zur Qualitätssicherung (QM = Qualitätsmanagement; ISO = International Organization for Standardization).\n• Qualitätsplanung – Ziele festlegen, Prozesse designen, z. B. 'Backup täglich um 22:00'.\n• Qualitätslenkung – operative Steuerung während der Durchführung, z. B. den Backup-Status überprüfen.\n• Qualitätssicherung – systematische Prüfung, z. B. ein Audit alle 6 Monate.\n• Qualitätsverbesserung – aus den Prüfergebnissen Verbesserungen ableiten.\nMerke: Das Audit ist klassisches Werkzeug der QS – es prüft auf Einhaltung von Vereinbarungen und dokumentiert Abweichungen (QS = Qualitätssicherung).",
+    "erklaerungLang": "Die vier QM-Teilbereiche nach ISO 9000: Planung, Lenkung, Sicherung, Verbesserung – das Audit gehört zur Qualitätssicherung (QM = Qualitätsmanagement; ISO = International Organization for Standardization).\n• Qualitätsplanung – Ziele festlegen, Prozesse designen, z. B. „Backup täglich um 22:00“.\n• Qualitätslenkung – operative Steuerung während der Durchführung, z. B. den Backup-Status überprüfen.\n• Qualitätssicherung – systematische Prüfung, z. B. ein Audit alle 6 Monate.\n• Qualitätsverbesserung – aus den Prüfergebnissen Verbesserungen ableiten.\nMerke: Das Audit ist klassisches Werkzeug der QS – es prüft auf Einhaltung von Vereinbarungen und dokumentiert Abweichungen (QS = Qualitätssicherung).",
     "verweis": "Modul 05, Abschnitt 5.2 – QM-Phasen und ihre Zuordnung"
   },
   {
@@ -1551,7 +1551,7 @@
     "paare": [
       [
         "Qualitätsplanung",
-        "Festlegung: 'Verfügbarkeit muss mind. 99,5 % sein'; Design: Redundante Server, tägliche Backups"
+        "Festlegung: „Verfügbarkeit muss mind. 99,5 % sein“; Design: Redundante Server, tägliche Backups"
       ],
       [
         "Qualitätslenkung",
