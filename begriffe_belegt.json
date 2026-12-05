@@ -556,6 +556,14 @@
    "fenster": 400,
    "belegt": "2026-12-03 - A59 Commit 2 (BUILD_LOG 357): M08-011, M08-605, M08-607, M08-608 nannten die 2021 gestrichene Altersgrenze 25 fuer Auszubildende (§ 60 Abs. 1 BetrVG, gemessen BUILD_LOG 356 Punkt J).",
    "entwarnung": ["2021"]
+  },
+  {
+   "begriff": "Kostenvoranschlag",
+   "definition": "Gesetz: Kostenanschlag (§ 649, § 632 Abs. 3 BGB). Berechnung der voraussichtlichen Kosten, im Regelfall ohne Gewaehr fuer die Richtigkeit, im Zweifel nicht zu vergueten; bei zu erwartender wesentlicher Ueberschreitung Anzeigepflicht, der Besteller kann kuendigen. Bindend ist der Antrag/das Angebot (§ 145 BGB).",
+   "abgrenzung": "Nicht als rechtlich bindendes Angebot oder Festpreis darstellen. Bindung an die Summe gibt es nur, wenn die Gewaehr uebernommen wurde.",
+   "verbotene_nachbarn": ["rechtlich bindend"],
+   "fenster": 150,
+   "belegt": "2026-12-06 - A89 (BUILD_LOG 378): Kurs 02 Selbsttest nannte den Kostenvoranschlag ein rechtlich bindendes Angebot; geprueft am Gesetzestext (gesetze-im-internet.de, §§ 145, 632, 649 BGB)."
   }
  ]
 }

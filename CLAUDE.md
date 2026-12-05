@@ -35,3 +35,7 @@ Feste Projekt-Agenten in `.claude/agents/` (Modell und Werkzeuge stehen dort): `
 - Der Arbeitsbaum ist die Wahrheit, nicht die Doku.
 - Nach einer Änderung an der Live-Seite selbst im eingebauten Browser prüfen (`regeln/git.md`, 26.11.2026).
 - Am Ende einer Runde: `BUILD_LOG.md`-Eintrag mit Schlusszeile „Damit offen: …“.
+- Übergaben gehen IMMER (auch) ins Postfach `Fisi2026/ap1-postfach`: an gmail = Kommentar in PR 1, an web.de = PR 2
+  (Nutzer-Entscheid 06.12.2026, `regeln/git.md`).
+- Seit 06.12.2026 läuft alles in der Cloud (Nutzer: „mache ab jetzt alles in der cloud“): Leit- und Unter-Sitzungen als Cloud-Sitzungen
+  (`start_session` mit `target: "cloud"`), der PC kann aus sein. Arbeitsweg: Skill `fisi:fisi-lernapp`, „Cloud baut, PC misst“.

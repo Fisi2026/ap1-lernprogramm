@@ -87,7 +87,7 @@
   },
   {
    "id": "A52",
-   "titel": "Plugin fisi 1.3.27 in gmail installieren (Release werkzeuge-fisi1.3.27-shell1.2.1 liegt vor, .plugin per SendUserFile) – Prüfsummen messen, `tools/plugin/installiert.txt` nachziehen",
+   "titel": "Plugin fisi 1.3.28 in gmail UND web.de installieren (.plugin per SendUserFile) – Prüfsummen messen, `tools/plugin/installiert.txt` nachziehen; bis dahin Kontext mit get_usage messen",
    "status": "offen",
    "beleg": "BUILD_LOG 348, 358, 362, 368, 371, 376 (web.de 1.3.27 gemessen 05.12.)"
   },
@@ -526,10 +526,16 @@
   {
    "id": "A89",
    "titel": "Kurs 02 Z. 619 „Kostenvoranschlag … rechtlich bindend“ am Gesetzestext (§ 649 BGB) prüfen, Spickzettel/Pool nachscannen (Fehler angenommen, nicht belegt)",
-   "status": "offen",
-   "beleg": "docs/befunde/DUENNSTELLEN_2026-12-06.md Abschnitt 6"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 378: §§ 145, 632 Abs. 3, 649 BGB gelesen – Satz war falsch, korrigiert; Anker in begriffe_belegt.json; einzige Fundstelle"
   },
   {
+   "id": "A91",
+   "titel": "Signiertes Werkzeug-Release 1.3.28 (`tools/werkzeug_release.sh`, vorher Nutzer fragen)",
+   "status": "offen",
+   "beleg": "BUILD_LOG 378"
+ },
+ {
    "id": "A90",
    "titel": "BUILD_LOG nach Release v2.14.20 rotieren (tools/rotiere.py)",
    "status": "offen",
