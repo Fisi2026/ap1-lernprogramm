@@ -508,8 +508,8 @@
   {
    "id": "A86",
    "titel": "13 lokale Zweige `claude/*` sichten (Inhalt auf main?) und löschen – nur mit Nutzer-Ja",
-   "status": "offen",
-   "beleg": "BUILD_LOG 373"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 374: 13 Zweige gesichtet (9 blob-gleich/leer, 4 überarbeitet auf main), alle gelöscht; Namen+SHAs in _to_delete/helfer/a86_zweige.txt"
   }
  ]
 }
