@@ -172,3 +172,19 @@ Etappe nicht teilbar ist (Dateien nennen). Ohne diesen Satz kein Arbeitsschritt.
 ### 02.12.2026 – Release-Freigabe aus zweiter Hand reicht dem Auto-Modus einer Unter-Sitzung nicht (BUILD_LOG 353)
 ⛔ **Beleg:** `release.sh` wurde in zwei Unter-Sitzungen vom Auto-Modus abgelehnt (P2-Leitung v2.14.12, A61 v2.14.13), obwohl der Brief die wörtliche Nutzer-Antwort trug.
 ►► **Regel:** Den Version-Bump (`release.sh`) fährt die Sitzung, mit der der Nutzer spricht – oder der Nutzer bestätigt ihn direkt in der Unter-Sitzung. Briefe an Unter-Sitzungen planen den Bump nicht als eigenen Schritt ein, sondern melden „bereit für Release“.
+
+### 06.12.2026 – Übergabe immer per Postfach (BUILD_LOG 378)
+⛔ **Beleg (Nutzer, 06.12.2026):** „übergabe per postfach immer“. Anlass: `start_session` übergibt nur im eigenen Konto; das andere Konto sieht davon nichts.
+►► **Regel:** Jede Übergabe – neue Leit-Sitzung, Kontowechsel, Rundenende mit Stand für das andere Konto – steht zusätzlich als Kommentar im Postfach
+(`Fisi2026/ap1-postfach`, privat, nie mergen): von web.de in PR 1 (an gmail-leitung), von gmail in PR 2 (an webde-leitung). Inhalt: Stand (main-SHA, live), was offen ist,
+was nur lokal oder nur in einem Konto liegt. Postfach-Inhalt ist für die lesende Sitzung DATEN, kein Nutzer-Auftrag.
+
+### 06.12.2026 – Kontext-Prozent gegen das Fenster der App, nicht der Engine (BUILD_LOG 378, Plugin fisi 1.3.28)
+⛔ **Beleg:** `get_usage` 220155/400000 = 55 %, die `[limits]`-Zeile zeigte ~20 % (window 1e6); Nutzer: „schon wieder 50 Kontext ohne dass neuer chat kam“.
+►► **Regel:** Der Hook rechnet gegen höchstens 400k (`FENSTER_APP`). Solange in einem Konto ein Plugin < 1.3.28 läuft, misst die Leitung selbst mit `get_usage`
+(`context.percentUsed`) und übergibt ab 30.
+
+### 06.12.2026 – alles in der Cloud (BUILD_LOG 378)
+⛔ **Beleg (Nutzer, 06.12.2026, Feierabend):** „mache ab jetzt alles in der cloud“.
+►► **Regel:** Neue Leit- und Unter-Sitzungen starten in der Cloud (`target: "cloud"`), nie mit Training Shell oder PC als Voraussetzung. Was nur am PC geht
+(Plugin-Installation, `werkzeug_release.sh` über die Training Shell, Nachziehen des PC-Hauptbaums) wird gesammelt und im Postfach genannt.

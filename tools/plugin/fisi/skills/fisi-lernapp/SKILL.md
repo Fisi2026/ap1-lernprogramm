@@ -251,7 +251,7 @@ Ein Chat = eine Etappe (z. B. N44 C2): Start, Arbeit, `check.sh`, Commit, Push, 
 Leit-Sitzung (`start_session`, Abschnitt „Übergabe“) – nie nur vorschlagen, nie fragen (Nutzer 04.12.2026: „achte darauf das du
 keinen neuen orch chat vorschlägst sondern startest. das auch überall sicherstellen“). Grund (Doku costs.md, gemessen 14.10.): jede Anfrage traegt den ganzen bisherigen Verlauf; zehn Etappen in
 einem Chat (535k Tokens Kontext) kosteten ein Vielfaches derselben Arbeit in kurzen Chats. Der Hook meldet ab Start+150k Tokens Kontext (Startwert = erste Messung der Sitzung, im Plugin-Store – übersteht Container-Neustarts; Plugin-Namen „fisi“ nie ändern).
-**Absolute Schwelle 30 % Kontext (Plugin 1.3.24, BUILD_LOG 367):** ab `c.percent ≥ 30` trägt JEDE `[limits]`-Zeile das Präfix
+**Absolute Schwelle 30 % Kontext (Plugin 1.3.24, BUILD_LOG 367; Fenster der App seit 1.3.28, BUILD_LOG 378: Tokens gegen höchstens 400k, nicht `c.percent` der Engine):** ab 30 % trägt JEDE `[limits]`-Zeile das Präfix
 „⛔ ÜBERGABE FÄLLIG“ – auch wenn der Startwert unsicher ist (gemessen 03.12.: Wiederaufnahme mit Start 267k, erste Start+k-Warnung
 erst bei ~42 %, die Leitung lief über 30 %).
 **Riegel „Etappe fertig“ (Plugin 1.3.27, BUILD_LOG 375):** sieht der Hook im Werkzeugergebnis die gitc-Zeile

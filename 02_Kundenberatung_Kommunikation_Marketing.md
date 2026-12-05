@@ -616,7 +616,7 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 
 <details>
 <summary>Lösung anzeigen</summary>
-1. **Datenblatt:** informativ, spezifiziert Technik, nicht rechtlich verbindlich | **Kostenvoranschlag:** Angebot, beinhaltet Preise und Konditionen, rechtlich bindend
+1. **Datenblatt:** informativ, spezifiziert Technik, nicht rechtlich verbindlich | **Kostenvoranschlag** (Gesetz: Kostenanschlag): Berechnung der voraussichtlichen Kosten eines konkreten Auftrags, im Regelfall ohne Gewähr für die Richtigkeit, also kein Festpreis. Ist eine wesentliche Überschreitung zu erwarten, muss der Unternehmer sie unverzüglich anzeigen; der Kunde kann dann kündigen (§ 649 BGB). Im Zweifel ist er nicht zu vergüten (§ 632 Abs. 3 BGB). Anders das **Angebot:** daran ist man gebunden, wenn die Bindung nicht ausgeschlossen ist (§ 145 BGB)
 2. **Zielgruppe:** Datenblatt für Techniker | Kostenvoranschlag für Einkauf/Geschäftsführung
 </details>
 

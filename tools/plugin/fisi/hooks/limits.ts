@@ -67,6 +67,12 @@ export const REGELN = '[regeln] Etappe zuerst zerlegen (Worktree-Sitzung, nur Or
    uebergabe-bei-30-prozent): bei 30 % Kontext selbst in einer neuen Sitzung weitermachen, nicht vorschlagen. Gemessen 03.12.:
    die Stufen Start+k sind relativ - nach einer Uebergabe/Wiederaufnahme (Start 267k, „unsicher") kam die erste Warnung erst
    bei ~42 %, die Leitung lief ueber 30 % ohne zu uebergeben. Darum ab UEBERGABE_PROZENT JEDE [limits]-Zeile mit Praefix. */
+/* 06.12.2026 (Plugin 1.3.28, BUILD_LOG 378): Fenster der App statt Fenster der Engine. Gemessen 06.12. (Nutzer: „schon wieder 50
+   Kontext ohne dass neuer chat kam"): get_usage meldete 220155 von 400000 Tokens (55 %), die Engine gab dem Hook window 1e6 -
+   die [limits]-Zeile zeigte ~20 %, die 30-%-Schwelle waere erst bei 300k (75 % in der App) gekommen. */
+export const FENSTER_APP = 400_000
+const fensterGroesse = (c: SessionUsage['context']) => Math.min(c.window || FENSTER_APP, FENSTER_APP)
+const prozent = (c: SessionUsage['context']) => (c.tokens ? Math.round((c.tokens / fensterGroesse(c)) * 100) : c.percent)
 export const UEBERGABE_PROZENT = 30
 export const UEBERGABE = '⛔ ÜBERGABE FÄLLIG (Kontext ≥30 %): laufenden Schritt sichern, SELBST übergeben - Leitung: neue Leit-Sitzung starten (start_session, Brief mit laufenden Unterchats + IDs), Unterchat: Notiz + SendMessage an die Leitung - nicht vorschlagen, nicht fragen.'
 const UEBERGEBEN = 'selbst uebergeben (Leitung: neue Leit-Sitzung starten; Unterchat: Notiz + SendMessage an die Leitung) - nicht vorschlagen'
@@ -79,7 +85,7 @@ let offen: string[] = []
 
 const fenster = (u: SessionUsage, k: string): SessionRateLimit | undefined => u.rateLimits.find((r) => r.kind === k)
 const werte = (u: SessionUsage): Record<string, number | undefined> => ({
-  Kontext: u.context.percent,
+  Kontext: prozent(u.context),
   '5h': fenster(u, 'five_hour')?.percentUsed,
   '7T': fenster(u, 'seven_day')?.percentUsed,
 })
@@ -113,11 +119,11 @@ const sichere = async ($: Hof) => {
   const s: Sitzung = { startK, ueber: [...ueber], unsicher, offen, ...(fertig ? { fertig } : {}) }
   await $.store.set(schluessel, s).catch(() => undefined)
 }
-const faellig = (u: SessionUsage) => (u.context.percent ?? 0) >= UEBERGABE_PROZENT
+const faellig = (u: SessionUsage) => (prozent(u.context) ?? 0) >= UEBERGABE_PROZENT
 const zeile = (u: SessionUsage) => {
   const c = u.context, h5 = fenster(u, 'five_hour'), t7 = fenster(u, 'seven_day')
   return (fertig ? ETAPPE_FERTIG + ' ' : '') + (faellig(u) ? UEBERGABE + ' ' : '') + [
-    `Kontext ${c.percent ?? '?'}%` + (c.tokens ? ` (${Math.round(c.tokens / 1000)}k/${Math.round(c.window / 1000)}k, Start+${Math.round(c.tokens / 1000) - (startK ?? Math.round(c.tokens / 1000))}k${unsicher ? ', Start unsicher' : ''})` : ''),
+    `Kontext ${prozent(c) ?? '?'}%` + (c.tokens ? ` (${Math.round(c.tokens / 1000)}k/${Math.round(fensterGroesse(c) / 1000)}k, Start+${Math.round(c.tokens / 1000) - (startK ?? Math.round(c.tokens / 1000))}k${unsicher ? ', Start unsicher' : ''})` : ''),
     h5 ? `5h ${h5.percentUsed}%${zeit(h5.resetsAt)}` : '5h ?',
     t7 ? `7T ${t7.percentUsed}%${zeit(t7.resetsAt)}` : '7T ?',
   ].join(' · ')
@@ -143,7 +149,7 @@ const pruefe = (u: SessionUsage): boolean => {
   if (faellig(u) && !ueber.has('P' + UEBERGABE_PROZENT)) {
     ueber.add('P' + UEBERGABE_PROZENT)
     neu = true
-    offen.push(`[limits] SCHWELLE Kontext ${u.context.percent}% (>= ${UEBERGABE_PROZENT} %) - dem Nutzer die Werte zeigen. JETZT ${SICHERN}, dann ${UEBERGEBEN}.`)
+    offen.push(`[limits] SCHWELLE Kontext ${prozent(u.context)}% (>= ${UEBERGABE_PROZENT} %) - dem Nutzer die Werte zeigen. JETZT ${SICHERN}, dann ${UEBERGEBEN}.`)
   }
   const w = werte(u)
   for (const [name, stufen] of Object.entries(SCHWELLEN)) {

@@ -84,3 +84,5 @@ Alternative, falls die Grenzfälle gefüllt werden sollen (je 1–2 Fragen + kur
 `02_Kundenberatung_Kommunikation_Marketing.md:619` nennt den Kostenvoranschlag „rechtlich bindend“.
 **Angenommen** falsch bzw. zu pauschal (§ 649 BGB Kostenanschlag, ohne Gewähr für die Richtigkeit) – vor Änderung am
 Gesetzestext prüfen und Spickzettel/Pool nachscannen.
+
+**Nachtrag 06.12.2026 (A89, BUILD_LOG 378):** die Annahme zu `02_…:619` ist am Gesetzestext belegt (§§ 145, 632 Abs. 3, 649 BGB) und korrigiert.
