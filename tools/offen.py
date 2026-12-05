@@ -98,6 +98,8 @@ def probe():
 
 
 def main(arg):
+    if hasattr(sys.stdout, "reconfigure"):   # Git Bash: cp1252 - sonst UnicodeEncodeError bei „→“ (gemessen 05.12.2026, BUILD_LOG 374)
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if arg == "--probe":
         return probe()
     if arg == "zeile":
