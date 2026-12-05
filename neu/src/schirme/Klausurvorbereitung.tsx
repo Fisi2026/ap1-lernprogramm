@@ -16,21 +16,19 @@
      Sind alle Fragen der Auswahl uebersprungen, sagt die Leer-Anzeige, wo man sie zurueckholt.
    Vorher (N28, E47): nur ein Zaehlschirm fuer M09 – M09 ist weiter leer (Waechter im Test).
    ============================================================================ */
-import { useCallback, useEffect, useEffectEvent, useMemo, useReducer, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { cn } from "cn";
 import { FRAGEN, frageMitId } from "@/daten/laden";
-import type { Frage } from "@/daten/typen";
 import type { StandHaken } from "@/huelle/useLernstand";
-import { nachDemZiehen } from "@/kern/ziehen";
-import { UEBEN_START, uebenSchritt, angebotMoeglich } from "@/kern/uebenablauf";
 import { serienKandidaten } from "@/kern/serie";
 import { istGekonnt } from "@/kern/gekonnt";
 import {
   KLAUSUR_SET, klausurBestand, klausurFortschritt, klausurIds, klausurSicht, zieheFuerKlausur, type KlausurSet,
 } from "@/kern/klausur";
 import { UebenKarte, Serienzeile, Fussleiste, Warnungen } from "./Ueben";
+import { useZiehung, type Ziehlage } from "./useZiehung";
 
 function datumDeutsch(iso: string): string {
   const [j, m, t] = iso.split("-");
@@ -87,6 +85,16 @@ function Klausurkopf({ set, stand, bestand, themen, gesamt, alle, umschalten }: 
   );
 }
 
+/** Ziehung und Serien-Angebot im Klausur-Set: Ausloeser ist die Themenwahl, die Serie bleibt im Set. */
+function useKlausurZiehung(lernstand: StandHaken, set: KlausurSet, themen: number[]) {
+  const zieher = useCallback((lage: Ziehlage) => zieheFuerKlausur({ ...lage, set, themen }), [set, themen]);
+  return useZiehung(lernstand, zieher, themen.join(","), (stand, f) => {
+    const ids = klausurIds(set, themen);
+    const ausSet = FRAGEN.filter((x) => ids.has(x.id));
+    return serienKandidaten(klausurSicht(stand), ausSet, (id) => frageMitId(id), f);
+  });
+}
+
 export function Klausurvorbereitung({ lernstand, set = KLAUSUR_SET }: {
   lernstand: StandHaken;
   set?: KlausurSet;
@@ -94,29 +102,8 @@ export function Klausurvorbereitung({ lernstand, set = KLAUSUR_SET }: {
   const { stand } = lernstand;
   /** Gewaehlte Themen (Nummern); leer = alle. */
   const [themen, setzeThemen] = useState<number[]>([]);
-  const [ablauf, schritt] = useReducer(uebenSchritt, UEBEN_START);
   const bestand = useMemo(() => klausurBestand(set, frageMitId), [set]);
-  const schluessel = themen.join(",");
-
-  const zieheNaechste = useCallback(() => {
-    const s = lernstand.stand;
-    const z = zieheFuerKlausur({
-      stand: s, alle: FRAGEN, nachId: (id) => frageMitId(id),
-      letzteThemen: ablauf.letzteThemen, serie: ablauf.serie, heute: Date.now(),
-      set, themen,
-    });
-    const zug = z.zug;
-    if (zug) lernstand.aendere((alt) => nachDemZiehen(alt, zug, z.frage));
-    schritt({ art: "gezogen", ergebnis: z.ergebnis, serieVerbraucht: z.serieVerbraucht });
-  }, [lernstand, ablauf.letzteThemen, ablauf.serie, set, themen]);
-
-  /* Wie in Ueben.tsx: genau einmal je Auswahl ziehen – Ausloeser ist die Themenwahl. */
-  const zieheBeiWechsel = useEffectEvent(() => zieheNaechste());
-  useEffect(() => {
-    // oxlint-disable-next-line react/set-state-in-effect
-    zieheBeiWechsel();
-  // oxlint-disable-next-line react/exhaustive-effect-dependencies -- Absicht: `schluessel` ist der Ausloeser (neu ziehen bei Themenwechsel); gelesen wird er im Effekt-Ereignis
-  }, [schluessel]);
+  const { ablauf, schritt, zieheNaechste, aufErgebnis } = useKlausurZiehung(lernstand, set, themen);
 
   function umschalten(nr: number) {
     schritt({ art: "wechsle" });
@@ -126,15 +113,6 @@ export function Klausurvorbereitung({ lernstand, set = KLAUSUR_SET }: {
     if (!themen.length) return;
     schritt({ art: "wechsle" });
     setzeThemen([]);
-  }
-
-  /* #60 wie beim Ueben – die Serie bleibt im Set. */
-  function aufErgebnis(f: Frage, korrekt: boolean) {
-    if (!angebotMoeglich(ablauf, korrekt)) return;
-    const ids = klausurIds(set, themen);
-    const ausSet = FRAGEN.filter((x) => ids.has(x.id));
-    const kand = serienKandidaten(klausurSicht(lernstand.stand), ausSet, (id) => frageMitId(id), f);
-    if (kand.length) schritt({ art: "angebot", frage: f, ids: kand });
   }
 
   const gesamt = klausurIds(set, []).size;

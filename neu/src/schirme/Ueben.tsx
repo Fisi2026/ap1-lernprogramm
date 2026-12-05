@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useEffect, useEffectEvent, useMemo, useReducer } from "react";
+import { Fragment, useMemo } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -8,16 +8,15 @@ import { GEBIETE, GEBIET_KURZ } from "@/daten/typen";
 import type { Frage } from "@/daten/typen";
 import type { StandHaken } from "@/huelle/useLernstand";
 import type { Lernstand } from "@/kern/stand";
-import { nachDemZiehen } from "@/kern/ziehen";
 import { uebenPasst } from "@/kern/auswahl";
-import { zufallsaufgabe, verbucheZufall, ueberspringeZufall } from "@/kern/generator";
+import { zufallsaufgabe, verbucheZufall, ueberspringeZufall, type Zufallsaufgabe } from "@/kern/generator";
 import {
-  UEBEN_START, uebenSchritt, zieheFuerUeben, aktuellerEintrag, istLive, kannZurueck, amEnde,
-  angebotMoeglich, type UebenAktion, type UebenZustand,
+  zieheFuerUeben, aktuellerEintrag, istLive, kannZurueck, amEnde, type UebenAktion, type UebenZustand,
 } from "@/kern/uebenablauf";
 import { serienKandidaten, starteSerie } from "@/kern/serie";
 import { Karteikarte } from "./Karteikarte";
 import { Zufallskarte } from "./Zufallskarte";
+import { useZiehung, type Ziehlage } from "./useZiehung";
 
 /* Der Karteikasten — und seit dem 14.09.2026 ZIEHT er, statt zu blaettern.
 
@@ -33,79 +32,30 @@ import { Zufallskarte } from "./Zufallskarte";
       der alten App (#52: "Live" ist die neueste, noch unbeantwortete Frage).
    N38 Q2 (30.09.2026): die Teile des Schirms (Warnungen, Fachreiter, Serienzeile, Fussleiste) sind
       Unterkomponenten; die Zufallskarte steht in `Zufallskarte.tsx`. */
+/* Die Ziehregel des Ueben-Schirms; als Modulfunktion stabil fuer `useZiehung`. */
+const zieheImUeben = (lage: Ziehlage) =>
+  zieheFuerUeben(lage, (f) => uebenPasst(lage.stand, f), () => zufallsaufgabe(lage.stand));
+
+const serieImUeben = (stand: Lernstand, f: Frage) => serienKandidaten(stand, FRAGEN, (id) => frageMitId(id), f);
+
 /** ⛔ Der Lernstand kommt von OBEN (App.tsx). Ein eigener `useLernstand` hier
     waere eine zweite Fassung desselben Standes — Kopf und Schirm liefen
     auseinander, und wer im Kopf "12 heute" liest, saehe hier 13. */
 export function Ueben({ lernstand }: { lernstand: StandHaken }) {
   const { stand } = lernstand;
 
-  /* N37 U5 (E60): der ABLAUF steht als reiner Reducer in `kern/uebenablauf.ts` (DOM-frei getestet) –
-     Verlauf mit Antworten, Zufallsaufgabe, "live", Themen-Serie (#60), Angebot, letzte Themen.
-     Die Gruende der einzelnen Regeln stehen dort; die Fehler, die sie beheben, hier am Zeichnen. */
-  const [ablauf, schritt] = useReducer(uebenSchritt, UEBEN_START);
-
   /** Der Bestand als Nachschlagewerk — einmal gebaut, nicht je Zug. */
   const bestand = useMemo(() => bestandJeGebiet(), []);
   const gewaehlt = stand.gebiete[0] ?? "";
 
-  /* ⛔⛔ HIER LAG EIN FEHLER, GEFUNDEN AM 14.09.2026 VOM SCHIRM-TEST:
-     Die erste Fassung hat GEZOGEN und dabei zwei aeussere Variablen gesetzt —
-     mitten in einem `setState`-Updater. Ein Updater laeuft aber nicht sofort,
-     sondern beim naechsten Zeichnen, und React darf ihn zweimal aufrufen. Die
-     Zeilen danach lasen deshalb Werte, die es noch gar nicht gab: die Karte
-     blieb bei "Wird gezogen …", und was danach gebucht wurde, fiel ins Leere.
-     ►► **Ein State-Updater ist kein Ort fuer Seiteneffekte.** Gezogen wird jetzt
-        VORHER, aus dem aktuellen Stand; der Updater tut nur noch eines. */
-  const zieheNaechste = useCallback(() => {
-    const s = lernstand.stand;
-    const z = zieheFuerUeben(
-      {
-        stand: s, alle: FRAGEN, nachId: (id) => frageMitId(id),
-        letzteThemen: ablauf.letzteThemen, serie: ablauf.serie,
-        heute: Date.now(),
-      },
-      (f) => uebenPasst(s, f),
-      () => zufallsaufgabe(s),
-    );
-    const zug = z.zug;
-    if (zug) lernstand.aendere((alt) => nachDemZiehen(alt, zug, z.frage));
-    schritt({ art: "gezogen", ergebnis: z.ergebnis, serieVerbraucht: z.serieVerbraucht });
-  }, [lernstand, ablauf.letzteThemen, ablauf.serie]);
-
-  /* ⛔⛔ HIER LAG EIN FEHLER, GEFUNDEN AM 14.09.2026 BEIM EINHAENGEN DES
-     GENERATORS: die erste Fassung zog, "solange der Verlauf leer ist". Eine
-     Zufallsaufgabe kommt aber gar nicht in den Verlauf — die Bedingung blieb
-     also wahr, der Effekt lief wieder und wieder, und am Ende stand irgendeine
-     Frage da statt der Aufgabe. **Eine Abbruchbedingung, die am Ergebnis haengt,
-     bricht nicht ab, wenn das Ergebnis anderswo landet.**
-     ►► Gezogen wird jetzt genau einmal je Auswahl: der Effekt haengt am
-        gewaehlten Fach und sonst an nichts. Der Ref haelt die jeweils neueste
-        Fassung von `zieheNaechste`, damit er nicht selbst zur Abhaengigkeit wird.
-     N32: statt des Refs, der im Zeichnen beschrieben wurde, ein Effekt-Ereignis (React 19.2) -
-        es sieht immer die neueste Fassung und ist keine Abhaengigkeit. */
-  const zieheBeiWechsel = useEffectEvent(() => zieheNaechste());
-  useEffect(() => {
-    /* Gewollt: `gewaehlt` kommt aus dem gespeicherten Stand (auch ein anderer Tab kann ihn
-       aendern) - das Ziehen folgt diesem aeusseren Zustand, nicht einem Klick. */
-    // oxlint-disable-next-line react/set-state-in-effect
-    zieheBeiWechsel();
-  // oxlint-disable-next-line react/exhaustive-effect-dependencies -- Absicht: `gewaehlt` ist der Ausloeser (neu ziehen bei Fachwechsel); der Effekt liest es nicht, nur das Effekt-Ereignis
-  }, [gewaehlt]);
+  const { ablauf, schritt, zieheNaechste, aufErgebnis } =
+    useZiehung(lernstand, zieheImUeben, gewaehlt, serieImUeben);
 
   function wechsle(g: string) {
     /* ⚠️ Eine laufende Serie gehoert zum alten Fach — beim Wechsel ist sie hin (kern/uebenablauf.ts). */
     schritt({ art: "wechsle" });
     lernstand.aendere((s) => ({ ...s, gebiete: g ? [g] : [], themen: [] }));
-    /* gezogen wird im Effekt oben, sobald `gewaehlt` sich geaendert hat */
-  }
-
-  /* #60: nach einer FALSCHEN Antwort eine kleine Serie aus demselben Thema
-     anbieten — aber nur, wenn gerade keine laeuft und es ueberhaupt etwas zu
-     ueben gibt. Die Regel selbst steht in `kern/serie.ts`. */
-  function aufErgebnis(f: Frage, korrekt: boolean) {
-    if (!angebotMoeglich(ablauf, korrekt)) return;
-    const ids = serienKandidaten(lernstand.stand, FRAGEN, (id) => frageMitId(id), f);
-    if (ids.length) schritt({ art: "angebot", frage: f, ids });
+    /* gezogen wird in `useZiehung`, sobald `gewaehlt` sich geaendert hat */
   }
 
   return (
@@ -156,25 +106,8 @@ export function UebenKarte({ ablauf, schritt, lernstand, aufErgebnis, naechste, 
   const live = istLive(ablauf);
   return (
     zufall ? (
-      <Zufallskarte
-        key={zufall.id + "-" + stand.uebenZaehler}
-        aufgabe={zufall}
-        nummer={stand.uebenZaehler}
-        merk={lernstand}
-        buche={(richtig) => {
-          /* ⛔ ZWEIMAL buchen, genau wie die alte App: die eigene
-             GEN:-Zeile UND die normale Statistik — aber nie ins
-             Fehler-Deck (gewuerfelte Werte kommen nie wieder). */
-          lernstand.aendere((s) => verbucheZufall(s, zufall, richtig));
-          lernstand.buche(zufall, richtig, { keinFehlerDeck: true });
-        }}
-        kannIchSchon={naechste ? () => {
-          /* ⚠️ Gezogen wird mit dem Stand dieses Zeichnens (vor dem Ausblenden). Unschaedlich: nach einer
-             Zufallsaufgabe kommt nie gleich die naechste (`lastTyp`, kern/ziehen.ts und kern/klausur.ts). */
-          lernstand.aendere((s) => ueberspringeZufall(s, zufall, Date.now()));
-          naechste();
-        } : undefined}
-      />
+      <UebenZufall key={zufall.id + "-" + stand.uebenZaehler} aufgabe={zufall} lernstand={lernstand}
+                   naechste={naechste} />
     ) : roh && eintrag ? (
       <Karteikarte
         key={`${eintrag.id}-${idx}`}
@@ -198,6 +131,34 @@ export function UebenKarte({ ablauf, schritt, lernstand, aufErgebnis, naechste, 
           : "Wird gezogen …"}
       </Card>
     )
+  );
+}
+
+/** Der Zufalls-Zweig der Karte: bucht die gewuerfelte Aufgabe bzw. ueberspringt ihre Art. */
+function UebenZufall({ aufgabe, lernstand, naechste }: {
+  aufgabe: Zufallsaufgabe;
+  lernstand: StandHaken;
+  naechste: (() => void) | undefined;
+}) {
+  return (
+    <Zufallskarte
+      aufgabe={aufgabe}
+      nummer={lernstand.stand.uebenZaehler}
+      merk={lernstand}
+      buche={(richtig) => {
+        /* ⛔ ZWEIMAL buchen, genau wie die alte App: die eigene
+           GEN:-Zeile UND die normale Statistik — aber nie ins
+           Fehler-Deck (gewuerfelte Werte kommen nie wieder). */
+        lernstand.aendere((s) => verbucheZufall(s, aufgabe, richtig));
+        lernstand.buche(aufgabe, richtig, { keinFehlerDeck: true });
+      }}
+      kannIchSchon={naechste ? () => {
+        /* ⚠️ Gezogen wird mit dem Stand dieses Zeichnens (vor dem Ausblenden). Unschaedlich: nach einer
+           Zufallsaufgabe kommt nie gleich die naechste (`lastTyp`, kern/ziehen.ts und kern/klausur.ts). */
+        lernstand.aendere((s) => ueberspringeZufall(s, aufgabe, Date.now()));
+        naechste();
+      } : undefined}
+    />
   );
 }
 

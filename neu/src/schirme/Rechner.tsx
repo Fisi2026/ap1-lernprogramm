@@ -33,12 +33,11 @@ import { RECHNER_TEXTE, TASTEN, TASTATUR, zurueck, rechnerOffen, setzeRechnerOff
 import type { MerkHaken } from "./Melden";
 import type { Aktion, Taste } from "@/kern/rechnertasten";
 
-export function Rechner() {
+/** Rechenzustand (Anzeige, Meldung, Speicher) samt Tasten- und Tastaturbehandlung. */
+function useRechner() {
   const [ausdruck, setAusdruck] = useState("");
   const [meldung, setMeldung] = useState<{ text: string; fehler: boolean }>({ text: "", fehler: false });
   const [speicher, setSpeicher] = useState(0);
-  const [notiz, setNotiz] = useState("");
-  const notizId = useId();
 
   const melde = (text: string, fehler = false) => setMeldung({ text, fehler });
 
@@ -86,6 +85,14 @@ export function Rechner() {
     else behandelt = false;
     if (behandelt) e.preventDefault();
   }
+
+  return { ausdruck, meldung, fuehreAus, beiTaste };
+}
+
+export function Rechner() {
+  const { ausdruck, meldung, fuehreAus, beiTaste } = useRechner();
+  const [notiz, setNotiz] = useState("");
+  const notizId = useId();
 
   return (
     <section aria-label={RECHNER_TEXTE.titel} data-teil="rechner" className="flex flex-col gap-3">

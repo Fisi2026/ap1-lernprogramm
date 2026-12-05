@@ -133,22 +133,36 @@ function Meldungszeile({ z, oeffneFrage, setzeStatus }: {
   );
 }
 
-export function Meldungsliste({ sende = netz, oeffneFrage }: { sende?: Sende; oeffneFrage?: (id: string) => void }) {
-  const [schluessel, setSchluessel] = useState("");
-  const [entwurf, setEntwurf] = useState("");
-  const [filter, setFilter] = useState<Filter>("offen");
+/** Der Statuswechsel einer Meldung: `null` bei Erfolg, sonst der Fehlertext. */
+async function sendeStatus(sende: Sende, schluessel: string, nr: number, status: Zeile["status"]): Promise<string | null> {
+  try {
+    const r = await sende(`/api/meldungen/${nr}/status`, {
+      method: "POST",
+      headers: { authorization: `Bearer ${schluessel}`, "content-type": "application/json" },
+      body: JSON.stringify({ status }),
+    });
+    return r.ok ? null : FEHLERTEXT[r.status] ?? `Fehler ${r.status}`;
+  } catch {
+    return "Keine Verbindung zum Server.";
+  }
+}
+
+/** Laden, Nachladen und Statuswechsel der Liste. Ohne Schluessel wird nichts geladen. */
+function useMeldungen(schluessel: string, filter: Filter, sende: Sende) {
   const [zeilen, setZeilen] = useState<Zeile[] | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
   const [weitere, setWeitere] = useState(false);
-  useEffect(entferneAltschluessel, []);
 
-  const lade = useCallback(async () => {
-    if (!schluessel) return;
-    const e = await hole(sende, schluessel, filter);
+  const uebernimm = useCallback((e: Seite) => {
     setZeilen(e.zeilen);
     setWeitere(e.weitere);
     setFehler(e.fehler);
-  }, [schluessel, filter, sende]);
+  }, []);
+
+  const lade = useCallback(async () => {
+    if (!schluessel) return;
+    uebernimm(await hole(sende, schluessel, filter));
+  }, [schluessel, filter, sende, uebernimm]);
 
   async function ladeAeltere() {
     const letzte = zeilen?.at(-1)?.nr;
@@ -164,26 +178,27 @@ export function Meldungsliste({ sende = netz, oeffneFrage }: { sende?: Sende; oe
   useEffect(() => {
     if (!schluessel) return undefined;
     let aktiv = true;
-    void hole(sende, schluessel, filter).then((e) => {
-      if (!aktiv) return;
-      setZeilen(e.zeilen);
-      setWeitere(e.weitere);
-      setFehler(e.fehler);
-    });
+    void hole(sende, schluessel, filter).then((e) => { if (aktiv) uebernimm(e); });
     return () => { aktiv = false; };
-  }, [schluessel, filter, sende]);
+  }, [schluessel, filter, sende, uebernimm]);
 
   async function setzeStatus(nr: number, status: Zeile["status"]) {
-    try {
-      const r = await sende(`/api/meldungen/${nr}/status`, {
-        method: "POST",
-        headers: { authorization: `Bearer ${schluessel}`, "content-type": "application/json" },
-        body: JSON.stringify({ status }),
-      });
-      if (!r.ok) { setFehler(FEHLERTEXT[r.status] ?? `Fehler ${r.status}`); return; }
-      await lade();
-    } catch { setFehler("Keine Verbindung zum Server."); }
+    const meldung = await sendeStatus(sende, schluessel, nr, status);
+    if (meldung !== null) { setFehler(meldung); return; }
+    await lade(); // wirft nicht: `hole` faengt alles ab
   }
+
+  const leere = () => { setZeilen(null); setFehler(null); };
+
+  return { zeilen, fehler, weitere, lade, ladeAeltere, setzeStatus, leere };
+}
+
+export function Meldungsliste({ sende = netz, oeffneFrage }: { sende?: Sende; oeffneFrage?: (id: string) => void }) {
+  const [schluessel, setSchluessel] = useState("");
+  const [entwurf, setEntwurf] = useState("");
+  const [filter, setFilter] = useState<Filter>("offen");
+  useEffect(entferneAltschluessel, []);
+  const { zeilen, fehler, weitere, lade, ladeAeltere, setzeStatus, leere } = useMeldungen(schluessel, filter, sende);
 
   if (!schluessel) {
     return <SchluesselAbfrage entwurf={entwurf} setEntwurf={setEntwurf}
@@ -194,7 +209,7 @@ export function Meldungsliste({ sende = netz, oeffneFrage }: { sende?: Sende; oe
     <div className="grid min-h-0 auto-rows-max content-start gap-5 overflow-auto p-6">
       <Card className="gap-3 p-5">
         <Listenkopf filter={filter} setFilter={setFilter} neuLaden={() => void lade()}
-                    vergiss={() => { setSchluessel(""); setEntwurf(""); setZeilen(null); setFehler(null); }} />
+                    vergiss={() => { setSchluessel(""); setEntwurf(""); leere(); }} />
         {fehler && <p className="text-[0.8125rem] text-destructive" data-teil="fehler">{fehler}</p>}
         {zeilen && zeilen.length === 0 && (
           <Empty className="border p-4">

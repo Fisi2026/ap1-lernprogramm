@@ -39,7 +39,6 @@ export function Statistik({ stand, fragen = KEINE }: { stand: Lernstand; fragen?
     ...jeTeil.ap1.gebiete.filter((g) => teilDesGebiets(g.code) === "ap1"),
     ...jeTeil.ap2.gebiete.filter((g) => teilDesGebiets(g.code) === "ap2"),
   ].map((g) => [g.code, g]));
-  const faecher = GEBIETE.filter((g) => g.teil !== "M09");
 
   return (
     /* Komplettpruefung 09.10.2026 (ND1, WCAG 2.1.1): der Bereich scrollt, enthaelt aber nichts Fokussierbares –
@@ -60,43 +59,7 @@ export function Statistik({ stand, fragen = KEINE }: { stand: Lernstand; fragen?
 
       <Card className="p-5">
         <h2 className="mb-4 text-[0.9375rem] font-semibold">Je Prüfungsgebiet</h2>
-        {/* N25 P6b: die Gebietsliste ist eine `Table` (Nutzer-Entscheid 21.09.) – vier Spalten mit
-            Kopf, damit ein Screenreader Wert und Gebiet zusammen vorliest. Die Texte der Zellen
-            ("noch nichts geübt", "… % · n") sind Vertrag (statistik.jsdom). */}
-        {/* N46-20: bei 390 px rollt die Tabelle waagerecht – dann muss die Tastatur hineinkommen. */}
-        <Table className="table-fixed" rahmen={{ tabIndex: 0, role: "region", "aria-label": "Tabelle je Prüfungsgebiet" }}>
-          <TableHeader>
-            <TableRow className="hover:bg-transparent">
-              <TableHead className={cn(KOPF, "w-12")}>Code</TableHead>
-              <TableHead className={cn(KOPF, "w-[14rem]")}>Gebiet</TableHead>
-              <TableHead className={KOPF}>Bereitschaft</TableHead>
-              <TableHead className={cn(KOPF, "w-36 text-right")}>Quote · Antworten</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-          {faecher.map((f) => {
-            const g = nachCode.get(f.id);
-            return (
-              <TableRow key={f.id} className="border-0 hover:bg-transparent">
-                <TableCell className="px-0 py-1.5 font-mono text-[0.8125rem] text-muted-foreground">{f.id}</TableCell>
-                <TableCell className="truncate py-1.5 pr-4 pl-0 text-[0.875rem]" title={f.name}>{GEBIET_KURZ[f.id]}</TableCell>
-                <TableCell className="py-1.5 pr-4 pl-0">
-                {g ? (
-                  <Progress value={g.score ?? 0} className="h-2" />
-                ) : (
-                  /* ⛔ Kein Balken auf 0 — das saehe aus wie ein Ergebnis. */
-                  <span className="text-[0.8125rem] text-muted-foreground">noch nichts geübt</span>
-                )}
-                </TableCell>
-                <TableCell className={cn("px-0 py-1.5 text-right text-[0.875rem] tabular-nums",
-                                    g ? AMPELFARBE[g.ampel] : "text-muted-foreground")}>
-                  {g ? `${g.score} % · ${g.antworten}` : "—"}
-                </TableCell>
-              </TableRow>
-            );
-          })}
-          </TableBody>
-        </Table>
+        <Gebietstabelle nachCode={nachCode} />
         <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
           Die Bereitschaft wird je Prüfungsteil und Feinthema nach Wichtigkeit gewichtet. Die
           Klausurvorbereitung (M09) zählt bewusst nicht mit. Gebiete ohne Antwort bleiben leer,
@@ -104,6 +67,49 @@ export function Statistik({ stand, fragen = KEINE }: { stand: Lernstand; fragen?
         </p>
       </Card>
     </section>
+  );
+}
+
+/* N25 P6b: die Gebietsliste ist eine `Table` (Nutzer-Entscheid 21.09.) – vier Spalten mit
+   Kopf, damit ein Screenreader Wert und Gebiet zusammen vorliest. Die Texte der Zellen
+   ("noch nichts geübt", "… % · n") sind Vertrag (statistik.jsdom). */
+/* N46-20: bei 390 px rollt die Tabelle waagerecht – dann muss die Tastatur hineinkommen. */
+function Gebietstabelle({ nachCode }: { nachCode: Map<string, Bereitschaft["gebiete"][number]> }) {
+  const faecher = GEBIETE.filter((g) => g.teil !== "M09");
+  return (
+    <Table className="table-fixed" rahmen={{ tabIndex: 0, role: "region", "aria-label": "Tabelle je Prüfungsgebiet" }}>
+      <TableHeader>
+        <TableRow className="hover:bg-transparent">
+          <TableHead className={cn(KOPF, "w-12")}>Code</TableHead>
+          <TableHead className={cn(KOPF, "w-[14rem]")}>Gebiet</TableHead>
+          <TableHead className={KOPF}>Bereitschaft</TableHead>
+          <TableHead className={cn(KOPF, "w-36 text-right")}>Quote · Antworten</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+      {faecher.map((f) => {
+        const g = nachCode.get(f.id);
+        return (
+          <TableRow key={f.id} className="border-0 hover:bg-transparent">
+            <TableCell className="px-0 py-1.5 font-mono text-[0.8125rem] text-muted-foreground">{f.id}</TableCell>
+            <TableCell className="truncate py-1.5 pr-4 pl-0 text-[0.875rem]" title={f.name}>{GEBIET_KURZ[f.id]}</TableCell>
+            <TableCell className="py-1.5 pr-4 pl-0">
+            {g ? (
+              <Progress value={g.score ?? 0} className="h-2" />
+            ) : (
+              /* ⛔ Kein Balken auf 0 — das saehe aus wie ein Ergebnis. */
+              <span className="text-[0.8125rem] text-muted-foreground">noch nichts geübt</span>
+            )}
+            </TableCell>
+            <TableCell className={cn("px-0 py-1.5 text-right text-[0.875rem] tabular-nums",
+                                g ? AMPELFARBE[g.ampel] : "text-muted-foreground")}>
+              {g ? `${g.score} % · ${g.antworten}` : "—"}
+            </TableCell>
+          </TableRow>
+        );
+      })}
+      </TableBody>
+    </Table>
   );
 }
 

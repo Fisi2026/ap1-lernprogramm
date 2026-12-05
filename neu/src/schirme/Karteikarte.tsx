@@ -4,10 +4,9 @@
    N38 Q2 (30.09.2026): der ABLAUF (wann gebucht wird, genau einmal) steht als reiner Reducer in
    `kern/kartenablauf.ts` (DOM-frei getestet); die Teile der Karte sind Unterkomponenten. Die
    Gruende der Regeln stehen dort, die Fehler, die sie beheben, hier am Zeichnen. */
-import { createElement, useMemo, useReducer } from "react";
+import { createElement, useMemo } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
@@ -20,20 +19,19 @@ import { Bildflaeche } from "@/fragetypen/Bildflaeche";
 import { Fragetext } from "./Fragetext";
 import { Rueckseite } from "./Rueckseite";
 import { Melden } from "./Melden";
-import { Vorlesen } from "./Vorlesen";
+import { Merkmalzeile } from "./Merkmalzeile";
+import { useKartenbuchung } from "./useKartenbuchung";
 import type { MerkHaken } from "./Melden";
 import { Kartenkopf } from "./Kartenkopf";
 import { Star } from "lucide-react";
 import { istMarkiert, schalteMarkierung } from "@/kern/markiert";
-import { istGekonnt, holeZurueck, setzeGekonnt, ueberspringe } from "@/kern/gekonnt";
+import { istGekonnt, holeZurueck, setzeGekonnt } from "@/kern/gekonnt";
 import { hatGeantwortet } from "@/fragetypen/vertrag";
 import { grade as bewerte, istAutomatischBewertbar } from "@/kern/bewertung";
 import { instanziiere } from "@/kern/instanz";
 import { abrufGilt, bildBeschriftung } from "@/kern/schalter";
 import { typHilfeFuer, hilfeTyp, blendeHilfeAus } from "@/kern/typhilfe";
-import {
-  kartenStart, kartenSchritt, zuBuchen, beurteilerFuer, kartenBewerterTyp, type KartenAktion,
-} from "@/kern/kartenablauf";
+import { kartenBewerterTyp, type kartenStart, type KartenAktion } from "@/kern/kartenablauf";
 import type { Herkunft } from "@/kern/ziehen";
 import { RechnerKlappe } from "./Rechner";
 import { RECHNER_TYPEN } from "@/kern/rechnertasten";
@@ -78,9 +76,6 @@ export function Karteikarte({
         Verlauf haelt sie mit (`VerlaufEintrag`). Vorher stand hier nur die
         Loesung, und gerade bei `freitext` fehlte damit das, worauf es ankommt. */
   const ausVerlauf = herkunft === "verlauf";
-  const [zustand, schritt] = useReducer(kartenSchritt, undefined, () => kartenStart(ausVerlauf, antwortAusVerlauf));
-  const { antwort, geprueft, aufgedeckt } = zustand;
-
   /* ⛔ DIE GESTELLTE FRAGE, NICHT DIE POOL-FRAGE. 27 Fragen tragen `variablen`
      und 2 `varianten` — ihr Text traegt Platzhalter, ihre Schritte Formeln.
      Ohne diese Zeile stuende woertlich "{dauerA}" auf der Karte und keine
@@ -89,7 +84,10 @@ export function Karteikarte({
         laufenden Eingabe neue Zahlen. Der Schluessel ist die Frage selbst —
         die Karte bekommt in Ueben() ohnehin ein frisches `key` je Frage. */
   const frage = useMemo(() => instanziiere(roh), [roh]);
-  const beurteile = useMemo(() => beurteilerFuer(frage), [frage]);
+  const { zustand, tu, kannIchSchon } = useKartenbuchung({
+    frage, poolId: roh.id, ausVerlauf, antwortAusVerlauf, buche, aufAntwortGemerkt, aufErgebnis, merk, ueberspringen,
+  });
+  const { antwort, geprueft, aufgedeckt } = zustand;
 
   const automatisch = istAutomatischBewertbar(kartenBewerterTyp(frage));
   const verdeckt = !ausVerlauf && !aufgedeckt && abrufGilt(frage, abruf);
@@ -97,33 +95,6 @@ export function Karteikarte({
   const urteil = geprueft && automatisch ? bewerte(frage, antwort) : null;
   /* `grade` liefert seit N34 T2 nur bool oder null (kein Teilpunkte-Objekt) – T6b, 27.09.2026. */
   const richtig = urteil === true;
-
-  /* ============================= VERBUCHEN =============================
-     ⛔ WANN gebucht wird, haengt am Typ (Regel: `zuBuchen` in kern/kartenablauf.ts).
-     ⚠️ DIE MITTE ("Teilweise") ZAEHLT ALS NICHT RICHTIG, KOMMT ABER NICHT INS
-        FEHLER-DECK (alte App app_loeser.js:704) – Regel in kern/verbuchen.ts. */
-  /* „Kann ich schon“: nur an einer live Karte mit Lernstand. Vor der Antwort bucht es wie eine
-     richtige Antwort und blendet aus (ein Schreiben, kern/gekonnt.ts), dann geht es weiter.
-     ⚠️ `aufErgebnis` meldet es wie eine richtige Antwort – Tagesserie und Markiert zaehlen daran. */
-  /* ⚠️ Kein `!ausVerlauf` hier: eine Karte aus dem Verlauf zeichnet weder die Knopfzeile noch die
-     Abruf-Uebung noch den Zweig nach dem Pruefen (Sabotage 25.11.: die Sperre sperrte nichts). */
-  const ueberspringbar = !!(ueberspringen && merk && buche);
-  function kannIchSchon() {
-    if (!ueberspringen || !merk || !buche) return;
-    merk.aendere((s) => ueberspringe(s, frage, roh.id, Date.now()));
-    aufErgebnis?.(frage, true);
-    ueberspringen();
-  }
-
-  function tu(a: KartenAktion) {
-    const b = zuBuchen(zustand, a, beurteile);
-    schritt(a);
-    if (a.art === "antwort") aufAntwortGemerkt?.(a.antwort);
-    if (!b) return;
-    schritt({ art: "gebucht" });
-    buche?.(frage, b.korrekt, { keinFehlerDeck: b.keinFehlerDeck });
-    aufErgebnis?.(frage, b.korrekt);
-  }
 
   return (
     <Card className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-0 overflow-hidden py-0">
@@ -140,7 +111,7 @@ export function Karteikarte({
           <Antwortbereich frage={frage} poolId={roh.id} zustand={zustand} verdeckt={verdeckt} bildtext={bildtext}
                           ausVerlauf={ausVerlauf} antwortAusVerlauf={antwortAusVerlauf} automatisch={automatisch}
                           richtig={richtig} merk={merk} tu={tu}
-                          kannIchSchon={ueberspringbar ? kannIchSchon : undefined} />
+                          kannIchSchon={kannIchSchon} />
         </div>
       </div>
     </Card>
@@ -265,30 +236,7 @@ function Fragenseite({ frage, poolId, herkunft, merk, bildtext, geprueft, aufkla
 }) {
   return (
     <div className="grid md:min-h-0 grid-rows-[auto_auto_auto_auto] border-b p-6 md:grid-rows-[auto_auto_minmax(0,1fr)_auto] md:overflow-auto md:border-r md:border-b-0">
-      <div className="mb-4 flex flex-wrap gap-1.5">
-        <Badge variant="secondary" className="font-normal">{frage.typ}</Badge>
-        <Badge variant="secondary" className="font-normal">{frage.modul}</Badge>
-        {frage.typ === "mehrfach" && (
-          <Badge variant="secondary" className="font-normal">mehrere richtig</Badge>
-        )}
-        {/* ⚠️ Woher die Frage kommt, gehoert auf den Schirm: "wiederholt" erklaert,
-            warum eine Frage wieder da ist, "aus dem Verlauf" erklaert, warum
-            sie nicht noch einmal zaehlt. Die alte App zeigt dasselbe
-            (hinweisFD, hinweisSerie). */}
-        {herkunft === "fehlerdeck" && (
-          <Badge className="font-normal">Wiederholung (Fehler-Deck)</Badge>
-        )}
-        {herkunft === "serie" && (
-          <Badge className="font-normal">mehr zu diesem Thema</Badge>
-        )}
-        {herkunft === "verlauf" && (
-          <Badge variant="outline" className="font-normal">
-            aus dem Verlauf — zählt nicht noch einmal
-          </Badge>
-        )}
-        {/* Meldung 13: rechts in der Merkmalzeile, verborgen ohne deutsche Stimme. */}
-        <Vorlesen fragetext={typeof frage.frage === "string" ? frage.frage : ""} />
-      </div>
+      <Merkmalzeile frage={frage} herkunft={herkunft} />
       {FRAGETEXT_IST_EINGABE.has(wirkTyp(frage)) ? (
         <p className="max-w-[62ch] text-[0.8125rem] text-muted-foreground">
           Der Fragetext steht rechts — die Lücken sind Teil des Satzes.

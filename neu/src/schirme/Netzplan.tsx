@@ -36,6 +36,10 @@ const FELD =
   "h-7 rounded-[4px] px-1 py-0 text-center font-mono text-[0.75rem] md:text-[0.75rem] " +
   "focus-visible:ring-[2px] disabled:opacity-80";
 
+/* Linke obere Ecke eines Knotens aus Spalte bzw. Zeile. */
+const xVon = (spalte: number) => spalte * (BREIT + LUECKE_X);
+const yVon = (zeile: number) => zeile * (HOCH + LUECKE_Y);
+
 export function Netzplan({ lernstand }: { lernstand: StandHaken }) {
   const [aufgabe, setAufgabe] = useState<NetzplanAufgabe>(() => neueAufgabe());
   const [eingaben, setEingaben] = useState<Eingaben>({});
@@ -110,61 +114,85 @@ function Plan({
   const breite = spalten * BREIT + (spalten - 1) * LUECKE_X;
   const hoehe = zeilen * HOCH + (zeilen - 1) * LUECKE_Y;
 
-  const x = (sp: number) => sp * (BREIT + LUECKE_X);
-  const y = (ze: number) => ze * (HOCH + LUECKE_Y);
-
   return (
     <Card className="overflow-x-auto px-5 py-5">
       <div className="relative" style={{ width: breite, height: hoehe }}>
         {/* Die Pfeile liegen HINTER den Knoten. */}
-        <svg className="absolute inset-0" width={breite} height={hoehe} aria-hidden="true">
-          {kanten(daten).map((k) => {
-            const a = platzVon.get(k.von)!;
-            const b = platzVon.get(k.nach)!;
-            const x1 = x(a.spalte) + BREIT;
-            const y1 = y(a.zeile) + HOCH / 2;
-            const x2 = x(b.spalte);
-            const y2 = y(b.zeile) + HOCH / 2;
-            return (
-              <g key={k.von + "-" + k.nach}>
-                <line x1={x1} y1={y1} x2={x2} y2={y2}
-                      className="stroke-muted-foreground/50" strokeWidth={1.5} />
-                <polygon points={`${x2},${y2} ${x2 - 8},${y2 - 4} ${x2 - 8},${y2 + 4}`}
-                         className="fill-muted-foreground/50" />
-              </g>
-            );
-          })}
-        </svg>
+        <Pfeile daten={daten} platzVon={platzVon} breite={breite} hoehe={hoehe} />
 
-        {daten.vorgaenge.map((v) => {
-          const p = platzVon.get(v.id)!;
-          const kritisch = geprueft && daten.kritisch.indexOf(v.id) >= 0;
-          return (
-            <div
-              key={v.id}
-              data-kritisch={kritisch ? "ja" : "nein"}
-              className={cn("absolute rounded-lg border bg-card px-2 py-1.5",
-                kritisch && "border-destructive")}
-              style={{ left: x(p.spalte), top: y(p.zeile), width: BREIT, height: HOCH }}
-            >
-              <div className="mb-1 text-center text-[0.75rem] font-medium text-muted-foreground">
-                {v.id}
-              </div>
-              <Reihe v={v} felder={["faz", "fez"]} mitte={String(v.dauer)}
-                     eingaben={eingaben} geprueft={geprueft} setze={setze} />
-              <div className="my-1 truncate text-center text-[0.75rem]" title={v.name}>
-                {v.name}
-              </div>
-              <Reihe v={v} felder={["saz", "sez"]} mitteFeld="gp"
-                     eingaben={eingaben} geprueft={geprueft} setze={setze} />
-            </div>
-          );
-        })}
+        {daten.vorgaenge.map((v) => (
+          <Knoten key={v.id} v={v} platz={platzVon.get(v.id)!}
+                  kritisch={geprueft && daten.kritisch.indexOf(v.id) >= 0}
+                  eingaben={eingaben} geprueft={geprueft} setze={setze} />
+        ))}
       </div>
       <p className="mt-3 text-[0.75rem] text-muted-foreground">
         Erst vorwärts (FAZ, FEZ), dann rückwärts (SEZ, SAZ), dann GP = SAZ − FAZ.
       </p>
     </Card>
+  );
+}
+
+type Platz = ReturnType<typeof anordnung>[number];
+
+function Pfeile({
+  daten, platzVon, breite, hoehe,
+}: {
+  daten: NetzplanAufgabe["daten"];
+  platzVon: Map<string, Platz>;
+  breite: number;
+  hoehe: number;
+}) {
+  return (
+    <svg className="absolute inset-0" width={breite} height={hoehe} aria-hidden="true">
+      {kanten(daten).map((k) => {
+        const a = platzVon.get(k.von)!;
+        const b = platzVon.get(k.nach)!;
+        const x1 = xVon(a.spalte) + BREIT;
+        const y1 = yVon(a.zeile) + HOCH / 2;
+        const x2 = xVon(b.spalte);
+        const y2 = yVon(b.zeile) + HOCH / 2;
+        return (
+          <g key={k.von + "-" + k.nach}>
+            <line x1={x1} y1={y1} x2={x2} y2={y2}
+                  className="stroke-muted-foreground/50" strokeWidth={1.5} />
+            <polygon points={`${x2},${y2} ${x2 - 8},${y2 - 4} ${x2 - 8},${y2 + 4}`}
+                     className="fill-muted-foreground/50" />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+function Knoten({
+  v, platz, kritisch, eingaben, geprueft, setze,
+}: {
+  v: NetzplanVorgang;
+  platz: Platz;
+  kritisch: boolean;
+  eingaben: Eingaben;
+  geprueft: boolean;
+  setze: (id: string, feld: Feld, wert: string) => void;
+}) {
+  return (
+    <div
+      data-kritisch={kritisch ? "ja" : "nein"}
+      className={cn("absolute rounded-lg border bg-card px-2 py-1.5",
+        kritisch && "border-destructive")}
+      style={{ left: xVon(platz.spalte), top: yVon(platz.zeile), width: BREIT, height: HOCH }}
+    >
+      <div className="mb-1 text-center text-[0.75rem] font-medium text-muted-foreground">
+        {v.id}
+      </div>
+      <Reihe v={v} felder={["faz", "fez"]} mitte={String(v.dauer)}
+             eingaben={eingaben} geprueft={geprueft} setze={setze} />
+      <div className="my-1 truncate text-center text-[0.75rem]" title={v.name}>
+        {v.name}
+      </div>
+      <Reihe v={v} felder={["saz", "sez"]} mitteFeld="gp"
+             eingaben={eingaben} geprueft={geprueft} setze={setze} />
+    </div>
   );
 }
 
