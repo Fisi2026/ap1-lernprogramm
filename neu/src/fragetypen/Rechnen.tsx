@@ -13,6 +13,7 @@
       Deshalb steht unter dem Feld keine Schreibweisen-Vorschrift.
    ⚠️ `gradeKalkulation` ueberspringt feste Zellen (die mit `v`). Nur Zellen mit
       `loesung` werden geprueft — und nur die bekommen hier ein Feld. */
+import type { ChangeEvent } from "react";
 import { cn } from "cn";
 import { Input } from "@/components/ui/input";
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/input-group";
@@ -69,49 +70,61 @@ export function Rechenassistent({ frage, antwort, aufAntwort, gesperrt }: Eingab
     <div className="flex flex-col gap-4">
       <FieldDescription>Rechne Schritt für Schritt. Punkt oder Komma ist egal.</FieldDescription>
 
-      {schritte.map((s, i) => {
-        const name = `Schritt ${i + 1}: ${s.text}${s.einheit ? ` (${s.einheit})` : ""}`;
-        return (
-          // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
-          <Field key={i} className="gap-1.5">
-            <div className="flex gap-2 text-[0.875rem] leading-snug">
-              <span aria-hidden className="flex-none font-mono text-muted-foreground tabular-nums">
-                {i + 1}.
-              </span>
-              <span>
-                {s.text}
-                {s.einheit && (
-                  <span className="text-muted-foreground"> ({s.einheit})</span>
-                )}
-              </span>
-            </div>
-            <div className="flex items-center gap-2 pl-6">
-              {s.einheit ? (
-                <InputGroup className="h-8 max-w-56">
-                  <InputGroupInput type="text" inputMode="decimal" autoComplete="off" spellCheck={false}
-                                   disabled={gesperrt} value={stand[i] ?? ""}
-                                   onChange={(e) => setze(i, e.target.value)}
-                                   aria-label={name} className="px-2 font-mono text-[0.8125rem]" />
-                  <InputGroupAddon align="inline-end" aria-hidden>
-                    <InputGroupText className="text-[0.8125rem]">{s.einheit}</InputGroupText>
-                  </InputGroupAddon>
-                </InputGroup>
-              ) : (
-                <Input type="text" inputMode="decimal" autoComplete="off" spellCheck={false}
-                       disabled={gesperrt} value={stand[i] ?? ""}
-                       onChange={(e) => setze(i, e.target.value)}
-                       aria-label={name} className={cn(FELD, "max-w-56")} />
-              )}
-              {gesperrt && (
-                <span className="font-mono text-[0.8125rem] text-muted-foreground">
-                  richtig: {s.loesung?.[0] ?? String(s.wert ?? "")}
-                </span>
-              )}
-            </div>
-          </Field>
-        );
-      })}
+      {schritte.map((s, i) => (
+        // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
+        <SchrittFeld key={i} s={s} nr={i + 1} wert={stand[i] ?? ""} gesperrt={gesperrt}
+                     aufWert={(wert) => setze(i, wert)} />
+      ))}
     </div>
+  );
+}
+
+function SchrittFeld({
+  s, nr, wert, gesperrt, aufWert,
+}: {
+  s: Schritt;
+  nr: number;
+  wert: string;
+  gesperrt: boolean;
+  aufWert: (wert: string) => void;
+}) {
+  const eingabe = {
+    type: "text", inputMode: "decimal", autoComplete: "off", spellCheck: false,
+    disabled: gesperrt, value: wert,
+    onChange: (e: ChangeEvent<HTMLInputElement>) => aufWert(e.target.value),
+    "aria-label": `Schritt ${nr}: ${s.text}${s.einheit ? ` (${s.einheit})` : ""}`,
+  } as const;
+  return (
+    <Field className="gap-1.5">
+      <div className="flex gap-2 text-[0.875rem] leading-snug">
+        <span aria-hidden className="flex-none font-mono text-muted-foreground tabular-nums">
+          {nr}.
+        </span>
+        <span>
+          {s.text}
+          {s.einheit && (
+            <span className="text-muted-foreground"> ({s.einheit})</span>
+          )}
+        </span>
+      </div>
+      <div className="flex items-center gap-2 pl-6">
+        {s.einheit ? (
+          <InputGroup className="h-8 max-w-56">
+            <InputGroupInput {...eingabe} className="px-2 font-mono text-[0.8125rem]" />
+            <InputGroupAddon align="inline-end" aria-hidden>
+              <InputGroupText className="text-[0.8125rem]">{s.einheit}</InputGroupText>
+            </InputGroupAddon>
+          </InputGroup>
+        ) : (
+          <Input {...eingabe} className={cn(FELD, "max-w-56")} />
+        )}
+        {gesperrt && (
+          <span className="font-mono text-[0.8125rem] text-muted-foreground">
+            richtig: {s.loesung?.[0] ?? String(s.wert ?? "")}
+          </span>
+        )}
+      </div>
+    </Field>
   );
 }
 

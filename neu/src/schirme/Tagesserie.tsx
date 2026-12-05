@@ -35,37 +35,11 @@ export function Tagesserie({
   const gebietName = gebietNameVon(lauf.gebiet);
   const n = lauf.ids.length;
 
-  if (n === 0) {
-    return (
-      <div className="grid content-start p-6">
-        <Card className="gap-2 p-5">
-          <h2 className="text-[0.9375rem] font-semibold">{gebietName}</h2>
-          <p className="text-[0.8125rem] text-muted-foreground">Keine Fragen im Lernfeld verfügbar.</p>
-        </Card>
-      </div>
-    );
-  }
+  if (n === 0) return <SerieLeer gebietName={gebietName} />;
 
   if (lauf.fertig) {
-    return (
-      <div className="grid content-start gap-5 p-6">
-        <Card className="gap-3 p-5" data-teil="serie-ergebnis">
-          <h2 className="text-[0.9375rem] font-semibold">Serie abgeschlossen</h2>
-          <p className="text-[1.05rem]">
-            <b className="tabular-nums">{lauf.richtig} von {n}</b> richtig im Gebiet {gebietName}.
-          </p>
-          <p className="text-[0.8125rem] text-muted-foreground">
-            {lauf.richtig >= 4
-              ? "Stark – dieses Lernfeld holt auf."
-              : "Dranbleiben – genau dafür ist die Serie da. Morgen gibt es einen neuen Durchgang."}
-          </p>
-          <div className="flex gap-2">
-            <Button onClick={() => setzeLauf(neuerLauf(lernstand.stand))}>Noch eine Serie</Button>
-            <Button variant="secondary" onClick={zumUeben}>Zum Üben</Button>
-          </div>
-        </Card>
-      </div>
-    );
+    return <SerieErgebnis gebietName={gebietName} richtig={lauf.richtig} n={n}
+                          nochmal={() => setzeLauf(neuerLauf(lernstand.stand))} zumUeben={zumUeben} />;
   }
 
   const id = lauf.ids[lauf.pos];
@@ -83,16 +57,7 @@ export function Tagesserie({
 
   return (
     <div className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)_auto] gap-3 px-6 pt-4 pb-6">
-      <div data-teil="serie-kopf">
-        <div className="text-[0.75rem] uppercase tracking-wide text-muted-foreground">
-          5er-Serie · Gebiet der Serie
-        </div>
-        <h2 className="text-[0.9375rem] font-semibold">{gebietName}</h2>
-        <p className="text-[0.8125rem] text-muted-foreground">
-          Beim Start zusammengestellt – mit Daten gegen deine größte Schwäche, am Anfang aus dem am wenigsten geübten Gebiet.
-          {heuteSchon ? " Heute schon absolviert." : ""}
-        </p>
-      </div>
+      <SerieKopf gebietName={gebietName} heuteSchon={heuteSchon} />
       <Karteikarte key={`${id}-${lauf.pos}`} frage={frageMitId(id!)!} /* die Serie zieht nur aus FRAGEN */ nummer={lauf.pos + 1}
                    buche={lernstand.buche} merk={lernstand} abruf={lernstand.stand.abrufAn} ueberspringen={weiter}
                    /* Einmal je Karte: die Sperre dafür sitzt in der Karteikarte (`gebucht`).
@@ -106,6 +71,60 @@ export function Tagesserie({
           {letzte ? "Serie abschließen" : "Nächste Frage"}
         </Button>
       </div>
+    </div>
+  );
+}
+
+function SerieKopf({ gebietName, heuteSchon }: { gebietName: string; heuteSchon: boolean }) {
+  return (
+    <div data-teil="serie-kopf">
+      <div className="text-[0.75rem] uppercase tracking-wide text-muted-foreground">
+        5er-Serie · Gebiet der Serie
+      </div>
+      <h2 className="text-[0.9375rem] font-semibold">{gebietName}</h2>
+      <p className="text-[0.8125rem] text-muted-foreground">
+        Beim Start zusammengestellt – mit Daten gegen deine größte Schwäche, am Anfang aus dem am wenigsten geübten Gebiet.
+        {heuteSchon ? " Heute schon absolviert." : ""}
+      </p>
+    </div>
+  );
+}
+
+function SerieLeer({ gebietName }: { gebietName: string }) {
+  return (
+    <div className="grid content-start p-6">
+      <Card className="gap-2 p-5">
+        <h2 className="text-[0.9375rem] font-semibold">{gebietName}</h2>
+        <p className="text-[0.8125rem] text-muted-foreground">Keine Fragen im Lernfeld verfügbar.</p>
+      </Card>
+    </div>
+  );
+}
+
+function SerieErgebnis({ gebietName, richtig, n, nochmal, zumUeben }: {
+  gebietName: string;
+  richtig: number;
+  n: number;
+  nochmal: () => void;
+  zumUeben: () => void;
+}) {
+  return (
+    <div className="grid content-start gap-5 p-6">
+      <Card className="gap-3 p-5" data-teil="serie-ergebnis">
+        <h2 className="text-[0.9375rem] font-semibold">Serie abgeschlossen</h2>
+        <p className="text-[1.05rem]">
+          <b className="tabular-nums">{richtig} von {n}</b> richtig im Gebiet {gebietName}.
+        </p>
+        <p className="text-[0.8125rem] text-muted-foreground">
+          {richtig >= 4
+            ? "Stark – dieses Lernfeld holt auf."
+            : "Dranbleiben – genau dafür ist die Serie da. Morgen gibt es einen neuen Durchgang."}
+        </p>
+        <div className="flex gap-2">
+          <Button onClick={nochmal}>Noch eine Serie</Button>
+          <Button variant="secondary" onClick={zumUeben}>Zum Üben</Button>
+        </div>
+      </Card>
     </div>
   );
 }

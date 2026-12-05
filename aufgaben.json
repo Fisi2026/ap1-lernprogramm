@@ -87,9 +87,9 @@
   },
   {
    "id": "A52",
-   "titel": "Plugin fisi 1.3.25 (Nutzer-Regeln 04.12.: cherry-pick + archive im selben Zug, neue Leitung selbst starten; BUILD_LOG 368) in gmail UND web.de installieren (nach Merge `bash tools/werkzeug_release.sh` + `--pruefe`, .plugin per SendUserFile) – Prüfsummen messen, `tools/plugin/installiert.txt` nachziehen",
+   "titel": "Plugin fisi 1.3.26 in gmail installieren (Release werkzeuge-fisi1.3.26-shell1.2.1 liegt vor, .plugin per SendUserFile) – Prüfsummen messen, `tools/plugin/installiert.txt` nachziehen",
    "status": "offen",
-   "beleg": "BUILD_LOG 348, 358, 362, 368 (web.de hat 1.3.24)"
+   "beleg": "BUILD_LOG 348, 358, 362, 368, 371 (web.de 1.3.26 gemessen 05.12.)"
   },
   {
    "id": "A51",
@@ -448,8 +448,8 @@
   {
    "id": "A76",
    "titel": "N44 Rest: 17 Funktionen über 50 Zeilen zerlegen laut docs/befunde/BEFUNDE_N44_ZEILEN50.md (19 bleiben begründet), Ratsche ox_zeilen_ueber_50 36 → 19",
-   "status": "offen",
-   "beleg": "BUILD_LOG 367; Sichtung docs/befunde/BEFUNDE_N44_ZEILEN50.md (BUILD_LOG 368): 17 zerlegen, 19 begründet lassen"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 371: 17 Funktionen in 4 Worktree-Sitzungen (Sonnet) zerlegt, Ratsche ox_zeilen_ueber_50 36 → 19, jscpd_klone 15 → 13; Sichtung docs/befunde/BEFUNDE_N44_ZEILEN50.md (BUILD_LOG 368)"
   },
   {
    "id": "A77",
@@ -478,8 +478,20 @@
   {
    "id": "A81",
    "titel": "Training Shell 1.2.1 einspielen (nach Merge von BUILD_LOG 370; 1.2.0 wird übersprungen): `bash tools/training-shell/einspielen.sh`, `.mcpb` von Hand installieren, App neu starten, Kopfzeile `SERVER=1.2.1` ohne ⚠️ · danach `bash tools/werkzeug_release.sh` + `--pruefe` (Plugin 1.3.26, Prüfsummen messen), Gegenprobe Befehl > 8186 Zeichen · danach V4: Sentinel auf der Brücke (Chat/Cowork) messen (docs/befunde/BEFUNDE_TRAINING_SHELL.md)",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 371: Release werkzeuge-fisi1.3.26-shell1.2.1 signiert, Kopf SERVER=1.2.1 ohne ⚠️, SKILL.md sha1 = SOLL, Gegenprobe 8468 Zeichen ganz; V4 → A82"
+  },
+  {
+   "id": "A82",
+   "titel": "V4: Sentinel auf der Brücke messen – Nutzer öffnet einen Chat/Cowork mit Training Shell, Befehl > 8186 Zeichen wie `docs/befunde/BEFUNDE_TRAINING_SHELL.md` Abschnitt 7 (aus dem Code-Tab nicht messbar)",
    "status": "offen",
-   "beleg": "BUILD_LOG 369/370"
+   "beleg": "BUILD_LOG 371"
+  },
+  {
+   "id": "A83",
+   "titel": "BUILD_LOG rotieren nach Release v2.14.19 (`tools/rotiere.py`) · Sitzung A76 P1 (`local_b026b5bc…`) archivieren (Auto-Modus lehnte ab)",
+   "status": "offen",
+   "beleg": "BUILD_LOG 371"
   }
  ]
 }

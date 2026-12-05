@@ -33,13 +33,8 @@ const VERSAND_TEXT = {
 
 const netz: Sende = (url, init) => fetch(url, init);
 
-export function Melden({ id, merk, ablage = localStorage, sende = netz }: {
-  id: string;
-  merk: MerkHaken;
-  /** Für Tests austauschbar; in der App der Browser-Speicher und `fetch`. */
-  ablage?: Ablage;
-  sende?: Sende;
-}) {
+/** Zustand und Versand einer Meldung; gezeichnet wird in `Melden`. */
+function useMeldung(id: string, merk: MerkHaken, ablage: Ablage, sende: Sende) {
   const vorhanden = meldungFuer(merk.stand, id);
   const [grund, setGrund] = useState(vorhanden?.grund ?? "");
   const [text, setText] = useState(vorhanden?.text ?? "");
@@ -65,6 +60,48 @@ export function Melden({ id, merk, ablage = localStorage, sende = netz }: {
     setText("");
   }
 
+  return { vorhanden, grund, setGrund, text, setText, offen, setOffen, versand, melde, entferne };
+}
+
+function MeldeStatus({ vorhanden, versand }: {
+  vorhanden: NonNullable<ReturnType<typeof meldungFuer>>; versand: ReturnType<typeof versandstand>;
+}) {
+  return (
+    <p className="text-muted-foreground" data-teil="meldestatus">
+      Gemeldet am {new Date(vorhanden.datum).toLocaleDateString("de-DE")} – {vorhanden.grund || "?"}
+      {vorhanden.text ? `: ${vorhanden.text}` : ""}
+      {versand && <> · <span data-teil="versand">{VERSAND_TEXT[versand]}</span></>}
+    </p>
+  );
+}
+
+/* Vertrag: `radio` je Grund (markiert.jsdom). Radix' ToggleGroup `single` vergibt genau das;
+   ein zweiter Klick auf denselben Grund liefert "" – die Wahl bleibt dann stehen, wie vorher. */
+function GrundWahl({ grund, setGrund }: { grund: string; setGrund: (g: string) => void }) {
+  return (
+    <ToggleGroup type="single" variant="outline" size="sm" spacing={1.5}
+                 aria-label="Grund der Meldung" className="flex-wrap"
+                 value={grund} onValueChange={(g) => { if (g) setGrund(g); }}>
+      {MELDE_GRUENDE.map((g) => (
+        <ToggleGroupItem key={g} value={g}
+                         className="data-[state=on]:border-ring data-[state=on]:bg-accent">
+          {g}
+        </ToggleGroupItem>
+      ))}
+    </ToggleGroup>
+  );
+}
+
+export function Melden({ id, merk, ablage = localStorage, sende = netz }: {
+  id: string;
+  merk: MerkHaken;
+  /** Für Tests austauschbar; in der App der Browser-Speicher und `fetch`. */
+  ablage?: Ablage;
+  sende?: Sende;
+}) {
+  const { vorhanden, grund, setGrund, text, setText, offen, setOffen, versand, melde, entferne } =
+    useMeldung(id, merk, ablage, sende);
+
   return (
     <Collapsible open={offen} onOpenChange={setOffen}
                  className="group/melden mt-3 max-w-[56ch] text-[0.8125rem]" data-teil="melden">
@@ -75,26 +112,8 @@ export function Melden({ id, merk, ablage = localStorage, sende = netz }: {
         ⚑ Frage melden
       </CollapsibleTrigger>
       <CollapsibleContent className="mt-2 flex flex-col gap-2">
-        {vorhanden && (
-          <p className="text-muted-foreground" data-teil="meldestatus">
-            Gemeldet am {new Date(vorhanden.datum).toLocaleDateString("de-DE")} – {vorhanden.grund || "?"}
-            {vorhanden.text ? `: ${vorhanden.text}` : ""}
-            {versand && <> · <span data-teil="versand">{VERSAND_TEXT[versand]}</span></>}
-          </p>
-        )}
-        {/* Vertrag: `radio` je Grund (markiert.jsdom). Radix' ToggleGroup
-            `single` vergibt genau das; ein zweiter Klick auf denselben Grund
-            liefert "" – die Wahl bleibt dann stehen, wie vorher. */}
-        <ToggleGroup type="single" variant="outline" size="sm" spacing={1.5}
-                     aria-label="Grund der Meldung" className="flex-wrap"
-                     value={grund} onValueChange={(g) => { if (g) setGrund(g); }}>
-          {MELDE_GRUENDE.map((g) => (
-            <ToggleGroupItem key={g} value={g}
-                             className="data-[state=on]:border-ring data-[state=on]:bg-accent">
-              {g}
-            </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
+        {vorhanden && <MeldeStatus vorhanden={vorhanden} versand={versand} />}
+        <GrundWahl grund={grund} setGrund={setGrund} />
         <Textarea aria-label="Details zur Meldung" placeholder="Details (optional) …" value={text}
                   onChange={(e) => setText(e.target.value)} className="min-h-12" />
         <div className="flex gap-2">

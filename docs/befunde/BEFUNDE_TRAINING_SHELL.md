@@ -94,3 +94,9 @@ Gemessen 04.12.2026 von der Leitung an `tools/training-shell/index.js` 1.2.0 (sh
 | 3. `befehl-<pid>-<n>.sh` in `_to_delete/helfer/` bleiben bei hartem Prozessende liegen (gemessen: `taskkill /F` mitten in `sleep 20`) | ja | Gegenprobe: Probe 17 am Stand 1.2.0 rot (Datei mit toter pid bleibt) | Beim Serverstart alle `befehl-<pid>-*.sh` löschen, deren pid nicht läuft (`process.kill(pid, 0)`; eigene pid nie; EPERM = lebt) |
 
 Probe nach den Fixes: `python3 tools/training-shell/probe.py` → PROBE GRUEN (57 Proben). Nicht gemessen: Verhalten unter Windows/Git Bash (Probe lief in der Cloud, Linux) – das Einspielen und `taskkill`-Wiederholung am PC bleiben offen (A81).
+
+## 7. Gegenprobe am PC nach dem Einspielen (05.12.2026, Code-Tab, Konto web.de)
+
+Kopfzeile `SERVER=1.2.1/3fb6251a` ohne ⚠️ (`mcp__Training_Shell__info`). Befehl mit 8468 Zeichen (`echo LAENGE_START`, 85 Kommentarzeilen,
+Marken `MARKE_10`…`MARKE_80`, `echo LAENGE_ENDE`, `#ENDE`): Kopf `BEFEHL=8468`, rc 0, 0,5 s, **alle Marken bis `LAENGE_ENDE` liefen** –
+die 8186-Grenze (M3/M3b) ist im Code-Tab weg. Offen bleibt V4: dieselbe Probe auf der Brücke (Chat/Cowork) – aus dem Code-Tab nicht messbar.

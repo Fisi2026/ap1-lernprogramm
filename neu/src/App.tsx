@@ -10,10 +10,10 @@
    ⚠️ Der Lernstand liegt deshalb jetzt HIER und wird hinuntergereicht. Ein
       zweiter `useLernstand` im Kopf waere eine zweite Fassung desselben Standes,
       und die beiden liefen auseinander. */
-import { Suspense, useCallback, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
+import { Suspense, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Schiene } from "@/huelle/Schiene";
-import { lies, schreibe, gleich, type Bereich, type Route } from "@/kern/route";
+import { lies, type Bereich, type Route } from "@/kern/route";
 import { Startseite } from "@/schirme/Startseite";
 import { Einzelfrage } from "@/schirme/Einzelfrage";
 import { Kopf } from "@/huelle/Kopf";
@@ -26,14 +26,16 @@ import { Tagesserie } from "@/schirme/Tagesserie";
 /* N38 P3: diese acht erst beim Betreten (`huelle/faulschirme.tsx`). */
 import { Einstellungen, Meldungsliste, Spickzettel, RechenGenerator, Glossar, Gantt, Netzplan, Simulation } from "@/huelle/faulschirme";
 import { Klausurvorbereitung } from "@/schirme/Klausurvorbereitung";
-import { neuerLauf, type SerienLauf } from "@/schirme/serienlauf";
+import type { SerienLauf } from "@/schirme/serienlauf";
 import { useLernstand } from "@/huelle/useLernstand";
 import { Zuschauer } from "@/huelle/Zuschauer";
 import { Updatehinweis } from "@/huelle/Updatehinweis";
 import { Bereichsgrenze } from "@/huelle/Bereichsgrenze";
 import { PoolWartet, SchirmLaedt } from "@/huelle/Ladehuelle";
 import { usePoolStatus } from "@/huelle/usePool";
-import { FRAGEN, nochmalPool, poolStatus } from "@/daten/laden";
+import { useRoute } from "@/huelle/useRoute";
+import { useSerienLauf } from "@/huelle/useSerienLauf";
+import { FRAGEN, nochmalPool } from "@/daten/laden";
 import { kennzahlen } from "@/kern/kennzahlen";
 import type { Messwert } from "@/huelle/Kopf";
 
@@ -145,50 +147,8 @@ export default function App() {
      Startseite) — Format der alten App, Regeln in `kern/route.ts`. */
   const [route, setRoute] = useState<Route>(() => lies(window.location.hash));
   const bereich = route.bereich;
-  /* N21: der Lauf der Tagesserie lebt HIER, damit ein Bereichswechsel ihn nicht verwirft.
-     Gezogen wird beim Betreten — im Klick bzw. beim Adresswechsel, nicht in einem
-     Effekt; eine abgeschlossene Serie wird dabei durch eine neue ersetzt. */
-  const [serienLauf, setSerienLauf] = useState<SerienLauf | null>(
-    () => (route.bereich === "serie" && poolDa ? neuerLauf(lernstand.stand) : null),
-  );
-  /* N38 P1: kommt der Pool, waehrend die Tagesserie offen ist, wird sie JETZT gezogen – im Zeichnen
-     aus dem vorigen Zustand abgeleitet (React: „Informationen aus vorigen Renderings"), kein Effekt. */
-  const [warDa, setWarDa] = useState(poolDa);
-  if (warDa !== poolDa) {
-    setWarDa(poolDa);
-    if (poolDa && route.bereich === "serie" && !serienLauf) setSerienLauf(neuerLauf(lernstand.stand));
-  }
-  /* N31/E27: eine offene Tagesserie ist ein Grund fuer die Rueckfrage im anderen Tab. */
-  const serieOffen = !!serienLauf && !serienLauf.fertig;
-  const quelle = lernstand.quelle;
-  useEffect(() => { quelle.setzeLauf("serie", serieOffen); }, [quelle, serieOffen]);
-  /* Der Adress-Lauscher lebt länger als ein Zeichnen — er liest den Stand hierüber. */
-  const standRef = useRef(lernstand.stand);
-  useEffect(() => { standRef.current = lernstand.stand; }, [lernstand.stand]);
-
-  const wechsle = useCallback((r: Route) => {
-    /* N38 P1: ohne Pool wird nicht gezogen – das holt der Pool-Wechsel oben nach. */
-    if (r.bereich === "serie" && poolStatus() === "da") {
-      setSerienLauf((l) => (!l || l.fertig ? neuerLauf(standRef.current) : l));
-    }
-    setRoute((alt) => (gleich(alt, r) ? alt : r));
-  }, []);
-
-  const geheZu = useCallback((b: Bereich, frageId: string | null = null) => {
-    const r: Route = { bereich: b, frageId: b === "frage" ? frageId : null };
-    wechsle(r);
-    const h = schreibe(r);
-    if (window.location.hash !== h) window.location.hash = h;
-  }, [wechsle]);
-
-  /* Browser-Zurück/Vorwärts und von Hand geänderte Adressen. Gelesen wird
-     `location.hash` zum Zeitpunkt des Ereignisses, nicht `event.newURL` — ein
-     verspätetes Ereignis trifft so auf den aktuellen Stand und tut nichts. */
-  useEffect(() => {
-    const nachAdresse = () => wechsle(lies(window.location.hash));
-    window.addEventListener("hashchange", nachAdresse);
-    return () => window.removeEventListener("hashchange", nachAdresse);
-  }, [wechsle]);
+  const { serienLauf, setSerienLauf, zieheBeimBetreten } = useSerienLauf(bereich, lernstand, poolDa);
+  const geheZu = useRoute(setRoute, zieheBeimBetreten);
 
   useMeldeNachschub();
   const k = kennzahlen(lernstand.stand);

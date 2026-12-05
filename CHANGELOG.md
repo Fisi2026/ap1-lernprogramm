@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.14.19
+
+Unter der Haube aufgeräumt: 17 lange Bausteine der App (u. a. Üben, Klausurvorbereitung, Karteikarte, Meldungen, Tagesserie, Rechner, Reihenfolge) sind in kleinere, einzeln prüfbare Teile zerlegt. Für dich ändert sich nichts an der Bedienung.
+
 ## v2.14.18
 
 Neu im Abkürzungs-Lexikon: AVE (Allgemeinverbindlicherklärung), AWS (Amazon Web Services) und AP – mit beiden Bedeutungen, Access Point und Abschlussprüfung. Kurs 03 erklärt jetzt den Break-even-Punkt mit Rechenweg. Korrigiert: Frage M03-533 (Faktor 1.024 gehört zu KiB, MiB und GiB) und die Schreibweise „Schadensersatzforderungen“ in M04-019.

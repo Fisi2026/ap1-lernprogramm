@@ -414,70 +414,82 @@ function Auswertungsschirm({ a, ariaAltTexte, aufNeu }: { a: Auswertung; ariaAlt
           Falsch beantwortete Fragen sind ins Fehler-Deck gewandert.
         </Card>
 
-        <Card className="px-5 py-4">
-          <b className="mb-3 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
-            Ergebnis je Aufgabe
-          </b>
-          {je.map((e) => (
-            <div key={e.aufgabe.nr} className="mb-3 last:mb-0">
-              <div className="text-[0.875rem]">
-                <b>{e.aufgabe.nr}. Aufgabe</b> — {e.aufgabe.titel}
-              </div>
-              <div className="text-[0.8125rem] text-muted-foreground tabular-nums">
-                {e.richtig}/{e.gesamt} richtig · {e.punkte} / {e.maxPunkte} Punkte ({e.quote} %)
-              </div>
-              <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-muted">
-                <div className="h-full rounded-full bg-chart-1" style={{ width: e.quote + "%" }} />
-              </div>
-            </div>
-          ))}
-        </Card>
+        <JeAufgabe je={je} />
 
-        <Card className="px-5 py-4">
-          <b className="mb-3 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
-            Alle Fragen im Überblick
-          </b>
-          {/* N25 P6b: `<details>` je Frage → `Accordion type="multiple"`, alle zu wie vorher.
-              ⚠️ Zugeklappt steht die Erklaerung NICHT im DOM (anders als `<details>`). */}
-          <Accordion type="multiple" className="flex flex-col gap-2">
-            {a.fragen.map((f, i) => (
-              // oxlint-disable-next-line react/no-array-index-key -- Balken ohne Zustand; das Fenster der letzten 12 verschiebt sich, der Index genuegt
-              <AccordionItem key={f.id + "-" + i} value={f.id + "-" + i} className="rounded-lg border px-4">
-                <AccordionTrigger className="py-2.5 text-[0.875rem] font-normal">
-                  <span>
-                  <Badge variant={a.korrekt[i] ? "secondary" : "destructive"}
-                         className="mr-2 font-normal">
-                    {a.korrekt[i] ? "richtig" : "falsch"}
-                  </Badge>
-                  Frage {i + 1} — {f.thema}
-                  </span>
-                </AccordionTrigger>
-                <AccordionContent>
-                <p className="mt-2 max-w-[80ch] text-[0.875rem] leading-relaxed">{f.frage}</p>
-                {/* ⚠️ KEINE "Deine Antwort / Richtig"-Zeile: die alte App baut sie
-                    fuer genau fuenf Typen aus typspezifischen Feldern zusammen und
-                    laesst sie bei allen anderen weg. Diese Zeile hier nachzubauen
-                    hiesse, die Antwortform ein zweites Mal zu beschreiben — sie
-                    steht schon in kern/antwortform.ts. Die Erklaerung sagt, worauf
-                    es ankommt, und die falschen Fragen kommen ueber das Fehler-Deck
-                    ohnehin wieder. */}
-                <p className="mt-2 max-w-[80ch] text-[0.8125rem] leading-relaxed text-muted-foreground">
-                  {typeof f.erklaerungKurz === "string" && f.erklaerungKurz
-                    ? f.erklaerungKurz
-                    : "Zu dieser Frage ist keine Erklärung hinterlegt."}
-                </p>
-                <AuswertungsEingabe roh={f} antwort={a.antworten[i]} ariaAltTexte={ariaAltTexte} />
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </Card>
+        <FragenUeberblick a={a} ariaAltTexte={ariaAltTexte} />
 
         <div>
           <Button onClick={aufNeu}>Zurück zum Start</Button>
         </div>
       </div>
     </div>
+  );
+}
+
+function JeAufgabe({ je }: { je: ReturnType<typeof jeAufgabe> }) {
+  return (
+    <Card className="px-5 py-4">
+      <b className="mb-3 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
+        Ergebnis je Aufgabe
+      </b>
+      {je.map((e) => (
+        <div key={e.aufgabe.nr} className="mb-3 last:mb-0">
+          <div className="text-[0.875rem]">
+            <b>{e.aufgabe.nr}. Aufgabe</b> — {e.aufgabe.titel}
+          </div>
+          <div className="text-[0.8125rem] text-muted-foreground tabular-nums">
+            {e.richtig}/{e.gesamt} richtig · {e.punkte} / {e.maxPunkte} Punkte ({e.quote} %)
+          </div>
+          <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-muted">
+            <div className="h-full rounded-full bg-chart-1" style={{ width: e.quote + "%" }} />
+          </div>
+        </div>
+      ))}
+    </Card>
+  );
+}
+
+function FragenUeberblick({ a, ariaAltTexte }: { a: Auswertung; ariaAltTexte: boolean }) {
+  return (
+    <Card className="px-5 py-4">
+      <b className="mb-3 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
+        Alle Fragen im Überblick
+      </b>
+      {/* N25 P6b: `<details>` je Frage → `Accordion type="multiple"`, alle zu wie vorher.
+          ⚠️ Zugeklappt steht die Erklaerung NICHT im DOM (anders als `<details>`). */}
+      <Accordion type="multiple" className="flex flex-col gap-2">
+        {a.fragen.map((f, i) => (
+          // oxlint-disable-next-line react/no-array-index-key -- Balken ohne Zustand; das Fenster der letzten 12 verschiebt sich, der Index genuegt
+          <AccordionItem key={f.id + "-" + i} value={f.id + "-" + i} className="rounded-lg border px-4">
+            <AccordionTrigger className="py-2.5 text-[0.875rem] font-normal">
+              <span>
+              <Badge variant={a.korrekt[i] ? "secondary" : "destructive"}
+                     className="mr-2 font-normal">
+                {a.korrekt[i] ? "richtig" : "falsch"}
+              </Badge>
+              Frage {i + 1} — {f.thema}
+              </span>
+            </AccordionTrigger>
+            <AccordionContent>
+            <p className="mt-2 max-w-[80ch] text-[0.875rem] leading-relaxed">{f.frage}</p>
+            {/* ⚠️ KEINE "Deine Antwort / Richtig"-Zeile: die alte App baut sie
+                fuer genau fuenf Typen aus typspezifischen Feldern zusammen und
+                laesst sie bei allen anderen weg. Diese Zeile hier nachzubauen
+                hiesse, die Antwortform ein zweites Mal zu beschreiben — sie
+                steht schon in kern/antwortform.ts. Die Erklaerung sagt, worauf
+                es ankommt, und die falschen Fragen kommen ueber das Fehler-Deck
+                ohnehin wieder. */}
+            <p className="mt-2 max-w-[80ch] text-[0.8125rem] leading-relaxed text-muted-foreground">
+              {typeof f.erklaerungKurz === "string" && f.erklaerungKurz
+                ? f.erklaerungKurz
+                : "Zu dieser Frage ist keine Erklärung hinterlegt."}
+            </p>
+            <AuswertungsEingabe roh={f} antwort={a.antworten[i]} ariaAltTexte={ariaAltTexte} />
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </Card>
   );
 }
 

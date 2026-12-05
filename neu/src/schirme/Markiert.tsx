@@ -7,7 +7,7 @@
       auf Klick entfernt, nicht still übergangen (Lehre N10).
    25.11.2026 (Nutzer-Entscheid): darunter „Übersprungen“ – die per „Kann ich schon“ ausgeblendeten
    Fragen (kern/gekonnt.ts), je Frage und alle auf einmal zurückholbar. */
-import { useState, type Dispatch, type SetStateAction } from "react";
+import { useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -151,6 +151,58 @@ export function Markiert({ lernstand, oeffneFrage }: { lernstand: StandHaken; oe
   );
 }
 
+/** Eine Zeile unter „Übersprungen“ – für eine Rechenart (`art`) wie für eine einzelne Frage. */
+function UebersprungenZeile({ art, titel, beschreibung, label, zurueck }: {
+  art?: string; titel: ReactNode; beschreibung: string; label: string; zurueck: () => void;
+}) {
+  return (
+    <Item asChild variant="outline" size="sm">
+      <li data-art={art}>
+      <ItemContent className="min-w-0">
+        <ItemTitle className="w-full min-w-0">{titel}</ItemTitle>
+        <ItemDescription className="truncate">{beschreibung}</ItemDescription>
+      </ItemContent>
+      <ItemActions>
+        <Button size="sm" variant="secondary" aria-label={label} onClick={zurueck}>
+          Zurückholen
+        </Button>
+      </ItemActions>
+      </li>
+    </Item>
+  );
+}
+
+/** Erst die ausgeblendeten Rechenarten, dann die einzelnen Fragen. */
+function UebersprungenListe({ ids, artenAus, aendere, oeffneFrage }: {
+  ids: string[]; artenAus: ReturnType<typeof gekonnteArten>;
+  aendere: StandHaken["aendere"]; oeffneFrage?: ((id: string) => void) | undefined;
+}) {
+  return (
+    <ItemGroup className="gap-2" data-teil="uebersprungen-liste">
+      {artenAus.map((art) => (
+        <UebersprungenZeile key={"art-" + art} art={art}
+          titel={<span className="truncate">Rechenaufgabe: {artName(art)}</span>}
+          beschreibung="Mit Zufallswerten – die ganze Art ist ausgeblendet."
+          label={`Rechenaufgabe ${artName(art)} zurückholen`}
+          zurueck={() => aendere((s) => holeZurueck(s, genSchluessel(art)))} />
+      ))}
+      {ids.map((id) => {
+        const f = frageMitId(id)!; // gekonnteIds laesst nur Fragen aus dem Pool durch
+        return (
+          <UebersprungenZeile key={id}
+            titel={<>
+              <Kennung id={id} oeffne={oeffneFrage} className="text-[0.8125rem] text-muted-foreground" />
+              <span className="truncate">{modulName(f.modul)} · {f.thema}</span>
+            </>}
+            beschreibung={(f.frage ?? "").slice(0, 80)}
+            label={`${id} zurückholen`}
+            zurueck={() => aendere((s) => holeZurueck(s, id))} />
+        );
+      })}
+    </ItemGroup>
+  );
+}
+
 /** Die per „Kann ich schon“ ausgeblendeten Fragen (25.11.2026). */
 function Uebersprungen({ lernstand, oeffneFrage }: { lernstand: StandHaken; oeffneFrage?: ((id: string) => void) | undefined }) {
   const { stand, aendere } = lernstand;
@@ -174,48 +226,7 @@ function Uebersprungen({ lernstand, oeffneFrage }: { lernstand: StandHaken; oeff
                   onClick={() => aendere((s) => holeAlleZurueck(s))}>
             {n === 1 ? "Zurückholen" : `Alle ${n} zurückholen`}
           </Button>
-          <ItemGroup className="gap-2" data-teil="uebersprungen-liste">
-            {artenAus.map((art) => (
-              <Item key={"art-" + art} asChild variant="outline" size="sm">
-                <li data-art={art}>
-                <ItemContent className="min-w-0">
-                  <ItemTitle className="w-full min-w-0">
-                    <span className="truncate">Rechenaufgabe: {artName(art)}</span>
-                  </ItemTitle>
-                  <ItemDescription className="truncate">Mit Zufallswerten – die ganze Art ist ausgeblendet.</ItemDescription>
-                </ItemContent>
-                <ItemActions>
-                  <Button size="sm" variant="secondary" aria-label={`Rechenaufgabe ${artName(art)} zurückholen`}
-                          onClick={() => aendere((s) => holeZurueck(s, genSchluessel(art)))}>
-                    Zurückholen
-                  </Button>
-                </ItemActions>
-                </li>
-              </Item>
-            ))}
-            {ids.map((id) => {
-              const f = frageMitId(id)!; // gekonnteIds laesst nur Fragen aus dem Pool durch
-              return (
-                <Item key={id} asChild variant="outline" size="sm">
-                  <li>
-                  <ItemContent className="min-w-0">
-                    <ItemTitle className="w-full min-w-0">
-                      <Kennung id={id} oeffne={oeffneFrage} className="text-[0.8125rem] text-muted-foreground" />
-                      <span className="truncate">{modulName(f.modul)} · {f.thema}</span>
-                    </ItemTitle>
-                    <ItemDescription className="truncate">{(f.frage ?? "").slice(0, 80)}</ItemDescription>
-                  </ItemContent>
-                  <ItemActions>
-                    <Button size="sm" variant="secondary" aria-label={`${id} zurückholen`}
-                            onClick={() => aendere((s) => holeZurueck(s, id))}>
-                      Zurückholen
-                    </Button>
-                  </ItemActions>
-                  </li>
-                </Item>
-              );
-            })}
-          </ItemGroup>
+          <UebersprungenListe ids={ids} artenAus={artenAus} aendere={aendere} oeffneFrage={oeffneFrage} />
           {ohne.length > 0 && (
             <p className="text-[0.8125rem] text-muted-foreground">
               Ohne Frage im Bestand: <span className="font-mono">{ohne.join(", ")}</span> – „Alle zurückholen“ entfernt sie.
