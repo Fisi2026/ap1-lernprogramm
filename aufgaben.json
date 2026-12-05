@@ -490,8 +490,14 @@
   {
    "id": "A83",
    "titel": "BUILD_LOG rotieren nach Release v2.14.19 (`tools/rotiere.py`) · Sitzung A76 P1 (`local_b026b5bc…`) archivieren (Auto-Modus lehnte ab)",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 372: rotiere.py 362–371 ins Archiv, Gegenprobe 0; Archivieren lehnte der Auto-Modus erneut ab → A84"
+  },
+  {
+   "id": "A84",
+   "titel": "Sitzung A76 P1 (`local_b026b5bc…`, Worktree n44-zeilen50-sichten) archivieren – Nutzer selbst in der Seitenleiste (Auto-Modus lehnt `archive_session` dreimal ab)",
    "status": "offen",
-   "beleg": "BUILD_LOG 371"
+   "beleg": "BUILD_LOG 371, 372"
   }
  ]
 }
