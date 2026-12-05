@@ -484,8 +484,8 @@
   {
    "id": "A82",
    "titel": "V4: Sentinel auf der Brücke messen – Nutzer öffnet einen Chat/Cowork mit Training Shell, Befehl > 8186 Zeichen wie `docs/befunde/BEFUNDE_TRAINING_SHELL.md` Abschnitt 7 (aus dem Code-Tab nicht messbar)",
-   "status": "offen",
-   "beleg": "BUILD_LOG 371"
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 373: Brücke Chat/Cowork gemessen (Nutzer) BEFEHL=9381, rc 0, LAENGE_ENDE – ganz; Nutzer-Entscheid: #ENDE bleibt dauerhaft Pflicht"
   },
   {
    "id": "A83",
@@ -496,8 +496,20 @@
   {
    "id": "A84",
    "titel": "Sitzung A76 P1 (`local_b026b5bc…`, Worktree n44-zeilen50-sichten) archivieren – Nutzer selbst in der Seitenleiste (Auto-Modus lehnt `archive_session` dreimal ab)",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 373: archiviert (A76 P1 + drei alte Leit-Sitzungen), vier Worktrees entfernt (Nutzer), Inhalte vorher blob-gleich mit main"
+  },
+  {
+   "id": "A85",
+   "titel": "Skill fisi-lernapp „Grenzen der Training Shell“ → „Länge“ angleichen: „Brücke Chat/Cowork: Grenze ungemessen (V4)“ → „Brücke: 9381 Zeichen kamen ganz an (gemessen 05.12.2026)“; „Pflicht, bis der Nutzer nach der V4-Messung entscheidet“ → „dauerhaft Pflicht (Nutzer-Entscheid 05.12.2026)“ – beim nächsten Plugin-Release mitnehmen, kein eigener Release",
    "status": "offen",
-   "beleg": "BUILD_LOG 371, 372"
+   "beleg": "BUILD_LOG 373"
+  },
+  {
+   "id": "A86",
+   "titel": "13 lokale Zweige `claude/*` sichten (Inhalt auf main?) und löschen – nur mit Nutzer-Ja",
+   "status": "offen",
+   "beleg": "BUILD_LOG 373"
   }
  ]
 }
