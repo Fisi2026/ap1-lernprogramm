@@ -70,13 +70,19 @@ describe("Die Ziehungen lassen gekonnte Fragen aus", () => {
     expect(faelligeAusDeck(k(s), () => true)).toEqual([id]);
     expect(faelligeAusDeck(k(setzeGekonnt(s, id, JETZT)), () => true)).toEqual([]);
   });
-  it("Tagesserie: sind alle Fragen des Gebiets gekonnt, ist die Serie leer", () => {
+  /* Teilfilter-Audit 07.12.2026: vorher blieb die Serie hier LEER, waehrend die Kachel „5 Fragen“ versprach.
+     Jetzt waehlt die Serie nur Gebiete mit ziehbaren Fragen; leer ist sie erst, wenn ALLES gekonnt ist. */
+  it("Tagesserie: sind alle Fragen des Gebiets gekonnt, nimmt sie ein anderes; ist alles gekonnt, ist sie leer", () => {
     const st = leererStand();
     const gebiet = schwaechstesGebiet(st, FRAGEN);
     const imGebiet = FRAGEN.filter((f) => f.gebiet === gebiet).map((f) => f.id);
     expect(baueTagesserie(st, FRAGEN, () => 0.5).ids.length).toBe(5);
     const alle = { ...st, gekonnt: Object.fromEntries(imGebiet.map((id) => [id, JETZT])) };
-    expect(baueTagesserie(alle, FRAGEN, () => 0.5).ids).toEqual([]);
+    const anders = baueTagesserie(alle, FRAGEN, () => 0.5);
+    expect(anders.gebiet).not.toBe(gebiet);
+    expect(anders.ids.length).toBe(5);
+    const allesGekonnt = { ...st, gekonnt: Object.fromEntries(FRAGEN.map((f) => [f.id, JETZT])) };
+    expect(baueTagesserie(allesGekonnt, FRAGEN, () => 0.5).ids).toEqual([]);
     const eine = setzeGekonnt(st, imGebiet[0]!, JETZT);
     for (let i = 0; i < 20; i++) expect(baueTagesserie(eine, FRAGEN).ids).not.toContain(imGebiet[0]);
   });

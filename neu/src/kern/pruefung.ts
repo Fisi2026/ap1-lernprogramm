@@ -14,6 +14,7 @@ import { SIM_TYPEN, TYP_META, TYP_META_DEFAULT } from "./tabellen/fragetypen.ts"
 import { pick, shuffle, type Zufall } from "./zufall.ts";
 import { instanziiere } from "./rechenaufgabe.ts";
 import { istObjekt } from "./pruefe.ts";
+import { imTeil } from "./wichtigkeit.ts";
 
 /** Was diese Datei an einer Frage liest (E49: kein `@/daten/typen`). */
 export interface SimFrage {
@@ -171,7 +172,7 @@ export interface PruefungsOptionen<T extends SimFrage> {
 }
 
 /* Baut eine AP1-Pruefung. REIN: alles Aeussere kommt als Parameter.
-     pool     — alle Fragen (M08 und der Unterrichts-Pool M09 werden hier ausgeschlossen)
+     pool     — alle Fragen (M08, der Unterrichts-Pool M09 und Fragen ausserhalb AP1 werden hier ausgeschlossen)
      faelle   — FAELLE oder []
      benutzt  — Kennungen frueherer Laeufe (Wiederholungs-Gedaechtnis)
      anzahl   — gewuenschte Fragenzahl
@@ -183,7 +184,9 @@ export function baueAP1Pruefung<T extends SimFrage>(opt: PruefungsOptionen<T>): 
   const pool = opt.pool ?? [], anzahl = opt.anzahl || 40, rng = opt.rng;
   const punkte = opt.punkte && opt.punkte.length === AP1_AUFGABEN.length
     ? opt.punkte : AP1_AUFGABEN.map((a) => a.punkte);
-  const basis = pool.filter((f) => f.modul !== "M08" && f.modul !== "M09" && simBewertbar(f));
+  /* ⛔ ABWEICHUNG (Teilfilter-Audit 07.12.2026): nur Fragen im Teil AP1 (`imTeil`, Wichtigkeit bzw.
+     `pruefungsteil`) – vorher kamen AP2-Fragen (gemessen 140 von 945, z. B. M03-029) in die AP1-Simulation. */
+  const basis = pool.filter((f) => f.modul !== "M08" && f.modul !== "M09" && simBewertbar(f) && imTeil(f, "ap1"));
   const proBlock: SimFrage[][] = [[], [], [], []];
   basis.forEach((f) => { proBlock[aufgabeVon(f)]!.push(f); });
   const soll = AP1_AUFGABEN.map((_a, bi) => Math.max(3, Math.round(anzahl * punkte[bi]! / 100)));

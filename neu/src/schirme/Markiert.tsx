@@ -15,6 +15,9 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/u
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item";
 import { frageMitId } from "@/daten/laden";
 import { markierteIds, verwaisteMarkierungen, entferneMarkierung, modulName } from "@/kern/markiert";
+import { teilAus } from "@/kern/wichtigkeit";
+
+const TEIL_NAME = { ap1: "AP1", ap2: "AP2", beide: "AP1 + AP2" } as const;
 import { gekonnteIds, gekonnteArten, genSchluessel, verwaisteGekonnte, holeZurueck, holeAlleZurueck } from "@/kern/gekonnt";
 import { artName } from "@/kern/generator";
 import type { StandHaken } from "@/huelle/useLernstand";
@@ -114,7 +117,7 @@ export function Markiert({ lernstand, oeffneFrage }: { lernstand: StandHaken; oe
           Deine per ★ markierten Fragen zum gezielten Wiederholen – unabhängig vom Fehler-Deck.
         </p>
         <p className="text-[0.8125rem]">
-          Markiert (im aktuellen Prüfungsteil-Filter): <b className="tabular-nums">{ids.length}</b>
+          Markiert (im eingestellten Prüfungsteil {TEIL_NAME[teilAus(stand.uebenAP)]}): <b className="tabular-nums">{ids.length}</b>
         </p>
         {ids.length === 0 ? (
           <Empty className="border p-6">

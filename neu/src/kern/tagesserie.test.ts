@@ -9,8 +9,9 @@ import { FRAGEN } from "@/daten/laden";
 import type { Frage } from "@/daten/typen";
 import { leererStand } from "./stand";
 import type { Lernstand } from "./stand";
+import { uebenPasst } from "./auswahl";
 import {
-  schwaechstesGebiet, baueTagesserie, mischeTypen, typVon, passtAP,
+  schwaechstesGebiet, baueTagesserie, mischeTypen, typVon,
   serieHeuteErledigt, markiereSerieErledigt, TAGESSERIE_LAENGE,
 } from "./tagesserie";
 
@@ -45,17 +46,18 @@ describe("schwaechstesGebiet", () => {
     s = mit(s, "A2", 0, 4);
     expect(schwaechstesGebiet(s, FRAGEN)).toBe("A3");
   });
-  it("AP2-Gebiete nur mit inklAP2", () => {
-    let s = leer();
+  it("AP2-Gebiete nur mit Pruefungsteil AP2 oder beide (uebenAP, Teilfilter-Audit 07.12.2026)", () => {
+    let s = { ...leer(), uebenAP: "ap1" };
     for (const g of ["A1", "A2", "A3", "A4", "A5"]) s = mit(s, g, 1, 1);
     expect(schwaechstesGebiet(s, FRAGEN)).toBe("A1");
-    expect(schwaechstesGebiet({ ...s, inklAP2: true }, FRAGEN)).toBe("B1");
+    expect(schwaechstesGebiet({ ...s, uebenAP: "beide" }, FRAGEN)).toBe("B1");
   });
   it("ohne Fragen: Rueckfall A1 (gebauter Fall, der Bestand erreicht ihn nicht)", () => {
     const nurAP2 = FRAGEN.filter((f) => f.pruefungsteil === "AP2");
     expect(nurAP2.length).toBeGreaterThan(0);
-    expect(schwaechstesGebiet(leer(), nurAP2)).toBe("A1");
-    expect(baueTagesserie(leer(), nurAP2).ids).toEqual([]);
+    const ap1 = { ...leer(), uebenAP: "ap1" };   // Teil AP1: die AP2-Fragen sind nicht ziehbar
+    expect(schwaechstesGebiet(ap1, nurAP2)).toBe("A1");
+    expect(baueTagesserie(ap1, nurAP2).ids).toEqual([]);
   });
 });
 
@@ -81,7 +83,7 @@ describe("baueTagesserie am Bestand", () => {
       expect(new Set(t.ids).size).toBe(t.ids.length);
       for (const id of t.ids) {
         expect(POOL[id].gebiet).toBe("A4");
-        expect(passtAP(stand, POOL[id])).toBe(true);
+        expect(uebenPasst(stand, POOL[id])).toBe(true);
         expect(gesehen).not.toContain(id);
       }
       expect(t.ids.filter((id) => deck[id]).length).toBe(2);

@@ -48,8 +48,20 @@
 #          spiegel_stempel_gueltig "<tooling-verzeichnis>" "<spiegelpfad>"   # 0 = Schnellweg frei
 #          spiegel_stempel_setzen  "<tooling-verzeichnis>" "<spiegelpfad>"   # nach erfolgreicher Pruefung
 
+# 07.12.2026 (A100): Schluessel = INHALT statt `<mtime> <groesse>`. GEMESSEN: jeder Worktree hat dasselbe
+#   Lockfile (sha1 8b30fee9) und dieselbe node_modules/.package-lock.json (sha1 dd199926), aber eine eigene
+#   mtime (Checkout-Zeit) -> der geteilte Spiegel /tmp/ap1_tooling_<uid> verwarf den Stempel bei JEDEM Wechsel
+#   Hauptbaum <-> Worktree und zaehlte neu (Worktree-Lauf: Spiegel-Block 60 s statt ~1 s). Die zweite Datei
+#   bildet ab, was npm WIRKLICH installiert hat (npm schreibt sie bei jeder Installation) - damit faengt der
+#   Schluessel weiter jede Aenderung an den Abhaengigkeiten. sha1 ueber ~2 x 40 KB kostet wenige ms.
 spiegel_schluessel() {   # $1 = .tooling-Verzeichnis
-  stat -c '%Y %s' "$1/package-lock.json" 2>/dev/null
+  local f h="" t
+  for f in "$1/package-lock.json" "$1/node_modules/.package-lock.json"; do
+    [ -r "$f" ] || return 0                        # leer = kein Schluessel -> langsamer Weg
+    t="$(sha1sum < "$f" 2>/dev/null)" || return 0
+    h="$h${t%% *} "
+  done
+  printf 'inhalt %s' "${h% }"
 }
 
 spiegel_stempel_gueltig() {   # $1 = .tooling, $2 = Spiegelpfad

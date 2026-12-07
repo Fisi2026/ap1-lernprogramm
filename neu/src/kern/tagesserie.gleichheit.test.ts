@@ -101,7 +101,11 @@ function standAus(saat: number): Lernstand {
     if (r() < 0.3) deck[f.id] = { streak: 0, due: 0 };
     if (r() < 0.5 && zuletzt.length < 50) zuletzt.push(f.id);
   }
-  return { ...(leererStand() as Lernstand), statistik: st, fehlerDeck: deck, lastShown: zuletzt, inklAP2: r() < 0.3 };
+  /* ⛔ ABWEICHUNG (Teilfilter-Audit 07.12.2026): die alte App liest `inklAP2`, der Neubau `uebenAP` (`uebenPasst`).
+     Gleich sind sie fuer inklAP2=true <-> "beide" und inklAP2=false <-> "ap1" (gemessen auf dem Bestand:
+     0 Fragen mit pruefungsteil != AP2 ausserhalb von imTeil(ap1) und umgekehrt). "ap2" kennt die alte App nicht. */
+  const inklAP2 = r() < 0.3;
+  return { ...(leererStand() as Lernstand), statistik: st, fehlerDeck: deck, lastShown: zuletzt, inklAP2, uebenAP: inklAP2 ? "beide" : "ap1" };
 }
 
 describe("Die alte App ist wirklich geladen", () => {

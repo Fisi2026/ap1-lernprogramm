@@ -11,8 +11,10 @@
       Oberflaeche laesst den Platz dann leer, statt eine Null zu erfinden.
    ============================================================================ */
 import type { Lernstand } from "./stand";
-import { bereitschaft as bereitschaftRoh, dayKey, fdDue } from "./lernen.ts";
+import { bereitschaft as bereitschaftRoh, dayKey } from "./lernen.ts";
 import { bereitschaftsGewicht, type MitWichtigkeit } from "./wichtigkeit.ts";
+import type { Frage } from "@/daten/typen";
+import { faelligImUeben } from "./fehlerdeck";
 
 /** Dieselben acht Module wie `anzahlBeantwortet` — M09 zaehlt nicht mit. */
 const MODULE = ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08"];
@@ -23,8 +25,9 @@ export interface Kennzahlen {
   tagesziel: number;
   /** Trefferquote in Prozent ueber alle Module — null, solange nichts beantwortet ist. */
   quote: number | null;
-  /** Wie viele Fragen im Fehler-Deck JETZT faellig sind. */
-  faellig: number;
+  /** Wie viele Fragen im Fehler-Deck JETZT faellig sind UND beim Ueben gezogen werden koennen
+      (`faelligImUeben`: Pruefungsteil, M09, „Kann ich schon“). `null` = ohne Pool nicht messbar. */
+  faellig: number | null;
   /** Wie viele ueberhaupt im Fehler-Deck liegen. */
   imDeck: number;
   /** Tage bis zur Pruefung — null, wenn kein Datum gesetzt ist. */
@@ -33,7 +36,11 @@ export interface Kennzahlen {
   beantwortet: number;
 }
 
-export function kennzahlen(stand: Lernstand, jetzt: number = Date.now()): Kennzahlen {
+/** `nachId`: der Pool (`null`, solange er nicht geladen ist – dann gibt es keine faellige Zahl, weil erst er
+    sagt, ob eine Karte zum Pruefungsteil passt; Teilfilter-Audit 07.12.2026). */
+export function kennzahlen(
+  stand: Lernstand, jetzt: number = Date.now(), nachId: ((id: string) => Frage | undefined) | null = null,
+): Kennzahlen {
   const st = stand.statistik;
   let richtig = 0;
   let gesamt = 0;
@@ -52,7 +59,7 @@ export function kennzahlen(stand: Lernstand, jetzt: number = Date.now()): Kennza
     heute: tage[tag] ?? 0,
     tagesziel: stand.tagesziel || 0,
     quote: gesamt > 0 ? Math.round((richtig / gesamt) * 100) : null,
-    faellig: fdDue(deck, jetzt).length,
+    faellig: nachId ? faelligImUeben(stand, nachId, jetzt).length : null,
     imDeck: Object.keys(deck).length,
     tageBisPruefung: tageBis(stand.pruefungsdatum, jetzt),
     beantwortet: gesamt,

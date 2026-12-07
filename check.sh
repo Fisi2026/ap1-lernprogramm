@@ -79,6 +79,22 @@ else
   trap 'kill $(jobs -p) 2>/dev/null; rm -rf "$WORK"; rm -f "_to_delete/helfer/vitest.$$.json"' EXIT
 fi
 
+# 0a) node_modules passt zum Lockfile? (07.12.2026, A100a) - INHALT (tools/lock_passt.js, gemessen 0,4 s fuer alle drei).
+#     FEHLT etwas (Ordner oder Paket), endet der Lauf SOFORT mit Hinweis statt nach Minuten an Folgefehlern.
+#     Reine FASSUNGS-Abweichung nur als Warnung: gemessen 07.12. weichen im Hauptbaum ws (Wurzel) und minimatch (neu/)
+#     ab, der volle Lauf ist dort trotzdem gruen. In der CI installiert jeder Job nur seinen Teil -> dort aus.
+if [ "${CI:-}" != "true" ] && [ "$MODUS" != "doku" ] && [ "$MODUS:$UNTER" != "block:weiter" ]; then
+  for NM_DIR in . .tooling neu; do
+    NM_GRUND="$(node tools/lock_passt.js "$NM_DIR" 2>&1)"; NM_RC=$?
+    [ "$NM_RC" -eq 0 ] && continue
+    case "$NM_RC:$NM_GRUND" in
+      1:"fehlt 0,"*) echo "[warnung] $NM_DIR/node_modules weicht vom Lockfile ab ($NM_GRUND) - bei Folgefehlern: bash tools/einrichten.sh" ;;
+      *) echo "[FEHLER] $NM_DIR/node_modules passt nicht zum Lockfile: $NM_GRUND"
+         echo "== ABBRUCH vor dem Lauf: bash tools/einrichten.sh  (oder: cd $NM_DIR && npm ci) =="; exit 2 ;;
+    esac
+  done
+fi
+
 # 0) Mount-Vollständigkeit (Datei-Enden) – mit AUTO-WAIT gegen Mount-Truncation (TASKLIST Abschnitt 4).
 #    Nach File-Tool-Edits zeigt der bash-Mount große Dateien oft abgeschnitten; statt sofort abzubrechen
 #    pollen wir bis ~40s auf Mount-Sync (Fast-Path: bei intaktem Ende sofort weiter, kein Delay im Normalfall).

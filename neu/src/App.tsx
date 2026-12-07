@@ -35,7 +35,7 @@ import { PoolWartet, SchirmLaedt } from "@/huelle/Ladehuelle";
 import { usePoolStatus } from "@/huelle/usePool";
 import { useRoute } from "@/huelle/useRoute";
 import { useSerienLauf } from "@/huelle/useSerienLauf";
-import { FRAGEN, nochmalPool } from "@/daten/laden";
+import { FRAGEN, frageMitId, nochmalPool } from "@/daten/laden";
 import { kennzahlen } from "@/kern/kennzahlen";
 import type { Messwert } from "@/huelle/Kopf";
 
@@ -151,7 +151,8 @@ export default function App() {
   const geheZu = useRoute(setRoute, zieheBeimBetreten);
 
   useMeldeNachschub();
-  const k = kennzahlen(lernstand.stand);
+  /* Teilfilter-Audit 07.12.2026: die faellige Zahl im Kopf zaehlt, was Ueben ziehen kann – erst mit Pool. */
+  const k = kennzahlen(lernstand.stand, undefined, poolDa ? frageMitId : null);
 
   const messwerte = messwerteAus(k);
 
@@ -168,7 +169,7 @@ export default function App() {
             titelRef={titelRef}
             titel={kopf.titel}
             untertitel={kopf.untertitel}
-            faelligeKarten={k.faellig}
+            {...(k.faellig !== null ? { faelligeKarten: k.faellig } : {})}
             messwerte={messwerte}
           />
           {/* N32/E29: wirft ein Schirm, faellt nur dieser Bereich (key: frische Grenze je Bereich). */}

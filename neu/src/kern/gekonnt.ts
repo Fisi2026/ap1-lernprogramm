@@ -32,11 +32,11 @@ import { GENERATOREN } from "./generatoren.ts";
 
 type NachId = (id: string) => Frage | undefined;
 
-function eintraege(s: Lernstand): Record<string, unknown> {
+function eintraege(s: Pick<Lernstand, "gekonnt">): Record<string, unknown> {
   return (s.gekonnt && typeof s.gekonnt === "object") ? s.gekonnt : {};
 }
 
-export function istGekonnt(s: Lernstand, id: string): boolean {
+export function istGekonnt(s: Pick<Lernstand, "gekonnt">, id: string): boolean {
   return Object.prototype.hasOwnProperty.call(eintraege(s), id);
 }
 

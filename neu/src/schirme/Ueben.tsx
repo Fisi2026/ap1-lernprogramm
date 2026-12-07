@@ -1,4 +1,4 @@
-import { Fragment, useMemo } from "react";
+import { Fragment, useMemo, type ReactNode } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -8,7 +8,7 @@ import { GEBIETE, GEBIET_KURZ } from "@/daten/typen";
 import type { Frage } from "@/daten/typen";
 import type { StandHaken } from "@/huelle/useLernstand";
 import type { Lernstand } from "@/kern/stand";
-import { uebenPasst } from "@/kern/auswahl";
+import { uebenPasst, uebenBestand, leerWegenTeil } from "@/kern/auswahl";
 import { zufallsaufgabe, verbucheZufall, ueberspringeZufall, type Zufallsaufgabe } from "@/kern/generator";
 import {
   zieheFuerUeben, aktuellerEintrag, istLive, kannZurueck, amEnde, type UebenAktion, type UebenZustand,
@@ -44,19 +44,36 @@ const serieImUeben = (stand: Lernstand, f: Frage) => serienKandidaten(stand, FRA
 export function Ueben({ lernstand }: { lernstand: StandHaken }) {
   const { stand } = lernstand;
 
-  /** Der Bestand als Nachschlagewerk — einmal gebaut, nicht je Zug. */
+  /** Der Bestand als Nachschlagewerk — einmal gebaut, nicht je Zug. Er entscheidet nur, WELCHE Reiter
+      es gibt (ein Gebiet ohne jede Frage im Pool bekommt keinen); die ZAHL kommt aus `zahlen`. */
   const bestand = useMemo(() => bestandJeGebiet(), []);
-  const gewaehlt = stand.gebiete[0] ?? "";
+  /* WiSo-Befund 07.12.2026: die Zahl zaehlt nur, was im Pruefungsteil der Einstellung gezogen werden kann. */
+  const teil = stand.uebenAP;
+  const gekonnt = stand.gekonnt;
+  const zahlen = useMemo(() => uebenBestand({ uebenAP: teil, gekonnt }, FRAGEN), [teil, gekonnt]);
+  /* Der Reiter „Wirtschaft (AP1)“ ist der Schwerpunkt `wirtschaftNur` (kern/auswahl.ts, in `kandidaten`
+     UND-verknuepft); er geht den Gebieten vor, weil er mit leeren `gebiete` gesetzt wird. */
+  const reiter = stand.wirtschaftNur ? WIRTSCHAFT : (stand.gebiete[0] ?? "alle");
 
+  /* ⚠️ Der Teil gehoert zum Ausloeser: „Auf ‚Beide‘ umstellen“ muss neu ziehen. */
   const { ablauf, schritt, zieheNaechste, aufErgebnis } =
-    useZiehung(lernstand, zieheImUeben, gewaehlt, serieImUeben);
+    useZiehung(lernstand, zieheImUeben, reiter + "|" + stand.uebenAP, serieImUeben);
 
   function wechsle(g: string) {
     /* ⚠️ Eine laufende Serie gehoert zum alten Fach — beim Wechsel ist sie hin (kern/uebenablauf.ts). */
     schritt({ art: "wechsle" });
-    lernstand.aendere((s) => ({ ...s, gebiete: g ? [g] : [], themen: [] }));
-    /* gezogen wird in `useZiehung`, sobald `gewaehlt` sich geaendert hat */
+    const wirtschaft = g === WIRTSCHAFT;
+    const gebiet = wirtschaft || g === "alle" ? "" : g;
+    lernstand.aendere((s) => ({ ...s, gebiete: gebiet ? [gebiet] : [], themen: [], wirtschaftNur: wirtschaft }));
+    /* gezogen wird in `useZiehung`, sobald der Ausloeser sich geaendert hat */
   }
+
+  function beideTeile() {
+    schritt({ art: "wechsle" });
+    lernstand.aendere((s) => ({ ...s, uebenAP: "beide" }));
+  }
+
+  const leerTeil = ablauf.leer ? leerWegenTeil(stand, FRAGEN) : null;
 
   return (
     /* ⛔ N25b: Ueben liefert GENAU EIN Grid-Item an `main`. Vorher waren Warnungen, Filterleiste
@@ -64,18 +81,20 @@ export function Ueben({ lernstand }: { lernstand: StandHaken }) {
        der Kartenbereich in eine implizite auto-Zeile. Gemessen 22.09. bei 390 px: die gestapelte
        Karte verlangte 581 px, die Filterleiste wurde auf 0 px gequetscht und lief ueber die Karte
        (alt 71/364/364 -> neu 139/0/660). Hier steht die Verteilung jetzt ausdruecklich. */
-    <Tabs value={gewaehlt || "alle"} onValueChange={(g) => wechsle(g === "alle" ? "" : g)}
+    <Tabs value={reiter} onValueChange={wechsle}
           className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-0">
       <div>
         <Warnungen lernstand={lernstand} />
-        <Fachreiter bestand={bestand} />
+        <Fachreiter bestand={bestand} zahlen={zahlen} />
       </div>
 
       {/* N39 A4: die Karte ist das Tab-Panel der Reiter (aria-controls zeigt sonst ins Leere). */}
-      <TabsContent value={gewaehlt || "alle"}
+      <TabsContent value={reiter}
                    className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto_auto] px-6 pt-3.5 pb-6 text-base">
         <UebenKarte ablauf={ablauf} schritt={schritt} lernstand={lernstand} aufErgebnis={aufErgebnis}
-                    naechste={zieheNaechste} />
+                    naechste={zieheNaechste}
+                    leerText={leerTeil ? <TeilHinweis reiter={reiter} anderer={leerTeil} aktuell={stand.uebenAP}
+                                                       umstellen={beideTeile} /> : undefined} />
 
         <Serienzeile ablauf={ablauf} schritt={schritt} />
         <Fussleiste ablauf={ablauf} stand={stand} schritt={schritt} naechste={zieheNaechste} />
@@ -95,8 +114,8 @@ export function UebenKarte({ ablauf, schritt, lernstand, aufErgebnis, naechste, 
       BUILD_LOG 275). Die Klausur-Ziehung laeuft ueber `ziehe` mit dem Lernstand und blendet gekonnte
       Fragen damit aus wie Üben (kern/ziehen.ts). Fehlt es, gibt es keinen Knopf. */
   naechste?: (() => void) | undefined;
-  /** Eigener Text, wenn nichts zu ziehen ist (Klausurvorbereitung: alles übersprungen). */
-  leerText?: string | undefined;
+  /** Eigener Text, wenn nichts zu ziehen ist (Klausurvorbereitung: alles übersprungen; Üben: der Teil-Hinweis). */
+  leerText?: ReactNode | undefined;
 }) {
   const { stand } = lernstand;
   const { idx, herkunft, leer, zufall } = ablauf;
@@ -162,6 +181,28 @@ function UebenZufall({ aufgabe, lernstand, naechste }: {
   );
 }
 
+/** Der Reiterwert des Schwerpunkts Wirtschaft (kein Gebiet: Gebiete heissen A1…B3). */
+const WIRTSCHAFT = "wirtschaft";
+const TEIL_NAME = { ap1: "Teil 1 (AP1)", ap2: "Teil 2 (AP2)" } as const;
+
+/** WiSo-Befund 07.12.2026: ist die Auswahl leer, WEIL der Pruefungsteil sie ausschliesst, sagt die Karte
+    das und bietet den Wechsel auf „Beide“ an – statt „Wähle ein anderes Fach“, das bei B3 + AP1 in die Irre
+    fuehrte (die Fragen sind da, nur in Teil 2). */
+function TeilHinweis({ reiter, anderer, aktuell, umstellen }: {
+  reiter: string; anderer: "ap1" | "ap2"; aktuell: string; umstellen: () => void;
+}) {
+  const was = reiter === WIRTSCHAFT ? "Der Schwerpunkt Wirtschaft"
+    : (Object.entries(GEBIET_KURZ).find(([k]) => k === reiter)?.[1] ?? "Diese Auswahl");
+  return (
+    <div className="grid justify-items-center gap-3">
+      <p>
+        {was} gehört zu {TEIL_NAME[anderer]}. Dein Prüfungsteil steht auf {aktuell === "ap2" ? "AP2" : "AP1"}.
+      </p>
+      <Button size="sm" variant="secondary" onClick={umstellen}>Auf „Beide“ umstellen</Button>
+    </div>
+  );
+}
+
 /** Speicher- und Lesefehler des Lernstands – oberhalb der Reiter. */
 export function Warnungen({ lernstand }: { lernstand: StandHaken }) {
   return (
@@ -184,8 +225,14 @@ export function Warnungen({ lernstand }: { lernstand: StandHaken }) {
 
 /** Die Reiter der Fachgebiete – sie SIND die Auswahl (gespeichert in `gebiete`).
     Der `Tabs`-Rahmen steht in `Ueben`, damit die Karte das zugehoerige Panel ist (N39 A4). */
-function Fachreiter({ bestand }: { bestand: ReturnType<typeof bestandJeGebiet> }) {
+function Fachreiter({ bestand, zahlen }: {
+  bestand: ReturnType<typeof bestandJeGebiet>;
+  zahlen: ReturnType<typeof uebenBestand>;
+}) {
   const faecher = GEBIETE.filter((g) => g.teil !== "M09" && bestand[g.id] > 0);
+  /* ⚠️ Ein Reiter mit 0 Fragen im Teil bleibt SICHTBAR und waehlbar, nur gedaempft – ausgeblendet waere
+     WiSo bei AP1 kommentarlos verschwunden; gewaehlt erklaert die Karte, warum nichts kommt. */
+  const gedaempft = (n: number) => n === 0 && "opacity-60";
   return (
     <div className="@container px-6 pt-4">
         {/* ⛔ N25b, gemessen 22.09.: `h-auto` allein genuegt NICHT - die Liste traegt aus shadcn
@@ -197,30 +244,41 @@ function Fachreiter({ bestand }: { bestand: ReturnType<typeof bestandJeGebiet> }
           <TabsTrigger value="alle" className="min-w-0 flex-none px-3 text-[0.8125rem]">
             Alles
           </TabsTrigger>
+
           {faecher.map((g, i) => (
             <Fragment key={g.id}>
             {/* A67 (03.12.2026, gemessen bei 1280 px: Leiste 1176 px, eine Zeile braucht ~1308 px):
                 passt nicht alles in eine Zeile, bricht die Leiste an der Teilgrenze A|B um –
-                sonst stand „B3 WiSo“ allein in Zeile 2. */}
+                sonst stand „B3 WiSo“ allein in Zeile 2.
+                Wirtschaft-Runde 07.12.2026, gemessen im Browser: mit dem Reiter „Wirtschaft (AP1)“ passt EINE Zeile
+                erst ab 1472 px Innenbreite (vorher ~1308) – Schwelle 82rem -> 93rem (1488 px). */}
             {i > 0 && faecher[i - 1]!.teil !== g.teil && (
-              <div aria-hidden="true" data-teil="reiterumbruch" className="h-0 basis-full @min-[82rem]:hidden" />
+              <div aria-hidden="true" data-teil="reiterumbruch" className="h-0 basis-full @min-[93rem]:hidden" />
             )}
             <TabsTrigger
               value={g.id}
               title={g.name}
               className={cn(
                 "min-w-0 flex-1 justify-start gap-2 whitespace-normal px-3 text-[0.8125rem] basis-[9.5rem]",
-                i > 0 && faecher[i - 1]!.teil !== g.teil && "@min-[82rem]:ml-3",
+                i > 0 && faecher[i - 1]!.teil !== g.teil && "@min-[93rem]:ml-3",
+                gedaempft(zahlen.gebiete[g.id] ?? 0),
               )}
             >
               <span className="font-mono text-[0.6875rem] tracking-wide text-muted-foreground">{g.id}</span>
               <span className="min-w-0 break-words text-left leading-tight">{GEBIET_KURZ[g.id]}</span>
               <span className="ml-auto font-mono text-[0.6875rem] tabular-nums text-muted-foreground">
-                {bestand[g.id]}
+                {zahlen.gebiete[g.id] ?? 0}
               </span>
             </TabsTrigger>
             </Fragment>
           ))}
+          {/* Wirtschaft-Runde 07.12.2026, gemessen bei 1024 px: VOR A1 schob der Reiter „A5 Leistung“ allein in
+              Zeile 2 (A67). Am Ende steht er in der kurzen B-Zeile; der Name sagt, dass er AP1-Stoff ist. */}
+          <TabsTrigger value={WIRTSCHAFT} title="Wirtschaft (AP1): Kalkulation, Verträge, Markt, Organisation – quer über A1, A2, A5"
+                       className={cn("min-w-0 flex-none gap-2 whitespace-normal px-3 text-[0.8125rem] @min-[93rem]:ml-3", gedaempft(zahlen.wirtschaft))}>
+            <span>Wirtschaft (AP1)</span>
+            <span className="font-mono text-[0.6875rem] tabular-nums text-muted-foreground">{zahlen.wirtschaft}</span>
+          </TabsTrigger>
         </TabsList>
     </div>
   );

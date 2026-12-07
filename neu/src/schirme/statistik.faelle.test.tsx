@@ -82,7 +82,7 @@ describe("Kachel 'Heute'", () => {
 
 describe("Kachel 'Fehler-Deck'", () => {
   it("nichts im Deck: 0, 'nichts fällig', keine Warnfarbe", () => {
-    render(<Statistik stand={stand()} />);
+    render(<Statistik stand={stand()} fragen={FRAGEN} />);
     expect(wertVon("Fehler-Deck").textContent).toBe("0");
     expect(fussVon("Fehler-Deck")).toBe("nichts fällig");
     expect(wertVon("Fehler-Deck").className).not.toContain("text-destructive");
@@ -93,15 +93,15 @@ describe("Kachel 'Fehler-Deck'", () => {
       "M01-001": { streak: 0, due: Date.now() - 86400000 },
       "M01-002": { streak: 0, due: Date.now() + 5 * 86400000 },
     } });
-    expect(kennzahlen(s).faellig, "Ausgangslage").toBe(1);
-    render(<Statistik stand={s} />);
+    expect(kennzahlen(s, Date.now(), (id) => FRAGEN.find((f) => f.id === id)).faellig, "Ausgangslage").toBe(1);
+    render(<Statistik stand={s} fragen={FRAGEN} />);
     expect(wertVon("Fehler-Deck").textContent).toBe("2");
     expect(fussVon("Fehler-Deck")).toBe("1 jetzt fällig");
     expect(wertVon("Fehler-Deck").className).toContain("text-destructive");
   });
 
   it("im Deck, aber noch nichts faellig: keine Warnfarbe", () => {
-    render(<Statistik stand={stand({ fehlerDeck: { "M01-002": { streak: 0, due: Date.now() + 5 * 86400000 } } })} />);
+    render(<Statistik stand={stand({ fehlerDeck: { "M01-002": { streak: 0, due: Date.now() + 5 * 86400000 } } })} fragen={FRAGEN} />);
     expect(wertVon("Fehler-Deck").textContent).toBe("1");
     expect(fussVon("Fehler-Deck")).toBe("nichts fällig");
     expect(wertVon("Fehler-Deck").className).not.toContain("text-destructive");

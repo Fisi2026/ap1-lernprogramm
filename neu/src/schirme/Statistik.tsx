@@ -8,6 +8,7 @@
    ⛔ KEINE ZAHL OHNE GRUNDLAGE. Ein Gebiet ohne beantwortete Frage taucht in
       `L.bereitschaft` gar nicht auf; es steht dann als "noch nichts" da und
       bekommt KEINEN Balken auf 0 %. Ein Balken auf 0 saehe aus wie ein Ergebnis. */
+import { useMemo } from "react";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -34,7 +35,9 @@ const KOPF = "h-auto px-0 pb-2 text-xs font-medium tracking-wider text-muted-for
 const KEINE: readonly Frage[] = [];
 export function Statistik({ stand, fragen = KEINE }: { stand: Lernstand; fragen?: readonly Frage[] }) {
   const jeTeil = bereitschaftJeTeil(stand, fragen);
-  const k = kennzahlen(stand);
+  /* Teilfilter-Audit 07.12.2026: „faellig“ = was Ueben ziehen kann; ohne Pool (fragen leer) keine Zahl. */
+  const nachId = useMemo(() => (fragen.length ? new Map(fragen.map((f) => [f.id, f])) : null), [fragen]);
+  const k = kennzahlen(stand, undefined, nachId ? (id) => nachId.get(id) : null);
   const nachCode = new Map([
     ...jeTeil.ap1.gebiete.filter((g) => teilDesGebiets(g.code) === "ap1"),
     ...jeTeil.ap2.gebiete.filter((g) => teilDesGebiets(g.code) === "ap2"),
@@ -51,8 +54,8 @@ export function Statistik({ stand, fragen = KEINE }: { stand: Lernstand; fragen?
         <Kachel titel="Heute" wert={`${k.heute} / ${k.tagesziel}`}
                 fuss={k.heute >= k.tagesziel && k.tagesziel > 0 ? "Tagesziel erreicht" : "Tagesziel"} />
         <Kachel titel="Fehler-Deck" wert={String(k.imDeck)}
-                farbe={k.faellig > 0 ? "text-destructive" : undefined}
-                fuss={k.faellig > 0 ? `${k.faellig} jetzt fällig` : "nichts fällig"} />
+                farbe={k.faellig ? "text-destructive" : undefined}
+                fuss={k.faellig === null ? "" : k.faellig > 0 ? `${k.faellig} jetzt fällig` : "nichts fällig"} />
         <Kachel titel="Beantwortet" wert={String(k.beantwortet)}
                 fuss={k.quote === null ? "noch keine Quote" : `${k.quote} % richtig`} />
       </div>

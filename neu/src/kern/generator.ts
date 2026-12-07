@@ -27,6 +27,7 @@ import { dayKey, gebietFuer } from "./lernen.ts";
 import { pick } from "./zufall.ts";
 import { istArtGekonnt, genSchluessel, setzeGekonnt } from "./gekonnt.ts";
 import { verbuche } from "./verbuchen.ts";
+import { istWirtschaftsThema } from "./auswahl.ts";
 
 interface GeneratorArt {
   name: string;
@@ -135,10 +136,20 @@ export function aufgabeDerArt(
 export function zufallsaufgabe(stand: Lernstand, rng?: () => number): Zufallsaufgabe | null {
   /* „Kann ich schon“ (25.11.2026, kern/gekonnt.ts): ausgeblendete Arten nicht mehr einstreuen.
      ⚠️ Nicht in `arten` – die nutzt auch der Rechen-Generator-Schirm, dort waehlt man selbst. */
-  const moeglich = arten(stand).filter((a) => !istArtGekonnt(stand, a));
+  const moeglich = arten(stand).filter((a) => !istArtGekonnt(stand, a) && (!stand.wirtschaftNur || wirtschaftsArt(a)));
   const art = pick(moeglich, rng);
   if (art === undefined) return null; // keine Art passt zur Auswahl
   return aufgabeDerArt(stand, art, rng);
+}
+
+/** WiSo/Wirtschaft-Runde 07.12.2026 (pruefer-Befund): seit der Reiter „Wirtschaft (AP1)“ in Üben `wirtschaftNur`
+    setzt, gilt der Schwerpunkt auch fuer eingestreute Zufallsaufgaben – sonst kaeme jede vierte Ziehung eine
+    Subnetz- o. ae. Aufgabe. Gemessen 07.12.: keine Art liegt in `WIRTSCHAFT_THEMEN`, im Schwerpunkt wird also nie
+    eingestreut. ⚠️ Nicht in `arten` (der Rechen-Generator-Schirm waehlt selbst). Die alte App kannte den
+    Schwerpunkt in `genAlsFrage` nicht; dort war er in Üben nicht als Reiter waehlbar. */
+function wirtschaftsArt(a: string): boolean {
+  const meta = alleArten()[a];
+  return !!meta && istWirtschaftsThema(meta.modul, meta.thema);
 }
 
 /** Die Felder, die eine Zufallsaufgabe abfragt — eines oder mehrere. */

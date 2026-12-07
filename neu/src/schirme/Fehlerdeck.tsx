@@ -20,7 +20,7 @@ import type { StandHaken } from "@/huelle/useLernstand";
 export function Fehlerdeck({ lernstand, oeffneFrage }: { lernstand: StandHaken; oeffneFrage?: (id: string) => void }) {
   const { stand } = lernstand;
   const d = deckStand(stand, (id) => frageMitId(id));
-  const gesamt = d.faellig.length + d.spaeter.length + d.verwaist.length;
+  const gesamt = d.faellig.length + d.ausserhalb.length + d.spaeter.length + d.verwaist.length;
 
   if (gesamt === 0) {
     return (
@@ -42,39 +42,53 @@ export function Fehlerdeck({ lernstand, oeffneFrage }: { lernstand: StandHaken; 
     <div className="grid min-h-0 auto-rows-max gap-5 overflow-auto p-6">
       <Abschnitt titel="Jetzt fällig" eintraege={d.faellig} raus={d.raus} betont
                  oeffne={oeffneFrage} leerText="Nichts fällig — alles liegt in der Zukunft." />
+      {d.ausserhalb.length > 0 && (
+        /* Teilfilter-Audit 07.12.2026: faellig, aber beim Ueben nicht ziehbar (anderer Pruefungsteil,
+           „Kann ich schon“, Klausurvorbereitung M09). Nicht verschweigen, aber auch nicht als „jetzt faellig“
+           zaehlen – sonst verspricht die Zahl Karten, die nie kommen. */
+        <Abschnitt titel="Fällig, aber nicht in deiner Übungsauswahl" eintraege={d.ausserhalb} raus={d.raus}
+                   oeffne={oeffneFrage} leerText=""
+                   hinweis="Diese Karten kommen beim Üben nicht: anderer Prüfungsteil (Einstellungen), „Kann ich schon“ oder Klausurvorbereitung." />
+      )}
       <Abschnitt titel="Kommt später" eintraege={d.spaeter} raus={d.raus}
                  oeffne={oeffneFrage} leerText="Nichts liegt auf Wiedervorlage." />
-      {d.verwaist.length > 0 && (
-        /* ⛔ Nicht verschweigen: eine Kennung ohne Frage im Bestand. Die alte App
-           raeumt so etwas in `sanitizeState` auf; bis das hier passiert, soll man
-           es sehen statt es stillschweigend zu verlieren. */
-        <Card className="gap-3 border-destructive/50 p-5">
-          <h2 className="text-[0.9375rem] font-semibold text-destructive">
-            Ohne Frage im Bestand ({d.verwaist.length})
-          </h2>
-          <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">
-            Zu diesen Kennungen gibt es keine Frage mehr — vermutlich aus dem Bestand entfernt.
-            Sie werden beim Üben übersprungen.
-          </p>
-          <div className="flex flex-wrap gap-1.5 font-mono text-[0.8125rem]">
-            {d.verwaist.map((e) => <Badge key={e.id} variant="outline">{e.id}</Badge>)}
-          </div>
-          {/* ⛔ Loeschen ist der einzige Schritt, der Lernstand vernichtet — er
-              passiert auf Klick, nicht nebenbei beim Laden (anders als in der
-              alten App, die das still in `sanitizeState` tut). */}
-          <Button variant="secondary" size="sm" className="self-start"
-                  onClick={() => lernstand.aendere((s) => raeumeVerwaiste(s, (id) => frageMitId(id)))}>
-            {d.verwaist.length === 1 ? "Diese Kennung entfernen" : `Diese ${d.verwaist.length} Kennungen entfernen`}
-          </Button>
-        </Card>
-      )}
+      {d.verwaist.length > 0 && <Verwaist d={d} lernstand={lernstand} />}
     </div>
   );
 }
 
+/** Kennungen ohne Frage im Bestand (aus `Fehlerdeck` ausgelagert, Qualitaets-Ratsche 07.12.2026). */
+function Verwaist({ d, lernstand }: { d: ReturnType<typeof deckStand>; lernstand: StandHaken }) {
+  return (
+    /* ⛔ Nicht verschweigen: eine Kennung ohne Frage im Bestand. Die alte App
+       raeumt so etwas in `sanitizeState` auf; bis das hier passiert, soll man
+       es sehen statt es stillschweigend zu verlieren. */
+    <Card className="gap-3 border-destructive/50 p-5">
+      <h2 className="text-[0.9375rem] font-semibold text-destructive">
+        Ohne Frage im Bestand ({d.verwaist.length})
+      </h2>
+      <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">
+        Zu diesen Kennungen gibt es keine Frage mehr — vermutlich aus dem Bestand entfernt.
+        Sie werden beim Üben übersprungen.
+      </p>
+      <div className="flex flex-wrap gap-1.5 font-mono text-[0.8125rem]">
+        {d.verwaist.map((e) => <Badge key={e.id} variant="outline">{e.id}</Badge>)}
+      </div>
+      {/* ⛔ Loeschen ist der einzige Schritt, der Lernstand vernichtet — er
+          passiert auf Klick, nicht nebenbei beim Laden (anders als in der
+          alten App, die das still in `sanitizeState` tut). */}
+      <Button variant="secondary" size="sm" className="self-start"
+              onClick={() => lernstand.aendere((s) => raeumeVerwaiste(s, (id) => frageMitId(id)))}>
+        {d.verwaist.length === 1 ? "Diese Kennung entfernen" : `Diese ${d.verwaist.length} Kennungen entfernen`}
+      </Button>
+    </Card>
+  );
+}
+
 function Abschnitt({
-  titel, eintraege, raus, leerText, betont, oeffne,
+  titel, eintraege, raus, leerText, betont, oeffne, hinweis,
 }: {
+  hinweis?: string;
   oeffne?: ((id: string) => void) | undefined;
   titel: string;
   eintraege: DeckEintrag[];
@@ -90,6 +104,7 @@ function Abschnitt({
           ({eintraege.length})
         </span>
       </h2>
+      {hinweis && <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">{hinweis}</p>}
       {eintraege.length === 0 ? (
         <Empty className="border p-4">
           <EmptyHeader>

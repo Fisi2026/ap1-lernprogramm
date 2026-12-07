@@ -15,6 +15,7 @@
 import type { Frage } from "@/daten/typen";
 import type { Lernstand } from "./stand";
 import { istObjekt } from "./pruefe.ts";
+import { imTeil, teilAus } from "./wichtigkeit.ts";
 
 /** Wie `MELDE_GRUENDE` in app_frage.js — Reihenfolge ist Anzeige-Reihenfolge. */
 export const MELDE_GRUENDE = ["Falsche Lösung", "Unklar formuliert", "Tippfehler", "Veraltet", "Sonstiges"] as const;
@@ -65,14 +66,18 @@ export function entferneMarkierung(s: Lernstand, id: string): Lernstand {
   return { ...s, markiert: m };
 }
 
-/** Wie `markierteIds()`: Frage muss existieren und in den Prüfungsteil-Filter
-    `passtAP` passen (`inklAP2`) — markierte M09-Fragen bleiben ausdrücklich sichtbar. */
+/** Wie `markierteIds()`: Frage muss existieren und im eingestellten Prüfungsteil liegen —
+    markierte M09-Fragen bleiben ausdrücklich sichtbar.
+    ⛔ ABWEICHUNG (Teilfilter-Audit 07.12.2026): der Teil ist `uebenAP` über `imTeil` (wie Üben), nicht mehr
+       `inklAP2` – das setzt keine Oberfläche mehr; bei Teil „AP2“ waren markierte AP2-Fragen unsichtbar.
+       Bei AP1 auf dem Bestand gleich (gemessen: 0 Abweichungen). */
 export function markierteIds(s: Lernstand, nachId: NachId): string[] {
+  const teil = teilAus(s.uebenAP);
   return Object.keys(markierungen(s)).filter((id) => {
     const f = nachId(id);
     if (!f) return false;
     if (f.modul === UNTERRICHT[0]) return true;
-    return s.inklAP2 || f.pruefungsteil !== "AP2";
+    return imTeil(f, teil);
   });
 }
 

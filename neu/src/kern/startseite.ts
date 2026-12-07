@@ -55,8 +55,15 @@ function serienKachel(stand: Lernstand, alle: readonly Frage[] | null, jetzt: nu
     N38 P1 (E63): `alle === null` heisst „Pool noch nicht da" – dann steht nur, was ohne ihn stimmt:
     kein Gebietsname in der Tagesserie, die Markiert-Kachel ohne Zahl (ob die IDs noch im Pool
     stehen, weiss erst der Pool). ⛔ Nicht mit `[]` rufen: das waere ein leerer Pool, kein fehlender. */
+/** Der Pool als Nachschlag fuer `kennzahlen` – `null`, solange er fehlt (leer zaehlt als fehlend). */
+function nachIdAus(alle: readonly Frage[] | null): ((id: string) => Frage | undefined) | null {
+  if (!alle || !alle.length) return null;
+  const m = new Map(alle.map((f) => [f.id, f]));
+  return (id) => m.get(id);
+}
+
 export function kacheln(stand: Lernstand, alle: readonly Frage[] | null, jetzt: number): Kachel[] {
-  const k = kennzahlen(stand, jetzt);
+  const k = kennzahlen(stand, jetzt, nachIdAus(alle));
   const markiert = markiertZahl(stand, alle);
 
   const liste: Kachel[] = [
@@ -67,7 +74,7 @@ export function kacheln(stand: Lernstand, alle: readonly Frage[] | null, jetzt: 
       : []),
     {
       ziel: "fd", titel: "Fehler-Deck", sub: "Wiedervorlage falsch beantworteter Fragen (1/3/7-Tage-Rhythmus).",
-      ...(k.faellig > 0 ? { badge: String(k.faellig) } : {}),
+      ...(k.faellig ? { badge: String(k.faellig) } : {}),
     },
     { ziel: "sim", titel: "Prüfungssimulation", sub: "AP1-Format: 4 Aufgaben, 100 Punkte, auf Zeit – inkl. Fallaufgaben." },
     { ziel: "gen", titel: "Rechen-Generator", sub: "Übertragungszeit, Subnetting, Zahlensysteme, Datenmengen – immer neue Werte." },
@@ -91,13 +98,14 @@ export interface StandZeile {
   heute: number;
   tagesziel: number;
   quote: number | null;
-  faellig: number;
+  /** Faellige Karten, die Ueben ziehen kann – `null` ohne Pool (dann steht die Zahl nicht da). */
+  faellig: number | null;
   /** Prozent der letzten Simulation — null, wenn es keine gab. */
   letzteSimulation: number | null;
 }
 
 export function standZeile(stand: Lernstand, jetzt: number, fragen: readonly Frage[] = []): StandZeile {
-  const k = kennzahlen(stand, jetzt);
+  const k = kennzahlen(stand, jetzt, nachIdAus(fragen));
   const jeTeil = bereitschaftJeTeil(stand, fragen);
   const teil = teilAus(stand.uebenAP);
   const b: StandZeile["bereitschaft"] = [];

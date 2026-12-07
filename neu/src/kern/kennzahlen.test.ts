@@ -7,12 +7,16 @@ import { describe, it, expect } from "vitest";
 import { leererStand } from "./stand";
 import type { Lernstand } from "./stand";
 import { kennzahlen, tageBis, bereitschaft } from "./kennzahlen";
+/* Teilfilter-Audit 07.12.2026: „faellig“ braucht den Pool (Pruefungsteil); ohne ihn ist es null. */
+import { FRAGEN } from "@/daten/laden";
+const FRAGEN_MAP = new Map(FRAGEN.map((f) => [f.id, f]));
+const NACH_ID = (id: string) => FRAGEN_MAP.get(id);
 
 const JETZT = Date.UTC(2026, 8, 14, 10, 0, 0);
 const TAG = 86400000;
 
 describe("Ein frischer Stand erfindet nichts", () => {
-  const k = kennzahlen(leererStand(), JETZT);
+  const k = kennzahlen(leererStand(), JETZT, NACH_ID);
 
   it("zaehlt heute null", () => expect(k.heute).toBe(0));
   it("nimmt das Tagesziel aus dem Stand", () => expect(k.tagesziel).toBe(20));
@@ -43,7 +47,7 @@ describe("Mit Lernstand stimmen die Zahlen", () => {
     },
     pruefungsdatum: "2027-10-01",
   } as Lernstand;
-  const k = kennzahlen(stand, JETZT);
+  const k = kennzahlen(stand, JETZT, NACH_ID);
 
   it("zaehlt heute aus dailyCounts", () => expect(k.heute).toBe(12));
   it("rechnet die Quote ueber die acht Module — ohne M09 und ohne GEN", () => {

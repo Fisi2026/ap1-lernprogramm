@@ -61,7 +61,7 @@ describe("Kacheln", () => {
 describe("Dein Stand", () => {
   it("leer: keine Quote, keine Bereitschaft, keine Simulation", () => {
     expect(standZeile(leer(), JETZT)).toEqual({
-      bereitschaft: [], heute: 0, tagesziel: (leer().tagesziel as number), quote: null, faellig: 0, letzteSimulation: null,
+      bereitschaft: [], heute: 0, tagesziel: (leer().tagesziel as number), quote: null, faellig: null, letzteSimulation: null,
     });
   });
   it("mit Daten: heute, Quote, letzte Simulation, Bereitschaft", () => {
