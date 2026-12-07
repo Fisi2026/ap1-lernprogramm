@@ -2,8 +2,29 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
+   "id": "A102",
+   "titel": "Werkzeug-Release fisi 1.3.31 (Schwelle 50 %, BUILD_LOG 384): `bash tools/werkzeug_release.sh`, .plugin per SendUserFile, Installation in beiden Konten, Prüfsummen, `tools/plugin/installiert.txt`",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 384"
+  },
+  {
+   "id": "A103",
+   "titel": "Start-Kosten nach der Plugin-Aufräumung (Nutzer 07.12.): erste `[limits]`-Zeile eines neuen Chats und `usage` des ersten Aufrufs im Protokoll ablesen (vorher 71 054 Token)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 384"
+  },
+  {
+   "id": "A104",
+   "titel": "Leitung 8 (`local_28098d65`) archivieren (Postfach PR 2, Nachtrag 07.12.)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 384"
+  },
+  {
    "id": "A101",
-   "titel": "Skill fisi-lernapp: Übergabe-Satz um „Start nur im Nutzer-Zug, sonst melden und auf Antwort starten“ ergänzen (`regeln/git.md` Block 07.12. BUILD_LOG 383), Plugin fisi 1.3.31 – Version-Bump vorher erfragen",
+   "titel": "Skill fisi-lernapp: Übergabe-Satz um „Start nur im Nutzer-Zug, sonst melden und auf Antwort starten“ ergänzen (`regeln/git.md` Block 07.12. BUILD_LOG 383), nächste Plugin-Version (1.3.32) – Version-Bump vorher erfragen",
    "status": "offen",
    "wer": "chat",
    "beleg": "BUILD_LOG 383"

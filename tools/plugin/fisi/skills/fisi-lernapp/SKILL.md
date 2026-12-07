@@ -126,10 +126,10 @@ MCP `claude-code-remote` `create_session` / `send_message` / `archive_session` �
 Sitzungen sind keine Subagenten: Subagenten regelt `fisi:agenten-orchestrierung`. Jeder Brief an eine Folgesitzung trägt
 „Parallel arbeiten = Standard“ und „Orchestrator“ mit.
 
-## Eine Etappe je Chat – Übergabe bei 30 % oder ETAPPE FERTIG
+## Eine Etappe je Chat – Übergabe bei 50 % oder ETAPPE FERTIG
 
 Ein Chat = eine Etappe: Start, Arbeit, `check.sh`, Commit, Push, BUILD_LOG. Der Hook setzt vor jede `[limits]`-Zeile
-„⛔ ÜBERGABE FÄLLIG“ ab 30 % Kontext (gegen höchstens 400k) und „⛔ ETAPPE FERTIG“ nach dem eigenen PR-Push. Dann – oder auf
+„⛔ ÜBERGABE FÄLLIG“ ab 50 % Kontext (gegen höchstens 400k) und „⛔ ETAPPE FERTIG“ nach dem eigenen PR-Push. Dann – oder auf
 Zuruf („Übergabe“, „neuer Chat“, „übergib“) – übergibt der **Orchestrator** selbst: die neue Leit-Sitzung STARTEN, nie vorschlagen, nie fragen.
 
 ```

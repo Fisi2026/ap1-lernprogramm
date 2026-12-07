@@ -157,7 +157,7 @@ moved to top level“ – daher Leitung 7 mit eigenem Worktree. Nutzer, 07.12.20
 `detach_session(<neue ID>)` auf die oberste Ebene gelöst. Die neue Leitung ruft als Erstes `detach_session("self")` („schon oben“ ist ok).
 ►► **Regel 2 (Übergabe Schritt 7):** Den Nutzer NIE bitten, eine Sitzung zu archivieren, unter der noch eine idle Leitung oder
 Unter-Sitzung hängt, die weiterleben soll – vorher detachen. Unter-Sitzungen, die denselben Checkout teilen, gehen beim Archivieren immer mit.
-Wortlaut im Skill `fisi-lernapp`, Block „Eine Etappe je Chat – Übergabe bei 30 % oder ETAPPE FERTIG“, Schritte 5 und 7.
+Wortlaut im Skill `fisi-lernapp`, Block „Eine Etappe je Chat – Übergabe bei 50 % oder ETAPPE FERTIG“, Schritte 5 und 7.
 
 ### 04.12.2026 – Archivieren im selben Zug wie die Übernahme (Plugin fisi 1.3.25)
 ⛔ **Beleg:** A75 (BUILD_LOG 368): drei fertige Unter-Sitzungen blieben nach der Übernahme liegen, bis der Nutzer fragte „warum sind
@@ -167,7 +167,7 @@ Orchestrator in DERSELBEN Antwort `archive_session` für sie auf – nicht samme
 `[regeln]`-Zeile des Hooks (`tools/plugin/fisi/hooks/limits.ts`, `REGELN`), Wortlaut im Skill `fisi-lernapp`, Block „Parallel arbeiten = Standard und Orchestrator“ Nr. 6.
 ►► **Alter Leiter (Nutzer, 04.12.2026: „achte darauf das der alte leiter dann archiviert wird“):** Nach dem Start der neuen
 Leit-Sitzung und dem Melden der neuen ID an alle Unterchats archiviert sich der alte Orchestrator selbst (`archive_session` mit
-„self“); gelingt das nicht, archiviert ihn die neue Leit-Sitzung. Wortlaut im Skill `fisi-lernapp`, Block „Eine Etappe je Chat – Übergabe bei 30 % oder ETAPPE FERTIG“.
+„self“); gelingt das nicht, archiviert ihn die neue Leit-Sitzung. Wortlaut im Skill `fisi-lernapp`, Block „Eine Etappe je Chat – Übergabe bei 50 % oder ETAPPE FERTIG“.
 
 ### 01.12.2026 – die Zerlegung passiert VOR dem ersten Arbeitsschritt und sichtbar; Erinnerung im Hook (Plugin fisi 1.3.22)
 ⛔ **Beleg (Nutzer, 01.12.2026):** „und warum arbeitest du gerade nicht parallel? stelle sicher das die neuen regeln greifen“. Anlass: die
@@ -231,7 +231,8 @@ Bei der Kürzung des Skills (30 022 → < 15 000 B) hierher verlegt; die Regeln 
   Chat (535k Tokens) kosteten ein Vielfaches. Schwelle 30 % (Plugin 1.3.24, BUILD_LOG 367): gemessen 03.12. Wiederaufnahme mit Start 267k, erste
   Start+k-Warnung erst bei ~42 %. Riegel „Etappe fertig“ (1.3.27, BUILD_LOG 375): gemessen 05.12. arbeitete die Leitung nach PR #68 im selben
   Chat weiter; Nutzer: „stelle sicher das das in zukunft nicht passiert“. Übergabe bei 30 % (Nutzer 25.11.2026: „bei 30% kontext selbständig in
-  einem anderem chat weitermachen den du startest“; bekräftigt 03.12.). Der Hook meldet zusätzlich ab Start+150k (Startwert im Plugin-Store;
+  einem anderem chat weitermachen den du startest“; bekräftigt 03.12.). **Seit 07.12.2026 bei 50 %** (Plugin 1.3.31, BUILD_LOG 384; Nutzer 07.12.: „ja, auf 50 % anheben“): gemessen 07.12. aus den
+  Protokollen steht ein neuer Chat vor dem ersten Arbeitsschritt bei ~83k (21 %); bei 30 % blieben ~37k für Arbeit, 12 Starts am Vormittag ≈ 1 Mio. Token. Der Hook meldet zusätzlich ab Start+150k (Startwert im Plugin-Store;
   Plugin-Namen „fisi“ nie ändern).
 - **Modell je Etappe:** Support-Artikel „Models, usage, and limits in Claude Code“ (geprüft 14.10.; Opus „uses meaningfully more of your quota“);
   Modellwechsel mittendrin kann den Prompt-Cache verwerfen (Blog „Maximizing the value of your Claude Code sessions“, 14.08.2026).
