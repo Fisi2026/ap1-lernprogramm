@@ -13,7 +13,12 @@ nohup bash -c "bash tools/suite.sh --waermen > $H/waermen.txt 2>&1; echo rc=\$? 
 #   warm 43 s fuer den ganzen Start, davon diese zwei nacheinander. Abgeholt wird im Abschnitt CI.
 rm -f "$H/start_ci.fertig"
 nohup bash -c "bash ci2.sh > $H/start_ci.txt 2>&1; echo rc=\$? > $H/start_ci.fertig" >/dev/null 2>&1 &
-echo "== UMGEBUNG (nur Warnungen)"; bash tools/umgebung.sh 2>&1 | grep -E '⚠️|FEHLT|fehlt|NEIN|Lock|lock|BLOCK|Budget|Byte \(|Zeilen' | head -12
+# 07.12.2026: In der Cloud (CLAUDE_CODE_REMOTE oder /root/.ccr) bringen die PC-Pruefungen nichts (node-Version, gh-Login,
+#   .tooling, ../Buch, node_modules, Messwerkzeuge) - gemessen 9 Warnzeilen. Dort nur die Lock-Zeile.
+if [ -n "$CLAUDE_CODE_REMOTE" ] || [ -d /root/.ccr ]; then CLOUD=1; else CLOUD=0; fi
+echo "== UMGEBUNG (nur Warnungen)"
+if [ "$CLOUD" = 1 ]; then echo "  Cloud-Sitzung: PC-Pruefungen uebersprungen (bash tools/umgebung.sh ruft sie bei Bedarf)"; bash tools/umgebung.sh 2>&1 | grep -E 'Lock|lock|BLOCK' | head -3
+else bash tools/umgebung.sh 2>&1 | grep -E '⚠️|FEHLT|fehlt|NEIN|Lock|lock|BLOCK|Budget|Byte \(|Zeilen' | head -12; fi
 echo "== BAUM";  git status --porcelain; echo "(Ende Baum)"
 echo "== LOG";   git log --oneline -3
 bash tools/alt_klon_weiche.sh   # Umzug Schritt 6.1 (BUILD_LOG 284): alter Klon -> origin weg
