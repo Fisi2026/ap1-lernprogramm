@@ -249,3 +249,14 @@ Bei der Kürzung des Skills (30 022 → < 15 000 B) hierher verlegt; die Regeln 
   `/opt/claude-code/bin/claude`. Stufe C der Verbindung zusätzlich an `localMcpServers`: „Training Shell: announced“. Übergabe-Prüfung PC-Seite:
   über die Training Shell `bash tools/gitc.sh nachziehen`, dann `git status --porcelain` leer. Zwischenstände nur in `BUILD_LOG.md` auf dem PC
   (übersteht einen Container-Neustart). Neuer Chat-Start nach geplanter Aufgabe: Nutzer meldet Name, Startzeit, Freigabe-Einstellung.
+
+### 07.12.2026 – Leit-Sitzung starten geht nur in einem Nutzer-Zug (BUILD_LOG 383)
+⛔ **Beleg:** Leitung 7 (`local_d405434b…`) rief für Leitung 8 nur einen Vorschlag auf („Proposed … task_d208de38“) – der Nutzer musste
+die Karte selbst anklicken („Musste selbst klicken“, 07.12.2026). Ursache (App-Regel des Code-Tabs): Ein Zug, den eine andere Sitzung
+oder ein Ereignis (Brief, `<side-sessions-event>`) ausgelöst hat, darf keine Sitzung starten, nur vorschlagen. Leitung 7 war von
+Leitung 6 gestartet und hatte keinen einzigen Nutzer-Zug. Die Freigabe von `start_session` in `.claude/settings.json` ändert daran nichts.
+►► **Riegel:** Die Übergabe-Leitung startet die nächste nur in einem Zug, den eine Nutzernachricht ausgelöst hat. Naht die 30-%-Schwelle
+in einem Ereignis-Zug: Stand sichern, dem Nutzer kurz melden („Übergabe bereit – ein Wort genügt“) und den Zug beenden; auf seine
+Antwort hin starten. Geht das nicht, bleibt die Karte – dem Nutzer dann ausdrücklich sagen, dass er klicken muss.
+►► `bash tools/gitc.sh nachziehen` in einer Worktree-Sitzung: main ist im Hauptbaum ausgecheckt, also wird nur der eigene Zweig vorgespult
+(vorher Abbruch „cannot force update the branch 'main'“).

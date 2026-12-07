@@ -2,11 +2,24 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
-   "id": "A99",
-   "titel": "Plugin fisi 1.3.30 (Übergabe-Riegel use_worktree/detach, limits.ts in der Plugin-Prüfung): `bash tools/werkzeug_release.sh`, .plugin per SendUserFile, Nutzer installiert in web.de und gmail, sha1 gegen `soll.sh` messen, `tools/plugin/installiert.txt` nachziehen",
+   "id": "A101",
+   "titel": "Skill fisi-lernapp: Übergabe-Satz um „Start nur im Nutzer-Zug, sonst melden und auf Antwort starten“ ergänzen (`regeln/git.md` Block 07.12. BUILD_LOG 383), Plugin fisi 1.3.31 – Version-Bump vorher erfragen",
    "status": "offen",
    "wer": "chat",
-   "beleg": "BUILD_LOG 382"
+   "beleg": "BUILD_LOG 383"
+  },
+  {
+   "id": "A100",
+   "titel": "Wartezeiten verkürzen (Nutzer 07.12.): (a) Vorabprüfung node_modules in check.sh (1 s, Hinweis `npm ci`), (b) voller check.sh im Worktree ~6 Min statt ~130 s – vitest-Ursache messen, (c) Unterchats ohne vollen check.sh; Paket vorher per AskUserQuestion abstimmen",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 383"
+  },
+  {
+   "id": "A99",
+   "titel": "Plugin fisi 1.3.30 (Übergabe-Riegel use_worktree/detach, limits.ts in der Plugin-Prüfung): `bash tools/werkzeug_release.sh`, .plugin per SendUserFile, Nutzer installiert in web.de und gmail, sha1 gegen `soll.sh` messen, `tools/plugin/installiert.txt` nachziehen",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 382, BUILD_LOG 383"
   },
   {
    "id": "A97",
