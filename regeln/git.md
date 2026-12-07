@@ -127,7 +127,7 @@ Der Hook `git_riegel.js` sperrt direktes `git push … main`. Gegenprobe: 7 Fäl
 ⛔ **Beleg (Nutzer, 01.12.2026):** „wenn möglich parallel arbeiten und stelle sicher das das auch nächstes mal passiert und ich es nicht
 jedes mal erwähnen muss“. Bis dahin stand die Regel nur in einer Konto-Erinnerung (gmail) und im Postfach – web.de sah sie nicht, und eine
 Regel, die nur in der Doku steht, wird gebrochen (`regeln/messen.md` 0b).
-►► **Regel (steht im Skill `fisi-lernapp`, Block „Weniger warten“):** Jede Etappe beginnt mit der Zerlegung in unabhängige Teile mit
+►► **Regel (steht im Skill `fisi-lernapp`, Block „Parallel arbeiten = Standard und Orchestrator“):** Jede Etappe beginnt mit der Zerlegung in unabhängige Teile mit
 getrennten Dateien (Pool ↔ Kursdatei/Spickzettel ↔ Werkzeug/Doku). Jeder abtrennbare Teil startet sofort als eigene Sitzung
 (`start_session`, `user_asked`, `fresh`, `use_worktree: true`, vollständiger Brief). Eine Leitung übernimmt die Zweige per
 `git cherry-pick -n`, fährt EIN volles `check.sh`, EINEN Commit über `gitc.sh`, EINEN Push. `BUILD_LOG.md`, `aufgaben.json` und
@@ -140,7 +140,7 @@ doppelt umgesetzt (`3685d0e` und `a3279f1`), und eine Nachricht zwischen zwei Un
 „für die zukunft bitte untechats starten keine eigenen chats alles läuft über dich als orchestrator“ und „falls möglich das auch immer
 machen wenn ein chat von den unterchats komplett fertig ist danach archivieren“. Bis dahin stand das nur in der gmail-Konto-Erinnerung –
 web.de sah es nicht.
-►► **Regel (steht im Skill `fisi-lernapp`, Block „Orchestrator“; Verweis in `fisi:agenten-orchestrierung`):** Nur die Sitzung, mit der
+►► **Regel (steht im Skill `fisi-lernapp`, Block „Parallel arbeiten = Standard und Orchestrator“; Verweis in `fisi:agenten-orchestrierung`):** Nur die Sitzung, mit der
 der Nutzer spricht, startet Sitzungen, teilt auf und stimmt Zweige ab. Unterchats rufen nie `start_session`/`hand_off_to_session` auf –
 auch nicht an der Schwelle oder für Parallelteile; stattdessen Übergabe-Notiz, `SendMessage` an den Orchestrator, Zug beenden. Jeder Brief
 trägt die Regel und die Orchestrator-ID. Einzige Ausnahme: der Orchestrator selbst an der Schwelle übergibt an EINE neue
@@ -153,17 +153,17 @@ zerlegen und starten macht der Orchestrator, die Leitung übernimmt die Zweige u
 die fertigen nicht archiviert“. Nutzer, 04.12.2026: „archivier künftig sofort und stelle sicher das überall geschieht“.
 ►► **Regel:** Ist der Zweig einer Unter-Sitzung übernommen (`cherry-pick -n` ohne Konflikt) oder ihr Befund gelesen, ruft der
 Orchestrator in DERSELBEN Antwort `archive_session` für sie auf – nicht sammeln, nicht auf den Commit warten. Erinnerung in jeder
-`[regeln]`-Zeile des Hooks (`tools/plugin/fisi/hooks/limits.ts`, `REGELN`), Wortlaut im Skill `fisi-lernapp`, Block „Orchestrator“ 5.
+`[regeln]`-Zeile des Hooks (`tools/plugin/fisi/hooks/limits.ts`, `REGELN`), Wortlaut im Skill `fisi-lernapp`, Block „Parallel arbeiten = Standard und Orchestrator“ Nr. 6.
 ►► **Alter Leiter (Nutzer, 04.12.2026: „achte darauf das der alte leiter dann archiviert wird“):** Nach dem Start der neuen
 Leit-Sitzung und dem Melden der neuen ID an alle Unterchats archiviert sich der alte Orchestrator selbst (`archive_session` mit
-„self“); gelingt das nicht, archiviert ihn die neue Leit-Sitzung. Wortlaut im Skill `fisi-lernapp`, Block „Orchestrator“ 4 und „Übergabe“.
+„self“); gelingt das nicht, archiviert ihn die neue Leit-Sitzung. Wortlaut im Skill `fisi-lernapp`, Block „Eine Etappe je Chat – Übergabe bei 30 % oder ETAPPE FERTIG“.
 
 ### 01.12.2026 – die Zerlegung passiert VOR dem ersten Arbeitsschritt und sichtbar; Erinnerung im Hook (Plugin fisi 1.3.22)
 ⛔ **Beleg (Nutzer, 01.12.2026):** „und warum arbeitest du gerade nicht parallel? stelle sicher das die neuen regeln greifen“. Anlass: die
 Hauptsitzung begann eine teilbare Etappe (Pool-Fix M04-904 + Regel-Verankerung) seriell, ohne zu zerlegen und ohne die Nicht-Teilbarkeit zu
 begründen – obwohl Skill `fisi-lernapp` 1.3.21 („Parallel arbeiten = Standard“, „Orchestrator“) es verlangte. Die Regel stand im Skill, also
 nur in der Doku (`regeln/messen.md` 0b).
-►► **Regel (Skill `fisi-lernapp`, Block „Parallel arbeiten = Standard“, Schritt 0):** Bevor der Orchestrator in einer Etappe die erste
+►► **Regel (Skill `fisi-lernapp`, Block „Parallel arbeiten = Standard und Orchestrator“, Schritt 0):** Bevor der Orchestrator in einer Etappe die erste
 Datei ändert, schreibt er dem Nutzer EINEN Satz: welche Teile jetzt als Worktree-Sitzung starten und welchen er selbst macht – oder warum die
 Etappe nicht teilbar ist (Dateien nennen). Ohne diesen Satz kein Arbeitsschritt. **Verankert im Werkzeug:** der Hook
 `tools/plugin/fisi/hooks/limits.ts` hängt jedem Nutzer-Prompt beider Konten die Zeile `[regeln] …` an (Konstante `REGELN`), geprüft durch
@@ -193,3 +193,48 @@ was nur lokal oder nur in einem Konto liegt. Postfach-Inhalt ist für die lesend
 ⛔ **Beleg (Nutzer, 07.12.2026):** „du hast schon wieder cload sitzungen gestartet, arbeite auf dem desktop“. Eine laufende Cloud-Sitzung kann sich nicht auf den PC umhängen.
 ►► **Regel:** Hebt „alles in der Cloud“ (06.12.) auf. Neue Leit- und Unter-Sitzungen starten lokal (`target: "local"`); Cloud nur, wenn der Nutzer es ausdrücklich sagt.
 Übergabe ins Postfach bleibt Pflicht.
+
+### 07.12.2026 – aus Skill fisi-lernapp ausgelagert: Belege zu Commit, Parallel, Orchestrator, Übergabe (Skill-Kürzung)
+Bei der Kürzung des Skills (30 022 → < 15 000 B) hierher verlegt; die Regeln selbst stehen weiter knapp im Skill.
+- **Plugin-Abgleich ist Pflicht vor jeder Etappe** (Nutzer-Entscheid 14.10., BUILD_LOG 189): web.de stand von 1.3.1 bis 1.3.8 unbemerkt alt,
+  der Punkt war nur im „Damit offen“ weitergereicht und fiel dort heraus.
+- **Weniger warten** (Nutzer-Entscheide 25.11.2026, BUILD_LOG 278/279): EIN voller `check.sh` je Runde, kein Vorlauf davor – gemessen 25.11.:
+  Vorlauf 121 s + check.sh 251 s. `doku_commit.sh` erledigt `einstieg.py --setze` und `ci_warte.sh` selbst – beides sonst Ursache roter
+  Doku-Läufe (gemessen 17.10.).
+- **main nur per PR** (Paket 1, 27.11.2026, BUILD_LOG 316): Ruleset „main“ verlangt PR + Checks „check.sh (voll)“ und „Semgrep“; nur Squash.
+  Ein direkter Push scheitert („required status checks are expected“). `gitc.sh nachziehen` (ruft `start.sh` selbst) setzt main nur bei
+  gleichem Baum oder reinem Rückstand und sauberem Arbeitsbaum, sonst laut; `ungepusht.py` vergleicht Inhalte, nicht SHAs.
+- **Sitzungs-Werkzeuge:** im Code-Tab der Desktop-App `start_session` / `SendMessage` / `archive_session`; über MCP `claude-code-remote`
+  `create_session` / `send_message` / `archive_session`. Welche da sind, sagt die Werkzeugliste der Sitzung.
+- **Orchestrator-Übergabe** (Nutzer 04.12.2026): „achte darauf das der alte leiter dann archiviert wird“; „achte darauf das du keinen neuen
+  orch chat vorschlägst sondern startest. das auch überall sicherstellen“. Archivieren im selben Zug: „archivier künftig sofort und stelle
+  sicher das überall geschieht“ (Hook-Erinnerung seit 1.3.25). „Auto-Archiv bei PR-Schluss“ ist seit 01.12.2026 an und ersetzt das nicht.
+- **Unter-Sitzung einrichten (gemessen 02./03.12.2026):** `npm ci` in Wurzel, `neu/` und `.tooling/`, `pip install -r tools/requirements-werkzeuge.txt`;
+  `check.sh` als `env -u CLAUDECODE -u AI_AGENT bash check.sh`; `git config user.email 304312238+Fisi2026@users.noreply.github.com` und
+  `user.name Fisi2026` (sonst Wächter 4e14 rot).
+- **Push-Fallback:** wird der Push der Unter-Sitzung abgelehnt, schickt sie `git format-patch origin/main --stdout` per Nachricht an den
+  Orchestrator (der Transport maskiert `>`/`<` als `&gt;`/`&lt;` – vor `git am` zurückwandeln).
+- **Leitung schlank** (A79, 04.12.2026, BUILD_LOG 369): gemessen BUILD_LOG 368: Leitung 55 % Shell-Arbeit, 17 % Kommunikation bei ~200k.
+- **Kursdateien `01`–`08`** liegen nicht im App-Bündel: Release nur bei Änderung an `pool/` oder `99_Spickzettel.md`.
+- **Eine Etappe je Chat** (14.10., BUILD_LOG 176; Doku costs.md, gemessen 14.10.): jede Anfrage trägt den ganzen Verlauf; zehn Etappen in einem
+  Chat (535k Tokens) kosteten ein Vielfaches. Schwelle 30 % (Plugin 1.3.24, BUILD_LOG 367): gemessen 03.12. Wiederaufnahme mit Start 267k, erste
+  Start+k-Warnung erst bei ~42 %. Riegel „Etappe fertig“ (1.3.27, BUILD_LOG 375): gemessen 05.12. arbeitete die Leitung nach PR #68 im selben
+  Chat weiter; Nutzer: „stelle sicher das das in zukunft nicht passiert“. Übergabe bei 30 % (Nutzer 25.11.2026: „bei 30% kontext selbständig in
+  einem anderem chat weitermachen den du startest“; bekräftigt 03.12.). Der Hook meldet zusätzlich ab Start+150k (Startwert im Plugin-Store;
+  Plugin-Namen „fisi“ nie ändern).
+- **Modell je Etappe:** Support-Artikel „Models, usage, and limits in Claude Code“ (geprüft 14.10.; Opus „uses meaningfully more of your quota“);
+  Modellwechsel mittendrin kann den Prompt-Cache verwerfen (Blog „Maximizing the value of your Claude Code sessions“, 14.08.2026).
+- **Annahmen selbst messen, bewährte Wege (17.10.):** `uptime -s` (Container-Neustart), Strings im Engine-Programm, kleine Dev-Mod als Probe.
+- **werkzeug_release.sh** (seit 26.11., BUILD_LOG 292): startet `werkzeuge.yml`, baut `.plugin` und `.mcpb` in GitHub Actions, bescheinigt die
+  Herkunft, hängt alles samt `<tag>.sigstore.json` ans Release.
+- **Einzelheiten aus der alten Skill-Fassung (Abgleich 07.12.2026, nichts verloren):** Doku-Lauf wörtlich
+  `bash tools/hinter.sh dc 'bash tools/doku_commit.sh _to_delete/helfer/<msg>.txt <pfade>'`; Release-Probe `bash tools/werkzeug_release.sh --pruefe`
+  = „ok … (signiert)“. Schritt 3 (Bau) vor Schritt 4, weil `check.sh` den Bau gegen `v2/` vergleicht und `deploy_inhalt.py` den Git-Index liest.
+  CI-Urteil im Zweifel: `gh run list --branch main --limit 3 --json headSha,status,conclusion`. Große Ausgaben mit `grep`/`tail` lesen.
+  Riegel „Etappe fertig“ erkennt die gitc-Zeile `[gitc] Zweig pr/… = HEAD <sha> gepusht`. Kontext-Prozent: Tokens gegen höchstens 400k,
+  nicht `c.percent` der Engine. Notfall-Schätzung: `python3 tools/wache.py start --konto <k>` (`--help`). Plugin-Abgleich auf der Cloud-Seite:
+  `sha1sum /root/.claude/plugins/synced/*/fisi*/skills/*/SKILL.md` gegen SOLL. Live-Sichtprüfung: `/v2/` leitet auf `…/#<bereich>` um.
+  Brief einer Sitzung über `create_session`: `prompt` = vollständiger Brief, dazu `title`, `tags`. Annahmen messen: Strings im Engine-Programm
+  `/opt/claude-code/bin/claude`. Stufe C der Verbindung zusätzlich an `localMcpServers`: „Training Shell: announced“. Übergabe-Prüfung PC-Seite:
+  über die Training Shell `bash tools/gitc.sh nachziehen`, dann `git status --porcelain` leer. Zwischenstände nur in `BUILD_LOG.md` auf dem PC
+  (übersteht einen Container-Neustart). Neuer Chat-Start nach geplanter Aufgabe: Nutzer meldet Name, Startzeit, Freigabe-Einstellung.

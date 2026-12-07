@@ -24,10 +24,10 @@ Der Hauptchat macht Briefing, Integration, fachliche Prüfung, Tests, Commit und
   (Messwerte: `TASKLIST.md` 0).
 - **Abgrenzung:** Parallele *Sitzungen* (eigene Worktrees, eigene Zweige) sind keine Subagenten – sie sind Standard
   jeder Etappe und stehen in `fisi:fisi-lernapp` („Parallel arbeiten = Standard“). Sitzungen startet und archiviert NUR der
-  Orchestrator (`fisi:fisi-lernapp`, Block „Orchestrator“, Nutzer-Entscheid 01.12.2026); ein Unterchat startet keine Sitzung
-  (Werkzeuge des Orchestrators: `create_session`, `send_message`, `archive_session` aus `claude-code-remote`),
+  Orchestrator (`fisi:fisi-lernapp`, Block „Parallel arbeiten = Standard und Orchestrator“, Nutzer-Entscheid 01.12.2026); ein Unterchat startet keine Sitzung
+  (Werkzeuge des Orchestrators: Code-Tab `start_session`/`SendMessage`/`archive_session`, sonst `create_session`/`send_message`/`archive_session` aus `claude-code-remote`),
   Subagenten darf er nach diesem Skill nutzen. Den Version-Bump fährt nur die Sitzung des Nutzers; Unter-Sitzungen melden „bereit für
-  Release“; Push-Fallback und Einrichtung der Unter-Sitzung: `fisi:fisi-lernapp`, Block „Orchestrator“ Nr. 6–8.
+  Release“; Push-Fallback und Einrichtung der Unter-Sitzung: `fisi:fisi-lernapp`, Block „Parallel arbeiten = Standard und Orchestrator“ Nr. 9 (Einzelheiten `regeln/git.md`).
 - **Ab 80 % Wochenlimit vor jedem Agenten fragen** – mit geschätztem Verbrauch und der Uhrzeit der letzten Verbrauchsmessung.
 
 ## Welcher Agent – feste Projekt-Agenten zuerst
