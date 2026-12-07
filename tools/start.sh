@@ -43,5 +43,7 @@ echo "== WACHE"
 echo "Verbrauch: [limits]-Zeilen des Plugin-Hooks (E077). Kommt KEINE Zeile: Notfall"
 echo "  python3 tools/wache.py start --konto ${2:-<gmail|web.de>}"
 [ "$1" = "--neuer-chat" ] && [ -z "$2" ] && echo "Konto fehlt - Nutzer fragen (gmail|web.de); es steuert den Plugin-Abgleich unten"
-echo "== PLUGIN (Konto/PC-Wechsel)"; bash tools/plugin/soll.sh "${2:-}" 2>&1 | head -6
+echo "== PLUGIN (Konto/PC-Wechsel)"; bash tools/plugin/soll.sh "${2:-}" 2>&1 | head -7
 echo "== DAMIT OFFEN (letzter BUILD_LOG-Eintrag)"; awk '/^## /{b=""} {b=b $0 "\n"} END{printf "%s", b}' BUILD_LOG.md | sed -n '/Damit offen/,$p' | head -30
+# E4 (07.12.2026): Damit offen traegt nur wer=chat; was nur der Nutzer erledigen kann, steht getrennt (aufgaben.json wer=nutzer).
+echo "== NUTZER (offen, nur vom Nutzer erledigbar)"; python3 tools/offen.py nutzer 2>&1 | head -5

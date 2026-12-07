@@ -307,7 +307,7 @@ alles über die Training Shell; Dateien auf den PC per `cat > datei <<'EOF'` in 
 **Arbeitsweg „Cloud baut, PC misst“ (Nutzer-Entscheid 12.10.2026):**
 Cloud: `add_repo Fisi2026/ap1-lernprogramm` (access: push), `git clone --depth 1`, `fetch --depth=1000`; `git config user.name ap1` /
 `user.email ap1@users.noreply.github.com` (sonst 4e14 rot); `npm ci` in Wurzel, `neu/` UND `.tooling/` (sonst tsc_tools zu hoch),
-`pip install -r tools/requirements-werkzeuge.txt`; ändern → `bash check.sh` → Commit → Push. PC (Training Shell): `git pull --ff-only`;
+`pip install -r tools/requirements-werkzeuge.txt`; ändern → `bash check.sh` → `bash tools/gitc.sh commit -F <datei>` → `bash tools/gitc.sh push origin main`. PC (Training Shell): `git pull --ff-only`;
 nur Messungen, die Git Bash brauchen. Committet wird auf GENAU EINER Seite; vor jedem Commit `bash tools/gitc.sh nachziehen`.
 Etwas auf dem PC messen, bevor es committet ist: Dateien als `tar --mode=u+w` nach `/mnt/user-data/outputs/` → `device_commit_files`
 nach `_to_delete/helfer/` → auf dem PC `sha1sum`, `tar -xf`, messen, danach `git checkout -- <dateien>`. Je Übertragung ein neuer

@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Schlusszeile 'Damit offen' aus aufgaben.json erzeugen und gegen BUILD_LOG.md pruefen.
-  python3 tools/offen.py zeile     -> druckt die Zeile (in den BUILD_LOG-Eintrag kopieren)
+  python3 tools/offen.py zeile     -> druckt die Zeile (in den BUILD_LOG-Eintrag kopieren) - nur offene mit wer=chat
+  python3 tools/offen.py nutzer    -> druckt '**Nutzer:** ...' - offene mit wer=nutzer (start.sh zeigt sie getrennt)
   python3 tools/offen.py --pruefe  -> 0 = Schlusszeile des LETZTEN Eintrags gleich, 1 = Abweichung, 2 = Quelle unlesbar (stumm = rot)
   python3 tools/offen.py --probe   -> baut bekannte Faelle in einem Temp-Ordner, rc 0 nur wenn jeder sein Urteil trifft
 Der letzte Eintrag (ab der letzten Zeile mit '## ') muss GENAU EINE 'Damit offen'-Zeile tragen, und sie ist seine letzte
 nicht leere Zeile (CLAUDE.md „Schlusszeile“; Gegenpruefung 27.11.2026, BUILD_LOG 311: vorher reichte irgendeine fruehere Zeile).
+Seit E4 (07.12.2026, Roast-Befund: 7 von 13 offenen nur vom Nutzer erledigbar) traegt jeder offene Eintrag `wer`
+("nutzer" | "chat"); die Damit-offen-Zeile nimmt nur "chat", die Nutzer-Punkte stehen in der eigenen Zeile `nutzer`.
 """
 import json
 import sys
@@ -12,7 +15,9 @@ import tempfile
 from pathlib import Path
 
 STATUS = {"offen", "erledigt"}
+WER = {"nutzer", "chat"}
 MARKE = "**Damit offen:**"
+NUTZER = "**Nutzer:**"
 
 
 def lade(wurzel):
@@ -28,12 +33,14 @@ def lade(wurzel):
     for x in a:
         if not all(isinstance(x.get(k), str) and x.get(k) for k in ("id", "titel", "status", "beleg")) or x["status"] not in STATUS:
             raise ValueError(f"Eintrag unvollstaendig oder Status unbekannt: {x.get('id')}")
+        if x["status"] == "offen" and x.get("wer") not in WER:
+            raise ValueError(f"offener Eintrag ohne gueltiges 'wer' (nutzer|chat): {x.get('id')}")
     return a
 
 
-def zeile(a):
-    offen = [x["titel"] for x in a if x["status"] == "offen"]
-    return MARKE + " " + (" · ".join(offen) if offen else "nichts")
+def zeile(a, wer="chat"):
+    offen = [x["titel"] for x in a if x["status"] == "offen" and x["wer"] == wer]
+    return (MARKE if wer == "chat" else NUTZER) + " " + (" · ".join(offen) if offen else "nichts")
 
 
 def schlusszeile(wurzel):
@@ -66,9 +73,11 @@ def pruefe(wurzel="."):
 
 def probe():
     """Bekannte Faelle (regeln/messen.md: --probe vor dem Bestand, mindestens einer rot). Erwartet: rc je Fall."""
-    gut = {"aufgaben": [{"id": "A01", "titel": "eins", "status": "offen", "beleg": "x"},
+    gut = {"aufgaben": [{"id": "A01", "titel": "eins", "status": "offen", "wer": "chat", "beleg": "x"},
                         {"id": "A02", "titel": "zwei", "status": "erledigt", "beleg": "y"},
-                        {"id": "A03", "titel": "drei · Sonderzeichen „ä“", "status": "offen", "beleg": "z"}]}
+                        {"id": "A03", "titel": "drei · Sonderzeichen „ä“", "status": "offen", "wer": "chat", "beleg": "z"},
+                        {"id": "A04", "titel": "vier nutzer", "status": "offen", "wer": "nutzer", "beleg": "w"}]}
+    ohne_wer = {"aufgaben": [{k: v for k, v in gut["aufgaben"][0].items() if k != "wer"}]}
     soll = "**Damit offen:** eins · drei · Sonderzeichen „ä“"
     alt = "# Kopf\n\n## 1 - alt\ntext\n**Damit offen:** alt\n\n"
     faelle = [  # (name, aufgaben (dict oder roher Text), BUILD_LOG, erwarteter rc)
@@ -83,6 +92,10 @@ def probe():
         ("Eintrag kein Objekt", {"aufgaben": ["x"]}, alt, 2),
         ("BUILD_LOG ohne Eintrag", gut, "# nur Kopf\n" + soll + "\n", 2),
         ("nichts offen", {"aufgaben": [gut["aufgaben"][1]]}, alt + "## 2\n**Damit offen:** nichts\n", 0),
+        ("Nutzer-Punkt in Damit offen", gut, alt + "## 2\n" + soll + " · vier nutzer\n", 1),
+        ("offen ohne wer", ohne_wer, alt + "## 2\n**Damit offen:** eins\n", 2),
+        ("wer unbekannt", {"aufgaben": [dict(gut["aufgaben"][0], wer="leitung")]}, alt + "## 2\n**Damit offen:** eins\n", 2),
+        ("nur Nutzer offen", {"aufgaben": [gut["aufgaben"][3]]}, alt + "## 2\n**Damit offen:** nichts\n", 0),
     ]
     falsch = 0
     for name, auf, log, erwartet in faelle:
@@ -102,9 +115,9 @@ def main(arg):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if arg == "--probe":
         return probe()
-    if arg == "zeile":
+    if arg in ("zeile", "nutzer"):
         try:
-            print(zeile(lade(".")))
+            print(zeile(lade("."), "chat" if arg == "zeile" else "nutzer"))
             return 0
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
             print(f"Aufgaben: Quelle nicht lesbar ({type(e).__name__}: {e})")

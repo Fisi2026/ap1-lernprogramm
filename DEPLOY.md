@@ -33,7 +33,8 @@ schützt schlechter als eine Datei, die es nicht gibt.**
 ```
 git status --porcelain          # muss leer sein
 git log --oneline -3            # oberster Commit = der Bump
-git push origin main
+bash tools/gitc.sh push origin main
+bash tools/gitc.sh nachziehen   # nach dem Merge
 bash ci2.sh                     # URTEIL-Zeile am Ende ist maßgeblich
 ```
 ⛔ **Seit 26.09.2026 (Audit AUD-A1) liefert die CI aus, nicht mehr Cloudflare selbst:** Job `deploy` in

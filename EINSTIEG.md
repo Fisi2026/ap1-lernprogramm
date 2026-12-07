@@ -1,7 +1,7 @@
 # EINSTIEG - der kurze Weg in einen Chat
 
 ⛔ **ERZEUGT VON `tools/einstieg.py` - NICHT VON HAND AENDERN.** Jede Zeile stammt aus
-`START_PROMPT.md` oder `BUILD_LOG.md`; `check.sh` 4f-einstieg meldet, sobald sie driften.
+`START_PROMPT.md`, `BUILD_LOG.md` oder `aufgaben.json` (Nutzer-Zeile); `check.sh` 4f-einstieg meldet, sobald sie driften.
 ⚠️ **Diese Datei reicht fuer WERKZEUG- und NEUBAU-Arbeit.** Wer Pool, Frage, Verweis oder
 Lehrtext anfasst, liest `START_PROMPT.md`, `regeln/pool.md` und `regeln/messen.md` GANZ (Tabelle unten).
 
@@ -21,7 +21,9 @@ naechsten Griff. Verbrauch: die `[limits]`-Zeilen des Plugin-Hooks (seit 12.10. 
 
 ## 3. Naechster Griff (letzter BUILD_LOG-Eintrag)
 
-**Damit offen:** autoMode-Regeln in `~/.claude/settings.json` nach `claude auto-mode critique` (07.12.) schärfen: exakte Werkzeugnamen statt `mcp__ccd_session__*`, nur selbst gestartete Sitzungen archivieren, Skripte kurz beschreiben (Nutzer-Entscheid) · PC: Training Shell älter als das Repo (`bash tools/training-shell/einspielen.sh`, App neu starten); node_modules ws/minimatch abweichend (`bash tools/einrichten.sh`) · Sitzung „Leitung Cloud: Stand nach BUILD_LOG 378“ von Hand archivieren (Nutzer; Auto-Modus lehnte archive_session ab) · Nutzer: Konto-Skills in claude.ai, computer-use/claude-artifacts in der App abschalten, danach erste [limits]-Zeile eines neuen Chats ablesen (vorher ~74–75k) · `neu/`-Paket-Updates (nur Patch/Minor) – nur auf Zuruf; Hauptversionen jsdom 31, jest-dom 8, @types/node 26 mit Nutzer-Entscheid · Vorgemerkt aus der Sichtprüfung 03.12. (nur auf Nutzer-Zuruf): Kurstext in der App – Verweis „Siehe Modul 0X, Abschnitt X.Y“ anklickbar machen (groß: Opus-Plan + Nutzer-Entscheid); App-Version in den Einstellungen und Umbruch der Gebiets-Reiter an der Teilgrenze A|B erledigt mit BUILD_LOG 366 · Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · Plugin fisi 1.3.29 in beiden Konten installieren (web.de 1.3.28, gmail 1.3.25) – .plugin per SendUserFile, Prüfsummen messen, `tools/plugin/installiert.txt` nachziehen · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · erste Sonnet-Etappe mit `/advisor opus` messen · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
+**Damit offen:** Plugin fisi 1.3.30 (Übergabe-Riegel use_worktree/detach, limits.ts in der Plugin-Prüfung): `bash tools/werkzeug_release.sh`, .plugin per SendUserFile, Nutzer installiert in web.de und gmail, sha1 gegen `soll.sh` messen, `tools/plugin/installiert.txt` nachziehen · PC: Training Shell älter als das Repo (`bash tools/training-shell/einspielen.sh`, App neu starten); node_modules ws/minimatch abweichend (`bash tools/einrichten.sh`) · `neu/`-Paket-Updates (nur Patch/Minor) – nur auf Zuruf; Hauptversionen jsdom 31, jest-dom 8, @types/node 26 mit Nutzer-Entscheid · Vorgemerkt aus der Sichtprüfung 03.12. (nur auf Nutzer-Zuruf): Kurstext in der App – Verweis „Siehe Modul 0X, Abschnitt X.Y“ anklickbar machen (groß: Opus-Plan + Nutzer-Entscheid); App-Version in den Einstellungen und Umbruch der Gebiets-Reiter an der Teilgrenze A|B erledigt mit BUILD_LOG 366 · Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen
+
+**Nutzer:** autoMode-Regeln in `~/.claude/settings.json` nach `claude auto-mode critique` (07.12.) schärfen: exakte Werkzeugnamen statt `mcp__ccd_session__*`, nur selbst gestartete Sitzungen archivieren, Skripte kurz beschreiben (Nutzer-Entscheid) · Sitzung „Leitung Cloud: Stand nach BUILD_LOG 378“ von Hand archivieren (Nutzer; Auto-Modus lehnte archive_session ab) · Nutzer: Konto-Skills in claude.ai, computer-use/claude-artifacts in der App abschalten, danach erste [limits]-Zeile eines neuen Chats ablesen (vorher ~74–75k) · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · nächstes Klausur-Set = nächste Schulklausur: Datum + Themen vom Nutzer abwarten (Fotos/Abschrift nach `../Buch/klausur_k4/`), dann wie K3 (kandidaten.py, set_bauen.py) · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar) · PC: 3 Westermann-PDFs nach `../Buch` kopieren (Nutzer)
 
 ## 4. Die harten Grenzen der Bruecke
 
@@ -34,7 +36,7 @@ naechsten Griff. Verbrauch: die `[limits]`-Zeilen des Plugin-Hooks (seit 12.10. 
 ## 5. Arbeitsregeln (Kurztitel - Volltext in START_PROMPT.md Abschnitt 5)
 
   1. **RÜCKFRAGE-PFLICHT (AskUserQuestion):** Bei jeder Design-/Umfangs-/Formulierungs-Entscheidung
-  2. **PUSH MACHT DER CHAT SELBST** (Nutzer-Entscheid 17.09.2026): erst wenn `check.sh` GRÜN ist,
+  2. **PUSH MACHT DER CHAT SELBST** (Nutzer-Entscheid 17.09.2026): `bash tools/gitc.sh push origin main`
   3. **Pool NUR in `pool/*.json`; gelesen wird er NUR über `tools/pool_laden.js`** (E40 – `fragen.js`/
   4. **Verifikation ist NIE Agentensache** – Suiten selbst fahren, jeden Diff lesen, Zahlen selbst
   6. **PRÜFLAUF: DER WEG WIRD JE SITZUNG GEMESSEN, NICHT GEGLAUBT** (Nutzer-Entscheid 07.09.).
