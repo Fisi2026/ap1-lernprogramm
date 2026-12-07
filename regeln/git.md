@@ -261,3 +261,11 @@ in einem Ereignis-Zug: Stand sichern, dem Nutzer kurz melden („Übergabe berei
 Antwort hin starten. Geht das nicht, bleibt die Karte – dem Nutzer dann ausdrücklich sagen, dass er klicken muss.
 ►► `bash tools/gitc.sh nachziehen` in einer Worktree-Sitzung: main ist im Hauptbaum ausgecheckt, also wird nur der eigene Zweig vorgespult
 (vorher Abbruch „cannot force update the branch 'main'“).
+
+### 07.12.2026 – Unterchats fahren keinen vollen `check.sh` (A100 c, BUILD_LOG 385)
+⛔ **Beleg (Nutzer, 07.12.2026, Paket A100 „a+b+c“):** Wartezeiten verkürzen; ein voller `check.sh` dauerte in einer Worktree-Sitzung ~6 Min
+statt ~130 s im Hauptbaum (BUILD_LOG 383; Ursache misst A100 b).
+►► **Riegel:** Eine Unter-Sitzung prüft nur, was sie ändert: `bash tools/suite.sh <name>` bzw. `npx vitest run <pfade> --reporter=dot`,
+bei `neu/` dazu tsc und `npx vite build` + `git add -A v2`. Den EINEN vollen `check.sh` fährt die Leitung nach `git cherry-pick -n`.
+Da `gitc.sh commit` den Stempel eines grünen `check.sh` verlangt, liefert die Unter-Sitzung ihren Stand als Zweig mit Dateiliste oder als
+`git format-patch` unter `_to_delete/helfer/`. Ausnahme: Der Auftrag IST die Messung von `check.sh` (z. B. A100 b). Jeder Brief nennt das.

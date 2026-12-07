@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.14.21
+
+Üben zeigt an den Reitern jetzt nur noch Fragen aus deinem eingestellten Prüfungsteil. Steht der Teil auf AP1, sind WiSo, IT-Systeme und Netzwerke (Teil 2) leer – statt einer leeren Karte erscheint ein Hinweis mit Knopf „Auf ‚Beide‘ umstellen“. Neu ist der Reiter „Wirtschaft (AP1)“ mit den Wirtschaftsthemen, die zu Teil 1 gehören.
+
+Auch Fehler-Deck-Zahl, Tagesserie, Markiert und die AP1-Prüfungssimulation richten sich jetzt nach dem Prüfungsteil; die Simulation zieht nur noch AP1-Fragen.
+
 ## v2.14.20
 
 Anführungszeichen in Fragen und Erklärungen vereinheitlicht: Statt gerader Zeichen stehen jetzt durchgehend deutsche Anführungszeichen. Befehle, Code und Eingaben bleiben unverändert, am Inhalt ändert sich nichts.

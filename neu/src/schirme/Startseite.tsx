@@ -74,7 +74,7 @@ function Standzeile({ z }: { z: ReturnType<typeof standZeile> }) {
       )}
       <span>Heute <b className="tabular-nums">{z.heute}/{z.tagesziel}</b> Fragen</span>
       {z.quote !== null && <span>Trefferquote <b className="tabular-nums">{z.quote} %</b></span>}
-      <span>Fehler-Deck fällig <b className="tabular-nums">{z.faellig}</b></span>
+      {z.faellig !== null && <span>Fehler-Deck fällig <b className="tabular-nums">{z.faellig}</b></span>}
       {z.letzteSimulation !== null && (
         <span>Letzte Simulation <b className="tabular-nums">{z.letzteSimulation} %</b></span>
       )}

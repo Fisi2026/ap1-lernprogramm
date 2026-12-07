@@ -5,8 +5,10 @@
    jede hat einen eigenen Grund:
 
      1. `uebenPasst`  — Pruefungsteil-Filter der UEBEN-Auswahl (AP1 / AP2 / beide).
-        ⚠️ BEWUSST NICHT `passtAP`: das steuert die globalen Ansichten (Statistik,
-           Simulation) und bleibt AP1-zentriert. M09 ist in beiden ausgeschlossen.
+        ⚠️ Seit dem Teilfilter-Audit (07.12.2026) richten sich ALLE Uebungswege nach `uebenPasst`
+           (Tagesserie, Markiert, faellige Fehler-Deck-Zahl); `passtAP` (`inklAP2`) ist nur noch
+           Gleichheits-Referenz. Die Simulation ist AP1-Format und nimmt fest `imTeil(f, "ap1")`
+           (`pruefung.ts`). M09 ist ueberall ausgeschlossen.
      2. `themaGewaehlt` — ganze Gebiete ODER einzelne Feinthemen. Nichts gewaehlt
         heisst alles. Dazu der Schwerpunkt "Wirtschaft", der UND-verknuepft wirkt.
      3. `aufStufeFiltern` — die adaptive Stufe, JE THEMA.
@@ -48,7 +50,12 @@ export const WIRTSCHAFT_THEMEN: ReadonlyArray<readonly [string, string]> = [
 
 export function istWirtschaft(f: Frage): boolean {
   if (!f) return false;
-  return WIRTSCHAFT_THEMEN.some(([m, t]) => m === f.modul && t === f.thema);
+  return istWirtschaftsThema(f.modul, f.thema);
+}
+
+/** Dasselbe fuer Modul + Thema (Zufallsaufgaben tragen keine Frage, `kern/generator.ts` `arten`). */
+export function istWirtschaftsThema(modul: unknown, thema: unknown): boolean {
+  return WIRTSCHAFT_THEMEN.some(([m, t]) => m === modul && t === thema);
 }
 
 /** M09 ist der Klausur-Pool und gehoert NIE in die allgemeine Zufallsauswahl. */
@@ -62,7 +69,7 @@ export function unterrichtsBestand(fragen: readonly Frage[]): number {
   return fragen.filter(istUnterrichtsFrage).length;
 }
 
-export function uebenPasst(stand: Lernstand, f: Frage): boolean {
+export function uebenPasst(stand: Pick<Lernstand, "uebenAP">, f: Frage): boolean {
   if (!f || istUnterrichtsFrage(f)) return false;
   /* A27 (E084): bewertete Fragen ueber ihre Wichtigkeit im Teil (0 = nie), unbewertete wie vorher ueber
      `pruefungsteil` – die Regel steht in `wichtigkeit.ts` `imTeil`. */
@@ -139,4 +146,39 @@ export function kandidatenMitTypWechsel(
     return f && typVon(f) !== stand.lastTyp;
   });
   return anders.length ? anders : ids;
+}
+
+/** WiSo-Befund (07.12.2026, v2.14.21): die Reiterzahlen in Üben zaehlen nur, was im Pruefungsteil der
+    Einstellung wirklich gezogen werden kann (`uebenPasst`; M09 faellt dort schon raus). Vorher zaehlte der
+    Reiter den ganzen Pool – „B3 WiSo 91“ bei Pruefungsteil AP1, und die Karte sagte dann „keine Frage“.
+    `gebiete` = Zahl je Gebiet, `wirtschaft` = der AP1-Querschnitt `WIRTSCHAFT_THEMEN`. */
+export function uebenBestand(stand: Pick<Lernstand, "uebenAP" | "gekonnt">, alle: readonly Frage[]): { gebiete: Record<string, number>; wirtschaft: number } {
+  const gebiete: Record<string, number> = {};
+  let wirtschaft = 0;
+  for (const f of alle) {
+    /* pruefer 07.12. (Leitung): „Kann ich schon“ zieht `kandidaten` ab – die Zahl also auch. */
+    if (!uebenPasst(stand, f) || istGekonnt(stand, f.id)) continue;
+    const gb = f.gebiet ?? gebietFuer(f);
+    if (gb) gebiete[gb] = (gebiete[gb] ?? 0) + 1;
+    if (istWirtschaft(f)) wirtschaft++;
+  }
+  return { gebiete, wirtschaft };
+}
+
+/** Ist die Auswahl NUR wegen des Pruefungsteils leer? Dann der Teil, in dem ihre Fragen stehen
+    („ap1“/„ap2“), sonst `null`. Gemessen ohne „Kann ich schon“ und ohne Stufe: der Hinweis spricht vom
+    Teil, und eine ganz gekonnte Auswahl ist kein Teil-Problem. */
+export function leerWegenTeil(stand: Lernstand, alle: readonly Frage[]): "ap1" | "ap2" | null {
+  const teil = teilAus(stand.uebenAP);
+  if (teil === "beide") return null;
+  const inAuswahl = (f: Frage) =>
+    !istUnterrichtsFrage(f) && themaGewaehlt(stand, f) && (!stand.wirtschaftNur || istWirtschaft(f));
+  let anderswo = false;
+  for (const f of alle) {
+    /* gekonnte Fragen kommen in keinem Teil – sonst verspraeche der Knopf Fragen, die nicht kommen (pruefer 07.12.). */
+    if (!inAuswahl(f) || istGekonnt(stand, f.id)) continue;
+    if (imTeil(f, teil)) return null;
+    if (imTeil(f, "beide")) anderswo = true;
+  }
+  return anderswo ? (teil === "ap1" ? "ap2" : "ap1") : null;
 }

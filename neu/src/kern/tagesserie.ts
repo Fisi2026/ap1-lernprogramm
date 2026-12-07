@@ -11,7 +11,12 @@
    Die Regel:
    * Gebiet: das mit der schlechtesten Quote unter denen mit mindestens FUENF
      gespeicherten Antworten; hat keines so viele, das am wenigsten geuebte.
-     Nur Gebiete, zu denen es Fragen im AP-Filter (`inklAP2`) gibt, nie M9.
+     Nur Gebiete, zu denen es ZIEHBARE Fragen gibt: im Pruefungsteil (`uebenPasst`, Einstellung `uebenAP`),
+     nicht „Kann ich schon“, nie M9.
+   ⛔ ABWEICHUNG (Teilfilter-Audit 07.12.2026, Nutzer-Auftrag „dieselbe Fehlerart ueberall beheben“): vorher
+      `passtAP` mit `inklAP2` – das setzt keine Oberflaeche mehr, die Serie sah also nie AP2, auch nicht bei Teil
+      „AP2“; und ein ganz gekonntes Gebiet wurde gewaehlt und die Serie blieb leer, obwohl die Kachel
+      „5 Fragen“ versprach. Bei Teil AP1 ist die Menge auf dem Bestand gleich (gemessen: 0 Abweichungen).
    * Ziehung: hoechstens ZWEI aus dem Fehler-Deck, dann frische (nicht in
      `lastShown`), dann der Rest — zusammen FUENF, danach nach Typen gemischt.
 
@@ -25,7 +30,7 @@
 import { GEBIETE } from "./tabellen/gebiete.ts";
 import type { Lernstand } from "./stand";
 import type { Frage } from "@/daten/typen";
-import { istUnterrichtsFrage } from "./auswahl";
+import { uebenPasst } from "./auswahl";
 import { istGekonnt } from "./gekonnt.ts";
 import { dayKey, gebietFuer, statProGebiet } from "./lernen.ts";
 import { shuffle } from "./zufall.ts";
@@ -42,23 +47,22 @@ type Rng = () => number;
 const mische = <T,>(a: readonly T[], rng?: Rng): T[] =>
   shuffle(a, rng);
 
-/** Der AP-Filter der globalen Ansichten (`passtAP`, app_pool.js):
-    AP2 nur mit `inklAP2`, M09 nie. */
-export function passtAP(stand: Lernstand, f: Frage): boolean {
-  return (stand.inklAP2 || f.pruefungsteil !== "AP2") && !istUnterrichtsFrage(f);
-}
-
 /** Das statistisch schwaechste Gebiet. Faellt auf "A1" zurueck, wenn es gar
     keine Fragen gibt (wie die alte App). */
 export function schwaechstesGebiet(stand: Lernstand, alle: readonly Frage[]): string {
   return schwaechstesGebietMitDaten(stand, alle).gebiet;
 }
 
-/** Die Gebiete, zu denen es Fragen im AP-Filter gibt. */
+/** Eine Frage, die die Tagesserie ziehen darf: im Pruefungsteil (`uebenPasst`, M09 nie), nicht gekonnt. */
+function serienTauglich(stand: Lernstand, f: Frage): boolean {
+  return uebenPasst(stand, f) && !istGekonnt(stand, f.id);
+}
+
+/** Die Gebiete, zu denen es ziehbare Fragen gibt (`serienTauglich`). */
 function vorhandeneGebiete(stand: Lernstand, alle: readonly Frage[]): Set<string> {
   const vorhanden = new Set<string>();
   for (const f of alle) {
-    const g = passtAP(stand, f) ? gebietFuer(f) : undefined;
+    const g = serienTauglich(stand, f) ? gebietFuer(f) : undefined;
     if (g !== undefined) vorhanden.add(g);   /* N38 Q1: ohne Gebiet fragt `has(code)` ohnehin nie danach */
   }
   return vorhanden;
@@ -115,7 +119,7 @@ export function baueTagesserie(stand: Lernstand, alle: readonly Frage[], rng?: R
   const deck = stand.fehlerDeck || {};
   const zuletzt = stand.lastShown || [];
   /* „Kann ich schon“ (25.11.2026, kern/gekonnt.ts): gekonnte Fragen kommen nicht in die Serie. */
-  const pool = alle.filter((f) => passtAP(stand, f) && f.gebiet === gebiet && !istGekonnt(stand, f.id));
+  const pool = alle.filter((f) => serienTauglich(stand, f) && f.gebiet === gebiet);
   const imFD = pool.filter((f) => !!deck[f.id]);
   const frisch = pool.filter((f) => !deck[f.id] && zuletzt.indexOf(f.id) === -1);
   const rest = pool.filter((f) => !deck[f.id] && zuletzt.indexOf(f.id) >= 0);

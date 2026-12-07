@@ -13,6 +13,25 @@ import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
 import type { Frage } from "@/daten/typen";
 import { fdDue } from "./lernen.ts";
+import { uebenPasst } from "./auswahl";
+import { istGekonnt } from "./gekonnt.ts";
+
+/** Die faelligen Karten, die Ueben WIRKLICH ziehen kann: es gibt die Frage, sie passt zum Pruefungsteil
+    (`uebenPasst`, M09 nie) und ist nicht „Kann ich schon“ – dieselben Bedingungen wie `faelligeAusDeck`
+    (`ziehen.ts`), nur ohne die Sperre der letzten zehn (die verschiebt eine Karte, nimmt sie nicht weg).
+    ⛔ Teilfilter-Audit 07.12.2026: jede Zahl „faellig“ (Kopf, Startseite, Statistik, Fehler-Deck-Schirm)
+       kommt von hier. Vorher zaehlte sie `fdDue` roh – bei AP1 standen faellige AP2-Karten im Badge und
+       wurden nie gezogen. */
+export function faelligImUeben(
+  stand: Lernstand,
+  nachId: (id: string) => Frage | undefined,
+  jetzt: number,
+): string[] {
+  return fdDue(stand.fehlerDeck ?? {}, jetzt).filter((id) => {
+    const f = nachId(id);
+    return !!f && uebenPasst(stand, f) && !istGekonnt(stand, id);
+  });
+}
 
 export interface DeckEintrag {
   id: string;
@@ -26,7 +45,10 @@ export interface DeckEintrag {
 }
 
 export interface DeckStand {
+  /** Faellig UND beim Ueben ziehbar (`faelligImUeben`). */
   faellig: DeckEintrag[];
+  /** Faellig, aber beim Ueben nicht ziehbar: anderer Pruefungsteil, „Kann ich schon“ oder M09. */
+  ausserhalb: DeckEintrag[];
   spaeter: DeckEintrag[];
   /** Kennungen im Deck, zu denen es keine Frage mehr gibt. */
   verwaist: DeckEintrag[];
@@ -40,9 +62,8 @@ export function deckStand(
   jetzt: number = Date.now(),
 ): DeckStand {
   const deck = stand.fehlerDeck ?? {};
-  const faelligeIds = new Set(
-    fdDue(deck, jetzt),
-  );
+  const faelligeIds = new Set(fdDue(deck, jetzt));
+  const ziehbar = new Set(faelligImUeben(stand, nachId, jetzt));
 
   const alle: DeckEintrag[] = Object.entries(deck).map(([id, e]) => ({
     id,
@@ -57,7 +78,8 @@ export function deckStand(
   const nachZeit = (a: DeckEintrag, b: DeckEintrag) => a.faelligAb - b.faelligAb;
 
   return {
-    faellig: alle.filter((e) => e.faellig && e.frage).sort(nachZeit),
+    faellig: alle.filter((e) => e.faellig && ziehbar.has(e.id)).sort(nachZeit),
+    ausserhalb: alle.filter((e) => e.faellig && e.frage && !ziehbar.has(e.id)).sort(nachZeit),
     spaeter: alle.filter((e) => !e.faellig && e.frage).sort(nachZeit),
     verwaist: alle.filter((e) => !e.frage).sort(nachZeit),
     raus: CONFIG.fdStreakWeg,

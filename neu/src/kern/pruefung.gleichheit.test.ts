@@ -17,6 +17,10 @@ import { altQuelle } from "../testhilfe/altquelle";
 import { FRAGEN } from "@/daten/laden";
 import { FAELLE } from "@/daten/faelle";
 import * as pruefung from "./pruefung.ts";
+import { imTeil } from "./wichtigkeit.ts";
+/* ⛔ ABWEICHUNG (Teilfilter-Audit 07.12.2026): `baueAP1Pruefung` nimmt nur Fragen im Teil AP1 (`imTeil`);
+   die alte App nimmt alle. Verglichen wird deshalb: neu auf dem ganzen Pool = alt auf dem AP1-Pool. */
+const nurAP1 = <T,>(p: T[]): T[] => p.filter((f) => imTeil(f as Parameters<typeof imTeil>[0], "ap1"));
 
 const hier = path.dirname(fileURLToPath(import.meta.url));
 const WURZEL = path.resolve(hier, "../../..");
@@ -137,7 +141,7 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
       const teil = s % 9 === 0 ? pool.filter((f) => f.modul === "M03" || f.modul === "M04") : pool;
       const opt = (ged: string[], r: () => number) => ({ pool: teil, faelle, benutzt: ged, anzahl, punkte, rng: r });
       const k = mitZufall(s, (r) => K.baueAP1Pruefung!(opt(gedK, r))) as [{ benutzt: string[] }, number, number];
-      const l = mitZufall(s, (r) => L.baueAP1Pruefung!(opt(gedL, r))) as [{ benutzt: string[] }, number, number];
+      const l = mitZufall(s, (r) => L.baueAP1Pruefung!({ ...opt(gedL, r), pool: nurAP1(teil) })) as [{ benutzt: string[] }, number, number];
       expect(k, "s=" + s).toEqual(l);
       if (k[0].benutzt.length < gedK.length) resets++;
       gedK = k[0].benutzt; gedL = l[0].benutzt;
@@ -160,14 +164,15 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
     const einTeil = [{ id: "EIN", modul: "M03", thema: "T", titel: "t", szenario: "s", teilaufgaben: [{ typ: "mc", frage: "?" }] }];
     for (let s = 1; s <= 60; s++) {
       const opt = (r: () => number) => ({ pool: pool.concat(extra), faelle: einTeil, anzahl: s % 2 ? 5 : 40, rng: r });
-      expect(mitZufall(s, (r) => K.baueAP1Pruefung!(opt(r))), "s=" + s).toEqual(mitZufall(s, (r) => L.baueAP1Pruefung!(opt(r))));
+      expect(mitZufall(s, (r) => K.baueAP1Pruefung!(opt(r))), "s=" + s)
+        .toEqual(mitZufall(s, (r) => L.baueAP1Pruefung!({ ...opt(r), pool: nurAP1(opt(r).pool) })));
     }
     // 70-%-Grenze: Schritte von ~80 laufen sicher durch das Fenster 0,7..0,8 des Bestands
     let gK: string[] = [], gL: string[] = [], resets = 0;
     for (let s = 1; s <= 40; s++) {
       const opt = (ged: string[], r: () => number) => ({ pool, faelle: FAELLE, benutzt: ged, anzahl: 80, rng: r });
       const k = mitZufall(s, (r) => K.baueAP1Pruefung!(opt(gK, r))) as [{ benutzt: string[] }];
-      const l = mitZufall(s, (r) => L.baueAP1Pruefung!(opt(gL, r))) as [{ benutzt: string[] }];
+      const l = mitZufall(s, (r) => L.baueAP1Pruefung!({ ...opt(gL, r), pool: nurAP1(pool) })) as [{ benutzt: string[] }];
       expect(k, "Kette s=" + s).toEqual(l);
       if (k[0].benutzt.length < gK.length) resets++;
       gK = k[0].benutzt; gL = l[0].benutzt;

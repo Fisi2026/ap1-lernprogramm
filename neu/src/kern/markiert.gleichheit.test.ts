@@ -89,17 +89,21 @@ describe("markierteIds ueber alle Kombinationen", () => {
   const ids = [einAP1.id, einAP2.id, ...(einM09 ? [einM09.id] : []), "GIBT-ES-NICHT"];
   for (const inklAP2 of [false, true]) {
     it(`inklAP2=${inklAP2}`, () => {
-      const s = { ...leererStand(), inklAP2, markiert: Object.fromEntries(ids.map((i) => [i, 1])) } as Lernstand;
+      /* ⛔ ABWEICHUNG (Teilfilter-Audit 07.12.2026): der Neubau liest `uebenAP`, die alte App `inklAP2`;
+         gleich fuer true <-> "beide", false <-> "ap1" (auf dem Bestand gemessen: 0 Abweichungen). */
+      const s = { ...leererStand(), inklAP2, uebenAP: inklAP2 ? "beide" : "ap1",
+        markiert: Object.fromEntries(ids.map((i) => [i, 1])) } as Lernstand;
       mitStand(s);
       const alt = ALT.markierteIds();
       expect(alt.length, "alte Funktion liefert nichts").toBeGreaterThan(0);
       expect(markierteIds(s, nachId)).toEqual(alt);
     });
   }
-  it("AP2 fehlt ohne inklAP2, erscheint mit — der Test erreicht beide Zweige", () => {
-    const s = { ...leererStand(), markiert: { [einAP2.id]: 1 } } as Lernstand;
+  it("AP2 fehlt bei Teil AP1, erscheint bei AP2 und beide — der Test erreicht beide Zweige (uebenAP seit 07.12.2026)", () => {
+    const s = { ...leererStand(), uebenAP: "ap1", markiert: { [einAP2.id]: 1 } } as Lernstand;
     expect(markierteIds(s, nachId)).toEqual([]);
-    expect(markierteIds({ ...s, inklAP2: true } as Lernstand, nachId)).toEqual([einAP2.id]);
+    expect(markierteIds({ ...s, uebenAP: "ap2" } as Lernstand, nachId)).toEqual([einAP2.id]);
+    expect(markierteIds({ ...s, uebenAP: "beide" } as Lernstand, nachId)).toEqual([einAP2.id]);
   });
   it("eine Kennung ohne Frage wird nicht gezeigt, aber als verwaist gemeldet", () => {
     const s = { ...leererStand(), markiert: { "GIBT-ES-NICHT": 1, [einAP1.id]: 1 } } as Lernstand;
