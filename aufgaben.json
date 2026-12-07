@@ -14,6 +14,24 @@
    "beleg": "BUILD_LOG 379"
   },
   {
+   "id": "A94",
+   "titel": "Desktop-Leitung starten (Karte „Leitung Desktop: Start-Kosten messen“, „auf meiner Maschine“): PC-Messung des Starts, git-/PC-Updates prüfen (nur nach Freigabe), Streichliste vorlegen",
+   "status": "offen",
+   "beleg": "BUILD_LOG 380"
+  },
+  {
+   "id": "A95",
+   "titel": "Nutzer: Skills in claude.ai abschalten, danach erste [limits]-Zeile ablesen (vorher 82k/400k)",
+   "status": "offen",
+   "beleg": "BUILD_LOG 380"
+  },
+  {
+   "id": "A96",
+   "titel": "`neu/`-Paket-Updates (nur Patch/Minor) – nur auf Zuruf; Hauptversionen jsdom 31, jest-dom 8, @types/node 26 mit Nutzer-Entscheid",
+   "status": "offen",
+   "beleg": "BUILD_LOG 380"
+  },
+  {
    "id": "A54",
    "titel": "Poolweiter Nachscan aller Fehlerklassen aus QUALITAET_M01–M08 (+ FAELLE) über alle pool/*.json, jeden Treffer bewerten → docs/befunde/NACHSCAN_KLASSEN.md; Ä nach Muster umsetzen (Cloud, Opus)",
    "status": "erledigt",
