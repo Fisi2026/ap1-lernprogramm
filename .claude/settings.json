@@ -3,7 +3,9 @@
     "Bash(bash tools/postfach.sh:*)",
     "Bash(gh pr comment 1 --repo Fisi2026/ap1-postfach:*)",
     "Bash(gh pr comment 2 --repo Fisi2026/ap1-postfach:*)",
-    "Bash(bash tools/gitc.sh push origin main)"
+    "Bash(bash tools/gitc.sh push origin main)",
+    "mcp__ccd_session__start_session",
+    "mcp__ccd_session_mgmt__archive_session"
   ] },
   "env": { "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "1" },
   "hooks": {
