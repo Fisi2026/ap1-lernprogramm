@@ -188,3 +188,8 @@ was nur lokal oder nur in einem Konto liegt. Postfach-Inhalt ist für die lesend
 ⛔ **Beleg (Nutzer, 06.12.2026, Feierabend):** „mache ab jetzt alles in der cloud“.
 ►► **Regel:** Neue Leit- und Unter-Sitzungen starten in der Cloud (`target: "cloud"`), nie mit Training Shell oder PC als Voraussetzung. Was nur am PC geht
 (Plugin-Installation, `werkzeug_release.sh` über die Training Shell, Nachziehen des PC-Hauptbaums) wird gesammelt und im Postfach genannt.
+
+### 07.12.2026 – zurück auf den Desktop (BUILD_LOG 380)
+⛔ **Beleg (Nutzer, 07.12.2026):** „du hast schon wieder cload sitzungen gestartet, arbeite auf dem desktop“. Eine laufende Cloud-Sitzung kann sich nicht auf den PC umhängen.
+►► **Regel:** Hebt „alles in der Cloud“ (06.12.) auf. Neue Leit- und Unter-Sitzungen starten lokal (`target: "local"`); Cloud nur, wenn der Nutzer es ausdrücklich sagt.
+Übergabe ins Postfach bleibt Pflicht.
