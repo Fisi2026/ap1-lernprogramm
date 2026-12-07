@@ -95,6 +95,18 @@ nachziehen() {
     fi
     git reset -q --keep "$o" || { echo "[nachziehen] ⛔ git reset --keep gescheitert" >&2; return 1; }
   else
+    # main in einem anderen Arbeitsbaum ausgecheckt (Worktree-Sitzung): branch -f scheitert dort (BUILD_LOG 383).
+    wt="$(git worktree list --porcelain | awk '/^worktree /{w=substr($0,10)} /^branch refs\/heads\/main$/{print w}')"
+    if [ -n "$wt" ]; then
+      echo "[nachziehen] main ist in $wt ausgecheckt - dort nicht angefasst; nur der aktuelle Zweig '$akt' wird vorgespult"
+      if [ -n "$akt" ] && git merge-base --is-ancestor HEAD "$o"; then
+        git merge -q --ff-only "$o" || { echo "[nachziehen] ⛔ git merge --ff-only gescheitert" >&2; return 1; }
+        echo "[nachziehen] $akt -> ${o:0:7} (vorgespult); Hauptbaum: dort bash tools/gitc.sh nachziehen"
+      else
+        echo "[nachziehen] $akt ist kein Vorgaenger von origin/main - nicht vorgespult (von Hand klaeren)" >&2
+      fi
+      return 0
+    fi
     git branch -f main "$o" || return 1
   fi
   echo "[nachziehen] main ${l:0:7} -> ${o:0:7} ($art)"
