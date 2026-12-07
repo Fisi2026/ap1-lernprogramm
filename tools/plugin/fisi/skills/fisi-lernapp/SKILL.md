@@ -36,7 +36,7 @@ Werkzeugliste (`ToolSearch`). Frischer Rechner, alter Ordner, Training Shell ver
 ```
 - [ ] PLUGIN meldet „Konto '<k>' hat X, Repo Y“: .plugin aus dem Release holen (gh release download <tag> -p '*.plugin' -D _to_delete/helfer/plugin<Y>), per SendUserFile schicken (Chat/Cowork ohne eigenes Bash: vorher device_stage_files)
 - [ ] Nutzer installiert; auf Bestätigung warten – keine Etappe vorher
-- [ ] sha1sum der installierten SKILL.md == SOLL der Startausgabe (bash tools/plugin/soll.sh <konto>)
+- [ ] sha1sum der installierten SKILL.md und hooks/limits.ts == SOLL der Startausgabe (bash tools/plugin/soll.sh <konto>, Zeile „PC:“)
 - [ ] tools/plugin/installiert.txt nachziehen, mit dem nächsten Commit pushen
 ```
 Die Skill-Liste enthält nur `fisi:`-Skills; gleichnamige ohne Präfix sind alte Konto-Skills, die der Nutzer löscht.
@@ -137,9 +137,11 @@ Zuruf („Übergabe“, „neuer Chat“, „übergib“) – übergibt der **Or
 - [ ] 2. check.sh GRÜN → Commit → Push (PR); nach dem Merge gitc.sh nachziehen, git ls-remote origin refs/heads/main == HEAD
 - [ ] 3. Baum sauber: git status --porcelain leer
 - [ ] 4. Offene Fragen an den Nutzer? Dann erst klären
-- [ ] 5. Neue Leit-Sitzung starten (start_session/create_session, target local; Brief: Stand, laufende Unterchats mit IDs und Zweigen, Modell)
+- [ ] 5. Neue Leit-Sitzung starten (start_session/create_session, target local, IMMER use_worktree: true; Brief: Stand, laufende Unterchats mit IDs und Zweigen, Modell),
+         SOFORT detach_session(<neue ID>) – geteilter Checkout ist nicht detachbar; die neue Leitung ruft zuerst detach_session("self")
 - [ ] 6. Übergabe zusätzlich ins Postfach Fisi2026/ap1-postfach (an gmail = PR 1, an web.de = PR 2)
-- [ ] 7. Unterchats die neue ID melden; alte Leitung archiviert sich (archive_session „self“), sonst tut es die neue
+- [ ] 7. Unterchats die neue ID melden; alte Leitung archiviert sich (archive_session „self“), sonst tut es die neue. Nie den Nutzer
+         eine Sitzung archivieren lassen, unter der eine idle Sitzung hängt, die weiterleben soll – sie geht mit (vorher detachen; `regeln/git.md` 07.12.)
 ```
 
 Ein Unterchat übergibt nie selbst (Regel 5 oben). Ohne Sitzungs-Werkzeug: Rückfall `create_trigger` (veraltet) in

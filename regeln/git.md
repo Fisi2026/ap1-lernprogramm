@@ -23,7 +23,7 @@
 #   **SCHRITT 1: PUSH-STAND MESSEN, VOR ALLEM ANDEREN** (seit 17.09. pusht der Chat SELBST,
 #      Nutzer-Entscheid): `git log --oneline -1 origin/main` gegen `main` (vorher `git fetch`),
 #      dann `python3 tools/ungepusht.py`. Liegt etwas offen und ist `check.sh` grün →
-#      **`git push origin main` über die Training Shell**, danach `bash ci2.sh` (URTEIL-Zeile),
+#      **`bash tools/gitc.sh push origin main`** (PR, Auto-Merge), danach `bash tools/gitc.sh nachziehen`, `bash ci2.sh` (URTEIL-Zeile),
 #      `git ls-remote --tags origin` (Tag bei Bump) und die Live-Seite. **Erst dann** Standzeile
 #      auf `LIVE = committet · PUSH DURCH` und – nach einem Release – `BUILD_LOG.md` rotieren.
 #      ⛔⛔ **DER REF IST DER BELEG, NICHT EINE ANTWORT ODER EIN RÜCKGABEWERT** (07.09.: „ja,
@@ -44,18 +44,17 @@
 #   `git log --oneline -5` (committet) · `python3 tools/ungepusht.py` (was dem Remote fehlt).
 #   ⚠️ **OB EIN PUSH GELAUFEN IST UND OB DIE CI GRUEN WAR: MESSEN** – `git ls-remote origin` und
 #   `bash ci2.sh` über die Training Shell. **Nie annehmen, nie aus einem Doku-Satz schliessen.**
-#   ⚠️ Push über die Training Shell. Abgelehnt → **melden, nichts erzwingen**; kein `--force`.
+#   ⚠️ Push über `bash tools/gitc.sh push origin main`. Abgelehnt → **melden, nichts erzwingen**; `--force` und direkten Push auf main sperrt `tools/hooks/git_riegel.js`.
 #   ⛔ **Ein `push.sh` GIBT ES NICHT MEHR** (10.09., `_to_delete/`). **Tag/Release erst beim Push.**
 #   ⚠️ `ci2.sh` zeigt auch aeltere FEHLGESCHLAGENE Laeufe – **massgeblich ist die URTEIL-Zeile.**
 #
 # ⛔ **KEIN COMMIT-HASH IN DIESE DATEI** – er steht in `git log`, dort ist er immer richtig.
 #   ⚠️ `ci.yml` steht seit 28.07. auf `@v6` (erledigt, nicht vortragen). **Den CI-Status sagt nur
 #   `ci2.sh`** (braucht `gh`, läuft über die Training Shell; ein laufender Lauf heißt „noch offen").
-# ⛔⛔ **GIT AUF DEM MOUNT KANN SEINE EIGENEN DATEIEN NICHT LOESCHEN – DAUERZUSTAND, KEIN
-#   ZWISCHENFALL.** Jeder schreibende Git-Aufruf laesst `index.lock`/`HEAD.lock` liegen; ein
-#   liegengebliebenes `HEAD.lock` blockiert den naechsten Commit.
-#   ►► **DESHALB IMMER `bash tools/gitc.sh <git-argumente>`** – raeumt vor und nach dem Aufruf auf
-#   und reicht den Rueckgabewert durch. **Nicht von Hand, nicht nachbauen.**
+# ⛔⛔ **GIT AUF DEM MOUNT KANN SEINE EIGENEN DATEIEN NICHT LÖSCHEN – DAUERZUSTAND**: `index.lock`/`HEAD.lock`
+#   bleiben liegen und blockieren den nächsten Commit. ►► **Immer `bash tools/gitc.sh <git-argumente>`** (räumt vor
+#   und nach dem Aufruf auf, reicht den Rückgabewert durch; Begründung im Kopf von `gitc.sh`; direktes `git commit`
+#   sperrt `git_riegel.js`). **Nicht von Hand, nicht nachbauen.**
 #   ⛔ **DIE POOL-DATEI ZUR ID WIRD GEMESSEN, NICHT GERATEN** (08.09.): M03-990 liegt in
 #   `pool_m_l4.json`, M06-771 in `pool_m_transfer.json` – **der ID-Präfix sagt das Modul, nicht
 #   die Datei.** `git add` schweigt zu unveränderten Pfaden, und der Commit ging mit `fragen.js`
@@ -147,6 +146,18 @@ trägt die Regel und die Orchestrator-ID. Einzige Ausnahme: der Orchestrator sel
 Orchestrator-Sitzung. Fertige Unter-Sitzungen (PR gemergt, Zweig übernommen, sauber übergeben) archiviert der Orchestrator sofort mit
 `archive_session`; „Auto-Archiv bei PR-Schluss“ ist seit 01.12. in der App an. Die Regel „Parallel arbeiten = Standard“ (1.3.20) bleibt:
 zerlegen und starten macht der Orchestrator, die Leitung übernimmt die Zweige und pusht.
+
+### 07.12.2026 – Leit-Sitzung immer detachbar starten; nie eine Sitzung archivieren lassen, unter der eine weiterleben soll (BUILD_LOG 382)
+⛔ **Beleg:** Leitung 5 (`local_85c153ec`) hing idle als Unter-Sitzung unter Leitung 4. Auf ihre Bitte archivierte der Nutzer Leitung 4;
+die App archivierte Leitung 5 mit (08:40:19 / 08:40:30 UTC). Ursache laut Beschreibung von `archive_session`: „Archiving a session also
+archives its side sessions that share its worktree or have finished (idle, with no open pull request of their own).“ Die Ersatz-Leitung 6
+(`local_f930a399`) startete E6 OHNE eigenen Worktree; `detach_session` lehnte ab: „A session that shares its parent's checkout can't be
+moved to top level“ – daher Leitung 7 mit eigenem Worktree. Nutzer, 07.12.2026: „prüfe wie das passieren konnte und stelle sicher das das nicht wieder passiert“.
+►► **Regel 1 (Übergabe Schritt 5):** Die neue Leit-Sitzung startet IMMER mit `use_worktree: true` und wird SOFORT danach mit
+`detach_session(<neue ID>)` auf die oberste Ebene gelöst. Die neue Leitung ruft als Erstes `detach_session("self")` („schon oben“ ist ok).
+►► **Regel 2 (Übergabe Schritt 7):** Den Nutzer NIE bitten, eine Sitzung zu archivieren, unter der noch eine idle Leitung oder
+Unter-Sitzung hängt, die weiterleben soll – vorher detachen. Unter-Sitzungen, die denselben Checkout teilen, gehen beim Archivieren immer mit.
+Wortlaut im Skill `fisi-lernapp`, Block „Eine Etappe je Chat – Übergabe bei 30 % oder ETAPPE FERTIG“, Schritte 5 und 7.
 
 ### 04.12.2026 – Archivieren im selben Zug wie die Übernahme (Plugin fisi 1.3.25)
 ⛔ **Beleg:** A75 (BUILD_LOG 368): drei fertige Unter-Sitzungen blieben nach der Übernahme liegen, bis der Nutzer fragte „warum sind

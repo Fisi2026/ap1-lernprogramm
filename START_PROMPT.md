@@ -53,7 +53,7 @@
 #     4. **Was der Nutzer freigegeben hat, wird ab dann auch benutzt** – nicht einmal probiert
 #        und dann wieder vergessen. `WebSearch` gehört seit dem 28.07. zum Standardrepertoire
 #        für jede Gesetzes-, Norm- oder Faktenprüfung im Pool.
-#   ⛔ **AUSNAHMEN, DIE KEIN WERKZEUG AUFHEBT:** Push nur über die Training Shell, nie `--force` ·
+#   ⛔ **AUSNAHMEN, DIE KEIN WERKZEUG AUFHEBT:** Push nur über `bash tools/gitc.sh push origin main`, nie `--force` ·
 #   Verifikation nie an einen Agenten · ein CI-Status nur aus der URTEIL-Zeile von `ci2.sh`.
 #
 # ⚠️ **UMGEBUNGS-ANNAHMEN SIND VERDERBLICHE WARE.** Der teuerste Fehler des 27.07. war eine
@@ -103,15 +103,15 @@
 #      nachfragen“). Ist der beste Weg versperrt, wird das GEMESSEN belegt, die Alternativen
 #      werden mit ihrem PREIS vorgelegt - und dann wird gefragt. **Ein Ausweichen, das der
 #      Nutzer nicht gewaehlt hat, sieht aus wie eine Loesung und ist eine Entscheidung.**
-#   2. **PUSH MACHT DER CHAT SELBST** (Nutzer-Entscheid 17.09.2026): erst wenn `check.sh` GRÜN ist,
-#      über die Training Shell `git push origin main`, danach CI, Tag und Live-Seite MESSEN (Abschnitt 2,
-#      Schritt 1). ⛔ **Nie `--force`**, nie mit rotem Lauf. **Einen Version-Bump (Release) weiter
-#      vorher erfragen.** ⚠️ **PUSH-TAKT (gemessen 22.09.): EIN Push je Chat genuegt, solange nur
-#      Werkzeuge, Tests und Doku committet sind** (`ungepusht.py` sagt es: `v2/`, Worker, Konfig zählen).
-#      ⛔ **Standzeile VORAB auf „LIVE = committet · PUSH DURCH"** (N51 A4, `tools/standzeile.py vorab`,
-#      `release.sh` setzt sie so); ein Commit mit Wirkung wird SOFORT gepusht – scheitert der Push, setzt
-#      `tools/gitc.sh` per Folge-Commit 'PUSH OFFEN' (4e2b2 bleibt der Riegel). Auf die CI wartet
-#      `tools/ci_warte.sh` im Hintergrund; das URTEIL liest sonst der naechste Chat beim Start.
+#   2. **PUSH MACHT DER CHAT SELBST** (Nutzer-Entscheid 17.09.2026): `bash tools/gitc.sh push origin main`
+#      (PR-Zweig, Auto-Merge Squash), nach dem Merge `bash tools/gitc.sh nachziehen`; danach CI, Tag und
+#      Live-Seite MESSEN (Abschnitt 2, Schritt 1). **Einen Version-Bump (Release) weiter vorher erfragen.**
+#      Riegel: `tools/hooks/git_riegel.js` (kein direktes `git commit`, kein direkter Push auf main, nie `--force`) ·
+#      `gitc.sh` (`push` verweigert ohne Stempel `check_stempel.sh`: HEAD-Baum = Baum des letzten grünen `check.sh`; Push gescheitert → Folge-Commit „PUSH OFFEN“, 4e2b2).
+#      ⚠️ **PUSH-TAKT: EIN Push je Chat genügt, solange nur Werkzeuge, Tests und Doku committet sind**
+#      (`ungepusht.py` sagt es: `v2/`, Worker, Konfig zählen). ⛔ **Standzeile VORAB auf „LIVE = committet · PUSH DURCH"**
+#      (`tools/standzeile.py vorab`, `release.sh` setzt sie so); ein Commit mit Wirkung wird SOFORT gepusht.
+#      Auf die CI wartet `tools/ci_warte.sh` im Hintergrund; das URTEIL liest sonst der nächste Chat beim Start.
 #      ⛔ **Ein `push.sh` gibt es bewusst nicht mehr** (legte `.git_broken_old` an).
 #   3. **Pool NUR in `pool/*.json`; gelesen wird er NUR über `tools/pool_laden.js`** (E40 – `fragen.js`/
 #      `faelle.js`/`build_fragen.py` gibt es nicht mehr). Nach jeder Änderung: `pool_laden.js --pruefe` + betroffene Suiten auf Sollwert

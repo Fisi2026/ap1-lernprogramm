@@ -26,6 +26,13 @@ ZIEL = "EINSTIEG.md"
 def lies(p):
     return open(p, encoding="utf-8", newline="").read().split("\n")
 
+def nutzerzeile():
+    """Nutzer-Punkte (aufgaben.json wer=nutzer, E4 07.12.2026) - die Damit-offen-Zeile traegt nur noch wer=chat."""
+    import os
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import offen
+    return offen.zeile(offen.lade("."), "nutzer")
+
 def entkommentiere(zeilen):
     return [re.sub(r"^#\s?", "", z).rstrip() for z in zeilen]
 
@@ -35,6 +42,10 @@ def baue():
         sp = lies("START_PROMPT.md"); bl = lies("BUILD_LOG.md")
     except (OSError, ValueError) as e:
         return None, f"Quelle nicht lesbar ({type(e).__name__!s})"
+    try:
+        nutzer = nutzerzeile()
+    except (OSError, ValueError, TypeError, KeyError) as e:
+        return None, f"aufgaben.json nicht lesbar ({type(e).__name__!s})"
     stand = [z for z in sp if "APP_VERSION" in z and "app-sw" in z] + \
             [z for z in sp if "LIVE beim Lerner:" in z]
     pflicht = [z for z in sp if z.lstrip("# ").startswith("PFLICHT: ")]
@@ -47,7 +58,7 @@ def baue():
     offen = [z for z in bl[letzte:ende] if z.strip()]
     t = ["# EINSTIEG - der kurze Weg in einen Chat", "",
          "⛔ **ERZEUGT VON `tools/einstieg.py` - NICHT VON HAND AENDERN.** Jede Zeile stammt aus",
-         "`START_PROMPT.md` oder `BUILD_LOG.md`; `check.sh` 4f-einstieg meldet, sobald sie driften.",
+         "`START_PROMPT.md`, `BUILD_LOG.md` oder `aufgaben.json` (Nutzer-Zeile); `check.sh` 4f-einstieg meldet, sobald sie driften.",
          "⚠️ **Diese Datei reicht fuer WERKZEUG- und NEUBAU-Arbeit.** Wer Pool, Frage, Verweis oder",
          "Lehrtext anfasst, liest `START_PROMPT.md`, `regeln/pool.md` und `regeln/messen.md` GANZ (Tabelle unten).",
          "", "## 1. Anfangen - EIN Aufruf", "",
@@ -56,7 +67,7 @@ def baue():
          "naechsten Griff. Verbrauch: die `[limits]`-Zeilen des Plugin-Hooks (seit 12.10. massgeblich,",
          "`tools/wache.py` nur noch Notfall, wenn keine Zeile kommt - E077).", "",
          "## 2. Stand (aus START_PROMPT.md gezogen)", ""] + entkommentiere(stand) + [
-         "", "## 3. Naechster Griff (letzter BUILD_LOG-Eintrag)", ""] + offen + [
+         "", "## 3. Naechster Griff (letzter BUILD_LOG-Eintrag)", ""] + offen + ["", nutzer] + [
          "", "## 4. Die harten Grenzen der Bruecke", "",
          "* Jeder Aufruf **60 s** - alles Laengere per `nohup` im Hintergrund, auf die `.fertig`-Marke warten.",
          "* Jeder Aufruf **~8190 Zeichen** - STILL gekuerzt, Rueckgabewert 0. Ueber 4000 Zeichen",
@@ -71,8 +82,9 @@ def baue():
 
 def selbsttest():
     """Faelle mit BEKANNTER Antwort - der stumme Zweig eingeschlossen (Lehre 4 vom 07.09.)."""
-    global lies
-    echt = lies
+    global lies, nutzerzeile
+    echt, echt_n = lies, nutzerzeile
+    nutzerzeile = lambda: "**Nutzer:** NUR-NUTZER"
     faelle = []
     def mit(sp, bl):
         global lies
@@ -85,6 +97,7 @@ def selbsttest():
         faelle.append(("vollstaendig -> Text", f is None and "DAS LETZTE" in t, True))
         faelle.append(("nur der LETZTE offen-Block", t is not None and "ETWAS" not in t, True))
         faelle.append(("Stand uebernommen", t is not None and "APP_VERSION 1.0.0" in t, True))
+        faelle.append(("Nutzer-Punkte in Abschnitt 3", t is not None and "**Nutzer:** NUR-NUTZER" in t.split("## 4.")[0].split("## 3.")[-1], True))
         mit(["# **APP_VERSION 1.0.0 · app-sw x**"], ["**Damit offen:** X"])
         t2, f2 = baue()
         faelle.append(("Anker fehlt -> KEIN Text, Grund", (t2, f2 is not None), (None, True)))
@@ -92,8 +105,13 @@ def selbsttest():
         lies = kaputt
         t3, f3 = baue()
         faelle.append(("Quelle nicht lesbar -> stumm", (t3, "nicht lesbar" in (f3 or "")), (None, True)))
-    finally:
         lies = echt
+        def weg(): raise ValueError("wer fehlt")
+        nutzerzeile = weg
+        t4, f4 = baue()
+        faelle.append(("aufgaben.json kaputt -> stumm", (t4, "aufgaben.json" in (f4 or "")), (None, True)))
+    finally:
+        lies, nutzerzeile = echt, echt_n
     schlecht = 0
     for name, ist, soll in faelle:
         gut = ist == soll
