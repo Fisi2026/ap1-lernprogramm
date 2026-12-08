@@ -6,11 +6,13 @@
       Werkzeugschiene, weil genau dort der Bereich bisher "noch nicht gebaut"
       sagte. Ein Schirm, den man nur direkt rendern kann, ist nicht eingehängt.
    ============================================================================ */
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "@/App";
 import { sektionen } from "@/kern/spickzettel";
+/* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
+vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
 
 const ALLE = sektionen();
 

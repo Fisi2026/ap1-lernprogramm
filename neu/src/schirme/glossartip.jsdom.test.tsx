@@ -6,7 +6,7 @@
       (Muster: ueben.jsdom.test.tsx) — eine Frage MIT Begriff und eine MIT Bild.
    ============================================================================ */
 import { useState } from "react";
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, cleanup, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "@/App";
@@ -16,6 +16,8 @@ import type { Frage } from "@/daten/typen";
 import { tipTreffer } from "@/kern/glossartip";
 import { useLernstand } from "@/huelle/useLernstand";
 import { Simulation } from "./Simulation";
+/* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
+vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
 
 /** Eine mc-Frage, in der die Regel genau einen Begriff findet — und ihr Begriff. */
 const MIT_BEGRIFF = FRAGEN.find((f) => f.typ === "mc" && tipTreffer(f, true).length > 0)!;

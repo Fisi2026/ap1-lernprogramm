@@ -28,7 +28,7 @@ describe("Schluessel und Fassung (E17)", () => {
   it("eigener Schluessel, Fassung 2 (seit 25.11.2026: Feld gekonnt)", () => {
     expect(LS_SCHLUESSEL).toBe("fisi_ap1_stand");
     expect(DEFEKT_SCHLUESSEL).toBe("fisi_ap1_stand_defekt");
-    expect(STAND_VERSION).toBe(2);
+    expect(STAND_VERSION).toBe(3);
   });
   it("liest ap1v2_state NICHT und laesst ihn unberuehrt", () => {
     const alt = JSON.stringify({ version: 5, seen: { "M01-001": 1 }, level: 3 });
@@ -48,7 +48,7 @@ describe("Das Schema (E25)", () => {
   it("die acht ungelesenen Felder der alten App sind weg", () => {
     const weg = ["m09Historie", "m09UsedIds", "fokusZu", "ap2Themen", "fokus", "farbsymbole", "onboardingDone", "schriftStufe"];
     for (const f of weg) expect(Object.keys(SCHEMA)).not.toContain(f);
-    expect(Object.keys(SCHEMA)).toHaveLength(40);   // 39 + gekonnt (25.11.2026)
+    expect(Object.keys(SCHEMA)).toHaveLength(41);   // 39 + gekonnt (25.11.2026) + auswahlZeit (07.12.2026)
   });
   it("der leere Stand besteht die eigene Pruefung ohne Reparatur", () => {
     const p = pruefe(roh(leererStand()));
@@ -79,7 +79,7 @@ describe("Die Pruefung beim Laden (E25/E28)", () => {
     const s: Record<string, unknown> = {};
     for (const [f, art] of Object.entries(SCHEMA)) s[f] = f === "version" ? 1 : UNSINN[art];
     const p = pruefe(s);
-    expect(p.reparaturen).toHaveLength(39);
+    expect(p.reparaturen).toHaveLength(40);
     expect(p.stand).toEqual(leererStand());
   });
   it("ein unbekanntes Feld wird verworfen und gemeldet, ein fehlendes gemeldet", () => {
@@ -92,7 +92,7 @@ describe("Die Pruefung beim Laden (E25/E28)", () => {
   it("mehrere fehlende Felder ergeben EINE Meldung", () => {
     const p = pruefe({ version: 1, level: 2 });
     expect(p.reparaturen).toHaveLength(1);
-    expect(p.reparaturen[0]).toMatch(/^38 Felder fehlten – Vorgabe gesetzt: seen, lastShown, /);
+    expect(p.reparaturen[0]).toMatch(/^39 Felder fehlten – Vorgabe gesetzt: seen, lastShown, /);
     expect(p.stand).toEqual({ ...leererStand(), level: 2 });
   });
   it("rev muss eine ganze Zahl ab 0 sein", () => {
@@ -125,6 +125,14 @@ describe("Die Kette der Migrationen", () => {
     const s = { version: 1 };
     migriere(s, KETTE, 3);
     expect(s).toEqual({ version: 1 });
+  });
+  it("2 -> 3: auswahlZeit kommt als 0 dazu, ein vorhandener Wert bleibt; danach meldet pruefe nichts", () => {
+    const { auswahlZeit: _weg, ...alt } = leererStand();
+    const w = migriere({ ...alt, version: 2 });
+    expect(w.schritte).toEqual([2]);
+    expect(w.stand.auswahlZeit).toBe(0);
+    expect(pruefe(w.stand).reparaturen).toEqual([]);
+    expect(migriere({ version: 2, auswahlZeit: 5 }).stand.auswahlZeit).toBe(5);
   });
   it("die echte Kette hat fuer JEDE Fassung unter STAND_VERSION einen Schritt", () => {
     for (let v = 1; v < STAND_VERSION; v++) expect(MIGRATIONEN[v], `Schritt ${v}`).toBeTypeOf("function");

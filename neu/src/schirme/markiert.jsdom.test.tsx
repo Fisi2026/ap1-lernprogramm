@@ -18,6 +18,8 @@ import { LS_SCHLUESSEL } from "@/kern/stand";
 import { FRAGEN } from "@/daten/laden";
 import { meldungenText } from "@/kern/markiert";
 import type { Lernstand } from "@/kern/stand";
+/* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
+vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
 
 const MC = FRAGEN.filter((f) => f.typ === "mc" && typeof f.loesungIndex === "number");
 const A = MC[0];

@@ -100,7 +100,7 @@ describe("Wanderung v1 -> v2", () => {
     const r = lade(ablage(JSON.stringify(alt)), JETZT);
     expect(r.reparaturen).toEqual([]);
     expect(r.gesichert).toBe(false);
-    expect(r.gewandert).toEqual([1]);
+    expect(r.gewandert).toEqual([1, 2]);
     expect(r.stand.gekonnt).toEqual({});
     expect(r.stand.level).toBe(3);
     expect(r.stand.version).toBe(STAND_VERSION);

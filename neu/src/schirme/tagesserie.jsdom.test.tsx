@@ -12,7 +12,7 @@
       fester Lauf aus zwei mc-Fragen (gebauter Fall).
    ============================================================================ */
 import { useState } from "react";
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "@/App";
@@ -23,6 +23,8 @@ import { gebietName } from "@/kern/lernen";
 import { useLernstand } from "@/huelle/useLernstand";
 import { tagVon } from "@/kern/tagesserie";
 import { Tagesserie, type SerienLauf } from "./Tagesserie";
+/* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
+vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
 
 const POOL: Record<string, Frage> = {};
 for (const f of FRAGEN) POOL[f.id] = f;

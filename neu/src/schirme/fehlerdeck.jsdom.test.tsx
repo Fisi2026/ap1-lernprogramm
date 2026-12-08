@@ -3,7 +3,7 @@
 
    ⛔ Geprueft wird gegen dieselben Regeln, die beim Ueben gelten — `L.fdDue`
       entscheidet, was faellig ist, nicht dieser Schirm. */
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "@/App";
@@ -11,6 +11,8 @@ import { LS_SCHLUESSEL, leererStand } from "@/kern/stand";
 import { FRAGEN } from "@/daten/laden";
 import { deckStand, wannWieder } from "@/kern/fehlerdeck";
 import type { Lernstand } from "@/kern/stand";
+/* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
+vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
 
 const TAG = 86400000;
 const JETZT = Date.UTC(2026, 8, 14, 10, 0, 0);

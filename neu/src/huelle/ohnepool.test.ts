@@ -1,7 +1,6 @@
 /* N38 P1 (E63): `OHNE_POOL` in App.tsx behauptet, diese Schirme lesen den Pool nicht. Hier wird es
    an den Importen gemessen – transitiv ueber `@/…` und relative Pfade, ohne Tests.
-   ⚠️ Die Startseite ist die bewusste Ausnahme: sie liest den Pool, bekommt aber `poolDa` und zeigt
-      ohne ihn nur, was stimmt (`kern/startseite.ts`, eigener Test). */
+   E1 (07.12.2026): die Startseite ist jetzt der Einstieg; er zaehlt Fragen und wartet deshalb wie Ueben auf den Pool. */
 import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
@@ -36,8 +35,8 @@ function erreicht(start: string): string[] {
 }
 
 describe("OHNE_POOL (N38 P1)", () => {
-  it("nennt genau die gemessenen Schirme plus die Startseite", () => {
-    expect([...OHNE_POOL].sort()).toEqual(["start", ...Object.keys(SCHIRM)].sort());
+  it("nennt genau die gemessenen Schirme", () => {
+    expect([...OHNE_POOL].sort()).toEqual(Object.keys(SCHIRM).sort());
   });
   it.each(Object.entries(SCHIRM))("%s erreicht den Pool nicht", (_b, datei) => {
     expect(erreicht(path.join(SRC, datei))).toEqual([]);

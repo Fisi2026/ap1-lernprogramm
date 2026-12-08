@@ -3,12 +3,11 @@
    gebautem Stand und leerer Auswahl. Ziehen, Buchen und Serie ueber die ganze App pruefen
    ueben.jsdom.test.tsx und die Dateien daneben. */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, cleanup, within } from "@testing-library/react";
+import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Ueben, Warnungen, Serienzeile, Fussleiste } from "./Ueben";
 import { useLernstand, type StandHaken } from "@/huelle/useLernstand";
 import { FRAGEN } from "@/daten/laden";
-import { GEBIETE } from "@/daten/typen";
 import { LS_SCHLUESSEL, leererStand, type Lernstand } from "@/kern/stand";
 import { UEBEN_START, type UebenZustand } from "@/kern/uebenablauf";
 import { uebenPasst, istWirtschaft } from "@/kern/auswahl";
@@ -18,6 +17,7 @@ afterEach(cleanup);
 beforeEach(() => localStorage.clear());
 
 const nutzer = () => userEvent.setup({ delay: null });
+const NICHTS = () => {};
 const haken = (extra: Partial<StandHaken>) => extra as StandHaken;
 const zustand = (extra: Partial<UebenZustand>): UebenZustand => ({ ...UEBEN_START, ...extra });
 const eintrag = (id: string) => ({ id, antwort: undefined });
@@ -110,106 +110,67 @@ describe("Fussleiste", () => {
 });
 
 describe("Der Schirm", () => {
-  function Buehne() { return <Ueben lernstand={useLernstand()} />; }
+  /* E1 (07.12.2026): die Fachreiter sind weg – gewählt wird im Einstieg (`einstieg.jsdom.test.tsx`).
+     Üben zeigt die Auswahl als Zeile und „Auswahl ändern“; gezogen wird nur aus der Auswahl (ODER). */
+  function Buehne({ aendere = NICHTS }: { aendere?: () => void }) {
+    return <Ueben lernstand={useLernstand()} aendereAuswahl={aendere} />;
+  }
   const legeStand = (extra: Record<string, unknown> = {}) =>
     localStorage.setItem(LS_SCHLUESSEL, JSON.stringify({ ...leererStand(), abrufAn: false, ...extra }));
   const gespeichert = () => JSON.parse(localStorage.getItem(LS_SCHLUESSEL) ?? "{}") as Record<string, unknown>;
-  const reiter = () => screen.getAllByRole("tab");
+  const zuletzt = () => frageMitId((gespeichert().lastShown as string[]).at(-1)!)!;
 
-  it("Fachreiter: 'Alles', 'Wirtschaft (AP1)' plus ein Reiter je Gebiet des Pools (ohne Klausur), mit Kennung, Kurzname und Zahl", () => {
-    legeStand();
-    render(<Buehne />);
-    const erwartet = GEBIETE.filter((g) => g.teil !== "M09");
-    expect(reiter().map((r) => r.getAttribute("title") ?? r.textContent)).toEqual(
-      ["Alles", ...erwartet.map((g) => g.name), expect.stringMatching(/^Wirtschaft \(AP1\)/) as unknown as string]);
-    expect(screen.getByRole("tab", { name: "Alles" }).getAttribute("aria-selected")).toBe("true");
-    const a1 = reiter().find((r) => r.getAttribute("title") === erwartet[0]!.name)!;
-    expect(a1.textContent).toContain(erwartet[0]!.id);
-    expect(a1.textContent).toContain(String(FRAGEN.filter((f) => f.gebiet === erwartet[0]!.id).length));
+  it("keine Reiter mehr; die Zeile nennt Teil und Auswahl, „Auswahl ändern“ ruft zurück in den Einstieg", async () => {
+    legeStand({ uebenAP: "ap1", gebiete: ["A1"], wirtschaftNur: true });
+    const aendere = vi.fn();
+    render(<Buehne aendere={aendere} />);
+    expect(screen.queryAllByRole("tab")).toEqual([]);
+    expect(document.querySelector('[data-teil="auswahl"]')!.textContent).toBe("AP1 · Bedarfe, Wirtschaft (AP1)");
+    await nutzer().click(screen.getByRole("button", { name: "Auswahl ändern" }));
+    expect(aendere).toHaveBeenCalledTimes(1);
   });
 
-  it("eine Luecke trennt AP1 von AP2 im Reiterband (breit: Abstand, schmal: Umbruch genau dort)", () => {
-    legeStand();
+  it("ohne Auswahl: „alles im Teil“", () => {
+    legeStand({ uebenAP: "beide" });
     render(<Buehne />);
-    const faecher = GEBIETE.filter((g) => g.teil !== "M09");
-    faecher.forEach((g, i) => {
-      const r = reiter().find((x) => x.getAttribute("title") === g.name)!;
-      const soll = i > 0 && faecher[i - 1]!.teil !== g.teil;
-      expect(r.classList.contains("@min-[93rem]:ml-3"), g.id).toBe(soll);
-      /* A67: direkt davor steht der Umbruch nur an der Teilgrenze (sonst „B3 WiSo“ allein in Zeile 2) */
-      const davor = r.previousElementSibling;
-      expect(davor?.getAttribute("data-teil") === "reiterumbruch", g.id + " Umbruch").toBe(soll);
-    });
-    const umbrueche = document.querySelectorAll('[data-teil="reiterumbruch"]');
-    expect(umbrueche.length).toBe(1);
-    expect(umbrueche[0]!.getAttribute("aria-hidden")).toBe("true");
+    expect(document.querySelector('[data-teil="auswahl"]')!.textContent).toBe("AP1 + AP2 · alles im Teil");
   });
 
-  it("ein Fach waehlen speichert es (ohne Themen), 'Alles' hebt es auf; der Reiter zeigt es", async () => {
-    legeStand({ themen: ["irgendein Thema"] });
-    const n = nutzer();
+  it("gezogen wird nur aus der Auswahl: gewähltes Gebiet", () => {
+    legeStand({ uebenAP: "beide", gebiete: ["A2"], lastTyp: "generator" });
     render(<Buehne />);
-    const b1 = reiter().find((r) => r.textContent!.includes("B1"))!;
-    await n.click(b1);
-    expect(gespeichert().gebiete).toEqual(["B1"]);
-    expect(gespeichert().themen).toEqual([]);
-    expect(b1.getAttribute("aria-selected")).toBe("true");
-    await n.click(screen.getByRole("tab", { name: "Alles" }));
-    expect(gespeichert().gebiete).toEqual([]);
-    expect(screen.getByRole("tab", { name: "Alles" }).getAttribute("aria-selected")).toBe("true");
+    expect(zuletzt().gebiet).toBe("A2");
   });
 
   it("gibt es zur Auswahl keine Frage, sagt es das (und stuerzt nicht ab)", () => {
     legeStand({ themen: ["gibt es nicht"] });
     render(<Buehne />);
     expect(screen.getByText("Zu dieser Auswahl gibt es keine Frage. Wähle ein anderes Fach.")).toBeTruthy();
-    expect(within(screen.getByRole("tabpanel")).queryByRole("button", { name: "Aufgeben" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Aufgeben" })).toBeNull();
   });
 
-  /* WiSo-Befund 07.12.2026 (v2.14.21): bei Pruefungsteil AP1 zeigte „B3 WiSo“ 91, die Karte sagte
-     „keine Frage. Wähle ein anderes Fach.“ – alle B3-Fragen haben wichtigkeit.ap1 = 0. */
+  /* WiSo-Befund 07.12.2026 (v2.14.21): bei Pruefungsteil AP1 haben alle B3-Fragen wichtigkeit.ap1 = 0. */
   const zahlIm = (teil: string, gebiet: string) =>
     FRAGEN.filter((f) => f.gebiet === gebiet && uebenPasst({ uebenAP: teil }, f)).length;
-  const zahlAm = (r: HTMLElement) => r.lastElementChild!.textContent;
-  const wiso = () => reiter().find((r) => r.textContent!.includes("B3"))!;
-  const wirtschaft = () => screen.getByRole("tab", { name: /Wirtschaft \(AP1\)/ });
-
-  it("die Reiterzahl zaehlt nur den eingestellten Pruefungsteil; Reiter mit 0 bleiben, gedaempft", () => {
-    expect(zahlIm("ap1", "B3")).toBe(0);           // gemessen: alle WiSo-Fragen sind AP2
-    expect(zahlIm("ap2", "B3")).toBeGreaterThan(0);
-    for (const teil of ["ap1", "ap2", "beide"]) {
-      legeStand({ uebenAP: teil });
-      render(<Buehne />);
-      for (const g of GEBIETE.filter((x) => x.teil !== "M09")) {
-        const r = reiter().find((x) => x.getAttribute("title") === g.name)!;
-        expect(zahlAm(r), teil + " " + g.id).toBe(String(zahlIm(teil, g.id)));
-        expect(r.classList.contains("opacity-60"), teil + " " + g.id).toBe(zahlIm(teil, g.id) === 0);
-      }
-      cleanup();
-    }
-  });
 
   it("AP1 + WiSo: statt 'Wähle ein anderes Fach' der Teil-Hinweis; 'Auf „Beide“ umstellen' stellt um und zieht eine WiSo-Frage", async () => {
     legeStand({ uebenAP: "ap1", gebiete: ["B3"], lastTyp: "generator" });
     render(<Buehne />);
-    expect(wiso().getAttribute("aria-selected")).toBe("true");
-    expect(screen.getByText("WiSo gehört zu Teil 2 (AP2). Dein Prüfungsteil steht auf AP1.")).toBeTruthy();
+    expect(screen.getByText("Diese Auswahl gehört zu Teil 2 (AP2). Dein Prüfungsteil steht auf AP1.")).toBeTruthy();
     expect(screen.queryByText(/Wähle ein anderes Fach/)).toBeNull();
     await nutzer().click(screen.getByRole("button", { name: "Auf „Beide“ umstellen" }));
     expect(gespeichert().uebenAP).toBe("beide");
     expect(gespeichert().gebiete).toEqual(["B3"]);
     expect(screen.queryByText(/gehört zu Teil 2/)).toBeNull();
-    const gezogen = (gespeichert().lastShown as string[]).at(-1)!;
-    expect(frageMitId(gezogen)?.gebiet).toBe("B3");
-    expect(zahlAm(wiso())).toBe(String(zahlIm("beide", "B3")));
+    expect(zuletzt().gebiet).toBe("B3");
   });
 
-  it("AP1: alle drei B-Gebiete (B1, B2, B3) haben dort 0 Fragen und sagen beim Waehlen, dass sie zu Teil 2 gehoeren", () => {
-    for (const [id, kurz] of [["B1", "IT-Systeme"], ["B2", "Netzwerke"], ["B3", "WiSo"]] as const) {
+  it("AP1: alle drei B-Gebiete (B1, B2, B3) haben dort 0 Fragen und sagen, dass sie zu Teil 2 gehoeren", () => {
+    for (const id of ["B1", "B2", "B3"] as const) {
       expect(zahlIm("ap1", id), id).toBe(0);    // gemessen 07.12.2026: B1 10, B2 113, B3 91 Fragen, alle ap1 = 0
       legeStand({ uebenAP: "ap1", gebiete: [id] });
       render(<Buehne />);
-      expect(screen.getByText(kurz + " gehört zu Teil 2 (AP2). Dein Prüfungsteil steht auf AP1.")).toBeTruthy();
+      expect(screen.getByText("Diese Auswahl gehört zu Teil 2 (AP2). Dein Prüfungsteil steht auf AP1.")).toBeTruthy();
       expect(screen.getByRole("button", { name: "Auf „Beide“ umstellen" })).toBeTruthy();
       cleanup();
     }
@@ -219,7 +180,7 @@ describe("Der Schirm", () => {
     legeStand({ uebenAP: "ap2", gebiete: ["A1"] });
     render(<Buehne />);
     if (zahlIm("ap2", "A1") === 0) {
-      expect(screen.getByText("Bedarfe gehört zu Teil 1 (AP1). Dein Prüfungsteil steht auf AP2.")).toBeTruthy();
+      expect(screen.getByText("Diese Auswahl gehört zu Teil 1 (AP1). Dein Prüfungsteil steht auf AP2.")).toBeTruthy();
     } else {
       expect(screen.queryByText(/gehört zu Teil/)).toBeNull();
     }
@@ -232,30 +193,9 @@ describe("Der Schirm", () => {
     expect(screen.queryByRole("button", { name: "Auf „Beide“ umstellen" })).toBeNull();
   });
 
-  it("Reiter 'Wirtschaft (AP1)': zaehlt den Querschnitt, speichert wirtschaftNur, ein anderer Reiter setzt es zurueck", async () => {
-    const soll = FRAGEN.filter((f) => istWirtschaft(f) && uebenPasst({ uebenAP: "ap1" }, f)).length;
-    expect(soll).toBeGreaterThan(0);
-    legeStand({ uebenAP: "ap1", gebiete: ["A1"] });
-    const n = nutzer();
-    render(<Buehne />);
-    expect(zahlAm(wirtschaft())).toBe(String(soll));
-    await n.click(wirtschaft());
-    expect(gespeichert().wirtschaftNur).toBe(true);
-    expect(gespeichert().gebiete).toEqual([]);
-    expect(wirtschaft().getAttribute("aria-selected")).toBe("true");
-    await n.click(reiter().find((r) => r.textContent!.includes("A2"))!);
-    expect(gespeichert().wirtschaftNur).toBe(false);
-    expect(gespeichert().gebiete).toEqual(["A2"]);
-    await n.click(wirtschaft());
-    await n.click(screen.getByRole("tab", { name: "Alles" }));
-    expect(gespeichert().wirtschaftNur).toBe(false);
-  });
-
-  it("gespeichertes wirtschaftNur: der Reiter ist gewaehlt und gezogen wird nur aus WIRTSCHAFT_THEMEN", () => {
+  it("gespeichertes wirtschaftNur: gezogen wird nur aus WIRTSCHAFT_THEMEN", () => {
     legeStand({ wirtschaftNur: true, lastTyp: "generator" });
     render(<Buehne />);
-    expect(wirtschaft().getAttribute("aria-selected")).toBe("true");
-    const gezogen = (gespeichert().lastShown as string[]).at(-1)!;
-    expect(istWirtschaft(frageMitId(gezogen)!)).toBe(true);
+    expect(istWirtschaft(zuletzt())).toBe(true);
   });
 });

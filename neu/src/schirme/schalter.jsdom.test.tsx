@@ -9,7 +9,7 @@
       alte App.
    ============================================================================ */
 import { istTyp } from "@/daten/typen";
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "@/App";
@@ -24,6 +24,8 @@ import { useState } from "react";
 import { useLernstand } from "@/huelle/useLernstand";
 import { Simulation } from "./Simulation";
 import { Tagesserie, type SerienLauf } from "./Tagesserie";
+/* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
+vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
 
 const MC = FRAGEN.filter((f) => istTyp(f, "mc")).filter((f) => Array.isArray(f.optionen) && typeof f.loesungIndex === "number");
 const A = MC[0];

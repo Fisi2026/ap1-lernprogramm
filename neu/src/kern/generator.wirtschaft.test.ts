@@ -18,6 +18,15 @@ describe("Zufallsaufgaben im Schwerpunkt Wirtschaft", () => {
     expect(zufallsaufgabe(stand({ wirtschaftNur: false }))).not.toBeNull();
   });
 
+  it("E1 (ODER): Wirtschaft + ein Gebiet mit Generator-Arten streut dessen Arten ein", () => {
+    const g = ["A1", "A2", "A3", "A4", "A5", "B1", "B2"].find((x) => arten(stand({ gebiete: [x] })).length > 0)!;
+    expect(g).toBeTruthy();
+    const erlaubt = arten(stand({ gebiete: [g] }));
+    const z = zufallsaufgabe(stand({ wirtschaftNur: true, gebiete: [g] }));
+    expect(z).not.toBeNull();
+    expect(erlaubt).toContain(z!.generatorArt);
+  });
+
   it("die Artenliste des Rechen-Generators bleibt vom Schwerpunkt unberuehrt", () => {
     expect(arten(stand({ wirtschaftNur: true }))).toEqual(arten(stand({ wirtschaftNur: false })));
   });

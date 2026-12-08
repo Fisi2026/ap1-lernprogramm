@@ -16,6 +16,8 @@ import App from "@/App";
 import { LS_SCHLUESSEL } from "@/kern/stand";
 import { FRAGEN } from "@/daten/laden";
 import { uhrzeit } from "./uhrzeit";
+/* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
+vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
 
 function gespeichert(): Record<string, unknown> | null {
   const roh = localStorage.getItem(LS_SCHLUESSEL);

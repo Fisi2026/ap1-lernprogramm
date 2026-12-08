@@ -5,7 +5,7 @@
       den Drift-Waechter "fragen.js == pool-Build" (beide entfielen mit N29 Teil 2).
    Die Gegenprobe (gleiche Menge, gleiche IDs) laeuft als eigener Test, nicht hier.
    ============================================================================ */
-import type { Frage, Gebiet } from "./typen";
+import type { Frage } from "./typen";
 import { FRAGETYPEN, GEBIETE } from "./typen";
 
 import { setzeFaelle } from "./faelle";
@@ -107,13 +107,4 @@ export function nochmalPool(): void {
 
 export function frageMitId(id: string): Frage | undefined {
   return nachId.get(id);
-}
-
-/** Zaehlung je Gebiet — die Grundlage der Fuellstaende im Reiterband. */
-export function bestandJeGebiet(): Record<Gebiet, number> {
-  /* N38 Q1: BEGRUENDET STEHEN GELASSEN – `GEBIETE` traegt jedes Gebiet genau einmal; TS kann die
-     Vollstaendigkeit eines aus einer Liste gebauten Objekts nicht sehen. */
-  const z = Object.fromEntries(GEBIETE.map((g) => [g.id, 0])) as Record<Gebiet, number>;
-  for (const f of FRAGEN) z[f.gebiet]++;
-  return z;
 }

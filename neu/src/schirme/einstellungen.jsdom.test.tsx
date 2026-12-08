@@ -4,11 +4,13 @@
    ⛔ Geprueft wird BEIDES: dass die Eingabe im Lernstand landet, UND dass sie
       dort wirkt, wo sie gelesen wird — im Kopf und in der Ziehung. Ein Feld,
       das speichert und sonst nichts bewirkt, waere Zierde. */
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, cleanup, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "@/App";
 import { LS_SCHLUESSEL } from "@/kern/stand";
+/* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
+vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
 
 beforeEach(() => { localStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben");  /* N22: ohne Adresse öffnet die App die Startseite */ });
 
@@ -90,6 +92,9 @@ describe("Prüfungsteil", () => {
     await nachEinstellungen(nutzer);
     await nutzer.click(screen.getByRole("radio", { name: /Nur AP2/ }));
     await nutzer.click(screen.getByRole("button", { name: "Üben" }));
+    /* E1: „Üben“ öffnet den Einstieg, vorbelegt mit der Einstellung (Vorgabe des Dialogs). */
+    expect(screen.getByRole("button", { name: "AP2" }).getAttribute("aria-pressed")).toBe("true");
+    await nutzer.click(document.querySelector<HTMLElement>('[data-teil="start"]')!);
 
     /* Nach dem Wechsel wird neu gezogen — und zwar nur noch AP2. */
     const gesehen: string[] = [];

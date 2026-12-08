@@ -2,6 +2,55 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
+   "id": "A115",
+   "titel": "Meldungen 24–26 nach Live-Beleg v2.14.22 auf „erledigt“ (`wrangler d1 execute … UPDATE` erst nach Nutzer-OK oder über #meldungen)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 386"
+  },
+  {
+   "id": "A114",
+   "titel": "Nr. 23 Kreuztabelle M07-412 kompakter (Nutzer-Entscheid)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 386"
+  },
+  {
+   "id": "A113",
+   "titel": "Anzeige „Fehler-Deck fällig“ nach Auswahl zählen? (heute 120 statt 22 bei Wirtschaft – Nutzer-Entscheid)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 386"
+  },
+  {
+   "id": "A112",
+   "titel": "E3 Deck auf Wissenspunkte (Opus-Plan, Sonnet-Bau; Auswahlfilter `uebenUndAuswahl` auch für Geschwister-Fragen) – Modell nächste Etappe: Opus",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 386"
+  },
+  {
+   "id": "A111",
+   "titel": "E4 Wissenspunkte ausrollen (M06 zuerst)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 386"
+  },
+  {
+   "id": "A110",
+   "titel": "Sitzung „Live-Meldungen (D1) sichten“ `local_4eaa6134…` archivieren (Zweck erfüllt)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 386"
+  },
+  {
+   "id": "A109",
+   "titel": "Teilfilter Rest: Fehler-Deck „Kommt später“ zeigt nicht ziehbare Karten; `startseite.ts` poolZahlen auf `imTeil`",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 386"
+  },
+  {
    "id": "A108",
    "titel": "A100 Rest: rechnerweite Sperre für den vollen check.sh; Worktree-Einrichtung mit Junctions in `regeln/git.md`; Hauptbaum-Laufzeit im Leerlauf messen",
    "status": "offen",
@@ -11,9 +60,9 @@
   {
    "id": "A107",
    "titel": "Teilfilter Rest (pruefer gering): Fehler-Deck „Kommt später“ zeigt nicht ziehbare Karten; `startseite.ts` poolZahlen auf `imTeil`; fällige Fehler-Deck-Karten in Üben ohne Gebiet/`wirtschaftNur`-Filter (`ziehen.ts` 141–144, beim Gebiet schon vorher so)",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 385"
+   "beleg": "BUILD_LOG 386 (Fehler-Deck-Filter `uebenUndAuswahl`, Release v2.14.22; Rest als A109)"
   },
   {
    "id": "A106",
@@ -25,9 +74,9 @@
   {
    "id": "A105",
    "titel": "BUILD_LOG nach Release v2.14.21 rotieren",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 385"
+   "beleg": "BUILD_LOG 386 (Einträge 378–385 im Archiv)"
   },
   {
    "id": "A102",

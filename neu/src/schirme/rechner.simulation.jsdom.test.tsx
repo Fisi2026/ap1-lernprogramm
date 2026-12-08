@@ -14,6 +14,8 @@ import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "@/App";
 import { FRAGEN } from "@/daten/laden";
+/* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
+vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
 
 const RECHEN = FRAGEN.find((f) => f.typ === "rechenassistent")!;
 /* Der Text ist instanziiert ({dauerA} → Zahl): verglichen wird der feste Anfang. */
