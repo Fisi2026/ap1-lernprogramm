@@ -102,3 +102,25 @@ describe("Randfaelle", () => {
     expect(s.fehlerDeck["M05-101"]).toBeUndefined();
   });
 });
+
+describe("A120: zwei Punkt-Karten dienen einander als Gegenstueck", () => {
+  it("M05-123 fuer M05-604 richtig → 604 sicher; danach 604 fuer 123 richtig → 123 sicher", () => {
+    const zwei: Lernstand = { ...leererStand(), fehlerDeck: {
+      "M05-604": { streak: 0, due: JETZT - 1 }, "M05-123": { streak: 0, due: JETZT - 1 } } };
+    /* 123 (mehrfach kern, 2 Typpunkte) als Gegenstueck fuer 604 (freitext, Ziel max(2, 2) = 2) */
+    let s = verbuche(zwei, f("M05-123"), true, fuer("M05-604"));
+    expect(s.fehlerDeck["M05-604"]).toBeUndefined();
+    /* die eigene Karte von 123 wird wie ein Original gebucht: Rhythmus weiter, kein Austritt */
+    expect(s.fehlerDeck["M05-123"]).toMatchObject({ streak: 1, due: JETZT + 3 * TAG_MS });
+    s = verbuche(s, f("M05-604"), true, fuer("M05-123"));
+    expect(s.fehlerDeck).toEqual({});
+  });
+
+  it("falsch: die Karte geht auf 0 zurueck, die eigene Karte der Frage ebenfalls", () => {
+    const zwei: Lernstand = { ...leererStand(), fehlerDeck: {
+      "M05-604": { streak: 0, due: JETZT - 1, gut: 0, gez: [] }, "M05-123": { streak: 2, due: JETZT - 1 } } };
+    const s = verbuche(zwei, f("M05-123"), false, fuer("M05-604"));
+    expect(s.fehlerDeck["M05-604"]).toMatchObject({ streak: 0, gut: 0, gez: [] });
+    expect(s.fehlerDeck["M05-123"]).toMatchObject({ streak: 0 });
+  });
+});

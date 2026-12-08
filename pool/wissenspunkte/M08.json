@@ -1,0 +1,131 @@
+{
+  "modul": "M08",
+  "stand": "2026-12-08",
+  "punkte": [
+    {
+      "id": "M08-kuendigung-ausbildung",
+      "titel": "Probezeit und Kündigung im Ausbildungsverhältnis",
+      "inhalt": "Probezeit 1 bis 4 Monate, in ihr beidseitig jederzeit ohne Frist und ohne Grund kündbar; danach kündigt der Betrieb nur fristlos aus wichtigem Grund (in der Regel nach Abmahnung), der Auszubildende auch mit 4 Wochen Frist bei Aufgabe oder Wechsel der Berufsausbildung; immer schriftlich, nach der Probezeit mit Angabe der Gründe (§§ 20, 22 BBiG)."
+    },
+    {
+      "id": "M08-ausbildungsvertrag",
+      "titel": "Ausbildungsvertrag: Textform und Mindestinhalt",
+      "inhalt": "Der wesentliche Inhalt ist vor Beginn der Ausbildung in Textform festzuhalten (§ 11 BBiG): u. a. Ziel und Gliederung, Beginn und Dauer, Probezeit, tägliche Ausbildungszeit, Vergütung, Urlaub und Kündigungsvoraussetzungen."
+    },
+    {
+      "id": "M08-duales-system",
+      "titel": "Duales System und gestreckte Abschlussprüfung",
+      "inhalt": "Betrieb (praktische Ausbildung), Berufsschule (Theorie) und Kammer (Überwachung, Eintragung, Prüfung) teilen sich die Ausbildung; bei der gestreckten Abschlussprüfung zählt AP1 mit 20 % und AP2 mit 80 %."
+    },
+    {
+      "id": "M08-freistellung-arbeitszeit",
+      "titel": "Berufsschule, Freistellung und Überstunden",
+      "inhalt": "Der Betrieb stellt für Berufsschule und Prüfungen frei, die Berufsschulzeit wird auf die Arbeitszeit angerechnet (§ 15 BBiG); Überstunden sind nur ausnahmsweise zulässig und werden vergütet oder durch Freizeit ausgeglichen (§ 17 BBiG)."
+    },
+    {
+      "id": "M08-pflichten-azubi",
+      "titel": "Pflichten des Auszubildenden",
+      "inhalt": "Lernpflicht, Weisungen befolgen, Berufsschule besuchen, Betriebsordnung und Schweigepflicht einhalten, Ausbildungsnachweis (Berichtsheft) führen (§ 13 BBiG); Abgrenzung zu den Pflichten des Betriebs."
+    },
+    {
+      "id": "M08-pflichten-ausbildender",
+      "titel": "Pflichten des Ausbildenden",
+      "inhalt": "Ausbilden mit Ausbilder und kostenlosen Ausbildungsmitteln, freistellen, Vergütung zahlen, Zeugnis ausstellen (§§ 14–17 BBiG); nur Aufgaben übertragen, die dem Ausbildungszweck dienen – ausbildungsfremde Tätigkeiten sind unzulässig."
+    },
+    {
+      "id": "M08-arbeitsschutz",
+      "titel": "Arbeitsschutz und Unterweisung",
+      "inhalt": "Verantwortlich ist der Arbeitgeber (Gefährdungsbeurteilung, Schutzmaßnahmen, PSA, Unterweisung vor Aufnahme der Tätigkeit und regelmäßig wiederholt); Beschäftigte befolgen Schutzvorschriften, benutzen PSA und melden Gefahren."
+    },
+    {
+      "id": "M08-arbeitszeit-urlaub",
+      "titel": "Arbeitszeit, Jugendarbeitsschutz und Urlaub",
+      "inhalt": "Grenzen der Arbeitszeit nach ArbZG und JArbSchG (u. a. Höchstarbeitszeit, Pausen, Ruhezeit) und Urlaubsanspruch nach BUrlG bzw. JArbSchG."
+    },
+    {
+      "id": "M08-jav",
+      "titel": "Jugend- und Auszubildendenvertretung",
+      "inhalt": "JAV ab mindestens 5 Jugendlichen unter 18 oder Auszubildenden (jeden Alters, seit 2021) in einem Betrieb mit Betriebsrat; Wahl, Amtszeit, Aufgaben und ihr Verhältnis zum Betriebsrat, der die Interessen gegenüber dem Arbeitgeber vertritt."
+    },
+    {
+      "id": "M08-betriebsrat-beteiligung",
+      "titel": "Beteiligungsrechte des Betriebsrats",
+      "inhalt": "Drei Stärkestufen: echte Mitbestimmung in sozialen Angelegenheiten (z. B. Beginn und Ende der täglichen Arbeitszeit, § 87 BetrVG), Anhörung vor jeder Kündigung (§ 102 BetrVG), Information und Beratung bei wirtschaftlichen Angelegenheiten – Maßnahmen am Fall der richtigen Stufe zuordnen."
+    },
+    {
+      "id": "M08-tarifvertrag",
+      "titel": "Tarifautonomie und Tarifvertrag",
+      "inhalt": "Gewerkschaft und Arbeitgeberverband oder einzelner Arbeitgeber schließen Tarifverträge ohne staatliche Einmischung (Tarifautonomie); Arten (Mantel-, Entgelttarifvertrag) und typische Inhalte; während der Laufzeit gilt die Friedenspflicht."
+    },
+    {
+      "id": "M08-tarifbindung",
+      "titel": "Tarifbindung und Günstigkeitsprinzip",
+      "inhalt": "Unmittelbar gilt der Tarifvertrag nur, wenn beide Seiten tarifgebunden sind oder er allgemeinverbindlich ist; Abweichungen im Arbeitsvertrag sind nur zugunsten der Beschäftigten zulässig."
+    },
+    {
+      "id": "M08-kuendigung-arbeitsverhaeltnis",
+      "titel": "Beendigung und Kündigung des Arbeitsverhältnisses",
+      "inhalt": "Arten der Beendigung (Kündigung, Aufhebungsvertrag, Befristung); ordentliche Kündigung mit Grundfrist 4 Wochen zum 15. oder Monatsende (§ 622 BGB); außerordentliche Kündigung aus wichtigem Grund binnen 2 Wochen ab Kenntnis (§ 626 BGB)."
+    },
+    {
+      "id": "M08-personengesellschaften",
+      "titel": "OHG und KG",
+      "inhalt": "OHG-Gesellschafter haften unbeschränkt, persönlich und gesamtschuldnerisch; in der KG haftet der Komplementär unbeschränkt, der Kommanditist nur bis zur Höhe seiner Einlage."
+    },
+    {
+      "id": "M08-kapitalgesellschaften",
+      "titel": "GmbH, UG und AG",
+      "inhalt": "Kapitalgesellschaften haften nur mit dem Gesellschaftsvermögen; Mindestkapital GmbH 25.000 EUR, UG ab 1 EUR mit Rücklagenpflicht, AG 50.000 EUR Grundkapital; Kapitalerhöhung der AG durch Ausgabe neuer Aktien."
+    },
+    {
+      "id": "M08-rechtsformen-vergleich",
+      "titel": "Rechtsformen im Vergleich und Rechtsformwahl",
+      "inhalt": "Rechtsformen nach Haftung, Mindestkapital, Gewinnverteilung und Publizität vergleichen und je nach Zahl der Gründer und gewünschter Haftungsbeschränkung die passende wählen."
+    },
+    {
+      "id": "M08-istkaufmann",
+      "titel": "Istkaufmann und kaufmännischer Geschäftsbetrieb",
+      "inhalt": "Wer ein Handelsgewerbe betreibt, ist Kaufmann (§ 1 HGB); ob ein in kaufmännischer Weise eingerichteter Geschäftsbetrieb nötig ist, entscheidet eine Gesamtbetrachtung (Umsatz, Beschäftigte, Geschäftsvorfälle, Kapital)."
+    },
+    {
+      "id": "M08-kaufmannsarten",
+      "titel": "Kaufmannsarten: Ist-, Kann- und Formkaufmann",
+      "inhalt": "Istkaufmann kraft Gewerbe (Eintragung deklaratorisch), Kannkaufmann (Kleingewerbe, Land- und Forstwirtschaft) erst durch Eintragung (konstitutiv), Formkaufmann kraft Rechtsform (§ 6 HGB)."
+    },
+    {
+      "id": "M08-firma",
+      "titel": "Firma und Firmengrundsätze",
+      "inhalt": "Die Firma ist der Handelsname des Kaufmanns (§ 17 HGB), kein Haftungsschild; Firmenarten (Personen-, Sach-, Fantasie-, gemischte Firma), Grundsätze wie Firmenwahrheit, -klarheit und -ausschließlichkeit und der Rechtsformzusatz (§ 19 HGB)."
+    },
+    {
+      "id": "M08-handelsregister",
+      "titel": "Handelsregister und Registerauszug",
+      "inhalt": "Öffentliches Verzeichnis beim Amtsgericht; Abteilung A (HRA) für e.K., OHG und KG, Abteilung B (HRB) für GmbH, UG und AG; aus dem Auszug Rechtsform und Vertretung (z. B. Einzel- oder Gesamtprokura) ablesen."
+    },
+    {
+      "id": "M08-fuehrungsstile",
+      "titel": "Führungsstile",
+      "inhalt": "Autoritärer, kooperativer und Laissez-faire-Führungsstil mit Merkmalen, Vor- und Nachteilen und der passenden Situation."
+    },
+    {
+      "id": "M08-fuehrungsmodelle",
+      "titel": "Verhaltensgitter, Will-Skill-Raster und Management-by-Techniken",
+      "inhalt": "Verhaltensgitter nach Blake und Mouton (Sach- und Menschenorientierung), Will-Skill-Raster für situatives Führen und Management-by-Techniken (z. B. by Objectives, by Exception, by Delegation) einordnen."
+    },
+    {
+      "id": "M08-aufgabenanalyse",
+      "titel": "Aufgabenanalyse und Aufgabensynthese",
+      "inhalt": "Die Aufgabenanalyse zerlegt eine Gesamtaufgabe in Teil- und Elementaraufgaben (Merkmale nach Kosiol), die Aufgabensynthese fasst sie zu Stellen und Abteilungen zusammen."
+    },
+    {
+      "id": "M08-anfrage-angebot",
+      "titel": "Anfrage und Angebot als Antrag",
+      "inhalt": "Die Anfrage ist unverbindlich; ein Angebot ist ein bindender Antrag, wenn es an eine bestimmte Person gerichtet, zugegangen und vollständig ist – Werbung und Katalog sind nur Aufforderung zur Angebotsabgabe."
+    },
+    {
+      "id": "M08-angebotsbindung",
+      "titel": "Bindefrist und Freizeichnung",
+      "inhalt": "Bindefristen (unter Anwesenden sofort, unter Abwesenden die übliche Antwortzeit, sonst die gesetzte Frist); Freizeichnungsklauseln wie „freibleibend“ oder „solange der Vorrat reicht“ heben die Bindung ganz oder teilweise auf."
+    }
+  ]
+}

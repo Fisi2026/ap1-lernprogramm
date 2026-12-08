@@ -15,20 +15,20 @@
    * `activate` raeumt NUR eigene alte Caches (`ap1-app-*`). */
 "use strict";
 
-var CACHE = "ap1-app-2.14.25-bc331af4";
+var CACHE = "ap1-app-2.14.26-c978920b";
 var VORSATZ = "ap1-app-";
 var DATEIEN = [
   "./",
   "apple-touch-icon-180.png",
-  "assets/Einstellungen-Rixq_Ktl.js",
-  "assets/Gantt-BsElLxC1.js",
-  "assets/Glossar-Bwxjj3Bz.js",
-  "assets/Meldungsliste-Dd0Xc6SC.js",
-  "assets/Netzplan-DZcgjODj.js",
-  "assets/RechenGenerator-9aDmpYRt.js",
-  "assets/Simulation-BxAlLCUB.js",
-  "assets/Spickzettel-DqJvOFNp.js",
-  "assets/accordion-oylCNeLt.js",
+  "assets/Einstellungen-D3BthoR3.js",
+  "assets/Gantt-CA_pn_rh.js",
+  "assets/Glossar-H0u5rlYE.js",
+  "assets/Meldungsliste-CAUtYimJ.js",
+  "assets/Netzplan-VHf4U0tD.js",
+  "assets/RechenGenerator-CUPiB5K9.js",
+  "assets/Simulation-B019mxx1.js",
+  "assets/Spickzettel-C_cihMcM.js",
+  "assets/accordion-BeOJ6TrN.js",
   "assets/da-Bw5NO1FR.js",
   "assets/dist--KlWTGLr.js",
   "assets/dist-14JP6Ohm.js",
@@ -37,13 +37,13 @@ var DATEIEN = [
   "assets/fragetypen-CVdkKeCo.js",
   "assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2",
   "assets/geist-latin-wght-normal-BgDaEnEv.woff2",
-  "assets/index-By_oRdIC.js",
+  "assets/index-CQhcOEZO.js",
   "assets/index-DVMBKpRP.css",
   "assets/input-IarGOL-0.js",
-  "assets/pooldaten-Bi03eYCI.js",
+  "assets/pooldaten-DjvGezzW.js",
   "assets/pruefe-CDyRw_2D.js",
   "assets/rolldown-runtime-hePW80VL.js",
-  "assets/search-BxURLEAN.js",
+  "assets/search-iwlbomKo.js",
   "icon-192.png",
   "icon-512.png",
   "index.html",

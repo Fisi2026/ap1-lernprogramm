@@ -82,13 +82,41 @@ describe("deckKandidat (E3 §4)", () => {
   });
 
   it("kein Gegenstueck → null: die Karte wartet, das Original kommt nie", () => {
-    const s = stand(["M05-705", ...KERN, "M05-003", "M05-951"]);
+    let s = stand(["M05-705"]);
+    for (const id of [...KERN, "M05-003", "M05-951"]) s = setzeGekonnt(s, id, HEUTE);
     const k = kontext(s);
     expect(deckKandidat(k, alle, "M05-705")).toBeNull();
     expect(faelligeAusDeck(k, alle)).not.toContain("M05-705");
-    /* fuenfter Zug = Fehler-Deck-Takt: alle Karten warten (jede hat nur Punkt-Geschwister im Deck) → Regelfall */
+    /* fuenfter Zug = Fehler-Deck-Takt: die einzige Karte wartet → Regelfall */
     const z = ziehe({ ...k, stand: { ...s, uebenZaehler: 4 } }, alle);
     expect(z.herkunft).toBe("deck");
+  });
+
+  it("A120: liegen alle Gegenstuecke selbst im Deck, dienen sie als Gegenstueck (keine Blockade)", () => {
+    /* vorher: jede Karte wartete auf die andere, fuer immer */
+    const k = kontext(stand(["M05-705", ...KERN, "M05-003", "M05-951"]));
+    expect(kandidaten(k, "M05-705")).toEqual(new Set(KERN));
+    expect(faelligeAusDeck(k, alle)).toContain("M05-705");
+  });
+
+  it("A120: freie Gegenstuecke gehen vor Deck-Karten", () => {
+    const k = kontext(stand(["M05-705", "M05-011", "M05-101", "M05-112"]));
+    expect(kandidaten(k, "M05-705")).toEqual(new Set(["M05-122"]));
+  });
+
+  it("A120: Thema QM-Prozesse, M05-123 + M05-604 im Deck – beide ziehen einander statt zu warten", () => {
+    const s = stand(["M05-123", "M05-604"], { themen: ["M05|QM-Prozesse"] });
+    const passt = (f: Frage) => uebenUndAuswahl(s, f);
+    const k = kontext(s);
+    expect(kandidaten(k, "M05-604", passt)).toEqual(new Set(["M05-123"]));
+    expect(kandidaten(k, "M05-123", passt)).toEqual(new Set(["M05-604"]));
+    expect(faelligeAusDeck(k, passt).sort()).toEqual(["M05-123", "M05-604"]);
+    /* Gegenprobe: ohne Auswahl kommen freie Gegenstuecke aus anderen Themen – `passt` filtert also wirklich */
+    expect([...kandidaten(k, "M05-604")].every((id) => id !== "M05-123")).toBe(true);
+    /* der Fehler-Deck-Takt (5. Zug) liefert das Gegenstueck mit `fuer` statt in den Regelfall zu fallen */
+    const z = ziehe({ ...k, stand: { ...s, uebenZaehler: 4 }, rng: rngAus(5) }, passt);
+    expect(z.herkunft).toBe("fehlerdeck");
+    expect([z.id, z.fuer].sort()).toEqual(["M05-123", "M05-604"]);
   });
 
   it("Fragen ohne Punkt und Ziehungen ohne punktDeck: unveraendert das Original", () => {
