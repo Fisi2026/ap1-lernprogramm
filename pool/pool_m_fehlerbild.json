@@ -233,7 +233,11 @@
     ],
     "erklaerungKurz": "/displaydns zeigt den DNS-Cache nur an, löscht ihn aber nicht. Zum Leeren des Caches dient /flushdns (Schritt 4).",
     "erklaerungLang": "Die Option 'ipconfig /displaydns' listet lediglich den Inhalt des lokalen DNS-Resolver-Caches auf, verändert oder löscht ihn aber nicht. Da das Skript den DNS-Cache leeren soll, ist an dieser Stelle 'ipconfig /flushdns' erforderlich – genau das steht als Schritt 4 schon im Skript. Die übrigen Schritte sind für ihren jeweiligen Zweck korrekt: /release gibt die aktuelle IP-Konfiguration frei, /renew fordert eine neue Adresse per DHCP an und /flushdns leert den DNS-Cache.",
-    "verweis": "Modul 04, Abschnitt 4.5: Konsolenbefehle für Netzwerk-Diagnose"
+    "verweis": "Modul 04, Abschnitt 4.5: Konsolenbefehle für Netzwerk-Diagnose",
+    "wissenspunkt": {
+      "id": "M04-netzbefehle",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M04-998",
@@ -286,7 +290,11 @@
     ],
     "erklaerungKurz": "Schritt 4 soll die Internet-Erreichbarkeit testen, pingt aber erneut das private Standardgateway 192.168.10.1 statt eine öffentliche Adresse.",
     "erklaerungLang": "Bei der systematischen Fehlersuche wird üblicherweise von innen nach außen getestet: zuerst der eigene TCP/IP-Stack (127.0.0.1), dann die eigene Adresse, danach das Standardgateway und zuletzt ein Ziel außerhalb des lokalen Netzes, um die Internetanbindung zu prüfen. Schritt 4 verwendet jedoch erneut 192.168.10.1 – dieselbe private Gateway-Adresse aus Schritt 3 – und kann daher keine Aussage über die tatsächliche Internetverbindung treffen. Korrekt wäre eine öffentliche Adresse, z. B. 8.8.8.8 oder ein bekannter Internet-Host. Die Schritte 1 bis 3 sind für ihren jeweiligen Zweck korrekt gewählt.",
-    "verweis": "Modul 04, Abschnitt 4.5: Strukturierte Netzwerk-Fehlersuche"
+    "verweis": "Modul 04, Abschnitt 4.5: Strukturierte Netzwerk-Fehlersuche",
+    "wissenspunkt": {
+      "id": "M04-fehlersuche-vorgehen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M04-999",
@@ -339,7 +347,11 @@
     ],
     "erklaerungKurz": "Das Gateway im route-Befehl (192.168.30.254) liegt nicht im lokalen Netz 192.168.10.0/24 und stimmt nicht mit der genannten Router-Schnittstelle 192.168.10.254 überein.",
     "erklaerungLang": "Bei einer statischen Route muss das angegebene Gateway direkt vom lokalen Rechner aus erreichbar sein, also im eigenen Subnetz liegen – hier 192.168.10.0/24. Der Befehl 'route add 192.168.20.0 mask 255.255.255.0 192.168.30.254' trägt jedoch 192.168.30.254 als Gateway ein, eine Adresse aus einem dritten, nicht existierenden bzw. nicht dokumentierten Netz. Das Paket kann so nicht zugestellt werden, die Route bleibt unbrauchbar. Korrekt wäre die dokumentierte Router-Schnittstelle im Verwaltungsnetz, also 192.168.10.254: 'route add 192.168.20.0 mask 255.255.255.0 192.168.10.254'. Lokales Netz, Zielnetz und Router-Schnittstelle sind wie angegeben korrekt.",
-    "verweis": "Modul 04, Abschnitt 4.5 – Netzwerk-Diagnostik und Konsolenbefehle"
+    "verweis": "Modul 04, Abschnitt 4.5 – Netzwerk-Diagnostik und Konsolenbefehle",
+    "wissenspunkt": {
+      "id": "M04-netzbefehle",
+      "naehe": "rand"
+    }
   },
   {
     "id": "M06-970",

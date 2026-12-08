@@ -38,7 +38,11 @@
       "Richtig: Erst reproduzieren und dokumentieren, dann gezielt beheben.",
       "Ohne reproduzierten Fehler änderst du ins Blaue und riskierst neue Fehler.",
       "Ein Rollback verschleiert die Ursache – der Fehler bleibt ungeklärt."
-    ]
+    ],
+    "wissenspunkt": {
+      "id": "M04-fehlersuche-vorgehen",
+      "naehe": "rand"
+    }
   },
   {
     "id": "M04-924",
@@ -79,7 +83,11 @@
       "Richtig: ipconfig /all zeigt IP, Maske, Gateway und DNS des Rechners.",
       "Falsch: netstat zeigt Verbindungen, nicht die IP-Konfiguration des PCs.",
       "Falsch: tracert zeigt den Weg zum Ziel, nicht die lokale IP-Konfiguration."
-    ]
+    ],
+    "wissenspunkt": {
+      "id": "M04-fehlersuche-vorgehen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M06-944",

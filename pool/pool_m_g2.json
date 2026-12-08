@@ -146,7 +146,11 @@
     ],
     "erklaerungKurz": "IPv6 verwendet 128 Bit statt der 32 Bit von IPv4. Geschrieben wird die Adresse als acht Blöcke zu je 16 Bit, dargestellt durch vier Hexadezimalziffern und getrennt durch Doppelpunkte, zum Beispiel 2001:0db8:85a3:0000:0000:8a2e:0370:7334.",
     "erklaerungLang": "IPv6 wurde entworfen, weil die 32 Bit von IPv4 nur rund 4,3 Milliarden Adressen ergeben – zu wenig für die Zahl der Geräte.\n• Länge: 128 Bit. Das sind 2 hoch 128 mögliche Adressen, also etwa 340 Sextillionen – praktisch unerschöpflich.\n• Notation: acht Gruppen zu je 16 Bit, jede Gruppe als vier Hexadezimalziffern, getrennt durch Doppelpunkte. Beispiel: 2001:0db8:85a3:0000:0000:8a2e:0370:7334.\n• Hexadezimal statt dezimal, weil 128 Bit in Dezimalschreibweise unlesbar lang würden – vier Hexziffern entsprechen genau 16 Bit.\n• Zur Abgrenzung von IPv4: vier durch Punkte getrennte Dezimalzahlen von 0 bis 255 sind IPv4 mit 32 Bit. Wer Punkte sieht, sieht IPv4; wer Doppelpunkte sieht, sieht IPv6.\nMerke: 128 Bit, acht Gruppen, Hexadezimal, Doppelpunkte – vier Merkmale, die zusammen immer IPv6 bedeuten.",
-    "verweis": "Modul 04, Abschnitt 4.1: Praxisbeispiel IPv6-Konfiguration"
+    "verweis": "Modul 04, Abschnitt 4.1: Praxisbeispiel IPv6-Konfiguration",
+    "wissenspunkt": {
+      "id": "M04-ipv6",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M04-926",
@@ -184,7 +188,11 @@
     ],
     "erklaerungKurz": "Ein /64-Präfix trennt Netzanteil und Interface-ID sauber in zwei Hälften. fe80::/10 kennzeichnet Link-Local-Adressen, die nicht geroutet werden. Zur Verkürzung dürfen führende Nullen einer Gruppe entfallen; :: ersetzt zusammenhängende Nullgruppen und ist genau einmal erlaubt, weil die Adresse sonst nicht mehr eindeutig rekonstruierbar wäre. Einen Broadcast gibt es in IPv6 nicht mehr – dafür sorgt Multicast.",
     "erklaerungLang": "Die vier richtigen Aussagen beschreiben Aufbau und Schreibweise, die fünfte behauptet ein Verfahren, das IPv6 abgeschafft hat.\n• /64 für Endgeräte-Subnetze: Die obere Hälfte ist Netzanteil, die untere die Interface-ID. Diese saubere Halbierung ist Voraussetzung für die zustandslose Autokonfiguration (SLAAC).\n• fe80::/10 sind Link-Local-Adressen. Jedes IPv6-Interface hat eine, sie werden von keinem Router weitergeleitet und dienen der Kommunikation im selben Segment, etwa für Neighbor Discovery.\n• Führende Nullen einer Gruppe dürfen entfallen: 0db8 wird db8, 0000 wird 0.\n• Das Kürzel :: ersetzt eine zusammenhängende Folge von Nullgruppen und ist genau EINMAL erlaubt. Käme es zweimal vor, wäre nicht mehr berechenbar, wie viele Nullgruppen auf welche Stelle fallen – die Adresse würde mehrdeutig.\n• Broadcast gibt es in IPv6 nicht mehr. Seine Aufgaben übernimmt Multicast, etwa ff02::1 für alle Knoten im Segment – gezielter und ohne alle Geräte zu belasten.\nMerke: IPv6 kennt Unicast, Multicast und Anycast – aber keinen Broadcast.",
-    "verweis": "Modul 04, Abschnitt 4.1: Praxisbeispiel IPv6-Konfiguration"
+    "verweis": "Modul 04, Abschnitt 4.1: Praxisbeispiel IPv6-Konfiguration",
+    "wissenspunkt": {
+      "id": "M04-ipv6",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M04-927",
@@ -222,7 +230,11 @@
     ],
     "erklaerungKurz": "IPv6 nutzt 128 Bit. Das Doppel-Doppelpunkt-Kürzel :: steht für eine Folge von Nullgruppen und ist pro Adresse höchstens einmal zulässig: Käme es zweimal vor, ließe sich nicht mehr eindeutig berechnen, wie viele Nullgruppen auf welche Stelle entfallen.",
     "erklaerungLang": "Beide Lücken prüfen genau die zwei Angaben, die man zu IPv6 auswendig können muss.\n• 128 Bit ist die Adresslänge – der Vergleichswert für IPv4 ist 32 Bit. 64 Bit ist nur die Hälfte einer IPv6-Adresse (der übliche Präfix eines Endgeräte-Subnetzes), 256 Bit gibt es nicht.\n• Das Kürzel :: ist höchstens EINMAL zulässig. Der Grund ist Eindeutigkeit: Aus 2001:db8::1 lässt sich rekonstruieren, dass fünf Nullgruppen fehlen. Bei 2001::db8::1 wäre unbestimmt, wie sich die fehlenden Gruppen auf die zwei Stellen verteilen.\n• Es ist ausdrücklich HÖCHSTENS einmal, nicht genau einmal: Eine vollständig ausgeschriebene Adresse ohne :: ist gültig.\n• Die Position ist frei – am Anfang (::1 für Loopback), in der Mitte oder am Ende (2001:db8::).\nMerke: 128 Bit lang, und der Doppel-Doppelpunkt genau deshalb nur einmal, weil die Adresse sonst mehrdeutig würde.",
-    "verweis": "Modul 04, Abschnitt 4.1: Praxisbeispiel IPv6-Konfiguration"
+    "verweis": "Modul 04, Abschnitt 4.1: Praxisbeispiel IPv6-Konfiguration",
+    "wissenspunkt": {
+      "id": "M04-ipv6",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-903",
