@@ -129,6 +129,10 @@ Prüfungsaufgabe dazu.
 und Schadensersatz sind erst möglich, wenn die Nachfrist fruchtlos verstrichen ist. Wer sofort
 zurücktritt, verliert vor Gericht.
 
+⚠️ **Rücktritt nur bei erheblichem Mangel** (§ 323 Abs. 5 BGB): Bei einem geringfügigen Mangel ist der
+Rücktritt ausgeschlossen, Minderung und Schadensersatz bleiben. **Schadensersatz setzt Verschulden
+voraus** (§ 280 Abs. 1 BGB) – Nacherfüllung, Minderung und Rücktritt nicht.
+
 ### Übersichtstabelle aller Vertragsarten
 
 | Vertragsart | Leistungsgegenstand | IT-Beispiel | Gewährleistung |

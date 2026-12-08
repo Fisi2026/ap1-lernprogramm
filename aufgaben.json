@@ -2,18 +2,39 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
-   "id": "A118",
-   "titel": "E4 weiter mit M07: Punkte schneiden, Prüfregel 5, Gegenstücke (Opus-Schnitt, Sonnet-Bau)",
+   "id": "A124",
+   "titel": "E4 M08: Punkte schneiden, Prüfregel 5, Gegenstücke – läuft in Sitzung `e4-m08` (local_46dd5ade), Basis M07-Commits 0c4650c+5156579; danach übernehmen",
    "status": "offen",
    "wer": "chat",
-   "beleg": "BUILD_LOG 389"
+   "beleg": "BUILD_LOG 390"
+  },
+  {
+   "id": "A122",
+   "titel": "M07 Umhängungen aus pruefer (BUILD_LOG 390): M07-603 und M07-113 vertauscht, M07-770 nach `servicevertrag-inhalt` – Probe ergab BEFUND 5, also ~10 Gegenstücke mit",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 390, Notiz e4_m07_fertig.md"
+  },
+  {
+   "id": "A123",
+   "titel": "Kreuztabelle M07-412 Mindestbreite 707 px: bei 768 px Spalte 4 nur per Scrollen sichtbar – Nutzer-Entscheid, ob schmaler (Handy zurückgestellt)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 390 (A119)"
+  },
+  {
+   "id": "A118",
+   "titel": "E4 weiter mit M07: Punkte schneiden, Prüfregel 5, Gegenstücke (Opus-Schnitt, Sonnet-Bau)",
+   "status": "erledigt",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 390 (Release v2.14.25, 29 Punkte, M07-230..236)"
   },
   {
    "id": "A119",
    "titel": "Meldung 23 bei 768 px/Handy und in Üben messen (1280/1024 live belegt, BUILD_LOG 389)",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 389"
+   "beleg": "BUILD_LOG 390 (768/375 px: Seite ok, Kreuztabelle 707 px scrollt in der Hülle)"
   },
   {
    "id": "A120",
@@ -25,9 +46,9 @@
   {
    "id": "A121",
    "titel": "Sicherung `_to_delete/helfer/sicherung_2026-12-08/` sichten (Postfach PR 2, Leitung 13), danach alte Worktrees aufräumen",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 389"
+   "beleg": "BUILD_LOG 390 (nichts Ungesichertes, 8 Worktrees entfernt)"
   },
   {
    "id": "A116",

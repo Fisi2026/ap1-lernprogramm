@@ -1,4 +1,4 @@
-import{r as e}from"./rolldown-runtime-hePW80VL.js";import{d as t,n,v as r}from"./input-IarGOL-0.js";import{i,n as a,r as o,t as s}from"./accordion-BRyU6ThH.js";import{t as c}from"./search-BM5kBt2C.js";import{F as l,I as u,L as d,M as f,N as p,P as m,R as h,j as g,z as _}from"./index-C3xaaAaw.js";var v=e(r(),1),y=`# AP1-Spickzettel – Die wichtigsten Fakten, Formeln und Merksätze
+import{r as e}from"./rolldown-runtime-hePW80VL.js";import{d as t,n,v as r}from"./input-IarGOL-0.js";import{i,n as a,r as o,t as s}from"./accordion-oylCNeLt.js";import{t as c}from"./search-BxURLEAN.js";import{F as l,I as u,L as d,M as f,N as p,P as m,R as h,j as g,z as _}from"./index-By_oRdIC.js";var v=e(r(),1),y=`# AP1-Spickzettel – Die wichtigsten Fakten, Formeln und Merksätze
 
 Kompakte Gesamtzusammenfassung aller Module. Prüfung: „Einrichten eines IT-gestützten Arbeitsplatzes", 90 Minuten, 4 ungebundene Aufgaben, 100 Punkte, 20 % der Gesamtprüfung. **Nicht in AP1:** SQL, RAID, Normalformen, Struktogramm/PAP, WiSo als eigener Bereich.
 

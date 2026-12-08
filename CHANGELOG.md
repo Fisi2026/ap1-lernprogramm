@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.14.25
+
+- Wissenspunkte jetzt auch für Modul 07 (Leistungserbringung und Auftragsabschluss): 29 Punkte an allen M07-Fragen. Das Fehler-Deck wiederholt dort eine falsche Antwort mit einer anderen Frage zum selben Punkt.
+- Sieben neue Fragen in M07 (M07-230 bis M07-236), damit jeder Punkt im eigenen Thema wiederholt werden kann.
+- Lehrtext Modul 07 ergänzt: Rücktritt nur bei erheblichem Mangel; Schadensersatz setzt Verschulden voraus.
+
 ## v2.14.24
 
 - Wissenspunkte jetzt auch für Modul 06 (IT-Sicherheit und Datenschutz): 38 Punkte an allen M06-Fragen. Das Fehler-Deck wiederholt dort eine falsche Antwort mit einer anderen Frage zum selben Punkt.
