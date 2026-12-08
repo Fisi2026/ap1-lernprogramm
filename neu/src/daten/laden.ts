@@ -57,6 +57,34 @@ function lies(dateien: Record<string, { default: unknown }>): Frage[] {
 
 export let FRAGEN: readonly Frage[] = [];
 let nachId = new Map<string, Frage>();
+/* E3 (08.12.2026, PLAN_E3_DECK_WISSENSPUNKTE §2): Fragen je Wissenspunkt und die Titel der Punkte.
+   Beide gelten erst nach `ladePool()` (⛔ `modulebene.test.ts`: nichts auf Modulebene lesen). */
+let fragenJePunkt = new Map<string, Frage[]>();
+let titelJePunkt = new Map<string, string>();
+
+/** Liest die Punkt-Listen (`{modul, punkte: [{id, titel}]}`) – geprueft, nicht behauptet. */
+function liesPunkte(dateien: Record<string, { default: unknown }>): Map<string, string> {
+  const m = new Map<string, string>();
+  for (const mod of Object.values(dateien)) {
+    const roh = mod.default;
+    const punkte: unknown[] = istObjekt(roh) && Array.isArray(roh.punkte) ? roh.punkte : [];
+    for (const p of punkte) {
+      if (istObjekt(p) && typeof p.id === "string" && typeof p.titel === "string") m.set(p.id, p.titel);
+    }
+  }
+  return m;
+}
+
+function indexJePunkt(fragen: readonly Frage[]): Map<string, Frage[]> {
+  const m = new Map<string, Frage[]>();
+  for (const f of fragen) {
+    const p = f.wissenspunkt?.id;
+    if (!p) continue;
+    const liste = m.get(p);
+    if (liste) liste.push(f); else m.set(p, [f]);
+  }
+  return m;
+}
 let laeuft: Promise<void> | null = null;
 
 /** Laedt den Pool (einmal; weitere Aufrufe bekommen dasselbe Versprechen). */
@@ -64,6 +92,8 @@ export function ladePool(): Promise<void> {
   laeuft ??= import("./pooldaten").then((m) => {
     FRAGEN = lies(m.fragenDateien);
     nachId = new Map(FRAGEN.map((f) => [f.id, f]));
+    fragenJePunkt = indexJePunkt(FRAGEN);
+    titelJePunkt = liesPunkte(m.punktDateien);
     setzeFaelle(Object.values(m.faelleDateien)[0]?.default ?? []);
   }).catch((e: unknown) => { laeuft = null; throw e; });
   return laeuft;
@@ -107,4 +137,14 @@ export function nochmalPool(): void {
 
 export function frageMitId(id: string): Frage | undefined {
   return nachId.get(id);
+}
+
+/** E3: alle Fragen eines Wissenspunkts (leer vor `ladePool()` und fuer unbekannte Punkte). */
+export function nachPunkt(id: string): readonly Frage[] {
+  return fragenJePunkt.get(id) ?? [];
+}
+
+/** E3: der Titel eines Wissenspunkts aus `pool/wissenspunkte/*.json` – erst nach `ladePool()`. */
+export function punktTitel(id: string): string | undefined {
+  return titelJePunkt.get(id);
 }

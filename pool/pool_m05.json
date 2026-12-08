@@ -1195,6 +1195,151 @@
     "verweis": "Modul 05, Abschnitt 5.1 – Vollprüfung oder Stichprobe: die Stichprobe prüft den Prozess"
   },
   {
+    "id": "M05-122",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-05.01, T2-03.02 (Kennzahlen)"
+    },
+    "modul": "M05",
+    "wissenspunkt": {
+      "id": "M05-qm-grundbegriffe",
+      "naehe": "kern"
+    },
+    "thema": "QM-Prozesse",
+    "gebiet": "A3",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Die Hochwald Logistik GmbH hat im Service-Desk einen neuen Prozess für die Störungsannahme eingeführt. Ziel laut Prozessbeschreibung: Mindestens 65 % der Störungen werden beim ersten Kontakt gelöst. Welche Angabe belegt nach drei Monaten, dass der Prozess wirkt?",
+    "optionen": [
+      "Die Quote der beim ersten Kontakt gelösten Störungen liegt seit drei Monaten bei 71 %; vor der Einführung waren es 52 %.",
+      "Die neue Verfahrensanweisung ist von der Geschäftsleitung freigegeben und allen zwölf Mitarbeitenden ausgehändigt worden.",
+      "Alle Mitarbeitenden des Service-Desks haben die zweitägige Schulung zum neuen Prozess vollständig besucht und bestanden.",
+      "Seit der Einführung werden im Service-Desk 40 % mehr Tickets angelegt und vollständig im Ticketsystem dokumentiert als vorher."
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Freigabe und Verteilung zeigen, dass der Prozess festgelegt ist – nicht, ob er sein Ziel erreicht.",
+      "Die Schulung ist eine Maßnahme. Ob sie wirkt, zeigt erst der Vergleich der Kennzahl mit dem Ziel.",
+      "Mehr angelegte Tickets messen Menge und Dokumentation, nicht die Lösung beim ersten Kontakt."
+    ],
+    "erklaerungKurz": "Ob ein Prozess wirkt, zeigt eine messbare Kennzahl im Vergleich zum Ziel: 71 % Lösung beim ersten Kontakt gegen das Ziel von 65 %.",
+    "erklaerungLang": "Qualität heißt, festgelegte Anforderungen zu erfüllen – bei einem Prozess also: Er erreicht sein messbares Ziel.\n• Ziel der Störungsannahme sind mindestens 65 % Lösung beim ersten Kontakt; gemessen sind 71 %, das Ziel ist erreicht.\n• Freigegebene Verfahrensanweisung und besuchte Schulung sind Voraussetzungen: Sie zeigen, dass etwas getan wurde, nicht was es bewirkt.\n• Die Zahl angelegter Tickets misst Menge und Dokumentation, nicht das Prozessziel.\nMerke: Den Erfolg eines QM-Prozesses misst man an seiner Wirkung (Kennzahl gegen Ziel), nicht an den durchgeführten Maßnahmen.",
+    "verweis": "Modul 05, Abschnitt 5.2 – Qualitätsplanung: messbare Qualitätsziele"
+  },
+  {
+    "id": "M05-123",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-05.02, T2-03.02"
+    },
+    "modul": "M05",
+    "wissenspunkt": {
+      "id": "M05-kvp-anwenden",
+      "naehe": "kern"
+    },
+    "thema": "QM-Prozesse",
+    "gebiet": "A3",
+    "typ": "mehrfach",
+    "schwierigkeit": 3,
+    "frage": "Für den Prozess „Benutzerkonto anlegen“ gilt das Ziel: 95 % der neuen Konten sind am ersten Arbeitstag bereit. Die Messung nach einem Monat ergibt 80 %; häufigste Ursache sind fehlende Angaben im Antragsformular. Welche Schritte gehören jetzt zur Act-Phase des PDCA-Zyklus? (Mehrere Antworten richtig)",
+    "optionen": [
+      "Das Antragsformular um die häufig fehlenden Angaben ergänzen und es als neue verbindliche Vorlage festlegen",
+      "Den nächsten PDCA-Zyklus anstoßen, weil das Ziel von 95 % noch nicht erreicht ist",
+      "Den Anteil rechtzeitig bereitgestellter Konten erstmals erheben und mit dem Ziel von 95 % vergleichen",
+      "Den Zyklus jetzt abschließen, weil sich der Anteil gegenüber dem Vorjahr bereits deutlich und messbar verbessert hat",
+      "Vorschläge der Mitarbeitenden zum Formular ablehnen, weil KVP allein Aufgabe der QM-Leitung ist"
+    ],
+    "loesungIndizes": [
+      0,
+      1
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "Erheben und mit dem Ziel vergleichen ist die Check-Phase – mit der Messung von 80 % ist sie bereits erledigt.",
+      "Das Ziel von 95 % ist nicht erreicht; im KVP folgt auf Act ein neuer Plan, kein Abschluss.",
+      "KVP bezieht alle Beschäftigten ein; wer täglich Konten anlegt, kennt die Schwachstellen des Formulars."
+    ],
+    "erklaerungKurz": "Act heißt: aus dem Check (80 % statt 95 %) lernen – Ursache beheben, als Standard festlegen und den nächsten Zyklus anstoßen.",
+    "erklaerungLang": "Die Messung von 80 % gegen das Ziel von 95 % war der Check. In der Act-Phase werden daraus Konsequenzen gezogen.\n• Ursache beheben und standardisieren: Das ergänzte Antragsformular wird zur neuen verbindlichen Vorlage.\n• Neuer Zyklus: Das Ziel ist noch nicht erreicht, also beginnt der Kreislauf mit einem neuen Plan von vorn.\n• Den Anteil erheben und mit dem Ziel vergleichen gehört zum Check und ist bereits geschehen.\n• Ein Abschluss nach der ersten Verbesserung widerspricht dem KVP-Gedanken laufender kleiner Schritte.\n• Vorschläge der Mitarbeitenden abzulehnen widerspricht KVP: Er lebt davon, dass alle Beschäftigten mitwirken.\nMerke: Act = anpassen, standardisieren, neuen Zyklus anstoßen – KVP endet nicht nach einem Durchlauf.",
+    "verweis": "Modul 05, Abschnitt 5.2 – PDCA-Zyklus und KVP"
+  },
+  {
+    "id": "M05-124",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 3,
+      "grund": "ZPA 2024: T1-05.02, T2-03.02"
+    },
+    "modul": "M05",
+    "wissenspunkt": {
+      "id": "M05-kvp-anwenden",
+      "naehe": "kern"
+    },
+    "thema": "Testprotokoll",
+    "gebiet": "A3",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "In den Testprotokollen der letzten 20 eingerichteten Arbeitsplätze steht sechsmal „Netzlaufwerk nicht verbunden“. Das Team nimmt daraufhin den Prüfpunkt „Netzlaufwerke verbinden“ fest in die Einrichtungs-Checkliste auf. Zu welcher Phase des PDCA-Zyklus gehört diese Ergänzung?",
+    "optionen": [
+      "Act: Aus dem Befund der Testprotokolle wird eine Maßnahme abgeleitet und als neuer Standard in die Checkliste übernommen.",
+      "Check: Die Checkliste wird ergänzt, damit die nächste Messung im Testprotokoll vollständiger ausfällt als die vorherige.",
+      "Plan: Jede Änderung an einer Checkliste ist eine Planung und gehört deshalb immer an den Anfang des Zyklus, nie ans Ende.",
+      "Do: Die Ergänzung gehört zur laufenden Einrichtung der Arbeitsplätze und hat mit dem Ergebnis der Testprotokolle nichts zu tun."
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Check ist das Messen und Vergleichen – das haben die Testprotokolle mit sechs von 20 Fehlern geleistet. Die Reaktion darauf ist Act.",
+      "Die Ergänzung folgt aus einem Prüfergebnis und legt einen Standard fest; genau das ist Act. Erst der nächste Zyklus beginnt wieder mit Plan.",
+      "Die Ergänzung ist eine direkte Reaktion auf die sechs protokollierten Fehler, also keine bloße Durchführung."
+    ],
+    "erklaerungKurz": "Die Testprotokolle (6 von 20 Fehlern) sind der Check; die daraus abgeleitete, festgeschriebene Ergänzung der Checkliste ist Act.",
+    "erklaerungLang": "Testprotokolle liefern die Messwerte, aus denen der KVP seine nächsten Schritte ableitet.\n• Check: Die Protokolle zeigen sechs von 20 Arbeitsplätzen mit nicht verbundenem Netzlaufwerk.\n• Act: Das Team reagiert, ergänzt die Checkliste um den fehlenden Prüfpunkt und macht ihn zum Standard.\n• Danach beginnt der Kreislauf von vorn; die nächsten Testprotokolle zeigen, ob die Ergänzung wirkt.\nMerke: Befund im Testprotokoll = Check, daraus abgeleitete und festgeschriebene Maßnahme = Act.",
+    "verweis": "Modul 05, Abschnitt 5.2 – Der PDCA-Zyklus (Act: Checkliste ergänzen, standardisieren)"
+  },
+  {
+    "id": "M05-125",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 3,
+      "grund": "ZPA 2024: T1-05.02, T2-03.02"
+    },
+    "modul": "M05",
+    "wissenspunkt": {
+      "id": "M05-kvp-anwenden",
+      "naehe": "kern"
+    },
+    "thema": "Testprotokoll",
+    "gebiet": "A3",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Ein Techniker bemerkt beim Ausfüllen der Testprotokolle, dass er den Prüfpunkt „Standarddrucker eingerichtet“ jedes Mal von Hand ergänzen muss, weil er in der Vorlage fehlt. Wie handelt er im Sinne des KVP?",
+    "optionen": [
+      "Er reicht einen Verbesserungsvorschlag ein, den Prüfpunkt fest in die Protokollvorlage aufzunehmen – so wird die Vorlage laufend verbessert.",
+      "Er wartet auf das nächste externe Audit, weil nur die Auditoren eine Änderung an der Vorlage für Testprotokolle anstoßen dürfen.",
+      "Er lässt den Prüfpunkt künftig weg, weil ein Testprotokoll nur die Prüfpunkte enthalten darf, die bei der Planung festgelegt wurden.",
+      "Er sammelt die Fälle bis zur nächsten Zertifizierung, weil Verbesserungen am QM-System grundsätzlich nur im Abstand von drei Jahren zulässig sind."
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Im KVP bringen alle Beschäftigten Verbesserungen ein, laufend und nicht erst auf Anstoß eines Audits.",
+      "Ein fehlender Prüfpunkt macht das Protokoll unvollständig; ihn wegzulassen verschlechtert den Nachweis, statt ihn zu verbessern.",
+      "Die drei Jahre sind die Gültigkeit eines Zertifikats, keine Sperrfrist; KVP läuft ständig."
+    ],
+    "erklaerungKurz": "KVP lebt von laufenden kleinen Verbesserungen aller Beschäftigten: Der Techniker schlägt vor, den fehlenden Prüfpunkt fest in die Vorlage aufzunehmen.",
+    "erklaerungLang": "Der Kontinuierliche Verbesserungsprozess (KVP) setzt bei denen an, die den Prozess täglich ausführen.\n• Der Techniker erkennt eine Schwachstelle der Vorlage und reicht einen kleinen, konkreten Vorschlag ein.\n• Verbesserungen warten nicht auf Audit oder Zertifizierung, sondern entstehen laufend.\n• Ein Prüfpunkt, der jedes Mal gebraucht wird, gehört in die Vorlage – weglassen würde das Testprotokoll schwächen.\nMerke: KVP = alle Beschäftigten, laufend, kleine Schritte – auch an der Vorlage des Testprotokolls.",
+    "verweis": "Modul 05, Abschnitt 5.1 – KVP (Kaizen)"
+  },
+  {
     "id": "M05-203",
     "pruefungsteil": "AP1",
     "wichtigkeit": {

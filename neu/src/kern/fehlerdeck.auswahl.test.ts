@@ -6,7 +6,7 @@
    Seit E1 gibt `schirme/Ueben.tsx` (`zieheImUeben`) `uebenUndAuswahl` weiter. Dieser Test hält das fest – und
    prüft mit `uebenPasst` gegen, dass er den alten Fehler wirklich sieht (sonst bewiese er nichts). */
 import { describe, it, expect } from "vitest";
-import { FRAGEN } from "@/daten/laden";
+import { FRAGEN, nachPunkt } from "@/daten/laden";
 import { leererStand, type Lernstand } from "./stand";
 import { nachDemZiehen } from "./ziehen";
 import { zieheFuerUeben } from "./uebenablauf";
@@ -70,5 +70,45 @@ describe("Fehler-Deck folgt der Auswahl (Meldungen 24–26)", () => {
 
   it.each(FILTER)("%s: Gegenprobe – nur mit uebenPasst (alter Fehler) kämen fremde Karten", (_n, filter) => {
     expect(zaehle(filter, (s, f) => uebenPasst(s, f)).aus).toBeGreaterThan(0);
+  });
+});
+
+/* E3 (08.12.2026, PLAN_E3 §8 Test 1): mit `punktDeck` kommt statt der Karte ein Gegenstueck desselben Wissenspunkts.
+   Punkte kreuzen Themengrenzen (gemessen 08.12.: M05-kvp-anwenden liegt in drei Themen) – also muss auch JEDES
+   Gegenstueck die Auswahl erfuellen. Deck: die drei Fragen aus „QM-Prozesse“, deren Punkte meist in anderen Themen liegen
+   (M05-604 kvp-anwenden, im Thema nur M05-123; M05-705/951 qm-grundbegriffe, im Thema nur M05-122). */
+function zaehlePunkt(filter: Partial<Lernstand>, passt: (s: Lernstand, f: Frage) => boolean) {
+  const deck: Lernstand["fehlerDeck"] = {};
+  for (const id of ["M05-604", "M05-705", "M05-951"]) deck[id] = { due: HEUTE - 1000, streak: 0 };
+  let s: Lernstand = { ...leererStand(), uebenAP: "ap1", fehlerDeck: deck, ...filter };
+  const rng = rngAus(11);
+  let gegen = 0;
+  let aus = 0;
+  for (let i = 0; i < 200; i++) {
+    const z = zieheFuerUeben(
+      { stand: s, alle: FRAGEN, nachId, letzteThemen: [], serie: [], heute: HEUTE, rng, punktDeck: true, nachPunkt },
+      (f) => passt(s, f),
+      () => null,
+    );
+    if (!z.zug || !z.zug.id) break;
+    if (z.zug.herkunft === "fehlerdeck") {
+      if (z.zug.fuer) gegen++;
+      const f = nachId(z.zug.id);
+      if (!f || !inAuswahl(s, f)) aus++;
+    }
+    s = nachDemZiehen(s, z.zug, z.frage);
+  }
+  return { gegen, aus };
+}
+
+describe("E3: Gegenstuecke folgen der Auswahl", () => {
+  const filter: Partial<Lernstand> = { themen: ["M05|QM-Prozesse"] };
+  it("mit uebenUndAuswahl: Gegenstuecke kommen, keines von außerhalb", () => {
+    const { gegen, aus } = zaehlePunkt(filter, uebenUndAuswahl);
+    expect(gegen).toBeGreaterThan(0);
+    expect(aus).toBe(0);
+  });
+  it("Gegenprobe – nur mit uebenPasst kämen Gegenstuecke aus anderen Themen", () => {
+    expect(zaehlePunkt(filter, (s, f) => uebenPasst(s, f)).aus).toBeGreaterThan(0);
   });
 });

@@ -78,8 +78,12 @@ elif gh auth status >/dev/null 2>&1; then ok "gh-Anmeldung" "$(gh auth status 2>
 else offen "gh-Anmeldung" "PowerShell: gh auth login -h github.com -p https -w  (Browser, macht der Nutzer)"; fi
 
 # ---- 5. Node-Pakete - genau wie die CI (.github/workflows/ci.yml) ----
+# A100 (08.12.2026): Worktrees duerfen node_modules als JUNCTION auf den Hauptbaum haben (regeln/git.md, "Worktree-Einrichtung").
+#   Dann NIE npm ci hier - es schriebe durch die Junction in den Hauptbaum. Nur melden.
+junction_hinweis(){ offen "$1" "${2:-weicht ab} - JUNCTION auf den Hauptbaum: dort npm ci, oder hier Junction loeschen (rmdir) und bash tools/einrichten.sh"; }
 if node -e "require('./.tooling/node_modules/jsdom');require('./.tooling/node_modules/ajv');require('./.tooling/node_modules/axe-core')" >/dev/null 2>&1 && [ -f .tooling/node_modules/jscpd/run-jscpd.js ]; then   # jscpd 5.x: Einstieg run-jscpd.js (bis 4.x bin/jscpd; A48, wie qualitaet_ratsche.py)
   ok ".tooling" "jsdom, ajv, axe-core laden, jscpd da"
+elif [ -L .tooling/node_modules ]; then junction_hinweis ".tooling" "jsdom/ajv/axe-core/jscpd unvollstaendig"   # nie npm ci durch die Junction (pruefer 08.12.)
 elif [ $NUR_PRUEFEN = 1 ]; then offen ".tooling" "fehlt - bash tools/einrichten.sh"
 else
   if (cd .tooling && npm ci --no-fund --no-audit --loglevel=error) >/dev/null 2>&1; then gesetzt ".tooling" "jsdom, ajv, axe-core nach Lockfile"; else offen ".tooling" "npm ci scheiterte"; fi
@@ -91,6 +95,7 @@ for NM_DIR in . neu; do
   NM_NAME="$([ "$NM_DIR" = . ] && echo "Wurzel/node_modules" || echo "$NM_DIR/node_modules")"
   if NM_GRUND=$(node tools/lock_passt.js "$NM_DIR" 2>&1); then
     ok "$NM_NAME" "passt zum Lockfile (Inhalt)"
+  elif [ -L "$NM_DIR/node_modules" ]; then junction_hinweis "$NM_NAME" "$NM_GRUND"
   elif [ $NUR_PRUEFEN = 1 ]; then offen "$NM_NAME" "${NM_GRUND:-weicht ab} - bash tools/einrichten.sh"
   else
     if (cd "$NM_DIR" && npm ci --no-fund --no-audit --loglevel=error >/dev/null 2>&1); then gesetzt "$NM_NAME" "npm ci nach Lockfile"; else offen "$NM_NAME" "npm ci scheiterte"; fi

@@ -10,6 +10,9 @@ import { useLernstand } from "@/huelle/useLernstand";
 import { FRAGEN } from "@/daten/laden";
 import { LS_SCHLUESSEL, leererStand } from "@/kern/stand";
 import { CONFIG } from "@/kern/tabellen/konfig";
+import * as laden from "@/daten/laden";
+import { deckStand, punktZiel } from "@/kern/fehlerdeck";
+import type { Frage } from "@/daten/typen";
 
 const TAG = 86400000;
 const [F1, F2, F3] = FRAGEN;
@@ -125,5 +128,71 @@ describe("Kennungen ohne Frage", () => {
     legeDeck({ [F1!.id]: { streak: 0, due: Date.now() - TAG } });
     render(<Buehne />);
     expect(screen.queryByText(/Ohne Frage im Bestand/)).toBeNull();
+  });
+});
+
+/* E3 Teil B (Plan PLAN_E3_DECK_WISSENSPUNKTE.md Abschnitt 7, Test 5): eine Karte mit Wissenspunkt zeigt den Punkt-Titel
+   und „Gutschrift x von Ziel“; einmal oben steht der Hinweis. Fragen ohne Punkt bleiben wie heute (Streak / Grenze). */
+describe("Wissenspunkt (E3)", () => {
+  const wp = (f: Frage) => (f as { wissenspunkt?: { id: string } }).wissenspunkt;
+  const MIT = () => FRAGEN.find((f) => wp(f))!;
+  const OHNE = () => FRAGEN.find((f) => !wp(f))!;
+  /* Vor dem Zusammenfuehren mit Teil A gibt es `punktTitel` noch nicht – dann steht die Kennung des Punkts da. */
+  const titelErwartet = (id: string) =>
+    (laden as unknown as { punktTitel?: (id: string) => string | undefined }).punktTitel?.(id) ?? id;
+
+  it("der Pool hat Fragen mit und ohne Punkt (sonst beweist der Rest nichts)", () => {
+    expect(MIT()).toBeTruthy();
+    expect(OHNE()).toBeTruthy();
+  });
+
+  it("deckStand: punkt = {id, titel, gut, ziel}; gut fehlt → 0; Ziel = max(2, Typpunkte des Originals)", () => {
+    const m = MIT(), o = OHNE();
+    const stand = { ...leererStand(), fehlerDeck: {
+      [m.id]: { streak: 1, due: 0, gut: 1.5, gez: ["X"] },
+      [o.id]: { streak: 0, due: 0 },
+    } } as unknown as ReturnType<typeof leererStand>;
+    const d = deckStand(stand, (id) => FRAGEN.find((f) => f.id === id), 1, (id) => `Titel ${id}`);
+    const alle = [...d.faellig, ...d.ausserhalb, ...d.spaeter];
+    const em = alle.find((e) => e.id === m.id)!, eo = alle.find((e) => e.id === o.id)!;
+    expect(em.punkt).toEqual({ id: wp(m)!.id, titel: `Titel ${wp(m)!.id}`, gut: 1.5, ziel: punktZiel(m) });
+    expect(punktZiel(m)).toBeGreaterThanOrEqual(2);
+    expect(eo.punkt).toBeUndefined();
+    const ohneGut = deckStand({ ...stand, fehlerDeck: { [m.id]: { streak: 0, due: 0 } } }, (id) => FRAGEN.find((f) => f.id === id), 1);
+    expect([...ohneGut.faellig, ...ohneGut.ausserhalb][0]!.punkt).toEqual({ id: wp(m)!.id, titel: wp(m)!.id, gut: 0, ziel: punktZiel(m) });
+  });
+
+  it("punktZiel: mc → 2 (Untergrenze), erklaeren → 3", () => {
+    expect(punktZiel({ typ: "mc" } as Frage)).toBe(2);
+    expect(punktZiel({ typ: "erklaeren" } as Frage)).toBe(3);
+  });
+
+  it("Schirm: Punkt-Titel und „Gutschrift 1 von Ziel“, kein Streak; Hinweis einmal oben", () => {
+    const m = MIT();
+    localStorage.setItem(LS_SCHLUESSEL, JSON.stringify({ ...leererStand(),
+      fehlerDeck: { [m.id]: { streak: 1, due: Date.now() - TAG, gut: 1, gez: ["Y"] }, [F3!.id]: { streak: 2, due: Date.now() + 2 * TAG } } }));
+    render(<Buehne />);
+    const zeile = screen.getByText(m.id).closest("li") as HTMLElement;
+    expect(within(zeile).getByText(titelErwartet(wp(m)!.id))).toBeTruthy();
+    expect(within(zeile).getByText(`Gutschrift 1 von ${punktZiel(m)}`)).toBeTruthy();
+    expect(within(zeile).queryByText(`1 / ${CONFIG.fdStreakWeg}`)).toBeNull();
+    expect(screen.getAllByText("Wiederholt wird mit anderen Fragen zum selben Wissenspunkt.")).toHaveLength(1);
+    /* die Frage ohne Punkt zeigt weiter Thema und Streak */
+    const andere = screen.getByText(F3!.id).closest("li") as HTMLElement;
+    expect(within(andere).getByText(`2 / ${CONFIG.fdStreakWeg}`)).toBeTruthy();
+  });
+
+  it("halbe Gutschrift (rand 0,5) mit Komma", () => {
+    const m = MIT();
+    localStorage.setItem(LS_SCHLUESSEL, JSON.stringify({ ...leererStand(),
+      fehlerDeck: { [m.id]: { streak: 0, due: Date.now() - TAG, gut: 0.5 } } }));
+    render(<Buehne />);
+    expect(screen.getByText(`Gutschrift 0,5 von ${punktZiel(m)}`)).toBeTruthy();
+  });
+
+  it("ohne Punkt-Eintrag kein Hinweis", () => {
+    legeDeck({ [OHNE().id]: { streak: 0, due: Date.now() - TAG } });
+    render(<Buehne />);
+    expect(screen.queryByText(/Wiederholt wird mit anderen Fragen/)).toBeNull();
   });
 });

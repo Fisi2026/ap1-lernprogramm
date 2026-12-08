@@ -10,16 +10,16 @@ import { Badge } from "@/components/ui/badge";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { Item, ItemActions, ItemContent, ItemGroup, ItemTitle } from "@/components/ui/item";
 import { cn } from "cn";
-import { frageMitId } from "@/daten/laden";
+import { frageMitId, punktTitel } from "@/daten/laden";
 import { Button } from "@/components/ui/button";
 import { deckStand, wannWieder, raeumeVerwaiste } from "@/kern/fehlerdeck";
 import type { DeckEintrag } from "@/kern/fehlerdeck";
 import type { StandHaken } from "@/huelle/useLernstand";
 
-
 export function Fehlerdeck({ lernstand, oeffneFrage }: { lernstand: StandHaken; oeffneFrage?: (id: string) => void }) {
   const { stand } = lernstand;
-  const d = deckStand(stand, (id) => frageMitId(id));
+  const d = deckStand(stand, (id) => frageMitId(id), undefined, punktTitel);
+  const mitPunkt = [d.faellig, d.ausserhalb, d.spaeter].some((l) => l.some((e) => e.punkt));
   const gesamt = d.faellig.length + d.ausserhalb.length + d.spaeter.length + d.verwaist.length;
 
   if (gesamt === 0) {
@@ -40,6 +40,12 @@ export function Fehlerdeck({ lernstand, oeffneFrage }: { lernstand: StandHaken; 
 
   return (
     <div className="grid min-h-0 auto-rows-max gap-5 overflow-auto p-6">
+      {mitPunkt && (
+        /* E3, Plan Abschnitt 7: einmal oben, nicht je Zeile. */
+        <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">
+          Wiederholt wird mit anderen Fragen zum selben Wissenspunkt.
+        </p>
+      )}
       <Abschnitt titel="Jetzt fällig" eintraege={d.faellig} raus={d.raus} betont
                  oeffne={oeffneFrage} leerText="Nichts fällig — alles liegt in der Zukunft." />
       {d.ausserhalb.length > 0 && (
@@ -119,15 +125,24 @@ function Abschnitt({
               <ItemContent className="min-w-0">
                 <ItemTitle className="w-full min-w-0">
                   <Kennung id={e.id} oeffne={oeffne} className="text-[0.8125rem] text-muted-foreground" />
-                  <span className="truncate">{e.frage?.thema}</span>
+                  <span className="truncate">{e.punkt ? e.punkt.titel : e.frage?.thema}</span>
                 </ItemTitle>
+                {e.punkt && (
+                  /* ⚠️ Bei einer Punkt-Karte zaehlt die Gutschrift, nicht der Streak: raus erst, wenn der Punkt sicher ist
+                     (Gutschrift ≥ Ziel, Nutzer-Entscheid 08.12.2026). */
+                  <span className="text-[0.8125rem] text-muted-foreground tabular-nums">
+                    Gutschrift {zahl(e.punkt.gut)} von {e.punkt.ziel}
+                  </span>
+                )}
               </ItemContent>
               <ItemActions className="gap-4">
+              {!e.punkt && (
               <span className="w-12 text-[0.8125rem] text-muted-foreground tabular-nums">
                 {/* ⚠️ Der Streak ist die Zahl, die zaehlt: bei `raus` Treffern in
                     Folge verlaesst die Frage das Deck. */}
                 {e.streak} / {raus}
               </span>
+              )}
               <span className={cn("w-24 text-right text-[0.8125rem] tabular-nums",
                                   e.faellig ? "text-destructive" : "text-muted-foreground")}>
                 {wannWieder(e.faelligAb)}
@@ -140,4 +155,9 @@ function Abschnitt({
       )}
     </Card>
   );
+}
+
+/** Gutschrift kann halb sein (rand 0,5): „1,5“ statt „1.5“. */
+function zahl(n: number): string {
+  return n.toLocaleString("de-DE", { maximumFractionDigits: 1 });
 }

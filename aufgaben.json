@@ -4,16 +4,16 @@
   {
    "id": "A116",
    "titel": "E3 Bau nach `docs/plaene/PLAN_E3_DECK_WISSENSPUNKTE.md` (Sonnet, zwei Worktrees: A Kern+Schema, B Fehler-Deck-Schirm); zuerst Zweig `claude/admiring-thompson-8244ab` (0cb1ecc: M05-122..125, Prüfregel 5) per cherry-pick -n übernehmen; Release mit Nutzer-Frage",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 387"
+   "beleg": "BUILD_LOG 388: E3 A+B zusammengeführt, Release v2.14.23"
   },
   {
    "id": "A117",
    "titel": "Meldung 23 bauen: Kreuztabelle über volle Kartenbreite (Frage oben, Tabelle darunter: `Karteikarte.tsx`, `Zufallskarte.tsx`) + Spaltenköpfe umbrechend in normaler Schreibung (`fragetypen/Tabellen.tsx` KOPF, `whitespace-nowrap` aus `components/ui/table.tsx`); Ziel gemessen 1280 → 0 px, 1024 → 13 px Überlauf; danach 17 Kreuztabellen + 24 Trace-Tabellen nachmessen (Sonnet, parallel zu E3-Bau)",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 387"
+   "beleg": "BUILD_LOG 388: M07-412 1280/1024 px 0 px Überlauf, 17 Kreuz- + 24 Trace-Tabellen 0 px"
   },
   {
    "id": "A115",
@@ -45,7 +45,7 @@
   },
   {
    "id": "A111",
-   "titel": "E4 Wissenspunkte ausrollen (M06 zuerst)",
+   "titel": "E4 Wissenspunkte ausrollen: M06 geschnitten (38 Punkte, Zweig `claude/elastic-diffie-d93b29`), 11 Gegenstücke M06-224..234 + Umhängung 084 entworfen auf `claude/serene-swanson-17ba5c` (Notiz `e4-m06-gegenstuecke-uebergabe.md`) – schreiben, prüfen, committen (Karte „E4 M06: Gegenstücke schreiben“), dann Release; danach M07 ff.",
    "status": "offen",
    "wer": "chat",
    "beleg": "BUILD_LOG 386"
@@ -59,7 +59,7 @@
   },
   {
    "id": "A109",
-   "titel": "Teilfilter Rest: Fehler-Deck „Kommt später“ zeigt nicht ziehbare Karten; `startseite.ts` poolZahlen auf `imTeil`",
+   "titel": "Teilfilter Rest: Fehler-Deck „Kommt später“ zeigt nicht ziehbare Karten (poolZahlen auf `imTeil` erledigt, BUILD_LOG 388)",
    "status": "offen",
    "wer": "chat",
    "beleg": "BUILD_LOG 386"
@@ -67,9 +67,9 @@
   {
    "id": "A108",
    "titel": "A100 Rest: rechnerweite Sperre für den vollen check.sh; Worktree-Einrichtung mit Junctions in `regeln/git.md`; Hauptbaum-Laufzeit im Leerlauf messen",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 385"
+   "beleg": "BUILD_LOG 388: tools/check_sperre.sh, Junctions in regeln/git.md, Leerlauf 220 s"
   },
   {
    "id": "A107",

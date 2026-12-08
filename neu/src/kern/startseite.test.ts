@@ -2,11 +2,13 @@
 import { CONFIG, TAG_MS } from "./tabellen/konfig.ts";
 import { describe, it, expect } from "vitest";
 import { FRAGEN } from "@/daten/laden";
-import { gebietName } from "./lernen";
+import { gebietName, gebietFuer } from "./lernen";
 import { leererStand } from "./stand";
 import type { Lernstand } from "./stand";
 import { kacheln, standZeile, aktivitaet14, quoteJeGebiet, poolZahlen } from "./startseite";
 import { tagVon } from "./tagesserie";
+import { uebenBestand } from "./auswahl";
+import type { Frage } from "@/daten/typen";
 
 const JETZT = new Date(2026, 8, 17, 10, 0).getTime();
 const TAG = TAG_MS;
@@ -104,6 +106,29 @@ describe("Aktivität, Quote je Gebiet, Pool", () => {
     expect(p.gesamt).toBe(FRAGEN.length);
     expect(p.ap1 + p.ap2).toBe(p.gesamt);
     expect(p.ap2).toBeGreaterThan(0);
+  });
+  it("Pool nach der Teil-Regel von Ueben (imTeil): AP1 = uebenBestand(ap1), AP1+Zusatz = uebenBestand(beide)", () => {
+    const p = poolZahlen(FRAGEN);
+    expect(p.ap1).toBe(uebenBestand({ uebenAP: "ap1", gekonnt: {} }, FRAGEN).gesamt);
+    expect(p.ap1 + p.ap2).toBe(uebenBestand({ uebenAP: "beide", gekonnt: {} }, FRAGEN).gesamt);
+  });
+  it("Fall AP1 ohne WiSo: keine B3-Frage zaehlt in AP1", () => {
+    const wiso = FRAGEN.filter((f) => (f.gebiet ?? gebietFuer(f)) === "B3");
+    expect(wiso.length).toBeGreaterThan(0);
+    expect(poolZahlen(wiso).ap1).toBe(0);
+    expect(poolZahlen(wiso).ap2).toBe(wiso.length);
+  });
+  it("Randfall: Wichtigkeit schlaegt pruefungsteil; 0/0 nur in gesamt; M09 nie", () => {
+    const basis = FRAGEN.find((f) => f.modul !== "M09")!;
+    const fr = (o: { [K in keyof Frage]?: Frage[K] | undefined }): Frage => ({ ...basis, ...o }) as Frage;
+    const p = poolZahlen([
+      fr({ id: "X1", pruefungsteil: "AP1", wichtigkeit: { ap1: 0, ap2: 3, grund: "t" } }),
+      fr({ id: "X2", pruefungsteil: "AP2", wichtigkeit: { ap1: 2, ap2: 0, grund: "t" } }),
+      fr({ id: "X3", pruefungsteil: "AP1", wichtigkeit: { ap1: 0, ap2: 0, grund: "t" } }),
+      fr({ id: "X4", pruefungsteil: "AP1", wichtigkeit: undefined }),
+      fr({ id: "X5", modul: "M09", pruefungsteil: "AP1", wichtigkeit: undefined }),
+    ]);
+    expect(p).toEqual({ gesamt: 4, ap1: 2, ap2: 1 });
   });
 });
 

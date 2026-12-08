@@ -15,7 +15,7 @@ import type { Lernstand } from "./stand";
 import type { Frage } from "@/daten/typen";
 import type { Bereich } from "./route";
 import { kennzahlen, bereitschaftJeTeil } from "./kennzahlen";
-import { teilAus } from "./wichtigkeit.ts";
+import { imTeil, teilAus } from "./wichtigkeit.ts";
 import { markierteIds } from "./markiert";
 import { schwaechstesGebietMitDaten, serieHeuteErledigt } from "./tagesserie";
 import { abkuerzungenFrei } from "./glossar";
@@ -153,7 +153,17 @@ export function quoteJeGebiet(stand: Lernstand): Array<{ code: string; name: str
     });
 }
 
+/** Pool-Zeile der Startseite. Teilfilter-Rest (Nutzer-Entscheid 08.12.2026 „A: Zeile bleibt“): gezaehlt nach
+    der Teil-Regel von Ueben (`wichtigkeit.ts` `imTeil`, M09 nie) statt nach `pruefungsteil`. `ap1` = im Teil AP1,
+    `ap2` = AP2-Zusatz (im Teil AP2, nicht in AP1), `gesamt` = Pool ohne M09. Gemessen 08.12.: 1453/1197/256,
+    gleich wie vorher. Eine Frage in keinem Teil zaehlt nur in `gesamt`. */
 export function poolZahlen(alle: readonly Frage[]): { gesamt: number; ap1: number; ap2: number } {
-  const ap1 = alle.filter((f) => f.pruefungsteil !== "AP2").length;
-  return { gesamt: alle.length, ap1, ap2: alle.length - ap1 };
+  let gesamt = 0, ap1 = 0, ap2 = 0;
+  for (const f of alle) {
+    if (f.modul === "M09") continue;
+    gesamt++;
+    if (imTeil(f, "ap1")) ap1++;
+    else if (imTeil(f, "ap2")) ap2++;
+  }
+  return { gesamt, ap1, ap2 };
 }

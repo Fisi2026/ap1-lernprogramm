@@ -11,6 +11,7 @@ import { FRAGEN } from "@/daten/laden";
 import { LS_SCHLUESSEL, leererStand } from "@/kern/stand";
 import { dayKey } from "@/kern/lernen";
 import { kacheln, quoteJeGebiet, poolZahlen } from "@/kern/startseite";
+import { uebenBestand } from "@/kern/auswahl";
 import type { Lernstand } from "@/kern/stand";
 
 const JETZT = new Date(2026, 9, 17, 12, 0, 0).getTime();
@@ -173,6 +174,8 @@ describe("Mehr Statistik", () => {
     render(<Buehne />);
     await mehr(n);
     expect(screen.getByText(`Pool: ${p.gesamt} Fragen (${p.ap1} AP1 · ${p.ap2} AP2-Zusatz)`)).toBeTruthy();
+    /* Teilfilter-Rest (08.12.2026): die AP1-Zahl der Zeile ist die, die Üben bei Prüfungsteil AP1 zählt. */
+    expect(p.ap1).toBe(uebenBestand({ uebenAP: "ap1", gekonnt: {} }, FRAGEN).gesamt);
     cleanup();
     render(<Buehne poolDa={false} />);
     await mehr(n);

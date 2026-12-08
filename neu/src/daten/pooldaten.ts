@@ -9,3 +9,5 @@
    ============================================================================ */
 export const fragenDateien = import.meta.glob<{ default: unknown }>("@pool/pool_m*.json", { eager: true });
 export const faelleDateien = import.meta.glob<{ default: unknown }>("@pool/pool_faelle.json", { eager: true });
+/* E3 (08.12.2026): die Wissenspunkt-Listen (`pool/wissenspunkte/<Modul>.json`) – im Pool-Chunk, nicht im Einstieg. */
+export const punktDateien = import.meta.glob<{ default: unknown }>("@pool/wissenspunkte/*.json", { eager: true });

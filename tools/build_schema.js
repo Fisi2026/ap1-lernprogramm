@@ -62,6 +62,12 @@ const base = {
     erklaerungKurz: S(1),
     erklaerungLang: { type: "string" },
     verweis: { type: "string" },
+    /* E3 (08.12.2026, PLAN_E3_DECK_WISSENSPUNKTE §1): Wissenspunkt der Frage. Die Kennung muss in
+       pool/wissenspunkte/<Modul>.json stehen – das prueft tools/wissenspunkte_pruefen.py (mehr als das Schema). */
+    wissenspunkt: {
+      type: "object", required: ["id", "naehe"], additionalProperties: false,
+      properties: { id: S(1), naehe: { enum: ["kern", "rand"] } }
+    },
     /* K3-E65 / P7 (24.11.2026, Lerner-Meldung 15): die Karteikarte zeigt den Rechner auch ausserhalb der Rechen-Typen. */
     rechner: { type: "boolean" },
     /* A27 (E084, 30.11.2026): Ebel 0-3 je Pruefungsteil, grund = Katalogstelle ZPA 2024 oder "nicht im Katalog: <Begriff>".

@@ -93,6 +93,26 @@
     "verweis": {
       "type": "string"
     },
+    "wissenspunkt": {
+      "type": "object",
+      "required": [
+        "id",
+        "naehe"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "naehe": {
+          "enum": [
+            "kern",
+            "rand"
+          ]
+        }
+      }
+    },
     "rechner": {
       "type": "boolean"
     },
