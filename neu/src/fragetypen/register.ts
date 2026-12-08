@@ -55,6 +55,11 @@ export const ZEICHNUNG_IST_EINGABE: ReadonlySet<Fragetyp> = new Set<Fragetyp>(["
     er stuende sonst zweimal da, einmal mit `___` und einmal mit Feldern. */
 export const FRAGETEXT_IST_EINGABE: ReadonlySet<Fragetyp> = new Set<Fragetyp>(["lueckentext"]);
 
+/** Meldung 23 (A117, 08.12.2026): Typen, deren Eingabe eine breite Tabelle ist. Die Karte stellt
+    sie ueber die VOLLE Kartenbreite (Frage oben, Tabelle darunter) statt in die rechte Haelfte
+    (~45 %) - sonst lief z. B. M07-412 bei 1280 px um 373 px ueber den Rahmen. */
+export const VOLLE_BREITE: ReadonlySet<Fragetyp> = new Set<Fragetyp>(["kreuztabelle"]);
+
 /** Typen, die ihr Urteil SELBST zeigen. Die Karte haelt sich dort heraus.
     ⛔ freitext und erklaeren haben in TYP keinen Bewerter — sie zeigen eine
        Naeherung, die Musterloesung und eine Selbsteinschaetzung. Eine generische

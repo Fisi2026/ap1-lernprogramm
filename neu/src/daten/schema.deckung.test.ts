@@ -41,7 +41,7 @@ function kernFehler(q: Q, s: number): string {
     die Art des Werts (`liste`/`objekt`/`zahl`/`text`). Erst diese Feinheit macht die Menge scharf: ein Schema,
     das `gebiet` nur noch als Pflicht, nicht mehr als Enum prueft, verliert `*.gebiet:"x"`, nicht `*.gebiet:weg`. */
 /** Grundfelder, die bei JEDEM Typ gleich geprueft werden – in der Menge als `*.` zusammengefasst. */
-const GRUND = ["erklaerungLang", "gebiet", "id", "modul", "thema", "verweis", "rechner", "wichtigkeit"];   // rechner: K3-E65 / P7, 24.11.2026; wichtigkeit: A27
+const GRUND = ["erklaerungLang", "gebiet", "id", "modul", "thema", "verweis", "rechner", "wichtigkeit", "wissenspunkt"];   // rechner: K3-E65 / P7, 24.11.2026; wichtigkeit: A27; wissenspunkt: E3 08.12.2026
 
 function wertArt(w: unknown): string {
   if (w === undefined) return "weg";
@@ -55,6 +55,9 @@ const NUR_SCHEMA = [
   "*.erklaerungLang:true", "*.erklaerungLang:{}", "*.gebiet:\"\"", "*.gebiet:\"x\"", "*.gebiet:-1", "*.gebiet:0",
   "*.gebiet:[]", "*.gebiet:null", "*.gebiet:true", "*.gebiet:weg", "*.gebiet:{}", "*.id:\"x\"", "*.modul:text",
   "*.thema:\"x\"", "*.verweis:-1", "*.verweis:0", "*.verweis:[]", "*.verweis:null", "*.verweis:true", "*.verweis:{}",
+  /* E3 (08.12.2026): `wissenspunkt` prueft nur das Schema (und tools/wissenspunkte_pruefen.py), der Kern liest es nur. */
+  "*.wissenspunkt:\"\"", "*.wissenspunkt:\"x\"", "*.wissenspunkt:-1", "*.wissenspunkt:0", "*.wissenspunkt:[]",
+  "*.wissenspunkt:null", "*.wissenspunkt:objekt", "*.wissenspunkt:true", "*.wissenspunkt:{}",
   "bild.distraktorErklaerungen:\"\"", "bild.distraktorErklaerungen:\"x\"", "bild.distraktorErklaerungen:-1",
   "bild.distraktorErklaerungen:0", "bild.distraktorErklaerungen:[]", "bild.distraktorErklaerungen:liste",
   "bild.distraktorErklaerungen:null", "bild.distraktorErklaerungen:true", "bild.distraktorErklaerungen:{}",

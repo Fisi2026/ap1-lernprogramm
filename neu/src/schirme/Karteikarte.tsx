@@ -13,7 +13,7 @@ import { Label } from "@/components/ui/label";
 import { cn } from "cn";
 import type { Frage } from "@/daten/typen";
 import {
-  eingabeFuer, wirkTyp, EIGENES_URTEIL, ZEICHNUNG_IST_EINGABE, FRAGETEXT_IST_EINGABE,
+  eingabeFuer, wirkTyp, EIGENES_URTEIL, ZEICHNUNG_IST_EINGABE, FRAGETEXT_IST_EINGABE, VOLLE_BREITE,
 } from "@/fragetypen/register";
 import { Bildflaeche } from "@/fragetypen/Bildflaeche";
 import { Fragetext } from "./Fragetext";
@@ -95,6 +95,9 @@ export function Karteikarte({
   const urteil = geprueft && automatisch ? bewerte(frage, antwort) : null;
   /* `grade` liefert seit N34 T2 nur bool oder null (kein Teilpunkte-Objekt) – T6b, 27.09.2026. */
   const richtig = urteil === true;
+  /* Meldung 23 (A117): breite Tabellen ueber die volle Kartenbreite - Frage oben, Eingabe darunter,
+     beides rollt gemeinsam (wie die schmale Ansicht unter md). */
+  const breit = VOLLE_BREITE.has(wirkTyp(frage));
 
   return (
     <Card className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-0 overflow-hidden py-0">
@@ -102,11 +105,12 @@ export function Karteikarte({
         {merk && <Stern id={roh.id} merk={merk} />}
       </Kartenkopf>
 
-      <div className="grid min-h-0 grid-cols-1 max-md:overflow-auto md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <div className={cn("grid min-h-0 grid-cols-1",
+                         breit ? "overflow-auto" : "max-md:overflow-auto md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]")}>
         <Fragenseite frage={frage} poolId={roh.id} herkunft={herkunft} merk={merk} bildtext={bildtext}
-                     geprueft={geprueft} aufklappen={geprueft && automatisch && !richtig} />
+                     geprueft={geprueft} aufklappen={geprueft && automatisch && !richtig} breit={breit} />
 
-        <div className="flex flex-col gap-4 p-6 md:min-h-0 md:overflow-auto">
+        <div className={cn("flex flex-col gap-4 p-6", !breit && "md:min-h-0 md:overflow-auto")}>
           <TypHilfeFalls frage={frage} merk={merk} />
           <Antwortbereich frage={frage} poolId={roh.id} zustand={zustand} verdeckt={verdeckt} bildtext={bildtext}
                           ausVerlauf={ausVerlauf} antwortAusVerlauf={antwortAusVerlauf} automatisch={automatisch}
@@ -225,7 +229,7 @@ function NichtMehrZeigen({ id, merk }: { id: string; merk: MerkHaken }) {
 }
 
 /** Die linke Seite: Merkmale, Fragetext, Bild, Rueckseite und Melden. */
-function Fragenseite({ frage, poolId, herkunft, merk, bildtext, geprueft, aufklappen }: {
+function Fragenseite({ frage, poolId, herkunft, merk, bildtext, geprueft, aufklappen, breit = false }: {
   frage: Frage;
   poolId: string;
   herkunft?: Herkunft | "verlauf" | undefined;
@@ -233,9 +237,13 @@ function Fragenseite({ frage, poolId, herkunft, merk, bildtext, geprueft, aufkla
   bildtext: string;
   geprueft: boolean;
   aufklappen: boolean;
+  /** Meldung 23: volle Kartenbreite - dann bleibt die Fragenseite oben (Rand unten), wie unter md. */
+  breit?: boolean;
 }) {
   return (
-    <div className="grid md:min-h-0 grid-rows-[auto_auto_auto_auto] border-b p-6 md:grid-rows-[auto_auto_minmax(0,1fr)_auto] md:overflow-auto md:border-r md:border-b-0">
+    <div className={breit
+      ? "grid grid-rows-[auto_auto_auto_auto] border-b p-6"
+      : "grid md:min-h-0 grid-rows-[auto_auto_auto_auto] border-b p-6 md:grid-rows-[auto_auto_minmax(0,1fr)_auto] md:overflow-auto md:border-r md:border-b-0"}>
       <Merkmalzeile frage={frage} herkunft={herkunft} />
       {FRAGETEXT_IST_EINGABE.has(wirkTyp(frage)) ? (
         <p className="max-w-[62ch] text-[0.8125rem] text-muted-foreground">

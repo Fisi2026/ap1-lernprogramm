@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { FRAGEN, frageMitId } from "@/daten/laden";
+import { FRAGEN, frageMitId, nachPunkt } from "@/daten/laden";
 import { GEBIET_KURZ } from "@/daten/typen";
 import type { Frage } from "@/daten/typen";
 import type { StandHaken } from "@/huelle/useLernstand";
@@ -31,8 +31,10 @@ import { useZiehung, type Ziehlage } from "./useZiehung";
    N38 Q2 (30.09.2026): die Teile des Schirms (Warnungen, Fachreiter, Serienzeile, Fussleiste) sind
       Unterkomponenten; die Zufallskarte steht in `Zufallskarte.tsx`. */
 /* Die Ziehregel des Ueben-Schirms; als Modulfunktion stabil fuer `useZiehung`. */
+/* E3 (08.12.2026, PLAN_E3 §4): NUR Üben zieht das Fehler-Deck nach Wissenspunkt (`punktDeck`). Die Gegenstuecke
+   pruefen dieselbe Auswahl `uebenUndAuswahl` wie die Karte selbst. */
 const zieheImUeben = (lage: Ziehlage) =>
-  zieheFuerUeben(lage, (f) => uebenUndAuswahl(lage.stand, f), () => zufallsaufgabe(lage.stand));
+  zieheFuerUeben({ ...lage, punktDeck: true, nachPunkt }, (f) => uebenUndAuswahl(lage.stand, f), () => zufallsaufgabe(lage.stand));
 
 const serieImUeben = (stand: Lernstand, f: Frage) => serienKandidaten(stand, FRAGEN, (id) => frageMitId(id), f);
 
@@ -120,7 +122,7 @@ export function UebenKarte({ ablauf, schritt, lernstand, aufErgebnis, naechste, 
         frage={roh}
         nummer={idx + 1}
         herkunft={live ? herkunft : "verlauf"}
-        buche={live ? lernstand.buche : undefined}
+        buche={live ? bucheFuer(lernstand, eintrag.fuer) : undefined}
         merk={lernstand}
         abruf={stand.abrufAn}
         antwortAusVerlauf={live ? undefined : eintrag.antwort}
@@ -138,6 +140,12 @@ export function UebenKarte({ ablauf, schritt, lernstand, aufErgebnis, naechste, 
       </Card>
     )
   );
+}
+
+/** E3 (PLAN_E3 §5): ein Gegenstueck bucht auf seine Deck-Karte – die Huelle gibt `deckFuer` mit. Ohne `fuer`
+    (jede andere Ziehung, auch die Klausurvorbereitung) ist es `buche` selbst. */
+function bucheFuer(lernstand: StandHaken, fuer: string | undefined): StandHaken["buche"] {
+  return fuer ? (f, korrekt, opt) => lernstand.buche(f, korrekt, { ...opt, deckFuer: fuer, frageZu: frageMitId }) : lernstand.buche;
 }
 
 /** Der Zufalls-Zweig der Karte: bucht die gewuerfelte Aufgabe bzw. ueberspringt ihre Art. */

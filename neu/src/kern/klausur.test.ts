@@ -99,6 +99,15 @@ describe("Ziehung im Set", () => {
     expect(stand.seen[fremd.id]).toBe(true);
   });
 
+  it("E3 (pruefer Fund 1): die Klausur zieht eine faellige M05-Karte als Original – punktDeck setzt nur Üben", () => {
+    const karte = "M05-101";   // Punkt M05-qm-grundbegriffe, Gegenstuecke im Pool vorhanden
+    const set: KlausurSet = { name: "E3", datum: "2026-12-08", themen: [{ nr: 1, titel: "QM", generator: null, ids: [karte, "M05-011", "M05-112"] }] };
+    const s: Lernstand = { ...leererStand(), uebenZaehler: 4, fehlerDeck: { [karte]: { streak: 0, due: JETZT - 1 } } };
+    const z = zieheFuerKlausur({ stand: s, alle: FRAGEN, nachId, letzteThemen: [], serie: [], heute: JETZT, set, themen: [], rng: zufall(3) });
+    expect(z.zug).toMatchObject({ id: karte, herkunft: "fehlerdeck" });
+    expect(z.zug && "fuer" in z.zug).toBe(false);
+  });
+
   it("leere Auswahl = alle Themen", () => {
     expect(klausurIds(KLAUSUR_SET, []).size).toBe(new Set(KLAUSUR_SET.themen.flatMap((t) => t.ids)).size);
   });

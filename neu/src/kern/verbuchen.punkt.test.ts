@@ -1,0 +1,104 @@
+/* E3 (08.12.2026, PLAN_E3_DECK_WISSENSPUNKTE §6, Test 3): Buchen einer Deck-Karte mit Wissenspunkt.
+   Echte M05-Fragen (Messung 08.12.): Punkt M05-qm-grundbegriffe, M05-101/011/112 mc kern (1 Typpunkt),
+   M05-003 zuordnung rand (2 × 0,5 = 1), M05-705 mehrfach rand. */
+import { describe, it, expect } from "vitest";
+import { frageMitId } from "@/daten/laden";
+import { leererStand, type Lernstand } from "./stand";
+import { verbuche, type VerbuchbareFrage, type VerbuchOptionen } from "./verbuchen";
+import { TAG_MS } from "./tabellen/konfig.ts";
+
+const JETZT = 1_800_000_000_000;
+const f = (id: string): VerbuchbareFrage => {
+  const q = frageMitId(id);
+  if (!q) throw new Error("fehlt im Pool: " + id);
+  return q;
+};
+
+function mitKarte(karte: string, e: Partial<Lernstand["fehlerDeck"][string]> = {}): Lernstand {
+  return { ...leererStand(), fehlerDeck: { [karte]: { streak: 0, due: JETZT - 1, ...e } } };
+}
+const fuer = (karte: string, mehr: VerbuchOptionen = {}): VerbuchOptionen =>
+  ({ heute: JETZT, deckFuer: karte, frageZu: frageMitId, ...mehr });
+
+describe("Gutschrift (Gegenstueck richtig)", () => {
+  it("mc kern = 1, jede Frage nur einmal, Rhythmus 3 Tage", () => {
+    let s = verbuche(mitKarte("M05-101"), f("M05-011"), true, fuer("M05-101"));
+    expect(s.fehlerDeck["M05-101"]).toEqual({ streak: 1, due: JETZT + 3 * TAG_MS, gut: 1, gez: ["M05-011"] });
+    s = verbuche(s, f("M05-011"), true, fuer("M05-101"));
+    expect(s.fehlerDeck["M05-101"]).toMatchObject({ streak: 2, due: JETZT + 7 * TAG_MS, gut: 1, gez: ["M05-011"] });
+  });
+
+  it("zuordnung rand = 1 (2 × 0,5)", () => {
+    const s = verbuche(mitKarte("M05-011"), f("M05-003"), true, fuer("M05-011"));
+    expect(s.fehlerDeck["M05-011"]).toMatchObject({ gut: 1, gez: ["M05-003"] });
+  });
+
+  it("sicher (Gutschrift ≥ max(2, Typpunkte des Originals)) → Karte geloescht", () => {
+    let s = verbuche(mitKarte("M05-101"), f("M05-011"), true, fuer("M05-101"));
+    s = verbuche(s, f("M05-112"), true, fuer("M05-101"));
+    expect(s.fehlerDeck["M05-101"]).toBeUndefined();
+    expect(Object.keys(s.fehlerDeck)).toEqual([]);
+  });
+
+  it("das Ziel folgt dem Original: mehrfach (2 Typpunkte) braucht 2, mc rand (0,5) reicht nicht allein", () => {
+    let s = verbuche(mitKarte("M05-705"), f("M05-003"), true, fuer("M05-705"));   // 1
+    expect(s.fehlerDeck["M05-705"]?.gut).toBe(1);
+    s = verbuche(s, f("M05-011"), true, fuer("M05-705"));                        // 2 → sicher
+    expect(s.fehlerDeck["M05-705"]).toBeUndefined();
+  });
+});
+
+describe("Rueckfall", () => {
+  it("falsch → Gutschrift 0, gez leer, Tag 1; die falsche Frage bekommt einen eigenen Eintrag", () => {
+    const s = verbuche(mitKarte("M05-101", { streak: 1, gut: 1, gez: ["M05-011"] }), f("M05-112"), false, fuer("M05-101"));
+    expect(s.fehlerDeck["M05-101"]).toEqual({ streak: 0, due: JETZT + TAG_MS, gut: 0, gez: [] });
+    expect(s.fehlerDeck["M05-112"]).toEqual({ streak: 0, due: JETZT + TAG_MS });
+  });
+
+  it("halb gewusst → zurueck wie falsch, aber KEIN eigener Eintrag", () => {
+    const s = verbuche(mitKarte("M05-101", { gut: 1, gez: ["M05-011"] }), f("M05-112"), false,
+      fuer("M05-101", { keinFehlerDeck: true }));
+    expect(s.fehlerDeck["M05-101"]).toEqual({ streak: 0, due: JETZT + TAG_MS, gut: 0, gez: [] });
+    expect(s.fehlerDeck["M05-112"]).toBeUndefined();
+  });
+
+  it("M09: Rueckfall mit Tag 0 (fdTageFehlerUnterricht)", () => {
+    const orig: VerbuchbareFrage = { id: "M09-900", modul: "M09", thema: "X", typ: "mc", wissenspunkt: { id: "M09-p", naehe: "kern" } };
+    const gegen: VerbuchbareFrage = { id: "M09-901", modul: "M09", thema: "X", typ: "mc", wissenspunkt: { id: "M09-p", naehe: "kern" } };
+    const zu = (id: string) => (id === orig.id ? orig : id === gegen.id ? gegen : undefined);
+    const s = verbuche(mitKarte("M09-900", { gut: 1 }), gegen, false, { heute: JETZT, deckFuer: "M09-900", frageZu: zu });
+    expect(s.fehlerDeck["M09-900"]).toEqual({ streak: 0, due: JETZT, gut: 0, gez: [] });
+    expect(s.fehlerDeck["M09-901"]).toEqual({ streak: 0, due: JETZT });
+  });
+});
+
+describe("Randfaelle", () => {
+  it("deck[K] fehlt (gekonnt, anderer Tab) → nichts, kein neuer Eintrag", () => {
+    const s = verbuche(leererStand(), f("M05-011"), true, fuer("M05-101"));
+    expect(s.fehlerDeck).toEqual({});
+    const t = verbuche(leererStand(), f("M05-011"), false, fuer("M05-101", { keinFehlerDeck: true }));
+    expect(t.fehlerDeck).toEqual({});
+  });
+
+  it("das Original 3× richtig → bleibt im Deck (Austritt nur, wenn der Punkt sicher ist)", () => {
+    let s = mitKarte("M05-101");
+    for (let i = 0; i < 3; i++) s = verbuche(s, f("M05-101"), true, { heute: JETZT, frageZu: frageMitId });
+    expect(s.fehlerDeck["M05-101"]).toMatchObject({ streak: 3, due: JETZT + 7 * TAG_MS });
+  });
+
+  it("ohne Punkt unveraendert: 3× richtig → raus; ein `deckFuer` auf eine Karte ohne Punkt aendert nichts", () => {
+    let s = mitKarte("M01-001");
+    for (let i = 0; i < 3; i++) s = verbuche(s, f("M01-001"), true, { heute: JETZT, frageZu: frageMitId });
+    expect(s.fehlerDeck["M01-001"]).toBeUndefined();
+
+    const mit = verbuche(mitKarte("M01-001"), f("M01-002"), false, fuer("M01-001"));
+    const ohne = verbuche(mitKarte("M01-001"), f("M01-002"), false, { heute: JETZT });
+    expect(mit).toEqual(ohne);
+  });
+
+  it("ohne frageZu (Kern ohne Pool) bucht das Deck wie vor E3", () => {
+    let s = mitKarte("M05-101");
+    for (let i = 0; i < 3; i++) s = verbuche(s, { id: "M05-101", modul: "M05", thema: "T", typ: "mc" }, true, { heute: JETZT });
+    expect(s.fehlerDeck["M05-101"]).toBeUndefined();
+  });
+});

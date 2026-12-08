@@ -15,6 +15,20 @@ import type { Frage } from "@/daten/typen";
 import { fdDue } from "./lernen.ts";
 import { uebenPasst } from "./auswahl";
 import { istGekonnt } from "./gekonnt.ts";
+import { punktZiel as zielAusTyppunkten } from "./deckpunkt.ts";
+import { typpunkte } from "./verbuchen.ts";
+
+/** Der Wissenspunkt einer Frage (E3, Plan `PLAN_E3_DECK_WISSENSPUNKTE.md` Abschnitt 1): zur Laufzeit aus der Frage gelesen,
+    nie im Deck-Eintrag gespeichert. */
+function punktVon(f: Frage | undefined): { id: string } | undefined {
+  return f?.wissenspunkt ? { id: f.wissenspunkt.id } : undefined;
+}
+
+/** Ziel einer Punkt-Karte = max(2, Typpunkte des Originals) (Nutzer-Entscheid 07.12.2026, Plan Abschnitt 6).
+    Wird nie gespeichert, sondern hier wie beim Verbuchen aus dem Original berechnet. */
+export function punktZiel(f: Frage): number {
+  return zielAusTyppunkten(typpunkte(f.typ));
+}
 
 /** Die faelligen Karten, die Ueben WIRKLICH ziehen kann: es gibt die Frage, sie passt zum Pruefungsteil
     (`uebenPasst`, M09 nie) und ist nicht „Kann ich schon“ – dieselben Bedingungen wie `faelligeAusDeck`
@@ -42,6 +56,8 @@ export interface DeckEintrag {
   /** Zeitpunkt der naechsten Faelligkeit, in Millisekunden. */
   faelligAb: number;
   faellig: boolean;
+  /** Nur bei Fragen mit Wissenspunkt (E3): Titel des Punkts, Gutschrift bisher, Ziel bis „sicher“. */
+  punkt?: { id: string; titel: string; gut: number; ziel: number };
 }
 
 export interface DeckStand {
@@ -60,18 +76,24 @@ export function deckStand(
   stand: Lernstand,
   nachId: (id: string) => Frage | undefined,
   jetzt: number = Date.now(),
+  /** Titel eines Wissenspunkts (`punktTitel` aus `daten/laden.ts`, Teil A); fehlt er, steht die Kennung des Punkts da. */
+  punktTitel: (id: string) => string | undefined = () => undefined,
 ): DeckStand {
   const deck = stand.fehlerDeck ?? {};
   const faelligeIds = new Set(fdDue(deck, jetzt));
   const ziehbar = new Set(faelligImUeben(stand, nachId, jetzt));
 
-  const alle: DeckEintrag[] = Object.entries(deck).map(([id, e]) => ({
-    id,
-    frage: nachId(id) ?? null,
-    streak: e.streak ?? 0,
-    faelligAb: e.due ?? 0,
-    faellig: faelligeIds.has(id),
-  }));
+  const alle: DeckEintrag[] = Object.entries(deck).map(([id, e]) => {
+    const frage = nachId(id) ?? null;
+    const p = punktVon(frage ?? undefined);
+    const eintrag: DeckEintrag = { id, frage, streak: e.streak ?? 0, faelligAb: e.due ?? 0, faellig: faelligeIds.has(id) };
+    /* `gut` ist optional im Eintrag (Plan Abschnitt 3): fehlt es, ist die Gutschrift 0. */
+    if (p && frage) {
+      const gut = typeof e.gut === "number" && Number.isFinite(e.gut) ? e.gut : 0;
+      eintrag.punkt = { id: p.id, titel: punktTitel(p.id) ?? p.id, gut, ziel: punktZiel(frage) };
+    }
+    return eintrag;
+  });
 
   /* Faelliges zuerst, und innerhalb dessen das laengst Ueberfaellige — das ist
      die Reihenfolge, in der man es abarbeiten wuerde. */

@@ -23,8 +23,13 @@ import { istText, istWahrheit, listeAus, listeVon } from "@/kern/pruefe";
    shadcns Table bringt den waagrechten Scroll-Rahmen selbst mit. */
 const ZELLE = "h-8 min-w-[4.5rem] px-2 font-mono text-[0.8125rem] disabled:opacity-80";
 
+/* Meldung 23 (A117, 08.12.2026): Spaltenkoepfe in normaler Schreibung und umbrechend. Vorher
+   uppercase + tracking-wider + (aus table.tsx) whitespace-nowrap: jeder Kopf der Kreuztabelle
+   M07-412 war 157-189 px breit und nie umbrechbar - die Tabelle lief ueber den Kartenrand.
+   `whitespace-normal` ueberschreibt nur HIER das nowrap von TableHead (cn = tailwind-merge);
+   andere Tabellen (Gantt, Statistik, Spickzettel, Rechnen) bleiben unveraendert. */
 const KOPF =
-  "px-2 pb-2 text-left text-xs font-medium tracking-wider text-muted-foreground uppercase";
+  "h-auto px-2 pb-2 align-bottom text-left text-xs leading-snug font-medium text-muted-foreground whitespace-normal hyphens-auto";
 
 /* --------------------------------------------------------------------- trace */
 export function Trace({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"trace">) {
