@@ -97,7 +97,11 @@
     ],
     "erklaerungKurz": "Docking-Stationen verbinden Laptops oder Thin Clients mit Peripherie (Monitor, Tastatur, Drucker, Netzwerk) und sind in modernen Büros Standard.",
     "erklaerungLang": "Bei der Ausstattung von Facharbeitsplätzen ist die Docking-Station eine Standardkomponente. Sie ermöglicht es, einen Laptop oder Thin Client schnell an mehrere Peripheriegeräte anzuschließen: externen Monitor (HDMI/DisplayPort), Tastatur, Maus, Drucker, und vor allem auch Netzwerkanbindung (RJ45). Dies verbessert Ergonomie und Produktivität. File-Server lokal zu installieren ist unwirtschaftlich und nicht skalierbar. Router gehören zur zentralen Infrastruktur. USV ist ein Schutzmaßnahme für kritische Serversysteme, nicht für einzelne Arbeitsplätze.",
-    "verweis": "Modul 03, Abschnitt 3.1 Netzwerk- und Arbeitsplatz-Ausstattung"
+    "verweis": "Modul 03, Abschnitt 3.1 Netzwerk- und Arbeitsplatz-Ausstattung",
+    "wissenspunkt": {
+      "id": "M03-arbeitsplatz-ausstattung",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-747",
@@ -144,7 +148,11 @@
     ],
     "erklaerungKurz": "USV puffert Stromausfälle; HE = 44,45 mm ist der Standard (IEC 60297); Klimatisierung ist essentiell für Rechenzentren.",
     "erklaerungLang": "Im professionellen Serverraum-Betrieb sind drei Faktoren kritisch: (1) USV (Unterbrechungsfreie Stromversorgung) – ermöglicht einen geordneten Shutdown oder Übergabe auf Backup-Strom bei Stromausfall. Notstromaggregate sind langsamer und für Spitzen nicht geeignet. (2) Die Rack-Höheneinheit (HE, auch \"U\") ist genormt auf 44,45 Millimeter (IEC 60297). Dies ist essentiell für Kompatibilität. (3) Wärmemanagement: Eine leistungsstarke Klimaanlage oder Kühllösung ist obligatorisch, da Server und Switches permanent Wärmeleistung abgeben. Zu wenig Kühlung führt zu Überhitzung, Drosselung und Hardware-Schäden. Ein einfacher Lüfter reicht bei höherem Durchsatz nicht aus.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Serverraum-Ausstattung und Infrastruktur"
+    "verweis": "Modul 03, Abschnitt 3.1 – Serverraum-Ausstattung und Infrastruktur",
+    "wissenspunkt": {
+      "id": "M03-arbeitsplatz-ausstattung",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M06-737",
@@ -385,6 +393,10 @@
         "Anwendungsschicht",
         "Routing"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M03-fehlersuche-schichten",
+      "naehe": "kern"
     }
   },
   {
@@ -678,6 +690,10 @@
         "max": 40,
         "schritt": 1
       }
+    },
+    "wissenspunkt": {
+      "id": "M03-energiekosten",
+      "naehe": "kern"
     }
   },
   {
@@ -725,6 +741,10 @@
         "max": 7200,
         "schritt": 300
       }
+    },
+    "wissenspunkt": {
+      "id": "M03-praefixe-rechnen",
+      "naehe": "kern"
     }
   },
   {

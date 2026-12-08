@@ -1,0 +1,231 @@
+{
+  "modul": "M03",
+  "stand": "2026-12-08",
+  "punkte": [
+    {
+      "id": "M03-topologien",
+      "titel": "Netzwerktopologien",
+      "inhalt": "Bus, Ring, Stern, erweiterter Stern/Baum und (Teil-)Masche mit Aufbau, Ausfallverhalten und Einsatz; physische gegenüber logischer Topologie; Vollvermaschung braucht n·(n−1)/2 Verbindungen; Netzarten nach Ausdehnung (PAN, LAN, MAN, WAN)."
+    },
+    {
+      "id": "M03-strukturierte-verkabelung",
+      "titel": "Strukturierte Verkabelung",
+      "inhalt": "Gliederung in Primärbereich (Standort-/Geländeverkabelung zwischen Gebäuden), Sekundärbereich (Gebäudeverkabelung zwischen Etagen) und Tertiärbereich (Etagenverkabelung vom Etagenverteiler zur Anschlussdose)."
+    },
+    {
+      "id": "M03-redundanz",
+      "titel": "Redundanz und Single Point of Failure",
+      "inhalt": "Ein Single Point of Failure legt bei Ausfall alles dahinter lahm (z. B. zentraler Switch im Stern, gemeinsame Stromversorgung); Abhilfe durch redundante Wege und Geräte: Spanning Tree gegen Schleifen, Link-Aggregation, Gateway-Redundanz, doppelte Netzteile an getrennten USVs bzw. Stromkreisen."
+    },
+    {
+      "id": "M03-vlan",
+      "titel": "VLAN-Grundlagen",
+      "inhalt": "Ein VLAN teilt einen Switch logisch in getrennte Broadcastdomänen; Access-Ports gehören einem VLAN an, Trunk-Ports führen mehrere VLANs mit 802.1Q-Tag (4 Byte, 12 Bit VLAN-ID, nutzbar 1–4094), das native VLAN läuft ungetaggt; ohne Router keine Verbindung zwischen VLANs."
+    },
+    {
+      "id": "M03-inter-vlan-routing",
+      "titel": "Inter-VLAN-Routing und Fehlersuche",
+      "inhalt": "Zwischen VLANs vermittelt ein Router oder Layer-3-Switch (je VLAN eine Schnittstelle als Gateway, alternativ Router-on-a-Stick über einen Trunk); typische Fehler sind falsches Gateway, fehlendes VLAN auf dem Trunk, fehlende Routing-Schnittstelle oder Filterregeln, DHCP über VLAN-Grenzen braucht ein Relay."
+    },
+    {
+      "id": "M03-ip-adressierung",
+      "titel": "IP-Konfiguration, Gateway, ARP und NAT",
+      "inhalt": "Ein Host prüft per Subnetzmaske, ob das Ziel im eigenen Netz liegt; sonst geht der Frame an die MAC-Adresse des Standardgateways, die er per ARP ermittelt; IP-Adressen bleiben auf dem Weg gleich, MAC-Adressen wechseln je Abschnitt; NAT/PAT übersetzt private Adressen auf eine öffentliche (Portweiterleitung für eingehende Verbindungen)."
+    },
+    {
+      "id": "M03-kopplungselemente",
+      "titel": "Hub, Switch, Router, Firewall",
+      "inhalt": "Hub (Schicht 1) gibt jedes Signal an alle Ports, eine Kollisionsdomäne; Switch (Schicht 2) lernt MAC-Adressen und leitet gezielt weiter, unbekannte Ziele und Broadcasts flutet er; Router (Schicht 3) verbindet Netze über IP-Adressen und trennt Broadcastdomänen; Firewall filtert nach Regeln."
+    },
+    {
+      "id": "M03-routing",
+      "titel": "Routingtabelle",
+      "inhalt": "Der Router wählt den Eintrag mit dem längsten passenden Präfix; die Default-Route 0.0.0.0/0 gilt für alle übrigen Ziele; direkt angeschlossene Netze erreicht er ohne Next Hop."
+    },
+    {
+      "id": "M03-medien-kabel",
+      "titel": "Übertragungsmedien",
+      "inhalt": "Twisted Pair (Kupfer, bis 100 m je Strecke, Kategorien), Lichtwellenleiter (unempfindlich gegen elektromagnetische Störungen, große Reichweite, Multimode/Singlemode) und Funk; Auswahl nach Länge, Störumgebung und Datenrate."
+    },
+    {
+      "id": "M03-client-server",
+      "titel": "Client-Server und Domäne",
+      "inhalt": "Im Client-Server-Modell stellen Server Dienste zentral bereit, Clients fordern sie an; eine Domäne (Active Directory) verwaltet Benutzer, Rechner und Rechte zentral."
+    },
+    {
+      "id": "M03-pc-komponenten",
+      "titel": "PC-Komponenten und Speicherhierarchie",
+      "inhalt": "CPU (Rechen- und Steuerwerk, Takt, Kerne, Threads durch Hyperthreading), Cache, RAM (flüchtig, reicht er nicht, wird ausgelagert), Massenspeicher (nichtflüchtig), Mainboard mit Steckplätzen; Speicherhierarchie Register–Cache–RAM–Massenspeicher: schneller heißt kleiner."
+    },
+    {
+      "id": "M03-massenspeicher",
+      "titel": "HDD, SSD und NVMe",
+      "inhalt": "HDD (Drehzahl, Zugriffszeit) gegenüber SSD (keine Mechanik, hohe IOPS); SATA-SSD rund 550 MB/s, NVMe-SSD über PCIe deutlich schneller – spürbar vor allem bei großen Datenmengen und vielen Zugriffen."
+    },
+    {
+      "id": "M03-schnittstellen",
+      "titel": "Schnittstellen und Peripherie",
+      "inhalt": "Schnittstellen (USB, USB4, Thunderbolt, HDMI, DisplayPort, PCIe) nach Einsatzzweck und Datenrate; der Steckertyp sagt nichts über die tatsächliche Datenrate; Kenngrößen der Peripherie (z. B. Auflösung, dpi, ppm)."
+    },
+    {
+      "id": "M03-uefi",
+      "titel": "UEFI und Secure Boot",
+      "inhalt": "UEFI ersetzt das BIOS als Firmware; Secure Boot startet nur signierte Bootloader und schützt so vor Bootkits; im Setup u. a. Bootreihenfolge, Firmware-Passwort, Virtualisierung."
+    },
+    {
+      "id": "M03-sensoren-aktoren",
+      "titel": "Sensoren und Aktoren",
+      "inhalt": "Sensoren erfassen Messgrößen (Temperatur, Bewegung), Aktoren setzen Steuerbefehle in Wirkung um (Relais, Türöffner, Lüfter); Auswahl nach Messbereich, Energiebedarf und Funkreichweite."
+    },
+    {
+      "id": "M03-leistungsbewertung",
+      "titel": "Leistungsbewertung und Dimensionierung",
+      "inhalt": "Den Engpass (Flaschenhals) finden: CPU, RAM, Massenspeicher oder Grafikkarte passend zur Anwendung (z. B. CAD) wählen; das Netzteil nach Summe der Leistungsaufnahme plus Reserve dimensionieren."
+    },
+    {
+      "id": "M03-usv",
+      "titel": "USV",
+      "inhalt": "Eine USV überbrückt Stromausfälle und Spannungsschwankungen, bis die Server geordnet heruntergefahren sind; Auswahl nach Leistung in Watt und Voltampere mit Reserve sowie Überbrückungszeit; automatisches Herunterfahren per Netzwerk- oder USB-Signal."
+    },
+    {
+      "id": "M03-serverschrank",
+      "titel": "19-Zoll-Serverschrank",
+      "inhalt": "Baugruppen im 19-Zoll-Rack werden in Höheneinheiten (1 HE = 1,75 Zoll) gezählt; typische Einbaulage: Patchpanel und Switches oben, schwere Geräte wie die USV unten."
+    },
+    {
+      "id": "M03-tco",
+      "titel": "Total Cost of Ownership",
+      "inhalt": "Die TCO umfassen alle Kosten über die Nutzungsdauer: Anschaffung, Energie, Wartung, Support, Schulung, Entsorgung; ein günstiger Kaufpreis kann durch hohe Betriebskosten teurer werden."
+    },
+    {
+      "id": "M03-kauf-leasing",
+      "titel": "Kauf, Kredit, Leasing und Miete",
+      "inhalt": "Kostenvergleich der Beschaffungswege über die Laufzeit: Kauf aus Eigenmitteln, Kauf auf Kredit (plus Zinsen), Leasing oder Miete (laufende Raten, Gerät bleibt beim Anbieter); Restwert und Liquidität einbeziehen."
+    },
+    {
+      "id": "M03-amortisation",
+      "titel": "Statische Amortisationsrechnung",
+      "inhalt": "Amortisationszeit = Investition ÷ jährliche Einsparung (bzw. Rückfluss nach laufenden Kosten); je kürzer, desto geringer das Risiko; Zinsen und spätere Zahlungen bleiben unberücksichtigt."
+    },
+    {
+      "id": "M03-kostenarten",
+      "titel": "Fixe und variable Kosten, Pay-per-Use",
+      "inhalt": "Fixkosten fallen unabhängig von der Nutzung an (z. B. Miete, Lizenzpauschale), variable Kosten steigen mit der Nutzung; Pay-per-Use rechnet nur die tatsächliche Nutzung ab – die Unterscheidung zeigt, ab welcher Menge sich ein Angebot lohnt."
+    },
+    {
+      "id": "M03-wertschoepfung",
+      "titel": "Wertschöpfung und Wertschöpfungskette",
+      "inhalt": "Wertschöpfung = Gesamtleistung (Umsatz) minus Vorleistungen; Wertschöpfungskette aus Kernprozessen (Beschaffung, Produktion, Absatz) und Unterstützungsprozessen; Fremdvergabe (Make or Buy) senkt die eigene Wertschöpfung."
+    },
+    {
+      "id": "M03-green-it",
+      "titel": "Green IT und Gütesiegel",
+      "inhalt": "Nachhaltige IT: Energieeffizienz, langlebige und reparierbare Geräte, Recycling; Gütesiegel wie Energy Star, Blauer Engel, TCO Certified und 80 PLUS kennzeichnen Energie-, Umwelt- und Ergonomiestandards."
+    },
+    {
+      "id": "M03-osi-schichten",
+      "titel": "OSI-Schichten und TCP/IP-Modell",
+      "inhalt": "Sieben OSI-Schichten (1 Bitübertragung bis 7 Anwendung) mit ihren Protokollen, Geräten und Dateneinheiten (Bit, Frame, Paket, Segment); Kapselung von innen nach außen; das TCP/IP-Modell fasst sie in vier Schichten zusammen."
+    },
+    {
+      "id": "M03-tcp-udp-ports",
+      "titel": "TCP, UDP und Ports",
+      "inhalt": "TCP arbeitet verbindungsorientiert (3-Wege-Handshake SYN, SYN-ACK, ACK; Bestätigung und Neuübertragung), UDP verbindungslos ohne Bestätigung; Dienste über Standard-Ports (z. B. 80 HTTP, 443 HTTPS, 53 DNS, 25 SMTP)."
+    },
+    {
+      "id": "M03-protokollablauf",
+      "titel": "Ablauf eines Webseitenaufrufs",
+      "inhalt": "Ein frisch gestarteter Client holt seine IP-Konfiguration per DHCP, löst den Namen per DNS auf, ermittelt per ARP die MAC-Adresse des Gateways, baut die TCP-Verbindung auf und verschlüsselt per TLS; HTTP überträgt die Seite."
+    },
+    {
+      "id": "M03-fehlersuche-schichten",
+      "titel": "Fehlersuche nach Schichten",
+      "inhalt": "Beobachtungen der Schicht zuordnen (Link-LED: Schicht 1, IP ohne Namen: DNS, 169.254.x.x: kein DHCP) und mit Werkzeugen wie ping, ipconfig, nslookup und tracert prüfen."
+    },
+    {
+      "id": "M03-energiekosten",
+      "titel": "Energieverbrauch und Stromkosten",
+      "inhalt": "Energie (kWh) = Leistung (kW) × Betriebsstunden; Kosten = kWh × Preis je kWh; Vergleich von Geräten über Jahre und Stückzahl."
+    },
+    {
+      "id": "M03-leistung-wirkungsgrad",
+      "titel": "Leistung und Wirkungsgrad",
+      "inhalt": "P = U × I; Wirkungsgrad η = Ausgangsleistung ÷ Eingangsleistung, also Eingang = Ausgang ÷ η; Netzteil nach Summe der Komponenten plus Reserve dimensionieren."
+    },
+    {
+      "id": "M03-arbeitsplatz-ausstattung",
+      "titel": "Arbeitsplatz- und Serverraum-Ausstattung",
+      "inhalt": "Ausstattung nach Aufgabe (Büro, CAD) und Netzanbindung (Netzwerkdose, Patchkabel, Switch); im Serverraum Rack, USV und Klimatisierung passend dimensionieren – Geräte mit hohen Anlaufströmen (z. B. Laserdrucker) nicht an die USV."
+    },
+    {
+      "id": "M03-geraeteklassen",
+      "titel": "Geräteklassen",
+      "inhalt": "Desktop, Notebook, Tablet, Smartphone, Thin Client und Terminalserver nach Einsatz wählen; Thin Clients sind zentral verwaltbar, hängen aber vom Netz und Server ab."
+    },
+    {
+      "id": "M03-kommunikationssysteme",
+      "titel": "Kommunikationssysteme",
+      "inhalt": "Telefonie, E-Mail, Chat und Videokonferenz nach Zweck; für Videokonferenzen zählen Bandbreite, Latenz und Endgeräte – hohe Latenz lässt Teilnehmende übereinander reden."
+    },
+    {
+      "id": "M03-dateisysteme",
+      "titel": "Dateisysteme und Partitionieren",
+      "inhalt": "NTFS (Rechte, Journaling, Windows), FAT32 (Dateien höchstens 4 GB, sehr kompatibel), exFAT (große Dateien, Windows und macOS, ohne Rechte), APFS (macOS, Snapshots), ext4 (Linux); erst partitionieren, dann formatieren."
+    },
+    {
+      "id": "M03-softwarearten",
+      "titel": "Softwarearten und Unternehmenssoftware",
+      "inhalt": "Systemsoftware (Betriebssystem, Treiber) gegenüber Anwendungssoftware; ERP (Enterprise Resource Planning) für Geschäftsprozesse, CRM (Customer Relationship Management) für Kundenbeziehungen, SCM (Supply Chain Management) für die Lieferkette."
+    },
+    {
+      "id": "M03-uebertragung",
+      "titel": "Übertragungsdauer und Datenrate",
+      "inhalt": "Dauer = Datenmenge in Bit ÷ Datenrate (1 Byte = 8 Bit); Datenrate = Datenmenge ÷ Zeit; Auslastung aus Menge je Zeiteinheit."
+    },
+    {
+      "id": "M03-speicherbedarf",
+      "titel": "Speicherbedarf berechnen",
+      "inhalt": "Speicherbedarf aus Pixeln × Farbtiefe, Zeichen × Byte je Zeichen oder Sicherungen × Tage × Kopien; Umrechnung Bit und Byte."
+    },
+    {
+      "id": "M03-cloud-modelle",
+      "titel": "Cloud-Servicemodelle und Bereitstellung",
+      "inhalt": "IaaS (Infrastruktur), PaaS (Plattform), SaaS (fertige Anwendung) – je höher, desto mehr übernimmt der Anbieter; Public, Private und Hybrid Cloud nach Datenschutz und Kosten."
+    },
+    {
+      "id": "M03-virtualisierung",
+      "titel": "Virtualisierung und Container",
+      "inhalt": "Eine virtuelle Maschine bringt ein eigenes Betriebssystem auf einem Hypervisor mit (Typ 1 direkt auf der Hardware, Typ 2 auf einem Wirtsbetriebssystem); Container teilen sich den Kernel des Hosts; VDI stellt Desktops zentral bereit."
+    },
+    {
+      "id": "M03-ergonomie",
+      "titel": "Ergonomie am Bildschirmarbeitsplatz",
+      "inhalt": "Anforderungen nach ArbStättV Anhang 6: einstellbarer, flimmerfreier und blendfreier Bildschirm, Sehabstand und Oberkante unter Augenhöhe, Arbeitsstuhl und Tisch, Beleuchtung und Pausen."
+    },
+    {
+      "id": "M03-barrierefreiheit",
+      "titel": "Barrierefreiheit",
+      "inhalt": "Barrierefreie IT nach BITV 2.0: Hilfsmittel wie Screenreader und Braillezeile, Vergrößerung, Sprachsteuerung, optische statt akustischer Signale und Untertitel, kontrastreiche Farben."
+    },
+    {
+      "id": "M03-praefixe",
+      "titel": "Dezimal- und Binärpräfixe",
+      "inhalt": "Dezimal (SI): k = 10³, M = 10⁶, G = 10⁹, T = 10¹²; binär (IEC): Ki = 2¹⁰ = 1024, Mi = 2²⁰, Gi = 2³⁰, Ti = 2⁴⁰; Gbit und Gibit sind verschieden."
+    },
+    {
+      "id": "M03-praefixe-rechnen",
+      "titel": "Mit Präfixen rechnen",
+      "inhalt": "Herstellerangaben dezimal, das Betriebssystem zeigt oft binär: 1 TB ≈ 931 GiB; Umrechnung über die Faktoren 1000 bzw. 1024 und von Byte in Bit (× 8)."
+    },
+    {
+      "id": "M03-wlan-baender",
+      "titel": "WLAN-Frequenzbänder und Ausleuchtung",
+      "inhalt": "2,4 GHz: größere Reichweite, wenige überlappungsfreie Kanäle, Störungen durch Mikrowelle und Bluetooth; 5 GHz: mehr Kanäle und Datenrate, geringere Reichweite; Planung mit mehreren Access Points."
+    },
+    {
+      "id": "M03-wlan-standards",
+      "titel": "WLAN-Standards",
+      "inhalt": "IEEE 802.11 mit Wi-Fi-Namen: 802.11n = Wi-Fi 4, 802.11ac = Wi-Fi 5, 802.11ax = Wi-Fi 6/6E, 802.11be = Wi-Fi 7 (u. a. 320-MHz-Kanäle, Multi-Link-Operation)."
+    }
+  ]
+}

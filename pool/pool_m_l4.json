@@ -193,7 +193,11 @@
     ],
     "erklaerungKurz": "Primärbereich: Standort-/Geländeverkabelung zwischen Gebäuden. Sekundärbereich: Steigbereich innerhalb eines Gebäudes. Tertiärbereich: Etagenverkabelung bis zur Anschlussdose.",
     "erklaerungLang": "Die strukturierte Verkabelung nach EN 50173 gliedert sich in drei Bereiche: Der Primärbereich (Geländeverkabelung) verbindet den Standortverteiler mit den Gebäudeverteilern verschiedener Gebäude, meist mit Lichtwellenleitern über größere Distanzen. Der Sekundärbereich (Steigbereich, Gebäudeverkabelung) verbindet den Gebäudeverteiler mit den Etagenverteilern innerhalb eines Gebäudes. Der Tertiärbereich (Etagenverkabelung, horizontale Verkabelung) führt vom Etagenverteiler zur Anschlussdose am Arbeitsplatz, üblicherweise mit Kupferkabeln (max. 90 m fest verlegt).",
-    "verweis": "Modul 03, Abschnitt 3.1 – Strukturierte Verkabelung (Primär-, Sekundär-, Tertiärbereich)"
+    "verweis": "Modul 03, Abschnitt 3.1 – Strukturierte Verkabelung (Primär-, Sekundär-, Tertiärbereich)",
+    "wissenspunkt": {
+      "id": "M03-strukturierte-verkabelung",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-991",
@@ -233,7 +237,11 @@
     ],
     "erklaerungKurz": "Die Strecke verläuft von der Anschlussdose (TO) über ein festverlegtes Kabel zum Patchpanel im Etagenverteiler und von dort per Patchkabel zum Switch.",
     "erklaerungLang": "Die horizontale Verkabelung beginnt an der Anschlussdose (Telecommunications Outlet) am Arbeitsplatz. Von dort führt ein fest verlegtes Kabel (max. 90 m) zum Patchpanel im Etagenverteiler, wo die Kabel sauber terminiert und über Patchkabel flexibel auf die Ports der aktiven Komponenten geschaltet werden können. Ein Patchkabel verbindet das Patchpanel schließlich mit dem Switch, der als aktive Netzwerkkomponente die Signale auswertet und weiterleitet. Die Gesamtlänge des Kanals (inkl. Patchkabel) darf 100 m nicht überschreiten.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Verkabelungsstrecke vom Arbeitsplatz zum aktiven Gerät"
+    "verweis": "Modul 03, Abschnitt 3.1 – Verkabelungsstrecke vom Arbeitsplatz zum aktiven Gerät",
+    "wissenspunkt": {
+      "id": "M03-medien-kabel",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-992",
@@ -286,7 +294,11 @@
     ],
     "erklaerungKurz": "Twisted-Pair-Kupferkabel (Cat 5e/6a) sind auf max. 100 m Segmentlänge begrenzt, Koaxialkabel ist in der strukturierten Verkabelung nicht mehr vorgesehen. Bei 250 m ist ein Lichtwellenleiter (LWL) erforderlich.",
     "erklaerungLang": "Twisted-Pair-Verkabelung (Cat 5e/6a) ist nach Norm auf eine maximale Segmentlänge von 100 m begrenzt (90 m festverlegt + 10 m Patchkabel), da die Signaldämpfung darüber zu hoch wird. Koaxialkabel ist in der modernen strukturierten Verkabelung nicht mehr vorgesehen. Für die geforderte Strecke von 250 m zwischen zwei Verteilern muss daher ein Lichtwellenleiter (LWL) eingesetzt werden, der je nach Fasertyp (Multimode/Singlemode) Reichweiten von mehreren hundert Metern bis zu vielen Kilometern erlaubt und zudem unempfindlich gegen elektromagnetische Störungen ist – auf einem Werksgelände mit Metallverarbeitung ein zusätzlicher Vorteil.",
-    "verweis": "Modul 03, Abschnitt 3.1 und 3.3 – Strukturierte Verkabelung, Übertragungsmedien und Reichweiten"
+    "verweis": "Modul 03, Abschnitt 3.1 und 3.3 – Strukturierte Verkabelung, Übertragungsmedien und Reichweiten",
+    "wissenspunkt": {
+      "id": "M03-medien-kabel",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-993",
@@ -331,7 +343,11 @@
     ],
     "erklaerungKurz": "Übliche Rack-Reihenfolge von oben nach unten: Patchpanel (Kabelmanagement), Switch, Server, USV – schwere Geräte wie die USV werden aus Stabilitätsgründen unten eingebaut.",
     "erklaerungLang": "Beim Aufbau eines 19-Zoll-Serverschranks wird üblicherweise das Patchpanel oben eingebaut, da hier die meisten Kabel von der Etagenverkabelung ankommen und ein guter Zugang für Kabelmanagement wichtig ist. Darunter folgt der Switch, der die Ports des Patchpanels aktiv verbindet – kurze Patchkabel-Wege sind vorteilhaft. Server werden mittig platziert, da sie regelmäßig gewartet werden müssen. Die USV wird aus Gründen der Statik und des Schwerpunkts ganz unten eingebaut, da sie durch die Batterien meist das schwerste Element im Rack ist und ein tiefer Schwerpunkt die Standsicherheit erhöht.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Aufbau eines 19-Zoll-Racks"
+    "verweis": "Modul 03, Abschnitt 3.1 – Aufbau eines 19-Zoll-Racks",
+    "wissenspunkt": {
+      "id": "M03-serverschrank",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-994",
@@ -384,7 +400,11 @@
     ],
     "erklaerungKurz": "Belegt: 2+1+1+4+3 = 11 HE. Frei: 42 − 11 = 31 HE.",
     "erklaerungLang": "Eine Höheneinheit (HE) entspricht 1,75 Zoll bzw. 4,45 cm Einbauhöhe im 19-Zoll-Rack. Die belegte Höhe ergibt sich aus der Summe aller verbauten Geräte: Patchpanel 2 HE + 2 Switches à 1 HE (=2 HE) + Server 4 HE + USV 3 HE = 2+2+4+3 = 11 HE. Bei einer nutzbaren Gesamthöhe von 42 HE verbleiben somit 42 − 11 = 31 HE frei für zukünftige Erweiterungen.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Höheneinheiten (HE) im 19-Zoll-Rack"
+    "verweis": "Modul 03, Abschnitt 3.1 – Höheneinheiten (HE) im 19-Zoll-Rack",
+    "wissenspunkt": {
+      "id": "M03-serverschrank",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-950",

@@ -58,7 +58,11 @@
     ],
     "erklaerungKurz": "Mit Maske 255.255.255.0 liegt der PC im Netz 192.168.10.0/24 (Hosts .1–.254). Das Gateway 192.168.20.1 liegt in einem anderen Netz und ist daher unerreichbar.",
     "erklaerungLang": "Aus IPv4-Adresse 192.168.10.50 und Subnetzmaske 255.255.255.0 ergibt sich das Netz 192.168.10.0/24 mit dem gültigen Hostbereich 192.168.10.1 bis 192.168.10.254. Ein Standardgateway muss im selben Subnetz wie der Client liegen, da der PC nur direkt mit Adressen im eigenen Netz kommunizieren kann. Der eingetragene Wert 192.168.20.1 gehört zum Netz 192.168.20.0/24 und ist damit für diesen Client nicht direkt erreichbar – jeglicher Verkehr in andere Netze schlägt fehl. Korrekt wäre ein Gateway aus 192.168.10.0/24, z. B. 192.168.10.1. Alle übrigen Werte (IPv4-Adresse, Maske, DNS-Server, DNS-Suffix) sind konsistent und korrekt.",
-    "verweis": "Modul 03, Abschnitt 3.1, Netzwerkkomponenten"
+    "verweis": "Modul 03, Abschnitt 3.1, Netzwerkkomponenten",
+    "wissenspunkt": {
+      "id": "M03-ip-adressierung",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-981",
@@ -119,7 +123,11 @@
     ],
     "erklaerungKurz": "Die eingetragene Maske 255.255.0.0 (/16) widerspricht dem dokumentierten /24-Konzept und macht das gesamte 192.168.0.0/16 statt nur 192.168.30.0/24 zum lokalen Netz – dadurch stellt der PC Pakete an Nachbarabteilungen direkt zu, statt sie an das Gateway zu schicken, und erreicht sie nicht.",
     "erklaerungLang": "Laut Konzept soll jede Abteilung ein eigenes /24-Netz (255.255.255.0) bilden, sodass z. B. 192.168.30.0/24 und 192.168.40.0/24 getrennte Segmente sind, die nur über den Router/die Firewall kommunizieren. Der Client trägt jedoch die Maske 255.255.0.0 (/16) ein. Damit betrachtet der PC alle Adressen von 192.168.0.0 bis 192.168.255.255 als sein lokales Netz und versucht, Rechner anderer Abteilungen direkt per ARP anzusprechen, statt den Verkehr über das Gateway zu routen. Da diese Rechner in einem anderen Segment liegen, beantworten sie die ARP-Anfrage nicht – die Verbindung scheitert. Korrekt wäre 255.255.255.0. IPv4-Adresse, Gateway und DNS-Server passen zum dokumentierten Netz 192.168.30.0/24 und sind korrekt.",
-    "verweis": "Modul 03, Abschnitt 3.1 und 3.2, Netzwerkkomponenten und Übertragungsmedien"
+    "verweis": "Modul 03, Abschnitt 3.1 und 3.2, Netzwerkkomponenten und Übertragungsmedien",
+    "wissenspunkt": {
+      "id": "M03-ip-adressierung",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-982",
@@ -180,7 +188,11 @@
     ],
     "erklaerungKurz": "Bei Netz 192.168.40.0/24 ist 192.168.40.255 die Broadcast-Adresse des Netzes – sie kann keinem Host, also auch keinem DNS-Server, zugewiesen werden.",
     "erklaerungLang": "Im Netz 192.168.40.0/24 (Maske 255.255.255.0) ist 192.168.40.0 die Netzadresse und 192.168.40.255 die Broadcast-Adresse dieses Segments. Broadcast-Adressen sind reserviert, um alle Hosts im Netz gleichzeitig zu adressieren, und dürfen keinem einzelnen Gerät wie einem DNS-Server zugewiesen werden. Ein als DNS-Server eingetragener Wert 192.168.40.255 ist daher nicht erreichbar, wodurch Namensauflösung fehlschlägt, während IP-basierte Verbindungen (z. B. per IP-Adresse) weiterhin funktionieren. Korrekt wäre ein regulärer Host aus dem Bereich 192.168.40.1–192.168.40.254, z. B. 192.168.40.5. IPv4-Adresse, Maske, Gateway und DNS-Suffix sind korrekt.",
-    "verweis": "Modul 03, Abschnitt 3.1, Netzwerkkomponenten"
+    "verweis": "Modul 03, Abschnitt 3.1, Netzwerkkomponenten",
+    "wissenspunkt": {
+      "id": "M03-ip-adressierung",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M04-997",

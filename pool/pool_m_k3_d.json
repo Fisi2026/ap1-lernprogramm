@@ -635,6 +635,10 @@
         "Fehlinvestition",
         "Budgeterhöhung"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M03-leistungsbewertung",
+      "naehe": "kern"
     }
   },
   {
@@ -676,6 +680,10 @@
         "IOPS",
         "Virtualisierung"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M03-massenspeicher",
+      "naehe": "kern"
     }
   },
   {
@@ -723,6 +731,10 @@
         "Engpass",
         "Task-Manager"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M03-leistungsbewertung",
+      "naehe": "kern"
     }
   },
   {
@@ -774,6 +786,10 @@
         "Grafikkarte",
         "Watt"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M03-leistungsbewertung",
+      "naehe": "kern"
     }
   },
   {
@@ -805,7 +821,11 @@
       "Bei großen 3D-Baugruppen begrenzen RAM und VRAM; 16 GB RAM und 4 GB VRAM reichen hier nicht."
     ],
     "erklaerungKurz": "System X erfüllt die Engpass-Komponenten für CAD (32 GB RAM, 12 GB VRAM, NVMe) und bleibt mit 1.540 Euro im Budget; System Y hat zwar mehr Kerne, aber zu wenig RAM und VRAM.",
-    "erklaerungLang": "Für CAD zählen vor allem Arbeitsspeicher, Grafikspeicher und schneller Datenträger.\n• System X: 32 GB RAM, 12 GB VRAM, NVMe – alle Anforderungen gedeckt, 60 Euro unter Budget.\n• System Y: mehr Kerne, aber 16 GB RAM und 4 GB VRAM – genau die Engpässe bei großen Modellen und zwei Monitoren.\nMerke: Die höchste Kernzahl ist nicht automatisch das beste System – die Anforderungen entscheiden."
+    "erklaerungLang": "Für CAD zählen vor allem Arbeitsspeicher, Grafikspeicher und schneller Datenträger.\n• System X: 32 GB RAM, 12 GB VRAM, NVMe – alle Anforderungen gedeckt, 60 Euro unter Budget.\n• System Y: mehr Kerne, aber 16 GB RAM und 4 GB VRAM – genau die Engpässe bei großen Modellen und zwei Monitoren.\nMerke: Die höchste Kernzahl ist nicht automatisch das beste System – die Anforderungen entscheiden.",
+    "wissenspunkt": {
+      "id": "M03-leistungsbewertung",
+      "naehe": "kern"
+    }
   },
   {
     "pruefungsteil": "AP1",
@@ -841,7 +861,11 @@
       }
     ],
     "erklaerungKurz": "A ist günstig, aber bei RAM und VRAM zu schwach; B erfüllt alles und liegt 250 Euro über dem Budget. Eine Entscheidung für B ist begründbar, wenn die Mehrkosten mit den Mindestanforderungen begründet werden.",
-    "erklaerungLang": "Die Bewertung trennt Anforderungen und Budget.\n• A: 950 Euro, aber 16 GB RAM und 4 GB VRAM verfehlen große Modelle und zwei Monitore.\n• B: alle Anforderungen erfüllt, 1.850 Euro – 250 Euro über dem Budget.\n• Eine Budgetüberschreitung schließt eine Entscheidung nicht aus; sie muss begründet und freigegeben werden.\nMerke: Bewertung = Anforderungen prüfen + Budget prüfen + begründet entscheiden."
+    "erklaerungLang": "Die Bewertung trennt Anforderungen und Budget.\n• A: 950 Euro, aber 16 GB RAM und 4 GB VRAM verfehlen große Modelle und zwei Monitore.\n• B: alle Anforderungen erfüllt, 1.850 Euro – 250 Euro über dem Budget.\n• Eine Budgetüberschreitung schließt eine Entscheidung nicht aus; sie muss begründet und freigegeben werden.\nMerke: Bewertung = Anforderungen prüfen + Budget prüfen + begründet entscheiden.",
+    "wissenspunkt": {
+      "id": "M03-leistungsbewertung",
+      "naehe": "kern"
+    }
   },
   {
     "pruefungsteil": "AP1",
@@ -885,7 +909,11 @@
       ]
     ],
     "erklaerungKurz": "SATA-SSD: SATA III, AHCI, eine Warteschlange, rund 600 MB/s. NVMe-SSD: PCIe-Lanes, NVMe-Protokoll mit vielen Warteschlangen, mehrere tausend MB/s.",
-    "erklaerungLang": "Schnittstelle und Protokoll gehören zusammen.\n• SATA-SSD: SATA III (6 Gbit/s) mit AHCI – für Festplatten entworfen, daher eine Warteschlange und rund 600 MB/s.\n• NVMe-SSD: PCIe mit NVMe – für Flash gebaut, viele Warteschlangen, PCIe 4.0 x4 rund 7.000 MB/s.\nMerke: SATA = AHCI, NVMe = PCIe."
+    "erklaerungLang": "Schnittstelle und Protokoll gehören zusammen.\n• SATA-SSD: SATA III (6 Gbit/s) mit AHCI – für Festplatten entworfen, daher eine Warteschlange und rund 600 MB/s.\n• NVMe-SSD: PCIe mit NVMe – für Flash gebaut, viele Warteschlangen, PCIe 4.0 x4 rund 7.000 MB/s.\nMerke: SATA = AHCI, NVMe = PCIe.",
+    "wissenspunkt": {
+      "id": "M03-massenspeicher",
+      "naehe": "kern"
+    }
   },
   {
     "pruefungsteil": "AP1",
@@ -916,7 +944,11 @@
       "Falsch: Bei selten gelesenen Archivdaten zählt der Preis je Terabyte – hier ist SATA (oder HDD) wirtschaftlicher."
     ],
     "erklaerungKurz": "NVMe spielt seine Stärke bei vielen parallelen Zugriffen (viele Warteschlangen, hohe IOPS) aus – typisch für Virtualisierungs- und Datenbankserver sowie CAD.",
-    "erklaerungLang": "Der Vorteil von NVMe zeigt sich nur, wenn der Datenträger der Engpass ist.\n• Viele VMs greifen gleichzeitig zu – NVMe bedient sie über viele Warteschlangen mit hohen IOPS.\n• Büro-PC und Archiv lasten den Datenträger kaum aus bzw. zählen den Preis je Terabyte.\n• Ohne M.2- oder PCIe-Steckplatz ist NVMe gar nicht einsetzbar.\nMerke: NVMe dort, wo viele parallele Zugriffe oder große Dateien den Takt vorgeben."
+    "erklaerungLang": "Der Vorteil von NVMe zeigt sich nur, wenn der Datenträger der Engpass ist.\n• Viele VMs greifen gleichzeitig zu – NVMe bedient sie über viele Warteschlangen mit hohen IOPS.\n• Büro-PC und Archiv lasten den Datenträger kaum aus bzw. zählen den Preis je Terabyte.\n• Ohne M.2- oder PCIe-Steckplatz ist NVMe gar nicht einsetzbar.\nMerke: NVMe dort, wo viele parallele Zugriffe oder große Dateien den Takt vorgeben.",
+    "wissenspunkt": {
+      "id": "M03-massenspeicher",
+      "naehe": "kern"
+    }
   },
   {
     "pruefungsteil": "AP1",
@@ -953,7 +985,11 @@
       "Falsch: Ohne Auslagerungsdatei bricht das System bei vollem RAM Programme ab oder stürzt ab; die Ursache, zu wenig RAM, bleibt."
     ],
     "erklaerungKurz": "Die Werte zeigen drei Engpässe: RAM voll (97 %, daher Auslagerung), Datenträger am Anschlag (100 %) und VRAM voll. Die CPU mit 35 % ist es nicht.",
-    "erklaerungLang": "Der Task-Manager zeigt, welche Komponente an ihrer Grenze läuft.\n• Arbeitsspeicher 97 %: das System lagert auf die SSD aus – RAM aufrüsten.\n• Datenträger 100 %: Auslagerung und Laden bremsen – NVMe-SSD.\n• GPU-Speicher 3,9 von 4 GB: VRAM voll – Grafikkarte mit mehr VRAM.\n• CPU 35 %: kein Engpass.\nMerke: Erst messen, dann die Komponente aufrüsten, die an ihrer Grenze läuft."
+    "erklaerungLang": "Der Task-Manager zeigt, welche Komponente an ihrer Grenze läuft.\n• Arbeitsspeicher 97 %: das System lagert auf die SSD aus – RAM aufrüsten.\n• Datenträger 100 %: Auslagerung und Laden bremsen – NVMe-SSD.\n• GPU-Speicher 3,9 von 4 GB: VRAM voll – Grafikkarte mit mehr VRAM.\n• CPU 35 %: kein Engpass.\nMerke: Erst messen, dann die Komponente aufrüsten, die an ihrer Grenze läuft.",
+    "wissenspunkt": {
+      "id": "M03-leistungsbewertung",
+      "naehe": "kern"
+    }
   },
   {
     "pruefungsteil": "AP1",
@@ -991,7 +1027,11 @@
       "Falsch: Die Nennleistung ist die Obergrenze der Ausgangsleistung; darüber schaltet der Schutz ab oder die Spannung bricht ein."
     ],
     "erklaerungKurz": "Bedarf rund 500 W gegen 450 W Nennleistung: unter Last Abschalten, Neustarts und Abstürze, dazu Hitze und schnellere Alterung des Netzteils.",
-    "erklaerungLang": "Rechnung: 300 W + 200 W = 500 W Bedarf, das Netzteil liefert höchstens 450 W.\n• In Lastspitzen bricht die Spannung ein oder der Überlastschutz schaltet ab.\n• Betrieb an der Grenze erzeugt Hitze und verkürzt die Lebensdauer.\n• Richtig wäre: 500 W + 20–30 % Reserve → mindestens ein 650-W-Netzteil.\nMerke: Das Netzteil muss den Lastfall tragen, nicht den Leerlauf."
+    "erklaerungLang": "Rechnung: 300 W + 200 W = 500 W Bedarf, das Netzteil liefert höchstens 450 W.\n• In Lastspitzen bricht die Spannung ein oder der Überlastschutz schaltet ab.\n• Betrieb an der Grenze erzeugt Hitze und verkürzt die Lebensdauer.\n• Richtig wäre: 500 W + 20–30 % Reserve → mindestens ein 650-W-Netzteil.\nMerke: Das Netzteil muss den Lastfall tragen, nicht den Leerlauf.",
+    "wissenspunkt": {
+      "id": "M03-leistungsbewertung",
+      "naehe": "kern"
+    }
   },
   {
     "pruefungsteil": "AP1",
@@ -1032,7 +1072,11 @@
       "Eine SSD ersetzt weder Arbeitsspeicher noch Grafikspeicher – Angebot 1 erfüllt die CAD-Anforderungen nicht."
     ],
     "erklaerungKurz": "Angebot 1 verfehlt die CAD-Anforderungen (RAM, VRAM, SATA), Angebot 2 liegt 250 Euro über dem Budget. Ohne Freigabe wird Angebot 1 gezielt bei RAM und VRAM aufgerüstet – mit Blick auf das Netzteil.",
-    "erklaerungLang": "Erst Anforderungen, dann Budget.\n• Angebot 1 ist bei Arbeitsspeicher, Grafikspeicher und Datenträger zu schwach; Angebot 2 erfüllt alles, kostet aber 250 Euro mehr – das wird begründet zur Freigabe vorgelegt.\n• Bleibt es bei 1.600 Euro, wird Angebot 1 dort aufgerüstet, wo die Engpässe liegen: RAM auf 32 GB und eine Grafikkarte mit mehr VRAM; die stärkere Grafikkarte verlangt ein größeres Netzteil.\n• Mehr Kerne oder ein dritter Monitor beheben keinen dieser Engpässe.\nMerke: Aufrüsten dort, wo der Engpass liegt – und das Netzteil mitdenken."
+    "erklaerungLang": "Erst Anforderungen, dann Budget.\n• Angebot 1 ist bei Arbeitsspeicher, Grafikspeicher und Datenträger zu schwach; Angebot 2 erfüllt alles, kostet aber 250 Euro mehr – das wird begründet zur Freigabe vorgelegt.\n• Bleibt es bei 1.600 Euro, wird Angebot 1 dort aufgerüstet, wo die Engpässe liegen: RAM auf 32 GB und eine Grafikkarte mit mehr VRAM; die stärkere Grafikkarte verlangt ein größeres Netzteil.\n• Mehr Kerne oder ein dritter Monitor beheben keinen dieser Engpässe.\nMerke: Aufrüsten dort, wo der Engpass liegt – und das Netzteil mitdenken.",
+    "wissenspunkt": {
+      "id": "M03-leistungsbewertung",
+      "naehe": "kern"
+    }
   },
   {
     "pruefungsteil": "AP1",
@@ -1074,7 +1118,11 @@
       "Die Summe stimmt nicht: 125 + 220 + 50 + 10 + 10 + 15 = 430 W, nicht 330 W."
     ],
     "erklaerungKurz": "125 + 220 + 50 + 10 + 10 + 15 = 430 W; mit 30 % Reserve 559 W → 650-W-Netzteil. 80 PLUS beschreibt den Wirkungsgrad, nicht die Leistung.",
-    "erklaerungLang": "Netzteil berechnen in drei Schritten.\n• Alle Komponenten unter Last addieren: 430 W.\n• Reserve aufschlagen: 430 W × 1,3 = 559 W; dann die nächstgrößere übliche Größe wählen: 650 W.\n• 80 PLUS (Bronze bis Titanium) sagt, wie viel der aufgenommenen Leistung nutzbar ankommt: Gold verliert weniger als Wärme und spart Strom, liefert aber nicht mehr Watt als Bronze gleicher Nennleistung.\nMerke: Leistung kommt aus der Rechnung, Wirkungsgrad aus dem Siegel."
+    "erklaerungLang": "Netzteil berechnen in drei Schritten.\n• Alle Komponenten unter Last addieren: 430 W.\n• Reserve aufschlagen: 430 W × 1,3 = 559 W; dann die nächstgrößere übliche Größe wählen: 650 W.\n• 80 PLUS (Bronze bis Titanium) sagt, wie viel der aufgenommenen Leistung nutzbar ankommt: Gold verliert weniger als Wärme und spart Strom, liefert aber nicht mehr Watt als Bronze gleicher Nennleistung.\nMerke: Leistung kommt aus der Rechnung, Wirkungsgrad aus dem Siegel.",
+    "wissenspunkt": {
+      "id": "M03-leistung-wirkungsgrad",
+      "naehe": "kern"
+    }
   },
   {
     "pruefungsteil": "AP1",
@@ -1106,7 +1154,11 @@
       "Falsch: 1.000 W reichen zwar, sind aber nicht die kleinste passende Wahl und laufen meist in einem ungünstigen Lastbereich."
     ],
     "erklaerungKurz": "170 + 285 + 60 + 16 + 20 = 551 W; × 1,25 = rund 689 W → kleinste passende Größe 750 W.",
-    "erklaerungLang": "Rechenweg in drei Schritten.\n• Summe: 170 + 285 + 60 + 2 × 8 + 20 = 551 W.\n• Reserve: 551 W × 1,25 = 688,75 W, also rund 689 W.\n• Auswahl: die nächstgrößere übliche Größe über 689 W ist 750 W.\nMerke: Summe + Reserve, dann aufrunden auf die nächste Netzteilgröße."
+    "erklaerungLang": "Rechenweg in drei Schritten.\n• Summe: 170 + 285 + 60 + 2 × 8 + 20 = 551 W.\n• Reserve: 551 W × 1,25 = 688,75 W, also rund 689 W.\n• Auswahl: die nächstgrößere übliche Größe über 689 W ist 750 W.\nMerke: Summe + Reserve, dann aufrunden auf die nächste Netzteilgröße.",
+    "wissenspunkt": {
+      "id": "M03-leistung-wirkungsgrad",
+      "naehe": "kern"
+    }
   },
   {
     "pruefungsteil": "AP1",
@@ -1144,7 +1196,11 @@
       }
     ],
     "erklaerungKurz": "Simultaneous Multithreading (Hyper-Threading) lässt jeden Kern zwei Threads bearbeiten: 12 Kerne → 24 Threads. Das nützt bei paralleler Arbeit, nicht bei einem Programm, das nur einen Kern nutzt.",
-    "erklaerungLang": "Kerne sind physische Recheneinheiten, Threads logische.\n• Mit Simultaneous Multithreading (Intel: Hyper-Threading) bearbeitet ein Kern zwei Threads abwechselnd und nutzt Wartezeiten.\n• Davon profitieren mehrere Anwendungen gleichzeitig oder Programme, die parallel rechnen (z. B. Rendern).\n• Ein Programm, das nur einen Kern nutzt, wird dadurch nicht schneller.\nMerke: Threads ≠ Kerne – ein Thread ist kein zweiter vollwertiger Kern."
+    "erklaerungLang": "Kerne sind physische Recheneinheiten, Threads logische.\n• Mit Simultaneous Multithreading (Intel: Hyper-Threading) bearbeitet ein Kern zwei Threads abwechselnd und nutzt Wartezeiten.\n• Davon profitieren mehrere Anwendungen gleichzeitig oder Programme, die parallel rechnen (z. B. Rendern).\n• Ein Programm, das nur einen Kern nutzt, wird dadurch nicht schneller.\nMerke: Threads ≠ Kerne – ein Thread ist kein zweiter vollwertiger Kern.",
+    "wissenspunkt": {
+      "id": "M03-pc-komponenten",
+      "naehe": "kern"
+    }
   },
   {
     "pruefungsteil": "AP1",
@@ -1184,7 +1240,11 @@
       }
     ],
     "erklaerungKurz": "M.2 ist nur die Bauform, DDR4 und DDR5 sind nicht steckkompatibel, VRAM liegt auf der Grafikkarte, PCIe verdoppelt je Generation die Datenrate je Lane, und mehr Kerne helfen nur bei paralleler Arbeit.",
-    "erklaerungLang": "Fünf Kenngrößen, die in der Hardwareplanung immer wieder auftauchen.\n• M.2 = Bauform: SATA- und NVMe-SSDs gibt es beide als M.2.\n• DDR5 hat eine andere Kerbe und Spannung – passt nicht in DDR4-Steckplätze.\n• VRAM gehört der Grafikkarte; ist er voll, muss sie aus dem RAM nachladen.\n• PCIe 3.0 → 4.0 → 5.0: je Generation etwa doppelte Datenrate je Lane.\n• Mehr Kerne nützen nur, wenn die Software parallel arbeitet.\nMerke: Bauform, Schnittstelle und Protokoll sind drei verschiedene Dinge."
+    "erklaerungLang": "Fünf Kenngrößen, die in der Hardwareplanung immer wieder auftauchen.\n• M.2 = Bauform: SATA- und NVMe-SSDs gibt es beide als M.2.\n• DDR5 hat eine andere Kerbe und Spannung – passt nicht in DDR4-Steckplätze.\n• VRAM gehört der Grafikkarte; ist er voll, muss sie aus dem RAM nachladen.\n• PCIe 3.0 → 4.0 → 5.0: je Generation etwa doppelte Datenrate je Lane.\n• Mehr Kerne nützen nur, wenn die Software parallel arbeitet.\nMerke: Bauform, Schnittstelle und Protokoll sind drei verschiedene Dinge.",
+    "wissenspunkt": {
+      "id": "M03-leistungsbewertung",
+      "naehe": "kern"
+    }
   },
   {
     "pruefungsteil": "AP1",
@@ -1215,6 +1275,10 @@
       "Falsch: Engpässe gibt es auch im PC selbst – etwa RAM, VRAM oder Datenträger."
     ],
     "erklaerungKurz": "Der Engpass ist die Komponente, die als erste voll ausgelastet ist; sie bestimmt die Leistung des ganzen Systems, egal wie stark die übrigen Teile sind.",
-    "erklaerungLang": "Ein System ist nur so schnell wie sein langsamstes beteiligtes Glied.\n• Beispiel: starke CPU, aber RAM voll – das System lagert aus und wird langsam.\n• Den Engpass zeigt die Auslastung im Task-Manager oder Ressourcenmonitor.\n• Aufrüsten lohnt nur an der Komponente, die an ihrer Grenze läuft.\nMerke: Engpass = die Komponente, die zuerst bei 100 % steht."
+    "erklaerungLang": "Ein System ist nur so schnell wie sein langsamstes beteiligtes Glied.\n• Beispiel: starke CPU, aber RAM voll – das System lagert aus und wird langsam.\n• Den Engpass zeigt die Auslastung im Task-Manager oder Ressourcenmonitor.\n• Aufrüsten lohnt nur an der Komponente, die an ihrer Grenze läuft.\nMerke: Engpass = die Komponente, die zuerst bei 100 % steht.",
+    "wissenspunkt": {
+      "id": "M03-leistungsbewertung",
+      "naehe": "kern"
+    }
   }
 ]

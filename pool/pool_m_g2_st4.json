@@ -37,7 +37,11 @@
     ],
     "erklaerungKurz": "CAD ist gleichzeitig grafik-, speicher- und I/O-intensiv: dedizierte GPU mit eigenem Grafikspeicher, mehr RAM, NVMe statt SATA – und ein Netzteil, das die höhere Leistungsaufnahme trägt.",
     "erklaerungLang": "Eine integrierte Grafikeinheit nutzt einen Teil des Systemarbeitsspeichers als Grafikspeicher und konkurriert dabei mit der CPU um Speicherbandbreite; für große 3D-Baugruppen reicht das nicht. Zu wenig Arbeitsspeicher führt zum Auslagern auf den Massenspeicher, was um Größenordnungen langsamer ist als RAM-Zugriffe. SATA III begrenzt auf 6 Gbit/s brutto (etwa 600 MB/s), während NVMe-SSDs über PCIe ein Vielfaches erreichen – beim Laden großer Modelldateien spürbar. Wer eine dedizierte Grafikkarte nachrüstet, muss die zusätzliche Leistungsaufnahme beim Netzteil einplanen (Reserve, passende Anschlüsse). Das Absenken der Auflösung verringert dagegen nur den Aufwand für die Bildausgabe und ersetzt keine Aufrüstung.",
-    "verweis": "Modul 03, Abschnitt 3.3 – Hardwareplanung: SATA vs. NVMe, Engpässe, Netzteil"
+    "verweis": "Modul 03, Abschnitt 3.3 – Hardwareplanung: SATA vs. NVMe, Engpässe, Netzteil",
+    "wissenspunkt": {
+      "id": "M03-leistungsbewertung",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-908",
@@ -115,6 +119,10 @@
         "max": 8000,
         "schritt": 500
       }
+    },
+    "wissenspunkt": {
+      "id": "M03-energiekosten",
+      "naehe": "kern"
     }
   },
   {

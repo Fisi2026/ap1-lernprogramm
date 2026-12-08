@@ -339,7 +339,11 @@
       "Richtig: 120 m liegen deutlich über der zulässigen Gesamtstrecke von 100 m.",
       "Ohne Verbindung auf der Leitung kommt gar kein DHCP zustande – die Ursache liegt eine Schicht tiefer, in der zu langen Strecke.",
       "Eine höhere Kategorie erhöht die mögliche Bandbreite; für die Endgeräte ist sie abwärtskompatibel und niemals „zu hoch“."
-    ]
+    ],
+    "wissenspunkt": {
+      "id": "M03-medien-kabel",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-910",
@@ -382,7 +386,11 @@
       "Richtig: Erst die Gesamtkosten über die Nutzungsdauer machen Angebote mit unterschiedlichem Verbrauch vergleichbar.",
       "Der Anschaffungspreis blendet die Betriebskosten aus – hier führt genau das zur falschen Entscheidung.",
       "Die Energiekosten sind ein wichtiger, aber nicht automatisch der größte Posten; bei diesen Geräten liegen sie deutlich unter dem Anschaffungswert."
-    ]
+    ],
+    "wissenspunkt": {
+      "id": "M03-tco",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M05-964",

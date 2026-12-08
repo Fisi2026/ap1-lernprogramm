@@ -41,7 +41,11 @@
     },
     "erklaerungKurz": "Die Core-Switches sind redundant, ihre gemeinsame USV aber nicht: Sie ist der Single Point of Failure, dessen Ausfall beide Switches gleichzeitig abschaltet.",
     "erklaerungLang": "Redundanz schützt nur gegen Ursachen, die nicht alle doppelten Komponenten zugleich treffen.\n• Redundanz: Zwei Core-Switches fangen den Defekt EINES Switches ab – der zweite übernimmt.\n• Gemeinsame Stromversorgung: Beide hängen an derselben USV; ist deren Akku leer, verlieren beide zugleich den Strom.\n• Single Point of Failure: Die eine USV ist die Komponente, deren Ausfall das ganze Netz stilllegt.\n• Abhilfe: zweite USV bzw. getrennte Stromkreise, Geräte mit zwei Netzteilen (A/B-Einspeisung).\nMerke: Redundanz ist nur so stark wie ihre gemeinsamen Abhängigkeiten.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV"
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "wissenspunkt": {
+      "id": "M03-redundanz",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-777",
@@ -93,7 +97,11 @@
     },
     "erklaerungKurz": "Ein USV-Konzept klärt Aufgabe (sofort aus Akku überbrücken), Überbrückungszeit (bis zum sicheren Herunterfahren), automatisches Herunterfahren per Signal an die Server und eine redundante Einspeisung ohne Single Point of Failure.",
     "erklaerungLang": "Im Szenario versagte die USV an drei Stellen: zu kurze Laufzeit, kein Herunterfahren, nur eine USV.\n• Aufgabe: Die USV überbrückt Ausfälle und Schwankungen sofort aus Akkus, sodass nichts abstürzt.\n• Überbrückungszeit: hängt von Last und Akkukapazität ab und muss das Herunterfahren mit Reserve abdecken.\n• Herunterfahren: Die USV meldet per Netzwerkkarte oder USB an eine Shutdown-Software auf den Servern.\n• Redundanz: zwei USVs oder Stromkreise, Geräte mit zwei Netzteilen – je eines an jeder Quelle.\nMerke: Eine USV schützt nur, wenn sie lange genug hält UND die Server rechtzeitig sauber herunterfährt.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV"
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "wissenspunkt": {
+      "id": "M03-usv",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-778",
@@ -140,7 +148,11 @@
     },
     "erklaerungKurz": "Summe 1560 W, mit 25 % Reserve 1950 W. Für die Auswahl fehlen noch die Scheinleistung in VA (Leistungsfaktor), die nötige Überbrückungszeit und die Bauart.",
     "erklaerungLang": "Gerechnet wird in zwei Schritten, dann kommt die Auswahl.\n• a) 450 + 550 + 80 + 80 + 4 × 40 + 60 + 180 = 1560 W – die vier Access-Switches nicht vergessen.\n• b) 1560 W × 1,25 = 1950 W.\n• c) USVs werden in VA angegeben; über den Leistungsfaktor umrechnen (bei 0,9: 1950 W ÷ 0,9 ≈ 2167 VA).\n• c) Außerdem bestimmen Akkukapazität (Überbrückungszeit), Bauart (Online-USV für Server) und Anschlüsse die Wahl.\nMerke: Watt sagt, wie viel Last – nicht, wie lange und in welcher Qualität die USV sie trägt.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV"
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "wissenspunkt": {
+      "id": "M03-usv",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-779",
@@ -192,7 +204,11 @@
     },
     "erklaerungKurz": "Jeder Access-Switch bekommt je einen Uplink zu beiden Core-Switches, die Core-Switches sind gleichwertig und untereinander mehrfach verbunden, und Spanning Tree, Link-Bündelung und Gateway-Redundanz schalten automatisch um.",
     "erklaerungLang": "Redundanz braucht drei Ebenen: Wege, Geräte und eine Umschaltung ohne Handarbeit.\n• Wege: Dual-Homing – jeder Access-Switch hängt an BEIDEN Core-Switches; die Cores verbindet ein Leitungsbündel.\n• Geräte: zwei Core-Switches, von denen jeder die volle Last allein trägt, mit redundanten Netzteilen.\n• Umschaltung: Spanning Tree gibt blockierte Ersatzwege frei, LACP nutzt die verbleibenden Leitungen.\n• Gateway: VRRP bzw. HSRP lässt den zweiten Core-Switch die Gateway-Adresse übernehmen.\nMerke: Ohne zweiten Uplink je Access-Switch nützt der zweite Core-Switch nichts.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV"
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "wissenspunkt": {
+      "id": "M03-redundanz",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-780",
@@ -243,7 +259,11 @@
     },
     "erklaerungKurz": "Unzureichend: Die gemeinsame Stromversorgung ist ein Single Point of Failure. Verbesserung: getrennte Stromkreise bzw. zwei USVs, jeder Core-Switch mit zwei Netzteilen an beiden Quellen.",
     "erklaerungLang": "Die Bewertung hängt an einer Frage: Gibt es eine Ursache, die beide redundanten Geräte zugleich trifft?\n• Bewertung: ja – fällt die gemeinsame Stromversorgung aus, fallen beide Core-Switches gleichzeitig aus.\n• Damit ist die Redundanz der Switches wirkungslos, die Stromversorgung ist der Single Point of Failure.\n• Verbesserung: zwei getrennte Stromkreise oder zwei USVs (A/B-Einspeisung), jedes Gerät mit zwei Netzteilen.\nMerke: Redundante Geräte brauchen auch redundante Versorgung.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV"
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "wissenspunkt": {
+      "id": "M03-redundanz",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-781",
@@ -295,7 +315,11 @@
     },
     "erklaerungKurz": "Redundante Leitungen bilden Schleifen: Broadcasts kreisen endlos (Broadcast-Sturm), MAC-Tabellen flattern. Das Spanning Tree Protocol blockiert redundante Ports logisch und gibt sie bei Ausfall frei.",
     "erklaerungLang": "Switches leiten Broadcasts an alle Ports weiter – in einer Schleife kommen sie immer wieder an.\n• Problem: Ethernet-Frames haben keine Lebensdauer (TTL); sie kreisen und vervielfachen sich – Broadcast-Sturm.\n• Folge: Dieselbe MAC-Adresse taucht an wechselnden Ports auf (MAC-Flattern), das Netz ist überlastet.\n• Protokoll: Spanning Tree (STP, IEEE 802.1D) bzw. Rapid Spanning Tree (RSTP).\n• Aufgabe: Es blockiert redundante Ports logisch zu einem schleifenfreien Baum und gibt sie bei Ausfall frei.\nMerke: Redundante Kabel ja – aber nur mit Spanning Tree.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV"
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "wissenspunkt": {
+      "id": "M03-redundanz",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-782",
@@ -326,7 +350,11 @@
     ],
     "erklaerungKurz": "Die zentrale USV: Ihr Ausfall schaltet beide Core-Switches zugleich ab. Wege und Switches sind dagegen doppelt vorhanden.",
     "erklaerungLang": "Ein Single Point of Failure ist eine Komponente ohne Ersatz, deren Ausfall das Ganze stoppt.\n• Core-Switches: doppelt vorhanden, jeder Access-Switch erreicht beide – kein SPOF.\n• Core-Verbindung: zwei Leitungen – eine darf ausfallen.\n• Access-Switch: sein Ausfall trifft nur seine Abteilung, nicht das ganze Netz.\n• USV: nur einmal vorhanden, versorgt beide Cores – ihr Ausfall legt alles lahm.\nMerke: Suche die Komponente, an der alle redundanten Teile gemeinsam hängen.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV"
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "wissenspunkt": {
+      "id": "M03-redundanz",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-783",
@@ -362,7 +390,11 @@
     ],
     "erklaerungKurz": "700 + 150 + 120 + 50 + 180 = 1200 W; × 1,25 = 1500 W; 1500 W ÷ 0,8 = 1875 VA.",
     "erklaerungLang": "Die USV-Rechnung hat drei Schritte: Summe, Reserve, Umrechnung in Scheinleistung.\n• Summe: 2 × 350 + 2 × 75 + 4 × 30 + 50 + 180 = 700 + 150 + 120 + 50 + 180 = 1200 W.\n• Reserve: 1200 W × 1,25 = 1500 W.\n• Scheinleistung: Watt ÷ Leistungsfaktor = 1500 ÷ 0,8 = 1875 VA – die VA-Zahl ist immer die größere.\nMerke: VA = W ÷ Leistungsfaktor.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV"
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "wissenspunkt": {
+      "id": "M03-usv",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-784",
@@ -393,7 +425,11 @@
     ],
     "erklaerungKurz": "Shutdown-Software mit Signal der USV, eine an Last und Herunterfahrzeit angepasste Überbrückungszeit und eine zweite USV für Geräte mit zwei Netzteilen.",
     "erklaerungLang": "Ein USV-Konzept muss Laufzeit, Herunterfahren und Redundanz abdecken.\n• Shutdown-Software: wertet die Meldung der USV-Netzwerkkarte aus und fährt rechtzeitig herunter.\n• Überbrückungszeit: nach Last und benötigter Zeit zum Herunterfahren bemessen.\n• Zweite USV: Geräte mit zwei Netzteilen an zwei Quellen beseitigen den Single Point of Failure.\n• Falsch: Ein Notstromaggregat braucht Anlaufzeit, Akkus müssen regelmäßig getestet werden, Arbeitsplätze überlasten die Server-USV.\nMerke: Laufzeit, Herunterfahren, Redundanz – die drei Säulen des USV-Konzepts.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV"
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "wissenspunkt": {
+      "id": "M03-usv",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-785",
@@ -425,7 +461,11 @@
     ],
     "erklaerungKurz": "Wirkleistung = Scheinleistung × Leistungsfaktor = 2000 × 0,8 = 1600 W – zu wenig für 1950 W.",
     "erklaerungLang": "Auf USVs steht meist die Scheinleistung in Voltampere, die Last wird in Watt gerechnet.\n• Umrechnung: W = VA × Leistungsfaktor, also 2000 VA × 0,8 = 1600 W.\n• 1600 W < 1950 W: Die USV wäre überlastet.\n• Nötig wären mindestens 1950 W ÷ 0,8 ≈ 2438 VA.\nMerke: Die VA-Angabe ist immer größer als die nutzbare Leistung in Watt.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV"
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "wissenspunkt": {
+      "id": "M03-usv",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-786",
@@ -464,7 +504,11 @@
     ],
     "erklaerungKurz": "Offline (VFD) schaltet erst bei Ausfall um, Line-Interactive (VI) regelt zusätzlich die Spannung, Online (VFI) wandelt dauernd doppelt und hat keine Umschaltzeit; ein Notstromaggregat überbrückt lange Ausfälle nach Anlauf.",
     "erklaerungLang": "Die Bauarten unterscheiden sich darin, wie stark die Last vom Stromnetz entkoppelt ist.\n• Offline-USV (VFD): Last am Netz, bei Ausfall Umschaltung auf Akku (wenige Millisekunden) – Arbeitsplätze.\n• Line-Interactive (VI): wie Offline, gleicht aber Über- und Unterspannung aus – kleine Server.\n• Online-USV (VFI, Doppelwandler): Last hängt dauernd am Wechselrichter, keine Umschaltzeit – Serverraum.\n• Notstromaggregat: Generator mit Anlaufzeit, wird mit einer USV kombiniert.\nMerke: Für Server die Online-USV (VFI) – sie hat keine Umschaltzeit.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV"
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "wissenspunkt": {
+      "id": "M03-redundanz",
+      "naehe": "rand"
+    }
   },
   {
     "id": "M03-787",
@@ -495,7 +539,11 @@
     ],
     "erklaerungKurz": "Spanning Tree hatte die Uplinks zum zweiten Core-Switch blockiert und gibt sie nach dem Ausfall automatisch frei.",
     "erklaerungLang": "Doppelte Uplinks sind im Normalbetrieb teilweise blockiert, damit keine Schleife entsteht.\n• Fällt Core-Switch 1 aus, berechnet Spanning Tree den Baum neu und gibt den Ersatzweg frei.\n• Mit RSTP dauert das wenige Sekunden, ohne Eingriff des Administrators.\n• Umstecken per Hand wäre gerade keine automatische Umschaltung.\nMerke: Spanning Tree = Ersatzweg liegt bereit, ist blockiert und wird im Fehlerfall frei.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV"
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "wissenspunkt": {
+      "id": "M03-redundanz",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-788",
@@ -526,7 +574,11 @@
     ],
     "erklaerungKurz": "Eine zweite USV: Jeder Core-Switch bekommt ein Netzteil an USV A und eines an USV B (A/B-Einspeisung).",
     "erklaerungLang": "Redundante Netzteile helfen nur, wenn sie an verschiedenen Quellen hängen.\n• A/B-Einspeisung: Fällt eine USV aus, versorgt die andere weiter.\n• Beide Netzteile an derselben USV: schützt gegen Netzteildefekt, nicht gegen USV-Ausfall.\n• Ein Switch ohne USV: übersteht keinen Stromausfall, also keine echte Redundanz.\n• Größere USV: bleibt eine einzelne Komponente.\nMerke: Zwei Netzteile + zwei Quellen = echte Stromredundanz.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV"
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "wissenspunkt": {
+      "id": "M03-redundanz",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-789",
@@ -557,7 +609,11 @@
     ],
     "erklaerungKurz": "Es ist eine Schleife entstanden: Broadcasts kreisen endlos, weil Ethernet-Frames keine Lebensdauer haben – ein Broadcast-Sturm.",
     "erklaerungLang": "Ohne Spanning Tree wird jede zweite Verbindung zwischen Switches zur Schleife.\n• Ein Broadcast geht über Kabel 1 hin und über Kabel 2 zurück – und immer weiter.\n• Jeder Switch vervielfacht ihn an alle Ports: Broadcast-Sturm, Netz ausgelastet.\n• Switches arbeiten im Vollduplex; Adresskonflikte entstehen auf Schicht 3, nicht durch Kabel.\nMerke: Schleife + kein Spanning Tree = Broadcast-Sturm.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV"
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "wissenspunkt": {
+      "id": "M03-redundanz",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-790",
@@ -600,7 +656,11 @@
     ],
     "erklaerungKurz": "Spanning Tree verhindert Schleifen, LACP bündelt Leitungen, Stacking macht mehrere Switches zu einem, VRRP/HSRP sichert das Gateway, redundante Netzteile sichern die Stromzufuhr eines Geräts.",
     "erklaerungLang": "Jedes Verfahren schützt eine andere Ebene des Netzes.\n• Spanning Tree (STP/RSTP): Schleifenvermeidung durch logisch blockierte Ports.\n• Link Aggregation (LACP): mehrere Leitungen als eine – mehr Bandbreite und Ausfallschutz einer Leitung.\n• Stacking: mehrere Switches als ein Gerät mit gemeinsamer Verwaltung.\n• VRRP/HSRP: virtuelle Gateway-Adresse, die ein zweiter Router bzw. L3-Switch übernimmt.\n• Redundante Netzteile: Gerät läuft weiter, wenn ein Netzteil oder ein Stromkreis ausfällt.\nMerke: Wege (STP, LACP), Geräte (Stack), Gateway (VRRP), Strom (Netzteile).",
-    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV"
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "wissenspunkt": {
+      "id": "M03-redundanz",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-791",
@@ -631,7 +691,11 @@
     ],
     "erklaerungKurz": "Ein Gateway-Redundanzprotokoll wie VRRP oder HSRP: Beide Core-Switches teilen sich eine virtuelle Gateway-Adresse, die bei Ausfall Core-Switch 2 übernimmt.",
     "erklaerungLang": "Die Clients kennen nur EINE Gateway-Adresse – sie muss auf einem anderen Gerät weiterleben.\n• VRRP/HSRP: 192.168.10.1 wird virtuell; aktiv ist Core 1, Core 2 übernimmt bei Ausfall.\n• Clients merken nichts, ihre Konfiguration bleibt gleich.\n• Spanning Tree schaltet Wege auf Schicht 2 um, keine Gateway-Adressen.\n• Eine kürzere Lease-Zeit hilft nicht, solange es kein zweites Gateway gibt.\nMerke: Gateway-Redundanz = virtuelle IP, die zwischen zwei Geräten wandert.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV"
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "wissenspunkt": {
+      "id": "M03-redundanz",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-792",
@@ -662,7 +726,11 @@
     ],
     "erklaerungKurz": "Eine Shutdown-Software (Agent) auf den Servern, die das Signal der USV-Netzwerkkarte empfängt und rechtzeitig herunterfährt.",
     "erklaerungLang": "Die USV kann nur melden – herunterfahren muss das Betriebssystem des Servers.\n• Die Netzwerkkarte der USV sendet Stromausfall und Restlaufzeit ins Netz.\n• Eine Shutdown-Software auf jedem Server wertet das aus und fährt bei Schwellwert herunter.\n• Ein größerer Akku verschiebt das Problem nur – irgendwann ist auch er leer.\nMerke: USV + Netzwerkkarte + Agent auf dem Server = automatisches Herunterfahren.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV"
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "wissenspunkt": {
+      "id": "M03-usv",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-793",
@@ -703,7 +771,11 @@
     ],
     "erklaerungKurz": "Die gemeinsame USV ist der Single Point of Failure. Abhilfe: zweite USV, jeder Core-Switch mit je einem Netzteil an jeder USV.",
     "erklaerungLang": "Redundanz scheitert, wenn eine gemeinsame Abhängigkeit alle Kopien zugleich trifft.\n• Ursache: Beide Core-Switches hängen an derselben USV – ein Single Point of Failure.\n• Die zwei Leitungen schützen nur vor dem Ausfall einer Leitung, nicht vor Stromausfall.\n• Abhilfe: zweite USV und A/B-Einspeisung über die zwei Netzteile jedes Core-Switches.\n• Ergänzend: Shutdown-Software, damit die Server vor Akku-Ende sauber herunterfahren.\nMerke: Erst die gemeinsame Abhängigkeit finden, dann sie verdoppeln.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV"
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "wissenspunkt": {
+      "id": "M03-redundanz",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-794",
@@ -744,7 +816,11 @@
     ],
     "erklaerungKurz": "Der zweite Uplink hat eine Schleife gebildet, Broadcasts kreisen (Broadcast-Sturm). Spanning Tree einschalten: Ein Uplink wird blockiert und erst bei Ausfall frei.",
     "erklaerungLang": "Ein zweiter Uplink ohne Spanning Tree ist eine Schleife.\n• Access – Core 1 – Core 2 – Access: Broadcasts laufen im Kreis und vervielfachen sich.\n• MAC-Tabellen flattern, die Last steigt bis zum Stillstand.\n• Spanning Tree blockiert einen der beiden Uplinks logisch und gibt ihn frei, wenn der andere ausfällt.\nMerke: Redundanter Uplink nur mit Spanning Tree.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV"
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "wissenspunkt": {
+      "id": "M03-redundanz",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-795",
@@ -782,7 +858,11 @@
     ],
     "erklaerungKurz": "Link Aggregation (LACP) bündelt die Leitungen; fällt eine aus, läuft der Verkehr über die verbleibende weiter.",
     "erklaerungLang": "Link Aggregation fasst mehrere Ports zu einem logischen Kanal zusammen.\n• Vorteil 1: Die Bandbreite addiert sich (2 × 10 Gbit/s).\n• Vorteil 2: Fällt eine Leitung aus, läuft die Verbindung mit weniger Bandbreite weiter.\n• Spanning Tree sieht das Bündel als EINE Verbindung und blockiert nichts davon.\nMerke: LACP = Leitungen bündeln, mehr Bandbreite und Ausfallschutz.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV"
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "wissenspunkt": {
+      "id": "M03-redundanz",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M06-543",
