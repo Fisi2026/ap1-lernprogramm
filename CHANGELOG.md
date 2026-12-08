@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.14.26
+
+- Wissenspunkte jetzt auch für Modul 08 (Wirtschafts- und Sozialkunde, AP2): 25 Punkte an allen M08-Fragen. Das Fehler-Deck wiederholt dort eine falsche Antwort mit einer anderen Frage zum selben Punkt.
+- Sechs neue Fragen in M08 (M08-116, -206, -340, -348, -349, -350), damit jeder Punkt im eigenen Thema wiederholt werden kann.
+- Fehler-Deck: Zwei Karten zum selben Wissenspunkt blockieren sich nicht mehr gegenseitig – liegt kein freies Gegenstück vor, dient die andere Deck-Karte als Wiederholung.
+
 ## v2.14.25
 
 - Wissenspunkte jetzt auch für Modul 07 (Leistungserbringung und Auftragsabschluss): 29 Punkte an allen M07-Fragen. Das Fehler-Deck wiederholt dort eine falsche Antwort mit einer anderen Frage zum selben Punkt.

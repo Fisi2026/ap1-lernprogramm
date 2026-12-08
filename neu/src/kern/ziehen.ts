@@ -143,15 +143,25 @@ function gegenstuecke(k: Ziehkontext, passt: (f: Frage) => boolean, id: string):
   const e = k.stand.fehlerDeck[id];
   const gez = e?.gez ?? [];
   const letzte10 = k.stand.lastShown.slice(-10);
-  const frei = (k.nachPunkt?.(karte.wissenspunkt.id) ?? []).filter((f) =>
-    f.id !== id && gez.indexOf(f.id) === -1 && !k.stand.fehlerDeck[f.id] &&
+  const moeglich = (k.nachPunkt?.(karte.wissenspunkt.id) ?? []).filter((f) =>
+    f.id !== id && gez.indexOf(f.id) === -1 &&
     !istGekonnt(k.stand, f.id) && letzte10.indexOf(f.id) === -1 &&
     /* ⛔ Pflicht: Punkte kreuzen Themengrenzen – jedes Gegenstueck muss zur Auswahl passen. */
     passt(f));
-  const kern = frei.filter((f) => f.wissenspunkt?.naehe === "kern");
-  const liste = kern.length ? kern : frei.filter((f) => f.wissenspunkt?.naehe === "rand");
-  /* Nutzer-Entscheid 08.12.2026: kein freies Gegenstueck → die Karte wartet, das Original kommt nie. */
+  /* A120 (08.12.2026): Gegenstuecke ohne eigenen Deck-Eintrag zuerst. Gibt es keins, duerfen andere Deck-Karten
+     desselben Punkts dienen – sonst blockieren sich Karten, deren Gegenstuecke alle selbst im Deck liegen, fuer
+     immer (gemessen: Thema „QM-Prozesse“, M05-kvp-anwenden = nur M05-123 + M05-604). Die Antwort bucht dann
+     beide: Gutschrift fuer die Karte (`bucheGegenstueck`) und die eigene Karte der Frage (`bucheEigeneKarte`). */
+  const ohneEintrag = moeglich.filter((f) => !k.stand.fehlerDeck[f.id]);
+  const liste = besteNaehe(ohneEintrag.length ? ohneEintrag : moeglich);
+  /* Nutzer-Entscheid 08.12.2026: kein Gegenstueck → die Karte wartet, das Original kommt nie. */
   return liste.length ? liste : null;
+}
+
+/** Erst `kern`, dann `rand`. */
+function besteNaehe(fragen: Frage[]): Frage[] {
+  const kern = fragen.filter((f) => f.wissenspunkt?.naehe === "kern");
+  return kern.length ? kern : fragen.filter((f) => f.wissenspunkt?.naehe === "rand");
 }
 
 /** E3 (PLAN_E3 §4): Was fuer die faellige Deck-Karte `id` gezogen wird – die Karte selbst (ohne Punkt
