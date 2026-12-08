@@ -706,6 +706,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall/VPN/IDS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-sicherheitssysteme",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "erklaeren",
@@ -762,6 +766,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall/VPN/IDS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-sicherheitssysteme",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "zuordnung",
@@ -805,6 +813,10 @@
       "grund": "ZPA 2024: T2 Z. 1551–1582 Netzsegmentierung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-sicherheitssysteme",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "mc",
@@ -836,6 +848,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-ips",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "szenario2",
@@ -877,6 +893,10 @@
       "grund": "ZPA 2024: T1-06.04 Verschlüsselung / Zugangskontrolle"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-sicherheitssysteme",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "typ": "szenario2",
@@ -918,6 +938,10 @@
       "grund": "ZPA 2024: T1-06.04 Verschlüsselung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-haertung",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "typ": "zuordnung",
@@ -957,6 +981,10 @@
       "grund": "ZPA 2024: T1-06.04 / Kurs 03 OSI"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-sicherheitssysteme",
+      "naehe": "rand"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "typ": "kreuztabelle",
@@ -1034,6 +1062,10 @@
       "grund": "ZPA 2024: T2 Z. 1551–1582 Firewall (Netz-Firewall-Regelwerk erst Teil 2, NACHSCAN N1)"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-firewall-regelwerk",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "mc",
@@ -1065,6 +1097,10 @@
       "grund": "ZPA 2024: T1-06.01 Verschlüsselung hybrid"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-verschluesselung",
+      "naehe": "kern"
+    },
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
     "typ": "mc",
@@ -1096,6 +1132,10 @@
       "grund": "ZPA 2024: T1-06.04 Zertifikat"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-signatur-hash-pki",
+      "naehe": "kern"
+    },
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
     "typ": "mc",
@@ -1127,6 +1167,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-firewall-arten",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "mc",

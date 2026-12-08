@@ -71,7 +71,7 @@ Virenschutz ist eine **technische Maßnahme** (TOM) gegen Schadsoftware (Malware
 - **Quarantäne:** Ein Fund wird isoliert statt sofort gelöscht – so lässt sich ein Fehlalarm rückgängig machen.
 - **Zentrale Verwaltung:** Im Unternehmen meldet jeder Client an eine Verwaltungskonsole; die IT sieht veraltete Signaturen und Funde auf einen Blick.
 
-**Grenze:** Virenschutz ersetzt weder Sicherheitsupdates noch Backups und Schulung. Ein befallenes Gerät wird zuerst vom Netz getrennt (siehe Datenschutzverletzung).
+**Grenze:** Virenschutz ersetzt weder Sicherheitsupdates noch Backups und Schulung. Auch eine Firewall ersetzt ihn nicht – beide ergänzen sich: Die Firewall sperrt Verbindungen nach Adressen, Ports und Regeln, der Virenschutz findet Schadcode in Dateien auf dem Rechner. Ein befallenes Gerät wird zuerst vom Netz getrennt (siehe Datenschutzverletzung).
 
 **Merksatz:** Signatur = schon bekannt, Heuristik = sieht verdächtig aus, Verhalten = tut gerade etwas Verdächtiges.
 
@@ -677,7 +677,8 @@ prüft auf dem Server.
 erkennt **Anwendungen** und Inhalte (Deep Packet Inspection) und bringt oft ein **integriertes IPS** mit.
 
 **Reaktion auf einen Alarm:** (1) Alarm prüfen – echter Angriff oder Fehlalarm? (2) betroffenes System eingrenzen,
-z. B. vom Netz trennen (3) Ursache und Ausmaß analysieren, Spuren sichern (4) Schwachstelle beheben, System bereinigen
+z. B. vom Netz trennen (3) Ursache und Ausmaß analysieren, Spuren sichern – das System dafür eingeschaltet lassen, denn Ausschalten vernichtet
+flüchtige Spuren im Arbeitsspeicher (RAM) (4) Schwachstelle beheben, System bereinigen
 (5) Vorfall dokumentieren, Regeln anpassen.
 
 | System | Hauptaufgabe |

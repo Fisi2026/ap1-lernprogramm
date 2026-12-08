@@ -350,6 +350,10 @@
       "grund": "ZPA 2024: T1-06.04 Härtung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-haertung",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "typ": "hotspot",
@@ -411,6 +415,10 @@
       "grund": "ZPA 2024: T1-06.04 Firewall"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-firewall-regelwerk",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "typ": "hotspot",
@@ -464,6 +472,10 @@
       "grund": "ZPA 2024: T1-06.04 Zugriffskontrolle"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-zugriffskontrolle",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "typ": "hotspot",

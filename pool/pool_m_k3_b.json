@@ -793,6 +793,10 @@
       "grund": "ZPA 2024: T1-06.04 RPO/RTO"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-rpo-rto",
+      "naehe": "kern"
+    },
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
     "typ": "erklaeren",
@@ -842,6 +846,10 @@
       "grund": "ZPA 2024: T1-06.04 Backup-Verfahren / 3-2-1 / GVS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-sicherungsarten",
+      "naehe": "kern"
+    },
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
     "typ": "erklaeren",
@@ -894,6 +902,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-kapazitaet",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "erklaeren",
@@ -937,6 +949,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-betrieb",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "erklaeren",
@@ -983,6 +999,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-level",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "erklaeren",
@@ -1034,6 +1054,10 @@
       "grund": "ZPA 2024: T1-06.04 RPO/RTO"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-rpo-rto",
+      "naehe": "kern"
+    },
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
     "typ": "dropdown",
@@ -1072,6 +1096,10 @@
       "grund": "ZPA 2024: T1-06.04 RPO/RTO"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-rpo-rto",
+      "naehe": "kern"
+    },
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
     "typ": "mc",
@@ -1103,6 +1131,10 @@
       "grund": "ZPA 2024: T1-06.04 RPO/RTO / 3-2-1"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-rpo-rto",
+      "naehe": "kern"
+    },
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
     "typ": "mehrfach",
@@ -1134,6 +1166,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-kapazitaet",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "lueckentext",
@@ -1168,6 +1204,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-kapazitaet",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "lueckentext",
@@ -1205,6 +1245,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-betrieb",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "mc",
@@ -1236,6 +1280,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-level",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "mc",
@@ -1267,6 +1315,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-level",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "mehrfach",
@@ -1297,6 +1349,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-betrieb",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "szenario2",
@@ -1338,6 +1394,10 @@
       "grund": "ZPA 2024: T1-06.04 Datensicherung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-backup-strategie",
+      "naehe": "kern"
+    },
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
     "typ": "szenario2",
@@ -1379,6 +1439,10 @@
       "grund": "ZPA 2024: T1-06.04 Datensicherung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-backup-strategie",
+      "naehe": "kern"
+    },
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
     "typ": "mc",
@@ -1410,6 +1474,10 @@
       "grund": "ZPA 2024: T1-06.04 Datensicherung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-backup-strategie",
+      "naehe": "kern"
+    },
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
     "typ": "mc",
@@ -1441,6 +1509,10 @@
       "grund": "ZPA 2024: T1-06.04 Datensicherung/NAS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-backup-strategie",
+      "naehe": "kern"
+    },
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
     "typ": "zuordnung",

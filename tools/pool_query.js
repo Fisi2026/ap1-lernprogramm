@@ -340,7 +340,7 @@ if (cmd === "themen") {
      ⚠️⚠️ DIE FALLE STEHT IM ARCHIV: „ue" kommt auch aus „eu"/„au" (Steuerung, dauert, Brauerei,
      Bauelemente). Ein blosses /ue/ meldet 47 Faelle, von denen 10 richtig geschrieben sind.
      ►► Deshalb ZWEI Filter, beide sichtbar: (1) steht vor dem ae/oe/ue ein Vokal, ist es eine
-     Silbengrenze, kein Umlaut. (2) Ortsableitungen auf -er (Itzehoe->Itzehoer, Lohra->Lohraer)
+     Silbengrenze, kein Umlaut. (2) Ortsableitungen auf -er (Itzehoe->Itzehoer, Lohra->Lohraer, Lemgo, Soest, Unna)
      stehen in AUSNAHMEN und werden mitgezaehlt AUSGEWIESEN, nicht still verschluckt. */
   /* ⚠️ NACHGEZOGEN AM 25.08.2026, NOCH AM SELBEN TAG: die erste Fassung kannte nur
      GmbH/AG/KG/OHG/SE/e.K. und uebersah damit "Bad Kissinger Kurverwaltung AoeR",
@@ -351,7 +351,7 @@ if (cmd === "themen") {
   const RE_FIRMA = /[A-ZÄÖÜ][A-Za-zÄÖÜäöüß0-9]+(?:[- ][A-ZÄÖÜ][A-Za-zÄÖÜäöüß0-9]+)*\s+(?:GmbH(?:\s*&\s*Co\.\s*KG)?|gGmbH|AG|KGaA|KG|OHG|GbR|eG|e\.\s?V\.|e\.\s?K\.|AöR|AoeR|SE|UG)\b/g;
   const VORSATZ = /^(Die|Der|Das|Eine|Ein|Bei|Und|Als|Im|In|Am|Von|Für|Mit|Nach|Vor|Zur|Zum|Diese|Dieser|Jede|Jeder|Wenn|Da|So|Auch|Nur|Sie|Er|Es|Wertschöpfungskette)\s+/;
   const RECHTSFORM = /^(GmbH|AG|KG|OHG|SE|UG|e\.\s?K\.|GmbH\s*&\s*Co\.\s*KG)$/;
-  const AUSNAHMEN = ["Itzehoer", "Lohraer"];          // Ort + -er, richtig geschrieben
+  const AUSNAHMEN = ["Itzehoer", "Lohraer", "Lemgoer", "Soester", "Unnaer"];          // Ort + -er, richtig geschrieben
   const saeubere = /** @param {string} n */ n => n.replace(VORSATZ, "").trim();
   /* Umlaut-Verdacht: ae/oe/ue, dem KEIN Vokal vorausgeht und dem ein Buchstabe folgt. */
   /* ⚠️⚠️ RECHTSFORM-KUERZEL BRAUCHEN EINE EIGENE, HARTE LISTE - die Silbenregel greift dort NICHT.

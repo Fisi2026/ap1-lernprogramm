@@ -1,0 +1,196 @@
+{
+  "modul": "M06",
+  "stand": "2026-12-08",
+  "punkte": [
+    {
+      "id": "M06-schutzziele",
+      "titel": "Schutzziele und ihre Maßnahmen",
+      "inhalt": "Vertraulichkeit, Integrität, Verfügbarkeit (CIA) und Authentizität benennen und jeder Maßnahme das Schutzziel zuordnen, das sie primär schützt."
+    },
+    {
+      "id": "M06-schutzziel-verletzung",
+      "titel": "Verletztes Schutzziel am Vorfall",
+      "inhalt": "An einem konkreten Vorfall (Einsicht durch Unbefugte, Manipulation, Ausfall) erkennen, welches Schutzziel verletzt ist; ein Vorfall kann mehrere verletzen."
+    },
+    {
+      "id": "M06-schutzbedarf",
+      "titel": "Schutzbedarfsfeststellung",
+      "inhalt": "Schutzbedarfskategorien normal, hoch, sehr hoch; Objektarten (Anwendung, IT-System, Raum, Kommunikationsverbindung); Vorgehen und Maximum- bzw. Kumulationsprinzip."
+    },
+    {
+      "id": "M06-risikomatrix",
+      "titel": "Risikomatrix",
+      "inhalt": "Risiko aus Eintrittswahrscheinlichkeit und Schadenshöhe einschätzen und in der Risikomatrix einordnen."
+    },
+    {
+      "id": "M06-grundschutz-kompendium",
+      "titel": "IT-Grundschutz-Kompendium und Modellierung",
+      "inhalt": "Schichten der Bausteine (z. B. ORP, CON, OPS, SYS), Anforderungen Basis/Standard/erhöht und die Zuordnung der Bausteine zu den Zielobjekten nach der Schutzbedarfsfeststellung."
+    },
+    {
+      "id": "M06-isms",
+      "titel": "ISMS",
+      "inhalt": "Ein Informationssicherheits-Managementsystem steuert Sicherheit als laufenden Prozess (Ziele, Verantwortung, Kontrolle) im PDCA-Zyklus, über einzelne Technik hinaus."
+    },
+    {
+      "id": "M06-sicherungsarten",
+      "titel": "Voll-, inkrementelle und differenzielle Sicherung",
+      "inhalt": "Was jede Sicherungsart sichert, wie groß sie wird und welche Sicherungen für eine Wiederherstellung nötig sind."
+    },
+    {
+      "id": "M06-backup-strategie",
+      "titel": "Backup-Strategie",
+      "inhalt": "3-2-1-Regel, Großvater-Vater-Sohn, Offline-Kopie gegen Ransomware, Snapshot ist kein Backup, Eignung der Sicherungsziele und Restore-Test."
+    },
+    {
+      "id": "M06-rpo-rto",
+      "titel": "RPO und RTO",
+      "inhalt": "Recovery Point Objective (tolerierbarer Datenverlust) und Recovery Time Objective (tolerierbare Ausfallzeit) unterscheiden und eine Sicherung daran prüfen."
+    },
+    {
+      "id": "M06-personenbezug",
+      "titel": "Personenbezug und Pseudonymisierung",
+      "inhalt": "Erkennen, welche Daten personenbezogen sind; Pseudonymisierung (Zuordnung nur mit getrennt verwahrtem Zusatzwissen) gegen Anonymisierung abgrenzen."
+    },
+    {
+      "id": "M06-auftragsverarbeitung",
+      "titel": "Auftragsverarbeitung und Drittland",
+      "inhalt": "Wer personenbezogene Daten durch einen Dienstleister verarbeiten lässt, braucht einen Auftragsverarbeitungsvertrag; Übermittlung in Drittländer nur mit geeigneter Grundlage."
+    },
+    {
+      "id": "M06-betroffenenrechte",
+      "titel": "Betroffenenrechte",
+      "inhalt": "Auskunft (Antwort binnen eines Monats), Berichtigung, Löschung und Datenübertragbarkeit."
+    },
+    {
+      "id": "M06-einwilligung",
+      "titel": "Einwilligung",
+      "inhalt": "Einwilligung freiwillig, ausdrücklich und nachweisbar; Widerruf jederzeit mit Wirkung für die Zukunft."
+    },
+    {
+      "id": "M06-tom",
+      "titel": "Technische und organisatorische Maßnahmen (TOM)",
+      "inhalt": "Art. 32 DSGVO verlangt angemessene TOM; Maßnahmen als technisch oder organisatorisch einordnen und Beispiele erkennen."
+    },
+    {
+      "id": "M06-datenschutz-rollen",
+      "titel": "DSGVO, BDSG und die Rollen",
+      "inhalt": "Die DSGVO gilt unmittelbar, das BDSG ergänzt sie; der Datenschutzbeauftragte ist nicht der Verantwortliche für IT-Sicherheit."
+    },
+    {
+      "id": "M06-meldepflicht",
+      "titel": "Meldepflicht bei Datenpannen",
+      "inhalt": "Verletzung des Schutzes personenbezogener Daten: Meldung an die Aufsichtsbehörde unverzüglich, möglichst binnen 72 Stunden; bei hohem Risiko auch die Betroffenen benachrichtigen."
+    },
+    {
+      "id": "M06-vorfall-reaktion",
+      "titel": "Reaktion auf einen Sicherheitsvorfall",
+      "inhalt": "Erste Schritte (melden, betroffenes System vom Netz trennen, nicht ausschalten, dokumentieren) und die Reihenfolge der Vorfallsbearbeitung."
+    },
+    {
+      "id": "M06-zugriffskontrolle",
+      "titel": "Zugriffskontrolle und minimale Rechte",
+      "inhalt": "Authentifizierung und Autorisierung unterscheiden; Least Privilege, rollenbasierte Rechte, Dienste ohne Administratorrechte, Freigabeberechtigungen."
+    },
+    {
+      "id": "M06-haertung",
+      "titel": "Systemhärtung",
+      "inhalt": "Nicht benötigte Dienste und Ports abschalten, Updates einspielen, Standardpasswörter ändern, unsichere Protokolle durch sichere ersetzen."
+    },
+    {
+      "id": "M06-firewall-regelwerk",
+      "titel": "Firewall-Regelwerk",
+      "inhalt": "Regeln werden von oben nach unten geprüft, die erste passende gilt; Deny by Default und nur nötige Freigaben."
+    },
+    {
+      "id": "M06-virenschutz",
+      "titel": "Virenschutz",
+      "inhalt": "Signaturerkennung, Verhaltensanalyse (Heuristik), Echtzeitschutz, Quarantäne und sinnvolle zentrale Festlegungen."
+    },
+    {
+      "id": "M06-personal-firewall",
+      "titel": "Personal Firewall",
+      "inhalt": "Läuft auf dem Endgerät, kennt die Programme und kann einzelnen Anwendungen den Netzzugriff sperren."
+    },
+    {
+      "id": "M06-ids-ips",
+      "titel": "IDS und IPS",
+      "inhalt": "Ein IDS erkennt und meldet, ein IPS blockiert selbstständig; Folgen von Fehlalarmen eines IPS und warum es eine Firewall ergänzt."
+    },
+    {
+      "id": "M06-ids-erkennung",
+      "titel": "Erkennungsmethoden und Fehlalarme",
+      "inhalt": "Signatur- und Anomalieerkennung, Integritätsprüfung am Host, False Positive und False Negative; Muster wie Portscans deuten."
+    },
+    {
+      "id": "M06-ids-platzierung",
+      "titel": "HIDS, NIDS und Platzierung",
+      "inhalt": "Host- und netzwerkbasiertes IDS; was ein NIDS am Spiegelport vor oder hinter der Firewall oder in der DMZ sieht; verschlüsselter Verkehr bleibt unsichtbar."
+    },
+    {
+      "id": "M06-firewall-arten",
+      "titel": "Firewall-Arten",
+      "inhalt": "Zustandsloser Paketfilter, Stateful Inspection, Application-Level-Gateway (Proxy) und Next-Generation Firewall unterscheiden."
+    },
+    {
+      "id": "M06-dmz",
+      "titel": "DMZ",
+      "inhalt": "Aus dem Internet erreichbare Server stehen in einer eigenen Zone zwischen äußerer und innerer Firewall, damit ein Einbruch dort nicht ins LAN führt."
+    },
+    {
+      "id": "M06-sicherheitssysteme",
+      "titel": "Sicherheitssysteme im Zusammenspiel",
+      "inhalt": "Aufgabe von Firewall, VLAN, VPN, IDS, IPS und Virenscanner und wie sie sich ergänzen."
+    },
+    {
+      "id": "M06-mfa",
+      "titel": "Mehr-Faktor-Authentifizierung",
+      "inhalt": "Faktoren Wissen, Besitz und Inhärenz; MFA kombiniert mindestens zwei verschiedene Faktoren."
+    },
+    {
+      "id": "M06-passwortrichtlinie",
+      "titel": "Passwörter nach heutigem Stand",
+      "inhalt": "Länge statt erzwungenem Wechsel, keine Wiederverwendung, Passwort-Manager, Speicherung als gesalzener Hash."
+    },
+    {
+      "id": "M06-social-engineering",
+      "titel": "Social-Engineering-Angriffe",
+      "inhalt": "Phishing, Spear-Phishing, CEO-Fraud, Pretexting, Baiting und Shoulder Surfing unterscheiden."
+    },
+    {
+      "id": "M06-phishing-abwehr",
+      "titel": "Phishing erkennen und abwehren",
+      "inhalt": "Merkmale einer Phishing-Mail, richtiges Verhalten, Awareness-Maßnahmen und die Reaktion auf gemeldete Vorfälle."
+    },
+    {
+      "id": "M06-raid-level",
+      "titel": "RAID-Level",
+      "inhalt": "Funktionsprinzip von RAID 0, 1, 5, 6, 10 und 0+1, Mindestzahl der Platten und wie viele Ausfälle sie verkraften."
+    },
+    {
+      "id": "M06-raid-kapazitaet",
+      "titel": "RAID-Nettokapazität",
+      "inhalt": "Nutzbare Kapazität je RAID-Level berechnen und die nötige Plattenzahl für eine Zielkapazität bestimmen."
+    },
+    {
+      "id": "M06-raid-betrieb",
+      "titel": "RAID im Betrieb",
+      "inhalt": "Degraded, Rebuild, Hot Spare, Parität, Hardware- und Software-RAID, Leistung beim Schreiben; RAID ersetzt kein Backup."
+    },
+    {
+      "id": "M06-security-by-design",
+      "titel": "Security by Design und by Default",
+      "inhalt": "Sicherheit von Anfang an in Planung und Entwicklung einbauen; sichere Voreinstellungen ab Werk."
+    },
+    {
+      "id": "M06-verschluesselung",
+      "titel": "Symmetrisch, asymmetrisch, hybrid",
+      "inhalt": "Ein gemeinsamer Schlüssel ist schnell, aber schwer zu verteilen; Schlüsselpaare lösen das; TLS verbindet beides hybrid."
+    },
+    {
+      "id": "M06-signatur-hash-pki",
+      "titel": "Hash, digitale Signatur und Zertifikat",
+      "inhalt": "Hashwert als Einwegfunktion, Signatur mit dem privaten Schlüssel (Integrität und Authentizität), Zertifikat und Zertifizierungsstelle."
+    }
+  ]
+}

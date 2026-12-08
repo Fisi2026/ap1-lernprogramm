@@ -155,6 +155,10 @@
       "grund": "ZPA 2024: T1-06.04 Security by Design"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-security-by-design",
+      "naehe": "kern"
+    },
     "thema": "Security by Design",
     "gebiet": "A3",
     "typ": "mc",
@@ -186,6 +190,10 @@
       "grund": "ZPA 2024: T1-06.04 Security/Privacy by Design"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-security-by-design",
+      "naehe": "kern"
+    },
     "thema": "Security by Design",
     "gebiet": "A3",
     "typ": "mehrfach",
@@ -221,6 +229,10 @@
       "grund": "ZPA 2024: T1-06.01 Meldepflicht Art. 33"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-meldepflicht",
+      "naehe": "kern"
+    },
     "thema": "IT-Sicherheit und Datenschutz-Vorfall",
     "gebiet": "A3",
     "typ": "mc",
@@ -252,6 +264,10 @@
       "grund": "ZPA 2024: T1-06.04 / T2 Z. 1242–1352"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-vorfall-reaktion",
+      "naehe": "kern"
+    },
     "thema": "IT-Sicherheit und Datenschutz-Vorfall",
     "gebiet": "A3",
     "typ": "mc",
@@ -489,6 +505,10 @@
       "grund": "ZPA 2024: T1-06.01 CIA"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-schutzziel-verletzung",
+      "naehe": "kern"
+    },
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
     "typ": "mehrfach",
@@ -526,6 +546,10 @@
       "grund": "ZPA 2024: T1-06.01 DSGVO/Auftragsverarbeitung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-auftragsverarbeitung",
+      "naehe": "rand"
+    },
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
     "typ": "freitext",
