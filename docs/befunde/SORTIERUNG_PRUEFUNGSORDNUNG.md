@@ -22,15 +22,15 @@ geschriebene Zahl ist eine Behauptung, kein Messwert.** Der Block unten erzeugt
 
 | Code | Prüfungsteil | Gebiet / Prüfungsbereich | Fragen | Anteil an AP1 |
 |---|---|---|---|---|
-| A1 | AP1 | Kundenbedarfe ermitteln | 173 | 14.31 % |
-| A2 | AP1 | Hard- und Software auswählen & beschaffen | 263 | 21.75 % |
-| A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 495 | 40.94 % |
-| A4 | AP1 | Kunden und Kundinnen einweisen | 68 | 5.62 % |
-| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 210 | 17.37 % |
+| A1 | AP1 | Kundenbedarfe ermitteln | 173 | 14.23 % |
+| A2 | AP1 | Hard- und Software auswählen & beschaffen | 263 | 21.63 % |
+| A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 495 | 40.71 % |
+| A4 | AP1 | Kunden und Kundinnen einweisen | 72 | 5.92 % |
+| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 213 | 17.52 % |
 | B1 | AP2 | Konzeption und Administration von IT-Systemen | 10 | — |
 | B2 | AP2 | Analyse und Entwicklung von Netzwerken | 158 | — |
 | B3 | AP2 | Wirtschafts- und Sozialkunde | 91 | — |
-| | | **Nenner AP1 (A1–A5)** | **1209** | 100 % |
+| | | **Nenner AP1 (A1–A5)** | **1216** | 100 % |
 
 **Ohne Gebiet (so gewollt):** 9 — die Fälle FALL-01, FALL-02, FALL-03, FALL-04, FALL-05, FALL-06, FALL-07, FALL-08, FALL-09.
 
@@ -155,16 +155,16 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | TOM & Rechtsgrundlagen | M06 | 11 |
 | Verschlüsselung & Signaturen | M06 | 15 |
 
-### A4 – Kunden und Kundinnen einweisen (AP1, 68 Fragen)
+### A4 – Kunden und Kundinnen einweisen (AP1, 72 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
 | Präsentation & Quellen | M02 | 8 |
-| Abnahme & Übergabe | M07 | 28 |
+| Abnahme & Übergabe | M07 | 30 |
 | Change Management | M07 | 14 |
-| Einweisung & Schulung | M07 | 18 |
+| Einweisung & Schulung | M07 | 20 |
 
-### A5 – Leistungserbringung kontrollieren & protokollieren (AP1, 210 Fragen)
+### A5 – Leistungserbringung kontrollieren & protokollieren (AP1, 213 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
@@ -173,12 +173,12 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | Netzplan & Puffer | M01 | 31 |
 | Ticketsystem & Support-Level | M01 | 32 |
 | Aufbauorganisation & Vollmachten | M07 | 36 |
-| Onsite/Remote & Nachfolgeaufträge | M07 | 11 |
+| Onsite/Remote & Nachfolgeaufträge | M07 | 12 |
 | SLA & Servicevertrag | M07 | 16 |
 | Soll-Ist & Nachkalkulation | M07 | 15 |
 | Unternehmensziele & Leitbild | M07 | 9 |
-| Vertragsarten | M07 | 17 |
-| Vertragsstörungen & Mängel | M07 | 15 |
+| Vertragsarten | M07 | 18 |
+| Vertragsstörungen & Mängel | M07 | 16 |
 
 ### B1 – Konzeption und Administration von IT-Systemen (AP2, 10 Fragen)
 
