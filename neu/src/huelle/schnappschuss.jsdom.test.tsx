@@ -18,6 +18,8 @@ import { BEREICHE } from "@/kern/route";
 import { FRAGEN } from "@/daten/laden";
 import { wirkTyp } from "@/fragetypen/register";
 import { bedeutungsbaum } from "./bedeutungsbaum";
+/* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
+vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
 
 const JETZT = new Date("2026-09-21T09:00:00+02:00").getTime();
 
@@ -55,6 +57,7 @@ afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
 
 async function zeichne(hash: string): Promise<string> {
   history.replaceState(null, "", hash);
+ 
   render(<App />);
   await act(async () => {});
   return bedeutungsbaum(document.body);

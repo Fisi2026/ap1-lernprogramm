@@ -30,7 +30,7 @@ export const DEFEKT_SCHLUESSEL = "fisi_ap1_stand_defekt";
 export const ALT_SCHLUESSEL = "ap1v2_state";
 
 /** Die Fassung des Schemas. Jede Erhoehung braucht einen Schritt in MIGRATIONEN. */
-export const STAND_VERSION = 2;
+export const STAND_VERSION = 3;
 
 const VORGABE = {
   tagesziel: 20,
@@ -100,6 +100,9 @@ export interface Lernstand {
   glossarTip: boolean;
   markierenAn: boolean;
   panelOffen: Record<string, unknown>;
+  /** E1-Timer (Nutzer-Entscheid 07.12.2026 „In den Lernstand“): ms des letzten „Start“ im Einstieg, 0 = nie.
+      Neu geladen auf `#ueben` binnen 2 h übt es weiter (`kern/einstieg.ts` `weiterUeben`). Seit Fassung 3. */
+  auswahlZeit: number;
 
   /* --- Verwaltung --- */
   version: number;
@@ -129,6 +132,7 @@ export function leererStand(): Lernstand {
     relevanzGewichtung: true, ariaAltTexte: false,
     typHilfeAus: {}, glossarTip: true, markierenAn: false,
     panelOffen: {},
+    auswahlZeit: 0,
     version: STAND_VERSION,
     rev: 0,
   };
@@ -148,6 +152,7 @@ export const SCHEMA: Record<keyof Lernstand, Art> = {
   wirtschaftNur: "janein", abrufAn: "janein", simDauerMin: "zahl",
   relevanzGewichtung: "janein", ariaAltTexte: "janein", typHilfeAus: "objekt",
   glossarTip: "janein", markierenAn: "janein", panelOffen: "objekt",
+  auswahlZeit: "zahl",
   version: "ganz", rev: "ganz",
 };
 
@@ -226,9 +231,11 @@ export type Migration = (s: Record<string, unknown>) => Record<string, unknown>;
 
 /** Die Kette, Schluessel = Ausgangsfassung.
     1 -> 2 (25.11.2026): das Feld `gekonnt` („Kann ich schon“). Ohne diesen Schritt meldete `pruefe`
-    bei JEDEM bisherigen Stand „Feld gekonnt fehlte“ als Reparatur und legte eine Sicherung an. */
+    bei JEDEM bisherigen Stand „Feld gekonnt fehlte“ als Reparatur und legte eine Sicherung an.
+    2 -> 3 (07.12.2026): das Feld `auswahlZeit` (E1-Timer), aus demselben Grund. */
 export const MIGRATIONEN: Record<number, Migration> = {
   1: (s) => ({ ...s, gekonnt: istObjekt(s.gekonnt) ? s.gekonnt : {} }),
+  2: (s) => ({ ...s, auswahlZeit: istZahl(s.auswahlZeit) ? s.auswahlZeit : 0 }),
 };
 
 export interface Wanderung {

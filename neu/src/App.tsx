@@ -10,11 +10,12 @@
    ⚠️ Der Lernstand liegt deshalb jetzt HIER und wird hinuntergereicht. Ein
       zweiter `useLernstand` im Kopf waere eine zweite Fassung desselben Standes,
       und die beiden liefen auseinander. */
-import { Suspense, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Schiene } from "@/huelle/Schiene";
 import { lies, type Bereich, type Route } from "@/kern/route";
-import { Startseite } from "@/schirme/Startseite";
+import { Einstieg } from "@/schirme/Einstieg";
+import { merkeAuswahlZeit, weiterUeben } from "@/kern/einstieg";
 import { Einzelfrage } from "@/schirme/Einzelfrage";
 import { Kopf } from "@/huelle/Kopf";
 import { Ueben } from "@/schirme/Ueben";
@@ -40,7 +41,7 @@ import { kennzahlen } from "@/kern/kennzahlen";
 import type { Messwert } from "@/huelle/Kopf";
 
 const TITEL: Partial<Record<Bereich, { titel: string; untertitel: string }>> = {
-  start: { titel: "Start", untertitel: "Was möchtest du tun?" },
+  start: { titel: "Start", untertitel: "Was willst du heute lernen?" },
   frage: { titel: "Einzelne Frage", untertitel: "Zum Nachschlagen — zählt nicht" },
   ueben: { titel: "Üben", untertitel: "Karteikasten — gezogen, nicht durchgeblättert" },
   serie: { titel: "Tagesserie", untertitel: "Fünf Fragen aus einem Gebiet – gezielt auf deine Schwäche, sobald Daten da sind" },
@@ -66,17 +67,24 @@ interface SchirmKontext {
   geheZu: (b: Bereich, frageId?: string | null) => void;
   serienLauf: SerienLauf | null;
   setSerienLauf: Dispatch<SetStateAction<SerienLauf | null>>;
+  /** E1: ob Üben schon läuft (sonst zeigt `ueben` den Einstieg) und der Weg vom Einstieg ins Üben. */
+  uebenLaeuft: boolean;
+  starteUeben: () => void;
+  zumEinstieg: () => void;
 }
 
 /* Audit 26.09.2026 (AUD-C7): EINE Tabelle statt einer Kette aus 17 Bedingungen. `Record<Bereich, …>`
    zwingt den Typpruefer, JEDEN Bereich aus `kern/route.ts` zu nennen – ein neuer Bereich ohne Schirm
    ist ein Typfehler, kein stiller „noch nicht gebaut"-Kasten mehr. */
 const SCHIRME: Record<Bereich, (k: SchirmKontext) => ReactNode> = {
-  start: ({ lernstand, geheZu, poolDa }) => <Startseite lernstand={lernstand} geheZu={geheZu} poolDa={poolDa} />,
+  /* E1 (Nutzer-Entscheid 07.12.2026): die Startseite IST der Einstieg; „Üben“ zeigt ihn, bis „Start“ gedrückt ist. */
+  start: ({ lernstand, starteUeben }) => <Einstieg lernstand={lernstand} starte={starteUeben} />,
   frage: ({ lernstand, route, geheZu }) => (
     <Einzelfrage key={route.frageId ?? ""} id={route.frageId} lernstand={lernstand} geheZu={geheZu} />
   ),
-  ueben: ({ lernstand }) => <Ueben lernstand={lernstand} />,
+  ueben: ({ lernstand, uebenLaeuft, starteUeben, zumEinstieg }) => uebenLaeuft
+    ? <Ueben lernstand={lernstand} aendereAuswahl={zumEinstieg} />
+    : <Einstieg lernstand={lernstand} starte={starteUeben} />,
   stat: ({ lernstand, poolDa }) => <Statistik stand={lernstand.stand} fragen={poolDa ? FRAGEN : []} />,
   einst: ({ lernstand, geheZu }) => <Einstellungen lernstand={lernstand} oeffneMeldungen={() => geheZu("meldungen")} />,
   fd: ({ lernstand, geheZu }) => <Fehlerdeck lernstand={lernstand} oeffneFrage={(id) => geheZu("frage", id)} />,
@@ -96,10 +104,10 @@ const SCHIRME: Record<Bereich, (k: SchirmKontext) => ReactNode> = {
 };
 
 /* N38 P1 (E63): diese Bereiche lesen den Pool NICHT (gemessen: kein Import von `daten/laden` im
-   Schirm) und zeichnen deshalb sofort. Die Startseite zeigt ohne Pool nur, was ohne ihn stimmt
-   (`kern/startseite.ts`). ⛔ Wer einem dieser Schirme den Pool gibt, nimmt ihn hier heraus –
+   Schirm) und zeichnen deshalb sofort. Die Startseite ist seit E1 (07.12.2026) der Einstieg;
+   er zaehlt Fragen und wartet deshalb wie Ueben auf den Pool. ⛔ Wer einem dieser Schirme den Pool gibt, nimmt ihn hier heraus –
    `app.pool.jsdom.test.tsx` prueft die Liste gegen die Importe. */
-export const OHNE_POOL: ReadonlySet<Bereich> = new Set<Bereich>(["start", "stat", "gen", "gantt", "netzplan", "spickzettel"]);
+export const OHNE_POOL: ReadonlySet<Bereich> = new Set<Bereich>(["stat", "gen", "gantt", "netzplan", "spickzettel"]);
 
 /* N20b: liegengebliebene Meldungen beim Start und bei wiederhergestellter
    Verbindung nachschicken. ⚠️ Fehler bleiben still – die Meldung wartet weiter. */
@@ -148,7 +156,19 @@ export default function App() {
   const [route, setRoute] = useState<Route>(() => lies(window.location.hash));
   const bereich = route.bereich;
   const { serienLauf, setSerienLauf, zieheBeimBetreten } = useSerienLauf(bereich, lernstand, poolDa);
-  const geheZu = useRoute(setRoute, zieheBeimBetreten);
+  const geheZuRoute = useRoute(setRoute, zieheBeimBetreten);
+  /* E1: „Üben“ (Leiste, Kachel, Adresse) öffnet den Einstieg; erst „Start“ lässt Üben laufen. */
+  /* ⚠️ Neu geladen auf `#ueben`: innerhalb von 2 h nach dem letzten „Start“ geht es mit der gespeicherten
+     Auswahl weiter, danach kommt der Einstieg (Nutzer-Entscheid 07.12.2026, `kern/einstieg.ts` `weiterUeben`).
+     Jeder Weg HIN zu Üben (Leiste, Kachel) zeigt den Einstieg. */
+  const [uebenLaeuft, setUebenLaeuft] = useState(() => route.bereich === "ueben" && weiterUeben(lernstand.stand.auswahlZeit, Date.now()));
+  const geheZu = useCallback((b: Bereich, frageId: string | null = null) => {
+    if (b === "ueben" || b === "start") setUebenLaeuft(false);
+    geheZuRoute(b, frageId);
+  }, [geheZuRoute]);
+  const { aendere } = lernstand;
+  const starteUeben = useCallback(() => { aendere((s) => merkeAuswahlZeit(s, Date.now())); setUebenLaeuft(true); geheZuRoute("ueben"); }, [aendere, geheZuRoute]);
+  const zumEinstieg = useCallback(() => setUebenLaeuft(false), []);
 
   useMeldeNachschub();
   /* Teilfilter-Audit 07.12.2026: die faellige Zahl im Kopf zaehlt, was Ueben ziehen kann – erst mit Pool. */
@@ -176,7 +196,7 @@ export default function App() {
           <Bereichsgrenze key={bereich} bereich={bereich} zurStart={() => geheZu("start")}>
           <Suspense fallback={<SchirmLaedt />}>
           {poolDa || OHNE_POOL.has(bereich)
-            ? SCHIRME[bereich]({ lernstand, poolDa, route, geheZu, serienLauf, setSerienLauf })
+            ? SCHIRME[bereich]({ lernstand, poolDa, route, geheZu, serienLauf, setSerienLauf, uebenLaeuft, starteUeben, zumEinstieg })
             : <PoolWartet status={pool === "fehler" ? "fehler" : "laedt"} nochmal={nochmalPool} />}
           </Suspense>
           </Bereichsgrenze>

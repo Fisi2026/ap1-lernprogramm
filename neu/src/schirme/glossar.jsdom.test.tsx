@@ -8,13 +8,15 @@
       Ein Tor, das man nur geschlossen sieht, ist nicht geprueft.
    ============================================================================ */
 import { CONFIG } from "../kern/tabellen/konfig.ts";
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, cleanup, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "@/App";
 import { LS_SCHLUESSEL } from "@/kern/stand";
 import { begriffe, abkuerzungen } from "@/kern/glossar";
 import { FRAGEN } from "@/daten/laden";
+/* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
+vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
 
 const BEGRIFFE = begriffe(FRAGEN);
 const ABK = abkuerzungen();

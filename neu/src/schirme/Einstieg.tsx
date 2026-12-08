@@ -1,0 +1,194 @@
+/* E1 „Geführter Einstieg“ (Nutzer-Entscheide 07.12.2026, docs/plaene/PLAN_UEBEN_EINSTIEG.md):
+   die neue Startseite und der Klick auf „Üben“. Schritt 1 Prüfungsteil, Schritt 2 Gebiete und/oder Themen
+   (Mehrfachwahl, Suchfeld), dann „Start“. ⛔ Gerechnet wird in `kern/einstieg.ts` und `kern/auswahl.ts`;
+   hier wird nur gezeichnet. Der Entwurf lebt lokal und geht erst mit „Start“ in den Stand. */
+import { useMemo, useState } from "react";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { ChevronRight } from "lucide-react";
+import { cn } from "cn";
+import { FRAGEN } from "@/daten/laden";
+import type { StandHaken } from "@/huelle/useLernstand";
+import { uebenBestand, uebenUndAuswahl } from "@/kern/auswahl";
+import { istGekonnt } from "@/kern/gekonnt";
+import {
+  auswahlAus, auswahlInStand, auswahlLeer, gebieteImTeil, themenJeGebiet, umschalten, vorschlaege,
+  type Auswahl, type Vorschlag,
+} from "@/kern/einstieg";
+import type { Teil } from "@/kern/wichtigkeit";
+
+const TEILE: Array<{ wert: Teil; name: string }> = [
+  { wert: "ap1", name: "AP1" }, { wert: "ap2", name: "AP2" }, { wert: "beide", name: "Beide" },
+];
+
+const WAHL = "h-auto min-h-9 justify-start gap-2 whitespace-normal text-left";
+
+function Zahl({ n }: { n: number }) {
+  return <span className="ml-auto font-mono text-[0.6875rem] tabular-nums text-muted-foreground">{n}</span>;
+}
+
+/* Rohe-Elemente-Wächter und oxlint (prefer-tag-over-role): Gruppen als `fieldset` ohne Rahmen. */
+const GRUPPE = "m-0 min-w-0 border-0 p-0";
+
+type Setze = (a: Auswahl) => void;
+type ZahlFn = (art: Vorschlag["art"], key: string) => number;
+type Bestand = ReturnType<typeof uebenBestand>;
+
+export function Einstieg({ lernstand, starte }: { lernstand: StandHaken; starte: () => void }) {
+  const { stand, aendere } = lernstand;
+  const [a, setA] = useState<Auswahl>(() => auswahlAus(stand));
+  const gekonnt = stand.gekonnt;
+  const bestand = useMemo(() => uebenBestand({ uebenAP: a.teil, gekonnt }, FRAGEN), [a.teil, gekonnt]);
+  const zahl: ZahlFn = (art, key) =>
+    art === "gebiet" ? bestand.gebiete[key] ?? 0 : art === "thema" ? bestand.themen[key] ?? 0 : bestand.wirtschaft;
+  /* Die Zahl der Auswahl: genau, was Üben ziehen kann (Teil ∧ Auswahl, ohne „Kann ich schon“). */
+  const imStand = { uebenAP: a.teil, gebiete: a.gebiete, themen: a.themen, wirtschaftNur: a.wirtschaft };
+  const summe = FRAGEN.filter((f) => uebenUndAuswahl(imStand, f) && !istGekonnt(stand, f.id)).length;
+
+  function los(neu: Auswahl) {
+    aendere((s) => auswahlInStand(s, neu));
+    starte();
+  }
+
+  return (
+    <div className="grid min-h-0 auto-rows-max gap-5 overflow-auto p-6" data-teil="einstieg">
+      <Card className="gap-3 p-5">
+        <h2 className="text-[0.9375rem] font-semibold">1. Welcher Prüfungsteil?</h2>
+        <fieldset aria-label="Prüfungsteil" className={cn(GRUPPE, "flex flex-wrap gap-2")}>
+          {TEILE.map((t) => (
+            <Button key={t.wert} type="button" size="sm" aria-pressed={a.teil === t.wert}
+                    variant={a.teil === t.wert ? "default" : "outline"}
+                    onClick={() => setA({ ...a, teil: t.wert })}>{t.name}</Button>
+          ))}
+        </fieldset>
+      </Card>
+
+      <Card className="gap-4 p-5">
+        <h2 className="text-[0.9375rem] font-semibold">2. Was willst du heute lernen?</h2>
+        <p className="text-[0.8125rem] text-muted-foreground">
+          Gebiete und/oder Themen wählen – mehrere gehen. Die Zahl sagt, wie viele Fragen im gewählten Teil kommen können.
+        </p>
+        <Suche a={a} setA={setA} zahl={zahl} />
+        <GebietWahl a={a} setA={setA} bestand={bestand} />
+        <ThemenWahl a={a} setA={setA} bestand={bestand} />
+      </Card>
+
+      <Startleiste a={a} summe={summe} gesamt={bestand.gesamt} los={los} />
+    </div>
+  );
+}
+
+/** Suchfeld mit Vorschlägen aus Gebieten und Themen des Teils (`kern/einstieg.ts` `vorschlaege`). */
+function Suche({ a, setA, zahl }: { a: Auswahl; setA: Setze; zahl: ZahlFn }) {
+  const [suche, setSuche] = useState("");
+  const treffer = vorschlaege(suche, a.teil, zahl);
+  return (
+    <div className="relative max-w-xl">
+      <Input type="search" aria-label="Gebiet oder Thema suchen" placeholder="Gebiet oder Thema suchen …"
+             value={suche} onChange={(e) => setSuche(e.target.value)} />
+      {treffer.length > 0 && (
+        <ul aria-label="Vorschläge" className="mt-1 flex flex-col rounded-md border bg-popover p-1 shadow-sm">
+          {treffer.map((v) => (
+            <li key={v.art + v.key}>
+              <Button type="button" variant="ghost" size="sm" className={cn(WAHL, "w-full")}
+                      onClick={() => { setA(umschalten(a, v.art, v.key)); setSuche(""); }}>
+                <span>{v.name}</span>
+                <span className="text-[0.6875rem] text-muted-foreground">{v.zusatz}</span>
+                <Zahl n={zahl(v.art, v.key)} />
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function GebietWahl({ a, setA, bestand }: { a: Auswahl; setA: Setze; bestand: Bestand }) {
+  return (
+    <fieldset aria-label="Gebiete" className={cn(GRUPPE, "grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-2")}>
+      {gebieteImTeil(a.teil).map((g) => {
+        const an = a.gebiete.includes(g.id);
+        return (
+          <Button key={g.id} type="button" size="sm" aria-pressed={an} variant={an ? "default" : "outline"}
+                  className={WAHL} onClick={() => setA(umschalten(a, "gebiet", g.id))} data-gebiet={g.id}>
+            <span className="font-mono text-[0.6875rem]">{g.id}</span>
+            <span>{g.name}</span>
+            <Zahl n={bestand.gebiete[g.id] ?? 0} />
+          </Button>
+        );
+      })}
+      {a.teil !== "ap2" && (
+        <Button type="button" size="sm" aria-pressed={a.wirtschaft} variant={a.wirtschaft ? "default" : "outline"}
+                className={WAHL} onClick={() => setA(umschalten(a, "wirtschaft", "wirtschaft"))} data-gebiet="wirtschaft"
+                title="Kalkulation, Verträge, Markt, Organisation – quer über A1, A2, A5">
+          <span>Wirtschaft (AP1)</span>
+          <Zahl n={bestand.wirtschaft} />
+        </Button>
+      )}
+    </fieldset>
+  );
+}
+
+/** Je Gebiet ein aufklappbarer Block mit seinen Themen; gewählte Themen stehen darunter als Chips. */
+function ThemenWahl({ a, setA, bestand }: { a: Auswahl; setA: Setze; bestand: Bestand }) {
+  const themen = useMemo(() => themenJeGebiet(), []);
+  const themaName = (key: string) => key.slice(key.indexOf("|") + 1);
+  return (
+    <>
+      <div className="flex flex-col gap-1">
+        {gebieteImTeil(a.teil).map((g) => (
+          /* `Collapsible` statt `<details>` (Rohe-Elemente-Wächter); zugeklappt steht der Inhalt nicht im DOM. */
+          <Collapsible key={g.id} className="group/thema text-[0.8125rem]">
+            <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1 rounded-sm text-muted-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none">
+              <ChevronRight className="size-3.5 transition-transform group-data-[state=open]/thema:rotate-90" aria-hidden />
+              Themen in {g.id} {g.name}
+            </CollapsibleTrigger>
+            <CollapsibleContent className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-1.5">
+              {(themen[g.id] ?? []).filter((t) => (bestand.themen[t.key] ?? 0) > 0).map((t) => {
+                const an = a.themen.includes(t.key);
+                return (
+                  <Button key={t.key} type="button" size="sm" aria-pressed={an} variant={an ? "secondary" : "ghost"}
+                          className={WAHL} onClick={() => setA(umschalten(a, "thema", t.key))}>
+                    <span>{t.thema}</span>
+                    <span className="text-[0.6875rem] text-muted-foreground">{t.modul}</span>
+                    <Zahl n={bestand.themen[t.key] ?? 0} />
+                  </Button>
+                );
+              })}
+            </CollapsibleContent>
+          </Collapsible>
+        ))}
+      </div>
+      {a.themen.length > 0 && (
+        <fieldset aria-label="Gewählte Themen" className={cn(GRUPPE, "flex flex-wrap gap-1.5")}>
+          {a.themen.map((k) => (
+            <Button key={k} type="button" size="sm" variant="secondary" aria-label={`${themaName(k)} abwählen`}
+                    onClick={() => setA(umschalten(a, "thema", k))}>
+              {themaName(k)} ✕
+            </Button>
+          ))}
+        </fieldset>
+      )}
+    </>
+  );
+}
+
+function Startleiste({ a, summe, gesamt, los }: { a: Auswahl; summe: number; gesamt: number; los: (a: Auswahl) => void }) {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button type="button" disabled={summe === 0} onClick={() => los(a)} data-teil="start">
+        Start{auswahlLeer(a) ? " – alles im Teil" : ""} ({summe} {summe === 1 ? "Frage" : "Fragen"})
+      </Button>
+      <Button type="button" variant="outline" disabled={gesamt === 0}
+              onClick={() => los({ ...a, gebiete: [], themen: [], wirtschaft: false })}>
+        Alles im Teil ({gesamt})
+      </Button>
+      {summe === 0 && !auswahlLeer(a) && (
+        <span className="text-[0.8125rem] text-muted-foreground">Zu dieser Auswahl gibt es im Teil keine Frage.</span>
+      )}
+    </div>
+  );
+}

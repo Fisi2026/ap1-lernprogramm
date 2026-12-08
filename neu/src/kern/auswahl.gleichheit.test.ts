@@ -141,7 +141,8 @@ function staende(): Array<[string, Lernstand]> {
     ["Gebiete UND Themen", { ...leererStand(), gebiete: [gebieteAlle[1]], themen: themenEinige } as Lernstand],
     ["Schwerpunkt Wirtschaft", { ...leererStand(), wirtschaftNur: true } as Lernstand],
     ["Wirtschaft + AP1", { ...leererStand(), wirtschaftNur: true, uebenAP: "ap1" } as Lernstand],
-    ["Wirtschaft + fremdes Gebiet", { ...leererStand(), wirtschaftNur: true, gebiete: [gebieteAlle[0]] } as Lernstand],
+    /* ⛔ ABWEICHUNG (E1, Nutzer-Entscheid 07.12.2026): „Wirtschaft + fremdes Gebiet“ ist im Neubau ODER (Gebiet ∨
+       Wirtschaft), in der alten App UND – der Fall gehoert in einen eigenen Test (einstieg.test.ts). */
     ["gewuerfelte Themenstufen", mitStufen],
     ["Stufen + AP2", { ...mitStufen, uebenAP: "ap2" } as Lernstand],
     ["Stufen + Wirtschaft", { ...mitStufen, wirtschaftNur: true } as Lernstand],

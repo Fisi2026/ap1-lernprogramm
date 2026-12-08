@@ -12,7 +12,7 @@
       ging, an der es brach.
    ►► Dieser Test geht sie: echter Schirm, echter Klick, echter localStorage.
    ============================================================================ */
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 /* ⚠️ Gezeichnet wird die GANZE App, nicht nur der Schirm: seit dem 14.09.2026
@@ -26,6 +26,8 @@ import { FRAGEN } from "@/daten/laden";
 import { leererStand } from "@/kern/stand";
 import type { Lernstand } from "@/kern/stand";
 import { serienKandidaten } from "@/kern/serie";
+/* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
+vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
 
 function gespeichert(): Record<string, unknown> | null {
   const roh = localStorage.getItem(LS_SCHLUESSEL);
@@ -559,24 +561,16 @@ describe("Die Themen-Serie nach einer falschen Antwort", () => {
     await nutzer.click(screen.getByRole("button", { name: /Mehr zu diesem Thema/ }));
     expect(screen.getByText(/Themen-Serie läuft/)).toBeTruthy();
 
-    /* Das erste echte Fach neben "Alles". */
-    await nutzer.click(screen.getAllByRole("tab")[1]);
+    /* E1: die Fachwahl geht über „Auswahl ändern“ → Einstieg → ein anderes Gebiet → Start. */
+    await nutzer.click(screen.getByRole("button", { name: "Auswahl ändern" }));
+    const anderes = [...document.querySelectorAll<HTMLElement>("[data-gebiet]")].find((b) => b.dataset.gebiet !== frage.gebiet && b.dataset.gebiet !== "wirtschaft")!;
+    await nutzer.click(anderes);
+    await nutzer.click(document.querySelector<HTMLElement>('[data-teil="start"]')!);
     expect(screen.queryByText(/Themen-Serie läuft/)).toBeNull();
     expect(screen.queryByText("mehr zu diesem Thema")).toBeNull();
   });
 
-  it("A66: Gebiets-Reiter kürzen ihre Namen nicht ab (Umbruch statt `truncate`), Titel und Name bleiben", () => {
-    stelleFrage(serienFrage());
-    render(<App />);
-    const fach = screen.getAllByRole("tab").slice(1);
-    expect(fach.length).toBeGreaterThan(0);
-    for (const t of fach) {
-      expect(t.querySelector(".truncate"), t.textContent ?? "").toBeNull();
-      expect(t.className).toMatch(/whitespace-normal/);
-      expect(t.getAttribute("title")).toBeTruthy();
-    }
-    expect(screen.getByRole("tablist").className).toMatch(/(^|\s)flex-wrap/);
-  });
+  /* A66 (Gebiets-Reiter kürzen nicht ab) prüft seit E1 `einstieg.jsdom.test.tsx` an den Gebiets-Knöpfen. */
 
   it("ein zweites Angebot kommt erst, wenn keine Serie mehr laeuft", async () => {
     const frage = serienFrage();

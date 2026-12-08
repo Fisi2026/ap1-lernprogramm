@@ -8,6 +8,8 @@ import { Zuschauer } from "./Zuschauer";
 import type { StandHaken } from "@/huelle/useLernstand";
 import type { Lauf } from "@/kern/lernstandort";
 import { LS_SCHLUESSEL, leererStand } from "@/kern/stand";
+/* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
+vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
 
 function haken(rolle: string, lauf: Lauf | null) {
   const quelle = { fremderLauf: vi.fn(async () => lauf), hierWeiter: vi.fn(async () => undefined) };

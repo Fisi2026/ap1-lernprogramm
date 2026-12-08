@@ -136,7 +136,10 @@ export function aufgabeDerArt(
 export function zufallsaufgabe(stand: Lernstand, rng?: () => number): Zufallsaufgabe | null {
   /* „Kann ich schon“ (25.11.2026, kern/gekonnt.ts): ausgeblendete Arten nicht mehr einstreuen.
      ⚠️ Nicht in `arten` – die nutzt auch der Rechen-Generator-Schirm, dort waehlt man selbst. */
-  const moeglich = arten(stand).filter((a) => !istArtGekonnt(stand, a) && (!stand.wirtschaftNur || wirtschaftsArt(a)));
+  /* E1 (07.12.2026): die Auswahl ist eine ODER-Menge (`kern/auswahl.ts` `inAuswahl`). Sind neben „Wirtschaft“
+     Gebiete/Themen gewaehlt, hat `arten` schon auf sie gefiltert – deren Arten bleiben erlaubt. */
+  const nurWirtschaft = stand.wirtschaftNur && !(stand.gebiete || []).length && !(stand.themen || []).length;
+  const moeglich = arten(stand).filter((a) => !istArtGekonnt(stand, a) && (!nurWirtschaft || wirtschaftsArt(a)));
   const art = pick(moeglich, rng);
   if (art === undefined) return null; // keine Art passt zur Auswahl
   return aufgabeDerArt(stand, art, rng);

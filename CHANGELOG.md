@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.14.22
+
+Neuer Einstieg ins Üben: Die Startseite und der Klick auf „Üben“ fragen jetzt zuerst nach Prüfungsteil sowie Gebieten oder Themen (Mehrfachwahl, vorbelegt mit deiner letzten Wahl). „Start“ öffnet Üben mit genau dieser Auswahl. Lädst du die Seite innerhalb von zwei Stunden nach „Start“ neu, übst du einfach weiter. Danach erscheint wieder die Auswahl. Dein Lernstand wird dafür einmalig auf die neue Fassung umgestellt, ohne dass Daten verloren gehen.
+
+Behoben: Wiederholungen aus dem Fehler-Deck halten sich jetzt an deine Auswahl. Vorher kamen zum Beispiel bei „Wirtschaft (AP1)“ auch Netzwerkfragen dran (eure Meldungen vom 07.12.).
+
+Zwei neue Fragen in Modul 5. Die Fragen dort sind jetzt Wissenspunkten zugeordnet, als Grundlage für ein gezielteres Fehler-Deck.
+
 ## v2.14.21
 
 Üben zeigt an den Reitern jetzt nur noch Fragen aus deinem eingestellten Prüfungsteil. Steht der Teil auf AP1, sind WiSo, IT-Systeme und Netzwerke (Teil 2) leer – statt einer leeren Karte erscheint ein Hinweis mit Knopf „Auf ‚Beide‘ umstellen“. Neu ist der Reiter „Wirtschaft (AP1)“ mit den Wirtschaftsthemen, die zu Teil 1 gehören.

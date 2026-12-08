@@ -8,7 +8,7 @@
       kalkulation und Zufallsaufgaben; nicht im Rechen-Generator-Schirm.
       (Die Simulation hat eine eigene Datei: sie braucht ein vi.mock.)
    ============================================================================ */
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, cleanup, within, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "@/App";
@@ -18,6 +18,8 @@ import type { Lernstand } from "@/kern/stand";
 import { arten, aufgabeDerArt } from "@/kern/generator";
 import { Zufallskarte } from "./Zufallskarte";
 import { rechnerOffen, setzeRechnerOffen, RECHNER_TEXTE, RECHNER_TYPEN } from "@/kern/rechnertasten";
+/* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
+vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
 
 const RA = FRAGEN.filter((f) => f.typ === "rechenassistent");
 const KA = FRAGEN.find((f) => f.typ === "kalkulation")!;

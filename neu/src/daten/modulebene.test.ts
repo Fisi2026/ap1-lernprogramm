@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 import { parseSync } from "oxc-parser";
 
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const NAMEN = new Set(["FRAGEN", "FAELLE", "fragenNach", "frageMitId", "bestandJeGebiet"]);
+const NAMEN = new Set(["FRAGEN", "FAELLE", "fragenNach", "frageMitId"]);
 const AUSGENOMMEN = new Set(["daten/laden.ts", "daten/faelle.ts"]);
 
 /* TS 7 (28.09.2026, BUILD_LOG 86): das Paket `typescript` hat keine stabile JS-Compiler-API mehr

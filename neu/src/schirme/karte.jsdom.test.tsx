@@ -12,7 +12,7 @@
    ⛔ Alles andere an der Karte prueft weiter, wer es schon prueft (Rollen und
       Namen sind Vertrag): markiert · typhilfe · schalter · rueckseite.
    ============================================================================ */
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "@/App";
@@ -20,6 +20,8 @@ import { Karteikarte } from "./Karteikarte";
 import { LS_SCHLUESSEL } from "@/kern/stand";
 import { FRAGEN } from "@/daten/laden";
 import { TYP_HILFE } from "@/kern/typhilfe";
+/* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
+vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
 
 const HOTSPOT = FRAGEN.find((f) => f.typ === "hotspot")!;
 const MC = FRAGEN.find((f) => f.typ === "mc" && typeof f.loesungIndex === "number")!;

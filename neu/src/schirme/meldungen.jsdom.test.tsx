@@ -15,6 +15,8 @@ import { S_SCHLANGE, schlange } from "@/kern/meldeversand";
 import type { Sende } from "@/kern/meldeversand";
 import { Meldungsliste } from "./Meldungsliste";
 import { S_SCHLUESSEL } from "@/kern/meldeschluessel";
+/* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
+vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
 
 const A = FRAGEN.find((f) => f.typ === "mc")!;
 const antwort = (status: number, daten: unknown = {}) =>

@@ -6,7 +6,7 @@
    SOFORT und übersteht das Neuladen, der Knopf in den Einstellungen holt alle
    zurück. Nicht in der Simulation.
    ============================================================================ */
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
@@ -16,6 +16,8 @@ import { FRAGEN } from "@/daten/laden";
 import { TYP_HILFE } from "@/kern/typhilfe";
 import { useLernstand } from "@/huelle/useLernstand";
 import { Simulation } from "./Simulation";
+/* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
+vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
 
 const HOTSPOT = FRAGEN.find((f) => f.typ === "hotspot")!;
 const ZUORDNUNG = FRAGEN.find((f) => f.typ === "zuordnung")!;

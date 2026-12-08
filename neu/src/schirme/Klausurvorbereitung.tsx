@@ -27,7 +27,7 @@ import { istGekonnt } from "@/kern/gekonnt";
 import {
   KLAUSUR_SET, klausurBestand, klausurFortschritt, klausurIds, klausurSicht, zieheFuerKlausur, type KlausurSet,
 } from "@/kern/klausur";
-import { UebenKarte, Serienzeile, Fussleiste, Warnungen } from "./Ueben";
+import { UebenKarte, Unterleiste, Warnungen } from "./Ueben";
 import { useZiehung, type Ziehlage } from "./useZiehung";
 
 function datumDeutsch(iso: string): string {
@@ -139,8 +139,7 @@ export function Klausurvorbereitung({ lernstand, set = KLAUSUR_SET }: {
                         ? "Alle Fragen dieser Auswahl hast du mit „Kann ich schon“ übersprungen. Zurückholen kannst du sie unter „Markierte Fragen“."
                         : undefined} />
         )}
-        <Serienzeile ablauf={ablauf} schritt={schritt} />
-        <Fussleiste ablauf={ablauf} stand={stand} schritt={schritt} naechste={zieheNaechste} />
+        <Unterleiste ablauf={ablauf} stand={stand} schritt={schritt} naechste={zieheNaechste} />
       </div>
     </div>
   );

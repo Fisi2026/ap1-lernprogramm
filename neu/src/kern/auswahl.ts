@@ -76,6 +76,27 @@ export function uebenPasst(stand: Pick<Lernstand, "uebenAP">, f: Frage): boolean
   return imTeil(f, teilAus(stand.uebenAP));
 }
 
+/** E1 „Geführter Einstieg“ (Nutzer-Entscheid 07.12.2026, docs/plaene/PLAN_UEBEN_EINSTIEG.md): die Auswahl ist
+    eine ODER-Menge – Gebiet ∈ `gebiete` ∨ „Modul|Thema“ ∈ `themen` ∨ (`wirtschaftNur` ∧ Wirtschaftsthema).
+    Nichts gewaehlt heisst alles. ⛔ Abweichung von der alten App: dort war `wirtschaftNur` ein UND-Schwerpunkt
+    (`themaGewaehlt` ∧ Wirtschaft). Fuer jeden Stand, den der Neubau bisher schrieb, ist das gleich (der Reiter
+    „Wirtschaft (AP1)“ setzte `gebiete`/`themen` leer) – deshalb kein neues Format und keine Migration.
+    Der Pruefungsteil ist NICHT Teil dieser Funktion: das ist `uebenPasst`. */
+export function inAuswahl(stand: Pick<Lernstand, "gebiete" | "themen" | "wirtschaftNur">, f: Frage): boolean {
+  const g = stand.gebiete || [];
+  const th = stand.themen || [];
+  if (!g.length && !th.length && !stand.wirtschaftNur) return true;
+  const gb = f.gebiet ?? gebietFuer(f);
+  if (gb && g.indexOf(gb) >= 0) return true;
+  if (th.indexOf(f.modul + "|" + f.thema) >= 0) return true;
+  return stand.wirtschaftNur && istWirtschaft(f);
+}
+
+/** Was Üben zieht und einstreut: Pruefungsteil UND Auswahl (E1). Auch das Fehler-Deck in `ziehen.ts` nimmt das. */
+export function uebenUndAuswahl(stand: Pick<Lernstand, "uebenAP" | "gebiete" | "themen" | "wirtschaftNur">, f: Frage): boolean {
+  return uebenPasst(stand, f) && inAuswahl(stand, f);
+}
+
 export function themaGewaehlt(stand: Lernstand, f: Frage): boolean {
   const g = stand.gebiete || [];
   const th = stand.themen || [];
@@ -121,8 +142,7 @@ export function kandidaten(stand: Lernstand, alle: readonly Frage[]): string[] {
   /* „Kann ich schon“ (25.11.2026, kern/gekonnt.ts): VOR dem Stufenfilter raus, damit die
      Nachbarstufe bei Knappheit an den Fragen misst, die wirklich noch kommen koennen. */
   const pool = alle.filter(
-    (f) => uebenPasst(stand, f) && themaGewaehlt(stand, f) && (!stand.wirtschaftNur || istWirtschaft(f)) &&
-      !istGekonnt(stand, f.id),
+    (f) => uebenUndAuswahl(stand, f) && !istGekonnt(stand, f.id),
   );
   return aufStufeFiltern(stand, pool).map((f) => f.id);
 }
@@ -152,17 +172,25 @@ export function kandidatenMitTypWechsel(
     Einstellung wirklich gezogen werden kann (`uebenPasst`; M09 faellt dort schon raus). Vorher zaehlte der
     Reiter den ganzen Pool – „B3 WiSo 91“ bei Pruefungsteil AP1, und die Karte sagte dann „keine Frage“.
     `gebiete` = Zahl je Gebiet, `wirtschaft` = der AP1-Querschnitt `WIRTSCHAFT_THEMEN`. */
-export function uebenBestand(stand: Pick<Lernstand, "uebenAP" | "gekonnt">, alle: readonly Frage[]): { gebiete: Record<string, number>; wirtschaft: number } {
+export function uebenBestand(stand: Pick<Lernstand, "uebenAP" | "gekonnt">, alle: readonly Frage[]): {
+  gebiete: Record<string, number>; themen: Record<string, number>; wirtschaft: number; gesamt: number;
+} {
   const gebiete: Record<string, number> = {};
+  /* E1: auch je „Modul|Thema“ – der Einstieg zeigt die Zahl je Thema, und `gesamt` fuer „Alles im Teil“. */
+  const themen: Record<string, number> = {};
   let wirtschaft = 0;
+  let gesamt = 0;
   for (const f of alle) {
     /* pruefer 07.12. (Leitung): „Kann ich schon“ zieht `kandidaten` ab – die Zahl also auch. */
     if (!uebenPasst(stand, f) || istGekonnt(stand, f.id)) continue;
     const gb = f.gebiet ?? gebietFuer(f);
     if (gb) gebiete[gb] = (gebiete[gb] ?? 0) + 1;
+    const tk = f.modul + "|" + f.thema;
+    themen[tk] = (themen[tk] ?? 0) + 1;
     if (istWirtschaft(f)) wirtschaft++;
+    gesamt++;
   }
-  return { gebiete, wirtschaft };
+  return { gebiete, themen, wirtschaft, gesamt };
 }
 
 /** Ist die Auswahl NUR wegen des Pruefungsteils leer? Dann der Teil, in dem ihre Fragen stehen
@@ -171,12 +199,11 @@ export function uebenBestand(stand: Pick<Lernstand, "uebenAP" | "gekonnt">, alle
 export function leerWegenTeil(stand: Lernstand, alle: readonly Frage[]): "ap1" | "ap2" | null {
   const teil = teilAus(stand.uebenAP);
   if (teil === "beide") return null;
-  const inAuswahl = (f: Frage) =>
-    !istUnterrichtsFrage(f) && themaGewaehlt(stand, f) && (!stand.wirtschaftNur || istWirtschaft(f));
+  const gewaehlt = (f: Frage) => !istUnterrichtsFrage(f) && inAuswahl(stand, f);
   let anderswo = false;
   for (const f of alle) {
     /* gekonnte Fragen kommen in keinem Teil – sonst verspraeche der Knopf Fragen, die nicht kommen (pruefer 07.12.). */
-    if (!inAuswahl(f) || istGekonnt(stand, f.id)) continue;
+    if (!gewaehlt(f) || istGekonnt(stand, f.id)) continue;
     if (imTeil(f, teil)) return null;
     if (imTeil(f, "beide")) anderswo = true;
   }

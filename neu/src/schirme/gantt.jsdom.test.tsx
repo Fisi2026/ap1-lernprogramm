@@ -10,11 +10,13 @@
       und genau EIN Feld, dessen Wert die Rechnung selbst zusichert (der erste
       Vorgang ohne Vorgaenger startet an Tag 1).
    ============================================================================ */
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "@/App";
 import { LS_SCHLUESSEL } from "@/kern/stand";
+/* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
+vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
 
 function gespeichert(): Record<string, unknown> | null {
   const roh = localStorage.getItem(LS_SCHLUESSEL);

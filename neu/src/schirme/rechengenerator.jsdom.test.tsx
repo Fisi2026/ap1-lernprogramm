@@ -10,7 +10,7 @@
       ist) — und ausdruecklich geprueft, dass der Schirm sie auch als falsch
       ausweist. Waere sie wider Erwarten richtig, faellt der Test laut auf.
    ============================================================================ */
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, cleanup, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "@/App";
@@ -18,6 +18,8 @@ import { GENERATOREN } from "@/kern/generatoren";
 import { leererStand, LS_SCHLUESSEL } from "@/kern/stand";
 import type { Lernstand } from "@/kern/stand";
 import { arten, artName } from "@/kern/generator";
+/* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
+vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
 
 const MOEGLICH = arten(leererStand() as Lernstand);
 
