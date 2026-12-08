@@ -2,32 +2,46 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
-   "id": "A115",
-   "titel": "Meldungen 24–26 nach Live-Beleg v2.14.22 auf „erledigt“ (`wrangler d1 execute … UPDATE` erst nach Nutzer-OK oder über #meldungen)",
+   "id": "A116",
+   "titel": "E3 Bau nach `docs/plaene/PLAN_E3_DECK_WISSENSPUNKTE.md` (Sonnet, zwei Worktrees: A Kern+Schema, B Fehler-Deck-Schirm); zuerst Zweig `claude/admiring-thompson-8244ab` (0cb1ecc: M05-122..125, Prüfregel 5) per cherry-pick -n übernehmen; Release mit Nutzer-Frage",
    "status": "offen",
    "wer": "chat",
-   "beleg": "BUILD_LOG 386"
+   "beleg": "BUILD_LOG 387"
+  },
+  {
+   "id": "A117",
+   "titel": "Meldung 23 bauen: Kreuztabelle über volle Kartenbreite (Frage oben, Tabelle darunter: `Karteikarte.tsx`, `Zufallskarte.tsx`) + Spaltenköpfe umbrechend in normaler Schreibung (`fragetypen/Tabellen.tsx` KOPF, `whitespace-nowrap` aus `components/ui/table.tsx`); Ziel gemessen 1280 → 0 px, 1024 → 13 px Überlauf; danach 17 Kreuztabellen + 24 Trace-Tabellen nachmessen (Sonnet, parallel zu E3-Bau)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 387"
+  },
+  {
+   "id": "A115",
+   "titel": "Meldungen 24–26 nach Live-Beleg v2.14.22 auf „erledigt“ (`wrangler d1 execute … UPDATE` erst nach Nutzer-OK oder über #meldungen)",
+   "status": "erledigt",
+   "wer": "chat",
+   "beleg": "D1 UPDATE 08.12., 3 changes, Live-Beleg v2.14.22"
   },
   {
    "id": "A114",
-   "titel": "Nr. 23 Kreuztabelle M07-412 kompakter (Nutzer-Entscheid)",
-   "status": "offen",
+   "titel": "Meldung 23 M07-412 Kreuztabelle: Lösungswege sammeln (nicht nur Größe), Nutzer entscheidet",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 386"
+   "beleg": "Nutzer-Entscheid 08.12. „Volle Breite + Umbruch“ (Messung meldung23, BUILD_LOG 387) → Bau A117"
   },
   {
    "id": "A113",
    "titel": "Anzeige „Fehler-Deck fällig“ nach Auswahl zählen? (heute 120 statt 22 bei Wirtschaft – Nutzer-Entscheid)",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 386"
+   "beleg": "verworfen – Nutzer-Entscheid 08.12. „Gesamt lassen“"
   },
   {
    "id": "A112",
    "titel": "E3 Deck auf Wissenspunkte (Opus-Plan, Sonnet-Bau; Auswahlfilter `uebenUndAuswahl` auch für Geschwister-Fragen) – Modell nächste Etappe: Opus",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 386"
+   "beleg": "Plan `docs/plaene/PLAN_E3_DECK_WISSENSPUNKTE.md` (BUILD_LOG 387, pruefer 7 Funde eingearbeitet, 5 Nutzer-Entscheide)"
   },
   {
    "id": "A111",
@@ -39,9 +53,9 @@
   {
    "id": "A110",
    "titel": "Sitzung „Live-Meldungen (D1) sichten“ `local_4eaa6134…` archivieren (Zweck erfüllt)",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 386"
+   "beleg": "archive_session 08.12. (Leitung 10)"
   },
   {
    "id": "A109",
