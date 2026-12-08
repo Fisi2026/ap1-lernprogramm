@@ -2,6 +2,34 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
+   "id": "A118",
+   "titel": "E4 weiter mit M07: Punkte schneiden, Prüfregel 5, Gegenstücke (Opus-Schnitt, Sonnet-Bau)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 389"
+  },
+  {
+   "id": "A119",
+   "titel": "Meldung 23 bei 768 px/Handy und in Üben messen (1280/1024 live belegt, BUILD_LOG 389)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 389"
+  },
+  {
+   "id": "A120",
+   "titel": "pruefer-Hinweise aus BUILD_LOG 388: gegenseitige Blockade zweier Punkt-Karten, Trace-Köpfe sichtbar geändert",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 389"
+  },
+  {
+   "id": "A121",
+   "titel": "Sicherung `_to_delete/helfer/sicherung_2026-12-08/` sichten (Postfach PR 2, Leitung 13), danach alte Worktrees aufräumen",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 389"
+  },
+  {
    "id": "A116",
    "titel": "E3 Bau nach `docs/plaene/PLAN_E3_DECK_WISSENSPUNKTE.md` (Sonnet, zwei Worktrees: A Kern+Schema, B Fehler-Deck-Schirm); zuerst Zweig `claude/admiring-thompson-8244ab` (0cb1ecc: M05-122..125, Prüfregel 5) per cherry-pick -n übernehmen; Release mit Nutzer-Frage",
    "status": "erledigt",
@@ -46,9 +74,9 @@
   {
    "id": "A111",
    "titel": "E4 Wissenspunkte ausrollen: M06 geschnitten (38 Punkte, Zweig `claude/elastic-diffie-d93b29`), 11 Gegenstücke M06-224..234 + Umhängung 084 entworfen auf `claude/serene-swanson-17ba5c` (Notiz `e4-m06-gegenstuecke-uebergabe.md`) – schreiben, prüfen, committen (Karte „E4 M06: Gegenstücke schreiben“), dann Release; danach M07 ff.",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 386"
+   "beleg": "BUILD_LOG 389 (Release v2.14.24)"
   },
   {
    "id": "A110",

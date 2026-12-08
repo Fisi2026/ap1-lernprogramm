@@ -22,15 +22,15 @@ geschriebene Zahl ist eine Behauptung, kein Messwert.** Der Block unten erzeugt
 
 | Code | Prüfungsteil | Gebiet / Prüfungsbereich | Fragen | Anteil an AP1 |
 |---|---|---|---|---|
-| A1 | AP1 | Kundenbedarfe ermitteln | 173 | 14.40 % |
-| A2 | AP1 | Hard- und Software auswählen & beschaffen | 263 | 21.90 % |
-| A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 487 | 40.55 % |
-| A4 | AP1 | Kunden und Kundinnen einweisen | 68 | 5.66 % |
-| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 210 | 17.49 % |
+| A1 | AP1 | Kundenbedarfe ermitteln | 173 | 14.31 % |
+| A2 | AP1 | Hard- und Software auswählen & beschaffen | 263 | 21.75 % |
+| A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 495 | 40.94 % |
+| A4 | AP1 | Kunden und Kundinnen einweisen | 68 | 5.62 % |
+| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 210 | 17.37 % |
 | B1 | AP2 | Konzeption und Administration von IT-Systemen | 10 | — |
-| B2 | AP2 | Analyse und Entwicklung von Netzwerken | 155 | — |
+| B2 | AP2 | Analyse und Entwicklung von Netzwerken | 158 | — |
 | B3 | AP2 | Wirtschafts- und Sozialkunde | 91 | — |
-| | | **Nenner AP1 (A1–A5)** | **1201** | 100 % |
+| | | **Nenner AP1 (A1–A5)** | **1209** | 100 % |
 
 **Ohne Gebiet (so gewollt):** 9 — die Fälle FALL-01, FALL-02, FALL-03, FALL-04, FALL-05, FALL-06, FALL-07, FALL-08, FALL-09.
 
@@ -123,7 +123,7 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | Wirtschaftlichkeit & TCO | M03 | 39 |
 | Lizenzen & Urheberrecht | M04 | 14 |
 
-### A3 – IT-Arbeitsplatz konfigurieren, testen & absichern (AP1, 487 Fragen)
+### A3 – IT-Arbeitsplatz konfigurieren, testen & absichern (AP1, 495 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
@@ -145,14 +145,14 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | Testprotokoll | M05 | 13 |
 | BSI-Grundschutz & Schutzbedarf | M06 | 17 |
 | Backup & Verfügbarkeit | M06 | 19 |
-| DSGVO & Datenschutz | M06 | 14 |
-| Härtung & Zugriffskontrolle | M06 | 24 |
+| DSGVO & Datenschutz | M06 | 19 |
+| Härtung & Zugriffskontrolle | M06 | 25 |
 | IT-Sicherheit und Datenschutz-Vorfall | M06 | 11 |
 | Passwörter & Authentifizierung | M06 | 12 |
 | Phishing & Social Engineering | M06 | 11 |
-| Schutzziele (CIA) | M06 | 15 |
+| Schutzziele (CIA) | M06 | 16 |
 | Security by Design | M06 | 7 |
-| TOM & Rechtsgrundlagen | M06 | 10 |
+| TOM & Rechtsgrundlagen | M06 | 11 |
 | Verschlüsselung & Signaturen | M06 | 15 |
 
 ### A4 – Kunden und Kundinnen einweisen (AP1, 68 Fragen)
@@ -186,14 +186,14 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 |---|---|---|
 | ER-Modell & Datenbanken | M04 | 10 |
 
-### B2 – Analyse und Entwicklung von Netzwerken (AP2, 155 Fragen)
+### B2 – Analyse und Entwicklung von Netzwerken (AP2, 158 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
 | Netzwerktopologien | M03 | 60 |
 | Netzwerktopologien | M04 | 2 |
 | Subnetting | M04 | 16 |
-| IDS/IPS | M06 | 42 |
+| IDS/IPS | M06 | 45 |
 | RAID-Systeme | M06 | 35 |
 
 ### B3 – Wirtschafts- und Sozialkunde (AP2, 91 Fragen)

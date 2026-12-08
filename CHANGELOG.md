@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.14.24
+
+- Wissenspunkte jetzt auch für Modul 06 (IT-Sicherheit und Datenschutz): 38 Punkte an allen M06-Fragen. Das Fehler-Deck wiederholt dort eine falsche Antwort mit einer anderen Frage zum selben Punkt.
+- Elf neue Fragen in M06 (M06-224 bis M06-234), u. a. zu Meldepflicht, Auftragsverarbeitung, DMZ und Offline-Backup, damit jeder Punkt im eigenen Thema wiederholt werden kann.
+- Lehrtext Modul 06 ergänzt: Bei einem Sicherheitsvorfall das System eingeschaltet lassen (Spuren im Arbeitsspeicher); Firewall und Virenschutz ergänzen sich.
+
 ## v2.14.23
 
 - Fehler-Deck auf Wissenspunkte: Eine falsch beantwortete Frage mit Wissenspunkt wird beim Üben mit einer anderen Frage zum selben Punkt wiederholt. Sie verlässt das Deck erst, wenn der Punkt sicher sitzt. Das Fehler-Deck zeigt dazu Punkt und „Gutschrift x von Ziel“.

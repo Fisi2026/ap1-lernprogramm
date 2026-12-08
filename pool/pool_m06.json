@@ -8,6 +8,10 @@
       "grund": "ZPA 2024: T1-06.01 CIA"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-schutzziele",
+      "naehe": "kern"
+    },
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
     "typ": "mc",
@@ -39,6 +43,10 @@
       "grund": "ZPA 2024: T1-06.01 CIA / T1-06.04 Hash"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-schutzziele",
+      "naehe": "kern"
+    },
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
     "typ": "mc",
@@ -70,6 +78,10 @@
       "grund": "ZPA 2024: T1-06.01 TOM"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-tom",
+      "naehe": "kern"
+    },
     "thema": "TOM & Rechtsgrundlagen",
     "gebiet": "A3",
     "typ": "mc",
@@ -101,6 +113,10 @@
       "grund": "ZPA 2024: T1-06.01 Passwort-Policy"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-passwortrichtlinie",
+      "naehe": "kern"
+    },
     "thema": "Passwörter & Authentifizierung",
     "gebiet": "A3",
     "typ": "mc",
@@ -132,6 +148,10 @@
       "grund": "ZPA 2024: T1-06.04 Verschlüsselung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-verschluesselung",
+      "naehe": "kern"
+    },
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
     "typ": "mc",
@@ -163,6 +183,10 @@
       "grund": "ZPA 2024: T1-06.01 Rechte der Betroffenen"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-betroffenenrechte",
+      "naehe": "kern"
+    },
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
     "typ": "mc",
@@ -194,6 +218,10 @@
       "grund": "ZPA 2024: T1-06.01 Pseudonymisierung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-personenbezug",
+      "naehe": "kern"
+    },
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
     "typ": "erklaeren",
@@ -235,6 +263,10 @@
       "grund": "ZPA 2024: T1-06.03 Schutzbedarfskategorien"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-schutzbedarf",
+      "naehe": "kern"
+    },
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
     "typ": "mc",
@@ -266,6 +298,10 @@
       "grund": "ZPA 2024: T1-06.04 Backup-Verfahren"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-sicherungsarten",
+      "naehe": "kern"
+    },
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
     "typ": "dropdown",
@@ -295,6 +331,10 @@
       "grund": "ZPA 2024: T1-06.04 3-2-1"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-backup-strategie",
+      "naehe": "kern"
+    },
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
     "typ": "dropdown",
@@ -333,6 +373,10 @@
       "grund": "ZPA 2024: T1-06.04 Zugangs-/Zugriffskontrolle"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-zugriffskontrolle",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "typ": "mc",
@@ -364,6 +408,10 @@
       "grund": "ZPA 2024: T1-06.01 CIA"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-schutzziele",
+      "naehe": "kern"
+    },
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
     "typ": "zuordnung",
@@ -400,6 +448,10 @@
       "grund": "ZPA 2024: T1-06.01 Rechte der Betroffenen"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-betroffenenrechte",
+      "naehe": "kern"
+    },
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
     "typ": "zuordnung",
@@ -443,6 +495,10 @@
       "grund": "ZPA 2024: T1-06.04 Verschlüsselung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-verschluesselung",
+      "naehe": "kern"
+    },
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
     "typ": "zuordnung",
@@ -482,6 +538,10 @@
       "grund": "ZPA 2024: T1-06.01 CIA"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-schutzziele",
+      "naehe": "kern"
+    },
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
     "typ": "dropdown",
@@ -529,6 +589,10 @@
       "grund": "ZPA 2024: T1-06.04 Zweifaktor"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-mfa",
+      "naehe": "kern"
+    },
     "thema": "Passwörter & Authentifizierung",
     "gebiet": "A3",
     "typ": "erklaeren",
@@ -573,6 +637,10 @@
       "grund": "ZPA 2024: T1-06.01 CIA/TOM"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-schutzziel-verletzung",
+      "naehe": "rand"
+    },
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
     "typ": "freitext",
@@ -624,6 +692,10 @@
       "grund": "ZPA 2024: T1-06.04 Backup-Verfahren"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-sicherungsarten",
+      "naehe": "kern"
+    },
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
     "typ": "mc",
@@ -656,6 +728,10 @@
       "grund": "ZPA 2024: T1-06.03 Risiko-Klassifikation"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-risikomatrix",
+      "naehe": "kern"
+    },
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
     "typ": "bild",
@@ -689,6 +765,10 @@
       "grund": "ZPA 2024: T1-06.01 Rechte der Betroffenen"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-betroffenenrechte",
+      "naehe": "kern"
+    },
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
     "typ": "freitext",
@@ -731,6 +811,10 @@
       "grund": "ZPA 2024: T1-06.04 Härtung / Least Privilege"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-zugriffskontrolle",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "typ": "mc",
@@ -762,6 +846,10 @@
       "grund": "ZPA 2024: T1-06.04 Härtung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-haertung",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "typ": "zuordnung",
@@ -801,6 +889,10 @@
       "grund": "ZPA 2024: T1-06.01 Sicherheitsvorfall"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-vorfall-reaktion",
+      "naehe": "kern"
+    },
     "thema": "IT-Sicherheit und Datenschutz-Vorfall",
     "gebiet": "A3",
     "typ": "mc",
@@ -832,6 +924,10 @@
       "grund": "ZPA 2024: T1-06.01 Meldepflicht Art. 33"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-meldepflicht",
+      "naehe": "kern"
+    },
     "thema": "IT-Sicherheit und Datenschutz-Vorfall",
     "gebiet": "A3",
     "typ": "mc",
@@ -863,6 +959,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-level",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "mc",
@@ -894,6 +994,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-level",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "zuordnung",
@@ -938,6 +1042,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-level",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "mc",
@@ -969,6 +1077,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-kapazitaet",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "lueckentext",
@@ -1000,6 +1112,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-level",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "mehrfach",
@@ -1031,6 +1147,10 @@
       "grund": "ZPA 2024: T1-06.02 Schutzbedarfsanalyse"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-schutzbedarf",
+      "naehe": "kern"
+    },
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
     "typ": "mc",
@@ -1062,6 +1182,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-betrieb",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "mc",
@@ -1093,6 +1217,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-level",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "mc",
@@ -1124,6 +1252,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-betrieb",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "mc",
@@ -1155,6 +1287,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-betrieb",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "mc",
@@ -1186,6 +1322,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-betrieb",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "dropdown",
@@ -1224,6 +1364,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-ips",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "mc",
@@ -1255,6 +1399,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-ips",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "zuordnung",
@@ -1299,6 +1447,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-platzierung",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "mc",
@@ -1330,6 +1482,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-erkennung",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "zuordnung",
@@ -1370,6 +1526,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-ips",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "mc",
@@ -1401,6 +1561,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-erkennung",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "dropdown",
@@ -1439,6 +1603,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-platzierung",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "mc",
@@ -1470,6 +1638,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-ips",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "mehrfach",
@@ -1501,6 +1673,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-level",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "mc",
@@ -1532,6 +1708,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-kapazitaet",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "lueckentext",
@@ -1563,6 +1743,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-kapazitaet",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "mc",
@@ -1594,6 +1778,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-betrieb",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "zuordnung",
@@ -1630,6 +1818,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-level",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "mc",
@@ -1661,6 +1853,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-erkennung",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "mc",
@@ -1692,6 +1888,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-vorfall-reaktion",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "reihenfolge",
@@ -1717,6 +1917,10 @@
       "grund": "ZPA 2024: T1-06.03 Risiko-Klassifikation mit Matrix"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-risikomatrix",
+      "naehe": "kern"
+    },
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
     "typ": "matrix",
@@ -1769,6 +1973,10 @@
       "grund": "ZPA 2024: T1-06.04 Backup-Verfahren"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-sicherungsarten",
+      "naehe": "kern"
+    },
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
     "typ": "kreuztabelle",
@@ -1832,6 +2040,10 @@
       "grund": "ZPA 2024: T1-06.01 Meldepflicht Art. 33/34"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-meldepflicht",
+      "naehe": "rand"
+    },
     "thema": "IT-Sicherheit und Datenschutz-Vorfall",
     "gebiet": "A3",
     "typ": "szenario2",
@@ -1873,6 +2085,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 NGF"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-firewall-arten",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "mc",
@@ -1904,6 +2120,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-ips",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "mc",
@@ -1935,6 +2155,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-level",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "zuordnung",
@@ -1971,6 +2195,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-betrieb",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "mc",
@@ -2002,6 +2230,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-betrieb",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "mc",
@@ -2033,6 +2265,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-betrieb",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "mc",
@@ -2064,6 +2300,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-ips",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "lueckentext",
@@ -2094,6 +2334,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-erkennung",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "mc",
@@ -2125,6 +2369,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-platzierung",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "mc",
@@ -2156,6 +2404,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall/IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-sicherheitssysteme",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "zuordnung",
@@ -2196,6 +2448,10 @@
       "grund": "ZPA 2024: T1-06.04 Personal Firewall"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-firewall-regelwerk",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "typ": "mc",
@@ -2226,6 +2482,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-firewall-arten",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "id": "M06-065",
     "typ": "mc",
@@ -2257,6 +2517,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-firewall-arten",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "id": "M06-066",
     "typ": "zuordnung",
@@ -2296,6 +2560,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-firewall-arten",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "id": "M06-067",
     "typ": "mc",
@@ -2327,6 +2595,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall/DMZ"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-dmz",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "id": "M06-068",
     "typ": "mc",
@@ -2358,6 +2630,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall/DMZ"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-dmz",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "id": "M06-069",
     "typ": "mehrfach",
@@ -2390,6 +2666,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-platzierung",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "id": "M06-070",
     "typ": "mc",
@@ -2421,6 +2701,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-platzierung",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "id": "M06-071",
     "typ": "mc",
@@ -2452,6 +2736,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-platzierung",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "id": "M06-072",
     "typ": "zuordnung",
@@ -2491,6 +2779,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-platzierung",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "id": "M06-073",
     "typ": "mc",
@@ -2523,6 +2815,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-level",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "mc",
@@ -2553,6 +2849,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-firewall-arten",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "schwierigkeit": 4,
@@ -2584,6 +2884,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall/DMZ"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-firewall-regelwerk",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "schwierigkeit": 4,
@@ -2615,6 +2919,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-firewall-arten",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "schwierigkeit": 4,
@@ -2646,6 +2954,10 @@
       "grund": "ZPA 2024: T1-06.04 Personal Firewall"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-personal-firewall",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "schwierigkeit": 4,
@@ -2677,6 +2989,10 @@
       "grund": "ZPA 2024: T1-06.04 Zugangs-/Zugriffskontrolle"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-zugriffskontrolle",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "schwierigkeit": 4,
@@ -2708,6 +3024,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-ips",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "id": "M06-080",
     "typ": "mc",
@@ -2739,6 +3059,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-platzierung",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "id": "M06-081",
     "typ": "mc",
@@ -2770,6 +3094,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-erkennung",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "id": "M06-082",
     "typ": "mehrfach",
@@ -2801,6 +3129,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-platzierung",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "id": "M06-083",
     "typ": "mc",
@@ -2832,6 +3164,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-vorfall-reaktion",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "id": "M06-084",
     "typ": "mc",
@@ -2863,6 +3199,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-sicherheitssysteme",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "id": "M06-085",
     "typ": "mehrfach",
@@ -2894,6 +3234,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 NGF"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-firewall-arten",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "id": "M06-086",
     "typ": "mehrfach",
@@ -2925,6 +3269,10 @@
       "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-ids-erkennung",
+      "naehe": "kern"
+    },
     "thema": "IDS/IPS",
     "id": "M06-087",
     "typ": "mc",
@@ -2956,6 +3304,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-kapazitaet",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "id": "M06-088",
     "gebiet": "B2",
@@ -2988,6 +3340,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-betrieb",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "id": "M06-089",
     "gebiet": "B2",
@@ -3019,6 +3375,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-kapazitaet",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "id": "M06-090",
     "gebiet": "B2",
@@ -3062,6 +3422,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-level",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "id": "M06-091",
     "gebiet": "B2",
@@ -3093,6 +3457,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-kapazitaet",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "id": "M06-092",
     "gebiet": "B2",
@@ -3131,6 +3499,10 @@
       "grund": "ZPA 2024: T2 Z. 1501 RAID"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-raid-betrieb",
+      "naehe": "kern"
+    },
     "thema": "RAID-Systeme",
     "id": "M06-093",
     "gebiet": "B2",
@@ -3163,6 +3535,10 @@
       "grund": "ZPA 2024: T1-06.01 CIA"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-schutzziel-verletzung",
+      "naehe": "kern"
+    },
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
     "typ": "mc",
@@ -3194,6 +3570,10 @@
       "grund": "ZPA 2024: T1-06.01 CIA"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-schutzziel-verletzung",
+      "naehe": "kern"
+    },
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
     "typ": "mc",
@@ -3225,6 +3605,10 @@
       "grund": "ZPA 2024: T1-06.01 CIA"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-schutzziel-verletzung",
+      "naehe": "kern"
+    },
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
     "typ": "mc",
@@ -3256,6 +3640,10 @@
       "grund": "ZPA 2024: T1-06.01 TOM"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-tom",
+      "naehe": "kern"
+    },
     "thema": "TOM & Rechtsgrundlagen",
     "gebiet": "A3",
     "typ": "zuordnung",
@@ -3300,6 +3688,10 @@
       "grund": "ZPA 2024: T1-06.02 Vererbung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-schutzbedarf",
+      "naehe": "kern"
+    },
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
     "typ": "mc",
@@ -3331,6 +3723,10 @@
       "grund": "ZPA 2024: T1-06.01 Social Engineering"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-phishing-abwehr",
+      "naehe": "kern"
+    },
     "thema": "Phishing & Social Engineering",
     "gebiet": "A3",
     "typ": "mc",
@@ -3362,6 +3758,10 @@
       "grund": "ZPA 2024: T1-06.01 Phishing-Mail erkennen"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-phishing-abwehr",
+      "naehe": "kern"
+    },
     "thema": "Phishing & Social Engineering",
     "gebiet": "A3",
     "typ": "freitext",
@@ -3408,6 +3808,10 @@
       "grund": "ZPA 2024: T1-06.01 personenbezogene Daten"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-personenbezug",
+      "naehe": "kern"
+    },
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
     "typ": "mc",
@@ -3439,6 +3843,10 @@
       "grund": "ZPA 2024: T1-06.01 DSGVO"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-auftragsverarbeitung",
+      "naehe": "kern"
+    },
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
     "typ": "mc",
@@ -3470,6 +3878,10 @@
       "grund": "ZPA 2024: T1-06.01 Meldepflicht Art. 33"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-meldepflicht",
+      "naehe": "kern"
+    },
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
     "typ": "dropdown",
@@ -3499,6 +3911,10 @@
       "grund": "ZPA 2024: T1-06.04 Hash"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-signatur-hash-pki",
+      "naehe": "kern"
+    },
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
     "typ": "dropdown",
@@ -3537,6 +3953,10 @@
       "grund": "ZPA 2024: T1-06.04 Signatur"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-signatur-hash-pki",
+      "naehe": "kern"
+    },
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
     "typ": "mc",
@@ -3568,6 +3988,10 @@
       "grund": "ZPA 2024: T1-06.04 Zertifikat"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-signatur-hash-pki",
+      "naehe": "kern"
+    },
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
     "typ": "erklaeren",
@@ -3611,6 +4035,10 @@
       "grund": "ZPA 2024: T1-06.03 ISMS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-isms",
+      "naehe": "kern"
+    },
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
     "typ": "erklaeren",
@@ -3651,6 +4079,10 @@
       "grund": "ZPA 2024: T1-06.04 Härtung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-haertung",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "typ": "zuordnung",
@@ -3690,6 +4122,10 @@
       "grund": "ZPA 2024: T1-06.04 Personal Firewall"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-firewall-regelwerk",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "typ": "mc",
@@ -3721,6 +4157,10 @@
       "grund": "ZPA 2024: T1-06.04 Zweifaktor"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-mfa",
+      "naehe": "kern"
+    },
     "thema": "Passwörter & Authentifizierung",
     "gebiet": "A3",
     "typ": "zuordnung",
@@ -3761,6 +4201,10 @@
       "grund": "ZPA 2024: T1-06.04 Backup-Verfahren"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-sicherungsarten",
+      "naehe": "kern"
+    },
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
     "typ": "mc",
@@ -3792,6 +4236,10 @@
       "grund": "ZPA 2024: T1-06.02 Schutzbedarfsanalyse"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-schutzbedarf",
+      "naehe": "kern"
+    },
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
     "typ": "freitext",
@@ -3834,6 +4282,10 @@
       "grund": "ZPA 2024: T1-06.01 Verschlüsselung hybrid"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-verschluesselung",
+      "naehe": "kern"
+    },
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
     "typ": "bild",
@@ -3867,6 +4319,10 @@
       "grund": "ZPA 2024: T1-06.02 Objektarten"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-schutzbedarf",
+      "naehe": "kern"
+    },
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
     "typ": "mehrfach",
@@ -3898,6 +4354,10 @@
       "grund": "ZPA 2024: T1-06.01 Social Engineering"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-social-engineering",
+      "naehe": "kern"
+    },
     "thema": "Phishing & Social Engineering",
     "gebiet": "A3",
     "typ": "zuordnung",
@@ -3941,6 +4401,10 @@
       "grund": "ZPA 2024: T1-06.01 Social Engineering"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-social-engineering",
+      "naehe": "kern"
+    },
     "thema": "Phishing & Social Engineering",
     "gebiet": "A3",
     "typ": "erklaeren",
@@ -3986,6 +4450,10 @@
       "grund": "ZPA 2024: T1-06.01 TOM"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-tom",
+      "naehe": "kern"
+    },
     "thema": "TOM & Rechtsgrundlagen",
     "gebiet": "A3",
     "typ": "mc",
@@ -4017,6 +4485,10 @@
       "grund": "ZPA 2024: T1-06.01 TOM"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-tom",
+      "naehe": "kern"
+    },
     "thema": "TOM & Rechtsgrundlagen",
     "gebiet": "A3",
     "typ": "dropdown",
@@ -4064,6 +4536,10 @@
       "grund": "ZPA 2024: T1-06.04 Passwort-Policy"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-passwortrichtlinie",
+      "naehe": "kern"
+    },
     "thema": "Passwörter & Authentifizierung",
     "gebiet": "A3",
     "typ": "mc",
@@ -4095,6 +4571,10 @@
       "grund": "ZPA 2024: T1-06.02 Objektarten"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-schutzbedarf",
+      "naehe": "kern"
+    },
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
     "typ": "mc",
@@ -4126,6 +4606,10 @@
       "grund": "ZPA 2024: T1-06.02 Objektarten"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-schutzbedarf",
+      "naehe": "kern"
+    },
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
     "typ": "zuordnung",
@@ -4165,6 +4649,10 @@
       "grund": "ZPA 2024: T1-06.01 DSGVO/BDSG"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-datenschutz-rollen",
+      "naehe": "kern"
+    },
     "thema": "TOM & Rechtsgrundlagen",
     "gebiet": "A3",
     "typ": "mc",
@@ -4196,6 +4684,10 @@
       "grund": "ZPA 2024: T1-06.01 ITSiBe vs. DSB"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-datenschutz-rollen",
+      "naehe": "kern"
+    },
     "thema": "TOM & Rechtsgrundlagen",
     "gebiet": "A3",
     "typ": "mc",
@@ -4227,6 +4719,10 @@
       "grund": "ZPA 2024: T1-06.01 Virenschutz"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-virenschutz",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "typ": "mc",
@@ -4258,6 +4754,10 @@
       "grund": "ZPA 2024: T1-06.01 Virenschutz"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-virenschutz",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "typ": "zuordnung",
@@ -4297,6 +4797,10 @@
       "grund": "ZPA 2024: T1-06.01 Virenschutz"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-virenschutz",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "typ": "mehrfach",
@@ -4334,6 +4838,10 @@
       "grund": "ZPA 2024: T1-06.04 Personal Firewall"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-personal-firewall",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "typ": "mc",
@@ -4365,6 +4873,10 @@
       "grund": "ZPA 2024: T1-06.04 Personal Firewall"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-personal-firewall",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "typ": "dropdown",
@@ -4412,6 +4924,10 @@
       "grund": "ZPA 2024: T1-06.04 Personal Firewall"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-personal-firewall",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "typ": "mehrfach",
@@ -4449,6 +4965,10 @@
       "grund": "ZPA 2024: T1-06.03 Bausteine"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-grundschutz-kompendium",
+      "naehe": "kern"
+    },
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
     "typ": "zuordnung",
@@ -4497,6 +5017,10 @@
       "grund": "ZPA 2024: T1-06.03 Bausteine"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-grundschutz-kompendium",
+      "naehe": "kern"
+    },
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
     "typ": "mc",
@@ -4528,6 +5052,10 @@
       "grund": "ZPA 2024: T1-06.03 Bausteine/Modellierung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-grundschutz-kompendium",
+      "naehe": "kern"
+    },
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
     "typ": "dropdown",
@@ -4575,6 +5103,10 @@
       "grund": "ZPA 2024: T1-06.01 Einwilligung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-einwilligung",
+      "naehe": "kern"
+    },
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
     "typ": "mc",
@@ -4606,6 +5138,10 @@
       "grund": "ZPA 2024: T1-06.01 Einwilligung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-einwilligung",
+      "naehe": "kern"
+    },
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
     "typ": "mehrfach",
@@ -4643,6 +5179,10 @@
       "grund": "ZPA 2024: T1-06.01 Einwilligung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-einwilligung",
+      "naehe": "kern"
+    },
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
     "typ": "dropdown",
@@ -4690,6 +5230,10 @@
       "grund": "ZPA 2024: T1-06.03 ISMS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-isms",
+      "naehe": "kern"
+    },
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
     "typ": "mc",
@@ -4721,6 +5265,10 @@
       "grund": "ZPA 2024: T1-06.03 ISMS (PDCA)"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-isms",
+      "naehe": "kern"
+    },
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
     "typ": "zuordnung",
@@ -4749,6 +5297,391 @@
     "verweis": "Modul 06, Abschnitt 6.3 – ISMS (Informations-Sicherheitsmanagementsystem)"
   },
   {
+    "id": "M06-224",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Pseudonymisierung"
+    },
+    "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-personenbezug",
+      "naehe": "kern"
+    },
+    "thema": "DSGVO & Datenschutz",
+    "gebiet": "A3",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Die Ahlener Personaldienst GmbH gibt Bewerberdaten für eine Auswertung an die Fachabteilung weiter. Statt der Namen stehen dort nur Bewerbernummern; die Liste „Nummer → Name“ liegt getrennt und zugriffsgeschützt in der Personalabteilung. Wie sind die weitergegebenen Daten nach DSGVO einzuordnen?",
+    "optionen": [
+      "Pseudonymisiert: Mit der getrennt verwahrten Liste lässt sich der Personenbezug wiederherstellen, die DSGVO gilt weiter.",
+      "Anonymisiert: Ohne die Namen ist kein Personenbezug mehr herstellbar, deshalb gilt die DSGVO für die Auswertung nicht mehr.",
+      "Verschlüsselt: Die Bewerbernummer wirkt wie ein Schlüssel nach Art. 32, die Weitergabe braucht daher keine Rechtsgrundlage.",
+      "Anonymisiert, solange die Fachabteilung die Liste nicht kennt; pseudonymisiert erst dann, wenn sie die Liste selbst erhält."
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Anonymisiert wären die Daten nur, wenn sich der Personenbezug auch im Unternehmen nicht mehr herstellen ließe. Hier existiert die Zuordnungsliste.",
+      "Eine Nummer statt des Namens ist keine Verschlüsselung, und keine Schutzmaßnahme ersetzt die Rechtsgrundlage der Verarbeitung.",
+      "Maßgeblich ist, ob die Zuordnung überhaupt möglich ist. Die Liste liegt im selben Unternehmen, die Daten sind also pseudonymisiert."
+    ],
+    "erklaerungKurz": "Pseudonymisiert: Die Bewerbernummern lassen sich über die getrennt verwahrte Liste wieder Personen zuordnen; die Daten bleiben personenbezogen.",
+    "erklaerungLang": "Pseudonymisierung ersetzt den Namen durch ein Kennzeichen; die Zuordnung ist nur mit getrennt verwahrtem Zusatzwissen möglich.\n• Hier ist das Zusatzwissen die Liste „Nummer → Name“ in der Personalabteilung – die Zuordnung bleibt möglich.\n• Pseudonymisierte Daten bleiben personenbezogen; die DSGVO gilt weiter, die Pseudonymisierung senkt aber das Risiko (Art. 32).\n• Anonymisiert sind Daten erst, wenn sich der Personenbezug gar nicht mehr herstellen lässt, z. B. bei einer Statistik.\nMerke: Anonymisiert = für immer weg; pseudonymisiert = nur getrennt, aber wiederherstellbar.",
+    "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzgesetze: DSGVO und BDSG (Anonymisierung vs. Pseudonymisierung)"
+  },
+  {
+    "id": "M06-225",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 DSGVO/Auftragsverarbeitung"
+    },
+    "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-auftragsverarbeitung",
+      "naehe": "kern"
+    },
+    "thema": "DSGVO & Datenschutz",
+    "gebiet": "A3",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Die Rietberger Fahrradhandel GmbH lässt ihre Lohnabrechnung von einem externen Dienstleister mit Rechenzentrum in Deutschland erstellen; ein Auftragsverarbeitungsvertrag ist geschlossen. Ein Mitarbeiter fragt, wer jetzt für die Rechtmäßigkeit der Verarbeitung seiner Daten verantwortlich ist. Was ist richtig?",
+    "optionen": [
+      "Die Rietberger Fahrradhandel GmbH bleibt verantwortlich; der Dienstleister verarbeitet die Daten nur nach ihrer Weisung.",
+      "Mit dem Vertrag geht die Verantwortung ganz auf den Dienstleister über, weil er die Lohndaten tatsächlich verarbeitet.",
+      "Verantwortlich ist allein der Datenschutzbeauftragte des Fahrradhandels, nicht das Unternehmen selbst oder der Dienstleister.",
+      "Beide sind gleichrangig verantwortlich und dürfen die Lohndaten deshalb jeweils auch für eigene Zwecke weiterverwenden."
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Der Auftragsverarbeitungsvertrag überträgt die Verarbeitung, nicht die Verantwortung: Der Auftraggeber bleibt Verantwortlicher.",
+      "Der Datenschutzbeauftragte berät und kontrolliert; verantwortlich für die Verarbeitung ist das Unternehmen.",
+      "Ein Auftragsverarbeiter ist weisungsgebunden und darf die Daten nicht für eigene Zwecke nutzen."
+    ],
+    "erklaerungKurz": "Bei der Auftragsverarbeitung (Art. 28 DSGVO) bleibt der Auftraggeber verantwortlich; der Dienstleister handelt nur auf seine Weisung.",
+    "erklaerungLang": "Wer personenbezogene Daten von einem Dienstleister verarbeiten lässt, schließt einen Auftragsverarbeitungsvertrag (AVV) nach Art. 28 DSGVO.\n• Die Verantwortung für die Rechtmäßigkeit bleibt beim Auftraggeber – hier beim Fahrradhandel als Arbeitgeber.\n• Der Dienstleister ist weisungsgebunden und darf die Lohndaten nicht für eigene Zwecke verwenden.\n• Der Datenschutzbeauftragte berät und überwacht; er wird dadurch nicht zum Verantwortlichen.\nMerke: Der AVV gibt die Arbeit ab, nicht die Verantwortung.",
+    "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzverletzung, Auftragsverarbeitung und Drittlandtransfer"
+  },
+  {
+    "id": "M06-226",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Meldepflicht Art. 33"
+    },
+    "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-meldepflicht",
+      "naehe": "kern"
+    },
+    "thema": "DSGVO & Datenschutz",
+    "gebiet": "A3",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Aus dem verschlossenen Büro der Wittener Immobilienverwaltung GmbH wird am Freitagabend ein unverschlüsseltes Notebook mit Mieterdaten gestohlen. Bemerkt wird der Diebstahl erst am Montag um 9 Uhr. Bis wann soll die Meldung an die Aufsichtsbehörde nach Art. 33 DSGVO möglichst erfolgen?",
+    "optionen": [
+      "Unverzüglich, möglichst bis Donnerstag 9 Uhr – die 72 Stunden laufen ab dem Bekanntwerden am Montag.",
+      "Bis spätestens Montagabend – die 72 Stunden laufen bereits ab dem Diebstahl am Freitagabend.",
+      "Innerhalb eines Monats – so lange hat ein Unternehmen auch für Auskunftsersuchen von Betroffenen Zeit.",
+      "Gar nicht – der Diebstahl wird bei der Polizei angezeigt, und die Polizei informiert die Aufsichtsbehörde."
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Die Frist beginnt nicht mit dem Vorfall, sondern wenn der Verantwortliche von der Verletzung erfährt.",
+      "Ein Monat gilt für die Auskunft an Betroffene (Art. 12), nicht für die Meldung einer Datenschutzverletzung.",
+      "Die Strafanzeige ersetzt die Meldung nicht; melden muss der Verantwortliche selbst."
+    ],
+    "erklaerungKurz": "Die Meldung an die Aufsichtsbehörde erfolgt unverzüglich, möglichst binnen 72 Stunden ab Bekanntwerden – hier ab Montag 9 Uhr.",
+    "erklaerungLang": "Art. 33 DSGVO verlangt bei einer Verletzung des Schutzes personenbezogener Daten eine Meldung an die Aufsichtsbehörde.\n• Die Frist lautet „unverzüglich, möglichst binnen 72 Stunden“ – gerechnet ab Bekanntwerden, nicht ab dem Vorfall.\n• Bemerkt am Montag 9 Uhr, endet die 72-Stunden-Frist am Donnerstag 9 Uhr.\n• Wer später meldet, muss die Verzögerung begründen; eine Strafanzeige ersetzt die Meldung nicht.\nMerke: 72 Stunden ab Kenntnis – an die Aufsichtsbehörde, durch den Verantwortlichen.",
+    "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzverletzung, Auftragsverarbeitung und Drittlandtransfer"
+  },
+  {
+    "id": "M06-227",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 Meldepflicht Art. 33/34"
+    },
+    "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-meldepflicht",
+      "naehe": "kern"
+    },
+    "thema": "DSGVO & Datenschutz",
+    "gebiet": "A3",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Ein Mitarbeiter der Soester Pflegedienst GmbH hat einen unverschlüsselten USB-Stick mit Namen und Diagnosen von Patientinnen und Patienten verloren. Die Aufsichtsbehörde ist bereits informiert. Müssen auch die betroffenen Personen benachrichtigt werden?",
+    "optionen": [
+      "Ja, unverzüglich, weil durch die offen lesbaren Gesundheitsdaten voraussichtlich ein hohes Risiko für sie besteht.",
+      "Nein, die Meldung an die Aufsichtsbehörde ersetzt in jedem Fall auch die Benachrichtigung der betroffenen Personen.",
+      "Nur wenn Betroffene selbst nachfragen, denn eine Pflicht zur Benachrichtigung kennt die DSGVO nicht.",
+      "Ja, aber erst nach dem Abschluss aller Ermittlungen, also frühestens nach Ablauf von vier Wochen."
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Bei hohem Risiko verlangt Art. 34 DSGVO zusätzlich die Benachrichtigung der Betroffenen.",
+      "Art. 34 DSGVO regelt die Benachrichtigung der Betroffenen ausdrücklich – sie hängt am Risiko, nicht an einer Nachfrage.",
+      "Die Benachrichtigung erfolgt unverzüglich, damit die Betroffenen sich schützen können – nicht erst nach Wochen."
+    ],
+    "erklaerungKurz": "Besteht voraussichtlich ein hohes Risiko – hier unverschlüsselte Gesundheitsdaten –, sind auch die Betroffenen unverzüglich zu benachrichtigen (Art. 34 DSGVO).",
+    "erklaerungLang": "Die DSGVO kennt zwei Empfänger einer Meldung bei einer Datenschutzverletzung.\n• Aufsichtsbehörde (Art. 33): unverzüglich, möglichst binnen 72 Stunden.\n• Betroffene Personen (Art. 34): unverzüglich, wenn voraussichtlich ein hohes Risiko für sie besteht.\n• Gesundheitsdaten sind besonders schutzwürdig; offen lesbar auf einem verlorenen Stick ist das Risiko hoch.\n• Wäre der Stick vollständig verschlüsselt gewesen, könnte die Benachrichtigung der Betroffenen entfallen.\nMerke: Behörde immer (außer Risiko unwahrscheinlich), Betroffene bei hohem Risiko.",
+    "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzverletzung, Auftragsverarbeitung und Drittlandtransfer"
+  },
+  {
+    "id": "M06-228",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 TOM Art. 32"
+    },
+    "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-tom",
+      "naehe": "kern"
+    },
+    "thema": "DSGVO & Datenschutz",
+    "gebiet": "A3",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Die Lemgoer Steuerberatung GmbH will ihre Pflichten aus Art. 32 DSGVO erfüllen und sammelt technische und organisatorische Maßnahmen (TOM). Welche der folgenden ist eine organisatorische Maßnahme?",
+    "optionen": [
+      "Eine verbindliche Passwort-Richtlinie, die allen Beschäftigten jährlich geschult wird",
+      "Die Verschlüsselung aller Notebook-Festplatten mit einem aktuellen, sicheren Verfahren",
+      "Eine zentral verwaltete Personal Firewall auf jedem Arbeitsplatzrechner der Kanzlei",
+      "Eine tägliche Sicherung der Mandantendaten auf ein Bandlaufwerk im Serverraum"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Verschlüsselung setzt die Technik um – eine technische Maßnahme.",
+      "Eine Firewall ist Software bzw. Technik und damit eine technische Maßnahme.",
+      "Die Datensicherung läuft technisch ab; sie ist eine technische Maßnahme für die Verfügbarkeit."
+    ],
+    "erklaerungKurz": "Richtlinien und Schulungen regeln das Verhalten der Menschen – sie sind organisatorische Maßnahmen; Verschlüsselung, Firewall und Backup sind technisch.",
+    "erklaerungLang": "Art. 32 DSGVO verlangt angemessene technische und organisatorische Maßnahmen (TOM).\n• Technisch: Die Maßnahme wirkt durch Technik, z. B. Verschlüsselung, Firewall, Virenschutz, Backup.\n• Organisatorisch: Die Maßnahme regelt Abläufe und Verhalten, z. B. Richtlinien, Schulungen, Berechtigungskonzepte.\n• Die Passwort-Richtlinie mit Schulung legt fest, wie Beschäftigte handeln – organisatorisch.\nMerke: Technik schützt durch Geräte und Software, Organisation durch Regeln und Menschen.",
+    "verweis": "Modul 06, Abschnitt 6.1 – Technische und organisatorische Maßnahmen (TOM)"
+  },
+  {
+    "id": "M06-229",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.01 DSGVO/BDSG Datenschutzbeauftragter"
+    },
+    "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-datenschutz-rollen",
+      "naehe": "kern"
+    },
+    "thema": "TOM & Rechtsgrundlagen",
+    "gebiet": "A3",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Bei der Bielefelder Druckerei GmbH sind 25 Beschäftigte ständig mit der automatisierten Verarbeitung personenbezogener Daten befasst. Die Geschäftsführung fragt, ob sie einen Datenschutzbeauftragten benennen muss und woraus sich das ergibt. Was ist richtig?",
+    "optionen": [
+      "Ja: Das BDSG ergänzt hier die DSGVO und verlangt die Benennung in der Regel ab 20 solchen Personen.",
+      "Nein: Der IT-Sicherheitsbeauftragte übernimmt diese Aufgabe automatisch, eine eigene Benennung entfällt.",
+      "Ja, aber erst ab 250 Beschäftigten, wie es die DSGVO für alle Mitgliedstaaten einheitlich festlegt.",
+      "Nein: Für Betriebe dieser Größe gilt nur das BDSG, und das kennt keinen Datenschutzbeauftragten."
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Die beiden Rollen sind getrennt: Der IT-Sicherheitsbeauftragte kümmert sich um die Informationssicherheit, nicht um die DSGVO-Pflichten.",
+      "Eine Grenze von 250 Beschäftigten nennt die DSGVO für die Benennung nicht; in Deutschland gilt § 38 BDSG mit in der Regel 20 Personen.",
+      "Die DSGVO gilt unmittelbar für alle Betriebe; das BDSG ergänzt sie, ersetzt sie nicht – und regelt gerade den Beauftragten näher."
+    ],
+    "erklaerungKurz": "Ja: Die DSGVO lässt den Mitgliedstaaten hier Spielraum; § 38 BDSG verlangt einen Datenschutzbeauftragten in der Regel ab 20 Personen mit ständiger automatisierter Verarbeitung.",
+    "erklaerungLang": "Die DSGVO gilt als EU-Verordnung unmittelbar; das BDSG ergänzt sie dort, wo sie Spielraum lässt.\n• Art. 37 DSGVO regelt die Benennung eines Datenschutzbeauftragten und erlaubt nationale Ergänzungen.\n• § 38 BDSG: Benennung in der Regel, sobald mindestens 20 Personen ständig mit automatisierter Verarbeitung personenbezogener Daten befasst sind.\n• Mit 25 solchen Beschäftigten muss die Druckerei also einen Datenschutzbeauftragten benennen.\n• Der IT-Sicherheitsbeauftragte ist eine andere Rolle und ersetzt ihn nicht.\nMerke: DSGVO unmittelbar, BDSG ergänzt – der Datenschutzbeauftragte in der Regel ab 20 Personen.",
+    "verweis": "Modul 06, Abschnitt 6.1 – IT-Sicherheitsbeauftragter vs. Datenschutzbeauftragter"
+  },
+  {
+    "id": "M06-230",
+    "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+    },
+    "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-vorfall-reaktion",
+      "naehe": "kern"
+    },
+    "thema": "IDS/IPS",
+    "gebiet": "B2",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Das netzwerkbasierte IDS (Intrusion Detection System) der Gevelsberger Metallbau GmbH meldet, dass ein Büro-PC seit einer Stunde Verbindungen zu einem bekannten Server von Angreifern aufbaut. Die IT hat den Alarm geprüft und hält ihn für echt. Was ist der nächste Schritt?",
+    "optionen": [
+      "Den PC vom Netz trennen, aber eingeschaltet lassen, damit die Spuren für die Analyse erhalten bleiben.",
+      "Den PC sofort neu aufsetzen, damit die Schadsoftware entfernt ist und die Mitarbeiterin weiterarbeiten kann.",
+      "Den Alarm als Fehlalarm schließen, weil der PC hinter der Firewall steht und dadurch geschützt ist.",
+      "Den PC ausschalten und den Stecker ziehen, weil nur ein ausgeschalteter Rechner nichts mehr sendet."
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Neu aufsetzen löscht die Spuren, die für Ursachenanalyse und Meldung gebraucht werden; es kommt erst nach der Analyse.",
+      "Der Alarm ist bereits als echt geprüft. Die Firewall lässt ausgehende Verbindungen oft zu – genau deshalb hat das IDS angeschlagen.",
+      "Ausschalten trennt zwar die Verbindung, vernichtet aber flüchtige Spuren im Arbeitsspeicher. Vom Netz trennen reicht zum Eingrenzen."
+    ],
+    "erklaerungKurz": "Nach der Prüfung folgt das Eingrenzen: den PC vom Netz trennen, eingeschaltet lassen und Spuren sichern – erst danach bereinigen.",
+    "erklaerungLang": "Die Reaktion auf einen IDS-Alarm folgt einer festen Reihenfolge.\n• (1) Alarm prüfen – hier erledigt: Der Angriff ist echt.\n• (2) Eingrenzen: das betroffene System vom Netz trennen, damit es keine Daten mehr nach außen sendet und nichts weiter befällt.\n• (3) Ursache und Ausmaß analysieren, Spuren sichern – dafür bleibt der PC eingeschaltet.\n• (4) Erst dann bereinigen bzw. neu aufsetzen, (5) dokumentieren und Regeln anpassen.\nMerke: Erst eingrenzen und sichern, dann bereinigen – nicht ausschalten, nicht sofort neu aufsetzen.",
+    "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2), Reaktion auf einen Alarm"
+  },
+  {
+    "id": "M06-231",
+    "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall/DMZ"
+    },
+    "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-dmz",
+      "naehe": "kern"
+    },
+    "thema": "IDS/IPS",
+    "gebiet": "B2",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Die Hammer Reisebüro GmbH betreibt eine DMZ (Demilitarisierte Zone) zwischen zwei Firewalls. Neu aufgestellt werden ein Webserver für Online-Buchungen, ein Mailserver für den Empfang aus dem Internet und der Dateiserver der Buchhaltung. Welche Platzierung ist richtig?",
+    "optionen": [
+      "Webserver und Mailserver in die DMZ, den Dateiserver der Buchhaltung ins interne LAN hinter der inneren Firewall.",
+      "Alle drei Server in die DMZ, weil die äußere Firewall sie dort ausreichend vor Angriffen aus dem Internet schützt.",
+      "Den Webserver in die DMZ, Mail- und Dateiserver ins LAN, weil E-Mails vertrauliche Inhalte der Buchhaltung enthalten.",
+      "Alle drei Server ins interne LAN, weil die innere Firewall dort zusätzlich schützt und die DMZ dann entfallen kann."
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "In die DMZ gehört nur, was aus dem Internet erreichbar sein muss. Ein übernommener Server in der DMZ darf nicht an die Buchhaltungsdaten kommen.",
+      "Der Mailserver nimmt E-Mails aus dem Internet an und muss von dort erreichbar sein – er gehört in die DMZ.",
+      "Server im LAN, die aus dem Internet erreichbar sind, öffnen das LAN; wird einer übernommen, steht der Angreifer im internen Netz."
+    ],
+    "erklaerungKurz": "Aus dem Internet erreichbare Server (Web, Mail) stehen in der DMZ; interne Server wie der Dateiserver der Buchhaltung bleiben im LAN.",
+    "erklaerungLang": "Die DMZ ist ein eigenes Netzsegment zwischen äußerer und innerer Firewall für Server, die aus dem Internet erreichbar sein müssen.\n• Webserver (Online-Buchung) und Mailserver (Empfang aus dem Internet) müssen von außen erreichbar sein – DMZ.\n• Der Dateiserver der Buchhaltung wird nur intern gebraucht – LAN hinter der inneren Firewall.\n• Wird ein DMZ-Server übernommen, steht der Angreifer in der DMZ und nicht im LAN; die innere Firewall sperrt den Weg weiter.\nMerke: Was von außen erreichbar sein muss, steht in der DMZ, nie im LAN.",
+    "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2)"
+  },
+  {
+    "id": "M06-232",
+    "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 2028–2080 Firewall"
+    },
+    "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-firewall-regelwerk",
+      "naehe": "kern"
+    },
+    "thema": "IDS/IPS",
+    "gebiet": "B2",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Die Firewall der Unnaer Spedition GmbH prüft ihr Regelwerk von oben nach unten; die erste passende Regel entscheidet. 1. Erlaube alles von 10.1.0.0/16 zu beliebig · 2. Verweigere TCP (Transmission Control Protocol) von 10.1.20.0/24 zu beliebig Port 25 · 3. Verweigere alles. Clients aus 10.1.20.0/24 senden trotzdem weiter E-Mails direkt über Port 25 ins Internet. Woran liegt das?",
+    "optionen": [
+      "Regel 1 passt schon auf diese Pakete und erlaubt sie, Regel 2 wird nie erreicht; Regel 2 muss vor Regel 1 stehen.",
+      "Regel 3 hebt Regel 2 auf, weil die letzte Regel eines Regelwerks immer Vorrang vor allen vorherigen Regeln hat.",
+      "Port 25 wird über UDP (User Datagram Protocol) übertragen, deshalb greift die TCP-Regel 2 bei diesen Paketen nicht.",
+      "Das Netz 10.1.20.0/24 liegt nicht in 10.1.0.0/16, deshalb gilt für diese Clients die Regel 2 überhaupt nicht."
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Die letzte Regel wird nur erreicht, wenn keine Regel davor passt – und Regel 3 verbietet, sie erlaubt nichts.",
+      "E-Mail-Versand über SMTP auf Port 25 läuft über TCP; die Regel trifft das Protokoll also richtig.",
+      "10.1.20.0/24 liegt innerhalb von 10.1.0.0/16 (10.1.0.0 bis 10.1.255.255) – deshalb passt Regel 1 zuerst."
+    ],
+    "erklaerungKurz": "Die erste passende Regel entscheidet: Die breite Erlaubnis in Regel 1 trifft die Pakete vor dem engen Verbot in Regel 2.",
+    "erklaerungLang": "Ein Firewall-Regelwerk wird von oben nach unten geprüft; die erste passende Regel entscheidet, spätere werden nicht mehr gelesen.\n• 10.1.20.0/24 liegt in 10.1.0.0/16 – Regel 1 („alles erlauben“) passt sofort.\n• Regel 2 (Port 25 verbieten) wird für diese Pakete nie erreicht und bleibt wirkungslos.\n• Korrektur: Spezielle Regeln nach oben, also Regel 2 vor Regel 1; die Standardregel „alles verweigern“ bleibt unten.\nMerke: Eng vor breit – eine breite Erlaubnis oben macht jedes spätere Verbot wirkungslos.",
+    "verweis": "Modul 06, Abschnitt 6.4 – Personal Firewall konfigurieren (Regelreihenfolge, gilt auch für die Netzwerk-Firewall)"
+  },
+  {
+    "id": "M06-233",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-06.04 Personal Firewall / T1-06.01 Virenschutz"
+    },
+    "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-sicherheitssysteme",
+      "naehe": "kern"
+    },
+    "thema": "Härtung & Zugriffskontrolle",
+    "gebiet": "A3",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Die Geschäftsführerin der Gescher Tischlerei GmbH meint: „Wir haben eine Firewall, also brauchen wir auf den Arbeitsplätzen keinen Virenscanner.“ Was antwortet die IT?",
+    "optionen": [
+      "Beide ergänzen sich: Die Firewall sperrt Verbindungen nach Regeln, der Virenscanner findet Schadcode in Dateien.",
+      "Sie hat recht: Die Firewall prüft jede Datei auf Schadcode, ein Virenscanner würde dieselbe Prüfung doppelt machen.",
+      "Umgekehrt: Der Virenscanner ersetzt die Firewall, weil er auch alle unerwünschten Verbindungen ins Netz sperrt.",
+      "Beide sind überflüssig, sobald alle Daten auf den Arbeitsplätzen verschlüsselt gespeichert werden."
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Eine Firewall entscheidet vor allem nach Adressen, Ports und Regeln, ob eine Verbindung erlaubt ist; die Dateien auf dem Rechner prüft sie nicht auf Schadcode.",
+      "Ein Virenscanner prüft Dateien und Programme auf dem Rechner; Verbindungen nach Regeln steuert die Firewall.",
+      "Verschlüsselung schützt die Vertraulichkeit gespeicherter Daten, hält aber weder Schadsoftware noch Verbindungen ab."
+    ],
+    "erklaerungKurz": "Firewall und Virenscanner haben verschiedene Aufgaben und ergänzen sich: Die eine steuert Verbindungen, der andere findet Schadsoftware in Dateien.",
+    "erklaerungLang": "Jedes Sicherheitssystem deckt eine eigene Aufgabe ab.\n• Firewall: erlaubt oder sperrt Verbindungen nach Regeln (Adresse, Port).\n• Virenscanner: findet Schadsoftware in Dateien auf dem Rechner, z. B. in einem E-Mail-Anhang, den die Firewall als erlaubte Verbindung durchlässt.\n• Verschlüsselung schützt die Vertraulichkeit, ersetzt aber keines der beiden Systeme.\nMerke: Die Systeme ergänzen sich – keins ersetzt das andere.",
+    "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2), Tabelle Firewall, IDS, IPS, Virenscanner"
+  },
+  {
+    "id": "M06-234",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Datensicherung"
+    },
+    "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-backup-strategie",
+      "naehe": "kern"
+    },
+    "thema": "Schutzziele (CIA)",
+    "gebiet": "A3",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Bei der Briloner Holzhandel GmbH verschlüsselt Ransomware den Dateiserver und das NAS (Network Attached Storage), auf das jede Nacht gesichert wird; das NAS war ständig als Netzlaufwerk eingebunden. Welche Maßnahme hätte die Verfügbarkeit der Daten gesichert?",
+    "optionen": [
+      "Eine zusätzliche Offline-Kopie, z. B. ein ausgeworfenes Band, die für die Schadsoftware nicht erreichbar ist.",
+      "Ein zweites NAS im selben Netz, auf das jede Sicherung zusätzlich gespiegelt wird, damit es zwei Kopien gibt.",
+      "Ein stündlicher Snapshot (Momentaufnahme) auf dem Dateiserver selbst, der automatisch erstellt wird.",
+      "Eine stärkere Verschlüsselung der Daten auf dem NAS, damit die Ransomware sie danach nicht mehr verschlüsseln kann."
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Ein zweites NAS im selben Netz ist für die Ransomware genauso erreichbar und wird mitverschlüsselt.",
+      "Ein Snapshot liegt auf dem befallenen System und ist kein Backup; die Ransomware kann ihn mit dem Server zerstören.",
+      "Verschlüsselung schützt vor dem Mitlesen, nicht davor, dass Ransomware die Dateien ein zweites Mal verschlüsselt."
+    ],
+    "erklaerungKurz": "Gegen Ransomware hilft nur eine Kopie, die sie nicht erreicht: eine Offline-Kopie (Air-Gap) zusätzlich zur Kopie außer Haus nach der 3-2-1-Regel.",
+    "erklaerungLang": "Ransomware verschlüsselt alles, was sie erreichen kann – auch ein ständig eingebundenes NAS.\n• Die 3-2-1-Regel verlangt eine Kopie außer Haus (offsite); gegen Ransomware muss mindestens eine Kopie zusätzlich offline sein.\n• Offline-Kopie (Air-Gap): ausgeworfenes Band, abgestecktes Laufwerk oder unveränderbarer Speicher – für die Schadsoftware unerreichbar.\n• Ein zweites NAS im selben Netz oder ein Snapshot auf dem Server ist für die Ransomware erreichbar.\n• So bleibt die Verfügbarkeit gesichert: Die Daten lassen sich aus der unberührten Kopie zurückholen.\nMerke: Ein Backup, das die Ransomware erreicht, ist kein Schutz gegen Ransomware.",
+    "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung und Backup-Verfahren (Offline-Kopie, 3-2-1-Regel)"
+  },
+  {
     "id": "M06-301",
     "pruefungsteil": "AP1",
     "wichtigkeit": {
@@ -4757,6 +5690,10 @@
       "grund": "ZPA 2024: T1-06.01 Passwort-Policy"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-passwortrichtlinie",
+      "naehe": "kern"
+    },
     "thema": "Passwörter & Authentifizierung",
     "gebiet": "A3",
     "typ": "mc",
@@ -4788,6 +5725,10 @@
       "grund": "ZPA 2024: T1-06.04 Zweifaktor"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-mfa",
+      "naehe": "kern"
+    },
     "thema": "Passwörter & Authentifizierung",
     "gebiet": "A3",
     "typ": "dropdown",
@@ -4826,6 +5767,10 @@
       "grund": "ZPA 2024: T1-06.04 Zweifaktor"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-mfa",
+      "naehe": "kern"
+    },
     "thema": "Passwörter & Authentifizierung",
     "gebiet": "A3",
     "typ": "zuordnung",
@@ -4865,6 +5810,10 @@
       "grund": "ZPA 2024: T1-06.04 Verschlüsselung hybrid"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-verschluesselung",
+      "naehe": "kern"
+    },
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
     "typ": "mc",
@@ -4896,6 +5845,10 @@
       "grund": "ZPA 2024: T1-06.04 Signatur"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-signatur-hash-pki",
+      "naehe": "kern"
+    },
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
     "typ": "erklaeren",
@@ -4938,6 +5891,10 @@
       "grund": "ZPA 2024: T1-06.04 Zugangs-/Zugriffskontrolle"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-zugriffskontrolle",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "typ": "mc",
@@ -4969,6 +5926,10 @@
       "grund": "ZPA 2024: T1-06.04 Härtung / Least Privilege"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-zugriffskontrolle",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "typ": "mc",
@@ -5000,6 +5961,10 @@
       "grund": "ZPA 2024: T1-06.04 Härtung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-haertung",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "typ": "freitext",
@@ -5052,6 +6017,10 @@
       "grund": "ZPA 2024: T1-06.01 Social Engineering"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-social-engineering",
+      "naehe": "kern"
+    },
     "thema": "Phishing & Social Engineering",
     "gebiet": "A3",
     "typ": "mc",
@@ -5083,6 +6052,10 @@
       "grund": "ZPA 2024: T1-06.01 Social Engineering"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-social-engineering",
+      "naehe": "kern"
+    },
     "thema": "Phishing & Social Engineering",
     "gebiet": "A3",
     "typ": "dropdown",
@@ -5112,6 +6085,10 @@
       "grund": "ZPA 2024: T1-06.01 Social Engineering"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-social-engineering",
+      "naehe": "kern"
+    },
     "thema": "Phishing & Social Engineering",
     "gebiet": "A3",
     "typ": "zuordnung",
@@ -5155,6 +6132,10 @@
       "grund": "ZPA 2024: T1-06.01 TOM"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-tom",
+      "naehe": "kern"
+    },
     "thema": "TOM & Rechtsgrundlagen",
     "gebiet": "A3",
     "typ": "lueckentext",
@@ -5188,6 +6169,10 @@
       "grund": "ZPA 2024: T1-06.01 Meldepflicht Art. 33"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-meldepflicht",
+      "naehe": "kern"
+    },
     "thema": "IT-Sicherheit und Datenschutz-Vorfall",
     "gebiet": "A3",
     "typ": "lueckentext",
@@ -5220,6 +6205,10 @@
       "grund": "ZPA 2024: T1-06.01 CIA"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-schutzziele",
+      "naehe": "kern"
+    },
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
     "typ": "mehrfach",
@@ -5259,6 +6248,10 @@
       "grund": "ZPA 2024: T1-06.04 Zweifaktor"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-mfa",
+      "naehe": "kern"
+    },
     "thema": "Passwörter & Authentifizierung",
     "gebiet": "A3",
     "typ": "mehrfach",
@@ -5298,6 +6291,10 @@
       "grund": "ZPA 2024: T1-06.01 TOM"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-tom",
+      "naehe": "kern"
+    },
     "thema": "TOM & Rechtsgrundlagen",
     "gebiet": "A3",
     "typ": "mehrfach",
@@ -5338,6 +6335,10 @@
       "grund": "ZPA 2024: T1-06.04 Verschlüsselung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-verschluesselung",
+      "naehe": "kern"
+    },
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
     "typ": "dropdown",
@@ -5385,6 +6386,10 @@
       "grund": "ZPA 2024: T1-06.04 Backup-Verfahren"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-sicherungsarten",
+      "naehe": "kern"
+    },
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
     "typ": "dropdown",
@@ -5435,6 +6440,10 @@
       "grund": "ZPA 2024: T1-06.04 Passwort-Policy"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-passwortrichtlinie",
+      "naehe": "kern"
+    },
     "thema": "Passwörter & Authentifizierung",
     "gebiet": "A3",
     "typ": "fehlersuche",
@@ -5460,6 +6469,10 @@
       "grund": "ZPA 2024: T1-06.04 Personal Firewall / Härtung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-firewall-regelwerk",
+      "naehe": "kern"
+    },
     "thema": "Härtung & Zugriffskontrolle",
     "gebiet": "A3",
     "typ": "fehlersuche",
@@ -5485,6 +6498,10 @@
       "grund": "ZPA 2024: T1-06.04 Zertifikat"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-signatur-hash-pki",
+      "naehe": "kern"
+    },
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
     "typ": "fehlersuche",
@@ -5510,6 +6527,10 @@
       "grund": "ZPA 2024: T1-06.04 Backup-Verfahren"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-sicherungsarten",
+      "naehe": "kern"
+    },
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
     "typ": "rechenassistent",
@@ -5567,6 +6588,10 @@
       "grund": "ZPA 2024: T1-06.04 Datensicherung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-backup-strategie",
+      "naehe": "kern"
+    },
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
     "typ": "hotspot",
@@ -5612,6 +6637,10 @@
       "grund": "ZPA 2024: T1-06.01 TOM"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-tom",
+      "naehe": "kern"
+    },
     "thema": "TOM & Rechtsgrundlagen",
     "gebiet": "A3",
     "typ": "matrix",
@@ -5664,6 +6693,10 @@
       "grund": "ZPA 2024: T1-06.01 Verschlüsselung asymmetrisch"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-verschluesselung",
+      "naehe": "kern"
+    },
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
     "typ": "beschriftung",
@@ -5704,6 +6737,10 @@
       "grund": "ZPA 2024: T1-06.01 Datenschutzverletzung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-vorfall-reaktion",
+      "naehe": "rand"
+    },
     "thema": "IT-Sicherheit und Datenschutz-Vorfall",
     "gebiet": "A3",
     "typ": "reihenfolge",
@@ -5730,6 +6767,10 @@
       "grund": "ZPA 2024: T1-06.04 Signatur"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-signatur-hash-pki",
+      "naehe": "kern"
+    },
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
     "typ": "reihenfolge",
@@ -5755,6 +6796,10 @@
       "grund": "ZPA 2024: T1-06.01 Verschlüsselung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-verschluesselung",
+      "naehe": "kern"
+    },
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
     "typ": "mehrfach",
@@ -5795,6 +6840,10 @@
       "grund": "ZPA 2024: T1-06.04 Security by Design"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-security-by-design",
+      "naehe": "kern"
+    },
     "thema": "Security by Design",
     "gebiet": "A3",
     "typ": "mc",
@@ -5826,6 +6875,10 @@
       "grund": "ZPA 2024: T1-06.04 Security by Default"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-security-by-design",
+      "naehe": "kern"
+    },
     "thema": "Security by Design",
     "gebiet": "A3",
     "typ": "mc",
@@ -5857,6 +6910,10 @@
       "grund": "ZPA 2024: T1-06.04 Security by Design/Default"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-security-by-design",
+      "naehe": "kern"
+    },
     "thema": "Security by Design",
     "gebiet": "A3",
     "typ": "zuordnung",
@@ -5901,6 +6958,10 @@
       "grund": "ZPA 2024: T1-06.04 Security by Design/Default"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-security-by-design",
+      "naehe": "kern"
+    },
     "thema": "Security by Design",
     "gebiet": "A3",
     "typ": "erklaeren",
@@ -5946,6 +7007,10 @@
       "grund": "ZPA 2024: T1-06.01 Meldepflicht Art. 33"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-meldepflicht",
+      "naehe": "kern"
+    },
     "thema": "IT-Sicherheit und Datenschutz-Vorfall",
     "gebiet": "A3",
     "typ": "mc",
@@ -5977,6 +7042,10 @@
       "grund": "ZPA 2024: T2 Z. 1242–1352 Ransomware / T1-06.04"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-vorfall-reaktion",
+      "naehe": "kern"
+    },
     "thema": "IT-Sicherheit und Datenschutz-Vorfall",
     "gebiet": "A3",
     "typ": "mc",
@@ -6008,6 +7077,10 @@
       "grund": "ZPA 2024: T1-06.01 TOM"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-tom",
+      "naehe": "kern"
+    },
     "thema": "TOM & Rechtsgrundlagen",
     "gebiet": "A3",
     "typ": "zuordnung",
@@ -6052,6 +7125,10 @@
       "grund": "ZPA 2024: T1-06.01 personelle Maßnahmen"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-phishing-abwehr",
+      "naehe": "kern"
+    },
     "thema": "Phishing & Social Engineering",
     "gebiet": "A3",
     "typ": "mehrfach",
@@ -6087,6 +7164,10 @@
       "grund": "ZPA 2024: T1-06.01 personelle Maßnahmen"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-phishing-abwehr",
+      "naehe": "kern"
+    },
     "thema": "Phishing & Social Engineering",
     "gebiet": "A3",
     "typ": "mc",
@@ -6118,6 +7199,10 @@
       "grund": "ZPA 2024: T1-06.04 NAS"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-backup-strategie",
+      "naehe": "kern"
+    },
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
     "typ": "mc",
@@ -6149,6 +7234,10 @@
       "grund": "ZPA 2024: T1-06.04 Datensicherung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-backup-strategie",
+      "naehe": "kern"
+    },
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
     "typ": "mc",
@@ -6180,6 +7269,10 @@
       "grund": "ZPA 2024: T1-06.04 Security by Default"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-security-by-design",
+      "naehe": "kern"
+    },
     "thema": "Security by Design",
     "gebiet": "A3",
     "typ": "mc",
@@ -6211,6 +7304,10 @@
       "grund": "ZPA 2024: T1-06.03 Risiko-Klassifikation mit Matrix"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-risikomatrix",
+      "naehe": "kern"
+    },
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
     "typ": "matrix",
@@ -6255,6 +7352,10 @@
       "grund": "ZPA 2024: T1-06.03 Risiko-Klassifikation mit Matrix"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-risikomatrix",
+      "naehe": "kern"
+    },
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
     "typ": "matrix",
@@ -6299,6 +7400,10 @@
       "grund": "ZPA 2024: T1-06.01 Phishing / T2 Z. 1242–1352"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-phishing-abwehr",
+      "naehe": "kern"
+    },
     "thema": "Phishing & Social Engineering",
     "gebiet": "A3",
     "typ": "matrix",
@@ -6343,6 +7448,10 @@
       "grund": "ZPA 2024: T1-06.01 Incident Management"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-vorfall-reaktion",
+      "naehe": "kern"
+    },
     "thema": "IT-Sicherheit und Datenschutz-Vorfall",
     "gebiet": "A3",
     "typ": "reihenfolge",
@@ -6368,6 +7477,10 @@
       "grund": "ZPA 2024: T1-06.01 CIA"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-schutzziele",
+      "naehe": "kern"
+    },
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
     "typ": "beschriftung",

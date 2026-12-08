@@ -308,6 +308,10 @@
       "grund": "ZPA 2024: T1-06.01 CIA"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-schutzziele",
+      "naehe": "kern"
+    },
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
     "typ": "mc",
@@ -339,6 +343,10 @@
       "grund": "ZPA 2024: T1-06.04 Datensicherung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-backup-strategie",
+      "naehe": "rand"
+    },
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
     "typ": "mehrfach",
@@ -377,6 +385,10 @@
       "grund": "ZPA 2024: T1-06.04 Datensicherung"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-backup-strategie",
+      "naehe": "kern"
+    },
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
     "typ": "mc",
@@ -408,6 +420,10 @@
       "grund": "ZPA 2024: T1-06.01 TOM Art. 32"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-tom",
+      "naehe": "kern"
+    },
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
     "typ": "mc",
@@ -439,6 +455,10 @@
       "grund": "ZPA 2024: T1-06.01 TOM Art. 32"
     },
     "modul": "M06",
+    "wissenspunkt": {
+      "id": "M06-tom",
+      "naehe": "kern"
+    },
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
     "typ": "mehrfach",
