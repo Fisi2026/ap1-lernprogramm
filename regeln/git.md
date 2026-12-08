@@ -223,6 +223,18 @@ Bei der Kürzung des Skills (30 022 → < 15 000 B) hierher verlegt; die Regeln 
 - **Unter-Sitzung einrichten (gemessen 02./03.12.2026):** `npm ci` in Wurzel, `neu/` und `.tooling/`, `pip install -r tools/requirements-werkzeuge.txt`;
   `check.sh` als `env -u CLAUDECODE -u AI_AGENT bash check.sh`; `git config user.email 304312238+Fisi2026@users.noreply.github.com` und
   `user.name Fisi2026` (sonst Wächter 4e14 rot).
+  **Schneller mit Junctions (A100, gemessen 08.12.2026 im Worktree `determined-robinson`):** `bash tools/einrichten.sh` (drei `npm ci`)
+  dauerte 78 s; zwei Junctions (`.tooling`, `neu`) auf die `node_modules` des Hauptbaums 0,4 s, danach laden jsdom und `lock_passt.js` wie gewohnt
+  (die Wurzel ungemessen: ihr frisch installiertes `node_modules` ließ sich nicht umbenennen, „Zugriff verweigert“, kein Halter-Prozess sichtbar):
+  `for d in . .tooling neu; do MSYS_NO_PATHCONV=1 cmd /c mklink /J "$(cygpath -w $d/node_modules)" "$(cygpath -wa ../../../$d/node_modules)"; done`
+  (im Worktree, vor dem ersten `npm ci`; ohne `MSYS_NO_PATHCONV=1` macht Git Bash aus `/J` einen Pfad: „Ungültige Option“).
+  ⛔ Eine Junction zeigt in den HAUPTBAUM: `npm ci` im Worktree schriebe dort hinein – `einrichten.sh` erkennt die Junction und meldet
+  OFFEN statt zu installieren. Ändert der Zweig ein `package-lock.json`, die Junction lösen (`MSYS_NO_PATHCONV=1 cmd /c rmdir neu\node_modules`
+  – entfernt nur den Verweis, gemessen: Ziel bleibt) und `bash tools/einrichten.sh`. Nie `rm -rf` auf die Junction.
+  Seit A100 hält `check.sh` (außer `doku`) eine rechnerweite Sperre: ein zweiter Lauf in einem anderen Worktree wartet und nennt den Halter
+  (`bash tools/check_sperre.sh --stand`).
+  Leerlauf-Messung (08.12.2026 10:07, Worktree `determined-robinson`, CPU 10 % vorher, kein anderer `check.sh`): voller `check.sh` 220 s,
+  ALLES GRÜN; ein zweiter Lauf neben eigener Last (Probe, pruefer) 343 s. Liegen Kopien wie `neu/node_modules.ci` im Baum, scannen oxlint und Wächter sie mit (gemessen 799 s, 5 Fehler) – nie im Baum lassen.
 - **Push-Fallback:** wird der Push der Unter-Sitzung abgelehnt, schickt sie `git format-patch origin/main --stdout` per Nachricht an den
   Orchestrator (der Transport maskiert `>`/`<` als `&gt;`/`&lt;` – vor `git am` zurückwandeln).
 - **Leitung schlank** (A79, 04.12.2026, BUILD_LOG 369): gemessen BUILD_LOG 368: Leitung 55 % Shell-Arbeit, 17 % Kommunikation bei ~200k.

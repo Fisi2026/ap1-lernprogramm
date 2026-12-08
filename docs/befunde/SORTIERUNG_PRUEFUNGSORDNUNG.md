@@ -22,15 +22,15 @@ geschriebene Zahl ist eine Behauptung, kein Messwert.** Der Block unten erzeugt
 
 | Code | Prüfungsteil | Gebiet / Prüfungsbereich | Fragen | Anteil an AP1 |
 |---|---|---|---|---|
-| A1 | AP1 | Kundenbedarfe ermitteln | 173 | 14.45 % |
-| A2 | AP1 | Hard- und Software auswählen & beschaffen | 263 | 21.97 % |
-| A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 483 | 40.35 % |
-| A4 | AP1 | Kunden und Kundinnen einweisen | 68 | 5.68 % |
-| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 210 | 17.54 % |
+| A1 | AP1 | Kundenbedarfe ermitteln | 173 | 14.40 % |
+| A2 | AP1 | Hard- und Software auswählen & beschaffen | 263 | 21.90 % |
+| A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 487 | 40.55 % |
+| A4 | AP1 | Kunden und Kundinnen einweisen | 68 | 5.66 % |
+| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 210 | 17.49 % |
 | B1 | AP2 | Konzeption und Administration von IT-Systemen | 10 | — |
 | B2 | AP2 | Analyse und Entwicklung von Netzwerken | 155 | — |
 | B3 | AP2 | Wirtschafts- und Sozialkunde | 91 | — |
-| | | **Nenner AP1 (A1–A5)** | **1197** | 100 % |
+| | | **Nenner AP1 (A1–A5)** | **1201** | 100 % |
 
 **Ohne Gebiet (so gewollt):** 9 — die Fälle FALL-01, FALL-02, FALL-03, FALL-04, FALL-05, FALL-06, FALL-07, FALL-08, FALL-09.
 
@@ -123,7 +123,7 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | Wirtschaftlichkeit & TCO | M03 | 39 |
 | Lizenzen & Urheberrecht | M04 | 14 |
 
-### A3 – IT-Arbeitsplatz konfigurieren, testen & absichern (AP1, 483 Fragen)
+### A3 – IT-Arbeitsplatz konfigurieren, testen & absichern (AP1, 487 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
@@ -140,9 +140,9 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | Audit & Prüfverfahren | M05 | 10 |
 | PDCA & KVP | M05 | 15 |
 | QM-Begriffe & Normen | M05 | 10 |
-| QM-Prozesse | M05 | 9 |
+| QM-Prozesse | M05 | 11 |
 | Qualitätskosten | M05 | 6 |
-| Testprotokoll | M05 | 11 |
+| Testprotokoll | M05 | 13 |
 | BSI-Grundschutz & Schutzbedarf | M06 | 17 |
 | Backup & Verfügbarkeit | M06 | 19 |
 | DSGVO & Datenschutz | M06 | 14 |

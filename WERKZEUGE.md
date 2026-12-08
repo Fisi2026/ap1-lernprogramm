@@ -208,6 +208,10 @@ Hilfsskript hier nachsehen** – am 28.07. entstanden acht Wegwerf-Skripte, eine
 #   `cd neu && MESSUNG=1 npx vitest run src/messung` .. N48-Befundliste (P1 Rundlauf, P2 Laengen-Tell)
 #                              nach `_to_delete/helfer/n48_befunde.json`; ohne MESSUNG uebersprungen.
 #   `bash check.sh block start|weiter|ende` .. voller Prüflauf in Sandbox-Häppchen (~6 Aufrufe)
+#   `bash tools/check_sperre.sh --stand|--probe` .. A100 (08.12.2026): RECHNERWEITE Sperre fuer check.sh
+#                              (`/tmp/ap1_check_sperre_<uid>`, alle Worktrees). check.sh (ausser doku) wartet,
+#                              solange ein anderer Lauf sie haelt, und nennt PID/Modus/Baum; verwaist (Halter-
+#                              Prozess tot) wird sie uebernommen. `CHECK_SPERRE=0` schaltet ab. `--probe` 9 Faelle.
 #   `bash tools/sabotage.sh --datei F --suite N --alt M [--neu E]` .. **GEGENPROBE IN EINEM AUFRUF.**
 #                              Muster muss GENAU EINMAL passen · `trap` stellt die Datei IMMER
 #                              wieder her · **rc=0 nur bei ROTER Suite** (1 = unbemerkt, 3 = Muster).

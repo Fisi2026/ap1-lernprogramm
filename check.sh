@@ -76,7 +76,15 @@ if [ "$MODUS" = "block" ]; then
 else
   WORK="$(mktemp -d)"
   # N51 A2: Hintergrund-Laeufe (tools/umbau_laeufe.sh) beim Abbruch mit beenden, dann erst aufraeumen.
-  trap 'kill $(jobs -p) 2>/dev/null; rm -rf "$WORK"; rm -f "_to_delete/helfer/vitest.$$.json"' EXIT
+  trap 'kill $(jobs -p) 2>/dev/null; rm -rf "$WORK"; rm -f "_to_delete/helfer/vitest.$$.json"; sperre_frei' EXIT
+fi
+# A100 (08.12.2026): RECHNERWEITE Sperre - nie zwei check.sh-Laeufe gleichzeitig auf diesem PC (parallele Worktrees
+#   teilen CPU, den Spiegel /tmp/ap1_tooling_<uid> und das pkill unten). doku ist billig und bleibt frei.
+#   Details, Schalter (CHECK_SPERRE=0) und --probe: tools/check_sperre.sh.
+. tools/check_sperre.sh
+if [ "$MODUS" != "doku" ]; then
+  [ "$MODUS" = "block" ] && trap 'sperre_frei' EXIT
+  sperre_nehmen "$MODUS${UNTER:+ $UNTER}" || exit 3
 fi
 
 # 0a) node_modules passt zum Lockfile? (07.12.2026, A100a) - INHALT (tools/lock_passt.js, gemessen 0,4 s fuer alle drei).
@@ -136,7 +144,7 @@ if node tools/pool_query.js idcheck >/dev/null 2>&1; then ok "idcheck (IDs saube
 
 # 1c) Deklaratives JSON-Schema (#22): Pool gegen tools/schema/frage.schema.json (ajv, Defense in Depth)
 #     ajv persistent in .tooling (wie jsdom); einmaliger Bootstrap, danach gecacht.
-if [ ! -d "$DIR/.tooling/node_modules/ajv" ] && [ ! -d /tmp/node_modules/ajv ]; then
+if [ ! -d "$DIR/.tooling/node_modules/ajv" ] && [ ! -d /tmp/node_modules/ajv ] && [ ! -L "$DIR/.tooling/node_modules" ]; then   # Junction (A100): nie npm ci durch sie
   echo "[info] installiere ajv nach $DIR/.tooling (einmalig, persistent) ..."
   ( cd "$DIR/.tooling" && timeout 90 npm ci --no-fund --no-audit --loglevel=error ) 2>/dev/null \
     || timeout 90 npm install ajv --prefix /tmp --no-fund --no-audit --loglevel=error 2>/dev/null
@@ -369,7 +377,7 @@ elif [ -d /tmp/node_modules/jsdom ]; then
   export NODE_PATH=/tmp/node_modules
 else
   echo "[info] installiere jsdom + axe-core nach $TOOL (einmalig, persistent) ..."
-  if ( cd "$TOOL" && timeout 120 npm ci --no-fund --no-audit --loglevel=error ) 2>/dev/null; then  # nach Lockfile (26.09.2026)
+  if [ ! -L "$TOOL/node_modules" ] && ( cd "$TOOL" && timeout 120 npm ci --no-fund --no-audit --loglevel=error ) 2>/dev/null; then  # nach Lockfile (26.09.2026)
     export NODE_PATH="$TOOL/node_modules"
   else
     timeout 120 npm install jsdom axe-core --prefix /tmp --no-fund --no-audit --loglevel=error

@@ -12,7 +12,12 @@ REGELN (--pruefe) – nur fuer Module, in denen mindestens eine Frage das Feld t
   1. jede Frage des Moduls (Feld `modul`, alle pool/pool_m*.json) traegt genau ein Objekt {id, naehe};
   2. naehe ist "kern" oder "rand"; id beginnt mit "<Modul>-" und steht in der Punkt-Liste des Moduls;
   3. die Punkt-Liste existiert, jede Kennung genau einmal, Titel und Inhalt nicht leer;
-  4. kein Punkt ohne Frage.
+  4. kein Punkt ohne Frage;
+  5. ERREICHBAR IM EIGENEN THEMA (08.12.2026, Etappe E3): ist Frage X im Fehler-Deck faellig, zieht E3 eine andere
+     Frage desselben Punkts, die zur Auswahl passt (`neu/src/kern/auswahl.ts` `uebenUndAuswahl`: Pruefungsteil UND
+     (Gebiet in G ODER Thema in T)). Engste Auswahl = nur das Thema von X, ein Pruefungsteil. Je Teil (ap1, ap2), in dem
+     X liegt (`imTeil` aus `neu/src/kern/wichtigkeit.ts`: Wichtigkeit > 0, unbewertet ueber `pruefungsteil`), muss die
+     Gutschrift der uebrigen Fragen desselben Punkts im SELBEN `thema` und im selben Teil das Ziel erreichen.
   Faelle (pool/pool_faelle.json) tragen keine IDs je Teilaufgabe und laufen nicht durchs Fehler-Deck – nicht im Nenner.
 MESSEN (--bericht): Fragen je Punkt, kern-Fragen, Gutschrift-Erreichbarkeit nach der Formel aus dem Plan
   (Gutschrift = Typpunkte x kern 1 / rand 0,5; Ziel = max(2, Typpunkte der falschen Frage); jede andere Frage des
@@ -129,6 +134,11 @@ def pruefe(fragen, listen):
     if not fragen:
         return "STUMM keine Fragen gelesen", 2
     raus, module = befunde(fragen, listen)
+    if not raus:
+        tp, vorgabe = typpunkte()
+        for fid, pid, thema, teil, ziel, verf, n in thema_fehlend([f for f in fragen if f.get("modul") in module], tp, vorgabe):
+            raus.append(fid + ": im eigenen Thema " + json.dumps(thema, ensure_ascii=False) + " (" + teil + ") " + f"{verf:g}"
+                        + " von " + str(ziel) + " fuer " + pid + " (" + str(n) + " Gegenstueck(e))")
     if raus:
         return "BEFUND " + str(len(raus)) + ": " + " · ".join(raus[:8]) + (" …" if len(raus) > 8 else ""), 1
     n = sum(1 for f in fragen if f.get("modul") in module)
@@ -137,6 +147,38 @@ def pruefe(fragen, listen):
 
 
 # ------------------------------------------------------------------ Messen
+def im_teil(f, teil):
+    """Nachbau von `imTeil` (neu/src/kern/wichtigkeit.ts) fuer ap1/ap2."""
+    w = f.get("wichtigkeit")
+    if isinstance(w, dict) and isinstance(w.get(teil), (int, float)):
+        return w[teil] > 0
+    if teil == "ap1":
+        return f.get("pruefungsteil") != "AP2"
+    return f.get("pruefungsteil") == "AP2"
+
+
+def thema_fehlend(fragen, tp, vorgabe):
+    """Fragen, deren Ziel im eigenen Thema (engste Auswahl) nicht erreichbar ist:
+    [(fid, punkt, thema, teil, ziel, verfuegbar, gegenstuecke)] – je Frage hoechstens eine Zeile (der schlechteste Teil)."""
+    mit = [f for f in fragen if isinstance(f.get("wissenspunkt"), dict) and f["wissenspunkt"].get("naehe") in NAEHE]
+    raus = []
+    for x in mit:
+        schlecht = None
+        for teil in ("ap1", "ap2"):
+            if not im_teil(x, teil):
+                continue
+            geg = [y for y in mit if y is not x and y.get("modul") == x.get("modul")
+                   and y["wissenspunkt"]["id"] == x["wissenspunkt"]["id"] and y.get("thema") == x.get("thema")
+                   and im_teil(y, teil)]
+            verf = sum(tp.get(y.get("typ"), vorgabe) * NAEHE[y["wissenspunkt"]["naehe"]] for y in geg)
+            ziel = max(2, tp.get(x.get("typ"), vorgabe))
+            if verf < ziel and (schlecht is None or verf < schlecht[5]):
+                schlecht = (x.get("id", "?"), x["wissenspunkt"]["id"], x.get("thema"), teil, ziel, verf, len(geg))
+        if schlecht:
+            raus.append(schlecht)
+    return sorted(raus)
+
+
 def gutschrift(punkte_typ, frage):
     return punkte_typ * NAEHE[frage["wissenspunkt"]["naehe"]]
 
@@ -184,6 +226,10 @@ def bericht(fragen, listen, modul):
             fehlliste.append("- **" + pid + "** (" + titel.get(pid, "?") + "): " + str(fehlend)
                              + " neue kern-Frage(n) mit 1 Typpunkt; nicht erreichbar: " + ", ".join(offen))
     alle_er = sum(punkt_mass(e)[0] for e in je.values())
+    tf = thema_fehlend(fm, tp, vorgabe)
+    thema_zeilen = ["| Frage | Punkt | Thema | Teil | Gegenstücke | Gutschrift | Ziel |", "|---|---|---|---|---|---|---|"]
+    thema_zeilen += ["| " + fid + " | " + pid + " | " + str(th) + " | " + teil + " | " + str(n) + " | " + f"{v:g}" + " | " + str(z) + " |"
+                     for fid, pid, th, teil, z, v, n in tf]
     kopf = [
         "- Fragen im Modul mit Feld: " + str(len(fm)) + " · Punkte: " + str(len(je)),
         "- Fragen je Punkt: min " + str(groessen[0]) + " · Median " + f"{statistics.median(groessen):g}"
@@ -192,13 +238,17 @@ def bericht(fragen, listen, modul):
         + " · Punkte mit nur 1 kern-Frage: " + str(sum(1 for e in je.values() if sum(1 for x in e if x[2] == "kern") == 1)),
         "- Fragen, deren Gutschrift-Ziel aus den uebrigen Fragen ihres Punkts erreichbar ist: " + str(alle_er) + " von " + str(len(fm)),
         "- Fehlende Fragen (neue kern-Fragen mit 1 Typpunkt, bis jede Frage jedes Punkts erreichbar ist): " + str(summe_fehlend),
+        "- Erreichbar im eigenen Thema (engste Auswahl: nur das Thema der Frage, ein Pruefungsteil): "
+        + str(len(fm) - len(tf)) + " von " + str(len(fm)),
     ]
-    return kopf, zeilen, fehlliste, summe_fehlend, len(fm)
+    return kopf, zeilen, fehlliste, summe_fehlend, len(fm), tf, thema_zeilen
 
 
 # ------------------------------------------------------------------ Probe
-def _q(fid, punkt="M99-a", naehe="kern", typ="mc"):
-    f = {"id": fid, "modul": "M99", "typ": typ}
+def _q(fid, punkt="M99-a", naehe="kern", typ="mc", thema="T", w=None):
+    f = {"id": fid, "modul": "M99", "typ": typ, "thema": thema}
+    if w is not None:
+        f["wichtigkeit"] = w
     if punkt is not None:
         f["wissenspunkt"] = {"id": punkt, "naehe": naehe}
     return f
@@ -210,7 +260,7 @@ def _liste(*ids):
 
 def probe():
     faelle = [
-        ("gueltig", [_q("M99-1"), _q("M99-2", naehe="rand")], _liste("M99-a"), "OK"),
+        ("gueltig", [_q("M99-1"), _q("M99-2"), _q("M99-3")], _liste("M99-a"), "OK"),
         ("Feld fehlt an einer Frage", [_q("M99-1"), _q("M99-2", punkt=None)], _liste("M99-a"), "BEFUND"),
         ("naehe falsch", [_q("M99-1", naehe="mittel")], _liste("M99-a"), "BEFUND"),
         ("Kennung nicht in der Liste", [_q("M99-1", punkt="M99-x")], _liste("M99-a"), "BEFUND"),
@@ -218,8 +268,20 @@ def probe():
         ("Liste fehlt", [_q("M99-1")], {}, "BEFUND"),
         ("Kennung anderes Modul", [_q("M99-1", punkt="M98-a")], _liste("M99-a", "M98-a"), "BEFUND"),
         ("leerer Pool", [], {}, "STUMM"),
-        ("Modul ohne Feld bleibt aussen vor", [{"id": "M98-1", "modul": "M98", "typ": "mc"}, _q("M99-1")],
+        ("Modul ohne Feld bleibt aussen vor", [{"id": "M98-1", "modul": "M98", "typ": "mc"}, _q("M99-1"), _q("M99-2"),
+                                               _q("M99-3")], _liste("M99-a"), "OK"),
+        # Regel 5: erreichbar im eigenen Thema
+        ("Thema: Gegenstueck nur in anderem Thema", [_q("M99-1"), _q("M99-2"), _q("M99-3"), _q("M99-4", thema="U")],
+         _liste("M99-a"), "BEFUND"),
+        ("Thema: 2 mc kern reichen nicht (1 von 2)", [_q("M99-1"), _q("M99-2")], _liste("M99-a"), "BEFUND"),
+        ("Thema: rand zaehlt halb (zuordnung rand 1 fuer mc, Ziel 2)", [_q("M99-1", typ="zuordnung", naehe="rand"),
+                                                                         _q("M99-2")], _liste("M99-a"), "BEFUND"),
+        ("Thema: freitext + zuordnung kern erreichen sich", [_q("M99-1", typ="freitext"), _q("M99-2", typ="zuordnung")],
          _liste("M99-a"), "OK"),
+        ("Thema: Gegenstueck nur im anderen Teil", [_q("M99-1", w={"ap1": 2, "ap2": 2}), _q("M99-2", w={"ap1": 0, "ap2": 2}),
+                                                    _q("M99-3", w={"ap1": 0, "ap2": 2})], _liste("M99-a"), "BEFUND"),
+        ("Thema: Frage in keinem Teil zaehlt nicht als Fall", [_q("M99-1", w={"ap1": 0, "ap2": 0}), _q("M99-2", typ="zuordnung"),
+                                                               _q("M99-3", typ="zuordnung")], _liste("M99-a"), "OK"),
     ]
     ok = 0
     for name, fr, li, soll in faelle:
@@ -257,11 +319,12 @@ def main(argv):
     if argv[0] == "--bericht":
         listen = punkt_listen()
         for modul in (argv[1:] or sorted(listen)):
-            kopf, zeilen, fehl, _s, _n = bericht(pool_fragen(), listen, modul)
+            kopf, zeilen, fehl, _s, _n, tf, thema_zeilen = bericht(pool_fragen(), listen, modul)
             print("## " + modul + "\n")
             print("\n".join(kopf) + "\n")
             print("\n".join(zeilen) + "\n")
             print("Fehlende Fragen:\n" + ("\n".join(fehl) if fehl else "- keine"))
+            print("\nNicht erreichbar im eigenen Thema:\n" + ("\n".join(thema_zeilen) if tf else "- keine"))
         return 0
     print(__doc__)
     return 2

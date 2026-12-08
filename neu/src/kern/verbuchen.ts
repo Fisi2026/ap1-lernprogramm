@@ -21,6 +21,8 @@ import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
 import { istObjekt } from "./pruefe.ts";
 import { adaptivBuchen, dayKey, fdOnCorrect, fdOnWrong, themaKey } from "./lernen.ts";
+import { fdPunktFalsch, fdPunktOriginalRichtig, fdPunktRichtig, punktZiel } from "./deckpunkt.ts";
+import { TYP_META, TYP_META_DEFAULT } from "./tabellen/fragetypen.ts";
 
 /* ⛔⛔ GEMESSEN AM 14.09.2026, vom Typpruefer gefunden: **der Typraum zur LAUFZEIT ist
    groesser als `FRAGETYPEN`.** logik.js baut Zufallsaufgaben und gibt ihnen
@@ -35,6 +37,13 @@ export interface VerbuchbareFrage {
   thema?: string;
   /** bewusst `string`: "generator" und "gantt" entstehen erst zur Laufzeit. */
   typ: string;
+  /** E3 (08.12.2026): der Wissenspunkt der Frage (Pool-Feld), falls sie einen hat. */
+  wissenspunkt?: { id: string; naehe: "kern" | "rand" } | undefined;
+}
+
+/** E3: Typpunkte einer Frage (`tabellen/fragetypen.ts`, unbekannter Typ wie in logik.js: Vorgabe). */
+export function typpunkte(typ: string): number {
+  return (TYP_META[typ] ?? TYP_META_DEFAULT).punkte;
 }
 
 /** Aus app_pool.js: UNTERRICHT_MODUL[0]. Die Klausurvorbereitung ist kein
@@ -50,6 +59,12 @@ export interface VerbuchOptionen {
   heute?: number;
   /** Wie in der alten App: manche Wege buchen bewusst NICHT ins Fehler-Deck. */
   keinFehlerDeck?: boolean;
+  /** E3 (08.12.2026, PLAN_E3 §5): die Deck-Karte, fuer die diese Frage als Gegenstueck gezogen wurde
+      (`Zug.fuer`). Nur Üben gibt das weiter; alle anderen Wege buchen wie bisher. */
+  deckFuer?: string | undefined;
+  /** E3: schlaegt eine Pool-Frage nach (Wissenspunkt und Typ des Originals, `daten/laden.ts` `frageMitId`).
+      Fehlt es, bucht das Deck wie vor E3 – der Kern bleibt ohne Pool rechenbar. */
+  frageZu?: ((id: string) => VerbuchbareFrage | undefined) | undefined;
 }
 
 /** Zaehlt eine Antwort unter `schluessel` (Modul oder Feinthema). */
@@ -70,13 +85,48 @@ function bucheDeck(
   korrekt: boolean,
   jetzt: number,
   keinFehlerDeck: boolean | undefined,
+  opt: VerbuchOptionen = {},
 ): void {
-  const fdTage = istUnterricht(frage)
-    ? CONFIG.fdTageFehlerUnterricht
-    : undefined;
+  bucheGegenstueck(deck, frage, korrekt, jetzt, opt);
+  bucheEigeneKarte(deck, frage, korrekt, jetzt, keinFehlerDeck, opt);
+}
 
+/* E3 (PLAN_E3 §6): ein Gegenstueck bucht auf seine Deck-Karte K. Richtig schreibt gut (sicher → K raus),
+   falsch und „halb gewusst“ setzen K zurueck. Fehlt `deck[K]`, passiert nichts (pruefer Fund 7).
+   Die Frage selbst wird danach wie bisher gebucht (eigener Eintrag nur bei „falsch“, Entscheid „je Frage“). */
+function bucheGegenstueck(
+  deck: Lernstand["fehlerDeck"],
+  frage: VerbuchbareFrage,
+  korrekt: boolean,
+  jetzt: number,
+  opt: VerbuchOptionen,
+): void {
+  const karte = opt.deckFuer;
+  if (!karte || karte === frage.id || !deck[karte]) return;
+  const original = opt.frageZu?.(karte);
+  const punkt = frage.wissenspunkt ?? opt.frageZu?.(frage.id)?.wissenspunkt;
+  if (!original?.wissenspunkt || !punkt || punkt.id !== original.wissenspunkt.id) return;
+  if (korrekt) {
+    fdPunktRichtig(deck, karte, frage.id, typpunkte(frage.typ), punkt.naehe, punktZiel(typpunkte(original.typ)), jetzt);
+  } else {
+    fdPunktFalsch(deck, karte, jetzt, istUnterricht(original) ? CONFIG.fdTageFehlerUnterricht : undefined);
+  }
+}
+
+/** Die eigene Deck-Karte der beantworteten Frage (wie vor E3). */
+function bucheEigeneKarte(
+  deck: Lernstand["fehlerDeck"],
+  frage: VerbuchbareFrage,
+  korrekt: boolean,
+  jetzt: number,
+  keinFehlerDeck: boolean | undefined,
+  opt: VerbuchOptionen,
+): void {
+  const fdTage = istUnterricht(frage) ? CONFIG.fdTageFehlerUnterricht : undefined;
   if (deck[frage.id]) {
-    if (korrekt) fdOnCorrect(deck, frage.id, jetzt);
+    /* E3: das ORIGINAL einer Punkt-Karte tritt bei „richtig“ nicht ueber die Serie aus (nur wenn der Punkt sicher ist). */
+    const hatPunkt = !!(frage.wissenspunkt ?? opt.frageZu?.(frage.id)?.wissenspunkt);
+    if (korrekt) (hatPunkt ? fdPunktOriginalRichtig : fdOnCorrect)(deck, frage.id, jetzt);
     else fdOnWrong(deck, frage.id, jetzt, fdTage);
   } else if (!korrekt && !keinFehlerDeck) {
     fdOnWrong(deck, frage.id, jetzt, fdTage);
@@ -113,7 +163,7 @@ export function verbuche(
   const tage = s.dailyCounts;
   tage[tag] = (tage[tag] || 0) + 1;
 
-  bucheDeck(s.fehlerDeck, frage, korrekt, jetzt, opt.keinFehlerDeck);
+  bucheDeck(s.fehlerDeck, frage, korrekt, jetzt, opt.keinFehlerDeck, opt);
 
   /* --- adaptive Stufe JE THEMA ---
      Nur im Automatik-Modus; "manuell" bleibt Uebersteuerung durch den Lerner.

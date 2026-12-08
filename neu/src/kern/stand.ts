@@ -39,8 +39,10 @@ const VORGABE = {
 
 /** Ein Zaehler je Modul, Feinthema (`T:<modul>:<thema>`) oder Generator (`GEN:<art>`). */
 interface StatEintrag { richtig: number; gesamt: number }
-/** Ein Eintrag im Fehler-Deck: Treffer in Folge und naechste Faelligkeit (ms). */
-interface DeckEintrag { streak: number; due: number }
+/** Ein Eintrag im Fehler-Deck: Treffer in Folge und naechste Faelligkeit (ms).
+    E3 (08.12.2026): `gut` = Gutschrift des Wissenspunkts, `gez` = schon gutgeschriebene Frage-IDs.
+    Beide optional, keine neue STAND_VERSION: fehlen heisst 0 bzw. leer (gleich in `kern/lernen.ts`). */
+interface DeckEintrag { streak: number; due: number; gut?: number; gez?: string[] }
 /** Ein Durchgang der Pruefungssimulation. Geschrieben wird er vollstaendig (`verbucheSimulation`:
     datum, prozent, note, punkte, gesamt, zeitSek); GERECHNET wird nur mit `prozent` – der Rest wird
     nur angezeigt und bleibt deshalb ungeprueft (`unknown`), statt einen Durchgang wegen einer
@@ -200,7 +202,9 @@ export const INHALT: Partial<Record<keyof Lernstand, Inhaltsregel>> = {
   dailyCounts: istZaehler,
   themaLevel: istZahl,
   themaTrack: (v) => Array.isArray(v) && v.every((b) => typeof b === "boolean"),
-  fehlerDeck: (v) => istObjekt(v) && istZahl(v.streak) && istZahl(v.due),
+  fehlerDeck: (v) => istObjekt(v) && istZahl(v.streak) && istZahl(v.due) &&
+    (v.gut === undefined || istZahl(v.gut)) &&
+    (v.gez === undefined || (Array.isArray(v.gez) && v.gez.every(istText))),
   simHistorie: (v) => istObjekt(v) && istZahl(v.prozent),
   gekonnt: istZahl,
 };

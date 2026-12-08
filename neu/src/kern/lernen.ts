@@ -216,7 +216,8 @@ export function adaptivBuchen(
    Intervalle: falsch -> +1 Tag; 1. richtig -> +3 Tage; 2. richtig -> +7 Tage;
    3. richtig in Folge -> Frage verlässt das Deck. Fehler -> Rückfall.
    (`TAG_MS` steht seit T1 in `tabellen/konfig.ts`.)   */
-export interface DeckEintrag { streak: number; due: number }
+/* E3 (08.12.2026): `gut`/`gez` nur fuer Karten mit Wissenspunkt – gleich wie in `kern/stand.ts`. */
+export interface DeckEintrag { streak: number; due: number; gut?: number; gez?: string[] }
 export type Deck = Record<string, DeckEintrag>;
 /* tage: optionales Erstintervall in Tagen. Ohne Angabe gilt CONFIG.fdTageFehler (= 1 Tag).
    ⚠️ 2026-07-30: Die Klausurvorbereitung (M09) uebergibt fdTageFehlerUnterricht = 0, damit eine

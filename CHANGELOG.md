@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.14.23
+
+- Fehler-Deck auf Wissenspunkte: Eine falsch beantwortete Frage mit Wissenspunkt wird beim Üben mit einer anderen Frage zum selben Punkt wiederholt. Sie verlässt das Deck erst, wenn der Punkt sicher sitzt. Das Fehler-Deck zeigt dazu Punkt und „Gutschrift x von Ziel“.
+- Kreuztabellen nutzen die volle Kartenbreite (Frage oben, Tabelle darunter), die Spaltenköpfe brechen um (Meldung 23).
+- Vier neue Fragen in M05 (M05-122 bis M05-125), damit jeder Wissenspunkt im eigenen Thema wiederholt werden kann.
+
 ## v2.14.22
 
 Neuer Einstieg ins Üben: Die Startseite und der Klick auf „Üben“ fragen jetzt zuerst nach Prüfungsteil sowie Gebieten oder Themen (Mehrfachwahl, vorbelegt mit deiner letzten Wahl). „Start“ öffnet Üben mit genau dieser Auswahl. Lädst du die Seite innerhalb von zwei Stunden nach „Start“ neu, übst du einfach weiter. Danach erscheint wieder die Auswahl. Dein Lernstand wird dafür einmalig auf die neue Fassung umgestellt, ohne dass Daten verloren gehen.

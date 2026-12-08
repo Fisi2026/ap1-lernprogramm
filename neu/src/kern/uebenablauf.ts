@@ -25,6 +25,9 @@ export interface VerlaufEintrag {
   id: string;
   /** `undefined`, solange nichts eingetragen wurde. */
   antwort: unknown;
+  /** E3 (08.12.2026, pruefer Fund 4): die Deck-Karte, fuer die diese Frage als Gegenstueck kam –
+      hier abgelegt, sonst ist sie bei der Antwort weg. Fehlt bei allen anderen Ziehungen. */
+  fuer?: string;
 }
 
 export interface UebenZustand {
@@ -55,7 +58,7 @@ export const UEBEN_START: UebenZustand = {
 /** Was eine Ziehung ergeben hat – berechnet AUSSERHALB des Reducers (`zieheFuerUeben`). */
 type Gezogen =
   | { art: "zufall"; aufgabe: Zufallsaufgabe }
-  | { art: "pool"; id: string; herkunft: Herkunft; thema: string | undefined }
+  | { art: "pool"; id: string; herkunft: Herkunft; thema: string | undefined; fuer?: string | undefined }
   | { art: "leer" };
 
 export type UebenAktion =
@@ -67,32 +70,36 @@ export type UebenAktion =
   | { art: "angebot"; frage: Frage; ids: string[] }
   | { art: "serieStarten"; ids: string[] };
 
+/** Zustand nach einer Ziehung (Teil von `uebenSchritt`). */
+function nachZiehung(z: UebenZustand, a: Extract<UebenAktion, { art: "gezogen" }>): UebenZustand {
+  /* Verbraucht wird beim Ziehen, nicht in `ziehe` – die Ziehung veraendert nichts. */
+  const basis: UebenZustand = {
+    ...z,
+    serie: a.serieVerbraucht ? z.serie.slice(1) : z.serie,
+    angebot: null,
+  };
+  const e = a.ergebnis;
+  if (e.art === "leer") return { ...basis, leer: true };
+  if (e.art === "zufall") {
+    /* Eine Zufallsaufgabe kommt NICHT in den Verlauf: "Zurueck" fuehrt auf die letzte echte Frage. */
+    return { ...basis, zufall: e.aufgabe, poolLive: false, herkunft: "generator", leer: false };
+  }
+  return {
+    ...basis,
+    zufall: null,
+    poolLive: true,
+    letzteThemen: e.thema ? [...z.letzteThemen, e.thema].slice(-2) : z.letzteThemen,
+    herkunft: e.herkunft,
+    verlauf: [...z.verlauf, e.fuer ? { id: e.id, antwort: undefined, fuer: e.fuer } : { id: e.id, antwort: undefined }],
+    idx: z.idx + 1,
+    leer: false,
+  };
+}
+
 export function uebenSchritt(z: UebenZustand, a: UebenAktion): UebenZustand {
   switch (a.art) {
-    case "gezogen": {
-      /* Verbraucht wird beim Ziehen, nicht in `ziehe` – die Ziehung veraendert nichts. */
-      const basis: UebenZustand = {
-        ...z,
-        serie: a.serieVerbraucht ? z.serie.slice(1) : z.serie,
-        angebot: null,
-      };
-      const e = a.ergebnis;
-      if (e.art === "leer") return { ...basis, leer: true };
-      if (e.art === "zufall") {
-        /* Eine Zufallsaufgabe kommt NICHT in den Verlauf: "Zurueck" fuehrt auf die letzte echte Frage. */
-        return { ...basis, zufall: e.aufgabe, poolLive: false, herkunft: "generator", leer: false };
-      }
-      return {
-        ...basis,
-        zufall: null,
-        poolLive: true,
-        letzteThemen: e.thema ? [...z.letzteThemen, e.thema].slice(-2) : z.letzteThemen,
-        herkunft: e.herkunft,
-        verlauf: [...z.verlauf, { id: e.id, antwort: undefined }],
-        idx: z.idx + 1,
-        leer: false,
-      };
-    }
+    case "gezogen":
+      return nachZiehung(z, a);
     case "wechsle":
       /* Eine laufende Serie gehoert zum alten Fach – beim Wechsel ist sie hin. `herkunft` bleibt
          (wie vorher): sie wird erst mit der naechsten Ziehung wieder gezeigt. */
@@ -170,11 +177,14 @@ export function zieheFuerUeben(
     zug.herkunft = ersatz.herkunft;
     zug.deckNeu = ersatz.deckNeu;
     zug.seen = ersatz.seen;
+    if (ersatz.fuer) zug.fuer = ersatz.fuer; else delete zug.fuer;
   }
   if (!zug.id) return { ergebnis: { art: "leer" }, serieVerbraucht, zug: null, frage: undefined };
   const frage = k.nachId(zug.id);
   return {
-    ergebnis: { art: "pool", id: zug.id, herkunft: zug.herkunft, thema: frage?.thema },
+    ergebnis: zug.fuer
+      ? { art: "pool", id: zug.id, herkunft: zug.herkunft, thema: frage?.thema, fuer: zug.fuer }
+      : { art: "pool", id: zug.id, herkunft: zug.herkunft, thema: frage?.thema },
     serieVerbraucht,
     zug,
     frage,

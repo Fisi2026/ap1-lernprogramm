@@ -13,6 +13,10 @@ frage: string
 erklaerungKurz: string
 erklaerungLang?: string
 verweis?: string
+wissenspunkt?: {
+id: string
+naehe: ("kern" | "rand")
+}
 rechner?: boolean
 wichtigkeit?: {
 ap1: (0 | 1 | 2 | 3)

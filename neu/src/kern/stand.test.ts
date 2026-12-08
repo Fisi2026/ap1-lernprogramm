@@ -262,6 +262,21 @@ describe("Der Inhalt der Felder (E62)", () => {
     }
   });
 
+  it("E3: Fassung 3 ohne gut/gez laedt ohne Reparatur; mit den Feldern verlustfrei; kaputte Felder fallen", () => {
+    expect(STAND_VERSION).toBe(3);
+    const ohne = echt();
+    expect(pruefe(roh(ohne)).reparaturen).toEqual([]);
+    const mit = { ...echt(), fehlerDeck: { "M05-101": { streak: 1, due: JETZT, gut: 1.5, gez: ["M05-011", "M05-003"] } } };
+    const p = pruefe(roh(JSON.parse(JSON.stringify(mit))));
+    expect(p.reparaturen).toEqual([]);
+    expect(p.stand).toEqual(mit);
+    for (const schlecht of [{ gut: "1" }, { gez: "M05-011" }, { gez: [1] }]) {
+      const q = pruefe(roh({ ...echt(), fehlerDeck: { "M05-101": { streak: 1, due: JETZT, ...schlecht } } }));
+      expect(q.stand.fehlerDeck, JSON.stringify(schlecht)).toEqual({});
+      expect(q.reparaturen).toHaveLength(1);
+    }
+  });
+
   it("was nur angezeigt wird, verwirft keinen Durchgang (simHistorie: nur prozent zaehlt)", () => {
     const e = { prozent: 58, note: "3", datum: 20260927 };
     expect(pruefe(roh({ ...leererStand(), simHistorie: [e] })).stand.simHistorie).toEqual([e]);

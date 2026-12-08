@@ -86,6 +86,9 @@ export interface Zug {
   deckNeu: boolean;
   /** Der neue `seen`-Satz, den L.deckPick geliefert hat. */
   seen: Record<string, unknown>;
+  /** E3 (08.12.2026): nur bei `herkunft: "fehlerdeck"` und einem Gegenstueck – die Deck-Karte, fuer
+      die die gezogene Frage `id` steht. Gebucht wird dann auf diese Karte (`VerbuchOptionen.deckFuer`). */
+  fuer?: string;
 }
 
 export interface Ziehkontext {
@@ -106,19 +109,60 @@ export interface Ziehkontext {
       zeichnet, steht das auf false — und der Zweig wird uebersprungen statt
       eine Frage zu liefern, die niemand anzeigen kann. */
   generatorMoeglich?: boolean;
+  /** E3 (08.12.2026, PLAN_E3 §4, pruefer Fund 1): Fehler-Deck nach Wissenspunkt ziehen. Setzt ALLEIN
+      Üben (`Ueben.tsx` `zieheImUeben`); Klausur und alle anderen ziehen wie bisher das Original. */
+  punktDeck?: boolean;
+  /** E3: die Fragen eines Wissenspunkts (`daten/laden.ts` `nachPunkt`). Ohne sie gibt es keine Gegenstuecke. */
+  nachPunkt?: (punkt: string) => readonly Frage[];
 }
 
 /** Die faelligen Fragen aus dem Fehler-Deck, nach denselben drei Bedingungen
     wie in app_seiten.js: es gibt sie noch, sie passt zur Uebungsauswahl, und sie
-    war nicht unter den letzten zehn. */
+    war nicht unter den letzten zehn.
+    E3: mit `punktDeck` zusaetzlich nur Karten, fuer die `deckKandidat` nicht `null` ist (sonst wartet die Karte). */
 export function faelligeAusDeck(k: Ziehkontext, passt: (f: Frage) => boolean): string[] {
   const due = fdDue(k.stand.fehlerDeck, k.heute);
   const letzte10 = k.stand.lastShown.slice(-10);
   return due.filter((id) => {
     const f = k.nachId(id);
     /* „Kann ich schon“ (25.11.2026): auch aus dem Fehler-Deck nicht mehr ziehen. */
-    return !!f && passt(f) && letzte10.indexOf(id) === -1 && !istGekonnt(k.stand, id);
+    return !!f && passt(f) && letzte10.indexOf(id) === -1 && !istGekonnt(k.stand, id) &&
+      (!k.punktDeck || gegenstuecke(k, passt, id) !== null);
   });
+}
+
+/** E3: die moeglichen Gegenstuecke einer Deck-Karte `id` – `"original"`, wenn die Karte ohne Punkt wie
+    bisher selbst kommt (oder `punktDeck` nicht gesetzt ist), `null`, wenn sie warten muss, sonst die
+    Kandidaten der besten Naehe (erst `kern`, dann `rand`). */
+function gegenstuecke(k: Ziehkontext, passt: (f: Frage) => boolean, id: string): "original" | Frage[] | null {
+  const karte = k.nachId(id);
+  if (!karte) return null;
+  if (!k.punktDeck || !karte.wissenspunkt) return "original";
+  /* pruefer Fund 3: eine gekonnte Karte kommt gar nicht. */
+  if (istGekonnt(k.stand, id)) return null;
+  const e = k.stand.fehlerDeck[id];
+  const gez = e?.gez ?? [];
+  const letzte10 = k.stand.lastShown.slice(-10);
+  const frei = (k.nachPunkt?.(karte.wissenspunkt.id) ?? []).filter((f) =>
+    f.id !== id && gez.indexOf(f.id) === -1 && !k.stand.fehlerDeck[f.id] &&
+    !istGekonnt(k.stand, f.id) && letzte10.indexOf(f.id) === -1 &&
+    /* ⛔ Pflicht: Punkte kreuzen Themengrenzen – jedes Gegenstueck muss zur Auswahl passen. */
+    passt(f));
+  const kern = frei.filter((f) => f.wissenspunkt?.naehe === "kern");
+  const liste = kern.length ? kern : frei.filter((f) => f.wissenspunkt?.naehe === "rand");
+  /* Nutzer-Entscheid 08.12.2026: kein freies Gegenstueck → die Karte wartet, das Original kommt nie. */
+  return liste.length ? liste : null;
+}
+
+/** E3 (PLAN_E3 §4): Was fuer die faellige Deck-Karte `id` gezogen wird – die Karte selbst (ohne Punkt
+    oder ohne `punktDeck`), ein Gegenstueck desselben Punkts, oder `null` (die Karte wartet). */
+export function deckKandidat(
+  k: Ziehkontext, passt: (f: Frage) => boolean, id: string, rng: () => number = k.rng ?? Math.random,
+): string | null {
+  const g = gegenstuecke(k, passt, id);
+  if (g === null) return null;
+  if (g === "original") return id;
+  return pick(g.map((f) => f.id), rng) ?? null;
 }
 
 /** Zieht die naechste Frage. Veraendert NICHTS — der Aufrufer verbucht. */
@@ -140,8 +184,12 @@ export function ziehe(k: Ziehkontext, passt: (f: Frage) => boolean): Zug {
   /* 2. Fehler-Deck, hoechstens eine von fuenf */
   const faellig = faelligeAusDeck(k, passt);
   if (zaehler % EINSTREUUNG.fehlerDeck === 0 && faellig.length) {
-    const id = pick(faellig, rng) ?? null; // `faellig` ist hier nie leer
-    return { id, herkunft: "fehlerdeck", deckNeu: false, seen: k.stand.seen };
+    const karte = pick(faellig, rng) ?? null; // `faellig` ist hier nie leer
+    /* E3: `faellig` enthaelt nur Karten mit Kandidat – `deckKandidat` ist hier nie `null`. */
+    const id = karte === null ? null : deckKandidat(k, passt, karte, rng);
+    return id !== null && karte !== null && id !== karte
+      ? { id, herkunft: "fehlerdeck", deckNeu: false, seen: k.stand.seen, fuer: karte }
+      : { id, herkunft: "fehlerdeck", deckNeu: false, seen: k.stand.seen };
   }
 
   /* 3. Generator, eine von vier — und nie zweimal hintereinander.
