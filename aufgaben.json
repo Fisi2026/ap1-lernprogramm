@@ -192,7 +192,7 @@
   },
   {
    "id": "A101",
-   "titel": "Plugin 1.3.32 ist in v2.14.28: nach dem Merge werkzeug_release.sh, .plugin an den Nutzer, Installation in beiden Konten, sha1 prüfen, installiert.txt nachziehen",
+   "titel": "Plugin 1.3.32 (Release werkzeuge-fisi1.3.32-shell1.2.1 signiert, .plugin beim Nutzer): Installation in beiden Konten abwarten, sha1 pruefen (bash tools/plugin/soll.sh <konto>), installiert.txt nachziehen",
    "status": "offen",
    "wer": "chat",
    "beleg": "BUILD_LOG 383"
@@ -253,9 +253,9 @@
   {
    "id": "A96",
    "titel": "`neu/`-Paket-Updates: Hauptversionen jsdom 31, jest-dom 8, @types/node 26 – Sitzung pakete-major probiert einzeln, übernommen nur voll grün (Nutzer-Entscheid 09.12.), eigene Runde nach v2.14.28",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 380"
+   "beleg": "BUILD_LOG 394"
   },
   {
    "id": "A54",
