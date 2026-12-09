@@ -28,7 +28,11 @@
     ],
     "erklaerungKurz": "Bei vielen Anbietern und vielen Nachfragern herrscht Polypol vor. Der Systemintegrator nimmt den Marktpreis an und kann ihn nicht beeinflussen.",
     "erklaerungLang": "Das Polypol ist die Marktform mit vollständigem Wettbewerb.\n• Viele Anbieter (hier 151: der Systemintegrator und seine 150 Konkurrenten) und viele Nachfrager.\n• Jeder Anbieter nimmt den Marktpreis an und kann ihn nicht einseitig bestimmen.\n• Folge: niedrige Gewinnmargen und hoher Wettbewerbsdruck.\nMerke: Typisch für regionale IT-Dienstleistungen.",
-    "verweis": "Modul 02, Abschnitt 2.1 Marktsituationen bewerten können"
+    "verweis": "Modul 02, Abschnitt 2.1 Marktsituationen bewerten können",
+    "wissenspunkt": {
+      "id": "M02-marktformen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-002",
@@ -59,7 +63,11 @@
     ],
     "erklaerungKurz": "Verkäufermarkt entsteht, wenn Nachfrage > Angebot. Der Anbieter hat die Macht und kann Preise erhöhen.",
     "erklaerungLang": "Bei knappem Angebot und hoher Nachfrage herrscht der Verkäufermarkt (Seller's Market).\n• Der Anbieter kann höhere Preise verlangen, weil die Käufer zum Zug kommen wollen.\n• Beispiel Chipkrise 2021–2023: Server und GPUs waren extrem knapp, die Preise stiegen deutlich.\nMerke: Wer die knappe Seite stellt, hat die Preismacht.",
-    "verweis": "Modul 02, Abschnitt 2.1 Marktsituationen bewerten können"
+    "verweis": "Modul 02, Abschnitt 2.1 Marktsituationen bewerten können",
+    "wissenspunkt": {
+      "id": "M02-marktsituation",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-003",
@@ -97,7 +105,11 @@
     ],
     "erklaerungKurz": "Offene Fragen erlauben freie Antworten, geschlossene Fragen haben vordefinierte Antwortkategorien. Skalenfragen ermöglichen Abstufungen.",
     "erklaerungLang": "Die drei Fragetypen der Kundenbefragung dienen verschiedenen Zwecken.\n• Offene Fragen: kreative, umfassende Antworten – aber aufwändig auszuwerten.\n• Geschlossene Fragen (ja/nein oder Multiple-Choice): schnell zu beantworten und auszuwerten – können aber Aspekte übersehen.\n• Skalenfragen (Likert-Skala 1–5): nuancierte Bewertung von Zufriedenheit oder Wichtigkeit.\nMerke: Den Fragetyp nach dem Ziel wählen – Tiefe gegen Auswertbarkeit.",
-    "verweis": "Modul 02, Abschnitt 2.2 Zielgruppengerechte Bedarfsanalyse durchführen können"
+    "verweis": "Modul 02, Abschnitt 2.2 Zielgruppengerechte Bedarfsanalyse durchführen können",
+    "wissenspunkt": {
+      "id": "M02-bedarfsermittlung",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-004",
@@ -133,7 +145,11 @@
     "erklaerungKurz": "Das 4-Ohren-Modell nach Schulz von Thun zeigt, dass jede Nachricht auf vier Ebenen verstanden werden kann. Der Empfänger wählt unbewusst die Interpretationsebene.",
     "erklaerungLang": "Schulz von Thun: Der Empfänger interpretiert jede Nachricht auf vier Ebenen – das führt oft zu Missverständnissen, wenn Sender und Empfänger unterschiedliche Ebenen betonen.\n• Beispiel „Ihre neue Firewall ist offline“: auf der Sachebene rein informativ.\n• Auf der Beziehungsebene kann derselbe Satz als Vorwurf wirken.\nMerke: Professionelle Kommunikation berücksichtigt bewusst alle vier Ebenen.",
     "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können",
-    "frage": "Ordnen Sie die vier Ebenen des 4-Ohren-Modells (Schulz von Thun) der passenden Beschreibung zu."
+    "frage": "Ordnen Sie die vier Ebenen des 4-Ohren-Modells (Schulz von Thun) der passenden Beschreibung zu.",
+    "wissenspunkt": {
+      "id": "M02-vier-ohren",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-005",
@@ -166,7 +182,11 @@
     ],
     "erklaerungKurz": "Semantische Störungen entstehen, wenn Sender und Empfänger unterschiedliche Bedeutungen von Wörtern haben. Fachbegriffe ohne Erklärung führen zu Missverständnissen.",
     "erklaerungLang": "In der Beratungspraxis werden Störungen im Sender-Empfänger-Modell üblicherweise in drei Gruppen eingeteilt: technisch (schlechte Verbindung), semantisch (unklare Wortbedeutung) und organisatorisch (falsche Adressaten).\n• Hier ist die semantische Störung zentral: Fachbegriffe wie VLAN (virtuelles lokales Netzwerk) und QoS (Quality of Service) kennt der Kunde nicht.\n• Das „Ja, ja“ ist ein falsches Signal – der Kunde nickt höflich, ohne zu verstehen.\nMerke: In der IT-Beratung Fachbegriffe erklären oder in einfache Sprache übersetzen.",
-    "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können"
+    "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können",
+    "wissenspunkt": {
+      "id": "M02-sender-empfaenger",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-006",
@@ -211,6 +231,10 @@
         "Ergonomie",
         "Gesamtpunkte"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M02-nutzwert-rechnen",
+      "naehe": "kern"
     }
   },
   {
@@ -243,7 +267,11 @@
     ],
     "erklaerungKurz": "Bezugspreis = Listenpreis × (1 - Rabatt%) × (1 - Skonto%) + Lieferkosten. Rabatt und Skonto werden hintereinander (kaskadierend) abgezogen, nicht gleichzeitig.",
     "erklaerungLang": "Die Bezugskalkulation rechnet Rabatt und Skonto NACHEINANDER (Kaskade), nie zusammengefasst.\n• Schritt 1 – Rabatt: 2.000 × 0,90 = 1.800 EUR.\n• Schritt 2 – Skonto auf den Zwischenbetrag: 1.800 × 0,98 = 1.764 EUR.\n• Schritt 3 – Lieferkosten addieren: 1.764 + 50 = 1.814 EUR.\nMerke: Rabatt und Skonto nicht addieren – das ist der häufigste Fehler.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: Rabatt und Skonto"
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: Rabatt und Skonto",
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-008",
@@ -286,7 +314,11 @@
     "erklaerungKurz": "Marktformen unterscheiden sich nach Anzahl von Anbietern und Nachfragern. Käufer- und Verkäufermärkte beschreiben das Angebot-Nachfrage-Verhältnis.",
     "erklaerungLang": "Die Marktformenlehre ordnet Märkte nach der Zahl der Anbieter und Nachfrager.\n• Monopol: selten in modernen Märkten.\n• Oligopol: dominiert viele Hightech-Branchen (Cloud, Prozessoren).\n• Polypol: typisch für fragmentierte Märkte wie regionale IT-Services.\n• Das Angebot-Nachfrage-Verhältnis entscheidet über Käufer- oder Verkäufermarkt – unabhängig von der Marktform.\nMerke: Ein Oligopol kann je nach Lage Käufer- oder Verkäufermarkt sein.",
     "verweis": "Modul 02, Abschnitt 2.1 Marktsituationen bewerten können",
-    "frage": "Ordnen Sie die Marktformen bzw. Marktsituationen der passenden Beschreibung zu."
+    "frage": "Ordnen Sie die Marktformen bzw. Marktsituationen der passenden Beschreibung zu.",
+    "wissenspunkt": {
+      "id": "M02-marktformen",
+      "naehe": "rand"
+    }
   },
   {
     "id": "M02-009",
@@ -317,7 +349,11 @@
     ],
     "erklaerungKurz": "Quellen werden nach drei Kriterien bewertet: Seriosität (Autorität der Quelle), Aktualität (Datum) und Urheber (Qualifikation). Das BSI ist eine Behörde mit hoher Autorität.",
     "erklaerungLang": "Drei Kriterien helfen, Quellen zu bewerten: Seriosität, Aktualität und Urheber.\n• Das BSI (Bundesamt für Sicherheit in der Informationstechnik) ist eine Bundesbehörde – anerkannt und für deutsche Standards verbindlich.\n• Ein privater Blog, auch gut geschrieben, hat keine behördliche Autorität.\n• Bei Sicherheitsfragen ist die Vertrauenswürdigkeit der Quelle essenziell, weil falsche Ratschläge rechtliche Folgen haben.\nMerke: Das BSI ist dem Blog klar vorzuziehen.",
-    "verweis": "Modul 02, Abschnitt 2.4 Informationen aufbereiten und präsentieren sowie Quellen auswerten können"
+    "verweis": "Modul 02, Abschnitt 2.4 Informationen aufbereiten und präsentieren sowie Quellen auswerten können",
+    "wissenspunkt": {
+      "id": "M02-quellen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-011",
@@ -363,6 +399,10 @@
         "transparent",
         "Teilnutzen"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M02-nutzwert-methode",
+      "naehe": "kern"
     }
   },
   {
@@ -408,6 +448,10 @@
         "Konditionen",
         "Preisdruck"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M02-marktsituation",
+      "naehe": "kern"
     }
   },
   {
@@ -446,7 +490,11 @@
     ],
     "erklaerungKurz": "Nutzwertanalyse: Punkte × Gewichtung = Teilnutzwert. Alle Teilnutzwerte summieren → Gesamtpunktzahl.",
     "erklaerungLang": "Die Nutzwertanalyse rechnet zweistufig.\n• Schritt 1: je Kriterium Bewertungspunkte × Gewichtung (Dezimal oder Prozent) = Teilnutzwert.\n• Schritt 2: alle Teilnutzwerte addieren = Gesamtnutzwert.\n• Beispiel: Kriterium „Preis“ mit 8 Punkten und 30 % → 8 × 0,30 = 2,4 Teilnutzwert.\nMerke: Der Gesamtnutzwert bestimmt die Rangfolge der Alternativen.",
-    "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können"
+    "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
+    "wissenspunkt": {
+      "id": "M02-nutzwert-rechnen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-014",
@@ -477,7 +525,11 @@
     ],
     "erklaerungKurz": "Indirekter Vertrieb nutzt Handelspartner (Distributoren, Reseller) und ermöglicht breite Marktabdeckung mit niedrigeren Kosten. Direkter Vertrieb hätte höhere Marge, aber auch höhere Vertriebskosten.",
     "erklaerungLang": "Beim indirekten Vertrieb verkauft der Hersteller über Zwischenhändler (Distributoren, Reseller, Systemintegratoren).\n• Vorteile: niedrigere Vertriebskosten, breite Marktabdeckung, schnellerer Marktzutritt.\n• Nachteile: geringere Marge je Verkauf (Partner nimmt seinen Anteil), weniger Kontrolle über die Kundenbeziehung.\n• Direktvertrieb hätte höhere Marge und Kontrolle, aber hohe Fixkosten für eigene Verkäufer.\nMerke: Reichweite gegen Marge und Kontrolle abwägen.",
-    "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können"
+    "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
+    "wissenspunkt": {
+      "id": "M02-vertriebsformen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-016",
@@ -517,6 +569,10 @@
         "Bankkredit",
         "Zahlungsziel"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M02-skonto",
+      "naehe": "kern"
     }
   },
   {
@@ -548,7 +604,11 @@
     ],
     "erklaerungKurz": "Offene Fragen haben keine Antwortvorgaben und erlauben freie, kreative Antworten. Sie sind wichtig für Bedarfsanalysen, aber aufwändiger auszuwerten.",
     "erklaerungLang": "Offene Fragen lassen den Befragten frei antworten, ohne vorgegebene Kategorien.\n• Vorteil: tiefere Einsichten, kreative Ansätze, unerwartete Informationen.\n• Nachteil: Die Auswertung ist aufwändig, weil Antworten erst kategorisiert werden müssen.\nMerke: Gegenteil sind geschlossene Fragen (ja/nein, Multiple-Choice) – schnell auszuwerten, aber sie übersehen Nuancen.",
-    "verweis": "Modul 02, Abschnitt 2.2 Zielgruppengerechte Bedarfsanalyse durchführen können"
+    "verweis": "Modul 02, Abschnitt 2.2 Zielgruppengerechte Bedarfsanalyse durchführen können",
+    "wissenspunkt": {
+      "id": "M02-bedarfsermittlung",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-018",
@@ -579,7 +639,11 @@
     ],
     "erklaerungKurz": "Störungen werden üblicherweise in drei Gruppen eingeteilt: technisch (Verbindung), semantisch (Verständnis) und organisatorisch (Prozess). In dieser E-Mail sind alle drei möglich.",
     "erklaerungLang": "Störquellen im Sender-Empfänger-Modell, in der üblichen Dreiteilung:\n• Technisch: die E-Mail kommt nicht an oder landet im Spam.\n• Semantisch: „Ticket #12345“ ist Jargon – nicht jeder Kunde kennt das System.\n• Organisatorisch: die Zusage „bis morgen 18 Uhr“ ist bei Überlastung evtl. nicht haltbar.\nMerke: Klarer schreiben – „Referenznummer“ statt „Ticket“ und realistische Fristen setzen.",
-    "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können"
+    "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können",
+    "wissenspunkt": {
+      "id": "M02-sender-empfaenger",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-019",
@@ -610,7 +674,11 @@
     ],
     "verweis": "Modul 02, Abschnitt 2.2 Zielgruppengerechte Bedarfsanalyse durchführen können",
     "erklaerungKurz": "Die Bedarfsanalyse klärt, welches Problem der Kunde lösen will – nicht, welches Produkt er nennt. Erst danach lässt sich beurteilen, welche Lösung wirklich passt.",
-    "erklaerungLang": "Die Bedarfsanalyse steht am Anfang jeder Beratung und trennt den geäußerten Wunsch vom tatsächlichen Bedarf.\n• Der geäußerte Wunsch ist oft schon eine Lösung („Wir brauchen einen neuen Server“). Der Bedarf dahinter kann ein ganz anderer sein – etwa zu wenig Speicherplatz oder zu lange Ladezeiten.\n• Gearbeitet wird mit offenen Fragen: Wer nutzt das System, wie oft, mit welchen Daten, was stört heute konkret?\n• Erst wenn das Problem verstanden ist, lässt sich beurteilen, ob ein neuer Server, mehr Arbeitsspeicher oder ein anderes Ablagekonzept die passende Antwort ist.\n• Der Nutzen ist beidseitig: Der Kunde bekommt, was er braucht, und der Anbieter vermeidet Nachbesserungen auf eigene Kosten.\nMerke: Erst das Problem verstehen, dann die Lösung vorschlagen – nie umgekehrt."
+    "erklaerungLang": "Die Bedarfsanalyse steht am Anfang jeder Beratung und trennt den geäußerten Wunsch vom tatsächlichen Bedarf.\n• Der geäußerte Wunsch ist oft schon eine Lösung („Wir brauchen einen neuen Server“). Der Bedarf dahinter kann ein ganz anderer sein – etwa zu wenig Speicherplatz oder zu lange Ladezeiten.\n• Gearbeitet wird mit offenen Fragen: Wer nutzt das System, wie oft, mit welchen Daten, was stört heute konkret?\n• Erst wenn das Problem verstanden ist, lässt sich beurteilen, ob ein neuer Server, mehr Arbeitsspeicher oder ein anderes Ablagekonzept die passende Antwort ist.\n• Der Nutzen ist beidseitig: Der Kunde bekommt, was er braucht, und der Anbieter vermeidet Nachbesserungen auf eigene Kosten.\nMerke: Erst das Problem verstehen, dann die Lösung vorschlagen – nie umgekehrt.",
+    "wissenspunkt": {
+      "id": "M02-bedarfsermittlung",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-020",
@@ -649,7 +717,11 @@
       "Der Preis wird aus den Kosten plus festem Gewinnaufschlag berechnet"
     ],
     "erklaerungKurz": "Primärforschung erhebt neue Daten, Sekundärforschung nutzt vorhandene. Quer dazu steht die Frage, ob man viele Antworten zählt (quantitativ) oder wenige Antworten versteht (qualitativ).",
-    "erklaerungLang": "Marktforschung wird nach zwei Merkmalen unterschieden: woher die Daten kommen und welche Art von Antwort sie liefern.\n• Primärforschung erhebt Daten eigens für die aktuelle Frage – Befragung, Beobachtung, Test. Das ist genau, aber aufwendig und teuer.\n• Sekundärforschung wertet aus, was schon da ist: eigene Verkaufszahlen, Statistiken, Branchenberichte. Das ist schnell und günstig, passt aber nicht immer exakt zur Frage.\n• Quantitativ heißt: viele Teilnehmer, geschlossene Fragen, Ergebnis in Prozent. Es beantwortet „wie viele“.\n• Qualitativ heißt: wenige Teilnehmer, offene Fragen, ausführliche Antworten. Es beantwortet „warum“.\n• In der Praxis kombiniert man beides: erst qualitativ verstehen, was die Leute umtreibt, dann quantitativ messen, wie verbreitet das ist.\nMerke: Sekundär zuerst – wer vorhandene Zahlen nicht kennt, erhebt sie womöglich ein zweites Mal."
+    "erklaerungLang": "Marktforschung wird nach zwei Merkmalen unterschieden: woher die Daten kommen und welche Art von Antwort sie liefern.\n• Primärforschung erhebt Daten eigens für die aktuelle Frage – Befragung, Beobachtung, Test. Das ist genau, aber aufwendig und teuer.\n• Sekundärforschung wertet aus, was schon da ist: eigene Verkaufszahlen, Statistiken, Branchenberichte. Das ist schnell und günstig, passt aber nicht immer exakt zur Frage.\n• Quantitativ heißt: viele Teilnehmer, geschlossene Fragen, Ergebnis in Prozent. Es beantwortet „wie viele“.\n• Qualitativ heißt: wenige Teilnehmer, offene Fragen, ausführliche Antworten. Es beantwortet „warum“.\n• In der Praxis kombiniert man beides: erst qualitativ verstehen, was die Leute umtreibt, dann quantitativ messen, wie verbreitet das ist.\nMerke: Sekundär zuerst – wer vorhandene Zahlen nicht kennt, erhebt sie womöglich ein zweites Mal.",
+    "wissenspunkt": {
+      "id": "M02-marktforschung",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-021",
@@ -680,7 +752,11 @@
     ],
     "verweis": "Modul 02, Abschnitt 2.1 – Zahlungsbedingungen lesen: Skontofrist und Zahlungsziel",
     "erklaerungKurz": "Skonto ist ein Preisnachlass für schnelles Zahlen: Wer innerhalb der Skontofrist (hier 10 Tage) zahlt, zieht 2 % ab. Wer länger wartet, zahlt bis zum Zahlungsziel (hier 30 Tage) den vollen Betrag.",
-    "erklaerungLang": "Skonto belohnt den Käufer dafür, dass er dem Verkäufer sein Geld früher zur Verfügung stellt.\n• Skontofrist: der kurze Zeitraum, in dem der Abzug erlaubt ist – hier 10 Tage ab Rechnungsdatum.\n• Skontosatz: der Prozentsatz, der abgezogen werden darf – hier 2 % vom Rechnungsbetrag.\n• Zahlungsziel: der späteste Termin für die Zahlung ohne Abzug – hier 30 Tage.\n• Rechenbeispiel: Bei 1.000 EUR Rechnungsbetrag zahlt man innerhalb von 10 Tagen 980 EUR, danach bis Tag 30 die vollen 1.000 EUR.\n• Wirtschaftlich lohnt der Abzug fast immer: Man verzichtet auf 20 Tage Zahlungsaufschub und spart dafür 2 % – hochgerechnet aufs Jahr ein deutlich zweistelliger Zinssatz.\nMerke: Skonto zieht man ab, man bekommt es nicht erstattet – und nur innerhalb der kurzen Frist."
+    "erklaerungLang": "Skonto belohnt den Käufer dafür, dass er dem Verkäufer sein Geld früher zur Verfügung stellt.\n• Skontofrist: der kurze Zeitraum, in dem der Abzug erlaubt ist – hier 10 Tage ab Rechnungsdatum.\n• Skontosatz: der Prozentsatz, der abgezogen werden darf – hier 2 % vom Rechnungsbetrag.\n• Zahlungsziel: der späteste Termin für die Zahlung ohne Abzug – hier 30 Tage.\n• Rechenbeispiel: Bei 1.000 EUR Rechnungsbetrag zahlt man innerhalb von 10 Tagen 980 EUR, danach bis Tag 30 die vollen 1.000 EUR.\n• Wirtschaftlich lohnt der Abzug fast immer: Man verzichtet auf 20 Tage Zahlungsaufschub und spart dafür 2 % – hochgerechnet aufs Jahr ein deutlich zweistelliger Zinssatz.\nMerke: Skonto zieht man ab, man bekommt es nicht erstattet – und nur innerhalb der kurzen Frist.",
+    "wissenspunkt": {
+      "id": "M02-skonto",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-022",
@@ -720,7 +796,11 @@
       "Der Bezugspreis zuzüglich der Handlungskosten des eigenen Betriebs"
     ],
     "erklaerungKurz": "Die Bezugskalkulation rechnet in vier Stufen vom Listenpreis zum Bezugspreis: erst Rabatt abziehen, dann Skonto abziehen, zuletzt die Bezugskosten hinzurechnen.",
-    "erklaerungLang": "Die Bezugskalkulation ermittelt, was eine Ware den Betrieb wirklich kostet, bis sie im Lager liegt.\n• Listeneinkaufspreis: der Ausgangswert aus der Preisliste des Lieferanten.\n• Minus Lieferantenrabatt ergibt den Zieleinkaufspreis – der Betrag, der bei Zahlung zum Zahlungsziel fällig wäre.\n• Minus Lieferantenskonto ergibt den Bareinkaufspreis – der Betrag, der bei sofortiger Zahlung tatsächlich überwiesen wird.\n• Plus Bezugskosten (Fracht, Verpackung, Versicherung, Zoll) ergibt den Bezugspreis.\n• Die Reihenfolge ist zwingend: Skonto wird vom bereits rabattierten Betrag berechnet, nicht vom Listenpreis – sonst fällt das Ergebnis zu niedrig aus.\nMerke: Erst abziehen, was der Lieferant nachlässt, dann addieren, was der Transport kostet."
+    "erklaerungLang": "Die Bezugskalkulation ermittelt, was eine Ware den Betrieb wirklich kostet, bis sie im Lager liegt.\n• Listeneinkaufspreis: der Ausgangswert aus der Preisliste des Lieferanten.\n• Minus Lieferantenrabatt ergibt den Zieleinkaufspreis – der Betrag, der bei Zahlung zum Zahlungsziel fällig wäre.\n• Minus Lieferantenskonto ergibt den Bareinkaufspreis – der Betrag, der bei sofortiger Zahlung tatsächlich überwiesen wird.\n• Plus Bezugskosten (Fracht, Verpackung, Versicherung, Zoll) ergibt den Bezugspreis.\n• Die Reihenfolge ist zwingend: Skonto wird vom bereits rabattierten Betrag berechnet, nicht vom Listenpreis – sonst fällt das Ergebnis zu niedrig aus.\nMerke: Erst abziehen, was der Lieferant nachlässt, dann addieren, was der Transport kostet.",
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-023",
@@ -764,7 +844,11 @@
       "Abwärtskompatibilität – ältere Dateien lassen sich weiter öffnen"
     ],
     "erklaerungKurz": "Herstellerdokumentation ist meist englisch. Diese fünf Begriffe kommen in fast jedem Release-Dokument vor und entscheiden darüber, ob eine Meldung richtig eingeordnet wird.",
-    "erklaerungLang": "Wer Herstellerhinweise liest, trifft immer wieder auf dieselben Wendungen – ihre genaue Bedeutung entscheidet über die richtige Reaktion.\n• release notes: die Liste der Änderungen einer neuen Version. Dort steht auch, ob ein Update sicherheitsrelevant ist.\n• known issue: ein Fehler, den der Hersteller kennt und dokumentiert, aber noch nicht behoben hat. Meist steht daneben ein Workaround, also eine Behelfslösung.\n• end of life (EOL): Ab diesem Datum gibt es keine Updates mehr – auch keine Sicherheitsupdates. Das ist ein Grund, den Austausch einzuplanen.\n• default setting: die Werkseinstellung. Sie gilt so lange, bis jemand sie ändert.\n• mandatory field: ein Pflichtfeld; ohne Eintrag lässt sich das Formular nicht absenden.\nMerke: „known issue“ heißt nicht „behoben“, und „end of life“ heißt nicht „läuft nicht mehr“ – sondern „bekommt keine Sicherheitsupdates mehr“."
+    "erklaerungLang": "Wer Herstellerhinweise liest, trifft immer wieder auf dieselben Wendungen – ihre genaue Bedeutung entscheidet über die richtige Reaktion.\n• release notes: die Liste der Änderungen einer neuen Version. Dort steht auch, ob ein Update sicherheitsrelevant ist.\n• known issue: ein Fehler, den der Hersteller kennt und dokumentiert, aber noch nicht behoben hat. Meist steht daneben ein Workaround, also eine Behelfslösung.\n• end of life (EOL): Ab diesem Datum gibt es keine Updates mehr – auch keine Sicherheitsupdates. Das ist ein Grund, den Austausch einzuplanen.\n• default setting: die Werkseinstellung. Sie gilt so lange, bis jemand sie ändert.\n• mandatory field: ein Pflichtfeld; ohne Eintrag lässt sich das Formular nicht absenden.\nMerke: „known issue“ heißt nicht „behoben“, und „end of life“ heißt nicht „läuft nicht mehr“ – sondern „bekommt keine Sicherheitsupdates mehr“.",
+    "wissenspunkt": {
+      "id": "M02-englisch-technik",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-024",
@@ -795,7 +879,11 @@
     ],
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
     "erklaerungKurz": "„Critical vulnerability“ bezeichnet eine kritische Sicherheitslücke, „strongly recommended“ eine nachdrückliche Empfehlung. Zusammen bedeutet das: zeitnah einspielen, nach den Regeln des Change-Managements.",
-    "erklaerungLang": "Herstellermeldungen zu Sicherheitslücken folgen einem festen Sprachmuster, das man an drei Stellen richtig lesen muss.\n• vulnerability = Schwachstelle, Sicherheitslücke. Zusammen mit „critical“ die höchste der üblichen Einstufungen.\n• fix = Behebung. „This update fixes“ heißt: Die Lücke ist mit dieser Version geschlossen.\n• strongly recommended = nachdrücklich empfohlen.\n• Richtige Reaktion: Update einplanen, im Testsystem prüfen, dann zeitnah ausrollen – nicht bis zum nächsten Wartungsfenster in einem halben Jahr warten.\n• Ungepatchte kritische Lücken sind der häufigste Einstiegsweg für Angriffe, weil sie öffentlich dokumentiert sind.\nMerke: „critical“ plus „strongly recommended“ heißt handeln, nicht ablegen."
+    "erklaerungLang": "Herstellermeldungen zu Sicherheitslücken folgen einem festen Sprachmuster, das man an drei Stellen richtig lesen muss.\n• vulnerability = Schwachstelle, Sicherheitslücke. Zusammen mit „critical“ die höchste der üblichen Einstufungen.\n• fix = Behebung. „This update fixes“ heißt: Die Lücke ist mit dieser Version geschlossen.\n• strongly recommended = nachdrücklich empfohlen.\n• Richtige Reaktion: Update einplanen, im Testsystem prüfen, dann zeitnah ausrollen – nicht bis zum nächsten Wartungsfenster in einem halben Jahr warten.\n• Ungepatchte kritische Lücken sind der häufigste Einstiegsweg für Angriffe, weil sie öffentlich dokumentiert sind.\nMerke: „critical“ plus „strongly recommended“ heißt handeln, nicht ablegen.",
+    "wissenspunkt": {
+      "id": "M02-englisch-meldungen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-025",
@@ -826,7 +914,11 @@
     ],
     "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können",
     "erklaerungKurz": "Nach Schulz von Thun enthält jede Nachricht vier Botschaften gleichzeitig: den Sachinhalt, eine Selbstoffenbarung des Senders, eine Aussage über die Beziehung und einen Appell an den Empfänger.",
-    "erklaerungLang": "Das Modell der vier Seiten einer Nachricht erklärt, warum aus einem einzigen Satz vier verschiedene Botschaften ankommen können.\n• Sachinhalt: worüber informiert wird – die reinen Fakten.\n• Selbstoffenbarung: was der Sender von sich preisgibt, gewollt oder ungewollt.\n• Beziehung: was der Sender vom Empfänger hält und wie er zu ihm steht.\n• Appell: wozu der Sender den Empfänger bewegen möchte.\n• Beispiel aus dem Support: „Der Drucker geht schon wieder nicht.“ Sachinhalt: Der Drucker funktioniert nicht. Selbstoffenbarung: Ich bin genervt. Beziehung: Ihr kriegt das nicht in den Griff. Appell: Kümmert euch sofort darum.\n• Missverständnisse entstehen, wenn Sender und Empfänger auf verschiedenen Seiten hören – der eine meint die Sache, der andere hört die Beziehung.\nMerke: Wer im Streit steckt, hat meist auf der Beziehungsseite gehört, was auf der Sachseite gemeint war."
+    "erklaerungLang": "Das Modell der vier Seiten einer Nachricht erklärt, warum aus einem einzigen Satz vier verschiedene Botschaften ankommen können.\n• Sachinhalt: worüber informiert wird – die reinen Fakten.\n• Selbstoffenbarung: was der Sender von sich preisgibt, gewollt oder ungewollt.\n• Beziehung: was der Sender vom Empfänger hält und wie er zu ihm steht.\n• Appell: wozu der Sender den Empfänger bewegen möchte.\n• Beispiel aus dem Support: „Der Drucker geht schon wieder nicht.“ Sachinhalt: Der Drucker funktioniert nicht. Selbstoffenbarung: Ich bin genervt. Beziehung: Ihr kriegt das nicht in den Griff. Appell: Kümmert euch sofort darum.\n• Missverständnisse entstehen, wenn Sender und Empfänger auf verschiedenen Seiten hören – der eine meint die Sache, der andere hört die Beziehung.\nMerke: Wer im Streit steckt, hat meist auf der Beziehungsseite gehört, was auf der Sachseite gemeint war.",
+    "wissenspunkt": {
+      "id": "M02-vier-ohren",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-026",
@@ -857,7 +949,11 @@
     ],
     "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können",
     "erklaerungKurz": "Im Sender-Empfänger-Modell verschlüsselt der Sender seinen Gedanken in Worte, überträgt ihn über einen Kanal, und der Empfänger entschlüsselt ihn wieder. Bei jedem dieser Schritte kann Bedeutung verloren gehen.",
-    "erklaerungLang": "Das Sender-Empfänger-Modell zerlegt Kommunikation in Schritte und zeigt, an welchen Stellen sie schiefgehen kann.\n• Der Sender hat einen Gedanken und kleidet ihn in Worte, Gesten oder Schrift – das ist das Verschlüsseln (Kodieren).\n• Die Nachricht läuft über einen Kanal: Gespräch, Telefon, E-Mail, Ticketsystem.\n• Der Empfänger entschlüsselt (dekodiert) sie mit seinem eigenen Vorwissen und seinen eigenen Erfahrungen.\n• Störungen können überall auftreten: unklare Formulierung beim Sender, Rauschen im Kanal, abweichendes Vorverständnis beim Empfänger.\n• Die Rückmeldung (Feedback) ist deshalb kein Beiwerk, sondern die einzige Möglichkeit zu prüfen, ob das Gemeinte auch angekommen ist.\nMerke: Gesagt ist nicht gehört, gehört ist nicht verstanden – deshalb immer rückfragen."
+    "erklaerungLang": "Das Sender-Empfänger-Modell zerlegt Kommunikation in Schritte und zeigt, an welchen Stellen sie schiefgehen kann.\n• Der Sender hat einen Gedanken und kleidet ihn in Worte, Gesten oder Schrift – das ist das Verschlüsseln (Kodieren).\n• Die Nachricht läuft über einen Kanal: Gespräch, Telefon, E-Mail, Ticketsystem.\n• Der Empfänger entschlüsselt (dekodiert) sie mit seinem eigenen Vorwissen und seinen eigenen Erfahrungen.\n• Störungen können überall auftreten: unklare Formulierung beim Sender, Rauschen im Kanal, abweichendes Vorverständnis beim Empfänger.\n• Die Rückmeldung (Feedback) ist deshalb kein Beiwerk, sondern die einzige Möglichkeit zu prüfen, ob das Gemeinte auch angekommen ist.\nMerke: Gesagt ist nicht gehört, gehört ist nicht verstanden – deshalb immer rückfragen.",
+    "wissenspunkt": {
+      "id": "M02-sender-empfaenger",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-027",
@@ -888,7 +984,11 @@
     ],
     "verweis": "Modul 02, Abschnitt 2.4 Informationen aufbereiten und präsentieren sowie Quellen auswerten können",
     "erklaerungKurz": "Quellenangaben haben zwei Gründe: Rechtlich sind fremde Texte und Bilder urheberrechtlich geschützt, und fachlich lassen sich Aussagen nur überprüfen, wenn ihre Herkunft bekannt ist.",
-    "erklaerungLang": "Wer in einer Präsentation fremde Inhalte verwendet, muss deren Herkunft nennen – aus zwei voneinander unabhängigen Gründen.\n• Rechtlich: Texte, Grafiken, Fotos und Diagramme sind urheberrechtlich geschützt. Die Nutzung ist an Bedingungen geknüpft, zu denen fast immer die Nennung des Urhebers gehört.\n• Fachlich: Eine Zahl ohne Quelle ist eine Behauptung. Erst die Angabe, woher sie stammt und von wann sie ist, macht sie überprüfbar.\n• Zur Quellenangabe gehören Urheber, Titel, Fundstelle und Datum des Abrufs – bei Internetquellen auch die vollständige Adresse.\n• Bei Bildern reicht ein Kurznachweis direkt an der Grafik; die vollständige Angabe steht am Ende der Präsentation.\n• Vorsicht bei Bilddatenbanken: „kostenlos“ heißt nicht „ohne Bedingungen“ – die Lizenz verlangt oft ausdrücklich eine Namensnennung.\nMerke: Ohne Quelle ist eine Aussage nicht falsch, aber wertlos – und ein fremdes Bild ohne Nachweis ist rechtlich riskant."
+    "erklaerungLang": "Wer in einer Präsentation fremde Inhalte verwendet, muss deren Herkunft nennen – aus zwei voneinander unabhängigen Gründen.\n• Rechtlich: Texte, Grafiken, Fotos und Diagramme sind urheberrechtlich geschützt. Die Nutzung ist an Bedingungen geknüpft, zu denen fast immer die Nennung des Urhebers gehört.\n• Fachlich: Eine Zahl ohne Quelle ist eine Behauptung. Erst die Angabe, woher sie stammt und von wann sie ist, macht sie überprüfbar.\n• Zur Quellenangabe gehören Urheber, Titel, Fundstelle und Datum des Abrufs – bei Internetquellen auch die vollständige Adresse.\n• Bei Bildern reicht ein Kurznachweis direkt an der Grafik; die vollständige Angabe steht am Ende der Präsentation.\n• Vorsicht bei Bilddatenbanken: „kostenlos“ heißt nicht „ohne Bedingungen“ – die Lizenz verlangt oft ausdrücklich eine Namensnennung.\nMerke: Ohne Quelle ist eine Aussage nicht falsch, aber wertlos – und ein fremdes Bild ohne Nachweis ist rechtlich riskant.",
+    "wissenspunkt": {
+      "id": "M02-quellen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-028",
@@ -927,7 +1027,11 @@
       "Ein einheitliches Layout lässt die Präsentation professionell und zusammenhängend wirken"
     ],
     "erklaerungKurz": "Folien unterstützen den Vortrag, sie ersetzen ihn nicht. Deshalb gilt: wenig Text, große Schrift, hoher Kontrast und ein Gedanke pro Folie.",
-    "erklaerungLang": "Die gängigen Gestaltungsregeln für Folien lassen sich alle aus einer einzigen Beobachtung ableiten: Zuhören und Lesen gehen nicht gleichzeitig.\n• Wenige Stichpunkte: Sobald ganze Sätze auf der Folie stehen, liest das Publikum und hört nicht mehr zu. Der Vortrag wird überflüssig.\n• Große Schrift: Als Faustregel gelten mindestens 24 Punkt für Fließtext. Was am eigenen Bildschirm gut aussieht, ist auf der Leinwand oft zu klein.\n• Hoher Kontrast: Dunkle Schrift auf hellem Grund oder umgekehrt. Beamerhelligkeit und Tageslicht schlucken feine Farbunterschiede.\n• Ein Gedanke je Folie: Lieber zwei Folien mit je einer Aussage als eine mit beiden.\n• Für Zahlen gilt: Ein Diagramm zeigt eine Entwicklung besser als eine Tabelle – die Tabelle gehört in den Anhang des Handouts.\nMerke: Die Folie ist die Stütze des Vortrags, nicht sein Manuskript."
+    "erklaerungLang": "Die gängigen Gestaltungsregeln für Folien lassen sich alle aus einer einzigen Beobachtung ableiten: Zuhören und Lesen gehen nicht gleichzeitig.\n• Wenige Stichpunkte: Sobald ganze Sätze auf der Folie stehen, liest das Publikum und hört nicht mehr zu. Der Vortrag wird überflüssig.\n• Große Schrift: Als Faustregel gelten mindestens 24 Punkt für Fließtext. Was am eigenen Bildschirm gut aussieht, ist auf der Leinwand oft zu klein.\n• Hoher Kontrast: Dunkle Schrift auf hellem Grund oder umgekehrt. Beamerhelligkeit und Tageslicht schlucken feine Farbunterschiede.\n• Ein Gedanke je Folie: Lieber zwei Folien mit je einer Aussage als eine mit beiden.\n• Für Zahlen gilt: Ein Diagramm zeigt eine Entwicklung besser als eine Tabelle – die Tabelle gehört in den Anhang des Handouts.\nMerke: Die Folie ist die Stütze des Vortrags, nicht sein Manuskript.",
+    "wissenspunkt": {
+      "id": "M02-praesentation",
+      "naehe": "kern"
+    }
   },
   {
     "pruefungsteil": "AP1",
@@ -959,7 +1063,11 @@
     "erklaerungKurz": "Neue Gewichtung, neue Teilnutzwerte: Mit Preis 45 % führt C (7,40) vor B (7,25) und A (7,05); vorher lag B mit 7,45 vorn.",
     "erklaerungLang": "Der Gesamtnutzwert ist die Summe aus Punkte × Gewicht.\n• Neu: A = 4,05 + 1,50 + 1,00 + 0,50 = 7,05; B = 2,70 + 2,25 + 1,60 + 0,70 = 7,25; C = 3,60 + 2,00 + 1,20 + 0,60 = 7,40.\n• Alt (30/25/25/20): A 6,45, B 7,45, C 7,10 – dort gewann B.\n• Die Gewichtung bildet ab, worauf es dem Kunden ankommt; sie kann die Entscheidung drehen.\nMerke: Andere Gewichtung heißt andere Teilnutzwerte – und womöglich ein anderer Sieger.",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse (Scoring-Modell / Scoring Matrix)",
-    "gebiet": "A1"
+    "gebiet": "A1",
+    "wissenspunkt": {
+      "id": "M02-nutzwert-methode",
+      "naehe": "kern"
+    }
   },
   {
     "pruefungsteil": "AP1",
@@ -991,7 +1099,11 @@
     "erklaerungKurz": "Erst der Bezugspreis vergleicht: X 7.568,00 EUR, Y 7.420,96 EUR – Y ist trotz höherem Listenpreis um 147,04 EUR günstiger.",
     "erklaerungLang": "Beide Angebote werden nach dem Stufenschema auf den Bezugspreis gerechnet.\n• X: 8.000,00 − 5 % Rabatt = 7.600,00 − 2 % Skonto = 7.448,00 + 120,00 Fracht = 7.568,00 EUR.\n• Y: 8.600,00 − 12 % Rabatt = 7.568,00 − 3 % Skonto = 7.340,96 + 80,00 Fracht = 7.420,96 EUR.\n• Differenz: 147,04 EUR zugunsten von Y.\nMerke: Rabatt vom Listenpreis, Skonto vom Zieleinkaufspreis, dann die Bezugskosten dazu.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
-    "gebiet": "A2"
+    "gebiet": "A2",
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-031",
@@ -1022,7 +1134,11 @@
     ],
     "erklaerungKurz": "Lässt der Sender den Empfänger die Nachricht in eigenen Worten wiederholen, holt er eine Rückmeldung (Feedback) ein: Er erkennt, ob die Nachricht so entschlüsselt wurde, wie er sie gemeint hat.",
     "erklaerungLang": "Im Sender-Empfänger-Modell codiert der Sender seine Nachricht, sie läuft über einen Kanal, und der Empfänger decodiert sie.\n• Auf dem Weg können Störungen wirken: technisch, semantisch (z. B. Fachbegriffe) oder organisatorisch.\n• Ob die Nachricht richtig angekommen ist, weiß der Sender erst durch die Rückmeldung des Empfängers.\n• Die Wiederholung in eigenen Worten ist eine einfache Form davon: Ein Missverständnis fällt auf, bevor die Umstellung beginnt.\nMerke: Ohne Rückmeldung weiß der Sender nur, was er gesagt hat, nicht, was angekommen ist.",
-    "verweis": "Modul 02, Abschnitt 2.3 – Sender-Empfänger-Modell (Shannon & Weaver)"
+    "verweis": "Modul 02, Abschnitt 2.3 – Sender-Empfänger-Modell (Shannon & Weaver)",
+    "wissenspunkt": {
+      "id": "M02-sender-empfaenger",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-050",
@@ -1050,7 +1166,11 @@
     "fehlerZeile": 3,
     "erklaerungKurz": "Das Skonto wird vom Zieleinkaufspreis berechnet: 3 % von 2.000,00 EUR sind 60,00 EUR, nicht 75,00 EUR. Die 75,00 EUR wären 3 % vom Listenpreis.",
     "erklaerungLang": "Der Fehler steckt in der Bezugsgröße, nicht in der Rechenart – und genau das macht ihn schwer zu sehen.\n• Die Kalkulation läuft in fester Reihenfolge: Listenpreis, minus Rabatt, ergibt Zieleinkaufspreis; davon Skonto, ergibt Bareinkaufspreis; plus Bezugskosten, ergibt Bezugspreis.\n• Jeder Abzug bezieht sich auf die Zeile UNMITTELBAR darüber. Das Skonto gehört also auf 2.000,00 EUR gerechnet: 3 % sind 60,00 EUR.\n• Die eingetragenen 75,00 EUR sind 3 % von 2.500,00 EUR – die Bezugsgröße wurde eine Stufe zu weit oben genommen.\n• Richtig wären: Bareinkaufspreis 1.940,00 EUR und Bezugspreis 2.020,00 EUR.\n• Alle übrigen Zeilen sind korrekt: 20 % von 2.500,00 sind 500,00, die Fracht wird unverändert addiert.\nMerke: Rabatt und Skonto sind Prozentsätze auf VERSCHIEDENE Grundwerte – wer beide vom Listenpreis nimmt, rechnet zu viel ab.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: Reihenfolge und Bezugsgrößen"
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: Reihenfolge und Bezugsgrößen",
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-101",
@@ -1092,6 +1212,10 @@
         "Lieferkosten",
         "Bezugspreis"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
     }
   },
   {
@@ -1123,7 +1247,11 @@
     ],
     "erklaerungKurz": "Bei sehr knappen Nutzwertanalyse-Ergebnissen ist eine Sensitivitätsanalyse sinnvoll: Sie prüft, ob die Entscheidung kippt, wenn einzelne Gewichtungen leicht verschoben werden.",
     "erklaerungLang": "Die Sensitivitätsanalyse prüft, ob kleine Änderungen der Gewichtung das Ergebnis umkehren.\n• Beispiel: Steigt „Preis“ von 35 % auf 40 %, gewinnt dann A statt B?\n• Wenn ja, ist die Entscheidung nicht robust – die Gewichtung neu diskutieren.\n• Auch Verhandlung möglich: Kann Angebot A seinen Preis um 5 % senken?\nMerke: Best Practice bei knappen Entscheidungen in der IT-Beschaffung.",
-    "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können"
+    "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
+    "wissenspunkt": {
+      "id": "M02-nutzwert-methode",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-104",
@@ -1162,7 +1290,11 @@
     ],
     "erklaerungKurz": "Teilnutzwert = Punkte × Gewichtung. 6 × 0,25 = 1,5. Die Summe aller Teilnutzwerte = Gesamtpunktzahl.",
     "erklaerungLang": "Die Nutzwertanalyse rechnet zweistufig.\n• Schritt 1: je Kriterium Bewertungspunkte × Gewichtung = Teilnutzwert.\n• Schritt 2: alle Teilnutzwerte addieren = Gesamtpunktzahl (Gesamtnutzwert).\nMerke: Die Alternative mit der höchsten Gesamtpunktzahl wird ausgewählt.",
-    "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können"
+    "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
+    "wissenspunkt": {
+      "id": "M02-nutzwert-rechnen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-106",
@@ -1193,7 +1325,11 @@
     ],
     "erklaerungKurz": "Sekundärdaten sind bereits vorhandene Daten (z. B. aus Ticketing-Systemen, Anforderungskatalogen), die neu ausgewertet werden. Primärdaten sind neu durch Befragung oder Experiment erhoben.",
     "erklaerungLang": "Für die Bedarfsanalyse ist die Unterscheidung Primär- vs. Sekundärdaten zentral.\n• Sekundärdaten: schneller, günstiger, oft schon aufbereitet – ideal für Häufigkeitsauswertungen.\n• Primärdaten: erfordern neue Befragungen, sind aber aktueller.\n• Für die Stauffenbiel Versandhandel GmbH ist die Ticketing-Auswertung sinnvoll: reale Support-Anfragen zeigen echte Bedürfnisse.\nMerke: Vorhandene Daten zuerst nutzen, bevor man neu erhebt.",
-    "verweis": "Modul 02, Abschnitt 2.2 Zielgruppengerechte Bedarfsanalyse durchführen können"
+    "verweis": "Modul 02, Abschnitt 2.2 Zielgruppengerechte Bedarfsanalyse durchführen können",
+    "wissenspunkt": {
+      "id": "M02-marktforschung",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-107",
@@ -1224,7 +1360,11 @@
     ],
     "erklaerungKurz": "B2B (Geschäft zu Geschäft) hat längere Entscheidungswege, mehrere beteiligte Personen, rationale Kriterien (ROI, TCO). B2C (Geschäft zu Verbraucher) ist emotional, schneller, oft einzelne Entscheidung.",
     "erklaerungLang": "B2B-Vertrieb unterscheidet sich grundlegend von B2C.\n• Gremienentscheidungen statt Einzelpersonen.\n• Bedarfsbasierte Beschaffung statt Impulskauf.\n• Langfristige Verträge und hohe Transaktionswerte.\n• Ein IT-Systemintegrator verkauft B2B – Lösungen an Unternehmen (KMU, Großkonzerne), nicht an Privatnutzer.\nMerke: Ansprache, Präsentation und Konditionen sind bei B2B völlig anders als bei B2C.",
-    "verweis": "Modul 02, Abschnitt 2.1 Marktsituationen bewerten können"
+    "verweis": "Modul 02, Abschnitt 2.1 Marktsituationen bewerten können",
+    "wissenspunkt": {
+      "id": "M02-zielgruppe",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-108",
@@ -1255,7 +1395,11 @@
     ],
     "erklaerungKurz": "Aktives Zuhören nutzt mehrere Techniken: Paraphrasieren (Zusammenfassung), Nachfragen (Präzisierung), Empathie (Verständnis signalisieren). Der Berater stellt hier präzisierende Nachfragen.",
     "erklaerungLang": "Aktives Zuhören ist eine Kernkompetenz der Kundenberatung: gezielte Nachfragen statt passivem Zuhören.\n• Typische Nachfragen: „Wie oft?“, „Auf welchen Systemen?“.\n• Sie zeigen: der Berater hat das Problem verstanden, er braucht mehr Infos, der Kunde wird ernst genommen.\nMerke: Gute Nachfragen führen zu besseren Diagnosen und Lösungen.",
-    "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können"
+    "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können",
+    "wissenspunkt": {
+      "id": "M02-sender-empfaenger",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-110",
@@ -1294,7 +1438,11 @@
     "erklaerungKurz": "Eine Präsentation muss zielgruppengerecht angepasst werden: Geschäftsführung braucht Wirtschaft, IT braucht Technik, Endnutzer braucht Praktisches.",
     "erklaerungLang": "Zielgruppenorientierung ist Kern der Präsentationskompetenz – dieselbe Lösung (z. B. ein neues ERP-System) wird je Gruppe anders präsentiert.\n• Geschäftsführung: „Spart das Geld? Schneller am Markt?“\n• IT-Team: „Läuft es auf unserer Infrastruktur? Wie ist die Schnittstelle zu SAP?“\n• Endnutzer: „Muss ich umschulen? Ist es leicht zu bedienen?“\n• Einkauf: „Was kostet es? Wann? Welche Vertragslaufzeit?“\nMerke: Gute Berater haben 4 Versionen einer Präsentation – nicht eine für alle.",
     "verweis": "Modul 02, Abschnitt 2.4 Informationen aufbereiten und präsentieren sowie Quellen auswerten können",
-    "frage": "Ordnen Sie die Zielgruppe dem passenden Präsentations-Fokus zu."
+    "frage": "Ordnen Sie die Zielgruppe dem passenden Präsentations-Fokus zu.",
+    "wissenspunkt": {
+      "id": "M02-praesentation",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-111",
@@ -1325,7 +1473,11 @@
     ],
     "erklaerungKurz": "Wichtige IT-Begriffe: Gbps (Gigabit pro Sekunde = Durchsatz), ms (Millisekunde = Latenz/Verzögerung), Warranty (Garantie in Jahren).",
     "erklaerungLang": "Englische Fachbegriffe in IT-Datenblättern sind standardisiert.\n• Throughput = Datenmenge pro Sekunde (Gbps = Gigabit/s, sehr schnell).\n• Latency = Dauer einer Übertragung (ms = Millisekunde; < 2 ms = echtzeitkritisch, z. B. für Videokonferenzen).\n• Warranty = Herstellergarantie.\nMerke: Eine falsche Übersetzung führt zu falschen Kaufentscheidungen.",
-    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte"
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-technik",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-112",
@@ -1372,7 +1524,11 @@
     ],
     "erklaerungKurz": "Seriosität, Aktualität und Urheber – diese drei Kriterien bewerten die Zuverlässigkeit einer Informationsquelle.",
     "erklaerungLang": "Quellenbewertung nach drei Fragen.\n• Seriosität: Wer ist die Quelle? Behörde und namhafte Fachmedien sind seriöser als ein anonymer Blog.\n• Aktualität: Ist der Inhalt noch gültig? Ein Datenschutz-Ratgeber von 2010 ist veraltet (DSGVO seit 2018).\n• Urheber: Hat der Autor Qualifikationen und eine renommierte Organisation im Rücken?\nMerke: Bei IT-Sicherheit und Datenschutz ist Quellenbewertung essenziell – falsche Infos haben Rechtsfolgen.",
-    "verweis": "Modul 02, Abschnitt 2.4 Informationen aufbereiten und präsentieren sowie Quellen auswerten können"
+    "verweis": "Modul 02, Abschnitt 2.4 Informationen aufbereiten und präsentieren sowie Quellen auswerten können",
+    "wissenspunkt": {
+      "id": "M02-quellen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-114",
@@ -1414,6 +1570,10 @@
         "Fachhändler",
         "Online-Marktplätze"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M02-vertriebsformen",
+      "naehe": "kern"
     }
   },
   {
@@ -1457,6 +1617,10 @@
         "Bedarf",
         "Netzwerk"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M02-bedarfsermittlung",
+      "naehe": "kern"
     }
   },
   {
@@ -1488,7 +1652,11 @@
     ],
     "erklaerungKurz": "Oligopol (wenige Anbieter, viele Nachfrager) = Verhandlungsmacht beim Anbieter. Für das Unternehmen ist es schwierig, günstigere Preise zu erzielen.",
     "erklaerungLang": "In Oligopolen dominieren wenige Anbieter und können Preise quasi diktieren.\n• AWS (Amazon Web Services), Azure und Google Cloud sind Marktführer – ein Wechsel ist schwer, wenn Dienste nicht unterstützt werden oder die Migration teuer ist.\n• Der Anbieter weiß das und kann höhere Preise verlangen.\n• Ausnahme: sehr große Kunden können verhandeln („Volume Discount“).\nMerke: Für kleine und mittlere Unternehmen ist die Verhandlungsmacht begrenzt.",
-    "verweis": "Modul 02, Abschnitt 2.1 Marktsituationen bewerten können"
+    "verweis": "Modul 02, Abschnitt 2.1 Marktsituationen bewerten können",
+    "wissenspunkt": {
+      "id": "M02-marktformen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-117",
@@ -1521,7 +1689,11 @@
     ],
     "erklaerungKurz": "Die Kurve steigt kontinuierlich: Das ist typisch für einen Verkäufermarkt — die Nachfrage übersteigt das Angebot (z. B. Chipknappheit), Anbieter setzen höhere Preise durch.",
     "erklaerungLang": "Über längere Zeit steigende Preise deuten auf Knappheit hin: Nachfrage > Angebot = Verkäufermarkt.\n• Beispiel aus der IT: die Chipkrise, in der Grafikkarten und Server deutlich teurer wurden.\n• Das Gegenteil (fallende Preise) wäre ein Käufermarkt mit Überangebot.\nMerke: Wer im Markt die „knappe Seite“ stellt, hat die Preismacht.",
-    "verweis": "Modul 02, Abschnitt 2.1 Marktsituationen bewerten können"
+    "verweis": "Modul 02, Abschnitt 2.1 Marktsituationen bewerten können",
+    "wissenspunkt": {
+      "id": "M02-marktsituation",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-118",
@@ -1560,7 +1732,81 @@
     ],
     "erklaerungKurz": "Teilnutzwert Preis: 8 × 0,40 = 3,2. Gesamtnutzwert A: 3,2 + (7 × 0,30 = 2,1) + (6 × 0,20 = 1,2) + (9 × 0,10 = 0,9) = 7,4.",
     "erklaerungLang": "Jeder Teilnutzwert = Punkte × Gewichtung.\n• Preis: 8 × 0,40 = 3,2.\n• Leistung: 7 × 0,30 = 2,1.\n• Service: 6 × 0,20 = 1,2.\n• Garantie: 9 × 0,10 = 0,9.\n• Gesamtnutzwert = 3,2 + 2,1 + 1,2 + 0,9 = 7,4.\nMerke: Kontrolle – die Gewichte müssen zusammen 100 % ergeben (40 + 30 + 20 + 10 = 100).",
-    "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können"
+    "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
+    "wissenspunkt": {
+      "id": "M02-nutzwert-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-119",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.03 (Kommunikationsmodelle „z. B.“ – offen)"
+    },
+    "modul": "M02",
+    "wissenspunkt": {
+      "id": "M02-johari",
+      "naehe": "kern"
+    },
+    "thema": "Kommunikationsmodelle",
+    "gebiet": "A1",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Bei einem Kundentermin der Hollerbach Elektrotechnik GmbH bemerken alle Anwesenden, dass ein Servicetechniker beim Erklären ständig mit dem Kugelschreiber klickt. Er selbst merkt davon nichts, bis ihn eine Kollegin nach dem Termin darauf anspricht. In welchem Feld des Johari-Fensters lag dieses Verhalten vor dem Hinweis?",
+    "optionen": [
+      "Blinder Fleck – den anderen bekannt, ihm selbst nicht bekannt",
+      "Geheimes Feld – ihm selbst bekannt, den anderen nicht bekannt",
+      "Öffentliches Feld – ihm selbst und den anderen bekannt",
+      "Unbekanntes Feld – weder ihm selbst noch den anderen Personen bekannt"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Geheim ist, was man selbst weiß und bewusst für sich behält; der Techniker wusste vom Klicken aber nichts.",
+      "Öffentlich wäre das Verhalten nur, wenn auch der Techniker selbst davon gewusst hätte.",
+      "Unbekannt ist, was auch die anderen nicht kennen; hier haben alle Anwesenden das Klicken bemerkt."
+    ],
+    "erklaerungKurz": "Alle Anwesenden sehen das Klicken (anderen bekannt), der Techniker merkt es nicht (mir unbekannt) – das ist der blinde Fleck. Die Rückmeldung der Kollegin verkleinert ihn.",
+    "erklaerungLang": "Das Johari-Fenster kreuzt zwei Fragen: Weiß ICH davon? Wissen es die ANDEREN?\n• Öffentlich: mir und anderen bekannt.\n• Blinder Fleck: anderen bekannt, mir unbekannt – hier das Klicken, das alle bemerken, nur der Techniker nicht.\n• Geheim: mir bekannt, anderen unbekannt.\n• Unbekannt: niemandem bekannt.\nMerke: Signalwörter lesen – „merkt davon nichts“ heißt mir unbekannt, „alle bemerken“ heißt anderen bekannt. Rückmeldung verkleinert den blinden Fleck.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Kommunikationsmodelle (Johari-Fenster)"
+  },
+  {
+    "id": "M02-120",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.03 (Kommunikationsmodelle „z. B.“ – offen)"
+    },
+    "modul": "M02",
+    "wissenspunkt": {
+      "id": "M02-johari",
+      "naehe": "kern"
+    },
+    "thema": "Kommunikationsmodelle",
+    "gebiet": "A1",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Ein Mitarbeiter der Westerkamp Logistik GmbH ist mit dem neuen Ticketsystem noch unsicher, hat das aber bisher niemandem gesagt. In der Teamrunde erzählt er nun von sich aus davon. Welche Wirkung hat das nach dem Johari-Fenster?",
+    "optionen": [
+      "Das geheime Feld wird kleiner, weil er Eigenes anderen mitteilt",
+      "Der blinde Fleck wird kleiner, weil er eine Rückmeldung erhält",
+      "Das unbekannte Feld wird kleiner, weil er sich selbst neu entdeckt",
+      "Das öffentliche Feld wird kleiner, weil er eine Schwäche offenlegt"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Der blinde Fleck schrumpft durch Rückmeldung anderer; hier teilt der Mitarbeiter selbst etwas mit, das er schon wusste.",
+      "Unbekannt ist, was auch er selbst nicht weiß; seine Unsicherheit kannte er bereits.",
+      "Was er offenlegt, kommt zum öffentlichen Feld hinzu – es wird größer, nicht kleiner."
+    ],
+    "erklaerungKurz": "Die Unsicherheit war ihm bekannt, den anderen nicht – also geheim. Indem er sie selbst mitteilt, wird das geheime Feld kleiner und das öffentliche größer.",
+    "erklaerungLang": "Das Johari-Fenster unterscheidet öffentlich, blinder Fleck, geheim und unbekannt.\n• Vorher: Er weiß von seiner Unsicherheit, das Team nicht – das ist das geheime Feld.\n• Durch eigenes Mitteilen wandert der Inhalt ins öffentliche Feld: geheim wird kleiner, öffentlich größer.\n• Den blinden Fleck verkleinert dagegen die Rückmeldung anderer.\nMerke: Rückmeldung verkleinert den blinden Fleck, eigenes Mitteilen das Geheime.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Kommunikationsmodelle (Johari-Fenster)"
   },
   {
     "id": "M02-200",
@@ -1591,7 +1837,11 @@
     ],
     "erklaerungKurz": "Die Bedarfsanalyse ordnet den Kunden einer Zielgruppe zu: Größe, Kaufkraft und Anforderungen. Ein Angebot, das das Fünffache des Jahresbudgets kostet, verfehlt den Bedarf — unabhängig von seiner Qualität.",
     "erklaerungLang": "Zielgruppen unterscheiden sich nicht im Anspruch, sondern im Bedarf und in der Kaufkraft.\n• Kleine und mittlere Unternehmen mit 20 bis 100 Beschäftigten bewegen sich typischerweise bei einer Kaufkraft von 5.000 bis 20.000 Euro im Jahr für IT.\n• Großunternehmen ab 500 Beschäftigten fragen dagegen Dienstgütevereinbarungen und entsprechende Lizenzmodelle nach.\n• Der Betrieb hier liegt mit 35 Beschäftigten und 12.000 Euro klar in der ersten Gruppe; das Angebot bedient die zweite.\n• Richtig wäre, den tatsächlichen Bedarf zu erheben und daraus ein Angebot abzuleiten — Erreichbarkeit zu Geschäftszeiten statt rund um die Uhr, Lizenzen nach Nutzerzahl.\nMerke: Nicht das beste Angebot gewinnt, sondern das passende — die Bedarfsanalyse entscheidet, was passend heißt.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Zielgruppen und ihre Kaufkraft"
+    "verweis": "Modul 02, Abschnitt 2.1 – Zielgruppen und ihre Kaufkraft",
+    "wissenspunkt": {
+      "id": "M02-zielgruppe",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-201",
@@ -1622,7 +1872,11 @@
     ],
     "erklaerungKurz": "Direktvertrieb vs. indirekter Vertrieb: Direkt = günstiger, aber Selbstverantwortung; Systemhaus = teurer, aber mit Service und Unterstützung.",
     "erklaerungLang": "Ein klassischer Vergleich im IT-Beschaffungsprozess: direkt beim Hersteller vs. über ein Systemhaus.\n• Direktkauf (Hersteller-Webshop): niedrigere Preise (keine Zwischenmarge), schnelle Online-Bestellung, breite Palette – aber kein lokaler Support, keine Vor-Ort-Beratung/Installation; der Kunde trägt das Kompatibilitätsrisiko.\n• Systemhaus/Distributor (indirekt): Ortsnähe, Beratung, Installation und Konfiguration vor Ort, lokaler Support – aber höhere Preise und weniger Produktvielfalt.\nMerke: Für ein Unternehmen wie Denneberg Kunststofftechnik hängt die Wahl von Budget, Komplexität und gewünschtem Service-Level ab.",
-    "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können"
+    "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
+    "wissenspunkt": {
+      "id": "M02-vertriebsformen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-202",
@@ -1665,6 +1919,10 @@
         "Vertriebsteam",
         "Showroom"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M02-vertriebsformen",
+      "naehe": "kern"
     }
   },
   {
@@ -1700,7 +1958,11 @@
     ],
     "erklaerungKurz": "Anfrage schnell beantworten, Fachbegriffe vermeiden, Nutzungseigenschaften erklären.",
     "erklaerungLang": "Bei der Beantwortung einer Anfrage gilt: Anfragen nicht aufschieben — schnelle Antwort erhöht Abschluss-Chancen; Fachbegriffe vermeiden — einfach erklären; Preis begründen durch Nutzungseigenschaften. Dies ist Kundenorientierung im Verkauf.",
-    "verweis": "Modul 02, Abschnitt 2.3 – Kundenbedarf ermitteln und Angebote unterbreiten"
+    "verweis": "Modul 02, Abschnitt 2.3 – Kundenbedarf ermitteln und Angebote unterbreiten",
+    "wissenspunkt": {
+      "id": "M02-anfrage-angebot",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-204",
@@ -1752,7 +2014,11 @@
     ],
     "erklaerungKurz": "Eine Anfrage nennt den Grund, den Bedarf nach Menge und Qualität, erfragt Preise und Lieferungs-/Zahlungsbedingungen und nennt ggf. den Liefertermin. Sie ist unverbindlich – eine verbindliche Bestellung oder Mahnung gehört nicht hinein.",
     "erklaerungLang": "Eine Anfrage enthält: den Grund der Anfrage, die benötigte Hardware nach Quantität und Qualität, die Frage nach Preisen sowie Lieferungs- und Zahlungsbedingungen und ggf. den gewünschten Liefertermin. Es sollten mindestens drei Anfragen an verschiedene Anbieter verschickt werden; rechtlich ist die Anfrage unverbindlich und bekundet nur ein Kaufinteresse.",
-    "verweis": "Modul 02, Abschnitt 2.3 – Kundenbedarf ermitteln und Angebote unterbreiten"
+    "verweis": "Modul 02, Abschnitt 2.3 – Kundenbedarf ermitteln und Angebote unterbreiten",
+    "wissenspunkt": {
+      "id": "M02-anfrage-angebot",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-205",
@@ -1795,6 +2061,10 @@
         "organisatorisch",
         "Schnittstellen"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M02-bedarfsermittlung",
+      "naehe": "kern"
     }
   },
   {
@@ -1821,7 +2091,11 @@
     ],
     "erklaerungKurz": "Anfrage aufnehmen, Bedarf erheben, Machbarkeit prüfen, kalkulieren, Angebot schreiben, freigeben und versenden. Die Bedarfserhebung steht vor der Kalkulation, sonst wird ins Blaue kalkuliert.",
     "erklaerungLang": "Die Reihenfolge ist keine Formsache: Jeder Schritt liefert die Grundlage für den nächsten.\n• Ohne dokumentierte Anfrage fehlt später der Nachweis, was der Kunde ursprünglich wollte.\n• Die Bedarfserhebung muss vor der Kalkulation stehen – sonst wird ein Preis für eine Leistung genannt, die noch niemand kennt.\n• Die Machbarkeitsprüfung schützt davor, einen Auftrag anzunehmen, für den Kapazität oder Kompetenz fehlt.\n• Das schriftliche Angebot braucht Bindefrist und Lieferzeit; ohne Bindefrist gilt die gesetzliche Regel und der Anbieter bleibt länger gebunden als gewollt.\nMerke: Erst verstehen, dann rechnen, dann anbieten – jede andere Reihenfolge erzeugt Nachträge.",
-    "verweis": "Modul 02, Abschnitt 2.3 – Kundenbedarf ermitteln und Angebote unterbreiten"
+    "verweis": "Modul 02, Abschnitt 2.3 – Kundenbedarf ermitteln und Angebote unterbreiten",
+    "wissenspunkt": {
+      "id": "M02-anfrage-angebot",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-207",
@@ -1865,7 +2139,11 @@
     ],
     "erklaerungKurz": "Aufbau: Deckblatt, Agenda, Problemdarstellung, Lösungsvorschlag, Handlungsoptionen, nächste Schritte, Anhang.",
     "erklaerungLang": "Der Aufbau folgt der Frage, die der Kunde im Kopf hat – erst worum geht es, dann was ist mein Problem, dann was schlagen Sie vor, dann was kostet mich das, dann was passiert jetzt.\n• Die Agenda direkt nach dem Deckblatt nimmt dem Zuhörer die Unsicherheit, wie lange es dauert und wann sein Thema kommt.\n• Handlungsoptionen sind kein Beiwerk: zwei bis drei Alternativen mit verschiedenem Budget machen aus einer Vorführung eine Entscheidungsgrundlage.\n• Der Anhang trägt Detaildaten und technische Spezifikationen – er wird nicht vorgetragen, sondern nachgereicht.\nMerke: Eine Präsentation endet nie mit „Danke für Ihre Aufmerksamkeit“, sondern mit dem nächsten Schritt.",
-    "verweis": "Modul 02, Abschnitt 2.4 – Präsentation und Medienkompetenz"
+    "verweis": "Modul 02, Abschnitt 2.4 – Präsentation und Medienkompetenz",
+    "wissenspunkt": {
+      "id": "M02-praesentation",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-208",
@@ -1901,7 +2179,11 @@
     ],
     "erklaerungKurz": "Größe und Einkommen sind demografisch, der Standort geografisch, Einstellungen wie Technikbegeisterung psychografisch und das bisherige Kaufverhalten verhaltensbezogen.",
     "erklaerungLang": "Eine Zielgruppe wird über Merkmale beschrieben.\n• Demografisch: Alter, Einkommen, bei Firmen die Unternehmensgröße.\n• Geografisch: Region, Standort, Einzugsgebiet.\n• Psychografisch: Werte, Lebensstil, Technikafinität; verhaltensbezogen: Kaufverhalten, Treue, Nutzungshäufigkeit.\nMerke: Wer, wo, wie denkend, wie kaufend.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Zielgruppendefinition und -abgrenzung"
+    "verweis": "Modul 02, Abschnitt 2.1 – Zielgruppendefinition und -abgrenzung",
+    "wissenspunkt": {
+      "id": "M02-zielgruppe",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-209",
@@ -1932,7 +2214,11 @@
     ],
     "erklaerungKurz": "Die Zielgruppe muss zum eigenen Angebot passen und abgegrenzt sein: kleine Betriebe ohne eigene IT, in Reichweite des Vor-Ort-Service.",
     "erklaerungLang": "Eine gute Zielgruppe ist eng genug, um sie gezielt anzusprechen.\n• Sie passt zum Angebot: Wartungsverträge brauchen Betriebe ohne eigene IT.\n• Sie passt zu den eigenen Möglichkeiten: Vor-Ort-Service geht nur in der Region.\n• Abgrenzung heißt auch, festzulegen, wer nicht angesprochen wird – hier Konzerne und Privatkunden.\nMerke: Zielgruppe = passt zum Angebot, passt zur Reichweite, klar abgegrenzt.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Zielgruppendefinition und -abgrenzung"
+    "verweis": "Modul 02, Abschnitt 2.1 – Zielgruppendefinition und -abgrenzung",
+    "wissenspunkt": {
+      "id": "M02-zielgruppe",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-210",
@@ -1963,7 +2249,11 @@
     ],
     "erklaerungKurz": "Zielgruppen werden abgegrenzt, Geschäftskunden entscheiden oft im Team, und Werbung wie Angebot richten sich nach der Zielgruppe.",
     "erklaerungLang": "Die Zielgruppe steuert das Marketing.\n• Abgrenzung: Wer nicht dazugehört, wird bewusst nicht angesprochen.\n• B2B: mehrere Entscheider, Entscheidung nach Wirtschaftlichkeit; B2C: meist eine Person.\n• Alter, Einkommen und Größe sind demografisch, nicht psychografisch – und je Produkt kann die Zielgruppe eine andere sein.\nMerke: eng gefasst, passend angesprochen.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Zielgruppendefinition und -abgrenzung"
+    "verweis": "Modul 02, Abschnitt 2.1 – Zielgruppendefinition und -abgrenzung",
+    "wissenspunkt": {
+      "id": "M02-zielgruppe",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-211",
@@ -1994,7 +2284,11 @@
     ],
     "erklaerungKurz": "Quantitative Kriterien sind in Zahlen messbar: Preis, Lieferzeit, Gesamtkosten. Hotline-Qualität, Referenzen und Eindruck sind qualitativ.",
     "erklaerungLang": "Angebote werden quantitativ und qualitativ bewertet.\n• Quantitativ: messbar und direkt vergleichbar – Bezugspreis, Lieferzeit, TCO.\n• Qualitativ: nicht direkt messbar – Service, Zuverlässigkeit, Referenzen, Eindruck.\n• Beide Arten gehören in die Entscheidung; zusammengeführt werden sie in einer Nutzwertanalyse.\nMerke: Zahl = quantitativ, Urteil = qualitativ.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Quantitative und qualitative Angebotsbewertung"
+    "verweis": "Modul 02, Abschnitt 2.1 – Quantitative und qualitative Angebotsbewertung",
+    "wissenspunkt": {
+      "id": "M02-kriterien-quant-qual",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-212",
@@ -2025,7 +2319,11 @@
     ],
     "erklaerungKurz": "Bei einer Arztpraxis kann ein Ausfall teuer werden. Support und Referenzen sind qualitative Kriterien, die neben dem Preis bewertet werden müssen.",
     "erklaerungLang": "Der billigste Anbieter ist nicht automatisch der beste.\n• Quantitativ: Angebot A ist 800 EUR günstiger.\n• Qualitativ: Angebot B bietet Support rund um die Uhr und Erfahrung mit Praxen – wichtig, wenn das Telefon nicht ausfallen darf.\n• Eine Nutzwertanalyse gewichtet beide Kriterienarten und macht die Entscheidung nachvollziehbar.\nMerke: Preis ist ein Kriterium, nicht das einzige.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Quantitative und qualitative Angebotsbewertung"
+    "verweis": "Modul 02, Abschnitt 2.1 – Quantitative und qualitative Angebotsbewertung",
+    "wissenspunkt": {
+      "id": "M02-kriterien-quant-qual",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-213",
@@ -2072,7 +2370,11 @@
     ],
     "erklaerungKurz": "Preis, Lieferzeit und Garantiedauer sind Zahlen und damit quantitativ; Support-Qualität ist qualitativ. Die Nutzwertanalyse bringt beide zusammen.",
     "erklaerungLang": "Zwei Arten von Kriterien, ein Verfahren.\n• Quantitativ: Bezugspreis, Lieferzeit, Garantiedauer, Gesamtkosten.\n• Qualitativ: Support-Qualität, Zuverlässigkeit, Ruf, Referenzen.\n• Die Nutzwertanalyse gewichtet die Kriterien und vergibt Punkte – so werden auch weiche Faktoren vergleichbar.\nMerke: Bezugskalkulation rechnet den Preis, die Nutzwertanalyse wägt alles ab.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Quantitative und qualitative Angebotsbewertung"
+    "verweis": "Modul 02, Abschnitt 2.1 – Quantitative und qualitative Angebotsbewertung",
+    "wissenspunkt": {
+      "id": "M02-kriterien-quant-qual",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-301",
@@ -2104,7 +2406,11 @@
     ],
     "erklaerungKurz": "Kaskadierende Berechnung: Listenpreis × (1 − Rabatt) × (1 − Skonto) + Lieferkosten = 5.000 × 0,88 × 0,975 + 150 = 4.440 EUR.",
     "erklaerungLang": "Schrittweise Berechnung des Bezugspreises:\n• Schritt 1 – Rabatt 12 %: 5.000 × (1 − 0,12) = 5.000 × 0,88 = 4.400 EUR.\n• Schritt 2 – Skonto 2,5 % auf den rabattierten Preis: 4.400 × (1 − 0,025) = 4.400 × 0,975 = 4.290 EUR.\n• Schritt 3 – Lieferkosten addieren: 4.290 + 150 = 4.440 EUR → Bezugspreis 4.440 EUR.\n• Häufige Fehler: Rabatt und Skonto zusammenfassen (0,12 + 0,025 = 0,145), Lieferkosten vergessen, Prozente als feste Beträge behandeln.\nMerke: Rabatt und Skonto NACHEINANDER (kaskadierend), nicht addiert.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: Rabatt, Skonto und Bezugskosten"
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: Rabatt, Skonto und Bezugskosten",
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-302",
@@ -2136,7 +2442,11 @@
     ],
     "erklaerungKurz": "Effektivzins Skontoverzicht = (Skonto % ÷ (100 − Skonto %)) × (360 ÷ (Zahlungsziel − Skontofrist)). Mit 18,4 % p. a. gegen 7 % Bankkredit gilt: Skonto nutzen.",
     "erklaerungLang": "Effektivzins beim Skontoverzicht – so entsteht er:\n• Zahlungsziel 50 Tage, Skontofrist 10 Tage, Skonto 2 % → zusätzliche Frist 50 − 10 = 40 Tage.\n• Formel: Effektivzins p. a. = (Skonto% ÷ (100 − Skonto%)) × (360 ÷ (Zahlungsziel − Skontofrist)).\n• Schritt 1: 2 ÷ 98 = 0,020408 (2,04 %). Schritt 2: 360 ÷ 40 = 9. Schritt 3: 0,020408 × 9 = 0,18367 ≈ 18,4 % p. a.\n• Wer nicht zieht, „leiht“ sich den Betrag für 40 Tage zu 18,4 % p. a. – teurer als ein Bankkredit zu 7 %.\nMerke: Skonto nutzen; notfalls einen Kredit zu 7 % aufnehmen – die Differenz (18,4 − 7 = 11,4 %) spart sofort.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Effektivzins des Skontoverzichts"
+    "verweis": "Modul 02, Abschnitt 2.1 – Effektivzins des Skontoverzichts",
+    "wissenspunkt": {
+      "id": "M02-skonto",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-303",
@@ -2183,7 +2493,11 @@
     ],
     "erklaerungKurz": "Bezugskalkulation-Sequenz: Listenpreis - Rabatt = Zieleinkaufspreis - Skonto = Bareinkaufspreis + Lieferkosten = Bezugspreis.",
     "erklaerungLang": "Die Bezugskosten-Kalkulation läuft in fester Reihenfolge.\n• Listenpreis: veröffentlichter Katalogpreis des Herstellers.\n• Rabatt abziehen: Mengenermäßigung (z. B. 10 %, 15 %).\n• Zieleinkaufspreis: Listenpreis nach Rabatt.\n• Skonto abziehen: Zahlungsrabatt für schnelle Zahlung (z. B. 2 %, 3 %).\n• Bareinkaufspreis: Kaufpreis ohne Bezugskosten.\n• Lieferkosten addieren: Transport, Versand, Verpackung, Zoll, Versicherung.\n• Bezugspreis: finaler Gesamtpreis der Rechnung.\nMerke: Rabatt und Skonto kaskadierend (nicht addiert), Lieferkosten zuletzt.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Stufen der Bezugskalkulation"
+    "verweis": "Modul 02, Abschnitt 2.1 – Stufen der Bezugskalkulation",
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-304",
@@ -2214,7 +2528,11 @@
     ],
     "erklaerungKurz": "Kippt das Ergebnis schon bei einer Verschiebung der Gewichtung um 5 Prozentpunkte, ist die Entscheidung nicht robust. Dann muss die Gewichtung neu begründet oder nachverhandelt werden.",
     "erklaerungLang": "Die Sensitivitätsanalyse beantwortet nicht die Frage „wer gewinnt“, sondern „wie sicher gewinnt er“.\n• Ausgangslage: A = 7,2, B = 7,3 – ein Vorsprung von 0,1 Punkten.\n• Die Probe verschiebt die Preisgewichtung von 30 auf 35 %. Schon das dreht das Ergebnis: A führt.\n• Antwort JA (Ergebnis kippt) → nicht robust: Die Gewichtung muss neu begründet werden, oder es wird nachverhandelt.\n• Antwort NEIN (Ergebnis hält) → robust: kleine Schwankungen ändern nichts.\n• Nachverhandeln ist der zweite Weg: Senkt A seinen Preis um 2 bis 3 %, ist die Lage ohnehin eindeutig.\nMerke: Ein knapper Vorsprung ist kein Ergebnis, sondern ein Prüfauftrag.",
-    "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können"
+    "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
+    "wissenspunkt": {
+      "id": "M02-nutzwert-methode",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-305",
@@ -2256,6 +2574,10 @@
         "Geschäftspriorität",
         "Endergebnis"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M02-nutzwert-rechnen",
+      "naehe": "kern"
     }
   },
   {
@@ -2287,7 +2609,11 @@
     ],
     "erklaerungKurz": "Polypol = viele Anbieter + viele Nachfrager = vollständiger Wettbewerb. Typisch für regionale IT-Services, Online-Handel, kleine Läden.",
     "erklaerungLang": "Der IT-Consulting-Markt ist fragmentiert.\n• Zwar dominieren McKinsey, Accenture und IBM die Großprojekte, aber es gibt hunderte kleinere, regional oder fachlich spezialisierte Beratungen.\n• Das macht ihn zum Polypol – jeder Anbieter muss den Marktpreis akzeptieren.\n• Für regionale IT-Systemintegratoren typisch: viele Konkurrenten, leichter Kundenwechsel, niedrige Margen.\nMerke: Viele Anbieter und Nachfrager = Polypol mit starkem Wettbewerb.",
-    "verweis": "Modul 02, Abschnitt 2.1 Marktsituationen bewerten können"
+    "verweis": "Modul 02, Abschnitt 2.1 Marktsituationen bewerten können",
+    "wissenspunkt": {
+      "id": "M02-marktformen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-307",
@@ -2318,7 +2644,11 @@
     ],
     "erklaerungKurz": "Käufermarkt = Angebot > Nachfrage. Käufer verhandelt Preise nach unten, Anbieter ist unter Druck.",
     "erklaerungLang": "In einer Rezession sinken die IT-Budgets (Nachfrage fällt), während neue Anbieter in den Markt drängen oder Bestände abbauen (Angebot steigt).\n• Ergebnis: ein Käufermarkt.\n• Käufer können nun verhandeln: Mengenrabatte, längere Garantien, besserer Support.\n• Anbieter senken die Preise, um Volumen zu erzeugen.\nMerke: Das ist das Gegenteil eines Verkäufermarkts.",
-    "verweis": "Modul 02, Abschnitt 2.1 Marktsituationen bewerten können"
+    "verweis": "Modul 02, Abschnitt 2.1 Marktsituationen bewerten können",
+    "wissenspunkt": {
+      "id": "M02-marktsituation",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-308",
@@ -2349,7 +2679,11 @@
     ],
     "erklaerungKurz": "Sachebene = reine Information ohne emotionale oder beziehungstechnische Färbung. „Firewall blockiert ERP“ ist eine Faktenfeststellung.",
     "erklaerungLang": "Das 4-Ohren-Modell (Schulz von Thun): Eine Aussage lässt sich auf vier Ebenen deuten.\n• Sachebene: die reine Information („Firewall blockiert App“).\n• Selbstoffenbarung: was der Sender über sich verrät („Ich bin gestresst“).\n• Beziehungsebene: wie der Sender zum Empfänger steht („Ich traue dem Support nicht“).\n• Appell: was der Sender will („Behebe das sofort“).\nMerke: Der IT-Berater reagiert auf der SACHEBENE mit einer Lösung – nicht emotional und nicht defensiv („Das ist nicht meine Schuld“).",
-    "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können"
+    "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können",
+    "wissenspunkt": {
+      "id": "M02-vier-ohren",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-309",
@@ -2385,7 +2719,11 @@
     "erklaerungKurz": "Die vier Ebenen des 4-Ohren-Modells nach Schulz von Thun: Sachebene (Information), Selbstoffenbarungsebene (Gefühle), Beziehungsebene (Beziehung), Appellebene (Aufforderung).",
     "erklaerungLang": "Professionelle Beratung erkennt und bedient alle vier Ebenen.\n• Sachebene: die Fakten hören, fachlich und lösungsorientiert antworten.\n• Selbstoffenbarung: Stress/Frust erkennen, mit Verständnis reagieren („Ich verstehe, das ist frustrierend“).\n• Beziehungsebene: Vertrauensfragen bemerken, zuverlässig auftreten („Ich kümmere mich darum“).\n• Appell: die Handlungserwartung verstehen, mit Zeitrahmen und Maßnahmen antworten.\nMerke: Häufiger Fehler – nur die Sachebene hören und die emotionale Dimension verpassen.",
     "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können",
-    "frage": "Ordnen Sie die vier Ebenen des 4-Ohren-Modells den Aussagen der IT-Kundin zu."
+    "frage": "Ordnen Sie die vier Ebenen des 4-Ohren-Modells den Aussagen der IT-Kundin zu.",
+    "wissenspunkt": {
+      "id": "M02-vier-ohren",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-311",
@@ -2432,7 +2770,11 @@
     ],
     "erklaerungKurz": "Präsentationsaufbau: Titelfolie → Agenda → Inhalt. Wichtig: kurz, fokussiert, höchstens 15 Minuten für Führungskräfte.",
     "erklaerungLang": "Aufbau einer effektiven IT-Präsentation.\n• Titelfolie: Thema, Presenter/Ansprechpartner, Datum, Firmenname/-logo.\n• Agenda: Gliederung und Zeitbudget je Abschnitt – zur Orientierung der Zuhörer.\n• Inhaltsfolien: max. 5–7 Zeilen je Folie, Fokus auf die Kernbotschaft, visuelle Hilfsmittel statt viel Text.\n• Timebox: für die Geschäftsführung höchstens 15 Minuten, danach Zeit für Fragen – Respekt vor knapper Zeit.\n• Zielgruppe: Geschäftsführung braucht Nutzen/Kosten/ROI/Risiken/Zeit; das IT-Team technische Details/Integration/Architektur; Endnutzer Schulung/Support/Bedienbarkeit.\nMerke: Struktur plus Zielgruppenorientierung machen die Präsentation wirksam.",
-    "verweis": "Modul 02, Abschnitt 2.4 Informationen aufbereiten und präsentieren sowie Quellen auswerten können"
+    "verweis": "Modul 02, Abschnitt 2.4 Informationen aufbereiten und präsentieren sowie Quellen auswerten können",
+    "wissenspunkt": {
+      "id": "M02-praesentation",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-312",
@@ -2463,7 +2805,11 @@
     ],
     "erklaerungKurz": "Der indirekte Vertrieb spart Vertriebskosten und bringt Reichweite – bezahlt wird das mit Marge und mit Nähe zum Kunden, die nun der Partner hält.",
     "erklaerungLang": "Indirekter Vertrieb ist sinnvoll für Softwarehersteller ohne eigene Salesforce (Vertriebsmannschaft).\n• Vorteile: niedrigere Vertriebskosten, breite geografische Abdeckung, schnellerer Marktzugang, Spezialisierung der Partner.\n• Nachteile: geringere Marge je Verkauf, weniger Kontrolle über Kundenbeziehung und Botschaft, Kanal-Konflikte.\n• Beispiele: Microsoft verkauft Office über Distributoren (SoftwareOne, Ingram Micro) und Reseller; Autodesk verkauft CAD-Software (Computer-Aided Design) über Systemintegratoren.\nMerke: Typisch für B2B-SaaS und Enterprise-Software.",
-    "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können"
+    "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
+    "wissenspunkt": {
+      "id": "M02-vertriebsformen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-313",
@@ -2506,7 +2852,11 @@
     "erklaerungKurz": "Vertriebsformen unterscheiden sich in Struktur und Rollen: direkt (Hersteller-Kunde), indirekt (mit Zwischenhändlern), multi-channel (Kanalmix).",
     "erklaerungLang": "Die Vertriebskanal-Struktur in der IT.\n• Direkt: Hersteller (z. B. HP, Dell, SAP) → Kunde.\n• Indirekt: Hersteller → Distributor → Reseller/Systemhaus → Kunde (auch über Fachhandel).\n• Rollen: Distributor = Logistik, Lager, Großmengenrabatte, Finanzierung; Systemhaus = Beratung, Implementierung, Anpassung, Support; Reseller = Weiterverkauf mit eigener Marge (oft ohne Service).\n• Multi-Channel-Beispiel Microsoft Office: direkt (Microsoft.com), Distributor (SoftwareOne, Ingram Micro), Systemhaus (lokale IT-Firmen), Marktplatz (Amazon Business, Microsoft AppSource).\nMerke: Jede Rolle deckt eine andere Aufgabe im Weg zum Kunden ab.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
-    "frage": "Ordnen Sie die Vertriebsformen und Akteure den Charakteristiken zu."
+    "frage": "Ordnen Sie die Vertriebsformen und Akteure den Charakteristiken zu.",
+    "wissenspunkt": {
+      "id": "M02-vertriebsformen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-314",
@@ -2549,6 +2899,10 @@
         "Logistik",
         "Endkunde"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M02-vertriebsformen",
+      "naehe": "kern"
     }
   },
   {
@@ -2588,7 +2942,11 @@
       "Große standardisierte Stichproben wie 1000-Teilnehmer-Umfragen sind quantitative Forschung.",
       "",
       "Automatisierte Datenauswertung liefert quantitative, keine qualitativen Erkenntnisse."
-    ]
+    ],
+    "wissenspunkt": {
+      "id": "M02-marktforschung",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-434",
@@ -2612,7 +2970,11 @@
     ],
     "erklaerungKurz": "Eine gute Präsentation weckt Aufmerksamkeit, zeigt ein Problem, präsentiert eine Lösung und fordert zum Handeln auf.",
     "erklaerungLang": "Der klassische Ablauf einer Verkaufs-/Präsentationssituation.\n• Eröffnung: schafft Interesse und Vertrauen (Blickkontakt, erste Sätze).\n• Problemdarstellung: macht den Bedarf deutlich (warum ist das wichtig?).\n• Lösungsdarstellung: positioniert das Angebot (wie wird das Problem gelöst?).\n• Call-to-Action: schließt ab (nächste Schritte, Fragen).\nMerke: Das ist das klassische Sales- und Präsentations-Schema.",
-    "verweis": "Modul 02, Abschnitt 2.4 – Präsentationsaufbau und Rhetorik"
+    "verweis": "Modul 02, Abschnitt 2.4 – Präsentationsaufbau und Rhetorik",
+    "wissenspunkt": {
+      "id": "M02-praesentation",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-435",
@@ -2637,7 +2999,11 @@
     ],
     "erklaerungKurz": "Bezugskalkulation folgt einem festen Schema: Listenpreis minus Rabatte und Skonti, plus Bezugskosten (Fracht, Verpackung, Zoll) ergibt den Einstandspreis.",
     "erklaerungLang": "Der Weg vom Angebot zum Einstandspreis.\n• Listenpreis: das Angebot.\n• Rabatt: reduziert ihn (Mengen-, Treue-, Konditionsrabatt).\n• Skonto: zeitabhängig (z. B. 2 % bei Zahlung innerhalb von 10 Tagen).\n• Bezugskosten: Fracht, Verpackung und bei Import der Zoll. Die Einfuhrumsatzsteuer gehört nicht dazu – sie ist als Vorsteuer abziehbar.\n• Bezugspreis, auch Einstandspreis genannt: die Basis der weiteren Kalkulation. Er ist NICHT dasselbe wie die Selbstkosten – dort kommen Handlungs-, Verwaltungs- und Vertriebskosten noch hinzu.\nMerke: Zentral für Beschaffung und Kostencontrolling.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation Schritt für Schritt"
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation Schritt für Schritt",
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-461",
@@ -2675,7 +3041,11 @@
     ],
     "erklaerungKurz": "Polypol = viele Anbieter, viele Nachfrager (vollständiger Wettbewerb). Monopol = ein Anbieter (seltener Fall). Oligopol = wenige Anbieter.",
     "erklaerungLang": "Die Marktformentheorie ordnet Märkte nach der Zahl der Anbieter und Nachfrager.\n• Polypol: fragmentierte Märkte (z. B. lokale IT-Services), viele kleine Firmen bleiben konkurrenzfähig.\n• Monopol: selten und oft reguliert (z. B. historisch die Telekommunikation).\n• Oligopol: dominiert viele Hightech-Branchen (Cloud, Prozessoren).\nMerke: Jede Marktform führt zu einer anderen Preisdynamik.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Marktsituationen bewerten können"
+    "verweis": "Modul 02, Abschnitt 2.1 – Marktsituationen bewerten können",
+    "wissenspunkt": {
+      "id": "M02-marktformen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-462",
@@ -2722,7 +3092,11 @@
     ],
     "erklaerungKurz": "Sachebene = Fakten, Selbstoffenbarungsebene = Gefühle/Zustand des Senders, Appellebene = versteckter Wunsch/Forderung.",
     "erklaerungLang": "Nach Schulz von Thun hat jede Nachricht vier Ebenen.\n• Der Empfänger kann jede Ebene anders interpretieren – so entstehen Missverständnisse.\n• Professionelle Kommunikation ist sich aller vier Ebenen bewusst und drückt sich klar und zielgerichtet aus.\nMerke: Besonders wichtig in IT-Kundengesprächen.",
-    "verweis": "Modul 02, Abschnitt 2.3 – Zielgerichtete Methoden zur Kundenberatung"
+    "verweis": "Modul 02, Abschnitt 2.3 – Zielgerichtete Methoden zur Kundenberatung",
+    "wissenspunkt": {
+      "id": "M02-vier-ohren",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-535",
@@ -2838,7 +3212,11 @@
         "erklaerungKurz": "A = 6,90; B = 7,40; B gewinnt mit 0,50 Punkten Vorsprung.",
         "erklaerungLang": "Nutzwert = Summe(Punkte × Gewichtung). A: 7 × 0,40 + 6 × 0,35 + 8 × 0,25 = 2,80 + 2,10 + 2 = 6,90. B: 8 × 0,40 + 7 × 0,35 + 7 × 0,25 = 3,20 + 2,45 + 1,75 = 7,40. Vorsprung B − A = 7,40 − 6,90 = 0,50 Punkte. Dienstleister B gewinnt."
       }
-    ]
+    ],
+    "wissenspunkt": {
+      "id": "M02-nutzwert-rechnen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-701",
@@ -2882,7 +3260,11 @@
     ],
     "erklaerungKurz": "Die Marktform ergibt sich allein aus der Anzahl auf beiden Marktseiten: 1 Anbieter gegen 4.000 Nachfrager = Angebotsmonopol, 40 Anbieter gegen 1 Nachfrager = Nachfragemonopol, 900 Anbieter gegen Millionen Nachfrager = Polypol, 1 gegen 1 = bilaterales Monopol.",
     "erklaerungLang": "Marktformen werden nach der Zahl der Anbieter und der Nachfrager eingeteilt – die Zahlen im Text sind die einzige Grundlage.\n• Ein Anbieter, viele Nachfrager = ANGEBOTSMONOPOL: der CAD-Hersteller (Computer-Aided Design) setzt den Preis weitgehend selbst, weil 4.000 Betriebe keine Alternative haben.\n• Viele Anbieter, ein Nachfrager = NACHFRAGEMONOPOL (Monopson): die 40 Zulieferer konkurrieren um denselben Abnehmer, der die Preise drückt.\n• Viele auf beiden Seiten = POLYPOL, der stärkste Wettbewerb – die Notebook-Preise unterscheiden sich nur um wenige Euro.\n• Einer auf beiden Seiten = BILATERALES (zweiseitiges) MONOPOL: der Preis entsteht durch Verhandlungsmacht, nicht durch den Markt.\nMerke: Nicht die Größe des Unternehmens entscheidet, sondern die ANZAHL der Marktteilnehmer je Seite.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Marktformen"
+    "verweis": "Modul 02, Abschnitt 2.1 – Marktformen",
+    "wissenspunkt": {
+      "id": "M02-marktformen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-702",
@@ -2926,7 +3308,11 @@
     ],
     "erklaerungKurz": "Das Johari-Fenster kreuzt zwei Fragen: Weiß ICH davon, und wissen es die ANDEREN? Wenn 6 von 8 Kolleginnen etwas ankreuzen, das mich überrascht, ist es der blinde Fleck. Aus „bin ehrlich überrascht“ folgt: mir unbekannt. Aus „mit niemandem gesprochen“ folgt: anderen unbekannt.",
     "erklaerungLang": "Das Johari-Fenster (Joseph Luft, Harry Ingham) ordnet Persönlichkeitsanteile nach zwei Fragen: Ist mir das bewusst, und ist es anderen bekannt?\n• ARENA (beiden bekannt, öffentliche Person): hier die anerkannte Präsentationsfähigkeit, die ich selbst so einschätze.\n• BLINDER FLECK (andere sehen es, ich nicht): die Überraschung beim Feedbackbogen – verkleinert sich nur durch Rückmeldung.\n• FASSADE (ich weiß es, halte es zurück): die interne Bewerbung, über die ich nicht spreche – schrumpft durch freiwillige Selbstöffnung.\n• UNBEKANNTES (niemandem bekannt): zeigt sich erst in neuen Situationen.\nMerke: Gute Zusammenarbeit vergrößert die Arena – Feedback geben UND sich öffnen.",
-    "verweis": "Modul 02, Abschnitt 2.3 – Kommunikationsmodelle (Johari-Fenster)"
+    "verweis": "Modul 02, Abschnitt 2.3 – Kommunikationsmodelle (Johari-Fenster)",
+    "wissenspunkt": {
+      "id": "M02-johari",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-703",
@@ -2951,7 +3337,11 @@
     ],
     "erklaerungKurz": "Kriterien festlegen, gewichten, Alternativen bepunkten, Punkte mal Gewichtung rechnen, Summen vergleichen – die höchste Summe gewinnt.",
     "erklaerungLang": "Die Nutzwertanalyse macht Entscheidungen nachvollziehbar und berücksichtigt auch qualitative (nicht-monetäre) Kriterien.\n• Zuerst die Kriterien bestimmen und gewichten, damit Wichtiges stärker zählt.\n• Dann je Kriterium eine Punktzahl je Alternative vergeben.\n• Punkte × Gewichtung = Teilnutzwerte; ihre Summe = Gesamtnutzwert.\n• Die Alternative mit dem höchsten Gesamtnutzwert wird gewählt.\nMerke: Die Gewichtung muss vor der Bewertung feststehen – sonst droht Manipulation.",
-    "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse"
+    "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
+    "wissenspunkt": {
+      "id": "M02-nutzwert-methode",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-704",
@@ -2991,7 +3381,11 @@
       "",
       "",
       "Zahlen, Daten und Fakten hört das Sachohr; das Beziehungsohr erfasst die Beziehung zwischen Sender und Empfänger."
-    ]
+    ],
+    "wissenspunkt": {
+      "id": "M02-vier-ohren",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-731",
@@ -3022,7 +3416,11 @@
     ],
     "erklaerungKurz": "\"Before installing the update, create a backup of the current configuration\" – vor der Installation muss die aktuelle Konfiguration gesichert werden.",
     "erklaerungLang": "Beim Lesen englischer Herstellertexte sind die Signalwörter entscheidend.\n• „before installing“ markiert die Voraussetzung (Backup der Konfiguration).\n• „after the installation“ die Folge (automatischer Neustart).\n• „approximately five minutes“ die erwartete Ausfallzeit.\nMerke: Solche Verständnisfragen zu englischen Fachtexten sind fester Bestandteil des AP1-Katalogs („Interpretation englischsprachiger Texte“).",
-    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte"
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-meldungen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-732",
@@ -3053,7 +3451,11 @@
     ],
     "erklaerungKurz": "\"Access is denied\" plus der Hinweis \"verify that the service account has write permissions\" deutet klar auf fehlende Schreibrechte des Dienstkontos auf der Freigabe hin.",
     "erklaerungLang": "Englische Fehlermeldungen enthalten die Diagnose oft schon im Text.\n• „Access is denied“ (Zugriff verweigert) ist ein Berechtigungsfehler.\n• Die Handlungsempfehlung nennt zwei Prüfpunkte: Schreibrechte des Dienstkontos („write permissions“) und Erreichbarkeit der Freigabe („share is reachable“).\nMerke: Ein voller Datenträger oder ein Hardwaredefekt würde einen anderen Fehlertext erzeugen.",
-    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte"
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-meldungen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-733",
@@ -3100,7 +3502,11 @@
     ],
     "erklaerungKurz": "warranty = Garantie/Gewährleistung, invoice = Rechnung, business days = Arbeitstage (Montag bis Freitag). Ersatzgeräte werden also innerhalb von zwei Arbeitstagen versandt.",
     "erklaerungLang": "Typische kaufmännische Vokabeln aus englischen Herstellertexten.\n• warranty (Garantie), invoice (Rechnung), defect (Mangel/Defekt).\n• business days (Arbeitstage Montag bis Freitag, im Gegensatz zu calendar days = Kalendertage).\n• replacement device (Ersatzgerät), improper use (unsachgemäße Verwendung).\nMerke: Laut Text deckt die Garantie keine Schäden durch unsachgemäße Nutzung; für einen Garantiefall sind Rechnung und Fehlerbeschreibung einzureichen.",
-    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte"
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-geschaeft",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-734",
@@ -3137,7 +3543,11 @@
       "",
       "Der Text fordert „apply patch 7.1.3 immediately“, also sofort – keine 30-tägige Testphase.",
       "Laut Text sind beide Modelle betroffen (VG-200 and VG-300), nicht nur VG-200."
-    ]
+    ],
+    "wissenspunkt": {
+      "id": "M02-englisch-meldungen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-735",
@@ -3184,7 +3594,11 @@
     ],
     "erklaerungKurz": "\"obtains its IP address via DHCP\" = automatische Adressvergabe per DHCP; \"change the default password first\" = zuerst Standardpasswort ändern; \"do not disconnect from power\" = nicht vom Strom trennen.",
     "erklaerungLang": "Der englische Text enthält drei Kernaussagen.\n• IP-Bezug per DHCP als Standardverhalten („by default“).\n• Sicherheitsanweisung: als Erstes das Standardpasswort ändern (Schutz vor Zugriff mit bekannten Werkspasswörtern).\n• Warnung: das Gerät während eines Firmware-Updates nicht vom Strom trennen („do not disconnect from power“), sonst kann die Firmware beschädigt werden.\nMerke: Das Standardverhalten, die Passwort-Anweisung und die Strom-Warnung sind die drei Kernpunkte.",
-    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte"
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-technik",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-900",
@@ -3215,7 +3629,11 @@
     ],
     "erklaerungKurz": "Die Meldung enthält zwei Aussagen: knapper Speicherplatz (Ursache) und fehlgeschlagenes Backup (Folge). Wer nur die Platte tauscht, behebt die Ursache und lässt die Sicherungslücke stehen.",
     "erklaerungLang": "Englische Meldungen bündeln oft Ursache und Folge in zwei knappen Sätzen — beide sind zu lesen.\n• \"Disk space low (< 5% free)\" nennt die Ursache: weniger als fünf Prozent freier Speicher.\n• \"Backup failed\" nennt die Folge: Der Sicherungslauf ist abgebrochen. Von dieser Nacht existiert keine Sicherung.\n• Die größere Platte beseitigt die Ursache für die Zukunft. Die entstandene Lücke schließt sie nicht.\n• Richtig ist beides: Platz schaffen ODER erweitern, den Lauf nachholen und den Ausfall dokumentieren.\nMerke: Zwei Sätze, zwei Sachverhalte — wer nur den ersten behandelt, hat die Hälfte des Tickets erledigt.",
-    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte"
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-meldungen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-921",
@@ -3309,7 +3727,11 @@
     ],
     "erklaerungKurz": "Teilnutzwert = Punkte × Gewichtung: 8×0,30=2,4; 7×0,50=3,5; 6×0,20=1,2. Gesamtnutzwert = 2,4+3,5+1,2 = 7,1.",
     "erklaerungLang": "In der Nutzwertanalyse wird jedes Kriterium mit seiner Gewichtung multipliziert.\n• Preis: 8 × 0,30 = 2,4.\n• Leistung: 7 × 0,50 = 3,5.\n• Service: 6 × 0,20 = 1,2.\n• Gesamtnutzwert = Summe der Teilnutzwerte = 7,1.\nMerke: Die Gewichtungen ergeben in Summe 1,00 (100 %); die höchste Gesamtsumme gewinnt.",
-    "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse"
+    "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
+    "wissenspunkt": {
+      "id": "M02-nutzwert-rechnen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-922",
@@ -3407,7 +3829,11 @@
     ],
     "erklaerungKurz": "Rabatt = 15 % von 2.000 = 300 → Ziel 1.700. Skonto = 2 % von 1.700 = 34 → bar 1.666. + Bezugskosten 84 = Bezugspreis 1.750.",
     "erklaerungLang": "Die Bezugskalkulation führt vom Listeneinkaufspreis zum Bezugspreis.\n• Lieferrabatt: 2.000 × 15 % = 300 → Zieleinkaufspreis 1.700.\n• Skonto vom Zieleinkaufspreis: 1.700 × 2 % = 34 → Bareinkaufspreis 1.666.\n• Bezugskosten (Fracht, Verpackung): 1.666 + 84 = 1.750 EUR.\nMerke: Rabatt und Skonto immer nacheinander vom jeweils reduzierten Wert abziehen.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation (Rabatt, Skonto, Bezugskosten)"
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation (Rabatt, Skonto, Bezugskosten)",
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-923",
@@ -3470,7 +3896,11 @@
     ],
     "erklaerungKurz": "Skonto = 3 % von 5.000 = 150. Zahlbetrag = 5.000 − 150 = 4.850 EUR.",
     "erklaerungLang": "Skonto ist ein Preisnachlass für schnelle Zahlung.\n• Skontobetrag = Rechnungsbetrag × Skontosatz = 5.000 × 3 % = 150 EUR.\n• Zahlbetrag = Rechnungsbetrag − Skontobetrag = 5.000 − 150 = 4.850 EUR.\nMerke: Skonto lohnt sich fast immer – der auf das Jahr hochgerechnete Zinsvorteil ist sehr hoch.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Skontobetrag und Zahlbetrag"
+    "verweis": "Modul 02, Abschnitt 2.1 – Skontobetrag und Zahlbetrag",
+    "wissenspunkt": {
+      "id": "M02-skonto",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-924",
@@ -3564,7 +3994,11 @@
     ],
     "erklaerungKurz": "8×0,40=3,2; 6×0,35=2,1; 9×0,25=2,25; Gesamtnutzwert = 7,55.",
     "erklaerungLang": "Gewichteter Wert = Bewertung × Gewichtung.\n• Bedienbarkeit: 8 × 0,40 = 3,2.\n• Funktionsumfang: 6 × 0,35 = 2,1.\n• Wartbarkeit: 9 × 0,25 = 2,25.\n• Gesamtnutzwert = 3,2 + 2,1 + 2,25 = 7,55.\nMerke: Die Gewichtungen ergeben 1,00 (100 %); das Werkzeug mit dem höchsten Gesamtnutzwert gewinnt.",
-    "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse (Werkzeugauswahl)"
+    "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse (Werkzeugauswahl)",
+    "wissenspunkt": {
+      "id": "M02-nutzwert-rechnen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-925",
@@ -3637,7 +4071,11 @@
     ],
     "erklaerungKurz": "Bezugspreis/Stück = 1.750 ÷ 250 = 7,00. + 20 % Aufschlag: 7,00 × 1,20 = 8,40 EUR.",
     "erklaerungLang": "Vom Bezugspreis zum Verkaufspreis je Stück.\n• Bezugspreis je Stück = Gesamt-Bezugspreis ÷ Bestellmenge = 1.750 ÷ 250 = 7,00 EUR.\n• Verkaufspreis mit Gewinn-/Handlungskostenaufschlag: 7,00 × (1 + 20 %) = 7,00 × 1,20 = 8,40 EUR netto.\nMerke: Auf den Nettopreis kommt im Verkauf noch die Umsatzsteuer.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Bezugspreis je Stück und Verkaufspreis"
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugspreis je Stück und Verkaufspreis",
+    "wissenspunkt": {
+      "id": "M02-verkaufspreis",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-940",
@@ -3736,7 +4174,11 @@
     ],
     "erklaerungKurz": "Vom Listeneinkaufspreis werden Rabatt und Skonto nacheinander abgezogen; anschließend werden die Bezugskosten addiert, um den Bezugspreis zu erhalten.",
     "erklaerungLang": "Bezugspreis in drei Stufen.\n• Rabatt: 5.000,00 × 20 % = 1.000,00 → Zieleinkaufspreis = 5.000,00 − 1.000,00 = 4.000,00 EUR.\n• Skonto: 4.000,00 × 2 % = 80,00 → Bareinkaufspreis = 4.000,00 − 80,00 = 3.920,00 EUR.\n• Bezugspreis = Bareinkaufspreis + Bezugskosten = 3.920,00 + 120,00 = 4.040,00 EUR.\nMerke: Rabatt, dann Skonto, dann Bezugskosten – in dieser Reihenfolge.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation"
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation",
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-942",
@@ -3815,7 +4257,11 @@
     ],
     "erklaerungKurz": "Auf den Bezugspreis wird zunächst der Gewinnzuschlag aufgeschlagen; auf den so entstandenen Nettoverkaufspreis wird abschließend die Umsatzsteuer aufgeschlagen.",
     "erklaerungLang": "Vom Nettoverkaufspreis zum Bruttopreis.\n• Gewinnzuschlag = 4.000,00 × 25 % = 1.000,00 → Nettoverkaufspreis = 4.000,00 + 1.000,00 = 5.000,00 EUR.\n• Umsatzsteuer = 5.000,00 × 19 % = 950,00 → Bruttoverkaufspreis = 5.000,00 + 950,00 = 5.950,00 EUR.\nMerke: Erst den Gewinn aufschlagen (netto), dann 19 % USt für den Bruttopreis.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Verkaufspreiskalkulation: Gewinnzuschlag und Umsatzsteuer"
+    "verweis": "Modul 02, Abschnitt 2.1 – Verkaufspreiskalkulation: Gewinnzuschlag und Umsatzsteuer",
+    "wissenspunkt": {
+      "id": "M02-verkaufspreis",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-943",
@@ -3929,7 +4375,11 @@
     ],
     "erklaerungKurz": "Jedes Kriterium wird mit Gewicht × Punkte bewertet; die gewichteten Punkte und die Gewichte werden anschließend summiert.",
     "erklaerungLang": "Gewichtete Punkte je Kriterium (Gewicht × Punkte):\n• Anschaffungskosten: 3 × 4 = 12.\n• Leistung: 4 × 3 = 12.\n• Wartungsfreundlichkeit: 2 × 5 = 10.\n• Energieeffizienz: 1 × 4 = 4.\n• Summe Gewichte = 3 + 4 + 2 + 1 = 10; Summe gewichtete Punkte = 12 + 12 + 10 + 4 = 38.\nMerke: Erst je Kriterium multiplizieren, dann alles aufsummieren.",
-    "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse"
+    "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
+    "wissenspunkt": {
+      "id": "M02-nutzwert-rechnen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-944",
@@ -4046,6 +4496,10 @@
     ],
     "erklaerungKurz": "Jeder Punktwert wird mit der zugehörigen Gewichtung (als Dezimalzahl) multipliziert; die Summe der gewichteten Werte ergibt den Gesamtnutzwert.",
     "erklaerungLang": "Gewichteter Wert = Gewichtung × Punkte.\n• Benutzerfreundlichkeit: 0,30 × 8 = 2,40.\n• Kosten: 0,25 × 6 = 1,50.\n• Support: 0,20 × 9 = 1,80.\n• Funktionsumfang: 0,25 × 7 = 1,75.\n• Summe = 2,40 + 1,50 + 1,80 + 1,75 = 7,45.\nMerke: Die Summe der gewichteten Werte ist der Gesamtnutzwert.",
-    "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse"
+    "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
+    "wissenspunkt": {
+      "id": "M02-nutzwert-rechnen",
+      "naehe": "kern"
+    }
   }
 ]

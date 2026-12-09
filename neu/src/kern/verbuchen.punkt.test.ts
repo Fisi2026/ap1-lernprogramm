@@ -6,6 +6,9 @@ import { frageMitId } from "@/daten/laden";
 import { leererStand, type Lernstand } from "./stand";
 import { verbuche, type VerbuchbareFrage, type VerbuchOptionen } from "./verbuchen";
 import { TAG_MS } from "./tabellen/konfig.ts";
+import { ohnePunkt } from "@/testhilfe/ohnepunkt";
+/* Fixture „Frage ohne Wissenspunkt“: M04-001/-002 verlieren den Punkt, egal wann M04 echte Punkte bekommt. */
+ohnePunkt((f) => f.id === "M04-001" || f.id === "M04-002");
 
 const JETZT = 1_800_000_000_000;
 const f = (id: string): VerbuchbareFrage => {
@@ -87,12 +90,12 @@ describe("Randfaelle", () => {
   });
 
   it("ohne Punkt unveraendert: 3× richtig → raus; ein `deckFuer` auf eine Karte ohne Punkt aendert nichts", () => {
-    let s = mitKarte("M01-001");
-    for (let i = 0; i < 3; i++) s = verbuche(s, f("M01-001"), true, { heute: JETZT, frageZu: frageMitId });
-    expect(s.fehlerDeck["M01-001"]).toBeUndefined();
+    let s = mitKarte("M04-001");
+    for (let i = 0; i < 3; i++) s = verbuche(s, f("M04-001"), true, { heute: JETZT, frageZu: frageMitId });
+    expect(s.fehlerDeck["M04-001"]).toBeUndefined();
 
-    const mit = verbuche(mitKarte("M01-001"), f("M01-002"), false, fuer("M01-001"));
-    const ohne = verbuche(mitKarte("M01-001"), f("M01-002"), false, { heute: JETZT });
+    const mit = verbuche(mitKarte("M04-001"), f("M04-002"), false, fuer("M04-001"));
+    const ohne = verbuche(mitKarte("M04-001"), f("M04-002"), false, { heute: JETZT });
     expect(mit).toEqual(ohne);
   });
 

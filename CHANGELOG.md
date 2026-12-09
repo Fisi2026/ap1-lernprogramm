@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.14.27
+
+- Wissenspunkte jetzt auch für Modul 01 (Projektmanagement und Arbeitsorganisation, 25 Punkte) und Modul 02 (Kundenberatung, Kommunikation, Marketing, 21 Punkte). Das Fehler-Deck wiederholt dort eine falsche Antwort mit einer anderen Frage zum selben Punkt.
+- Fünf neue Fragen (M01-121 bis M01-123, M02-119, M02-120), damit jeder Punkt im eigenen Thema wiederholt werden kann.
+- Modul 07: drei Fragen dem passenden Wissenspunkt zugeordnet (M07-113, M07-603, M07-770) und sieben neue Fragen M07-237 bis M07-243 als Gegenstücke.
+
 ## v2.14.26
 
 - Wissenspunkte jetzt auch für Modul 08 (Wirtschafts- und Sozialkunde, AP2): 25 Punkte an allen M08-Fragen. Das Fehler-Deck wiederholt dort eine falsche Antwort mit einer anderen Frage zum selben Punkt.

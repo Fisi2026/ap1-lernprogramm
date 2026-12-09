@@ -1,0 +1,131 @@
+{
+  "modul": "M01",
+  "stand": "2026-12-08",
+  "punkte": [
+    {
+      "id": "M01-projektmerkmale",
+      "titel": "Merkmale eines Projekts nach DIN 69901",
+      "inhalt": "Ein Projekt ist ein einmaliges Vorhaben mit Zielvorgabe, zeitlicher, finanzieller und personeller Begrenzung, eigener Organisation und Komplexität; Routinearbeit (z. B. täglicher Helpdesk-Betrieb) ist kein Projekt, und eine Erweiterung des Ziels muss vereinbart und eingeplant werden."
+    },
+    {
+      "id": "M01-meilenstein",
+      "titel": "Meilenstein",
+      "inhalt": "Ein Meilenstein ist ein wichtiges Ereignis oder Ergebnis (Deliverable) zu einem festen Termin mit Dauer 0, das ein Zwischenziel markiert und an dem der Fortschritt geprüft wird."
+    },
+    {
+      "id": "M01-psp",
+      "titel": "Projektstrukturplan und Arbeitspakete",
+      "inhalt": "Der Projektstrukturplan zerlegt das Projekt hierarchisch und vollständig in Teilaufgaben und Arbeitspakete (ohne Zeitachse und Reihenfolge); er ist die Grundlage für Termin- und Kostenplanung."
+    },
+    {
+      "id": "M01-gantt-aufbau",
+      "titel": "Gantt-Diagramm: Aufbau, Elemente und Einsatz",
+      "inhalt": "Das Gantt-Diagramm (Balkenplan) zeigt Vorgänge als Balken auf einer Zeitachse (Balkenlänge = Dauer), Abhängigkeiten als Pfeile und Meilensteine als Raute; es eignet sich zur Kommunikation des Zeitplans, Puffer und kritischen Weg weist der Netzplan rechnerisch aus."
+    },
+    {
+      "id": "M01-gantt-ablesen",
+      "titel": "Balkenplan ablesen und ergänzen",
+      "inhalt": "Aus einem Balkenplan Beginn, Ende, Dauer, Lücken und parallele Vorgänge ablesen und Vorgänge nach ihren Abhängigkeiten zeitlich einplanen."
+    },
+    {
+      "id": "M01-netzplan-rechnen",
+      "titel": "Netzplan: Vorgangsknoten, Vorwärts- und Rückwärtsrechnung",
+      "inhalt": "Im Vorgangsknoten stehen FAZ, Dauer, FEZ, SAZ, Puffer und SEZ; die Vorwärtsrechnung liefert FEZ = FAZ + Dauer (Nachfolger-FAZ = größter FEZ der Vorgänger), die Rückwärtsrechnung SAZ = SEZ − Dauer (Vorgänger-SEZ = kleinster SAZ der Nachfolger)."
+    },
+    {
+      "id": "M01-puffer",
+      "titel": "Gesamtpuffer und freier Puffer",
+      "inhalt": "Gesamtpuffer GP = SAZ − FAZ (= SEZ − FEZ): so weit darf sich ein Vorgang verschieben, ohne das Projektende zu gefährden; freier Puffer FP = FAZ des Nachfolgers − FEZ: so weit, ohne den Nachfolger zu verschieben."
+    },
+    {
+      "id": "M01-kritischer-weg",
+      "titel": "Kritischer Weg und Terminverzug",
+      "inhalt": "Der kritische Weg ist die längste Kette von Vorgängen mit Gesamtpuffer 0; jede Verzögerung darauf verschiebt das Projektende, eine Verzögerung außerhalb nur, soweit sie den Puffer übersteigt; nur das Verkürzen von Vorgängen auf dem kritischen Weg verkürzt das Projekt (parallelisieren, zusätzliche Ressourcen, Umfang nur mit dem Auftraggeber kürzen)."
+    },
+    {
+      "id": "M01-smart",
+      "titel": "SMART-Ziele",
+      "inhalt": "Ein Projektziel ist SMART, wenn es spezifisch, messbar, attraktiv (akzeptiert), realistisch und terminiert ist; Zielentwürfe werden gegen jedes dieser Kriterien geprüft und umformuliert."
+    },
+    {
+      "id": "M01-wasserfall-wahl",
+      "titel": "Wasserfallmodell und Wahl des Vorgehensmodells",
+      "inhalt": "Das Wasserfallmodell durchläuft feste Phasen nacheinander (Anforderungsanalyse, Entwurf, Implementierung, Test, Inbetriebnahme, Wartung) und passt zu stabilen, vollständig bekannten Anforderungen; bei unklaren oder sich ändernden Anforderungen ist ein agiles Vorgehen wie Scrum geeigneter."
+    },
+    {
+      "id": "M01-scrum",
+      "titel": "Scrum: Rollen, Events und Merkmale",
+      "inhalt": "Scrum arbeitet iterativ in Sprints (feste Zeitfenster, meist 1–4 Wochen) mit den Rollen Product Owner, Scrum Master und Entwicklerteam und den Events Sprint Planning, Daily Scrum, Sprint Review und Retrospektive."
+    },
+    {
+      "id": "M01-tuckman",
+      "titel": "Phasen der Teambildung (Tuckman)",
+      "inhalt": "Teams durchlaufen Forming (Orientierung), Storming (Konflikte), Norming (Regeln), Performing (Leistung) und Adjourning (Auflösung); in jeder Phase sind andere Führungsmaßnahmen angebracht."
+    },
+    {
+      "id": "M01-feedback",
+      "titel": "Feedbackregeln",
+      "inhalt": "Feedback wird zeitnah, konkret, beschreibend statt wertend und als Ich-Botschaft gegeben; der Empfänger hört zu und rechtfertigt sich nicht."
+    },
+    {
+      "id": "M01-reflexion",
+      "titel": "Lessons Learned und Retrospektive",
+      "inhalt": "Lessons Learned sichern am Projektende Erfahrungen für künftige Projekte; die Retrospektive ist ein regelmäßiges Meeting am Ende einer Iteration, in dem das Team seine Zusammenarbeit verbessert."
+    },
+    {
+      "id": "M01-stakeholder",
+      "titel": "Stakeholderanalyse",
+      "inhalt": "Stakeholder sind alle, die am Projekt beteiligt, von ihm betroffen oder an ihm interessiert sind, auch außerhalb des Projektteams; die Einfluss-Interesse-Matrix legt fest, wer eng eingebunden, zufriedengestellt, informiert oder beobachtet wird."
+    },
+    {
+      "id": "M01-risiko",
+      "titel": "Risikoanalyse und Risikomatrix",
+      "inhalt": "Risiken werden nach Eintrittswahrscheinlichkeit und Schadensausmaß bewertet und in der Risikomatrix priorisiert; Maßnahmen sind vermeiden, vermindern, übertragen oder akzeptieren, und die Liste wird laufend aktualisiert."
+    },
+    {
+      "id": "M01-eisenhower",
+      "titel": "Eisenhower-Matrix",
+      "inhalt": "Aufgaben werden nach Wichtigkeit und Dringlichkeit eingeordnet: wichtig und dringend sofort selbst erledigen, wichtig und nicht dringend terminieren, dringend und nicht wichtig delegieren, weder noch streichen."
+    },
+    {
+      "id": "M01-machbarkeit",
+      "titel": "Machbarkeitsanalyse und magisches Dreieck",
+      "inhalt": "Vor dem Start wird die technische, wirtschaftliche, organisatorische, personelle und rechtliche Machbarkeit geprüft; Umfang, Zeit und Kosten hängen im magischen Dreieck voneinander ab – wer eine Größe festlegt, muss eine andere anpassen."
+    },
+    {
+      "id": "M01-kalkulation",
+      "titel": "Vor- und Nachkalkulation",
+      "inhalt": "Die Vorkalkulation schätzt vor dem Projekt die Kosten (Personal = Stunden × Stundensatz, Material, Zuschläge) als Grundlage für das Angebot; die Nachkalkulation vergleicht danach mit den Ist-Kosten und zeigt Abweichungen."
+    },
+    {
+      "id": "M01-aufwand-nutzen",
+      "titel": "Aufwand-Nutzen-Matrix",
+      "inhalt": "Vorhaben werden nach Aufwand und Nutzen eingeordnet: hoher Nutzen bei geringem Aufwand zuerst (Quick Wins), hoher Nutzen bei hohem Aufwand planen, geringer Nutzen bei hohem Aufwand verwerfen."
+    },
+    {
+      "id": "M01-ticket-prioritaet",
+      "titel": "Ticket-Priorität aus Auswirkung und Dringlichkeit",
+      "inhalt": "Die Priorität eines Tickets ergibt sich aus Auswirkung (wie viele Nutzer, wie geschäftskritisch) und Dringlichkeit; das SLA legt je Priorität Reaktions- und Lösungszeit fest."
+    },
+    {
+      "id": "M01-stoerungsmanagement",
+      "titel": "Ticket-Lebenszyklus und Störungsmanagement",
+      "inhalt": "Ein Ticket durchläuft neu, offen, in Bearbeitung, gelöst und geschlossen; ein Workaround stellt den Betrieb wieder her, ohne die Ursache zu beseitigen – wiederkehrende Störungen (Incidents) werden als Problem auf ihre gemeinsame Ursache untersucht und Lösungen dokumentiert."
+    },
+    {
+      "id": "M01-support-level",
+      "titel": "Support-Level und Eskalation",
+      "inhalt": "Der First-Level-Support nimmt Anfragen an und löst Standardfälle, der Second Level übernimmt tiefere Fachanalyse, der Third Level (Hersteller, Entwicklung) Fehler im Produkt; eskaliert wird nach Schwere, Zuständigkeit und Zeit."
+    },
+    {
+      "id": "M01-hardwarefehler",
+      "titel": "Hardwarefehler: Fehlerbilder und systematische Diagnose",
+      "inhalt": "Fehlerbilder (Pieptöne beim POST, Bluescreens, Abschalten unter Last, SMART-Warnungen) werden systematisch eingegrenzt – von der wahrscheinlichsten und einfachsten Ursache zur aufwendigen, eine Änderung je Schritt – mit ESD-Schutz beim Arbeiten im Gerät und Abgrenzung von Garantie und Gewährleistung beim Austausch."
+    },
+    {
+      "id": "M01-ki-support",
+      "titel": "KI im Support: Nutzen und Grenzen",
+      "inhalt": "KI kann Tickets klassifizieren, Standardfragen per Chatbot beantworten und Lösungen vorschlagen; ihre Vorschläge prüft ein Mensch, sie ersetzt keine persönliche Kommunikation bei komplexen Problemen, und personenbezogene Daten gehen nur unter Datenschutzauflagen an externe Dienste."
+    }
+  ]
+}

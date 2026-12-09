@@ -26,6 +26,8 @@ import { FRAGEN } from "@/daten/laden";
 import { leererStand } from "@/kern/stand";
 import type { Lernstand } from "@/kern/stand";
 import { serienKandidaten } from "@/kern/serie";
+import { ohnePunkt } from "@/testhilfe/ohnepunkt";
+ohnePunkt(() => true); // diese Datei prüft kein Punkt-Deck
 /* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
 vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
 

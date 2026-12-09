@@ -39,7 +39,7 @@ Erledigt von der Sitzung `m05-gegenstuecke` (08.12., Commit `0cb1ecc` auf Zweig 
 Befund „im eigenen Thema nicht erreichbar“ (`--bericht`, `--pruefe`, Wächter 4e20 rot), und für die vier Fälle werden neue M05-Fragen
 geschrieben. Damit gilt als Invariante, die der Wächter hält: **jede Frage mit Punkt hat im eigenen `thema` genug Gegenstücke.**
 E4 (Ausrollen je Modul) erbt diese Prüfung, es kommt kein Modul ohne geschlossene Lücken.
-Fälle, die die Invariante nicht abdeckt (Gegenstücke sind gekonnt, liegen unter den letzten 10 oder haben einen eigenen Eintrag): Die **Karte wartet**
+Fälle, die die Invariante nicht abdeckt (Gegenstücke sind gekonnt oder liegen unter den letzten 10; seit A120 nicht mehr: „haben einen eigenen Eintrag“ – andere Deck-Karten desselben Punkts dienen als Ersatz, Nutzer-Entscheid 08.12.): Die **Karte wartet**
 (Nutzer-Entscheid 08.12.), das Original kommt nicht. Gemessen: 61 von 61 Zielen sind erreichbar, und kommen Gegenstücke, erreicht jede M05-Karte
 ihr Ziel spätestens mit dem 3. Treffer (0 von 61 Ausnahmen, python, Leitung 08.12.).
 
@@ -70,9 +70,12 @@ Neue reine Funktion `deckKandidat(k, passt, id): string | null` für eine fälli
 0. Nur wenn `Ziehkontext.punktDeck === true` – das setzt **allein Üben** (`Ueben.tsx` `zieheImUeben`). Die Klausur (`kern/klausur.ts` 176/186,
    ihr Ergebnis baut sie in Zeile 199 selbst) und alle anderen Aufrufer ziehen wie heute (pruefer Fund 1).
 1. Hat die Frage keinen `wissenspunkt`, liefert sie `id` (heute). Ist die Karte K selbst gekonnt (`istGekonnt`), liefert sie `null` (pruefer Fund 3).
-2. Sonst sind die Gegenstücke = `nachPunkt(P)` ohne `id`, ohne `gez`, ohne Fragen mit eigenem Deck-Eintrag, ohne gekonnte Fragen,
+2. Sonst sind die Gegenstücke = `nachPunkt(P)` ohne `id`, ohne `gez`, ohne gekonnte Fragen,
    ohne die letzten 10. **Jedes Gegenstück muss `passt(f)` erfüllen** (`uebenUndAuswahl` aus Üben, Pflicht laut Brief, weil Punkte
    Themengrenzen kreuzen). Erst `kern`, dann `rand`. Innerhalb davon zieht `rng`.
+   **A120 (Nutzer-Entscheid 08.12.):** Fragen ohne eigenen Deck-Eintrag zuerst; gibt es keine, dürfen andere Deck-Karten desselben
+   Punkts Gegenstück sein (sonst blockierten sich z. B. M05-123 + M05-604 dauerhaft). Die Antwort bucht dann beide Karten
+   (`bucheGegenstueck` + `bucheEigeneKarte`, `kern/ziehen.ts` `gegenstuecke`).
 3. Gibt es kein Gegenstück: `null` – **die Karte wartet** (Nutzer-Entscheid 08.12.), das Original kommt nicht.
 - `faelligeAusDeck` liefert die fälligen Karten, für die `deckKandidat` nicht `null` ist. Der Zug liefert `id = Kandidat` und
   ein neues Feld **`fuer = Karte`** (`Zug.fuer?: string`, nur bei `herkunft: "fehlerdeck"`).
@@ -110,7 +113,7 @@ Neue Regeln in `lernen.ts` neben `fdOnCorrect`/`fdOnWrong`: `fdPunktRichtig(deck
 | Test | Hält fest |
 |---|---|
 | `kern/fehlerdeck.auswahl.test.ts` (erweitern) | jede Deck-Ziehung, **auch jedes Gegenstück**, erfüllt `uebenUndAuswahl`. Gegenprobe mit `uebenPasst` sieht Gegenstücke außerhalb (sonst beweist der Test nichts) |
-| `kern/deckpunkt.test.ts` | Gegenstück statt Original; kern vor rand; ohne `gez`/eigene Einträge/gekonnte/letzte 10; Karte gekonnt → `null`; kein Gegenstück → `null` (wartet, nie das Original); Fragen ohne Punkt unverändert |
+| `kern/deckpunkt.test.ts` | Gegenstück statt Original; kern vor rand; ohne `gez`/gekonnte/letzte 10; eigene Einträge nur, wenn kein freies Gegenstück (A120); Karte gekonnt → `null`; kein Gegenstück → `null` (wartet, nie das Original); Fragen ohne Punkt unverändert |
 | `kern/verbuchen.punkt.test.ts` | Gutschrift (mc kern 1, zuordnung rand 1), einmal je Frage, sicher → gelöscht, falsch → 0 und Tag 1, halb gewusst → zurück ohne eigenen Eintrag, `deck[K]` fehlt → nichts, Original 3× richtig → bleibt im Deck, M09 Tag 0, ohne Punkt unverändert |
 | `kern/klausur.test.ts` (bestehend, plus 1 Fall) | Klausur zieht eine fällige M05-Karte als Original (`punktDeck` nicht gesetzt) |
 | `kern/stand.test.ts` (erweitern) | Fassung 3 ohne Felder lädt ohne Reparatur, mit Feldern verlustfrei |

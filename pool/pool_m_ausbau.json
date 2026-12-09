@@ -8,6 +8,10 @@
       "grund": "ZPA 2024: T1-01.03 KI-Unterstützung"
     },
     "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-ki-support",
+      "naehe": "kern"
+    },
     "thema": "KI im Störungsmanagement",
     "gebiet": "A5",
     "typ": "mc",
@@ -39,6 +43,10 @@
       "grund": "ZPA 2024: T1-01.03 KI-Unterstützung"
     },
     "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-ki-support",
+      "naehe": "kern"
+    },
     "thema": "KI im Störungsmanagement",
     "gebiet": "A5",
     "typ": "mehrfach",
@@ -341,6 +349,10 @@
         "Gegenvorwurf",
         "Rückkopplung"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M02-vier-ohren",
+      "naehe": "rand"
     }
   },
   {
@@ -782,6 +794,10 @@
         "max": 350,
         "schritt": 10
       }
+    },
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
     }
   },
   {
