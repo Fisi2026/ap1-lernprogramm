@@ -44,6 +44,10 @@
         "eigenes Netz",
         "VLAN-Grenze"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M03-inter-vlan-routing",
+      "naehe": "kern"
     }
   },
   {
@@ -90,6 +94,10 @@
         "mehrere VLANs",
         "Endgerät"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M03-inter-vlan-routing",
+      "naehe": "kern"
     }
   },
   {
@@ -135,6 +143,10 @@
         "VLAN 30",
         "Layer-3-Switch"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M03-inter-vlan-routing",
+      "naehe": "kern"
     }
   },
   {
@@ -183,6 +195,10 @@
         "Trunk-Port",
         "allowed"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M03-inter-vlan-routing",
+      "naehe": "kern"
     }
   },
   {
@@ -214,7 +230,11 @@
     ],
     "erklaerungKurz": "VLAN 20 und VLAN 40 sind zwei Netze. Ein Layer-2-Switch vermittelt nur innerhalb eines VLANs; der Übergang braucht Routing auf dem Core (Layer-3-Switch).",
     "erklaerungLang": "Zwei Geräte am selben Switch können trotzdem in verschiedenen Netzen liegen.\n• Jedes VLAN bildet eine eigene Broadcastdomäne und hat ein eigenes IP-Netz.\n• Der Access-Switch arbeitet auf Schicht 2 und leitet Frames nur innerhalb des VLANs weiter.\n• Der PC schickt den Frame an sein Gateway 192.168.20.1 (SVI auf dem Core); der Core routet ins VLAN 40.\nMerke: Gleicher Switch heißt nicht gleiches Netz – zwischen VLANs wird geroutet.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail"
+    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "wissenspunkt": {
+      "id": "M03-inter-vlan-routing",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-845",
@@ -257,7 +277,11 @@
     ],
     "erklaerungKurz": "Access-Port = ein VLAN, untagged · Trunk-Port = mehrere VLANs, tagged · 802.1Q-Tag = 4 Byte mit VLAN-ID · natives VLAN = untagged auf dem Trunk · SVI = Gateway je VLAN auf dem Layer-3-Switch.",
     "erklaerungLang": "Die fünf Begriffe beschreiben, wie VLANs über Switches verteilt und geroutet werden.\n• Endgeräte hängen an Access-Ports, Switches untereinander an Trunk-Ports.\n• Auf dem Trunk kennzeichnet das 802.1Q-Tag jeden Frame mit seiner VLAN-ID – außer im nativen VLAN, das ungetaggt läuft.\n• Die SVI ist die IP-Adresse des Layer-3-Switches im jeweiligen VLAN, bei Hollmann z. B. 192.168.10.1 für VLAN 10.\nMerke: Tag auf dem Trunk, kein Tag zum Endgerät – und das Gateway jedes VLANs ist seine SVI.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail"
+    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "wissenspunkt": {
+      "id": "M03-vlan",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-846",
@@ -283,7 +307,11 @@
     ],
     "erklaerungKurz": "Netz prüfen → ARP auf das Gateway → Frame an Gateway-MAC → Routingtabelle → ARP auf das Ziel → neuer Frame ins VLAN 30.",
     "erklaerungLang": "Der Paketweg zwischen zwei VLANs folgt immer derselben Logik.\n• Zuerst entscheidet der Client mit der Subnetzmaske, ob er direkt zustellen kann – hier nicht.\n• Dann braucht er die MAC-Adresse des Gateways (ARP) und schickt den Frame dorthin.\n• Der Core-Switch routet anhand der Ziel-IP-Adresse und braucht für den letzten Abschnitt die MAC-Adresse des Ziels.\n• Die IP-Adressen bleiben gleich, die MAC-Adressen werden je Abschnitt neu gesetzt.\nMerke: Erst entscheiden, dann auflösen, dann senden – auf jedem Abschnitt neu.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail"
+    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "wissenspunkt": {
+      "id": "M03-inter-vlan-routing",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-847",
@@ -320,7 +348,11 @@
     ],
     "erklaerungKurz": "Im eigenen VLAN klappt es, also sind Kabel und Port in Ordnung. Fehler am Übergang: Gateway am PC, SVI auf dem Core, VLAN auf dem Trunk.",
     "erklaerungLang": "Das Fehlerbild grenzt die Ursache auf den Weg in andere Netze ein.\n• Ein falsches Gateway lässt Pakete in fremde Netze ins Leere laufen.\n• Ohne aktive SVI gibt es für VLAN 20 kein Gateway auf dem Core.\n• Fehlt VLAN 20 auf dem Trunk, erreichen die Frames den Core gar nicht – lokal am Access-Switch funktioniert es trotzdem.\n• Kabel und DNS scheiden aus: das eine würde alles stören, das andere spielt beim ping auf eine IP-Adresse keine Rolle.\nMerke: Was im eigenen VLAN geht, schließt Schicht 1 aus.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail"
+    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "wissenspunkt": {
+      "id": "M03-inter-vlan-routing",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-848",
@@ -363,7 +395,11 @@
     ],
     "erklaerungKurz": "Gateway → ipconfig /all · SVI → Schnittstellenstatus · Trunk → erlaubte VLANs · Regel → ACL lesen · unbekannte Stelle → tracert.",
     "erklaerungLang": "Zu jeder Ursache gehört eine Prüfung, die genau diese Ursache bestätigt oder ausschließt.\n• Am Client: ipconfig /all zeigt Adresse, Maske und Gateway.\n• Am Layer-3-Switch: Schnittstellenstatus (SVI aktiv?) und Routingtabelle.\n• Am Trunk: welche VLANs dürfen über den Uplink?\n• Bei Regeln: welche ACL-Zeile trifft – der Trefferzähler zeigt es.\n• tracert zeigt die letzte erreichte Station und grenzt die Fehlerstelle ein.\nMerke: Eine Prüfmaßnahme ist gut, wenn ihr Ergebnis die Ursache bestätigt oder ausschließt.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail"
+    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "wissenspunkt": {
+      "id": "M03-inter-vlan-routing",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-849",
@@ -404,7 +440,11 @@
     ],
     "erklaerungKurz": "Erster Abschnitt: Ziel-MAC = SVI VLAN 10, Ziel-IP = NAS1. Der Core routet und baut einen neuen Frame mit eigener Quell-MAC und NAS1-MAC; die IP-Adressen bleiben.",
     "erklaerungLang": "Beim Weg zwischen VLANs gelten MAC-Adressen nur je Abschnitt, IP-Adressen Ende zu Ende.\n• Abschnitt 1 (VLAN 10): Quell-MAC = PC, Ziel-MAC = SVI VLAN 10; Quell-IP 192.168.10.57, Ziel-IP 192.168.30.20.\n• Der Core-Switch liest die Ziel-IP-Adresse und routet laut Routingtabelle in das direkt angeschlossene Netz 192.168.30.0/24.\n• Abschnitt 2 (VLAN 30): Quell-MAC = SVI VLAN 30, Ziel-MAC = NAS1 (per ARP); die IP-Adressen sind unverändert.\n• Eine Adressübersetzung (NAT) findet intern nicht statt.\nMerke: Router und Layer-3-Switch tauschen die MAC-Adressen, nicht die IP-Adressen.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail"
+    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "wissenspunkt": {
+      "id": "M03-inter-vlan-routing",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-850",
@@ -445,7 +485,11 @@
     ],
     "erklaerungKurz": "PC-Konfiguration richtig, eigenes VLAN geht, Gateway antwortet nicht → Weg Access-Switch–Core gestört. VLAN 40 fehlt auf dem Trunk; Maßnahme: VLAN 40 auf dem Uplink erlauben.",
     "erklaerungLang": "Die Fehlersuche geht vom Client zum Gateway und grenzt den Abschnitt ein.\n• ipconfig /all bestätigt Adresse, Maske und Gateway laut Plan – die PC-Seite ist richtig.\n• Der ping auf das Gateway scheitert: die Frames aus VLAN 40 kommen nicht bis zur SVI.\n• Die Trunk-Übersicht zeigt die Ursache: VLAN 40 fehlt in der Liste der erlaubten VLANs.\n• Ein Access-Port als Uplink trüge nur noch VLAN 40 und schnitte das Management-VLAN 99 ab; eine zweite SVI ändert am Trunk nichts.\n• Achtung: Ohne VLAN 40 auf dem Trunk erreicht auch kein DHCP-Request den Relay auf der SVI – spätestens nach Ablauf der Lease hätten die Mess-PCs APIPA-Adressen (169.254.x.x).\nMerke: Was im eigenen VLAN geht und am Gateway endet, liegt meist am Trunk oder an der SVI.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail"
+    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "wissenspunkt": {
+      "id": "M03-inter-vlan-routing",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-851",
@@ -478,7 +522,11 @@
     ],
     "erklaerungKurz": "Der Trunk zur Fertigung trägt nur VLAN 20 und 99 (vermutlich vom Verwaltungs-Uplink kopiert). Frames aus VLAN 40 erreichen den Core nie – kein Gateway, kein DHCP-Relay, darum APIPA.",
     "erklaerungLang": "Der Plan verrät den Fehler am Beschriftungskasten des Fertigungs-Trunks.\n• Die Access-Ports der Mess-PCs liegen in VLAN 40; im eigenen VLAN funktioniert alles.\n• Der Trunk zum Core erlaubt aber nur VLAN 20 und 99 – VLAN 40 fehlt.\n• Damit erreichen weder DHCP-Anfragen noch Pakete an das Gateway die SVI 192.168.40.1.\n• Ohne DHCP-Antwort vergibt Windows sich eine APIPA-Adresse aus 169.254.0.0/16.\nMerke: Jedes VLAN, das ein Access-Switch hat, muss auf seinem Trunk zum Core erlaubt sein.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail"
+    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "wissenspunkt": {
+      "id": "M03-inter-vlan-routing",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-852",
@@ -509,7 +557,11 @@
     ],
     "erklaerungKurz": "Beim Router-on-a-Stick läuft jeder Verkehr zwischen VLANs zweimal über die eine Trunk-Leitung zum Router (Engpass). Der Layer-3-Switch routet intern in Hardware.",
     "erklaerungLang": "Beide Lösungen leisten Inter-VLAN-Routing – sie unterscheiden sich im Aufbau.\n• Router-on-a-Stick: ein Router-Anschluss als Trunk, je VLAN eine Unterschnittstelle mit der Gateway-Adresse; jedes Paket läuft hin und zurück über dieselbe Leitung.\n• SVI: je VLAN eine virtuelle Schnittstelle auf dem Layer-3-Switch; geroutet wird intern mit voller Switch-Leistung.\n• Router-on-a-Stick ist günstig für kleine Netze ohne Layer-3-Switch.\nMerke: SVI = Routing im Switch · Router-on-a-Stick = Routing über eine Trunk-Leitung.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail"
+    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "wissenspunkt": {
+      "id": "M03-inter-vlan-routing",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-853",
@@ -540,7 +592,11 @@
     ],
     "erklaerungKurz": "Frames des nativen VLANs laufen auf dem Trunk ungetaggt. Der Empfänger steckt jeden ungetaggten Frame in sein natives VLAN – darum muss es auf beiden Seiten gleich eingestellt sein.",
     "erklaerungLang": "Das native VLAN regelt den Sonderfall „Frame ohne Tag auf dem Trunk“.\n• Alle anderen VLANs (hier 10 und 20) tragen auf dem Trunk ein 802.1Q-Tag.\n• Ungetaggte Frames ordnet der empfangende Switch seinem nativen VLAN zu.\n• Stimmt das native VLAN an beiden Enden nicht überein, landen Frames im falschen VLAN.\n• Sicherheitsempfehlung: ein ungenutztes VLAN als natives VLAN wählen, nicht VLAN 1.\nMerke: Natives VLAN = das eine VLAN ohne Tag auf dem Trunk – an beiden Enden gleich.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail"
+    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "wissenspunkt": {
+      "id": "M03-vlan",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-854",
@@ -617,7 +673,11 @@
     ],
     "erklaerungKurz": "Hub L1 · Switch L2 · Router L3 · Layer-3-Switch L2 und L3 · ARP L2 (liefert die MAC-Adresse) · Repeater L1 (verstärkt nur das Signal) · DHCP L7 (Anwendungsprotokoll über UDP).",
     "erklaerungLang": "Eingeordnet wird danach, womit das Gerät oder Protokoll arbeitet.\n• Hub: verteilt nur Signale (L1); Switch: MAC-Adressen (L2); Router: IP-Adressen (L3).\n• Der Layer-3-Switch switcht innerhalb der VLANs (L2) und routet zwischen ihnen (L3).\n• ARP ermittelt zur IP-Adresse die MAC-Adresse für die Zustellung auf Schicht 2.\n• Der Repeater verstärkt nur das Signal und arbeitet wie der Hub auf Schicht 1.\n• DHCP ist ein Anwendungsprotokoll (Schicht 7), transportiert über UDP 67/68.\nMerke: Signal L1 · MAC L2 · IP L3 · Dienst L7.",
-    "verweis": "Modul 03, Abschnitt 3.2 – OSI-Modell und Protokolle"
+    "verweis": "Modul 03, Abschnitt 3.2 – OSI-Modell und Protokolle",
+    "wissenspunkt": {
+      "id": "M03-osi-schichten",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-855",
@@ -664,7 +724,11 @@
     ],
     "erklaerungKurz": "802.1Q-Tag: 4 Byte im Ethernet-Header, VLAN-ID 12 Bit = 4096 Werte; 0 und 4095 sind reserviert, nutzbar 1–4094.",
     "erklaerungLang": "Das 802.1Q-Tag wird auf dem Trunk in den Ethernet-Frame eingefügt.\n• Länge: 4 Byte, zwischen Quell-MAC-Adresse und Typfeld.\n• Darin steht die VLAN-ID mit 12 Bit: 2^12 = 4096 Werte.\n• Die Werte 0 und 4095 sind reserviert, nutzbar sind also 1 bis 4094.\nMerke: 4 Byte Tag, 12 Bit ID, 4094 VLANs.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail"
+    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "wissenspunkt": {
+      "id": "M03-vlan",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-856",
@@ -695,7 +759,11 @@
     ],
     "erklaerungKurz": "IP-Adressen gelten Ende zu Ende (ohne NAT unverändert), MAC-Adressen nur je Abschnitt – jeder Router setzt neue Quell- und Ziel-MAC.",
     "erklaerungLang": "Schicht 2 und Schicht 3 haben verschiedene Reichweiten.\n• Die MAC-Adresse adressiert das nächste Gerät im selben Netz (Schicht 2).\n• Die IP-Adresse adressiert das Endziel über alle Netze hinweg (Schicht 3).\n• Jeder Router entfernt den alten Frame, entscheidet anhand der Ziel-IP und baut einen neuen Frame mit eigener Quell-MAC und der MAC des nächsten Hops.\n• Ausnahme: NAT am Internetzugang ersetzt die private Quell-IP-Adresse.\nMerke: MAC von Hop zu Hop, IP von Ende zu Ende.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail"
+    "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "wissenspunkt": {
+      "id": "M03-ip-adressierung",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M06-620",

@@ -110,7 +110,7 @@ export function Karteikarte({
         <Fragenseite frage={frage} poolId={roh.id} herkunft={herkunft} merk={merk} bildtext={bildtext}
                      geprueft={geprueft} aufklappen={geprueft && automatisch && !richtig} breit={breit} />
 
-        <div className={cn("flex flex-col gap-4 p-6", !breit && "md:min-h-0 md:overflow-auto")}>
+        <div className={cn("flex flex-col gap-4 p-6", breit && "max-lg:px-4", !breit && "md:min-h-0 md:overflow-auto")}>
           <TypHilfeFalls frage={frage} merk={merk} />
           <Antwortbereich frage={frage} poolId={roh.id} zustand={zustand} verdeckt={verdeckt} bildtext={bildtext}
                           ausVerlauf={ausVerlauf} antwortAusVerlauf={antwortAusVerlauf} automatisch={automatisch}

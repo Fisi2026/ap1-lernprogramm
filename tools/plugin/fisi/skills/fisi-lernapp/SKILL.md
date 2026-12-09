@@ -131,6 +131,9 @@ Sitzungen sind keine Subagenten: Subagenten regelt `fisi:agenten-orchestrierung`
 Ein Chat = eine Etappe: Start, Arbeit, `check.sh`, Commit, Push, BUILD_LOG. Der Hook setzt vor jede `[limits]`-Zeile
 „⛔ ÜBERGABE FÄLLIG“ ab 50 % Kontext (gegen höchstens 400k) und „⛔ ETAPPE FERTIG“ nach dem eigenen PR-Push. Dann – oder auf
 Zuruf („Übergabe“, „neuer Chat“, „übergib“) – übergibt der **Orchestrator** selbst: die neue Leit-Sitzung STARTEN, nie vorschlagen, nie fragen.
+**Nur in einem Nutzer-Zug:** Kommt die Schwelle in einem Zug, den eine andere Sitzung oder ein automatisches Ereignis ausgelöst hat
+(Brief, `<side-sessions-event>`), startet er nicht, sondern sichert den Stand, meldet sie dem Nutzer („Übergabe bereit – ein Wort genügt“)
+und startet erst nach dessen Antwort (Beleg `regeln/git.md` Block 07.12.2026 „Leit-Sitzung starten …“, BUILD_LOG 383).
 
 ```
 - [ ] 1. Etappe abschließen; BUILD_LOG-Eintrag mit „Damit offen: …“ (nächster Griff + Modell-Empfehlung)

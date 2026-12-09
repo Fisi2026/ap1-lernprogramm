@@ -65,7 +65,10 @@ export interface DeckStand {
   faellig: DeckEintrag[];
   /** Faellig, aber beim Ueben nicht ziehbar: anderer Pruefungsteil, „Kann ich schon“ oder M09. */
   ausserhalb: DeckEintrag[];
+  /** Noch nicht faellig UND beim Ueben ziehbar (Teil passt, nicht „Kann ich schon“). */
   spaeter: DeckEintrag[];
+  /** Noch nicht faellig, aber im gewaehlten Teil nicht ziehbar: nicht gelistet, nur gezaehlt (Deck wirkt nicht leer). */
+  spaeterFremd: number;
   /** Kennungen im Deck, zu denen es keine Frage mehr gibt. */
   verwaist: DeckEintrag[];
   /** Ab wie vielen Treffern in Folge eine Frage das Deck verlaesst. */
@@ -82,6 +85,11 @@ export function deckStand(
   const deck = stand.fehlerDeck ?? {};
   const faelligeIds = new Set(fdDue(deck, jetzt));
   const ziehbar = new Set(faelligImUeben(stand, nachId, jetzt));
+  /* Dieselben Bedingungen wie `faelligImUeben`, nur ohne Faelligkeit. */
+  const ziehtUeben = (id: string) => {
+    const f = nachId(id);
+    return !!f && uebenPasst(stand, f) && !istGekonnt(stand, id);
+  };
 
   const alle: DeckEintrag[] = Object.entries(deck).map(([id, e]) => {
     const frage = nachId(id) ?? null;
@@ -102,7 +110,8 @@ export function deckStand(
   return {
     faellig: alle.filter((e) => e.faellig && ziehbar.has(e.id)).sort(nachZeit),
     ausserhalb: alle.filter((e) => e.faellig && e.frage && !ziehbar.has(e.id)).sort(nachZeit),
-    spaeter: alle.filter((e) => !e.faellig && e.frage).sort(nachZeit),
+    spaeter: alle.filter((e) => !e.faellig && e.frage && ziehtUeben(e.id)).sort(nachZeit),
+    spaeterFremd: alle.filter((e) => !e.faellig && e.frage && !ziehtUeben(e.id)).length,
     verwaist: alle.filter((e) => !e.frage).sort(nachZeit),
     raus: CONFIG.fdStreakWeg,
   };

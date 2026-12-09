@@ -33,7 +33,11 @@
         "text": "Die Bitübertragungsschicht (Schicht 1) ist für die physische Übertragung der Bits über das Medium zuständig.",
         "wahr": true
       }
-    ]
+    ],
+    "wissenspunkt": {
+      "id": "M03-osi-schichten",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-931",
@@ -69,7 +73,11 @@
         "text": "Ein 64-Bit-Prozessor kann mehr als 4 GiB Arbeitsspeicher adressieren.",
         "wahr": true
       }
-    ]
+    ],
+    "wissenspunkt": {
+      "id": "M03-pc-komponenten",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M04-920",
@@ -105,7 +113,11 @@
         "text": "Der Standard-Port des DNS-Dienstes ist 53.",
         "wahr": true
       }
-    ]
+    ],
+    "wissenspunkt": {
+      "id": "M04-dns",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M06-940",

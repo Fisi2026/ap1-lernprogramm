@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.14.28
+
+- Wissenspunkte jetzt auch für Modul 03 (45 Punkte) und Modul 04 (39 Punkte). Damit haben alle acht Module Wissenspunkte; das Fehler-Deck wiederholt eine falsche Antwort mit einer anderen Frage zum selben Punkt. Der Pool wächst um 20 Fragen auf 1513.
+- Fehler-Deck: „Kommt später“ zeigt nur noch Karten, die sich wirklich ziehen lassen.
+- Kreuztabellen (z. B. M07-412) passen bei 768 px Breite ohne Seitwärts-Scrollen auf den Bildschirm.
+
 ## v2.14.27
 
 - Wissenspunkte jetzt auch für Modul 01 (Projektmanagement und Arbeitsorganisation, 25 Punkte) und Modul 02 (Kundenberatung, Kommunikation, Marketing, 21 Punkte). Das Fehler-Deck wiederholt dort eine falsche Antwort mit einer anderen Frage zum selben Punkt.
