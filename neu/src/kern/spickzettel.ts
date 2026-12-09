@@ -84,7 +84,7 @@ export function teile(zeile: string): Teil[] {
 }
 
 /** Die zusammenhaengenden Zeilen ab `ab`, auf die `muster` passt. */
-function folge(zeilen: readonly string[], ab: number, muster: RegExp): string[] {
+export function folge(zeilen: readonly string[], ab: number, muster: RegExp): string[] {
   let i = ab;
   while (i < zeilen.length && muster.test(zeilen[i]!)) i++;
   return zeilen.slice(ab, i);

@@ -31,6 +31,42 @@
    "element": "input",
    "grund": "Die Dateiauswahl fuer „Lernstand laden“ (Audit AUD-B2). Sie ist VERSTECKT (`hidden`) und wird vom sichtbaren Button-Baustein geoeffnet; components/ui hat keinen Datei-Baustein, und der Browser-Dialog laesst sich nur ueber ein echtes <input type=file> oeffnen.",
    "seit": "Audit 26.09.2026"
+  },
+  {
+   "datei": "neu/src/kern/tabellen/kurs.ts",
+   "element": "details",
+   "grund": "Erzeugte Datentabelle (tools/build_kurs.py): <details>/<summary> stehen nur als Text der Kursdateien in Zeichenketten, es wird nichts gerendert.",
+   "seit": "A67 (BUILD_LOG 397)"
+  },
+  {
+   "datei": "neu/src/kern/tabellen/kurs.ts",
+   "element": "summary",
+   "grund": "Wie details: Kurstext als Zeichenkette in der erzeugten Tabelle, kein JSX.",
+   "seit": "A67 (BUILD_LOG 397)"
+  },
+  {
+   "datei": "neu/src/kern/kursmd.ts",
+   "element": "summary",
+   "grund": "Parser fuer den Kurs-Markdown: <summary> steht nur in regulaeren Ausdruecken und Kommentaren, kein JSX.",
+   "seit": "A67 (BUILD_LOG 397)"
+  },
+  {
+   "datei": "neu/src/schirme/Kurstext.tsx",
+   "element": "details",
+   "grund": "Aufklapper des Kurstexts bleibt natives <details>: die Browsersuche (Strg+F) findet und oeffnet Text in geschlossenen <details>, der Collapsible-Baustein blendet den Inhalt aus und waere fuer die Suche unsichtbar. Klassen folgen dem Card-Baustein.",
+   "seit": "A67 (BUILD_LOG 397)"
+  },
+  {
+   "datei": "neu/src/schirme/Kurstext.tsx",
+   "element": "summary",
+   "grund": "Kopf des nativen <details> (Grund dort).",
+   "seit": "A67 (BUILD_LOG 397)"
+  },
+  {
+   "datei": "neu/src/schirme/Verweistext.tsx",
+   "element": "button",
+   "grund": "Der Kurs-Verweis steht MITTEN IM SATZ der Rueckseite (wie Lueckentext.tsx input): der Button-Baustein hat feste Hoehe und Polsterung und wuerde die Zeile aufbrechen. Typ button, Fokusring wie der Baustein.",
+   "seit": "A67 (BUILD_LOG 397)"
   }
  ]
 }

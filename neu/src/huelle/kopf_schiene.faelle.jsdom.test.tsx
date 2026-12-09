@@ -71,7 +71,7 @@ describe("Schiene", () => {
     render(<Schiene aktiv="sim" aufBereich={() => {}} />)
     const nav = screen.getByRole("navigation", { name: "Bereiche" })
     const knoepfe = within(nav).getAllByRole("button")
-    expect(knoepfe).toHaveLength(14)
+    expect(knoepfe).toHaveLength(15)
     const aktive = knoepfe.filter((b) => b.getAttribute("aria-current") === "page")
     expect(aktive.map((b) => b.getAttribute("aria-label"))).toEqual(["Prüfungssimulation"])
     for (const b of knoepfe) {
@@ -81,7 +81,7 @@ describe("Schiene", () => {
     }
   })
   /* K3-E41 / BUILD_LOG 318: die Uhr steht fest – sonst haengt die Knopfzahl am Tag des Testlaufs. */
-  it("am Klausurtag noch mit Klausurvorbereitung, ab 0 Uhr danach ohne (13 Knoepfe)", () => {
+  it("am Klausurtag noch mit Klausurvorbereitung, ab 0 Uhr danach ohne (14 Knoepfe)", () => {
     uhr(VORHER)
     const { unmount } = render(<Schiene aktiv="start" aufBereich={() => {}} />)
     expect(screen.getByRole("button", { name: "Klausurvorbereitung" })).toBeTruthy()
@@ -89,7 +89,7 @@ describe("Schiene", () => {
     uhr(DANACH)
     render(<Schiene aktiv="start" aufBereich={() => {}} />)
     const knoepfe = within(screen.getByRole("navigation", { name: "Bereiche" })).getAllByRole("button")
-    expect(knoepfe).toHaveLength(13)
+    expect(knoepfe).toHaveLength(14)
     expect(screen.queryByRole("button", { name: "Klausurvorbereitung" })).toBeNull()
     expect(screen.getByRole("button", { name: "Üben" })).toBeTruthy()
   })

@@ -3,10 +3,10 @@
  "aufgaben": [
   {
    "id": "A130",
-   "titel": "Umsetzung Bewertung (E095): Opus-Plan über alle gewählten Vorschläge (Fragetypen V1–V11, Ziehung ohne V10, Lernstand V1–V8, Wissenspunkte V1–V7 mit V3 automatisch), Überschneidungen Deck-Anteil/Herkunft/späte Wiederholung zusammenführen, vorher Ziehung V5 neu messen und Live-Prüfungen B8/B12 + Kartenhilfen nachholen; Prüfungsdatum 24.02.2027 bestätigen lassen",
+   "titel": "A130 Bau Bewertung (Plan docs/plaene/PLAN_BEWERTUNG.md, E096): Welle 1 fertig auf Zweigen – übernehmen per cherry-pick -n in Reihenfolge E, C, A (+23 Folge-Rote: Auftrag A2 Testanpassung + Umstellungs-Anzeige), B; dritte Stufe entschieden: keine (E096 Nr. 14); Welle 2 läuft (Leitung 26: D Opus, F Opus, G Sonnet als Worktree-Sitzungen, Übernahme als Patch nach _to_delete/helfer/a130_*.patch)",
    "status": "offen",
    "wer": "chat",
-   "beleg": "BUILD_LOG 396, E095"
+   "beleg": "BUILD_LOG 397, E096"
   },
   {
    "id": "A129",
@@ -288,9 +288,10 @@
   {
    "id": "A67",
    "titel": "A67 Kurs-Verweise anklickbar: Entscheide V1–V9 da (E094, 09.12.: Dialog + Kurs-Bereich, eigener Parser, Ziel X.Y, Schienen-Eintrag, Rückfrage, Kursdateien lösen Release aus) – Bau nach docs/plaene/PLAN_VERWEISE.md: T1–T3 parallel, T4 danach; Bump danach erfragen",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 396, E094"
+   "beleg": "BUILD_LOG 396, E094",
+   "erledigt": "BUILD_LOG 397: v2.14.29"
   },
   {
    "id": "A68",

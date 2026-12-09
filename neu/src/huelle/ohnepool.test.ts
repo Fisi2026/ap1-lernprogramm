@@ -9,7 +9,7 @@ import { OHNE_POOL } from "@/App";
 const SRC = path.resolve(__dirname, "..");
 const SCHIRM: Record<string, string> = {
   stat: "schirme/Statistik.tsx", gen: "schirme/RechenGenerator.tsx", gantt: "schirme/Gantt.tsx",
-  netzplan: "schirme/Netzplan.tsx", spickzettel: "schirme/Spickzettel.tsx",
+  netzplan: "schirme/Netzplan.tsx", spickzettel: "schirme/Spickzettel.tsx", kurs: "schirme/Kurs.tsx",
 };
 const POOL = [path.join(SRC, "daten/laden.ts"), path.join(SRC, "daten/pooldaten.ts"), path.join(SRC, "daten/faelle.ts")];
 

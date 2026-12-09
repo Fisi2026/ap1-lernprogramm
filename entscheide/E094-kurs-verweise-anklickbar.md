@@ -1,5 +1,5 @@
 # E094 – Kurs-Verweise anklickbar (A67): Plan und Nutzer-Entscheide V1–V9
-**Status:** angenommen (09.12.2026, Nutzer, AskUserQuestion im Orchestrator, Konto gmail) · **Quelle:** BUILD_LOG 396, `docs/plaene/PLAN_VERWEISE.md` Abschnitt V
+**Status:** umgesetzt (v2.14.29, BUILD_LOG 397) · angenommen (09.12.2026, Nutzer, AskUserQuestion im Orchestrator, Konto gmail) · **Quelle:** BUILD_LOG 396, `docs/plaene/PLAN_VERWEISE.md` Abschnitt V
 
 ## Kontext
 Der Plan `docs/plaene/PLAN_VERWEISE.md` (BUILD_LOG 395) stellte die Fragen V1–V9. Heute ist der Kursverweis auf der Kartenrückseite nur Text

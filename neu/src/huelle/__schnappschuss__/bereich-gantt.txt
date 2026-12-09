@@ -11,6 +11,7 @@ navigation "Bereiche"
   button "Gantt" [current=page]
   button "Glossar"
   button "Spickzettel"
+  button "Kurs"
   button "Statistik"
   button "Einstellungen"
 main

@@ -1,0 +1,121 @@
+navigation "Bereiche"
+  button "Startseite"
+  button "Üben"
+  button "Klausurvorbereitung"
+  button "Tagesserie"
+  button "Fehler-Deck"
+  button "Markierte Fragen"
+  button "Prüfungssimulation"
+  button "Rechen-Generator"
+  button "Netzplan"
+  button "Gantt"
+  button "Glossar"
+  button "Spickzettel"
+  button "Kurs" [current=page]
+  button "Statistik"
+  button "Einstellungen"
+main
+  banner
+    heading "Kurs" [Ebene 1]
+  button "Zurück"
+  navigation "Module"
+    heading "Modul 01 – Modul 01 – Projektmanagement und Arbeitsorganisation" [Ebene 2]
+    list
+      listitem
+        button "1.1 Merkmale und Methoden des Projektmanagements"
+      listitem
+        button "1.2 Machbarkeit und Wirtschaftlichkeit von Projekten beurteilen"
+      listitem
+        button "1.3 Arbeitsaufgaben im Rahmen von Geschäfts- und Leistungsprozessen p…"
+    heading "Modul 02 – Modul 02 – Kundenberatung, Kommunikation, Marketing" [Ebene 2]
+    list
+      listitem
+        button "2.1 Marktsituationen bewerten können"
+      listitem
+        button "2.2 Zielgruppengerechte Bedarfsanalyse durchführen können"
+      listitem
+        button "2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen …"
+      listitem
+        button "2.4 Informationen aufbereiten und präsentieren sowie Quellen auswerte…"
+      listitem
+        button "2.5 Marketingaktivitäten unterstützen können"
+    heading "Modul 03 – Modul 03 – IT-Systeme, Hardware, Wirtschaftlichkeit" [Ebene 2]
+    list
+      listitem
+        button "3.1 Marktgängige IT-Systeme kennen, unterscheiden und beurteilen"
+      listitem
+        button "3.2 Typische IT-Systeme und Einsatzbereiche identifizieren"
+      listitem
+        button "3.3 Leistungsfähigkeit und Energieeffizienz bestimmen und analysieren"
+      listitem
+        button "3.4 Wirtschaftlichkeit von IT-Systemen beurteilen"
+    heading "Modul 04 – Modul 04 – IT-Lösungen, Software, Programmierung" [Ebene 2]
+    list
+      listitem
+        button "4.1 IT-Systeme konzeptionieren, konfigurieren, testen und dokumentier…"
+      listitem
+        button "4.2 Bedarfsgerechte Hardware-Auswahl"
+      listitem
+        button "4.3 Bedarfsgerechte Software-Auswahl"
+      listitem
+        button "4.4 Urheberrecht und Lizenzmodelle"
+      listitem
+        button "4.5 Installation, Konfiguration und Netzwerk"
+      listitem
+        button "4.6 Programmiersprachen kennen und einordnen"
+      listitem
+        button "4.7 Programmierwerkzeuge und UML"
+      listitem
+        button "4.8 Grundlagen relationaler Datenbanken"
+    heading "Modul 05 – Modul 05 – Qualitätssicherung" [Ebene 2]
+    list
+      listitem
+        button "5.1 Fachbegriffe zu Qualitätsmanagementsystemen"
+      listitem
+        button "5.2 QM-Maßnahmen planen und anwenden"
+    heading "Modul 06 – Modul 06 – IT-Sicherheit und Datenschutz" [Ebene 2]
+    list
+      listitem
+        button "6.1 Regelungen zur IT-Sicherheit auf Grundschutzniveau im eigenen Arb…"
+      listitem
+        button "6.2 Schutzbedarfsanalyse im eigenen Arbeitsbereich nach BSI IT-Grunds…"
+      listitem
+        button "6.3 Modellierung eines arbeitsplatzbezogenen Sicherheitskonzeptes nac…"
+      listitem
+        button "6.4 Umsetzung des arbeitsplatzbezogenen Sicherheitskonzeptes unterstü…"
+    heading "Modul 07 – Modul 07 – Leistungserbringung und Auftragsabschluss" [Ebene 2]
+    list
+      listitem
+        button "7.1 Vertragsarten, Vertragsbestandteile und Vertragsstörungen kennen …"
+      listitem
+        button "7.2 Zielsetzungen des Unternehmens dem Leitbild entnehmen können"
+      listitem
+        button "7.3 Umsetzungsvarianten der Leistungserbringung kennen"
+      listitem
+        button "7.4 Leistungserbringung gemäß der Aufbauorganisation des eigenen Unte…"
+      listitem
+        button "7.5 Veränderungsprozesse begleiten und unterstützen"
+      listitem
+        button "7.6 Leistungsübergabe und Einweisungen planen und dokumentieren"
+      listitem
+        button "7.7 Leistungserbringung bewerten und dokumentieren können"
+    heading "Modul 08 – Modul 08 – Wirtschafts- und Sozialkunde" [Ebene 2]
+    list
+      listitem
+        button "8.1 Berufsausbildung im dualen System und Ausbildungsvertrag"
+      listitem
+        button "8.2 Rechte und Pflichten im Ausbildungsverhältnis"
+      listitem
+        button "8.3 Arbeitsschutz, Arbeitszeit und Urlaub"
+      listitem
+        button "8.4 Beendigung und Kündigung"
+      listitem
+        button "8.5 Mitbestimmung: Betriebsrat und Jugend- und Auszubildendenvertretu…"
+      listitem
+        button "8.6 Tarifrecht"
+      listitem
+        button "8.7 Kaufmann, Firma und Handelsregister"
+      listitem
+        button "8.8 Rechtsformen"
+      listitem
+        button "8.9 Führung, Organisation und Vertragsanbahnung"
