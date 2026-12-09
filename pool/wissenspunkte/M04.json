@@ -1,0 +1,201 @@
+{
+  "modul": "M04",
+  "stand": "2026-12-08",
+  "punkte": [
+    {
+      "id": "M04-dhcp-ablauf",
+      "titel": "DHCP-Ablauf: Discover, Offer, Request, Acknowledge",
+      "inhalt": "Der DHCP-Ablauf (DORA) in vier Schritten: Discover (Broadcast des Clients an 255.255.255.255), Offer (Angebot mit IP-Adresse, Gateway, DNS), Request (Client fordert die Adresse an), Acknowledge (Server bestätigt); DHCP läuft über UDP, Server-Port 67 und Client-Port 68. DHCP ist ein Anwendungsprotokoll (OSI-Schicht 7)."
+    },
+    {
+      "id": "M04-dhcp-lease",
+      "titel": "DHCP-Lease: Laufzeit und Erneuerung",
+      "inhalt": "Die Lease ist die Gültigkeitsdauer einer vergebenen Adresse: Der Client erneuert bei 50 % (T1) per Unicast beim eigenen Server, bei 87,5 % (T2) per Broadcast an jeden Server und beginnt nach Ablauf neu (bei 8 h Lease: T1 nach 4 h, T2 nach 7 h)."
+    },
+    {
+      "id": "M04-dhcp-stoerung",
+      "titel": "DHCP-Störungen am Client erkennen und eingrenzen",
+      "inhalt": "Fehlersuche am Client: ipconfig /all zeigt DHCP-Server und Lease, /release gibt die Lease frei, /renew fordert eine neue an; bleibt 169.254.x.x (APIPA) stehen, liegt der Fehler auf dem Weg zum Server oder am Server, ein fremder Eintrag bei „DHCP-Server“ deutet auf einen Rogue-DHCP (Schutz: DHCP-Snooping mit trusted Ports)."
+    },
+    {
+      "id": "M04-dhcp-relay",
+      "titel": "DHCP-Relay über VLAN-Grenzen",
+      "inhalt": "Broadcasts enden an der Router- bzw. VLAN-Grenze; steht der Server in einem anderen VLAN, nimmt die Gateway-Schnittstelle als Relay-Agent (ip helper-address) den Discover an, schickt ihn per Unicast an den Server und trägt ihre Adresse als giaddr ein, woran der Server den passenden Bereich wählt."
+    },
+    {
+      "id": "M04-dhcp-ausfallsicherheit",
+      "titel": "DHCP-Ausfallsicherheit: Split-Scope und Failover",
+      "inhalt": "Fällt der einzige Server aus, trifft es neue Geräte sofort, laufende erst am Ende ihrer Lease; Abhilfe sind Split-Scope 80/20 (zwei Server, getrennte Teilbereiche, kein Abgleich) oder Failover (Lastenausgleich mit beiden aktiv bzw. Hot-Standby, Leases werden synchronisiert)."
+    },
+    {
+      "id": "M04-dhcp-bereich",
+      "titel": "DHCP-Bereich, Ausschluss, Reservierung, Optionen",
+      "inhalt": "Der Bereich (Scope) ist der Adresspool je Netz; ein Ausschluss nimmt Adressen statisch betriebener Geräte aus der Vergabe, eine Reservierung bindet eine feste Adresse an eine MAC-Adresse (z. B. Drucker); Optionen verteilen Router (003), DNS-Server (006), Domänenname (015) und Lease-Zeit (051)."
+    },
+    {
+      "id": "M04-dns",
+      "titel": "DNS-Zonendatei: Eintragstypen und Regeln",
+      "inhalt": "In der Zonendatei bildet A einen Namen auf eine IPv4-Adresse ab, AAAA auf eine IPv6-Adresse, CNAME auf einen anderen Namen (Alias), MX nennt den Mailserver der Zone; ein Name darf nicht gleichzeitig A- und CNAME-Eintrag haben. DNS löst Namen in IP-Adressen auf (Port 53)."
+    },
+    {
+      "id": "M04-er-kardinalitaet",
+      "titel": "ER-Modell: Kardinalitäten 1:1, 1:n, m:n",
+      "inhalt": "Die Kardinalität gibt an, wie viele Elemente einer Entität sich auf eine andere beziehen (1:1 Person–Ausweis, 1:n Kunde–Bestellung, m:n Schüler–Kurs); eine m:n-Beziehung wird über eine Zwischentabelle mit zwei Fremdschlüsseln in zwei 1:n-Beziehungen aufgelöst."
+    },
+    {
+      "id": "M04-er-grundbegriffe",
+      "titel": "ER-Modell: Entität, Attribut, Beziehung",
+      "inhalt": "Eine Entität (Rechteck) ist ein Ding oder Begriff wie Kunde, ein Attribut (Oval) eine Eigenschaft wie Name, eine Beziehung (Raute) die Verbindung zwischen Entitäten wie „Kunde kauft Produkt“; die Mengenangabe der Beziehung ist die Kardinalität. Der Primärschlüssel identifiziert jeden Datensatz eindeutig und darf nicht leer sein; ein Fremdschlüssel verweist auf den Primärschlüssel einer anderen Tabelle."
+    },
+    {
+      "id": "M04-gui-ergonomie",
+      "titel": "Dialoggestaltung nach ISO 9241-110",
+      "inhalt": "Sieben Grundsätze machen eine Oberfläche gebrauchstauglich: Aufgabenangemessenheit, Selbstbeschreibungsfähigkeit, Erwartungskonformität, Steuerbarkeit, Fehlertoleranz, Individualisierbarkeit, Lernförderlichkeit; eine Meldung ohne Ursache und Lösungsweg verletzt die Selbstbeschreibungsfähigkeit, in erster Linie die Selbstbeschreibungsfähigkeit."
+    },
+    {
+      "id": "M04-ipv4-aufbau",
+      "titel": "IPv4-Adresse: Netz- und Hostanteil, Maske, Klassen",
+      "inhalt": "Eine IPv4-Adresse ist 32 Bit lang (vier Oktette) und besteht aus Netzanteil und Hostanteil, die Grenze legen Subnetzmaske bzw. CIDR-Präfix (z. B. /24) fest; Klasse A 1–126 (/8), B 128–191 (/16), C 192–223 (/24), 127.0.0.0/8 ist Loopback."
+    },
+    {
+      "id": "M04-ipv4-privat",
+      "titel": "Private IPv4-Bereiche (RFC 1918) und APIPA",
+      "inhalt": "10.0.0.0/8, 172.16.0.0/12 und 192.168.0.0/16 sind private, im Internet nicht routbare Bereiche (Zugang über NAT); 169.254.0.0/16 (APIPA) vergibt sich ein Client selbst, wenn kein DHCP-Server antwortet, und ist ein Befund, keine funktionierende Konfiguration."
+    },
+    {
+      "id": "M04-ipv6",
+      "titel": "IPv6: Adressaufbau, Link-Local, SLAAC, DHCPv6",
+      "inhalt": "Eine IPv6-Adresse hat 128 Bit in acht Hexadezimalgruppen (:: nur einmal), fe80::/10 ist Link-Local, /64 der Regelfall mit der Interface-ID in den unteren 64 Bit; bei SLAAC nennt der Router per Router Advertisement das Präfix und der Client bildet die Interface-ID selbst, stateful DHCPv6 (UDP 546/547, Multicast) vergibt und verwaltet Adressen."
+    },
+    {
+      "id": "M04-subnetz-bilden",
+      "titel": "Subnetze bilden: Präfix, Maske, Anzahl planen",
+      "inhalt": "Ein Netz wird durch geliehene Bits geteilt (2^n ≥ Subnetze, neues Präfix = altes + n, nutzbare Hosts 2^(32 − Präfix) − 2) oder nach Hostbedarf geplant (mindestens 100 Hosts: /25); gefragt sind Präfix, Maske, Blockgröße oder Subnetzzahl, nicht die Zuordnung einzelner Adressen."
+    },
+    {
+      "id": "M04-subnetz-zuordnen",
+      "titel": "Subnetz zuordnen: Netz-, Broadcast- und Hostadresse",
+      "inhalt": "Zu einer gegebenen Adresse mit Präfix wird bestimmt, in welches Subnetz der Host gehört (Blockgröße, abwärts runden) und wie Netzadresse, erste und letzte Host-Adresse sowie Broadcastadresse lauten (erste Host-Adresse = Netzadresse + 1); die Planung des Präfixes gehört nicht dazu."
+    },
+    {
+      "id": "M04-lizenzmodelle",
+      "titel": "Lizenzmodelle: EULA, OEM, Volumen, Abo, Pay-per-Use",
+      "inhalt": "Einzelplatz-, Volumen-, OEM-Lizenz (an Hardware gebunden), Subskription (feste Gebühr je Nutzer, z. B. Microsoft 365) und Pay-per-Use (Abrechnung nach tatsächlicher Nutzung) unterscheiden sich in Preis, Übertragbarkeit und Abrechnung; das Urheberrecht entsteht automatisch, übertragen werden nur Nutzungsrechte."
+    },
+    {
+      "id": "M04-gpl-open-source",
+      "titel": "GPL, Copyleft und Open Source",
+      "inhalt": "Die GPL ist eine Copyleft-Lizenz: Wer eine geänderte Fassung weitergibt, muss deren Quellcode unter der GPL offenlegen, reine interne Nutzung oder Anpassung löst keine Pflicht aus; GPL heißt nicht kostenlos (Verkauf erlaubt), Open Source heißt quelloffen; die Apache License ist permissiv, MPL und LGPL haben ein abgeschwächtes Copyleft."
+    },
+    {
+      "id": "M04-ki-software",
+      "titel": "KI-Software auswählen: Datenschutz, Betrieb, Kontrolle",
+      "inhalt": "Neben Bedarf, Kosten und Schnittstellen zählen bei KI-Software Datenschutz (DSGVO, Auftragsverarbeitungsvertrag, Verarbeitung möglichst in der EU), Vertraulichkeit (Trainingsnutzung der Eingaben), Betriebsart Cloud oder lokal, die Prüfung der Ergebnisse durch Menschen wegen Halluzinationen und die Nutzungsrechte."
+    },
+    {
+      "id": "M04-wlan-wpa",
+      "titel": "WLAN-Absicherung: WPA2/WPA3 PSK und Enterprise",
+      "inhalt": "PSK nutzt ein gemeinsames Passwort (für kleine Büros); Enterprise (802.1X/RADIUS) authentifiziert je Benutzer zentral, ein Ausgeschiedener wird durch Sperren seines Kontos ausgesperrt; RADIUS leistet Authentifizierung, Autorisierung und Accounting (AAA)."
+    },
+    {
+      "id": "M04-vpn",
+      "titel": "VPN: Tunnel, End-to-Site, Site-to-Site, Zero-Trust",
+      "inhalt": "Ein VPN verbindet über einen verschlüsselten, gekapselten Tunnel, dessen Enden sich vorher authentifizieren, sodass der Client sich wie im internen Netz verhält; End-to-Site koppelt ein Gerät (VPN-Client), Site-to-Site zwei Netze (Tunnel an den Routern); Zero-Trust prüft jeden Zugriff erneut statt dem Perimeter zu vertrauen. IPsec verschlüsselt typischerweise mit AES, der Schlüsselaustausch läuft über Diffie-Hellman."
+    },
+    {
+      "id": "M04-fernzugriff-rdp",
+      "titel": "Fernzugriff mit RDP und SSH",
+      "inhalt": "RDP (Port 3389) überträgt den Windows-Desktop; Windows Home kann nicht Ziel sein (Pro, Enterprise, Education und Server schon), berechtigte Konten gehören in die Gruppe Remotedesktopbenutzer, NLA bleibt eingeschaltet und Port 3389 wird nie direkt ins Internet freigegeben (nur über VPN oder RD-Gateway); SSH (Port 22) ist der verschlüsselte Zugriff auf die Kommandozeile."
+    },
+    {
+      "id": "M04-lasten-pflichtenheft",
+      "titel": "Lastenheft vs. Pflichtenheft: Ersteller, WAS und WIE",
+      "inhalt": "Das Lastenheft schreibt der Auftraggeber (WAS wird gefordert, Anforderungsspezifikation, Orientierungsvorgabe), das Pflichtenheft der Auftragnehmer (WIE wird umgesetzt, Lösungsspezifikation mit Architektur, Terminen und Kosten, nach der Freigabe verbindlicher Vertragsbestandteil); Reihenfolge: Bedarfsanalyse, Lastenheft, Pflichtenheft, Umsetzung."
+    },
+    {
+      "id": "M04-anforderungen",
+      "titel": "Anforderungen: Muss, Kann, Abgrenzung, funktional",
+      "inhalt": "Musskriterien sind unverzichtbar, Kannkriterien wünschenswert und verhandelbar, Abgrenzungskriterien benennen, was ausdrücklich nicht zum Auftrag gehört; funktionale Anforderungen beschreiben, WAS das System tut, nichtfunktionale, WIE GUT es das tut (messbar, z. B. Antwortzeit, Verfügbarkeit)."
+    },
+    {
+      "id": "M04-abnahme-aenderung",
+      "titel": "Freigabe, Angebotsprüfung, Abnahme und Änderungsantrag",
+      "inhalt": "Mit der Freigabe durch den Auftraggeber wird das Pflichtenheft verbindlich, spätere Änderungen laufen über einen Änderungsantrag; ein fehlendes Musskriterium schließt einen Anbieter aus und macht ein System nicht abnahmefähig, bei Kürzungen entfallen zuerst Kannkriterien, ein Kannkriterium ohne Zusage und ein Abgrenzungskriterium sind kein Mangel."
+    },
+    {
+      "id": "M04-netzbefehle",
+      "titel": "Netzwerk-Befehle und ihr Zweck (ipconfig, ping, nslookup)",
+      "inhalt": "Zuordnung Befehl zu Zweck: IP-Konfiguration (ipconfig /all, ip addr), Erreichbarkeit (ping), Weg (tracert, traceroute), DNS-Abfrage (nslookup, dig), Verbindungen und Ports (netstat -an, ss), Routing- und ARP-Tabelle, MAC-Adressen (getmac), DNS-Zwischenspeicher leeren (ipconfig /flushdns); nicht die Reihenfolge der Fehlersuche."
+    },
+    {
+      "id": "M04-fehlersuche-vorgehen",
+      "titel": "Strukturierte Fehlersuche: Reihenfolge und Eingrenzen",
+      "inhalt": "Erst eingrenzen (was, seit wann, ein Arbeitsplatz oder alle), dann von unten nach oben prüfen (Kabel, IP-Adresse, Gateway, Namensauflösung, Anwendung), je Schritt nur eine Änderung und das Ergebnis dokumentieren; sporadische Fehler brauchen Beobachtung über die Zeit (Dauer-Ping, Logfiles, Last)."
+    },
+    {
+      "id": "M04-linux-shell",
+      "titel": "Linux-Shell: Dateien, Prozesse, Rechte, Alias",
+      "inhalt": "Linux-Befehle wie ls, mkdir, cp, rm, chmod, ps aux, kill (erzwungen kill -9), whoami und uname -a; ein Alias (alias ll='ls -l') ist ein Kurzname nur für die laufende Sitzung, dauerhaft wird er erst durch einen Eintrag in ~/.bashrc, unalias entfernt ihn; unter Windows übernimmt doskey diese Rolle."
+    },
+    {
+      "id": "M04-windows-system",
+      "titel": "Windows-Systembefehle in der Eingabeaufforderung",
+      "inhalt": "Systeminformationen und Prozesse unter Windows ermitteln (systeminfo, tasklist, taskkill) sowie bei Systemproblemen Systemdateien prüfen, den Datenträger kontrollieren und Gruppenrichtlinien neu laden. Befehle: systeminfo (Systemdaten, Hotfixes), tasklist (Prozesse mit PID), taskkill /pid <n> /f (Prozess erzwungen beenden), sfc /scannow (Systemdateien prüfen und reparieren), chkdsk c: /f (Datenträger prüfen und Fehler beheben), gpupdate /force (Gruppenrichtlinien sofort neu laden); getmac zeigt die MAC-Adressen."
+    },
+    {
+      "id": "M04-betriebssystem",
+      "titel": "Betriebssystem: Hauptaufgaben und Installation",
+      "inhalt": "Die vier Hauptaufgaben sind Prozess-, Speicher-, Datei- und Geräteverwaltung (CPU, RAM, Festplatte, Peripherie), Benutzeroberfläche, Virenschutz und Netzwerkdienste sind Programme auf dem Betriebssystem; bei der Installation wird zuerst partitioniert, dann formatiert (NTFS, ext4, FAT32), dann das Betriebssystem installiert."
+    },
+    {
+      "id": "M04-sprachen",
+      "titel": "Compiler, Interpreter, Skriptsprachen, OOP",
+      "inhalt": "Ein Compiler übersetzt den Quellcode einmalig in Maschinencode (schnell, plattformabhängig), ein Interpreter führt ihn zeilenweise aus (plattformunabhängig), JIT kombiniert beides; Skriptsprachen (Bash, PowerShell, Python) automatisieren; prozedural fragt nach dem Ablauf (HOW), objektorientiert nach den Objekten (WHAT)."
+    },
+    {
+      "id": "M04-entwicklungswerkzeuge",
+      "titel": "Entwicklungswerkzeuge: IDE, Linker, Bibliothek, Framework",
+      "inhalt": "Eine IDE (Integrierte Entwicklungsumgebung) bündelt die Werkzeuge der Programmerstellung; der Linker fügt die übersetzten Teile und Bibliotheken zu einer ausführbaren Datei zusammen (fehlt er, entsteht trotz fehlerfreiem Compiler keine); eine Bibliothek ist eine Sammlung von Funktionen (numpy), ein Framework ein strukturierter Rahmen für Anwendungen (Django). Der Debugger hält das Programm an Breakpoints an und zeigt Variablenwerte."
+    },
+    {
+      "id": "M04-kontrollstrukturen",
+      "titel": "Kontrollstrukturen: Verzweigung und Schleifen",
+      "inhalt": "Die Verzweigung (if/else, switch) wählt einen Pfad; bei den Schleifen ist for eine Zählschleife mit bekannter Durchlaufzahl, while kopfgesteuert (Prüfung vor dem Durchlauf), do-while fußgesteuert (läuft mindestens einmal); im Pseudocode FÜR … TUN, SOLANGE und WIEDERHOLE … BIS. switch vergleicht nur auf feste Einzelwerte, Wertebereiche prüft eine if-else-if-Kette; eine Schleife endet nur, wenn ihr Rumpf die Bedingung verändert."
+    },
+    {
+      "id": "M04-unterprogramme",
+      "titel": "Prozedur vs. Funktion (Rückgabewert)",
+      "inhalt": "Eine Funktion liefert genau einen Wert zurück (return bzw. RÜCKGABE), eine Prozedur führt nur Anweisungen aus und gibt keinen Wert zurück (void); beide dürfen Parameter erhalten, der Unterschied liegt allein im Rückgabewert."
+    },
+    {
+      "id": "M04-programmfehler",
+      "titel": "Programmfehler: Syntax- und Logikfehler, Debugging",
+      "inhalt": "Formale Fehler (Syntaxfehler) erkennt Compiler oder Interpreter, Logikfehler liefern trotz fehlerfreiem Lauf falsche Ergebnisse; Gegenmittel sind sprechende Bezeichner, Grenzfälle testen, Eingaben prüfen, Testfälle mit festem Soll sowie Debugger, Breakpoints und Ausgaben. Typische Logikfehler: Off-by-one (< statt <=), = statt == in C, Variable vor der Initialisierung benutzt, Array-Index beginnt bei 0, Division durch 0 bei leerer Liste."
+    },
+    {
+      "id": "M04-schreibtischtest",
+      "titel": "Schreibtischtest: Variablenwerte schrittweise verfolgen",
+      "inhalt": "Beim Schreibtischtest wird ein Algorithmus oder Pseudocode mit festen Eingabewerten von Hand durchgespielt und in einer Tabelle Zeile für Zeile festgehalten, welche Werte Variablen und Ausgaben annehmen (meist an einer Zählschleife), um das Ergebnis und Logikfehler zu finden."
+    },
+    {
+      "id": "M04-datentypen",
+      "titel": "Datentypen: int, float, boolean, char, string",
+      "inhalt": "int speichert Ganzzahlen, float/double Dezimalzahlen, boolean die Werte true und false, char ein einzelnes Zeichen und string Text beliebiger Länge; der Datentyp richtet sich nach dem Wert, der gespeichert werden soll."
+    },
+    {
+      "id": "M04-pap",
+      "titel": "Programmablaufplan (PAP) nach DIN 66001: Symbole",
+      "inhalt": "Oval bzw. abgerundetes Rechteck = Start/Ende (Grenzstelle), Parallelogramm = Eingabe/Ausgabe, Rechteck = Anweisung (Operation), Raute = Verzweigung mit den Ausgängen „ja“ und „nein“; der PAP zeigt den Ablauf mit Pfeilen, das Struktogramm schachtelt Kästen."
+    },
+    {
+      "id": "M04-uml-klassendiagramm",
+      "titel": "UML-Klassendiagramm: Sichtbarkeit und Beziehungen",
+      "inhalt": "Attribute und Methoden tragen eine Sichtbarkeit (+ public, - private, # protected, ~ package); Beziehungen sind Vererbung (leere Pfeilspitze), Assoziation mit Multiplizität, Komposition (volle Raute) und Aggregation (leere Raute); abstrakte Klasse und Schnittstelle (gestrichelte Linie bei Implementierung) sind Sonderfälle. Eine Klasse hat drei Bereiche (Name, Attribute, Methoden), Notation name : Typ, Multiplizitäten wie 1, 0..1, 0..*, 1..*."
+    },
+    {
+      "id": "M04-uml-diagrammarten",
+      "titel": "UML-Diagrammarten: Use-Case und Aktivitätsdiagramm",
+      "inhalt": "Das Use-Case-Diagramm zeigt Akteure und Anwendungsfälle (include = wird immer mit ausgeführt, extend = optional), das Aktivitätsdiagramm Abläufe mit Start- und Endknoten, Aktionen, Entscheidungsrauten und parallelen Balken. Das Klassendiagramm zeigt die statische Struktur, das Sequenzdiagramm den zeitlichen Nachrichtenaustausch zwischen Objekten."
+    }
+  ]
+}

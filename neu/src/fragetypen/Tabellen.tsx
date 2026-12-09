@@ -136,7 +136,7 @@ export function Kreuztabelle({ frage, antwort, aufAntwort, gesperrt }: EingabePr
             <TableHead />
             {spalten.map((s, i) => (
               // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
-              <TableHead key={i} scope="col" className={cn(KOPF, "text-center")}>{s}</TableHead>
+              <TableHead key={i} scope="col" className={cn(KOPF, "text-center max-lg:px-1 max-lg:text-[11px]")}>{s}</TableHead>
             ))}
           </TableRow>
         </TableHeader>
@@ -144,7 +144,7 @@ export function Kreuztabelle({ frage, antwort, aufAntwort, gesperrt }: EingabePr
             {zeilen.map((z, r) => (
               // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
               <TableRow key={r}>
-                <TableHead scope="row" className="h-auto max-w-[26rem] py-2 pr-3 text-left text-[0.8125rem] leading-snug font-normal whitespace-normal">
+                <TableHead scope="row" className="h-auto max-w-[26rem] py-2 pr-3 text-left text-[0.8125rem] max-lg:pr-2 max-lg:pl-1 max-lg:text-xs leading-snug font-normal whitespace-normal">
                   {z}
                 </TableHead>
                 {spalten.map((s, c) => {
@@ -152,7 +152,7 @@ export function Kreuztabelle({ frage, antwort, aufAntwort, gesperrt }: EingabePr
                   const richtig = loesung[r]?.[c] === true;
                   return (
                     // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
-                    <TableCell key={c} className="p-1 text-center">
+                    <TableCell key={c} className="p-1 text-center max-lg:p-0.5">
                       <Checkbox
                         checked={an}
                         aria-label={`${z} — ${s}`}

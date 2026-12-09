@@ -105,7 +105,11 @@
     ],
     "erklaerungKurz": "Docking-Stationen verbinden Laptops oder Thin Clients mit Peripherie (Monitor, Tastatur, Drucker, Netzwerk) und sind in modernen Büros Standard.",
     "erklaerungLang": "Bei der Ausstattung von Facharbeitsplätzen ist die Docking-Station eine Standardkomponente. Sie ermöglicht es, einen Laptop oder Thin Client schnell an mehrere Peripheriegeräte anzuschließen: externen Monitor (HDMI/DisplayPort), Tastatur, Maus, Drucker, und vor allem auch Netzwerkanbindung (RJ45). Dies verbessert Ergonomie und Produktivität. File-Server lokal zu installieren ist unwirtschaftlich und nicht skalierbar. Router gehören zur zentralen Infrastruktur. USV ist ein Schutzmaßnahme für kritische Serversysteme, nicht für einzelne Arbeitsplätze.",
-    "verweis": "Modul 03, Abschnitt 3.1 Netzwerk- und Arbeitsplatz-Ausstattung"
+    "verweis": "Modul 03, Abschnitt 3.1 Netzwerk- und Arbeitsplatz-Ausstattung",
+    "wissenspunkt": {
+      "id": "M03-arbeitsplatz-ausstattung",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-747",
@@ -152,7 +156,11 @@
     ],
     "erklaerungKurz": "USV puffert Stromausfälle; HE = 44,45 mm ist der Standard (IEC 60297); Klimatisierung ist essentiell für Rechenzentren.",
     "erklaerungLang": "Im professionellen Serverraum-Betrieb sind drei Faktoren kritisch: (1) USV (Unterbrechungsfreie Stromversorgung) – ermöglicht einen geordneten Shutdown oder Übergabe auf Backup-Strom bei Stromausfall. Notstromaggregate sind langsamer und für Spitzen nicht geeignet. (2) Die Rack-Höheneinheit (HE, auch \"U\") ist genormt auf 44,45 Millimeter (IEC 60297). Dies ist essentiell für Kompatibilität. (3) Wärmemanagement: Eine leistungsstarke Klimaanlage oder Kühllösung ist obligatorisch, da Server und Switches permanent Wärmeleistung abgeben. Zu wenig Kühlung führt zu Überhitzung, Drosselung und Hardware-Schäden. Ein einfacher Lüfter reicht bei höherem Durchsatz nicht aus.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Serverraum-Ausstattung und Infrastruktur"
+    "verweis": "Modul 03, Abschnitt 3.1 – Serverraum-Ausstattung und Infrastruktur",
+    "wissenspunkt": {
+      "id": "M03-arbeitsplatz-ausstattung",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M06-737",
@@ -397,6 +405,10 @@
         "Anwendungsschicht",
         "Routing"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M03-fehlersuche-schichten",
+      "naehe": "kern"
     }
   },
   {
@@ -444,6 +456,10 @@
         "Backup-Job",
         "korrelieren"
       ]
+    },
+    "wissenspunkt": {
+      "id": "M04-fehlersuche-vorgehen",
+      "naehe": "kern"
     }
   },
   {
@@ -475,7 +491,11 @@
     ],
     "erklaerungKurz": "Klassischer Off-by-One-Fehler: Bei einem Array mit den gültigen Indizes 0–9 (10 Elemente) muss die Schleifenbedingung i < 10 lauten. Mit i <= 10 läuft die Schleife 11-mal und greift im letzten Durchlauf auf den ungültigen Index A[10] zu.",
     "erklaerungLang": "Diese Aufgabe prüft das genaue Nachvollziehen einer kopfgesteuerten SOLANGE-Schleife (Bedingungsprüfung vor jedem Durchlauf). Ein Array mit 10 Elementen hat in den meisten Programmiersprachen die gültigen Indizes 0 bis 9. Die korrekte Abbruchbedingung wäre i < 10 (oder i <= 9). Durch die fehlerhafte Bedingung i <= 10 nimmt i die Werte 0,1,2,...,9,10 an – das sind 11 statt 10 Werte. Im elften Durchlauf (i = 10) wird auf A[10] zugegriffen, was aber außerhalb des gültigen Bereichs liegt und zu einem Laufzeitfehler (z. B. „Index out of range“) oder – je nach Sprache – zu undefiniertem Verhalten führt. Dieser sogenannte Off-by-One-Fehler ist einer der häufigsten Programmierfehler bei Schleifen über Arrays und wird in der AP1-Prüfung gezielt als Transferaufgabe zum genauen Nachvollziehen von Kontrollstrukturen abgefragt.",
-    "verweis": "Modul 04, Abschnitt 4.6: Kontrollstrukturen – Schleifen und typische Laufzeitfehler"
+    "verweis": "Modul 04, Abschnitt 4.6: Kontrollstrukturen – Schleifen und typische Laufzeitfehler",
+    "wissenspunkt": {
+      "id": "M04-programmfehler",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M04-752",
@@ -506,7 +526,11 @@
     ],
     "erklaerungKurz": "Existenzabhängigkeit (Löschen des Ganzen löscht automatisch die Teile) ist das Kennzeichen einer Komposition, nicht einer Aggregation oder einfachen Assoziation. Da jede Position zu GENAU EINEM Auftrag gehört, muss die Multiplizität auf Auftragsseite fest 1 sein: Fertigungsauftrag 1 -- 1..* Auftragsposition.",
     "erklaerungLang": "Die drei UML-Beziehungstypen Assoziation, Aggregation und Komposition unterscheiden sich vor allem in der Existenzabhängigkeit der Teile vom Ganzen. Eine Assoziation ist die schwächste Form ohne besondere Abhängigkeit. Eine Aggregation („kann-aus-Teilen-bestehen“) erlaubt, dass die Teile auch unabhängig vom Ganzen existieren und z. B. einem anderen Ganzen zugeordnet werden können. Eine Komposition („besteht-zwingend-aus-Teilen“) bedeutet dagegen, dass die Teile existenziell an genau ein Ganzes gebunden sind – wird das Ganze gelöscht, werden auch die Teile automatisch mitgelöscht. Im beschriebenen Szenario ist genau das der Fall: Die Auftragsposition hat ohne ihren Fertigungsauftrag keine eigenständige Bedeutung und wird bei dessen Stornierung automatisch entfernt. Die Multiplizität auf Seite des Ganzen (Fertigungsauftrag) muss fest 1 sein, da jede Position zu GENAU EINEM Auftrag gehört; auf Seite der Teile (Auftragsposition) gilt 1..*, da ein Auftrag mindestens eine Position enthalten muss.",
-    "verweis": "Modul 04, Abschnitt 4.7: UML-Klassendiagramm – Assoziation, Aggregation, Komposition"
+    "verweis": "Modul 04, Abschnitt 4.7: UML-Klassendiagramm – Assoziation, Aggregation, Komposition",
+    "wissenspunkt": {
+      "id": "M04-uml-klassendiagramm",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M06-750",
@@ -690,6 +714,10 @@
         "max": 40,
         "schritt": 1
       }
+    },
+    "wissenspunkt": {
+      "id": "M03-energiekosten",
+      "naehe": "kern"
     }
   },
   {
@@ -737,6 +765,10 @@
         "max": 7200,
         "schritt": 300
       }
+    },
+    "wissenspunkt": {
+      "id": "M03-praefixe-rechnen",
+      "naehe": "kern"
     }
   },
   {

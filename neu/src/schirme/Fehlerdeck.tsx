@@ -20,7 +20,7 @@ export function Fehlerdeck({ lernstand, oeffneFrage }: { lernstand: StandHaken; 
   const { stand } = lernstand;
   const d = deckStand(stand, (id) => frageMitId(id), undefined, punktTitel);
   const mitPunkt = [d.faellig, d.ausserhalb, d.spaeter].some((l) => l.some((e) => e.punkt));
-  const gesamt = d.faellig.length + d.ausserhalb.length + d.spaeter.length + d.verwaist.length;
+  const gesamt = d.faellig.length + d.ausserhalb.length + d.spaeter.length + d.spaeterFremd + d.verwaist.length;
 
   if (gesamt === 0) {
     return (
@@ -57,7 +57,12 @@ export function Fehlerdeck({ lernstand, oeffneFrage }: { lernstand: StandHaken; 
                    hinweis="Diese Karten kommen beim Üben nicht: anderer Prüfungsteil (Einstellungen), „Kann ich schon“ oder Klausurvorbereitung." />
       )}
       <Abschnitt titel="Kommt später" eintraege={d.spaeter} raus={d.raus}
-                 oeffne={oeffneFrage} leerText="Nichts liegt auf Wiedervorlage." />
+                 oeffne={oeffneFrage}
+                 leerText={d.spaeterFremd > 0 ? "Nichts Ziehbares liegt auf Wiedervorlage." : "Nichts liegt auf Wiedervorlage."}
+                 {...(d.spaeterFremd > 0 && {
+                   hinweis: `${d.spaeterFremd} weitere ${d.spaeterFremd === 1 ? "Karte liegt" : "Karten liegen"} auf Wiedervorlage, ` +
+                     "kommen beim Üben aber nicht: anderer Prüfungsteil (Einstellungen), „Kann ich schon“ oder Klausurvorbereitung.",
+                 })} />
       {d.verwaist.length > 0 && <Verwaist d={d} lernstand={lernstand} />}
     </div>
   );

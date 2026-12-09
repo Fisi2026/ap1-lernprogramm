@@ -139,7 +139,11 @@
     ],
     "erklaerungKurz": "Beschaffung wird über die TCO entschieden: Anschaffung + Betrieb (Energie, Wartung, Ausfall) über die Nutzungsdauer – nicht nur der Kaufpreis.",
     "erklaerungLang": "Die Kopplung von Hardware-Auswahl und Wirtschaftlichkeit (TCO) verlangt eine Gesamtkostenbetrachtung über die Nutzungsdauer. Ein günstiger Kaufpreis kann durch hohe Energie-, Wartungs- oder Ausfallkosten überkompensiert werden. Die Total Cost of Ownership summiert Anschaffung und alle Betriebs-/Folgekosten. Erst dieser Vergleich zeigt, welches Gerät über z. B. 4–5 Jahre wirtschaftlich ist. Technische Leistung ist nur relevant, soweit sie dem Bedarf entspricht (Nutzwert).",
-    "verweis": "Modul 03, Abschnitt 3.4 – Total Cost of Ownership (TCO)"
+    "verweis": "Modul 03, Abschnitt 3.4 – Total Cost of Ownership (TCO)",
+    "wissenspunkt": {
+      "id": "M03-tco",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-771",
@@ -171,7 +175,11 @@
     ],
     "erklaerungKurz": "TCO_A = 500 + 450 = 950 €; TCO_B = 700 + 125 = 825 €. B ist über 5 Jahre um 125 € günstiger – der höhere Kaufpreis wird durch geringere Energiekosten mehr als ausgeglichen.",
     "erklaerungLang": "Rechenweg: Energie über die Nutzungsdauer = Jahreswert × 5. PC A: 5 × 90 € = 450 €, plus 500 € = 950 €. PC B: 5 × 25 € = 125 €, plus 700 € = 825 €. Differenz 125 € zugunsten B. Dieses Transferbeispiel koppelt Hardware-Kennwerte (Leistungsaufnahme) mit der Wirtschaftlichkeitsrechnung (TCO). Wer nur den Kaufpreis vergleicht, wählt A und zahlt über die Laufzeit drauf. Der häufige Fehler ist, die Energiekosten nur für ein Jahr statt für die volle Nutzungsdauer anzusetzen – dann kommt man auf 590 € und 725 € und entscheidet sich falsch.",
-    "verweis": "Modul 03, Abschnitt 3.4 – Total Cost of Ownership (TCO)"
+    "verweis": "Modul 03, Abschnitt 3.4 – Total Cost of Ownership (TCO)",
+    "wissenspunkt": {
+      "id": "M03-tco",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-772",
@@ -209,7 +217,11 @@
     ],
     "erklaerungKurz": "Zur TCO zählen Anschaffung, Energie, Wartung/Support/Ausfall und Entsorgung – also alle Kosten über den Lebenszyklus. Marketingkosten des Herstellers fallen beim Betreiber nicht an und gehören nicht dazu.",
     "erklaerungLang": "Die Total Cost of Ownership erfasst sämtliche Kosten eines Betriebsmittels über seinen Lebenszyklus: (1) einmalige Anschaffung inkl. Lizenzen, (2) laufende Energiekosten, (3) Wartung, Support und die Kosten von Ausfällen, (4) Entsorgung/Recycling. Diese Kopplung von Hardwarewahl und Wirtschaftlichkeit erlaubt einen fairen Vergleich zweier Geräte. Marketingkosten des Herstellers fallen beim Betreiber nicht an und verfälschen die Rechnung.",
-    "verweis": "Modul 03, Abschnitt 3.4 – Total Cost of Ownership (TCO): Bestandteile über den Lebenszyklus"
+    "verweis": "Modul 03, Abschnitt 3.4 – Total Cost of Ownership (TCO): Bestandteile über den Lebenszyklus",
+    "wissenspunkt": {
+      "id": "M03-tco",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-773",
@@ -240,7 +252,11 @@
     ],
     "erklaerungKurz": "IP funktioniert, Name nicht ⇒ DNS-Problem. DNS ist ein Dienst der Anwendungsschicht (Schicht 7); nslookup prüft gezielt die Namensauflösung.",
     "erklaerungLang": "Die Symptomkopplung „IP geht, Name geht nicht“ isoliert das Problem eindeutig auf die Namensauflösung (DNS). DNS ist ein Anwendungsschicht-Dienst (Schicht 7 des OSI-Modells). Das passende Diagnosewerkzeug ist nslookup, das einen Domainnamen gegen den DNS-Server auflöst und so zeigt, ob und welche Antwort kommt. ping prüft die Erreichbarkeit auf Schicht 3 (funktioniert hier per IP), format und chkdsk sind Datenträgerbefehle ohne Netzwerkbezug. Diese Aufgabe koppelt das OSI-Schichtmodell mit der praktischen Konsolen-Fehlersuche.",
-    "verweis": "Modul 03, Abschnitt 3.2 – OSI-Schichten (DNS = Schicht 7); Konsolen-Diagnose siehe Modul 04, Abschnitt 4.5"
+    "verweis": "Modul 03, Abschnitt 3.2 – OSI-Schichten (DNS = Schicht 7); Konsolen-Diagnose siehe Modul 04, Abschnitt 4.5",
+    "wissenspunkt": {
+      "id": "M03-fehlersuche-schichten",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-774",
@@ -271,7 +287,11 @@
     ],
     "erklaerungKurz": "169.254.x.x = APIPA: Der Client hat keinen DHCP-Server erreicht und sich selbst konfiguriert. 'ipconfig /renew' fordert eine neue Lease an.",
     "erklaerungLang": "Der Adressbereich 169.254.0.0/16 ist für APIPA (Automatic Private IP Addressing) reserviert. Vergibt ein Windows-Client sich selbst eine solche Adresse, bedeutet das: Es konnte kein DHCP-Server erreicht werden. Der richtige Schritt ist 'ipconfig /renew', um erneut eine Lease anzufordern (nach Prüfung von Kabel/Switch/DHCP-Dienst). Diese Aufgabe koppelt das Wissen über Adressierung/Dienste (DHCP als Anwendungsschicht-Dienst) mit der Konsolen-Fehlersuche. 127.0.0.1 wäre Loopback, eine öffentliche Adresse läge in keinem der privaten Bereiche.",
-    "verweis": "Modul 03, Abschnitt 3.2 – DHCP und APIPA; ipconfig siehe Modul 04, Abschnitt 4.5"
+    "verweis": "Modul 03, Abschnitt 3.2 – DHCP und APIPA; ipconfig siehe Modul 04, Abschnitt 4.5",
+    "wissenspunkt": {
+      "id": "M03-fehlersuche-schichten",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-775",
@@ -309,7 +329,11 @@
     ],
     "erklaerungKurz": "ping (Schicht 3/ICMP), nslookup (DNS/Schicht 7), tracert (Routenverfolgung) und ipconfig (IP-Konfiguration) sind korrekt zugeordnet. ping löst keine MAC-Adressen auf.",
     "erklaerungLang": "Diese Aufgabe koppelt Diagnosewerkzeuge mit dem OSI-Modell: ping nutzt ICMP über IP und prüft die Erreichbarkeit auf Schicht 3. nslookup fragt den DNS-Server ab – DNS ist ein Anwendungsschicht-Dienst. tracert verfolgt die Router-Hops bis zum Ziel und deckt Routing-Probleme auf. ipconfig zeigt die IP-Konfiguration und kann sie per /renew /release erneuern. Falsch ist die Behauptung, ping übersetze Namen in MAC-Adressen: Namensauflösung leistet DNS (Name→IP), die MAC-Auflösung übernimmt ARP auf Schicht 2 – nicht ping.",
-    "verweis": "Modul 03, Abschnitt 3.2 – OSI-Modell; Konsolenwerkzeuge siehe Modul 04, Abschnitt 4.5"
+    "verweis": "Modul 03, Abschnitt 3.2 – OSI-Modell; Konsolenwerkzeuge siehe Modul 04, Abschnitt 4.5",
+    "wissenspunkt": {
+      "id": "M03-fehlersuche-schichten",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M06-770",
