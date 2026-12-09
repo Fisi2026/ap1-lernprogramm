@@ -1,9 +1,9 @@
-/* Werkzeugschiene links. VIERZEHN Bereiche (dreizehn ab dem Tag nach der Klausur, K3-E41): die Startseite oben (seit N22), sechs im nächsten Block
+/* Werkzeugschiene links. FÜNFZEHN Bereiche (A67: dazu „Kurs“) (dreizehn ab dem Tag nach der Klausur, K3-E41): die Startseite oben (seit N22), sechs im nächsten Block
    (seit N21 mit „Tagesserie", seit N28 mit „Klausurvorbereitung"), zwei Bloecke zu je drei, dazu Einstellungen unten (nachgezaehlt 17.09.2026 am Typ `Bereich`).
    Symbole aus lucide-react — gezeichnete SVG in einheitlicher Strichstaerke, keine Emoji. */
 import {
   BookOpenCheck, Layers, Timer, Calculator, Network, GanttChartSquare,
-  BookA, FileText, BarChart3, Settings, Star, CalendarCheck, House, GraduationCap,
+  BookA, FileText, BookOpen, BarChart3, Settings, Star, CalendarCheck, House, GraduationCap,
 } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
@@ -42,6 +42,7 @@ const BLOECKE: Array<Array<{ id: Bereich; name: string; Symbol: typeof BookOpenC
   [
     { id: "glossar", name: "Glossar", Symbol: BookA },
     { id: "spickzettel", name: "Spickzettel", Symbol: FileText },
+    { id: "kurs", name: "Kurs", Symbol: BookOpen },
     { id: "stat", name: "Statistik", Symbol: BarChart3 },
   ],
 ];

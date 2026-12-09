@@ -16,12 +16,12 @@ naechsten Griff. Verbrauch: die `[limits]`-Zeilen des Plugin-Hooks (seit 12.10. 
 
 ## 2. Stand (aus START_PROMPT.md gezogen)
 
-**APP_VERSION 2.14.28 · app-sw ap1-app-2.14.28 · Pool 1513 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
-**LIVE beim Lerner: v2.14.28 · committet auf main: v2.14.28 · PUSH DURCH**
+**APP_VERSION 2.14.29 · app-sw ap1-app-2.14.29 · Pool 1513 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
+**LIVE beim Lerner: v2.14.29 · committet auf main: v2.14.29 · PUSH DURCH**
 
 ## 3. Naechster Griff (letzter BUILD_LOG-Eintrag)
 
-**Damit offen:** Umsetzung Bewertung (E095): Opus-Plan über alle gewählten Vorschläge (Fragetypen V1–V11, Ziehung ohne V10, Lernstand V1–V8, Wissenspunkte V1–V7 mit V3 automatisch), Überschneidungen Deck-Anteil/Herkunft/späte Wiederholung zusammenführen, vorher Ziehung V5 neu messen und Live-Prüfungen B8/B12 + Kartenhilfen nachholen; Prüfungsdatum 24.02.2027 bestätigen lassen · Plugin 1.3.32: Konto web.de installiert (sha1 = Soll, 09.12.); Konto gmail noch 1.3.31 – dort installieren, sha1 pruefen (bash tools/plugin/soll.sh gmail), installiert.txt nachziehen · A67 Kurs-Verweise anklickbar: Entscheide V1–V9 da (E094, 09.12.: Dialog + Kurs-Bereich, eigener Parser, Ziel X.Y, Schienen-Eintrag, Rückfrage, Kursdateien lösen Release aus) – Bau nach docs/plaene/PLAN_VERWEISE.md: T1–T3 parallel, T4 danach; Bump danach erfragen · Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen
+**Damit offen:** A130 Bau Bewertung (Plan docs/plaene/PLAN_BEWERTUNG.md, E096): Welle 1 fertig auf Zweigen – übernehmen per cherry-pick -n in Reihenfolge E, C, A (+23 Folge-Rote: Auftrag A2 Testanpassung + Umstellungs-Anzeige), B; dritte Stufe entschieden: keine (E096 Nr. 14); Welle 2 läuft (Leitung 26: D Opus, F Opus, G Sonnet als Worktree-Sitzungen, Übernahme als Patch nach _to_delete/helfer/a130_*.patch) · Plugin 1.3.32: Konto web.de installiert (sha1 = Soll, 09.12.); Konto gmail noch 1.3.31 – dort installieren, sha1 pruefen (bash tools/plugin/soll.sh gmail), installiert.txt nachziehen · Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen
 
 **Nutzer:** Sitzung „Leitung Cloud: Stand nach BUILD_LOG 378“ von Hand archivieren (Nutzer; Auto-Modus lehnte archive_session ab) · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar)
 

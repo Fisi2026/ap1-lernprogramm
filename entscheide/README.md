@@ -121,3 +121,4 @@ Was sich dadurch aendert, was dafuer in Kauf genommen wird, wo es geprueft wird.
 | E093 | Kurs 08 (WiSo): Plan; WISO_SPICK_M08 geht in Kurs 08 auf; nur Vertiefung + Querverweis; volles Schema; zwei Commits, Patch beim 2. | `E093-kurs08-plan.md` |
 | E094 | A67 Kurs-Verweise anklickbar: Dialog + Kurs-Bereich, eigener Parser, Ziel X.Y, Schienen-Eintrag; hebt 17.09. „Verweis ist Text“ auf; Kursdateien lösen Release aus | `E094-kurs-verweise-anklickbar.md` |
 | E095 | Bewertung Lernersysteme: gewählte Vorschläge je Bericht (Ziehung V10 entfällt, Wissenspunkte V3 automatisch); ändert Austritt 07.12., „je Frage“ 08.12. | `E095-bewertung-lernersysteme.md` |
+| E096 | A130 Bau Bewertung: F1–F13 (Stufen-Quote, Nachprüfungen eigene Zahl, AP1 für alle, Datum 24.02.2027 bestätigt, STAND_VERSION 4, Generator fest 1/4) | `E096-bewertung-bau-fragen.md` |

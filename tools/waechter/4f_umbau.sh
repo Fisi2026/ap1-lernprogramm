@@ -137,11 +137,12 @@ if [ -d neu ]; then
     # N37 U3 (27.09.2026): + 2 daten/schema.deckung.test.ts = 1117 in 85 Dateien.
     # N38 P3 (28.09.2026, BUILD_LOG 89): seit U3 nicht nachgezogen (Neupruefung, P1: 1155 gemessen)
     #   + 3 huelle/faulschirme.test.ts + 2 validierung.gleichheit geteilt (1 -> 3) = 1160 in 89 Dateien.
+    # A67 T4 (09.12.2026, BUILD_LOG 397): gemessen 2409 passed / 2 skipped - Untergrenze nachgezogen (1160 -> 2409).
     elif [ -n "${VITEST_SHARD:-}" ]; then
       # N42: ein Shard faehrt nur einen Teil (Summe + Schwellen prueft `teil tests-merge`) - hier gilt nur: alle Tests des Shards gruen.
       ok "Umbau neu/ Tests Shard $VITEST_SHARD ($NEU_N gruen)"
-    elif [ "$NEU_N" -lt 1160 ]; then
-      melde "Umbau neu/ Tests: nur $NEU_N Tests gefahren (erwartet mindestens 1160) - faehrt der Lauf ins Leere?"
+    elif [ "$NEU_N" -lt 2409 ]; then
+      melde "Umbau neu/ Tests: nur $NEU_N Tests gefahren (erwartet mindestens 2409) - faehrt der Lauf ins Leere?"
     else
       ok "Umbau neu/ Tests ($NEU_N gruen)"
     fi

@@ -25,7 +25,7 @@ import re
 import sys
 from pathlib import Path
 
-from poolzugang import fragen
+from poolzugang import faelle, fragen
 
 BASIS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STRENG = "--streng" in sys.argv
@@ -83,41 +83,52 @@ def trifft(w, text):
 def alle_verweise():
     """Modus --alle: dieselbe Probe ueber JEDEN nummerierten Verweis des Pools, nicht nur ueber
        die heute geaenderten. Findet Bestandsfehler, die der inhaltliche Lauf uebersehen hat."""
-    F = fragen()  # N29 Teil 2 (E40): pool/*.json ueber tools/pool_laden.js
+    # A67 (09.12.2026, PLAN_VERWEISE 2.4 a): auch die Teilaufgaben der Faelle (45 Verweise) – vorher unbewacht.
+    quellen = [(f["id"], f.get("modul", ""), str(f.get("verweis") or "")) for f in fragen()]
+    for fa in faelle():
+        for i, t in enumerate(fa.get("teilaufgaben") or [], 1):
+            quellen.append(("{}/{}".format(fa["id"], i), fa.get("modul", ""), str(t.get("verweis") or "")))
     cache, gesamt, ohne, luecken = {}, 0, [], {}
-    for f in F:
-        v = str(f.get("verweis") or "")
-        ziele = re.findall(r"Abschnitte?\s+(\d\.\d)((?:\s*(?:,|und|bis|/)\s*\d\.\d)*)", v)
-        flach = []
-        for a, b in ziele:
-            flach.append(a); flach += re.findall(r"\d\.\d", b or "")
-        flach = sorted(set(flach))
-        if not flach: continue
+    for fid, eigen, v in quellen:
         # ⚠️ Ein Verweis darf auf ein ANDERES Modul zeigen (M04-026 -> Modul 01, weil
         #    Support-Level in Modul 04 fehlen). Das Zielmodul steht im Text, nicht im Feld.
-        mm = re.search(r"Modul\s+(\d\d)", v)
-        modul = ("M" + mm.group(1)) if mm else f.get("modul", "")
-        pfad = kursdatei(modul)
-        if not pfad:
-            # A59 (02.12.2026): fehlende Kursdatei = Verweis ins Leere, NICHT still uebersprungen
-            #   (vorher: `continue` -> ein Verweis auf eine noch nicht angelegte Datei blieb unsichtbar).
-            gesamt += 1
-            ohne.append((f["id"], flach, "ABSCHNITT EXISTIERT NICHT", v)); continue
-        praefix = modul[2:] if modul[1] == "0" else modul[1:]
-        if modul not in cache: cache[modul] = abschnitte(pfad, praefix.lstrip("0") or "0")
-        sek = cache[modul]
+        # A67 (PLAN_VERWEISE 2.4 b): JEDES Ziel gehoert zu dem `Modul NN`, das vor ihm steht (vor dem ersten:
+        #   das Modul der Frage). Vorher galt fuer alle Ziele das ERSTE Modul, und ein totes Ziel im zweiten
+        #   Modul wurde verschluckt, solange irgendein Ziel Text lieferte.
+        paare, akt = [], eigen
+        for stueck in re.split(r"(Modul\s+\d\d)", v):
+            mm = re.fullmatch(r"Modul\s+(\d\d)", stueck)
+            if mm:
+                akt = "M" + mm.group(1); continue
+            for a, b in re.findall(r"Abschnitte?\s+(\d\.\d)((?:\s*(?:,|und|bis|/)\s*\d\.\d)*)", stueck):
+                for z in [a] + re.findall(r"\d\.\d", b or ""):
+                    if (akt, z) not in paare: paare.append((akt, z))
+        if not paare: continue
+        flach = sorted({z for _, z in paare})
         gesamt += 1
-        tail = v.split(flach[-1], 1)[-1]
+        texte, tot = [], False
+        for modul, z in paare:
+            pfad = kursdatei(modul)
+            if not pfad:
+                # A59 (02.12.2026): fehlende Kursdatei = Verweis ins Leere, NICHT still uebersprungen.
+                tot = True; break
+            praefix = modul[2:] if modul[1] == "0" else modul[1:]
+            if modul not in cache: cache[modul] = abschnitte(pfad, praefix.lstrip("0") or "0")
+            if z not in cache[modul]:
+                tot = True; break
+            texte.append(cache[modul][z])
+        if tot:
+            # A67: Existenz VOR der Stichwortprobe – vorher blieb ein Verweis ohne Stichwort ungeprueft.
+            ohne.append((fid, flach, "ABSCHNITT EXISTIERT NICHT", v)); continue
+        tail = v.split(paare[-1][1], 1)[-1]
         ws = worte(tail)
         if not ws: continue
-        text = " ".join(sek.get(z, "") for z in flach)
-        if not text:
-            ohne.append((f["id"], flach, "ABSCHNITT EXISTIERT NICHT", v)); continue
+        text = " ".join(texte)
         fehlt = [w for w in ws if not trifft(w, text)]
         if len(fehlt) == len(ws):
-            ohne.append((f["id"], flach, f"0 von {len(ws):d} Stichworten", v))
+            ohne.append((fid, flach, f"0 von {len(ws):d} Stichworten", v))
         for w in fehlt:
-            luecken.setdefault(w, []).append((f["id"], "+".join(flach)))
+            luecken.setdefault(w, []).append((fid, "+".join(flach)))
     print(f"POOLWEIT geprueft: {gesamt:d} nummerierte Verweise")
     print(f"Ohne jeden Stichwort-Treffer: {len(ohne):d}\n")
     for fid, z, grund, v in sorted(ohne):

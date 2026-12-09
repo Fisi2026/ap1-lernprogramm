@@ -80,7 +80,7 @@ welche, sagt `START_PROMPT.md` Abschnitt 6. Im Zweifel lesen.
 - [ ] 1. Nach jeder Änderung die Einzelprüfung: bash tools/suite.sh <name> bzw. vitest auf den Pfad (Zwischenstand neu/: bash check.sh neu)
 - [ ] 2. Alle Dateien fertig – auch BUILD_LOG.md und Doku (KEIN tools/vorlauf.sh, wenn der volle check.sh folgt)
 - [ ] 3. Bei neu/: cd neu && npx vite build, dann git add -A v2   (vor 4: check.sh vergleicht den Bau gegen v2/)
-- [ ] 4. Im Hintergrund: bash check.sh   (nur *.md oder tools/plugin/: bash check.sh doku)
+- [ ] 4. Im Hintergrund: bash check.sh   (nur *.md außer `0[1-8]_*.md`, oder tools/plugin/: bash check.sh doku)
 - [ ] 5. Nur bei „ALLES GRÜN“: bash tools/gitc.sh commit -F _to_delete/helfer/<nachricht>.txt
 - [ ] 6. bash tools/gitc.sh push origin main → Zweig pr/<JJJJ-MM-TT>-<sha7>, PR, Auto-Merge (Squash)
          (ohne gh-Login: nur der Zweig – PR + Auto-Merge über die GitHub-Werkzeuge)
@@ -88,7 +88,7 @@ welche, sagt `START_PROMPT.md` Abschnitt 6. Im Zweifel lesen.
 - [ ] 8. Beleg: git ls-remote origin refs/heads/pr/… = eigener Commit; nach dem Merge bash tools/gitc.sh nachziehen
 ```
 
-- Nur `*.md` / `tools/plugin/`: Schritte 2–8 in EINEM Lauf – `bash tools/hinter.sh dc 'bash tools/doku_commit.sh
+- Nur `*.md` (außer Kursdateien `0[1-8]_*.md`) / `tools/plugin/`: Schritte 2–8 in EINEM Lauf – `bash tools/hinter.sh dc 'bash tools/doku_commit.sh
   _to_delete/helfer/<msg>.txt <pfade>'`, dann `bash tools/warte.sh dc 45`.
 - main nur per PR (Ruleset, nur Squash); direkter Push und Force-Push sperrt `git_riegel.js`. Nach dem Squash: `gitc.sh nachziehen`.
 - Rot: beheben, Schritt 4 wiederholen; nie mit rotem Lauf committen. Committen nur über `gitc.sh`, nur eigene Pfade.
@@ -118,7 +118,7 @@ MCP `claude-code-remote` `create_session` / `send_message` / `archive_session` �
    oder sauber übergeben) → in derselben Antwort `archive_session` für genau diese Sitzung; „Auto-Archiv bei PR-Schluss“ ersetzt das nicht.
    Verweigert der Auto-Modus es, dem Nutzer sofort sagen, welche Sitzung offen blieb.
 7. **Release/Version-Bump nur die Hauptsitzung** (`release.sh`); Unter-Sitzungen melden „bereit für Release“; Briefe planen den Bump nicht ein. Release nur bei
-   Änderung an `pool/` oder `99_Spickzettel.md`.
+   Änderung an `pool/`, `99_Spickzettel.md` oder den Kursdateien `0[1-8]_*.md` (E094 V7).
 8. **Leitung schlank:** zerlegen, übernehmen, gemeinsame Dateien, ein `check.sh`, Commit/Push. Messungen, Proben, Live-Prüfungen,
    Recherchen gehen an Unter-Sitzungen.
 9. Einrichtung einer Unter-Sitzung und Push-Fallback (`format-patch`): `regeln/git.md` Block „07.12.2026 – aus Skill fisi-lernapp ausgelagert“.

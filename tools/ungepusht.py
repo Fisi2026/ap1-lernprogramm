@@ -149,6 +149,10 @@ class Kriterium:
             return "Pakete des Worker-Buendels"
         if pfad in self.huelle:
             return "Worker (" + self.main + " importiert es)"
+        if re.fullmatch(r"0[1-8]_[^/]+\.md", pfad):
+            # A67 / E094 V7b (09.12.2026): der Kurs liegt in der App (tabellen/kurs.ts aus 0[1-8]_*.md,
+            #   kurs.gleichheit.test.ts haelt beide gleich) - eine Kursaenderung kommt beim Lerner an.
+            return "Kursdatei (App-Kurs, tabellen/kurs.ts)"
         return None
 
 
@@ -163,6 +167,8 @@ FAELLE = [   # (pfad, zaehlt?) - bekannte Antworten, gemessen am 24.09.2026
     ("referenz/app_util.js", False), ("tools/pool_laden.js", False), ("pool/pool_m01.json", False),
     ("START_PROMPT.md", False), ("check.sh", False), ("referenz/tests/test_logik.js", False),
     (".assetsignore", False),
+    ("03_IT-Systeme_Hardware_Wirtschaftlichkeit.md", True), ("08_Wirtschafts_und_Sozialkunde.md", True),  # A67 V7b
+    ("00_Themenuebersicht.md", False), ("99_Spickzettel.md", False), ("docs/03_x.md", False),
 ]
 
 

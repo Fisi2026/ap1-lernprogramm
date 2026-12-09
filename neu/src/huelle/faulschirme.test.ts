@@ -6,7 +6,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 
 const SRC = path.resolve(__dirname, "..");
-const FAUL = ["Simulation", "Gantt", "Netzplan", "RechenGenerator", "Einstellungen", "Meldungsliste", "Spickzettel", "Glossar"];
+const FAUL = ["Simulation", "Gantt", "Netzplan", "RechenGenerator", "Einstellungen", "Meldungsliste", "Spickzettel", "Glossar", "Kurs", "KursAbschnitte"];
 const MUSTER = new RegExp(`from\\s+"(?:@/schirme/|\\./|\\.\\./schirme/)(${FAUL.join("|")})"`);
 
 function dateien(dir: string): string[] {
@@ -32,7 +32,7 @@ describe("faule Schirme (N38 P3)", () => {
     expect(MUSTER.test('import { Gantt } from "@/schirme/Gantt";')).toBe(true);
     expect(MUSTER.test('import("@/schirme/Gantt")')).toBe(false);
   });
-  it("faulschirme.ts nennt jeden der acht dynamisch", () => {
+  it("faulschirme.ts nennt jeden der zehn dynamisch", () => {
     const q = readFileSync(path.join(SRC, "huelle/faulschirme.ts"), "utf8");
     for (const n of FAUL) expect(q).toContain(`import("@/schirme/${n}")`);
   });

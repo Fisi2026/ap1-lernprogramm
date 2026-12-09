@@ -34,6 +34,9 @@ export const RechenGenerator = faul(() => import("@/schirme/RechenGenerator").th
 export const Einstellungen = faul(() => import("@/schirme/Einstellungen").then((m) => m.Einstellungen));
 export const Meldungsliste = faul(() => import("@/schirme/Meldungsliste").then((m) => m.Meldungsliste));
 export const Spickzettel = faul(() => import("@/schirme/Spickzettel").then((m) => m.Spickzettel));
+/* A67: der Kurs-Chunk traegt `tabellen/kurs.ts` (0,5 MB) – nur hier, nie im Start-Buendel. */
+export const Kurs = faul(() => import("@/schirme/Kurs").then((m) => m.Kurs));
+export const KursAbschnitte = faul(() => import("@/schirme/KursAbschnitte").then((m) => m.KursAbschnitte));
 export const Glossar = faul(() => import("@/schirme/Glossar").then((m) => m.Glossar));
 
 /** Laedt alle faulen Schirme (Pruefstand). */

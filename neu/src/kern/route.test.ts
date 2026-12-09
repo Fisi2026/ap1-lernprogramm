@@ -39,3 +39,21 @@ describe("schreibe / gleich", () => {
     expect(gleich({ bereich: "stat", frageId: null }, START)).toBe(false);
   });
 });
+
+describe("kurs (A67, E094)", () => {
+  it("Übersicht und Abschnitt: lesen, schreiben, Rundweg", () => {
+    expect(lies("#kurs")).toEqual({ bereich: "kurs", frageId: null });
+    expect(lies("#kurs=3.1")).toEqual({ bereich: "kurs", frageId: null, ziel: "3.1" });
+    expect(schreibe({ bereich: "kurs", frageId: null, ziel: "3.1" })).toBe("#kurs=3.1");
+    expect(schreibe({ bereich: "kurs", frageId: null })).toBe("#kurs");
+    const r = lies("#kurs=9.9");
+    expect(r.ziel).toBe("9.9");               // nie still auf Start: der Schirm sagt „gibt es nicht“
+    expect(lies(schreibe(r))).toEqual(r);
+  });
+  it("gleich unterscheidet das Ziel (sonst hielte setRoute bei 3.1 → 4.5 den alten Stand)", () => {
+    const a = { bereich: "kurs" as const, frageId: null, ziel: "3.1" };
+    expect(gleich(a, { ...a, ziel: "4.5" })).toBe(false);
+    expect(gleich(a, { bereich: "kurs", frageId: null })).toBe(false);
+    expect(gleich(a, { ...a })).toBe(true);
+  });
+});

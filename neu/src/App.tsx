@@ -25,7 +25,7 @@ import { Markiert } from "@/schirme/Markiert";
 import { sendeAusstehende } from "@/kern/meldeversand";
 import { Tagesserie } from "@/schirme/Tagesserie";
 /* N38 P3: diese acht erst beim Betreten (`huelle/faulschirme.tsx`). */
-import { Einstellungen, Meldungsliste, Spickzettel, RechenGenerator, Glossar, Gantt, Netzplan, Simulation } from "@/huelle/faulschirme";
+import { Einstellungen, Meldungsliste, Spickzettel, RechenGenerator, Glossar, Gantt, Netzplan, Simulation, Kurs } from "@/huelle/faulschirme";
 import { Klausurvorbereitung } from "@/schirme/Klausurvorbereitung";
 import type { SerienLauf } from "@/schirme/serienlauf";
 import { useLernstand } from "@/huelle/useLernstand";
@@ -51,6 +51,7 @@ const TITEL: Partial<Record<Bereich, { titel: string; untertitel: string }>> = {
   markiert: { titel: "Markierte Fragen", untertitel: "Per ★ gemerkt — gezielt wiederholen" },
   meldungen: { titel: "Meldungen aller Lerner", untertitel: "Geschützt — nur mit Schlüssel" },
   spickzettel: { titel: "Spickzettel", untertitel: "Die wichtigsten Fakten, Formeln und Merksätze" },
+  kurs: { titel: "Kurs", untertitel: "Der Lehrtext zu den acht Modulen" },
   gen: { titel: "Rechen-Generator", untertitel: "Aufgabenart wählen — Werte frisch gewürfelt" },
   glossar: { titel: "Glossar", untertitel: "Begriffslexikon und Abkürzungen" },
   gantt: { titel: "Gantt-Training", untertitel: "Balkenplan planen — früheste Termine" },
@@ -64,7 +65,7 @@ interface SchirmKontext {
   lernstand: ReturnType<typeof useLernstand>;
   poolDa: boolean;
   route: Route;
-  geheZu: (b: Bereich, frageId?: string | null) => void;
+  geheZu: (b: Bereich, frageId?: string | null, ziel?: string) => void;
   serienLauf: SerienLauf | null;
   setSerienLauf: Dispatch<SetStateAction<SerienLauf | null>>;
   /** E1: ob Üben schon läuft (sonst zeigt `ueben` den Einstieg) und der Weg vom Einstieg ins Üben. */
@@ -91,6 +92,7 @@ const SCHIRME: Record<Bereich, (k: SchirmKontext) => ReactNode> = {
   meldungen: ({ geheZu }) => <Meldungsliste oeffneFrage={(id) => geheZu("frage", id)} />,
   markiert: ({ lernstand, geheZu }) => <Markiert lernstand={lernstand} oeffneFrage={(id) => geheZu("frage", id)} />,
   spickzettel: () => <Spickzettel />,
+  kurs: ({ route, geheZu }) => <Kurs ziel={route.ziel ?? null} geheZu={geheZu} />,
   gen: ({ lernstand }) => <RechenGenerator lernstand={lernstand} />,
   glossar: ({ lernstand }) => <Glossar stand={lernstand.stand} />,
   gantt: ({ lernstand }) => <Gantt lernstand={lernstand} />,
@@ -107,7 +109,7 @@ const SCHIRME: Record<Bereich, (k: SchirmKontext) => ReactNode> = {
    Schirm) und zeichnen deshalb sofort. Die Startseite ist seit E1 (07.12.2026) der Einstieg;
    er zaehlt Fragen und wartet deshalb wie Ueben auf den Pool. ⛔ Wer einem dieser Schirme den Pool gibt, nimmt ihn hier heraus –
    `app.pool.jsdom.test.tsx` prueft die Liste gegen die Importe. */
-export const OHNE_POOL: ReadonlySet<Bereich> = new Set<Bereich>(["stat", "gen", "gantt", "netzplan", "spickzettel"]);
+export const OHNE_POOL: ReadonlySet<Bereich> = new Set<Bereich>(["stat", "gen", "gantt", "netzplan", "spickzettel", "kurs"]);
 
 /* N20b: liegengebliebene Meldungen beim Start und bei wiederhergestellter
    Verbindung nachschicken. ⚠️ Fehler bleiben still – die Meldung wartet weiter. */
@@ -122,15 +124,16 @@ function useMeldeNachschub() {
 
 /* N46-18 (WCAG 2.4.2): der Tab-Titel nennt den Bereich.
    N46-19 (WCAG 2.4.3): beim Bereichswechsel geht der Fokus auf die h1 – nicht beim ersten Laden. */
-function useTitelUndFokus(bereich: Bereich, titel: string) {
+function useTitelUndFokus(bereich: Bereich, titel: string, ohneFokus: boolean) {
   const titelRef = useRef<HTMLHeadingElement>(null);
   const vorher = useRef(bereich);
   useEffect(() => { document.title = `${titel} – AP1-Lernprogramm`; }, [titel]);
   useEffect(() => {
     if (vorher.current === bereich) return;
     vorher.current = bereich;
-    titelRef.current?.focus();
-  }, [bereich]);
+    /* A67: `kurs` mit Ziel fokussiert die Zielueberschrift selbst (`schirme/Kurs.tsx`). */
+    if (!ohneFokus) titelRef.current?.focus();
+  }, [bereich, ohneFokus]);
   return titelRef;
 }
 
@@ -162,9 +165,9 @@ export default function App() {
      Auswahl weiter, danach kommt der Einstieg (Nutzer-Entscheid 07.12.2026, `kern/einstieg.ts` `weiterUeben`).
      Jeder Weg HIN zu Üben (Leiste, Kachel) zeigt den Einstieg. */
   const [uebenLaeuft, setUebenLaeuft] = useState(() => route.bereich === "ueben" && weiterUeben(lernstand.stand.auswahlZeit, Date.now()));
-  const geheZu = useCallback((b: Bereich, frageId: string | null = null) => {
+  const geheZu = useCallback((b: Bereich, frageId: string | null = null, ziel?: string) => {
     if (b === "ueben" || b === "start") setUebenLaeuft(false);
-    geheZuRoute(b, frageId);
+    geheZuRoute(b, frageId, ziel);
   }, [geheZuRoute]);
   const { aendere } = lernstand;
   const starteUeben = useCallback(() => { aendere((s) => merkeAuswahlZeit(s, Date.now())); setUebenLaeuft(true); geheZuRoute("ueben"); }, [aendere, geheZuRoute]);
@@ -177,7 +180,7 @@ export default function App() {
   const messwerte = messwerteAus(k);
 
   const kopf = TITEL[bereich] ?? { titel: bereich, untertitel: "" };
-  const titelRef = useTitelUndFokus(bereich, kopf.titel);
+  const titelRef = useTitelUndFokus(bereich, kopf.titel, bereich === "kurs" && !!route.ziel);
 
   return (
     <TooltipProvider delayDuration={300}>

@@ -17,7 +17,7 @@
 export const BEREICHE = [
   "start", "ueben", "unterricht", "serie", "fd", "markiert", "sim",
   "gen", "netzplan", "gantt",
-  "glossar", "spickzettel", "stat",
+  "glossar", "spickzettel", "kurs", "stat",
   "einst", "meldungen", "frage",
 ] as const;
 
@@ -27,6 +27,8 @@ export interface Route {
   bereich: Bereich;
   /** Nur bei `frage` gesetzt. */
   frageId: string | null;
+  /** Nur bei `kurs` und nur mit Adresse `#kurs=3.1`: der Rohwert (A67, E094) – ob es den Abschnitt gibt, sagt der Schirm. */
+  ziel?: string;
 }
 
 export const START: Route = { bereich: "start", frageId: null };
@@ -45,15 +47,18 @@ export function lies(hash: string | null | undefined): Route {
   const bereich = BEREICHE.find((b) => b === name);   // N38 Q1: find statt includes + Umwandlung
   if (bereich === undefined) return START;
   if (bereich === "frage") return wert ? { bereich: "frage", frageId: wert } : START;
+  if (bereich === "kurs" && wert) return { bereich, frageId: null, ziel: wert };
   return { bereich, frageId: null };
 }
 
 /** Schreibt eine Route als Hash, mit führendem `#`. */
 export function schreibe(r: Route): string {
   if (r.bereich === "frage") return r.frageId ? "#frage=" + encodeURIComponent(r.frageId) : "#start";
+  if (r.bereich === "kurs" && r.ziel) return "#kurs=" + encodeURIComponent(r.ziel);
   return "#" + r.bereich;
 }
 
 export function gleich(a: Route, b: Route): boolean {
-  return a.bereich === b.bereich && (a.frageId ?? null) === (b.frageId ?? null);
+  return a.bereich === b.bereich && (a.frageId ?? null) === (b.frageId ?? null)
+    && (a.ziel ?? null) === (b.ziel ?? null);
 }

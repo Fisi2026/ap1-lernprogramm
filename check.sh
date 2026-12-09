@@ -269,7 +269,10 @@ if [ "$MODUS" = "block" ] && [ "$FEHLER" -eq 0 ]; then rm -rf "$BLOCK_WORK"; fi
 #   er ab - dann ist der volle Lauf Pflicht. ⛔ neu/, pool/, v2/, tools/*.sh, check.sh selbst: NIE doku.
 if [ "$MODUS" = "doku" ]; then
   DOKU_FREMD="$(git status --porcelain --untracked-files=all 2>/dev/null | cut -c4- | sed 's/.* -> //' \
-    | grep -v -E '^(_to_delete/|tools/plugin/)' | grep -v -E '^([^/]+|regeln/[^/]+|entscheide/[^/]+)\.md$' )"
+    | grep -v -E '^(_to_delete/|tools/plugin/)' | grep -v -E '^([^/]+|regeln/[^/]+|entscheide/[^/]+)\.md$' )
+$(git status --porcelain --untracked-files=all 2>/dev/null | cut -c4- | sed 's/.* -> //' | grep -E '^0[1-8]_[^/]*\.md$')"
+  # A67 / E094 V7b (09.12.2026): die Kursdateien 0[1-8]_*.md liegen als tabellen/kurs.ts in der App -> nie doku.
+  DOKU_FREMD="$(printf '%s\n' "$DOKU_FREMD" | grep -v '^$' || true)"
   if [ -n "$DOKU_FREMD" ]; then
     echo "[FEHLER] doku-Modus verweigert - geaendert ist mehr als Doku/Plugin:"; echo "$DOKU_FREMD" | head -10 | sed 's/^/    /'
     echo "►► bash check.sh  (voller Lauf)"; exit 1

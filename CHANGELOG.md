@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.14.29
+
+- Kurs-Verweise sind jetzt anklickbar: „siehe Kurs Modul 03 Abschnitt 3.1“ auf der Rückseite einer Karte öffnet den Abschnitt in einem Fenster; „Ganzes Modul lesen“ führt (nach Rückfrage) in den neuen Bereich „Kurs“.
+- Neuer Bereich „Kurs“ in der Schiene: alle acht Kursmodule zum Lesen, mit anklickbaren Verweisen zwischen den Abschnitten.
+
 ## v2.14.28
 
 - Wissenspunkte jetzt auch für Modul 03 (45 Punkte) und Modul 04 (39 Punkte). Damit haben alle acht Module Wissenspunkte; das Fehler-Deck wiederholt eine falsche Antwort mit einer anderen Frage zum selben Punkt. Der Pool wächst um 20 Fragen auf 1513.
