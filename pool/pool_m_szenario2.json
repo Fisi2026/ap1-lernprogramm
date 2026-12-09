@@ -225,6 +225,10 @@
       "grund": "ZPA 2024: T1-01.03 Support-Level"
     },
     "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-support-level",
+      "naehe": "kern"
+    },
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
     "typ": "szenario2",
@@ -298,7 +302,11 @@
       "Richtig: Erst der Bezugspreis macht Angebote mit unterschiedlichen Rabatten, Skonti und Frachtkosten vergleichbar.",
       "Der Listenpreis sagt nichts über die tatsächliche Belastung aus – hier hat sogar das Angebot mit dem höheren Listenpreis den niedrigeren Bezugspreis.",
       "Nach dem Rabatt aufzuhören verzerrt den Vergleich: Skontosätze und Frachtkosten unterscheiden sich zwischen den Angeboten deutlich."
-    ]
+    ],
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M03-909",

@@ -13,9 +13,12 @@ import { CONFIG } from "@/kern/tabellen/konfig";
 import * as laden from "@/daten/laden";
 import { deckStand, punktZiel } from "@/kern/fehlerdeck";
 import type { Frage } from "@/daten/typen";
+import { ohnePunkt } from "@/testhilfe/ohnepunkt";
 
 const TAG = 86400000;
 const [F1, F2, F3] = FRAGEN;
+/* F1–F3 sind die „Fragen ohne Wissenspunkt“ dieser Datei (Fixture statt Suche im Pool, E4). */
+ohnePunkt((f) => f === F1 || f === F2 || f === F3);
 const legeDeck = (deck: Record<string, { streak: number; due: number }>) =>
   localStorage.setItem(LS_SCHLUESSEL, JSON.stringify({ ...leererStand(), fehlerDeck: deck }));
 const gespeichert = () => JSON.parse(localStorage.getItem(LS_SCHLUESSEL) ?? "{}") as { fehlerDeck: Record<string, unknown> };
@@ -136,7 +139,7 @@ describe("Kennungen ohne Frage", () => {
 describe("Wissenspunkt (E3)", () => {
   const wp = (f: Frage) => (f as { wissenspunkt?: { id: string } }).wissenspunkt;
   const MIT = () => FRAGEN.find((f) => wp(f))!;
-  const OHNE = () => FRAGEN.find((f) => !wp(f))!;
+  const OHNE = () => F1!;
   /* Vor dem Zusammenfuehren mit Teil A gibt es `punktTitel` noch nicht – dann steht die Kennung des Punkts da. */
   const titelErwartet = (id: string) =>
     (laden as unknown as { punktTitel?: (id: string) => string | undefined }).punktTitel?.(id) ?? id;

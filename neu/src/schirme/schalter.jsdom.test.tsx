@@ -24,6 +24,8 @@ import { useState } from "react";
 import { useLernstand } from "@/huelle/useLernstand";
 import { Simulation } from "./Simulation";
 import { Tagesserie, type SerienLauf } from "./Tagesserie";
+import { ohnePunkt } from "@/testhilfe/ohnepunkt";
+ohnePunkt(() => true); // diese Datei prüft kein Punkt-Deck
 /* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
 vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
 

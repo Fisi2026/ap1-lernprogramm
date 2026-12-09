@@ -10,6 +10,9 @@ import { zieheFuerUeben, uebenSchritt, UEBEN_START } from "./uebenablauf";
 import { uebenUndAuswahl } from "./auswahl";
 import { setzeGekonnt } from "./gekonnt";
 import type { Frage } from "@/daten/typen";
+import { ohnePunkt } from "@/testhilfe/ohnepunkt";
+/* Fixture „Frage ohne Wissenspunkt“: M04-001/-002 verlieren den Punkt, egal wann M04 echte Punkte bekommt. */
+ohnePunkt((f) => f.id === "M04-001" || f.id === "M04-002");
 
 const HEUTE = 1_800_000_000_000;
 const KERN = ["M05-011", "M05-101", "M05-112", "M05-122"];
@@ -120,8 +123,8 @@ describe("deckKandidat (E3 §4)", () => {
   });
 
   it("Fragen ohne Punkt und Ziehungen ohne punktDeck: unveraendert das Original", () => {
-    const k = kontext(stand(["M01-001", "M05-705"]));
-    expect(deckKandidat(k, alle, "M01-001")).toBe("M01-001");
+    const k = kontext(stand(["M04-001", "M05-705"]));
+    expect(deckKandidat(k, alle, "M04-001")).toBe("M04-001");
     const ohne = kontext(stand(["M05-705"]), { punktDeck: false });
     expect(deckKandidat(ohne, alle, "M05-705")).toBe("M05-705");
     expect(faelligeAusDeck(ohne, alle)).toEqual(["M05-705"]);
@@ -141,11 +144,11 @@ describe("Zug und Verlauf tragen `fuer` (E3 §4/§5, pruefer Fund 4)", () => {
   });
 
   it("ohne Punkt kein `fuer` – der Zug ist der von heute", () => {
-    const s = stand(["M01-001"], { uebenZaehler: 4 });
+    const s = stand(["M04-001"], { uebenZaehler: 4 });
     const u = zieheFuerUeben(kontext(s, { rng: rngAus(5) }), alle, () => null);
-    expect(u.zug).toMatchObject({ id: "M01-001", herkunft: "fehlerdeck" });
+    expect(u.zug).toMatchObject({ id: "M04-001", herkunft: "fehlerdeck" });
     expect(u.zug && "fuer" in u.zug).toBe(false);
     const z = uebenSchritt(UEBEN_START, { art: "gezogen", ergebnis: u.ergebnis, serieVerbraucht: u.serieVerbraucht });
-    expect(z.verlauf[0]).toEqual({ id: "M01-001", antwort: undefined });
+    expect(z.verlauf[0]).toEqual({ id: "M04-001", antwort: undefined });
   });
 });

@@ -2483,7 +2483,7 @@
     },
     "modul": "M07",
     "wissenspunkt": {
-      "id": "M07-sla-inhalte",
+      "id": "M07-nachfolgeauftraege",
       "naehe": "rand"
     },
     "thema": "SLA & Servicevertrag",
@@ -2494,7 +2494,7 @@
     "musterloesung": "Ein Wartungsvertrag ist ein wiederkehrendes Dienstleistungs-Abkommen, das nach Projektabschluss die laufende Instandhaltung und Unterstützung eines Systems regelt. Kernelemente: (1) Umfang – z. B. „24/7-Monitoring, Patch-Management, Incident-Response“; (2) Reaktionszeiten – z. B. „1 Stunde für Critical, 8 Stunden für Standard“; (3) Verfügbarkeits-Garantie – SLA mit z. B. 99,5 % Uptime; (4) Preis – typisch monatlich oder jährlich, z. B. „500 EUR/Monat“. Wartungsverträge unterscheiden sich von Werkverträgen (einmalige Leistung) durch ihre Dauerhaftigkeit. Sie sind für den IT-Anbieter eine Quelle stabiler, wiederkehrender Einnahmen (Recurring Revenue). Beispiel: Nach Netzwerk-Installation wird ein Wartungsvertrag angeboten: „24h Supporthotline, Softwareupdate-Verwaltung, Austausch defekter Hardware bis 5.000 EUR pro Jahr, 600 EUR/Monat“.",
     "erklaerungKurz": "Ein Wartungsvertrag ist eine laufende Servicevereinbarung mit definierten Reaktionszeiten und Verfügbarkeitszielen (SLA), nicht eine einmalige Werkleistung.",
     "erklaerungLang": "Ein Wartungsvertrag ist ein Pauschal-Modell für den laufenden Betrieb und sichert dem Anbieter wiederkehrende Umsätze.\n• Wartungsverträge garantieren dem IT-Anbieter stabile Umsätze (Recurring Revenue = wiederkehrende Einnahmen; IT = Informationstechnik).\n• Nach Abschluss eines Großprojekts wird dem Kunden ein Wartungsvertrag angeboten: „Für monatlich X EUR übernehmen wir die Betriebssicherung.“\n• Monitoring: Server und Netzwerk werden 24/7 überwacht.\n• Patch Management: Updates werden eingespielt.\n• Helpdesk: Support bei Benutzerfragen.\n• Hardware-Austausch: Ersatz defekter Komponenten.\n• SLA-Garantie: z. B. 99,9 % Verfügbarkeit (SLA = Service Level Agreement).\nMerke: Das unterscheidet sich vom ad-hoc-Support, bei dem der Kunde anruft und pro Stunde zahlt.",
-    "verweis": "Modul 07, Abschnitt 7.1 – Servicevertrag (SLA) als Vertragsart: Wartungsvertrag",
+    "verweis": "Modul 07, Abschnitt 7.7 – Generierung von Nachfolgeaufträgen (Wartungsverträge)",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -4152,6 +4152,251 @@
     "erklaerungKurz": "Laufendes Monitoring, Updates und Notfall-Support gegen einen festen Monatsbetrag nach Projektabschluss sind ein Wartungsvertrag (SLA-Servicevertrag) – ein typischer Nachfolgeauftrag.",
     "erklaerungLang": "Angeboten wird ein Wartungsvertrag für den laufenden Betrieb.\n• Wartungsvertrag: nach Projektabschluss ein SLA-Servicevertrag, z. B. 24/7-Monitoring, Updates/Patches und Notfall-Support gegen eine monatliche Gebühr.\n• Cross-Selling: Lösung für ein anderes Problem des Kunden anbieten.\n• Up-Selling: bestehendes System durch eine höherwertige Variante aufwerten.\nMerke: Laufende Betreuung gegen Monatsbetrag nach dem Projekt = Wartungsvertrag.",
     "verweis": "Modul 07, Abschnitt 7.7 – Generierung von Nachfolgeaufträgen (Wartungsverträge)"
+  },
+  {
+    "id": "M07-237",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.07 Wartungsvertrag"
+    },
+    "modul": "M07",
+    "wissenspunkt": {
+      "id": "M07-nachfolgeauftraege",
+      "naehe": "kern"
+    },
+    "thema": "SLA & Servicevertrag",
+    "gebiet": "A5",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Ein Systemhaus hat für die Kalkrieser Spedition GmbH die Serverlandschaft erneuert, der Kunde hat abgenommen. Welche Leistung ist ein Nachfolgeauftrag in Form eines Servicevertrags mit SLA?",
+    "optionen": [
+      "Monatliche Betreuung mit 24/7-Monitoring, Patches und zugesicherter Reaktionszeit",
+      "Kostenlose Beseitigung eines bei der Abnahme festgestellten Mangels am neuen Server",
+      "Die Schlussrechnung über das abgeschlossene Projekt samt Abnahmeprotokoll und Dokumentation",
+      "Einmaliger Verkauf einer Firewall für ein anderes Problem, ohne Laufzeit und ohne Kennzahlen"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Die Mängelbeseitigung gehört zur Gewährleistung des abgeschlossenen Projekts und ist kein neuer, bezahlter Auftrag.",
+      "Schlussrechnung und Abnahmeprotokoll schließen das alte Projekt ab; sie begründen keinen neuen Servicevertrag.",
+      "Das ist Cross-Selling (Lösung für ein anderes Problem) – ein einmaliger Kauf ohne SLA-Kennzahlen ist kein Servicevertrag."
+    ],
+    "erklaerungKurz": "Laufende Betreuung gegen Monatsbetrag mit zugesicherten Kennzahlen nach Projektabschluss ist ein Wartungsvertrag (SLA-Servicevertrag) – ein typischer Nachfolgeauftrag.",
+    "erklaerungLang": "Gesucht ist der Wartungsvertrag als Nachfolgeauftrag.\n• Wartungsvertrag: nach Projektabschluss ein SLA-Servicevertrag, z. B. 24/7-Monitoring, Updates/Patches und Notfall-Support gegen eine monatliche Gebühr.\n• Gewährleistung: Mängel des abgenommenen Projekts beseitigt der Auftragnehmer ohne neuen Auftrag.\n• Cross-Selling: Lösung für ein anderes Problem des Kunden anbieten.\nMerke: Laufende Betreuung mit SLA nach dem Projekt = Wartungsvertrag.",
+    "verweis": "Modul 07, Abschnitt 7.7 – Generierung von Nachfolgeaufträgen (Wartungsverträge)"
+  },
+  {
+    "id": "M07-238",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.07 Wartungsvertrag"
+    },
+    "modul": "M07",
+    "wissenspunkt": {
+      "id": "M07-nachfolgeauftraege",
+      "naehe": "kern"
+    },
+    "thema": "SLA & Servicevertrag",
+    "gebiet": "A5",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Ein IT-Dienstleister bietet nach Projektende zwei Nachfolgeaufträge an: einen Wartungsvertrag und eine zusätzliche Sicherheitslösung (Cross-Selling). Worin unterscheidet sich der Wartungsvertrag vom Cross-Selling?",
+    "optionen": [
+      "Er betreut das bestehende System laufend weiter, statt ein neues Problem zu lösen",
+      "Er wird nur innerhalb der Gewährleistungsfrist und ohne zusätzliche Vergütung erbracht",
+      "Er ist ein einmaliger Werkvertrag mit Abnahme, das Cross-Selling dagegen ein Dauerauftrag",
+      "Er ersetzt das bestehende System durch eine höherwertige Variante desselben Produkts"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Ein Wartungsvertrag ist eine neue, bezahlte Leistung und nicht an die Gewährleistungsfrist gebunden.",
+      "Umgekehrt: Der Wartungsvertrag ist auf Dauer angelegt; Cross-Selling ist ein zusätzliches Produkt für ein anderes Problem.",
+      "Das beschreibt Up-Selling – eine höherwertige Variante des bestehenden Produkts."
+    ],
+    "erklaerungKurz": "Wartungsvertrag = laufende Betreuung des bestehenden Systems; Cross-Selling = ergänzendes Produkt für ein anderes Problem.",
+    "erklaerungLang": "Beide sind Nachfolgeaufträge, sie zielen aber auf Verschiedenes.\n• Wartungsvertrag: laufende Betreuung des bestehenden Systems nach Projektabschluss (wiederkehrende Einnahmen).\n• Cross-Selling: ein ergänzendes Produkt aus einem anderen Bereich, z. B. Netzwerk → Sicherheitslösung.\n• Up-Selling: eine höherwertige Variante desselben Produkts.\nMerke: Weiterbetreuen = Wartungsvertrag, Neues dazu = Cross-Selling, Besseres statt Altem = Up-Selling.",
+    "verweis": "Modul 07, Abschnitt 7.7 – Generierung von Nachfolgeaufträgen (Wartungsverträge)"
+  },
+  {
+    "id": "M07-239",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.07 Wartungsvertrag"
+    },
+    "modul": "M07",
+    "wissenspunkt": {
+      "id": "M07-nachfolgeauftraege",
+      "naehe": "kern"
+    },
+    "thema": "SLA & Servicevertrag",
+    "gebiet": "A5",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Warum bietet ein Systemhaus seinen Kunden nach Projektabschluss gezielt einen Wartungsvertrag an?",
+    "optionen": [
+      "Er sichert wiederkehrende Einnahmen und hält den Kontakt zum Kunden",
+      "Er verlängert die gesetzliche Gewährleistungsfrist automatisch auf fünf Jahre",
+      "Er macht die förmliche Abnahme des Projekts samt Protokoll überflüssig",
+      "Er wandelt den Werkvertrag des Projekts nachträglich in einen Kaufvertrag um"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Gesetzliche Gewährleistungsfristen ändert ein Wartungsvertrag nicht; er regelt eine neue, laufende Leistung.",
+      "Die Abnahme schließt das Projekt ab und bleibt nötig; der Wartungsvertrag kommt erst danach.",
+      "Der Projektvertrag bleibt, was er ist; der Wartungsvertrag ist ein eigener, zusätzlicher Vertrag."
+    ],
+    "erklaerungKurz": "Wartungsverträge bringen dem Anbieter wiederkehrende Einnahmen (Recurring Revenue) und binden den Kunden.",
+    "erklaerungLang": "Der Wartungsvertrag ist für den Anbieter ein Dauergeschäft.\n• Wiederkehrende Einnahmen: der Kunde zahlt z. B. monatlich für Monitoring, Updates und Support (Recurring Revenue).\n• Kundenbindung: regelmäßiger Kontakt erhöht die Chance auf weitere Nachfolgeaufträge.\n• Abgrenzung: Abnahme und Gewährleistung des Projekts bleiben davon unberührt.\nMerke: Wartungsvertrag = stabile, wiederkehrende Umsätze plus Kundenkontakt.",
+    "verweis": "Modul 07, Abschnitt 7.7 – Generierung von Nachfolgeaufträgen (Wartungsverträge)"
+  },
+  {
+    "id": "M07-240",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.07 Wartungsvertrag"
+    },
+    "modul": "M07",
+    "wissenspunkt": {
+      "id": "M07-sla-inhalte",
+      "naehe": "kern"
+    },
+    "thema": "Onsite/Remote & Nachfolgeaufträge",
+    "gebiet": "A5",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Nach dem Projekt bietet ein Systemhaus der Wolfhager Praxisgemeinschaft einen Wartungsvertrag als Nachfolgeauftrag an. Welche Angabe ist eine messbare SLA-Kennzahl, die darin festgelegt wird?",
+    "optionen": [
+      "Reaktionszeit von höchstens 1 Stunde bei kritischen Störungen",
+      "Zusage, dass sich der Dienstleister um schnelle Lösungen bemüht",
+      "Freundlicher und kompetenter Umgang der Techniker mit dem Personal",
+      "Name des Projektleiters, der das Netzwerk damals eingerichtet hat"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Ein bloßes Bemühen ist nicht messbar; ein SLA legt Werte wie Reaktions- oder Lösungszeit fest.",
+      "Freundlichkeit ist wünschenswert, aber keine messbare Kennzahl eines SLA.",
+      "Der Projektleiter des Altprojekts ist keine Servicekennzahl."
+    ],
+    "erklaerungKurz": "SLA-Inhalte sind messbar: Verfügbarkeit, Reaktionszeit, Lösungszeit, Servicezeiten, Service-Credits.",
+    "erklaerungLang": "Ein SLA im Wartungsvertrag macht die Servicegüte messbar.\n• Reaktionszeit: Zeit bis zum Beginn der Bearbeitung, z. B. 1 Stunde bei kritischen Störungen.\n• Lösungszeit: Zeit, bis der Betrieb wieder verfügbar ist, z. B. 4 Stunden.\n• Verfügbarkeit: z. B. 99,9 % im Monat.\nMerke: Was im SLA steht, muss man messen und nachprüfen können.",
+    "verweis": "Modul 07, Abschnitt 7.1 – Servicevertrag mit SLA"
+  },
+  {
+    "id": "M07-241",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.07 Wartungsvertrag"
+    },
+    "modul": "M07",
+    "wissenspunkt": {
+      "id": "M07-sla-inhalte",
+      "naehe": "kern"
+    },
+    "thema": "Onsite/Remote & Nachfolgeaufträge",
+    "gebiet": "A5",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Die Eschweger Möbelhaus GmbH hat nach einem Projekt einen Wartungsvertrag abgeschlossen; das SLA sichert 99,5 % Verfügbarkeit zu. Im Mai wurden nur 98,9 % erreicht. Was regeln die vereinbarten Service-Credits für diesen Fall?",
+    "optionen": [
+      "Eine vorab vereinbarte Gutschrift auf die Servicegebühr des Kunden",
+      "Eine Gutschrift kraft Gesetzes, auch ohne jede Regelung im Vertrag",
+      "Einen Bonus, den der Kunde dem Dienstleister für die Leistung zahlt",
+      "Die fristlose Kündigung des Vertrags durch den Dienstleister selbst"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Service-Credits entstehen nicht von selbst; sie müssen ausdrücklich vereinbart sein.",
+      "Service-Credits fließen in die andere Richtung: der Dienstleister schreibt dem Kunden gut, wenn das SLA verfehlt wird.",
+      "Service-Credits sind eine Kompensation für den Kunden, kein Kündigungsrecht des Dienstleisters."
+    ],
+    "erklaerungKurz": "Service-Credits = vereinbarte Gutschrift für den Kunden, wenn ein zugesicherter SLA-Wert verfehlt wird.",
+    "erklaerungLang": "Service-Credits sind die im SLA vereinbarte Folge einer Unterschreitung.\n• Gutschrift oder Minderung der Servicegebühr, oft gestaffelt nach dem Ausmaß der Unterschreitung.\n• Sie müssen ausdrücklich vereinbart sein und entstehen nicht von selbst aus der Verfügbarkeitszusage.\n• Sie ersetzen die Vertragsart nicht; das SLA konkretisiert nur die Servicegüte.\nMerke: SLA verfehlt → vereinbarte Gutschrift für den Kunden.",
+    "verweis": "Modul 07, Abschnitt 7.1 – Servicevertrag mit SLA"
+  },
+  {
+    "id": "M07-242",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.07 Wartungsvertrag"
+    },
+    "modul": "M07",
+    "wissenspunkt": {
+      "id": "M07-nachfolgeauftraege",
+      "naehe": "kern"
+    },
+    "thema": "Onsite/Remote & Nachfolgeaufträge",
+    "gebiet": "A5",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Ein Kunde nutzt seit dem Projekt eine Firewall der Einstiegsklasse. Der Vertrieb des Systemhauses bietet ihm die leistungsstärkere Modellreihe desselben Herstellers mit mehr Durchsatz an. Welche Art von Nachfolgeauftrag ist das?",
+    "optionen": [
+      "Up-Selling",
+      "Cross-Selling",
+      "Wartungsvertrag",
+      "Nacherfüllung"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Cross-Selling bietet eine Lösung für ein anderes Problem an, etwa Datensicherung nach dem Netzwerk.",
+      "Ein Wartungsvertrag betreut das bestehende System laufend weiter, ersetzt es aber nicht.",
+      "Nacherfüllung beseitigt Mängel im Rahmen der Gewährleistung; hier wird ein neues Produkt verkauft."
+    ],
+    "erklaerungKurz": "Höherwertige Variante desselben Produkts anbieten = Up-Selling.",
+    "erklaerungLang": "Angeboten wird eine höherwertige Variante des vorhandenen Systems.\n• Up-Selling: bestehendes System durch eine höherwertige Variante aufwerten, z. B. leistungsstärkere Modellreihe oder höhere Lizenz-Edition.\n• Cross-Selling: Lösung für ein anderes Problem des Kunden.\n• Wartungsvertrag: laufende Betreuung des bestehenden Systems.\nMerke: Besseres statt Altem = Up-Selling.",
+    "verweis": "Modul 07, Abschnitt 7.7 – Generierung von Nachfolgeaufträgen (Wartungsverträge)"
+  },
+  {
+    "id": "M07-243",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 Dienstvertrag"
+    },
+    "modul": "M07",
+    "wissenspunkt": {
+      "id": "M07-vertragsarten",
+      "naehe": "kern"
+    },
+    "thema": "Vertragsarten",
+    "gebiet": "A5",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Ein Systemhaus übernimmt für einen Kunden die Ticketbearbeitung nach Stundensatz; ein bestimmtes Ergebnis ist nicht vereinbart. Welches Merkmal kennzeichnet den dafür passenden Dienstvertrag gegenüber einem Werkvertrag?",
+    "optionen": [
+      "Geschuldet ist das Tätigwerden, nicht ein bestimmter Erfolg",
+      "Der Dienstleister haftet für einen abnahmefähigen Erfolg am Ende",
+      "Das Eigentum an einer Sache geht dauerhaft auf den Kunden über",
+      "Eine Sache wird gegen Entgelt nur zeitweise zur Nutzung überlassen"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Ein geschuldeter, abnahmefähiger Erfolg kennzeichnet den Werkvertrag.",
+      "Die Übereignung einer Sache kennzeichnet den Kaufvertrag.",
+      "Die zeitweise Gebrauchsüberlassung einer Sache gegen Entgelt kennzeichnet den Mietvertrag."
+    ],
+    "erklaerungKurz": "Dienstvertrag = Tätigkeit/Bemühen geschuldet; Werkvertrag = Erfolg geschuldet.",
+    "erklaerungLang": "Ticketbearbeitung nach Stundensatz ohne vereinbartes Ergebnis ist ein Dienstvertrag.\n• Dienstvertrag: geschuldet ist das Tätigwerden; der Dienstleister haftet nicht für einen Erfolg.\n• Werkvertrag: geschuldet ist ein Erfolg, meist mit Abnahme.\n• Kauf- und Mietvertrag: Übereignung bzw. zeitweise Nutzung einer Sache.\nMerke: Bemühen = Dienstvertrag, Ergebnis = Werkvertrag.",
+    "verweis": "Modul 07, Abschnitt 7.1 – Werkvertrag vs. Dienstvertrag"
   },
   {
     "id": "M07-301",
@@ -5993,7 +6238,7 @@
     },
     "modul": "M07",
     "wissenspunkt": {
-      "id": "M07-nachfolgeauftraege",
+      "id": "M07-sla-inhalte",
       "naehe": "kern"
     },
     "thema": "Onsite/Remote & Nachfolgeaufträge",

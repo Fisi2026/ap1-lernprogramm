@@ -22,15 +22,15 @@ geschriebene Zahl ist eine Behauptung, kein Messwert.** Der Block unten erzeugt
 
 | Code | Prüfungsteil | Gebiet / Prüfungsbereich | Fragen | Anteil an AP1 |
 |---|---|---|---|---|
-| A1 | AP1 | Kundenbedarfe ermitteln | 173 | 14.23 % |
-| A2 | AP1 | Hard- und Software auswählen & beschaffen | 263 | 21.63 % |
-| A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 495 | 40.71 % |
-| A4 | AP1 | Kunden und Kundinnen einweisen | 72 | 5.92 % |
-| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 213 | 17.52 % |
+| A1 | AP1 | Kundenbedarfe ermitteln | 177 | 14.41 % |
+| A2 | AP1 | Hard- und Software auswählen & beschaffen | 263 | 21.42 % |
+| A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 495 | 40.31 % |
+| A4 | AP1 | Kunden und Kundinnen einweisen | 72 | 5.86 % |
+| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 221 | 18.00 % |
 | B1 | AP2 | Konzeption und Administration von IT-Systemen | 10 | — |
 | B2 | AP2 | Analyse und Entwicklung von Netzwerken | 158 | — |
 | B3 | AP2 | Wirtschafts- und Sozialkunde | 97 | — |
-| | | **Nenner AP1 (A1–A5)** | **1216** | 100 % |
+| | | **Nenner AP1 (A1–A5)** | **1228** | 100 % |
 
 **Ohne Gebiet (so gewollt):** 9 — die Fälle FALL-01, FALL-02, FALL-03, FALL-04, FALL-05, FALL-06, FALL-07, FALL-08, FALL-09.
 
@@ -88,19 +88,19 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 
 ## Zuordnung: Feinthema -> Gebiet (mit alter Herkunft Modul)
 
-### A1 – Kundenbedarfe ermitteln (AP1, 173 Fragen)
+### A1 – Kundenbedarfe ermitteln (AP1, 177 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
 | Machbarkeit & Kalkulation | M01 | 10 |
-| Projektmerkmale & Meilensteine | M01 | 9 |
+| Projektmerkmale & Meilensteine | M01 | 11 |
 | Risiko & Stakeholder | M01 | 16 |
 | SMART-Ziele | M01 | 8 |
 | Scrum & Wasserfall | M01 | 7 |
 | Teambildung & Reflexion | M01 | 12 |
 | Bedarfsanalyse & Marktforschung | M02 | 16 |
 | Englische Fachtexte | M02 | 23 |
-| Kommunikationsmodelle | M02 | 13 |
+| Kommunikationsmodelle | M02 | 15 |
 | Marktformen & Marktsituation | M02 | 10 |
 | Nutzwertanalyse | M02 | 18 |
 | Vertriebsformen | M02 | 7 |
@@ -164,20 +164,20 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | Change Management | M07 | 14 |
 | Einweisung & Schulung | M07 | 20 |
 
-### A5 – Leistungserbringung kontrollieren & protokollieren (AP1, 213 Fragen)
+### A5 – Leistungserbringung kontrollieren & protokollieren (AP1, 221 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
 | Gantt & PSP | M01 | 21 |
 | KI im Störungsmanagement | M01 | 7 |
 | Netzplan & Puffer | M01 | 31 |
-| Ticketsystem & Support-Level | M01 | 32 |
+| Ticketsystem & Support-Level | M01 | 33 |
 | Aufbauorganisation & Vollmachten | M07 | 36 |
-| Onsite/Remote & Nachfolgeaufträge | M07 | 12 |
-| SLA & Servicevertrag | M07 | 16 |
+| Onsite/Remote & Nachfolgeaufträge | M07 | 15 |
+| SLA & Servicevertrag | M07 | 19 |
 | Soll-Ist & Nachkalkulation | M07 | 15 |
 | Unternehmensziele & Leitbild | M07 | 9 |
-| Vertragsarten | M07 | 18 |
+| Vertragsarten | M07 | 19 |
 | Vertragsstörungen & Mängel | M07 | 16 |
 
 ### B1 – Konzeption und Administration von IT-Systemen (AP2, 10 Fragen)

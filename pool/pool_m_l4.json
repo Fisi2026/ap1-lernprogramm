@@ -8,6 +8,10 @@
       "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
     },
     "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-puffer",
+      "naehe": "kern"
+    },
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
     "typ": "hotspot",
@@ -62,6 +66,10 @@
       "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
     },
     "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-puffer",
+      "naehe": "kern"
+    },
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
     "typ": "hotspot",
@@ -116,6 +124,10 @@
       "grund": "ZPA 2024: T1-01.01 kritischer Weg"
     },
     "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-netzplan-rechnen",
+      "naehe": "kern"
+    },
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
     "typ": "beschriftung",
@@ -415,7 +427,11 @@
     ],
     "erklaerungKurz": "\"delayed by two weeks\" bedeutet, dass die Lieferung zwei Wochen später ankommt als geplant.",
     "erklaerungLang": "Verzögerungsangaben (\"delayed by X\") sind zentrale Informationen in Lieferantenkommunikation. \"Immediately\" in diesem Kontext bezieht sich auf die Benachrichtigung des Versands, nicht auf die Ankunft. Englische Geschäftskommunikation erfordert präzises Verständnis von Zeitangaben.",
-    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte"
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-geschaeft",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-951",
@@ -452,7 +468,11 @@
     ],
     "erklaerungKurz": "Das System ist ab Samstag 22:00 Uhr nicht erreichbar (\"unavailable... 10:00 PM\"), empfohlen wird Bestellabschluss bis 21:00 Uhr (\"by 9:00 PM\"), Backups laufen automatisch jeden Freitag.",
     "erklaerungLang": "Wartungsfenster-Ankündigungen verlangen genaues Lesen der Uhrzeiten. \"10:00 PM\" ist 22:00 Uhr, \"2:00 AM\" ist 2:00 Uhr nachts – das Fenster dauert also genau vier Stunden und reicht über Mitternacht in den Sonntag hinein. Davon zu trennen ist die Empfehlung \"by 9:00 PM Saturday\": Bestellschluss ist 21:00 Uhr, eine Stunde vor der Abschaltung. Wer \"10:00 PM\" mit 21:00 Uhr verwechselt, verschiebt beide Zeiten. Die automatischen Backups (\"every Friday\") sind davon unabhängig und laufen weiter.",
-    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte"
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-meldungen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-952",
@@ -483,7 +503,11 @@
     ],
     "erklaerungKurz": "\"non-transferable right\" und \"without written consent... may not... transfer\" bedeuten, dass die Weitergabe ohne Genehmigung verboten ist.",
     "erklaerungLang": "Lizenztexte arbeiten mit festen Wendungen, die einzeln gelesen werden müssen. \"non-exclusive\" = nicht ausschließlich: Der Anbieter darf dieselbe Software auch an andere lizenzieren – über Rechte des Nutzers sagt das nichts. \"non-transferable\" = nicht übertragbar: Die Lizenz darf nicht an Dritte weitergegeben werden. \"without written consent of the vendor\" = ohne schriftliche Zustimmung des Anbieters; die ganze Aufzählung \"sublicense, rent, lease, transfer, assign, or sell\" steht unter genau diesem Vorbehalt. \"on a single computer\" begrenzt die Nutzung auf einen Rechner je Lizenz – für mehrere Rechner braucht es mehrere Lizenzen.",
-    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte"
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-geschaeft",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-953",
@@ -514,7 +538,11 @@
     ],
     "erklaerungKurz": "\"99.9% uptime... measured between 6:00 AM and 6:00 PM Monday through Friday\" – die Garantie gilt nur montags bis freitags von 6 bis 18 Uhr.",
     "erklaerungLang": "Cloud-SLAs (Service Level Agreements) definieren Verfügbarkeitszusagen oft differenziert nach Zeit und Ausnahmefällen. \"Monday through Friday\" schließt Wochenenden aus, \"6:00 AM to 6:00 PM\" schließt Nächte aus. \"Excluded from this guarantee\" sind Wartungen und höhere Gewalt – das sind Ausnahmen von der 99,9%-Zusage, nicht Bedingungen dafür. Ein häufiger Fehler: SLAs als rund-um-die-Uhr zu interpretieren, wenn sie zeitlich begrenzt sind.",
-    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte"
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-geschaeft",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-954",
@@ -552,7 +580,11 @@
     ],
     "erklaerungKurz": "Die ersten drei Punkte sind direkt im Text genannt. \"Known issues\" listet Optimierungsbedarf für mobil auf; Timeouts beim Report-Export sind ein bekanntes Problem.",
     "erklaerungLang": "Changelogs folgen typischen Mustern: Versionsnummer, Release-Datum, Bugfixes, Updates, Known Issues. \"May timeout\" = mögliches Problem, nicht bestätigt, aber bekannt. \"Needs optimization\" = noch nicht optimiert. Das Verständnis solcher technischen Ankündigungen ist zentral für IT-Profis.",
-    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte"
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-technik",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-955",
@@ -583,7 +615,11 @@
     ],
     "erklaerungKurz": "\"Suggested action: Power cycle the device for 30 seconds and check if firmware is current\" – das ist der erste Schritt.",
     "erklaerungLang": "Support-Tickets folgen Eskalationsstufen: Level 1 = einfache Maßnahmen (Neustart, Firmware-Check), Level 2/3 = tiefere Diagnose. \"If issue persists after restart, we will escalate\" = erst testen, dann eskalieren. Das ist die übliche Logik im IT-Support.",
-    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte"
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-meldungen",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-956",
@@ -621,7 +657,11 @@
     ],
     "erklaerungKurz": "\"150 picks per hour\", \"Operating temperature range -5°C to 45°C\", \"24 months parts and labor\", \"Ready for shipment within 4 weeks\" (= innerhalb von 4 Wochen) – alles korrekt außer dem Stromverbrauch (2,5 kW, nicht unter 2 kW).",
     "erklaerungLang": "Datenblätter (Datasheets) sind technische Spezifikationen. \"Throughput\" = Leistung pro Stunde, \"Operating temperature range\" = Betriebstemperaturbereich, \"Warranty ... parts and labor\" = Garantie für Teile und Arbeit, \"within 4 weeks\" = innerhalb von 4 Wochen (spätestens). \"2.5 kW\" ist nicht \"unter 2 kW\".",
-    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte"
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-technik",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M02-957",
@@ -652,6 +692,10 @@
     ],
     "erklaerungKurz": "\"Do NOT open attachments or click links from unexpected emails\" – das ist die zentrale Warnung.",
     "erklaerungLang": "Phishing-Warnungen folgen einem Schema: Identifikation der Bedrohung, Verhaltensregel (nicht öffnen), Reaktion bei Verdacht (melden, Passwort wechseln). \"Do NOT\" ist die Standardformulierung für Sicherheitsanweisungen. Mitarbeiter müssen verdächtige E-Mails aktiv melden, nicht ignorieren.",
-    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte"
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-meldungen",
+      "naehe": "kern"
+    }
   }
 ]
