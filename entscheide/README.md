@@ -119,3 +119,5 @@ Was sich dadurch aendert, was dafuer in Kauf genommen wird, wo es geprueft wird.
 | E091 | M03: alle 50 Ä plus 5 Zusatz-Ä umsetzen; Klasse N (Topologien, Verkabelung) nach Fragentiefe; Kurs 03 K1–K7; v2.14.7 | `E091-m03-umsetzung-kurs03.md` |
 | E092 | Nachscan N1–N3, FALL-02-e AP1-Tiefe, Kurs-Abgleich F1–F3 umsetzen; Kurs 08 wird angelegt (hebt 24.08. auf); v2.14.11 | `E092-nachscan-faelle-kursabgleich-kurs08.md` |
 | E093 | Kurs 08 (WiSo): Plan; WISO_SPICK_M08 geht in Kurs 08 auf; nur Vertiefung + Querverweis; volles Schema; zwei Commits, Patch beim 2. | `E093-kurs08-plan.md` |
+| E094 | A67 Kurs-Verweise anklickbar: Dialog + Kurs-Bereich, eigener Parser, Ziel X.Y, Schienen-Eintrag; hebt 17.09. „Verweis ist Text“ auf; Kursdateien lösen Release aus | `E094-kurs-verweise-anklickbar.md` |
+| E095 | Bewertung Lernersysteme: gewählte Vorschläge je Bericht (Ziehung V10 entfällt, Wissenspunkte V3 automatisch); ändert Austritt 07.12., „je Frage“ 08.12. | `E095-bewertung-lernersysteme.md` |

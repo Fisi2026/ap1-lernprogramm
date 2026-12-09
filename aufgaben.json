@@ -2,11 +2,19 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
-   "id": "A129",
-   "titel": "Bewertung Lernersysteme (Nutzer 09.12.): alle vier Berichte liegen in docs/bewertung/2026-12-09_*.md – zusammenfassen und dem Nutzer mit den A67-Entscheiden vorlegen; Sitzungen bew-* (Konto web.de) archivieren; offen aus den Berichten: Live-Pruefung Ziehung (B8/B12) und Kartenhilfen live",
+   "id": "A130",
+   "titel": "Umsetzung Bewertung (E095): Opus-Plan über alle gewählten Vorschläge (Fragetypen V1–V11, Ziehung ohne V10, Lernstand V1–V8, Wissenspunkte V1–V7 mit V3 automatisch), Überschneidungen Deck-Anteil/Herkunft/späte Wiederholung zusammenführen, vorher Ziehung V5 neu messen und Live-Prüfungen B8/B12 + Kartenhilfen nachholen; Prüfungsdatum 24.02.2027 bestätigen lassen",
    "status": "offen",
    "wer": "chat",
-   "beleg": "BUILD_LOG 395"
+   "beleg": "BUILD_LOG 396, E095"
+  },
+  {
+   "id": "A129",
+   "titel": "Bewertung Lernersysteme: vier Berichte übernommen, Nutzer hat gewählt (E095)",
+   "status": "erledigt",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 395",
+   "erledigt": "BUILD_LOG 396: E095"
   },
   {
    "id": "A125",
@@ -279,10 +287,10 @@
   },
   {
    "id": "A67",
-   "titel": "A67 Kurs-Verweise anklickbar: Plan docs/plaene/PLAN_VERWEISE.md fertig (BUILD_LOG 395) – Nutzer-Entscheide V1–V9 einholen (Empfehlung Weg A: Dialog ueber der Karte + Kurs-Bereich #kurs=X.Y), dann Bau T1–T3 parallel, T4 danach",
+   "titel": "A67 Kurs-Verweise anklickbar: Entscheide V1–V9 da (E094, 09.12.: Dialog + Kurs-Bereich, eigener Parser, Ziel X.Y, Schienen-Eintrag, Rückfrage, Kursdateien lösen Release aus) – Bau nach docs/plaene/PLAN_VERWEISE.md: T1–T3 parallel, T4 danach; Bump danach erfragen",
    "status": "offen",
    "wer": "chat",
-   "beleg": "BUILD_LOG 395"
+   "beleg": "BUILD_LOG 396, E094"
   },
   {
    "id": "A68",
