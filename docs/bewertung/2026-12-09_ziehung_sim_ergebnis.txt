@@ -1,0 +1,65 @@
+Pool 1513; Vorgabe uebenAP = beide; AP1 ziehbar 1247; beide ziehbar 1513
+bewertet (wichtigkeit) 1513 von 1513
+Stufen im Pool {"1":187,"2":546,"3":595,"4":185}
+## A: AP1, 70 % richtig, 40/Tag, 2000 Zuege (50 Tage)
+Zuege 2000, Pool-Fragen 1597, Quote 69 %
+Herkunft {"deck":1207,"generator":403,"fehlerdeck":390}
+ziehbar 1247, verschiedene gezogen 895, nie gezogen 352, mehrfach 510, AP2-Fragen gezogen 0
+Stufen gezogen {"1":153,"2":382,"3":808,"4":254}
+Gewicht (teilGewicht ap1) gezogen {"1":20,"2":163,"3":1414} | im ziehbaren Pool {"1":19,"2":131,"3":1097}
+Typen {"mehrfach":147,"mc":587,"zuordnung":141,"hotspot":28,"reihenfolge":29,"dropdown":154,"erklaeren":74,"baukasten":23,"rechenassistent":47,"lueckentext":10,"kalkulation":34,"szenario2":43,"beschriftung":21,"kreuztabelle":20,"freitext":111,"trace":31,"matrix":39,"fehlersuche":26,"konsole":19,"mtf":13}
+Gebiete {"A3":619,"A1":252,"A5":285,"A2":341,"A4":100}
+gleiches Thema direkt hintereinander 21; Fehler-Deck am Ende 290 Karten (faellig: 290); stufen {"2":5,"3":5,"4":57}
+Wiederkehr-Abstand (Zuege): n=702, min 12, median 456, max 1484
+falsch beantwortete Fragen 416, davon wiedergekommen 294
+beim ersten Mal richtig 612, davon nie wieder gezogen 263
+erste 300 Pool-Zuege: Anteil Gewicht 3 95 %; Pool-Anteil Gewicht 3 88 %
+Ziehungen je Frage nach Gewicht: 1: 1.05 (n=19), 2: 1.24 (n=131), 3: 1.29 (n=1097)
+## B: Vorgabe 'beide', 70 %, 500 Zuege
+Zuege 500, Pool-Fragen 397, Quote 72 %
+Herkunft {"deck":309,"generator":103,"fehlerdeck":88}
+ziehbar 1513, verschiedene gezogen 361, nie gezogen 1152, mehrfach 32, AP2-Fragen gezogen 38
+Stufen gezogen {"1":90,"2":159,"3":120,"4":28}
+Gewicht (teilGewicht beide) gezogen {"1":4,"2":27,"3":366} | im ziehbaren Pool {"1":21,"2":231,"3":1261}
+Typen {"mc":130,"zuordnung":46,"mehrfach":39,"dropdown":44,"hotspot":13,"erklaeren":33,"baukasten":4,"beschriftung":6,"mtf":5,"kalkulation":7,"kreuztabelle":4,"lueckentext":6,"fehlersuche":3,"reihenfolge":6,"freitext":11,"konsole":14,"szenario2":11,"matrix":6,"rechenassistent":7,"trace":2}
+Gebiete {"A5":93,"A2":76,"A3":133,"A4":18,"A1":39,"B2":16,"B3":20,"B1":2}
+gleiches Thema direkt hintereinander 4; Fehler-Deck am Ende 75 Karten (faellig: 75); stufen {"1":3,"2":24,"3":20,"4":17}
+## C: AP1, 30 % richtig, 60/Tag, 600 Zuege
+Zuege 600, Pool-Fragen 477, Quote 27 %
+Herkunft {"deck":369,"generator":123,"fehlerdeck":108}
+ziehbar 1247, verschiedene gezogen 425, nie gezogen 822, mehrfach 50, AP2-Fragen gezogen 0
+Stufen gezogen {"1":171,"2":220,"3":70,"4":16}
+Gewicht (teilGewicht ap1) gezogen {"1":10,"2":53,"3":414} | im ziehbaren Pool {"1":19,"2":131,"3":1097}
+Typen {"dropdown":45,"zuordnung":55,"lueckentext":6,"mc":166,"reihenfolge":16,"mehrfach":44,"erklaeren":41,"beschriftung":11,"baukasten":5,"kalkulation":11,"freitext":8,"hotspot":16,"rechenassistent":3,"konsole":12,"mtf":8,"trace":5,"kreuztabelle":10,"fehlersuche":6,"matrix":4,"szenario2":5}
+Gebiete {"A3":203,"A1":73,"A5":102,"A2":81,"A4":18}
+gleiches Thema direkt hintereinander 14; Fehler-Deck am Ende 317 Karten (faellig: 317); stufen {"1":55,"2":11,"3":1}
+## D: AP1, 100 % richtig, 600 Zuege
+Zuege 600, Pool-Fragen 450, Quote 100 %
+Herkunft {"deck":450,"generator":150}
+ziehbar 1247, verschiedene gezogen 450, nie gezogen 797, mehrfach 0, AP2-Fragen gezogen 0
+Stufen gezogen {"1":75,"2":122,"3":202,"4":51}
+Gewicht (teilGewicht ap1) gezogen {"1":6,"2":29,"3":415} | im ziehbaren Pool {"1":19,"2":131,"3":1097}
+Typen {"mc":151,"zuordnung":46,"mehrfach":47,"dropdown":44,"erklaeren":29,"beschriftung":6,"hotspot":7,"matrix":13,"kalkulation":8,"mtf":7,"baukasten":3,"konsole":4,"rechenassistent":15,"fehlersuche":8,"szenario2":13,"kreuztabelle":7,"trace":5,"lueckentext":3,"reihenfolge":7,"freitext":27}
+Gebiete {"A5":75,"A2":95,"A1":75,"A3":181,"A4":24}
+gleiches Thema direkt hintereinander 4; Fehler-Deck am Ende 0 Karten (faellig: 0); stufen {"2":6,"3":6,"4":54}
+## E: enges Thema "M07|Vertragsarten" (19 Fragen), 60 %, 100 Zuege
+Zuege 100, Pool-Fragen 75, Quote 65 %
+Herkunft {"deck":75,"generator":25}
+ziehbar 1247, verschiedene gezogen 16, nie gezogen 1231, mehrfach 9, AP2-Fragen gezogen 0
+Stufen gezogen {"1":1,"2":6,"3":20,"4":48}
+Gewicht (teilGewicht ap1) gezogen {"2":3,"3":72} | im ziehbaren Pool {"1":19,"2":131,"3":1097}
+Typen {"mc":26,"zuordnung":1,"beschriftung":1,"mehrfach":23,"kreuztabelle":20,"freitext":4}
+Gebiete {"A5":75}
+gleiches Thema direkt hintereinander 74; Fehler-Deck am Ende 9 Karten (faellig: 9); stufen {"4":1}
+E Folge (erste 40): M07-716 M07-717 M07-003 M07-301 M07-001 M07-960 M07-243 M07-401 M07-931 M07-302 M07-771 M07-052 M07-046 M07-015 M07-046 M07-302 M07-931 M07-015 M07-052 M07-052 M07-015 M07-046 M07-052 M07-015 M07-046 M07-015 M07-046 M07-931 M07-302 M07-018 M07-771 M07-401 M07-770 M07-931 M07-018 M07-401 M07-302 M07-771 M07-770 M07-052
+## F: 200 Deck-Karten faellig, danach 90 %, 40/Tag, 30 Tage
+Zuege 1200, Pool-Fragen 960, Quote 91 %
+Herkunft {"deck":720,"generator":240,"fehlerdeck":240}
+ziehbar 1247, verschiedene gezogen 704, nie gezogen 543, mehrfach 188, AP2-Fragen gezogen 0
+Stufen gezogen {"1":103,"2":207,"3":487,"4":163}
+Gewicht (teilGewicht ap1) gezogen {"1":12,"2":99,"3":849} | im ziehbaren Pool {"1":19,"2":131,"3":1097}
+Typen {"erklaeren":50,"mc":349,"mehrfach":84,"reihenfolge":30,"lueckentext":12,"zuordnung":93,"hotspot":14,"dropdown":83,"kalkulation":15,"rechenassistent":27,"trace":19,"matrix":28,"szenario2":24,"freitext":74,"baukasten":12,"mtf":7,"beschriftung":15,"kreuztabelle":7,"fehlersuche":13,"konsole":4}
+Gebiete {"A3":280,"A1":228,"A5":230,"A4":59,"A2":163}
+gleiches Thema direkt hintereinander 15; Fehler-Deck am Ende 155 Karten (faellig: 155); stufen {"1":1,"2":3,"3":2,"4":61}
+F Deck-Ziehungen je Tag: {"0":8,"1":8,"2":8,"3":8,"4":8,"5":8,"6":8,"7":8,"8":8,"9":8,"10":8,"11":8,"12":8,"13":8,"14":8,"15":8,"16":8,"17":8,"18":8,"19":8,"20":8,"21":8,"22":8,"23":8,"24":8,"25":8,"26":8,"27":8,"28":8,"29":8}
+Tagesserie frisch: {"gebiet":"A1","ids":["M02-957","M02-703","M02-732","M01-105","M02-963"]}; nach A: {"gebiet":"A4","ids":["M07-037","M07-219","M07-220","M07-044","M07-441"]}

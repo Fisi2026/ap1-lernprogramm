@@ -2,6 +2,13 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
+   "id": "A129",
+   "titel": "Bewertung Lernersysteme (Nutzer 09.12.): alle vier Berichte liegen in docs/bewertung/2026-12-09_*.md – zusammenfassen und dem Nutzer mit den A67-Entscheiden vorlegen; Sitzungen bew-* (Konto web.de) archivieren; offen aus den Berichten: Live-Pruefung Ziehung (B8/B12) und Kartenhilfen live",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 395"
+  },
+  {
    "id": "A125",
    "titel": "PLAN_E3 Z. 42/73/76/113 an A120 anpassen: Deck-Karten desselben Punkts dürfen Gegenstück sein (Nutzer-Entscheid 08.12.)",
    "status": "erledigt",
@@ -192,7 +199,7 @@
   },
   {
    "id": "A101",
-   "titel": "Plugin 1.3.32 (Release werkzeuge-fisi1.3.32-shell1.2.1 signiert, .plugin beim Nutzer): Installation in beiden Konten abwarten, sha1 pruefen (bash tools/plugin/soll.sh <konto>), installiert.txt nachziehen",
+   "titel": "Plugin 1.3.32: Konto web.de installiert (sha1 = Soll, 09.12.); Konto gmail noch 1.3.31 – dort installieren, sha1 pruefen (bash tools/plugin/soll.sh gmail), installiert.txt nachziehen",
    "status": "offen",
    "wer": "chat",
    "beleg": "BUILD_LOG 383"
@@ -220,9 +227,10 @@
   {
    "id": "A98",
    "titel": "PC: node_modules ws/minimatch abweichend (`bash tools/einrichten.sh`); Training Shell ist aktuell (3fb6251a, gemessen 09.12.)",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 381 (start.sh 07.12.)"
+   "beleg": "BUILD_LOG 381 (start.sh 07.12.)",
+   "erledigt": "BUILD_LOG 395: einrichten.sh --pruefe 09.12. Wurzel/neu node_modules passen zum Lockfile"
   },
   {
    "id": "A92",
@@ -271,10 +279,10 @@
   },
   {
    "id": "A67",
-   "titel": "Vorgemerkt aus der Sichtprüfung 03.12. (nur auf Nutzer-Zuruf): Kurstext in der App – Verweis „Siehe Modul 0X, Abschnitt X.Y“ anklickbar machen (groß: Opus-Plan + Nutzer-Entscheid); App-Version in den Einstellungen und Umbruch der Gebiets-Reiter an der Teilgrenze A|B erledigt mit BUILD_LOG 366",
+   "titel": "A67 Kurs-Verweise anklickbar: Plan docs/plaene/PLAN_VERWEISE.md fertig (BUILD_LOG 395) – Nutzer-Entscheide V1–V9 einholen (Empfehlung Weg A: Dialog ueber der Karte + Kurs-Bereich #kurs=X.Y), dann Bau T1–T3 parallel, T4 danach",
    "status": "offen",
    "wer": "chat",
-   "beleg": "BUILD_LOG 362"
+   "beleg": "BUILD_LOG 395"
   },
   {
    "id": "A68",

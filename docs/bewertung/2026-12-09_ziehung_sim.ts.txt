@@ -1,0 +1,132 @@
+/* Wegwerf-Simulation der Ziehung (Bewertung 09.12.2026). Nichts davon gehoert in die App. */
+import { test } from "vitest";
+import { writeFileSync } from "node:fs";
+import { ladePool, FRAGEN, frageMitId, nachPunkt } from "@/daten/laden";
+import type { Frage } from "@/daten/typen";
+import { leererStand, type Lernstand } from "@/kern/stand";
+import { nachDemZiehen } from "@/kern/ziehen";
+import { zieheFuerUeben } from "@/kern/uebenablauf";
+import { uebenUndAuswahl, uebenPasst, typVon } from "@/kern/auswahl";
+import { verbuche } from "@/kern/verbuchen";
+import { teilGewicht } from "@/kern/wichtigkeit";
+import { gebietFuer } from "@/kern/lernen";
+import { baueTagesserie } from "@/kern/tagesserie";
+import { TAG_MS } from "@/kern/tabellen/konfig";
+
+function mulberry(seed: number) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const out: string[] = [];
+const log = (s: string) => { out.push(s); };
+
+interface Lauf { n: number; proTag: number; p: (f: Frage, s: Lernstand) => boolean; stand: Lernstand; seed: number; generator?: boolean }
+function lauf(l: Lauf) {
+  const rng = mulberry(l.seed);
+  let s = l.stand; let heute = Date.UTC(2026, 11, 10, 8);
+  let serie: string[] = []; let letzte: string[] = [];
+  const zuege: { id: string | null; herk: string; f?: Frage; richtig?: boolean; fuer?: string; tag: number }[] = [];
+  for (let i = 0; i < l.n; i++) {
+    const tag = Math.floor(i / l.proTag);
+    heute = Date.UTC(2026, 11, 10, 8) + tag * TAG_MS + (i % l.proTag) * 60000;
+    const z = zieheFuerUeben({ stand: s, alle: FRAGEN, nachId: frageMitId, letzteThemen: letzte, serie, heute, rng, punktDeck: true, nachPunkt },
+      (f) => uebenUndAuswahl(s, f), () => (l.generator === false ? null : ({ id: "gen", thema: "gen", modul: "M01" } as never)));
+    if (z.serieVerbraucht) serie = serie.slice(1);
+    if (z.ergebnis.art === "leer") { zuege.push({ id: null, herk: "leer", tag }); break; }
+    if (z.zug) s = nachDemZiehen(s, z.zug, z.frage);
+    if (z.ergebnis.art === "zufall") { zuege.push({ id: null, herk: "generator", tag }); continue; }
+    const f = z.frage!; const r = l.p(f, s);
+    letzte = [...letzte, f.thema].slice(-2);
+    s = verbuche(s, f, r, { heute, ...(z.ergebnis.fuer ? { deckFuer: z.ergebnis.fuer, frageZu: frageMitId } : {}) });
+    zuege.push({ id: f.id, herk: z.ergebnis.herkunft, f, richtig: r, fuer: z.ergebnis.fuer, tag });
+  }
+  return { s, zuege };
+}
+function auswerten(name: string, r: ReturnType<typeof lauf>, teil: "ap1" | "ap2" | "beide" = "ap1") {
+  const z = r.zuege; const pool = z.filter((x) => x.f);
+  const herk: Record<string, number> = {}; for (const x of z) herk[x.herk] = (herk[x.herk] ?? 0) + 1;
+  const ids = new Map<string, number>(); for (const x of pool) ids.set(x.id!, (ids.get(x.id!) ?? 0) + 1);
+  const ziehbar = FRAGEN.filter((f) => uebenPasst(r.s, f));
+  const nie = ziehbar.filter((f) => !ids.has(f.id)).length;
+  const mehrfach = [...ids.values()].filter((v) => v > 1).length;
+  const ap2 = pool.filter((x) => x.f!.pruefungsteil === "AP2").length;
+  const stufe: Record<string, number> = {}; for (const x of pool) stufe[x.f!.schwierigkeit] = (stufe[x.f!.schwierigkeit] ?? 0) + 1;
+  const gw: Record<string, number> = {}; for (const x of pool) { const g = teilGewicht(x.f!, teil); gw[g] = (gw[g] ?? 0) + 1; }
+  const gwPool: Record<string, number> = {}; for (const f of ziehbar) { const g = teilGewicht(f, teil); gwPool[g] = (gwPool[g] ?? 0) + 1; }
+  const typ: Record<string, number> = {}; for (const x of pool) { const t = typVon(x.f!); typ[t] = (typ[t] ?? 0) + 1; }
+  let gleichThemaFolge = 0; for (let i = 1; i < pool.length; i++) if (pool[i]!.f!.thema === pool[i - 1]!.f!.thema && pool[i]!.f!.modul === pool[i - 1]!.f!.modul) gleichThemaFolge++;
+  const geb: Record<string, number> = {}; for (const x of pool) { const g = gebietFuer(x.f!) ?? "?"; geb[g] = (geb[g] ?? 0) + 1; }
+  const deck = Object.keys(r.s.fehlerDeck).length;
+  const quote = pool.filter((x) => x.richtig).length / Math.max(1, pool.length);
+  log(`## ${name}\nZuege ${z.length}, Pool-Fragen ${pool.length}, Quote ${(quote * 100).toFixed(0)} %`);
+  log(`Herkunft ${JSON.stringify(herk)}`);
+  log(`ziehbar ${ziehbar.length}, verschiedene gezogen ${ids.size}, nie gezogen ${nie}, mehrfach ${mehrfach}, AP2-Fragen gezogen ${ap2}`);
+  log(`Stufen gezogen ${JSON.stringify(stufe)}`);
+  log(`Gewicht (teilGewicht ${teil}) gezogen ${JSON.stringify(gw)} | im ziehbaren Pool ${JSON.stringify(gwPool)}`);
+  log(`Typen ${JSON.stringify(typ)}`);
+  log(`Gebiete ${JSON.stringify(geb)}`);
+  log(`gleiches Thema direkt hintereinander ${gleichThemaFolge}; Fehler-Deck am Ende ${deck} Karten (faellig: ${Object.values(r.s.fehlerDeck).filter((e) => e.due <= Date.UTC(2026, 11, 10) + 400 * TAG_MS).length}); stufen ${JSON.stringify(Object.values(r.s.themaLevel).reduce((a: Record<string, number>, v) => { a[String(v)] = (a[String(v)] ?? 0) + 1; return a; }, {}))}`);
+  return { ids, pool };
+}
+
+test("sim", async () => {
+  await ladePool();
+  const ap1 = () => { const s = leererStand(); s.uebenAP = "ap1"; return s; };
+  const beide = () => leererStand();
+  log(`Pool ${FRAGEN.length}; Vorgabe uebenAP = ${leererStand().uebenAP}; AP1 ziehbar ${FRAGEN.filter((f) => uebenPasst(ap1(), f)).length}; beide ziehbar ${FRAGEN.filter((f) => uebenPasst(beide(), f)).length}`);
+  const bew = FRAGEN.filter((f) => f.modul !== "M09" && f.wichtigkeit).length;
+  log(`bewertet (wichtigkeit) ${bew} von ${FRAGEN.filter((f) => f.modul !== "M09").length}`);
+  // Stufenverteilung im Pool
+  const st: Record<string, number> = {}; for (const f of FRAGEN) if (f.modul !== "M09") st[f.schwierigkeit] = (st[f.schwierigkeit] ?? 0) + 1;
+  log(`Stufen im Pool ${JSON.stringify(st)}`);
+
+  // A: realistischer Lerner, 70 % richtig, 40/Tag, 2000 Zuege, AP1
+  const pA = (seed: number) => { const r = mulberry(seed); return () => r() < 0.7; };
+  const pa = pA(7);
+  const A = lauf({ n: 2000, proTag: 40, p: () => pa(), stand: ap1(), seed: 1 });
+  const a = auswerten("A: AP1, 70 % richtig, 40/Tag, 2000 Zuege (50 Tage)", A);
+  // Wiederkehr: Abstand in Zuegen zwischen zwei Ziehungen derselben Frage
+  const pos = new Map<string, number[]>(); a.pool.forEach((x, i) => { const l = pos.get(x.id!) ?? []; l.push(i); pos.set(x.id!, l); });
+  const abst: number[] = []; for (const l of pos.values()) for (let i = 1; i < l.length; i++) abst.push(l[i]! - l[i - 1]!);
+  abst.sort((x, y) => x - y);
+  log(`Wiederkehr-Abstand (Zuege): n=${abst.length}, min ${abst[0]}, median ${abst[Math.floor(abst.length / 2)]}, max ${abst.at(-1)}`);
+  // falsch beantwortete: wie oft kamen sie wieder
+  const falsch = new Set(a.pool.filter((x) => !x.richtig).map((x) => x.id!));
+  const wieder = [...falsch].filter((id) => (a.ids.get(id) ?? 0) > 1).length;
+  log(`falsch beantwortete Fragen ${falsch.size}, davon wiedergekommen ${wieder}`);
+  // richtig beim ersten Mal, nie wieder
+  const erstRichtig = new Set<string>(); const gesehen = new Set<string>();
+  for (const x of a.pool) { if (!gesehen.has(x.id!)) { gesehen.add(x.id!); if (x.richtig) erstRichtig.add(x.id!); } }
+  log(`beim ersten Mal richtig ${erstRichtig.size}, davon nie wieder gezogen ${[...erstRichtig].filter((id) => a.ids.get(id) === 1).length}`);
+  // erste 200 Zuege: Wichtigkeit
+  const fr = a.pool.slice(0, 300); const g3 = fr.filter((x) => teilGewicht(x.f!, "ap1") === 3).length;
+  log(`erste 300 Pool-Zuege: Anteil Gewicht 3 ${(g3 / fr.length * 100).toFixed(0)} %; Pool-Anteil Gewicht 3 ${(FRAGEN.filter((f) => uebenPasst(ap1(), f) && teilGewicht(f, "ap1") === 3).length / FRAGEN.filter((f) => uebenPasst(ap1(), f)).length * 100).toFixed(0)} %`);
+  // Gewicht vs. Haeufigkeit ueber 2000 Zuege: mittlere Ziehungen je Frage pro Gewicht
+  const jeG: Record<string, { n: number; z: number }> = {};
+  for (const f of FRAGEN.filter((f) => uebenPasst(ap1(), f))) { const g = String(teilGewicht(f, "ap1")); const e = jeG[g] ?? (jeG[g] = { n: 0, z: 0 }); e.n++; e.z += a.ids.get(f.id) ?? 0; }
+  log(`Ziehungen je Frage nach Gewicht: ${Object.entries(jeG).map(([g, e]) => `${g}: ${(e.z / e.n).toFixed(2)} (n=${e.n})`).join(", ")}`);
+
+  // B: Vorgabe-Lerner ohne Teilwahl (uebenAP beide)
+  const pb = pA(8); auswerten("B: Vorgabe 'beide', 70 %, 500 Zuege", lauf({ n: 500, proTag: 40, p: () => pb(), stand: beide(), seed: 2 }), "beide");
+  // C: viele Fehler (30 % richtig)
+  const pc = pA(9); const pcF = (() => { const r = mulberry(9); return () => r() < 0.3; })();
+  const C = lauf({ n: 600, proTag: 60, p: () => pcF(), stand: ap1(), seed: 3 }); auswerten("C: AP1, 30 % richtig, 60/Tag, 600 Zuege", C);
+  void pc;
+  // D: alles richtig
+  const D = lauf({ n: 600, proTag: 60, p: () => true, stand: ap1(), seed: 4 }); auswerten("D: AP1, 100 % richtig, 600 Zuege", D);
+  // E: enger Filter (ein Thema) 100 Zuege, 60 % richtig
+  const thema = FRAGEN.find((f) => f.modul === "M07" && uebenPasst(ap1(), f))!;
+  const sE = ap1(); sE.themen = [thema.modul + "|" + thema.thema];
+  const pe = (() => { const r = mulberry(11); return () => r() < 0.6; })();
+  const E = lauf({ n: 100, proTag: 100, p: () => pe(), stand: sE, seed: 5 });
+  const e = auswerten(`E: enges Thema "${thema.modul}|${thema.thema}" (${FRAGEN.filter((f) => uebenUndAuswahl(sE, f)).length} Fragen), 60 %, 100 Zuege`, E);
+  const rep = e.pool.map((x) => x.id); log(`E Folge (erste 40): ${rep.slice(0, 40).join(" ")}`);
+  // F: Fehler-Deck-Last: viele Fehler an Tag 1, danach 90 %: wie schnell wird das Deck abgebaut
+  const pf = (() => { const r = mulberry(12); return (f: Frage, s: Lernstand) => { void f; void s; return r() < 0.9; }; })();
+  let sF = ap1(); const viele = FRAGEN.filter((f) => uebenPasst(sF, f)).slice(0, 200);
+  for (const f of viele) sF = verbuche(sF, f, false, { heute: Date.UTC(2026, 11, 9, 8) });
+  const F = lauf({ n: 1200, proTag: 40, p: pf, stand: sF, seed: 6 });
+  const tagesDeck: Record<number, number> = {}; for (const x of F.zuege) if (x.herk === "fehlerdeck") tagesDeck[x.tag] = (tagesDeck[x.tag] ?? 0) + 1;
+  auswerten("F: 200 Deck-Karten faellig, danach 90 %, 40/Tag, 30 Tage", F);
+  log(`F Deck-Ziehungen je Tag: ${JSON.stringify(tagesDeck)}`);
+  // Tagesserie: Gebiet bei frischem Stand und nach A
+  log(`Tagesserie frisch: ${JSON.stringify(baueTagesserie(ap1(), FRAGEN, mulberry(1)))}; nach A: ${JSON.stringify(baueTagesserie(A.s, FRAGEN, mulberry(1)))}`);
+  writeFileSync("../_to_delete/sim/ergebnis.txt", out.join("\n"));
+});
