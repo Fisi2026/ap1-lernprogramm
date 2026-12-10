@@ -7,7 +7,7 @@
     "mcp__ccd_session__start_session",
     "mcp__ccd_session_mgmt__archive_session"
   ] },
-  "env": { "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "1" },
+  "env": { "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "1", "CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION": "false", "CLAUDE_CODE_GOAL_CHECKIN_MINUTES": "0" },
   "hooks": {
     "SessionStart": [ { "hooks": [ { "type": "command",
       "command": "bash \"$CLAUDE_PROJECT_DIR/tools/postfach.sh\" start", "timeout": 30 } ] } ],

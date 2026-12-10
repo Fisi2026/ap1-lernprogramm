@@ -2,8 +2,22 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
+   "id": "A133",
+   "titel": "Plugin fisi 1.3.35 (Kontext-Sparen, BUILD_LOG 407): `bash tools/werkzeug_release.sh` (Training Shell), .plugin per SendUserFile, Installation in beiden Konten, `tools/plugin/installiert.txt`; Vorschlag Maßnahme 2 („Meldungen an die Leitung ≤ 2 Zeilen, Inhalt als Datei“) in regeln/git.md",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "Nutzer 10.12. · BUILD_LOG 407"
+  },
+  {
+   "id": "A134",
+   "titel": "computer-use, scheduled-tasks, mcp-registry in der App abschalten (Maßnahme 5 Kontext-Sparen, je 0 Aufrufe)",
+   "status": "offen",
+   "wer": "nutzer",
+   "beleg": "Nutzer 10.12. · BUILD_LOG 407"
+  },
+  {
    "id": "A131",
-   "titel": "Zugprobe Fragenqualität: Pool C/D, Code A/B gesichert (BUILD_LOG 406); offen: zp-rechnen übernehmen (Zwischenstand, 159 Fragen + 249 Gegenproben; Nutzer-Funde „1,024“ = 1.024, „577.5“ falsch) und kontext-sparen übernehmen (Plugin-Bump + Maßnahme 5 fragen), Regel-Sitzung Pakete 1–6 + 24 SVG-Fragen < 9 px, pruefer über Code B, Code A Sollte „7,45 GB“, Pool-C-Rest (umsetzung_pool_c.md); dann EIN Release (Bump fragen), Live-Prüfung, Postfach PR 2 (docs/plaene/PLAN_ZUGPROBE.md)",
+   "titel": "Zugprobe Fragenqualität: Pool C/D, Code A/B gesichert (BUILD_LOG 406); offen: zp-rechnen übernehmen (Zwischenstand, 159 Fragen + 249 Gegenproben; Nutzer-Funde „1,024“ = 1.024, „577.5“ falsch), Regel-Sitzung Pakete 1–6 + 24 SVG-Fragen < 9 px, pruefer über Code B, Code A Sollte „7,45 GB“, Pool-C-Rest (umsetzung_pool_c.md); dann EIN Release (Bump fragen), Live-Prüfung, Postfach PR 2 (docs/plaene/PLAN_ZUGPROBE.md)",
    "status": "offen",
    "wer": "chat",
    "beleg": "PLAN_ZUGPROBE, Nutzer 10.12. · BUILD_LOG 406"
@@ -223,9 +237,9 @@
   {
    "id": "A101",
    "titel": "Zweig sicherung/leitung28-2026-12-09 auf dem Remote löschen (Auto-Modus lehnte ab); Plugin 1.3.34 in beiden Konten bestätigt (web.de 10.12., BUILD_LOG 405)",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 398, 399"
+   "beleg": "BUILD_LOG 398, 399 · BUILD_LOG 407 (git ls-remote: Zweig weg)"
   },
   {
    "id": "A100",

@@ -1,7 +1,8 @@
 /* fisi/hooks/limits.ts - Messung von Kontext und Kontolimits fuer das Modell (BUILD_LOG 137).
    Gemessen 11.10.2026: In Cloud-Chats der Desktop-App zeichnet die App weder $.ui.status noch Toast
    noch den Balken ueber dem Prompt - darum nur Text fuer das Modell, keine Anzeige.
-   - Jeder Nutzer-Prompt bekommt eine Zeile "[limits] ..." als unsichtbaren Kontext.
+   - Der erste Nutzer-Prompt bekommt eine Zeile "[limits] ..." als unsichtbaren Kontext; weitere nur nach Bewegung
+     oder bei anstehendem Riegel (10.12.2026, siehe unten bei `gesehen`).
    - Nach Tool-Ergebnissen nur, wenn sich ein Wert um >= SCHRITT bewegt hat (haengt hinten an,
      der Prompt-Cache bleibt).
    - Erreicht ein Wert eine Schwelle, kommt eine Zeile "[limits] SCHWELLE ..." - nur dann zeigt der
@@ -34,7 +35,7 @@ let startK: number | undefined
 /* 17.10.2026 (BUILD_LOG 217): auch die noch NICHT zugestellten SCHWELLE-Zeilen (offen) liegen im Store. Gemessen 17.10.:
    7T 95 % fiel nach dem letzten Werkzeugaufruf einer Runde, `ueber` war gesichert, die Zeile nur im Speicher - der
    Container-Neustart 17:54 verschluckte sie. Jetzt: sichern bei jeder Aenderung, leeren erst nach der Zustellung. */
-type Sitzung = { startK: number; ueber: string[]; unsicher?: boolean; offen?: string[]; fertig?: string }
+type Sitzung = { startK: number; ueber: string[]; unsicher?: boolean; offen?: string[]; fertig?: string; gesehen?: boolean }
 const PREFIX = 'sitzung:'
 const ALT_MS = 7 * 24 * 3600 * 1000
 /* Kein Eintrag, aber schon mehr als UNSICHER_K Tokens: Plugin mitten im Chat installiert - der Startwert ist dann nur
@@ -48,9 +49,17 @@ let geladen: Promise<void> | undefined
    nur als Satz in [regeln] und im Skill (Nutzer: „warum noch kein neuer orcha chat“ / „stelle sicher das das in zukunft
    nicht passiert“). Jetzt deterministisch: sieht ein Werkzeugergebnis die Zeile, die tools/gitc.sh nach einem
    gelungenen PR-Push schreibt, merkt der Hook das im Store; ab dann traegt JEDE [limits]-Zeile das Praefix. */
-export const PUSH_MUSTER = /\[gitc\] Zweig (pr\/\S+) = HEAD ([0-9a-f]{7,40}) gepusht/
+/* 10.12.2026: nur am Zeilenanfang (gitc.sh:142 schreibt per echo). Gemessen 10.12.: `cat tools/plugin/limits_probe.mjs` zeigte
+   die Probe-Zeile `const PUSH = '[gitc] Zweig …` - die Unter-Sitzung bekam ETAPPE FERTIG ohne Push. */
+export const PUSH_MUSTER = /^\[gitc\] Zweig (pr\/\S+) = HEAD ([0-9a-f]{7,40}) gepusht/m
 export const ETAPPE_FERTIG = '⛔ ETAPPE FERTIG (Push in dieser Sitzung): keine neue Etappe hier - nach Merge + gitc.sh nachziehen neue Leit-Sitzung STARTEN (start_session, Brief mit laufenden Unterchats + IDs), dann diese archivieren; nicht vorschlagen, nicht fragen.'
 let fertig: string | undefined
+/* 10.12.2026 (Kontext sparen, docs/befunde/kontext_sparen_2026-12.md): prompt.submit traegt [limits] und [regeln] nicht mehr
+   bei JEDEM Prompt. Gemessen 10.12.: beide Zeilen zusammen ~105 Tokens je Nutzer-Nachricht, dazu Cross-Session-Nachrichten
+   (jede ist ein Prompt). Jetzt: [regeln] nur beim ersten Prompt der Sitzung, bei offener SCHWELLE, UEBERGABE FAELLIG oder
+   ETAPPE FERTIG; [limits] nur beim ersten Prompt, nach Bewegung >= SCHRITT (wie tool.call) oder wenn ein Riegel ansteht.
+   gesehen liegt im Store, damit ein Container-Neustart die Sitzung nicht wieder fuer „neu“ haelt. */
+let gesehen = false
 const kNow = (u: SessionUsage) => (u.context.tokens ? Math.round(u.context.tokens / 1000) : undefined)
 const SCHRITT = 5
 /* 14.10.2026 (BUILD_LOG 174): ab ENG Prozent meldet ein Tool-Ergebnis schon bei 1 Punkt Bewegung. Gemessen:
@@ -60,7 +69,7 @@ const schritt = (v: number) => (v >= ENG ? 1 : SCHRITT)
 /* Was „sichern" heisst (frueher Skill token-wache, Abschnitt „Alarm"). */
 /* 01.12.2026 (Plugin 1.3.22, Lehren 01.12. in regeln/messen.md + regeln/git.md): zwei Nutzer-Regeln, die als Doku-Satz im
    Skill gebrochen wurden (Hauptsitzung begann eine teilbare Etappe seriell; Rueckfragen ohne gemessene Empfehlung). Darum steht
-   die Erinnerung hier: jeder Nutzer-Prompt traegt sie, in jeder Sitzung beider Konten. Nur prompt.submit (nicht tool.call),
+   die Erinnerung hier: Nutzer-Prompts tragen sie (seit 10.12.2026 nur erster Prompt + bei Riegel, s. `gesehen`), in jeder Sitzung beider Konten. Nur prompt.submit (nicht tool.call),
    damit sie je Runde EINMAL kostet (~60 Tokens). Kurz halten - Wortlaut der Regeln: Skill fisi-lernapp. */
 export const REGELN = '[regeln] Etappe zuerst zerlegen (Worktree-Sitzung, nur Orchestrator) oder 1 Satz warum nicht · Rückfrage nur nach Messung, (Empfohlen) mit Beleg zuerst · Etappe fertig/50 %: Leit-Sitzung STARTEN, nie vorschlagen · Zweig übernommen: sofort archivieren'
 /* 03.12.2026 (Plugin 1.3.24, BUILD_LOG 367): absolute Uebergabe-Schwelle. Nutzer-Regel 25.11.2026 (Memory
@@ -111,6 +120,7 @@ const lade = ($: Hof) =>
       for (const x of r.ueber ?? []) ueber.add(x)
       for (const x of r.offen ?? []) if (!offen.includes(x)) offen.push(x)
       fertig ??= r.fertig
+      gesehen ||= r.gesehen === true
     }
     const jetzt = await $.clock.now()
     for (const key of await $.store.keys()) {
@@ -119,7 +129,7 @@ const lade = ($: Hof) =>
   })().catch(() => undefined))
 const sichere = async ($: Hof) => {
   if (!schluessel || startK === undefined) return
-  const s: Sitzung = { startK, ueber: [...ueber], unsicher, offen, ...(fertig ? { fertig } : {}) }
+  const s: Sitzung = { startK, ueber: [...ueber], unsicher, offen, ...(fertig ? { fertig } : {}), ...(gesehen ? { gesehen } : {}) }
   await $.store.set(schluessel, s).catch(() => undefined)
 }
 const faellig = (u: SessionUsage) => (prozent(u.context) ?? 0) >= UEBERGABE_PROZENT
@@ -168,6 +178,7 @@ const pruefe = (u: SessionUsage): boolean => {
   }
   return neu
 }
+const bewegt = (u: SessionUsage) => Object.entries(werte(u)).some(([k, v]) => v !== undefined && v - (gemeldet[k] ?? -100) >= schritt(v))
 const merke = (u: SessionUsage) => {
   const w = werte(u)
   gemeldet = Object.fromEntries(Object.entries(w).map(([k, v]) => [k, v ?? -100]))
@@ -183,15 +194,28 @@ export const register: Register = (on) => {
 
   on('prompt.submit', async ($, e, next) => {
     const u = letzte ?? (await $.session.usage().catch(() => undefined))
-    if (!u) return next({ ...e, context: [...(e.context ?? []), REGELN] })
+    if (!u) {
+      if (gesehen) return next(e)
+      gesehen = true
+      return next({ ...e, context: [...(e.context ?? []), REGELN] })
+    }
     await lade($)
-    if (pruefe(u)) await sichere($)
-    merke(u)
-    const extra = [`[limits] ${zeile(u)}`, ...offen, REGELN]
+    const erst = !gesehen
+    gesehen = true
+    let neu = pruefe(u) || erst
+    const riegel = offen.length > 0 || faellig(u) || fertig !== undefined
+    const extra: string[] = []
+    if (erst || riegel || bewegt(u)) {
+      merke(u)
+      extra.push(`[limits] ${zeile(u)}`, ...offen)
+    }
+    if (erst || riegel) extra.push(REGELN)
     if (offen.length > 0) {
       offen = []
-      await sichere($)
+      neu = true
     }
+    if (neu) await sichere($)
+    if (extra.length === 0) return next(e)
     return next({ ...e, context: [...(e.context ?? []), extra.join('\n')] })
   }).catch(($, e, next) => next(e))
 
@@ -209,9 +233,7 @@ export const register: Register = (on) => {
       await sichere($)
     }
     if (!letzte) return treffer ? { ...r, context: [...(r.context ?? []), `[limits] ${ETAPPE_FERTIG}`] } as typeof r : r
-    const w = werte(letzte)
-    const bewegt = Object.entries(w).some(([k, v]) => v !== undefined && v - (gemeldet[k] ?? -100) >= schritt(v))
-    if (!bewegt && offen.length === 0 && !treffer) return r
+    if (!bewegt(letzte) && offen.length === 0 && !treffer) return r
     merke(letzte)
     const extra = [`[limits] ${zeile(letzte)}`, ...offen]
     if (offen.length > 0) {
