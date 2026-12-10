@@ -197,3 +197,15 @@
 - Kein Version-Bump (nur Tests); Bau in v2/ unverändert erwartet.
 
 **Damit offen:** A130 Rest: Live-Prüfung des A130-Baus im eingebauten Browser (H-Herkunftszeile mit fälliger Fehler-Deck-Karte und Nachprüfung, Leerzeichen „wieder — bei“); optional Lernzuwachs-Modell der Simulation (~1 h, Werte angenommen; Bericht docs/bewertung/2026-12-10_a130_f2_messung.md) · Plugin fisi 1.3.34 in web.de installieren (Nutzer), danach bash tools/plugin/ordnerhash.sh <Ordner> gegen SOLL fisi-lernapp=30fea50b hooks=f95c6a53 und tools/plugin/installiert.txt nachziehen (gmail erledigt 10.12.); Zweig sicherung/leitung28-2026-12-09 auf dem Remote löschen (Auto-Modus lehnte ab) · Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen
+
+## 10.12.2026 (401) - Leitung 34 (gmail): A130 live geprüft · Herkunftszeile bricht jetzt um (Scrollbalken) · kein App-Bump
+
+**Modell:** Sonnet 5.5 (Leitung 34). **Zerlegung:** keine – eine Live-Prüfung plus eine CSS-Zeile.
+- **Live-Prüfung** im eingebauten Browser, `https://ap1-lernprogramm.fisi2026lernapp.workers.dev/?v=5e4eedc` (Fenster 1024 px), Lernstand je Fall im localStorage angelegt (vorher leer, danach wieder entfernt); je Fall Screenshot, `read_console_messages` onlyErrors: keine.
+  - Leeres Fehler-Deck: „beim Üben von selbst wieder — bei bis zu 10 fälligen Karten“ (Leerzeichen da).
+  - Fällige Fehler-Karte M01-001 (`gut` 1, `uebenZaehler` 4): Gegenstück M01-017 mit „Wiederholung zu Merkmale eines Projekts nach DIN 69901 (Gutschrift 1 von 2)“.
+  - Nachprüfung (`seit` vor 22 Tagen, `uebenZaehler` 3): „Nachprüfung: vor 3 Wochen richtig“.
+  - Früher Austritt (`due - seit` = 7 Tage): „Nachprüfung: Punkt inzwischen sicher“.
+- **Fund + Fix:** das Badge der Fehler-Karte war `whitespace-nowrap` (Vorgabe `badge.tsx`) → linke Spalte 490 statt 481 px, waagrechter Scrollbalken (ohne Badge keiner). `Merkmalzeile.tsx`: `h-auto max-w-full shrink whitespace-normal`. Im lokalen Bau gemessen: Badge zweizeilig, 0 Elemente mit waagrechtem Überlauf.
+
+**Damit offen:** A130 Rest: optional Lernzuwachs-Modell der Simulation (~1 h, Werte angenommen; Bericht docs/bewertung/2026-12-10_a130_f2_messung.md) · Plugin fisi 1.3.34 in web.de installieren (Nutzer), danach bash tools/plugin/ordnerhash.sh <Ordner> gegen SOLL fisi-lernapp=30fea50b hooks=f95c6a53 und tools/plugin/installiert.txt nachziehen (gmail erledigt 10.12.); Zweig sicherung/leitung28-2026-12-09 auf dem Remote löschen (Auto-Modus lehnte ab) · Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen

@@ -24,7 +24,8 @@ export function Merkmalzeile({ frage, herkunft, hinweis }: {
           sie nicht noch einmal zaehlt. Die alte App zeigt dasselbe
           (hinweisFD, hinweisSerie). */}
       {herkunft === "fehlerdeck" && (
-        <Badge className="font-normal">
+        /* Mit langem Punkt-Titel umbrechen statt die Spalte zu sprengen (Live-Fund 10.12.2026: Scrollbalken). */
+        <Badge className="h-auto max-w-full shrink whitespace-normal font-normal">
           {hinweis?.art === "fehler" ? fehlerText(hinweis) : "Wiederholung (Fehler-Deck)"}
         </Badge>
       )}
