@@ -18,9 +18,9 @@
    ============================================================================ */
 import { CONFIG } from "./tabellen/konfig.ts";
 import { AP1_AUFGABEN as AP1_TABELLE } from "./tabellen/pruefung.ts";
-import { gradeSim } from "./bewertung.ts";
+import { istOffen, selbstAnteil, teilPunkte, type SelbstWert } from "./teilpunkte.ts";
 import {
-  aufgabeVon, baueAP1Pruefung, istFallTeil, metaFuer, simBewertbar, simErgebnis, wuerfelPunkte,
+  aufgabeVon, aufgabenPunkte, baueAP1Pruefung, istFallTeil, metaFuer, simBewertbar, simErgebnis, wuerfelPunkte,
   type Ergebnis, type SimFrage,
 } from "./pruefung.ts";
 import { FRAGETYPEN, type Frage, type SimKarte } from "@/daten/typen";
@@ -28,6 +28,8 @@ import type { Fall } from "@/daten/faelle";
 import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
 import { dayKey, fdOnWrong } from "./lernen.ts";
+import { istFehlerKarte } from "./fehlerdeck.ts";
+import { merkeSeit } from "./deckpunkt.ts";
 
 export type { Ergebnis } from "./pruefung.ts";
 /** In welche der vier Aufgaben eine Frage faellt (0 bis 3) · Teilaufgabe einer Fallaufgabe? ·
@@ -98,20 +100,33 @@ export function vorschlagMinuten(fragen: readonly SimKarte[]): number {
   return Math.max(1, Math.round(sek / 60));
 }
 
-/** Bewertet Frage fuer Frage — `undefined` heisst: nicht beantwortet. */
-export function bewerte(fragen: readonly SimKarte[], antworten: Record<number, unknown>): boolean[] {
-  return fragen.map((f, i) =>
-    gradeSim(f, antworten[i]),
-  );
+/** Die Selbstbewertungen der offenen Aufgaben, je Index der Frage in der Pruefung. */
+export type Selbst = Record<number, SelbstWert>;
+
+/** Der Punkteanteil 0..1 je Frage (`teilpunkte.ts`) – `undefined` bei den Antworten heisst: nicht beantwortet.
+    Offene Aufgaben zaehlen, was der Lerner sich nach der Abgabe selbst gab; bis dahin 0. */
+export function bewerte(
+  fragen: readonly SimKarte[], antworten: Record<number, unknown>, selbst: Selbst = {},
+): number[] {
+  return fragen.map((f, i) => (istOffen(f) ? (selbst[i] ?? 0) : teilPunkte(f, antworten[i])));
 }
 
-export function ergebnis(fragen: readonly SimKarte[], korrekt: readonly boolean[]): Ergebnis {
-  return simErgebnis(fragen, korrekt);
+/** Welche offenen Aufgaben noch auf die Selbstbewertung warten (Indizes in der Pruefung). */
+export function offeneFragen(fragen: readonly SimKarte[], selbst: Selbst): number[] {
+  return fragen.map((f, i) => (istOffen(f) && selbst[i] === undefined ? i : -1)).filter((i) => i >= 0);
 }
 
-/** Das Ergebnis je Aufgabe — Treffer, Punkte und Quote. */
+/** Die Selbstbewertung aus dem Wert, den das Freitextfeld meldet (`{ text, selbst }`). */
+export { selbstAnteil };
+
+export function ergebnis(fragen: readonly SimKarte[], teil: readonly number[], punkte: readonly number[]): Ergebnis {
+  return simErgebnis(fragen, teil, punkte);
+}
+
+/** Das Ergebnis je Aufgabe — Treffer, Punkte und Quote (gerechnet in `aufgabenPunkte`, einer Stelle). */
 export interface AufgabenErgebnis {
   aufgabe: AP1Aufgabe;
+  /** Fragen mit vollem Anteil. */
   richtig: number;
   gesamt: number;
   punkte: number;
@@ -120,23 +135,24 @@ export interface AufgabenErgebnis {
 }
 
 export function jeAufgabe(
-  fragen: readonly SimKarte[], korrekt: readonly boolean[], punkte: number[],
+  fragen: readonly SimKarte[], teil: readonly number[], punkte: number[],
 ): AufgabenErgebnis[] {
-  return AP1_AUFGABEN.map((a, bi) => {
-    let richtig = 0;
-    let gesamt = 0;
-    fragen.forEach((f, i) => {
-      if (aufgabeVon(f) !== bi) return;
-      gesamt++;
-      if (korrekt[i]) richtig++;
-    });
-    const maxPunkte = punkte[bi] ?? a.punkte;
-    const quote = gesamt ? Math.round((richtig / gesamt) * 100) : 0;
-    return {
-      aufgabe: a, richtig, gesamt, maxPunkte, quote,
-      punkte: gesamt ? Math.round((maxPunkte * richtig) / gesamt) : 0,
-    };
-  }).filter((e) => e.gesamt > 0);
+  return aufgabenPunkte(fragen, teil, punkte).map((e) => ({
+    aufgabe: AP1_AUFGABEN[e.aufgabe]!,
+    richtig: e.richtig, gesamt: e.gesamt, punkte: e.punkte, maxPunkte: e.maxPunkte, quote: e.quote,
+  }));
+}
+
+/** Nutzer-Entscheid F10 (E096): ins Fehler-Deck kommt aus der Simulation erst eine Frage UNTER ½ der Punkte. */
+const DECK_UNTER = 0.5;
+
+/** A130 F12 (pruefer D Nr. 4): falsch in der Simulation – wie `verbuchen.ts`: eine bestehende Fehler-Karte
+    behaelt ihr `seit`, eine neue Karte oder eine Nachpruefung beginnt bei `jetzt`. */
+function simFalsch(deck: Lernstand["fehlerDeck"], id: string, jetzt: number): void {
+  const e = deck[id];
+  const seit = e && istFehlerKarte(e) ? merkeSeit(e, jetzt) : jetzt;
+  fdOnWrong(deck, id, jetzt);
+  deck[id]!.seit = seit;
 }
 
 /** Bucht das Ende einer Simulation: falsche Fragen ins Fehler-Deck, ein Eintrag
@@ -144,10 +160,11 @@ export function jeAufgabe(
 export function verbucheSimulation(
   stand: Lernstand,
   fragen: readonly SimKarte[],
-  korrekt: readonly boolean[],
+  teil: readonly number[],
   erg: Ergebnis,
   zeitSek: number,
   jetzt: number = Date.now(),
+  selbst: Selbst = {},
 ): Lernstand {
   const s = jsonKopie(stand);
   fragen.forEach((f, i) => {
@@ -155,8 +172,10 @@ export function verbucheSimulation(
        erst beim Bauen der Pruefung und stehen in keinem Pool — die Ziehung findet
        sie nie wieder. Gefunden im Rauchtest am 16.09.2026, die Regel steht seit
        N34 T4 in `pruefung.ts` (`istFallTeil`, vorher logik.js). */
-    if (korrekt[i] || istFallTeil(f)) return;
-    fdOnWrong(s.fehlerDeck, f.id, jetzt);
+    if (istFallTeil(f) || (teil[i] ?? 0) >= DECK_UNTER) return;
+    /* Eine offene Aufgabe ohne Selbstbewertung ist noch KEIN Fehler – sie kommt erst mit der Bewertung. */
+    if (istOffen(f) && selbst[i] === undefined) return;
+    simFalsch(s.fehlerDeck, f.id, jetzt);
   });
   s.simHistorie.push({
     datum: dayKey(jetzt),
@@ -166,5 +185,30 @@ export function verbucheSimulation(
     gesamt: erg.gesamt,
     zeitSek,
   });
+  return s;
+}
+
+/** Bucht die Selbstbewertung einer offenen Aufgabe NACH der Abgabe: der letzte Historien-Eintrag bekommt das
+    neue Ergebnis, und liegt die Aufgabe unter ½, kommt sie ins Fehler-Deck (einmal je Wechsel unter ½).
+    `vorher` ist die bisherige Selbstbewertung dieser Aufgabe. */
+export function verbucheSelbstbewertung(
+  stand: Lernstand,
+  frage: SimKarte,
+  vorher: SelbstWert | undefined,
+  neu: SelbstWert,
+  erg: Ergebnis,
+  jetzt: number = Date.now(),
+): Lernstand {
+  const s = jsonKopie(stand);
+  if (neu < DECK_UNTER && (vorher === undefined || vorher >= DECK_UNTER) && !istFallTeil(frage)) {
+    simFalsch(s.fehlerDeck, frage.id, jetzt);
+  }
+  const letzter = s.simHistorie[s.simHistorie.length - 1];
+  if (letzter) {
+    letzter.prozent = erg.prozent;
+    letzter.note = erg.note.note;
+    letzter.punkte = erg.punkte;
+    letzter.gesamt = erg.gesamt;
+  }
   return s;
 }

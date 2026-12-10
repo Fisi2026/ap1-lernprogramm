@@ -18,6 +18,10 @@ main
   banner
     heading "Statistik" [Ebene 1]
   region "Statistik"
+    heading "Verlauf" [Ebene 2]
+    heading "Letzte Simulationen" [Ebene 3]
+    heading "Aktivität, 14 Tage" [Ebene 3]
+    img "Antworten pro Tag, letzte 14 Tage: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0…"
     heading "Je Prüfungsgebiet" [Ebene 2]
     region "Tabelle je Prüfungsgebiet"
       table

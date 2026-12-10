@@ -11,7 +11,7 @@ Quelle: `tools/plugin/projekt_einstieg.md` im Repo – in JEDEM Konto als Projek
    das hat am 27.09. den Chat verknüpft, als „Link to this computer" nicht angeboten wurde.
 2. **Skill `fisi:fisi-lernapp` benutzen** (Plugin „fisi", je Konto installiert). Er beschreibt den Start:
    `bash tools/start.sh --neuer-chat <gmail|web.de>`, Shells, Arbeitsweg über die Cloud-Seite, Prüfen/Pushen.
-3. **Skill-Liste ansehen:** nur `fisi:agenten-orchestrierung` und `fisi:fisi-lernapp` (token-wache entfiel mit fisi 1.3.2, E077). **Ohne `fisi:`** = alte
+3. **Skill-Liste ansehen:** nur `fisi:fisi-lernapp` (token-wache entfiel mit fisi 1.3.2, E077; agenten-orchestrierung ist seit 1.3.34 dessen Datei `agenten.md`). **Ohne `fisi:`** = alte
    Konto-Skills (löschen); fehlen sie = Plugin fehlt. `start.sh` zeigt im Abschnitt PLUGIN die SOLL-Fassung
    und warnt, wenn das Konto älter ist.
 4. Ohne Skill: Ordner verbinden und **`START_PROMPT.md` lesen und exakt danach arbeiten.**

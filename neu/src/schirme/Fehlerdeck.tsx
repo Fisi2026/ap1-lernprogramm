@@ -1,9 +1,11 @@
 /* Der Fehler-Deck-Schirm: was liegt an, und wann kommt es wieder?
 
    ⚠️ Eine LISTE, kein zweiter Uebungsschirm. Wiedervorgelegt wird beim Ueben —
-      dort kommt bei jeder fuenften Frage eine faellige aus dem Deck (N6b). Einen
+      dort kommt eine faellige aus dem Deck (A130 R1: bei mehr als 10 faelligen jede 3. Frage, sonst jede 5.). Einen
       eigenen Uebungsweg daneben zu bauen hiesse, zwei Wege zu pflegen, die
-      auseinanderlaufen koennen. Hier steht, WAS ansteht; geuebt wird drueben. */
+      auseinanderlaufen koennen. Hier steht, WAS ansteht; geuebt wird drueben.
+   A130 (WP V6, R6): der Satz „nur ueber Ueben“ steht einmal oben. Nachpruefungen (R3) stehen NICHT in den
+   Listen, nur als eigene kleine Zahl (E096 F2). */
 import { Kennung } from "./Kennung";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -13,6 +15,7 @@ import { cn } from "cn";
 import { frageMitId, punktTitel } from "@/daten/laden";
 import { Button } from "@/components/ui/button";
 import { deckStand, wannWieder, raeumeVerwaiste } from "@/kern/fehlerdeck";
+import { DECK_SCHWELLE } from "@/kern/ziehen";
 import type { DeckEintrag } from "@/kern/fehlerdeck";
 import type { StandHaken } from "@/huelle/useLernstand";
 
@@ -30,8 +33,9 @@ export function Fehlerdeck({ lernstand, oeffneFrage }: { lernstand: StandHaken; 
             <EmptyTitle>Das Fehler-Deck ist leer.</EmptyTitle>
             <EmptyDescription>
               Falsch beantwortete Fragen kommen hier hinein und beim Üben von selbst wieder —
-              jede fünfte Frage ist eine fällige aus dem Deck.
+              {UEBER_UEBEN}
             </EmptyDescription>
+            <Nachpruefungen n={d.nachpruefung} />
           </EmptyHeader>
         </Empty>
       </div>
@@ -40,6 +44,10 @@ export function Fehlerdeck({ lernstand, oeffneFrage }: { lernstand: StandHaken; 
 
   return (
     <div className="grid min-h-0 auto-rows-max gap-5 overflow-auto p-6">
+      <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">
+        Wiederholt wird nur beim Üben, nicht hier — {UEBER_UEBEN}
+      </p>
+      <Nachpruefungen n={d.nachpruefung} />
       {mitPunkt && (
         /* E3, Plan Abschnitt 7: einmal oben, nicht je Zeile. */
         <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">
@@ -69,6 +77,20 @@ export function Fehlerdeck({ lernstand, oeffneFrage }: { lernstand: StandHaken; 
 }
 
 /** Kennungen ohne Frage im Bestand (aus `Fehlerdeck` ausgelagert, Qualitaets-Ratsche 07.12.2026). */
+/** WP V6: ein Satz, wie das Deck zurueckkommt (Quote aus `kern/ziehen.ts` `deckQuote`). */
+const UEBER_UEBEN = `bei bis zu ${DECK_SCHWELLE} fälligen Karten jede fünfte Frage, bei mehr jede dritte.`;
+
+/** E096 F2: Nachpruefungen als eigene kleine Zahl – nicht in der Kopfzahl „Fehler-Deck fällig“. */
+function Nachpruefungen({ n }: { n: { faellig: number; spaeter: number } }) {
+  if (n.faellig + n.spaeter === 0) return null;
+  return (
+    <p className="text-[0.8125rem] leading-relaxed text-muted-foreground" data-testid="nachpruefungen">
+      Nachprüfungen: {n.faellig} fällig, {n.spaeter} später — richtig beantwortete Fragen kommen nach
+      einigen Wochen noch einmal, auf einem eigenen Platz beim Üben.
+    </p>
+  );
+}
+
 function Verwaist({ d, lernstand }: { d: ReturnType<typeof deckStand>; lernstand: StandHaken }) {
   return (
     /* ⛔ Nicht verschweigen: eine Kennung ohne Frage im Bestand. Die alte App

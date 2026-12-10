@@ -2,10 +2,12 @@ import type { ReactNode } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { FRAGEN, frageMitId, nachPunkt } from "@/daten/laden";
+import { bucheMitPunkt } from "./bucheMitPunkt";
 import { GEBIET_KURZ } from "@/daten/typen";
 import type { Frage } from "@/daten/typen";
 import type { StandHaken } from "@/huelle/useLernstand";
 import type { Lernstand } from "@/kern/stand";
+import { istFehlerKarte } from "@/kern/fehlerdeck";
 import { uebenUndAuswahl, leerWegenTeil } from "@/kern/auswahl";
 import { zufallsaufgabe, verbucheZufall, ueberspringeZufall, type Zufallsaufgabe } from "@/kern/generator";
 import {
@@ -142,10 +144,10 @@ export function UebenKarte({ ablauf, schritt, lernstand, aufErgebnis, naechste, 
   );
 }
 
-/** E3 (PLAN_E3 §5): ein Gegenstueck bucht auf seine Deck-Karte – die Huelle gibt `deckFuer` mit. Ohne `fuer`
-    (jede andere Ziehung, auch die Klausurvorbereitung) ist es `buche` selbst. */
+/** E3 (PLAN_E3 §5): ein Gegenstueck bucht auf seine Deck-Karte – die Huelle gibt `deckFuer` mit. Seit WP V5
+    (10.12.2026) geht `frageZu` bei JEDER Ziehung mit (`bucheMitPunkt`), auch ohne `fuer`. */
 function bucheFuer(lernstand: StandHaken, fuer: string | undefined): StandHaken["buche"] {
-  return fuer ? (f, korrekt, opt) => lernstand.buche(f, korrekt, { ...opt, deckFuer: fuer, frageZu: frageMitId }) : lernstand.buche;
+  return bucheMitPunkt(lernstand.buche, fuer);
 }
 
 /** Der Zufalls-Zweig der Karte: bucht die gewuerfelte Aufgabe bzw. ueberspringt ihre Art. */
@@ -253,7 +255,8 @@ export function Fussleiste({ ablauf, stand, schritt, naechste }: {
   schritt: (a: UebenAktion) => void;
   naechste: () => void;
 }) {
-  const imDeck = Object.keys(stand.fehlerDeck).length;
+  /* A130 (E096 F2): nur Fehler-Karten zaehlen, Nachpruefungen nicht. */
+  const imDeck = Object.values(stand.fehlerDeck).filter((e) => istFehlerKarte(e)).length;
   return (
     <div className="flex items-center justify-between gap-4 pt-3.5 text-[0.8125rem] text-muted-foreground">
       {/* ⛔⛔ GEFUNDEN AM 17.09.2026 IM RAUCHTEST (N20a): war die ERSTE Karte einer

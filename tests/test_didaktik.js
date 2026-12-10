@@ -462,6 +462,41 @@ function verraeterischeZonen(f) {
   return Array.from(new Set(out));
 }
 
+/* --- 5b) RANG-FENSTER (A130 Teil I, 09.12.2026, Nutzer-Entscheid E096 F6; Plan 2.5, FT B3/V6) ---
+   MESSUNG FT B3: Rang der richtigen Option nach Laenge (1 = laengste, bei Gleichstand der bessere Rang):
+   486 mc-Fragen -> Rang 1: 26 · Rang 2: 306 (63 %) · Rang 3: 94 · Rang 4: 60 (Zufall ~25 % je Rang).
+   URSACHE (angenommen, nicht nachgewiesen): Waechter 1 verlangt „ein Distraktor strikt laenger", Waechter 5 hoechstens
+   MAX_FAKTOR x – wer beide gruen macht, landet auf Rang 2. Lehre 0b (regeln/messen.md): ein einseitiger Waechter
+   erzeugt den Fehler in der Gegenrichtung. ►► Dieser Waechter deckelt deshalb den ANTEIL RANG 2 JE MODUL.
+   RATSCHE: RANG2_MAX_PROZENT (laengen_ausnahmen.json, Schluessel „rang2_max_prozent") steht je Modul auf dem Istwert
+   vom 09.12.2026 (aufgerundet auf 0,1) und darf nur SINKEN – die Inhaltsrunde senkt ihn Modul fuer Modul Richtung 25.
+   Grundmenge wie Waechter 1 (mc, laengste Option >= MIN_OPTIONSLAENGE, mindestens 2 Optionen).
+   ⚠️ Rang 1 bleibt Sache von Waechter 1 (Tell, Schwelle 3 %): Das Ziel „je ~25 %" gilt fuer Rang 2/3/4, nicht fuer Rang 1. */
+function rangVerteilung(pool) {
+  const mod = {};
+  pool.forEach(function (f) {
+    if (f.typ !== "mc") return;
+    const opt = f.optionen, i = f.loesungIndex;
+    if (!Array.isArray(opt) || opt.length < 2 || typeof i !== "number" || !opt[i]) return;
+    const len = opt.map(function (o) { return String(o).length; });
+    if (Math.max.apply(null, len) < MIN_OPTIONSLAENGE) return;
+    const rang = 1 + len.filter(function (l) { return l > len[i]; }).length;
+    const m = f.modul || "?";
+    const e = mod[m] || (mod[m] = { n: 0, r: [0, 0, 0, 0], rang2: [] });
+    e.n++; e.r[Math.min(rang, 4) - 1]++;
+    if (rang === 2) e.rang2.push(f.id);
+  });
+  return mod;
+}
+function rang2Verstoss(verteilung, maxProzent) {
+  const out = [];
+  Object.keys(verteilung).forEach(function (m) {
+    const e = verteilung[m], pr = e.n ? 100 * e.r[1] / e.n : 0;
+    if (!(m in maxProzent) || pr > maxProzent[m]) out.push(m + " " + pr.toFixed(1) + " % > " + (maxProzent[m] === undefined ? "FEHLT" : maxProzent[m]));
+  });
+  return out;
+}
+
 /* ══════════════ LAUF ══════════════ */
 (function () {
   H.t("Pool ist geladen (" + FRAGEN.length + " Fragen)", FRAGEN.length > 900);
@@ -672,6 +707,32 @@ function verraeterischeZonen(f) {
   /* GEGENPROBE 4e: einzelner Grossbuchstabe ist kein Kuerzel (sonst meldet jedes Satzende). */
   H.t("GEGENPROBE: einzelner Grossbuchstabe zaehlt nicht als Kuerzel",
     abkOhneLexikon([{ frage: "Der Wert A ist gesucht." }], ABK).treffer === 0);
+
+
+  /* ══════════════ 5b) RANG-FENSTER (Rang 2 je Modul, Ratsche) ══════════════ */
+  const RV = rangVerteilung(BESTAND), RMAX = KONF.rang2_max_prozent || {};
+  const rvTxt = Object.keys(RV).sort().map(function (m) {
+    return m + " " + RV[m].r.join("/") + " (R2 " + (100 * RV[m].r[1] / RV[m].n).toFixed(1) + " %)"; }).join(" · ");
+  console.log("[didaktik] Rang 1/2/3/4 je Modul: " + rvTxt);
+  const RVER = rang2Verstoss(RV, RMAX);
+  H.t("Rang-Fenster: Anteil Rang 2 je Modul unter seiner Ratsche" + (RVER.length ? "  [" + RVER.join("; ") + "]" : ""),
+    RVER.length === 0);
+  /* GEGENPROBE: ein kuenstliches Modul mit dem Rang-2-Muster (Distraktor 5 % laenger) schlaegt an, ein ausgeglichenes nicht. */
+  const rang2Muster = [], rangGleich = [];
+  for (let k = 0; k < 8; k++) {
+    rang2Muster.push({ typ: "mc", id: "R" + k, modul: "MX", loesungIndex: 1,
+      optionen: ["x".repeat(40), "y".repeat(38), "z".repeat(30), "w".repeat(28)] });
+    const lens = [[40, 38, 30, 28], [38, 40, 30, 28], [30, 40, 38, 28], [28, 40, 38, 30]][k % 4];
+    rangGleich.push({ typ: "mc", id: "G" + k, modul: "MX", loesungIndex: 1,
+      optionen: lens.map(function (l, j) { return String.fromCharCode(97 + j).repeat(l); }) });
+  }
+  rangGleich.forEach(function (f, k) { f.loesungIndex = [2, 3, 1, 0][k % 4]; });
+  H.t("GEGENPROBE: Rang-2-Muster (8 von 8 auf Rang 2) schlaegt an",
+    rang2Verstoss(rangVerteilung(rang2Muster), { MX: 40 }).length === 1);
+  H.t("GEGENPROBE: gleichmaessig verteilte Raenge schlagen nicht an",
+    rang2Verstoss(rangVerteilung(rangGleich), { MX: 40 }).length === 0);
+  H.t("GEGENPROBE: Modul ohne Ratschen-Eintrag schlaegt an (kein stilles Umschalten)",
+    rang2Verstoss(rangVerteilung(rang2Muster), {}).length === 1);
 
   /* ══════════════ 5) UEBERLANGE DISTRAKTOREN (Gegenrichtung von Waechter 1) ══════════════ */
   const U = ueberlangeDistraktoren(BESTAND, AUSN, MAX_FAKTOR);

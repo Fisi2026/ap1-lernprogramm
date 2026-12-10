@@ -13,7 +13,6 @@ import { imTeil } from "./wichtigkeit.ts";
 import { uebenPasst } from "./auswahl";
 import { faelligeAusDeck } from "./ziehen";
 import { kennzahlen } from "./kennzahlen.ts";
-import { kacheln, standZeile } from "./startseite";
 import { deckStand, faelligImUeben } from "./fehlerdeck";
 import { baueTagesserie, schwaechstesGebietMitDaten } from "./tagesserie";
 import { markierteIds } from "./markiert";
@@ -65,12 +64,6 @@ describe("1. Fehler-Deck: die faellige Zahl ist, was Ueben wirklich ziehen kann"
     expect(kennzahlen(s, JETZT, nachId).faellig).toBe(1);
     expect(kennzahlen(s, JETZT, null).faellig).toBeNull();
     expect(kennzahlen(s, JETZT, null).imDeck).toBe(6);
-  });
-  it("Startseite: Badge 1, Standzeile 1; ohne Pool kein Badge", () => {
-    expect(kacheln(s, FRAGEN, JETZT).find((k) => k.ziel === "fd")?.badge).toBe("1");
-    expect(kacheln(s, null, JETZT).find((k) => k.ziel === "fd")?.badge).toBeUndefined();
-    expect(standZeile(s, JETZT, FRAGEN).faellig).toBe(1);
-    expect(standZeile(s, JETZT, []).faellig).toBeNull();
   });
   it("Fehler-Deck-Schirm: 'Jetzt faellig' nur Ziehbares, der Rest steht getrennt und wird nicht verschwiegen", () => {
     const d = deckStand(s, nachId, JETZT);

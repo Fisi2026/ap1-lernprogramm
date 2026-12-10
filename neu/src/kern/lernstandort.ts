@@ -33,6 +33,8 @@ interface Zustand {
   stand: Lernstand;
   befund: Ladebefund;
   reparaturen: string[];
+  /** A130 F3: einmalige Anzeige – was die Wanderung umgestellt hat (leer, wenn nichts) */
+  umgestellt: string[];
   gesichert: boolean;
   speicherFehler: boolean;
   rolle: Rolle;
@@ -126,7 +128,7 @@ function erzeugeAblage(u: Umgebung) {
   const start = lade(u.speicher, u.jetzt());
   const schreibenErlaubt = start.schreibenErlaubt;
   let z: Zustand = {
-    stand: start.stand, befund: start.befund, reparaturen: start.reparaturen,
+    stand: start.stand, befund: start.befund, reparaturen: start.reparaturen, umgestellt: start.umgestellt,
     gesichert: start.gesichert, speicherFehler: !schreibenErlaubt,
     rolle: u.sperren ? "start" : "ohneSperre", konflikte: 0,
     dauerhaft: u.dauerhaft ? "unbekannt" : "fehlt",

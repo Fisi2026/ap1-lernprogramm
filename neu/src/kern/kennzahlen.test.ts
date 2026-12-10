@@ -25,8 +25,13 @@ describe("Ein frischer Stand erfindet nichts", () => {
     expect(k.faellig).toBe(0);
     expect(k.imDeck).toBe(0);
   });
-  it("kennt KEINEN Pruefungstermin — null, keine erfundenen 412 Tage", () => {
-    expect(k.tageBisPruefung).toBeNull();
+  it("kennt KEINEN Pruefungstermin, wenn keiner gesetzt ist — null, keine erfundenen 412 Tage", () => {
+    const o = kennzahlen({ ...leererStand(), pruefungsdatum: "" }, JETZT, NACH_ID);
+    expect(o.tageBisPruefung).toBeNull();
+  });
+  it("A130 F4: ein neuer Stand traegt den bestaetigten AP1-Termin 24.02.2027 (163 Tage ab 14.09.2026)", () => {
+    expect(leererStand().pruefungsdatum).toBe("2027-02-24");
+    expect(k.tageBisPruefung).toBe(163);
   });
 });
 
@@ -112,5 +117,18 @@ describe("Die Bereitschaft kommt aus logik.js", () => {
     } as Lernstand;
     expect(bereitschaft(nurM09).gebiete).toEqual([]);
     expect(bereitschaft(nurM09).gesamt.score).toBeNull();
+  });
+});
+
+describe("A130 L30 (pruefer D Nr. 1, E096 F2): imDeck zaehlt nur Fehler-Karten", () => {
+  it("eine Nachpruef-Karte (art: pruefung) zaehlt nicht mit", () => {
+    const st = {
+      ...leererStand(),
+      fehlerDeck: {
+        "M01-001": { streak: 0, due: JETZT - TAG },
+        "M02-002": { streak: 0, due: JETZT + 21 * TAG, art: "pruefung", seit: JETZT },
+      },
+    } as unknown as Lernstand;
+    expect(kennzahlen(st, JETZT, NACH_ID).imDeck).toBe(1);
   });
 });

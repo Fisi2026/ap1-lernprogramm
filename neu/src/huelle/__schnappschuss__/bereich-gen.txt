@@ -19,12 +19,8 @@ main
     heading "Rechen-Generator" [Ebene 1]
   group "Aufgabenarten"
     button "Übertragungszeit"
-    button "Subnetting"
     button "Zahlensysteme"
     button "Datenmengen (GiB/GB, Bit/Byte)"
-    button "RAID-Kapazität (AP2-Zusatz)"
-    button "RAID 0/1/5/6/10/0+1 (AP2-Zusatz)"
-    button "USV-Dimensionierung (AP2-Zusatz)"
     button "DHCP-Bereich /24"
     button "Netzteil-Dimensionierung"
     button "Zufällig"

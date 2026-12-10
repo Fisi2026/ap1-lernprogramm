@@ -18,11 +18,18 @@ nohup bash -c "bash ci2.sh > $H/start_ci.txt 2>&1; echo rc=\$? > $H/start_ci.fer
 if [ -n "$CLAUDE_CODE_REMOTE" ] || [ -d /root/.ccr ]; then CLOUD=1; else CLOUD=0; fi
 echo "== UMGEBUNG (nur Warnungen)"
 if [ "$CLOUD" = 1 ]; then echo "  Cloud-Sitzung: PC-Pruefungen uebersprungen (bash tools/umgebung.sh ruft sie bei Bedarf)"; bash tools/umgebung.sh 2>&1 | grep -E 'Lock|lock|BLOCK' | head -3
+# 09.12.2026 (fisi 1.3.34, Option C): im Worktree fehlen .tooling/node_modules und der Spiegel meist (Worktree-Sitzungen
+#   bauen selten; Bericht Plugin-Pruefung 09.12.) - gemessen 4 von 10 Zeilen Rauschen. Dort fallen diese Zeilen weg.
+elif [ "$(git rev-parse --git-dir 2>/dev/null)" != "$(git rev-parse --git-common-dir 2>/dev/null)" ]; then
+  echo "  Worktree: .tooling/node_modules/Spiegel nicht geprueft (fuer Tests/Bau im Worktree: bash tools/einrichten.sh)"
+  bash tools/umgebung.sh 2>&1 | grep -E '⚠️|FEHLT|fehlt|NEIN|Lock|lock|BLOCK|Budget|Byte \(|Zeilen' | grep -vE 'node_modules|\.tooling|Spiegel' | head -12
 else bash tools/umgebung.sh 2>&1 | grep -E '⚠️|FEHLT|fehlt|NEIN|Lock|lock|BLOCK|Budget|Byte \(|Zeilen' | head -12; fi
 echo "== BAUM";  git status --porcelain; echo "(Ende Baum)"
 echo "== LOG";   git log --oneline -3
 bash tools/alt_klon_weiche.sh   # Umzug Schritt 6.1 (BUILD_LOG 284): alter Klon -> origin weg
-echo "== REMOTE"; bash tools/gitc.sh fetch -q origin 2>&1 | tail -2; git log --oneline -1 origin/main
+echo "== REMOTE"; bash tools/gitc.sh fetch -q origin 2>&1 | tail -2
+# 09.12.2026 (Option C): die Commit-Zeile von origin/main nur, wenn sie nicht schon als LOG-Zeile 1 (HEAD) dasteht.
+if [ "$(git rev-parse origin/main 2>/dev/null)" = "$(git rev-parse HEAD)" ]; then echo "origin/main = HEAD"; else git log --oneline -1 origin/main; fi
 # 14.10.2026 (BUILD_LOG 176): reiner Rueckstand bei sauberem Baum -> selbst vorspulen. Seit Paket 1 (27.11.2026,
 #   BUILD_LOG 316) per `gitc.sh nachziehen`: das zieht main auch nach einem SQUASH-Merge nach (gleicher Baum, andere SHA)
 #   und bricht laut ab, wenn Inhalte verschieden sind oder der Baum nicht sauber ist.
@@ -36,12 +43,11 @@ for _i in $(seq 1 60); do [ -f "$H/start_ci.fertig" ] && break; sleep 0.5; done
 if [ -f "$H/start_ci.fertig" ]; then CI="$(grep -iE 'URTEIL|ABBRUCH' "$H/start_ci.txt")"
 else CI="⚠️ ci2.sh nach 30 s nicht fertig - Ausgabe folgt in $H/start_ci.txt"; fi
 [ -n "$CI" ] && echo "$CI" || echo "⚠️ kein URTEIL - ci2.sh stumm; bash ci2.sh von Hand lesen"
-echo "== WACHE"
 # N51 A6 (12.10.2026, Nutzer-Entscheid BUILD_LOG 147): wache.py STILLGELEGT als Regelweg. Massgeblich sind die
 #   [limits]-Zeilen des Plugin-Hooks (fisi >= 1.3.0: Kontext, 5h, 7T - echte Werte statt Schaetzung).
 #   wache.py bleibt NOTFALL (Selbsttest haelt 4e11), wenn im Chat keine [limits]-Zeile ankommt.
-echo "Verbrauch: [limits]-Zeilen des Plugin-Hooks (E077). Kommt KEINE Zeile: Notfall"
-echo "  python3 tools/wache.py start --konto ${2:-<gmail|web.de>}"
+# 09.12.2026 (Option C): eine Zeile statt drei (derselbe Notfallbefehl steht im Skill fisi-lernapp, Start Nr. 5).
+echo "== WACHE: [limits]-Zeilen des Hooks (E077); keine Zeile -> python3 tools/wache.py start --konto ${2:-<gmail|web.de>}"
 [ "$1" = "--neuer-chat" ] && [ -z "$2" ] && echo "Konto fehlt - Nutzer fragen (gmail|web.de); es steuert den Plugin-Abgleich unten"
 echo "== PLUGIN (Konto/PC-Wechsel)"; bash tools/plugin/soll.sh "${2:-}" 2>&1 | head -7
 echo "== DAMIT OFFEN (letzter BUILD_LOG-Eintrag)"; awk '/^## /{b=""} {b=b $0 "\n"} END{printf "%s", b}' BUILD_LOG.md | sed -n '/Damit offen/,$p' | head -30 | tr '

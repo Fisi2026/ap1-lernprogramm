@@ -126,7 +126,7 @@ pruefe('I ohne Messwerte: Zeile kommt trotzdem', zaehle(z) === 1, z)
 
 // J: absolute Uebergabe-Schwelle 50 % (Plugin 1.3.31, BUILD_LOG 384; vorher 30 %) - auch bei unsicherem Start (Wiederaufnahme 267k)
 const { UEBERGABE, UEBERGABE_PROZENT } = await import(ziel + '?v=' + n++)
-pruefe('J Wortlaut', UEBERGABE_PROZENT === 50 && UEBERGABE.includes('ÜBERGABE FÄLLIG') && UEBERGABE.includes('nicht vorschlagen'), UEBERGABE)
+pruefe('J Wortlaut', UEBERGABE_PROZENT === 50 && UEBERGABE.includes('ÜBERGABE FÄLLIG') && UEBERGABE.includes('nicht vorschlagen') && UEBERGABE.includes('uebergabe.md'), UEBERGABE)
 const J = machStore()
 const SJ = 1792300000777
 h = await lade()

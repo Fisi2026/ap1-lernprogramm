@@ -62,21 +62,51 @@ function tippbar(v: string, tol: Toleranz): boolean {
 }
 
 
+/** VERNEINUNG (A130 Teil B, FT V1, 09.12.2026): Steht unmittelbar VOR dem Wort, das einen Begriff
+    trifft, ein Verneinungswort, ist es kein Treffer. Anlass Befund FT B1: „Keine Verschluesselung,
+    die Vertraulichkeit ist egal" galt als richtig. Bewusst nur das EINE Wort davor. */
+const VERNEINUNG: Record<string, 1> = { kein:1, keine:1, keinen:1, keinem:1, keiner:1, keines:1, nicht:1, ohne:1 };
+
+/** Schalter: aus waehrend der Kuer-Begriffe (siehe gradeTeilpunkte) und im Gleichheitstest gegen das Original.
+    @public – nur gradeTeilpunkte und freitext.gleichheit.test.ts rufen ihn (knip). */
+let verneinungAn = true;
+export function schalteVerneinung(an: boolean): boolean { const vorher = verneinungAn; verneinungAn = an; return vorher; }
+
+/** idx = Stelle des ersten Zeichens des Treffers in `text` (der mit einem Leerzeichen beginnt). */
+function unverneint(text: string, idx: number): boolean {
+  if (!verneinungAn) return true;
+  const s = text.lastIndexOf(" ", idx);          /* Leerzeichen vor dem Wort, das den Treffer enthaelt */
+  if (s <= 0) return true;
+  const p = text.lastIndexOf(" ", s - 1);
+  return !VERNEINUNG[text.slice(p + 1, s)];
+}
+
+/** Kommt `nadel` irgendwo vor, ohne dass das Wort davor verneint? `versatz` = Zeichen der Nadel bis zum ersten Buchstaben. */
+function kommtVor(text: string, nadel: string, versatz: number): boolean {
+  for (let i = text.indexOf(nadel); i >= 0; i = text.indexOf(nadel, i + 1)) {
+    if (unverneint(text, i + versatz)) return true;
+  }
+  return false;
+}
+
 function variantenTreffer(antTextNorm: string, v: string, tol: Toleranz): boolean {
   if (!v) return false;
-  if (v.length <= KURZ_MAX) return antTextNorm.indexOf(" " + v + " ") >= 0;
-  if (antTextNorm.indexOf(v) >= 0) return true;
+  if (v.length <= KURZ_MAX) return kommtVor(antTextNorm, " " + v + " ", 1);
+  if (kommtVor(antTextNorm, v, 0)) return true;
   /* Flexions-/Schreibvarianten-Toleranz NUR bei Einwort-Varianten. Auf einer
      Mehrwort-Phrase wuerde der Stem den letzten Bestandteil abschneiden und genau
      die Unterscheidung tilgen, auf die es ankommt ("monitor b" -> "monito"). */
   if (v.indexOf(" ") >= 0) return false;
   const stem = v.slice(0, Math.max(4, v.length - 3));
-  if (stem.length >= 4 && antTextNorm.indexOf(" " + stem) >= 0) return true;
+  if (stem.length >= 4 && kommtVor(antTextNorm, " " + stem, 1)) return true;
   /* Der Stem faengt den Tippfehler am WORTENDE; die Distanz-1-Pruefung den am Anfang
      (gemeldeter Fall: "ufgabenanalyse"). */
   if (!tippbar(v, tol)) return false;
-  const woerter = antTextNorm.split(" ");
-  for (const w of woerter) if (w.length >= 4 && distanzEins(v, w)) return true;
+  let pos = 0;
+  for (const w of antTextNorm.split(" ")) {
+    if (w.length >= 4 && distanzEins(v, w) && unverneint(antTextNorm, pos)) return true;
+    pos += w.length + 1;
+  }
   return false;
 }
 
@@ -227,6 +257,8 @@ export function gradeTeilpunkte(
   const kuer = Array.isArray(sb.kuer) ? sb.kuer : [];
   const antTextNorm = " " + normFreitext(antwort) + " ";
   const tol = toleranzFreigabe(pflicht, kuer);
+  /* A130 FT V1: die Verneinung gilt fuer PFLICHT-Begriffe. Kuer-Begriffe werden ohne sie gelesen: „ohne
+     Kapitalbindung" ist dort oft die richtige Aussage (Musterloesungen M03-120, M07-302, M08-614 messen es). */
 
   let pTreffer = 0;
   let kTreffer = 0;
@@ -237,9 +269,11 @@ export function gradeTeilpunkte(
     if (begriffErfuellt(antTextNorm, b, tol)) { pTreffer++; gefunden.push(begriffLabel(b)); }
     else fehlendPflicht.push(begriffLabel(b));
   }
+  const vorher = schalteVerneinung(false);
   for (const b of kuer) {
     if (begriffErfuellt(antTextNorm, b, tol)) { kTreffer++; gefunden.push(begriffLabel(b)); }
   }
+  schalteVerneinung(vorher);
 
   const gesamtGewicht = 2 * pflicht.length + 1 * kuer.length;
   const trefferGewicht = 2 * pTreffer + 1 * kTreffer;

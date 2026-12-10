@@ -17,6 +17,7 @@ import { FRAGEN } from "@/daten/laden";
 import * as lernen from "./lernen.ts";
 import * as zufall from "./zufall.ts";
 import { GEBIETE } from "./tabellen/gebiete.ts";
+import { CONFIG } from "./tabellen/konfig.ts";
 
 const hier = path.dirname(fileURLToPath(import.meta.url));
 const WURZEL = path.resolve(hier, "../../..");
@@ -72,20 +73,66 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
     }
   });
 
-  it("deckPick: gleiche Karte, gleicher Reset, gleiches seen – ueber 600 gewuerfelte Lagen", () => {
-    for (let s = 1; s <= 600; s++) {
+  /* A130 Teil F (09.12.2026, R5 Umlauf) – BEWUSST NACHGEZOGEN: deckPick ist nicht mehr ueberall gleich logik.js.
+     Erlaubt sind genau drei Abweichungen (Begruendung im Kopf von `deckPick` und `PLAN_BEWERTUNG.md` R5):
+       A  ZI V2 – mit Gewicht darf eine Frage UEBER dem Mittelgewicht nach Ablauf ihrer Sperre in der Runde wiederkommen;
+       B  ZI V6 – nach dem Neumischen sperrt die Frist hoechstens Kandidaten − 1 (logik.js: volle Frist, dann alles frei);
+       C  ZI V6 – die zuletzt gezeigte Frage kommt nie direkt wieder, solange es eine zweite gibt.
+     Jeder andere Unterschied ist ein Fehler. Ohne Gewicht, ohne Neumischen und ohne C bleibt es Zug fuer Zug gleich. */
+  /* Unabhaengig nachgerechnet nach dem Kopf von `deckPick` (ZI V2): gesehen, r = w / Mittel > 1, Abstand in `last`
+     groesser als min(n − 1, max(1, round(umlaufFenster / r))); fehlt sie in `last` und ist `last` kuerzer als die
+     Sperre, ist der Abstand nicht messbar -> gesperrt. */
+  function wiederkehrSatz(kand: string[], seen: Record<string, boolean>, last: string[], gw: (id: string) => unknown): Set<string> {
+    const n = kand.length;
+    const w = kand.map((id) => Math.max(0, Number(gw(id)) || 0));
+    const mittel = w.reduce((x, y) => x + y, 0) / n;
+    const satz = new Set<string>();
+    if (!(mittel > 0)) return satz;
+    kand.forEach((id, i) => {
+      const r = (w[i] ?? 0) / mittel;
+      if (!seen[id] || r <= 1) return;
+      const sperre = Math.min(n - 1, Math.max(1, Math.round(CONFIG.umlaufFenster / r)));
+      const pos = last.lastIndexOf(id);
+      const ab = pos >= 0 ? last.length - pos : (last.length < sperre ? 0 : Infinity);
+      if (ab > sperre) satz.add(id);
+    });
+    return satz;
+  }
+
+  it("deckPick: gleich logik.js bis auf die Abweichungen A/B/C – ueber 1200 gewuerfelte Lagen", () => {
+    const zaehl = { gleich: 0, A: 0, B: 0, C: 0 };
+    for (let s = 1; s <= 1200; s++) {
       const r = seed(s * 7);
       const n = Math.floor(r() * 30);
       const kand = IDS.slice(s % 900, s % 900 + n);
       const seen: Record<string, boolean> = {};
       kand.forEach((id) => { if (r() < (s % 3 === 0 ? 1 : 0.6)) seen[id] = true; });
-      const last = kand.filter(() => r() < 0.4);
+      /* ab s > 600 ein langer Verlauf (bis 50 wie `lastShown`), damit Abweichung A ueberhaupt eintreten kann */
+      const last = s <= 600 ? kand.filter(() => r() < 0.4) : Array.from({ length: 20 + Math.floor(r() * 31) }, () => (r() < 0.5 && n ? kand[Math.floor(r() * n)]! : IDS[1000 + Math.floor(r() * 400)]!));
       const frist = [null, undefined, 0, 1, 3, 10, 50][s % 7];
-      const gw = s % 2 ? (id: string) => lernen.gewichteFrage(FRAGEN.find((f) => f.id === id) ?? {}, { relevanzAn: true }) : undefined;
-      const a = K.deckPick!(kand, klon(seen), last, frist, seed(s), gw);
-      const b = L.deckPick!(kand, klon(seen), last, frist, seed(s), gw);
-      expect(a, "deckPick " + s).toEqual(b);
+      const gw = s % 2 ? (id: string) => lernen.gewichteFrage(FRAGEN.find((f) => f.id === id) ?? {}, { relevanzAn: true, letzteThemen: s % 4 === 1 ? [FRAGEN.find((f) => f.id === id)?.thema] : [] }) : undefined;
+      const a = K.deckPick!(kand, klon(seen), last, frist, seed(s), gw) as { id: string; deckReset: boolean; seen: unknown };
+      const b = L.deckPick!(kand, klon(seen), last, frist, seed(s), gw) as { id: string; deckReset: boolean; seen: unknown };
+      const letzte = last[last.length - 1];
+      const nurLetzte = n >= 2 && kand.filter((id) => !seen[id]).join() === letzte;
+      /* C: ist die einzige ungesehene die zuletzt gezeigte, mischt deckPick neu (logik.js zeigte sie direkt wieder) */
+      expect(a.deckReset, "Reset " + s).toBe(b.deckReset || nurLetzte);
+      if (!nurLetzte) expect(a.seen, "seen " + s).toEqual(b.seen);
+      if (n >= 2) expect(a.id, "C: nie direkt wieder " + s).not.toBe(letzte);
+      if (a.id === b.id) { zaehl.gleich++; continue; }
+      const f = frist ?? 10;
+      if (b.id === letzte && n >= 2) zaehl.C++;
+      /* B: nach dem Neumischen nur, was die gekappte Frist (min(f, n − 1)) frei laesst */
+      else if (a.deckReset && f > n - 1 && !last.slice(-Math.min(f, n - 1)).includes(a.id)) zaehl.B++;
+      /* A: eine ungesehene (die Wiederkehr-Kandidaten verschieben den Zufall) oder eine aus dem nachgerechneten
+         Wiederkehr-Satz (gesehen, r > 1, Abstand > eigene Sperre) */
+      else if (gw && !a.deckReset && (!seen[a.id] || wiederkehrSatz(kand, seen, last, gw).has(a.id))) zaehl.A++;
+      else expect.fail("unerlaubte Abweichung " + s + ": " + a.id + " statt " + b.id);
     }
+    /* Die Abweichungen muessen in der Probe vorkommen, sonst prueft der Test sie nicht (Zahlen gemessen 09.12.2026). */
+    expect(zaehl.A, JSON.stringify(zaehl)).toBeGreaterThan(0);
+    expect(zaehl.B + zaehl.C, JSON.stringify(zaehl)).toBeGreaterThan(0);
+    expect(zaehl.gleich, JSON.stringify(zaehl)).toBeGreaterThan(900);
     expect(K.deckPick!([], null, null)).toEqual(L.deckPick!([], null, null));
   });
 

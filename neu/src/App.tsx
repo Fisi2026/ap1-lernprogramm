@@ -31,6 +31,7 @@ import type { SerienLauf } from "@/schirme/serienlauf";
 import { useLernstand } from "@/huelle/useLernstand";
 import { Zuschauer } from "@/huelle/Zuschauer";
 import { Updatehinweis } from "@/huelle/Updatehinweis";
+import { Umstellungshinweis } from "@/huelle/Umstellungshinweis";
 import { Bereichsgrenze } from "@/huelle/Bereichsgrenze";
 import { PoolWartet, SchirmLaedt } from "@/huelle/Ladehuelle";
 import { usePoolStatus } from "@/huelle/usePool";
@@ -150,6 +151,26 @@ function messwerteAus(k: ReturnType<typeof kennzahlen>): Messwert[] {
   ];
 }
 
+/* E1: „Üben“ (Leiste, Kachel, Adresse) öffnet den Einstieg; erst „Start“ lässt Üben laufen.
+   ⚠️ Neu geladen auf `#ueben`: innerhalb von 2 h nach dem letzten „Start“ geht es mit der gespeicherten
+   Auswahl weiter, danach kommt der Einstieg (Nutzer-Entscheid 07.12.2026, `kern/einstieg.ts` `weiterUeben`).
+   Jeder Weg HIN zu Üben (Leiste, Kachel) zeigt den Einstieg. */
+function useUebenLauf(
+  route: Route,
+  lernstand: ReturnType<typeof useLernstand>,
+  geheZuRoute: (b: Bereich, frageId?: string | null, ziel?: string) => void,
+) {
+  const [uebenLaeuft, setUebenLaeuft] = useState(() => route.bereich === "ueben" && weiterUeben(lernstand.stand.auswahlZeit, Date.now()));
+  const geheZu = useCallback((b: Bereich, frageId: string | null = null, ziel?: string) => {
+    if (b === "ueben" || b === "start") setUebenLaeuft(false);
+    geheZuRoute(b, frageId, ziel);
+  }, [geheZuRoute]);
+  const { aendere } = lernstand;
+  const starteUeben = useCallback(() => { aendere((s) => merkeAuswahlZeit(s, Date.now())); setUebenLaeuft(true); geheZuRoute("ueben"); }, [aendere, geheZuRoute]);
+  const zumEinstieg = useCallback(() => setUebenLaeuft(false), []);
+  return { uebenLaeuft, geheZu, starteUeben, zumEinstieg };
+}
+
 export default function App() {
   const lernstand = useLernstand();
   const pool = usePoolStatus();
@@ -160,18 +181,7 @@ export default function App() {
   const bereich = route.bereich;
   const { serienLauf, setSerienLauf, zieheBeimBetreten } = useSerienLauf(bereich, lernstand, poolDa);
   const geheZuRoute = useRoute(setRoute, zieheBeimBetreten);
-  /* E1: „Üben“ (Leiste, Kachel, Adresse) öffnet den Einstieg; erst „Start“ lässt Üben laufen. */
-  /* ⚠️ Neu geladen auf `#ueben`: innerhalb von 2 h nach dem letzten „Start“ geht es mit der gespeicherten
-     Auswahl weiter, danach kommt der Einstieg (Nutzer-Entscheid 07.12.2026, `kern/einstieg.ts` `weiterUeben`).
-     Jeder Weg HIN zu Üben (Leiste, Kachel) zeigt den Einstieg. */
-  const [uebenLaeuft, setUebenLaeuft] = useState(() => route.bereich === "ueben" && weiterUeben(lernstand.stand.auswahlZeit, Date.now()));
-  const geheZu = useCallback((b: Bereich, frageId: string | null = null, ziel?: string) => {
-    if (b === "ueben" || b === "start") setUebenLaeuft(false);
-    geheZuRoute(b, frageId, ziel);
-  }, [geheZuRoute]);
-  const { aendere } = lernstand;
-  const starteUeben = useCallback(() => { aendere((s) => merkeAuswahlZeit(s, Date.now())); setUebenLaeuft(true); geheZuRoute("ueben"); }, [aendere, geheZuRoute]);
-  const zumEinstieg = useCallback(() => setUebenLaeuft(false), []);
+  const { uebenLaeuft, geheZu, starteUeben, zumEinstieg } = useUebenLauf(route, lernstand, geheZuRoute);
 
   useMeldeNachschub();
   /* Teilfilter-Audit 07.12.2026: die faellige Zahl im Kopf zaehlt, was Ueben ziehen kann – erst mit Pool. */
@@ -208,6 +218,8 @@ export default function App() {
       <Zuschauer lernstand={lernstand} />
       {/* N33: nie waehrend einer Simulation oder Tagesserie dieses Tabs. */}
       <Updatehinweis lauf={lernstand.lauf} />
+      {/* A130 F3: einmalig, wenn die Wanderung auf Fassung 4 etwas umgestellt hat. */}
+      <Umstellungshinweis saetze={lernstand.umgestellt} />
     </TooltipProvider>
   );
 }

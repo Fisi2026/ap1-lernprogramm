@@ -8,7 +8,7 @@
    ⛔ KEINE ZAHL OHNE GRUNDLAGE. Ein Gebiet ohne beantwortete Frage taucht in
       `L.bereitschaft` gar nicht auf; es steht dann als "noch nichts" da und
       bekommt KEINEN Balken auf 0 %. Ein Balken auf 0 saehe aus wie ein Ergebnis. */
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -16,6 +16,7 @@ import { cn } from "cn";
 import { GEBIETE, GEBIET_KURZ } from "@/daten/typen";
 import { bereitschaftJeTeil, kennzahlen, type Bereitschaft } from "@/kern/kennzahlen";
 import type { Frage } from "@/daten/typen";
+import { aktivitaet, simVerlauf } from "@/kern/bereitschaft";
 import { teilDesGebiets } from "@/kern/wichtigkeit";
 import type { Lernstand } from "@/kern/stand";
 
@@ -60,11 +61,15 @@ export function Statistik({ stand, fragen = KEINE }: { stand: Lernstand; fragen?
                 fuss={k.quote === null ? "noch keine Quote" : `${k.quote} % richtig`} />
       </div>
 
+      <Verlauf stand={stand} />
+
       <Card className="p-5">
         <h2 className="mb-4 text-[0.9375rem] font-semibold">Je Prüfungsgebiet</h2>
         <Gebietstabelle nachCode={nachCode} />
         <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-          Die Bereitschaft wird je Prüfungsteil und Feinthema nach Wichtigkeit gewichtet. Die
+          Die Bereitschaft rechnet jetzt mit Abdeckung: Jedes Feinthema des Prüfungsteils zählt nach
+          Wichtigkeit mit, ein noch nicht geübtes Thema mit 0 %, ein Thema mit weniger als drei
+          Antworten nur anteilig. Die Quote eines Themas stammt aus den letzten zehn Antworten. Die
           Klausurvorbereitung (M09) zählt bewusst nicht mit. Gebiete ohne Antwort bleiben leer,
           statt als 0 % zu erscheinen.
         </p>
@@ -122,8 +127,45 @@ function BereitschaftKachel({ titel, b }: { titel: string; b: Bereitschaft }) {
             wert={b.gesamt.score === null ? "—" : `${b.gesamt.score} %`}
             farbe={b.gesamt.score === null ? undefined : AMPELFARBE[b.gesamt.ampel]}
             fuss={b.gesamt.antworten > 0
-              ? `${b.gesamt.antworten} Antworten in ${b.gesamt.themen} Themen`
+              ? `${b.gesamt.themen} von ${b.gesamt.themenGesamt} Themen geübt`
               : "noch keine Antwort"} />
+  );
+}
+
+/* LS V6: Simulationsverlauf (letzte Noten) und Aktivität der letzten 14 Tage. Ohne Daten steht „noch keine“ da,
+   kein erfundener Balken. */
+function Verlauf({ stand }: { stand: Lernstand }) {
+  const sims = simVerlauf(stand.simHistorie);
+  const [jetzt] = useState(Date.now);   // Zeitpunkt beim Oeffnen (Date.now() im Rendern ist unrein – oxlint react/purity, wie Einstellungen)
+  const tage = aktivitaet(stand.dailyCounts, jetzt);
+  const max = Math.max(1, ...tage.map((t) => t.n));
+  return (
+    <Card className="gap-4 p-5">
+      <h2 className="text-[0.9375rem] font-semibold">Verlauf</h2>
+      <div>
+        <h3 className="mb-1 text-xs tracking-wider text-muted-foreground uppercase">Letzte Simulationen</h3>
+        {sims.length ? (
+          <ol className="flex flex-wrap gap-3 text-[0.875rem] tabular-nums" aria-label="Letzte Simulationen">
+            {sims.map((e, i) => (
+              // oxlint-disable-next-line react/no-array-index-key -- Stelle im Verlauf ist die Identitaet; zwei Simulationen koennen gleiche Werte haben
+              <li key={i}>{e.prozent} %{e.note ? ` · Note ${e.note}` : ""}</li>
+            ))}
+          </ol>
+        ) : <p className="text-[0.8125rem] text-muted-foreground">noch keine Simulation</p>}
+      </div>
+      <div>
+        <h3 className="mb-1 text-xs tracking-wider text-muted-foreground uppercase">Aktivität, 14 Tage</h3>
+        {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- 14 gezeichnete Balken als Kinder; <img> darf keine Kinder haben */}
+        <div className="flex h-12 items-end gap-1" role="img"
+             aria-label={`Antworten pro Tag, letzte 14 Tage: ${tage.map((t) => t.n).join(", ")}`}>
+          {tage.map((t) => (
+            <div key={t.tag} title={`${t.tag}: ${t.n}`} data-tag={t.tag}
+                 className={cn("w-full rounded-sm", t.n ? "bg-chart-1" : "bg-muted")}
+                 style={{ height: `${t.n ? Math.max(8, Math.round((t.n / max) * 100)) : 4}%` }} />
+          ))}
+        </div>
+      </div>
+    </Card>
   );
 }
 

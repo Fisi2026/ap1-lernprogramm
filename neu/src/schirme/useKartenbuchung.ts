@@ -2,7 +2,7 @@
 import { useMemo, useReducer } from "react";
 import type { Frage } from "@/daten/typen";
 import type { MerkHaken } from "./Melden";
-import { ueberspringe } from "@/kern/gekonnt";
+import { setzeGekonnt } from "@/kern/gekonnt";
 import { kartenStart, kartenSchritt, zuBuchen, beurteilerFuer, type KartenAktion } from "@/kern/kartenablauf";
 
 export function useKartenbuchung({ frage, poolId, ausVerlauf, antwortAusVerlauf, buche, aufAntwortGemerkt, aufErgebnis, merk, ueberspringen }: {
@@ -12,7 +12,7 @@ export function useKartenbuchung({ frage, poolId, ausVerlauf, antwortAusVerlauf,
   poolId: string;
   ausVerlauf: boolean;
   antwortAusVerlauf: unknown;
-  buche?: ((frage: Frage, korrekt: boolean, opt?: { keinFehlerDeck?: boolean }) => void) | undefined;
+  buche?: ((frage: Frage, korrekt: boolean, opt?: { keinFehlerDeck?: boolean; kannIchSchon?: boolean }) => void) | undefined;
   aufAntwortGemerkt?: ((antwort: unknown) => void) | undefined;
   aufErgebnis?: ((frage: Frage, korrekt: boolean) => void) | undefined;
   merk?: MerkHaken | undefined;
@@ -30,9 +30,14 @@ export function useKartenbuchung({ frage, poolId, ausVerlauf, antwortAusVerlauf,
      ⚠️ `aufErgebnis` meldet es wie eine richtige Antwort – Tagesserie und Markiert zaehlen daran. */
   /* ⚠️ Kein `!ausVerlauf` hier: eine Karte aus dem Verlauf zeichnet weder die Knopfzeile noch die
      Abruf-Uebung noch den Zweig nach dem Pruefen (Sabotage 25.11.: die Sperre sperrte nichts). */
+  /* A130 R2 (WP V1): gebucht wird ueber `buche` mit `kannIchSchon` – Ueben haengt dort `deckFuer` an
+     (`bucheFuer`), so schreibt ein Gegenstueck seiner Deck-Karte gut und das Original tritt aus. Danach nur
+     noch ausblenden (zwei Schreibvorgaenge auf denselben Stand, nacheinander). */
   const kannIchSchon = ueberspringen && merk && buche
     ? () => {
-        merk.aendere((s) => ueberspringe(s, frage, poolId, Date.now()));
+        const jetzt = Date.now();
+        buche(frage, true, { kannIchSchon: true });
+        merk.aendere((s) => setzeGekonnt(s, poolId, jetzt));
         aufErgebnis?.(frage, true);
         ueberspringen();
       }

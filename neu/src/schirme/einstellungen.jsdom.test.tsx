@@ -17,6 +17,10 @@ beforeEach(() => { localStorage.clear(); cleanup(); history.replaceState(null, "
 function stand(): Record<string, unknown> {
   return JSON.parse(localStorage.getItem(LS_SCHLUESSEL) ?? "{}");
 }
+/** A130 F4: ein neuer Stand hat den Termin schon – fuer „ohne Termin“ wird er leer vorgelegt. */
+function ohneTermin() {
+  localStorage.setItem(LS_SCHLUESSEL, JSON.stringify({ version: 4, pruefungsdatum: "" }));
+}
 async function nachEinstellungen(nutzer: ReturnType<typeof userEvent.setup>) {
   await nutzer.click(screen.getByRole("button", { name: "Einstellungen" }));
 }
@@ -24,6 +28,7 @@ async function nachEinstellungen(nutzer: ReturnType<typeof userEvent.setup>) {
 describe("Prüfungstermin", () => {
   it("sagt ohne Termin, dass keiner gesetzt ist — statt eine Zahl zu erfinden", async () => {
     const nutzer = userEvent.setup({ delay: null });
+    ohneTermin();
     render(<App />);
     await nachEinstellungen(nutzer);
     expect(screen.getByText(/Kein Termin gesetzt/)).toBeTruthy();
@@ -31,6 +36,7 @@ describe("Prüfungstermin", () => {
 
   it("speichert das Datum und zeigt es danach IM KOPF", async () => {
     const nutzer = userEvent.setup({ delay: null });
+    ohneTermin();
     render(<App />);
     /* vorher steht im Kopf nichts dazu */
     expect(within(screen.getByRole("banner")).queryByText(/Tage bis zur Prüfung/)).toBeNull();
@@ -74,12 +80,23 @@ describe("Tagesziel", () => {
   });
 });
 
+describe("A130 F3: Umstellung eines bestehenden Standes", () => {
+  it("ein Stand der Fassung 3 mit „Beide“ steht danach auf AP1 und die App sagt es einmal", async () => {
+    localStorage.setItem(LS_SCHLUESSEL, JSON.stringify({ version: 3, uebenAP: "beide", pruefungsdatum: "" }));
+    render(<App />);
+    expect(screen.getByText("Neu eingestellt")).toBeTruthy();
+    expect(screen.getByText(/vorher „Beide“/)).toBeTruthy();
+    await userEvent.setup({ delay: null }).click(screen.getByRole("button", { name: "Verstanden" }));
+    expect(screen.queryByText("Neu eingestellt")).toBeNull();
+  });
+});
+
 describe("Prüfungsteil", () => {
-  it("steht auf 'Beide' und laesst sich umstellen", async () => {
+  it("steht auf 'Nur AP1' (A130 F3) und laesst sich umstellen", async () => {
     const nutzer = userEvent.setup({ delay: null });
     render(<App />);
     await nachEinstellungen(nutzer);
-    expect(screen.getByRole("radio", { name: /Beide/ })).toHaveProperty("ariaChecked", "true");
+    expect(screen.getByRole("radio", { name: /Nur AP1/ })).toHaveProperty("ariaChecked", "true");
 
     await nutzer.click(screen.getByRole("radio", { name: /Nur AP2/ }));
     expect(stand().uebenAP).toBe("ap2");

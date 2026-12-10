@@ -21,7 +21,7 @@ naechsten Griff. Verbrauch: die `[limits]`-Zeilen des Plugin-Hooks (seit 12.10. 
 
 ## 3. Naechster Griff (letzter BUILD_LOG-Eintrag)
 
-**Damit offen:** A130 Bau Bewertung (Plan docs/plaene/PLAN_BEWERTUNG.md, E096): Welle 1 fertig auf Zweigen – übernehmen per cherry-pick -n in Reihenfolge E, C, A (+23 Folge-Rote: Auftrag A2 Testanpassung + Umstellungs-Anzeige), B; dritte Stufe entschieden: keine (E096 Nr. 14); Welle 2 läuft (Leitung 26: D Opus, F Opus, G Sonnet als Worktree-Sitzungen, Übernahme als Patch nach _to_delete/helfer/a130_*.patch) · Plugin 1.3.32: Konto web.de installiert (sha1 = Soll, 09.12.); Konto gmail noch 1.3.31 – dort installieren, sha1 pruefen (bash tools/plugin/soll.sh gmail), installiert.txt nachziehen · Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen
+**Damit offen:** A130 Rest: H Merkmalstext für herkunft "pruefung"; F-Notizen: Sperre nur 49 Züge, Simulation ohne Lernzuwachs; F2-pruefer Nr. 2 (Stufe tiefer → deckReset je 100 Züge messen, angenommen); Live-Prüfung des A130-Baus im eingebauten Browser (WP V5 erledigt, E097) · Plugin fisi 1.3.34: bash tools/werkzeug_release.sh (--pruefe = ok signiert), .plugin an den Nutzer, Installation gmail + web.de, bash tools/plugin/ordnerhash.sh <Ordner> gegen SOLL, tools/plugin/installiert.txt nachziehen (sagt gmail 1.3.31, gemessen 1.3.32); Zweig sicherung/leitung28-2026-12-09 auf dem Remote löschen · Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen
 
 **Nutzer:** Sitzung „Leitung Cloud: Stand nach BUILD_LOG 378“ von Hand archivieren (Nutzer; Auto-Modus lehnte archive_session ab) · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar)
 
@@ -54,5 +54,5 @@ naechsten Griff. Verbrauch: die `[limits]`-Zeilen des Plugin-Hooks (seit 12.10. 
   PFLICHT: einen Nutzer-Entscheid festhalten (ab E072 je eine Datei) → `entscheide/README.md`
   PFLICHT: ein Mess- oder Hilfsskript schreiben wollen → `WERKZEUGE.md` (es gibt es meist schon)
   PFLICHT: am Neubau `neu/` arbeiten → `SCHIENE_NEU.md` und `docs/plaene/PLAN_NEUBAU.md`
-  PFLICHT: Agenten einsetzen → Skill `fisi:agenten-orchestrierung`; Ausgaben kürzen, Tooling-Fallstricke → `TASKLIST.md`
+  PFLICHT: Agenten einsetzen → `tools/plugin/fisi/skills/fisi-lernapp/agenten.md`; Ausgaben kürzen, Tooling-Fallstricke → `TASKLIST.md`
   PFLICHT: eine Inhaltsrunde (Katalog-Luecken) planen oder fahren → `docs/plaene/PLAN_INHALT.md`

@@ -6,9 +6,14 @@
    Vorrechten, die `naechsteFrage()` in app_seiten.js hat:
 
      1. eine laufende THEMEN-SERIE hat Vorrang (nach einer falschen Antwort)
-     2. sonst, bei JEDER FUENFTEN Frage: eine faellige Frage aus dem FEHLER-DECK
-     3. sonst, bei jeder VIERTEN (Rest 2): eine GENERATOR-Aufgabe
-     4. sonst: `deckPick` mit `gewichteFrage` — Relevanz x Schwaeche x Interleaving
+     2. sonst entscheidet der PLATZ im festen Zyklus (A130 Teil D, `platzImZyklus`):
+        Fehler-Deck (Quote `deckQuote`), Nachpruefung (jede 6.), Generator (jede 4., Rest 2)
+     3. sonst: `deckPick` mit `gewichteFrage` — Relevanz x Schwaeche x Interleaving
+
+   ⛔ A130 (R1, R3, F13, Sim-Befund 2, Nutzer-Entscheid 09.12.2026): vorher „Fehler-Deck bei `% 5 === 0`,
+      Generator bei `% 4 === 2`“ – beide Takte fielen bei jedem 20. zusammen, das Deck gewann, der Generator kam
+      nur 1 von 5. Jetzt sind die Plaetze DISJUNKTE Positionen eines 60er-Zyklus: jeder Platz haelt seine
+      Rate exakt, keiner verdraengt einen anderen.
 
    ⛔ DIE REIHENFOLGE IST DIE SACHE SELBST. Wer 2 und 3 vertauscht, aendert den
       Lernrhythmus, ohne dass ein Test es merken muesste. Deshalb steht sie hier
@@ -28,23 +33,75 @@ import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
 import type { Frage } from "@/daten/typen";
 import { kandidatenMitTypWechsel, typVon } from "./auswahl";
-import { deckPick, fdDue, gewichteFrage } from "./lernen.ts";
+import { deckPick, gewichteFrage } from "./lernen.ts";
 import { pick } from "./zufall.ts";
 import { istGekonnt } from "./gekonnt.ts";
 import { teilAus, type Teil } from "./wichtigkeit.ts";
+import { istFehlerKarte, istPruefKarte } from "./fehlerdeck.ts";
 
 /** Aus app_pool.js — die acht Module, ueber die `anzahlBeantwortet` zaehlt.
     ⚠️ M09 ist bewusst NICHT dabei: die Klausurvorbereitung zaehlt nicht auf das
        Adaptiv-Gate ein. */
 const MODULE = ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08"] as const;
 
-/** Aus APP_CONFIG in app_state.js. */
+/** Takte der Einstreuung. Das Fehler-Deck hat KEINEN festen Takt mehr (`deckQuote`).
+    A130: Generator fest 1 von 4 (F13), Nachpruefung 1 von 6 (R3, Sim-Bericht „jede 6. genuegt“). */
 export const EINSTREUUNG = {
-  /** Fehler-Deck: hoechstens eine von fuenf. */
-  fehlerDeck: 5,
-  /** Generator: eine von vier, und nie zweimal hintereinander. */
+  /** Generator: eine von vier (Position `% 4 === 2`), nie zweimal hintereinander. */
   generator: 4,
+  /** Nachpruefung (`art: "pruefung"`): eine von sechs, eigener Platz. */
+  nachpruefung: 6,
 } as const;
+
+/** A130 R1 (WP V3, E096 F1, Nutzer-Entscheid 09.12.2026 – KEINE dritte Stufe): jede wievielte Ziehung ein
+    Fehler-Deck-Platz ist. > 10 faellige -> jede 3., 1–10 -> jede 5., 0 -> keiner (Rueckgabe 0).
+    Die Tagesserie liest dieselbe Schwelle (`tagesserie.ts`, F11). */
+export const DECK_SCHWELLE = 10;
+export function deckQuote(faellig: number): number {
+  if (!(faellig > 0)) return 0;
+  return faellig > DECK_SCHWELLE ? 3 : 5;
+}
+
+/** Laenge des Zyklus: kgV(3, 4, 5, 6) = 60. Position = Zaehler (nach dem Hochzaehlen) % 60. */
+export const ZYKLUS = 60;
+
+/** Verteilt `ZYKLUS / k` Positionen im Abstand k ab `start`; eine belegte Position rueckt auf die naechste freie.
+    Damit ist die Rate EXAKT 1/k (Sim-Befund 2: ein Platz, der auf einen anderen faellt, geht nicht verloren). */
+function verteile(k: number, belegt: ReadonlySet<number>, start: number): Set<number> {
+  const out = new Set<number>();
+  for (let i = 0; i < ZYKLUS / k; i++) {
+    let p = (start + i * k) % ZYKLUS;
+    while (belegt.has(p) || out.has(p)) p = (p + 1) % ZYKLUS;
+    out.add(p);
+  }
+  return out;
+}
+const GEN_PLAETZE: ReadonlySet<number> = new Set(
+  Array.from({ length: ZYKLUS }, (_, p) => p).filter((p) => p % EINSTREUUNG.generator === 2));
+/** Fehler-Plaetze je Quote. Start 0 = die alte Lage (`% 5 === 0`); nur die drei Kollisionen mit dem
+    Generator (10, 30, 50) ruecken um eins. */
+const FEHLER_PLAETZE: Readonly<Record<number, ReadonlySet<number>>> = {
+  3: verteile(3, GEN_PLAETZE, 0),
+  5: verteile(5, GEN_PLAETZE, 0),
+};
+/** Nachpruef-Plaetze: disjunkt zum Generator UND zu den Fehler-Plaetzen BEIDER Quoten – ein Quotenwechsel
+    mitten im Zyklus verschiebt keinen Nachpruef-Platz. */
+const PRUEF_PLAETZE: ReadonlySet<number> = verteile(
+  EINSTREUUNG.nachpruefung,
+  new Set([...GEN_PLAETZE, ...FEHLER_PLAETZE[3]!, ...FEHLER_PLAETZE[5]!]),
+  4,
+);
+
+export type Platz = "fehler" | "pruefung" | "generator" | "regel";
+
+/** Welcher Platz der Zaehlerstand `zaehler` (nach dem Hochzaehlen) bei Fehler-Deck-Quote `quote` ist. */
+export function platzImZyklus(zaehler: number, quote: number): Platz {
+  const p = ((zaehler % ZYKLUS) + ZYKLUS) % ZYKLUS;
+  if (FEHLER_PLAETZE[quote]?.has(p)) return "fehler";
+  if (PRUEF_PLAETZE.has(p)) return "pruefung";
+  if (GEN_PLAETZE.has(p)) return "generator";
+  return "regel";
+}
 
 export function anzahlBeantwortet(stand: Lernstand): number {
   const st = stand.statistik;
@@ -77,7 +134,7 @@ export function gewichtsKontext(stand: Lernstand, letzteThemen: string[]): Gewic
 
 /** Woher die gezogene Frage kommt — die Oberflaeche zeigt das als Hinweis an,
     genau wie die alte App (`hinweisSerie`, `hinweisFD`). */
-export type Herkunft = "serie" | "fehlerdeck" | "generator" | "deck";
+export type Herkunft = "serie" | "fehlerdeck" | "pruefung" | "generator" | "deck";
 
 export interface Zug {
   id: string | null;
@@ -114,21 +171,49 @@ export interface Ziehkontext {
   punktDeck?: boolean;
   /** E3: die Fragen eines Wissenspunkts (`daten/laden.ts` `nachPunkt`). Ohne sie gibt es keine Gegenstuecke. */
   nachPunkt?: (punkt: string) => readonly Frage[];
+  /** A130 R3: Nachpruefungen ziehen (Vorgabe ja). Die Klausurvorbereitung schaltet sie ab. */
+  nachpruefung?: boolean;
 }
 
 /** Die faelligen Fragen aus dem Fehler-Deck, nach denselben drei Bedingungen
     wie in app_seiten.js: es gibt sie noch, sie passt zur Uebungsauswahl, und sie
     war nicht unter den letzten zehn.
-    E3: mit `punktDeck` zusaetzlich nur Karten, fuer die `deckKandidat` nicht `null` ist (sonst wartet die Karte). */
+    E3: mit `punktDeck` zusaetzlich nur Karten, fuer die `deckKandidat` nicht `null` ist (sonst wartet die Karte).
+    A130 (pruefer 9.1): NUR Fehler-Karten (`istFehlerKarte`); Nachpruefungen haben ihren eigenen Platz.
+    Reihenfolge: aelteste Faelligkeit zuerst (ZI V1), bei Gleichstand die Reihenfolge im Deck. */
 export function faelligeAusDeck(k: Ziehkontext, passt: (f: Frage) => boolean): string[] {
-  const due = fdDue(k.stand.fehlerDeck, k.heute);
   const letzte10 = k.stand.lastShown.slice(-10);
-  return due.filter((id) => {
-    const f = k.nachId(id);
-    /* „Kann ich schon“ (25.11.2026): auch aus dem Fehler-Deck nicht mehr ziehen. */
-    return !!f && passt(f) && letzte10.indexOf(id) === -1 && !istGekonnt(k.stand, id) &&
-      (!k.punktDeck || gegenstuecke(k, passt, id) !== null);
-  });
+  return faelligeKarten(k, passt, istFehlerKarte).filter((id) =>
+    letzte10.indexOf(id) === -1 && (!k.punktDeck || gegenstuecke(k, passt, id) !== null));
+}
+
+/** A130 R1: die Zahl, an der die Quote haengt – faellige Fehler-Karten, die es gibt, die passen und nicht
+    „Kann ich schon“ sind. OHNE die Sperre der letzten zehn (die verschiebt eine Karte nur; sonst flackerte
+    die Quote an der Schwelle). */
+export function faelligFuerQuote(k: Ziehkontext, passt: (f: Frage) => boolean): number {
+  return faelligeKarten(k, passt, istFehlerKarte).length;
+}
+
+/** A130 R3: faellige Nachpruefungen (`art: "pruefung"`), aelteste zuerst. Gezogen wird das ORIGINAL (kein
+    Gegenstueck): die Nachpruefung fragt, ob genau diese Frage nach Wochen noch sitzt. */
+export function faelligeNachpruefungen(k: Ziehkontext, passt: (f: Frage) => boolean): string[] {
+  const letzte10 = k.stand.lastShown.slice(-10);
+  return faelligeKarten(k, passt, istPruefKarte).filter((id) => letzte10.indexOf(id) === -1);
+}
+
+function faelligeKarten(
+  k: Ziehkontext, passt: (f: Frage) => boolean, art: (e: Lernstand["fehlerDeck"][string]) => boolean,
+): string[] {
+  const deck = k.stand.fehlerDeck ?? {};
+  return Object.entries(deck)
+    .filter(([id, e]) => {
+      if (!art(e) || !(e.due <= k.heute)) return false;
+      const f = k.nachId(id);
+      /* „Kann ich schon“ (25.11.2026): auch aus dem Fehler-Deck nicht mehr ziehen. */
+      return !!f && passt(f) && !istGekonnt(k.stand, id);
+    })
+    .sort((a, b) => a[1].due - b[1].due)
+    .map(([id]) => id);
 }
 
 /** E3: die moeglichen Gegenstuecke einer Deck-Karte `id` – `"original"`, wenn die Karte ohne Punkt wie
@@ -152,7 +237,8 @@ function gegenstuecke(k: Ziehkontext, passt: (f: Frage) => boolean, id: string):
      desselben Punkts dienen – sonst blockieren sich Karten, deren Gegenstuecke alle selbst im Deck liegen, fuer
      immer (gemessen: Thema „QM-Prozesse“, M05-kvp-anwenden = nur M05-123 + M05-604). Die Antwort bucht dann
      beide: Gutschrift fuer die Karte (`bucheGegenstueck`) und die eigene Karte der Frage (`bucheEigeneKarte`). */
-  const ohneEintrag = moeglich.filter((f) => !k.stand.fehlerDeck[f.id]);
+  /* A130 (pruefer 9.1): „ohne Eintrag“ heisst ohne FEHLER-Karte – eine offene Nachpruefung sperrt nichts. */
+  const ohneEintrag = moeglich.filter((f) => !istFehlerKarte(k.stand.fehlerDeck[f.id]));
   const liste = besteNaehe(ohneEintrag.length ? ohneEintrag : moeglich);
   /* Nutzer-Entscheid 08.12.2026: kein Gegenstueck → die Karte wartet, das Original kommt nie. */
   return liste.length ? liste : null;
@@ -191,29 +277,33 @@ export function ziehe(k: Ziehkontext, passt: (f: Frage) => boolean): Zug {
     return { id: k.serie[0] ?? null, herkunft: "serie", deckNeu: false, seen: k.stand.seen };
   }
 
-  /* 2. Fehler-Deck, hoechstens eine von fuenf */
-  const faellig = faelligeAusDeck(k, passt);
-  if (zaehler % EINSTREUUNG.fehlerDeck === 0 && faellig.length) {
-    const karte = pick(faellig, rng) ?? null; // `faellig` ist hier nie leer
-    /* E3: `faellig` enthaelt nur Karten mit Kandidat – `deckKandidat` ist hier nie `null`. */
-    const id = karte === null ? null : deckKandidat(k, passt, karte, rng);
-    return id !== null && karte !== null && id !== karte
-      ? { id, herkunft: "fehlerdeck", deckNeu: false, seen: k.stand.seen, fuer: karte }
-      : { id, herkunft: "fehlerdeck", deckNeu: false, seen: k.stand.seen };
+  const platz = platzImZyklus(zaehler, deckQuote(faelligFuerQuote(k, passt)));
+
+  /* 2a. Fehler-Deck-Platz: die aelteste faellige Karte (ZI V1). Ist keine ziehbar (letzte zehn, kein
+     Gegenstueck), wird der Platz zum Regelfall – nie zu einem anderen Platz. */
+  if (platz === "fehler") {
+    const karte = faelligeAusDeck(k, passt)[0];
+    if (karte !== undefined) {
+      /* E3: `faelligeAusDeck` enthaelt nur Karten mit Kandidat – `deckKandidat` ist hier nie `null`. */
+      const id = deckKandidat(k, passt, karte, rng);
+      return id !== null && id !== karte
+        ? { id, herkunft: "fehlerdeck", deckNeu: false, seen: k.stand.seen, fuer: karte }
+        : { id, herkunft: "fehlerdeck", deckNeu: false, seen: k.stand.seen };
+    }
   }
 
-  /* 3. Generator, eine von vier — und nie zweimal hintereinander.
-     ⚠️ `% 4 === 2`, nicht `=== 0`: sonst faellt der Zweig mit dem Fehler-Deck
-        auf dieselben Zaehlerstaende und kaeme nie dran. */
-  if (
-    k.generatorMoeglich &&
-    zaehler % EINSTREUUNG.generator === 2 &&
-    k.stand.lastTyp !== "generator"
-  ) {
+  /* 2b. Nachpruef-Platz (R3): die aelteste faellige Nachpruefung, das Original selbst. */
+  if (platz === "pruefung" && k.nachpruefung !== false) {
+    const karte = faelligeNachpruefungen(k, passt)[0];
+    if (karte !== undefined) return { id: karte, herkunft: "pruefung", deckNeu: false, seen: k.stand.seen };
+  }
+
+  /* 2c. Generator-Platz, eine von vier — und nie zweimal hintereinander. */
+  if (platz === "generator" && k.generatorMoeglich && k.stand.lastTyp !== "generator") {
     return { id: null, herkunft: "generator", deckNeu: false, seen: k.stand.seen };
   }
 
-  /* 4. der Regelfall */
+  /* 3. der Regelfall */
   const ids = kandidatenMitTypWechsel(k.stand, k.alle, k.nachId);
   const ctx = gewichtsKontext(k.stand, k.letzteThemen);
   const r = deckPick(

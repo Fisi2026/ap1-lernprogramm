@@ -97,18 +97,19 @@ describe("Freitext – nach dem Prüfen", () => {
 
   it("Schlüsselbegriffe: Kernpunkte, Prozent und Stufe „teilweise“", () => {
     geprueft("Der Router und der Switch");
-    expect(screen.getByText(/2 von 4 Kernpunkten getroffen \(50 %\)/)).toBeTruthy();
+    expect(screen.getByText(/2 von 4 Kernpunkten getroffen →/)).toBeTruthy();
+    expect(screen.queryByText(/ %\)/)).toBeNull();   /* A130 FT V7: keine Prozentzahl bei Schlüsselbegriffen */
     expect(screen.getByText("teilweise richtig")).toBeTruthy();
     expect(screen.getByText("Näherung über Begriffs-Abgleich — maßgeblich ist deine eigene Einschätzung.")).toBeTruthy();
   });
 
   it("Zusatzpunkte stehen nur da, wenn es welche gibt", () => {
     geprueft("Router Switch", { schluesselbegriffe: { pflicht: ["Router", "Switch"], kuer: ["Gateway"] } });
-    expect(screen.getByText(/2 von 2 Kernpunkten getroffen \(\+ 0 von 1 Zusatzpunkten\) \(80 %\)/)).toBeTruthy();
+    expect(screen.getByText(/2 von 2 Kernpunkten getroffen \(\+ 0 von 1 Zusatzpunkten\) →/)).toBeTruthy();
     expect(screen.getByText("wahrscheinlich richtig")).toBeTruthy();
     cleanup();
     geprueft("Router Switch", { schluesselbegriffe: { pflicht: ["Router", "Switch"] } });
-    expect(screen.getByText(/2 von 2 Kernpunkten getroffen \(100 %\)/)).toBeTruthy();
+    expect(screen.getByText(/2 von 2 Kernpunkten getroffen →/)).toBeTruthy();
     expect(screen.queryByText(/Zusatzpunkten/)).toBeNull();
   });
 
@@ -158,10 +159,10 @@ describe("Freitext – nach dem Prüfen", () => {
     expect(screen.getByText("Musterlösung")).toBeTruthy();
   });
 
-  it("der Vorschlag steht beim passenden Knopf: richtig → Wusste ich", () => {
+  it("A130 FT V1: bei „richtig“ schlägt die Automatik höchstens „Teilweise“ vor, nie „Wusste ich“", () => {
     geprueft("Router Switch Server Kabel");
-    expect(knopf("Wusste ich\\s*(\\(Vorschlag\\))?$").textContent).toContain("(Vorschlag)");
-    expect(knopf("Teilweise").textContent).not.toContain("(Vorschlag)");
+    expect(knopf("Wusste ich\\s*(\\(Vorschlag\\))?$").textContent).not.toContain("(Vorschlag)");
+    expect(knopf("Teilweise").textContent).toContain("(Vorschlag)");
     expect(knopf("Wusste ich nicht").textContent).not.toContain("(Vorschlag)");
     expect(screen.getAllByText("(Vorschlag)")).toHaveLength(1);
   });

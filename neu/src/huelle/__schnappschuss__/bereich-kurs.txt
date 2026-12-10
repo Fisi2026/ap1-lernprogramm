@@ -19,7 +19,7 @@ main
     heading "Kurs" [Ebene 1]
   button "Zurück"
   navigation "Module"
-    heading "Modul 01 – Modul 01 – Projektmanagement und Arbeitsorganisation" [Ebene 2]
+    heading "Modul 01 – Projektmanagement und Arbeitsorganisation" [Ebene 2]
     list
       listitem
         button "1.1 Merkmale und Methoden des Projektmanagements"
@@ -27,7 +27,7 @@ main
         button "1.2 Machbarkeit und Wirtschaftlichkeit von Projekten beurteilen"
       listitem
         button "1.3 Arbeitsaufgaben im Rahmen von Geschäfts- und Leistungsprozessen p…"
-    heading "Modul 02 – Modul 02 – Kundenberatung, Kommunikation, Marketing" [Ebene 2]
+    heading "Modul 02 – Kundenberatung, Kommunikation, Marketing" [Ebene 2]
     list
       listitem
         button "2.1 Marktsituationen bewerten können"
@@ -39,7 +39,7 @@ main
         button "2.4 Informationen aufbereiten und präsentieren sowie Quellen auswerte…"
       listitem
         button "2.5 Marketingaktivitäten unterstützen können"
-    heading "Modul 03 – Modul 03 – IT-Systeme, Hardware, Wirtschaftlichkeit" [Ebene 2]
+    heading "Modul 03 – IT-Systeme, Hardware, Wirtschaftlichkeit" [Ebene 2]
     list
       listitem
         button "3.1 Marktgängige IT-Systeme kennen, unterscheiden und beurteilen"
@@ -49,7 +49,7 @@ main
         button "3.3 Leistungsfähigkeit und Energieeffizienz bestimmen und analysieren"
       listitem
         button "3.4 Wirtschaftlichkeit von IT-Systemen beurteilen"
-    heading "Modul 04 – Modul 04 – IT-Lösungen, Software, Programmierung" [Ebene 2]
+    heading "Modul 04 – IT-Lösungen, Software, Programmierung" [Ebene 2]
     list
       listitem
         button "4.1 IT-Systeme konzeptionieren, konfigurieren, testen und dokumentier…"
@@ -67,13 +67,13 @@ main
         button "4.7 Programmierwerkzeuge und UML"
       listitem
         button "4.8 Grundlagen relationaler Datenbanken"
-    heading "Modul 05 – Modul 05 – Qualitätssicherung" [Ebene 2]
+    heading "Modul 05 – Qualitätssicherung" [Ebene 2]
     list
       listitem
         button "5.1 Fachbegriffe zu Qualitätsmanagementsystemen"
       listitem
         button "5.2 QM-Maßnahmen planen und anwenden"
-    heading "Modul 06 – Modul 06 – IT-Sicherheit und Datenschutz" [Ebene 2]
+    heading "Modul 06 – IT-Sicherheit und Datenschutz" [Ebene 2]
     list
       listitem
         button "6.1 Regelungen zur IT-Sicherheit auf Grundschutzniveau im eigenen Arb…"
@@ -83,7 +83,7 @@ main
         button "6.3 Modellierung eines arbeitsplatzbezogenen Sicherheitskonzeptes nac…"
       listitem
         button "6.4 Umsetzung des arbeitsplatzbezogenen Sicherheitskonzeptes unterstü…"
-    heading "Modul 07 – Modul 07 – Leistungserbringung und Auftragsabschluss" [Ebene 2]
+    heading "Modul 07 – Leistungserbringung und Auftragsabschluss" [Ebene 2]
     list
       listitem
         button "7.1 Vertragsarten, Vertragsbestandteile und Vertragsstörungen kennen …"
@@ -99,7 +99,7 @@ main
         button "7.6 Leistungsübergabe und Einweisungen planen und dokumentieren"
       listitem
         button "7.7 Leistungserbringung bewerten und dokumentieren können"
-    heading "Modul 08 – Modul 08 – Wirtschafts- und Sozialkunde" [Ebene 2]
+    heading "Modul 08 – Wirtschafts- und Sozialkunde" [Ebene 2]
     list
       listitem
         button "8.1 Berufsausbildung im dualen System und Ausbildungsvertrag"

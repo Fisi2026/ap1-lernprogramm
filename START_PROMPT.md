@@ -8,7 +8,8 @@
 # ============
 # 1) ZUERST MESSEN, DANN GLAUBEN
 # ============
-# ►►► **SEIT 22.09.2026 GENUEGT EIN AUFRUF: `bash tools/start.sh --neuer-chat <konto>`** - er
+# ►►► **SEIT 22.09.2026 GENUEGT EIN AUFRUF: `bash tools/start.sh --neuer-chat <konto>`** (nicht in einer
+#   Worktree-Unter-Sitzung mit Brief der Leitung, `regeln/git.md` 09.12.2026) - er
 #   faehrt die drei Befehle unten UND misst Push-Stand, CI-URTEIL und Wache. ⚠️ Fuer WERKZEUG-
 #   und NEUBAU-Arbeit reicht danach **`EINSTIEG.md`** (~3 KB, erzeugt) statt dieser Datei; wer
 #   Pool, Frage, Verweis oder Lehrtext anfasst, liest hier UND die Themendatei aus Abschnitt 6 ganz
@@ -160,7 +161,7 @@
 #   PFLICHT: einen Nutzer-Entscheid festhalten (ab E072 je eine Datei) → `entscheide/README.md`
 #   PFLICHT: ein Mess- oder Hilfsskript schreiben wollen → `WERKZEUGE.md` (es gibt es meist schon)
 #   PFLICHT: am Neubau `neu/` arbeiten → `SCHIENE_NEU.md` und `docs/plaene/PLAN_NEUBAU.md`
-#   PFLICHT: Agenten einsetzen → Skill `fisi:agenten-orchestrierung`; Ausgaben kürzen, Tooling-Fallstricke → `TASKLIST.md`
+#   PFLICHT: Agenten einsetzen → `tools/plugin/fisi/skills/fisi-lernapp/agenten.md`; Ausgaben kürzen, Tooling-Fallstricke → `TASKLIST.md`
 #   PFLICHT: eine Inhaltsrunde (Katalog-Luecken) planen oder fahren → `docs/plaene/PLAN_INHALT.md`
 #   ⚠️ **Im Zweifel lesen.** Eine Lehre, die man nicht gelesen hat, wird wiederholt – belegt fünfmal.
 #

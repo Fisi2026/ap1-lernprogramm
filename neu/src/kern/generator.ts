@@ -24,7 +24,7 @@ import { gradeLuecke } from "./bewertung.ts";
 import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
 import { dayKey, gebietFuer } from "./lernen.ts";
-import { pick } from "./zufall.ts";
+import { pick, pickGewichtet } from "./zufall.ts";
 import { istArtGekonnt, genSchluessel, setzeGekonnt } from "./gekonnt.ts";
 import { verbuche } from "./verbuchen.ts";
 import { istWirtschaftsThema } from "./auswahl.ts";
@@ -140,9 +140,22 @@ export function zufallsaufgabe(stand: Lernstand, rng?: () => number): Zufallsauf
      Gebiete/Themen gewaehlt, hat `arten` schon auf sie gefiltert – deren Arten bleiben erlaubt. */
   const nurWirtschaft = stand.wirtschaftNur && !(stand.gebiete || []).length && !(stand.themen || []).length;
   const moeglich = arten(stand).filter((a) => !istArtGekonnt(stand, a) && (!nurWirtschaft || wirtschaftsArt(a)));
-  const art = pick(moeglich, rng);
+  const art = wuerfleArt(stand, moeglich, rng);
   if (art === undefined) return null; // keine Art passt zur Auswahl
   return aufgabeDerArt(stand, art, rng);
+}
+
+/** A130 ZI V8 (R5, pruefer 9.1): nach so vielen Treffern in Folge (`genSerie`) zaehlt eine Art nur halb. */
+export const GEN_SERIE_HALB = 3;
+
+/** A130 ZI V8: welche Art eingestreut wird. Die Generator-QUOTE bleibt fest 1 von 4 (E096 F13, `ziehen.ts`);
+    halbiert wird der Anteil der Art INNERHALB des Generator-Platzes. Hat keine Art eine Serie >= 3, wird wie
+    bisher gleichverteilt gezogen (`pick`, gleiche Zufallsfolge wie vor A130). */
+function wuerfleArt(stand: Lernstand, moeglich: readonly string[], rng?: () => number): string | undefined {
+  const serie = stand.genSerie ?? {};
+  const halb = (a: string) => (serie[a] ?? 0) >= GEN_SERIE_HALB;
+  if (!moeglich.some(halb)) return pick(moeglich, rng);
+  return pickGewichtet(moeglich, (a) => (halb(a) ? 0.5 : 1), rng);
 }
 
 /** WiSo/Wirtschaft-Runde 07.12.2026 (pruefer-Befund): seit der Reiter „Wirtschaft (AP1)“ in Üben `wirtschaftNur`
@@ -186,13 +199,19 @@ export function alleRichtig(f: Zufallsaufgabe, eingaben: string[]): boolean {
        (`verbucheAntwort` ueberspringt `typ === "generator"`).
     ►► Diese Funktion macht deshalb NUR die `GEN:`-Zeile. Wer sie aufruft, ruft
        daneben `verbuche(...)` mit `keinFehlerDeck: true`. */
-export function verbucheZufall(stand: Lernstand, f: Zufallsaufgabe, richtig: boolean): Lernstand {
+export function verbucheZufall(stand: Lernstand, f: Zufallsaufgabe, richtig: boolean, serie = true): Lernstand {
   const s = jsonKopie(stand);
   const st = s.statistik;
   const schluessel = "GEN:" + f.generator;
   const e = (st[schluessel] ??= { richtig: 0, gesamt: 0 });
   e.gesamt++;
   if (richtig) e.richtig++;
+  /* A130 ZI V8 (R4 `genSerie`): Treffer in Folge je Art – richtig +1, falsch 0. Nur die Einstreuung beim Ueben
+     (`serie`); der Rechen-Generator-Schirm, auf dem man die Art selbst waehlt, zaehlt nicht mit. */
+  if (serie && f.generatorArt) {
+    const g = (s.genSerie ??= {});
+    g[f.generatorArt] = richtig ? (g[f.generatorArt] ?? 0) + 1 : 0;
+  }
   return s;
 }
 
@@ -215,7 +234,7 @@ export function verbucheAufGeneratorschirm(
   richtig: boolean,
   jetzt: number = Date.now(),
 ): Lernstand {
-  const s = verbucheZufall(stand, f, richtig);
+  const s = verbucheZufall(stand, f, richtig, false);
   const tag = dayKey(jetzt);
   const tage = s.dailyCounts;
   tage[tag] = (tage[tag] ?? 0) + 1;

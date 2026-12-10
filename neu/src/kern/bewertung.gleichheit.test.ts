@@ -40,6 +40,8 @@ const FUNKTIONEN = [
   "grade", "gradeSim",
 ];
 const ZAHLEN = ["rundeAuf", "runde2", "toleranzFuer", "zahlAusText"];
+/* A130 Teil B (09.12.2026): neue Exporte, die L nicht kennt – Regeln FT V5/V8/V9, geprueft in bewertung.a130.test.ts */
+const NEU_A130 = ["befehlSchluessel", "konsoleZeilen", "lueckenSchluessel"];
 
 /** Ergebnis ODER Wurf – beides muss gleich sein. */
 function lauf(fn: Fn, args: unknown[]): unknown {
@@ -80,8 +82,8 @@ function variantenFuer(f: Frage): unknown[] {
 }
 
 it("die Exportmenge ist genau die gepruefte Liste", () => {
-  expect(Object.keys(bewertung).sort()).toEqual([...FUNKTIONEN, "BEWERTER", "TYP", "istAutomatischBewertbar"].sort());
-  expect(Object.keys(zahlen).sort()).toEqual([...ZAHLEN].sort());
+  expect(Object.keys(bewertung).sort()).toEqual([...FUNKTIONEN, "BEWERTER", "TYP", "istAutomatischBewertbar", ...NEU_A130].sort());
+  expect(Object.keys(zahlen).sort()).toEqual([...ZAHLEN, "zahlFuerSoll"].sort());
 });
 
 /* N34 T6b (27.09.2026): `istAutomatischBewertbar` zog aus `kern/logik.ts` hierher. L kennt sie nicht –

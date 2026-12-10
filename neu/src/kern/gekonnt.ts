@@ -27,7 +27,7 @@
    ============================================================================ */
 import type { Frage } from "@/daten/typen";
 import type { Lernstand } from "./stand";
-import { verbuche, type VerbuchbareFrage } from "./verbuchen.ts";
+import { verbuche, type VerbuchbareFrage, type VerbuchOptionen } from "./verbuchen.ts";
 import { GENERATOREN } from "./generatoren.ts";
 
 type NachId = (id: string) => Frage | undefined;
@@ -45,9 +45,13 @@ export function setzeGekonnt(s: Lernstand, id: string, jetzt: number): Lernstand
   return { ...s, gekonnt: { ...eintraege(s), [id]: jetzt } };
 }
 
-/** Vor der Antwort: wie eine richtige Antwort buchen UND ausblenden — ein Schreiben. */
-export function ueberspringe(s: Lernstand, frage: VerbuchbareFrage, poolId: string, jetzt: number): Lernstand {
-  return setzeGekonnt(verbuche(s, frage, true, { heute: jetzt }), poolId, jetzt);
+/** Vor der Antwort: wie eine richtige Antwort buchen UND ausblenden — ein Schreiben.
+    A130 R2 (WP V1): gebucht wird als „Kann ich schon“ (`kannIchSchon`): die eigene Deck-Karte tritt aus,
+    ein Gegenstueck (`opt.deckFuer`, Ueben) schreibt seiner Karte gut, keine Nachpruefung. */
+export function ueberspringe(
+  s: Lernstand, frage: VerbuchbareFrage, poolId: string, jetzt: number, opt: VerbuchOptionen = {},
+): Lernstand {
+  return setzeGekonnt(verbuche(s, frage, true, { ...opt, heute: jetzt, kannIchSchon: true }), poolId, jetzt);
 }
 
 export function holeZurueck(s: Lernstand, id: string): Lernstand {

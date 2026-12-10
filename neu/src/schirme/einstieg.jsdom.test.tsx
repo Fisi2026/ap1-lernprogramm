@@ -148,3 +148,18 @@ describe("Neuladen auf #ueben (2-h-Timer, Nutzer-Entscheid 07.12.2026)", () => {
     expect(localStorage.getItem("fisi_ap1_stand_defekt")).toBeNull();
   });
 });
+
+describe("Als Nächstes (A130 LS V3)", () => {
+  it("eine Zeile mit einem Knopf; der Knopf startet Üben im genannten Gebiet", async () => {
+    legeStand({ uebenAP: "ap1", pruefungsdatum: "2099-01-01" });
+    const n = nutzer();
+    render(<App />);
+    const karte = document.querySelector<HTMLElement>('[data-teil="naechstes"]')!;
+    expect(karte.textContent).toMatch(/Als Nächstes:.*Tage bis AP1/);
+    expect(karte.querySelectorAll("button").length).toBe(1);
+    const code = karte.querySelector("button")!.textContent!.replace("Jetzt üben: ", "");
+    await n.click(karte.querySelector("button")!);
+    expect(imUeben()).toBe(true);
+    expect(gespeichert().gebiete).toEqual([code]);
+  });
+});

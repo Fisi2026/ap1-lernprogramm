@@ -16,7 +16,8 @@
 import type { Frage, SimKarte } from "@/daten/typen";
 import type { Fall } from "@/daten/faelle";
 import type { Lernstand } from "./stand";
-import { bauePruefung, bewerte, ergebnis, vorschlagMinuten, type Ergebnis } from "./simulation";
+import { bauePruefung, bewerte, ergebnis, vorschlagMinuten, type Ergebnis, type Selbst } from "./simulation";
+import type { SelbstWert } from "./teilpunkte";
 import { unerreichbar } from "./da.ts";
 
 /** Der laufende Versuch — bewusst nur im Schirm, nicht im Lernstand. */
@@ -32,7 +33,10 @@ export interface Lauf {
 
 export interface Auswertung {
   fragen: SimKarte[];
-  korrekt: boolean[];
+  /** Der Punkteanteil 0..1 je Frage (Teilpunkte; offene Aufgaben: die Selbstbewertung, bis dahin 0). */
+  teil: number[];
+  /** Die Selbstbewertungen der offenen Aufgaben (Index in `fragen`), nach der Abgabe gesetzt. */
+  selbst: Selbst;
   erg: Ergebnis;
   punkte: number[];
   zeitSek: number;
@@ -61,6 +65,7 @@ export type SimAktion =
   | { art: "sprung"; i: number }
   | { art: "marke" }
   | { art: "abgegeben"; auswertung: Auswertung }
+  | { art: "selbst"; i: number; wert: SelbstWert }
   | { art: "neu" };
 
 export function simSchritt(z: SimZustand, a: SimAktion): SimZustand {
@@ -81,6 +86,8 @@ export function simSchritt(z: SimZustand, a: SimAktion): SimZustand {
     }
     case "abgegeben":
       return { ...z, fertig: a.auswertung, lauf: null };
+    case "selbst":
+      return z.fertig ? { ...z, fertig: mitSelbst(z.fertig, a.i, a.wert) } : z;
     case "neu":
       return { ...z, fertig: null };
     default:
@@ -121,10 +128,17 @@ export function restZeit(lauf: Lauf, jetzt: number): number {
   return lauf.dauerMin * 60 - Math.floor((jetzt - lauf.startTs) / 1000);
 }
 
+/** Rechnet die Auswertung mit einer neuen Selbstbewertung neu – Punkte, Prozent und Note ziehen mit. */
+export function mitSelbst(a: Auswertung, i: number, wert: SelbstWert): Auswertung {
+  const selbst: Selbst = { ...a.selbst, [i]: wert };
+  const teil = bewerte(a.fragen, a.antworten, selbst);
+  return { ...a, selbst, teil, erg: ergebnis(a.fragen, teil, a.punkte) };
+}
+
 /** Wertet den Lauf aus. Die benoetigte Zeit ist die Dauer minus die (nicht negative) Restzeit. */
 export function werteAus(lauf: Lauf, restSek: number): Auswertung {
-  const korrekt = bewerte(lauf.fragen, lauf.antworten);
-  const erg = ergebnis(lauf.fragen, korrekt);
+  const teil = bewerte(lauf.fragen, lauf.antworten);
+  const erg = ergebnis(lauf.fragen, teil, lauf.punkte);
   const zeitSek = Math.max(0, lauf.dauerMin * 60 - Math.max(0, restSek));
-  return { fragen: lauf.fragen, korrekt, erg, punkte: lauf.punkte, zeitSek, antworten: lauf.antworten };
+  return { fragen: lauf.fragen, teil, selbst: {}, erg, punkte: lauf.punkte, zeitSek, antworten: lauf.antworten };
 }

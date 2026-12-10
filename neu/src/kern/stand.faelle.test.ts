@@ -28,7 +28,7 @@ describe("leererStand – die Vorgaben", () => {
     expect(s.antworten).toEqual([]);
     expect(s.module).toEqual([]);
     expect(s.simUsedIds).toEqual([]);
-    expect(s.pruefungsdatum).toBe("");
+    expect(s.pruefungsdatum).toBe("2027-02-24");   // A130 F4
     expect(s.serieDone).toBe("");
     expect(s.lastTyp).toBe("");
     expect(s.glossarTip).toBe(true);

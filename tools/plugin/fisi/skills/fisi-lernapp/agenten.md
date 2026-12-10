@@ -1,12 +1,8 @@
----
-name: "agenten-orchestrierung"
-description: "Regelt den Einsatz von Subagenten in jedem Chat: wann delegiert wird, welcher feste Projekt-Agent (recherche/Haiku, entwurf/Sonnet, pruefer/Opus, Explore/Haiku) bzw. welches Modell, wie ein Auftrag aussieht, welche Rechte der Agent bekommt und wie sein Ergebnis geprüft wird. Verwenden, bevor ein Agent gestartet wird oder wenn Recherche, Doku-Abgleich oder Massenarbeit delegiert werden könnte."
----
+# Agenten-Orchestrierung (Nachschlagedatei zu fisi-lernapp)
 
-# Agenten-Orchestrierung
-
-Quelle: `tools/plugin/fisi/skills/agenten-orchestrierung/SKILL.md` im Training-Repo (Plugin „fisi“).
-**Dieser Skill ist die EINE Stelle für die Agenten-Regeln.** `TASKLIST.md` Abschnitt 0 verweist nur hierher
+Lesen vor jedem Subagenten (Agent-Werkzeug) und wenn Recherche, Doku-Abgleich oder Massenarbeit delegiert werden könnte.
+Bis fisi 1.3.33 war das der eigene Skill `fisi:agenten-orchestrierung` (seit 1.3.34 hier, Nutzer-Entscheid 09.12.2026, Option E).
+**Diese Datei ist die EINE Stelle für die Agenten-Regeln.** `TASKLIST.md` Abschnitt 0 verweist nur hierher
 und trägt die datierten Projektbelege (Messungen, Entscheide).
 
 Der Nutzer erlaubt ausdrücklich, Recherche- und Massenaufgaben nach diesen Regeln an Subagenten zu geben.
@@ -23,11 +19,11 @@ Der Hauptchat macht Briefing, Integration, fachliche Prüfung, Tests, Commit und
   auf dieselben Limits (5h/7T) wie der Hauptchat. Grundlast je Agent rund 55 000–85 000 Tokens, auch ohne Werkzeugaufruf
   (Messwerte: `TASKLIST.md` 0).
 - **Abgrenzung:** Parallele *Sitzungen* (eigene Worktrees, eigene Zweige) sind keine Subagenten – sie sind Standard
-  jeder Etappe und stehen in `fisi:fisi-lernapp` („Parallel arbeiten = Standard“). Sitzungen startet und archiviert NUR der
-  Orchestrator (`fisi:fisi-lernapp`, Block „Parallel arbeiten = Standard und Orchestrator“, Nutzer-Entscheid 01.12.2026); ein Unterchat startet keine Sitzung
+  jeder Etappe und stehen in SKILL.md dieses Skills („Parallel arbeiten = Standard“). Sitzungen startet und archiviert NUR der
+  Orchestrator (SKILL.md, Block „Parallel arbeiten = Standard und Orchestrator“, Nutzer-Entscheid 01.12.2026); ein Unterchat startet keine Sitzung
   (Werkzeuge des Orchestrators: Code-Tab `start_session`/`SendMessage`/`archive_session`, sonst `create_session`/`send_message`/`archive_session` aus `claude-code-remote`),
-  Subagenten darf er nach diesem Skill nutzen. Den Version-Bump fährt nur die Sitzung des Nutzers; Unter-Sitzungen melden „bereit für
-  Release“; Push-Fallback und Einrichtung der Unter-Sitzung: `fisi:fisi-lernapp`, Block „Parallel arbeiten = Standard und Orchestrator“ Nr. 9 (Einzelheiten `regeln/git.md`).
+  Subagenten darf er nach dieser Datei nutzen. Den Version-Bump fährt nur die Sitzung des Nutzers; Unter-Sitzungen melden „bereit für
+  Release“; Push-Fallback und Einrichtung der Unter-Sitzung: SKILL.md, Block „Parallel arbeiten = Standard und Orchestrator“ Nr. 9 (Einzelheiten `regeln/git.md`).
 - **Ab 80 % Wochenlimit vor jedem Agenten fragen** – mit geschätztem Verbrauch und der Uhrzeit der letzten Verbrauchsmessung.
 
 ## Welcher Agent – feste Projekt-Agenten zuerst

@@ -34,12 +34,17 @@ import { uebenPasst } from "./auswahl";
 import { istGekonnt } from "./gekonnt.ts";
 import { dayKey, gebietFuer, statProGebiet } from "./lernen.ts";
 import { shuffle } from "./zufall.ts";
+import { deckQuote } from "./ziehen.ts";
+import { istFehlerKarte } from "./fehlerdeck.ts";
 
 /** Laenge der Tagesserie — in der alten App ein Literal in `sSerie`, nicht
     `CONFIG.serie` (das ist die Themen-Serie). */
 export const TAGESSERIE_LAENGE = 5;
-/** Hoechstens so viele Fragen aus dem Fehler-Deck. */
-const TAGESSERIE_DECK_MAX = 2;
+/** Hoechstens so viele Fragen aus dem Fehler-Deck – A130 ZI V11 (E096 F11): bei mehr als `DECK_SCHWELLE`
+    (dieselbe Schwelle wie die Ueben-Quote, `deckQuote`) faelligen Fehler-Karten bis zu drei, sonst zwei. */
+export function tagesserieDeckMax(faellig: number): number {
+  return deckQuote(faellig) === 3 ? 3 : 2;
+}
 /** Ab so vielen gespeicherten Antworten zaehlt die Quote eines Gebiets. */
 const TAGESSERIE_MIN_ANTWORTEN = 5;
 
@@ -114,16 +119,21 @@ export interface Tagesserie {
 }
 
 /** Gebiet bestimmen und fuenf Fragen ziehen. Veraendert nichts. */
-export function baueTagesserie(stand: Lernstand, alle: readonly Frage[], rng?: Rng): Tagesserie {
+export function baueTagesserie(stand: Lernstand, alle: readonly Frage[], rng?: Rng, jetzt: number = Date.now()): Tagesserie {
   const gebiet = schwaechstesGebiet(stand, alle);
   const deck = stand.fehlerDeck || {};
   const zuletzt = stand.lastShown || [];
   /* „Kann ich schon“ (25.11.2026, kern/gekonnt.ts): gekonnte Fragen kommen nicht in die Serie. */
-  const pool = alle.filter((f) => serienTauglich(stand, f) && f.gebiet === gebiet);
-  const imFD = pool.filter((f) => !!deck[f.id]);
-  const frisch = pool.filter((f) => !deck[f.id] && zuletzt.indexOf(f.id) === -1);
-  const rest = pool.filter((f) => !deck[f.id] && zuletzt.indexOf(f.id) >= 0);
-  const auswahl = mische(imFD, rng).slice(0, TAGESSERIE_DECK_MAX)
+  const tauglich = alle.filter((f) => serienTauglich(stand, f));
+  const pool = tauglich.filter((f) => f.gebiet === gebiet);
+  /* ⛔ ABWEICHUNG A130 (pruefer 9.2, ZI V11): vorher jede Karte im Deck, auch eine erst in Tagen faellige.
+     Jetzt nur FAELLIGE FEHLER-Karten (`istFehlerKarte`); eine Nachpruefung oder eine noch nicht faellige Karte
+     zaehlt wie eine gewoehnliche Frage (frisch bzw. Rest). */
+  const faelligFD = (f: Frage) => { const e = deck[f.id]; return istFehlerKarte(e) && e!.due <= jetzt; };
+  const imFD = pool.filter(faelligFD);
+  const frisch = pool.filter((f) => !faelligFD(f) && zuletzt.indexOf(f.id) === -1);
+  const rest = pool.filter((f) => !faelligFD(f) && zuletzt.indexOf(f.id) >= 0);
+  const auswahl = mische(imFD, rng).slice(0, tagesserieDeckMax(tauglich.filter(faelligFD).length))
     .concat(mische(frisch, rng))
     .concat(mische(rest, rng))
     .slice(0, TAGESSERIE_LAENGE);

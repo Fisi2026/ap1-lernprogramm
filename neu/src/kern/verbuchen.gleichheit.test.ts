@@ -72,6 +72,29 @@ function zufall(saat: number): () => number {
   };
 }
 
+/* ⚠️ A130 (09.12.2026, E096 F7/F9/F12, Teil D): BEWUSSTE Abweichung von app_verbuchen.js. Der Neubau fuehrt
+   `seit` je Deck-Karte, `geprueft` (erster Treffer), `themaVerlauf` (letzte 10 je Thema) und Nachpruef-Karten
+   (`art: "pruefung"`: 7-Tage-Austritt R2, spaete Wiederholung ZI V4). Die alte App kennt nichts davon.
+   ►► Verglichen wird deshalb der Stand OHNE diese Felder und OHNE Nachpruef-Karten – alles, was die alte App
+      kennt (Statistik, Antworten, Tage, Stufen, Fehler-Karten mit streak/due), bleibt zeichengleich.
+      Die neuen Regeln selbst haelt `verbuchen.punkt.test.ts` / `deck.a130.test.ts`. */
+function nurAlteFelder(st: Lernstand): string {
+  const k = JSON.parse(JSON.stringify(st)) as Record<string, unknown> & { fehlerDeck: Record<string, Record<string, unknown>> };
+  delete k.geprueft;
+  delete k.themaVerlauf;
+  for (const id of Object.keys(k.fehlerDeck)) {
+    const e = k.fehlerDeck[id]!;
+    if (e.art === "pruefung") { delete k.fehlerDeck[id]; continue; }
+    delete e.seit;
+    delete e.art;
+  }
+  /* Die Schluessel-Reihenfolge des Decks wird sortiert: wird eine Nachpruef-Karte falsch beantwortet, ersetzt
+     der Neubau sie AN IHRER STELLE durch eine Fehler-Karte, die alte App legt die Karte neu am Ende an.
+     Inhalt gleich, nur die Einfuegefolge anders (`faelligeAusDeck` sortiert ohnehin nach Alter, ZI V1). */
+  k.fehlerDeck = Object.fromEntries(Object.keys(k.fehlerDeck).sort().map((id) => [id, k.fehlerDeck[id]!]));
+  return JSON.stringify(k);
+}
+
 const TAG = 24 * 60 * 60 * 1000;
 const START = Date.UTC(2026, 8, 14, 8, 0, 0);
 
@@ -130,7 +153,11 @@ describe("Verbuchen ist zeichengleich mit app_verbuchen.js", () => {
       const korrekt = r() < 0.55;
       /* Die Zeit laeuft mit: ohne das wird keine Frage je wieder faellig. */
       const zeit = START + Math.floor(i / 8) * TAG + i * 1000;
-      const extra = r() < 0.1 ? { keinFehlerDeck: true } : undefined;
+      let extra = r() < 0.1 ? { keinFehlerDeck: true } : undefined;
+      /* A130 (pruefer 9.1): „halb gewusst“ auf eine NACHPRUEF-Karte macht sie wieder zur Fehler-Karte – die alte
+         App hat dort keine Karte und bucht nichts. Gewollte Abweichung; in diesem Schritt buchen beide Seiten
+         ohne `keinFehlerDeck` (gehalten von `deck.a130.test.ts`). Die Zufallsfolge bleibt unberuehrt. */
+      if (extra && !korrekt && (b.fehlerDeck[f.id] as { art?: string } | undefined)?.art === "pruefung") extra = undefined;
 
       a = ALT.verbuche(a, f, korrekt, zeit, extra);
       b = verbuche(b, f, korrekt, {
@@ -138,8 +165,8 @@ describe("Verbuchen ist zeichengleich mit app_verbuchen.js", () => {
         keinFehlerDeck: !!(extra && extra.keinFehlerDeck),
       });
 
-      const sa = JSON.stringify(a);
-      const sb = JSON.stringify(b);
+      const sa = nurAlteFelder(a);
+      const sb = nurAlteFelder(b);
       if (sa !== sb) {
         abweichung.push(`Schritt ${i} (${f.id}, ${korrekt ? "richtig" : "falsch"})`);
       }

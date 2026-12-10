@@ -8,7 +8,7 @@ const pruefung = { fragen: [] as Frage[], benutzt: ["X"] };
 vi.mock("./simulation", () => ({
   bauePruefung: vi.fn(() => pruefung),
   vorschlagMinuten: vi.fn(() => 90),
-  bewerte: vi.fn((fragen: Frage[]) => fragen.map((_, i) => i % 2 === 0)),
+  bewerte: vi.fn((fragen: Frage[]) => fragen.map((_, i) => (i % 2 === 0 ? 1 : 0))),
   ergebnis: vi.fn(() => ({ punkte: 50, gesamt: 100, prozent: 50, note: { note: 4 } })),
 }));
 
@@ -90,6 +90,6 @@ describe("Helfer", () => {
   it("werteAus: benoetigte Zeit = Dauer minus Restzeit, nie negativ", () => {
     expect(werteAus(LAUF, 30).zeitSek).toBe(90);
     expect(werteAus(LAUF, -5).zeitSek).toBe(120);
-    expect(werteAus(LAUF, 30).korrekt).toEqual([true, false, true]);
+    expect(werteAus(LAUF, 30).teil).toEqual([1, 0, 1]);
   });
 });

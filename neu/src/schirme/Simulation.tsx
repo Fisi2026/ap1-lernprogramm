@@ -33,9 +33,13 @@ import { bildBeschriftung } from "@/kern/schalter";
 import { instanziiere } from "@/kern/instanz";
 import type { StandHaken } from "@/huelle/useLernstand";
 import type { Lernstand } from "@/kern/stand";
-import { AP1_AUFGABEN, aufgabeVon, punkteVerteilung, jeAufgabe, verbucheSimulation } from "@/kern/simulation";
 import {
-  simSchritt, simStart, bereiteLauf, restZeit, werteAus, type Lauf, type Auswertung,
+  AP1_AUFGABEN, aufgabeVon, punkteVerteilung, jeAufgabe, verbucheSimulation, verbucheSelbstbewertung,
+  offeneFragen, selbstAnteil,
+} from "@/kern/simulation";
+import { istOffen, selbstFuerEingabe, type SelbstWert } from "@/kern/teilpunkte";
+import {
+  simSchritt, simStart, bereiteLauf, restZeit, werteAus, mitSelbst, type Lauf, type Auswertung,
 } from "@/kern/simablauf";
 import { uhrzeit } from "./uhrzeit";
 import { neuerMischer } from "@/kern/anzeige";
@@ -84,10 +88,19 @@ export function Simulation({ lernstand, pool }: {
   function abgeben() {
     if (!lauf) return;
     const a = werteAus(lauf, restSek);
-    lernstand.aendere((s) => verbucheSimulation(s, a.fragen, a.korrekt, a.erg, a.zeitSek));
+    lernstand.aendere((s) => verbucheSimulation(s, a.fragen, a.teil, a.erg, a.zeitSek));
     schritt({ art: "abgegeben", auswertung: a });
   }
   const abgabeDerUhr = useEffectEvent(abgeben);
+
+  /* V4: die Selbstbewertung einer offenen Aufgabe NACH der Abgabe – Punkte, Note und Historie ziehen mit. */
+  function bewerteSelbst(i: number, wert: SelbstWert) {
+    if (!fertig) return;
+    const neu = mitSelbst(fertig, i, wert);
+    const vorher = fertig.selbst[i];
+    lernstand.aendere((s) => verbucheSelbstbewertung(s, fertig.fragen[i]!, vorher, wert, neu.erg));
+    schritt({ art: "selbst", i, wert });
+  }
 
   /* Die Uhr. ⚠️ Haengt NUR am Start des Laufs — nicht an der Restzeit, sonst
      baute sich der Intervall jede Sekunde neu auf. */
@@ -104,7 +117,7 @@ export function Simulation({ lernstand, pool }: {
   if (fertig) {
     return (
       <MischKontext.Provider value={mischer}>
-        <Auswertungsschirm a={fertig} ariaAltTexte={stand.ariaAltTexte} aufNeu={() => schritt({ art: "neu" })} />
+        <Auswertungsschirm a={fertig} ariaAltTexte={stand.ariaAltTexte} aufNeu={() => schritt({ art: "neu" })} aufSelbst={bewerteSelbst} />
       </MischKontext.Provider>
     );
   }
@@ -150,8 +163,10 @@ function Startschirm({
       <div className="flex flex-col gap-4">
         <Card className="px-5 py-4">
           <p className="max-w-[80ch] text-[0.9375rem] leading-relaxed">
-            Vier Aufgaben, 100 Punkte, eine gemeinsame Ausgangssituation — wie in der echten AP1.
-            Zeit: <b>{dauer}</b>. Während des Laufs wird nichts bewertet und nichts verraten.
+            Vier Aufgaben, 100 Punkte, eine Zeit. Die Fragen kommen einzeln aus dem Pool, dazu höchstens eine
+            Fallaufgabe mit gemeinsamer Ausgangssituation — in der echten AP1 hat jede Aufgabe eine.
+            Rechnen und Befehle sind dabei; offene Aufgaben („Erklären Sie …“) bewertest du nach der Abgabe selbst
+            gegen die Musterlösung. Zeit: <b>{dauer}</b>. Während des Laufs wird nichts bewertet und nichts verraten.
           </p>
           <div className="mt-4 flex flex-col gap-1.5">
             {AP1_AUFGABEN.map((a, bi) => (
@@ -393,13 +408,16 @@ function Fragekarte({
 }
 
 /* -------------------------------------------------------------- Auswertung */
-function Auswertungsschirm({ a, ariaAltTexte, aufNeu }: { a: Auswertung; ariaAltTexte: boolean; aufNeu: () => void }) {
-  const je = jeAufgabe(a.fragen, a.korrekt, a.punkte);
+function Auswertungsschirm({ a, ariaAltTexte, aufNeu, aufSelbst }: {
+  a: Auswertung; ariaAltTexte: boolean; aufNeu: () => void; aufSelbst: (i: number, w: SelbstWert) => void;
+}) {
+  const je = jeAufgabe(a.fragen, a.teil, a.punkte);
+  const offen = offeneFragen(a.fragen, a.selbst).length;
   return (
     <div className="min-h-0 overflow-auto px-6 pt-4 pb-6">
       <div className="flex flex-col gap-4">
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          <Kennzahl gross={a.erg.punkte + " / " + a.erg.gesamt} klein="Punkte" />
+          <Kennzahl gross={a.erg.punkte + " / " + a.erg.gesamt} klein={offen ? "Punkte (vorläufig)" : "Punkte"} />
           <Kennzahl gross={a.erg.prozent + " %"} klein="Ergebnis" />
           <Kennzahl gross={"Note " + a.erg.note.note} klein={a.erg.note.text} />
           <Kennzahl
@@ -411,12 +429,18 @@ function Auswertungsschirm({ a, ariaAltTexte, aufNeu }: { a: Auswertung; ariaAlt
 
         <Card className="px-5 py-4 text-[0.8125rem] text-muted-foreground">
           Benötigte Zeit: <b className="text-foreground">{uhrzeit(a.zeitSek)}</b> Minuten.
-          Falsch beantwortete Fragen sind ins Fehler-Deck gewandert.
+          Fragen unter der Hälfte der Punkte sind ins Fehler-Deck gewandert.
+          {offen > 0 && (
+            <b className="mt-1 block text-foreground" data-teil="offene-hinweis">
+              {offen} offene {offen === 1 ? "Aufgabe wartet" : "Aufgaben warten"} auf deine Selbstbewertung —
+              Punkte und Note sind bis dahin vorläufig (offene Aufgaben zählen 0). Klappe die Frage unten auf.
+            </b>
+          )}
         </Card>
 
         <JeAufgabe je={je} />
 
-        <FragenUeberblick a={a} ariaAltTexte={ariaAltTexte} />
+        <FragenUeberblick a={a} ariaAltTexte={ariaAltTexte} aufSelbst={aufSelbst} />
 
         <div>
           <Button onClick={aufNeu}>Zurück zum Start</Button>
@@ -438,7 +462,7 @@ function JeAufgabe({ je }: { je: ReturnType<typeof jeAufgabe> }) {
             <b>{e.aufgabe.nr}. Aufgabe</b> — {e.aufgabe.titel}
           </div>
           <div className="text-[0.8125rem] text-muted-foreground tabular-nums">
-            {e.richtig}/{e.gesamt} richtig · {e.punkte} / {e.maxPunkte} Punkte ({e.quote} %)
+            {e.richtig} von {e.gesamt} Fragen voll richtig · {e.punkte} / {e.maxPunkte} Punkte ({e.quote} %)
           </div>
           <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-muted">
             <div className="h-full rounded-full bg-chart-1" style={{ width: e.quote + "%" }} />
@@ -449,7 +473,9 @@ function JeAufgabe({ je }: { je: ReturnType<typeof jeAufgabe> }) {
   );
 }
 
-function FragenUeberblick({ a, ariaAltTexte }: { a: Auswertung; ariaAltTexte: boolean }) {
+function FragenUeberblick({ a, ariaAltTexte, aufSelbst }: {
+  a: Auswertung; ariaAltTexte: boolean; aufSelbst: (i: number, w: SelbstWert) => void;
+}) {
   return (
     <Card className="px-5 py-4">
       <b className="mb-3 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
@@ -463,9 +489,9 @@ function FragenUeberblick({ a, ariaAltTexte }: { a: Auswertung; ariaAltTexte: bo
           <AccordionItem key={f.id + "-" + i} value={f.id + "-" + i} className="rounded-lg border px-4">
             <AccordionTrigger className="py-2.5 text-[0.875rem] font-normal">
               <span>
-              <Badge variant={a.korrekt[i] ? "secondary" : "destructive"}
+              <Badge variant={(a.teil[i] ?? 0) >= 1 ? "secondary" : (a.teil[i] ?? 0) >= 0.5 ? "outline" : "destructive"}
                      className="mr-2 font-normal">
-                {a.korrekt[i] ? "richtig" : "falsch"}
+                {abzeichen(f, a.teil[i] ?? 0, a.selbst[i])}
               </Badge>
               Frage {i + 1} — {f.thema}
               </span>
@@ -484,7 +510,10 @@ function FragenUeberblick({ a, ariaAltTexte }: { a: Auswertung; ariaAltTexte: bo
                 ? f.erklaerungKurz
                 : "Zu dieser Frage ist keine Erklärung hinterlegt."}
             </p>
-            <AuswertungsEingabe roh={f} antwort={a.antworten[i]} ariaAltTexte={ariaAltTexte} />
+            <AuswertungsEingabe
+              roh={f} antwort={a.antworten[i]} ariaAltTexte={ariaAltTexte}
+              selbst={a.selbst[i]} aufSelbst={(w) => aufSelbst(i, w)}
+            />
             </AccordionContent>
           </AccordionItem>
         ))}
@@ -496,17 +525,37 @@ function FragenUeberblick({ a, ariaAltTexte }: { a: Auswertung; ariaAltTexte: bo
 /** N47 B: die gesperrte Eingabe mit der gegebenen Antwort – die Eingabe markiert selbst die
     richtige Option bzw. zeigt „Richtig wäre" (dieselbe Darstellung wie auf der Uebungskarte,
     keine zweite Beschreibung der Antwortform). Ohne Eingabe fuer den Typ: nichts. */
-function AuswertungsEingabe({ roh, antwort, ariaAltTexte }: { roh: SimKarte; antwort: unknown; ariaAltTexte: boolean }) {
+function AuswertungsEingabe({ roh, antwort, ariaAltTexte, selbst, aufSelbst }: {
+  roh: SimKarte; antwort: unknown; ariaAltTexte: boolean;
+  selbst: SelbstWert | undefined; aufSelbst: (w: SelbstWert) => void;
+}) {
   const frage = useMemo(() => instanziiere(roh), [roh]);
   const Eingabe = eingabeFuer(frage);
   if (!Eingabe) return null;
   return (
     <div className="mt-3 max-w-[80ch]" data-teil="auswertung-eingabe">
       {createElement(Eingabe, {
-        frage, antwort, gesperrt: true, bildtext: bildBeschriftung(frage, ariaAltTexte), aufAntwort: () => {},
+        frage,
+        /* V4: die offene Aufgabe zeigt Musterloesung und die drei Knoepfe des Freitextfelds; was gewaehlt wird,
+           ist die Selbstbewertung (Wusste ich = 1, Teilweise = ½, Wusste ich nicht = 0). */
+        antwort: istOffen(roh)
+          ? { ...(antwort && typeof antwort === "object" ? antwort : { text: "" }), selbst: selbstFuerEingabe(selbst) }
+          : antwort,
+        gesperrt: true, bildtext: bildBeschriftung(frage, ariaAltTexte),
+        aufAntwort: istOffen(roh)
+          ? (neu: unknown) => { const w = selbstAnteil(neu); if (w !== undefined) aufSelbst(w); }
+          : () => {},
       })}
     </div>
   );
+}
+
+/** Das Abzeichen einer Frage in der Auswertung: ganz, teilweise, nicht oder (offen) noch zu bewerten. */
+function abzeichen(f: SimKarte, teil: number, selbst: SelbstWert | undefined): string {
+  if (istOffen(f) && selbst === undefined) return "offen – bewerten";
+  if (teil >= 1) return "richtig";
+  if (teil > 0) return "teilweise (" + Math.round(teil * 100) + " %)";
+  return "falsch";
 }
 
 function Kennzahl({ gross, klein, gut }: { gross: string; klein: string; gut?: boolean }) {

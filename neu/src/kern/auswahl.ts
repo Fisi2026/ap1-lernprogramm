@@ -117,7 +117,19 @@ export function stufeFuer(stand: Lernstand, f: Frage): number {
   );
 }
 
-export function aufStufeFiltern(stand: Lernstand, menge: readonly Frage[]): Frage[] {
+/** A130 R5 (ZI V5, PLAN_BEWERTUNG Abschnitt 3): Stufe weich. Zieht dieser Zug eine Stufe tiefer? Anteil 1 − p
+    (`CONFIG.stufeAnteil`), ohne eigenen Zufall: der Zaehlerstand laeuft ueber die Weyl-Folge frac(z · φ), die
+    gleichverteilt ist und keine feste Periode hat – sie faellt also nicht dauerhaft auf die Plaetze von Fehler-Deck
+    (`% 5`) oder Generator (`% 4`). Deterministisch, damit `kandidaten` ohne Zufallsquelle bleibt (die Aufrufer –
+    `ziehen.ts`, `serie.ts`, `useZiehung.ts` – reichen keine hinein). */
+export function stufeTiefer(zaehler: number): boolean {
+  const u = (zaehler * 0.6180339887498949) % 1;
+  return u >= CONFIG.stufeAnteil;
+}
+
+/** `tiefer` (A130 R5): jedes Thema eine Stufe tiefer (nie unter 1), dann wie sonst mit `minN` aufgefuellt –
+    genau das Modell, das die Sim gerechnet hat (`docs/bewertung/2026-12-09_sim_a130.md`, p 0,7 / minN 3; gesetzt 0,85 laut Nutzer-Entscheid). */
+export function aufStufeFiltern(stand: Lernstand, menge: readonly Frage[], tiefer = false): Frage[] {
   const minN = CONFIG.stufeMinKandidaten;
   const proThema = new Map<string, Frage[]>();
   for (const f of menge) {
@@ -128,14 +140,21 @@ export function aufStufeFiltern(stand: Lernstand, menge: readonly Frage[]): Frag
   }
   const out: Frage[] = [];
   for (const gruppe of proThema.values()) {
-    const stufe = stufeFuer(stand, gruppe[0]!);   // haengt am Thema, in der Gruppe also gleich
-    let genommen = gruppe.filter((f) => f.schwierigkeit === stufe);
-    for (let s = stufe - 1; s >= 1 && genommen.length < minN; s--) {
-      genommen = genommen.concat(gruppe.filter((f) => f.schwierigkeit === s));
-    }
-    out.push(...genommen);
+    const eigene = stufeFuer(stand, gruppe[0]!);   // haengt am Thema, in der Gruppe also gleich
+    const genommen = tiefer ? stufeAbwaerts(gruppe, Math.max(1, eigene - 1), minN) : [];
+    /* Leer eine Stufe tiefer (pruefer F2): zurueck auf die EIGENE Stufe – nicht auf alle Stufen bis 4. */
+    out.push(...(genommen.length ? genommen : stufeAbwaerts(gruppe, eigene, minN)));
   }
   return out.length ? out : [...menge];
+}
+
+/** Die Fragen der Gruppe auf `stufe`, mit tieferen Stufen aufgefuellt, bis es `minN` sind. */
+function stufeAbwaerts(gruppe: readonly Frage[], stufe: number, minN: number): Frage[] {
+  let genommen = gruppe.filter((f) => f.schwierigkeit === stufe);
+  for (let s = stufe - 1; s >= 1 && genommen.length < minN; s--) {
+    genommen = genommen.concat(gruppe.filter((f) => f.schwierigkeit === s));
+  }
+  return genommen;
 }
 
 export function kandidaten(stand: Lernstand, alle: readonly Frage[]): string[] {
@@ -144,7 +163,9 @@ export function kandidaten(stand: Lernstand, alle: readonly Frage[]): string[] {
   const pool = alle.filter(
     (f) => uebenUndAuswahl(stand, f) && !istGekonnt(stand, f.id),
   );
-  return aufStufeFiltern(stand, pool).map((f) => f.id);
+  /* A130 R5: nur im Modus „auto“ – wer die Stufe von Hand waehlt, bekommt genau sie. */
+  const tiefer = stand.levelModus === "auto" && stufeTiefer(stand.uebenZaehler + 1);
+  return aufStufeFiltern(stand, pool, tiefer).map((f) => f.id);
 }
 
 /** Der Typ, an dem sich die Wiederholungssperre orientiert — bei `bild` der

@@ -62,14 +62,15 @@ function kernText(befund: AutoBefund | TeilpunkteBefund): string {
   const kuer = befund.kuerGesamt
     ? ` (+ ${befund.kuerTreffer} von ${befund.kuerGesamt} Zusatzpunkten)`
     : "";
-  return `${befund.pflichtTreffer} von ${befund.pflichtGesamt} Kernpunkten getroffen` + kuer + ` (${befund.prozent} %)`;
+  /* A130 FT V7: keine Prozentzahl – „3 von 3 Kernpunkten (60 %) → richtig" las sich widerspruechlich (Regel FB-R2a) */
+  return `${befund.pflichtTreffer} von ${befund.pflichtGesamt} Kernpunkten getroffen` + kuer;
 }
 
 /* Vorschlag wie in der alten App: richtig -> "wusste ich", teilweise -> Mitte,
    leer/unvollstaendig -> "wusste ich nicht", unklar -> kein Vorschlag.
    Die Zahl ist die Stelle in KNOEPFE, -1 = keiner. */
 const VORSCHLAG: Record<Stufe, number> = {
-  richtig: 0,
+  richtig: 1,   /* A130 FT V1: die Automatik bestaetigt nie „Wusste ich" – hoechstens „Teilweise" (Befund FT B1) */
   teilweise: 1,
   "unvollständig": 2,
   unklar: -1,

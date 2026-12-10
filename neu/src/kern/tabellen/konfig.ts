@@ -21,6 +21,17 @@ export const CONFIG = {
                            // aktuellen Stufe die Stufe darunter dazugenommen wird.
                            // ⚠️ GEMESSEN, NICHT GESETZT (09.09.2026) - Herleitung und
                            // Messreihe: docs/befunde/BEFUNDE_LERNFLUSS.md. Vor jeder Aenderung neu messen.
+                           // A130 F (09.12.2026): bleibt 3 - mit R5 (stufeAnteil 0.7; Nutzer-Entscheid 09.12.: 0.85, s. unten) gemessen
+                           // Abdeckung 85,2 %, Stufe 4 13,7 % > Pool-Anteil 9,9 %; minN 6 dazu drueckte
+                           // Stufe 4 auf 10,7 % (docs/bewertung/2026-12-09_sim_a130.md, Empfehlung F).
+  stufeAnteil: 0.85,       // A130 R5 (ZI V5): Anteil der Regelfall-Zuege auf der AKTUELLEN Themenstufe;
+                           // 0.85 = Nutzer-Entscheid 09.12.2026 (E096-Nachtrag): einziger gemessener Wert mit Stufe 4 >= Pool-Anteil 9,9 %
+                           // (Sim 20/Tag 10,9 %, 40/Tag 13,0 %); Preis bewusst: Abdeckung 40/Tag 73,7 % statt 79,6 % bei 0.7.
+                           // die uebrigen 1 - p ziehen eine Stufe tiefer (dann wie oben mit minN aufgefuellt).
+                           // Ein Anteil je Zug, KEIN Gewichtsfaktor (PLAN_BEWERTUNG Befund 2.1a).
+  umlaufFenster: 49,       // A130 R5 (ZI V2): laengste Sperre, die `lastShown` (50 Eintraege) noch messen kann.
+                           // Eine Frage ueber dem Mittelgewicht darf nach Ablauf ihrer Sperre
+                           // round(umlaufFenster / relativesGewicht) schon in derselben Runde wiederkommen.
   fdTageFehler: 1,         // L.fdOnWrong Tage bei Fehler (AP1)
   fdTageFehlerUnterricht: 0, // dito fuer M09 „Klausurvorbereitung": sofort wieder faellig,
                            // die Sperre der letzten 10 verhindert die direkte Wiederholung
