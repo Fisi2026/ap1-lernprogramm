@@ -68,6 +68,8 @@ describe("Der Schirm", () => {
     await nutzer.click(screen.getByRole("button", { name: "Fehler-Deck" }));
     expect(screen.getByText("Das Fehler-Deck ist leer.")).toBeTruthy();
     expect(screen.getByText(/jede fünfte Frage/)).toBeTruthy();
+    /* Live-Fund 10.12.2026: JSX verschluckte das Leerzeichen nach dem Strich („wieder —bei“). */
+    expect(screen.getByText(/wieder — bei bis zu/)).toBeTruthy();
   });
 
   it("zeigt faellige und spaetere Fragen mit Streak und Zeitpunkt", async () => {

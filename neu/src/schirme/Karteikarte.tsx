@@ -33,6 +33,7 @@ import { abrufGilt, bildBeschriftung } from "@/kern/schalter";
 import { typHilfeFuer, hilfeTyp, blendeHilfeAus } from "@/kern/typhilfe";
 import { kartenBewerterTyp, type kartenStart, type KartenAktion } from "@/kern/kartenablauf";
 import type { Herkunft } from "@/kern/ziehen";
+import type { HerkunftHinweis } from "@/kern/herkunfthinweis";
 import { RechnerKlappe } from "./Rechner";
 import { RECHNER_TYPEN } from "@/kern/rechnertasten";
 
@@ -41,7 +42,7 @@ import { RECHNER_TYPEN } from "@/kern/rechnertasten";
     an die Frage, die im Bestand gerade vorn liegt — und der Fall, der gefaehrlich
     ist (zweimal auf eine Selbsteinschaetzung klicken), braucht `freitext`. */
 export function Karteikarte({
-  frage: roh, nummer, herkunft, buche, antwortAusVerlauf, aufAntwortGemerkt, aufErgebnis, merk, abruf = false,
+  frage: roh, nummer, herkunft, hinweis, buche, antwortAusVerlauf, aufAntwortGemerkt, aufErgebnis, merk, abruf = false,
   ueberspringen,
 }: {
   frage: Frage;
@@ -49,6 +50,8 @@ export function Karteikarte({
   /* Woher die Frage kommt — "verlauf" heisst: schon beantwortet, wird NICHT
      noch einmal gebucht (alte App #52). */
   herkunft?: Herkunft | "verlauf" | undefined;
+  /** A130 R6: warum eine Deck-Ziehung kommt (nur live, `kern/herkunfthinweis.ts`). */
+  hinweis?: HerkunftHinweis | undefined;
   /** fehlt bei einer Frage aus dem Verlauf: dann wird nichts gebucht. */
   buche?: ((frage: Frage, korrekt: boolean, opt?: { keinFehlerDeck?: boolean }) => void) | undefined;
   /** Die damals gegebene Antwort — nur bei einer Karte aus dem Verlauf. */
@@ -107,7 +110,8 @@ export function Karteikarte({
 
       <div className={cn("grid min-h-0 grid-cols-1",
                          breit ? "overflow-auto" : "max-md:overflow-auto md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]")}>
-        <Fragenseite frage={frage} poolId={roh.id} herkunft={herkunft} merk={merk} bildtext={bildtext}
+        <Fragenseite frage={frage} poolId={roh.id} herkunft={herkunft} hinweis={hinweis} merk={merk}
+                     bildtext={bildtext}
                      geprueft={geprueft} aufklappen={geprueft && automatisch && !richtig} breit={breit} />
 
         <div className={cn("flex flex-col gap-4 p-6", breit && "max-lg:px-4", !breit && "md:min-h-0 md:overflow-auto")}>
@@ -229,10 +233,11 @@ function NichtMehrZeigen({ id, merk }: { id: string; merk: MerkHaken }) {
 }
 
 /** Die linke Seite: Merkmale, Fragetext, Bild, Rueckseite und Melden. */
-function Fragenseite({ frage, poolId, herkunft, merk, bildtext, geprueft, aufklappen, breit = false }: {
+function Fragenseite({ frage, poolId, herkunft, hinweis, merk, bildtext, geprueft, aufklappen, breit = false }: {
   frage: Frage;
   poolId: string;
   herkunft?: Herkunft | "verlauf" | undefined;
+  hinweis?: HerkunftHinweis | undefined;
   merk?: MerkHaken | undefined;
   bildtext: string;
   geprueft: boolean;
@@ -244,7 +249,7 @@ function Fragenseite({ frage, poolId, herkunft, merk, bildtext, geprueft, aufkla
     <div className={breit
       ? "grid grid-rows-[auto_auto_auto_auto] border-b p-6"
       : "grid md:min-h-0 grid-rows-[auto_auto_auto_auto] border-b p-6 md:grid-rows-[auto_auto_minmax(0,1fr)_auto] md:overflow-auto md:border-r md:border-b-0"}>
-      <Merkmalzeile frage={frage} herkunft={herkunft} />
+      <Merkmalzeile frage={frage} herkunft={herkunft} hinweis={hinweis} />
       {FRAGETEXT_IST_EINGABE.has(wirkTyp(frage)) ? (
         <p className="max-w-[62ch] text-[0.8125rem] text-muted-foreground">
           Der Fragetext steht rechts — die Lücken sind Teil des Satzes.

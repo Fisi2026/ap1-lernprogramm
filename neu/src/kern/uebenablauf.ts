@@ -19,6 +19,7 @@ import type { Herkunft, Zug, Ziehkontext } from "./ziehen";
 import { ziehe } from "./ziehen";
 import type { Zufallsaufgabe } from "./generator";
 import { unerreichbar } from "./da.ts";
+import { herkunftHinweis, type HerkunftHinweis } from "./herkunfthinweis.ts";
 
 /** Ein Schritt im Verlauf: welche Frage, und was darauf geantwortet wurde. */
 export interface VerlaufEintrag {
@@ -48,6 +49,8 @@ export interface UebenZustand {
   angebot: { frage: Frage; ids: string[] } | null;
   /** Die Themen der letzten zwei Fragen (Interleaving-Malus). Sitzungswissen, kein Fortschritt. */
   letzteThemen: string[];
+  /** A130 R6: warum die neueste Deck-Ziehung kommt (beim Ziehen festgehalten, `herkunfthinweis.ts`). */
+  hinweis?: HerkunftHinweis | undefined;
 }
 
 export const UEBEN_START: UebenZustand = {
@@ -58,7 +61,10 @@ export const UEBEN_START: UebenZustand = {
 /** Was eine Ziehung ergeben hat – berechnet AUSSERHALB des Reducers (`zieheFuerUeben`). */
 type Gezogen =
   | { art: "zufall"; aufgabe: Zufallsaufgabe }
-  | { art: "pool"; id: string; herkunft: Herkunft; thema: string | undefined; fuer?: string | undefined }
+  | {
+    art: "pool"; id: string; herkunft: Herkunft; thema: string | undefined; fuer?: string | undefined;
+    hinweis?: HerkunftHinweis | undefined;
+  }
   | { art: "leer" };
 
 export type UebenAktion =
@@ -77,6 +83,7 @@ function nachZiehung(z: UebenZustand, a: Extract<UebenAktion, { art: "gezogen" }
     ...z,
     serie: a.serieVerbraucht ? z.serie.slice(1) : z.serie,
     angebot: null,
+    hinweis: a.ergebnis.art === "pool" ? a.ergebnis.hinweis : undefined,
   };
   const e = a.ergebnis;
   if (e.art === "leer") return { ...basis, leer: true };
@@ -181,10 +188,12 @@ export function zieheFuerUeben(
   }
   if (!zug.id) return { ergebnis: { art: "leer" }, serieVerbraucht, zug: null, frage: undefined };
   const frage = k.nachId(zug.id);
+  /* A130 R6: aus dem Stand VOR der Antwort (`herkunfthinweis.ts`). */
+  const hinweis = herkunftHinweis(k.stand, zug.herkunft, zug.id, zug.fuer, k.nachId, k.heute);
   return {
     ergebnis: zug.fuer
-      ? { art: "pool", id: zug.id, herkunft: zug.herkunft, thema: frage?.thema, fuer: zug.fuer }
-      : { art: "pool", id: zug.id, herkunft: zug.herkunft, thema: frage?.thema },
+      ? { art: "pool", id: zug.id, herkunft: zug.herkunft, thema: frage?.thema, fuer: zug.fuer, hinweis }
+      : { art: "pool", id: zug.id, herkunft: zug.herkunft, thema: frage?.thema, hinweis },
     serieVerbraucht,
     zug,
     frage,
