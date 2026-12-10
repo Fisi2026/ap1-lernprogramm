@@ -218,3 +218,12 @@
 - **Nutzer-Entscheid (AskUserQuestion):** Lernzuwachs-Modell der Simulation „Nicht bauen, schließen“ → A130 erledigt.
 
 **Damit offen:** Plugin fisi 1.3.34 in web.de installieren (Nutzer), danach bash tools/plugin/ordnerhash.sh <Ordner> gegen SOLL fisi-lernapp=30fea50b hooks=f95c6a53 und tools/plugin/installiert.txt nachziehen (gmail erledigt 10.12.); Zweig sicherung/leitung28-2026-12-09 auf dem Remote löschen (Auto-Modus lehnte ab) · Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen
+
+## 10.12.2026 (403) - Leitung 37 (gmail): Zugprobe Fragenqualität, Zwischenstand gesichert (5h-Limit 87 %) · kein App-Bump
+
+**Modell:** Sonnet 5.5 (Leitung 37). **Zerlegung:** fünf Prüfsitzungen (von Leitung 36 gestartet).
+- **Stand:** P1, P4 fertig; P3, P5 Teilberichte; P2 läuft. Befunde: `docs/befunde/ZUGPROBE_2026-12.md`; Plan: `docs/plaene/PLAN_ZUGPROBE.md`. Pool und Code unverändert.
+- **Dringend (P3, im Code nachgesehen):** `bewertung.ts:79` wertet „35“ als „35.000“ – Code-Änderung, dem Nutzer vorzulegen.
+- **Nächster Griff:** nach dem Reset (15:20) P2 einsammeln, Reste P3/P5 als Folgesitzungen, dann Tippfehler/Lösungen/Verweise beheben, Übersichtsseite.
+
+**Damit offen:** Zugprobe Fragenqualität: Befunde P1–P5 zusammenführen, Tippfehler/Lösungen/Kursverweise beheben, Rest dem Nutzer vorlegen (docs/plaene/PLAN_ZUGPROBE.md) · Antwortlängen überarbeiten nach der Zugprobe (E096 F6: erst Längenwächter auf Rang-Fenster, dann MC-Inhaltsrunde modulweise, M08 zuerst) · Plugin fisi 1.3.34 in web.de installieren (Nutzer), danach bash tools/plugin/ordnerhash.sh <Ordner> gegen SOLL fisi-lernapp=30fea50b hooks=f95c6a53 und tools/plugin/installiert.txt nachziehen (gmail erledigt 10.12.); Zweig sicherung/leitung28-2026-12-09 auf dem Remote löschen (Auto-Modus lehnte ab) · Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen

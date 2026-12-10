@@ -2,6 +2,20 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
+   "id": "A131",
+   "titel": "Zugprobe Fragenqualität: Befunde P1–P5 zusammenführen, Tippfehler/Lösungen/Kursverweise beheben, Rest dem Nutzer vorlegen (docs/plaene/PLAN_ZUGPROBE.md)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "PLAN_ZUGPROBE, Nutzer 10.12."
+  },
+  {
+   "id": "A132",
+   "titel": "Antwortlängen überarbeiten nach der Zugprobe (E096 F6: erst Längenwächter auf Rang-Fenster, dann MC-Inhaltsrunde modulweise, M08 zuerst)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "E096 F6, Nutzer 10.12."
+  },
+  {
    "id": "A130",
    "titel": "A130 Bewertung Lernersysteme gebaut und live geprüft; Lernzuwachs-Modell der Simulation nicht gebaut (Nutzer 10.12.; Bericht docs/bewertung/2026-12-10_a130_f2_messung.md)",
    "status": "erledigt",
