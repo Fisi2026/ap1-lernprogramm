@@ -106,7 +106,7 @@ await h['session.measure'](dollar(SA, machStore()), mess(500, 99), id)
 const r = await h['tool.call'](dollar(SA, machStore()), { agentId: 'a1' }, async () => ({}))
 pruefe('H Hilfsagent ohne Zeile', r.context === undefined, JSON.stringify(r))
 
-// I: [regeln]-Zeile (Plugin 1.3.22, Lehren 01.12.2026) - jeder Prompt genau einmal, Werkzeugaufrufe nie, auch ohne Messwerte
+// I: [regeln]-Zeile (Plugin 1.3.22, Lehren 01.12.2026; seit 10.12. gedrosselt, Fall L) - erster Prompt genau einmal, Werkzeugaufrufe nie, auch ohne Messwerte
 const { REGELN } = await import(ziel + '?v=' + n++)
 const NL = String.fromCharCode(10)
 const zaehle = (t) => t.split(REGELN).length - 1
@@ -159,6 +159,7 @@ const { ETAPPE_FERTIG, PUSH_MUSTER } = await import(ziel + '?v=' + n++)
 pruefe('K Wortlaut', ETAPPE_FERTIG.includes('ETAPPE FERTIG') && ETAPPE_FERTIG.includes('STARTEN') && ETAPPE_FERTIG.includes('nicht vorschlagen'), ETAPPE_FERTIG)
 const PUSH = '[gitc] Zweig pr/2026-12-05-b0afe7b = HEAD b0afe7b gepusht (Beleg: git ls-remote origin refs/heads/pr/2026-12-05-b0afe7b)'
 pruefe('K Muster trifft gitc-Zeile', PUSH_MUSTER.test(PUSH), PUSH)
+pruefe('K Muster trifft Quelltext-Zitat nicht (10.12.)', !PUSH_MUSTER.test("const PUSH = '" + PUSH + "'"), '')
 pruefe('K Muster trifft Doku-Satz nicht', !PUSH_MUSTER.test('Zweig pr/<JJJJ-MM-TT>-<sha7>, PR, Auto-Merge'), '')
 const KS = machStore()
 const SK = 1792300000888
@@ -181,6 +182,29 @@ pruefe('K nach Neustart: Praefix bleibt', erste(z).startsWith('[limits] ' + ETAP
 h = await lade()
 z = await schritt(h, dollar(SK + 1, machStore()), 140, 50)
 pruefe('K andere Sitzung: kein Praefix', !z.includes('ETAPPE FERTIG'), erste(z))
+
+// L: Drosselung bei prompt.submit (10.12.2026, docs/befunde/kontext_sparen_2026-12.md) - [regeln] nur erster Prompt/Riegel,
+//    [limits] nur erster Prompt, Bewegung >= SCHRITT oder Riegel; „gesehen" uebersteht einen Neustart
+const LS = machStore()
+const SL = 1792300000999
+h = await lade()
+z = await schritt(h, dollar(SL, LS), 100, 50)
+pruefe('L erster Prompt: limits + regeln', erste(z).startsWith('[limits] Kontext') && zaehle(z) === 1, z)
+z = await schritt(h, dollar(SL, LS), 110, 52)
+pruefe('L ruhiger Prompt: nichts', z === '', z)
+z = await schritt(h, dollar(SL, LS), 130, 52)
+pruefe('L Bewegung: nur limits, keine regeln', erste(z).startsWith('[limits] Kontext 33%') && zaehle(z) === 0, z)
+z = await schritt(h, dollar(SL, LS), 132, 71)
+pruefe('L SCHWELLE: limits + regeln', z.includes('SCHWELLE 7T 70%') && zaehle(z) === 1, z)
+h = await lade()
+z = await schritt(h, dollar(SL, LS), 133, 71)
+pruefe('L nach Neustart kein erster Prompt: keine regeln', zaehle(z) === 0, z)
+pruefe('L Store traegt gesehen', LS.m.get('sitzung:' + SL)?.gesehen === true, JSON.stringify(LS.m.get('sitzung:' + SL)))
+h = await lade()
+const ohne2 = { ...dollar(SL, LS), session: { usage: async () => { throw new Error('keine Messung') } } }
+await h['prompt.submit'](ohne2, { context: [] }, id)
+z = (await h['prompt.submit'](ohne2, { context: [] }, id)).context.join(NL)
+pruefe('L ohne Messwerte: regeln nur einmal je Modul', zaehle(z) === 0, z)
 
 if (fehler.length) {
   console.log(`[limits_probe] ${fehler.length} von ${faelle} Faellen falsch:`)
