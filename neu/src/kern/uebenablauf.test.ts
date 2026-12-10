@@ -4,6 +4,8 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import type { Frage } from "@/daten/typen";
 import type { Zufallsaufgabe } from "./generator";
 import type { Zug } from "./ziehen";
+import { leererStand, type Lernstand } from "./stand";
+import { TAG_MS } from "./tabellen/konfig.ts";
 
 const zuege: Zug[] = [];
 vi.mock("./ziehen", () => ({
@@ -147,5 +149,89 @@ describe("zieheFuerUeben", () => {
     expect(zieheFuerUeben(k, () => true, () => null)).toMatchObject({ ergebnis: { art: "leer" }, zug: null });
     zuege.push(zug(null, "deck"));
     expect(zieheFuerUeben(k, () => true, () => AUFGABE).ergebnis.art).toBe("leer");
+  });
+});
+
+/* A130 R6 (pruefer H Nr. 4): `hinweis` auf dem Weg Ziehung → Ergebnis → Zustand. */
+describe("hinweis (Herkunftszeile)", () => {
+  const MIT_PUNKT = { id: "P1", thema: "Netz", typ: "mc", wissenspunkt: { id: "WP1" } } as unknown as Frage;
+  const HEUTE = 100 * TAG_MS;
+  const SEIT = HEUTE - 21 * TAG_MS;
+  const kontext = (deck: NonNullable<Lernstand["fehlerDeck"]>) => ({
+    stand: { ...leererStand(), fehlerDeck: deck },
+    alle: [MIT_PUNKT], nachId: (id: string) => (id === "P1" ? MIT_PUNKT : undefined),
+    letzteThemen: [], serie: [], heute: HEUTE,
+  });
+  const ziehung = (k: ReturnType<typeof kontext>, z: Partial<Zug> & Pick<Zug, "herkunft">) => {
+    zuege.push({ id: "P1", deckNeu: false, seen: {}, ...z });
+    return zieheFuerUeben(k, () => true, () => null);
+  };
+  const hinweisVon = (r: ReturnType<typeof zieheFuerUeben>) =>
+    (r.ergebnis.art === "pool" ? r.ergebnis.hinweis : undefined);
+  const buche = (r: ReturnType<typeof zieheFuerUeben>, z = UEBEN_START) =>
+    uebenSchritt(z, { art: "gezogen", ergebnis: r.ergebnis, serieVerbraucht: r.serieVerbraucht });
+  const FEHLER = { art: "fehler", punkt: "WP1", stand: 1, ziel: 2, zaehlt: "gutschrift" };
+  const fehlerDeck = () => ({ P1: { streak: 0, due: HEUTE, gut: 1 } });
+  beforeEach(() => { zuege.length = 0; });
+
+  it("faellige Fehler-Karte: Ergebnis und Zustand tragen Punkt und Gutschrift", () => {
+    const r = ziehung(kontext(fehlerDeck()), { herkunft: "fehlerdeck" });
+    expect(hinweisVon(r)).toEqual(FEHLER);
+    expect(buche(r).hinweis).toEqual(FEHLER);
+  });
+
+  it("Gegenstueck: der Hinweis kommt von der Deck-Karte `fuer`", () => {
+    const r = ziehung(kontext(fehlerDeck()), { id: "ANDERE", herkunft: "fehlerdeck", fuer: "P1" });
+    expect(r.ergebnis).toMatchObject({ art: "pool", id: "ANDERE", fuer: "P1" });
+    expect(hinweisVon(r)).toEqual(FEHLER);
+    expect(buche(r).hinweis).toEqual(FEHLER);
+  });
+
+  it("Ersatz-Zug nach leerem Generator bekommt den Hinweis ebenfalls", () => {
+    zuege.push({ id: null, herkunft: "generator", deckNeu: false, seen: {} });
+    const r = ziehung(kontext(fehlerDeck()), { herkunft: "fehlerdeck" });
+    expect(hinweisVon(r)).toEqual(FEHLER);
+  });
+
+  it("Nachpruefung: Anlass, seit und Zeitpunkt der Ziehung", () => {
+    const r = ziehung(
+      kontext({ P1: { streak: 0, due: SEIT + 21 * TAG_MS, art: "pruefung", seit: SEIT } }),
+      { herkunft: "pruefung" },
+    );
+    const erwartet = { art: "pruefung", anlass: "richtig", seit: SEIT, jetzt: HEUTE };
+    expect(hinweisVon(r)).toEqual(erwartet);
+    expect(buche(r).hinweis).toEqual(erwartet);
+  });
+
+  it("normale Pool-Ziehung: kein Hinweis, auch wenn die Frage im Deck liegt", () => {
+    const r = ziehung(kontext(fehlerDeck()), { herkunft: "deck" });
+    expect(r.ergebnis.art).toBe("pool");
+    expect(hinweisVon(r)).toBeUndefined();
+    expect(buche(r).hinweis).toBeUndefined();
+  });
+
+  it("die naechste normale Ziehung nimmt den alten Hinweis weg", () => {
+    const k = kontext(fehlerDeck());
+    const z = buche(ziehung(k, { herkunft: "fehlerdeck" }));
+    expect(buche(ziehung(k, { herkunft: "deck" }), z).hinweis).toBeUndefined();
+  });
+
+  it("⛔ aus dem Stand VOR der Antwort: spaeteres Buchen aendert den Hinweis nicht", () => {
+    const k = kontext(fehlerDeck());
+    const r = ziehung(k, { herkunft: "fehlerdeck" });
+    const z = buche(r);
+    const karte = k.stand.fehlerDeck["P1"]!;
+    karte.gut = 2;
+    karte.streak = 1;
+    delete k.stand.fehlerDeck["P1"];
+    expect(hinweisVon(r)).toEqual(FEHLER);
+    expect(uebenSchritt(z, { art: "antwortGemerkt", antwort: 0 }).hinweis).toEqual(FEHLER);
+  });
+
+  it("Ergebnis ohne art \"pool\" (Zufallsaufgabe, leer) raeumt den Hinweis ab", () => {
+    const z = buche(ziehung(kontext(fehlerDeck()), { herkunft: "fehlerdeck" }));
+    expect(z.hinweis).toEqual(FEHLER);
+    expect(uebenSchritt(z, zufall).hinweis).toBeUndefined();
+    expect(uebenSchritt(z, { art: "gezogen", ergebnis: { art: "leer" }, serieVerbraucht: false }).hinweis).toBeUndefined();
   });
 });
