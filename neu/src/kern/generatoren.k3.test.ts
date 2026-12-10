@@ -26,7 +26,7 @@ describe("K3-Arten in GENERATOREN", () => {
     }
   });
   it("kommen beim normalen Ueben ohne Auswahl in Frage (K3-E56)", () => {
-    const moeglich = arten(leererStand());
+    const moeglich = arten({ ...leererStand(), uebenAP: "beide" });   /* A130 F3: neue Staende starten auf AP1; die K3-Arten sind AP2 */
     for (const a of K3_ARTEN) expect(moeglich, a).toContain(a);
   });
   it.each(K3_ARTEN)("%s: jede Aufgabe ist vollstaendig und die eigene Loesung gilt als richtig", (art) => {

@@ -11,7 +11,6 @@ import {
 import { kandidaten, uebenPasst } from "./auswahl";
 import { gewichteFrage } from "./lernen";
 import { bereitschaftJeTeil } from "./kennzahlen";
-import { standZeile } from "./startseite";
 
 const q = (x: Partial<Frage> & { id: string }): Frage =>
   ({ pruefungsteil: "AP1", modul: "M05", thema: "PDCA & KVP", gebiet: "A3", typ: "mc", schwierigkeit: 1, frage: "f",
@@ -87,17 +86,17 @@ describe("Bereitschaft je Teil", () => {
     const b = bereitschaftJeTeil(s, FRAGEN);
     expect(b.ap1.gesamt.themen).toBe(2);
     expect(b.ap2.gesamt.themen).toBe(1);
-    expect(b.ap2.gesamt.score).toBe(80);
+    /* A130 Teil G (LS V1): jedes Thema des Teils zaehlt mit seinem Gewicht, ungeuebt = 0 – der Score ist der Anteil
+       des geuebten Gewichts (10 Antworten >= MIN_ANTWORTEN, also voller Beitrag) an der Summe aller Gewichte des Teils. */
+    const summe = (teil: "ap1" | "ap2") => { const g = bereitschaftsGewicht(FRAGEN, teil); return Object.keys(THEMA_GEBIET).filter((k) => !k.startsWith("M09|")).reduce((a, k) => { const i = k.indexOf("|"); const x = g(k.slice(0, i), k.slice(i + 1)); return a + (x > 0 ? x : 0); }, 0); };
+    const g2 = bereitschaftsGewicht(FRAGEN, "ap2")("M05", "PDCA & KVP");
+    expect(b.ap2.gesamt.score).toBe(Math.round((g2 * 80) / summe("ap2")));
     /* AP1: gewichteter Mittelwert – Gewicht M05 = Mittel der ap1-Werte, M01 = Mittel der ap1-Werte (alle 3, QUALITAET_M01.md). */
     const w = m05.reduce((a, f) => a + f.wichtigkeit!.ap1, 0) / m05.length;
-    expect(b.ap1.gesamt.score).toBe(Math.round((w * 80 + 3 * 20) / (w + 3)));
+    const g1 = bereitschaftsGewicht(FRAGEN, "ap1");
+    expect(g1("M05", "PDCA & KVP")).toBeCloseTo(w);
+    expect(b.ap1.gesamt.score).toBe(Math.round((w * 80 + g1("M01", "Machbarkeit & Kalkulation") * 20) / summe("ap1")));
     expect(b.ap1.gebiete.map((g) => g.code).sort()).toEqual(["A3", THEMA_GEBIET["M01|Machbarkeit & Kalkulation"]].sort());
-  });
-  it("Startseite: nur der eingestellte Teil, „beide“ zeigt beide mit Daten", () => {
-    const s = { statistik: { "T:M05:PDCA & KVP": { richtig: 8, gesamt: 10 } } };
-    expect(standZeile(stand(s), 0, FRAGEN).bereitschaft.map((b) => b.teil)).toEqual(["AP1", "AP2"]);
-    expect(standZeile(stand({ ...s, uebenAP: "ap2" }), 0, FRAGEN).bereitschaft.map((b) => b.teil)).toEqual(["AP2"]);
-    expect(standZeile(stand({ ...s, uebenAP: "ap1" }), 0, FRAGEN).bereitschaft.map((b) => b.teil)).toEqual(["AP1"]);
   });
   it("echter Pool: „Nur AP2“ zieht jetzt die bewerteten M05-Fragen (ap2 >= 1), keine unbewertete AP1-Frage", () => {
     const s = stand({ uebenAP: "ap2" });

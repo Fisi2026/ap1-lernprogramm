@@ -126,7 +126,7 @@ describe("Ladehuelle", () => {
 
 describe("useLernstand reicht an die Quelle durch", () => {
   function quelle() {
-    const z = { stand: leererStand(), befund: "neu", speicherFehler: false, rolle: "aktiv", reparaturen: [], gesichert: false, konflikte: 0, dauerhaft: "fehlt", lauf: null }
+    const z = { stand: leererStand(), befund: "neu", speicherFehler: false, rolle: "aktiv", reparaturen: [], umgestellt: [], gesichert: false, konflikte: 0, dauerhaft: "fehlt", lauf: null }
     return {
       zustand: () => z, abonniere: () => () => {}, starte: vi.fn(() => () => {}),
       aendere: vi.fn(), bitteDauerhaft: vi.fn(), fremderLauf: vi.fn(), hierWeiter: vi.fn(),

@@ -26,6 +26,7 @@ import { aufgabeDerArt, type Zufallsaufgabe } from "./generator";
 import { pick } from "./zufall.ts";
 import { istArtGekonnt } from "./gekonnt.ts";
 import { istObjekt } from "./pruefe.ts";
+import { istFehlerKarte } from "./fehlerdeck.ts";
 
 interface KlausurThema {
   nr: number;
@@ -70,8 +71,11 @@ export function leseSet(x: unknown): KlausurSet {
 
 export const KLAUSUR_SET: KlausurSet = leseSet(Object.values(dateien)[0]?.default);
 
-/** Jede wievielte Ziehung eine Rechenaufgabe ist (K2-E18). `% 5 === 3`: faellt nie auf den
-    Takt des Fehler-Decks (`% 5 === 0`, EINSTREUUNG.fehlerDeck). */
+/** Jede wievielte Ziehung eine Rechenaufgabe ist (K2-E18), `% 5 === 3`.
+    ⚠️ A130 (R1): das Fehler-Deck hat keinen festen 5er-Takt mehr, sondern Plaetze im 60er-Zyklus
+    (`ziehen.ts` `platzImZyklus`). Bei Quote 5 (1–10 faellig) liegt keiner davon auf `% 5 === 3`; bei Quote 3
+    (> 10 faellig) nimmt die Rechenaufgabe 4 von 20 Fehler-Plaetzen (Positionen 3, 33, 43, 48; gemessen in
+    `deck.a130.test.ts`) – sie steht in der Kaskade VOR `ziehe`. Nachpruefungen zieht die Klausur nicht (`nachpruefung: false`). */
 export const KLAUSUR_GENERATOR_TAKT = 5;
 
 /** Die gewaehlten Themen; leer = alle (K2-E17). */
@@ -110,7 +114,8 @@ export function klausurFortschritt(
   set: KlausurSet, stand: Pick<Lernstand, "seen" | "fehlerDeck">,
 ): Map<number, number> {
   return new Map(set.themen.map((t) => [
-    t.nr, [...new Set(t.ids)].filter((id) => stand.seen[id] && !stand.fehlerDeck[id]).length,
+    /* A130 (pruefer 9.1): „offen“ = offene FEHLER-Karte; eine Nachpruefung zaehlt als gefestigt. */
+    t.nr, [...new Set(t.ids)].filter((id) => stand.seen[id] && !istFehlerKarte(stand.fehlerDeck[id])).length,
   ]));
 }
 
@@ -171,7 +176,7 @@ export function zieheFuerKlausur(k: KlausurKontext): UebenZug {
 
   const ziehkontext = (auswahl: readonly Frage[]) => ({
     stand: sicht, alle: auswahl, nachId: k.nachId, letzteThemen: k.letzteThemen, serie: k.serie,
-    heute: k.heute, ...(k.rng ? { rng: k.rng } : {}), generatorMoeglich: false,
+    heute: k.heute, ...(k.rng ? { rng: k.rng } : {}), generatorMoeglich: false, nachpruefung: false,
   });
   let zug = ziehe(ziehkontext(alle), passt);
   /* Deck-Ids, die bei `deckNeu` zurueckgesetzt werden: die ganze Auswahl oder das gewichtete Thema. */

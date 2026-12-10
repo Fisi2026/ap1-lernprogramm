@@ -27,7 +27,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { autoCheckText, gradeTeilpunkte } from "./freitext";
+import { autoCheckText, gradeTeilpunkte, schalteVerneinung } from "./freitext";
 import { SYN_MAP } from "./freitext-synonyme";
 import { altQuelle } from "../testhilfe/altquelle";
 
@@ -86,6 +86,12 @@ function ladeMessantworten(): Record<string, { streng?: string; realistisch?: st
 const MESSANTWORTEN = ladeMessantworten();
 
 const FREITEXTE = FRAGEN_ALT.filter((f) => f.typ === "freitext" || f.typ === "erklaeren");
+
+/* A130 FT V1 (09.12.2026, bewusste Abweichung zum Original, Regel „je Fall"): die neue Fassung wertet einen Begriff
+   nach „kein/keine/nicht/ohne" nicht als Treffer. Das Original kennt das nicht. Damit der Rest der Kalibrierung
+   weiter gegen das Original gemessen wird, ist die Verneinung in diesem Test AUS (schalteVerneinung);
+   sie selbst prueft freitext.faelle.test.ts. */
+schalteVerneinung(false);
 
 function vergleiche(
   bezeichnung: string,
@@ -195,6 +201,9 @@ describe("Freitext-Einschaetzung: portiert == Original", () => {
      haben Schluesselbegriffe, Gleis 1-5 rufen `autoCheckText` also nie auf, und die Toleranz sahen sie nur an
      echten Antworten. Das Orakel bleibt das Original aus app_util.js - hier wird nichts neu festgelegt. */
   const vergleicheAuto = (bez: string, antwort: unknown, muster: unknown, ab: string[], stufen?: Set<string>) => {
+    /* A130 FT V10 (bewusst): Synonymgruppen ausfallsicherheit/verfuegbarkeit und gesamtkosten/tco getrennt –
+       Musterloesungen mit diesen Woertern weichen absichtlich vom Original ab (Fall, alt → neu, E096). */
+    if (/gesamtkosten|ausfallsicherheit/i.test(String(muster))) return;
     const alt = ALT.autoCheckText(antwort, muster);
     const neu = autoCheckText(antwort, muster) as unknown as Record<string, unknown>;
     if (stufen) stufen.add(String(neu.stufe));

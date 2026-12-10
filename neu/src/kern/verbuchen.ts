@@ -21,7 +21,11 @@ import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
 import { istObjekt } from "./pruefe.ts";
 import { adaptivBuchen, dayKey, fdOnCorrect, fdOnWrong, themaKey } from "./lernen.ts";
-import { fdPunktFalsch, fdPunktOriginalRichtig, fdPunktRichtig, punktZiel } from "./deckpunkt.ts";
+import {
+  fdAustritt, fdNachpruefungAnlegen, fdPunktFalsch, fdPunktNurGut, fdPunktOriginalRichtig, fdPunktRichtig, merkeSeit,
+  punktZiel,
+  type Deck,
+} from "./deckpunkt.ts";
 import { TYP_META, TYP_META_DEFAULT } from "./tabellen/fragetypen.ts";
 
 /* ⛔⛔ GEMESSEN AM 14.09.2026, vom Typpruefer gefunden: **der Typraum zur LAUFZEIT ist
@@ -63,9 +67,18 @@ export interface VerbuchOptionen {
       (`Zug.fuer`). Nur Üben gibt das weiter; alle anderen Wege buchen wie bisher. */
   deckFuer?: string | undefined;
   /** E3: schlaegt eine Pool-Frage nach (Wissenspunkt und Typ des Originals, `daten/laden.ts` `frageMitId`).
-      Fehlt es, bucht das Deck wie vor E3 – der Kern bleibt ohne Pool rechenbar. */
+      Fehlt es, bucht das Deck wie vor E3 – der Kern bleibt ohne Pool rechenbar. Seit WP V5 (10.12.2026) geben es
+      Tagesserie, Markiert und Ueben bei JEDER Buchung mit (`schirme/bucheMitPunkt.ts`, Gutschrift an die Punkt-Geschwister). */
   frageZu?: ((id: string) => VerbuchbareFrage | undefined) | undefined;
+  /** A130 R2 (WP V1): „Kann ich schon“. Die eigene Deck-Karte tritt AUS (statt nur einen Treffer zu buchen);
+      ein Gegenstueck (`deckFuer`) bucht wie ein Treffer. Legt keine Nachpruefung an (die Frage ist ausgeblendet). */
+  kannIchSchon?: boolean | undefined;
 }
+
+/** A130 R3 (ZI V4, E096 F9): nur diese Typen bekommen nach der ersten richtigen Antwort eine Nachpruefung. */
+const NACHPRUEF_TYPEN: ReadonlySet<string> = new Set(["mc", "mehrfach", "mtf"]);
+/** A130 R4 (LS V2): so viele Antworten je Thema merkt `themaVerlauf`. */
+const THEMA_VERLAUF_LAENGE = 10;
 
 /** Zaehlt eine Antwort unter `schluessel` (Modul oder Feinthema). */
 function zaehle(statistik: Lernstand["statistik"], schluessel: string, korrekt: boolean): void {
@@ -88,7 +101,14 @@ function bucheDeck(
   opt: VerbuchOptionen = {},
 ): void {
   bucheGegenstueck(deck, frage, korrekt, jetzt, opt);
+  if (korrekt) schreibeAnderenGut(deck, frage, jetzt, opt);
   bucheEigeneKarte(deck, frage, korrekt, jetzt, keinFehlerDeck, opt);
+}
+
+/** A130: ist der Eintrag eine Fehler-Karte? (Gleiche Regel wie `istFehlerKarte` in `fehlerdeck.ts` – hier
+    lokal, weil `fehlerdeck.ts` diese Datei importiert und ein Ring-Import die Ladereihenfolge bricht.) */
+function fehlerKarte(e: Deck[string] | undefined): boolean {
+  return !!e && (e.art === undefined || e.art === "fehler");
 }
 
 /* E3 (PLAN_E3 §6): ein Gegenstueck bucht auf seine Deck-Karte K. Richtig schreibt gut (sicher → K raus),
@@ -102,14 +122,40 @@ function bucheGegenstueck(
   opt: VerbuchOptionen,
 ): void {
   const karte = opt.deckFuer;
-  if (!karte || karte === frage.id || !deck[karte]) return;
+  /* A130: Gutschrift nur fuer FEHLER-Karten (pruefer 9.1). */
+  if (!karte || karte === frage.id || !fehlerKarte(deck[karte])) return;
   const original = opt.frageZu?.(karte);
   const punkt = frage.wissenspunkt ?? opt.frageZu?.(frage.id)?.wissenspunkt;
   if (!original?.wissenspunkt || !punkt || punkt.id !== original.wissenspunkt.id) return;
   if (korrekt) {
-    fdPunktRichtig(deck, karte, frage.id, typpunkte(frage.typ), punkt.naehe, punktZiel(typpunkte(original.typ)), jetzt);
+    fdPunktRichtig(deck, karte, frage.id, typpunkte(frage.typ), punkt.naehe, punktZiel(typpunkte(original.typ)), jetzt,
+      istUnterricht(original));
   } else {
     fdPunktFalsch(deck, karte, jetzt, istUnterricht(original) ? CONFIG.fdTageFehlerUnterricht : undefined);
+  }
+}
+
+/* A130 R2 (WP V5), Nutzer-Entscheide 10.12.2026: JEDER richtige Treffer einer Frage mit Wissenspunkt – nicht nur
+   der Gegenstueck-Zug (`deckFuer`), auch Tagesserie, Regelfall, Markiert – schreibt allen ANDEREN Fehler-Karten
+   desselben Punkts gut („Bei jedem Treffer“), und zwar nur `gut`/`gez`; `streak`/`due` bleiben („Nur gut/gez
+   buchen“, `fdPunktNurGut`). Ausgenommen: die eigene Karte (`bucheEigeneKarte`) und die Gegenstueck-Karte K
+   (`bucheGegenstueck` bucht sie voll). Nur Fehler-Karten (Plan 9.1); ohne `frageZu` passiert nichts. */
+function schreibeAnderenGut(
+  deck: Lernstand["fehlerDeck"],
+  frage: VerbuchbareFrage,
+  jetzt: number,
+  opt: VerbuchOptionen,
+): void {
+  const zu = opt.frageZu;
+  if (!zu) return;
+  const punkt = frage.wissenspunkt ?? zu(frage.id)?.wissenspunkt;
+  if (!punkt) return;
+  for (const andere of Object.keys(deck)) {
+    if (andere === opt.deckFuer || andere === frage.id || !fehlerKarte(deck[andere])) continue;
+    const o = zu(andere);
+    if (o?.wissenspunkt?.id !== punkt.id) continue;
+    fdPunktNurGut(deck, andere, frage.id, typpunkte(frage.typ), punkt.naehe, punktZiel(typpunkte(o.typ)), jetzt,
+      istUnterricht(o));
   }
 }
 
@@ -123,14 +169,71 @@ function bucheEigeneKarte(
   opt: VerbuchOptionen,
 ): void {
   const fdTage = istUnterricht(frage) ? CONFIG.fdTageFehlerUnterricht : undefined;
-  if (deck[frage.id]) {
-    /* E3: das ORIGINAL einer Punkt-Karte tritt bei „richtig“ nicht ueber die Serie aus (nur wenn der Punkt sicher ist). */
-    const hatPunkt = !!(frage.wissenspunkt ?? opt.frageZu?.(frage.id)?.wissenspunkt);
-    if (korrekt) (hatPunkt ? fdPunktOriginalRichtig : fdOnCorrect)(deck, frage.id, jetzt);
-    else fdOnWrong(deck, frage.id, jetzt, fdTage);
+  const d = deck as Deck;
+  const e = d[frage.id];
+  if (e && !fehlerKarte(e)) {
+    bucheNachpruefung(d, e, frage.id, korrekt, jetzt, fdTage, opt);
+  } else if (e) {
+    bucheFehlerKarte(d, e, frage, korrekt, jetzt, fdTage, opt);
   } else if (!korrekt && !keinFehlerDeck) {
-    fdOnWrong(deck, frage.id, jetzt, fdTage);
+    fdOnWrong(d, frage.id, jetzt, fdTage);
+    d[frage.id]!.seit = jetzt;
   }
+}
+
+/* A130 R3: Nachpruefung. Richtig, wenn faellig (oder „Kann ich schon“) -> weg; richtig VOR der Faelligkeit
+   aendert nichts (die Pruefung steht noch aus). Falsch, auch „halb gewusst“ -> wieder Fehler-Karte mit
+   NEUEM `seit` (pruefer 9.1). */
+function bucheNachpruefung(
+  d: Deck, e: Deck[string], id: string, korrekt: boolean, jetzt: number, fdTage: number | undefined, opt: VerbuchOptionen,
+): void {
+  if (korrekt) { if (opt.kannIchSchon || e.due <= jetzt) delete d[id]; }
+  else { fdOnWrong(d, id, jetzt, fdTage); d[id]!.seit = jetzt; }
+}
+
+/** Eine bestehende Fehler-Karte der Frage buchen. */
+function bucheFehlerKarte(
+  d: Deck, e: Deck[string], frage: VerbuchbareFrage, korrekt: boolean, jetzt: number, fdTage: number | undefined,
+  opt: VerbuchOptionen,
+): void {
+  /* E3: das ORIGINAL einer Punkt-Karte tritt bei „richtig“ nicht ueber die Serie aus (nur wenn der Punkt sicher ist). */
+  const hatPunkt = !!(frage.wissenspunkt ?? opt.frageZu?.(frage.id)?.wissenspunkt);
+  if (korrekt && opt.kannIchSchon) {
+    /* A130 R2 (WP V1): „Kann ich schon“ auf das Original = Austritt, ohne 7-Tage-Frist (der Lerner sagt es selbst). */
+    delete d[frage.id];
+  } else if (korrekt && hatPunkt) {
+    fdPunktOriginalRichtig(d, frage.id, jetzt);
+  } else if (korrekt) {
+    /* A130 R2: ohne Punkt tritt die Karte nach `fdStreakWeg` Treffern aus – aber erst 7 Tage nach `seit`
+       (`fdAustritt`, F12). M09 ausgenommen: die Klausurvorbereitung hat keine Wochen. */
+    const seit = merkeSeit(e, jetzt);
+    fdOnCorrect(d, frage.id, jetzt);
+    if (!d[frage.id] && !istUnterricht(frage)) { d[frage.id] = { ...e, seit }; fdAustritt(d, frage.id, jetzt); }
+  } else {
+    const seit = merkeSeit(e, jetzt);
+    fdOnWrong(d, frage.id, jetzt, fdTage);
+    d[frage.id]!.seit = seit;
+  }
+}
+
+/** A130 R3 (ZI V4, F9): erste richtige Antwort einer mc/mehrfach/mtf-Frage -> `geprueft` (einmal je Frage)
+    und eine Nachpruefung in 21 Tagen, wenn die Frage keinen Deck-Eintrag hat. Nicht bei M09, Generator,
+    „Kann ich schon“ und Wegen ohne Fehler-Deck. */
+function merkeErstenTreffer(s: Lernstand, frage: VerbuchbareFrage, jetzt: number, opt: VerbuchOptionen): void {
+  if (opt.kannIchSchon || opt.keinFehlerDeck || istUnterricht(frage) || !NACHPRUEF_TYPEN.has(frage.typ)) return;
+  const g = (s.geprueft ??= {});
+  if (Object.prototype.hasOwnProperty.call(g, frage.id)) return;
+  g[frage.id] = jetzt;
+  fdNachpruefungAnlegen(s.fehlerDeck, frage.id, jetzt);
+}
+
+/** A130 R4 (LS V2, pruefer 9.2 „D bucht themaVerlauf“): die letzten 10 Antworten je Thema, 1 = richtig. */
+function bucheThemaVerlauf(s: Lernstand, frage: VerbuchbareFrage, korrekt: boolean): void {
+  if (!frage.thema || frage.typ === "generator") return;
+  const v = (s.themaVerlauf ??= {});
+  const liste = (v[themaKey(frage.modul, frage.thema)] ??= []);
+  liste.push(korrekt ? 1 : 0);
+  while (liste.length > THEMA_VERLAUF_LAENGE) liste.shift();
 }
 
 /** Bucht eine beantwortete Frage und liefert den NEUEN Stand.
@@ -163,7 +266,11 @@ export function verbuche(
   const tage = s.dailyCounts;
   tage[tag] = (tage[tag] || 0) + 1;
 
+  /* A130: `geprueft` VOR dem Deck lesen – eine Frage, die gerade erst ins Deck kam (falsch), bekommt keine. */
+  const ersterTreffer = korrekt && !s.fehlerDeck[frage.id];
   bucheDeck(s.fehlerDeck, frage, korrekt, jetzt, opt.keinFehlerDeck, opt);
+  if (ersterTreffer) merkeErstenTreffer(s, frage, jetzt, opt);
+  bucheThemaVerlauf(s, frage, korrekt);
 
   /* --- adaptive Stufe JE THEMA ---
      Nur im Automatik-Modus; "manuell" bleibt Uebersteuerung durch den Lerner.

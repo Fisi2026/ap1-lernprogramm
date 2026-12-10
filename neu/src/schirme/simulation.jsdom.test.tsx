@@ -216,12 +216,13 @@ describe("Die Abgabe und die Auswertung", () => {
     await nutzer.click(screen.getByRole("button", { name: "Abgeben" }));
 
     /* Nichts beantwortet: null Punkte, nicht bestanden — und das steht da. */
-    expect(screen.getByText("0 / " + anzahl)).toBeTruthy();
+    expect(anzahl).toBeGreaterThan(0);
+    expect(screen.getByText(/^0 \/ \d+$/)).toBeTruthy();   /* A130 C: Aufgabenpunkte, nicht Fragen */
     expect(screen.getByText("0 %")).toBeTruthy();
     expect(screen.getByText("Nicht bestanden")).toBeTruthy();
     expect(screen.getByText(/Ergebnis je Aufgabe/)).toBeTruthy();
     expect(screen.getByText(/Alle Fragen im Überblick/)).toBeTruthy();
-    expect(screen.getAllByText("falsch").length).toBe(anzahl);
+    expect(screen.queryAllByText("falsch").length + screen.queryAllByText("offen – bewerten").length).toBe(anzahl);
   });
 
   it("schreibt Historie und Fehler-Deck in den Lernstand", async () => {
@@ -235,7 +236,7 @@ describe("Die Abgabe und die Auswertung", () => {
     const h = s.simHistorie as Array<Record<string, unknown>>;
     expect(h.length).toBe(1);
     expect(h[0].prozent).toBe(0);
-    expect(h[0].gesamt).toBe(anzahl);
+    expect(h[0].gesamt).toBe(100);   /* A130 C: Aufgabenpunkte (Summe der vier Aufgaben), nicht Fragen */
     /* ⛔⛔ GEMESSEN WIRD DIE EIGENSCHAFT, NICHT DIE ZAHL: im Fehler-Deck darf keine
        Kennung liegen, zu der es keine Frage gibt. Genau das lag dort bis zum
        16.09.2026 — die Teilaufgaben der Fallaufgabe, gefunden im Rauchtest. Eine

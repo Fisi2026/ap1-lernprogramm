@@ -39,7 +39,16 @@ export function zahlAusText(s: unknown): number {
   t = t.replace(/[€$]|EUR|eur/g, "");
   if (t.indexOf(",") >= 0) t = t.replace(/\./g, "").replace(",", ".");   /* Komma = Dezimaltrenner */
   else if ((t.match(/\./g) ?? []).length > 1) t = t.replace(/\./g, "");  /* nur Tausenderpunkte */
+  else if (/^-?0\.\d+$/.test(t)) { /* A130 FT V8: „0.500" mit führender 0 ist 0,5 – kein Tausenderpunkt */ }
   else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");    /* 3.000 = dreitausend */
   const v = parseFloat(t);
   return isFinite(v) ? v : NaN;
+}
+
+/* A130 FT V8 (09.12.2026): Zahl mit Blick auf den Sollwert. Endet die Eingabe auf „%" und ist der Sollwert
+   kleiner als 1 (ein Anteil wie 0,25), gilt „25 %" als 0,25. Ist der Sollwert >= 1, bleibt „25 %" = 25. */
+export function zahlFuerSoll(s: unknown, soll: number): number {
+  const m = typeof s === "string" ? /^\s*(-?[0-9.,\s ]+?)\s*%\s*$/.exec(s) : null;
+  if (m && Math.abs(soll) < 1) return zahlAusText(m[1]) / 100;
+  return zahlAusText(s);
 }

@@ -14,8 +14,8 @@
 # 0. MODELL & AGENTEN – REGELN IM SKILL, HIER NUR DIE PROJEKTBELEGE (entdoppelt 26.11.2026, BUILD_LOG 298)
 # ══════════════════════════════════════════════════════════════════════════════════════════════
 # ►► DIE REGELN (wann ein Agent, welcher Agent/welches Modell, Vorrang, Effort, Preise, Auftrag, Rechte, Pruefung)
-#   stehen an EINER Stelle: Skill `fisi:agenten-orchestrierung` (Quelle `tools/plugin/fisi/skills/agenten-orchestrierung/
-#   SKILL.md`). Feste Projekt-Agenten: `.claude/agents/{recherche,Explore,entwurf,pruefer}.md`. Hier nur datierte Belege.
+#   stehen an EINER Stelle: `tools/plugin/fisi/skills/fisi-lernapp/agenten.md` (Nachschlagedatei des Skills
+#   `fisi:fisi-lernapp`; bis fisi 1.3.33 eigener Skill `fisi:agenten-orchestrierung`). Feste Projekt-Agenten: `.claude/agents/{recherche,Explore,entwurf,pruefer}.md`. Hier nur datierte Belege.
 # - 08.10.: EIN Haiku-Agent mit 2 Werkzeugaufrufen = 83 534 Tokens Grundlast; der Haiku-Agent (general-purpose) hatte
 #   `Training_Shell__run` und `device_bash`, also Schreib- und Git-Zugriff auf den PC (Grund fuer feste Agenten mit `tools`).
 # - 14.10.: Sonnet-Agent fuer 108 Stellen ≈ 130 000 Tokens; Doku: Agenten duerfen seit v2.1.219 selbst Agenten starten (Tiefe 3).
@@ -96,7 +96,7 @@
 # ══════════════════════════════════════════════════════════════════════════════════════════════
 # 1. **Neuer Chat pro Task-Block.** Frischstart mit START_PROMPT.md ist billiger als ein langer Chat,
 #    der den ganzen Verlauf mitschleppt.
-# 2. **Modellwahl je Agent: NUR Skill `fisi:agenten-orchestrierung`** (Agenten, Umfang, Rechte, Auftrag; Belege Abschnitt 0).
+# 2. **Modellwahl je Agent: NUR `tools/plugin/fisi/skills/fisi-lernapp/agenten.md`** (Agenten, Umfang, Rechte, Auftrag; Belege Abschnitt 0).
 # 3. **Entscheidungsfragen bündeln:** alle Vorab-Fragen eines Blocks in EINE AskUserQuestion-Runde.
 # 4. **Agenten-Selbstvalidierung:** Agent bekommt ein Prüfskript mit und muss es grün liefern.
 # 5. **grep statt Read** zum Lokalisieren (Anker in `ARCHITECTURE.md`); Read nur für den exakten

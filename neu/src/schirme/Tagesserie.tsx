@@ -12,6 +12,7 @@ import type { Dispatch, SetStateAction } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { frageMitId } from "@/daten/laden";
+import { bucheMitPunkt } from "./bucheMitPunkt";
 import type { StandHaken } from "@/huelle/useLernstand";
 import { markiereSerieErledigt, serieHeuteErledigt } from "@/kern/tagesserie";
 import { Karteikarte } from "./Karteikarte";
@@ -59,7 +60,7 @@ export function Tagesserie({
     <div className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)_auto] gap-3 px-6 pt-4 pb-6">
       <SerieKopf gebietName={gebietName} heuteSchon={heuteSchon} />
       <Karteikarte key={`${id}-${lauf.pos}`} frage={frageMitId(id!)!} /* die Serie zieht nur aus FRAGEN */ nummer={lauf.pos + 1}
-                   buche={lernstand.buche} merk={lernstand} abruf={lernstand.stand.abrufAn} ueberspringen={weiter}
+                   buche={bucheMitPunkt(lernstand.buche)} merk={lernstand} abruf={lernstand.stand.abrufAn} ueberspringen={weiter}
                    /* Einmal je Karte: die Sperre dafür sitzt in der Karteikarte (`gebucht`).
                       Eine zweite hier war unerreichbar — die Sabotage blieb grün. */
                    aufErgebnis={(_f, korrekt) => setzeLauf((l) => (l

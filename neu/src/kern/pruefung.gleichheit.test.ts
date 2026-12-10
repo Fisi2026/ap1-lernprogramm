@@ -7,6 +7,13 @@
       deshalb je Seite gleich geseedet und danach verglichen.
    ⛔ Mutation zaehlt mit: der Bauer ist REIN, Pool, Faelle und Gedaechtnis bleiben unberuehrt.
    ⛔ Exportmenge fest (LEHREN B151); Node laedt die Datei nativ (E49).
+   ⛔⛔ A130 TEIL C (09.12.2026) – ZWEI BEWUSSTE ABWEICHUNGEN von `referenz/logik.js`, hier nachgezogen:
+      1. `simBewertbar` laesst zusaetzlich rechenassistent, kalkulation, konsole, freitext, erklaeren zu (FT V2/V4,
+         `tabellen/simtypen.ts`). Gleichheit bleibt dort gemessen, wo beide Seiten dieselbe Frage kennen: Bestand
+         und Faelle werden dafuer auf das reduziert, was `L.simBewertbar` kennt (`nurAlt`, `FAELLE_ALT`); die
+         neuen Typen prueft `simulation.test.ts`.
+      2. `simErgebnis` rechnet Aufgabenpunkte aus Teilpunkten statt „Fragen ganz oder gar nicht“ (F5, FT B2): kein
+         Vergleich mit L mehr, sondern gegen eine unabhaengige Rechnung (Test unten); die Note (`note`) bleibt gleich L.
    ============================================================================ */
 import { describe, it, expect, vi, afterEach } from "vitest";
 import path from "node:path";
@@ -18,6 +25,7 @@ import { FRAGEN } from "@/daten/laden";
 import { FAELLE } from "@/daten/faelle";
 import * as pruefung from "./pruefung.ts";
 import { imTeil } from "./wichtigkeit.ts";
+import { SIM_ZUSATZ } from "./tabellen/simtypen.ts";
 /* ⛔ ABWEICHUNG (Teilfilter-Audit 07.12.2026): `baueAP1Pruefung` nimmt nur Fragen im Teil AP1 (`imTeil`);
    die alte App nimmt alle. Verglichen wird deshalb: neu auf dem ganzen Pool = alt auf dem AP1-Pool. */
 const nurAP1 = <T,>(p: T[]): T[] => p.filter((f) => imTeil(f as Parameters<typeof imTeil>[0], "ap1"));
@@ -31,7 +39,16 @@ const QUELLEN: Array<[string, Lx]> = [
   ["referenz/logik.js", req(altQuelle(WURZEL, "logik.js")) as Lx],
 ];
 const NAMEN = ["wuerfelPunkte", "note", "metaFuer", "aufgabeVon", "simBewertbar", "fallFuerSim", "istFallTeil",
-  "baueAP1Pruefung", "simErgebnis"];
+  "baueAP1Pruefung", "simErgebnis", "aufgabenPunkte"];
+/* Nur noch die Namen, die es in `L` gibt (aufgabenPunkte ist neu in A130 Teil C). */
+const NAMEN_IN_L = NAMEN.filter((n) => n !== "aufgabenPunkte");
+
+/* A130 C: was `L` als simBewertbar kennt – darauf wird verglichen (siehe Kopf, Abweichung 1). */
+const LS = QUELLEN[0]![1];
+const nurAlt = <T,>(p: T[]): T[] => p.filter((f) => LS.simBewertbar!(f) === true);
+const FAELLE_ALT = (FAELLE as unknown as Array<Record<string, unknown>>).map((fall) =>
+  Object.assign({}, fall, { teilaufgaben: (fall.teilaufgaben as Q[]).filter((q) => LS.simBewertbar!(q) === true) }));
+const wirkTypVon = (f: Q): string => String(f.typ === "bild" ? (f.unterTyp || "mc") : f.typ);
 
 function seed(s: number): () => number {
   let a = s >>> 0;
@@ -75,7 +92,7 @@ it("die Exportmenge ist genau die gepruefte Liste", () => {
 
 describe.each(QUELLEN)("gleich %s", (_name, L) => {
   it("jede Funktion hat ihr Gegenstueck in L", () => {
-    for (const n of NAMEN) expect(typeof L[n], n).toBe("function");
+    for (const n of NAMEN_IN_L) expect(typeof L[n], n).toBe("function");
   });
 
   it("wuerfelPunkte: 2000 Vorgaben, auch unerfuellbare – gleiche Werte, gleicher Zufallsverbrauch", () => {
@@ -99,7 +116,7 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
       const id = String(f.id);
       expect(K.metaFuer!(f), id).toEqual(L.metaFuer!(f));
       expect(K.aufgabeVon!(f), id).toBe(L.aufgabeVon!(f));
-      expect(K.simBewertbar!(f), id).toBe(L.simBewertbar!(f));
+      expect(K.simBewertbar!(f), id).toBe(L.simBewertbar!(f) || SIM_ZUSATZ.includes(wirkTypVon(f)));
       expect(K.istFallTeil!(f), id).toBe(L.istFallTeil!(f));
     }
     for (const x of [null, undefined]) {
@@ -112,10 +129,10 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
   });
 
   it("fallFuerSim: 600 Samen × Gedaechtnis, dazu leere, kaputte und untaugliche Faelle", () => {
-    const faelle = FAELLE as unknown as Q[];
+    const faelle = FAELLE_ALT as unknown as Q[];
     const kaputt: unknown[] = [
       [], null, "x", [{ titel: "ohne id und Teile" }],
-      [{ id: "nurFrei", teilaufgaben: [{ typ: "freitext", frage: "?" }] }],        // nichts simBewertbar -> null
+      [{ id: "nurFrei", teilaufgaben: [{ typ: "hotspot", frage: "?" }] }],         // nichts simBewertbar -> null
       [{ modul: "M03", thema: "T", titel: "t", szenario: "s", teilaufgaben: [{ typ: "mc", frage: "?" }, { typ: "mc", schwierigkeit: 1 }] }],
     ];
     for (let s = 1; s <= 600; s++) {
@@ -130,14 +147,14 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
   });
 
   it("baueAP1Pruefung: 400 Laeufe – Anzahl, Punkte, Gedaechtnis ueber Laeufe, Faelle; rein", () => {
-    const pool = FRAGEN as unknown as Q[];
+    const pool = nurAlt(FRAGEN as unknown as Q[]);
     const vorher = JSON.stringify([pool.length, FAELLE]);
     let gedK: string[] = [], gedL: string[] = [];
     let resets = 0;
     for (let s = 1; s <= 400; s++) {
       const anzahl = [undefined, 0, 10, 40, 80][s % 5];
       const punkte = s % 4 === 0 ? undefined : s % 4 === 1 ? [25, 25, 26] : (K.wuerfelPunkte!(4, 20, 30, 100, seed(s)) as number[]);
-      const faelle = s % 6 === 0 ? [] : FAELLE;
+      const faelle = s % 6 === 0 ? [] : FAELLE_ALT;
       const teil = s % 9 === 0 ? pool.filter((f) => f.modul === "M03" || f.modul === "M04") : pool;
       const opt = (ged: string[], r: () => number) => ({ pool: teil, faelle, benutzt: ged, anzahl, punkte, rng: r });
       const k = mitZufall(s, (r) => K.baueAP1Pruefung!(opt(gedK, r))) as [{ benutzt: string[] }, number, number];
@@ -155,7 +172,7 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
      Gefunden per Sabotage (26.09.): M09-Ausschluss, Instanziierung, die 70-%-Grenze und die Mindestzahl 3 im
      Fall-Block blieben mit dem Bestand allein gruen. */
   it("gebaute Pruefungen fuer die Wege, die der Bestand nicht nimmt", () => {
-    const pool = FRAGEN as unknown as Q[];
+    const pool = nurAlt(FRAGEN as unknown as Q[]);
     const sim = pool.filter((f) => K.simBewertbar!(f));
     expect(sim.filter((f) => f.variablen || f.varianten).length, "Bestand: sim-bewertbar UND veraenderlich").toBe(0);
     expect(pool.filter((f) => f.modul === "M09").length, "Bestand: M09").toBe(0);
@@ -170,7 +187,7 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
     // 70-%-Grenze: Schritte von ~80 laufen sicher durch das Fenster 0,7..0,8 des Bestands
     let gK: string[] = [], gL: string[] = [], resets = 0;
     for (let s = 1; s <= 40; s++) {
-      const opt = (ged: string[], r: () => number) => ({ pool, faelle: FAELLE, benutzt: ged, anzahl: 80, rng: r });
+      const opt = (ged: string[], r: () => number) => ({ pool, faelle: FAELLE_ALT, benutzt: ged, anzahl: 80, rng: r });
       const k = mitZufall(s, (r) => K.baueAP1Pruefung!(opt(gK, r))) as [{ benutzt: string[] }];
       const l = mitZufall(s, (r) => L.baueAP1Pruefung!({ ...opt(gL, r), pool: nurAP1(pool) })) as [{ benutzt: string[] }];
       expect(k, "Kette s=" + s).toEqual(l);
@@ -180,16 +197,29 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
     expect(resets).toBeGreaterThan(0);
   });
 
-  it("simErgebnis: 500 zufaellige Auswertungen, leer, kurze und nicht-boolsche korrekt-Listen", () => {
+  /* A130 C (F5, FT B2): EINE Punktzahl aus Aufgabenpunkten. Gegen eine unabhaengige Rechnung gemessen, nicht gegen L. */
+  it("simErgebnis: 500 zufaellige Teilpunkt-Listen gegen die unabhaengige Aufgabenpunkt-Rechnung; Note gleich L.note", () => {
     const pool = FRAGEN as unknown as Q[];
     for (let s = 1; s <= 500; s++) {
       const r = seed(s);
-      const fr = pool.slice(s, s + (s % 60));
-      const ko = fr.map(() => [true, false, 1, 0, "", "ja", null][Math.floor(r() * 7)]);
-      if (s % 10 === 0) ko.length = Math.floor(ko.length / 2);
-      expect(K.simErgebnis!(fr, ko), "s=" + s).toEqual(L.simErgebnis!(fr, ko));
+      const fr = pool.slice(s, s + 1 + (s % 60));
+      const teil = fr.map(() => [1, 0, 0.5, 0.25, 1, 0][Math.floor(r() * 6)]!);
+      const punkte = K.wuerfelPunkte!(4, 20, 30, 100, seed(s)) as number[];
+      const erg = K.simErgebnis!(fr, teil, punkte) as { punkte: number; gesamt: number; prozent: number; note: unknown };
+      let soll = 0, max = 0;
+      for (let a = 0; a < 4; a++) {
+        const in_a = fr.map((f, i) => (K.aufgabeVon!(f) === a ? i : -1)).filter((i) => i >= 0);
+        if (!in_a.length) continue;
+        const summe = in_a.reduce((x, i) => x + teil[i]!, 0);
+        soll += Math.round(punkte[a]! * summe / in_a.length * 10) / 10;
+        max += punkte[a]!;
+      }
+      expect(erg.gesamt, "gesamt s=" + s).toBe(max);
+      expect(erg.punkte, "punkte s=" + s).toBeCloseTo(soll, 6);
+      expect(erg.prozent, "prozent s=" + s).toBe(Math.round(erg.punkte / max * 1000) / 10);
+      expect(erg.note, "note s=" + s).toEqual(L.note!(erg.prozent));
     }
-    expect(K.simErgebnis!([], [])).toEqual(L.simErgebnis!([], []));
+    expect(K.simErgebnis!([], [], [25, 25, 25, 25])).toEqual({ punkte: 0, gesamt: 0, prozent: 0, note: L.note!(0), proModul: {} });
   });
 });
 

@@ -24,32 +24,90 @@ type Gesehen = Record<string, unknown>;
    sperrfrist: Anzahl Fragen, in denen eine gerade gesehene Frage
                nach dem Neumischen nicht wiederkommen darf (Default 10)
    gewichtFn:  optional, id -> Gewicht > 0; dann gewichtete Ziehung (A3)
-   Rückgabe: {id, deckReset:boolean, seen} (seen ggf. zurückgesetzt)      */
+   Rückgabe: {id, deckReset:boolean, seen} (seen ggf. zurückgesetzt)
+
+   ⚠️ A130 Teil F (09.12.2026, R5 „Umlauf“, PLAN_BEWERTUNG Abschnitt 3; bewusst NICHT mehr gleich logik.js,
+      `lernen.gleichheit.test.ts` sagt, wo genau):
+   1. ZI V2 – das Gewicht wirkt auf die HAEUFIGKEIT, nicht nur auf die Reihenfolge (Befund ZI B3): Eine Frage UEBER dem
+      Mittelgewicht der Kandidaten (relatives Gewicht r > 1) hat eine eigene Sperre von round(umlaufFenster / r) Zuegen;
+      ist die abgelaufen, darf sie schon in DERSELBEN Runde wiederkommen – mit dem Gewicht w·(r − 1), also nur mit ihrem
+      Ueberschuss. Fragen bis zum Mittelgewicht kommen wie bisher einmal je Runde; so bleibt die Abdeckung erhalten.
+      Gemessen wird die Sperre an `lastShown` (50 Eintraege) – laenger kann sie darum nicht sein (`umlaufFenster` 49).
+   2. ZI V6 – direkte Wiederholung ist IMMER verboten, sobald es eine zweite Kandidatin gibt, und die Sperrfrist nach dem
+      Neumischen ist hoechstens Kandidaten − 1 (Befund ZI B7: vorher fiel bei kleinem Pool alles frei, M07-052 kam zweimal
+      hintereinander).
+   Ohne `gewichtFn` und ohne Neumischen zieht deckPick genau wie logik.js (gleiche Karte, gleicher Zufall).      */
+/* A130 R5 (ZI V2): die gesehenen Kandidaten UEBER dem Mittelgewicht, deren eigene Sperre round(umlaufFenster / r)
+   abgelaufen ist – mit ihrem Zusatzgewicht w·(r − 1). Abstand gemessen an `lastShown`; fehlt eine Frage dort und ist der
+   Verlauf kuerzer als die Sperre, ist der Abstand nicht messbar -> gesperrt. */
+function wiederkehr(
+  candidates: readonly string[], gesehen: Gesehen, zuletzt: readonly string[], gewicht: (id: string) => number,
+): Map<string, number> {
+  const zusatz = new Map<string, number>();
+  const n = candidates.length;
+  const gw = candidates.map(gewicht);
+  const mittel = gw.reduce((a, b) => a + b, 0) / n;
+  if (!(mittel > 0)) return zusatz;
+  const abstand = new Map<string, number>();       // 1 = gerade eben gezeigt
+  zuletzt.forEach((id, i) => { abstand.set(id, zuletzt.length - i); });
+  candidates.forEach((id, i) => {
+    const w = gw[i] ?? 0;
+    const r = w / mittel;
+    if (!gesehen[id] || r <= 1) return;
+    const sperre = Math.min(n - 1, Math.max(1, Math.round(CONFIG.umlaufFenster / r)));
+    const ab = abstand.get(id) ?? (zuletzt.length < sperre ? 0 : Infinity);
+    if (ab > sperre) zusatz.set(id, w * (r - 1));
+  });
+  return zusatz;
+}
+
+/* ZI V6: die zuletzt gezeigte Frage nie direkt wieder, solange es eine andere gibt */
+function ohneDirekt(ids: string[], letzte: string | undefined, n: number): string[] {
+  if (letzte === undefined || n < 2) return ids;
+  const rest = ids.filter((id) => id !== letzte);
+  return rest.length ? rest : ids;
+}
+
+/* deckPick, Teil 1 (ohne Zufall): die ziehbaren Ungesehenen – bei erschoepftem Deck nach dem Neumischen. */
+function ungesehenFrei(
+  candidates: readonly string[], gesehen: Gesehen, zuletzt: readonly string[], frist: number,
+): { unseen: string[]; deckReset: boolean; gesehen: Gesehen } {
+  const n = candidates.length;
+  const letzte = zuletzt.length ? zuletzt[zuletzt.length - 1] : undefined;
+  let unseen = candidates.filter((id) => !gesehen[id]);
+  /* ZI V6: ist die einzige ungesehene die gerade gezeigte (z. B. eben ueber das Fehler-Deck gekommen, das `seen` nicht
+     setzt), gilt die Runde als durch – sonst kaeme sie direkt wieder. */
+  if (n >= 2 && unseen.length === 1 && unseen[0] === letzte) unseen = [];
+  if (unseen.length === 0) {                 // Deck erschöpft -> neu mischen
+    const sperre: Record<string, boolean> = {};
+    /* ZI V6: Sperrfrist hoechstens Kandidaten − 1 – sonst faellt bei kleinem Pool alles frei */
+    zuletzt.slice(-Math.min(frist, n - 1)).forEach((id) => { sperre[id] = true; });
+    unseen = candidates.filter((id) => !sperre[id]);
+    if (unseen.length === 0) unseen = ohneDirekt(candidates.slice(), letzte, n); // Pool kleiner als Sperrfrist
+    return { unseen, deckReset: true, gesehen: {} };
+  }
+  // Auch innerhalb der Runde direkte Wiederholung der letzten Fragen vermeiden, wenn möglich
+  const sperre2: Record<string, boolean> = {};
+  zuletzt.slice(-Math.min(frist, Math.max(0, unseen.length - 1))).forEach((id) => { sperre2[id] = true; });
+  const frei = unseen.filter((id) => !sperre2[id]);
+  if (frei.length > 0) unseen = frei;
+  return { unseen: ohneDirekt(unseen, letzte, n), deckReset: false, gesehen };
+}
+
 export function deckPick(
   candidates: readonly string[] | null | undefined, seen?: Gesehen | null, lastShown?: readonly string[] | null,
   sperrfrist?: number | null, rng?: Zufall, gewichtFn?: ((id: string) => unknown) | null,
 ): { id: string | null | undefined; deckReset: boolean; seen: Gesehen } {
-  const frist = sperrfrist ?? CONFIG.sperrfrist;
-  let gesehen: Gesehen = seen ?? {};
   const zuletzt = lastShown ?? [];
-  if (!candidates || candidates.length === 0) return { id: null, deckReset: false, seen: gesehen };
-  let unseen = candidates.filter((id) => !gesehen[id]);
-  let deckReset = false;
-  if (unseen.length === 0) {                 // Deck erschöpft -> neu mischen
-    deckReset = true;
-    gesehen = {};
-    const sperre: Record<string, boolean> = {};
-    zuletzt.slice(-frist).forEach((id) => { sperre[id] = true; });
-    unseen = candidates.filter((id) => !sperre[id]);
-    if (unseen.length === 0) unseen = candidates.slice(); // Pool kleiner als Sperrfrist
-  } else {
-    // Auch innerhalb der Runde direkte Wiederholung der letzten Fragen vermeiden, wenn möglich
-    const sperre2: Record<string, boolean> = {};
-    zuletzt.slice(-Math.min(frist, Math.max(0, unseen.length - 1))).forEach((id) => { sperre2[id] = true; });
-    const frei = unseen.filter((id) => !sperre2[id]);
-    if (frei.length > 0) unseen = frei;
-  }
-  const id = gewichtFn ? pickGewichtet(unseen, gewichtFn, rng) : pick(unseen, rng);
+  if (!candidates || candidates.length === 0) return { id: null, deckReset: false, seen: seen ?? {} };
+  const { unseen, deckReset, gesehen } = ungesehenFrei(candidates, seen ?? {}, zuletzt, sperrfrist ?? CONFIG.sperrfrist);
+  const gewicht = (id: string): number => Math.max(0, Number(gewichtFn ? gewichtFn(id) : 1) || 0);
+  /* ZI V2: Wiederkehr in der Runde – nur mit Gewicht, nur ueber dem Mittel, nur nach Ablauf der eigenen Sperre */
+  const zusatz = gewichtFn && !deckReset ? wiederkehr(candidates, gesehen, zuletzt, gewicht) : new Map<string, number>();
+  const wieder = [...zusatz.keys()];
+  const id = !gewichtFn ? pick(unseen, rng)
+    : wieder.length === 0 ? pickGewichtet(unseen, gewichtFn, rng)
+      : pickGewichtet([...unseen, ...wieder], (x) => zusatz.get(x) ?? gewicht(x), rng);
   return { id, deckReset, seen: gesehen };
 }
 

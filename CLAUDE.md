@@ -10,6 +10,8 @@ ausgeliefert als `v2/` über Cloudflare; der Fragenpool liegt in `pool/`.
 
 ## Start jeder Sitzung
 1. Skill `fisi:fisi-lernapp` laden (auch bei „weiter“) – er regelt Verbindung, Konto und Ablauf.
+   **Ausnahme (Nutzer-Entscheid 09.12.2026, `regeln/git.md`):** eine Worktree-Unter-Sitzung mit Brief der Leitung lädt den Skill
+   und `start.sh --neuer-chat` (Schritt 2) nicht; sie liest, was der Brief nennt, dazu `git status` und `git log --oneline -3`.
 2. `bash tools/start.sh --neuer-chat <gmail|web.de>` – misst Baum, Log, Remote, CI, Plugin; zeigt den nächsten Griff.
 3. Nur lesen, was der nächste Griff braucht: Werkzeug/Neubau → `EINSTIEG.md`; sonst `START_PROMPT.md` (Kern).
 
@@ -27,7 +29,7 @@ Beim Arbeiten an passenden Pfaden erinnern die pfadbezogenen Regeln in `.claude/
 
 ## Agenten
 Feste Projekt-Agenten in `.claude/agents/` (Modell und Werkzeuge stehen dort): `recherche` (Haiku), `pruefer` (Opus),
-`entwurf` (Sonnet, nur Kopien), `Explore` (Haiku). Regeln: Skill `fisi:agenten-orchestrierung` (einzige Stelle); Belege `TASKLIST.md` Abschnitt 0.
+`entwurf` (Sonnet, nur Kopien), `Explore` (Haiku). Regeln: `tools/plugin/fisi/skills/fisi-lernapp/agenten.md` (einzige Stelle; Nachschlagedatei des Skills `fisi:fisi-lernapp`); Belege `TASKLIST.md` Abschnitt 0.
 
 ## Arbeitsweise
 - Keine Aussage und keine Empfehlung ohne Messung (Befehl oder Datei nennen); Ungemessenes heißt „angenommen“.

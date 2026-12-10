@@ -23,8 +23,8 @@ main
   heading "Üben" [Ebene 2]
   spinbutton "Fragen pro Tag"
   radiogroup "Prüfungsteil"
-    radio "Beide" [checked=true]
-    radio "Nur AP1" [checked=false]
+    radio "Beide" [checked=false]
+    radio "Nur AP1" [checked=true]
     radio "Nur AP2" [checked=false]
   switch "Prüfungsnah gewichten" [checked=true]
   switch "Abruf-Übung" [checked=true]

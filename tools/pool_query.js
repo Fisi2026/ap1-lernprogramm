@@ -65,7 +65,7 @@
                             ⚠️ EINGEFÜHRT 27.08.2026, weil an EINEM Tag fünfmal derselbe Fehler
                             auftrat: eine Prüfung meldet grün über ein Gebiet, das sie nicht
                             betritt. Anlass und Grenzen: inhaltstraeger.json.
-     laengen [modul]        Längenbefund aller mc-Fragen: Tell-Treffer (richtige = längste) UND
+     laengen [modul]        Längenbefund aller mc-Fragen: Tell-Treffer (richtige = längste), Rang-Verteilung je Modul UND
                             überlange Distraktoren (> max_faktor). Grenzwerte und Bestandsent-
                             scheide kommen aus laengen_ausnahmen.json – dieselbe Quelle wie
                             tests/test_didaktik.js und tools/apply_batch.py.
@@ -306,6 +306,7 @@ if (cmd === "themen") {
   const nurModul = a1 || null;
   let gesamt = 0;
   const tells = /** @type {any[]} */ ([]), ueber = /** @type {any[]} */ ([]);
+  const rangM = /** @type {Record<string, {n:number, r:number[]}>} */ ({});
   B.forEach(f => {
     if (f.typ !== "mc") return;
     if (nurModul && f.modul !== nurModul) return;
@@ -314,6 +315,9 @@ if (cmd === "themen") {
     const len = opt.map(o => String(o).length), max = Math.max(...len);
     if (max < MINL) return;                       // Kurzoptionen-Ausnahme, wie im Waechter
     gesamt++;
+    const rang = 1 + len.filter(/** @param {number} l */ l => l > len[i]).length;   // 1 = laengste, Gleichstand = besserer Rang
+    const rm = rangM[f.modul] || (rangM[f.modul] = { n: 0, r: [0, 0, 0, 0] });
+    rm.n++; rm.r[Math.min(rang, 4) - 1]++;
     if (len[i] === max) tells.push(f.id);         // Gleichstand zaehlt
     else if (!AUSN[f.id] && max > len[i] * MAXF)
       ueber.push({ id: f.id, fak: max / len[i], r: len[i], d: max });
@@ -332,6 +336,16 @@ if (cmd === "themen") {
                          "   richtig=" + u.r + " laengster=" + u.d +
                          "   Zielfenster " + (u.r + 1) + ".." + Math.floor(u.r * MAXF)));
   if (!ueber.length) out("   keine");
+  /* 3) RANG-VERTEILUNG (A130 Teil I, 09.12.2026): Laengenrang der richtigen Option je Modul, Ziel ~25 % je Rang 2-4.
+     Ratsche je Modul: laengen_ausnahmen.json "rang2_max_prozent" (Waechter 5b in tests/test_didaktik.js). */
+  const RM2 = KONF.rang2_max_prozent || {};
+  out("");
+  out("3) RANG der richtigen Option nach Laenge (1 = laengste): Anzahl 1/2/3/4, Anteil Rang 2, Ratsche");
+  Object.keys(rangM).sort().forEach(m => {
+    const e = rangM[m], p2 = 100 * e.r[1] / e.n;
+    out("   " + m + "  n=" + String(e.n).padStart(3) + "  " + e.r.join("/") + "  Rang2 " + p2.toFixed(1) + " %  Ratsche " +
+        (RM2[m] === undefined ? "FEHLT" : RM2[m] + " %") + (RM2[m] !== undefined && p2 > RM2[m] ? "  ROT" : ""));
+  });
 } else if (cmd === "firmen") {
   /* firmen [modul] – EINGEFUEHRT 25.08.2026.
      Der Nutzer hat am 27.07. entschieden: „Umlaute werden auch in Firmen-Eigennamen korrigiert."

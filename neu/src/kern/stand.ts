@@ -30,11 +30,15 @@ export const DEFEKT_SCHLUESSEL = "fisi_ap1_stand_defekt";
 export const ALT_SCHLUESSEL = "ap1v2_state";
 
 /** Die Fassung des Schemas. Jede Erhoehung braucht einen Schritt in MIGRATIONEN. */
-export const STAND_VERSION = 3;
+export const STAND_VERSION = 4;
 
 const VORGABE = {
   tagesziel: 20,
   simAnzahl: 40,
+  /** A130 F4 (E096, 09.12.2026): AP1-Termin, vom Nutzer bestaetigt. Format wie `<input type=date>`. */
+  pruefungsdatum: "2027-02-24",
+  /** A130 F3 (E096): Vorgabe fuer ALLE Staende, auch bestehende mit „beide“ (Schritt 3 -> 4). */
+  uebenAP: "ap1",
 } as const;
 
 /** Ein Zaehler je Modul, Feinthema (`T:<modul>:<thema>`) oder Generator (`GEN:<art>`). */
@@ -42,7 +46,15 @@ interface StatEintrag { richtig: number; gesamt: number }
 /** Ein Eintrag im Fehler-Deck: Treffer in Folge und naechste Faelligkeit (ms).
     E3 (08.12.2026): `gut` = Gutschrift des Wissenspunkts, `gez` = schon gutgeschriebene Frage-IDs.
     Beide optional, keine neue STAND_VERSION: fehlen heisst 0 bzw. leer (gleich in `kern/lernen.ts`). */
-interface DeckEintrag { streak: number; due: number; gut?: number; gez?: string[] }
+interface DeckEintrag {
+  streak: number; due: number; gut?: number; gez?: string[];
+  /** A130 R3/R4: Kartentyp. Fehlt = "fehler" (alle Karten vor Fassung 4). "pruefung" = Nachpruefung,
+      laeuft ueber den eigenen Platz, nicht ueber den Fehler-Platz. Optional, keine Migration. */
+  art?: "fehler" | "pruefung";
+  /** A130 R4/F7/F12: Zeitpunkt (ms) des ERSTEN Eintrags – Grundlage des 7-Tage-Abstands. Fehlt = unbekannt,
+      zaehlt ab der Umstellung. Optional, keine Migration. */
+  seit?: number;
+}
 /** Ein Durchgang der Pruefungssimulation. Geschrieben wird er vollstaendig (`verbucheSimulation`:
     datum, prozent, note, punkte, gesamt, zeitSek); GERECHNET wird nur mit `prozent` – der Rest wird
     nur angezeigt und bleibt deshalb ungeprueft (`unknown`), statt einen Durchgang wegen einer
@@ -71,6 +83,14 @@ export interface Lernstand {
   simHistorie: SimEintrag[];
   themaLevel: Record<string, number>;
   themaTrack: Record<string, boolean[]>;
+  /** A130 R4 (LS V2): je Thema (`<modul>|<thema>`) die letzten 10 Antworten, 1 = richtig, 0 = falsch,
+      aelteste zuerst. Anders als `themaTrack` wird die Liste nie geleert. Seit Fassung 4. */
+  themaVerlauf: Record<string, Array<0 | 1>>;
+  /** A130 R4 (ZI V4, F9): Frage-ID -> ms der ERSTEN richtigen Antwort. Einmal je Frage – Grundlage der
+      21-Tage-Nachpruefung (nur mc/mehrfach/mtf). Seit Fassung 4. */
+  geprueft: Record<string, number>;
+  /** A130 R4 (ZI V8): Generator-Art -> Treffer in Folge (`GEN:<art>` hat nur richtig/gesamt). Seit Fassung 4. */
+  genSerie: Record<string, number>;
   markiert: Record<string, unknown>;
   meldungen: Record<string, unknown>;
   /** „Kann ich schon“ (Nutzer-Wunsch 25.11.2026, kern/gekonnt.ts): Pool-Kennung -> Zeitpunkt in ms.
@@ -118,16 +138,16 @@ export function leererStand(): Lernstand {
     seenUnterricht: {},
     fehlerDeck: {}, notizen: {}, statistik: {}, dailyCounts: {},
     simHistorie: [],
-    themaLevel: {}, themaTrack: {},
+    themaLevel: {}, themaTrack: {}, themaVerlauf: {}, geprueft: {}, genSerie: {},
     markiert: {}, meldungen: {}, gekonnt: {},
     uebenZaehler: 0, level: 1,
     levelModus: "auto",
     module: [],
     tagesziel: VORGABE.tagesziel,
-    pruefungsdatum: "", theme: null,
+    pruefungsdatum: VORGABE.pruefungsdatum, theme: null,
     simAnzahl: VORGABE.simAnzahl, simUsedIds: [],
     serieDone: "", lastTyp: "",
-    inklAP2: false, uebenAP: "beide",
+    inklAP2: false, uebenAP: VORGABE.uebenAP,
     gebiete: [], themen: [],
     wirtschaftNur: false, abrufAn: true,
     simDauerMin: 90,
@@ -146,7 +166,8 @@ type Art = "objekt" | "liste" | "zahl" | "ganz" | "text" | "textOderNull" | "jan
 export const SCHEMA: Record<keyof Lernstand, Art> = {
   seen: "objekt", lastShown: "liste", antworten: "liste", seenUnterricht: "objekt",
   fehlerDeck: "objekt", notizen: "objekt", statistik: "objekt", dailyCounts: "objekt",
-  simHistorie: "liste", themaLevel: "objekt", themaTrack: "objekt", markiert: "objekt",
+  simHistorie: "liste", themaLevel: "objekt", themaTrack: "objekt", themaVerlauf: "objekt", geprueft: "objekt",
+  genSerie: "objekt", markiert: "objekt",
   meldungen: "objekt", gekonnt: "objekt", uebenZaehler: "zahl", level: "zahl",
   levelModus: "text", module: "liste", tagesziel: "zahl", pruefungsdatum: "text",
   theme: "textOderNull", simAnzahl: "zahl", simUsedIds: "liste", serieDone: "text",
@@ -204,7 +225,12 @@ export const INHALT: Partial<Record<keyof Lernstand, Inhaltsregel>> = {
   themaTrack: (v) => Array.isArray(v) && v.every((b) => typeof b === "boolean"),
   fehlerDeck: (v) => istObjekt(v) && istZahl(v.streak) && istZahl(v.due) &&
     (v.gut === undefined || istZahl(v.gut)) &&
-    (v.gez === undefined || (Array.isArray(v.gez) && v.gez.every(istText))),
+    (v.gez === undefined || (Array.isArray(v.gez) && v.gez.every(istText))) &&
+    (v.art === undefined || v.art === "fehler" || v.art === "pruefung") &&
+    (v.seit === undefined || istZahl(v.seit)),
+  themaVerlauf: (v) => Array.isArray(v) && v.every((b) => b === 0 || b === 1),
+  geprueft: istZahl,
+  genSerie: istZaehler,
   simHistorie: (v) => istObjekt(v) && istZahl(v.prozent),
   gekonnt: istZahl,
 };
@@ -236,10 +262,21 @@ export type Migration = (s: Record<string, unknown>) => Record<string, unknown>;
 /** Die Kette, Schluessel = Ausgangsfassung.
     1 -> 2 (25.11.2026): das Feld `gekonnt` („Kann ich schon“). Ohne diesen Schritt meldete `pruefe`
     bei JEDEM bisherigen Stand „Feld gekonnt fehlte“ als Reparatur und legte eine Sicherung an.
-    2 -> 3 (07.12.2026): das Feld `auswahlZeit` (E1-Timer), aus demselben Grund. */
+    2 -> 3 (07.12.2026): das Feld `auswahlZeit` (E1-Timer), aus demselben Grund.
+    3 -> 4 (A130, E096 F3/F4/F8): `themaVerlauf`, `geprueft`, `genSerie`; `uebenAP` wird fuer ALLE auf "ap1"
+    gesetzt (auch ein bewusst gewaehltes „beide“ oder „ap2“ – Nutzer-Entscheid F3); `pruefungsdatum` wird nur
+    belegt, wenn es leer ist (ein selbst gesetztes Datum bleibt). Deck-Eintraege bleiben unveraendert. */
 export const MIGRATIONEN: Record<number, Migration> = {
   1: (s) => ({ ...s, gekonnt: istObjekt(s.gekonnt) ? s.gekonnt : {} }),
   2: (s) => ({ ...s, auswahlZeit: istZahl(s.auswahlZeit) ? s.auswahlZeit : 0 }),
+  3: (s) => ({
+    ...s,
+    themaVerlauf: istObjekt(s.themaVerlauf) ? s.themaVerlauf : {},
+    geprueft: istObjekt(s.geprueft) ? s.geprueft : {},
+    genSerie: istObjekt(s.genSerie) ? s.genSerie : {},
+    uebenAP: VORGABE.uebenAP,
+    pruefungsdatum: typeof s.pruefungsdatum === "string" && s.pruefungsdatum !== "" ? s.pruefungsdatum : VORGABE.pruefungsdatum,
+  }),
 };
 
 export interface Wanderung {
@@ -375,6 +412,9 @@ export interface Ladeergebnis {
   reparaturen: string[];
   /** Ausgangsfassungen der gelaufenen Kettenschritte */
   gewandert: number[];
+  /** A130 F3: was die Wanderung am bestehenden Stand UMGESTELLT hat (Saetze fuer die einmalige Anzeige).
+      ⛔ Keine Reparatur: loest keine Sicherung aus. */
+  umgestellt: string[];
   /** true, wenn der Rohtext nach DEFEKT_SCHLUESSEL gesichert wurde */
   gesichert: boolean;
   /** ⛔ false: der verlustreiche Rohtext konnte NICHT gesichert werden (oder der
@@ -383,7 +423,16 @@ export interface Ladeergebnis {
 }
 
 function ergebnis(stand: Lernstand, befund: Ladebefund, rest: Partial<Ladeergebnis> = {}): Ladeergebnis {
-  return { stand, befund, reparaturen: [], gewandert: [], gesichert: false, schreibenErlaubt: true, ...rest };
+  return { stand, befund, reparaturen: [], gewandert: [], umgestellt: [], gesichert: false, schreibenErlaubt: true, ...rest };
+}
+
+/** Wanderung 3 (A130): was sich fuer den Lerner sichtbar umgestellt hat – aus dem Stand VOR der Wanderung. */
+function umstellHinweise(s: { uebenAP?: unknown; pruefungsdatum?: unknown }): string[] {
+  const hinweise: string[] = [];
+  const teil = s.uebenAP === "beide" ? "Beide" : s.uebenAP === "ap2" ? "Nur AP2" : null;
+  if (teil) hinweise.push(`Der Prüfungsteil steht jetzt auf „Nur AP1“ (vorher „${teil}“). Du kannst ihn in den Einstellungen wieder ändern.`);
+  if (typeof s.pruefungsdatum !== "string" || s.pruefungsdatum === "") hinweise.push("Das Prüfungsdatum ist auf den 24.02.2027 gestellt.");
+  return hinweise;
 }
 
 /** Liest den Lernstand. Wirft nie. ⛔ Liest `ap1v2_state` nicht (E17). */
@@ -415,12 +464,14 @@ export function lade(
   const reparaturen: string[] = [];
   let quelle = s;
   let gewandert: number[] = [];
+  const umgestellt: string[] = [];
   if (istGanz(s.version) && s.version > STAND_VERSION) {
     /* Ein Stand aus einer NEUEREN Fassung (z. B. ein alter Cache nach einem Update).
        Zurueckwandern gibt es nicht - also sichern und lesen, was bekannt ist. */
     reparaturen.push(`Stand aus einer neueren Fassung (v${s.version}) – nur bekannte Felder gelesen`);
   } else {
     const w = migriere(s);
+    if (w.schritte.includes(3)) umgestellt.push(...umstellHinweise(s));
     if (w.fehlt !== undefined) {
       reparaturen.push(`Wanderung ab v${w.fehlt} fehlt – nur bekannte Felder gelesen`);
     }
@@ -429,9 +480,9 @@ export function lade(
   }
   const p = pruefe(quelle);
   reparaturen.push(...p.reparaturen);
-  if (reparaturen.length === 0) return ergebnis(p.stand, "gelesen", { gewandert });
+  if (reparaturen.length === 0) return ergebnis(p.stand, "gelesen", { gewandert, umgestellt });
   const ok = sichere(speicher, roh, "repariert", jetzt);
-  return ergebnis(p.stand, "gelesen", { reparaturen, gewandert, gesichert: ok, schreibenErlaubt: ok });
+  return ergebnis(p.stand, "gelesen", { reparaturen, gewandert, umgestellt, gesichert: ok, schreibenErlaubt: ok });
 }
 
 /* -------------------------------------------------------------- Schreiben */

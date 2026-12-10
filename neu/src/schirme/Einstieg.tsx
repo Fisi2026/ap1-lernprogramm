@@ -13,6 +13,7 @@ import { FRAGEN } from "@/daten/laden";
 import type { StandHaken } from "@/huelle/useLernstand";
 import { uebenBestand, uebenUndAuswahl } from "@/kern/auswahl";
 import { istGekonnt } from "@/kern/gekonnt";
+import { alsNaechstes, naechstesTeile } from "@/kern/startseite";
 import {
   auswahlAus, auswahlInStand, auswahlLeer, gebieteImTeil, themenJeGebiet, umschalten, vorschlaege,
   type Auswahl, type Vorschlag,
@@ -36,7 +37,7 @@ type Setze = (a: Auswahl) => void;
 type ZahlFn = (art: Vorschlag["art"], key: string) => number;
 type Bestand = ReturnType<typeof uebenBestand>;
 
-export function Einstieg({ lernstand, starte }: { lernstand: StandHaken; starte: () => void }) {
+export function Einstieg({ lernstand, starte, jetzt = Date.now }: { lernstand: StandHaken; starte: () => void; jetzt?: () => number }) {
   const { stand, aendere } = lernstand;
   const [a, setA] = useState<Auswahl>(() => auswahlAus(stand));
   const gekonnt = stand.gekonnt;
@@ -52,8 +53,12 @@ export function Einstieg({ lernstand, starte }: { lernstand: StandHaken; starte:
     starte();
   }
 
+  const naechstes = useMemo(
+    () => alsNaechstes({ ...stand, uebenAP: a.teil }, FRAGEN, jetzt()), [stand, a.teil, jetzt]);
+
   return (
-    <div className="grid min-h-0 auto-rows-max gap-5 overflow-auto p-6" data-teil="einstieg">
+    <div className="grid min-h-0 auto-rows-max gap-5 overflow-auto p-6 pb-28" data-teil="einstieg">
+      <Naechstes n={naechstes} a={a} los={los} />
       <Card className="gap-3 p-5">
         <h2 className="text-[0.9375rem] font-semibold">1. Welcher Prüfungsteil?</h2>
         <fieldset aria-label="Prüfungsteil" className={cn(GRUPPE, "flex flex-wrap gap-2")}>
@@ -77,6 +82,23 @@ export function Einstieg({ lernstand, starte }: { lernstand: StandHaken; starte:
 
       <Startleiste a={a} summe={summe} gesamt={bestand.gesamt} los={los} />
     </div>
+  );
+}
+
+/** „Als Nächstes“ (A130 LS V3): eine Zeile, ein Knopf – das Gebiet, das jetzt dran ist. */
+function Naechstes({ n, a, los }: { n: ReturnType<typeof alsNaechstes>; a: Auswahl; los: (a: Auswahl) => void }) {
+  const teile = naechstesTeile(n);
+  if (teile.length === 0 && !n.gebiet) return null;
+  return (
+    <Card className="flex-row flex-wrap items-center gap-3 p-4" data-teil="naechstes">
+      <p className="min-w-0 flex-1 text-[0.875rem]"><strong>Als Nächstes:</strong> {teile.join(" · ")}</p>
+      {n.gebiet && (
+        <Button type="button" size="sm" data-teil="naechstes-los"
+                onClick={() => los({ ...a, gebiete: [n.gebiet!.code], themen: [], wirtschaft: false })}>
+          Jetzt üben: {n.gebiet.code}
+        </Button>
+      )}
+    </Card>
   );
 }
 

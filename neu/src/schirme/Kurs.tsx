@@ -47,7 +47,7 @@ function Uebersicht({ onSprung }: { onSprung: (a: string) => void }) {
     <nav aria-label="Module" className="grid gap-4">
       {MODULE.map((m) => (
         <section key={m} className="grid gap-1.5">
-          <h2 className="text-base font-semibold text-foreground">Modul {m} – {modulTitel(md(m))}</h2>
+          <h2 className="text-base font-semibold text-foreground">{modulTitel(md(m)) || `Modul ${m}`}</h2>
           <ul className="flex flex-wrap gap-1.5">
             {abschnitte(md(m)).map((a) => (
               <li key={a.id}>

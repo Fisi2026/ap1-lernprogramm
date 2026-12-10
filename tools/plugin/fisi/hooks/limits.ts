@@ -77,7 +77,7 @@ const prozent = (c: SessionUsage['context']) => (c.tokens ? Math.round((c.tokens
    Protokollen: ein neuer Chat steht vor dem ersten Arbeitsschritt bei ~83k (21 %) - bei 30 % blieben ~37k fuer Arbeit,
    12 Starts an einem Vormittag kosteten zusammen ~1 Mio. Token und liefen in die 10-Sitzungen-Grenze der App. */
 export const UEBERGABE_PROZENT = 50
-export const UEBERGABE = '⛔ ÜBERGABE FÄLLIG (Kontext ≥50 %): laufenden Schritt sichern, SELBST übergeben - Leitung: neue Leit-Sitzung starten (start_session, Brief mit laufenden Unterchats + IDs), Unterchat: Notiz + SendMessage an die Leitung - nicht vorschlagen, nicht fragen.'
+export const UEBERGABE = '⛔ ÜBERGABE FÄLLIG (Kontext ≥50 %): laufenden Schritt sichern, uebergabe.md (Skill fisi-lernapp) lesen, SELBST übergeben - Leitung: neue Leit-Sitzung starten (start_session, Brief mit laufenden Unterchats + IDs), Unterchat: Notiz + SendMessage an die Leitung - nicht vorschlagen, nicht fragen.'
 const UEBERGEBEN = 'selbst uebergeben (Leitung: neue Leit-Sitzung starten; Unterchat: Notiz + SendMessage an die Leitung) - nicht vorschlagen'
 const SICHERN = 'sichern (BUILD_LOG-Eintrag mit „Damit offen: …", Entscheide in entscheide/, voller check.sh, nur bei Gruen Commit + Push, dann dem Nutzer Stand und naechsten Griff melden)'
 

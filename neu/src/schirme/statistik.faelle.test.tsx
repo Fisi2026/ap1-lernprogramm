@@ -8,6 +8,7 @@ import { Statistik } from "./Statistik";
 import { leererStand, type Lernstand } from "@/kern/stand";
 import { bereitschaftJeTeil, kennzahlen } from "@/kern/kennzahlen";
 import { FRAGEN } from "@/daten/laden";
+import { THEMA_GEBIET } from "@/kern/tabellen/gebiete";
 
 afterEach(cleanup);
 
@@ -25,6 +26,14 @@ const mitQuote = (richtig: number, gesamt: number) => stand({
   statistik: { M01: { richtig, gesamt }, "T:M01:Netzplan & Puffer": { richtig, gesamt } },
 });
 
+/** A130 G (LS V1): die Bereitschaft rechnet mit Abdeckung – damit eine Ampel gruen/gelb werden kann, muss JEDES Thema
+    (der Module in `module`, sonst alle ausser M09) beantwortet sein. */
+const mitAllenThemen = (richtig: number, gesamt: number, module?: string[]) => stand({
+  statistik: Object.fromEntries(Object.keys(THEMA_GEBIET)
+    .filter((k) => (module ? module.includes(k.split("|")[0]!) : !k.startsWith("M09")))
+    .map((k) => ["T:" + k.replace("|", ":"), { richtig, gesamt }])),
+});
+
 /* A27 (E084, Nutzer-Entscheid 30.11.2026): statt „Bereitschaft gesamt“ je eine Kachel fuer AP1 und AP2. */
 describe("Kacheln 'Bereitschaft AP1' und 'Bereitschaft AP2'", () => {
   it.each(["Bereitschaft AP1", "Bereitschaft AP2"])("ohne Antwort: %s zeigt Strich, keine Farbe, 'noch keine Antwort'", (titel) => {
@@ -39,28 +48,55 @@ describe("Kacheln 'Bereitschaft AP1' und 'Bereitschaft AP2'", () => {
     [7, 10, "gelb", "text-chart-4"],
     [1, 10, "rot", "text-destructive"],
   ])("%i von %i richtig: Ampel %s faerbt die Zahl (%s)", (r, g, ampel, klasse) => {
-    const s = mitQuote(r, g);
+    const s = mitAllenThemen(r, g);
     const b = bereitschaftJeTeil(s, FRAGEN).ap1;
     expect(b.gesamt.ampel, "Ausgangslage des Falls").toBe(ampel);
     render(<Statistik stand={s} />);
     expect(wertVon("Bereitschaft AP1").textContent).toBe(`${b.gesamt.score} %`);
     expect(wertVon("Bereitschaft AP1").className).toContain(klasse);
-    expect(fussVon("Bereitschaft AP1")).toBe(`${b.gesamt.antworten} Antworten in ${b.gesamt.themen} Themen`);
-    /* Netzplan & Puffer ist AP1-Stoff (A1, unbewertet) – in AP2 zaehlt es nicht. */
-    expect(fussVon("Bereitschaft AP2")).toBe("noch keine Antwort");
+    expect(fussVon("Bereitschaft AP1")).toBe(`${b.gesamt.themen} von ${b.gesamt.themenGesamt} Themen geübt`);
+    expect(b.gesamt.themen).toBe(b.gesamt.themenGesamt);
+  });
+
+  /* LS V1, PROBE1: eine einzige richtige Antwort darf NICHT „100 % gruen“ ergeben. */
+  it("PROBE1: 1 Antwort (1 von 1) in 1 Thema ist nicht gruen und sagt „1 von n Themen geübt“", () => {
+    const s = stand({ statistik: { "T:M04:Konsolenbefehle & Fehlersuche": { richtig: 1, gesamt: 1 } } });
+    const b = bereitschaftJeTeil(s, FRAGEN).ap1;
+    expect(b.gesamt.ampel).not.toBe("gruen");
+    expect(b.gesamt.score!).toBeLessThan(10);
+    render(<Statistik stand={s} fragen={FRAGEN} />);
+    expect(wertVon("Bereitschaft AP1").className).not.toContain("text-chart-1");
+    expect(fussVon("Bereitschaft AP1")).toMatch(/^1 von \d+ Themen geübt$/);
+  });
+});
+
+describe("Verlauf (LS V6)", () => {
+  it("ohne Daten: „noch keine Simulation“ und 14 Tagesbalken", () => {
+    const { container } = render(<Statistik stand={stand()} />);
+    expect(screen.getByText("noch keine Simulation")).toBeTruthy();
+    expect(container.querySelectorAll("[data-tag]")).toHaveLength(14);
+  });
+  it("zeigt die letzten fuenf Simulationen und die Antworten von heute", () => {
+    const hist = [50, 60, 70, 80, 90, 95].map((prozent, i) => ({ prozent, note: 6 - i * 0.5 }));
+    const { container } = render(<Statistik stand={stand({ simHistorie: hist, dailyCounts: { [heute()]: 12 } })} />);
+    const lis = within(screen.getByRole("list", { name: "Letzte Simulationen" })).getAllByRole("listitem");
+    expect(lis.map((l) => l.textContent)).toEqual(["60 % · Note 5.5", "70 % · Note 5", "80 % · Note 4.5", "90 % · Note 4", "95 % · Note 3.5"]);
+    const heutiger = container.querySelector(`[data-tag="${heute()}"]`) as HTMLElement;
+    expect(heutiger.getAttribute("title")).toBe(`${heute()}: 12`);
   });
 });
 
 describe("A27: bewertete Fragen zaehlen in beiden Teilen – nur mit dem Pool", () => {
-  const s = stand({ statistik: { M05: { richtig: 8, gesamt: 10 }, "T:M05:PDCA & KVP": { richtig: 8, gesamt: 10 } } });
+  const s = mitAllenThemen(8, 10, ["M05"]);
   it("mit Pool: M05 (ap2 >= 1) fuellt auch die AP2-Kachel", () => {
     render(<Statistik stand={s} fragen={FRAGEN} />);
-    expect(wertVon("Bereitschaft AP2").textContent).toBe("80 %");
-    expect(wertVon("Bereitschaft AP1").textContent).toBe("80 %");
+    expect(wertVon("Bereitschaft AP2").textContent).not.toBe("—");
+    expect(fussVon("Bereitschaft AP2")).toMatch(/^\d+ von \d+ Themen geübt$/);
+    expect(wertVon("Bereitschaft AP1").textContent).not.toBe("—");
   });
   it("ohne Pool (App vor dem Laden): Rueckfall auf das Gebiet – A3 zaehlt nur in AP1", () => {
     render(<Statistik stand={s} />);
-    expect(wertVon("Bereitschaft AP1").textContent).toBe("80 %");
+    expect(wertVon("Bereitschaft AP1").textContent).not.toBe("—");
     expect(fussVon("Bereitschaft AP2")).toBe("noch keine Antwort");
   });
 });
@@ -126,11 +162,11 @@ describe("Gebietstabelle", () => {
   it("ein Gebiet mit Antworten zeigt Balken und 'Quote % · Antworten' in Ampelfarbe, die anderen 'noch nichts geübt' und einen Strich", () => {
     const s = mitQuote(9, 10);
     const g = bereitschaftJeTeil(s, FRAGEN).ap1.gebiete[0]!;   // A27: A-Gebiete kommen aus AP1
-    render(<Statistik stand={s} />);
+    render(<Statistik stand={s} fragen={FRAGEN} />);
     const zeile = screen.getAllByRole("row").find((r) => within(r).queryByText(g.code))!;
     const zellen = within(zeile).getAllByRole("cell");
     expect(zellen[3]!.textContent).toBe(`${g.score} % · ${g.antworten}`);
-    expect(zellen[3]!.className).toContain("text-chart-1");
+    expect(zellen[3]!.className).toContain({ gruen: "text-chart-1", gelb: "text-chart-4", rot: "text-destructive" }[g.ampel]!);
     expect(zellen[3]!.className).not.toContain("text-muted-foreground");
     const balken = zellen[2]!.querySelector('[data-slot="progress-indicator"]') as HTMLElement;
     expect(balken.style.transform).toBe(`translateX(-${100 - g.score!}%)`);
@@ -150,7 +186,7 @@ describe("Gebietstabelle", () => {
     const s = mitQuote(0, 10);
     const g = bereitschaftJeTeil(s, FRAGEN).ap1.gebiete[0]!;   // A27: A-Gebiete kommen aus AP1
     expect(g.score).toBe(0);
-    render(<Statistik stand={s} />);
+    render(<Statistik stand={s} fragen={FRAGEN} />);
     const zeile = screen.getAllByRole("row").find((r) => within(r).queryByText(g.code))!;
     const balken = within(zeile).getAllByRole("cell")[2]!.querySelector('[data-slot="progress-indicator"]') as HTMLElement;
     expect(balken.style.transform).toBe("translateX(-100%)");

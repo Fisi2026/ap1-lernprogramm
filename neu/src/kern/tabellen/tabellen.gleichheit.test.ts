@@ -45,6 +45,9 @@ const LISTE = [
 const NEU_K2: Record<string, Record<string, unknown>> = {
   THEMA_RELEVANZ: { "RAID-Systeme": 1, "IDS/IPS": 1, "Netzwerktopologien": 1 },
   THEMA_GEBIET: { "M06|RAID-Systeme": "B2", "M06|IDS/IPS": "B2", "M03|Netzwerktopologien": "B2", "M04|Netzwerktopologien": "B2" },
+  /* A130 Teil F (09.12.2026, R5 Umlauf, PLAN_BEWERTUNG Abschnitt 3): zwei NEUE Schluessel in CONFIG, die alte App kennt
+     sie nicht – alle alten Werte bleiben gleich (auch stufeMinKandidaten 3, Sim-Empfehlung F). */
+  CONFIG: { stufeAnteil: 0.85, umlaufFenster: 49 },
 };
 function ohneK2(n: string, w: unknown): unknown {
   const neu = NEU_K2[n];
@@ -74,7 +77,7 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
     });
 
   it.each(Object.keys(NEU_K2))("K2-Abweichung %s: genau die neuen Schluessel, der alten App unbekannt", (n) => {
-    const wert = (n === "THEMA_RELEVANZ" ? gebiete.THEMA_RELEVANZ : gebiete.THEMA_GEBIET) as Record<string, unknown>;
+    const wert = (n === "THEMA_RELEVANZ" ? gebiete.THEMA_RELEVANZ : n === "CONFIG" ? konfig.CONFIG : gebiete.THEMA_GEBIET) as Record<string, unknown>;
     const alt = L[n] as Record<string, unknown>;
     for (const [k, v] of Object.entries(NEU_K2[n])) {
       expect(wert[k]).toBe(v);

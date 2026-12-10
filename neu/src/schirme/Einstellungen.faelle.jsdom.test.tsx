@@ -24,7 +24,7 @@ function haken(teil: Partial<Lernstand> = {}, mehr: Partial<StandHaken> = {}) {
   const aendere = vi.fn<(fn: (s: Lernstand) => Lernstand) => void>((fn) => { ergebnisse.set(aendere, fn(stand)); });
   const h = {
     stand, aendere, befund: "gelesen", speicherFehler: false, buche: vi.fn(), zeige: vi.fn(), rolle: "eigen",
-    reparaturen: [], gesichert: false, konflikte: 0, dauerhaft: "unbekannt", lauf: null, quelle: {},
+    reparaturen: [], umgestellt: [], gesichert: false, konflikte: 0, dauerhaft: "unbekannt", lauf: null, quelle: {},
     ...mehr,
   } as unknown as StandHaken;
   return { h, aendere, stand };
@@ -50,7 +50,7 @@ describe("Prüfung", () => {
   });
 
   it("ohne Datum steht der Satz; das Datumsfeld schreibt den Wert in den Stand", () => {
-    const { h, aendere, stand } = haken();
+    const { h, aendere, stand } = haken({ pruefungsdatum: "" });   /* A130 F4: ein neuer Stand hat den 24.02.2027 schon */
     render(<Einstellungen lernstand={h} />);
     expect(screen.getByText("Kein Termin gesetzt — der Kopf zeigt dann keine Tage an.")).toBeTruthy();
     fireEvent.change(screen.getByLabelText("Datum der AP1"), { target: { value: "2026-12-01" } });

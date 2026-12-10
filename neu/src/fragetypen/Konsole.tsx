@@ -14,6 +14,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/
 import { FieldDescription } from "@/components/ui/field";
 import type { EingabeProps } from "./vertrag";
 import { istText, listeVon } from "@/kern/pruefe";
+import { konsoleZeilen } from "@/kern/bewertung";
 
 /** Aus app_loeser.js R_TYP.konsole — dieselbe Flaeche wie in der alten App. */
 const TERMINALGRUND = "#15171C";
@@ -31,6 +32,9 @@ export function Konsole({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"
   function setze(i: number, wert: string) {
     aufAntwort(aufgaben.map((_, k) => (k === i ? wert : (stand[k] ?? ""))));
   }
+
+  /* A130 FT V5: nach dem Pruefen je Zeile richtig/falsch zeigen (vorher nur „akzeptiert: …") */
+  const zeilen = gesperrt ? konsoleZeilen(frage, stand) : [];
 
   return (
     <div className="flex flex-col gap-4">
@@ -64,7 +68,10 @@ export function Konsole({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"
           </InputGroup>
           {gesperrt && (
             <div className="pl-6 font-mono text-[0.8125rem] text-muted-foreground">
-              akzeptiert: {a.akzeptiert.join("  ·  ")}
+              <b className={zeilen[i] ? "font-semibold text-foreground" : "font-semibold text-destructive"}>
+                {zeilen[i] ? "✓ richtig" : "✗ falsch"}
+              </b>
+              {"  ·  "}akzeptiert: {a.akzeptiert.join("  ·  ")}
             </div>
           )}
         </div>

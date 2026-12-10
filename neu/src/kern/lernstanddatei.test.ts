@@ -15,6 +15,29 @@ describe("Lernstand als Datei", () => {
     expect(r.reparaturen).toEqual([]);
     expect(r.exportiert).toBe("2026-09-26T12:00:00.000Z");
   });
+  it("Hin und zurück verliert die neuen Felder nicht (themaVerlauf, geprueft, genSerie, art, seit)", () => {
+    const voll = {
+      ...probe(), uebenAP: "ap2", pruefungsdatum: "2027-03-01",
+      themaVerlauf: { "M01|x": [1, 0, 1] as Array<0 | 1> },
+      geprueft: { "M01-001": T },
+      genSerie: { dhcp: 2 },
+      fehlerDeck: { "M01-002": { streak: 1, due: T, art: "pruefung" as const, seit: T - 1 } },
+    };
+    const r = ausDatei(alsDatei(voll, T, "x"));
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.stand).toEqual(voll);
+    expect(r.reparaturen).toEqual([]);
+  });
+  it("Eine Datei der Fassung 3 wird gewandert: uebenAP ap1, neue Felder leer, keine Reparatur", () => {
+    const { themaVerlauf: _a, geprueft: _b, genSerie: _c, ...alt } = probe();
+    const r = ausDatei(JSON.stringify({ format: DATEI_FORMAT, fassung: 1, stand: { ...alt, version: 3, uebenAP: "beide" } }));
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.stand.uebenAP).toBe("ap1");
+    expect(r.stand.themaVerlauf).toEqual({});
+    expect(r.reparaturen).toEqual([]);
+  });
   it("Dateiname trägt das Datum", () => {
     expect(dateiname(T)).toBe("ap1-lernstand-2026-09-26.json");
   });

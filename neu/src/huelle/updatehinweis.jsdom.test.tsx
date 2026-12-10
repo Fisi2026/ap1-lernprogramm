@@ -32,6 +32,12 @@ describe("Der Update-Hinweis", () => {
     await userEvent.setup({ delay: null }).click(screen.getByRole("button", { name: "Neu laden" }))
     expect(f.a.jetzt).toHaveBeenCalledTimes(1)
   })
+  it("LS V7: der Rahmen faengt keine Klicks, nur die Karte (verdeckt keine Knoepfe darunter)", () => {
+    render(<Updatehinweis lauf={null} a={falsch("bereit").a} />)
+    const rahmen = screen.getByRole("region", { name: "Neue Fassung" })
+    expect(rahmen.className).toMatch(/pointer-events-none/)
+    expect(titel()!.closest("[data-slot=alert]")!.className).toMatch(/pointer-events-auto/)
+  })
   it("⛔ waehrend einer Simulation oder Tagesserie unsichtbar – danach von selbst da", () => {
     const f = falsch("bereit")
     const { rerender } = render(<Updatehinweis lauf="simulation" a={f.a} />)

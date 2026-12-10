@@ -11,10 +11,12 @@
       Oberflaeche laesst den Platz dann leer, statt eine Null zu erfinden.
    ============================================================================ */
 import type { Lernstand } from "./stand";
-import { bereitschaft as bereitschaftRoh, dayKey } from "./lernen.ts";
+import { dayKey } from "./lernen.ts";
+import { bereitschaftAbdeckung } from "./bereitschaft.ts";
 import { bereitschaftsGewicht, type MitWichtigkeit } from "./wichtigkeit.ts";
 import type { Frage } from "@/daten/typen";
-import { faelligImUeben } from "./fehlerdeck";
+import { faelligImUeben, istFehlerKarte } from "./fehlerdeck";
+import { THEMA_RELEVANZ } from "./tabellen/gebiete.ts";
 
 /** Dieselben acht Module wie `anzahlBeantwortet` — M09 zaehlt nicht mit. */
 const MODULE = ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08"];
@@ -60,7 +62,8 @@ export function kennzahlen(
     tagesziel: stand.tagesziel || 0,
     quote: gesamt > 0 ? Math.round((richtig / gesamt) * 100) : null,
     faellig: nachId ? faelligImUeben(stand, nachId, jetzt).length : null,
-    imDeck: Object.keys(deck).length,
+    /* A130 Teil D (R2/R3, Plan 9.1): `imDeck` zaehlt nur Fehler-Karten, keine Nachpruef-Karten (E096 F2). */
+    imDeck: Object.values(deck).filter((e) => istFehlerKarte(e)).length,
     tageBisPruefung: tageBis(stand.pruefungsdatum, jetzt),
     beantwortet: gesamt,
   };
@@ -86,6 +89,8 @@ interface GebietsStand {
   score: number | null;
   ampel: string;
   themen: number;
+  /** Alle Themen, die im Teil zaehlen (A130 G: Nenner von „x von 85 Themen geuebt“). */
+  themenGesamt: number;
   antworten: number;
 }
 
@@ -94,11 +99,10 @@ export interface Bereitschaft {
   gesamt: GebietsStand;
 }
 
-/** Die Bereitschaft je Gebiet — gerechnet von `L.bereitschaft`, nicht hier.
-    ⚠️ Sie liest NUR die Themen-Zeilen (`T:modul:thema`) und laesst M09 aussen
-       vor; das ist ein Nutzer-Entscheid vom 20.07.2026 und steht in logik.js. */
+/** Die Bereitschaft je Gebiet — gerechnet in `kern/bereitschaft.ts` (A130 G: mit Abdeckung und Zeitfenster), nicht hier.
+    ⚠️ M09 zaehlt nie mit (Nutzer-Entscheid 20.07.2026). Ohne `gewicht`: die alte Themen-Relevanz. */
 export function bereitschaft(stand: Lernstand, gewicht?: ((modul: string, thema: string) => number) | null): Bereitschaft {
-  const roh = bereitschaftRoh(stand.statistik, gewicht);
+  const roh = bereitschaftAbdeckung(stand, gewicht ?? ((_m, t) => THEMA_RELEVANZ[t] || 2));
   return {
     gebiete: Object.entries(roh.gebiete)
       .map(([code, e]) => Object.assign({ code }, e))

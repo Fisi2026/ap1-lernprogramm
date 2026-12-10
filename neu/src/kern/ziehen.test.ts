@@ -19,7 +19,10 @@ import { describe, it, expect } from "vitest";
 import { FRAGEN } from "@/daten/laden";
 import { leererStand } from "./stand";
 import type { Lernstand } from "./stand";
-import { ziehe, nachDemZiehen, EINSTREUUNG, anzahlBeantwortet, gewichtsKontext, faelligeAusDeck } from "./ziehen";
+import {
+  ziehe, nachDemZiehen, EINSTREUUNG, anzahlBeantwortet, gewichtsKontext, faelligeAusDeck, deckQuote, platzImZyklus, ZYKLUS,
+  faelligFuerQuote, faelligeNachpruefungen,
+} from "./ziehen";
 import { uebenPasst, typVon, kandidaten } from "./auswahl";
 
 const POOL: Record<string, (typeof FRAGEN)[number]> = {};
@@ -52,20 +55,24 @@ describe("Die Vorrang-Reihenfolge", () => {
     expect(z.id).toBe("M01-001");
   });
 
-  it("das Fehler-Deck kommt bei jeder fuenften — und nur, wenn etwas faellig ist", () => {
+  /* ⛔ A130 Teil D BEWUSST ERSETZT (vorher: „das Fehler-Deck kommt bei jeder fuenften“, Takte [4, 9, 14 …]).
+     Grund: R1 (E096 F1, Nutzer-Entscheid 09.12.2026) – Quote nach Zahl der faelligen Karten statt fest 1 von 5,
+     und als exakte Rate (Sim-Bericht A130 Befund 2). Eine faellige Karte = Quote 5: die alte Lage `% 5 === 0`
+     bleibt, nur die Generator-Kollisionen 10/30/50 ruecken auf 11/31/51. */
+  it("das Fehler-Deck kommt bei 1–10 faelligen jede fuenfte — und nur, wenn etwas faellig ist", () => {
     const mitDeck = {
       ...leererStand(),
       fehlerDeck: { "M01-001": { streak: 0, due: JETZT - TAG } },
     } as Lernstand;
 
     const takt: number[] = [];
-    for (let z = 0; z < 40; z++) {
+    for (let z = 0; z < ZYKLUS; z++) {
       const stand = { ...mitDeck, uebenZaehler: z } as Lernstand;
-      if (ziehe(kontext(stand), passt(stand)).herkunft === "fehlerdeck") takt.push(z);
+      if (ziehe(kontext(stand), passt(stand)).herkunft === "fehlerdeck") takt.push(z + 1);
     }
-    /* Der Zaehler wird VOR der Pruefung hochgezaehlt: getroffen wird z+1 % 5 === 0. */
-    expect(takt).toEqual([4, 9, 14, 19, 24, 29, 34, 39]);
-    expect(takt.length).toBe(40 / EINSTREUUNG.fehlerDeck);
+    /* Der Zaehler wird VOR der Pruefung hochgezaehlt: getroffen wird der Stand z+1. */
+    expect(takt).toEqual([5, 11, 15, 20, 25, 31, 35, 40, 45, 51, 55, 60]);
+    expect(takt.length).toBe(ZYKLUS / 5);
   });
 
   it("ohne faellige Frage greift der Fehler-Deck-Zweig nicht", () => {
@@ -121,27 +128,94 @@ describe("Die Vorrang-Reihenfolge", () => {
     expect(ziehe(kontext(stand), passt(stand)).herkunft).toBe("deck");
   });
 
-  /* ⛔⛔ GEMESSEN, NACHDEM DIESER TEST MEINE EIGENE ANNAHME WIDERLEGT HAT:
-     Ich hatte behauptet, die beiden Takte ueberschnitten sich NIE. Sie tun es —
-     bei jedem 20. Zaehlerstand (10, 30, 50, 70, 90 …), weil 5 und 4 zusammen
-     eine Periode von 20 haben. Dort greift die Kaskade zuerst beim Fehler-Deck,
-     der Generator faellt aus. **Das ist Verhalten der ALTEN App, kein Fehler —
-     aber es gehoert gewusst:** von 10 Generator-Takten je 40 Fragen fallen 2 aus,
-     sobald ueberhaupt etwas faellig ist. */
-  it("die beiden Takte ueberschneiden sich bei jedem 20. — dort gewinnt das Fehler-Deck", () => {
-    const fd: number[] = [], gen: number[] = [];
-    for (let z = 1; z <= 100; z++) {
-      if (z % EINSTREUUNG.fehlerDeck === 0) fd.push(z);
-      if (z % EINSTREUUNG.generator === 2) gen.push(z);
+  /* ⛔ A130 BEWUSST ERSETZT (vorher: „die beiden Takte ueberschneiden sich bei jedem 20. — dort gewinnt das
+     Fehler-Deck“). Das war der Grund, warum der Generator effektiv nur 1 von 5 kam (Sim-Befund 1). F13: fest 1 von 4. */
+  it("der Generator bleibt 1 von 4, auch wenn das Fehler-Deck voll ist (F13)", () => {
+    const deck: Lernstand["fehlerDeck"] = {};
+    for (const f of FRAGEN.filter((f) => f.modul === "M01").slice(0, 15)) deck[f.id] = { streak: 0, due: JETZT - TAG };
+    let gen = 0, fd = 0;
+    for (let z = 0; z < ZYKLUS; z++) {
+      const stand = { ...leererStand(), fehlerDeck: deck, uebenZaehler: z } as Lernstand;
+      const h = ziehe(kontext(stand, { generatorMoeglich: true }), passt(stand)).herkunft;
+      if (h === "generator") gen++;
+      if (h === "fehlerdeck") fd++;
     }
-    expect(fd.filter((z) => gen.includes(z))).toEqual([10, 30, 50, 70, 90]);
+    expect(gen).toBe(ZYKLUS / 4);
+    expect(fd).toBe(ZYKLUS / 3);
+  });
+});
 
-    /* und in der Kaskade gewinnt dort wirklich das Fehler-Deck */
+describe("A130 R1/R3: Quote und Zyklus", () => {
+  it("deckQuote: > 10 -> jede 3., 1–10 -> jede 5., 0 -> keiner (keine dritte Stufe, Entscheid 09.12.2026)", () => {
+    expect([0, 1, 10, 11, 30, 31, 500].map(deckQuote)).toEqual([0, 5, 5, 3, 3, 3, 3]);
+  });
+
+  it("die Plaetze sind disjunkt und halten ihre Rate exakt", () => {
+    for (const quote of [3, 5]) {
+      const n: Record<string, number> = { fehler: 0, pruefung: 0, generator: 0, regel: 0 };
+      for (let z = 0; z < ZYKLUS; z++) {
+        const p = platzImZyklus(z, quote);
+        n[p]!++;
+        if (p === "fehler") expect(z % 4, "Fehler-Platz auf dem Generator-Platz").not.toBe(2);
+        if (z % 4 === 2) expect(p).toBe("generator");
+      }
+      expect(n.fehler).toBe(ZYKLUS / quote);
+      expect(n.pruefung).toBe(ZYKLUS / EINSTREUUNG.nachpruefung);
+      expect(n.generator).toBe(ZYKLUS / EINSTREUUNG.generator);
+    }
+    /* Ein Nachpruef-Platz ist bei JEDER Quote einer (Quotenwechsel verschiebt ihn nicht). */
+    for (let z = 0; z < ZYKLUS; z++) {
+      const a = platzImZyklus(z, 3) === "pruefung", b = platzImZyklus(z, 5) === "pruefung", c = platzImZyklus(z, 0) === "pruefung";
+      expect(a).toBe(b); expect(b).toBe(c);
+    }
+    /* der Zyklus wiederholt sich */
+    expect(platzImZyklus(ZYKLUS + 7, 3)).toBe(platzImZyklus(7, 3));
+  });
+
+  it("ueber `ziehe` gemessen: > 10 faellige -> 20 von 60 Fehler-Plaetzen, 1–10 -> 12 von 60 (exakte Rate)", () => {
+    const ids = FRAGEN.filter((f) => uebenPasst(leererStand(), f)).slice(0, 11).map((f) => f.id);
+    for (const [anzahl, soll] of [[11, 20], [10, 12], [1, 12]] as const) {
+      const deck = Object.fromEntries(ids.slice(0, anzahl).map((id, i) => [id, { streak: 0, due: JETZT - (i + 1) * TAG }]));
+      let n = 0;
+      for (let z = 0; z < ZYKLUS; z++) {
+        const stand = { ...leererStand(), uebenZaehler: z, fehlerDeck: deck } as Lernstand;
+        if (ziehe(kontext(stand), passt(stand)).herkunft === "fehlerdeck") n++;
+      }
+      expect(n, anzahl + " faellig").toBe(soll);
+    }
+  });
+
+  it("die aelteste Faelligkeit kommt zuerst (ZI V1)", () => {
     const stand = {
-      ...leererStand(), uebenZaehler: 9,   // +1 = 10
-      fehlerDeck: { "M01-001": { streak: 0, due: JETZT - TAG } },
+      ...leererStand(), uebenZaehler: 4,
+      fehlerDeck: {
+        "M01-002": { streak: 0, due: JETZT - TAG },
+        "M01-001": { streak: 0, due: JETZT - 5 * TAG },
+        "M01-003": { streak: 0, due: JETZT - 2 * TAG },
+      },
     } as Lernstand;
-    expect(ziehe(kontext(stand, { generatorMoeglich: true }), passt(stand)).herkunft).toBe("fehlerdeck");
+    expect(faelligeAusDeck(kontext(stand), passt(stand))).toEqual(["M01-001", "M01-003", "M01-002"]);
+    expect(ziehe(kontext(stand), passt(stand)).id).toBe("M01-001");
+  });
+
+  it("Nachpruefungen laufen ueber ihren eigenen Platz, nie ueber den Fehler-Platz", () => {
+    const deck = { "M01-001": { streak: 0, due: JETZT - TAG, art: "pruefung" as const, seit: JETZT - 30 * TAG } };
+    const basis = { ...leererStand(), fehlerDeck: deck } as Lernstand;
+    expect(faelligeAusDeck(kontext(basis), passt(basis))).toEqual([]);
+    expect(faelligFuerQuote(kontext(basis), passt(basis))).toBe(0);
+    expect(faelligeNachpruefungen(kontext(basis), passt(basis))).toEqual(["M01-001"]);
+    const herkunft: string[] = [];
+    for (let z = 0; z < ZYKLUS; z++) {
+      const stand = { ...basis, uebenZaehler: z } as Lernstand;
+      const zug = ziehe(kontext(stand), passt(stand));
+      if (zug.herkunft === "pruefung") { herkunft.push(String(z + 1)); expect(zug.id).toBe("M01-001"); expect(zug.fuer).toBeUndefined(); }
+      expect(zug.herkunft).not.toBe("fehlerdeck");
+    }
+    expect(herkunft.length).toBe(ZYKLUS / EINSTREUUNG.nachpruefung);
+    /* Die Klausur schaltet sie ab. */
+    const p = herkunft.map(Number)[0]! - 1;
+    const st = { ...basis, uebenZaehler: p } as Lernstand;
+    expect(ziehe(kontext(st, { nachpruefung: false }), passt(st)).herkunft).toBe("deck");
   });
 });
 

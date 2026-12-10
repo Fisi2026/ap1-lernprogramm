@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item";
 import { frageMitId } from "@/daten/laden";
+import { bucheMitPunkt } from "./bucheMitPunkt";
 import { markierteIds, verwaisteMarkierungen, entferneMarkierung, modulName } from "@/kern/markiert";
 import { teilAus } from "@/kern/wichtigkeit";
 
@@ -48,7 +49,7 @@ function Uebungsrunde({ lernstand, runde, setRunde }: {
   return (
     <div className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-3 px-6 pt-4 pb-6">
       <Karteikarte key={`${id}-${runde.pos}`} frage={frageMitId(id)!} /* markierteIds laesst nur Fragen aus dem Pool durch */ nummer={runde.pos + 1}
-                   buche={lernstand.buche} merk={lernstand} abruf={lernstand.stand.abrufAn}
+                   buche={bucheMitPunkt(lernstand.buche)} merk={lernstand} abruf={lernstand.stand.abrufAn}
                    aufErgebnis={() => setRunde((r) => (r ? { ...r, beantwortet: true } : r))}
                    ueberspringen={weiter} />
       <div className="flex items-center justify-between gap-3 text-[0.8125rem] text-muted-foreground">

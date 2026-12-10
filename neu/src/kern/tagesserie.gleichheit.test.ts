@@ -85,6 +85,9 @@ function mitStand(s: Lernstand, rng?: () => number) {
   ALT.L = rng ? { ...Lroh, shuffle: (a: unknown[]) => Lroh.shuffle(a, rng) } : Lroh;
 }
 
+/** Fester Zeitpunkt fuer `baueTagesserie` (A130: nur faellige Karten zaehlen; hier haben alle `due: 0`). */
+const JETZT = 1_800_000_000_000;
+
 /** Zufaelliger, aber reproduzierbarer Stand: Statistik, Fehler-Deck, zuletzt gesehen. */
 function standAus(saat: number): Lernstand {
   const r = zufall(saat * 7919);
@@ -133,6 +136,7 @@ describe("schwaechstesGebiet", () => {
 describe("Die Ziehung", () => {
   it("300 Staende, gleiche Zufallsfolge: dieselbe Serie in derselben Reihenfolge", () => {
     let mitDeck = 0;
+    let grosseDecks = 0;
     for (let i = 1; i <= 300; i++) {
       const s = standAus(i);
       mitStand(s, zufall(i));
@@ -140,12 +144,24 @@ describe("Die Ziehung", () => {
       ALT.sSerie(knoten());
       const alt = ALT.serieAktiv as { gebiet: string; fragen: Frage[] } | null;
       expect(alt, "sSerie hat keine Serie gebaut (Stand " + i + ")").toBeTruthy();
-      const neu = baueTagesserie(s, FRAGEN, zufall(i));
+      const neu = baueTagesserie(s, FRAGEN, zufall(i), JETZT);
       expect(neu.gebiet, "Stand " + i).toBe(alt!.gebiet);
-      expect(neu.ids, "Stand " + i).toEqual(alt!.fragen.map((f) => f.id));
-      if (neu.ids.some((id) => (s.fehlerDeck as Record<string, unknown>)[id])) mitDeck++;
+      const imDeck = neu.ids.filter((id) => (s.fehlerDeck as Record<string, unknown>)[id]).length;
+      /* ⛔ ABWEICHUNG A130 (ZI V11, E096 F11): bei MEHR als 10 faelligen Fehler-Karten nimmt der Neubau bis zu
+         drei Deck-Fragen statt zwei – die Folge weicht dann gewollt ab (die dritte Karte verbraucht Zufall).
+         Zeichengleich verglichen werden die Staende mit hoechstens 10 Deck-Karten (alle hier mit `due: 0`, also
+         faellig); bei mehr gilt nur: dasselbe Gebiet, hoechstens drei Deck-Fragen, fuenf Fragen. */
+      if (Object.keys(s.fehlerDeck).length <= 10) {
+        expect(neu.ids, "Stand " + i).toEqual(alt!.fragen.map((f) => f.id));
+        if (imDeck > 0) mitDeck++;
+      } else {
+        expect(imDeck, "Stand " + i).toBeLessThanOrEqual(3);
+        expect(neu.ids.length, "Stand " + i).toBe(alt!.fragen.length);
+        grosseDecks++;
+      }
     }
     /* Sonst waere die Deck-Stufe nie verglichen worden. */
     expect(mitDeck).toBeGreaterThan(10);
+    expect(grosseDecks).toBeGreaterThan(0);
   });
 });

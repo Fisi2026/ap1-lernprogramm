@@ -3,10 +3,10 @@
  "aufgaben": [
   {
    "id": "A130",
-   "titel": "A130 Bau Bewertung (Plan docs/plaene/PLAN_BEWERTUNG.md, E096): Welle 1 fertig auf Zweigen – übernehmen per cherry-pick -n in Reihenfolge E, C, A (+23 Folge-Rote: Auftrag A2 Testanpassung + Umstellungs-Anzeige), B; dritte Stufe entschieden: keine (E096 Nr. 14); Welle 2 läuft (Leitung 26: D Opus, F Opus, G Sonnet als Worktree-Sitzungen, Übernahme als Patch nach _to_delete/helfer/a130_*.patch)",
+   "titel": "A130 Rest: H Merkmalstext für herkunft \"pruefung\"; F-Notizen: Sperre nur 49 Züge, Simulation ohne Lernzuwachs; F2-pruefer Nr. 2 (Stufe tiefer → deckReset je 100 Züge messen, angenommen); Live-Prüfung des A130-Baus im eingebauten Browser (WP V5 erledigt, E097)",
    "status": "offen",
    "wer": "chat",
-   "beleg": "BUILD_LOG 397, E096"
+   "beleg": "BUILD_LOG 398, E096, E097"
   },
   {
    "id": "A129",
@@ -207,10 +207,10 @@
   },
   {
    "id": "A101",
-   "titel": "Plugin 1.3.32: Konto web.de installiert (sha1 = Soll, 09.12.); Konto gmail noch 1.3.31 – dort installieren, sha1 pruefen (bash tools/plugin/soll.sh gmail), installiert.txt nachziehen",
+   "titel": "Plugin fisi 1.3.34: bash tools/werkzeug_release.sh (--pruefe = ok signiert), .plugin an den Nutzer, Installation gmail + web.de, bash tools/plugin/ordnerhash.sh <Ordner> gegen SOLL, tools/plugin/installiert.txt nachziehen (sagt gmail 1.3.31, gemessen 1.3.32); Zweig sicherung/leitung28-2026-12-09 auf dem Remote löschen",
    "status": "offen",
    "wer": "chat",
-   "beleg": "BUILD_LOG 383"
+   "beleg": "BUILD_LOG 398"
   },
   {
    "id": "A100",

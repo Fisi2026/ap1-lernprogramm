@@ -11,7 +11,7 @@
 # 26.11.2026 (BUILD_LOG 292): gebaut wird in GitHub Actions statt auf dem PC – Herkunft per
 #   actions/attest-build-provenance, das Sigstore-Buendel haengt als <tag>.sigstore.json am Release
 #   (Scorecard „Signed-Releases“). Pruefen: gh attestation verify <datei> --repo Fisi2026/ap1-lernprogramm
-# ⛔ Der FINGERABDRUCK (SHA-1 der SKILL.md, der index.js und des Projekt-Dokuments) steht in den Release-Notizen.
+# ⛔ Der FINGERABDRUCK (SHA-1 je Skill-Ordner, der index.js und des Projekt-Dokuments) steht in den Release-Notizen.
 #    Weicht er bei GLEICHER Version ab, wurde geaendert ohne hochzuzaehlen -> Abbruch statt stillem Ueberschreiben:
 #    Version in tools/plugin/fisi/.claude-plugin/plugin.json bzw. tools/training-shell/manifest.json erhoehen.
 set -u
@@ -21,7 +21,10 @@ command -v gh >/dev/null 2>&1 || [ "$MODUS" = --bauen ] || { echo "RELEASE: STUM
 PV=$(python3 -c "import json;print(json.load(open('tools/plugin/fisi/.claude-plugin/plugin.json'))['version'])" 2>/dev/null)
 SV=$(python3 -c "import json;print(json.load(open('tools/training-shell/manifest.json'))['version'])" 2>/dev/null)
 [ -n "$PV" ] && [ -n "$SV" ] || { echo "RELEASE: STUMM (Versionen nicht lesbar)"; exit 2; }
-FP="skills=$(for f in tools/plugin/fisi/skills/*/SKILL.md; do printf '%s,' "$(sha1sum "$f" | cut -c1-8)"; done) index=$(sha1sum tools/training-shell/index.js | cut -c1-8) doku=$(sha1sum tools/plugin/projekt_einstieg.md | cut -c1-8)"
+# 09.12.2026 (fisi 1.3.34): je Skill der GANZE Ordner (SKILL.md + Nachschlagedateien), gleiche Rechnung wie tools/plugin/soll.sh.
+# 10.12.2026: Rechnung nur in tools/plugin/ordnerhash.sh (Git Bash und Linux rechneten verschieden); hooks/ gehoert dazu.
+ordnerhash() { bash tools/plugin/ordnerhash.sh "$1"; }
+FP="skills=$(for d in tools/plugin/fisi/skills/*/; do printf '%s,' "$(ordnerhash "$d")"; done) hooks=$(ordnerhash tools/plugin/fisi/hooks) index=$(sha1sum tools/training-shell/index.js | cut -c1-8) doku=$(sha1sum tools/plugin/projekt_einstieg.md | cut -c1-8)"
 TAG="werkzeuge-fisi$PV-shell$SV"
 
 if [ "$MODUS" != --bauen ]; then
@@ -54,7 +57,7 @@ cp tools/plugin/projekt_einstieg.md "$W/projekt_einstieg.md"
 cat > "$W/notiz.md" <<NOTIZ
 Fertige Installationsdateien zur FISI-Lern-App (gebaut in GitHub Actions aus Commit $(git rev-parse --short HEAD)).
 
-* **fisi-$PV.plugin** – Plugin mit den Skills agenten-orchestrierung und fisi-lernapp sowie dem Hook limits (Verbrauch). In der Claude-App im Konto installieren (in BEIDEN Konten), alte Konto-Skills gleichen Namens loeschen.
+* **fisi-$PV.plugin** – Plugin mit dem Skill fisi-lernapp (Kern + Nachschlagedateien, darin agenten.md) sowie dem Hook limits (Verbrauch). In der Claude-App im Konto installieren (in BEIDEN Konten), alte Konto-Skills gleichen Namens loeschen.
 * **training-shell-$SV.mcpb** – Erweiterung Training Shell. In der Claude-Desktop-App MANUELL installieren (Doppelklick oeffnet nur einen Chat), danach App neu starten.
 * **projekt_einstieg.md** – Projekt-Dokument fuer das claude.ai-Projekt "Training" (je Konto).
 * **$TAG.sigstore.json** – Herkunftsnachweis (SLSA-Provenance, Sigstore) fuer die drei Dateien. Pruefen: gh attestation verify <datei> --repo Fisi2026/ap1-lernprogramm

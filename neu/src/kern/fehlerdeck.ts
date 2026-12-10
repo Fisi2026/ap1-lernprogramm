@@ -18,6 +18,26 @@ import { istGekonnt } from "./gekonnt.ts";
 import { punktZiel as zielAusTyppunkten } from "./deckpunkt.ts";
 import { typpunkte } from "./verbuchen.ts";
 
+type Karte = Lernstand["fehlerDeck"][string];
+
+/** A130 (pruefer 9.1, R3): EINE Stelle, die sagt, ob ein Deck-Eintrag eine FEHLER-Karte ist. Ein Eintrag ohne
+    `art` ist eine Fehler-Karte (alle Karten vor Fassung 4). Nachpruefungen (`art: "pruefung"`) zaehlen nicht
+    als Fehler: nicht in der Kopfzahl (F2), nicht auf dem Fehler-Platz, nicht als „offen“ (Klausur, Gegenstuecke).
+    ⛔ Pflicht-Aufrufstellen ausserhalb von Teil D: `kennzahlen.ts` `imDeck` (G), `schirme/Ueben.tsx` Fussleiste (H). */
+export function istFehlerKarte(e: Karte | null | undefined): boolean {
+  return !!e && (e.art === undefined || e.art === "fehler");
+}
+
+/** A130 R3: Nachpruefung (21 Tage nach der ersten richtigen Antwort, ZI V4; 7-Tage-Bestaetigung, WP V2). */
+export function istPruefKarte(e: Karte | null | undefined): boolean {
+  return !!e && e.art === "pruefung";
+}
+
+/** Die faelligen Fehler-Karten (ohne Nachpruefungen) – `fdDue` aus `lernen.ts`, auf Fehler-Karten beschraenkt. */
+function faelligeFehler(deck: Lernstand["fehlerDeck"], jetzt: number): string[] {
+  return fdDue(deck, jetzt).filter((id) => istFehlerKarte(deck[id]));
+}
+
 /** Der Wissenspunkt einer Frage (E3, Plan `PLAN_E3_DECK_WISSENSPUNKTE.md` Abschnitt 1): zur Laufzeit aus der Frage gelesen,
     nie im Deck-Eintrag gespeichert. */
 function punktVon(f: Frage | undefined): { id: string } | undefined {
@@ -36,12 +56,13 @@ export function punktZiel(f: Frage): number {
     ⛔ Teilfilter-Audit 07.12.2026: jede Zahl „faellig“ (Kopf, Startseite, Statistik, Fehler-Deck-Schirm)
        kommt von hier. Vorher zaehlte sie `fdDue` roh – bei AP1 standen faellige AP2-Karten im Badge und
        wurden nie gezogen. */
+/* A130: nur FEHLER-Karten (`istFehlerKarte`) – Nachpruefungen stehen nicht in der Zahl „faellig“ (E096 F2). */
 export function faelligImUeben(
   stand: Lernstand,
   nachId: (id: string) => Frage | undefined,
   jetzt: number,
 ): string[] {
-  return fdDue(stand.fehlerDeck ?? {}, jetzt).filter((id) => {
+  return faelligeFehler(stand.fehlerDeck ?? {}, jetzt).filter((id) => {
     const f = nachId(id);
     return !!f && uebenPasst(stand, f) && !istGekonnt(stand, id);
   });
@@ -73,6 +94,9 @@ export interface DeckStand {
   verwaist: DeckEintrag[];
   /** Ab wie vielen Treffern in Folge eine Frage das Deck verlaesst. */
   raus: number;
+  /** A130 R3 / E096 F2: Nachpruefungen – eigene kleine Zahl, nicht in den Listen oben. `faellig` = beim Ueben
+      ziehbar und faellig, `spaeter` = alle anderen. */
+  nachpruefung: { faellig: number; spaeter: number };
 }
 
 export function deckStand(
@@ -82,7 +106,10 @@ export function deckStand(
   /** Titel eines Wissenspunkts (`punktTitel` aus `daten/laden.ts`, Teil A); fehlt er, steht die Kennung des Punkts da. */
   punktTitel: (id: string) => string | undefined = () => undefined,
 ): DeckStand {
-  const deck = stand.fehlerDeck ?? {};
+  const ganzesDeck = stand.fehlerDeck ?? {};
+  /* A130: die Listen fuehren nur Fehler-Karten; Nachpruefungen werden unten nur gezaehlt (F2). Verwaiste
+     Kennungen zeigt der Schirm aber unabhaengig von der Art – sonst blieben verwaiste Nachpruefungen still. */
+  const deck = Object.fromEntries(Object.entries(ganzesDeck).filter(([, e]) => istFehlerKarte(e)));
   const faelligeIds = new Set(fdDue(deck, jetzt));
   const ziehbar = new Set(faelligImUeben(stand, nachId, jetzt));
   /* Dieselben Bedingungen wie `faelligImUeben`, nur ohne Faelligkeit. */
@@ -112,9 +139,30 @@ export function deckStand(
     ausserhalb: alle.filter((e) => e.faellig && e.frage && !ziehbar.has(e.id)).sort(nachZeit),
     spaeter: alle.filter((e) => !e.faellig && e.frage && ziehtUeben(e.id)).sort(nachZeit),
     spaeterFremd: alle.filter((e) => !e.faellig && e.frage && !ziehtUeben(e.id)).length,
-    verwaist: alle.filter((e) => !e.frage).sort(nachZeit),
+    verwaist: [
+      ...alle.filter((e) => !e.frage),
+      ...Object.entries(ganzesDeck).filter(([id, e]) => istPruefKarte(e) && !nachId(id))
+        .map(([id, e]): DeckEintrag => ({ id, frage: null, streak: e.streak ?? 0, faelligAb: e.due ?? 0, faellig: e.due <= jetzt })),
+    ].sort(nachZeit),
     raus: CONFIG.fdStreakWeg,
+    nachpruefung: zaehleNachpruefungen(stand, nachId, jetzt),
   };
+}
+
+function zaehleNachpruefungen(
+  stand: Lernstand, nachId: (id: string) => Frage | undefined, jetzt: number,
+): { faellig: number; spaeter: number } {
+  let faellig = 0, spaeter = 0;
+  for (const [id, e] of Object.entries(stand.fehlerDeck ?? {})) {
+    if (!istPruefKarte(e)) continue;
+    const f = nachId(id);
+    /* pruefer D2 Befund 5: eine Nachpruefung einer gekonnten Frage („Nicht mehr zeigen“) wird nie gezogen –
+       sie zaehlt nicht mit, sonst wuechse „spaeter“ ohne Ende. */
+    if (!f || istGekonnt(stand, id)) continue;
+    if (e.due <= jetzt && uebenPasst(stand, f)) faellig++;
+    else spaeter++;
+  }
+  return { faellig, spaeter };
 }
 
 /** "heute", "morgen", "in 3 Tagen" — grob genug, um nicht zu luegen. */

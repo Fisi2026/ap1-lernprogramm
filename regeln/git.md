@@ -139,7 +139,7 @@ doppelt umgesetzt (`3685d0e` und `a3279f1`), und eine Nachricht zwischen zwei Un
 „für die zukunft bitte untechats starten keine eigenen chats alles läuft über dich als orchestrator“ und „falls möglich das auch immer
 machen wenn ein chat von den unterchats komplett fertig ist danach archivieren“. Bis dahin stand das nur in der gmail-Konto-Erinnerung –
 web.de sah es nicht.
-►► **Regel (steht im Skill `fisi-lernapp`, Block „Parallel arbeiten = Standard und Orchestrator“; Verweis in `fisi:agenten-orchestrierung`):** Nur die Sitzung, mit der
+►► **Regel (steht im Skill `fisi-lernapp`, Block „Parallel arbeiten = Standard und Orchestrator“; Verweis in `agenten.md` desselben Skills, bis fisi 1.3.33 `fisi:agenten-orchestrierung`):** Nur die Sitzung, mit der
 der Nutzer spricht, startet Sitzungen, teilt auf und stimmt Zweige ab. Unterchats rufen nie `start_session`/`hand_off_to_session` auf –
 auch nicht an der Schwelle oder für Parallelteile; stattdessen Übergabe-Notiz, `SendMessage` an den Orchestrator, Zug beenden. Jeder Brief
 trägt die Regel und die Orchestrator-ID. Einzige Ausnahme: der Orchestrator selbst an der Schwelle übergibt an EINE neue
@@ -157,7 +157,7 @@ moved to top level“ – daher Leitung 7 mit eigenem Worktree. Nutzer, 07.12.20
 `detach_session(<neue ID>)` auf die oberste Ebene gelöst. Die neue Leitung ruft als Erstes `detach_session("self")` („schon oben“ ist ok).
 ►► **Regel 2 (Übergabe Schritt 7):** Den Nutzer NIE bitten, eine Sitzung zu archivieren, unter der noch eine idle Leitung oder
 Unter-Sitzung hängt, die weiterleben soll – vorher detachen. Unter-Sitzungen, die denselben Checkout teilen, gehen beim Archivieren immer mit.
-Wortlaut im Skill `fisi-lernapp`, Block „Eine Etappe je Chat – Übergabe bei 50 % oder ETAPPE FERTIG“, Schritte 5 und 7.
+Wortlaut im Skill `fisi-lernapp`, Nachschlagedatei `uebergabe.md` (seit fisi 1.3.34; vorher Block „Eine Etappe je Chat“), Schritte 5 und 7.
 
 ### 04.12.2026 – Archivieren im selben Zug wie die Übernahme (Plugin fisi 1.3.25)
 ⛔ **Beleg:** A75 (BUILD_LOG 368): drei fertige Unter-Sitzungen blieben nach der Übernahme liegen, bis der Nutzer fragte „warum sind
@@ -167,7 +167,7 @@ Orchestrator in DERSELBEN Antwort `archive_session` für sie auf – nicht samme
 `[regeln]`-Zeile des Hooks (`tools/plugin/fisi/hooks/limits.ts`, `REGELN`), Wortlaut im Skill `fisi-lernapp`, Block „Parallel arbeiten = Standard und Orchestrator“ Nr. 6.
 ►► **Alter Leiter (Nutzer, 04.12.2026: „achte darauf das der alte leiter dann archiviert wird“):** Nach dem Start der neuen
 Leit-Sitzung und dem Melden der neuen ID an alle Unterchats archiviert sich der alte Orchestrator selbst (`archive_session` mit
-„self“); gelingt das nicht, archiviert ihn die neue Leit-Sitzung. Wortlaut im Skill `fisi-lernapp`, Block „Eine Etappe je Chat – Übergabe bei 50 % oder ETAPPE FERTIG“.
+„self“); gelingt das nicht, archiviert ihn die neue Leit-Sitzung. Wortlaut im Skill `fisi-lernapp`, Nachschlagedatei `uebergabe.md` (seit fisi 1.3.34).
 
 ### 01.12.2026 – die Zerlegung passiert VOR dem ersten Arbeitsschritt und sichtbar; Erinnerung im Hook (Plugin fisi 1.3.22)
 ⛔ **Beleg (Nutzer, 01.12.2026):** „und warum arbeitest du gerade nicht parallel? stelle sicher das die neuen regeln greifen“. Anlass: die
@@ -257,7 +257,7 @@ Bei der Kürzung des Skills (30 022 → < 15 000 B) hierher verlegt; die Regeln 
   CI-Urteil im Zweifel: `gh run list --branch main --limit 3 --json headSha,status,conclusion`. Große Ausgaben mit `grep`/`tail` lesen.
   Riegel „Etappe fertig“ erkennt die gitc-Zeile `[gitc] Zweig pr/… = HEAD <sha> gepusht`. Kontext-Prozent: Tokens gegen höchstens 400k,
   nicht `c.percent` der Engine. Notfall-Schätzung: `python3 tools/wache.py start --konto <k>` (`--help`). Plugin-Abgleich auf der Cloud-Seite:
-  `sha1sum /root/.claude/plugins/synced/*/fisi*/skills/*/SKILL.md` gegen SOLL. Live-Sichtprüfung: `/v2/` leitet auf `…/#<bereich>` um.
+  Befehl der Zeile „Cloud-Seite:“ aus `bash tools/plugin/soll.sh <konto>` (seit fisi 1.3.34 Ordner-Hash über `tools/plugin/ordnerhash.sh`). Live-Sichtprüfung: `/v2/` leitet auf `…/#<bereich>` um.
   Brief einer Sitzung über `create_session`: `prompt` = vollständiger Brief, dazu `title`, `tags`. Annahmen messen: Strings im Engine-Programm
   `/opt/claude-code/bin/claude`. Stufe C der Verbindung zusätzlich an `localMcpServers`: „Training Shell: announced“. Übergabe-Prüfung PC-Seite:
   über die Training Shell `bash tools/gitc.sh nachziehen`, dann `git status --porcelain` leer. Zwischenstände nur in `BUILD_LOG.md` auf dem PC
@@ -268,7 +268,7 @@ Bei der Kürzung des Skills (30 022 → < 15 000 B) hierher verlegt; die Regeln 
 die Karte selbst anklicken („Musste selbst klicken“, 07.12.2026). Ursache (App-Regel des Code-Tabs): Ein Zug, den eine andere Sitzung
 oder ein Ereignis (Brief, `<side-sessions-event>`) ausgelöst hat, darf keine Sitzung starten, nur vorschlagen. Leitung 7 war von
 Leitung 6 gestartet und hatte keinen einzigen Nutzer-Zug. Die Freigabe von `start_session` in `.claude/settings.json` ändert daran nichts.
-►► **Riegel:** Die Übergabe-Leitung startet die nächste nur in einem Zug, den eine Nutzernachricht ausgelöst hat. Naht die 30-%-Schwelle
+►► **Riegel:** Die Übergabe-Leitung startet die nächste nur in einem Zug, den eine Nutzernachricht ausgelöst hat. Naht die 50-%-Schwelle (seit 07.12.2026)
 in einem Ereignis-Zug: Stand sichern, dem Nutzer kurz melden („Übergabe bereit – ein Wort genügt“) und den Zug beenden; auf seine
 Antwort hin starten. Geht das nicht, bleibt die Karte – dem Nutzer dann ausdrücklich sagen, dass er klicken muss.
 ►► `bash tools/gitc.sh nachziehen` in einer Worktree-Sitzung: main ist im Hauptbaum ausgecheckt, also wird nur der eigene Zweig vorgespult
@@ -281,3 +281,26 @@ statt ~130 s im Hauptbaum (BUILD_LOG 383; Ursache misst A100 b).
 bei `neu/` dazu tsc und `npx vite build` + `git add -A v2`. Den EINEN vollen `check.sh` fährt die Leitung nach `git cherry-pick -n`.
 Da `gitc.sh commit` den Stempel eines grünen `check.sh` verlangt, liefert die Unter-Sitzung ihren Stand als Zweig mit Dateiliste oder als
 `git format-patch` unter `_to_delete/helfer/`. Ausnahme: Der Auftrag IST die Messung von `check.sh` (z. B. A100 b). Jeder Brief nennt das.
+
+### 09.12.2026 – Unter-Sitzungen mit Brief laden Skill und `start.sh` nicht (Plugin-Prüfung Option B, fisi 1.3.34)
+⛔ **Beleg (Nutzer-Entscheid 09.12.2026 in Leitung 27, AskUserQuestion zum Prüfbericht „Plugin-Prüfung fisi 1.3.33“; Nutzer-Antwort wörtlich:
+„A + C + E (Empfohlen)“ und „B Unter-Sitzungen schlank“):**
+Wortlaut der gewählten Option B im Bericht: „CLAUDE.md ‚Start jeder Sitzung‘ bekommt eine Ausnahme: eine Worktree-Sitzung mit Brief der Leitung liest nur,
+was der Brief nennt […]; kein `start.sh --neuer-chat` (Baum/Log reichen: `git status`, `git log --oneline -3`).“ Gemessen im Bericht: 66 von 85
+Worktree-Sitzungen luden den Skill (≈ 3 400 Tok), 29 von 85 fuhren `start.sh` (≈ 1 080 Tok, 113–136 s).
+►► **Regel:** Eine Worktree-Unter-Sitzung mit Brief der Leitung lädt `fisi:fisi-lernapp` und `start.sh --neuer-chat` nicht; sie liest, was der
+Brief nennt, dazu `git status` und `git log --oneline -3`. Darum trägt jeder Brief die nötigen Regeln selbst (Skill-Kern, „Parallel arbeiten“ Nr. 2):
+Shell-Satz (V7), Commit-Weg, gemeinsame Dateien tabu, Orchestrator-Regel, 50-%-Schwelle, „keine Aussage ohne Messung“, bei Subagenten
+`tools/plugin/fisi/skills/fisi-lernapp/agenten.md`. Preis (Bericht): Regeln nur aus Brief, MEMORY und `[regeln]`-Zeile – Fehler wie V7 werden
+wahrscheinlicher, wenn ein Brief sie weglässt.
+
+### 10.12.2026 – Start-Abgleich, Unter-Sitzungen wecken, Sicherung vor dem Abschalten (fisi 1.3.34)
+⛔ **Beleg:** Leitung 29, 10.12.2026. Der Nutzer verlangte als Erstes „checke erstmal die andere leitung“ / „und andere chats“; Leitung 28 und
+drei Unterchats lagen idle bzw. gestoppt, ihr Stand stand nur in Postfach-Kommentaren und Worktrees. Die gestoppten Unterchats F2/D2 liefen
+per `SendMessage` an ihre `local_…`-ID wieder an (Antwort „delivered; its turn has started“). Leitung 28 hatte am 09.12. vor dem Abschalten
+den Stand in `sicherung/leitung28-2026-12-09` plus vier Postfach-Meldungen gesichert – das trug die Übernahme. Nutzer, 10.12.2026, auf die
+Frage, ob die drei Abläufe in den Skill sollen: „Alle drei (Empfohlen)“.
+►► **Regel:** (1) Eine Leitung liest beim Start `list_sessions` und gleicht offene Leitungen/Unterchats (Worktree-Diff gegen ihr Patch) mit dem
+Postfach ab, bevor sie arbeitet. (2) Eine gestoppte Unter-Sitzung mit offenem Rest wird per `SendMessage` geweckt, nicht neu gestartet.
+(3) Vor dem Abschalten sichert die Leitung in `sicherung/<leitung>-<datum>` und meldet ins Postfach. Wortlaut: Skill `fisi-lernapp`
+(Start Nr. 6, „Parallel arbeiten“ Nr. 6) und `uebergabe.md`.

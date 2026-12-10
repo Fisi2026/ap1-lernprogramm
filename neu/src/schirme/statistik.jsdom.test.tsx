@@ -23,7 +23,9 @@ function kopf() {
 }
 
 describe("Der Kopf erfindet nichts mehr", () => {
-  it("zeigt ohne Lernstand KEINE Trefferquote und KEINE Tage bis zur Pruefung", () => {
+  it("zeigt ohne Lernstand KEINE Trefferquote und ohne gesetzten Termin KEINE Tage bis zur Pruefung", () => {
+    /* A130 F4: ein neuer Stand hat den Termin 24.02.2027 schon – „kein Termin“ wird leer vorgelegt. */
+    localStorage.setItem(LS_SCHLUESSEL, JSON.stringify({ version: 4, pruefungsdatum: "" }));
     render(<App />);
     const h = kopf();
     expect(within(h).queryByText(/Trefferquote/)).toBeNull();
@@ -93,7 +95,7 @@ describe("Der Statistik-Schirm", () => {
 
     /* Ein Gebiet hat jetzt einen Wert, die anderen nicht — und das steht auch so da. */
     expect(screen.getAllByText(/%\s·\s10/).length).toBeGreaterThan(0);
-    expect(screen.getByText(/1 Themen/)).toBeTruthy();
+    expect(screen.getByText(/^1 von \d+ Themen geübt$/)).toBeTruthy();
     expect(screen.getAllByText("noch keine Antwort")).toHaveLength(1);   // AP2: Machbarkeit ist AP1-Stoff (ap2 = 0, QUALITAET_M01.md)
   });
 });

@@ -397,8 +397,10 @@ describe("Konsole", () => {
     const feld = screen.getByLabelText("Befehl 1: Pingen") as HTMLInputElement;
     expect(feld.disabled).toBe(true);
     expect(feld.placeholder).toBe("");
-    expect(roh("akzeptiert: ping localhost  ·  ping 127.0.0.1")).toBeTruthy();
-    expect(screen.getByText("akzeptiert: ls")).toBeTruthy();
+    expect(screen.getByText(/akzeptiert: ping localhost · ping 127.0.0.1/)).toBeTruthy();
+    expect(screen.getByText(/akzeptiert: ls/)).toBeTruthy();
+    /* A130 FT V5: Markierung je Zeile ("a"/"b" sind beide falsch) */
+    expect(screen.getAllByText("✗ falsch")).toHaveLength(2);
   });
   it("vor dem Pruefen keine Loesung; ohne Aufgaben leer", () => {
     zeichne(Konsole as never, F);

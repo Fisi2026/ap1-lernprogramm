@@ -34,6 +34,8 @@ export interface StandHaken {
   /* --- N31 --- */
   rolle: Rolle;
   reparaturen: string[];
+  /** A130 F3: einmalige Anzeige der Umstellung */
+  umgestellt: string[];
   gesichert: boolean;
   konflikte: number;
   dauerhaft: Dauerhaft;
@@ -62,7 +64,7 @@ export function useLernstand(vorgabe?: QuelleMitDauer): StandHaken {
   return {
     stand: z.stand, befund: z.befund, speicherFehler: z.speicherFehler,
     buche, zeige, aendere,
-    rolle: z.rolle, reparaturen: z.reparaturen, gesichert: z.gesichert,
+    rolle: z.rolle, reparaturen: z.reparaturen, umgestellt: z.umgestellt, gesichert: z.gesichert,
     konflikte: z.konflikte, dauerhaft: z.dauerhaft, lauf: z.lauf, quelle: q,
   };
 }

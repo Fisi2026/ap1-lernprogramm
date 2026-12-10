@@ -28,11 +28,16 @@ describe("Kann ich schon – vor der Antwort", () => {
     const buche = vi.fn(), weiter = vi.fn(), ergebnis = vi.fn();
     render(<Karteikarte frage={MC} nummer={1} merk={m} buche={buche} ueberspringen={weiter} aufErgebnis={ergebnis} />);
     await nutzer().click(screen.getByRole("button", { name: "Kann ich schon" }));
+    /* ⚠️ A130 R2 (WP V1, Teil D): gebucht wird jetzt ueber `buche` mit `kannIchSchon` – nur so haengt Ueben
+       `deckFuer` an (`bucheFuer`), damit ein Gegenstueck seiner Deck-Karte gutschreibt und das Original austritt.
+       Vorher ein Schreiben (`ueberspringe` in `aendere`); jetzt zwei NACHEINANDER, beide funktional
+       (`useLernstand.buche` = `aendere(s => verbuche(…))`), also ohne verlorene Aenderung. */
+    expect(buche).toHaveBeenCalledTimes(1);
+    expect(buche).toHaveBeenCalledWith(MC, true, { kannIchSchon: true });
     expect(aendere).toHaveBeenCalledTimes(1);
     const s = aendere.mock.calls[0]![0](m.stand) as Lernstand;
     expect(Object.keys(s.gekonnt)).toEqual([MC.id]);
-    expect(s.statistik[MC.modul]).toEqual({ richtig: 1, gesamt: 1 });
-    expect(buche).not.toHaveBeenCalled();   // ein Schreiben, nicht zwei
+    expect(s.statistik).toEqual(m.stand.statistik);   // das Ausblenden bucht nichts dazu
     expect(ergebnis).toHaveBeenCalledWith(expect.objectContaining({ id: MC.id }), true);
     expect(weiter).toHaveBeenCalledTimes(1);
   });

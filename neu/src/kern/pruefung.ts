@@ -10,7 +10,8 @@
    ============================================================================ */
 import { AP1_AUFGABEN, M04_NETZ } from "./tabellen/pruefung.ts";
 import { NOTEN_SCHLUESSEL, NOTE_BESTANDEN_AB } from "./tabellen/noten.ts";
-import { SIM_TYPEN, TYP_META, TYP_META_DEFAULT } from "./tabellen/fragetypen.ts";
+import { TYP_META, TYP_META_DEFAULT } from "./tabellen/fragetypen.ts";
+import { SIM_TYPEN_AP1 } from "./tabellen/simtypen.ts";
 import { pick, shuffle, type Zufall } from "./zufall.ts";
 import { instanziiere } from "./rechenaufgabe.ts";
 import { istObjekt } from "./pruefe.ts";
@@ -109,12 +110,15 @@ export function aufgabeVon(f: SimFrage): number {
   return 3;
 }
 
-/* Ist die Frage in der AP1-Simulation automatisch bewertbar? Quelle ist die Registry
-   (SIM_TYPEN aus TYP.simAuto), NICHT eine zweite Typenliste. Bei `bild` entscheidet
-   der unterTyp. */
+/* Ist die Frage in der AP1-Simulation zugelassen? Quelle ist die Registry (SIM_TYPEN aus TYP.simAuto)
+   PLUS die Zusatz-Typen der Simulation (`SIM_ZUSATZ`: Rechnen, Befehle und die offenen Aufgaben mit
+   Selbstbewertung – A130 Teil C, FT V2/V4), NICHT eine zweite Typenliste. Bei `bild` entscheidet
+   der unterTyp.
+   ⛔ ABWEICHUNG von `referenz/logik.js` (09.12.2026, bewusst): dort fehlen rechenassistent, kalkulation,
+      konsole, freitext, erklaeren – gemessen 326 Fragen M01–M07, die die Simulation nie zog (FT B2). */
 export function simBewertbar(f: SimFrage): boolean {
   const t = f.typ === "bild" ? (f.unterTyp || "mc") : f.typ;
-  return typeof t === "string" && SIM_TYPEN.indexOf(t) >= 0;   /* SIM_TYPEN enthaelt nur Strings */
+  return typeof t === "string" && SIM_TYPEN_AP1.indexOf(t) >= 0;   /* enthaelt nur Strings */
 }
 
 /* N38 Q1: `o` wird zur SimFrage, ohne zu behaupten. Ein `typ`, der kein Text ist, faellt heraus –
@@ -219,21 +223,77 @@ export function baueAP1Pruefung<T extends SimFrage>(opt: PruefungsOptionen<T>): 
   };
 }
 
-export interface Ergebnis {
+/** Eine Aufgabe der AP1 im Ergebnis – die EINE Punktzahl (A130 Teil C, FT B2, Nutzer-Entscheid F5, E096). */
+export interface AufgabenPunkte {
+  /** Index 0..3 in `AP1_AUFGABEN`. */
+  aufgabe: number;
+  /** Fragen, die ganz richtig sind (Anteil 1). */
+  richtig: number;
+  gesamt: number;
+  /** Erreichte Aufgabenpunkte, auf eine Dezimale. */
   punkte: number;
+  maxPunkte: number;
+  /** Erreichter Anteil der Aufgabe in ganzen Prozent. */
+  quote: number;
+}
+
+const runde1 = (x: number): number => Math.round(x * 10) / 10;
+const anteil01 = (x: unknown): number => (typeof x === "number" && isFinite(x) ? Math.max(0, Math.min(1, x)) : 0);
+
+/* Aufgabenpunkte: je Aufgabe zaehlt jede Frage gleich viel; die Aufgabe hat `punkte[a]` Punkte
+   (gewuerfelt 20–30, Summe 100); eine Frage bringt ihren Anteil `teil[i]` (0..1, Teilpunkte). Aufgaben ohne
+   Frage zaehlen nicht. ⛔ DAS ist die einzige Punktzahl: Kennzahl, Note und Tabelle „je Aufgabe“ lesen sie
+   hier – vorher zaehlte die Kennzahl Fragen und die Tabelle Aufgabenpunkte (FT B2: zwei Zahlen, die nicht
+   zueinander passen). Die Typ-Punkte `TYP_DATEN.punkte` wirken hier bewusst nicht. */
+export function aufgabenPunkte(
+  fragen: readonly SimFrage[], teil: readonly unknown[], punkte?: readonly number[] | null,
+): AufgabenPunkte[] {
+  const max = punkte && punkte.length === AP1_AUFGABEN.length ? punkte : AP1_AUFGABEN.map((a) => a.punkte);
+  const aus: AufgabenPunkte[] = [];
+  AP1_AUFGABEN.forEach((_a, bi) => {
+    let richtig = 0, gesamt = 0, summe = 0;
+    fragen.forEach((f, i) => {
+      if (aufgabeVon(f) !== bi) return;
+      gesamt++;
+      const t = anteil01(teil[i]);
+      summe += t;
+      if (t >= 1) richtig++;
+    });
+    if (!gesamt) return;
+    const maxPunkte = max[bi]!;
+    aus.push({
+      aufgabe: bi, richtig, gesamt, maxPunkte,
+      punkte: runde1(maxPunkte * summe / gesamt),
+      quote: Math.round(summe / gesamt * 100),
+    });
+  });
+  return aus;
+}
+
+export interface Ergebnis {
+  /** Erreichte Aufgabenpunkte (Summe der je Aufgabe auf eine Dezimale gerundeten Werte). */
+  punkte: number;
+  /** Die Punkte der Aufgaben, aus denen gefragt wurde (bei vier Aufgaben: 100). */
   gesamt: number;
   prozent: number;
   note: Note;
+  /** Fragen je Modul – `richtig` zaehlt Fragen mit vollem Anteil. */
   proModul: Record<string, { richtig: number; gesamt: number }>;
 }
 
-export function simErgebnis(fragen: readonly SimFrage[], korrekt: readonly unknown[]): Ergebnis { // korrekt: Array bool
-  const punkte = korrekt.filter(Boolean).length;
-  const prozent = fragen.length ? Math.round(punkte / fragen.length * 1000) / 10 : 0;
+/* Das Ergebnis aus Aufgabenpunkten: `teil[i]` ist der Punkteanteil 0..1 der Frage i (`teilpunkte.ts`).
+   ⛔ ABWEICHUNG von `referenz/logik.js` (09.12.2026, bewusst): dort zaehlt jede Frage 1 Punkt, ganz oder gar nicht. */
+export function simErgebnis(
+  fragen: readonly SimFrage[], teil: readonly unknown[], punkte?: readonly number[] | null,
+): Ergebnis {
+  const je = aufgabenPunkte(fragen, teil, punkte);
+  const summe = runde1(je.reduce((s, a) => s + a.punkte, 0));
+  const gesamt = je.reduce((s, a) => s + a.maxPunkte, 0);
+  const prozent = gesamt ? Math.round(summe / gesamt * 1000) / 10 : 0;
   const proModul: Ergebnis["proModul"] = {};
   fragen.forEach((f, i) => {
     const e = proModul[String(f.modul)] = proModul[String(f.modul)] ?? { richtig: 0, gesamt: 0 };   /* ohne modul: "undefined" wie vorher */
-    e.gesamt++; if (korrekt[i]) e.richtig++;
+    e.gesamt++; if (anteil01(teil[i]) >= 1) e.richtig++;
   });
-  return { punkte, gesamt: fragen.length, prozent, note: note(prozent), proModul };
+  return { punkte: summe, gesamt, prozent, note: note(prozent), proModul };
 }

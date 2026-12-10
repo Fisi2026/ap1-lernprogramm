@@ -171,7 +171,9 @@ describe("Auswertung (nichts beantwortet)", () => {
 
   it("Kennzahlen: 0 Punkte, 0 %, Note 6, nicht bestanden in Warnfarbe", async () => {
     const { anzahl } = await gebeAb();
-    expect(screen.getByText(`0 / ${anzahl}`)).toBeTruthy();
+    expect(anzahl).toBeGreaterThan(0);
+    /* A130 C (F5): die Kennzahl zaehlt Aufgabenpunkte (von 100), nicht Fragen. */
+    expect(screen.getByText(/^0 \/ \d+$/)).toBeTruthy();
     expect(screen.getByText("0 %")).toBeTruthy();
     expect(screen.getByText("Note 6")).toBeTruthy();
     const urteil = screen.getByText("Nicht bestanden");
@@ -183,10 +185,10 @@ describe("Auswertung (nichts beantwortet)", () => {
 
   it("je Aufgabe: 'richtig/gesamt', Punkte und ein leerer Balken (0 %)", async () => {
     await gebeAb();
-    const zeilen = screen.getAllByText(/ richtig · /);
+    const zeilen = screen.getAllByText(/ voll richtig · /);
     expect(zeilen.length).toBeGreaterThan(0);
     for (const z of zeilen) {
-      expect(z.textContent).toMatch(/^0\/\d+ richtig · 0 \/ \d+ Punkte \(0 %\)$/);
+      expect(z.textContent).toMatch(/^0 von \d+ Fragen voll richtig · 0 \/ \d+ Punkte \(0 %\)$/);
       const balken = z.parentElement!.querySelector(".bg-chart-1") as HTMLElement;
       expect(balken.style.width).toBe("0%");
     }
@@ -197,7 +199,7 @@ describe("Auswertung (nichts beantwortet)", () => {
     const punkte = [...document.querySelectorAll('[data-slot="accordion-trigger"]')] as HTMLElement[];
     expect(punkte).toHaveLength(anzahl);
     punkte.forEach((p, i) => {
-      expect(p.textContent).toMatch(new RegExp(`^falschFrage ${i + 1} — `));
+      expect(p.textContent).toMatch(new RegExp(`^(falsch|offen – bewerten)Frage ${i + 1} — `));
       expect(p.querySelector('[data-slot="badge"]')!.getAttribute("data-variant")).toBe("destructive");
     });
   });
@@ -237,5 +239,35 @@ describe("Auswertung (nichts beantwortet)", () => {
     await n.click(screen.getByRole("button", { name: "Zurück zum Start" }));
     expect(screen.getByRole("button", { name: "Prüfung starten" })).toBeTruthy();
     expect(screen.getByLabelText("Verlauf der Ergebnisse")).toBeTruthy();
+  });
+});
+
+/* A130 Teil C (FT V4, F10): offene Aufgaben – Selbstbewertung NACH der Abgabe, Punkte und Fehler-Deck ziehen mit. */
+describe("Offene Aufgaben (Selbstbewertung)", () => {
+  const mod = ["M01", "M04", "M03", "M05"];
+  const offenPool = (): Frage[] => mod.flatMap((m, a) => Array.from({ length: 4 }, (_, i) => ({
+    id: `${m}-sim${i}`, modul: m, thema: m === "M04" ? "Netzwerkgrundlagen" : "Thema", typ: "erklaeren", frage: `Erklären Sie Nr. ${a}-${i}.`,
+    musterloesung: "Muster.", schwierigkeit: 2, gebiet: "G", pruefungsteil: "AP1",
+  }) as unknown as Frage));
+
+  it("nach der Abgabe: Hinweis, Punkte vorlaeufig, Selbstbewertung hebt die Punkte; unter ½ ins Deck", async () => {
+    const n = nutzer();
+    render(<Buehne pool={offenPool()} />);
+    await starte(n);
+    await n.click(screen.getByRole("button", { name: "Abgeben" }));
+    expect(screen.getByText(/offene Aufgaben warten auf deine Selbstbewertung/)).toBeTruthy();
+    expect(screen.getByText("Punkte (vorläufig)")).toBeTruthy();
+    expect(screen.getByText(/^0 \/ \d+$/)).toBeTruthy();
+    /* noch nichts im Deck: eine unbewertete offene Aufgabe ist kein Fehler */
+    expect(Object.keys((JSON.parse(localStorage.getItem(LS_SCHLUESSEL)!) as { fehlerDeck: object }).fehlerDeck)).toEqual([]);
+    const klappe = [...document.querySelectorAll('[data-slot="accordion-trigger"]')][0] as HTMLElement;
+    await n.click(klappe);
+    await n.click(await screen.findByRole("button", { name: /^Wusste ich$/ }, { timeout: 5000 }));   /* der Akkordeon-Inhalt kommt mit der Animation */
+    expect(screen.queryByText(/^0 \/ \d+$/)).toBeNull();                       // Punkte stiegen
+    expect(klappe.textContent).toMatch(/^richtig/);
+    await n.click(screen.getByRole("button", { name: /^Wusste ich nicht/ }));
+    expect(klappe.textContent).toMatch(/^falsch/);
+    const deck = (JSON.parse(localStorage.getItem(LS_SCHLUESSEL)!) as { fehlerDeck: object }).fehlerDeck;
+    expect(Object.keys(deck).length).toBe(1);
   });
 });

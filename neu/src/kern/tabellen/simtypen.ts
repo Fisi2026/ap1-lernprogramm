@@ -1,0 +1,22 @@
+/* ============================================================================
+   A130 Teil C (09.12.2026): DIE TYPEN DER PRUEFUNGSSIMULATION – eigene Datei, damit `fragetypen.ts`
+   bytegleich zu `referenz/logik.js` bleibt (`tabellen.gleichheit.test.ts` haelt dort die Exportmenge fest).
+   ⛔ Importiert wird relativ mit Endung `.ts`, nie ueber `@/` (E49).
+   ============================================================================ */
+import { SIM_TYPEN } from "./fragetypen.ts";
+
+/* ---------------------------------------------------------------------------------------------
+   A130 Teil C (FT V2/V4, 09.12.2026): DIE TYPEN DER PRUEFUNGSSIMULATION = SIM_TYPEN + ZUSATZ
+   ⚠️ `TYP_DATEN.simAuto` in `fragetypen.ts` bleibt UNVERAENDERT (Gleichheit gegen `referenz/logik.js`, gehalten von
+      `tabellen.gleichheit.test.ts` und `bewertung.gleichheit.test.ts`). Die Simulation liest `SIM_ZUSATZ`
+      DAZU – eine Stelle, nicht ein zweiter Schalter je Typ.
+   · RECHNEN/BEFEHLE (V2): rechenassistent, kalkulation, konsole – gemessen 22/23/23 Fragen, die die
+     Simulation bisher nie zog; sie bewertet `gradeSim` schon heute (Teilpunkte: `kern/teilpunkte.ts`).
+   · OFFENE AUFGABEN (V4): freitext, erklaeren – gibt es keine Maschinen-Note; der Lerner bewertet nach
+     der Abgabe selbst gegen die Musterloesung (0 / ½ / 1, `OFFENE_TYPEN`).
+   ⛔ Nicht dabei (nicht gemessen, nur „ggf.“ im Bericht): fehlersuche, matrix, beschriftung. */
+export const SIM_ZUSATZ: string[] = ["rechenassistent", "kalkulation", "konsole", "freitext", "erklaeren"];
+/** Die offenen Typen: keine Maschinen-Wertung, Selbstbewertung nach der Abgabe. */
+export const OFFENE_TYPEN: string[] = ["freitext", "erklaeren"];
+/** Alle Typen, die in der Pruefungssimulation vorkommen duerfen. */
+export const SIM_TYPEN_AP1: string[] = SIM_TYPEN.concat(SIM_ZUSATZ);

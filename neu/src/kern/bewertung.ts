@@ -15,7 +15,7 @@
 import { TIPP_MINLAENGE } from "./tabellen/konfig.ts";
 import { da } from "./da.ts";
 import { TYP_DATEN, type TypDaten } from "./tabellen/fragetypen.ts";
-import { toleranzFuer, zahlAusText } from "./zahlen.ts";
+import { toleranzFuer, zahlAusText, zahlFuerSoll } from "./zahlen.ts";
 
 /** Die Felder, die die Bewerter lesen – je Typ ein Teil davon. */
 export interface BewertbareFrage {
@@ -78,9 +78,18 @@ export function normAntwort(s: unknown): string {
     .replace(/[\s.,;:!?]+$/, "")
     .replace(/^([0-9]+)\.0+$/, "$1");
 }
+/* A130 FT V9 (09.12.2026): Leerzeichen und Bindestrich zaehlen beim Vergleich nicht. „RAID5" = „RAID 5",
+   „Email" = „E-Mail", „25 %" = „25%". Ziffern bleiben erhalten (kein Leerzeichen ZWISCHEN zwei Ziffern, kein
+   fuehrender Bindestrich), damit „1 20"/„120" und „-5"/„5" getrennt bleiben; „stufe 1"/„stufe 3" ebenso. */
+export function lueckenSchluessel(s: unknown): string {
+  return normAntwort(s)
+    .replace(/(?<=[a-z])-+(?=[a-z])/g, "")
+    .replace(/(?<![0-9]) +| +(?![0-9])/g, "");
+}
 export function gradeLuecke(akzeptiert: readonly unknown[], eingabe: unknown): boolean {
   const e = normAntwort(eingabe);
-  return akzeptiert.some((a) => normAntwort(a) === e);
+  const k = lueckenSchluessel(eingabe);
+  return akzeptiert.some((a) => normAntwort(a) === e || lueckenSchluessel(a) === k);
 }
 /* TIPPFEHLER-TOLERANZ (2026-08-04, Nutzer-Entscheid). Levenshtein-Distanz GENAU 1, mit
    frühem Ausstieg – die volle Matrix wird nie gebraucht, weil alles ab Distanz 2 falsch ist.
@@ -181,7 +190,7 @@ export function gradeRechenassistent(frage: BewertbareFrage, eingaben: unknown):
        2 Dezimalen, 1 Cent). Das fängt abweichende Schreibweisen und Zwischenrundungen ab.
        Schritte ohne berechneten Wert bleiben beim bisherigen Schreibweisen-Vergleich.   */
     if (typeof s.wert === "number" && isFinite(s.wert)) {
-      const e = zahlAusText(eingaben[i]);
+      const e = zahlFuerSoll(eingaben[i], s.wert);
       if (!isFinite(e)) return false;
       return Math.abs(e - s.wert) <= toleranzFuer(s.dezimalen) + 1e-9;
     }
@@ -208,13 +217,42 @@ export function gradeTrace(frage: BewertbareFrage, eingaben: unknown): boolean {
 export function normBefehl(s: unknown): string {
   return String(s ?? "").trim().toLowerCase().replace(/\s+/g, " ").replace(/\s*([/|])\s*/g, "$1");
 }
+/* A130 FT V5 (09.12.2026): Vergleichsschluessel fuer Befehle. Windows nimmt `-all` wie `/all`, `.exe` ist
+   optional, die Reihenfolge der Schalter ist egal, und `-n 4` / `-c 4` (Anzahl) darf fehlen oder dazukommen
+   (Befund FT: `ping -n 4 127.0.0.1` galt als falsch). Je Teil einer Pipe getrennt; Argumente bleiben geordnet. */
+export function befehlSchluessel(s: unknown): string {
+  const roh = String(s ?? "").trim().toLowerCase().replace(/\s+/g, " ");
+  return roh.split("|").map((teil) => {
+    const [kopf, ...t] = teil.trim().replace(/^(\S+?)(\/\S*)/, "$1 $2").split(" ").filter(Boolean);
+    if (kopf === undefined) return "";
+    const befehl = kopf.replace(/\.exe$/, "");
+    const schalter: string[] = [];
+    const rest: string[] = [];
+    for (let i = 0; i < t.length; i++) {
+      const w = t[i] ?? "";
+      if (/^[-/][a-z?][a-z0-9-]*$/.test(w)) {
+        const n = "-" + w.slice(1);
+        if ((n === "-n" || n === "-c") && /^[0-9]+$/.test(t[i + 1] ?? "")) { i++; continue; }   /* Anzahl optional */
+        schalter.push(n);
+      } else rest.push(w);
+    }
+    return [befehl, ...schalter.sort(), ...rest].join(" ");
+  }).join("|");
+}
+function konsoleZeile(a: { akzeptiert?: readonly unknown[] }, eingabe: unknown): boolean {
+  const e = normBefehl(eingabe);
+  const k = befehlSchluessel(eingabe);
+  return (a.akzeptiert ?? []).some((ok) => normBefehl(ok) === e || (k !== "" && befehlSchluessel(ok) === k));
+}
+/** Je Aufgabe: richtig? (Markierung je Zeile in `fragetypen/Konsole.tsx`). */
+export function konsoleZeilen(frage: BewertbareFrage, eingaben: unknown): boolean[] {
+  const arr = Array.isArray(eingaben) ? eingaben : [];
+  return frage.aufgaben!.map((a, i) => konsoleZeile(a, arr[i]));
+}
 export function gradeKonsole(frage: BewertbareFrage, eingaben: unknown): boolean { // Array je Aufgabe
   const aufgaben = frage.aufgaben!;
   if (!Array.isArray(eingaben) || eingaben.length !== aufgaben.length) return false;
-  return aufgaben.every((a, i) => {
-    const e = normBefehl(eingaben[i]);
-    return (a.akzeptiert ?? []).some((ok) => normBefehl(ok) === e);
-  });
+  return aufgaben.every((a, i) => konsoleZeile(a, eingaben[i]));   /* every: bricht wie vorher bei der ersten falschen Zeile ab */
 }
 export function gradeKalkulation(frage: BewertbareFrage, eingaben: unknown): boolean { // {"r,c": wert} nur für Lösungszellen
   if (!eingaben) return false;
