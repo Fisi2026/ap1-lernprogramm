@@ -1,16 +1,24 @@
-# Zugprobe Fragenqualität – 10.12.2026 (ZWISCHENSTAND)
+# Zugprobe Fragenqualität – 10.12.2026 (ZWISCHENSTAND, alle fünf Berichte eingegangen)
 
 Plan und Nutzer-Entscheide: `docs/plaene/PLAN_ZUGPROBE.md`. Geprüft gegen main 321312b. **Noch nichts am Pool oder Code geändert.**
 
 | Teil | Stand | Rest |
 |---|---|---|
 | P1 Antwortmuster | fertig | Genus-Hinweise, Katalog 04.02/04.08 |
-| P2 Richtigkeit | läuft (Stand hier nicht enthalten) | 250 Fragen + 9 Fälle |
+| P2 Richtigkeit | fertig: 250/250 + 9 Fälle, 0× Schwere 1, 18× Schwere 2, 22× Schwere 3 | – |
 | P3 Rechnen/Bewertung | Teilbericht | Freitext in eigenen Worten, Lücken/Konsole, mc-Rechnungen, Generatoren, Simulation |
 | P4 Aussehen | fertig | Sprache 225/250 nur per Skript |
-| P5 Verständlichkeit | Teilbericht, 149/250 | 101 IDs (Anhang), 3 Funde Schwere 2 ohne zweiten Prüfer |
+| P5 Verständlichkeit | Teilbericht, 149/250 | 101 IDs (`zugprobe_2026-12/probe_P5_rest.json`), 3 Funde Schwere 2 ohne zweiten Prüfer |
 
-Dringendster Fund (P3, von der Leitung im Code nachgesehen): `neu/src/kern/bewertung.ts:79` schneidet „.000“ ab – „35“ gilt als richtig für „35.000“.
+Einzelberichte und Rohdaten: `docs/befunde/zugprobe_2026-12/`. P2 steht nur dort (`befund_P2.md`).
+
+## Als Nächstes
+1. **Ohne Rückfrage beheben** (Plan): P2 Klasse `loesung` (13), `tippfehler` (M03-008 samt Kurs `03_…md:748`, M06-740), `verweis` (M02-204, M07-417); P4 Klasse `tippfehler` (6: M03-930, M04-206, M04-106, M04-051, M04-514, M04-108). P5 nennt M01-512 und M04-033 „tippfehler“ – vorher prüfen, beides ändert eher Inhalt als Tippfehler.
+2. Reste P3 und P5 prüfen lassen.
+3. Übersichtsseite (Artifact), Rest dem Nutzer vorlegen, Prüfregeln vorschlagen, EIN Release (Bump erfragen). Danach A132 Antwortlängen, M08 zuerst.
+
+## Offene Frage an den Nutzer (gestellt, unbeantwortet)
+`neu/src/kern/bewertung.ts:79` schneidet „.000“ ab: „35“ gilt als richtig für „35.000“ (12 Fragen laut P3, Codezeile von der Leitung nachgesehen). Mit den Korrekturen beheben oder erst nach der Übersicht? Berührt den Entscheid vom 04.08. zum Tausenderpunkt (Kommentar Z. 68–71).
 
 ---
 
