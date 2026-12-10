@@ -745,7 +745,7 @@ Der Bildschirm steht **seitlich** (im rechten Winkel) zum Fenster, nicht mit Bli
 
 - **Energy Star:** International anerkannt, Mindestanforderungen für Stromverbrauch
 - **Blauer Engel:** Deutsches Gütesiegel, hohe Umweltstandards, Langlebigkeit
-- **EPEAT:** Electronics Product Environmental Assessment Tool, auch Recyclingfähigkeit bewertet
+- **EPEAT:** Electronic Product Environmental Assessment Tool, auch Recyclingfähigkeit bewertet
 - **80 PLUS:** Effizienzsiegel für Netzteile; mit steigender Stufe (Bronze → Silver → Gold → Platinum → Titanium) steigt der garantierte Wirkungsgrad von ca. 82 % bis über 92 % (abhängig von Auslastung)
 
 ### Übertragungsraten und Rechenbeispiele

@@ -1,0 +1,29 @@
+M04-231 0 alias ll="ls -l"=0 | alias ll='ls -l' =1
+M04-915 0 cd /var/log/=0 | cd /var/log=1
+M04-915 2 chmod 0755 start.sh=0 | chmod u=rwx,go=rx start.sh=0
+M04-916 2 kill -15 4321=0 | kill -term 4321=0 | kill -9 4321=0
+M04-916 1 ps -ef=0
+M04-983 2 ls -la=0 | ls -al=0 | ll=0 | ls -l .=0
+M04-984 2 cp -a /daten /daten_sicherung=0 | cp -r /daten/ /daten_sicherung=0
+M04-985 0 mkdir -p /home/user/projekt/=0
+M04-985 2 grep 'ERROR' /var/log/syslog=0 | grep ERROR /var/log/syslog=1 | grep -i error /var/log/syslog=0 | cat /var/log/syslog | grep ERROR=0
+M04-986 1 find /var/log -name *.log=0 | find /var/log -type f -name "*.log"=0 | find /var/log -iname "*.log"=0
+M04-986 2 rm -R /tmp/altdaten=1 | rm -fr /tmp/altdaten=0 | rm -r /tmp/altdaten/=0
+M04-987 2 systemctl status sshd.service=0 | sudo systemctl status sshd=0 | service ssh status=0
+M04-987 1 ps -ef=0
+M04-914 1 ping 8.8.8.8=1 | ping -c 5 8.8.8.8=1
+M04-975 1 ping -n 10 8.8.8.8=1
+M04-979 1 chkdsk c: /r=0 | chkdsk /f c:=1 | chkdsk /f=0
+M04-979 2 gpupdate=0
+M04-913 1 netstat -ano=0 | netstat -a -n -o=0
+M04-913 0 route print -4=0
+M04-911 1 ping 8.8.8.8 -n 4=1
+M04-052 3 tracert -d 8.8.8.8=0
+M04-912 1 arp -g=0
+M04-916 1 ps -aux=1
+M04-981 0 ss -tuln=0 | ss -tulp=0 | netstat -tulpen=0
+M04-982 0 nmcli device=0
+M04-982 1 nmcli connection=0 | nmcli con=0
+M04-977 1 getmac /v /fo list=0
+M04-984 0 chmod u=rwx,g=rx,o= backup.sh=0
+M04-053 0 IPCONFIG /ALL=1 | ipconfig/all=1 | ipconfig -all=1 | ipconfig.exe /all=1

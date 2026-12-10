@@ -1,0 +1,50 @@
+## M01-054 bild | Im abgebildeten Netzplan verzögert sich Vorgang C um 3 Tage. Um wie viele Tage verschiebt sich das Projektende?
+   R: "Um 3 Tage – C liegt auf dem kritischen Pfad und hat keinen Puffer"
+## M02-029 mc | Die Rheder Küchenstudio GmbH vergleicht drei Serverangebote mit einer Nutzwertanalyse. Gewichtung zunächst: Preis 30 %, Leistung 25 %, Support 25 %, Energieeffizienz 20 %. Punkte (1–10) in dieser Reihenfolge: Angebot A 9/6/5/5, Angebot B 6/9/8/7, Angebot C 8/8/6/6. Die Geschäftsführung ändert die Gewichtung auf Preis 45 %, Leist
+   R: "Angebot C gewinnt jetzt mit einem Gesamtnutzwert von 7,40; B (7,25) und A (7,05) folgen, weil das höher gewichtete Kriterium Preis die 8 Punkte von C stärker zählen lässt."
+## M02-030 mc | Die Hörstel Fliesenhandel GmbH benötigt 40 Monitore und vergleicht zwei Angebote. Lieferant X: Listeneinkaufspreis 200,00 EUR je Stück, 5 % Rabatt, 2 % Skonto, Fracht 120,00 EUR. Lieferant Y: Listeneinkaufspreis 215,00 EUR je Stück, 12 % Rabatt, 3 % Skonto, Fracht 80,00 EUR. Die Skontofrist wird bei beiden eingehalten. Welches A
+   R: "Lieferant Y: Bezugspreis 7.420,96 EUR gegenüber 7.568,00 EUR bei X, also 147,04 EUR günstiger – obwohl Y den höheren Listenpreis hat; Rabatt, Skonto und Fracht kehren die Reihenfolge um."
+## M02-103 mc | Die Lindenthal Druckerei GmbH führt eine Nutzwertanalyse für zwei neue Server durch. Angebot A: 7,4 Punkte, Angebot B: 7,5 Punkte. Die Differenz beträgt nur 0,1 Punkte. Welche Maßnahme ist sinnvoll, um eine robuste Entscheidung zu treffen?
+   R: "Sensitivitätsanalyse durchführen, um kritische Gewichtungen zu prüfen und ggf. neu zu verhandeln"
+## M02-301 mc | Die Wahlbrink Getriebetechnik GmbH erhält ein Angebot: Listenpreis 5.000 EUR, Mengenrabatt 12%, Skonto 2,5% bei Zahlung innerhalb von 14 Tagen, Lieferkosten 150 EUR. Berechne den Bezugspreis (Gesamtkosten).
+   R: "5.000 × 0,88 × 0,975 + 150 = 4.440 EUR"
+## M02-304 mc | Die Isenbeck Brauerei GmbH & Co. KG hat zwei Server-Angebote per Nutzwertanalyse bewertet: Angebot A = 7,2 Punkte, Angebot B = 7,3 Punkte. Die anschließende Sensitivitätsanalyse zeigt: Erhöht man die Gewichtung des Kriteriums Preis von 30 auf 35 %, führt plötzlich Angebot A. Wie ist dieses Ergebnis zu bewerten?
+   R: "Die Entscheidung ist nicht robust – schon eine kleine Verschiebung der Gewichtung kehrt sie um"
+## M03-058 mc | Die Lindhorster Druckerei GmbH investiert 24.000 EUR in ein neues Dokumentenmanagementsystem. Dadurch spart sie jährlich 9.600 EUR an Papier-, Porto- und Personalkosten. Die geplante Nutzungsdauer beträgt 3 Jahre. Nach welcher Zeit hat sich die Investition amortisiert?
+   R: "nach 2,5 Jahren (30 Monaten)"
+## M03-074 mc | Die Salzufler Getränkehandel GmbH beschafft einen Arbeitsplatzrechner und vergleicht zwei Geräte über eine Nutzungsdauer von 5 Jahren. Gerät A: 780,00 EUR, 120 Watt Leistungsaufnahme, kein Restwert. Gerät B: 940,00 EUR, 65 Watt, Restwert 100,00 EUR. Für beide gelten: 8 Stunden täglich an 220 Arbeitstagen im Jahr, Strompreis 0,32
+   R: "Gerät B mit 1.198,04 EUR gegenüber 1.292,92 EUR bei Gerät A: Der höhere Kaufpreis wird durch die geringeren Stromkosten und den Restwert mehr als ausgeglichen."
+## M03-075 mehrfach | Die Lübbecker Sanitätshaus GmbH führt für 36.000,00 EUR eine neue Lagerverwaltungssoftware ein. Sie spart jährlich 21.000,00 EUR Personalkosten, verursacht aber 3.000,00 EUR zusätzliche Betriebskosten im Jahr; als Rückfluss gilt die Einsparung abzüglich der Mehrkosten. Die geplante Nutzungsdauer beträgt 4 Jahre. Welche Aussagen 
+   R: undefined
+## M03-078 mc | Ein Server der Marienmünsteraner Steuerberatung GmbH benötigt dauerhaft 450 Watt Leistung am Netzteilausgang und läuft rund um die Uhr (8.760 Stunden im Jahr). Netzteil A (80 PLUS Bronze) hat einen Wirkungsgrad von 85 %, Netzteil B (80 PLUS Gold) von 90 % und kostet 90,00 EUR mehr. Der Strompreis beträgt 0,30 EUR je Kilowattstun
+   R: "Nach rund 14 Monaten: Netzteil A nimmt rund 529 Watt auf, Netzteil B 500 Watt; die Differenz von rund 29 Watt kostet im Jahr etwa 77 EUR Strom."
+## M03-105 mc | Ein Server hat eine 16-Core-CPU mit 3,5 GHz Taktfrequenz und Hyperthreading. Wie viele logische Prozessorkerne (Threads) stehen dem Betriebssystem zur Verfügung?
+   R: "32 Threads"
+## M03-717 mc | Das IT-Systemhaus Denkendorfer Netzwerktechnik erzielt in einem Geschäftsjahr eine Gesamtleistung von 900.000,00 EUR. Für Hardware, Software und Fremdleistungen zahlt es 540.000,00 EUR an Vorlieferanten. Wie hoch ist die Wertschöpfung?
+   R: "360.000,00 EUR"
+## M04-045 mc | Ein Arbeitsplatz der Hallertauer Verpackungstechnik GmbH erreicht keine Webseiten über ihren Namen. Die Diagnose ergibt: ping auf das Standardgateway 192.168.10.1 und ping 8.8.8.8 antworten, ping www.beispiel.de meldet, dass der Host nicht gefunden wurde, und nslookup www.beispiel.de endet in einer Zeitüberschreitung. ipconfig /
+   R: "Der von Hand eingetragene DNS-Server 192.168.10.5 antwortet nicht: Die Einstellung auf automatischen Bezug per DHCP umstellen, danach den DNS-Zwischenspeicher mit ipconfig /flushdns leeren und mit nslookup erneut prüfen."
+## M05-123 mehrfach | Für den Prozess „Benutzerkonto anlegen“ gilt das Ziel: 95 % der neuen Konten sind am ersten Arbeitstag bereit. Die Messung nach einem Monat ergibt 80 %; häufigste Ursache sind fehlende Angaben im Antragsformular. Welche Schritte gehören jetzt zur Act-Phase des PDCA-Zyklus? (Mehrere Antworten richtig)
+   R: undefined
+## M06-018 mc | Ein Unternehmen hat 200 GB Datenbestand. Montag erfolgt eine Vollsicherung. Von Dienstag bis Freitag entstehen täglich 20 GB neue oder geänderte Daten. Wie viel Speicherplatz wird für die differenziellen Tagessicherungen von Dienstag bis Freitag insgesamt benötigt?
+   R: "200 GB"
+## M06-027 mc | Wie viele Festplatten braucht ein RAID 5 mindestens?
+   R: "3"
+## M06-074 mc | Wie viele Festplatten braucht ein RAID 10 mindestens?
+   R: "4"
+## M06-229 mc | Bei der Bielefelder Druckerei GmbH sind 25 Beschäftigte ständig mit der automatisierten Verarbeitung personenbezogener Daten befasst. Die Geschäftsführung fragt, ob sie einen Datenschutzbeauftragten benennen muss und woraus sich das ergibt. Was ist richtig?
+   R: "Ja: Das BDSG ergänzt hier die DSGVO und verlangt die Benennung in der Regel ab 20 solchen Personen."
+## M07-101 mc | Die Sanderbusch Wasserversorgung AG vereinbart in einem Service Level Agreement eine Verfügbarkeit von 99,5 %. Der Monat hat 30 Tage = 720 Stunden. Wie viel Ausfallzeit ist maximal erlaubt?
+   R: "3 Stunden 36 Minuten"
+## M07-103 mc | Ein Auftrag an die Kettelhack Netzwerktechnik GmbH über die Lieferung und Installation von Servern ist mit einer Konventionalstrafe von 0,5 % des Auftragswerts pro Werktag Verzug geregelt, maximal 5 % der Gesamtsumme. Der Auftrag kostet 100.000 EUR und die Lieferung verspätet sich um 15 Werktage. Wie hoch ist die Konventionalstr
+   R: "5.000 EUR (Deckelung erreicht)"
+## M07-308 mc | Ein Cloud-Dienst sichert im SLA 99,0 % Verfügbarkeit zu. Der Abrechnungsmonat hat 31 Tage. Wie viele Stunden pro Monat darf der Service maximal offline sein, ohne dass die vereinbarten Service-Credits fällig werden?
+   R: "7,44 Stunden"
+## M07-313 mc | Eine Software-Implementierung war mit Kosten von 60.000 EUR und Dauer von 12 Wochen geplant. Tatsächlich entstanden Kosten von 63.000 EUR und die Dauer betrug 13 Wochen. Welchen Kostenerreichungsgrad in Prozent ergibt die Nachkalkulation?
+   R: "105 % (5 % Überschreitung)"
+## M04-572 mc | Die Lease-Zeit bei der Hollmann Gerätebau GmbH beträgt 8 Stunden. Ein Client hat seine Lease um 07:00 Uhr erhalten, der DHCP-Server ist seit 08:00 Uhr ausgefallen. Ab wann versucht der Client, die Lease bei einem beliebigen DHCP-Server per Broadcast zu verlängern?
+   R: "um 14:00 Uhr – nach 87,5 % der Lease (T2)"
+## M03-785 mc | Ein Administrator hat für einen Serverraum eine Last von 1950 W berechnet und will eine USV mit der Angabe 2000 Voltampere (Scheinleistung) kaufen. Der Hersteller nennt einen Leistungsfaktor von 0,8. Wie ist der Kauf zu bewerten?
+   R: "Ungeeignet: 2000 Voltampere × 0,8 ergeben nur 1600 W Wirkleistung"
+## M02-770 mc | Ein Lieferant nennt für Material einen Listenpreis von 1.000 EUR. Zierenberger Materialhandel erhält 10 % Rabatt und nutzt 2 % Skonto; hinzu kommen 50 EUR Bezugskosten (Fracht). Wie hoch ist der Bezugspreis (Einstandspreis)?
+   R: "Zieleinkaufspreis 900 EUR (−10 %), abzüglich 2 % Skonto = 882 EUR, plus 50 EUR Bezugskosten = 932 EUR."

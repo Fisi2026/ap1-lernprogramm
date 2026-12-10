@@ -13,7 +13,7 @@ Plan und Nutzer-Entscheide: `docs/plaene/PLAN_ZUGPROBE.md`. Geprüft gegen main 
 Einzelberichte und Rohdaten: `docs/befunde/zugprobe_2026-12/`. P2 steht nur dort (`befund_P2.md`).
 
 ## Als Nächstes
-1. **Ohne Rückfrage beheben** (Plan): P2 Klasse `loesung` (13), `tippfehler` (M03-008 samt Kurs `03_…md:748`, M06-740), `verweis` (M02-204, M07-417); P4 Klasse `tippfehler` (6: M03-930, M04-206, M04-106, M04-051, M04-514, M04-108). P5 nennt M01-512 und M04-033 „tippfehler“ – vorher prüfen, beides ändert eher Inhalt als Tippfehler.
+1. ✅ **Erledigt 10.12.2026, BUILD_LOG 405** (dazu Zusatzfund M08-105; „35“ ≠ „35.000“ behoben, Nutzer-Entscheid). **Ohne Rückfrage beheben** (Plan): P2 Klasse `loesung` (13), `tippfehler` (M03-008 samt Kurs `03_…md:748`, M06-740), `verweis` (M02-204, M07-417); P4 Klasse `tippfehler` (6: M03-930, M04-206, M04-106, M04-051, M04-514, M04-108). P5 nennt M01-512 und M04-033 „tippfehler“ – vorher prüfen, beides ändert eher Inhalt als Tippfehler.
 2. Reste P3 und P5 prüfen lassen.
 3. Übersichtsseite (Artifact), Rest dem Nutzer vorlegen, Prüfregeln vorschlagen, EIN Release (Bump erfragen). Danach A132 Antwortlängen, M08 zuerst.
 

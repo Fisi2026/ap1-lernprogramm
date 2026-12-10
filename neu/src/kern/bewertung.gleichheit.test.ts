@@ -187,6 +187,7 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
   });
 
   it("die Teilpunkte (…Treffer) und dropdownAkzeptiert: gleich fuer jede passende Frage", () => {
+    let nullregel = 0;
     const paar: Array<[string, string]> = [["mtf", "mtfTreffer"], ["szenario2", "szenario2Treffer"], ["kreuztabelle", "kreuztabelleTreffer"]];
     let n = 0;
     for (const [typ, fn] of paar) {
@@ -202,11 +203,19 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
         n++;
         expect(bewertung.dropdownAkzeptiert(l as never)).toEqual((L.dropdownAkzeptiert as Fn)(l));
         for (const e of ["", "x", ...tippVarianten(((l as { optionen: string[] }).optionen)[0])]) {
-          expect(bewertung.gradeDropdownText({ luecken: [l] }, [e])).toBe((L.gradeDropdownText as Fn)({ luecken: [l] }, [e]));
+          /* BEKANNT seit Zugprobe P3 (10.12.2026, Nutzer-Entscheid): normAntwort kuerzt nur noch ein/zwei
+             Dezimalnullen – „1“ gilt nicht mehr als „1.000“ (L kuerzt jede Nullfolge). Nur diese Faelle weichen ab. */
+          const ist = bewertung.gradeDropdownText({ luecken: [l] }, [e]);
+          const soll = (L.gradeDropdownText as Fn)({ luecken: [l] }, [e]);
+          const neueRegel = [e, ...(l as { optionen: string[] }).optionen]
+            .some((s) => bewertung.normAntwort(s) !== (L.normAntwort as Fn)(s));
+          if (ist !== soll && neueRegel) { nullregel++; continue; }   // nur ABWEICHENDE Urteile mit Ursache Null-Regel
+          expect(ist).toBe(soll);
         }
       }
     }
     expect(n).toBeGreaterThan(300);
+    expect(nullregel).toBeGreaterThan(0);   // die bekannte Abweichung ist wirklich da (sonst Regel pruefen)
   });
 
   it("Text- und Zahlen-Hilfen: gleich an Grenzfaellen", () => {

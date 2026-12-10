@@ -1,0 +1,96 @@
+## M01-101 dropdown | Ein Projekt hat folgende Vorgänge: A (4 Tage), B (3 Tage, nach A), C (2 Tage, nach A), D (5 Tage, nach B und C), E (2 Tage, nach D). Die Projektdauer beträgt ___ Tage. Der Gesamtpuffer von Vorgang C berechnet sich wie folgt: SEZ(C)=___ (von D abhängig), SAZ(C)=___ (SEZ−Dauer), FAZ(C)=___ (nach A). GP(C) = SAZ(C) − FAZ(C) = ___.
+   R: ["14","7","5","4","1"]
+## M01-117 mc | Die Ammerland Pflegedienst gGmbH erstellt eine Vorkalkulation für ein Server-Upgrade. Material: 3.000 €, IT-Techniker 40 h à 95 €/h (höherer Satz für kritisches System), Konfiguration/Test 2.500 € pauschal. Angebotssumme (Netto)?
+   R: "3.000 + (40 × 95) + 2.500 = 9.300 €"
+## M02-007 mc | Die Aalbeck Speditionsgesellschaft mbH erhält für ein Server-Upgrade ein Angebot mit Listenpreis 2.000 EUR, 10 % Mengenrabatt, 2 % Skonto bei Zahlung innerhalb von 10 Tagen, plus 50 EUR Lieferkosten. Welche ist die korrekte Bezugspreis-Berechnung?
+   R: "2.000 EUR − 10 % Rabatt = 1.800 EUR, davon − 2 % Skonto = 1.764 EUR, + 50 EUR = 1.814 EUR"
+## M02-104 dropdown | In einer Nutzwertanalyse wird ein Kriterium mit 6 Punkten und 25 % Gewichtung bewertet. Der Teilnutzwert ist ___ . Die Summe aller Teilnutzwerte ergibt den ___ .
+   R: ["1,5","Gesamtnutzwert"]
+## M02-118 dropdown | Bei einer Nutzwertanalyse werden drei Angebote mit vier Kriterien bewertet. Angebot A erhält folgende Punkte: Preis 8, Leistung 7, Service 6, Garantie 9. Die Gewichtung ist: Preis 40%, Leistung 30%, Service 20%, Garantie 10%. Der Teilnutzwert für Preis ist ___ , der Gesamtnutzwert von Angebot A ist ___ .
+   R: ["3,2","7,4"]
+## M02-302 mc | Ein Lieferant bietet: „50 Tage netto, 2% Skonto bei Zahlung innerhalb von 10 Tagen.“ Ein Unternehmen erhält einen Bankkredit zu 7% p.a. Welcher effektive Jahreszins steckt im Skontoverzicht, und sollte das Unternehmen Skonto nutzen?
+   R: "Effektivzins rund 18,4 % p. a. — das Skonto sollte genutzt werden, notfalls per Bankkredit (18,4 % gegen 7 %)"
+## M03-006 dropdown | Eine 2,5 GB große Datei soll über eine 100 Mbit/s-Leitung übertragen werden. Die Übertragungsdauer beträgt ___ Sekunden.
+   R: ["200"]
+## M03-007 dropdown | Ein Monitor mit 200 W Stromverbrauch läuft täglich 10 Stunden lang über 100 Betriebstage im Jahr. Bei einem Strompreis von 0,30 €/kWh betragen die jährlichen Energiekosten ___ Euro.
+   R: ["60"]
+## M03-016 dropdown | Ein Router mit einem 80 PLUS Gold Netzteil (η = 90%) wird in der Brackwede Recyclinghof GmbH täglich 16 Stunden betrieben. Der Router zieht dabei 150 W Eingangsleistung. Berechnet man ein Jahr mit 250 Betriebstagen, liegt der Energieverbrauch bei ___ kWh/Jahr.
+   R: ["600"]
+## M03-076 mc | Die Steinheimer Möbelhaus GmbH plant einen Server für 3 Jahre. Kauf: 12.000,00 EUR, Betriebskosten (Strom, Wartung, Support) 1.800,00 EUR im Jahr, Restwert nach 3 Jahren 3.000,00 EUR. Angebot L1 (Operating-Leasing): 390,00 EUR im Monat, Wartung und Support im Preis enthalten, Strom 600,00 EUR im Jahr. Angebot L2 (Finanzierungsleasing): 330,00 EUR im Monat; Wartung, Support und 
+   R: "Kauf (14.400,00 EUR), Operating-Leasing L1 (15.840,00 EUR), Finanzierungsleasing L2 (17.280,00 EUR); beim Leasing zählen Raten und verbleibende Betriebskosten, beim Kauf mindert der Restwert die Kosten."
+## M03-086 mc | In der Kanzlei Hartmann arbeiten 30 Mitarbeiter in einem Stern-Netz mit einem zentralen Switch im Verteilerschrank. Fällt er aus, steht das Netz rund 3 Stunden; das ist im letzten Jahr zweimal durch Stromausfälle im Schrank passiert. Eine Mitarbeiterstunde kostet 45 EUR. Vorgeschlagen sind ein zweiter Switch (600 EUR) und eine USV für den Schrank (450 EUR), beides einmalig. Wie
+   R: "Die Maßnahmen lohnen sich: Ausfallschaden 30 × 3 h × 45 EUR = 4.050 EUR je Ausfall, 8.100 EUR im Jahr, gegen einmalig 1.050 EUR. Der zweite Switch beseitigt den Single Point of Failure, die USV überbrückt den Stromausfall."
+## M03-101 dropdown | Ein digitales Produktfoto hat eine Auflösung von 4000 × 3000 Pixel und eine Farbtiefe von 24 Bit (3 Byte pro Pixel). Die unkomprimierte Dateigröße beträgt ___ MB.
+   R: ["36"]
+## M03-102 mc | Eine Datentransferleitung übertrug 1,25 GB Daten in genau 100 Sekunden. Wie schnell ist die Übertragungsrate in Megabit pro Sekunde (Mbit/s)?
+   R: "100 Mbit/s"
+## M03-104 mc | Für einen Gaming-PC werden folgende Komponenten eingeplant: CPU 250 W, GPU 350 W, Speicher und weitere Geräte 100 W. Das Netzteil sollte mit 20 % Reserve dimensioniert werden. Welche Nennleistung wird empfohlen?
+   R: "840 W"
+## M03-119 dropdown | Ein Arbeitsplatz-PC (250 W durchschnittlich) wird in der Rennebaum Zeitarbeit GmbH täglich 10 Stunden betrieben, 220 Tage pro Jahr. Bei einem Strompreis von 0,35 €/kWh betragen die Energiekosten dieses PCs über 3 Jahre ___ Euro.
+   R: ["577,50"]
+## M03-224 dropdown | Die Rietberg Möbelwerkstatt GmbH kauft einen Server für 10.000 € auf Kredit. Der Kredit läuft 2 Jahre zu 5 % Zinsen pro Jahr und wird am Ende in einer Summe zurückgezahlt. Die Finanzierungskosten betragen ___ €, der Server kostet damit insgesamt ___ €.
+   R: ["1.000","11.000"]
+## M03-226 freitext | Die Harsewinkel Landtechnik GmbH braucht einen Server für 3 Jahre und vergleicht zwei Angebote. Kauf auf Kredit: Kaufpreis 12.500 €, Kredit über die volle Summe zu 4 % Zinsen pro Jahr, am Ende der 3 Jahre in einer Summe zurückgezahlt; Betriebskosten 1.000 € pro Jahr; Restwert nach 3 Jahren 20 % des Kaufpreises. Leasing: 420 € pro Monat, Betriebskosten in der Rate enthalten. Ber
+   R: "Kauf auf Kredit: Finanzierungskosten (Zinsen) 12.500 € × 4 % × 3 Jahre = 1.500 €. Betriebskosten 1.000 € × 3 = 3.000 €. Restwert 20 % von 12.500 € = 2.500 €. Gesamtkosten: 12.500 + 1.500 + 3.000 − 2.500 = 14.500 €. Leasing: 420 € × 36 Monate = 15.120"
+## M03-303 dropdown | Ein Produktionsdrucker der Vosskuhl Kfz-Werkstatt GmbH hat im Druckbetrieb eine Leistungsaufnahme von 1.000 W und wird täglich 6 Stunden betrieben, an 240 Arbeitstagen pro Jahr. Bei einem Strompreis von 0,32 €/kWh betragen die jährlichen Energiekosten ___ Euro.
+   R: ["460,80"]
+## M03-304 dropdown | Ein 80 PLUS Gold Netzteil (η = 90 %) liefert eine Ausgangsleistung von 500 W an einen Server. Die aufgenommene Eingangsleistung beträgt ___ W.
+   R: ["556"]
+## M03-305 dropdown | Die Ehrbach Filmproduktion GmbH lädt eine 3 GB große Datei über eine 100 Mbit/s-Verbindung herunter. Die Übertragungsdauer beträgt ___ Sekunden.
+   R: ["240"]
+## M03-317 freitext | Ein IT-Dienstleister kauft Server-Hardware für 12.000 EUR und Softwarelizenzen für 3.000 EUR ein und verkauft die installierte Lösung für 22.000 EUR. Berechnen Sie die Wertschöpfung und erläutern Sie, welche Positionen Vorleistungen sind.
+   R: "Die Wertschöpfung ist die Differenz zwischen dem Wert der erbrachten Leistung und den von Dritten bezogenen Vorleistungen. Vorleistungen sind hier die Server-Hardware mit 12.000 EUR und die Softwarelizenzen mit 3.000 EUR, zusammen also 15.000 EUR; be"
+## M03-709 mc | Die Alsfelder Bildarchiv GmbH vergleicht zwei Netzwerkspeicher für ein Archiv von 7,4 TiB: Gerät A wird mit 8 TB beworben, Gerät B mit 7,5 TiB. Der Einkauf hält A für das größere Gerät. Wie ist das zu beurteilen?
+   R: "A ist kleiner: 8 TB sind dezimal gerechnet rund 7,28 TiB und reichen für das Archiv nicht. Nur B mit 7,5 TiB fasst die 7,4 TiB — der Vergleich zweier Angaben verlangt dieselbe Einheit."
+## M03-715 mc | Die Bergedorfer Laborbedarf GmbH vergleicht zwei Angebote für eine Auswertungssoftware. Angebot A: einmaliger Kauf für 4.800,00 EUR, danach keine weiteren Kosten. Angebot B: 0,25 EUR je Auswertung, keine Grundgebühr. Ab welcher Zahl von Auswertungen ist der Kauf günstiger?
+   R: "ab mehr als 19.200 Auswertungen"
+## M03-723 dropdown | Eine Festplatte wird vom Hersteller mit 500 GB beworben (dezimal gerechnet). Das Betriebssystem rechnet binär und zeigt daher ca. ___ GiB an. Der „fehlende“ Speicherplatz ist ___.
+   R: ["465","nur ein Umrechnungseffekt (dezimale vs. binäre Präfixe)"]
+## M04-065 mc | Für ein Auftragssystem der Wehner Büromöbel GmbH ist ein Budget von 60.000 EUR vorgesehen. Es wird um 15 % gekürzt. Die Kosten der Anforderungen im Lastenheft: Musskriterium 1 = 18.000 EUR, Musskriterium 2 = 22.000 EUR, Kannkriterium A (Smartphone-App) = 6.000 EUR, Kannkriterium B (mehrsprachige Oberfläche) = 14.000 EUR. Der Auftraggeber will so wenig wie möglich streichen. Wel
+   R: "Kannkriterium B streichen: Die Kosten sinken auf 46.000 EUR und liegen unter dem gekürzten Budget von 51.000 EUR; die Musskriterien bleiben."
+## M04-907 mc | Das Pflichtenheft der Marienfelder Kunststofftechnik GmbH für 25 Arbeitsplätze ist vom Auftraggeber freigegeben. Zwei Wochen später verlangt er fünf zusätzliche Arbeitsplätze. Der Auftragnehmer kalkuliert je Arbeitsplatz 2 Stunden zu 80 EUR. Wie ist vorzugehen?
+   R: "Die Erweiterung läuft über einen Änderungsantrag: Mehrpreis 5 × 2 Stunden × 80 EUR = 800 EUR, die Ergänzung wird vereinbart und im Pflichtenheft nachgezogen"
+## M06-028 lueckentext | Ein Server hat vier Festplatten mit je 2 TB. Als RAID 5 stehen netto ___ TB zur Verfügung, als RAID 10 netto ___ TB.
+   R: "[[\"6\",\"6 TB\",\"6,0\"],[\"4\",\"4 TB\",\"4,0\"]]"
+## M06-045 lueckentext | Ein RAID 6 aus sechs Platten mit je 4 TB hat eine Nettokapazität von ___ TB. Es verkraftet den Ausfall von ___ Platten.
+   R: "[[\"16\",\"16 TB\",\"16,0\"],[\"2\",\"zwei\",\"Zwei\"]]"
+## M06-088 mc | Die Hartmann Planungsbüro GmbH braucht für einen Dateiserver mindestens 10 TB nutzbaren Speicher. Außerdem dürfen zwei beliebige Platten gleichzeitig ausfallen, ohne dass Daten verloren gehen. Es stehen Platten mit je 4 TB zur Wahl. Welche Lösung erfüllt beide Vorgaben mit den wenigsten Platten?
+   R: "RAID 6 mit 5 Platten: (5 − 2) × 4 TB = 12 TB netto; die doppelte Parität verkraftet zwei beliebige Plattenausfälle gleichzeitig."
+## M06-092 lueckentext | Ein Dateiserver soll mindestens 12 TB nutzbar bieten; es stehen Platten mit je 4 TB zur Verfügung. Als RAID 5 werden ___ Platten benötigt, als RAID 10 ___ Platten. Das RAID 10 braucht also ___ Platten mehr; bei 120 EUR je Platte sind das ___ EUR Mehrkosten.
+   R: "[[\"4\",\"vier\"],[\"6\",\"sechs\"],[\"2\",\"zwei\"],[\"240\",\"240 EUR\",\"240,00\"]]"
+## M07-102 dropdown | Ein Service Level Agreement garantiert 99,9 % Verfügbarkeit bei einem Monat mit 720 Stunden. Die maximale Ausfallzeit darf ___ Minuten nicht überschreiten. Rechnung: 720 × 60 × ___ = das Ergebnis aus der ersten Lücke.
+   R: ["43,2","0,001"]
+## M07-104 freitext | Ein Unternehmen beauftragt die Lohbrück IT-Systeme GmbH mit einer IT-Lösung zum Auftragswert von 20.000 EUR. Vereinbart ist eine Konventionalstrafe von 0,3 % je Werktag Verzug, maximal 5 % der Gesamtsumme. Die Lieferung verspätet sich um 8 Werktage. Berechnen Sie die Konventionalstrafe und prüfen Sie, ob die Deckelung greift.
+   R: "Berechnung Konventionalstrafe: 20.000 EUR × 0,3 % × 8 Werktage = 20.000 × 0,003 × 8 = 480 EUR. Deckelung: 5 % von 20.000 EUR = 1.000 EUR. Da 480 EUR < 1.000 EUR, greift die Deckelung NICHT. Die fällige Konventionalstrafe beträgt 480 EUR. Dies ist wir"
+## M07-118 mc | Ein Kunde beauftragt die Rothenmoor Infrastrukturservice GmbH mit einer Infrastruktur-Migration (Auftragswert 80.000 EUR, Lieferfrist 12 Wochen). Nach 16 Wochen ist das Projekt immer noch nicht abgeschlossen (4 Wochen Verzug). Der Kunde hat mit Konventionalstrafen von 500 EUR/Woche und maximaler Deckelung 5 % gerechnet, kündigt jetzt den Vertrag. Welche Rechte und Konsequenzen 
+   R: "Rücktritt nach erfolgloser Nachfrist + Konventionalstrafe (2.000 EUR für 4 Wochen) + Schadensersatz bei Verschulden"
+## M07-314 freitext | Ein IT-Projekt der Windheim Projektbetreuung GmbH wurde mit einem Budget von 40.000 EUR geplant. In der Nachkalkulation stellt sich heraus: Die Hochrechnung zum Projektstand ergab Gesamtkosten von 34.000 EUR. Davon sind noch nicht angefallene Restarbeiten über 6.000 EUR entfallen, weil eine Automatisierung sie überflüssig gemacht hat; dafür kamen Nacharbeiten wegen Kundenverzög
+   R: "(1) Gesamtkosten: 34.000 EUR (Hochrechnung) − 6.000 EUR (entfallene Restarbeiten) + 2.000 EUR (Nacharbeiten) = 30.000 EUR. (2) Kostenerreichungsgrad: (30.000 EUR / 40.000 EUR) × 100 % = 75 %. Das Projekt hat nur 75 % der geplanten Kosten gekostet – 2"
+## M03-778 erklaeren | Aufgabe 1A: Ein mittelständisches Unternehmen betreibt einen zentralen Serverraum. Dort befinden sich: zwei Core-Switches, vier Access-Switches, zwei physische Server, ein zentrales NAS-System, eine Firewall, eine zentrale USV. Die beiden Core-Switches sind redundant miteinander verbunden. Beide hängen aber an derselben USV. Nach einem Stromausfall von etwa 15 Minuten treten fo
+   R: "Erwartete Aussagen (je 1 Punkt):\n• a) Gesamte Leistungsaufnahme: 450 W + 550 W + 80 W + 80 W + 4 × 40 W + 60 W + 180 W = 1560 W.\n• b) Mindestleistung mit 25 % Reserve: 1560 W × 1,25 = 1950 W.\n• c) Die Leistung allein reicht nicht: USVs werden in Volt"
+## M03-783 lueckentext | Die Ostwald Laborbedarf GmbH plant eine USV für ihren Serverraum: zwei Server mit je 350 W, zwei Core-Switches mit je 75 W, vier Access-Switches mit je 30 W, eine Firewall mit 50 W und ein NAS mit 180 W. Die gesamte Leistungsaufnahme beträgt ___ W. Mit 25 % Reserve muss die USV mindestens ___ W liefern. Bei einem Leistungsfaktor von 0,8 entspricht das einer Scheinleistung von _
+   R: "[[\"1200\",\"1200 W\",\"1.200\"],[\"1500\",\"1500 W\",\"1.500\"],[\"1875\",\"1875 VA\",\"1.875\"]]"
+## M06-545 erklaeren | Aufgabe 5: Ein Unternehmen betreibt einen Dateiserver mit vier Festplatten zu je 4 TB. Die Geschäftsführung möchte die Ausfallsicherheit erhöhen. 5.1 (4 Punkte, je RAID-Level 1 Punkt): Berechnen Sie die nutzbare Speicherkapazität für die folgenden RAID-Konfigurationen: RAID 0 mit vier Festplatten, RAID 1 mit zwei der vier Festplatten, RAID 5 mit vier Festplatten, RAID 10 mit vi
+   R: "Erwartete Aussagen (je 1 Punkt):\n• RAID 0 mit vier Platten: 4 × 4 TB = 16 TB – Striping ohne Redundanz, die volle Kapazität ist nutzbar.\n• RAID 1 mit zwei Platten: 4 TB – Spiegelung, die zweite Platte enthält eine identische Kopie.\n• RAID 5 mit vier "
+## M06-551 lueckentext | Das NAS der Hollmann Gerätebau GmbH hat vier Platten zu je 4 TB und läuft als RAID 5. Netto stehen damit ___ TB zur Verfügung. Die IT stellt auf RAID 6 um: Dann bleiben ___ TB, dafür verkraftet das NAS ___ gleichzeitige Plattenausfälle.
+   R: "[[\"12\",\"12 TB\"],[\"8\",\"8 TB\"],[\"2\",\"zwei\",\"2 Platten\"]]"
+## M06-552 lueckentext | Ein Dateiserver hat sechs Festplatten zu je 3 TB. Als RAID 0 stehen netto ___ TB zur Verfügung, als RAID 5 ___ TB, als RAID 6 ___ TB und als RAID 10 ___ TB.
+   R: "[[\"18\",\"18 TB\"],[\"15\",\"15 TB\"],[\"12\",\"12 TB\"],[\"9\",\"9 TB\"]]"
+## M03-626 mehrfach | Die IT der Hollmann Gerätebau GmbH baut in einen Entwicklungsrechner mit 450-Watt-Netzteil eine Grafikkarte mit 300 W Leistungsaufnahme ein. Die übrigen Komponenten brauchen unter Last zusammen rund 200 W. Mit welchen Problemen ist zu rechnen? (Mehrere Antworten richtig)
+   R: ["Abschalten oder Neustart unter Last, weil der Überlastschutz des Netzteils auslöst","Abstürze beim Rendern, weil die Spannung in Lastspitzen einbricht","Hitze und kürzere Lebensdauer des Netzteils durch Betrieb an der Grenze"]
+## M03-628 szenario2 | Für den neuen CAD-Arbeitsplatz der Hollmann Gerätebau GmbH plant die IT folgende Leistungsaufnahme unter Last: CPU 125 W, Grafikkarte 220 W, Mainboard 50 W, RAM 10 W, NVMe-SSD 10 W, Lüfter 15 W. Üblich sind Netzteile mit 450, 550, 650 und 750 W.
+   R: ["430 W; mit Reserve 559 W → Netzteil mit 650 W","Gold hat den höheren Wirkungsgrad: weniger Abwärme und geringere Stromkosten bei gleicher Leistung"]
+## M03-629 mc | Für einen Konstruktionsrechner der Eckhardt Maschinenbau GmbH sind geplant: CPU 170 W, Grafikkarte 285 W, Mainboard und RAM 60 W, zwei SSDs je 8 W, Lüfter und Pumpe 20 W. Die IT rechnet mit 25 % Reserve. Welches Netzteil ist die kleinste passende Wahl?
+   R: "750 W"
+## M01-990 hotspot | Ein Vorgang der Ebsdorfergrunder Projektservice GmbH hat im Netzplan folgende Werte: FAZ = 5 Tage, Dauer = 4 Tage, SAZ = 7 Tage. Berechne den Gesamtpuffer (GP) und klicke das Feld mit dem richtigen Wert an.
+   R: "\"\""
+## M01-991 hotspot | Vorgang „Serverkonfiguration“ bei der Weimarer Serverbetreuung GmbH: FAZ = 8 Tage, Dauer = 6 Tage, Gesamtpuffer GP = 3 Tage. Berechne den spätesten Anfangszeitpunkt (SAZ) und klicke das richtige Feld an.
+   R: "\"\""
+## M01-992 beschriftung | Im dargestellten Netzplan der Cappeler Bauprojekte GmbH sind vier Vorgänge mit ihren Dauern angegeben (A=4 Tage, B=6 Tage, C=3 Tage, D=2 Tage). Auf A folgen B und C, D folgt auf B und C. Berechne für jeden Vorgang den Gesamtpuffer und ordne den nummerierten Vorgängen den passenden Status zu.
+   R: "\"\""
+## M02-926 szenario2 | Die Borkener Bürotechnik GmbH holt für neue Switches zwei Angebote ein. Angebot A: Listenpreis 4.000,00 EUR netto, 10 % Rabatt, 2 % Skonto, Frachtkosten 120,00 EUR. Angebot B: Listenpreis 3.900,00 EUR netto, 5 % Rabatt, 3 % Skonto, Frachtkosten 80,00 EUR. Skonto wird in beiden Fällen genutzt.
+   R: ["Der Bezugspreis: Listenpreis abzüglich Rabatt und Skonto, zuzüglich der Bezugskosten","Angebot A mit einem Bezugspreis von 3.648,00 EUR"]
+## M03-910 szenario2 | Für 20 neue Büroarbeitsplätze liegen zwei Angebote vor. Angebot A: 620,00 EUR je Gerät, Leistungsaufnahme 60 W. Angebot B: 700,00 EUR je Gerät, Leistungsaufnahme 30 W. Kalkuliert wird mit 2.000 Betriebsstunden pro Jahr, einer Nutzungsdauer von 5 Jahren und einem Strompreis von 0,30 EUR/kWh. Wartung und Support sind bei beiden Angeboten gleich.
+   R: ["Die Gesamtkosten über die Nutzungsdauer (TCO): Anschaffung zuzüglich Betriebs-, Energie-, Support- und Entsorgungskosten","Angebot B mit 15.800,00 EUR, also 200,00 EUR unter Angebot A (16.000,00 EUR)"]
+## M03-771 mc | PC A kostet 500 € Anschaffung und 90 €/Jahr Energie; PC B kostet 700 € Anschaffung und 25 €/Jahr Energie. Nutzungsdauer 5 Jahre, sonstige Kosten gleich. Welche TCO-Aussage stimmt?
+   R: "TCO_A = 500 + 5·90 = 950 €, TCO_B = 700 + 5·25 = 825 €; über 5 Jahre ist B trotz höherem Kaufpreis um 125 € günstiger."

@@ -256,7 +256,7 @@
           "",
           "In der Summe ist Leasing meist teurer – der Leasinggeber trägt Kapitalbindung und Restwertrisiko und lässt sich das bezahlen.",
           "",
-          "Beim üblichen Operating-Leasing bilanziert der Leasinggeber. Der Leasingnehmer bucht die Rate als Aufwand.",
+          "Beim Leasing bilanziert in der Regel der Leasinggeber als Eigentümer. Der Leasingnehmer bucht die Rate als Aufwand.",
           "",
           "Umgekehrt: Die Verfügungsgewalt ist eingeschränkt. Der Leasingnehmer ist nicht Eigentümer; Umbauten und vorzeitige Rückgabe sind vertraglich geregelt."
         ],
@@ -625,10 +625,10 @@
           "",
           "Das ist der Bareinkaufspreis – die Bezugskosten von 20,00 € wurden noch nicht hinzugerechnet.",
           "Hier wurde nur der Rabatt berücksichtigt und die Bezugskosten addiert, das Skonto aber vergessen.",
-          "Hier wurden Rabatt und Skonto fälschlich addiert (17 %) und vom Listenpreis abgezogen; die beiden Nachlässe werden jedoch nacheinander berechnet."
+          "Hier wurden Rabatt und Skonto fälschlich addiert (17 %) und vom Listenpreis abgezogen, und die Bezugskosten von 20,00 € fehlen ganz. Die beiden Nachlässe werden nacheinander berechnet."
         ],
         "erklaerungKurz": "1.200,00 € − 15 % = 1.020,00 € (Zieleinkaufspreis). Davon 2 % Skonto: 1.020,00 € × 0,98 = 999,60 € (Bareinkaufspreis). Zuzüglich 20,00 € Bezugskosten ergibt sich ein Bezugspreis von 1.019,60 €.",
-        "erklaerungLang": "Gerechnet wird schrittweise, nicht mit einer Summe der Prozentsätze. Schritt 1 – Rabatt: 1.200,00 € × 0,85 = 1.020,00 €. Schritt 2 – Skonto vom bereits rabattierten Betrag: 1.020,00 € × 0,98 = 999,60 €. Schritt 3 – Bezugskosten: 999,60 € + 20,00 € = 1.019,60 €. Wer stattdessen 17 % am Stück abzieht, kommt auf 996,00 € und rechnet damit das Skonto fälschlich auf den vollen Listenpreis. Für alle zwölf Geräte ergibt sich ein Gesamtbezugspreis von 12 × 1.019,60 € = 12.235,20 €.",
+        "erklaerungLang": "Gerechnet wird schrittweise, nicht mit einer Summe der Prozentsätze. Schritt 1 – Rabatt: 1.200,00 € × 0,85 = 1.020,00 €. Schritt 2 – Skonto vom bereits rabattierten Betrag: 1.020,00 € × 0,98 = 999,60 €. Schritt 3 – Bezugskosten: 999,60 € + 20,00 € = 1.019,60 €. Wer stattdessen 17 % am Stück abzieht und die Bezugskosten vergisst, kommt auf 996,00 € und rechnet damit das Skonto fälschlich auf den vollen Listenpreis. Für alle zwölf Geräte ergibt sich ein Gesamtbezugspreis von 12 × 1.019,60 € = 12.235,20 €.",
         "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation"
       },
       {
@@ -792,7 +792,7 @@
           "",
           "",
           "",
-          "Nacharbeit nach dem Auftreten des Fehlers gehört zu den internen Fehlerkosten, nicht zu Verhütungs- oder Prüfkosten.",
+          "Nacharbeit nach dem Auftreten des Fehlers gehört zu den Fehlerkosten, nicht zu Verhütungs- oder Prüfkosten.",
           ""
         ],
         "erklaerungKurz": "Fehlerverhütungskosten (Schulung, Qualitätsplanung, Testfallpflege) und Prüfkosten (die eigentliche Testdurchführung) fallen an, bevor ein Fehler wirksam wird. Nacharbeit nach dem Auftreten des Fehlers zählt dagegen zu den Fehlerkosten.",
