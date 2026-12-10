@@ -3,7 +3,7 @@
  "aufgaben": [
   {
    "id": "A131",
-   "titel": "Zugprobe Fragenqualität: Befunde P1–P5 zusammenführen, Tippfehler/Lösungen/Kursverweise beheben, Rest dem Nutzer vorlegen (docs/plaene/PLAN_ZUGPROBE.md)",
+   "titel": "Zugprobe Fragenqualität: Korrekturen ohne Rückfrage erledigt (BUILD_LOG 405); Restberichte P3/P5 liegen vor (befund_P3_rest.md – offen 48 Rechenfragen, generatoren.ts, Simulation), ohne Rückfrage noch M04-993/M04-994 „(Index n)“ und M08-105 § 22 Abs. 3 (befund_P5_rest.md); dann Übersichtsseite mit allen frage-nutzer-Funden dem Nutzer vorlegen, EIN Release (Bump fragen) (docs/plaene/PLAN_ZUGPROBE.md)",
    "status": "offen",
    "wer": "chat",
    "beleg": "PLAN_ZUGPROBE, Nutzer 10.12."
@@ -222,7 +222,7 @@
   },
   {
    "id": "A101",
-   "titel": "Plugin fisi 1.3.34 in web.de installieren (Nutzer), danach bash tools/plugin/ordnerhash.sh <Ordner> gegen SOLL fisi-lernapp=30fea50b hooks=f95c6a53 und tools/plugin/installiert.txt nachziehen (gmail erledigt 10.12.); Zweig sicherung/leitung28-2026-12-09 auf dem Remote löschen (Auto-Modus lehnte ab)",
+   "titel": "Zweig sicherung/leitung28-2026-12-09 auf dem Remote löschen (Auto-Modus lehnte ab); Plugin 1.3.34 in beiden Konten bestätigt (web.de 10.12., BUILD_LOG 405)",
    "status": "offen",
    "wer": "chat",
    "beleg": "BUILD_LOG 398, 399"

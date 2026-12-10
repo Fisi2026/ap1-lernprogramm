@@ -1,0 +1,36 @@
+netzmaske im letzten Oktett lautet ___, und je Subnetz sind ___ Hosts nutzbar. Das 7. Subnetz (das erste beginnt bei .0) beginnt bei 192.168.100.___ .
+M04-058 0 4 Bits=0 | 4 Bit=0
+M04-058 2 255.255.255.240=0 | .240=0
+M04-058 3 14 Hosts=0 | 14 Geräte=0
+M04-121 0 Netz-ID=0 | Netzteil=0 | Netzadresse=0 | Network-ID=0 | Netzwerkteil=0
+M04-121 1 Host-ID=0 | Hostteil=0 | Geräteteil=0
+M04-121 2 Präfix=0 | Prefix=0
+M04-121 3 10.0.0.0/8 =1 | 10.0.0.0 /8=1 | 10/8=0
+M03-311 0 Einkauf=0 | Beschaffungsprozess=0
+M03-311 1 Fertigung=0 | Herstellung=0 | Leistungserstellung=1
+M03-311 2 Vertrieb=0 | Verkauf=0 | Absatzprozess=0
+M03-311 3 unterstützende Prozesse=0 | Supportprozess=1 | Unterstützungsaktivitäten=0 | Querschnittsfunktionen=0
+M04-030 0 Abgrenzung=0 | Nicht-Ziele=0 | Kannkriterien=0
+M04-030 1 Muss-Anforderungen=1 | Pflichtkriterien=0 | Mussziele=0
+M05-113 0 DIN EN ISO 9000:2015=0 | ISO9000=1 | EN ISO 9000=0
+M05-113 1 ISO 9001:2015=0 | DIN ISO 9001=0
+M05-113 2 KVP-Prozess=0 | Kaizen=0 | kontinuierliche Verbesserung=0
+M05-114 0 Verhütungskosten=0 | Vorbeugungskosten=0
+M05-114 1 Fehlerentdeckungskosten=0 | Prüf- und Fehlerentdeckungskosten=0
+M05-114 2 Interne Fehlerkosten=1 | interner Fehlerkosten=1 | Nacharbeitskosten=0
+M06-028 0 6TB=1 | 6 Terabyte=0
+M06-092 3 240 €=0 | 240,00 EUR=0 | 240 Euro=0
+M06-312 1 technische=1 | technischen Maßnahmen=0
+M06-313 2 Bekanntwerden der Verletzung=0 | Kenntnis=0 | Kenntniserlangung=0
+M07-224 1 schlüssige=0 | stillschweigend=1 | konkludenten=1
+M07-418 1 Organisationsdiagramm=0 | Organisationsplan=0 | Organigram=1 | Organisationsschaubild=0
+M02-207 0 Inhaltsübersicht=0 | Gliederung=0 | Tagesordnung=0
+M02-207 1 Lösungsansatz=0 | Lösungskonzept=0
+M02-207 2 Varianten=0 | Angebotsvarianten=0 | Lösungsvarianten=0
+M02-207 3 Next Steps=0 | weiteren Schritte=0 | weitere Vorgehen=0
+M03-783 0 1.200 W=0 | 1200W=1
+M03-783 2 1.875 VA=0 | 1875VA=1 | 1875 W=0
+M06-045 1 2 Platten=0 | zwei Platten=0
+M06-551 0 12TB=1 | 12 Terabyte=0
+M08-351 0 Analyse der Aufgaben=0
+M06-060 0 Intrusion-Detection-System=1 | Intrusion Detection=0

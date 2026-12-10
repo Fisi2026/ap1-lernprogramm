@@ -492,14 +492,14 @@
       {
         "optionen": [
           "wirtschaftlicher als geplant",
-          "günstiger als geplant",
-          "unwirtschaftlich",
+          "erheblich günstiger als geplant",
+          "unwirtschaftlicher als geplant",
           "exakt im Plan"
         ],
         "loesung": 2
       }
     ],
-    "erklaerungKurz": "Die Nachkalkulation vergleicht die tatsächlichen mit den geplanten Kosten. Werte über 100 % zeigen Mehrkosten und ein unwirtschaftliches Projekt.",
+    "erklaerungKurz": "Die Nachkalkulation vergleicht die tatsächlichen mit den geplanten Kosten. Werte über 100 % zeigen Mehrkosten – das Projekt war unwirtschaftlicher als geplant.",
     "erklaerungLang": "Der Kostenerreichungsgrad der Nachkalkulation lautet: (Tatsächliche Kosten ÷ Geplante Kosten) × 100 %.\n• Sie ist zentral für das Projektcontrolling und zeigt, ob ein Projekt wirtschaftlich war.\n• Ein Ergebnis von 100 % bedeutet, dass Realität und Plan identisch sind – eine perfekte Schätzung.\n• Über 100 % zeigt Mehrkosten – der Gewinn fällt geringer aus als kalkuliert.\n• Unter 100 % zeigt Effizienzgewinn.\n• Werte deutlich über 100 % (z. B. 120 %) signalisieren Schätzungs- oder Ausführungsprobleme, die analysiert werden müssen.\nMerke: Ist geteilt durch Soll ist der Kostenerreichungsgrad – mehr als hundert Prozent heißt teurer als geplant. Die Kostenabweichung ist derselbe Wert minus 100 Punkte.",
     "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation (Kostenerreichungsgrad)"
   },
@@ -1935,8 +1935,8 @@
         true
       ]
     ],
-    "erklaerungKurz": "Werkvertrag: Erfolg, Abnahme, Fälligkeit mit Abnahme. Dienstvertrag: nur sorgfältiges Tätigwerden. Kaufvertrag: Erfolg in Form der mangelfreien Sache, aber keine Abnahme im Rechtssinn.",
-    "erklaerungLang": "Die Tabelle trennt drei Vertragsarten, die im IT-Alltag ständig nebeneinander vorkommen.\n• Der Werkvertrag schuldet einen ERFOLG – das fertige, funktionierende Netz. Dazu gehören die Abnahme (§ 640 BGB, nicht an eine Form gebunden) und die Fälligkeit der Vergütung erst danach.\n• Der Dienstvertrag schuldet das sorgfältige TÄTIGWERDEN, nicht das Ergebnis: Ein Wartungsvertrag nach Stunden ist der typische Fall. Keine Abnahme, Vergütung nach Zeit.\n• Der Kaufvertrag schuldet ebenfalls einen Erfolg, nämlich die mangelfreie Sache – aber es gibt keine Abnahme im Rechtssinn, sondern Übergabe und Gefahrübergang.\n• Die Mängelhaftung für die gekaufte SACHE (§ 437 BGB) ist die Kaufvertrags-Spalte; der Werkvertrag hat sein eigenes Pendant, die Mängelhaftung am WERK (§ 634 BGB).\nMerke: Die Frage „Erfolg oder Bemühen?“ entscheidet fast alles Weitere – Abnahme, Fälligkeit und Haftung hängen daran.",
+    "erklaerungKurz": "Werkvertrag: Erfolg, Abnahme, Fälligkeit mit Abnahme. Dienstvertrag: nur sorgfältiges Tätigwerden. Kaufvertrag: Erfolg in Form der mangelfreien Sache, aber keine Billigung wie beim Werk.",
+    "erklaerungLang": "Die Tabelle trennt drei Vertragsarten, die im IT-Alltag ständig nebeneinander vorkommen.\n• Der Werkvertrag schuldet einen ERFOLG – das fertige, funktionierende Netz. Dazu gehören die Abnahme (§ 640 BGB, nicht an eine Form gebunden) und die Fälligkeit der Vergütung erst danach.\n• Der Dienstvertrag schuldet das sorgfältige TÄTIGWERDEN, nicht das Ergebnis: Ein Wartungsvertrag nach Stunden ist der typische Fall. Keine Abnahme, Vergütung nach Zeit.\n• Der Kaufvertrag schuldet ebenfalls einen Erfolg, nämlich die mangelfreie Sache – aber keine Abnahme als Billigung eines Ergebnisses (§ 640 BGB); die Abnahme nach § 433 Abs. 2 BGB meint nur die Entgegennahme der Sache.\n• Die Mängelhaftung für die gekaufte SACHE (§ 437 BGB) ist die Kaufvertrags-Spalte; der Werkvertrag hat sein eigenes Pendant, die Mängelhaftung am WERK (§ 634 BGB).\nMerke: Die Frage „Erfolg oder Bemühen?“ entscheidet fast alles Weitere – Abnahme, Fälligkeit und Haftung hängen daran.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im Vergleich (§§ 433, 611, 631 BGB)"
   },
   {
@@ -3659,10 +3659,10 @@
     "feedback1": [
       "Richtig: Der Vorbehalt erhält die Mängelrechte und lässt die Kanzlei trotzdem am Montag arbeiten.",
       "Falsch: Ohne Vermerk verliert die Kanzlei für genau diesen bekannten Mangel Nacherfüllung, Minderung und Rücktritt.",
-      "Falsch: Möglich, aber unnötig – der Vorbehalt löst dieselbe Lage, ohne den Arbeitsbeginn zu verschieben."
+      "Falsch: Wegen eines unwesentlichen Mangels darf die Abnahme nicht verweigert werden (§ 640 Abs. 1 Satz 2 BGB). Der Vorbehalt löst dieselbe Lage, ohne den Arbeitsbeginn zu verschieben."
     ],
     "erklaerungKurz": "Die Abnahme unter Vorbehalt verbindet beides: Der Kunde kann arbeiten, und die Mängelrechte am vermerkten Mangel bleiben erhalten (§ 640 Abs. 3 BGB).",
-    "erklaerungLang": "Der Fall stellt die Frage, die in der Prüfung regelmäßig kommt: abnehmen oder nicht, wenn ein Rest offen ist.\n• Die Abnahme unter Vorbehalt ist der übliche Weg – der Mangel wird ausdrücklich vermerkt, mit Frist zur Nachbesserung.\n• Rechtsfolge ohne Vorbehalt: Nach § 640 Abs. 3 BGB verliert der Auftraggeber für einen bekannten Mangel Nacherfüllung, Minderung und Rücktritt.\n• Die Abnahme zu verweigern wäre zulässig, verschiebt aber den Arbeitsbeginn und die Fälligkeit der Vergütung, ohne dem Kunden mehr Rechte zu geben.\n• Die übrigen Rechtsfolgen treten mit der Abnahme in jedem Fall ein: Gefahrenübergang, Beginn der Verjährungsfrist, Fälligkeit der Rechnung.\nMerke: Bekannter Mangel gehört ins Protokoll – der Vorbehalt kostet nichts und rettet die Rechte.",
+    "erklaerungLang": "Der Fall stellt die Frage, die in der Prüfung regelmäßig kommt: abnehmen oder nicht, wenn ein Rest offen ist.\n• Die Abnahme unter Vorbehalt ist der übliche Weg – der Mangel wird ausdrücklich vermerkt, mit Frist zur Nachbesserung.\n• Rechtsfolge ohne Vorbehalt: Nach § 640 Abs. 3 BGB verliert der Auftraggeber für einen bekannten Mangel Nacherfüllung, Minderung und Rücktritt.\n• Die Abnahme zu verweigern ist bei einem unwesentlichen Mangel wie diesem nicht zulässig (§ 640 Abs. 1 Satz 2 BGB) und würde zudem den Arbeitsbeginn und die Fälligkeit der Vergütung verschieben, ohne dem Kunden mehr Rechte zu geben.\n• Die übrigen Rechtsfolgen treten mit der Abnahme in jedem Fall ein: Gefahrenübergang, Beginn der Verjährungsfrist, Fälligkeit der Rechnung.\nMerke: Bekannter Mangel gehört ins Protokoll – der Vorbehalt kostet nichts und rettet die Rechte.",
     "verweis": "Modul 07, Abschnitt 7.6 – Abnahme unter Vorbehalt"
   },
   {
@@ -4686,7 +4686,7 @@
     "frage": "Erkläre den Begriff: Gefahrenübergang (im Kontext der Abnahme).",
     "musterloesung": "Der Gefahrenübergang ist der Zeitpunkt, ab dem der AUFTRAGGEBER das Risiko trägt, wenn das Werk beschädigt, zerstört oder verloren geht. VOR Abnahme: Das Risiko trägt der AUFTRAGNEHMER – wird der Server auf der Baustelle ohne Verschulden eines Beteiligten durch einen Wasserschaden zerstört, muss er trotzdem neu leisten und erhält dafür keine zusätzliche Vergütung. NACH Abnahme: Das Risiko trägt der AUFTRAGGEBER – wenn der Server unmittelbar nach Abnahme durch Blitzschlag zerstört wird, trägt der Auftraggeber den Schaden (es sei denn, es war eine Folge von Mängeln). Der Gefahrenübergang ist AUTOMATISCH mit der Abnahme verbunden (§ 644 BGB). Dies ist bedeutsam für Versicherungen: Nach Abnahme sollte der Auftraggeber die Versicherung auf das neue Werk übertragen.",
     "erklaerungKurz": "Mit Abnahme geht das Risiko vom Auftragnehmer auf den Auftraggeber über. Ab sofort trägt der Auftraggeber den Schaden, wenn das Werk beschädigt wird.",
-    "erklaerungLang": "Der Gefahrenübergang ist der Moment, in dem das Risiko vom Auftragnehmer auf den Auftraggeber wechselt.\n• Solange der Auftragnehmer die Gefahr trägt, muss er bei zufälligem Untergang oder Beschädigung neu leisten – auch ohne eigenes Verschulden, z. B. bei Transport oder Lagerung.\n• Mit der Abnahme vollzieht sich der Wechsel: Der Auftraggeber trägt nun das Risiko.\n• Das hat versicherungsrechtliche Konsequenzen – ab der Abnahme sollte der Auftraggeber das Werk selbst versichern.\n• Praktisch ist das oft keine große Änderung, da die Baustelle bereits von der Auftraggeber-Versicherung abgedeckt ist.\nMerke: Rechtlich ist der Gefahrenübergang ein klarer Punkt: Mit der Abnahme – meist durch die Unterschrift unter das Protokoll belegt – geht die Gefahr über (§ 644 BGB).",
+    "erklaerungLang": "Der Gefahrenübergang ist der Moment, in dem das Risiko vom Auftragnehmer auf den Auftraggeber wechselt.\n• Solange der Auftragnehmer die Gefahr trägt, muss er bei zufälligem Untergang oder Beschädigung neu leisten – auch ohne eigenes Verschulden, z. B. bei Transport oder Lagerung.\n• Mit der Abnahme vollzieht sich der Wechsel: Der Auftraggeber trägt nun das Risiko.\n• Das hat versicherungsrechtliche Konsequenzen – ab der Abnahme sollte der Auftraggeber das Werk selbst versichern.\nMerke: Rechtlich ist der Gefahrenübergang ein klarer Punkt: Mit der Abnahme – meist durch die Unterschrift unter das Protokoll belegt – geht die Gefahr über (§ 644 BGB).",
     "verweis": "Modul 07, Abschnitt 7.6 – Gefahrenübergang bei Abnahme (§ 644 BGB)",
     "schluesselbegriffe": {
       "pflicht": [
@@ -5782,7 +5782,7 @@
     "musterloesung": "Ein erster Hebel ist die Verringerung der Hierarchiestufen zwischen Support und Entscheidung. Muss ein Mitarbeitender für jede Ersatzteilbestellung oder Kulanzentscheidung eine Instanz höher fragen, entstehen Liege- und Wartezeiten, die keinen Wert schaffen; werden Entscheidungsbefugnisse bis zu einer festen Wertgrenze auf die Sachbearbeiterstelle verlagert, sinkt die Durchlaufzeit, ohne dass zusätzliche Vorleistungen eingekauft werden müssen – die Wertschöpfung je Auftrag steigt. Ein zweiter Hebel ist die eindeutige Zuordnung der Weisungswege. Erhält der Support Anweisungen sowohl vom Teamleiter als auch aus den Fachabteilungen, entstehen Kompetenzkonflikte und Doppelarbeit; die Umstellung auf eindeutige Zuständigkeiten, etwa durch ein Stabliniensystem mit klar beratender statt weisungsbefugter Fachabteilung, beseitigt widersprüchliche Aufträge. Ergänzend lässt sich die Aufgabensynthese neu ausrichten: Werden Stellen nach Kundengruppen statt nach Verrichtungen gebildet, entfallen Übergaben zwischen Stellen, die jeweils Wartezeit und Fehlerrisiko erzeugen. Alle drei Ansätze setzen an der Struktur an und nicht an zusätzlichem Personal, senken also die unproduktiven Anteile der Durchlaufzeit.",
     "erklaerungKurz": "Hebel der Aufbauorganisation sind flachere Hierarchien mit verlagerter Entscheidungsbefugnis und eindeutige Weisungswege. Beide senken Warte- und Abstimmungszeiten, ohne Vorleistungen zu erhöhen.",
     "erklaerungLang": "Die Aufgabe verlangt ausdrücklich Hebel der Aufbauorganisation – also an der Struktur, nicht am Ablauf oder am Personalbestand.\n• Entscheidungsbefugnis verlagern: Jede Rückfrage nach oben ist Wartezeit ohne Wertzuwachs. Eine Wertgrenze, bis zu der die Stelle selbst entscheidet, wirkt sofort.\n• Weisungswege eindeutig machen: Widersprüchliche Anweisungen aus Linie und Fachabteilung sind das Kennzeichen des Mehrliniensystems und erzeugen Doppelarbeit.\n• Stellen nach Kundengruppen statt nach Verrichtungen bilden: Jede Übergabe zwischen Stellen kostet Zeit und erzeugt Fehlerrisiko.\n• Der Bezug zur Wertschöpfung: Sie ist der Unterschied zwischen Leistungswert und Vorleistungen. Strukturhebel senken die unproduktive Zeit, ohne die Vorleistungen zu erhöhen.\nMerke: Wer bei einer Organisationsaufgabe mehr Personal fordert, hat die Frage nach der Struktur nicht beantwortet.",
-    "verweis": "Modul 07, Abschnitt 7.4 – Aufbau- und Ablauforganisation",
+    "verweis": "Modul 07, Abschnitt 7.4 – Handlungs- und Entscheidungsspielräume (Aufbauorganisation als Hebel)",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -5981,9 +5981,9 @@
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
-      "Der Innendienst ist eine Abteilung unter dem Vertriebsleiter, nicht eine Führungsposition.",
+      "Der Innendienst steht eine Ebene tiefer unter dem Vertriebsleiter, seine Leitung also nicht direkt unter der Geschäftsführung.",
       "",
-      "Ein Sachbearbeiter ist ein operatives Team unter dem Innendienst.",
+      "Ein Sachbearbeiter ist eine ausführende Stelle unter dem Innendienst.",
       "Einen Buchhalter zeigt das Organigramm nicht – die Buchhaltung gehört nicht zum Vertriebsbereich."
     ],
     "erklaerungKurz": "Der Vertriebsleiter (VL) ist die Position mit der höchsten Autorität direkt unter der Geschäftsführung. Er leitet sowohl Innendienst als auch Außendienst.",

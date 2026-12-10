@@ -76,6 +76,16 @@ describe("Normalisierung", () => {
     expect(gradeLuecke(["Router"], "Router  !?")).toBe(true);
     expect(normAntwort("1,0 .")).toBe("1");
   });
+  // Zugprobe P3 (10.12.2026): eine gekuerzte Zahl ist nicht die Zahl mit Tausenderpunkt.
+  it("„35“ ist nicht „35.000“, Dezimalnullen fallen weiter weg", () => {
+    expect(gradeLuecke(["35.000"], "35")).toBe(false);
+    expect(gradeLuecke(["100.000"], "100")).toBe(false);
+    expect(gradeLuecke(["1.000"], "1")).toBe(false);
+    expect(gradeLuecke(["35.000"], "35.000")).toBe(true);
+    expect(gradeLuecke(["35"], "35,0")).toBe(true);
+    expect(gradeLuecke(["35"], "35,00")).toBe(true);
+    expect(normAntwort("7.50")).toBe("7.50");
+  });
 });
 
 describe("Tooltip-Zerlegung", () => {

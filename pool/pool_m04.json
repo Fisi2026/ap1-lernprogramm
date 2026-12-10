@@ -1275,7 +1275,7 @@
     "optionen": [
       "Maßgeblich ist das freigegebene Pflichtenheft; die Abweichung hätte vor der Freigabe beanstandet werden müssen",
       "Maßgeblich ist das Lastenheft, weil die Anforderungen des Auftraggebers stets Vorrang vor dem Pflichtenheft haben",
-      "Die Abnahme ist unwirksam, weil Lasten- und Pflichtenheft voneinander abweichen dürfen",
+      "Die Abnahme ist unwirksam, weil Lasten- und Pflichtenheft nicht voneinander abweichen dürfen",
       "Der Auftragnehmer muss die tägliche Sicherung ohne Kosten nachrüsten, da das Lastenheft gilt"
     ],
     "loesungIndex": 0,
@@ -1926,7 +1926,7 @@
     ],
     "fehlerZeile": 4,
     "erklaerungKurz": "In Zeile 5 fehlt die Prüfung auf eine leere Liste. Ist werte leer, wird durch 0 geteilt – die Funktion stürzt ab, statt wie gefordert 0 zurückzugeben.",
-    "erklaerungLang": "Der Fehler ist keine falsche Formel, sondern ein nicht behandelter Randfall – genau das macht ihn schwer zu finden.\n• Für jede nicht leere Liste liefert die Funktion das richtige Ergebnis. Ein Test mit Beispieldaten fällt also nicht auf.\n• Ist die Liste leer, ist LAENGE(werte) = 0, und die Division durch null bricht das Programm ab.\n• Die Aufgabenstellung verlangt ausdrücklich die Rückgabe 0 bei leerer Liste – der Code erfüllt seine eigene Spezifikation nicht.\n• Richtig wäre vor der Rückgabe: WENN LAENGE(werte) = 0 DANN RÜCKGABE 0.\n• Die Schleife selbst ist korrekt: summe startet bei 0 und wird sauber aufsummiert.\nMerke: Randfälle sind kein Sonderfall der Prüfung, sondern ihr Kern – die leere Liste, die Null und das Maximum.",
+    "erklaerungLang": "Der Fehler ist keine falsche Formel, sondern ein nicht behandelter Randfall – genau das macht ihn schwer zu finden.\n• Für jede nicht leere Liste liefert die Funktion das richtige Ergebnis. Bei einem Test mit Beispieldaten fällt der Fehler also nicht auf.\n• Ist die Liste leer, ist LAENGE(werte) = 0, und die Division durch null bricht das Programm ab.\n• Die Aufgabenstellung verlangt ausdrücklich die Rückgabe 0 bei leerer Liste – der Code erfüllt seine eigene Spezifikation nicht.\n• Richtig wäre vor der Rückgabe: WENN LAENGE(werte) = 0 DANN RÜCKGABE 0.\n• Die Schleife selbst ist korrekt: summe startet bei 0 und wird sauber aufsummiert.\nMerke: Randfälle sind kein Sonderfall der Prüfung, sondern ihr Kern – die leere Liste, die Null und das Maximum.",
     "verweis": "Modul 04, Abschnitt 4.7 – Fehler im Pseudocode finden: Kontrollstrukturen und Randfallbehandlung",
     "wissenspunkt": {
       "id": "M04-programmfehler",
@@ -2738,7 +2738,7 @@
     "schwierigkeit": 3,
     "frage": "Führen Sie einen Schreibtischtest für folgendes Pseudoprogramm durch und geben Sie die Ausgabe an:\n\nEingabe: x = 10\nSOLANGE x > 2:\n  x = x - 3\n  Ausgabe: x\nENDE SOLANGE\nAusgabe: \"Finaler Wert: \" + x",
     "musterloesung": "Schreibtischtest:\n| Iteration | x (Anfang) | x > 2? | x := x-3 | x (Ende) | Ausgabe |\n|---|---|---|---|---|---|\n| Start | 10 | - | - | 10 | - |\n| 1 | 10 | JA | 10-3 | 7 | \"7\" |\n| 2 | 7 | JA | 7-3 | 4 | \"4\" |\n| 3 | 4 | JA | 4-3 | 1 | \"1\" |\n| 4 | 1 | NEIN | - | 1 | Schleife endet |\n| Ende | - | - | - | 1 | \"Finaler Wert: 1\" |\n\nGESAMT-AUSGABE:\n7\n4\n1\nFinaler Wert: 1",
-    "erklaerungKurz": "Die while-Schleife läuft solange x > 2. Start: x=10. Iteration 1: 10-3=7 (>2, Ausgabe 7). Iteration 2: 7-3=4 (>2, Ausgabe 4). Iteration 3: 4-3=1 (Ausgabe 1); danach ist 1 > 2 falsch, die Schleife endet. Finaler Wert: 1.",
+    "erklaerungKurz": "Die while-Schleife läuft, solange x > 2. Start: x=10. Iteration 1: 10-3=7 (>2, Ausgabe 7). Iteration 2: 7-3=4 (>2, Ausgabe 4). Iteration 3: 4-3=1 (Ausgabe 1); danach ist 1 > 2 falsch, die Schleife endet. Finaler Wert: 1.",
     "erklaerungLang": "Der Schreibtischtest verfolgt manuell, wie sich x verändert; da die while-Schleife kopfgesteuert ist, wird x > 2 VOR jeder Iteration geprüft.\n• Iteration 1: x=10, 10>2 ja → x:=10-3=7, Ausgabe 7.\n• Iteration 2: x=7, 7>2 ja → x:=7-3=4, Ausgabe 4.\n• Iteration 3: x=4, 4>2 ja → x:=4-3=1, Ausgabe 1.\n• Iteration 4: x=1, 1>2 nein → Schleife endet. Finale Ausgabe: \"Finaler Wert: 1\".\nMerke: Bei einer kopfgesteuerten while-Schleife entscheidet die Prüfung VOR dem Rumpf, ob noch ein Durchlauf folgt.",
     "verweis": "Modul 04, Abschnitt 4.7: Schreibtischtest und while-Schleifen",
     "schluesselbegriffe": {
@@ -2840,7 +2840,7 @@
       "[1, 2, 3]"
     ],
     "erklaerungKurz": "Datentypen klassifizieren Variablen: int für Ganzzahlen, float/double für Dezimalzahlen, boolean für Wahrheitswerte, char für einzelne Zeichen, string für Texte.",
-    "erklaerungLang": "Datentypen legen fest, welche Art von Werten eine Variable speichert – die richtige Wahl spart Speicher und vermeidet Fehler.\n• int: Ganzzahlen, 32-Bit, Bereich ca. -2 Mrd bis +2 Mrd.\n• float (32 Bit) / double (64 Bit): Dezimalzahlen, double mit höherer Genauigkeit.\n• boolean: nur true oder false, für Bedingungen.\n• char: ein einzelnes Zeichen (8/16 Bit), in Hochkommas, z. B. 'A'.\n• string: Text beliebiger Länge, in Anführungszeichen, z. B. \"Hallo\".\nMerke: Ganzzahl = int, Kommazahl = float/double, Wahrheitswert = boolean, Zeichen = char, Text = string.",
+    "erklaerungLang": "Datentypen legen fest, welche Art von Werten eine Variable speichert – die richtige Wahl spart Speicher und vermeidet Fehler.\n• int: Ganzzahlen, 32-Bit, Bereich ca. -2 Mrd. bis +2 Mrd.\n• float (32 Bit) / double (64 Bit): Dezimalzahlen, double mit höherer Genauigkeit.\n• boolean: nur true oder false, für Bedingungen.\n• char: ein einzelnes Zeichen (8/16 Bit), in Hochkommas, z. B. 'A'.\n• string: Text beliebiger Länge, in Anführungszeichen, z. B. \"Hallo\".\nMerke: Ganzzahl = int, Kommazahl = float/double, Wahrheitswert = boolean, Zeichen = char, Text = string.",
     "verweis": "Modul 04, Abschnitt 4.6: Variablen und Datentypen",
     "frage": "Ordnen Sie die Datentypen passenden Beispielwerten zu.",
     "wissenspunkt": {
@@ -4094,7 +4094,7 @@
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Zeichnen Sie ein Mini-ER-Modell für die Freihoff Tierklinik GmbH mit folgender Anforderung: Ein Mitarbeiter kann mehrere Geräte nutzen, ein Gerät gehört genau einem Mitarbeiter. Nennen Sie: (1) Die zwei Entitäten, (2) je 2–3 Attribute pro Entität, (3) die Kardinalität und Begründung.",
-    "musterloesung": "ER-MODELL:\n\nEntität 1: MITARBEITER\n  Attribute: MitarbeiterID (PK), Name, Abteilung\n\nEntität 2: GERÄT\n  Attribute: GeräteID (PK), Modell, Anschaffungsdatum\n\nBeziehung: Mitarbeiter —nutzt— Gerät\n  Kardinalität: 1:n (ein Mitarbeiter : mehrere Geräte)\n\nBEGRÜNDUNG:\n- ‚1:n‘ bedeutet: Ein Mitarbeiter kann viele Geräte nutzen (z. B. Laptop + Monitor + Drucker).\n- Umgekehrt: Ein Gerät gehört genau EINEM Mitarbeiter (keine Mehrfachnutzung).\n- Dadurch wird klar: Beim Gerät-Datensatz wird MitarbeiterID als Fremdschlüssel gespeichert, die auf die Mitarbeiter-Tabelle verweist.",
+    "musterloesung": "ER-MODELL:\n\nEntität 1: MITARBEITER\n  Attribute: MitarbeiterID (PK), Name, Abteilung\n\nEntität 2: GERÄT\n  Attribute: GeräteID (PK), Modell, Anschaffungsdatum\n\nBeziehung: Mitarbeiter —nutzt— Gerät\n  Kardinalität: 1:n (ein Mitarbeiter : mehrere Geräte)\n\nBEGRÜNDUNG:\n- ‚1:n‘ bedeutet: Ein Mitarbeiter kann viele Geräte nutzen (z. B. Laptop + Monitor + Drucker).\n- Umgekehrt: Ein Gerät gehört genau EINEM Mitarbeiter (keine Mehrfachnutzung).\n- Dadurch wird klar: Beim Gerät-Datensatz wird MitarbeiterID als Fremdschlüssel gespeichert, der auf die Mitarbeiter-Tabelle verweist.",
     "erklaerungKurz": "Kardinalität 1:n modelliert: einer kann viele haben, aber jedes hat nur einen Besitzer.",
     "erklaerungLang": "Das ER-Modell (Entity-Relationship-Modell, Gegenstands-Beziehungs-Modell) ist die Grundlage für das Datenbank-Design.\n• Entitäten sind ‚Dinge‘ – hier Mitarbeiter und Geräte.\n• Attribute sind ‚Eigenschaften‘ – hier z. B. Name und Modell.\n• Beziehungen zeigen ‚Verbindungen‘ mit Kardinalitäten, sie beantworten die Frage „wie viele?“.\n• Im Beispiel 1:n steht die ‚1‘ bei Mitarbeiter (ein MA = ein Mitarbeiter), die ‚n‘ bei Gerät (viele Geräte).\n• In SQL (Structured Query Language, Datenbank-Abfragesprache) sieht das so aus: Tabelle Mitarbeiter(MitarbeiterID, Name, Abteilung); Tabelle Gerät(GeräteID, Modell, MitarbeiterID_FK, ...).\nMerke: Der Fremdschlüssel MitarbeiterID_FK (FK = Foreign Key, Fremdschlüssel) in der Tabelle Gerät erzwingt die Beziehung.",
     "verweis": "Modul 04, Abschnitt 4.8 – ER-Modell Kardinalität",
@@ -6786,7 +6786,7 @@
       "DNS-Server: 8.8.8.8, 8.8.4.4"
     ],
     "fehlerZeile": 2,
-    "erklaerungKurz": "Die Broadcast-Adresse (255) sollte NICHT als Gateway verwendet werden. Das Gateway muss eine normale Host-Adresse sein, z.B. die Router-Schnittstelle 192.168.10.1.",
+    "erklaerungKurz": "Die Broadcast-Adresse (255) sollte NICHT als Gateway verwendet werden. Das Gateway muss eine normale Host-Adresse sein, z. B. die Router-Schnittstelle 192.168.10.1.",
     "erklaerungLang": "Der Fehler ist eine unbrauchbare Gateway-Adresse: Netz- und Broadcast-Adresse dürfen nicht als Gateway dienen.\n• Im Netzwerk 192.168.10.0/24 ist 192.168.10.0 die Netzwerkadresse (nur die Netz-ID) und 192.168.10.255 die Broadcast-Adresse (für Broadcasts an alle Hosts).\n• Das Gateway muss eine reguläre Host-Adresse im Netzwerk sein, typischerweise 192.168.10.1 (die Router-Schnittstelle).\n• Korrekt ist: 'Gateway: 192.168.10.1'.\nMerke: Das Gateway ist eine normale Host-Adresse – nie die Netz- oder Broadcast-Adresse.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP-Konfiguration und Netzwerk-Architektur",
     "wissenspunkt": {

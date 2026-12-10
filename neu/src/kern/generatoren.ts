@@ -415,7 +415,7 @@ export function genDatenmengen(rng?: Zufall): Generatoraufgabe {
    ⛔ `genRaid` bleibt wortgleich (Gleichheitstest gegen das eingefrorene `referenz/logik.js`);
       RAID 6 und 0+1 kommen als eigene Art `raidk3`. Die neuen Arten stehen in GENERATOREN HINTER
       den sechs alten; `generatoren.gleichheit.test.ts` prueft die alten als Praefix, `K3_ARTEN` die neuen.
-   Alle Zahlen sind so gewuerfelt, dass die Loesung ganzzahlig ist (normAntwort macht aus „1.000" „1").
+   Alle Zahlen sind so gewuerfelt, dass die Loesung ganzzahlig ist (normAntwort kuerzt nur „,0“/„,00“ – seit 10.12.2026 nicht mehr „1.000“ zu „1“).
    ===================================================================== */
 const zahlAntwort = (n: number, einheit: string): string[] => [String(n), String(n) + einheit, String(n) + " " + einheit];
 /* A20: der Reserve-Faktor im Rechenweg mit Komma, wie der Leistungsfaktor. */

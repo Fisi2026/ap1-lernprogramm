@@ -76,7 +76,10 @@ export function normAntwort(s: unknown): string {
     // Leerraum VOR dem Schlusszeichen mit abschneiden (26.11.2026, BUILD_LOG 291, Nutzer-Entscheid):
     // „Router ." ergab „router " und galt als falsch – gefunden per fast-check (eigenschaften.test.ts).
     .replace(/[\s.,;:!?]+$/, "")
-    .replace(/^([0-9]+)\.0+$/, "$1");
+    // Zugprobe P3 (10.12.2026, Nutzer-Entscheid): nur ein oder zwei Dezimalnullen abschneiden („35,0“, „35,00“).
+    // Vorher `\.0+` – „35.000“ wurde „35“, also galt „35“ als richtig fuer 35.000 (12 Fragen). Eine Tausendergruppe
+    // bleibt stehen; der Entscheid vom 04.08. (Tausenderpunkt, Kommentar oben) ist davon nicht beruehrt.
+    .replace(/^([0-9]+)\.0{1,2}$/, "$1");
 }
 /* A130 FT V9 (09.12.2026): Leerzeichen und Bindestrich zaehlen beim Vergleich nicht. „RAID5" = „RAID 5",
    „Email" = „E-Mail", „25 %" = „25%". Ziffern bleiben erhalten (kein Leerzeichen ZWISCHEN zwei Ziffern, kein
