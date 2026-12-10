@@ -3,10 +3,11 @@
  "aufgaben": [
   {
    "id": "A130",
-   "titel": "A130 Rest: optional Lernzuwachs-Modell der Simulation (~1 h, Werte angenommen; Bericht docs/bewertung/2026-12-10_a130_f2_messung.md)",
-   "status": "offen",
+   "titel": "A130 Bewertung Lernersysteme gebaut und live geprüft; Lernzuwachs-Modell der Simulation nicht gebaut (Nutzer 10.12.; Bericht docs/bewertung/2026-12-10_a130_f2_messung.md)",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 398, 399, 401, E096, E097"
+   "beleg": "BUILD_LOG 398, 399, 401, E096, E097",
+   "erledigt": "BUILD_LOG 402"
   },
   {
    "id": "A129",

@@ -209,3 +209,12 @@
 - **Fund + Fix:** das Badge der Fehler-Karte war `whitespace-nowrap` (Vorgabe `badge.tsx`) → linke Spalte 490 statt 481 px, waagrechter Scrollbalken (ohne Badge keiner). `Merkmalzeile.tsx`: `h-auto max-w-full shrink whitespace-normal`. Im lokalen Bau gemessen: Badge zweizeilig, 0 Elemente mit waagrechtem Überlauf.
 
 **Damit offen:** A130 Rest: optional Lernzuwachs-Modell der Simulation (~1 h, Werte angenommen; Bericht docs/bewertung/2026-12-10_a130_f2_messung.md) · Plugin fisi 1.3.34 in web.de installieren (Nutzer), danach bash tools/plugin/ordnerhash.sh <Ordner> gegen SOLL fisi-lernapp=30fea50b hooks=f95c6a53 und tools/plugin/installiert.txt nachziehen (gmail erledigt 10.12.); Zweig sicherung/leitung28-2026-12-09 auf dem Remote löschen (Auto-Modus lehnte ab) · Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen
+
+## 10.12.2026 (402) - Leitung 35 (gmail): Umbruch-Fix live bestätigt · A130 geschlossen (Lernzuwachs-Modell nicht gebaut) · kein App-Bump
+
+**Modell:** Sonnet 5.5 (Leitung 35). **Zerlegung:** keine – eine Live-Prüfung plus Aufgabenstand.
+- **PR #102** gemergt (9bd7590), CI auf main success.
+- **Live-Prüfung** im eingebauten Browser, `/?v=9bd7590#ueben`, 1024 px, Fehler-Karte M01-001 fällig: Badge „Wiederholung zu …“ zweizeilig (38 px, `white-space: normal`), kein Element mit waagrechtem Überlauf, keine Konsolenfehler. Vor „Neu laden“ zeigte der Tab noch die zwischengespeicherte Fassung mit Scrollbalken. Testspeicher danach entfernt (localStorage leer).
+- **Nutzer-Entscheid (AskUserQuestion):** Lernzuwachs-Modell der Simulation „Nicht bauen, schließen“ → A130 erledigt.
+
+**Damit offen:** Plugin fisi 1.3.34 in web.de installieren (Nutzer), danach bash tools/plugin/ordnerhash.sh <Ordner> gegen SOLL fisi-lernapp=30fea50b hooks=f95c6a53 und tools/plugin/installiert.txt nachziehen (gmail erledigt 10.12.); Zweig sicherung/leitung28-2026-12-09 auf dem Remote löschen (Auto-Modus lehnte ab) · Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen
