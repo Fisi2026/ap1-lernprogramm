@@ -95,6 +95,17 @@ describe("Typ-Hilfe", () => {
   });
 });
 
+describe("Typ-Hilfe – Kontrast (Zugprobe P4)", () => {
+  it("die Zeile am Häkchen nutzt foreground/70 statt muted-foreground (4,36 → 7,35 auf bg-chart-4/5)", () => {
+    const { m } = merk();
+    render(<Karteikarte frage={MIT_HILFE} nummer={1} merk={m} />);
+    const zeile = screen.getByText("Diese Bedienhilfe nicht mehr zeigen");
+    const klassen = zeile.className.split(/\s+/);
+    expect(klassen).toContain("text-foreground/70");
+    expect(klassen).not.toContain("text-muted-foreground");
+  });
+});
+
 describe("Rückseite nach dem Prüfen", () => {
   const falsch = MC.loesungIndex === 0 ? 1 : 0;
   async function antworte(index: number) {

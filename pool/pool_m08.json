@@ -121,7 +121,7 @@
     "gebiet": "B3",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Wann muss ein Arbeitgeber seine Beschäftigten und Auszubildenden in Arbeitssicherheit unterweisen?",
+    "frage": "Wann muss ein Arbeitgeber seine volljährigen Beschäftigten in Arbeitssicherheit unterweisen?",
     "optionen": [
       "Vor Aufnahme der Tätigkeit und danach mindestens jährlich.",
       "Nur einmalig beim Eintritt in den Betrieb, danach nicht mehr.",
@@ -430,7 +430,11 @@
     "verweis": "Modul 08, Abschnitt 8.2 – Ausbildungsfremde Tätigkeiten (BBiG § 14)",
     "schluesselbegriffe": {
       "pflicht": [
-        "unzulässig",
+        [
+          "unzulässig",
+          "nicht zulässig",
+          "nicht erlaubt"
+        ],
         [
           "§ 14",
           "BBiG",
@@ -623,7 +627,7 @@
     "schwierigkeit": 2,
     "frage": "Wie ist die Rechtslage bei der Kündigung eines Auszubildenden durch den Betrieb nach Ablauf der Probezeit?",
     "optionen": [
-      "Nur aus wichtigem Grund, schriftlich und unter Angabe des Grundes (§ 22 Abs. 2 Nr. 1 BBiG)",
+      "Nur aus wichtigem Grund, schriftlich und unter Angabe des Grundes (§ 22 Abs. 2 Nr. 1, Abs. 3 BBiG)",
       "Der Betrieb kann jederzeit ohne Frist kündigen, gleich ob die Probezeit abgelaufen ist oder nicht",
       "Der Betrieb kann mit 2 Wochen Frist ohne Grund kündigen.",
       "Nach der Probezeit kann nur der Auszubildende kündigen"
@@ -2632,42 +2636,42 @@
    "verweis": "Modul 08, Abschnitt 8.7 – Der Istkaufmann (HGB §§ 1–7)"
   },
   {
-   "id": "M08-322",
-   "pruefungsteil": "AP2",
-   "wichtigkeit": {
-     "ap1": 0,
-     "ap2": 2,
-     "grund": "nicht im Katalog: Kaufmannseigenschaft"
-   },
-   "modul": "M08",
-   "wissenspunkt": {
-    "id": "M08-istkaufmann",
-    "naehe": "kern"
-   },
-   "thema": "Kaufmannseigenschaft",
-   "gebiet": "B3",
-   "typ": "mehrfach",
-   "schwierigkeit": 1,
-   "frage": "Welche Merkmale gelten für einen Geschäftsbetrieb, der „in kaufmännischer Weise eingerichtet“ ist? (Mehrere Antworten möglich)",
-   "optionen": [
-    "Es wird eine geordnete (doppelte) Buchführung mit Bilanzierung geführt",
-    "Es gibt eine kaufmännische Organisation: geordnete Ablage, Schriftverkehr, Verwaltung",
-    "Die Eintragung ins Handelsregister ist Voraussetzung dafür, dass der Betrieb kaufmännisch eingerichtet ist",
-    "Gesetzlich vorgeschrieben sind mindestens zehn Mitarbeiter"
-   ],
-   "loesungIndizes": [
-    0,
-    1
-   ],
-   "distraktorErklaerungen": [
-    "",
-    "",
-    "Falsch herum: Die kaufmännische Einrichtung ist Merkmal des Betriebs selbst; die Eintragung folgt daraus (beim Istkaufmann deklaratorisch), sie erzeugt die Einrichtung nicht.",
-    "Eine feste Mitarbeiterzahl schreibt das HGB nicht vor – Art UND Umfang des Betriebs entscheiden im Gesamtbild."
-   ],
-   "erklaerungKurz": "Kaufmännische Einrichtung zeigt sich v. a. an geordneter Buchführung/Bilanzierung und kaufmännischer Organisation; feste Schwellenwerte gibt es nicht.",
-   "erklaerungLang": "Nach § 1 HGB ist die kaufmännische Einrichtung ein Indiz für Kaufmannseigenschaft. Typische Merkmale: (1) räumliche Trennung (Büro vs. Produktionsstätte), Verwaltungspersonal, (2) systematische Buchhaltung (nicht nur Kassenbuch), (3) Lagerhaltung, Logistik, oft EDV-Systeme für Bestellwesen und Versand. Größe (Anzahl Mitarbeiter) ist kein zwingendes Merkmal. Ein Ein-Mann-Handwerksbetrieb ohne kaufmännische Einrichtung ist kein Istkaufmann – er kann aber durch freiwillige Eintragung Kannkaufmann werden (§ 2 HGB) –, während ein Großhandel mit systematischen Prozessen typischerweise Kaufmann ist.",
-   "verweis": "Modul 08, Abschnitt 8.7 – Kaufmännisch eingerichteter Geschäftsbetrieb (HGB §§ 1–7)"
+    "id": "M08-322",
+    "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "nicht im Katalog: Kaufmannseigenschaft"
+    },
+    "modul": "M08",
+    "wissenspunkt": {
+      "id": "M08-istkaufmann",
+      "naehe": "kern"
+    },
+    "thema": "Kaufmannseigenschaft",
+    "gebiet": "B3",
+    "typ": "mehrfach",
+    "schwierigkeit": 1,
+    "frage": "Welche Merkmale gelten für einen Geschäftsbetrieb, der „in kaufmännischer Weise eingerichtet“ ist? (Mehrere Antworten möglich)",
+    "optionen": [
+      "Es wird eine geordnete (doppelte) Buchführung mit Bilanzierung geführt",
+      "Es gibt eine kaufmännische Organisation: geordnete Ablage, Schriftverkehr, Verwaltung",
+      "Die Eintragung ins Handelsregister ist Voraussetzung dafür, dass der Betrieb kaufmännisch eingerichtet ist",
+      "Gesetzlich vorgeschrieben sind mindestens zehn Mitarbeiter"
+    ],
+    "loesungIndizes": [
+      0,
+      1
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "Falsch herum: Die kaufmännische Einrichtung ist Merkmal des Betriebs selbst; die Eintragung folgt daraus (beim Istkaufmann deklaratorisch), sie erzeugt die Einrichtung nicht.",
+      "Eine feste Mitarbeiterzahl schreibt das HGB nicht vor – Art oder Umfang des Betriebs entscheiden im Gesamtbild."
+    ],
+    "erklaerungKurz": "Kaufmännische Einrichtung zeigt sich v. a. an geordneter Buchführung/Bilanzierung und kaufmännischer Organisation; feste Schwellenwerte gibt es nicht.",
+    "erklaerungLang": "Nach § 1 Abs. 2 HGB kommt es darauf an, ob das Unternehmen nach Art oder Umfang einen kaufmännisch eingerichteten Geschäftsbetrieb erfordert. Typische Merkmale: (1) räumliche Trennung (Büro vs. Produktionsstätte), Verwaltungspersonal, (2) systematische Buchhaltung (nicht nur Kassenbuch), (3) Lagerhaltung, Logistik, oft EDV-Systeme für Bestellwesen und Versand. Größe (Anzahl Mitarbeiter) ist kein zwingendes Merkmal. Ein Ein-Mann-Handwerksbetrieb ohne kaufmännische Einrichtung ist kein Istkaufmann – er kann aber durch freiwillige Eintragung Kannkaufmann werden (§ 2 HGB) –, während ein Großhandel mit systematischen Prozessen typischerweise Kaufmann ist.",
+    "verweis": "Modul 08, Abschnitt 8.7 – Kaufmännisch eingerichteter Geschäftsbetrieb (HGB §§ 1–7)"
   },
   {
    "id": "M08-323",
@@ -2746,49 +2750,50 @@
    "verweis": "Modul 08, Abschnitt 8.7 – Wirkung der Eintragung (HGB §§ 1–7)"
   },
   {
-   "id": "M08-325",
-   "pruefungsteil": "AP2",
-   "wichtigkeit": {
-     "ap1": 0,
-     "ap2": 2,
-     "grund": "nicht im Katalog: Kaufmannseigenschaft"
-   },
-   "modul": "M08",
-   "wissenspunkt": {
-    "id": "M08-kaufmannsarten",
-    "naehe": "kern"
-   },
-   "thema": "Kaufmannseigenschaft",
-   "gebiet": "B3",
-   "typ": "freitext",
-   "schwierigkeit": 2,
-   "frage": "Metallbau-Handwerker Hoffmann betreibt seit Jahren einen kleinen Ein-Mann-Betrieb ohne kaufmännische Buchführung, ohne Lager und ohne Mitarbeiter. Prüfe, ob Hoffmann Kaufmann im Sinne des HGB ist, und begründe dein Ergebnis.",
-   "musterloesung": "Hoffmann ist grundsätzlich kein Istkaufmann nach § 1 HGB, weil sein Betrieb nach Art und Umfang keinen in kaufmännischer Weise eingerichteten Geschäftsbetrieb erfordert. Ohne Buchführung, Lager oder Mitarbeiter fehlt die für § 1 HGB nötige kaufmännische Organisation, sodass sein Handelsgewerbe als Kleingewerbe einzustufen ist. Er könnte sich jedoch freiwillig als Kannkaufmann nach § 2 HGB ins Handelsregister eintragen lassen; diese Eintragung wirkt konstitutiv, das heißt, er wird erst durch die Eintragung zum Kaufmann. Solange Hoffmann keine Eintragung vornimmt, bleibt er Nichtkaufmann und unterliegt nicht den Sonderregeln des HGB.",
-   "erklaerungKurz": "Ohne kaufmännische Organisation ist Hoffmann kein Istkaufmann, sondern Kleingewerbetreibender; erst eine freiwillige Eintragung als Kannkaufmann (§ 2 HGB) würde ihn zum Kaufmann machen.",
-   "erklaerungLang": "§ 1 HGB macht die Kaufmannseigenschaft eines Gewerbetreibenden davon abhängig, ob sein Betrieb nach Art und Umfang eine kaufmännische Einrichtung erfordert, etwa Buchführung, Lagerhaltung oder Personal. Ein kleiner Ein-Mann-Betrieb ohne diese Merkmale gilt als Kleingewerbe und ist damit kein Istkaufmann. Nach § 2 HGB kann sich ein Kleingewerbetreibender aber freiwillig ins Handelsregister eintragen lassen und wird dadurch Kannkaufmann. Diese Eintragung wirkt konstitutiv, das heißt rechtsbegründend – ohne Eintragung bleibt Hoffmann Nichtkaufmann.",
-   "verweis": "Modul 08, Abschnitt 8.7 – Der Kannkaufmann (HGB §§ 1–7)",
-   "schluesselbegriffe": {
-    "pflicht": [
-     [
-      "Istkaufmann",
-      "§ 1 HGB"
-     ],
-     [
-      "Kleingewerbe",
-      "Kleingewerbetreibender"
-     ],
-     [
-      "Kannkaufmann",
-      "§ 2 HGB"
-     ]
-    ],
-    "kuer": [
-     "Handelsregister",
-     "konstitutiv",
-     "kaufmännische Organisation",
-     "freiwillig"
-    ]
-   }
+    "id": "M08-325",
+    "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "nicht im Katalog: Kaufmannseigenschaft"
+    },
+    "modul": "M08",
+    "wissenspunkt": {
+      "id": "M08-kaufmannsarten",
+      "naehe": "kern"
+    },
+    "thema": "Kaufmannseigenschaft",
+    "gebiet": "B3",
+    "typ": "freitext",
+    "schwierigkeit": 2,
+    "frage": "Metallbau-Handwerker Hoffmann betreibt seit Jahren einen kleinen Ein-Mann-Betrieb ohne kaufmännische Buchführung, ohne Lager und ohne Mitarbeiter. Prüfe, ob Hoffmann Kaufmann im Sinne des HGB ist, und begründe dein Ergebnis.",
+    "musterloesung": "Hoffmann ist grundsätzlich kein Istkaufmann nach § 1 HGB, weil sein Betrieb nach Art und Umfang keinen in kaufmännischer Weise eingerichteten Geschäftsbetrieb erfordert. Ohne Buchführung, Lager oder Mitarbeiter fehlt die für § 1 HGB nötige kaufmännische Organisation, sodass sein Handelsgewerbe als Kleingewerbe einzustufen ist. Er könnte sich jedoch freiwillig als Kannkaufmann nach § 2 HGB ins Handelsregister eintragen lassen; diese Eintragung wirkt konstitutiv, das heißt, er wird erst durch die Eintragung zum Kaufmann. Solange Hoffmann keine Eintragung vornimmt, bleibt er Nichtkaufmann und unterliegt nicht den Sonderregeln des HGB.",
+    "erklaerungKurz": "Ohne kaufmännische Organisation ist Hoffmann kein Istkaufmann, sondern Kleingewerbetreibender; erst eine freiwillige Eintragung als Kannkaufmann (§ 2 HGB) würde ihn zum Kaufmann machen.",
+    "erklaerungLang": "§ 1 HGB macht die Kaufmannseigenschaft eines Gewerbetreibenden davon abhängig, ob sein Betrieb nach Art und Umfang eine kaufmännische Einrichtung erfordert, etwa Buchführung, Lagerhaltung oder Personal. Ein kleiner Ein-Mann-Betrieb ohne diese Merkmale gilt als Kleingewerbe und ist damit kein Istkaufmann. Nach § 2 HGB kann sich ein Kleingewerbetreibender aber freiwillig ins Handelsregister eintragen lassen und wird dadurch Kannkaufmann. Diese Eintragung wirkt konstitutiv, das heißt rechtsbegründend – ohne Eintragung bleibt Hoffmann Nichtkaufmann.",
+    "verweis": "Modul 08, Abschnitt 8.7 – Der Kannkaufmann (HGB §§ 1–7)",
+    "schluesselbegriffe": {
+      "pflicht": [
+        [
+          "Istkaufmann",
+          "§ 1 HGB",
+          "kein Istkaufmann"
+        ],
+        [
+          "Kleingewerbe",
+          "Kleingewerbetreibender"
+        ],
+        [
+          "Kannkaufmann",
+          "§ 2 HGB"
+        ]
+      ],
+      "kuer": [
+        "Handelsregister",
+        "konstitutiv",
+        "kaufmännische Organisation",
+        "freiwillig"
+      ]
+    }
   },
   {
    "id": "M08-327",

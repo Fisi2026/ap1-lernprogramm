@@ -237,13 +237,16 @@
         [
           "separater Schlüssel",
           "ID-Mapping",
-          "Zuordnungstabelle"
+          "Zuordnungstabelle",
+          "Zuordnungsliste",
+          "getrennt gespeichert"
         ],
         [
           "rückgängig",
           "umkehrbar",
           "reversibel",
-          "wieder identifiziert"
+          "wieder identifiziert",
+          "wieder bestimmbar"
         ]
       ],
       "kuer": [
@@ -271,7 +274,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein Produktionssteuerungssystem für eine Fabrik wird angegriffen und fällt für 8 Stunden aus. Welche Schutzbedarfskategorie nach BSI ist am ehesten zuzuordnen?",
+    "frage": "Ein Produktionssteuerungssystem für eine Fabrik wird angegriffen und fällt für 8 Stunden aus. Der Produktionsstillstand führt zu Vertragsstrafen und Umsatzausfällen, die die Existenz des Unternehmens bedrohen. Welche Schutzbedarfskategorie nach BSI ist zuzuordnen?",
     "optionen": [
       "Sehr hoch",
       "Hoch",
@@ -737,7 +740,7 @@
     "typ": "bild",
     "schwierigkeit": 3,
     "frage": "Risikomatrix: Ordnen Sie das Risiko X (Punkt) nach Eintrittswahrscheinlichkeit und Schadenshöhe ein. Wie ist das Risiko zu bewerten?",
-    "svg": "<svg viewBox='0 0 700 330' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><text x='350' y='26' text-anchor='middle' font-size='15' font-weight='bold' fill='#22293a'>Risikomatrix</text><rect x='160' y='50' width='160' height='70' fill='#FFD700' stroke='#2A2F39' stroke-width='1'/><rect x='320' y='50' width='160' height='70' fill='#FF6347' stroke='#2A2F39' stroke-width='1'/><rect x='480' y='50' width='160' height='70' fill='#FF6347' stroke='#2A2F39' stroke-width='1'/><rect x='160' y='120' width='160' height='70' fill='#90EE90' stroke='#2A2F39' stroke-width='1'/><rect x='320' y='120' width='160' height='70' fill='#FFD700' stroke='#2A2F39' stroke-width='1'/><rect x='480' y='120' width='160' height='70' fill='#FF6347' stroke='#2A2F39' stroke-width='1'/><rect x='160' y='190' width='160' height='70' fill='#90EE90' stroke='#2A2F39' stroke-width='1'/><rect x='320' y='190' width='160' height='70' fill='#90EE90' stroke='#2A2F39' stroke-width='1'/><rect x='480' y='190' width='160' height='70' fill='#FFD700' stroke='#2A2F39' stroke-width='1'/><line x1='160' y1='50' x2='160' y2='260' stroke='#22293a' stroke-width='2'/><line x1='160' y1='260' x2='640' y2='260' stroke='#22293a' stroke-width='2'/><text x='152' y='90' text-anchor='end' font-size='12' fill='#22293a'>Sehr hoch</text><text x='152' y='160' text-anchor='end' font-size='12' fill='#22293a'>Hoch</text><text x='152' y='230' text-anchor='end' font-size='12' fill='#22293a'>Normal</text><text x='240' y='280' text-anchor='middle' font-size='12' fill='#22293a'>Niedrig (0-33%)</text><text x='400' y='280' text-anchor='middle' font-size='12' fill='#22293a'>Mittel (33-67%)</text><text x='560' y='280' text-anchor='middle' font-size='12' fill='#22293a'>Hoch (67-100%)</text><text x='400' y='306' text-anchor='middle' font-size='12' fill='#22293a'>Eintrittswahrscheinlichkeit</text><text x='36' y='155' text-anchor='middle' font-size='12' fill='#22293a' transform='rotate(-90 36 155)'>Schadenshöhe</text><circle cx='560' cy='90' r='9' fill='#22293a'/><text x='560' y='72' text-anchor='middle' font-size='13' font-weight='bold' fill='#22293a'>X</text></svg>",
+    "svg": "<svg viewBox='0 0 700 330' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><text x='350' y='26' text-anchor='middle' font-size='15' font-weight='bold' fill='#22293a'>Risikomatrix</text><rect x='160' y='50' width='160' height='70' fill='#FFD700' stroke='#2A2F39' stroke-width='1'/><rect x='320' y='50' width='160' height='70' fill='#FF6347' stroke='#2A2F39' stroke-width='1'/><rect x='480' y='50' width='160' height='70' fill='#FF6347' stroke='#2A2F39' stroke-width='1'/><rect x='160' y='120' width='160' height='70' fill='#90EE90' stroke='#2A2F39' stroke-width='1'/><rect x='320' y='120' width='160' height='70' fill='#FFD700' stroke='#2A2F39' stroke-width='1'/><rect x='480' y='120' width='160' height='70' fill='#FF6347' stroke='#2A2F39' stroke-width='1'/><rect x='160' y='190' width='160' height='70' fill='#90EE90' stroke='#2A2F39' stroke-width='1'/><rect x='320' y='190' width='160' height='70' fill='#90EE90' stroke='#2A2F39' stroke-width='1'/><rect x='480' y='190' width='160' height='70' fill='#FFD700' stroke='#2A2F39' stroke-width='1'/><line x1='160' y1='50' x2='160' y2='260' stroke='#22293a' stroke-width='2'/><line x1='160' y1='260' x2='640' y2='260' stroke='#22293a' stroke-width='2'/><text x='152' y='90' text-anchor='end' font-size='12' fill='#22293a'>Sehr hoch</text><text x='152' y='160' text-anchor='end' font-size='12' fill='#22293a'>Hoch</text><text x='152' y='230' text-anchor='end' font-size='12' fill='#22293a'>Normal</text><text x='240' y='280' text-anchor='middle' font-size='12' fill='#22293a'>Niedrig (&lt;10%)</text><text x='400' y='280' text-anchor='middle' font-size='12' fill='#22293a'>Mittel (10-50%)</text><text x='560' y='280' text-anchor='middle' font-size='12' fill='#22293a'>Hoch (&gt;50%)</text><text x='400' y='306' text-anchor='middle' font-size='12' fill='#22293a'>Eintrittswahrscheinlichkeit</text><text x='36' y='155' text-anchor='middle' font-size='12' fill='#22293a' transform='rotate(-90 36 155)'>Schadenshöhe</text><circle cx='560' cy='90' r='9' fill='#22293a'/><text x='560' y='72' text-anchor='middle' font-size='13' font-weight='bold' fill='#22293a'>X</text></svg>",
     "unterTyp": "mc",
     "optionen": [
       "Risiko X ist kritisch (hohe Wahrscheinlichkeit, sehr hohe Schadenshöhe)",
@@ -753,7 +756,7 @@
       "Alle Risiken in der Matrix sind einzustufen."
     ],
     "erklaerungKurz": "Punkt X liegt in der roten Zone (hohe Wahrscheinlichkeit × sehr hohe Schadenshöhe) → kritisches Risiko, sofort handeln.",
-    "erklaerungLang": "Der Punkt X liegt oben rechts – hohe Wahrscheinlichkeit und sehr hohe Schadenshöhe, also ein kritisches Risiko.\n• Die Risikomatrix ist ein Standard-Werkzeug der Schutzbedarfsanalyse.\n• Die Achsen sind Eintrittswahrscheinlichkeit (horizontal) und Schadenshöhe (vertikal).\n• Der Punkt X liegt im roten Bereich: hohe Eintrittswahrscheinlichkeit (67 bis 100 Prozent) und sehr hohe Schadenshöhe.\n• Ein solches Risiko muss sofort durch technische oder organisatorische Maßnahmen minimiert werden – oder das System wird abgeschaltet.\n• Im grünen Bereich unten links liegen niedrige Risiken, die überwacht werden, aber keinen sofortigen Handlungsbedarf haben.\nMerke: Über die Dringlichkeit entscheidet die Lage in der Matrix, nicht das Bauchgefühl.",
+    "erklaerungLang": "Der Punkt X liegt oben rechts – hohe Wahrscheinlichkeit und sehr hohe Schadenshöhe, also ein kritisches Risiko.\n• Die Risikomatrix ist ein Standard-Werkzeug der Schutzbedarfsanalyse.\n• Die Achsen sind Eintrittswahrscheinlichkeit (horizontal) und Schadenshöhe (vertikal).\n• Der Punkt X liegt im roten Bereich: hohe Eintrittswahrscheinlichkeit (über 50 Prozent) und sehr hohe Schadenshöhe.\n• Ein solches Risiko muss sofort durch technische oder organisatorische Maßnahmen minimiert werden – oder das System wird abgeschaltet.\n• Im grünen Bereich unten links liegen niedrige Risiken, die überwacht werden, aber keinen sofortigen Handlungsbedarf haben.\nMerke: Über die Dringlichkeit entscheidet die Lage in der Matrix, nicht das Bauchgefühl.",
     "verweis": "Modul 06, Abschnitt 6.3 Risiko-Klassifikation"
   },
   {
@@ -4289,7 +4292,7 @@
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
     "typ": "bild",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "frage": "Das Schaubild zeigt ein Verschlüsselungsverfahren. Welches Verfahren wird dargestellt?",
     "svg": "<svg viewBox='0 0 640 300' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='12'><style>.k{fill:#eef2fb;stroke:#2A2F39;stroke-width:1.5}.t{text-anchor:middle;fill:#1b1f27}.klein{font-size:10.5;fill:#4a5262;text-anchor:middle}.pf{stroke:#2A2F39;stroke-width:1.5;fill:none;marker-end:url(#s)}</style><defs><marker id='s' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0 L10 5 L0 10 z' fill='#2A2F39'/></marker></defs><text x='320' y='24' class='t' font-weight='bold' font-size='14'>Verschlüsselungsablauf</text><rect class='k' x='20' y='50' width='150' height='46' rx='4'/><text x='95' y='70' class='t'>Klartext</text><text x='95' y='86' class='klein'>die Nutzdaten</text><path class='pf' d='M175 73 H235'/><text x='205' y='66' class='klein'>AES-256</text><rect class='k' x='240' y='50' width='150' height='46' rx='4'/><text x='315' y='70' class='t'>Verschlüsselte</text><text x='315' y='86' class='t'>Daten</text><path class='pf' d='M395 73 H455'/><rect class='k' x='20' y='140' width='150' height='46' rx='4'/><text x='95' y='160' class='t'>AES-Schlüssel</text><text x='95' y='176' class='klein'>zufällig erzeugt</text><path class='pf' d='M175 163 H235'/><text x='205' y='156' class='klein'>RSA</text><rect class='k' x='240' y='140' width='150' height='46' rx='4'/><text x='315' y='160' class='t'>Verschlüsselter</text><text x='315' y='176' class='t'>AES-Schlüssel</text><path class='pf' d='M395 163 H455'/><rect class='k' x='460' y='50' width='160' height='136' rx='4'/><text x='540' y='74' class='t' font-weight='bold'>Paket an Empfänger</text><text x='540' y='100' class='t'>1) verschlüsselte Daten</text><text x='540' y='122' class='t'>2) verschlüsselter</text><text x='540' y='138' class='t'>AES-Schlüssel</text><text x='540' y='166' class='klein'>Empfänger öffnet 2) mit dem</text><text x='540' y='180' class='klein'>privaten Schlüssel, dann 1)</text><text x='320' y='230' class='t' font-style='italic'>AES verschlüsselt die Daten, RSA den AES-Schlüssel.</text></svg>",
     "unterTyp": "mc",
@@ -6477,7 +6480,7 @@
     "gebiet": "A3",
     "typ": "fehlersuche",
     "schwierigkeit": 3,
-    "frage": "Ein Unternehmen konfiguriert eine Firewall, um interne Webserver zu schützen. Folgende Regeln werden definiert. Klicke die fehlerhafte Zeile an.",
+    "frage": "Ein Unternehmen konfiguriert eine Firewall, um die öffentlich erreichbaren Webserver zu schützen. Folgende Regeln werden definiert. Klicke die fehlerhafte Zeile an.",
     "zeilen": [
       "Regel 1: Eingehend Port 443 (HTTPS) von überall erlauben",
       "Regel 2: Eingehend Port 80 (HTTP) von überall erlauben",

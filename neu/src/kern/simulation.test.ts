@@ -302,9 +302,20 @@ describe("A130 C: die Simulation zieht Rechnen, Befehle und offene Aufgaben (FT 
     for (const t of ["rechenassistent", "kalkulation", "konsole", "freitext", "erklaeren"]) expect(gesehen.has(t), t).toBe(true);
   });
 
-  it("die Dauer rechnet die Richtwerte der neuen Typen mit (Rechnen 150 s, Erklaeren 150 s)", () => {
+  /* Zugprobe P3-Rest2 (10.12.2026): an die 90 Minuten der echten AP1 gekoppelt, anteilig zu 40 Fragen. */
+  it("die Dauer folgt der echten AP1: 40 Fragen = 90 min, anteilig, unabhaengig vom Typ", () => {
     const f = (typ: string) => ({ id: typ, typ, frage: "?", thema: "T" }) as never;
-    expect(vorschlagMinuten([f("kalkulation"), f("erklaeren")])).toBe(5);
+    const n = (k: number, typ = "mc") => Array.from({ length: k }, () => f(typ));
+    expect(vorschlagMinuten(n(40))).toBe(90);
+    expect(vorschlagMinuten(n(12))).toBe(27);
+    expect(vorschlagMinuten(n(80))).toBe(180);
+    expect(vorschlagMinuten(n(20, "erklaeren"))).toBe(vorschlagMinuten(n(20, "mc")));
+    expect(vorschlagMinuten([])).toBe(1);
+  });
+  it("ein echter Lauf mit 40 Fragen schlaegt 90 Minuten vor", () => {
+    const p = bauePruefung(stand, 40, PUNKTE, FRAGEN, FAELLE);
+    expect(p.fragen).toHaveLength(40);
+    expect(vorschlagMinuten(p.fragen)).toBe(90);
   });
 });
 

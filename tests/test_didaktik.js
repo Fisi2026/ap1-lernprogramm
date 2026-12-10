@@ -290,7 +290,7 @@ function szenario2Laengste(pool) {
    ⚠️ Bei mehrfach liegt der Wert nahe an der Zufallserwartung (viele Optionen sind richtig, 90 gegen 85 am
    03.12.) - die Ratsche haelt den Stand, sie behauptet nicht, jeder Treffer sei ein Fehler
    (tools/item_flaws_befund.md, Abschnitt 3). */
-const TYP_LAENGSTE_MAX = { dropdown: 15, mehrfach: 90, bild: 6 };
+const TYP_LAENGSTE_MAX = { dropdown: 15, mehrfach: 89, bild: 5 };   /* bild 6->5: M04-119 faellt unter min_optionslaenge (Zugprobe Pool D, 10.12.2026) */
 const TYP_GRUNDMENGE_MIN = { dropdown: 30, mehrfach: 100, bild: 10 };   /* Riegel gegen eine leer laufende Messung */
 function typLaengste(pool, typ) {
   let gesamt = 0;

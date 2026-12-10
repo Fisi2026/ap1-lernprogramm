@@ -1,0 +1,12 @@
+punkteVerteilung 10000x: Summe≠100 0 min 20 max 30
+Note: 100→1b 92→1b 91.9→2b 81→2b 80.9→3b 67→3b 66.9→4b 50→4b 49.9→5 30→5 29.9→6 0→6 NaN→6
+Läufe 300 (40 Fragen angefordert, leerer Stand)
+Fragen je Lauf: min 39 · median 40 · max 41
+vorgeschlagene Dauer (min): min 47 · median 55 · max 64
+offene Aufgaben (freitext/erklaeren) je Lauf: min 0 · median 4 · max 10
+Alles richtig, Selbstbewertung NICHT gesetzt: Prozent min 74.7 · median 90.1 · max 100 | Noten {"1":135,"2":160,"3":5}
+Alles richtig, Selbstbewertung 1: Prozent min 100 · median 100 · max 100 | Noten {"1":300}
+gradeSim(offene Frage, Musterlösung) = false: 1146 mal (fließt NICHT in die Note: bewerte() nimmt für offene Typen die Selbstbewertung)
+Rundungsabweichung Summe gerundeter Aufgabenpunkte vs. exakt > 0,05: 125 von 300
+70 % richtig: ohne vs. mit Selbstbewertung 0,7 – Unterschied Prozentpunkte min 0 · median 6.9 · max 17.8
+davon kippt bestanden/nicht bestanden: 11 von 300

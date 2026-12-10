@@ -1,0 +1,759 @@
+[
+ {
+  "id": "M04-013",
+  "pfad": [
+   "erklaerungKurz"
+  ],
+  "alt": "UML-Diagramme sind unterschiedliche Sichtweisen auf ein System: Use-Case zeigt Interaktion, Klasse zeigt Struktur, Aktivität zeigt Prozess, ER-Modell zeigt Datenbankkonzepte.",
+  "neu": "Die vier Modelle zeigen unterschiedliche Sichten auf ein System (ER-Modell ist keine UML): Use-Case zeigt Interaktion, Klasse zeigt Struktur, Aktivität zeigt Prozess, ER-Modell zeigt Datenbankkonzepte.",
+  "fund": "P5 M04-013",
+  "beleg": "erklaerungLang derselben Frage: „Das ER-Modell gehört NICHT zur UML“; pruefer bestätigt"
+ },
+ {
+  "id": "M02-018",
+  "pfad": [
+   "typ"
+  ],
+  "alt": "mc",
+  "neu": "mehrfach",
+  "fund": "P5 M02-018",
+  "beleg": "Mehrfachauswahl statt „vollständig“-Option; Kategorien technisch/semantisch/organisatorisch: 02_*.md:400-403"
+ },
+ {
+  "id": "M02-018",
+  "pfad": [
+   "loesungIndex"
+  ],
+  "alt": 3,
+  "entfernen": true,
+  "fund": "P5 M02-018",
+  "beleg": "Typwechsel mc→mehrfach"
+ },
+ {
+  "id": "M02-018",
+  "pfad": [
+   "loesungIndizes"
+  ],
+  "alt": null,
+  "neu": [
+   0,
+   1,
+   2
+  ],
+  "fund": "P5 M02-018",
+  "beleg": "Typwechsel mc→mehrfach (Feldname wie M06-738)"
+ },
+ {
+  "id": "M02-018",
+  "pfad": [
+   "frage"
+  ],
+  "alt": "Ein IT-Support-Techniker schreibt folgende E-Mail an einen Kunden: „Wir haben das Ticket #12345 erhalten. Wir bearbeiten Ihre Anfrage und werden Sie bis morgen 18 Uhr mit einer Lösung kontaktieren. Falls Rückfragen: schreiben Sie an support@company.de.“ Welche Antwort nennt die hier möglichen Störquellen im Sender-Empfänger-Modell vollständig?",
+  "neu": "Ein IT-Support-Techniker schreibt folgende E-Mail an einen Kunden: „Wir haben das Ticket #12345 erhalten. Wir bearbeiten Ihre Anfrage und werden Sie bis morgen 18 Uhr mit einer Lösung kontaktieren. Falls Rückfragen: schreiben Sie an support@company.de.“ Welche Störquellen im Sender-Empfänger-Modell sind bei dieser E-Mail möglich? (Mehrere Antworten richtig)",
+  "fund": "P5 M02-018",
+  "beleg": "02_*.md:400-403"
+ },
+ {
+  "id": "M02-018",
+  "pfad": [
+   "optionen"
+  ],
+  "alt": [
+   "Technisch — E-Mail landet im Spam-Ordner",
+   "Semantisch — „Ticket“ ist dem Kunden unbekannt",
+   "Organisatorisch — die Frist wird gerissen",
+   "Technisch, semantisch und organisatorisch"
+  ],
+  "neu": [
+   "Technisch — E-Mail landet im Spam-Ordner",
+   "Semantisch — „Ticket“ ist dem Kunden unbekannt",
+   "Organisatorisch — die Frist wird gerissen",
+   "Technisch — Rauschen in der Telefonleitung",
+   "Semantisch — der Tonfall der Stimme irritiert"
+  ],
+  "fund": "P5 M02-018",
+  "beleg": "zwei Distraktoren: Störquellen eines Telefonats, bei E-Mail nicht möglich (02_*.md:401 nennt Telefonverbindung als technische Störung)"
+ },
+ {
+  "id": "M02-018",
+  "pfad": [
+   "distraktorErklaerungen"
+  ],
+  "alt": [
+   "Das ist eine mögliche Störquelle, aber nicht die einzige.",
+   "Das ist eine mögliche Störquelle, aber nicht die einzige.",
+   "Das ist eine mögliche Störquelle, aber nicht die einzige.",
+   ""
+  ],
+  "neu": [
+   "",
+   "",
+   "",
+   "Rauschen in der Leitung betrifft ein Telefonat; die E-Mail hat keine Telefonleitung als Kanal.",
+   "Eine E-Mail überträgt keine Stimme; Tonfall als Störquelle gibt es nur im Gespräch."
+  ],
+  "fund": "P5 M02-018",
+  "beleg": "wie oben"
+ },
+ {
+  "id": "M04-119",
+  "pfad": [
+   "frage"
+  ],
+  "alt": "Betrachten Sie das abgebildete Diagramm. Welches UML-Diagramm ist dargestellt, und welche Elemente (Start, Aktion, Entscheidung, Ende) sind sichtbar?",
+  "neu": "Betrachten Sie das abgebildete Diagramm. Welche Diagrammart ist dargestellt?",
+  "fund": "P5 M04-119",
+  "beleg": "pruefer bestätigt; „Diagrammart“ statt „UML-Diagramm“, weil Option ER-Modell keine UML ist (M04-013 EL)"
+ },
+ {
+  "id": "M04-119",
+  "pfad": [
+   "optionen"
+  ],
+  "alt": [
+   "Aktivitätsdiagramm; mit Start (●), Aktionen (Rechtecke), Entscheidung (Raute), Ende (⊚)",
+   "Use-Case-Diagramm; mit Akteur (Strichmännchen), Use-Case (Oval)",
+   "Klassendiagramm; mit Klassen (Rechtecke) und Methoden",
+   "ER-Modell; mit Entitäten und Beziehungen (Rauten)"
+  ],
+  "neu": [
+   "Aktivitätsdiagramm",
+   "Use-Case-Diagramm",
+   "Klassendiagramm",
+   "ER-Modell"
+  ],
+  "fund": "P5 M04-119",
+  "beleg": "Elementlisten aus den Optionen (Befund-Vorschlag)"
+ },
+ {
+  "id": "M01-207",
+  "pfad": [
+   "optionen",
+   0
+  ],
+  "alt": "Wasserfall: Klare Phasenabgrenzung (Anforderung, Design, Entwicklung, Test, Release). Änderungen sind teuer und werden nicht gerne akzeptiert.",
+  "neu": "Wasserfall: Die Phasen Anforderung, Design, Entwicklung, Test und Release laufen nacheinander ab und werden jeweils abgeschlossen.",
+  "fund": "P5 M01-207",
+  "beleg": "Wertung „teuer, nicht gerne akzeptiert“ entfernt; 01_*.md Abschnitt 1.1"
+ },
+ {
+  "id": "M01-207",
+  "pfad": [
+   "optionen",
+   1
+  ],
+  "alt": "SCRUM/Agil: Iterative Sprints mit regelmäßigem Feedback. Anforderungsänderungen sind normal und werden in neue Sprints eingebaut.",
+  "neu": "SCRUM/Agil: Die Arbeit läuft in kurzen Sprints; nach jedem Sprint wird das Ergebnis vorgestellt und die Planung angepasst.",
+  "fund": "P5 M01-207",
+  "beleg": "Wertung „Änderungen sind normal“ entfernt; 01_*.md Abschnitt 1.1"
+ },
+ {
+  "id": "M01-207",
+  "pfad": [
+   "optionen",
+   2
+  ],
+  "alt": "V-Modell: Jeder Entwicklungsphase ist eine Testphase zugeordnet. Die Anforderungen werden zu Beginn festgelegt, Änderungen sind nicht vorgesehen.",
+  "neu": "V-Modell: Jeder Entwicklungsphase ist eine Testphase zugeordnet; die Anforderungen werden zu Beginn vollständig festgelegt.",
+  "fund": "P5 M01-207",
+  "beleg": "Wertung „Änderungen nicht vorgesehen“ entfernt"
+ },
+ {
+  "id": "M03-118",
+  "pfad": [
+   "schwierigkeit"
+  ],
+  "alt": 3,
+  "neu": 1,
+  "fund": "P5 M03-118",
+  "beleg": "nur die zwei kleinsten Wattzahlen ablesen (EK: A 20 W, D 22 W)"
+ },
+ {
+  "id": "M01-970",
+  "pfad": [
+   "schwierigkeit"
+  ],
+  "alt": 3,
+  "neu": 1,
+  "fund": "P5 M01-970",
+  "beleg": "Feld anklicken = Wiedererkennen"
+ },
+ {
+  "id": "M01-119",
+  "pfad": [
+   "schwierigkeit"
+  ],
+  "alt": 3,
+  "neu": 2,
+  "fund": "P5 M01-119",
+  "beleg": "GP=0 steht im Stamm; Begründung verlangt noch das Konzept (daher 2, nicht 1)"
+ },
+ {
+  "id": "M03-613",
+  "pfad": [
+   "frage"
+  ],
+  "alt": "Welche Aussage zum Wi-Fi-Standard entspricht der aktuellen IEEE-802.11-Nomenklatur (Wi-Fi 1 bis Wi-Fi 6)?",
+  "neu": "Welche Aussage zum Wi-Fi-Standard ordnet die Generationsnamen der Wi-Fi Alliance (Wi-Fi 4 bis Wi-Fi 6) richtig den IEEE-802.11-Standards zu?",
+  "fund": "P5 M03-613",
+  "beleg": "EL derselben Frage: „Die Wi-Fi Alliance führte 2018 die Generationsnamen ein“; 03_*.md:599-602"
+ },
+ {
+  "id": "M03-606",
+  "pfad": [
+   "optionen",
+   1
+  ],
+  "alt": "NTFS – Rechte, Journaling, Dateien > 4 GB, aber auf Mac nur read-only, Schreib-Kompatibilität muss unterstützt werden.",
+  "neu": "NTFS – Rechte, Journaling, Dateien > 4 GB; auf dem Mac ohne Zusatzsoftware aber nur lesbar, nicht beschreibbar.",
+  "fund": "P5 M03-606",
+  "beleg": "EK derselben Frage: „Mac-Schreibzugriff via Third-Party-Tools möglich“"
+ },
+ {
+  "id": "M04-318",
+  "pfad": [
+   "frage"
+  ],
+  "alt": "Wenn die DHCP-Lease eines Clients abläuft und dieser nicht erneuert wird, erhält der Client automatisch eine ___ -Adresse aus dem Bereich ___. Diese Adresse ermöglicht ___ Kommunikation im selben Netzsegment.",
+  "neu": "Wenn die DHCP-Lease eines Clients abläuft und kein DHCP-Server auf die Erneuerung antwortet, erhält der Client automatisch eine ___ -Adresse aus dem Bereich ___. Diese Adresse ermöglicht ___ Kommunikation im selben Netzsegment.",
+  "fund": "P5 M04-318",
+  "beleg": "04_*.md:134-135 (APIPA, wenn kein DHCP-Server erreichbar); EL derselben Frage"
+ },
+ {
+  "id": "M04-538",
+  "pfad": [
+   "schritte",
+   3,
+   "text"
+  ],
+  "alt": "Gib die Netzwerk-Adressen der ersten 4 Subnets an (je Subnet +32 Adressen).",
+  "neu": "Gib die Netzwerk-Adressen der ersten 4 Subnets an.",
+  "fund": "P5 M04-538",
+  "beleg": "Schritt 4 verrät Ergebnis von 1–3; nur P5-Anteil (P3-Anteil bei Pool C)"
+ },
+ {
+  "id": "M04-538",
+  "pfad": [
+   "varianten",
+   0,
+   "schritte",
+   3,
+   "text"
+  ],
+  "alt": "Gib die Netzwerk-Adressen der ersten 4 Subnets an (je Subnet +64 Adressen).",
+  "neu": "Gib die Netzwerk-Adressen der ersten 4 Subnets an.",
+  "fund": "P5 M04-538",
+  "beleg": "Variante wie Hauptfrage"
+ },
+ {
+  "id": "M04-538",
+  "pfad": [
+   "varianten",
+   1,
+   "schritte",
+   3,
+   "text"
+  ],
+  "alt": "Gib die Netzwerk-Adressen der ersten 4 Subnets an (je Subnet +16 Adressen).",
+  "neu": "Gib die Netzwerk-Adressen der ersten 4 Subnets an.",
+  "fund": "P5 M04-538",
+  "beleg": "Variante wie Hauptfrage"
+ },
+ {
+  "id": "M06-940",
+  "pfad": [
+   "aussagen",
+   0,
+   "text"
+  ],
+  "alt": "Eine meldepflichtige Verletzung des Schutzes personenbezogener Daten ist der Aufsichtsbehörde möglichst binnen 72 Stunden nach Bekanntwerden zu melden.",
+  "neu": "Personenbezogen sind alle Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person beziehen.",
+  "fund": "P5 M06-940/M06-024",
+  "beleg": "72-h-Aussage verriet M06-024; Ersatz passt zum Wissenspunkt M06-personenbezug (Art. 4 Nr. 1 DSGVO)"
+ },
+ {
+  "id": "M06-940",
+  "pfad": [
+   "erklaerungKurz"
+  ],
+  "alt": "Meldung an die Aufsichtsbehörde möglichst binnen 72 Stunden (Art. 33). Nach dem Marktortprinzip (Art. 3) gilt die DSGVO auch für Stellen außerhalb der EU, die EU-Betroffene verarbeiten. Auskunftsrecht (Art. 15) und Rechtsgrundlage (Art. 6) sind Pflicht.",
+  "neu": "Personenbezogen ist jede Information zu einer identifizierten oder identifizierbaren natürlichen Person (Art. 4 Nr. 1). Nach dem Marktortprinzip (Art. 3) gilt die DSGVO auch für Stellen außerhalb der EU, die EU-Betroffene verarbeiten. Auskunftsrecht (Art. 15) und Rechtsgrundlage (Art. 6) sind Pflicht.",
+  "fund": "P5 M06-940/M06-024",
+  "beleg": "Art. 4 Nr. 1 DSGVO"
+ },
+ {
+  "id": "M06-940",
+  "pfad": [
+   "erklaerungLang"
+  ],
+  "alt": "Drei Aussagen treffen zu, die falsche schränkt den Geltungsbereich zu Unrecht auf die EU ein.\n• 72 Stunden: Nach Art. 33 DSGVO ist eine meldepflichtige Datenschutzverletzung der Aufsichtsbehörde möglichst binnen 72 Stunden nach Bekanntwerden zu melden. Ist ein hohes Risiko für die Betroffenen zu erwarten, sind zusätzlich diese zu informieren (Art. 34).\n• Marktortprinzip (Art. 3): Die DSGVO gilt auch für Verantwortliche OHNE Sitz in der EU, sobald sie Daten von Personen in der EU verarbeiten, um ihnen Waren oder Dienste anzubieten oder ihr Verhalten zu beobachten. Genau deshalb betrifft sie außereuropäische Anbieter.\n• Auskunftsrecht (Art. 15): Betroffene können erfahren, welche Daten zu ihnen gespeichert sind, woher sie kommen und an wen sie weitergegeben werden.\n• Rechtsgrundlage (Art. 6): Jede Verarbeitung braucht einen Erlaubnistatbestand – Einwilligung, Vertragserfüllung, rechtliche Verpflichtung, berechtigtes Interesse und weitere. Ohne Rechtsgrundlage ist die Verarbeitung verboten, auch wenn niemand widerspricht.\nMerke: Die DSGVO folgt dem Markt, nicht dem Firmensitz – und ohne Rechtsgrundlage geht gar nichts.",
+  "neu": "Drei Aussagen treffen zu, die falsche schränkt den Geltungsbereich zu Unrecht auf die EU ein.\n• Personenbezug (Art. 4 Nr. 1): Personenbezogen sind alle Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person beziehen – auch wenn die Person erst über Zusatzwissen bestimmbar ist (z. B. Kundennummer, IP-Adresse).\n• Marktortprinzip (Art. 3): Die DSGVO gilt auch für Verantwortliche OHNE Sitz in der EU, sobald sie Daten von Personen in der EU verarbeiten, um ihnen Waren oder Dienste anzubieten oder ihr Verhalten zu beobachten. Genau deshalb betrifft sie außereuropäische Anbieter.\n• Auskunftsrecht (Art. 15): Betroffene können erfahren, welche Daten zu ihnen gespeichert sind, woher sie kommen und an wen sie weitergegeben werden.\n• Rechtsgrundlage (Art. 6): Jede Verarbeitung braucht einen Erlaubnistatbestand – Einwilligung, Vertragserfüllung, rechtliche Verpflichtung, berechtigtes Interesse und weitere. Ohne Rechtsgrundlage ist die Verarbeitung verboten, auch wenn niemand widerspricht.\nMerke: Die DSGVO folgt dem Markt, nicht dem Firmensitz – und ohne Rechtsgrundlage geht gar nichts.",
+  "fund": "P5 M06-940/M06-024",
+  "beleg": "Art. 4 Nr. 1 DSGVO"
+ },
+ {
+  "id": "M05-440",
+  "pfad": [
+   "frage"
+  ],
+  "alt": "Bringe die vier Phasen des PDCA-Zyklus (Plan–Do–Check–Act) in die richtige Reihenfolge:",
+  "neu": "Bringe die vier Phasen des PDCA-Zyklus in die richtige Reihenfolge:",
+  "fund": "P5r M05-440",
+  "beleg": "pruefer bestätigt"
+ },
+ {
+  "id": "M05-440",
+  "pfad": [
+   "schritte"
+  ],
+  "alt": [
+   "Plan: Problem analysieren, Ursachen identifizieren, Lösungsansatz planen",
+   "Do: Lösungsansatz in kleinem Maßstab testen oder durchführen",
+   "Check: Ergebnisse überprüfen, Daten sammeln, Erfolg bewerten",
+   "Act: Erfolgreiche Maßnahmen standardisieren, in größerem Maßstab einführen, oder neu planen bei Misserfolg"
+  ],
+  "neu": [
+   "Problem analysieren, Ursachen identifizieren, Lösungsansatz planen",
+   "Lösungsansatz in kleinem Maßstab testen oder durchführen",
+   "Ergebnisse überprüfen, Daten sammeln, Erfolg bewerten",
+   "Erfolgreiche Maßnahmen standardisieren, in größerem Maßstab einführen, oder neu planen bei Misserfolg"
+  ],
+  "fund": "P5r M05-440",
+  "beleg": "Präfixe entfernt (pruefer bestätigt)"
+ },
+ {
+  "id": "M06-008",
+  "pfad": [
+   "frage"
+  ],
+  "alt": "Ein Produktionssteuerungssystem für eine Fabrik wird angegriffen und fällt für 8 Stunden aus. Welche Schutzbedarfskategorie nach BSI ist am ehesten zuzuordnen?",
+  "neu": "Ein Produktionssteuerungssystem für eine Fabrik wird angegriffen und fällt für 8 Stunden aus. Der Produktionsstillstand führt zu Vertragsstrafen und Umsatzausfällen, die die Existenz des Unternehmens bedrohen. Welche Schutzbedarfskategorie nach BSI ist zuzuordnen?",
+  "fund": "P5r M06-008",
+  "beleg": "06_*.md:262 „Sehr hoch | Existenzbedrohend“; pruefer bestätigt"
+ },
+ {
+  "id": "M08-006",
+  "pfad": [
+   "frage"
+  ],
+  "alt": "Wann muss ein Arbeitgeber seine Beschäftigten und Auszubildenden in Arbeitssicherheit unterweisen?",
+  "neu": "Wann muss ein Arbeitgeber seine volljährigen Beschäftigten in Arbeitssicherheit unterweisen?",
+  "fund": "P5r M08-006",
+  "beleg": "08_*.md:286-287 (Erwachsene jährlich, unter 18 halbjährlich § 29 JArbSchG)"
+ },
+ {
+  "id": "M05-311",
+  "pfad": [
+   "musterloesung"
+  ],
+  "alt": "Qualitätslenkung ist der operative Prozess, bei dem geplante Maßnahmen umgesetzt und während der Umsetzung kontinuierlich überwacht werden. Im Gegensatz zur Qualitätsplanung (strategisch, am Anfang) und Qualitätssicherung (prüfend, am Ende) ist Qualitätslenkung das „Lenken“ der laufenden Produktion. Qualitätslenkung beinhaltet: (1) Prozessüberwachung — werden die Standards eingehalten? (2) Sofortkorrektur — wenn Abweichungen auftreten, werden diese unmittelbar behoben. (3) Dokumentation von Abweichungen und Korrekturen. Qualitätslenkung ist „live“ — während der Arbeit, nicht nur nachher. Dies reduziert die Anzahl der Fehler insgesamt und macht die Qualitätssicherung („Prüfung am Ende“) einfacher. Im PDCA-Zyklus entspricht Qualitätslenkung der Do-Phase, in der das geplante Verfahren durchgeführt wird, aber nicht unbeobachtet, sondern mit Steuerung.",
+  "neu": "Qualitätslenkung ist der operative Prozess, bei dem geplante Maßnahmen umgesetzt und während der Umsetzung kontinuierlich überwacht werden. Im Gegensatz zur Qualitätsplanung (strategisch, am Anfang) und Qualitätssicherung (systematische Prüfung, ob Vorgaben eingehalten werden) ist Qualitätslenkung das „Lenken“ der laufenden Produktion. Qualitätslenkung beinhaltet: (1) Prozessüberwachung — werden die Standards eingehalten? (2) Sofortkorrektur — wenn Abweichungen auftreten, werden diese unmittelbar behoben. (3) Dokumentation von Abweichungen und Korrekturen. Qualitätslenkung ist „live“ — während der Arbeit, nicht nur nachher. Dies reduziert die Anzahl der Fehler insgesamt und erleichtert die Qualitätssicherung. Im PDCA-Zyklus entspricht Qualitätslenkung der Do-Phase, in der das geplante Verfahren durchgeführt wird, aber nicht unbeobachtet, sondern mit Steuerung.",
+  "fund": "P5r M05-311",
+  "beleg": "05_*.md:206-207; pruefer: QS ist keine Endprüfung"
+ },
+ {
+  "id": "M05-311",
+  "pfad": [
+   "erklaerungKurz"
+  ],
+  "alt": "Qualitätslenkung ist die operative Überwachung und Korrektur während der Ausführung. Sie unterscheidet sich von Planung (vorher) und Sicherung (nachher).",
+  "neu": "Qualitätslenkung ist die operative Überwachung und Korrektur während der Ausführung. Sie unterscheidet sich von Planung (vorher) und Sicherung (systematische Prüfung, ob Vorgaben eingehalten werden).",
+  "fund": "P5r M05-311",
+  "beleg": "05_*.md:206-207"
+ },
+ {
+  "id": "M05-603",
+  "pfad": [
+   "frage"
+  ],
+  "alt": "Ein Unternehmen, das nach ISO 9001 zertifiziert ist, nutzt den PDCA-Zyklus als Grundgerüst: Die ___ Phase entspricht der Qualitätsplanung. Die ___ Phase ist Qualitätslenkung. Die ___ Phase ist Qualitätssicherung. Die ___ Phase ist Qualitätsverbesserung, endet aber mit der Standardisierung für den nächsten Zyklus.",
+  "neu": "Ein Unternehmen ordnet die vier QM-Funktionen den Phasen des PDCA-Zyklus zu: Die ___ Phase ist Qualitätssicherung. Die ___ Phase entspricht der Qualitätsplanung. Die ___ Phase ist Qualitätsverbesserung, endet aber mit der Standardisierung für den nächsten Zyklus. Die ___ Phase ist Qualitätslenkung.",
+  "fund": "P5r M05-311/M05-603 + M05-603",
+  "beleg": "ISO-9001-Bezug raus (pruefer); Sätze gemischt gegen PDCA-Reihenfolge; 05_*.md:196-215"
+ },
+ {
+  "id": "M05-603",
+  "pfad": [
+   "luecken"
+  ],
+  "alt": [
+   {
+    "optionen": [
+     "Do",
+     "Plan",
+     "Check",
+     "Act"
+    ],
+    "loesung": 1
+   },
+   {
+    "optionen": [
+     "Plan",
+     "Check",
+     "Do",
+     "Act"
+    ],
+    "loesung": 2
+   },
+   {
+    "optionen": [
+     "Check",
+     "Act",
+     "Plan",
+     "Do"
+    ],
+    "loesung": 0
+   },
+   {
+    "optionen": [
+     "Plan",
+     "Do",
+     "Check",
+     "Act"
+    ],
+    "loesung": 3
+   }
+  ],
+  "neu": [
+   {
+    "optionen": [
+     "Check",
+     "Act",
+     "Plan",
+     "Do"
+    ],
+    "loesung": 0
+   },
+   {
+    "optionen": [
+     "Do",
+     "Plan",
+     "Check",
+     "Act"
+    ],
+    "loesung": 1
+   },
+   {
+    "optionen": [
+     "Plan",
+     "Do",
+     "Check",
+     "Act"
+    ],
+    "loesung": 3
+   },
+   {
+    "optionen": [
+     "Plan",
+     "Check",
+     "Do",
+     "Act"
+    ],
+    "loesung": 2
+   }
+  ],
+  "fund": "P5r M05-603",
+  "beleg": "Lücken in der neuen Satzreihenfolge (Check, Plan, Act, Do)"
+ },
+ {
+  "id": "M05-603",
+  "pfad": [
+   "erklaerungKurz"
+  ],
+  "alt": "PDCA ist das Kernmodell; jede Phase entspricht einer QM-Phase der ISO 9001.",
+  "neu": "PDCA ist das Kernmodell; im gängigen Lehrbuchmodell entspricht jede Phase einer der vier QM-Funktionen.",
+  "fund": "P5r M05-311/M05-603",
+  "beleg": "pruefer: Zuordnung ist Lehrbuchvereinfachung, nicht ISO 9001"
+ },
+ {
+  "id": "M05-603",
+  "pfad": [
+   "schwierigkeit"
+  ],
+  "alt": 3,
+  "neu": 2,
+  "fund": "P5r M05-603",
+  "beleg": "nach dem Mischen Zuordnung statt Abzählen; Stufe 3 bleibt zu hoch für reines Wissen"
+ },
+ {
+  "id": "M05-007",
+  "pfad": [
+   "frage"
+  ],
+  "alt": "Die DIN EN ___ definiert Grundbegriffe und Orientierungshilfen für Qualitätsmanagement, während die DIN EN ___ verbindliche Anforderungen für den Aufbau eines Qualitätsmanagementsystems festlegt. Nur die ___ ist zertifizierbar. Eine Zertifizierung nach dieser Norm ist i.d.R. ___ Jahre gültig und wird durch jährliche ___ eines unabhängigen Auditors überwacht.",
+  "neu": "Die DIN EN ___ definiert Grundbegriffe und Orientierungshilfen für Qualitätsmanagement, während die DIN EN ___ verbindliche Anforderungen für den Aufbau eines Qualitätsmanagementsystems festlegt. Nur sie ist zertifizierbar. Eine Zertifizierung nach dieser Norm ist i.d.R. ___ Jahre gültig und wird durch jährliche ___ eines unabhängigen Auditors überwacht.",
+  "fund": "P5r M05-007",
+  "beleg": "Lücke 3 wiederholte Lücke 2"
+ },
+ {
+  "id": "M05-007",
+  "pfad": [
+   "luecken"
+  ],
+  "alt": [
+   {
+    "optionen": [
+     "ISO 9001",
+     "ISO 9000",
+     "ISO 14001",
+     "ISO 27001"
+    ],
+    "loesung": 1
+   },
+   {
+    "optionen": [
+     "ISO 9000",
+     "ISO 20000",
+     "ISO 9001",
+     "ISO 27001"
+    ],
+    "loesung": 2
+   },
+   {
+    "optionen": [
+     "ISO 9004",
+     "ISO 9000",
+     "ISO 19011",
+     "ISO 9001"
+    ],
+    "loesung": 3
+   },
+   {
+    "optionen": [
+     "1",
+     "2",
+     "3",
+     "5"
+    ],
+    "loesung": 2
+   },
+   {
+    "optionen": [
+     "Zertifizierungsaudits",
+     "Überwachungsaudits",
+     "Selbstbewertungen",
+     "Managementreviews"
+    ],
+    "loesung": 1
+   }
+  ],
+  "neu": [
+   {
+    "optionen": [
+     "ISO 9001",
+     "ISO 9000",
+     "ISO 14001",
+     "ISO 27001"
+    ],
+    "loesung": 1
+   },
+   {
+    "optionen": [
+     "ISO 9000",
+     "ISO 20000",
+     "ISO 9001",
+     "ISO 27001"
+    ],
+    "loesung": 2
+   },
+   {
+    "optionen": [
+     "1",
+     "2",
+     "3",
+     "5"
+    ],
+    "loesung": 2
+   },
+   {
+    "optionen": [
+     "Zertifizierungsaudits",
+     "Überwachungsaudits",
+     "Selbstbewertungen",
+     "Managementreviews"
+    ],
+    "loesung": 1
+   }
+  ],
+  "fund": "P5r M05-007",
+  "beleg": "Lücke 3 entfernt"
+ },
+ {
+  "id": "M05-102",
+  "pfad": [
+   "schwierigkeit"
+  ],
+  "alt": 3,
+  "neu": 2,
+  "fund": "P5r M05-102",
+  "beleg": "zwei offensichtlich absurde Distraktoren"
+ },
+ {
+  "id": "M06-773",
+  "pfad": [
+   "schwierigkeit"
+  ],
+  "alt": 3,
+  "neu": 2,
+  "fund": "P5r M06-773",
+  "beleg": "Distraktoren 1/2 absurd; Distraktor 3 (Einwilligung ersetzt TOM) bleibt plausibel → 2 statt Vorschlag 1"
+ },
+ {
+  "id": "M06-738",
+  "pfad": [
+   "optionen",
+   4
+  ],
+  "alt": null,
+  "neu": "Ein Penetrationstest wird erst nach dem Go-live beauftragt, um verbliebene Lücken zu finden",
+  "fund": "P5r M06-738",
+  "beleg": "nachträgliche Maßnahme, nicht „by Design“"
+ },
+ {
+  "id": "M06-738",
+  "pfad": [
+   "optionen",
+   5
+  ],
+  "alt": null,
+  "neu": "Alle optionalen Datenfelder sind bei der Registrierung vorausgefüllt und aktiviert",
+  "fund": "P5r M06-738",
+  "beleg": "widerspricht Privacy by Default/Datensparsamkeit (Art. 25 Abs. 2 DSGVO)"
+ },
+ {
+  "id": "M06-738",
+  "pfad": [
+   "distraktorErklaerungen",
+   4
+  ],
+  "alt": null,
+  "neu": "Ein Test nach dem Go-live ist sinnvoll, aber nachträglich; by Design heißt, Sicherheit von Anfang an einzuplanen.",
+  "fund": "P5r M06-738",
+  "beleg": ""
+ },
+ {
+  "id": "M06-738",
+  "pfad": [
+   "distraktorErklaerungen",
+   5
+  ],
+  "alt": null,
+  "neu": "Privacy by Default verlangt datenschutzfreundliche Voreinstellungen; optionale Felder bleiben aus.",
+  "fund": "P5r M06-738",
+  "beleg": "Art. 25 Abs. 2 DSGVO"
+ },
+ {
+  "id": "M07-771",
+  "pfad": [
+   "optionen",
+   5
+  ],
+  "alt": null,
+  "neu": "Ein Dienstvertrag verpflichtet den Auftraggeber zur förmlichen Abnahme der erbrachten Leistung.",
+  "fund": "P5r M07-771",
+  "beleg": "Abnahme gehört zum Werkvertrag (§ 640 BGB), nicht zum Dienstvertrag (§ 611 BGB)"
+ },
+ {
+  "id": "M07-771",
+  "pfad": [
+   "distraktorErklaerungen",
+   5
+  ],
+  "alt": null,
+  "neu": "Eine Abnahme kennt nur der Werkvertrag (§ 640 BGB); beim Dienstvertrag wird das Tätigwerden geschuldet.",
+  "fund": "P5r M07-771",
+  "beleg": "§ 640 BGB"
+ },
+ {
+  "id": "M06-120",
+  "pfad": [
+   "schwierigkeit"
+  ],
+  "alt": 3,
+  "neu": 2,
+  "fund": "P5r M06-120",
+  "beleg": "SVG nennt „AES verschlüsselt die Daten, RSA den AES-Schlüssel.“ (svg-Text gemessen)"
+ },
+ {
+  "id": "M07-011",
+  "pfad": [
+   "frage"
+  ],
+  "alt": "Beschreiben Sie, wie Sie mit einem Mitarbeiter umgehen würden, der eine geplante Windows-11-Migration ablehnt, da er Windows 7 seit 15 Jahren nutzt und sich überfordert fühlt. Welcher Personentyp ist dies und welche Maßnahmen leiten Sie ein?",
+  "neu": "Beschreiben Sie, wie Sie mit einem Mitarbeiter umgehen würden, der eine geplante Windows-11-Migration ablehnt, da er seit vielen Jahren mit Windows 10 arbeitet und sich überfordert fühlt. Welcher Personentyp ist dies und welche Maßnahmen leiten Sie ein?",
+  "fund": "P5r M07-011",
+  "beleg": "Windows 7 ohne Support seit 14.01.2020 (Fachwissen, Befund)"
+ },
+ {
+  "id": "M07-005",
+  "pfad": [
+   "distraktorErklaerungen",
+   3
+  ],
+  "alt": "Die Abnahme nach § 640 BGB gehört zum Werkvertrag – die genannten Wirkungen treten aber gerade dort ein und nicht erst mit der Zahlung.",
+  "neu": "Die Wirkungen der Abnahme (§ 640 BGB) treten mit der Abnahme selbst ein, nicht erst mit der Zahlung der Schlussrechnung.",
+  "fund": "P5r M07-005",
+  "beleg": "Befund-Vorschlag; § 640 BGB"
+ },
+ {
+  "id": "M07-016",
+  "pfad": [
+   "schluesselbegriffe",
+   "pflicht",
+   2
+  ],
+  "alt": [
+   "Nachfolgeaufträge",
+   "Kundenbindung",
+   "Kundenbeziehung"
+  ],
+  "neu": [
+   "Maßnahme",
+   "Maßnahmen",
+   "Verbesserungsmaßnahmen"
+  ],
+  "fund": "P5r M07-016",
+  "beleg": "07_*.md:1010-1019 Spalte „Maßnahme für nächstes Projekt“; Kundenbindung → Kür"
+ },
+ {
+  "id": "M07-016",
+  "pfad": [
+   "schluesselbegriffe",
+   "kuer"
+  ],
+  "alt": [
+   "Verbesserungsmaßnahmen",
+   "Projektabschluss",
+   "Fehler",
+   "zukünftige Projekte"
+  ],
+  "neu": [
+   "Kundenbindung",
+   "Projektabschluss",
+   "Fehler",
+   "zukünftige Projekte"
+  ],
+  "fund": "P5r M07-016",
+  "beleg": "Kundenbindung als Kür"
+ },
+ {
+  "id": "M04-205",
+  "pfad": [
+   "frage"
+  ],
+  "alt": "In einer Datenbank repräsentiert der Primärschlüssel einer Tabelle welche zwei Eigenschaften?",
+  "neu": "Welche zwei Eigenschaften hat der Primärschlüssel einer Datenbanktabelle?",
+  "fund": "P4 M04-205",
+  "beleg": "Befund-Vorschlag"
+ },
+ {
+  "id": "M04-206",
+  "pfad": [
+   "frage"
+  ],
+  "alt": "Zeichnen Sie ein Mini-ER-Modell für die Freihoff Tierklinik GmbH mit folgender Anforderung: Ein Mitarbeiter kann mehrere Geräte nutzen, ein Gerät gehört genau einem Mitarbeiter. Nennen Sie: (1) Die zwei Entitäten, (2) je 2–3 Attribute pro Entität, (3) die Kardinalität und Begründung.",
+  "neu": "Beschreiben Sie ein Mini-ER-Modell für die Freihoff Tierklinik GmbH mit folgender Anforderung: Ein Mitarbeiter kann mehrere Geräte nutzen, ein Gerät gehört genau einem Mitarbeiter. Nennen Sie: (1) Die zwei Entitäten, (2) je 2–3 Attribute pro Entität, (3) die Kardinalität und Begründung.",
+  "fund": "P4 M04-206",
+  "beleg": "Antwort ist ein Textfeld (typ freitext)"
+ }
+]

@@ -1,0 +1,28 @@
+uebertragung: 1000 Läufe, Abweichungen 0
+subnetting: 1000 Läufe, Abweichungen 0
+zahlensysteme: 1000 Läufe, Abweichungen 0
+datenmengen: 1000 Läufe, Abweichungen 0
+raid: 1000 Läufe, Abweichungen 0
+netzplan: 1000 Läufe, Abweichungen 0
+raidk3: 1000 Läufe, Abweichungen 0
+usv: 1000 Läufe, Abweichungen 0
+dhcpbereich: 1000 Läufe, Abweichungen 0
+netzteil: 1000 Läufe, Abweichungen 0
+gantt: 1000 Läufe, NaN/negativer Puffer 0
+
+== FEHLER ==
+
+== AUFFÄLLIG ==
+
+== EINGABE-VARIANTEN (richtig gewertet / gezogen) ==
+uebertragung | Zahl+Einheit 0/1000 | z. B. falsch: 64 s (App: ["64"])
+uebertragung | Minuten 0/881 | z. B. falsch: 1,0666666666666667 min (App: ["64"])
+subnetting | Präfix statt Maske 369/369 
+zahlensysteme | Hex mit h 0/264 | z. B. falsch: E6h (App: ["E6","e6","0xE6","0xe6"])
+zahlensysteme | Nibbles von rechts 0/130 | z. B. falsch: 101 0100 (App: ["1010100","1010100","1010 100"])
+zahlensysteme | mit führenden Nullen auf 8 Bit 0/130 | z. B. falsch: 01010100 (App: ["1010100","1010100","1010 100"])
+datenmengen | Zahl+Einheit 0/1000 | z. B. falsch: 3.725 Gibit/s (App: ["3,725","3.725"])
+raid | Zahl+Einheit 0/1000 | z. B. falsch: 2000 GB (App: ["2000","2tb"])
+raidk3 | Zahl+Einheit 1000/1000 
+usv | Zahl+Einheit 1000/1000 
+netzteil | Zahl+Einheit 1000/1000 

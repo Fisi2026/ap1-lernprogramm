@@ -120,7 +120,7 @@ function AbschnittPruefung({ lernstand: { stand, aendere } }: { lernstand: Stand
           <InputGroupInput id="simdauer" type="number" min={0} max={240} {...dauer} />
           <InputGroupAddon align="inline-end"><InputGroupText>Min.</InputGroupText></InputGroupAddon>
         </InputGroup>
-        <FieldDescription>0 = automatisch aus den Richtwerten der Fragetypen. Höchstens 240.</FieldDescription>
+        <FieldDescription>0 = automatisch wie die echte AP1 (90 Minuten für 40 Fragen, anteilig). Höchstens 240.</FieldDescription>
       </Field>
     </Abschnitt>
   );

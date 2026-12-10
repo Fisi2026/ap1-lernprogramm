@@ -157,7 +157,7 @@ function Startschirm({
   const historie = stand.simHistorie || [];
   const dauer = stand.simDauerMin > 0
     ? stand.simDauerMin + " Minuten"
-    : "automatisch aus den Richtwerten der Fragetypen";
+    : "automatisch wie die echte AP1: 90 Minuten für 40 Fragen, anteilig";
   return (
     <div className="min-h-0 overflow-auto px-6 pt-4 pb-6">
       <div className="flex flex-col gap-4">
@@ -419,10 +419,12 @@ function Auswertungsschirm({ a, ariaAltTexte, aufNeu, aufSelbst }: {
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           <Kennzahl gross={a.erg.punkte + " / " + a.erg.gesamt} klein={offen ? "Punkte (vorläufig)" : "Punkte"} />
           <Kennzahl gross={a.erg.prozent + " %"} klein="Ergebnis" />
-          <Kennzahl gross={"Note " + a.erg.note.note} klein={a.erg.note.text} />
+          {/* Zugprobe P3-Rest2 (10.12.2026): solange Selbstbewertungen fehlen, zaehlen offene Aufgaben 0 – Note und
+              „bestanden“ koennen noch kippen (gemessen 11 von 300 Laeufen bei 70 % richtig). Also auch hier „vorläufig“. */}
+          <Kennzahl gross={"Note " + a.erg.note.note} klein={offen ? a.erg.note.text + " (vorläufig)" : a.erg.note.text} />
           <Kennzahl
             gross={a.erg.note.bestanden ? "Bestanden" : "Nicht bestanden"}
-            klein="bestanden ab 50 %"
+            klein={offen ? "bestanden ab 50 % (vorläufig)" : "bestanden ab 50 %"}
             gut={a.erg.note.bestanden}
           />
         </div>

@@ -1,0 +1,629 @@
+[
+ {
+  "id": "M04-945",
+  "pfad": [
+   "frage"
+  ],
+  "alt": "Aufgabenstellung: Bestimme per Schreibtischtest den größten Wert der Liste und trage die Zwischenergebnisse ein.",
+  "neu": "Aufgabenstellung: Bestimme per Schreibtischtest den größten Wert der Liste (das erste Element hat den Index 1) und trage die Zwischenergebnisse ein.",
+  "fund": "P2 M04-945",
+  "beleg": "04_IT-Loesungen_Software_Programmierung.md:888 „Index 0..n-1“"
+ },
+ {
+  "id": "M04-953",
+  "pfad": [
+   "frage"
+  ],
+  "alt": "Aufgabenstellung: Verfolge den Sortierdurchlauf mit Tausch zweier Variablen per Schreibtischtest.",
+  "neu": "Aufgabenstellung: Verfolge den Sortierdurchlauf mit Tausch zweier Variablen per Schreibtischtest (das erste Element hat den Index 1).",
+  "fund": "P2 M04-953",
+  "beleg": "04_IT-Loesungen_Software_Programmierung.md:888"
+ },
+ {
+  "id": "M04-954",
+  "pfad": [
+   "frage"
+  ],
+  "alt": "Aufgabenstellung: Zähle die Zeichen des Wortes per Schreibtischtest und trage jeden Schritt ein.",
+  "neu": "Aufgabenstellung: Zähle die Zeichen des Wortes per Schreibtischtest und trage jeden Schritt ein (das erste Zeichen hat den Index 1).",
+  "fund": "P2 M04-954",
+  "beleg": "04_IT-Loesungen_Software_Programmierung.md:888"
+ },
+ {
+  "id": "M04-310",
+  "pfad": [
+   "distraktorErklaerungen",
+   1
+  ],
+  "alt": "Das ist eine proprietäre Lizenz (z. B. Microsoft Windows), nicht GPL.",
+  "neu": "Verkauf ist erlaubt, aber wer GPL-Software weitergibt, muss den Quellcode mitliefern; ohne Quellcode-Pflicht wäre das eine permissive Lizenz wie MIT.",
+  "fund": "P2 M04-310",
+  "beleg": "04_IT-Loesungen_Software_Programmierung.md:520, :413"
+ },
+ {
+  "id": "M05-204",
+  "pfad": [
+   "distraktorErklaerungen",
+   1
+  ],
+  "alt": "Protokolle sind tatsächlich kostengünstig — die Einsparung ist marginal.",
+  "neu": "Die Kosten sind nicht der Grund: Auch wenn die Protokolle Geld kosteten, müsste jeder Arbeitsplatz einzeln nachweisbar geprüft sein.",
+  "fund": "P2 M05-204",
+  "beleg": "05_Qualitaetssicherung.md:242"
+ },
+ {
+  "id": "M06-019",
+  "pfad": [
+   "svg"
+  ],
+  "alt": "<svg viewBox='0 0 700 330' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><text x='350' y='26' text-anchor='middle' font-size='15' font-weight='bold' fill='#22293a'>Risikomatrix</text><rect x='160' y='50' width='160' height='70' fill='#FFD700' stroke='#2A2F39' stroke-width='1'/><rect x='320' y='50' width='160' height='70' fill='#FF6347' stroke='#2A2F39' stroke-width='1'/><rect x='480' y='50' width='160' height='70' fill='#FF6347' stroke='#2A2F39' stroke-width='1'/><rect x='160' y='120' width='160' height='70' fill='#90EE90' stroke='#2A2F39' stroke-width='1'/><rect x='320' y='120' width='160' height='70' fill='#FFD700' stroke='#2A2F39' stroke-width='1'/><rect x='480' y='120' width='160' height='70' fill='#FF6347' stroke='#2A2F39' stroke-width='1'/><rect x='160' y='190' width='160' height='70' fill='#90EE90' stroke='#2A2F39' stroke-width='1'/><rect x='320' y='190' width='160' height='70' fill='#90EE90' stroke='#2A2F39' stroke-width='1'/><rect x='480' y='190' width='160' height='70' fill='#FFD700' stroke='#2A2F39' stroke-width='1'/><line x1='160' y1='50' x2='160' y2='260' stroke='#22293a' stroke-width='2'/><line x1='160' y1='260' x2='640' y2='260' stroke='#22293a' stroke-width='2'/><text x='152' y='90' text-anchor='end' font-size='12' fill='#22293a'>Sehr hoch</text><text x='152' y='160' text-anchor='end' font-size='12' fill='#22293a'>Hoch</text><text x='152' y='230' text-anchor='end' font-size='12' fill='#22293a'>Normal</text><text x='240' y='280' text-anchor='middle' font-size='12' fill='#22293a'>Niedrig (0-33%)</text><text x='400' y='280' text-anchor='middle' font-size='12' fill='#22293a'>Mittel (33-67%)</text><text x='560' y='280' text-anchor='middle' font-size='12' fill='#22293a'>Hoch (67-100%)</text><text x='400' y='306' text-anchor='middle' font-size='12' fill='#22293a'>Eintrittswahrscheinlichkeit</text><text x='36' y='155' text-anchor='middle' font-size='12' fill='#22293a' transform='rotate(-90 36 155)'>Schadenshöhe</text><circle cx='560' cy='90' r='9' fill='#22293a'/><text x='560' y='72' text-anchor='middle' font-size='13' font-weight='bold' fill='#22293a'>X</text></svg>",
+  "neu": "<svg viewBox='0 0 700 330' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><text x='350' y='26' text-anchor='middle' font-size='15' font-weight='bold' fill='#22293a'>Risikomatrix</text><rect x='160' y='50' width='160' height='70' fill='#FFD700' stroke='#2A2F39' stroke-width='1'/><rect x='320' y='50' width='160' height='70' fill='#FF6347' stroke='#2A2F39' stroke-width='1'/><rect x='480' y='50' width='160' height='70' fill='#FF6347' stroke='#2A2F39' stroke-width='1'/><rect x='160' y='120' width='160' height='70' fill='#90EE90' stroke='#2A2F39' stroke-width='1'/><rect x='320' y='120' width='160' height='70' fill='#FFD700' stroke='#2A2F39' stroke-width='1'/><rect x='480' y='120' width='160' height='70' fill='#FF6347' stroke='#2A2F39' stroke-width='1'/><rect x='160' y='190' width='160' height='70' fill='#90EE90' stroke='#2A2F39' stroke-width='1'/><rect x='320' y='190' width='160' height='70' fill='#90EE90' stroke='#2A2F39' stroke-width='1'/><rect x='480' y='190' width='160' height='70' fill='#FFD700' stroke='#2A2F39' stroke-width='1'/><line x1='160' y1='50' x2='160' y2='260' stroke='#22293a' stroke-width='2'/><line x1='160' y1='260' x2='640' y2='260' stroke='#22293a' stroke-width='2'/><text x='152' y='90' text-anchor='end' font-size='12' fill='#22293a'>Sehr hoch</text><text x='152' y='160' text-anchor='end' font-size='12' fill='#22293a'>Hoch</text><text x='152' y='230' text-anchor='end' font-size='12' fill='#22293a'>Normal</text><text x='240' y='280' text-anchor='middle' font-size='12' fill='#22293a'>Niedrig (&lt;10%)</text><text x='400' y='280' text-anchor='middle' font-size='12' fill='#22293a'>Mittel (10-50%)</text><text x='560' y='280' text-anchor='middle' font-size='12' fill='#22293a'>Hoch (&gt;50%)</text><text x='400' y='306' text-anchor='middle' font-size='12' fill='#22293a'>Eintrittswahrscheinlichkeit</text><text x='36' y='155' text-anchor='middle' font-size='12' fill='#22293a' transform='rotate(-90 36 155)'>Schadenshöhe</text><circle cx='560' cy='90' r='9' fill='#22293a'/><text x='560' y='72' text-anchor='middle' font-size='13' font-weight='bold' fill='#22293a'>X</text></svg>",
+  "fund": "P2 M06-019 (widerspruch)",
+  "beleg": "06_IT-Sicherheit_und_Datenschutz.md:324-326; nach Einspielen rendern: tools/svg_bilder.py --id M06-019"
+ },
+ {
+  "id": "M06-019",
+  "pfad": [
+   "erklaerungLang"
+  ],
+  "alt": "Der Punkt X liegt oben rechts – hohe Wahrscheinlichkeit und sehr hohe Schadenshöhe, also ein kritisches Risiko.\n• Die Risikomatrix ist ein Standard-Werkzeug der Schutzbedarfsanalyse.\n• Die Achsen sind Eintrittswahrscheinlichkeit (horizontal) und Schadenshöhe (vertikal).\n• Der Punkt X liegt im roten Bereich: hohe Eintrittswahrscheinlichkeit (67 bis 100 Prozent) und sehr hohe Schadenshöhe.\n• Ein solches Risiko muss sofort durch technische oder organisatorische Maßnahmen minimiert werden – oder das System wird abgeschaltet.\n• Im grünen Bereich unten links liegen niedrige Risiken, die überwacht werden, aber keinen sofortigen Handlungsbedarf haben.\nMerke: Über die Dringlichkeit entscheidet die Lage in der Matrix, nicht das Bauchgefühl.",
+  "neu": "Der Punkt X liegt oben rechts – hohe Wahrscheinlichkeit und sehr hohe Schadenshöhe, also ein kritisches Risiko.\n• Die Risikomatrix ist ein Standard-Werkzeug der Schutzbedarfsanalyse.\n• Die Achsen sind Eintrittswahrscheinlichkeit (horizontal) und Schadenshöhe (vertikal).\n• Der Punkt X liegt im roten Bereich: hohe Eintrittswahrscheinlichkeit (über 50 Prozent) und sehr hohe Schadenshöhe.\n• Ein solches Risiko muss sofort durch technische oder organisatorische Maßnahmen minimiert werden – oder das System wird abgeschaltet.\n• Im grünen Bereich unten links liegen niedrige Risiken, die überwacht werden, aber keinen sofortigen Handlungsbedarf haben.\nMerke: Über die Dringlichkeit entscheidet die Lage in der Matrix, nicht das Bauchgefühl.",
+  "fund": "P2 M06-019 (widerspruch)",
+  "beleg": "06_…md:324"
+ },
+ {
+  "id": "M06-502",
+  "pfad": [
+   "frage"
+  ],
+  "alt": "Ein Unternehmen konfiguriert eine Firewall, um interne Webserver zu schützen. Folgende Regeln werden definiert. Klicke die fehlerhafte Zeile an.",
+  "neu": "Ein Unternehmen konfiguriert eine Firewall, um die öffentlich erreichbaren Webserver zu schützen. Folgende Regeln werden definiert. Klicke die fehlerhafte Zeile an.",
+  "fund": "P2 M06-502",
+  "beleg": "eigene erklaerungLang „weil der Webserver öffentlich ist“"
+ },
+ {
+  "id": "FALL-03",
+  "pfad": [
+   "teilaufgaben",
+   0,
+   "frage"
+  ],
+  "alt": "a) Welche Maßnahme hätte den Verlust der DATEN – nicht den des Geräts – wirksam verhindert?",
+  "neu": "a) Welche Maßnahme hätte wirksam verhindert, dass Unbefugte die Daten auf dem verlorenen Gerät lesen können?",
+  "fund": "P2 FALL-03/a",
+  "beleg": "06_…md:25 Vertraulichkeit; eigene distraktorErklaerungen[1]"
+ },
+ {
+  "id": "M01-553",
+  "pfad": [
+   "erklaerungLang"
+  ],
+  "alt": "Die Risikomatrix multipliziert gedanklich Wahrscheinlichkeit und Schadenshöhe.\n• Wahrscheinlichkeit aus der Häufigkeit: zweimal in über 25 Jahren = selten; 14 Angriffsversuche in drei Monaten und 30 Zahlendreher im Monat = häufig; ein Ausfall pro Jahr liegt dazwischen (mit Ersatzgerät folgenlos).\n• Schadenshöhe aus Betrag/Reichweite: 2,4 Mio. Euro und eine stillstehende Netzsteuerung = existenzbedrohend; 8 Euro je Korrektur und ein Ersatzgerät im Schrank = gering.\n• Vier Standardstrategien: großer Schaden + geringe Wahrscheinlichkeit → ÜBERTRAGEN (Versicherung); großer Schaden + hohe Wahrscheinlichkeit → VERMEIDEN (Altsystem ablösen); kleiner Schaden + hohe Wahrscheinlichkeit → VERMINDERN (z. B. Plausibilitätsprüfung); kleiner Schaden + geringe Wahrscheinlichkeit → AKZEPTIEREN.\nMerke: Jede Maßnahme muss billiger sein als der Schaden, den sie verhindert.",
+  "neu": "Die Risikomatrix multipliziert gedanklich Wahrscheinlichkeit und Schadenshöhe.\n• Wahrscheinlichkeit aus der Häufigkeit: zweimal in über 25 Jahren = selten; 14 Angriffsversuche in drei Monaten und 30 Zahlendreher im Monat = häufig; ein Ausfall pro Jahr ist im Vergleich dazu selten (mit Ersatzgerät folgenlos).\n• Schadenshöhe aus Betrag/Reichweite: 2,4 Mio. Euro und eine stillstehende Netzsteuerung = existenzbedrohend; 8 Euro je Korrektur und ein Ersatzgerät im Schrank = gering.\n• Vier Standardstrategien: großer Schaden + geringe Wahrscheinlichkeit → ÜBERTRAGEN (Versicherung); großer Schaden + hohe Wahrscheinlichkeit → VERMEIDEN (Altsystem ablösen); kleiner Schaden + hohe Wahrscheinlichkeit → VERMINDERN (z. B. Plausibilitätsprüfung); kleiner Schaden + geringe Wahrscheinlichkeit → AKZEPTIEREN.\nMerke: Jede Maßnahme muss billiger sein als der Schaden, den sie verhindert.",
+  "fund": "P2 M01-553",
+  "beleg": "M01-950 erklaerungLang „alle 18 Monate = selten“"
+ },
+ {
+  "id": "M04-004",
+  "pfad": [
+   "erklaerungLang"
+  ],
+  "alt": "DHCP vergibt IP-Adressen im vierstufigen DORA-Ablauf (DHCP = Dynamic Host Configuration Protocol; DORA = Discover–Offer–Request–Acknowledge).\n• Discover: Der Client sendet eine Broadcast-Anfrage ins LAN, wer ein DHCP-Server ist.\n• Offer: Der Server antwortet mit einer verfügbaren IP, Gateway und DNS.\n• Request: Der Client sendet eine Bestätigung zurück.\n• Acknowledge: Der Server schließt ab und setzt die Lease-Time (z. B. 24 Stunden); nach Ablauf der Lease erneuert sich der Prozess.\nMerke: DORA = Discover, Offer, Request, Acknowledge – so bekommt ein Client automatisch seine IP.",
+  "neu": "DHCP vergibt IP-Adressen im vierstufigen DORA-Ablauf (DHCP = Dynamic Host Configuration Protocol; DORA = Discover–Offer–Request–Acknowledge).\n• Discover: Der Client sendet eine Broadcast-Anfrage ins LAN, wer ein DHCP-Server ist.\n• Offer: Der Server antwortet mit einer verfügbaren IP, Gateway und DNS.\n• Request: Der Client sendet eine Bestätigung zurück.\n• Acknowledge: Der Server schließt ab und setzt die Lease-Time (z. B. 24 Stunden); schon bei 50 % der Lease (T1) erneuert der Client sie per Request und Acknowledge; erst wenn sie ganz abläuft, beginnt der Ablauf von vorn.\nMerke: DORA = Discover, Offer, Request, Acknowledge – so bekommt ein Client automatisch seine IP.",
+  "fund": "P2 M04-004",
+  "beleg": "04_IT-Loesungen_Software_Programmierung.md:642-643 (pruefer: T1 ergänzen statt ersetzen)"
+ },
+ {
+  "id": "M03-005",
+  "pfad": [
+   "paare",
+   0,
+   1
+  ],
+  "alt": "Universelle Daten- und Stromübertragung, moderner Anschlussstandard",
+  "neu": "Universeller Steckverbinder für Daten und Laden (Smartphone, Notebook, Peripherie)",
+  "fund": "P2 M03-005 (distraktor)",
+  "beleg": "Fachwissen, angenommen (Kurs nennt USB-C/Thunderbolt nicht)"
+ },
+ {
+  "id": "M03-005",
+  "pfad": [
+   "paare",
+   4,
+   1
+  ],
+  "alt": "Sehr schnelle Daten- und Video-Kombischnittstelle (Hochleistung)",
+  "neu": "Hochleistungs-Schnittstelle bis 40 Gbit/s, z. B. für Docks und externe GPUs",
+  "fund": "P2 M03-005 (distraktor)",
+  "beleg": "Fachwissen, angenommen; pruefer: USB4 auch 40 Gbit/s – trennt nur über Docks/eGPU"
+ },
+ {
+  "id": "M03-005",
+  "pfad": [
+   "verweis"
+  ],
+  "alt": "Modul 03, Abschnitt 3.1, Schnittstellen und Netzwerkkomponenten",
+  "neu": "Modul 03, Abschnitt 3.1 – Hardwareprodukte",
+  "fund": "P2 M03-005 (verweis)",
+  "beleg": "03_IT-Systeme_Hardware_Wirtschaftlichkeit.md:51"
+ },
+ {
+  "id": "M03-484",
+  "pfad": [
+   "frage"
+  ],
+  "alt": "Die Speicherpyramide zeigt die Hierarchie von CPU-Speichern. Ordne die Speichertypen nach ihrer Größe und Geschwindigkeit: ___ ist am schnellsten aber kleinsten, ___ ist größer und langsamer, und ___ ist der größte und langsamste.",
+  "neu": "Die Speicherpyramide zeigt die Hierarchie der Speicher eines Computers. Ordne die Speichertypen nach ihrer Größe und Geschwindigkeit: ___ ist am schnellsten aber kleinsten, ___ ist größer und langsamer, und ___ ist der größte und langsamste.",
+  "fund": "P2 M03-484",
+  "beleg": "03_…md:570"
+ },
+ {
+  "id": "M03-484",
+  "pfad": [
+   "verweis"
+  ],
+  "alt": "Modul 03, Abschnitt 3.1 – CPU und Speicherhierarchie",
+  "neu": "Modul 03, Abschnitt 3.3 – Kenngrößen und Leistungsdaten",
+  "fund": "P2 M03-484 (verweis)",
+  "beleg": "03_IT-Systeme_Hardware_Wirtschaftlichkeit.md:561 „### Kenngrößen und Leistungsdaten“, :570 Cache"
+ },
+ {
+  "id": "M03-992",
+  "pfad": [
+   "frage"
+  ],
+  "alt": "Zwei Etagenverteiler auf dem Werksgelände der Rauschenberger Industriepark GmbH sollen über eine Strecke von 250 Metern verbunden werden. Welches Übertragungsmedium muss eingesetzt werden?",
+  "neu": "Zwei Gebäude auf dem Werksgelände der Rauschenberger Industriepark GmbH sollen über eine Strecke von 250 Metern verbunden werden. Welches Übertragungsmedium muss eingesetzt werden?",
+  "fund": "P2 M03-992",
+  "beleg": "03_…md:109 Primärbereich = Gebäude untereinander"
+ },
+ {
+  "id": "M03-992",
+  "pfad": [
+   "svg"
+  ],
+  "alt": "<svg viewBox='0 0 300 150' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11'><text x='150' y='25' text-anchor='middle'>Strecke: 250 m zwischen zwei Etagenverteilern</text><rect x='10' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='42' y='90' text-anchor='middle'>Cat 6a UTP</text><rect x='85' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='117' y='90' text-anchor='middle'>Cat 5e UTP</text><rect x='160' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='192' y='90' text-anchor='middle'>Koaxial</text><rect x='235' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='267' y='90' text-anchor='middle'>LWL</text></svg>",
+  "neu": "<svg viewBox='0 0 300 150' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11'><text x='150' y='25' text-anchor='middle'>Strecke: 250 m zwischen zwei Gebäudeverteilern</text><rect x='10' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='42' y='90' text-anchor='middle'>Cat 6a UTP</text><rect x='85' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='117' y='90' text-anchor='middle'>Cat 5e UTP</text><rect x='160' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='192' y='90' text-anchor='middle'>Koaxial</text><rect x='235' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='267' y='90' text-anchor='middle'>LWL</text></svg>",
+  "fund": "P2 M03-992",
+  "beleg": "03_…md:109; nach Einspielen rendern: svg_bilder.py --id M03-992"
+ },
+ {
+  "id": "M02-961",
+  "pfad": [
+   "distraktorErklaerungen",
+   4
+  ],
+  "alt": "Falsch: „Affected users: none“ – es ist kein Benutzer betroffen. Die Einstufung „High“ ergibt sich aus dem Angriffsversuch auf ein Dienstkonto, nicht aus betroffenen Nutzern.",
+  "neu": "Falsch: „Affected users: none“ – es ist kein Benutzer betroffen. Der Text begründet die Einstufung „High“ nicht; aus betroffenen Nutzern ergibt sie sich jedenfalls nicht.",
+  "fund": "P2 M02-961",
+  "beleg": "Fragetext „Severity: High“ ohne Begründung"
+ },
+ {
+  "id": "M02-961",
+  "pfad": [
+   "erklaerungLang"
+  ],
+  "alt": "Incident Reports sind knapp und arbeiten mit festen Wendungen, die genau gelesen werden müssen. „still pending“ heißt: noch offen, noch nicht erledigt – wer es als „abgeschlossen“ liest, kehrt die Aussage um. „Affected users: none“ ist eine Null-Meldung, keine Mengenangabe. Fachlich zeigt der Bericht einen abgewehrten Angriff: Die Kontosperre nach fünf Fehlversuchen (Account Lockout) hat gegriffen, es gab keine erfolgreiche Authentifizierung („No successful authentication was recorded“), und die Quell-IP ist an der Firewall blockiert. Die hohe Einstufung ist trotzdem berechtigt, weil ein Dienstkonto gezielt angegriffen wurde – solche Konten haben oft weitreichende Rechte. Beachtenswert ist auch die Zeitangabe „02:14 UTC“: Für eine deutsche Zeitschiene muss sie umgerechnet werden (im Sommer UTC+2).",
+  "neu": "Incident Reports sind knapp und arbeiten mit festen Wendungen, die genau gelesen werden müssen. „still pending“ heißt: noch offen, noch nicht erledigt – wer es als „abgeschlossen“ liest, kehrt die Aussage um. „Affected users: none“ ist eine Null-Meldung, keine Mengenangabe. Fachlich zeigt der Bericht einen abgewehrten Angriff: Die Kontosperre nach fünf Fehlversuchen (Account Lockout) hat gegriffen, es gab keine erfolgreiche Authentifizierung („No successful authentication was recorded“), und die Quell-IP ist an der Firewall blockiert. Der Text begründet die hohe Einstufung nicht; denkbar ist, dass ein Dienstkonto gezielt angegriffen wurde – solche Konten haben oft weitreichende Rechte. Beachtenswert ist auch die Zeitangabe „02:14 UTC“: Für eine deutsche Zeitschiene muss sie umgerechnet werden (im Sommer UTC+2).",
+  "fund": "P2 M02-961",
+  "beleg": "wie oben (zweite Fundstelle, P2-Befundtext)"
+ },
+ {
+  "id": "M04-053",
+  "pfad": [
+   "erklaerungLang"
+  ],
+  "alt": "Eine Adresse aus 169.254.0.0/16 ist kein Zufall, sondern eine Selbstvergabe des Rechners (APIPA).\n• Sie entsteht genau dann, wenn kein DHCP-Server geantwortet hat – der Rechner ist damit nur im lokalen Segment erreichbar.\n• `ipconfig /all` zeigt, ob überhaupt ein DHCP-Server eingetragen ist und wann die letzte Lease vergeben wurde.\n• Freigeben und neu anfordern ist die übliche Behebung: `/release` verwirft die alte Konfiguration, `/renew` stellt eine neue DHCP-Anfrage.\n• Der DNS-Zwischenspeicher wird zuletzt geleert: Nach einem Standortwechsel zeigen die alten Einträge auf Server, die es hier nicht gibt.\n• Bleibt es bei 169.254: Der Fehler liegt nicht am Notebook, sondern an Kabel, Port, VLAN oder am DHCP-Server selbst.\nMerke: 169.254 heißt immer „kein DHCP erreicht“ – das ist eine Aussage über das Netz, nicht über den Rechner.",
+  "neu": "Eine Adresse aus 169.254.0.0/16 ist kein Zufall, sondern eine Selbstvergabe des Rechners (APIPA).\n• Sie entsteht genau dann, wenn kein DHCP-Server geantwortet hat – der Rechner ist damit nur im lokalen Segment erreichbar.\n• `ipconfig /all` zeigt, ob überhaupt ein DHCP-Server eingetragen ist und wann die letzte Lease vergeben wurde.\n• Freigeben und neu anfordern ist die übliche Behebung: `/release` verwirft die alte Konfiguration, `/renew` stellt eine neue DHCP-Anfrage.\n• Der DNS-Zwischenspeicher wird zuletzt geleert: Nach einem Standortwechsel zeigen die alten Einträge auf Server, die es hier nicht gibt.\n• Bleibt es bei 169.254, liegt die Ursache meist im Netz: Kabel, Port, VLAN oder der DHCP-Server selbst.\nMerke: 169.254 heißt immer „kein DHCP erreicht“ – meist liegt die Ursache im Netz (Kabel, Port, VLAN, DHCP-Server).",
+  "fund": "P2 M04-053",
+  "beleg": "99_Spickzettel.md:96"
+ },
+ {
+  "id": "M03-603",
+  "pfad": [
+   "erklaerungLang"
+  ],
+  "alt": "VMs und Container sind beide Virtualisierung, unterscheiden sich aber grundlegend.\n• VM: emuliert ein komplettes Betriebssystem mit eigenem Kernel → volle Isolation (eine kompromittierte VM betrifft andere nicht), aber mehr Speicher und Minuten Startzeit.\n• Container (z. B. Docker): teilen den Host-Kernel → leicht (~100 MB) und schnell (~Sekunden).\n• Container passen zu vielen leichten Services (Microservices, Cloud-native); VMs zu kritischen/Legacy-Workloads mit strenger Isolation.\nMerke: VM = eigenes OS, Container = geteilter Kernel.",
+  "neu": "VMs und Container sind beide Virtualisierung, unterscheiden sich aber grundlegend.\n• VM: bildet virtuelle Hardware nach, auf der ein komplettes Betriebssystem mit eigenem Kernel läuft → volle Isolation (eine kompromittierte VM betrifft andere nicht), aber mehr Speicher und Minuten Startzeit.\n• Container (z. B. Docker): teilen den Host-Kernel → leicht (~100 MB) und schnell (~Sekunden).\n• Container passen zu vielen leichten Services (Microservices, Cloud-native); VMs zu kritischen/Legacy-Workloads mit strenger Isolation.\nMerke: VM = eigenes OS, Container = geteilter Kernel.",
+  "fund": "P2 M03-603",
+  "beleg": "03_…md:406"
+ },
+ {
+  "id": "M04-485",
+  "pfad": [
+   "erklaerungKurz"
+  ],
+  "alt": "Vererbung: Die Unterklasse Auto erbt alle Attribute und Methoden der Oberklasse Fahrzeug (marke, baujahr, start, stop) und ergänzt eigene (tueren, oeffneTuer).",
+  "neu": "Vererbung: Die Unterklasse Auto übernimmt Attribute und Methoden der Oberklasse Fahrzeug (marke, baujahr, start, stop; die privaten Attribute marke und baujahr sind in Auto aber nicht direkt sichtbar) und ergänzt eigene (tueren, motor, oeffneTuer).",
+  "fund": "P2 M04-485",
+  "beleg": "04_IT-Loesungen_Software_Programmierung.md:1243-1244"
+ },
+ {
+  "id": "M07-010",
+  "pfad": [
+   "frage"
+  ],
+  "alt": "Ein IT-Unternehmen bietet Projektleistungen für 3.600 EUR an (40 Stunden à 90 EUR/h). Tatsächlich fallen 48 Stunden à 90 EUR/h an. Berechnen Sie die Nachkalkulation in Prozent und bewerten Sie die Wirtschaftlichkeit.",
+  "neu": "Ein IT-Unternehmen bietet Projektleistungen für 3.600 EUR an (40 Stunden à 90 EUR/h). Tatsächlich fallen 48 Stunden à 90 EUR/h an. Berechnen Sie den Kostenerreichungsgrad der Nachkalkulation in Prozent und bewerten Sie die Wirtschaftlichkeit.",
+  "fund": "P2 M07-010",
+  "beleg": "07_Leistungserbringung_und_Auftragsabschluss.md:972 Kostenerreichungsgrad = Ist ÷ Soll × 100 %"
+ },
+ {
+  "id": "M07-052",
+  "pfad": [
+   "zeilen",
+   0
+  ],
+  "alt": "Geschuldet ist ein Erfolg, nicht nur das Bemühen",
+  "neu": "Geschuldet ist ein Erfolg (z. B. die mangelfreie Sache), nicht nur das Bemühen",
+  "fund": "P2 M07-052 (widerspruch)",
+  "beleg": "Abweichung vom P2-Vorschlag: Lösung bleibt (Kauf=true), Zeile macht den Erfolg beim Kauf sichtbar; eigene erklaerungKurz „Kaufvertrag: Erfolg in Form der mangelfreien Sache“; § 433 Abs. 1 S. 2 BGB"
+ },
+ {
+  "id": "M08-322",
+  "pfad": [
+   "erklaerungLang"
+  ],
+  "alt": "Nach § 1 HGB ist die kaufmännische Einrichtung ein Indiz für Kaufmannseigenschaft. Typische Merkmale: (1) räumliche Trennung (Büro vs. Produktionsstätte), Verwaltungspersonal, (2) systematische Buchhaltung (nicht nur Kassenbuch), (3) Lagerhaltung, Logistik, oft EDV-Systeme für Bestellwesen und Versand. Größe (Anzahl Mitarbeiter) ist kein zwingendes Merkmal. Ein Ein-Mann-Handwerksbetrieb ohne kaufmännische Einrichtung ist kein Istkaufmann – er kann aber durch freiwillige Eintragung Kannkaufmann werden (§ 2 HGB) –, während ein Großhandel mit systematischen Prozessen typischerweise Kaufmann ist.",
+  "neu": "Nach § 1 Abs. 2 HGB kommt es darauf an, ob das Unternehmen nach Art oder Umfang einen kaufmännisch eingerichteten Geschäftsbetrieb erfordert. Typische Merkmale: (1) räumliche Trennung (Büro vs. Produktionsstätte), Verwaltungspersonal, (2) systematische Buchhaltung (nicht nur Kassenbuch), (3) Lagerhaltung, Logistik, oft EDV-Systeme für Bestellwesen und Versand. Größe (Anzahl Mitarbeiter) ist kein zwingendes Merkmal. Ein Ein-Mann-Handwerksbetrieb ohne kaufmännische Einrichtung ist kein Istkaufmann – er kann aber durch freiwillige Eintragung Kannkaufmann werden (§ 2 HGB) –, während ein Großhandel mit systematischen Prozessen typischerweise Kaufmann ist.",
+  "fund": "P2 M08-322",
+  "beleg": "gesetze-im-internet.de/hgb/__1.html „nach Art oder Umfang“"
+ },
+ {
+  "id": "M08-322",
+  "pfad": [
+   "distraktorErklaerungen",
+   3
+  ],
+  "alt": "Eine feste Mitarbeiterzahl schreibt das HGB nicht vor – Art UND Umfang des Betriebs entscheiden im Gesamtbild.",
+  "neu": "Eine feste Mitarbeiterzahl schreibt das HGB nicht vor – Art oder Umfang des Betriebs entscheiden im Gesamtbild.",
+  "fund": "P2 M08-322",
+  "beleg": "§ 1 Abs. 2 HGB"
+ },
+ {
+  "id": "FALL-01",
+  "pfad": [
+   "teilaufgaben",
+   1,
+   "frage"
+  ],
+  "alt": "b) Das Datenmodell enthält die Tabellen Geraet und Ausleihe. Eine Ausleihe betrifft genau ein Gerät; ein Gerät kann nacheinander mehrfach ausgeliehen werden. In der Tabelle Ausleihe steht das Feld GeraetNr. Dieses Feld ist dort ein ___. Zwischen Geraet und Ausleihe besteht eine ___-Beziehung.",
+  "neu": "b) Das Datenmodell enthält die Tabellen Geraet und Ausleihe. Eine Ausleihe betrifft genau ein Gerät; ein Gerät kann nacheinander mehrfach ausgeliehen werden. In der Tabelle Ausleihe steht das Feld GeraetNr. Dieses Feld ist dort ein ___. Von Geraet aus gelesen besteht zwischen Geraet und Ausleihe eine ___-Beziehung.",
+  "fund": "P2 FALL-01/b",
+  "beleg": "eigene erklaerungLang „von Ausleihe aus gelesen wäre dieselbe Beziehung n:1“"
+ },
+ {
+  "id": "FALL-07",
+  "pfad": [
+   "teilaufgaben",
+   2,
+   "erklaerungLang"
+  ],
+  "alt": "Ein Service Level Agreement konkretisiert die Qualität einer Dienstleistung über messbare Kennzahlen: Servicezeiten (wann überhaupt gearbeitet wird), Reaktionszeit (Zeit von der Störungsmeldung bis zum Beginn der Bearbeitung), Wiederherstellungszeit (Zeit bis zur Wiederverfügbarkeit) und Verfügbarkeit in Prozent. Häufig kommen Eskalationsstufen und Vertragsstrafen (Pönalen) hinzu. Die typische Fehlvorstellung ist die Gleichsetzung von Reaktions- und Wiederherstellungszeit: Eine Zusage „Reaktion in vier Stunden“ verpflichtet lediglich dazu, sich innerhalb der Servicezeit binnen vier Stunden der Sache anzunehmen. Fällt die Meldung auf Freitagabend, beginnt die Frist bei Servicezeiten von 8–17 Uhr erst am Montagmorgen.\nDie Bezugsgröße entscheidet mit: Dieselben 99,9 % bedeuten 8,76 Stunden zulässige Ausfallzeit im Kalenderjahr, aber nur rund 2,3 Stunden, wenn sie sich allein auf die vereinbarte Servicezeit von montags bis freitags 8 bis 17 Uhr beziehen. Wer ein SLA prüft, sucht zuerst nach dieser Bezugsgröße.",
+  "neu": "Ein Service Level Agreement konkretisiert die Qualität einer Dienstleistung über messbare Kennzahlen: Servicezeiten (wann überhaupt gearbeitet wird), Reaktionszeit (Zeit von der Störungsmeldung bis zum Beginn der Bearbeitung), Wiederherstellungszeit (Zeit bis zur Wiederverfügbarkeit) und Verfügbarkeit in Prozent. Häufig kommen Eskalationsstufen und Vertragsstrafen (Pönalen) hinzu. Die typische Fehlvorstellung ist die Gleichsetzung von Reaktions- und Wiederherstellungszeit: Eine Zusage „Reaktion in vier Stunden“ verpflichtet lediglich dazu, sich innerhalb der Servicezeit binnen vier Stunden der Sache anzunehmen. Fällt die Meldung auf Freitagabend, beginnt die Frist bei Servicezeiten von 8–17 Uhr erst am Montagmorgen.\nDie Bezugsgröße entscheidet mit: Dieselben 99,9 % bedeuten 8,76 Stunden zulässige Ausfallzeit im Kalenderjahr, aber nur rund 2,3 Stunden, wenn sie sich allein auf die vereinbarte Servicezeit von montags bis freitags 8 bis 17 Uhr beziehen – Ausfälle außerhalb der Servicezeit zählen dann gar nicht. Wer ein SLA prüft, sucht zuerst nach dieser Bezugsgröße.",
+  "fund": "P2 FALL-07/b+c",
+  "beleg": "07_…md:50 Servicezeiten"
+ },
+ {
+  "id": "M03-224",
+  "pfad": [
+   "frage"
+  ],
+  "alt": "Die Rietberg Möbelwerkstatt GmbH kauft einen Server für 10.000 € auf Kredit. Der Kredit läuft 2 Jahre zu 5 % Zinsen pro Jahr und wird am Ende in einer Summe zurückgezahlt. Die Finanzierungskosten betragen ___ €, der Server kostet damit insgesamt ___ €.",
+  "neu": "Die Rietberg Möbelwerkstatt GmbH kauft einen Server für 10.000 € auf Kredit. Der Kredit läuft 2 Jahre zu 5 % Zinsen pro Jahr und wird am Ende in einer Summe zurückgezahlt; die Zinsen werden jährlich gezahlt. Die Finanzierungskosten betragen ___ €, der Server kostet damit insgesamt ___ €.",
+  "fund": "P3_rest2 M03-224",
+  "beleg": "P3_rest2_rechnen48_lauf.txt: Lösung rechnet einfachen Zins (1.000 €)"
+ },
+ {
+  "id": "M03-226",
+  "pfad": [
+   "frage"
+  ],
+  "alt": "Die Harsewinkel Landtechnik GmbH braucht einen Server für 3 Jahre und vergleicht zwei Angebote. Kauf auf Kredit: Kaufpreis 12.500 €, Kredit über die volle Summe zu 4 % Zinsen pro Jahr, am Ende der 3 Jahre in einer Summe zurückgezahlt; Betriebskosten 1.000 € pro Jahr; Restwert nach 3 Jahren 20 % des Kaufpreises. Leasing: 420 € pro Monat, Betriebskosten in der Rate enthalten. Berechnen Sie die Gesamtkosten beider Varianten über 3 Jahre und empfehlen Sie eine.",
+  "neu": "Die Harsewinkel Landtechnik GmbH braucht einen Server für 3 Jahre und vergleicht zwei Angebote. Kauf auf Kredit: Kaufpreis 12.500 €, Kredit über die volle Summe zu 4 % Zinsen pro Jahr, am Ende der 3 Jahre in einer Summe zurückgezahlt, die Zinsen werden jährlich gezahlt; Betriebskosten 1.000 € pro Jahr; Restwert nach 3 Jahren 20 % des Kaufpreises. Leasing: 420 € pro Monat, Betriebskosten in der Rate enthalten. Berechnen Sie die Gesamtkosten beider Varianten über 3 Jahre und empfehlen Sie eine.",
+  "fund": "P3_rest2 M03-226",
+  "beleg": "wie M03-224 (1.500 €)"
+ },
+ {
+  "id": "M04-982",
+  "pfad": [
+   "aufgaben",
+   0,
+   "akzeptiert"
+  ],
+  "alt": [
+   "nmcli device status",
+   "nmcli dev status",
+   "nmcli d"
+  ],
+  "neu": [
+   "nmcli device status",
+   "nmcli dev status",
+   "nmcli d",
+   "nmcli device",
+   "nmcli dev"
+  ],
+  "fund": "P3_rest M04-982",
+  "beleg": "nmcli d = Kurzform von nmcli device (Standard-Unterbefehl status); P3_rest_konsole_lauf.txt"
+ },
+ {
+  "id": "M04-982",
+  "pfad": [
+   "aufgaben",
+   1,
+   "akzeptiert"
+  ],
+  "alt": [
+   "nmcli connection show",
+   "nmcli con show",
+   "nmcli c"
+  ],
+  "neu": [
+   "nmcli connection show",
+   "nmcli con show",
+   "nmcli c",
+   "nmcli connection",
+   "nmcli con"
+  ],
+  "fund": "P3_rest M04-982",
+  "beleg": "nmcli c = Kurzform von nmcli connection (Standard show)"
+ },
+ {
+  "id": "M04-916",
+  "pfad": [
+   "aufgaben",
+   2,
+   "akzeptiert"
+  ],
+  "alt": [
+   "kill 4321"
+  ],
+  "neu": [
+   "kill 4321",
+   "kill -15 4321",
+   "kill -TERM 4321",
+   "kill -SIGTERM 4321"
+  ],
+  "fund": "P3_rest M04-916",
+  "beleg": "Standardsignal von kill = SIGTERM (15); pruefer P3_rest bestätigt"
+ },
+ {
+  "id": "M07-007",
+  "pfad": [
+   "schluesselbegriffe",
+   "pflicht",
+   0
+  ],
+  "alt": [
+   "Vereinbarung",
+   "Abkommen",
+   "vereinbart"
+  ],
+  "neu": [
+   "Vereinbarung",
+   "Abkommen",
+   "vereinbart",
+   "Servicevertrag",
+   "Vertrag zwischen"
+  ],
+  "fund": "P3_rest Freitext-Synonyme",
+  "beleg": "SLA = Service Level Agreement; Lauf P3_rest_freitext_lauf.txt"
+ },
+ {
+  "id": "M07-007",
+  "pfad": [
+   "schluesselbegriffe",
+   "pflicht",
+   1
+  ],
+  "alt": [
+   "messbare Kennzahlen",
+   "Kennzahlen",
+   "Metriken"
+  ],
+  "neu": [
+   "messbare Kennzahlen",
+   "Kennzahlen",
+   "Metriken",
+   "messbare Werte",
+   "messbar"
+  ],
+  "fund": "P3_rest Freitext-Synonyme",
+  "beleg": "dito"
+ },
+ {
+  "id": "M02-016",
+  "pfad": [
+   "schluesselbegriffe",
+   "pflicht",
+   0
+  ],
+  "alt": [
+   "Preisnachlass",
+   "Rabatt",
+   "Abzug"
+  ],
+  "neu": [
+   "Preisnachlass",
+   "Rabatt",
+   "Abzug",
+   "Nachlass"
+  ],
+  "fund": "P3_rest Freitext-Synonyme",
+  "beleg": "Skonto = Preisnachlass bei Zahlung innerhalb der Frist"
+ },
+ {
+  "id": "M04-566",
+  "pfad": [
+   "schluesselbegriffe",
+   "pflicht",
+   0
+  ],
+  "alt": [
+   "Rogue",
+   "Rogue-DHCP",
+   "fremder DHCP-Server",
+   "nicht autorisiert",
+   "unberechtigt"
+  ],
+  "neu": [
+   "Rogue",
+   "Rogue-DHCP",
+   "fremder DHCP-Server",
+   "nicht autorisiert",
+   "unberechtigt",
+   "unerlaubt"
+  ],
+  "fund": "P3_rest Freitext-Synonyme",
+  "beleg": "Rogue-DHCP = nicht autorisierter DHCP-Server"
+ },
+ {
+  "id": "M01-007",
+  "pfad": [
+   "schluesselbegriffe",
+   "pflicht",
+   1
+  ],
+  "alt": [
+   "Vertretungsregelung",
+   "Vertretung",
+   "Stellvertretung"
+  ],
+  "neu": [
+   "Vertretungsregelung",
+   "Vertretung",
+   "Stellvertretung",
+   "Stellvertreter"
+  ],
+  "fund": "P3_rest Freitext-Synonyme",
+  "beleg": "dito"
+ },
+ {
+  "id": "M01-115",
+  "pfad": [
+   "schluesselbegriffe",
+   "pflicht",
+   1
+  ],
+  "alt": [
+   "Inkrement",
+   "produktionsreif",
+   "etwas Fertiges",
+   "fertiges Ergebnis"
+  ],
+  "neu": [
+   "Inkrement",
+   "produktionsreif",
+   "etwas Fertiges",
+   "fertiges Ergebnis",
+   "lauffähig",
+   "Teilprodukt"
+  ],
+  "fund": "P3_rest Freitext-Synonyme",
+  "beleg": "Sprint liefert ein lauffähiges Inkrement"
+ },
+ {
+  "id": "M01-115",
+  "pfad": [
+   "schluesselbegriffe",
+   "pflicht",
+   2
+  ],
+  "alt": [
+   "iterativ",
+   "wiederholt",
+   "immer wieder",
+   "Zyklus"
+  ],
+  "neu": [
+   "iterativ",
+   "wiederholt",
+   "immer wieder",
+   "Zyklus",
+   "nächster Sprint",
+   "nächsten Sprint"
+  ],
+  "fund": "P3_rest Freitext-Synonyme",
+  "beleg": "dito"
+ },
+ {
+  "id": "M06-007",
+  "pfad": [
+   "schluesselbegriffe",
+   "pflicht",
+   1
+  ],
+  "alt": [
+   "separater Schlüssel",
+   "ID-Mapping",
+   "Zuordnungstabelle"
+  ],
+  "neu": [
+   "separater Schlüssel",
+   "ID-Mapping",
+   "Zuordnungstabelle",
+   "Zuordnungsliste",
+   "getrennt gespeichert"
+  ],
+  "fund": "P3_rest Freitext-Synonyme",
+  "beleg": "Art. 4 Nr. 5 DSGVO: zusätzliche Informationen gesondert aufbewahrt"
+ },
+ {
+  "id": "M06-007",
+  "pfad": [
+   "schluesselbegriffe",
+   "pflicht",
+   2
+  ],
+  "alt": [
+   "rückgängig",
+   "umkehrbar",
+   "reversibel",
+   "wieder identifiziert"
+  ],
+  "neu": [
+   "rückgängig",
+   "umkehrbar",
+   "reversibel",
+   "wieder identifiziert",
+   "wieder bestimmbar"
+  ],
+  "fund": "P3_rest Freitext-Synonyme",
+  "beleg": "Art. 4 Nr. 1 DSGVO „identifizierbar“"
+ },
+ {
+  "id": "M08-325",
+  "pfad": [
+   "schluesselbegriffe",
+   "pflicht",
+   0
+  ],
+  "alt": [
+   "Istkaufmann",
+   "§ 1 HGB"
+  ],
+  "neu": [
+   "Istkaufmann",
+   "§ 1 HGB",
+   "kein Istkaufmann"
+  ],
+  "fund": "P3_rest M08-325 Verneinung",
+  "beleg": "richtige Aussage ist die Verneinung; Lauf ft2.js"
+ },
+ {
+  "id": "M08-014",
+  "pfad": [
+   "schluesselbegriffe",
+   "pflicht",
+   0
+  ],
+  "alt": "unzulässig",
+  "neu": [
+   "unzulässig",
+   "nicht zulässig",
+   "nicht erlaubt"
+  ],
+  "fund": "P3_rest M08-014",
+  "beleg": "Synonymlücke laut pruefer P3_rest"
+ }
+]

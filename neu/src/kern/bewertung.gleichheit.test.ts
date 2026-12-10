@@ -42,6 +42,8 @@ const FUNKTIONEN = [
 const ZAHLEN = ["rundeAuf", "runde2", "toleranzFuer", "zahlAusText"];
 /* A130 Teil B (09.12.2026): neue Exporte, die L nicht kennt – Regeln FT V5/V8/V9, geprueft in bewertung.a130.test.ts */
 const NEU_A130 = ["befehlSchluessel", "konsoleZeilen", "lueckenSchluessel"];
+/* Zugprobe P3 (10.12.2026): Zahl mit/ohne Tausenderpunkt und Einheit, Vorzeichen – geprueft in bewertung.zugprobe.test.ts */
+const NEU_ZUGPROBE = ["normVorzeichen", "zahlMitEinheit"];
 
 /** Ergebnis ODER Wurf – beides muss gleich sein. */
 function lauf(fn: Fn, args: unknown[]): unknown {
@@ -82,7 +84,7 @@ function variantenFuer(f: Frage): unknown[] {
 }
 
 it("die Exportmenge ist genau die gepruefte Liste", () => {
-  expect(Object.keys(bewertung).sort()).toEqual([...FUNKTIONEN, "BEWERTER", "TYP", "istAutomatischBewertbar", ...NEU_A130].sort());
+  expect(Object.keys(bewertung).sort()).toEqual([...FUNKTIONEN, "BEWERTER", "TYP", "istAutomatischBewertbar", ...NEU_A130, ...NEU_ZUGPROBE].sort());
   expect(Object.keys(zahlen).sort()).toEqual([...ZAHLEN, "zahlFuerSoll"].sort());
 });
 
@@ -138,7 +140,12 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
         }
       }
     }
-    expect(abweichung.slice(0, 5)).toEqual([]);
+    /* BEKANNT seit Zugprobe P3 (10.12.2026, Nutzer-Entscheid „alle Funde umsetzen“): `gradeLuecke` vergleicht saubere
+       Zahlen zusaetzlich nach WERT („6,900“ = „6,90“, „35000“ = „35.000“). Erlaubt ist nur L falsch → neu richtig,
+       und nur, wenn die Antwort eine solche Zahl enthaelt; jede andere Abweichung bleibt ein Fehler. */
+    const zahlIn = (a: unknown): boolean => (Array.isArray(a) ? a : [a]).some((x) => bewertung.zahlMitEinheit(x) !== null);
+    const neu = abweichung.filter((s) => !(s.endsWith('{"wert":false} ≠ {"wert":true}') && zahlIn(JSON.parse(s.slice(s.indexOf(" ", s.indexOf(" ") + 1) + 1, s.lastIndexOf(": {"))))));
+    expect(neu.slice(0, 5)).toEqual([]);
     expect(n).toBeGreaterThan(40000);
   });
 

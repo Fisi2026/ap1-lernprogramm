@@ -302,7 +302,7 @@
     "gebiet": "A3",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "Die DIN EN ___ definiert Grundbegriffe und Orientierungshilfen für Qualitätsmanagement, während die DIN EN ___ verbindliche Anforderungen für den Aufbau eines Qualitätsmanagementsystems festlegt. Nur die ___ ist zertifizierbar. Eine Zertifizierung nach dieser Norm ist i.d.R. ___ Jahre gültig und wird durch jährliche ___ eines unabhängigen Auditors überwacht.",
+    "frage": "Die DIN EN ___ definiert Grundbegriffe und Orientierungshilfen für Qualitätsmanagement, während die DIN EN ___ verbindliche Anforderungen für den Aufbau eines Qualitätsmanagementsystems festlegt. Nur sie ist zertifizierbar. Eine Zertifizierung nach dieser Norm ist i.d.R. ___ Jahre gültig und wird durch jährliche ___ eines unabhängigen Auditors überwacht.",
     "luecken": [
       {
         "optionen": [
@@ -321,15 +321,6 @@
           "ISO 27001"
         ],
         "loesung": 2
-      },
-      {
-        "optionen": [
-          "ISO 9004",
-          "ISO 9000",
-          "ISO 19011",
-          "ISO 9001"
-        ],
-        "loesung": 3
       },
       {
         "optionen": [
@@ -660,7 +651,7 @@
     "thema": "Qualitätskosten",
     "gebiet": "A3",
     "typ": "mc",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "frage": "Die Vennekamp Elektromotoren GmbH führt eine Checkliste zur Qualitätskontrolle in der Montage ein. Welche Aussage zu den Qualitätskosten ist korrekt?",
     "optionen": [
       "Qualitätskosten gliedern sich in Fehlerverhütungskosten (Prävention), Prüfkosten (Qualitätssicherung) und Fehlerkosten (Beseitigung von Fehlern). Die Investition in Prävention ist meist günstiger als die Behebung von Fehlern im Feld (etwa 1:10 Regel).",
@@ -1408,7 +1399,7 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Protokolle sind tatsächlich kostengünstig — die Einsparung ist marginal.",
+      "Die Kosten sind nicht der Grund: Auch wenn die Protokolle Geld kosteten, müsste jeder Arbeitsplatz einzeln nachweisbar geprüft sein.",
       "Techniker dürfen Testprotokolle unterschreiben; der Fehler ist die fehlende Dokumentation der übrigen Plätze.",
       "Die Konfiguration des ersten Arbeitsplatzes ist nicht automatisch fehlerhaft."
     ],
@@ -1715,8 +1706,8 @@
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Qualitätslenkung (Quality Control)",
-    "musterloesung": "Qualitätslenkung ist der operative Prozess, bei dem geplante Maßnahmen umgesetzt und während der Umsetzung kontinuierlich überwacht werden. Im Gegensatz zur Qualitätsplanung (strategisch, am Anfang) und Qualitätssicherung (prüfend, am Ende) ist Qualitätslenkung das „Lenken“ der laufenden Produktion. Qualitätslenkung beinhaltet: (1) Prozessüberwachung — werden die Standards eingehalten? (2) Sofortkorrektur — wenn Abweichungen auftreten, werden diese unmittelbar behoben. (3) Dokumentation von Abweichungen und Korrekturen. Qualitätslenkung ist „live“ — während der Arbeit, nicht nur nachher. Dies reduziert die Anzahl der Fehler insgesamt und macht die Qualitätssicherung („Prüfung am Ende“) einfacher. Im PDCA-Zyklus entspricht Qualitätslenkung der Do-Phase, in der das geplante Verfahren durchgeführt wird, aber nicht unbeobachtet, sondern mit Steuerung.",
-    "erklaerungKurz": "Qualitätslenkung ist die operative Überwachung und Korrektur während der Ausführung. Sie unterscheidet sich von Planung (vorher) und Sicherung (nachher).",
+    "musterloesung": "Qualitätslenkung ist der operative Prozess, bei dem geplante Maßnahmen umgesetzt und während der Umsetzung kontinuierlich überwacht werden. Im Gegensatz zur Qualitätsplanung (strategisch, am Anfang) und Qualitätssicherung (systematische Prüfung, ob Vorgaben eingehalten werden) ist Qualitätslenkung das „Lenken“ der laufenden Produktion. Qualitätslenkung beinhaltet: (1) Prozessüberwachung — werden die Standards eingehalten? (2) Sofortkorrektur — wenn Abweichungen auftreten, werden diese unmittelbar behoben. (3) Dokumentation von Abweichungen und Korrekturen. Qualitätslenkung ist „live“ — während der Arbeit, nicht nur nachher. Dies reduziert die Anzahl der Fehler insgesamt und erleichtert die Qualitätssicherung. Im PDCA-Zyklus entspricht Qualitätslenkung der Do-Phase, in der das geplante Verfahren durchgeführt wird, aber nicht unbeobachtet, sondern mit Steuerung.",
+    "erklaerungKurz": "Qualitätslenkung ist die operative Überwachung und Korrektur während der Ausführung. Sie unterscheidet sich von Planung (vorher) und Sicherung (systematische Prüfung, ob Vorgaben eingehalten werden).",
     "erklaerungLang": "Qualitätslenkung ist das Steuern des Prozesses während der Ausführung – nicht erst die Prüfung am Ende.\n• Sie wird oft missverstanden als „nur Prüfung“.\n• Beispiel Arbeitsplatz-Einrichtung: Während der Techniker den Arbeitsplatz aufbaut, folgt er der Checkliste, wechselt zwischen Ausführung und Selbstprüfung, erkennt kleine Fehler sofort und behebt sie live.\n• Qualitätslenkung umfasst auch Anpassungen an veränderte Bedingungen, z.B. „Die Software ist nicht verfügbar, die Priorität muss angepasst werden“.\n• Diese Anpassungen werden dokumentiert und dem Qualitätssicherungs-Bereich mitgeteilt.\n• Dadurch werden viele Fehler gar nicht erst geboren, sondern schon in der Lenkungsphase unterbunden.\nMerke: Fehler früh zu verhindern senkt die Fehlerquote erheblich und ist wirtschaftlicher als Reparatur am Ende.",
     "verweis": "Modul 05, Abschnitt 5.2 — Qualitätslenkung als operative Steuerung im QM-System",
     "schluesselbegriffe": {
@@ -1842,12 +1833,12 @@
     "gebiet": "A3",
     "typ": "reihenfolge",
     "schwierigkeit": 1,
-    "frage": "Bringe die vier Phasen des PDCA-Zyklus (Plan–Do–Check–Act) in die richtige Reihenfolge:",
+    "frage": "Bringe die vier Phasen des PDCA-Zyklus in die richtige Reihenfolge:",
     "schritte": [
-      "Plan: Problem analysieren, Ursachen identifizieren, Lösungsansatz planen",
-      "Do: Lösungsansatz in kleinem Maßstab testen oder durchführen",
-      "Check: Ergebnisse überprüfen, Daten sammeln, Erfolg bewerten",
-      "Act: Erfolgreiche Maßnahmen standardisieren, in größerem Maßstab einführen, oder neu planen bei Misserfolg"
+      "Problem analysieren, Ursachen identifizieren, Lösungsansatz planen",
+      "Lösungsansatz in kleinem Maßstab testen oder durchführen",
+      "Ergebnisse überprüfen, Daten sammeln, Erfolg bewerten",
+      "Erfolgreiche Maßnahmen standardisieren, in größerem Maßstab einführen, oder neu planen bei Misserfolg"
     ],
     "erklaerungKurz": "PDCA ist ein iterativer Qualitäts- und Verbesserungszyklus: Planen → Erproben → Überprüfen → Standardisieren. Der Zyklus wiederholt sich kontinuierlich.",
     "erklaerungLang": "PDCA (auch Deming-Zyklus genannt) ist die Basis der Kontinuierlichen Verbesserung (KVP/Kaizen).\n• Plan schafft Klarheit.\n• Do testet im kleinen (Pilot).\n• Check bewertet objektiv.\n• Act standardisiert oder startet einen neuen Zyklus.\n• Das ist zentral für QM und ISO-Normen (QM = Qualitätsmanagement; ISO = International Organization for Standardization, internationale Normungsorganisation).\nMerke: Der Zyklus ist nicht einmalig – nach Act beginnt ein neuer Plan auf Basis der neuen Erkenntnisse.",
@@ -1973,9 +1964,18 @@
     "thema": "QM-Prozesse",
     "gebiet": "A3",
     "typ": "dropdown",
-    "schwierigkeit": 3,
-    "frage": "Ein Unternehmen, das nach ISO 9001 zertifiziert ist, nutzt den PDCA-Zyklus als Grundgerüst: Die ___ Phase entspricht der Qualitätsplanung. Die ___ Phase ist Qualitätslenkung. Die ___ Phase ist Qualitätssicherung. Die ___ Phase ist Qualitätsverbesserung, endet aber mit der Standardisierung für den nächsten Zyklus.",
+    "schwierigkeit": 2,
+    "frage": "Ein Unternehmen ordnet die vier QM-Funktionen den Phasen des PDCA-Zyklus zu: Die ___ Phase ist Qualitätssicherung. Die ___ Phase entspricht der Qualitätsplanung. Die ___ Phase ist Qualitätsverbesserung, endet aber mit der Standardisierung für den nächsten Zyklus. Die ___ Phase ist Qualitätslenkung.",
     "luecken": [
+      {
+        "optionen": [
+          "Check",
+          "Act",
+          "Plan",
+          "Do"
+        ],
+        "loesung": 0
+      },
       {
         "optionen": [
           "Do",
@@ -1988,32 +1988,23 @@
       {
         "optionen": [
           "Plan",
-          "Check",
-          "Do",
-          "Act"
-        ],
-        "loesung": 2
-      },
-      {
-        "optionen": [
-          "Check",
-          "Act",
-          "Plan",
-          "Do"
-        ],
-        "loesung": 0
-      },
-      {
-        "optionen": [
-          "Plan",
           "Do",
           "Check",
           "Act"
         ],
         "loesung": 3
+      },
+      {
+        "optionen": [
+          "Plan",
+          "Check",
+          "Do",
+          "Act"
+        ],
+        "loesung": 2
       }
     ],
-    "erklaerungKurz": "PDCA ist das Kernmodell; jede Phase entspricht einer QM-Phase der ISO 9001.",
+    "erklaerungKurz": "PDCA ist das Kernmodell; im gängigen Lehrbuchmodell entspricht jede Phase einer der vier QM-Funktionen.",
     "erklaerungLang": "Die vier PDCA-Phasen entsprechen den vier QM-Funktionen (QM = Qualitätsmanagement).\n• Plan = QM-Planung, z. B. das Ziel 99,9 %.\n• Do = QM-Lenkung, z. B. die tägliche Überwachung.\n• Check = QM-Sicherung, z. B. das Audit.\n• Act = QM-Verbesserung, z. B. die Standardisierung.\n• Nach Act folgt sofort wieder Plan für den nächsten Zyklus, was zu kontinuierlicher spiralförmiger Verbesserung führt.\nMerke: Diese Zuordnung ist zentral für das Verständnis von modernem Qualitätsmanagement.",
     "verweis": "Modul 05, Abschnitt 5.2 – PDCA und ISO 9001 Prozessmodell"
   },

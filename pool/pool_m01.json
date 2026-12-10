@@ -267,7 +267,8 @@
         [
           "Vertretungsregelung",
           "Vertretung",
-          "Stellvertretung"
+          "Stellvertretung",
+          "Stellvertreter"
         ],
         [
           "Lieferant",
@@ -1929,13 +1930,17 @@
           "Inkrement",
           "produktionsreif",
           "etwas Fertiges",
-          "fertiges Ergebnis"
+          "fertiges Ergebnis",
+          "lauffähig",
+          "Teilprodukt"
         ],
         [
           "iterativ",
           "wiederholt",
           "immer wieder",
-          "Zyklus"
+          "Zyklus",
+          "nächster Sprint",
+          "nächsten Sprint"
         ]
       ],
       "kuer": [
@@ -2068,7 +2073,7 @@
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
     "typ": "mc",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "frage": "In einem Netzplan gibt es zwei parallele Pfade: Pfad 1 (A→B→C): Dauer 5+3+2=10 Tage, alle mit GP=0. Pfad 2 (D→E): Dauer 4+5=9 Tage, beide mit GP=1. Welcher Pfad ist kritisch und warum?",
     "optionen": [
       "Pfad 2, weil der kürzere der beiden Pfade die Projektdauer bestimmt und damit den kritischen Weg bildet.",
@@ -2504,9 +2509,9 @@
     "schwierigkeit": 3,
     "frage": "Die Ehrenfeld Maschinenbau GmbH plant eine Software für Echtzeit-Maschinensteuerung. Die Anforderungen sind zu Projektstart unklar und werden sich regelmäßig ändern (neue Sensoren, Algorithmen kommen hinzu). Welches Vorgehensmodell ist besser geeignet?",
     "optionen": [
-      "Wasserfall: Klare Phasenabgrenzung (Anforderung, Design, Entwicklung, Test, Release). Änderungen sind teuer und werden nicht gerne akzeptiert.",
-      "SCRUM/Agil: Iterative Sprints mit regelmäßigem Feedback. Anforderungsänderungen sind normal und werden in neue Sprints eingebaut.",
-      "V-Modell: Jeder Entwicklungsphase ist eine Testphase zugeordnet. Die Anforderungen werden zu Beginn festgelegt, Änderungen sind nicht vorgesehen.",
+      "Wasserfall: Die Phasen Anforderung, Design, Entwicklung, Test und Release laufen nacheinander ab und werden jeweils abgeschlossen.",
+      "SCRUM/Agil: Die Arbeit läuft in kurzen Sprints; nach jedem Sprint wird das Ergebnis vorgestellt und die Planung angepasst.",
+      "V-Modell: Jeder Entwicklungsphase ist eine Testphase zugeordnet; die Anforderungen werden zu Beginn vollständig festgelegt.",
       "Hybrid: Wasserfall für Hardware, SCRUM nur für die Bedien-App."
     ],
     "loesungIndex": 1,
@@ -4752,7 +4757,7 @@
       }
     ],
     "erklaerungKurz": "Aus „zweimal seit 1998“ folgt eine geringe Wahrscheinlichkeit, aus „2,4 Mio. Euro“ eine hohe Schadenshöhe - solche Risiken versichert man. Aus „14 Angriffsversuche im Quartal“ und „Netzsteuerung steht still“ folgt beides hoch: vermeiden, also das Altsystem ablösen.",
-    "erklaerungLang": "Die Risikomatrix multipliziert gedanklich Wahrscheinlichkeit und Schadenshöhe.\n• Wahrscheinlichkeit aus der Häufigkeit: zweimal in über 25 Jahren = selten; 14 Angriffsversuche in drei Monaten und 30 Zahlendreher im Monat = häufig; ein Ausfall pro Jahr liegt dazwischen (mit Ersatzgerät folgenlos).\n• Schadenshöhe aus Betrag/Reichweite: 2,4 Mio. Euro und eine stillstehende Netzsteuerung = existenzbedrohend; 8 Euro je Korrektur und ein Ersatzgerät im Schrank = gering.\n• Vier Standardstrategien: großer Schaden + geringe Wahrscheinlichkeit → ÜBERTRAGEN (Versicherung); großer Schaden + hohe Wahrscheinlichkeit → VERMEIDEN (Altsystem ablösen); kleiner Schaden + hohe Wahrscheinlichkeit → VERMINDERN (z. B. Plausibilitätsprüfung); kleiner Schaden + geringe Wahrscheinlichkeit → AKZEPTIEREN.\nMerke: Jede Maßnahme muss billiger sein als der Schaden, den sie verhindert.",
+    "erklaerungLang": "Die Risikomatrix multipliziert gedanklich Wahrscheinlichkeit und Schadenshöhe.\n• Wahrscheinlichkeit aus der Häufigkeit: zweimal in über 25 Jahren = selten; 14 Angriffsversuche in drei Monaten und 30 Zahlendreher im Monat = häufig; ein Ausfall pro Jahr ist im Vergleich dazu selten (mit Ersatzgerät folgenlos).\n• Schadenshöhe aus Betrag/Reichweite: 2,4 Mio. Euro und eine stillstehende Netzsteuerung = existenzbedrohend; 8 Euro je Korrektur und ein Ersatzgerät im Schrank = gering.\n• Vier Standardstrategien: großer Schaden + geringe Wahrscheinlichkeit → ÜBERTRAGEN (Versicherung); großer Schaden + hohe Wahrscheinlichkeit → VERMEIDEN (Altsystem ablösen); kleiner Schaden + hohe Wahrscheinlichkeit → VERMINDERN (z. B. Plausibilitätsprüfung); kleiner Schaden + geringe Wahrscheinlichkeit → AKZEPTIEREN.\nMerke: Jede Maßnahme muss billiger sein als der Schaden, den sie verhindert.",
     "verweis": "Modul 01, Abschnitt 1.2 – Risikoanalyse (Risikomatrix, Maßnahmentypen)"
   },
   {
@@ -5726,7 +5731,7 @@
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
     "typ": "hotspot",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Klicke im Vorgangsknoten das Feld für den frühesten Endzeitpunkt an.",
     "svg": "<svg viewBox='0 0 250 135' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='13'><rect x='15' y='12' width='220' height='108' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='2'/><line x1='88.3' y1='12' x2='88.3' y2='120' stroke='#2A2F39' stroke-width='1'/><line x1='161.6' y1='12' x2='161.6' y2='120' stroke='#2A2F39' stroke-width='1'/><line x1='15' y1='66' x2='235' y2='66' stroke='#2A2F39' stroke-width='1'/><text x='51' y='44' text-anchor='middle'>FAZ</text><text x='125' y='44' text-anchor='middle'>Dauer</text><text x='198' y='44' text-anchor='middle'>FEZ</text><text x='51' y='98' text-anchor='middle'>SAZ</text><text x='125' y='98' text-anchor='middle'>GP</text><text x='198' y='98' text-anchor='middle'>SEZ</text></svg>",
     "zonen": [

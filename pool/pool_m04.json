@@ -155,7 +155,7 @@
       }
     ],
     "erklaerungKurz": "DHCP-DORA ist ein vierschrittiger Prozess der automatischen IP-Vergabe: Discover (Anfrage), Offer (Angebot), Request (Akzeptanz), Acknowledge (Bestätigung). Dies ist ein Merksatz für die IHK-Prüfung.",
-    "erklaerungLang": "DHCP vergibt IP-Adressen im vierstufigen DORA-Ablauf (DHCP = Dynamic Host Configuration Protocol; DORA = Discover–Offer–Request–Acknowledge).\n• Discover: Der Client sendet eine Broadcast-Anfrage ins LAN, wer ein DHCP-Server ist.\n• Offer: Der Server antwortet mit einer verfügbaren IP, Gateway und DNS.\n• Request: Der Client sendet eine Bestätigung zurück.\n• Acknowledge: Der Server schließt ab und setzt die Lease-Time (z. B. 24 Stunden); nach Ablauf der Lease erneuert sich der Prozess.\nMerke: DORA = Discover, Offer, Request, Acknowledge – so bekommt ein Client automatisch seine IP.",
+    "erklaerungLang": "DHCP vergibt IP-Adressen im vierstufigen DORA-Ablauf (DHCP = Dynamic Host Configuration Protocol; DORA = Discover–Offer–Request–Acknowledge).\n• Discover: Der Client sendet eine Broadcast-Anfrage ins LAN, wer ein DHCP-Server ist.\n• Offer: Der Server antwortet mit einer verfügbaren IP, Gateway und DNS.\n• Request: Der Client sendet eine Bestätigung zurück.\n• Acknowledge: Der Server schließt ab und setzt die Lease-Time (z. B. 24 Stunden); schon bei 50 % der Lease (T1) erneuert der Client sie per Request und Acknowledge; erst wenn sie ganz abläuft, beginnt der Ablauf von vorn.\nMerke: DORA = Discover, Offer, Request, Acknowledge – so bekommt ein Client automatisch seine IP.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP-DORA-Ablauf",
     "wissenspunkt": {
       "id": "M04-dhcp-ablauf",
@@ -538,7 +538,7 @@
     "extra": [
       "In welcher zeitlichen Reihenfolge tauschen Objekte Nachrichten aus?"
     ],
-    "erklaerungKurz": "UML-Diagramme sind unterschiedliche Sichtweisen auf ein System: Use-Case zeigt Interaktion, Klasse zeigt Struktur, Aktivität zeigt Prozess, ER-Modell zeigt Datenbankkonzepte.",
+    "erklaerungKurz": "Die vier Modelle zeigen unterschiedliche Sichten auf ein System (ER-Modell ist keine UML): Use-Case zeigt Interaktion, Klasse zeigt Struktur, Aktivität zeigt Prozess, ER-Modell zeigt Datenbankkonzepte.",
     "erklaerungLang": "Drei UML-Diagrammarten und das ER-Modell beantworten je eine andere Frage über ein System (UML = Unified Modeling Language).\n• Use-Case-Diagramm: zeigt Akteure (Strichmännchen) und ihre Interaktionen mit dem System (Ovale) – Frage: Wer macht was?\n• Klassendiagramm: zeigt Klassen (Rechtecke) mit Attributen und Methoden sowie ihre Beziehungen (Vererbung, Assoziation) – Frage: Wie ist die Struktur?\n• Aktivitätsdiagramm: zeigt den Ablauf von Prozessen mit Start (●), Aktionen, Entscheidungen (◇), parallelen Abläufen (Balken) und Ende (⊚) – Frage: Wie läuft es ab?\n• ER-Modell (Entity-Relationship): zeigt Entitäten und ihre datenbankkonzeptionellen Beziehungen (1:1, 1:n, m:n) – Frage: Wie speichern wir die Daten? ⚠️ Das ER-Modell gehört NICHT zur UML; es ist eine eigene Notation (nach Chen). Das UML-Gegenstück für Struktur ist das Klassendiagramm.\nMerke: Use-Case = Wer/Was, Klassendiagramm = Struktur, Aktivitätsdiagramm = Ablauf, ER-Modell = Datenspeicherung.",
     "verweis": "Modul 04, Abschnitt 4.7: UML-Diagramme",
     "frage": "Ordnen Sie die Modellierungs- bzw. Diagrammarten ihrem Zweck zu.",
@@ -2023,7 +2023,7 @@
       }
     ],
     "erklaerungKurz": "169.254.x.x ist eine APIPA-Adresse: Der Rechner hat keinen DHCP-Server erreicht. Erst Konfiguration ansehen, dann Adresse freigeben, neu anfordern und den DNS-Zwischenspeicher leeren.",
-    "erklaerungLang": "Eine Adresse aus 169.254.0.0/16 ist kein Zufall, sondern eine Selbstvergabe des Rechners (APIPA).\n• Sie entsteht genau dann, wenn kein DHCP-Server geantwortet hat – der Rechner ist damit nur im lokalen Segment erreichbar.\n• `ipconfig /all` zeigt, ob überhaupt ein DHCP-Server eingetragen ist und wann die letzte Lease vergeben wurde.\n• Freigeben und neu anfordern ist die übliche Behebung: `/release` verwirft die alte Konfiguration, `/renew` stellt eine neue DHCP-Anfrage.\n• Der DNS-Zwischenspeicher wird zuletzt geleert: Nach einem Standortwechsel zeigen die alten Einträge auf Server, die es hier nicht gibt.\n• Bleibt es bei 169.254: Der Fehler liegt nicht am Notebook, sondern an Kabel, Port, VLAN oder am DHCP-Server selbst.\nMerke: 169.254 heißt immer „kein DHCP erreicht“ – das ist eine Aussage über das Netz, nicht über den Rechner.",
+    "erklaerungLang": "Eine Adresse aus 169.254.0.0/16 ist kein Zufall, sondern eine Selbstvergabe des Rechners (APIPA).\n• Sie entsteht genau dann, wenn kein DHCP-Server geantwortet hat – der Rechner ist damit nur im lokalen Segment erreichbar.\n• `ipconfig /all` zeigt, ob überhaupt ein DHCP-Server eingetragen ist und wann die letzte Lease vergeben wurde.\n• Freigeben und neu anfordern ist die übliche Behebung: `/release` verwirft die alte Konfiguration, `/renew` stellt eine neue DHCP-Anfrage.\n• Der DNS-Zwischenspeicher wird zuletzt geleert: Nach einem Standortwechsel zeigen die alten Einträge auf Server, die es hier nicht gibt.\n• Bleibt es bei 169.254, liegt die Ursache meist im Netz: Kabel, Port, VLAN oder der DHCP-Server selbst.\nMerke: 169.254 heißt immer „kein DHCP erreicht“ – meist liegt die Ursache im Netz (Kabel, Port, VLAN, DHCP-Server).",
     "verweis": "Modul 04, Abschnitt 4.5 – DHCP, APIPA und ipconfig",
     "wissenspunkt": {
       "id": "M04-fehlersuche-vorgehen",
@@ -3274,12 +3274,12 @@
     "schwierigkeit": 2,
     "unterTyp": "mc",
     "svg": "<svg viewBox='0 0 800 500' xmlns='http://www.w3.org/2000/svg'>\n  <!-- Hintergrund -->\n  <rect width='800' height='500' fill='#f9f9f9' stroke='#ccc' stroke-width='1'/>\n  \n  <!-- Titel -->\n  <text x='400' y='35' text-anchor='middle' font-size='18' font-weight='bold' fill='#000'>UML-Diagramm: Login-Prozess (welcher Typ?)</text>\n  \n  <!-- Start (Kreis mit Punkt) -->\n  <circle cx='100' cy='80' r='12' fill='#22293a' stroke='#2A4B8D' stroke-width='2'/>\n  <circle cx='100' cy='80' r='5' fill='#e8f0fe'/>\n  \n  <!-- Pfeil Start zu Login-Aktion -->\n  <line x1='100' y1='92' x2='100' y2='130' stroke='#2A4B8D' stroke-width='2'/>\n  <polygon points='100,130 95,120 105,120' fill='#2A4B8D'/>\n  \n  <!-- Aktion: Login -->\n  <rect x='50' y='130' width='100' height='50' rx='10' fill='#e8f0fe' stroke='#2A4B8D' stroke-width='2'/>\n  <text x='100' y='160' text-anchor='middle' font-size='12' font-weight='bold' fill='#22293a'>Benutzername</text>\n  <text x='100' y='175' text-anchor='middle' font-size='12' font-weight='bold' fill='#22293a'>und Passwort</text>\n  \n  <!-- Pfeil zu Entscheidung -->\n  <line x1='100' y1='180' x2='100' y2='220' stroke='#2A4B8D' stroke-width='2'/>\n  <polygon points='100,220 95,210 105,210' fill='#2A4B8D'/>\n  \n  <!-- Entscheidung (Raute): Passwort korrekt? -->\n  <polygon points='100,220 140,260 100,300 60,260' fill='#fff9e6' stroke='#ff9900' stroke-width='2'/>\n  <text x='100' y='260' text-anchor='middle' font-size='11' font-weight='bold' fill='#22293a'>Passwort</text>\n  <text x='100' y='275' text-anchor='middle' font-size='11' font-weight='bold' fill='#22293a'>korrekt?</text>\n  \n  <!-- JA-Pfad (rechts) -->\n  <line x1='140' y1='260' x2='250' y2='260' stroke='#2A4B8D' stroke-width='2'/>\n  <text x='190' y='250' text-anchor='middle' font-size='10' font-weight='bold' fill='#ff0000'>ja</text>\n  <polygon points='250,260 240,255 240,265' fill='#2A4B8D'/>\n  \n  <!-- Aktion: Desktop laden -->\n  <rect x='250' y='235' width='100' height='50' rx='10' fill='#e8f0fe' stroke='#2A4B8D' stroke-width='2'/>\n  <text x='300' y='265' text-anchor='middle' font-size='12' font-weight='bold' fill='#22293a'>Desktop laden</text>\n  \n  <!-- Pfeil Desktop zu Ende -->\n  <line x1='300' y1='285' x2='300' y2='330' stroke='#2A4B8D' stroke-width='2'/>\n  <polygon points='300,330 295,320 305,320' fill='#2A4B8D'/>\n  \n  <!-- NEIN-Pfad (links) -->\n  <line x1='60' y1='260' x2='20' y2='260' stroke='#2A4B8D' stroke-width='2'/>\n  <text x='20' y='250' text-anchor='middle' font-size='10' font-weight='bold' fill='#ff0000'>nein</text>\n  \n  \n  <!-- Rückkehrlinie (nein zurück zu Login) -->\n  <path d='M 20 260 L 20 155 L 44 155' fill='none' stroke='#2A4B8D' stroke-width='2'/><polygon points='50,155 40,150 40,160' fill='#2A4B8D'/>\n  <text x='28' y='205' font-size='10' font-weight='bold' fill='#ff0000'>zurück</text>\n  \n  <!-- Ende (Kreis mit doppelter Linie) -->\n  <circle cx='300' cy='350' r='12' fill='none' stroke='#2A4B8D' stroke-width='3'/>\n  <circle cx='300' cy='350' r='8' fill='none' stroke='#2A4B8D' stroke-width='2'/>\n  \n  <!-- Legende -->\n  <rect x='20' y='390' width='750' height='95' fill='#f0f0f0' stroke='#999' stroke-width='1'/>\n  <text x='30' y='410' font-size='11' font-weight='bold' fill='#000'>LEGENDE:</text>\n  <circle cx='40' cy='435' r='8' fill='#22293a' stroke='#2A4B8D' stroke-width='1'/>\n  <circle cx='40' cy='435' r='4' fill='#e8f0fe'/>\n  <text x='60' y='440' font-size='10' fill='#000'>Start</text>\n  \n  <rect x='140' y='420' width='60' height='30' rx='5' fill='#e8f0fe' stroke='#2A4B8D' stroke-width='1'/>\n  <text x='170' y='440' text-anchor='middle' font-size='9' fill='#000'>Aktion</text>\n  \n  <polygon points='257,424 270,435 257,446 244,435' fill='#fff9e6' stroke='#ff9900' stroke-width='1'/>\n  <text x='300' y='440' font-size='10' fill='#000'>Entscheidung/Verzweigung</text>\n  \n  <circle cx='500' cy='435' r='12' fill='none' stroke='#2A4B8D' stroke-width='3'/>\n  <circle cx='500' cy='435' r='8' fill='none' stroke='#2A4B8D' stroke-width='2'/>\n  <text x='530' y='440' font-size='10' fill='#000'>Ende</text>\n  \n  <line x1='640' y1='435' x2='700' y2='435' stroke='#2A4B8D' stroke-width='2'/>\n  <polygon points='700,435 690,430 690,440' fill='#2A4B8D'/>\n  <text x='710' y='440' font-size='10' fill='#000'>Fluss</text>\n</svg>",
-    "frage": "Betrachten Sie das abgebildete Diagramm. Welches UML-Diagramm ist dargestellt, und welche Elemente (Start, Aktion, Entscheidung, Ende) sind sichtbar?",
+    "frage": "Betrachten Sie das abgebildete Diagramm. Welche Diagrammart ist dargestellt?",
     "optionen": [
-      "Aktivitätsdiagramm; mit Start (●), Aktionen (Rechtecke), Entscheidung (Raute), Ende (⊚)",
-      "Use-Case-Diagramm; mit Akteur (Strichmännchen), Use-Case (Oval)",
-      "Klassendiagramm; mit Klassen (Rechtecke) und Methoden",
-      "ER-Modell; mit Entitäten und Beziehungen (Rauten)"
+      "Aktivitätsdiagramm",
+      "Use-Case-Diagramm",
+      "Klassendiagramm",
+      "ER-Modell"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -4058,7 +4058,7 @@
     "gebiet": "B1",
     "typ": "mc",
     "schwierigkeit": 1,
-    "frage": "In einer Datenbank repräsentiert der Primärschlüssel einer Tabelle welche zwei Eigenschaften?",
+    "frage": "Welche zwei Eigenschaften hat der Primärschlüssel einer Datenbanktabelle?",
     "optionen": [
       "Er ist eindeutig pro Zeile und darf nicht leer sein (NOT NULL).",
       "Er darf leer sein, aber muss eindeutig pro Tabelle sein.",
@@ -4093,7 +4093,7 @@
     "gebiet": "B1",
     "typ": "freitext",
     "schwierigkeit": 3,
-    "frage": "Zeichnen Sie ein Mini-ER-Modell für die Freihoff Tierklinik GmbH mit folgender Anforderung: Ein Mitarbeiter kann mehrere Geräte nutzen, ein Gerät gehört genau einem Mitarbeiter. Nennen Sie: (1) Die zwei Entitäten, (2) je 2–3 Attribute pro Entität, (3) die Kardinalität und Begründung.",
+    "frage": "Beschreiben Sie ein Mini-ER-Modell für die Freihoff Tierklinik GmbH mit folgender Anforderung: Ein Mitarbeiter kann mehrere Geräte nutzen, ein Gerät gehört genau einem Mitarbeiter. Nennen Sie: (1) Die zwei Entitäten, (2) je 2–3 Attribute pro Entität, (3) die Kardinalität und Begründung.",
     "musterloesung": "ER-MODELL:\n\nEntität 1: MITARBEITER\n  Attribute: MitarbeiterID (PK), Name, Abteilung\n\nEntität 2: GERÄT\n  Attribute: GeräteID (PK), Modell, Anschaffungsdatum\n\nBeziehung: Mitarbeiter —nutzt— Gerät\n  Kardinalität: 1:n (ein Mitarbeiter : mehrere Geräte)\n\nBEGRÜNDUNG:\n- ‚1:n‘ bedeutet: Ein Mitarbeiter kann viele Geräte nutzen (z. B. Laptop + Monitor + Drucker).\n- Umgekehrt: Ein Gerät gehört genau EINEM Mitarbeiter (keine Mehrfachnutzung).\n- Dadurch wird klar: Beim Gerät-Datensatz wird MitarbeiterID als Fremdschlüssel gespeichert, der auf die Mitarbeiter-Tabelle verweist.",
     "erklaerungKurz": "Kardinalität 1:n modelliert: einer kann viele haben, aber jedes hat nur einen Besitzer.",
     "erklaerungLang": "Das ER-Modell (Entity-Relationship-Modell, Gegenstands-Beziehungs-Modell) ist die Grundlage für das Datenbank-Design.\n• Entitäten sind ‚Dinge‘ – hier Mitarbeiter und Geräte.\n• Attribute sind ‚Eigenschaften‘ – hier z. B. Name und Modell.\n• Beziehungen zeigen ‚Verbindungen‘ mit Kardinalitäten, sie beantworten die Frage „wie viele?“.\n• Im Beispiel 1:n steht die ‚1‘ bei Mitarbeiter (ein MA = ein Mitarbeiter), die ‚n‘ bei Gerät (viele Geräte).\n• In SQL (Structured Query Language, Datenbank-Abfragesprache) sieht das so aus: Tabelle Mitarbeiter(MitarbeiterID, Name, Abteilung); Tabelle Gerät(GeräteID, Modell, MitarbeiterID_FK, ...).\nMerke: Der Fremdschlüssel MitarbeiterID_FK (FK = Foreign Key, Fremdschlüssel) in der Tabelle Gerät erzwingt die Beziehung.",
@@ -5641,7 +5641,7 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Das ist eine proprietäre Lizenz (z. B. Microsoft Windows), nicht GPL.",
+      "Verkauf ist erlaubt, aber wer GPL-Software weitergibt, muss den Quellcode mitliefern; ohne Quellcode-Pflicht wäre das eine permissive Lizenz wie MIT.",
       "GPL und MIT sind unterschiedlich: GPL = Copyleft (streng), MIT = permissiv (locker).",
       "GPL sagt das Gegenteil: Nutzer dürfen Code ändern, müssen die Änderungen aber bei Weitergabe offenlegen (Copyleft)."
     ],
@@ -5949,7 +5949,7 @@
     "gebiet": "A3",
     "typ": "dropdown",
     "schwierigkeit": 3,
-    "frage": "Wenn die DHCP-Lease eines Clients abläuft und dieser nicht erneuert wird, erhält der Client automatisch eine ___ -Adresse aus dem Bereich ___. Diese Adresse ermöglicht ___ Kommunikation im selben Netzsegment.",
+    "frage": "Wenn die DHCP-Lease eines Clients abläuft und kein DHCP-Server auf die Erneuerung antwortet, erhält der Client automatisch eine ___ -Adresse aus dem Bereich ___. Diese Adresse ermöglicht ___ Kommunikation im selben Netzsegment.",
     "luecken": [
       {
         "optionen": [
@@ -6456,7 +6456,7 @@
       "Ein gemeinsames Objekt beschreibt eher Assoziation/Aggregation, nicht Vererbung.",
       "Die Richtung ist umgekehrt: die Unterklasse Auto erbt von der Oberklasse Fahrzeug."
     ],
-    "erklaerungKurz": "Vererbung: Die Unterklasse Auto erbt alle Attribute und Methoden der Oberklasse Fahrzeug (marke, baujahr, start, stop) und ergänzt eigene (tueren, oeffneTuer).",
+    "erklaerungKurz": "Vererbung: Die Unterklasse Auto übernimmt Attribute und Methoden der Oberklasse Fahrzeug (marke, baujahr, start, stop; die privaten Attribute marke und baujahr sind in Auto aber nicht direkt sichtbar) und ergänzt eigene (tueren, motor, oeffneTuer).",
     "erklaerungLang": "Vererbung (Generalisierung) wird im UML mit einem offenen Dreieck-Pfeil dargestellt und bildet ein „ist-ein“-Verhältnis ab.\n• Die abgeleitete Klasse (Auto) erbt alle öffentlichen und geschützten Eigenschaften der Basisklasse (Fahrzeug).\n• Auto kann zusätzliche Attribute (tueren, motor) und Methoden definieren.\n• Bedeutung: Ein Auto „ist-ein“ Fahrzeug.\nMerke: Der offene Dreieck-Pfeil zeigt von der abgeleiteten Klasse zur Basisklasse („ist-ein“).",
     "verweis": "Modul 04, Abschnitt 4.7 – UML-Klassendiagramme und Vererbung",
     "wissenspunkt": {
@@ -6895,7 +6895,7 @@
         "einheit": "Adressen"
       },
       {
-        "text": "Gib die Netzwerk-Adressen der ersten 4 Subnets an (je Subnet +32 Adressen).",
+        "text": "Gib die Netzwerk-Adressen der ersten 4 Subnets an.",
         "loesung": [
           "192.168.10.0, 192.168.10.32, 192.168.10.64, 192.168.10.96",
           "192.168.10.0/27, 192.168.10.32/27, 192.168.10.64/27, 192.168.10.96/27"
@@ -6937,7 +6937,7 @@
             "einheit": "Adressen"
           },
           {
-            "text": "Gib die Netzwerk-Adressen der ersten 4 Subnets an (je Subnet +64 Adressen).",
+            "text": "Gib die Netzwerk-Adressen der ersten 4 Subnets an.",
             "loesung": [
               "192.168.20.0, 192.168.20.64, 192.168.20.128, 192.168.20.192",
               "192.168.20.0/26, 192.168.20.64/26, 192.168.20.128/26, 192.168.20.192/26"
@@ -6978,7 +6978,7 @@
             "einheit": "Adressen"
           },
           {
-            "text": "Gib die Netzwerk-Adressen der ersten 4 Subnets an (je Subnet +16 Adressen).",
+            "text": "Gib die Netzwerk-Adressen der ersten 4 Subnets an.",
             "loesung": [
               "172.16.5.0, 172.16.5.16, 172.16.5.32, 172.16.5.48",
               "172.16.5.0/28, 172.16.5.16/28, 172.16.5.32/28, 172.16.5.48/28"
@@ -7927,7 +7927,10 @@
       {
         "prompt": "Beende den Prozess mit der PID 4321 mit dem Standardsignal.",
         "akzeptiert": [
-          "kill 4321"
+          "kill 4321",
+          "kill -15 4321",
+          "kill -TERM 4321",
+          "kill -SIGTERM 4321"
         ]
       }
     ],
@@ -8622,7 +8625,7 @@
     "gebiet": "A3",
     "typ": "trace",
     "schwierigkeit": 3,
-    "frage": "Aufgabenstellung: Bestimme per Schreibtischtest den größten Wert der Liste und trage die Zwischenergebnisse ein.",
+    "frage": "Aufgabenstellung: Bestimme per Schreibtischtest den größten Wert der Liste (das erste Element hat den Index 1) und trage die Zwischenergebnisse ein.",
     "code": [
       "Liste = [4, 8, 3, 10, 6]",
       "max = Liste[1]",
@@ -9131,7 +9134,7 @@
     "gebiet": "A3",
     "typ": "trace",
     "schwierigkeit": 3,
-    "frage": "Aufgabenstellung: Verfolge den Sortierdurchlauf mit Tausch zweier Variablen per Schreibtischtest.",
+    "frage": "Aufgabenstellung: Verfolge den Sortierdurchlauf mit Tausch zweier Variablen per Schreibtischtest (das erste Element hat den Index 1).",
     "code": [
       "Liste = [5, 2, 8, 1]",
       "FÜR i = 1 BIS 3:",
@@ -9188,7 +9191,7 @@
     "gebiet": "A3",
     "typ": "trace",
     "schwierigkeit": 2,
-    "frage": "Aufgabenstellung: Zähle die Zeichen des Wortes per Schreibtischtest und trage jeden Schritt ein.",
+    "frage": "Aufgabenstellung: Zähle die Zeichen des Wortes per Schreibtischtest und trage jeden Schritt ein (das erste Zeichen hat den Index 1).",
     "code": [
       "Eingabe: wort = \"HALLO\"",
       "laenge = 0",
@@ -10316,7 +10319,9 @@
         "akzeptiert": [
           "nmcli device status",
           "nmcli dev status",
-          "nmcli d"
+          "nmcli d",
+          "nmcli device",
+          "nmcli dev"
         ]
       },
       {
@@ -10324,7 +10329,9 @@
         "akzeptiert": [
           "nmcli connection show",
           "nmcli con show",
-          "nmcli c"
+          "nmcli c",
+          "nmcli connection",
+          "nmcli con"
         ]
       },
       {
@@ -10586,7 +10593,7 @@
       "Ausgabe: summe"
     ],
     "fehlerZeile": 1,
-    "erklaerungKurz": "Zeile 2 (Index 1) begrenzt die Schleife auf 4 statt auf 5, wodurch der letzte Summand fehlt.",
+    "erklaerungKurz": "Zeile 2 begrenzt die Schleife auf 4 statt auf 5, wodurch der letzte Summand fehlt.",
     "erklaerungLang": "Der Fehler ist ein klassischer Off-by-one-Fehler an der Schleifengrenze.\n• Richtig sind bereits: die Initialisierung summe = 0 (Zeile 1), das Aufsummieren durch Addition (Zeile 3) und die Ausgabe (Zeile 4).\n• Der Fehler steht in Zeile 2: 'FÜR i = 1 BIS 4' läuft nur über die Werte 1, 2, 3 und 4 und liefert die Summe 10 statt der geforderten 15.\n• Damit die Zahl 5 einbezogen wird, muss die Schleife bis 5 laufen: 'FÜR i = 1 BIS 5'.\nMerke: Ein Off-by-one-Fehler ist eine um eins zu kurze oder zu lange Schleifengrenze.",
     "verweis": "Modul 04, Abschnitt 4.7 – Fehler im Pseudocode finden: Zählschleifen (FOR-Schleife) und Schleifengrenzen",
     "wissenspunkt": {
@@ -10618,7 +10625,7 @@
       "Ausgabe: maximum"
     ],
     "fehlerZeile": 3,
-    "erklaerungKurz": "Zeile 4 (Index 3) weist im Fall a > b fälschlich maximum = b statt maximum = a zu.",
+    "erklaerungKurz": "Zeile 4 weist im Fall a > b fälschlich maximum = b statt maximum = a zu.",
     "erklaerungLang": "Der Fehler ist eine vertauschte Zuweisung innerhalb der Verzweigung.\n• Richtig sind: die Bedingung 'WENN a > b DANN' (Zeile 3) und der SONST-Zweig (Zeile 6), der bei a <= b korrekt maximum = b setzt.\n• Der Fehler steht in Zeile 4: Wenn a > b zutrifft (hier 15 > 8), müsste der größere Wert a zugewiesen werden, also 'maximum = a'.\n• Stattdessen steht dort 'maximum = b', wodurch fälschlich 8 statt 15 ausgegeben wird.\nMerke: Im DANN-Zweig von 'a > b' muss maximum = a stehen – sonst liefert die Verzweigung den falschen Wert.",
     "verweis": "Modul 04, Abschnitt 4.7 – Fehler im Pseudocode finden: Bedingte Anweisungen (WENN-DANN-SONST) und Zuweisungen",
     "wissenspunkt": {

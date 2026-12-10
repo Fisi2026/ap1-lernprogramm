@@ -20,7 +20,7 @@ import { CONFIG } from "./tabellen/konfig.ts";
 import { AP1_AUFGABEN as AP1_TABELLE } from "./tabellen/pruefung.ts";
 import { istOffen, selbstAnteil, teilPunkte, type SelbstWert } from "./teilpunkte.ts";
 import {
-  aufgabeVon, aufgabenPunkte, baueAP1Pruefung, istFallTeil, metaFuer, simBewertbar, simErgebnis, wuerfelPunkte,
+  aufgabeVon, aufgabenPunkte, baueAP1Pruefung, istFallTeil, simBewertbar, simErgebnis, wuerfelPunkte,
   type Ergebnis, type SimFrage,
 } from "./pruefung.ts";
 import { FRAGETYPEN, type Frage, type SimKarte } from "@/daten/typen";
@@ -94,10 +94,16 @@ export function istSimKarte(f: SimFrage): f is SimFrage & SimKarte {
   return ok;
 }
 
-/** Die vorgeschlagene Dauer in Minuten — die Summe der Richtwerte je Fragetyp. */
+/** Die echte AP1 dauert 90 Minuten (`docs/plaene/IDEEN_2026-07-18.md:29`); ein voller Lauf hat 40 Fragen
+    (`simablauf.ts`: `simAnzahl || 40`). */
+const AP1_MINUTEN = 90;
+const AP1_FRAGEN = 40;
+
+/** Die vorgeschlagene Dauer in Minuten — der Zeitdruck der echten AP1, anteilig zur Fragenzahl (40 → 90, 12 → 27).
+    Zugprobe P3-Rest2 (10.12.2026): vorher die Summe der Typ-Richtwerte (`metaFuer(f).sek`), gemessen median 55 min
+    bei 40 Fragen (47–64) – geuebt wurde mit weniger Zeitdruck als in der Pruefung. */
 export function vorschlagMinuten(fragen: readonly SimKarte[]): number {
-  const sek = fragen.reduce((s, f) => s + (metaFuer(f).sek || 0), 0);
-  return Math.max(1, Math.round(sek / 60));
+  return Math.max(1, Math.round((AP1_MINUTEN * fragen.length) / AP1_FRAGEN));
 }
 
 /** Die Selbstbewertungen der offenen Aufgaben, je Index der Frage in der Pruefung. */

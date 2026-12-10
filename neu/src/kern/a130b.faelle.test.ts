@@ -53,8 +53,11 @@ describe("FT V5: Konsole", () => {
   it("Schalterzeichen, .exe, Reihenfolge, Anzahl", () => {
     const f = konsole(["ipconfig /all"], ["ping -n 4 8.8.8.8"]);
     expect(gradeKonsole(f, ["ipconfig -all", "ping 8.8.8.8 -n 4"])).toBe(true);
-    expect(gradeKonsole(f, ["ipconfig.exe /all", "ping 8.8.8.8"])).toBe(true);
-    expect(gradeKonsole(f, ["IPCONFIG/ALL", "ping -n 10 8.8.8.8"])).toBe(true);
+    /* Zugprobe P3-Rest (10.12.2026, M04-914): traegt die Loesung eine Anzahl, ist sie Pflicht – fehlt oder
+       weicht sie ab, ist es falsch. Optional bleibt sie nur, wenn die Loesung keine traegt (Test oben). */
+    expect(gradeKonsole(f, ["ipconfig.exe /all", "ping -n 4 8.8.8.8"])).toBe(true);
+    expect(gradeKonsole(f, ["ipconfig.exe /all", "ping 8.8.8.8"])).toBe(false);
+    expect(gradeKonsole(f, ["IPCONFIG/ALL", "ping -n 10 8.8.8.8"])).toBe(false);
   });
   it("Falsches bleibt falsch", () => {
     const f = konsole(["ping 127.0.0.1"], ["ipconfig /all"]);

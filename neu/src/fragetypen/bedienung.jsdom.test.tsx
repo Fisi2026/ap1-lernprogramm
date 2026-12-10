@@ -10,7 +10,7 @@
      nehmen, nicht nur das Haekchen. */
 import { describe, it, expect, afterEach } from "vitest";
 import { useState, type ReactNode } from "react";
-import { render, screen, cleanup } from "@testing-library/react";
+import { render, screen, cleanup, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Mtf } from "./Einfach";
 import { Mehrfach } from "./Auswahl";
@@ -34,12 +34,14 @@ describe("Bedienung jenseits des ersten Klicks (N25 P3)", () => {
       aussagen: [{ text: "Eins", wahr: true }, { text: "Zwei", wahr: false }] } as unknown as FrageVon<"mtf">;
     const meldungen: unknown[] = [];
     render(<Stand Eingabe={Mtf} frage={frage} meldungen={meldungen} />);
-    const wahr = screen.getByRole("radio", { name: "Aussage 1: wahr" });
+    /* Zugprobe P1-02: die Aussagen sind gemischt – die Zeile von „Eins“ ueber ihren Text. */
+    const eins = screen.getByText("Eins").parentElement!;
+    const wahr = within(eins).getByRole("radio", { name: /: wahr$/ });
     await nutzer.click(wahr);
     await nutzer.click(wahr);
     expect(wahr.getAttribute("aria-checked")).toBe("true");
     expect(meldungen.at(-1)).toEqual([true, null]);
-    await nutzer.click(screen.getByRole("radio", { name: "Aussage 1: falsch" }));
+    await nutzer.click(within(eins).getByRole("radio", { name: /: falsch$/ }));
     expect(meldungen.at(-1)).toEqual([false, null]);
   });
 

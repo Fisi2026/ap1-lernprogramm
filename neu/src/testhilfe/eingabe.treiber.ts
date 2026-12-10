@@ -30,6 +30,13 @@ const L = requireCjs(altQuelle(path.resolve(hier, "../../.."), "logik.js")) as {
 
 const HOECHSTENS = 25;
 
+/** Die Zeile (Elternelement des <span>), deren Text genau `text` ist – fuer gemischte Listen (mtf, matrix). */
+function zeileMitText(text: string): HTMLElement {
+  const treffer = screen.getAllByText(text, { selector: "span", normalizer: (t) => t }).filter((e) => e.parentElement);
+  if (treffer.length !== 1) throw new Error(`Zeile „${text}“: ${treffer.length} Treffer statt 1`);
+  return treffer[0].parentElement as HTMLElement;
+}
+
 /** Feste Auswahl je Typ; fehlende IDs werden genannt statt still uebergangen. */
 function stichprobe(typ: Fragetyp, fragen: Frage[]): { probe: Frage[]; fehlt: string[] } {
   const ids = STICHPROBE[typ] ?? [];
@@ -112,10 +119,11 @@ const TREIBER: { [T in Fragetyp]?: Treiber<T> } = {
     await nutzer.click(knoepfe[nr]);
   },
   async mtf(f, nutzer) {
-    const aussagen = f.aussagen as Array<{ wahr: boolean }>;
-    for (let i = 0; i < aussagen.length; i++) {
-      const wort = aussagen[i].wahr ? "wahr" : "falsch";
-      await nutzer.click(await screen.findByRole("radio", { name: `Aussage ${i + 1}: ${wort}` }));
+    /* Zugprobe P1-02 (10.12.2026): die Aussagen sind gemischt – je Aussage ueber ihren TEXT die Zeile suchen. */
+    const aussagen = f.aussagen as Array<{ text: string; wahr: boolean }>;
+    for (const a of aussagen) {
+      const zeile = zeileMitText(a.text);
+      await nutzer.click(within(zeile).getByRole("radio", { name: new RegExp(`: ${a.wahr ? "wahr" : "falsch"}$`) }));
     }
   },
   async szenario2(f, nutzer) {
@@ -236,13 +244,11 @@ const TREIBER: { [T in Fragetyp]?: Treiber<T> } = {
   },
   async matrix(f, nutzer) {
     const quadranten = f.quadranten as string[];
-    const elemente = f.elemente as Array<{ quadrant: number }>;
-    for (let i = 0; i < elemente.length; i++) {
-      const feld = await screen.findByLabelText(`Element ${i + 1}`);
-      await nutzer.selectOptions(
-        feld,
-        within(feld).getByRole("option", { name: quadranten[elemente[i].quadrant] }),
-      );
+    /* Zugprobe P1-01 (10.12.2026): die Elemente sind gemischt – je Element ueber seinen TEXT die Zeile suchen. */
+    const elemente = f.elemente as Array<{ text: string; quadrant: number }>;
+    for (const e of elemente) {
+      const feld = within(zeileMitText(e.text)).getByRole("combobox");
+      await nutzer.selectOptions(feld, within(feld).getByRole("option", { name: quadranten[e.quadrant] }));
     }
   },
 

@@ -219,7 +219,9 @@
       "Datensparsamkeit: Die Anwendung erhebt und speichert nur die Kundendaten, die wirklich nötig sind",
       "Sichere Algorithmen und Verschlüsselung werden von Anfang an in der Architektur vorgegeben, nicht optional",
       "Eingabevalidierung ist in jedem Eingabefeld integriert, um SQL-Injection und XSS zu verhindern",
-      "Eine nachträgliche Dokumentation aller Sicherheitsmaßnahmen als PDF am Ende des Projekts"
+      "Eine nachträgliche Dokumentation aller Sicherheitsmaßnahmen als PDF am Ende des Projekts",
+      "Ein Penetrationstest wird erst nach dem Go-live beauftragt, um verbliebene Lücken im Livebetrieb zu finden",
+      "Alle optionalen Datenfelder sind bei der Registrierung vorausgefüllt und aktiviert"
     ],
     "loesungIndizes": [
       0,
@@ -230,7 +232,9 @@
       "",
       "",
       "",
-      "Nachträgliche Dokumentation ist nicht by Design; by Design bedeutet es ist von Anfang an Teil der Entwicklung."
+      "Nachträgliche Dokumentation ist nicht by Design; by Design bedeutet es ist von Anfang an Teil der Entwicklung.",
+      "Ein Test nach dem Go-live ist sinnvoll, aber nachträglich; by Design heißt, Sicherheit von Anfang an einzuplanen.",
+      "Privacy by Default verlangt datenschutzfreundliche Voreinstellungen; optionale Felder bleiben aus."
     ],
     "erklaerungKurz": "Security/Privacy by Design bedeutet: Minimale Datenverwaltung, sichere Algorithmen und Eingabevalidierung von Anfang an – nicht nachträglich dokumentiert.",
     "erklaerungLang": "Security by Design und Privacy by Design sind zwei komplementäre Konzepte aus der modernen Softwareentwicklung: (1) **Datensparsamkeit** (Privacy by Design): Die Anwendung erhebt und verarbeitet nur die Personendaten, die für den Zweck absolut notwendig sind. Beispiel: Ein Kontaktformular braucht nicht Geburtsdatum, nur Name und E-Mail. (2) **Sichere Algorithmen**: Bereits in der initialen Architektur werden Verschlüsselung (z.B. AES-256 für Datenspeicherung, TLS für Übertragung) und sichere Hash-Funktionen festgelegt – nicht als optionale Ergänzung. (3) **Eingabevalidierung**: Jedes Eingabefeld ist designt und implementiert mit Validierungsregeln und Sanitizing, um SQL-Injection, XSS und andere Injection-Angriffe zu verhindern. Ein nachträgliches Dokument ist nicht by Design; by Design ist es von Anfang an integral Part der Anforderungen und Architektur.",

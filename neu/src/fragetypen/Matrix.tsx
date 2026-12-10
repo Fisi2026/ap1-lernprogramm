@@ -12,6 +12,8 @@ import { cn } from "cn";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import type { EingabeProps } from "./vertrag";
 import { istZahl, tabelleVon } from "@/kern/pruefe";
+import { inReihenfolge } from "@/kern/anzeige";
+import { useMischer } from "./mischung";
 
 /* N25 P3: NativeSelect (Grund wie in Dropdown.tsx). Der Name „Element i“ ist Vertrag.
    Die Klasse sitzt am Rahmen des Bausteins, der Rand am <select> darin. */
@@ -27,6 +29,11 @@ export function Matrix({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"m
   const xAchse = typeof frage.xAchse === "string" ? frage.xAchse : "";
   const yAchse = typeof frage.yAchse === "string" ? frage.yAchse : "";
   const stand: Record<number, number> = tabelleVon(antwort, istZahl);   // N38 Q1: vorher behauptet
+  /* Zugprobe P1-01 (10.12.2026): die Elemente standen in Pool-Reihenfolge, und die war die Reihenfolge der Felder
+     (gemessen: 16 von 25 Fragen aufsteigend, „i-tes Element → i-tes Feld“ traf 78 von 108). Gemischt wird nur die
+     Anzeige; Schluessel der Antwort bleibt der Ursprungs-Index des Elements, wie gradeMatrix ihn erwartet.
+     Die Felder selbst bleiben fest (Achsen, siehe Kopf). */
+  const anzeige = inReihenfolge(elemente, useMischer().reihenfolge(frage.id + ":elemente", elemente.length));
 
   function setze(i: number, q: string) {
     const neu = { ...stand };
@@ -43,7 +50,7 @@ export function Matrix({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"m
 
       <Karte quadranten={quadranten} elemente={elemente} stand={stand} xAchse={xAchse} yAchse={yAchse} />
 
-      <Zuordnen quadranten={quadranten} elemente={elemente} stand={stand} gesperrt={gesperrt} setze={setze} />
+      <Zuordnen quadranten={quadranten} anzeige={anzeige} stand={stand} gesperrt={gesperrt} setze={setze} />
 
       {gesperrt && (
         <div className="rounded-md border border-input px-4 py-3 text-[0.8125rem]">
@@ -51,7 +58,7 @@ export function Matrix({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"m
             Richtig wäre
           </b>
           <span className="text-foreground">
-            {elemente.map((e) => `${e.text} → ${quadranten[e.quadrant]}`).join(" · ")}
+            {anzeige.map(({ wert: e }) => `${e.text} → ${quadranten[e.quadrant]}`).join(" · ")}
           </span>
         </div>
       )}
@@ -108,16 +115,17 @@ function Karte({ quadranten, elemente, stand, xAchse, yAchse }: FelderProps & { 
   );
 }
 
-function Zuordnen({ quadranten, elemente, stand, gesperrt, setze }:
-  FelderProps & { gesperrt: boolean; setze: (i: number, q: string) => void }) {
+/* ⚠️ „Element k“ zaehlt die ANZEIGE-Stelle (k), der Wert geht an den Ursprungs-Index (i). */
+function Zuordnen({ quadranten, anzeige, stand, gesperrt, setze }:
+  Omit<FelderProps, "elemente"> & { anzeige: ReadonlyArray<{ wert: Element; index: number }>; gesperrt: boolean;
+                                    setze: (i: number, q: string) => void }) {
   return (
     <div className="flex flex-col gap-2.5">
-      {elemente.map((e, i) => (
-        // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
+      {anzeige.map(({ wert: e, index: i }, k) => (
         <div key={i} className="grid grid-cols-[minmax(0,1fr)_minmax(0,13rem)] items-center gap-3">
           <span className="text-[0.875rem] leading-snug">{e.text}</span>
           <NativeSelect
-            aria-label={`Element ${i + 1}`}
+            aria-label={`Element ${k + 1}`}
             disabled={gesperrt}
             value={stand[i] === undefined ? "" : String(stand[i])}
             onChange={(ev) => setze(i, ev.target.value)}

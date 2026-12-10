@@ -289,7 +289,9 @@ function Typhilfe({ frage, hilfe, merk }: { frage: Frage; hilfe: string; merk: M
         <div className="mt-2 flex items-center gap-2">
           <Checkbox id={`hilfe-aus-${frage.id}`}
                     onCheckedChange={(c) => { if (c === true) merk.aendere((s) => blendeHilfeAus(s, hilfeTyp(frage))); }} />
-          <Label htmlFor={`hilfe-aus-${frage.id}`} className="cursor-pointer font-normal text-muted-foreground">
+          {/* Zugprobe P4 (10.12.2026): text-muted-foreground auf bg-chart-4/5 = Kontrast 4,36 hell (Soll 4,5).
+              foreground/70 = 7,35 hell, 8,71 dunkel (OKLab-Rechnung aus den Tokens in index.css). */}
+          <Label htmlFor={`hilfe-aus-${frage.id}`} className="cursor-pointer font-normal text-foreground/70">
             Diese Bedienhilfe nicht mehr zeigen
           </Label>
         </div>

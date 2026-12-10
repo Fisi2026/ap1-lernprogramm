@@ -32,6 +32,13 @@ export interface GanttKnoten extends GanttEingang { start: number; ende: number;
    RECHENAUFGABEN-GENERATOREN (immer mit Schritt-für-Schritt-Lösungsweg)
    ===================================================================== */
 
+/** Zahl allein, mit Einheit direkt dahinter und mit Leerzeichen („64“, „64s“, „64 s“). Seit Zugprobe P3-Rest2
+    (10.12.2026) auch fuer die sechs alten Arten: dort galt „Zahl + gefragte Einheit“ als falsch. */
+const zahlAntwort = (n: number | string, einheit: string): string[] => [String(n), String(n) + einheit, String(n) + " " + einheit];
+/** Wie `zahlAntwort`, fuer jede Schreibweise der Zahl (Komma/Punkt) und jede Einheit; doppelte fallen weg. */
+const zahlAntworten = (zahlen: Array<number | string>, einheiten: string[]): string[] =>
+  [...new Set(zahlen.flatMap((z) => einheiten.flatMap((e) => zahlAntwort(z, e))))];
+
 /* ---- Übertragungszeit ---- */
 export function genUebertragung(rng?: Zufall): Generatoraufgabe {
   const r = rng ?? Math.random;
@@ -52,7 +59,7 @@ export function genUebertragung(rng?: Zufall): Generatoraufgabe {
     typ: "generator", generator: "uebertragung",
     frage: "Eine Datei von " + String(k.g).replace(".", ",") + " GB soll über eine Leitung mit " + k.r +
       " Mbit/s übertragen werden (dezimale Einheiten: 1 GB = 1000 MB). Wie lange dauert die Übertragung in Sekunden?",
-    antwort: [String(k.sek)],
+    antwort: zahlAntworten([k.sek], ["s", "sek", "sekunden"]),
     einheit: "Sekunden",
     weg: [
       "Datenmenge in Megabit umrechnen: " + String(k.g).replace(".", ",") + " GB × 1000 = " + (k.g * 1000) + " MB; × 8 = " + mbit + " Mbit",
@@ -74,7 +81,8 @@ export function genRaid(rng?: Zufall): Generatoraufgabe {
   else { n = pick([4, 6, 8], r); netto = n / 2 * s; formel = "(n ÷ 2) × Kapazität = (" + n + " ÷ 2) × " + s + " GB"; }
   const nettoTB = netto / 1000;
   const akz = [String(netto)];
-  if (nettoTB === Math.floor(nettoTB)) akz.push(String(nettoTB) + "tb");
+  if (nettoTB === Math.floor(nettoTB)) akz.push(String(nettoTB) + "tb", String(nettoTB) + " tb");
+  akz.push(...zahlAntworten([netto], ["gb"]).slice(1));   /* Zugprobe P3-Rest2: „2000 GB“ (gefragte Einheit) */
   return {
     typ: "generator", generator: "raid",
     hinweis: "RAID-Details sind laut Katalog 2. Auflage AP2-Stoff – hier als Zusatzübung.",
@@ -320,6 +328,14 @@ export function genZahlensysteme(rng?: Zufall): Generatoraufgabe {
   const akzeptiert = [ziel, ziel.toLowerCase()];
   if (nach.basis === 2) akzeptiert.push(ziel.replace(/^(.{4})(.{1,4})$/, "$1 $2")); // mit Nibble-Leerzeichen
   if (nach.basis === 16) { akzeptiert.push("0x" + ziel); akzeptiert.push("0x" + ziel.toLowerCase()); }
+  /* Zugprobe P3-Rest2 (10.12.2026, Schwere 2): Binaer auch als volles Byte mit fuehrenden Nullen („01010100“) und in
+     Vierergruppen VON RECHTS („101 0100“, „0101 0100“); Hex auch mit Suffix „h“ („E6h“). */
+  if (nach.basis === 2) {
+    const byte = ziel.padStart(8, "0");
+    const rechts = (b: string): string => b.replace(/\B(?=(?:[01]{4})+$)/g, " ");
+    for (const x of [byte, rechts(ziel), rechts(byte)]) if (!akzeptiert.includes(x)) akzeptiert.push(x);
+  }
+  if (nach.basis === 16) { akzeptiert.push(ziel + "h", ziel.toLowerCase() + "h"); }
   let weg: string[] = [];
   if (von.basis !== 10) weg.push(quelle + " (" + von.name + ") → Dezimal: Stellenwerte aufsummieren = " + wert);
   if (nach.basis !== 10) {
@@ -349,7 +365,7 @@ export function genDatenmengen(rng?: Zufall): Generatoraufgabe {
     return {
       typ: "generator", generator: "datenmengen",
       frage: "Ein Speichermodul hat " + gib + " GiB (Gibibyte). Wie viel ist das in GB (Gigabyte, dezimal)? Runden Sie auf 2 Nachkommastellen.",
-      antwort: [String(gb).replace(".", ","), String(gb)],
+      antwort: zahlAntworten([String(gb).replace(".", ","), String(gb)], ["gb"]),
       einheit: "GB",
       weg: [
         "1 GiB = 1024³ Byte = 1.073.741.824 Byte; 1 GB = 1000³ Byte = 1.000.000.000 Byte",
@@ -364,7 +380,7 @@ export function genDatenmengen(rng?: Zufall): Generatoraufgabe {
     return {
       typ: "generator", generator: "datenmengen",
       frage: "Eine Festplatte ist mit " + gb2 + " GB (dezimal) beschriftet. Wie viel GiB (binär) zeigt das Betriebssystem ungefähr an? Runden Sie auf 2 Nachkommastellen.",
-      antwort: [String(gib2).replace(".", ","), String(gib2)],
+      antwort: zahlAntworten([String(gib2).replace(".", ","), String(gib2)], ["gib"]),
       einheit: "GiB",
       weg: [
         gb2 + " GB = " + gb2 + " × 1.000.000.000 Byte",
@@ -379,7 +395,7 @@ export function genDatenmengen(rng?: Zufall): Generatoraufgabe {
     return {
       typ: "generator", generator: "datenmengen",
       frage: "Rechnen Sie um: " + mib + " MiB = ? KiB (binäre Präfixe).",
-      antwort: [String(kib)],
+      antwort: zahlAntworten([kib], ["kib"]),
       einheit: "KiB",
       weg: ["Binäre Präfixe: 1 MiB = 1024 KiB", mib + " × 1024 = " + kib + " KiB"]
     };
@@ -390,7 +406,7 @@ export function genDatenmengen(rng?: Zufall): Generatoraufgabe {
     return {
       typ: "generator", generator: "datenmengen",
       frage: "Eine Datei ist " + mb2 + " MB groß. Wie viele Mbit sind das? (1 Byte = 8 Bit)",
-      antwort: [String(mbit)],
+      antwort: zahlAntworten([mbit], ["mbit"]),
       einheit: "Mbit",
       weg: ["1 Byte = 8 Bit → MB × 8 = Mbit", mb2 + " × 8 = " + mbit + " Mbit"]
     };
@@ -400,7 +416,7 @@ export function genDatenmengen(rng?: Zufall): Generatoraufgabe {
   return {
     typ: "generator", generator: "datenmengen",
     frage: "Ein Netzwerk-Link überträgt " + gbit + " Gbit/s (dezimal). Wie viel Gibit/s (binär) sind das? Runden Sie auf 3 Nachkommastellen.",
-    antwort: [String(gibit).replace(".", ","), String(gibit)],
+    antwort: zahlAntworten([String(gibit).replace(".", ","), String(gibit)], ["gibit/s", "gibit"]),
     einheit: "Gibit/s",
     weg: [
       gbit + " Gbit = " + gbit + " × 10⁹ Bit",
@@ -417,7 +433,6 @@ export function genDatenmengen(rng?: Zufall): Generatoraufgabe {
       den sechs alten; `generatoren.gleichheit.test.ts` prueft die alten als Praefix, `K3_ARTEN` die neuen.
    Alle Zahlen sind so gewuerfelt, dass die Loesung ganzzahlig ist (normAntwort kuerzt nur „,0“/„,00“ – seit 10.12.2026 nicht mehr „1.000“ zu „1“).
    ===================================================================== */
-const zahlAntwort = (n: number, einheit: string): string[] => [String(n), String(n) + einheit, String(n) + " " + einheit];
 /* A20: der Reserve-Faktor im Rechenweg mit Komma, wie der Leistungsfaktor. */
 const reserveFaktor = (prozent: number): string => String((100 + prozent) / 100).replace(".", ",");
 

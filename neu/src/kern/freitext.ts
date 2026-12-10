@@ -240,6 +240,25 @@ export interface Schluesselbegriffe {
   kuer?: Begriff[];
 }
 
+/* ZUGPROBE P3-Rest (10.12.2026, M08-325-Klasse): trifft die MUSTERLOESUNG eine Formulierung eines Pflichtbegriffs
+   nur verneint („Hoffmann ist kein Istkaufmann“), ist die Verneinung dort die richtige Aussage – diese Formulierung
+   wird dann ohne Verneinungsregel gelesen. Je ALTERNATIVE entschieden (M08-325: „§ 1 HGB“ steht unverneint in der
+   Musterloesung, „Istkaufmann“ nur verneint). Alles andere bleibt FT V1 („Keine Verschluesselung …“ zaehlt nicht). */
+function trefferOhneVerneinung(text: string, x: string, tol: Toleranz): boolean {
+  const v = schalteVerneinung(false);
+  const hit = begriffTreffer(text, x, tol);
+  schalteVerneinung(v);
+  return hit;
+}
+function pflichtPruefer(antTextNorm: string, muster: string, tol: Toleranz): (b: Begriff) => boolean {
+  return (b) => {
+    for (const x of Array.isArray(b) ? b : [b]) {
+      const verneintGemeint = muster !== "" && verneinungAn && !begriffTreffer(muster, x, tol) && trefferOhneVerneinung(muster, x, tol);
+      if (verneintGemeint ? trefferOhneVerneinung(antTextNorm, x, tol) : begriffTreffer(antTextNorm, x, tol)) return true;
+    }
+    return false;
+  };
+}
 /** Teilpunkte ueber gewichtete Schluesselbegriffe: Pflicht zaehlt doppelt, Kuer einfach.
     ⚠️ FB-R2a (2026-07-21): WER ALLE PFLICHTBEGRIFFE TRIFFT, IST "RICHTIG" — unabhaengig
     von der Prozentzahl. Grund war ein Rechenfehler: der Nenner (2*Pflicht + Kuer) waechst
@@ -250,7 +269,7 @@ export interface Schluesselbegriffe {
     Falsch-Positive unveraendert 0. */
 export function gradeTeilpunkte(
   antwort: unknown,
-  f: { schluesselbegriffe?: Schluesselbegriffe },
+  f: { schluesselbegriffe?: Schluesselbegriffe; musterloesung?: unknown },
 ): TeilpunkteBefund {
   const sb = f.schluesselbegriffe ?? {};
   const pflicht = Array.isArray(sb.pflicht) ? sb.pflicht : [];
@@ -265,8 +284,9 @@ export function gradeTeilpunkte(
   const gefunden: string[] = [];
   const fehlendPflicht: string[] = [];
 
+  const pflichtTreffer = pflichtPruefer(antTextNorm, typeof f.musterloesung === "string" ? " " + normFreitext(f.musterloesung) + " " : "", tol);
   for (const b of pflicht) {
-    if (begriffErfuellt(antTextNorm, b, tol)) { pTreffer++; gefunden.push(begriffLabel(b)); }
+    if (pflichtTreffer(b)) { pTreffer++; gefunden.push(begriffLabel(b)); }
     else fehlendPflicht.push(begriffLabel(b));
   }
   const vorher = schalteVerneinung(false);
