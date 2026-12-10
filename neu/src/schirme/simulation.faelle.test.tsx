@@ -260,7 +260,11 @@ describe("Offene Aufgaben (Selbstbewertung)", () => {
     expect(screen.getByText(/^0 \/ \d+$/)).toBeTruthy();
     /* noch nichts im Deck: eine unbewertete offene Aufgabe ist kein Fehler */
     expect(Object.keys((JSON.parse(localStorage.getItem(LS_SCHLUESSEL)!) as { fehlerDeck: object }).fehlerDeck)).toEqual([]);
-    const klappe = [...document.querySelectorAll('[data-slot="accordion-trigger"]')][0] as HTMLElement;
+    /* die erste OFFENE Aufgabe: `bauePruefung` mischt Teilaufgaben der echten Faelle (`FAELLE`) bei, die erste Klappe
+       ist nicht immer offen (CI rot 10.12.2026, „9 offene Aufgaben“ bei 12 Fragen gemessen). */
+    const klappe = [...document.querySelectorAll<HTMLElement>('[data-slot="accordion-trigger"]')]
+      .find((k) => /^offen – bewerten/.test(k.textContent ?? ""))!;
+    expect(klappe).toBeTruthy();
     await n.click(klappe);
     await n.click(await screen.findByRole("button", { name: /^Wusste ich$/ }, { timeout: 5000 }));   /* der Akkordeon-Inhalt kommt mit der Animation */
     expect(screen.queryByText(/^0 \/ \d+$/)).toBeNull();                       // Punkte stiegen

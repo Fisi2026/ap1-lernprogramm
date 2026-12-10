@@ -124,6 +124,7 @@ export function UebenKarte({ ablauf, schritt, lernstand, aufErgebnis, naechste, 
         frage={roh}
         nummer={idx + 1}
         herkunft={live ? herkunft : "verlauf"}
+        hinweis={live ? ablauf.hinweis : undefined}
         buche={live ? bucheFuer(lernstand, eintrag.fuer) : undefined}
         merk={lernstand}
         abruf={stand.abrufAn}

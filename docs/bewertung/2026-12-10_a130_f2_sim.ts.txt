@@ -1,0 +1,106 @@
+/* Einweg-Messung A130 F2-Rest (10.12.2026) – Basis: _to_delete/sim_f/f.sim.test.ts (Teil F, 09.12.), echter App-Code
+   (zieheFuerUeben + nachDemZiehen + verbuche), Stand main ac44dea (F2 p 0,85 + D R2/R3).
+   Misst: (1) deckReset je 100 Regelfall-Zuege, getrennt nach „Stufe tiefer“ / eigene Stufe; (2) Wiederkehr in der Runde
+   (ZI V2): Abstand, relatives Gewicht r, Rundenlaenge n; (3) Antwortmodell = feste Trefferquote je Thema (kein Lernzuwachs).
+   Aufruf aus neu/: npx vitest run --config ../_to_delete/sim_f2/vitest.sim.config.ts
+   Env: SIM_P (stufeAnteil), SIM_SEEDS (z. B. "1,2,3"), SIM_TAG (Ausgabedatei). */
+import { writeFileSync } from "node:fs";
+import { ladePool, FRAGEN, frageMitId, nachPunkt } from "@/daten/laden";
+import type { Frage } from "@/daten/typen";
+import { leererStand, type Lernstand } from "@/kern/stand";
+import { nachDemZiehen, gewichtsKontext } from "@/kern/ziehen";
+import { zieheFuerUeben } from "@/kern/uebenablauf";
+import { uebenUndAuswahl, uebenPasst, stufeTiefer, kandidatenMitTypWechsel, kandidaten } from "@/kern/auswahl";
+import { gewichteFrage } from "@/kern/lernen";
+import { verbuche } from "@/kern/verbuchen";
+import { TAG_MS, CONFIG } from "@/kern/tabellen/konfig";
+
+function mulberry(seed: number) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const out: string[] = [];
+const log = (s: string) => { out.push(s); console.log(s); };
+const START = Date.UTC(2026, 11, 10, 8);
+const q = (a: number[], p: number) => { if (!a.length) return NaN; const b = [...a].sort((x, y) => x - y); return b[Math.min(b.length - 1, Math.floor(p * b.length))]!; };
+const mw = (a: number[]) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : NaN;
+
+interface Erg { name: string; seed: number; regel: number; regelTief: number; reset: number; resetTief: number; seenVerl: number[];
+  wieder: number; abstWieder: number[]; rWieder: number[]; abstNormal: number[]; nKand: number[]; anteilUeber: number[];
+  abdeckung: number; stufe4: number; fdZuege: number; prZuege: number; direkt: number }
+
+function lauf(name: string, proTag: number, tage: number, seed: number, themen?: string[]): Erg {
+  const rng = mulberry(seed); const rAntw = mulberry(seed * 7 + 1); const rTh = mulberry(seed * 31 + 3);
+  let s: Lernstand = leererStand(); s.uebenAP = "ap1"; if (themen) s.themen = themen;
+  const passt = (f: Frage) => uebenUndAuswahl(s, f);
+  const ziehbar = FRAGEN.filter((f) => uebenPasst(s, f) && passt(f));
+  const quote = new Map<string, number>();
+  for (const f of ziehbar) { const k = f.modul + "|" + f.thema; if (!quote.has(k)) quote.set(k, 0.5 + 0.4 * rTh()); }
+  const e: Erg = { name, seed, regel: 0, regelTief: 0, reset: 0, resetTief: 0, seenVerl: [], wieder: 0, abstWieder: [], rWieder: [],
+    abstNormal: [], nKand: [], anteilUeber: [], abdeckung: 0, stufe4: 0, fdZuege: 0, prZuege: 0, direkt: 0 };
+  const zuletztBei = new Map<string, number>(); const gezogen = new Set<string>(); let st4 = 0; let vorige = "";
+  let letzte: string[] = []; let vorHerk = ""; const direktArt: string[] = [];
+  const n = proTag * tage;
+  for (let i = 0; i < n; i++) {
+    const heute = START + Math.floor(i / proTag) * TAG_MS + (i % proTag) * 60000;
+    const tief = s.levelModus === "auto" && stufeTiefer(s.uebenZaehler + 1);
+    const seenVor = s.seen;
+    const k = { stand: s, alle: FRAGEN, nachId: frageMitId, letzteThemen: letzte, serie: [], heute, rng, punktDeck: true, nachPunkt };
+    const z = zieheFuerUeben(k as never, passt, () => ({ id: "gen", thema: "gen", modul: "M01" } as never));
+    if (z.ergebnis.art === "leer") { log("leer bei " + i); break; }
+    if (z.ergebnis.art === "zufall") { s = nachDemZiehen(s, z.zug!, undefined); vorige = ""; continue; }
+    const zug = z.zug!; const f = frageMitId(zug.id!)!;
+    if (zug.herkunft === "deck") {
+      e.regel++; if (tief) e.regelTief++;
+      /* Rundenlaenge und Gewichte so, wie ziehe() sie in diesem Zug sah (gleicher Stand, kein Zufall darin) */
+      const ids = kandidatenMitTypWechsel(s, FRAGEN, frageMitId);
+      const ctx = gewichtsKontext(s, letzte);
+      const gw = ids.map((id) => gewichteFrage(frageMitId(id)!, ctx));
+      const mittel = mw(gw);
+      e.nKand.push(ids.length); e.anteilUeber.push(gw.filter((w) => w > mittel * 1.0000001).length / ids.length);
+      if (zug.deckNeu) { e.reset++; if (tief) e.resetTief++; e.seenVerl.push(Object.keys(seenVor).length); }
+      const vorher = zuletztBei.get(f.id);
+      if (!zug.deckNeu && seenVor[f.id]) {        // Wiederkehr in derselben Runde (ZI V2)
+        e.wieder++; if (vorher !== undefined) e.abstWieder.push(i - vorher);
+        e.rWieder.push(gewichteFrage(f, ctx) / mittel);
+      } else if (vorher !== undefined) e.abstNormal.push(i - vorher);
+      gezogen.add(f.id); if (f.schwierigkeit === 4) st4++;
+    } else if (zug.herkunft === "fehlerdeck") e.fdZuege++; else if (zug.herkunft === "pruefung") e.prZuege++;
+    zuletztBei.set(f.id, i);
+    s = nachDemZiehen(s, zug, f);
+    if (f.id === vorige) { e.direkt++; direktArt.push(`${vorHerk}->${zug.herkunft} n=${zug.herkunft === "deck" ? e.nKand[e.nKand.length - 1] : "-"} kand=${kandidaten(s, FRAGEN).length}`); } vorige = f.id; vorHerk = zug.herkunft;
+    letzte = [...letzte, f.thema].slice(-2);
+    const r = rAntw() < quote.get(f.modul + "|" + f.thema)!;
+    const fuer = z.ergebnis.art === "pool" ? z.ergebnis.fuer : undefined;
+    s = verbuche(s, f, r, { heute, ...(fuer ? { deckFuer: fuer, frageZu: frageMitId } : {}) });
+  }
+  e.abdeckung = ziehbar.filter((f) => gezogen.has(f.id)).length / ziehbar.length * 100;
+  e.stufe4 = st4 / e.regel * 100;
+  const f1 = (x: number) => x.toFixed(1);
+  log(`\n## ${name}: ${proTag}/Tag, ${tage} Tage, seed ${seed}, p ${CONFIG.stufeAnteil}, ziehbar ${ziehbar.length}`);
+  log(`Regelfall ${e.regel} (davon Stufe tiefer ${e.regelTief} = ${f1(e.regelTief / e.regel * 100)} %), Fehler-Deck ${e.fdZuege}, Nachpruefung ${e.prZuege}, direkt ${e.direkt}`);
+  log(`deckReset ${e.reset} (bei Stufe tiefer ${e.resetTief}) = ${(e.reset / e.regel * 100).toFixed(3)} je 100 Regelfall-Zuege; seen vor Reset: ${e.seenVerl.join(",") || "-"}`);
+  log(`Kandidaten n: Median ${q(e.nKand, 0.5)}, min ${Math.min(...e.nKand)}, max ${Math.max(...e.nKand)}; Anteil ueber Mittelgewicht: Median ${f1(q(e.anteilUeber, 0.5) * 100)} %`);
+  log(`Wiederkehr in der Runde: ${e.wieder} = ${f1(e.wieder / e.regel * 100)} % der Regelfall-Zuege; Abstand Median ${q(e.abstWieder, 0.5)}, p10 ${q(e.abstWieder, 0.1)}, p90 ${q(e.abstWieder, 0.9)}, max ${e.abstWieder.length ? Math.max(...e.abstWieder) : "-"}; r Median ${q(e.rWieder, 0.5)?.toFixed(2)}, p10 ${q(e.rWieder, 0.1)?.toFixed(2)}, p90 ${q(e.rWieder, 0.9)?.toFixed(2)}`);
+  log(`Sonstige Wiederholung (neue Runde/Reset): ${e.abstNormal.length}, Abstand Median ${q(e.abstNormal, 0.5)}`);
+  if (direktArt.length) log(`direkt: ${direktArt.join("; ")}`);
+  log(`Abdeckung ${f1(e.abdeckung)} %, Stufe 4 im Regelfall ${f1(e.stufe4)} %`);
+  return e;
+}
+
+test("sim F2-Rest", async () => {
+  await ladePool();
+  if (process.env.SIM_P) CONFIG.stufeAnteil = Number(process.env.SIM_P);
+  const seeds = (process.env.SIM_SEEDS ?? "1,2,3,4,5,6,7,8").split(",").map(Number);
+  const alle: Erg[] = [];
+  for (const seed of seeds) {
+    if (!process.env.SIM_NUR_ENG) { alle.push(lauf("alles ap1 40", 40, 76, seed));
+    alle.push(lauf("alles ap1 20", 20, 76, seed)); }
+    alle.push(lauf("eng M07|Vertragsarten (B7)", 20, 10, seed, ["M07|Vertragsarten"]));
+  }
+  log("\n# Zusammenfassung je Lauf-Art (Mittel ± Standardabweichung ueber die Seeds)");
+  for (const nm of [...new Set(alle.map((x) => x.name))]) {
+    const g = alle.filter((x) => x.name === nm);
+    const sd = (a: number[]) => { const m = mw(a); return Math.sqrt(mw(a.map((x) => (x - m) ** 2))); };
+    const z = (fn: (x: Erg) => number, d = 2) => { const a = g.map(fn); return `${mw(a).toFixed(d)} ± ${sd(a).toFixed(d)} [${Math.min(...a).toFixed(d)}–${Math.max(...a).toFixed(d)}]`; };
+    log(`${nm} (${g.length} Seeds): Resets/100 ${z((x) => x.reset / x.regel * 100, 3)} · davon bei tiefer ${g.reduce((a, x) => a + x.resetTief, 0)} von ${g.reduce((a, x) => a + x.reset, 0)} · Anteil tiefer ${z((x) => x.regelTief / x.regel * 100, 1)} % · Wiederkehr % ${z((x) => x.wieder / x.regel * 100, 1)} · Abstand-Median ${z((x) => q(x.abstWieder, 0.5), 0)} · n-Median ${z((x) => q(x.nKand, 0.5), 0)} · Abdeckung ${z((x) => x.abdeckung, 1)} · Stufe 4 ${z((x) => x.stufe4, 1)}`);
+  }
+  writeFileSync(`../_to_delete/sim_f2/ergebnis_${process.env.SIM_TAG ?? "x"}.txt`, out.join("\n"));
+});

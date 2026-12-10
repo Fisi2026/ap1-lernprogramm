@@ -3,10 +3,10 @@
  "aufgaben": [
   {
    "id": "A130",
-   "titel": "A130 Rest: H Merkmalstext für herkunft \"pruefung\"; F-Notizen: Sperre nur 49 Züge, Simulation ohne Lernzuwachs; F2-pruefer Nr. 2 (Stufe tiefer → deckReset je 100 Züge messen, angenommen); Live-Prüfung des A130-Baus im eingebauten Browser (WP V5 erledigt, E097)",
+   "titel": "A130 Rest: Live-Prüfung des A130-Baus im eingebauten Browser (H-Herkunftszeile mit fälliger Fehler-Deck-Karte und Nachprüfung, Leerzeichen „wieder — bei“); optional Lernzuwachs-Modell der Simulation (~1 h, Werte angenommen; Bericht docs/bewertung/2026-12-10_a130_f2_messung.md)",
    "status": "offen",
    "wer": "chat",
-   "beleg": "BUILD_LOG 398, E096, E097"
+   "beleg": "BUILD_LOG 398, 399, E096, E097"
   },
   {
    "id": "A129",
@@ -207,10 +207,10 @@
   },
   {
    "id": "A101",
-   "titel": "Plugin fisi 1.3.34: bash tools/werkzeug_release.sh (--pruefe = ok signiert), .plugin an den Nutzer, Installation gmail + web.de, bash tools/plugin/ordnerhash.sh <Ordner> gegen SOLL, tools/plugin/installiert.txt nachziehen (sagt gmail 1.3.31, gemessen 1.3.32); Zweig sicherung/leitung28-2026-12-09 auf dem Remote löschen",
+   "titel": "Plugin fisi 1.3.34 in web.de installieren (Nutzer), danach bash tools/plugin/ordnerhash.sh <Ordner> gegen SOLL fisi-lernapp=30fea50b hooks=f95c6a53 und tools/plugin/installiert.txt nachziehen (gmail erledigt 10.12.); Zweig sicherung/leitung28-2026-12-09 auf dem Remote löschen (Auto-Modus lehnte ab)",
    "status": "offen",
    "wer": "chat",
-   "beleg": "BUILD_LOG 398"
+   "beleg": "BUILD_LOG 398, 399"
   },
   {
    "id": "A100",

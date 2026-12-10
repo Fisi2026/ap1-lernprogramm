@@ -32,7 +32,7 @@ export function Fehlerdeck({ lernstand, oeffneFrage }: { lernstand: StandHaken; 
           <EmptyHeader>
             <EmptyTitle>Das Fehler-Deck ist leer.</EmptyTitle>
             <EmptyDescription>
-              Falsch beantwortete Fragen kommen hier hinein und beim Üben von selbst wieder —
+              Falsch beantwortete Fragen kommen hier hinein und beim Üben von selbst wieder —{" "}
               {UEBER_UEBEN}
             </EmptyDescription>
             <Nachpruefungen n={d.nachpruefung} />
