@@ -463,7 +463,7 @@
     "thema": "DSGVO & Datenschutz",
     "gebiet": "A3",
     "typ": "mc",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "frage": "Schauenburger Kundenservice verarbeitet personenbezogene Kundendaten. Welche Kopplung von Rechtsgrundlage (DSGVO) und technisch-organisatorischer Maßnahme (TOM) ist korrekt?",
     "optionen": [
       "Art. 32 DSGVO verlangt geeignete TOM (z. B. Verschlüsselung, Zugriffskontrolle, Pseudonymisierung) passend zum Risiko der Verarbeitung.",
@@ -582,7 +582,8 @@
       "Ein Dienstvertrag schuldet das Tätigwerden, nicht einen bestimmten Erfolg.",
       "Ein SLA konkretisiert messbare Servicegüte wie Verfügbarkeit und Reaktionszeit.",
       "Konventionalstrafen (Pönalen) bei SLA-Verletzung können vertraglich vereinbart werden.",
-      "Ein SLA ersetzt die Vertragsart und setzt die BGB-Regelungen außer Kraft."
+      "Ein SLA ersetzt die Vertragsart und setzt die BGB-Regelungen außer Kraft.",
+      "Ein Dienstvertrag verpflichtet den Auftraggeber zur förmlichen Abnahme der vom Dienstleister erbrachten Leistung."
     ],
     "loesungIndizes": [
       0,
@@ -595,7 +596,8 @@
       "",
       "",
       "",
-      "Ein SLA ergänzt den Vertrag um messbare Kennzahlen, hebt aber die gesetzliche Vertragssystematik (BGB) nicht auf."
+      "Ein SLA ergänzt den Vertrag um messbare Kennzahlen, hebt aber die gesetzliche Vertragssystematik (BGB) nicht auf.",
+      "Eine Abnahme kennt nur der Werkvertrag (§ 640 BGB); beim Dienstvertrag wird das Tätigwerden geschuldet."
     ],
     "erklaerungKurz": "Werkvertrag = Erfolg, Dienstvertrag = Tätigwerden; das SLA ergänzt messbare Servicegüte und kann Pönalen enthalten – ersetzt aber nicht die Vertragsart.",
     "erklaerungLang": "Die Kopplung von Vertragsart und SLA ist ein häufiges AP1-Transferthema: Der Werkvertrag (§ 631 BGB) schuldet einen abnahmefähigen Erfolg. Der Dienstvertrag (§ 611 BGB) schuldet das sorgfältige Tätigwerden. Ein SLA legt messbare Servicegüte fest (Verfügbarkeit, Reaktions-/Wiederherstellzeit). Für Verstöße können Vertragsstrafen/Pönalen vereinbart werden. Falsch ist, dass ein SLA die Vertragsart ersetzt oder das BGB außer Kraft setzt – es ist eine vertragliche Ergänzung innerhalb des geltenden Rechtsrahmens.",

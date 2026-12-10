@@ -5,6 +5,7 @@ import { describe, it, expect, afterEach, vi } from "vitest";
 import { render, screen, cleanup, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Matrix } from "./Matrix";
+import { MischKontext } from "./mischung";
 
 afterEach(cleanup);
 
@@ -19,10 +20,20 @@ const frage = (extra = {}) => ({
   xAchse: "Dringlichkeit", yAchse: "Wichtigkeit", ...extra,
 });
 
-function zeige(props = {}, f = frage()) {
+/* Zugprobe P1-01 (10.12.2026): matrix mischt die Elemente. Die Faelle hier lesen „Element n“ als n-tes Element der
+   Frage – daher ein Mischer, der die Reihenfolge laesst; `umgedreht` fuer die Faelle zur Mischung selbst. */
+const MISCHER = { aktuell: null as null | { reihenfolge: (k: string, n: number) => number[] } };
+function zeige(props = {}, f = frage(), umgedreht = false) {
   const aufAntwort = vi.fn();
-  const r = render(<Matrix frage={f} antwort={undefined} aufAntwort={aufAntwort} gesperrt={false} {...props} />);
-  return { aufAntwort, ...r };
+  const mischer = { reihenfolge: vi.fn((_k: string, n: number) => {
+    const r = Array.from({ length: n }, (_, i) => i); return umgedreht ? r.reverse() : r; }) };
+  MISCHER.aktuell = mischer;
+  const r = render(
+    <MischKontext.Provider value={MISCHER.aktuell}>
+      <Matrix frage={f} antwort={undefined} aufAntwort={aufAntwort} gesperrt={false} {...props} />
+    </MischKontext.Provider>,
+  );
+  return { aufAntwort, mischer, ...r };
 }
 const feld = (n: number) => screen.getByRole("combobox", { name: `Element ${n}` }) as HTMLSelectElement;
 /** Das Kästchen der Karte, nicht die Option im Auswahlfeld. */
@@ -163,5 +174,32 @@ describe("Matrix – nach dem Prüfen", () => {
     for (const f of screen.getAllByRole("combobox")) {
       expect(f.parentElement!.className.includes("border-destructive")).toBe(false);
     }
+  });
+});
+
+describe("Matrix – Mischung (Zugprobe P1-01)", () => {
+  it("angezeigte Reihenfolge haengt am Mischer, Schluessel je Frage", () => {
+    const { mischer } = zeige({}, frage(), true);
+    expect(mischer.reihenfolge).toHaveBeenCalledWith("T-MX:elemente", 3);
+    const zeilen = screen.getAllByRole("combobox").map((f) => f.parentElement!.parentElement!.firstElementChild!.textContent);
+    expect(zeilen).toEqual(["Serie schauen", "Mails sortieren", "Prüfung lernen"]);
+  });
+
+  it("„Element 1“ ist das erste ANGEZEIGTE, gemeldet wird am Ursprungs-Index", async () => {
+    const { aufAntwort } = zeige({}, frage(), true);
+    await userEvent.setup().selectOptions(feld(1), "Streichen");   // angezeigt zuerst = „Serie schauen“ = Element 2
+    expect(aufAntwort).toHaveBeenCalledWith({ 2: 3 });
+  });
+
+  it("der rote Rand und „Richtig wäre“ folgen der Anzeige", () => {
+    zeige({ antwort: { 2: 3 }, gesperrt: true }, frage(), true);
+    expect(feld(1).parentElement!.className.includes("border-destructive")).toBe(false);   // Serie schauen richtig
+    expect(feld(3).parentElement!.className.includes("border-destructive")).toBe(true);
+    expect(screen.getByText(/^Serie schauen → Streichen · Mails sortieren/)).toBeTruthy();
+  });
+
+  it("die Felder (Quadranten) bleiben in fester Reihenfolge", () => {
+    zeige({}, frage(), true);
+    expect(within(feld(1)).getAllByRole("option").map((o) => o.textContent)).toEqual(["— wählen —", ...QUADRANTEN]);
   });
 });

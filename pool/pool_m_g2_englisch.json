@@ -141,10 +141,10 @@
       "",
       "",
       "Falsch: „Root cause analysis is still pending“ – die Ursachenanalyse steht noch aus.",
-      "Falsch: „Affected users: none“ – es ist kein Benutzer betroffen. Die Einstufung „High“ ergibt sich aus dem Angriffsversuch auf ein Dienstkonto, nicht aus betroffenen Nutzern."
+      "Falsch: „Affected users: none“ – es ist kein Benutzer betroffen. Der Text begründet die Einstufung „High“ nicht; aus betroffenen Nutzern ergibt sie sich jedenfalls nicht."
     ],
     "erklaerungKurz": "Wiederholte Fehlanmeldungen von einer externen IP, Konto nach 5 Versuchen gesperrt, keine erfolgreiche Anmeldung. Die Ursachenanalyse steht noch aus („pending“), betroffene Nutzer: keine („none“).",
-    "erklaerungLang": "Incident Reports sind knapp und arbeiten mit festen Wendungen, die genau gelesen werden müssen. „still pending“ heißt: noch offen, noch nicht erledigt – wer es als „abgeschlossen“ liest, kehrt die Aussage um. „Affected users: none“ ist eine Null-Meldung, keine Mengenangabe. Fachlich zeigt der Bericht einen abgewehrten Angriff: Die Kontosperre nach fünf Fehlversuchen (Account Lockout) hat gegriffen, es gab keine erfolgreiche Authentifizierung („No successful authentication was recorded“), und die Quell-IP ist an der Firewall blockiert. Die hohe Einstufung ist trotzdem berechtigt, weil ein Dienstkonto gezielt angegriffen wurde – solche Konten haben oft weitreichende Rechte. Beachtenswert ist auch die Zeitangabe „02:14 UTC“: Für eine deutsche Zeitschiene muss sie umgerechnet werden (im Sommer UTC+2).",
+    "erklaerungLang": "Incident Reports sind knapp und arbeiten mit festen Wendungen, die genau gelesen werden müssen. „still pending“ heißt: noch offen, noch nicht erledigt – wer es als „abgeschlossen“ liest, kehrt die Aussage um. „Affected users: none“ ist eine Null-Meldung, keine Mengenangabe. Fachlich zeigt der Bericht einen abgewehrten Angriff: Die Kontosperre nach fünf Fehlversuchen (Account Lockout) hat gegriffen, es gab keine erfolgreiche Authentifizierung („No successful authentication was recorded“), und die Quell-IP ist an der Firewall blockiert. Der Text begründet die hohe Einstufung nicht; denkbar ist, dass ein Dienstkonto gezielt angegriffen wurde – solche Konten haben oft weitreichende Rechte. Beachtenswert ist auch die Zeitangabe „02:14 UTC“: Für eine deutsche Zeitschiene muss sie umgerechnet werden (im Sommer UTC+2).",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
     "wissenspunkt": {
       "id": "M02-englisch-meldungen",

@@ -1,0 +1,15 @@
+# Zugprobe 2026-12 – Umsetzung Code B (10.12.2026)
+
+Unter-Sitzung Code B (Worktree `sad-murdock-015524`). Nicht angefasst: `kern/bewertung.ts`, `freitext.ts`, `generatoren.ts` (Code A).
+
+| Fund | Codestelle | Test |
+|---|---|---|
+| P1-01 matrix: Elemente in Poolreihenfolge = Feldreihenfolge | `neu/src/fragetypen/Matrix.tsx` – `useMischer().reihenfolge(id + ":elemente")`; Wert bleibt Ursprungs-Index; „Element k“ = Anzeige-Stelle; „Richtig wäre“ und roter Rand folgen der Anzeige; Quadranten bleiben fest | `Matrix.faelle.jsdom.test.tsx` „Matrix – Mischung (Zugprobe P1-01)“ (4 Fälle: Reihenfolge hängt am Mischer, Meldung am Ursprungs-Index, Rand/„Richtig wäre“, Felder fest); Bestandsfälle mit festem Mischer |
+| P1-02 mtf: Aussagen nicht gemischt | `neu/src/fragetypen/Einfach.tsx` `Mtf` – `useMischer().reihenfolge(id + ":aussagen")`; Antwort bleibt Feld in Ursprungs-Reihenfolge; „Aussage k“ = Anzeige-Stelle | `auswahl.faelle.test.tsx` „angezeigte Reihenfolge haengt am Mischer …“ und „Urteil an der richtigen (gemischten) Zeile“; Bestandsfälle über `zeichneFest`; `bedienung.jsdom.test.tsx` sucht die Zeile per Text |
+| P1-01/02 Treiber | `neu/src/testhilfe/eingabe.treiber.ts` – matrix/mtf bedienen per Text der Zeile (`zeileMitText`) statt „Element/Aussage i“ | `eingabe.4.test.tsx` (25 matrix-, 14 mtf-Fragen aus dem Pool, bis `L.grade`) |
+| P3-Rest2 Simulation: „vorläufig“ nur an Punkte-Kachel | `neu/src/schirme/Simulation.tsx` Auswertungsschirm – Note- und Bestanden-Kachel tragen „(vorläufig)“, solange `offeneFragen` > 0 | `simulation.faelle.test.tsx`: nach Abgabe mit offenen Aufgaben 3× „(vorläufig)“; Kennzahl-Fall: „vorläufig“ genau dann, wenn der Offen-Hinweis steht |
+| P3-Rest2 Simulation: Dauer 55 statt 90 min | `neu/src/kern/simulation.ts` `vorschlagMinuten` = round(90 × n / 40) (`AP1_MINUTEN`, `AP1_FRAGEN`); Texte in `Simulation.tsx` und `Einstellungen.tsx` angepasst. Variante A (anteilig), Nutzer-Entscheid 10.12.2026 (über Leitung 39); eigene Einstellung `simDauerMin` > 0 hat weiter Vorrang (`simablauf.ts:118`, unverändert) | `simulation.test.ts`: 40 → 90, 12 → 27, 80 → 180, typunabhängig, echter 40er-Lauf → 90; Texte in `schalter.jsdom.test.tsx`, `simulation.faelle.test.tsx` |
+| P4 Kontrast „Diese Bedienhilfe nicht mehr zeigen“ 4,3 | `neu/src/schirme/Karteikarte.tsx` Typhilfe-Label `text-muted-foreground` → `text-foreground/70`. Gerechnet aus den Tokens (`index.css`, OKLab→sRGB, Hintergrund card + 5 % chart-4): alt 4,36 hell (deckt den Befund 4,3), neu 7,35 hell / 8,71 dunkel | `Karteikarte.faelle.jsdom.test.tsx` „Typ-Hilfe – Kontrast (Zugprobe P4)“ |
+| P4 Bildlaufleiste hell im Dunkelmodus | `neu/src/index.css` `.dark { color-scheme: dark; }`. Ursache gemessen: kein `color-scheme` in `neu/src` und `neu/index.html` (grep), `<html class="dark">` fest | `neu/src/stil.dunkel.test.ts` (rot gegen den alten Stand geprüft: Regex auf HEAD-`index.css` = false) |
+
+Nicht im Browser geprüft (Auftrag: kein `vite build`): Bildlaufleiste und Kontrast nach dem Bau live nachsehen.

@@ -41,7 +41,7 @@ describe("Startschirm", () => {
     cleanup();
     legeStand({ simDauerMin: 0 });
     render(<Buehne />);
-    expect(screen.getByText("automatisch aus den Richtwerten der Fragetypen")).toBeTruthy();
+    expect(screen.getByText("automatisch wie die echte AP1: 90 Minuten für 40 Fragen, anteilig")).toBeTruthy();
   });
 
   it("Verlauf: die letzten zwoelf Balken, aeltester links, Hoehe nach Prozent (mindestens 3), Beschriftung mit Datum", () => {
@@ -179,7 +179,10 @@ describe("Auswertung (nichts beantwortet)", () => {
     const urteil = screen.getByText("Nicht bestanden");
     expect(hat(urteil, "text-destructive")).toBe(true);
     expect(hat(urteil, "text-chart-1")).toBe(false);
-    expect(screen.getByText("bestanden ab 50 %")).toBeTruthy();
+    /* Zugprobe P3-Rest2: mit offenen Aufgaben (Faelle werden beigemischt) steht „vorläufig“ dabei, sonst nicht. */
+    const offen = document.querySelector('[data-teil="offene-hinweis"]') !== null;
+    expect(screen.getByText(offen ? "bestanden ab 50 % (vorläufig)" : "bestanden ab 50 %")).toBeTruthy();
+    expect(screen.queryAllByText(/\(vorläufig\)$/)).toHaveLength(offen ? 3 : 0);
     expect(hat(screen.getByText("Note 6"), "text-destructive")).toBe(false);
   });
 
@@ -257,6 +260,9 @@ describe("Offene Aufgaben (Selbstbewertung)", () => {
     await n.click(screen.getByRole("button", { name: "Abgeben" }));
     expect(screen.getByText(/offene Aufgaben warten auf deine Selbstbewertung/)).toBeTruthy();
     expect(screen.getByText("Punkte (vorläufig)")).toBeTruthy();
+    /* Zugprobe P3-Rest2: auch Note und „bestanden“ sind bis zur Selbstbewertung vorläufig. */
+    expect(screen.getByText("bestanden ab 50 % (vorläufig)")).toBeTruthy();
+    expect(screen.getAllByText(/\(vorläufig\)$/)).toHaveLength(3);
     expect(screen.getByText(/^0 \/ \d+$/)).toBeTruthy();
     /* noch nichts im Deck: eine unbewertete offene Aufgabe ist kein Fehler */
     expect(Object.keys((JSON.parse(localStorage.getItem(LS_SCHLUESSEL)!) as { fehlerDeck: object }).fehlerDeck)).toEqual([]);

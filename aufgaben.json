@@ -3,10 +3,10 @@
  "aufgaben": [
   {
    "id": "A131",
-   "titel": "Zugprobe Fragenqualität: Korrekturen ohne Rückfrage erledigt (BUILD_LOG 405); Restberichte P3/P5 liegen vor (befund_P3_rest.md – offen 48 Rechenfragen, generatoren.ts, Simulation), ohne Rückfrage noch M04-993/M04-994 „(Index n)“ und M08-105 § 22 Abs. 3 (befund_P5_rest.md); dann Übersichtsseite mit allen frage-nutzer-Funden dem Nutzer vorlegen, EIN Release (Bump fragen) (docs/plaene/PLAN_ZUGPROBE.md)",
+   "titel": "Zugprobe Fragenqualität: Pool C/D, Code A/B gesichert (BUILD_LOG 406); offen: zp-rechnen übernehmen (Zwischenstand, 159 Fragen + 249 Gegenproben; Nutzer-Funde „1,024“ = 1.024, „577.5“ falsch) und kontext-sparen übernehmen (Plugin-Bump + Maßnahme 5 fragen), Regel-Sitzung Pakete 1–6 + 24 SVG-Fragen < 9 px, pruefer über Code B, Code A Sollte „7,45 GB“, Pool-C-Rest (umsetzung_pool_c.md); dann EIN Release (Bump fragen), Live-Prüfung, Postfach PR 2 (docs/plaene/PLAN_ZUGPROBE.md)",
    "status": "offen",
    "wer": "chat",
-   "beleg": "PLAN_ZUGPROBE, Nutzer 10.12."
+   "beleg": "PLAN_ZUGPROBE, Nutzer 10.12. · BUILD_LOG 406"
   },
   {
    "id": "A132",

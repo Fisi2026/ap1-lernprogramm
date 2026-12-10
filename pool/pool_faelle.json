@@ -31,7 +31,7 @@
       {
         "typ": "dropdown",
         "schwierigkeit": 3,
-        "frage": "b) Das Datenmodell enthält die Tabellen Geraet und Ausleihe. Eine Ausleihe betrifft genau ein Gerät; ein Gerät kann nacheinander mehrfach ausgeliehen werden. In der Tabelle Ausleihe steht das Feld GeraetNr. Dieses Feld ist dort ein ___. Zwischen Geraet und Ausleihe besteht eine ___-Beziehung.",
+        "frage": "b) Das Datenmodell enthält die Tabellen Geraet und Ausleihe. Eine Ausleihe betrifft genau ein Gerät; ein Gerät kann nacheinander mehrfach ausgeliehen werden. In der Tabelle Ausleihe steht das Feld GeraetNr. Dieses Feld ist dort ein ___. Von Geraet aus gelesen besteht zwischen Geraet und Ausleihe eine ___-Beziehung.",
         "luecken": [
           {
             "optionen": [
@@ -298,7 +298,7 @@
       {
         "typ": "mc",
         "schwierigkeit": 3,
-        "frage": "a) Welche Maßnahme hätte den Verlust der DATEN – nicht den des Geräts – wirksam verhindert?",
+        "frage": "a) Welche Maßnahme hätte wirksam verhindert, dass Unbefugte die Daten auf dem verlorenen Gerät lesen können?",
         "optionen": [
           "Eine Verschlüsselung des gesamten Datenträgers",
           "Eine tägliche Sicherung auf den Dateiserver",
@@ -927,7 +927,7 @@
           }
         ],
         "erklaerungKurz": "Reaktionszeit und Wiederherstellungszeit sind zwei verschiedene Zusagen: Die erste betrifft nur den Beginn der Bearbeitung, die zweite die tatsächliche Wiederverfügbarkeit. Wer beides verwechselt, überschätzt den Wert eines SLA erheblich.",
-        "erklaerungLang": "Ein Service Level Agreement konkretisiert die Qualität einer Dienstleistung über messbare Kennzahlen: Servicezeiten (wann überhaupt gearbeitet wird), Reaktionszeit (Zeit von der Störungsmeldung bis zum Beginn der Bearbeitung), Wiederherstellungszeit (Zeit bis zur Wiederverfügbarkeit) und Verfügbarkeit in Prozent. Häufig kommen Eskalationsstufen und Vertragsstrafen (Pönalen) hinzu. Die typische Fehlvorstellung ist die Gleichsetzung von Reaktions- und Wiederherstellungszeit: Eine Zusage „Reaktion in vier Stunden“ verpflichtet lediglich dazu, sich innerhalb der Servicezeit binnen vier Stunden der Sache anzunehmen. Fällt die Meldung auf Freitagabend, beginnt die Frist bei Servicezeiten von 8–17 Uhr erst am Montagmorgen.\nDie Bezugsgröße entscheidet mit: Dieselben 99,9 % bedeuten 8,76 Stunden zulässige Ausfallzeit im Kalenderjahr, aber nur rund 2,3 Stunden, wenn sie sich allein auf die vereinbarte Servicezeit von montags bis freitags 8 bis 17 Uhr beziehen. Wer ein SLA prüft, sucht zuerst nach dieser Bezugsgröße.",
+        "erklaerungLang": "Ein Service Level Agreement konkretisiert die Qualität einer Dienstleistung über messbare Kennzahlen: Servicezeiten (wann überhaupt gearbeitet wird), Reaktionszeit (Zeit von der Störungsmeldung bis zum Beginn der Bearbeitung), Wiederherstellungszeit (Zeit bis zur Wiederverfügbarkeit) und Verfügbarkeit in Prozent. Häufig kommen Eskalationsstufen und Vertragsstrafen (Pönalen) hinzu. Die typische Fehlvorstellung ist die Gleichsetzung von Reaktions- und Wiederherstellungszeit: Eine Zusage „Reaktion in vier Stunden“ verpflichtet lediglich dazu, sich innerhalb der Servicezeit binnen vier Stunden der Sache anzunehmen. Fällt die Meldung auf Freitagabend, beginnt die Frist bei Servicezeiten von 8–17 Uhr erst am Montagmorgen.\nDie Bezugsgröße entscheidet mit: Dieselben 99,9 % bedeuten 8,76 Stunden zulässige Ausfallzeit im Kalenderjahr, aber nur rund 2,3 Stunden, wenn sie sich allein auf die vereinbarte Servicezeit von montags bis freitags 8 bis 17 Uhr beziehen – Ausfälle außerhalb der Servicezeit zählen dann gar nicht. Wer ein SLA prüft, sucht zuerst nach dieser Bezugsgröße.",
         "verweis": "Modul 07, Abschnitt 7.1 – SLA-Kennzahlen"
       },
       {

@@ -136,10 +136,20 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
     for (const leer of [null, undefined, 0, "", false]) expect(R.instanziiere!(leer)).toBe(L.instanziiere!(leer));
   });
 
+  /* Zugprobe P3-Rest2 (10.12.2026, Nutzer-Entscheid „alle Funde umsetzen“): `antwort` darf WACHSEN (Zahl + gefragte
+     Einheit, Binaer 8 Bit/Vierergruppen von rechts, Hex „h“) – jede alte Schreibweise muss drinbleiben, alles andere
+     (Frage, Weg, Einheit, Zufallsverbrauch) bleibt gleich. */
+  const gleichBisAufMehrAntworten = (neu: unknown, alt: unknown, was: string): void => {
+    const n = neu as Record<string, unknown>, a = alt as Record<string, unknown>;
+    expect({ ...n, antwort: undefined }, was).toEqual({ ...a, antwort: undefined });
+    if (Array.isArray(a.antwort)) for (const x of a.antwort) expect(n.antwort, was).toContain(x);
+    else expect(n.antwort, was).toEqual(a.antwort);
+  };
+
   it.each(GEN_FN)("%s: 1500 Samen – gleiche Aufgabe, gleicher Verbrauch", (n) => {
     for (let s = 1; s <= 1500; s++) {
       const a = seed(s), b = seed(s);
-      expect(G[n]!(a), n + "#" + s).toEqual(L[n]!(b));
+      gleichBisAufMehrAntworten(G[n]!(a), L[n]!(b), n + "#" + s);
       expect(a()).toBe(b());
     }
     expect(typeof (G[n]!() as { typ: string }).typ).toBe("string");   /* ohne Zufall: Math.random, laeuft */
@@ -183,7 +193,7 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
       const alt = L.GENERATOREN[art] as Record<string, unknown>;
       const { fn: _a, ...meta } = e; const { fn: _b, ...metaAlt } = alt;
       expect(meta, art).toEqual(metaAlt);
-      for (let s = 1; s <= 50; s++) expect(e.fn(seed(s)), art + "#" + s).toEqual((alt.fn as Fn)(seed(s)));
+      for (let s = 1; s <= 50; s++) gleichBisAufMehrAntworten(e.fn(seed(s)), (alt.fn as Fn)(seed(s)), art + "#" + s);
     }
   });
 });

@@ -213,7 +213,7 @@ describe("Simulationsdauer (simDauerMin)", () => {
     await nutzer.type(feld, "0");
     expect(gespeichert().simDauerMin).toBe(0);
     await geheZu(nutzer, "Prüfungssimulation");
-    expect(screen.getByText("automatisch aus den Richtwerten der Fragetypen")).toBeTruthy();
+    expect(screen.getByText("automatisch wie die echte AP1: 90 Minuten für 40 Fragen, anteilig")).toBeTruthy();
   });
 });
 

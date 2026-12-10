@@ -59,12 +59,15 @@ export function Mtf({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"mtf"
   function setze(i: number, wert: boolean) {
     aufAntwort(aussagen.map((_, k) => (k === i ? wert : (stand[k] ?? null))));
   }
+  /* Zugprobe P1-02 (10.12.2026): die Aussagen standen in Pool-Reihenfolge (wahr an Stelle 1: 17 von 18, an Stelle 5:
+     0 von 7). Gemischt wird nur die Anzeige; die Antwort bleibt ein Feld in Ursprungs-Reihenfolge (gradeMtf).
+     ⚠️ „Aussage k“ zaehlt die ANZEIGE-Stelle (k), gesetzt wird der Ursprungs-Index (i). */
+  const anzeige = inReihenfolge(aussagen, useMischer().reihenfolge(frage.id + ":aussagen", aussagen.length));
 
   return (
     <div className="flex flex-col gap-2">
       <FieldDescription>Wahr oder falsch? Nur alles richtig zählt.</FieldDescription>
-      {aussagen.map((a, i) => (
-        // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
+      {anzeige.map(({ wert: a, index: i }, k) => (
         <div key={i} data-urteil={gesperrt ? (stand[i] === a.wahr ? "richtig" : "falsch") : undefined}
              className={cn("flex flex-wrap items-start gap-x-3 gap-y-2 rounded-lg border px-4 py-3",
                            gesperrt && stand[i] !== a.wahr && "border-destructive")}>
@@ -73,11 +76,11 @@ export function Mtf({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"mtf"
           {/* Ein zweiter Klick auf die gewählte Seite liefert "" – das heißt hier
               NICHT „zurück auf offen“: die Wahl bleibt stehen, wie vor P3. */}
           <ToggleGroup type="single" variant="outline" size="sm" disabled={gesperrt}
-                       aria-label={`Aussage ${i + 1}`} className="flex-none"
+                       aria-label={`Aussage ${k + 1}`} className="flex-none"
                        value={stand[i] === true ? "wahr" : stand[i] === false ? "falsch" : ""}
                        onValueChange={(w) => { if (w) setze(i, w === "wahr"); }}>
             {(["wahr", "falsch"] as const).map((w) => (
-              <ToggleGroupItem key={w} value={w} aria-label={`Aussage ${i + 1}: ${w}`}
+              <ToggleGroupItem key={w} value={w} aria-label={`Aussage ${k + 1}: ${w}`}
                                className="data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground">
                 {w}
               </ToggleGroupItem>

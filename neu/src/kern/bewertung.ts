@@ -92,7 +92,63 @@ export function lueckenSchluessel(s: unknown): string {
 export function gradeLuecke(akzeptiert: readonly unknown[], eingabe: unknown): boolean {
   const e = normAntwort(eingabe);
   const k = lueckenSchluessel(eingabe);
-  return akzeptiert.some((a) => normAntwort(a) === e || lueckenSchluessel(a) === k);
+  if (akzeptiert.some((a) => normAntwort(a) === e || lueckenSchluessel(a) === k)) return true;
+  return zahlTrifft(akzeptiert, eingabe) || strichTrifft(akzeptiert, e) || normSuffix(e) !== e && gradeLuecke(akzeptiert, normSuffix(e));
+}
+
+/* ZUGPROBE P3 (10.12.2026, Nutzer-Entscheid „alle Funde umsetzen“): ZUSAETZLICHE Wege zu „richtig“ in
+   `gradeLuecke` – nur Erweiterungen, was vorher richtig war, bleibt richtig.
+   1. ZAHL MIT/OHNE TAUSENDERPUNKT UND EINHEIT. „35000“ fuer 35.000 (M03-315, M03-224, M03-722, M08-302),
+      „1.200 W“ fuer 1200 (M03-783), „240 €“ fuer „240 EUR“ (M06-092), „4 Bits“/„2 Platten“ (M04-058, M06-045),
+      „6 Terabyte“ (M06-028), „7,50“ fuer „7,5 %“ (M07-941), „−200“/„+800“ (kalkulation/trace).
+      Verglichen wird der ZAHLENWERT, aber nur bei sauberen deutschen Zahlen (`ZAHL_TEXT`): „35“ bleibt ≠ „35.000“
+      (Entscheid BUILD_LOG 405), „1,500“ ist 1,5 und „1.500“ ist 1500, IP-Adressen und Versionen sind keine Zahl.
+      EINHEIT: aus `EINHEITEN` hinter der Zahl. Traegt eine Loesung der Luecke eine Einheit („6 TB“), muss eine
+      getippte Einheit zu einer Loesung mit DEMSELBEN Wert passen („6 GB“ und „2000 TB“ neben „2 TB“ bleiben falsch);
+      traegt keine Loesung eine, darf sie fehlen oder dastehen.
+   2. STRICH-ZELLE: Loesung „–“ (M01-514) – „-“, „—“, „−“, „kein“, „keine“ gelten gleich (leer bleibt falsch).
+   3. NORM-JAHR: „ISO 9001:2015“ = „ISO 9001“ (M04-030, M05-113) – das Suffix „:19xx/:20xx“ faellt weg. */
+const EINHEITEN: Readonly<Record<string, string>> = {
+  w: "w", watt: "w", va: "va", "€": "eur", eur: "eur", euro: "eur",
+  tb: "tb", terabyte: "tb", gb: "gb", gigabyte: "gb", mb: "mb", megabyte: "mb", kb: "kb", kilobyte: "kb",
+  bit: "bit", bits: "bit", byte: "byte", bytes: "byte", host: "host", hosts: "host", platte: "platte", platten: "platte", "%": "%",
+};
+/* pruefer 10.12.: Tausendergruppen beginnen nie mit 0 – „0.931“ (gbit2gibit, englisch) ist keine 931. */
+const ZAHL_TEXT = /^([+-]?)((?:[1-9][0-9]{0,2}(?:\.[0-9]{3})+|[1-9][0-9]{0,2}(?: [0-9]{3})+|[0-9]+)(?:,[0-9]+)?)$/;
+/** Minuszeichen-Varianten (Unicode-Minus, Halbgeviert-, Geviertstrich – iOS-Autokorrektur) → „-“, fuehrendes „+“ weg. */
+export function normVorzeichen(s: string): string {
+  return s.trim().replace(/^[−–—]/, "-").replace(/^([+-])\s+(?=[0-9])/, "$1").replace(/^\+(?=[0-9])/, "");
+}
+/** Saubere deutsche Zahl mit optionaler Einheit aus `EINHEITEN` – sonst null. */
+export function zahlMitEinheit(s: unknown): { wert: number; einheit: string } | null {
+  let t = normVorzeichen(String(s ?? "").replace(/\u00a0/g, " ").replace(/\s+/g, " ")).replace(/[.;!?]$/, "").trim();
+  let einheit = "";
+  const m = /^(.*?[0-9]) ?([a-zäöü€%]+)$/i.exec(t);
+  if (m) {
+    const e = EINHEITEN[m[2]!.toLowerCase()];
+    if (e === undefined) return null;
+    einheit = e; t = m[1]!;
+  }
+  const z = ZAHL_TEXT.exec(t);
+  if (!z) return null;
+  const wert = parseFloat(z[2]!.replace(/[. ]/g, "").replace(",", "."));
+  return isFinite(wert) ? { wert: z[1] === "-" ? -wert : wert, einheit } : null;
+}
+function zahlTrifft(akzeptiert: readonly unknown[], eingabe: unknown): boolean {
+  const ist = zahlMitEinheit(eingabe);
+  if (!ist) return false;
+  const soll = akzeptiert.map(zahlMitEinheit).filter((x): x is { wert: number; einheit: string } => x !== null);
+  const einheiten = new Set(soll.map((x) => x.einheit).filter(Boolean));
+  /* Je Loesung Wert UND Einheit: „2000 TB“ trifft „2000“ nicht, wenn eine andere Loesung „2 TB“ heisst. */
+  return soll.some((x) => Math.abs(x.wert - ist.wert) < 1e-9 &&
+    (ist.einheit === "" || x.einheit === ist.einheit || (x.einheit === "" && einheiten.size === 0)));
+}
+const STRICHE = new Set(["-", "–", "—", "−", "kein", "keine"]);
+function strichTrifft(akzeptiert: readonly unknown[], e: string): boolean {
+  return STRICHE.has(e) && akzeptiert.some((a) => STRICHE.has(normAntwort(a)) && normAntwort(a) !== "kein" && normAntwort(a) !== "keine");
+}
+function normSuffix(e: string): string {
+  return e.replace(/(\b(?:iso|din|en)\b.*[0-9]) ?:(?:19|20)[0-9]{2}$/, "$1");
 }
 /* TIPPFEHLER-TOLERANZ (2026-08-04, Nutzer-Entscheid). Levenshtein-Distanz GENAU 1, mit
    frühem Ausstieg – die volle Matrix wird nie gebraucht, weil alles ab Distanz 2 falsch ist.
@@ -193,7 +249,11 @@ export function gradeRechenassistent(frage: BewertbareFrage, eingaben: unknown):
        2 Dezimalen, 1 Cent). Das fängt abweichende Schreibweisen und Zwischenrundungen ab.
        Schritte ohne berechneten Wert bleiben beim bisherigen Schreibweisen-Vergleich.   */
     if (typeof s.wert === "number" && isFinite(s.wert)) {
-      const e = zahlFuerSoll(eingaben[i], s.wert);
+      /* Zugprobe P3 (10.12.2026): Minus-Varianten/„+“ wie `normVorzeichen`; ein Schritt mit Einheit „%“ fragt den
+         Prozentsatz selbst (M07-536 s2, M07-543 s2: 0,05 %) – „0,05 %“ ist dann 0,05, nicht 0,0005. */
+      const ein: unknown = eingaben[i];
+      const roh = typeof ein === "string" ? normVorzeichen(ein) : ein;
+      const e = s.einheit === "%" && typeof roh === "string" ? zahlAusText(roh.replace(/\s*%\s*$/, "")) : zahlFuerSoll(roh, s.wert);
       if (!isFinite(e)) return false;
       return Math.abs(e - s.wert) <= toleranzFuer(s.dezimalen) + 1e-9;
     }
@@ -223,8 +283,22 @@ export function normBefehl(s: unknown): string {
 /* A130 FT V5 (09.12.2026): Vergleichsschluessel fuer Befehle. Windows nimmt `-all` wie `/all`, `.exe` ist
    optional, die Reihenfolge der Schalter ist egal, und `-n 4` / `-c 4` (Anzahl) darf fehlen oder dazukommen
    (Befund FT: `ping -n 4 127.0.0.1` galt als falsch). Je Teil einer Pipe getrennt; Argumente bleiben geordnet. */
-export function befehlSchluessel(s: unknown): string {
-  const roh = String(s ?? "").trim().toLowerCase().replace(/\s+/g, " ");
+/* ZUGPROBE P3-Rest (10.12.2026, Nutzer-Entscheid „alle Funde umsetzen“), zusaetzlich im Schluessel:
+   - ' und " sind gleich (`alias ll="ls -l"`, `grep 'ERROR'`); Anfuehrungszeichen bleiben aber stehen –
+     `-name *.log` ohne bleibt falsch (die Shell expandiert vorher, pruefer 10.12.).
+   - Schraegstrich am Pfadende zaehlt nicht (`cd /var/log/`, `rm -r /tmp/altdaten/`); „/“ allein bleibt.
+   - kombinierte Kurzschalter werden zerlegt: `-la` = `-l -a`, `rm -fr` = `rm -rf` (auf BEIDEN Seiten gleich, darum
+     auch `/all` → `-a -l -l`; `-all` = `/all` aus V5 bleibt so erhalten).
+   - `chmod 0755` = `chmod 755`, `systemctl status sshd.service` = `… sshd`, `kill -15`/`-term`/`-sigterm` = `kill` (SIGTERM ist Standard).
+   - nmcli: Langform = Kurzform des Objekts (`nmcli device` = `nmcli d`, `connection` = `c`, `general` = `g`).
+   - ANZAHL (M04-914 „genau 4 Pakete“): `mitAnzahl` = true laesst `-n 4`/`-c 4` stehen (als „-c:4“); `konsoleZeile`
+     nimmt das, sobald die Loesung selbst eine Anzahl traegt. Ohne Anzahl in der Loesung bleibt sie optional (V5). */
+const NMCLI_OBJEKT: Readonly<Record<string, string>> = {
+  d: "device", dev: "device", device: "device", c: "connection", con: "connection", connection: "connection",
+  g: "general", general: "general", r: "radio", radio: "radio", n: "networking", networking: "networking",
+};
+export function befehlSchluessel(s: unknown, mitAnzahl = false): string {
+  const roh = String(s ?? "").trim().toLowerCase().replace(/\s+/g, " ").replace(/'/g, '"');
   return roh.split("|").map((teil) => {
     const [kopf, ...t] = teil.trim().replace(/^(\S+?)(\/\S*)/, "$1 $2").split(" ").filter(Boolean);
     if (kopf === undefined) return "";
@@ -232,20 +306,49 @@ export function befehlSchluessel(s: unknown): string {
     const schalter: string[] = [];
     const rest: string[] = [];
     for (let i = 0; i < t.length; i++) {
-      const w = t[i] ?? "";
-      if (/^[-/][a-z?][a-z0-9-]*$/.test(w)) {
-        const n = "-" + w.slice(1);
-        if ((n === "-n" || n === "-c") && /^[0-9]+$/.test(t[i + 1] ?? "")) { i++; continue; }   /* Anzahl optional */
-        schalter.push(n);
-      } else rest.push(w);
+      const w = ohneEndSchraegstrich(t[i] ?? "");
+      const anz = anzahlSchalter(w, t[i + 1] ?? "", mitAnzahl);
+      if (anz) { schalter.push(...anz.schalter); i += anz.woerter - 1; continue; }
+      if (befehl === "kill" && /^-(15|term|sigterm)$/.test(w)) continue;
+      if (/^[-/][a-z?][a-z0-9-]*$/.test(w)) schalter.push(...schalterTeile("-" + w.slice(1)));
+      else rest.push(argumentNorm(befehl, w, rest.length === 0));
     }
     return [befehl, ...schalter.sort(), ...rest].join(" ");
   }).join("|");
 }
+/** Schraegstrich am Pfadende weg (`/etc/` = `/etc`), ein einzelnes `/` bleibt. */
+function ohneEndSchraegstrich(w: string): string {
+  return w.length > 1 && /[^/]\/$/.test(w) ? w.replace(/\/+$/, "") : w;
+}
+/** Anzahl-Schalter `-n4`/`-c4` oder `-n 4`/`/n 4`: null = keiner; sonst die Schalter (nur bei mitAnzahl,
+    sonst ist die Anzahl optional) und wie viele Woerter er verbraucht. */
+function anzahlSchalter(w: string, naechstes: string, mitAnzahl: boolean): { schalter: string[]; woerter: number } | null {
+  const fest = /^-([nc])([0-9]+)$/.exec(w);
+  if (fest) return { schalter: mitAnzahl ? ["-" + fest[1] + ":" + fest[2]] : [], woerter: 1 };
+  if (/^[-/][nc]$/.test(w) && /^[0-9]+$/.test(naechstes)) return { schalter: mitAnzahl ? ["-" + w.slice(1) + ":" + naechstes] : [], woerter: 2 };
+  return null;
+}
+/** `-al` = `-a -l`; ein einzelner Schalter bleibt. */
+function schalterTeile(n: string): string[] {
+  return /^-[a-z]{2,}$/.test(n) ? n.slice(1).split("").map((c) => "-" + c) : [n];
+}
+/** Argument je Befehl gleichgesetzt: `chmod 0755` = `755`, `sshd.service` = `sshd`, nmcli-Objekt Kurz = Lang. */
+function argumentNorm(befehl: string, w: string, erstes: boolean): string {
+  if (befehl === "chmod" && /^0[0-7]{3}$/.test(w)) return w.slice(1);
+  if (befehl === "systemctl") return w.replace(/\.service$/, "");
+  if (befehl === "nmcli" && erstes) return NMCLI_OBJEKT[w] ?? w;
+  return w;
+}
 function konsoleZeile(a: { akzeptiert?: readonly unknown[] }, eingabe: unknown): boolean {
   const e = normBefehl(eingabe);
   const k = befehlSchluessel(eingabe);
-  return (a.akzeptiert ?? []).some((ok) => normBefehl(ok) === e || (k !== "" && befehlSchluessel(ok) === k));
+  const kA = befehlSchluessel(eingabe, true);
+  return (a.akzeptiert ?? []).some((ok) => {
+    if (normBefehl(ok) === e) return true;
+    if (k === "") return false;
+    const mit = befehlSchluessel(ok, true);
+    return mit !== befehlSchluessel(ok) ? mit === kA : befehlSchluessel(ok) === k;
+  });
 }
 /** Je Aufgabe: richtig? (Markierung je Zeile in `fragetypen/Konsole.tsx`). */
 export function konsoleZeilen(frage: BewertbareFrage, eingaben: unknown): boolean[] {
@@ -279,9 +382,10 @@ function zahlZelleTrifft(loesung: readonly string[], eingabe: unknown): boolean 
   if (!loesung.length || !loesung.every((s) => /^-?[0-9.,]+$/.test(s.trim()))) return false;
   /* ⛔ Nur SAUBERE Zahleingaben: `parseFloat` in `zahlAusText` ignoriert angehaengten Text –
      „1.000,00###falsch" galt sonst als 1000 (gefunden von bewertung.gleichheit, 11.10.). */
-  const roh = String(eingabe ?? "").replace(/€|EUR|eur/g, "").trim();
+  /* Zugprobe P3 (10.12.2026): „−200“, „–200“, „- 200 €“ und „+800“ wie „-200“/„800“ (`normVorzeichen`). */
+  const roh = normVorzeichen(String(eingabe ?? "").replace(/€|EUR|eur/g, ""));
   if (!/^-?[0-9][0-9., ]*$/.test(roh)) return false;
-  const ist = zahlAusText(eingabe);
+  const ist = zahlAusText(roh);
   if (!isFinite(ist)) return false;
   return loesung.some((s) => Math.abs(zahlAusText(s) - ist) <= toleranzFuer() + 1e-9);
 }

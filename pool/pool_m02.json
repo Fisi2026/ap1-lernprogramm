@@ -554,7 +554,8 @@
         [
           "Preisnachlass",
           "Rabatt",
-          "Abzug"
+          "Abzug",
+          "Nachlass"
         ],
         [
           "24,5",
@@ -621,21 +622,22 @@
     "modul": "M02",
     "thema": "Kommunikationsmodelle",
     "gebiet": "A1",
-    "typ": "mc",
+    "typ": "mehrfach",
     "schwierigkeit": 3,
-    "frage": "Ein IT-Support-Techniker schreibt folgende E-Mail an einen Kunden: „Wir haben das Ticket #12345 erhalten. Wir bearbeiten Ihre Anfrage und werden Sie bis morgen 18 Uhr mit einer Lösung kontaktieren. Falls Rückfragen: schreiben Sie an support@company.de.“ Welche Antwort nennt die hier möglichen Störquellen im Sender-Empfänger-Modell vollständig?",
+    "frage": "Ein IT-Support-Techniker schreibt folgende E-Mail an einen Kunden: „Wir haben das Ticket #12345 erhalten. Wir bearbeiten Ihre Anfrage und werden Sie bis morgen 18 Uhr mit einer Lösung kontaktieren. Falls Rückfragen: schreiben Sie an support@company.de.“ Welche Störquellen im Sender-Empfänger-Modell sind bei dieser E-Mail möglich? (Mehrere Antworten richtig)",
     "optionen": [
       "Technisch — E-Mail landet im Spam-Ordner",
       "Semantisch — „Ticket“ ist dem Kunden unbekannt",
       "Organisatorisch — die Frist wird gerissen",
-      "Technisch, semantisch und organisatorisch"
+      "Technisch — Rauschen in der Telefonleitung",
+      "Semantisch — der Tonfall der Stimme irritiert den Kunden"
     ],
-    "loesungIndex": 3,
     "distraktorErklaerungen": [
-      "Das ist eine mögliche Störquelle, aber nicht die einzige.",
-      "Das ist eine mögliche Störquelle, aber nicht die einzige.",
-      "Das ist eine mögliche Störquelle, aber nicht die einzige.",
-      ""
+      "",
+      "",
+      "",
+      "Rauschen in der Leitung betrifft ein Telefonat; die E-Mail hat keine Telefonleitung als Kanal.",
+      "Eine E-Mail überträgt keine Stimme; Tonfall als Störquelle gibt es nur im Gespräch."
     ],
     "erklaerungKurz": "Störungen werden üblicherweise in drei Gruppen eingeteilt: technisch (Verbindung), semantisch (Verständnis) und organisatorisch (Prozess). In dieser E-Mail sind alle drei möglich.",
     "erklaerungLang": "Störquellen im Sender-Empfänger-Modell, in der üblichen Dreiteilung:\n• Technisch: die E-Mail kommt nicht an oder landet im Spam.\n• Semantisch: „Ticket #12345“ ist Jargon – nicht jeder Kunde kennt das System.\n• Organisatorisch: die Zusage „bis morgen 18 Uhr“ ist bei Überlastung evtl. nicht haltbar.\nMerke: Klarer schreiben – „Referenznummer“ statt „Ticket“ und realistische Fristen setzen.",
@@ -643,7 +645,12 @@
     "wissenspunkt": {
       "id": "M02-sender-empfaenger",
       "naehe": "kern"
-    }
+    },
+    "loesungIndizes": [
+      0,
+      1,
+      2
+    ]
   },
   {
     "id": "M02-019",
@@ -1288,7 +1295,7 @@
         "loesung": 3
       }
     ],
-    "erklaerungKurz": "Teilnutzwert = Punkte × Gewichtung. 6 × 0,25 = 1,5. Die Summe aller Teilnutzwerte = Gesamtpunktzahl.",
+    "erklaerungKurz": "Teilnutzwert = Punkte × Gewichtung. 6 × 0,25 = 1,5. Die Summe aller Teilnutzwerte = Gesamtnutzwert.",
     "erklaerungLang": "Die Nutzwertanalyse rechnet zweistufig.\n• Schritt 1: je Kriterium Bewertungspunkte × Gewichtung = Teilnutzwert.\n• Schritt 2: alle Teilnutzwerte addieren = Gesamtpunktzahl (Gesamtnutzwert).\nMerke: Die Alternative mit der höchsten Gesamtpunktzahl wird ausgewählt.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
     "wissenspunkt": {

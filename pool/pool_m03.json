@@ -156,7 +156,7 @@
     "paare": [
       [
         "USB-C",
-        "Universelle Daten- und Stromübertragung, moderner Anschlussstandard"
+        "Universeller Steckverbinder für Daten und Laden (Smartphone, Notebook, Peripherie)"
       ],
       [
         "HDMI",
@@ -172,7 +172,7 @@
       ],
       [
         "Thunderbolt",
-        "Sehr schnelle Daten- und Video-Kombischnittstelle (Hochleistung)"
+        "Hochleistungs-Schnittstelle bis 40 Gbit/s, z. B. für Docks und externe GPUs"
       ]
     ],
     "extra": [
@@ -181,7 +181,7 @@
     ],
     "erklaerungKurz": "Jede Schnittstelle hat spezialisierte Einsatzgebiete basierend auf Bandbreite, Kompatibilität und Zweck.",
     "erklaerungLang": "Schnittstellen und ihr Einsatz.\n• USB-C: modular und universell (Daten, Strom, Video).\n• HDMI: Standard für Consumer-Electronics (Fernseher, Monitore, Beamer).\n• DisplayPort: höhere Bandbreiten für professionelle Anwendungen.\n• RJ45 (Ethernet): Standard für kabelgebundene Netzwerke.\n• Thunderbolt: Ultra-HighSpeed für Workstations.\nMerke: Jede Schnittstelle hat ihren typischen Einsatzzweck.",
-    "verweis": "Modul 03, Abschnitt 3.1, Schnittstellen und Netzwerkkomponenten",
+    "verweis": "Modul 03, Abschnitt 3.1 – Hardwareprodukte",
     "wissenspunkt": {
       "id": "M03-schnittstellen",
       "naehe": "kern"
@@ -4434,7 +4434,7 @@
     "gebiet": "A2",
     "typ": "bild",
     "unterTyp": "mc",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Die Uphoff Bildungswerk gGmbH vergleicht 4 Monitor-Modelle nach Energieverbrauch. Welche zwei Monitore verursachen bei täglicher 8-Stunden-Nutzung und 250 Arbeitstagen pro Jahr die geringsten Energiekosten (bei 0,30 €/kWh)?",
     "svg": "<svg viewBox='0 0 700 490' xmlns='http://www.w3.org/2000/svg'><defs><style>.bar{fill:#2A4B8D;stroke:#22293a;stroke-width:2px;}.barlow{fill:#90CAF9;stroke:#22293a;stroke-width:2px;}.barmed{fill:#64B5F6;stroke:#22293a;stroke-width:2px;}.barhigh{fill:#1976D2;stroke:#22293a;stroke-width:2px;}.label{font-family:Arial;font-size:14px;text-anchor:middle;dominant-baseline:middle;fill:#22293a;}.labelx{font-family:Arial;font-size:13px;text-anchor:middle;dominant-baseline:middle;fill:#22293a;}.title{font-family:Arial;font-size:18px;font-weight:bold;text-anchor:middle;fill:#22293a;}.valuelabel{font-family:Arial;font-size:12px;text-anchor:middle;dominant-baseline:end;fill:#22293a;font-weight:bold;}</style></defs><text class='title' x='350' y='30'>Energieverbrauch vier Monitor-Modelle</text><text class='labelx' x='350' y='438'>Monitor-Modell</text><text class='labelx' x='50' y='250' transform='rotate(-90 50 250)'>Stromverbrauch (Watt)</text><line x1='80' y1='400' x2='650' y2='400' stroke='#22293a' stroke-width='2'/><line x1='80' y1='50' x2='80' y2='400' stroke='#22293a' stroke-width='2'/><rect class='barlow' x='120' y='280' width='80' height='120'/><text class='label' x='160' y='410'>Monitor A</text><text class='valuelabel' x='160' y='275'>20 W</text><rect class='barmed' x='240' y='232' width='80' height='168'/><text class='label' x='280' y='410'>Monitor B</text><text class='valuelabel' x='280' y='227'>28 W</text><rect class='barhigh' x='360' y='190' width='80' height='210'/><text class='label' x='400' y='410'>Monitor C</text><text class='valuelabel' x='400' y='185'>35 W</text><rect class='barmed' x='480' y='268' width='80' height='132'/><text class='label' x='520' y='410'>Monitor D</text><text class='valuelabel' x='520' y='263'>22 W</text><text class='labelx' x='350' y='468'>(Die richtige Antwort ist zu berechnen: Energiekosten = W × 8 h × 250 Tage × 0,30 €/kWh ÷ 1000)</text></svg>",
     "optionen": [
@@ -5723,7 +5723,7 @@
     "typ": "dropdown",
     "schwierigkeit": 2,
     "rechner": true,
-    "frage": "Die Rietberg Möbelwerkstatt GmbH kauft einen Server für 10.000 € auf Kredit. Der Kredit läuft 2 Jahre zu 5 % Zinsen pro Jahr und wird am Ende in einer Summe zurückgezahlt. Die Finanzierungskosten betragen ___ €, der Server kostet damit insgesamt ___ €.",
+    "frage": "Die Rietberg Möbelwerkstatt GmbH kauft einen Server für 10.000 € auf Kredit. Der Kredit läuft 2 Jahre zu 5 % Zinsen pro Jahr und wird am Ende in einer Summe zurückgezahlt; die Zinsen werden jährlich gezahlt. Die Finanzierungskosten betragen ___ €, der Server kostet damit insgesamt ___ €.",
     "luecken": [
       {
         "optionen": [
@@ -5801,7 +5801,7 @@
     "typ": "freitext",
     "schwierigkeit": 3,
     "rechner": true,
-    "frage": "Die Harsewinkel Landtechnik GmbH braucht einen Server für 3 Jahre und vergleicht zwei Angebote. Kauf auf Kredit: Kaufpreis 12.500 €, Kredit über die volle Summe zu 4 % Zinsen pro Jahr, am Ende der 3 Jahre in einer Summe zurückgezahlt; Betriebskosten 1.000 € pro Jahr; Restwert nach 3 Jahren 20 % des Kaufpreises. Leasing: 420 € pro Monat, Betriebskosten in der Rate enthalten. Berechnen Sie die Gesamtkosten beider Varianten über 3 Jahre und empfehlen Sie eine.",
+    "frage": "Die Harsewinkel Landtechnik GmbH braucht einen Server für 3 Jahre und vergleicht zwei Angebote. Kauf auf Kredit: Kaufpreis 12.500 €, Kredit über die volle Summe zu 4 % Zinsen pro Jahr, am Ende der 3 Jahre in einer Summe zurückgezahlt, die Zinsen werden jährlich gezahlt; Betriebskosten 1.000 € pro Jahr; Restwert nach 3 Jahren 20 % des Kaufpreises. Leasing: 420 € pro Monat, Betriebskosten in der Rate enthalten. Berechnen Sie die Gesamtkosten beider Varianten über 3 Jahre und empfehlen Sie eine.",
     "musterloesung": "Kauf auf Kredit: Finanzierungskosten (Zinsen) 12.500 € × 4 % × 3 Jahre = 1.500 €. Betriebskosten 1.000 € × 3 = 3.000 €. Restwert 20 % von 12.500 € = 2.500 €. Gesamtkosten: 12.500 + 1.500 + 3.000 − 2.500 = 14.500 €. Leasing: 420 € × 36 Monate = 15.120 €. Empfehlung: Der Kauf auf Kredit ist um 620 € günstiger. Für Leasing spräche, dass die Wartung in der Rate steckt und das Gerät nach der Laufzeit einfach getauscht werden kann.",
     "erklaerungKurz": "Kreditkauf 14.500 € gegen Leasing 15.120 € – der Kredit ist um 620 € günstiger, weil der Restwert die Zinsen mehr als ausgleicht.",
     "erklaerungLang": "Der Vergleich gelingt nur, wenn bei beiden Varianten dieselben Posten stehen.\n• Zinsen: 12.500 € × 4 % = 500 € je Jahr, über 3 Jahre 1.500 € Finanzierungskosten.\n• Restwert: Der gekaufte Server ist nach 3 Jahren noch 2.500 € wert und mindert die Kosten.\n• Leasing: 420 € × 36 = 15.120 €, Betrieb inklusive, aber ohne Restwert.\nMerke: Zinsen dazu, Restwert ab – erst dann vergleichen.",
@@ -7170,7 +7170,7 @@
     "typ": "bild",
     "unterTyp": "dropdown",
     "schwierigkeit": 3,
-    "frage": "Die Speicherpyramide zeigt die Hierarchie von CPU-Speichern. Ordne die Speichertypen nach ihrer Größe und Geschwindigkeit: ___ ist am schnellsten aber kleinsten, ___ ist größer und langsamer, und ___ ist der größte und langsamste.",
+    "frage": "Die Speicherpyramide zeigt die Hierarchie der Speicher eines Computers. Ordne die Speichertypen nach ihrer Größe und Geschwindigkeit: ___ ist am schnellsten aber kleinsten, ___ ist größer und langsamer, und ___ ist der größte und langsamste.",
     "svg": "<svg viewBox='0 0 460 260' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='12'><style>.t{text-anchor:middle;fill:#1b1f27;font-weight:bold;font-size:15}.r{text-anchor:start;fill:#4a5262;font-size:11.5}</style><text x='170' y='22' class='t'>Speicherpyramide</text><polygon points='170,40 210,100 130,100' fill='#F28B82' stroke='#2A2F39' stroke-width='1.5'/><polygon points='130,102 210,102 240,162 100,162' fill='#FDD663' stroke='#2A2F39' stroke-width='1.5'/><polygon points='100,164 240,164 275,230 65,230' fill='#81C995' stroke='#2A2F39' stroke-width='1.5'/><text x='170' y='78' class='t'>1</text><text x='170' y='140' class='t'>2</text><text x='170' y='205' class='t'>3</text><line x1='214' y1='72' x2='288' y2='72' stroke='#9aa1ad'/><line x1='244' y1='134' x2='288' y2='134' stroke='#9aa1ad'/><line x1='279' y1='200' x2='288' y2='200' stroke='#9aa1ad'/><text x='294' y='68' class='r'>am schnellsten</text><text x='294' y='82' class='r'>am kleinsten (KB/MB)</text><text x='294' y='130' class='r'>mittelschnell</text><text x='294' y='144' class='r'>mittelgroß (GB)</text><text x='294' y='196' class='r'>am langsamsten</text><text x='294' y='210' class='r'>am größten (TB)</text></svg>",
     "luecken": [
       {
@@ -7203,7 +7203,7 @@
     ],
     "erklaerungKurz": "L1/L2 Cache ist am schnellsten (ns-Zugriff) aber kleinsten, RAM ist größer und langsamer (Zugriff in rund 10 bis 100 ns), Festplatte ist am größten aber langsamsten (HDD: ms-Zugriff).",
     "erklaerungLang": "Die Speicherpyramide zeigt den Trade-off zwischen Tempo und Größe.\n• L1-Cache (< 1 MB): im Chip integriert, blitzschnell.\n• RAM (4-64 GB): größer, aber langsamer.\n• Festplatte/SSD (1 TB+): am größten, aber viel langsamer.\nMerke: Ein gutes System nutzt den Speicher hierarchisch – häufig Gebrauchtes bleibt schnell erreichbar.",
-    "verweis": "Modul 03, Abschnitt 3.1 – CPU und Speicherhierarchie",
+    "verweis": "Modul 03, Abschnitt 3.3 – Kenngrößen und Leistungsdaten",
     "wissenspunkt": {
       "id": "M03-pc-komponenten",
       "naehe": "kern"
@@ -7756,7 +7756,7 @@
     "frage": "Erklären Sie, warum ein Unternehmen für einen Webserver (hoher Durchsatz, Massendaten, tausende Prozesse) eher zu VMs (Virtual Machines) statt zu Containern greifen könnte. Nennen Sie mindestens zwei Gründe und erläutern Sie kurz.",
     "musterloesung": "VMs werden bevorzugt, wenn: (1) Isolation erforderlich ist – jede VM hat eigenes OS und Kernel, höchster Schutz vor Cross-Container-Angriffen. (2) Kompatibilität: Der Webserver benötigt spezifische OS-Komponenten, Treiber oder ältere Software, die nicht in Container-Images passt. (3) Ressourcenzuteilung: Einer VM lassen sich CPU-Kerne und Arbeitsspeicher fest zuweisen; Container teilen sich die Ressourcen des Hosts und beeinflussen sich dadurch gegenseitig stärker. (4) Altsysteme: Älterer Webserver-Code läuft nur unter Windows Server 2008 oder einem bestimmten Linux-Kernel. Container sind leichter, aber VMs bieten Stabilität für kritische Workloads.",
     "erklaerungKurz": "VMs: vollständige OS-Isolation, höhere Sicherheit, Legacy-Kompatibilität. Container: leichter, schneller, aber geringere Isolation.",
-    "erklaerungLang": "VMs und Container sind beide Virtualisierung, unterscheiden sich aber grundlegend.\n• VM: emuliert ein komplettes Betriebssystem mit eigenem Kernel → volle Isolation (eine kompromittierte VM betrifft andere nicht), aber mehr Speicher und Minuten Startzeit.\n• Container (z. B. Docker): teilen den Host-Kernel → leicht (~100 MB) und schnell (~Sekunden).\n• Container passen zu vielen leichten Services (Microservices, Cloud-native); VMs zu kritischen/Legacy-Workloads mit strenger Isolation.\nMerke: VM = eigenes OS, Container = geteilter Kernel.",
+    "erklaerungLang": "VMs und Container sind beide Virtualisierung, unterscheiden sich aber grundlegend.\n• VM: bildet virtuelle Hardware nach, auf der ein komplettes Betriebssystem mit eigenem Kernel läuft → volle Isolation (eine kompromittierte VM betrifft andere nicht), aber mehr Speicher und Minuten Startzeit.\n• Container (z. B. Docker): teilen den Host-Kernel → leicht (~100 MB) und schnell (~Sekunden).\n• Container passen zu vielen leichten Services (Microservices, Cloud-native); VMs zu kritischen/Legacy-Workloads mit strenger Isolation.\nMerke: VM = eigenes OS, Container = geteilter Kernel.",
     "verweis": "Modul 03, Abschnitt 3.1 – Virtualisierung: VM vs Container, Isolation, Performance",
     "schluesselbegriffe": {
       "pflicht": [
@@ -7872,7 +7872,7 @@
     "frage": "Ein Unternehmen speichert vertrauliche Projektdaten auf eine externe Festplatte. Die Anforderungen sind: (1) Dateirechte/Zugriffskontrolle (Verschlüsselung möglich), (2) Sicherheit vor Datenverlust durch plötzlichen Stromausfall (Journaling), (3) Kompatibilität mit Windows- und Mac-Computern, (4) Unterstützung für Dateien > 4 GB. Welches Dateisystem erfüllt die meisten Anforderungen UND ist praktisch?",
     "optionen": [
       "FAT32 – universell lesbar, aber ohne Zugriffsrechte und mit Dateien nur bis 4 GB.",
-      "NTFS – Rechte, Journaling, Dateien > 4 GB, aber auf Mac nur read-only, Schreib-Kompatibilität muss unterstützt werden.",
+      "NTFS – Rechte, Journaling, Dateien > 4 GB; auf dem Mac ohne Zusatzsoftware aber leider nur lesbar und nicht beschreibbar.",
       "exFAT – keine Rechteverwaltung, aber Dateien über 4 GB und universelle Kompatibilität, dafür ohne Journaling weniger robust als NTFS.",
       "APFS – beste Sicherheit und Journaling, aber ausschließlich unter macOS und iOS nutzbar."
     ],
@@ -8180,7 +8180,7 @@
     "gebiet": "A2",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Welche Aussage zum Wi-Fi-Standard entspricht der aktuellen IEEE-802.11-Nomenklatur (Wi-Fi 1 bis Wi-Fi 6)?",
+    "frage": "Welche Aussage zum Wi-Fi-Standard ordnet die Generationsnamen der Wi-Fi Alliance (Wi-Fi 4 bis Wi-Fi 6) richtig den IEEE-802.11-Standards zu?",
     "optionen": [
       "Wi-Fi 4 = 802.11n; Wi-Fi 5 = 802.11ac; Wi-Fi 6 = 802.11ax",
       "Wi-Fi 4 = 802.11g; Wi-Fi 5 = 802.11ac; Wi-Fi 6 = 802.11n",

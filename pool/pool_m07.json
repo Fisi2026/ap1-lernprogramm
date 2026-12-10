@@ -184,7 +184,7 @@
       "",
       "Das Abnahmeprotokoll hat rechtliche Wirkung: Die Gefahr geht über, die Verjährungsfrist für Mängelansprüche beginnt und die Rechnung wird fällig.",
       "Die Verjährungsfrist für Mängelansprüche (z. B. 2 Jahre) beginnt unmittelbar mit Abnahme, nicht nach 6 Monaten.",
-      "Die Abnahme nach § 640 BGB gehört zum Werkvertrag – die genannten Wirkungen treten aber gerade dort ein und nicht erst mit der Zahlung."
+      "Die Wirkungen der Abnahme (§ 640 BGB) treten mit der Abnahme selbst ein, nicht erst mit der Zahlung der Schlussrechnung."
     ],
     "erklaerungKurz": "Mit Unterzeichnung des Abnahmeprotokolls gehen Gefahren vom Auftragnehmer auf Auftraggeber über. Die Verjährungsfrist für Mängelansprüche beginnt zu laufen. Die Rechnung wird fällig.",
     "erklaerungLang": "Mit der Unterschrift unter das Abnahmeprotokoll treten drei Rechtsfolgen ein.\n• Gefahrenübergang: Fällt danach ein Server aus, trägt der Auftraggeber das Risiko, nicht der Auftragnehmer.\n• Die Verjährungsfrist für Mängelansprüche beginnt – z. B. 2 Jahre bei Werkverträgen – und läuft ab.\n• Der Zahlungsanspruch wird fällig; der Auftraggeber kann die Zahlung nicht mehr verweigern.\nMerke: Das Abnahmeprotokoll ist ein bindendes Rechtsdokument und im Streitfall auch Beweis.",
@@ -259,7 +259,9 @@
         [
           "Vereinbarung",
           "Abkommen",
-          "vereinbart"
+          "vereinbart",
+          "Servicevertrag",
+          "Vertrag zwischen"
         ],
         [
           "messbare Kennzahlen",
@@ -370,7 +372,7 @@
     "typ": "freitext",
     "schwierigkeit": 3,
     "rechner": true,
-    "frage": "Ein IT-Unternehmen bietet Projektleistungen für 3.600 EUR an (40 Stunden à 90 EUR/h). Tatsächlich fallen 48 Stunden à 90 EUR/h an. Berechnen Sie die Nachkalkulation in Prozent und bewerten Sie die Wirtschaftlichkeit.",
+    "frage": "Ein IT-Unternehmen bietet Projektleistungen für 3.600 EUR an (40 Stunden à 90 EUR/h). Tatsächlich fallen 48 Stunden à 90 EUR/h an. Berechnen Sie den Kostenerreichungsgrad der Nachkalkulation in Prozent und bewerten Sie die Wirtschaftlichkeit.",
     "musterloesung": "Angebot: 40 h × 90 EUR/h = 3.600 EUR. Ist-Kosten: 48 h × 90 EUR/h = 4.320 EUR. Nachkalkulation: (4.320 EUR / 3.600 EUR) × 100 % = 120 %. Das Projekt hat 20 % über Plan gekostet. Die Wirtschaftlichkeit ist schlecht – das Unternehmen hat 720 EUR Mehrkosten zu tragen (oder muss dies dem Kunden nachberechnen, wenn ein Change-Request möglich ist). Ursachen sollten analysiert werden: Waren die Anforderungen unklar? War die Personalausstattung ineffizient? Für zukünftige Projekte sollte ein Puffer oder bessere Schätzung eingebaut werden.",
     "erklaerungKurz": "Die Nachkalkulation zeigt, dass das Projekt um 20 % über den geplanten Kosten liegt. Dies deutet auf Schätzungsfehler oder ineffiziente Ausführung hin.",
     "erklaerungLang": "Die Nachkalkulation vergleicht das Angebot (Soll) mit den tatsächlich entstandenen Kosten (Ist).\n• Sie ist ein zentrales Controlling-Instrument.\n• Ein Wert über 100 % bedeutet Mehrkosten gegenüber der Kalkulation – der Gewinn sinkt. Ein Verlust liegt erst vor, wenn die Ist-Kosten den Angebots- bzw. Festpreis übersteigen.\n• Bei 120 % sind 20 % der geplanten Kosten zusätzlich aufgelaufen.\n• Über längere Zeit führt das zu Gewinnerosion.\n• Die Ursachen müssen ermittelt werden: schlechte Schätzung, unklarer Kundenbedarf, technische Probleme.\nMerke: Die Erkenntnisse fließen in zukünftige Kalkulationen ein – Puffer erhöhen, Standards überprüfen.",
@@ -411,7 +413,7 @@
     "gebiet": "A4",
     "typ": "freitext",
     "schwierigkeit": 3,
-    "frage": "Beschreiben Sie, wie Sie mit einem Mitarbeiter umgehen würden, der eine geplante Windows-11-Migration ablehnt, da er Windows 7 seit 15 Jahren nutzt und sich überfordert fühlt. Welcher Personentyp ist dies und welche Maßnahmen leiten Sie ein?",
+    "frage": "Beschreiben Sie, wie Sie mit einem Mitarbeiter umgehen würden, der eine geplante Windows-11-Migration ablehnt, da er seit vielen Jahren mit Windows 10 arbeitet und sich überfordert fühlt. Welcher Personentyp ist dies und welche Maßnahmen leiten Sie ein?",
     "musterloesung": "Dies ist ein Skeptiker oder Bremser – jemand, der Bedenken hat (Angst vor Kompetenzverlust, Gewohnheit). Maßnahmen: (1) Offenes Gespräch führen – Ängste anerkennen, nicht belächeln; (2) Schulung anbieten – Blended Learning (Workshop + E-Learning-Videos); (3) Mentoring – Ein Power-User oder erfahrener Kollege betreut ihn; (4) Erfolgsgeschichten zeigen – Testimonials anderer Abteilungen, dass Windows 11 produktiver macht; (5) Kleine Schritte – Pilot-Phase, freiwilliger Start. Ziel: Vertrauensaufbau, Kompetenzentwicklung und positive Einstellung zur Veränderung.",
     "erklaerungKurz": "Widerstand gegen Veränderungen ist normal. Die Strategie: Ängste ernst nehmen, Schulung und Mentoring, Erfolgserlebnisse aufzeigen.",
     "erklaerungLang": "Widerstand bei IT-Migrationen begegnet man mit Empathie, Schulung und Zeit – nicht mit Druck (IT = Informationstechnik).\n• Mitarbeiter-Widerstand entsteht oft durch Angst vor Kompetenzverlust oder durch Gewohnheit.\n• Keine Bestrafung, kein Druck, sondern Verständnis.\n• Gezielt schulen: Workshop vor Ort, E-Learning-Videos zum Selbstlernen, FAQ-Hotline (FAQ = Frequently Asked Questions, häufig gestellte Fragen).\n• Mentoring durch Power-User oder eine Kollegin.\n• Kleine Erfolge feiern, z. B. die erste E-Mail in Windows 11.\n• Zeitpuffer geben – nicht alles auf einmal, sondern wellenweise ausrollen.\n• Multiplikatoren, also geschulte Kolleginnen und Kollegen, sind wertvoll als lokale Ansprechpartner.\nMerke: Transparente Kommunikation über Ziele und Zeitplan reduziert Unsicherheit.",
@@ -1897,7 +1899,7 @@
     "schwierigkeit": 4,
     "frage": "Kreuze an, welche Merkmale auf die jeweilige Vertragsart zutreffen.",
     "zeilen": [
-      "Geschuldet ist ein Erfolg, nicht nur das Bemühen",
+      "Geschuldet ist ein Erfolg (z. B. die mangelfreie Sache), nicht nur das Bemühen",
       "Eine Abnahme des Ergebnisses ist vorgesehen",
       "Die Vergütung wird erst mit der Abnahme fällig",
       "Der Auftragnehmer schuldet nur das sorgfältige Tätigwerden",

@@ -38,6 +38,19 @@ function zeichne(Komp: (p: never) => unknown, frage: Record<string, unknown>, an
   return { meldungen, ...r };
 }
 
+/** Wie `zeichne`, aber mit einem Mischer, der die Ursprungs-Reihenfolge laesst (oder `umgedreht`) – fuer Faelle,
+    die „Aussage 1“ als erste Aussage der Frage lesen (Zugprobe P1-02: mtf ist seit 10.12.2026 gemischt). */
+function zeichneFest(Komp: (p: never) => unknown, frage: Record<string, unknown>, antwort?: unknown, gesperrt = false,
+                     umgedreht = false) {
+  const meldungen: unknown[] = [];
+  const schluessel: string[] = [];
+  const mischer = { reihenfolge: (k: string, n: number) => {
+    schluessel.push(k); const r = [...Array(n).keys()]; return umgedreht ? r.reverse() : r; } };
+  const props = { frage: bau(frage), antwort, gesperrt, aufAntwort: (a: unknown) => meldungen.push(a) };
+  const r = render(createElement(MischKontext.Provider, { value: mischer }, createElement(Komp as never, props as never)));
+  return { meldungen, schluessel, ...r };
+}
+
 /* ------------------------------------------------------------------ vertrag */
 describe("hatGeantwortet", () => {
   it("undefined und null sind keine Antwort", () => {
@@ -217,29 +230,29 @@ describe("Fehlersuche", () => {
 describe("Mtf", () => {
   const F = { id: "T-MTF", aussagen: [{ text: "Erste", wahr: true }, { text: "Zweite", wahr: false }] };
   it("meldet ein Feld aus Wahrheitswerten, der Rest bleibt offen (null)", async () => {
-    const { meldungen } = zeichne(Mtf as never, F);
+    const { meldungen } = zeichneFest(Mtf as never, F);
     expect(screen.getByText("Wahr oder falsch? Nur alles richtig zählt.")).toBeTruthy();
     await userEvent.click(screen.getByRole("radio", { name: "Aussage 2: falsch" }));
     expect(meldungen).toEqual([[null, false]]);
   });
   it("behaelt die andere Aussage und stellt den Zustand dar", async () => {
-    const { meldungen } = zeichne(Mtf as never, F, [true, null]);
+    const { meldungen } = zeichneFest(Mtf as never, F, [true, null]);
     expect(screen.getByRole("radio", { name: "Aussage 1: wahr" }).getAttribute("aria-checked")).toBe("true");
     expect(screen.getByRole("radio", { name: "Aussage 1: falsch" }).getAttribute("aria-checked")).toBe("false");
     await userEvent.click(screen.getByRole("radio", { name: "Aussage 2: wahr" }));
     expect(meldungen).toEqual([[true, true]]);
   });
   it("ein zweiter Klick auf die gewaehlte Seite aendert nichts (keine Meldung)", async () => {
-    const { meldungen } = zeichne(Mtf as never, F, [true, false]);
+    const { meldungen } = zeichneFest(Mtf as never, F, [true, false]);
     await userEvent.click(screen.getByRole("radio", { name: "Aussage 1: wahr" }));
     expect(meldungen).toEqual([]);
   });
   it("false als gewaehlter Wert bleibt false (nicht offen)", () => {
-    zeichne(Mtf as never, F, [false, false]);
+    zeichneFest(Mtf as never, F, [false, false]);
     expect(screen.getByRole("radio", { name: "Aussage 1: falsch" }).getAttribute("aria-checked")).toBe("true");
   });
   it("nach dem Pruefen: je Aussage 'richtig: wahr|falsch' und Urteil richtig/falsch", () => {
-    const { container } = zeichne(Mtf as never, F, [false, false], true);
+    const { container } = zeichneFest(Mtf as never, F, [false, false], true);
     expect(screen.getByText("richtig: wahr")).toBeTruthy();
     expect(screen.getByText("richtig: falsch")).toBeTruthy();
     const urteile = [...container.querySelectorAll("[data-urteil]")].map((e) => e.getAttribute("data-urteil"));
@@ -247,13 +260,26 @@ describe("Mtf", () => {
     for (const r of screen.getAllByRole("radio")) expect(r.hasAttribute("disabled")).toBe(true);
   });
   it("vor dem Pruefen weder Urteil noch Loesungswort", () => {
-    const { container } = zeichne(Mtf as never, F, [true, false]);
+    const { container } = zeichneFest(Mtf as never, F, [true, false]);
     expect(container.querySelector("[data-urteil]")).toBeNull();
     expect(screen.queryByText(/richtig:/)).toBeNull();
   });
   it("eine Aussage ohne wahr-Angabe zeigt kein Loesungswort", () => {
-    zeichne(Mtf as never, { id: "x", aussagen: [{ text: "Offen" }] }, [true], true);
+    zeichneFest(Mtf as never, { id: "x", aussagen: [{ text: "Offen" }] }, [true], true);
     expect(screen.queryByText(/richtig:/)).toBeNull();
+  });
+  /* Zugprobe P1-02 (10.12.2026): die angezeigte Reihenfolge haengt am Mischer, die Antwort bleibt in Ursprungs-Reihenfolge. */
+  it("angezeigte Reihenfolge haengt am Mischer; „Aussage 1“ ist die erste ANGEZEIGTE, gemeldet wird am Ursprungs-Index", async () => {
+    const { meldungen, schluessel } = zeichneFest(Mtf as never, F, undefined, false, true);
+    expect(schluessel).toContain("T-MTF:aussagen");
+    expect(screen.getAllByText(/^(Erste|Zweite)$/).map((e) => e.textContent)).toEqual(["Zweite", "Erste"]);
+    await userEvent.click(screen.getByRole("radio", { name: "Aussage 1: falsch" }));   // angezeigt zuerst = „Zweite“
+    expect(meldungen).toEqual([[null, false]]);
+  });
+  it("nach dem Pruefen steht das Urteil an der richtigen (gemischten) Zeile", () => {
+    const { container } = zeichneFest(Mtf as never, F, [true, true], true, true);
+    const urteile = [...container.querySelectorAll("[data-urteil]")].map((e) => [/^(Erste|Zweite)/.exec(e.textContent ?? "")?.[1], e.getAttribute("data-urteil")]);
+    expect(urteile).toEqual([["Zweite", "falsch"], ["Erste", "richtig"]]);
   });
 });
 
@@ -632,7 +658,7 @@ describe("Urteilsfarben (neben dem Wort)", () => {
   });
   it("Mtf: nur die falsch beantwortete Aussage hat roten Rand; Loesungswort richtig/falsch gefaerbt", () => {
     const F = { id: "T-MTF", aussagen: [{ text: "Erste", wahr: true }, { text: "Zweite", wahr: false }] };
-    const { container } = zeichne(Mtf as never, F, [false, false], true);
+    const { container } = zeichneFest(Mtf as never, F, [false, false], true);
     const zeilen = [...container.querySelectorAll("[data-urteil]")] as HTMLElement[];
     expect(hat(zeilen[0], "border-destructive")).toBe(true);
     expect(hat(zeilen[1], "border-destructive")).toBe(false);
