@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.14.30
+
+- Viele Fragen korrigiert: falsche Erklärungen, Tippfehler und Verweise im Pool berichtigt, unklare Formulierungen verbessert.
+- Zahleneingaben werden strenger und zugleich fairer bewertet: „1,024“ gilt nicht mehr als 1.024 und „35“ nicht mehr als 35.000; „577.5“, „577,5“ und „577,50“ zählen gleich. Eine falsche Einheit ist falsch.
+- Bilder in 33 Fragen sind besser lesbar (größere Schrift).
+- Fehler-Deck: Eine Karte verlässt das Deck nach neuen Regeln (richtig mit Abstand, Nachprüfung nach 7 Tagen); eine Zeile an der Karte sagt, warum sie wiederholt wird.
+- Zuordnungs- und Richtig/Falsch-Tabellen werden gemischt; das Ergebnis der Simulation ist als vorläufig gekennzeichnet, ihre Dauer richtet sich nach der Zahl der Aufgaben.
+- Besserer Kontrast, auch im dunklen Design.
+
 ## v2.14.29
 
 - Kurs-Verweise sind jetzt anklickbar: „siehe Kurs Modul 03 Abschnitt 3.1“ auf der Rückseite einer Karte öffnet den Abschnitt in einem Fenster; „Ganzes Modul lesen“ führt (nach Rückfrage) in den neuen Bereich „Kurs“.

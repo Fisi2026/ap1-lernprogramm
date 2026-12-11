@@ -35,6 +35,7 @@ Feste Projekt-Agenten in `.claude/agents/` (Modell und Werkzeuge stehen dort): `
 - Keine Aussage und keine Empfehlung ohne Messung (Befehl oder Datei nennen); Ungemessenes heißt „angenommen“.
 - Entscheidungen mit mehreren sinnvollen Wegen: erst fragen (AskUserQuestion), nie still ausweichen.
 - Der Arbeitsbaum ist die Wahrheit, nicht die Doku.
+- Lese-Schritte, die nicht voneinander abhängen (Read, Grep, `git log`, `wc`), in EINEM Schritt abschicken – jeder einzelne Schritt liest den ganzen Kontext neu.
 - Nach einer Änderung an der Live-Seite selbst im eingebauten Browser prüfen (`regeln/git.md`, 26.11.2026).
 - Am Ende einer Runde: `BUILD_LOG.md`-Eintrag mit Schlusszeile „Damit offen: …“.
 - Übergaben gehen IMMER (auch) ins Postfach `Fisi2026/ap1-postfach`: an gmail = Kommentar in PR 1, an web.de = PR 2
