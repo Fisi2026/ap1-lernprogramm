@@ -10,7 +10,11 @@
   },
   "_rang2_zweck": "RATSCHE (A130 Teil I, 09.12.2026, E096 F6): hoechster erlaubter Anteil in Prozent, bei dem die richtige mc-Antwort je Modul auf Laengenrang 2 liegt (1 = laengste). Istwert vom 09.12.2026, aufgerundet auf 0,1. DARF NUR SINKEN – Ziel ~25 %. Gelesen von tests/test_didaktik.js (Waechter 5b). Nicht anheben, um einen roten Lauf gruen zu bekommen.",
   "rang2_max_prozent": {
-    "M01": 63.3, "M02": 72.4, "M03": 59.5, "M04": 72.8, "M05": 75.0, "M06": 66.4, "M07": 57.8, "M08": 85.8
+    "M01": 63.3, "M02": 72.4, "M03": 59.5, "M04": 72.8, "M05": 75.0, "M06": 66.4, "M07": 57.8
+  },
+  "_rang_fenster_zweck": "RANG-FENSTER (A132, 11.12.2026, E096 F6): Module nach der MC-Inhaltsrunde. Je Modul liegt jeder Laengenrang 1-4 der richtigen mc-Antwort zwischen min_prozent und max_prozent; ist sie die laengste, hoechstens max_faktor x so lang wie der laengste Distraktor. Fuer diese Module gelten weder die 3-%-Schwelle 'richtige = laengste' noch rang2_max_prozent. Ein fertiges Modul wandert hier hinein und aus rang2_max_prozent heraus. Gelesen von tests/test_didaktik.js und tools/pool_query.js.",
+  "rang_fenster": {
+    "min_prozent": 10, "max_prozent": 40, "module": ["M08"]
   },
   "ausnahmen": {
     "M02-301": "2026-07-28 · Rechenterme. Der lange Distraktor ist lang, WEIL er den falschen Rechenweg ausschreibt ('5.000 - (5.000 x 0,12) - (5.000 x 0,025) + 150'). Kuerzen wuerde den Fehler verstecken, den die Option zeigen soll. Gleiche Klasse wie M01-117.",

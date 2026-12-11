@@ -471,7 +471,36 @@ function verraeterischeZonen(f) {
    RATSCHE: RANG2_MAX_PROZENT (laengen_ausnahmen.json, Schluessel „rang2_max_prozent") steht je Modul auf dem Istwert
    vom 09.12.2026 (aufgerundet auf 0,1) und darf nur SINKEN – die Inhaltsrunde senkt ihn Modul fuer Modul Richtung 25.
    Grundmenge wie Waechter 1 (mc, laengste Option >= MIN_OPTIONSLAENGE, mindestens 2 Optionen).
-   ⚠️ Rang 1 bleibt Sache von Waechter 1 (Tell, Schwelle 3 %): Das Ziel „je ~25 %" gilt fuer Rang 2/3/4, nicht fuer Rang 1. */
+   FENSTER (A132, 11.12.2026, E096 F6): Ein ueberarbeitetes Modul steht in laengen_ausnahmen.json "rang_fenster".module.
+   Dort muss JEDER Rang 1–4 zwischen min_prozent und max_prozent liegen (Ziel 25 %) – Ober- UND Untergrenze, damit kein
+   Gegenmuster entsteht. Ist die richtige die laengste (Rang 1, Gleichstand zaehlt), ist sie hoechstens MAX_FAKTOR x so
+   lang wie der laengste Distraktor (Spiegelbild von Waechter 5). Die poolweite 3-%-Schwelle (Waechter 1) und die
+   Rang-2-Ratsche gelten nur noch fuer die Module AUSSERHALB des Fensters. Ein fertiges Modul wandert ins Fenster und
+   nicht zurueck. */
+const FENSTER = KONF.rang_fenster;
+const imFenster = function (f) { return FENSTER.module.indexOf(f.modul) >= 0; };
+function fensterVerstoss(pool, fenster, ausnahmen, faktor) {
+  const out = [], verteilung = rangVerteilung(pool);
+  fenster.module.forEach(function (m) {
+    const e = verteilung[m];
+    if (!e) { out.push(m + " hat keine messbare mc-Frage"); return; }
+    e.r.forEach(function (anzahl, k) {
+      const pr = 100 * anzahl / e.n;
+      if (pr < fenster.min_prozent || pr > fenster.max_prozent)
+        out.push(m + " Rang " + (k + 1) + " " + pr.toFixed(1) + " % ausserhalb " + fenster.min_prozent + "–" + fenster.max_prozent + " %");
+    });
+  });
+  pool.forEach(function (f) {
+    if (f.typ !== "mc" || fenster.module.indexOf(f.modul) < 0 || (ausnahmen && ausnahmen[f.id])) return;
+    const opt = f.optionen, i = f.loesungIndex;
+    if (!Array.isArray(opt) || opt.length < 2 || typeof i !== "number" || !opt[i]) return;
+    const len = opt.map(function (o) { return String(o).length; });
+    if (Math.max.apply(null, len) < MIN_OPTIONSLAENGE) return;
+    const andere = Math.max.apply(null, len.filter(function (_, j) { return j !== i; }));
+    if (len[i] > andere * faktor) out.push(f.id + " richtige " + (len[i] / andere).toFixed(2) + "x laenger als jeder Distraktor");
+  });
+  return out;
+}
 function rangVerteilung(pool) {
   const mod = {};
   pool.forEach(function (f) {
@@ -488,9 +517,10 @@ function rangVerteilung(pool) {
   });
   return mod;
 }
-function rang2Verstoss(verteilung, maxProzent) {
+function rang2Verstoss(verteilung, maxProzent, fertig) {
   const out = [];
   Object.keys(verteilung).forEach(function (m) {
+    if (fertig && fertig.indexOf(m) >= 0) return;
     const e = verteilung[m], pr = e.n ? 100 * e.r[1] / e.n : 0;
     if (!(m in maxProzent) || pr > maxProzent[m]) out.push(m + " " + pr.toFixed(1) + " % > " + (maxProzent[m] === undefined ? "FEHLT" : maxProzent[m]));
   });
@@ -617,16 +647,17 @@ function svgKleinsteSchrift(svg) {
   const vb = /viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)/.exec(svg);
   if (!vb) return null;
   const regeln = [];
-  (svg.match(/<style[^>]*>[\s\S]*?<\/style>/g) || []).forEach(function (block) {
-    block.replace(/<\/?style[^>]*>/g, "").replace(/([^{}]+)\{([^}]*)\}/g, function (_, sel, css) {
-      const fs = cssSchrift(css);
-      if (fs !== null) sel.split(",").forEach(function (s) { regeln.push({ sel: s.trim().split(/\s+/).pop(), fs: fs }); });
-      return "";
+  Array.from(svg.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)).forEach(function (block) {
+    Array.from(block[1].matchAll(/([^{}]+)\{([^}]*)\}/g)).forEach(function (regel) {
+      const fs = cssSchrift(regel[2]);
+      if (fs !== null) regel[1].split(",").forEach(function (s) { regeln.push({ sel: s.trim().split(/\s+/).pop(), fs: fs }); });
     });
   });
   const stapel = [{ fs: 16, zeigt: false }];
   let min = null;
-  const teile = svg.replace(/<style[^>]*>[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, "").match(/<[^>]+>|[^<]+/g) || [];
+  /* Gruppe 1 = ganzer style-Block oder Kommentar: wird uebersprungen, nicht gemessen. */
+  const teile = Array.from(svg.matchAll(/(<style[^>]*>[\s\S]*?<\/style>|<!--[\s\S]*?-->)|<[^>]+>|[^<]+/g))
+    .filter(function (m) { return !m[1]; }).map(function (m) { return m[0]; });
   teile.forEach(function (t) {
     const oben = stapel[stapel.length - 1];
     if (t[0] !== "<") { if (oben.zeigt && t.trim() && (min === null || oben.fs < min)) min = oben.fs; return; }
@@ -706,11 +737,11 @@ function zugprobeRatschen() {
   H.t("Lexikon ist geladen (" + ABK.length + " Eintraege)", ABK.length > 100);
 
   /* ---------- 1) Waechter „laengste Antwort ist die richtige" ---------- */
-  const L = laengsteQuote(BESTAND);
-  console.log("[didaktik] laengste=richtig: " + L.treffer + "/" + L.gesamt +
+  const L = laengsteQuote(BESTAND.filter(function (f) { return !imFenster(f); }));
+  console.log("[didaktik] laengste=richtig (ohne " + FENSTER.module.join(", ") + "): " + L.treffer + "/" + L.gesamt +
     " = " + L.quote.toFixed(1) + " % (Schwelle " + SCHWELLE_LAENGSTE + " %, Ziel " + ZIEL_LAENGSTE + " %)");
   H.t("mc-Grundmenge ist vorhanden (" + L.gesamt + " Fragen)", L.gesamt > 200);
-  H.t("Anteil „laengste Option = richtige Antwort\" ist " + L.quote.toFixed(1) +
+  H.t("Anteil „laengste Option = richtige Antwort\" ausserhalb des Rang-Fensters ist " + L.quote.toFixed(1) +
     " % und damit <= " + SCHWELLE_LAENGSTE + " %", L.quote <= SCHWELLE_LAENGSTE);
   H.t("Die Schwelle steht nicht unter dem Zielwert (Ratsche laeuft nach unten)",
     SCHWELLE_LAENGSTE >= ZIEL_LAENGSTE);
@@ -912,13 +943,13 @@ function zugprobeRatschen() {
     abkOhneLexikon([{ frage: "Der Wert A ist gesucht." }], ABK).treffer === 0);
 
 
-  /* ══════════════ 5b) RANG-FENSTER (Rang 2 je Modul, Ratsche) ══════════════ */
+  /* ══════════════ 5b) RANG-FENSTER (fertige Module) UND RANG-2-RATSCHE (uebrige) ══════════════ */
   const RV = rangVerteilung(BESTAND), RMAX = KONF.rang2_max_prozent || {};
   const rvTxt = Object.keys(RV).sort().map(function (m) {
     return m + " " + RV[m].r.join("/") + " (R2 " + (100 * RV[m].r[1] / RV[m].n).toFixed(1) + " %)"; }).join(" · ");
   console.log("[didaktik] Rang 1/2/3/4 je Modul: " + rvTxt);
-  const RVER = rang2Verstoss(RV, RMAX);
-  H.t("Rang-Fenster: Anteil Rang 2 je Modul unter seiner Ratsche" + (RVER.length ? "  [" + RVER.join("; ") + "]" : ""),
+  const RVER = rang2Verstoss(RV, RMAX, FENSTER.module);
+  H.t("Rang-2-Ratsche: Anteil je Modul ausserhalb des Fensters unter seiner Ratsche" + (RVER.length ? "  [" + RVER.join("; ") + "]" : ""),
     RVER.length === 0);
   /* GEGENPROBE: ein kuenstliches Modul mit dem Rang-2-Muster (Distraktor 5 % laenger) schlaegt an, ein ausgeglichenes nicht. */
   const rang2Muster = [], rangGleich = [];
@@ -936,6 +967,47 @@ function zugprobeRatschen() {
     rang2Verstoss(rangVerteilung(rangGleich), { MX: 40 }).length === 0);
   H.t("GEGENPROBE: Modul ohne Ratschen-Eintrag schlaegt an (kein stilles Umschalten)",
     rang2Verstoss(rangVerteilung(rang2Muster), {}).length === 1);
+
+  const FVER = fensterVerstoss(BESTAND, FENSTER, AUSN, MAX_FAKTOR);
+  H.t("Rang-Fenster " + FENSTER.module.join(", ") + ": jeder Rang " + FENSTER.min_prozent + "–" + FENSTER.max_prozent +
+    " %, Rang 1 hoechstens " + MAX_FAKTOR + "x" + (FVER.length ? "  [" + FVER.join("; ") + "]" : ""), FVER.length === 0);
+  H.t("Rang-Fenster ist nicht leer und enthaelt M08 (kein stilles Abschalten)",
+    FENSTER.module.indexOf("M08") >= 0 && FENSTER.min_prozent >= 10 && FENSTER.max_prozent <= 40);
+  /* GEGENPROBEN Fenster. Fixtures aus den Grenzwerten gerechnet; 20 Fragen = 5 %-Schritte. */
+  const fx = { module: ["MX"], min_prozent: FENSTER.min_prozent, max_prozent: FENSTER.max_prozent };
+  const mitRaengen = function (anzahlen) {
+    const out = [];
+    anzahlen.forEach(function (n, k) {
+      for (let j = 0; j < n; j++) {
+        const lens = [43, 41, 39, 37];   /* Index k = Rang k+1; alle Abstaende unter MAX_FAKTOR */
+        out.push({ typ: "mc", id: "F" + k + "-" + j, modul: "MX", loesungIndex: k,
+          optionen: lens.map(function (l) { return "x".repeat(l); }) });
+      }
+    });
+    return out;
+  };
+  const meldet = function (pool) { return fensterVerstoss(pool, fx, {}, MAX_FAKTOR); };
+  H.t("GEGENPROBE Fenster: 5/5/5/5 schweigt", meldet(mitRaengen([5, 5, 5, 5])).length === 0);
+  H.t("GEGENPROBE Fenster: genau auf beiden Grenzen (10/40/40/10 %) schweigt",
+    meldet(mitRaengen([2, 8, 8, 2])).length === 0);
+  const zuViel = meldet(mitRaengen([5, 9, 3, 3]));
+  H.t("GEGENPROBE Fenster: Rang 2 mit 45 % wird mit Modul und Rang gemeldet",
+    zuViel.length === 1 && zuViel[0].indexOf("MX Rang 2 45.0 %") === 0);
+  const zuWenig = meldet(mitRaengen([1, 7, 6, 6]));
+  H.t("GEGENPROBE Fenster: Rang 1 mit 5 % wird gemeldet (Untergrenze)",
+    zuWenig.length === 1 && zuWenig[0].indexOf("MX Rang 1 5.0 %") === 0);
+  H.t("GEGENPROBE Fenster: Modul ohne Frage wird gemeldet", meldet([]).length === 1);
+  const rang1Fall = function (richtig) {
+    return mitRaengen([5, 5, 5, 5]).concat([{ typ: "mc", id: "F-LANG", modul: "MX", loesungIndex: 0,
+      optionen: ["A".repeat(richtig), "B".repeat(40)] }]);
+  };
+  H.t("GEGENPROBE Fenster: richtige genau " + MAX_FAKTOR + "x des laengsten Distraktors schweigt",
+    meldet(rang1Fall(Math.floor(40 * MAX_FAKTOR))).length === 0);
+  const ueberLang = meldet(rang1Fall(Math.floor(40 * MAX_FAKTOR) + 1));
+  H.t("GEGENPROBE Fenster: ein Zeichen darueber wird mit ID gemeldet",
+    ueberLang.length === 1 && ueberLang[0].indexOf("F-LANG ") === 0);
+  H.t("GEGENPROBE: die Rang-2-Ratsche ueberspringt ein Fenster-Modul",
+    rang2Verstoss(rangVerteilung(rang2Muster), {}, ["MX"]).length === 0);
 
   /* ══════════════ 5) UEBERLANGE DISTRAKTOREN (Gegenrichtung von Waechter 1) ══════════════ */
   const U = ueberlangeDistraktoren(BESTAND, AUSN, MAX_FAKTOR);
