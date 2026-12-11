@@ -175,7 +175,7 @@
     "frage": "Welche rechtliche Wirkung hat die Unterzeichnung eines Abnahmeprotokolls?",
     "optionen": [
       "Gefahrenübergang, Beginn der Verjährungsfrist für Mängelansprüche, Fälligkeit der Rechnung",
-      "Nur Dokumentation der Leistung; die Verjährungsfrist für Mängelansprüche bleibt davon unberührt",
+      "Nur Dokumentation der Leistung; die Verjährungsfrist für Mängelansprüche läuft nicht an",
       "Gefahrenübergang, aber die Gewährleistung beginnt erst sechs Monate nach der Abnahme",
       "Sie wirkt erst, wenn zusätzlich die Schlussrechnung vollständig beglichen ist"
     ],
@@ -687,7 +687,7 @@
       "Komplementäre Ziele – sie unterstützen sich gegenseitig",
       "Konkurrierende Ziele – sie behindern sich gegenseitig",
       "Neutrale Ziele – sie beeinflussen sich nicht",
-      "Abhängige Ziele – eines muss vor dem anderen erreicht sein"
+      "Abhängige Ziele – das eine setzt das andere voraus"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -720,7 +720,7 @@
     "frage": "Welcher dieser Vertragsbestandteile ist NICHT notwendig, um einen IT-Servicevertrag rechtssicher zu gestalten?",
     "optionen": [
       "Das vollständige Organigramm des Auftragnehmers mit allen Stellen",
-      "Leistungsbeschreibung, Qualitätsstandards und Abgrenzung des Umfangs",
+      "Leistungsbeschreibung, Qualitätsniveau und Abgrenzung des Umfangs",
       "Termine, Lieferfristen und Regelungen zum Verzug",
       "Entgelt, Zahlungsbedingungen und Fälligkeiten"
     ],
@@ -791,7 +791,7 @@
     "optionen": [
       "Ein weiterer Auftrag desselben Kunden, der sich aus einem bereits abgeschlossenen Auftrag ergibt",
       "Ein Auftrag, den ein Mitbewerber nicht ausführen konnte und deshalb weitergegeben hat",
-      "Die kostenlose Nachbesserung eines mangelhaft ausgeführten Auftrags im Rahmen der gesetzlichen Gewährleistung",
+      "Die kostenlose Nachbesserung eines mangelhaften Auftrags im Rahmen der Gewährleistung",
       "Ein Auftrag, der aus organisatorischen Gründen in das folgende Geschäftsjahr verschoben wurde"
     ],
     "loesungIndex": 0,
@@ -826,7 +826,7 @@
     "optionen": [
       "Die geplanten Werte des Auftrags und die tatsächlich angefallenen Werte nach dessen Abschluss",
       "Die Angebote zweier verschiedener Lieferanten für dieselbe öffentlich ausgeschriebene Leistung",
-      "Die Umsätze des laufenden Geschäftsjahres und die des unmittelbar vorangegangenen Jahres",
+      "Die Umsätze des laufenden Geschäftsjahres und die Umsätze des unmittelbar vorangegangenen Jahres",
       "Die Kosten der eigenen Leistung und die üblichen Marktpreise vergleichbarer Anbieter"
     ],
     "loesungIndex": 0,
@@ -981,7 +981,7 @@
     "frage": "Was ist der Zweck einer Einweisung nach der Übergabe eines IT-Systems?",
     "optionen": [
       "Die Anwender sollen das System selbstständig für ihre täglichen Aufgaben nutzen können",
-      "Der Auftragnehmer will die eigene technische Leistung ausführlich vor dem Kunden darstellen",
+      "Der Auftragnehmer will seine technische Leistung ausführlich beim Kunden vorstellen",
       "Die Abnahme des Systems soll damit rechtlich verbindlich nachgeholt werden",
       "Die Gewährleistungsfrist soll durch die Unterschrift der Teilnehmer verlängert werden"
     ],
@@ -1129,7 +1129,7 @@
     "frage": "Während einer Einweisung stellt eine Teilnehmerin eine Frage, deren Antwort der Systemintegrator nicht sicher weiß. Wie geht er fachlich richtig damit um?",
     "optionen": [
       "Er sagt offen, dass er es nachsehen muss, notiert die Frage und meldet sich mit der Antwort zurück",
-      "Er nennt die wahrscheinlichste Antwort und weist darauf hin, dass er im Termin ohnehin gleich weitermachen muss",
+      "Er nennt die wahrscheinlichste Antwort als gesichert und macht im Termin gleich weiter",
       "Er verweist auf die Anwenderdokumentation, ohne selbst nachzusehen, ob es dort steht",
       "Er verschiebt die Frage auf einen späteren Termin, ohne sie schriftlich festzuhalten"
     ],
@@ -1411,7 +1411,7 @@
     "frage": "Was gehört in eine Schulungsunterlage für die Einweisung von Endanwendern?",
     "optionen": [
       "Die wichtigsten Arbeitsschritte mit Bildschirmfotos und einer Seite zum Nachschlagen",
-      "Eine vollständige Auflistung sämtlicher Systemvoraussetzungen und aller Lizenzbedingungen",
+      "Eine vollständige Liste aller Systemvoraussetzungen und sämtlicher Lizenzbedingungen",
       "Der Projektplan mit allen Meilensteinen und den Ansprechpartnern des Auftragnehmers",
       "Die technische Konfiguration des Servers mit Netzbereichen und Berechtigungsstruktur"
     ],
@@ -1448,7 +1448,7 @@
       "Es ist eine neue, zu beauftragende Leistung – die Einweisung aus dem Projekt war erbracht",
       "Es fällt unter die Gewährleistung, weil das System ohne Einweisung nicht nutzbar ist",
       "Es ist eine kostenlose Nebenpflicht des Auftragnehmers für die Dauer der Gewährleistung",
-      "Es ist ein Mangel der ursprünglichen Einweisung und daher vom Auftragnehmer kostenfrei nachzubessern"
+      "Es ist ein Mangel der damaligen Einweisung und somit kostenfrei nachzubessern"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -1561,7 +1561,7 @@
       "Die Vorbehalte anhören und aufnehmen, um die tatsächlichen Gründe dahinter zu verstehen",
       "Die Vorteile des neuen Systems in einer Informationsveranstaltung ausführlich darstellen",
       "Die Einführung beschleunigen, damit die Unruhe im Betrieb möglichst kurz anhält",
-      "Die Vorbehalte an die Geschäftsführung weiterleiten und deren Anweisung abwarten"
+      "Die Vorbehalte an die Geschäftsführung weiterleiten und deren verbindliche Anweisung abwarten"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -1724,9 +1724,9 @@
     "frage": "Zum Auftakt einer Softwareumstellung stellt die Projektleitung allen Beschäftigten eine Roadmap mit den Umstellungsschritten und Terminen vor. Welchen Zweck erfüllt diese Visualisierung im Veränderungsprozess vor allem?",
     "optionen": [
       "Sie macht den Ablauf und den eigenen Platz darin sichtbar und nimmt der Umstellung das Unvorhersehbare",
-      "Sie ersetzt die Einzelgespräche, weil alle Beteiligten anschließend denselben Informationsstand haben",
+      "Sie ersetzt die Einzelgespräche, weil alle Beteiligten anschließend denselben Stand an Informationen haben",
       "Sie verpflichtet die Beschäftigten auf die genannten Termine und macht spätere Verzögerungen zurechenbar",
-      "Sie weist der Geschäftsführung nach, dass das Projekt nach anerkannten Methoden geführt wird"
+      "Sie weist der Geschäftsführung nach, dass das Projekt nach anerkannten Methoden geplant und gesteuert wird"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -2170,7 +2170,7 @@
     "optionen": [
       "Gewährleistung ist gesetzlich, Garantie ist freiwillig vom Hersteller",
       "Gewährleistung ist zeitlich unbegrenzt, Garantie auf 1 Jahr begrenzt",
-      "Gewährleistung gilt nur bei Werkverträgen, Garantie bei allen Verträgen",
+      "Gewährleistung gilt nur bei Werkverträgen, Garantie bei jedem Vertrag",
       "Sie sind identisch – nur unterschiedliche Begriffe"
     ],
     "loesungIndex": 0,
@@ -2337,7 +2337,7 @@
     "frage": "Was kennzeichnet eine Stabsstelle in der Organisationsstruktur?",
     "optionen": [
       "Sie berät die Geschäftsführung, hat aber KEINE Weisungsbefugnis gegenüber Mitarbeitern",
-      "Sie führt die zugeordneten Mitarbeiter fachlich und disziplinarisch und erteilt Weisungen",
+      "Sie führt zugeordnete Mitarbeiter fachlich und disziplinarisch mit Weisungsrecht",
       "Sie ist für das operative Tagesgeschäft einer eigenen Abteilung verantwortlich",
       "Sie ist eine Abteilung mit voller Linienverantwortung gegenüber nachgeordneten Stellen"
     ],
@@ -3046,7 +3046,7 @@
       "Falschlieferung: geliefert wurde eine andere Sache als vereinbart",
       "Minderlieferung: die vereinbarte Stückzahl wurde nicht erreicht",
       "Schlechtleistung: die Geräte weisen einen Qualitätsmangel auf",
-      "Keine Störung: gleichwertige Geräte erfüllen den Vertrag ohne Weiteres"
+      "Keine Störung: gleichwertige Geräte erfüllen den Vertrag genauso"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -3355,7 +3355,7 @@
     "frage": "Die Behringen Rechtsanwälte PartG beauftragt eine IT-Firma mit einer Dokumentenverwaltung und schreibt vor: „Die Lösung muss in einem deutschen Rechenzentrum betrieben werden.“ Welche Art von Kundenvorgabe ist das?",
     "optionen": [
       "Eine technische Voraussetzung an die eingesetzte Lösung",
-      "Ein Erfüllungsort, weil ein Ort ausdrücklich genannt ist",
+      "Ein Erfüllungsort, weil ein Ort namentlich genannt ist",
       "Eine Terminvorgabe für die Inbetriebnahme der Lösung",
       "Eine Budgetvorgabe, weil deutsche Standorte teurer sind"
     ],
@@ -3856,7 +3856,7 @@
     "frage": "Bei der Hamelner Stadtwerke GmbH wird das Ticketsystem im Kundenservice abgelöst. Die Teamleitung soll die Umstellung bei der Auftaktbesprechung ankündigen. Welche Formulierung entspricht einer motivierten Herangehensweise?",
     "optionen": [
       "„Sie sehen künftig auf einen Blick, welche Anfragen offen sind, und suchen nicht mehr in Mails.“",
-      "„Die Geschäftsführung hat die Umstellung beschlossen, deshalb ist eine Diskussion nicht mehr nötig.“",
+      "„Die Geschäftsführung hat das so beschlossen, deshalb müssen wir nicht mehr darüber reden.“",
       "„Das wird ein paar harte Wochen, aber da müssen wir als Team jetzt eben gemeinsam durch.“",
       "„Das alte System wird abgeschaltet, und wer bis dahin nicht umgelernt hat, bekommt Probleme.“"
     ],
@@ -3934,7 +3934,7 @@
       "Falsch – die Garantie ist freiwillig und kommt zur gesetzlichen Gewährleistung hinzu",
       "Richtig – eine Garantie des Herstellers tritt immer an die Stelle der Gewährleistung",
       "Richtig – die Gewährleistung gilt nur, wenn sie im Kaufvertrag ausdrücklich steht",
-      "Falsch – für die Gewährleistung haftet beim Kauf immer der Hersteller, nie der Händler"
+      "Falsch – für die Gewährleistung haftet beim Kauf der Hersteller, nie der Händler"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -4004,7 +4004,7 @@
       "Vom Vertrag zurücktreten, die Vergütung mindern oder Schadensersatz verlangen",
       "Nur erneut Nacherfüllung verlangen, weil nach der Abnahme kein Rücktritt mehr geht",
       "Nichts mehr, weil mit der Abnahme alle Mängelrechte erloschen sind",
-      "Nur eine Konventionalstrafe fordern, auch wenn keine vereinbart wurde"
+      "Nur eine Konventionalstrafe fordern, selbst wenn im Vertrag gar keine vereinbart wurde"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -4072,7 +4072,7 @@
     "frage": "Während einer Einweisung bittet ein Teilnehmer den Systemintegrator, nebenbei noch eine zusätzliche Auswertung einzurichten, die nicht zum Auftrag gehört. Wie reagiert der Systemintegrator angemessen?",
     "optionen": [
       "Den Wunsch aufnehmen und in ein Angebot überführen, statt ihn nebenbei zu erledigen",
-      "Den Wunsch sofort im Termin umsetzen, weil die Zufriedenheit des Kunden immer vorgeht",
+      "Den Wunsch sofort im Termin umsetzen, weil Kundenzufriedenheit immer vorgeht",
       "Den Wunsch im Termin ausführlich ausdiskutieren, bis der Teilnehmer ihn zurückzieht",
       "Den Wunsch als Mangel der Leistung aufnehmen und über die Gewährleistung erledigen"
     ],
@@ -4610,7 +4610,7 @@
       "Ja – durch stillschweigende Akzeptanz und produktive Nutzung ist die Abnahme erfolgt",
       "Nein – rechtswirksam ist allein ein schriftliches Abnahmeprotokoll mit Unterschrift",
       "Ja und nein – es kommt darauf an, wie lange die vereinbarte Vertragsdauer noch läuft",
-      "Nein – abnehmen darf nur die IT-Leitung des Auftragnehmers, nicht der Auftraggeber selbst"
+      "Nein – abnehmen darf nur die IT-Leitung des Auftragnehmers, nicht der Kunde"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -6840,7 +6840,7 @@
     "frage": "Was kennzeichnet eine Matrixorganisation?",
     "optionen": [
       "Mitarbeiter erhalten Weisungen aus zwei Richtungen – von der Fachabteilung und von der Projektleitung",
-      "Jeder Mitarbeiter hat genau einen Vorgesetzten, von dem sämtliche Weisungen ausgehen, der Dienstweg ist eindeutig",
+      "Jeder Mitarbeiter hat genau einen Vorgesetzten, von dem sämtliche seiner Weisungen ausgehen",
       "Die Leitung besteht ausschließlich aus beratenden Stellen ohne eigenes Weisungsrecht",
       "Es gibt keine dauerhaften Abteilungen, jede Aufgabe wird intern neu ausgeschrieben"
     ],
@@ -7064,7 +7064,7 @@
       "Zu den Geschäften, die der Betrieb eines derartigen Handelsgewerbes gewöhnlich mit sich bringt",
       "Zu allen Geschäften, die der Betrieb irgendeines Handelsgewerbes überhaupt mit sich bringen kann",
       "Ausschließlich zum Abschluss und zur Beendigung von Arbeitsverträgen",
-      "Nur zu Geschäften, die zuvor im Einzelfall schriftlich genehmigt worden sind"
+      "Nur zu solchen Geschäften, die der Inhaber zuvor im jeweiligen Einzelfall schriftlich genehmigt hat"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -7211,8 +7211,8 @@
     "frage": "Bei einem der gemieteten Notebooks fällt nach acht Monaten der Akku aus. Wer muss den Mangel nach der gesetzlichen Regelung des Mietvertrags beseitigen?",
     "optionen": [
       "Der Vermieter – er muss die Mietsache während der Mietzeit in vertragsgemäßem Zustand erhalten",
-      "Der Mieter, da er die Sache in Gebrauch hat und ihm der Verschleiß zugerechnet wird",
-      "Niemand – nach sechs Monaten Nutzung erlöschen alle Ansprüche des Mieters",
+      "Der Mieter, da er die Sache täglich in Gebrauch hat und ihm deshalb jeder Verschleiß zugerechnet wird",
+      "Niemand – nach den ersten sechs Monaten der Nutzung erlöschen von selbst sämtliche Ansprüche des Mieters",
       "Der Hersteller unmittelbar, da zwischen ihm und dem Mieter mit der Übergabe ein Kaufvertrag zustande kommt"
     ],
     "loesungIndex": 0,

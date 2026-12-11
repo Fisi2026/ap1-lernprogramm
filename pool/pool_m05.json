@@ -152,7 +152,7 @@
     "schwierigkeit": 2,
     "optionen": [
       "ISO 9001 ist zertifizierbar und legt verbindliche Anforderungen an Qualitätsmanagementsysteme fest. Eine Zertifizierung ist 3 Jahre gültig und wird durch jährliche Überwachungsaudits überwacht.",
-      "ISO 9000 legt die verbindlichen Anforderungen an ein Qualitätsmanagementsystem fest und ist die zertifizierbare Norm der Reihe. Ein erteiltes Zertifikat ist fünf Jahre gültig; Zwischenprüfungen entfallen in dieser Zeit.",
+      "ISO 9000 legt die verbindlichen Anforderungen an ein Qualitätsmanagementsystem fest und ist die zertifizierbare Norm der Reihe. Das Zertifikat ist fünf Jahre gültig, ohne Zwischenprüfungen.",
       "ISO 9001 und ISO 9000 sind lediglich zwei Bezeichnungen für dieselbe Norm. Beide sind zertifizierbar, das Zertifikat gilt zwei Jahre und wird danach ohne erneute Prüfung automatisch verlängert.",
       "ISO 9001 ist nicht zertifizierbar, sondern beschreibt nur Grundbegriffe und Grundsätze des Qualitätsmanagements. Wer ein Zertifikat erwerben möchte, lässt sich stattdessen nach ISO 9000 prüfen."
     ],
@@ -508,8 +508,8 @@
     "schwierigkeit": 1,
     "optionen": [
       "Ein Testprotokoll dokumentiert, dass alle erforderlichen Prüfpunkte durchgeführt wurden, ermöglicht Nachvollziehbarkeit bei Fehlern oder Reklamationen und dient als Grundlage für interne oder externe Audits.",
-      "Ein Testprotokoll ist eine Arbeitshilfe mit geringer rechtlicher Bedeutung. Es dient dem Techniker während der Einrichtung als Gedächtnisstütze und wird nach Abschluss der Arbeiten nicht mehr benötigt.",
-      "Ein Testprotokoll ist nur für Unternehmen erforderlich, die nach ISO 9001 zertifiziert sind. Betriebe ohne Zertifikat geben ihre Prüfergebnisse formlos und mündlich an den Kunden weiter.",
+      "Ein Testprotokoll ist eine Arbeitshilfe mit geringer rechtlicher Bedeutung. Es dient dem Techniker während der Einrichtung als Gedächtnisstütze und wird nach Abschluss der Arbeiten nicht mehr weiter benötigt.",
+      "Ein Testprotokoll ist nur für Unternehmen erforderlich, die nach ISO 9001 zertifiziert sind. Betriebe ohne ein solches Zertifikat geben ihre Prüfergebnisse dagegen formlos und rein mündlich an den Kunden weiter.",
       "Ein Testprotokoll dient allein der Archivierung und wird angelegt, um gesetzliche Aufbewahrungsfristen zu erfüllen. Für die laufende Qualitätssicherung wird es nicht ausgewertet und hat dort keine praktische Bedeutung."
     ],
     "loesungIndex": 0,
@@ -587,7 +587,7 @@
     "frage": "Was besagt die Zehnerregel der Fehlerkosten?",
     "optionen": [
       "Die Kosten der Fehlerbehebung verzehnfachen sich mit jeder Phase, in der der Fehler unentdeckt bleibt",
-      "Zehn Prozent aller auftretenden Fehler verursachen den größten Teil der gesamten Fehlerkosten eines Betriebs",
+      "Zehn Prozent aller auftretenden Fehler verursachen den Großteil der gesamten Fehlerkosten im Betrieb",
       "Höchstens zehn Fehler je Auftrag gelten noch als vertretbar und müssen nicht dokumentiert werden",
       "Die Fehlerkosten dürfen zehn Prozent des Auftragswerts nicht überschreiten, sonst ist er unrentabel"
     ],
@@ -657,7 +657,7 @@
     "frage": "Die Vennekamp Elektromotoren GmbH führt eine Checkliste zur Qualitätskontrolle in der Montage ein. Welche Aussage zu den Qualitätskosten ist korrekt?",
     "optionen": [
       "Qualitätskosten gliedern sich in Fehlerverhütungskosten (Prävention), Prüfkosten (Qualitätssicherung) und Fehlerkosten (Beseitigung von Fehlern). Die Investition in Prävention ist meist günstiger als die Behebung von Fehlern im Feld (etwa 1:10 Regel).",
-      "Fehlerkosten sind in der Praxis vernachlässigbar, weil bei ausreichender Fachkompetenz der Monteure keine Fehler entstehen. Eine gesonderte Prüfung ist deshalb unnötig und verursacht in der Montage nur zusätzliche Kosten.",
+      "Fehlerkosten sind in der Praxis vernachlässigbar, weil bei ausreichender Fachkompetenz der Monteure gar keine Fehler entstehen. Eine gesonderte Prüfung ist deshalb unnötig und verursacht in der Montage nur zusätzliche Kosten, die den Auftrag verteuern.",
       "Qualitätskosten bestehen im Wesentlichen aus Prüfkosten. Wer die Zahl der Prüfungen senkt, senkt damit unmittelbar die Qualitätskosten; Schulungen und die Behebung von Fehlern fallen kaum ins Gewicht.",
       "Die Investition in Fehlerverhütung ist meist unwirtschaftlich, weil Schulungen und Prüfpläne sofort Geld kosten. Es ist günstiger, aufgetretene Fehler nachträglich beim Kunden zu reparieren, weil dann nur die tatsächlich fehlerhaften Geräte Aufwand verursachen."
     ],
@@ -693,8 +693,8 @@
     "optionen": [
       "Verifizierung prüft, ob ein Produkt oder Prozess den Spezifikationen entspricht („Produkt richtig gebaut“). Validierung prüft, ob das richtige Produkt für den Zweck des Kunden gebaut wurde („richtiges Produkt gebaut“). Beides ist notwendig für hohe Qualität.",
       "Verifizierung und Validierung unterscheiden sich nur im Zeitpunkt: Die Verifizierung erfolgt vor, die Validierung nach der Auslieferung an den Kunden; beide beantworten aber dieselbe Frage, nämlich ob das gelieferte Produkt der vereinbarten technischen Spezifikation entspricht.",
-      "Validierung ist nur in der Softwareentwicklung relevant, weil dort der Kundennutzen schwer messbar ist. Bei der Einrichtung von Hardware genügt die Verifizierung, da sich Geräte vollständig anhand ihres Datenblatts beurteilen lassen.",
-      "Validierung ist so aufwendig und teuer, dass sie in der Praxis meist entfällt. Üblich ist die Verifizierung, weil sich die Zufriedenheit des Kunden erst nach der Übergabe zeigt."
+      "Validierung ist nur in der Softwareentwicklung relevant, weil dort der Kundennutzen schwer messbar ist. Bei der Einrichtung von Hardware genügt dagegen allein die Verifizierung, da sich Geräte immer vollständig anhand ihres technischen Datenblatts beurteilen lassen.",
+      "Validierung ist so aufwendig und teuer, dass sie in der Praxis meist ersatzlos entfällt. Üblich ist allein die Verifizierung gegen die Spezifikation, weil sich die Zufriedenheit des Kunden ohnehin erst lange nach der Übergabe zeigt und dann nicht mehr geprüft werden kann."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -981,7 +981,7 @@
     "frage": "Die Hörselberger Systemhaus GmbH wirbt auf ihrer Website mit einer Zertifizierung nach ISO 9001. Das Zertifikat wurde vor vier Jahren ausgestellt; nach dem ersten Überwachungsaudit hat der Betrieb keine weiteren mehr durchführen lassen. Wie ist die Werbeaussage zu bewerten?",
     "optionen": [
       "Unzulässig: Ein Zertifikat gilt in der Regel drei Jahre und setzt jährliche Überwachungsaudits voraus. Beides ist hier nicht erfüllt, der Betrieb müsste sich neu zertifizieren lassen.",
-      "Zulässig, weil das Zertifikat einmal rechtmäßig erteilt worden ist. Eine Zertifizierung gilt zeitlich unbefristet, solange der Betrieb sein Qualitätsmanagementsystem nicht vollständig abschafft.",
+      "Zulässig, weil das Zertifikat einmal rechtmäßig erteilt wurde. Es gilt zeitlich unbefristet, solange der Betrieb sein Qualitätsmanagementsystem nicht vollständig abschafft.",
       "Zulässig, solange die Zertifizierungsstelle das Zertifikat nicht ausdrücklich entzogen hat. Überwachungsaudits sind eine freiwillige Zusatzleistung ohne Einfluss auf die Gültigkeit.",
       "Zulässig, weil ein Zertifikat nach ISO 9001 fünf Jahre gilt und Überwachungsaudits nur bei Änderungen der Prozesse notwendig sind; vier Jahre liegen noch innerhalb dieser Frist."
     ],
@@ -1145,8 +1145,8 @@
     "optionen": [
       "Die Verifizierung ist bestanden, weil alles der Spezifikation entspricht; die Validierung ist gescheitert, weil der Arbeitsplatz seinen Zweck nicht erfüllt.",
       "Die Verifizierung ist gescheitert, weil ein benötigtes Gerät fehlt; die Validierung ist bestanden, weil die Kassensoftware wie im Lastenheft verlangt startet und läuft.",
-      "Verifizierung und Validierung sind beide bestanden, weil das unterschriebene Testprotokoll die Erfüllung des Lastenhefts vollständig nachweist.",
-      "Beide Prüfungen sind gescheitert, denn ein Arbeitsplatz, der im Betrieb nicht genügt, kann auch die Spezifikation nicht erfüllt haben."
+      "Verifizierung und Validierung sind beide bestanden, weil das unterschriebene Testprotokoll die Erfüllung des Lastenhefts und damit auch die des Zwecks nachweist.",
+      "Beide Prüfungen sind gescheitert, denn ein Arbeitsplatz, der im täglichen Verkaufsbetrieb nicht genügt, kann auch die vereinbarte Spezifikation nicht erfüllt haben."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -1291,7 +1291,7 @@
       "Act: Aus dem Befund der Testprotokolle wird eine Maßnahme abgeleitet und als neuer Standard in die Checkliste übernommen.",
       "Check: Die Checkliste wird ergänzt, damit die nächste Messung im Testprotokoll vollständiger ausfällt als die vorherige.",
       "Plan: Jede Änderung an einer Checkliste ist eine Planung und gehört deshalb immer an den Anfang des Zyklus, nie ans Ende.",
-      "Do: Die Ergänzung gehört zur laufenden Einrichtung der Arbeitsplätze und hat mit dem Ergebnis der Testprotokolle nichts zu tun."
+      "Do: Die Ergänzung gehört zur laufenden Einrichtung der Arbeitsplätze und hat mit den Testprotokollen gar nichts zu tun."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -1324,8 +1324,8 @@
     "frage": "Ein Techniker bemerkt beim Ausfüllen der Testprotokolle, dass er den Prüfpunkt „Standarddrucker eingerichtet“ jedes Mal von Hand ergänzen muss, weil er in der Vorlage fehlt. Wie handelt er im Sinne des KVP?",
     "optionen": [
       "Er reicht einen Verbesserungsvorschlag ein, den Prüfpunkt fest in die Protokollvorlage aufzunehmen – so wird die Vorlage laufend verbessert.",
-      "Er wartet auf das nächste externe Audit, weil nur die Auditoren eine Änderung an der Vorlage für Testprotokolle anstoßen dürfen.",
-      "Er lässt den Prüfpunkt künftig weg, weil ein Testprotokoll nur die Prüfpunkte enthalten darf, die bei der Planung festgelegt wurden.",
+      "Er wartet auf das nächste externe Audit, weil ausschließlich die externen Auditoren eine Änderung an der Vorlage für Testprotokolle anstoßen dürfen.",
+      "Er lässt den Prüfpunkt künftig weg, weil ein Testprotokoll nur genau die Prüfpunkte enthalten darf, die schon bei der Planung festgelegt wurden.",
       "Er sammelt die Fälle bis zur nächsten Zertifizierung, weil Verbesserungen am QM-System grundsätzlich nur im Abstand von drei Jahren zulässig sind."
     ],
     "loesungIndex": 0,
@@ -1438,7 +1438,7 @@
       "Naheliegend, aber unzulässig: Ein internes Audit führen geschulte eigene Mitarbeiter durch, nur nicht im eigenen Bereich. Wer die eigene Arbeit prüft, prüft die eigene Betriebsblindheit mit.",
       "Sachgerecht, weil die Unabhängigkeit im internen Audit ohnehin nicht gefordert ist. Fachkunde wiegt hier schwerer, und niemand kennt die Schwachstellen des Bereichs so genau wie er selbst.",
       "Unzulässig, weil ein internes Audit in der Regel von einer akkreditierten Zertifizierungsstelle durchgeführt wird. Eigene Mitarbeiter dürfen dabei nur als Beobachter auftreten.",
-      "Sachgerecht, sofern die Geschäftsführung es schriftlich anordnet. Die Unabhängigkeit gilt allein für das externe Audit; im internen Audit ersetzt die Anordnung die persönliche Unabhängigkeit."
+      "Sachgerecht, sofern die Geschäftsführung es schriftlich anordnet. Die Unabhängigkeit gilt allein für das externe Audit; im internen Audit ersetzt die Anordnung die eigene Unabhängigkeit."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -1471,7 +1471,7 @@
     "frage": "In welcher Phase des PDCA-Zyklus werden Abweichungen zwischen Soll- und Ist-Zustand erkannt und analysiert?",
     "optionen": [
       "In der Check-Phase werden Messergebnisse erfasst und mit den geplanten Zielen verglichen, um Abweichungen zu erkennen.",
-      "In der Plan-Phase werden Ziele festgelegt; Abweichungen lassen sich erst nach Abschluss des gesamten Zyklus beurteilen.",
+      "In der Plan-Phase werden Ziele festgelegt; Abweichungen lassen sich erst nach Ende des gesamten Zyklus beurteilen.",
       "In der Do-Phase werden die Maßnahmen umgesetzt und die auftretenden Abweichungen dort bereits endgültig analysiert.",
       "In der Act-Phase erfolgt die Abweichungserkennung als Teil der Standardisierung."
     ],
@@ -1598,7 +1598,7 @@
       "Schulung von Technikern in den richtigen Installationsverfahren; Entwicklung und Implementierung einer standardisierten Checkliste für die Arbeitsplatz-Einrichtung; Erstellung von Standarddokumenten und Arbeitsanweisungen.",
       "Durchführung von Testprüfungen an jedem fertiggestellten Arbeitsplatz; Endkontrolle vor der Übergabe an den Kunden; Qualitätsprüfung mit Messgeräten und die Arbeitszeit, die für diese Prüfungen und ihre Auswertung aufgewendet wird.",
       "Behebung von Fehlern, die erst nach der Inbetriebnahme auftreten; Bearbeitung von Reklamationen und Nacharbeiten beim Kunden vor Ort; Ersatz von Bauteilen, die im laufenden Betrieb ausgefallen sind.",
-      "Nacharbeit an einem Arbeitsplatz, dessen Fehler bei der Endkontrolle im Haus entdeckt wurde; erneute Prüfung nach der Korrektur; Austausch eines defekten Bauteils, bevor das Gerät an den Kunden übergeben wird."
+      "Nacharbeit an einem Arbeitsplatz, dessen Fehler bei der Endkontrolle im Haus entdeckt wurde; erneute Prüfung nach der Korrektur; Austausch eines defekten Bauteils, bevor das Gerät an den Kunden übergeben und dort aufgestellt wird."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -1902,8 +1902,8 @@
     "frage": "Die Overkamp Wertpapierhandel AG führt ein neues IT-Sicherheits-Audit durch. Der Auditor prüft, ob die Prozesse zur Verfügbarkeitssicherung (z. B. Backups, Redundanz) regelmäßig durchgeführt werden, und notiert Abweichungen. In welche QM-Phase fällt diese Aktivität?",
     "optionen": [
       "Qualitätssicherung – Überprüfung der bestehenden Prozesse auf Einhaltung",
-      "Qualitätsplanung – Festlegung von Qualitätszielen und Maßnahmen",
-      "Qualitätsverbesserung – Ableitung von Optimierungen aus Prüfergebnissen",
+      "Qualitätsplanung – Festlegung von Qualitätszielen und passenden Maßnahmen",
+      "Qualitätsverbesserung – Ableitung neuer Optimierungen aus den Prüfergebnissen",
       "Qualitätslenkung – Anpassung einzelner Maßnahmen während der Durchführung"
     ],
     "loesungIndex": 0,

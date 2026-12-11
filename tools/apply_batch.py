@@ -28,6 +28,9 @@ DIE ZEHN PRUEFKLASSEN
   6. KEIN LAENGEN-TELL: bei mc muss mindestens ein Distraktor LAENGER sein als die richtige Antwort.
      ⚠️ Gleichstand zaehlt als Tell – so misst es auch tests/test_didaktik.js.
      Kurzoption-Fragen (laengste Option < 25 Zeichen) sind ausgenommen, ebenfalls wie dort.
+     RANG-FENSTER (A132): Module in laengen_ausnahmen.json "rang_fenster".module duerfen die richtige
+     Antwort als laengste fuehren, hoechstens MAX_FAKTOR x laengster Distraktor. Dafuer muss nach dem
+     Einsortieren jeder Laengenrang 1-4 des Moduls zwischen min_prozent und max_prozent liegen.
   7. Typ-Konsistenz: mc hat loesungIndex und KEIN loesungIndizes, mehrfach umgekehrt;
      distraktorErklaerungen (falls vorhanden) so lang wie optionen.
   8. Keine unbekannten Felder (gemessen am Bestand) und KEIN Feld mit dem Wert null.
@@ -61,13 +64,14 @@ AUSNAHMEN = set()               # wird in main() aus laengen_ausnahmen.json gefu
 #    etwas rot wird: Ein Waechter mit 1,15 und ein apply_batch mit 1,25 waeren beide gruen.
 MIN_OPTIONSLAENGE = None
 MAX_FAKTOR = None
+FENSTER = None
 
 
 def laengen_ausnahmen():
     """Bestandsentscheide UND Grenzwerte aus laengen_ausnahmen.json. Fehlt die Datei, wird NICHT
     stillschweigend mit Vorgabewerten weitergemacht - eine fehlende Liste wuerde Klasse 10 gegen
     Fragen feuern, fuer die es einen Nutzer-Entscheid gibt."""
-    global MIN_OPTIONSLAENGE, MAX_FAKTOR
+    global MIN_OPTIONSLAENGE, MAX_FAKTOR, FENSTER
     p = os.path.join(WURZEL, "laengen_ausnahmen.json")
     if not os.path.exists(p):
         fehler(10, f"laengen_ausnahmen.json fehlt (erwartet in {WURZEL!s}). Ohne sie kann Klasse 10 "
@@ -80,7 +84,22 @@ def laengen_ausnahmen():
     if not isinstance(MIN_OPTIONSLAENGE, int) or not isinstance(MAX_FAKTOR, float):
         fehler(10, "laengen_ausnahmen.json: grenzwerte.min_optionslaenge (int) und "
                    "grenzwerte.max_faktor (float) fehlen oder haben den falschen Typ.")
+    FENSTER = d.get("rang_fenster")
+    if not isinstance(FENSTER, dict) or not all(k in FENSTER for k in ("module", "min_prozent", "max_prozent")):
+        fehler(6, "laengen_ausnahmen.json: rang_fenster.module/min_prozent/max_prozent fehlen.")
     return set(d.get("ausnahmen", {}))
+
+
+def laengenrang(q):
+    """Rang der richtigen Option nach Laenge (1 = laengste, Gleichstand zaehlt zum besseren Rang),
+    None ausserhalb der Grundmenge - wie rangVerteilung() in tests/test_didaktik.js."""
+    opt, i = q.get("optionen"), q.get("loesungIndex")
+    if q.get("typ") != "mc" or not isinstance(opt, list) or len(opt) < 2 or not isinstance(i, int) or not opt[i]:
+        return None
+    laengen = [len(str(o)) for o in opt]
+    if max(laengen) < MIN_OPTIONSLAENGE:
+        return None
+    return min(1 + sum(1 for x in laengen if x > laengen[i]), 4)
 
 
 def fehler(nr, msg):
@@ -122,11 +141,14 @@ def main():
     # Bestandswissen sammeln: alle IDs poolweit, Thema->Gebiet, bekannte Feldnamen
     alle_ids, thema_gebiet, bekannte_felder = set(), {}, set()
     feldtypen = {}          # Feldname -> Menge der im Bestand vorkommenden Python-Typnamen
+    raenge = {}             # Modul im Rang-Fenster -> Anzahl je Rang 1-4
     for f in glob.glob("pool/pool_*.json"):
         for q in json.loads(Path(f).read_text(encoding="utf-8")):
             if q.get("id"):
                 alle_ids.add(q["id"])
             bekannte_felder |= set(q.keys())
+            if q.get("modul") in FENSTER["module"] and laengenrang(q):
+                raenge.setdefault(q["modul"], [0, 0, 0, 0])[laengenrang(q) - 1] += 1
             for k, v in q.items():
                 if v is not None:
                     feldtypen.setdefault(k, set()).add(type(v).__name__)
@@ -194,7 +216,11 @@ def main():
             if max(len(str(o)) for o in opt) >= MIN_OPTIONSLAENGE:
                 r = len(opt[li])
                 d = max(len(o) for n, o in enumerate(opt) if n != li)
-                if r >= d:
+                im_fenster = q.get("modul") in FENSTER["module"]
+                if im_fenster and i not in AUSNAHMEN and r > d * MAX_FAKTOR:
+                    fehler(6, f"{i}: LAENGEN-TELL – richtige Antwort {r} Zeichen, laengster Distraktor "
+                              f"{d} (Faktor {r / d:.2f}, erlaubt bis {MAX_FAKTOR:.2f}).")
+                if not im_fenster and r >= d:
                     fehler(6, f"{i}: LAENGEN-TELL – richtige Antwort {r} Zeichen, laengster Distraktor "
                               f"{d}. Mindestens ein Distraktor muss LAENGER sein (Gleichstand zaehlt "
                               "als Tell). ⚠️ Die richtige Antwort NICHT kuerzen.")
@@ -239,6 +265,20 @@ def main():
                           "(Beispiel: schluesselbegriffe ist ein Objekt mit 'pflicht'/'kuer', keine Liste.)").format(i, k, type(v).__name__, " oder ".join(sorted(typen_im_bestand))))
 
         alle_ids.add(i)
+
+    # 6) Rang-Fenster: Verteilung je Modul NACH dem Einsortieren
+    betroffen = set()
+    for q in neu:
+        if q.get("modul") in FENSTER["module"] and laengenrang(q):
+            raenge.setdefault(q["modul"], [0, 0, 0, 0])[laengenrang(q) - 1] += 1
+            betroffen.add(q["modul"])
+    for m in sorted(betroffen):
+        gesamt = sum(raenge[m])
+        for k, anzahl in enumerate(raenge[m]):
+            pr = 100 * anzahl / gesamt
+            if not FENSTER["min_prozent"] <= pr <= FENSTER["max_prozent"]:
+                fehler(6, f"RANG-FENSTER {m}: Rang {k + 1} laege bei {pr:.1f} % (erlaubt "
+                          f"{FENSTER['min_prozent']}–{FENSTER['max_prozent']} %). Verteilung 1-4: {raenge[m]}")
 
     print(f"[apply_batch] Alle {len(neu):d} Fragen haben die zehn Pruefklassen bestanden.")
 
