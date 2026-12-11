@@ -49,8 +49,8 @@
     "schwierigkeit": 3,
     "frage": "In den Jahren 2021–2023 war die Nachfrage nach Grafikkarten und Servern sehr hoch, das Angebot knapp. Welche Marktseite dominiert, und was ist die Folge für Preise?",
     "optionen": [
-      "Käufermarkt — Preise sinken",
-      "Verkäufermarkt — Preise sinken",
+      "Käufermarkt — Preise gehen zurück",
+      "Verkäufermarkt — die Preise sinken",
       "Verkäufermarkt — Preise steigen",
       "Käufermarkt — Preise bleiben stabil"
     ],
@@ -515,7 +515,7 @@
     "schwierigkeit": 3,
     "frage": "Ein Softwarehersteller entscheidet sich, seine ERP-Software über lokale Systemintegratoren und Distributoren zu vertreiben, statt ein eigenes Verkaufsteam aufzubauen. Welche Vertriebsform wählt er, und welches ist ein Vorteil?",
     "optionen": [
-      "Direkter Vertrieb — schnelle und vollständige Marktabdeckung in allen Regionen",
+      "Direkter Vertrieb — schnelle und volle Marktabdeckung in allen Regionen",
       "Indirekter Vertrieb — breite Marktabdeckung mit niedrigeren Vertriebskosten",
       "Direkter Vertrieb — höhere Gewinnmarge bei jedem einzelnen Verkauf",
       "Indirekter Vertrieb — bessere Kontrolle über die gesamte Kundenbeziehung"
@@ -672,7 +672,7 @@
     "frage": "Was ist das Ziel einer Bedarfsanalyse beim Kundengespräch?",
     "optionen": [
       "Herauszufinden, welches Problem der Kunde tatsächlich lösen will, bevor eine Lösung vorgeschlagen wird",
-      "Dem Kunden möglichst rasch dasjenige Produkt mit der höchsten Gewinnspanne des eigenen Hauses zu verkaufen",
+      "Dem Kunden möglichst rasch das Produkt mit der höchsten Gewinnspanne des eigenen Hauses zu verkaufen",
       "Die technischen Daten aller in Frage kommenden Geräte vollständig und lückenlos aufzulisten",
       "Den Auftrag noch im selben Gespräch abzuschließen, damit der Kunde nicht abspringen kann"
     ],
@@ -750,7 +750,7 @@
     "frage": "Was bedeutet die Zahlungsbedingung „2 % Skonto bei Zahlung innerhalb von 10 Tagen, Zahlungsziel 30 Tage“?",
     "optionen": [
       "Wer innerhalb von 10 Tagen zahlt, darf 2 % vom Rechnungsbetrag abziehen; sonst ist der volle Betrag nach 30 Tagen fällig",
-      "Wer innerhalb von 30 Tagen zahlt, bekommt 2 % des Rechnungsbetrags nach Ablauf der Frist zurückerstattet und gutgeschrieben",
+      "Wer innerhalb von 30 Tagen zahlt, bekommt 2 % des Rechnungsbetrags nach Ablauf der Frist wieder gutgeschrieben",
       "Auf den Rechnungsbetrag werden 2 % aufgeschlagen, wenn erst nach 10 Tagen und vor 30 Tagen gezahlt wird",
       "Die Ware darf innerhalb von 10 Tagen zurückgegeben werden, wobei 2 % Bearbeitungsgebühr einbehalten werden"
     ],
@@ -912,9 +912,9 @@
     "frage": "Welche vier Seiten unterscheidet das Kommunikationsmodell von Schulz von Thun?",
     "optionen": [
       "Sachinhalt, Selbstoffenbarung, Beziehung und Appell",
-      "Sender, Empfänger, Kanal und Rückmeldung",
+      "Sender, Empfänger, Übertragungskanal und Rückmeldung",
       "Absicht, Aussage, Wirkung und mögliches Missverständnis",
-      "Frage, Antwort, Einwand und Zustimmung"
+      "Begrüßung, Bedarfsfrage, Einwandbehandlung und Abschluss"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -947,7 +947,7 @@
     "frage": "Was beschreibt das Sender-Empfänger-Modell?",
     "optionen": [
       "Eine Nachricht wird vom Sender verschlüsselt, über einen Kanal übertragen und vom Empfänger entschlüsselt",
-      "Eine Nachricht erreicht den Empfänger immer genau so, wie der Sender sie gemeint hat, sofern der Kanal frei ist",
+      "Eine Nachricht erreicht den Empfänger stets so, wie der Sender sie gemeint hat, sofern der Kanal frei ist",
       "Der Empfänger einer Nachricht bestimmt allein, welchen Kanal der Sender für die Übertragung nutzen darf",
       "Sender und Empfänger tauschen ihre Rollen nach jeder Nachricht in einer festen Reihenfolge"
     ],
@@ -982,7 +982,7 @@
     "frage": "Warum müssen in einer Präsentation die verwendeten Quellen angegeben werden?",
     "optionen": [
       "Weil fremde Inhalte urheberrechtlich geschützt sind und die Angabe die Aussagen zugleich nachprüfbar macht",
-      "Weil die Quellenangabe den Urheber der Folien von jeder Haftung für inhaltliche Fehler in der Präsentation befreit",
+      "Weil die Quellenangabe den Urheber der Folien von jeder Haftung für inhaltliche Fehler darin befreit",
       "Weil die Zuhörer nach der Präsentation gesetzlich verpflichtet sind, die Quellen selbst nachzulesen",
       "Weil nur Quellen aus dem Internet genannt werden müssen und Fachbücher davon ausgenommen sind"
     ],
@@ -1134,7 +1134,7 @@
       "Rückmeldung – er prüft, ob der Kunde die Nachricht richtig entschlüsselt hat",
       "Codierung – er übersetzt seine Nachricht in Worte, die der Kunde versteht",
       "Kanal – er stellt sicher, dass das Telefon der passende Übertragungsweg ist",
-      "Störquelle – er beseitigt eine technische Störung in der rauschenden Telefonleitung"
+      "Störquelle – er beseitigt eine technische Störung in der Telefonleitung"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -1322,10 +1322,10 @@
     "schwierigkeit": 3,
     "frage": "Die Stauffenbiel Versandhandel GmbH hat elektronische Ticketing-Daten aus den letzten 3 Jahren für Kundengespräche. Der Einkaufsleiter wertet diese Daten aus, um Häufigkeiten von Anforderungen (z. B. „80 % der Anfragen zu Docking-Stationen“) zu ermitteln. Welche Art von Daten nutzt er?",
     "optionen": [
-      "Primärdaten — eine neue Befragung der aktuellen Kunden",
+      "Primärdaten — Ergebnisse einer neuen Befragung der aktuellen Kunden",
       "Sekundärdaten — Auswertung vorhandener, bereits erhobener Daten",
       "Tertiärdaten — Zusammenfassungen von bereits zusammengefassten Daten",
-      "Quartärdaten — zugekaufte externe Marktforschungsdaten"
+      "Quartärdaten — von externen Instituten zugekaufte Marktforschungsdaten"
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
@@ -1392,7 +1392,7 @@
     "schwierigkeit": 3,
     "frage": "Ein Kunde sagt dem IT-Berater: „Wir haben Probleme mit den Arbeitsplatz-PCs — sie frieren häufig ein.“ Der Berater antwortet: „Können Sie mir sagen, wie oft das passiert und auf welchen Systemen?“ Welche Technik des aktiven Zuhörens wendet der Berater an?",
     "optionen": [
-      "Paraphrasieren — er wiederholt das Problem mit seinen eigenen Worten",
+      "Paraphrasieren — er wiederholt das Problem in eigenen Worten",
       "Nachfragen — er stellt präzisierende Fragen zur Problemkonkretion",
       "Empathie signalisieren — er drückt ausdrücklich Verständnis aus",
       "Zusammenfassen — er fasst die Aussagen des Kunden kurz zusammen"
@@ -1771,8 +1771,8 @@
     "frage": "Bei einem Kundentermin der Hollerbach Elektrotechnik GmbH bemerken alle Anwesenden, dass ein Servicetechniker beim Erklären ständig mit dem Kugelschreiber klickt. Er selbst merkt davon nichts, bis ihn eine Kollegin nach dem Termin darauf anspricht. In welchem Feld des Johari-Fensters lag dieses Verhalten vor dem Hinweis?",
     "optionen": [
       "Blinder Fleck – den anderen bekannt, ihm selbst nicht bekannt",
-      "Geheimes Feld – ihm selbst bekannt, den anderen nicht bekannt",
-      "Öffentliches Feld – ihm selbst und den anderen bekannt",
+      "Geheimes Feld – ihm selbst bekannt, den anderen aber nicht bekannt",
+      "Öffentliches Feld – ihm selbst und auch allen anderen gut bekannt",
       "Unbekanntes Feld – weder ihm selbst noch den anderen Personen bekannt"
     ],
     "loesungIndex": 0,
@@ -1837,8 +1837,8 @@
     "frage": "Ein Systemhaus bietet der Wörrstädter Dachdeckerei GmbH — 35 Beschäftigte, jährliches IT-Budget rund 12.000 Euro — ein Paket mit Rund-um-die-Uhr-Betreuung und Enterprise-Lizenzen für 60.000 Euro an, mit der Begründung, das Beste sei gerade gut genug. Wie ist das Angebot zu beurteilen?",
     "optionen": [
       "Es geht am Bedarf vorbei: Zielgruppe und Kaufkraft bestimmen, was angemessen ist. Ein Betrieb dieser Größe braucht eine Lösung im Rahmen seines Budgets, nicht die Ausstattung eines Großunternehmens.",
-      "Es ist sachgerecht, weil die Ausstattung eines Großunternehmens jedem Betrieb offensteht: Da Verfügbarkeit und Lizenzumfang immer der oberste Maßstab sind, liegt die Entscheidung allein beim Kunden.",
-      "Es ist sachgerecht, sofern das Systemhaus eine Ratenzahlung anbietet: Damit ist die Frage der Kaufkraft beantwortet, und der Kunde erhält eine Lösung, die technisch keinen Wunsch offen lässt.",
+      "Es ist sachgerecht, weil die Ausstattung eines Großunternehmens jedem Betrieb offensteht: Da Verfügbarkeit und Lizenzumfang immer der oberste Maßstab sind, liegt die Entscheidung am Ende allein beim Kunden.",
+      "Es ist sachgerecht, sofern das Systemhaus eine Ratenzahlung anbietet: Damit ist die Frage der Kaufkraft vollständig beantwortet, und der Kunde erhält eine Lösung, die technisch keinen Wunsch offen lässt.",
       "Es geht am Bedarf vorbei, weil Betriebe unter 50 Beschäftigten weder Rund-um-die-Uhr-Betreuung noch Lizenzen beziehen dürfen — die Zielgruppeneinteilung schreibt hier ausdrücklich Standardsoftware vor."
     ],
     "loesungIndex": 0,
@@ -2322,7 +2322,7 @@
     "frage": "Für die Telefonanlage einer Arztpraxis liegen zwei Angebote vor: A kostet 4.100 EUR, Support Mo–Fr 9–17 Uhr; B kostet 4.900 EUR, Support rund um die Uhr, viele Referenzen aus Praxen. Der Einkäufer will A nehmen, weil es billiger ist. Welche Aussage trifft zu?",
     "optionen": [
       "Der Preis allein reicht nicht; Support und Referenzen müssen als qualitative Kriterien mitbewertet werden",
-      "Die Entscheidung für A ist zwingend, weil nur quantitative Kriterien objektiv und sachlich verglichen werden dürfen",
+      "Die Entscheidung für A ist zwingend, weil nur quantitative Kriterien objektiv verglichen werden dürfen",
       "Qualitative Kriterien zählen erst, wenn beide Angebote auf den Euro genau gleich viel kosten",
       "Support und Referenzen sind quantitative Kriterien und gehen deshalb schon in den Preisvergleich ein"
     ],
@@ -2530,10 +2530,10 @@
     "schwierigkeit": 3,
     "frage": "Die Isenbeck Brauerei GmbH & Co. KG hat zwei Server-Angebote per Nutzwertanalyse bewertet: Angebot A = 7,2 Punkte, Angebot B = 7,3 Punkte. Die anschließende Sensitivitätsanalyse zeigt: Erhöht man die Gewichtung des Kriteriums Preis von 30 auf 35 %, führt plötzlich Angebot A. Wie ist dieses Ergebnis zu bewerten?",
     "optionen": [
-      "Die Entscheidung ist robust, weil Angebot B im Ausgangsfall vorn liegt und dort auch bleibt",
+      "Die Entscheidung ist robust, weil Angebot B im Ausgangsfall vorn liegt und dort auch vorn bleibt",
       "Die Entscheidung ist nicht robust – schon eine kleine Verschiebung der Gewichtung kehrt sie um",
       "Die Sensitivitätsanalyse ist ungeeignet, weil sie die einmal vergebenen Punkte nachträglich verändert",
-      "Der Vorsprung von 0,1 Punkten ist ein Messfehler und deshalb ohne jede Aussagekraft"
+      "Der Vorsprung von 0,1 Punkten ist nur ein zufälliger Messfehler und deshalb ohne jede Aussagekraft"
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
@@ -2683,8 +2683,8 @@
     "optionen": [
       "Selbstoffenbarungsebene - der Kunde kann die Firewall nicht administrieren",
       "Sachebene - objektive Feststellung: Firewall blockiert ERP-Anwendung",
-      "Appellebene - der Kunde fordert Sofortmaßnahmen",
-      "Beziehungsebene - der Kunde drückt Vertrauen oder Misstrauen aus"
+      "Appellebene - der Kunde fordert den Berater zu sofortigen Maßnahmen auf",
+      "Beziehungsebene - der Kunde zeigt dem Berater sein Vertrauen oder Misstrauen"
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
@@ -3438,9 +3438,9 @@
     "frage": "Die Berkholz Laborbedarf GmbH erhält vom Hersteller ihres Switches folgende Release Notes: \"This update fixes a security vulnerability in the web management interface. Before installing the update, create a backup of the current configuration. The switch will reboot automatically after the installation. Expect a downtime of approximately five minutes.\" – Was muss laut Text VOR der Installation des Updates getan werden?",
     "optionen": [
       "Ein Backup der aktuellen Konfiguration erstellen",
-      "Den Switch manuell neu starten",
+      "Den Switch vor der Installation manuell neu starten",
       "Die Web-Verwaltungsoberfläche dauerhaft deaktivieren",
-      "Ein Wartungsfenster von fünf Stunden einplanen"
+      "Ein Wartungsfenster von etwa fünf Stunden einplanen"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -3473,7 +3473,7 @@
     "frage": "Auf dem Backup-Server der Sielmann Tiefbau GmbH erscheint folgende Meldung: \"Error 0x80070005: Access is denied. The backup job could not write to the target directory \\\\srv-backup\\daily. Please verify that the service account has write permissions on the network share and that the share is reachable.\" – Welche Ursache legt die Fehlermeldung nahe?",
     "optionen": [
       "Das Dienstkonto besitzt keine Schreibrechte auf der Netzwerkfreigabe",
-      "Die Festplatte im Backup-Server ist physisch defekt und nicht mehr lesbar",
+      "Die Festplatte im Backup-Server ist physisch defekt und unlesbar",
       "Das Kennwort des Administratorkontos ist abgelaufen",
       "Das Ziellaufwerk auf der Freigabe ist vollständig belegt"
     ],

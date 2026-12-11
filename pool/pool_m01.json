@@ -20,7 +20,7 @@
     "optionen": [
       "Ein Projekt ist eine Routineaufgabe mit klarem, wiederkehrendem Ablauf, die von derselben Abteilung dauerhaft in immer gleicher Form erledigt wird.",
       "Ein Projekt ist eine zeitlich begrenzte Aufgabe mit eindeutiger Zielvorgabe, einmaliger Durchführung und definierten Ressourcen.",
-      "Ein Projekt ist eine zeitlich unbegrenzte Tätigkeit, die über mehrere Jahre läuft und deren Ende bewusst offen gehalten wird.",
+      "Ein Projekt ist eine zeitlich unbegrenzte Tätigkeit, die über mehrere Jahre läuft und deren Ende bewusst dauerhaft offen gehalten wird.",
       "Ein Projekt ist eine einzelne Aktivität ohne Abhängigkeiten zwischen den Arbeitsschritten, die eine Person allein abarbeiten kann."
     ],
     "loesungIndex": 1,
@@ -134,7 +134,7 @@
     "optionen": [
       "Spezifisch – der Gegenstand „Netzwerk-Verfügbarkeit“ ist klar benannt",
       "Messbar – es gibt keine konkrete Kennzahl wie 99,9 % Verfügbarkeit",
-      "Attraktiv – ein stabiles Netzwerk wird vom ganzen Team gewünscht",
+      "Attraktiv – ein stabiles Netzwerk wird vom gesamten Team sehr gewünscht",
       "Realistisch – die Umsetzung ist mit der vorhandenen Technik machbar"
     ],
     "loesungIndex": 1,
@@ -361,7 +361,7 @@
     "frage": "Ein Geschäftsführer eines mittleren Unternehmens hat hohen Einfluss auf ein IT-Projekt und großes Interesse an dessen Erfolg. In welche Kategorie der Power-Interest-Matrix ordnet man ihn ein und welche Kommunikationsstrategie ist angemessen?",
     "optionen": [
       "Beobachten: minimaler Aufwand, gelegentliche Information, keine aktive Kommunikation",
-      "Informieren: regelmäßige schriftliche Updates, aber keine Beteiligung an Entscheidungen",
+      "Informieren: regelmäßige schriftliche Berichte, aber keine Mitsprache bei Beschlüssen",
       "Eng managen: Intensive Kommunikation, regelmäßige Abstimmung, Entscheidungsbeteiligung",
       "Zufriedenstellen: gezielte Information zu Meilensteinen, aber kein tiefes Engagement"
     ],
@@ -397,7 +397,7 @@
     "optionen": [
       "Nein, L1 sollte weiter recherchieren, bis das Problem ohne fremde Hilfe gelöst ist",
       "Ja, da das Problem über L1-Basis-Troubleshooting hinausgeht und Spezialwissen erfordert",
-      "Nein, Authentifizierung ist häufig, L1 sollte die Anleitung aus der Wissensdatenbank nutzen",
+      "Nein, Anmeldeprobleme sind häufig, L1 sollte die Anleitung der Wissensdatenbank nutzen",
       "Ja, aber erst nach mindestens zwei Stunden eigener Arbeit durch den First-Level-Support"
     ],
     "loesungIndex": 1,
@@ -430,7 +430,7 @@
     "schwierigkeit": 1,
     "frage": "Ein Gantt-Diagramm ist besonders geeignet für:",
     "optionen": [
-      "Mathematische Berechnung von Pufferzeiten und dem kritischen Weg eines Projekts",
+      "Rein mathematische Berechnung von Pufferzeiten und kritischem Weg eines größeren Projekts",
       "Visuelle Darstellung von Vorgängen, Abhängigkeiten und Zeitverlauf für Stakeholder",
       "Detaillierte Fehleranalyse und strukturierte Fehlerbehandlung während des laufenden Betriebs",
       "Automatische Erzeugung von Programmcode aus einem hinterlegten Projektplan heraus"
@@ -650,7 +650,7 @@
     "schwierigkeit": 2,
     "frage": "Ein IT-Helpdesk erhält täglich rund 30 Support-Anfragen. Ist dies ein Projekt im Sinne des Projektmanagements?",
     "optionen": [
-      "Ja, weil täglich Aufgaben anfallen, ein festes Team daran arbeitet und die Bearbeitung jeder Anfrage geplant und überwacht werden muss.",
+      "Ja, weil täglich Aufgaben anfallen, ein festes Team daran arbeitet und jede einzelne Anfrage geplant und überwacht werden muss.",
       "Nein, weil es sich um wiederkehrende Routine-Aufgaben handelt, nicht um eine einmalige, begrenzte Aufgabe mit klarem Endtermin.",
       "Ja, sobald die Anfragen fachlich komplex sind und mehrere Beteiligte zur Lösung zusammenarbeiten müssen.",
       "Nein, weil die einzelnen Aufgaben zu einfach sind und keine besondere fachliche Qualifikation verlangen."
@@ -746,7 +746,7 @@
     "frage": "Wofür stehen die fünf Buchstaben der SMART-Regel bei der Formulierung von Zielen?",
     "optionen": [
       "Spezifisch, Messbar, Attraktiv, Realistisch, Terminiert",
-      "Schnell, Motivierend, Anspruchsvoll, Rentabel, Transparent",
+      "Schnell, Motivierend, Anspruchsvoll, Rentabel, Tolerant",
       "Sicher, Machbar, Abgestimmt, Reproduzierbar, Testbar",
       "Sparsam, Motivierend, Aktuell, Robust, Tragfähig"
     ],
@@ -826,7 +826,7 @@
       "Jede Person oder Gruppe, die vom Projekt betroffen ist oder es beeinflussen kann",
       "Ausschließlich der Auftraggeber, der das Projekt bezahlt und abnimmt",
       "Jedes Mitglied des Projektteams, das dem Projektleiter fachlich direkt unterstellt ist",
-      "Ein Anteilseigner des Unternehmens, der am Gewinn des Projekts beteiligt wird"
+      "Ein Anteilseigner des Unternehmens, der finanziell am Gewinn des Projekts beteiligt wird"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -859,7 +859,7 @@
     "frage": "Aus welchen zwei Größen wird die Priorität eines Risikos in der Risikomatrix gebildet?",
     "optionen": [
       "Aus Eintrittswahrscheinlichkeit und Schadenshöhe, die miteinander multipliziert werden",
-      "Aus der Projektdauer und dem Projektbudget, die zueinander ins Verhältnis gesetzt werden",
+      "Aus Projektdauer und Projektbudget, die zueinander ins Verhältnis gesetzt werden",
       "Aus der Zahl der Beteiligten und der Zahl der bereits gemeldeten Störungen im Betrieb",
       "Aus dem Erfahrungsstand des Teams und der Zahl der eingesetzten Werkzeuge im Projekt"
     ],
@@ -977,7 +977,7 @@
     "optionen": [
       "Beim automatischen Einordnen eingehender Tickets nach Kategorie und Dringlichkeit",
       "Beim eigenverantwortlichen Abschließen von Tickets ohne jede Prüfung durch Mitarbeiter",
-      "Beim Aushandeln der Service-Level-Vereinbarungen mit den Kunden",
+      "Beim selbstständigen Aushandeln neuer Service-Level-Vereinbarungen mit allen Kunden",
       "Beim automatischen Einspielen von Betriebssystem-Updates auf den Rechnern der Kunden"
     ],
     "loesungIndex": 0,
@@ -1012,7 +1012,7 @@
     "optionen": [
       "Weil KI-Systeme sachlich falsche Antworten erzeugen können, die sprachlich völlig überzeugend wirken",
       "Weil KI-Systeme grundsätzlich nur unvollständige Sätze liefern, die von Hand nachträglich ergänzt werden müssen",
-      "Weil jede maschinell erzeugte Antwort nach der DSGVO vor dem Versand freigegeben werden muss",
+      "Weil jede maschinell erzeugte Antwort nach der DSGVO vor dem Versand von einem Menschen freigegeben werden muss",
       "Weil das Ticketsystem den Vorschlag sonst nach kurzer Zeit selbsttätig wieder verwirft"
     ],
     "loesungIndex": 0,
@@ -1664,7 +1664,7 @@
     "optionen": [
       "Informieren: regelmäßige Updates per E-Mail, aber keine tiefe Einbindung in das Vorhaben",
       "Zufriedenstellen: gezielt informieren, nicht verärgern, aber nicht in Entscheidungen einbeziehen",
-      "Eng managen: intensive Kommunikation, kurze Abstimmungswege und Beteiligung an Entscheidungen",
+      "Eng managen: intensive Kommunikation, kurze Abstimmungswege und volle Beteiligung an allen Entscheidungen",
       "Beobachten: nur bei Bedarf informieren, ansonsten kein besonderer Aufwand für diesen Beteiligten im Projekt"
     ],
     "loesungIndex": 1,
@@ -1994,7 +1994,7 @@
     "optionen": [
       "FP(C) = 3 Tage; C kann um bis zu 3 Tage verzögert werden, ohne D zu beeinträchtigen.",
       "FP(C) = 0 Tage; C liegt auf dem kritischen Weg und darf sich keinen Tag verzögern.",
-      "FP(C) = 8 Tage; maßgeblich ist der früheste Endzeitpunkt von C, nicht der Abstand zu D.",
+      "FP(C) = 8 Tage; maßgeblich ist der früheste Endzeitpunkt von C, nicht der von D.",
       "FP(C) = 11 Tage; maßgeblich ist der früheste Anfangszeitpunkt des Nachfolgers D."
     ],
     "loesungIndex": 0,
@@ -2169,7 +2169,7 @@
     "frage": "Die Projektleiterin der Lindenhofer Druckerei GmbH sammelt Einträge für den Terminplan einer Softwareeinführung. Welcher Eintrag ist ein Meilenstein?",
     "optionen": [
       "Abnahme des Testsystems durch den Fachbereich am Freitag, 15. März",
-      "Daten aus dem Altsystem migrieren, zehn Arbeitstage ab dem 1. März",
+      "Daten aus dem Altsystem migrieren, zehn volle Arbeitstage ab dem 1. März",
       "Anwender in mehreren Gruppen während des ganzen Monats April schulen",
       "Wöchentliche Statusbesprechung der Projektleitung mit dem Team"
     ],
@@ -2205,7 +2205,7 @@
     "optionen": [
       "Als Prüfpunkt: Liegt das Ergebnis zum Termin vor, kann die nächste Phase beginnen",
       "Als Zeitpuffer: Er hält einige Tage frei, falls sich der Pilotbetrieb verzögert",
-      "Als Arbeitspaket: Er fasst alle Aufgaben des Pilotbetriebs zu einer Einheit zusammen",
+      "Als Arbeitspaket: Er bündelt alle Aufgaben des Pilotbetriebs zu einer Einheit",
       "Als Einsatzplan: Er legt fest, wer im Pilotbetrieb welche Aufgaben übernimmt"
     ],
     "loesungIndex": 0,
@@ -2365,7 +2365,7 @@
     "optionen": [
       "Forming — das Team findet zusammen und lernt sich kennen.",
       "Storming — Konflikte und Klärung von Rollen entstehen.",
-      "Norming — das Team einigt sich auf Regeln und Rollen.",
+      "Norming — das Team einigt sich auf klare Regeln und Rollen.",
       "Performing — das Team arbeitet stabil und effizient zusammen."
     ],
     "loesungIndex": 1,
@@ -3082,7 +3082,7 @@
       "Er berührt Zielvorgabe und begrenzte Ressourcen zugleich: Beide sind Definitionsmerkmale. Die Erweiterung ist deshalb zu vereinbaren und in Ziel-, Termin- und Kostenplan aufzunehmen, sonst verliert das Projekt seinen Maßstab.",
       "Er ist unproblematisch, weil das Merkmal der Komplexität ausdrücklich mehrere Teilaufgaben zulässt: Eine zusätzliche Aufgabe bleibt innerhalb des vereinbarten Rahmens und muss weder vereinbart noch nachgeplant werden.",
       "Er ist abzulehnen, weil die Einmaligkeit eines Projektes jede Änderung am ursprünglich beschriebenen Umfang ausschließt: Was einmal festgelegt wurde, darf bis zum Projektende in keinem Punkt mehr verändert werden.",
-      "Er ist ohne Weiteres erfüllbar, sofern das Team die zusätzliche Arbeitszeit dafür aufbringt: Zielvorgabe und begrenzte Ressourcen gelten für den Auftraggeber, nicht für den Auftragnehmer, und bleiben von Zusatzwünschen unberührt."
+      "Er ist ohne Weiteres erfüllbar, sofern das Team die Zusatzzeit aufbringt: Zielvorgabe und begrenzte Ressourcen gelten nur für den Auftraggeber, nicht für den Auftragnehmer, und bleiben von Zusatzwünschen unberührt."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -4158,7 +4158,7 @@
     "optionen": [
       "Der Strukturplan zerlegt das Projekt vollständig in Arbeitspakete und ist die Grundlage für Termine und Kosten. Ein Balkenplan ordnet nur, was bereits bekannt ist — Vollständigkeit kann er nicht herstellen.",
       "Der Balkenplan war die richtige Wahl, denn er zeigt Dauer und Abhängigkeiten. Dass einzelne Arbeiten fehlten, liegt an der Schätzung der Vorgangsdauern und ließe sich allein durch großzügigere Puffer auffangen.",
-      "Beide Pläne leisten dasselbe und unterscheiden sich nur in der Darstellung. Der Fehler liegt darin, dass der Projektleiter die acht Vorgänge nicht mit dem Auftraggeber abgestimmt und freigegeben hat.",
+      "Beide Pläne leisten im Grunde dasselbe und unterscheiden sich nur in der Darstellung. Der Fehler liegt darin, dass der Projektleiter die acht Vorgänge nicht vorab mit dem Auftraggeber abgestimmt und freigegeben hat.",
       "Ein Strukturplan hätte hier nichts geändert: Er hält ausschließlich Termine fest und wird aus dem Balkenplan abgeleitet, sobald dessen Vorgänge und deren Reihenfolge feststehen."
     ],
     "loesungIndex": 0,
@@ -4467,7 +4467,7 @@
     "optionen": [
       "Er weist Abhängigkeiten, Puffer und den kritischen Pfad rechnerisch aus",
       "Er stellt die Vorgänge maßstabsgetreu auf einer Zeitachse als Balken dar",
-      "Er benötigt weniger Pflegeaufwand und ist für Laien leichter zu lesen",
+      "Er benötigt deutlich weniger Pflegeaufwand und ist für Laien leichter zu lesen",
       "Er erlaubt es, den Vorgängen unmittelbar Kosten und Ressourcen zuzuordnen"
     ],
     "loesungIndex": 0,
@@ -4861,7 +4861,7 @@
       "Norming – Team hat Spielregeln etabliert und arbeitet nach geteilten Standards",
       "Forming – Team steckt noch in der Orientierungsphase und sucht seine Rollen",
       "Storming – Konflikte um Rollen und Arbeitsweisen sind noch ungelöst",
-      "Performing – Team arbeitet hochgradig produktiv und vollständig selbstorganisiert"
+      "Performing – Team arbeitet sehr produktiv und vollständig selbstorganisiert"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -5406,7 +5406,7 @@
     "optionen": [
       "Standardanfragen werden rund um die Uhr automatisch beantwortet und entlasten den First-Level-Support",
       "Der Third-Level-Support wird durch den Chatbot vollständig ersetzt und kann entfallen",
-      "Der Chatbot liefert garantiert immer fachlich korrekte Antworten, eine Prüfung erübrigt sich",
+      "Der Chatbot liefert garantiert immer fachlich korrekte Antworten, sodass jede Prüfung durch Mitarbeiter entfällt",
       "Service-Level-Agreements werden durch den Chatbot überflüssig, weil Anfragen sofort beantwortet werden"
     ],
     "loesungIndex": 0,

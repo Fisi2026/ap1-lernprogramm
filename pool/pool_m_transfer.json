@@ -55,7 +55,7 @@
     "optionen": [
       "Gesamtpuffer = SAZ − FAZ = 8 − 5 = 3 Tage; eine Verzögerung von 4 Tagen überschreitet den Puffer um 1 Tag und verschiebt den Endtermin um 1 Tag.",
       "Gesamtpuffer = SAZ + FAZ = 8 + 5 = 13 Tage; eine Verzögerung von 4 Tagen ist damit für den Endtermin völlig unkritisch.",
-      "Der Puffer beträgt genau 4 Tage, die Verzögerung wird dadurch exakt aufgefangen und der Endtermin bleibt unverändert bestehen.",
+      "Der Puffer beträgt genau 4 Tage, weil er der Dauer der Verzögerung entspricht; diese wird dadurch exakt aufgefangen und der Endtermin bleibt unverändert bestehen.",
       "Ohne Kenntnis des gesamten kritischen Pfades lässt sich der Gesamtpuffer eines einzelnen Vorgangs nicht bestimmen; FAZ und SAZ allein reichen dafür nicht aus."
     ],
     "loesungIndex": 0,

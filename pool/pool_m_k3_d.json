@@ -213,7 +213,7 @@
     "frage": "Das Diagnosewerkzeug zeigt für die SSD eines Messrechners der Hollmann Gerätebau GmbH den SMART-Status „Vorsicht“: die Zahl der neu zugewiesenen Sektoren steigt. Was ist der richtige nächste Schritt?",
     "optionen": [
       "Sofort die Daten sichern und den Austausch des Datenträgers planen, weil ein Ausfall droht",
-      "Den Datenträger formatieren, weil die SMART-Warnung danach dauerhaft verschwunden ist",
+      "Den Datenträger vollständig formatieren, weil die SMART-Warnung danach dauerhaft verschwunden ist",
       "Zuerst eine Oberflächenprüfung mit chkdsk /r starten und erst bei weiteren Fehlern die Daten sichern",
       "Den Arbeitsspeicher tauschen, weil neu zugewiesene Sektoren immer durch defekten RAM entstehen"
     ],
@@ -248,7 +248,7 @@
     "frage": "Ein Arbeitsplatzrechner stürzt unregelmäßig mit wechselnden Bluescreens ab – in unterschiedlichen Programmen und ohne erkennbaren Auslöser. Welche Prüfung liegt zuerst nahe?",
     "optionen": [
       "Den Arbeitsspeicher mit einem Speichertest (z. B. Memtest86) über mehrere Durchläufe prüfen",
-      "Den Grafiktreiber deinstallieren und dauerhaft mit dem Standardtreiber weiterarbeiten",
+      "Den Grafiktreiber vollständig deinstallieren und dauerhaft mit dem Standardtreiber weiterarbeiten",
       "Die Festplatte defragmentieren, weil fragmentierte Systemdateien wechselnde Stop-Codes auslösen",
       "Nur das Benutzerprofil neu anlegen, weil Hardwarefehler grundsätzlich keine Bluescreens auslösen"
     ],
@@ -435,7 +435,7 @@
       "Binnen 1 Stunde muss das Systemhaus tätig werden, binnen 8 Stunden muss der Service wieder laufen",
       "Binnen 1 Stunde muss die Störung behoben sein; die 8 Stunden sind die Frist für die ganze Dokumentation",
       "Binnen 1 Stunde muss das Systemhaus eine Ersatzlösung stellen, binnen 8 Stunden einen Techniker vor Ort haben",
-      "Nach 8 Stunden ohne Lösung endet das SLA automatisch, und das Unternehmen muss neu beauftragen"
+      "Nach 8 Stunden ohne Lösung endet das SLA automatisch, und das Unternehmen muss das Systemhaus neu beauftragen"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -546,7 +546,7 @@
       "Die Garantie ist eine freiwillige Herstellerzusage; die gesetzliche Gewährleistung gegen den Verkäufer besteht davon unabhängig",
       "Die Garantie ersetzt die Gewährleistung, daher kann sich das Unternehmen nur noch an den Hersteller wenden",
       "Die Gewährleistung ist eine freiwillige Herstellerzusage, die Garantie gilt dagegen per Gesetz für zwei Jahre",
-      "Die Garantie gilt nur, wenn die SSD direkt beim Hersteller gekauft wurde; sonst bleibt allein die Gewährleistung gegen den Händler"
+      "Die Garantie gilt nur beim Direktkauf der SSD beim Hersteller; sonst bleibt allein die Gewährleistung gegen den Händler"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [

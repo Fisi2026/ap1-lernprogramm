@@ -434,8 +434,8 @@
     "frage": "Die Lahntaler Lagertechnik GmbH erhält folgende E-Mail von ihrem Lieferanten: \"Due to supply chain disruptions, the delivery of your steel components order #4521 is delayed by two weeks. We apologize for the inconvenience and will notify you immediately once the shipment leaves our facility. Thank you for your patience.\" – Wann werden die Stahlkomponenten voraussichtlich ankommen?",
     "optionen": [
       "Zwei Wochen später als ursprünglich geplant",
-      "Sofort nach Versand aus der Fabrik",
-      "Innerhalb von 48 Stunden",
+      "Sofort, sobald die Ware die Fabrik verlassen hat",
+      "Innerhalb von 48 Stunden nach der Versandmeldung",
       "Erst nach Bestätigung durch die Lahntaler GmbH"
     ],
     "loesungIndex": 0,
@@ -512,7 +512,7 @@
       "Die Lizenz an eine andere Partei weiterzugeben ohne schriftliche Genehmigung des Anbieters",
       "Die Software auf genau einem einzelnen Computer zu nutzen, wie im Text beschrieben",
       "Die Lizenz für sich exklusiv, also unter Ausschluss anderer Nutzer, zu beanspruchen",
-      "Den Anbieter vorab schriftlich um seine Zustimmung zur Weitergabe der Lizenz an einen Dritten zu bitten"
+      "Den Anbieter schriftlich um Zustimmung zur Weitergabe der Lizenz an Dritte zu bitten"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -545,8 +545,8 @@
     "frage": "Amöneburger Datendienste GmbH lädt ihre Daten in die Cloud. Der SLA-Vertrag enthält: \"Service Availability Guarantee: 99.9% uptime per calendar month, measured between 6:00 AM and 6:00 PM Monday through Friday. Excluded from this guarantee: scheduled maintenance, force majeure events, and network issues outside our data center.\" – Für welchen Zeitraum gilt die 99,9%-Verfügbarkeit?",
     "optionen": [
       "Nur Montag bis Freitag, 6:00 bis 18:00 Uhr",
-      "Für alle 7 Tage der Woche, rund um die Uhr",
-      "Für Wochentage, ohne geplante Wartungen",
+      "An allen sieben Tagen der Woche, rund um die Uhr",
+      "Werktags ganztägig, außer bei geplanter Wartung",
       "Für jeden Monatstag, außer bei Katastrophen"
     ],
     "loesungIndex": 0,
@@ -624,7 +624,7 @@
       "Das Gerät für 30 Sekunden neu starten und prüfen, ob die Firmware aktuell ist",
       "Sofort den Level-3-Support des Herstellers kontaktieren",
       "Das Fehlerprotokoll auswerten, um die Ursache der Störung zu diagnostizieren",
-      "Den Drucker dauerhaft ausschalten und umgehend durch ein neues Gerät ersetzen lassen"
+      "Den Drucker dauerhaft ausschalten und sofort durch ein neues Gerät ersetzen"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
