@@ -338,13 +338,17 @@ if (cmd === "themen") {
   if (!ueber.length) out("   keine");
   /* 3) RANG-VERTEILUNG (A130 Teil I, 09.12.2026): Laengenrang der richtigen Option je Modul, Ziel ~25 % je Rang 2-4.
      Ratsche je Modul: laengen_ausnahmen.json "rang2_max_prozent" (Waechter 5b in tests/test_didaktik.js). */
-  const RM2 = KONF.rang2_max_prozent || {};
+  const RM2 = KONF.rang2_max_prozent || {}, RF = KONF.rang_fenster || { module: [] };
   out("");
   out("3) RANG der richtigen Option nach Laenge (1 = laengste): Anzahl 1/2/3/4, Anteil Rang 2, Ratsche");
   Object.keys(rangM).sort().forEach(m => {
     const e = rangM[m], p2 = 100 * e.r[1] / e.n;
-    out("   " + m + "  n=" + String(e.n).padStart(3) + "  " + e.r.join("/") + "  Rang2 " + p2.toFixed(1) + " %  Ratsche " +
-        (RM2[m] === undefined ? "FEHLT" : RM2[m] + " %") + (RM2[m] !== undefined && p2 > RM2[m] ? "  ROT" : ""));
+    const kopf = "   " + m + "  n=" + String(e.n).padStart(3) + "  " + e.r.join("/") + "  Rang2 " + p2.toFixed(1) + " %  ";
+    if (RF.module.includes(m)) {
+      const raus = e.r.some(a => 100 * a / e.n < RF.min_prozent || 100 * a / e.n > RF.max_prozent);
+      out(kopf + "Fenster " + RF.min_prozent + "-" + RF.max_prozent + " %" + (raus ? "  ROT" : ""));
+    } else out(kopf + "Ratsche " + (RM2[m] === undefined ? "FEHLT" : RM2[m] + " %") +
+        (RM2[m] !== undefined && p2 > RM2[m] ? "  ROT" : ""));
   });
 } else if (cmd === "firmen") {
   /* firmen [modul] – EINGEFUEHRT 25.08.2026.

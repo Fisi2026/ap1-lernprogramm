@@ -413,10 +413,14 @@ export function genDatenmengen(rng?: Zufall): Generatoraufgabe {
   }
   const gbit = pick([1, 2, 4, 8], r);            // gbit2gibit
   const gibit = Math.round(gbit * 1000000000 / 1073741824 * 1000) / 1000;
+  /* Zugprobe-Rest (11.12.2026, pruefer-Kann): „1.863“ ist deutsch gelesen 1863 – die Punktform stand in der Liste und
+     liess so auch „1863“ gelten. Sie bleibt nur, wo sie keine Tausendergruppe ist („0.931“). */
+  const punkt = String(gibit);
+  const schreibweisen = /^[1-9][0-9]{0,2}\.[0-9]{3}$/.test(punkt) ? [punkt.replace(".", ",")] : [punkt.replace(".", ","), punkt];
   return {
     typ: "generator", generator: "datenmengen",
     frage: "Ein Netzwerk-Link überträgt " + gbit + " Gbit/s (dezimal). Wie viel Gibit/s (binär) sind das? Runden Sie auf 3 Nachkommastellen.",
-    antwort: zahlAntworten([String(gibit).replace(".", ","), String(gibit)], ["gibit/s", "gibit"]),
+    antwort: zahlAntworten(schreibweisen, ["gibit/s", "gibit"]),
     einheit: "Gibit/s",
     weg: [
       gbit + " Gbit = " + gbit + " × 10⁹ Bit",

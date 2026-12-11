@@ -309,3 +309,31 @@ describe("Nutzer-Entscheid 11.12.2026: Komma und Tausenderpunkt", () => {
     expect(zahlMitEinheit("7.1", true)).toEqual({ wert: 7.1, einheit: "" });
   });
 });
+
+/* Zugprobe-Rest (11.12.2026): die Kann-Punkte aus docs/befunde/zugprobe_2026-12/umsetzung_code_rest.md. */
+describe("Zugprobe-Rest: Kann-Punkte", () => {
+  it("gbit2gibit: „1863“ und „1.863“ sind nicht 1,863; „1,863“ und „0.931“ bleiben richtig", () => {
+    const gesehen = new Set<string>();
+    for (let s = 1; s <= 500; s++) {
+      const d = als(genDatenmengen(seed(s)));
+      if (d.einheit !== "Gibit/s") continue;
+      const komma = d.antwort![0]!;
+      gesehen.add(komma);
+      expect(bewerteZufall(d, [komma]), komma).toEqual([true]);
+      expect(bewerteZufall(d, [komma + " Gibit/s"]), komma).toEqual([true]);
+      const punkt = komma.replace(",", "."), ohne = komma.replace(",", "");
+      const tausender = !komma.startsWith("0,");
+      expect(bewerteZufall(d, [punkt]), punkt).toEqual([!tausender]);
+      expect(bewerteZufall(d, [punkt + " Gibit/s"]), punkt).toEqual([!tausender]);
+      expect(bewerteZufall(d, [ohne]), ohne).toEqual([false]);
+    }
+    expect([...gesehen].sort()).toEqual(["0,931", "1,863", "3,725", "7,451"]);
+  });
+  it("IP-Form mit Einheit ist eine Menge, ohne Einheit eine Adresse", () => {
+    expect(zahlMitEinheit("1.200.150.100 €")).toEqual({ wert: 1200150100, einheit: "eur" });
+    expect(gradeLuecke(["1.200.150.100 €"], "1200150100")).toBe(true);
+    expect(gradeLuecke(["1.200.150.100 €"], "1200150100 €")).toBe(true);
+    expect(zahlMitEinheit("192.168.100.128")).toBeNull();
+    expect(gradeLuecke(["192.168.100.128"], "192168100128")).toBe(false);
+  });
+});

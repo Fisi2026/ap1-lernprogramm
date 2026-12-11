@@ -17,14 +17,14 @@
   },
   {
    "id": "A131",
-   "titel": "Zugprobe Fragenqualität: Release v2.14.30 gebaut (BUILD_LOG 409); offen: Live-Prüfung im Browser, Postfach PR 1 + PR 2, 4 Kann-Punkte Bewertung (umsetzung_code_rest.md, v. a. gbit2gibit listet „1.863“)",
+   "titel": "Zugprobe Fragenqualität: v2.14.30 live geprüft (BUILD_LOG 410); offen: Nutzer-Entscheid, ob „1.019.60 €“ als 1.019,60 € zählt (letzter Kann-Punkt Bewertung mit Folge)",
    "status": "offen",
    "wer": "chat",
    "beleg": "PLAN_ZUGPROBE, Nutzer 10.12. · BUILD_LOG 406"
   },
   {
    "id": "A132",
-   "titel": "Antwortlängen überarbeiten nach der Zugprobe (E096 F6: erst Längenwächter auf Rang-Fenster, dann MC-Inhaltsrunde modulweise, M08 zuerst)",
+   "titel": "Antwortlängen (E096 F6): Rang-Fenster gebaut, M08 überarbeitet (BUILD_LOG 410); offen: MC-Inhaltsrunde der übrigen Module, `tools/apply_batch.py` auf das Rang-Fenster nachziehen, Release für M08 (Bump fragen)",
    "status": "offen",
    "wer": "chat",
    "beleg": "E096 F6, Nutzer 10.12."

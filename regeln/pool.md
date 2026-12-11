@@ -328,3 +328,8 @@ begriffe` sucht zuerst den BEGRIFF und erst in dessen Fenster die verbotenen Nac
 „Kern-Absicherung“ gar nicht. Ausserdem faellt `fenster: 0` still auf 200 zurueck (`b.fenster || 200`).
 ►► **Regel:** Den Anker nach dem Wort waehlen, das AN der Fehlerstelle steht (hier „Baustein“), nicht nach dem
 richtigen Fachbegriff – und erst eintragen, wenn die Gegenprobe am Ur-Zustand die Fundstelle MELDET (hier 0 → 1 → 0).
+
+### 11.12.2026 – Längenwächter: Rang-Fenster je Modul (A132, E096 F6)
+►► Module in `laengen_ausnahmen.json` `rang_fenster.module` (bisher M08): die richtige Antwort liegt auf jedem Längenrang 1–4 in 10–40 % der Fragen,
+Rang 1 höchstens 1,15 × längster Distraktor. Alle anderen Module: weiter 3-%-Schwelle „richtige = längste“ und Rang-2-Ratsche.
+Nächstes Modul: in `module` eintragen, aus `rang2_max_prozent` streichen. ⚠️ `tools/apply_batch.py` weist „richtige = längste“ noch für jede neue Frage ab, auch in M08.

@@ -55,7 +55,7 @@
     "optionen": [
       "Jederzeit fristlos ohne Angabe von Gründen.",
       "Mit einer Frist von zwei Wochen zum Monatsende.",
-      "Mit vierwöchiger Frist bei triftigem Grund",
+      "Mit vierwöchiger Frist, bei triftigem Grund.",
       "Nur durch den Betrieb, nicht durch den Azubi."
     ],
     "loesungIndex": 0,
@@ -89,8 +89,8 @@
     "frage": "Nach Ablauf der Probezeit möchte ein Auszubildender seine Ausbildung abbrechen und einen anderen Beruf erlernen. Welche Kündigungsfrist muss eingehalten werden?",
     "optionen": [
       "Mit einer Kündigungsfrist von vier Wochen, schriftlich und mit Angabe des Grundes.",
-      "Mit einer Frist von zwei Wochen zum Ende einer Woche.",
-      "Sofortige Kündigung ohne Frist und ohne Grund.",
+      "Mit einer Frist von zwei Wochen zum Ende einer Woche, schriftlich und mit Angabe des Grundes.",
+      "Mit sofortiger Wirkung, schriftlich, aber ohne dass dafür ein Grund genannt werden muss.",
       "Mit einer Frist von vier Wochen, aber nur zum 15. oder zum Ende eines Kalendermonats."
     ],
     "loesungIndex": 0,
@@ -125,7 +125,7 @@
     "optionen": [
       "Vor Aufnahme der Tätigkeit und danach mindestens jährlich.",
       "Nur einmalig beim Eintritt in den Betrieb, danach nicht mehr.",
-      "Nur bei Unfällen oder Betriebsunfällen.",
+      "Erst nach einem Arbeitsunfall, dann für die betroffene Abteilung.",
       "Auf Wunsch des Betriebsrats, mindestens alle zwei Jahre."
     ],
     "loesungIndex": 0,
@@ -262,9 +262,9 @@
     "frage": "Welche Aussage zu den Pflichten eines Auszubildenden ist korrekt?",
     "optionen": [
       "Der Auszubildende muss das Berichtsheft (Ausbildungsnachweis) regelmäßig führen und der Ausbildungsbetrieb muss dies ermöglichen.",
-      "Der Auszubildende muss das Berichtsheft nur auf Wunsch des Betriebsrats führen.",
+      "Der Auszubildende muss das Berichtsheft (Ausbildungsnachweis) nur dann führen, wenn der Betriebsrat dies verlangt.",
       "Das Berichtsheft wird freiwillig geführt und spielt für die Zulassung zur Abschlussprüfung keinerlei Rolle, weil es kein Prüfungsdokument ist",
-      "Der Berufsschullehrer muss das Berichtsheft kontrollieren und unterzeichnen."
+      "Der Berufsschullehrer muss das Berichtsheft (Ausbildungsnachweis) wöchentlich kontrollieren und anstelle des Ausbilders unterzeichnen."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -391,9 +391,9 @@
     "frage": "In der Werkstatt der Rellinger Metallwerkstatt GmbH ereignet sich beinahe ein Unfall, weil ein Azubi ohne Schutzbrille an der Schleifmaschine arbeitet. Wer trägt die grundsätzliche Verantwortung für die Arbeitssicherheit im Betrieb — und welche Pflicht haben die Beschäftigten selbst?",
     "optionen": [
       "Der Arbeitgeber trägt die Verantwortung (Gefährdungsbeurteilung, Schutzausrüstung, Unterweisung); die Beschäftigten müssen die Maßnahmen befolgen und Gefahren melden.",
-      "Jeder Beschäftigte ist allein für seine eigene Sicherheit verantwortlich; den Arbeitgeber trifft lediglich die Pflicht, die Schutzausrüstung zu bezahlen und bereitzuhalten.",
-      "Die Berufsgenossenschaft trägt die Verantwortung im Betrieb und muss die Beschäftigten täglich kontrollieren.",
-      "Der Betriebsrat ist verantwortlich und haftet bei Arbeitsunfällen."
+      "Die Verantwortung trägt der einzelne Beschäftigte selbst (Eigenverantwortung), nicht der Arbeitgeber; dieser muss die Schutzausrüstung bezahlen und bereitlegen, mehr schuldet er nicht.",
+      "Die Berufsgenossenschaft trägt die Verantwortung im Betrieb (Unfallversicherung) und muss die Beschäftigten täglich kontrollieren; diese müssen ihr festgestellte Mängel melden.",
+      "Der Betriebsrat trägt die Verantwortung (Mitbestimmung) und haftet bei Arbeitsunfällen; die Beschäftigten müssen seine Vorgaben zum Arbeitsschutz befolgen und ihm Gefahren melden."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -481,8 +481,8 @@
     "optionen": [
       "Es gelten 30 Tage, weil der Tarifvertrag die für den Beschäftigten günstigere Regelung enthält",
       "Es gelten 26 Tage, weil der Arbeitsvertrag als jüngere und speziellere Vereinbarung vorgeht",
-      "Es gelten 28 Tage, weil bei einer Abweichung zwischen beiden Regelungen der Mittelwert anzusetzen ist",
-      "Es gelten 24 Werktage, weil bei widersprüchlichen Angaben der gesetzliche Mindesturlaub greift"
+      "Es gelten 28 Tage, weil bei abweichenden Regelungen der Mittelwert aus beiden anzusetzen ist",
+      "Es gelten 24 Werktage, weil bei widersprüchlichen Angaben das Bundesurlaubsgesetz greift"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -515,9 +515,9 @@
     "frage": "Welche Aussage zum Jugendarbeitsschutzgesetz (JArbSchG) ist korrekt?",
     "optionen": [
       "Jugendliche unter 18 Jahren dürfen maximal 8 Stunden täglich und 40 Stunden pro Woche arbeiten. Nachtarbeit (zwischen 20:00 und 06:00 Uhr) ist grundsätzlich nicht erlaubt.",
-      "Jugendliche dürfen beliebig viele Stunden pro Woche arbeiten, solange sie die Berufsschule besuchen.",
+      "Jugendliche dürfen pro Woche beliebig viele Stunden arbeiten, wenn der Betrieb das verlangt, solange sie nebenher die Berufsschule besuchen. Auch Nachtarbeit (nach 20:00 Uhr) ist dann erlaubt.",
       "Das Jugendarbeitsschutzgesetz erlaubt Nachtarbeit für alle Auszubildenden, soweit sie zum Erreichen des Ausbildungsziels erforderlich ist und der Betrieb sie vorher schriftlich anordnet.",
-      "Jugendliche dürfen nur 4 Stunden pro Tag arbeiten und müssen ansonsten Unterricht haben."
+      "Jugendliche dürfen höchstens 4 Stunden pro Tag im Betrieb arbeiten und müssen ansonsten Unterricht haben."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -550,9 +550,9 @@
     "frage": "Welche Aussage zum Urlaub nach dem Bundesurlaubsgesetz (BUrlG) ist korrekt?",
     "optionen": [
       "24 Werktage bei Sechstagewoche (§ 3 BUrlG); für Jugendliche gestaffelt mehr (§ 19 JArbSchG)",
-      "Der Urlaub beträgt 10 Werktage pro Jahr für alle Arbeitnehmer.",
-      "Jugendliche unter 18 Jahren haben keinen besonderen Urlaubsanspruch, es gilt allein das BUrlG",
-      "Der Urlaub ist stets zusammenhängend zu gewähren"
+      "10 Werktage bei Sechstagewoche (§ 3 BUrlG) für alle Arbeitnehmer, auch für Jugendliche unter 18",
+      "Für Jugendliche unter 18 Jahren gilt derselbe gesetzliche Mindesturlaub wie für Erwachsene (§ 3 BUrlG)",
+      "Der Urlaub ist stets am Stück zu gewähren; eine Teilung ist selbst aus betrieblichen Gründen unzulässig"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -629,8 +629,8 @@
     "optionen": [
       "Nur aus wichtigem Grund, schriftlich und unter Angabe des Grundes (§ 22 Abs. 2 Nr. 1, Abs. 3 BBiG)",
       "Der Betrieb kann jederzeit ohne Frist kündigen, gleich ob die Probezeit abgelaufen ist oder nicht",
-      "Der Betrieb kann mit 2 Wochen Frist ohne Grund kündigen.",
-      "Nach der Probezeit kann nur der Auszubildende kündigen"
+      "Der Betrieb kann mit zwei Wochen Frist ohne Angabe eines Grundes kündigen (ordentliche Kündigung)",
+      "Nach der Probezeit kann nur noch der Auszubildende das Ausbildungsverhältnis kündigen"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -888,7 +888,7 @@
     "optionen": [
       "Unterricht samt Pausen und notwendiger Wegezeit zwischen Schule und Betrieb wird angerechnet (§ 15 Abs. 2 BBiG); ein Berufsschultag mit mehr als 5 Unterrichtsstunden zählt einmal pro Woche mit der durchschnittlichen täglichen Ausbildungszeit.",
       "Berufsschulzeit wird nicht auf die Arbeitszeit angerechnet; der Azubi muss den Unterricht zusätzlich zur vollen betrieblichen Wochenarbeitszeit ableisten und die dadurch entstandenen Fehlzeiten anschließend im Betrieb vollständig nacharbeiten.",
-      "Nur reine Unterrichtszeit wird angerechnet, nicht Pausen oder Wegezeit.",
+      "Angerechnet wird nur die reine Unterrichtszeit (ohne Pausen); die Pausen und die notwendige Wegezeit zwischen Berufsschule und Betrieb zählen nicht zur Ausbildungszeit, und die dadurch fehlenden Minuten muss der Azubi anschließend im Betrieb nachholen.",
       "Die Anrechnung hängt vom Tarifvertrag ab und ist nicht gesetzlich geregelt."
     ],
     "loesungIndex": 0,
@@ -1044,9 +1044,9 @@
     "frage": "Ein Auszubildender kommt wiederholt zu spät zum Dienst (3× in 2 Monaten, immer 15 Minuten). Der Betrieb der Uetersener Schlosserei GmbH will sofort fristlos kündigen. Ist das zulässig?",
     "optionen": [
       "Nein – vor einer fristlosen Kündigung muss der Betrieb abmahnen und Gelegenheit zur Besserung geben",
-      "Ja, wiederholte Unpünktlichkeit rechtfertigt die sofortige fristlose Kündigung ohne Abmahnung",
-      "Der Betrieb muss lediglich eine Frist von zwei Wochen zum Monatsende einhalten",
-      "Der Betrieb kann ohne vorherige Abmahnung kündigen, sofern die Verspätungen im Berichtsheft vermerkt sind"
+      "Ja, wiederholte Unpünktlichkeit ist ein wichtiger Grund und rechtfertigt die fristlose Kündigung ohne Abmahnung",
+      "Nein, der Betrieb muss aber eine Frist von zwei Wochen zum Monatsende einhalten, dann darf er kündigen",
+      "Ja, der Betrieb kann ohne vorherige Abmahnung kündigen, sofern die Verspätungen im Berichtsheft vermerkt sind."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -1126,9 +1126,9 @@
     "frage": "Welche der folgenden Themen werden TYPISCHERWEISE NICHT in einem Tarifvertrag geregelt?",
     "optionen": [
       "Individuelle Beförderungsentscheidungen für einzelne Beschäftigte",
-      "Entgelt: Löhne, Gehälter, Zulagen und Sonderzahlungen",
+      "Entgelt: Löhne, Gehälter, Zulagen, Zuschläge und jährliche Sonderzahlungen",
       "Arbeitszeit: Wochenstunden, Pausen und Verteilung auf die Wochentage",
-      "Urlaubsdauer und weitere Freistellungsansprüche"
+      "Urlaubsdauer, Urlaubsgeld und weitere Ansprüche auf bezahlte Freistellung"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -1336,9 +1336,9 @@
     "frage": "Welche Aussage zu Betriebsrat und JAV bei der Norderstedter Anlagentechnik GmbH (80 Mitarbeiter, davon 25 Jugendliche unter 18 und Auszubildende) ist korrekt?",
     "optionen": [
       "Beide Gremien sind möglich: der Betriebsrat ab 5 Arbeitnehmern (§ 1 BetrVG), die JAV ab 5 Jugendlichen oder Auszubildenden (§ 60 BetrVG)",
-      "Nur der Betriebsrat kommt hier in Betracht; die JAV ist lediglich eine freiwillige Zusatzvertretung ohne eine eigene gesetzliche Grundlage",
+      "Nur der Betriebsrat kommt hier in Betracht (§ 1 BetrVG); die JAV ist eine freiwillige Zusatzvertretung ohne eine eigene gesetzliche Grundlage im BetrVG",
       "Die JAV muss vom Betriebsrat genehmigt werden, bevor sie ihre Arbeit aufnehmen darf",
-      "In Betrieben mit weniger als 100 Beschäftigten ist weder ein Betriebsrat noch eine JAV vorgesehen"
+      "In Betrieben mit weniger als 100 Beschäftigten (hier sind es 80) ist weder ein Betriebsrat noch eine Jugend- und Auszubildendenvertretung vorgesehen"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -1728,7 +1728,7 @@
     "optionen": [
       "Ohne Verbandsmitgliedschaft besteht keine Tarifbindung; es gilt der Einzelvertrag, begrenzt durch die Mindestausbildungsvergütung",
       "Der Betrieb kann Vergütung und Urlaub frei festlegen, weil er nicht im Arbeitgeberverband ist",
-      "Der Tarifvertrag gilt kraft Gesetzes für sämtliche Betriebe der Branche, unabhängig von einer Mitgliedschaft im Arbeitgeberverband",
+      "Der Tarifvertrag gilt kraft Gesetzes für sämtliche Betriebe der Branche, auch ohne Mitgliedschaft im Arbeitgeberverband",
       "Kaltenweider Metallbau muss nur zahlen, was im Arbeitsvertrag steht, egal ob darunter oder darüber."
     ],
     "loesungIndex": 0,
@@ -2040,39 +2040,39 @@
     ]
   },
   {
-   "id": "M08-301",
-   "pruefungsteil": "AP2",
-   "wichtigkeit": {
-     "ap1": 0,
-     "ap2": 3,
-     "grund": "ZPA 2024: T2-WiSo-02.03"
-   },
-   "modul": "M08",
-   "wissenspunkt": {
-    "id": "M08-kapitalgesellschaften",
-    "naehe": "kern"
-   },
-   "thema": "Rechtsformen",
-   "gebiet": "B3",
-   "typ": "mc",
-   "schwierigkeit": 1,
-   "frage": "Nach deutschem Recht ist eine GmbH charakterisiert durch:",
-   "optionen": [
-    "Juristische Person, Mindeststammkapital 25.000 EUR, Haftung beschränkt auf Gesellschaftsvermögen",
-    "Juristische Person, Mindeststammkapital 50.000 EUR, zusätzlich unbeschränkte Haftung der Gesellschafter",
-    "Personengesellschaft mit Mindestkapital, beschränkte Haftung",
-    "Gesellschaft mit unbeschränkter Haftung, kein Mindestkapital erforderlich"
-   ],
-   "loesungIndex": 0,
-   "distraktorErklaerungen": [
-    "",
-    "Das Grundkapital der AG beträgt 50.000 EUR, nicht der GmbH; die GmbH hat Stammkapital von 25.000 EUR.",
-    "Eine GmbH ist eine juristische Person, keine Personengesellschaft.",
-    "Eine GmbH verlangt ein Mindestkapital und hat beschränkte Haftung."
-   ],
-   "erklaerungKurz": "GmbH = juristische Person, 25.000 EUR Stammkapital, Haftung begrenzt auf Gesellschaftsvermögen.",
-   "erklaerungLang": "Die GmbH (Gesellschaft mit beschränkter Haftung) ist eine verbreitete Rechtsform für mittelständische Unternehmen. Sie ist eine juristische Person (nicht einfach die Summe ihrer Gesellschafter) mit eigenem Vermögen und Haftung. Das Mindeststammkapital beträgt 25.000 EUR (seit 2008 gibt es zusätzlich die UG (haftungsbeschränkt), die schon ab 1 EUR Stammkapital gegründet werden kann, § 5a GmbHG). Die Gesellschafter haften nicht persönlich — nur die Gesellschaft haftet mit ihrem Vermögen.",
-   "verweis": "Modul 08, Abschnitt 8.8 – GmbH (GmbHG §§ 5, 5a, 13; AktG § 7)"
+    "id": "M08-301",
+    "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2-WiSo-02.03"
+    },
+    "modul": "M08",
+    "wissenspunkt": {
+      "id": "M08-kapitalgesellschaften",
+      "naehe": "kern"
+    },
+    "thema": "Rechtsformen",
+    "gebiet": "B3",
+    "typ": "mc",
+    "schwierigkeit": 1,
+    "frage": "Nach deutschem Recht ist eine GmbH charakterisiert durch:",
+    "optionen": [
+      "Juristische Person, Mindeststammkapital 25.000 EUR, Haftung beschränkt auf Gesellschaftsvermögen",
+      "Juristische Person, Mindeststammkapital 50.000 EUR, zusätzlich unbeschränkte Haftung der Gesellschafter",
+      "Personengesellschaft, Mindeststammkapital 25.000 EUR, Haftung beschränkt auf das Gesellschaftsvermögen",
+      "Juristische Person, für die kein Mindestkapital gilt, mit unbeschränkter Haftung der Gesellschafter"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Das Grundkapital der AG beträgt 50.000 EUR, nicht der GmbH; die GmbH hat Stammkapital von 25.000 EUR.",
+      "Eine GmbH ist eine juristische Person, keine Personengesellschaft.",
+      "Eine GmbH verlangt ein Mindestkapital und hat beschränkte Haftung."
+    ],
+    "erklaerungKurz": "GmbH = juristische Person, 25.000 EUR Stammkapital, Haftung begrenzt auf Gesellschaftsvermögen.",
+    "erklaerungLang": "Die GmbH (Gesellschaft mit beschränkter Haftung) ist eine verbreitete Rechtsform für mittelständische Unternehmen. Sie ist eine juristische Person (nicht einfach die Summe ihrer Gesellschafter) mit eigenem Vermögen und Haftung. Das Mindeststammkapital beträgt 25.000 EUR (seit 2008 gibt es zusätzlich die UG (haftungsbeschränkt), die schon ab 1 EUR Stammkapital gegründet werden kann, § 5a GmbHG). Die Gesellschafter haften nicht persönlich — nur die Gesellschaft haftet mit ihrem Vermögen.",
+    "verweis": "Modul 08, Abschnitt 8.8 – GmbH (GmbHG §§ 5, 5a, 13; AktG § 7)"
   },
   {
    "id": "M08-302",
@@ -2602,39 +2602,39 @@
    }
   },
   {
-   "id": "M08-321",
-   "pruefungsteil": "AP2",
-   "wichtigkeit": {
-     "ap1": 0,
-     "ap2": 2,
-     "grund": "nicht im Katalog: Kaufmannseigenschaft"
-   },
-   "modul": "M08",
-   "wissenspunkt": {
-    "id": "M08-istkaufmann",
-    "naehe": "kern"
-   },
-   "thema": "Kaufmannseigenschaft",
-   "gebiet": "B3",
-   "typ": "mc",
-   "schwierigkeit": 1,
-   "frage": "Nach § 1 HGB ist eine Person Istkaufmann, wenn sie:",
-   "optionen": [
-    "ein Handelsgewerbe betreibt, das nach Art und Umfang einen kaufmännischen Geschäftsbetrieb erfordert",
-    "sich freiwillig in das Handelsregister eintragen lässt und die Kammerbeiträge vollständig entrichtet hat",
-    "Einzelunternehmer ist",
-    "eine Handwerkskammer-Berechtigung hat"
-   ],
-   "loesungIndex": 0,
-   "distraktorErklaerungen": [
-    "",
-    "Die Registereintragung ist Folge der Kaufmannseigenschaft, nicht die Ursache; auch ohne Eintrag kann man Istkaufmann sein.",
-    "Einzelunternehmer sind nicht automatisch Kaufleute — das kommt auf die Art des Gewerbes an.",
-    "Handwerkskammer-Berechtigung ist etwas anderes; Handwerker können Kaufleute sein, müssen aber nicht."
-   ],
-   "erklaerungKurz": "Ein Istkaufmann ist, wer kraft seines Handelsgewerbes einen kaufmännischen Betrieb führt (§ 1 HGB).",
-   "erklaerungLang": "Nach § 1 HGB ist Istkaufmann, wer ein Handelsgewerbe betreibt und dieses nach Art und Umfang einen kaufmännischen Geschäftsbetrieb erfordert. Es ist eine reine Tatsachenfrage, die unabhängig von einer Registereintragung besteht (wobei Kaufleute meist auch eintragen lassen).",
-   "verweis": "Modul 08, Abschnitt 8.7 – Der Istkaufmann (HGB §§ 1–7)"
+    "id": "M08-321",
+    "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "nicht im Katalog: Kaufmannseigenschaft"
+    },
+    "modul": "M08",
+    "wissenspunkt": {
+      "id": "M08-istkaufmann",
+      "naehe": "kern"
+    },
+    "thema": "Kaufmannseigenschaft",
+    "gebiet": "B3",
+    "typ": "mc",
+    "schwierigkeit": 1,
+    "frage": "Nach § 1 HGB ist eine Person Istkaufmann, wenn sie:",
+    "optionen": [
+      "ein Handelsgewerbe betreibt, das nach Art und Umfang einen kaufmännischen Geschäftsbetrieb erfordert",
+      "sich freiwillig in das Handelsregister eintragen lässt und die Kammerbeiträge vollständig entrichtet hat",
+      "als Einzelunternehmer ein Gewerbe, gleich welcher Art und welchen Umfangs, beim Gewerbeamt angemeldet hat",
+      "eine Berechtigung der Handwerkskammer besitzt und in die Handwerksrolle eingetragen ist"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Die Registereintragung ist Folge der Kaufmannseigenschaft, nicht die Ursache; auch ohne Eintrag kann man Istkaufmann sein.",
+      "Einzelunternehmer sind nicht automatisch Kaufleute — das kommt auf die Art des Gewerbes an.",
+      "Handwerkskammer-Berechtigung ist etwas anderes; Handwerker können Kaufleute sein, müssen aber nicht."
+    ],
+    "erklaerungKurz": "Ein Istkaufmann ist, wer kraft seines Handelsgewerbes einen kaufmännischen Betrieb führt (§ 1 HGB).",
+    "erklaerungLang": "Nach § 1 HGB ist Istkaufmann, wer ein Handelsgewerbe betreibt und dieses nach Art und Umfang einen kaufmännischen Geschäftsbetrieb erfordert. Es ist eine reine Tatsachenfrage, die unabhängig von einer Registereintragung besteht (wobei Kaufleute meist auch eintragen lassen).",
+    "verweis": "Modul 08, Abschnitt 8.7 – Der Istkaufmann (HGB §§ 1–7)"
   },
   {
     "id": "M08-322",
@@ -4025,8 +4025,8 @@
     "optionen": [
       "Nein, denn unmittelbar gilt er nur, wenn beide Seiten tarifgebunden sind; es gilt der Einzelvertrag",
       "Ja, denn die Gewerkschaftsmitgliedschaft der Fachkraft allein begründet schon die Tarifbindung",
-      "Ja, denn ein Branchentarifvertrag gilt kraft Gesetzes für alle Betriebe der Branche ohne Mitgliedschaft",
-      "Nein, denn Tarifverträge gelten nur für Auszubildende und nie für ausgelernte Fachkräfte im Betrieb"
+      "Ja, denn ein Branchentarifvertrag gilt kraft Gesetzes für alle Betriebe, auch ohne Mitgliedschaft",
+      "Nein, denn Tarifverträge gelten nur für Auszubildende, nicht für ausgelernte Fachkräfte"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -4139,7 +4139,7 @@
       "Ein Wechsel der Rechtsform, etwa in eine GmbH oder eine UG (haftungsbeschränkt)",
       "Eine Umfirmierung in „Arndt IT-Solutions e.K.“ mit einem neuen Handelsnamen",
       "Eine strikt getrennte Buchführung für das Geschäfts- und das Privatvermögen",
-      "Die Eintragung des Betriebs in Abteilung A (HRA) des Handelsregisters beim Amtsgericht"
+      "Die Eintragung des Betriebs in Abteilung A (HRA) des Handelsregisters"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -4174,7 +4174,7 @@
       "Beim e.K. haftet der Inhaber für den Rest auch privat, bei der GmbH nur das Gesellschaftsvermögen",
       "In beiden Fällen haftet Herr Becker für den Rest privat, weil beide Firmen seinen Namen tragen",
       "Bei der GmbH haftet der Gesellschafter für den Rest privat, beim e.K. nur das Geschäftsvermögen",
-      "In beiden Fällen haftet nur das Geschäftsvermögen, weil beide Firmen im Handelsregister eingetragen sind"
+      "In beiden Fällen bleibt das Privatvermögen geschützt, weil beide im Handelsregister stehen"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [

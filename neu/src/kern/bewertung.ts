@@ -138,12 +138,13 @@ export function zahlMitEinheit(s: unknown, punktDezimal = false): { wert: number
   const p = punktDezimal ? /^([+-]?)([0-9]+\.[0-9]+)$/.exec(t) : null;
   if (p && !/^[1-9][0-9]{0,2}\.[0-9]{3}$/.test(p[2]!)) return { wert: (p[1] === "-" ? -1 : 1) * parseFloat(p[2]!), einheit };
   const z = ZAHL_TEXT.exec(t);
-  if (!z || istIp(t)) return null;
+  if (!z || (einheit === "" && istIp(t))) return null;
   const wert = parseFloat(z[2]!.replace(/[. ]/g, "").replace(",", "."));
   return isFinite(wert) ? { wert: z[1] === "-" ? -wert : wert, einheit } : null;
 }
 /* Zugprobe-Rest (11.12.2026, pruefer-Kann Code A): vier Gruppen wie eine IPv4-Adresse („192.168.100.128“,
-   „255.255.255.255“, pool_m04) sind keine Zahl. Nur wenn die Gruppen 2–4 dreistellig 100–255 sind – „1.000.000.000“ bleibt eine Zahl. */
+   „255.255.255.255“, pool_m04) sind keine Zahl. Nur wenn die Gruppen 2–4 dreistellig 100–255 sind – „1.000.000.000“ bleibt eine Zahl,
+   und mit Einheit dahinter („1.200.150.100 €“) ist es eine Menge, keine Adresse. */
 function istIp(t: string): boolean {
   const g = /^([0-9]{1,3})\.([0-9]{3})\.([0-9]{3})\.([0-9]{3})$/.exec(t);
   return g !== null && Number(g[1]) <= 255 && [g[2], g[3], g[4]].every((x) => Number(x) >= 100 && Number(x) <= 255);

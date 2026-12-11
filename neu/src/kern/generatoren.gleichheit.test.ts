@@ -138,11 +138,15 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
 
   /* Zugprobe P3-Rest2 (10.12.2026, Nutzer-Entscheid „alle Funde umsetzen“): `antwort` darf WACHSEN (Zahl + gefragte
      Einheit, Binaer 8 Bit/Vierergruppen von rechts, Hex „h“) – jede alte Schreibweise muss drinbleiben, alles andere
-     (Frage, Weg, Einheit, Zufallsverbrauch) bleibt gleich. */
+     (Frage, Weg, Einheit, Zufallsverbrauch) bleibt gleich.
+     Einzige Ausnahme (11.12.2026, „Komma ≠ Tausender“): bei Gibit/s faellt die Punktform mit Tausendergruppe („1.863“) weg. */
   const gleichBisAufMehrAntworten = (neu: unknown, alt: unknown, was: string): void => {
     const n = neu as Record<string, unknown>, a = alt as Record<string, unknown>;
     expect({ ...n, antwort: undefined }, was).toEqual({ ...a, antwort: undefined });
-    if (Array.isArray(a.antwort)) for (const x of a.antwort) expect(n.antwort, was).toContain(x);
+    if (Array.isArray(a.antwort)) for (const x of a.antwort) {
+      if (a.einheit === "Gibit/s" && /^[1-9][0-9]{0,2}\.[0-9]{3}(?![0-9])/.test(String(x))) expect(n.antwort, was).not.toContain(x);
+      else expect(n.antwort, was).toContain(x);
+    }
     else expect(n.antwort, was).toEqual(a.antwort);
   };
 
