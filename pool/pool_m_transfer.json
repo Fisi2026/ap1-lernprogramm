@@ -623,7 +623,7 @@
     "frage": "In einem Testprotokoll häufen sich Fehler bei einer bestimmten Funktion. Wie ordnet sich dieser Befund in den PDCA-Zyklus (KVP) ein?",
     "optionen": [
       "Das Testprotokoll gehört zur Check-Phase; aus den Befunden werden in der Act-Phase Korrektur- und Verbesserungsmaßnahmen abgeleitet (KVP).",
-      "Testprotokolle gehören zur Plan-Phase; sie werden vor jeder Entwicklung geschrieben und danach weder geändert noch für Verbesserungen ausgewertet.",
+      "Testprotokolle gehören zur Plan-Phase; sie entstehen vor jeder Entwicklung und werden danach nicht mehr für Verbesserungen ausgewertet.",
       "Die Fehler gehören zur Do-Phase und sind Teil der normalen Umsetzung; sie werden festgehalten, erfordern aber keine weitere Maßnahme.",
       "Der PDCA-Zyklus endet mit der Check-Phase; eine Act-Phase gibt es nicht, die Häufung wird nur dokumentiert und abgelegt."
     ],
