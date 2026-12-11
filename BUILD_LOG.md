@@ -283,3 +283,14 @@
 - `tools/plugin/installiert.txt`: gmail 1.3.35.
 
 **Damit offen:** Plugin fisi 1.3.35 (Kontext-Sparen) im Konto web.de installieren (gmail installiert, BUILD_LOG 408); Vorschlag Maßnahme 2 („Meldungen an die Leitung ≤ 2 Zeilen, Inhalt als Datei“) in regeln/git.md · Zugprobe Fragenqualität: Funde umgesetzt (BUILD_LOG 408); offen: EIN Release (Bump fragen), Live-Prüfung im Browser, Postfach PR 1 + PR 2, 4 Kann-Punkte Bewertung (umsetzung_code_rest.md, v. a. gbit2gibit listet „1.863“) · Antwortlängen überarbeiten nach der Zugprobe (E096 F6: erst Längenwächter auf Rang-Fenster, dann MC-Inhaltsrunde modulweise, M08 zuerst) · Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen
+
+## 11.12.2026 (409) - Leitung 45 (gmail): Release v2.14.30
+
+**Modell:** Sonnet 5.5. **Zerlegung:** nicht teilbar (Version, v2/, CHANGELOG, START_PROMPT, BUILD_LOG in einem Commit).
+- **Nutzer-Freigabe (an Leitung 44, 11.12.):** „Ja, v2.14.30“. Inhalt: alles seit v2.14.29 (BUILD_LOG 398–408); A132 M08 NICHT enthalten.
+- PR #110 gemergt (9392fcd). Der Nicht-Pflicht-Check CodeQL meldete dort 2× „incomplete multi-character sanitization“ in `tests/test_didaktik.js:621/629` (Schriftmessung an eigenen Pool-SVGs, nicht ausgeliefert).
+- `CLAUDE.md` „Arbeitsweise“: Lese-Schritte bündeln (Nutzer-Auftrag Spar-Vorschläge; Skripte nach tools/ ca. 0,1 %, nicht umgesetzt).
+
+- Weiter offen aus dieser Runde: A132 M08 (Patch liegt bereit), CodeQL-Stellen in `tests/test_didaktik.js`, Bewertung Kann-Punkte (Unter-Sitzung fertig, 2 von 4) – alles im Folge-Commit.
+
+**Damit offen:** Plugin fisi 1.3.35 (Kontext-Sparen) im Konto web.de installieren (gmail installiert, BUILD_LOG 408); Vorschlag Maßnahme 2 („Meldungen an die Leitung ≤ 2 Zeilen, Inhalt als Datei“) in regeln/git.md · Zugprobe Fragenqualität: Release v2.14.30 gebaut (BUILD_LOG 409); offen: Live-Prüfung im Browser, Postfach PR 1 + PR 2, 4 Kann-Punkte Bewertung (umsetzung_code_rest.md, v. a. gbit2gibit listet „1.863“) · Antwortlängen überarbeiten nach der Zugprobe (E096 F6: erst Längenwächter auf Rang-Fenster, dann MC-Inhaltsrunde modulweise, M08 zuerst) · Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen

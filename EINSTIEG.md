@@ -16,12 +16,12 @@ naechsten Griff. Verbrauch: die `[limits]`-Zeilen des Plugin-Hooks (seit 12.10. 
 
 ## 2. Stand (aus START_PROMPT.md gezogen)
 
-**APP_VERSION 2.14.29 · app-sw ap1-app-2.14.29 · Pool 1513 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
-**LIVE beim Lerner: v2.14.29 · committet auf main: v2.14.29 · PUSH DURCH**
+**APP_VERSION 2.14.30 · app-sw ap1-app-2.14.30 · Pool 1513 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
+**LIVE beim Lerner: v2.14.30 · committet auf main: v2.14.30 · PUSH DURCH**
 
 ## 3. Naechster Griff (letzter BUILD_LOG-Eintrag)
 
-**Damit offen:** Plugin fisi 1.3.35 (Kontext-Sparen) im Konto web.de installieren (gmail installiert, BUILD_LOG 408); Vorschlag Maßnahme 2 („Meldungen an die Leitung ≤ 2 Zeilen, Inhalt als Datei“) in regeln/git.md · Zugprobe Fragenqualität: Funde umgesetzt (BUILD_LOG 408); offen: EIN Release (Bump fragen), Live-Prüfung im Browser, Postfach PR 1 + PR 2, 4 Kann-Punkte Bewertung (umsetzung_code_rest.md, v. a. gbit2gibit listet „1.863“) · Antwortlängen überarbeiten nach der Zugprobe (E096 F6: erst Längenwächter auf Rang-Fenster, dann MC-Inhaltsrunde modulweise, M08 zuerst) · Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen
+**Damit offen:** Plugin fisi 1.3.35 (Kontext-Sparen) im Konto web.de installieren (gmail installiert, BUILD_LOG 408); Vorschlag Maßnahme 2 („Meldungen an die Leitung ≤ 2 Zeilen, Inhalt als Datei“) in regeln/git.md · Zugprobe Fragenqualität: Release v2.14.30 gebaut (BUILD_LOG 409); offen: Live-Prüfung im Browser, Postfach PR 1 + PR 2, 4 Kann-Punkte Bewertung (umsetzung_code_rest.md, v. a. gbit2gibit listet „1.863“) · Antwortlängen überarbeiten nach der Zugprobe (E096 F6: erst Längenwächter auf Rang-Fenster, dann MC-Inhaltsrunde modulweise, M08 zuerst) · Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen
 
 **Nutzer:** computer-use, scheduled-tasks, mcp-registry in der App abschalten (Maßnahme 5 Kontext-Sparen, je 0 Aufrufe) · Sitzung „Leitung Cloud: Stand nach BUILD_LOG 378“ von Hand archivieren (Nutzer; Auto-Modus lehnte archive_session ab) · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar)
 
