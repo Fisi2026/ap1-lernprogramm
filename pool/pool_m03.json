@@ -488,7 +488,9 @@
         [
           "Lebenszyklus",
           "Nutzungsdauer",
-          "Lebensdauer"
+          "Lebensdauer",
+          "Einsatzzeit",
+          "Einsatzdauer"
         ]
       ],
       "kuer": [
@@ -2331,7 +2333,7 @@
     "unterTyp": "mc",
     "schwierigkeit": 4,
     "frage": "Die Abbildung zeigt die geplante Verkabelung einer Zweigstelle. Welcher Planungsfehler führt im Betrieb zu Problemen?",
-    "svg": "<svg viewBox='0 0 560 240' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect width='560' height='240' fill='#fdfdf5' stroke='#ccc'/><text x='280' y='22' text-anchor='middle' font-size='14' font-weight='bold'>Verkabelungsplan Zweigstelle</text><rect x='30' y='60' width='120' height='45' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='90' y='80' text-anchor='middle' font-size='12'>Technikraum</text><text x='90' y='96' text-anchor='middle' font-size='12'>Switch</text><line x1='150' y1='82' x2='250' y2='82' stroke='#2A2F39' stroke-width='2'/><text x='200' y='75' text-anchor='middle' font-size='11'>Cat 6, 45 m</text><rect x='250' y='60' width='120' height='45' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='310' y='88' text-anchor='middle' font-size='12'>Büro 1 (6 Plätze)</text><line x1='150' y1='140' x2='250' y2='140' stroke='#2A2F39' stroke-width='2'/><text x='200' y='133' text-anchor='middle' font-size='11'>Cat 6, 120 m</text><rect x='250' y='118' width='120' height='45' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='310' y='146' text-anchor='middle' font-size='12'>Lager (2 Plätze)</text><line x1='150' y1='198' x2='250' y2='198' stroke='#2A2F39' stroke-width='2'/><text x='200' y='191' text-anchor='middle' font-size='11'>Cat 6, 30 m</text><rect x='250' y='176' width='120' height='45' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='310' y='204' text-anchor='middle' font-size='12'>Büro 2 (4 Plätze)</text><rect x='30' y='140' width='120' height='45' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='90' y='168' text-anchor='middle' font-size='12'>Patchfeld</text></svg>",
+    "svg": "<svg viewBox='0 0 560 240' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect width='560' height='240' fill='#fdfdf5' stroke='#ccc'/><text x='280' y='22' text-anchor='middle' font-size='14' font-weight='bold'>Verkabelungsplan Zweigstelle</text><rect x='30' y='60' width='120' height='45' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='90' y='80' text-anchor='middle' font-size='12.2'>Technikraum</text><text x='90' y='96' text-anchor='middle' font-size='12.2'>Switch</text><line x1='150' y1='82' x2='250' y2='82' stroke='#2A2F39' stroke-width='2'/><text x='200' y='75' text-anchor='middle' font-size='12.2'>Cat 6, 45 m</text><rect x='250' y='60' width='120' height='45' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='310' y='88' text-anchor='middle' font-size='12.2'>Büro 1 (6 Plätze)</text><line x1='150' y1='140' x2='250' y2='140' stroke='#2A2F39' stroke-width='2'/><text x='200' y='133' text-anchor='middle' font-size='12.2'>Cat 6, 120 m</text><rect x='250' y='118' width='120' height='45' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='310' y='146' text-anchor='middle' font-size='12.2'>Lager (2 Plätze)</text><line x1='150' y1='198' x2='250' y2='198' stroke='#2A2F39' stroke-width='2'/><text x='200' y='191' text-anchor='middle' font-size='12.2'>Cat 6, 30 m</text><rect x='250' y='176' width='120' height='45' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='310' y='204' text-anchor='middle' font-size='12.2'>Büro 2 (4 Plätze)</text><rect x='30' y='140' width='120' height='45' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='90' y='168' text-anchor='middle' font-size='12.2'>Patchfeld</text></svg>",
     "optionen": [
       "Die Strecke zum Lager überschreitet mit 120 m die zulässige Länge für Twisted-Pair-Kupferkabel",
       "Für 12 Arbeitsplätze reicht ein einzelner Switch nicht aus, es werden mindestens zwei benötigt",
@@ -4407,7 +4409,8 @@
           "Entspiegelung",
           "matt",
           "Blendung",
-          "Reflexion"
+          "Reflexion",
+          "gegen Spiegelungen"
         ]
       ],
       "kuer": [
@@ -4436,7 +4439,7 @@
     "unterTyp": "mc",
     "schwierigkeit": 1,
     "frage": "Die Uphoff Bildungswerk gGmbH vergleicht 4 Monitor-Modelle nach Energieverbrauch. Welche zwei Monitore verursachen bei täglicher 8-Stunden-Nutzung und 250 Arbeitstagen pro Jahr die geringsten Energiekosten (bei 0,30 €/kWh)?",
-    "svg": "<svg viewBox='0 0 700 490' xmlns='http://www.w3.org/2000/svg'><defs><style>.bar{fill:#2A4B8D;stroke:#22293a;stroke-width:2px;}.barlow{fill:#90CAF9;stroke:#22293a;stroke-width:2px;}.barmed{fill:#64B5F6;stroke:#22293a;stroke-width:2px;}.barhigh{fill:#1976D2;stroke:#22293a;stroke-width:2px;}.label{font-family:Arial;font-size:14px;text-anchor:middle;dominant-baseline:middle;fill:#22293a;}.labelx{font-family:Arial;font-size:13px;text-anchor:middle;dominant-baseline:middle;fill:#22293a;}.title{font-family:Arial;font-size:18px;font-weight:bold;text-anchor:middle;fill:#22293a;}.valuelabel{font-family:Arial;font-size:12px;text-anchor:middle;dominant-baseline:end;fill:#22293a;font-weight:bold;}</style></defs><text class='title' x='350' y='30'>Energieverbrauch vier Monitor-Modelle</text><text class='labelx' x='350' y='438'>Monitor-Modell</text><text class='labelx' x='50' y='250' transform='rotate(-90 50 250)'>Stromverbrauch (Watt)</text><line x1='80' y1='400' x2='650' y2='400' stroke='#22293a' stroke-width='2'/><line x1='80' y1='50' x2='80' y2='400' stroke='#22293a' stroke-width='2'/><rect class='barlow' x='120' y='280' width='80' height='120'/><text class='label' x='160' y='410'>Monitor A</text><text class='valuelabel' x='160' y='275'>20 W</text><rect class='barmed' x='240' y='232' width='80' height='168'/><text class='label' x='280' y='410'>Monitor B</text><text class='valuelabel' x='280' y='227'>28 W</text><rect class='barhigh' x='360' y='190' width='80' height='210'/><text class='label' x='400' y='410'>Monitor C</text><text class='valuelabel' x='400' y='185'>35 W</text><rect class='barmed' x='480' y='268' width='80' height='132'/><text class='label' x='520' y='410'>Monitor D</text><text class='valuelabel' x='520' y='263'>22 W</text><text class='labelx' x='350' y='468'>(Die richtige Antwort ist zu berechnen: Energiekosten = W × 8 h × 250 Tage × 0,30 €/kWh ÷ 1000)</text></svg>",
+    "svg": "<svg viewBox='0 0 540 495' xmlns='http://www.w3.org/2000/svg'><defs><style>.bar{fill:#2A4B8D;stroke:#22293a;stroke-width:2px;}.barlow{fill:#90CAF9;stroke:#22293a;stroke-width:2px;}.barmed{fill:#64B5F6;stroke:#22293a;stroke-width:2px;}.barhigh{fill:#1976D2;stroke:#22293a;stroke-width:2px;}.label{font-family:Arial;font-size:14px;text-anchor:middle;dominant-baseline:middle;fill:#22293a;}.labelx{font-family:Arial;font-size:13px;text-anchor:middle;dominant-baseline:middle;fill:#22293a;}.title{font-family:Arial;font-size:18px;font-weight:bold;text-anchor:middle;fill:#22293a;}.valuelabel{font-family:Arial;font-size:12px;text-anchor:middle;dominant-baseline:end;fill:#22293a;font-weight:bold;}</style></defs><text class='title' x='290' y='30'>Energieverbrauch vier Monitor-Modelle</text><text class='labelx' x='290' y='438'>Monitor-Modell</text><text class='labelx' x='30' y='250' transform='rotate(-90 30 250)'>Stromverbrauch (Watt)</text><line x1='65' y1='400' x2='520' y2='400' stroke='#22293a' stroke-width='2'/><line x1='65' y1='50' x2='65' y2='400' stroke='#22293a' stroke-width='2'/><rect class='barlow' x='95' y='280' width='75' height='120'/><text class='label' x='132.5' y='410'>Monitor A</text><text class='valuelabel' x='132.5' y='275'>20 W</text><rect class='barmed' x='201.1' y='232' width='62.2' height='168'/><text class='label' x='232.2' y='410'>Monitor B</text><text class='valuelabel' x='232.2' y='227'>28 W</text><rect class='barhigh' x='294.4' y='190' width='62.2' height='210'/><text class='label' x='325.6' y='410'>Monitor C</text><text class='valuelabel' x='325.6' y='185'>35 W</text><rect class='barmed' x='387.8' y='268' width='62.2' height='132'/><text class='label' x='418.9' y='410'>Monitor D</text><text class='valuelabel' x='418.9' y='263'>22 W</text><text class='labelx' x='270' y='462'>(Die richtige Antwort ist zu berechnen:</text><text class='labelx' x='270' y='480'>Energiekosten = W × 8 h × 250 Tage × 0,30 €/kWh ÷ 1000)</text></svg>",
     "optionen": [
       "Monitor A und B",
       "Monitor A und D",
@@ -6446,22 +6449,28 @@
     "luecken": [
       [
         "Beschaffung",
-        "beschaffung"
+        "beschaffung",
+        "Einkauf"
       ],
       [
         "Produktion",
         "produktion",
-        "Leistungserstellung"
+        "Leistungserstellung",
+        "Fertigung",
+        "Herstellung"
       ],
       [
         "Absatz",
-        "absatz"
+        "absatz",
+        "Vertrieb",
+        "Verkauf"
       ],
       [
         "Unterstützungsprozesse",
         "Unterstützungsprozesse",
         "Unterstützungsprozess",
-        "Supportprozesse"
+        "Supportprozesse",
+        "unterstützende Prozesse"
       ]
     ],
     "erklaerungKurz": "Wertschöpfungskette: Beschaffung → Produktion → Absatz, unterstützt durch IT, Personal, Verwaltung.",
@@ -6515,7 +6524,7 @@
     "typ": "beschriftung",
     "schwierigkeit": 1,
     "frage": "Beschrifte die Wertschöpfungskette der Waldbröler Gusstechnik GmbH. Felder 1–3 sind Kernprozesse (in der Reihenfolge des Wertschöpfungsflusses). Feld 4 ist der Unterstützungsprozess, der Server, Netzwerk und Software betreut; Feld 5 der, der Beschäftigte einstellt und betreut.",
-    "svg": "<svg viewBox='0 0 700 300' xmlns='http://www.w3.org/2000/svg' font-family=\"sans-serif\"><text x='350' y='25' text-anchor='middle' font-size='15' font-weight='bold' fill='#1a1a1a'>Wertschöpfungskette Waldbröler Gusstechnik GmbH</text><text x='350' y='50' text-anchor='middle' font-size='13' fill='#555'>Kernprozesse</text><rect x='60' y='60' width='160' height='60' fill='#fff' stroke='#2A2F39' stroke-width='2' /><circle cx='140' cy='90' r='14' fill='#fff' stroke='#69707D' stroke-width='2'/><text x='140' y='95' text-anchor='middle' font-size='15' font-weight='bold' fill='#69707D'>1</text><rect x='270' y='60' width='160' height='60' fill='#fff' stroke='#2A2F39' stroke-width='2' /><circle cx='350' cy='90' r='14' fill='#fff' stroke='#69707D' stroke-width='2'/><text x='350' y='95' text-anchor='middle' font-size='15' font-weight='bold' fill='#69707D'>2</text><rect x='480' y='60' width='160' height='60' fill='#fff' stroke='#2A2F39' stroke-width='2' /><circle cx='560' cy='90' r='14' fill='#fff' stroke='#69707D' stroke-width='2'/><text x='560' y='95' text-anchor='middle' font-size='15' font-weight='bold' fill='#69707D'>3</text><line x1='220' y1='90' x2='270' y2='90' stroke='#2A2F39' stroke-width='2'/><line x1='430' y1='90' x2='480' y2='90' stroke='#2A2F39' stroke-width='2'/><text x='350' y='190' text-anchor='middle' font-size='13' fill='#555'>Unterstützungsprozesse</text><rect x='150' y='200' width='160' height='55' fill='#fff' stroke='#2A2F39' stroke-width='2' /><circle cx='230' cy='227' r='14' fill='#fff' stroke='#69707D' stroke-width='2'/><text x='230' y='232' text-anchor='middle' font-size='15' font-weight='bold' fill='#69707D'>4</text><rect x='390' y='200' width='160' height='55' fill='#fff' stroke='#2A2F39' stroke-width='2' /><circle cx='470' cy='227' r='14' fill='#fff' stroke='#69707D' stroke-width='2'/><text x='470' y='232' text-anchor='middle' font-size='15' font-weight='bold' fill='#69707D'>5</text></svg>",
+    "svg": "<svg viewBox='0 0 700 300' xmlns='http://www.w3.org/2000/svg' font-family=\"sans-serif\"><text x='350' y='25' text-anchor='middle' font-size='15.2' font-weight='bold' fill='#1a1a1a'>Wertschöpfungskette Waldbröler Gusstechnik GmbH</text><text x='350' y='50' text-anchor='middle' font-size='15.2' fill='#555'>Kernprozesse</text><rect x='60' y='60' width='160' height='60' fill='#fff' stroke='#2A2F39' stroke-width='2' /><circle cx='140' cy='90' r='14' fill='#fff' stroke='#69707D' stroke-width='2'/><text x='140' y='95' text-anchor='middle' font-size='15.2' font-weight='bold' fill='#69707D'>1</text><rect x='270' y='60' width='160' height='60' fill='#fff' stroke='#2A2F39' stroke-width='2' /><circle cx='350' cy='90' r='14' fill='#fff' stroke='#69707D' stroke-width='2'/><text x='350' y='95' text-anchor='middle' font-size='15.2' font-weight='bold' fill='#69707D'>2</text><rect x='480' y='60' width='160' height='60' fill='#fff' stroke='#2A2F39' stroke-width='2' /><circle cx='560' cy='90' r='14' fill='#fff' stroke='#69707D' stroke-width='2'/><text x='560' y='95' text-anchor='middle' font-size='15.2' font-weight='bold' fill='#69707D'>3</text><line x1='220' y1='90' x2='270' y2='90' stroke='#2A2F39' stroke-width='2'/><line x1='430' y1='90' x2='480' y2='90' stroke='#2A2F39' stroke-width='2'/><text x='350' y='190' text-anchor='middle' font-size='15.2' fill='#555'>Unterstützungsprozesse</text><rect x='150' y='200' width='160' height='55' fill='#fff' stroke='#2A2F39' stroke-width='2' /><circle cx='230' cy='227' r='14' fill='#fff' stroke='#69707D' stroke-width='2'/><text x='230' y='232' text-anchor='middle' font-size='15.2' font-weight='bold' fill='#69707D'>4</text><rect x='390' y='200' width='160' height='55' fill='#fff' stroke='#2A2F39' stroke-width='2' /><circle cx='470' cy='227' r='14' fill='#fff' stroke='#69707D' stroke-width='2'/><text x='470' y='232' text-anchor='middle' font-size='15.2' font-weight='bold' fill='#69707D'>5</text></svg>",
     "ziele": [
       {
         "nr": 1,
@@ -7134,7 +7143,7 @@
     "unterTyp": "mc",
     "schwierigkeit": 2,
     "frage": "Was passiert in dieser Stern-Topologie, wenn das zentrale Gerät ausfällt?",
-    "svg": "<svg viewBox='0 0 600 500' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='12'>\n<defs>\n<style>\n.device {fill: #B3E5FC; stroke: #01579B; stroke-width: 2;}\n.center-device {fill: #FFE082; stroke: #F57F17; stroke-width: 2;}\n.label {text-anchor: middle; dominant-baseline: middle; font-size: 11px; font-weight: bold;}\n.connection {stroke: #333; stroke-width: 1.5;}\n.title {font-weight: bold; font-size: 14px; text-anchor: middle;}\n</style>\n</defs><line class='connection' x1='300' y1='250' x2='460' y2='125'/><line class='connection' x1='300' y1='250' x2='460' y2='375'/><line class='connection' x1='300' y1='250' x2='140' y2='125'/><line class='connection' x1='300' y1='250' x2='140' y2='375'/><line class='connection' x1='300' y1='250' x2='300' y2='450'/>\n<text class='title' x='300' y='25'>Stern-Topologie (Star Topology)</text>\n<circle class='center-device' cx='300' cy='250' r='40'/>\n<text class='label' x='300' y='250'>Switch</text>\n<rect class='device' x='420' y='100' width='80' height='50'/>\n<text class='label' x='460' y='130'>PC 1</text>\n\n<rect class='device' x='420' y='350' width='80' height='50'/>\n<text class='label' x='460' y='380'>PC 2</text>\n\n<rect class='device' x='100' y='100' width='80' height='50'/>\n<text class='label' x='140' y='130'>Server</text>\n\n<rect class='device' x='100' y='350' width='80' height='50'/>\n<text class='label' x='140' y='380'>PC 3</text>\n\n<rect class='device' x='260' y='450' width='80' height='40'/>\n<text class='label' x='300' y='475'>Drucker</text>\n\n</svg>",
+    "svg": "<svg viewBox='0 0 600 500' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='13.1'>\n<defs>\n<style>\n.device {fill: #B3E5FC; stroke: #01579B; stroke-width: 2;}\n.center-device {fill: #FFE082; stroke: #F57F17; stroke-width: 2;}\n.label {text-anchor: middle; dominant-baseline: middle; font-size: 13.1px; font-weight: bold;}\n.connection {stroke: #333; stroke-width: 1.5;}\n.title {font-weight: bold; font-size: 14px; text-anchor: middle;}\n</style>\n</defs><line class='connection' x1='300' y1='250' x2='460' y2='125'/><line class='connection' x1='300' y1='250' x2='460' y2='375'/><line class='connection' x1='300' y1='250' x2='140' y2='125'/><line class='connection' x1='300' y1='250' x2='140' y2='375'/><line class='connection' x1='300' y1='250' x2='300' y2='450'/>\n<text class='title' x='300' y='25'>Stern-Topologie (Star Topology)</text>\n<circle class='center-device' cx='300' cy='250' r='40'/>\n<text class='label' x='300' y='250'>Switch</text>\n<rect class='device' x='420' y='100' width='80' height='50'/>\n<text class='label' x='460' y='130'>PC 1</text>\n\n<rect class='device' x='420' y='350' width='80' height='50'/>\n<text class='label' x='460' y='380'>PC 2</text>\n\n<rect class='device' x='100' y='100' width='80' height='50'/>\n<text class='label' x='140' y='130'>Server</text>\n\n<rect class='device' x='100' y='350' width='80' height='50'/>\n<text class='label' x='140' y='380'>PC 3</text>\n\n<rect class='device' x='260' y='450' width='80' height='40'/>\n<text class='label' x='300' y='475'>Drucker</text>\n\n</svg>",
     "optionen": [
       "Alle angeschlossenen Geräte verlieren die Verbindung zueinander",
       "Nur ein einzelner PC ist betroffen, der Rest kommuniziert weiter",

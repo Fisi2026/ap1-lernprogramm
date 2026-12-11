@@ -54,3 +54,37 @@ Schrägstrich/`-fr`, M04-914 ping-Anzahl, Generatoren (P3_rest2), Simulation (No
 
 ## Gegenprüfung pruefer
 Agent `pruefer` (Opus, 10.12.): alle Schwere-2-Zeilen ok (M04-945/953/954, M04-310, M05-204, M06-019 inkl. 9 Zellfarben gegen Kurs 06:324-326, M06-502, FALL-03/a, M07-052 vertretbar, M08-325, M08-014, M04-982, M04-916). **Vier Einwände übernommen**, weil sonst falsche Antworten als „richtig“ gegolten hätten: M01-007 „verringern/senken/reduzieren“ gestrichen (passen zu jedem Maßnahmentyp) · M06-007 „bestimmbar“ gestrichen (Stamm „bestimm“ trifft „bestimmten“ = Anonymisierung), nur „wieder bestimmbar“ · M04-566 „nicht erlaubt“ gestrichen · M07-007 „Vertrag“ → „Servicevertrag“, „Vertrag zwischen“ (Stamm „vert“ trifft „vertraulich“). Gegenproben GP in `pruefe_aenderungen.js`: alle vier falschen Antworten jetzt „teilweise“. Folge: die P3-Antworten M01-007 („verringern“) und M07-007 („ein Vertrag über“) bleiben „teilweise“ – hier ist eine Anzeige-/Code-Lösung nötig, keine Pool-Alternative.
+
+## Rest (11.12.)
+
+Lieferung: `aenderungen_pool_c_rest.json` (56 Zeilen; Quelle `aenderungen_pool_c_rest_quelle.js`), Prüfung
+`node docs/befunde/zugprobe_2026-12/pruefe_aenderungen_rest.js` (`--probe`, `--einspielen` = nur Probelauf).
+Das ersetzt den Abschnitt „OFFEN“ oben. `pool/` ist NICHT geändert; einspielen macht die Leitung.
+
+Gemessen auf f0da0af: Pool C ist eingespielt (einzige Abweichung M07-007 pflicht[1] = bewusste Rücknahme, `aenderungen_pool_d3.json`).
+
+**In der Liste:** Freitext-Synonyme (18 von 19 geprüften Antworten danach „richtig“) · Lückentext M03-311, M04-121,
+M02-207, M05-114, M07-418, M07-224, M05-113 · M02-535 s3 (samt Varianten) · M04-538 s2–s4 (samt Varianten) ·
+M06-542 Vollbackup „jeden Sonntag“, s1 = tage/7 × vollMB (S1 prüft Rechenfragen: neuen Stand beachten).
+
+**Schon durch Code A erledigt (gemessen):** Zahl ohne Tausenderpunkt, Zahl + Einheit, „-“/„keine“ in trace (M01-514),
+„ISO 9001:2015“ bei M05-113. **M02-104:** erklaerungKurz sagt bereits „Gesamtnutzwert“.
+
+**Bewusst nicht aufgenommen:**
+| Fund | Grund |
+|---|---|
+| M03-840 „Schicht 2“/„Layer 2“ | pruefer: Fragetext enthält „Layer-2-Switch“, Wiederholen träfe; Antwort bleibt „teilweise“ |
+| M04-112 „verschlüsselte Verbindung“ | Gegenprobe: „unverschlüsselte Verbindung“ galt als richtig |
+| M07-113 „Updates“/„Überwachung“ | test_freitext rot (themenfremde Musterlösung gilt als richtig) |
+| M05-001 | Antwort nennt den Ist-Zustand wirklich nicht |
+| M02-535 s3 teilen | ändert die Schrittzahl; nur Schreibweisen ergänzt, „0,45“ allein reicht weiter |
+| M04-030 „ISO …“ | M04-030 hat keine Norm-Lücke (vermutlich ID-Fehler im Befund; angenommen) |
+
+**Bräuchte Code (nicht angefasst):** M04-975 – `ping 8.8.8.8` ist unter Windows richtig und bleibt in der Liste; ob
+`ping -n 10 …` abgelehnt wird, entscheidet `befehlSchluessel` (hier nicht gemessen). „unverschlüsselt“ vs. Pflichtbegriff
+„verschlüsselt“ (M04-112) ist eine Frage der Verneinungsregel in `freitext.ts` (nur die Gruppe „Tunnel“ gemessen).
+
+**Prüflauf mit eingespielter Liste:** pruefe_aenderungen_rest rc 0 (56/56, 64/64 Schreibweisen, Gegenproben abgelehnt) ·
+validate_schema OK · suite freitext 38/0, didaktik 73/0 · `vitest run src/kern` 1265/1265. test_matrix 31/0 mit dem
+Zwischenstand (57 Zeilen). Kein voller check.sh, nicht im Browser geprüft.
+Gegenprüfung `pruefer`: drei Einwände (M03-840, M01-106 „Frist“, M01-111 „keinen Menschen“) übernommen.

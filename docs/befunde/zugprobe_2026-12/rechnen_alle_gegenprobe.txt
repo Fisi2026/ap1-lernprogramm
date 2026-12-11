@@ -1,0 +1,270 @@
+M01-004	mc	Messbar – es gibt keine konkrete Kennzahl wie 99,9 % Verfügbarkeit
+M01-007	freitext	R1 (E=2, S=5, Prio=10): Maßnahme „Wissenstransfer und Dokumentation etablieren, Vertretungsregelung definieren“ – Maßnahmentyp: Vermindern (
+M01-010	mc	Ja, da das Problem über L1-Basis-Troubleshooting hinausgeht und Spezialwissen erfordert
+M01-012	erklaeren	Der kritische Weg ist die längste Vorgangskette (Verkettung von Vorgängen mit Abhängigkeiten) in einem Netzplan, auf der alle Vorgänge Gesam
+M01-054	bild	Um 3 Tage – C liegt auf dem kritischen Pfad und hat keinen Puffer
+M01-102	mc	Der Vorgang kann um 2 Tage verzögert werden, ohne Nachfolger zu beeinträchtigen (FP), aber um bis zu 5 Tage ohne Gesamtprojekt zu gefährden 
+M01-106	freitext	Beispiel einer SMART-Formulierung: „Die durchschnittliche Netzwerk-Latenz zwischen den Arbeitsplätzen und dem Fileserver wird bis zum 31.12.
+M01-111	freitext	Chancen: (1) Schnellere Ticket-Bearbeitung: Chatbot klassifiziert häufige Anfragen sofort, leitet richtig weiter, reduziert manuelle Eingabe
+M01-114	erklaeren	Ein Meilenstein ist ein zeitpunktbezogenes Ereignis in einem Projekt, das ein wichtiges Zwischenziel oder eine Etappe markiert. Es hat die D
+M01-115	erklaeren	Ein Sprint ist ein fester, zeitlich begrenzter Arbeitsblock im SCRUM-Framework, typisch 1–4 Wochen (häufig 2 Wochen). Während eines Sprints 
+M01-116	mc	FP(C) = 3 Tage; C kann um bis zu 3 Tage verzögert werden, ohne D zu beeinträchtigen.
+M01-119	mc	Pfad 1, weil er länger ist (10 Tage) und alle Vorgänge GP=0 haben – eine Verzögerung dort gefährdet die Projektdauer.
+M01-121	mc	Abnahme des Testsystems durch den Fachbereich am Freitag, 15. März
+M01-201	mc	Bis 30.06.2026 erhöhen wir die Netzwerk-Verfügbarkeit von 95 % auf 99 %, gemessen durch automatische Monitoring-Tools. Zielwert: höchstens 8
+M01-204	erklaeren	Eine Retrospektive (kurz: Retro) ist ein Reflexions-Meeting am Ende einer Arbeitsphase (z. B. nach einem 2-Wochen-Sprint in SCRUM), in dem d
+M01-210	mehrfach	Beim 360°-Feedback kommen Rückmeldungen von Vorgesetzten, Kollegen und Mitarbeitern, ergänzt um eine Selbsteinschätzung | Wer Feedback erhäl
+M01-481	bild	10 Tage
+M01-482	bild	Am Ende von Tag 15
+M01-484	bild	3 | 20
+M01-485	bild	Aussage (2)
+M01-505	baukasten	FAZ | Dauer | SAZ | 0
+M01-506	szenario2	Das Projektende verschiebt sich um 2 Tage, weil Vorgänge auf dem kritischen Pfad keinen Puffer haben | Nachfolgende Vorgänge des kritischen 
+M01-512	bild	2 | 4
+M01-604	freitext	1. Moderation durch Projektleiter/Scrum Master: Strukturierte Moderation von Konflikten unter Regeln (aktives Zuhören, Ich-Aussagen). 2. Tra
+M01-701	hotspot	3rd-Level-Support
+M01-733	erklaeren	Chancen (zwei genügen): 1. Entlastung und Verfügbarkeit: Der Chatbot beantwortet Standardanfragen (z. B. Passwort zurücksetzen, bekannte Stö
+M02-021	mc	Wer innerhalb von 10 Tagen zahlt, darf 2 % vom Rechnungsbetrag abziehen; sonst ist der volle Betrag nach 30 Tagen fällig
+M02-107	mc	B2B-Entscheidungsprozesse sind langwieriger und mehrere Entscheidungsträger sind beteiligt (z. B. Einkauf, IT-Leitung, Geschäftsführung)
+M02-111	mc	Durchsatz 48 Gigabit/s, Latenz unter 2 Millisekunden, Garantie 5 Jahre
+M02-114	erklaeren	Multi-Channel-Vertrieb bedeutet, dass ein Hersteller seine Produkte über mehrere unterschiedliche Kanäle (Vertriebswege) gleichzeitig anbiet
+M02-202	erklaeren	Direktvertrieb ist ein Vertriebskanal, bei dem der Hersteller oder Produzent seine Produkte oder Dienstleistungen DIREKT an den Endkunden ve
+M02-204	baukasten	für die Ausstattung unserer neuen Büroarbeitsplätze suchen wir einen Lieferanten. | Wir benötigen neun Büro-PCs (16 GB RAM, 512 GB SSD, 27-Z
+M02-209	mc	Handwerksbetriebe mit 10 bis 50 Beschäftigten im Umkreis von 40 km, ohne eigene IT-Abteilung
+M02-305	freitext	Begriffe:
+
+1. Teilnutzwert:
+- Ist die gewichtete Bewertung EINES Kriteriums für EINE Alternative
+- Berechnung: Bewertungspunkte x Gewichtung
+M02-311	dropdown	Titelfolie | Agenda | 15
+M02-734	mehrfach	Angreifer können aus der Ferne ohne Anmeldung beliebigen Code ausführen. | Als Übergangslösung kann das Web-Portal auf Port 443 deaktiviert 
+M03-001	mc	Schicht 7 (Anwendung/Application)
+M03-011	erklaeren	Der Wirkungsgrad (η) gibt das Verhältnis von nutzbarer Ausgangsleistung zu zugeführter Eingangsleistung an. Formel: η = P_out / P_in × 100%.
+M03-013	mc	802.11ax (Wi-Fi 6) mit bis zu 10 Gbit/s
+M03-033	mc	10
+M03-034	mc	Nur die Geräte der 2. Etage verlieren die Verbindung
+M03-044	mc	An das Standardgateway 192.168.10.1; die Ziel-IP-Adresse im Paket bleibt 192.168.20.5.
+M03-046	mc	An 192.168.10.253, weil 10.20.0.0/16 der spezifischste passende Eintrag ist.
+M03-051	hotspot	Schicht 7 – Anwendung
+M03-056	bild	Die Strecke zum Lager überschreitet mit 120 m die zulässige Länge für Twisted-Pair-Kupferkabel
+M03-060	mc	Nach der MAC-Adresse des Standardgateways 192.168.10.1, weil der Server in einem fremden Netz liegt.
+M03-061	mc	Eine Portweiterleitung am Router, die Anfragen an Port 443 an den Server 192.168.1.20 weitergibt.
+M03-068	mc	Ein Access-Port gehört zu genau einem VLAN und überträgt nur dessen Frames; beide Enden des Kabels müssen als Trunk-Port mit VLAN-Tag für VL
+M03-069	mc	172.16.5.200 an 10.0.0.4, weil der /25-Eintrag diese Adresse enthält; 172.16.5.50 an 10.0.0.3, weil sie nicht im /25-Netz, aber im /24-Netz 
+M03-072	mc	(1) nur Port 1, weil A bekannt ist; (2) nur Port 3, weil C durch Frame (1) gelernt wurde; (3) Ports 1, 2 und 3, weil E unbekannt ist und der
+M03-073	mehrfach	Vor dem Absenden fragt der PC per ARP-Request als Broadcast nach der MAC-Adresse zur IP-Adresse 192.168.10.1. | Die Ziel-MAC-Adresse im Fram
+M03-081	mc	Der Port liegt im falschen VLAN: Der ARP-Request als Broadcast bleibt in VLAN 30 und erreicht das Gateway in VLAN 20 nicht. Den Port als Acc
+M03-092	mc	Der Empfänger erkennt die Lücke an den Sequenznummern und bestätigt Segment 2 nicht; der Sender sendet es erneut, und die Reihenfolge wird w
+M03-116	erklaeren	IOPS ist ein Maßstab für die Anzahl von Lese- und Schreibvorgängen, die ein Speichermedium pro Sekunde verarbeiten kann. Typisch: HDD 100−50
+M03-201	mc	2,4 GHz hat größere Reichweite und teilt sich einen Frequenzbereich mit vielen anderen Geräten (Mikrowelle, Bluetooth, Babyfone). 5 GHz ist 
+M03-205	mc	Schicht 3 (Vermittlungsschicht) mit IP-Adressen (IPv4/IPv6); der Router liest die IP-Zieladresse und trifft Routingentscheidungen.
+M03-206	mc	Die obere Displaykante sollte auf oder knapp unter Augenhöhe sein. Blickrichtung zum Fenster ist parallel (nicht frontal), um Spiegelungen z
+M03-207	mc	SaaS (Software as a Service): Lengerich nutzt Microsoft 365 oder Google Workspace — fertiges E-Mail + Office im Browser, keine Installation,
+M03-211	mehrfach	Bandbreite von mindestens 2,5 Mbit/s für eine HD-Übertragung | Eine Latenz unterhalb von 150 Millisekunden auf der Strecke | Ende-zu-Ende-Ve
+M03-307	mc	1 Byte = 8 Bit
+M03-472	hotspot	Schicht 3 – Vermittlung
+M03-484	bild	L1 Cache | RAM | Festplatte
+M03-603	freitext	VMs werden bevorzugt, wenn: (1) Isolation erforderlich ist – jede VM hat eigenes OS und Kernel, höchster Schutz vor Cross-Container-Angriffe
+M03-606	mc	NTFS – Rechte, Journaling, Dateien > 4 GB; auf dem Mac ohne Zusatzsoftware aber leider nur lesbar und nicht beschreibbar.
+M03-607	mehrfach	NTFS unterstützt Dateirechte und Zugriffskontrolle (ACL). | ext4 ist das Standard-Dateisystem für moderne Linux-Systeme. | FAT32 kann Dateie
+M03-608	freitext	Partitionieren: Aufteilung einer physischen Festplatte in mehrere logische Laufwerke/Partitionen. Formatieren: Erstellen eines Dateisystems 
+M03-703	hotspot	4 – Transportschicht
+M03-708	mehrfach	Die Oberkante des Bildschirms sollte etwa auf Augenhöhe oder leicht darunter liegen | Der Sehabstand zum Monitor sollte etwa 50 bis 70 cm be
+M03-725	mehrfach	1 Gibit entspricht 2^30 Bit = 1.073.741.824 Bit. | Netzwerk-Übertragungsraten wie „1 Gbit/s“ verwenden dezimale Präfixe (10^9 Bit/s). | Ein 
+M03-743	erklaeren	Wertschöpfungskette: Die Wertschöpfungskette beschreibt alle Stufen bzw. Tätigkeiten, die ein Produkt oder eine Dienstleistung vom Rohstoff/
+M03-745	mehrfach	Eine Cat-6a-Verkabelung ermöglicht bis zu 10 Gbit/s über maximal 100 m. | Über PoE (Power over Ethernet) kann das IP-Telefon direkt über das
+M04-005	erklaeren	Eine DHCP-Lease ist die Gültigkeitsdauer einer vom DHCP-Server zugewiesenen IP-Adresse (z. B. 24 Stunden). Nach Ablauf der Lease muss der Cl
+M04-014	mc	Kunde—Bestellung: 1:n; Bestellung—Produkt: m:n (via Zwischentabelle Auftragsposition)
+M04-031	mc	Suchergebnisse müssen in unter 2 Sekunden angezeigt werden.
+M04-036	mc	10.20.30.64
+M04-039	mc	Bei 30 gleichzeitigen Nutzern erscheint jede Buchungsseite in höchstens 2 Sekunden.
+M04-040	mc	Ein Site-to-Site-VPN zwischen den Routern von Zentrale und Filiale für die 12 Arbeitsplätze und ein End-to-Site-VPN mit VPN-Client nur auf d
+M04-042	mc	WPA2-Enterprise mit RADIUS-Server (Remote Authentication Dial-In User Service): ein Konto pro Beschäftigtem, Ausgeschiedene werden einzeln g
+M04-043	mehrfach	Die 20 Lagerrechner brauchen keinen VPN-Client, weil der Tunnel am Router des Lagers endet. | Die Pakete werden im Tunnel in neue Pakete ver
+M04-044	mc	Nur dieser Arbeitsplatz ist betroffen und der DHCP-Server antwortet anderen Geräten; die Adresse 169.254.31.8 ist die Folge der fehlenden Ve
+M04-045	mc	Der von Hand eingetragene DNS-Server 192.168.10.5 antwortet nicht: Die Einstellung auf automatischen Bezug per DHCP umstellen, danach den DN
+M04-047	mc	Alle Rechner in Halle 2 sind betroffen, das übrige Netz arbeitet: Die gemeinsame Komponente ist der Switch in Halle 2 oder seine Verbindung 
+M04-048	mc	Das Netz bis zum Server arbeitet; der Webdienst lauscht nicht auf Port 80, läuft also nicht oder ist falsch konfiguriert. Als Nächstes den D
+M04-052	konsole	ping 127.0.0.1 | ping localhost | ping 192.168.10.1 | nslookup www.example.com | tracert 8.8.8.8
+M04-061	mc	DHCP-Bereich 192.168.1.34 bis 192.168.1.46, Standardgateway 192.168.1.33, Maske 255.255.255.240
+M04-063	mehrfach	Punkt (1) ist zu beanstanden: „hohe Verfügbarkeit“ ist nicht messbar und bei der Abnahme nicht prüfbar. | Punkt (3) ist zu beanstanden: Ein 
+M04-113	erklaeren	Eine IDE ist ein Softwaretool, das alle notwendigen Werkzeuge für Softwareentwicklung in einer Umgebung integriert: (1) Editor mit Syntax-Hi
+M04-117	mc	1. Lastenheft (von Kunde), 2. Pflichtenheft (von Dienstleister), 3. Implementierung
+M04-206	freitext	ER-MODELL:
+
+Entität 1: MITARBEITER
+  Attribute: MitarbeiterID (PK), Name, Abteilung
+
+Entität 2: GERÄT
+  Attribute: GeräteID (PK), Modell, An
+M04-226	dropdown	3389 | SSH | 22
+M04-303	freitext	1. Ersteller: Lastenheft vom Auftraggeber (Wolterding), Pflichtenheft vom IT-Dienstleister. 2. Inhalte: Lastenheft beschreibt Anforderungen 
+M04-307	dropdown	Primärschlüssel | Fremdschlüssel | 1:n
+M04-309	freitext	Die Kardinalität ist m:n (viele-zu-vielen). Begründung: Ein Mitarbeiter kann in mehreren Projekten (parallel oder zeitlich versetzt) arbeite
+M04-318	dropdown	Link-Local | 169.254.0.0/16 | lokale
+M04-319	mc	Jeder DHCP-Server verwaltet einen eigenen Adresspool-Bereich (z. B. Server 1: .2–.127, Server 2: .128–.254)
+M04-321	dropdown	ping 192.168.1.100 | tracert 192.168.1.100 | nslookup
+M04-322	freitext	Fehlersuche-Reihenfolge: (1) ipconfig (Windows) oder ifconfig (Linux) – eigene IP prüfen. Hat der Client überhaupt eine IP? Wenn 169.254.x.x
+M04-402	mehrfach	Automatische Zuweisung von IPv4-Adressen an Clients | Mitteilung von Gateway-Adresse und Routing-Informationen | Bereitstellung von DNS-Serv
+M04-462	dropdown	10.0.0.0 | 192.168.0.0 | 127.0.0.1
+M04-486	bild	1:N
+M04-905	mc	192.168.10.5
+M04-911	konsole	ipconfig /all | ping 8.8.8.8 | nslookup www.google.de | nslookup www.google.de. | dig www.google.de
+M04-912	konsole	tracert 8.8.8.8 | arp -a | ipconfig /renew
+M04-915	konsole	cd /var/log | pwd | chmod 755 start.sh
+M04-916	konsole	whoami | ps aux | ps -aux | ps axu | kill 4321 | kill -15 4321 | kill -TERM 4321 | kill -SIGTERM 4321
+M04-945	trace	2 | 8 | 8 | 8 | 3 | 3 | 8 | 8 | 4 | 10 | 10 | 10 | 5 | 6 | 10 | 10
+M04-946	trace	1 | 1 | 0 | 0 | 2 | 2 | 1 | 1 | 3 | 3 | 1 | 1 | 4 | 4 | 2 | 2 | 5 | 5 | 2 | 2 | 6 | 6 | 3 | 3
+M04-953	trace	1 | ja | 2,5,8,1 | 2,5,8,1 | 2 | nein | 2,5,8,1 | 2,5,8,1 | 3 | ja | 2,5,1,8 | 2,5,1,8
+M04-961	baukasten	SOLANGE | zaehler = zaehler + 1
+M04-972	baukasten	zahl < 1 ODER zahl > 100 | BIS
+M04-975	konsole	ipconfig /all | ping 8.8.8.8 | ping -n 4 8.8.8.8 | tracert www.example.de
+M04-977	konsole	route print | getmac | getmac /v | nbtstat -a pc01
+M04-978	konsole	tasklist | taskkill /pid 4532 /f | taskkill /f /pid 4532 | systeminfo
+M04-980	konsole	ip a | ip addr | ip address | ip addr show | ip address show | ip r | ip route | ip route show | ping -c 4 8.8.8.8 | ping -c4 8.8.8.8
+M04-982	konsole	nmcli device status | nmcli dev status | nmcli d | nmcli device | nmcli dev | nmcli connection show | nmcli con show | nmcli c | nmcli conne
+M04-984	konsole	chmod 750 backup.sh | chown svc-user:svc-group backup.sh | cp -r /daten /daten_sicherung | cp -R /daten /daten_sicherung
+M04-987	konsole	ps aux | ps -aux | kill -9 4532 | kill -kill 4532 | kill -sigkill 4532 | systemctl status sshd | systemctl status ssh
+M05-007	dropdown	ISO 9000 | ISO 9001 | 3 | Überwachungsaudits
+M05-102	mc	Qualitätskosten gliedern sich in Fehlerverhütungskosten (Prävention), Prüfkosten (Qualitätssicherung) und Fehlerkosten (Beseitigung von Fehl
+M05-105	mc	Bei vielen, ähnlichen Einheiten (z.B. 50 Arbeitsplätze täglich) ist Stichprobenprüfung wirtschaftlich sinnvoll. Bei kritischen, einmaligen O
+M05-110	erklaeren	Ein Audit ist eine systematische, objektive Überprüfung von Prozessen, Dokumenten und Arbeitsergebnissen, um festzustellen, ob diese den gel
+M05-121	mc	Der Einrichtungsablauf ist stabil und gleichbleibend, sodass die fünf geprüften Geräte für den Prozess stehen, aus dem alle 80 stammen.
+M05-123	mehrfach	Das Antragsformular um die häufig fehlenden Angaben ergänzen und es als neue verbindliche Vorlage festlegen | Den nächsten PDCA-Zyklus ansto
+M05-311	erklaeren	Qualitätslenkung ist der operative Prozess, bei dem geplante Maßnahmen umgesetzt und während der Umsetzung kontinuierlich überwacht werden. 
+M05-700	mehrfach	Die ISO 9001 stellt Anforderungen an ein Qualitätsmanagementsystem, nicht an ein einzelnes Produkt | Qualität bedeutet, dass ein Ergebnis di
+M06-003	mc	Art. 32 DSGVO
+M06-004	mc	Erzwungener regelmäßiger Passwortwechsel alle 90 Tage ohne Anlass
+M06-005	mc	Symmetrische Verschlüsselung (z. B. AES-256)
+M06-006	mc	1 Monat
+M06-007	erklaeren	Pseudonymisierung ist ein Verfahren, bei dem personenbezogene Daten so verarbeitet werden, dass sie ohne den Einsatz zusätzlicher Informatio
+M06-010	dropdown	3-2-1 | offsite
+M06-024	mc	Unverzüglich, möglichst binnen 72 Stunden nach Bekanntwerden
+M06-025	mc	RAID 1
+M06-032	mc	RAID 5
+M06-046	mc	2 TB
+M06-064	mc	Regel 3 vor Regel 2 setzen, weil die erste passende Regel entscheidet.
+M06-069	mehrfach	Internet → Webserver in der DMZ: nur TCP 443 erlauben | Internet → LAN: grundsätzlich sperren | Die Datenbank mit Kundendaten gehört ins LAN
+M06-076	mehrfach	Internet → Webserver (192.168.50.10), TCP 443 | LAN-Client (192.168.10.55) → Webserver (192.168.50.10), TCP 443 | Webserver (192.168.50.10) 
+M06-077	mc	Ein Application-Level-Gateway (Proxy-Firewall), weil er eigene Verbindungen nach außen aufbaut und Inhalte bis zur Anwendungsschicht (Schich
+M06-085	mehrfach	Das IDS meldet die Suche über viele Ports als Portscan, blockiert sie aber nicht selbst | Der Angriff über Port 443 passiert die Firewall, w
+M06-091	mc	Nur Server C (RAID 6) bleibt intakt. Server A verkraftet nur einen Ausfall, und Server B hat mit Platte 1 und 2 beide Platten desselben Spie
+M06-093	mehrfach	Die ausgefallene Platte sofort durch eine neue ersetzen, damit der Rebuild beginnen kann und die Zeit ohne Redundanz kurz bleibt. | Für eine
+M06-108	mc	Eine anonymisierte Statistik: „5 Kunden kauften Produkt X zwischen Januar und März“
+M06-109	mc	Auftragsverarbeitungsvertrag nach Art. 28 DSGVO
+M06-113	erklaeren	Eine Zertifizierungsstelle (CA) ist eine vertrauenswürdige Stelle, die digitale Zertifikate ausstellt und verwaltet. Ein Zertifikat ist ein 
+M06-114	erklaeren	Ein ISMS ist ein Managementsystem zur geplanten, gesteuerten und kontinuierlichen Etablierung und Aufrechterhaltung der Informationssicherhe
+M06-119	freitext	Notebook-Schutzbedarfsanalyse Hasselhorst Schmiedewerk GmbH:
+
+(1) VERFÜGBARKEIT: Kategorie Normal. Begründung: Fällt das Notebook aus (z. B.
+M06-202	erklaeren	Social Engineering ist eine Angriffsmethode der IT-Sicherheit, die menschliche Psychologie und Manipulation nutzt, um Geheimnisse zu erhalte
+M06-204	dropdown	technische | organisatorische | 32
+M06-205	mc	Credential-Stuffing: Der Angreifer probiert das Passwort auf vielen anderen Services aus. Ein Leak kompromittiert potentiell ALLE Konten des
+M06-232	mc	Regel 1 passt schon auf diese Pakete und erlaubt sie, Regel 2 wird nie erreicht; Regel 2 muss vor Regel 1 stehen.
+M06-305	erklaeren	Digitale Signatur funktioniert so: (1) Sender erstellt einen Hashwert der Nachricht (z. B. SHA-256). (2) Sender verschlüsselt diesen Hashwer
+M06-312	lueckentext	32 | technischen | technische | technisch | organisatorischen | organisatorische | organisatorisch
+M06-313	lueckentext	72 | 33 | Bekanntwerden | bekanntwerden | Bekanntwerdens | Kenntnisnahme
+M06-734	erklaeren	Security by Design: Sicherheit wird von Anfang an im gesamten Entwicklungsprozess berücksichtigt, statt nachträglich ergänzt zu werden. Beis
+M06-735	mc	Unverzüglich, möglichst innerhalb von 72 Stunden nach Bekanntwerden
+M07-007	erklaeren	Ein Service Level Agreement (SLA) ist eine Vereinbarung zwischen einem Dienstanbieter und einem Kunden über die Qualität einer Dienstleistun
+M07-016	erklaeren	Lessons Learned ist eine systematische Dokumentation von Erkenntnissen am Ende eines IT-Projekts. Es geht um: (1) Was lief gut? (z. B. Kommu
+M07-044	freitext	Blended Learning kombiniert eine zeitlich flexible Selbstlernphase mit einer Präsenzphase; genau das passt zum Schichtbetrieb, weil niemand 
+M07-053	szenario2	Eine Schlechtleistung: Es wurde geliefert, aber die Beschaffenheit weicht von der Vereinbarung ab | Nacherfüllung – der Auftragnehmer bekomm
+M07-112	erklaeren	Ein Multiplikator ist ein geschulter Mitarbeiter, der als interner Trainer fungiert und andere Mitarbeiter bei der Einführung neuer Systeme/
+M07-113	erklaeren	Ein Wartungsvertrag ist ein wiederkehrendes Dienstleistungs-Abkommen, das nach Projektabschluss die laufende Instandhaltung und Unterstützun
+M07-205	mc	(1) ist Upselling (höherwertige Variante desselben Produkts), (2) ist Cross-Selling (komplementäres neues Produkt)
+M07-215	erklaeren	Eine Falschlieferung liegt vor, wenn der Auftragnehmer eine ANDERE Sache liefert als vertraglich vereinbart – im Recht als aliud bezeichnet.
+M07-237	mc	Monatliche Betreuung mit 24/7-Monitoring, Patches und zugesicherter Reaktionszeit
+M07-240	mc	Reaktionszeit von höchstens 1 Stunde bei kritischen Störungen
+M07-304	dropdown	Nachbesserung | mindern | zurücktreten | Abnahme | 2
+M07-307	erklaeren	Der Gefahrenübergang ist der Zeitpunkt, ab dem der AUFTRAGGEBER das Risiko trägt, wenn das Werk beschädigt, zerstört oder verloren geht. VOR
+M07-310	erklaeren	Service-Credits sind im SLA vereinbarte, pauschale Kompensationen, die automatisch fällig werden, wenn ein Dienstleister die zugesicherten W
+M07-401	mehrfach	Konkrete Beschreibung der zu erbringenden Services (z. B. Help-Desk, Wartung, Schulung) | Service-Level-Agreement (SLA) mit Verfügbarkeitsga
+M07-608	freitext	Mission: „Die Glückstadt Fischverarbeitung GmbH verarbeitet Fisch aus regionaler und zertifizierter Fischerei zu Frischeprodukten für den Le
+M07-703	mehrfach	Zugesicherte Verfügbarkeit, z. B. 99,5 % pro Monat | Reaktions- und Wiederherstellungszeiten je Prioritätsstufe | Vereinbarte Servicezeiten 
+M08-001	mc	Die Probezeit beträgt mindestens 1 Monat und höchstens 4 Monate.
+M08-011	erklaeren	Die JAV ist die Interessenvertretung der Arbeitnehmer unter 18 Jahren und der Auszubildenden in einem Betrieb; für Auszubildende gilt seit 2
+M08-014	freitext	Diese Tätigkeit ist unzulässig. Nach § 14 Abs. 3 BBiG dürfen dem Auszubildenden nur Verrichtungen übertragen werden, die dem Ausbildungszwec
+M08-030	mc	Es gelten 30 Tage, weil der Tarifvertrag die für den Beschäftigten günstigere Regelung enthält
+M08-101	mc	Jugendliche unter 18 Jahren dürfen maximal 8 Stunden täglich und 40 Stunden pro Woche arbeiten. Nachtarbeit (zwischen 20:00 und 06:00 Uhr) i
+M08-103	mc	24 Werktage bei Sechstagewoche (§ 3 BUrlG); für Jugendliche gestaffelt mehr (§ 19 JArbSchG)
+M08-105	mc	Nur aus wichtigem Grund, schriftlich und unter Angabe des Grundes (§ 22 Abs. 2 Nr. 1, Abs. 3 BBiG)
+M08-111	freitext	Überstunden bei Auszubildenden sind unüblich und grundsätzlich nur im Ausnahmefall zulässig, wenn sie dem Ausbildungszweck dienen. Wenn Über
+M08-112	erklaeren	Das Günstigkeitsprinzip ist ein Grundprinzip des deutschen Arbeitsrechts, das regelt, wie Arbeitsvertrag und Tarifvertrag im Verhältnis zuei
+M08-113	mc	Unterricht samt Pausen und notwendiger Wegezeit zwischen Schule und Betrieb wird angerechnet (§ 15 Abs. 2 BBiG); ein Berufsschultag mit mehr
+M08-115	mehrfach	Die werktägliche Arbeitszeit Erwachsener darf 8 Stunden nicht überschreiten; eine Verlängerung auf bis zu 10 Stunden ist zulässig, wenn im D
+M08-609	mc	Der Ausbilder verstößt gegen § 14 BBiG (Ausbildungspflicht). Auszubildende dürfen nur für Aufgaben eingesetzt werden, die dem Ausbildungszwe
+M08-614	freitext	TARIFAUTONOMIE (Art. 9 Abs. 3 GG): Dies ist das Recht von Arbeitnehmern (organisiert in Gewerkschaften) und Arbeitgebern (organisiert in Ver
+M08-301	mc	Juristische Person, Mindeststammkapital 25.000 EUR, Haftung beschränkt auf Gesellschaftsvermögen
+M08-302	dropdown	unbeschränkte | unbeschränkte | 50.000
+M08-312	freitext	Bei der Haftung unterscheiden sich beide Rechtsformen grundlegend. Der Einzelunternehmer ist eine natürliche Person und haftet unbeschränkt 
+M08-325	freitext	Hoffmann ist grundsätzlich kein Istkaufmann nach § 1 HGB, weil sein Betrieb nach Art und Umfang keinen in kaufmännischer Weise eingerichtete
+M08-332	mehrfach	Wahrheit: Die Firma darf keine Angaben enthalten, die über wesentliche geschäftliche Verhältnisse irreführen (§ 18 Abs. 2 HGB). | Klarheit: 
+M08-336	erklaeren	Die Firma ist der im Handelsregister eingetragene Name, unter dem ein Kaufmann seine Geschäfte betreibt, und muss den Firmengrundsätzen der 
+M03-747	dropdown	Unterbrechungsfreie Stromversorgung (USV) | 44,45 | Klimaanlage
+M03-750	freitext	Schichtweise Analyse:
+
+Schicht 1–3 (Bitübertragung, Sicherung, Vermittlung): Der Ping auf die IP-Adresse 10.20.30.40 funktioniert einwandfre
+M04-750	freitext	Da das Problem NICHT dauerhaft, sondern zeitweise auftritt, darf man sich nicht auf Einzelmessungen verlassen, sondern muss über einen länge
+M04-752	mc	Komposition, Fertigungsauftrag 1 -- 1..* Auftragsposition; die Auftragsposition ist existenzabhängig vom Fertigungsauftrag und wird beim Lös
+M06-751	freitext	(a) Auftragsverarbeitung: Der Cloud-Anbieter verarbeitet die Kundendaten weisungsgebunden im Auftrag der Alsfelder Onlinemarketing GmbH, die
+M06-971	hotspot	Regel 3
+M02-958	mc	Ab dem 31.03.2027 wird das Gerät nicht mehr verkauft; Sicherheitsupdates gibt es aber noch bis zum 31.03.2030.
+M02-959	mehrfach	Vor jeder Rücksendung muss über das Support-Portal eine RMA-Nummer angefordert werden. | Rücksendungen ohne gültige RMA-Nummer werden zurück
+M02-960	mc	Das Angebot muss bis zum 15.08.2026, 12:00 Uhr vorliegen, 90 Tage bindend sein und Preise in EUR ohne Umsatzsteuer ausweisen.
+M05-962	mtf	Die Festlegung des Ziels „Erstlösungsquote innerhalb von sechs Monaten von 55 % auf 70 % steigern“ gehört in die Plan-Phase. | Die Erprobung
+M06-973	mehrfach	Lange Passphrasen zulassen und die Mindestlänge anheben, statt vor allem viele verschiedene Zeichenklassen zu erzwingen | Für alle Fernzugri
+M04-576	mc	Eine Reservierung, die 192.168.20.150 an die MAC-Adresse des Druckers bindet
+M04-582	dropdown	Broadcast | DHCP-Relay-Agent | Unicast | 192.168.40.1
+M04-585	mc	Schicht 7 (Anwendung) – es nutzt UDP auf Schicht 4
+M04-591	bild	(A) auf dem Core-Switch, je VLAN-Schnittstelle 10 und 40
+M04-592	szenario2	Er hat keine Antwort von einem DHCP-Server erhalten | Auf der VLAN-40-Schnittstelle des Core fehlt ip helper-address
+M03-776	erklaeren	Erwartete Aussagen (je 1 Punkt):
+• Redundanz: Die beiden Core-Switches sind doppelt vorhanden und redundant verbunden. Das schützt nur vor d
+M03-777	erklaeren	Erwartete Aussagen (je Aspekt mit Begründung 1 Punkt):
+• Aufgabe einer USV: Sie überbrückt Stromausfälle sowie Spannungsschwankungen sofort 
+M03-779	erklaeren	Erwartete Aussagen (je Aspekt 1 Punkt):
+• Physische Netzwerkverbindungen: Jeder Access-Switch wird mit je einer Leitung an BEIDE Core-Switch
+M03-780	erklaeren	Erwartete Aussagen (je 1 Punkt):
+• Bewertung: Die Lösung ist hinsichtlich der Ausfallsicherheit unzureichend. Die gemeinsame Stromversorgung
+M03-791	mc	Ein Gateway-Redundanzprotokoll wie VRRP, bei dem Core-Switch 2 die Adresse übernimmt
+M06-543	erklaeren	Erwartete Aussagen (je 1 Punkt):
+• Recovery Point Objective (RPO): der maximal tolerierbare Datenverlust, ausgedrückt als Zeitspanne zwische
+M06-544	erklaeren	Erwartete Aussagen (a: je Sicherungsart 1 Punkt, b: Vorschlag und Begründung je 1 Punkt):
+• Vollständige Sicherung: sichert jedes Mal den ge
+M06-546	erklaeren	Erwartete Aussagen (je 1 Punkt):
+• Ausfallsicherheit: RAID 5 verkraftet genau einen Plattenausfall. RAID 10 verkraftet einen Ausfall sicher,
+M06-554	mc	Bei RAID 0+1 ist der ganze Stripesatz ausgefallen; zwei der drei übrigen Platten wären beim nächsten Ausfall tödlich
+M03-847	mehrfach	Auf den PCs ist ein falsches Standardgateway eingetragen | Die SVI für VLAN 20 auf dem Core-Switch ist abgeschaltet | VLAN 20 ist auf dem Tr
+M03-849	szenario2	An die MAC-Adresse der SVI für VLAN 10 auf dem Core-Switch | Er setzt neue Quell- und Ziel-MAC-Adressen; die IP-Adressen bleiben gleich
+M03-850	szenario2	Auf dem Weg vom Access-Switch zur SVI für VLAN 40 auf dem Core-Switch | VLAN 40 auf dem Trunk-Port des Uplinks zusätzlich erlauben
+M03-851	bild	Auf dem Trunk zur Fertigung ist VLAN 40 nicht erlaubt
+M06-620	erklaeren	• Firewall: prüft den Datenverkehr zwischen Netzen anhand eines Regelwerks (Adressen, Ports, Verbindungszustand) und lässt nur ausdrücklich 
+M06-627	mc	Verwaltungs-PC 192.168.20.15 zu NAS1 192.168.30.20, TCP-Port 445
+M06-630	mc	Ein Application-Level-Gateway (Proxy-Firewall), das HTTP versteht – Schicht 7
+M01-778	mc	Den Arbeitsspeicher mit einem Speichertest (z. B. Memtest86) über mehrere Durchläufe prüfen
+M01-783	mc	Binnen 1 Stunde muss das Systemhaus tätig werden, binnen 8 Stunden muss der Service wieder laufen
+M01-787	szenario2	Ticket mit hoher Priorität anlegen, Piepcode festhalten und Standardprüfungen (Kabel, Monitor) machen | An den 2nd Level eskalieren: Arbeits
+M03-631	mtf	M.2 ist eine Bauform; eine M.2-SSD kann je nach Modell über SATA oder über NVMe angebunden sein. | Der Grafikspeicher (VRAM) sitzt auf der G
+M03-994	hotspot	31 HE
+M02-954	mehrfach	Version 3.2.1 wurde im Juni 2026 veröffentlicht. | Ein kritischer Fehler im Rechnungsmodul wurde behoben. | Die Payment-Gateway-Integration 
+M02-955	mc	Das Gerät für 30 Sekunden neu starten und prüfen, ob die Firmware aktuell ist
+M02-956	mehrfach	Der Automat kann maximal 150 Artikel pro Stunde entnehmen. | Die Betriebstemperatur liegt zwischen -5°C und 45°C. | Die Garantie deckt Teile
+M06-943	dropdown	Zwei-Faktor | Mehr-Faktor | Multi-Faktor | 2FA | Hashwert | Hash | Salt | Salz
+M03-930	mtf	Das OSI-Referenzmodell besteht aus sieben Schichten. | Das Internet Protocol (IP) arbeitet auf der Vermittlungsschicht (Schicht 3). | Die Bi
+M03-931	mtf	Eine SSD besitzt im Gegensatz zur klassischen HDD keine beweglichen mechanischen Teile. | Der Arbeitsspeicher (RAM) ist ein flüchtiger Speic
+M04-920	mtf	DHCP weist Clients automatisch IP-Adresse, Subnetzmaske und Gateway zu. | DNS löst Domainnamen in zugehörige IP-Adressen auf. | Der Standard
+M07-930	mtf	Ein SLA legt messbare Kennzahlen wie Verfügbarkeit oder Reaktionszeit fest. | Eine zugesicherte Verfügbarkeit von 99,9 % erlaubt rechnerisch
+M06-945	szenario2	Den Vorfall an den Datenschutzbeauftragten/Vorgesetzten melden und dokumentieren | Ohne unangemessene Verzögerung, möglichst binnen 72 Stund
+M03-773	mc	Namensauflösung (DNS) auf der Anwendungsschicht (Schicht 7); Diagnose mit nslookup.
+M03-774	mc	Es ist eine APIPA-Adresse (169.254.0.0/16): der DHCP-Dienst wurde nicht erreicht; mit 'ipconfig /renew' eine neue Adress-Lease anfordern.
+M03-775	mehrfach	ping prüft die Erreichbarkeit auf der Vermittlungsschicht (Schicht 3, ICMP/IP). | nslookup prüft die DNS-Namensauflösung (Dienst der Anwendu
+M06-771	mehrfach	3-2-1-Regel: mindestens 3 Kopien, auf 2 verschiedenen Medien, 1 davon extern/offline. | Regelmäßiges Testen der Wiederherstellung (Restore-T
+M06-773	mc	Art. 32 DSGVO verlangt geeignete TOM (z. B. Verschlüsselung, Zugriffskontrolle, Pseudonymisierung) passend zum Risiko der Verarbeitung.
+M07-770	mc	Dienstvertrag (geschuldet ist das Tätigwerden, kein Werk-Erfolg); im SLA werden Reaktions- und Verfügbarkeitszeiten (z. B. 99,5 %) vereinbar
+FALL-01/b	dropdown	Fremdschlüssel | 1:n
+FALL-02/a	mc	Schicht 2, es entscheidet anhand der MAC-Adresse
+FALL-02/e	mc	192.168.40.0/24 – privater Bereich nach RFC 1918 mit 254 nutzbaren Adressen
+FALL-04/c	mehrfach	Die bestellten Rechner werden wegen Lieferengpässen erst nach dem 1. September geliefert | Die Elektroinstallation der Werkstatt ist noch ni
+FALL-08/c	mtf	Das 2,4-GHz-Band hat bei gleicher Sendeleistung die größere Reichweite und durchdringt Wände besser als das 5-GHz-Band. | Das 5-GHz-Band bie
+FALL-08/d	mehrfach	Eine Ausleuchtungsmessung durchführen und die Standorte der Access Points danach festlegen | Benachbarten Funkzellen unterschiedliche, überl

@@ -1569,7 +1569,8 @@
         [
           "fachgerecht",
           "Fertigkeiten",
-          "Kenntnisse"
+          "Kenntnisse",
+          "Ausbildungsziel"
         ],
         [
           "kostenlos",
@@ -3039,55 +3040,55 @@
    "verweis": "Modul 08, Abschnitt 8.7 – Rechtsformzusatz (HGB §§ 8, 17–24)"
   },
   {
-   "id": "M08-335",
-   "pruefungsteil": "AP2",
-   "wichtigkeit": {
-     "ap1": 0,
-     "ap2": 2,
-     "grund": "nicht im Katalog: Firma & Handelsregister"
-   },
-   "modul": "M08",
-   "wissenspunkt": {
-    "id": "M08-handelsregister",
-    "naehe": "kern"
-   },
-   "thema": "Firma & Handelsregister",
-   "gebiet": "B3",
-   "typ": "bild",
-   "unterTyp": "dropdown",
-   "schwierigkeit": 1,
-   "frage": "Lies den Handelsregister-Auszug: Der Eintrag steht in Abteilung ___, weil es sich um eine ___ handelt. Die eingetragene Vollmacht ist eine ___.",
-   "svg": "<svg viewBox='0 0 700 320' xmlns='http://www.w3.org/2000/svg' font-family=\"sans-serif\"><rect x='100' y='30' width='500' height='260' fill='#fdfdf5' stroke='#333' stroke-width='2' /><text x='350' y='60' text-anchor='middle' font-size='14' font-weight='bold' fill='#1a1a1a'>Amtsgericht Musterstadt – Handelsregister</text><text x='350' y='90' text-anchor='middle' font-size='14' fill='#1a1a1a'>Nr. HRB 12345</text><line x1='130' y1='105' x2='570' y2='105' stroke='#999' stroke-width='1'/><text x='140' y='135' text-anchor='start' font-size='14' fill='#1a1a1a'>Firma: Creglinger Kellereitechnik GmbH</text><text x='140' y='165' text-anchor='start' font-size='14' fill='#1a1a1a'>Sitz: Musterstadt</text><text x='140' y='195' text-anchor='start' font-size='14' fill='#1a1a1a'>Stammkapital: 25.000 EUR</text><text x='140' y='225' text-anchor='start' font-size='14' fill='#1a1a1a'>Geschäftsführer: Anna Creglinger</text><text x='140' y='255' text-anchor='start' font-size='13' fill='#1a1a1a'>Prokura: Thomas Berg, allein vertretungsberechtigt</text></svg>",
-   "luecken": [
-    {
-     "optionen": [
-      "A",
-      "B"
-     ],
-     "loesung": 1
+    "id": "M08-335",
+    "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "nicht im Katalog: Firma & Handelsregister"
     },
-    {
-     "optionen": [
-      "GmbH",
-      "OHG",
-      "e.K.",
-      "KG"
-     ],
-     "loesung": 0
+    "modul": "M08",
+    "wissenspunkt": {
+      "id": "M08-handelsregister",
+      "naehe": "kern"
     },
-    {
-     "optionen": [
-      "Einzelprokura",
-      "Gesamtprokura",
-      "Handlungsvollmacht",
-      "Generalvollmacht"
-     ],
-     "loesung": 0
-    }
-   ],
-   "erklaerungKurz": "Kapitalgesellschaften wie die GmbH werden in Abteilung B des Handelsregisters eingetragen (Abteilung A: e.K., OHG, KG). Herr Berg ist laut Auszug allein vertretungsberechtigt – das ist Einzelprokura.",
-   "erklaerungLang": "Das Handelsregister gliedert sich in Abteilung A (Einzelkaufleute, OHG, KG) und Abteilung B (Kapitalgesellschaften wie GmbH und AG). Da die Creglinger Kellereitechnik GmbH eine GmbH ist, erscheint der Eintrag in Abteilung B (erkennbar an „HRB“ = Handelsregister Abteilung B). Laut Auszug ist Herr Berg allein vertretungsberechtigt – das ist Einzelprokura; im Unterschied zur Gesamtprokura (nur gemeinsam mit einer weiteren Person) berechtigt die Einzelprokura zur alleinigen Vertretung bei allen gewöhnlichen und außergewöhnlichen Geschäften des Handelsgewerbes (§§48–53 HGB), mit Ausnahme der Grundlagengeschäfte.",
-   "verweis": "Modul 08, Abschnitt 8.7 – Registerauszug (HGB §§ 8, 17–24)"
+    "thema": "Firma & Handelsregister",
+    "gebiet": "B3",
+    "typ": "bild",
+    "unterTyp": "dropdown",
+    "schwierigkeit": 1,
+    "frage": "Lies den Handelsregister-Auszug: Der Eintrag steht in Abteilung ___, weil es sich um eine ___ handelt. Die eingetragene Vollmacht ist eine ___.",
+    "svg": "<svg viewBox='0 0 700 320' xmlns='http://www.w3.org/2000/svg' font-family=\"sans-serif\"><rect x='100' y='30' width='500' height='260' fill='#fdfdf5' stroke='#333' stroke-width='2' /><text x='350' y='60' text-anchor='middle' font-size='15.2' font-weight='bold' fill='#1a1a1a'>Amtsgericht Musterstadt – Handelsregister</text><text x='350' y='90' text-anchor='middle' font-size='15.2' fill='#1a1a1a'>Nr. HRB 12345</text><line x1='130' y1='105' x2='570' y2='105' stroke='#999' stroke-width='1'/><text x='140' y='135' text-anchor='start' font-size='15.2' fill='#1a1a1a'>Firma: Creglinger Kellereitechnik GmbH</text><text x='140' y='165' text-anchor='start' font-size='15.2' fill='#1a1a1a'>Sitz: Musterstadt</text><text x='140' y='195' text-anchor='start' font-size='15.2' fill='#1a1a1a'>Stammkapital: 25.000 EUR</text><text x='140' y='225' text-anchor='start' font-size='15.2' fill='#1a1a1a'>Geschäftsführer: Anna Creglinger</text><text x='140' y='255' text-anchor='start' font-size='15.2' fill='#1a1a1a'>Prokura: Thomas Berg, allein vertretungsberechtigt</text></svg>",
+    "luecken": [
+      {
+        "optionen": [
+          "A",
+          "B"
+        ],
+        "loesung": 1
+      },
+      {
+        "optionen": [
+          "GmbH",
+          "OHG",
+          "e.K.",
+          "KG"
+        ],
+        "loesung": 0
+      },
+      {
+        "optionen": [
+          "Einzelprokura",
+          "Gesamtprokura",
+          "Handlungsvollmacht",
+          "Generalvollmacht"
+        ],
+        "loesung": 0
+      }
+    ],
+    "erklaerungKurz": "Kapitalgesellschaften wie die GmbH werden in Abteilung B des Handelsregisters eingetragen (Abteilung A: e.K., OHG, KG). Herr Berg ist laut Auszug allein vertretungsberechtigt – das ist Einzelprokura.",
+    "erklaerungLang": "Das Handelsregister gliedert sich in Abteilung A (Einzelkaufleute, OHG, KG) und Abteilung B (Kapitalgesellschaften wie GmbH und AG). Da die Creglinger Kellereitechnik GmbH eine GmbH ist, erscheint der Eintrag in Abteilung B (erkennbar an „HRB“ = Handelsregister Abteilung B). Laut Auszug ist Herr Berg allein vertretungsberechtigt – das ist Einzelprokura; im Unterschied zur Gesamtprokura (nur gemeinsam mit einer weiteren Person) berechtigt die Einzelprokura zur alleinigen Vertretung bei allen gewöhnlichen und außergewöhnlichen Geschäften des Handelsgewerbes (§§48–53 HGB), mit Ausnahme der Grundlagengeschäfte.",
+    "verweis": "Modul 08, Abschnitt 8.7 – Registerauszug (HGB §§ 8, 17–24)"
   },
   {
    "id": "M08-336",
@@ -3137,51 +3138,52 @@
    }
   },
   {
-   "id": "M08-338",
-   "pruefungsteil": "AP2",
-   "wichtigkeit": {
-     "ap1": 0,
-     "ap2": 2,
-     "grund": "nicht im Katalog: Firma & Handelsregister"
-   },
-   "modul": "M08",
-   "wissenspunkt": {
-    "id": "M08-firma",
-    "naehe": "kern"
-   },
-   "thema": "Firma & Handelsregister",
-   "gebiet": "B3",
-   "typ": "erklaeren",
-   "schwierigkeit": 3,
-   "frage": "Erläutern Sie, warum die Firmierung ‚Billig-IT Mustermann‘ vom Registergericht abgelehnt werden könnte, und nennen Sie zwei Gestaltungsalternativen.",
-   "musterloesung": "Das Registergericht prüft eine angemeldete Firma an den Firmengrundsätzen des HGB. Zwei davon sind hier berührt. Erstens der Grundsatz der Firmenwahrheit: Der Bestandteil ‚Billig‘ ist eine Angabe über die Preisstellung des Unternehmens und damit geeignet, über wesentliche geschäftliche Verhältnisse zu täuschen; er wäre nur zulässig, wenn das Unternehmen dauerhaft tatsächlich deutlich unter dem Marktpreis anbietet, was sich weder nachweisen noch auf Dauer sichern lässt. Zweitens fehlt der zwingende Rechtsformzusatz: Jede Firma muss die Rechtsform erkennbar machen, bei einem eingetragenen Einzelkaufmann also ‚e.K.‘, ‚e.Kfm.‘ oder ‚eingetragener Kaufmann‘. Ohne ihn ist die Firma unabhängig vom Wortbestandteil ‚Billig‘ nicht eintragungsfähig. Zwei Gestaltungsalternativen: Erstens eine Personenfirma mit Rechtsformzusatz und sachlichem Tätigkeitshinweis, etwa ‚Mustermann IT-Service e.K.‘ – wahr, klar, unterscheidbar. Zweitens eine Sach- oder Fantasiefirma ohne wertende Preisaussage, etwa ‚Mustermann Systemhaus e.K.‘ oder ‚NordIT Mustermann e.K.‘. Wer die Preisaussage unbedingt kommunizieren möchte, kann sie als Werbeslogan außerhalb der Firma führen; der Slogan unterliegt nicht dem Firmenrecht.",
-   "erklaerungKurz": "‚Billig‘ verstößt gegen die Firmenwahrheit (Täuschung über die Preisstellung), und der Rechtsformzusatz ‚e.K.‘ fehlt. Alternativen: ‚Mustermann IT-Service e.K.‘ oder ‚Mustermann Systemhaus e.K.‘.",
-   "erklaerungLang": "Das Registergericht prüft jede Firma an den Firmengrundsätzen – hier scheitern gleich zwei.\n• Firmenwahrheit: Die Firma darf nicht über wesentliche geschäftliche Verhältnisse täuschen. Wertende Preisangaben wie ‚Billig‘, ‚Günstig‘ oder ‚Discount‘ sind heikel, weil sie eine Zusage machen, die dauerhaft gelten müsste.\n• Rechtsformzusatz: Er ist Pflicht und macht die Haftungsverhältnisse erkennbar. Beim eingetragenen Einzelkaufmann ist das ‚e.K.‘.\n• Die weiteren Grundsätze zur Kontrolle: Klarheit (verständlich und unterscheidbar), Ausschließlichkeit (Unterscheidbarkeit von bestehenden Firmen am Ort), Beständigkeit (bleibt bei Inhaberwechsel), Öffentlichkeit (Eintragung).\n• Fantasienamen sind erlaubt, solange sie nicht irreführen – das Problem ist nicht die Fantasie, sondern die Behauptung.\nMerke: Was die Firma verspricht, muss dauerhaft stimmen. Werbeaussagen gehören in den Slogan, nicht in den Handelsnamen.",
-   "verweis": "Modul 08, Abschnitt 8.7 – Rechtsformzusatz (HGB §§ 8, 17–24)",
-   "schluesselbegriffe": {
-    "pflicht": [
-     [
-      "Firmenwahrheit",
-      "irreführend",
-      "täuschen"
-     ],
-     [
-      "Rechtsformzusatz",
-      "e.K.",
-      "eingetragener Kaufmann"
-     ],
-     [
-      "Registergericht",
-      "Preisstellung",
-      "Marktpreis"
-     ]
-    ],
-    "kuer": [
-     "Firmengrundsätze",
-     "Klarheit",
-     "Ausschließlichkeit"
-    ]
-   }
+    "id": "M08-338",
+    "pruefungsteil": "AP2",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 2,
+      "grund": "nicht im Katalog: Firma & Handelsregister"
+    },
+    "modul": "M08",
+    "wissenspunkt": {
+      "id": "M08-firma",
+      "naehe": "kern"
+    },
+    "thema": "Firma & Handelsregister",
+    "gebiet": "B3",
+    "typ": "erklaeren",
+    "schwierigkeit": 3,
+    "frage": "Erläutern Sie, warum die Firmierung ‚Billig-IT Mustermann‘ vom Registergericht abgelehnt werden könnte, und nennen Sie zwei Gestaltungsalternativen.",
+    "musterloesung": "Das Registergericht prüft eine angemeldete Firma an den Firmengrundsätzen des HGB. Zwei davon sind hier berührt. Erstens der Grundsatz der Firmenwahrheit: Der Bestandteil ‚Billig‘ ist eine Angabe über die Preisstellung des Unternehmens und damit geeignet, über wesentliche geschäftliche Verhältnisse zu täuschen; er wäre nur zulässig, wenn das Unternehmen dauerhaft tatsächlich deutlich unter dem Marktpreis anbietet, was sich weder nachweisen noch auf Dauer sichern lässt. Zweitens fehlt der zwingende Rechtsformzusatz: Jede Firma muss die Rechtsform erkennbar machen, bei einem eingetragenen Einzelkaufmann also ‚e.K.‘, ‚e.Kfm.‘ oder ‚eingetragener Kaufmann‘. Ohne ihn ist die Firma unabhängig vom Wortbestandteil ‚Billig‘ nicht eintragungsfähig. Zwei Gestaltungsalternativen: Erstens eine Personenfirma mit Rechtsformzusatz und sachlichem Tätigkeitshinweis, etwa ‚Mustermann IT-Service e.K.‘ – wahr, klar, unterscheidbar. Zweitens eine Sach- oder Fantasiefirma ohne wertende Preisaussage, etwa ‚Mustermann Systemhaus e.K.‘ oder ‚NordIT Mustermann e.K.‘. Wer die Preisaussage unbedingt kommunizieren möchte, kann sie als Werbeslogan außerhalb der Firma führen; der Slogan unterliegt nicht dem Firmenrecht.",
+    "erklaerungKurz": "‚Billig‘ verstößt gegen die Firmenwahrheit (Täuschung über die Preisstellung), und der Rechtsformzusatz ‚e.K.‘ fehlt. Alternativen: ‚Mustermann IT-Service e.K.‘ oder ‚Mustermann Systemhaus e.K.‘.",
+    "erklaerungLang": "Das Registergericht prüft jede Firma an den Firmengrundsätzen – hier scheitern gleich zwei.\n• Firmenwahrheit: Die Firma darf nicht über wesentliche geschäftliche Verhältnisse täuschen. Wertende Preisangaben wie ‚Billig‘, ‚Günstig‘ oder ‚Discount‘ sind heikel, weil sie eine Zusage machen, die dauerhaft gelten müsste.\n• Rechtsformzusatz: Er ist Pflicht und macht die Haftungsverhältnisse erkennbar. Beim eingetragenen Einzelkaufmann ist das ‚e.K.‘.\n• Die weiteren Grundsätze zur Kontrolle: Klarheit (verständlich und unterscheidbar), Ausschließlichkeit (Unterscheidbarkeit von bestehenden Firmen am Ort), Beständigkeit (bleibt bei Inhaberwechsel), Öffentlichkeit (Eintragung).\n• Fantasienamen sind erlaubt, solange sie nicht irreführen – das Problem ist nicht die Fantasie, sondern die Behauptung.\nMerke: Was die Firma verspricht, muss dauerhaft stimmen. Werbeaussagen gehören in den Slogan, nicht in den Handelsnamen.",
+    "verweis": "Modul 08, Abschnitt 8.7 – Rechtsformzusatz (HGB §§ 8, 17–24)",
+    "schluesselbegriffe": {
+      "pflicht": [
+        [
+          "Firmenwahrheit",
+          "irreführend",
+          "täuschen"
+        ],
+        [
+          "Rechtsformzusatz",
+          "e.K.",
+          "eingetragener Kaufmann"
+        ],
+        [
+          "Registergericht",
+          "Preisstellung",
+          "Marktpreis",
+          "Billigpreis"
+        ]
+      ],
+      "kuer": [
+        "Firmengrundsätze",
+        "Klarheit",
+        "Ausschließlichkeit"
+      ]
+    }
   },
   {
    "id": "M08-339",

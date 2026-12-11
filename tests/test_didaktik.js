@@ -497,6 +497,209 @@ function rang2Verstoss(verteilung, maxProzent) {
   return out;
 }
 
+/* ══════════════ 7) ZUGPROBE-RATSCHEN (Nutzer-Entscheid 10.12.2026, Pakete 1, 4, 5, 6) ══════════════
+   Muster, die die Loesung verraten (befund_P1), Sprache und Aufbau (P4/P5), Diagrammschrift.
+   Alle Werte = Istwert vom 11.12.2026 (aufgerundet auf 0,1), duerfen NUR SINKEN. Ziele stehen dahinter.
+   Die Untergrenzen verhindern das Gegenmuster (regeln/messen.md, „einseitiger Waechter"). */
+const KLAMMER_MAX = 85.0;          /* mc mit genau EINER Klammer-Option: Anteil, in dem sie richtig ist. Ziel <= 40 */
+const ABSOLUT_DIFF_MAX = 15.5;     /* Absolutwoerter: Anteil in falschen minus richtigen mc-Optionen (Punkte). Ziel <= 5 */
+const BEGRUENDUNG_DIFF_MAX = 15.0; /* Begruendungswoerter, ebenso. Ziel <= 5 */
+const ZAHL_MITTE_MAX = 86.5;       /* vier Zahlen: richtige ist 2./3. nach Wert. Ziel <= 60 */
+const MTF_WAHR_MAX = 63.0;         /* mtf: Anteil wahrer Aussagen. Ziel 40-60 */
+const MEHRFACH_K_MAX = 68.4;       /* mehrfach: Anteil der haeufigsten Anzahl richtiger Optionen. Ziel <= 50 */
+
+const wortRe = function (woerter) { return new RegExp("(?<![A-Za-zÄÖÜäöüß])(?:" + woerter + ")(?![A-Za-zÄÖÜäöüß])", "i"); };
+const ABSOLUT = wortRe("immer|nie|niemals|alle|allen|aller|alles|nur|kein|keine|keinen|keinem|keiner|keines|jede|jeden|jedem|jeder|jedes|stets|ausschließlich|grundsätzlich|automatisch|vollständig|garantiert|zwingend|sofort|beliebig|beliebige|beliebigen|lediglich|komplett|sämtliche|sämtlichen");
+const BEGRUENDUNG = wortRe("weil|da|damit|sodass|um(?![A-Za-zÄÖÜäöüß])[^.;]*(?<![A-Za-zÄÖÜäöüß])zu");
+const pct = function (a, b) { return b ? 100 * a / b : 0; };
+
+function klammerTell(pool) {
+  let gesamt = 0, richtig = 0;
+  pool.forEach(function (f) {
+    if (f.typ !== "mc" || !Array.isArray(f.optionen)) return;
+    const mit = f.optionen.map(function (o, i) { return /\([^)]{2,}\)/.test(String(o)) ? i : -1; }).filter(function (i) { return i >= 0; });
+    if (mit.length !== 1) return;
+    gesamt++;
+    if (mit[0] === f.loesungIndex) richtig++;
+  });
+  return { gesamt: gesamt, quote: pct(richtig, gesamt) };
+}
+function wortGefaelle(pool, re) {
+  let r = 0, rMit = 0, x = 0, xMit = 0;
+  pool.forEach(function (f) {
+    if (f.typ !== "mc" || !Array.isArray(f.optionen)) return;
+    f.optionen.forEach(function (o, i) {
+      const hat = re.test(String(o)) ? 1 : 0;
+      if (i === f.loesungIndex) { r++; rMit += hat; } else { x++; xMit += hat; }
+    });
+  });
+  return { gesamt: r, diff: pct(xMit, x) - pct(rMit, r) };
+}
+function zahlRang(pool) {
+  const ZAHL = /^[\s~≈]*(?:ca\.\s*)?[-−+]?\d[\d.\s]*(,\d+)?\s*([A-Za-z€%$°/²³µ]{0,12}(\s?[A-Za-z€%/]{0,8})?)?\s*$/;
+  const wert = function (s) { return parseFloat(String(s).replace(/[^\d,.\-]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); };
+  let gesamt = 0, mitte = 0;
+  function einheit(opt, i) {
+    if (!Array.isArray(opt) || opt.length !== 4 || typeof i !== "number" || !opt.every(function (o) { return ZAHL.test(String(o)); })) return;
+    const v = opt.map(wert);
+    if (v.some(isNaN) || new Set(v).size !== 4) return;
+    gesamt++;
+    const kleiner = v.filter(function (x) { return x < v[i]; }).length;
+    if (kleiner === 1 || kleiner === 2) mitte++;
+  }
+  pool.forEach(function (f) {
+    if (f.typ === "mc" || f.typ === "bild") einheit(f.optionen, f.loesungIndex);
+    if (f.typ === "dropdown" || f.typ === "bild") (f.luecken || []).forEach(function (l) { if (l && l.optionen) einheit(l.optionen, l.loesung); });
+  });
+  return { gesamt: gesamt, quote: pct(mitte, gesamt) };
+}
+function mtfWahr(pool) {
+  let gesamt = 0, wahr = 0;
+  pool.forEach(function (f) {
+    if (f.typ !== "mtf") return;
+    (f.aussagen || []).forEach(function (a) { gesamt++; if (a.wahr === true) wahr++; });
+  });
+  return { gesamt: gesamt, quote: pct(wahr, gesamt) };
+}
+function mehrfachHaeufigste(pool) {
+  const k = {};
+  let gesamt = 0;
+  pool.forEach(function (f) {
+    if (f.typ !== "mehrfach" || !Array.isArray(f.loesungIndizes)) return;
+    gesamt++;
+    k[f.loesungIndizes.length] = (k[f.loesungIndizes.length] || 0) + 1;
+  });
+  return { gesamt: gesamt, quote: pct(Math.max.apply(null, [0].concat(Object.values(k))), gesamt) };
+}
+
+/* Paket 4: alte Rechtschreibung (Istwert 0). */
+const ALTE_SCHREIBUNG = /numerier|plazier|(?<![A-Za-zÄÖÜäöüß])(?:daß|muß|mußt|mußte|läßt|wußte|gewiß|bißchen|bewußt\w*)(?![A-Za-zÄÖÜäöüß])|(?:Prozeß|Anschluß|Abschluß|Beschluß|Ausschluß|Einfluß|Meßwert)/i;
+function alteSchreibung(pool) {
+  return pool.filter(function (f) { return ALTE_SCHREIBUNG.test(JSON.stringify(f)); }).map(function (f) { return f.id; });
+}
+/* Paket 5a: Erklaerung nennt Bildkoordinaten („x=190"), die niemand sieht. Nur Fragen mit Grafik – in
+   Pseudocode-Erklaerungen ist „x=10" richtig (M04-106, M04-902, M04-915). */
+function koordinaten(pool) {
+  return pool.filter(function (f) {
+    return f.svg && /(?<![A-Za-zÄÖÜäöüß_])[xy]\s*=\s*\d/.test([f.erklaerungKurz, f.erklaerungLang].concat(f.distraktorErklaerungen || []).join(" \n "));
+  }).map(function (f) { return f.id; });
+}
+/* Paket 5b: reihenfolge, in der jeder Schritt mit „Wort:" beginnt UND die Frage diese Woerter in derselben
+   Reihenfolge nennt – dann steht die Loesung in der Frage (M05-440). */
+function praefixVerrat(pool) {
+  return pool.filter(function (f) {
+    if (f.typ !== "reihenfolge" || !Array.isArray(f.schritte) || f.schritte.length < 2) return false;
+    let ab = 0;
+    return f.schritte.every(function (s) {
+      const m = /^([A-Za-zÄÖÜäöüß0-9-]+):\s/.exec(String(s));
+      if (!m) return false;
+      const i = String(f.frage).indexOf(m[1], ab);
+      ab = i + m[1].length;
+      return i >= 0;
+    });
+  }).map(function (f) { return f.id; });
+}
+
+/* Paket 6: Diagrammschrift. Bei 1024 px Fensterbreite ist die Bildspalte ~415 px breit
+   (messung_svg_schrift_1024.md); statische Naeherung: kleinste font-size x 415 / viewBox-Breite >= 9 px. */
+const SVG_ZU_KLEIN_MAX = 0;
+const SVG_SPALTE_PX = 415, SVG_MIN_PX = 9;
+function svgAttr(attrs, name) {
+  const m = new RegExp("(?:^|\\s)" + name + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)')").exec(attrs);
+  return m ? (m[1] !== undefined ? m[1] : m[2]) : null;
+}
+function cssSchrift(css) {
+  const m = /(?:^|;)\s*font-size\s*:\s*([\d.]+)/.exec(css || "") || /(?:^|;)\s*font\s*:[^;]*?([\d.]+)px/.exec(css || "");
+  return m ? parseFloat(m[1]) : null;
+}
+/* kleinste Schrift in px bei 415 px Bildbreite; null = kein Text */
+function svgKleinsteSchrift(svg) {
+  const vb = /viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)/.exec(svg);
+  if (!vb) return null;
+  const regeln = [];
+  (svg.match(/<style[^>]*>[\s\S]*?<\/style>/g) || []).forEach(function (block) {
+    block.replace(/<\/?style[^>]*>/g, "").replace(/([^{}]+)\{([^}]*)\}/g, function (_, sel, css) {
+      const fs = cssSchrift(css);
+      if (fs !== null) sel.split(",").forEach(function (s) { regeln.push({ sel: s.trim().split(/\s+/).pop(), fs: fs }); });
+      return "";
+    });
+  });
+  const stapel = [{ fs: 16, zeigt: false }];
+  let min = null;
+  const teile = svg.replace(/<style[^>]*>[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, "").match(/<[^>]+>|[^<]+/g) || [];
+  teile.forEach(function (t) {
+    const oben = stapel[stapel.length - 1];
+    if (t[0] !== "<") { if (oben.zeigt && t.trim() && (min === null || oben.fs < min)) min = oben.fs; return; }
+    if (t[1] === "/") { if (stapel.length > 1) stapel.pop(); return; }
+    const m = /^<([\w:-]+)([\s\S]*?)(\/?)>$/.exec(t);
+    if (!m) return;
+    const name = m[1], attrs = m[2];
+    let fs = oben.fs;
+    const a = parseFloat(svgAttr(attrs, "font-size"));
+    if (!isNaN(a)) fs = a;
+    const klassen = (svgAttr(attrs, "class") || "").split(/\s+/);
+    regeln.forEach(function (r) { if (r.sel === name || (r.sel[0] === "." && klassen.indexOf(r.sel.slice(1)) >= 0) || (r.sel[0] !== "." && klassen.some(function (k) { return r.sel === name + "." + k; }))) fs = r.fs; });
+    const s = cssSchrift(svgAttr(attrs, "style"));
+    if (s !== null) fs = s;
+    if (!m[3]) stapel.push({ fs: fs, zeigt: oben.zeigt || name === "text" });
+  });
+  return min === null ? null : min * SVG_SPALTE_PX / parseFloat(vb[1]);
+}
+function svgZuKlein(pool) {
+  return pool.filter(function (f) {
+    if (!f.svg) return false;
+    const px = svgKleinsteSchrift(f.svg);
+    return px !== null && px < SVG_MIN_PX - 1e-9;
+  }).map(function (f) { return f.id; });
+}
+
+function zugprobeRatschen() {
+  function ratsche(name, wert, max, min, grundmenge, grundMin) {
+    console.log("[didaktik] " + name + ": " + wert.toFixed(1) + " % (Ratsche " + max + ", n=" + grundmenge + ")");
+    H.t(name + ": Grundmenge vorhanden (" + grundmenge + ")", grundmenge >= grundMin);
+    H.t(name + ": " + wert.toFixed(1) + " <= " + max, wert <= max);
+    H.t(name + ": nicht ins Gegenmuster gekippt (>= " + min + ")", wert >= min);
+  }
+  const k = klammerTell(BESTAND), a = wortGefaelle(BESTAND, ABSOLUT), b = wortGefaelle(BESTAND, BEGRUENDUNG);
+  const z = zahlRang(BESTAND), m = mtfWahr(BESTAND), mf = mehrfachHaeufigste(BESTAND);
+  ratsche("einzige Klammer-Option ist richtig", k.quote, KLAMMER_MAX, 15, k.gesamt, 40);
+  ratsche("Absolutwoerter falsch minus richtig", a.diff, ABSOLUT_DIFF_MAX, -5, a.gesamt, 200);
+  ratsche("Begruendungswoerter falsch minus richtig", b.diff, BEGRUENDUNG_DIFF_MAX, -5, b.gesamt, 200);
+  ratsche("richtige Zahl ist 2./3. nach Wert", z.quote, ZAHL_MITTE_MAX, 40, z.gesamt, 40);
+  ratsche("mtf-Aussagen wahr", m.quote, MTF_WAHR_MAX, 40, m.gesamt, 40);
+  ratsche("mehrfach: haeufigste Anzahl richtiger", mf.quote, MEHRFACH_K_MAX, 25, mf.gesamt, 80);
+
+  const mc = function (opt, i) { return { typ: "mc", id: "Z", optionen: opt, loesungIndex: i }; };
+  H.t("GEGENPROBE: einzige Klammer richtig = 100 %", klammerTell([mc(["a (lang)", "b"], 0)]).quote === 100);
+  H.t("GEGENPROBE: Absolutwort nur in falschen Optionen = +100", wortGefaelle([mc(["richtig", "geht nie"], 0)], ABSOLUT).diff === 100);
+  H.t("GEGENPROBE: Begruendung nur in der richtigen = -100", wortGefaelle([mc(["gut, weil es passt", "schlecht"], 0)], BEGRUENDUNG).diff === -100);
+  H.t("GEGENPROBE: zweitkleinste Zahl zaehlt als Mitte, groesste nicht",
+    zahlRang([mc(["1 GB", "2 GB", "3 GB", "4 GB"], 1)]).quote === 100 && zahlRang([mc(["1", "2", "3", "4"], 3)]).quote === 0);
+  H.t("GEGENPROBE: mtf und mehrfach werden gezaehlt",
+    mtfWahr([{ typ: "mtf", aussagen: [{ wahr: true }, { wahr: false }] }]).quote === 50 &&
+    mehrfachHaeufigste([{ typ: "mehrfach", loesungIndizes: [0, 1] }]).quote === 100);
+
+  const alt = alteSchreibung(BESTAND), xy = koordinaten(BESTAND), pv = praefixVerrat(BESTAND);
+  H.t("keine alte Rechtschreibung" + (alt.length ? " – " + alt.join(", ") : ""), alt.length === 0);
+  H.t("keine Bildkoordinaten in Erklaerungen" + (xy.length ? " – " + xy.join(", ") : ""), xy.length === 0);
+  H.t("keine reihenfolge-Frage nennt die Schritt-Praefixe in der Loesungsfolge" + (pv.length ? " – " + pv.join(", ") : ""), pv.length === 0);
+  H.t("GEGENPROBE: alte Schreibung, Koordinate und Praefix-Verrat werden erkannt",
+    alteSchreibung([{ id: "A", frage: "Er numeriert, daß es passt." }]).length === 1 &&
+    koordinaten([{ id: "B", svg: "<svg/>", erklaerungKurz: "links (x=190)" }]).length === 1 &&
+    praefixVerrat([{ id: "C", typ: "reihenfolge", frage: "Plan, Do?", schritte: ["Plan: a", "Do: b"] }]).length === 1);
+
+  const klein = svgZuKlein(BESTAND), mitSvg = BESTAND.filter(function (f) { return f.svg; }).length;
+  console.log("[didaktik] SVG-Schrift unter " + SVG_MIN_PX + " px: " + klein.length + " von " + mitSvg + " (Ratsche " + SVG_ZU_KLEIN_MAX + ")");
+  H.t("SVG-Grundmenge vorhanden (" + mitSvg + ")", mitSvg >= 90);
+  H.t("SVG-Fragen mit Schrift unter " + SVG_MIN_PX + " px: " + klein.length + " <= " + SVG_ZU_KLEIN_MAX +
+    (klein.length > SVG_ZU_KLEIN_MAX ? " – " + klein.join(", ") : ""), klein.length <= SVG_ZU_KLEIN_MAX);
+  H.t("GEGENPROBE: 11 px auf viewBox 800 ist zu klein, 18 px nicht; CSS-Klasse und Vererbung zaehlen",
+    svgZuKlein([{ id: "S1", svg: "<svg viewBox='0 0 800 10'><text font-size='11'>a</text></svg>" }]).length === 1 &&
+    svgZuKlein([{ id: "S2", svg: "<svg viewBox='0 0 800 10'><text font-size='18'>a</text></svg>" }]).length === 0 &&
+    svgZuKlein([{ id: "S3", svg: "<svg viewBox='0 0 800 10'><style>.k{font-size:11px}</style><text class='k'>a</text></svg>" }]).length === 1 &&
+    svgZuKlein([{ id: "S4", svg: "<svg viewBox='0 0 800 10' font-size='18'><g font-size='11'><text><tspan>a</tspan></text></g></svg>" }]).length === 1);
+}
+
 /* ══════════════ LAUF ══════════════ */
 (function () {
   H.t("Pool ist geladen (" + FRAGEN.length + " Fragen)", FRAGEN.length > 900);
@@ -835,6 +1038,8 @@ function rang2Verstoss(verteilung, maxProzent) {
     svg: "<svg><text>Recht und Controlling</text></svg>",
     zonen: [{ label: "Abteilung Vertrieb", richtig: false }, { label: "Stabsstelle", richtig: true }]
   }).length === 0);
+
+  zugprobeRatschen();
 
   process.exit(H.report());
 })();

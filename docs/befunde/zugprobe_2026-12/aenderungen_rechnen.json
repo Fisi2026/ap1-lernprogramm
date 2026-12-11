@@ -1,0 +1,6 @@
+[
+ {"id":"M04-104","pfad":["erklaerungKurz"],
+  "alt":"IPv6 ist 128 Bit (doppelte Länge von IPv4). Link-Local-Adressen beginnen mit fe80 und ermöglichen lokale Kommunikation ohne DHCP.",
+  "neu":"IPv6 ist 128 Bit (vierfache Länge der 32 Bit von IPv4). Link-Local-Adressen beginnen mit fe80 und ermöglichen lokale Kommunikation ohne DHCP.",
+  "fund":"rechnen M04-104","beleg":"128 / 32 = 4; pruefer bestätigt 11.12.2026 (pool_m04.json:2674, Kurs 03_…md:490, 04_…md:264)"}
+]
