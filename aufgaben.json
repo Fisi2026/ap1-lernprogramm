@@ -3,7 +3,7 @@
  "aufgaben": [
   {
    "id": "A133",
-   "titel": "Plugin fisi 1.3.35 (Kontext-Sparen, BUILD_LOG 407): `bash tools/werkzeug_release.sh` (Training Shell), .plugin per SendUserFile, Installation in beiden Konten, `tools/plugin/installiert.txt`; Vorschlag Maßnahme 2 („Meldungen an die Leitung ≤ 2 Zeilen, Inhalt als Datei“) in regeln/git.md",
+   "titel": "Plugin fisi 1.3.35 (Kontext-Sparen) im Konto web.de installieren (gmail installiert, BUILD_LOG 408); Vorschlag Maßnahme 2 („Meldungen an die Leitung ≤ 2 Zeilen, Inhalt als Datei“) in regeln/git.md",
    "status": "offen",
    "wer": "chat",
    "beleg": "Nutzer 10.12. · BUILD_LOG 407"
@@ -17,7 +17,7 @@
   },
   {
    "id": "A131",
-   "titel": "Zugprobe Fragenqualität: Pool C/D, Code A/B gesichert (BUILD_LOG 406); offen: zp-rechnen übernehmen (Zwischenstand, 159 Fragen + 249 Gegenproben; Nutzer-Funde „1,024“ = 1.024, „577.5“ falsch), Regel-Sitzung Pakete 1–6 + 24 SVG-Fragen < 9 px, pruefer über Code B, Code A Sollte „7,45 GB“, Pool-C-Rest (umsetzung_pool_c.md); dann EIN Release (Bump fragen), Live-Prüfung, Postfach PR 2 (docs/plaene/PLAN_ZUGPROBE.md)",
+   "titel": "Zugprobe Fragenqualität: Funde umgesetzt (BUILD_LOG 408); offen: EIN Release (Bump fragen), Live-Prüfung im Browser, Postfach PR 1 + PR 2, 4 Kann-Punkte Bewertung (umsetzung_code_rest.md, v. a. gbit2gibit listet „1.863“)",
    "status": "offen",
    "wer": "chat",
    "beleg": "PLAN_ZUGPROBE, Nutzer 10.12. · BUILD_LOG 406"

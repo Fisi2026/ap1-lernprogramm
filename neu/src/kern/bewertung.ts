@@ -68,7 +68,11 @@ export function gradeMC(frage: BewertbareFrage, antwortIndex: unknown): boolean 
    BEWUSST NICHT GEAENDERT – TAUSENDERPUNKT: „1.500" wird weiterhin nicht als 1500 akzeptiert.
    Grund: Zeile 2 ersetzt Komma durch Punkt, damit ist „1,500" bereits „1.500". Wuerde man den
    Tausenderpunkt entfernen, waere „1.500" nicht mehr von der Dezimalzahl 1,5 unterscheidbar.
-   Das ist ein echter Zielkonflikt und liegt als Entscheidung beim Nutzer, nicht beim Code. */
+   Das ist ein echter Zielkonflikt und liegt als Entscheidung beim Nutzer, nicht beim Code.
+   NUTZER-ENTSCHEID 11.12.2026 (Zugprobe, Fund S2/S3 befund_rechnen_alle.md): „Komma ≠ Tausender“ – „1,024“ ist im Deutschen
+   die Dezimalzahl 1,024 und gilt NICHT fuer die Loesung 1.024 (Tausendergruppe); „1024“ und „1.024“ bleiben richtig.
+   Diese Zeile bleibt (sie bedient auch Text wie „7,1“/„7.1“); den Widerspruch faengt `trennerKonflikt` in `gradeLuecke` ab.
+   „Zahlengleich zaehlt“: „577.5“ = „577,5“ = „577,50“, solange keine Tausendergruppe vorliegt (`zahlMitEinheit(…, true)`). */
 export function normAntwort(s: unknown): string {
   return String(s ?? "").trim().toLowerCase()
     .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
@@ -92,7 +96,7 @@ export function lueckenSchluessel(s: unknown): string {
 export function gradeLuecke(akzeptiert: readonly unknown[], eingabe: unknown): boolean {
   const e = normAntwort(eingabe);
   const k = lueckenSchluessel(eingabe);
-  if (akzeptiert.some((a) => normAntwort(a) === e || lueckenSchluessel(a) === k)) return true;
+  if (akzeptiert.some((a) => (normAntwort(a) === e || lueckenSchluessel(a) === k) && !trennerKonflikt(a, eingabe))) return true;
   return zahlTrifft(akzeptiert, eingabe) || strichTrifft(akzeptiert, e) || normSuffix(e) !== e && gradeLuecke(akzeptiert, normSuffix(e));
 }
 
@@ -120,7 +124,7 @@ export function normVorzeichen(s: string): string {
   return s.trim().replace(/^[−–—]/, "-").replace(/^([+-])\s+(?=[0-9])/, "$1").replace(/^\+(?=[0-9])/, "");
 }
 /** Saubere deutsche Zahl mit optionaler Einheit aus `EINHEITEN` – sonst null. */
-export function zahlMitEinheit(s: unknown): { wert: number; einheit: string } | null {
+export function zahlMitEinheit(s: unknown, punktDezimal = false): { wert: number; einheit: string } | null {
   let t = normVorzeichen(String(s ?? "").replace(/\u00a0/g, " ").replace(/\s+/g, " ")).replace(/[.;!?]$/, "").trim();
   let einheit = "";
   const m = /^(.*?[0-9]) ?([a-zäöü€%]+)$/i.exec(t);
@@ -129,16 +133,51 @@ export function zahlMitEinheit(s: unknown): { wert: number; einheit: string } | 
     if (e === undefined) return null;
     einheit = e; t = m[1]!;
   }
+  /* Nutzer-Entscheid 11.12.2026 „Zahlengleich zaehlt“: nur fuer die EINGABE (`zahlTrifft`) – „577.5“ mit Dezimalpunkt ist
+     577,5, wenn es keine Tausendergruppe ist („1.024“ bleibt 1024). Loesungen lesen weiter streng („1.10“ als Version ≠ 1,1). */
+  const p = punktDezimal ? /^([+-]?)([0-9]+\.[0-9]+)$/.exec(t) : null;
+  if (p && !/^[1-9][0-9]{0,2}\.[0-9]{3}$/.test(p[2]!)) return { wert: (p[1] === "-" ? -1 : 1) * parseFloat(p[2]!), einheit };
   const z = ZAHL_TEXT.exec(t);
-  if (!z) return null;
+  if (!z || istIp(t)) return null;
   const wert = parseFloat(z[2]!.replace(/[. ]/g, "").replace(",", "."));
   return isFinite(wert) ? { wert: z[1] === "-" ? -wert : wert, einheit } : null;
 }
+/* Zugprobe-Rest (11.12.2026, pruefer-Kann Code A): vier Gruppen wie eine IPv4-Adresse („192.168.100.128“,
+   „255.255.255.255“, pool_m04) sind keine Zahl. Nur wenn die Gruppen 2–4 dreistellig 100–255 sind – „1.000.000.000“ bleibt eine Zahl. */
+function istIp(t: string): boolean {
+  const g = /^([0-9]{1,3})\.([0-9]{3})\.([0-9]{3})\.([0-9]{3})$/.exec(t);
+  return g !== null && Number(g[1]) <= 255 && [g[2], g[3], g[4]].every((x) => Number(x) >= 100 && Number(x) <= 255);
+}
+/* Zugprobe-Rest (11.12.2026, pruefer-Sollte Code A): Einheiten der Loesungen, die NICHT in `EINHEITEN` stehen
+   („7,45 GiB“, „4096 KiB“, „800 Mbit“, „12 Sekunden“ – die Generatoren tragen sie). Sie geben keinen Weg zu „richtig“
+   (sonst traefe „100“ die Loesung „100BaseT“), zaehlen aber als gefragte Einheit: dann ist „7,45 GB“ falsch, „7,45“ bleibt richtig. */
+function fremdeEinheiten(akzeptiert: readonly unknown[]): string[] {
+  return akzeptiert.flatMap((a) => {
+    const t = normVorzeichen(String(a ?? "").replace(/\u00a0/g, " ").replace(/\s+/g, " ")).replace(/[.;!?]$/, "").trim();
+    const m = /^(.*?[0-9]) ?([a-zäöü€%/]+)$/i.exec(t);
+    if (!m || EINHEITEN[m[2]!.toLowerCase()] !== undefined || !ZAHL_TEXT.exec(m[1]!) || istIp(m[1]!)) return [];
+    return [m[2]!.toLowerCase()];
+  });
+}
+/* Nutzer-Entscheid 11.12.2026 „Komma ≠ Tausender“: Zahlen im Text nach deutscher Regel lesen – Punkt mit Dreiergruppen
+   (erste Gruppe 1–3 Ziffern ohne fuehrende 0) ist Tausender, sonst ist ein einzelner Trenner (Komma ODER Punkt) dezimal.
+   Ergibt das fuer Loesung und Eingabe verschiedene Zahlen („1.024“ = 1024, „1,024“ = 1,024), ist der Textvergleich kein Treffer.
+   Mehrere Trenner ohne Tausenderform (IP, Version) und IP-artige Gruppen bleiben wie bisher (Komma = Punkt). */
+const ZAHL_TOKEN = /[0-9]+(?:[.,][0-9]+)*/g;
+function zahlKanon(t: string): string {
+  if (!istIp(t) && /^[1-9][0-9]{0,2}(?:\.[0-9]{3})+(?:,[0-9]+)?$/.test(t)) return t.replace(/\./g, "").replace(",", ".");
+  return t.replace(/,/g, ".");
+}
+function trennerKonflikt(a: unknown, e: unknown): boolean {
+  const ka = (String(a ?? "").match(ZAHL_TOKEN) ?? []).map(zahlKanon);
+  const ke = (String(e ?? "").match(ZAHL_TOKEN) ?? []).map(zahlKanon);
+  return ka.length === ke.length && ka.some((x, i) => x !== ke[i]);
+}
 function zahlTrifft(akzeptiert: readonly unknown[], eingabe: unknown): boolean {
-  const ist = zahlMitEinheit(eingabe);
+  const ist = zahlMitEinheit(eingabe, true);
   if (!ist) return false;
-  const soll = akzeptiert.map(zahlMitEinheit).filter((x): x is { wert: number; einheit: string } => x !== null);
-  const einheiten = new Set(soll.map((x) => x.einheit).filter(Boolean));
+  const soll = akzeptiert.map((a) => zahlMitEinheit(a)).filter((x): x is { wert: number; einheit: string } => x !== null);
+  const einheiten = new Set([...soll.map((x) => x.einheit).filter(Boolean), ...fremdeEinheiten(akzeptiert)]);
   /* Je Loesung Wert UND Einheit: „2000 TB“ trifft „2000“ nicht, wenn eine andere Loesung „2 TB“ heisst. */
   return soll.some((x) => Math.abs(x.wert - ist.wert) < 1e-9 &&
     (ist.einheit === "" || x.einheit === ist.einheit || (x.einheit === "" && einheiten.size === 0)));

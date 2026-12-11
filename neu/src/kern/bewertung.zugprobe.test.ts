@@ -237,3 +237,75 @@ describe("P3-Rest2: Generatoren", () => {
     }
   });
 });
+
+/* Zugprobe-Rest (11.12.2026, S3): pruefer-„Sollte“ aus Code A – traegt die Loesung eine Einheit, die nicht in
+   `EINHEITEN` steht (GiB, KiB, Mbit, Gibit, Sekunden), galt eine Zahl mit JEDER bekannten Einheit („7,45 GB“). */
+describe("Zugprobe-Rest: Zahl mit falscher Einheit (pruefer Code A, Sollte)", () => {
+  const FALSCH: Record<string, string[]> = { GB: ["MB", "TB"], GiB: ["GB", "MB"], KiB: ["KB", "MB"], Mbit: ["MB", "Bit"], "Gibit/s": ["GB", "Bit"] };
+  it("datenmengen: falsche Einheit falsch, ohne Einheit und mit gefragter Einheit richtig (alle Varianten)", () => {
+    const gesehen = new Set<string>();
+    for (let s = 1; s <= 500; s++) {
+      const d = als(genDatenmengen(seed(s)));
+      const e = String(d.einheit);
+      gesehen.add(e);
+      for (const z of d.antwort!.filter((a) => /^[0-9.,]+$/.test(a))) {
+        expect(bewerteZufall(d, [z]), s + " " + z).toEqual([true]);
+        expect(bewerteZufall(d, [z + " " + e]), s + " " + z + " " + e).toEqual([true]);
+        for (const f of FALSCH[e]!) expect(bewerteZufall(d, [z + " " + f]), s + " " + z + " " + f).toEqual([false]);
+      }
+    }
+    expect([...gesehen].sort()).toEqual(Object.keys(FALSCH).sort());
+  });
+  it("uebertragung: Sekunden gefragt, „64 GB“ ist falsch", () => {
+    for (let s = 1; s <= 200; s++) {
+      const u = als(genUebertragung(seed(s)));
+      const sek = u.antwort![0]!;
+      expect(bewerteZufall(u, [sek + " GB"]), "u" + s).toEqual([false]);
+      expect(bewerteZufall(u, [sek + " %"]), "u" + s).toEqual([false]);
+    }
+  });
+  it("direkt an gradeLuecke; unbekannte Loesungseinheit gibt keinen Weg zu richtig", () => {
+    expect(gradeLuecke(["7,45", "7,45 gib"], "7,45 GB")).toBe(false);
+    expect(gradeLuecke(["7,45", "7,45 gib"], "7,45")).toBe(true);
+    expect(gradeLuecke(["7,45", "7,45 gib"], "7,45 GiB")).toBe(true);
+    expect(gradeLuecke(["100BaseT"], "100")).toBe(false);
+    /* Loesung ganz ohne Einheit: weiter jede bekannte Einheit (M04-058 „4 Bits“) – die gefragte ist hier unbekannt */
+    expect(gradeLuecke(["4"], "4 Bits")).toBe(true);
+  });
+  it("IPv4-artige Gruppen sind keine Zahl (pruefer Code A, Kann)", () => {
+    expect(zahlMitEinheit("192.168.100.128")).toBeNull();
+    expect(zahlMitEinheit("255.255.255.255")).toBeNull();
+    expect(gradeLuecke(["192.168.100.128"], "192168100128")).toBe(false);
+    expect(gradeLuecke(["255.255.255.255"], "255255255255")).toBe(false);
+    expect(zahlMitEinheit("1.000.000.000")).toEqual({ wert: 1e9, einheit: "" });
+    expect(gradeLuecke(["1.000.000.000"], "1000000000")).toBe(true);
+  });
+});
+
+/* Nutzer-Entscheid 11.12.2026 (Fund S2/S3, befund_rechnen_alle.md): „Komma ≠ Tausender“ und „Zahlengleich zaehlt“. */
+describe("Nutzer-Entscheid 11.12.2026: Komma und Tausenderpunkt", () => {
+  it("Komma ≠ Tausender: „1,024“ ist falsch fuer 1.024; „1024“ und „1.024“ bleiben richtig", () => {
+    expect(gradeLuecke(["1.024"], "1,024")).toBe(false);
+    expect(gradeLuecke(["1.024"], "1024")).toBe(true);
+    expect(gradeLuecke(["1.024"], "1.024")).toBe(true);
+    expect(gradeLuecke(["35.000"], "35,000")).toBe(false);
+    expect(gradeLuecke(["1,024"], "1.024")).toBe(false);   /* dieselbe Regel andersherum */
+    expect(gradeLuecke(["1,024"], "1,024")).toBe(true);
+    expect(gradeLuecke(["192.168.1.1"], "192,168,1,1")).toBe(true);   /* keine Zahl: wie bisher */
+    const f = frage("M03-722");
+    const l = f.luecken.findIndex((x: Roh) => JSON.stringify(x).includes("1.024"));
+    expect(l).toBeGreaterThanOrEqual(0);
+    const akz = Array.isArray(f.luecken[l].optionen) ? [f.luecken[l].optionen[f.luecken[l].loesung]] : f.luecken[l];
+    expect(gradeLuecke(akz, "1,024")).toBe(false);
+    expect(gradeLuecke(akz, "1024")).toBe(true);
+  });
+  it("Zahlengleich: „577.5“, „577,5“, „577,50“ gelten gleich, solange keine Tausendergruppe", () => {
+    for (const e of ["577.5", "577,5", "577,50", "577.50", "577,500"]) expect(gradeLuecke(["577,50"], e), e).toBe(true);
+    expect(gradeLuecke(["577,50"], "577.500")).toBe(false);   /* Tausendergruppe = 577500 */
+    expect(gradeLuecke(["0,931"], "0.931")).toBe(true);
+    expect(gradeLuecke(["460,80"], "460.8 €")).toBe(true);
+    expect(gradeLuecke(["1.10"], "1.1")).toBe(false);   /* Loesungen lesen streng (Version) */
+    expect(zahlMitEinheit("7.1")).toBeNull();
+    expect(zahlMitEinheit("7.1", true)).toEqual({ wert: 7.1, einheit: "" });
+  });
+});

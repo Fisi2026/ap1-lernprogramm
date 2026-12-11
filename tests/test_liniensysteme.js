@@ -80,11 +80,11 @@ function geometrie(svg) {
   const mvb = /viewBox='([^']+)'/.exec(svg) || /viewBox="([^"]+)"/.exec(svg);
   const vb = mvb ? mvb[1].trim().split(/\s+/).map(Number) : [0, 0, 0, 0];
   const W = vb[2], H = vb[3];
-  const rects = [...svg.matchAll(/<rect x='(\d+)' y='(\d+)' width='(\d+)' height='(\d+)'/g)]
+  const rects = [...svg.matchAll(/<rect x='(\d+(?:\.\d+)?)' y='(\d+(?:\.\d+)?)' width='(\d+(?:\.\d+)?)' height='(\d+(?:\.\d+)?)'/g)]
     .map(m => m.slice(1).map(Number));
-  const lines = [...svg.matchAll(/<line x1='(\d+)' y1='(\d+)' x2='(\d+)' y2='(\d+)'/g)]
+  const lines = [...svg.matchAll(/<line x1='(\d+(?:\.\d+)?)' y1='(\d+(?:\.\d+)?)' x2='(\d+(?:\.\d+)?)' y2='(\d+(?:\.\d+)?)'/g)]
     .map(m => m.slice(1).map(Number));
-  const circs = [...svg.matchAll(/<circle cx='(\d+)' cy='(\d+)' r='(\d+)'/g)]
+  const circs = [...svg.matchAll(/<circle cx='(\d+(?:\.\d+)?)' cy='(\d+(?:\.\d+)?)' r='(\d+(?:\.\d+)?)'/g)]
     .map(m => m.slice(1).map(Number));
   const fehler = [];
   for (let i = 0; i < rects.length; i++) {

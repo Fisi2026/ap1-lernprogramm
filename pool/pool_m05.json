@@ -196,7 +196,9 @@
           "Netzwerkanmeldung",
           "Domänenanmeldung",
           "Netzwerk",
-          "Active Directory"
+          "Active Directory",
+          "Anmeldung an der Domäne",
+          "Netzlaufwerke"
         ],
         [
           "Software",
@@ -398,7 +400,7 @@
     "typ": "bild",
     "unterTyp": "mc",
     "schwierigkeit": 2,
-    "svg": "<svg viewBox='0 0 700 300' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><text x='350' y='28' text-anchor='middle' font-size='17' font-weight='bold' fill='#22293a'>PDCA-Zyklus (Deming-Kreis)</text><rect x='280' y='45' width='140' height='50' rx='10' fill='#e8f0fe' stroke='#2A4B8D' stroke-width='2'/><text x='350' y='75' text-anchor='middle' font-size='16' font-weight='bold' fill='#22293a'>PLAN</text><rect x='500' y='125' width='140' height='50' rx='10' fill='#FFE066' stroke='#e08a00' stroke-width='3'/><text x='570' y='157' text-anchor='middle' font-size='22' font-weight='bold' fill='#22293a'>?</text><rect x='280' y='205' width='140' height='50' rx='10' fill='#e8f0fe' stroke='#2A4B8D' stroke-width='2'/><text x='350' y='235' text-anchor='middle' font-size='16' font-weight='bold' fill='#22293a'>CHECK</text><rect x='60' y='125' width='140' height='50' rx='10' fill='#e8f0fe' stroke='#2A4B8D' stroke-width='2'/><text x='130' y='157' text-anchor='middle' font-size='16' font-weight='bold' fill='#22293a'>ACT</text><path d='M 425 80 Q 545 90 565 120' fill='none' stroke='#2A4B8D' stroke-width='2.5'/><polygon points='565,120 553,113 561,107' fill='#2A4B8D'/><path d='M 565 180 Q 545 215 425 235' fill='none' stroke='#2A4B8D' stroke-width='2.5'/><polygon points='425,235 436,228 438,239' fill='#2A4B8D'/><path d='M 275 235 Q 155 215 135 180' fill='none' stroke='#2A4B8D' stroke-width='2.5'/><polygon points='135,180 132,193 143,188' fill='#2A4B8D'/><path d='M 135 120 Q 155 90 275 68' fill='none' stroke='#2A4B8D' stroke-width='2.5'/><polygon points='275,68 264,76 262,64' fill='#2A4B8D'/><text x='350' y='285' text-anchor='middle' font-size='12' fill='#555'>Ablaufrichtung: im Uhrzeigersinn, beginnend bei PLAN</text></svg>",
+    "svg": "<svg viewBox='0 0 550 300' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><text x='275' y='28' text-anchor='middle' font-size='17' font-weight='bold' fill='#22293a'>PDCA-Zyklus (Deming-Kreis)</text><rect x='205' y='45' width='140' height='50' rx='10' fill='#e8f0fe' stroke='#2A4B8D' stroke-width='2'/><text x='275' y='75' text-anchor='middle' font-size='16' font-weight='bold' fill='#22293a'>PLAN</text><rect x='400' y='125' width='140' height='50' rx='10' fill='#FFE066' stroke='#e08a00' stroke-width='3'/><text x='470' y='157' text-anchor='middle' font-size='22' font-weight='bold' fill='#22293a'>?</text><rect x='205' y='205' width='140' height='50' rx='10' fill='#e8f0fe' stroke='#2A4B8D' stroke-width='2'/><text x='275' y='235' text-anchor='middle' font-size='16' font-weight='bold' fill='#22293a'>CHECK</text><rect x='10' y='125' width='140' height='50' rx='10' fill='#e8f0fe' stroke='#2A4B8D' stroke-width='2'/><text x='80' y='157' text-anchor='middle' font-size='16' font-weight='bold' fill='#22293a'>ACT</text><path d='M 348.4 80 Q 445 90 465 120' fill='none' stroke='#2A4B8D' stroke-width='2.5'/><polygon points='465,120 453,113 461,107' fill='#2A4B8D'/><path d='M 465 180 Q 445 215 348.4 235' fill='none' stroke='#2A4B8D' stroke-width='2.5'/><polygon points='348.4,235 356,228 357.4,239' fill='#2A4B8D'/><path d='M 201.6 235 Q 105 215 85 180' fill='none' stroke='#2A4B8D' stroke-width='2.5'/><polygon points='85,180 82,193 93,188' fill='#2A4B8D'/><path d='M 85 120 Q 105 90 201.6 68' fill='none' stroke='#2A4B8D' stroke-width='2.5'/><polygon points='201.6,68 194,76 192.6,64' fill='#2A4B8D'/><text x='275' y='285' text-anchor='middle' font-size='12' fill='#555'>Ablaufrichtung: im Uhrzeigersinn, beginnend bei PLAN</text></svg>",
     "frage": "Das Schaubild zeigt den PDCA-Zyklus (Ablauf im Uhrzeigersinn, Start bei PLAN). Welche Phase gehört an die mit '?' markierte Stelle?",
     "optionen": [
       "Check",
@@ -1052,19 +1054,25 @@
         "ISO 9000",
         "iso 9000",
         "DIN EN ISO 9000",
-        "9000"
+        "9000",
+        "DIN ISO 9000",
+        "EN ISO 9000",
+        "DIN EN ISO 9000:2015"
       ],
       [
         "ISO 9001",
         "iso 9001",
         "DIN EN ISO 9001",
-        "9001"
+        "9001",
+        "DIN ISO 9001",
+        "EN ISO 9001"
       ],
       [
         "KVP",
         "kvp",
         "Kontinuierlicher Verbesserungsprozess",
-        "kontinuierlicher Verbesserungsprozess"
+        "kontinuierlicher Verbesserungsprozess",
+        "KVP-Prozess"
       ]
     ],
     "erklaerungKurz": "ISO 9000 = Grundlagen und Begriffe, ISO 9001 = zertifizierbare Anforderungen, KVP = laufende kleine Verbesserungen.",
@@ -1099,7 +1107,8 @@
       [
         "Prüfkosten",
         "prüfkosten",
-        "Prüfungskosten"
+        "Prüfungskosten",
+        "Fehlerentdeckungskosten"
       ],
       [
         "interne Fehlerkosten",

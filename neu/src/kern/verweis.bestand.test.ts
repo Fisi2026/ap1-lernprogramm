@@ -59,3 +59,45 @@ describe("Verweise im Pool gegen die Kursdateien", () => {
     expect(anzahl).toBe(1611);
   });
 });
+
+/* Zugprobe Paket 3 (Nutzer-Entscheid 10.12.2026): der UNTERABSCHNITTSNAME in „Modul 0X, Abschnitt X.Y – Name“.
+   Gemessen 11.12.2026: weder tools/validate_pool.js noch e3_gegenprobe.py prüfen ihn (nur die Nummer bzw. Stichwörter).
+   Gefunden heißt: der Name steht (ganz) in der Abschnittsüberschrift, einer Unterüberschrift oder einer Fettzeile
+   desselben Abschnitts. Die meisten Namen sind heute freie Umschreibungen, daher eine RATSCHE: nur senken. */
+const NAME_FEHLT_MAX = 793;
+const glatt = (s: string) => s.toLowerCase().replace(/[*_`„“”"'()]/g, "").replace(/[–—-]/g, " ").replace(/\s+/g, " ").trim();
+
+function ueberschriften(): Map<string, string[]> {
+  const aus = new Map<string, string[]>();
+  for (const n of readdirSync(WURZEL).filter((x) => /^0[1-8]_.*\.md$/.test(x))) {
+    let liste: string[] | undefined;
+    for (const z of readFileSync(join(WURZEL, n), "utf8").split(/\r?\n/)) {
+      const a = /^## (\d\.\d+)\b(.*)/.exec(z);
+      if (a) { liste = [glatt(a[2]!)]; aus.set(a[1]!, liste); continue; }
+      if (/^##? /.test(z)) liste = undefined;
+      if (!liste) continue;
+      const h = /^#{3,6}\s+(.*)/.exec(z);
+      if (h) liste.push(glatt(h[1]!));
+      for (const fett of z.matchAll(/\*\*(.+?)\*\*/g)) liste.push(glatt(fett[1]!));
+    }
+  }
+  return aus;
+}
+function nameFehlt(verweis: string, kopf: Map<string, string[]>): boolean {
+  const m = /^Modul \d+, Abschnitt (\d\.\d+)\s*[–—:-]\s*(.+)$/.exec(verweis);
+  return !!m && !(kopf.get(m[1]!) ?? []).some((h) => h.includes(glatt(m[2]!)));
+}
+
+describe("Verweise: der Unterabschnittsname steht im Kurs (Ratsche)", () => {
+  const kopf = ueberschriften();
+  it("Verweise ohne passende Überschrift/Fettzeile: höchstens der Stand vom 11.12.2026", () => {
+    const fehlt = verweise().filter((v) => nameFehlt(v, kopf));
+    expect(fehlt.length).toBeLessThanOrEqual(NAME_FEHLT_MAX);
+  });
+  it("GEGENPROBE: erfundener Name fällt auf, echte Überschrift nicht", () => {
+    expect(kopf.size).toBe(42);
+    expect(nameFehlt("Modul 03, Abschnitt 3.1 – Gibt es sicher nicht", kopf)).toBe(true);
+    const echt = kopf.get("3.1")!.find((h) => h.length > 5)!;
+    expect(nameFehlt("Modul 03, Abschnitt 3.1 – " + echt, kopf)).toBe(false);
+  });
+});
