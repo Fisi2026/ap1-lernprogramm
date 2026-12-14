@@ -3,10 +3,11 @@
  "aufgaben": [
   {
    "id": "A138",
-   "titel": "Konsolen-Bewertung: Leerzeichen vor einem `/` zählt nicht – „cp -r /daten/daten_sicherung“ gilt als „cp -r /daten /daten_sicherung“, „cd /var /log“ als „cd /var/log“ (`normBefehl`; „192.168.1.5 / 24“ muss gültig bleiben, Gleichheitstest gegen referenz/logik.js) – Nutzer fragen, ob beheben",
-   "status": "offen",
+   "titel": "Konsolen-Bewertung: Leerzeichen vor einem `/` zählt nicht – „cp -r /daten/daten_sicherung“ gilt als „cp -r /daten /daten_sicherung“, „cd /var /log“ als „cd /var/log“ (`normBefehl`; „192.168.1.5 / 24“ bleibt gültig, Gleichheitstest gegen referenz/logik.js) – behoben (Nutzer-Entscheid 14.12.: „Ja, ganz beheben“)",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "gradeKonsole gemessen 14.12.2026, BUILD_LOG 416"
+   "beleg": "gradeKonsole gemessen 14.12.2026, BUILD_LOG 416",
+   "erledigt": "BUILD_LOG 417, v2.14.33"
   },
   {
    "id": "A135",

@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.14.33
+
+- Konsolenfragen: Leerzeichen rund um „/“ zählen jetzt. „rm -rf / tmp/altdaten“ gilt nicht mehr als „rm -rf /tmp/altdaten“ und „cp -r /daten/daten_sicherung“ nicht mehr als „cp -r /daten /daten_sicherung“. Was Windows selbst ohne Leerzeichen annimmt („ipconfig/all“, „chkdsk c:/f/r“), bleibt richtig.
+
 ## v2.14.32
 
 - Konsolenfragen: Vertauschte Buchstaben in einem Schalter oder Pfad zählen nicht mehr als richtig („ipconfig /lla“ statt „/all“), ebenso vertauschte Quelle und Ziel beim Kopieren. Weiter richtig sind „-all“ statt „/all“, „-la“ oder „-l -a“ und jede Reihenfolge der Schalter.

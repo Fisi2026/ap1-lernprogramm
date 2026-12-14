@@ -1,6 +1,6 @@
-/* konsole — je Aufgabe ein Befehl. gradeKonsole vergleicht ueber normBefehl:
-   Klein/Gross egal, Leerzeichen zusammengefasst, Leerzeichen um `/` und `|`
-   entfernt. Verglichen wird gegen `aufgaben[i].akzeptiert` — mehrere
+/* konsole — je Aufgabe ein Befehl. gradeKonsole vergleicht ueber befehlSchluessel:
+   Klein/Gross egal, Leerzeichen zusammengefasst, um `|` entfernt; um `/`
+   zaehlen sie (A138). Verglichen wird gegen `aufgaben[i].akzeptiert` — mehrere
    Schreibweisen sind ausdruecklich erlaubt (`ping 127.0.0.1` / `ping localhost`).
 
    ⚠️ Das `>` vor dem Feld ist reine Optik und traegt keinen Namen. Der Name des
