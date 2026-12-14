@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.14.31
+
+- Antwortmöglichkeiten in allen acht Modulen überarbeitet: Die richtige Antwort fällt nicht mehr durch ihre Länge auf.
+- Zahleneingaben: „1.019.60 €“ zählt jetzt als 1.019,60 € (Punkt statt Komma vor den Cent), auch in Kalkulationen und Rechenschritten. „3.000 Euro“ wird in Rechenschritten jetzt als 3.000 gelesen. Im Rechen-Generator gilt „1863“ nicht mehr als 1,863 Gibit/s. Beträge mit Einheit werden nicht mehr mit einer IP-Adresse verwechselt.
+
 ## v2.14.30
 
 - Viele Fragen korrigiert: falsche Erklärungen, Tippfehler und Verweise im Pool berichtigt, unklare Formulierungen verbessert.

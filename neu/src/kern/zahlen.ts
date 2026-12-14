@@ -36,8 +36,12 @@ export function zahlAusText(s: unknown): number {
   if (typeof s === "number") return isFinite(s) ? s : NaN;
   let t = String(s ?? "").trim().replace(/\s| /g, "");
   if (t === "") return NaN;
-  t = t.replace(/[€$]|EUR|eur/g, "");
+  t = t.replace(/[€$]|euro?/gi, "");
   if (t.indexOf(",") >= 0) t = t.replace(/\./g, "").replace(",", ".");   /* Komma = Dezimaltrenner */
+  else if (/^-?[1-9]\d{0,2}(\.\d{3})+\.\d{1,2}[.;!?]?$/.test(t)) {   /* Nutzer-Entscheid 14.12.2026: „1.019.60“ = 1.019,60 */
+    t = t.replace(/[.;!?]$/, "");
+    const i = t.lastIndexOf("."); t = t.slice(0, i).replace(/\./g, "") + t.slice(i);
+  }
   else if ((t.match(/\./g) ?? []).length > 1) t = t.replace(/\./g, "");  /* nur Tausenderpunkte */
   else if (/^-?0\.\d+$/.test(t)) { /* A130 FT V8: „0.500" mit führender 0 ist 0,5 – kein Tausenderpunkt */ }
   else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");    /* 3.000 = dreitausend */

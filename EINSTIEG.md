@@ -16,12 +16,12 @@ naechsten Griff. Verbrauch: die `[limits]`-Zeilen des Plugin-Hooks (seit 12.10. 
 
 ## 2. Stand (aus START_PROMPT.md gezogen)
 
-**APP_VERSION 2.14.30 · app-sw ap1-app-2.14.30 · Pool 1513 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
-**LIVE beim Lerner: v2.14.30 · committet auf main: v2.14.30 · PUSH DURCH**
+**APP_VERSION 2.14.31 · app-sw ap1-app-2.14.31 · Pool 1513 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
+**LIVE beim Lerner: v2.14.31 · committet auf main: v2.14.31 · PUSH DURCH**
 
 ## 3. Naechster Griff (letzter BUILD_LOG-Eintrag)
 
-**Damit offen:** Mutationstest (nächtlich, main) seit 10.12. rot: 89,64 % bei Schwelle 91 (Issue 109; 09.12. auf 823012a noch grün) – überlebende Mutanten in kern/ + server/ finden, Tests ergänzen, Schwelle nicht senken · Vorschlag Maßnahme 2 („Meldungen an die Leitung ≤ 2 Zeilen, Inhalt als Datei“) in regeln/git.md: Nutzer-Entscheid (Plugin fisi 1.3.35 in beiden Konten installiert, BUILD_LOG 413) · Zugprobe Fragenqualität: v2.14.30 live geprüft (BUILD_LOG 410); offen: Nutzer-Entscheid, ob „1.019.60 €“ als 1.019,60 € zählt (letzter Kann-Punkt Bewertung mit Folge) · Antwortlängen (E096 F6): alle Module M01–M08 im Rang-Fenster (BUILD_LOG 410–414); offen: Release v2.14.31 (Nutzer 11.12.: „vorher noch offene fragen klären danach release“, Bump fragen) · Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen
+**Damit offen:** Mutationstest (Issue 109, Schwelle 91 %, zuletzt 89,64 %): Tests für bewertung, lernen, ziehen, pruefung, teilpunkte, freitext ergänzt (BUILD_LOG 415) – Lauf auf main (`gh workflow run Mutation --ref main`) abwarten; unter 91 weitere Tests (`generatoren.ts`, 69 offen), Schwelle nicht senken; Issue 109 nur mit Nutzer-OK schließen · Konsolen-Bewertung: vertauschte Buchstaben in Schaltern und einstufigen Pfaden gelten als richtig („ipconfig /lla“ = „/all“, „cp -r /netad …“ = „/daten“; 17 von 17 Proben im Pool, `befehlSchluessel` in bewertung.ts) – Nutzer-Entscheid zum Beheben, danach Release (Bump fragen) · Regel „Meldungen ≤ 2 Zeilen“ (A133) bei der nächsten Plugin-Version auch in die Brief-Liste des Skills fisi-lernapp aufnehmen (Version-Bump vorher erfragen) · Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen
 
 **Nutzer:** computer-use, scheduled-tasks, mcp-registry in der App abschalten (Maßnahme 5 Kontext-Sparen, je 0 Aufrufe) · Sitzung „Leitung Cloud: Stand nach BUILD_LOG 378“ von Hand archivieren (Nutzer; Auto-Modus lehnte archive_session ab) · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar)
 

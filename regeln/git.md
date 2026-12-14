@@ -304,3 +304,10 @@ Frage, ob die drei Abläufe in den Skill sollen: „Alle drei (Empfohlen)“.
 Postfach ab, bevor sie arbeitet. (2) Eine gestoppte Unter-Sitzung mit offenem Rest wird per `SendMessage` geweckt, nicht neu gestartet.
 (3) Vor dem Abschalten sichert die Leitung in `sicherung/<leitung>-<datum>` und meldet ins Postfach. Wortlaut: Skill `fisi-lernapp`
 (Start Nr. 6, „Parallel arbeiten“ Nr. 6) und `uebergabe.md`.
+
+### 14.12.2026 – Meldungen an die Leitung höchstens 2 Zeilen, Inhalt als Datei (A133, BUILD_LOG 415)
+⛔ **Beleg:** gemessen 14.12. über die Sitzungsprotokolle dieses PCs: 250 Meldungen an Leitungen (`<side-sessions-event>`, `<cross-session-message>`), Median
+2.317 Zeichen, längste 8.738; jede bleibt bis zum Ende im Kontext der Leitung. Vorschlag aus `docs/befunde/kontext_sparen_2026-12.md` (statt
+`crossSessionInbound: "hold"`). Nutzer-Entscheid 14.12.2026 (AskUserQuestion): „Ja, übernehmen“.
+►► **Regel:** Eine Unter-Sitzung meldet der Leitung höchstens 2 Zeilen: Ergebnis mit Zahl, Dateipfad. Befunde, Tabellen, Diffs und Belege stehen als Datei im
+gemeinsamen Notizordner oder unter `_to_delete/helfer/<auftrag>/`. Das gilt für `SendMessage` und für die Schlussmeldung (samt Recap). Jeder Brief nennt die Regel.

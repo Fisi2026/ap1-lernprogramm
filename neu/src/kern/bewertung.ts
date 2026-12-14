@@ -123,6 +123,15 @@ const ZAHL_TEXT = /^([+-]?)((?:[1-9][0-9]{0,2}(?:\.[0-9]{3})+|[1-9][0-9]{0,2}(?:
 export function normVorzeichen(s: string): string {
   return s.trim().replace(/^[−–—]/, "-").replace(/^([+-])\s+(?=[0-9])/, "$1").replace(/^\+(?=[0-9])/, "");
 }
+/** Nur fuer die EINGABE (`zahlTrifft`): Zahl mit Dezimalpunkt – sonst null. Loesungen lesen weiter streng („1.10“ als Version ≠ 1,1). */
+function eingabeMitPunkt(t: string): number | null {
+  /* Nutzer-Entscheid 11.12.2026 „Zahlengleich zaehlt“: „577.5“ ist 577,5, wenn es keine Tausendergruppe ist („1.024“ bleibt 1024). */
+  if (/^[+-]?[0-9]+\.[0-9]+$/.test(t)) return /^[+-]?[1-9][0-9]{0,2}\.[0-9]{3}$/.test(t) ? null : parseFloat(t);
+  /* Nutzer-Entscheid 14.12.2026: „1.019.60“ = 1.019,60 – ein- oder zweistellige Endgruppe nach Tausendergruppen ist dezimal;
+     kollidiert nicht mit „1.019.600“ (letzte Gruppe dreistellig = Tausender). */
+  const c = /^([+-]?[1-9][0-9]{0,2}(?:\.[0-9]{3})+)(\.[0-9]{1,2})$/.exec(t);
+  return c ? parseFloat(c[1]!.replace(/\./g, "") + c[2]!) : null;
+}
 /** Saubere deutsche Zahl mit optionaler Einheit aus `EINHEITEN` – sonst null. */
 export function zahlMitEinheit(s: unknown, punktDezimal = false): { wert: number; einheit: string } | null {
   let t = normVorzeichen(String(s ?? "").replace(/\u00a0/g, " ").replace(/\s+/g, " ")).replace(/[.;!?]$/, "").trim();
@@ -133,10 +142,8 @@ export function zahlMitEinheit(s: unknown, punktDezimal = false): { wert: number
     if (e === undefined) return null;
     einheit = e; t = m[1]!;
   }
-  /* Nutzer-Entscheid 11.12.2026 „Zahlengleich zaehlt“: nur fuer die EINGABE (`zahlTrifft`) – „577.5“ mit Dezimalpunkt ist
-     577,5, wenn es keine Tausendergruppe ist („1.024“ bleibt 1024). Loesungen lesen weiter streng („1.10“ als Version ≠ 1,1). */
-  const p = punktDezimal ? /^([+-]?)([0-9]+\.[0-9]+)$/.exec(t) : null;
-  if (p && !/^[1-9][0-9]{0,2}\.[0-9]{3}$/.test(p[2]!)) return { wert: (p[1] === "-" ? -1 : 1) * parseFloat(p[2]!), einheit };
+  const punkt = punktDezimal ? eingabeMitPunkt(t) : null;
+  if (punkt !== null) return { wert: punkt, einheit };
   const z = ZAHL_TEXT.exec(t);
   if (!z || (einheit === "" && istIp(t))) return null;
   const wert = parseFloat(z[2]!.replace(/[. ]/g, "").replace(",", "."));
