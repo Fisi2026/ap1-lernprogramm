@@ -24,7 +24,8 @@ WAS ES PRUEFT (alles VOR dem ersten Schreibzugriff, Abbruch ohne Teilaenderung)
   4. LAENGENFENSTER: der neue Wert muss STRIKT LAENGER sein als die richtige Antwort und darf
      hoechstens MAX_FAKTOR mal so lang sein – aber nur, wenn er der laengste Distraktor werden
      soll. Geprueft wird das ERGEBNIS der ganzen Frage, nicht die einzelne Option:
-       * mindestens ein Distraktor strikt laenger als die richtige Antwort  (Waechter 1)
+       * mindestens ein Distraktor strikt laenger als die richtige Antwort  (Waechter 1);
+         Module im Rang-Fenster (A132): richtige hoechstens MAX_FAKTOR x laengster Distraktor
        * kein Distraktor ueber MAX_FAKTOR x der richtigen Antwort            (Waechter 5)
      ⚠️ DIE RICHTIGE ANTWORT DARF NIE GEKUERZT WERDEN – wird sie es doch, bricht das Werkzeug ab.
   5. `json.loads` als Syntaxprobe ueber die vollstaendige Datei, bevor etwas geschrieben wird.
@@ -166,7 +167,14 @@ class Ersatzlauf:
                 continue
             r = L[li]
             d = max(x for n, x in enumerate(L) if n != li)
-            if r >= d:
+            # Rang-Fenster (A132): dort darf die richtige die laengste sein, hoechstens MAX_FAKTOR x;
+            # die Rangverteilung je Modul prueft tests/test_didaktik.js.
+            im_fenster = q.get("modul") in _KONF["rang_fenster"]["module"]
+            if im_fenster and r >= d:
+                if fid not in ausn and r > d * MAX_FAKTOR:
+                    probleme.append(f"{fid}: LAENGEN-TELL – richtige Antwort {r}, laengster Distraktor {d} "
+                                    f"(Faktor {r / d:.2f}, im Rang-Fenster erlaubt bis {MAX_FAKTOR:.2f}).")
+            elif r >= d:
                 probleme.append(f"{fid}: LAENGEN-TELL – richtige Antwort {r}, laengster Distraktor {d}. "
                                 "Mindestens einer muss STRIKT laenger sein (Gleichstand zaehlt). "
                                 f"Zielfenster: {r + 1} bis {int(r * MAX_FAKTOR)} Zeichen.")

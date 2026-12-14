@@ -15,7 +15,7 @@
     "frage": "Wer erstellt das Lastenheft und welche Hauptfrage beantwortet es?",
     "optionen": [
       "Der Auftraggeber (Kunde); beantwortet: WAS will der Auftraggeber?",
-      "Der Auftragnehmer (IT-Dienstleister); beantwortet: WIE wird es umgesetzt?",
+      "Der Auftragnehmer (Anbieter); beantwortet: WIE wird es umgesetzt?",
       "Ein externer Berater; beantwortet: WANN wird das Projekt fertig?",
       "Der Projektmanager; beantwortet: WER arbeitet beim Projekt mit?"
     ],
@@ -277,7 +277,7 @@
     "optionen": [
       "PSK für kleine Netze/Homeoffice mit einfachem Passwort; Enterprise für professionelle Umgebungen mit Benutzername/Passwort pro Nutzer",
       "WPA2-Enterprise eignet sich für kleine Netze und das Homeoffice, WPA2-PSK dagegen für große Unternehmen mit vielen Standorten",
-      "WPA2-PSK und WPA2-Enterprise bezeichnen dasselbe Verfahren; die beiden Namen stammen aus verschiedenen Herstellerwelten und meinen dasselbe",
+      "WPA2-PSK und WPA2-Enterprise bezeichnen dasselbe Verfahren; die Namen stammen lediglich aus verschiedenen Herstellerwelten",
       "WPA2-PSK ist grundsätzlich veraltet und darf in keinem Netz mehr eingesetzt werden, auch nicht im privaten Umfeld"
     ],
     "loesungIndex": 0,
@@ -683,7 +683,7 @@
     "frage": "Die Lauenstein Kurklinik GmbH plant die Migration ihrer Büro-Workstations auf Windows 11 mit zentraler Datenspeicherung. Das Lastenheft wurde von der Geschäftsführung erstellt. Was sollte das anschließende Pflichtenheft enthalten?",
     "optionen": [
       "Technische Details: Installationsschritte, Systemkonfiguration, Netzwerk-IP-Bereich, Backup-Strategie, Termine, Kosten",
-      "Dieselben allgemeinen Anforderungen wie im Lastenheft, nur aus Sicht des Dienstleisters neu formuliert und zusammengefasst",
+      "Dieselben allgemeinen Anforderungen wie im Lastenheft, nur aus Sicht des Dienstleisters neu formuliert und gegliedert",
       "Eine reine Kostenschätzung ohne technische Details, weil die Technik erst bei der Umsetzung festgelegt wird",
       "Die Kundenwünsche zur Software-Auswahl, weil deren Festlegung Aufgabe der Geschäftsführung bleibt"
     ],
@@ -718,7 +718,7 @@
     "frage": "Welcher dieser Begriffe beschreibt einen LOGIKFEHLER (inhaltlichen Fehler)?",
     "optionen": [
       "Ein Programm läuft fehlerfrei, berechnet aber das falsche Ergebnis (z. B. Multiplikation statt Addition)",
-      "Im Quelltext fehlt ein Semikolon am Ende einer Anweisung, sodass sich das Programm gar nicht erst übersetzen lässt",
+      "Im Quelltext fehlt ein Semikolon am Ende einer Anweisung, daher lässt sich das Programm nicht übersetzen",
       "Ein Variablenname ist zu lang und wird vom Compiler nach 32 Zeichen abgeschnitten",
       "Die Quelldatei konnte nicht geparst werden, weil eine Klammer nicht geschlossen wurde"
     ],
@@ -980,7 +980,7 @@
     "frage": "Ein Anwender meldet: „Das Netzwerk geht nicht.“ Womit beginnt eine strukturierte Fehlersuche?",
     "optionen": [
       "Mit dem Eingrenzen des Problems: Was genau geht nicht, seit wann, und betrifft es andere Arbeitsplätze auch?",
-      "Mit dem sofortigen Austausch der Netzwerkkarte, weil sie erfahrungsgemäß die häufigste Ursache solcher Meldungen ist",
+      "Mit dem sofortigen Austausch der Netzwerkkarte, weil sie erfahrungsgemäß die häufigste Ursache ist",
       "Mit einem Neustart des zentralen Switches, weil dadurch alle Verbindungen neu aufgebaut werden",
       "Mit der Neuinstallation des Betriebssystems, weil sich so alle Netzwerkeinstellungen zurücksetzen"
     ],
@@ -1204,8 +1204,8 @@
     "frage": "Im Lastenheft der Möller Steuerberatung stehen mehrere Anforderungen an ein Mandantenportal. Welche davon ist eine nichtfunktionale Anforderung?",
     "optionen": [
       "Suchergebnisse müssen in unter 2 Sekunden angezeigt werden.",
-      "Mandanten müssen Belege hochladen können.",
-      "Das Portal muss Rechnungen als PDF erzeugen.",
+      "Mandanten müssen Belege und Verträge hochladen und einsehen können.",
+      "Das Portal muss Rechnungen und Mahnungen als PDF erzeugen können.",
       "Mitarbeiter müssen Mandantendaten anlegen und ändern können."
     ],
     "loesungIndex": 0,
@@ -1274,7 +1274,7 @@
     "frage": "Das Lastenheft der Jäger Fahrzeugtechnik GmbH fordert eine tägliche Datensicherung. Im Pflichtenheft steht „wöchentliche Sicherung“; der Auftraggeber hat das Pflichtenheft ohne Einwand freigegeben. Bei der Abnahme reklamiert er die fehlende tägliche Sicherung. Wie ist die Lage zu beurteilen?",
     "optionen": [
       "Maßgeblich ist das freigegebene Pflichtenheft; die Abweichung hätte vor der Freigabe beanstandet werden müssen",
-      "Maßgeblich ist das Lastenheft, weil die Anforderungen des Auftraggebers stets Vorrang vor dem Pflichtenheft haben",
+      "Maßgeblich ist das Lastenheft, weil die Anforderungen des Auftraggebers Vorrang vor dem Pflichtenheft haben",
       "Die Abnahme ist unwirksam, weil Lasten- und Pflichtenheft nicht voneinander abweichen dürfen",
       "Der Auftragnehmer muss die tägliche Sicherung ohne Kosten nachrüsten, da das Lastenheft gilt"
     ],
@@ -1427,7 +1427,7 @@
     "frage": "In der Bramstedter Tischlerei GmbH hat PC A die Adresse 192.168.1.70/26 und PC B die Adresse 192.168.1.130/26. Beide hängen am selben Switch. Können sie direkt miteinander kommunizieren?",
     "optionen": [
       "Nein: A liegt im Subnetz .64 bis .127, B im Subnetz .128 bis .191; dazwischen braucht es einen Router.",
-      "Ja: Beide Adressen beginnen mit 192.168.1 und hängen am selben Switch, also liegen sie auch im selben Netz.",
+      "Ja: Beide Adressen beginnen mit 192.168.1 und hängen am selben Switch, also liegen sie im selben Netz.",
       "Ja: Bei /26 umfasst jedes Subnetz 256 Adressen, beide liegen daher gemeinsam im Bereich .0 bis .255.",
       "Nein: Bei /26 sind nur 62 Hosts erlaubt, und die Adresse .130 überschreitet diese Grenze des Netzes."
     ],
@@ -1505,8 +1505,8 @@
     "frage": "Im Lastenheft der Haltener Fahrschule GmbH soll eine nichtfunktionale Anforderung an die neue Buchungssoftware so formuliert werden, dass sie bei der Abnahme prüfbar ist. Welche Formulierung erfüllt das?",
     "optionen": [
       "Bei 30 gleichzeitigen Nutzern erscheint jede Buchungsseite in höchstens 2 Sekunden.",
-      "Die Software soll für alle Nutzer jederzeit schnell und angenehm zu bedienen sein.",
-      "Die Buchungsseiten sollen deutlich schneller laden als bei der bisherigen Software.",
+      "Die Software soll für alle Nutzer jederzeit schnell und angenehm zu bedienen sein, auch mobil.",
+      "Die Buchungsseiten sollen deutlich schneller laden als bei der bisher genutzten Software.",
       "Kunden müssen Fahrstunden online buchen, verschieben und stornieren können, auch mobil."
     ],
     "loesungIndex": 0,
@@ -1611,7 +1611,7 @@
     "optionen": [
       "Beim PSK bleiben und es nach jedem Austritt von Hand auf allen 45 Geräten der Agentur ändern; Gäste bekommen dasselbe Passwort wie die Beschäftigten und werden allein über Regeln am Router vom Firmennetz getrennt.",
       "WPA2-Enterprise mit RADIUS-Server (Remote Authentication Dial-In User Service): ein Konto pro Beschäftigtem, Ausgeschiedene werden einzeln gesperrt, die Autorisierung beschränkt Gäste auf das Internet.",
-      "WPA2-Enterprise mit RADIUS-Server, bei dem die Authentifizierung genügt, weil sie schon festlegt, welche Netze ein angemeldeter Gast nutzen darf.",
+      "WPA2-Enterprise mit RADIUS-Server, bei dem die Authentifizierung genügt, weil sie schon festlegt, welche Netze ein angemeldeter Gast nutzen darf; eine eigene Autorisierung der Gäste ist deshalb nicht nötig.",
       "Das Accounting des RADIUS-Servers einsetzen, weil es Dauer und Datenmenge erfasst und Ausgeschiedene und Gäste dadurch von selbst sperrt."
     ],
     "loesungIndex": 1,
@@ -1716,7 +1716,7 @@
       "Der von Hand eingetragene DNS-Server 192.168.10.5 antwortet nicht: Die Einstellung auf automatischen Bezug per DHCP umstellen, danach den DNS-Zwischenspeicher mit ipconfig /flushdns leeren und mit nslookup erneut prüfen.",
       "Das Standardgateway ist falsch eingetragen, weil Webseiten über den Router laufen; ein anderes Gateway eintragen und anschließend mit tracert den Weg zum Webserver prüfen, bevor weitere Schritte am Rechner folgen und der DNS-Eintrag geprüft wird.",
       "Die Netzwerkkarte ist defekt, weil keine Webseite geladen wird; die Karte tauschen und den Rechner danach neu starten, damit die Verbindung zum Internet wieder vollständig aufgebaut werden kann.",
-      "Eine Firewall am Internetzugang sperrt den Verkehr zu allen Webservern; die Firewallregeln lockern, damit die Namensauflösung wieder funktioniert und die Webseiten über ihren Namen erreichbar werden."
+      "Eine Firewall am Internetzugang sperrt den Verkehr zu allen Webservern; die Firewallregeln lockern, damit die Namensauflösung wieder funktioniert und die Webseiten über ihren Namen erreichbar werden. Der eingetragene DNS-Server bleibt dabei ungeprüft."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -1785,7 +1785,7 @@
     "optionen": [
       "Alle Rechner in Halle 2 sind betroffen, das übrige Netz arbeitet: Die gemeinsame Komponente ist der Switch in Halle 2 oder seine Verbindung zum Hauptgebäude. Zuerst Stromversorgung, LEDs und das Uplink-Kabel dieses Switches prüfen.",
       "Die Netzwerkkarten der 14 Rechner sind defekt, weil alle dieselbe Störung zeigen; auf jedem der 14 Rechner wird der Netzwerktreiber neu installiert, bevor ein anderes Gerät, der Switch oder die Verkabelung in Halle 2 betrachtet wird.",
-      "Der DHCP-Server im Hauptgebäude ist ausgefallen, denn 169.254.22.9 entsteht nur, wenn er nicht antwortet; er wird neu gestartet, bevor der Switch oder die Verkabelung in Halle 2 betrachtet werden.",
+      "Der DHCP-Server im Hauptgebäude ist ausgefallen, denn 169.254.22.9 entsteht nur, wenn er nicht antwortet; er wird neu gestartet, bevor der Switch oder die Verkabelung in Halle 2 betrachtet werden, obwohl das übrige Netz störungsfrei arbeitet.",
       "Der Internetanbieter hat eine Störung, weil in Halle 2 kein Internet ankommt; die Störung wird dem Anbieter gemeldet, und erst danach wird im eigenen Netz nach einer weiteren Ursache gesucht."
     ],
     "loesungIndex": 0,
@@ -2162,9 +2162,9 @@
     "frage": "Die Pfeiffer Haustechnik GmbH will ihr Netz 192.168.40.0/24 in gleich große Subnetze für 5 Abteilungen teilen. Jede Abteilung bekommt ein eigenes Subnetz, die größte Abteilung hat 40 Geräte. Welche Aussage trifft zu?",
     "optionen": [
       "Mit /27 gelingt es: Die 8 Subnetze decken die 5 Abteilungen ab, und die größte Abteilung mit ihren 40 Geräten findet in einem dieser Subnetze ausreichend Platz, weil jedes Subnetz 2^5 = 32 Adressen und damit genug Reserve bietet; drei Subnetze bleiben frei.",
-      "Mit /25 gelingt es: Die 126 Hosts je Subnetz reichen für 40 Geräte, und aus dem /24 ergeben sich vier solche Subnetze, sodass jede der 5 Abteilungen ein eigenes erhält; eine weitere Teilung ist nicht nötig.",
+      "Mit /25 gelingt es: Die 126 Hosts je Subnetz reichen für 40 Geräte, und aus dem /24 ergeben sich vier solche Subnetze, sodass jede der 5 Abteilungen ein eigenes erhält; eine weitere Teilung ist nicht nötig, und für spätere Abteilungen bleibt sogar noch Reserve.",
       "Das geht mit diesem Netz nicht: 5 Subnetze brauchen 3 geliehene Bits (/27, nur 30 Hosts), 40 Hosts brauchen höchstens /26 (62 Hosts, aber nur 4 Subnetze). Nötig ist ein größerer Adressblock, z. B. 192.168.40.0/23 mit acht /26-Subnetzen.",
-      "Mit /26 gelingt es: 62 Hosts genügen für die größte Abteilung, und die 5 Abteilungen erhalten je ein eigenes Subnetz, weil das /26 insgesamt 5 Subnetze liefert und die Hosts ohnehin ausreichen."
+      "Mit /26 gelingt es: 62 Hosts genügen für die größte Abteilung mit ihren 40 Geräten, und die 5 Abteilungen erhalten je ein eigenes Subnetz, weil das /26 insgesamt 5 Subnetze liefert; ein größerer Adressblock wird deshalb hier nicht benötigt."
     ],
     "loesungIndex": 2,
     "distraktorErklaerungen": [
@@ -2357,8 +2357,8 @@
     "frage": "Auf dem Rechner der Stahlbau Neumann GmbH ist die Adresse 192.168.1.37 mit der Subnetzmaske 255.255.255.240 eingetragen. Im selben Subnetz soll ein DHCP-Bereich eingerichtet werden: Das Standardgateway bekommt die erste Host-Adresse, der DHCP-Bereich umfasst alle übrigen Host-Adressen. Welche Einstellung ist richtig?",
     "optionen": [
       "DHCP-Bereich 192.168.1.34 bis 192.168.1.46, Standardgateway 192.168.1.33, Maske 255.255.255.240",
-      "DHCP-Bereich 192.168.1.33 bis 192.168.1.47, Standardgateway 192.168.1.32, Maske 255.255.255.240",
-      "DHCP-Bereich 192.168.1.34 bis 192.168.1.48, Standardgateway 192.168.1.33, Maske 255.255.255.240",
+      "DHCP-Bereich 192.168.1.33 bis 192.168.1.47, Standardgateway 192.168.1.32, Maske 255.255.255.240 (/28)",
+      "DHCP-Bereich 192.168.1.34 bis 192.168.1.48, Standardgateway 192.168.1.33, Maske 255.255.255.240 (/28)",
       "DHCP-Bereich 192.168.1.34 bis 192.168.1.46, Standardgateway 192.168.1.1 (Router), Maske 255.255.255.240"
     ],
     "loesungIndex": 0,
@@ -2506,7 +2506,7 @@
     "frage": "Für ein Auftragssystem der Wehner Büromöbel GmbH ist ein Budget von 60.000 EUR vorgesehen. Es wird um 15 % gekürzt. Die Kosten der Anforderungen im Lastenheft: Musskriterium 1 = 18.000 EUR, Musskriterium 2 = 22.000 EUR, Kannkriterium A (Smartphone-App) = 6.000 EUR, Kannkriterium B (mehrsprachige Oberfläche) = 14.000 EUR. Der Auftraggeber will so wenig wie möglich streichen. Welche Anpassung ist richtig?",
     "optionen": [
       "Kannkriterium A streichen: Die Kosten sinken auf 54.000 EUR, die Musskriterien bleiben vollständig erhalten.",
-      "Musskriterium 2 streichen: Die Kosten sinken auf 38.000 EUR und liegen deutlich unter dem gekürzten Budget von 51.000 EUR.",
+      "Musskriterium 2 streichen: Die Kosten sinken auf 38.000 EUR und liegen deutlich unter dem gekürzten Budget von 51.000 EUR; die Kannkriterien bleiben.",
       "Beide Kannkriterien streichen: Die Kosten sinken auf 40.000 EUR, das gekürzte Budget wird deutlich eingehalten und alle Musskriterien bleiben bestehen.",
       "Kannkriterium B streichen: Die Kosten sinken auf 46.000 EUR und liegen unter dem gekürzten Budget von 51.000 EUR; die Musskriterien bleiben."
     ],
@@ -2583,9 +2583,9 @@
     "frage": "Sie benötigen mindestens 100 nutzbare Host-Adressen in einem Subnetz. Welche Netzmaske (in CIDR-Notation) ist die geringste erforderliche?",
     "optionen": [
       "/25 (Subnetzmaske 255.255.255.128; 126 nutzbare Hosts)",
-      "/26 (Subnetzmaske 255.255.255.192; 62 nutzbare Hosts)",
+      "/26 (Subnetzmaske 255.255.255.192; 62 nutzbare Hosts je Netz)",
       "/24 (Subnetzmaske 255.255.255.0; 254 nutzbare Hosts je Netz)",
-      "/28 (Subnetzmaske 255.255.255.240; 14 nutzbare Hosts)"
+      "/28 (Subnetzmaske 255.255.255.240; 14 nutzbare Hosts je Netz)"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -2781,10 +2781,10 @@
     "schwierigkeit": 3,
     "frage": "Ein Rabattstaffelsystem hat 4 Preisstufen: 0–99 EUR (0% Rabatt), 100–499 EUR (5% Rabatt), 500–999 EUR (10% Rabatt), 1000+ EUR (15% Rabatt). Welche Kontrollstruktur ist geeignet?",
     "optionen": [
-      "Eine switch-Anweisung, die für jede der vier Preisstufen einen eigenen case-Zweig erhält",
+      "Eine switch-Anweisung, die für jede der vier Preisstufen einen eigenen festen case-Zweig erhält",
       "Eine if-else-if-Kette, die den Betrag nacheinander gegen die Grenzen der vier Stufen prüft",
       "Eine while-Schleife, die den Betrag so lange verringert, bis die passende Stufe erreicht ist",
-      "Eine for-Schleife, die alle vier Preisstufen der Reihe nach durchläuft und vergleicht"
+      "Eine for-Schleife, die alle vier Preisstufen der Reihe nach durchläuft und einzeln vergleicht"
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
@@ -2950,7 +2950,7 @@
     "frage": "In einem Use-Case-Diagramm eines Geldautomaten: Die Aktion \"PIN prüfen\" ist mit include zum Use-Case \"Geld abheben\" verbunden. Die Aktion \"Kontoauszug drucken\" ist mit extend verbunden. Welche Aussage ist korrekt?",
     "optionen": [
       "PIN prüfen MUSS immer vor Geldabheben ausgeführt werden; Kontoauszug KANN optional gedruckt werden",
-      "PIN prüfen ist ein optionaler Schritt, das Drucken des Kontoauszugs dagegen bei jedem Vorgang Pflicht",
+      "PIN prüfen ist optional, das Drucken des Kontoauszugs dagegen bei jedem Vorgang Pflicht",
       "Beide Schritte sind optional und können vom Kunden im Menü einzeln abgewählt werden",
       "Beide Schritte sind Pflicht und laufen bei jeder Abhebung automatisch nacheinander ab"
     ],
@@ -3127,7 +3127,7 @@
     "frage": "Welche Option nennt die vier klassischen Hauptaufgaben eines Betriebssystems korrekt?",
     "optionen": [
       "Prozessverwaltung (CPU), Speicherverwaltung (RAM), Dateiverwaltung (Festplatte), Geräteverwaltung (Drucker, USB)",
-      "Netzwerkverbindung, Benutzerverwaltung, Prozessverwaltung (CPU) sowie die Datensicherung auf externe Wechselmedien",
+      "Netzwerkverbindung, Benutzerverwaltung, Prozessverwaltung (CPU) sowie die Datensicherung auf Wechselmedien",
       "Speicherverwaltung (RAM), Benutzeroberfläche, Antivirusscan und Dateiverwaltung auf der Festplatte",
       "Prozessverwaltung, Speicherverwaltung, Treiberverwaltung und Komprimierung von Archivdateien"
     ],
@@ -3197,7 +3197,7 @@
     "frage": "Die Düvelsbeck Modehandel GmbH plant die Einführung eines neuen ERP-Systems. Der Geschäftsführer erstellt die Anforderungen und beauftragt einen IT-Dienstleister. Welche Dokumente sollten entstehen und in welcher Reihenfolge?",
     "optionen": [
       "1. Lastenheft (von Kunde), 2. Pflichtenheft (von Dienstleister), 3. Implementierung",
-      "1. Pflichtenheft (vom Dienstleister), 2. Lastenheft (vom Kunden), 3. Implementierung",
+      "1. Pflichtenheft (von Dienstleister), 2. Lastenheft (von Kunde), 3. Implementierung",
       "Nur ein einziges Dokument ist nötig, nämlich das Lastenheft des Kunden",
       "Beide Hefte entstehen gleichzeitig; einen inhaltlichen Unterschied gibt es nicht"
     ],
@@ -3399,7 +3399,7 @@
     "frage": "Die Brinkmann Elektrotechnik GmbH möchte ihre Lagerverwaltung ablösen. Die Geschäftsführung hat beschrieben, was das neue System leisten soll; ein IT-Dienstleister soll nun festlegen, wie es umgesetzt wird. Welche Aussage zu Lastenheft und Pflichtenheft trifft zu?",
     "optionen": [
       "Das Lastenheft nennt, was gefordert ist; das Pflichtenheft des Dienstleisters beschreibt, wie umgesetzt wird, und ist Vertragsbestandteil",
-      "Das Pflichtenheft erstellt der Auftraggeber und legt darin fest, was er braucht; das Lastenheft schreibt der Dienstleister als Lösungsvorschlag",
+      "Das Pflichtenheft erstellt der Auftraggeber und legt fest, was er braucht; das Lastenheft schreibt der Dienstleister als Lösungsvorschlag",
       "Beide Hefte haben denselben Inhalt; sie unterscheiden sich nur darin, dass das Pflichtenheft vom Auftraggeber unterschrieben wird",
       "Das Lastenheft ist verbindlich und enthält die technische Architektur; das Pflichtenheft ist nur eine unverbindliche Orientierungsvorgabe"
     ],
@@ -3434,7 +3434,7 @@
     "frage": "Die Feldkamp Spedition GmbH setzt eine unter der General Public License (GPL) stehende Tourenplanung ein und passt sie nur für den eigenen Betrieb an. Später soll die geänderte Fassung auch an einen Kunden weitergegeben werden. Was gilt nach der GPL?",
     "optionen": [
       "Für den internen Einsatz besteht keine Pflicht; bei Weitergabe an den Kunden muss der geänderte Quellcode unter der GPL offengelegt werden",
-      "Schon die interne Anpassung verpflichtet dazu, den gesamten Quellcode öffentlich ins Internet zu stellen, auch ohne jede Weitergabe an Dritte",
+      "Schon die interne Anpassung verpflichtet dazu, den gesamten Quellcode öffentlich ins Internet zu stellen, auch ohne Weitergabe an Dritte",
       "Die GPL verbietet jede Änderung; angepasste Fassungen dürfen weder intern genutzt noch weitergegeben werden",
       "Nur die Fehlerkorrekturen müssen offengelegt werden, eigene Erweiterungen dürfen bei der Weitergabe zurückgehalten werden"
     ],
@@ -3541,7 +3541,7 @@
       "Sie darf verkauft werden, denn frei ist der Quellcode und nicht der Preis; bei Weitergabe geänderter Fassungen gilt weiterhin die GPL",
       "GPL-Software darf nie verkauft werden, weil die GPL jede Form von Bezahlung ausschließt und nur Spenden zulässt",
       "Der Verkauf ist erlaubt, aber nur wenn der Käufer ausdrücklich auf sein Recht verzichtet, den Quellcode jemals einzusehen",
-      "Der Verkäufer darf Quellcode und Änderungen zurückhalten, sobald er für die Software einen Preis verlangt und den Käufer vertraglich bindet"
+      "Der Verkäufer darf Quellcode und Änderungen zurückhalten, sobald er für die Software einen Preis verlangt und den Käufer bindet"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -3611,7 +3611,7 @@
       "boolean, denn er speichert genau einen der Werte true oder false",
       "float, denn er speichert Dezimalzahlen mit Nachkommastellen",
       "char, denn er speichert genau ein einzelnes Zeichen wie A oder 5",
-      "string, denn er speichert Text beliebiger Länge, zum Beispiel Wörter"
+      "string, denn er speichert Text beliebiger Länge, etwa Wörter"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -3896,7 +3896,7 @@
     "schwierigkeit": 3,
     "frage": "Welches Dokument ist Vertragsbestandteil zwischen Auftraggeber und Auftragnehmer, und wer erstellt es?",
     "optionen": [
-      "Das Lastenheft — erstellt vom Auftraggeber (Kunde). Es enthält die Anforderungen und dient als Grundlage für die Angebote der Anbieter.",
+      "Das Lastenheft — erstellt vom Auftraggeber (Kunde). Es enthält die Anforderungen und dient als Grundlage für die Angebote der einzelnen Anbieter.",
       "Das Pflichtenheft — erstellt vom Auftragnehmer (Dienstleister, Entwickler). Es ist bindend und Basis für Kostenschätzung und Projektplan.",
       "Beide Dokumente sind gleichwertig und werden gemeinsam zum Vertragsbestandteil erklärt; eine Rangfolge gibt es nicht, im Streitfall gilt das jüngere.",
       "Keines der beiden ist Vertragsbestandteil; verbindlich ist allein der mündlich erteilte Auftrag des Kunden."
@@ -3983,7 +3983,7 @@
     "frage": "Ein Mitarbeiter der Grevenkamp Reisedienst GmbH kann eine Webseite nicht erreichen (Browser zeigt Timeout). Der IT-Helpdesk führt Diagnose durch: 'ping 8.8.8.8' funktioniert, aber 'ping www.seite.de' schlägt fehl. Welches Problem liegt vor, und welcher nächste Befehl prüft es?",
     "optionen": [
       "DNS-Auflösungsproblem. Nächster Befehl: nslookup www.seite.de (oder dig www.seite.de)",
-      "Eine Firewall blockiert den Zugriff auf die Webseite. Nächster Befehl: tracert www.seite.de",
+      "Eine Firewall blockiert die Webseite. Nächster Befehl: tracert www.seite.de",
       "Der Mitarbeiter hat die Adresse der Webseite schlicht falsch eingetippt",
       "Es handelt sich um ein lokales Problem des PCs, nicht um ein Netzwerkproblem"
     ],
@@ -4153,7 +4153,7 @@
       "IP-Adresse, Subnetzmaske, Default-Gateway, DNS-Server",
       "IP-Adresse, MAC-Adresse, Benutzerpasswort, Hostname",
       "IP-Adresse, Subnetzmaske, MAC-Adresse, Servername",
-      "IP-Adresse, Gateway, Drucker-Port und Betriebssystem-Version"
+      "IP-Adresse, Gateway, Druckerport, Betriebssystem"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -4436,7 +4436,7 @@
       "Das Skript wird zur Laufzeit Zeile für Zeile ausgeführt",
       "Das Skript wird vor der Ausführung einmalig übersetzt",
       "Das Skript kennt weder Schleifen noch Verzweigungen",
-      "Das Skript läuft ausschließlich auf einem einzigen System"
+      "Das Skript läuft ausschließlich auf einem System"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -4470,7 +4470,7 @@
     "optionen": [
       "PowerShell, die Skriptsprache für Windows-Automatisierung",
       "Bash, die Skriptsprache für Linux- und Unix-Systeme",
-      "C++, eine kompilierte Sprache für systemnahe Programmierung",
+      "C++, eine kompilierte Sprache für systemnahe Programme",
       "SQL, die Abfragesprache für relationale Datenbanken"
     ],
     "loesungIndex": 0,
@@ -4599,7 +4599,7 @@
     "optionen": [
       "Das Binden der Objektdateien und der Bibliothek durch den Linker",
       "Das erneute Übersetzen aller Quelldateien durch den Compiler",
-      "Das zeilenweise Ausführen der Quelldateien durch einen Interpreter",
+      "Das zeilenweise Ausführen der Dateien durch einen Interpreter",
       "Das Setzen eines Haltepunkts im Debugger vor dem ersten Start"
     ],
     "loesungIndex": 0,
@@ -4755,7 +4755,7 @@
     "optionen": [
       "Prozedural steht der Ablauf im Mittelpunkt, objektorientiert stehen Objekte mit Attributen und Methoden im Mittelpunkt",
       "Objektorientiert steht der Ablauf im Mittelpunkt, prozedural stehen die Objekte mit ihren Attributen und Methoden im Zentrum",
-      "Prozedurale Sprachen kennen keine Variablen und Datentypen, objektorientierte Sprachen führen beide erst ein",
+      "Prozedurale Sprachen kennen keine Variablen und Datentypen, objektorientierte Sprachen führen beide als Neuerung überhaupt erst ein",
       "Objektorientierte Sprachen werden stets kompiliert, prozedurale Sprachen stets zeilenweise interpretiert"
     ],
     "loesungIndex": 0,
@@ -4959,7 +4959,7 @@
     "frage": "Die Lengericher Pflegedienst GmbH will einen Cloud-Dienst mit künstlicher Intelligenz nutzen, um Pflegeberichte mit Patientendaten zusammenzufassen. Was ist wegen der Patientendaten vor dem Einsatz zwingend zu klären?",
     "optionen": [
       "Ein Auftragsverarbeitungsvertrag und eine Verarbeitung möglichst in der EU",
-      "Ob der Anbieter ein Abo je Nutzer oder eine Abrechnung nach Nutzung anbietet",
+      "Ob der Anbieter ein Abo je Nutzer oder eine Abrechnung nach Nutzung hat",
       "Ob die Software zusätzlich Bilder erzeugen und Texte übersetzen kann",
       "Ob die Mitarbeitenden die Ergebnisse ohne Prüfung direkt übernehmen dürfen"
     ],
@@ -5218,8 +5218,8 @@
     "optionen": [
       "Er greift zu früh: Ein Offer ist ein Angebot, keine Zuweisung. Verbindlich wird die Adresse erst mit Request und Acknowledge — dass diese beiden fehlen, ist das Auffälligste am Mitschnitt.",
       "Er ist zutreffend, weil der Server mit dem Offer bereits verbindlich zuteilt: Die beiden folgenden Schritte sind reine Bestätigungsmeldungen und entfallen bei erneuerten Adressen regelmäßig.",
-      "Er ist zutreffend, sofern der Server im Mitschnitt antwortet: Sobald überhaupt eine Serverantwort erscheint, ist die Adressvergabe abgeschlossen und die Ursache im Namensdienst zu suchen.",
-      "Er greift zu früh, weil das Verfahren aus zwei Schritten besteht: Auf das Discover des Clients folgt unmittelbar das Acknowledge des Servers, und der Offer gehört gar nicht zum Ablauf."
+      "Er ist zutreffend, sofern der Server im Mitschnitt antwortet: Sobald überhaupt eine Serverantwort erscheint, ist die Adressvergabe abgeschlossen und die Ursache im Namensdienst (DNS) zu suchen.",
+      "Er greift zu früh, weil das Verfahren aus zwei Schritten besteht: Auf das Discover des Clients folgt unmittelbar das Acknowledge des Servers, und der Offer gehört gar nicht zum DHCP-Ablauf."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -5441,7 +5441,7 @@
     "frage": "Im Pflichtenheft der Bardenhagen Sicherheitsdienst GmbH wird eine Anforderung aus dem Lastenheft nicht umgesetzt. Wie sollte der IT-Dienstleister vorgehen?",
     "optionen": [
       "Die Abweichung dokumentieren, Bardenhagen informieren und die Genehmigung einholen",
-      "Die Anforderung ohne Rücksprache übergehen, weil allein das Pflichtenheft verbindlich ist",
+      "Die Anforderung ohne Rücksprache übergehen, weil das Pflichtenheft verbindlich ist",
       "Das Lastenheft nachträglich so anpassen, dass es zur gewählten Lösung passt",
       "Mit dem Projektmanager von Bardenhagen eine mündliche Vereinbarung darüber treffen"
     ],
@@ -5476,7 +5476,7 @@
     "frage": "Welche Aussage zur Kardinalität 1:n ist korrekt?",
     "optionen": [
       "Ein Datensatz der einen Tabelle ist mit mehreren Datensätzen der anderen Tabelle verbunden",
-      "Ein Datensatz der einen Tabelle ist mit genau einem Datensatz der anderen Tabelle verbunden",
+      "Ein Datensatz der einen Tabelle ist mit genau einem der anderen Tabelle verbunden",
       "Mehrere Datensätze der einen Tabelle sind mit mehreren der anderen Tabelle verbunden",
       "Alle Datensätze beider Tabellen sind automatisch miteinander verbunden"
     ],
@@ -5643,7 +5643,7 @@
     "frage": "Welche Aussage zur GPL (General Public License) ist korrekt?",
     "optionen": [
       "GPL ist eine Copyleft-Lizenz; wer abgeleitete Werke weitergibt, muss sie ebenfalls unter die GPL stellen",
-      "Die GPL erlaubt die kommerzielle Nutzung und den Verkauf, ohne dass der Quellcode weitergegeben werden muss",
+      "Die GPL erlaubt kommerzielle Nutzung und Verkauf, ohne dass der Quellcode weitergegeben werden muss",
       "Die GPL und die MIT-Lizenz sind inhaltlich identisch und unterscheiden sich nur im Namen",
       "Die GPL schützt den Hersteller davor, dass Nutzer seine Software verändern dürfen"
     ],
@@ -5757,7 +5757,7 @@
     "frage": "Welcher Unterschied besteht zwischen WPA2-PSK und WPA2-Enterprise?",
     "optionen": [
       "PSK nutzt ein gemeinsames Passwort, Enterprise nutzt Authentifizierung pro Nutzer (802.1X/RADIUS)",
-      "PSK überträgt die Daten schneller als Enterprise, weil die Anmeldung weniger Rechenzeit kostet",
+      "PSK überträgt die Daten schneller als Enterprise, weil die Anmeldung bei PSK weniger Rechenzeit kostet",
       "Enterprise verschlüsselt den Datenverkehr nicht, PSK dagegen schon",
       "PSK ist sicherer als Enterprise, weil alle Beteiligten dasselbe Passwort kennen und gegenseitig prüfen"
     ],
@@ -5845,7 +5845,7 @@
       "AES (Advanced Encryption Standard) für Datenverschlüsselung und Diffie-Hellman für Schlüsselaustausch",
       "Eine Base64-Codierung der übertragenen Nutzdaten ohne weitere Verschlüsselung",
       "DES mit 56 Bit Schlüssellänge für die Datenverschlüsselung und ein Klartextpasswort für den Schlüsselaustausch",
-      "Blowfish für den Schlüsselaustausch und Diffie-Hellman für die Datenverschlüsselung"
+      "Blowfish für den Schlüsselaustausch und Diffie-Hellman für die eigentliche Verschlüsselung der Nutzdaten"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -6014,7 +6014,7 @@
     "frage": "Bei Silbermann sollen zwei DHCP-Server ausfallsicher Adressen vergeben (HA-Konfiguration). Die Server haben keine Failover-Funktion, gleichen ihre Leases also nicht ab. Welche Konfiguration ist sinnvoll?",
     "optionen": [
       "Jeder DHCP-Server verwaltet einen eigenen Adresspool-Bereich (z. B. Server 1: .2–.127, Server 2: .128–.254)",
-      "Server 2 erhält denselben Bereich wie Server 1 und wird erst bei dessen Ausfall von Hand eingeschaltet",
+      "Server 2 erhält denselben Bereich wie Server 1 und wird erst bei dessen Ausfall von Hand im Netz eingeschaltet",
       "Nur Server 1 vergibt Adressen; Server 2 bleibt dauerhaft ohne eigene Aufgabe im Netz",
       "Jeder der beiden Server vergibt Adressen aus dem Bereich 1 bis 254, ohne sich mit dem jeweils anderen abzustimmen"
     ],
@@ -7249,8 +7249,8 @@
     "frage": "Die ISO 9241-110 nennt Grundsätze der Dialoggestaltung für Software. Was bedeutet der Grundsatz \"Aufgabenangemessenheit\"?",
     "optionen": [
       "Der Dialog unterstützt den Benutzer, seine Arbeitsaufgabe effizient und ohne unnötige Schritte zu erledigen",
-      "Der Dialog erklärt jeden einzelnen Bedienschritt durch ausführliche Hilfetexte am Bildschirmrand",
-      "Der Dialog sieht auf allen Endgeräten exakt identisch aus, unabhängig von der Bildschirmgröße",
+      "Der Dialog erklärt jeden einzelnen Bedienschritt durch ausführliche, mehrzeilige Hilfetexte am Bildschirmrand",
+      "Der Dialog sieht auf allen Endgeräten exakt identisch aus, unabhängig von der Bildschirmgröße und der Auflösung",
       "Der Dialog verhindert von vornherein jede Fehleingabe, indem alle Eingabefelder bis zur Freigabe gesperrt bleiben"
     ],
     "loesungIndex": 0,
@@ -7612,7 +7612,7 @@
     "frage": "Wie ist eine IPv4-Adresse aufgebaut?",
     "optionen": [
       "32 Bit, geschrieben als vier durch Punkte getrennte Dezimalzahlen von 0 bis 255",
-      "48 Bit, geschrieben als sechs durch Doppelpunkte getrennte Hexadezimalpaare",
+      "48 Bit, geschrieben als sechs durch Doppelpunkte getrennte Paare aus Hexadezimalziffern",
       "64 Bit, geschrieben als acht durch Punkte getrennte Dezimalzahlen von 0 bis 999",
       "128 Bit, geschrieben als acht durch Doppelpunkte getrennte Hexadezimalgruppen zu je 16 Bit"
     ],
@@ -7684,8 +7684,8 @@
     "optionen": [
       "Die Erweiterung läuft über einen Änderungsantrag: Mehrpreis 5 × 2 Stunden × 80 EUR = 800 EUR, die Ergänzung wird vereinbart und im Pflichtenheft nachgezogen",
       "Die Erweiterung wird ohne Änderungsantrag umgesetzt und mit 5 × 80 EUR = 400 EUR berechnet, weil fünf Plätze mehr noch vom freigegebenen Umfang mit abgedeckt sind",
-      "Die Erweiterung wird abgelehnt, weil ein freigegebenes Pflichtenheft verbindlich ist und Zusatzwünsche erst in einem neuen Projekt beauftragt werden können",
-      "Die Erweiterung wird zum vereinbarten Festpreis geliefert, weil die Zahl der Arbeitsplätze im Lastenheft als ungefähre Angabe des Auftraggebers gilt"
+      "Die Erweiterung wird abgelehnt, weil ein freigegebenes Pflichtenheft verbindlich ist und Zusatzwünsche erst in einem neuen, eigenen Projekt beauftragt werden können",
+      "Die Erweiterung wird zum vereinbarten Festpreis geliefert, weil die Zahl der Arbeitsplätze im Lastenheft als ungefähre, unverbindliche Angabe des Auftraggebers gilt"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [

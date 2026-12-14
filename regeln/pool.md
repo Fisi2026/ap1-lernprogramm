@@ -330,6 +330,6 @@ begriffe` sucht zuerst den BEGRIFF und erst in dessen Fenster die verbotenen Nac
 richtigen Fachbegriff – und erst eintragen, wenn die Gegenprobe am Ur-Zustand die Fundstelle MELDET (hier 0 → 1 → 0).
 
 ### 11.12.2026 – Längenwächter: Rang-Fenster je Modul (A132, E096 F6)
-►► Module in `laengen_ausnahmen.json` `rang_fenster.module` (bisher M08): die richtige Antwort liegt auf jedem Längenrang 1–4 in 10–40 % der Fragen,
-Rang 1 höchstens 1,15 × längster Distraktor. Alle anderen Module: weiter 3-%-Schwelle „richtige = längste“ und Rang-2-Ratsche.
-Nächstes Modul: in `module` eintragen, aus `rang2_max_prozent` streichen. `tools/apply_batch.py` lässt in Fenster-Modulen „richtige = längste“ bis 1,15 × zu und prüft die Rangverteilung inklusive Batch.
+►► Module in `laengen_ausnahmen.json` `rang_fenster.module` (seit 14.12.2026 alle, M01–M08): die richtige Antwort liegt auf jedem Längenrang 1–4 in 10–40 % der Fragen,
+Rang 1 höchstens 1,15 × längster Distraktor. Die 3-%-Schwelle „richtige = längste“ und die Rang-2-Ratsche gelten nur noch für ein künftiges Modul außerhalb des Fensters.
+Ältere Regeln oben („ein Distraktor muss länger sein“, „RATSCHE … 3,0“) sind damit für mc-Poolfragen überholt; für Fall-Teilaufgaben (B86) gelten sie weiter. Vor jeder Längenänderung: `node tools/pool_query.js laengen`. `tools/apply_batch.py` lässt in Fenster-Modulen „richtige = längste“ bis 1,15 × zu und prüft die Rangverteilung inklusive Batch.

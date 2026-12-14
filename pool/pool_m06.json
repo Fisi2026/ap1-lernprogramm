@@ -159,7 +159,7 @@
     "frage": "Welche Verschlüsselungsart ist am schnellsten und wird häufig für Daten in Ruhe (At-Rest) verwendet?",
     "optionen": [
       "Symmetrische Verschlüsselung (z. B. AES-256)",
-      "Asymmetrische Verschlüsselung (z. B. RSA-2048)",
+      "Asymmetrische Verschlüsselung (z. B. RSA)",
       "Hybrid-Verschlüsselung",
       "Hash-Funktion (z. B. SHA-256)"
     ],
@@ -825,7 +825,7 @@
     "frage": "Was bedeutet das Prinzip der minimalen Rechtevergabe (Least Privilege)?",
     "optionen": [
       "Jeder Benutzer und jeder Dienst erhält nur die Rechte, die für die jeweilige Aufgabe nötig sind",
-      "Alle Benutzer einer Abteilung erhalten einheitlich dieselben Rechte, um die Verwaltung zu vereinfachen",
+      "Alle Benutzer einer Abteilung erhalten dieselben Rechte, um die Verwaltung zu vereinfachen",
       "Rechte werden zunächst vollständig vergeben und erst nach einer Prüfung schrittweise entzogen",
       "Nur die Geschäftsführung erhält Zugriffsrechte und gibt einzelne Dateien bei Bedarf frei"
     ],
@@ -904,7 +904,7 @@
     "optionen": [
       "Den Vorfall melden und das betroffene System vom Netz trennen, um eine Ausbreitung zu verhindern",
       "Das betroffene System sofort neu aufsetzen, damit die Schadsoftware zuverlässig entfernt wird",
-      "Zunächst abwarten, ob sich der Verdacht im Lauf des Arbeitstages von selbst bestätigt oder erledigt",
+      "Zunächst abwarten, ob sich der Verdacht im Lauf des Arbeitstages von selbst bestätigt",
       "Alle Protokolldateien des Systems löschen, damit ein Angreifer daraus keine Erkenntnisse zieht"
     ],
     "loesungIndex": 0,
@@ -1197,7 +1197,7 @@
     "optionen": [
       "Versehentlich gelöschte oder verschlüsselte Daten überträgt das RAID sofort auf alle Platten",
       "RAID 5 schützt nur vor Stromausfällen, nicht vor dem Ausfall einer einzelnen Platte",
-      "RAID 5 sichert die Daten nur einmal täglich, ein Backup dagegen ständig, vollständig und automatisch",
+      "RAID 5 sichert die Daten nur einmal täglich, ein Backup dagegen ständig und automatisch",
       "Ein Backup ist nur dann nötig, wenn der Server mit RAID 0 statt RAID 5 betrieben wird"
     ],
     "loesungIndex": 0,
@@ -1301,7 +1301,7 @@
     "frage": "Für eine Datenbank mit sehr vielen Schreibzugriffen soll zwischen RAID 5 und RAID 10 gewählt werden. Welche Begründung spricht für RAID 10?",
     "optionen": [
       "Es muss beim Schreiben keine Parität berechnen und baut nach einem Ausfall schneller neu auf",
-      "Es bietet bei gleicher Plattenzahl deutlich mehr Nettokapazität als ein RAID 5 mit verteilter Parität",
+      "Es bietet bei gleicher Plattenzahl mehr Nettokapazität als RAID 5 mit verteilter Parität",
       "Es verkraftet grundsätzlich den gleichzeitigen Ausfall beliebiger Platten ohne Datenverlust",
       "Es benötigt weniger Festplatten als RAID 5, weil die Spiegelung ohne Parität auskommt"
     ],
@@ -1378,7 +1378,7 @@
     "frage": "Wofür steht die Abkürzung IDS in der Netzwerksicherheit?",
     "optionen": [
       "Intrusion Detection System",
-      "Internal Data Storage System",
+      "Internal Data Storage",
       "Integrated Domain Security",
       "Internet Defense Switch"
     ],
@@ -1462,7 +1462,7 @@
     "optionen": [
       "Das HIDS überwacht einen einzelnen Rechner, das NIDS den Verkehr eines Netzsegments",
       "Das HIDS arbeitet nur mit Signaturen, das NIDS nur mit Anomalieerkennung",
-      "Das HIDS blockiert erkannte Angriffe aktiv, das NIDS meldet sie dagegen nur passiv weiter",
+      "Das HIDS blockiert erkannte Angriffe aktiv, das NIDS meldet sie nur passiv",
       "Das HIDS ist eine Hardware-Appliance, das NIDS eine reine Software-Lösung"
     ],
     "loesungIndex": 0,
@@ -1540,7 +1540,7 @@
     "frage": "Die Firewall der Görlitzer Möbelwerk GmbH lässt Port 443 zum Webserver durch. Warum ist ein zusätzliches IPS trotzdem sinnvoll?",
     "optionen": [
       "Es prüft auch den Inhalt erlaubter Verbindungen und kann darin Angriffe erkennen und blockieren",
-      "Es ersetzt die Firewall-Regeln vollständig, sodass Port 443 gar nicht mehr freigegeben werden muss",
+      "Es ersetzt die Firewall-Regeln, sodass Port 443 gar nicht mehr freigegeben werden muss",
       "Es verschlüsselt den Datenverkehr zum Webserver, was die Firewall nicht leisten kann",
       "Es verhindert, dass Mitarbeiter private Webseiten über Port 443 im Browser aufrufen"
     ],
@@ -1618,8 +1618,8 @@
     "optionen": [
       "An einen Spiegelport (Port Mirroring) des Switches, der den Verkehr in Kopie erhält",
       "Inline zwischen Firewall und Switch, sodass wirklich alle Pakete durch das IDS laufen",
-      "Als Standardgateway aller Clients, damit es jeden ausgehenden Verkehr routet",
-      "In der DMZ neben dem Webserver, wo es nur den Verkehr zu diesem Server sieht"
+      "Als Standardgateway aller Clients, damit es jeden ausgehenden Verkehr selbst routet und prüft",
+      "In der DMZ neben dem Webserver, wo es allerdings nur den Verkehr zu diesem Server sieht"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -1688,7 +1688,7 @@
     "optionen": [
       "Alle Daten des RAID-Verbunds sind verloren",
       "Nur die Hälfte der Dateien ist verloren",
-      "Die zweite Platte übernimmt ohne Datenverlust",
+      "Die zweite Platte übernimmt ohne Verlust",
       "Das RAID läuft nur noch langsamer weiter"
     ],
     "loesungIndex": 0,
@@ -1867,7 +1867,7 @@
     "frage": "Ein HIDS auf einem Webserver meldet, dass sich Systemdateien unerwartet geändert haben. Welche Erkennungsfunktion hat hier angeschlagen?",
     "optionen": [
       "Die Integritätsprüfung von Dateien über gespeicherte Prüfsummen",
-      "Die Auswertung des gesamten Netzwerkverkehrs an einem Spiegelport",
+      "Die Auswertung des Netzwerkverkehrs an einem Spiegelport",
       "Die Filterung erlaubter Ports durch die Firewall-Regeln",
       "Die Verschlüsselung der Daten auf dem Datenträger"
     ],
@@ -2136,7 +2136,7 @@
       "Den Fehlalarm prüfen und gezielt eine Ausnahme für diesen Verkehr anlegen",
       "Das IPS dauerhaft abschalten, weil es den Betrieb der Abteilung stört",
       "Das Signatur-Update ignorieren und künftig keine Updates mehr einspielen",
-      "Die Buchhaltungssoftware deinstallieren, weil sie offenbar Schadcode enthält"
+      "Die Buchhaltungssoftware deinstallieren, weil sie Schadcode enthält"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -2246,7 +2246,7 @@
       "Auf einer XOR-Verknüpfung der Datenblöcke",
       "Auf einer Kopie aller Datenblöcke",
       "Auf einer Komprimierung der Datenblöcke",
-      "Auf einer AES-Verschlüsselung der Datenblöcke"
+      "Auf einer AES-Verschlüsselung der Blöcke"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -2279,8 +2279,8 @@
     "frage": "Ein NAS mit RAID 5 aus vier gleich alten Platten derselben Charge meldet einen Plattenausfall. Warum ist gerade jetzt besondere Eile geboten?",
     "optionen": [
       "Der Rebuild belastet die gleich alten Platten stark, ein zweiter Ausfall wird wahrscheinlicher",
-      "Die übrigen Platten schalten sich nach 24 Stunden im Zustand „degraded“ automatisch ab",
-      "Das RAID 5 wandelt sich nach einem Ausfall selbsttätig in ein RAID 0 ohne jede Parität um",
+      "Die übrigen Platten schalten sich nach 24 Stunden im Zustand „degraded“ zum Schutz automatisch ab",
+      "Das RAID 5 wandelt sich nach einem Plattenausfall selbsttätig in ein RAID 0 ohne jede Parität um",
       "Der Controller löscht die Paritätsdaten, sobald eine Platte länger als eine volle Stunde lang fehlt"
     ],
     "loesungIndex": 0,
@@ -2350,7 +2350,7 @@
       "Auf einen Portscan, mit dem offene Dienste gesucht werden",
       "Auf ein normales Software-Update des Webservers",
       "Auf einen Ausfall des Switches im Serverraum",
-      "Auf eine fehlerhafte DHCP-Vergabe an die Clients im eigenen LAN"
+      "Auf eine fehlerhafte DHCP-Vergabe an die Clients im LAN"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -2385,7 +2385,7 @@
       "Weil der Inhalt per TLS verschlüsselt ist und nur Verbindungsdaten sichtbar sind",
       "Weil HTTPS über UDP läuft und ein IDS nur TCP-Verbindungen analysieren kann",
       "Weil HTTPS-Pakete grundsätzlich am Spiegelport des Switches verworfen werden",
-      "Weil Webserver HTTPS-Verkehr nur über einen eigenen, getrennten Netzwerkweg senden"
+      "Weil Webserver HTTPS-Verkehr über einen eigenen Netzwerkweg senden"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -2464,7 +2464,7 @@
       "Regel 3 vor Regel 2 setzen, weil die erste passende Regel entscheidet.",
       "Regel 4 löschen, weil das Verbot am Ende auch erlaubtes SSH sperrt.",
       "Regel 1 um Port 22 erweitern, damit SSH von überall erreichbar ist.",
-      "Regel 3 auf UDP umstellen, weil SSH-Verbindungen über UDP aufgebaut werden."
+      "Regel 3 auf UDP umstellen, weil SSH über UDP aufgebaut wird."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -2793,7 +2793,7 @@
     "frage": "Die Brandt Fenstertechnik GmbH betreibt einen aus dem Internet erreichbaren Webserver in der DMZ (Demilitarisierte Zone). Die Firewall erlaubt Port 443. Die IT will Angriffe über diese erlaubte Verbindung erkennen, ohne den Betrieb zu bremsen. Wo platziert sie das netzwerkbasierte IDS (Intrusion Detection System) am sinnvollsten?",
     "optionen": [
       "Im DMZ-Segment hinter der Firewall, passiv an einem Spiegelport, damit es den Verkehr zum Webserver sieht.",
-      "Vor der Firewall auf der Internetseite, weil dort der Verkehr zur DMZ zuerst ankommt und vollständig sichtbar ist.",
+      "Vor der Firewall auf der Internetseite, weil dort der Verkehr zur DMZ zuerst ankommt.",
       "Im internen LAN der Büro-PCs, weil dort der gesamte Verkehr aus dem Internet zur DMZ vorbeiläuft.",
       "Direkt auf dem Client der Geschäftsführung, damit der Webserver von dort aus mitüberwacht wird."
     ],
@@ -3738,7 +3738,7 @@
     "optionen": [
       "Über einen bekannten, überprüften Kommunikationskanal (Telefon, persönlich) mit dem Geschäftsführer verifizieren und die IT informieren",
       "Die E-Mail öffnen und dem enthaltenen Link folgen, um sich dort wie gefordert zu bestätigen und die Überweisung anschließend freizugeben",
-      "Den Betrag sofort überweisen, weil die E-Mail ausdrücklich als eilig gekennzeichnet ist",
+      "Den Betrag sofort überweisen, weil die E-Mail ausdrücklich als eilig gekennzeichnet ist und die Absenderadresse den Namen des Geschäftsführers trägt",
       "Die E-Mail ignorieren und löschen, ohne jemanden im Unternehmen darüber zu informieren"
     ],
     "loesungIndex": 0,
@@ -4136,7 +4136,7 @@
     "frage": "Was bedeutet das Firewall-Prinzip „Deny by Default“ (Ablehnung nach Standard)?",
     "optionen": [
       "Alle Verbindungen werden standardmäßig blockiert; nur explizit erlaubte Verbindungen werden durchgelassen",
-      "Alle Verbindungen werden standardmäßig erlaubt; nur die ausdrücklich als gefährlich benannten werden blockiert",
+      "Alle Verbindungen werden standardmäßig erlaubt; nur die als gefährlich benannten werden blockiert",
       "Die Firewall erkennt selbsttätig, welche Verbindungen unsicher sind, und lehnt genau diese ab",
       "Die Firewall ist im Auslieferungszustand deaktiviert und muss vom Administrator aktiviert werden"
     ],
@@ -4465,7 +4465,7 @@
     "optionen": [
       "Weil der Schutzbedarf je nach Datenart und Geschäftskontext unterschiedlich ist. „Angemessenheit“ ist risikobasiert: Die Maßnahmen müssen zum Schutzbedarf und zur Betriebsgröße passen. Stand der Technik und Kosten spielen eine Rolle.",
       "Weil den Aufsichtsbehörden die Mittel fehlen, eine verbindliche Maßnahmenliste zu pflegen und deren Einhaltung bei jedem einzelnen Unternehmen nachzuhalten; die Verordnung überlässt die Auswahl der Maßnahmen deshalb ausdrücklich dem Markt und den Herstellern.",
-      "Weil ohnehin alle Unternehmen dieselben Maßnahmen ergreifen müssen und eine Aufzählung deshalb überflüssig wäre; die Angemessenheit ergibt sich von selbst.",
+      "Weil ohnehin alle Unternehmen dieselben Maßnahmen ergreifen müssen und eine Aufzählung deshalb überflüssig wäre; die Angemessenheit ergibt sich von selbst aus der Branche, sodass die Aufsichtsbehörden keine weiteren Vorgaben machen müssen.",
       "Weil technische Maßnahmen erfahrungsgemäß wirkungslos bleiben und allein organisatorische Regeln über das Schutzniveau eines Unternehmens entscheiden."
     ],
     "loesungIndex": 0,
@@ -4551,7 +4551,7 @@
     "optionen": [
       "Credential-Stuffing: Der Angreifer probiert das Passwort auf vielen anderen Services aus. Ein Leak kompromittiert potentiell ALLE Konten des Nutzers. Lösung: Passwort-Manager + eindeutige Passwörter + 2FA.",
       "Das Passwort ist für heutige Verhältnisse zu kurz. Sobald es auf mindestens sechzehn Zeichen verlängert und um Ziffern und Sonderzeichen ergänzt wird, kann es gefahrlos weiterhin auf allen Diensten gleichzeitig verwendet werden.",
-      "Der Mitarbeiter ändert sein Passwort zu selten. Ein täglicher Wechsel des überall gleichen Passworts würde das Risiko aus dem Datenleck vollständig beseitigen.",
+      "Der Mitarbeiter ändert sein Passwort zu selten. Ein täglicher Wechsel des überall gleichen Passworts würde das Risiko aus dem Datenleck vollständig beseitigen, ganz ohne zusätzliche Werkzeuge oder weitere Maßnahmen.",
       "Passwörter sind als Verfahren überholt. Das eigentliche Problem ist, dass der Betrieb noch nicht vollständig auf biometrische Anmeldung umgestellt hat."
     ],
     "loesungIndex": 0,
@@ -4586,7 +4586,7 @@
     "optionen": [
       "Eine Kommunikationsverbindung zwischen zwei Standorten",
       "Eine Anwendung, weil Messdaten verarbeitet werden",
-      "Ein IT-System, weil die Leitung eigens angemietet wurde",
+      "Ein IT-System, weil die Leitung angemietet wurde",
       "Ein Raum, weil sie zur baulichen Infrastruktur zählt"
     ],
     "loesungIndex": 0,
@@ -4698,7 +4698,7 @@
     "frage": "Ein Betrieb hat einen Datenschutzbeauftragten benannt und fragt, ob damit auch die IT-Sicherheit abgedeckt ist. Wie unterscheiden sich die beiden Rollen?",
     "optionen": [
       "Der Datenschutzbeauftragte verantwortet personenbezogene Daten nach DSGVO und BDSG, der IT-Sicherheitsbeauftragte die Informationssicherheit des Unternehmens",
-      "Der IT-Sicherheitsbeauftragte verantwortet die personenbezogenen Daten nach DSGVO und BDSG, der Datenschutzbeauftragte die Informationssicherheit des Betriebes",
+      "Der IT-Sicherheitsbeauftragte verantwortet personenbezogene Daten nach DSGVO und BDSG, der Datenschutzbeauftragte die Informationssicherheit",
       "Beide Rollen sind gesetzlich vorgeschrieben und müssen zwingend von derselben Person in Personalunion wahrgenommen werden",
       "Der Datenschutzbeauftragte ist stets freiwillig, der IT-Sicherheitsbeauftragte für jedes Unternehmen gesetzlich Pflicht"
     ],
@@ -4733,7 +4733,7 @@
     "frage": "Der Virenschutz der Warburger Getreidehandel GmbH meldet eine Datei als verdächtig, obwohl zu ihr noch keine Signatur existiert: Das Programm enthält Befehle, die viele Dateien nacheinander verschlüsseln. Welches Erkennungsverfahren hat angeschlagen?",
     "optionen": [
       "Die Heuristik, die verdächtige Merkmale im Programmcode sucht",
-      "Die Signaturerkennung, die Dateien mit bekannten Mustern vergleicht",
+      "Die Signaturerkennung, die Dateien mit Mustern vergleicht",
       "Der geplante Scan, der nachts das gesamte System durchsucht",
       "Die Quarantäne, die verdächtige Dateien vom System isoliert"
     ],
@@ -4853,7 +4853,7 @@
     "optionen": [
       "Eine ausgehende Regel für das Programm mit der Aktion Blockieren anlegen",
       "Eine eingehende Regel für das Programm mit der Aktion Blockieren anlegen",
-      "Port 443 für alle Programme ausgehend sperren und den Rechner neu starten",
+      "Port 443 für alle Programme ausgehend sperren und PC neu starten",
       "Die Windows-Firewall im Netzwerkprofil Privat vollständig abschalten"
     ],
     "loesungIndex": 0,
@@ -5117,7 +5117,7 @@
     "frage": "Eine Kundin der Höxteraner Gartenbau GmbH hat vor einem Jahr in den Empfang des Newsletters eingewilligt. Heute widerruft sie ihre Einwilligung per E-Mail. Was folgt daraus?",
     "optionen": [
       "Ab sofort darf ihr kein Newsletter mehr geschickt werden; die bisherigen Versendungen bleiben rechtmäßig",
-      "Alle bisherigen Versendungen werden rückwirkend rechtswidrig, und das Unternehmen muss ein Bußgeld zahlen",
+      "Alle bisherigen Versendungen werden rückwirkend rechtswidrig, das Unternehmen zahlt ein Bußgeld",
       "Der Widerruf wird erst wirksam, wenn die Kundin ihn schriftlich per Brief mit Unterschrift einreicht",
       "Der Widerruf ist ausgeschlossen, weil eine einmal erteilte Einwilligung ein Jahr lang bindend bleibt"
     ],
@@ -5244,7 +5244,7 @@
     "frage": "Die Mescheder Metallbau GmbH hat Firewall, Virenschutz und Backups eingerichtet. Die Geschäftsführung fragt, was ein ISMS darüber hinaus leistet. Welche Antwort trifft zu?",
     "optionen": [
       "Es steuert die Sicherheit als dokumentierten Prozess, der Risiken bewertet und regelmäßig überprüft wird",
-      "Es ist eine zusätzliche Sicherheitssoftware, die Firewall, Virenschutz und Backups auf einer Oberfläche bündelt",
+      "Es ist eine Sicherheitssoftware, die Firewall, Virenschutz und Backups auf einer Oberfläche bündelt",
       "Es ersetzt die Einzelmaßnahmen durch eine Zertifizierung, die das Unternehmen einmalig erwirbt",
       "Es überträgt die Verantwortung für die Informationssicherheit auf das BSI als zuständige Behörde"
     ],
@@ -5354,9 +5354,9 @@
     "frage": "Die Rietberger Fahrradhandel GmbH lässt ihre Lohnabrechnung von einem externen Dienstleister mit Rechenzentrum in Deutschland erstellen; ein Auftragsverarbeitungsvertrag ist geschlossen. Ein Mitarbeiter fragt, wer jetzt für die Rechtmäßigkeit der Verarbeitung seiner Daten verantwortlich ist. Was ist richtig?",
     "optionen": [
       "Die Rietberger Fahrradhandel GmbH bleibt verantwortlich; der Dienstleister verarbeitet die Daten nur nach ihrer Weisung.",
-      "Mit dem Vertrag geht die Verantwortung ganz auf den Dienstleister über, weil er die Lohndaten tatsächlich verarbeitet.",
+      "Mit dem Vertrag geht die Verantwortung ganz auf den Dienstleister über, weil er die Lohndaten tatsächlich selbst verarbeitet.",
       "Verantwortlich ist allein der Datenschutzbeauftragte des Fahrradhandels, nicht das Unternehmen selbst oder der Dienstleister.",
-      "Beide sind gleichrangig verantwortlich und dürfen die Lohndaten deshalb jeweils auch für eigene Zwecke weiterverwenden."
+      "Beide sind gleichrangig verantwortlich und dürfen die Lohndaten deshalb jeweils auch für ihre eigenen Zwecke weiterverwenden."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -5424,7 +5424,7 @@
     "frage": "Ein Mitarbeiter der Soester Pflegedienst GmbH hat einen unverschlüsselten USB-Stick mit Namen und Diagnosen von Patientinnen und Patienten verloren. Die Aufsichtsbehörde ist bereits informiert. Müssen auch die betroffenen Personen benachrichtigt werden?",
     "optionen": [
       "Ja, unverzüglich, weil durch die offen lesbaren Gesundheitsdaten voraussichtlich ein hohes Risiko für sie besteht.",
-      "Nein, die Meldung an die Aufsichtsbehörde ersetzt in jedem Fall auch die Benachrichtigung der betroffenen Personen.",
+      "Nein, die Meldung an die Aufsichtsbehörde ersetzt die Benachrichtigung der betroffenen Personen.",
       "Nur wenn Betroffene selbst nachfragen, denn eine Pflicht zur Benachrichtigung kennt die DSGVO nicht.",
       "Ja, aber erst nach dem Abschluss aller Ermittlungen, also frühestens nach Ablauf von vier Wochen."
     ],
@@ -5460,8 +5460,8 @@
     "optionen": [
       "Eine verbindliche Passwort-Richtlinie, die allen Beschäftigten jährlich geschult wird",
       "Die Verschlüsselung aller Notebook-Festplatten mit einem aktuellen, sicheren Verfahren",
-      "Eine zentral verwaltete Personal Firewall auf jedem Arbeitsplatzrechner der Kanzlei",
-      "Eine tägliche Sicherung der Mandantendaten auf ein Bandlaufwerk im Serverraum"
+      "Eine zentral verwaltete Personal Firewall auf jedem einzelnen Arbeitsplatzrechner der Kanzlei",
+      "Eine tägliche Sicherung der Mandantendaten auf ein Bandlaufwerk im klimatisierten Serverraum"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -5495,8 +5495,8 @@
     "optionen": [
       "Ja: Das BDSG ergänzt hier die DSGVO und verlangt die Benennung in der Regel ab 20 solchen Personen.",
       "Nein: Der IT-Sicherheitsbeauftragte übernimmt diese Aufgabe automatisch, eine eigene Benennung entfällt.",
-      "Ja, aber erst ab 250 Beschäftigten, wie es die DSGVO für alle Mitgliedstaaten einheitlich festlegt.",
-      "Nein: Für Betriebe dieser Größe gilt nur das BDSG, und das kennt keinen Datenschutzbeauftragten."
+      "Ja, aber erst ab 250 Beschäftigten, wie es die DSGVO für alle EU-Mitgliedstaaten einheitlich festlegt.",
+      "Nein: Für Betriebe dieser Größe gilt nur das BDSG, und das kennt gar keinen eigenen Datenschutzbeauftragten."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -5530,8 +5530,8 @@
     "optionen": [
       "Den PC vom Netz trennen, aber eingeschaltet lassen, damit die Spuren für die Analyse erhalten bleiben.",
       "Den PC sofort neu aufsetzen, damit die Schadsoftware entfernt ist und die Mitarbeiterin weiterarbeiten kann.",
-      "Den Alarm als Fehlalarm schließen, weil der PC hinter der Firewall steht und dadurch geschützt ist.",
-      "Den PC ausschalten und den Stecker ziehen, weil nur ein ausgeschalteter Rechner nichts mehr sendet."
+      "Den Alarm als Fehlalarm schließen, weil der PC hinter der Firewall steht und dadurch ausreichend geschützt ist.",
+      "Den PC ausschalten und den Stecker ziehen, weil nur ein ausgeschalteter Rechner nichts mehr nach außen sendet."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -5599,9 +5599,9 @@
     "frage": "Die Firewall der Unnaer Spedition GmbH prüft ihr Regelwerk von oben nach unten; die erste passende Regel entscheidet. 1. Erlaube alles von 10.1.0.0/16 zu beliebig · 2. Verweigere TCP (Transmission Control Protocol) von 10.1.20.0/24 zu beliebig Port 25 · 3. Verweigere alles. Clients aus 10.1.20.0/24 senden trotzdem weiter E-Mails direkt über Port 25 ins Internet. Woran liegt das?",
     "optionen": [
       "Regel 1 passt schon auf diese Pakete und erlaubt sie, Regel 2 wird nie erreicht; Regel 2 muss vor Regel 1 stehen.",
-      "Regel 3 hebt Regel 2 auf, weil die letzte Regel eines Regelwerks immer Vorrang vor allen vorherigen Regeln hat.",
+      "Regel 3 hebt Regel 2 auf, weil die letzte Regel eines Regelwerks immer Vorrang vor allen davor stehenden Regeln hat.",
       "Port 25 wird über UDP (User Datagram Protocol) übertragen, deshalb greift die TCP-Regel 2 bei diesen Paketen nicht.",
-      "Das Netz 10.1.20.0/24 liegt nicht in 10.1.0.0/16, deshalb gilt für diese Clients die Regel 2 überhaupt nicht."
+      "Das Netz 10.1.20.0/24 liegt nicht im Netz 10.1.0.0/16, deshalb gilt für diese Clients die Regel 2 überhaupt nicht."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -5635,8 +5635,8 @@
     "optionen": [
       "Beide ergänzen sich: Die Firewall sperrt Verbindungen nach Regeln, der Virenscanner findet Schadcode in Dateien.",
       "Sie hat recht: Die Firewall prüft jede Datei auf Schadcode, ein Virenscanner würde dieselbe Prüfung doppelt machen.",
-      "Umgekehrt: Der Virenscanner ersetzt die Firewall, weil er auch alle unerwünschten Verbindungen ins Netz sperrt.",
-      "Beide sind überflüssig, sobald alle Daten auf den Arbeitsplätzen verschlüsselt gespeichert werden."
+      "Umgekehrt: Der Virenscanner ersetzt die Firewall, weil er auch alle unerwünschten Verbindungen ins Firmennetz sperrt.",
+      "Beide sind überflüssig, sobald alle Daten auf den Arbeitsplätzen und dem Server verschlüsselt gespeichert werden."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -5669,8 +5669,8 @@
     "frage": "Bei der Briloner Holzhandel GmbH verschlüsselt Ransomware den Dateiserver und das NAS (Network Attached Storage), auf das jede Nacht gesichert wird; das NAS war ständig als Netzlaufwerk eingebunden. Welche Maßnahme hätte die Verfügbarkeit der Daten gesichert?",
     "optionen": [
       "Eine zusätzliche Offline-Kopie, z. B. ein ausgeworfenes Band, die für die Schadsoftware nicht erreichbar ist.",
-      "Ein zweites NAS im selben Netz, auf das jede Sicherung zusätzlich gespiegelt wird, damit es zwei Kopien gibt.",
-      "Ein stündlicher Snapshot (Momentaufnahme) auf dem Dateiserver selbst, der automatisch erstellt wird.",
+      "Ein zweites NAS im selben Netz, auf das jede Sicherung zusätzlich gespiegelt wird, damit es zwei Kopien der Daten gibt.",
+      "Ein stündlicher Snapshot (Momentaufnahme) auf dem Dateiserver selbst, der automatisch im Hintergrund erstellt wird.",
       "Eine stärkere Verschlüsselung der Daten auf dem NAS, damit die Ransomware sie danach nicht mehr verschlüsseln kann."
     ],
     "loesungIndex": 0,
@@ -5704,7 +5704,7 @@
     "frage": "Ein Mitarbeiter der Buchholzer Kreditbank AG merkt sich Passwörter nach modernen Best-Practices mit Hilfe eines Passwort-Managers (z. B. 1Password, Bitwarden, KeePass). Welcher Vorteil ist NICHT korrekt?",
     "optionen": [
       "Der Passwort-Manager speichert das Master-Passwort in Cloud-Systemen, sodass es nie verloren geht",
-      "Komplexe, zufällige Passwörter können generiert werden, müssen aber nicht memoriert werden",
+      "Komplexe, zufällige Passwörter können generiert werden, müssen vom Nutzer aber nicht memoriert werden",
       "Ein einziges starkes Master-Passwort genügt, um alle übrigen Zugangsdaten zu schützen",
       "Weil für jeden Dienst ein eigenes Passwort erzeugt wird, bleibt der Schaden bei einem Datenleck begrenzt"
     ],
@@ -6032,7 +6032,7 @@
     "optionen": [
       "Phishing ist Massenversand an viele Personen; Spear-Phishing ist gezielt an eine bestimmte Person mit persönlichen Daten",
       "Phishing läuft über E-Mail, während Spear-Phishing vor allem per Telefon oder über soziale Netzwerke erfolgt",
-      "Phishing nutzt gefälschte Absender, Spear-Phishing dagegen ausschließlich echte Absenderadressen des Unternehmens",
+      "Phishing nutzt gefälschte Absender, Spear-Phishing dagegen ausschließlich echte, interne Absenderadressen des Unternehmens",
       "Phishing richtet sich vor allem gegen Kunden von Banken und Zahlungsdiensten, Spear-Phishing gegen IT-Administratoren des Unternehmens"
     ],
     "loesungIndex": 0,
@@ -7058,7 +7058,7 @@
       "Den Rechner sofort vom Netzwerk trennen (LAN-Kabel ziehen, WLAN aus) und den Vorfall an die IT-Sicherheitsverantwortlichen melden",
       "Das geforderte Lösegeld über den angegebenen Kanal zahlen, um die verschlüsselten Daten ohne längere Betriebsunterbrechung zurückzuerhalten",
       "Zunächst normal weiterarbeiten und den Vorfall am Ende der Woche im Teammeeting ansprechen",
-      "Sofort das Backup auf dem noch infizierten Rechner einspielen, ohne die Schadsoftware zu entfernen"
+      "Sofort das Backup auf dem noch infizierten Rechner einspielen, ohne die Schadsoftware vorher zu entfernen oder den Rechner zu trennen"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -7178,8 +7178,8 @@
     "frage": "Bei einer Phishing-Simulation der Gifhorner Baustoffhandel GmbH haben 30 % der Mitarbeitenden auf den präparierten Link geklickt. Welcher nächste Schritt ist am sinnvollsten?",
     "optionen": [
       "Eine gezielte Schulung anhand der Auswertung und nach einigen Wochen eine erneute Simulation",
-      "Die Namen aller betroffenen Mitarbeitenden im Intranet veröffentlichen, um abzuschrecken",
-      "Den Empfang externer E-Mails für alle Mitarbeitenden vollständig und dauerhaft sperren",
+      "Die Namen aller betroffenen Mitarbeitenden im Intranet veröffentlichen, um die anderen abzuschrecken",
+      "Den Empfang externer E-Mails mit Anhängen oder Links für alle Mitarbeitenden vollständig sperren",
       "Die Simulation sofort einstellen, weil das Ergebnis offensichtlich das Betriebsklima belastet"
     ],
     "loesungIndex": 0,
@@ -7213,7 +7213,7 @@
     "frage": "Die Bückeburger Ingenieurbüro GmbH schafft ein NAS (Network Attached Storage) an. Welche Aufgabe erfüllt es im Sicherheitskonzept?",
     "optionen": [
       "Es stellt Daten zentral im Netzwerk bereit, sichert so ihre Verfügbarkeit und dient als Backup-Ziel",
-      "Es ersetzt die Firewall, weil der gesamte Datenverkehr ins Internet über den zentralen Netzwerkspeicher läuft",
+      "Es ersetzt die Firewall, weil der gesamte Datenverkehr über den Netzwerkspeicher läuft",
       "Es verschlüsselt automatisch jede E-Mail, die im Unternehmen versendet oder empfangen wird",
       "Es vergibt den Arbeitsplatz-PCs ihre IP-Adressen und löst Rechnernamen im lokalen Netz auf"
     ],
@@ -7248,9 +7248,9 @@
     "frage": "Die Peiner Fliesenhandel GmbH sichert jede Nacht alle Daten auf ein NAS (Network Attached Storage), das dauerhaft als Netzlaufwerk eingebunden ist. Warum genügt das allein nicht als Schutz gegen Ransomware?",
     "optionen": [
       "Ransomware verschlüsselt alles Erreichbare, also auch das eingebundene NAS – es fehlt eine Offline-Kopie",
-      "Ein NAS sichert nur geänderte Dateien, daher fehlen nach einem Angriff die unveränderten Altbestände",
+      "Ein NAS sichert nur geänderte Dateien, daher fehlen nach einem Angriff die unveränderten Altbestände des Servers",
       "Die Rücksicherung vom NAS dauert länger, als die Ransomware zum Verschlüsseln braucht, deshalb kommt sie zu spät",
-      "Ein NAS kann nur Dateien bis zu einer bestimmten Größe sichern, große Datenbanken fehlen deshalb immer"
+      "Ein NAS kann nur Dateien bis zu einer bestimmten Größe sichern, große Datenbanken fehlen deshalb in der Sicherung"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [

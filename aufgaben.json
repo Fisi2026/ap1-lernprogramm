@@ -2,8 +2,15 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
+   "id": "A135",
+   "titel": "Mutationstest (nächtlich, main) seit 10.12. rot: 89,64 % bei Schwelle 91 (Issue 109; 09.12. auf 823012a noch grün) – überlebende Mutanten in kern/ + server/ finden, Tests ergänzen, Schwelle nicht senken",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "gh run list --workflow Mutation, 14.12. · BUILD_LOG 414"
+  },
+  {
    "id": "A133",
-   "titel": "Plugin fisi 1.3.35 (Kontext-Sparen) im Konto web.de installieren (gmail installiert, BUILD_LOG 408); Vorschlag Maßnahme 2 („Meldungen an die Leitung ≤ 2 Zeilen, Inhalt als Datei“) in regeln/git.md",
+   "titel": "Vorschlag Maßnahme 2 („Meldungen an die Leitung ≤ 2 Zeilen, Inhalt als Datei“) in regeln/git.md: Nutzer-Entscheid (Plugin fisi 1.3.35 in beiden Konten installiert, BUILD_LOG 413)",
    "status": "offen",
    "wer": "chat",
    "beleg": "Nutzer 10.12. · BUILD_LOG 407"
@@ -24,7 +31,7 @@
   },
   {
    "id": "A132",
-   "titel": "Antwortlängen (E096 F6): Rang-Fenster gebaut, M08 überarbeitet (BUILD_LOG 410); `apply_batch.py` nachgezogen, M05 + M07 (411), M01 + M02 (412) überarbeitet; offen: M03, M04, M06; Release für M01/M02/M05/M07/M08 (Nutzer 11.12.: mit Pool-Runde bündeln, Bump fragen)",
+   "titel": "Antwortlängen (E096 F6): alle Module M01–M08 im Rang-Fenster (BUILD_LOG 410–414); offen: Release v2.14.31 (Nutzer 11.12.: „vorher noch offene fragen klären danach release“, Bump fragen)",
    "status": "offen",
    "wer": "chat",
    "beleg": "E096 F6, Nutzer 10.12."
