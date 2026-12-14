@@ -28,8 +28,8 @@ describe("befehlSchluessel: Aufbau „Befehl, Schalter sortiert, Argumente in Re
     ["ping a b", "ping a b"],
     ["ping my-server", "ping my-server"],
     ["dir | more", "dir|more"],
-    ["ipconfig/all", "ipconfig -a -l -l"],          /* „/all“ klebt am Befehl; Buendel wird zerlegt */
-    ["dir | ipconfig/all", "dir|ipconfig -a -l -l"], /* ... auch hinter einer Pipe */
+    ["ipconfig/all", "ipconfig -all"],              /* „/all“ klebt am Befehl; Wortschalter bleibt ganz (A137) */
+    ["dir | ipconfig/all", "dir|ipconfig -all"], /* ... auch hinter einer Pipe */
     ["cd/", "cd /"],
     ["cd /", "cd /"],
     ["cd //", "cd //"],

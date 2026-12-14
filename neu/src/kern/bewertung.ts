@@ -334,8 +334,8 @@ export function normBefehl(s: unknown): string {
    - ' und " sind gleich (`alias ll="ls -l"`, `grep 'ERROR'`); Anfuehrungszeichen bleiben aber stehen –
      `-name *.log` ohne bleibt falsch (die Shell expandiert vorher, pruefer 10.12.).
    - Schraegstrich am Pfadende zaehlt nicht (`cd /var/log/`, `rm -r /tmp/altdaten/`); „/“ allein bleibt.
-   - kombinierte Kurzschalter werden zerlegt: `-la` = `-l -a`, `rm -fr` = `rm -rf` (auf BEIDEN Seiten gleich, darum
-     auch `/all` → `-a -l -l`; `-all` = `/all` aus V5 bleibt so erhalten).
+   - kombinierte Kurzschalter werden zerlegt: `-la` = `-l -a`, `rm -fr` = `rm -rf` (auf BEIDEN Seiten gleich) –
+     nur, wo der Befehl Buendel kennt; welche das sind, steht an `schalterAus` (A137).
    - `chmod 0755` = `chmod 755`, `systemctl status sshd.service` = `… sshd`, `kill -15`/`-term`/`-sigterm` = `kill` (SIGTERM ist Standard).
    - nmcli: Langform = Kurzform des Objekts (`nmcli device` = `nmcli d`, `connection` = `c`, `general` = `g`).
    - ANZAHL (M04-914 „genau 4 Pakete“): `mitAnzahl` = true laesst `-n 4`/`-c 4` stehen (als „-c:4“); `konsoleZeile`
@@ -344,6 +344,17 @@ const NMCLI_OBJEKT: Readonly<Record<string, string>> = {
   d: "device", dev: "device", device: "device", c: "connection", con: "connection", connection: "connection",
   g: "general", general: "general", r: "radio", radio: "radio", n: "networking", networking: "networking",
 };
+/* A137 (14.12.2026, Nutzer-Entscheid „Ja, beheben“): vorher galt jedes `/wort` und `-wort` als Buendel und wurde in
+   sortierte Buchstaben zerlegt – „ipconfig /lla“ = „/all“, „cp -r /netad …“ = „/daten …“, „cp /ziel /quelle“ vertauscht.
+   Nebenfunde, gleicher Entscheid: mehrere Schraegstriche am Pfadende (`/var/log//`) zaehlen nicht; die Anzahl ist nur
+   bei `ping` optional („grep -c 404 …“ galt als „grep …“). */
+/** Befehle, bei denen `/wort` ein Schalter ist (gleich `-wort`); sonst ist `/wort` ein Pfad und behaelt seinen Platz. */
+const WINDOWS_BEFEHLE: ReadonlySet<string> = new Set([
+  "arp", "chkdsk", "dir", "getmac", "gpresult", "gpupdate", "ipconfig", "nbtstat", "netstat", "nslookup", "pathping",
+  "ping", "route", "sfc", "shutdown", "systeminfo", "taskkill", "tasklist", "tracert",
+]);
+/** Linux-Befehle mit ganzen Woertern hinter einem `-` (`find -name`, `kill -kill`). */
+const WORT_BEFEHLE: ReadonlySet<string> = new Set(["find", "kill"]);
 export function befehlSchluessel(s: unknown, mitAnzahl = false): string {
   const roh = String(s ?? "").trim().toLowerCase().replace(/\s+/g, " ").replace(/'/g, '"');
   return roh.split("|").map((teil) => {
@@ -354,20 +365,21 @@ export function befehlSchluessel(s: unknown, mitAnzahl = false): string {
     const rest: string[] = [];
     for (let i = 0; i < t.length; i++) {
       const w = ohneEndSchraegstrich(t[i] ?? "");
-      const anz = anzahlSchalter(w, t[i + 1] ?? "", mitAnzahl);
+      const anz = befehl !== "ping" ? null : anzahlSchalter(w, t[i + 1] ?? "", mitAnzahl);
       if (anz) { schalter.push(...anz.schalter); i += anz.woerter - 1; continue; }
       if (befehl === "kill" && /^-(15|term|sigterm)$/.test(w)) continue;
-      if (/^[-/][a-z?][a-z0-9-]*$/.test(w)) schalter.push(...schalterTeile("-" + w.slice(1)));
+      const sch = schalterAus(befehl, w);
+      if (sch) schalter.push(...sch);
       else rest.push(argumentNorm(befehl, w, rest.length === 0));
     }
     return [befehl, ...schalter.sort(), ...rest].join(" ");
   }).join("|");
 }
-/** Schraegstrich am Pfadende weg (`/etc/` = `/etc`), ein einzelnes `/` bleibt. */
+/** Schraegstriche am Pfadende weg (`/etc/`, `/etc//` = `/etc`), ein einzelnes `/` bleibt. */
 function ohneEndSchraegstrich(w: string): string {
-  return w.length > 1 && /[^/]\/$/.test(w) ? w.replace(/\/+$/, "") : w;
+  return w.length > 1 && /[^/]\/+$/.test(w) ? w.replace(/\/+$/, "") : w;
 }
-/** Anzahl-Schalter `-n4`/`-c4` oder `-n 4`/`/n 4`: null = keiner; sonst die Schalter (nur bei mitAnzahl,
+/** Anzahl-Schalter von `ping`: `-n4`/`-c4` oder `-n 4`/`/n 4`: null = keiner; sonst die Schalter (nur bei mitAnzahl,
     sonst ist die Anzahl optional) und wie viele Woerter er verbraucht. */
 function anzahlSchalter(w: string, naechstes: string, mitAnzahl: boolean): { schalter: string[]; woerter: number } | null {
   const fest = /^-([nc])([0-9]+)$/.exec(w);
@@ -375,9 +387,14 @@ function anzahlSchalter(w: string, naechstes: string, mitAnzahl: boolean): { sch
   if (/^[-/][nc]$/.test(w) && /^[0-9]+$/.test(naechstes)) return { schalter: mitAnzahl ? ["-" + w.slice(1) + ":" + naechstes] : [], woerter: 2 };
   return null;
 }
-/** `-al` = `-a -l`; ein einzelner Schalter bleibt. */
-function schalterTeile(n: string): string[] {
-  return /^-[a-z]{2,}$/.test(n) ? n.slice(1).split("").map((c) => "-" + c) : [n];
+/** Wort → Schalter, null = Argument. Zerlegt (`-al` = `-a -l`) wird nur ein `-`-Buendel eines Linux-Befehls und bei
+    `netstat` (`-an` = `-a -n`, auch Windows); Wortschalter (`/all`, `-name`) bleiben ganz – vertauschte Buchstaben sind falsch. */
+function schalterAus(befehl: string, w: string): string[] | null {
+  const windows = WINDOWS_BEFEHLE.has(befehl);
+  if (!(windows ? /^[-/][a-z?][a-z0-9-]*$/ : /^-[a-z?][a-z0-9-]*$/).test(w)) return null;
+  const n = w.slice(1);
+  const buendel = befehl === "netstat" || !(windows || WORT_BEFEHLE.has(befehl));
+  return buendel && /^[a-z]+$/.test(n) ? n.split("").map((c) => "-" + c) : ["-" + n];
 }
 /** Argument je Befehl gleichgesetzt: `chmod 0755` = `755`, `sshd.service` = `sshd`, nmcli-Objekt Kurz = Lang. */
 function argumentNorm(befehl: string, w: string, erstes: boolean): string {
