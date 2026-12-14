@@ -3,17 +3,32 @@
  "aufgaben": [
   {
    "id": "A135",
-   "titel": "Mutationstest (nächtlich, main) seit 10.12. rot: 89,64 % bei Schwelle 91 (Issue 109; 09.12. auf 823012a noch grün) – überlebende Mutanten in kern/ + server/ finden, Tests ergänzen, Schwelle nicht senken",
+   "titel": "Mutationstest (Issue 109, Schwelle 91 %, zuletzt 89,64 %): Tests für bewertung, lernen, ziehen, pruefung, teilpunkte, freitext ergänzt (BUILD_LOG 415) – Lauf auf main (`gh workflow run Mutation --ref main`) abwarten; unter 91 weitere Tests (`generatoren.ts`, 69 offen), Schwelle nicht senken; Issue 109 nur mit Nutzer-OK schließen",
    "status": "offen",
    "wer": "chat",
-   "beleg": "gh run list --workflow Mutation, 14.12. · BUILD_LOG 414"
+   "beleg": "BUILD_LOG 414, 415"
+  },
+  {
+   "id": "A137",
+   "titel": "Konsolen-Bewertung: vertauschte Buchstaben in Schaltern und einstufigen Pfaden gelten als richtig („ipconfig /lla“ = „/all“, „cp -r /netad …“ = „/daten“; 17 von 17 Proben im Pool, `befehlSchluessel` in bewertung.ts) – Nutzer-Entscheid zum Beheben, danach Release (Bump fragen)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "gradeKonsole über pool/*.json gemessen 14.12.2026, BUILD_LOG 415"
+  },
+  {
+   "id": "A136",
+   "titel": "Regel „Meldungen ≤ 2 Zeilen“ (A133) bei der nächsten Plugin-Version auch in die Brief-Liste des Skills fisi-lernapp aufnehmen (Version-Bump vorher erfragen)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "regeln/git.md 14.12.2026, BUILD_LOG 415"
   },
   {
    "id": "A133",
-   "titel": "Vorschlag Maßnahme 2 („Meldungen an die Leitung ≤ 2 Zeilen, Inhalt als Datei“) in regeln/git.md: Nutzer-Entscheid (Plugin fisi 1.3.35 in beiden Konten installiert, BUILD_LOG 413)",
-   "status": "offen",
+   "titel": "Maßnahme 2 („Meldungen an die Leitung ≤ 2 Zeilen, Inhalt als Datei“) in regeln/git.md übernommen (Nutzer-Entscheid 14.12.)",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "Nutzer 10.12. · BUILD_LOG 407"
+   "beleg": "Nutzer 10.12. · BUILD_LOG 407",
+   "erledigt": "BUILD_LOG 415"
   },
   {
    "id": "A134",
@@ -24,17 +39,19 @@
   },
   {
    "id": "A131",
-   "titel": "Zugprobe Fragenqualität: v2.14.30 live geprüft (BUILD_LOG 410); offen: Nutzer-Entscheid, ob „1.019.60 €“ als 1.019,60 € zählt (letzter Kann-Punkt Bewertung mit Folge)",
-   "status": "offen",
+   "titel": "Zugprobe Fragenqualität: v2.14.30 live geprüft (BUILD_LOG 410); Nutzer-Entscheid 14.12.: „1.019.60 €“ zählt als 1.019,60 € – umgesetzt",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "PLAN_ZUGPROBE, Nutzer 10.12. · BUILD_LOG 406"
+   "beleg": "PLAN_ZUGPROBE, Nutzer 10.12. · BUILD_LOG 406",
+   "erledigt": "BUILD_LOG 415"
   },
   {
    "id": "A132",
-   "titel": "Antwortlängen (E096 F6): alle Module M01–M08 im Rang-Fenster (BUILD_LOG 410–414); offen: Release v2.14.31 (Nutzer 11.12.: „vorher noch offene fragen klären danach release“, Bump fragen)",
-   "status": "offen",
+   "titel": "Antwortlängen (E096 F6): alle Module M01–M08 im Rang-Fenster (BUILD_LOG 410–414); Release v2.14.31 (Nutzer-Freigabe 14.12.)",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "E096 F6, Nutzer 10.12."
+   "beleg": "E096 F6, Nutzer 10.12.",
+   "erledigt": "BUILD_LOG 415"
   },
   {
    "id": "A130",

@@ -6,6 +6,7 @@ import { FRAGEN } from "@/daten/laden";
 import { instanziiere } from "./instanz";
 import { grade, gradeLuecke, gradeKonsole, gradeKalkulation, gradeRechenassistent, gradeTrace, gradeDropdownText, zahlMitEinheit } from "./bewertung";
 import { gradeTeilpunkte, einschaetzen } from "./freitext";
+import { zahlAusText } from "./zahlen";
 import { genDatenmengen, genRaid, genUebertragung, genZahlensysteme, type Generatoraufgabe } from "./generatoren";
 import { bewerteZufall, type Zufallsaufgabe } from "./generator";
 /** Wie `aufgabeDerArt`: die Generator-Form plus Kopf-Felder, die die Bewertung nicht liest. */
@@ -307,6 +308,22 @@ describe("Nutzer-Entscheid 11.12.2026: Komma und Tausenderpunkt", () => {
     expect(gradeLuecke(["1.10"], "1.1")).toBe(false);   /* Loesungen lesen streng (Version) */
     expect(zahlMitEinheit("7.1")).toBeNull();
     expect(zahlMitEinheit("7.1", true)).toEqual({ wert: 7.1, einheit: "" });
+  });
+  it("Nutzer-Entscheid 14.12.2026: „1.019.60“ zaehlt als 1.019,60 (Punkt statt Komma vor den Cent)", () => {
+    for (const e of ["1.019.60 €", "1.019.60", "1.019.6", "1.019,60 €", "1019.60"]) expect(gradeLuecke(["1.019,60 €"], e), e).toBe(true);
+    expect(gradeLuecke(["−1.019,60"], "-1.019.60")).toBe(true);
+    expect(gradeLuecke(["1.234.567,80"], "1.234.567.8")).toBe(true);
+    for (const e of ["1.019.600", "1.019.61", "101960", "1.019.60 GB", "1.19.60", "0.019.60", "1,019.60"]) expect(gradeLuecke(["1.019,60 €"], e), e).toBe(false);
+    expect(gradeLuecke(["192.168.100.64"], "192.168.100.65")).toBe(false);   /* Adresse bleibt Text */
+    expect(gradeLuecke(["192.168.100.64"], "192.168.100.64")).toBe(true);
+    expect(zahlMitEinheit("1.019.60")).toBeNull();   /* Loesungen lesen streng */
+  });
+  it.each([["1.019.60", 1019.6], ["-1.019.6", -1019.6], ["1.234.567.89", 1234567.89], ["1.019.600", 1019600], ["1.019,60", 1019.6], ["5.812.50 Euro", 5812.5], ["5.812.50.", 5812.5], ["5.812.50 euro", 5812.5], ["5.812.50 EURO", 5812.5], ["3.000 Euro", 3000], ["5.812.500 Euro", 5812500]])(
+    "zahlAusText (Rechenassistent, Kalkulation): „%s“ = %d", (ein, soll) => { expect(zahlAusText(ein)).toBeCloseTo(soll, 9); });
+  it("Kalkulation: Zelle 1.019,60 nimmt „1.019.60“, nicht „1.019.61“", () => {
+    const f = { zeilen: [[{ loesung: ["1.019,60"] }]] } as unknown as Parameters<typeof gradeKalkulation>[0];
+    expect(gradeKalkulation(f, { "0,0": "1.019.60" })).toBe(true);
+    expect(gradeKalkulation(f, { "0,0": "1.019.65" })).toBe(false);
   });
 });
 
