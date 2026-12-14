@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.14.32
+
+- Konsolenfragen: Vertauschte Buchstaben in einem Schalter oder Pfad zählen nicht mehr als richtig („ipconfig /lla“ statt „/all“), ebenso vertauschte Quelle und Ziel beim Kopieren. Weiter richtig sind „-all“ statt „/all“, „-la“ oder „-l -a“ und jede Reihenfolge der Schalter.
+- Konsolenfragen: Schrägstriche am Ende eines Pfads („/var/log//“) stören nicht mehr. Eine zusätzliche Anzahl wie „-n 4“ ist nur noch bei „ping“ erlaubt.
+
 ## v2.14.31
 
 - Antwortmöglichkeiten in allen acht Modulen überarbeitet: Die richtige Antwort fällt nicht mehr durch ihre Länge auf.
