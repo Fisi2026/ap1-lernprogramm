@@ -740,7 +740,10 @@ function zugprobeRatschen() {
   const L = laengsteQuote(BESTAND.filter(function (f) { return !imFenster(f); }));
   console.log("[didaktik] laengste=richtig (ohne " + FENSTER.module.join(", ") + "): " + L.treffer + "/" + L.gesamt +
     " = " + L.quote.toFixed(1) + " % (Schwelle " + SCHWELLE_LAENGSTE + " %, Ziel " + ZIEL_LAENGSTE + " %)");
-  H.t("mc-Grundmenge ist vorhanden (" + L.gesamt + " Fragen)", L.gesamt > 200);
+  /* Seit 14.12.2026 stehen alle Module im Fenster, ausserhalb liegt nichts mehr: die Grundmenge wird am GANZEN Bestand
+     gezaehlt. Die 3-%-Schwelle bleibt als Netz fuer ein kuenftiges Modul, das noch nicht im Fenster steht. */
+  const LALLE = laengsteQuote(BESTAND);
+  H.t("mc-Grundmenge ist vorhanden (" + LALLE.gesamt + " Fragen)", LALLE.gesamt > 200);
   H.t("Anteil „laengste Option = richtige Antwort\" ausserhalb des Rang-Fensters ist " + L.quote.toFixed(1) +
     " % und damit <= " + SCHWELLE_LAENGSTE + " %", L.quote <= SCHWELLE_LAENGSTE);
   H.t("Die Schwelle steht nicht unter dem Zielwert (Ratsche laeuft nach unten)",
@@ -971,8 +974,9 @@ function zugprobeRatschen() {
   const FVER = fensterVerstoss(BESTAND, FENSTER, AUSN, MAX_FAKTOR);
   H.t("Rang-Fenster " + FENSTER.module.join(", ") + ": jeder Rang " + FENSTER.min_prozent + "–" + FENSTER.max_prozent +
     " %, Rang 1 hoechstens " + MAX_FAKTOR + "x" + (FVER.length ? "  [" + FVER.join("; ") + "]" : ""), FVER.length === 0);
-  H.t("Rang-Fenster ist nicht leer und enthaelt M08 (kein stilles Abschalten)",
-    FENSTER.module.indexOf("M08") >= 0 && FENSTER.min_prozent >= 10 && FENSTER.max_prozent <= 40);
+  const OHNE_FENSTER = ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08"].filter(function (m) { return FENSTER.module.indexOf(m) < 0; });
+  H.t("Rang-Fenster enthaelt M01–M08 (kein stilles Abschalten)" + (OHNE_FENSTER.length ? "  [fehlt: " + OHNE_FENSTER.join(", ") + "]" : ""),
+    OHNE_FENSTER.length === 0 && FENSTER.min_prozent >= 10 && FENSTER.max_prozent <= 40);
   /* GEGENPROBEN Fenster. Fixtures aus den Grenzwerten gerechnet; 20 Fragen = 5 %-Schritte. */
   const fx = { module: ["MX"], min_prozent: FENSTER.min_prozent, max_prozent: FENSTER.max_prozent };
   const mitRaengen = function (anzahlen) {

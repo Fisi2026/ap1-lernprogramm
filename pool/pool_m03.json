@@ -49,7 +49,7 @@
     "schwierigkeit": 3,
     "frage": "Welches Protokoll/Gerät gehört zur Schicht 1 (Bitübertragung) des OSI-Modells?",
     "optionen": [
-      "Ethernet-Switch",
+      "Ethernet-Switch (Netzkoppler im LAN)",
       "Router",
       "Glasfaserkabel (Lichtwellenleiter/LWL)",
       "TCP"
@@ -84,7 +84,7 @@
     "schwierigkeit": 1,
     "frage": "Welche Funktion hat ein Ethernet-Switch in einem Netzwerk?",
     "optionen": [
-      "Verbindung zwischen zwei verschiedenen Netzwerkdomänen (z. B. LAN und Internet)",
+      "Verbindung zweier verschiedener Netze (z. B. LAN und Internet)",
       "Verteilung von WLAN-Signalen (drahtlos)",
       "Verbindung mehrerer Geräte in einem lokalen Netzwerk über MAC-Adressen",
       "Umwandlung von Protokollen zwischen verschiedenen Schichten"
@@ -120,7 +120,7 @@
     "frage": "Ein Unternehmen wählt zwischen zwei Festplatten: Festplatte A hat 10.000 U/min und eine Zugriffszeit von 3 ms; Festplatte B ist eine SSD mit 100.000 IOPS. Welche Aussage ist richtig?",
     "optionen": [
       "Festplatte A ist schneller, da 10.000 U/min höher ist.",
-      "Festplatte B ist schneller, weil eine SSD mit höherer Umdrehungszahl arbeitet als eine HDD.",
+      "Festplatte B ist schneller, weil eine SSD mit höherer Drehzahl arbeitet als die HDD.",
       "Festplatte B (SSD) hat deutlich bessere Zugriffszeiten und höhere Leistung als die HDD.",
       "Beide Festplatten sind etwa gleich schnell; der Unterschied ist nicht messbar."
     ],
@@ -590,7 +590,7 @@
     "schwierigkeit": 2,
     "frage": "Welche Aussage zu SaaS (Software as a Service) ist richtig?",
     "optionen": [
-      "Die Benutzer installieren die Software lokal auf ihrem eigenen Computer und pflegen sie dort.",
+      "Die Benutzer installieren die Software lokal und pflegen sie selbst auf ihrem PC.",
       "Die Anwendung läuft über das Internet ohne Installation; Updates sind automatisch.",
       "Der Benutzer muss die zugrunde liegenden Server und Datenbanken selbst verwalten.",
       "SaaS eignet sich nur für große Unternehmen mit eigener IT-Abteilung."
@@ -782,7 +782,7 @@
       "DSGVO (Datenschutz-Grundverordnung)",
       "BITV (Barrierefreie-Informationstechnik-Verordnung)",
       "ISO 27001 (Informationssicherheit)",
-      "CE-Kennzeichnung (Produktsicherheit)"
+      "CE-Kennzeichnung (Produktsicherheit nach EU-Recht)"
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
@@ -932,7 +932,7 @@
     "frage": "Welche Aussage zur Unterscheidung von Systemsoftware und Anwendungssoftware ist richtig?",
     "optionen": [
       "Systemsoftware betreibt und verwaltet den Rechner, Anwendungssoftware löst die Aufgaben des Benutzers",
-      "Systemsoftware wird gekauft, Anwendungssoftware ist grundsätzlich kostenlos im Betriebssystem enthalten",
+      "Systemsoftware wird gekauft, Anwendungssoftware ist grundsätzlich kostenlos im System enthalten",
       "Systemsoftware dient der Textverarbeitung, Anwendungssoftware steuert die Hardware des Rechners",
       "Systemsoftware besteht aus Treibern und Büroprogrammen, Anwendungssoftware aus dem Betriebssystemkern"
     ],
@@ -967,7 +967,7 @@
     "frage": "Welche Aufgabe hat ein Switch im lokalen Netzwerk?",
     "optionen": [
       "Er verbindet Geräte im selben Netz und leitet Datenpakete gezielt an den richtigen Anschluss weiter",
-      "Er verbindet zwei verschiedene Netze miteinander und wählt dabei den günstigsten Weg zum Zielnetz aus",
+      "Er verbindet zwei verschiedene Netze und wählt dabei den günstigsten Weg zum Zielnetz aus",
       "Er wandelt das digitale Signal des Rechners in ein analoges Signal für die Telefonleitung um",
       "Er vergibt an alle angeschlossenen Geräte automatisch IP-Adressen aus einem festgelegten Bereich"
     ],
@@ -1402,7 +1402,7 @@
     "frage": "Die Steuerungsnetze der Brünning Kunststofftechnik GmbH dürfen nicht ausfallen; jede Stunde Stillstand kostet fünfstellig, Kabelkosten sind zweitrangig. Welche Topologie ist zu empfehlen?",
     "optionen": [
       "Eine (teil)vermaschte Struktur mit redundanten Wegen zwischen den Switches",
-      "Ein einfacher Stern mit einem einzigen zentralen Switch für alle Steuerungen",
+      "Ein einfacher Stern mit nur einem zentralen Switch für alle Steuerungen",
       "Ein Bus, weil er mit nur einer Leitung am wenigsten Kabel benötigt",
       "Ein Baum mit genau einem Kern-Switch an der Wurzel aller Etagen"
     ],
@@ -1437,7 +1437,7 @@
     "frage": "In einer Ring-Topologie wird eine Leitung unterbrochen. Welche Maßnahme sorgt dafür, dass das Netz trotzdem weiterarbeitet?",
     "optionen": [
       "Ein Doppelring, der den Verkehr in Gegenrichtung umleitet",
-      "Ein Hub in der Mitte, der alle Stationen sternförmig verbindet",
+      "Ein zentraler Hub, der die Stationen im Stern verbindet",
       "Kürzere Kabel zwischen den einzelnen Stationen des Rings",
       "Eine höhere Übertragungsrate auf allen Ringsegmenten"
     ],
@@ -1704,10 +1704,10 @@
     "schwierigkeit": 3,
     "frage": "Ein PC hat die IP-Adresse 192.168.10.25/24 und das Standardgateway 192.168.10.1. Er sendet ein Paket an den Server 192.168.20.5. Wohin schickt der PC den Frame im lokalen Netz?",
     "optionen": [
-      "Direkt an den Server, weil beide Adressen privat sind und im selben Firmennetz liegen.",
+      "Direkt an den Server, weil beide Adressen privat sind und im selben Firmennetz 192.168 liegen.",
       "An das Standardgateway 192.168.10.1; die Ziel-IP-Adresse im Paket bleibt 192.168.20.5.",
       "An das Standardgateway; dabei wird die Ziel-IP-Adresse im Paket auf 192.168.10.1 geändert.",
-      "Als Broadcast an alle Geräte im Netz, damit sich der Server mit seiner Adresse meldet."
+      "Als Broadcast an alle Geräte im Netz, damit sich der Server danach mit seiner Adresse meldet."
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
@@ -1900,7 +1900,7 @@
     "frage": "Ein PC kennt die IP-Adresse (Internet Protocol) eines Druckers im eigenen Netz, aber nicht dessen MAC-Adresse (Media Access Control). Was passiert, bevor er dem Drucker einen Frame senden kann?",
     "optionen": [
       "Er sendet einen ARP-Request (Address Resolution Protocol) als Broadcast; nur der Drucker antwortet per Unicast mit seiner MAC-Adresse.",
-      "Er sendet den Frame zunächst an das Standardgateway, das die MAC-Adresse des Druckers anschließend für ihn im gesamten Netz ermittelt und zurückmeldet.",
+      "Er sendet den Frame zunächst an das Standardgateway, das die MAC-Adresse des Druckers für ihn ermittelt und zurückmeldet.",
       "Er schickt einen Unicast-ARP-Reply an alle Geräte und wartet, bis der Drucker seine IP-Adresse meldet.",
       "Er sendet den Frame an alle Ports, bis der Drucker antwortet; eine Adressauflösung ist nicht nötig."
     ],
@@ -2370,7 +2370,7 @@
     "frage": "In der Bielefelder Werbetechnik GmbH surfen 25 PCs mit privaten Adressen 192.168.1.x gleichzeitig über einen Router, der nur EINE öffentliche IP-Adresse hat. Wie ordnet der Router die Antworten aus dem Internet dem richtigen PC zu?",
     "optionen": [
       "Der Router trägt jede Verbindung mit ihrer Portnummer in die Übersetzungstabelle ein und ordnet die Antworten darüber dem richtigen PC zu.",
-      "Der Router erkennt die PCs an ihrer MAC-Adresse, die bei jeder Antwort aus dem Internet zusammen mit der Portnummer mitgesendet wird.",
+      "Der Router erkennt die PCs an ihrer MAC-Adresse, die bei jeder Antwort aus dem Internet zusammen mit der Portnummer unverändert mitgesendet wird.",
       "Jeder PC erhält vom Router eine eigene öffentliche IP-Adresse, die er bei jeder Anfrage ins Internet verwendet und dauerhaft behält.",
       "Der Router sendet jede Antwort an alle 25 PCs, und diese verwerfen selbstständig alle Pakete, die nicht für sie bestimmt oder angefordert wurden."
     ],
@@ -2623,7 +2623,7 @@
     "frage": "Die Switches der Grevener Möbelhaus GmbH sind zur Ausfallsicherheit redundant verbunden, sodass eine Schleife entsteht. Welche Aufgabe übernimmt dabei das Spanning Tree Protocol?",
     "optionen": [
       "Es blockiert redundante Ports, damit keine Schleife entsteht, und gibt sie bei einem Ausfall frei",
-      "Es verteilt den Verkehr gleichmäßig auf alle redundanten Leitungen und erhöht so die Datenrate deutlich",
+      "Es verteilt den Verkehr gleichmäßig auf alle redundanten Leitungen und erhöht so die Datenrate",
       "Es verschlüsselt die Frames zwischen den Switches, damit sie unterwegs niemand mitlesen kann",
       "Es teilt den Switch in getrennte Broadcastdomänen auf, damit die Abteilungen getrennt bleiben"
     ],
@@ -2701,7 +2701,7 @@
     "optionen": [
       "Die 15 übrigen PCs an Switch A und der Router an eth1; Switch B bleibt unberührt, weil der Router Broadcasts nicht in andere Netze weiterleitet.",
       "Alle 15 übrigen PCs an Switch A und alle 12 Geräte an Switch B, weil der Router einen Broadcast an jede seiner Schnittstellen weitergibt und die Switches ihn fluten.",
-      "Nur der gesuchte PC an Switch A, weil der Switch die Ziel-MAC-Adresse aus seiner Tabelle kennt und den Frame gezielt zustellt.",
+      "Nur der gesuchte PC an Switch A, weil der Switch die Ziel-MAC-Adresse aus seiner MAC-Adresstabelle kennt und den Frame gezielt an dessen Port zustellt.",
       "Nur der Router an eth1, weil ein ARP-Request immer an das Standardgateway geht und dieses die Anfrage selbst beantworten muss."
     ],
     "loesungIndex": 0,
@@ -2777,7 +2777,7 @@
     "optionen": [
       "Ein Access-Port gehört zu genau einem VLAN und überträgt nur dessen Frames; beide Enden des Kabels müssen als Trunk-Port mit VLAN-Tag für VLAN 10 und 20 eingerichtet werden.",
       "Der Server liegt in einem anderen IP-Netz (Internet Protocol); auf Switch 1 muss für VLAN 20 ein zusätzliches Standardgateway eingetragen werden, damit der Router den Server erreicht.",
-      "Switch 1 kennt die MAC-Adresse des Servers noch nicht; sobald er sie gelernt hat, flutet er die Frames auch durch den Access-Port in VLAN 10.",
+      "Switch 1 kennt die MAC-Adresse des Servers noch nicht; sobald er sie gelernt hat, flutet er die Frames auch durch den Access-Port in VLAN 10, und der Server ist dann aus beiden VLANs erreichbar.",
       "Der Access-Port muss stattdessen VLAN 20 zugeordnet werden, dann erreichen beide VLANs den Server an Switch 2 über dasselbe Kabel."
     ],
     "loesungIndex": 0,
@@ -2811,7 +2811,7 @@
     "frage": "Ein Router der Verdener Fördertechnik GmbH hat diese Routingtabelle: 172.16.0.0/16 über Next Hop 10.0.0.2 · 172.16.5.0/24 über Next Hop 10.0.0.3 · 172.16.5.128/25 über Next Hop 10.0.0.4 · 0.0.0.0/0 über Next Hop 10.0.0.1. Wohin leitet er Pakete an 172.16.5.200 und an 172.16.5.50 weiter?",
     "optionen": [
       "172.16.5.200 an 10.0.0.4, weil der /25-Eintrag diese Adresse enthält; 172.16.5.50 an 10.0.0.3, weil sie nicht im /25-Netz, aber im /24-Netz liegt.",
-      "Beide Pakete an 10.0.0.3, weil 172.16.5.0/24 beide Adressen enthält und der Router den Eintrag mit dem passenden Netzteil nimmt, ohne weitere Einträge zu prüfen.",
+      "Beide an 10.0.0.3, weil 172.16.5.0/24 beide Adressen enthält und der Router den Eintrag mit dem passenden Netzteil nimmt, ohne weitere zu prüfen.",
       "Beide Pakete an 10.0.0.4, weil der /25-Eintrag die längste Maske der Tabelle hat und deshalb für jede dieser Adressen gewinnt.",
       "Beide Pakete an 10.0.0.2, weil 172.16.0.0/16 beide Adressen enthält und dieser Eintrag in der Tabelle zuerst steht."
     ],
@@ -2846,7 +2846,7 @@
     "frage": "Ein Arbeitsplatzrechner der Bückeburger Glaserei GmbH hat die IP-Adresse (Internet Protocol) 192.168.10.130, die Subnetzmaske 255.255.255.128 und das Standardgateway 192.168.10.1. Ein Drucker mit der Adresse 192.168.10.140 steht im selben Raum, der Router mit 192.168.10.1 stellt den Internetzugang her. Was ist die Folge?",
     "optionen": [
       "Den Drucker erreicht der PC direkt, weil 192.168.10.140 im eigenen Netz 192.168.10.128/25 liegt; ins Internet kommt er nicht, weil das Standardgateway außerhalb dieses Netzes liegt.",
-      "Beides funktioniert, weil alle Adressen mit 192.168.10 dasselbe Netz bilden und die Subnetzmaske nur für den Router eine Rolle spielt.",
+      "Beides funktioniert, weil alle Adressen mit 192.168.10 dasselbe Netz bilden und die Subnetzmaske nur für den Router eine Rolle spielt, nicht aber für die Zustellung im eigenen Teilnetz.",
       "Weder Drucker noch Internet sind erreichbar, weil der PC wegen der abweichenden Maske grundsätzlich keine Frames mehr senden kann.",
       "Der Drucker ist nicht erreichbar, weil er über das Standardgateway laufen muss; das Internet funktioniert, weil das Gateway im selben 192.168.10-Bereich liegt, ganz ohne Einfluss der Maske."
     ],
@@ -2882,7 +2882,7 @@
     "optionen": [
       "Ein Router oder Layer-3-Switch, der die drei VLANs verbindet, denn Geräte verschiedener VLANs erreichen sich nur über die Weiterleitung nach IP-Adresse.",
       "Ein zweiter Layer-2-Switch genügt, weil Switches Frames anhand der MAC-Adresse auch zwischen VLANs weiterleiten, sobald sie verbunden sind.",
-      "Eine Firewall-Regel auf jedem Rechner, die den Zugriff auf die Adressen der Server ausdrücklich erlaubt, sodass die Pakete ohne zusätzliches Gerät ankommen.",
+      "Eine Firewall-Regel auf jedem Rechner, die den Zugriff auf die Server-Adressen ausdrücklich erlaubt, sodass die Pakete ohne zusätzliches Gerät ankommen.",
       "Ein Standardgateway je VLAN, das auf dem reinen Layer-2-Switch eingetragen wird und die Frames dann selbst in die anderen VLANs weitergibt."
     ],
     "loesungIndex": 0,
@@ -2916,7 +2916,7 @@
     "frage": "Ein Switch mit 4 Ports hat in seiner MAC-Adresstabelle (Media Access Control) nur zwei Einträge: MAC-A an Port 1 und MAC-B an Port 2. Nacheinander passiert: (1) Gerät C an Port 3 sendet einen Frame an MAC-A. (2) Gerät A sendet einen Frame an MAC-C. (3) Gerät D an Port 4 sendet einen Frame an MAC-E, die noch nirgends gelernt wurde. An welche Ports geht jeder der drei Frames?",
     "optionen": [
       "(1) nur Port 1, weil A bekannt ist; (2) nur Port 3, weil C durch Frame (1) gelernt wurde; (3) Ports 1, 2 und 3, weil E unbekannt ist und der Eingangsport 4 ausgelassen wird.",
-      "(1) Ports 1, 2 und 4, weil C noch unbekannt ist; (2) nur Port 3, weil C inzwischen gelernt wurde; (3) Ports 1, 2 und 3, weil E unbekannt ist und der Eingangsport 4 ausgelassen wird.",
+      "(1) Ports 1, 2 und 4, weil C noch unbekannt ist; (2) nur Port 3, weil C gelernt wurde; (3) Ports 1, 2 und 3, weil E unbekannt ist und der Eingangsport 4 ausgelassen wird.",
       "(1) nur Port 1, weil A bekannt ist; (2) Ports 2, 3 und 4, weil C erst nach einer Antwort gelernt wird; (3) Ports 1, 2 und 3, weil E unbekannt ist.",
       "(1) nur Port 1, weil A bekannt ist; (2) nur Port 3, weil C gelernt wurde; (3) kein Port, weil der Switch Frames an unbekannte Ziele verwirft."
     ],
@@ -2993,9 +2993,9 @@
     "frage": "Die Salzufler Getränkehandel GmbH beschafft einen Arbeitsplatzrechner und vergleicht zwei Geräte über eine Nutzungsdauer von 5 Jahren. Gerät A: 780,00 EUR, 120 Watt Leistungsaufnahme, kein Restwert. Gerät B: 940,00 EUR, 65 Watt, Restwert 100,00 EUR. Für beide gelten: 8 Stunden täglich an 220 Arbeitstagen im Jahr, Strompreis 0,32 EUR je Kilowattstunde, Wartung 30,00 EUR im Jahr, Entsorgung am Ende 25,00 EUR je Gerät. Welches Gerät hat die niedrigeren Gesamtkosten (Total Cost of Ownership, TCO), und wie hoch sind sie?",
     "optionen": [
       "Gerät B mit 1.198,04 EUR gegenüber 1.292,92 EUR bei Gerät A: Der höhere Kaufpreis wird durch die geringeren Stromkosten und den Restwert mehr als ausgeglichen.",
-      "Gerät A mit 1.267,92 EUR gegenüber 1.273,04 EUR bei Gerät B, denn Restwert und Entsorgung betreffen nur das Ende der Nutzung und zählen nicht zur Betrachtung.",
+      "Gerät A mit 1.267,92 EUR gegenüber 1.273,04 EUR bei Gerät B, denn Restwert und Entsorgung betreffen nur das Ende der Nutzung und zählen hier nicht zur Betrachtung.",
       "Gerät A, weil der Kaufpreis mit 780,00 EUR um 160,00 EUR unter dem von Gerät B liegt; die Betriebskosten fallen bei beiden Geräten an und entscheiden deshalb nicht über die Wahl.",
-      "Gerät B mit 1.173,04 EUR gegenüber 1.267,92 EUR bei Gerät A, weil die Entsorgung bei beiden Geräten gleich hoch ist und deshalb aus der Rechnung herausfällt."
+      "Gerät B mit 1.173,04 EUR gegenüber 1.267,92 EUR bei Gerät A, weil die Entsorgung bei beiden Geräten gleich hoch ist und deshalb vollständig aus der Rechnung herausfällt."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -3071,7 +3071,7 @@
     "frage": "Die Steinheimer Möbelhaus GmbH plant einen Server für 3 Jahre. Kauf: 12.000,00 EUR, Betriebskosten (Strom, Wartung, Support) 1.800,00 EUR im Jahr, Restwert nach 3 Jahren 3.000,00 EUR. Angebot L1 (Operating-Leasing): 390,00 EUR im Monat, Wartung und Support im Preis enthalten, Strom 600,00 EUR im Jahr. Angebot L2 (Finanzierungsleasing): 330,00 EUR im Monat; Wartung, Support und Strom zahlt das Möbelhaus selbst, zusammen 1.800,00 EUR im Jahr. Welche Reihenfolge der Gesamtkosten über 36 Monate (niedrigste zuerst) ist richtig?",
     "optionen": [
       "Kauf (14.400,00 EUR), Operating-Leasing L1 (15.840,00 EUR), Finanzierungsleasing L2 (17.280,00 EUR); beim Leasing zählen Raten und verbleibende Betriebskosten, beim Kauf mindert der Restwert die Kosten.",
-      "Finanzierungsleasing L2 (11.880,00 EUR), Kauf (12.000,00 EUR), Operating-Leasing L1 (14.040,00 EUR); verglichen werden nur Raten und Kaufpreis, weil die laufenden Betriebskosten Sache des Betriebs und nicht des Vertrags sind.",
+      "Finanzierungsleasing L2 (11.880,00 EUR), Kauf (12.000,00 EUR), Operating-Leasing L1 (14.040,00 EUR); verglichen werden nur Raten und Kaufpreis, weil Betriebskosten Sache des Betriebs sind.",
       "Operating-Leasing L1 (14.040,00 EUR), Kauf (14.400,00 EUR), Finanzierungsleasing L2 (17.280,00 EUR); beim Operating-Leasing trägt der Leasinggeber die Betriebskosten, also fällt auch der Strom weg.",
       "Operating-Leasing L1 (15.840,00 EUR), Finanzierungsleasing L2 (17.280,00 EUR), Kauf (17.400,00 EUR); der Restwert wird nicht gegengerechnet, weil er erst nach Ablauf der drei Jahre anfällt."
     ],
@@ -3501,9 +3501,9 @@
     "frage": "In der Wegener Logistik GmbH meldet ein Mitarbeiter: Die Intranetseite https://10.1.1.20 lädt nicht. Die Link-LED am Rechner leuchtet, die IP-Konfiguration ist korrekt, und ein ping auf das Standardgateway und auf 10.1.1.20 wird beantwortet. Ein Verbindungstest auf Port 80 des Servers gelingt, auf Port 443 kommt keine Verbindung zustande. Auf welcher Schicht liegt die Ursache am wahrscheinlichsten?",
     "optionen": [
       "Auf Schicht 1 (Bitübertragung), weil die Seite nicht lädt und ein Kabel- oder Steckerproblem die Verbindung stören kann und oft erst im Betrieb auffällt.",
-      "Auf Schicht 3 (Vermittlung), weil die IP-Adresse des Servers nicht richtig geroutet wird und deshalb keine Verbindung entsteht.",
+      "Auf Schicht 3 (Vermittlung), weil die IP-Adresse des Servers nicht richtig geroutet wird und deshalb keine Verbindung zum Webserver entsteht.",
       "Auf Schicht 4 (Transport): Schichten 1 bis 3 sind durch LED, Konfiguration und ping belegt, nur der TCP-Port 443 ist nicht erreichbar.",
-      "Auf Schicht 6 (Darstellung), weil ein ungültiges Zertifikat die Verschlüsselung stört, obwohl die Verbindung schon steht."
+      "Auf Schicht 6 (Darstellung), weil ein ungültiges Zertifikat die Verschlüsselung stört, obwohl die TCP-Verbindung zum Server schon steht."
     ],
     "loesungIndex": 2,
     "distraktorErklaerungen": [
@@ -3685,8 +3685,8 @@
     "optionen": [
       "Der Empfänger setzt die Datei ohne Segment 2 zusammen, weil TCP verlorene Segmente nicht bemerkt; erst die Anwendung muss die Datei später auf Vollständigkeit prüfen.",
       "Der Empfänger erkennt die Lücke an den Sequenznummern und bestätigt Segment 2 nicht; der Sender sendet es erneut, und die Reihenfolge wird wiederhergestellt.",
-      "Der Drei-Wege-Handshake beginnt von vorn, weil ein verlorenes Segment die Verbindung beendet und alle bisher übertragenen Segmente verwirft.",
-      "Der Router, der das Segment verloren hat, fordert es beim Sender erneut an, weil Router die Zustellung auf Schicht 4 absichern."
+      "Der Drei-Wege-Handshake beginnt von vorn, weil ein verlorenes Segment die TCP-Verbindung sofort beendet und alle bisher übertragenen Segmente verwirft.",
+      "Der Router, der das Segment verloren hat, fordert es selbstständig beim Sender erneut an und stellt es zu, weil Router die Zustellung auf Schicht 4 absichern."
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
@@ -3929,7 +3929,7 @@
     "optionen": [
       "Das System lädt die Anwendung gar nicht erst und meldet einen Speicherfehler.",
       "Das Betriebssystem lagert Teile in die SSD aus (Swapping); Performance sinkt deutlich.",
-      "Die Anwendung lagert sich selbst aus und arbeitet mit reduziertem Funktionsumfang weiter.",
+      "Die Anwendung lagert sich selbst aus und läuft mit reduziertem Funktionsumfang weiter.",
       "Das Betriebssystem stellt den Grafikspeicher der Anwendung als Arbeitsspeicher bereit."
     ],
     "loesungIndex": 1,
@@ -4183,7 +4183,7 @@
       "Der niedrigere Anschaffungspreis von Angebot A ist in jedem Fall die beste Wahl für das Unternehmen.",
       "Ein reiner Preisvergleich ist unzureichend; TCO und qualitative Faktoren (Support, Lebensdauer) müssen berücksichtigt werden.",
       "Die technischen Daten allein (CPU, RAM, Massenspeicher) sind das einzige sachgerechte Entscheidungskriterium.",
-      "Der Service-Umfang ist für die Beschaffungsentscheidung ohne Bedeutung, solange die angebotene Hardware technisch nicht veraltet ist."
+      "Der Service-Umfang ist für die Beschaffung ohne Bedeutung, solange die angebotene Hardware technisch nicht veraltet ist."
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
@@ -4218,7 +4218,7 @@
       "Teurere Arbeitsplatz-Hardware ist nicht mehr nötig; dafür steigt der Verwaltungsaufwand deutlich an.",
       "Zentrale Verwaltung, Sicherheit und schnelle Updates auf alle Desktops gleichzeitig; einzelne PCs können sehr sparsam ausgestattet sein.",
       "VDI ist in der Anschaffung günstiger als lokale PCs und führt zugleich automatisch zu besserer Leistung.",
-      "Die Internetverbindung ist bei VDI optional; der virtuelle Desktop läuft bei einem Netzausfall vollständig offline auf dem Endgerät weiter."
+      "Die Internetverbindung ist bei VDI optional; der virtuelle Desktop läuft bei einem Netzausfall offline auf dem Endgerät weiter."
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
@@ -4562,7 +4562,7 @@
     "frage": "Die Kaufunger Datentechnik GmbH baut einen neuen 19-Zoll-Serverschrank auf. Ein Auszubildender will die USV oben einbauen, weil dort am meisten Platz frei ist. Warum gehört die USV stattdessen nach unten?",
     "optionen": [
       "Sie ist meist die schwerste Komponente – unten hält sie den Schwerpunkt tief und der Schrank kippt nicht",
-      "Unten ist es im Schrank am kühlsten, und nur dort erreichen die Akkus der USV die angegebene Überbrückungszeit",
+      "Unten ist es am kühlsten, und nur dort erreichen die Akkus der USV die angegebene Überbrückungszeit",
       "Unten ist der Abstand zum Patchpanel am größten, das verhindert Störungen auf den Netzwerkkabeln",
       "Die Norm IEC 60297 schreibt für jede USV fest die unterste Höheneinheit im Schrank vor"
     ],
@@ -4597,7 +4597,7 @@
     "frage": "Die Melsunger Logistik GmbH addiert die Leistung der Switch-Elektronik und aller PoE-Geräte: zusammen 240 W. Das Netzteil des Switches hat laut Datenblatt η = 80 %. Ein Zähler am Stromkreis zeigt dauerhaft rund 300 W. Wie ist das einzuordnen?",
     "optionen": [
       "Das ist normal: Ein Netzteil nimmt wegen seiner Verluste mehr auf, als es abgibt; der Rest wird zu Abwärme.",
-      "Das deutet auf einen Defekt hin: Ein Netzteil muss genau so viel aufnehmen, wie es abgibt, sonst ist es beschädigt.",
+      "Das deutet auf einen Defekt hin: Ein intaktes Netzteil nimmt genau so viel auf, wie es abgibt.",
       "Der Zähler misst falsch: Die Aufnahme darf nie über der Summe der angeschlossenen Geräte (240 W) liegen.",
       "Das ist normal: Die zusätzlichen 60 W speichert das Netzteil als Reserve und gibt sie bei Bedarf wieder ab."
     ],
@@ -4773,7 +4773,7 @@
     "optionen": [
       "Fällt er aus, kann sich niemand mehr anmelden – ein Single Point of Failure",
       "Jeder Benutzer braucht trotzdem an jedem PC zusätzlich ein lokales Konto",
-      "Kennwörter und Rechte müssen weiterhin an jedem Client einzeln gepflegt werden",
+      "Kennwörter und Rechte müssen trotzdem an jedem Client gepflegt werden",
       "Gruppenrichtlinien gelten nur für Administratoren, nicht für die Benutzer"
     ],
     "loesungIndex": 0,
@@ -4924,7 +4924,7 @@
     "frage": "Die Killwangen Fotostudio GmbH muss einen USB-Stick für Datenaustausch zwischen Windows-PCs, Mac-Computern und einem Autoradio mit USB-Port vorbereiten. Die Dateien sind alle < 4 GB. Welches Dateisystem ist optimal?",
     "optionen": [
       "NTFS: nur von Windows und – mit Zusatzsoftware – von Macs lesbar, vom Autoradio dagegen nicht.",
-      "HFS+: nur unter macOS nativ nutzbar, mit Windows und dem Autoradio nicht kompatibel.",
+      "HFS+: nur unter macOS nativ nutzbar, mit Windows und dem Autoradio dagegen nicht kompatibel.",
       "FAT32 oder exFAT: Universelle Kompatibilität, aber FAT32 begrenzt auf 4 GB pro Datei.",
       "Ext4: der Linux-Standard; Windows und macOS benötigen dafür zusätzliche Treiber."
     ],
@@ -5037,7 +5037,7 @@
     "optionen": [
       "Der Monitor kann an jeder Stelle im Raum platziert werden; entscheidend ist allein, dass ein Tisch der passenden Höhe vorhanden ist.",
       "Die obere Displaykante sollte auf oder knapp unter Augenhöhe sein. Blickrichtung zum Fenster ist parallel (nicht frontal), um Spiegelungen zu vermeiden. Sehabstand zum Monitor 50 bis 70 cm.",
-      "Der Monitor sollte deutlich höher als die Augenhöhe stehen, damit der Nacken entlastet wird. Blickrichtung frontal zum Fenster. Sehabstand zum Monitor 20 bis 30 cm.",
+      "Der Monitor sollte deutlich höher als die Augenhöhe stehen, damit der Nacken entlastet wird. Blickrichtung frontal zum Fenster, um mehr Tageslicht zu haben. Sehabstand zum Monitor 20 bis 30 cm.",
       "Ein Fenster im Rücken ist günstig, weil das einfallende Tageslicht dann von hinten auf den Bildschirm trifft, ihn gleichmäßig aufhellt und eine Blendung des Auges von vorn zuverlässig vermeidet."
     ],
     "loesungIndex": 1,
@@ -5336,9 +5336,9 @@
     "frage": "Die Bad Nauheimer Personalservice GmbH formatiert ihre externe Archivplatte mit exFAT, weil sie an Windows- und Mac-Rechnern gelesen werden soll. Darauf sollen künftig auch Personalakten liegen, auf die nur die Personalleitung zugreifen darf. Wie ist diese Wahl zu beurteilen?",
     "optionen": [
       "Sie erfüllt die Plattformanforderung und verfehlt die Schutzanforderung: exFAT kennt weder Zugriffsrechte noch Journaling. Die Vertraulichkeit muss anders getragen werden, etwa durch Verschlüsselung.",
-      "Sie ist tragfähig, weil Zugriffsrechte bei externen Datenträgern ohnehin wirkungslos sind: Sobald eine Platte an einem anderen Rechner hängt, setzt jedes Dateisystem die gespeicherten Rechte zurück.",
+      "Sie ist tragfähig, weil Zugriffsrechte bei externen Datenträgern ohnehin wirkungslos sind: Sobald eine Platte an einem anderen Rechner hängt, setzt jedes Dateisystem die gespeicherten Rechte automatisch zurück.",
       "Sie ist tragfähig, sobald die Ordner sprechend benannt und nur der Personalleitung mitgeteilt werden. Damit ist die Zugriffsbeschränkung organisatorisch geregelt und ein technischer Schutz entbehrlich.",
-      "Sie ist falsch gewählt, weil exFAT ausschließlich für Speicherkarten zugelassen ist: Für externe Festplatten sieht der Standard NTFS vor, das an Mac-Rechnern ohne Zusatzsoftware beschreibbar ist."
+      "Sie ist falsch gewählt, weil exFAT ausschließlich für Speicherkarten zugelassen ist: Für externe Festplatten sieht der Standard NTFS vor, das auch an Mac-Rechnern ohne Zusatzsoftware beschreibbar ist."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -5371,7 +5371,7 @@
     "frage": "Die Halverde Steuerberatung GmbH will verhindern, dass sich Schadsoftware schon vor dem Betriebssystem in den Startvorgang ihrer Arbeitsplatz-PCs einnistet (Bootkit). Welche Einstellung im UEFI (Unified Extensible Firmware Interface) ist dafür vorgesehen?",
     "optionen": [
       "Secure Boot, das nur signierte Bootloader und Betriebssysteme starten lässt",
-      "Hyperthreading, das jeden physischen Prozessorkern in zwei logische Threads aufteilt",
+      "Hyperthreading, das jeden Prozessorkern in zwei logische Threads aufteilt",
       "Ein Energiesparmodus, der ungenutzte Komponenten beim Start abschaltet",
       "Undervolting, das die Kernspannung des Prozessors beim Hochfahren senkt"
     ],
@@ -5609,7 +5609,7 @@
     "frage": "Im Wareneingang der Ostbevern Getränkehandel GmbH sollen Mitarbeitende im Stehen Lieferscheine prüfen und mehrseitige Prüfformulare per Finger ausfüllen. Telefonieren müssen sie mit dem Gerät nicht, eine Tastatur wird nicht gebraucht. Welche Geräteklasse passt am besten?",
     "optionen": [
       "Ein Tablet mit großem Touchscreen für mobile Formulare",
-      "Ein Smartphone, weil es Mobilfunk, GPS und Kamera bietet",
+      "Ein Smartphone, weil es Mobilfunk und Kamera bietet",
       "Ein Desktop-PC mit großem Monitor im Lagerbüro",
       "Ein Notebook mit Tastatur für die Büroarbeit vor Ort"
     ],
@@ -5771,7 +5771,7 @@
     "frage": "Die Delbrück Zeltverleih GmbH vergleicht drei Wege zu einer neuen Server-Ausstattung: Kauf aus eigenen Mitteln, Kauf auf Kredit und Leasing. Welche Aussage zum Kauf auf Kredit ist richtig?",
     "optionen": [
       "Zu Kaufpreis und Betriebskosten kommen die Zinsen als Finanzierungskosten hinzu",
-      "Die Bank übernimmt während der Kreditlaufzeit Wartung und Reparaturen des Servers",
+      "Die Bank übernimmt während der Laufzeit Wartung und Reparaturen des Servers",
       "Finanzierungskosten fallen nur beim Leasing an, beim Kredit zählt der Kaufpreis",
       "Beim Kredit zahlt das Unternehmen nur die Zinsen, den Kaufpreis trägt die Bank"
     ],
@@ -5971,7 +5971,7 @@
     "frage": "Eine Sachbearbeiterin der Ahlener Wohnbau GmbH ist schwerhörig und nimmt täglich an Videokonferenzen teil. Welche der folgenden Maßnahmen hilft ihr dort?",
     "optionen": [
       "Untertitel bzw. Live-Transkription in der Videokonferenz einschalten",
-      "Einen größeren Monitor mit höherer Auflösung am Arbeitsplatz aufstellen",
+      "Einen größeren Monitor mit höherer Auflösung am Platz aufstellen",
       "Eine ergonomische Tastatur mit größeren Tasten bereitstellen",
       "Einen Screenreader installieren, der Bildschirminhalte vorliest"
     ],
@@ -7815,7 +7815,7 @@
       "Hohe anfängliche Kapitalausgaben (CapEx) bei gleichzeitig vollständiger Abhängigkeit von der Public Cloud.",
       "Gemischte Kosten (CapEx für Private + OpEx für Public) + Segmentierter Datenschutz (kritische Daten lokal, Rest outsourced).",
       "Gemischte Kosten (OpEx für Private + CapEx für Public) + Segmentierter Datenschutz (kritische Daten in der Public Cloud, Rest lokal)",
-      "Überwiegend OpEx und hohe Flexibilität, wobei auch die sensiblen Daten vom Public-Cloud-Anbieter verwaltet werden"
+      "Überwiegend OpEx und hohe Flexibilität, wobei auch die sensiblen Finanzdaten vollständig vom Public-Cloud-Anbieter verwaltet werden"
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
@@ -8194,7 +8194,7 @@
       "Wi-Fi 4 = 802.11n; Wi-Fi 5 = 802.11ac; Wi-Fi 6 = 802.11ax",
       "Wi-Fi 4 = 802.11g; Wi-Fi 5 = 802.11ac; Wi-Fi 6 = 802.11n",
       "Wi-Fi 1 = 802.11ac; Wi-Fi 2 = 802.11n; Wi-Fi 6 = 802.11b",
-      "Alle Wi-Fi-Standards arbeiten ausschließlich im 5-GHz-Band"
+      "Alle Wi-Fi-Standards arbeiten nur im 5-GHz-Frequenzband"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -8812,7 +8812,7 @@
     "optionen": [
       "Die monatliche Grundgebühr für die Standleitung ins Rechenzentrum",
       "Die Druckkosten, die pro ausgedruckter Seite anfallen",
-      "Die Gebühr für Cloud-Speicher, die nach belegten Gigabyte abgerechnet wird",
+      "Die Cloud-Speichergebühr, abgerechnet nach belegten Gigabyte",
       "Die Supportstunden eines Dienstleisters, nach Aufwand abgerechnet"
     ],
     "loesungIndex": 0,
@@ -8889,7 +8889,7 @@
       "Weil ein Angebot mit hohen Fixkosten und niedrigen variablen Kosten erst ab einer bestimmten Nutzungsmenge günstiger wird als ein Angebot mit umgekehrter Struktur",
       "Weil variable Kosten in der Gesamtkostenbetrachtung nachrangig sind, sodass vor allem die Fixkosten den Vergleich bestimmen",
       "Weil sich fixe und variable Kosten steuerlich unterschiedlich behandeln lassen und deshalb das Angebot mit dem niedrigeren Steuersatz auf die variablen Kosten insgesamt günstiger ist",
-      "Weil Angebote mit unterschiedlicher Kostenstruktur nur über den Preis je Einheit vergleichbar sind und die Fixkosten dabei entfallen"
+      "Weil Angebote mit unterschiedlicher Kostenstruktur nur über den Preis je Einheit vergleichbar sind und die Fixkosten dabei als bloße Einmalkosten vollständig entfallen"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -8922,8 +8922,8 @@
     "frage": "Die Kirchlinde Spedition rechnet ihre Auswertungssoftware nach dem Pay-per-Use-Modell ab. Was bedeutet das?",
     "optionen": [
       "Die Kosten richten sich nach der tatsächlichen Nutzung, etwa nach Rechenzeit oder Zahl der Auswertungen",
-      "Die Software wird einmalig gekauft und darf danach zeitlich unbegrenzt genutzt werden",
-      "Für eine feste Monatspauschale darf die Software beliebig oft und intensiv genutzt werden",
+      "Die Software wird einmalig gekauft und darf danach zeitlich unbegrenzt und ohne weitere Gebühren genutzt werden",
+      "Für eine feste Monatspauschale darf die Software beliebig oft und intensiv genutzt werden, unabhängig vom Umfang",
       "Die Software ist unentgeltlich, ihr Quelltext ist frei einsehbar und darf von jedem beliebig verändert werden"
     ],
     "loesungIndex": 0,
@@ -9141,8 +9141,8 @@
     "optionen": [
       "Das Dateisystem reserviert grundsätzlich 7 % der Gesamtkapazität für den Master Boot Record und die internen Verwaltungsstrukturen.",
       "Der Hersteller rechnet dezimal (1 TB = 10^12 Byte), das Betriebssystem binär (1 GiB = 2^30 Byte) – es fehlt kein Speicher.",
-      "Die Festplatte ist fehlerhaft und enthält defekte Sektoren, die vom Hersteller vorsorglich abgezogen werden.",
-      "Der Hersteller gibt bewusst mehr Kapazität an, als physisch auf dem Datenträger vorhanden ist."
+      "Die Festplatte ist fehlerhaft und enthält defekte Sektoren, die vom Hersteller vorsorglich von der Kapazität abgezogen werden.",
+      "Der Hersteller gibt bewusst mehr Kapazität an, als physisch auf dem Datenträger vorhanden ist – eine verbreitete Marketingpraxis."
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
@@ -9498,7 +9498,7 @@
     "optionen": [
       "Die Summe aller im Unternehmen in einem Geschäftsjahr anfallenden Kosten",
       "Den Wert der eigenen Leistung abzüglich des Werts der bezogenen Vorleistungen",
-      "Den gesamten Umsatz eines Geschäftsjahres vor Abzug von Steuern und sonstigen Abgaben",
+      "Den gesamten Umsatz eines Geschäftsjahres vor Abzug der Steuern und Abgaben",
       "Den Gewinn, der am Jahresende an die Gesellschafter ausgeschüttet wird"
     ],
     "loesungIndex": 1,
@@ -9532,9 +9532,9 @@
     "frage": "Die Wallenhorst Großhandel GmbH überlegt, den First-Level-Support an einen externen Dienstleister auszulagern (Fremdleistung statt Eigenleistung). Welche Aussage zur Wertschöpfung ist korrekt?",
     "optionen": [
       "Die eigene Wertschöpfungstiefe sinkt, weil ein größerer Teil der Leistung als Vorleistung eingekauft wird",
-      "Die eigene Wertschöpfungstiefe steigt, weil für die Aufgabe weniger eigenes Personal benötigt wird",
+      "Die eigene Wertschöpfungstiefe steigt, weil für die Aufgabe künftig weniger eigenes Personal benötigt wird",
       "Die Wertschöpfung bleibt unverändert, weil sich lediglich der Kostenträger innerhalb des Betriebs verschiebt",
-      "Outsourcing erhöht grundsätzlich die Qualität der erbrachten Leistung gegenüber der Eigenerbringung"
+      "Outsourcing erhöht grundsätzlich die Qualität der erbrachten Leistung gegenüber der Eigenerbringung im eigenen Haus"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -9613,7 +9613,7 @@
     "optionen": [
       "Leistungsstarke dedizierte Grafikkarte, ausreichend RAM und schnelle SSD",
       "Eine besonders große HDD-Festplatte anstelle einer schnellen SSD",
-      "Ein passiv gekühltes Mini-Gehäuse ohne jeden Erweiterungssteckplatz",
+      "Ein passiv gekühltes Mini-Gehäuse ohne jeden freien Erweiterungssteckplatz",
       "Eine Netzwerkkarte mit 100 Mbit/s, da die CAD-Daten ohnehin lokal bleiben"
     ],
     "loesungIndex": 0,
