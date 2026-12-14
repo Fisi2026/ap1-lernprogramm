@@ -348,6 +348,9 @@ const NMCLI_OBJEKT: Readonly<Record<string, string>> = {
    sortierte Buchstaben zerlegt – „ipconfig /lla“ = „/all“, „cp -r /netad …“ = „/daten …“, „cp /ziel /quelle“ vertauscht.
    Nebenfunde, gleicher Entscheid: mehrere Schraegstriche am Pfadende (`/var/log//`) zaehlen nicht; die Anzahl ist nur
    bei `ping` optional („grep -c 404 …“ galt als „grep …“). */
+/* A138 (14.12.2026, Nutzer-Entscheid „Ja, ganz beheben“): Leerzeichen um „/“ zaehlen. Vorher verglich `konsoleZeile` zuerst
+   ueber `normBefehl`, das sie entfernt – „rm -rf / tmp/alt“ galt als „rm -rf /tmp/alt“, „cp -r /a/b“ als „cp -r /a /b“.
+   Jetzt entscheidet nur noch der Schluessel; `normBefehl` bleibt fuer den Gleichheitsbeweis gegen `referenz/logik.js`. */
 /** Befehle, bei denen `/wort` ein Schalter ist (gleich `-wort`); sonst ist `/wort` ein Pfad und behaelt seinen Platz. */
 const WINDOWS_BEFEHLE: ReadonlySet<string> = new Set([
   "arp", "chkdsk", "dir", "getmac", "gpresult", "gpupdate", "ipconfig", "nbtstat", "netstat", "nslookup", "pathping",
@@ -356,9 +359,10 @@ const WINDOWS_BEFEHLE: ReadonlySet<string> = new Set([
 /** Linux-Befehle mit ganzen Woertern hinter einem `-` (`find -name`, `kill -kill`). */
 const WORT_BEFEHLE: ReadonlySet<string> = new Set(["find", "kill"]);
 export function befehlSchluessel(s: unknown, mitAnzahl = false): string {
-  const roh = String(s ?? "").trim().toLowerCase().replace(/\s+/g, " ").replace(/'/g, '"');
+  const roh = String(s ?? "").trim().toLowerCase().replace(/\s+/g, " ").replace(/'/g, '"')
+    .replace(/((?:[0-9]+\.){3}[0-9]+) ?\/ ?([0-9]+)(?= |$)/g, "$1/$2");   /* Netzmaske: `192.168.1.5 / 24` = `192.168.1.5/24` */
   return roh.split("|").map((teil) => {
-    const [kopf, ...t] = teil.trim().replace(/^(\S+?)(\/\S*)/, "$1 $2").split(" ").filter(Boolean);
+    const [kopf, ...t] = trenneSchalter(teil.trim()).split(" ").filter(Boolean);
     if (kopf === undefined) return "";
     const befehl = kopf.replace(/\.exe$/, "");
     const schalter: string[] = [];
@@ -374,6 +378,13 @@ export function befehlSchluessel(s: unknown, mitAnzahl = false): string {
     }
     return [befehl, ...schalter.sort(), ...rest].join(" ");
   }).join("|");
+}
+/** Ohne Leerzeichen getippter Schalter, wie Windows ihn annimmt: `ipconfig/all`, `cd/`, `chkdsk c:/f/r` (nur chkdsk trennt
+    auch dahinter, `taskkill /f/pid 1` lehnt Windows ab). Ein Pfad klebt nie (`cat/etc/hosts` sucht die Shell als Programm). */
+function trenneSchalter(teil: string): string {
+  if (/^chkdsk(\.exe)?[ /]/.test(teil)) return teil.replace(/([^ ])(?=\/[a-z])/g, "$1 ");
+  return teil.replace(/^([^ /]+)(\/[^ ]*)/, (ganz, kopf: string, rest: string) =>
+    WINDOWS_BEFEHLE.has(kopf.replace(/\.exe$/, "")) || ganz === "cd/" ? kopf + " " + rest : ganz);
 }
 /** Schraegstriche am Pfadende weg (`/etc/`, `/etc//` = `/etc`), ein einzelnes `/` bleibt. */
 function ohneEndSchraegstrich(w: string): string {
@@ -404,11 +415,9 @@ function argumentNorm(befehl: string, w: string, erstes: boolean): string {
   return w;
 }
 function konsoleZeile(a: { akzeptiert?: readonly unknown[] }, eingabe: unknown): boolean {
-  const e = normBefehl(eingabe);
   const k = befehlSchluessel(eingabe);
   const kA = befehlSchluessel(eingabe, true);
   return (a.akzeptiert ?? []).some((ok) => {
-    if (normBefehl(ok) === e) return true;
     if (k === "") return false;
     const mit = befehlSchluessel(ok, true);
     return mit !== befehlSchluessel(ok) ? mit === kA : befehlSchluessel(ok) === k;
