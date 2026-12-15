@@ -368,7 +368,7 @@ export function befehlSchluessel(s: unknown, mitAnzahl = false): string {
     const schalter: string[] = [];
     const rest: string[] = [];
     for (let i = 0; i < t.length; i++) {
-      const w = ohneEndSchraegstrich(t[i] ?? "");
+      const w = ohneEndSchraegstrich(t[i] ?? "", WINDOWS_BEFEHLE.has(befehl));
       const anz = befehl !== "ping" ? null : anzahlSchalter(w, t[i + 1] ?? "", mitAnzahl);
       if (anz) { schalter.push(...anz.schalter); i += anz.woerter - 1; continue; }
       if (befehl === "kill" && /^-(15|term|sigterm)$/.test(w)) continue;
@@ -387,7 +387,9 @@ function trenneSchalter(teil: string): string {
     WINDOWS_BEFEHLE.has(kopf.replace(/\.exe$/, "")) || ganz === "cd/" ? kopf + " " + rest : ganz);
 }
 /** Schraegstriche am Pfadende weg (`/etc/`, `/etc//` = `/etc`), ein einzelnes `/` bleibt. */
-function ohneEndSchraegstrich(w: string): string {
+/* A139 (15.12.2026, Nutzer-Entscheid „Beheben“): Schalter behalten den Schraegstrich – „ipconfig /all/“, „ls -l/“ sind falsch. */
+function ohneEndSchraegstrich(w: string, windows: boolean): string {
+  if (w.startsWith("-") || (windows && w.startsWith("/"))) return w;
   return w.length > 1 && /[^/]\/+$/.test(w) ? w.replace(/\/+$/, "") : w;
 }
 /** Anzahl-Schalter von `ping`: `-n4`/`-c4` oder `-n 4`/`/n 4`: null = keiner; sonst die Schalter (nur bei mitAnzahl,
