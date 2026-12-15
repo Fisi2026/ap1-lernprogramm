@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.14.34
+
+- Konsolenfragen: Ein Schrägstrich am Ende eines Schalters zählt jetzt als Fehler. „ipconfig /all/“ oder „ls -l/“ gelten nicht mehr als richtig. Ordnerpfade mit Schrägstrich am Ende wie „/var/log/“ bleiben richtig.
+
 ## v2.14.33
 
 - Konsolenfragen: Leerzeichen rund um „/“ zählen jetzt. „rm -rf / tmp/altdaten“ gilt nicht mehr als „rm -rf /tmp/altdaten“ und „cp -r /daten/daten_sicherung“ nicht mehr als „cp -r /daten /daten_sicherung“. Was Windows selbst ohne Leerzeichen annimmt („ipconfig/all“, „chkdsk c:/f/r“), bleibt richtig.

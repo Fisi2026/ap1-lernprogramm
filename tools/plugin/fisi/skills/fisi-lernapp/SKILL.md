@@ -107,7 +107,8 @@ MCP `claude-code-remote` `create_session` / `send_message` / `archive_session` �
    Commit-Weg (kein eigener Commit bzw. nur `gitc.sh`), gemeinsame Dateien tabu (Nr. 4), Orchestrator-Regel (Nr. 5),
    Schwelle 50 % (Notiz + Meldung), „keine Aussage ohne Messung“, kein voller `check.sh` (Einzelprüfung; Stand als Zweig oder
    `format-patch`, `regeln/git.md`), kein Version-Bump (Nr. 7), bei Commits im Worktree `git config user.email/name` (4e14), bei Subagenten der Pfad
-   `tools/plugin/fisi/skills/fisi-lernapp/agenten.md` – und jede weitere Regel, die der Teil braucht.
+   `tools/plugin/fisi/skills/fisi-lernapp/agenten.md`, Meldungen an die Leitung höchstens 2 Zeilen (Ergebnis mit Zahl, Dateipfad;
+   Befunde als Datei unter `_to_delete/helfer/<auftrag>/`, A133) – und jede weitere Regel, die der Teil braucht.
 3. Eine Leitung übernimmt die Zweige per `git cherry-pick -n`, fährt EIN volles `check.sh`, EINEN Commit, EINEN Push.
 4. Gemeinsame Dateien (`BUILD_LOG.md`, `aufgaben.json`, `pool/*.json`) schreibt nur die Leitung.
 5. **Nur der Orchestrator** (die Sitzung, mit der der Nutzer spricht) startet Sitzungen. Ein Unterchat ruft NIE `start_session`/
