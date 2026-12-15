@@ -892,6 +892,19 @@
    "titel": "BUILD_LOG nach Release v2.14.20 rotieren (tools/rotiere.py)",
    "status": "erledigt",
    "beleg": "BUILD_LOG 377, BUILD_LOG 379"
+  },
+  {
+   "id": "A140",
+   "titel": "Adressen nicht als Zahl vergleichen, KiB/MiB/GiB/TiB",
+   "status": "erledigt",
+   "beleg": "BUILD_LOG 419"
+  },
+  {
+   "id": "A141",
+   "titel": "neue IHK-Aufgabentypen papiertreu (#ihk + Pool): Plan nach Entscheiden 8–15 nachziehen (U8), dann G0; #ihk-Patch U1 (`_uebergabe/U1_stand.patch`) erst mit den neuen Typen live",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 419"
   }
  ]
 }

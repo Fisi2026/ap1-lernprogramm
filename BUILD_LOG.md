@@ -54,3 +54,15 @@
 - **Live-Belege v2.14.33** (Leitung 52, `?v=3eb9360a…`): Cache `ap1-app-2.14.33-6126a2c1`, Bündel index-BcwSz3gn.js. M04-986: „cat/etc/hosts“, „find /var /log …“, „rm -rf / tmp/altdaten“ falsch; „cat /etc/hosts“, „find /var/log/ -name '*.log'“ richtig. M04-979: „sfc/scannow“, „chkdsk c:/f/r“ richtig, „gpupdate / force“ falsch. Konsole nur die bekannte Service-Worker-Meldung.
 
 **Damit offen:** Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen
+
+## 15.12.2026 (419) - Leitung 60 (web.de): Adressen nicht als Zahl vergleichen, KiB/MiB/GiB/TiB (A140) · kein App-Bump
+
+**Modell:** Opus 5.5 (Leitung), Unter-Sitzung U7 (Opus). **Zerlegung:** A140 als eigene Worktree-Sitzung U7 (`neu/src/kern/bewertung.ts` + Test), parallel U1 (#ihk, bleibt Patch) und Planprüfung; Leitung übernimmt per `cherry-pick -n`.
+- **Fehler gemessen (U7, Wegwerf-Test gegen 9a68bcc):** in Kalkulationszellen und im Zahlen-Schritt des Rechenassistenten galt „100.0.0“ bzw. „10.000“ für „10.0.0.0“ und „192168100200“ für „192.168.100.200“ (`zahlAusText` liest Adressen als Zahl). Lückentext (M04-121) war NICHT betroffen.
+- **Änderung:** `istAdressform` (vier Gruppen à 1–3 Ziffern, optional `/nn`; Gruppe > 255 oder Gruppen 2–4 dreistellig → weiter Zahl, „1.000.000.000“ und „1.234.567.8“ unverändert). Adressform → kein Zahlvergleich in `zahlMitEinheit`, `zahlZelleTrifft`, Rechenassistent. `EINHEITEN` um `kib/mib/gib/tib` (+ Langformen) als eigene Einheiten (KiB ≠ KB). `zahlen.ts` unverändert (Gleichheitstest gegen `referenz/logik.js`).
+- **Gemessen alt gegen neu:** 563 Lösungslisten aus `pool/*.json`, 10.802 Proben: 0 Abweichungen bei Adressen; einzige Abweichung „Zahl + KiB/MiB/GiB/TiB“ falsch→richtig in 73 Fragen (gleiche Regel wie bisher GB/TB/€). **Nutzer-Entscheid 15.12.:** so lassen („Ja, wie GB/TB“).
+- **Tests:** `bewertung.a140.test.ts` 20 neu; U7: vitest 2973 grün, tsc 0, Ratsche rc 0. Kein Pool-Eingriff → kein Release (E094 V7).
+- **Plugin:** web.de hat fisi 1.3.36 (Ordner-sha1 e0422f77/86ad1975 = SOLL) → `tools/plugin/installiert.txt` nachgezogen.
+- **#ihk (nicht in diesem Commit):** U1 fertig, `_uebergabe\U1_stand.patch` (58 Dateien, apply ok auf 9a68bcc mit `--exclude=tools/plugin/installiert.txt`); bleibt Patch bis zu den neuen Typen (Nutzer-Entscheid 5). Nutzer-Entscheide 8–11 (F1–F9 wie empfohlen; Vereinfachungen nur ohne Qualitätsverlust) in `_uebergabe\NUTZER_ENTSCHEIDE_15_12.md`.
+
+**Damit offen:** Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen · neue IHK-Aufgabentypen papiertreu (#ihk + Pool): Plan nach Entscheiden 8–15 nachziehen (U8), dann G0; #ihk-Patch U1 (`_uebergabe/U1_stand.patch`) erst mit den neuen Typen live
