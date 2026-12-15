@@ -115,6 +115,8 @@ export function gradeLuecke(akzeptiert: readonly unknown[], eingabe: unknown): b
 const EINHEITEN: Readonly<Record<string, string>> = {
   w: "w", watt: "w", va: "va", "€": "eur", eur: "eur", euro: "eur",
   tb: "tb", terabyte: "tb", gb: "gb", gigabyte: "gb", mb: "mb", megabyte: "mb", kb: "kb", kilobyte: "kb",
+  /* A140 (15.12.2026): Binaerpraefixe als EIGENE Einheit – „45 KiB“ = 45, aber „45 KB“ trifft „45 KiB“ nicht. */
+  tib: "tib", tebibyte: "tib", gib: "gib", gibibyte: "gib", mib: "mib", mebibyte: "mib", kib: "kib", kibibyte: "kib",
   bit: "bit", bits: "bit", byte: "byte", bytes: "byte", host: "host", hosts: "host", platte: "platte", platten: "platte", "%": "%",
 };
 /* pruefer 10.12.: Tausendergruppen beginnen nie mit 0 – „0.931“ (gbit2gibit, englisch) ist keine 931. */
@@ -135,6 +137,7 @@ function eingabeMitPunkt(t: string): number | null {
 /** Saubere deutsche Zahl mit optionaler Einheit aus `EINHEITEN` – sonst null. */
 export function zahlMitEinheit(s: unknown, punktDezimal = false): { wert: number; einheit: string } | null {
   let t = normVorzeichen(String(s ?? "").replace(/\u00a0/g, " ").replace(/\s+/g, " ")).replace(/[.;!?]$/, "").trim();
+  if (istAdressform(t)) return null;   /* A140 */
   let einheit = "";
   const m = /^(.*?[0-9]) ?([a-zäöü€%]+)$/i.exec(t);
   if (m) {
@@ -149,6 +152,19 @@ export function zahlMitEinheit(s: unknown, punktDezimal = false): { wert: number
   const wert = parseFloat(z[2]!.replace(/[. ]/g, "").replace(",", "."));
   return isFinite(wert) ? { wert: z[1] === "-" ? -wert : wert, einheit } : null;
 }
+/* A140 (15.12.2026): ADRESSFORM – vier durch Punkte getrennte Zifferngruppen, auch mit „/nn“ („10.0.0.0/8“).
+   Solche Eingaben und Loesungen werden NIE als Zahl verglichen, nur als Text: sonst galt in der Kalkulation
+   „100.0.0“ oder „10.000“ fuer „10.0.0.0“ und „192.168.2.11“ fuer „192.168.21.1“ (`zahlAusText` streicht alle Punkte).
+   Ohne „/nn“ bleibt eine Zahl, was eine sein kann: eine Gruppe ueber 255 („1.234.567.8“ = 1.234.567,8, Entscheid 14.12.) oder
+   Gruppen 2–4 dreistellig, dann entscheidet weiter `istIp` („1.000.000.000“ bleibt eine Zahl, „192.168.100.200“ nicht). */
+function istAdressform(s: unknown): boolean {
+  const t = String(s ?? "").trim();
+  const m = /^([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})(\/[0-9]{1,2})?$/.exec(t);
+  if (!m) return false;
+  if (m[5] !== undefined) return true;
+  if ([m[1], m[2], m[3], m[4]].some((g) => Number(g) > 255)) return false;
+  return [m[2], m[3], m[4]].every((g) => g!.length === 3) ? istIp(t) : true;
+}
 /* Zugprobe-Rest (11.12.2026, pruefer-Kann Code A): vier Gruppen wie eine IPv4-Adresse („192.168.100.128“,
    „255.255.255.255“, pool_m04) sind keine Zahl. Nur wenn die Gruppen 2–4 dreistellig 100–255 sind – „1.000.000.000“ bleibt eine Zahl,
    und mit Einheit dahinter („1.200.150.100 €“) ist es eine Menge, keine Adresse. */
@@ -157,7 +173,7 @@ function istIp(t: string): boolean {
   return g !== null && Number(g[1]) <= 255 && [g[2], g[3], g[4]].every((x) => Number(x) >= 100 && Number(x) <= 255);
 }
 /* Zugprobe-Rest (11.12.2026, pruefer-Sollte Code A): Einheiten der Loesungen, die NICHT in `EINHEITEN` stehen
-   („7,45 GiB“, „4096 KiB“, „800 Mbit“, „12 Sekunden“ – die Generatoren tragen sie). Sie geben keinen Weg zu „richtig“
+   („800 Mbit“, „12 Sekunden“ – die Generatoren tragen sie; GiB/KiB stehen seit A140 in `EINHEITEN`). Sie geben keinen Weg zu „richtig“
    (sonst traefe „100“ die Loesung „100BaseT“), zaehlen aber als gefragte Einheit: dann ist „7,45 GB“ falsch, „7,45“ bleibt richtig. */
 function fremdeEinheiten(akzeptiert: readonly unknown[]): string[] {
   return akzeptiert.flatMap((a) => {
@@ -300,6 +316,7 @@ export function gradeRechenassistent(frage: BewertbareFrage, eingaben: unknown):
          Prozentsatz selbst (M07-536 s2, M07-543 s2: 0,05 %) – „0,05 %“ ist dann 0,05, nicht 0,0005. */
       const ein: unknown = eingaben[i];
       const roh = typeof ein === "string" ? normVorzeichen(ein) : ein;
+      if (istAdressform(roh)) return false;   /* A140: „10.0.0.0“ ist keine 10000 */
       const e = s.einheit === "%" && typeof roh === "string" ? zahlAusText(roh.replace(/\s*%\s*$/, "")) : zahlFuerSoll(roh, s.wert);
       if (!isFinite(e)) return false;
       return Math.abs(e - s.wert) <= toleranzFuer(s.dezimalen) + 1e-9;
@@ -454,12 +471,12 @@ export function gradeKalkulation(frage: BewertbareFrage, eingaben: unknown): boo
    ⚠️ Die Entscheidung vom 04.08. („1.500" ist nicht 1500) gilt weiter fuer `normAntwort`;
    hier entscheidet `zahlAusText`, das „1.500" ohne Komma als Tausenderpunkt liest. */
 function zahlZelleTrifft(loesung: readonly string[], eingabe: unknown): boolean {
-  if (!loesung.length || !loesung.every((s) => /^-?[0-9.,]+$/.test(s.trim()))) return false;
+  if (!loesung.length || !loesung.every((s) => /^-?[0-9.,]+$/.test(s.trim())) || loesung.some(istAdressform)) return false;
   /* ⛔ Nur SAUBERE Zahleingaben: `parseFloat` in `zahlAusText` ignoriert angehaengten Text –
      „1.000,00###falsch" galt sonst als 1000 (gefunden von bewertung.gleichheit, 11.10.). */
   /* Zugprobe P3 (10.12.2026): „−200“, „–200“, „- 200 €“ und „+800“ wie „-200“/„800“ (`normVorzeichen`). */
   const roh = normVorzeichen(String(eingabe ?? "").replace(/€|EUR|eur/g, ""));
-  if (!/^-?[0-9][0-9., ]*$/.test(roh)) return false;
+  if (!/^-?[0-9][0-9., ]*$/.test(roh) || istAdressform(roh)) return false;   /* A140: Adressen nur als Text */
   const ist = zahlAusText(roh);
   if (!isFinite(ist)) return false;
   return loesung.some((s) => Math.abs(zahlAusText(s) - ist) <= toleranzFuer() + 1e-9);
