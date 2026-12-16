@@ -39,6 +39,9 @@ export const Kurs = faul(() => import("@/schirme/Kurs").then((m) => m.Kurs));
 export const KursAbschnitte = faul(() => import("@/schirme/KursAbschnitte").then((m) => m.KursAbschnitte));
 export const Glossar = faul(() => import("@/schirme/Glossar").then((m) => m.Glossar));
 
+/* 16.12.2026: mit den Bewertern der sieben neuen Fragetypen lag der Einstieg ueber 190 KB gzip (E31). */
+export const Fehlerdeck = faul(() => import("@/schirme/Fehlerdeck").then((m) => m.Fehlerdeck));
+
 /** Laedt alle faulen Schirme (Pruefstand). */
 export function ladeFauleSchirme(): Promise<unknown[]> {
   return Promise.all(laeufe.map((l) => l()));

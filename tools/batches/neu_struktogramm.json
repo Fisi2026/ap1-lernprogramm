@@ -1,0 +1,592 @@
+[
+ {
+  "id": "M04-973",
+  "pruefungsteil": "AP1",
+  "modul": "M04",
+  "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
+  "gebiet": "A3",
+  "typ": "struktogramm",
+  "schwierigkeit": 2,
+  "frage": "Ein Programm liest eine ganze Zahl n ein und gibt die Summe 1 + 2 + … + n aus. Vervollständige das Struktogramm mit einer kopfgesteuerten Schleife. Die erste Anweisung ist vorgegeben.",
+  "bausteine": [
+   "summe := 0",
+   "Eingabe n",
+   "i := 1",
+   "i <= n",
+   "i < n",
+   "summe := summe + i",
+   "summe := summe + n",
+   "i := i + 1",
+   "Ausgabe summe"
+  ],
+  "vorgabe": {
+   "art": "folge",
+   "kinder": [
+    {
+     "art": "anweisung",
+     "text": "summe := 0"
+    }
+   ]
+  },
+  "soll": {
+   "art": "folge",
+   "kinder": [
+    {
+     "art": "anweisung",
+     "text": "summe := 0"
+    },
+    {
+     "art": "anweisung",
+     "text": "Eingabe n",
+     "id": "b1",
+     "punkte": 0.5
+    },
+    {
+     "art": "anweisung",
+     "text": "i := 1",
+     "id": "b2",
+     "punkte": 0.5
+    },
+    {
+     "art": "solange",
+     "bed": "i <= n",
+     "rumpf": [
+      {
+       "art": "anweisung",
+       "text": "summe := summe + i",
+       "id": "b4",
+       "punkte": 1
+      },
+      {
+       "art": "anweisung",
+       "text": "i := i + 1",
+       "id": "b5",
+       "punkte": 1
+      }
+     ],
+     "id": "b3",
+     "punkte": 1.5
+    },
+    {
+     "art": "anweisung",
+     "text": "Ausgabe summe",
+     "id": "b6",
+     "punkte": 0.5
+    }
+   ]
+  },
+  "alternativ": [
+   {
+    "art": "folge",
+    "kinder": [
+     {
+      "art": "anweisung",
+      "text": "summe := 0"
+     },
+     {
+      "art": "anweisung",
+      "text": "i := 1",
+      "id": "b2",
+      "punkte": 0.5
+     },
+     {
+      "art": "anweisung",
+      "text": "Eingabe n",
+      "id": "b1",
+      "punkte": 0.5
+     },
+     {
+      "art": "solange",
+      "bed": "i <= n",
+      "rumpf": [
+       {
+        "art": "anweisung",
+        "text": "summe := summe + i",
+        "id": "b4",
+        "punkte": 1
+       },
+       {
+        "art": "anweisung",
+        "text": "i := i + 1",
+        "id": "b5",
+        "punkte": 1
+       }
+      ],
+      "id": "b3",
+      "punkte": 1.5
+     },
+     {
+      "art": "anweisung",
+      "text": "Ausgabe summe",
+      "id": "b6",
+      "punkte": 0.5
+     }
+    ]
+   }
+  ],
+  "erklaerungKurz": "Die Schleife prüft i <= n vor jedem Durchlauf; summiert wird, bevor i erhöht wird."
+ },
+ {
+  "id": "M04-974",
+  "pruefungsteil": "AP1",
+  "modul": "M04",
+  "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
+  "gebiet": "A3",
+  "typ": "struktogramm",
+  "schwierigkeit": 2,
+  "frage": "Ein Shop gibt ab 500 € Bestellwert 10 % Rabatt, ab 100 € 5 % und sonst keinen. Erstelle das Struktogramm: Betrag einlesen, Rabattsatz bestimmen, Endpreis ausgeben.",
+  "bausteine": [
+   "Eingabe betrag",
+   "betrag >= 500",
+   "betrag >= 100",
+   "betrag > 500",
+   "rabatt := 10",
+   "rabatt := 5",
+   "rabatt := 0",
+   "Ausgabe betrag * (100 - rabatt) / 100"
+  ],
+  "soll": {
+   "art": "folge",
+   "kinder": [
+    {
+     "art": "anweisung",
+     "text": "Eingabe betrag",
+     "id": "b1",
+     "punkte": 0.5
+    },
+    {
+     "art": "wenn",
+     "bed": "betrag >= 500",
+     "ja": [
+      {
+       "art": "anweisung",
+       "text": "rabatt := 10",
+       "id": "b3",
+       "punkte": 1
+      }
+     ],
+     "nein": [
+      {
+       "art": "wenn",
+       "bed": "betrag >= 100",
+       "ja": [
+        {
+         "art": "anweisung",
+         "text": "rabatt := 5",
+         "id": "b5",
+         "punkte": 1
+        }
+       ],
+       "nein": [
+        {
+         "art": "anweisung",
+         "text": "rabatt := 0",
+         "id": "b6",
+         "punkte": 1
+        }
+       ],
+       "id": "b4",
+       "punkte": 1
+      }
+     ],
+     "id": "b2",
+     "punkte": 1
+    },
+    {
+     "art": "anweisung",
+     "text": "Ausgabe betrag * (100 - rabatt) / 100",
+     "id": "b7",
+     "punkte": 0.5
+    }
+   ]
+  },
+  "erklaerungKurz": "Wird zuerst die höhere Schwelle geprüft, reicht eine Kette. Wird zuerst >= 100 geprüft, muss >= 500 darin verschachtelt sein.",
+  "alternativ": [
+   {
+    "art": "folge",
+    "kinder": [
+     {
+      "art": "anweisung",
+      "text": "Eingabe betrag",
+      "id": "b1",
+      "punkte": 0.5
+     },
+     {
+      "art": "wenn",
+      "bed": "betrag >= 100",
+      "ja": [
+       {
+        "art": "wenn",
+        "bed": "betrag >= 500",
+        "ja": [
+         {
+          "art": "anweisung",
+          "text": "rabatt := 10",
+          "id": "b3",
+          "punkte": 1
+         }
+        ],
+        "nein": [
+         {
+          "art": "anweisung",
+          "text": "rabatt := 5",
+          "id": "b5",
+          "punkte": 1
+         }
+        ],
+        "id": "b4",
+        "punkte": 1
+       }
+      ],
+      "nein": [
+       {
+        "art": "anweisung",
+        "text": "rabatt := 0",
+        "id": "b6",
+        "punkte": 1
+       }
+      ],
+      "id": "b2",
+      "punkte": 1
+     },
+     {
+      "art": "anweisung",
+      "text": "Ausgabe betrag * (100 - rabatt) / 100",
+      "id": "b7",
+      "punkte": 0.5
+     }
+    ]
+   },
+   {
+    "art": "folge",
+    "kinder": [
+     {
+      "art": "anweisung",
+      "text": "Eingabe betrag",
+      "id": "b1",
+      "punkte": 0.5
+     },
+     {
+      "art": "anweisung",
+      "text": "rabatt := 0",
+      "id": "b6",
+      "punkte": 1
+     },
+     {
+      "art": "wenn",
+      "bed": "betrag >= 500",
+      "ja": [
+       {
+        "art": "anweisung",
+        "text": "rabatt := 10",
+        "id": "b3",
+        "punkte": 1
+       }
+      ],
+      "nein": [
+       {
+        "art": "wenn",
+        "bed": "betrag >= 100",
+        "ja": [
+         {
+          "art": "anweisung",
+          "text": "rabatt := 5",
+          "id": "b5",
+          "punkte": 1
+         }
+        ],
+        "nein": [],
+        "id": "b4",
+        "punkte": 1
+       }
+      ],
+      "id": "b2",
+      "punkte": 1
+     },
+     {
+      "art": "anweisung",
+      "text": "Ausgabe betrag * (100 - rabatt) / 100",
+      "id": "b7",
+      "punkte": 0.5
+     }
+    ]
+   },
+   {
+    "art": "folge",
+    "kinder": [
+     {
+      "art": "anweisung",
+      "text": "rabatt := 0",
+      "id": "b6",
+      "punkte": 1
+     },
+     {
+      "art": "anweisung",
+      "text": "Eingabe betrag",
+      "id": "b1",
+      "punkte": 0.5
+     },
+     {
+      "art": "wenn",
+      "bed": "betrag >= 500",
+      "ja": [
+       {
+        "art": "anweisung",
+        "text": "rabatt := 10",
+        "id": "b3",
+        "punkte": 1
+       }
+      ],
+      "nein": [
+       {
+        "art": "wenn",
+        "bed": "betrag >= 100",
+        "ja": [
+         {
+          "art": "anweisung",
+          "text": "rabatt := 5",
+          "id": "b5",
+          "punkte": 1
+         }
+        ],
+        "nein": [],
+        "id": "b4",
+        "punkte": 1
+       }
+      ],
+      "id": "b2",
+      "punkte": 1
+     },
+     {
+      "art": "anweisung",
+      "text": "Ausgabe betrag * (100 - rabatt) / 100",
+      "id": "b7",
+      "punkte": 0.5
+     }
+    ]
+   },
+   {
+    "art": "folge",
+    "kinder": [
+     {
+      "art": "anweisung",
+      "text": "Eingabe betrag",
+      "id": "b1",
+      "punkte": 0.5
+     },
+     {
+      "art": "anweisung",
+      "text": "rabatt := 0",
+      "id": "b6",
+      "punkte": 1
+     },
+     {
+      "art": "wenn",
+      "bed": "betrag >= 100",
+      "ja": [
+       {
+        "art": "wenn",
+        "bed": "betrag >= 500",
+        "ja": [
+         {
+          "art": "anweisung",
+          "text": "rabatt := 10",
+          "id": "b3",
+          "punkte": 1
+         }
+        ],
+        "nein": [
+         {
+          "art": "anweisung",
+          "text": "rabatt := 5",
+          "id": "b5",
+          "punkte": 1
+         }
+        ],
+        "id": "b4",
+        "punkte": 1
+       }
+      ],
+      "nein": [],
+      "id": "b2",
+      "punkte": 1
+     },
+     {
+      "art": "anweisung",
+      "text": "Ausgabe betrag * (100 - rabatt) / 100",
+      "id": "b7",
+      "punkte": 0.5
+     }
+    ]
+   },
+   {
+    "art": "folge",
+    "kinder": [
+     {
+      "art": "anweisung",
+      "text": "rabatt := 0",
+      "id": "b6",
+      "punkte": 1
+     },
+     {
+      "art": "anweisung",
+      "text": "Eingabe betrag",
+      "id": "b1",
+      "punkte": 0.5
+     },
+     {
+      "art": "wenn",
+      "bed": "betrag >= 100",
+      "ja": [
+       {
+        "art": "wenn",
+        "bed": "betrag >= 500",
+        "ja": [
+         {
+          "art": "anweisung",
+          "text": "rabatt := 10",
+          "id": "b3",
+          "punkte": 1
+         }
+        ],
+        "nein": [
+         {
+          "art": "anweisung",
+          "text": "rabatt := 5",
+          "id": "b5",
+          "punkte": 1
+         }
+        ],
+        "id": "b4",
+        "punkte": 1
+       }
+      ],
+      "nein": [],
+      "id": "b2",
+      "punkte": 1
+     },
+     {
+      "art": "anweisung",
+      "text": "Ausgabe betrag * (100 - rabatt) / 100",
+      "id": "b7",
+      "punkte": 0.5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "M05-973",
+  "pruefungsteil": "AP1",
+  "modul": "M05",
+  "thema": "Testprotokoll",
+  "gebiet": "A3",
+  "typ": "struktogramm",
+  "schwierigkeit": 3,
+  "frage": "Fünf Testfälle werden nacheinander ausgeführt. Jede Abweichung von Ist und Soll zählt als Fehler; am Ende wird die Fehlerzahl ausgegeben. Erstelle das Struktogramm mit einer Zählschleife.",
+  "bausteine": [
+   "fehler := 0",
+   "i von 1 bis 5",
+   "Testfall i ausführen",
+   "ist <> soll",
+   "ist = soll",
+   "fehler := fehler + 1",
+   "Ausgabe fehler"
+  ],
+  "soll": {
+   "art": "folge",
+   "kinder": [
+    {
+     "art": "anweisung",
+     "text": "fehler := 0",
+     "id": "b1",
+     "punkte": 0.5
+    },
+    {
+     "art": "zaehle",
+     "bed": "i von 1 bis 5",
+     "rumpf": [
+      {
+       "art": "anweisung",
+       "text": "Testfall i ausführen",
+       "id": "b3",
+       "punkte": 0.5
+      },
+      {
+       "art": "wenn",
+       "bed": "ist <> soll",
+       "ja": [
+        {
+         "art": "anweisung",
+         "text": "fehler := fehler + 1",
+         "id": "b5",
+         "punkte": 1
+        }
+       ],
+       "nein": [],
+       "id": "b4",
+       "punkte": 1
+      }
+     ],
+     "id": "b2",
+     "punkte": 1
+    },
+    {
+     "art": "anweisung",
+     "text": "Ausgabe fehler",
+     "id": "b6",
+     "punkte": 0.5
+    }
+   ]
+  },
+  "erklaerungKurz": "Der Zähler wird vor der Schleife auf 0 gesetzt, sonst ginge er in jedem Durchlauf verloren.",
+  "alternativ": [
+   {
+    "art": "folge",
+    "kinder": [
+     {
+      "art": "anweisung",
+      "text": "fehler := 0",
+      "id": "b1",
+      "punkte": 0.5
+     },
+     {
+      "art": "zaehle",
+      "bed": "i von 1 bis 5",
+      "rumpf": [
+       {
+        "art": "anweisung",
+        "text": "Testfall i ausführen",
+        "id": "b3",
+        "punkte": 0.5
+       },
+       {
+        "art": "wenn",
+        "bed": "ist = soll",
+        "ja": [],
+        "nein": [
+         {
+          "art": "anweisung",
+          "text": "fehler := fehler + 1",
+          "id": "b5",
+          "punkte": 1
+         }
+        ],
+        "id": "b4",
+        "punkte": 1
+       }
+      ],
+      "id": "b2",
+      "punkte": 1
+     },
+     {
+      "art": "anweisung",
+      "text": "Ausgabe fehler",
+      "id": "b6",
+      "punkte": 0.5
+     }
+    ]
+   }
+  ]
+ }
+]

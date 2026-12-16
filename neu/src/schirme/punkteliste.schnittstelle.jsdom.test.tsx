@@ -35,18 +35,19 @@ describe("Karte aus dem Verlauf: Bestaetigung nur als Anzeige", () => {
     ["felder", FELDER, { werte: { t: "Spiegelung" } }],
     ["Punkteliste", LISTE, { text: "Beta\nGamma", nennungen: ["Beta", "Gamma"] }],
   ];
-  it.each(faelle)("%s unfertig: weder Haken noch Knopf, aber ein Hinweis; live ist beides da", (_n, frage, antwort) => {
+  it.each(faelle)("%s unfertig: weder Haken noch Knopf, aber ein Hinweis; live ist beides da", async (_n, frage, antwort) => {
     render(<Karteikarte frage={frage} nummer={1} herkunft="verlauf" antwortAusVerlauf={antwort} />);
-    expect(screen.getByRole("region", { name: "Bewertung" })).toBeTruthy();
+    /* `felder` laedt seine Eingabe bei Bedarf (`fauleingabe.ts`). */
+    expect(await screen.findByRole("region", { name: "Bewertung" }, { timeout: 15000 })).toBeTruthy();
     expect(haken()).toHaveLength(0);
     expect(abschluss()).toBeNull();
     expect(screen.queryByRole("button", { name: "Vorschläge übernehmen" })).toBeNull();
     expect(screen.getByText("Die Bewertung wurde nicht abgeschlossen.")).toBeTruthy();
     expect(screen.getAllByText(/– nicht bestätigt$/).length).toBeGreaterThan(0);
   });
-  it("fertig bestaetigt: Ergebnis ohne den Hinweis", () => {
+  it("fertig bestaetigt: Ergebnis ohne den Hinweis", async () => {
     render(<Karteikarte frage={FELDER} nummer={1} herkunft="verlauf" antwortAusVerlauf={{ werte: { t: "Spiegelung" }, bestaetigt: { t: true }, fertig: true }} />);
-    expect(screen.getByText("2 von 2 Punkten")).toBeTruthy();
+    expect(await screen.findByText("2 von 2 Punkten", {}, { timeout: 15000 })).toBeTruthy();
     expect(screen.queryByText("Die Bewertung wurde nicht abgeschlossen.")).toBeNull();
   });
   it("leere Punkteliste-Antwort: auch der Abschluss ohne Haken fehlt in der Anzeige", () => {

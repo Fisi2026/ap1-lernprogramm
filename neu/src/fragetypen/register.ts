@@ -17,13 +17,7 @@ import { Trace, Kreuztabelle } from "./Tabellen";
 import { Beschriftung, Baukasten } from "./Bausteine";
 import { Matrix } from "./Matrix";
 import { Rechenassistent, Kalkulation } from "./Rechnen";
-import { Felder } from "./Felder";
-import { Rechenweg } from "./Rechenweg";
-import { NetzplanEingabe } from "./NetzplanEingabe";
-import { Code } from "./Code";
-import { Struktogramm } from "./Struktogramm";
-import { GanttEingabe } from "./GanttEingabe";
-import { Diagramm } from "./Diagramm";
+import { faulEingabe } from "./fauleingabe";
 import { BESTAETIGUNG } from "@/kern/typdaten";
 import type { Eingabe } from "./vertrag";
 import type { Fragetyp, SimKarte } from "@/daten/typen";
@@ -52,13 +46,13 @@ const EINGABEN: Register = {
   matrix: Matrix,
   rechenassistent: Rechenassistent,
   kalkulation: Kalkulation,
-  felder: Felder,
-  rechenweg: Rechenweg,
-  netzplan: NetzplanEingabe,
-  code: Code,
-  struktogramm: Struktogramm,
-  gantt: GanttEingabe,
-  diagramm: Diagramm,
+  felder: faulEingabe(() => import("./Felder").then((m) => m.Felder)),
+  rechenweg: faulEingabe(() => import("./Rechenweg").then((m) => m.Rechenweg)),
+  netzplan: faulEingabe(() => import("./NetzplanEingabe").then((m) => m.NetzplanEingabe)),
+  code: faulEingabe(() => import("./Code").then((m) => m.Code)),
+  struktogramm: faulEingabe(() => import("./Struktogramm").then((m) => m.Struktogramm)),
+  gantt: faulEingabe(() => import("./GanttEingabe").then((m) => m.GanttEingabe)),
+  diagramm: faulEingabe(() => import("./Diagramm").then((m) => m.Diagramm)),
 };
 
 /** Typen, deren Zeichnung die ANTWORTFLAECHE ist — die Karte zeigt das SVG dort

@@ -1,0 +1,42 @@
+[
+ {
+  "id": "M04-988", "pruefungsteil": "AP1", "modul": "M04", "thema": "ER-Modell & Datenbanken", "gebiet": "B1", "typ": "code", "schwierigkeit": 2,
+  "sprache": "sql",
+  "vorgabe": "Tabelle Geraet(GeraetNr, Bezeichnung, Raum, Baujahr)",
+  "frage": "Gib Bezeichnung und Baujahr aller Geräte aus Raum 'R12' aus, sortiert nach dem Baujahr (älteste zuerst).",
+  "sql": { "elemente": [
+   { "id": "s1", "klausel": "select", "soll": [["bezeichnung", "baujahr"], ["geraet.bezeichnung", "geraet.baujahr"]], "punkte": 1 },
+   { "id": "s2", "klausel": "from", "soll": [["geraet"]], "punkte": 0.5 },
+   { "id": "s3", "klausel": "where", "soll": [["raum = 'R12'"], ["geraet.raum = 'R12'"]], "punkte": 1 },
+   { "id": "s4", "klausel": "orderBy", "soll": [["baujahr"], ["geraet.baujahr"]], "punkte": 0.5 }
+  ] },
+  "musterloesung": "SELECT Bezeichnung, Baujahr\nFROM Geraet\nWHERE Raum = 'R12'\nORDER BY Baujahr ASC;",
+  "erklaerungKurz": "WHERE wählt die Zeilen aus, ORDER BY sortiert das Ergebnis; ASC ist die Vorgabe."
+ },
+ {
+  "id": "M04-989", "pruefungsteil": "AP1", "modul": "M04", "thema": "ER-Modell & Datenbanken", "gebiet": "B1", "typ": "code", "schwierigkeit": 3,
+  "sprache": "sql",
+  "vorgabe": "Tabelle Ticket(TicketNr, Standort, Status)",
+  "frage": "Zähle je Standort die Tickets mit dem Status 'offen'. Gib den Standort und die Anzahl aus.",
+  "sql": { "elemente": [
+   { "id": "s1", "klausel": "select", "soll": [["standort", "count(*)"], ["standort", "count(ticketnr)"], ["standort", "count(*) as anzahl"], ["standort", "count(ticketnr) as anzahl"]], "punkte": 1 },
+   { "id": "s2", "klausel": "from", "soll": [["ticket"]], "punkte": 0.5 },
+   { "id": "s3", "klausel": "where", "soll": [["status = 'offen'"]], "punkte": 0.5 },
+   { "id": "s4", "klausel": "groupBy", "soll": [["standort"]], "punkte": 1 }
+  ] },
+  "musterloesung": "SELECT Standort, COUNT(*) AS Anzahl\nFROM Ticket\nWHERE Status = 'offen'\nGROUP BY Standort;",
+  "erklaerungKurz": "GROUP BY bildet je Standort eine Gruppe, COUNT zählt deren Zeilen."
+ },
+ {
+  "id": "M04-990", "pruefungsteil": "AP1", "modul": "M04", "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen", "gebiet": "A3", "typ": "code", "schwierigkeit": 2,
+  "sprache": "pseudocode",
+  "vorgabe": "summe = 0\ni = 1\nwhile i < n\n  summe = summe + i\nend while\nprint summe",
+  "frage": "Der Code soll alle Zahlen von 1 bis einschließlich n addieren. Er hat zwei Fehler: Eine Zeile ist falsch, eine fehlt. Korrigiere ihn.",
+  "zeilen": [
+   { "id": "c1", "soll": ["while i <= n", "while i < n + 1"], "punkte": 1 },
+   { "id": "c2", "soll": ["i = i + 1", "i += 1", "i++"], "punkte": 2 }
+  ],
+  "musterloesung": "summe = 0\ni = 1\nwhile i <= n\n  summe = summe + i\n  i = i + 1\nend while\nprint summe",
+  "erklaerungKurz": "Mit < fehlt der letzte Summand; ohne i = i + 1 endet die Schleife nie."
+ }
+]

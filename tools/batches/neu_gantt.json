@@ -1,0 +1,51 @@
+[
+ {
+  "id": "M01-986", "pruefungsteil": "AP1", "modul": "M01", "thema": "Netzplan & Puffer", "gebiet": "A5", "typ": "gantt", "schwierigkeit": 1,
+  "frage": "Eine Abteilung bekommt neue Notebooks. Trage für jeden offenen Vorgang den frühesten Start- und Endtag in den Balkenplan ein. Tag 1 ist der erste Projekttag, ein Nachfolger beginnt am Tag nach dem Ende seiner Vorgänger.",
+  "zeitachse": { "von": 1, "bis": 12, "einheit": "Tag" },
+  "vorgaenge": [
+   { "id": "A", "name": "Bedarf klären", "dauer": 2, "vorgaenger": [] },
+   { "id": "B", "name": "Geräte bestellen", "dauer": 4, "vorgaenger": ["A"] },
+   { "id": "C", "name": "Image erstellen", "dauer": 3, "vorgaenger": ["A"] },
+   { "id": "D", "name": "Geräte einrichten", "dauer": 2, "vorgaenger": ["B", "C"] },
+   { "id": "E", "name": "Übergabe", "dauer": 1, "vorgaenger": ["D"] }
+  ],
+  "gegeben": ["A"],
+  "abfrage": { "balken": true },
+  "gewichte": { "balken": 1 },
+  "erklaerungKurz": "Ende = Start + Dauer − 1, der Nachfolger startet am Tag nach dem spätesten Ende seiner Vorgänger. D wartet auf B (Ende Tag 6), nicht auf C (Ende Tag 5)."
+ },
+ {
+  "id": "M01-985", "pruefungsteil": "AP1", "modul": "M01", "thema": "Netzplan & Puffer", "gebiet": "A5", "typ": "gantt", "schwierigkeit": 2,
+  "frage": "Ein Serverraum wird neu eingerichtet. Nach der Planung können Stromversorgung und Verkabelung gleichzeitig beginnen. Die Server werden erst eingebaut, wenn beides fertig ist; danach folgt der Funktionstest. Kreuze zu jedem Vorgang die direkten Vorgänger an und trage Start- und Endtag ein (Tag 1 = Projektbeginn).",
+  "zeitachse": { "von": 1, "bis": 12, "einheit": "Tag" },
+  "vorgaenge": [
+   { "id": "A", "name": "Planung", "dauer": 3, "vorgaenger": [] },
+   { "id": "B", "name": "Stromversorgung", "dauer": 2, "vorgaenger": ["A"] },
+   { "id": "C", "name": "Verkabelung", "dauer": 4, "vorgaenger": ["A"] },
+   { "id": "D", "name": "Server einbauen", "dauer": 2, "vorgaenger": ["B", "C"] },
+   { "id": "E", "name": "Funktionstest", "dauer": 1, "vorgaenger": ["D"] }
+  ],
+  "abfrage": { "balken": true, "abhaengigkeiten": true },
+  "gewichte": { "balken": 1, "abhaengigkeit": 0.5 },
+  "erklaerungKurz": "Direkte Vorgänger: B und C folgen auf A, D auf B und C, E auf D. Die Server können erst an Tag 8 eingebaut werden, weil die Verkabelung bis Tag 7 dauert."
+ },
+ {
+  "id": "M01-984", "pruefungsteil": "AP1", "modul": "M01", "thema": "Netzplan & Puffer", "gebiet": "A5", "typ": "gantt", "schwierigkeit": 3,
+  "frage": "Für eine kleine Verwaltungssoftware sind Anforderungen und Oberflächenentwurf schon eingezeichnet. Ergänze den Balkenplan um die übrigen Vorgänge (Start- und Endtag, Tag 1 = Projektbeginn, ein Nachfolger beginnt am Tag nach seinen Vorgängern).",
+  "zeitachse": { "von": 1, "bis": 20, "einheit": "Tag" },
+  "vorgaenge": [
+   { "id": "A", "name": "Anforderungen", "dauer": 3, "vorgaenger": [] },
+   { "id": "B", "name": "Oberfläche entwerfen", "dauer": 4, "vorgaenger": ["A"] },
+   { "id": "C", "name": "Datenbank anlegen", "dauer": 2, "vorgaenger": ["A"] },
+   { "id": "D", "name": "Programmieren", "dauer": 6, "vorgaenger": ["B", "C"] },
+   { "id": "E", "name": "Handbuch schreiben", "dauer": 3, "vorgaenger": ["B"] },
+   { "id": "F", "name": "Testen", "dauer": 2, "vorgaenger": ["D"] },
+   { "id": "G", "name": "Schulung", "dauer": 2, "vorgaenger": ["E", "F"] }
+  ],
+  "gegeben": ["A", "B"],
+  "abfrage": { "balken": true },
+  "gewichte": { "balken": 1 },
+  "erklaerungKurz": "C: Tag 4 bis 5, D: 8 bis 13, E: 8 bis 10, F: 14 bis 15, G: 16 bis 17. G wartet auf den späteren der beiden Vorgänger (F)."
+ }
+]

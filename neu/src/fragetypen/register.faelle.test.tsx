@@ -15,13 +15,6 @@ import { Trace, Kreuztabelle } from "./Tabellen";
 import { Beschriftung, Baukasten } from "./Bausteine";
 import { Matrix } from "./Matrix";
 import { Rechenassistent, Kalkulation } from "./Rechnen";
-import { Felder } from "./Felder";
-import { Rechenweg } from "./Rechenweg";
-import { NetzplanEingabe } from "./NetzplanEingabe";
-import { Code } from "./Code";
-import { Struktogramm } from "./Struktogramm";
-import { GanttEingabe } from "./GanttEingabe";
-import { Diagramm } from "./Diagramm";
 
 describe("eingabeFuer", () => {
   const ERWARTET = {
@@ -30,7 +23,6 @@ describe("eingabeFuer", () => {
     szenario2: Szenario2, lueckentext: Lueckentext, konsole: Konsole, trace: Trace, kreuztabelle: Kreuztabelle,
     beschriftung: Beschriftung, baukasten: Baukasten, matrix: Matrix, rechenassistent: Rechenassistent,
     kalkulation: Kalkulation,
-    felder: Felder, rechenweg: Rechenweg, netzplan: NetzplanEingabe, code: Code, struktogramm: Struktogramm, gantt: GanttEingabe, diagramm: Diagramm,
   };
 
   for (const [typ, komponente] of Object.entries(ERWARTET)) {

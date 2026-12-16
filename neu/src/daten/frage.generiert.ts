@@ -479,10 +479,207 @@ projektdauer?: number
 })
 } | {
 typ: "code"
+sprache: ("sql" | "pseudocode")
+vorgabe?: string
+sql?: {
+/**
+ * @minItems 1
+ */
+elemente: {
+id: string
+punkte: number
+klausel: string
+/**
+ * @minItems 1
+ */
+soll: string[][]
+}[]
+}
+/**
+ * @minItems 1
+ */
+zeilen?: {
+id: string
+punkte: number
+/**
+ * @minItems 1
+ */
+soll: string[]
+}[]
+musterloesung: string
 } | {
 typ: "struktogramm"
+/**
+ * @minItems 1
+ */
+bausteine: string[]
+vorgabe?: StruktFolge
+soll: StruktFolge
+alternativ?: StruktFolge[]
 } | {
 typ: "gantt"
+zeitachse: {
+von: number
+bis: number
+einheit: string
+}
+/**
+ * @minItems 1
+ */
+vorgaenge: {
+id: string
+name?: string
+dauer: number
+vorgaenger: string[]
+}[]
+gegeben?: string[]
+abfrage: {
+balken: boolean
+abhaengigkeiten?: boolean
+}
+gewichte: {
+balken?: number
+abhaengigkeit?: number
+}
 } | {
 typ: "diagramm"
+palette: "er"
+vorgabe?: {
+/**
+ * @minItems 0
+ */
+knoten: {
+id: string
+art: "entitaet"
+name: string
+/**
+ * @minItems 0
+ */
+attribute?: {
+name: string
+schluessel?: boolean
+}[]
+}[]
+/**
+ * @minItems 0
+ */
+kanten: {
+von: string
+nach: string
+art: "beziehung"
+name?: string
+/**
+ * @minItems 2
+ * @maxItems 2
+ */
+kard?: string[]
+}[]
+}
+soll: {
+/**
+ * @minItems 0
+ */
+knoten: {
+id: string
+art: "entitaet"
+/**
+ * @minItems 1
+ */
+name: string[]
+punkte?: number
+/**
+ * @minItems 0
+ */
+attribute?: {
+/**
+ * @minItems 1
+ */
+name: string[]
+schluessel?: boolean
+punkte?: number
+}[]
+}[]
+/**
+ * @minItems 0
+ */
+kanten: {
+id: string
+art: "beziehung"
+von: string
+nach: string
+/**
+ * @minItems 1
+ */
+name?: string[]
+/**
+ * @minItems 2
+ * @maxItems 2
+ */
+kard?: string[]
+punkte?: number
+kardPunkte?: number
+}[]
+}
+/**
+ * @minItems 1
+ */
+sammel?: {
+id: string
+punkte: number
+/**
+ * @minItems 1
+ */
+elemente: string[]
+}[]
 }))
+export type StruktBlock = ({
+art: "anweisung"
+text: string
+id?: string
+punkte?: number
+} | {
+art: "wenn"
+bed: string
+ja: StruktBlock[]
+nein: StruktBlock[]
+id?: string
+punkte?: number
+} | {
+art: "solange"
+bed: string
+rumpf: StruktBlock[]
+id?: string
+punkte?: number
+} | {
+art: "wiederhole"
+bed: string
+rumpf: StruktBlock[]
+id?: string
+punkte?: number
+} | {
+art: "zaehle"
+bed: string
+rumpf: StruktBlock[]
+id?: string
+punkte?: number
+} | {
+art: "auswahl"
+bed: string
+/**
+ * @minItems 1
+ */
+faelle: StruktFall[]
+id?: string
+punkte?: number
+})
+
+export interface StruktFolge {
+art: "folge"
+kinder: StruktBlock[]
+}
+export interface StruktFall {
+fall: string
+kinder: StruktBlock[]
+id?: string
+punkte?: number
+}

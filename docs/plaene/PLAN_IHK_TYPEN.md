@@ -70,6 +70,7 @@ Jede neue Frage zerlegt ihre Lösung in **Elemente** mit eindeutiger `id` (inner
 - `fertig` = der Lerner hat die Bestätigung der **unsicheren** Elemente abgeschlossen. Hat die Antwort kein unsicheres Element, braucht sie kein `fertig`: der Kern bucht sofort beim Prüfen (2.7). Keine Eingabe setzt `fertig` selbst.
 - Sichere Elemente kann der Lerner nicht umstellen (F3).
 - **Leer:** Ein Element ohne Eingabe ist **sicher ✗** (nichts zu bestätigen, keine Punkte für ein leeres Feld). Ist alles leer, meldet die Eingabe `undefined` statt `{ werte: {} }` – `hatGeantwortet` (`fragetypen/vertrag.ts`) hielte sonst jedes Objekt mit Schlüssel für eine Antwort.
+- **Fragliche Treffer bestätigt der Lerner (Nutzer-Entscheid 16.12.2026 „Selbst bestätigen“):** ein Diagramm-Name, der nur über einen Tippfehler passt, und im Struktogramm alle Treffer, sobald Blöcke zu viel oder falsch eingeordnet sind, sind unsicher (Vorschlag ✓ mit Grund). `code` hält es ebenso (4.5).
 - Bestätigt wird immer ein **Soll-Element**. Lerner-Elemente ohne Zuordnung sind nur Hinweis (kein eigenes Element, keine Punkte); der Lerner dreht dafür das passende offene Soll-Element.
 
 ### 2.3 Schnittstelle der neuen Typen (G0; Fund 1 und 4 der zweiten Gegenprüfung)
@@ -259,9 +260,10 @@ In der #ihk-Datei steht dieselbe Frage unter `teil.eingabe` (`eingabe.id` = Teil
   "zeilen": [ { "id": "c1", "soll": ["while i < n"], "punkte": 2 } ], "musterloesung": "…" }
 ```
 - SQL: eigene Klauselzerlegung (kein Paket, kein WebAssembly – `v2/_headers:8` erlaubt nur `script-src 'self'`, TYPEN_OPTIONEN Abschnitt 4).
-  Je Klausel Liste der Teile, Groß/Klein, Leerraum und Reihenfolge innerhalb einer Klausel egal. Normalform-Treffer sicher, Nichttreffer unsicher (gleichwertige andere Abfrage).
+  Je Klausel Liste der Teile, Groß/Klein und Leerraum egal; die Reihenfolge zählt bei `ORDER BY`, `VALUES`, `INSERT` und Joins, sonst nicht. Text in Anführungszeichen zählt mit Groß/Klein (`'r12'` ist nicht sicher `'R12'`).
+  Ein Treffer ist nur sicher, wenn die Abfrage sonst passt (keine Klausel zu viel); alles andere ist unsicher mit Grund. Jede Klausel der Musterlösung braucht deshalb ein eigenes Element (`pruefe`).
 - Code korrigieren/ergänzen: die `vorgabe` steht **vorbelegt und änderbar** im Feld; zeilenweise normalisiert (Leerraum, Groß/Klein bei Schlüsselwörtern), je Soll-Zeile ein Element;
-  Treffer sicher, Nichttreffer unsicher. Wo das Papier **nummerierte Lücken** vorgibt, nimmt die Aufgabe `felder` (4.2), nicht `code`.
+  gezählt werden nur Zeilen über die Vorgabe hinaus, ihre Stelle ist egal. Treffer sicher, solange die richtigen Zeilen der Vorgabe noch da sind und nichts Fremdes dazukam; sonst unsicher. Wo das Papier **nummerierte Lücken** vorgibt, nimmt die Aufgabe `felder` (4.2), nicht `code`.
 - Eingabe: Festbreite, mehrzeilig, Tab rückt ein; Esc verlässt das Feld (2.4, WCAG 2.1.2). Wiederverwendung: Normalisierung aus `normBefehl` (`bewertung.ts:344`) nur als Muster, nicht als Import (Gleichheitstest).
 
 ### 4.6 Struktogramm `struktogramm` – ST 2/16
@@ -277,7 +279,8 @@ In der #ihk-Datei steht dieselbe Frage unter `teil.eingabe` (`eingabe.id` = Teil
 ```
 - Blockarten: `anweisung`, `wenn` (ja/nein), `solange`, `wiederhole` (fußgesteuert), `zaehle`, `auswahl` (Fälle).
 - Bewertung: Baumvergleich je Soll-Block: richtige Art + richtiger Platz (Elternblock und Reihenfolge unter Geschwistern) + Text.
-  Text aus `bausteine` gewählt → sicher; frei getippt → unsicher. `alternativ`: weitere gültige Bäume (unabhängige Anweisungen vertauscht).
+  Text aus `bausteine` gewählt → sicher; frei getippt → unsicher. Bleiben Blöcke des Lerners ohne Platz, werden alle Treffer unsicher (2.2; sonst brächte „alle Bausteine einsetzen“ volle Punkte, gemessen an drei Beispielfragen).
+  Vorgegebene Blöcke tragen weder `id` noch `punkte` (`pruefe` lehnt ab; `b1` im Beispiel oben ist überholt). `alternativ`: weitere gültige Bäume (unabhängige Anweisungen vertauscht).
 - Bedienung: Elementliste mit „einfügen in / verschieben / einrücken“ per Tastatur; die Grafik ist Anzeige. Ziehen nur zusätzlich (`Reihenfolge.tsx:121` als Muster).
 - Ein Baum, kein Graph: das Struktogramm kommt **nicht** in den Diagramm-Editor (4.8).
 
@@ -296,6 +299,7 @@ In der #ihk-Datei steht dieselbe Frage unter `teil.eingabe` (`eingabe.id` = Teil
   Elemente: je Balken **ein** Element, Start und Ende müssen beide stimmen (2023HE-4ba: „Je richtigem Vorgang 1 Punkt“); je Abhängigkeit ein Paar. Alle sicher.
   `gegeben`: vorgezeichnete Balken, nicht abgefragt. Nennt die IHK keine Punkte für Abhängigkeiten, bleibt `abhaengigkeiten` aus (2023HE-4ba: sechs Balken = 6 P.).
 - **Folgefehler:** Start von X zählt auch, wenn er = Ende des **vom Lerner eingetragenen** Vorgängers + 1 ist (bei mehreren: Maximum; ohne Abfrage der Abhängigkeiten die Vorgänger aus `vorgaenge` mit den **Lerner-Enden**); dazu muss Ende = Start + Dauer − 1 zum Lerner-Start passen. Beides zusammen gibt den Balken-Punkt.
+- **Gebaut (T7, 16.12.2026):** überzählig angekreuzte Vorgänger heben in ihrer Zeile je ein richtiges Paar auf (sonst brächte „alles ankreuzen“ volle Punkte). Sind Abhängigkeiten abgefragt, gilt der Folgefehler für die angekreuzten Vorgänger. `gegeben` nimmt nur den Balken aus der Abfrage.
 - Abgrenzung: `kern/gantt.ts` (Training, Bereich `gantt`) und `schirme/Gantt.tsx` bleiben unberührt; die Pool-Komponente heißt `fragetypen/GanttEingabe.tsx` (Name angenommen, Kollision mit dem Schirm vermeiden).
 
 ### 4.8 Diagramm `diagramm` – ER 4/25, UA 1/9, UU 2/11, UK 1/8 (Entscheid 15)
@@ -317,8 +321,10 @@ In der #ihk-Datei steht dieselbe Frage unter `teil.eingabe` (`eingabe.id` = Teil
 - **Zeichnung:** SVG wird **automatisch angeordnet** und ist nur Anzeige; es gibt keine Lage `x/y` in der Antwort (die Lage wurde auch in U6 nie bewertet).
 - Antwort: `werte = { knoten: [{ id, art, name, attribute?, methoden?, bahn?, inGrenze? }], kanten: [{ von, nach, art, name?, kard?, bedingung? }] }`
   (`inGrenze` ersetzt die Lage im Systemrahmen beim Use-Case; ob sie Punkte trägt, ist angenommen – sie bleibt jedenfalls angebbar).
-- Bewertung: Knoten-Zuordnung über Art + **freien Namen** (**Gleichheit** nach `normFreitext`, dazu Synonyme und ein Tippfehler; **nicht** `gradeTeilpunkte`, das trifft auch Teilwörter – „Kundengruppe“ gälte sicher als „Kunde“), dann Kanten über die zugeordneten Endpunkte + Art; Kardinalität als eigenes Element.
+- Bewertung: Knoten-Zuordnung über Art + **freien Namen** (**Gleichheit** nach `normFreitext`, dazu Synonyme; ein Tippfehler nur als Vorschlag, zu bestätigen – samt Attributen und Kanten an diesem Knoten („Ausleiher“ ist nicht sicher „Ausleihe“, 2.2); **nicht** `gradeTeilpunkte`, das trifft auch Teilwörter – „Kundengruppe“ gälte sicher als „Kunde“), dann Kanten über die zugeordneten Endpunkte + Art; Kardinalität als eigenes Element.
   Nur **eindeutige Treffer** sind sicher (✓). **Alles andere ist unsicher** und geht in die Bestätigung – jedes **ungetroffene Soll-Element**, sobald irgendein Lerner-Element **beliebiger Art** noch nicht zugeordnet ist (sonst ist es leer = sicher ✗, 2.2); nicht zuordenbare Lerner-Elemente stehen als Hinweis daneben (z. B. n:m als Zwischenentität modelliert); der Lerner kann ein gleichwertiges Modell also bestätigen wie in U6 (Entscheid 2: gleichwertige Modelle, andere Namen). Keine Namens-Bausteine (Entscheid 15).
+- **Gebaut (T8a, 16.12.2026):** Namen werden ohne Leer- und Sonderzeichen verglichen. Falsche Kardinalität und abweichender Beziehungsname sind unsicher mit Grund; `0..n` und `(0,n)` gelten nicht als gleich (zählen an verschiedenen Enden). Unter der letzten Zeile steht immer eine leere (kein Knopf „Hinzufügen“).
+  **Nicht ausdrückbar:** Attribute an einer Beziehung, Ergänzungen an vorgegebenen Elementen, Beziehungen mit drei Entitäten – vor Paket N prüfen, ob die Aufgaben das brauchen.
 - Ratsche: Palette als Daten-Tabelle (Art → Form, erlaubte Kanten, Zusatzfelder der Zeile), keine `switch`-Kaskade.
 - Papiertreue gegenüber U6: alles, was auf Papier bewertet wird (Elemente, Namen, Beziehungen, Kardinalitäten, Attribute), ist in Zeilen angebbar; weggefallen ist nur das freie Platzieren, das nie Punkte trug.
 
