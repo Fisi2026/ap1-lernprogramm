@@ -9,9 +9,17 @@
     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon-180.png" />
     <link rel="icon" type="image/png" href="%BASE_URL%icon-192.png" />
     <title>AP1-Trainer — Fachinformatiker Systemintegration</title>
+    <style>
+      /* Festes Startbild: wird gezeichnet, bevor das JavaScript läuft; React ersetzt den Inhalt von #root beim ersten Rendern. */
+      html { background: #15171C; color-scheme: dark; }
+      body { margin: 0; }
+      #root > .start { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; font: 1rem/1.4 system-ui, sans-serif; color: #E6E8EC; }
+      #root > .start b { font-size: 1.5rem; }
+      #root > .start span { color: #A8ADB7; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="start" role="status"><b>AP1-Trainer</b><span>wird geladen …</span></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

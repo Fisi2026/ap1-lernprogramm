@@ -25,4 +25,7 @@ for (const d of DATEIEN) {
     L[n] = w;
   }
 }
+/* Startpaket B (16.12.2026): das Register ist leer, bis jemand die Bewerter eintraegt (in der App `ladePool()`).
+   Hier dasselbe, ohne `NEUTYP_REGISTER` in `L` aufzunehmen. */
+L.setzeNeutypen(require(path.join(KERN, "neutypen/alle.ts")).NEUTYP_REGISTER);
 module.exports = L;
