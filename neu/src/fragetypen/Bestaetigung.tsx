@@ -13,7 +13,7 @@ export interface ElementText { name: string; loesung: string }
 
 const punkteText = (n: number): string => String(Math.round(n * 100) / 100).replace(".", ",");
 
-export function Bestaetigung({ urteile, texte, maximum, antwort, aufAntwort, aufgegeben = false }: {
+export function Bestaetigung({ urteile, texte, maximum, antwort, aufAntwort, aufgegeben = false, nurAnzeige = false, hoechstens }: {
   urteile: readonly ElementUrteil[];
   /** Name und Musterloesung je Element-`id`. */
   texte: ReadonlyMap<string, ElementText>;
@@ -21,9 +21,14 @@ export function Bestaetigung({ urteile, texte, maximum, antwort, aufAntwort, auf
   antwort: NeuAntwort;
   aufAntwort: (a: NeuAntwort) => void;
   aufgegeben?: boolean;
+  /** Keine Haken und kein Knopf (Karte aus dem Verlauf): dort bucht nichts mehr. */
+  nurAnzeige?: boolean;
+  /** Punkteliste: so viele Elemente zaehlen hoechstens. */
+  hoechstens?: number;
 }) {
   const { bestaetigt, fertig } = antwort;
-  const offen = !aufgegeben && !fertig && brauchtBestaetigung(urteile);
+  const unfertig = !aufgegeben && !fertig && brauchtBestaetigung(urteile);
+  const offen = unfertig && !nurAnzeige;
   const setze = (neu: Record<string, boolean>) => aufAntwort({ ...antwort, bestaetigt: { ...bestaetigt, ...neu } });
   /* Was der Lerner schon selbst entschieden hat, bleibt. */
   const vorschlaege = () => setze(Object.fromEntries(urteile.flatMap((u) => (u.sicher || Object.hasOwn(bestaetigt, u.id) ? [] : [[u.id, u.vorschlag]]))));
@@ -32,16 +37,17 @@ export function Bestaetigung({ urteile, texte, maximum, antwort, aufAntwort, auf
     <section aria-label="Bewertung" className="flex flex-col gap-3 rounded-md border border-input px-4 py-3 text-[0.8125rem]">
       <output className="block font-medium">
         {aufgegeben ? "Aufgegeben – zählt als nicht gelöst."
-                    : `${punkteText(erreicht(urteile, bestaetigt, maximum))} von ${punkteText(maximum)} Punkten`}
+                    : `${punkteText(erreicht(urteile, bestaetigt, maximum, hoechstens))} von ${punkteText(maximum)} Punkten`}
       </output>
       {offen && (
         <p className="text-muted-foreground">
           Vergleiche deine Textantworten mit der Lösung und hake an, was stimmt. Nicht Angehaktes zählt nicht.
         </p>
       )}
+      {unfertig && nurAnzeige && <p className="text-muted-foreground">Die Bewertung wurde nicht abgeschlossen.</p>}
       <ul className="flex flex-col gap-2">
         {urteile.map((u) => (
-          <Element key={u.id} u={u} text={texte.get(u.id)} an={zaehlt(u, bestaetigt)} offen={offen} aufgegeben={aufgegeben}
+          <Element key={u.id} u={u} text={texte.get(u.id)} an={zaehlt(u, bestaetigt)} offen={offen} aufgegeben={aufgegeben} unfertig={unfertig}
                    aufHaken={(an) => setze({ [u.id]: an })} />
         ))}
       </ul>
@@ -58,17 +64,20 @@ export function Bestaetigung({ urteile, texte, maximum, antwort, aufAntwort, auf
   );
 }
 
-function Element({ u, text, an, offen, aufgegeben, aufHaken }: {
+function Element({ u, text, an, offen, aufgegeben, unfertig, aufHaken }: {
   u: ElementUrteil;
   text: ElementText | undefined;
   an: boolean;
   offen: boolean;
   aufgegeben: boolean;
+  /** Die Bestaetigung fehlt noch: ein unsicheres Element ist dann weder richtig noch falsch. */
+  unfertig: boolean;
   aufHaken: (an: boolean) => void;
 }) {
   const id = useId();
   const name = text?.name ?? u.id;
   const punkte = `(${punkteText(u.punkte)} P.)`;
+  const ergebnis = an ? "richtig" : unfertig && !u.sicher ? "nicht bestätigt" : "nicht richtig";
   return (
     <li className="flex flex-col gap-0.5">
       {offen && !u.sicher ? (
@@ -79,7 +88,7 @@ function Element({ u, text, an, offen, aufgegeben, aufHaken }: {
           </Label>
         </div>
       ) : (
-        <span>{aufgegeben ? `${name} ${punkte}` : `${an ? "✓" : "✗"} ${name} ${punkte} – ${an ? "richtig" : "nicht richtig"}`}</span>
+        <span>{aufgegeben ? `${name} ${punkte}` : `${an ? "✓" : "✗"} ${name} ${punkte} – ${ergebnis}`}</span>
       )}
       {u.grund && <span className="text-muted-foreground">{u.grund}</span>}
       {text && <span className="text-muted-foreground">{`Lösung: ${text.loesung}`}</span>}

@@ -8,16 +8,18 @@ export function zaehlt(u: ElementUrteil, bestaetigt: Bestaetigt): boolean {
   return u.sicher ? u.vorschlag : Object.hasOwn(bestaetigt, u.id) && bestaetigt[u.id] === true;
 }
 
-/** Erreichte Punkte, hoechstens `maximum` (bei freier Wahl koennen mehr Elemente treffen, als zaehlen). */
-export function erreicht(urteile: readonly ElementUrteil[], bestaetigt: Bestaetigt, maximum: number): number {
-  const summe = urteile.reduce((n, u) => n + (zaehlt(u, bestaetigt) ? u.punkte : 0), 0);
-  return Math.min(maximum, summe);
+/** Erreichte Punkte, hoechstens `maximum` (bei freier Wahl koennen mehr Elemente treffen, als zaehlen).
+    `hoechstens` (Punkteliste „nennen Sie n“): nur die n punktstaerksten gezaehlten Elemente – je Nennung ein Kernpunkt. */
+export function erreicht(urteile: readonly ElementUrteil[], bestaetigt: Bestaetigt, maximum: number, hoechstens = urteile.length): number {
+  const punkte = urteile.filter((u) => zaehlt(u, bestaetigt)).map((u) => u.punkte).sort((a, b) => b - a);
+  return Math.min(maximum, punkte.slice(0, hoechstens).reduce((n, p) => n + p, 0));
 }
 
 /** 0..1. Leere Liste oder `maximum` 0 → 0; Bruchteile (6 × ⅓) duerfen eine volle Antwort nicht unter 1 druecken. */
-export function anteil(urteile: readonly ElementUrteil[], bestaetigt: Bestaetigt, maximum: number): number {
+export function anteil(urteile: readonly ElementUrteil[], bestaetigt: Bestaetigt, maximum: number, hoechstens = urteile.length): number {
   if (urteile.length === 0 || !(maximum > 0)) return 0;
-  const a = erreicht(urteile, bestaetigt, maximum) / maximum;
+  const a = erreicht(urteile, bestaetigt, maximum, hoechstens) / maximum;
+  if (Math.abs(a - 0.5) < 1e-9) return 0.5;   // genau die Haelfte (6 × ⅙ von 2) kommt nicht ins Fehler-Deck (F2)
   return a >= 1 - 1e-9 ? 1 : a;
 }
 

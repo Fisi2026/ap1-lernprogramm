@@ -1,0 +1,126 @@
+/* T1 (PLAN_IHK_TYPEN 4.1, 2.7, Abschnitt 14 Nr. 9): Bewerter der Punkteliste. */
+import { describe, expect, it } from "vitest";
+import { PUNKTELISTE, pruefePunkteliste } from "./punkteliste.ts";
+import { anteil, brauchtBestaetigung } from "./vorschlag.ts";
+
+const LISTE = {
+  nennungen: 2,
+  punkte: [
+    { id: "p1", text: "Daten bleiben beim Plattenausfall erhalten", punkte: 2, begriffe: [["Ausfall", "ausfällt", "Plattenausfall"]] },
+    { id: "p2", text: "Lesezugriffe werden schneller", punkte: 1, begriffe: [["schneller", "Geschwindigkeit"]] },
+    { id: "p3", text: "Kapazität halbiert sich", punkte: 1, begriffe: [["Kapazität", "Speicherplatz"]] },
+  ],
+};
+const MUSTER = "Bei RAID 1 bleiben die Daten bei einem Plattenausfall erhalten; Lesen wird schneller.";
+const bewerte = (e: unknown, l: unknown = LISTE) => PUNKTELISTE.bewerte(l, e, MUSTER);
+const vorschlaege = (e: unknown, l: unknown = LISTE) => bewerte(e, l).map((u) => u.vorschlag);
+const befunde = (l: unknown): string[] => {
+  const aus: string[] = [];
+  pruefePunkteliste(l, (feld, ok) => { if (!ok) aus.push(feld); });
+  return aus;
+};
+const alsTabelle = (e: unknown) => Object.fromEntries(bewerte(e).map((u) => [u.id, u.vorschlag]));
+
+describe("Punkteliste – Bewerter", () => {
+  it("Musterantwort erreicht das Maximum (n punktstaerkste), die Liste bleibt unveraendert", () => {
+    const vorher = JSON.stringify(LISTE);
+    expect(befunde(LISTE)).toEqual([]);
+    expect(PUNKTELISTE.maximum(LISTE)).toBe(3);
+    const l = PUNKTELISTE.loesung(LISTE);
+    expect(l).toEqual(["Daten bleiben beim Plattenausfall erhalten", "Lesezugriffe werden schneller"]);
+    expect(anteil(bewerte(l), alsTabelle(l), PUNKTELISTE.maximum(LISTE))).toBe(1);
+    expect(JSON.stringify(LISTE)).toBe(vorher);
+  });
+  it("richtig, aber gleichwertig anders: zwei andere Kernpunkte, Anteil nach Punkten", () => {
+    const e = ["Speicherplatz geht zur Hälfte verloren", "fällt eine Platte aus, läuft es weiter (Ausfall)"];
+    expect(vorschlaege(e)).toEqual([true, false, true]);
+    expect(anteil(bewerte(e), alsTabelle(e), 3)).toBe(1);
+  });
+  it("falsch: nichts erkannt, alle unsicher (der Lerner darf drehen)", () => {
+    const u = bewerte(["Es ist bunt", "Es ist billig"]);
+    expect(u.map((x) => [x.vorschlag, x.sicher])).toEqual([[false, false], [false, false], [false, false]]);
+    expect(brauchtBestaetigung(u)).toBe(true);
+  });
+  it("leer (Nr. 9): alles sicher ✗, Anteil 0, nichts zu bestaetigen", () => {
+    for (const e of [undefined, null, "", "  \n ", [], ["", " "], [5, {}], {}]) {
+      const u = bewerte(e);
+      expect(u.every((x) => x.sicher && !x.vorschlag)).toBe(true);
+      expect(brauchtBestaetigung(u)).toBe(false);
+      expect(anteil(u, {}, 3)).toBe(0);
+    }
+  });
+  it("eine Nennung zaehlt nur fuer einen Kernpunkt; die staerkere Zuordnung gewinnt", () => {
+    /* Nennung 1 trifft p1 und p2, Nennung 2 nur p2: die beste Zuordnung ist 1→p1, 2→p2. */
+    const e = ["Ausfall egal und schneller", "schneller"];
+    const u = bewerte(e);
+    expect(u.map((x) => x.vorschlag)).toEqual([true, true, false]);
+    expect(u.map((x) => x.grund)).toEqual(["erkannt in Nennung 1", "erkannt in Nennung 2", undefined]);
+    /* Nur eine Nennung, die zwei Kernpunkte trifft: nur einer zaehlt, der punktstaerkere. */
+    expect(vorschlaege(["Ausfall egal und schneller", ""])).toEqual([true, false, false]);
+  });
+  it("erweiternder Weg: eine spaetere Nennung macht den Platz fuer einen staerkeren Kernpunkt frei", () => {
+    const liste = { nennungen: 2, punkte: [
+      { id: "a", text: "Alpha", punkte: 2, begriffe: ["Alpha"] },
+      { id: "b", text: "Beta", punkte: 1, begriffe: ["Beta"] },
+    ] };
+    /* Nennung 1 trifft a und b, Nennung 2 nur a: a→2, b→1. */
+    expect(PUNKTELISTE.bewerte(liste, ["Alpha Beta", "Alpha"], "").map((u) => u.grund))
+      .toEqual(["erkannt in Nennung 2", "erkannt in Nennung 1"]);
+  });
+  it("nur die ersten n Nennungen zaehlen", () => {
+    expect(vorschlaege(["nichts", "nichts", "Plattenausfall"])).toEqual([false, false, false]);
+  });
+  it("Text statt Liste: je Zeile eine Nennung", () => {
+    expect(vorschlaege("Plattenausfall\nschneller")).toEqual([true, true, false]);
+  });
+  it("ohne nennungen: der ganze Text gegen jeden Kernpunkt", () => {
+    const frei = { punkte: LISTE.punkte };
+    expect(PUNKTELISTE.maximum(frei)).toBe(4);
+    expect(vorschlaege("Plattenausfall, schneller, Kapazität", frei)).toEqual([true, true, true]);
+    expect(PUNKTELISTE.loesung(frei)).toHaveLength(3);
+    expect(bewerte("schneller", frei).map((u) => u.grund)).toEqual([undefined, undefined, undefined]);
+  });
+  it("Verneinung zaehlt nicht (Regel von gradeTeilpunkte)", () => {
+    expect(vorschlaege(["nicht schneller", ""])).toEqual([false, false, false]);
+  });
+  it("kaputte Daten werfen nicht", () => {
+    for (const l of [undefined, null, 5, {}, { punkte: 3 }, { punkte: [null, { id: "x" }] }, { nennungen: "2", punkte: LISTE.punkte }]) {
+      expect(() => PUNKTELISTE.bewerte(l, ["a"], undefined)).not.toThrow();
+      expect(() => PUNKTELISTE.maximum(l)).not.toThrow();
+    }
+    expect(PUNKTELISTE.bewerte({ punkte: [null, { id: "x" }] }, ["a"], 3)).toEqual([]);
+    expect(PUNKTELISTE.maximum({ nennungen: 0, punkte: LISTE.punkte })).toBe(4);
+  });
+  it("selbst aus dem Anteil (2.7)", () => {
+    expect([1, 0.99, 0.5, 0.49, 0].map(PUNKTELISTE.selbst)).toEqual([true, null, null, false, false]);
+  });
+});
+
+describe("Punkteliste – Pruefer", () => {
+  it("meldet Kernpunkt-Texte, die ihre eigenen Begriffe nicht treffen", () => {
+    expect(befunde({ punkte: [{ id: "a", text: "Etwas anderes", punkte: 1, begriffe: ["Redundanz"] }] }))
+      .toEqual(["punkteliste.text (trifft die eigenen begriffe)"]);
+  });
+  it("Verneinung: Pruefer und Bewerter lesen denselben Muster-Text (pruefer-Fund 2)", () => {
+    const liste = { punkte: [{ id: "a", text: "kein Datenverlust bei Plattenausfall", punkte: 1, begriffe: ["Datenverlust"] }] };
+    expect(befunde(liste)).toEqual([]);
+    expect(PUNKTELISTE.bewerte(liste, PUNKTELISTE.loesung(liste).join("\n"), "Die Platten sind gespiegelt.")[0]?.vorschlag).toBe(true);
+    /* Die Musterloesung nennt den Begriff unverneint: dann ist die Verneinung falsch, in Pruefer und Bewerter. */
+    const m = "Es droht Datenverlust.";
+    const aus: string[] = [];
+    pruefePunkteliste(liste, (f, ok) => { if (!ok) aus.push(f); }, m);
+    expect(aus).toEqual(["punkteliste.text (trifft die eigenen begriffe)"]);
+    expect(PUNKTELISTE.bewerte(liste, PUNKTELISTE.loesung(liste), m)[0]?.vorschlag).toBe(false);
+  });
+  it("punkte: nur die gueltigen Kernpunkte", () => {
+    expect(PUNKTELISTE.punkte({ punkte: [LISTE.punkte[0], { id: "x" }] })).toEqual([{ id: "p1", text: LISTE.punkte[0]?.text }]);
+    expect(PUNKTELISTE.punkte(null)).toEqual([]);
+  });
+  it("meldet die uebrigen Formfehler", () => {
+    expect(befunde({ nennungen: 4, punkte: [{ id: "a", text: "", punkte: 0.3, begriffe: [] }, { id: "a" }] })).toEqual([
+      "punkteliste.id (Text, eindeutig)", "punkteliste.text", "punkteliste.punkte (> 0, Vielfaches von 0,5)",
+      "punkteliste.begriffe (nicht leer)", "punkteliste.nennungen (ganze Zahl ab 1, hoechstens die Zahl der Kernpunkte)",
+    ]);
+    expect(befunde(null)).toEqual(["punkteliste.punkte (nicht leer)"]);
+  });
+});

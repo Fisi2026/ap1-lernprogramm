@@ -1,0 +1,35 @@
+[
+ {
+  "id": "M06-995", "pruefungsteil": "AP1", "modul": "M06", "thema": "RAID-Systeme", "gebiet": "B2", "typ": "freitext", "schwierigkeit": 2,
+  "frage": "Ein Kunde möchte zwei Festplatten als RAID 1 betreiben. Nennen Sie zwei Vorteile dieses Verbunds.",
+  "musterloesung": "Fällt eine Platte aus, bleiben die Daten auf der zweiten erhalten. Lesezugriffe können auf beide Platten verteilt werden und werden dadurch schneller. Der Verbund ist einfach einzurichten.",
+  "punkteliste": { "nennungen": 2, "punkte": [
+   { "id": "p1", "text": "Bei Ausfall einer Platte bleiben die Daten erhalten", "punkte": 2, "begriffe": [["Ausfall", "fällt", "defekt"]] },
+   { "id": "p2", "text": "Lesezugriffe werden schneller", "punkte": 1, "begriffe": [["schneller", "Geschwindigkeit", "Leseleistung"]] },
+   { "id": "p3", "text": "Einfach einzurichten", "punkte": 1, "begriffe": [["einfach", "unkompliziert"]] }
+  ] },
+  "erklaerungKurz": "RAID 1 spiegelt die Daten: ein Plattenausfall kostet keine Daten, gelesen werden kann von beiden Platten."
+ },
+ {
+  "id": "M06-996", "pruefungsteil": "AP1", "modul": "M06", "thema": "Backup & Verfügbarkeit", "gebiet": "A3", "typ": "erklaeren", "schwierigkeit": 2,
+  "frage": "Erläutern Sie, warum eine Datensicherung außer Haus gelagert werden sollte und was dabei zu beachten ist.",
+  "musterloesung": "Brand, Wasser oder Diebstahl im Gebäude zerstören sonst Original und Sicherung zugleich. Die ausgelagerte Sicherung muss verschlüsselt werden, damit Unbefugte sie nicht lesen können.",
+  "punkteliste": { "punkte": [
+   { "id": "p1", "text": "Schutz vor Brand oder Diebstahl im Gebäude", "punkte": 2, "begriffe": [["Brand", "Feuer", "Diebstahl", "Wasser", "Hochwasser"]] },
+   { "id": "p2", "text": "Die ausgelagerte Sicherung verschlüsseln", "punkte": 2, "begriffe": [["verschlüsseln", "Verschlüsselung", "verschlüsselt"]] }
+  ] },
+  "erklaerungKurz": "Eine Sicherung im selben Raum fällt demselben Schaden zum Opfer; außer Haus muss sie vor fremdem Zugriff geschützt sein."
+ },
+ {
+  "id": "M01-996", "pruefungsteil": "AP1", "modul": "M01", "thema": "Projektmerkmale & Meilensteine", "gebiet": "A1", "typ": "freitext", "schwierigkeit": 1,
+  "frage": "Nennen Sie drei Merkmale, an denen man ein Projekt erkennt.",
+  "musterloesung": "Ein Projekt ist zeitlich begrenzt, einmalig, hat ein festgelegtes Ziel und ein begrenztes Budget.",
+  "punkteliste": { "nennungen": 3, "punkte": [
+   { "id": "p1", "text": "zeitlich begrenzt", "punkte": 1, "begriffe": [["zeitlich", "Termin", "Anfang", "Ende", "befristet"]] },
+   { "id": "p2", "text": "einmalig", "punkte": 1, "begriffe": [["einmalig", "Einmaligkeit", "neuartig"]] },
+   { "id": "p3", "text": "festgelegtes Ziel", "punkte": 1, "begriffe": [["Ziel", "Zielvorgabe"]] },
+   { "id": "p4", "text": "begrenzte Mittel", "punkte": 1, "begriffe": [["Budget", "Mittel", "Ressourcen", "Kosten"]] }
+  ] },
+  "erklaerungKurz": "Projekte sind einmalige, befristete Vorhaben mit klarem Ziel und begrenzten Mitteln."
+ }
+]

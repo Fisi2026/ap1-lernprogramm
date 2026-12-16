@@ -26,7 +26,8 @@ import {
   punktZiel,
   type Deck,
 } from "./deckpunkt.ts";
-import { TYP_META, TYP_META_DEFAULT } from "./tabellen/fragetypen.ts";
+import { TYP_META_DEFAULT } from "./tabellen/fragetypen.ts";
+import { BESTAETIGUNG, typDaten } from "./typdaten.ts";
 
 /* ⛔⛔ GEMESSEN AM 14.09.2026, vom Typpruefer gefunden: **der Typraum zur LAUFZEIT ist
    groesser als `FRAGETYPEN`.** logik.js baut Zufallsaufgaben und gibt ihnen
@@ -45,9 +46,10 @@ export interface VerbuchbareFrage {
   wissenspunkt?: { id: string; naehe: "kern" | "rand" } | undefined;
 }
 
-/** E3: Typpunkte einer Frage (`tabellen/fragetypen.ts`, unbekannter Typ wie in logik.js: Vorgabe). */
+/** E3: Typpunkte einer Frage (`tabellen/fragetypen.ts`, unbekannter Typ wie in logik.js: Vorgabe).
+    G1 (16.12.2026, PLAN_IHK_TYPEN 2.5): ueber `typDaten`, sonst bekaemen die neuen Typen die Vorgabe 1 statt ihrer 3. */
 export function typpunkte(typ: string): number {
-  return (TYP_META[typ] ?? TYP_META_DEFAULT).punkte;
+  return (typDaten(typ) ?? TYP_META_DEFAULT).punkte;
 }
 
 /** Aus app_pool.js: UNTERRICHT_MODUL[0]. Die Klausurvorbereitung ist kein
@@ -335,6 +337,7 @@ export function urteilAus(
     if (selbst === undefined) return null;
     return { korrekt: selbst === true, keinFehlerDeck: selbst === null };
   }
+  if (BESTAETIGUNG.has(typ)) return urteilNeu(maschinenUrteil, aufgegeben);
   if (aufgegeben) return { korrekt: false, keinFehlerDeck: false };
   const korrekt =
     maschinenUrteil === true ||
@@ -342,4 +345,30 @@ export function urteilAus(
       maschinenUrteil !== null &&
       (maschinenUrteil as { korrekt?: boolean }).korrekt === true);
   return { korrekt, keinFehlerDeck: false };
+}
+
+/** G1 (16.12.2026, PLAN_IHK_TYPEN 2.7): das Maschinen-Urteil eines neuen Typs (`BESTAETIGUNG`) –
+    der Anteil 0..1 aus `neutypen/vorschlag.ts` und ob der Lerner noch bestaetigen muss. */
+export interface NeuUrteil {
+  anteil: number;
+  /** wahr, solange unsichere Elemente da sind und die Bestaetigung nicht `fertig` ist. */
+  offen: boolean;
+}
+
+function istNeuUrteil(x: unknown): x is NeuUrteil {
+  return istObjekt(x) && typeof x.anteil === "number" && Number.isFinite(x.anteil) && typeof x.offen === "boolean";
+}
+
+/** Buchungsregel 2.7 fuer die neuen Typen.
+    ⛔ Aufgeben = falsch UND Fehler-Deck (F9): es gibt keine Antwort zum Bestaetigen.
+    ⛔ Offen (unsichere Elemente, nicht `fertig`) = noch nichts buchen – sonst landete eine halb bestaetigte Antwort
+       sofort als falsch im Fehler-Deck (der Fehler vor G1: `grade()` ist fuer neue Typen `null`).
+    Richtig nur bei vollem Anteil, sonst ab ½ kein Fehler-Deck (F2, wie die Mitte bei `freitext`).
+    Ein fehlendes oder kaputtes Urteil bucht nicht – ein neuer Typ wird nie still als falsch gebucht. */
+function urteilNeu(urteil: unknown, aufgegeben: boolean): Buchung | null {
+  if (aufgegeben) return { korrekt: false, keinFehlerDeck: false };
+  if (!istNeuUrteil(urteil) || urteil.offen) return null;
+  /* `keinFehlerDeck` nur fuer die Mitte – richtig bucht wie bei `freitext` mit `false` (oben `selbst === null`). */
+  const korrekt = urteil.anteil === 1;
+  return { korrekt, keinFehlerDeck: !korrekt && urteil.anteil >= 0.5 };
 }

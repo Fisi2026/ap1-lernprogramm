@@ -1,5 +1,6 @@
 /* G0 (16.12.2026, PLAN_IHK_TYPEN 4.2): Feldertabelle. Jede Zelle ist fest oder ein Feld einer `art`.
-   `mehrfach`, `adresse` und `zeilenFrei` stehen schon hier; bis Paket T2 lehnt der Kern sie ab. */
+   T2 (16.12.2026): der Kern wertet alle `art` und `zeilenFrei` (kern/neutypen/felder.ts); die Spaltengleichheit bei `zeilenFrei`
+   und hoechstens 12 Soll-Zeilen prueft `FELDER.pruefe`, nicht das Schema. */
 "use strict";
 /** @param {any} h Helfer aus build_schema.js */
 module.exports = (h) => {

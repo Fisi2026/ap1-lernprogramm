@@ -56,7 +56,7 @@ describe("felder", () => {
     expect(befunde(mitZelle({ id: "t", art: "text", punkte: 1, begriffe: ["Redundanz"], muster: "Katze" }))).toHaveLength(1);
     expect(befunde(mitZelle({ ...ok, loesung: [0.02], toleranz: 0 }))).toEqual([]);
     expect(befunde({ ...FRAGE, zeilen: [[{ fest: "x", art: "text", punkte: 2 }, ok]] })).toHaveLength(1);
-    expect(befunde({ ...FRAGE, zeilenFrei: true })).toHaveLength(1);
+    expect(befunde({ ...FRAGE, zeilenFrei: true }).length).toBeGreaterThan(0);
     expect(befunde({ ...FRAGE, spalten: ["eine"] })).toHaveLength(1);
   });
 });

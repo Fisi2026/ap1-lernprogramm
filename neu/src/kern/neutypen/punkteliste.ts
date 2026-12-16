@@ -1,15 +1,119 @@
-/* G0 (16.12.2026, PLAN_IHK_TYPEN 4.1): PUNKTELISTE – Zusatzfeld von `freitext`/`erklaeren`. Bis Paket T1 steht hier nur
-   die Pruefung; Bewerter und Nennungsfelder baut T1 in dieser Datei. */
+/* ============================================================================
+   G0/T1 (16.12.2026, PLAN_IHK_TYPEN 4.1): PUNKTELISTE – Zusatzfeld von `freitext`/`erklaeren`.
+   Kein eigener Typ: `freitext` bleibt ein alter Typ, gebucht wird weiter ueber `selbst` (2.7) – `Freitext.tsx` setzt es
+   beim Abschluss der Bestaetigung aus dem Anteil (`PUNKTELISTE.selbst`).
+   Bewertung: je Nennung hoechstens ein Kernpunkt, je Kernpunkt hoechstens eine Nennung, nur die ersten `nennungen`
+   zaehlen (IHK „nur die ersten n“). Ohne `nennungen` wird der ganze Text gegen jeden Kernpunkt gelesen.
+   Treffer = alle `begriffe` (Regel von `gradeTeilpunkte`, `begriffe.ts`). Jedes Element ist unsicher, sobald eine
+   Nennung nicht leer ist; sonst sicher ✗ (Abschnitt 14 Nr. 9).
+   ============================================================================ */
 import { istObjekt, istText, istZahl } from "../pruefe.ts";
-import { istBegriffe } from "./begriffe.ts";
-import type { Need } from "./vertrag.ts";
+import { istBegriffe, trifftBegriffe, type Begriffe } from "./begriffe.ts";
+import type { ElementUrteil, Need } from "./vertrag.ts";
 
 /** Punkte der IHK: groesser 0 und ein Vielfaches von 0,5. */
 export function istHalbePunkte(x: unknown): boolean {
   return istZahl(x) && x > 0 && Math.abs(x * 2 - Math.round(x * 2)) < 1e-9;
 }
 
-export function pruefePunkteliste(liste: unknown, need: Need): void {
+interface Kernpunkt { id: string; text: string; punkte: number; begriffe: Begriffe }
+
+/** Die gueltigen Kernpunkte; Kaputtes faellt weg (der Bewerter wirft nie). */
+function kernpunkte(liste: unknown): Kernpunkt[] {
+  const roh = istObjekt(liste) && Array.isArray(liste.punkte) ? liste.punkte : [];
+  return roh.flatMap((p: unknown) => (istObjekt(p) && istText(p.id) && istText(p.text) && istZahl(p.punkte) && p.punkte > 0 &&
+    istBegriffe(p.begriffe) ? [{ id: p.id, text: p.text, punkte: p.punkte, begriffe: p.begriffe }] : []));
+}
+/** `nennungen` der Liste, wenn gueltig gesetzt – sonst `undefined` (freier Text). */
+function anzahl(liste: unknown): number | undefined {
+  const n = istObjekt(liste) ? liste.nennungen : undefined;
+  return istZahl(n) && Number.isInteger(n) && n >= 1 ? n : undefined;
+}
+/** Das Muster der Verneinungsregel: Musterloesung UND die Kernpunkt-Texte (sie sind Musternennungen). So rechnen Bewerter
+    und Pruefer gleich – sonst traefe ein verneint formulierter Kernpunkt („kein Datenverlust“) im Pruefer, im Bewerter nicht. */
+const musterAus = (muster: unknown, texte: readonly unknown[]): string =>
+  [istText(muster) ? muster : "", ...texte.filter((t) => istText(t))].join("\n");
+
+/** Die punktstaerksten zuerst; bei Gleichstand bleibt die Reihenfolge der Liste. */
+const staerkste = (kp: readonly Kernpunkt[]): Kernpunkt[] => [...kp].sort((a, b) => b.punkte - a.punkte);
+
+/** Die Nennungen der Antwort: Liste (je Feld eine) oder Text (je Zeile eine). Nur Texte zaehlen. */
+function nennungenAus(eingabe: unknown): string[] {
+  if (Array.isArray(eingabe)) return eingabe.map((x) => (istText(x) ? x : ""));
+  return istText(eingabe) ? eingabe.split("\n") : [];
+}
+
+/** Hoechstgewichtige Zuordnung Nennung ↔ Kernpunkt. Kernpunkte nach Punkten absteigend, je einer ueber einen
+    erweiternden Weg (Kuhn): fuer Gewichte nur auf einer Seite ist diese gierige Reihenfolge optimal (Transversal-Matroid).
+    Liefert je Kernpunkt-Index die Nennung oder -1. */
+function zuordnen(treffer: readonly (readonly boolean[])[], reihenfolge: readonly number[], nNennungen: number): number[] {
+  const nennungVon = new Array<number>(treffer.length).fill(-1);
+  const kernVon = new Array<number>(nNennungen).fill(-1);
+  const suche = (k: number, besucht: boolean[]): boolean => {
+    for (let i = 0; i < nNennungen; i++) {
+      if (!treffer[k]?.[i] || besucht[i]) continue;
+      besucht[i] = true;
+      const belegt = kernVon[i] ?? -1;
+      if (belegt === -1 || suche(belegt, besucht)) { kernVon[i] = k; nennungVon[k] = i; return true; }
+    }
+    return false;
+  };
+  for (const k of reihenfolge) suche(k, new Array<boolean>(nNennungen).fill(false));
+  return nennungVon;
+}
+
+export const PUNKTELISTE = {
+  /** Je Kernpunkt ein Urteil. `eingabe` = Liste der Nennungen oder der Text; `muster` = Musterloesung der Frage
+      (fuer die Verneinungsregel). Wirft nie, aendert die Liste nicht. */
+  bewerte(liste: unknown, eingabe: unknown, muster: unknown): ElementUrteil[] {
+    const kp = kernpunkte(liste);
+    const n = anzahl(liste);
+    const m = musterAus(muster, kp.map((p) => p.text));
+    const alle = nennungenAus(eingabe);
+    /* Mit `nennungen`: nur die ersten n Felder; ohne: der ganze Text ist EINE Nennung, die jeden Kernpunkt treffen darf. */
+    const zaehlend = n === undefined ? [alle.join("\n")] : alle.slice(0, n);
+    const leer = zaehlend.every((t) => t.trim() === "");
+    if (leer) return kp.map((p) => ({ id: p.id, punkte: p.punkte, vorschlag: false, sicher: true }));
+    const treffer = kp.map((p) => zaehlend.map((t) => t.trim() !== "" && trifftBegriffe(t, p.begriffe, m)));
+    if (n === undefined) {
+      return kp.map((p, k) => ({ id: p.id, punkte: p.punkte, vorschlag: treffer[k]?.[0] === true, sicher: false }));
+    }
+    const reihenfolge = staerkste(kp).map((p) => kp.indexOf(p));
+    const von = zuordnen(treffer, reihenfolge, zaehlend.length);
+    return kp.map((p, k) => {
+      const i = von[k] ?? -1;
+      const u: ElementUrteil = { id: p.id, punkte: p.punkte, vorschlag: i >= 0, sicher: false };
+      if (i >= 0) u.grund = `erkannt in Nennung ${i + 1}`;
+      return u;
+    });
+  },
+  /** Der Nenner (2.1): mit `nennungen` die Summe der n punktstaerksten Kernpunkte, sonst aller. */
+  maximum(liste: unknown): number {
+    const kp = staerkste(kernpunkte(liste));
+    return kp.slice(0, anzahl(liste) ?? kp.length).reduce((s, p) => s + p.punkte, 0);
+  },
+  /** Wie viele Kernpunkte hoechstens zaehlen: je AUSGEFUELLTER Nennung einer (4.1), ohne `nennungen` alle. */
+  hoechstens(liste: unknown, eingabe: unknown): number {
+    const n = anzahl(liste);
+    return n === undefined ? kernpunkte(liste).length : nennungenAus(eingabe).slice(0, n).filter((t) => t.trim() !== "").length;
+  },
+  /** Die Nennungen der Musterantwort: die Texte der n punktstaerksten Kernpunkte (ohne `nennungen`: aller). */
+  loesung(liste: unknown): string[] {
+    const kp = staerkste(kernpunkte(liste));
+    return kp.slice(0, anzahl(liste) ?? kp.length).map((p) => p.text);
+  },
+  /** Die gueltigen Kernpunkte in Listenfolge – dieselben, die `bewerte` beurteilt (fuer Namen und Loesungstexte). */
+  punkte(liste: unknown): Array<{ id: string; text: string }> {
+    return kernpunkte(liste).map((p) => ({ id: p.id, text: p.text }));
+  },
+  /** `selbst` aus dem Anteil (2.7): 1 → richtig, ab ½ → Mitte (kein Fehler-Deck), sonst falsch. */
+  selbst(anteil: number): boolean | null {
+    return anteil >= 1 ? true : anteil >= 0.5 ? null : false;
+  },
+};
+
+/** `muster` = Musterloesung der Frage (fuer die Verneinungsregel wie in `bewerte`); ohne sie zaehlen nur die Kernpunkt-Texte. */
+export function pruefePunkteliste(liste: unknown, need: Need, muster?: unknown): void {
   const l = istObjekt(liste) ? liste : {};
   const punkte = Array.isArray(l.punkte) ? l.punkte.map((p: unknown) => (istObjekt(p) ? p : {})) : [];
   const ids = punkte.map((p) => p.id);
@@ -18,6 +122,12 @@ export function pruefePunkteliste(liste: unknown, need: Need): void {
   need("punkteliste.text", punkte.every((p) => istText(p.text) && p.text.trim() !== ""));
   need("punkteliste.punkte (> 0, Vielfaches von 0,5)", punkte.every((p) => istHalbePunkte(p.punkte)));
   need("punkteliste.begriffe (nicht leer)", punkte.every((p) => istBegriffe(p.begriffe)));
+  /* T1: der Text eines Kernpunkts ist seine Musternennung – er muss die eigenen Begriffe treffen, sonst erreicht die
+     Musterantwort das Maximum nicht (wie `text` in `felder`). */
+  const m = musterAus(muster, punkte.map((p) => p.text));
+  need("punkteliste.text (trifft die eigenen begriffe)",
+    punkte.every((p) => !istText(p.text) || p.text.trim() === "" || !istBegriffe(p.begriffe) ||
+      trifftBegriffe(p.text, p.begriffe, m)));
   const n = l.nennungen;
   need("punkteliste.nennungen (ganze Zahl ab 1, hoechstens die Zahl der Kernpunkte)",
     n === undefined || (istZahl(n) && Number.isInteger(n) && n >= 1 && n <= punkte.length));

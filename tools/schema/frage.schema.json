@@ -1547,21 +1547,284 @@
     },
     {
       "required": [
-        "typ"
+        "typ",
+        "zwischen",
+        "ergebnis"
       ],
       "properties": {
         "typ": {
           "const": "rechenweg"
+        },
+        "einheit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "zwischen": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "wert",
+              "punkte"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "wert": {
+                "type": "number"
+              },
+              "punkte": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "toleranz": {
+                "type": "number",
+                "minimum": 0
+              },
+              "folge": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "ergebnis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "wert",
+            "punkte"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "wert": {
+              "type": "number"
+            },
+            "punkte": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "toleranz": {
+              "type": "number",
+              "minimum": 0
+            },
+            "folge": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "wege": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "wert"
+                  ],
+                  "properties": {
+                    "wert": {
+                      "type": "number"
+                    },
+                    "folge": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "musterweg": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     },
     {
       "required": [
-        "typ"
+        "typ",
+        "vorgaenge",
+        "abfrage",
+        "gewichte"
       ],
       "properties": {
         "typ": {
           "const": "netzplan"
+        },
+        "vorgaenge": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "dauer",
+              "vorgaenger"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dauer": {
+                "type": "number",
+                "minimum": 0
+              },
+              "vorgaenger": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "gegeben": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "minProperties": 1,
+            "properties": {
+              "faz": {
+                "type": "number"
+              },
+              "fez": {
+                "type": "number"
+              },
+              "saz": {
+                "type": "number"
+              },
+              "sez": {
+                "type": "number"
+              },
+              "gp": {
+                "type": "number"
+              },
+              "fp": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "abfrage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "felder"
+          ],
+          "properties": {
+            "felder": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "faz",
+                  "fez",
+                  "saz",
+                  "sez",
+                  "gp",
+                  "fp"
+                ]
+              }
+            },
+            "kritischerPfad": {
+              "type": "boolean"
+            },
+            "projektdauer": {
+              "type": "boolean"
+            }
+          }
+        },
+        "gewichte": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "gesamt"
+              ],
+              "properties": {
+                "gesamt": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "multipleOf": 0.5
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "vorgang": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "multipleOf": 0.5
+                  }
+                },
+                "vorgangSonst": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "multipleOf": 0.5
+                },
+                "kritischerPfad": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "multipleOf": 0.5
+                },
+                "projektdauer": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "multipleOf": 0.5
+                }
+              }
+            }
+          ]
         }
       }
     },

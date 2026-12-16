@@ -1,19 +1,21 @@
 /* ============================================================================
-   G0 (16.12.2026, PLAN_IHK_TYPEN 4.2): FELDERTABELLE – Bewerter fuer `text`, `zahl`, `auswahl` mit festen Zeilen.
-   `zeilenFrei`, `mehrfach` und `adresse` stehen schon im Schema, baut aber Paket T2: bis dahin meldet `pruefe` sie als
-   „noch nicht gebaut“, und der Bewerter wertet sie als falsch.
-   Antwort: `werte = { [id]: string | number }` (Auswahl = Index der Option).
+   G0/T2 (16.12.2026, PLAN_IHK_TYPEN 4.2, 14 Nr. 1): FELDERTABELLE – `text` (unsicher), `zahl`, `auswahl`, `mehrfach`, `adresse` (sicher).
+   Antwort feste Zeilen: `werte = { [id]: string | number | number[] }` (Auswahl = Index, Mehrfach = Indizes).
+   Antwort `zeilenFrei` („nennen Sie n …“): `werte = { zeilen: Array<{ [Spaltenindex]: Wert }> }` in Eingabe-Reihenfolge; jede Lerner-Zeile
+   bekommt die Soll-Zeile mit den meisten Trefferpunkten, jede Soll-Zeile hoechstens einmal (`felder_zuordnung.ts`).
    ============================================================================ */
 import { istObjekt, istText, istZahl, listeAus } from "../pruefe.ts";
 import { toleranzFuer } from "../zahlen.ts";
 import { istBegriffe, trifftBegriffe } from "./begriffe.ts";
+import { istAdressformat, normAdresse } from "./felder_adresse.ts";
+import { MAX_FREI, zuordnung } from "./felder_zuordnung.ts";
 import { istHalbePunkte } from "./punkteliste.ts";
 import { saubereZahl } from "./zahlfeld.ts";
-import type { ElementUrteil, NeuFrage, NeuTyp } from "./vertrag.ts";
+import type { ElementUrteil, Need, NeuFrage, NeuTyp } from "./vertrag.ts";
 
 type Zelle = Readonly<Record<string, unknown>>;
 type Teilurteil = Pick<ElementUrteil, "vorschlag" | "sicher">;
-/** Was eine `art` koennen muss; T2 ergaenzt `mehrfach` und `adresse`. */
+/** Was eine `art` koennen muss. */
 interface Art {
   leer(wert: unknown): boolean;
   bewerte(z: Zelle, wert: unknown): Teilurteil;
@@ -28,6 +30,16 @@ const toleranz = (z: Zelle): number => (istZahl(z.toleranz) ? z.toleranz : toler
 const einheit = (z: Zelle): string => (istText(z.einheit) ? z.einheit : "");
 const muster = (z: Zelle): string => (istText(z.muster) ? z.muster : "");
 const alsText = (n: number): string => String(n).replace(".", ",");
+
+const optionenOk = (o: unknown): o is string[] =>
+  Array.isArray(o) && o.length >= 2 && listeAus(istText)(o) && !o.some(leererText) && new Set(o).size === o.length;
+/** Die gewaehlten Indizes, sortiert und ohne Doppelte; Kaputtes faellt weg. */
+const indizes = (w: unknown): number[] =>
+  (Array.isArray(w) ? [...new Set(w.filter((i): i is number => istZahl(i) && Number.isInteger(i)))].sort((a, b) => a - b) : []);
+const sollIndizes = (z: Zelle): number[] => indizes(z.loesungIndizes);
+const gleicheMenge = (a: number[], b: number[]): boolean => a.length === b.length && a.every((x, i) => x === b[i]);
+const adressen = (z: Zelle): string[] =>
+  (Array.isArray(z.loesung) ? z.loesung.flatMap((x) => normAdresse(z.format, x) ?? []) : []);
 
 function trifftZahl(z: Zelle, wert: unknown): boolean {
   const ist = saubereZahl(wert, einheit(z));
@@ -56,42 +68,142 @@ const ARTEN: ReadonlyMap<unknown, Art> = new Map<unknown, Art>([
   ["auswahl", {
     leer: (w) => !istZahl(w),
     bewerte: (z, w) => ({ vorschlag: w === z.loesungIndex, sicher: true }),
-    pruefe: (z) => Array.isArray(z.optionen) && z.optionen.length >= 2 && listeAus(istText)(z.optionen) && !z.optionen.some(leererText) &&
-      new Set(z.optionen).size === z.optionen.length &&
+    pruefe: (z) => optionenOk(z.optionen) &&
       istZahl(z.loesungIndex) && Number.isInteger(z.loesungIndex) && z.loesungIndex >= 0 && z.loesungIndex < z.optionen.length,
     loesung: (z) => z.loesungIndex,
     falsch: (z) => (z.loesungIndex === 0 ? 1 : 0),
   }],
+  /* Mehrfach (Gantt „Vorgaenger von X“, T7): richtig nur die genaue Menge – eine fehlende oder zusaetzliche Option ist falsch. */
+  ["mehrfach", {
+    leer: (w) => indizes(w).length === 0,
+    bewerte: (z, w) => ({ vorschlag: gleicheMenge(indizes(w), sollIndizes(z)), sicher: true }),
+    pruefe: ({ optionen, loesungIndizes }) => optionenOk(optionen) && Array.isArray(loesungIndizes) && loesungIndizes.length > 0 &&
+      new Set(loesungIndizes).size === loesungIndizes.length &&
+      loesungIndizes.every((i) => istZahl(i) && Number.isInteger(i) && i >= 0 && i < optionen.length),
+    loesung: sollIndizes,
+    /* Ein Element weniger, sonst die erste fehlende Option dazu – nie leer (leer waere „nicht beantwortet“). */
+    falsch: (z) => { const s = sollIndizes(z); return s.length > 1 ? s.slice(1) : [s[0] === 0 ? 1 : 0, ...s].sort((a, b) => a - b); },
+  }],
+  ["adresse", {
+    leer: leererText,
+    bewerte: (z, w) => {
+      const ist = normAdresse(z.format, w);
+      return { vorschlag: ist !== null && adressen(z).includes(ist), sicher: true };
+    },
+    pruefe: (z) => istAdressformat(z.format) && Array.isArray(z.loesung) && z.loesung.length > 0 &&
+      z.loesung.every((x) => normAdresse(z.format, x) !== null),
+    loesung: (z) => (Array.isArray(z.loesung) && istText(z.loesung[0]) ? z.loesung[0] : ""),
+    falsch: () => "###falsch",
+  }],
 ]);
 
-/** Alle Zellen einer Tabelle, zeilenweise; kaputte Zeilen und Zellen fallen weg. */
-function zellen(frage: NeuFrage): Zelle[] {
+/** Die Zeilen der Tabelle; kaputte Zeilen und Zellen fallen weg. */
+function sollZeilen(frage: NeuFrage): Zelle[][] {
   if (!Array.isArray(frage.zeilen)) return [];
-  return frage.zeilen.flatMap((z: unknown) => (Array.isArray(z) ? z.filter((c) => istObjekt(c)) : []));
+  return frage.zeilen.map((z: unknown) => (Array.isArray(z) ? z.filter((c) => istObjekt(c)) : []));
 }
-/** Die abgefragten Zellen (mit `id`); `fest`-Zellen haben keine. */
-function elemente(frage: NeuFrage): Array<{ id: string; punkte: number; zelle: Zelle }> {
-  return zellen(frage).flatMap((zelle) =>
-    istText(zelle.id) ? [{ id: zelle.id, punkte: istZahl(zelle.punkte) ? zelle.punkte : 0, zelle }] : []);
+/** Die abgefragten Zellen (mit `id`) einer Zeile; `fest`-Zellen haben keine. Die Spalte zaehlt bei `zeilenFrei`. */
+function felderVon(zeile: Zelle[]): Array<{ id: string; punkte: number; zelle: Zelle; spalte: number }> {
+  return zeile.flatMap((zelle, spalte) =>
+    istText(zelle.id) ? [{ id: zelle.id, punkte: istZahl(zelle.punkte) ? zelle.punkte : 0, zelle, spalte }] : []);
 }
+const elemente = (frage: NeuFrage) => sollZeilen(frage).flatMap(felderVon);
+const zeilenPunkte = (zeile: Zelle[]): number => felderVon(zeile).reduce((n, e) => n + e.punkte, 0);
+
 function urteil(zelle: Zelle, wert: unknown): Teilurteil {
   const art = ARTEN.get(zelle.art);
   /* Leer ist sicher falsch – es gibt nichts zu bestaetigen (2.2). */
   return !art || art.leer(wert) ? { vorschlag: false, sicher: true } : art.bewerte(zelle, wert);
 }
+const istLeer = (zelle: Zelle, wert: unknown): boolean => ARTEN.get(zelle.art)?.leer(wert) ?? true;
+
+/** `zeilenFrei`: wie viele Zeilen der Lerner nennt (14 Nr. 1); kaputt = 0. */
+function nennungen(frage: NeuFrage): number {
+  return frage.zeilenFrei === true && istZahl(frage.nennungen) && Number.isInteger(frage.nennungen) && frage.nennungen > 0 ? frage.nennungen : 0;
+}
+/** Alle Soll-Zeilen (Index), die punktstaerkste zuerst, bei Gleichstand die fruehere. */
+function nachStaerke(frage: NeuFrage): number[] {
+  return sollZeilen(frage).map((zeile, i) => ({ i, p: zeilenPunkte(zeile) })).sort((a, b) => b.p - a.p || a.i - b.i).map((x) => x.i);
+}
+/** Die n punktstaerksten Soll-Zeilen in Tabellen-Reihenfolge. */
+function staerkste(frage: NeuFrage): number[] {
+  return nachStaerke(frage).slice(0, nennungen(frage)).sort((a, b) => a - b);
+}
 function maximum(frage: NeuFrage): number {
-  return elemente(frage).reduce((n, e) => n + e.punkte, 0);
+  if (frage.zeilenFrei !== true) return elemente(frage).reduce((n, e) => n + e.punkte, 0);
+  const z = sollZeilen(frage);
+  return staerkste(frage).reduce((n, i) => n + zeilenPunkte(z[i] ?? []), 0);
+}
+
+/** Eine Lerner-Zeile bei `zeilenFrei`: `{ [Spaltenindex]: Wert }`. */
+type LernerZeile = Readonly<Record<string, unknown>>;
+const wertIn = (zeile: LernerZeile, spalte: number): unknown => (Object.hasOwn(zeile, String(spalte)) ? zeile[String(spalte)] : undefined);
+
+function bewerteFrei(frage: NeuFrage, werte: Readonly<Record<string, unknown>>): ElementUrteil[] {
+  const soll = sollZeilen(frage);
+  /* Nur so viele Zeilen, wie die Frage verlangt, und nur nicht leere: eine sechste Zeile angelt nicht nach Punkten. */
+  const roh: unknown[] = Array.isArray(werte.zeilen) ? werte.zeilen.slice(0, nennungen(frage)) : [];
+  const lerner = roh.flatMap((z, nr) => {
+    const zeile: LernerZeile = istObjekt(z) ? z : {};
+    return felderVon(soll[0] ?? []).some((f) => !istLeer(f.zelle, wertIn(zeile, f.spalte))) ? [{ nr, zeile }] : [];
+  });
+  const treffer = lerner.map(({ zeile }) => soll.map((sz) =>
+    felderVon(sz).reduce((n, f) => n + (urteil(f.zelle, wertIn(zeile, f.spalte)).vorschlag ? f.punkte : 0), 0)));
+  const ziel = zuordnung(treffer, soll.length, nachStaerke(frage));
+  const vonSoll = new Map(ziel.flatMap((s, l) => (s >= 0 ? [[s, lerner[l]!] as const] : [])));
+  return soll.flatMap((sz, s) => felderVon(sz).map(({ id, punkte, zelle, spalte }) => {
+    const l = vonSoll.get(s);
+    if (!l) return { id, punkte, vorschlag: false, sicher: true };
+    const { vorschlag, sicher } = urteil(zelle, wertIn(l.zeile, spalte));
+    return { id, punkte, vorschlag, sicher, grund: "zu deiner Zeile " + (l.nr + 1) };
+  }));
+}
+
+/** Pro Feld einer Zeile einen Wert der `art` – bei `zeilenFrei` als Lerner-Zeile `{ [Spalte]: … }`. */
+function zeilenWerte(zeile: Zelle[], wert: (a: Art, z: Zelle) => unknown): Record<string, unknown> {
+  return Object.fromEntries(felderVon(zeile).flatMap(({ zelle, spalte }) => {
+    const art = ARTEN.get(zelle.art);
+    return art ? [[String(spalte), wert(art, zelle)]] : [];
+  }));
+}
+/** `zeilenFrei`: falsche Werte gegen ALLE Soll-Zeilen der Spalte – die Zuordnung darf ueber Kreuz gehen (pruefer 16.12.).
+    Trifft der falsche Wert einer Zeile irgendeine andere, bleibt das Feld leer (leer ist sicher falsch). */
+function falschFrei(frage: NeuFrage): Record<string, unknown> {
+  const z = sollZeilen(frage);
+  const spalte = (c: number): Zelle[] => z.flatMap((r) => (r[c] ? [r[c]] : []));
+  return { zeilen: staerkste(frage).map((i) => Object.fromEntries(felderVon(z[i] ?? []).flatMap(({ zelle, spalte: c }) => {
+    const w = ARTEN.get(zelle.art)?.falsch(zelle);
+    return spalte(c).some((andere) => urteil(andere, w).vorschlag) ? [] : [[String(c), w]];
+  }))) };
 }
 function jeElement(frage: NeuFrage, wert: (a: Art, z: Zelle) => unknown): Record<string, unknown> {
+  if (frage.zeilenFrei === true) {
+    const z = sollZeilen(frage);
+    return { zeilen: staerkste(frage).map((i) => zeilenWerte(z[i] ?? [], wert)) };
+  }
   return Object.fromEntries(elemente(frage).flatMap(({ id, zelle }) => {
     const art = ARTEN.get(zelle.art);
     return art ? [[id, wert(art, zelle)]] : [];
   }));
 }
 
+/** Was alle Zellen einer Spalte bei `zeilenFrei` gemeinsam haben muessen – der Lerner fuellt EIN Feld je Spalte. */
+const vorlage = (z: Zelle | undefined): string =>
+  JSON.stringify([z?.art, z?.optionen, z?.einheit ?? "", z?.format, z?.fest !== undefined]);
+
+function pruefeFrei(frage: NeuFrage, need: Need): void {
+  const z = sollZeilen(frage);
+  need("nennungen (ganze Zahl von 1 bis zur Zeilenzahl)", nennungen(frage) > 0 && nennungen(frage) <= z.length);
+  need("zeilen (bei zeilenFrei hoechstens " + MAX_FREI + ")", z.length <= MAX_FREI);
+  need("zeilen (bei zeilenFrei keine festen Zellen)", z.every((r) => r.every((c) => !istText(c.fest))));
+  need("zeilen (bei zeilenFrei je Spalte dieselbe art, optionen, einheit, format)",
+    z.every((r) => r.length === z[0]!.length && r.every((c, i) => vorlage(c) === vorlage(z[0]![i]))));
+}
+
 export const FELDER: NeuTyp = {
   bewerte(frage, werte) {
     const w = istObjekt(werte) ? werte : {};
+    if (frage.zeilenFrei === true) return bewerteFrei(frage, w);
     return elemente(frage).map(({ id, punkte, zelle }) => {
       const { vorschlag, sicher } = urteil(zelle, Object.hasOwn(w, id) ? w[id] : undefined);
       return { id, punkte, vorschlag, sicher };
@@ -103,19 +215,20 @@ export const FELDER: NeuTyp = {
     need("spalten", breite > 0 && listeAus(istText)(spalten));
     need("zeilen (je Zeile so viele Zellen wie Spalten)", Array.isArray(zeilen) && zeilen.length > 0 &&
       zeilen.every((z: unknown) => Array.isArray(z) && z.length === breite && z.every((c: unknown) => istObjekt(c))));
-    need("zeilenFrei (noch nicht gebaut, Paket T2)", frage.zeilenFrei !== true);
+    need("zeilenFrei", frage.zeilenFrei === undefined || typeof frage.zeilenFrei === "boolean");
     need("nennungen (nur bei zeilenFrei)", frage.zeilenFrei === true || frage.nennungen === undefined);
-    const alle = zellen(frage), e = elemente(frage);
+    if (frage.zeilenFrei === true) pruefeFrei(frage, need);
+    const alle = sollZeilen(frage).flat(), e = elemente(frage);
     need("zeilen (Zelle ist fest oder hat eine id)", alle.every((z) => (istText(z.fest) ? Object.keys(z).length === 1 : istText(z.id))));
     need("zeilen (mindestens ein Feld)", e.length > 0);
     need("id (eindeutig, nicht leer)", new Set(e.map((x) => x.id)).size === e.length && e.every((x) => x.id !== ""));
     need("punkte (> 0, Summe ein Vielfaches von 0,5)", e.every((x) => x.punkte > 0) && istHalbePunkte(maximum(frage)));
     for (const { id, zelle } of e) {
       const art = ARTEN.get(zelle.art);
-      need(id + (art ? " (" + String(zelle.art) + ")" : ": art „" + String(zelle.art) + "“ (noch nicht gebaut, Paket T2)"), art?.pruefe(zelle));
+      need(id + (art ? " (" + String(zelle.art) + ")" : ": art „" + String(zelle.art) + "“ unbekannt"), art?.pruefe(zelle));
     }
   },
   maximum,
   loesung: (frage) => jeElement(frage, (a, z) => a.loesung(z)),
-  falsch: (frage) => jeElement(frage, (a, z) => a.falsch(z)),
+  falsch: (frage) => (frage.zeilenFrei === true ? falschFrei(frage) : jeElement(frage, (a, z) => a.falsch(z))),
 };
