@@ -1,0 +1,228 @@
+/* ============================================================================
+   T8a (16.12.2026, PLAN_IHK_TYPEN 4.8): DER GRAPHVERGLEICH.
+   Zugeordnet wird ueber Art + Name, danach Kanten ueber ihre zugeordneten Enden. Es wird NICHT nach der besten Zuordnung
+   gesucht (das waere Graph-Isomorphie, exponentiell): jeder Schritt vergleicht hoechstens jedes Soll- mit jedem Lerner-Element.
+   Nur eindeutige Treffer sind sicher. Alles andere bestaetigt der Lerner – er darf gleichwertig modelliert haben (Entscheid 2).
+   ============================================================================ */
+import { distanzEins } from "../bewertung.ts";
+import { normFreitext } from "../freitext.ts";
+import { TIPP_MINLAENGE } from "../tabellen/konfig.ts";
+import {
+  elemente, kardText, leseModell, leseSoll, leseVorgabe,
+  type Eintrag, type Kante, type Kard, type Knoten, type Modell, type SollKante, type SollKnoten,
+} from "./diagramm_lesen.ts";
+import { paletteVon, type Palette } from "./diagramm_paletten.ts";
+import type { ElementUrteil, NeuFrage } from "./vertrag.ts";
+
+interface Urteil { vorschlag: boolean; sicher: boolean; grund?: string }
+interface Ziel { id: string; namen: readonly string[] }
+export interface Vergleich {
+  urteile: ElementUrteil[];
+  /** Was der Lerner eingetragen hat und zu keinem Soll-Element passt. */
+  offen: string[];
+}
+
+/** Bezeichner vergleichen ohne Leer- und Sonderzeichen: „Kunden-Nr.“ = „KundenNr“. */
+export const normName = (s: string): string => normFreitext(s).replace(/ /g, "");
+
+/** Welche Eintraege gehoeren zu welchem Ziel? Erst gleiche Namen; was dann noch frei ist, darf einen Tippfehler haben,
+    wenn er nur zu EINEM freien Ziel passt. `tipp`: nur so zugeordnet – das bestaetigt der Lerner (Nutzer-Entscheid
+    16.12.2026: „Ausleiher“ ist nicht sicher „Ausleihe“). */
+function ordneZu<T>(ziele: readonly Ziel[], eigene: readonly T[], nameVon: (t: T) => string): { treffer: Map<string, T[]>; tipp: Set<T> } {
+  const tipp = new Set<T>();
+  const treffer = new Map<string, T[]>(ziele.map((z) => [z.id, []]));
+  const norm = ziele.map((z) => ({ id: z.id, namen: z.namen.map(normName).filter((n) => n !== "") }));
+  const rest: Array<{ t: T; name: string }> = [];
+  for (const t of eigene) {
+    const name = normName(nameVon(t)), gleich = name === "" ? [] : norm.filter((z) => z.namen.includes(name));
+    for (const z of gleich) treffer.get(z.id)?.push(t);
+    if (gleich.length === 0 && name !== "") rest.push({ t, name });
+  }
+  const frei = norm.filter((z) => treffer.get(z.id)?.length === 0);
+  for (const { t, name } of rest) {
+    const nah = /[0-9]/.test(name) ? [] : frei.filter((z) => z.namen.some((n) => n.length >= TIPP_MINLAENGE && !/[0-9]/.test(n) && distanzEins(n, name)));
+    if (nah.length === 1 && nah[0]) { treffer.get(nah[0].id)?.push(t); tipp.add(t); }
+  }
+  return { treffer, tipp };
+}
+
+/* ---- Kardinalitaet ---- */
+/** „N“, „m“ und „*“ heissen alle „viele“. „(0,n)“ und „0..n“ bleiben verschieden: die eine zaehlt am eigenen, die andere
+    am fremden Ende – gleichsetzen hiesse raten. */
+const normKard = (s: string): string => s.toLowerCase().replace(/[\s()[\]]/g, "").replace(/[m*]/g, "n").replace(/;/g, ",");
+export const istKard = (s: string): boolean => /^([01n]|[0-9]+(,|\.\.)([0-9]+|n))$/.test(normKard(s));
+const kardGleich = (a: Kard, b: Kard): boolean => normKard(a[0]) === normKard(b[0]) && normKard(a[1]) === normKard(b[1]);
+const gedreht = (k: Kard): Kard => [k[1], k[0]];
+const kardLeer = (k: Kard | undefined): boolean => !k || (k[0].trim() === "" && k[1].trim() === "");
+
+/* ---- der Vergleich ---- */
+interface Lage {
+  palette: Palette;
+  eigen: Modell;
+  vorgabe: Modell;
+  /** Urteil je getroffenem Soll-Element. */
+  treffer: Map<string, Urteil>;
+  offen: string[];
+  /** Eine Kardinalitaet passt nicht oder eine Kante ist nur geraten zugeordnet – auch das kann ein anderes Soll-Element meinen. */
+  ungeklaert: boolean;
+  /** Lerner-Knoten (und Vorgabe) → Zielknoten. */
+  ort: Map<string, { ziel: string; eindeutig: boolean }>;
+}
+const NICHT_EINDEUTIG = "Nicht eindeutig zuzuordnen – vergleiche selbst.";
+const gefunden = (eindeutig: boolean): Urteil => (eindeutig ? { vorschlag: true, sicher: true } : { vorschlag: true, sicher: false, grund: NICHT_EINDEUTIG });
+const tippUrteil = (name: string): Urteil => ({ vorschlag: true, sicher: false, grund: `Nur ein Tippfehler oder ein anderer Begriff? Du hast „${name.trim()}“.` });
+
+function vergleicheKnoten(lage: Lage, soll: readonly SollKnoten[]): void {
+  const { palette, eigen, vorgabe, ort } = lage;
+  const zugeordnet = new Set<Knoten>();
+  for (const v of vorgabe.knoten) ort.set(v.id, { ziel: v.id, eindeutig: true });
+  for (const art of palette.knoten.keys()) {
+    const ziele = [...soll.filter((k) => k.art === art), ...vorgabe.knoten.filter((k) => k.art === art).map((k) => ({ id: k.id, namen: [k.name] }))];
+    const { treffer, tipp } = ordneZu(ziele, eigen.knoten.filter((k) => k.art === art), (k) => k.name);
+    if (tipp.size > 0) lage.ungeklaert = true;
+    for (const [ziel, hits] of treffer) {
+      for (const k of hits) zugeordnet.add(k);
+      urteileKnoten(lage, ziel, soll.find((k) => k.id === ziel), hits, hits.find((k) => tipp.has(k)));
+    }
+  }
+  for (const k of eigen.knoten) if (!zugeordnet.has(k)) {
+    vergleicheListen(lage, undefined, [k], false);
+    const titel = palette.knoten.get(k.art)?.titel ?? k.art;
+    if (k.name.trim() !== "") lage.offen.push(`${titel} „${k.name.trim()}“`);
+  }
+}
+
+/** `hits` gehoeren zu `ziel` (Soll oder Vorgabe); `geraten` ist der davon, der nur ueber einen Tippfehler passt. */
+function urteileKnoten(lage: Lage, ziel: string, soll: SollKnoten | undefined, hits: readonly Knoten[], geraten: Knoten | undefined): void {
+  const eindeutig = hits.length === 1 && !geraten;
+  for (const k of hits) lage.ort.set(k.id, { ziel, eindeutig });
+  if (soll && hits.length > 0) lage.treffer.set(ziel, geraten ? tippUrteil(geraten.name) : gefunden(eindeutig));
+  vergleicheListen(lage, soll, hits, eindeutig);
+}
+
+/** Attribute (und in T8b Methoden) eines Zielknotens; `hits` sind die Lerner-Knoten, die ihm zugeordnet sind. */
+function vergleicheListen(lage: Lage, soll: SollKnoten | undefined, hits: readonly Knoten[], eindeutig: boolean): void {
+  const [erster] = hits;
+  if (!erster) return;
+  for (const l of lage.palette.knoten.get(erster.art)?.listen ?? []) {
+    const eigene = hits.flatMap((k) => k[l.feld] ?? []).filter((e) => e.name.trim() !== "");
+    const ziele = soll?.listen.find((x) => x.feld === l.feld)?.eintraege ?? [];
+    const { treffer: zu, tipp } = ordneZu(ziele, eigene, (e) => e.name), benutzt = new Set<Eintrag>([...zu.values()].flat());
+    if (tipp.size > 0) lage.ungeklaert = true;
+    for (const z of ziele) {
+      const e = zu.get(z.id) ?? [];
+      if (e.length > 0) lage.treffer.set(z.id, eintragUrteil(e, z.schluessel, eindeutig && e.length === 1, e.find((x) => tipp.has(x))));
+    }
+    const wo = erster.name.trim() || "ohne Namen";
+    lage.offen.push(...eigene.filter((e) => !benutzt.has(e)).map((e) => `${l.titel} „${e.name.trim()}“ (${wo})`));
+  }
+}
+function eintragUrteil(e: readonly Eintrag[], schluessel: boolean, eindeutig: boolean, geraten: Eintrag | undefined): Urteil {
+  if (e.some((x) => (x.schluessel === true) === schluessel)) return geraten ? tippUrteil(geraten.name) : gefunden(eindeutig);
+  return { vorschlag: false, sicher: false, grund: schluessel ? "Nicht als Schlüssel markiert." : "Als Schlüssel markiert, ist in der Lösung aber keiner." };
+}
+
+interface Paar { kante: Kante; kard: Kard | undefined; eindeutig: boolean; nameOk: boolean }
+
+/** Ein Ende fehlt oder ist nicht zugeordnet → `undefined`. Ungerichtete Kanten haben fuer beide Richtungen denselben Schluessel. */
+function gruppe(lage: Lage, art: string, von: string | undefined, nach: string | undefined): string | undefined {
+  if (von === undefined || nach === undefined) return undefined;
+  const enden = lage.palette.kanten.get(art)?.gerichtet ? [von, nach] : [von, nach].sort();
+  return JSON.stringify([art, ...enden]);
+}
+
+function gruppiert<T>(liste: readonly T[], schluessel: (t: T) => string | undefined): Map<string, T[]> {
+  const aus = new Map<string, T[]>();
+  for (const t of liste) {
+    const s = schluessel(t), bisher = s === undefined ? undefined : aus.get(s);
+    if (bisher) bisher.push(t);
+    else if (s !== undefined) aus.set(s, [t]);
+  }
+  return aus;
+}
+
+function vergleicheKanten(lage: Lage, soll: readonly SollKante[]): void {
+  const { eigen, vorgabe, ort } = lage;
+  const vorgegeben = vorgabe.kanten.map((k, i): SollKante =>
+    ({ id: `vorgabe ${i}`, art: k.art, von: k.von, nach: k.nach, namen: k.name ? [k.name] : [], kard: k.kard ?? null, punkte: 0, kardPunkte: 0 }));
+  const sollNach = gruppiert(soll, (s) => gruppe(lage, s.art, s.von, s.nach));
+  const gegebenNach = gruppiert(vorgegeben, (s) => gruppe(lage, s.art, s.von, s.nach));
+  const benutzt = new Set<Kante>();
+  for (const [g, kanten] of gruppiert(eigen.kanten, (k) => gruppe(lage, k.art, ort.get(k.von)?.ziel, ort.get(k.nach)?.ziel))) {
+    const gesucht = sollNach.get(g) ?? [];
+    for (const [s, p] of paare(lage, gesucht, gegebenNach.get(g) ?? [], kanten)) {
+      benutzt.add(p.kante);
+      if (gesucht.includes(s)) urteileKante(lage, s, p);
+    }
+  }
+  lage.offen.push(...eigen.kanten.filter((k) => !benutzt.has(k)).flatMap((k) => kantenHinweis(lage, k)));
+}
+
+/** Eine nicht zugeordnete Kante als Hinweis; eine halb ausgefuellte ohne Namen ist keiner. */
+function kantenHinweis({ palette, vorgabe, eigen }: Lage, k: Kante): string[] {
+  const eigenerName = k.name?.trim() ?? "";
+  if ((k.von === "" || k.nach === "") && eigenerName === "") return [];
+  const name = (id: string) => [...vorgabe.knoten, ...eigen.knoten].find((x) => x.id === id)?.name.trim() || "?";
+  return [`${palette.kanten.get(k.art)?.titel ?? k.art} ${name(k.von)} – ${name(k.nach)}${eigenerName && ` („${eigenerName}“)`}`];
+}
+
+/** Die Kardinalitaet der Lerner-Kante in der Richtung der Soll-Kante. */
+function kardVon(lage: Lage, s: SollKante, k: Kante): Kard | undefined {
+  if (!k.kard) return undefined;
+  const dreht = s.von === s.nach ? !(s.kard && kardGleich(s.kard, k.kard)) : lage.ort.get(k.von)?.ziel !== s.von;
+  return dreht ? gedreht(k.kard) : k.kard;
+}
+
+/** Kanten mit denselben Enden und derselben Art: erst ueber den Namen, dann ueber die Kardinalitaet, dann der Reihe nach. */
+function paare(lage: Lage, gesucht: readonly SollKante[], vorgegeben: readonly SollKante[], kanten: readonly Kante[]): Map<SollKante, Paar> {
+  const alle = [...gesucht, ...vorgegeben], paar = new Map<SollKante, Paar>(), frei = new Set(kanten);
+  const nimm = (s: SollKante, k: Kante, eindeutig: boolean, nameOk: boolean) => {
+    frei.delete(k);
+    const enden = lage.ort.get(k.von)?.eindeutig === true && lage.ort.get(k.nach)?.eindeutig === true;
+    paar.set(s, { kante: k, kard: kardVon(lage, s, k), eindeutig: eindeutig && enden, nameOk });
+  };
+  const einzig = gesucht.length === 1 && kanten.length === 1;
+  const { treffer: perName, tipp } = ordneZu(alle, kanten, (k) => k.name ?? "");
+  for (const s of alle) {
+    const k = perName.get(s.id)?.find((x) => frei.has(x));
+    /* Tippfehler im Namen: wie ein abweichender Name – zugeordnet ueber die Enden, der Name zu bestaetigen. */
+    if (k) nimm(s, k, tipp.has(k) ? einzig : perName.get(s.id)?.length === 1, !tipp.has(k));
+  }
+  const gleicheKard = (s: SollKante, k: Kante) => { const ist = kardVon(lage, s, k); return !!s.kard && !!ist && kardGleich(s.kard, ist); };
+  for (const passt of [gleicheKard, () => true]) for (const s of alle) {
+    if (paar.has(s)) continue;
+    const k = [...frei].find((x) => passt(s, x));
+    if (k) nimm(s, k, einzig, s.namen.length === 0);
+  }
+  return paar;
+}
+
+function urteileKante(lage: Lage, s: SollKante, p: Paar): void {
+  const kantenUrteil = (): Urteil => {
+    if (p.nameOk) return gefunden(p.eindeutig);
+    if (!p.kante.name?.trim()) return { vorschlag: false, sicher: false, grund: "Der Name fehlt." };
+    return { vorschlag: true, sicher: false, grund: `Verbindung stimmt, dein Name weicht ab: „${p.kante.name.trim()}“.` };
+  };
+  if (!p.eindeutig) lage.ungeklaert = true;
+  lage.treffer.set(s.id, kantenUrteil());
+  if (!s.kard || !p.kard || kardLeer(p.kard)) return;
+  /* Ein anderer Name kann eine andere Beziehung meinen: dann ist auch ihre Kardinalitaet zu bestaetigen. */
+  const gemeint = p.nameOk || !p.kante.name?.trim();
+  if (kardGleich(s.kard, p.kard)) { lage.treffer.set(`${s.id}.kard`, gefunden(p.eindeutig && gemeint)); return; }
+  lage.treffer.set(`${s.id}.kard`, { vorschlag: false, sicher: false, grund: `Du hast ${kardText(p.kard)} eingetragen.` });
+  lage.ungeklaert = true;
+}
+
+/** `palette` nur fuer Tests mit eigener Palette. */
+export function vergleiche(frage: NeuFrage, werte: unknown, palette: Palette | undefined = paletteVon(frage.palette)): Vergleich {
+  const alle = elemente(frage, palette);
+  const vorgabe = leseVorgabe(frage), gegeben = new Set(vorgabe.knoten.map((k) => k.id)), eigen = leseModell(werte);
+  const lage: Lage = { palette: palette ?? { knoten: new Map(), kanten: new Map() }, vorgabe, treffer: new Map(), offen: [], ungeklaert: false, ort: new Map(),
+    eigen: { knoten: eigen.knoten.filter((k) => !gegeben.has(k.id)), kanten: eigen.kanten } };
+  const soll = leseSoll(frage, palette);
+  vergleicheKnoten(lage, soll.knoten);
+  vergleicheKanten(lage, soll.kanten);
+  /* Ungetroffen: solange etwas Eigenes uebrig ist, koennte es gemeint sein – sonst steht dort nichts (2.2). */
+  const rest: Urteil = { vorschlag: false, sicher: lage.offen.length === 0 && !lage.ungeklaert };
+  return { offen: lage.offen, urteile: alle.map(({ id, punkte }) => Object.assign({ id, punkte }, lage.treffer.get(id) ?? rest)) };
+}

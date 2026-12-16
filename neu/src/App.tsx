@@ -20,12 +20,11 @@ import { Einzelfrage } from "@/schirme/Einzelfrage";
 import { Kopf } from "@/huelle/Kopf";
 import { Ueben } from "@/schirme/Ueben";
 import { Statistik } from "@/schirme/Statistik";
-import { Fehlerdeck } from "@/schirme/Fehlerdeck";
 import { Markiert } from "@/schirme/Markiert";
 import { sendeAusstehende } from "@/kern/meldeversand";
 import { Tagesserie } from "@/schirme/Tagesserie";
-/* N38 P3: diese acht erst beim Betreten (`huelle/faulschirme.tsx`). */
-import { Einstellungen, Meldungsliste, Spickzettel, RechenGenerator, Glossar, Gantt, Netzplan, Simulation, Kurs } from "@/huelle/faulschirme";
+/* N38 P3: diese erst beim Betreten (`huelle/faulschirme.tsx`). */
+import { Einstellungen, Meldungsliste, Spickzettel, RechenGenerator, Glossar, Gantt, Netzplan, Simulation, Kurs, Fehlerdeck } from "@/huelle/faulschirme";
 import { Klausurvorbereitung } from "@/schirme/Klausurvorbereitung";
 import type { SerienLauf } from "@/schirme/serienlauf";
 import { useLernstand } from "@/huelle/useLernstand";

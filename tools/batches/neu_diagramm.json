@@ -1,0 +1,56 @@
+[
+ {
+  "id": "M08-960", "pruefungsteil": "AP2", "modul": "M08", "thema": "ER-Modell & Datenbanken", "gebiet": "B1", "typ": "diagramm", "schwierigkeit": 2,
+  "frage": "Eine Stadtbücherei verwaltet Leser und ihre Ausleihen. Ein Leser (Ausweisnummer, Nachname) tätigt beliebig viele Ausleihen; jede Ausleihe (Ausleihnummer, Datum) gehört zu genau einem Leser. Erstelle das ER-Modell mit Attributen, Primärschlüsseln und Kardinalitäten (1, n, m).",
+  "palette": "er",
+  "soll": {
+   "knoten": [
+    { "id": "leser", "art": "entitaet", "name": ["Leser", "Nutzer"], "punkte": 1, "attribute": [{ "name": ["Ausweisnummer", "AusweisNr", "LeserNr"], "schluessel": true }, { "name": ["Nachname", "Name"], "punkte": 0.5 }] },
+    { "id": "ausleihe", "art": "entitaet", "name": ["Ausleihe", "Leihvorgang"], "punkte": 1, "attribute": [{ "name": ["Ausleihnummer", "AusleihNr"], "schluessel": true }, { "name": ["Datum", "Ausleihdatum"], "punkte": 0.5 }] }
+   ],
+   "kanten": [{ "id": "r1", "art": "beziehung", "von": "leser", "nach": "ausleihe", "name": ["tätigt", "macht", "hat"], "kard": ["1", "n"], "punkte": 1, "kardPunkte": 1 }]
+  },
+  "sammel": [{ "id": "ps", "punkte": 1, "elemente": ["leser.attr0", "ausleihe.attr0"] }],
+  "erklaerungKurz": "Ein Leser hat viele Ausleihen, jede Ausleihe genau einen Leser: 1 : n. Der Primärschlüssel kennzeichnet jeden Datensatz eindeutig."
+ },
+ {
+  "id": "M08-961", "pruefungsteil": "AP2", "modul": "M08", "thema": "ER-Modell & Datenbanken", "gebiet": "B1", "typ": "diagramm", "schwierigkeit": 3,
+  "frage": "Vorgegeben sind die Entitäten Kurs und Teilnehmer einer Fahrradwerkstatt, die Reparaturkurse anbietet. Ein Teilnehmer bucht mehrere Kurse, ein Kurs hat mehrere Teilnehmer. Jeder Kurs wird von genau einem Trainer (TrainerNr) geleitet und findet in genau einem Raum statt; Trainer und Räume werden für viele Kurse genutzt. Ergänze das ER-Modell um die fehlenden Entitäten, alle Beziehungen und ihre Kardinalitäten (1, n, m).",
+  "palette": "er",
+  "vorgabe": {
+   "knoten": [
+    { "id": "v1", "art": "entitaet", "name": "Kurs", "attribute": [{ "name": "KursNr", "schluessel": true }, { "name": "Titel" }] },
+    { "id": "v2", "art": "entitaet", "name": "Teilnehmer", "attribute": [{ "name": "TeilnehmerNr", "schluessel": true }] }
+   ],
+   "kanten": []
+  },
+  "soll": {
+   "knoten": [
+    { "id": "trainer", "art": "entitaet", "name": ["Trainer", "Kursleiter"], "punkte": 1, "attribute": [{ "name": ["TrainerNr", "TrainerID"], "schluessel": true, "punkte": 0.5 }] },
+    { "id": "raum", "art": "entitaet", "name": ["Raum", "Kursraum"], "punkte": 1 }
+   ],
+   "kanten": [
+    { "id": "r1", "art": "beziehung", "von": "v2", "nach": "v1", "kard": ["m", "n"], "punkte": 0.5, "kardPunkte": 1 },
+    { "id": "r2", "art": "beziehung", "von": "trainer", "nach": "v1", "kard": ["1", "n"], "punkte": 0.5, "kardPunkte": 1 },
+    { "id": "r3", "art": "beziehung", "von": "raum", "nach": "v1", "kard": ["1", "n"], "punkte": 0.5, "kardPunkte": 1 }
+   ]
+  },
+  "erklaerungKurz": "Buchungen gehen in beide Richtungen mehrfach: m : n. Trainer und Raum gibt es je Kurs genau einmal, sie bedienen aber viele Kurse: 1 : n."
+ },
+ {
+  "id": "M08-962", "pruefungsteil": "AP2", "modul": "M08", "thema": "ER-Modell & Datenbanken", "gebiet": "B1", "typ": "diagramm", "schwierigkeit": 3,
+  "frage": "Eine Spedition speichert Fahrer (FahrerNr) und Touren (TourNr). Jede Tour hat genau einen Hauptfahrer (Beziehung „fährt“) und höchstens einen Ersatzfahrer (Beziehung „vertritt“); ein Fahrer kann keine oder beliebig viele Touren fahren oder vertreten. Zeichne das ER-Modell mit benannten Beziehungen und Kardinalitäten in Min-Max-Schreibweise, z. B. (0,n).",
+  "palette": "er",
+  "soll": {
+   "knoten": [
+    { "id": "fahrer", "art": "entitaet", "name": ["Fahrer"], "punkte": 1, "attribute": [{ "name": ["FahrerNr", "Fahrernummer"], "schluessel": true, "punkte": 0.5 }] },
+    { "id": "tour", "art": "entitaet", "name": ["Tour"], "punkte": 1, "attribute": [{ "name": ["TourNr", "Tournummer"], "schluessel": true, "punkte": 0.5 }] }
+   ],
+   "kanten": [
+    { "id": "r1", "art": "beziehung", "von": "fahrer", "nach": "tour", "name": ["fährt"], "kard": ["(0,n)", "(1,1)"], "punkte": 1, "kardPunkte": 1 },
+    { "id": "r2", "art": "beziehung", "von": "fahrer", "nach": "tour", "name": ["vertritt"], "kard": ["(0,n)", "(0,1)"], "punkte": 1, "kardPunkte": 1 }
+   ]
+  },
+  "erklaerungKurz": "Min-Max zählt, wie oft EIN Datensatz an der Beziehung teilnimmt: Ein Fahrer an 0 bis n Touren, eine Tour an genau einem Haupt- und höchstens einem Ersatzfahrer."
+ }
+]

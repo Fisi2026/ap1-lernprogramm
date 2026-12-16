@@ -46,14 +46,3 @@ export function leseAntwort(antwort: unknown): NeuAntwort {
   if (!istObjekt(antwort)) return { werte: undefined, bestaetigt: {}, fertig: false };
   return { werte: antwort.werte, bestaetigt: tabelleVon(antwort.bestaetigt, istWahrheit), fertig: antwort.fertig === true };
 }
-
-/** Platzhalter bis zum Typ-Paket: bewertet nichts, und keine Frage des Typs wird gueltig. */
-export function nochNichtGebaut(typ: string): NeuTyp {
-  return {
-    bewerte: () => [],
-    pruefe: (_frage, need) => need("typ (" + typ + " ist noch nicht gebaut)", false),
-    maximum: () => 0,
-    loesung: () => undefined,
-    falsch: () => undefined,
-  };
-}

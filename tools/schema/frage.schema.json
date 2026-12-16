@@ -1830,43 +1830,800 @@
     },
     {
       "required": [
-        "typ"
+        "typ",
+        "sprache",
+        "musterloesung"
       ],
       "properties": {
         "typ": {
           "const": "code"
+        },
+        "sprache": {
+          "enum": [
+            "sql",
+            "pseudocode"
+          ]
+        },
+        "vorgabe": {
+          "type": "string"
+        },
+        "sql": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "elemente"
+          ],
+          "properties": {
+            "elemente": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "soll",
+                  "punkte",
+                  "klausel"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "punkte": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "klausel": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "soll": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zeilen": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "soll",
+              "punkte"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "punkte": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "soll": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "musterloesung": {
+          "type": "string",
+          "minLength": 1
         }
+      },
+      "if": {
+        "required": [
+          "sprache"
+        ],
+        "properties": {
+          "sprache": {
+            "const": "sql"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "sql"
+        ]
+      },
+      "else": {
+        "required": [
+          "zeilen"
+        ]
       }
     },
     {
       "required": [
-        "typ"
+        "typ",
+        "bausteine",
+        "soll"
       ],
       "properties": {
         "typ": {
           "const": "struktogramm"
+        },
+        "bausteine": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "vorgabe": {
+          "$ref": "#/definitions/struktFolge"
+        },
+        "soll": {
+          "$ref": "#/definitions/struktFolge"
+        },
+        "alternativ": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/struktFolge"
+          }
         }
       }
     },
     {
       "required": [
-        "typ"
+        "typ",
+        "zeitachse",
+        "vorgaenge",
+        "abfrage",
+        "gewichte"
       ],
       "properties": {
         "typ": {
           "const": "gantt"
+        },
+        "zeitachse": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "von",
+            "bis",
+            "einheit"
+          ],
+          "properties": {
+            "von": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "bis": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 366
+            },
+            "einheit": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "vorgaenge": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "dauer",
+              "vorgaenger"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dauer": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 366
+              },
+              "vorgaenger": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "gegeben": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "abfrage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "balken"
+          ],
+          "properties": {
+            "balken": {
+              "type": "boolean"
+            },
+            "abhaengigkeiten": {
+              "type": "boolean"
+            }
+          }
+        },
+        "gewichte": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "balken": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "multipleOf": 0.5
+            },
+            "abhaengigkeit": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "multipleOf": 0.5
+            }
+          }
         }
       }
     },
     {
       "required": [
-        "typ"
+        "typ",
+        "palette",
+        "soll"
       ],
       "properties": {
         "typ": {
           "const": "diagramm"
+        },
+        "palette": {
+          "enum": [
+            "er"
+          ]
+        },
+        "vorgabe": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "knoten",
+            "kanten"
+          ],
+          "properties": {
+            "knoten": {
+              "type": "array",
+              "minItems": 0,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "art",
+                  "name"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                  },
+                  "art": {
+                    "enum": [
+                      "entitaet"
+                    ]
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "attribute": {
+                    "type": "array",
+                    "minItems": 0,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "name"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "schluessel": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "kanten": {
+              "type": "array",
+              "minItems": 0,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "von",
+                  "nach",
+                  "art"
+                ],
+                "properties": {
+                  "von": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                  },
+                  "nach": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                  },
+                  "art": {
+                    "enum": [
+                      "beziehung"
+                    ]
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kard": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "soll": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "knoten",
+            "kanten"
+          ],
+          "properties": {
+            "knoten": {
+              "type": "array",
+              "minItems": 0,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "art",
+                  "name"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                  },
+                  "art": {
+                    "enum": [
+                      "entitaet"
+                    ]
+                  },
+                  "name": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "punkte": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "attribute": {
+                    "type": "array",
+                    "minItems": 0,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "name"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "array",
+                          "minItems": 1,
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "schluessel": {
+                          "type": "boolean"
+                        },
+                        "punkte": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "kanten": {
+              "type": "array",
+              "minItems": 0,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "art",
+                  "von",
+                  "nach"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                  },
+                  "art": {
+                    "enum": [
+                      "beziehung"
+                    ]
+                  },
+                  "von": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                  },
+                  "nach": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                  },
+                  "name": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "kard": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "punkte": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "kardPunkte": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "sammel": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "punkte",
+              "elemente"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+              },
+              "punkte": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "elemente": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
         }
       }
     }
-  ]
+  ],
+  "definitions": {
+    "struktFolge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "art",
+        "kinder"
+      ],
+      "properties": {
+        "art": {
+          "const": "folge"
+        },
+        "kinder": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/struktBlock"
+          }
+        }
+      }
+    },
+    "struktFall": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fall",
+        "kinder"
+      ],
+      "properties": {
+        "fall": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kinder": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/struktBlock"
+          }
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "punkte": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "struktBlock": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "art",
+            "text"
+          ],
+          "properties": {
+            "art": {
+              "const": "anweisung"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "punkte": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "art",
+            "bed",
+            "ja",
+            "nein"
+          ],
+          "properties": {
+            "art": {
+              "const": "wenn"
+            },
+            "bed": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ja": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/struktBlock"
+              }
+            },
+            "nein": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/struktBlock"
+              }
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "punkte": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "art",
+            "bed",
+            "rumpf"
+          ],
+          "properties": {
+            "art": {
+              "const": "solange"
+            },
+            "bed": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rumpf": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/struktBlock"
+              }
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "punkte": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "art",
+            "bed",
+            "rumpf"
+          ],
+          "properties": {
+            "art": {
+              "const": "wiederhole"
+            },
+            "bed": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rumpf": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/struktBlock"
+              }
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "punkte": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "art",
+            "bed",
+            "rumpf"
+          ],
+          "properties": {
+            "art": {
+              "const": "zaehle"
+            },
+            "bed": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rumpf": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/struktBlock"
+              }
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "punkte": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "art",
+            "bed",
+            "faelle"
+          ],
+          "properties": {
+            "art": {
+              "const": "auswahl"
+            },
+            "bed": {
+              "type": "string",
+              "minLength": 1
+            },
+            "faelle": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/definitions/struktFall"
+              }
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "punkte": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      ]
+    }
+  }
 }
