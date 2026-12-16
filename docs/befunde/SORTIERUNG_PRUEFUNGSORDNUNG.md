@@ -22,15 +22,15 @@ geschriebene Zahl ist eine Behauptung, kein Messwert.** Der Block unten erzeugt
 
 | Code | Prüfungsteil | Gebiet / Prüfungsbereich | Fragen | Anteil an AP1 |
 |---|---|---|---|---|
-| A1 | AP1 | Kundenbedarfe ermitteln | 177 | 14.19 % |
-| A2 | AP1 | Hard- und Software auswählen & beschaffen | 271 | 21.73 % |
-| A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 506 | 40.58 % |
-| A4 | AP1 | Kunden und Kundinnen einweisen | 72 | 5.77 % |
-| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 221 | 17.72 % |
-| B1 | AP2 | Konzeption und Administration von IT-Systemen | 10 | — |
-| B2 | AP2 | Analyse und Entwicklung von Netzwerken | 159 | — |
+| A1 | AP1 | Kundenbedarfe ermitteln | 180 | 14.21 % |
+| A2 | AP1 | Hard- und Software auswählen & beschaffen | 272 | 21.47 % |
+| A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 515 | 40.65 % |
+| A4 | AP1 | Kunden und Kundinnen einweisen | 72 | 5.68 % |
+| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 228 | 18.00 % |
+| B1 | AP2 | Konzeption und Administration von IT-Systemen | 15 | — |
+| B2 | AP2 | Analyse und Entwicklung von Netzwerken | 161 | — |
 | B3 | AP2 | Wirtschafts- und Sozialkunde | 97 | — |
-| | | **Nenner AP1 (A1–A5)** | **1247** | 100 % |
+| | | **Nenner AP1 (A1–A5)** | **1267** | 100 % |
 
 **Ohne Gebiet (so gewollt):** 9 — die Fälle FALL-01, FALL-02, FALL-03, FALL-04, FALL-05, FALL-06, FALL-07, FALL-08, FALL-09.
 
@@ -88,12 +88,12 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 
 ## Zuordnung: Feinthema -> Gebiet (mit alter Herkunft Modul)
 
-### A1 – Kundenbedarfe ermitteln (AP1, 177 Fragen)
+### A1 – Kundenbedarfe ermitteln (AP1, 180 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
-| Machbarkeit & Kalkulation | M01 | 10 |
-| Projektmerkmale & Meilensteine | M01 | 11 |
+| Machbarkeit & Kalkulation | M01 | 11 |
+| Projektmerkmale & Meilensteine | M01 | 12 |
 | Risiko & Stakeholder | M01 | 16 |
 | SMART-Ziele | M01 | 8 |
 | Scrum & Wasserfall | M01 | 7 |
@@ -102,15 +102,15 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | Englische Fachtexte | M02 | 23 |
 | Kommunikationsmodelle | M02 | 15 |
 | Marktformen & Marktsituation | M02 | 10 |
-| Nutzwertanalyse | M02 | 18 |
+| Nutzwertanalyse | M02 | 19 |
 | Vertriebsformen | M02 | 7 |
 | Lastenheft & Pflichtenheft | M04 | 24 |
 
-### A2 – Hard- und Software auswählen & beschaffen (AP1, 271 Fragen)
+### A2 – Hard- und Software auswählen & beschaffen (AP1, 272 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
-| Bezugskalkulation & Skonto | M02 | 20 |
+| Bezugskalkulation & Skonto | M02 | 21 |
 | Berechnungen: Daten & Übertragung | M03 | 13 |
 | Berechnungen: Energie | M03 | 18 |
 | Cloud & Virtualisierung | M03 | 13 |
@@ -123,7 +123,7 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | Wirtschaftlichkeit & TCO | M03 | 39 |
 | Lizenzen & Urheberrecht | M04 | 15 |
 
-### A3 – IT-Arbeitsplatz konfigurieren, testen & absichern (AP1, 506 Fragen)
+### A3 – IT-Arbeitsplatz konfigurieren, testen & absichern (AP1, 515 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
@@ -131,10 +131,10 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | OSI-Modell & Protokolle | M03 | 36 |
 | DHCP & Netzwerkdienste | M04 | 41 |
 | GUI-Entwurf & Software-Ergonomie | M04 | 6 |
-| IP-Adressierung | M04 | 10 |
+| IP-Adressierung | M04 | 12 |
 | Konsolenbefehle & Fehlersuche | M04 | 45 |
 | Praxisszenarien | M04 | 15 |
-| Programmiersprachen, Kontrollstrukturen & Systemgrundlagen | M04 | 59 |
+| Programmiersprachen, Kontrollstrukturen & Systemgrundlagen | M04 | 62 |
 | UML & Schreibtischtest | M04 | 39 |
 | WLAN & VPN | M04 | 15 |
 | Audit & Prüfverfahren | M05 | 10 |
@@ -142,15 +142,15 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | QM-Begriffe & Normen | M05 | 10 |
 | QM-Prozesse | M05 | 11 |
 | Qualitätskosten | M05 | 6 |
-| Testprotokoll | M05 | 13 |
+| Testprotokoll | M05 | 14 |
 | BSI-Grundschutz & Schutzbedarf | M06 | 17 |
-| Backup & Verfügbarkeit | M06 | 19 |
+| Backup & Verfügbarkeit | M06 | 21 |
 | DSGVO & Datenschutz | M06 | 19 |
 | Härtung & Zugriffskontrolle | M06 | 25 |
 | IT-Sicherheit und Datenschutz-Vorfall | M06 | 11 |
 | Passwörter & Authentifizierung | M06 | 12 |
 | Phishing & Social Engineering | M06 | 11 |
-| Schutzziele (CIA) | M06 | 16 |
+| Schutzziele (CIA) | M06 | 17 |
 | Security by Design | M06 | 7 |
 | TOM & Rechtsgrundlagen | M06 | 11 |
 | Verschlüsselung & Signaturen | M06 | 15 |
@@ -164,29 +164,29 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | Change Management | M07 | 14 |
 | Einweisung & Schulung | M07 | 20 |
 
-### A5 – Leistungserbringung kontrollieren & protokollieren (AP1, 221 Fragen)
+### A5 – Leistungserbringung kontrollieren & protokollieren (AP1, 228 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
 | Gantt & PSP | M01 | 21 |
 | KI im Störungsmanagement | M01 | 7 |
-| Netzplan & Puffer | M01 | 31 |
+| Netzplan & Puffer | M01 | 37 |
 | Ticketsystem & Support-Level | M01 | 33 |
 | Aufbauorganisation & Vollmachten | M07 | 36 |
 | Onsite/Remote & Nachfolgeaufträge | M07 | 15 |
 | SLA & Servicevertrag | M07 | 19 |
-| Soll-Ist & Nachkalkulation | M07 | 15 |
+| Soll-Ist & Nachkalkulation | M07 | 16 |
 | Unternehmensziele & Leitbild | M07 | 9 |
 | Vertragsarten | M07 | 19 |
 | Vertragsstörungen & Mängel | M07 | 16 |
 
-### B1 – Konzeption und Administration von IT-Systemen (AP2, 10 Fragen)
+### B1 – Konzeption und Administration von IT-Systemen (AP2, 15 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
-| ER-Modell & Datenbanken | M04 | 10 |
+| ER-Modell & Datenbanken | M04 | 15 |
 
-### B2 – Analyse und Entwicklung von Netzwerken (AP2, 159 Fragen)
+### B2 – Analyse und Entwicklung von Netzwerken (AP2, 161 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
@@ -194,7 +194,7 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | Netzwerktopologien | M04 | 3 |
 | Subnetting | M04 | 16 |
 | IDS/IPS | M06 | 45 |
-| RAID-Systeme | M06 | 35 |
+| RAID-Systeme | M06 | 37 |
 
 ### B3 – Wirtschafts- und Sozialkunde (AP2, 97 Fragen)
 

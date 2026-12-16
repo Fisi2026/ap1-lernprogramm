@@ -4536,5 +4536,148 @@
       "id": "M02-nutzwert-rechnen",
       "naehe": "kern"
     }
+  },
+  {
+    "id": "M02-990",
+    "pruefungsteil": "AP1",
+    "modul": "M02",
+    "thema": "Nutzwertanalyse",
+    "gebiet": "A1",
+    "typ": "felder",
+    "schwierigkeit": 2,
+    "frage": "Zwei Drucker werden bewertet. Berechne die gewichteten Punkte und entscheide je Gerät.",
+    "spalten": [
+      "Gerät",
+      "Kosten (40 %)",
+      "Qualität (60 %)",
+      "Gesamtnutzwert",
+      "Empfehlung"
+    ],
+    "zeilen": [
+      [
+        {
+          "fest": "Laser A"
+        },
+        {
+          "fest": "7"
+        },
+        {
+          "fest": "8"
+        },
+        {
+          "id": "na",
+          "art": "zahl",
+          "punkte": 2,
+          "loesung": [
+            7.6
+          ]
+        },
+        {
+          "id": "ea",
+          "art": "auswahl",
+          "punkte": 0.5,
+          "optionen": [
+            "kaufen",
+            "nicht kaufen"
+          ],
+          "loesungIndex": 0
+        }
+      ],
+      [
+        {
+          "fest": "Tinte B"
+        },
+        {
+          "fest": "9"
+        },
+        {
+          "fest": "5"
+        },
+        {
+          "id": "nb",
+          "art": "zahl",
+          "punkte": 2,
+          "loesung": [
+            6.6
+          ]
+        },
+        {
+          "id": "eb",
+          "art": "auswahl",
+          "punkte": 0.5,
+          "optionen": [
+            "kaufen",
+            "nicht kaufen"
+          ],
+          "loesungIndex": 1
+        }
+      ]
+    ],
+    "erklaerungKurz": "Nutzwert = Summe aus Gewicht mal Punkten: A 0,4·7 + 0,6·8 = 7,6; B 0,4·9 + 0,6·5 = 6,6.",
+    "erklaerungLang": "Die Nutzwertanalyse gewichtet jedes Kriterium und addiert die Teilnutzen.\n• Nutzwert = Summe aus Gewicht mal Punkten: Laser A 0,4 · 7 + 0,6 · 8 = 2,8 + 4,8 = 7,6.\n• Tinte B: 0,4 · 9 + 0,6 · 5 = 3,6 + 3,0 = 6,6.\n• Der höhere Gesamtnutzwert gewinnt: Laser A wird gekauft, Tinte B nicht.\nMerke: Gewicht mal Punkte, summieren, dann den höchsten Nutzwert wählen.",
+    "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05, T1-03.04"
+    },
+    "wissenspunkt": {
+      "id": "M02-nutzwert-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-998",
+    "pruefungsteil": "AP1",
+    "modul": "M02",
+    "thema": "Bezugskalkulation & Skonto",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 2,
+    "frage": "Ein Drucker kostet 2.000 €. Der Händler gewährt 10 % Rabatt und auf den rabattierten Preis 2 % Skonto. Berechne den Überweisungsbetrag.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "r",
+        "name": "nach Rabatt",
+        "wert": 1800,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "s",
+      "name": "nach Skonto",
+      "wert": 1764,
+      "punkte": 1,
+      "folge": "r*0.98"
+    },
+    "wege": [
+      {
+        "r": {
+          "wert": 36,
+          "folge": "1800*0.02"
+        },
+        "s": {
+          "wert": 1764,
+          "folge": "1800-r"
+        }
+      }
+    ],
+    "musterweg": [
+      "2.000 € − 10 % = 1.800 €",
+      "1.800 € − 2 % = 1.764 €"
+    ],
+    "erklaerungKurz": "Erst den Rabatt abziehen, dann vom verminderten Preis das Skonto.",
+    "erklaerungLang": "Rabatt und Skonto werden nacheinander abgezogen, jeweils vom verminderten Preis.\n• Rabatt: 2.000 € − 10 % = 1.800 €.\n• Skonto: 2 % von 1.800 € = 36 €, also 1.800 € − 36 € = 1.764 € (= 1.800 € · 0,98).\n• Beide Prozentsätze nicht addieren: 12 % von 2.000 € wären falsch.\nMerke: Zuerst Rabatt, dann Skonto vom rabattierten Preis.",
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01 (quantitative Angebotsbewertung)"
+    },
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
   }
 ]

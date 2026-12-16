@@ -6,7 +6,7 @@ import { istObjekt, istText } from "@/kern/pruefe";
 import type { NeuStichprobe } from "./vertrag";
 
 export const GANTT_STICHPROBE: NeuStichprobe<"gantt"> = {
-  ids: [],
+  ids: ["M01-986", "M01-985", "M01-984"],
   async bediene(f, nutzer) {
     const w = neuLoesung(f).werte;
     const l = istObjekt(w) ? w : {};

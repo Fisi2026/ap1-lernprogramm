@@ -54,6 +54,7 @@ import glob
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -63,6 +64,9 @@ AUSNAHMEN = set()               # wird in main() aus laengen_ausnahmen.json gefu
 #    opt_ersatz.py ist laengen_ausnahmen.json. Drei Kopien koennen auseinanderlaufen, ohne dass
 #    etwas rot wird: Ein Waechter mit 1,15 und ein apply_batch mit 1,25 waeren beide gruen.
 MIN_OPTIONSLAENGE = None
+# Typen mit eigenem Schema (PLAN_IHK_TYPEN); Felder dieser Fragen prueft validate_batch.js, nicht Klasse 8/9.
+NEUE_TYPEN = {"felder", "rechenweg", "netzplan", "code", "struktogramm", "gantt", "diagramm"}
+NEUE_FELDER = {"punkteliste"}
 MAX_FAKTOR = None
 FENSTER = None
 
@@ -158,6 +162,13 @@ def main():
     neu = []
     for b in a.batch:
         neu += lade_batch(b)
+        # 8b) NEUE IHK-TYPEN (Runde 424, 16.12.2026): ihre Felder (zeitachse, soll, sprache, punkteliste …) kennt der
+        #     Bestand vor der ersten Uebernahme nicht. Klasse 8/9 lassen sie nur durch, wenn das Schema der neuen Typen
+        #     (`tools/validate_batch.js`, liest `tools/schema/neutypen/`) die Datei ohne Fehler annimmt.
+        if any(q.get("typ") in NEUE_TYPEN or "punkteliste" in q for q in neu):
+            r = subprocess.run(["node", "tools/validate_batch.js", b], capture_output=True, text=True, encoding="utf-8", check=False)
+            if r.returncode != 0:
+                fehler(8, f"{b}: validate_batch.js lehnt ab (rc {r.returncode}): {(r.stdout + r.stderr).strip()[-400:]}")
 
     # Modul-Soll aus dem Dateinamen: NUR das fuehrende M0X, ein Namenszusatz wird abgeschnitten.
     # ⚠️ 2026-07-30: Vorher wurde der ganze Rumpf genommen. Bei pool_m09_unterricht.json ergab das
@@ -247,6 +258,8 @@ def main():
 
         # 8) Unbekannte Felder / null-Werte
         for k, v in q.items():
+            if k not in bekannte_felder and (q.get("typ") in NEUE_TYPEN or k in NEUE_FELDER):
+                continue  # 8b oben: Schema der neuen Typen hat die Datei geprueft
             if k not in bekannte_felder:
                 fehler(8, f"{i}: unbekanntes Feld '{k}' (kommt im ganzen Pool nicht vor – Tippfehler?)")
             if v is None:

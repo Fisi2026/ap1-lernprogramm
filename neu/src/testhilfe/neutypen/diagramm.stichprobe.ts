@@ -7,7 +7,7 @@ import { neuLoesung } from "@/kern/neutypen/register";
 import type { NeuStichprobe } from "./vertrag";
 
 export const DIAGRAMM_STICHPROBE: NeuStichprobe<"diagramm"> = {
-  ids: [],
+  ids: ["M04-957", "M04-958", "M04-959"],
   async bediene(f, nutzer) {
     const p = paletteVon(f.palette), m = leseModell(neuLoesung(f).werte);
     const tippe = async (name: string, text: string | undefined) => { if (text) await nutzer.type(await screen.findByLabelText(name), text); };

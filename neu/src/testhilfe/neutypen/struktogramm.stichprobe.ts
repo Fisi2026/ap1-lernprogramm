@@ -35,7 +35,7 @@ async function fuelle(nutzer: UserEvent, soll: readonly SollKnoten[], ist: Knote
 }
 
 export const STRUKTOGRAMM_STICHPROBE: NeuStichprobe<"struktogramm"> = {
-  ids: [],
+  ids: ["M04-973", "M04-974", "M05-973"],
   bediene: (f, nutzer) =>
     fuelle(nutzer, leseSoll(f.soll) ?? [], startBaum(f.vorgabe), { name: "Oberste Ebene", vor: "" }, f.bausteine),
 };

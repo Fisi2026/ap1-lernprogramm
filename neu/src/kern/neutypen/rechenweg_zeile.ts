@@ -30,7 +30,7 @@ const NACH_ZAHL = new RegExp(`(\\d)\\s*${EINHEIT}(?:\\/${EINHEIT})?`, "g");
 /* „x“ als Malzeichen: hinter Zahl, Klammer oder Name und vor Zahl, Klammer oder Wort („3 x Kurskosten“ bleibt ein Term mit Namen). */
 const MAL_X = new RegExp(`(?<=[\\d)\uE000]\\s*)[xX](?=\\s*[\\d(\uE000]|\\s+[${BUCHSTABE}])`, "g");
 /* Woerter hinter einer Zahl, die Einheit und kein Name sind („24 Stunden“, „1.440 Euro“). */
-const EINHEIT_WORT = /^(?:€|eur|euro|std|stunden?|h|min|minuten?|sek|s|tage?n?|wochen?|monate?n?|jahre?n?|stk|stück|pers|personen|mitarbeiter(?:innen)?|kwh|wh|w|kw|gb|mb|tb|kb|%)\.?$/i;
+const EINHEIT_WORT = /^(?:€|eur|euro|std|stunden?|h|min|minuten?|sek|s|tage?n?|wochen?|monate?n?|jahre?n?|stk|stück|pers|personen|mitarbeiter(?:innen)?|kwh|wh|w|kw|a|v|gb|mb|tb|kb|kib|mib|gib|tib|bits?|bytes?|mbit|%)\.?$/i;
 const PLATZ = "\uE000";
 
 /** Deutsche Zahl einer Zeile → Wert; Vorzeichen wie `normVorzeichen`. */

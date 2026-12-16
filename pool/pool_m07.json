@@ -7748,5 +7748,55 @@
     "erklaerungKurz": "Werkvertrag = Erfolg geschuldet (§ 631), Dienstvertrag = Tätigkeit ohne Erfolg (§ 611), Kaufvertrag = Übereignung einer Sache (§ 433).",
     "erklaerungLang": "Die im Bild gezeigten Vertragsarten unterscheiden sich darin, was geschuldet wird (BGB = Bürgerliches Gesetzbuch).\n• Werkvertrag (§ 631 BGB): Der Auftragnehmer schuldet einen Erfolg, z. B. die Erstellung einer funktionierenden Software.\n• Dienstvertrag (§ 611 BGB): Geschuldet ist lediglich das Tätigwerden, nicht der Erfolg – z. B. bei Beratungsleistungen.\n• Kaufvertrag (§ 433 BGB): Der Verkäufer verpflichtet sich zur Übergabe und Übereignung einer Sache gegen Zahlung des Kaufpreises.\n• Mietvertrag (§ 535 BGB): regelt die zeitweise Gebrauchsüberlassung einer Sache gegen Entgelt.\nMerke: Der Mietvertrag ist hier zur Abgrenzung ergänzt und gehört nicht zu den drei Positionen im Bild.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Umfeld"
+  },
+  {
+    "id": "M07-998",
+    "pruefungsteil": "AP1",
+    "modul": "M07",
+    "thema": "Soll-Ist & Nachkalkulation",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 2,
+    "frage": "Ein Techniker arbeitet an drei Tagen je 8 Stunden zu 60 € je Stunde (netto). Berechne den Bruttobetrag der Rechnung bei 19 % Umsatzsteuer.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "h",
+        "name": "Stunden",
+        "wert": 24,
+        "punkte": 1
+      },
+      {
+        "id": "n",
+        "name": "Netto",
+        "wert": 1440,
+        "punkte": 1,
+        "folge": "h*60"
+      }
+    ],
+    "ergebnis": {
+      "id": "b",
+      "name": "Brutto",
+      "wert": 1713.6,
+      "punkte": 1,
+      "folge": "n*1.19"
+    },
+    "musterweg": [
+      "3 · 8 Std. = 24 Std.",
+      "24 Std. · 60 €/Std. = 1.440 €",
+      "1.440 € + 19 % = 1.713,60 €"
+    ],
+    "erklaerungKurz": "Stunden mal Stundensatz ergibt netto; die Umsatzsteuer kommt als Aufschlag von 19 % dazu.",
+    "erklaerungLang": "Rechnungsbeträge werden stufenweise berechnet: Menge, Netto, dann die Umsatzsteuer.\n• Stunden: 3 · 8 = 24 Std.\n• Netto: 24 Std. · 60 € = 1.440 €.\n• Brutto: Netto · 1,19 = 1.440 € + 19 % (273,60 €) = 1.713,60 €.\nMerke: Brutto = Netto · (1 + Steuersatz).",
+    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Nachkalkulation"
+    },
+    "wissenspunkt": {
+      "id": "M07-nachkalkulation",
+      "naehe": "kern"
+    }
   }
 ]

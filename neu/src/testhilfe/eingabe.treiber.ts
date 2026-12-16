@@ -295,10 +295,10 @@ for (const [typ, s] of Object.entries(NEU_STICHPROBEN)) if (s.ids.length > 0) GE
 
 /** Die vier Gruppen, ausgeglichen nach gemessener Dauer (~6,5-7 s je Gruppe). */
 export const GRUPPEN: Fragetyp[][] = [
-  ["trace", "kalkulation", "hotspot", "lueckentext"],
-  ["kreuztabelle", "mehrfach", "rechenassistent"],
-  ["reihenfolge", "konsole", "zuordnung", "szenario2", "baukasten"],
-  ["matrix", "mtf", "mc", "beschriftung", "dropdown", "fehlersuche"],
+  ["trace", "kalkulation", "hotspot", "lueckentext", "felder"],
+  ["kreuztabelle", "mehrfach", "rechenassistent", "gantt", "netzplan"],
+  ["reihenfolge", "konsole", "zuordnung", "szenario2", "baukasten", "code", "rechenweg"],
+  ["matrix", "mtf", "mc", "beschriftung", "dropdown", "fehlersuche", "struktogramm", "diagramm"],
 ];
 
 /** Die Pruefungen je Typ – jede Datei `eingabe.N.test.tsx` ruft sie mit ihrer Gruppe auf. */

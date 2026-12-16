@@ -71,6 +71,20 @@ describe("GanttEingabe", () => {
     expect(screen.queryByRole("button", { name: "Bewertung abschließen" })).toBeNull();
     expect((screen.getByLabelText("Start, Zeile 2") as HTMLInputElement).disabled).toBe(true);
   });
+  it("von 0: die Spalte Tag 0 steht da, Tag 1 liegt eine Spalte weiter, der Balken liegt auf Tag 1 bis 3", () => {
+    const f: FrageVon<"gantt"> = { ...FRAGE, zeitachse: { von: 0, bis: 8, einheit: "Tag" } };
+    render(<Stand gesperrt={false} frage={f} />);
+    expect(document.querySelectorAll("svg text").length).toBe(9 + 2);   // 9 Tage (0 bis 8) und 2 Zeilennamen
+    expect(balken("A")?.getAttribute("x")).toBe(String(40 + 1 * 24 + 1));
+    expect(balken("A")?.getAttribute("width")).toBe(String(2 * 24 - 2));
+    expect(screen.getByText(/Zeitachse in Tag 0 bis 8/)).toBeTruthy();
+  });
+  it("Tag 0 eines Lerners wird gezeichnet, ohne dass die Bewertung ihn gelten laesst", () => {
+    const f: FrageVon<"gantt"> = { ...FRAGE, zeitachse: { von: 0, bis: 8, einheit: "Tag" } };
+    render(<Stand gesperrt start={{ werte: { zeiten: { B: { start: "0", ende: "2" } } } }} frage={f} />);
+    expect(balken("B")?.getAttribute("x")).toBe(String(40 + 1));
+    expect(screen.getByRole("status").textContent).toBe("0 von 1,5 Punkten");
+  });
   it("nur Anzeige und aufgegeben: keine Haken in der Bewertung", () => {
     render(<Stand gesperrt nurAnzeige start={RICHTIG} />);
     expect(screen.queryByRole("button", { name: "Vorschläge übernehmen" })).toBeNull();

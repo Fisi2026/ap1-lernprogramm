@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.14.35
+
+- 27 neue Aufgaben im Stil der IHK-Prüfung: Tabellen ausfüllen (Subnetting, RAID, Nutzwertanalyse), Rechenwege mit Zwischenschritten, Netzplan und Gantt-Balkenplan, SQL und Pseudocode schreiben, Struktogramme bauen, ER-Diagramme zeichnen sowie Nennungen mit Punkteliste. Unsichere Treffer bestätigst du selbst.
+- Die Prüfungssimulation zieht jetzt auch Tabellen, Rechenwege, Netzpläne, Gantt-Pläne, Struktogramme und ER-Diagramme.
+- Rechenwege: Einheiten wie A, V, KiB bis TiB, Bit, Byte und Mbit hinter einer Zahl werden jetzt erkannt. „2 · 3 TiB = 6 TiB“ wird damit sofort bewertet statt zur Bestätigung vorgelegt.
+
 ## v2.14.34
 
 - Konsolenfragen: Ein Schrägstrich am Ende eines Schalters zählt jetzt als Fehler. „ipconfig /all/“ oder „ls -l/“ gelten nicht mehr als richtig. Ordnerpfade mit Schrägstrich am Ende wie „/var/log/“ bleiben richtig.

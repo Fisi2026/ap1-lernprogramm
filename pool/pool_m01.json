@@ -5810,5 +5810,639 @@
     "erklaerungKurz": "Der FEZ (frühester Endzeitpunkt) ergibt sich aus FAZ plus Dauer eines Vorgangs.",
     "erklaerungLang": "Im Netzplan (Vorgangsknotennetz) enthält jeder Vorgangsknoten sechs Felder.\n• FAZ (frühester Anfangszeitpunkt), Dauer, FEZ (frühester Endzeitpunkt).\n• SAZ (spätester Anfangszeitpunkt), GP (Gesamtpuffer), SEZ (spätester Endzeitpunkt).\n• FEZ = FAZ + Dauer: wann ein Vorgang frühestens fertig ist, wenn er so früh wie möglich beginnt.\nMerke: Sechs Felder pro Knoten – oben die frühen, unten die späten Zeiten.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik"
+  },
+  {
+    "id": "M01-984",
+    "pruefungsteil": "AP1",
+    "modul": "M01",
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "gantt",
+    "schwierigkeit": 3,
+    "frage": "Für eine kleine Verwaltungssoftware sind Anforderungen und Oberflächenentwurf schon eingezeichnet. Ergänze den Balkenplan um die übrigen Vorgänge (Start- und Endtag, Tag 1 = Projektbeginn, ein Nachfolger beginnt am Tag nach seinen Vorgängern).",
+    "zeitachse": {
+      "von": 1,
+      "bis": 20,
+      "einheit": "Tag"
+    },
+    "vorgaenge": [
+      {
+        "id": "A",
+        "name": "Anforderungen",
+        "dauer": 3,
+        "vorgaenger": []
+      },
+      {
+        "id": "B",
+        "name": "Oberfläche entwerfen",
+        "dauer": 4,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "C",
+        "name": "Datenbank anlegen",
+        "dauer": 2,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "D",
+        "name": "Programmieren",
+        "dauer": 6,
+        "vorgaenger": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": "E",
+        "name": "Handbuch schreiben",
+        "dauer": 3,
+        "vorgaenger": [
+          "B"
+        ]
+      },
+      {
+        "id": "F",
+        "name": "Testen",
+        "dauer": 2,
+        "vorgaenger": [
+          "D"
+        ]
+      },
+      {
+        "id": "G",
+        "name": "Schulung",
+        "dauer": 2,
+        "vorgaenger": [
+          "E",
+          "F"
+        ]
+      }
+    ],
+    "gegeben": [
+      "A",
+      "B"
+    ],
+    "abfrage": {
+      "balken": true
+    },
+    "gewichte": {
+      "balken": 1
+    },
+    "erklaerungKurz": "C: Tag 4 bis 5, D: 8 bis 13, E: 8 bis 10, F: 14 bis 15, G: 16 bis 17. G wartet auf den späteren der beiden Vorgänger (F).",
+    "erklaerungLang": "Aus Dauer und Vorgängern ergibt sich jeder Balken der Reihe nach.\n• C startet nach A an Tag 4 und endet an Tag 5; D folgt auf B (Ende Tag 7) und C, also Tag 8–13.\n• E hängt nur an B und läuft Tag 8–10, parallel zu D; F folgt auf D: Tag 14–15.\n• G wartet auf E (Ende Tag 10) und F (Ende Tag 15), also Tag 16–17.\nMerke: Das spätere Ende der Vorgänger bestimmt den Start.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Netzplan"
+    },
+    "wissenspunkt": {
+      "id": "M01-netzplan-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-985",
+    "pruefungsteil": "AP1",
+    "modul": "M01",
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "gantt",
+    "schwierigkeit": 2,
+    "frage": "Ein Serverraum wird neu eingerichtet. Nach der Planung können Stromversorgung und Verkabelung gleichzeitig beginnen. Die Server werden erst eingebaut, wenn beides fertig ist; danach folgt der Funktionstest. Kreuze zu jedem Vorgang die direkten Vorgänger an und trage Start- und Endtag ein (Tag 1 = Projektbeginn).",
+    "zeitachse": {
+      "von": 1,
+      "bis": 12,
+      "einheit": "Tag"
+    },
+    "vorgaenge": [
+      {
+        "id": "A",
+        "name": "Planung",
+        "dauer": 3,
+        "vorgaenger": []
+      },
+      {
+        "id": "B",
+        "name": "Stromversorgung",
+        "dauer": 2,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "C",
+        "name": "Verkabelung",
+        "dauer": 4,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "D",
+        "name": "Server einbauen",
+        "dauer": 2,
+        "vorgaenger": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": "E",
+        "name": "Funktionstest",
+        "dauer": 1,
+        "vorgaenger": [
+          "D"
+        ]
+      }
+    ],
+    "abfrage": {
+      "balken": true,
+      "abhaengigkeiten": true
+    },
+    "gewichte": {
+      "balken": 1,
+      "abhaengigkeit": 0.5
+    },
+    "erklaerungKurz": "Direkte Vorgänger: B und C folgen auf A, D auf B und C, E auf D. Die Server können erst an Tag 8 eingebaut werden, weil die Verkabelung bis Tag 7 dauert.",
+    "erklaerungLang": "Wer mehrere Vorgänger hat, startet nach dem längsten Zweig.\n• Direkte Vorgänger: B und C folgen auf A, D auf B und C, E auf D.\n• A läuft Tag 1–3, B Tag 4–5, C Tag 4–7: Strom und Verkabelung laufen parallel.\n• D beginnt erst an Tag 8, weil die Verkabelung bis Tag 7 dauert; D läuft Tag 8–9, E am Tag 10.\nMerke: Parallele Vorgänge, aber der Nachfolger wartet auf den längsten.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Netzplan"
+    },
+    "wissenspunkt": {
+      "id": "M01-netzplan-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-986",
+    "pruefungsteil": "AP1",
+    "modul": "M01",
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "gantt",
+    "schwierigkeit": 1,
+    "frage": "Eine Abteilung bekommt neue Notebooks. Trage für jeden offenen Vorgang den frühesten Start- und Endtag in den Balkenplan ein. Tag 1 ist der erste Projekttag, ein Nachfolger beginnt am Tag nach dem Ende seiner Vorgänger.",
+    "zeitachse": {
+      "von": 1,
+      "bis": 12,
+      "einheit": "Tag"
+    },
+    "vorgaenge": [
+      {
+        "id": "A",
+        "name": "Bedarf klären",
+        "dauer": 2,
+        "vorgaenger": []
+      },
+      {
+        "id": "B",
+        "name": "Geräte bestellen",
+        "dauer": 4,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "C",
+        "name": "Image erstellen",
+        "dauer": 3,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "D",
+        "name": "Geräte einrichten",
+        "dauer": 2,
+        "vorgaenger": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": "E",
+        "name": "Übergabe",
+        "dauer": 1,
+        "vorgaenger": [
+          "D"
+        ]
+      }
+    ],
+    "gegeben": [
+      "A"
+    ],
+    "abfrage": {
+      "balken": true
+    },
+    "gewichte": {
+      "balken": 1
+    },
+    "erklaerungKurz": "Ende = Start + Dauer − 1, der Nachfolger startet am Tag nach dem spätesten Ende seiner Vorgänger. D wartet auf B (Ende Tag 6), nicht auf C (Ende Tag 5).",
+    "erklaerungLang": "Im Balkenplan beginnt ein Vorgang erst, wenn alle seine Vorgänger beendet sind – das späteste Ende zählt.\n• A läuft Tag 1–2, B Tag 3–6 und C Tag 3–5, weil beide erst nach A starten.\n• D hat zwei Vorgänger: B endet an Tag 6, C schon an Tag 5. D startet deshalb an Tag 7 und läuft bis Tag 8.\n• E folgt am Tag 9. Ende = Start + Dauer − 1.\nMerke: Der Nachfolger richtet sich nach dem spätesten Ende seiner Vorgänger.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Netzplan"
+    },
+    "wissenspunkt": {
+      "id": "M01-netzplan-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-987",
+    "pruefungsteil": "AP1",
+    "modul": "M01",
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "netzplan",
+    "schwierigkeit": 1,
+    "frage": "Ein kleines Datensicherungs-Projekt besteht aus vier Vorgängen (Dauer in Stunden). Rechne vorwärts (FAZ, FEZ) und nenne die Projektdauer.",
+    "vorgaenge": [
+      {
+        "id": "A",
+        "name": "Sicherungsplan",
+        "dauer": 4,
+        "vorgaenger": []
+      },
+      {
+        "id": "B",
+        "name": "NAS einrichten",
+        "dauer": 6,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "C",
+        "name": "Software testen",
+        "dauer": 3,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "D",
+        "name": "Erste Sicherung",
+        "dauer": 2,
+        "vorgaenger": [
+          "B",
+          "C"
+        ]
+      }
+    ],
+    "abfrage": {
+      "felder": [
+        "faz",
+        "fez"
+      ],
+      "projektdauer": true
+    },
+    "gewichte": {
+      "vorgangSonst": 1,
+      "projektdauer": 1
+    },
+    "erklaerungKurz": "A 0–4, B 4–10, C 4–7; D beginnt nach dem späteren Vorgänger B bei 10 und endet bei 12. Projektdauer 12 Stunden.",
+    "erklaerungLang": "Beim Vorwärtsrechnen gilt FEZ = FAZ + Dauer, und FAZ ist das größte FEZ aller Vorgänger.\n• A läuft 0–4; B (6 Std.) 4–10 und C (3 Std.) 4–7 starten gleichzeitig.\n• D hat zwei Vorgänger und beginnt beim späteren Ende, also bei 10 (B), und endet bei 12.\n• Die Projektdauer ist das FEZ des letzten Vorgangs: 12 Stunden.\nMerke: Vorwärts zählt immer der längste Weg.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Netzplan"
+    },
+    "wissenspunkt": {
+      "id": "M01-netzplan-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-988",
+    "pruefungsteil": "AP1",
+    "modul": "M01",
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "netzplan",
+    "schwierigkeit": 3,
+    "frage": "Für die Umstellung auf ein neues Ticketsystem liegt der Netzplan vor (Dauer in Tagen). Berechne Gesamtpuffer und freien Puffer jedes Vorgangs.",
+    "vorgaenge": [
+      {
+        "id": "A",
+        "name": "Anforderungen",
+        "dauer": 3,
+        "vorgaenger": []
+      },
+      {
+        "id": "B",
+        "name": "Server einrichten",
+        "dauer": 4,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "C",
+        "name": "Daten übernehmen",
+        "dauer": 2,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "D",
+        "name": "Benutzer schulen",
+        "dauer": 1,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "E",
+        "name": "Echtbetrieb",
+        "dauer": 1,
+        "vorgaenger": [
+          "B",
+          "C",
+          "D"
+        ]
+      }
+    ],
+    "gegeben": {
+      "A": {
+        "faz": 0,
+        "fez": 3,
+        "saz": 0,
+        "sez": 3
+      },
+      "B": {
+        "faz": 3,
+        "fez": 7,
+        "saz": 3,
+        "sez": 7
+      },
+      "C": {
+        "faz": 3,
+        "fez": 5,
+        "saz": 5,
+        "sez": 7
+      },
+      "D": {
+        "faz": 3,
+        "fez": 4,
+        "saz": 6,
+        "sez": 7
+      },
+      "E": {
+        "faz": 7,
+        "fez": 8,
+        "saz": 7,
+        "sez": 8
+      }
+    },
+    "abfrage": {
+      "felder": [
+        "gp",
+        "fp"
+      ]
+    },
+    "gewichte": {
+      "gesamt": 5
+    },
+    "erklaerungKurz": "GP = SAZ − FAZ; FP = kleinstes FAZ der Nachfolger − eigenes FEZ (am Ende: Projektdauer − FEZ). C: GP 2, FP 2; D: GP 3, FP 3; A, B, E liegen ohne Puffer auf dem kritischen Weg.",
+    "erklaerungLang": "Gesamtpuffer und freier Puffer sagen, wie weit ein Vorgang sich verschieben darf.\n• GP = SAZ − FAZ: A, B und E haben 0 und liegen auf dem kritischen Weg; C hat 5 − 3 = 2, D hat 6 − 3 = 3.\n• FP = kleinstes FAZ der Nachfolger − eigenes FEZ: für C und D ist das FAZ von E (7); C: 7 − 5 = 2, D: 7 − 4 = 3.\n• Hier sind GP und FP gleich, weil E direkt auf C und D folgt und nichts weiter verschoben werden muss.\nMerke: GP betrifft das ganze Projektende, FP nur den nächsten Nachfolger.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
+    },
+    "wissenspunkt": {
+      "id": "M01-puffer",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-989",
+    "pruefungsteil": "AP1",
+    "modul": "M01",
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "netzplan",
+    "schwierigkeit": 2,
+    "frage": "Ein Schulungsraum wird mit neuen Arbeitsplätzen ausgestattet (Dauer in Tagen). Ergänze FAZ, FEZ, SAZ, SEZ und GP aller Vorgänge, kreuze den kritischen Pfad an und nenne die Projektdauer.",
+    "vorgaenge": [
+      {
+        "id": "A",
+        "name": "Bedarf erheben",
+        "dauer": 2,
+        "vorgaenger": []
+      },
+      {
+        "id": "B",
+        "name": "Geräte bestellen",
+        "dauer": 5,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "C",
+        "name": "Netz verkabeln",
+        "dauer": 3,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "D",
+        "name": "Geräte aufbauen",
+        "dauer": 2,
+        "vorgaenger": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": "E",
+        "name": "Abnahme",
+        "dauer": 1,
+        "vorgaenger": [
+          "D"
+        ]
+      }
+    ],
+    "gegeben": {
+      "A": {
+        "faz": 0
+      }
+    },
+    "abfrage": {
+      "felder": [
+        "faz",
+        "fez",
+        "saz",
+        "sez",
+        "gp"
+      ],
+      "kritischerPfad": true,
+      "projektdauer": true
+    },
+    "gewichte": {
+      "vorgang": {
+        "A": 1
+      },
+      "vorgangSonst": 2,
+      "kritischerPfad": 1,
+      "projektdauer": 1
+    },
+    "erklaerungKurz": "Vorwärts: FEZ = FAZ + Dauer, FAZ = größtes FEZ der Vorgänger. Rückwärts: SAZ = SEZ − Dauer, SEZ = kleinstes SAZ der Nachfolger. GP = SAZ − FAZ; kritisch ist A–B–D–E mit 10 Tagen, C hat 2 Tage Puffer.",
+    "erklaerungLang": "Netzplan: erst vorwärts rechnen (FAZ, FEZ), dann rückwärts (SAZ, SEZ), danach der Puffer.\n• Vorwärts: A 0–2, B 2–7, C 2–5, D 7–9, E 9–10; FAZ von D ist das größte FEZ der Vorgänger (B mit 7).\n• Rückwärts: E SEZ 10; D SAZ 7; B SAZ 2; C SEZ 7, SAZ 4. GP = SAZ − FAZ: C hat 2 Tage Puffer, alle anderen 0.\n• Kritischer Pfad (GP = 0): A–B–D–E, Projektdauer 10 Tage.\nMerke: Der kritische Pfad ist der Weg ohne Puffer und bestimmt die Projektdauer.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Netzplan"
+    },
+    "wissenspunkt": {
+      "id": "M01-netzplan-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-996",
+    "pruefungsteil": "AP1",
+    "modul": "M01",
+    "thema": "Projektmerkmale & Meilensteine",
+    "gebiet": "A1",
+    "typ": "freitext",
+    "schwierigkeit": 1,
+    "frage": "Nennen Sie drei Merkmale, an denen man ein Projekt erkennt.",
+    "musterloesung": "Ein Projekt ist zeitlich begrenzt, einmalig, hat ein festgelegtes Ziel und ein begrenztes Budget.",
+    "punkteliste": {
+      "nennungen": 3,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "zeitlich begrenzt",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "zeitlich",
+              "Termin",
+              "Anfang",
+              "Ende",
+              "befristet"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "einmalig",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "einmalig",
+              "Einmaligkeit",
+              "neuartig"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "festgelegtes Ziel",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Ziel",
+              "Zielvorgabe"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "begrenzte Mittel",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Budget",
+              "Mittel",
+              "Ressourcen",
+              "Kosten"
+            ]
+          ]
+        }
+      ]
+    },
+    "erklaerungKurz": "Projekte sind einmalige, befristete Vorhaben mit klarem Ziel und begrenzten Mitteln.",
+    "erklaerungLang": "Ein Projekt erkennt man an Merkmalen, die es von der Routinearbeit unterscheiden.\n• Zeitlich begrenzt: es gibt einen Anfang und ein Ende.\n• Einmalig: das Vorhaben ist in dieser Form neuartig, nicht wiederkehrend.\n• Festgelegtes Ziel und begrenzte Mittel (Budget, Personal, Ressourcen) gehören ebenfalls dazu; drei davon genügen.\nMerke: Befristet, einmalig, zielgerichtet, begrenzte Mittel – das ist ein Projekt.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Merkmale eines Projektes",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Projektmerkmale"
+    },
+    "wissenspunkt": {
+      "id": "M01-projektmerkmale",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-998",
+    "pruefungsteil": "AP1",
+    "modul": "M01",
+    "thema": "Machbarkeit & Kalkulation",
+    "gebiet": "A1",
+    "typ": "rechenweg",
+    "schwierigkeit": 2,
+    "frage": "Ein Betrieb schult sechs Beschäftigte zu je 300 € und bucht diese Schulung für drei Standorte. Dazu kommen 3.600 € Lizenzkosten und 1.800 € für die Einrichtung. Berechne die Gesamtkosten.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "z1",
+        "name": "Schulung je Standort",
+        "wert": 1800,
+        "punkte": 1
+      },
+      {
+        "id": "z2",
+        "name": "Schulung gesamt",
+        "wert": 5400,
+        "punkte": 1,
+        "folge": "z1*3"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Gesamtkosten",
+      "wert": 10800,
+      "punkte": 2,
+      "folge": "3600+z2+1800"
+    },
+    "musterweg": [
+      "Schulung = 6 · 300 € = 1.800 €",
+      "Schulung · 3 = 5.400 €",
+      "3.600 € + 5.400 € + 1.800 € = 10.800 €"
+    ],
+    "erklaerungKurz": "Erst die Schulung je Standort, dann für drei Standorte, dann Lizenz und Einrichtung dazu.",
+    "erklaerungLang": "Mehrstufige Kostenrechnung: erst die Teilbeträge, dann die Summe.\n• Schulung je Standort: 6 · 300 € = 1.800 €.\n• Für drei Standorte: 1.800 € · 3 = 5.400 €.\n• Dazu Lizenz und Einrichtung: 3.600 € + 5.400 € + 1.800 € = 10.800 €.\nMerke: Erst die Teilposten ausrechnen, dann alles zur Gesamtsumme addieren.",
+    "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.02 Vor-/Nachkalkulation"
+    },
+    "wissenspunkt": {
+      "id": "M01-kalkulation",
+      "naehe": "kern"
+    }
   }
 ]

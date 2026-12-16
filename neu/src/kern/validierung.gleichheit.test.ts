@@ -112,7 +112,9 @@ describe.each(QUELLEN)("gleich %s", (_n, L) => {
       expect(geseedet(0, () => K(x)), JSON.stringify(x)).toEqual(geseedet(0, () => L.validateFragen!(x)));
   });
   it.each([0, 1, 2, 3])("verdorben, Viertel %i der festen Auswahl", (h) => {
-    const { auswahl } = auswahlAus(bekannte(FRAGEN as unknown as Q[], L));
+    /* R424: `punkteliste` (Freitext mit Bewertungspunkten, PLAN_IHK_TYPEN) kennt logik.js nicht – verdorbene
+       Punktelisten meldet nur der Kern. Unverdorben vergleicht sie der Ganz-Pool-Test oben. */
+    const { auswahl } = auswahlAus(bekannte(FRAGEN as unknown as Q[], L).filter((q) => !(q as { punkteliste?: unknown }).punkteliste));
     let fehlerSumme = 0;
     auswahl.forEach((q, i) => {
       if (Math.floor((i * 4) / auswahl.length) !== h) return;
