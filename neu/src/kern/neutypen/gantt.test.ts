@@ -78,6 +78,31 @@ describe("gantt – richtig, falsch, gleichwertig, leer", () => {
     expect(richtige(FRAGE, alle)).toEqual(["D.nach.B"]);
     expect(nachId(FRAGE, alle)["B.nach.A"]?.grund).toMatch(/Abzug/);
   });
+  it("alles ankreuzen bringt nie volle Punkte; die Musterkreuze plus eines zu viel verlieren je Zeile ein Paar", () => {
+    const alle = { vorgaenger: { B: ["A", "C", "D"], C: ["A", "B", "D"], D: ["A", "B", "C"] } };
+    const punkte = (w: unknown) => urteile(FRAGE, w).filter((u) => u.vorschlag).reduce((n, u) => n + u.punkte, 0);
+    expect(neuGrade(FRAGE, { werte: alle })).toBe(false);
+    expect(punkte(alle)).toBe(0.5);   // nur D.nach.B, von 2,0 aus den Paaren
+    expect(punkte(alle)).toBeLessThan(2);
+    /* B und C haben nur den Vorgaenger A: ein Kreuz zu viel hebt ihn auf; D ({B,C}) behaelt eines. */
+    const einsZuViel = { vorgaenger: { B: ["A", "C"], C: ["A", "B"], D: ["B", "C", "A"] } };
+    expect(richtige(FRAGE, einsZuViel)).toEqual(["D.nach.B"]);
+    /* genau die Muster-Kreuze: alle drei Zeilen voll */
+    expect(punkte({ vorgaenger: { B: ["A"], C: ["A"], D: ["B", "C"] } })).toBe(2);
+  });
+});
+
+describe("gantt – Zeitachse ab 0", () => {
+  const NULL = { ...FRAGE, zeitachse: { von: 0, bis: 10, einheit: "Tag" } };
+  it("von 0 ist gueltig; gerechnet wird ab Tag 1, Tag 0 ist nie richtig", () => {
+    expect(befunde(NULL)).toEqual([]);
+    expect(neuLoesung(NULL).werte).toEqual(neuLoesung(FRAGE).werte);
+    expect(neuGrade(NULL, neuLoesung(NULL))).toBe(true);
+    expect(richtige({ ...NULL, abfrage: { balken: true }, gewichte: { balken: 1 } }, { zeiten: { B: zeit("3", "4"), C: zeit("3", "6"), D: zeit("9", "9") } })).toEqual([]);   // um einen Tag verschoben: B, C falsch, D weder richtig (8) noch max(4, 6)+1
+    const ohneA = { ...OHNE, zeitachse: NULL.zeitachse, gegeben: undefined };
+    expect(richtige(ohneA, { zeiten: { A: zeit("0", "2") } })).toEqual([]);
+    expect(richtige(ohneA, { zeiten: { A: zeit("1", "3") } })).toEqual(["A.balken"]);
+  });
 });
 
 describe("gantt – Folgefehler", () => {

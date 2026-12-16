@@ -14,8 +14,11 @@ import { SIM_TYPEN } from "./fragetypen.ts";
      Simulation bisher nie zog; sie bewertet `gradeSim` schon heute (Teilpunkte: `kern/teilpunkte.ts`).
    · OFFENE AUFGABEN (V4): freitext, erklaeren – gibt es keine Maschinen-Note; der Lerner bewertet nach
      der Abgabe selbst gegen die Musterloesung (0 / ½ / 1, `OFFENE_TYPEN`).
-   ⛔ Nicht dabei (nicht gemessen, nur „ggf.“ im Bericht): fehlersuche, matrix, beschriftung. */
-export const SIM_ZUSATZ: string[] = ["rechenassistent", "kalkulation", "konsole", "freitext", "erklaeren"];
+   ⛔ Nicht dabei (nicht gemessen, nur „ggf.“ im Bericht): fehlersuche, matrix, beschriftung.
+   · NEUE IHK-TYPEN (Runde 424, 16.12.2026, F4: ab 3 Pool-Fragen): felder (6), rechenweg, netzplan, gantt, struktogramm,
+     diagramm (je 3). ⛔ `code` nicht: 2 der 3 Fragen sind SQL (Nutzer-Vorgabe „außer SQL“), ohne SQL bleibt 1 Frage. */
+export const SIM_ZUSATZ: string[] = ["rechenassistent", "kalkulation", "konsole", "freitext", "erklaeren",
+  "felder", "rechenweg", "netzplan", "gantt", "struktogramm", "diagramm"];
 /** Die offenen Typen: keine Maschinen-Wertung, Selbstbewertung nach der Abgabe. */
 export const OFFENE_TYPEN: string[] = ["freitext", "erklaeren"];
 /** Alle Typen, die in der Pruefungssimulation vorkommen duerfen. */

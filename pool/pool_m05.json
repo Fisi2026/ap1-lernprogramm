@@ -2474,5 +2474,130 @@
     "erklaerungKurz": "2 Stunden Aufwand gegen 13 vermiedene Produktionsfehler je Quartal (18 auf 5) ist ein Quick Win. 8 Personenmonate für 6 verkaufte Stück lohnen sich nicht.",
     "erklaerungLang": "Auch im Qualitätsmanagement werden Maßnahmen nach ihrem Verhältnis von Aufwand und Wirkung ausgewählt.\n• Die Review-Checkliste kostet zwei Stunden und senkt die Produktionsfehler messbar von 18 auf 5 je Quartal – ein Quick Win, den man sofort umsetzt und dessen Wirkung sich sogar belegen lässt.\n• Das ISO-9001-System kostet 14 Monate und 90.000 Euro, ist aber strategisch: Ohne Zertifikat fallen ab dem kommenden Jahr drei Großkunden weg, der Aufwand ist also faktisch eine Marktzutrittsbedingung (ISO = International Organization for Standardization).\n• Die neue Ablage der Prüfprotokolle kostet wenig, hat aber nachweislich nichts bewirkt – die Suchzeit blieb bei 2 Minuten; so etwas macht man nur nebenbei.\n• Das eigene Zertifizierungsverfahren für sechs verkaufte Stück ist zu vermeiden.\nMerke: Eine QM-Maßnahme rechtfertigt sich nicht dadurch, dass sie gründlich ist, sondern dadurch, dass sie eine messbare Wirkung hat oder eine Anforderung erfüllt, ohne die man nicht am Markt bleibt.",
     "verweis": "Modul 01, Abschnitt 1.2 – Aufwand-Nutzen-Matrix (Priorisierung von Vorhaben)"
+  },
+  {
+    "id": "M05-973",
+    "pruefungsteil": "AP1",
+    "modul": "M05",
+    "thema": "Testprotokoll",
+    "gebiet": "A3",
+    "typ": "struktogramm",
+    "schwierigkeit": 3,
+    "frage": "Fünf Testfälle werden nacheinander ausgeführt. Jede Abweichung von Ist und Soll zählt als Fehler; am Ende wird die Fehlerzahl ausgegeben. Erstelle das Struktogramm mit einer Zählschleife.",
+    "bausteine": [
+      "fehler := 0",
+      "i von 1 bis 5",
+      "Testfall i ausführen",
+      "ist <> soll",
+      "ist = soll",
+      "fehler := fehler + 1",
+      "Ausgabe fehler"
+    ],
+    "soll": {
+      "art": "folge",
+      "kinder": [
+        {
+          "art": "anweisung",
+          "text": "fehler := 0",
+          "id": "b1",
+          "punkte": 0.5
+        },
+        {
+          "art": "zaehle",
+          "bed": "i von 1 bis 5",
+          "rumpf": [
+            {
+              "art": "anweisung",
+              "text": "Testfall i ausführen",
+              "id": "b3",
+              "punkte": 0.5
+            },
+            {
+              "art": "wenn",
+              "bed": "ist <> soll",
+              "ja": [
+                {
+                  "art": "anweisung",
+                  "text": "fehler := fehler + 1",
+                  "id": "b5",
+                  "punkte": 1
+                }
+              ],
+              "nein": [],
+              "id": "b4",
+              "punkte": 1
+            }
+          ],
+          "id": "b2",
+          "punkte": 1
+        },
+        {
+          "art": "anweisung",
+          "text": "Ausgabe fehler",
+          "id": "b6",
+          "punkte": 0.5
+        }
+      ]
+    },
+    "erklaerungKurz": "Der Zähler wird vor der Schleife auf 0 gesetzt, sonst ginge er in jedem Durchlauf verloren.",
+    "alternativ": [
+      {
+        "art": "folge",
+        "kinder": [
+          {
+            "art": "anweisung",
+            "text": "fehler := 0",
+            "id": "b1",
+            "punkte": 0.5
+          },
+          {
+            "art": "zaehle",
+            "bed": "i von 1 bis 5",
+            "rumpf": [
+              {
+                "art": "anweisung",
+                "text": "Testfall i ausführen",
+                "id": "b3",
+                "punkte": 0.5
+              },
+              {
+                "art": "wenn",
+                "bed": "ist = soll",
+                "ja": [],
+                "nein": [
+                  {
+                    "art": "anweisung",
+                    "text": "fehler := fehler + 1",
+                    "id": "b5",
+                    "punkte": 1
+                  }
+                ],
+                "id": "b4",
+                "punkte": 1
+              }
+            ],
+            "id": "b2",
+            "punkte": 1
+          },
+          {
+            "art": "anweisung",
+            "text": "Ausgabe fehler",
+            "id": "b6",
+            "punkte": 0.5
+          }
+        ]
+      }
+    ],
+    "erklaerungLang": "Eine Zählschleife wiederholt einen Rumpf eine feste Anzahl von Malen.\n• Der Zähler fehler := 0 steht vor der Schleife; sonst würde er in jedem Durchlauf neu auf 0 gesetzt.\n• Im Rumpf wird der Testfall ausgeführt und mit einer Verzweigung geprüft: ist <> soll erhöht fehler um 1.\n• Nach der Schleife wird die Fehlerzahl ausgegeben. Die umgekehrte Prüfung ist gleichwertig, wenn ist = soll der Fall ohne Fehler bleibt.\nMerke: Zähler vor der Schleife setzen, Ergebnis danach ausgeben.",
+    "verweis": "Modul 05, Abschnitt 5.2, Beispiel Testprotokoll Büroarbeitsplatz",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-05.02, T2-03.02"
+    },
+    "wissenspunkt": {
+      "id": "M05-testprotokoll-inhalt",
+      "naehe": "kern"
+    }
   }
 ]

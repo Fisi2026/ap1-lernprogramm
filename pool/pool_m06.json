@@ -7513,5 +7513,405 @@
     "erklaerungKurz": "Die CIA-Triade umfasst Vertraulichkeit, Integrität und Verfügbarkeit.",
     "erklaerungLang": "Die klassische CIA-Triade besteht aus Vertraulichkeit, Integrität und Verfügbarkeit.\n• Vertraulichkeit bedeutet, dass Informationen nur befugten Personen zugänglich sind.\n• Integrität stellt sicher, dass Daten korrekt und unverändert (unverfälscht) bleiben.\n• Verfügbarkeit gewährleistet, dass Systeme und Daten bei Bedarf zugänglich und nutzbar sind.\nMerke: Authentizität ist zwar ebenfalls ein wichtiges Schutzziel, gehört aber nicht zur klassischen CIA-Triade.",
     "verweis": "Modul 06, Abschnitt 6.1 – Schutzziele der Informationssicherheit"
+  },
+  {
+    "id": "M06-995",
+    "pruefungsteil": "AP2",
+    "modul": "M06",
+    "thema": "RAID-Systeme",
+    "gebiet": "B2",
+    "typ": "freitext",
+    "schwierigkeit": 2,
+    "frage": "Ein Kunde möchte zwei Festplatten als RAID 1 betreiben. Nennen Sie zwei Vorteile dieses Verbunds.",
+    "musterloesung": "Fällt eine Platte aus, bleiben die Daten auf der zweiten erhalten. Lesezugriffe können auf beide Platten verteilt werden und werden dadurch schneller. Der Verbund ist einfach einzurichten.",
+    "punkteliste": {
+      "nennungen": 2,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Bei Ausfall einer Platte bleiben die Daten erhalten",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Ausfall",
+              "fällt",
+              "defekt"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Lesezugriffe werden schneller",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "schneller",
+              "Geschwindigkeit",
+              "Leseleistung"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Einfach einzurichten",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "einfach",
+              "unkompliziert"
+            ]
+          ]
+        }
+      ]
+    },
+    "erklaerungKurz": "RAID 1 spiegelt die Daten: ein Plattenausfall kostet keine Daten, gelesen werden kann von beiden Platten.",
+    "erklaerungLang": "RAID 1 spiegelt die Daten auf zwei Platten.\n• Fällt eine Platte aus, bleiben die Daten auf der zweiten erhalten.\n• Gelesen werden kann von beiden Platten, was Lesezugriffe beschleunigen kann.\n• Der Verbund ist einfach einzurichten; dafür bleibt nur die Kapazität einer Platte nutzbar.\nMerke: RAID 1 = Spiegelung: Ausfallsicherheit durch eine zweite Kopie.",
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
+    "wissenspunkt": {
+      "id": "M06-raid-level",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M06-996",
+    "pruefungsteil": "AP1",
+    "modul": "M06",
+    "thema": "Backup & Verfügbarkeit",
+    "gebiet": "A3",
+    "typ": "erklaeren",
+    "schwierigkeit": 2,
+    "frage": "Erläutern Sie, warum eine Datensicherung außer Haus gelagert werden sollte und was dabei zu beachten ist.",
+    "musterloesung": "Brand, Wasser oder Diebstahl im Gebäude zerstören sonst Original und Sicherung zugleich. Die ausgelagerte Sicherung muss verschlüsselt werden, damit Unbefugte sie nicht lesen können.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Schutz vor Brand oder Diebstahl im Gebäude",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Brand",
+              "Feuer",
+              "Diebstahl",
+              "Wasser",
+              "Hochwasser"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Die ausgelagerte Sicherung verschlüsseln",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "verschlüsseln",
+              "Verschlüsselung",
+              "verschlüsselt"
+            ]
+          ]
+        }
+      ]
+    },
+    "erklaerungKurz": "Eine Sicherung im selben Raum fällt demselben Schaden zum Opfer; außer Haus muss sie vor fremdem Zugriff geschützt sein.",
+    "erklaerungLang": "Eine Sicherung im selben Raum ist demselben Schaden ausgesetzt wie das Original.\n• Brand, Wasser oder Diebstahl zerstören sonst Original und Sicherung zugleich.\n• Außer Haus ist die Sicherung nicht mehr unter eigener Kontrolle (Transport, fremder Lagerort), deshalb muss sie verschlüsselt sein, damit Unbefugte sie nicht lesen können.\nMerke: Räumlich trennen und verschlüsseln.",
+    "verweis": "Modul 06, Abschnitt 6.4 3-2-1-Regel",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 3-2-1"
+    },
+    "wissenspunkt": {
+      "id": "M06-backup-strategie",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M06-997",
+    "pruefungsteil": "AP1",
+    "modul": "M06",
+    "thema": "Backup & Verfügbarkeit",
+    "gebiet": "A3",
+    "typ": "felder",
+    "schwierigkeit": 2,
+    "frage": "Nenne zwei Sicherungsarten und gib je an, welche Dateien gesichert werden.",
+    "spalten": [
+      "Sicherungsart",
+      "Was wird gesichert?"
+    ],
+    "zeilenFrei": true,
+    "nennungen": 2,
+    "zeilen": [
+      [
+        {
+          "id": "v",
+          "art": "text",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Vollsicherung",
+              "Komplettsicherung"
+            ]
+          ],
+          "muster": "Vollsicherung"
+        },
+        {
+          "id": "vw",
+          "art": "auswahl",
+          "punkte": 1,
+          "optionen": [
+            "alle Dateien",
+            "Änderungen seit der letzten Sicherung",
+            "Änderungen seit der letzten Vollsicherung"
+          ],
+          "loesungIndex": 0
+        }
+      ],
+      [
+        {
+          "id": "i",
+          "art": "text",
+          "punkte": 1,
+          "begriffe": [
+            "inkrementell"
+          ],
+          "muster": "inkrementelle Sicherung"
+        },
+        {
+          "id": "iw",
+          "art": "auswahl",
+          "punkte": 1,
+          "optionen": [
+            "alle Dateien",
+            "Änderungen seit der letzten Sicherung",
+            "Änderungen seit der letzten Vollsicherung"
+          ],
+          "loesungIndex": 1
+        }
+      ],
+      [
+        {
+          "id": "d",
+          "art": "text",
+          "punkte": 1,
+          "begriffe": [
+            "differenziell"
+          ],
+          "muster": "differenzielle Sicherung"
+        },
+        {
+          "id": "dw",
+          "art": "auswahl",
+          "punkte": 1,
+          "optionen": [
+            "alle Dateien",
+            "Änderungen seit der letzten Sicherung",
+            "Änderungen seit der letzten Vollsicherung"
+          ],
+          "loesungIndex": 2
+        }
+      ]
+    ],
+    "erklaerungKurz": "Voll: alles; inkrementell: seit der letzten Sicherung gleich welcher Art; differenziell: seit der letzten Vollsicherung.",
+    "erklaerungLang": "Die drei Sicherungsarten unterscheiden sich darin, wie viele Daten sie sichern.\n• Die Vollsicherung sichert alle Dateien, unabhängig vom Stand der letzten Sicherung.\n• Die inkrementelle Sicherung sichert nur, was sich seit der letzten Sicherung (gleich welcher Art) geändert hat.\n• Die differenzielle Sicherung sichert alles, was sich seit der letzten Vollsicherung geändert hat. Gefragt waren zwei der drei Arten.\nMerke: Voll: alles; inkrementell: seit zuletzt; differenziell: seit der letzten Vollsicherung.",
+    "verweis": "Modul 06, Abschnitt 6.4 Datensicherung und Backup-Verfahren",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Backup-Verfahren"
+    },
+    "wissenspunkt": {
+      "id": "M06-sicherungsarten",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M06-998",
+    "pruefungsteil": "AP1",
+    "modul": "M06",
+    "thema": "Schutzziele (CIA)",
+    "gebiet": "A3",
+    "typ": "felder",
+    "schwierigkeit": 1,
+    "frage": "Nenne zu jedem Vorfall das verletzte Schutzziel und eine passende Gegenmaßnahme.",
+    "spalten": [
+      "Vorfall",
+      "Schutzziel",
+      "Maßnahme"
+    ],
+    "zeilen": [
+      [
+        {
+          "fest": "Ein Unbefugter liest Kundendaten mit."
+        },
+        {
+          "id": "s1",
+          "art": "auswahl",
+          "punkte": 1,
+          "optionen": [
+            "Vertraulichkeit",
+            "Integrität",
+            "Verfügbarkeit"
+          ],
+          "loesungIndex": 0
+        },
+        {
+          "id": "m1",
+          "art": "text",
+          "punkte": 1,
+          "begriffe": [
+            "Verschlüsselung"
+          ],
+          "muster": "Verschlüsselung der Daten"
+        }
+      ],
+      [
+        {
+          "fest": "Der Server steht nach einem Stromausfall still."
+        },
+        {
+          "id": "s2",
+          "art": "auswahl",
+          "punkte": 1,
+          "optionen": [
+            "Vertraulichkeit",
+            "Integrität",
+            "Verfügbarkeit"
+          ],
+          "loesungIndex": 2
+        },
+        {
+          "id": "m2",
+          "art": "text",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "USV",
+              "Notstrom"
+            ]
+          ],
+          "muster": "USV einsetzen"
+        }
+      ]
+    ],
+    "erklaerungKurz": "Mitlesen verletzt die Vertraulichkeit, Stillstand die Verfügbarkeit.",
+    "erklaerungLang": "Die drei Schutzziele Vertraulichkeit, Integrität und Verfügbarkeit ordnen Vorfälle und Maßnahmen.\n• Unbefugtes Mitlesen verletzt die Vertraulichkeit; dagegen hilft Verschlüsselung.\n• Ein Serverstillstand nach Stromausfall verletzt die Verfügbarkeit; dagegen hilft eine USV (Notstrom).\nMerke: Mitlesen: Vertraulichkeit; Stillstand: Verfügbarkeit.",
+    "verweis": "Modul 06, Abschnitt 6.1 CIA-Schutzziele",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.01 CIA"
+    },
+    "wissenspunkt": {
+      "id": "M06-schutzziele",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M06-999",
+    "pruefungsteil": "AP2",
+    "modul": "M06",
+    "thema": "RAID-Systeme",
+    "gebiet": "B2",
+    "typ": "felder",
+    "schwierigkeit": 2,
+    "frage": "Ein Server erhält vier Platten zu je 2 TB. Ergänze die Tabelle zu den RAID-Verbünden.",
+    "spalten": [
+      "RAID-Level",
+      "Nutzbare Kapazität",
+      "Wie viele Platten dürfen sicher ausfallen?",
+      "Prinzip der Ausfallsicherheit"
+    ],
+    "zeilen": [
+      [
+        {
+          "fest": "RAID 5"
+        },
+        {
+          "id": "k5",
+          "art": "zahl",
+          "punkte": 1,
+          "loesung": [
+            6
+          ],
+          "einheit": "TB"
+        },
+        {
+          "id": "a5",
+          "art": "auswahl",
+          "punkte": 1,
+          "optionen": [
+            "keine",
+            "eine",
+            "zwei"
+          ],
+          "loesungIndex": 1
+        },
+        {
+          "id": "p5",
+          "art": "text",
+          "punkte": 1,
+          "begriffe": [
+            "Parität"
+          ],
+          "muster": "verteilte Parität"
+        }
+      ],
+      [
+        {
+          "fest": "RAID 6"
+        },
+        {
+          "id": "k6",
+          "art": "zahl",
+          "punkte": 1,
+          "loesung": [
+            4
+          ],
+          "einheit": "TB"
+        },
+        {
+          "id": "a6",
+          "art": "auswahl",
+          "punkte": 1,
+          "optionen": [
+            "keine",
+            "eine",
+            "zwei"
+          ],
+          "loesungIndex": 2
+        },
+        {
+          "id": "p6",
+          "art": "text",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "doppelte",
+              "zweifache",
+              "zwei"
+            ],
+            "Parität"
+          ],
+          "muster": "doppelte Parität"
+        }
+      ]
+    ],
+    "erklaerungKurz": "RAID 5 verliert eine Platte an die Parität, RAID 6 zwei.",
+    "erklaerungLang": "Die nutzbare Kapazität hängt davon ab, wie viele Platten für Redundanz gebraucht werden.\n• RAID 5 mit vier Platten zu 2 TB: eine Platte an Parität, 3 · 2 TB = 6 TB; eine Platte darf ausfallen.\n• RAID 6: zwei Platten an Parität, 2 · 2 TB = 4 TB; zwei Platten dürfen ausfallen.\n• Die Parität liegt bei RAID 5 verteilt auf allen Platten, bei RAID 6 doppelt.\nMerke: RAID 5 verliert eine, RAID 6 zwei Platten an die Parität.",
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "wichtigkeit": {
+      "ap1": 0,
+      "ap2": 3,
+      "grund": "ZPA 2024: T2 Z. 1501 RAID"
+    },
+    "wissenspunkt": {
+      "id": "M06-raid-kapazitaet",
+      "naehe": "kern"
+    }
   }
 ]

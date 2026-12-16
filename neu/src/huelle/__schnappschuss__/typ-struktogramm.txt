@@ -1,0 +1,42 @@
+navigation "Bereiche"
+  button "Startseite"
+  button "Üben"
+  button "Klausurvorbereitung"
+  button "Tagesserie"
+  button "Fehler-Deck"
+  button "Markierte Fragen"
+  button "Prüfungssimulation"
+  button "Rechen-Generator"
+  button "Netzplan"
+  button "Gantt"
+  button "Glossar"
+  button "Spickzettel"
+  button "Kurs"
+  button "Statistik"
+  button "Einstellungen"
+main
+  banner
+    heading "Einzelne Frage" [Ebene 1]
+  heading "Einzelne Frage" [Ebene 2]
+  img "Schwierigkeit 2 von 4"
+  button "Zum gezielten Wiederholen markieren"
+  button "⚑ Frage melden"
+  checkbox "Diese Bedienhilfe nicht mehr zeigen" [checked=false]
+  group "Neuer Block"
+    combobox "Art des neuen Blocks"
+      option "Anweisung"
+      option "Verzweigung (wenn)"
+      option "Solange-Schleife (kopfgesteuert)"
+      option "Wiederhole-bis-Schleife (fußgesteuert)"
+      option "Zählschleife"
+      option "Fallauswahl"
+    combobox "Einfügen in"
+      option "Oberste Ebene"
+    button "Einfügen"
+  list
+    listitem
+  figure "Struktogramm"
+  button "Antwort prüfen" [gesperrt]
+  button "Aufgeben"
+  button "Zur Startseite"
+  button "Normal weiterüben"

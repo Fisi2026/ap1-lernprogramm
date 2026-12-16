@@ -18,7 +18,9 @@ import {
   vorschlagMinuten, bewerte, ergebnis, jeAufgabe, verbucheSimulation, istFallTeil, istSimKarte,
   verbucheSelbstbewertung, offeneFragen,
 } from "./simulation";
-import { istOffen } from "./teilpunkte.ts";
+import { bestaetigbar, istOffen } from "./teilpunkte.ts";
+/* R424: Freitext MIT Punkteliste ist offen, wird aber selbst bewertet (bestaetigbar) und kommt ins Deck wie jede Frage. */
+const selbstBewertet = (f: Parameters<typeof istOffen>[0]): boolean => istOffen(f) && !bestaetigbar(f as never);
 
 const stand = leererStand() as Lernstand;
 const PUNKTE = AP1_AUFGABEN.map((a) => a.punkte);
@@ -206,7 +208,7 @@ describe("Das Verbuchen am Ende", () => {
     const s = verbucheSimulation(stand, fragen, korrekt, e, 600, JETZT);
     const deck = Object.keys(s.fehlerDeck as object);
     const falsche = fragen
-      .filter((f, i) => korrekt[i]! < 0.5 && !istFallTeil(f) && !istOffen(f))   /* offene: erst mit der Selbstbewertung */
+      .filter((f, i) => korrekt[i]! < 0.5 && !istFallTeil(f) && !selbstBewertet(f))   /* offene: erst mit der Selbstbewertung */
       .map((f) => f.id);
     expect(deck.sort()).toEqual([...new Set(falsche)].sort());
   });
@@ -232,7 +234,7 @@ describe("Das Verbuchen am Ende", () => {
     const deck = Object.keys(s.fehlerDeck as object);
     for (const t of teile) expect(deck, t.id).not.toContain(t.id);
     /* Die echten Fragen liegen sehr wohl drin. */
-    expect(deck.length).toBe(mitFall.filter((f) => !istFallTeil(f) && !istOffen(f)).length);
+    expect(deck.length).toBe(mitFall.filter((f) => !istFallTeil(f) && !selbstBewertet(f)).length);
   });
 
   it("schreibt genau einen Eintrag in die Historie", () => {

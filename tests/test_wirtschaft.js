@@ -12,7 +12,11 @@ const FRAGEN = require("./fragen.js");
 (async () => {
   const w = await boot();
   const WT = w.WIRTSCHAFT_THEMEN;
-  const ap1 = FRAGEN.filter(f => f.pruefungsteil === "AP1" && f.modul !== "M09");
+  /* Runde 424 (16.12.2026): Die alte App kennt die neuen IHK-Typen nicht und laesst sie aus ihrem POOL – verglichen wird
+     wie in den Gleichheitstests nur, was `L.TYPEN` kennt (PLAN_IHK_TYPEN 10.2). */
+  const altTypen = w.L && Array.isArray(w.L.TYPEN) ? w.L.TYPEN : null;
+  check("alte Typenliste L.TYPEN ist da", altTypen !== null && altTypen.length > 10);
+  const ap1 = FRAGEN.filter(f => f.pruefungsteil === "AP1" && f.modul !== "M09" && altTypen.indexOf(f.typ) >= 0);
 
   // ── 1) Kuratierte Liste gegen den echten Pool ──────────────────────────────
   check("WIRTSCHAFT_THEMEN ist eine nicht-leere Liste", Array.isArray(WT) && WT.length > 0);

@@ -21,7 +21,7 @@ async function fuelle(z: Zelle, name: string, nutzer: UserEvent): Promise<void> 
 const punkte = (zeile: readonly Zelle[]): number => zeile.reduce((n, z) => n + ("art" in z ? z.punkte : 0), 0);
 
 export const FELDER_STICHPROBE: NeuStichprobe<"felder"> = {
-  ids: [],
+  ids: ["M06-999", "M02-990", "M06-998", "M04-995", "M04-992", "M06-997"],
   async bediene(f, nutzer) {
     const name = (r: number, c: number) => `${f.spalten[c] || `Spalte ${c + 1}`}, Zeile ${r + 1}`;
     if (f.zeilenFrei === true) {

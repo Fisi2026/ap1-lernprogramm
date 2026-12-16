@@ -59,7 +59,8 @@ async function zeichne(hash: string): Promise<string> {
   history.replaceState(null, "", hash);
  
   render(<App />);
-  await act(async () => {});
+  /* R424: die neuen Typen laden ihre Karte als eigenen Chunk – unter check.sh-Last kam er nicht im ersten Takt (7 Typ-Schnappschuesse rot). */
+  for (let i = 0; i < 3; i++) await act(async () => { await vi.dynamicImportSettled(); });
   return bedeutungsbaum(document.body);
 }
 

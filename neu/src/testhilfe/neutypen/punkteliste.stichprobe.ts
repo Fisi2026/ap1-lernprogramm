@@ -6,7 +6,7 @@ import { PUNKTELISTE } from "@/kern/neutypen/punkteliste";
 import type { NeuStichprobe } from "./vertrag";
 
 export const PUNKTELISTE_STICHPROBE: NeuStichprobe<"freitext"> = {
-  ids: [],
+  ids: ["M06-995", "M06-996", "M01-996"],
   async bediene(f, nutzer) {
     const loesung = PUNKTELISTE.loesung(f.punkteliste);
     if (f.punkteliste?.nennungen === undefined) {

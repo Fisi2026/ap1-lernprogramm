@@ -33,6 +33,19 @@ describe("rechenweg: Funde der Gegenpruefung", () => {
     expect(kurz(u(f, ["3 · 8 = 24 Stunden", "24 Stunden · 60 € = 1.440 €"]).n)).toEqual([true, true]);
     expect(kurz(u(f, ["1.440 Euro", "1.440 Euro + 19 % = 1.713,60 Euro"], "1.713,60").b)).toEqual([true, true]);
   });
+  it("8 (B1): Einheitenwoerter A, V, TiB, Bit, Byte hinter dem Zeilenwert werden kein Name", () => {
+    const t = { typ: "rechenweg", zwischen: [{ id: "a", wert: 6, punkte: 1 }, { id: "b", wert: 14, punkte: 1 }], ergebnis: { id: "e", wert: 20, punkte: 1 } };
+    const r = u(t, ["2 · 3 TiB = 6 TiB", "7 · 2 TiB = 14 TiB"], "20");
+    expect(kurz(r.a)).toEqual([true, true]);
+    expect(kurz(r.b)).toEqual([true, true]);
+    const p = { typ: "rechenweg", zwischen: [{ id: "p", wert: 12, punkte: 1 }, { id: "i", wert: 2.4, punkte: 1 }], ergebnis: { id: "e", wert: 2.4, punkte: 1 } };
+    const q = u(p, ["24 V · 0,5 A = 12 W", "12 W / 5 V = 2,4 A"], "2,4");
+    expect(kurz(q.p)).toEqual([true, true]);
+    expect(kurz(q.i)).toEqual([true, true]);
+  });
+  it("8b (B1): ein echter Name hinter der Zahl bleibt ein Name", () => {
+    expect(kurz(u(FRAGE, ["1.800 € Schulung", "Schulung · 3 = 5.400"]).z2)).toEqual([true, true]);
+  });
   it("5: pruefe meldet eine folge auf sich selbst oder im Kreis", () => {
     expect(befunde({ ...FRAGE, wege: undefined, zwischen: [{ id: "z1", wert: 1800, punkte: 1 }, { id: "z2", wert: 5400, punkte: 1, folge: "z2*1" }] })).not.toEqual([]);
     expect(befunde({ ...FRAGE, wege: undefined, zwischen: [{ id: "z1", wert: 1800, punkte: 1, folge: "z2/3" }, { id: "z2", wert: 5400, punkte: 1, folge: "z1*3" }] })).not.toEqual([]);
