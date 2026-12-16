@@ -75,7 +75,7 @@ const eintragOk = (x: Roh): boolean => {
 const strListe = (a: Roh): boolean => Array.isArray(a) && a.every(eintragOk);
 
 function pruefeFreitext(f: Roh, need: Need): void {
-  if (f.punkteliste != null) pruefePunkteliste(f.punkteliste, need);   // G0: optional, nicht in logik.js
+  if (f.punkteliste != null) pruefePunkteliste(f.punkteliste, need, f.musterloesung);   // G0: optional, nicht in logik.js
   need("musterloesung", typeof f.musterloesung === "string" && f.musterloesung.length > 0);
   if (f.schluesselbegriffe != null) {   // #76: optional, abwärtskompatibel
     const sb = f.schluesselbegriffe;

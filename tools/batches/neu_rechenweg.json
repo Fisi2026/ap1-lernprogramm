@@ -1,0 +1,36 @@
+[
+ {
+  "id": "M01-998", "pruefungsteil": "AP1", "modul": "M01", "thema": "Machbarkeit & Kalkulation", "gebiet": "A1", "typ": "rechenweg", "schwierigkeit": 2,
+  "frage": "Ein Betrieb schult sechs Beschäftigte zu je 300 € und bucht diese Schulung für drei Standorte. Dazu kommen 3.600 € Lizenzkosten und 1.800 € für die Einrichtung. Berechne die Gesamtkosten.",
+  "einheit": "€",
+  "zwischen": [
+   { "id": "z1", "name": "Schulung je Standort", "wert": 1800, "punkte": 1 },
+   { "id": "z2", "name": "Schulung gesamt", "wert": 5400, "punkte": 1, "folge": "z1*3" }
+  ],
+  "ergebnis": { "id": "e", "name": "Gesamtkosten", "wert": 10800, "punkte": 2, "folge": "3600+z2+1800" },
+  "musterweg": ["Schulung = 6 · 300 € = 1.800 €", "Schulung · 3 = 5.400 €", "3.600 € + 5.400 € + 1.800 € = 10.800 €"],
+  "erklaerungKurz": "Erst die Schulung je Standort, dann für drei Standorte, dann Lizenz und Einrichtung dazu."
+ },
+ {
+  "id": "M07-998", "pruefungsteil": "AP1", "modul": "M07", "thema": "Soll-Ist & Nachkalkulation", "gebiet": "A5", "typ": "rechenweg", "schwierigkeit": 2,
+  "frage": "Ein Techniker arbeitet an drei Tagen je 8 Stunden zu 60 € je Stunde (netto). Berechne den Bruttobetrag der Rechnung bei 19 % Umsatzsteuer.",
+  "einheit": "€",
+  "zwischen": [
+   { "id": "h", "name": "Stunden", "wert": 24, "punkte": 1 },
+   { "id": "n", "name": "Netto", "wert": 1440, "punkte": 1, "folge": "h*60" }
+  ],
+  "ergebnis": { "id": "b", "name": "Brutto", "wert": 1713.6, "punkte": 1, "folge": "n*1.19" },
+  "musterweg": ["3 · 8 Std. = 24 Std.", "24 Std. · 60 €/Std. = 1.440 €", "1.440 € + 19 % = 1.713,60 €"],
+  "erklaerungKurz": "Stunden mal Stundensatz ergibt netto; die Umsatzsteuer kommt als Aufschlag von 19 % dazu."
+ },
+ {
+  "id": "M02-998", "pruefungsteil": "AP1", "modul": "M02", "thema": "Bezugskalkulation & Skonto", "gebiet": "A2", "typ": "rechenweg", "schwierigkeit": 2,
+  "frage": "Ein Drucker kostet 2.000 €. Der Händler gewährt 10 % Rabatt und auf den rabattierten Preis 2 % Skonto. Berechne den Überweisungsbetrag.",
+  "einheit": "€",
+  "zwischen": [{ "id": "r", "name": "nach Rabatt", "wert": 1800, "punkte": 1 }],
+  "ergebnis": { "id": "s", "name": "nach Skonto", "wert": 1764, "punkte": 1, "folge": "r*0.98" },
+  "wege": [{ "r": { "wert": 36, "folge": "1800*0.02" }, "s": { "wert": 1764, "folge": "1800-r" } }],
+  "musterweg": ["2.000 € − 10 % = 1.800 €", "1.800 € − 2 % = 1.764 €"],
+  "erklaerungKurz": "Erst den Rabatt abziehen, dann vom verminderten Preis das Skonto."
+ }
+]

@@ -1,4 +1,240 @@
-/* Platzhalter aus G0 – Paket T3 ersetzt diese Datei (PLAN_IHK_TYPEN 4). Vertrag: `vertrag.ts`. */
-import { nochNichtGebaut, type NeuTyp } from "./vertrag.ts";
+/* ============================================================================
+   T3 (16.12.2026, PLAN_IHK_TYPEN 4.3, 14 Nr. 6): RECHENWEG – freie Rechenzeilen und ein Ergebnisfeld.
+   Antwort: `werte = { zeilen: string[], ergebnis: string }`; es gibt keine vorgegebenen Teilschritte.
+   - Zugeordnet wird ueber den ZEILENWERT, unabhaengig von der Reihenfolge; jede Zeile hoechstens einmal.
+   - Term = Zeilenwert → zaehlt sicher; Term weicht ab → ✗ mit Grund, sicher; Term nicht auswertbar → unsicher (Entscheid 12).
+   - Folgefehler: jede Zeile (auch eine ✗-Zeile) ist Kandidat fuer einen Schritt, mit dem ein anderer per `folge` rechnet.
+   - `wege`: weitere voll richtige Loesungswege; ein Schritt darf dort mit einem anderen zusammenfallen (`"z2": "z1"`).
+   - Eine nicht zugeordnete, in sich richtige Zeile macht hoechstens EINEN offenen Schritt unsicher (F5).
+   Zeilen lesen: `rechenweg_zeile.ts`.
+   ============================================================================ */
+import { evalFormel } from "../rechenaufgabe.ts";
+import { istObjekt, istText, istZahl } from "../pruefe.ts";
+import { toleranzFuer } from "../zahlen.ts";
+import { istHalbePunkte } from "./punkteliste.ts";
+import { lage, liesZeilen, zahlText, type Lage, type Zeile } from "./rechenweg_zeile.ts";
+import type { Need, ElementUrteil, NeuFrage, NeuTyp } from "./vertrag.ts";
+import { saubereZahl } from "./zahlfeld.ts";
 
-export const RECHENWEG: NeuTyp = nochNichtGebaut("rechenweg");
+interface Schritt { id: string; punkte: number; wert: number; tol: number; folge?: string; gleich?: string }
+const ID = /^[A-Za-z_][A-Za-z0-9_]*$/;
+/* Notbremse je Weg (Knoten der Suche); erreicht nur bei vielen Schritten, mit denen andere rechnen, UND vielen Zeilen. */
+const GRENZE = 50_000;
+
+function schritt(roh: unknown): Schritt | null {
+  if (!istObjekt(roh) || !istText(roh.id) || !istZahl(roh.wert) || !istZahl(roh.punkte)) return null;
+  return { id: roh.id, punkte: roh.punkte, wert: roh.wert, tol: istZahl(roh.toleranz) ? roh.toleranz : toleranzFuer(),
+    ...(istText(roh.folge) ? { folge: roh.folge } : {}) };
+}
+const zwischen = (f: NeuFrage): Schritt[] => (Array.isArray(f.zwischen) ? f.zwischen.map(schritt).filter((s) => s !== null) : []);
+const ergebnis = (f: NeuFrage): Schritt | null => schritt(f.ergebnis);
+const einheit = (f: NeuFrage): string => (istText(f.einheit) ? f.einheit : "");
+const alle = (f: NeuFrage): Schritt[] => { const e = ergebnis(f); return [...zwischen(f), ...(e ? [e] : [])]; };
+
+/** Ein Weg = die Schritte mit den Abweichungen eines Eintrags aus `wege`. */
+function wegAus(basis: readonly Schritt[], ab: unknown): Schritt[] {
+  const a = istObjekt(ab) ? ab : {};
+  return basis.map((s) => {
+    const x = Object.hasOwn(a, s.id) ? a[s.id] : undefined;
+    if (istZahl(x)) return { id: s.id, punkte: s.punkte, wert: x, tol: s.tol };
+    if (istText(x)) return { id: s.id, punkte: s.punkte, wert: s.wert, tol: s.tol, gleich: x };
+    if (istObjekt(x) && istZahl(x.wert)) return { id: s.id, punkte: s.punkte, wert: x.wert, tol: s.tol, ...(istText(x.folge) ? { folge: x.folge } : {}) };
+    return s;
+  });
+}
+function wege(f: NeuFrage): Schritt[][] {
+  const basis = alle(f);
+  return [basis, ...(Array.isArray(f.wege) ? f.wege.map((w) => wegAus(basis, w)) : [])];
+}
+/** Die Schritte, deren Soll-Wert der Weg aendert – erst wenn einer davon getroffen ist, ist der Lerner diesen Weg gegangen.
+    Sonst braechte das Zusammenfallen („z2“ = „z1“) Punkte ohne Beleg fuer den Weg. */
+function eigene(weg: readonly Schritt[], basis: readonly Schritt[]): string[] {
+  return weg.flatMap((s, i) => (s.gleich === undefined && (s.wert !== basis[i]?.wert || s.folge !== basis[i]?.folge) ? [s.id] : []));
+}
+
+/** Der Wert, den `folge` mit den Werten `ist` ergibt – `null` bei kaputter Formel. */
+function folgeWert(folge: string, ist: Record<string, number>): number | null {
+  try { return evalFormel(folge, ist); } catch { return null; }
+}
+const nah = (a: number, b: number, tol: number): boolean => Math.abs(a - b) <= tol + 1e-9;
+
+interface Urteil { vorschlag: boolean; sicher: boolean; grund?: string; aus?: number[] }
+const namen = (folge: string): string[] => folge.match(/[A-Za-z_][A-Za-z0-9_]*/g) ?? [];
+/** Trifft `wert` den mit den Lerner-Werten nachgerechneten `folge`-Wert (und nicht nur den Soll-Wert)? */
+function folgefehler(s: Schritt, wert: number, ist: Record<string, number>, quelle: Map<string, Zeile>): { grund: string; aus: number[] } | null {
+  const soll = s.folge === undefined ? null : folgeWert(s.folge, ist);
+  if (s.folge === undefined || soll === null || nah(soll, s.wert, s.tol) || !nah(wert, soll, s.tol)) return null;
+  const refs = new Set(namen(s.folge));
+  const aus = [...quelle.entries()].filter(([id]) => refs.has(id)).map(([, q]) => q.nr);
+  return { grund: aus.length > 0 ? `Folgefehler aus Zeile ${aus.join(", ")}.` : "Folgefehler.", aus };
+}
+/** Urteil ueber einen Schritt, dem Zeile `z` (oder der Ergebniswert) zugeordnet ist. */
+function urteile(s: Schritt, wert: number | null, z: Zeile | null, ist: Record<string, number>, quelle: Map<string, Zeile>): Urteil {
+  if (wert === null) return { vorschlag: false, sicher: true };
+  const l: Lage = z ? lage(z, s.tol) : { art: "ok" };
+  const ff = nah(wert, s.wert, s.tol) ? null : folgefehler(s, wert, ist, quelle);
+  const trifft = ff !== null || nah(wert, s.wert, s.tol);
+  const grund = ff?.grund, aus = ff?.aus ?? [];
+  if (l.art === "abweichend") return { vorschlag: false, sicher: true, grund: l.grund };
+  if (!trifft) return { vorschlag: false, sicher: true };
+  if (l.art === "unklar") return { vorschlag: true, sicher: false, grund: `${grund ? grund + " " : ""}Die Rechnung in Zeile ${String(z?.nr)} kann die App nicht nachrechnen – prüfe sie selbst.`, aus };
+  return { vorschlag: true, sicher: true, aus, ...(grund ? { grund } : {}) };
+}
+
+interface Wertung { urteile: Map<string, Urteil>; benutzt: Set<number>; summe: number; sicher: number; belegt: number }
+
+const besser = (a: Wertung, b: Wertung | null): boolean => !b || a.summe > b.summe + 1e-9 ||
+  (nah(a.summe, b.summe, 0) && (a.sicher > b.sicher || (a.sicher === b.sicher && a.belegt > b.belegt)));
+/** Die Wertung EINER Zuordnung: `wahl[i]` ist die Zeile zum Zwischenschritt `zw[i]`. */
+function wertungVon(weg: readonly Schritt[], zw: readonly Schritt[], wahl: ReadonlyArray<Zeile | null>, erg: number | null, ergId: string | undefined): Wertung {
+  const ist: Record<string, number> = {}, quelle = new Map<string, Zeile>();
+  for (const s of weg) ist[s.id] = s.wert;
+  zw.forEach((s, i) => { const z = wahl[i]; if (z) { ist[s.id] = z.wert!; if (!nah(z.wert!, s.wert, s.tol)) quelle.set(s.id, z); } });
+  for (const s of weg) if (s.gleich !== undefined && Object.hasOwn(ist, s.gleich)) ist[s.id] = ist[s.gleich]!;
+  const u = new Map<string, Urteil>();
+  zw.forEach((s, i) => { const z = wahl[i] ?? null; u.set(s.id, urteile(s, z?.wert ?? null, z, ist, quelle)); });
+  for (const s of weg) {
+    if (s.id === ergId) u.set(s.id, urteile(s, erg, null, ist, quelle));
+    else if (s.gleich !== undefined) u.set(s.id, u.get(s.gleich) ?? { vorschlag: false, sicher: true });
+  }
+  let summe = 0, sicher = 0;
+  for (const s of weg) { const x = u.get(s.id)!; if (x.vorschlag) summe += s.punkte; if (x.sicher) sicher++; }
+  /* Belegt ist eine Zeile nur, wenn sie etwas bewirkt: Treffer, Grund oder Quelle eines Folgefehlers (sonst entfiele F5). */
+  const benutzt = new Set<number>();
+  zw.forEach((s, i) => { const z = wahl[i], x = u.get(s.id); if (z && (x?.vorschlag || x?.grund)) benutzt.add(z.nr); });
+  for (const x of u.values()) for (const nr of x.aus ?? []) benutzt.add(nr);
+  return { urteile: u, benutzt, summe, sicher, belegt: wahl.filter((z) => z).length };
+}
+
+/** Bewertet EINEN Weg: probiert jede Zuordnung von Zeilen zu Zwischenschritten, die beste zaehlt. */
+function werteWeg(weg: readonly Schritt[], zeilen: readonly Zeile[], erg: number | null, ergId: string | undefined): Wertung {
+  const zw = weg.filter((s) => s.id !== ergId && s.gleich === undefined);
+  const brauchen = new Set(weg.flatMap((s) => (s.folge ? namen(s.folge) : [])));
+  const mitWert = zeilen.filter((z) => z.wert !== null);
+  /* Nur Schritte, mit denen ein anderer rechnet, probieren JEDE Zeile (Folgefehler-Kandidat); alle anderen nur Zeilen, deren
+     Wert oder Term den Soll-Wert bzw. den nachgerechneten `folge`-Wert trifft. So waechst die Suche nicht mit Notizzeilen. */
+  const kandidaten = (s: Schritt, ist: Record<string, number>): Zeile[] => {
+    if (brauchen.has(s.id)) return mitWert;
+    const ziele = [s.wert];
+    const f = s.folge !== undefined ? folgeWert(s.folge, ist) : null;
+    if (f !== null) ziele.push(f);
+    return mitWert.filter((z) => ziele.some((x) => nah(z.wert!, x, s.tol) || z.paare.some((p) => p.links !== null && nah(p.links, x, s.tol))));
+  };
+  let knoten = 0;
+  let beste: Wertung | null = null;
+  const wahl: Array<Zeile | null> = zw.map(() => null);
+  const rechne = () => {
+    const w = wertungVon(weg, zw, wahl, erg, ergId);
+    if (besser(w, beste)) beste = w;
+  };
+  const tiefe = (i: number, frei: Set<number>, ist: Record<string, number>) => {
+    if (++knoten > GRENZE) return;
+    if (i === zw.length) { rechne(); return; }
+    const s = zw[i]!;
+    wahl[i] = null; tiefe(i + 1, frei, ist);
+    for (const z of kandidaten(s, ist)) {
+      if (!frei.has(z.nr)) continue;
+      frei.delete(z.nr); wahl[i] = z; tiefe(i + 1, frei, { ...ist, [s.id]: z.wert! }); frei.add(z.nr);
+    }
+    wahl[i] = null;
+  };
+  const start: Record<string, number> = {};
+  for (const s of weg) start[s.id] = s.wert;
+  tiefe(0, new Set(mitWert.map((z) => z.nr)), start);
+  return beste!;
+}
+
+/** Die Antwort lesen; Kaputtes gilt als leer. */
+function leseWerte(werte: unknown): { zeilen: string[]; ergebnis: string } {
+  const w = istObjekt(werte) ? werte : {};
+  return { zeilen: Array.isArray(w.zeilen) ? w.zeilen.map((z) => (istText(z) ? z : "")) : [], ergebnis: istText(w.ergebnis) ? w.ergebnis : "" };
+}
+
+function bewerte(frage: NeuFrage, werte: unknown): ElementUrteil[] {
+  const ziel = alle(frage), ergId = ergebnis(frage)?.id;
+  const w = leseWerte(werte);
+  const zeilen = liesZeilen(w.zeilen.slice(0, 40));
+  const erg = w.ergebnis.trim() === "" ? null : saubereZahl(w.ergebnis, einheit(frage));
+  let beste: Wertung | null = null;
+  for (const [i, weg] of wege(frage).entries()) {
+    const x = werteWeg(weg, zeilen, erg, ergId);
+    if (i > 0 && !eigene(weg, ziel).some((id) => x.urteile.get(id)?.vorschlag === true)) continue;
+    if (!beste || x.summe > beste.summe + 1e-9 || (nah(x.summe, beste.summe, 0) && x.sicher > beste.sicher)) beste = x;
+  }
+  const u = beste?.urteile ?? new Map<string, Urteil>();
+  /* F5: eine weitere, in sich richtige Zeile ohne Zuordnung macht den ersten offenen Zwischenschritt unsicher. */
+  const ergWerte = [erg, ...wege(frage).flat().map((s) => s.wert)].filter((x) => x !== null);
+  const weitere = zeilen.find((z) => !beste?.benutzt.has(z.nr) && z.wert !== null && z.paare.length > 0 &&
+    lage(z, toleranzFuer()).art === "ok" && !ergWerte.some((e) => nah(z.wert!, e, toleranzFuer())));
+  const offen = ziel.find((s) => s.id !== ergId && !(u.get(s.id)?.vorschlag ?? false) && u.get(s.id)?.grund === undefined);
+  if (weitere && offen) u.set(offen.id, { vorschlag: false, sicher: false,
+    grund: `Zeile ${String(weitere.nr)} ist ein anderer, in sich richtiger Rechenschritt – hake an, wenn er diesen Schritt ersetzt.` });
+  return ziel.map((s) => {
+    const x = u.get(s.id) ?? { vorschlag: false, sicher: true };
+    const r: ElementUrteil = { id: s.id, punkte: s.punkte, vorschlag: x.vorschlag, sicher: x.sicher };
+    if (x.grund) r.grund = x.grund;
+    return r;
+  });
+}
+
+const maximum = (f: NeuFrage): number => alle(f).reduce((n, s) => n + s.punkte, 0);
+const alsText = (n: number): string => zahlText(n);
+
+function loesung(f: NeuFrage): unknown {
+  const e = ergebnis(f);
+  const muster = Array.isArray(f.musterweg) && f.musterweg.every(istText) ? f.musterweg : zwischen(f).map((s) => alsText(s.wert));
+  return { zeilen: [...muster], ergebnis: e ? alsText(e.wert) + (einheit(f) ? " " + einheit(f) : "") : "" };
+}
+function falsch(f: NeuFrage): unknown {
+  const e = ergebnis(f);
+  return { zeilen: [], ergebnis: e ? alsText(Math.ceil(Math.abs(e.wert) + e.tol) + 7) : "" };
+}
+
+function pruefeSchritte(frage: NeuFrage, need: Need): void {
+  const roh = Array.isArray(frage.zwischen) ? frage.zwischen : null;
+  const s = alle(frage);
+  need("zwischen (jeder Schritt mit id, wert, punkte)", roh === null || s.length === roh.length + (ergebnis(frage) ? 1 : 0));
+  need("id (eindeutig, Bezeichner wie z1)", new Set(s.map((x) => x.id)).size === s.length && s.every((x) => ID.test(x.id)));
+  need("punkte (> 0, Summe ein Vielfaches von 0,5)", s.every((x) => x.punkte > 0) && istHalbePunkte(maximum(frage)));
+  need("toleranz (>= 0)", s.every((x) => x.tol >= 0 && Number.isFinite(x.wert)));
+}
+function pruefeWege(frage: NeuFrage, need: Need): void {
+  const ids = new Set(zwischen(frage).map((x) => x.id)), ergId = ergebnis(frage)?.id ?? "";
+  /* Zahl, `{ wert, folge? }` oder die id des Schritts, mit dem dieser zusammenfaellt (nicht selbst wieder ein Verweis). */
+  const gueltig = (w: Record<string, unknown>, k: string, v: unknown): boolean => {
+    if (!ids.has(k) && k !== ergId) return false;
+    if (istText(v)) return v !== k && k !== ergId && ids.has(v) && !istText(w[v]);
+    return istZahl(v) || (istObjekt(v) && istZahl(v.wert));
+  };
+  need("wege", frage.wege === undefined || (Array.isArray(frage.wege) && frage.wege.length > 0 && frage.wege.every((w) =>
+    istObjekt(w) && Object.keys(w).length > 0 && Object.entries(w).every(([k, v]) => gueltig(w, k, v)))));
+}
+function pruefeFolge(frage: NeuFrage, need: Need): void {
+  /* Jede `folge` muss mit den Soll-Werten ihres Weges den Soll-Wert ergeben (Plan 4.3). */
+  for (const weg of wege(frage)) {
+    const soll: Record<string, number> = {};
+    for (const x of weg) soll[x.id] = x.wert;
+    for (const x of weg) if (x.gleich !== undefined && Object.hasOwn(soll, x.gleich)) soll[x.id] = soll[x.gleich]!;
+    for (const [i, x] of weg.entries()) if (x.folge !== undefined) {
+      /* Nur fruehere Schritte: eine `folge` auf sich selbst oder im Kreis gaebe jedem falschen Wert einen „Folgefehler“. */
+      const frueher = new Set(weg.slice(0, i).map((y) => y.id));
+      need(`${x.id}.folge (nur fruehere Schritte)`, namen(x.folge).every((n) => frueher.has(n)));
+      const v = folgeWert(x.folge, soll);
+      need(`${x.id}.folge (${x.folge} ergibt mit den Soll-Werten ${v === null ? "nichts" : zahlText(v)}, nicht ${zahlText(x.wert)})`,
+        v !== null && nah(v, x.wert, x.tol));
+    }
+  }
+}
+function pruefe(frage: NeuFrage, need: Need): void {
+  const roh = Array.isArray(frage.zwischen) ? frage.zwischen : null;
+  need("zwischen (Liste)", roh !== null);
+  need("ergebnis", ergebnis(frage) !== null);
+  need("einheit", frage.einheit === undefined || (istText(frage.einheit) && frage.einheit.trim() !== ""));
+  pruefeSchritte(frage, need);
+  need("musterweg", frage.musterweg === undefined || (Array.isArray(frage.musterweg) && frage.musterweg.length > 0 &&
+    frage.musterweg.every((z) => istText(z) && z.trim() !== "")));
+  pruefeWege(frage, need);
+  pruefeFolge(frage, need);
+}
+
+export const RECHENWEG: NeuTyp = { bewerte, pruefe, maximum, loesung, falsch };

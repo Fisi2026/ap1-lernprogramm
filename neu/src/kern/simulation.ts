@@ -18,7 +18,7 @@
    ============================================================================ */
 import { CONFIG } from "./tabellen/konfig.ts";
 import { AP1_AUFGABEN as AP1_TABELLE } from "./tabellen/pruefung.ts";
-import { istOffen, selbstAnteil, teilPunkte, type SelbstWert } from "./teilpunkte.ts";
+import { bestaetigbar, istOffen, offenNeu, selbstAnteil, teilPunkte, type SelbstWert } from "./teilpunkte.ts";
 import {
   aufgabeVon, aufgabenPunkte, baueAP1Pruefung, istFallTeil, simBewertbar, simErgebnis, wuerfelPunkte,
   type Ergebnis, type SimFrage,
@@ -110,16 +110,28 @@ export function vorschlagMinuten(fragen: readonly SimKarte[]): number {
 export type Selbst = Record<number, SelbstWert>;
 
 /** Der Punkteanteil 0..1 je Frage (`teilpunkte.ts`) – `undefined` bei den Antworten heisst: nicht beantwortet.
-    Offene Aufgaben zaehlen, was der Lerner sich nach der Abgabe selbst gab; bis dahin 0. */
+    Offene Aufgaben zaehlen, was der Lerner sich nach der Abgabe selbst gab; bis dahin 0.
+    G2: bestaetigbare Fragen (neue Typen, Freitext mit Punkteliste) rechnen aus der Antwort samt Bestaetigung. */
 export function bewerte(
   fragen: readonly SimKarte[], antworten: Record<number, unknown>, selbst: Selbst = {},
 ): number[] {
-  return fragen.map((f, i) => (istOffen(f) ? (selbst[i] ?? 0) : teilPunkte(f, antworten[i])));
+  return fragen.map((f, i) => (selbstBewertet(f) ? (selbst[i] ?? 0) : teilPunkte(f, antworten[i])));
 }
 
-/** Welche offenen Aufgaben noch auf die Selbstbewertung warten (Indizes in der Pruefung). */
-export function offeneFragen(fragen: readonly SimKarte[], selbst: Selbst): number[] {
-  return fragen.map((f, i) => (istOffen(f) && selbst[i] === undefined ? i : -1)).filter((i) => i >= 0);
+/** Offene Aufgabe mit Selbstbewertung 0/½/1 (ohne Punkteliste). */
+function selbstBewertet(f: SimKarte): boolean {
+  return istOffen(f) && !bestaetigbar(f);
+}
+
+/** Wartet Frage `i` noch auf den Lerner – Selbstbewertung (offene Aufgabe) oder Bestaetigung (G2)? */
+export function wartet(f: SimKarte, i: number, selbst: Selbst, antworten: Record<number, unknown>): boolean {
+  return selbstBewertet(f) ? selbst[i] === undefined : offenNeu(f, antworten[i]);
+}
+
+/** Welche Aufgaben noch auf die Selbstbewertung oder die Bestaetigung warten (Indizes in der Pruefung).
+    `antworten` (G2) braucht nur, wer bestaetigbare Fragen hat. */
+export function offeneFragen(fragen: readonly SimKarte[], selbst: Selbst, antworten: Record<number, unknown> = {}): number[] {
+  return fragen.map((f, i) => (wartet(f, i, selbst, antworten) ? i : -1)).filter((i) => i >= 0);
 }
 
 /** Die Selbstbewertung aus dem Wert, den das Freitextfeld meldet (`{ text, selbst }`). */
@@ -171,6 +183,7 @@ export function verbucheSimulation(
   zeitSek: number,
   jetzt: number = Date.now(),
   selbst: Selbst = {},
+  antworten: Record<number, unknown> = {},
 ): Lernstand {
   const s = jsonKopie(stand);
   fragen.forEach((f, i) => {
@@ -179,8 +192,9 @@ export function verbucheSimulation(
        sie nie wieder. Gefunden im Rauchtest am 16.09.2026, die Regel steht seit
        N34 T4 in `pruefung.ts` (`istFallTeil`, vorher logik.js). */
     if (istFallTeil(f) || (teil[i] ?? 0) >= DECK_UNTER) return;
-    /* Eine offene Aufgabe ohne Selbstbewertung ist noch KEIN Fehler – sie kommt erst mit der Bewertung. */
-    if (istOffen(f) && selbst[i] === undefined) return;
+    /* Eine offene Aufgabe ohne Selbstbewertung ist noch KEIN Fehler – sie kommt erst mit der Bewertung.
+       G2: ebenso eine unfertige Bestaetigung (sonst laege sie mit Anteil 0 sofort im Fehler-Deck). */
+    if (wartet(f, i, selbst, antworten)) return;
     simFalsch(s.fehlerDeck, f.id, jetzt);
   });
   s.simHistorie.push({
@@ -209,6 +223,12 @@ export function verbucheSelbstbewertung(
   if (neu < DECK_UNTER && (vorher === undefined || vorher >= DECK_UNTER) && !istFallTeil(frage)) {
     simFalsch(s.fehlerDeck, frage.id, jetzt);
   }
+  historieNachziehen(s, erg);
+  return s;
+}
+
+/** Der letzte Historien-Eintrag bekommt das neue Ergebnis (Selbstbewertung oder Bestaetigung nach der Abgabe). */
+function historieNachziehen(s: Lernstand, erg: Ergebnis): void {
   const letzter = s.simHistorie[s.simHistorie.length - 1];
   if (letzter) {
     letzter.prozent = erg.prozent;
@@ -216,5 +236,23 @@ export function verbucheSelbstbewertung(
     letzter.punkte = erg.punkte;
     letzter.gesamt = erg.gesamt;
   }
+}
+
+/** G2 (PLAN 3): bucht den ABSCHLUSS einer Bestaetigung nach der Abgabe – einmal, beim Wechsel auf `fertig`. Liegt die Frage
+    dann unter ½, kommt sie ins Fehler-Deck; der letzte Historien-Eintrag bekommt das neue Ergebnis.
+    `vorher`/`neu` sind die Antworten vor und nach der Bestaetigung, `teil` ist der neue Anteil der Frage. */
+export function verbucheBestaetigung(
+  stand: Lernstand,
+  frage: SimKarte,
+  vorher: unknown,
+  neu: unknown,
+  teil: number,
+  erg: Ergebnis,
+  jetzt: number = Date.now(),
+): Lernstand {
+  if (!offenNeu(frage, vorher) || offenNeu(frage, neu)) return stand;   // nur der Wechsel auf „fertig“ bucht
+  const s = jsonKopie(stand);
+  if (teil < DECK_UNTER && !istFallTeil(frage)) simFalsch(s.fehlerDeck, frage.id, jetzt);
+  historieNachziehen(s, erg);
   return s;
 }

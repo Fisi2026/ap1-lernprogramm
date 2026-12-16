@@ -13,10 +13,15 @@
       React zweimal gerufen werden – Lehre vom 14.09.2026). Der Schirm fragt `zuBuchen`, bucht
       und meldet danach `{ art: "gebucht" }`.
    ============================================================================ */
-import type { Buchung } from "./verbuchen";
+import type { Buchung, NeuUrteil } from "./verbuchen";
 import { urteilAus } from "./verbuchen";
 import { grade, istAutomatischBewertbar } from "./bewertung";
 import { unerreichbar } from "./da.ts";
+import { istObjekt } from "./pruefe.ts";
+import { BESTAETIGUNG } from "./typdaten.ts";
+import { neuMaximum, neuUrteile } from "./neutypen/register.ts";
+import { leseAntwort, type NeuFrage } from "./neutypen/vertrag.ts";
+import { anteil, brauchtBestaetigung } from "./neutypen/vorschlag.ts";
 import type { Frage } from "@/daten/typen";
 
 export interface KartenZustand {
@@ -27,6 +32,9 @@ export interface KartenZustand {
   gebucht: boolean;
   /** N24: Abruf-Uebung aufgedeckt. */
   aufgedeckt: boolean;
+  /** G1 (PLAN_IHK_TYPEN 2.7): „Aufgeben“ gedrueckt – `geprueft` allein sagt das nicht (beides sperrt die Eingabe).
+      Die Karte reicht es an die Eingabe weiter: nach dem Aufgeben gibt es nichts zu bestaetigen. */
+  aufgegeben: boolean;
 }
 
 export type KartenAktion =
@@ -37,21 +45,30 @@ export type KartenAktion =
   | { art: "gebucht" };
 
 /** ⛔⛔ Eine Karte aus dem VERLAUF ist bereits beantwortet und gebucht (Befund 14.09.2026) –
-    sie traegt die damals gegebene Antwort (seit 15.09.2026). */
+    sie traegt die damals gegebene Antwort (seit 15.09.2026) und, bei neuen Typen, ob aufgegeben wurde (G1:
+    `mitAufgegeben`; sonst erschienen in der Anzeige wieder Haekchen). */
 export function kartenStart(ausVerlauf: boolean, antwortAusVerlauf?: unknown): KartenZustand {
   return {
     antwort: ausVerlauf ? antwortAusVerlauf : undefined,
     geprueft: ausVerlauf,
     gebucht: ausVerlauf,
     aufgedeckt: false,
+    aufgegeben: ausVerlauf && istObjekt(antwortAusVerlauf) && antwortAusVerlauf.aufgegeben === true,
   };
+}
+
+/** G1: die Antwort eines neuen Typs, wie der Verlauf sie nach „Aufgeben“ behaelt – mit `aufgegeben: true`.
+    Nur fuer Typen in `BESTAETIGUNG` (deren Antwort ist ein Objekt `{ werte, … }`; alte Antworten bleiben, wie sie sind). */
+export function mitAufgegeben(antwort: unknown): Record<string, unknown> {
+  return { ...(istObjekt(antwort) ? antwort : {}), aufgegeben: true };
 }
 
 export function kartenSchritt(z: KartenZustand, a: KartenAktion): KartenZustand {
   switch (a.art) {
     case "pruefen":
-    case "aufgeben":
       return { ...z, geprueft: true };
+    case "aufgeben":
+      return { ...z, geprueft: true, aufgegeben: true };
     case "antwort":
       return { ...z, antwort: a.antwort };
     case "aufdecken":
@@ -67,11 +84,24 @@ export function kartenSchritt(z: KartenZustand, a: KartenAktion): KartenZustand 
 export type Beurteile = (antwort: unknown, aufgegeben: boolean) => Buchung | null;
 
 /** Das Urteil fuer eine (schon instanziierte) Frage – `urteilAus` mit dem Maschinen-Urteil,
-    wo es eines gibt. */
+    wo es eines gibt.
+    G1 (PLAN_IHK_TYPEN 2.7, 10.5): neue Typen (`BESTAETIGUNG`) haben kein `grade()` (das bliebe `null` und buchte
+    falsch); ihr Maschinen-Urteil ist der Anteil aus den Element-Urteilen und ob noch zu bestaetigen ist. */
 export function beurteilerFuer(frage: Frage): Beurteile {
+  if (BESTAETIGUNG.has(frage.typ)) {
+    return (antwort, aufgegeben) => urteilAus(frage.typ, antwort, neuesUrteil(frage, antwort), aufgegeben);
+  }
   const automatisch = istAutomatischBewertbar(kartenBewerterTyp(frage));
   return (antwort, aufgegeben) =>
     urteilAus(frage.typ, antwort, automatisch ? grade(frage, antwort) : null, aufgegeben);
+}
+
+/** G1: Anteil und „offen“ einer Antwort `{ werte, bestaetigt?, fertig? }` auf eine Frage eines neuen Typs.
+    Offen = mindestens ein unsicheres Element und die Bestaetigung ist nicht `fertig` (2.2). */
+export function neuesUrteil(frage: NeuFrage, antwort: unknown): NeuUrteil {
+  const urteile = neuUrteile(frage, antwort);
+  const { bestaetigt, fertig } = leseAntwort(antwort);
+  return { anteil: anteil(urteile, bestaetigt, neuMaximum(frage)), offen: brauchtBestaetigung(urteile) && !fertig };
 }
 
 /** Der Typ, nach dem entschieden wird, ob maschinell bewertet wird (bild traegt ihn als `unterTyp`). */

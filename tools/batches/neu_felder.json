@@ -28,5 +28,38 @@
    [{ "fest": "Der Server steht nach einem Stromausfall still." }, { "id": "s2", "art": "auswahl", "punkte": 1, "optionen": ["Vertraulichkeit", "Integrität", "Verfügbarkeit"], "loesungIndex": 2 }, { "id": "m2", "art": "text", "punkte": 1, "begriffe": [["USV", "Notstrom"]], "muster": "USV einsetzen" }]
   ],
   "erklaerungKurz": "Mitlesen verletzt die Vertraulichkeit, Stillstand die Verfügbarkeit."
+ },
+ {
+  "id": "M04-995", "pruefungsteil": "AP1", "modul": "M04", "thema": "IP-Adressierung", "gebiet": "C1", "typ": "felder", "schwierigkeit": 2,
+  "frage": "Ein Router hat am LAN die Adresse 172.16.8.1/22. Ergänze die Angaben für einen Client im selben Netz.",
+  "spalten": ["Angabe", "Wert"],
+  "zeilen": [
+   [{"fest": "Netzadresse mit Präfix"}, {"id": "n", "art": "adresse", "punkte": 1, "format": "cidr", "loesung": ["172.16.8.0/22"]}],
+   [{"fest": "Broadcast-Adresse"}, {"id": "b", "art": "adresse", "punkte": 1, "format": "ipv4", "loesung": ["172.16.11.255"]}],
+   [{"fest": "Standardgateway"}, {"id": "g", "art": "adresse", "punkte": 1, "format": "ipv4", "loesung": ["172.16.8.1"]}],
+   [{"fest": "Port für DNS-Anfragen"}, {"id": "p", "art": "adresse", "punkte": 1, "format": "port", "loesung": ["53"]}]
+  ],
+  "erklaerungKurz": "/22 fasst vier /24-Netze zusammen: 172.16.8.0 bis 172.16.11.255; das Gateway ist die Router-Adresse, DNS nutzt Port 53."
+ },
+ {
+  "id": "M04-992", "pruefungsteil": "AP1", "modul": "M04", "thema": "IP-Adressierung", "gebiet": "C1", "typ": "felder", "schwierigkeit": 2,
+  "frage": "Ergänze die Tabelle. Schreibweise frei (gekürzt oder ausgeschrieben).",
+  "spalten": ["Angabe", "Wert", "Welche Aussagen treffen zu?"],
+  "zeilen": [
+   [{"fest": "2001:0db8:0000:0000:0000:0000:0000:00a1 gekürzt"}, {"id": "v6", "art": "adresse", "punkte": 1, "format": "ipv6", "loesung": ["2001:db8::a1"]}, {"id": "m6", "art": "mehrfach", "punkte": 1, "optionen": ["global eindeutig (Dokumentationsbereich)", "Link-Local-Adresse", "128 Bit lang"], "loesungIndizes": [0, 2]}],
+   [{"fest": "MAC 00-1B-44-11-3A-B7 mit Doppelpunkten"}, {"id": "mac", "art": "adresse", "punkte": 1, "format": "mac", "loesung": ["00:1b:44:11:3a:b7"]}, {"id": "mm", "art": "mehrfach", "punkte": 1, "optionen": ["48 Bit lang", "wird vom Router vergeben", "die ersten 24 Bit kennzeichnen den Hersteller"], "loesungIndizes": [0, 2]}]
+  ],
+  "erklaerungKurz": "IPv6 kürzt führende Nullen und eine Nullgruppenfolge mit „::“; 2001:db8::/32 ist für Dokumentation reserviert. Eine MAC hat 48 Bit, die ersten 24 sind die Herstellerkennung (OUI)."
+ },
+ {
+  "id": "M06-997", "pruefungsteil": "AP1", "modul": "M06", "thema": "Backup & Verfügbarkeit", "gebiet": "B2", "typ": "felder", "schwierigkeit": 2,
+  "frage": "Nenne zwei Sicherungsarten und gib je an, welche Dateien gesichert werden.",
+  "spalten": ["Sicherungsart", "Was wird gesichert?"], "zeilenFrei": true, "nennungen": 2,
+  "zeilen": [
+   [{"id": "v", "art": "text", "punkte": 1, "begriffe": [["Vollsicherung", "Komplettsicherung"]], "muster": "Vollsicherung"}, {"id": "vw", "art": "auswahl", "punkte": 1, "optionen": ["alle Dateien", "Änderungen seit der letzten Sicherung", "Änderungen seit der letzten Vollsicherung"], "loesungIndex": 0}],
+   [{"id": "i", "art": "text", "punkte": 1, "begriffe": ["inkrementell"], "muster": "inkrementelle Sicherung"}, {"id": "iw", "art": "auswahl", "punkte": 1, "optionen": ["alle Dateien", "Änderungen seit der letzten Sicherung", "Änderungen seit der letzten Vollsicherung"], "loesungIndex": 1}],
+   [{"id": "d", "art": "text", "punkte": 1, "begriffe": ["differenziell"], "muster": "differenzielle Sicherung"}, {"id": "dw", "art": "auswahl", "punkte": 1, "optionen": ["alle Dateien", "Änderungen seit der letzten Sicherung", "Änderungen seit der letzten Vollsicherung"], "loesungIndex": 2}]
+  ],
+  "erklaerungKurz": "Voll: alles; inkrementell: seit der letzten Sicherung gleich welcher Art; differenziell: seit der letzten Vollsicherung."
  }
 ]

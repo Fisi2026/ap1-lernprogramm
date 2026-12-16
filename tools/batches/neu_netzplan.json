@@ -1,0 +1,48 @@
+[
+ {
+  "id": "M01-989", "pruefungsteil": "AP1", "modul": "M01", "thema": "Netzplan & Puffer", "gebiet": "A5", "typ": "netzplan", "schwierigkeit": 2,
+  "frage": "Ein Schulungsraum wird mit neuen Arbeitsplätzen ausgestattet (Dauer in Tagen). Ergänze FAZ, FEZ, SAZ, SEZ und GP aller Vorgänge, kreuze den kritischen Pfad an und nenne die Projektdauer.",
+  "vorgaenge": [
+   { "id": "A", "name": "Bedarf erheben", "dauer": 2, "vorgaenger": [] },
+   { "id": "B", "name": "Geräte bestellen", "dauer": 5, "vorgaenger": ["A"] },
+   { "id": "C", "name": "Netz verkabeln", "dauer": 3, "vorgaenger": ["A"] },
+   { "id": "D", "name": "Geräte aufbauen", "dauer": 2, "vorgaenger": ["B", "C"] },
+   { "id": "E", "name": "Abnahme", "dauer": 1, "vorgaenger": ["D"] }
+  ],
+  "gegeben": { "A": { "faz": 0 } },
+  "abfrage": { "felder": ["faz", "fez", "saz", "sez", "gp"], "kritischerPfad": true, "projektdauer": true },
+  "gewichte": { "vorgang": { "A": 1 }, "vorgangSonst": 2, "kritischerPfad": 1, "projektdauer": 1 },
+  "erklaerungKurz": "Vorwärts: FEZ = FAZ + Dauer, FAZ = größtes FEZ der Vorgänger. Rückwärts: SAZ = SEZ − Dauer, SEZ = kleinstes SAZ der Nachfolger. GP = SAZ − FAZ; kritisch ist A–B–D–E mit 10 Tagen, C hat 2 Tage Puffer."
+ },
+ {
+  "id": "M01-988", "pruefungsteil": "AP1", "modul": "M01", "thema": "Netzplan & Puffer", "gebiet": "A5", "typ": "netzplan", "schwierigkeit": 3,
+  "frage": "Für die Umstellung auf ein neues Ticketsystem liegt der Netzplan vor (Dauer in Tagen). Berechne Gesamtpuffer und freien Puffer jedes Vorgangs.",
+  "vorgaenge": [
+   { "id": "A", "name": "Anforderungen", "dauer": 3, "vorgaenger": [] },
+   { "id": "B", "name": "Server einrichten", "dauer": 4, "vorgaenger": ["A"] },
+   { "id": "C", "name": "Daten übernehmen", "dauer": 2, "vorgaenger": ["A"] },
+   { "id": "D", "name": "Benutzer schulen", "dauer": 1, "vorgaenger": ["A"] },
+   { "id": "E", "name": "Echtbetrieb", "dauer": 1, "vorgaenger": ["B", "C", "D"] }
+  ],
+  "gegeben": {
+   "A": { "faz": 0, "fez": 3, "saz": 0, "sez": 3 }, "B": { "faz": 3, "fez": 7, "saz": 3, "sez": 7 },
+   "C": { "faz": 3, "fez": 5, "saz": 5, "sez": 7 }, "D": { "faz": 3, "fez": 4, "saz": 6, "sez": 7 }, "E": { "faz": 7, "fez": 8, "saz": 7, "sez": 8 }
+  },
+  "abfrage": { "felder": ["gp", "fp"] },
+  "gewichte": { "gesamt": 5 },
+  "erklaerungKurz": "GP = SAZ − FAZ; FP = kleinstes FAZ der Nachfolger − eigenes FEZ (am Ende: Projektdauer − FEZ). C: GP 2, FP 2; D: GP 3, FP 3; A, B, E liegen ohne Puffer auf dem kritischen Weg."
+ },
+ {
+  "id": "M01-987", "pruefungsteil": "AP1", "modul": "M01", "thema": "Netzplan & Puffer", "gebiet": "A5", "typ": "netzplan", "schwierigkeit": 1,
+  "frage": "Ein kleines Datensicherungs-Projekt besteht aus vier Vorgängen (Dauer in Stunden). Rechne vorwärts (FAZ, FEZ) und nenne die Projektdauer.",
+  "vorgaenge": [
+   { "id": "A", "name": "Sicherungsplan", "dauer": 4, "vorgaenger": [] },
+   { "id": "B", "name": "NAS einrichten", "dauer": 6, "vorgaenger": ["A"] },
+   { "id": "C", "name": "Software testen", "dauer": 3, "vorgaenger": ["A"] },
+   { "id": "D", "name": "Erste Sicherung", "dauer": 2, "vorgaenger": ["B", "C"] }
+  ],
+  "abfrage": { "felder": ["faz", "fez"], "projektdauer": true },
+  "gewichte": { "vorgangSonst": 1, "projektdauer": 1 },
+  "erklaerungKurz": "A 0–4, B 4–10, C 4–7; D beginnt nach dem späteren Vorgänger B bei 10 und endet bei 12. Projektdauer 12 Stunden."
+ }
+]

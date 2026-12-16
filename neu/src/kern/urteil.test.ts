@@ -70,3 +70,39 @@ describe("Typen, bei denen der Mensch urteilt", () => {
     expect(urteilAus("freitext", { text: "x" }, null, true)).toBeNull();
   });
 });
+
+/* G1 (16.12.2026, PLAN_IHK_TYPEN 2.7): die neuen Typen (`BESTAETIGUNG`) – Maschinen-Urteil = `{ anteil, offen }`. */
+describe("neue Typen: Buchungsregel 2.7", () => {
+  it("ohne offene Bestaetigung wird sofort gebucht: richtig nur bei vollem Anteil", () => {
+    expect(urteilAus("felder", {}, { anteil: 1, offen: false })).toEqual({ korrekt: true, keinFehlerDeck: false });
+  });
+  it("⛔ ab ½ nicht richtig, aber kein Fehler-Deck (F2); genau ½ zaehlt mit", () => {
+    expect(urteilAus("felder", {}, { anteil: 0.5, offen: false })).toEqual({ korrekt: false, keinFehlerDeck: true });
+    expect(urteilAus("rechenweg", {}, { anteil: 0.99, offen: false })).toEqual({ korrekt: false, keinFehlerDeck: true });
+  });
+  it("unter ½ falsch und ins Fehler-Deck; leer (Anteil 0) ebenso", () => {
+    expect(urteilAus("felder", {}, { anteil: 0.49, offen: false })).toEqual({ korrekt: false, keinFehlerDeck: false });
+    expect(urteilAus("felder", undefined, { anteil: 0, offen: false })).toEqual({ korrekt: false, keinFehlerDeck: false });
+  });
+  it("⛔ offen (unsichere Elemente, nicht fertig) bucht NICHT – auch nicht bei vollem Vorschlag", () => {
+    expect(urteilAus("felder", {}, { anteil: 1, offen: true })).toBeNull();
+    expect(urteilAus("felder", {}, { anteil: 0, offen: true })).toBeNull();
+  });
+  it("⛔ Aufgeben = falsch UND Fehler-Deck (F9), auch wenn noch offen", () => {
+    for (const u of [{ anteil: 1, offen: false }, { anteil: 0.6, offen: true }, null]) {
+      expect(urteilAus("felder", undefined, u, true)).toEqual({ korrekt: false, keinFehlerDeck: false });
+    }
+  });
+  it("⛔ der Fehler vor G1: `grade() === null` bucht einen neuen Typ NICHT mehr als falsch", () => {
+    expect(urteilAus("felder", { werte: { a: 1 } }, null)).toBeNull();
+    expect(urteilAus("felder", { werte: { a: 1 } }, true)).toBeNull();
+  });
+  it("kaputtes Urteil bucht nicht", () => {
+    expect(urteilAus("felder", {}, { anteil: Number.NaN, offen: false })).toBeNull();
+    expect(urteilAus("felder", {}, { anteil: "1", offen: false })).toBeNull();
+    expect(urteilAus("felder", {}, { anteil: 1 })).toBeNull();
+  });
+  it("⛔ freitext/erklaeren bleiben beim Menschen: Aufgeben bucht dort weiter nichts", () => {
+    expect(urteilAus("freitext", { text: "x" }, { anteil: 1, offen: false }, true)).toBeNull();
+  });
+});

@@ -24,6 +24,9 @@ export interface EingabeProps<T extends Fragetyp = Fragetyp> {
   gesperrt: boolean;
   /** G0 (PLAN_IHK_TYPEN 2.7): die Karte wurde aufgegeben – dann gibt es nichts zu bestaetigen. */
   aufgegeben?: boolean;
+  /** Die Bestaetigung nur zeigen, ohne Haken und Knopf (Nutzer-Entscheid 16.12.2026 „Ja, nur Anzeige“): Karte aus dem
+      Verlauf, und in der Simulation, wenn nichts (mehr) zu bestaetigen ist. */
+  nurAnzeige?: boolean;
   /** N24: die Beschriftung der Zeichnung (`kern/schalter.ts` bildBeschriftung) —
       nur für Typen, deren Zeichnung die Eingabe IST (hotspot). */
   bildtext?: string;

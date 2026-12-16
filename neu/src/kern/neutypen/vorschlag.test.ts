@@ -23,7 +23,7 @@ it("leseAntwort und alte Typen", () => {
 });
 it("pruefePunkteliste", () => {
   const zahl = (l: unknown): number => { let n = 0; pruefePunkteliste(l, (_f, ok) => { if (!ok) n++; }); return n; };
-  const p = { id: "p1", text: "T", punkte: 1.5, begriffe: [["a", "b"], "c"] };
+  const p = { id: "p1", text: "a c", punkte: 1.5, begriffe: [["a", "b"], "c"] };
   expect(zahl({ punkte: [p] })).toBe(0);
   expect(zahl({ nennungen: 1, punkte: [p] })).toBe(0);
   for (const l of [{ nennungen: 0, punkte: [p] }, { nennungen: 2, punkte: [p] }, { punkte: [p, p] }, { punkte: [{ ...p, punkte: 0.3 }] },

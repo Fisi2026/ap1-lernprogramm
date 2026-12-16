@@ -31,20 +31,15 @@ import { grade as bewerte, istAutomatischBewertbar } from "@/kern/bewertung";
 import { instanziiere } from "@/kern/instanz";
 import { abrufGilt, bildBeschriftung } from "@/kern/schalter";
 import { typHilfeFuer, hilfeTyp, blendeHilfeAus } from "@/kern/typhilfe";
-import { kartenBewerterTyp, type kartenStart, type KartenAktion } from "@/kern/kartenablauf";
+import { beurteilerFuer, kartenBewerterTyp, mitAufgegeben, type kartenStart, type KartenAktion } from "@/kern/kartenablauf";
+import { BESTAETIGUNG } from "@/kern/typdaten";
+import { leseAntwort } from "@/kern/neutypen/vertrag";
 import type { Herkunft } from "@/kern/ziehen";
 import type { HerkunftHinweis } from "@/kern/herkunfthinweis";
 import { RechnerKlappe } from "./Rechner";
 import { RECHNER_TYPEN } from "@/kern/rechnertasten";
 
-/** ⚠️ Ausdruecklich exportiert, damit `ueben.jsdom.test.tsx` eine EINZELNE Karte
-    mit einer bestimmten Frage fahren kann. Ueber den ganzen Schirm kaeme man nur
-    an die Frage, die im Bestand gerade vorn liegt — und der Fall, der gefaehrlich
-    ist (zweimal auf eine Selbsteinschaetzung klicken), braucht `freitext`. */
-export function Karteikarte({
-  frage: roh, nummer, herkunft, hinweis, buche, antwortAusVerlauf, aufAntwortGemerkt, aufErgebnis, merk, abruf = false,
-  ueberspringen,
-}: {
+interface KarteProps {
   frage: Frage;
   nummer: number;
   /* Woher die Frage kommt — "verlauf" heisst: schon beantwortet, wird NICHT
@@ -69,7 +64,16 @@ export function Karteikarte({
   /** „Kann ich schon“ (25.11.2026, kern/gekonnt.ts): zur naechsten Frage. ⛔ Nur die Uebungswege
       reichen es durch – Üben, Tagesserie, Markiert. Fehlt es, gibt es keinen der beiden Knoepfe. */
   ueberspringen?: (() => void) | undefined;
-}) {
+}
+
+/** ⚠️ Ausdruecklich exportiert, damit `ueben.jsdom.test.tsx` eine EINZELNE Karte
+    mit einer bestimmten Frage fahren kann. Ueber den ganzen Schirm kaeme man nur
+    an die Frage, die im Bestand gerade vorn liegt — und der Fall, der gefaehrlich
+    ist (zweimal auf eine Selbsteinschaetzung klicken), braucht `freitext`. */
+export function Karteikarte({
+  frage: roh, nummer, herkunft, hinweis, buche, antwortAusVerlauf, aufAntwortGemerkt, aufErgebnis, merk, abruf = false,
+  ueberspringen,
+}: KarteProps) {
   /* ⛔⛔ EINE KARTE AUS DEM VERLAUF IST BEREITS BEANTWORTET, UND SIE MUSS AUCH SO
      AUSSEHEN. Gefunden am 14.09.2026 vom Schirm-Test: sie wurde als frische Karte
      neu aufgebaut (eigenes `key`), zeigte wieder "Lösung prüfen" und "Aufgeben" —
@@ -87,10 +91,14 @@ export function Karteikarte({
         laufenden Eingabe neue Zahlen. Der Schluessel ist die Frage selbst —
         die Karte bekommt in Ueben() ohnehin ein frisches `key` je Frage. */
   const frage = useMemo(() => instanziiere(roh), [roh]);
-  const { zustand, tu, kannIchSchon } = useKartenbuchung({
+  const { zustand, tu: schalte, kannIchSchon } = useKartenbuchung({
     frage, poolId: roh.id, ausVerlauf, antwortAusVerlauf, buche, aufAntwortGemerkt, aufErgebnis, merk, ueberspringen,
   });
   const { antwort, geprueft, aufgedeckt } = zustand;
+  const tu = (a: KartenAktion) => {
+    if (a.art === "aufgeben" && !ausVerlauf) merkeAufgeben(frage, antwort, aufAntwortGemerkt);
+    schalte(a);
+  };
 
   const automatisch = istAutomatischBewertbar(kartenBewerterTyp(frage));
   const verdeckt = !ausVerlauf && !aufgedeckt && abrufGilt(frage, abruf);
@@ -98,6 +106,7 @@ export function Karteikarte({
   const urteil = geprueft && automatisch ? bewerte(frage, antwort) : null;
   /* `grade` liefert seit N34 T2 nur bool oder null (kein Teilpunkte-Objekt) – T6b, 27.09.2026. */
   const richtig = urteil === true;
+  const aufklappen = geprueft && sollAufklappen(frage, zustand, automatisch && !richtig);
   /* Meldung 23 (A117): breite Tabellen ueber die volle Kartenbreite - Frage oben, Eingabe darunter,
      beides rollt gemeinsam (wie die schmale Ansicht unter md). */
   const breit = VOLLE_BREITE.has(wirkTyp(frage));
@@ -112,7 +121,7 @@ export function Karteikarte({
                          breit ? "overflow-auto" : "max-md:overflow-auto md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]")}>
         <Fragenseite frage={frage} poolId={roh.id} herkunft={herkunft} hinweis={hinweis} merk={merk}
                      bildtext={bildtext}
-                     geprueft={geprueft} aufklappen={geprueft && automatisch && !richtig} breit={breit} />
+                     geprueft={geprueft} aufklappen={aufklappen} breit={breit} />
 
         <div className={cn("flex flex-col gap-4 p-6", breit && "max-lg:px-4", !breit && "md:min-h-0 md:overflow-auto")}>
           <TypHilfeFalls frage={frage} merk={merk} />
@@ -124,6 +133,20 @@ export function Karteikarte({
       </div>
     </Card>
   );
+}
+
+/** G1 (PLAN_IHK_TYPEN 2.7): der Verlauf behaelt bei neuen Typen auch „aufgegeben“ – sonst zeigte die Karte aus dem
+    Verlauf wieder Haekchen und „6 von 6“, obwohl falsch gebucht ist. */
+function merkeAufgeben(frage: Frage, antwort: unknown, aufAntwortGemerkt: ((antwort: unknown) => void) | undefined) {
+  if (BESTAETIGUNG.has(frage.typ)) aufAntwortGemerkt?.(mitAufgegeben(antwort));
+}
+
+/** Klappt die Erklaerung nach dem Pruefen auf? G1: neue Typen haben kein `grade()` – dort, sobald falsch oder nur teilweise
+    gebucht ist (2.7); alte Typen, wenn die Maschine „falsch“ sagt. */
+function sollAufklappen(frage: Frage, { antwort, aufgegeben }: ReturnType<typeof kartenStart>, maschineFalsch: boolean): boolean {
+  if (!BESTAETIGUNG.has(frage.typ)) return maschineFalsch;
+  const buchung = beurteilerFuer(frage)(antwort, aufgegeben);
+  return buchung !== null && !buchung.korrekt;
 }
 
 /** N24b: die Typ-Hilfe. Ohne Lernstand kein Haken zum Abschalten – dann auch keine Hilfe. */
@@ -158,7 +181,8 @@ function Antwortbereich(props: AntwortProps & { verdeckt: boolean }) {
     <>
       {/* N32: createElement, weil `Eingabe` aus dem Register kommt (stabil je Typ) -
           als JSX-Variable hielt oxlint sie fuer eine im Zeichnen gebaute Komponente. */}
-      {createElement(Eingabe, { frage, antwort, gesperrt: geprueft, aufAntwort: (a: unknown) => tu({ art: "antwort", antwort: a }), bildtext })}
+      {createElement(Eingabe, { frage, antwort, gesperrt: geprueft, aufgegeben: props.zustand.aufgegeben, nurAnzeige: props.ausVerlauf,
+                                aufAntwort: (a: unknown) => tu({ art: "antwort", antwort: a }), bildtext })}
       {geprueft ? <NachDemPruefen {...props} /> : <Pruefleiste {...props} />}
       {/* N26 T4: der Rechner unter den Eingabefeldern bei den Rechen-Typen; K3-E65 / P7 (Meldung 15):
           auch bei jeder anderen Frage mit `rechner: true` (z. B. RAID-Kapazitaet als Lueckentext). */}
@@ -168,8 +192,10 @@ function Antwortbereich(props: AntwortProps & { verdeckt: boolean }) {
 }
 
 /** Typen mit eigenem Urteil zeigen es in ihrer Eingabe — die Karte setzt dort nichts darueber. */
-function NachDemPruefen({ frage, poolId, ausVerlauf, antwortAusVerlauf, automatisch, richtig, merk, kannIchSchon }: AntwortProps) {
-  if (ausVerlauf) return <VerlaufHinweis leer={antwortAusVerlauf === undefined} />;
+function NachDemPruefen({ frage, poolId, zustand, ausVerlauf, antwortAusVerlauf, automatisch, richtig, merk, kannIchSchon }: AntwortProps) {
+  /* G1: nach „Aufgeben“ ohne Eingabe merkt der Verlauf `{ aufgegeben: true }` – das ist weiter „nichts eingetragen“. */
+  const leer = antwortAusVerlauf === undefined || (zustand.aufgegeben && leseAntwort(antwortAusVerlauf).werte === undefined);
+  if (ausVerlauf) return <VerlaufHinweis leer={leer} />;
   return (
     <>
       {URTEIL_IN_EINGABE.has(frage.typ) ? null : <Urteilszeile automatisch={automatisch} richtig={richtig} />}

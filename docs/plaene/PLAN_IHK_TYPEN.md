@@ -122,14 +122,14 @@ Verlust gegenüber 10.3: keiner auf Papier – es ändert sich nur, wann ein Zwe
 ### 2.7 Wann gebucht wird (Fund 3, 6, 7; Schreiber G1)
 | Fall | Buchung |
 |---|---|
-| neuer Typ, geprüft, `!brauchtBestaetigung(urteile)` | sofort beim Prüfen, `korrekt = anteil === 1`, `keinFehlerDeck = anteil ≥ ½` |
+| neuer Typ, geprüft, `!brauchtBestaetigung(urteile)` | sofort beim Prüfen, `korrekt = anteil === 1`, `keinFehlerDeck = !korrekt && anteil ≥ ½` (G1: bei 100 % muss `false` stehen, sonst unterdrückt `verbuche` die Nachprüfung) |
 | neuer Typ, geprüft, unsichere Elemente | `null`, bis `fertig`; dann wie oben |
 | neuer Typ, aufgegeben | sofort falsch und Fehler-Deck (F9). Die Karte reicht `aufgegeben` an die Eingabe weiter; `Bestaetigung.tsx` zeigt dann nur Ergebnis und Lösung, keine Häkchen – sonst sähe der Lerner „6 von 6“, obwohl falsch gebucht ist |
 | `freitext`/`erklaeren`, mit oder ohne Punkteliste | unverändert über `selbst` (`verbuchen.ts:332-336`, `Simulation.tsx:548`); Aufgeben bleibt `null` (`urteil.test.ts` „Aufgeben nimmt dem Menschen das Urteil NICHT ab“), F9 gilt hier **nicht** |
 
 Die Entscheidung fällt im Kern, nicht in den sieben Komponenten: die Karte besitzt den Prüfen-Knopf (`Karteikarte.tsx:184`), die Eingabe erfährt nur `gesperrt`, und das ist auch nach „Aufgeben“ wahr (`kartenablauf.ts:53-54`).
-**Punkteliste (T1):** beim Abschluss der Bestätigung setzt `Freitext.tsx` zusätzlich `selbst` aus dem Anteil: 1 → `true`, ≥ ½ → `null`, sonst `false`. Damit bucht das **Üben** ohne weiteren Eingriff. Die **Simulation** nicht: `AuswertungsEingabe` (`Simulation.tsx:543-549`) reicht nach der Abgabe nur `selbst` weiter, Häkchen sprängen zurück. Pool-Fragen mit `punkteliste` und mit neuen Typen kommen deshalb erst nach G1 **und** G2 in den Pool.
-**Verlauf:** eine Karte aus dem Verlauf ist reine Anzeige; G1 speichert `aufgegeben` neben der Antwort (`kartenStart` kennt heute nur die Antwort), sonst erschienen dort wieder Häkchen. `Karteikarte.tsx:115` (`aufklappen`) verlangt heute `automatisch` – G1 klappt auch bei falsch gebuchten neuen Typen auf.
+**Punkteliste (T1):** beim Abschluss der Bestätigung setzt `Freitext.tsx` zusätzlich `selbst` aus dem Anteil: 1 → `true`, ≥ ½ → `null`, sonst `false`. Damit bucht das **Üben** ohne weiteren Eingriff. Die **Simulation** nicht: `AuswertungsEingabe` (`Simulation.tsx:543-549`) reicht nach der Abgabe nur `selbst` weiter, Häkchen sprängen zurück (seit G2 behoben: `mitBestaetigt` speichert `bestaetigt`/`fertig`). Üben und Simulation rechnen mit demselben `PUNKTELISTE`-Bewerter; bei „nennen Sie n“ zählt je ausgefüllter Nennung höchstens ein bestätigter Kernpunkt, die punktstärksten zuerst (`hoechstens`). Pool-Fragen mit `punkteliste` und mit neuen Typen kommen deshalb erst nach G1 **und** G2 in den Pool.
+**Verlauf:** eine Karte aus dem Verlauf ist reine Anzeige (Nutzer-Entscheid 16.12.2026 „Ja, nur Anzeige“: `nurAnzeige` im Eingabe-Vertrag – keine aktiven Häkchen, kein Knopf „Bewertung abschließen“; unfertig steht dort „Die Bewertung wurde nicht abgeschlossen“). Die Simulation setzt `nurAnzeige`, sobald nichts mehr offen ist; G1 speichert `aufgegeben` neben der Antwort (`kartenStart` kennt heute nur die Antwort), sonst erschienen dort wieder Häkchen. `Karteikarte.tsx:115` (`aufklappen`) verlangt heute `automatisch` – G1 klappt auch bei falsch gebuchten neuen Typen auf.
 
 ## 3. Bestätigung in den Pool-Abläufen
 | Ablauf | Heute (gemessen) | Neu |
@@ -185,7 +185,7 @@ In der #ihk-Datei steht dieselbe Frage unter `teil.eingabe` (`eingabe.id` = Teil
                { "id": "a3", "art": "zahl", "punkte": 1, "loesung": [1500], "toleranz": 0.01, "einheit": "€" },
                { "id": "a4", "art": "adresse", "punkte": 1, "format": "ipv4", "loesung": ["192.168.10.1"] } ]] }
 ```
-- Antwort: `werte = { [elementId]: string | number | number[] }`; bei `zeilenFrei` ist `werte = { zeilen: Array<{ [spalte]: … }> }` in Eingabe-Reihenfolge, die Soll-`id`s ergeben sich aus der Zuordnung. `fest`-Zellen haben keine `id`.
+- Antwort: `werte = { [elementId]: string | number | number[] }`; bei `zeilenFrei` ist `werte = { zeilen: Array<{ [Spaltenindex]: … }> }` (T2: Index statt Name, Spaltennamen müssen nicht eindeutig sein) in Eingabe-Reihenfolge, die Soll-`id`s ergeben sich aus der Zuordnung. `fest`-Zellen haben keine `id`.
 - `art`: `text` (unsicher, Begriffsregel wie 4.1), `zahl` (sicher, Regel unten), `auswahl` (sicher), `mehrfach` (sicher; mehrere Optionen, `loesungIndizes`, für Gantt „Vorgänger von X“, Schreiber T2), `adresse` (sicher; `ipv4`, `ipv6`, `cidr`, `mac`, `port`, normalisiert).
 - **`zahl` (Fund 5):** `zahlAusText` allein genügt nicht („10.0.0.0“ → 10000, „1500 falsch“ → 1500, gemessen 16.12.), und `gradeKalkulation` liest die Lösung `1.125` als Text und damit als 1125 und kennt keine `toleranz`.
   G0 zieht deshalb nur `istAdressform` und `istIp` (`bewertung.ts:160`, `:173`, beide nicht exportiert) nach `kern/zahlform.ts`; `bewertung.ts` importiert sie von dort, seine Exportliste bleibt gleich (`bewertung.gleichheit.test.ts:87`).
@@ -221,6 +221,8 @@ In der #ihk-Datei steht dieselbe Frage unter `teil.eingabe` (`eingabe.id` = Teil
   die Wahl mit den meisten Treffern gilt (jede Zeile höchstens einmal). Treffer dann sicher, Grund „Folgefehler aus Zeile n“.
   **Auch eine ✗-Zeile (Term weicht ab) ist Kandidat:** wie auf Papier kostet ein Rechenfehler nur den eigenen Schritt, die folgenden Schritte mit dem falschen Wert punkten.
 - `wege`: weitere voll richtige **Lösungswege** als Abweichungen je `id` (Entscheid 6: 2025_fj 4c, 10.800 € Haupt, 7.200 € voll). Jeder Weg wird ganz gerechnet, der beste zählt; ein Alternativwert nur am Ergebnis reicht nicht, weil der Lesart 7.200 € sonst der Zwischenpunkt 5.400 fehlte.
+- **Form von `wege` (T3):** je `id` eine Zahl (neuer Soll ohne `folge`), `{ wert, folge? }` oder ein Text = die `id`, mit der der Schritt zusammenfällt (`{ "z2": "z1", "e": 7200 }`). Ein Nebenweg zählt nur, wenn einer seiner geänderten Schritte getroffen ist.
+- **Festlegungen aus T3:** `folge` nennt nur frühere Schritte (`pruefe` meldet es). Das Ergebnis-Element liest nur das Feld `ergebnis`, nicht die Zeilen. Einheitenwörter (Std., Euro …) sind keine Namen. Beim Wegvergleich zählen unsichere Vorschläge voll.
 - `folge` gibt es **auch am `ergebnis`**: wer mit einem falschen Zwischenwert richtig weiterrechnet, bekommt die Ergebnispunkte. Ausgewertet wird mit `evalFormel` (`rechenaufgabe.ts:31`, kennt Bezeichner, wirft bei Fehlern); `pruefe` probiert jede `folge` mit den Soll-Werten.
 - Nicht zugeordnete, in sich richtige Zeilen: „weiterer Rechenschritt“ (F5): er macht höchstens **einen** nicht getroffenen Soll-Schritt zum unsicheren Element, den der Lerner bestätigen kann. Sind alle getroffen, entfällt er (keine Bestätigung, keine Extrapunkte). Ohne Soll-Wert gilt dort die Toleranz `toleranzFuer()` (`kern/zahlen.ts:27`, 1 Cent).
 - Papiertreue gegenüber U6: unverändert lösbar ist jeder Weg, der auf Papier Punkte bringt; neu erkannt werden Zeilen mit Tausenderpunkt, `€`, `·`, Prozentaufschlag und Namen.
@@ -239,6 +241,7 @@ In der #ihk-Datei steht dieselbe Frage unter `teil.eingabe` (`eingabe.id` = Teil
   `pruefe` meldet alle drei Fälle, `bewerte` fängt Würfe ab. `anordnung`/`kanten` verlangen `name: string` – ohne Namen die `id` nehmen. Dasselbe gilt für `ganttBerechne` (kopiert selbst, wirft aber ebenso).
 - `gewichte`: Punkte je Vorgangskasten, anteilig auf die abgefragten, nicht gegebenen Felder verteilt (Entscheid 16). Ist die Aufteilung nicht gedruckt (2025FJ-3aa, 9 P.), steht `"gesamt": 9` statt der Kästen und verteilt sich auf alle Felder.
 - Elemente: je Vorgang × Feld, kritischer Pfad als Menge, Projektdauer. Alle sicher. Folgefehler: jedes Feld gegen die Vorwerte **des Lerners** nachrechnen.
+  Bezug für das Projektende ist nur das größte eigene FEZ; die eingetragene Projektdauer zählt nicht als Bezug (T4). GP gilt auch über SEZ − FEZ.
 - Zählung ab 0 (FAZ des ersten Vorgangs, `netzplan.ts:14`), anders als Gantt (ab Tag 1) – nicht angleichen.
 - Wiederverwendung: `anordnung`, `kanten` (`kern/netzplan.ts:130/162`) für die Zeichnung (nur lesen); der heutige Netzplan-Schirm bleibt als Übungsbereich.
 

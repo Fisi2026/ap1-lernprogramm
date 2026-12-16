@@ -10,13 +10,22 @@
       ½ der Punkte (Nutzer-Entscheid F10, E096).
    ⚠️ OFFENE Aufgaben (freitext/erklaeren) haben hier keine Maschinen-Wertung: 0, bis der Lerner nach der
       Abgabe selbst bewertet (`selbstAnteil`).
+   ⚠️ G2 (16.12.2026, PLAN_IHK_TYPEN 2.3/3): NEUE TYPEN und FREITEXT MIT PUNKTELISTE rechnen ihren Anteil aus den
+      Element-Urteilen und der Bestaetigung (`kern/neutypen/vorschlag.ts` `anteil`) – VOR der 0,99-Kappung, sonst kaeme
+      eine voll bestaetigte Antwort nur auf 0,99 (`gradeSim` ist fuer sie nie wahr). Unsichere Elemente zaehlen erst,
+      wenn der Lerner die Bestaetigung abgeschlossen hat (`fertig`, F1); bis dahin ist die Frage `offenNeu`.
    ⛔ Importiert wird relativ mit Endung `.ts`, nie ueber `@/` (E49).
    ============================================================================ */
 import {
-  gradeDropdown, gradeKalkulation, gradeKonsole, gradeLueckeTolerant, gradeRechenassistent,
-  gradeSim, kreuztabelleTreffer, mtfTreffer, szenario2Treffer, type BewertbareFrage,
+  gradeBaukasten, gradeBeschriftung, gradeDropdown, gradeKalkulation, gradeKonsole, gradeLueckeTolerant, gradeMatrix,
+  gradeRechenassistent, gradeSim, gradeTrace, kreuztabelleTreffer, mtfTreffer, szenario2Treffer, type BewertbareFrage,
 } from "./bewertung.ts";
 import { OFFENE_TYPEN } from "./tabellen/simtypen.ts";
+import { istObjekt } from "./pruefe.ts";
+import { PUNKTELISTE } from "./neutypen/punkteliste.ts";
+import { neuMaximum, neuTypFuer, neuUrteile } from "./neutypen/register.ts";
+import { leseAntwort, type ElementUrteil } from "./neutypen/vertrag.ts";
+import { anteil as elementAnteil, brauchtBestaetigung } from "./neutypen/vorschlag.ts";
 
 /** Die Selbstbewertung einer offenen Aufgabe: nichts / halb / voll. */
 export type SelbstWert = 0 | 0.5 | 1;
@@ -57,9 +66,55 @@ function teileRichtig(n: number, bewerter: (i: number) => boolean): number {
   return r;
 }
 
+/* ---------------------------------------------------------------------------------------------
+   G2: BESTAETIGUNG (neue Typen, Punkteliste). ⛔ Die Punkteliste rechnet hier mit demselben Bewerter wie das Ueben
+   (`PUNKTELISTE`, T1) – sonst ergaebe dieselbe Antwort in der Simulation andere Punkte als auf der Karte. */
+
+/** Element-Urteile, Nenner und Hoechstzahl der Punkteliste einer `freitext`/`erklaeren`-Frage – sonst `undefined`. */
+function punktelisteVon(frage: object, antwort: unknown): { urteile: ElementUrteil[]; maximum: number; hoechstens: number } | undefined {
+  const l: unknown = Reflect.get(frage, "punkteliste");
+  if (!istObjekt(l)) return undefined;
+  const a = istObjekt(antwort) ? antwort : {};
+  const eingabe = a.nennungen ?? a.text;
+  return {
+    urteile: PUNKTELISTE.bewerte(l, eingabe, Reflect.get(frage, "musterloesung")),
+    maximum: PUNKTELISTE.maximum(l), hoechstens: PUNKTELISTE.hoechstens(l, eingabe),
+  };
+}
+
+/** Wird diese Frage nach der Abgabe BESTAETIGT (neuer Typ oder Freitext mit Punkteliste) statt selbst bewertet? */
+export function bestaetigbar(frage: { typ?: unknown } | null | undefined): boolean {
+  return !!frage && (neuTypFuer(frage.typ) !== undefined || (istOffen(frage) && istObjekt(Reflect.get(frage, "punkteliste"))));
+}
+
+/** Wartet die Antwort noch auf die Bestaetigung (unsichere Elemente, `fertig` fehlt)? Alte Typen: nie. */
+export function offenNeu(frage: BewertbareFrage, antwort: unknown): boolean {
+  if (!bestaetigbar(frage) || leseAntwort(antwort).fertig) return false;
+  if (neuTypFuer(frage.typ)) return brauchtBestaetigung(neuUrteile({ ...frage }, antwort));
+  return brauchtBestaetigung(punktelisteVon(frage, antwort)?.urteile ?? []);
+}
+
+/** Der Anteil einer bestaetigbaren Frage – `undefined` fuer alle anderen. Unfertig: nur die sicheren Elemente (F1). */
+function bestaetigtAnteil(frage: BewertbareFrage, antwort: unknown): number | undefined {
+  if (!bestaetigbar(frage)) return undefined;
+  const a = leseAntwort(antwort);
+  const bestaetigt = a.fertig ? a.bestaetigt : {};
+  if (neuTypFuer(frage.typ)) return elementAnteil(neuUrteile({ ...frage }, antwort), bestaetigt, neuMaximum({ ...frage }));
+  const l = punktelisteVon(frage, antwort);
+  return l ? elementAnteil(l.urteile, bestaetigt, l.maximum, l.hoechstens) : 0;
+}
+
 /** Der Punkteanteil 0..1 fuer diese Antwort. Unbeantwortet = 0. Ist die Frage ganz richtig, ist er 1. */
 export function teilPunkte(frage: BewertbareFrage, antwort: unknown): number {
-  if (antwort == null || istOffen(frage)) return 0;
+  if (antwort == null) return 0;
+  /* G2: vor `istOffen` (Punkteliste) und vor der 0,99-Kappung (PLAN 2.3). */
+  try {
+    const b = bestaetigtAnteil(frage, antwort);
+    if (b !== undefined) return b;
+  } catch {
+    return 0;
+  }
+  if (istOffen(frage)) return 0;
   /* Ganz richtig → 1, ohne den Umweg (die Teilregeln unten duerfen das Ganze nie ueberholen). */
   if (gradeSim(frage, antwort)) return 1;
   try {
@@ -116,6 +171,31 @@ function teilKalkulation(f: BewertbareFrage, a: unknown): number {
   return anteil(richtig, gesamt);
 }
 
+/** Matrix/Beschriftung/Baukasten speichern `{ index: wert }` (kein Array): je Element bzw. Ziel ein Teil, gewertet mit
+    `einzeln(f, i, wert)`; keine Zuordnung → 0. */
+const jeEintrag = (n: (f: BewertbareFrage) => number, einzeln: (f: BewertbareFrage, i: number, w: unknown) => boolean): Teilbewerter =>
+  (f, a) => {
+    if (!a || typeof a !== "object") return 0;
+    const zahl = n(f);
+    return anteil(teileRichtig(zahl, (i) => einzeln(f, i, Reflect.get(a, i))), zahl);
+  };
+
+function teilTrace(f: BewertbareFrage, a: unknown): number {
+  /* Teil = eine Zelle der Trace-Tabelle; wie `gradeTrace` je Zelle mit `gradeLuecke`. */
+  if (!Array.isArray(a)) return 0;
+  let gesamt = 0, richtig = 0;
+  f.zeilen!.forEach((row, r) => {
+    if (!Array.isArray(row)) return;
+    const z: unknown = a[r];
+    row.forEach((cell, c) => {
+      gesamt++;
+      const wert: unknown = Array.isArray(z) ? z[c] : undefined;
+      try { if (gradeTrace({ zeilen: [[cell]] }, [[wert]])) richtig++; } catch { /* falsch */ }
+    });
+  });
+  return anteil(richtig, gesamt);
+}
+
 const TEIL = new Map<string, Teilbewerter>(Object.entries({
   mtf: (f, a) => anteil(mtfTreffer(f, a), f.aussagen!.length),
   szenario2: (f, a) => anteil(szenario2Treffer(f, a), 2),
@@ -130,9 +210,17 @@ const TEIL = new Map<string, Teilbewerter>(Object.entries({
   rechenassistent: jeTeil((f) => f.schritte!.length, (f, i, a) => gradeRechenassistent({ schritte: [f.schritte![i]] }, [a[i]])),
   konsole: jeTeil((f) => f.aufgaben!.length, (f, i, a) => gradeKonsole({ aufgaben: [f.aufgaben![i]!] }, [a[i]])),
   kalkulation: teilKalkulation,
+  /* G2 (PLAN 6 Nr. 3): je Element, Ziel, Zelle bzw. Stelle – ueber dieselben Bewerter mit einem Teil der Frage. */
+  matrix: jeEintrag((f) => f.elemente!.length, (f, i, w) => gradeMatrix({ elemente: [f.elemente![i]!] }, [w])),
+  beschriftung: jeEintrag((f) => f.ziele!.length, (f, i, w) => gradeBeschriftung({ ziele: [f.ziele![i]!] }, [w])),
+  baukasten: jeEintrag((f) => f.ziele!.length, (f, i, w) => gradeBaukasten({ ziele: [f.ziele![i]!] }, [w])),
+  trace: teilTrace,
+  /* Reihenfolge: je Stelle, an der der richtige Schritt steht (angenommen; IHK „je richtig platzierter Schritt“). */
+  reihenfolge: (f, a) => (Array.isArray(a) && a.length === f.schritte!.length
+    ? anteil(a.filter((v, i) => v === i).length, a.length) : 0),
 } satisfies Record<string, Teilbewerter>));
 
 function teilInner(f: BewertbareFrage, a: unknown): number {
   const t = TEIL.get(wirkTyp(f));   // Map: Schluessel wie „constructor“ treffen nichts
-  return t ? t(f, a) : 0;   // mc, reihenfolge, bild, hotspot …: ganz oder gar nicht
+  return t ? t(f, a) : 0;   // mc, bild, hotspot …: ganz oder gar nicht
 }

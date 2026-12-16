@@ -35,11 +35,11 @@ import type { StandHaken } from "@/huelle/useLernstand";
 import type { Lernstand } from "@/kern/stand";
 import {
   AP1_AUFGABEN, aufgabeVon, punkteVerteilung, jeAufgabe, verbucheSimulation, verbucheSelbstbewertung,
-  offeneFragen, selbstAnteil,
+  verbucheBestaetigung, offeneFragen, selbstAnteil, wartet,
 } from "@/kern/simulation";
-import { istOffen, selbstFuerEingabe, type SelbstWert } from "@/kern/teilpunkte";
+import { bestaetigbar, istOffen, offenNeu, selbstFuerEingabe, type SelbstWert } from "@/kern/teilpunkte";
 import {
-  simSchritt, simStart, bereiteLauf, restZeit, werteAus, mitSelbst, type Lauf, type Auswertung,
+  simSchritt, simStart, bereiteLauf, restZeit, werteAus, mitSelbst, mitBestaetigt, type Lauf, type Auswertung,
 } from "@/kern/simablauf";
 import { uhrzeit } from "./uhrzeit";
 import { neuerMischer } from "@/kern/anzeige";
@@ -88,7 +88,7 @@ export function Simulation({ lernstand, pool }: {
   function abgeben() {
     if (!lauf) return;
     const a = werteAus(lauf, restSek);
-    lernstand.aendere((s) => verbucheSimulation(s, a.fragen, a.teil, a.erg, a.zeitSek));
+    lernstand.aendere((s) => verbucheSimulation(s, a.fragen, a.teil, a.erg, a.zeitSek, Date.now(), {}, a.antworten));
     schritt({ art: "abgegeben", auswertung: a });
   }
   const abgabeDerUhr = useEffectEvent(abgeben);
@@ -100,6 +100,14 @@ export function Simulation({ lernstand, pool }: {
     const vorher = fertig.selbst[i];
     lernstand.aendere((s) => verbucheSelbstbewertung(s, fertig.fragen[i]!, vorher, wert, neu.erg));
     schritt({ art: "selbst", i, wert });
+  }
+
+  /* G2: Bestaetigung NACH der Abgabe (neue Typen, Punkteliste) – gebucht wird einmal, beim Abschluss. */
+  function bestaetige(i: number, antwort: unknown) {
+    const neu = fertig && mitBestaetigt(fertig, i, antwort);
+    if (!neu || neu === fertig) return;
+    if (!offenNeu(neu.fragen[i]!, neu.antworten[i])) lernstand.aendere((s) => verbucheBestaetigung(s, neu.fragen[i]!, fertig.antworten[i], neu.antworten[i], neu.teil[i] ?? 0, neu.erg));
+    schritt({ art: "bestaetigt", i, antwort });
   }
 
   /* Die Uhr. ⚠️ Haengt NUR am Start des Laufs — nicht an der Restzeit, sonst
@@ -117,7 +125,7 @@ export function Simulation({ lernstand, pool }: {
   if (fertig) {
     return (
       <MischKontext.Provider value={mischer}>
-        <Auswertungsschirm a={fertig} ariaAltTexte={stand.ariaAltTexte} aufNeu={() => schritt({ art: "neu" })} aufSelbst={bewerteSelbst} />
+        <Auswertungsschirm a={fertig} ariaAltTexte={stand.ariaAltTexte} aufNeu={() => schritt({ art: "neu" })} aufSelbst={bewerteSelbst} aufBestaetigt={bestaetige} />
       </MischKontext.Provider>
     );
   }
@@ -408,11 +416,15 @@ function Fragekarte({
 }
 
 /* -------------------------------------------------------------- Auswertung */
-function Auswertungsschirm({ a, ariaAltTexte, aufNeu, aufSelbst }: {
+function Auswertungsschirm({ a, ariaAltTexte, aufNeu, aufSelbst, aufBestaetigt }: {
   a: Auswertung; ariaAltTexte: boolean; aufNeu: () => void; aufSelbst: (i: number, w: SelbstWert) => void;
+  aufBestaetigt: (i: number, antwort: unknown) => void;
 }) {
   const je = jeAufgabe(a.fragen, a.teil, a.punkte);
-  const offen = offeneFragen(a.fragen, a.selbst).length;
+  const wartend = offeneFragen(a.fragen, a.selbst, a.antworten);
+  const offen = wartend.length;
+  const zuBestaetigen = wartend.filter((i) => bestaetigbar(a.fragen[i])).length;
+  const selbstOffen = offen - zuBestaetigen;
   return (
     <div className="min-h-0 overflow-auto px-6 pt-4 pb-6">
       <div className="flex flex-col gap-4">
@@ -432,17 +444,23 @@ function Auswertungsschirm({ a, ariaAltTexte, aufNeu, aufSelbst }: {
         <Card className="px-5 py-4 text-[0.8125rem] text-muted-foreground">
           Benötigte Zeit: <b className="text-foreground">{uhrzeit(a.zeitSek)}</b> Minuten.
           Fragen unter der Hälfte der Punkte sind ins Fehler-Deck gewandert.
-          {offen > 0 && (
+          {selbstOffen > 0 && (
             <b className="mt-1 block text-foreground" data-teil="offene-hinweis">
-              {offen} offene {offen === 1 ? "Aufgabe wartet" : "Aufgaben warten"} auf deine Selbstbewertung —
+              {selbstOffen} offene {selbstOffen === 1 ? "Aufgabe wartet" : "Aufgaben warten"} auf deine Selbstbewertung —
               Punkte und Note sind bis dahin vorläufig (offene Aufgaben zählen 0). Klappe die Frage unten auf.
+            </b>
+          )}
+          {zuBestaetigen > 0 && (
+            <b className="mt-1 block text-foreground" data-teil="bestaetigen-hinweis">
+              {zuBestaetigen} {zuBestaetigen === 1 ? "Aufgabe wartet" : "Aufgaben warten"} auf deine Bestätigung —
+              unbestätigte Punkte zählen bis dahin nicht. Klappe die Frage unten auf.
             </b>
           )}
         </Card>
 
         <JeAufgabe je={je} />
 
-        <FragenUeberblick a={a} ariaAltTexte={ariaAltTexte} aufSelbst={aufSelbst} />
+        <FragenUeberblick a={a} ariaAltTexte={ariaAltTexte} aufSelbst={aufSelbst} aufBestaetigt={aufBestaetigt} />
 
         <div>
           <Button onClick={aufNeu}>Zurück zum Start</Button>
@@ -475,8 +493,9 @@ function JeAufgabe({ je }: { je: ReturnType<typeof jeAufgabe> }) {
   );
 }
 
-function FragenUeberblick({ a, ariaAltTexte, aufSelbst }: {
+function FragenUeberblick({ a, ariaAltTexte, aufSelbst, aufBestaetigt }: {
   a: Auswertung; ariaAltTexte: boolean; aufSelbst: (i: number, w: SelbstWert) => void;
+  aufBestaetigt: (i: number, antwort: unknown) => void;
 }) {
   return (
     <Card className="px-5 py-4">
@@ -493,7 +512,7 @@ function FragenUeberblick({ a, ariaAltTexte, aufSelbst }: {
               <span>
               <Badge variant={(a.teil[i] ?? 0) >= 1 ? "secondary" : (a.teil[i] ?? 0) >= 0.5 ? "outline" : "destructive"}
                      className="mr-2 font-normal">
-                {abzeichen(f, a.teil[i] ?? 0, a.selbst[i])}
+                {abzeichen(f, a.teil[i] ?? 0, wartet(f, i, a.selbst, a.antworten))}
               </Badge>
               Frage {i + 1} — {f.thema}
               </span>
@@ -514,7 +533,7 @@ function FragenUeberblick({ a, ariaAltTexte, aufSelbst }: {
             </p>
             <AuswertungsEingabe
               roh={f} antwort={a.antworten[i]} ariaAltTexte={ariaAltTexte}
-              selbst={a.selbst[i]} aufSelbst={(w) => aufSelbst(i, w)}
+              selbst={a.selbst[i]} aufSelbst={(w) => aufSelbst(i, w)} aufBestaetigt={(n) => aufBestaetigt(i, n)}
             />
             </AccordionContent>
           </AccordionItem>
@@ -527,34 +546,38 @@ function FragenUeberblick({ a, ariaAltTexte, aufSelbst }: {
 /** N47 B: die gesperrte Eingabe mit der gegebenen Antwort – die Eingabe markiert selbst die
     richtige Option bzw. zeigt „Richtig wäre" (dieselbe Darstellung wie auf der Uebungskarte,
     keine zweite Beschreibung der Antwortform). Ohne Eingabe fuer den Typ: nichts. */
-function AuswertungsEingabe({ roh, antwort, ariaAltTexte, selbst, aufSelbst }: {
+function AuswertungsEingabe({ roh, antwort, ariaAltTexte, selbst, aufSelbst, aufBestaetigt }: {
   roh: SimKarte; antwort: unknown; ariaAltTexte: boolean;
-  selbst: SelbstWert | undefined; aufSelbst: (w: SelbstWert) => void;
+  selbst: SelbstWert | undefined; aufSelbst: (w: SelbstWert) => void; aufBestaetigt: (antwort: unknown) => void;
 }) {
   const frage = useMemo(() => instanziiere(roh), [roh]);
   const Eingabe = eingabeFuer(frage);
   if (!Eingabe) return null;
+  /* G2 (PLAN 2.4/3): neue Typen und Freitext mit Punkteliste zeigen gesperrt den Baustein `Bestaetigung` – Haken und
+     Abschluss gehen als ganze Antwort zurueck; der Kern uebernimmt daraus nur `bestaetigt`/`fertig`. */
+  const bestaetigen = bestaetigbar(roh);
+  const offen = istOffen(roh) && !bestaetigen;
   return (
     <div className="mt-3 max-w-[80ch]" data-teil="auswertung-eingabe">
       {createElement(Eingabe, {
         frage,
         /* V4: die offene Aufgabe zeigt Musterloesung und die drei Knoepfe des Freitextfelds; was gewaehlt wird,
            ist die Selbstbewertung (Wusste ich = 1, Teilweise = ½, Wusste ich nicht = 0). */
-        antwort: istOffen(roh)
+        antwort: offen
           ? { ...(antwort && typeof antwort === "object" ? antwort : { text: "" }), selbst: selbstFuerEingabe(selbst) }
           : antwort,
-        gesperrt: true, bildtext: bildBeschriftung(frage, ariaAltTexte),
-        aufAntwort: istOffen(roh)
+        gesperrt: true, nurAnzeige: !offenNeu(roh, antwort), bildtext: bildBeschriftung(frage, ariaAltTexte),
+        aufAntwort: offen
           ? (neu: unknown) => { const w = selbstAnteil(neu); if (w !== undefined) aufSelbst(w); }
-          : () => {},
+          : bestaetigen ? aufBestaetigt : () => {},
       })}
     </div>
   );
 }
 
-/** Das Abzeichen einer Frage in der Auswertung: ganz, teilweise, nicht oder (offen) noch zu bewerten. */
-function abzeichen(f: SimKarte, teil: number, selbst: SelbstWert | undefined): string {
-  if (istOffen(f) && selbst === undefined) return "offen – bewerten";
+/** Das Abzeichen einer Frage in der Auswertung: ganz, teilweise, nicht oder (offen) noch zu bewerten bzw. zu bestaetigen. */
+function abzeichen(f: SimKarte, teil: number, wartend: boolean): string {
+  if (wartend) return bestaetigbar(f) ? "offen – bestätigen" : "offen – bewerten";
   if (teil >= 1) return "richtig";
   if (teil > 0) return "teilweise (" + Math.round(teil * 100) + " %)";
   return "falsch";

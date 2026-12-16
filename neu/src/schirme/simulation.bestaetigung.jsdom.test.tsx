@@ -1,0 +1,62 @@
+// @vitest-environment jsdom
+/* G2 (16.12.2026, PLAN_IHK_TYPEN 3): der Schirm nach der Abgabe zeigt bei neuen Typen die Bestaetigung statt der drei
+   Knoepfe; Punkte steigen erst mit „Bewertung abschließen“, das Fehler-Deck bucht erst dann.
+   ⚠️ `felder` steht noch nicht in `SIM_ZUSATZ` (schreibt die Leitung) – der Test haengt ihn hier per Mock an. */
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { render, screen, cleanup } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { Simulation } from "./Simulation";
+import { useLernstand } from "@/huelle/useLernstand";
+import type { Frage } from "@/daten/typen";
+import { LS_SCHLUESSEL, leererStand } from "@/kern/stand";
+
+vi.mock("@/kern/tabellen/simtypen", async (orig) => {
+  const m = await orig<typeof import("@/kern/tabellen/simtypen")>();
+  return { ...m, SIM_TYPEN_AP1: [...m.SIM_TYPEN_AP1, "felder"] };
+});
+
+function Buehne({ pool }: { pool: readonly Frage[] }) {
+  return <Simulation lernstand={useLernstand()} pool={pool} />;
+}
+const deck = (): string[] => Object.keys((JSON.parse(localStorage.getItem(LS_SCHLUESSEL)!) as { fehlerDeck: object }).fehlerDeck);
+const mod = ["M01", "M04", "M03", "M05"];
+const pool = (): Frage[] => mod.flatMap((m, a) => Array.from({ length: 4 }, (_, i) => JSON.parse(JSON.stringify({
+  id: `${m}-fe${i}`, modul: m, thema: m === "M04" ? "Netzwerkgrundlagen" : "Thema", typ: "felder", frage: `Tabelle Nr. ${a}-${i}`,
+  schwierigkeit: 2, gebiet: "G", pruefungsteil: "AP1", spalten: ["Verfahren", "Wert"],
+  zeilen: [[{ fest: "RAID 1" }, { id: "t", art: "text", punkte: 2, begriffe: [["Spiegelung"]], muster: "Spiegelung" }]],
+}))));
+
+beforeEach(() => { localStorage.clear(); localStorage.setItem(LS_SCHLUESSEL, JSON.stringify(leererStand())); });
+afterEach(() => { cleanup(); });
+
+describe("Simulation: Bestaetigung neuer Typen nach der Abgabe", () => {
+  it("Hinweis, Abzeichen „offen – bestätigen“, Abschluss hebt die Punkte; kein Deck vor dem Abschluss", async () => {
+    const n = userEvent.setup({ delay: null });
+    render(<Buehne pool={pool()} />);
+    const feld = screen.getByLabelText("Aufgaben insgesamt");
+    await n.clear(feld);
+    await n.type(feld, "12");
+    await n.click(screen.getByRole("button", { name: "Prüfung starten" }));
+    /* die erste Tabellenfrage beantworten (die Pruefung mischt Fall-Teilaufgaben bei) */
+    for (const knopf of screen.getAllByRole("button", { name: /^Frage \d+$/ })) {
+      await n.click(knopf);
+      if (screen.queryByText(/^Tabelle Nr/)) { await n.type(screen.getByRole("textbox"), "Spiegelung"); break; }
+    }
+    await n.click(screen.getByRole("button", { name: "Abgeben" }));
+    expect(screen.getByText(/1 Aufgabe wartet auf deine Bestätigung/)).toBeTruthy();
+    expect(deck().some((id) => id.includes("-fe"))).toBe(true);   // unbeantwortete Tabellen: sicher ✗, sofort gebucht
+    const vorher = deck();
+    const klappe = [...document.querySelectorAll<HTMLElement>('[data-slot="accordion-trigger"]')]
+      .find((k) => /^offen – bestätigen/.test(k.textContent ?? ""))!;
+    expect(klappe).toBeTruthy();
+    const punkte = screen.getByText(/^[\d.,]+ \/ \d+$/).textContent;
+    await n.click(klappe);
+    await n.click(await screen.findByRole("checkbox", {}, { timeout: 5000 }));
+    expect(screen.getByText(/^[\d.,]+ \/ \d+$/).textContent).toBe(punkte);   // Haken allein zaehlt nicht (F1)
+    await n.click(screen.getByRole("button", { name: "Bewertung abschließen" }));
+    expect(klappe.textContent).toMatch(/^richtig/);
+    expect(screen.getByText(/^[\d.,]+ \/ \d+$/).textContent).not.toBe(punkte);
+    expect(screen.queryByText(/wartet auf deine Bestätigung/)).toBeNull();
+    expect(deck()).toEqual(vorher);   // voll bestaetigt: nichts Neues im Deck
+  });
+});

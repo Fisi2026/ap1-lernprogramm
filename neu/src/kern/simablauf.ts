@@ -17,7 +17,9 @@ import type { Frage, SimKarte } from "@/daten/typen";
 import type { Fall } from "@/daten/faelle";
 import type { Lernstand } from "./stand";
 import { bauePruefung, bewerte, ergebnis, vorschlagMinuten, type Ergebnis, type Selbst } from "./simulation";
-import type { SelbstWert } from "./teilpunkte";
+import { offenNeu, type SelbstWert } from "./teilpunkte";
+import { leseAntwort } from "./neutypen/vertrag.ts";
+import { istObjekt } from "./pruefe.ts";
 import { unerreichbar } from "./da.ts";
 
 /** Der laufende Versuch — bewusst nur im Schirm, nicht im Lernstand. */
@@ -66,6 +68,8 @@ export type SimAktion =
   | { art: "marke" }
   | { art: "abgegeben"; auswertung: Auswertung }
   | { art: "selbst"; i: number; wert: SelbstWert }
+  /** G2: die Bestaetigung einer Frage nach der Abgabe (Haken oder Abschluss); nur `bestaetigt`/`fertig` zaehlen. */
+  | { art: "bestaetigt"; i: number; antwort: unknown }
   | { art: "neu" };
 
 export function simSchritt(z: SimZustand, a: SimAktion): SimZustand {
@@ -77,17 +81,17 @@ export function simSchritt(z: SimZustand, a: SimAktion): SimZustand {
     case "tick":
       return z.lauf ? { ...z, restSek: restZeit(z.lauf, a.jetzt) } : z;
     case "antwort":
-      return z.lauf ? { ...z, lauf: { ...z.lauf, antworten: { ...z.lauf.antworten, [a.i]: a.antwort } } } : z;
+      return imLauf(z, (l) => ({ ...l, antworten: { ...l.antworten, [a.i]: a.antwort } }));
     case "sprung":
-      return z.lauf ? { ...z, lauf: { ...z.lauf, idx: a.i } } : z;
-    case "marke": {
-      const l = z.lauf;
-      return l ? { ...z, lauf: { ...l, markiert: { ...l.markiert, [l.idx]: !l.markiert[l.idx] } } } : z;
-    }
+      return imLauf(z, (l) => ({ ...l, idx: a.i }));
+    case "marke":
+      return imLauf(z, (l) => ({ ...l, markiert: { ...l.markiert, [l.idx]: !l.markiert[l.idx] } }));
     case "abgegeben":
       return { ...z, fertig: a.auswertung, lauf: null };
     case "selbst":
-      return z.fertig ? { ...z, fertig: mitSelbst(z.fertig, a.i, a.wert) } : z;
+      return inAuswertung(z, (f) => mitSelbst(f, a.i, a.wert));
+    case "bestaetigt":
+      return inAuswertung(z, (f) => mitBestaetigt(f, a.i, a.antwort));
     case "neu":
       return { ...z, fertig: null };
     default:
@@ -96,6 +100,11 @@ export function simSchritt(z: SimZustand, a: SimAktion): SimZustand {
 }
 
 /* ---------------------------------------------------------------- Helfer */
+
+/** Aendert den laufenden Versuch – ohne Lauf bleibt alles, wie es ist. */
+const imLauf = (z: SimZustand, f: (l: Lauf) => Lauf): SimZustand => (z.lauf ? { ...z, lauf: f(z.lauf) } : z);
+/** Aendert die Auswertung nach der Abgabe – ohne Auswertung bleibt alles, wie es ist. */
+const inAuswertung = (z: SimZustand, f: (a: Auswertung) => Auswertung): SimZustand => (z.fertig ? { ...z, fertig: f(z.fertig) } : z);
 
 /** Die Fragenzahl, mit der gestartet wird: 12..80, leer oder 0 → 40. */
 export function startAnzahl(anzahl: number): number {
@@ -133,6 +142,19 @@ export function mitSelbst(a: Auswertung, i: number, wert: SelbstWert): Auswertun
   const selbst: Selbst = { ...a.selbst, [i]: wert };
   const teil = bewerte(a.fragen, a.antworten, selbst);
   return { ...a, selbst, teil, erg: ergebnis(a.fragen, teil, a.punkte) };
+}
+
+/** G2: uebernimmt aus `antwort` NUR `bestaetigt` und `fertig` in die gegebene Antwort von Frage `i` und rechnet neu.
+    ⛔ Die Eingabe selbst (`werte`, Text, Nennungen) bleibt, wie sie abgegeben wurde. Nur solange die Frage auf die
+       Bestaetigung wartet (`offenNeu`); danach – und fuer alle anderen Fragen – bleibt die Auswertung unveraendert (gleiches Objekt). */
+export function mitBestaetigt(a: Auswertung, i: number, antwort: unknown): Auswertung {
+  const f = a.fragen[i];
+  const alt = a.antworten[i];
+  if (!f || !istObjekt(alt) || !offenNeu(f, alt)) return a;
+  const n = leseAntwort(antwort);
+  const antworten = { ...a.antworten, [i]: { ...alt, bestaetigt: n.bestaetigt, fertig: n.fertig } };
+  const teil = bewerte(a.fragen, antworten, a.selbst);
+  return { ...a, antworten, teil, erg: ergebnis(a.fragen, teil, a.punkte) };
 }
 
 /** Wertet den Lauf aus. Die benoetigte Zeit ist die Dauer minus die (nicht negative) Restzeit. */

@@ -24,10 +24,10 @@ function fahre(z: KartenZustand, aktionen: KartenAktion[], beurteile: Beurteile)
 
 describe("kartenStart", () => {
   it("eine frische Karte ist leer, ungeprueft, ungebucht", () => {
-    expect(kartenStart(false, "x")).toEqual({ antwort: undefined, geprueft: false, gebucht: false, aufgedeckt: false });
+    expect(kartenStart(false, "x")).toEqual({ antwort: undefined, geprueft: false, gebucht: false, aufgedeckt: false, aufgegeben: false });
   });
   it("⛔ eine Karte aus dem Verlauf ist geprueft, gebucht und traegt die damalige Antwort", () => {
-    expect(kartenStart(true, "damals")).toEqual({ antwort: "damals", geprueft: true, gebucht: true, aufgedeckt: false });
+    expect(kartenStart(true, "damals")).toEqual({ antwort: "damals", geprueft: true, gebucht: true, aufgedeckt: false, aufgegeben: false });
   });
 });
 

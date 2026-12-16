@@ -411,8 +411,72 @@ zeilenFrei?: boolean
 nennungen?: number
 } | {
 typ: "rechenweg"
+einheit?: string
+zwischen: {
+id: string
+name?: string
+wert: number
+punkte: number
+toleranz?: number
+folge?: string
+}[]
+ergebnis: {
+id: string
+name?: string
+wert: number
+punkte: number
+toleranz?: number
+folge?: string
+}
+/**
+ * @minItems 1
+ */
+wege?: {
+[k: string]: number | string | {
+wert: number
+folge?: string
+}
+}[]
+/**
+ * @minItems 1
+ */
+musterweg?: string[]
 } | {
 typ: "netzplan"
+/**
+ * @minItems 1
+ */
+vorgaenge: {
+id: string
+name?: string
+dauer: number
+vorgaenger: string[]
+}[]
+gegeben?: {
+[k: string]: {
+faz?: number
+fez?: number
+saz?: number
+sez?: number
+gp?: number
+fp?: number
+}
+}
+abfrage: {
+felder: ("faz" | "fez" | "saz" | "sez" | "gp" | "fp")[]
+kritischerPfad?: boolean
+projektdauer?: boolean
+}
+gewichte: ({
+gesamt: number
+} | {
+vorgang?: {
+[k: string]: number
+}
+vorgangSonst?: number
+kritischerPfad?: number
+projektdauer?: number
+})
 } | {
 typ: "code"
 } | {
