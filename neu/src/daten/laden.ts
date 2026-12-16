@@ -10,6 +10,7 @@ import { FRAGETYPEN, GEBIETE } from "./typen";
 
 import { setzeFaelle } from "./faelle";
 import { istObjekt } from "../kern/pruefe.ts";
+import { setzeNeutypen } from "../kern/neutypen/register.ts";
 
 /* N32/E31: der Pool kommt als EIGENER Chunk (`pooldaten.ts`), geladen von
    `ladePool()`. Seit N38 P1 (E63) zeichnet die App SOFORT; Schirme, die Fragen
@@ -89,7 +90,9 @@ let laeuft: Promise<void> | null = null;
 
 /** Laedt den Pool (einmal; weitere Aufrufe bekommen dasselbe Versprechen). */
 export function ladePool(): Promise<void> {
-  laeuft ??= import("./pooldaten").then((m) => {
+  /* Startpaket B (16.12.2026): die Bewerter der neuen Typen kommen mit dem Pool – gesetzt, BEVOR der Pool gilt. */
+  laeuft ??= Promise.all([import("./pooldaten"), import("../kern/neutypen/alle")]).then(([m, t]) => {
+    setzeNeutypen(t.NEUTYP_REGISTER);
     FRAGEN = lies(m.fragenDateien);
     nachId = new Map(FRAGEN.map((f) => [f.id, f]));
     fragenJePunkt = indexJePunkt(FRAGEN);

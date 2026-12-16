@@ -40,7 +40,7 @@ describe("Simulation: Bestaetigung neuer Typen nach der Abgabe", () => {
     /* die erste Tabellenfrage beantworten (die Pruefung mischt Fall-Teilaufgaben bei) */
     for (const knopf of screen.getAllByRole("button", { name: /^Frage \d+$/ })) {
       await n.click(knopf);
-      if (screen.queryByText(/^Tabelle Nr/)) { await n.type(screen.getByRole("textbox"), "Spiegelung"); break; }
+      if (screen.queryByText(/^Tabelle Nr/)) { await n.type(await screen.findByRole("textbox", {}, { timeout: 5000 }), "Spiegelung"); break; }
     }
     await n.click(screen.getByRole("button", { name: "Abgeben" }));
     expect(screen.getByText(/1 Aufgabe wartet auf deine Bestätigung/)).toBeTruthy();

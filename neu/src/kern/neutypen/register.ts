@@ -2,26 +2,23 @@
    G0 (16.12.2026, PLAN_IHK_TYPEN 2.3): DAS REGISTER DER NEUEN FRAGETYPEN.
    ⛔ `bewertung.ts` importiert diese Datei NIE (`freitext.ts` → `bewertung.ts`, `import/no-cycle`): `grade()` bleibt fuer
       neue Typen `null`. Wer ein Urteil braucht, ruft `neuUrteile`.
-   ⛔ `tools/kern.js` laedt nur diese Datei, nicht die Typ-Dateien. Importe relativ mit Endung `.ts` (E49).
+   ⛔ Startpaket B (16.12.2026): KEINE statischen Importe der Typ-Dateien mehr – die Bewerter liegen in `alle.ts` und
+      kommen mit dem Pool (`daten/laden.ts` `ladePool()` ruft `setzeNeutypen`). Vor dem Laden kennt das Register keinen
+      Typ: Fragen der neuen Typen gibt es nur im Pool, also erst danach. (`genGantt` liefert `typ: "gantt"`, aber nur fuer
+      den Gantt-Schirm, der keine Funktion dieser Datei ruft.) Spart ~30 KB gzip im Einstieg (E31, 190-KB-Grenze).
+      `tools/kern.js` und `pruefstand.ts` (ueber `ladePool`) setzen das Register ebenso. Importe relativ mit Endung `.ts` (E49).
    ============================================================================ */
 import type { NeuTypName } from "../tabellen/neutypen.ts";
-import { CODE } from "./code.ts";
-import { DIAGRAMM } from "./diagramm.ts";
-import { FELDER } from "./felder.ts";
-import { GANTT } from "./gantt.ts";
-import { NETZPLAN } from "./netzplan.ts";
-import { RECHENWEG } from "./rechenweg.ts";
-import { STRUKTOGRAMM } from "./struktogramm.ts";
 import { leseAntwort, type ElementUrteil, type NeuFrage, type NeuTyp } from "./vertrag.ts";
 import { anteil } from "./vorschlag.ts";
 
-const NEUTYP_REGISTER: Readonly<Record<NeuTypName, NeuTyp>> = {
-  felder: FELDER, rechenweg: RECHENWEG, netzplan: NETZPLAN, code: CODE, struktogramm: STRUKTOGRAMM, gantt: GANTT, diagramm: DIAGRAMM,
-};
-const NACH_NAME: ReadonlyMap<unknown, NeuTyp> = new Map(Object.entries(NEUTYP_REGISTER));
+let nachName: ReadonlyMap<unknown, NeuTyp> = new Map();
+
+/** Traegt die Bewerter ein (`alle.ts` `NEUTYP_REGISTER`) – aus `ladePool()`, `tools/kern.js`. */
+export function setzeNeutypen(r: Readonly<Record<NeuTypName, NeuTyp>>): void { nachName = new Map(Object.entries(r)); }
 
 /** Der neue Typ dieses Namens – `undefined` fuer alte und unbekannte Typen. */
-export function neuTypFuer(typ: unknown): NeuTyp | undefined { return NACH_NAME.get(typ); }
+export function neuTypFuer(typ: unknown): NeuTyp | undefined { return nachName.get(typ); }
 
 /** Die Element-Urteile zur Antwort `{ werte, bestaetigt?, fertig? }`; alter Typ → leere Liste. */
 export function neuUrteile(frage: NeuFrage, antwort: unknown): ElementUrteil[] {
