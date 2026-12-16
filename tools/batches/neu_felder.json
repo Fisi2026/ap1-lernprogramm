@@ -1,0 +1,32 @@
+[
+ {
+  "id": "M06-999", "pruefungsteil": "AP1", "modul": "M06", "thema": "RAID-Systeme", "gebiet": "B2", "typ": "felder", "schwierigkeit": 2,
+  "frage": "Ein Server erhält vier Platten zu je 2 TB. Ergänze die Tabelle zu den RAID-Verbünden.",
+  "spalten": ["RAID-Level", "Nutzbare Kapazität", "Wie viele Platten dürfen sicher ausfallen?", "Prinzip der Ausfallsicherheit"],
+  "zeilen": [
+   [{ "fest": "RAID 5" }, { "id": "k5", "art": "zahl", "punkte": 1, "loesung": [6], "einheit": "TB" }, { "id": "a5", "art": "auswahl", "punkte": 1, "optionen": ["keine", "eine", "zwei"], "loesungIndex": 1 }, { "id": "p5", "art": "text", "punkte": 1, "begriffe": ["Parität"], "muster": "verteilte Parität" }],
+   [{ "fest": "RAID 6" }, { "id": "k6", "art": "zahl", "punkte": 1, "loesung": [4], "einheit": "TB" }, { "id": "a6", "art": "auswahl", "punkte": 1, "optionen": ["keine", "eine", "zwei"], "loesungIndex": 2 }, { "id": "p6", "art": "text", "punkte": 1, "begriffe": [["doppelte", "zweifache", "zwei"], "Parität"], "muster": "doppelte Parität" }]
+  ],
+  "erklaerungKurz": "RAID 5 verliert eine Platte an die Parität, RAID 6 zwei."
+ },
+ {
+  "id": "M02-990", "pruefungsteil": "AP1", "modul": "M02", "thema": "Nutzwertanalyse", "gebiet": "A2", "typ": "felder", "schwierigkeit": 2,
+  "frage": "Zwei Drucker werden bewertet. Berechne die gewichteten Punkte und entscheide je Gerät.",
+  "spalten": ["Gerät", "Kosten (40 %)", "Qualität (60 %)", "Gesamtnutzwert", "Empfehlung"],
+  "zeilen": [
+   [{ "fest": "Laser A" }, { "fest": "7" }, { "fest": "8" }, { "id": "na", "art": "zahl", "punkte": 2, "loesung": [7.6] }, { "id": "ea", "art": "auswahl", "punkte": 0.5, "optionen": ["kaufen", "nicht kaufen"], "loesungIndex": 0 }],
+   [{ "fest": "Tinte B" }, { "fest": "9" }, { "fest": "5" }, { "id": "nb", "art": "zahl", "punkte": 2, "loesung": [6.6] }, { "id": "eb", "art": "auswahl", "punkte": 0.5, "optionen": ["kaufen", "nicht kaufen"], "loesungIndex": 1 }]
+  ],
+  "erklaerungKurz": "Nutzwert = Summe aus Gewicht mal Punkten: A 0,4·7 + 0,6·8 = 7,6; B 0,4·9 + 0,6·5 = 6,6."
+ },
+ {
+  "id": "M06-998", "pruefungsteil": "AP1", "modul": "M06", "thema": "Schutzziele (CIA)", "gebiet": "A3", "typ": "felder", "schwierigkeit": 1,
+  "frage": "Nenne zu jedem Vorfall das verletzte Schutzziel und eine passende Gegenmaßnahme.",
+  "spalten": ["Vorfall", "Schutzziel", "Maßnahme"],
+  "zeilen": [
+   [{ "fest": "Ein Unbefugter liest Kundendaten mit." }, { "id": "s1", "art": "auswahl", "punkte": 1, "optionen": ["Vertraulichkeit", "Integrität", "Verfügbarkeit"], "loesungIndex": 0 }, { "id": "m1", "art": "text", "punkte": 1, "begriffe": ["Verschlüsselung"], "muster": "Verschlüsselung der Daten" }],
+   [{ "fest": "Der Server steht nach einem Stromausfall still." }, { "id": "s2", "art": "auswahl", "punkte": 1, "optionen": ["Vertraulichkeit", "Integrität", "Verfügbarkeit"], "loesungIndex": 2 }, { "id": "m2", "art": "text", "punkte": 1, "begriffe": [["USV", "Notstrom"]], "muster": "USV einsetzen" }]
+  ],
+  "erklaerungKurz": "Mitlesen verletzt die Vertraulichkeit, Stillstand die Verfügbarkeit."
+ }
+]

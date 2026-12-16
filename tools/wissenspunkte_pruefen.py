@@ -42,6 +42,7 @@ WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POOL = os.path.join(WURZEL, "pool")
 LISTEN = os.path.join(POOL, "wissenspunkte")
 TYPDATEI = os.path.join(WURZEL, "neu", "src", "kern", "tabellen", "fragetypen.ts")
+NEUTYPDATEI = os.path.join(WURZEL, "neu", "src", "kern", "tabellen", "neutypen.ts")
 NAEHE = {"kern": 1.0, "rand": 0.5}
 
 
@@ -70,8 +71,10 @@ def punkt_listen():
 
 
 def typpunkte():
-    with open(TYPDATEI, encoding="utf-8") as h:
-        text = h.read()
+    text = ""
+    for datei in (TYPDATEI, NEUTYPDATEI):
+        with open(datei, encoding="utf-8") as h:
+            text += h.read() + "\n"
     werte = {m.group(1): int(m.group(2)) for m in re.finditer(r"^\s*(\w+):\s*\{[^}]*\bpunkte:\s*(\d+)", text, re.MULTILINE)}
     m = re.search(r"TYP_META_DEFAULT\s*=\s*\{[^}]*\bpunkte:\s*(\d+)", text)
     return werte, (int(m.group(1)) if m else None)

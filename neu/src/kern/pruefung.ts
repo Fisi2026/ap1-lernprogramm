@@ -10,7 +10,8 @@
    ============================================================================ */
 import { AP1_AUFGABEN, M04_NETZ } from "./tabellen/pruefung.ts";
 import { NOTEN_SCHLUESSEL, NOTE_BESTANDEN_AB } from "./tabellen/noten.ts";
-import { TYP_META, TYP_META_DEFAULT } from "./tabellen/fragetypen.ts";
+import { TYP_META_DEFAULT } from "./tabellen/fragetypen.ts";
+import { typDaten } from "./typdaten.ts";
 import { SIM_TYPEN_AP1 } from "./tabellen/simtypen.ts";
 import { pick, shuffle, type Zufall } from "./zufall.ts";
 import { instanziiere } from "./rechenaufgabe.ts";
@@ -83,7 +84,7 @@ export function note(prozent: unknown): Note {
 
 /* Liefert {sek, punkte} für eine Frage; Frage-Overrides (f.sek/f.punkte) haben Vorrang. */
 export function metaFuer(f: SimFrage | null | undefined): { sek: number; punkte: number } {
-  const base = (f && TYP_META[String(f.typ)]) ?? TYP_META_DEFAULT;   /* ohne typ: Schluessel "undefined" wie vorher */
+  const base = (f && typDaten(String(f.typ))) ?? TYP_META_DEFAULT;   /* ohne typ: Schluessel "undefined" wie vorher */
   return {
     sek:    (f && typeof f.sek    === "number" && f.sek    > 0) ? f.sek    : base.sek,
     punkte: (f && typeof f.punkte === "number" && f.punkte > 0) ? f.punkte : base.punkte,

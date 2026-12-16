@@ -58,7 +58,7 @@ export function zurueck(s: string): string {
    Schirm (alt dort auch nicht, gemessen). Ob sie offen ist, merkt sich - wie alt -
    `panelOffen.rechner` im Lernstand, damit beide Fassungen denselben Zustand zeigen. */
 /** Pool-Typen mit Rechner. Die Zufallsaufgabe (`generator`) haengt ihn selbst an. */
-export const RECHNER_TYPEN: ReadonlySet<string> = new Set(["rechenassistent", "kalkulation"]);
+export const RECHNER_TYPEN: ReadonlySet<string> = new Set(["rechenassistent", "kalkulation", "rechenweg"]);
 
 const KLAPPE = "rechner";
 const STANDARD_OFFEN = false;          // statPanel("rechner", …, false)

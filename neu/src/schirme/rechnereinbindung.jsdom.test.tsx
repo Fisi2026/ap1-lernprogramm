@@ -56,8 +56,8 @@ describe("Die Klappe steht bei den Rechen-Typen - und nur dort", () => {
     expect(screen.getByText(MC.frage)).toBeTruthy();       // die Frage ist wirklich da
     expect(klappe()).toBeNull();
   });
-  it("die Liste der Typen ist genau die der alten App (ohne generator, den haengt die Zufallskarte an)", () => {
-    expect([...RECHNER_TYPEN].sort()).toEqual(["kalkulation", "rechenassistent"]);
+  it("die Liste der Typen ist genau die der alten App und rechenweg (ohne generator, den haengt die Zufallskarte an)", () => {
+    expect([...RECHNER_TYPEN].sort()).toEqual(["kalkulation", "rechenassistent", "rechenweg"]);
   });
   it("Zufallsaufgabe beim Ueben: Klappe da", () => {
     const stand = leererStand() as Lernstand;

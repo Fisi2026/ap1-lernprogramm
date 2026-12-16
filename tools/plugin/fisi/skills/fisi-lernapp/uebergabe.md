@@ -1,10 +1,10 @@
-# Übergabe bei 50 % oder ETAPPE FERTIG (Nachschlagedatei zu fisi-lernapp)
+# Übergabe bei 60 % oder ETAPPE FERTIG (Nachschlagedatei zu fisi-lernapp)
 
 Lesen, sobald „⛔ ÜBERGABE FÄLLIG“ oder „⛔ ETAPPE FERTIG“ vor einer `[limits]`-Zeile steht oder der Nutzer „Übergabe“,
 „neuer Chat“ oder „übergib“ sagt – vor dem ersten Übergabeschritt.
 
 Ein Chat = eine Etappe: Start, Arbeit, `check.sh`, Commit, Push, BUILD_LOG. Der Hook setzt vor jede `[limits]`-Zeile
-„⛔ ÜBERGABE FÄLLIG“ ab 50 % Kontext (gegen höchstens 400k) und „⛔ ETAPPE FERTIG“ nach dem eigenen PR-Push. Dann – oder auf
+„⛔ ÜBERGABE FÄLLIG“ ab 60 % Kontext (gegen höchstens 400k) und „⛔ ETAPPE FERTIG“ nach dem eigenen PR-Push. Dann – oder auf
 Zuruf („Übergabe“, „neuer Chat“, „übergib“) – übergibt der **Orchestrator** selbst: die neue Leit-Sitzung STARTEN, nie vorschlagen, nie fragen.
 **Nur in einem Nutzer-Zug:** Kommt die Schwelle in einem Zug, den eine andere Sitzung oder ein automatisches Ereignis ausgelöst hat
 (Brief, `<side-sessions-event>`), startet er nicht, sondern sichert den Stand, meldet sie dem Nutzer („Übergabe bereit – ein Wort genügt“)

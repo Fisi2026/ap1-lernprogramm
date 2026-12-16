@@ -9,7 +9,7 @@
 #   Abbruch nicht - darum heilt das Skript VOR jedem Start und prueft NACH jedem Ende.
 # Heilen nur, was Stryker geschrieben hat (Zusatzzeile "// @ts-nocheck" bzw. stryNS_9fa48 im Diff);
 #   jede andere Aenderung in neu/ -> rc 3, nichts wird angefasst.
-# rc: Strykers rc · 3 = fremde Aenderungen in neu/ · 4 = nach dem Lauf nicht sauber (Liste in der Ausgabe)
+# rc: Strykers rc · 5 = lokal gesperrt · 3 = fremde Aenderungen in neu/ · 4 = nach dem Lauf nicht sauber (Liste in der Ausgabe)
 set -u
 cd "$(git rev-parse --show-toplevel)" || exit 9
 MARKE=neu/.stryker-laeuft
@@ -22,6 +22,9 @@ heilen(){ local s; s=$(stryker_dateien)
 f=$(fremde); if [ -n "$f" ]; then echo "[stryker_lauf] ⛔ fremde Aenderungen in neu/ - erst committen oder verwerfen:"; echo "$f" | head -20; exit 3; fi
 heilen
 [ "${1:-}" = "--nur-heilen" ] && { git status --porcelain -- neu; exit 0; }
+# Nutzer-Entscheid 16.12.2026 (regeln/git.md): ein Lauf am Tag ueber GitHub reicht - lokal nur auf seinen Zuruf.
+if [ -z "${GITHUB_ACTIONS:-}" ] && [ "${STRYKER_LOKAL:-}" != 1 ]; then
+  echo "[stryker_lauf] ⛔ lokal gesperrt: der Nachtlauf mutation.yml reicht (regeln/git.md, 16.12.2026). Nur auf Zuruf des Nutzers: STRYKER_LOKAL=1"; exit 5; fi
 vorher=$(git status --porcelain -- neu)
 date +%FT%T > "$MARKE"
 trap 'echo "[stryker_lauf] Abbruch - heile"; heilen; exit 130' INT TERM HUP

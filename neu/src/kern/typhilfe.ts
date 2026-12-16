@@ -28,6 +28,14 @@ export const TYP_HILFE: Readonly<Record<string, string>> = {
   konsole: "Gib den passenden Befehl bzw. die fehlenden Teile ein.",
   rechenassistent: "Trage Zwischen- und Endergebnisse in die Felder ein. Kommazahlen mit Komma oder Punkt.",
   kalkulation: "Fülle die Kalkulations-Felder aus – Kommazahlen mit Komma oder Punkt.",
+  /* G0 (16.12.2026, PLAN_IHK_TYPEN 5): die neuen Typen – nicht aus der alten App. */
+  felder: "Fülle die leeren Felder der Tabelle aus. Textantworten bestätigst du nach dem Prüfen selbst.",
+  rechenweg: "Schreibe deinen Rechenweg Zeile für Zeile auf, wie auf dem Papier. Die Reihenfolge der Zwischenschritte ist frei.",
+  netzplan: "Trage die fehlenden Werte in die Vorgangskästen ein und gib den kritischen Weg an.",
+  code: "Schreibe oder korrigiere den Code im Feld. Tab rückt ein; mit Esc und dann Tab verlässt du das Feld.",
+  struktogramm: "Baue das Struktogramm aus Anweisung, Verzweigung und Schleife auf.",
+  gantt: "Trage zu jedem Vorgang Vorgänger, Beginn und Ende ein. Die Balken zeichnen sich mit.",
+  diagramm: "Lege die Elemente des Diagramms und ihre Verbindungen als Zeilen an. Die Zeichnung entsteht daraus.",
 };
 
 function aus(stand: Pick<Lernstand, "typHilfeAus">): Record<string, unknown> {

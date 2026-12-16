@@ -14,6 +14,7 @@ const DATEIEN = [
   "tabellen/pruefung.ts", "tabellen/szenarien.ts", "zahlen.ts", "zufall.ts", "bewertung.ts",
   "lernen.ts", "rechenaufgabe.ts", "generatoren.ts", "pruefung.ts", "validierung.ts",
   "freitext.ts", // 13.10.2026 (BUILD_LOG 153): gradeTeilpunkte/normFreitext fuer trennschaerfe.js, mess_freitext.js
+  "typdaten.ts", "neutypen/register.ts", // G0 (16.12.2026): neue Fragetypen – nur das Register, nicht die Typ-Dateien
 ];
 /** @type {Record<string, any>} */
 const L = {};

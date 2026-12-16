@@ -6,6 +6,7 @@
       Block muss dort wörtlich beginnen wie unten verlangt, sonst wird der Test
       rot, statt still eine alte Fassung zu prüfen.
    ============================================================================ */
+import { BESTAETIGUNG } from "./typdaten";
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import vm from "node:vm";
@@ -46,13 +47,18 @@ describe("Die alte Hilfe ist wirklich gelesen", () => {
 
 describe("Texte zeichengleich", () => {
   it("dieselben Typen, dieselben Sätze", () => {
-    expect(TYP_HILFE).toEqual(ALT);
+    const alt = Object.fromEntries(Object.entries(TYP_HILFE).filter(([t]) => !BESTAETIGUNG.has(t)));
+    expect(alt).toEqual(ALT);
+  });
+  it("jeder neue Typ hat einen eigenen Satz (G0, nicht aus der alten App)", () => {
+    for (const t of BESTAETIGUNG) expect(TYP_HILFE[t], t).toMatch(/\.$/);
   });
 });
 
 describe("typHilfeFuer — an allen Fragen wie die alte App", () => {
   const altFuer = (f: Record<string, unknown>, aus: Record<string, boolean>) => {
     const iTyp = String(f.typ === "bild" ? f.unterTyp : f.typ);
+    if (BESTAETIGUNG.has(iTyp)) return aus[iTyp] ? null : TYP_HILFE[iTyp];   // die alte App kennt sie nicht
     return ALT[iTyp] && !aus[iTyp] ? ALT[iTyp] : null;
   };
   it("nichts abgehakt", () => {

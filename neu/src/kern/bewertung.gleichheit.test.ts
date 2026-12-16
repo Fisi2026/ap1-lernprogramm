@@ -8,6 +8,7 @@
    ⛔ Die Exportmenge ist fest aufgezaehlt (LEHREN B151: Anwesenheit ist nicht Menge).
    ⛔ Node laedt beide Dateien NATIV (E49) – eigener Prozess im letzten Block.
    ============================================================================ */
+import { BESTAETIGUNG } from "./typdaten";
 import { describe, it, expect } from "vitest";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -50,7 +51,7 @@ function lauf(fn: Fn, args: unknown[]): unknown {
   try { return { wert: fn(...args) }; } catch (e) { return { wirft: e instanceof Error ? e.constructor.name : "?" }; }
 }
 
-const FRAGEN_GESTELLT: Frage[] = FRAGEN.map((f) => instanziiere(f));
+const FRAGEN_GESTELLT: Frage[] = FRAGEN.filter((f) => !BESTAETIGUNG.has(f.typ)).map((f) => instanziiere(f));   // G0: neue Typen kennt logik.js nicht
 const KAPUTT: unknown[] = [null, undefined, 0, 1, -1, "", "x", [], [null], ["x"], [[]], {}, { 0: "a" }, { s1: 0 }, true, NaN];
 
 /** Getippte Varianten eines Texts: die Toleranzen der Bewertung muessen gleich greifen. */

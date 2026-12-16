@@ -22,6 +22,8 @@ export interface EingabeProps<T extends Fragetyp = Fragetyp> {
   aufAntwort: (antwort: unknown) => void;
   /** Nach dem Pruefen: keine Eingabe mehr, aber weiterhin lesbar. */
   gesperrt: boolean;
+  /** G0 (PLAN_IHK_TYPEN 2.7): die Karte wurde aufgegeben – dann gibt es nichts zu bestaetigen. */
+  aufgegeben?: boolean;
   /** N24: die Beschriftung der Zeichnung (`kern/schalter.ts` bildBeschriftung) —
       nur für Typen, deren Zeichnung die Eingabe IST (hotspot). */
   bildtext?: string;

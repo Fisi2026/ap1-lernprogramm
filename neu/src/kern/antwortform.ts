@@ -18,6 +18,7 @@
       es waere die Loesung, nicht die Eingabe des Lernenden.
    ============================================================================ */
 import type { Frage, FrageMitWirkTyp, Fragetyp } from "@/daten/typen";
+import { neuFalsch, neuLoesung, neuTypFuer } from "./neutypen/register.ts";
 import { istObjekt } from "./pruefe.ts";
 
 /** Typen, deren richtige Antwort sich NICHT aus der Frage ableiten laesst. */
@@ -166,6 +167,7 @@ const BAUER: BauerTabelle = {
 
 /** Baut die richtige Antwort — oder null, wenn sie sich nicht ableiten laesst. */
 export function richtigeAntwort(f: Frage): { wert: unknown } | null {
+  if (neuTypFuer(f.typ)) return { wert: neuLoesung(f) };   // G0: neue Typen bringen ihre Musterantwort mit
   /* N37 U4: EINE Umwandlung, begruendet wie in `eingabeFuer` – TS sieht nicht, dass `BAUER[f.typ]` genau
      zu `f` passt (korrelierte Union); das sichert `BauerTabelle` (je Schluessel der Bauer SEINES Typs). */
   const bauer = BAUER[f.typ] as Bauer<Fragetyp> | undefined;
@@ -220,6 +222,7 @@ function falschesObjekt(w: Record<string, unknown>): { wert: unknown } | null {
 /** Baut eine absichtlich FALSCHE Antwort. Ohne sie waere die Gegenprobe halb:
     ein grade, das immer true liefert, faellt sonst nicht auf. */
 export function falscheAntwort(f: Frage): { wert: unknown } | null {
+  if (neuTypFuer(f.typ)) return { wert: neuFalsch(f) };
   const richtig = richtigeAntwort(f);
   if (!richtig) return null;
   const w = richtig.wert;

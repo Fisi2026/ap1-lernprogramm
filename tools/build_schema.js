@@ -13,6 +13,9 @@ const L = require(path.join(__dirname, "kern.js"));   // N34 T6a (E56): Rechenke
 const GEBIET_CODES = L.GEBIETE.map(/** @param {any} g */ g => Array.isArray(g) ? g[0] : g);
 if (GEBIET_CODES.length < 5) { throw new Error("L.GEBIETE liefert zu wenige Codes: " + GEBIET_CODES); }
 
+/* G0 (16.12.2026, PLAN_IHK_TYPEN 2.6): die neuen Typen – je Typ eine Datei `schema/neutypen/<typ>.js`. */
+const NEUE_TYPEN = [...L.BESTAETIGUNG];
+
 // ---- Helfer -------------------------------------------------------------
 /** @param {number} [min] */
 const S = (min) => ({ type: "string", minLength: (min == null ? 1 : min) });      // nicht-leerer String
@@ -56,7 +59,7 @@ const base = {
     gebiet: { enum: GEBIET_CODES },
     typ: { enum: ["mc", "freitext", "lueckentext", "zuordnung", "bild", "erklaeren", "mehrfach", "mtf",
       "kreuztabelle", "szenario2", "reihenfolge", "dropdown", "hotspot", "fehlersuche", "rechenassistent",
-      "matrix", "beschriftung", "trace", "konsole", "kalkulation", "baukasten"] },
+      "matrix", "beschriftung", "trace", "konsole", "kalkulation", "baukasten"].concat(NEUE_TYPEN) },
     schwierigkeit: { enum: [1, 2, 3, 4] },
     frage: S(1),
     erklaerungKurz: S(1),
@@ -159,8 +162,8 @@ base.oneOf.push(
     geruest: { type: "array", minItems: 1, items: { type: "string" } },
     ziele: { type: "array", minItems: 2, items: { type: "object", required: ["loesung"], properties: { loesung: S(1) } } },
     bausteine: strArr(2) })),
-  branch("freitext", req(["musterloesung"], { musterloesung: S(1), schluesselbegriffe: schluesselSchema() })),
-  branch("erklaeren", req(["musterloesung"], { musterloesung: S(1), schluesselbegriffe: schluesselSchema() })),
+  branch("freitext", req(["musterloesung"], { musterloesung: S(1), schluesselbegriffe: schluesselSchema(), punkteliste: punktelisteSchema() })),
+  branch("erklaeren", req(["musterloesung"], { musterloesung: S(1), schluesselbegriffe: schluesselSchema(), punkteliste: punktelisteSchema() })),
   // bild: svg + unterTyp; je unterTyp ein eigener Zweig (N37 U3: statt verschachteltem if/then)
   branch("bild", req(["svg", "unterTyp", "optionen", "loesungIndex"],
     Object.assign({ svg: svgSchema(), unterTyp: { const: "mc" } }, mcCore))),
@@ -170,9 +173,30 @@ base.oneOf.push(
     { svg: svgSchema(), unterTyp: { const: "lueckentext" }, luecken: { type: "array", minItems: 1, items: strArr(1) } }))
 );
 
+/* G0: jede Typ-Datei liefert ihren Zweig; `definitions` (Rekursion, Verweis „#/definitions/…“) haengt an der Wurzel. */
+for (const typ of NEUE_TYPEN) {
+  const bau = require(path.join(__dirname, "schema", "neutypen", typ + ".js"));
+  const zweig = Object.assign({}, bau({ S, strArr, intRange, bool, branch, req, schluesselSchema }));
+  if (zweig.definitions) {
+    /** @type {any} */ const b = base;
+    for (const n of Object.keys(zweig.definitions)) if (b.definitions && b.definitions[n]) throw new Error("definitions doppelt: " + n);
+    b.definitions = Object.assign({}, b.definitions, zweig.definitions);
+    delete zweig.definitions;
+  }
+  base.oneOf.push(zweig);
+}
+
 function schrittSchema() {
   return { type: "object", required: ["frage", "optionen", "loesungIndex"], properties: {
     frage: S(1), optionen: { type: "array", minItems: 2, items: S(1) }, loesungIndex: { type: "integer", minimum: 0 } } };
+}
+/* G0 (PLAN_IHK_TYPEN 4.1): Punkteliste – Regeln wie `pruefePunkteliste` in neu/src/kern/neutypen/punkteliste.ts. */
+function punktelisteSchema() {
+  return { type: "object", required: ["punkte"], additionalProperties: false, properties: {
+    nennungen: { type: "integer", minimum: 1 },
+    punkte: { type: "array", minItems: 1, items: { type: "object", required: ["id", "text", "punkte", "begriffe"], additionalProperties: false,
+      properties: { id: S(1), text: S(1), punkte: { type: "number", exclusiveMinimum: 0, multipleOf: 0.5 },
+        begriffe: schluesselSchema().properties.pflicht } } } } };
 }
 function svgSchema() { return { type: "string", pattern: "<svg" }; }
 function schluesselSchema() {

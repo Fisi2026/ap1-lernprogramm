@@ -66,7 +66,7 @@ describe("Der Knopf in den Einstellungen", () => {
     const nutzer = userEvent.setup({ delay: null });
     render(<App />);
     await nutzer.click(screen.getByRole("button", { name: "Einstellungen" }));
-    expect(screen.getByText("2 von 10 ausgeblendet.")).toBeTruthy();
+    expect(screen.getByText("2 von 17 ausgeblendet.")).toBeTruthy();
     const knopf = screen.getByRole("button", { name: "Bedienhilfen wieder einblenden" });
     await nutzer.click(knopf);
     expect(gespeichert().typHilfeAus).toEqual({});

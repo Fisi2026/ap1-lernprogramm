@@ -13,7 +13,7 @@ import { Label } from "@/components/ui/label";
 import { cn } from "cn";
 import type { Frage } from "@/daten/typen";
 import {
-  eingabeFuer, wirkTyp, EIGENES_URTEIL, ZEICHNUNG_IST_EINGABE, FRAGETEXT_IST_EINGABE, VOLLE_BREITE,
+  eingabeFuer, wirkTyp, URTEIL_IN_EINGABE, ZEICHNUNG_IST_EINGABE, FRAGETEXT_IST_EINGABE, VOLLE_BREITE,
 } from "@/fragetypen/register";
 import { Bildflaeche } from "@/fragetypen/Bildflaeche";
 import { Fragetext } from "./Fragetext";
@@ -172,7 +172,7 @@ function NachDemPruefen({ frage, poolId, ausVerlauf, antwortAusVerlauf, automati
   if (ausVerlauf) return <VerlaufHinweis leer={antwortAusVerlauf === undefined} />;
   return (
     <>
-      {EIGENES_URTEIL.has(frage.typ) ? null : <Urteilszeile automatisch={automatisch} richtig={richtig} />}
+      {URTEIL_IN_EINGABE.has(frage.typ) ? null : <Urteilszeile automatisch={automatisch} richtig={richtig} />}
       {kannIchSchon && merk && <NichtMehrZeigen id={poolId} merk={merk} />}
     </>
   );
@@ -182,7 +182,7 @@ function Pruefleiste({ frage, zustand: { antwort }, tu, kannIchSchon }: AntwortP
   return (
     <div className="flex flex-wrap items-center gap-2">
       <Button disabled={!hatGeantwortet(antwort)} onClick={() => tu({ art: "pruefen" })}>
-        {EIGENES_URTEIL.has(frage.typ) ? "Antwort prüfen" : "Lösung prüfen"}
+        {URTEIL_IN_EINGABE.has(frage.typ) ? "Antwort prüfen" : "Lösung prüfen"}
       </Button>
       <Button variant="secondary" onClick={() => tu({ art: "aufgeben" })}>
         Aufgeben
