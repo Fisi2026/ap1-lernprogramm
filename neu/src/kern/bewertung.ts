@@ -16,6 +16,7 @@ import { TIPP_MINLAENGE } from "./tabellen/konfig.ts";
 import { da } from "./da.ts";
 import { TYP_DATEN, type TypDaten } from "./tabellen/fragetypen.ts";
 import { toleranzFuer, zahlAusText, zahlFuerSoll } from "./zahlen.ts";
+import { istAdressform, istIp } from "./zahlform.ts";
 
 /** Die Felder, die die Bewerter lesen – je Typ ein Teil davon. */
 export interface BewertbareFrage {
@@ -151,26 +152,6 @@ export function zahlMitEinheit(s: unknown, punktDezimal = false): { wert: number
   if (!z || (einheit === "" && istIp(t))) return null;
   const wert = parseFloat(z[2]!.replace(/[. ]/g, "").replace(",", "."));
   return isFinite(wert) ? { wert: z[1] === "-" ? -wert : wert, einheit } : null;
-}
-/* A140 (15.12.2026): ADRESSFORM – vier durch Punkte getrennte Zifferngruppen, auch mit „/nn“ („10.0.0.0/8“).
-   Solche Eingaben und Loesungen werden NIE als Zahl verglichen, nur als Text: sonst galt in der Kalkulation
-   „100.0.0“ oder „10.000“ fuer „10.0.0.0“ und „192.168.2.11“ fuer „192.168.21.1“ (`zahlAusText` streicht alle Punkte).
-   Ohne „/nn“ bleibt eine Zahl, was eine sein kann: eine Gruppe ueber 255 („1.234.567.8“ = 1.234.567,8, Entscheid 14.12.) oder
-   Gruppen 2–4 dreistellig, dann entscheidet weiter `istIp` („1.000.000.000“ bleibt eine Zahl, „192.168.100.200“ nicht). */
-function istAdressform(s: unknown): boolean {
-  const t = String(s ?? "").trim();
-  const m = /^([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})(\/[0-9]{1,2})?$/.exec(t);
-  if (!m) return false;
-  if (m[5] !== undefined) return true;
-  if ([m[1], m[2], m[3], m[4]].some((g) => Number(g) > 255)) return false;
-  return [m[2], m[3], m[4]].every((g) => g!.length === 3) ? istIp(t) : true;
-}
-/* Zugprobe-Rest (11.12.2026, pruefer-Kann Code A): vier Gruppen wie eine IPv4-Adresse („192.168.100.128“,
-   „255.255.255.255“, pool_m04) sind keine Zahl. Nur wenn die Gruppen 2–4 dreistellig 100–255 sind – „1.000.000.000“ bleibt eine Zahl,
-   und mit Einheit dahinter („1.200.150.100 €“) ist es eine Menge, keine Adresse. */
-function istIp(t: string): boolean {
-  const g = /^([0-9]{1,3})\.([0-9]{3})\.([0-9]{3})\.([0-9]{3})$/.exec(t);
-  return g !== null && Number(g[1]) <= 255 && [g[2], g[3], g[4]].every((x) => Number(x) >= 100 && Number(x) <= 255);
 }
 /* Zugprobe-Rest (11.12.2026, pruefer-Sollte Code A): Einheiten der Loesungen, die NICHT in `EINHEITEN` stehen
    („800 Mbit“, „12 Sekunden“ – die Generatoren tragen sie; GiB/KiB stehen seit A140 in `EINHEITEN`). Sie geben keinen Weg zu „richtig“

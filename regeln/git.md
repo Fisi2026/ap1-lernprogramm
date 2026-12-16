@@ -244,7 +244,9 @@ Bei der Kürzung des Skills (30 022 → < 15 000 B) hierher verlegt; die Regeln 
   Start+k-Warnung erst bei ~42 %. Riegel „Etappe fertig“ (1.3.27, BUILD_LOG 375): gemessen 05.12. arbeitete die Leitung nach PR #68 im selben
   Chat weiter; Nutzer: „stelle sicher das das in zukunft nicht passiert“. Übergabe bei 30 % (Nutzer 25.11.2026: „bei 30% kontext selbständig in
   einem anderem chat weitermachen den du startest“; bekräftigt 03.12.). **Seit 07.12.2026 bei 50 %** (Plugin 1.3.31, BUILD_LOG 384; Nutzer 07.12.: „ja, auf 50 % anheben“): gemessen 07.12. aus den
-  Protokollen steht ein neuer Chat vor dem ersten Arbeitsschritt bei ~83k (21 %); bei 30 % blieben ~37k für Arbeit, 12 Starts am Vormittag ≈ 1 Mio. Token. Der Hook meldet zusätzlich ab Start+150k (Startwert im Plugin-Store;
+  Protokollen steht ein neuer Chat vor dem ersten Arbeitsschritt bei ~83k (21 %); bei 30 % blieben ~37k für Arbeit, 12 Starts am Vormittag ≈ 1 Mio. Token.
+  **Seit 16.12.2026 bei 60 %** (Plugin 1.3.37; Nutzer: „Auf 60 % anheben“): Opus 5.5 liest den Cache für 0,20 statt 0,50 $/Mio.; aus 88 Opus-Sitzungen gerechnet liegt die günstigste Übergabe bei
+  217–243k statt 181–197k (Listenpreis; ob das Abo-Limit ebenso zählt, ist nicht belegt). Der Hook meldet zusätzlich ab Start+150k (Startwert im Plugin-Store;
   Plugin-Namen „fisi“ nie ändern).
 - **Modell je Etappe:** Support-Artikel „Models, usage, and limits in Claude Code“ (geprüft 14.10.; Opus „uses meaningfully more of your quota“);
   Modellwechsel mittendrin kann den Prompt-Cache verwerfen (Blog „Maximizing the value of your Claude Code sessions“, 14.08.2026).
@@ -311,3 +313,9 @@ Postfach ab, bevor sie arbeitet. (2) Eine gestoppte Unter-Sitzung mit offenem Re
 `crossSessionInbound: "hold"`). Nutzer-Entscheid 14.12.2026 (AskUserQuestion): „Ja, übernehmen“.
 ►► **Regel:** Eine Unter-Sitzung meldet der Leitung höchstens 2 Zeilen: Ergebnis mit Zahl, Dateipfad. Befunde, Tabellen, Diffs und Belege stehen als Datei im
 gemeinsamen Notizordner oder unter `_to_delete/helfer/<auftrag>/`. Das gilt für `SendMessage` und für die Schlussmeldung (samt Recap). Jeder Brief nennt die Regel.
+
+### 16.12.2026 – Mutationstest nur einmal am Tag über GitHub (BUILD_LOG 420)
+⛔ **Beleg (Nutzer, 16.12.2026):** „ok ein lauf prü tag über github reicht aus,schreibe das fest“. Anlass: ein lokaler Stryker-Lauf hielt G0 auf, obwohl
+`.github/workflows/mutation.yml` jede Nacht läuft (cron `37 2 * * *`) und `src/kern/**` ohnehin mitnimmt.
+►► **Regel:** Kein lokaler Stryker-Lauf und kein zusätzlicher `workflow_dispatch`, auch nicht je Paket. Den Wert (Schwelle 91 %) liest die Leitung aus dem
+nächsten Nachtlauf nach dem Merge; überlebende Mutanten in neuen Dateien gehen als Auftrag in die nächste Runde. Ausnahme nur auf Zuruf des Nutzers.

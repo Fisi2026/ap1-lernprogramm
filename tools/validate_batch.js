@@ -97,6 +97,10 @@ function korrektAntwort(/** @type {any} */ f) {
 }
 function selfGrade(/** @type {any} */ f) {
   const t = f.typ === "bild" ? f.unterTyp : f.typ;
+  if (L.neuTypFuer(t)) {   // G0: neue Typen – Musterantwort wahr UND falsche Antwort nicht wahr
+    try { return L.neuGrade(f, L.neuLoesung(f)) && !L.neuGrade(f, L.neuFalsch(f)); }
+    catch (e) { return "ERR:" + /** @type {Error} */ (e).message; }
+  }
   const a = korrektAntwort(f);
   if (a === undefined) return null;              // n/a
   try {

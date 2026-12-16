@@ -7,7 +7,7 @@ pruefungsteil: ("AP1" | "AP2")
 modul: string
 thema: string
 gebiet: ("A1" | "A2" | "A3" | "A4" | "A5" | "B1" | "B2" | "B3" | "M9")
-typ: ("mc" | "freitext" | "lueckentext" | "zuordnung" | "bild" | "erklaeren" | "mehrfach" | "mtf" | "kreuztabelle" | "szenario2" | "reihenfolge" | "dropdown" | "hotspot" | "fehlersuche" | "rechenassistent" | "matrix" | "beschriftung" | "trace" | "konsole" | "kalkulation" | "baukasten")
+typ: ("mc" | "freitext" | "lueckentext" | "zuordnung" | "bild" | "erklaeren" | "mehrfach" | "mtf" | "kreuztabelle" | "szenario2" | "reihenfolge" | "dropdown" | "hotspot" | "fehlersuche" | "rechenassistent" | "matrix" | "beschriftung" | "trace" | "konsole" | "kalkulation" | "baukasten" | "felder" | "rechenweg" | "netzplan" | "code" | "struktogramm" | "gantt" | "diagramm")
 schwierigkeit: (1 | 2 | 3 | 4)
 frage: string
 erklaerungKurz: string
@@ -268,6 +268,21 @@ schluesselbegriffe?: {
 pflicht: (string | string[])[]
 kuer?: (string | string[])[]
 }
+punkteliste?: {
+nennungen?: number
+/**
+ * @minItems 1
+ */
+punkte: {
+id: string
+text: string
+punkte: number
+/**
+ * @minItems 1
+ */
+begriffe: (string | string[])[]
+}[]
+}
 } | {
 typ: "erklaeren"
 musterloesung: string
@@ -277,6 +292,21 @@ schluesselbegriffe?: {
  */
 pflicht: (string | string[])[]
 kuer?: (string | string[])[]
+}
+punkteliste?: {
+nennungen?: number
+/**
+ * @minItems 1
+ */
+punkte: {
+id: string
+text: string
+punkte: number
+/**
+ * @minItems 1
+ */
+begriffe: (string | string[])[]
+}[]
 }
 } | {
 typ: "bild"
@@ -316,4 +346,79 @@ unterTyp: "lueckentext"
  * @minItems 1
  */
 luecken: string[][]
+} | {
+typ: "felder"
+/**
+ * @minItems 1
+ */
+spalten: string[]
+/**
+ * @minItems 1
+ */
+zeilen: ({
+fest: string
+} | {
+id: string
+art: "text"
+punkte: number
+/**
+ * @minItems 1
+ */
+begriffe: (string | string[])[]
+muster: string
+} | {
+id: string
+art: "zahl"
+punkte: number
+/**
+ * @minItems 1
+ */
+loesung: number[]
+toleranz?: number
+einheit?: string
+} | {
+id: string
+art: "auswahl"
+punkte: number
+/**
+ * @minItems 2
+ */
+optionen: string[]
+loesungIndex: number
+} | {
+id: string
+art: "mehrfach"
+punkte: number
+/**
+ * @minItems 2
+ */
+optionen: string[]
+/**
+ * @minItems 1
+ */
+loesungIndizes: number[]
+} | {
+id: string
+art: "adresse"
+punkte: number
+format: ("ipv4" | "ipv6" | "cidr" | "mac" | "port")
+/**
+ * @minItems 1
+ */
+loesung: string[]
+})[][]
+zeilenFrei?: boolean
+nennungen?: number
+} | {
+typ: "rechenweg"
+} | {
+typ: "netzplan"
+} | {
+typ: "code"
+} | {
+typ: "struktogramm"
+} | {
+typ: "gantt"
+} | {
+typ: "diagramm"
 }))

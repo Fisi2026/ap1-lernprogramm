@@ -16,8 +16,12 @@ import { richtigeAntwort, falscheAntwort, NICHT_ABLEITBAR } from "./antwortform"
 import { instanziiere } from "./instanz";
 /* N34 T2: geprueft wird die Bewertung, die die App benutzt (kern/bewertung.ts); dass sie
    L.grade gleicht, beweist bewertung.gleichheit.test.ts. */
-import { grade } from "./bewertung";
+import { grade as gradeAlt } from "./bewertung";
+import { neuGrade, neuTypFuer } from "./neutypen/register";
 import type { Frage } from "@/daten/typen";
+
+/* G0: neue Typen haben keinen Bewerter in `TYP`; ihre Musterantwort prueft `neuGrade`. */
+const grade = (f: Frage, a: unknown): unknown => (neuTypFuer(f.typ) ? neuGrade(f, a) : gradeAlt(f, a));
 
 
 /* ⛔ GEPRUEFT WIRD DIE GESTELLTE FRAGE, NICHT DIE ROHE POOL-FRAGE.

@@ -71,7 +71,7 @@ const schritt = (v: number) => (v >= ENG ? 1 : SCHRITT)
    Skill gebrochen wurden (Hauptsitzung begann eine teilbare Etappe seriell; Rueckfragen ohne gemessene Empfehlung). Darum steht
    die Erinnerung hier: Nutzer-Prompts tragen sie (seit 10.12.2026 nur erster Prompt + bei Riegel, s. `gesehen`), in jeder Sitzung beider Konten. Nur prompt.submit (nicht tool.call),
    damit sie je Runde EINMAL kostet (~60 Tokens). Kurz halten - Wortlaut der Regeln: Skill fisi-lernapp. */
-export const REGELN = '[regeln] Etappe zuerst zerlegen (Worktree-Sitzung, nur Orchestrator) oder 1 Satz warum nicht · Rückfrage nur nach Messung, (Empfohlen) mit Beleg zuerst · Etappe fertig/50 %: Leit-Sitzung STARTEN, nie vorschlagen · Zweig übernommen: sofort archivieren'
+export const REGELN = '[regeln] Etappe zuerst zerlegen (Worktree-Sitzung, nur Orchestrator) oder 1 Satz warum nicht · Rückfrage nur nach Messung, (Empfohlen) mit Beleg zuerst · Etappe fertig/60 %: Leit-Sitzung STARTEN, nie vorschlagen · Zweig übernommen: sofort archivieren'
 /* 03.12.2026 (Plugin 1.3.24, BUILD_LOG 367): absolute Uebergabe-Schwelle. Nutzer-Regel 25.11.2026 (Memory
    uebergabe-bei-30-prozent): bei 30 % Kontext selbst in einer neuen Sitzung weitermachen, nicht vorschlagen. Gemessen 03.12.:
    die Stufen Start+k sind relativ - nach einer Uebergabe/Wiederaufnahme (Start 267k, „unsicher") kam die erste Warnung erst
@@ -85,8 +85,11 @@ const prozent = (c: SessionUsage['context']) => (c.tokens ? Math.round((c.tokens
 /* 07.12.2026 (Plugin 1.3.31, BUILD_LOG 384): 30 -> 50 % (Nutzer 07.12.: „ja, auf 50 % anheben"). Gemessen 07.12. aus den
    Protokollen: ein neuer Chat steht vor dem ersten Arbeitsschritt bei ~83k (21 %) - bei 30 % blieben ~37k fuer Arbeit,
    12 Starts an einem Vormittag kosteten zusammen ~1 Mio. Token und liefen in die 10-Sitzungen-Grenze der App. */
-export const UEBERGABE_PROZENT = 50
-export const UEBERGABE = '⛔ ÜBERGABE FÄLLIG (Kontext ≥50 %): laufenden Schritt sichern, uebergabe.md (Skill fisi-lernapp) lesen, SELBST übergeben - Leitung: neue Leit-Sitzung starten (start_session, Brief mit laufenden Unterchats + IDs), Unterchat: Notiz + SendMessage an die Leitung - nicht vorschlagen, nicht fragen.'
+/* 16.12.2026 (Plugin 1.3.37): 50 -> 60 % (Nutzer 16.12.: „Auf 60 % anheben"). Anlass: Opus 5.5 liest den Cache fuer 0,20 statt
+   0,50 $/Mio. Gerechnet aus 88 Opus-Sitzungen seit 07.12. (Listenpreis): guenstigste Uebergabe bei 217-243k statt 181-197k.
+   Nicht belegt: ob das Abo-Limit Cache-Lesen ebenso billiger zaehlt. Die App kompaktiert erst bei ~367k. */
+export const UEBERGABE_PROZENT = 60
+export const UEBERGABE = '⛔ ÜBERGABE FÄLLIG (Kontext ≥60 %): laufenden Schritt sichern, uebergabe.md (Skill fisi-lernapp) lesen, SELBST übergeben - Leitung: neue Leit-Sitzung starten (start_session, Brief mit laufenden Unterchats + IDs), Unterchat: Notiz + SendMessage an die Leitung - nicht vorschlagen, nicht fragen.'
 const UEBERGEBEN = 'selbst uebergeben (Leitung: neue Leit-Sitzung starten; Unterchat: Notiz + SendMessage an die Leitung) - nicht vorschlagen'
 const SICHERN = 'sichern (BUILD_LOG-Eintrag mit „Damit offen: …", Entscheide in entscheide/, voller check.sh, nur bei Gruen Commit + Push, dann dem Nutzer Stand und naechsten Griff melden)'
 

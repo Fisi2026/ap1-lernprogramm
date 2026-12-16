@@ -25,6 +25,7 @@ Beim Arbeiten an passenden Pfaden erinnern die pfadbezogenen Regeln in `.claude/
   main nimmt nur PRs an (Ruleset); nach dem Merge `bash tools/gitc.sh nachziehen`. Der Hook `tools/hooks/git_riegel.js` sperrt
   direktes `git commit`, direkten Push auf main und jeden Force-Push.
 - Einen Version-Bump (Release) vorher beim Nutzer erfragen.
+- Mutationstest (Stryker) nie lokal und nie je Paket: der Nachtlauf auf GitHub reicht (Nutzer-Entscheid 16.12.2026, `regeln/git.md`); `tools/stryker_lauf.sh` sperrt sonst.
 - Vor jedem Commit `git log --oneline -3` lesen – ein fremder Commit heißt: ein zweiter Chat arbeitet mit.
 
 ## Agenten

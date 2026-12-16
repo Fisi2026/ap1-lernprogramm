@@ -111,9 +111,23 @@ def blaetter(wert):
 #    dann meldet das Werkzeug im Zweifel eine Luecke ZU WENIG statt einer zu viel – und eine
 #    Luecke zu wenig kostet nichts, eine zu viel kostet eine Aenderung an richtigem Bestand.
 NEBENTEXT_FELDER = {"erklaerungKurz", "erklaerungLang", "distraktorErklaerungen", "verweis",
-                    "thema", "modul", "id", "pruefungsteil", "gebiet", "quelle", "hinweisFalsch"}
+                    "thema", "modul", "id", "pruefungsteil", "gebiet", "quelle", "hinweisFalsch", "typ"}
 # Felder, die BEIDES enthalten und deshalb einzeln zerlegt werden.
 GEMISCHTE_FELDER = {"optionen", "luecken"}
+# In den Zellen des Typs `felder` (PLAN_IHK_TYPEN 4.2) sind das Verwaltungsangaben, kein Stoff.
+ZELLE_NEBENTEXT = {"id", "art", "format"}
+
+
+def zellen_zerlegen(zeilen, s, n):
+    """Die Zellen von `felder`: falsche Optionen und Verwaltungsangaben sind Nebentext, alles andere Substanz."""
+    for zelle in (z for zeile in zeilen for z in zeile):
+        richtig = {zelle.get("loesungIndex"), *(zelle.get("loesungIndizes") or [])}
+        for schluessel, wert in zelle.items():
+            if schluessel == "optionen":
+                for i, o in enumerate(wert):
+                    (s if i in richtig else n).extend(blaetter(o))
+            else:
+                (n if schluessel in ZELLE_NEBENTEXT else s).extend(blaetter(wert))
 
 
 def substanz_und_nebentext(f):
@@ -128,6 +142,8 @@ def substanz_und_nebentext(f):
             continue
         if feld in NEBENTEXT_FELDER:
             n.extend(blaetter(wert))
+        elif feld == "zeilen" and f.get("typ") == "felder":
+            zellen_zerlegen(wert, s, n)
         elif feld not in GEMISCHTE_FELDER:
             s.extend(blaetter(wert))
 

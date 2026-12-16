@@ -17,7 +17,9 @@ import { FRAGEN } from "@/daten/laden";
 import { altQuelle } from "./altquelle";
 import { eingabeFuer } from "../fragetypen/register";
 import { STICHPROBE } from "../fragetypen/eingabe.stichprobe";
+import { NEU_STICHPROBEN, NEU_TREIBER, neuIds } from "./neutypen/alle";
 import { instanziiere } from "@/kern/instanz";
+import { neuGrade, neuTypFuer } from "@/kern/neutypen/register";
 import type { EingabeProps } from "../fragetypen/vertrag";
 import type { Frage, FrageVon, Fragetyp } from "@/daten/typen";
 
@@ -39,13 +41,16 @@ function zeileMitText(text: string): HTMLElement {
 
 /** Feste Auswahl je Typ; fehlende IDs werden genannt statt still uebergangen. */
 function stichprobe(typ: Fragetyp, fragen: Frage[]): { probe: Frage[]; fehlt: string[] } {
-  const ids = STICHPROBE[typ] ?? [];
+  const ids = STICHPROBE[typ] ?? neuIds(typ);
   const nachId = new Map(fragen.map((f) => [f.id, f]));
   return {
     probe: ids.flatMap((id) => nachId.get(id) ?? []),
     fehlt: ids.filter((id) => !nachId.has(id)),
   };
 }
+
+/** Alte Typen bewertet das Orakel `L.grade`, neue ihr eigener Bewerter (logik.js kennt sie nicht). */
+const urteil = (f: Frage, a: unknown): unknown => (neuTypFuer(f.typ) ? neuGrade(f, a) : L.grade(f, a));
 
 /** Haelt den Antwortstand, wie es die Karte spaeter auch tut. */
 function Pruefstand({ frage, melde }: { frage: Frage; melde: (a: unknown) => void }) {
@@ -285,6 +290,9 @@ const TREIBER: { [T in Fragetyp]?: Treiber<T> } = {
 /* Object.keys liefert `string[]` – die Schluessel sind aber genau die Typen, die TREIBER traegt. */
 export const GEBAUT = Object.keys(TREIBER) as Fragetyp[];
 
+/** G0: neue Typen zaehlen erst, wenn ihre Stichprobe IDs hat (Pool-Uebernahme durch die Leitung, auch in GRUPPEN). */
+for (const [typ, s] of Object.entries(NEU_STICHPROBEN)) if (s.ids.length > 0) GEBAUT.push(typ as Fragetyp);
+
 /** Die vier Gruppen, ausgeglichen nach gemessener Dauer (~6,5-7 s je Gruppe). */
 export const GRUPPEN: Fragetyp[][] = [
   ["trace", "kalkulation", "hotspot", "lueckentext"],
@@ -309,7 +317,7 @@ export function eingabeSuite(typen: Fragetyp[]): void {
     });
 
     it("hat eine feste Stichprobe, deren Fragen alle im Bestand stehen", () => {
-      expect(STICHPROBE[typ], `Typ ${typ} ohne feste Stichprobe – Liste in eingabe.stichprobe.ts anlegen`).toBeDefined();
+      expect(STICHPROBE[typ] ?? neuIds(typ)[0], `Typ ${typ} ohne feste Stichprobe – Liste in eingabe.stichprobe.ts anlegen`).toBeDefined();
       expect(fehlt, `IDs nicht mehr im Pool – in eingabe.stichprobe.ts ersetzen`).toEqual([]);
       expect(probe.length).toBeGreaterThan(0);
       expect(probe.length).toBeLessThanOrEqual(HOECHSTENS);
@@ -327,8 +335,8 @@ export function eingabeSuite(typen: Fragetyp[]): void {
         render(createElement(Pruefstand, { frage: f, melde: (a) => { letzte = a; } }));
         try {
           /* EINE Umwandlung, begruendet wie `eingabeFuer`: `f` ist per Filter vom Typ `typ` (korrelierte Union). */
-          await (TREIBER[typ] as Treiber<Fragetyp>)(f, nutzer);
-          if (!L.grade(f, letzte)) {
+          await ({ ...TREIBER, ...NEU_TREIBER }[typ] as Treiber<Fragetyp>)(f, nutzer);
+          if (!urteil(f, letzte)) {
             durchgefallen.push(`${f.id}: gewertet als falsch (${JSON.stringify(letzte).slice(0, 80)})`);
           }
         } catch (e) {
@@ -358,7 +366,7 @@ export function eingabeSuite(typen: Fragetyp[]): void {
       let letzte: unknown = "NICHTS_GEMELDET";
       render(createElement(Pruefstand, { frage: f, melde: (a) => { letzte = a; } }));
       expect(letzte).toBe("NICHTS_GEMELDET");
-      expect(L.grade(f, undefined)).toBeFalsy();
+      expect(urteil(f, undefined)).toBeFalsy();
       cleanup();
     });
   });

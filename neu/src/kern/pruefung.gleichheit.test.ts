@@ -15,6 +15,7 @@
       2. `simErgebnis` rechnet Aufgabenpunkte aus Teilpunkten statt „Fragen ganz oder gar nicht“ (F5, FT B2): kein
          Vergleich mit L mehr, sondern gegen eine unabhaengige Rechnung (Test unten); die Note (`note`) bleibt gleich L.
    ============================================================================ */
+import { BESTAETIGUNG } from "./typdaten";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -111,7 +112,9 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
   });
 
   it("metaFuer, aufgabeVon, simBewertbar, istFallTeil: jede Frage und die gebauten Faelle", () => {
-    const alle: Q[] = [...(FRAGEN as unknown as Q[]), ...GEBAUT];
+    /* G0: neue Typen kennt logik.js nicht (es gaebe die Vorgabe) – ihre Werte kommen aus typdaten. */
+    const alle: Q[] = [...(FRAGEN as unknown as Q[]).filter((f) => !BESTAETIGUNG.has(String(f.typ))), ...GEBAUT];
+    expect(K.metaFuer!({ id: "n", typ: "felder" })).toEqual({ sek: 180, punkte: 3 });
     for (const f of alle) {
       const id = String(f.id);
       expect(K.metaFuer!(f), id).toEqual(L.metaFuer!(f));

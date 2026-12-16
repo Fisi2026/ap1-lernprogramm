@@ -17,6 +17,14 @@ import { Trace, Kreuztabelle } from "./Tabellen";
 import { Beschriftung, Baukasten } from "./Bausteine";
 import { Matrix } from "./Matrix";
 import { Rechenassistent, Kalkulation } from "./Rechnen";
+import { Felder } from "./Felder";
+import { Rechenweg } from "./Rechenweg";
+import { NetzplanEingabe } from "./NetzplanEingabe";
+import { Code } from "./Code";
+import { Struktogramm } from "./Struktogramm";
+import { GanttEingabe } from "./GanttEingabe";
+import { Diagramm } from "./Diagramm";
+import { BESTAETIGUNG } from "@/kern/typdaten";
 import type { Eingabe } from "./vertrag";
 import type { Fragetyp, SimKarte } from "@/daten/typen";
 
@@ -44,6 +52,13 @@ const EINGABEN: Register = {
   matrix: Matrix,
   rechenassistent: Rechenassistent,
   kalkulation: Kalkulation,
+  felder: Felder,
+  rechenweg: Rechenweg,
+  netzplan: NetzplanEingabe,
+  code: Code,
+  struktogramm: Struktogramm,
+  gantt: GanttEingabe,
+  diagramm: Diagramm,
 };
 
 /** Typen, deren Zeichnung die ANTWORTFLAECHE ist — die Karte zeigt das SVG dort
@@ -58,13 +73,19 @@ export const FRAGETEXT_IST_EINGABE: ReadonlySet<Fragetyp> = new Set<Fragetyp>(["
 /** Meldung 23 (A117, 08.12.2026): Typen, deren Eingabe eine breite Tabelle ist. Die Karte stellt
     sie ueber die VOLLE Kartenbreite (Frage oben, Tabelle darunter) statt in die rechte Haelfte
     (~45 %) - sonst lief z. B. M07-412 bei 1280 px um 373 px ueber den Rahmen. */
-export const VOLLE_BREITE: ReadonlySet<Fragetyp> = new Set<Fragetyp>(["kreuztabelle"]);
+export const VOLLE_BREITE: ReadonlySet<Fragetyp> = new Set<Fragetyp>([
+  "kreuztabelle", "felder", "netzplan", "struktogramm", "gantt", "diagramm",
+]);
 
 /** Typen, die ihr Urteil SELBST zeigen. Die Karte haelt sich dort heraus.
     ⛔ freitext und erklaeren haben in TYP keinen Bewerter — sie zeigen eine
        Naeherung, die Musterloesung und eine Selbsteinschaetzung. Eine generische
        "Richtig/Nicht richtig"-Zeile waere dort schlicht gelogen. */
 export const EIGENES_URTEIL: ReadonlySet<Fragetyp> = new Set<Fragetyp>(["freitext", "erklaeren"]);
+
+/** G0 (PLAN_IHK_TYPEN 5): alles, wo die Karte keine eigene Urteilszeile zeigt – dazu die neuen Typen, deren Urteil
+    samt Bestaetigung unter der Eingabe steht. ⛔ `EIGENES_URTEIL` bleibt eng: daran haengt das Buchen. */
+export const URTEIL_IN_EINGABE: ReadonlySet<string> = new Set<string>([...EIGENES_URTEIL, ...BESTAETIGUNG]);
 
 /* N37 U1 (27.09.2026): `wirkTyp` wohnt in `kern/wirktyp.ts` (reine Regel, kein React) – hier nur
    weitergereicht, damit die Oberflaeche ihn weiter aus dem Register holen kann. */

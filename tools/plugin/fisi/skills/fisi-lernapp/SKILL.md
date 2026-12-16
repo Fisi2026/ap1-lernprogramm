@@ -105,7 +105,7 @@ MCP `claude-code-remote` `create_session` / `send_message` / `archive_session` �
    „fertig“ = …, nur eigener Zweig, diese Regeln + Orchestrator-ID (`local_…`). **Der Brief trägt die nötigen Regeln selbst**
    (die Unter-Sitzung lädt diesen Skill nicht, Ausnahme oben): mindestens Shell-Satz (eigenes Bash, nie die Training Shell – V7),
    Commit-Weg (kein eigener Commit bzw. nur `gitc.sh`), gemeinsame Dateien tabu (Nr. 4), Orchestrator-Regel (Nr. 5),
-   Schwelle 50 % (Notiz + Meldung), „keine Aussage ohne Messung“, kein voller `check.sh` (Einzelprüfung; Stand als Zweig oder
+   Schwelle 60 % (Notiz + Meldung), „keine Aussage ohne Messung“, kein voller `check.sh` (Einzelprüfung; Stand als Zweig oder
    `format-patch`, `regeln/git.md`), kein Version-Bump (Nr. 7), bei Commits im Worktree `git config user.email/name` (4e14), bei Subagenten der Pfad
    `tools/plugin/fisi/skills/fisi-lernapp/agenten.md`, Meldungen an die Leitung höchstens 2 Zeilen (Ergebnis mit Zahl, Dateipfad;
    Befunde als Datei unter `_to_delete/helfer/<auftrag>/`, A133) – und jede weitere Regel, die der Teil braucht.
@@ -128,10 +128,10 @@ MCP `claude-code-remote` `create_session` / `send_message` / `archive_session` �
 Sitzungen sind keine Subagenten: Subagenten regelt [agenten.md](agenten.md) (vorher lesen). Jeder Brief an eine Folgesitzung trägt
 „Parallel arbeiten = Standard“ und „Orchestrator“ mit.
 
-## Eine Etappe je Chat – Übergabe bei 50 % oder ETAPPE FERTIG
+## Eine Etappe je Chat – Übergabe bei 60 % oder ETAPPE FERTIG
 
 Ein Chat = eine Etappe: Start, Arbeit, `check.sh`, Commit, Push, BUILD_LOG. Der Hook setzt vor jede `[limits]`-Zeile
-„⛔ ÜBERGABE FÄLLIG“ ab 50 % Kontext (gegen höchstens 400k) und „⛔ ETAPPE FERTIG“ nach dem eigenen PR-Push. Dann – oder auf
+„⛔ ÜBERGABE FÄLLIG“ ab 60 % Kontext (gegen höchstens 400k) und „⛔ ETAPPE FERTIG“ nach dem eigenen PR-Push. Dann – oder auf
 Zuruf („Übergabe“, „neuer Chat“, „übergib“) – übergibt der **Orchestrator** selbst nach [uebergabe.md](uebergabe.md): die neue
 Leit-Sitzung STARTEN, nie vorschlagen, nie fragen (nur in einem Nutzer-Zug; Einzelheiten und Checkliste dort). Ein Unterchat
 übergibt nie selbst (Regel 5 oben). Modell je Etappe: uebergabe.md.

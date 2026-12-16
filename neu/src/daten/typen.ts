@@ -13,6 +13,8 @@ export const FRAGETYPEN = [
   "hotspot", "bild", "rechenassistent", "fehlersuche", "beschriftung",
   "matrix", "baukasten", "konsole", "reihenfolge", "trace", "kalkulation",
   "szenario2", "kreuztabelle", "mtf", "lueckentext",
+  /* G0 (16.12.2026, PLAN_IHK_TYPEN): die neuen Typen – Daten in `kern/tabellen/neutypen.ts` */
+  "felder", "rechenweg", "netzplan", "code", "struktogramm", "gantt", "diagramm",
 ] as const;
 
 export type Fragetyp = (typeof FRAGETYPEN)[number];

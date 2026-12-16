@@ -9,7 +9,9 @@
    Gehalten von `validierung.gleichheit.test.ts` gegen `referenz/logik.js`.
    ⛔ Importiert wird relativ mit Endung `.ts`, nie ueber `@/` (E49).
    ============================================================================ */
-import { TYPEN } from "./tabellen/fragetypen.ts";
+import { pruefePunkteliste } from "./neutypen/punkteliste.ts";
+import { neuTypFuer } from "./neutypen/register.ts";
+import { ALLE_TYPEN } from "./typdaten.ts";
 import { evalFormel, zieheWert } from "./rechenaufgabe.ts";
 import { rundeAuf } from "./zahlen.ts";
 
@@ -35,7 +37,7 @@ function pruefeKopf(f: Roh, ids: Record<string, boolean>, probleme: string[], ne
   need("pruefungsteil", f.pruefungsteil === "AP1" || f.pruefungsteil === "AP2");
   need("modul", typeof f.modul === "string" && /^M0[1-9]$/.test(f.modul));   // M09 = „Klausurvorbereitung" (2026-07-20)
   need("thema", typeof f.thema === "string" && f.thema.length > 0);
-  need("typ", TYPEN.indexOf(f.typ) >= 0);
+  need("typ", ALLE_TYPEN.indexOf(f.typ) >= 0);
   need("schwierigkeit", [1, 2, 3, 4].indexOf(f.schwierigkeit) >= 0);
   need("frage", typeof f.frage === "string" && f.frage.length > 0);
 }
@@ -73,6 +75,7 @@ const eintragOk = (x: Roh): boolean => {
 const strListe = (a: Roh): boolean => Array.isArray(a) && a.every(eintragOk);
 
 function pruefeFreitext(f: Roh, need: Need): void {
+  if (f.punkteliste != null) pruefePunkteliste(f.punkteliste, need);   // G0: optional, nicht in logik.js
   need("musterloesung", typeof f.musterloesung === "string" && f.musterloesung.length > 0);
   if (f.schluesselbegriffe != null) {   // #76: optional, abwärtskompatibel
     const sb = f.schluesselbegriffe;
@@ -287,6 +290,7 @@ function problemeDerFrage(f: Roh, ids: Record<string, boolean>): string[] {
   const iTyp = (t === "bild") ? (f.unterTyp || "mc") : t;
   NACH_TYP.get(t)?.(f, need);
   NACH_INNENTYP.get(iTyp)?.(f, need);
+  neuTypFuer(t)?.pruefe(f, need);   // G0 (PLAN_IHK_TYPEN 2.3): die neuen Typen pruefen sich selbst
   need("erklaerungKurz", typeof f.erklaerungKurz === "string" && f.erklaerungKurz.length > 0);
   if (t === "mc") {
     need("distraktorErklaerungen", Array.isArray(f.distraktorErklaerungen) && f.distraktorErklaerungen.length === 4);

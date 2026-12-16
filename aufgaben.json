@@ -901,10 +901,24 @@
   },
   {
    "id": "A141",
-   "titel": "neue IHK-Aufgabentypen papiertreu (#ihk + Pool): Plan nach Entscheiden 8–15 nachziehen (U8), dann G0; #ihk-Patch U1 (`_uebergabe/U1_stand.patch`) erst mit den neuen Typen live",
+   "titel": "neue IHK-Aufgabentypen papiertreu: G1, G2, T1–T4 parallel, dann G3, T5–T8b, R, N (Plan 7 und 8); #ihk-Patch U1 (`_uebergabe/U1_stand.patch`) erst live, wenn alle neuen Typen fertig sind (Entscheide 5 und 17)",
    "status": "offen",
    "wer": "chat",
-   "beleg": "BUILD_LOG 419"
+   "beleg": "BUILD_LOG 420"
+  },
+  {
+   "id": "A142",
+   "titel": "Mutationswert von `src/kern/neutypen` im nächsten Nachtlauf lesen (Schwelle 91 %)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 420"
+  },
+  {
+   "id": "A143",
+   "titel": "fisi 1.3.37 in beiden Konten installieren, danach `installiert.txt` nachziehen",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 420"
   }
  ]
 }

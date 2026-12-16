@@ -9,6 +9,7 @@
    ⛔ Die Zufallsstichprobe der Rechenaufgaben wuerfelt mit Math.random – je Aufruf gleich geseedet.
    ⛔ Exportmenge fest (LEHREN B151); Node laedt die Datei nativ (E49).
    ============================================================================ */
+import { BESTAETIGUNG } from "./typdaten";
 import { describe, it, expect, vi } from "vitest";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -83,10 +84,24 @@ function auswahlAus(pool: Q[]): { auswahl: Q[]; zweige: number } {
   return { auswahl, zweige: jeTyp.size };
 }
 
+/** G0 (PLAN_IHK_TYPEN 10.2): logik.js ist eingefroren und kennt die neuen Typen nicht – verglichen wird nur, was es kennt. */
+const bekannte = (fragen: Q[], l: unknown): Q[] => {
+  const typen = (l as { TYPEN: unknown[] }).TYPEN;
+  return fragen.filter((f) => typen.includes(f.typ));
+};
+it("der Filter nimmt nur die neuen Typen heraus", () => {
+  for (const [, l] of QUELLEN) {
+    const alle = [{ id: "a", typ: "mc" }, { id: "b", typ: "felder" }] as unknown as Q[];
+    expect(bekannte(alle, l).map((f) => f.id)).toEqual(["a"]);
+    const fehlen = (FRAGEN as unknown as Q[]).filter((f) => !bekannte([f], l).length);
+    expect(fehlen.filter((f) => !BESTAETIGUNG.has(String(f.typ))).map((f) => f.id)).toEqual([]);
+  }
+});
+
 describe.each(QUELLEN)("gleich %s", (_n, L) => {
   const K = validierung.validateFragen as unknown as Fn;
   it("der ganze Pool gueltig, gebaute Rechenaufgaben, Sonderwerte", () => {
-    const pool = FRAGEN as unknown as Q[];
+    const pool = bekannte(FRAGEN as unknown as Q[], L);
     expect(geseedet(1, () => K(pool))).toEqual(geseedet(1, () => L.validateFragen!(pool)));
     expect(auswahlAus(pool).zweige, "Typ-Zweige im Bestand").toBeGreaterThan(15);
     for (const [j, g] of GEBAUT.entries()) {
@@ -97,7 +112,7 @@ describe.each(QUELLEN)("gleich %s", (_n, L) => {
       expect(geseedet(0, () => K(x)), JSON.stringify(x)).toEqual(geseedet(0, () => L.validateFragen!(x)));
   });
   it.each([0, 1, 2, 3])("verdorben, Viertel %i der festen Auswahl", (h) => {
-    const { auswahl } = auswahlAus(FRAGEN as unknown as Q[]);
+    const { auswahl } = auswahlAus(bekannte(FRAGEN as unknown as Q[], L));
     let fehlerSumme = 0;
     auswahl.forEach((q, i) => {
       if (Math.floor((i * 4) / auswahl.length) !== h) return;
