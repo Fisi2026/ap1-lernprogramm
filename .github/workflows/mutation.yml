@@ -68,6 +68,16 @@ jobs:
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
           { echo "zeile<<ENDE"; echo "$aus"; echo "ENDE"; } >> "$GITHUB_OUTPUT"
           [ "$rc" = 0 ] && [ "${{ steps.lauf.outputs.rc }}" = 0 ]
+      # Plan referenz M4 (Nutzer-Entscheid 17.12.2026, BUILD_LOG 428): mutation.json (killedBy je Mutant, perTest)
+      # als Artefakt ablegen - vorher ging sie mit dem Runner verloren. Abholen: gh run download <id> -n mutation-json
+      - name: mutation.json ablegen
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-json
+          path: _to_delete/helfer/stryker/mutation.json
+          if-no-files-found: warn
+          retention-days: 14
       - name: Issue bei Abfall
         if: failure()
         env:

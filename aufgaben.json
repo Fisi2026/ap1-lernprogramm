@@ -2,11 +2,19 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
-   "id": "A151",
-   "titel": "Live-Sichtprüfung v2.14.38: eine Frage mit Punkteliste und M07-104 (rechenweg, Folgefehler am Ergebnis gibt Punkt)",
+   "id": "A152",
+   "titel": "Plan referenz M4: nach dem nächsten Nachtlauf `gh run download <id> -n mutation-json` (Artefakt seit BUILD_LOG 428), je Mutant `killedBy` auswerten (Mutanten, die nur ein Gleichheitstest tötet), Ergebnis in `docs/plaene/PLAN_REFERENZ_ABLOESEN.md`; dann Stufe 2 (W/G/B, AskUserQuestion mit gemessener Empfehlung). Dieselbe Datei liefert den Mutationswert von `src/kern/neutypen` (A142)",
    "status": "offen",
    "wer": "chat",
-   "beleg": "BUILD_LOG 427"
+   "beleg": "BUILD_LOG 428"
+  },
+  {
+   "id": "A151",
+   "titel": "Live-Sichtprüfung v2.14.38: eine Frage mit Punkteliste und M07-104 (rechenweg, Folgefehler am Ergebnis gibt Punkt)",
+   "status": "erledigt",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 427",
+   "erledigt": "BUILD_LOG 428 (live ap1-app-2.14.38: M07-104 Strafe 400 + Ergebnis 400 → 2/3, Ergebnis „Folgefehler aus Zeile 1“; M01-007 Punkteliste 2/4 nach Vorschlägen)"
   },
   {
    "id": "A146",
@@ -41,9 +49,10 @@
   {
    "id": "A150",
    "titel": "Plan `docs/plaene/PLAN_REFERENZ_ABLOESEN.md` Stufe 1 fertig messen (M3 Abdeckung, M4 Mutanten), dann Stufe 2 einordnen (AskUserQuestion)",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 426"
+   "beleg": "BUILD_LOG 426",
+   "erledigt": "BUILD_LOG 428 (M1–M3, M5–M8 gemessen und im Plan; M4 + Stufe 2 → A152)"
   },
   {
    "id": "A139",

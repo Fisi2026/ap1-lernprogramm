@@ -115,3 +115,12 @@ Kein Aufrufer: Treffer nur in Doku/Plänen; `uebenablauf.ts` und `vorlauf.sh` me
 
 ## Ergebnis sollwerte.env (L80, 17.12.2026)
 `sollwerte.env` Z. 11 `entkommentiere=46` – entfällt mit der Suite. Für schnappschuss/offline/antimuster keine Einträge.
+
+## Ergebnis M3 (Unter-Sitzung referenz-m3m4, 17.12.2026, gemessen; Rohdaten `_to_delete/helfer/referenz/befund.md`, `m3.json`)
+`npx vitest run --coverage` einmal mit, einmal ohne `*.gleichheit.test.ts` (3497 bzw. 217 statt 235 Dateien, beide grün). **Nur durch Gleichheitstests gedeckt: 43 Statements (38 Zeilen), 87 Zweige** – in 10 Quelldateien: rechenaufgabe.ts 13 St./16 Zw., freitext.ts 7/8, lernen.ts 7/20, bewertung.ts 6/11, validierung.ts 4/3, pruefung.ts 3/13, generatoren.ts 1/7, markiert.ts 1/6, zufall.ts 1/2, Simulation.tsx 0/1.
+**9 der 18 Gleichheitstests decken 0 einzigartige Zeilen/Zweige:** auswahl, glossartip, kurs, schalter, tagesserie, typhilfe, verbuchen, tabellen/daten, tabellen/tabellen (Zuordnung Test → Quelldatei nach Name/Import, angenommen). Die 43 Statements müssen bei W eigene Fälle bekommen oder bei G in den Gold-Daten bleiben.
+
+## Ergebnis M4 (17.12.2026): noch nicht messbar – Artefakt ab BUILD_LOG 428
+5 Nachtläufe geprüft (`gh api …/runs/<id>/artifacts`): 0 Artefakte; `mutation.json` ging mit dem Runner verloren. `neu/stryker.config.json` hat schon `coverageAnalysis: perTest` und den json-Reporter, `killedBy` steht also in der Datei.
+**Nutzer-Entscheid 17.12.2026 („Schritt ergänzen“):** `.github/workflows/mutation.yml` legt `mutation.json` jetzt als Artefakt `mutation-json` ab (`if: always()`, 14 Tage). Nach dem nächsten Nachtlauf: `gh run download <id> -n mutation-json`, je Mutant `killedBy` → Testdatei, zählen, welche Mutanten nur ein Gleichheitstest tötet (Aufgabe A152). Vorher-Beleg für Mutantenwert: mit `validierung.gleichheit` 96,04 % statt 76,22 % an validierung.ts (BUILD_LOG 211, Kopf `neu/vitest.stryker.config.ts`). Bis M4 vorliegt, ist Klasse W für keinen Test zulässig (Regel Stufe 2).
+
