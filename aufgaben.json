@@ -2,18 +2,27 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
-   "id": "A146",
-   "titel": "Live-Sichtprüfung v2.14.37 (Schalter „Prüfungsform“, AP1-Zahl 1366, eine Punkteliste, eine rechenweg-Frage, Subnetting-Generator unter „nur AP1“)",
+   "id": "A151",
+   "titel": "Live-Sichtprüfung v2.14.38: eine Frage mit Punkteliste und M07-104 (rechenweg, Folgefehler am Ergebnis gibt Punkt)",
    "status": "offen",
    "wer": "chat",
-   "beleg": "BUILD_LOG 426"
+   "beleg": "BUILD_LOG 427"
+  },
+  {
+   "id": "A146",
+   "titel": "Live-Sichtprüfung v2.14.37 (Schalter „Prüfungsform“, AP1-Zahl 1366, eine Punkteliste, eine rechenweg-Frage, Subnetting-Generator unter „nur AP1“)",
+   "status": "erledigt",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 426",
+   "erledigt": "BUILD_LOG 427 (1366, Schalter, Subnetting unter AP1 live gesehen; Rest → Sichtprüfung v2.14.38)"
   },
   {
    "id": "A147",
    "titel": "M07-104/987/988 `folge` am Ergebnis (evalFormel kennt kein min)",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 426"
+   "beleg": "BUILD_LOG 426",
+   "erledigt": "BUILD_LOG 427, v2.14.38 (min/max in der folge-Auswertung, 12/12 statt 7/12)"
   },
   {
    "id": "A148",

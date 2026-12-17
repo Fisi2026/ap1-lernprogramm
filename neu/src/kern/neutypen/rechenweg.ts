@@ -52,14 +52,33 @@ function eigene(weg: readonly Schritt[], basis: readonly Schritt[]): string[] {
   return weg.flatMap((s, i) => (s.gleich === undefined && (s.wert !== basis[i]?.wert || s.folge !== basis[i]?.folge) ? [s.id] : []));
 }
 
+/* `folge` kennt zusaetzlich `min(…)` und `max(…)` (Deckelungen wie „hoechstens 5 %“). Bewusst NUR hier und nicht in
+   `evalFormel`: die ist wortgleich mit `referenz/logik.js` (generatoren.gleichheit.test.ts). Jede innerste Klammer – mit
+   `min`/`max` davor ein Aufruf – wird ausgerechnet und durch einen Hilfsnamen ersetzt; die Rechnung darin macht `evalFormel`.
+   Nur ein Aufruf darf Kommas enthalten. */
+const KLAMMER = /(\b(?:min|max)\s*)?\(([^()]*)\)/;
+function rechneFolge(folge: string, ist: Record<string, number>): number {
+  const w: Record<string, number> = { ...ist };
+  let src = folge, n = 0, m: RegExpExecArray | null;
+  while ((m = KLAMMER.exec(src)) !== null) {
+    const fn = m[1]?.trim(), args = (m[2] ?? "").split(",");
+    if (!fn && args.length > 1) throw new Error("Formel: Komma ausserhalb von min/max in '" + folge + "'");
+    const v = args.map((a) => evalFormel(a, w));
+    const name = `__f${String(n++)}`;
+    w[name] = fn === "min" ? Math.min(...v) : fn === "max" ? Math.max(...v) : v[0]!;
+    src = src.slice(0, m.index) + name + src.slice(m.index + m[0].length);
+  }
+  return evalFormel(src, w);
+}
 /** Der Wert, den `folge` mit den Werten `ist` ergibt – `null` bei kaputter Formel. */
 function folgeWert(folge: string, ist: Record<string, number>): number | null {
-  try { return evalFormel(folge, ist); } catch { return null; }
+  try { return rechneFolge(folge, ist); } catch { return null; }
 }
 const nah = (a: number, b: number, tol: number): boolean => Math.abs(a - b) <= tol + 1e-9;
 
 interface Urteil { vorschlag: boolean; sicher: boolean; grund?: string; aus?: number[] }
-const namen = (folge: string): string[] => folge.match(/[A-Za-z_][A-Za-z0-9_]*/g) ?? [];
+/** Die Schritt-Namen in `folge` – ohne Funktionsnamen (`min(`, `max(`). */
+const namen = (folge: string): string[] => folge.match(/\b[A-Za-z_][A-Za-z0-9_]*\b(?!\s*\()/g) ?? [];
 /** Trifft `wert` den mit den Lerner-Werten nachgerechneten `folge`-Wert (und nicht nur den Soll-Wert)? */
 function folgefehler(s: Schritt, wert: number, ist: Record<string, number>, quelle: Map<string, Zeile>): { grund: string; aus: number[] } | null {
   const soll = s.folge === undefined ? null : folgeWert(s.folge, ist);
