@@ -8,6 +8,7 @@ import type { FrageVon } from "@/daten/typen";
 import { neuGrade } from "@/kern/neutypen/register";
 import { DIAGRAMM_STICHPROBE } from "@/testhilfe/neutypen/diagramm.stichprobe";
 import BATCH from "../../../tools/batches/neu_diagramm.json";
+import PALETTEN from "../../../tools/batches/neu_diagramm_paletten.json";
 import { Diagramm } from "./Diagramm";
 
 const FRAGEN = BATCH as unknown as Array<FrageVon<"diagramm">>;
@@ -75,5 +76,35 @@ describe("Diagramm", () => {
     render(<Stand frage={FRAGEN[1]!} gesperrt aufgegeben start={start} />);
     expect(screen.queryByRole("checkbox")).toBeNull();
     expect(screen.queryByText(/^Nicht zugeordnet/)).toBeNull();
+  });
+});
+
+describe("Diagramm: Paletten (T8b)", () => {
+  const [, UA, UK] = PALETTEN as unknown as Array<FrageVon<"diagramm">>;
+  /* Stichprobe fuer M04-871..873 (Art-Wahl, namenlose Knoten, „Multiplizität“), bevor die Leitung sie in `ids` aufnimmt. */
+  for (const frage of PALETTEN as unknown as Array<FrageVon<"diagramm">>) it(`${frage.id}: die Bedienung der Stichprobe ergibt die Musterantwort`, async () => {
+    render(<Stand frage={frage} />);
+    await DIAGRAMM_STICHPROBE.bediene(frage, userEvent.setup({ delay: null }));
+    expect(neuGrade(frage, letzte)).toBe(true);
+  }, 30000);
+  it("Aktivitaet: eine Zeile nur auf eine namenlose Art umstellen legt den Knoten an; er ist waehlbar und gezeichnet", async () => {
+    const n = userEvent.setup({ delay: null });
+    render(<Stand frage={UA!} />);
+    await n.selectOptions(screen.getByLabelText("Aktion 1: Art"), "Entscheidung");
+    expect(letzte).toEqual({ werte: { knoten: [{ id: "n1", art: "entscheidung", name: "" }], kanten: [] } });
+    expect(screen.getByLabelText<HTMLInputElement>("Entscheidung 1: Name").placeholder).toBe("Bezeichnung (frei, nicht bewertet)");
+    await n.selectOptions(screen.getByLabelText("Kontrollfluss 1: von"), "Bestellung erfassen");
+    await n.selectOptions(screen.getByLabelText("Kontrollfluss 1: nach"), "Entscheidung 1");
+    expect(screen.getAllByRole("option", { name: "Startknoten (vorgegeben)" }).length).toBeGreaterThan(0);
+    expect(screen.getByLabelText<HTMLInputElement>("Kontrollfluss 1: Name").placeholder).toBe("Bedingung");
+    expect(screen.getByRole("img", { name: "Zeichnung: 3 Kästen, 2 Verbindungen" })).toBeTruthy();
+  });
+  it("Klasse: Methoden-Liste und Multiplizitaet heissen nach der Palette", async () => {
+    const n = userEvent.setup({ delay: null });
+    render(<Stand frage={UK!} />);
+    await n.type(screen.getByLabelText("Klasse 1: Name"), "Fahrzeug");
+    await n.type(screen.getByLabelText("Klasse 1, Methode 1: Name"), "mietpreisBerechnen()");
+    expect(screen.getByLabelText("Assoziation 1: Multiplizität bei „von“")).toBeTruthy();
+    expect(letzte).toEqual({ werte: { knoten: [{ id: "n1", art: "klasse", name: "Fahrzeug", methoden: [{ name: "mietpreisBerechnen()" }] }], kanten: [] } });
   });
 });

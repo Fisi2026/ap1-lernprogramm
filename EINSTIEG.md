@@ -16,12 +16,12 @@ naechsten Griff. Verbrauch: die `[limits]`-Zeilen des Plugin-Hooks (seit 12.10. 
 
 ## 2. Stand (aus START_PROMPT.md gezogen)
 
-**APP_VERSION 2.14.35 · app-sw ap1-app-2.14.35 · Pool 1540 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
-**LIVE beim Lerner: v2.14.35 · committet auf main: v2.14.35 · PUSH DURCH**
+**APP_VERSION 2.14.36 · app-sw ap1-app-2.14.36 · Pool 1543 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
+**LIVE beim Lerner: v2.14.36 · committet auf main: v2.14.36 · PUSH DURCH**
 
 ## 3. Naechster Griff (letzter BUILD_LOG-Eintrag)
 
-**Damit offen:** Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen · Sichtprüfung v2.14.35 live, auch bei 375 px, im frischen Profil · T8b übernehmen (Runde 425): `_to_delete/helfer/t8b/t8b_v2.patch` (Paletten usecase/aktivitaet/klasse, Bündel messen, Grenze 190 KB, Schema und `frage.generiert.ts` neu, Stichprobe Art-Wahl); optional R-Batch `_to_delete/helfer/r-rechenweg/neu_rechenweg_umstellung.json` (7 Fragen) · eigener SQL-Wissenspunkt für M04-988/989 · danach G3 (auf `U1_stand.patch`, nie vorab pushen), N (Entwürfe `Desktop/Prüfungen AP1 digital/_uebergabe/R_rechenweg_<termin>.json`) · Mutationswert von `src/kern/neutypen` im nächsten Nachtlauf lesen (Schwelle 91 %) · offene Deutung T7 (Folgefehler über angekreuzte Vorgänger) mit dem Nutzer klären
+**Damit offen:** Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen · Sichtprüfung v2.14.36 live (M04-871..873, auch 375 px) · optional R-Batch `_to_delete/helfer/r-rechenweg/neu_rechenweg_umstellung.json` (7 Fragen) · danach G3 (auf `U1_stand.patch`, nie vorab pushen), N (Entwürfe `Desktop/Prüfungen AP1 digital/_uebergabe/R_rechenweg_<termin>.json`) · Mutationswert von `src/kern/neutypen` im nächsten Nachtlauf lesen (Schwelle 91 %)
 
 **Nutzer:** computer-use, scheduled-tasks, mcp-registry in der App abschalten (Maßnahme 5 Kontext-Sparen, je 0 Aufrufe) · Sitzung „Leitung Cloud: Stand nach BUILD_LOG 378“ von Hand archivieren (Nutzer; Auto-Modus lehnte archive_session ab) · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar)
 

@@ -48,6 +48,11 @@
       "inhalt": "Eine Entität (Rechteck) ist ein Ding oder Begriff wie Kunde, ein Attribut (Oval) eine Eigenschaft wie Name, eine Beziehung (Raute) die Verbindung zwischen Entitäten wie „Kunde kauft Produkt“; die Mengenangabe der Beziehung ist die Kardinalität. Der Primärschlüssel identifiziert jeden Datensatz eindeutig und darf nicht leer sein; ein Fremdschlüssel verweist auf den Primärschlüssel einer anderen Tabelle."
     },
     {
+      "id": "M04-sql-abfragen",
+      "titel": "SQL-Abfragen: SELECT, WHERE, ORDER BY, GROUP BY",
+      "inhalt": "Eine SQL-Abfrage besteht aus Klauseln: SELECT nennt die Spalten, FROM die Tabelle, WHERE wählt die Zeilen aus (filtert vor dem Gruppieren), ORDER BY sortiert das Ergebnis (ASC aufsteigend ist die Vorgabe, DESC absteigend) und GROUP BY bildet je Wert einer Spalte eine Gruppe, die eine Aggregatfunktion wie COUNT(*) zusammenfasst; Zeichenketten stehen in einfachen Anführungszeichen, die Anweisung endet mit einem Semikolon."
+    },
+    {
       "id": "M04-gui-ergonomie",
       "titel": "Dialoggestaltung nach ISO 9241-110",
       "inhalt": "Sieben Grundsätze machen eine Oberfläche gebrauchstauglich: Aufgabenangemessenheit, Selbstbeschreibungsfähigkeit, Erwartungskonformität, Steuerbarkeit, Fehlertoleranz, Individualisierbarkeit, Lernförderlichkeit; eine Meldung ohne Ursache und Lösungsweg verletzt die Selbstbeschreibungsfähigkeit, in erster Linie die Selbstbeschreibungsfähigkeit."

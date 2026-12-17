@@ -901,10 +901,10 @@
   },
   {
    "id": "A141",
-   "titel": "Sichtprüfung v2.14.35 live, auch bei 375 px, im frischen Profil · T8b übernehmen (Runde 425): `_to_delete/helfer/t8b/t8b_v2.patch` (Paletten usecase/aktivitaet/klasse, Bündel messen, Grenze 190 KB, Schema und `frage.generiert.ts` neu, Stichprobe Art-Wahl); optional R-Batch `_to_delete/helfer/r-rechenweg/neu_rechenweg_umstellung.json` (7 Fragen) · eigener SQL-Wissenspunkt für M04-988/989 · danach G3 (auf `U1_stand.patch`, nie vorab pushen), N (Entwürfe `Desktop/Prüfungen AP1 digital/_uebergabe/R_rechenweg_<termin>.json`)",
+   "titel": "Sichtprüfung v2.14.36 live (M04-871..873, auch 375 px) · optional R-Batch `_to_delete/helfer/r-rechenweg/neu_rechenweg_umstellung.json` (7 Fragen) · danach G3 (auf `U1_stand.patch`, nie vorab pushen), N (Entwürfe `Desktop/Prüfungen AP1 digital/_uebergabe/R_rechenweg_<termin>.json`)",
    "status": "offen",
    "wer": "chat",
-   "beleg": "BUILD_LOG 424"
+   "beleg": "BUILD_LOG 425"
   },
   {
    "id": "A142",
@@ -930,9 +930,9 @@
   {
    "id": "A145",
    "titel": "offene Deutung T7 (Folgefehler über angekreuzte Vorgänger) mit dem Nutzer klären",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 424"
+   "beleg": "BUILD_LOG 425 (Nutzer 17.12.: „So lassen“)"
   }
  ]
 }
