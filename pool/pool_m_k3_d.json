@@ -19,6 +19,85 @@
     "schwierigkeit": 3,
     "frage": "Hollmann Gerätebau GmbH: Ein Mitarbeiter der Fertigung meldet dem Helpdesk: „Mein Messrechner stürzt seit gestern mehrmals täglich mit einem Bluescreen ab.“\n(5 Punkte, je Schritt 1 Punkt)\nBeschreiben Sie ein systematisches Vorgehen zur Fehlersuche – von der Aufnahme der Meldung bis zum Abschluss des Tickets.",
     "musterloesung": "Erwartete Aussagen (je Schritt 1 Punkt):\n• Aufnehmen: Ticket anlegen, Fehlerbild, Zeitpunkt, Stop-Code und letzte Änderungen erfassen (Update, neuer Treiber, Umbau) – denn „seit gestern“ deutet auf eine Änderung hin.\n• Eingrenzen: Ereignisanzeige und Speicherabbild (Dump) auswerten, Fehler reproduzieren – Hardware oder Software? Tritt er bei einem bestimmten Programm oder unter Last auf?\n• Ursache prüfen: Hypothesen nacheinander testen, z. B. Treiber zurücksetzen (Rollback), Arbeitsspeicher mit Memtest86 prüfen, SMART-Werte der SSD und Temperaturen auslesen; notfalls Teile gegen funktionierende tauschen.\n• Beheben und testen: Ursache beseitigen (Treiber, RAM-Riegel, Kühlung) und die Funktion gemeinsam mit dem Nutzer prüfen.\n• Dokumentieren: Ursache und Lösung im Ticket und in der Wissensdatenbank festhalten, Ticket schließen; bei Wiederholung an mehreren PCs ein Problem eröffnen.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Aufnehmen: Ticket anlegen, Fehlerbild und Änderungen erfassen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Ticket anlegen",
+              "aufnehmen",
+              "erfassen",
+              "Stop-Code",
+              "Fehlerbild",
+              "letzte Änderungen"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Eingrenzen: Ereignisanzeige, Dump, Fehler reproduzieren",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "eingrenzen",
+              "reproduzieren",
+              "Ereignisanzeige",
+              "Dump",
+              "Speicherabbild",
+              "Hypothese"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Ursache prüfen: Treiber, RAM, Datenträger",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Memtest",
+              "Treiber",
+              "Rollback",
+              "SMART",
+              "Arbeitsspeicher",
+              "RAM"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Beheben und mit dem Nutzer testen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "beheben",
+              "Test",
+              "Funktionsprüfung",
+              "getestet",
+              "Lösung umsetzen",
+              "beseitigen"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Dokumentieren und Ticket schließen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "dokumentieren",
+              "Dokumentation",
+              "Wissensdatenbank",
+              "Ticket schließen",
+              "schließen",
+              "festhalten"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Aufnehmen – eingrenzen – Ursache gezielt prüfen – beheben und testen – dokumentieren. Bei „seit gestern“ zuerst nach der letzten Änderung fragen.",
     "erklaerungLang": "Systematisch heißt: eine Hypothese nach der anderen, und jeder Schritt im Ticket.\n• Aufnehmen und eingrenzen verhindert, dass auf Verdacht neu installiert wird.\n• Prüfen mit Werkzeugen (Ereignisanzeige, Memtest86, SMART) oder per Tausch gegen ein funktionierendes Teil.\n• Testen mit dem Nutzer und Dokumentation schließen den Fall ab.\nMerke: Aufnehmen – eingrenzen – testen – beheben – dokumentieren.",
     "schluesselbegriffe": {
@@ -78,6 +157,115 @@
     "schwierigkeit": 2,
     "frage": "Hollmann Gerätebau GmbH: Beim Einschalten von Arbeitsplatz-PCs treten unterschiedliche Fehler auf.\n(6 Punkte, je Fehlerbild und je Prüfmaßnahme 1 Punkt)\nNennen Sie drei typische Fehlerbilder beim Start eines PCs und je eine passende Prüfmaßnahme.",
     "musterloesung": "Erwartete Aussagen (drei Paare):\n• Keine Reaktion (keine LED, kein Lüfter) → Stromversorgung prüfen: Kabel, Steckdose, Schalter, Netzteil testen oder tauschen.\n• Pieptöne und kein Bild, der POST (Power-On Self-Test) bricht ab → Piepcode im Mainboard-Handbuch nachschlagen; meist Arbeitsspeicher oder Grafik: RAM neu stecken, Riegel einzeln testen.\n• Meldung „No bootable device“ → Bootreihenfolge im UEFI prüfen, SMART-Werte des Datenträgers auslesen, Kabel/Steckplatz prüfen.\n• Bluescreen beim Start nach einem Treiber-Update → im abgesicherten Modus starten, Treiber zurücksetzen (Rollback), Stop-Code auswerten.\n• PC schaltet nach kurzer Zeit wieder ab → Überhitzung oder Netzteil: Temperaturen auslesen, Kühler und Lüfter reinigen, Netzteil prüfen.",
+    "punkteliste": {
+      "nennungen": 3,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Keine Reaktion, Stromversorgung prüfen",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "keine Reaktion",
+              "kein Lüfter",
+              "keine LED",
+              "geht nicht an",
+              "startet nicht",
+              "tot"
+            ],
+            [
+              "Netzteil",
+              "Stromversorgung",
+              "Kabel",
+              "Steckdose"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Pieptöne ohne Bild, Piepcode bzw. RAM prüfen",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Piepton",
+              "Pieptöne",
+              "Piepcode",
+              "POST",
+              "kein Bild"
+            ],
+            [
+              "RAM",
+              "Arbeitsspeicher",
+              "Handbuch",
+              "neu stecken",
+              "Riegel"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "No bootable device, Bootreihenfolge bzw. Datenträger prüfen",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "No bootable device",
+              "Bootmedium",
+              "kein Bootgerät",
+              "bootet nicht",
+              "Betriebssystem nicht gefunden"
+            ],
+            [
+              "Bootreihenfolge",
+              "UEFI",
+              "BIOS",
+              "SMART",
+              "Kabel",
+              "Datenträger"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Bluescreen beim Start, abgesicherter Modus bzw. Treiber zurücksetzen",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Bluescreen",
+              "BSOD",
+              "Absturz"
+            ],
+            [
+              "abgesicherter Modus",
+              "abgesicherten Modus",
+              "Treiber",
+              "Rollback",
+              "Stop-Code"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "PC schaltet ab, Temperatur bzw. Kühlung prüfen",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "schaltet ab",
+              "Überhitzung",
+              "heiß",
+              "schaltet sich aus",
+              "Abschaltung"
+            ],
+            [
+              "Temperatur",
+              "Lüfter",
+              "Kühler",
+              "reinigen",
+              "Netzteil"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Jedes Startfehlerbild zeigt auf eine Baugruppe: keine Reaktion → Strom, Pieptöne → POST/RAM/Grafik, kein Bootgerät → Datenträger/Bootreihenfolge, Abschalten → Hitze/Netzteil.",
     "erklaerungLang": "Der Startablauf verrät, wo der Fehler sitzt.\n• Bevor der POST läuft: Strom und Netzteil.\n• Im POST: Pieptöne nach Mainboard-Handbuch, meist RAM oder Grafik.\n• Nach dem POST: Bootreihenfolge, Datenträger (SMART), Treiber (Bluescreen).\nMerke: Fehlerbild → Baugruppe → gezielte Prüfung, nicht raten.",
     "schluesselbegriffe": {
@@ -664,6 +852,72 @@
     "schwierigkeit": 3,
     "frage": "Aufgabe 4 – Hardwareplanung und Leistungsbewertung (12 Punkte)\nEin Unternehmen möchte einen neuen Arbeitsplatz für einen Mitarbeiter der CAD- und 3D-Konstruktionsabteilung beschaffen. Das Budget beträgt 1.600 Euro.\nMindestanforderungen:\n• Verarbeitung großer CAD-Modelle\n• gleichzeitiger Betrieb mehrerer Anwendungen\n• flüssige 3D-Darstellung\n• schnelle Ladezeiten\n• Nutzung von zwei hochauflösenden Monitoren\n\nKomponente: System A | System B\nCPU: 6 Kerne / 12 Threads | 12 Kerne / 24 Threads\nRAM: 16 GB DDR4 | 32 GB DDR5\nSSD: 1 TB SATA | 1 TB NVMe\nGPU: 4 GB VRAM | 12 GB VRAM\nNetzteil: 400 Watt | 750 Watt\nPreis: 950 Euro | 1.850 Euro\n\n4.1 (4 Punkte: Bewertung A, Bewertung B, Entscheidung und Begründung je 1 Punkt)\nBewerten Sie beide Systeme anhand der Anforderungen und des Budgets. Treffen Sie eine begründete Kaufentscheidung.",
     "musterloesung": "Erwartete Aussagen (je 1 Punkt):\n• Bewertung System A: liegt mit 950 Euro im Budget, erfüllt die Mindestanforderungen aber nicht – 16 GB RAM reichen für große CAD-Modelle und mehrere Anwendungen gleichzeitig kaum (Auslagerung), 4 GB VRAM sind für flüssige 3D-Darstellung auf zwei hochauflösenden Monitoren zu knapp, die SATA-SSD bremst die Ladezeiten.\n• Bewertung System B: erfüllt alle Anforderungen – 12 Kerne / 24 Threads für parallele Anwendungen, 32 GB DDR5 für große Modelle, NVMe-SSD für kurze Ladezeiten, 12 GB VRAM für 3D und zwei Monitore, 750-Watt-Netzteil mit Reserve –, überschreitet das Budget aber um 250 Euro (1.850 statt 1.600 Euro).\n• Entscheidung: System B, die Mehrkosten von 250 Euro bei der Geschäftsführung begründet freigeben lassen (Budgeterhöhung).\n• Begründung: Mindestanforderungen sind Muss-Kriterien. System A wäre eine Fehlinvestition (Engpässe bei RAM, VRAM und Datenträger, baldige Aufrüstung oder Ersatz); 250 Euro (rund 16 %) sind gering gegenüber dem Produktivitätsverlust eines langsamen CAD-Arbeitsplatzes.\nEbenfalls vertretbar, wenn begründet: kein System unverändert kaufen, sondern ein angepasstes Angebot im Budget (z. B. 32 GB RAM, NVMe, Grafikkarte mit mehr VRAM). Gewertet wird die Begründung mit Anforderungen UND Budget.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "System A erfüllt die Anforderungen nicht (RAM, VRAM, SATA-SSD)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "16 GB",
+              "4 GB",
+              "VRAM",
+              "SATA",
+              "zu knapp",
+              "erfüllt nicht",
+              "Engpass"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "System B erfüllt die Anforderungen, überschreitet aber das Budget",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "1.850",
+              "250 Euro",
+              "250 €",
+              "Budget überschritten",
+              "über dem Budget",
+              "überschreitet",
+              "Mehrkosten",
+              "32 GB",
+              "NVMe"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Entscheidung: System B, Mehrkosten freigeben lassen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "System B",
+              "Budgeterhöhung",
+              "freigeben",
+              "Freigabe",
+              "Entscheidung für B"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Begründung mit Anforderungen und Budget",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Mindestanforderungen",
+              "Anforderungen",
+              "Fehlinvestition",
+              "Produktivität",
+              "Muss-Kriterien"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "System A ist günstig, erfüllt aber die CAD-Anforderungen nicht (RAM, VRAM, SATA); System B erfüllt sie, liegt aber 250 Euro über dem Budget – begründete Entscheidung: B mit Budgetfreigabe.",
     "erklaerungLang": "Bewertet wird in zwei Schritten: erst die Mindestanforderungen, dann das Budget.\n• System A: im Budget, aber 16 GB RAM, 4 GB VRAM und SATA-SSD sind für große CAD-Modelle und zwei hochauflösende Monitore zu schwach.\n• System B: erfüllt jede Anforderung, kostet aber 250 Euro mehr als vorgesehen.\n• Eine Entscheidung zählt nur mit Begründung – B mit Budgetfreigabe oder ein angepasstes Angebot im Budget.\nMerke: Erst Anforderungen, dann Budget – ein billiges System, das die Anforderungen verfehlt, ist eine Fehlinvestition.",
     "schluesselbegriffe": {
@@ -721,6 +975,69 @@
     "schwierigkeit": 2,
     "frage": "Aufgabe 4 (Fortsetzung) – CAD-Arbeitsplatz, Budget 1.600 Euro: System A hat eine 1-TB-SATA-SSD, System B eine 1-TB-NVMe-SSD.\n\n4.2 (2 Punkte: Schnittstelle 1 Punkt, Leistungsfähigkeit 1 Punkt)\nErklären Sie den Unterschied zwischen einer SATA-SSD und einer NVMe-SSD hinsichtlich Schnittstelle und Leistungsfähigkeit.\nZusatz: Erläutern Sie auch das Protokoll und nennen Sie mehrere Anwendungsfälle.",
     "musterloesung": "Erwartete Aussagen:\n• Schnittstelle: Die SATA-SSD hängt am SATA-III-Anschluss (6 Gbit/s), der für Festplatten gebaut wurde. Die NVMe-SSD hängt direkt an PCI Express (PCIe, meist 4 Lanes, oft M.2).\n• Leistung: SATA schafft höchstens ca. 550–600 MB/s. NVMe schafft ca. 3.500 MB/s (PCIe 3.0) bis 7.000 MB/s (PCIe 4.0), dazu mehr IOPS und weniger Latenz.\n• Protokoll: SATA nutzt AHCI (Advanced Host Controller Interface): 1 Warteschlange mit 32 Befehlen. NVMe ist für Flash gebaut: sehr viele Warteschlangen gleichzeitig.\n• Anwendungsfälle: NVMe für CAD, Videoschnitt, Datenbank- und Virtualisierungsserver. SATA für Büro-PCs, ältere Rechner ohne M.2-Steckplatz und günstigen Datenspeicher.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Schnittstelle: SATA III gegenüber PCIe bzw. M.2",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "PCIe",
+              "PCI Express",
+              "M.2",
+              "SATA III",
+              "SATA-III"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Leistung: NVMe deutlich schneller (MB/s, Latenz, IOPS)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "MB/s",
+              "Gbit/s",
+              "schneller",
+              "Latenz",
+              "IOPS",
+              "Geschwindigkeit",
+              "Durchsatz"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Protokoll: AHCI gegenüber NVMe-Warteschlangen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "AHCI",
+              "Warteschlange",
+              "Warteschlangen",
+              "Protokoll"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Anwendungsfälle",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "CAD",
+              "Videoschnitt",
+              "Datenbank",
+              "Virtualisierung",
+              "Büro",
+              "Anwendungsfall",
+              "Server"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "SATA-SSD: SATA III mit AHCI, höchstens ca. 600 MB/s. NVMe-SSD: PCIe mit NVMe, mehrere tausend MB/s.",
     "erklaerungLang": "Der Unterschied liegt im Anschluss, nicht im Speicher.\n• SATA III + AHCI: für Festplatten gebaut, ca. 600 MB/s.\n• PCIe + NVMe: für Flash gebaut, mehrere tausend MB/s, mehr IOPS, weniger Latenz.\n• M.2 ist nur die Bauform: M.2-SSDs gibt es mit SATA und mit NVMe.\nMerke: SATA = Festplatten-Anschluss, NVMe = schnelles PCIe.",
     "schluesselbegriffe": {
@@ -766,6 +1083,76 @@
     "schwierigkeit": 3,
     "frage": "Aufgabe 4 (Fortsetzung) – CAD-Arbeitsplatz in der Konstruktionsabteilung.\n\n4.3 (4 Punkte, je Ursache und je Maßnahme 1 Punkt)\nNennen Sie zwei mögliche Ursachen und je eine passende Maßnahme für folgendes Problem: Ein Rechner mit leistungsstarker CPU wird sehr langsam, sobald mehrere CAD-Projekte gleichzeitig geöffnet sind.",
     "musterloesung": "Erwartete Aussagen (zwei Paare genügen):\n• Ursache 1: Der Arbeitsspeicher (RAM) ist voll. Jedes offene CAD-Projekt belegt viel RAM; reicht er nicht, lagert das Betriebssystem auf die SSD aus (Auslagerungsdatei, Swapping) – um ein Vielfaches langsamer als RAM.\n• Maßnahme 1: RAM aufrüsten (z. B. von 16 auf 32 oder 64 GB, freie Steckplätze und Dual-Channel beachten); kurzfristig nicht benötigte Projekte schließen.\n• Ursache 2: Der Grafikspeicher (VRAM) reicht nicht. Mehrere große 3D-Modelle auf zwei hochauflösenden Monitoren füllen ihn, die Grafikkarte muss Daten aus dem RAM nachladen, die Darstellung ruckelt.\n• Maßnahme 2: Grafikkarte mit mehr VRAM einsetzen (z. B. 12 GB, für die CAD-Software zertifiziert); dabei die Leistung des Netzteils prüfen.\nEbenfalls richtig: langsamer Massenspeicher (SATA-SSD oder HDD) beim Laden und Auslagern → NVMe-SSD; Überhitzung, CPU und Grafikkarte drosseln den Takt (Thermal Throttling) → Kühlung reinigen, Wärmeleitpaste erneuern.\nHinweis: Den Engpass vorher im Task-Manager messen (Auslastung von Arbeitsspeicher, Datenträger, GPU-Speicher).",
+    "punkteliste": {
+      "nennungen": 2,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Ursache RAM voll, Maßnahme RAM aufrüsten",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "RAM",
+              "Arbeitsspeicher",
+              "Speicher",
+              "Auslagerung",
+              "Swapping"
+            ],
+            [
+              "aufrüsten",
+              "erweitern",
+              "mehr RAM",
+              "mehr Arbeitsspeicher",
+              "Aufrüstung"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Ursache VRAM zu klein, Maßnahme Grafikkarte mit mehr VRAM",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "VRAM",
+              "Grafikspeicher",
+              "Grafikkarte",
+              "GPU"
+            ],
+            [
+              "mehr VRAM",
+              "Grafikkarte mit mehr",
+              "aufrüsten",
+              "größere Grafikkarte",
+              "ersetzen",
+              "tauschen"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Ursache langsamer Massenspeicher, Maßnahme schnellere SSD",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Massenspeicher",
+              "Festplatte",
+              "HDD",
+              "SATA",
+              "Datenträger",
+              "SSD"
+            ],
+            [
+              "NVMe",
+              "schnellere SSD",
+              "SSD",
+              "ersetzen",
+              "tauschen",
+              "aufrüsten"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Eine starke CPU nützt nichts, wenn RAM (Auslagerung), VRAM oder der Datenträger der Engpass sind – passende Maßnahme ist die Aufrüstung genau dieser Komponente.",
     "erklaerungLang": "Gefragt ist der Engpass hinter der starken CPU.\n• RAM voll → Auslagerung auf die SSD → RAM aufrüsten.\n• VRAM voll → Grafikkarte lädt nach, Darstellung ruckelt → Grafikkarte mit mehr VRAM.\n• Weitere Ursachen: langsamer Datenträger (→ NVMe-SSD) oder Überhitzung (→ Kühlung reinigen).\nMerke: Erst den Engpass messen, dann gezielt die Komponente aufrüsten, die an ihrer Grenze läuft.",
     "schluesselbegriffe": {
@@ -817,6 +1204,45 @@
     "schwierigkeit": 2,
     "frage": "Aufgabe 4 (Fortsetzung) – CAD-Arbeitsplatz: System A hat ein 400-Watt-Netzteil, System B ein 750-Watt-Netzteil.\n\n4.4 (2 Punkte, je Problem 1 Punkt)\nErläutern Sie, warum ein zu schwach dimensioniertes Netzteil zu Problemen führen kann. Nennen Sie zwei Probleme.",
     "musterloesung": "Erwartete Aussagen:\n• Warum: Das Netzteil muss die Leistung aller Komponenten auch in Lastspitzen liefern (CPU und Grafikkarte unter Volllast). Liegt der Bedarf darüber, bricht die Spannung ein oder der Überlastschutz des Netzteils schaltet ab.\n• Problem 1: Instabilität – Abstürze, Bluescreens, spontane Neustarts oder Abschalten unter Last (z. B. beim Rendern); ungespeicherte Arbeit geht verloren.\n• Problem 2: Komponenten laufen nicht mit voller Leistung oder lassen sich nicht nachrüsten – eine stärkere Grafikkarte braucht mehr Leistung und eigene PCIe-Stromanschlüsse.\nEbenfalls richtig: Dauerbetrieb an der Leistungsgrenze → Netzteil wird heiß, Lüfter laut, Wirkungsgrad sinkt, Lebensdauer verkürzt sich bis zum Ausfall; Spannungsschwankungen können Bauteile oder Daten (z. B. SSD beim Schreiben) schädigen.\nHinweis: Netzteil = Summe der Komponenten + 20–30 % Reserve; 80 PLUS beschreibt den Wirkungsgrad, nicht die Leistung.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Problem: Instabilität (Abstürze, Neustarts, Abschalten unter Last)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Absturz",
+              "Abstürze",
+              "Neustart",
+              "Neustarts",
+              "abschalten",
+              "schaltet ab",
+              "instabil",
+              "Instabilität",
+              "Bluescreen"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Problem: Überhitzung, Verschleiß, Datenverlust oder keine Nachrüstung möglich",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "nachrüsten",
+              "Nachrüstung",
+              "stärkere Grafikkarte",
+              "Lebensdauer",
+              "heiß",
+              "Datenverlust",
+              "gedrosselt",
+              "Lüfter"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Reicht die Nennleistung in Lastspitzen nicht, bricht die Spannung ein oder der Überlastschutz schaltet ab: Abstürze und Neustarts unter Last, keine Aufrüstung möglich, schnellere Alterung.",
     "erklaerungLang": "Das Netzteil ist Teil der Leistungsplanung, nicht Nebensache.\n• Lastspitzen von CPU und Grafikkarte bestimmen den Bedarf, nicht der Leerlauf.\n• Zu wenig Leistung zeigt sich als Absturz oder Abschalten genau dann, wenn gerechnet wird.\n• Dauerbetrieb an der Grenze macht das Netzteil heiß und verkürzt seine Lebensdauer.\nMerke: Summe der Komponenten plus 20–30 % Reserve – sonst kippt das System unter Last.",
     "schluesselbegriffe": {

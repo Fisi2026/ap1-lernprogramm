@@ -19,6 +19,7 @@ main
     heading "Rechen-Generator" [Ebene 1]
   group "Aufgabenarten"
     button "Übertragungszeit"
+    button "Subnetting"
     button "Zahlensysteme"
     button "Datenmengen (GiB/GB, Bit/Byte)"
     button "DHCP-Bereich /24"

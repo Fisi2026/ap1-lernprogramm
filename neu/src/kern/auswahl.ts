@@ -174,6 +174,39 @@ export function typVon(f: Frage): string {
   return f.typ === "bild" ? (f.unterTyp || "mc") : f.typ;
 }
 
+/** Runde 426 (Typanalyse R2-2): die Antwortformen, die die echte AP1 prueft – Text mit Punkteliste, Tabelle,
+    Rechenweg, Rechentabelle, Diagramm, Netzplan, Lueckentext, Schreibtischtest, Gantt, Code. Reine Auswahlformen
+    (mc, mehrfach, dropdown …) kommen dort nicht vor; sie stellen aber zwei Drittel des Pools. */
+const PRUEFFORMEN: ReadonlySet<string> = new Set([
+  "felder", "rechenweg", "kalkulation", "diagramm", "netzplan", "lueckentext", "trace", "gantt", "code",
+]);
+/** Weg B (Runde 426): Anteil der Regelfall-Zuege, die mit dem Schalter „Prüfungsform“ nur aus Pruefformen ziehen.
+    0.5 = jeder zweite Zug (gemessen: 1 = nur Pruefformen wiederholt auf Stufe 1 fast jede Frage). Ohne eigenen Zufall wie `stufeTiefer`, aber mit √2 statt φ – sonst fielen beide auf
+    dieselben Zuege. */
+export const PRUEFFORM_ANTEIL = 0.5;
+export function nurPruefform(stand: Pick<Lernstand, "pruefungsform">, zaehler: number): boolean {
+  if (!stand.pruefungsform) return false;
+  return (zaehler * 0.41421356237309515) % 1 < PRUEFFORM_ANTEIL;
+}
+export function istPruefform(f: Frage): boolean {
+  if (f.typ === "freitext" || f.typ === "erklaeren") return !!f.punkteliste;
+  return PRUEFFORMEN.has(typVon(f));
+}
+
+/** Runde 426 Weg B: auf einem Pruefform-Zug die Pruefformen unter den Kandidaten – NACH dem Stufenfilter (pruefer F2:
+    sonst holte der Rueckfall von `aufStufeFiltern` Stufen ueber der eigenen). `null` = kein Pruefform-Zug oder keine
+    Pruefform da; dann zieht der Zug wie ohne Schalter. Die Teilmenge ist ein eigenes Teil-Deck (`ziehen.ts`). */
+export function pruefformTeil(
+  stand: Lernstand, ids: readonly string[], nachId: (id: string) => Frage | undefined,
+): string[] | null {
+  if (!nurPruefform(stand, stand.uebenZaehler + 1)) return null;
+  const p = ids.filter((id) => {
+    const f = nachId(id);
+    return !!f && istPruefform(f);
+  });
+  return p.length ? p : null;
+}
+
 /** Kandidaten ohne direkte Typ-Wiederholung — wenn das ueberhaupt geht. */
 export function kandidatenMitTypWechsel(
   stand: Lernstand,

@@ -32,7 +32,7 @@ import { CONFIG } from "./tabellen/konfig.ts";
 import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
 import type { Frage } from "@/daten/typen";
-import { kandidatenMitTypWechsel, typVon } from "./auswahl";
+import { kandidatenMitTypWechsel, pruefformTeil, typVon } from "./auswahl";
 import { deckPick, gewichteFrage } from "./lernen.ts";
 import { pick } from "./zufall.ts";
 import { istGekonnt } from "./gekonnt.ts";
@@ -304,7 +304,15 @@ export function ziehe(k: Ziehkontext, passt: (f: Frage) => boolean): Zug {
   }
 
   /* 3. der Regelfall */
-  const ids = kandidatenMitTypWechsel(k.stand, k.alle, k.nachId);
+  return regelZug(k, rng);
+}
+
+/** Der Regelfall: `deckPick` ueber die Kandidaten mit Typ-Wechsel, gewichtet. */
+function regelZug(k: Ziehkontext, rng: () => number): Zug {
+  const basis = kandidatenMitTypWechsel(k.stand, k.alle, k.nachId);
+  /* Runde 426 Weg B: Pruefform-Zug zieht aus dem Teil-Deck der Pruefformen. */
+  const teil = pruefformTeil(k.stand, basis, k.nachId);
+  const ids = teil ?? basis;
   const ctx = gewichtsKontext(k.stand, k.letzteThemen);
   const r = deckPick(
     ids, k.stand.seen, k.stand.lastShown, null, rng,
@@ -313,7 +321,16 @@ export function ziehe(k: Ziehkontext, passt: (f: Frage) => boolean): Zug {
       return f ? gewichteFrage(f, ctx) : 1;
     },
   );
-  return { id: r.id ?? null, herkunft: "deck", deckNeu: r.deckReset, seen: r.seen };
+  /* pruefer F1: ist das Teil-Deck erschoepft, wird NUR es neu gemischt – das ganze `seen` zu leeren hiesse, die
+     uebrigen Fragen schlossen nie eine Runde ab. */
+  const seen = teil && r.deckReset ? ohneIds(k.stand.seen, teil) : r.seen;
+  return { id: r.id ?? null, herkunft: "deck", deckNeu: r.deckReset && !teil, seen };
+}
+
+function ohneIds(seen: Record<string, unknown>, ids: readonly string[]): Record<string, unknown> {
+  const out = { ...seen };
+  for (const id of ids) delete out[id];
+  return out;
 }
 
 /** Schreibt fort, was nach einer gezogenen Frage im Stand vermerkt wird —

@@ -36,15 +36,15 @@
   },
   {
     "id": "M04-002",
-    "pruefungsteil": "AP2",
+    "pruefungsteil": "AP1",
     "wichtigkeit": {
-      "ap1": 0,
+      "ap1": 2,
       "ap2": 3,
-      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+      "grund": "IHK AP1 He21–He25: 6 P. in 2 Terminen (Typanalyse 426); vorher ZPA 2024: T2 Z. 1360–1440 Subnetting"
     },
     "modul": "M04",
     "thema": "Subnetting",
-    "gebiet": "B2",
+    "gebiet": "A3",
     "typ": "dropdown",
     "schwierigkeit": 3,
     "frage": "Das Netz 192.168.20.0/24 wird in 4 gleich große Subnetze aufgeteilt. Das neue Präfix ist ___, und die Anzahl nutzbarer Hosts pro Subnetz ist ___.",
@@ -78,15 +78,15 @@
   },
   {
     "id": "M04-003",
-    "pruefungsteil": "AP2",
+    "pruefungsteil": "AP1",
     "wichtigkeit": {
-      "ap1": 0,
+      "ap1": 2,
       "ap2": 3,
-      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+      "grund": "IHK AP1 He21–He25: 6 P. in 2 Terminen (Typanalyse 426); vorher ZPA 2024: T2 Z. 1360–1440 Subnetting"
     },
     "modul": "M04",
     "thema": "Subnetting",
-    "gebiet": "B2",
+    "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 4,
     "frage": "Sie haben das Netz 192.168.20.0/24 in vier /26-Subnetze aufgeteilt. Zu welchem Subnetz gehört der Host 192.168.20.135?",
@@ -177,6 +177,76 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: DHCP-Lease",
     "musterloesung": "Eine DHCP-Lease ist die Gültigkeitsdauer einer vom DHCP-Server zugewiesenen IP-Adresse (z. B. 24 Stunden). Nach Ablauf der Lease muss der Client diese erneuern (DHCP-Renewal), sonst verliert er die IP und erhält automatisch eine Link-Local-Adresse (169.254.x.x). Die Lease verhindert, dass verwaiste Adressen im Netz bleiben.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Die Lease ist die zeitlich begrenzte Gültigkeit einer vom DHCP-Server zugewiesenen IP-Adresse",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Gültigkeit",
+              "Gültigkeitsdauer",
+              "Laufzeit",
+              "zeitlich begrenzt",
+              "befristet",
+              "Dauer",
+              "Zeitraum",
+              "Mietzeit",
+              "Leihdauer",
+              "Lease-Time",
+              "Leasetime"
+            ],
+            [
+              "IP-Adresse",
+              "IP-Adressen",
+              "Adresse",
+              "IP"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Vor Ablauf muss der Client die Lease erneuern (Renewal)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "erneuern",
+              "Erneuerung",
+              "Renewal",
+              "verlängern"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Ohne Erneuerung verliert der Client die IP und erhält eine Link-Local-Adresse (169.254.x.x)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "169.254",
+              "Link-Local",
+              "APIPA",
+              "verliert"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Die Lease verhindert verwaiste Adressen im Netz",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "verwaiste",
+              "verwaist",
+              "wieder frei",
+              "freigegeben",
+              "nicht verschwendet"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Lease = Mietzeit einer IP-Adresse. Nach Ablauf muss erneuert werden.",
     "erklaerungLang": "Der DHCP-Server vergibt eine IP nicht dauerhaft, sondern zeitlich begrenzt (Lease bzw. Lease-Time), um Adressen nicht zu verschwenden.\n• Die Lease gilt z. B. 24 Stunden.\n• Der Client versucht die Erneuerung (Renewal) nach der Hälfte der Lease-Dauer (T1), spätestens bei 87,5 Prozent (T2).\n• Läuft die Lease ab, ohne erneuert zu werden, gibt sich der Client automatisch eine Link-Local-Adresse im Bereich 169.254.x.x.\nMerke: Die Lease-Time begrenzt die Gültigkeit einer DHCP-Adresse; abgemeldete Clients geben ihre IP dadurch von selbst frei.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP-DORA-Ablauf und Lease-Management",
@@ -357,6 +427,70 @@
     "schwierigkeit": 2,
     "frage": "Erkläre den Begriff: Copyleft (GPL)",
     "musterloesung": "Copyleft ist ein Prinzip der GPL-Lizenz: Wenn Sie eine GPL-Software verwenden oder verändern und das Produkt weitergeben, müssen Sie die Änderungen und den Quellcode ebenfalls öffentlich machen — unter GPL. Dies sichert die Freiheit des Codes für alle Nutzer. Beispiel: Linux ist GPL; wer den Kernel verändert und als Produkt verkauft, muss diese Änderungen offenlegen.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Copyleft ist ein Prinzip der GPL-Lizenz",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "GPL",
+              "GPL-Lizenz",
+              "General Public License"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Die Pflicht greift, wenn die Software verändert und weitergegeben bzw. als Produkt verkauft wird",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "weitergeben",
+              "Weitergabe",
+              "weitergibt",
+              "verkauft",
+              "Produkt"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Änderungen und Quellcode müssen offengelegt werden",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Quellcode",
+              "Änderungen",
+              "Code",
+              "Source",
+              "Sourcecode"
+            ],
+            [
+              "offenlegen",
+              "offengelegt",
+              "veröffentlichen",
+              "öffentlich",
+              "offenlegt"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Das Ergebnis bleibt unter der GPL und sichert die Freiheit des Codes für alle Nutzer",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Freiheit",
+              "unter GPL",
+              "GPL beibehalten",
+              "weiterentwickeln"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Copyleft = wer GPL-Software geändert weitergibt, muss den Quellcode offenlegen.",
     "erklaerungLang": "Copyleft ist das Gegenteil von Copyright: Statt Rechte zu beschränken, verpflichtet es dazu, Freiheit zu bewahren.\n• Wenn Sie GPL-Software (z. B. Linux, GIMP) verwenden oder modifizieren und als Produkt verkaufen, müssen Sie den Quellcode veröffentlichen (GPL = GNU General Public License).\n• Sie müssen die GPL beibehalten.\n• Und Sie müssen die Änderungen dokumentieren.\n• Das sichert die Gemeinschaft – alle können weiterentwickeln. Unternehmen müssen das beachten, sonst drohen rechtliche Konsequenzen.\nMerke: Proprietäre Software (Windows, SAP) hat keine Copyleft-Pflicht.",
     "verweis": "Modul 04, Abschnitt 4.4: GPL und Copyleft-Lizenzen",
@@ -597,6 +731,55 @@
     "schwierigkeit": 4,
     "frage": "Ein Mitarbeiter der Tegtmeier Schreinerei GmbH meldet: \"Ich habe kein Internet. Mein Computer ist ins LAN-Kabel angeschlossen, aber die Webseite lädt nicht. Ich kann auch nicht drucken.\" Nennen Sie die ERSTEN 3 PRÜFSCHRITTE in sinnvoller Reihenfolge, um die Ursache zu diagnostizieren.",
     "musterloesung": "PRÜFSCHRITTE IN REIHENFOLGE:\n\n1. PHYSIKALISCHE VERBINDUNG PRÜFEN\n   - Ist das LAN-Kabel am Computer und am Switch/Router sicher eingesteckt?\n   - Leuchtet die LED am Netzwerkport (grün/orange = Verbindung OK)?\n   - Falls WLAN genutzt: Ist das WLAN sichtbar und verbunden?\n   → Falls nein: Techniker muss Hardware überprüfen.\n\n2. EIGENE IP-ADRESSE PRÜFEN\n   Befehl: ipconfig (Windows) oder ifconfig/ip addr (Linux)\n   - Hat der PC eine IP aus dem Netz (z. B. 192.168.x.x)?\n   - Falls IP = 169.254.x.x → DHCP-Server nicht erreichbar (Lease-Problem)\n   - Falls IP = 0.0.0.0 oder leer → NIC-Treiber oder Netzwerkadapter-Problem\n   → Falls Problem: DHCP-Server prüfen oder Adapter neustarten.\n\n3. GATEWAY/DNS ERREICHBARKEIT PRÜFEN\n   Befehle der Reihe nach:\n   a) ping 192.168.x.1 (Gateway) → Antwortet der Router?\n   b) ping 8.8.8.8 (öffentliche DNS von Google) → Ist das Internet erreichbar?\n   c) nslookup www.google.com → Funktioniert die DNS-Auflösung?\n   → Wenn (a) antwortet, aber (b)/(c) nicht: Internetleitung/Router-Problem.\n   → Wenn (a) nicht antwortet: Gateway-Adresse falsch oder Router offline.",
+    "punkteliste": {
+      "nennungen": 3,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Physische Verbindung prüfen (Kabel, Stecker, LED am Netzwerkport)",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Kabel",
+              "LAN-Kabel",
+              "Netzwerkkabel",
+              "Stecker",
+              "LED",
+              "Netzwerkport"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Eigene IP-Konfiguration prüfen (ipconfig/ifconfig; 169.254.x.x = DHCP nicht erreichbar)",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "ipconfig",
+              "ifconfig",
+              "ip addr",
+              "IP-Adresse",
+              "169.254"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Gateway und DNS prüfen (ping Gateway, ping 8.8.8.8, nslookup)",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Gateway",
+              "Router",
+              "ping",
+              "DNS",
+              "nslookup",
+              "Namensauflösung"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Strukturierte Fehlersuche: 1. Physik (Kabel, LED). 2. Eigene IP (ipconfig, DHCP-Status). 3. Erreichbarkeit (ping Gateway, ping Internet, nslookup DNS). Dies ist die Standardvorgehensweise nach dem OSI-Modell (Layer 1→3).",
     "erklaerungLang": "Eine geordnete Diagnose arbeitet sich von der untersten Schicht nach oben (OSI = Open Systems Interconnection, Referenzmodell mit sieben Schichten).\n• Physische Ebene (OSI Layer 1): Kabel, Stecker und LEDs prüfen (LED = Light Emitting Diode, Leuchtdiode).\n• IP-Konfiguration (OSI Layer 3): ipconfig zeigt die zugewiesene IP-Adresse (IP = Internet Protocol). Steht dort 169.254.x (Link-Local), hat der DHCP-Server nicht reagiert (DHCP = Dynamic Host Configuration Protocol, vergibt IP-Adressen automatisch).\n• Erreichbarkeit (OSI Layers 3–4): ping schickt ICMP an das lokale Gateway, also den Router (ICMP = Internet Control Message Protocol). Antwortet der Router? Kommt man ins Internet (8.8.8.8)? Funktioniert DNS (DNS = Domain Name System, löst Namen in IP-Adressen auf)?\nMerke: Erst das Kabel, dann die Adresse, dann die Erreichbarkeit – diese Reihenfolge ist effizient und wird in der Industrie angewandt.",
     "verweis": "Modul 04, Abschnitt 4.5: Netzwerkdiagnose und Konsolenbefehle",
@@ -1378,15 +1561,15 @@
   },
   {
     "id": "M04-036",
-    "pruefungsteil": "AP2",
+    "pruefungsteil": "AP1",
     "wichtigkeit": {
-      "ap1": 0,
+      "ap1": 2,
       "ap2": 3,
-      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+      "grund": "IHK AP1 He21–He25: 6 P. in 2 Terminen (Typanalyse 426); vorher ZPA 2024: T2 Z. 1360–1440 Subnetting"
     },
     "modul": "M04",
     "thema": "Subnetting",
-    "gebiet": "B2",
+    "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 2,
     "frage": "Ein Netzwerkdrucker hat die IP-Adresse (Internet Protocol) 10.20.30.77/27. Wie lautet die Netzadresse seines Subnetzes?",
@@ -1413,15 +1596,15 @@
   },
   {
     "id": "M04-037",
-    "pruefungsteil": "AP2",
+    "pruefungsteil": "AP1",
     "wichtigkeit": {
-      "ap1": 0,
+      "ap1": 2,
       "ap2": 3,
-      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+      "grund": "IHK AP1 He21–He25: 6 P. in 2 Terminen (Typanalyse 426); vorher ZPA 2024: T2 Z. 1360–1440 Subnetting"
     },
     "modul": "M04",
     "thema": "Subnetting",
-    "gebiet": "B2",
+    "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
     "frage": "In der Bramstedter Tischlerei GmbH hat PC A die Adresse 192.168.1.70/26 und PC B die Adresse 192.168.1.130/26. Beide hängen am selben Switch. Können sie direkt miteinander kommunizieren?",
@@ -2147,16 +2330,16 @@
     }
   },
   {
-    "pruefungsteil": "AP2",
+    "pruefungsteil": "AP1",
     "wichtigkeit": {
-      "ap1": 0,
+      "ap1": 2,
       "ap2": 3,
-      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+      "grund": "IHK AP1 He21–He25: 6 P. in 2 Terminen (Typanalyse 426); vorher ZPA 2024: T2 Z. 1360–1440 Subnetting"
     },
     "modul": "M04",
     "thema": "Subnetting",
     "id": "M04-056",
-    "gebiet": "B2",
+    "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 4,
     "frage": "Die Pfeiffer Haustechnik GmbH will ihr Netz 192.168.40.0/24 in gleich große Subnetze für 5 Abteilungen teilen. Jede Abteilung bekommt ein eigenes Subnetz, die größte Abteilung hat 40 Geräte. Welche Aussage trifft zu?",
@@ -2182,16 +2365,16 @@
     }
   },
   {
-    "pruefungsteil": "AP2",
+    "pruefungsteil": "AP1",
     "wichtigkeit": {
-      "ap1": 0,
+      "ap1": 2,
       "ap2": 3,
-      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+      "grund": "IHK AP1 He21–He25: 6 P. in 2 Terminen (Typanalyse 426); vorher ZPA 2024: T2 Z. 1360–1440 Subnetting"
     },
     "modul": "M04",
     "thema": "Subnetting",
     "id": "M04-057",
-    "gebiet": "B2",
+    "gebiet": "A3",
     "typ": "mehrfach",
     "schwierigkeit": 4,
     "frage": "In der Konstruktionsabteilung der Rieger Metallbau GmbH gehören alle Geräte zum Subnetz 192.168.50.96/28: 12 PCs, ein Drucker und der Router-Port als Standardgateway (zusammen 14 Geräte). Welche Aussagen treffen zu? (Mehrere Antworten richtig)",
@@ -2217,16 +2400,16 @@
     }
   },
   {
-    "pruefungsteil": "AP2",
+    "pruefungsteil": "AP1",
     "wichtigkeit": {
-      "ap1": 0,
+      "ap1": 2,
       "ap2": 3,
-      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+      "grund": "IHK AP1 He21–He25: 6 P. in 2 Terminen (Typanalyse 426); vorher ZPA 2024: T2 Z. 1360–1440 Subnetting"
     },
     "modul": "M04",
     "thema": "Subnetting",
     "id": "M04-058",
-    "gebiet": "B2",
+    "gebiet": "A3",
     "typ": "lueckentext",
     "schwierigkeit": 4,
     "frage": "Die Kramer Handels GmbH teilt das Netz 192.168.100.0/24 für 12 Filialen in gleich große Subnetze, jede Filiale hat höchstens 9 Geräte. Es werden ___ Bits geliehen, das neue Präfix lautet /___, die Subnetzmaske im letzten Oktett lautet ___, und je Subnetz sind ___ Hosts nutzbar. Das 7. Subnetz (das erste beginnt bei .0) beginnt bei 192.168.100.___ .",
@@ -2259,16 +2442,16 @@
     }
   },
   {
-    "pruefungsteil": "AP2",
+    "pruefungsteil": "AP1",
     "wichtigkeit": {
-      "ap1": 0,
+      "ap1": 2,
       "ap2": 3,
-      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+      "grund": "IHK AP1 He21–He25: 6 P. in 2 Terminen (Typanalyse 426); vorher ZPA 2024: T2 Z. 1360–1440 Subnetting"
     },
     "modul": "M04",
     "thema": "Subnetting",
     "id": "M04-059",
-    "gebiet": "B2",
+    "gebiet": "A3",
     "typ": "zuordnung",
     "schwierigkeit": 4,
     "frage": "Die Wegener Logistik GmbH teilt das Netz 192.168.30.0/24 für 8 Standorte in gleich große Subnetze. Ordnen Sie jeder Angabe das richtige Ergebnis zu.",
@@ -2307,16 +2490,16 @@
     }
   },
   {
-    "pruefungsteil": "AP2",
+    "pruefungsteil": "AP1",
     "wichtigkeit": {
-      "ap1": 0,
+      "ap1": 2,
       "ap2": 3,
-      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+      "grund": "IHK AP1 He21–He25: 6 P. in 2 Terminen (Typanalyse 426); vorher ZPA 2024: T2 Z. 1360–1440 Subnetting"
     },
     "modul": "M04",
     "thema": "Subnetting",
     "id": "M04-060",
-    "gebiet": "B2",
+    "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 4,
     "frage": "Die Rothe Bildungs GmbH richtet vier Schulungsräume mit heute je 28 Geräten ein. In drei Jahren wird mit 20 % mehr Geräten je Raum gerechnet. Aus 192.168.0.0/24 sollen vier gleich große Subnetze entstehen, je eines pro Raum. Welche Planung ist richtig?",
@@ -2342,16 +2525,16 @@
     }
   },
   {
-    "pruefungsteil": "AP2",
+    "pruefungsteil": "AP1",
     "wichtigkeit": {
-      "ap1": 0,
+      "ap1": 2,
       "ap2": 3,
-      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+      "grund": "IHK AP1 He21–He25: 6 P. in 2 Terminen (Typanalyse 426); vorher ZPA 2024: T2 Z. 1360–1440 Subnetting"
     },
     "modul": "M04",
     "thema": "Subnetting",
     "id": "M04-061",
-    "gebiet": "B2",
+    "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 4,
     "frage": "Auf dem Rechner der Stahlbau Neumann GmbH ist die Adresse 192.168.1.37 mit der Subnetzmaske 255.255.255.240 eingetragen. Im selben Subnetz soll ein DHCP-Bereich eingerichtet werden: Das Standardgateway bekommt die erste Host-Adresse, der DHCP-Bereich umfasst alle übrigen Host-Adressen. Welche Einstellung ist richtig?",
@@ -2527,15 +2710,15 @@
   },
   {
     "id": "M04-101",
-    "pruefungsteil": "AP2",
+    "pruefungsteil": "AP1",
     "wichtigkeit": {
-      "ap1": 0,
+      "ap1": 2,
       "ap2": 3,
-      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+      "grund": "IHK AP1 He21–He25: 6 P. in 2 Terminen (Typanalyse 426); vorher ZPA 2024: T2 Z. 1360–1440 Subnetting"
     },
     "modul": "M04",
     "thema": "Subnetting",
-    "gebiet": "B2",
+    "gebiet": "A3",
     "typ": "dropdown",
     "schwierigkeit": 3,
     "frage": "Die Bösenberg Stadtwerke AG will für ihre 8 Abteilungen jeweils ein eigenes Subnetz aus dem Firmennetz 172.16.8.0/24 bilden. Geben Sie das dafür nötige Präfix an: ___ . Wie viele Geräte lassen sich in jedem Abteilungsnetz maximal adressieren (nutzbare Hostadressen)? ___",
@@ -2569,15 +2752,15 @@
   },
   {
     "id": "M04-102",
-    "pruefungsteil": "AP2",
+    "pruefungsteil": "AP1",
     "wichtigkeit": {
-      "ap1": 0,
+      "ap1": 2,
       "ap2": 3,
-      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+      "grund": "IHK AP1 He21–He25: 6 P. in 2 Terminen (Typanalyse 426); vorher ZPA 2024: T2 Z. 1360–1440 Subnetting"
     },
     "modul": "M04",
     "thema": "Subnetting",
-    "gebiet": "B2",
+    "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
     "frage": "Sie benötigen mindestens 100 nutzbare Host-Adressen in einem Subnetz. Welche Netzmaske (in CIDR-Notation) ist die geringste erforderliche?",
@@ -2604,15 +2787,15 @@
   },
   {
     "id": "M04-103",
-    "pruefungsteil": "AP2",
+    "pruefungsteil": "AP1",
     "wichtigkeit": {
-      "ap1": 0,
+      "ap1": 2,
       "ap2": 3,
-      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+      "grund": "IHK AP1 He21–He25: 6 P. in 2 Terminen (Typanalyse 426); vorher ZPA 2024: T2 Z. 1360–1440 Subnetting"
     },
     "modul": "M04",
     "thema": "Subnetting",
-    "gebiet": "B2",
+    "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
     "frage": "Das Subnetz 192.168.5.64/26 wird verwendet. Welche ist die korrekte Broadcastadresse dieses Subnetzes?",
@@ -2984,6 +3167,66 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: VPN (Virtual Private Network)",
     "musterloesung": "Ein VPN (Virtual Private Network) ist ein Netzwerk-Tunnel, der Datenverkehr verschlüsselt und über unsichere Netze (z. B. das öffentliche Internet oder öffentliches WLAN) leitet. Zweck: Sicherheit und Vertraulichkeit. Anwendung: Remote-Mitarbeiter verbinden sich vom Homeoffice ins Unternehmensnetz, ohne dass Daten abgefangen werden können. Implementierung: OpenVPN, WireGuard, IPsec. Effekt: Der User sieht sich im Unternehmensnetz, obwohl physisch weit entfernt.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Ein VPN ist ein verschlüsselter Tunnel über ein unsicheres Netz",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Tunnel",
+              "verschlüsselter Kanal"
+            ],
+            [
+              "verschlüsselt",
+              "Verschlüsselung",
+              "verschlüsselte"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Zweck: Sicherheit und Vertraulichkeit, Daten können nicht abgefangen werden",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Vertraulichkeit",
+              "Sicherheit",
+              "abgefangen",
+              "Abhören",
+              "mitlesen"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Anwendung: Remote-Mitarbeiter verbinden sich vom Homeoffice ins Unternehmensnetz",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Homeoffice",
+              "Remote",
+              "Außendienst",
+              "Unternehmensnetz",
+              "Firmennetz"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Umsetzung über Protokolle wie OpenVPN, WireGuard oder IPsec",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "OpenVPN",
+              "WireGuard",
+              "IPsec"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "VPN verschlüsselt und tunnelt Daten über unsichere Netze für sichere Remote-Verbindungen.",
     "erklaerungLang": "Ein VPN baut eine verschlüsselte Verbindung (Tunnel) über ein unsicheres Netz auf (VPN = Virtual Private Network).\n• Der Client (z. B. Laptop im Homeoffice) stellt eine verschlüsselte Verbindung zu einem VPN-Gateway (Router/Server im Unternehmen) her.\n• Alle Daten laufen verschlüsselt durch den Tunnel; für Außenstehende ist nicht erkennbar, welche Daten übertragen werden.\n• Das schützt vor Man-in-the-Middle-Angriffen in öffentlichen WLANs.\n• Standard-Protokolle: OpenVPN (offen, kostenlos), WireGuard (modern, schnell), IPsec (Unternehmensstandard).\nMerke: Ein VPN verschlüsselt die Daten auf dem Weg durch das unsichere Netz; hinter dem VPN-Gateway laufen sie wieder unverschlüsselt.",
     "verweis": "Modul 04, Abschnitt 4.5: VPN und sichere Fernzugriffe",
@@ -3030,6 +3273,73 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: IDE (Integrated Development Environment / Integrierte Entwicklungsumgebung)",
     "musterloesung": "Eine IDE ist ein Softwaretool, das alle notwendigen Werkzeuge für Softwareentwicklung in einer Umgebung integriert: (1) Editor mit Syntax-Highlighting (Quellcode-Bearbeitung). (2) Compiler/Interpreter (Quellcode ausführen). (3) Debugger (Fehlersuche mit Breakpoints, Variable inspizieren). (4) Versionskontrolle (Git-Integration). (5) Build-Tools (Automatisierung). Beispiele: Visual Studio Code (VS Code), JetBrains IntelliJ IDEA (Java), Eclipse, PyCharm (Python). Vorteil: Entwickler müssen nicht zwischen vielen separaten Tools wechseln.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Eine IDE ist eine integrierte Entwicklungsumgebung, die alle Werkzeuge der Softwareentwicklung in einer Umgebung bündelt",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Entwicklungsumgebung",
+              "IDE"
+            ],
+            [
+              "integriert",
+              "bündelt",
+              "vereint",
+              "in einer Umgebung"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Editor mit Syntax-Highlighting",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Editor",
+              "Syntax-Highlighting"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Compiler bzw. Interpreter zum Ausführen des Quellcodes",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Compiler",
+              "Interpreter"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Debugger zur Fehlersuche (Breakpoints)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Debugger",
+              "Breakpoints",
+              "Fehlersuche"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Versionskontrolle (Git) und Build-Tools",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Versionskontrolle",
+              "Git",
+              "Build-Tools"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "IDE integriert Editor, Compiler, Debugger und weitere Tools in einer Umgebung.",
     "erklaerungLang": "Eine IDE (Integrated Development Environment, integrierte Entwicklungsumgebung) bündelt alle Werkzeuge zum Programmieren in einem Fenster.\n• Ohne IDE sind viele Einzelschritte nötig: Editor (z. B. Notepad) öffnen, Code tippen, Terminal öffnen und javac/python aufrufen, Fehler analysieren, Git-Befehle eingeben.\n• Mit IDE: alles in einem Fenster mit Buttons und Shortcuts.\n• Moderne IDEs bieten zusätzlich: IntelliSense (Code-Vervollständigung), Refactoring-Tools, Unit-Test-Integration und Performance-Profiling.\nMerke: Die IDE steigert die Produktivität, weil sie Editor, Compiler, Debugger und Werkzeuge in einem Fenster vereint.",
     "verweis": "Modul 04, Abschnitt 4.3: Entwicklertools und IDEs",
@@ -3077,6 +3387,115 @@
     "schwierigkeit": 3,
     "frage": "Für die Kastenholz Armaturenwerk GmbH, ein mittelständisches Fertigungsunternehmen mit 150 Mitarbeitern, sollen Vorteile und Nachteile einer Open-Source-ERP-Lösung (z. B. Odoo auf Linux) vs. einer proprietären Lösung (z. B. SAP) untersucht werden. Nennen Sie je 2 VORTEILE und 2 NACHTEILE für beide Optionen.",
     "musterloesung": "OPEN SOURCE (Odoo auf Linux):\nVORTEILE:\n1. Kostenersparnis — Keine Lizenzgebühren, nur Hosting/Support kosten.\n2. Flexibilität/Anpassbarkeit — Quellcode ist offen, Module können selbst entwickelt werden.\n\nNACHTEILE:\n1. Geringerer professioneller Support — Community-basiert, zeitlich verzögert.\n2. Implementierungsaufwand — Oft mehr Eigenentwicklung nötig, längere Go-Live.\n\nPROPRIETÄR (SAP):\nVORTEILE:\n1. Standardisierte Best Practices — Bewährte Prozesslogik für Fertigungsbetriebe.\n2. Professioneller Support — 24/7 Hotline, schnelle Bugfixes, Sicherheitsupdates.\n\nNACHTEILE:\n1. Hohe Lizenzkosten — dazu oft Beratungs- und Consulting-Gebühren.\n2. Weniger flexibel — Anpassungen sind teuer und zeitintensiv, Vendor Lock-in.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Open Source – Vorteil: keine Lizenzgebühren, Kostenersparnis",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Lizenzgebühren",
+              "Lizenzkosten",
+              "Kostenersparnis",
+              "kostenlos"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Open Source – Vorteil: Flexibilität durch offenen Quellcode, Module selbst entwickelbar",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Quellcode",
+              "Anpassbarkeit",
+              "Flexibilität",
+              "selbst entwickeln"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Open Source – Nachteil: Support nur über die Community, verzögert",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Community",
+              "Gemeinschaft",
+              "Forum"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Open Source – Nachteil: hoher Implementierungs- bzw. Eigenentwicklungsaufwand",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Implementierungsaufwand",
+              "Eigenentwicklung",
+              "Go-Live",
+              "Einführungsaufwand"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Proprietär – Vorteil: standardisierte, bewährte Prozesse (Best Practices)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Best Practices",
+              "Standardprozess",
+              "Standardprozesse",
+              "bewährt"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Proprietär – Vorteil: professioneller Support (Hotline, Bugfixes, Sicherheitsupdates)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Hotline",
+              "24/7",
+              "Bugfixes",
+              "Sicherheitsupdates",
+              "professionell"
+            ]
+          ]
+        },
+        {
+          "id": "p7",
+          "text": "Proprietär – Nachteil: hohe Lizenz- und Beratungskosten",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Beratung",
+              "Consulting",
+              "Lizenzkosten",
+              "hohe Kosten"
+            ]
+          ]
+        },
+        {
+          "id": "p8",
+          "text": "Proprietär – Nachteil: Anpassungen teuer, Abhängigkeit vom Hersteller (Vendor Lock-in)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Vendor Lock-in",
+              "Lock-in",
+              "teuer",
+              "Abhängigkeit"
+            ]
+          ]
+        }
+      ],
+      "nennungen": 8
+    },
     "erklaerungKurz": "Open Source: kostengünstig, flexibel, aber weniger Support. Proprietär: teuer, stabil, standardisiert.",
     "erklaerungLang": "Open Source lohnt sich mit eigenem technischem Personal, proprietäre Lösungen bei Standardprozessen und kritischem Support.\n• Open Source (Odoo, Dolibarr) ist ideal, wenn technisches Personal vorhanden ist – die Kostenersparnis ist beachtlich.\n• Proprietär (SAP, Oracle) ist besser, wenn Standardprozesse ausreichen und der Support kritisch ist (Produktionsausfallrisiko).\n• Kastenholz-Spezifika: Die Metallfertigungsprozesse sind komplex, aber oft standardisierbar.\n• Open Source könnte mit einer guten Implementierungspartnerschaft ausreichen; SAP böte schnellere Best Practices, aber hohe Kosten.\n• Auch eine Zwischenlösung ist denkbar: das quelloffene ERP als Basis, ergänzt um zugekaufte Zusatzmodule und einen Wartungsvertrag mit einem Implementierungspartner.\nMerke: Für ein KMU (kleines oder mittleres Unternehmen) wie Kastenholz ist die Wahl entscheidend – sie hängt vor allem am eigenen technischen Personal.",
     "verweis": "Modul 04, Abschnitt 4.3: Open Source vs. proprietäre Software",
@@ -3231,6 +3650,71 @@
     "schwierigkeit": 4,
     "frage": "Die Wenninghoff Kunststoffspritzguss GmbH betreibt einen Maschinenpark mit 50 Maschinen. Ein neuer Maschinencontroller wird mit IP-Adresse aus dem Netz 192.168.100.0/24 verwaltet. IT-Abteilung plant die Infrastruktur: Das Netz soll in 4 Subnetze aufgeteilt werden — eines für den Maschinenpark, eines für Büro-PCs, eines für Drucker, eines als Reserve. Berechnen Sie: (1) Das neue Präfix, (2) die Anzahl nutzbarer Hosts pro Subnetz, (3) die vier Subnetzadressen und deren Broadcast-Adressen.",
     "musterloesung": "BERECHNUNG:\n192.168.100.0/24 in 4 Subnetze:\n\n(1) PRÄFIX:\n256 Adressen ÷ 4 = 64 Adressen pro Subnetz.\n2^6 = 64, also 6 Bits für Hosts.\nPräfix: 32 - 6 = /26\n→ Neues Präfix: /26\n\n(2) NUTZBARE HOSTS PRO SUBNETZ:\n64 Adressen - 2 (Netz + Broadcast) = 62 nutzbare Host-Adressen\n→ 62 Hosts pro Subnetz\n\n(3) VIER SUBNETZADRESSEN UND BROADCAST:\nBlockgröße: 64, Startpunkt: .0\n\nSubnetz 1 (Maschinenpark):\n  Netzadresse: 192.168.100.0/26\n  Broadcast: 192.168.100.63\n  Nutzbare Hosts: 192.168.100.1 – 192.168.100.62\n\nSubnetz 2 (Büro-PCs):\n  Netzadresse: 192.168.100.64/26\n  Broadcast: 192.168.100.127\n  Nutzbare Hosts: 192.168.100.65 – 192.168.100.126\n\nSubnetz 3 (Drucker):\n  Netzadresse: 192.168.100.128/26\n  Broadcast: 192.168.100.191\n  Nutzbare Hosts: 192.168.100.129 – 192.168.100.190\n\nSubnetz 4 (Reserve):\n  Netzadresse: 192.168.100.192/26\n  Broadcast: 192.168.100.255\n  Nutzbare Hosts: 192.168.100.193 – 192.168.100.254",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Neues Präfix /26 (256 ÷ 4 = 64 Adressen je Subnetz, 6 Hostbits)",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "/26",
+              "Präfix 26"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "62 nutzbare Hosts je Subnetz (64 − Netz- und Broadcast-Adresse)",
+          "punkte": 2,
+          "begriffe": [
+            "62"
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Subnetzadressen 192.168.100.0, .64, .128 und .192 (je /26)",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "192.168.100.64",
+              ".64"
+            ],
+            [
+              "192.168.100.128",
+              ".128"
+            ],
+            [
+              "192.168.100.192",
+              ".192"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Broadcast-Adressen 192.168.100.63, .127, .191 und .255",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "192.168.100.63",
+              ".63"
+            ],
+            [
+              "192.168.100.127",
+              ".127"
+            ],
+            [
+              "192.168.100.191",
+              ".191"
+            ],
+            [
+              "192.168.100.255",
+              ".255"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "/24 mit 256 Adressen ÷ 4 = 64 Adressen pro Subnetz = /26. Pro Subnetz: 62 nutzbare Hosts. Vier Subnetze: .0–.63, .64–.127, .128–.191, .192–.255.",
     "erklaerungLang": "Die Subnetz-Aufteilung läuft immer über dieselben vier Schritte: Blockgröße, Bits, Netzadressen, Broadcast.\n• Blockgröße: 256 ÷ 4 = 64 Adressen je Subnetz.\n• Bits: 2^6=64, also Hostbits=6 und Netzpräfix=32-6=26.\n• Netzadressen mit Blockgröße 64: 0×64=0, 1×64=64, 2×64=128, 3×64=192.\n• Broadcast: Netzadr. + 63, das ist die letzte Adresse des Blocks.\nMerke: Zuerst die Blockgröße bestimmen – alles Weitere ergibt sich daraus. Das Vorgehen ist praxisnah für die Infrastrukturplanung.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting",
@@ -4341,6 +4825,97 @@
     "schwierigkeit": 3,
     "frage": "Erklären Sie den Unterschied zwischen Aggregation und Komposition im UML-Klassendiagramm und nennen Sie je ein Beispiel.",
     "musterloesung": "Beides sind Teil-Ganzes-Beziehungen, die sich in der Stärke der Abhängigkeit unterscheiden. Die Aggregation wird mit einer leeren Raute am Ende des Ganzen gezeichnet: Der Teil existiert unabhängig weiter, wenn das Ganze wegfällt (Beispiel: Team ◇ Spieler – der Spieler bleibt, wenn das Team aufgelöst wird). Die Komposition wird mit einer ausgefüllten Raute gezeichnet und beschreibt eine starke Abhängigkeit: Der Teil wird mit dem Ganzen zerstört (Beispiel: Haus ◆ Zimmer – ohne Haus kein Zimmer). Die Raute steht in beiden Fällen am Ende des Ganzen.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Beide sind Teil-Ganzes-Beziehungen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Teil-Ganzes",
+              "Teil und Ganzes",
+              "Teil-Ganze"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Aggregation: leere Raute; der Teil existiert unabhängig vom Ganzen weiter",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "leere Raute",
+              "nicht ausgefüllte Raute",
+              "offene Raute"
+            ],
+            [
+              "unabhängig",
+              "überlebt",
+              "bleibt"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Beispiel Aggregation, z. B. Team ◇ Spieler",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Team",
+              "Spieler",
+              "Verein",
+              "Abteilung"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Komposition: ausgefüllte Raute; der Teil wird mit dem Ganzen zerstört",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "ausgefüllte Raute",
+              "gefüllte Raute",
+              "volle Raute",
+              "schwarze Raute"
+            ],
+            [
+              "zerstört",
+              "geht mit unter",
+              "verschwindet",
+              "gelöscht"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Beispiel Komposition, z. B. Haus ◆ Zimmer",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Haus",
+              "Zimmer",
+              "Gebäude",
+              "Raum"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Die Raute steht jeweils am Ende des Ganzen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Ende des Ganzen",
+              "beim Ganzen",
+              "Seite des Ganzen",
+              "am Ganzen"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Aggregation = leere Raute, der Teil überlebt. Komposition = ausgefüllte Raute, der Teil geht mit dem Ganzen unter.",
     "erklaerungLang": "Aggregation und Komposition beantworten dieselbe Frage – gehört A zu B? – mit unterschiedlicher Verbindlichkeit.\n• Aggregation: leere Raute, schwache Abhängigkeit. Team ◇ Spieler: Wird das Team aufgelöst, bleibt der Spieler im System.\n• Komposition: ausgefüllte Raute, starke Abhängigkeit. Haus ◆ Zimmer: Wird das Haus abgerissen, verschwinden auch die Zimmer.\n• Die Raute steht immer am Ende des Ganzen; das Teil hängt am anderen Ende der Linie.\n• Prüffrage in der Klausur: Überlebt der Teil das Ganze? Ja, dann leere Raute; nein, dann ausgefüllte.\nMerke: Leere Raute = überlebt, ausgefüllte Raute = geht mit unter.",
     "verweis": "Modul 04, Abschnitt 4.7: UML-Klassendiagramm, Aggregation und Komposition",
@@ -5036,6 +5611,79 @@
     "schwierigkeit": 3,
     "frage": "Die Oelder Maschinenbau GmbH möchte KI-Software einsetzen, um Angebote mit vertraulichen Kalkulationen zu formulieren. Zur Wahl stehen ein Cloud-Dienst im Abo und eine im eigenen Haus betriebene Lösung. Nennen Sie je einen Vorteil und einen Nachteil beider Betriebsarten und empfehlen Sie eine.",
     "musterloesung": "Cloud-Dienst: Vorteil – schnell startklar, keine eigene Hardware, Abrechnung im Abo je Nutzer oder nach Nutzung. Nachteil – die vertraulichen Kalkulationen verlassen das Unternehmen; zu prüfen ist, ob der Anbieter die Eingaben zum Training nutzt. Lokale Lösung (On-Premises): Vorteil – die Daten bleiben im Haus. Nachteil – es braucht leistungsfähige Hardware (meist mit Grafikprozessoren) und eigenen Betrieb. Empfehlung: wegen der vertraulichen Kalkulationen die lokale Lösung – oder ein Cloud-Angebot nur dann, wenn vertraglich ausgeschlossen ist, dass die Eingaben zum Training verwendet werden.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Cloud – Vorteil: schnell startklar, keine eigene Hardware, Abrechnung im Abo",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "schnell",
+              "startklar",
+              "keine eigene Hardware",
+              "Abo",
+              "sofort"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Cloud – Nachteil: vertrauliche Eingaben verlassen das Unternehmen, Gefahr der Nutzung zum Training",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "verlassen",
+              "Training",
+              "trainier",
+              "Datenabfluss",
+              "Anbieter"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Lokal – Vorteil: die Daten bleiben im Haus",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "bleiben im Haus",
+              "im eigenen Haus",
+              "im Haus",
+              "Daten bleiben"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Lokal – Nachteil: leistungsfähige Hardware (GPU) und eigener Betrieb nötig",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Hardware",
+              "Grafikprozessor",
+              "GPU",
+              "eigener Betrieb",
+              "Betrieb"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Begründete Empfehlung: wegen vertraulicher Kalkulationen lokal (oder Cloud nur mit Vertrag ohne Trainingsnutzung)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Empfehlung",
+              "empfehle",
+              "lokale Lösung",
+              "On-Premises",
+              "Vertrag"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Cloud: schnell startklar, aber die Kalkulationen verlassen das Haus. Lokal: Die Daten bleiben drin, aber Hardware und Betrieb kosten. Bei Vertraulichem spricht viel für lokal.",
     "erklaerungLang": "Die Entscheidung hängt an den Daten, die hineingehen.\n• Der Cloud-Dienst ist sofort nutzbar und braucht keine eigene Hardware; dafür verlassen die Eingaben das Unternehmen, und die Nutzungsbedingungen zur Trainingsnutzung müssen passen.\n• Die lokale Lösung hält die Daten im Haus, verlangt aber leistungsfähige Hardware, meist mit Grafikprozessoren, und eigenen Betrieb.\nMerke: Je vertraulicher die Eingaben, desto mehr spricht für lokalen Betrieb oder einen Vertrag ohne Trainingsnutzung.",
     "verweis": "Modul 04, Abschnitt 4.3 – KI-Software auswählen",
@@ -5346,6 +5994,53 @@
     "schwierigkeit": 3,
     "frage": "Die Wolterding Gebäudereinigung GmbH möchte ihre ERP-Software erneuern. Was sind die drei Hauptunterschiede zwischen Lastenheft und Pflichtenheft?",
     "musterloesung": "1. Ersteller: Lastenheft vom Auftraggeber (Wolterding), Pflichtenheft vom IT-Dienstleister. 2. Inhalte: Lastenheft beschreibt Anforderungen (WAS soll gelöst werden), Pflichtenheft beschreibt technische Umsetzung (WIE wird es gelöst). 3. Verbindlichkeit: Lastenheft ist Anfrage/Orientierung, Pflichtenheft ist Vertragsbestandteil und verbindlich. Optional: Lastenheft kann allgemein bleiben, Pflichtenheft ist detailliert und technisch spezifisch.",
+    "punkteliste": {
+      "nennungen": 3,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Ersteller: Lastenheft vom Auftraggeber, Pflichtenheft vom IT-Dienstleister (Auftragnehmer)",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Auftraggeber",
+              "Kunde",
+              "Auftragnehmer",
+              "Dienstleister",
+              "Ersteller"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Inhalt: Lastenheft beschreibt die Anforderungen (was), Pflichtenheft die technische Umsetzung (wie)",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Umsetzung",
+              "Anforderungen",
+              "technische",
+              "Realisierung",
+              "Lösung"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Verbindlichkeit: Lastenheft ist Orientierung, Pflichtenheft Vertragsbestandteil und bindend",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Vertragsbestandteil",
+              "verbindlich",
+              "bindend",
+              "Vertrag",
+              "Verbindlichkeit"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Unterschiede: (1) Ersteller (Kunde vs. Dienstleister), (2) Inhalt (WAS vs. WIE), (3) Verbindlichkeit (informativ vs. vertraglich bindend).",
     "erklaerungLang": "Lastenheft und Pflichtenheft unterscheiden sich in Ersteller, Detailtiefe und Verbindlichkeit.\n• Ersteller: Das Lastenheft kommt vom Auftraggeber (Wolterding), das Pflichtenheft vom IT-Dienstleister.\n• Inhalt Lastenheft: Anforderungen, Ziele, Umfang – z. B. Schnittstellen zu bestehenden Systemen, Reporting, Multi-User-Unterstützung.\n• Inhalt Pflichtenheft: die technische Konkretisierung der Wolterding-Anforderungen – z. B. Datenbankschema, verwendete Technologien, Performance-Anforderungen.\n• Verbindlichkeit: Das Lastenheft ist eine Guideline (Leitlinie) und nicht bindend, das Pflichtenheft ist bindend und Vertragsbestandteil.\nMerke: Bei Abweichungen ist Wolterding zu informieren und muss zustimmen (Change-Management = Änderungsmanagement).",
     "verweis": "Modul 04, Abschnitt 4.1: Projektdokumentation und Verträge",
@@ -5877,6 +6572,76 @@
     "schwierigkeit": 3,
     "frage": "Erkläre den Begriff: Zero-Trust-Netzwerk im Zusammenhang mit WLAN und VPN.",
     "musterloesung": "Zero-Trust-Netzwerk (auch Never Trust, Always Verify) ist ein Sicherheitsmodell, das keine implizite Vertrauenswürdigkeit annimmt. Auch wenn ein Nutzer sich mit WLAN oder VPN verbunden hat, wird jede Aktion authentifiziert und autorisiert. Jeder Zugriff auf Ressourcen wird überprüft (Nutzer-ID, Gerätestatus, Ort, Zeit). Dies ist moderner als die alte Annahme: Wer im VPN ist, darf alles (Perimeter-Sicherheit).",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Zero Trust ist ein Sicherheitsmodell ohne implizites Vertrauen („Never Trust, Always Verify“)",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Never Trust",
+              "Always Verify",
+              "implizite Vertrauenswürdigkeit",
+              "kein Vertrauen",
+              "niemandem vertraut",
+              "Sicherheitsmodell"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Jeder Zugriff bzw. jede Aktion wird einzeln authentifiziert und autorisiert",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "authentifiziert",
+              "autorisiert",
+              "überprüft",
+              "geprüft",
+              "Authentifizierung"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Auch wer per WLAN oder VPN verbunden ist, erhält kein automatisches Vertrauen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "WLAN",
+              "VPN",
+              "verbunden"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Geprüft werden z. B. Nutzer-ID, Gerätestatus, Ort und Zeit",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Gerätestatus",
+              "Nutzer-ID",
+              "Standort",
+              "Ort und Zeit"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Abgrenzung zur alten Perimeter-Sicherheit („wer im VPN ist, darf alles“)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Perimeter",
+              "Perimeter-Sicherheit",
+              "darf alles"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Zero-Trust = Keine implizite Vertrauenswürdigkeit. Jeder Zugriff wird authentifiziert und autorisiert, auch im VPN.",
     "erklaerungLang": "Zero-Trust ersetzt das alte Perimeter-Modell: Nicht wer im Netz ist, gilt als vertrauenswürdig, sondern jeder Zugriff wird einzeln geprüft.\n• Altes Modell (Perimeter Security): Wer über WLAN/VPN verbunden ist, darf auf alle Ressourcen zugreifen – wird das Passwort gehackt, hat der Angreifer Vollzugriff.\n• Zero-Trust: Jeder Zugriff wird überprüft (Multi-Faktor-Authentifizierung).\n• Gerätekonformität wird kontrolliert (ist das Gerät aktualisiert, nicht infiziert?); Zugriff wird nach Rolle und Kontext gewährt (Least Privilege); Audit-Protokollierung aller Zugriffe.\n• Bei Remote-Arbeit besonders wichtig: Eine WLAN-Verbindung bedeutet nicht automatisch Vertrauenswürdigkeit.\nMerke: Zero-Trust = „niemals vertrauen, immer prüfen“ – Zugriff nur nach Identität, Gerät und Rolle.",
     "verweis": "Modul 04, Abschnitt 4.5: Zero-Trust und moderne VPN-Architektur",
@@ -6134,6 +6899,73 @@
     "schwierigkeit": 3,
     "frage": "Ein Mitarbeiter der Kappelrodeck Winzergenossenschaft eG kann den Server 192.168.20.50 nicht erreichen. Beschreiben Sie die Reihenfolge der Konsolenbefehle zur Fehlersuche.",
     "musterloesung": "Fehlersuche-Reihenfolge: (1) ipconfig (Windows) oder ifconfig (Linux) – eigene IP prüfen. Hat der Client überhaupt eine IP? Wenn 169.254.x.x, dann DHCP-Problem. (2) ping 192.168.20.50 – kann der Server erreicht werden? Wenn Nein, Konnektivitätsproblem. (3) tracert 192.168.20.50 (Windows) oder traceroute 192.168.20.50 (Linux) – auf welchem Hop stockt es? (4) nslookup server.example.com (falls Hostname statt IP) – DNS-Auflösung prüfen. (5) Falls Firewall verdächtig: arp -a (MAC-Zuordnung prüfen) und die Firewall-Regeln am Server prüfen. Am Ende: Wenn IP-Adresse und Netzmaske korrekt, aber ping fehlschlägt = wahrscheinlich Firewall oder Routing-Problem.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "ipconfig bzw. ifconfig: eigene IP-Konfiguration prüfen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "ipconfig",
+              "ifconfig"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "169.254.x.x deutet auf ein DHCP-Problem",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "169.254",
+              "DHCP"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "ping zum Server: Erreichbarkeit prüfen",
+          "punkte": 1,
+          "begriffe": [
+            "ping"
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "tracert bzw. traceroute: zeigt, an welchem Hop es stockt",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "tracert",
+              "traceroute"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "nslookup: DNS-Auflösung prüfen, falls ein Hostname benutzt wird",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "nslookup",
+              "DNS"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Bei Firewall-Verdacht: arp -a und die Firewall-Regeln am Server prüfen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Firewall",
+              "arp"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Fehlersuche: ipconfig → ping → tracert/traceroute → nslookup. Schritt für Schritt, von lokal zu remote.",
     "erklaerungLang": "Die systematische Fehlersuche für Kappelrodeck arbeitet sich Schicht für Schicht vom lokalen Rechner bis zum Server vor.\n• Lokal (ipconfig): Erst weitermachen, wenn der Client eine korrekte DHCP- oder statische IP hat. Eine Link-Local-Adresse (169.254) ist ein DHCP-Fehler, kein Server-Problem.\n• Erreichbarkeit (ping): Antwortet ping, ist der Server online und das Netz reicht hin. Bei Timeouts weitersuchen.\n• Pfad (tracert): zeigt jeden Hop bis zum Server; bricht die Kette ab Hop 5 (z. B. an einer Firewall) ab, liegt das Problem dort oder dahinter.\n• DNS (nslookup): nur nötig, wenn ein Hostname verwendet wird.\n• Optional: arp -a zeigt den lokalen ARP-Cache (ARP = Address Resolution Protocol) und deckt doppelte Adressen auf.\nMerke: Von lokal (ipconfig) über Erreichbarkeit (ping) und Pfad (tracert) bis DNS (nslookup) – das ist Best Practice.",
     "verweis": "Modul 04, Abschnitt 4.5: Strukturierte Netzwerk-Fehlersuche",
@@ -6660,15 +7492,15 @@
   },
   {
     "id": "M04-506",
-    "pruefungsteil": "AP2",
+    "pruefungsteil": "AP1",
     "wichtigkeit": {
-      "ap1": 0,
+      "ap1": 2,
       "ap2": 3,
-      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+      "grund": "IHK AP1 He21–He25: 6 P. in 2 Terminen (Typanalyse 426); vorher ZPA 2024: T2 Z. 1360–1440 Subnetting"
     },
     "modul": "M04",
     "thema": "Subnetting",
-    "gebiet": "B2",
+    "gebiet": "A3",
     "typ": "fehlersuche",
     "schwierigkeit": 3,
     "frage": "Das Netzwerk 192.168.1.0/24 soll in 8 gleich große Subnetze aufgeteilt werden. Die folgende Planung wird erstellt. Klicke die fehlerhafte Zeile an.",
@@ -6807,15 +7639,15 @@
   },
   {
     "id": "M04-515",
-    "pruefungsteil": "AP2",
+    "pruefungsteil": "AP1",
     "wichtigkeit": {
-      "ap1": 0,
+      "ap1": 2,
       "ap2": 3,
-      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+      "grund": "IHK AP1 He21–He25: 6 P. in 2 Terminen (Typanalyse 426); vorher ZPA 2024: T2 Z. 1360–1440 Subnetting"
     },
     "modul": "M04",
     "thema": "Subnetting",
-    "gebiet": "B2",
+    "gebiet": "A3",
     "typ": "fehlersuche",
     "schwierigkeit": 3,
     "frage": "Das Subnetz 10.0.5.0/25 wird analysiert. Folgende Informationen werden dokumentiert. Klicke die fehlerhafte Zeile an.",
@@ -6866,15 +7698,15 @@
   },
   {
     "id": "M04-538",
-    "pruefungsteil": "AP2",
+    "pruefungsteil": "AP1",
     "wichtigkeit": {
-      "ap1": 0,
+      "ap1": 2,
       "ap2": 3,
-      "grund": "ZPA 2024: T2 Z. 1360–1440 Subnetting"
+      "grund": "IHK AP1 He21–He25: 6 P. in 2 Terminen (Typanalyse 426); vorher ZPA 2024: T2 Z. 1360–1440 Subnetting"
     },
     "modul": "M04",
     "thema": "Subnetting",
-    "gebiet": "B2",
+    "gebiet": "A3",
     "typ": "rechenassistent",
     "schwierigkeit": 4,
     "frage": "Ein Unternehmen nutzt das Netzwerk 192.168.10.0/24. Dieses soll in 8 gleich große Subnets für verschiedene Abteilungen aufgeteilt werden. Berechne die neue Subnetzmaske, die Anzahl der nutzbaren Adressen pro Subnet und gib die ersten vier Subnets an.",
@@ -7403,6 +8235,110 @@
     "schwierigkeit": 3,
     "frage": "Die Kranenberg Hausverwaltung GmbH lässt eine neue Eingabemaske für die Ticketerfassung entwerfen. Beim Review fallen folgende Mängel auf: (1) Pflichtfelder sind nicht als solche gekennzeichnet. (2) Der Ticketstatus wird nur durch einen roten oder grünen Punkt ohne Text angezeigt. (3) Der Button \"Abbrechen\" verwirft alle Eingaben sofort und ohne Rückfrage. (4) Die Maske verwendet abweichende Farben und ein fremdes Logo statt des Corporate Designs der Firma. Nennen Sie zu allen vier Mängeln jeweils das verletzte Prinzip (Software-Ergonomie, Barrierefreiheit oder Corporate Identity) und machen Sie je einen konkreten Verbesserungsvorschlag.",
     "musterloesung": "Mangel 1 (Pflichtfelder nicht gekennzeichnet): Verstoß gegen die Selbstbeschreibungsfähigkeit (ISO 9241-110) – der Nutzer erkennt nicht, welche Eingaben erforderlich sind. Verbesserung: Pflichtfelder mit Stern (*) und Legende kennzeichnen und fehlende Pflichtangaben beim Speichern verständlich am Feld markieren. Mangel 2 (Status nur als roter/grüner Punkt): Verstoß gegen die Barrierefreiheit – Informationen dürfen nicht ausschließlich über Farbe codiert werden (Rot-Grün-Sehschwäche, Screenreader). Verbesserung: Zusätzlich Text (\"offen\"/\"gelöst\") oder unterschiedliche Symbole ergänzen, ausreichenden Kontrast sicherstellen. Mangel 3 (Abbrechen ohne Rückfrage): Verstoß gegen die Fehlertoleranz bzw. Steuerbarkeit – ein versehentlicher Klick vernichtet alle Eingaben unwiederbringlich. Verbesserung: Sicherheitsabfrage (\"Eingaben verwerfen?\") einblenden oder Wiederherstellen/Entwurf-Speichern ermöglichen. Mangel 4 (fremde Farben und Logo): Verstoß gegen die Corporate Identity bzw. das Corporate Design – das einheitliche Erscheinungsbild des Unternehmens (Farben, Logo, Schriften) muss sich auch in interner Software wiederfinden. Verbesserung: Styleguide des Unternehmens anwenden (Firmenfarben, korrektes Logo, definierte Schriftarten).",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Mangel 1 – verletztes Prinzip: Selbstbeschreibungsfähigkeit (ISO 9241-110)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Selbstbeschreibungsfähigkeit",
+              "Selbstbeschreibungsfähig",
+              "ISO 9241-110"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Mangel 1 – Vorschlag: Pflichtfelder kennzeichnen (z. B. Stern mit Legende)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Stern",
+              "Legende",
+              "Pflichtfelder kennzeichnen",
+              "Pflichtfelder markieren"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Mangel 2 – verletztes Prinzip: Barrierefreiheit (Information nur über Farbe)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Barrierefreiheit",
+              "barrierefrei",
+              "nur über Farbe",
+              "Rot-Grün-Sehschwäche"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Mangel 2 – Vorschlag: zusätzlich Text oder Symbole ergänzen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "zusätzlich Text",
+              "Text ergänzen",
+              "Symbole",
+              "Beschriftung"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Mangel 3 – verletztes Prinzip: Fehlertoleranz bzw. Steuerbarkeit",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Fehlertoleranz",
+              "Steuerbarkeit"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Mangel 3 – Vorschlag: Sicherheitsabfrage oder Entwurf wiederherstellen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Sicherheitsabfrage",
+              "Rückfrage",
+              "Entwurf",
+              "Wiederherstellen"
+            ]
+          ]
+        },
+        {
+          "id": "p7",
+          "text": "Mangel 4 – verletztes Prinzip: Corporate Identity bzw. Corporate Design",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Corporate Identity",
+              "Corporate Design",
+              "Erscheinungsbild"
+            ]
+          ]
+        },
+        {
+          "id": "p8",
+          "text": "Mangel 4 – Vorschlag: Styleguide anwenden (Firmenfarben, korrektes Logo)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Styleguide",
+              "Firmenfarben",
+              "Logo",
+              "Schriftarten"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Pflichtfelder unmarkiert = Selbstbeschreibungsfähigkeit; nur Farbcodierung = Barrierefreiheit; Abbrechen ohne Rückfrage = Fehlertoleranz/Steuerbarkeit; fremdes Design = Corporate Identity/Design.",
     "erklaerungLang": "Bei einer Maskenbewertung in der AP1 gehören drei Teile in die Antwort: Mangel, Prinzip, Vorschlag (AP1 = Abschlussprüfung Teil 1).\n• Den Mangel benennen.\n• Das verletzte Prinzip korrekt zuordnen – ISO-9241-Grundsatz, Barrierefreiheitsregel oder CI-Vorgabe (ISO = International Organization for Standardization; CI = Corporate Identity).\n• Einen umsetzbaren Verbesserungsvorschlag machen.\n• Wichtig ist die genaue Zuordnung: Nicht jede schlechte Gestaltung ist ein Barrierefreiheitsproblem.\n• Fehlende Rückfragen betreffen die Fehlertoleranz, fehlende Kennzeichnungen die Selbstbeschreibungsfähigkeit, falsche Farben/Logos die Corporate Identity.\nMerke: Mangel – Prinzip – Vorschlag: alle drei Teile gehören in die Antwort.",
     "verweis": "Modul 04, Abschnitt 4.7 – Bildschirmausgabemasken und ISO 9241-110",
@@ -12383,6 +13319,97 @@
     "verweis": "Modul 04, Abschnitt 4.7 – UML-Klassendiagramm",
     "wissenspunkt": {
       "id": "M04-uml-klassendiagramm",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M04-939",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Lastenheft"
+    },
+    "modul": "M04",
+    "thema": "Lastenheft & Pflichtenheft",
+    "gebiet": "A1",
+    "typ": "rechenweg",
+    "schwierigkeit": 4,
+    "frage": "Für ein Auftragssystem der Sander Möbelwerke GmbH sind 80.000 € Budget vorgesehen, das um 20 % gekürzt wird. Kosten der Anforderungen: Musskriterium 1: 30.000 €, Musskriterium 2: 26.000 €, Kannkriterium A: 12.000 €, Kannkriterium B: 10.000 €. Berechne das gekürzte Budget und den Betrag, um den die Kosten gesenkt werden müssen.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "summe",
+        "name": "Kosten aller Anforderungen in €",
+        "wert": 78000,
+        "punkte": 1
+      },
+      {
+        "id": "budget",
+        "name": "Gekürztes Budget in €",
+        "wert": 64000.0,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Einzusparender Betrag",
+      "wert": 14000,
+      "punkte": 1,
+      "folge": "summe-budget"
+    },
+    "musterweg": [
+      "Kosten: 30.000 € + 26.000 € + 12.000 € + 10.000 € = 78.000 €",
+      "Budget: 80.000 € · 0,80 = 64.000 €",
+      "Einsparung: 78.000 € − 64.000 € = 14.000 €"
+    ],
+    "erklaerungKurz": "Gekürztes Budget 64.000 €, Kosten 78.000 € – es müssen 14.000 € eingespart werden (nur Kannkriterien sind verhandelbar).",
+    "erklaerungLang": "Wird das Budget gekürzt, müssen Anforderungen mit mindestens dem Differenzbetrag gestrichen werden.\n• Kosten: 30.000 € + 26.000 € + 12.000 € + 10.000 € = 78.000 €\n• Budget: 80.000 € · 0,80 = 64.000 €\n• Einsparung: 78.000 € − 64.000 € = 14.000 €\nMerke: Gestrichen werden nur Kannkriterien, Musskriterien bleiben im Lastenheft.",
+    "verweis": "Modul 04, Abschnitt 4.1 – Lastenheft vs. Pflichtenheft",
+    "wissenspunkt": {
+      "id": "M04-abnahme-aenderung",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M04-938",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.01 Pflichtenheft"
+    },
+    "modul": "M04",
+    "thema": "Lastenheft & Pflichtenheft",
+    "gebiet": "A1",
+    "typ": "rechenweg",
+    "schwierigkeit": 4,
+    "frage": "Das Pflichtenheft der Bode Kunststofftechnik GmbH für 40 Arbeitsplätze ist freigegeben. Danach verlangt der Auftraggeber sechs zusätzliche Arbeitsplätze. Der Auftragnehmer kalkuliert je Arbeitsplatz 3 Stunden zu 85 €. Berechne die zusätzlichen Stunden und den Mehrpreis über den Änderungsantrag.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "std",
+        "name": "Zusätzliche Stunden",
+        "wert": 18,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Mehrpreis",
+      "wert": 1530,
+      "punkte": 1,
+      "folge": "std*85"
+    },
+    "musterweg": [
+      "Zusätzliche Stunden: 6 · 3 = 18 h",
+      "Mehrpreis: 18 h · 85 €/h = 1.530 €"
+    ],
+    "erklaerungKurz": "6 Arbeitsplätze · 3 h = 18 h; 18 h · 85 € = 1.530 € Mehrpreis.",
+    "erklaerungLang": "Nach der Freigabe läuft jede Erweiterung über einen Änderungsantrag mit eigenem Mehrpreis.\n• Zusätzliche Stunden: 6 · 3 = 18 h\n• Mehrpreis: 18 h · 85 €/h = 1.530 €\nMerke: Mehrpreis = zusätzliche Menge · Stunden je Einheit · Stundensatz.",
+    "verweis": "Modul 04, Abschnitt 4.1 – Lastenheft vs. Pflichtenheft",
+    "wissenspunkt": {
+      "id": "M04-abnahme-aenderung",
       "naehe": "kern"
     }
   }

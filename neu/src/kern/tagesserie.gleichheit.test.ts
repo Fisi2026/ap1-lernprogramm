@@ -32,12 +32,20 @@ const Lroh = requireCjs(altQuelle(WURZEL, "logik.js"));
    die alte App kennt sie nicht (Gebiet undefined) und rechnet das schwaechste Gebiet darum anders. Verglichen wird wie in
    lernen.gleichheit.test.ts nur der Bestand, fuer den alte und neue Regel gleich sein sollen. Seit M03-048 (VLAN, B2)
    wich Stand 46 ab; vorher war der Vergleich nur zufaellig gruen. */
-const K2_THEMEN = new Set(["M06:RAID-Systeme", "M06:IDS/IPS", "M03:Netzwerktopologien"]);
-const FRAGEN = ALLE_FRAGEN.filter((f) => !K2_THEMEN.has(f.modul + ":" + f.thema));
+/* M04:Netzwerktopologien fehlte hier (in lernen.gleichheit.test.ts seit K2 dabei); bis Runde 426 verdeckte das B2-Gebiet von
+   M04|Subnetting die Luecke (gemessen 17.12.2026: Stand 101, alt B3, neu B2 nur aus diesen 3 Fragen). */
+const K2_THEMEN = new Set(["M06:RAID-Systeme", "M06:IDS/IPS", "M03:Netzwerktopologien", "M04:Netzwerktopologien"]);
+/* Runde 426 (Nutzer-Entscheid 17.12.2026 „nach aktuellem Katalog“): M04|Subnetting ist A3 (AP1); die eingefrorene alte App
+   fuehrt es als B2. Seine Fragen werden wie K2 nicht mit der alten App verglichen, sondern auf die neue Regel geprueft. */
+const K426 = "M04:Subnetting";
+const FRAGEN = ALLE_FRAGEN.filter((f) => !K2_THEMEN.has(f.modul + ":" + f.thema) && f.modul + ":" + f.thema !== K426);
 it("K2-Ausschluss trifft genau die AP2-Themen der Klausur", () => {
   const raus = ALLE_FRAGEN.length - FRAGEN.length;
   expect(raus).toBeGreaterThan(40);
   expect(ALLE_FRAGEN.filter((f) => K2_THEMEN.has(f.modul + ":" + f.thema)).every((f) => f.gebiet === "B2")).toBe(true);
+  const k426 = ALLE_FRAGEN.filter((f) => f.modul + ":" + f.thema === K426);
+  expect(k426.length).toBeGreaterThan(0);
+  expect(k426.every((f) => f.gebiet === "A3")).toBe(true);
 });
 
 const POOL_INDEX: Record<string, Frage> = {};

@@ -196,6 +196,8 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
     for (const [art, e] of Object.entries(gen.GENERATOREN).filter(([a]) => !gen.K3_ARTEN.includes(a))) {
       const alt = L.GENERATOREN[art] as Record<string, unknown>;
       const { fn: _a, ...meta } = e; const { fn: _b, ...metaAlt } = alt;
+      /* Runde 426 (Nutzer-Entscheid 17.12.2026 „nach aktuellem Katalog“): subnetting ist AP1 – die alte App fuehrt ap2: true. */
+      if (art === "subnetting") { expect(metaAlt.ap2, art).toBe(true); expect(meta.ap2, art).toBeUndefined(); delete metaAlt.ap2; }
       expect(meta, art).toEqual(metaAlt);
       for (let s = 1; s <= 50; s++) gleichBisAufMehrAntworten(e.fn(seed(s)), (alt.fn as Fn)(seed(s)), art + "#" + s);
     }

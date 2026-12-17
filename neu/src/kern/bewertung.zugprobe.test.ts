@@ -101,10 +101,14 @@ describe("P3: Strich-Zelle und Minus", () => {
   });
 });
 
-describe("P3-Rest: Lueckentext Zahl + Einheit (M04-058, M03-783, M06-092, M06-045, M06-551, M06-028)", () => {
+describe("P3-Rest: Lueckentext Zahl + Einheit (M04-058, M06-552, M06-092, M06-045, M06-551, M06-028)", () => {
+  /* M03-783 ist seit Runde 426 rechenweg; im Pool gibt es keine lueckentext-Frage mit Zahl >= 1000 mehr (gemessen 17.12.).
+     Den Tausenderpunkt-mit-Einheit-Fall prueft deshalb gradeLuecke an den frueheren M03-783-Luecken (Stand cf31626). */
+  const usv = [["1200", "1200 W", "1.200"], ["1500", "1500 W", "1.500"], ["1875", "1875 VA", "1.875"]];
   it("Einheit nach der Zahl, Tausenderpunkt UND Einheit zusammen", () => {
     expect(grade(frage("M04-058"), ["4 Bits", "28", "240", "14 Hosts", "96"])).toBe(true);
-    expect(grade(frage("M03-783"), ["1.200 W", "1.500 W", "1.875 VA"])).toBe(true);
+    usv.forEach((l, i) => expect(gradeLuecke(l, ["1.200 W", "1.500 W", "1.875 VA"][i])).toBe(true));
+    expect(grade(frage("M06-552"), ["18 TB", "15 Terabyte", "12", "9 TB"])).toBe(true);
     expect(grade(frage("M06-092"), ["4", "6", "2 Platten", "240 €"])).toBe(true);
     expect(grade(frage("M06-092"), ["4", "6", "2", "240 Euro"])).toBe(true);
     expect(grade(frage("M06-045"), ["16 TB", "2 Platten"])).toBe(true);
@@ -113,8 +117,10 @@ describe("P3-Rest: Lueckentext Zahl + Einheit (M04-058, M03-783, M06-092, M06-04
   });
   it("falsche Einheit, wenn die Loesung eine traegt, bleibt falsch; falsche Zahl auch", () => {
     expect(grade(frage("M06-028"), ["6 GB", "4"])).toBe(false);
-    expect(grade(frage("M03-783"), ["1.200 VA", "1500", "1875"])).toBe(false);
-    expect(grade(frage("M03-783"), ["1.300 W", "1500", "1875"])).toBe(false);
+    expect(gradeLuecke(usv[0], "1.200 VA")).toBe(false);
+    expect(gradeLuecke(usv[0], "1.300 W")).toBe(false);
+    expect(grade(frage("M06-552"), ["18 GB", "15", "12", "9"])).toBe(false);
+    expect(grade(frage("M06-552"), ["19 TB", "15", "12", "9"])).toBe(false);
     expect(gradeLuecke(["240"], "240 Äpfel")).toBe(false);
   });
 });

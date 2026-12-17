@@ -258,6 +258,51 @@
     "schwierigkeit": 3,
     "frage": "Ein IT-Sicherheitsprojekt hat folgende Risiken identifiziert: R1 (Ausfall eines Schlüssel-Mitarbeiters, E=2, S=5, Prio=10) und R2 (Verzögerung bei Hardware-Lieferung, E=3, S=4, Prio=12). Benennen Sie für jedes Risiko eine geeignete Maßnahme und ihren Maßnahmentyp (Vermeiden, Vermindern, Übertragen, Akzeptieren).",
     "musterloesung": "R1 (E=2, S=5, Prio=10): Maßnahme „Wissenstransfer und Dokumentation etablieren, Vertretungsregelung definieren“ – Maßnahmentyp: Vermindern (die Schadenshöhe S sinkt, weil Wissen verteilt ist und eine Vertretung einspringen kann; der Ausfall selbst — also E — lässt sich dadurch nicht verhindern). R2 (E=3, S=4, Prio=12): Maßnahme „Zweiter Lieferant als Backup suchen, früher bestellen“ – Maßnahmentyp: Vermindern (Verminderung der Eintrittswahrscheinlichkeit E durch frühzeitige Bestellung und Backup-Quelle).",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Maßnahme R1: Wissenstransfer, Dokumentation oder Vertretungsregelung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Wissenstransfer",
+              "Dokumentation",
+              "Vertretung",
+              "Vertretungsregelung",
+              "Stellvertretung"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Maßnahme R2: zweiter Lieferant bzw. frühere Bestellung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Lieferant",
+              "Backup",
+              "früher bestellen",
+              "frühzeitig bestellen",
+              "Ausweichlieferant"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Maßnahmentyp Vermindern (für beide Risiken)",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Vermindern",
+              "Verminderung",
+              "vermindert",
+              "Risikoverminderung"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "R1 hat extreme Schadenshöhe (S=5, Projektausfall), daher Maßnahmen zur Verminderung. R2 hat mittlere Priorität und kann durch Planung und Ausweichoptionen gemindert werden.",
     "erklaerungLang": "Risiko = Eintrittswahrscheinlichkeit (E) × Schadensausmaß (S).\n• R1: niedrige Wahrscheinlichkeit (2), aber katastrophaler Schaden (5) → Verminderung (Dokumentation, Wissenstransfer, Vertretung).\n• R2: höhere Wahrscheinlichkeit (3), moderater Schaden (4) → frühe Bestellung und Lieferanten-Backup senken die Wahrscheinlichkeit.\nMerke: Beide Maßnahmen sind präventiv – sie setzen an, bevor das Risiko eintritt.",
     "verweis": "Modul 01, Abschnitt 1.2 – Risikoanalyse und Maßnahmentypen",
@@ -293,52 +338,53 @@
       "grund": "ZPA 2024: T1-01.02 Vor-/Nachkalkulation"
     },
     "modul": "M01",
+    "thema": "Machbarkeit & Kalkulation",
+    "gebiet": "A1",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Tannbergs Buchhandel KG kalkuliert ein Datenmigrationsprojekt. Vorkalkulation: 120 Std. à 80 €/Std. Nachkalkulation: tatsächlich 130 Std. à 80 €/Std. Berechne die Kosten beider Kalkulationen und die Abweichung der Nachkalkulation von der Vorkalkulation in Prozent (auf zwei Nachkommastellen gerundet).",
+    "einheit": "%",
+    "zwischen": [
+      {
+        "id": "vor",
+        "name": "Vorkalkulation in €",
+        "wert": 9600,
+        "punkte": 1
+      },
+      {
+        "id": "nach",
+        "name": "Nachkalkulation in €",
+        "wert": 10400,
+        "punkte": 1
+      },
+      {
+        "id": "abw",
+        "name": "Abweichung in €",
+        "wert": 800,
+        "punkte": 1,
+        "folge": "nach-vor"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Abweichung in Prozent",
+      "wert": 8.33,
+      "punkte": 1,
+      "toleranz": 0.01,
+      "folge": "abw/vor*100"
+    },
+    "musterweg": [
+      "120 · 80 € = 9.600 €",
+      "130 · 80 € = 10.400 €",
+      "10.400 € − 9.600 € = 800 €",
+      "800 € / 9.600 € · 100 = 8,33 %"
+    ],
+    "erklaerungKurz": "Beide Kalkulationen ausrechnen, die Differenz (800 €) auf die Vorkalkulation beziehen: 8,33 % über Plan.",
+    "erklaerungLang": "Die Abweichung der Nachkalkulation wird in Prozent der Vorkalkulation (dem Plan) angegeben.\n• 120 · 80 € = 9.600 €\n• 130 · 80 € = 10.400 €\n• 10.400 € − 9.600 € = 800 €\n• 800 € / 9.600 € · 100 = 8,33 %\nMerke: Prozentuale Abweichung = (Ist − Plan) / Plan · 100 – der Plan ist die Bezugsgröße.",
+    "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
     "wissenspunkt": {
       "id": "M01-kalkulation",
       "naehe": "kern"
-    },
-    "thema": "Machbarkeit & Kalkulation",
-    "gebiet": "A1",
-    "typ": "freitext",
-    "schwierigkeit": 3,
-    "rechner": true,
-    "frage": "Die Tannbergs Buchhandel KG kalkuliert ein Datenmigrationsprojekt: Vorkalkulation: 120 Std. à 80 €/Std. = 9.600 €. Nachkalkulation: tatsächlich 130 Std. à 80 €/Std. = 10.400 €. Bewerten Sie die Abweichung und geben Sie zwei mögliche Ursachen an.",
-    "musterloesung": "Abweichung: 10.400 € − 9.600 € = +800 € (8,3 % über Budget). Die Schätzung war zu optimistisch. Mögliche Ursachen: (1) Datenqualität/Altlasten waren schlechter als erwartet, Reinigung dauerte länger; (2) Unvorhergesehene Kompatibilitätsprobleme bei der Migration, zusätzliche Tests nötig. Lehre: Datenanalyse im Vorfeld intensivieren, Puffer für komplexe Daten einplanen.",
-    "erklaerungKurz": "Die tatsächliche Arbeit war 10 Stunden aufwändiger. Eine Überschreitung um 8,3 % liegt über der Faustregel von etwa 5 % und deutet auf Schätzfehler hin.",
-    "erklaerungLang": "Der Vergleich von Vor- und Nachkalkulation zeigt, wie gut geschätzt wurde.\n• Eine Abweichung von 8,3 % liegt über der Faustregel (bis etwa 5 % gelten als tolerierbar, Modul 07, Abschnitt 7.7) – die Ursache gehört in die Lessons Learned.\n• Sie deutet auf unterschätzte Komplexität hin – typisch bei Datenmigrationen, die versteckte Inkonsistenzen offenlegen.\n• Besser: erst eine explorative Phase, Datenvolumen und -struktur analysieren, 10–15 % Puffer für Altlasten einplanen.\nMerke: Kleine Abweichungen sind normal; wichtig ist, die Ursache zu verstehen.",
-    "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
-    "schluesselbegriffe": {
-      "pflicht": [
-        [
-          "Abweichung",
-          "Kostenabweichung",
-          "Differenz",
-          "über Plan",
-          "teurer als geplant",
-          "Mehrkosten"
-        ],
-        [
-          "800",
-          "800 EUR"
-        ],
-        [
-          "Datenqualität",
-          "Kompatibilität",
-          "Altlasten",
-          "Schätzung",
-          "unterschätzt",
-          "Anforderungen",
-          "Probleme",
-          "zu niedrig geschätzt",
-          "Altdaten"
-        ]
-      ],
-      "kuer": [
-        "Nachkalkulation",
-        "Puffer",
-        "Budget",
-        "optimistisch"
-      ]
     }
   },
   {
@@ -465,6 +511,68 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Kritischer Weg",
     "musterloesung": "Der kritische Weg ist die längste Vorgangskette (Verkettung von Vorgängen mit Abhängigkeiten) in einem Netzplan, auf der alle Vorgänge Gesamtpuffer = 0 haben. Diese Kette bestimmt die Gesamtprojektdauer. Verzögerungen auf dem kritischen Weg führen unmittelbar zu Projektverzögerungen. Nicht-kritische Vorgänge (mit GP > 0) haben Spielraum und können verzögert werden, ohne das Projekt zu gefährden. Das Projekt ist nur dann pünktlich, wenn der kritische Weg eingehalten wird.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "längste Vorgangskette bzw. längster Weg im Netzplan",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "längste",
+              "längster",
+              "längsten",
+              "Länge"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Gesamtpuffer (GP) ist 0",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Gesamtpuffer",
+              "GP",
+              "kein Puffer",
+              "keinen Puffer",
+              "ohne Puffer",
+              "Puffer 0",
+              "Puffer null",
+              "Puffer von 0",
+              "Puffer gleich null"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "bestimmt die Gesamtprojektdauer",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Projektdauer",
+              "Gesamtdauer",
+              "Gesamtprojektdauer",
+              "Dauer des Projekts"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Verzögerung verschiebt den Projektendtermin",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Verzögerung",
+              "verzögert",
+              "verschiebt",
+              "verlängert",
+              "Verzug"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Der kritische Weg ist die längste ununterbrochene Vorgangskette ohne Puffer (GP = 0) und bestimmt die Gesamtprojektdauer.",
     "erklaerungLang": "Im Netzplan gibt es oft mehrere Pfade von Start bis Ende; der längste ist der kritische Weg – daher „kritisch“ für die Projektdauer.\n• Alle Vorgänge dort haben GP = 0, also keine zeitliche Flexibilität.\n• Jede Verzögerung auf dem kritischen Weg verlängert das ganze Projekt.\n• Andere Pfade haben Puffer (GP > 0) und dürfen um bis zu dieser Zeit verzögert werden.\nMerke: Die Projektleitung überwacht den kritischen Weg besonders intensiv.",
     "verweis": "Modul 01, Abschnitt 1.1 – Kritischer Weg",
@@ -510,6 +618,68 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Lessons Learned",
     "musterloesung": "Lessons Learned ist eine systematische Dokumentation von Erfahrungen nach Projektabschluss. Das Team reflektiert: Was lief gut? Was hätte besser laufen können? Welche Fehler möchten wir nicht wiederholen? Welche Best Practices sollten ins nächste Projekt übernommen werden? Diese Erkenntnisse werden dokumentiert und in eine Lessons-Learned-Datenbank aufgenommen, damit andere Projekte daraus lernen können. Das fördert kontinuierliche Verbesserung und Wissenssicherung.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Reflexion nach Projektabschluss",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Projektabschluss",
+              "Projektende",
+              "nach dem Projekt",
+              "nach Abschluss",
+              "abgeschlossen"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Was lief gut, was schlecht, welche Fehler",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "gut",
+              "schlecht",
+              "Fehler",
+              "besser",
+              "Probleme"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Erkenntnisse werden dokumentiert",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "dokumentiert",
+              "dokumentieren",
+              "festgehalten",
+              "festhalten",
+              "schriftlich",
+              "Datenbank"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Nutzen für künftige Projekte (Wissenssicherung)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "künftige",
+              "nächste",
+              "andere Projekte",
+              "Folgeprojekte",
+              "Wissenssicherung",
+              "Verbesserung"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Lessons Learned ist die dokumentierte Reflexion von Erfolgen und Misserfolgen nach Projektabschluss zur kontinuierlichen Verbesserung.",
     "erklaerungLang": "Nach Projektende ist die Reflexion wichtig – typische Fragen:\n• Warum gab es Verzögerungen?\n• Welche Anforderungen waren unklar?\n• Welche Risiken hätte man früher erkennen können?\n• Welche Kommunikationsstrukturen waren erfolgreich?\n• „Lessons Learned“ hält diese Einsichten schriftlich und zentral fest.\nMerke: In Scrum heißt diese Praxis „Sprint-Retrospektive“ (nach jedem Sprint) – so lernt das Team laufend.",
     "verweis": "Modul 01, Abschnitt 1.1 – Lessons Learned",
@@ -1154,6 +1324,84 @@
     "schwierigkeit": 4,
     "frage": "Ein Kunde möchte eine Netzwerkmodernisierung, die nach Ihrer Schätzung 40 Personentage und 60.000 Euro Material kostet. Sein Budget beträgt 45.000 Euro insgesamt, der Termin ist in acht Wochen gesetzt. Erläutern Sie, wie Sie mit dieser Lage umgehen.",
     "musterloesung": "Ausgangspunkt: Budget und Umfang passen nicht zusammen – allein das Material übersteigt das Gesamtbudget. Das ist kein Verhandlungsspielraum, sondern ein Widerspruch, der vor Vertragsschluss aufzulösen ist. Vorgehen: (1) Zahlen prüfen und belegen: Schätzung nachvollziehbar aufschlüsseln (Material, Personentage, Puffer), damit die Aussage nicht als Verhandlungstaktik erscheint. (2) Das magische Dreieck offenlegen: Umfang, Zeit und Kosten lassen sich nicht gleichzeitig festhalten. Bleibt das Budget fest, muss der Umfang sinken oder der Termin fallen. (3) Handlungsoptionen anbieten statt nur abzulehnen: Umfang reduzieren (nur kritische Bereiche modernisieren, Rest später), stufenweise Umsetzung über zwei Haushaltsjahre, günstigere Komponenten mit dokumentierten Einbußen, Miet- oder Leasingmodell zur Verteilung der Zahlungen. (4) Risiken benennen: Ein Projekt, das mit unrealistischem Budget begonnen wird, endet in Nachforderungen, Streit über den Leistungsumfang oder einer halbfertigen Anlage – das schadet beiden Seiten mehr als eine unbequeme Absage. (5) Ergebnis schriftlich festhalten: Welche Variante der Kunde wählt und welche Leistungen dadurch entfallen, gehört ins Angebot beziehungsweise in eine Änderungsvereinbarung. Fachlich falsch wäre: den Auftrag zum Wunschpreis annehmen und auf Nachträge hoffen; die Schätzung ohne sachlichen Grund kleinrechnen; oder pauschal ablehnen, ohne dem Kunden eine gangbare Alternative zu zeigen.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Widerspruch erkennen und Schätzung belegen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Widerspruch",
+              "übersteigt",
+              "passt nicht",
+              "aufschlüsseln",
+              "belegen",
+              "Schätzung"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "magisches Dreieck: Umfang, Zeit, Kosten",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "magisches Dreieck",
+              "Dreieck",
+              "Umfang",
+              "Zeit und Kosten"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Optionen anbieten: Umfang reduzieren oder stufenweise umsetzen",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Umfang reduzieren",
+              "Umfang verringern",
+              "stufenweise",
+              "Teilprojekt",
+              "priorisieren",
+              "Alternative",
+              "Variante",
+              "Leasing"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Risiken benennen (Nachforderungen, Streit)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Nachforderung",
+              "Nachforderungen",
+              "Nachträge",
+              "Streit",
+              "Risiko",
+              "Risiken"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Ergebnis schriftlich festhalten",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "schriftlich",
+              "Angebot",
+              "Änderungsvereinbarung",
+              "dokumentieren",
+              "festhalten"
+            ]
+          ]
+        }
+      ]
+    },
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -1524,6 +1772,81 @@
     "erklaerungLang": "Das Ziel „Performance verbessern“ ist subjektiv – niemand kann prüfen, ob es erfüllt ist. SMART macht es konkret:\n• S – Spezifisch: Latenz unter 50 ms.\n• M – Messbar: in Millisekunden, über Monitoring.\n• A – Attraktiv: ein schnelleres Netzwerk nützt allen.\n• R – Realistisch: moderne Hardware ermöglicht das.\n• T – Terminiert: bis 31.12.2026.\nMerke: Erst wenn alle fünf Kriterien erfüllt sind, ist Erfolg objektiv überprüfbar.",
     "verweis": "Modul 01, Abschnitt 1.1 – SMART-Ziele",
     "musterloesung": "Beispiel einer SMART-Formulierung: „Die durchschnittliche Netzwerk-Latenz zwischen den Arbeitsplätzen und dem Fileserver wird bis zum 31.12. dieses Jahres von 80 ms auf unter 50 ms gesenkt; gemessen wird wöchentlich per Monitoring-Tool.“ Spezifisch: Latenz Arbeitsplätze↔Fileserver (nicht „Performance allgemein“). Messbar: Zielwert unter 50 ms, Messverfahren definiert. Attraktiv/Akzeptiert: schnellere Zugriffe nützen allen Mitarbeitern. Realistisch: von 80 auf 50 ms ist technisch erreichbar (z. B. Switch-Upgrade). Terminiert: Stichtag 31.12.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Spezifisch: konkrete, eindeutige Größe",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Spezifisch",
+              "Specific",
+              "konkret",
+              "eindeutig"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Messbar: Zielwert und Messverfahren",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Messbar",
+              "Measurable",
+              "Zielwert",
+              "quantifizierbar",
+              "messen",
+              "gemessen"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Attraktiv bzw. akzeptiert",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Attraktiv",
+              "Akzeptiert",
+              "Akzeptanz",
+              "Attractive",
+              "nützt"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Realistisch bzw. erreichbar",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Realistisch",
+              "Realistic",
+              "erreichbar",
+              "machbar"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Terminiert: Stichtag",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Terminiert",
+              "Time-bound",
+              "Stichtag",
+              "Termin",
+              "Frist",
+              "Deadline",
+              "zeitgebunden"
+            ]
+          ]
+        }
+      ]
+    },
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -1562,41 +1885,44 @@
       "grund": "ZPA 2024: T1-01.02 Vorkalkulation"
     },
     "modul": "M01",
+    "thema": "Machbarkeit & Kalkulation",
+    "gebiet": "A1",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Kolbeck Getränkevertrieb GmbH kalkuliert ein Hardwaremigrationsprojekt. Position 1: Techniker-Stunden, 24 h à 85 €/h. Position 2: Material pauschal 1.200 €. Position 3: Anfahrten, 3 × 40 €. Berechne die Angebotssumme (netto, ohne Umsatzsteuer).",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "p1",
+        "name": "Position 1: Techniker in €",
+        "wert": 2040,
+        "punkte": 1
+      },
+      {
+        "id": "p3",
+        "name": "Position 3: Anfahrten in €",
+        "wert": 120,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Angebotssumme netto",
+      "wert": 3360,
+      "punkte": 2,
+      "folge": "p1+1200+p3"
+    },
+    "musterweg": [
+      "24 · 85 € = 2.040 €",
+      "3 · 40 € = 120 €",
+      "2.040 € + 1.200 € + 120 € = 3.360 €"
+    ],
+    "erklaerungKurz": "Jede Position einzeln ausrechnen (Stunden · Satz, Anzahl · Anfahrt), dann alle drei addieren: 3.360 € netto.",
+    "erklaerungLang": "Die Vorkalkulation addiert Personal, Material und Nebenkosten zur Angebotssumme.\n• 24 · 85 € = 2.040 €\n• 3 · 40 € = 120 €\n• 2.040 € + 1.200 € + 120 € = 3.360 €\nMerke: Erst die Positionen mit Menge und Preis ausrechnen, dann alles zur Summe addieren; die Umsatzsteuer kommt erst danach.",
+    "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
     "wissenspunkt": {
       "id": "M01-kalkulation",
       "naehe": "kern"
-    },
-    "thema": "Machbarkeit & Kalkulation",
-    "gebiet": "A1",
-    "typ": "freitext",
-    "schwierigkeit": 3,
-    "rechner": true,
-    "frage": "Die Kolbeck Getränkevertrieb GmbH kalkuliert ein Hardwaremigrationsprojekt. Position 1: Techniker-Stunden, 24 h à 85 €/h. Position 2: Material (Speicher, Netzwerkkomponenten) pauschal 1.200 €. Position 3: Anfahrten, 3 × 40 € (vor Ort). Berechne die Angebotssumme (netto, ohne Umsatzsteuer) Schritt für Schritt.",
-    "musterloesung": "Position 1: Techniker 24 h × 85 €/h = 2.040 €. Position 2: Material = 1.200 €. Position 3: Anfahrten 3 × 40 € = 120 €. Angebotssumme (Netto) = 2.040 + 1.200 + 120 = 3.360 €. (Brutto bei 19 % MwSt.: 3.360 × 1,19 = 3.998,40 €, falls verlangt.)",
-    "erklaerungKurz": "Vorkalkulation addiert Materialkosten (Wareneinkauf), Personaleinsatz (Stundensätze) und Nebenkosten (Anfahrt). Summe = Angebot.",
-    "erklaerungLang": "Die Vorkalkulation ist die Kostenschätzung vor Projektstart und bildet die Angebotsbasis.\n• Personaleinsatz: Technikerstunden × Stundensatz (hier 24 h × 85 €/h).\n• Material: Hardware zu durchschnittlichen Einkaufspreisen oder pauschal.\n• Nebenkosten: Anfahrten, Übernachtung usw.\n• Die Summe muss konkurrenzfähig sein, aber auch Gewinn ermöglichen.\nMerke: Nach dem Projekt vergleicht die Nachkalkulation (tatsächliche Kosten) mit der Schätzung.",
-    "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
-    "schluesselbegriffe": {
-      "pflicht": [
-        [
-          "Angebotssumme",
-          "Gesamtsumme"
-        ],
-        [
-          "2.040",
-          "2040"
-        ],
-        [
-          "3.360",
-          "3360"
-        ]
-      ],
-      "kuer": [
-        "Netto",
-        "Material",
-        "Anfahrten",
-        "Techniker"
-      ]
     }
   },
   {
@@ -1766,6 +2092,71 @@
     "schwierigkeit": 3,
     "frage": "Ein IT-Helpdesk plant, einen Chatbot (KI-basiert) zur automatischen Ticket-Klassifizierung und FAQ-Beantwortung einzuführen. Nennen Sie zwei Chancen und zwei Grenzen dieser KI-Anwendung.",
     "musterloesung": "Chancen: (1) Schnellere Ticket-Bearbeitung: Chatbot klassifiziert häufige Anfragen sofort, leitet richtig weiter, reduziert manuelle Eingabe. (2) 24/7-Verfügbarkeit: Chatbot antwortet nachts/am Wochenende, verbessert Kundenerlebnis. Grenzen: (1) Mehrdeutige oder komplexe Anfragen werden fehlinterpretiert, echte Techniker sind nötig. (2) Emotionale/kritische Tickets brauchen Empathie und Verständnis – KI erkennt Kundenfrust nicht zuverlässig (Stimmungsanalyse hilft nur begrenzt), Empathie fehlt.",
+    "punkteliste": {
+      "nennungen": 4,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Chance: schnellere Bearbeitung durch automatische Klassifizierung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "schneller",
+              "Klassifizierung",
+              "klassifiziert",
+              "automatisch",
+              "Entlastung",
+              "weiterleiten"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Chance: rund um die Uhr verfügbar",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "24/7",
+              "rund um die Uhr",
+              "Verfügbarkeit",
+              "nachts",
+              "Wochenende"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Grenze: komplexe oder mehrdeutige Anfragen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "mehrdeutig",
+              "komplex",
+              "komplexe",
+              "fehlinterpretiert",
+              "falsch eingeordnet",
+              "Fehlklassifizierung",
+              "Techniker"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Grenze: keine Empathie bei emotionalen Anfragen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Empathie",
+              "emotional",
+              "Frust",
+              "Kundenfrust",
+              "Mensch",
+              "Kundenzufriedenheit"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "KI automatisiert Routine (FAQ, Klassifizierung), kann aber Komplexes und Emotionales nicht handhaben. Hybrid (KI + Mensch) ist das Ziel.",
     "erklaerungLang": "KI-Chatbots (KI = Künstliche Intelligenz) skalieren den Support: Sie beantworten häufige Fragen sofort und sind rund um die Uhr verfügbar. Aber sie haben Grenzen:\n• Neue Problemtypen erkennen sie nicht (trainiert auf historische Daten).\n• Mehrdeutige Anfragen („E-Mail funktioniert nicht“ – Authentifizierung? Speicher? Netzwerk?) werden falsch klassifiziert.\n• Kundenfrust erkennen sie schlecht – ein frustrierter Kunde braucht einen Menschen, keinen Bot.\nMerke: Chatbot für Standardfälle, Mensch prüft die Fehlklassifizierungen.",
     "verweis": "Modul 01, Abschnitt 1.3 – KI im Support",
@@ -1890,6 +2281,77 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Meilenstein",
     "musterloesung": "Ein Meilenstein ist ein zeitpunktbezogenes Ereignis in einem Projekt, das ein wichtiges Zwischenziel oder eine Etappe markiert. Es hat die Dauer 0 (ist ein Punkt in der Zeit, kein Vorgang). Beispiele: ‚Anforderungen freigegeben‘, ‚Hardware bestellt‘, ‚Testing abgeschlossen‘, ‚Go-Live‘. Meilensteine dienen der Projekt-Kontrolle: Sie ermöglichen regelmäßige Statusüberprüfungen und Stakeholder-Kommunikation. Im Gantt-Diagramm werden Meilensteine als Rauten oder Diamanten dargestellt.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Ereignis bzw. Zeitpunkt im Projekt",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Zeitpunkt",
+              "Ereignis",
+              "Punkt in der Zeit"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Dauer 0, kein Vorgang",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Dauer 0",
+              "Dauer null",
+              "keine Dauer",
+              "Dauer von 0",
+              "Dauer von null"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "markiert ein wichtiges Zwischenziel bzw. eine Etappe",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Zwischenziel",
+              "Etappe",
+              "Checkpoint",
+              "Meilenstein markiert",
+              "Teilergebnis"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "dient der Projektkontrolle bzw. Statusprüfung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Kontrolle",
+              "Statusüberprüfung",
+              "Status",
+              "Stakeholder",
+              "Projektkontrolle"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "im Gantt-Diagramm als Raute dargestellt",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Raute",
+              "Diamant",
+              "Rauten",
+              "Diamanten"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Meilenstein = Kontrollpunkt im Projekt mit Dauer 0; markiert ein Zwischenziel oder Deliverable-Freigabe.",
     "erklaerungLang": "Vorgänge haben eine Dauer und stehen für Arbeit; Meilensteine sind Ereignisse und bedeuten „etwas ist erreicht“.\n• Sie zerlegen ein großes Projekt in kleinere Checkpoints.\n• Beispiel: in einem 12-Monats-Projekt nach Monat 1 (Anforderung), Monat 3 (Design), Monat 6 (Beta-Test), Monat 12 (Go-Live).\n• Verzögert sich ein Meilenstein, werden Maßnahmen eingeleitet.\n• Meilensteine sind oft auch Zahlungsanker („Zahlungsfreigabe nach Beta-Test abgeschlossen“).\nMerke: Meilenstein = Zeitpunkt zur Kontrolle, kein Arbeitspaket.",
     "verweis": "Modul 01, Abschnitt 1.1 – Meilensteine",
@@ -1937,6 +2399,81 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Sprint (im SCRUM-Kontext)",
     "musterloesung": "Ein Sprint ist ein fester, zeitlich begrenzter Arbeitsblock im SCRUM-Framework, typisch 1–4 Wochen (häufig 2 Wochen). Während eines Sprints arbeitet das Entwicklungsteam an einer definierten Menge Features (Sprint Backlog), die vom Product Owner priorisiert wurden. Am Ende jedes Sprints gibt es ein fertiges Inkrement (Funktionalität, die produktionsreif oder lieferbar ist). Der Ablauf ist iterativ: Nach der Sprint Review und Retrospektive beginnt der nächste Sprint mit angepassten Anforderungen. Das ermöglicht schnelle Feedbackschleifen und kontinuierliche Anpassung.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "fester, zeitlich begrenzter Block (1 bis 4 Wochen)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "zeitlich begrenzt",
+              "Timebox",
+              "Wochen",
+              "Zeitraum",
+              "Zeitabschnitt",
+              "fester Zeitraum"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "arbeitet Sprint Backlog bzw. Features ab (priorisiert vom Product Owner)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Sprint Backlog",
+              "Backlog",
+              "Features",
+              "Product Owner"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Ergebnis ist ein fertiges Inkrement",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Inkrement",
+              "fertiges Ergebnis",
+              "lauffähig",
+              "produktionsreif",
+              "Teilprodukt",
+              "etwas Fertiges"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "iterativ: danach beginnt der nächste Sprint",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "iterativ",
+              "wiederholt",
+              "Zyklus",
+              "nächster Sprint",
+              "nächsten Sprint",
+              "immer wieder"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Review und Retrospektive am Ende",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Review",
+              "Retrospektive",
+              "Retro",
+              "Sprint Review"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Ein Sprint ist ein 1–4 Wochen langer Arbeitsblock mit fixem Umfang, Ziel ist ein getestetes, potenziell lieferbares Inkrement.",
     "erklaerungLang": "Scrum zerlegt das Projekt in Sprints statt in lange, aufeinanderfolgende Phasen (wie Wasserfall). Jeder Sprint hat:\n• Planning: das Team wählt Features aus dem Product Backlog (der priorisierten Aufgabenliste).\n• Ausführung: tägliche Dailys, Fokus auf das Sprint-Ziel.\n• Review: Demo für die Stakeholder.\n• Retrospektive: das Team reflektiert Verbesserungen.\nMerke: Ergebnis jedes Sprints ist ein Inkrement (etwas Fertiges); geänderte Anforderungen kommen ins nächste Sprint Backlog – das macht Scrum flexibel und kundennah.",
     "verweis": "Modul 01, Abschnitt 1.1 – SCRUM und agile Methoden",
@@ -2398,6 +2935,67 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Retrospektive",
     "musterloesung": "Eine Retrospektive (kurz: Retro) ist ein Reflexions-Meeting am Ende einer Arbeitsphase (z. B. nach einem 2-Wochen-Sprint in SCRUM), in dem das Team gemeinsam überprüft: (1) Was lief gut? (2) Was könnte besser laufen? (3) Was tun wir konkret anders nächstes Mal? Oft wird ein strukturiertes Format verwendet: ‚Start–Stop–Continue‘: Was sollen wir STARTEN (Neue Praktiken), was STOPPEN (funktioniert nicht), was FORTSETZEN (funktioniert)? Ziel: Kontinuierliche Verbesserung des Prozesses und der Zusammenarbeit.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Reflexionsmeeting am Ende einer Arbeitsphase bzw. eines Sprints",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Reflexion",
+              "Rückblick",
+              "zurückschaut",
+              "überprüft",
+              "Meeting",
+              "reflektiert"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Leitfragen: was gut lief, was besser laufen kann",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "gut",
+              "besser",
+              "anders",
+              "Verbesserungen",
+              "Probleme"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Format Start-Stop-Continue",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Start-Stop-Continue",
+              "Start Stop Continue",
+              "starten",
+              "stoppen",
+              "fortsetzen",
+              "Start/Stop/Continue"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Ziel: kontinuierliche Verbesserung von Prozess und Zusammenarbeit",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Verbesserung",
+              "verbessern",
+              "Prozess",
+              "Zusammenarbeit"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Retrospektive ist die strukturierte Reflexion nach einer Phase, um Prozesse zu verbessern.",
     "erklaerungLang": "Im agilen Projektmanagement ist die Retrospektive zentral – sie fragt nicht „Haben wir die Features geschafft?“, sondern „Wie gut war unser PROZESS?“.\n• Start: „Wir wollen täglich 30 Minuten Sync statt E-Mail-Austausch.“\n• Stop: „Wir speichern Anforderungen nicht mehr im Wiki – alles ist in Tickets.“\n• Continue: „Die tägliche Standup-Runde bleibt (funktioniert).“\n• Oft moderiert der Scrum Master, damit die Retro psychologisch sicher ist (keine Schuldzuweisungen).\nMerke: Fokus auf den Prozess und auf Verbesserung, nicht auf Schuld.",
     "verweis": "Modul 01, Abschnitt 1.1 – Retrospektive und agile Reflexion",
@@ -4991,6 +5589,71 @@
     "schwierigkeit": 3,
     "frage": "Ihr Projektteam befindet sich in der Storming-Phase mit Konflikten zwischen Entwicklung und Anforderungsmanagement. Nennen Sie drei konkrete Maßnahmen, um das Team wieder in die Norming-Phase zu führen.",
     "musterloesung": "1. Moderation durch Projektleiter/Scrum Master: Strukturierte Moderation von Konflikten unter Regeln (aktives Zuhören, Ich-Aussagen). 2. Transparente Rollenklärung: Klar definieren, wer wofür zuständig ist, welche Schnittstellen es gibt, und gegenseitige Abhängigkeiten aufzeigen. 3. Gemeinsame Regeln aufstellen: Team entwickelt verbindliche Spielregeln (z. B. Daily Standup um 9:00, Entscheidungen müssen in 2 Tagen beantwortet sein). Optionale vierte Maßnahme: Team-Building-Aktivitäten außerhalb des Projekts (gemeinsames Mittagessen, Workshop) zur Beziehungsverbesserung.",
+    "punkteliste": {
+      "nennungen": 3,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Konflikte moderieren",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Moderation",
+              "moderieren",
+              "moderiert",
+              "Konfliktmoderation",
+              "Mediation",
+              "Konfliktgespräch"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Rollen und Zuständigkeiten klären",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Rollenklärung",
+              "Rollen klären",
+              "Zuständigkeit",
+              "Zuständigkeiten",
+              "Verantwortlichkeit",
+              "Verantwortlichkeiten",
+              "Aufgabenverteilung"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "gemeinsame Regeln vereinbaren",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Regeln",
+              "Spielregeln",
+              "Teamregeln",
+              "Vereinbarungen",
+              "Teamvereinbarung"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Team-Building-Aktivitäten",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Team-Building",
+              "Teambuilding",
+              "Teamevent",
+              "Teamaktivität",
+              "gemeinsames Essen",
+              "Workshop"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Aus Storming zu Norming: Moderation von Konflikten, Rollenklärung, Aufbau gemeinsamer Regeln und gegenseitiger Akzeptanz.",
     "erklaerungLang": "Die Storming-Phase überwindet man mit gezielten Maßnahmen.\n• Moderation: die Projektleitung moderiert Konflikte (z. B. Gewaltfreie Kommunikation, Harvard-Konzept) und lässt verschiedene Perspektiven zu Wort kommen.\n• Rollenklarheit: unklare Zuständigkeiten werden schriftlich dokumentiert und mit dem Team abgestimmt.\n• Regeln: das Team definiert Spielregeln für Kommunikation, Entscheidungen und Konfliktlösung.\n• Optional: soziale Aktivitäten außerhalb der Arbeit fördern das Vertrauen.\nMerke: Diese Maßnahmen sind typisch für Change-Management und Agile-Coaching.",
     "verweis": "Modul 01, Abschnitt 1.1 – Phasen der Teambildung (Tuckman-Modell)",
@@ -5474,6 +6137,76 @@
     "schwierigkeit": 3,
     "frage": "Die Geschäftsleitung der Barenberg Hotelbetriebe GmbH möchte einen KI-Chatbot im First-Level-Support einführen. Nennen und erläutern Sie zwei Chancen und zwei Grenzen bzw. Risiken dieses Vorhabens.",
     "musterloesung": "Chancen (zwei genügen): 1. Entlastung und Verfügbarkeit: Der Chatbot beantwortet Standardanfragen (z. B. Passwort zurücksetzen, bekannte Störungen) automatisch und rund um die Uhr; die Mitarbeiter im First-Level gewinnen Zeit für komplexere Fälle. 2. Schnellere und konsistente Erstreaktion: Anfragen werden sofort beantwortet oder vorqualifiziert (Kategorie, Priorität), Antworten stammen einheitlich aus der gepflegten Wissensdatenbank – das verkürzt Reaktionszeiten und unterstützt die SLA-Einhaltung. Grenzen/Risiken (zwei genügen): 1. Fehlerhafte Antworten: KI-Systeme können falsche oder erfundene Antworten liefern (Halluzinationen) und neue, untypische Störungsbilder falsch einordnen; komplexe Fälle müssen zuverlässig an menschliche Mitarbeiter eskaliert werden (Human in the Loop). 2. Datenschutz und Pflegeaufwand: Ticketinhalte können personenbezogene Daten enthalten (DSGVO beachten, insbesondere bei externen Cloud-KI-Diensten: Auftragsverarbeitung, Datenminimierung); außerdem müssen Wissensbasis und Modell laufend gepflegt und die Antwortqualität überwacht werden. Weitere mögliche Punkte: Akzeptanz bei Nutzern, fehlende Empathie bei verärgerten Anwendern, Kosten der Einführung.",
+    "punkteliste": {
+      "nennungen": 4,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Chance: Entlastung und Verfügbarkeit rund um die Uhr, erläutert",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Entlastung",
+              "entlastet",
+              "rund um die Uhr",
+              "24/7",
+              "Standardanfragen",
+              "Verfügbarkeit"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Chance: schnelle, einheitliche Erstreaktion bzw. SLA-Einhaltung, erläutert",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Erstreaktion",
+              "Reaktionszeit",
+              "Reaktionszeiten",
+              "SLA",
+              "vorqualifiziert",
+              "Wissensdatenbank",
+              "einheitlich"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Grenze: falsche oder erfundene Antworten, Eskalation nötig, erläutert",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Halluzination",
+              "Halluzinationen",
+              "falsche Antworten",
+              "erfunden",
+              "erfundene",
+              "eskaliert",
+              "Eskalation",
+              "Human in the Loop"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Grenze: Datenschutz, Pflegeaufwand oder Akzeptanz, erläutert",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Datenschutz",
+              "DSGVO",
+              "Pflegeaufwand",
+              "Pflege",
+              "Wissensbasis",
+              "Akzeptanz",
+              "Empathie",
+              "Kosten"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Chancen: 24/7-Verfügbarkeit, Entlastung, schnellere und konsistente Erstreaktion, Vorqualifizierung von Tickets. Grenzen: Halluzinationen/Fehlklassifizierung, notwendige Eskalation an Menschen, Datenschutz, Pflegeaufwand und Akzeptanz.",
     "erklaerungLang": "In der Prüfung wird eine ausgewogene Bewertung erwartet: KI (Künstliche Intelligenz) als Unterstützung des Störungsmanagements, nicht als Ersatz der Support-Level.\n• Chancen mit dem Ticketprozess verbinden: schnelle Erstreaktion, Einhalten der SLA (Service Level Agreement), Entlastung des First-Level.\n• Risiken mit konkreten Gegenmaßnahmen: menschliche Kontrolle, klarer Eskalationspfad, DSGVO-konforme Datenverarbeitung, regelmäßige Qualitätsprüfung.\nMerke: Gut ist eine Antwort, die Chancen UND Risiken jeweils mit dem Ticketprozess verknüpft.",
     "verweis": "Modul 01, Abschnitt 1.3 – KI im Störungsmanagement",
@@ -6444,5 +7177,326 @@
       "id": "M01-kalkulation",
       "naehe": "kern"
     }
+  },
+  {
+    "id": "M01-983",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.02 Vorkalkulation"
+    },
+    "modul": "M01",
+    "thema": "Machbarkeit & Kalkulation",
+    "gebiet": "A1",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Hellmers Pflegedienst gGmbH erstellt eine Vorkalkulation für ein Server-Upgrade. Material: 4.200 €, IT-Techniker 36 h à 92 €/h, Konfiguration und Test pauschal 1.800 €. Berechne die Angebotssumme (netto).",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "tech",
+        "name": "Techniker in €",
+        "wert": 3312,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Angebotssumme netto",
+      "wert": 9312,
+      "punkte": 2,
+      "folge": "4200+tech+1800"
+    },
+    "musterweg": [
+      "Techniker: 36 h · 92 €/h = 3.312 €",
+      "Angebotssumme: 4.200 € + 3.312 € + 1.800 € = 9.312 €"
+    ],
+    "erklaerungKurz": "Techniker 36 · 92 = 3.312 €; mit Material und Pauschale ergibt sich 9.312 € netto.",
+    "erklaerungLang": "Die Vorkalkulation addiert Material, Personal (Stunden · Satz) und Pauschalen zur Angebotssumme.\n• Techniker: 36 h · 92 €/h = 3.312 €\n• Angebotssumme: 4.200 € + 3.312 € + 1.800 € = 9.312 €\nMerke: Stunden und Stundensatz werden multipliziert, nie addiert; die Umsatzsteuer kommt erst nach der Nettosumme.",
+    "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
+    "wissenspunkt": {
+      "id": "M01-kalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-982",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.02 Vorkalkulation"
+    },
+    "modul": "M01",
+    "thema": "Machbarkeit & Kalkulation",
+    "gebiet": "A1",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Brunner Systemhaus GmbH kalkuliert ein Angebot: 40 Arbeitsstunden à 75 €/Stunde, Material 800 €, Anfahrt 120 €. Auf die Gesamtkosten wird ein Gewinnzuschlag von 15 % gerechnet. Berechne den Angebotspreis.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "pers",
+        "name": "Personalkosten in €",
+        "wert": 3000,
+        "punkte": 1
+      },
+      {
+        "id": "kosten",
+        "name": "Gesamtkosten ohne Gewinn in €",
+        "wert": 3920,
+        "punkte": 1,
+        "folge": "pers+800+120"
+      },
+      {
+        "id": "gewinn",
+        "name": "Gewinnzuschlag in €",
+        "wert": 588,
+        "punkte": 1,
+        "folge": "kosten*0.15"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Angebotspreis",
+      "wert": 4508,
+      "punkte": 1,
+      "folge": "kosten+gewinn"
+    },
+    "musterweg": [
+      "Personal: 40 · 75 € = 3.000 €",
+      "Gesamtkosten: 3.000 € + 800 € + 120 € = 3.920 €",
+      "Gewinn: 3.920 € · 15 % = 588 €",
+      "Angebotspreis: 3.920 € + 588 € = 4.508 €"
+    ],
+    "erklaerungKurz": "Gesamtkosten 3.920 € plus 15 % Gewinn (588 €) ergibt 4.508 € Angebotspreis.",
+    "erklaerungLang": "Angebotskalkulation: Personal + Material + Anfahrt = Gesamtkosten, darauf der Gewinnzuschlag.\n• Personal: 40 · 75 € = 3.000 €\n• Gesamtkosten: 3.000 € + 800 € + 120 € = 3.920 €\n• Gewinn: 3.920 € · 15 % = 588 €\n• Angebotspreis: 3.920 € + 588 € = 4.508 €\nMerke: Der Zuschlag wird auf die Gesamtkosten gerechnet, nicht auf den Verkaufspreis.",
+    "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
+    "wissenspunkt": {
+      "id": "M01-kalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-981",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
+    },
+    "modul": "M01",
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Vorgang der Kalthoff Projektservice GmbH hat im Netzplan: FAZ = 6 Tage, Dauer = 5 Tage, SAZ = 10 Tage. Berechne über FEZ und SEZ den Gesamtpuffer (GP).",
+    "einheit": "Tage",
+    "zwischen": [
+      {
+        "id": "fez",
+        "name": "FEZ (frühestes Ende)",
+        "wert": 11,
+        "punkte": 1
+      },
+      {
+        "id": "sez",
+        "name": "SEZ (spätestes Ende)",
+        "wert": 15,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Gesamtpuffer GP",
+      "wert": 4,
+      "punkte": 1,
+      "folge": "sez-fez"
+    },
+    "musterweg": [
+      "FEZ = FAZ + Dauer = 6 + 5 = 11",
+      "SEZ = SAZ + Dauer = 10 + 5 = 15",
+      "GP = SEZ − FEZ = 15 − 11 = 4 Tage"
+    ],
+    "erklaerungKurz": "FEZ 11, SEZ 15, daraus GP = 15 − 11 = 4 Tage (gleich SAZ − FAZ = 10 − 6).",
+    "erklaerungLang": "Der Gesamtpuffer ist die Zeit, um die ein Vorgang sich verschieben darf, ohne den Endtermin zu gefährden.\n• FEZ = FAZ + Dauer = 6 + 5 = 11\n• SEZ = SAZ + Dauer = 10 + 5 = 15\n• GP = SEZ − FEZ = 15 − 11 = 4 Tage\nMerke: GP = SAZ − FAZ = SEZ − FEZ; beide Wege liefern denselben Wert.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Rechenbeispiel: Netzplan mit Zeitpunkt-Methode",
+    "wissenspunkt": {
+      "id": "M01-puffer",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-980",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
+    },
+    "modul": "M01",
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Vorgang „Netzwerkumbau“ bei der Raabe Netzbetreuung GmbH: FAZ = 9 Tage, Dauer = 4 Tage, Gesamtpuffer GP = 5 Tage. Berechne den spätesten Anfangszeitpunkt (SAZ) und das späteste Ende (SEZ).",
+    "einheit": "Tage",
+    "zwischen": [
+      {
+        "id": "saz",
+        "name": "SAZ (spätester Anfang)",
+        "wert": 14,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "SEZ (spätestes Ende)",
+      "wert": 18,
+      "punkte": 1,
+      "folge": "saz+4"
+    },
+    "musterweg": [
+      "SAZ = FAZ + GP = 9 + 5 = 14",
+      "SEZ = SAZ + Dauer = 14 + 4 = 18"
+    ],
+    "erklaerungKurz": "SAZ = 9 + 5 = 14; SEZ = 14 + 4 = 18 Tage.",
+    "erklaerungLang": "Der späteste Anfang liegt um den Gesamtpuffer hinter dem frühesten Anfang.\n• SAZ = FAZ + GP = 9 + 5 = 14\n• SEZ = SAZ + Dauer = 14 + 4 = 18\nMerke: SAZ = FAZ + GP; das späteste Ende erhält man, indem man die Dauer auf den SAZ addiert.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Rechenbeispiel: Netzplan mit Zeitpunkt-Methode",
+    "wissenspunkt": {
+      "id": "M01-puffer",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-965",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.02 Vor-/Nachkalkulation"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-kalkulation",
+      "naehe": "kern"
+    },
+    "thema": "Machbarkeit & Kalkulation",
+    "gebiet": "A1",
+    "typ": "freitext",
+    "schwierigkeit": 3,
+    "frage": "Die Kalkreuth Buchhandel KG hat ein Datenmigrationsprojekt mit 120 Std. à 80 €/Std. = 9.600 € vorkalkuliert. Die Nachkalkulation ergibt 130 Std. à 80 €/Std. = 10.400 €, also 800 € oder 8,33 % mehr. Bewerten Sie diese Abweichung und nennen Sie zwei mögliche Ursachen.",
+    "musterloesung": "Bewertung: 8,33 % Mehrkosten liegen über der üblichen Toleranz von etwa 5 % – die Schätzung war zu optimistisch, die Ursache gehört in die Lessons Learned. Mögliche Ursachen: (1) Die Datenqualität der Altdaten war schlechter als erwartet, die Bereinigung dauerte länger. (2) Unvorhergesehene Kompatibilitätsprobleme machten zusätzliche Tests nötig. (3) Die Anforderungen waren unklar oder haben sich geändert. (4) Personalausfall oder die Einarbeitung neuer Mitarbeiter kosteten Zeit. Lehre: Daten vorab analysieren und einen Puffer für Altlasten einplanen.",
+    "punkteliste": {
+      "nennungen": 3,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Bewertung: 8,33 % liegen über der Toleranz von etwa 5 % – die Schätzung war zu optimistisch",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "zu optimistisch",
+              "optimistisch",
+              "unterschätzt",
+              "zu niedrig geschätzt",
+              "zu niedrig kalkuliert",
+              "Schätzfehler",
+              "über der Toleranz",
+              "oberhalb der Toleranz",
+              "mehr als 5",
+              "über 5",
+              "zu hoch"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Ursache: Die Datenqualität der Altdaten war schlechter als erwartet",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Datenqualität",
+              "Altdaten",
+              "Altlasten",
+              "Datenbereinigung",
+              "Bereinigung",
+              "inkonsistent",
+              "Inkonsistenzen"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Ursache: Unvorhergesehene Kompatibilitätsprobleme erforderten zusätzliche Tests",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Kompatibilität",
+              "Kompatibilitätsprobleme",
+              "inkompatibel",
+              "zusätzliche Tests",
+              "Testaufwand",
+              "technische Probleme",
+              "Schnittstellen"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Ursache: Die Anforderungen waren unklar oder haben sich geändert",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Anforderungen",
+              "Anforderung",
+              "Änderungswünsche",
+              "Änderungen",
+              "Scope"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Ursache: Personalausfall oder Einarbeitung neuer Mitarbeiter",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Personalausfall",
+              "Mitarbeiterausfall",
+              "Krankheit",
+              "krank",
+              "Urlaub",
+              "Einarbeitung",
+              "unerfahren"
+            ]
+          ]
+        }
+      ]
+    },
+    "schluesselbegriffe": {
+      "pflicht": [
+        [
+          "8,33",
+          "Toleranz",
+          "optimistisch"
+        ],
+        [
+          "Datenqualität",
+          "Altdaten",
+          "Kompatibilität"
+        ]
+      ],
+      "kuer": [
+        "Anforderungen",
+        "Lessons Learned",
+        "Puffer",
+        "Nachkalkulation"
+      ]
+    },
+    "erklaerungKurz": "8,33 % Mehrkosten liegen über der Faustregel von etwa 5 % – ein Schätzfehler, dessen Ursache geklärt werden muss.",
+    "erklaerungLang": "Der Vergleich von Vor- und Nachkalkulation zeigt, wie gut geschätzt wurde.\n• Bis etwa 5 % gelten als tolerierbar (Modul 07, Abschnitt 7.7); 8,33 % liegen darüber.\n• Bei Datenmigrationen sind schlechte Altdaten und Kompatibilitätsprobleme typische Ursachen.\n• Unklare oder geänderte Anforderungen erhöhen den Aufwand ebenfalls.\nMerke: Nicht nur die Zahl nennen – bewerten heißt, sie an einem Maßstab zu messen und die Ursache zu benennen.",
+    "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation"
   }
 ]

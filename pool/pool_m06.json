@@ -228,6 +228,69 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Pseudonymisierung",
     "musterloesung": "Pseudonymisierung ist ein Verfahren, bei dem personenbezogene Daten so verarbeitet werden, dass sie ohne den Einsatz zusätzlicher Informationen nicht mehr einer bestimmten Person zugeordnet werden können. Dies erfordert einen separaten Schlüssel oder ein ID-Mapping. Im Gegensatz zur Anonymisierung ist Pseudonymisierung rückgängig zu machen: Mit dem Schlüssel kann die Person wieder identifiziert werden. Beispiel: Kundendaten werden unter der Nummer '12345' gespeichert, der zugehörige Name + die Zuordnung befinden sich in einer separaten, geschützten Datei.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Personenbezogene Daten werden so verarbeitet, dass sie ohne Zusatzinformation keiner Person mehr zugeordnet werden können",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "personenbezogene Daten",
+              "personenbezogen"
+            ],
+            [
+              "zusätzliche Informationen",
+              "zusätzlichen Informationen",
+              "Zusatzinformation",
+              "Zuordnung",
+              "zugeordnet"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Die Zuordnung steht getrennt (separater Schlüssel, Zuordnungstabelle, ID-Mapping)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Schlüssel",
+              "Zuordnungstabelle",
+              "Zuordnungsliste",
+              "ID-Mapping",
+              "getrennt",
+              "separat"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Rückgängig zu machen: mit dem Schlüssel ist die Person wieder bestimmbar",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "rückgängig",
+              "umkehrbar",
+              "reversibel",
+              "wieder identifiziert",
+              "wieder bestimmbar",
+              "wieder zugeordnet"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Abgrenzung: Anonymisierung ist endgültig, Pseudonymisierung nicht",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Anonymisierung",
+              "anonymisiert"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Pseudonymisierung maskiert personenbezogene Daten mit einem Schlüssel, ermöglicht aber (mit Schlüssel) die Wiederherstellung.",
     "erklaerungLang": "Pseudonymisierung heißt: Ohne Zusatzinformation ist die Person nicht mehr direkt identifizierbar (Art. 4 DSGVO = Datenschutz-Grundverordnung).\n• Personenbezogene Daten werden so verarbeitet, dass eine Person nicht mehr direkt identifiziert werden kann, ohne zusätzliche Informationen (Schlüssel) heranzuziehen.\n• Anders als die Anonymisierung ist das nicht endgültig.\n• Praktisches Beispiel: Ein Online-Shop speichert unter der ID '12345' einen Kaufverlauf – was gekauft wurde, wann und wie oft.\n• Name, Adresse und E-Mail liegen in einem separaten, verschlüsselten System und können nur mit dem Schlüssel verknüpft werden.\nMerke: Das reduziert das Risiko, erhält dem Unternehmen aber die Nutzbarkeit der Daten.",
     "verweis": "Modul 06, Abschnitt 6.1 Anonymisierung vs. Pseudonymisierung",
@@ -602,6 +665,80 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Zwei-Faktor-Authentifizierung (2FA)",
     "musterloesung": "Zwei-Faktor-Authentifizierung (2FA) ist ein Authentifizierungsverfahren, das zwei unterschiedliche Faktoren kombiniert, um die Identität zu prüfen. Die gängigen Faktoren sind: Wissen (z. B. Passwort), Besitz (z. B. Smartphone, Hardware-Token) und Biometrie (z. B. Fingerabdruck). Ein praktisches Beispiel: Der Nutzer gibt sein Passwort ein (Faktor 1: Wissen) und erhält dann einen SMS-Code auf sein Smartphone (Faktor 2: Besitz), den er eingeben muss. Dadurch wird das Risiko deutlich minimiert: Selbst wenn das Passwort gehackt wird, kann der Angreifer ohne das Smartphone nicht eindringen.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Zwei verschiedene Faktoren werden kombiniert, um die Identität zu prüfen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "zwei Faktoren",
+              "zwei unterschiedliche",
+              "zwei verschiedene",
+              "zweiter Faktor",
+              "2 Faktoren"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Faktor Wissen (z. B. Passwort, PIN)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Wissen",
+              "Passwort",
+              "PIN"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Faktor Besitz (z. B. Smartphone, Token, Smartcard)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Besitz",
+              "Smartphone",
+              "Token",
+              "Smartcard",
+              "SMS-Code",
+              "Authenticator"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Faktor Biometrie bzw. Sein (z. B. Fingerabdruck)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Biometrie",
+              "biometrisch",
+              "Fingerabdruck",
+              "Iris",
+              "Gesicht"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Nutzen: ein gestohlenes oder erratenes Passwort allein genügt dem Angreifer nicht",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Angreifer",
+              "Sicherheit",
+              "Risiko",
+              "gehackt",
+              "gestohlen",
+              "Missbrauch"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "2FA kombiniert mindestens 2 Authentifizierungsfaktoren (z. B. Passwort + SMS-Code) für höhere Sicherheit.",
     "erklaerungLang": "Die Zwei-Faktor-Authentifizierung (2FA) verlangt zwei unabhängige Nachweise statt nur eines Passworts.\n• Multi-Faktor-Authentifizierung (MFA), insbesondere 2FA, gilt als Stand der Technik im Sinne von Art. 32 DSGVO und wird vom BSI empfohlen (DSGVO = Datenschutz-Grundverordnung; MFA = Multi-Factor Authentication, Multi-Faktor-Authentifizierung; BSI = Bundesamt für Sicherheit in der Informationstechnik).\n• Faktor Wissen: was der Nutzer weiß – das Passwort.\n• Faktor Besitz: was er besitzt – Smartphone oder Hardware-Token wie ein YubiKey.\n• Faktor Biometrie: was er ist – Fingerabdruck, Iris, Gesicht.\n• Bei 2FA genügen zwei Faktoren, z. B. Passwort + Authenticator-App oder Passwort + Smartcard.\nMerke: Das erhöht die Sicherheit deutlich, da Angreifer mehrere Faktoren gleichzeitig kompromittieren müssten.",
     "verweis": "Modul 06, Abschnitt 6.1 und 6.4 – IT-Sicherheitsrichtlinien und Authentifizierung",
@@ -650,6 +787,59 @@
     "schwierigkeit": 3,
     "frage": "Ein Mitarbeiter der Terbrüggen Personalberatung GmbH verliert einen unverschlüsselten USB-Stick mit Kundendaten (Namen, Adressen, Telefonnummern). Welches oder welche CIA-Schutzziele sind verletzt? Nennen Sie 2 passende technische oder organisatorische Maßnahmen, um dies zu verhindern.",
     "musterloesung": "Schutzziele verletzt: Primär Vertraulichkeit (unbefugte Einsicht der Kundendaten möglich), sekundär ggf. Verfügbarkeit (falls keine Kopie der Daten existiert). Geeignete Maßnahmen: (1) Technisch: Verschlüsselung aller Daten auf portablen Medien (z. B. AES-256 auf USB-Stick); (2) Organisatorisch: Richtlinie, dass sensible Daten nicht auf USB-Sticks transportiert werden dürfen, oder alternativ Cloud-basierte Datenverwaltung mit Zugriffskontrolle. Zusätzlich: DSGVO-Meldung erforderlich (Art. 33 DSGVO bei Datenschutzverletzung).",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Verletzt ist die Vertraulichkeit (unbefugte Einsicht in die Kundendaten)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Vertraulichkeit",
+              "Geheimhaltung"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Technische Maßnahme: Verschlüsselung der Daten auf dem Datenträger",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Verschlüsselung",
+              "verschlüsseln",
+              "verschlüsselt",
+              "AES",
+              "BitLocker"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Organisatorische Maßnahme: Richtlinie, Schulung oder Verbot für den Transport sensibler Daten",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Richtlinie",
+              "organisatorisch",
+              "Schulung",
+              "schulen",
+              "Verbot",
+              "Regelung",
+              "Awareness"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Ggf. auch die Verfügbarkeit betroffen, wenn keine Kopie existiert",
+          "punkte": 0.5,
+          "begriffe": [
+            "Verfügbarkeit"
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Vertraulichkeit ist Hauptziel, Verschlüsselung + Richtlinien sind Schutz.",
     "erklaerungLang": "Der Verlust eines unverschlüsselten USB-Sticks verstößt gegen die Vertraulichkeit (USB = Universal Serial Bus).\n• Ggf. ist auch die Verfügbarkeit betroffen, wenn keine Kopie der Daten existiert.\n• Technische Maßnahmen wie Verschlüsselung sind der Standardschutz.\n• Organisatorische Maßnahmen wie ein Regelwerk verhindern das Risiko von vornherein.\n• Zudem ist die Aufsichtsbehörde zu informieren (Art. 33 DSGVO = Datenschutz-Grundverordnung), bei hohem Risiko für ihre Rechte auch die betroffenen Personen (Art. 34 DSGVO).\nMerke: Das Szenario ist realistisch und prüfungsrelevant – Verschlüsselung ist die eine Hälfte, die Meldepflicht die andere.",
     "verweis": "Modul 06, Abschnitt 6.1 und 6.4 – CIA, TOM und Härtung",
@@ -778,6 +968,87 @@
     "schwierigkeit": 3,
     "frage": "Die Halverscheid Versandapotheke GmbH erhält ein Auskunftsersuchen von einem Kunden nach Art. 15 DSGVO. In welcher Frist muss das Unternehmen antworten? Nennen Sie zwei Daten, die in der Auskunft genannt werden müssen.",
     "musterloesung": "Frist: 1 Monat ab Erhalt des Auskunftsersuchens (kann um 2 Monate verlängert werden bei komplexen Anfragen). Zwei Beispiel-Daten, die in der Auskunft zu nennen sind: (1) Herkunft der Daten, soweit sie nicht beim Kunden selbst erhoben wurden; (2) Gespeicherte personenbezogene Daten (z. B. Name, Adresse, E-Mail, Telefon, Kundennummer, Kaufhistorie); (3) Zweck der Verarbeitung (z. B. Vertragserfüllung, Marketing); (4) Empfänger der Daten (z. B. Logistik-Partner, Steuerberater); (5) Speicherdauer; (6) Betroffenenrechte (Berichtigung, Löschung, Widerspruch). Eine vollständige Antwort nennt mindestens 2–3 dieser Punkte.",
+    "punkteliste": {
+      "nennungen": 3,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Frist: ein Monat ab Erhalt des Ersuchens (bei Komplexität um zwei Monate verlängerbar)",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "ein Monat",
+              "einen Monat",
+              "1 Monat",
+              "einen Kalendermonat",
+              "Kalendermonat",
+              "eines Monats",
+              "Monat"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Pflichtangabe: Zweck der Verarbeitung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Zweck",
+              "Verarbeitungszweck",
+              "Zwecke"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Pflichtangabe: Empfänger der Daten",
+          "punkte": 1,
+          "begriffe": [
+            "Empfänger"
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Pflichtangabe: Speicherdauer",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Speicherdauer",
+              "Dauer der Speicherung",
+              "Löschfristen"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Pflichtangabe: Herkunft der Daten bzw. die gespeicherten personenbezogenen Daten selbst",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Herkunft",
+              "gespeicherte personenbezogene Daten",
+              "gespeicherten Daten",
+              "Kategorien"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Pflichtangabe: Betroffenenrechte (Berichtigung, Löschung, Einschränkung, Widerspruch)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Betroffenenrechte",
+              "Berichtigung",
+              "Löschung",
+              "Widerspruch",
+              "Einschränkung",
+              "Beschwerderecht"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Auskunftspflicht: 1 Monat Frist, Offenlegung aller Daten und Verarbeitungszwecke.",
     "erklaerungLang": "Die Frist beträgt einen Kalendermonat, verlängerbar um 2 Monate (DSGVO = Datenschutz-Grundverordnung).\n• Art. 15 DSGVO gibt Betroffenen das Recht auf Auskunft.\n• Das Unternehmen muss transparent mitteilen, was gespeichert wird und warum.\n• Ebenso, wie lange gespeichert wird und wer die Daten erhält.\n• Verlängert werden darf, wenn viele Anfragen eingehen oder die Anfrage besonders komplex ist.\nMerke: Das ist zentral für Transparenz und Vertrauen in der Datenverarbeitung.",
     "verweis": "Modul 06, Abschnitt 6.1 Rechte der Betroffenen und DSGVO Art. 15",
@@ -3771,6 +4042,82 @@
     "schwierigkeit": 3,
     "frage": "Nennen Sie 3 Erkennungsmerkmale einer typischen Phishing-Mail und erklären Sie kurz, warum jedes ein Warnsignal ist.",
     "musterloesung": "(1) Absender-E-Mail wirkt ähnlich, ist aber nicht identisch (z. B. chef@aschhorn.de vs. chef@aschhom.de): Angreifer fälschen Adressen leicht ab. (2) Dringende Aufforderung („Bitte sofort antworten!“, „Ihr Konto wird gesperrt“): Social Engineering erzeugt Handlungsdruck und zerstört rationales Denken. (3) Verdächtige Links oder Dateianhänge mit unerwarteten Dateitypen (.zip, .exe): Malware-Installation möglich. (4) Grammatikfehler und komische Satzstellung (bes. bei gefälschten Bank-E-Mails): Oft schlechte Übersetzung oder Automatismus. (5) Generische Anrede („Sehr geehrter Kunde“ statt Name): Echte Mails von der Bank enthalten Personalisierung.",
+    "punkteliste": {
+      "nennungen": 3,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Absenderadresse ähnlich, aber nicht identisch: Adressen lassen sich leicht fälschen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Absender",
+              "Absenderadresse",
+              "Adresse",
+              "gefälschte Adresse"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Dringende Aufforderung / Zeitdruck: Social Engineering erzeugt Handlungsdruck",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Dringlichkeit",
+              "dringend",
+              "dringende",
+              "Zeitdruck",
+              "sofort",
+              "Druck"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Verdächtige Links oder unerwartete Anhänge: Malware-Installation möglich",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Link",
+              "Links",
+              "Anhang",
+              "Anhänge",
+              "Dateianhang"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Grammatik- oder Rechtschreibfehler: oft schlechte Übersetzung oder Automatismus",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Grammatik",
+              "Grammatikfehler",
+              "Rechtschreibung",
+              "Rechtschreibfehler",
+              "Satzstellung",
+              "Sprachfehler"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Generische Anrede statt Name: echte Absender personalisieren",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Anrede",
+              "generisch",
+              "unpersönlich",
+              "anonym",
+              "Sehr geehrter Kunde"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Phishing-Merkmale: falsche Absender, Dringlichkeit, verdächtige Links/Anhänge, Fehler, generische Anrede.",
     "erklaerungLang": "Phishing ist eine häufige Angriffsform, die nur mit Benutzer-Bewusstsein zu stoppen ist.\n• Organisationen sollten Awareness-Trainings durchführen.\n• Sie sollten auch interne Phishing-Simulationen starten.\n• Die Erkennungsmerkmale sind gute Indikatoren, aber kein 100%iger Schutz.\nMerke: Technische Maßnahmen wie E-Mail-Filter und Zwei-Faktor-Authentifizierung ergänzen das Training.",
     "verweis": "Modul 06, Abschnitt 6.1 – Eine Phishing-Mail erkennen",
@@ -4001,6 +4348,76 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Zertifizierungsstelle (Certificate Authority, CA)",
     "musterloesung": "Eine Zertifizierungsstelle (CA) ist eine vertrauenswürdige Stelle, die digitale Zertifikate ausstellt und verwaltet. Ein Zertifikat ist ein digitales Dokument, das eine öffentlich verfügbare Identität (z. B. www.example.com oder Jan Müller) mit einem öffentlichen Schlüssel verknüpft und durch die CA digital signiert ist. Das Zertifikat versichert: „Der öffentliche Schlüssel gehört wirklich zu example.com“ oder „Diese Person heißt wirklich Jan Müller“. Dies ist Grundlage für Vertrauen im Internet. Beispiel: Ihr Browser prüft das SSL/TLS-Zertifikat einer Website gegen die Zertifikate bekannter CAs (DigiCert, Let's Encrypt, Sectigo). Ist das Zertifikat gültig und von einer bekannten CA signiert, baut der Browser die Verbindung ohne Warnung auf; die Details zeigt er über das Symbol links in der Adressleiste. Ein grünes Schloss gibt es dort nicht mehr – Chrome hat das Schloss-Symbol 2023 durch ein Einstellungs-Icon ersetzt, weil es Vertrauenswürdigkeit suggerierte.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Vertrauenswürdige Stelle, die digitale Zertifikate ausstellt und verwaltet",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Zertifikat",
+              "Zertifikate"
+            ],
+            [
+              "Stelle",
+              "Instanz",
+              "ausstellt",
+              "stellt aus",
+              "vertrauenswürdig",
+              "Vertrauen"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Das Zertifikat verknüpft eine Identität (Person, Domain) mit einem öffentlichen Schlüssel",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "öffentlicher Schlüssel",
+              "öffentlichen Schlüssel",
+              "öffentlichen Schlüssels",
+              "Public Key"
+            ],
+            [
+              "Identität",
+              "Inhaber",
+              "Domain",
+              "Person"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Die CA signiert das Zertifikat digital und bestätigt damit die Zugehörigkeit",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "signiert",
+              "Signatur",
+              "unterschreibt",
+              "digital signiert"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Vertrauensgrundlage: Browser prüfen das Zertifikat (TLS/HTTPS) gegen bekannte CAs",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Browser",
+              "TLS",
+              "SSL",
+              "HTTPS",
+              "Root",
+              "Vertrauen"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "CA verifiziert Identitäten und signiert digitale Zertifikate, um Authentizität und Vertrauen zu schaffen.",
     "erklaerungLang": "Eine CA (Certificate Authority, Zertifizierungsstelle) ist zentral für das Vertrauen in digitale Kommunikation.\n• Sie prüft zuerst die Identität, z. B. über einen Eigentumsnachweis für eine Domain.\n• Dann stellt sie das Zertifikat aus und signiert es mit ihrem privaten CA-Schlüssel.\n• Schließlich veröffentlicht sie das Zertifikat in öffentlichen Verzeichnissen.\n• Wer den öffentlichen Schlüssel der CA kennt, kann das Zertifikat prüfen und dessen Authentizität verifizieren.\n• Root-CAs sind sehr vertrauenswürdige Organisationen (z. B. Deutsche Telekom, DigiCert), deren Zertifikate bereits in Betriebssystemen eingebettet sind.\nMerke: Das ist die Grundlage der Public Key Infrastructure (PKI).",
     "verweis": "Modul 06, Abschnitt 6.4 Zertifikate und Public Key Infrastructure",
@@ -4048,6 +4465,65 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: ISMS (Informationssicherheits-Managementsystem)",
     "musterloesung": "Ein ISMS ist ein Managementsystem zur geplanten, gesteuerten und kontinuierlichen Etablierung und Aufrechterhaltung der Informationssicherheit in einem Unternehmen. Es ist risikobasiert: Das Unternehmen analysiert Risiken, leitet gezielte Maßnahmen ab, und überwacht deren Umsetzung. Ein ISMS ist dokumentiert mit Richtlinien, Verfahren, und Maßnahmenplänen. Es wird regelmäßig überprüft und angepasst (PDCA-Zyklus: Plan, Do, Check, Act) — kontinuierliche Verbesserung ist das Ziel. Beispiel: Die Gronemeyer Unternehmensberatung GmbH definiert eine Sicherheitsstrategie (Plan), führt Schulungen und Härtung durch (Do), prüft Compliance mit Audits (Check), und passt Richtlinien an Lessons Learned an (Act). Die Norm ISO 27001 ist ein internationaler Standard für ISMS.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Managementsystem für die geplante, gesteuerte und dauerhafte Informationssicherheit im Unternehmen",
+          "punkte": 1,
+          "begriffe": [
+            "Managementsystem",
+            [
+              "Informationssicherheit",
+              "Sicherheit"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Risikobasiert: Risiken werden analysiert und daraus Maßnahmen abgeleitet",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Risiko",
+              "Risiken",
+              "Risikoanalyse",
+              "risikobasiert"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Dokumentiert mit Richtlinien, Verfahren und Maßnahmenplänen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Richtlinien",
+              "Richtlinie",
+              "Verfahren",
+              "Maßnahmenpläne",
+              "dokumentiert"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Regelmäßig überprüft und verbessert (PDCA-Zyklus), Norm ISO 27001",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "PDCA",
+              "kontinuierlich",
+              "regelmäßig überprüft",
+              "Plan Do Check Act",
+              "KVP",
+              "ISO 27001",
+              "Verbesserung"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "ISMS ist ein systematischer Ansatz zur Informationssicherheit mit PDCA-Zyklus (kontinuierliche Verbesserung).",
     "erklaerungLang": "Ein ISMS (Informationssicherheits-Managementsystem) ist keine Einzelmaßnahme, sondern ein ganzheitliches System.\n• Es umfasst technische Maßnahmen wie Firewall und Verschlüsselung.\n• Es umfasst organisatorische Maßnahmen wie Richtlinien und Schulungen.\n• Es umfasst die Menschen: Awareness und klare Rollen.\n• Der PDCA-Zyklus sichert die ständige Verbesserung: Plan (Risikoanalyse, Strategieentwicklung) → Do (Implementierung) → Check (Audit, Monitoring) → Act (Anpassung).\nMerke: Ein ISMS hilft, Sicherheit nachweisbar und systematisch zu verbessern und Compliance zu zeigen – z. B. für DSGVO, BSI C5 oder eine ISO 27001-Zertifizierung (DSGVO = Datenschutz-Grundverordnung; BSI = Bundesamt für Sicherheit in der Informationstechnik; ISO = International Organization for Standardization).",
     "verweis": "Modul 06, Abschnitt 6.3 ISMS und ISO 27001",
@@ -4249,6 +4725,60 @@
     "schwierigkeit": 4,
     "frage": "Ein Mitarbeiter der Hasselhorst Schmiedewerk GmbH nutzt sein Arbeits-Notebook mit Zugriff auf Kundendaten. Führen Sie eine Schutzbedarfsanalyse für dieses Notebook durch: Bewerten Sie für JEDES CIA-Schutzziel die Kategorie (Normal, Hoch, Sehr hoch) und begründen Sie.",
     "musterloesung": "Notebook-Schutzbedarfsanalyse Hasselhorst Schmiedewerk GmbH:\n\n(1) VERFÜGBARKEIT: Kategorie Normal. Begründung: Fällt das Notebook aus (z. B. Festplatte defekt), kann der Mitarbeiter 1–2 Stunden nicht arbeiten. Das ist verkraftbar, weil ein Ersatzgerät schnell bereitsteht und die Daten zentral gesichert sind; ein nennenswerter Geschäftsschaden entsteht nicht.\n\n(2) VERTRAULICHKEIT: Kategorie Hoch. Begründung: Das Notebook speichert Kundendaten (Namen, Adressen, E-Mails), die unter die DSGVO fallen. Ein Datenleck (z. B. Diebstahl des Notebooks) könnte personenbezogene Daten unbefugt zugänglich machen → Datenschutzverletzung, Geldbuße, Rufschaden. Sehr hoch wäre der Bedarf erst bei besonders schutzwürdigen Daten wie Zahlungs- oder Gesundheitsdaten.\n\n(3) INTEGRITÄT: Kategorie Hoch. Begründung: Wenn Kundendaten manipuliert werden (z. B. falsche Adresse), entstehen Geschäftsschäden und DSGVO-Verstöße. Dies ist nicht existenzbedrohend, aber beträchtlich.\n\nGESAMTSCHUTZBEDARF nach Maximumprinzip: Hoch (wegen Vertraulichkeit und Integrität Hoch).\n\nEmpfohlene Maßnahmen: (T) Verschlüsselung aller Festplatten (BitLocker/FileVault), 2FA, Passwortmanager; (O) Zugriffsrichtlinie (min. Rechte), Backup-Policy, DSGVO-Schulung; (P) Awareness-Training (Phishing, USB-Schutz), Incident-Response.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Verfügbarkeit: Kategorie Normal – Ausfall des Notebooks ist verkraftbar (Ersatzgerät, zentrale Sicherung)",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Verfügbarkeit",
+              "Ausfall"
+            ],
+            "Normal"
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Vertraulichkeit: Kategorie Hoch – Kundendaten unterliegen der DSGVO, Datenleck bei Diebstahl",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Vertraulichkeit",
+              "Geheimhaltung"
+            ],
+            "Hoch"
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Integrität: Kategorie Hoch – manipulierte Kundendaten verursachen Schäden und DSGVO-Verstöße",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Integrität",
+              "verfälscht",
+              "Korrektheit"
+            ],
+            "Hoch"
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Gesamtschutzbedarf nach dem Maximumprinzip: Hoch",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Maximumprinzip",
+              "Maximum",
+              "höchste"
+            ],
+            "Hoch"
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Notebook mit Kundendaten: Verfügbarkeit Normal, Vertraulichkeit Hoch, Integrität Hoch → Gesamtschutz Hoch.",
     "erklaerungLang": "Die Schutzbedarfsanalyse erfolgt für jedes CIA-Schutzziel einzeln, danach greift das Maximumprinzip.\n• Das ist ein typisches AP1-Szenario (AP1 = Abschlussprüfung Teil 1; CIA = Confidentiality, Integrity, Availability).\n• Das Notebook mit Kundendaten hat das höchste Risiko bei der Vertraulichkeit (DSGVO = Datenschutz-Grundverordnung), daher Hoch – Sehr hoch erst bei Zahlungs- oder Gesundheitsdaten.\n• Technisch: Verschlüsselung und 2FA (2FA = Zwei-Faktor-Authentifizierung).\n• Organisatorisch: Richtlinien und Backup.\n• Personell: Schulung.\nMerke: Die Maßnahmen müssen alle drei Säulen abdecken – das ist echte Sicherheit in der Praxis.",
     "verweis": "Modul 06, Abschnitt 6.2 und 6.4 – Schutzbedarfsanalyse und Umsetzung",
@@ -4414,6 +4944,83 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Social Engineering",
     "musterloesung": "Social Engineering ist eine Angriffsmethode der IT-Sicherheit, die menschliche Psychologie und Manipulation nutzt, um Geheimnisse zu erhalten oder unbefugte Zugriffe zu ermöglichen — anstatt technische Schwachstellen auszunutzen. Der Angreifer nutzt Techniken wie: (1) Vortäuschung von Autorität („Ich bin der IT-Support, bitte gib mir dein Passwort“); (2) Erzeugen von Dringlichkeit („Dein Konto wird in 1 Stunde gesperrt“); (3) Ausnutzen von Vertrauen („Ich bin dein Kollege vom Projekt XYZ“); (4) Neugier/Ködern („Du hast gewonnen! Klick hier“); (5) Angst („Dein Computer ist infiziert!“); (6) Dankbarkeit („Ich helfe dir gratis, gib mir nur...“). Beispiele: Phishing-E-Mails, Pretexting (Lügen-Szenario), Baiting (USB-Stick mit Malware am Parkplatz), Tailgating (Hinterher-Schleichen). Social Engineering ist nicht technisch, sondern psychologisch — daher ist Mitarbeiter-Awareness-Training die Hauptverteidigung.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Angriffsmethode, die Menschen manipuliert statt technische Schwachstellen auszunutzen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Manipulation",
+              "manipuliert",
+              "manipulieren",
+              "Täuschung",
+              "täuscht"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Nutzt menschliche Eigenschaften: Vertrauen, Hilfsbereitschaft, Autorität, Dringlichkeit, Angst, Neugier",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Psychologie",
+              "Vertrauen",
+              "Hilfsbereitschaft",
+              "Autorität",
+              "Dringlichkeit",
+              "Angst",
+              "Neugier"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Ziel: Geheimnisse (z. B. Passwörter) erlangen oder unbefugten Zugriff erhalten",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Passwort",
+              "Passwörter",
+              "Zugangsdaten",
+              "Geheimnisse",
+              "unbefugte Zugriffe",
+              "unbefugten Zugriff"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Beispiele: Phishing, Pretexting, Baiting, Tailgating",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Phishing",
+              "Pretexting",
+              "Baiting",
+              "Tailgating",
+              "falscher IT-Support"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Hauptverteidigung: Awareness-Training der Mitarbeiter",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Awareness",
+              "Schulung",
+              "Training",
+              "sensibilisieren",
+              "Sensibilisierung"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Social Engineering: Manipulation von Menschen zur Sicherheitsverletzung durch psychologische Tricks statt technische Exploits.",
     "erklaerungLang": "Social Engineering ist einer der erfolgreichsten Angriffsvektoren, weil Menschen die schwächste Stelle sind.\n• Der weitaus größte Teil erfolgreicher Angriffe beginnt nicht mit einer technischen Lücke, sondern mit einem Menschen: Der Verizon Data Breach Investigations Report führt seit Jahren rund zwei Drittel aller Vorfälle auf den Faktor Mensch zurück.\n• Technische Sicherheit ist umsonst, wenn ein Mitarbeiter aus Gutgläubigkeit sein Passwort an einen Fake-Support gibt.\n• Abwehr 1 – Awareness-Training: Mitarbeiter lernen, verdächtige E-Mails und Anrufe zu erkennen.\n• Abwehr 2 – Zwei-Faktor-Authentifizierung: Selbst wenn das Passwort gestohlen ist, kommt der Angreifer ohne 2FA nicht rein.\n• Abwehr 3 – klare Regeln: „IT-Support wird niemals Passwörter fragen“ (IT = Informationstechnik).\n• Abwehr 4 – Melden-Kultur: Mitarbeiter trauen sich, verdächtige E-Mails dem IT-Team zu melden.\nMerke: Regelmäßiges Phishing-Simulations-Training ist sehr wirksam – wer auf Trainings-Phishing anbeißt, erhält zusätzliche Schulung.",
     "verweis": "Modul 06, Abschnitt 6.1 — Social Engineering und Awareness-Training",
@@ -5858,6 +6465,100 @@
     "schwierigkeit": 3,
     "frage": "Erkläre, warum eine digitale Signatur SOWOHL Authentizität als AUCH Integrität garantiert, im Gegensatz zu einer einfachen Verschlüsselung.",
     "musterloesung": "Digitale Signatur funktioniert so: (1) Sender erstellt einen Hashwert der Nachricht (z. B. SHA-256). (2) Sender verschlüsselt diesen Hashwert mit seinem PRIVATEN Schlüssel. Dies ist die Signatur. (3) Sender sendet Nachricht + Signatur. (4) Empfänger entschlüsselt die Signatur mit dem öffentlichen Schlüssel des Senders und erhält den Original-Hashwert. (5) Empfänger berechnet selbst den Hashwert der empfangenen Nachricht. (6) Wenn die beiden Hashwerte übereinstimmen, ist garantiert: AUTHENTIZITÄT (nur der Sender konnte mit seinem privaten Schlüssel signieren), INTEGRITÄT (wenn auch nur ein Byte verändert wurde, ist der Hashwert unterschiedlich). Eine einfache Verschlüsselung (z. B. nur mit öffentlichem Schlüssel) schützt nur Vertraulichkeit (nur mit privatem Schlüssel dekodierbar), aber nicht Authentizität und Integrität, da jeder den öffentlichen Schlüssel nutzen kann, um zu verschlüsseln.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Vom Klartext wird ein Hashwert gebildet",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Hashwert",
+              "Hash",
+              "Prüfsumme"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Der Hashwert wird mit dem privaten Schlüssel des Senders verschlüsselt – das ist die Signatur",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "privater Schlüssel",
+              "privaten Schlüssel",
+              "privaten Key",
+              "private Key"
+            ],
+            [
+              "verschlüsselt",
+              "signiert",
+              "Signatur"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Der Empfänger prüft mit dem öffentlichen Schlüssel und vergleicht die Hashwerte",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "öffentlicher Schlüssel",
+              "öffentlichen Schlüssel",
+              "Public Key"
+            ],
+            [
+              "vergleicht",
+              "Vergleich",
+              "übereinstimmen",
+              "stimmen überein",
+              "gleich"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Authentizität: nur der Besitzer des privaten Schlüssels kann signieren",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Authentizität",
+              "authentisch",
+              "Absender",
+              "Sender"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Integrität: jede Veränderung ergibt einen anderen Hashwert",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Integrität",
+              "unverändert",
+              "verändert",
+              "Veränderung",
+              "manipuliert"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Gegensatz: Verschlüsselung mit öffentlichem Schlüssel schützt nur die Vertraulichkeit, denn verschlüsseln kann jeder",
+          "punkte": 1,
+          "begriffe": [
+            "Vertraulichkeit",
+            [
+              "Verschlüsselung",
+              "verschlüsseln",
+              "verschlüsselt",
+              "jeder"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Digitale Signatur = Hashwert mit privatem Schlüssel verschlüsselt → Authentizität (nur Sender hat privaten Schlüssel) + Integrität (Hashwert-Vergleich).",
     "erklaerungLang": "Die Signatur nutzt den PRIVATEN Schlüssel des Senders und deckt deshalb Authentizität UND Integrität ab.\n• Verschlüsselung mit öffentlichem Schlüssel schützt die Vertraulichkeit (nur mit privatem Schlüssel lesbar), aber nicht die Authentizität – verschlüsseln kann jeder.\n• Die digitale Signatur mit privatem Schlüssel schützt die Authentizität, weil nur der Sender den privaten Schlüssel kennt.\n• Sie schützt zugleich die Integrität, weil der Hashwert jede Veränderung sichtbar macht.\n• Im realen Szenario sendet ein Kunde eine Bestellung mit digitaler Signatur. Der Händler weiß dann sicher: Es war wirklich dieser Kunde (Authentizität), die Bestellung wurde nicht manipuliert (Integrität), und der Kunde kann nicht abstreiten, dass er signiert hat (Nicht-Abstreitbarkeit).\nMerke: Der eigenhändigen Unterschrift gleichgestellt ist eine Signatur nur als qualifizierte elektronische Signatur nach der eIDAS-Verordnung (eIDAS = electronic Identification, Authentication and Trust Services).",
     "verweis": "Modul 06, Abschnitt 6.4 Digitale Signaturen und asymmetrische Kryptografie",
@@ -5974,6 +6675,121 @@
     "schwierigkeit": 4,
     "frage": "Ein neuer Windows-Server wird in der Kastorf Winterdienst GmbH aufgesetzt. Erstellen Sie einen kurzen Härtungsplan (mind. 4 Maßnahmen) für den Server und kategorisieren Sie jede als Technisch (T) oder Organisatorisch (O).",
     "musterloesung": "Härtungsplan für Windows-Server: (1) (T) Betriebssystem-Update: Windows auf neueste Version und alle Security Patches einspielen. Begründung: Alte Schwachstellen sind Einstiegspunkt Nummer 1. (2) (T) Firewall aktivieren: Windows Defender Firewall mit „Deny by Default“-Regeln. Nur erforderliche Ports freigeben (z. B. Port 3389 für RDP nur vom Admin-Netzwerk). Begründung: Minimale Angriffsfläche. (3) (T) Unnötige Dienste deaktivieren: Services wie „Remote Assistance“, „Print Spooler“ deaktivieren wenn nicht nötig. Begründung: Jeder Dienst ist potenzielle Schwachstelle. (4) (T) Benutzerrechte einschränken (Least Privilege): Anwendungen mit minimalen Rechten laufen lassen (nicht als Admin). Dateifreigaben mit restrictiven Berechtigungen. Begründung: Begrenzt Schaden bei Kompromittierung. (5) (T) Logging aktivieren: Audit Policy für Anmeldungen, Dateizugriffe, Privilegien-Änderungen aktivieren. Begründung: Forensik und Früherkennung. (6) (O) Administrations-Richtlinie: Nur autorisierte Administratoren haben Admin-Zugang. RDP nur vom Admin-Netzwerk. Begründung: Risiko von unbefugtem Admin-Zugriff minimieren. (7) (O) Regelmäßige Sicherheitschecks: Monatliche Patches, vierteljährliche Audits, jährliche Penetrationstests. Begründung: Kontinuierliche Verbesserung.",
+    "punkteliste": {
+      "nennungen": 4,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Betriebssystem und Software aktuell halten (Updates, Sicherheitspatches) (T)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Update",
+              "Updates",
+              "Patch",
+              "Patches",
+              "Sicherheitspatch"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Firewall aktivieren und nur nötige Ports freigeben (T)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Firewall",
+              "Ports",
+              "Port",
+              "Angriffsfläche"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Nicht benötigte Dienste deaktivieren (T)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Dienste",
+              "Dienst",
+              "deaktivieren",
+              "Services",
+              "abschalten"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Rechte beschränken: Least Privilege (T)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Least Privilege",
+              "Rechtekonzept",
+              "minimale Rechte",
+              "Benutzerrechte",
+              "Administratorrechte",
+              "Berechtigungen"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Protokollierung bzw. Audit-Logging aktivieren (T)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Logging",
+              "Protokollierung",
+              "Audit",
+              "Protokolle"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Richtlinie: nur autorisierte Administratoren erhalten Admin-Zugang (O)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Richtlinie",
+              "Administrationsrichtlinie",
+              "autorisierte Administratoren",
+              "Admin-Zugang"
+            ]
+          ]
+        },
+        {
+          "id": "p7",
+          "text": "Regelmäßige Sicherheitschecks, Audits oder Penetrationstests (O)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Sicherheitscheck",
+              "Sicherheitschecks",
+              "Audit",
+              "Audits",
+              "Penetrationstest",
+              "regelmäßig"
+            ]
+          ]
+        },
+        {
+          "id": "p8",
+          "text": "Weitere Härtung: Virenschutz, Backup, Passwortrichtlinie",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Virenschutz",
+              "Backup",
+              "Passwort",
+              "Antivirus"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Härtungsplan: Patches, Firewall, minimale Dienste, minimale Rechte, Logging, Admin-Policy, regelmäßige Kontrollen.",
     "erklaerungLang": "Ein Härtungsplan deckt technische Härtung, Zugriffskontrolle und Organisation ab.\n• Technische Härtung: Patches, Firewall, Deaktivierung nicht benötigter Dienste, Verschlüsselung.\n• Zugriffskontrolle: Least Privilege (minimale Rechte), Audit-Logging.\n• Organisatorische Härtung: Richtlinien, Schulungen, regelmäßige Überprüfungen.\n• Die Reihenfolge ist wichtig: erst die Konfiguration nach der Installation, dann Patches, dann die Firewall, dann die spezifische Anwendungs-Härtung.\nMerke: System-Härtung ist kein einmaliger Prozess, sondern kontinuierlich – ein gut gehärteter Server widersetzt sich den meisten automatischen Angriffen.",
     "verweis": "Modul 06, Abschnitt 6.4 Härtung von Serversystemen und Best Practices",
@@ -6971,6 +7787,70 @@
     "schwierigkeit": 3,
     "frage": "Die Norderstett Zeitwirtschaft GmbH lässt eine neue Zeiterfassungssoftware entwickeln. Erklären Sie die Prinzipien \"Security by Design\" und \"Security by Default\" und nennen Sie für jedes Prinzip ein konkretes Beispiel aus diesem Projekt.",
     "musterloesung": "Security by Design: Sicherheit wird von Anfang an im gesamten Entwicklungsprozess berücksichtigt, statt nachträglich ergänzt zu werden. Beispiel: Bereits im Pflichtenheft der Zeiterfassungssoftware werden ein Rollen- und Rechtekonzept, die Verschlüsselung der Mitarbeiterdaten und eine Bedrohungsanalyse festgelegt; während der Entwicklung finden sicherheitsbezogene Code-Reviews und Tests statt. Security by Default: Die Software wird mit den sichersten sinnvollen Voreinstellungen ausgeliefert, sodass sie ohne weitere Konfiguration sicher nutzbar ist. Beispiel: Nach der Installation sind nur die minimal notwendigen Zugriffsrechte aktiv, es gibt kein Standardpasswort (Erstanmeldung erzwingt individuelles Passwort), und optionale Auswertungsfunktionen mit personenbezogenen Daten sind zunächst deaktiviert. Beide Prinzipien sind in Art. 25 DSGVO (Datenschutz durch Technikgestaltung und datenschutzfreundliche Voreinstellungen) verankert.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Security by Design: Sicherheit wird von Anfang an im Entwicklungsprozess berücksichtigt statt nachträglich ergänzt",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Security by Design",
+              "von Anfang an",
+              "Entwicklungsprozess",
+              "von Beginn an",
+              "Entwurf"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Beispiel Design: Rechtekonzept, Verschlüsselung, Bedrohungsanalyse oder Code-Reviews bei der Zeiterfassungssoftware",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Rechtekonzept",
+              "Rollenkonzept",
+              "Pflichtenheft",
+              "Bedrohungsanalyse",
+              "Threat Modeling",
+              "Code-Review",
+              "Verschlüsselung"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Security by Default: sichere Voreinstellungen im Auslieferungszustand",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Security by Default",
+              "Voreinstellung",
+              "Voreinstellungen",
+              "Standardeinstellung",
+              "Standardeinstellungen",
+              "Auslieferung"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Beispiel Default: kein Standardpasswort bzw. Passwortwechsel bei Erstanmeldung, minimale Rechte, Zusatzfunktionen deaktiviert",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Standardpasswort",
+              "Passwortwechsel",
+              "Erstanmeldung",
+              "minimale Rechte",
+              "deaktiviert",
+              "minimal"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Security by Design = Sicherheit von Beginn an im Entwicklungsprozess (Konzept, Architektur, Tests). Security by Default = sichere Werkseinstellungen bei Auslieferung. Rechtliche Verankerung: Art. 25 DSGVO.",
     "erklaerungLang": "Design betrifft den Prozess (WIE wird entwickelt), Default das Produkt im Auslieferungszustand (WIE ist es voreingestellt).\n• In der Prüfung wird oft beides zusammen gefragt.\n• Gute Antworten nennen konkrete Maßnahmen statt allgemeiner Formulierungen.\n• Security by Design: Rechtekonzept im Pflichtenheft, Threat Modeling (Bedrohungsmodellierung), sichere Programmierrichtlinien.\n• Security by Default: erzwungener Passwortwechsel bei der Erstanmeldung, deaktivierte Zusatzdienste, minimale Berechtigungen.\nMerke: Design = Prozess, Default = Voreinstellung.",
     "verweis": "Modul 06, Abschnitt 6.4 – Security by Design und Security by Default",
@@ -7515,6 +8395,80 @@
     "verweis": "Modul 06, Abschnitt 6.1 – Schutzziele der Informationssicherheit"
   },
   {
+    "id": "M06-994",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Backup-Verfahren"
+    },
+    "modul": "M06",
+    "thema": "Backup & Verfügbarkeit",
+    "gebiet": "A3",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Jeden Sonntag läuft ein Vollbackup von 200 GB, von Montag bis Samstag täglich ein inkrementelles Backup von je 15 GB. Alle Sicherungen werden vier Wochen aufbewahrt. Berechne den Speicherbedarf in TB (1 TB = 1.000 GB).",
+    "einheit": "TB",
+    "zwischen": [
+      {
+        "id": "inkr",
+        "name": "Inkrementelle pro Woche",
+        "wert": 90,
+        "punkte": 1
+      },
+      {
+        "id": "woche",
+        "name": "Bedarf pro Woche",
+        "wert": 290,
+        "punkte": 1,
+        "folge": "200+inkr"
+      },
+      {
+        "id": "gesamt",
+        "name": "Bedarf vier Wochen",
+        "wert": 1160,
+        "punkte": 1,
+        "folge": "woche*4"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Speicherbedarf",
+      "wert": 1.16,
+      "punkte": 1,
+      "folge": "gesamt/1000"
+    },
+    "wege": [
+      {
+        "inkr": {
+          "wert": 800,
+          "folge": "4*200"
+        },
+        "woche": {
+          "wert": 360,
+          "folge": "24*15"
+        },
+        "gesamt": {
+          "wert": 1160,
+          "folge": "inkr+woche"
+        }
+      }
+    ],
+    "musterweg": [
+      "6 · 15 = 90 GB",
+      "200 + 90 = 290 GB",
+      "290 · 4 = 1.160 GB",
+      "1.160 / 1.000 = 1,16 TB"
+    ],
+    "erklaerungKurz": "Pro Woche ein Vollbackup und sechs inkrementelle: 290 GB; vier Wochen = 1.160 GB = 1,16 TB (dezimales Präfix).",
+    "erklaerungLang": "Speicherbedarf einer Sicherungsreihe: erst eine Woche rechnen, dann den Aufbewahrungszeitraum.\n• Inkrementelle Sicherungen je Woche: 6 Tage · 15 GB = 90 GB (Montag bis Samstag).\n• Eine Woche: 200 GB Vollbackup + 90 GB = 290 GB.\n• Vier Wochen: 4 · 290 GB = 1.160 GB.\n• In TB: 1.160 GB / 1.000 = 1,16 TB.\nMerke: Jede Woche beginnt mit einem neuen Vollbackup; bei vier Wochen Aufbewahrung liegen vier Vollbackups und 24 inkrementelle Sicherungen vor.",
+    "verweis": "Modul 06, Abschnitt 6.4 Datensicherung und Backup-Verfahren",
+    "wissenspunkt": {
+      "id": "M06-sicherungsarten",
+      "naehe": "kern"
+    }
+  },
+  {
     "id": "M06-995",
     "pruefungsteil": "AP2",
     "modul": "M06",
@@ -7911,6 +8865,129 @@
     },
     "wissenspunkt": {
       "id": "M06-raid-kapazitaet",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M06-990",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Backup-Verfahren"
+    },
+    "modul": "M06",
+    "thema": "Backup & Verfügbarkeit",
+    "gebiet": "A3",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Unternehmen hat 180 GB Datenbestand. Montag erfolgt eine Vollsicherung. Von Dienstag bis Freitag entstehen täglich 15 GB neue oder geänderte Daten. Berechne den Speicherplatz für die differenziellen Sicherungen von Dienstag bis Freitag insgesamt.",
+    "einheit": "GB",
+    "zwischen": [
+      {
+        "id": "di",
+        "name": "Differenzielle Sicherung Dienstag in GB",
+        "wert": 15,
+        "punkte": 1
+      },
+      {
+        "id": "mi",
+        "name": "Mittwoch in GB",
+        "wert": 30,
+        "punkte": 1,
+        "folge": "di*2"
+      },
+      {
+        "id": "do",
+        "name": "Donnerstag in GB",
+        "wert": 45,
+        "punkte": 1,
+        "folge": "di*3"
+      },
+      {
+        "id": "fr",
+        "name": "Freitag in GB",
+        "wert": 60,
+        "punkte": 1,
+        "folge": "di*4"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Speicherplatz Dienstag bis Freitag",
+      "wert": 150,
+      "punkte": 1,
+      "folge": "di+mi+do+fr"
+    },
+    "musterweg": [
+      "Dienstag: 15 GB (Änderungen seit Montag)",
+      "Mittwoch: 2 · 15 = 30 GB",
+      "Donnerstag: 3 · 15 = 45 GB",
+      "Freitag: 4 · 15 = 60 GB",
+      "Summe: 15 + 30 + 45 + 60 = 150 GB"
+    ],
+    "erklaerungKurz": "Differenziell wächst täglich um 15 GB: 15 + 30 + 45 + 60 = 150 GB.",
+    "erklaerungLang": "Eine differenzielle Sicherung enthält alles, was sich seit der letzten Vollsicherung geändert hat.\n• Dienstag: 15 GB (Änderungen seit Montag)\n• Mittwoch: 2 · 15 = 30 GB\n• Donnerstag: 3 · 15 = 45 GB\n• Freitag: 4 · 15 = 60 GB\n• Summe: 15 + 30 + 45 + 60 = 150 GB\nMerke: Jede Tagessicherung enthält die Änderungen aller Tage seit der Vollsicherung – sie wird täglich größer.",
+    "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung und Backup-Verfahren",
+    "wissenspunkt": {
+      "id": "M06-sicherungsarten",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M06-989",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-06.04 Backup-Verfahren"
+    },
+    "modul": "M06",
+    "thema": "Backup & Verfügbarkeit",
+    "gebiet": "A3",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Kuhlmann Modevertrieb GmbH sichert jeden Sonntag vollständig (500 MB) und von Montag bis Freitag differenziell (je 120 MB). Alle Sicherungen werden 28 Tage aufbewahrt. Berechne den Speicherbedarf in GB (1 GB = 1.000 MB).",
+    "einheit": "GB",
+    "zwischen": [
+      {
+        "id": "voll",
+        "name": "Speicher Vollsicherungen in MB",
+        "wert": 2000,
+        "punkte": 1
+      },
+      {
+        "id": "anz",
+        "name": "Anzahl differenzielle Sicherungen",
+        "wert": 20,
+        "punkte": 1
+      },
+      {
+        "id": "diff",
+        "name": "Speicher differenzielle Sicherungen in MB",
+        "wert": 2400,
+        "punkte": 1,
+        "folge": "anz*120"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Gesamtspeicherbedarf",
+      "wert": 4.4,
+      "punkte": 1,
+      "folge": "(voll+diff)/1000"
+    },
+    "musterweg": [
+      "28 Tage = 4 Wochen: 4 · 500 MB = 2.000 MB",
+      "5 Arbeitstage · 4 Wochen = 20 differenzielle Sicherungen",
+      "20 · 120 MB = 2.400 MB",
+      "(2.000 MB + 2.400 MB) / 1.000 = 4,4 GB"
+    ],
+    "erklaerungKurz": "2.000 MB + 2.400 MB = 4.400 MB = 4,4 GB.",
+    "erklaerungLang": "Speicherbedarf = Vollsicherungen + differenzielle Sicherungen über die Aufbewahrungsdauer.\n• 28 Tage = 4 Wochen: 4 · 500 MB = 2.000 MB\n• 5 Arbeitstage · 4 Wochen = 20 differenzielle Sicherungen\n• 20 · 120 MB = 2.400 MB\n• (2.000 MB + 2.400 MB) / 1.000 = 4,4 GB\nMerke: Dezimal umrechnen: 1 GB = 1.000 MB; die Anzahl der Sicherungen kommt aus den Wochen.",
+    "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung und Backup-Verfahren",
+    "wissenspunkt": {
+      "id": "M06-sicherungsarten",
       "naehe": "kern"
     }
   }

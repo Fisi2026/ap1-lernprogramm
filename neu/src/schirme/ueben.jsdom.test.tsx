@@ -27,6 +27,9 @@ import { leererStand } from "@/kern/stand";
 import type { Lernstand } from "@/kern/stand";
 import { serienKandidaten } from "@/kern/serie";
 import { ohnePunkt } from "@/testhilfe/ohnepunkt";
+/* Seit Runde 426 tragen viele freitext-Fragen eine Punkteliste; dann fehlen die Knoepfe „Wusste ich“/„Teilweise“ (gemessen 17.12., M01-007).
+   Diese Faelle pruefen die Selbsteinschaetzung, also die erste freitext-Frage OHNE Punkteliste. */
+const freitextOhnePunkteliste = () => FRAGEN.find((f) => f.typ === "freitext" && !("punkteliste" in f && f.punkteliste))!;
 ohnePunkt(() => true); // diese Datei prüft kein Punkt-Deck
 /* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
 vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
@@ -107,7 +110,7 @@ describe("Der Uebungsschirm bucht in den Lernstand", () => {
   });
 
   it('bucht "Aufgeben" bei freitext NICHT — dort urteilt der Mensch', async () => {
-    const frage = FRAGEN.find((f) => f.typ === "freitext")!;
+    const frage = freitextOhnePunkteliste();
     stelleFrage(frage);
     const nutzer = userEvent.setup({ delay: null });
     render(<App />);
@@ -194,7 +197,7 @@ describe("Der gefaehrliche Fall: zweimal auf eine Selbsteinschaetzung klicken", 
         damit blind: die Karte wird beim Blaettern ohnehin neu gebaut. Die Sabotage
         (Sperre entfernt) lief gruen durch. Erst dieser Weg trifft die Stelle. */
   it("zaehlt nur die erste Einschaetzung", async () => {
-    const frage = FRAGEN.find((f) => f.typ === "freitext")!;
+    const frage = freitextOhnePunkteliste();
     expect(frage, "kein freitext im Bestand").toBeDefined();
 
     const gebucht: Array<{ korrekt: boolean; keinFehlerDeck?: boolean | undefined }> = [];
@@ -219,7 +222,7 @@ describe("Der gefaehrliche Fall: zweimal auf eine Selbsteinschaetzung klicken", 
   });
 
   it('"Teilweise" als ERSTE Wahl kommt nicht ins Fehler-Deck', async () => {
-    const frage = FRAGEN.find((f) => f.typ === "freitext")!;
+    const frage = freitextOhnePunkteliste();
     const gebucht: Array<{ korrekt: boolean; keinFehlerDeck?: boolean | undefined }> = [];
     const nutzer = userEvent.setup({ delay: null });
     render(
@@ -392,7 +395,7 @@ describe("Der Verlauf behaelt die gegebene Antwort", () => {
   /* ⛔ Vorher stand beim Zurueckblaettern nur die Loesung da. Bei `freitext` ist
      das genau das Falsche: was man selbst geschrieben hat, ist der Lerninhalt. */
   it("zeigt bei freitext wieder, was man eingetragen hatte", async () => {
-    const frage = FRAGEN.find((f) => f.typ === "freitext")!;
+    const frage = freitextOhnePunkteliste();
     stelleFrage(frage);
     const nutzer = userEvent.setup({ delay: null });
     render(<App />);

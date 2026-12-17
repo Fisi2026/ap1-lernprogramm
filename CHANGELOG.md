@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.14.37
+
+- 102 Freitext- und Erklärfragen haben jetzt eine Punkteliste wie in der IHK-Bewertung.
+- 15 Rechenaufgaben sind auf den Rechenweg umgestellt, dazu kommen 68 neue Zwillingsaufgaben und 5 neue Fragen.
+- Die Prüfungsteile richten sich nach dem aktuellen AP1-Prüfungskatalog: Subnetting zählt jetzt zu AP1 (Gebiet A3); RAID, Datenbanken, Netzwerktopologien und Vertragsanbahnung bleiben AP2.
+- Neuer Schalter „Prüfungsform“ in den Einstellungen: Ist er an, ist jede zweite Übungsfrage in Prüfungsform (Freitext mit Punkteliste, Rechenweg, Lückentext …).
+
 ## v2.14.36
 
 - 3 neue UML-Aufgaben zum Zeichnen: Use-Case-Diagramm, Aktivitätsdiagramm und Klassendiagramm (mit Multiplizitäten). Du baust das Diagramm Zeile für Zeile und siehst es live entstehen.

@@ -2,6 +2,41 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
+   "id": "A146",
+   "titel": "Live-Sichtprüfung v2.14.37 (Schalter „Prüfungsform“, AP1-Zahl 1366, eine Punkteliste, eine rechenweg-Frage, Subnetting-Generator unter „nur AP1“)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 426"
+  },
+  {
+   "id": "A147",
+   "titel": "M07-104/987/988 `folge` am Ergebnis (evalFormel kennt kein min)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 426"
+  },
+  {
+   "id": "A148",
+   "titel": "G3b (geht mit Paket N, `Desktop/Prüfungen AP1 digital/_uebergabe/G3b_stand.patch`): pruefer-Fund 1 und F2 entscheiden; danach G3 (auf `U1_stand.patch`, nie vorab pushen), N (Entwürfe `Desktop/Prüfungen AP1 digital/_uebergabe/R_rechenweg_<termin>.json`)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 426"
+  },
+  {
+   "id": "A149",
+   "titel": "ER-Modell/SQL kam in 6 von 9 AP1-Terminen He21–He25 vor (55 P.); nach dem Katalog seit 2025 nur Teil 2 – beobachten, ob AP1 2026/27 es noch bringt",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 426"
+  },
+  {
+   "id": "A150",
+   "titel": "Plan `docs/plaene/PLAN_REFERENZ_ABLOESEN.md` Stufe 1 fertig messen (M3 Abdeckung, M4 Mutanten), dann Stufe 2 einordnen (AskUserQuestion)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 426"
+  },
+  {
    "id": "A139",
    "titel": "Konsolen-Bewertung: Schrägstrich am Ende eines Schalters zählt („ipconfig /all/“, „ls -l/“ falsch); Pfade wie „/var/log/“ bleiben richtig – Nutzer-Entscheid 15.12.: „Beheben“; Schalter/Wert-Paar („taskkill /pid /f 4532“) bleibt toleriert (Nutzer: „So lassen“)",
    "status": "erledigt",
@@ -902,9 +937,10 @@
   {
    "id": "A141",
    "titel": "Sichtprüfung v2.14.36 live (M04-871..873, auch 375 px) · optional R-Batch `_to_delete/helfer/r-rechenweg/neu_rechenweg_umstellung.json` (7 Fragen) · danach G3 (auf `U1_stand.patch`, nie vorab pushen), N (Entwürfe `Desktop/Prüfungen AP1 digital/_uebergabe/R_rechenweg_<termin>.json`)",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 425"
+   "beleg": "BUILD_LOG 425",
+   "erledigt": "BUILD_LOG 426 (R-Batch übernommen; Sichtprüfung → neue Sichtprüfung v2.14.37, G3/N → G3b-Eintrag)"
   },
   {
    "id": "A142",

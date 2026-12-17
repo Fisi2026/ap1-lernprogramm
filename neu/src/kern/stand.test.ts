@@ -25,10 +25,10 @@ const JETZT = Date.UTC(2026, 8, 22, 20, 0, 0);
 const roh = (s: unknown) => s as Record<string, unknown>;
 
 describe("Schluessel und Fassung (E17)", () => {
-  it("eigener Schluessel, Fassung 4 (seit 09.12.2026, A130)", () => {
+  it("eigener Schluessel, Fassung 5 (seit Runde 426, Schalter „Prüfungsform“)", () => {
     expect(LS_SCHLUESSEL).toBe("fisi_ap1_stand");
     expect(DEFEKT_SCHLUESSEL).toBe("fisi_ap1_stand_defekt");
-    expect(STAND_VERSION).toBe(4);
+    expect(STAND_VERSION).toBe(5);
   });
   it("liest ap1v2_state NICHT und laesst ihn unberuehrt", () => {
     const alt = JSON.stringify({ version: 5, seen: { "M01-001": 1 }, level: 3 });
@@ -48,7 +48,7 @@ describe("Das Schema (E25)", () => {
   it("die acht ungelesenen Felder der alten App sind weg", () => {
     const weg = ["m09Historie", "m09UsedIds", "fokusZu", "ap2Themen", "fokus", "farbsymbole", "onboardingDone", "schriftStufe"];
     for (const f of weg) expect(Object.keys(SCHEMA)).not.toContain(f);
-    expect(Object.keys(SCHEMA)).toHaveLength(44);   // 39 + gekonnt (25.11.2026) + auswahlZeit (07.12.2026) + themaVerlauf, geprueft, genSerie (A130)
+    expect(Object.keys(SCHEMA)).toHaveLength(45);   // 39 + gekonnt (25.11.2026) + auswahlZeit (07.12.2026) + themaVerlauf, geprueft, genSerie (A130) + pruefungsform (426)
   });
   it("der leere Stand besteht die eigene Pruefung ohne Reparatur", () => {
     const p = pruefe(roh(leererStand()));
@@ -79,7 +79,7 @@ describe("Die Pruefung beim Laden (E25/E28)", () => {
     const s: Record<string, unknown> = {};
     for (const [f, art] of Object.entries(SCHEMA)) s[f] = f === "version" ? 1 : UNSINN[art];
     const p = pruefe(s);
-    expect(p.reparaturen).toHaveLength(43);
+    expect(p.reparaturen).toHaveLength(44);
     expect(p.stand).toEqual(leererStand());
   });
   it("ein unbekanntes Feld wird verworfen und gemeldet, ein fehlendes gemeldet", () => {
@@ -92,7 +92,7 @@ describe("Die Pruefung beim Laden (E25/E28)", () => {
   it("mehrere fehlende Felder ergeben EINE Meldung", () => {
     const p = pruefe({ version: 1, level: 2 });
     expect(p.reparaturen).toHaveLength(1);
-    expect(p.reparaturen[0]).toMatch(/^42 Felder fehlten – Vorgabe gesetzt: seen, lastShown, /);
+    expect(p.reparaturen[0]).toMatch(/^43 Felder fehlten – Vorgabe gesetzt: seen, lastShown, /);
     expect(p.stand).toEqual({ ...leererStand(), level: 2 });
   });
   it("rev muss eine ganze Zahl ab 0 sein", () => {
@@ -129,7 +129,7 @@ describe("Die Kette der Migrationen", () => {
   it("2 -> 3: auswahlZeit kommt als 0 dazu, ein vorhandener Wert bleibt; danach meldet pruefe nichts", () => {
     const { auswahlZeit: _weg, ...alt } = leererStand();
     const w = migriere({ ...alt, version: 2 });
-    expect(w.schritte).toEqual([2, 3]);
+    expect(w.schritte).toEqual([2, 3, 4]);
     expect(w.stand.auswahlZeit).toBe(0);
     expect(pruefe(w.stand).reparaturen).toEqual([]);
     expect(migriere({ version: 2, auswahlZeit: 5 }).stand.auswahlZeit).toBe(5);
@@ -138,7 +138,7 @@ describe("Die Kette der Migrationen", () => {
     const { themaVerlauf: _a, geprueft: _b, genSerie: _c, ...alt } = leererStand();
     for (const ap of ["beide", "ap2", "ap1"]) {
       const w = migriere({ ...alt, version: 3, uebenAP: ap, pruefungsdatum: "" });
-      expect(w.schritte).toEqual([3]);
+      expect(w.schritte).toEqual([3, 4]);
       expect(w.stand.uebenAP).toBe("ap1");
       expect(w.stand.pruefungsdatum).toBe("2027-02-24");
       expect(w.stand.themaVerlauf).toEqual({});
@@ -156,7 +156,7 @@ describe("Die Kette der Migrationen", () => {
     speicher.setItem(LS_SCHLUESSEL, JSON.stringify({ ...alt, version: 3, uebenAP: "beide", pruefungsdatum: "", level: 3 }));
     const r = lade(speicher, 0);
     expect(r.reparaturen).toEqual([]);
-    expect(r.gewandert).toEqual([3]);
+    expect(r.gewandert).toEqual([3, 4]);
     expect(r.stand.level).toBe(3);
     expect(r.stand.uebenAP).toBe("ap1");
     expect(sp.has("fisi_ap1_stand_defekt")).toBe(false);
@@ -164,7 +164,7 @@ describe("Die Kette der Migrationen", () => {
   it("neuer Stand: uebenAP ap1, Pruefungsdatum 24.02.2027 (F3/F4)", () => {
     expect(leererStand().uebenAP).toBe("ap1");
     expect(leererStand().pruefungsdatum).toBe("2027-02-24");
-    expect(STAND_VERSION).toBe(4);
+    expect(STAND_VERSION).toBe(5);
   });
   it("Inhaltsregeln der neuen Felder: kaputte Eintraege fallen einzeln weg, gute bleiben", () => {
     const p = pruefe(roh({
@@ -215,7 +215,7 @@ describe("A130 F3/F4: Wanderung 3 -> 4 stellt um und sagt es", () => {
     expect(r.stand.pruefungsdatum).toBe("2027-03-01");
     expect(r.umgestellt).toEqual([]);
   });
-  it("ein Stand der Fassung 4 und ein neuer Stand melden nichts (die Anzeige kommt einmal)", () => {
+  it("ein Stand der Fassung 5 und ein neuer Stand melden nichts (die Anzeige kommt einmal)", () => {
     const sp = ablage();
     speichere(leererStand(), sp);
     expect(lade(sp, JETZT).umgestellt).toEqual([]);
@@ -346,7 +346,7 @@ describe("Der Inhalt der Felder (E62)", () => {
   });
 
   it("E3: Deck-Eintrag ohne gut/gez laedt ohne Reparatur; mit den Feldern verlustfrei; kaputte Felder fallen", () => {
-    expect(STAND_VERSION).toBe(4);
+    expect(STAND_VERSION).toBe(5);
     const ohne = echt();
     expect(pruefe(roh(ohne)).reparaturen).toEqual([]);
     const mit = { ...echt(), fehlerDeck: { "M05-101": { streak: 1, due: JETZT, gut: 1.5, gez: ["M05-011", "M05-003"] } } };

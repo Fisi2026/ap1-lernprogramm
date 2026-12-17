@@ -130,9 +130,9 @@ export function waehleThemaNachPunkten(themen: readonly KlausurThema[], rng: () 
   return themen[themen.length - 1];
 }
 
-/** Die Stand-Sicht fuer die Ziehung: ohne die Auswahl des Ueben-Bereichs. */
+/** Die Stand-Sicht fuer die Ziehung: ohne die Auswahl des Ueben-Bereichs (Runde 426: auch ohne Schalter „Prüfungsform“). */
 export function klausurSicht(stand: Lernstand): Lernstand {
-  return { ...stand, gebiete: [], themen: [], uebenAP: "beide", wirtschaftNur: false };
+  return { ...stand, gebiete: [], themen: [], uebenAP: "beide", wirtschaftNur: false, pruefungsform: false };
 }
 
 export interface KlausurKontext {

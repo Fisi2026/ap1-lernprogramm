@@ -160,6 +160,9 @@ function AbschnittUeben({ lernstand: { stand, aendere } }: { lernstand: StandHak
       <Schalter an={stand.relevanzGewichtung} name="Prüfungsnah gewichten"
                 erklaerung="Wichtige Fragen und Themen kommen häufiger dran."
                 umschalten={() => aendere((s) => ({ ...s, relevanzGewichtung: !s.relevanzGewichtung }))} />
+      <Schalter an={stand.pruefungsform} name="Prüfungsform"
+                erklaerung="Jede zweite Übungsfrage kommt in der Form der AP1: Text mit Punkteliste, Tabelle, Rechenweg, Diagramm, Netzplan, Lückentext, Schreibtischtest. Fehler-Deck und Serien bleiben, wie sie sind."
+                umschalten={() => aendere((s) => ({ ...s, pruefungsform: !s.pruefungsform }))} />
       <Schalter an={stand.abrufAn} name="Abruf-Übung"
                 erklaerung="Auswahlfragen zeigen zuerst nur die Frage – du deckst die Optionen selbst auf. Nicht in der Simulation und nicht in der Einzelfrage."
                 umschalten={() => aendere((s) => ({ ...s, abrufAn: !s.abrufAn }))} />

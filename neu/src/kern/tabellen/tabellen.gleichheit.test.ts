@@ -49,10 +49,18 @@ const NEU_K2: Record<string, Record<string, unknown>> = {
      sie nicht – alle alten Werte bleiben gleich (auch stufeMinKandidaten 3, Sim-Empfehlung F). */
   CONFIG: { stufeAnteil: 0.85, umlaufFenster: 49 },
 };
+/* Runde 426 (Nutzer-Entscheid 17.12.2026 „nach aktuellem Katalog“): ein Schluessel, den die alte App KENNT, hat einen neuen
+   Wert – [alt, neu]. Verglichen wird mit dem alten Wert an seiner Stelle; den neuen Wert prueft der eigene Test unten. */
+const GEAENDERT_426: Record<string, Record<string, [unknown, unknown]>> = {
+  THEMA_GEBIET: { "M04|Subnetting": ["B2", "A3"] },
+};
 function ohneK2(n: string, w: unknown): unknown {
   const neu = NEU_K2[n];
-  if (!neu) return w;
-  return Object.fromEntries(Object.entries(w as Record<string, unknown>).filter(([k]) => !(k in neu)));
+  const geaendert = GEAENDERT_426[n];
+  if (!neu && !geaendert) return w;
+  return Object.fromEntries(Object.entries(w as Record<string, unknown>)
+    .filter(([k]) => !(neu && k in neu))
+    .map(([k, v]) => [k, geaendert && k in geaendert ? geaendert[k]![0] : v]));
 }
 
 const ALLE = Object.entries(MODULE).flatMap(([m, mod]) => Object.keys(mod).map((n) => [m, n, mod[n]] as const));
@@ -84,6 +92,16 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
       expect(k in alt).toBe(false);
     }
     expect(Object.keys(wert).length).toBe(Object.keys(alt).length + Object.keys(NEU_K2[n]).length);
+  });
+
+  it("Runde 426: M04|Subnetting alt B2, neu A3 (nach aktuellem Katalog)", () => {
+    for (const [n, paare] of Object.entries(GEAENDERT_426)) {
+      const wert = (n === "THEMA_GEBIET" ? gebiete.THEMA_GEBIET : {}) as Record<string, unknown>;
+      for (const [k, [alt, neu]] of Object.entries(paare)) {
+        expect((L[n] as Record<string, unknown>)[k]).toBe(alt);
+        expect(wert[k]).toBe(neu);
+      }
+    }
   });
 
   it("TYP_DATEN = L.TYP ohne grade, gleiche Reihenfolge", () => {

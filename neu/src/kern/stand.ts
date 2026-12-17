@@ -30,7 +30,7 @@ export const DEFEKT_SCHLUESSEL = "fisi_ap1_stand_defekt";
 export const ALT_SCHLUESSEL = "ap1v2_state";
 
 /** Die Fassung des Schemas. Jede Erhoehung braucht einen Schritt in MIGRATIONEN. */
-export const STAND_VERSION = 4;
+export const STAND_VERSION = 5;
 
 const VORGABE = {
   tagesziel: 20,
@@ -121,6 +121,8 @@ export interface Lernstand {
   typHilfeAus: Record<string, unknown>;
   glossarTip: boolean;
   markierenAn: boolean;
+  /** Runde 426 Weg B: im Regelfall nur Pruefformen ziehen (`auswahl.ts` `nurPruefform`). Seit Fassung 5. */
+  pruefungsform: boolean;
   panelOffen: Record<string, unknown>;
   /** E1-Timer (Nutzer-Entscheid 07.12.2026 „In den Lernstand“): ms des letzten „Start“ im Einstieg, 0 = nie.
       Neu geladen auf `#ueben` binnen 2 h übt es weiter (`kern/einstieg.ts` `weiterUeben`). Seit Fassung 3. */
@@ -152,7 +154,7 @@ export function leererStand(): Lernstand {
     wirtschaftNur: false, abrufAn: true,
     simDauerMin: 90,
     relevanzGewichtung: true, ariaAltTexte: false,
-    typHilfeAus: {}, glossarTip: true, markierenAn: false,
+    typHilfeAus: {}, glossarTip: true, markierenAn: false, pruefungsform: false,
     panelOffen: {},
     auswahlZeit: 0,
     version: STAND_VERSION,
@@ -174,7 +176,7 @@ export const SCHEMA: Record<keyof Lernstand, Art> = {
   lastTyp: "text", inklAP2: "janein", uebenAP: "text", gebiete: "liste", themen: "liste",
   wirtschaftNur: "janein", abrufAn: "janein", simDauerMin: "zahl",
   relevanzGewichtung: "janein", ariaAltTexte: "janein", typHilfeAus: "objekt",
-  glossarTip: "janein", markierenAn: "janein", panelOffen: "objekt",
+  glossarTip: "janein", markierenAn: "janein", pruefungsform: "janein", panelOffen: "objekt",
   auswahlZeit: "zahl",
   version: "ganz", rev: "ganz",
 };
@@ -265,7 +267,8 @@ export type Migration = (s: Record<string, unknown>) => Record<string, unknown>;
     2 -> 3 (07.12.2026): das Feld `auswahlZeit` (E1-Timer), aus demselben Grund.
     3 -> 4 (A130, E096 F3/F4/F8): `themaVerlauf`, `geprueft`, `genSerie`; `uebenAP` wird fuer ALLE auf "ap1"
     gesetzt (auch ein bewusst gewaehltes „beide“ oder „ap2“ – Nutzer-Entscheid F3); `pruefungsdatum` wird nur
-    belegt, wenn es leer ist (ein selbst gesetztes Datum bleibt). Deck-Eintraege bleiben unveraendert. */
+    belegt, wenn es leer ist (ein selbst gesetztes Datum bleibt). Deck-Eintraege bleiben unveraendert.
+    4 -> 5 (Runde 426 Weg B): das Feld `pruefungsform` (Schalter „Prüfungsform“), Vorgabe aus. */
 export const MIGRATIONEN: Record<number, Migration> = {
   1: (s) => ({ ...s, gekonnt: istObjekt(s.gekonnt) ? s.gekonnt : {} }),
   2: (s) => ({ ...s, auswahlZeit: istZahl(s.auswahlZeit) ? s.auswahlZeit : 0 }),
@@ -277,6 +280,7 @@ export const MIGRATIONEN: Record<number, Migration> = {
     uebenAP: VORGABE.uebenAP,
     pruefungsdatum: typeof s.pruefungsdatum === "string" && s.pruefungsdatum !== "" ? s.pruefungsdatum : VORGABE.pruefungsdatum,
   }),
+  4: (s) => ({ ...s, pruefungsform: typeof s.pruefungsform === "boolean" ? s.pruefungsform : false }),
 };
 
 export interface Wanderung {

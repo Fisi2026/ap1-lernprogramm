@@ -18,6 +18,91 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: PDCA-Zyklus",
     "musterloesung": "Der PDCA-Zyklus (Plan-Do-Check-Act) ist das Kernmodell des Qualitätsmanagements und läuft kontinuierlich und iterativ ab. Plan: Ist-Zustand analysieren, Ziel setzen, Maßnahmen planen. Do: Maßnahmen umsetzen und durchführen. Check: Ergebnisse messen und mit Ziel vergleichen. Act: Erkenntnisse nutzen, Maßnahmen anpassen und standardisieren. Nach einem Zyklus folgt sofort ein neuer Zyklus, wodurch sich die Qualität spiralförmig verbessert.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "PDCA steht für Plan-Do-Check-Act und ist das Kernmodell des Qualitätsmanagements",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "PDCA",
+              "Plan-Do-Check-Act",
+              "Plan Do Check Act"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Plan: Ist-Zustand analysieren, Ziel setzen, Maßnahmen planen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Ist-Zustand",
+              "Ist-Analyse",
+              "Ausgangslage",
+              "Ziel setzen",
+              "Maßnahmen planen"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Do: Maßnahmen umsetzen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "umsetzen",
+              "umgesetzt",
+              "Umsetzung",
+              "durchführen",
+              "durchgeführt"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Check: Ergebnisse messen und mit dem Ziel vergleichen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "messen",
+              "gemessen",
+              "vergleichen",
+              "Soll-Ist"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Act: Erkenntnisse nutzen, Maßnahmen anpassen und standardisieren",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "standardisieren",
+              "standardisiert",
+              "anpassen",
+              "optimieren"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Der Zyklus läuft kontinuierlich und iterativ, danach folgt ein neuer Zyklus",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "iterativ",
+              "kontinuierlich",
+              "wiederholt",
+              "neuer Zyklus",
+              "spiralförmig",
+              "fortlaufend"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Der PDCA-Zyklus ist ein iteratives Modell des Qualitätsmanagements mit den vier Phasen Plan, Do, Check und Act. Der Zyklus läuft kontinuierlich ab und führt zu spiralförmiger Verbesserung.",
     "erklaerungLang": "Der PDCA-Zyklus (Plan-Do-Check-Act, auch Deming-Kreis genannt) ist das Kernmodell des Qualitätsmanagements und besteht aus vier Phasen.\n• Plan: Der Ist-Zustand wird analysiert und ein messbares Ziel festgelegt.\n• Do: Die geplanten Maßnahmen werden umgesetzt.\n• Check: Die Ergebnisse werden gemessen und mit dem Ziel verglichen.\n• Act: Die Erkenntnisse werden genutzt, um Maßnahmen anzupassen und zu standardisieren.\n• Das Besondere ist der iterative, kontinuierliche Charakter: Nach Act folgt wieder Plan.\nMerke: Dadurch verbessert sich die Qualität spiralförmig – der Zyklus endet nie.",
     "verweis": "Modul 05, Abschnitt 5.2",
@@ -187,6 +272,79 @@
     "schwierigkeit": 3,
     "frage": "Die Großkreutz Gebäudetechnik GmbH richtet 12 neue Arbeitsplätze ein. Nennen Sie 5 sinnvolle Prüfpunkte für ein Testprotokoll zur Abnahme der Arbeitsplätze.",
     "musterloesung": "1. Systemstart (Boot): Rechner startet, Windows lädt, Desktop erreichbar. 2. Netzwerkanmeldung/Domänenanmeldung: Anmeldung an Active Directory erfolgreich, Benutzerprofile geladen. 3. Peripherie: Monitor, Drucker, USB-Geräte werden erkannt und funktionieren. 4. Software-Installation/Lizenzierung: Notwendige Software (z.B. Microsoft 365) ist installiert und lizenziert. 5. Benutzerordner/Berechtigungen: Persönliche Ordner auf Dateiserver sind erreichbar, Zugriff ist korrekt konfiguriert.",
+    "punkteliste": {
+      "nennungen": 5,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Systemstart: Rechner startet, Desktop erreichbar",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Systemstart",
+              "Boot",
+              "startet",
+              "hochfahren",
+              "Desktop"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Netzwerk- bzw. Domänenanmeldung funktioniert (Active Directory)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Netzwerkanmeldung",
+              "Domänenanmeldung",
+              "Active Directory",
+              "Anmeldung",
+              "Netzwerk"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Peripherie (Monitor, Drucker, USB-Geräte) wird erkannt und funktioniert",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Peripherie",
+              "Drucker",
+              "Monitor",
+              "USB"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Notwendige Software ist installiert und lizenziert",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Software",
+              "Lizenz",
+              "Lizenzierung",
+              "installiert"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Benutzerordner und Berechtigungen sind korrekt (Dateiserver erreichbar)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Berechtigungen",
+              "Benutzerordner",
+              "Dateiserver",
+              "Zugriff",
+              "Laufwerk"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Ein Testprotokoll dokumentiert systematisch, dass alle erforderlichen Prüfpunkte durchgeführt wurden. Die 5 genannten Punkte decken Boot, Netzwerk, Peripherie, Software und Berechtigungen ab.",
     "erklaerungLang": "Testprotokolle sind Werkzeuge der Qualitätssicherung und dokumentieren die Abnahme neuer Arbeitsplätze.\n• Zuerst wird der Systemstart überprüft – die technische Grundlage.\n• Dann die Netzwerkintegration – die Verbindung zur Infrastruktur.\n• Dann die Peripherie – die Bedienbarkeit.\n• Dann die notwendige Software – die Arbeitsfähigkeit.\n• Abschließend die Berechtigungen – Sicherheit und Datenschutz.\n• Jeder Punkt wird mit Ergebnis (OK/Fehler) und ggf. Bemerkungen dokumentiert.\nMerke: Die Prüfpunkte folgen einer logischen Reihenfolge und ermöglichen Nachvollziehbarkeit, Fehlerverfolgung und Audit-Sicherheit.",
     "verweis": "Modul 05, Abschnitt 5.2, Beispiel Testprotokoll Büroarbeitsplatz",
@@ -885,6 +1043,65 @@
     "schwierigkeit": 3,
     "frage": "Die Hilkenbach Optikerkette GmbH führt eine Checkliste für die Arbeitsplatz-Einrichtung ein. Nach einem Monat sinkt die Fehlerquote von 8 % auf 4 %. Das Ziel von 2 % ist noch nicht erreicht. Welche PDCA-Phase folgt jetzt? Nennen Sie 2 konkrete Maßnahmen, die eingeleitet werden könnten.",
     "musterloesung": "Die Phase, die folgt, ist „Act“ — Handlungsphase. Erkenntnisse aus der Check-Phase (Fehlerquote 4 %) werden genutzt, um den Prozess zu optimieren. Zwei konkrete Maßnahmen könnten sein: (1) Checkliste erweitern/vertiefen — fehlende oder unklar formulierte Prüfpunkte hinzufügen, um häufige Fehlerquellen besser zu erfassen. (2) Schulung intensivieren — Techniker gezielt schulen in den Bereichen, wo die restlichen 4 % Fehler auftreten (z.B. Netzwerk-Konfiguration, Peripherie-Treiber). Danach folgt ein neuer PDCA-Zyklus (Plan) mit den angepassten Maßnahmen und verbesserter Checkliste.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Auf die Check-Phase folgt die Act-Phase",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Act",
+              "Handlungsphase"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Maßnahme: Checkliste erweitern bzw. Prüfpunkte ergänzen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Checkliste erweitern",
+              "Checkliste",
+              "Prüfpunkte",
+              "erweitern"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Maßnahme: Techniker gezielt schulen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Schulung",
+              "schulen",
+              "Training",
+              "Unterweisung"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Maßnahme: Ursachen analysieren, Abläufe bzw. Ausrüstung verbessern",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Ursache",
+              "Ursachen",
+              "Ursachenanalyse",
+              "Abläufe",
+              "Ablauf",
+              "Ausrüstung",
+              "Prozess",
+              "Werkzeug"
+            ]
+          ]
+        }
+      ],
+      "nennungen": 3
+    },
     "erklaerungKurz": "Nach Messung (Check) folgt Act — die Optimierungsphase. Aus der Erkenntnis (4 % Fehler noch zu viel) werden Maßnahmen abgeleitet und umgesetzt.",
     "erklaerungLang": "Nach der Check-Phase (Messung: 4 % Fehlerquote) beginnt sofort die Act-Phase.\n• In Act werden nicht nur die positiven Erkenntnisse gewürdigt (Verbesserung von 8 % auf 4 %), sondern auch die verbleibende Lücke analysiert.\n• Checklisten-Optimierung: Die bestehende Checkliste hat bereits gewirkt (Fehler halbiert), hat aber offensichtlich noch Schwachstellen. Die lassen sich gezielt analysieren und in neue Prüfpunkte oder klarere Formulierungen umwandeln.\n• Schulung und Training: Techniker erhalten zusätzliche Schulung in den Bereichen, in denen Fehler weiterhin vorkommen.\n• Arbeitsumgebung: Möglicherweise sind Abläufe zu optimieren oder die Ausrüstung ist zu verbessern.\n• Nach den Act-Maßnahmen folgt sofort ein neuer Plan, in dem die angepassten Prozesse mit dem neuen Ziel (2 %) geplant werden.\nMerke: Ziel nicht erreicht heißt Act, nicht Aufgeben – eine typische IHK-Praxisaufgabe zum PDCA-Verständnis (IHK = Industrie- und Handelskammer).",
     "verweis": "Modul 05, Abschnitt 5.2 — PDCA-Zyklus und kontinuierliche Verbesserung",
@@ -929,6 +1146,79 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Audit",
     "musterloesung": "Ein Audit ist eine systematische, objektive Überprüfung von Prozessen, Dokumenten und Arbeitsergebnissen, um festzustellen, ob diese den geltenden Standards, Richtlinien und Anforderungen entsprechen. Es gibt interne Audits, die von Mitarbeitern des Unternehmens durchgeführt werden, und externe Audits, die von unabhängigen, akkreditierten Stellen durchgeführt werden (z.B. im Rahmen einer ISO 9001-Zertifizierung). Audits dienen nicht nur der Kontrolle, sondern auch der Identifikation von Verbesserungspotenzialen. Sie sind ein wichtiges Werkzeug des Qualitätsmanagements und bieten Nachvollziehbarkeit sowie Vertrauensaufbau bei Kunden und Aufsichtsbehörden.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Ein Audit ist eine systematische, objektive Überprüfung von Prozessen und Dokumenten gegen Standards und Anforderungen",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "systematisch",
+              "systematische",
+              "objektiv"
+            ],
+            [
+              "Überprüfung",
+              "Prüfung",
+              "Kontrolle",
+              "überprüft"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Interne Audits führen Mitarbeiter des eigenen Unternehmens durch",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "intern",
+              "interne",
+              "Mitarbeiter des Unternehmens"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Externe Audits führen unabhängige, akkreditierte Stellen durch (z. B. Zertifizierung nach ISO 9001)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "extern",
+              "externe",
+              "unabhängig",
+              "akkreditiert",
+              "Zertifizierung"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Audits decken Verbesserungspotenziale auf",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Verbesserungspotenzial",
+              "Verbesserungspotenziale",
+              "Verbesserung",
+              "Schwachstellen"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Werkzeug des Qualitätsmanagements: schafft Nachvollziehbarkeit und Vertrauen bei Kunden",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Qualitätsmanagement",
+              "Vertrauen",
+              "Nachvollziehbarkeit"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Ein Audit ist eine systematische Überprüfung durch Fachleute, um Einhaltung von Standards zu prüfen und Verbesserungen zu identifizieren.",
     "erklaerungLang": "Ein Audit ist eine systematische Überprüfung – der Begriff stammt aus dem Lateinischen (audire = hören).\n• In modernen QM-Systemen ist ein Audit ein strukturierter Prozess (QM = Qualitätsmanagement).\n• Verfahren, Dokumentation und Arbeitsergebnisse werden dabei gegen Vorgaben bewertet: Standards, Prozessrichtlinien, Gesetze.\n• Interne Audits sind Selbstbewertungen – das Unternehmen prüft sich selbst.\n• Externe Audits sind unabhängige Bewertungen durch anerkannte Auditorinnen und Auditoren, oft zu Zertifizierungszwecken.\n• Audits sind grundsätzlich konstruktiv: Sie zeigen nicht nur Abweichungen, sondern auch Stärken und Verbesserungspotenziale auf.\nMerke: Ein positives Audit-Ergebnis oder eine erfolgreiche Zertifizierung schafft Vertrauen bei Geschäftspartnern und Kunden.",
     "verweis": "Modul 05, Abschnitt 5.1 — Audits und externe Zertifizierung",
@@ -1545,6 +1835,68 @@
     "schwierigkeit": 3,
     "frage": "Beschreiben Sie, warum Testprotokolle für die Brügmann Bauplanung GmbH bei der Arbeitsplatz-Abnahme unverzichtbar sind. Nennen Sie mindestens 3 Gründe und erklären Sie je kurz.",
     "musterloesung": "Testprotokolle sind für die Arbeitsplatz-Abnahme unverzichtbar aus folgenden Gründen: (1) Objektivität und Nachvollziehbarkeit: Das Testprotokoll dokumentiert objektiv, welche Prüfpunkte getestet wurden und mit welchem Ergebnis. Dies wird nicht von der Erinnerung oder subjektiven Einschätzung abhängig, sondern ist schwarz auf weiß nachvollziehbar. (2) Haftung und Fehlerverfolgung: Wenn später ein Fehler bei einem Arbeitsplatz entdeckt wird, kann aus dem Testprotokoll ermittelt werden, ob dieser Fehler bereits bei der Abnahme vorhanden war oder danach entstanden ist. Dies schützt das Unternehmen vor unberechtigten Reklamationen und Gewährleistungsfällen. (3) Audit- und Compliance-Sicherheit: Audits verlangen Belege dafür, dass Qualitätskontrollprozesse durchgeführt werden. Testprotokolle sind dieser Beleg und zeigen, dass das Unternehmen ein funktionierendes QM-System hat. (4) Rechtliche Absicherung: Das unterschriebene Testprotokoll ist eine rechtliche Bestätigung, dass die Abnahme durchgeführt wurde und der Arbeitsplatz freigegeben wurde. Im Streitfall kann das Testprotokoll vor Gericht verwendet werden.",
+    "punkteliste": {
+      "nennungen": 3,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Objektivität und Nachvollziehbarkeit: die Prüfung ist dokumentiert statt von der Erinnerung abhängig",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Objektivität",
+              "objektiv",
+              "Nachvollziehbarkeit",
+              "nachvollziehbar",
+              "dokumentiert"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Haftung und Fehlerverfolgung: klärt, ob ein Fehler schon bei der Abnahme bestand (Schutz vor Reklamationen)",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Haftung",
+              "Fehlerverfolgung",
+              "Reklamation",
+              "Reklamationen",
+              "Gewährleistung"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Audit- und Compliance-Sicherheit: Nachweis, dass die Qualitätskontrolle durchgeführt wurde",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Audit",
+              "Compliance",
+              "Nachweis",
+              "Beleg",
+              "ISO 9001"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Rechtliche Absicherung: unterschriebene Bestätigung der Abnahme, im Streitfall verwendbar",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "rechtliche",
+              "Absicherung",
+              "unterschrieben",
+              "Unterschrift",
+              "Streitfall",
+              "Gericht"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Testprotokolle sind essenzielle Beweise für korrekte Qualitätskontrolle. Sie schützen das Unternehmen, ermöglichen Fehleranalyse und sind Audit-Nachweis.",
     "erklaerungLang": "Testprotokolle sind nicht „nett zu haben“, sondern notwendig für ein professionelles Qualitätsmanagementsystem.\n• Qualitätssicherung: Die dokumentierte Abnahme stellt sicher, dass jeder Arbeitsplatz nach gleichen Standards geprüft wird. Das reduziert Fehlerquoten und Benutzer-Frustrationen.\n• Risikomanagement und Haftung: Behauptet ein Benutzer später, der Arbeitsplatz funktioniere nicht, kann das Unternehmen zeigen: „Im Testprotokoll vom XX.XX.XXXX wurde dies und das geprüft und war OK.“ Tritt das Problem jetzt auf, ist es wahrscheinlich nach der Abnahme entstanden. Das stärkt die Position bei unberechtigten Reklamationen.\n• Kontinuierliche Verbesserung: Aus den Testprotokollen lassen sich Trends analysieren („9/10 Fehler sind Netzwerk-Konfiguration“). Das ist die Grundlage für KVP – Fehlerprävention durch verbesserte Checklisten und Schulung (KVP = Kontinuierlicher Verbesserungsprozess).\n• ISO 9001-Konformität und Audits: Die ISO 9001 verlangt Nachweise dafür, dass Prozesse kontrolliert werden; Testprotokolle sind dieser Nachweis (ISO = International Organization for Standardization).\nMerke: Ohne Testprotokolle fehlt im Audit und im Streitfall der Nachweis, dass geprüft wurde.",
     "verweis": "Modul 05, Abschnitt 5.2 — Testprotokoll als QM-Grundinstrument",
@@ -1716,6 +2068,86 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Qualitätslenkung (Quality Control)",
     "musterloesung": "Qualitätslenkung ist der operative Prozess, bei dem geplante Maßnahmen umgesetzt und während der Umsetzung kontinuierlich überwacht werden. Im Gegensatz zur Qualitätsplanung (strategisch, am Anfang) und Qualitätssicherung (systematische Prüfung, ob Vorgaben eingehalten werden) ist Qualitätslenkung das „Lenken“ der laufenden Produktion. Qualitätslenkung beinhaltet: (1) Prozessüberwachung — werden die Standards eingehalten? (2) Sofortkorrektur — wenn Abweichungen auftreten, werden diese unmittelbar behoben. (3) Dokumentation von Abweichungen und Korrekturen. Qualitätslenkung ist „live“ — während der Arbeit, nicht nur nachher. Dies reduziert die Anzahl der Fehler insgesamt und erleichtert die Qualitätssicherung. Im PDCA-Zyklus entspricht Qualitätslenkung der Do-Phase, in der das geplante Verfahren durchgeführt wird, aber nicht unbeobachtet, sondern mit Steuerung.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Qualitätslenkung ist der operative Prozess, in dem geplante Maßnahmen umgesetzt und während der laufenden Produktion überwacht werden",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "operative",
+              "operativer",
+              "laufenden Produktion",
+              "während der Umsetzung",
+              "live"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Prozessüberwachung: werden die Standards eingehalten?",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Prozessüberwachung",
+              "überwacht",
+              "Überwachung",
+              "Standards"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Sofortkorrektur: Abweichungen werden unmittelbar behoben",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Sofortkorrektur",
+              "Abweichungen",
+              "unmittelbar",
+              "korrigiert"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Abweichungen und Korrekturen werden dokumentiert",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Dokumentation",
+              "dokumentiert",
+              "dokumentieren"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Abgrenzung: Qualitätsplanung steht am Anfang, Qualitätssicherung prüft, ob die Vorgaben eingehalten werden",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Qualitätsplanung",
+              "Qualitätssicherung",
+              "Planung"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Im PDCA-Zyklus entspricht sie der Do-Phase",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Do-Phase",
+              "PDCA-Zyklus",
+              "PDCA"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Qualitätslenkung ist die operative Überwachung und Korrektur während der Ausführung. Sie unterscheidet sich von Planung (vorher) und Sicherung (systematische Prüfung, ob Vorgaben eingehalten werden).",
     "erklaerungLang": "Qualitätslenkung ist das Steuern des Prozesses während der Ausführung – nicht erst die Prüfung am Ende.\n• Sie wird oft missverstanden als „nur Prüfung“.\n• Beispiel Arbeitsplatz-Einrichtung: Während der Techniker den Arbeitsplatz aufbaut, folgt er der Checkliste, wechselt zwischen Ausführung und Selbstprüfung, erkennt kleine Fehler sofort und behebt sie live.\n• Qualitätslenkung umfasst auch Anpassungen an veränderte Bedingungen, z.B. „Die Software ist nicht verfügbar, die Priorität muss angepasst werden“.\n• Diese Anpassungen werden dokumentiert und dem Qualitätssicherungs-Bereich mitgeteilt.\n• Dadurch werden viele Fehler gar nicht erst geboren, sondern schon in der Lenkungsphase unterbunden.\nMerke: Fehler früh zu verhindern senkt die Fehlerquote erheblich und ist wirtschaftlicher als Reparatur am Ende.",
     "verweis": "Modul 05, Abschnitt 5.2 — Qualitätslenkung als operative Steuerung im QM-System",
@@ -2036,6 +2468,86 @@
     "schwierigkeit": 4,
     "frage": "Sie sind QM-Verantwortlicher der Nierstein Weinkellerei GmbH. Beschreiben Sie einen konkreten PDCA-Zyklus für die Verbesserung der Ticketlösungszeit im Helpdesk. Die aktuelle Lösungszeit beträgt 12 Stunden, Ziel sind 4 Stunden.",
     "musterloesung": "Plan-Phase: (1) IST analysieren: 12 h Lösungszeit, hauptsächlich wegen Wartezeiten auf Informationen vom User (30%), fehlendem Wissen bei Supportern (40%), unzureichenden Dokumentationen (30%). (2) SOLL-Zustand: 4 h Lösungszeit. (3) Maßnahmen planen: (a) Knowledge-Base erweitern (Dokumentation), (b) Supporter schulen (typische Probleme), (c) Ticket-Template verbessern (schneller Infos von User sammeln). Do-Phase: (1) Maßnahmen umsetzen: Knowledge-Base um 50 typische Issues erweitern (2 Wochen), Schulung 4 Stunden je Supporter, verbessertes Ticket-Template einführen. Check-Phase: (1) Nach 4 Wochen Lösungszeiten messen: Durchschnitt 6,5 Stunden (Verbesserung von 12 auf 6,5 h). (2) Mit Ziel 4 h vergleichen: noch 2,5 h Differenz. (3) Ermitteln, was noch bremst: Knowledge-Base ist noch unvollständig. Act-Phase: (1) Erkenntnisse: Mehr Zeit für Knowledge-Base nötig; Supporter-Schulung war teilweise wirksam. (2) Maßnahmen für nächsten Zyklus: Dokumentation erweitern (4 weitere Wochen), monatliche Auffrischungsschulungen einführen. (3) Neuer Zyklus startet mit verbessertem Plan.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Plan: Ist-Zustand (12 Stunden) analysieren, Soll (4 Stunden) festlegen, Maßnahmen planen",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Ist-Zustand",
+              "Ist-Analyse",
+              "12 Stunden",
+              "12 h",
+              "analysiert"
+            ],
+            [
+              "Soll",
+              "Ziel",
+              "4 Stunden",
+              "4 h"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Do: die Maßnahmen umsetzen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "umgesetzt",
+              "umsetzen",
+              "Umsetzung",
+              "eingeführt",
+              "einführen"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Check: Lösungszeiten messen und mit dem Ziel vergleichen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Check",
+              "messen",
+              "gemessen",
+              "Soll-Ist",
+              "vergleichen"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Act: Erkenntnisse nutzen, Maßnahmen anpassen bzw. standardisieren, neuer Zyklus",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Act",
+              "standardisieren",
+              "nächster Zyklus",
+              "neuer Zyklus",
+              "nächsten Zyklus"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Konkrete Maßnahmen (z. B. Knowledge-Base erweitern, Supporter schulen, Ticket-Template verbessern)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Knowledge-Base",
+              "Schulung",
+              "Ticket-Template",
+              "Wissensdatenbank",
+              "Dokumentation"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "PDCA ist iterativ: Plan → Do → Check → Act → Plan (nächster Zyklus). Jeder Zyklus bringt Fortschritt bis zum Ziel.",
     "erklaerungLang": "Der PDCA-Zyklus ist das Kern-Instrument für Verbesserungen in modernen Unternehmen.\n• Plan definiert den Ist-Zustand, das Ziel und die Maßnahmen.\n• Do setzt die Maßnahmen um.\n• Check misst die Ergebnisse und vergleicht sie mit dem Ziel.\n• Act leitet aus den Erkenntnissen Anpassungen ab und standardisiert Verbesserungen.\n• Der Zyklus ist iterativ: Nach Act folgt sofort wieder Plan – mit neuem Zielwert.\nMerke: Das ist zugleich KVP (Kontinuierlicher Verbesserungsprozess) – kleine Verbesserungsschritte in jedem Zyklus addieren sich über Monate und Jahre zu großen Effekten.",
     "verweis": "Modul 05, Abschnitt 5.2 – Praktische PDCA-Anwendung",
