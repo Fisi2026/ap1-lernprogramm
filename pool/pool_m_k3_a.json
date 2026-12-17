@@ -14,6 +14,62 @@
     "schwierigkeit": 3,
     "frage": "Die Hollmann Gerätebau GmbH betreibt ihren DHCP-Server 192.168.30.10 im Server-VLAN 30. Die Arbeitsplätze der Entwicklung liegen in VLAN 10 (192.168.10.0/24, Gateway 192.168.10.1 auf dem Core-Switch). Ohne weitere Einstellung erhalten sie keine Adresse. Erklären Sie, warum das so ist und was die Einstellung „ip helper-address 192.168.30.10“ auf der VLAN-10-Schnittstelle des Core-Switches bewirkt. (4 Aussagen, je Aussage 1 Punkt)",
     "musterloesung": "1. Der Client kennt beim Start weder eigene Adresse noch Server – deshalb sendet er DHCP-Discover als Broadcast (Ziel 255.255.255.255, UDP-Port 67 zum Server, Antwort an Port 68).\n2. Broadcasts bleiben in ihrer Broadcast-Domäne – Router bzw. die Layer-3-Schnittstelle des Core-Switches leiten sie nicht in VLAN 30 weiter, also erreicht die Anfrage den Server nie.\n3. Mit ip helper-address arbeitet die VLAN-10-Schnittstelle als DHCP-Relay-Agent – sie nimmt den Broadcast an und schickt ihn als Unicast an 192.168.30.10 weiter.\n4. Der Relay trägt seine eigene Adresse 192.168.10.1 als Gateway-Adresse (giaddr) ein – daran erkennt der Server, dass er aus dem Bereich für 192.168.10.0/24 vergeben muss; die Antwort läuft über den Relay zurück.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Der Client sendet DHCP-Discover als Broadcast, da er weder eigene Adresse noch Server kennt",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Broadcast",
+              "Discover",
+              "255.255.255.255"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Broadcasts bleiben in der Broadcast-Domäne und werden nicht ins VLAN 30 weitergeleitet",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Broadcast-Domäne",
+              "VLAN-Grenze",
+              "nicht weitergeleitet",
+              "leiten",
+              "Router"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "ip helper-address macht die Schnittstelle zum DHCP-Relay-Agent, der den Broadcast als Unicast an den Server schickt",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Relay",
+              "Relay-Agent",
+              "Unicast",
+              "ip helper"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Der Relay trägt seine Adresse als giaddr ein, daran wählt der Server den passenden Bereich",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "giaddr",
+              "Gateway-Adresse",
+              "Bereich",
+              "Scope"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "DHCP-Discover ist ein Broadcast, und Broadcasts enden an der VLAN-Grenze. Der Relay-Agent (ip helper-address) leitet die Anfrage als Unicast zum Server und nennt ihm das Netz des Clients.",
     "erklaerungLang": "Die Aufgabe prüft, ob du die Ursache (Broadcast an der VLAN-Grenze) und die Lösung (Relay) zusammen begründen kannst.\n• DHCP nutzt UDP: der Server hört auf Port 67, der Client auf Port 68.\n• Discover geht an 255.255.255.255, weil der Client noch keine Adresse und keinen Server kennt.\n• Ein VLAN ist eine eigene Broadcast-Domäne; die Layer-3-Schnittstelle routet Unicasts, aber keine Broadcasts.\n• Der Relay-Agent macht aus dem Broadcast einen Unicast an den Server und trägt seine Schnittstellenadresse als giaddr ein.\n• Am giaddr wählt der Server den passenden Bereich – ein Server kann so alle VLANs versorgen.\nMerke: Ein DHCP-Server je VLAN oder ein Relay je VLAN-Schnittstelle – ohne eins von beiden bleibt der Client ohne Adresse.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",
@@ -67,6 +123,75 @@
     "schwierigkeit": 4,
     "frage": "Bei der Hollmann Gerätebau GmbH vergibt bisher ein einziger DHCP-Server (192.168.30.10) alle Adressen, die Lease-Zeit beträgt 8 Stunden. Die Geschäftsleitung fragt: „Was passiert, wenn dieser Server am Freitagmittag ausfällt, und wie verhindern wir das künftig mit einem zweiten Server 192.168.30.11?“ Beantworten Sie die Frage in 5 Aussagen mit Begründung (je Aussage 1 Punkt).",
     "musterloesung": "1. Neue oder neu gestartete Geräte erhalten sofort keine Adresse mehr – ihr Discover bleibt unbeantwortet, Windows setzt eine APIPA-Adresse 169.254.x.x und der Client ist praktisch offline.\n2. Laufende Geräte arbeiten zunächst weiter – ihre Lease ist noch gültig; sie versuchen bei 50 % (T1, nach 4 h) und bei 87,5 % (T2, nach 7 h) vergeblich zu verlängern und verlieren die Adresse spätestens 8 h nach der letzten Erneuerung.\n3. Die Lease-Zeit ist damit die Frist für die Reparatur – eine längere Lease verschafft mehr Zeit, verlängert aber auch die Zeit, bis geänderte Optionen bei allen Clients ankommen.\n4. Split-Scope 80/20: beide Server kennen denselben Bereich, Server 1 vergibt 80 %, Server 2 die übrigen 20 % (der Rest ist jeweils ausgeschlossen) – keine Doppelvergabe, aber ohne Abgleich der Leases.\n5. DHCP-Failover: beide Server teilen sich den Bereich und gleichen die Lease-Datenbank ab – im Lastenausgleich vergeben beide gleichzeitig, im Hot-Standby springt der zweite erst beim Ausfall ein.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Neue oder neu gestartete Geräte erhalten keine Adresse (APIPA 169.254.x.x) und sind offline",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "APIPA",
+              "169.254",
+              "keine Adresse",
+              "offline"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Laufende Geräte arbeiten bis zum Ablauf der Lease weiter (Erneuerungsversuche bei T1 50 % und T2 87,5 %)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Lease",
+              "T1",
+              "T2",
+              "50 %",
+              "87,5"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Die Lease-Zeit ist die Frist für die Reparatur; eine längere Lease verschafft mehr Zeit",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Frist",
+              "Reparatur",
+              "längere Lease",
+              "mehr Zeit"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Split-Scope 80/20: beide Server teilen den Bereich ohne Abgleich auf",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Split-Scope",
+              "80/20",
+              "80 %"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "DHCP-Failover: gemeinsamer Bereich mit Lease-Abgleich, Lastenausgleich oder Hot-Standby",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Failover",
+              "Hot-Standby",
+              "Lastenausgleich",
+              "Load Balancing"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Ausfall: neue Clients sofort ohne Adresse, laufende bis Lease-Ende. Abhilfe: Split-Scope 80/20 (ohne Abgleich) oder Failover (Abgleich, Lastenausgleich oder Hot-Standby).",
     "erklaerungLang": "Entscheidend ist die Lease: Sie bestimmt, wie lange ein Ausfall unbemerkt bleibt.\n• Lease 8 h: Erneuerung ab 4 h (T1, Unicast an den eigenen Server), ab 7 h an jeden Server (T2, Broadcast).\n• Ein Client, der um 11:30 erneuert hat, fällt bei Ausfall um 12:00 erst um 19:30 aus – ein neues Notebook sofort.\n• Split-Scope: zwei Server, getrennte Teilbereiche (80/20) – einfach, aber der kleine Teil reicht nur für wenige Clients.\n• Failover: ein gemeinsamer Bereich mit abgeglichenen Leases – Lastenausgleich (beide aktiv) oder Hot-Standby (einer wartet).\nMerke: Die Lease-Zeit überbrückt einen Ausfall nur für Geräte, die schon eine Adresse haben – neue Geräte trifft er sofort.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",
@@ -123,6 +248,67 @@
     "schwierigkeit": 3,
     "frage": "In der Verwaltung der Hollmann Gerätebau GmbH (VLAN 20) erhalten einzelne Arbeitsplätze plötzlich Adressen aus 192.168.0.0/24 mit dem Gateway 192.168.0.1, andere weiterhin 192.168.20.x. Ein Mitarbeiter hat einen privaten WLAN-Router an seine Netzwerkdose angeschlossen. Erklären Sie den Vorfall und eine Schutzmaßnahme am Switch. (4 Aussagen, je Aussage 1 Punkt)",
     "musterloesung": "1. Der private Router arbeitet als Rogue-DHCP-Server – ein nicht autorisierter DHCP-Server im Netz, der auf Discover-Anfragen ebenfalls antwortet.\n2. Der Client nimmt das erste Angebot (Offer) an – deshalb hängt es vom Zufall der Antwortzeit ab, welcher Arbeitsplatz welche Adresse bekommt.\n3. Die Folgen sind Ausfall und Sicherheitsrisiko – mit falschem Gateway erreichen die Clients die Server nicht mehr, und ein Angreifer könnte als Gateway den Verkehr mitlesen (Man-in-the-Middle).\n4. Gegenmaßnahme DHCP-Snooping auf den Switches – nur als vertrauenswürdig (trusted) markierte Ports, z. B. der Uplink zum Core, dürfen DHCP-Antworten senden; Offer/Ack von Client-Ports werden verworfen.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Der private Router arbeitet als Rogue-DHCP-Server (nicht autorisiert)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Rogue",
+              "fremder DHCP-Server",
+              "nicht autorisiert",
+              "unberechtigt",
+              "unerlaubt"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Der Client nimmt das erste eintreffende Angebot (Offer) an, daher gemischte Adressen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Offer",
+              "erste Angebot",
+              "erste Antwort",
+              "schnellste"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Folgen: Ausfall und Sicherheitsrisiko (falsches Gateway, Man-in-the-Middle)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Man-in-the-Middle",
+              "Gateway",
+              "mitlesen",
+              "Ausfall",
+              "Sicherheitsrisiko"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Gegenmaßnahme DHCP-Snooping: nur trusted Ports dürfen DHCP-Antworten senden",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Snooping",
+              "DHCP-Snooping"
+            ],
+            [
+              "trusted",
+              "vertrauenswürdig",
+              "vertrauenswürdige"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Ein fremder DHCP-Server (Rogue-DHCP) beantwortet Discover schneller als der echte. DHCP-Snooping lässt DHCP-Antworten nur über vertrauenswürdige Switch-Ports zu.",
     "erklaerungLang": "Zwei DHCP-Server in einer Broadcast-Domäne konkurrieren – der Client fragt nicht nach, wer berechtigt ist.\n• Der Discover-Broadcast erreicht jeden DHCP-Server im VLAN, auch den privaten Router.\n• Der Client nimmt in der Regel das zuerst eintreffende Offer.\n• Falsches Gateway oder falscher DNS-Server leiten den Verkehr um – Ausfall oder Mitlesen.\n• DHCP-Snooping unterscheidet trusted (Uplink, Serverport) und untrusted (Arbeitsplatzdosen) und führt eine Bindungstabelle aus MAC, IP, Port und VLAN.\nMerke: Gegen Rogue-DHCP hilft DHCP-Snooping am Switch: Antworten nur von trusted Ports.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",
@@ -175,6 +361,70 @@
     "schwierigkeit": 3,
     "frage": "Ein Mess-Rechner der Fertigung (VLAN 40) der Hollmann Gerätebau GmbH zeigt nach „ipconfig /all“: DHCP aktiviert: Ja · Autokonfiguration IPv4-Adresse: 169.254.71.12 · Subnetzmaske: 255.255.0.0 · Standardgateway: (leer) · DHCP-Server: (fehlt). Deuten Sie die Ausgabe und beschreiben Sie das weitere Vorgehen am Client mit „ipconfig /release“ und „ipconfig /renew“. (4 Aussagen, je 1 Punkt)",
     "musterloesung": "1. Die Adresse 169.254.x.x/16 ist eine APIPA-Adresse – Windows hat sie selbst vergeben, weil auf das Discover kein DHCP-Server geantwortet hat.\n2. Ohne Gateway und DHCP-Server-Eintrag erreicht der Rechner nur andere 169.254-Geräte – er ist vom übrigen Netz und den Servern in VLAN 30 abgeschnitten.\n3. ipconfig /release gibt eine vorhandene Lease frei und ipconfig /renew startet die Anfrage neu – damit prüft man nach Kabeltausch oder Korrektur, ob jetzt ein Server antwortet.\n4. Bleibt es nach /renew bei 169.254.x.x, liegt die Ursache außerhalb des Clients – Kabel bzw. Switchport, falsches VLAN am Port, fehlender Relay (ip helper) für VLAN 40 oder ausgefallener DHCP-Server.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "169.254.x.x ist eine APIPA-Adresse: Windows hat sie selbst vergeben, weil kein DHCP-Server geantwortet hat",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "APIPA",
+              "169.254",
+              "Autokonfiguration",
+              "Link-Local"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Ohne Gateway und DHCP-Server ist der Rechner vom übrigen Netz abgeschnitten",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "abgeschnitten",
+              "kein Gateway",
+              "Gateway",
+              "nicht erreichbar",
+              "kein Zugriff"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "ipconfig /release gibt die Lease frei, ipconfig /renew fordert neu an",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "release",
+              "freigeben",
+              "gibt frei"
+            ],
+            [
+              "renew",
+              "erneuern",
+              "neu anfordern",
+              "erneut anfordern"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Bleibt es bei 169.254.x.x, liegt die Ursache außerhalb des Clients (Kabel/Port, falsches VLAN, fehlender Relay, DHCP-Server)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Kabel",
+              "Switchport",
+              "falsches VLAN",
+              "Relay",
+              "ip helper",
+              "ausgefallener"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "169.254.x.x = APIPA, kein DHCP-Server hat geantwortet. /release und /renew wiederholen die Anfrage; bleibt 169.254, liegt der Fehler auf dem Weg zum Server (Port, VLAN, Relay, Server).",
     "erklaerungLang": "Die Ausgabe von ipconfig /all ist ein Befund, keine Konfiguration.\n• „Autokonfiguration IPv4-Adresse“ statt „IPv4-Adresse“ zeigt: die Adresse stammt nicht vom DHCP-Server.\n• Ein fehlender DHCP-Server-Eintrag bestätigt das – es gibt keine Lease.\n• /release meldet eine Lease ab (DHCP-Release), /renew fordert eine neue an bzw. verlängert sie.\n• Funktionieren andere Rechner in VLAN 40, liegt es am Port oder Kabel; fallen alle in VLAN 40 aus, am Relay oder Bereich.\nMerke: 169.254 heißt: DHCP hat nicht geantwortet – erst den Weg zum Server prüfen, dann den Server.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb – Fehlersuche am Client",
@@ -227,6 +477,66 @@
     "schwierigkeit": 2,
     "frage": "Für das Fertigungs-VLAN 40 (192.168.40.0/24, Gateway 192.168.40.1) der Hollmann Gerätebau GmbH wird auf dem DHCP-Server ein Bereich angelegt: Bereich 192.168.40.100–192.168.40.199, Lease 8 Stunden, zwei Netzwerkdrucker sollen immer dieselbe Adresse behalten. Erklären Sie die Begriffe Bereich (Scope), Ausschluss, Reservierung und DHCP-Option am Beispiel. (4 Aussagen, je 1 Punkt)",
     "musterloesung": "1. Der Bereich (Scope) ist der Adresspool eines Netzes – hier vergibt der Server 192.168.40.100 bis .199 an Clients in VLAN 40, also 100 Adressen.\n2. Ein Ausschluss nimmt Adressen innerhalb des Bereichs von der Vergabe aus – z. B. weil ein Gerät dort statisch eingetragen ist und sonst ein Adresskonflikt entstünde.\n3. Eine Reservierung bindet eine feste Adresse an die MAC-Adresse eines Geräts – der Drucker bekommt per DHCP immer dieselbe Adresse und bleibt trotzdem zentral verwaltet.\n4. DHCP-Optionen liefern weitere Einstellungen mit – Option 003 das Standardgateway 192.168.40.1, Option 006 den DNS-Server, Option 015 den DNS-Domänennamen.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Der Bereich (Scope) ist der Adresspool des Netzes (192.168.40.100–.199)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Bereich",
+              "Scope",
+              "Adresspool",
+              "Pool"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Ein Ausschluss nimmt Adressen im Bereich von der Vergabe aus (z. B. statische Geräte, Adresskonflikt)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Ausschluss",
+              "ausgeschlossen",
+              "ausnehmen",
+              "Adresskonflikt"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Eine Reservierung bindet eine feste Adresse an die MAC-Adresse des Geräts (Drucker)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Reservierung",
+              "reserviert"
+            ],
+            [
+              "MAC",
+              "MAC-Adresse",
+              "Hardwareadresse"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "DHCP-Optionen liefern weitere Einstellungen (003 Gateway, 006 DNS, 015 Domänenname)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Option",
+              "Optionen",
+              "003",
+              "006",
+              "015"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Scope = Adresspool je Netz · Ausschluss = Adresse im Pool, die nicht vergeben wird · Reservierung = feste Adresse je MAC · Optionen = Gateway (003), DNS (006), Domäne (015).",
     "erklaerungLang": "Vier Begriffe, die im DHCP-Server jede Konfiguration bestimmen.\n• Je Netz bzw. VLAN gibt es einen Bereich; der Relay sorgt dafür, dass der Server den richtigen wählt.\n• Ausschlüsse schützen statisch vergebene Adressen vor Doppelvergabe.\n• Reservierungen eignen sich für Drucker und Messgeräte: feste Adresse, aber zentral gepflegt.\n• Ohne Option 003 hat der Client zwar eine Adresse, erreicht aber kein anderes Netz.\nMerke: Reservierung = fest per MAC aus dem DHCP; Ausschluss = gar nicht aus dem DHCP.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",

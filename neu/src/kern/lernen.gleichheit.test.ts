@@ -44,7 +44,10 @@ const IDS = FRAGEN.map((f) => f.id);
    Ihre Fragen werden darum nicht mit der alten App verglichen, sondern auf die neue Regel geprueft (Gebiet B2). */
 const K2_THEMEN = new Set(["M06:RAID-Systeme", "M06:IDS/IPS", "M03:Netzwerktopologien", "M04:Netzwerktopologien"]);
 const istK2 = (f: { modul?: unknown; thema?: unknown }) => K2_THEMEN.has(String(f.modul) + ":" + String(f.thema));
-const THEMEN = [...new Set(FRAGEN.filter((f) => !istK2(f)).map((f) => f.modul + ":" + f.thema))];
+/* Runde 426 (Nutzer-Entscheid 17.12.2026 „nach aktuellem Katalog“): M04|Subnetting ist A3 (AP1); die eingefrorene alte App
+   fuehrt es als B2. Seine Fragen werden wie K2 nicht mit der alten App verglichen, sondern auf die neue Regel geprueft. */
+const istK426 = (f: { modul?: unknown; thema?: unknown }) => String(f.modul) + ":" + String(f.thema) === "M04:Subnetting";
+const THEMEN = [...new Set(FRAGEN.filter((f) => !istK2(f) && !istK426(f)).map((f) => f.modul + ":" + f.thema))];
 
 it("die Exportmenge ist genau die gepruefte Liste", () => {
   expect(Object.keys(lernen).sort()).toEqual([...LERNEN].sort());
@@ -142,7 +145,10 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
     const k2 = FRAGEN.filter(istK2);
     expect(k2.length).toBeGreaterThanOrEqual(48);
     for (const f of k2) { expect(K.gebietFuer!(f), f.id).toBe("B2"); expect(L.gebietFuer!(f), f.id).toBeUndefined(); }
-    for (const f of FRAGEN.filter((x) => !istK2(x))) {
+    const k426 = FRAGEN.filter(istK426);
+    expect(k426.length).toBeGreaterThan(0);
+    for (const f of k426) { expect(K.gebietFuer!(f), f.id).toBe("A3"); expect(L.gebietFuer!(f), f.id).toBe("B2"); }
+    for (const f of FRAGEN.filter((x) => !istK2(x) && !istK426(x))) {
       expect(K.gebietFuer!(f), f.id).toBe(L.gebietFuer!(f));
       /* A27 (E084, E60): bewertete Fragen wiegen mit max(ap1, ap2) statt THEMA_RELEVANZ – nur wo relevanzAn;
          z. B. M05-104: alt 1 (THEMA_RELEVANZ „Audit & Prüfverfahren“), neu max(1, 2) = 2. Ohne Relevanz bleibt alles gleich. */

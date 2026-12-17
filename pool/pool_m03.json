@@ -313,35 +313,55 @@
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
-    "typ": "freitext",
+    "typ": "rechenweg",
     "schwierigkeit": 4,
-    "rechner": true,
-    "frage": "Die Gerlingen Wirtschaftsprüfung GmbH möchte 10 neue Workstations anschaffen. Kaufpreis pro Workstation: 1.500 €. Betriebskosten pro Workstation: 200 €/Jahr. Leasingoption: 50 €/Monat pro Workstation (Betriebskosten inklusive). Vergleichen Sie beide Varianten über 4 Jahre und empfehlen Sie ein Modell mit Begründung.",
-    "musterloesung": "Kauf pro Workstation: 1.500 € + (200 € × 4 Jahre) = 2.300 €. Gesamtkosten (10 WS): 23.000 €. Leasing pro Workstation: 50 € × 48 Monate = 2.400 €. Gesamtkosten (10 WS): 24.000 €. Der Kauf ist um 1.000 € günstiger. Empfehlung: Kauf, weil niedrigere Gesamtbetriebskosten und Eigentum über die volle Nutzungsdauer. Zusatz: Leasing bietet Planungssicherheit und Flexibilität bei Aktualisierungen.",
-    "erklaerungKurz": "Bei dieser Laufzeit ist der Kauf wirtschaftlicher; Leasing lohnt sich nur bei häufigen Austauschzyklen.",
-    "erklaerungLang": "Über 4 Jahre rechnet sich der Kauf von Workstations.\n• Die Betriebskosten beim Leasing ähneln denen beim Kauf.\n• Der Kauf spart die Leasingverwaltung und bringt Eigentumsrechte.\n• Leasing lohnt eher bei nur 2–3 Jahren oder bei häufigen Upgrades.\nMerke: Bei langer Nutzung und stabilem Bedarf ist der Kauf günstiger.",
-    "verweis": "Modul 03, Abschnitt 3.4, Erwerbsmodelle im Vergleich",
-    "schluesselbegriffe": {
-      "pflicht": [
-        [
-          "Kauf",
-          "kaufen"
-        ],
-        [
-          "2.300",
-          "2300"
-        ],
-        [
-          "2.400",
-          "2400"
-        ]
-      ],
-      "kuer": [
-        "Eigentum",
-        "Planungssicherheit",
-        "Nutzungsdauer"
-      ]
+    "frage": "Die Gerlingen Wirtschaftsprüfung GmbH vergleicht für 10 Workstations Kauf und Leasing über 4 Jahre. Kauf: 1.500 € je Workstation plus 200 € Betriebskosten je Workstation und Jahr. Leasing: 50 € je Workstation und Monat, Betriebskosten inklusive. Berechne die Kosten je Workstation und die Gesamtkosten beider Varianten für alle 10 Workstations und um wie viel Euro das Leasing teurer ist.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "kws",
+        "name": "Kauf je Workstation in €",
+        "wert": 2300,
+        "punkte": 1
+      },
+      {
+        "id": "kges",
+        "name": "Kauf gesamt in €",
+        "wert": 23000,
+        "punkte": 1,
+        "folge": "kws*10"
+      },
+      {
+        "id": "lws",
+        "name": "Leasing je Workstation in €",
+        "wert": 2400,
+        "punkte": 1
+      },
+      {
+        "id": "lges",
+        "name": "Leasing gesamt in €",
+        "wert": 24000,
+        "punkte": 1,
+        "folge": "lws*10"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Mehrkosten des Leasings",
+      "wert": 1000,
+      "punkte": 1,
+      "folge": "lges-kges"
     },
+    "musterweg": [
+      "Kauf je Workstation: 1.500 € + 200 € · 4 = 2.300 €",
+      "Kauf gesamt: 2.300 € · 10 = 23.000 €",
+      "Leasing je Workstation: 50 € · 48 Monate = 2.400 €",
+      "Leasing gesamt: 2.400 € · 10 = 24.000 €",
+      "Differenz: 24.000 € − 23.000 € = 1.000 €"
+    ],
+    "erklaerungKurz": "Kauf 23.000 €, Leasing 24.000 € über 4 Jahre – der Kauf ist um 1.000 € günstiger.",
+    "erklaerungLang": "Kauf und Leasing werden nur vergleichbar, wenn beide über denselben Zeitraum und dieselben Posten gerechnet sind.\n• Kauf je Workstation: 1.500 € + 200 € · 4 = 2.300 €\n• Kauf gesamt: 2.300 € · 10 = 23.000 €\n• Leasing je Workstation: 50 € · 48 Monate = 2.400 €\n• Leasing gesamt: 2.400 € · 10 = 24.000 €\n• Differenz: 24.000 € − 23.000 € = 1.000 €\nMerke: Beim Kauf Anschaffung plus Betrieb über die Laufzeit, beim Leasing Monatsrate · Monate; erst dann die Differenz bilden.",
+    "verweis": "Modul 03, Abschnitt 3.4 – Erwerbsmodelle im Vergleich",
     "wissenspunkt": {
       "id": "M03-kauf-leasing",
       "naehe": "kern"
@@ -362,6 +382,70 @@
     "schwierigkeit": 3,
     "frage": "Die Sonnleitner Krankenkasse KdöR richtet 12 neue Bildschirmarbeitsplätze ein. Nennen Sie 3 ergonomische Kriterien für die Monitorauswahl und begründen Sie kurz, warum diese wichtig sind.",
     "musterloesung": "1. Größe/Auflösung: Mindestens 24\" und 1920×1200 Pixel für längere Lesedistanzen ohne Kopfschmerzen. 2. Entspiegelt/mattierte Oberfläche: Reduziert Blendung und Reflexionen, schont die Augen. 3. Höhenverstellbar/neigbar: Ermöglicht optimale Blickrichtung (leicht nach unten), vermeidet Nacken- und Rückenschmerzen. Zusatzpunkte: Flimmerfreiheit (Flicker-Free), Blaulichtfilter, ergonomischer Ständer.",
+    "punkteliste": {
+      "nennungen": 3,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Größe bzw. Auflösung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Größe",
+              "Auflösung",
+              "Zoll",
+              "Pixel",
+              "Bilddiagonale"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "entspiegelte bzw. matte Oberfläche",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "entspiegelt",
+              "Entspiegelung",
+              "matt",
+              "mattiert",
+              "Blendung",
+              "Reflexion",
+              "Reflexionen"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "höhenverstellbar bzw. neigbar",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "höhenverstellbar",
+              "verstellbar",
+              "neigbar",
+              "Höhenverstellung",
+              "Blickrichtung",
+              "Neigung"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Flimmerfreiheit bzw. Blaulichtfilter",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Flimmerfrei",
+              "flimmerfrei",
+              "Flicker",
+              "Blaulicht",
+              "Blaulichtfilter"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Ergonomische Monitore reduzieren körperliche Belastungen bei täglicher 8-Stunden-Nutzung.",
     "erklaerungLang": "Bildschirmarbeitsplätze müssen ergonomisch ausgestattet sein (ArbSchG und ArbStättV, Anhang Nr. 6 – Arbeiten an Bildschirmgeräten).\n• Elementar sind Größe, Displayoberfläche und Verstellbarkeit.\n• Sie schützen Augengesundheit und Haltung bei langer Nutzung.\nMerke: Ergonomie ist gesetzlich gefordert und beugt Beschwerden vor.",
     "verweis": "Modul 03, Abschnitt 3.3, Barrierefreier Zugang und Ergonomie",
@@ -423,6 +507,82 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Wirkungsgrad (η – eta)",
     "musterloesung": "Der Wirkungsgrad (η) gibt das Verhältnis von nutzbarer Ausgangsleistung zu zugeführter Eingangsleistung an. Formel: η = P_out / P_in × 100%. Bei einer η von 90% bedeutet dies: Von 1000 W zugeführter Leistung werden 900 W nutzbar gemacht, während 100 W als Wärme verloren gehen. Ein höherer Wirkungsgrad bedeutet weniger Energieverschwendung und niedrigere Betriebskosten.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Verhältnis (Quotient) zweier Leistungen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Verhältnis",
+              "Quotient",
+              "geteilt durch",
+              "P_out / P_in"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "nutzbare Ausgangsleistung zur zugeführten Eingangsleistung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Ausgangsleistung",
+              "Nutzleistung",
+              "nutzbare Leistung",
+              "Eingangsleistung",
+              "zugeführte Leistung",
+              "abgegebene Leistung"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Angabe in Prozent bzw. Formel P_out durch P_in",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Prozent",
+              "Formel",
+              "P_out",
+              "Pout",
+              "eta"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Rest geht als Wärme bzw. Verlust verloren",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Wärme",
+              "Verlust",
+              "Verluste",
+              "Verlustleistung",
+              "Abwärme"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "hoher Wirkungsgrad spart Energie und Betriebskosten",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Betriebskosten",
+              "Energieverschwendung",
+              "effizient",
+              "Energie sparen",
+              "weniger Verlust",
+              "Stromkosten",
+              "effizienter"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Wirkungsgrad misst, wie effizient ein Gerät Energie umwandelt (weniger Verlust = höherer Wirkungsgrad).",
     "erklaerungLang": "Der Wirkungsgrad ist in der Energiewirtschaft zentral.\n• Bei Netzteilen ist er über 80 PLUS zertifiziert: Bronze ~85 %, Silver ~88 %, Gold ~90 %, Platinum ~92 %, Titanium > 95 %.\n• Ein höherer Wirkungsgrad bedeutet weniger Abwärme und niedrigere Energiekosten.\nMerke: Ein 80-PLUS-Gold-Netzteil kostet im Jahr weniger Strom als ein Bronze-Netzteil.",
     "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung, Leistung und Energiekosten",
@@ -470,6 +630,79 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: TCO (Total Cost of Ownership)",
     "musterloesung": "TCO (Gesamtbetriebskosten) umfasst alle direkten und indirekten Kosten, die während des gesamten Lebenszyklus eines IT-Systems anfallen. Die Formel lautet: TCO = Anschaffungskosten + (Betriebskosten × Laufzeit in Jahren) + Entsorgungskosten − Restwert am Ende. Betriebskosten sind Strom, Wartung, Support, Schulung, Lizenzen, Reparaturen. TCO ermöglicht einen fairen Vergleich zwischen verschiedenen Systemen und Erwerbsmodellen (Kauf vs. Leasing).",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Gesamtkosten über den gesamten Lebenszyklus",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Lebenszyklus",
+              "Nutzungsdauer",
+              "Lebensdauer",
+              "Gesamtkosten",
+              "Gesamtbetriebskosten"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Anschaffungskosten",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Anschaffungskosten",
+              "Kaufpreis",
+              "Anschaffung",
+              "Anschaffungspreis"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "laufende Betriebskosten (Strom, Wartung, Support, Lizenzen)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Betriebskosten",
+              "laufende Kosten",
+              "Folgekosten",
+              "Wartung",
+              "Strom",
+              "Support"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Entsorgungskosten bzw. Restwert",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Entsorgung",
+              "Entsorgungskosten",
+              "Restwert"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "direkte und indirekte Kosten, Vergleich von Alternativen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "indirekt",
+              "indirekte",
+              "Vergleich",
+              "vergleichen",
+              "Kauf oder Leasing",
+              "Leasing"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "TCO berechnet alle Kosten über den gesamten Lebenszyklus hinweg, nicht nur die Anschaffung.",
     "erklaerungLang": "Die TCO-Analyse (Total Cost of Ownership) ist zentral für Managemententscheidungen.\n• Ein günstiger Server mit hohem Stromverbrauch kann in der TCO teurer sein als ein teurer, aber effizienter.\n• TCO berücksichtigt auch Ausfallzeiten (Downtime) und Ausfallkosten.\nMerke: Nicht der Kaufpreis entscheidet, sondern die Gesamtkosten über die Nutzungsdauer.",
     "verweis": "Modul 03, Abschnitt 3.4, Kostenarten und Wirtschaftlichkeit",
@@ -4130,6 +4363,70 @@
     "schwierigkeit": 3,
     "frage": "Nennen und erklären Sie 3 Kriterien, nach denen Sie ein Unternehmen auf Green IT (Nachhaltige Informatik) beurteilen würden. Beziehen Sie sich auf konkrete Maßnahmen.",
     "musterloesung": "1. Energieverbrauch: Messung und Reduktion des Strombedarfs durch effiziente Hardware (SSDs statt HDDs, moderne CPUs mit niedrigem TDP, 80 PLUS Gold Netzteile). Ziel: Senkung der CO2-Emissionen. 2. Recyclingfähigkeit und Materialwahl: Verwendung recycelbarer Materialien und sortenreiner Kunststoffe, einfache Demontage von Komponenten, Rücknahme durch Hersteller (Extended Producer Responsibility). 3. Langlebigkeit und Reparierbarkeit: Verfügbarkeit von Ersatzteilen, modulare Konstruktion, Sicherheitsupdate-Support über viele Jahre hinweg. Bonuspunkte: Gütesiegel (Energy Star, Blauer Engel), Nutzung erneuerbarer Energien im Rechenzentrum, Virtualisierung zur Verringerung der Gerätezahl.",
+    "punkteliste": {
+      "nennungen": 3,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Energieverbrauch senken",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Energieverbrauch",
+              "Stromverbrauch",
+              "Energieeffizienz",
+              "Strombedarf",
+              "80 PLUS",
+              "SSD"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Recycling bzw. Rücknahme",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Recycling",
+              "Recyclingfähigkeit",
+              "Materialwahl",
+              "Rücknahme",
+              "Demontage"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Langlebigkeit bzw. Reparierbarkeit",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Langlebigkeit",
+              "Reparierbarkeit",
+              "Ersatzteile",
+              "modular",
+              "Updates",
+              "Lebensdauer"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Gütesiegel, erneuerbare Energien oder Virtualisierung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Gütesiegel",
+              "Energy Star",
+              "Blauer Engel",
+              "erneuerbare Energien",
+              "Virtualisierung",
+              "Ökostrom"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Green IT bewertet Nachhaltigkeit über Energieeffizienz, Recyclingpotenzial und Langlebigkeit.",
     "erklaerungLang": "Green IT ist nicht nur Kosteneffizienz, sondern auch Corporate Social Responsibility (unternehmerische Verantwortung).\n• Vorteile: Stromkosten sparen, Image verbessern, Nachhaltigkeitspflichten erfüllen (EU Digital Product Passport, Compliance).\n• Maßnahmen: Shutdown statt Standby, Server-Virtualisierung (ein physischer Server ersetzt drei), Stromverbrauch je Abteilung überwachen.\nMerke: Green IT senkt Kosten UND stärkt das Image.",
     "verweis": "Modul 03, Abschnitt 3.3, Energieeffizienz und Gütesiegel",
@@ -4285,6 +4582,79 @@
     "schwierigkeit": 2,
     "frage": "Erkläre den Begriff: Domäne (im Kontext von Windows und Active Directory).",
     "musterloesung": "Eine Domäne ist ein logischer Netzwerk-Verband, in dem Benutzer, Computer und Ressourcen zentral von einem Domain Controller (Windows Server mit Active Directory) verwaltet werden. Alle Mitglieder-Computer registrieren sich in der Domäne und unterliegen zentralen Sicherheitsrichtlinien (Group Policies). Beispiel: 'tiefenbrunn.local' könnte die Domäne der Tiefenbrunn Steuerkanzlei PartG sein. Benutzer melden sich mit Domänenkonto an (z. B. tiefenbrunn\\jmartinez), nicht mit lokalen Konten. Vorteil: Einheitliche Authentisierung, Single Sign-On (SSO), zentrale Rechteverwaltung. Nachteil: Abhängigkeit vom Domain Controller; fällt er aus, können sich Benutzer ohne zwischengespeicherte Anmeldung nicht anmelden, zentrale Ressourcen sind nicht erreichbar – daher mindestens zwei Domain Controller.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "logischer Verbund, zentral vom Domain Controller verwaltet",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Domain Controller",
+              "Domänencontroller",
+              "Domaenencontroller",
+              "zentral verwaltet",
+              "zentrale Verwaltung"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Active Directory als Verzeichnisdienst",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Active Directory",
+              "AD",
+              "Verzeichnisdienst"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "zentrale Richtlinien (Gruppenrichtlinien)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Gruppenrichtlinien",
+              "Group Policy",
+              "Group Policies",
+              "Sicherheitsrichtlinien",
+              "Richtlinien"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Domänenkonto mit Single Sign-On bzw. zentraler Rechteverwaltung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Single Sign-On",
+              "SSO",
+              "Domänenkonto",
+              "Domaenenkonto",
+              "einheitliche Authentisierung",
+              "Rechteverwaltung"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Nachteil: Abhängigkeit vom Domain Controller",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Ausfall",
+              "Abhängigkeit",
+              "zwei Domain Controller",
+              "redundant",
+              "fällt aus"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Domäne = zentralisierte Benutzer- und Ressourcenverwaltung durch Windows Server.",
     "erklaerungLang": "Active Directory ist eine Datenbank für Benutzer, Computer, Drucker, Anwendungen und Richtlinien.\n• Sie läuft auf einem oder mehreren Domain Controllern (Windows Server).\n• Organisatorische Einheiten (OUs) gruppieren nach Abteilung (z. B. OU=Produktion, OU=Verwaltung).\n• Group Policies (GPOs) wenden Sicherheitsrichtlinien auf Gruppen an (z. B. Passwort-Komplexität, Firewall-Regeln).\nMerke: Für mittlere/große Unternehmen ist die Domäne Standard; kleine Büros können ohne (Workgroup) arbeiten, aber weniger sicher.",
     "verweis": "Modul 03, Abschnitt 3.2, Client-Server-Systeme und Domänen",
@@ -4332,6 +4702,80 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: IOPS (Input/Output Operations per Second).",
     "musterloesung": "IOPS ist ein Maßstab für die Anzahl von Lese- und Schreibvorgängen, die ein Speichermedium pro Sekunde verarbeiten kann. Typisch: HDD 100−500 IOPS, SSD 10.000−100.000 IOPS, NVMe SSD 100.000−1.000.000 IOPS. Höhere IOPS bedeuten schnellere Dateizugriffe (z. B. schnellere Bootzeit, schnelleres Öffnen von Dateien). IOPS ist besonders wichtig bei Datenbanken und Servern, die viele gleichzeitige Zugriffe verarbeiten müssen. Eine Datenbank auf einem Speicher mit niedrigen IOPS wird zum Engpass und verlangsamt das ganze System.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Anzahl der Lese- und Schreibvorgänge",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Lese- und Schreibvorgänge",
+              "Lesevorgänge",
+              "Schreibvorgänge",
+              "Operationen",
+              "Zugriffe",
+              "Input/Output",
+              "Ein- und Ausgabe"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "pro Sekunde",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "pro Sekunde",
+              "je Sekunde",
+              "in der Sekunde",
+              "Sekunde"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Vergleich der Speichermedien (HDD, SSD, NVMe)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "SSD",
+              "HDD",
+              "NVMe",
+              "Festplatte"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "hohe IOPS bedeuten schnellere Zugriffe",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "schneller",
+              "Performance",
+              "Geschwindigkeit",
+              "Leistung",
+              "schnelleren"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "wichtig bei Datenbanken und Servern, sonst Engpass",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Datenbank",
+              "Datenbanken",
+              "Server",
+              "Engpass",
+              "viele gleichzeitige Zugriffe"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "IOPS zeigt, wie viele Ein-/Ausgabeoperationen pro Sekunde möglich sind; höhere IOPS = schnellere Datenzugriffe.",
     "erklaerungLang": "Durchsatz und IOPS messen Verschiedenes.\n• Durchsatz (MB/s beziehungsweise Mbit/s): die Datenmenge je Zeit (z. B. „500 MB/s sequenzielle Leserate“).\n• IOPS: die Häufigkeit von Zugriffen – eine SSD mit 100.000 IOPS greift 100.000× pro Sekunde zu (wichtig für Datenbanken mit vielen kleinen Queries).\n• Beispiel: eine Festplatte mit niedrigen IOPS wird bei Lastspitzen zum Engpass; Zugriffe stauen sich in der Warteschlange.\nMerke: SSDs haben die IOPS-Reserve – deshalb bevorzugt für Server.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen",
@@ -4381,6 +4825,84 @@
     "schwierigkeit": 4,
     "frage": "Die Marbecker Callcenter GmbH bezieht 25 neue Monitore für Bildschirmarbeitsplätze. Erstellen Sie eine Kaufberatung mit mindestens 4 Kriterien (Ergonomie und Energieeffizienz kombiniert).",
     "musterloesung": "1. Größe und Auflösung: Mindestens 24 Zoll mit 1920×1200 Pixel für komfortables Arbeiten ohne Kopfschmerzen über 8 Stunden. 2. Höhenverstellbar und neigbar: Optimale Blickrichtung (leicht abwärts, ca. 20 Grad unter Augenhöhe) schützt Nacken und Schultern. 3. Entspiegelte/matte Oberfläche: Minimiert Blendung und Reflexionen von Deckenleuchten/Fenstern. 4. Energieeffizienz und Stromverbrauch: Watt-Angabe prüfen (24-Zoll-Standard: ca. 20−30 W bei moderner LED-Technik); Energy Star oder Blauer Engel Zertifikat bevorzugen. Zusätzliche Punkte: Flicker-Free-Technologie, Blaulichtfilter, 80 cm Diagonale oder größer, USB-Hub im Monitor (spart zusätzliche Hardware), VESA-Wandbefestigung für Platzeinsparung. Lebenszyklusbetrachtung: 20 W × 8 h/Tag × 250 Tage = 40 kWh je Monitor und Jahr; × 25 Monitore × 6 Jahre = 6.000 kWh Gesamtstromverbrauch; bei 0,30 €/kWh = 1.800 € Energiekosten. Energieeffizienz spart also auch Betriebskosten.",
+    "punkteliste": {
+      "nennungen": 4,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Größe und Auflösung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Größe",
+              "Auflösung",
+              "Zoll",
+              "Pixel"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "höhenverstellbar und neigbar",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "höhenverstellbar",
+              "verstellbar",
+              "neigbar",
+              "Blickrichtung",
+              "Höhenverstellung"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "entspiegelte bzw. matte Oberfläche",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "entspiegelt",
+              "Entspiegelung",
+              "matt",
+              "Blendung",
+              "Reflexion",
+              "Spiegelungen"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Energieeffizienz bzw. Stromverbrauch",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Energieeffizienz",
+              "Stromverbrauch",
+              "Watt",
+              "Energy Star",
+              "Blauer Engel",
+              "Leistungsaufnahme"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Flimmerfreiheit, Blaulichtfilter, USB-Hub oder VESA-Halterung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Flicker",
+              "Flimmerfrei",
+              "flimmerfrei",
+              "Blaulicht",
+              "Blaulichtfilter",
+              "USB-Hub",
+              "VESA"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Ergonomische und energieeffiziente Monitore reduzieren Gesundheitsrisiken und operative Kosten.",
     "erklaerungLang": "Bildschirmarbeitsplätze müssen ergonomisch sein (ArbSchG und Arbeitsstättenverordnung ArbStättV, Anhang Nr. 6) – und energieeffizient.\n• Schlechte Monitore verursachen Kopfschmerzen, Augenmüdigkeit, Nackenbeschwerden.\n• Gegenrechnung: 25 ineffiziente 50-W-Monitore ergeben 100 kWh je Gerät und Jahr, über 6 Jahre 15.000 kWh = 4.500 €. Gegenüber den 1.800 € der effizienten Auswahl sind das 2.700 € Mehrkosten.\n• Eine effiziente Auswahl (Blauer Engel) amortisiert sich über weniger Krankenstand und niedrigere Betriebskosten.\nMerke: Ergonomie und Energieeffizienz zahlen sich doppelt aus.",
     "verweis": "Modul 03, Abschnitt 3.1, 3.3 und 3.4, Ergonomie, Gütesiegel und Kostenbetrachtung",
@@ -4506,37 +5028,47 @@
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
-    "typ": "freitext",
+    "typ": "rechenweg",
     "schwierigkeit": 4,
-    "rechner": true,
-    "frage": "Die Schwanheide Reederei GmbH wählt zwischen Kauf und Leasing für 15 Workstations über 5 Jahre. Kaufoption: 1.800 € pro Workstation, 250 €/Jahr Betriebskosten. Leasing: 40 €/Monat pro Workstation (Betriebskosten inklusive), Restwert beim Kauf nach 5 Jahren ca. 20 % des Kaufpreises. Berechnen Sie die Gesamtkosten pro Workstation für beide Varianten und empfehlen Sie eine Lösung.",
-    "musterloesung": "Kauf pro Workstation: Anschaffung 1.800 € + (250 € × 5 Jahre Betrieb) = 1.800 + 1.250 = 3.050 €. Minus Restwert (20 % von 1.800 €) = −360 €. Netto-Kosten: 3.050 − 360 = 2.690 €. Leasing pro Workstation: 40 € × 12 Monate × 5 Jahre = 40 € × 60 = 2.400 €. Gesamtkosten Schwanheide (15 Workstations): Kauf: 2.690 × 15 = 40.350 €. Leasing: 2.400 × 15 = 36.000 €. Einsparung durch Leasing: 4.350 €. Empfehlung: LEASING ist wirtschaftlicher um 4.350 €. Zusätzliche Argumente für Leasing: Flexibilität (nach 5 Jahren können neuere Modelle gewählt werden), keine Kapitalbindung, Herstellergarantie über die ganze Laufzeit, Wartung ist inklusive. Argument für Kauf: Längere Nutzung (z. B. 6−7 Jahre) würde Kauf wirtschaftlicher machen.",
-    "erklaerungKurz": "Leasing ist bei dieser Konstellation günstiger; jedoch hängt das Ergebnis stark von Betriebsdauer und Restwert ab.",
-    "erklaerungLang": "Ein klassisches TCO-Szenario – der Knackpunkt ist der Restwert beim Kauf.\n• Hält Schwanheide die Workstations nur 3 Jahre (schneller überholt), sinkt der Restwert stark (vielleicht 10 %) → Kauf unattraktiver.\n• Hält Schwanheide sie 7 Jahre, amortisiert sich der Kauf (kein Leasingvertrag mehr, nur Betriebskosten).\nMerke: Bei stabilen Anforderungen ist der Kauf langfristig günstiger; bei schnellem Wachstum ist Leasing flexibler.",
-    "verweis": "Modul 03, Abschnitt 3.4, Erwerbsmodelle und Kostenvergleich",
-    "schluesselbegriffe": {
-      "pflicht": [
-        [
-          "2.690",
-          "2690"
-        ],
-        [
-          "2.400",
-          "2400"
-        ],
-        [
-          "Leasing",
-          "günstiger",
-          "wirtschaftlicher"
-        ]
-      ],
-      "kuer": [
-        "40.350",
-        "36.000",
-        "Kapitalbindung",
-        "Flexibilität"
-      ]
+    "frage": "Die Schwanheide Reederei GmbH wählt für 15 Workstations zwischen Kauf und Leasing über 5 Jahre. Kauf: 1.800 € je Workstation, 250 € Betriebskosten je Jahr, Restwert nach 5 Jahren 20 % des Kaufpreises. Leasing: 40 € je Workstation und Monat, Betriebskosten inklusive. Berechne die Kosten je Workstation für beide Varianten und die Ersparnis des Leasings für alle 15 Workstations.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "rest",
+        "name": "Restwert je Workstation in €",
+        "wert": 360.0,
+        "punkte": 1
+      },
+      {
+        "id": "kauf",
+        "name": "Kosten Kauf je Workstation in €",
+        "wert": 2690,
+        "punkte": 1,
+        "folge": "1800+250*5-rest"
+      },
+      {
+        "id": "leas",
+        "name": "Kosten Leasing je Workstation in €",
+        "wert": 2400,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Ersparnis des Leasings (15 Workstations)",
+      "wert": 4350,
+      "punkte": 1,
+      "folge": "(kauf-leas)*15"
     },
+    "musterweg": [
+      "Restwert: 20 % von 1.800 € = 360 €",
+      "Kauf: 1.800 € + 250 € · 5 − 360 € = 2.690 €",
+      "Leasing: 40 € · 60 Monate = 2.400 €",
+      "Ersparnis: (2.690 € − 2.400 €) · 15 = 4.350 €"
+    ],
+    "erklaerungKurz": "Kauf je Workstation 2.690 € (nach Restwert), Leasing 2.400 €: Leasing spart für 15 Geräte 4.350 €.",
+    "erklaerungLang": "Der Restwert mindert beim Kauf die Gesamtkosten; Leasing hat keinen Restwert.\n• Restwert: 20 % von 1.800 € = 360 €\n• Kauf: 1.800 € + 250 € · 5 − 360 € = 2.690 €\n• Leasing: 40 € · 60 Monate = 2.400 €\n• Ersparnis: (2.690 € − 2.400 €) · 15 = 4.350 €\nMerke: Beim Kauf: Anschaffung + Betrieb − Restwert; beim Leasing: Rate · Monate – und erst dann vergleichen.",
+    "verweis": "Modul 03, Abschnitt 3.4 – Erwerbsmodelle im Vergleich",
     "wissenspunkt": {
       "id": "M03-kauf-leasing",
       "naehe": "kern"
@@ -5801,36 +6333,54 @@
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
-    "typ": "freitext",
+    "typ": "rechenweg",
     "schwierigkeit": 3,
-    "rechner": true,
-    "frage": "Die Harsewinkel Landtechnik GmbH braucht einen Server für 3 Jahre und vergleicht zwei Angebote. Kauf auf Kredit: Kaufpreis 12.500 €, Kredit über die volle Summe zu 4 % Zinsen pro Jahr, am Ende der 3 Jahre in einer Summe zurückgezahlt, die Zinsen werden jährlich gezahlt; Betriebskosten 1.000 € pro Jahr; Restwert nach 3 Jahren 20 % des Kaufpreises. Leasing: 420 € pro Monat, Betriebskosten in der Rate enthalten. Berechnen Sie die Gesamtkosten beider Varianten über 3 Jahre und empfehlen Sie eine.",
-    "musterloesung": "Kauf auf Kredit: Finanzierungskosten (Zinsen) 12.500 € × 4 % × 3 Jahre = 1.500 €. Betriebskosten 1.000 € × 3 = 3.000 €. Restwert 20 % von 12.500 € = 2.500 €. Gesamtkosten: 12.500 + 1.500 + 3.000 − 2.500 = 14.500 €. Leasing: 420 € × 36 Monate = 15.120 €. Empfehlung: Der Kauf auf Kredit ist um 620 € günstiger. Für Leasing spräche, dass die Wartung in der Rate steckt und das Gerät nach der Laufzeit einfach getauscht werden kann.",
-    "erklaerungKurz": "Kreditkauf 14.500 € gegen Leasing 15.120 € – der Kredit ist um 620 € günstiger, weil der Restwert die Zinsen mehr als ausgleicht.",
-    "erklaerungLang": "Der Vergleich gelingt nur, wenn bei beiden Varianten dieselben Posten stehen.\n• Zinsen: 12.500 € × 4 % = 500 € je Jahr, über 3 Jahre 1.500 € Finanzierungskosten.\n• Restwert: Der gekaufte Server ist nach 3 Jahren noch 2.500 € wert und mindert die Kosten.\n• Leasing: 420 € × 36 = 15.120 €, Betrieb inklusive, aber ohne Restwert.\nMerke: Zinsen dazu, Restwert ab – erst dann vergleichen.",
-    "verweis": "Modul 03, Abschnitt 3.4 – Erwerbsmodelle im Vergleich",
-    "schluesselbegriffe": {
-      "pflicht": [
-        [
-          "1.500",
-          "1500"
-        ],
-        [
-          "14.500",
-          "14500"
-        ],
-        [
-          "15.120",
-          "15120"
-        ]
-      ],
-      "kuer": [
-        "620",
-        "Zinsen",
-        "Restwert",
-        "Finanzierungskosten"
-      ]
+    "frage": "Die Harsewinkel Landtechnik GmbH braucht einen Server für 3 Jahre. Kauf auf Kredit: Kaufpreis 12.500 €, Kredit über die volle Summe zu 4 % Zinsen pro Jahr (Zinsen jährlich gezahlt, Kredit am Ende in einer Summe zurückgezahlt), Betriebskosten 1.000 € pro Jahr, Restwert nach 3 Jahren 20 % des Kaufpreises. Leasing: 420 € pro Monat, Betriebskosten in der Rate enthalten. Berechne die Gesamtkosten beider Varianten über 3 Jahre und um wie viel Euro das Leasing teurer ist.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "zins",
+        "name": "Zinsen über 3 Jahre in €",
+        "wert": 1500.0,
+        "punkte": 1
+      },
+      {
+        "id": "rest",
+        "name": "Restwert in €",
+        "wert": 2500.0,
+        "punkte": 1
+      },
+      {
+        "id": "kauf",
+        "name": "Gesamtkosten Kauf auf Kredit in €",
+        "wert": 14500,
+        "punkte": 1,
+        "folge": "12500+zins+1000*3-rest"
+      },
+      {
+        "id": "leas",
+        "name": "Gesamtkosten Leasing in €",
+        "wert": 15120,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Mehrkosten des Leasings",
+      "wert": 620,
+      "punkte": 1,
+      "folge": "leas-kauf"
     },
+    "musterweg": [
+      "Zinsen: 12.500 € · 4 % · 3 Jahre = 1.500 €",
+      "Restwert: 20 % von 12.500 € = 2.500 €",
+      "Kauf: 12.500 € + 1.500 € + 1.000 € · 3 − 2.500 € = 14.500 €",
+      "Leasing: 420 € · 36 Monate = 15.120 €",
+      "Differenz: 15.120 € − 14.500 € = 620 €"
+    ],
+    "erklaerungKurz": "Kreditkauf 14.500 €, Leasing 15.120 € – der Kauf ist um 620 € günstiger.",
+    "erklaerungLang": "Beim Kreditkauf zählen Kaufpreis, Zinsen und Betrieb; der Restwert wird abgezogen.\n• Zinsen: 12.500 € · 4 % · 3 Jahre = 1.500 €\n• Restwert: 20 % von 12.500 € = 2.500 €\n• Kauf: 12.500 € + 1.500 € + 1.000 € · 3 − 2.500 € = 14.500 €\n• Leasing: 420 € · 36 Monate = 15.120 €\n• Differenz: 15.120 € − 14.500 € = 620 €\nMerke: Zinsen dazu, Restwert ab – erst dann gegen die Leasingkosten vergleichen.",
+    "verweis": "Modul 03, Abschnitt 3.4 – Erwerbsmodelle im Vergleich",
     "wissenspunkt": {
       "id": "M03-kauf-leasing",
       "naehe": "kern"
@@ -6783,36 +7333,32 @@
     "modul": "M03",
     "thema": "Wirtschaftlichkeit & TCO",
     "gebiet": "A2",
-    "typ": "freitext",
+    "typ": "rechenweg",
     "schwierigkeit": 3,
-    "rechner": true,
-    "frage": "Ein IT-Dienstleister kauft Server-Hardware für 12.000 EUR und Softwarelizenzen für 3.000 EUR ein und verkauft die installierte Lösung für 22.000 EUR. Berechnen Sie die Wertschöpfung und erläutern Sie, welche Positionen Vorleistungen sind.",
-    "musterloesung": "Die Wertschöpfung ist die Differenz zwischen dem Wert der erbrachten Leistung und den von Dritten bezogenen Vorleistungen. Vorleistungen sind hier die Server-Hardware mit 12.000 EUR und die Softwarelizenzen mit 3.000 EUR, zusammen also 15.000 EUR; beides wurde von anderen Unternehmen zugekauft und im eigenen Betrieb nicht erzeugt. Der Wert der erstellten Leistung beträgt 22.000 EUR. Die Wertschöpfung beläuft sich damit auf 22.000 EUR minus 15.000 EUR gleich 7.000 EUR. Diese 7.000 EUR sind der Wert, den der IT-Dienstleister selbst geschaffen hat, indem er die zugekauften Komponenten ausgewählt, installiert, konfiguriert und zu einer lauffähigen Lösung zusammengeführt hat. Wichtig ist die Abgrenzung: Die eigenen Personalkosten für diese Arbeit sind KEINE Vorleistung, sondern werden aus der Wertschöpfung bezahlt. Sie mindern den Gewinn, nicht die Wertschöpfung. Wer die Löhne abzieht, verwechselt Wertschöpfung mit Gewinn.",
-    "erklaerungKurz": "Vorleistungen sind Hardware (12.000 EUR) und Lizenzen (3.000 EUR), zusammen 15.000 EUR. Wertschöpfung = 22.000 − 15.000 = 7.000 EUR. Eigene Löhne sind keine Vorleistung.",
-    "erklaerungLang": "Die Aufgabe prüft, ob die Abgrenzung zwischen Vorleistung und Eigenleistung sitzt.\n• Vorleistung ist alles, was von Dritten bezogen und im eigenen Betrieb nicht erzeugt wurde: Material, Handelsware, Lizenzen, Fremdleistungen, Energie.\n• Keine Vorleistung sind die eigenen Löhne und Gehälter – sie werden AUS der Wertschöpfung bezahlt und gehören zu ihr.\n• Rechnung hier: 22.000 − (12.000 + 3.000) = 7.000 EUR.\n• Der häufigste Fehler ist, zusätzlich die Personalkosten abzuziehen. Das Ergebnis wäre dann der Gewinn, nicht die Wertschöpfung.\nMerke: Wertschöpfung misst, was der Betrieb selbst hinzugefügt hat – Arbeit gehört dazu, Zugekauftes nicht.",
-    "verweis": "Modul 03, Abschnitt 3.4 – Wertschöpfung",
-    "schluesselbegriffe": {
-      "pflicht": [
-        [
-          "Vorleistung",
-          "Vorleistungen"
-        ],
-        [
-          "7.000",
-          "7000"
-        ],
-        [
-          "15.000",
-          "15000"
-        ]
-      ],
-      "kuer": [
-        "Wertschöpfung",
-        "Hardware",
-        "Lizenzen",
-        "Personalkosten"
-      ]
+    "frage": "Ein IT-Dienstleister kauft Server-Hardware für 12.000 € und Softwarelizenzen für 3.000 € ein und verkauft die installierte Lösung für 22.000 €. Berechne die Vorleistungen und die Wertschöpfung.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "vor",
+        "name": "Vorleistungen in €",
+        "wert": 15000,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Wertschöpfung",
+      "wert": 7000,
+      "punkte": 1,
+      "folge": "22000-vor"
     },
+    "musterweg": [
+      "Vorleistungen: 12.000 € + 3.000 € = 15.000 €",
+      "Wertschöpfung: 22.000 € − 15.000 € = 7.000 €"
+    ],
+    "erklaerungKurz": "Wertschöpfung = Leistung − Vorleistungen = 22.000 € − 15.000 € = 7.000 €.",
+    "erklaerungLang": "Die Wertschöpfung ist der Wert, den das Unternehmen selbst schafft: Leistung minus zugekaufte Vorleistungen.\n• Vorleistungen: 12.000 € + 3.000 € = 15.000 €\n• Wertschöpfung: 22.000 € − 15.000 € = 7.000 €\nMerke: Zugekaufte Hardware und Lizenzen sind Vorleistungen; eigene Löhne sind keine und werden aus der Wertschöpfung bezahlt.",
+    "verweis": "Modul 03, Abschnitt 3.4 – Wertschöpfung",
     "wissenspunkt": {
       "id": "M03-wertschoepfung",
       "naehe": "kern"
@@ -7764,6 +8310,57 @@
     "schwierigkeit": 4,
     "frage": "Erklären Sie, warum ein Unternehmen für einen Webserver (hoher Durchsatz, Massendaten, tausende Prozesse) eher zu VMs (Virtual Machines) statt zu Containern greifen könnte. Nennen Sie mindestens zwei Gründe und erläutern Sie kurz.",
     "musterloesung": "VMs werden bevorzugt, wenn: (1) Isolation erforderlich ist – jede VM hat eigenes OS und Kernel, höchster Schutz vor Cross-Container-Angriffen. (2) Kompatibilität: Der Webserver benötigt spezifische OS-Komponenten, Treiber oder ältere Software, die nicht in Container-Images passt. (3) Ressourcenzuteilung: Einer VM lassen sich CPU-Kerne und Arbeitsspeicher fest zuweisen; Container teilen sich die Ressourcen des Hosts und beeinflussen sich dadurch gegenseitig stärker. (4) Altsysteme: Älterer Webserver-Code läuft nur unter Windows Server 2008 oder einem bestimmten Linux-Kernel. Container sind leichter, aber VMs bieten Stabilität für kritische Workloads.",
+    "punkteliste": {
+      "nennungen": 2,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Isolation: eigenes Betriebssystem bzw. eigener Kernel",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Isolation",
+              "isoliert",
+              "abgeschottet",
+              "eigenes Betriebssystem",
+              "eigener Kernel",
+              "eigenes OS"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Kompatibilität bzw. Altsysteme",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Kompatibilität",
+              "Treiber",
+              "Legacy",
+              "ältere Software",
+              "Altsystem",
+              "Altsysteme",
+              "älteres Betriebssystem"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Ressourcen fest zuweisbar",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Ressourcen",
+              "fest zugewiesen",
+              "zugewiesen",
+              "garantiert",
+              "CPU-Kerne",
+              "Arbeitsspeicher"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "VMs: vollständige OS-Isolation, höhere Sicherheit, Legacy-Kompatibilität. Container: leichter, schneller, aber geringere Isolation.",
     "erklaerungLang": "VMs und Container sind beide Virtualisierung, unterscheiden sich aber grundlegend.\n• VM: bildet virtuelle Hardware nach, auf der ein komplettes Betriebssystem mit eigenem Kernel läuft → volle Isolation (eine kompromittierte VM betrifft andere nicht), aber mehr Speicher und Minuten Startzeit.\n• Container (z. B. Docker): teilen den Host-Kernel → leicht (~100 MB) und schnell (~Sekunden).\n• Container passen zu vielen leichten Services (Microservices, Cloud-native); VMs zu kritischen/Legacy-Workloads mit strenger Isolation.\nMerke: VM = eigenes OS, Container = geteilter Kernel.",
     "verweis": "Modul 03, Abschnitt 3.1 – Virtualisierung: VM vs Container, Isolation, Performance",
@@ -7956,6 +8553,70 @@
     "schwierigkeit": 3,
     "frage": "Erklären Sie den Unterschied zwischen Partitionieren und Formatieren. Geben Sie ein praktisches Szenario an, in dem ein Systemadministrator zuerst partitionieren und dann formatieren muss.",
     "musterloesung": "Partitionieren: Aufteilung einer physischen Festplatte in mehrere logische Laufwerke/Partitionen. Formatieren: Erstellen eines Dateisystems (FAT32, NTFS, ext4 etc.) auf einer existierenden Partition. Szenario: Ein Admin erhält eine neue 2-TB-Festplatte. Schritt 1 (Partitionieren): Die 2-TB-Platte wird in zwei Partitionen aufgeteilt (z. B. Partition 1 = 1 TB für Betriebssystem, Partition 2 = 1 TB für Benutzerdaten). Dies erstellt nur die logische Struktur, noch keine Dateien. Schritt 2 (Formatieren): Auf Partition 1 wird NTFS erstellt und Windows installiert. Auf Partition 2 wird ebenfalls NTFS erstellt für Datenspeicher. Ohne Formatieren hätte keine Partition ein Dateisystem – der Speicher wäre leer und unbrauchbar.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Partitionieren: Festplatte in logische Laufwerke aufteilen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "aufgeteilt",
+              "aufteilen",
+              "Aufteilung",
+              "logische Laufwerke",
+              "logische Bereiche",
+              "unterteilt"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Formatieren: Dateisystem anlegen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Dateisystem",
+              "NTFS",
+              "ext4",
+              "FAT32",
+              "exFAT"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Reihenfolge: erst partitionieren, dann formatieren",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "zuerst",
+              "dann",
+              "danach",
+              "anschließend",
+              "Schritt 1",
+              "Schritt 2",
+              "Reihenfolge"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Szenario: neue Festplatte bzw. Betriebssystem-Installation",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "neue Festplatte",
+              "neue Platte",
+              "neue SSD",
+              "Neuinstallation",
+              "Installation",
+              "Betriebssystem installieren"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Partitionieren = Unterteilung der Festplatte. Formatieren = Dateisystem-Erstellung auf einer Partition.",
     "erklaerungLang": "Partitionieren und Formatieren sind zwei aufeinanderfolgende Schritte.\n• Partitionieren: die Festplatte logisch in Partitionen aufteilen (fdisk, GParted, Datenträgerverwaltung) – danach noch ohne Dateisystem.\n• Formatieren: ein Dateisystem auf einer Partition anlegen (format, mkfs) – danach ist die Partition nutzbar.\n• Praxis: eine 1-TB-SSD in 500 GB (OS) + 500 GB (Daten) partitionieren, beide mit NTFS formatieren, Windows auf die erste installieren.\nMerke: Ohne Formatieren existiert nur eine leere Partitionstabelle.",
     "verweis": "Modul 04, Abschnitt 4.1 – Installation und Einrichtung von Systemen",
@@ -8134,6 +8795,96 @@
     "schwierigkeit": 4,
     "frage": "Ein Unternehmen muss den Arbeitsplatz eines Mitarbeiters mit stark herabgesetzter Sehschärfe (Visus 0,1 statt normal 1,0) und leichtem Tremor (zitternde Hände) barrierefrei gestalten. Nennen Sie mindestens vier konkrete technische oder ergonomische Maßnahmen.",
     "musterloesung": "Maßnahmen: (1) Screenreader-Installation (z. B. NVDA, JAWS) und Test aller Softwareanwendungen auf Kompatibilität; Alt-Texte für Bilder. (2) Bildschirm-Lupe/Zoom auf mindestens 200−300% (Windows Lupe, Browser-Zoom) für größere Darstellung. (3) Hoher Kontrast-Modus aktivieren (Windows High Contrast, dark themes in Applikationen); minimales Kontrastverhältnis 7:1 für Text. (4) Tastatur-Navigation aktivieren – Maus wird schwierig durch Tremor; Tab-Tastatur sollte alle Funktionen erreichbar machen, große Clickable Areas (>44×44 px). (5) Trackball statt Maus für Tremor-Kontrolle (oder Spracherkennung Dragon). (6) Ergonomischer Arbeitsplatz mit Armstütze zur Stabilisierung bei Tremor. (7) Spracherkennung als Alternative zu Tastatur (Dragon NaturallySpeaking, Windows Sprachsteuerung). (8) Helligkeit-Anpassung, blaulichtsperrende Brille, entspiegelte Monitore.",
+    "punkteliste": {
+      "nennungen": 4,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Screenreader bzw. Vorlesesoftware",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Screenreader",
+              "NVDA",
+              "JAWS",
+              "Vorlesesoftware",
+              "Sprachausgabe"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Bildschirmlupe bzw. Zoom",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Lupe",
+              "Zoom",
+              "Vergrößerung",
+              "vergrößern",
+              "Bildschirmlupe"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "hoher Kontrast",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Kontrast",
+              "hoher Kontrast",
+              "dunkle",
+              "Dark Mode",
+              "High Contrast"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Tastaturnavigation statt Maus",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Tastatur",
+              "Tastatur-Navigation",
+              "Tastaturbedienung",
+              "Tastenkürzel",
+              "Shortcuts"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Trackball, Spracherkennung oder Armstütze gegen den Tremor",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Trackball",
+              "Spracherkennung",
+              "Sprachsteuerung",
+              "Armstütze",
+              "Handballenauflage"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "größerer Bildschirm bzw. große Schrift",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "größerer Bildschirm",
+              "größerer Monitor",
+              "Schriftgröße",
+              "Skalierung",
+              "große Schrift",
+              "Auflösung"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Sehbehinderung: Screenreader, Lupe, Kontrast. Tremor: Tastatur-Navigation, große Targets, Trackball.",
     "erklaerungLang": "Barrierefreiheit ist oft rechtlich verpflichtend: Der Arbeitgeber muss den Arbeitsplatz behinderungsgerecht einrichten (§ 164 Abs. 4 SGB IX), dazu kommen ArbSchG und ArbStättV. Die BITV bindet nur öffentliche Stellen des Bundes, die WCAG 2.1 sind der technische Maßstab dahinter. Für einen Mitarbeiter mit Sehbehinderung und Tremor:\n• Sehbehinderung: Screenreader (NVDA kostenlos, JAWS professionell), Bildschirmlupe (Windows Lupe, ZoomText) bis 300 %, hoher Kontrast/Dark Theme.\n• Tremor: Tastatur-Navigation (Tab/Enter/Pfeile), große Klickflächen (mind. 44×44 px), Trackball statt Maus, Spracherkennung (Dragon).\n• Ergonomie: Armstütze, stabile Sitzposition, ggf. spezielle Eingabegeräte.\n• Software: auf Keyboard-Accessibility, Alt-Texte und semantisches HTML testen.\nMerke: Technische Hilfen je nach Einschränkung gezielt kombinieren.",
     "verweis": "Modul 03, Abschnitt 3.3 – Barrierefreiheit und inklusive Arbeitsplatzgestaltung; § 164 Abs. 4 SGB IX, WCAG",
@@ -8310,6 +9061,80 @@
     "schwierigkeit": 4,
     "frage": "Ein Unternehmen plant ein WLAN in einem 50 m × 30 m großen Bürogebäude (mehrere Wände, dicke Mauern). Der Access Point sollte beide 2,4 GHz und 5 GHz unterstützen. Beschreiben Sie, warum ein einziger Access Point nicht ausreichen wird, und erläutern Sie eine sinnvolle Strategie mit mehreren APs (mindestens zwei).",
     "musterloesung": "Ein einzelner AP reicht nicht aus, weil: (1) 5-GHz-Reichweite: 15−30 m; bei rund 58 m Diagonale (√(50² + 30²)) liegen entfernte Ecken außerhalb der 5-GHz-Reichweite. (2) Kapazität: Ein AP begrenzt Gesamtdurchsatz; mit vielen Clients sinkt Datenrate. Strategie mit zwei APs: (1) Je ein AP mittig in jeder Gebäudehälfte (ca. 25 m Abstand). (2) Beide APs auf GLEICHE SSID und Passphrase einstellen (Roaming-Setup). (3) 5-GHz-Reichweite wird damit auf ~15−30 m pro AP begrenzt, aber Coverage ist jetzt genug für die 50×30-m-Fläche. (4) 2,4-GHz: Gleiche SSID erlaubt Fallback-Roaming, wenn 5 GHz schwach wird. (5) Kanäle: Beide APs im 2,4-GHz auf nicht-überlappenden Kanälen (1 und 11), im 5-GHz auf DFS-freien Kanälen (36−48). Alternative: Sogar 3 APs für großes Gebäude.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "ein AP reicht wegen Reichweite bzw. Wänden nicht",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Reichweite",
+              "Dämpfung",
+              "Wände",
+              "Mauern",
+              "Abdeckung"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "ein AP reicht wegen Kapazität bzw. Durchsatz nicht",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Kapazität",
+              "Durchsatz",
+              "Datenrate",
+              "viele Clients",
+              "Clients"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "mehrere APs verteilt aufstellen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "mehrere Access Points",
+              "zwei APs",
+              "zwei Access Points",
+              "mehrere APs",
+              "Gebäudehälfte",
+              "mittig"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "gleiche SSID, Roaming",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "SSID",
+              "Roaming",
+              "nahtlos"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Kanalplanung (nicht überlappende Kanäle)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Kanäle",
+              "Kanal",
+              "überlappungsfrei",
+              "nicht überlappend",
+              "Interferenz",
+              "Kanalplanung"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "5-GHz-Reichweite kurz (15−30 m); 50×30-m-Fläche braucht mehrere APs für Coverage. Roaming-Setup mit gleicher SSID.",
     "erklaerungLang": "WLAN-Planung in großen Gebäuden braucht mehrere Access Points.\n• Reichweite: 5 GHz nur 15−30 m in Gebäuden; bei 50×30 m reicht ein AP nicht. 2,4 GHz theoretisch 30−50 m, mit dicken Mauern deutlich weniger.\n• Mehrpunkt-Strategie: APs räumlich verteilen, gleiche SSID + Passphrase (Roaming nach 802.11r/k/v).\n• Kanäle: 2,4 GHz nur 1, 6, 11; 5 GHz mit Abstand (z. B. 36−40−44−48).\n• Mehr APs erlauben Load-Balancing (mehr Gesamtkapazität) und Handover zu stärkeren APs (802.11r Fast Roaming).\nMerke: Mehrere APs mit gleicher SSID, sauberer Kanalplanung und Roaming abdecken.",
     "verweis": "Modul 03, Abschnitt 3.3 – WLAN-Planung: Multi-AP-Setups, Roaming, Kanalplanung",
@@ -9566,6 +10391,71 @@
     "schwierigkeit": 3,
     "frage": "Erklären Sie den Begriff Wertschöpfungskette und nennen Sie zwei Kriterien, nach denen die Brügge Baumarkt GmbH entscheiden kann, ob sie eine IT-Leistung selbst erbringt (Eigenleistung) oder einkauft (Fremdleistung).",
     "musterloesung": "Wertschöpfungskette: Die Wertschöpfungskette beschreibt alle Stufen bzw. Tätigkeiten, die ein Produkt oder eine Dienstleistung vom Rohstoff/Einkauf bis zum Kunden durchläuft und auf denen jeweils Wert hinzugefügt wird. Sie unterscheidet Kernprozesse (Beschaffung, Produktion, Absatz) und Unterstützungsprozesse (z. B. IT, Personal, Verwaltung). Für jede Stufe kann geprüft werden, wie viel Wertschöpfung sie beiträgt und ob sie selbst erbracht oder fremdvergeben werden soll. Zwei Kriterien für die Make-or-Buy-Entscheidung (zwei genügen): 1. Kostenvergleich: Sind die Kosten der Eigenleistung (Personal, Ausbildung, Infrastruktur) höher oder niedriger als der Einkaufspreis der Fremdleistung? 2. Strategische Bedeutung/Kernkompetenz: Kernleistungen mit wettbewerbsrelevantem Know-how sollten im Haus bleiben, Standardleistungen können ausgelagert werden. Weitere mögliche Kriterien: Qualität und Verfügbarkeit des Dienstleisters, Abhängigkeitsrisiko, Datenschutz/Vertraulichkeit, eigene Kapazitäten.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Wertschöpfungskette: Stufen, auf denen Wert hinzugefügt wird",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Stufen",
+              "Tätigkeiten",
+              "Wert hinzugefügt",
+              "Wertzuwachs",
+              "Rohstoff",
+              "Wert"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Kernprozesse und Unterstützungsprozesse",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Kernprozesse",
+              "Unterstützungsprozesse",
+              "Primärprozesse",
+              "Sekundärprozesse",
+              "Kernprozess"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Kriterium Kostenvergleich",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Kosten",
+              "Kostenvergleich",
+              "günstiger",
+              "Einkaufspreis",
+              "wirtschaftlich"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "weiteres Kriterium (Kernkompetenz, Qualität, Abhängigkeit, Datenschutz, Kapazität)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Kernkompetenz",
+              "strategisch",
+              "Know-how",
+              "Kerngeschäft",
+              "Qualität",
+              "Abhängigkeit",
+              "Datenschutz",
+              "Kapazität",
+              "Verfügbarkeit"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Die Wertschöpfungskette beschreibt alle wertsteigernden Stufen von der Beschaffung bis zum Kunden (primäre und unterstützende Aktivitäten). Make-or-Buy-Kriterien: u. a. Kostenvergleich, Kernkompetenz, Qualität, Abhängigkeit, Datenschutz.",
     "erklaerungLang": "In der AP1 wird die Wertschöpfungskette meist kaufmännisch gefragt.\n• Welche Stufen durchläuft eine Leistung?\n• Wo entsteht der Mehrwert?\n• Welche Stufen lohnen sich als Eigenleistung?\nMerke: Eine gute Antwort definiert den Begriff, trennt Kern- und Unterstützungsprozesse und verbindet ihn mit der Make-or-Buy-Entscheidung.",
     "verweis": "Modul 03, Abschnitt 3.4 – Wirtschaftlichkeit & TCO",
@@ -11055,5 +11945,2390 @@
       "id": "M03-kopplungselemente",
       "naehe": "kern"
     }
+  },
+  {
+    "id": "M03-995",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Kostenvergleich"
+    },
+    "modul": "M03",
+    "thema": "Wirtschaftlichkeit & TCO",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Für 15 Arbeitsplätze werden zwei Wege über vier Jahre verglichen: Kauf zu 900 € je Gerät plus Wartung von 120 € je Gerät und Jahr, oder Miete zu 35 € je Gerät und Monat. Berechne, um wie viel Euro der Kauf über die vier Jahre günstiger ist.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "anschaffung",
+        "name": "Anschaffung",
+        "wert": 13500,
+        "punkte": 1
+      },
+      {
+        "id": "wartung",
+        "name": "Wartung",
+        "wert": 7200,
+        "punkte": 1
+      },
+      {
+        "id": "kauf",
+        "name": "Kauf gesamt",
+        "wert": 20700,
+        "punkte": 1,
+        "folge": "anschaffung+wartung"
+      },
+      {
+        "id": "miete",
+        "name": "Miete gesamt",
+        "wert": 25200,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Ersparnis Kauf",
+      "wert": 4500,
+      "punkte": 1,
+      "folge": "miete-kauf"
+    },
+    "wege": [
+      {
+        "anschaffung": 900,
+        "wartung": 480,
+        "kauf": {
+          "wert": 1380,
+          "folge": "anschaffung+wartung"
+        },
+        "miete": 1680,
+        "e": {
+          "wert": 4500,
+          "folge": "(miete-kauf)*15"
+        }
+      }
+    ],
+    "musterweg": [
+      "15 · 900 € = 13.500 €",
+      "15 · 120 € · 4 = 7.200 €",
+      "13.500 € + 7.200 € = 20.700 €",
+      "15 · 35 € · 48 = 25.200 €",
+      "25.200 € − 20.700 € = 4.500 €"
+    ],
+    "erklaerungKurz": "Kauf: 13.500 € + 7.200 € Wartung = 20.700 €. Miete: 15 × 35 € × 48 Monate = 25.200 €. Der Kauf spart 4.500 €.",
+    "erklaerungLang": "Gesamtkostenvergleich (TCO): Alle Kosten über den ganzen Zeitraum zusammenrechnen, dann vergleichen.\n• Anschaffung: 15 · 900 € = 13.500 €.\n• Wartung: 15 · 120 € · 4 Jahre = 7.200 €.\n• Kauf gesamt: 13.500 € + 7.200 € = 20.700 €.\n• Miete: 15 · 35 € · 48 Monate = 25.200 €.\n• Unterschied: 25.200 € − 20.700 € = 4.500 € zugunsten des Kaufs.\nMerke: Monats- und Jahreswerte nicht mischen – vier Jahre sind 48 Monate.",
+    "verweis": "Modul 03, Abschnitt 3.4 – Total Cost of Ownership (TCO)",
+    "wissenspunkt": {
+      "id": "M03-tco",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-996",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Präfixe"
+    },
+    "modul": "M03",
+    "thema": "Datenmengen & Präfixe",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein unkomprimiertes Foto hat 6.000 × 4.000 Bildpunkte bei einer Farbtiefe von 24 Bit. Berechne die Dateigröße in MiB (auf zwei Nachkommastellen gerundet).",
+    "einheit": "MiB",
+    "zwischen": [
+      {
+        "id": "px",
+        "name": "Bildpunkte",
+        "wert": 24000000,
+        "punkte": 1
+      },
+      {
+        "id": "byte",
+        "name": "Dateigröße in Byte",
+        "wert": 72000000,
+        "punkte": 1,
+        "folge": "px*24/8"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Dateigröße in MiB",
+      "wert": 68.66,
+      "punkte": 1,
+      "toleranz": 0.01,
+      "folge": "byte/1024/1024"
+    },
+    "musterweg": [
+      "6.000 · 4.000 = 24.000.000 Bildpunkte",
+      "24.000.000 · 24 / 8 = 72.000.000 Byte",
+      "72.000.000 / 1.024 / 1.024 = 68,66 MiB"
+    ],
+    "erklaerungKurz": "24 Bit = 3 Byte je Bildpunkt: 72.000.000 Byte. MiB ist ein binäres Präfix: zweimal durch 1.024 ergibt 68,66 MiB.",
+    "erklaerungLang": "Dateigröße = Bildpunkte · Farbtiefe in Byte; MiB ist ein binäres Präfix.\n• Bildpunkte: 6.000 · 4.000 = 24.000.000.\n• Farbtiefe: 24 Bit / 8 = 3 Byte je Bildpunkt.\n• Dateigröße: 24.000.000 · 3 Byte = 72.000.000 Byte.\n• In MiB: 72.000.000 / 1.024 / 1.024 = 68,66 MiB (68,664…).\nMerke: 1 MiB = 1.048.576 Byte (2²⁰). Dezimal gerechnet (÷ 1.000.000) wären es 72 MB – die Einheit der Aufgabe entscheidet.",
+    "verweis": "Modul 03, Abschnitt 3.3, Binäre und dezimale Präfixe",
+    "wissenspunkt": {
+      "id": "M03-praefixe-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-997",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Energiekosten"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Energie",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 2,
+    "frage": "Ein Switch mit einer Leistungsaufnahme von 120 Watt läuft rund um die Uhr an 365 Tagen im Jahr. Die Kilowattstunde kostet 0,32 €. Berechne die Stromkosten pro Jahr.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "stunden",
+        "name": "Betriebsstunden pro Jahr",
+        "wert": 8760,
+        "punkte": 1
+      },
+      {
+        "id": "kwh",
+        "name": "Energie pro Jahr",
+        "wert": 1051.2,
+        "punkte": 1,
+        "folge": "stunden*0.12"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Stromkosten pro Jahr",
+      "wert": 336.38,
+      "punkte": 1,
+      "folge": "kwh*0.32"
+    },
+    "wege": [
+      {
+        "stunden": {
+          "wert": 2.88,
+          "folge": "0.12*24"
+        },
+        "kwh": {
+          "wert": 1051.2,
+          "folge": "stunden*365"
+        }
+      }
+    ],
+    "musterweg": [
+      "24 · 365 = 8.760 Std.",
+      "8.760 · 0,12 = 1.051,2 kWh",
+      "1.051,2 · 0,32 € = 336,38 €"
+    ],
+    "erklaerungKurz": "Energie = Leistung in kW × Zeit in h: 0,12 kW × 8.760 h = 1.051,2 kWh; × 0,32 € = 336,38 €.",
+    "erklaerungLang": "Energiekosten = Leistung in kW · Betriebsstunden · Preis je kWh.\n• Betriebsstunden: 24 h · 365 Tage = 8.760 h.\n• Leistung: 120 W = 0,12 kW.\n• Energie: 0,12 kW · 8.760 h = 1.051,2 kWh.\n• Kosten: 1.051,2 kWh · 0,32 € = 336,38 € (genau 336,384 €).\nMerke: Watt vor dem Rechnen durch 1.000 in Kilowatt umrechnen, sonst fällt das Ergebnis tausendfach zu groß aus.",
+    "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung, Leistung und Energiekosten",
+    "wissenspunkt": {
+      "id": "M03-energiekosten",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-998",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Übertragungsraten"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Daten & Übertragung",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 2,
+    "frage": "Eine Sicherungsdatei von 45 GByte soll über eine Leitung mit 100 Mbit/s übertragen werden (1 GByte = 1.000 MByte, 1 Byte = 8 Bit). Berechne die Übertragungsdauer in Minuten.",
+    "einheit": "min",
+    "zwischen": [
+      {
+        "id": "mbit",
+        "name": "Datenmenge in Mbit",
+        "wert": 360000,
+        "punkte": 1
+      },
+      {
+        "id": "sek",
+        "name": "Dauer in Sekunden",
+        "wert": 3600,
+        "punkte": 1,
+        "folge": "mbit/100"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Dauer in Minuten",
+      "wert": 60,
+      "punkte": 1,
+      "folge": "sek/60"
+    },
+    "wege": [
+      {
+        "mbit": {
+          "wert": 12.5,
+          "folge": "100/8"
+        },
+        "sek": {
+          "wert": 3600,
+          "folge": "45000/mbit"
+        }
+      }
+    ],
+    "musterweg": [
+      "45 · 1.000 · 8 = 360.000 Mbit",
+      "360.000 / 100 = 3.600 s",
+      "3.600 / 60 = 60 min"
+    ],
+    "erklaerungKurz": "Erst die Datenmenge in Bit umrechnen (· 1.000 · 8), dann durch die Datenrate teilen: 3.600 s = 60 Minuten.",
+    "erklaerungLang": "Übertragungsdauer = Datenmenge / Datenrate; beide müssen in derselben Einheit stehen.\n• Datenmenge in Mbit: 45 GByte · 1.000 MByte je GByte · 8 Bit je Byte = 360.000 Mbit.\n• Dauer in Sekunden: 360.000 Mbit / 100 Mbit/s = 3.600 s.\n• In Minuten: 3.600 s / 60 = 60 min.\nMerke: Dateigrößen stehen in Byte, Leitungsraten in Bit pro Sekunde – erst mit 8 multiplizieren, dann teilen.",
+    "verweis": "Modul 03, Abschnitt 3.3, Übertragungsraten und Rechenbeispiele",
+    "wissenspunkt": {
+      "id": "M03-uebertragung",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-911",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Übertragungsraten"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Daten & Übertragung",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Falkenried Medienhaus GmbH überträgt eine 6 GB große Videodatei über eine Leitung mit 250 Mbit/s. Berechne die Datenmenge in Mbit und die Übertragungsdauer in Sekunden (dezimale Präfixe, ohne Overhead).",
+    "einheit": "s",
+    "zwischen": [
+      {
+        "id": "mbit",
+        "name": "Datenmenge in Mbit",
+        "wert": 48000,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Übertragungsdauer in s",
+      "wert": 192.0,
+      "punkte": 2,
+      "folge": "mbit/250"
+    },
+    "musterweg": [
+      "Datenmenge: 6 GB · 1.000 MB · 8 Bit = 48.000 Mbit",
+      "Dauer: 48.000 Mbit / 250 Mbit/s = 192 s"
+    ],
+    "erklaerungKurz": "6 GB sind 48.000 Mbit; bei 250 Mbit/s dauert die Übertragung 192 s.",
+    "erklaerungLang": "Vor der Division müssen Datenmenge und Bandbreite zueinander passen.\n• Datenmenge: 6 GB · 1.000 MB · 8 Bit = 48.000 Mbit\n• Dauer: 48.000 Mbit / 250 Mbit/s = 192 s\nMerke: Byte mal 8 ergibt Bit; die Leitungsgeschwindigkeit wird in Bit pro Sekunde angegeben.",
+    "verweis": "Modul 03, Abschnitt 3.3, Übertragungsraten und Rechenbeispiele",
+    "wissenspunkt": {
+      "id": "M03-uebertragung",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-912",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Energiekosten"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Energie",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "In der Wiesenthal Buchführung GmbH laufen 6 Monitore mit je 40 W täglich 9 Stunden an 230 Betriebstagen im Jahr. Der Strompreis beträgt 0,35 €/kWh. Berechne den jährlichen Energieverbrauch in kWh und die jährlichen Energiekosten.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "kwh",
+        "name": "Jahresverbrauch in kWh",
+        "wert": 496.8,
+        "punkte": 2
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Jährliche Energiekosten in €",
+      "wert": 173.88,
+      "punkte": 1,
+      "folge": "kwh*0.35"
+    },
+    "musterweg": [
+      "Verbrauch: 6 · 40 W · 9 h · 230 Tage / 1.000 = 496,8 kWh",
+      "Kosten: 496,8 kWh · 0,35 €/kWh = 173,88 €"
+    ],
+    "erklaerungKurz": "6 Monitore verbrauchen 496,8 kWh im Jahr, das sind 173,88 €.",
+    "erklaerungLang": "Energie ist Leistung mal Zeit; für kWh wird durch 1.000 geteilt.\n• Verbrauch: 6 · 40 W · 9 h · 230 Tage / 1.000 = 496,8 kWh\n• Kosten: 496,8 kWh · 0,35 €/kWh = 173,88 €\nMerke: Erst die Energie in kWh bestimmen, dann mit dem Strompreis multiplizieren.",
+    "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung, Leistung und Energiekosten",
+    "wissenspunkt": {
+      "id": "M03-energiekosten",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-913",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Energie"
+    },
+    "modul": "M03",
+    "thema": "Netzwerkkomponenten & Medien",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 4,
+    "frage": "Ein Core-Switch mit 80 PLUS Gold Netzteil (η = 90 %) in der Ahlhorn Logistik GmbH nimmt 120 W aus dem Netz auf und läuft 20 Stunden täglich an 365 Tagen. Berechne den Jahresverbrauch aus dem Netz, die davon nutzbar abgegebene Energie und die Verlustenergie in kWh.",
+    "einheit": "kWh",
+    "zwischen": [
+      {
+        "id": "netz",
+        "name": "Verbrauch aus dem Netz in kWh",
+        "wert": 876.0,
+        "punkte": 1
+      },
+      {
+        "id": "nutz",
+        "name": "Nutzbar abgegebene Energie in kWh",
+        "wert": 788.4,
+        "punkte": 1,
+        "folge": "netz*0.9"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Verlustenergie in kWh",
+      "wert": 87.6,
+      "punkte": 1,
+      "folge": "netz-nutz"
+    },
+    "musterweg": [
+      "Netz: 120 W · 20 h · 365 / 1.000 = 876 kWh",
+      "Nutzbar: 876 kWh · 0,9 = 788,4 kWh",
+      "Verlust: 876 kWh − 788,4 kWh = 87,6 kWh"
+    ],
+    "erklaerungKurz": "876 kWh aus dem Netz, davon 788,4 kWh nutzbar und 87,6 kWh Verlust.",
+    "erklaerungLang": "Der Wirkungsgrad teilt die aufgenommene Energie in Nutzen und Verlust.\n• Netz: 120 W · 20 h · 365 / 1.000 = 876 kWh\n• Nutzbar: 876 kWh · 0,9 = 788,4 kWh\n• Verlust: 876 kWh − 788,4 kWh = 87,6 kWh\nMerke: Die 120 W sind schon die Aufnahme aus dem Netz – nicht noch einmal durch den Wirkungsgrad teilen.",
+    "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung, Leistung und Energiekosten",
+    "wissenspunkt": {
+      "id": "M03-leistung-wirkungsgrad",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-914",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Amortisation"
+    },
+    "modul": "M03",
+    "thema": "Wirtschaftlichkeit & TCO",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 2,
+    "frage": "Die Sandkamp Verlagsservice GmbH investiert 35.000 € in eine Archivlösung und spart damit jährlich 10.000 €. Berechne die Amortisationszeit in Jahren und in Monaten.",
+    "einheit": "Monate",
+    "zwischen": [
+      {
+        "id": "jahre",
+        "name": "Amortisationszeit in Jahren",
+        "wert": 3.5,
+        "punkte": 2
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Amortisationszeit in Monaten",
+      "wert": 42.0,
+      "punkte": 1,
+      "folge": "jahre*12"
+    },
+    "musterweg": [
+      "Amortisationszeit: 35.000 € / 10.000 € pro Jahr = 3,5 Jahre",
+      "In Monaten: 3,5 · 12 = 42 Monate"
+    ],
+    "erklaerungKurz": "35.000 € / 10.000 € = 3,5 Jahre, also 42 Monate.",
+    "erklaerungLang": "Die Amortisationszeit sagt, nach welcher Zeit die Rückflüsse die Investition gedeckt haben.\n• Amortisationszeit: 35.000 € / 10.000 € pro Jahr = 3,5 Jahre\n• In Monaten: 3,5 · 12 = 42 Monate\nMerke: Investition durch jährlichen Rückfluss, nicht umgekehrt.",
+    "verweis": "Modul 03, Abschnitt 3.4 – ROI und Amortisationszeit",
+    "wissenspunkt": {
+      "id": "M03-amortisation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-915",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Amortisation"
+    },
+    "modul": "M03",
+    "thema": "Wirtschaftlichkeit & TCO",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 4,
+    "frage": "Die Eickhorst Medizintechnik GmbH führt für 42.000 € eine neue Warenwirtschaft ein. Sie spart jährlich 19.500 € Personalkosten, verursacht aber 4.500 € zusätzliche Betriebskosten im Jahr. Die Nutzungsdauer beträgt 5 Jahre. Berechne den jährlichen Rückfluss und die Amortisationszeit in Jahren und in Monaten (auf eine Nachkommastelle).",
+    "einheit": "Monate",
+    "zwischen": [
+      {
+        "id": "rueck",
+        "name": "Jährlicher Rückfluss in €",
+        "wert": 15000,
+        "punkte": 1
+      },
+      {
+        "id": "jahre",
+        "name": "Amortisationszeit in Jahren",
+        "wert": 2.8,
+        "punkte": 1,
+        "folge": "42000/rueck"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Amortisationszeit in Monaten",
+      "wert": 33.6,
+      "punkte": 1,
+      "folge": "jahre*12"
+    },
+    "musterweg": [
+      "Rückfluss: 19.500 € − 4.500 € = 15.000 € pro Jahr",
+      "Amortisationszeit: 42.000 € / 15.000 € = 2,8 Jahre",
+      "In Monaten: 2,8 · 12 = 33,6 Monate (kürzer als die 5 Jahre Nutzungsdauer)"
+    ],
+    "erklaerungKurz": "Rückfluss 15.000 € im Jahr, Amortisation nach 2,8 Jahren (33,6 Monaten), also innerhalb der Nutzungsdauer.",
+    "erklaerungLang": "Geteilt wird durch den Rückfluss nach Abzug der Mehrkosten.\n• Rückfluss: 19.500 € − 4.500 € = 15.000 € pro Jahr\n• Amortisationszeit: 42.000 € / 15.000 € = 2,8 Jahre\n• In Monaten: 2,8 · 12 = 33,6 Monate (kürzer als die 5 Jahre Nutzungsdauer)\nMerke: Mehrkosten mindern den Rückfluss; die Amortisationszeit sagt nichts über die Rentabilität.",
+    "verweis": "Modul 03, Abschnitt 3.4 – ROI und Amortisationszeit",
+    "wissenspunkt": {
+      "id": "M03-amortisation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-916",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Leasing/Kauf"
+    },
+    "modul": "M03",
+    "thema": "Wirtschaftlichkeit & TCO",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 4,
+    "frage": "Die Grunewald Raumausstattung GmbH plant einen Server für 3 Jahre. Kauf: 9.000 €, Betriebskosten 1.500 € je Jahr, Restwert nach 3 Jahren 2.000 €. Angebot L1 (Operating-Leasing): 290 € je Monat, Wartung und Support enthalten, Strom 480 € je Jahr. Angebot L2 (Finanzierungsleasing): 250 € je Monat, Wartung, Support und Strom zahlt das Unternehmen selbst, zusammen 1.400 € je Jahr. Berechne die Gesamtkosten aller drei Varianten über 36 Monate und den Unterschied zwischen der teuersten und der günstigsten.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "kauf",
+        "name": "Gesamtkosten Kauf in €",
+        "wert": 11500,
+        "punkte": 1
+      },
+      {
+        "id": "l1",
+        "name": "Gesamtkosten L1 in €",
+        "wert": 11880,
+        "punkte": 1
+      },
+      {
+        "id": "l2",
+        "name": "Gesamtkosten L2 in €",
+        "wert": 13200,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Unterschied teuerste zu günstigster Variante in €",
+      "wert": 1700,
+      "punkte": 1,
+      "folge": "l2-kauf"
+    },
+    "musterweg": [
+      "Kauf: 9.000 € + 1.500 € · 3 − 2.000 € = 11.500 €",
+      "L1: 290 € · 36 + 480 € · 3 = 11.880 €",
+      "L2: 250 € · 36 + 1.400 € · 3 = 13.200 €",
+      "Unterschied: 13.200 € − 11.500 € = 1.700 €"
+    ],
+    "erklaerungKurz": "Kauf 11.500 €, L1 11.880 €, L2 13.200 €; zwischen Kauf und L2 liegen 1.700 €.",
+    "erklaerungLang": "Beim Leasing zählen Raten und verbleibende Betriebskosten, beim Kauf mindert der Restwert die Kosten.\n• Kauf: 9.000 € + 1.500 € · 3 − 2.000 € = 11.500 €\n• L1: 290 € · 36 + 480 € · 3 = 11.880 €\n• L2: 250 € · 36 + 1.400 € · 3 = 13.200 €\n• Unterschied: 13.200 € − 11.500 € = 1.700 €\nMerke: Die Monatsrate allein sagt nichts über die Gesamtkosten.",
+    "verweis": "Modul 03, Abschnitt 3.4 – Erwerbsmodelle im Vergleich",
+    "wissenspunkt": {
+      "id": "M03-kauf-leasing",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-917",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Wirkungsgrad"
+    },
+    "modul": "M03",
+    "thema": "Wirtschaftlichkeit & TCO",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 4,
+    "frage": "Ein Server der Tiedemann Kanzleiservice GmbH benötigt dauerhaft 600 W am Netzteilausgang und läuft 8.760 Stunden im Jahr. Netzteil A hat einen Wirkungsgrad von 80 %, Netzteil B von 92 % und kostet 180 € mehr. Der Strompreis beträgt 0,35 €/kWh. Berechne die Eingangsleistung beider Netzteile, die jährliche Stromersparnis in € und nach wie vielen Monaten sich der Mehrpreis amortisiert hat. Runde Zwischenwerte auf zwei Nachkommastellen, die Monate auf eine.",
+    "einheit": "Monate",
+    "zwischen": [
+      {
+        "id": "pa",
+        "name": "Eingangsleistung A in W",
+        "wert": 750.0,
+        "punkte": 1
+      },
+      {
+        "id": "pb",
+        "name": "Eingangsleistung B in W (gerundet)",
+        "wert": 652.17,
+        "punkte": 1,
+        "toleranz": 0.01
+      },
+      {
+        "id": "eur",
+        "name": "Jährliche Stromersparnis in €",
+        "wert": 299.95,
+        "punkte": 1,
+        "toleranz": 0.05,
+        "folge": "(pa-pb)*8760/1000*0.35"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Amortisationszeit in Monaten",
+      "wert": 7.2,
+      "punkte": 1,
+      "toleranz": 0.1,
+      "folge": "180/eur*12"
+    },
+    "musterweg": [
+      "Eingangsleistung A: 600 W / 0,80 = 750 W",
+      "Eingangsleistung B: 600 W / 0,92 = 652,17 W",
+      "Differenz: 750 W − 652,17 W = 97,83 W; 97,83 W · 8.760 h / 1.000 = 856,99 kWh",
+      "Ersparnis: 856,99 kWh · 0,35 €/kWh = 299,95 € pro Jahr",
+      "Amortisation: 180 € / 299,95 € · 12 = 7,2 Monate"
+    ],
+    "erklaerungKurz": "B spart rund 299,95 € im Jahr, der Mehrpreis ist nach rund 7,2 Monaten eingespielt.",
+    "erklaerungLang": "Verglichen werden die Eingangsleistungen beider Netzteile bei gleicher Ausgangsleistung.\n• Eingangsleistung A: 600 W / 0,80 = 750 W\n• Eingangsleistung B: 600 W / 0,92 = 652,17 W\n• Differenz: 750 W − 652,17 W = 97,83 W; 97,83 W · 8.760 h / 1.000 = 856,99 kWh\n• Ersparnis: 856,99 kWh · 0,35 €/kWh = 299,95 € pro Jahr\n• Amortisation: 180 € / 299,95 € · 12 = 7,2 Monate\nMerke: P_ein = P_aus / Wirkungsgrad; nicht die Prozentpunkte auf die Ausgangsleistung anwenden.",
+    "verweis": "Modul 03, Abschnitt 3.3 – Strom, Spannung, Leistung und Energiekosten",
+    "wissenspunkt": {
+      "id": "M03-amortisation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-918",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Datenmengen"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Daten & Übertragung",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Reinholt Werbeagentur GmbH speichert 200 unkomprimierte Fotos mit 5.000 × 4.000 Pixeln und 24 Bit Farbtiefe. Berechne die Größe eines Fotos in MB und den Speicherbedarf aller Fotos in GB (dezimale Präfixe).",
+    "einheit": "GB",
+    "zwischen": [
+      {
+        "id": "mb",
+        "name": "Größe eines Fotos in MB",
+        "wert": 60.0,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Speicherbedarf aller Fotos in GB",
+      "wert": 12.0,
+      "punkte": 2,
+      "folge": "mb*200/1000"
+    },
+    "musterweg": [
+      "Ein Foto: 5.000 · 4.000 · 3 Byte / 1.000.000 = 60 MB",
+      "Alle Fotos: 60 MB · 200 / 1.000 = 12 GB"
+    ],
+    "erklaerungKurz": "Ein Foto hat 60 MB, 200 Fotos brauchen 12 GB.",
+    "erklaerungLang": "24 Bit Farbtiefe sind 3 Byte je Pixel.\n• Ein Foto: 5.000 · 4.000 · 3 Byte / 1.000.000 = 60 MB\n• Alle Fotos: 60 MB · 200 / 1.000 = 12 GB\nMerke: Pixel mal Byte je Pixel ergibt die Dateigröße; erst am Ende auf GB umrechnen.",
+    "verweis": "Modul 03, Abschnitt 3.3, Datenmengen und Speicherberechnung",
+    "wissenspunkt": {
+      "id": "M03-speicherbedarf",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-919",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Übertragungsraten"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Daten & Übertragung",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Bei einer Sicherung der Brandhorst Steuerkanzlei GmbH wurden 3 GB in genau 120 Sekunden übertragen. Berechne die Datenmenge in Mbit und die Übertragungsrate in Mbit/s (dezimale Präfixe).",
+    "einheit": "Mbit/s",
+    "zwischen": [
+      {
+        "id": "mbit",
+        "name": "Datenmenge in Mbit",
+        "wert": 24000,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Übertragungsrate in Mbit/s",
+      "wert": 200.0,
+      "punkte": 2,
+      "folge": "mbit/120"
+    },
+    "musterweg": [
+      "Datenmenge: 3 GB · 1.000 MB · 8 = 24.000 Mbit",
+      "Rate: 24.000 Mbit / 120 s = 200 Mbit/s"
+    ],
+    "erklaerungKurz": "24.000 Mbit in 120 s entsprechen 200 Mbit/s.",
+    "erklaerungLang": "Die Rate ist Datenmenge durch Zeit – in Bit, nicht in Byte.\n• Datenmenge: 3 GB · 1.000 MB · 8 = 24.000 Mbit\n• Rate: 24.000 Mbit / 120 s = 200 Mbit/s\nMerke: Wer das Mal-8 vergisst, erhält MB/s statt Mbit/s.",
+    "verweis": "Modul 03, Abschnitt 3.3, Übertragungsraten und Rechenbeispiele",
+    "wissenspunkt": {
+      "id": "M03-uebertragung",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-920",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Netzteil"
+    },
+    "modul": "M03",
+    "thema": "Hardware-Komponenten",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Für eine Grafik-Workstation der Kranich Designstudio GmbH sind geplant: CPU 180 W, Grafikkarte 270 W, sonstige Komponenten 80 W. Das Netzteil soll 30 % Reserve haben. Berechne den Gesamtbedarf und die Mindestleistung mit Reserve (ohne Aufrunden auf eine Netzteilgröße).",
+    "einheit": "W",
+    "zwischen": [
+      {
+        "id": "ges",
+        "name": "Gesamtbedarf in W",
+        "wert": 530,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Mindestleistung mit Reserve in W",
+      "wert": 689.0,
+      "punkte": 2,
+      "folge": "ges*1.3"
+    },
+    "musterweg": [
+      "Summe: 180 W + 270 W + 80 W = 530 W",
+      "Mit 30 % Reserve: 530 W · 1,3 = 689 W"
+    ],
+    "erklaerungKurz": "Bedarf 530 W, mit 30 % Reserve 689 W.",
+    "erklaerungLang": "Die Reserve wird auf die Summe aller Verbraucher aufgeschlagen.\n• Summe: 180 W + 270 W + 80 W = 530 W\n• Mit 30 % Reserve: 530 W · 1,3 = 689 W\nMerke: 30 % Reserve heißt Faktor 1,3.",
+    "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Netzteile und Leistungsberechnung",
+    "wissenspunkt": {
+      "id": "M03-leistungsbewertung",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-921",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Energiekosten"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Energie",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Arbeitsplatz-PC (180 W) wird in der Lohmeyer Spedition GmbH täglich 9 Stunden an 230 Tagen pro Jahr genutzt. Der Strompreis beträgt 0,38 €/kWh. Berechne den Jahresverbrauch in kWh, den Verbrauch über 4 Jahre in kWh und die Energiekosten über 4 Jahre (Endergebnis auf zwei Nachkommastellen).",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "kwh",
+        "name": "Jahresverbrauch in kWh",
+        "wert": 372.6,
+        "punkte": 1
+      },
+      {
+        "id": "kwh4",
+        "name": "Verbrauch über 4 Jahre in kWh",
+        "wert": 1490.4,
+        "punkte": 1,
+        "folge": "kwh*4"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Energiekosten über 4 Jahre in €",
+      "wert": 566.35,
+      "punkte": 1,
+      "toleranz": 0.01,
+      "folge": "kwh4*0.38"
+    },
+    "musterweg": [
+      "Jahr: 180 W · 9 h · 230 / 1.000 = 372,6 kWh",
+      "4 Jahre: 372,6 kWh · 4 = 1.490,4 kWh",
+      "Kosten: 1.490,4 kWh · 0,38 €/kWh = 566,35 €"
+    ],
+    "erklaerungKurz": "372,6 kWh im Jahr, über 4 Jahre 566,35 € Stromkosten.",
+    "erklaerungLang": "Energiekosten sind Leistung mal Zeit mal Strompreis.\n• Jahr: 180 W · 9 h · 230 / 1.000 = 372,6 kWh\n• 4 Jahre: 372,6 kWh · 4 = 1.490,4 kWh\n• Kosten: 1.490,4 kWh · 0,38 €/kWh = 566,35 €\nMerke: Die Nutzungsdauer erst nach dem Jahresverbrauch hinzurechnen.",
+    "verweis": "Modul 03, Abschnitt 3.3 und 3.4, Energiekosten und TCO",
+    "wissenspunkt": {
+      "id": "M03-energiekosten",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-922",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Finanzierungskosten"
+    },
+    "modul": "M03",
+    "thema": "Wirtschaftlichkeit & TCO",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 2,
+    "frage": "Die Mertens Metallbau GmbH kauft einen Server für 16.000 € auf Kredit. Der Kredit läuft 3 Jahre zu 6 % Zinsen pro Jahr, die Zinsen werden jährlich gezahlt, die Tilgung erfolgt in einer Summe am Ende. Berechne die Finanzierungskosten und die Gesamtausgaben.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "zins",
+        "name": "Zinsen über 3 Jahre in €",
+        "wert": 2880.0,
+        "punkte": 2
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Gesamtausgaben in €",
+      "wert": 18880,
+      "punkte": 1,
+      "folge": "16000+zins"
+    },
+    "musterweg": [
+      "Zinsen: 16.000 € · 6 % · 3 = 2.880 €",
+      "Gesamt: 16.000 € + 2.880 € = 18.880 €"
+    ],
+    "erklaerungKurz": "2.880 € Zinsen, zusammen 18.880 €.",
+    "erklaerungLang": "Bei endfälliger Tilgung wird jedes Jahr auf den vollen Betrag Zinsen gezahlt.\n• Zinsen: 16.000 € · 6 % · 3 = 2.880 €\n• Gesamt: 16.000 € + 2.880 € = 18.880 €\nMerke: Zinsen = Kreditbetrag · Zinssatz · Laufzeit.",
+    "verweis": "Modul 03, Abschnitt 3.4 – Kostenarten",
+    "wissenspunkt": {
+      "id": "M03-kauf-leasing",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-923",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Leistung"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Energie",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Sensorgateway der Nordheide Gebäudetechnik GmbH benötigt 10 W. Bisher wird es mit 24 V versorgt, künftig über USB mit 5 V. Berechne die Stromstärke bei 24 V (auf zwei Nachkommastellen) und bei 5 V.",
+    "einheit": "A",
+    "zwischen": [
+      {
+        "id": "i24",
+        "name": "Stromstärke bei 24 V in A",
+        "wert": 0.42,
+        "punkte": 1,
+        "toleranz": 0.01
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Stromstärke bei 5 V in A",
+      "wert": 2.0,
+      "punkte": 2,
+      "folge": "10/5"
+    },
+    "musterweg": [
+      "Bei 24 V: I = 10 W / 24 V = 0,42 A",
+      "Bei 5 V: I = 10 W / 5 V = 2 A"
+    ],
+    "erklaerungKurz": "0,42 A bei 24 V, aber 2 A bei 5 V.",
+    "erklaerungLang": "Bei gleicher Leistung steigt der Strom, wenn die Spannung sinkt.\n• Bei 24 V: I = 10 W / 24 V = 0,42 A\n• Bei 5 V: I = 10 W / 5 V = 2 A\nMerke: I = P / U – Kabel und Netzteil müssen den höheren Strom vertragen.",
+    "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung und Leistung",
+    "wissenspunkt": {
+      "id": "M03-leistung-wirkungsgrad",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-924",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Energiekosten"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Energie",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Etikettendrucker der Ostkamp Versand GmbH nimmt im Betrieb 1.400 W auf und läuft täglich 4 Stunden an 225 Arbeitstagen. Der Strompreis beträgt 0,36 €/kWh. Berechne den Jahresverbrauch in kWh und die jährlichen Energiekosten.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "kwh",
+        "name": "Jahresverbrauch in kWh",
+        "wert": 1260.0,
+        "punkte": 2
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Jährliche Energiekosten in €",
+      "wert": 453.6,
+      "punkte": 1,
+      "folge": "kwh*0.36"
+    },
+    "musterweg": [
+      "Verbrauch: 1.400 W · 4 h · 225 / 1.000 = 1.260 kWh",
+      "Kosten: 1.260 kWh · 0,36 €/kWh = 453,6 €"
+    ],
+    "erklaerungKurz": "1.260 kWh im Jahr, Kosten 453,60 €.",
+    "erklaerungLang": "Watt mal Stunden ergibt Wattstunden, durch 1.000 die kWh.\n• Verbrauch: 1.400 W · 4 h · 225 / 1.000 = 1.260 kWh\n• Kosten: 1.260 kWh · 0,36 €/kWh = 453,6 €\nMerke: Der Strompreis gilt je kWh, nicht je Watt.",
+    "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung, Leistung und Energiekosten",
+    "wissenspunkt": {
+      "id": "M03-energiekosten",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-925",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Wirkungsgrad"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Energie",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein 80 PLUS Netzteil mit η = 92 % liefert 600 W an einen Server. Berechne die aufgenommene Eingangsleistung und die Verlustleistung (auf zwei Nachkommastellen).",
+    "einheit": "W",
+    "zwischen": [
+      {
+        "id": "pin",
+        "name": "Eingangsleistung in W",
+        "wert": 652.17,
+        "punkte": 2,
+        "toleranz": 0.01
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Verlustleistung in W",
+      "wert": 52.17,
+      "punkte": 1,
+      "toleranz": 0.01,
+      "folge": "pin-600"
+    },
+    "musterweg": [
+      "Eingang: 600 W / 0,92 = 652,17 W",
+      "Verlust: 652,17 W − 600 W = 52,17 W"
+    ],
+    "erklaerungKurz": "Aufnahme rund 652,17 W, davon 52,17 W Verlust.",
+    "erklaerungLang": "Bei gegebener Ausgangsleistung wird durch den Wirkungsgrad geteilt.\n• Eingang: 600 W / 0,92 = 652,17 W\n• Verlust: 652,17 W − 600 W = 52,17 W\nMerke: P_ein = P_aus / η – Multiplizieren wäre falsch.",
+    "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung, Leistung und Wirkungsgrad",
+    "wissenspunkt": {
+      "id": "M03-leistung-wirkungsgrad",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-926",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Übertragungsraten"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Daten & Übertragung",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Seefeld Animationsstudio GmbH lädt eine 7 GB große Datei über eine 400-Mbit/s-Leitung herunter. Berechne die Datenmenge in Mbit und die Dauer in Sekunden (dezimale Präfixe).",
+    "einheit": "s",
+    "zwischen": [
+      {
+        "id": "mbit",
+        "name": "Datenmenge in Mbit",
+        "wert": 56000,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Übertragungsdauer in s",
+      "wert": 140.0,
+      "punkte": 2,
+      "folge": "mbit/400"
+    },
+    "musterweg": [
+      "Datenmenge: 7 GB · 1.000 · 8 = 56.000 Mbit",
+      "Dauer: 56.000 Mbit / 400 Mbit/s = 140 s"
+    ],
+    "erklaerungKurz": "56.000 Mbit bei 400 Mbit/s dauern 140 s.",
+    "erklaerungLang": "Datenmenge in Bit durch Bandbreite in Bit/s ergibt Sekunden.\n• Datenmenge: 7 GB · 1.000 · 8 = 56.000 Mbit\n• Dauer: 56.000 Mbit / 400 Mbit/s = 140 s\nMerke: GB mal 8.000 ergibt Mbit.",
+    "verweis": "Modul 03, Abschnitt 3.3, Datenmengen und Übertragungsraten",
+    "wissenspunkt": {
+      "id": "M03-uebertragung",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-927",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Datenmengen"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Daten & Übertragung",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Datenbank der Wachholz Apothekenservice GmbH wird täglich voll gesichert, jedes Backup braucht 14 GB, und 75 Sicherungen bleiben aufbewahrt. Berechne den Speicherbedarf in GB und in TB (dezimal).",
+    "einheit": "TB",
+    "zwischen": [
+      {
+        "id": "gb",
+        "name": "Speicherbedarf in GB",
+        "wert": 1050,
+        "punkte": 2
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Speicherbedarf in TB",
+      "wert": 1.05,
+      "punkte": 1,
+      "folge": "gb/1000"
+    },
+    "musterweg": [
+      "14 GB · 75 = 1.050 GB",
+      "1.050 GB / 1.000 = 1,05 TB"
+    ],
+    "erklaerungKurz": "75 Sicherungen zu 14 GB ergeben 1.050 GB oder 1,05 TB.",
+    "erklaerungLang": "Bei Vollsicherungen vervielfacht sich die Datenmenge mit der Anzahl der Stände.\n• 14 GB · 75 = 1.050 GB\n• 1.050 GB / 1.000 = 1,05 TB\nMerke: Anzahl der Sicherungen mal Größe je Sicherung.",
+    "verweis": "Modul 03, Abschnitt 3.3, Speicherplanung und Datenmengen",
+    "wissenspunkt": {
+      "id": "M03-speicherbedarf",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-928",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Übertragungsraten"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Daten & Übertragung",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Büro der Hagenbeck Versicherungsmakler GmbH hat 80 Arbeitsplätze, die je 12 MB pro Stunde herunterladen. Berechne die Datenmenge je Stunde in Mbit und die durchschnittliche Auslastung in Mbit/s (auf zwei Nachkommastellen).",
+    "einheit": "Mbit/s",
+    "zwischen": [
+      {
+        "id": "mbit",
+        "name": "Datenmenge je Stunde in Mbit",
+        "wert": 7680,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Durchschnittliche Auslastung in Mbit/s",
+      "wert": 2.13,
+      "punkte": 2,
+      "toleranz": 0.01,
+      "folge": "mbit/3600"
+    },
+    "musterweg": [
+      "Datenmenge: 80 · 12 MB · 8 = 7.680 Mbit je Stunde",
+      "Auslastung: 7.680 Mbit / 3.600 s = 2,13 Mbit/s"
+    ],
+    "erklaerungKurz": "7.680 Mbit je Stunde entsprechen im Mittel 2,13 Mbit/s.",
+    "erklaerungLang": "Die Menge je Stunde wird in Bit umgerechnet und durch 3.600 Sekunden geteilt.\n• Datenmenge: 80 · 12 MB · 8 = 7.680 Mbit je Stunde\n• Auslastung: 7.680 Mbit / 3.600 s = 2,13 Mbit/s\nMerke: Der Mittelwert sagt nichts über Lastspitzen.",
+    "verweis": "Modul 03, Abschnitt 3.3, Bandbreitenbedarf und Netzwerkplanung",
+    "wissenspunkt": {
+      "id": "M03-uebertragung",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-929",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Energiekosten"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Energie",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Rodekamp Datenservice GmbH betreibt einen File-Server mit 750 W Leistungsaufnahme, 16 Stunden täglich an 365 Tagen. Der Strompreis beträgt 0,31 €/kWh. Berechne schrittweise den Tagesverbrauch in kWh, den Jahresverbrauch in kWh und die jährlichen Stromkosten.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "tag",
+        "name": "Tagesverbrauch in kWh",
+        "wert": 12.0,
+        "punkte": 1
+      },
+      {
+        "id": "jahr",
+        "name": "Jahresverbrauch in kWh",
+        "wert": 4380,
+        "punkte": 1,
+        "folge": "tag*365"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Jährliche Stromkosten in €",
+      "wert": 1357.8,
+      "punkte": 1,
+      "folge": "jahr*0.31"
+    },
+    "musterweg": [
+      "Tag: 0,75 kW · 16 h = 12 kWh",
+      "Jahr: 12 kWh · 365 = 4.380 kWh",
+      "Kosten: 4.380 kWh · 0,31 €/kWh = 1.357,8 €"
+    ],
+    "erklaerungKurz": "12 kWh am Tag, 4.380 kWh im Jahr, 1.357,80 € Stromkosten.",
+    "erklaerungLang": "Erst Kilowatt, dann Kilowattstunden, dann Euro.\n• Tag: 0,75 kW · 16 h = 12 kWh\n• Jahr: 12 kWh · 365 = 4.380 kWh\n• Kosten: 4.380 kWh · 0,31 €/kWh = 1.357,8 €\nMerke: 1 kW = 1.000 W.",
+    "verweis": "Modul 03, Abschnitt 3.3 Berechnungen: Energie",
+    "wissenspunkt": {
+      "id": "M03-energiekosten",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-935",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Übertragungsraten"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Daten & Übertragung",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Kessler Schulungszentrum GmbH lädt ein 1,8 GB großes Video über eine 60-Mbit/s-Leitung herunter. Berechne die Datenmenge in Mbit, die Dauer in Sekunden und in Minuten (dezimal, ohne Overhead).",
+    "einheit": "min",
+    "zwischen": [
+      {
+        "id": "mbit",
+        "name": "Datenmenge in Mbit",
+        "wert": 14400.0,
+        "punkte": 1
+      },
+      {
+        "id": "sek",
+        "name": "Dauer in s",
+        "wert": 240.0,
+        "punkte": 1,
+        "folge": "mbit/60"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Dauer in Minuten",
+      "wert": 4.0,
+      "punkte": 1,
+      "folge": "sek/60"
+    },
+    "musterweg": [
+      "Datenmenge: 1,8 GB · 1.000 · 8 = 14.400 Mbit",
+      "Dauer: 14.400 Mbit / 60 Mbit/s = 240 s",
+      "In Minuten: 240 s / 60 = 4 min"
+    ],
+    "erklaerungKurz": "14.400 Mbit bei 60 Mbit/s dauern 240 s, also 4 Minuten.",
+    "erklaerungLang": "Erst in Bit umrechnen, dann durch die Bandbreite teilen.\n• Datenmenge: 1,8 GB · 1.000 · 8 = 14.400 Mbit\n• Dauer: 14.400 Mbit / 60 Mbit/s = 240 s\n• In Minuten: 240 s / 60 = 4 min\nMerke: 1 Byte = 8 Bit – das ist die häufigste Fehlerquelle.",
+    "verweis": "Modul 03, Abschnitt 3.3 – Übertragungsraten und Rechenbeispiele",
+    "wissenspunkt": {
+      "id": "M03-uebertragung",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-936",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Datenmengen"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Daten & Übertragung",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 4,
+    "frage": "Die Voigtland Ingenieurbüro GmbH sichert täglich 90 MB, legt jede Sicherung dreifach ab und bewahrt 60 Tage auf. Berechne die tägliche Menge mit Redundanz in MB, die Menge über 60 Tage in MB und den Speicherbedarf in GB (dezimal).",
+    "einheit": "GB",
+    "zwischen": [
+      {
+        "id": "tag",
+        "name": "Tagesmenge mit Redundanz in MB",
+        "wert": 270,
+        "punkte": 1
+      },
+      {
+        "id": "mb",
+        "name": "Menge über 60 Tage in MB",
+        "wert": 16200,
+        "punkte": 1,
+        "folge": "tag*60"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Speicherbedarf in GB",
+      "wert": 16.2,
+      "punkte": 1,
+      "folge": "mb/1000"
+    },
+    "musterweg": [
+      "Pro Tag: 90 MB · 3 = 270 MB",
+      "60 Tage: 270 MB · 60 = 16.200 MB",
+      "In GB: 16.200 MB / 1.000 = 16,2 GB"
+    ],
+    "erklaerungKurz": "270 MB pro Tag ergeben über 60 Tage 16,2 GB.",
+    "erklaerungLang": "Redundanzfaktor und Aufbewahrungsdauer vervielfachen die Datenmenge.\n• Pro Tag: 90 MB · 3 = 270 MB\n• 60 Tage: 270 MB · 60 = 16.200 MB\n• In GB: 16.200 MB / 1.000 = 16,2 GB\nMerke: MB und GB sind dezimal: Teiler 1.000.",
+    "verweis": "Modul 03, Abschnitt 3.3 – Übertragungsraten und Rechenbeispiele",
+    "wissenspunkt": {
+      "id": "M03-speicherbedarf",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-937",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 TCO"
+    },
+    "modul": "M03",
+    "thema": "Wirtschaftlichkeit & TCO",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Freudenberg Catering GmbH bewertet ein Kassensystem: Anschaffung 55.000 €, Betriebskosten 7.500 € je Jahr, Nutzungsdauer 5 Jahre, Restwert 9.000 €. Entsorgungskosten fallen nicht an. Berechne die Betriebskosten über die Nutzungsdauer, die Gesamtkosten ohne Restwert und die TCO.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "betrieb",
+        "name": "Betriebskosten über 5 Jahre in €",
+        "wert": 37500,
+        "punkte": 1
+      },
+      {
+        "id": "brutto",
+        "name": "Gesamtkosten ohne Restwert in €",
+        "wert": 92500,
+        "punkte": 1,
+        "folge": "55000+betrieb"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "TCO in €",
+      "wert": 83500,
+      "punkte": 1,
+      "folge": "brutto-9000"
+    },
+    "musterweg": [
+      "Betrieb: 7.500 € · 5 = 37.500 €",
+      "Anschaffung + Betrieb: 55.000 € + 37.500 € = 92.500 €",
+      "TCO: 92.500 € − 9.000 € = 83.500 €"
+    ],
+    "erklaerungKurz": "Nach Abzug des Restwerts betragen die TCO 83.500 €.",
+    "erklaerungLang": "TCO = Anschaffung + Betrieb + Entsorgung − Restwert.\n• Betrieb: 7.500 € · 5 = 37.500 €\n• Anschaffung + Betrieb: 55.000 € + 37.500 € = 92.500 €\n• TCO: 92.500 € − 9.000 € = 83.500 €\nMerke: Der Restwert mindert die Kosten.",
+    "verweis": "Modul 03, Abschnitt 3.4 – Total Cost of Ownership (TCO)",
+    "wissenspunkt": {
+      "id": "M03-kauf-leasing",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-938",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Wirkungsgrad"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Energie",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Server-Netzteil der Winkelmann Hosting GmbH hat 650 W Eingangslast bei einem Wirkungsgrad von 88 %. Berechne die Ausgangsleistung, die Verlustleistung und den Verlustanteil in Prozent.",
+    "einheit": "%",
+    "zwischen": [
+      {
+        "id": "aus",
+        "name": "Ausgangsleistung in W",
+        "wert": 572.0,
+        "punkte": 1
+      },
+      {
+        "id": "verl",
+        "name": "Verlustleistung in W",
+        "wert": 78,
+        "punkte": 1,
+        "folge": "650-aus"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Verlustanteil in %",
+      "wert": 12.0,
+      "punkte": 1,
+      "folge": "verl/650*100"
+    },
+    "musterweg": [
+      "Ausgang: 650 W · 0,88 = 572 W",
+      "Verlust: 650 W − 572 W = 78 W",
+      "Anteil: 78 W / 650 W · 100 = 12 %"
+    ],
+    "erklaerungKurz": "572 W werden abgegeben, 78 W (12 %) werden zu Wärme.",
+    "erklaerungLang": "Der Verlustanteil ist 100 % minus Wirkungsgrad.\n• Ausgang: 650 W · 0,88 = 572 W\n• Verlust: 650 W − 572 W = 78 W\n• Anteil: 78 W / 650 W · 100 = 12 %\nMerke: Verlustleistung entsteht als Abwärme, die die Kühlung abführen muss.",
+    "verweis": "Modul 03, Abschnitt 3.3 Berechnungen: Energie",
+    "wissenspunkt": {
+      "id": "M03-leistung-wirkungsgrad",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-939",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Datenmengen"
+    },
+    "modul": "M03",
+    "thema": "Datenmengen & Präfixe",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 4,
+    "frage": "Die Weissenborn Filmarchiv GmbH braucht für 11 TiB Archivdaten einen Speicher. Gerät A wird mit 12 TB beworben, Gerät B mit 11,5 TiB. Berechne die Byte-Zahl von Gerät A, seine Größe in TiB (auf zwei Nachkommastellen) und den Kapazitätsvorsprung von B in TiB.",
+    "einheit": "TiB",
+    "zwischen": [
+      {
+        "id": "byte",
+        "name": "Gerät A in Byte",
+        "wert": 12000000000000,
+        "punkte": 1
+      },
+      {
+        "id": "tib",
+        "name": "Gerät A in TiB",
+        "wert": 10.91,
+        "punkte": 1,
+        "toleranz": 0.01,
+        "folge": "byte/1099511627776"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Vorsprung von B in TiB",
+      "wert": 0.59,
+      "punkte": 1,
+      "toleranz": 0.01,
+      "folge": "11.5-tib"
+    },
+    "musterweg": [
+      "Gerät A: 12 · 10^12 = 12.000.000.000.000 Byte",
+      "In TiB: 12.000.000.000.000 Byte / 2^40 = 10,91 TiB",
+      "Vorsprung B: 11,5 TiB − 10,91 TiB = 0,59 TiB; nur B fasst die 11 TiB"
+    ],
+    "erklaerungKurz": "A hat nur 10,91 TiB und reicht nicht; B liegt 0,59 TiB darüber.",
+    "erklaerungLang": "Angaben in TB und TiB müssen vor dem Vergleich auf dieselbe Einheit gebracht werden.\n• Gerät A: 12 · 10^12 = 12.000.000.000.000 Byte\n• In TiB: 12.000.000.000.000 Byte / 2^40 = 10,91 TiB\n• Vorsprung B: 11,5 TiB − 10,91 TiB = 0,59 TiB; nur B fasst die 11 TiB\nMerke: TB rechnet mit 1.000er-, TiB mit 1.024er-Schritten.",
+    "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen",
+    "wissenspunkt": {
+      "id": "M03-praefixe-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-945",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Kostenvergleich"
+    },
+    "modul": "M03",
+    "thema": "Wirtschaftlichkeit & TCO",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Oelkers Prüflabor GmbH vergleicht zwei Angebote für eine Analysesoftware. A: Kauf für 5.400 € und zusätzlich 0,05 € je Auswertung. B: keine Grundgebühr, 0,35 € je Auswertung. Berechne den Kostenunterschied je Auswertung und die Zahl der Auswertungen, bei der beide Angebote gleich viel kosten.",
+    "einheit": "Auswertungen",
+    "zwischen": [
+      {
+        "id": "diff",
+        "name": "Unterschied je Auswertung in €",
+        "wert": 0.3,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Kostengleichheit in Auswertungen",
+      "wert": 18000,
+      "punkte": 2,
+      "folge": "5400/diff"
+    },
+    "musterweg": [
+      "Unterschied: 0,35 € − 0,05 € = 0,3 € je Auswertung",
+      "Gleichstand: 5.400 € / 0,3 € = 18.000 Auswertungen"
+    ],
+    "erklaerungKurz": "Ab mehr als 18.000 Auswertungen ist der Kauf (A) günstiger.",
+    "erklaerungLang": "Der Kaufpreis muss durch die Ersparnis je Auswertung wieder hereingeholt werden.\n• Unterschied: 0,35 € − 0,05 € = 0,3 € je Auswertung\n• Gleichstand: 5.400 € / 0,3 € = 18.000 Auswertungen\nMerke: Gleichstand: Fixkosten geteilt durch den Unterschied der variablen Kosten.",
+    "verweis": "Modul 03, Abschnitt 3.4 – Break-even-Punkt",
+    "wissenspunkt": {
+      "id": "M03-kostenarten",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-946",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Wertschöpfung"
+    },
+    "modul": "M03",
+    "thema": "Wirtschaftlichkeit & TCO",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Das Systemhaus Lindemann IT erzielt eine Gesamtleistung von 1.250.000 €. Es zahlt 520.000 € für Hardware und Software sowie 180.000 € für Fremdleistungen. Berechne die Vorleistungen und die Wertschöpfung.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "vor",
+        "name": "Vorleistungen in €",
+        "wert": 700000,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Wertschöpfung in €",
+      "wert": 550000,
+      "punkte": 2,
+      "folge": "1250000-vor"
+    },
+    "musterweg": [
+      "Vorleistungen: 520.000 € + 180.000 € = 700.000 €",
+      "Wertschöpfung: 1.250.000 € − 700.000 € = 550.000 €"
+    ],
+    "erklaerungKurz": "Wertschöpfung 550.000 € bei 700.000 € Vorleistungen.",
+    "erklaerungLang": "Wertschöpfung ist Gesamtleistung minus von außen bezogene Leistungen.\n• Vorleistungen: 520.000 € + 180.000 € = 700.000 €\n• Wertschöpfung: 1.250.000 € − 700.000 € = 550.000 €\nMerke: Vorleistungen werden abgezogen, nie addiert.",
+    "verweis": "Modul 03, Abschnitt 3.4 – Wertschöpfung",
+    "wissenspunkt": {
+      "id": "M03-wertschoepfung",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-947",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Präfixe"
+    },
+    "modul": "M03",
+    "thema": "Datenmengen & Präfixe",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Eine SSD wird mit 750 GB (dezimal) beworben. Berechne die Kapazität in Byte und die Anzeige des Betriebssystems in GiB (auf zwei Nachkommastellen).",
+    "einheit": "GiB",
+    "zwischen": [
+      {
+        "id": "byte",
+        "name": "Kapazität in Byte",
+        "wert": 750000000000,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Anzeige in GiB",
+      "wert": 698.49,
+      "punkte": 2,
+      "toleranz": 0.01,
+      "folge": "byte/1073741824"
+    },
+    "musterweg": [
+      "Byte: 750 · 10^9 = 750.000.000.000 Byte",
+      "GiB: 750.000.000.000 Byte / 2^30 = 698,49 GiB"
+    ],
+    "erklaerungKurz": "750 GB werden als 698,49 GiB angezeigt – reiner Umrechnungseffekt, kein Fehler.",
+    "erklaerungLang": "Hersteller rechnen dezimal, das Betriebssystem binär.\n• Byte: 750 · 10^9 = 750.000.000.000 Byte\n• GiB: 750.000.000.000 Byte / 2^30 = 698,49 GiB\nMerke: 1 GiB = 2^30 Byte = 1.073.741.824 Byte.",
+    "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen",
+    "wissenspunkt": {
+      "id": "M03-praefixe-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-948",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Präfixe"
+    },
+    "modul": "M03",
+    "thema": "Datenmengen & Präfixe",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Siebert Archivtechnik GmbH kauft eine 6-TB-Festplatte (dezimal). Berechne die Byte-Zahl und die Anzeige in GiB (auf eine Nachkommastelle).",
+    "einheit": "GiB",
+    "zwischen": [
+      {
+        "id": "byte",
+        "name": "Kapazität in Byte",
+        "wert": 6000000000000,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Anzeige in GiB",
+      "wert": 5587.9,
+      "punkte": 2,
+      "toleranz": 0.1,
+      "folge": "byte/1073741824"
+    },
+    "musterweg": [
+      "6 TB: 6 · 10^12 = 6.000.000.000.000 Byte",
+      "1 GiB = 2^30 = 1.073.741.824 Byte",
+      "6.000.000.000.000 Byte / 1.073.741.824 = 5.587,9 GiB"
+    ],
+    "erklaerungKurz": "6 TB erscheinen als 5.587,9 GiB.",
+    "erklaerungLang": "Binäre Präfixe teilen durch Zweierpotenzen.\n• 6 TB: 6 · 10^12 = 6.000.000.000.000 Byte\n• 1 GiB = 2^30 = 1.073.741.824 Byte\n• 6.000.000.000.000 Byte / 1.073.741.824 = 5.587,9 GiB\nMerke: TB ist 10^12, GiB ist 2^30.",
+    "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen",
+    "wissenspunkt": {
+      "id": "M03-praefixe-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-949",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Datenmengen"
+    },
+    "modul": "M03",
+    "thema": "Datenmengen & Präfixe",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Stellmacher Netzplanung GmbH muss 640 MB für eine Bandbreitenplanung in Mbit umrechnen (dezimale Präfixe). Berechne über Byte und Bit.",
+    "einheit": "Mbit",
+    "zwischen": [
+      {
+        "id": "byte",
+        "name": "Datenmenge in Byte",
+        "wert": 640000000,
+        "punkte": 1
+      },
+      {
+        "id": "bit",
+        "name": "Datenmenge in Bit",
+        "wert": 5120000000,
+        "punkte": 1,
+        "folge": "byte*8"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Datenmenge in Mbit",
+      "wert": 5120.0,
+      "punkte": 1,
+      "folge": "bit/1000000"
+    },
+    "musterweg": [
+      "Byte: 640 · 10^6 = 640.000.000 Byte",
+      "Bit: 640.000.000 · 8 = 5.120.000.000 Bit",
+      "Mbit: 5.120.000.000 Bit / 10^6 = 5.120 Mbit"
+    ],
+    "erklaerungKurz": "640 MB sind 5.120 Mbit.",
+    "erklaerungLang": "Byte mal 8 ergibt Bit.\n• Byte: 640 · 10^6 = 640.000.000 Byte\n• Bit: 640.000.000 · 8 = 5.120.000.000 Bit\n• Mbit: 5.120.000.000 Bit / 10^6 = 5.120 Mbit\nMerke: Kurzform: MB · 8 = Mbit.",
+    "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen",
+    "wissenspunkt": {
+      "id": "M03-praefixe-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-954",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Übertragungsraten"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Daten & Übertragung",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Eine 450 MB große Datei der Thaler Kartografie GmbH wird über eine Leitung mit 40 Mbit/s übertragen. Berechne die Datenmenge in Byte und in Bit und die Übertragungsdauer (dezimal).",
+    "einheit": "s",
+    "zwischen": [
+      {
+        "id": "byte",
+        "name": "Datenmenge in Byte",
+        "wert": 450000000,
+        "punkte": 1
+      },
+      {
+        "id": "bit",
+        "name": "Datenmenge in Bit",
+        "wert": 3600000000,
+        "punkte": 1,
+        "folge": "byte*8"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Übertragungsdauer in s",
+      "wert": 90.0,
+      "punkte": 1,
+      "folge": "bit/40000000"
+    },
+    "musterweg": [
+      "Byte: 450 · 10^6 = 450.000.000 Byte",
+      "Bit: 450.000.000 · 8 = 3.600.000.000 Bit",
+      "Dauer: 3.600.000.000 Bit / 40.000.000 Bit/s = 90 s"
+    ],
+    "erklaerungKurz": "3.600.000.000 Bit bei 40 Mbit/s dauern 90 s.",
+    "erklaerungLang": "Datenmenge in Bit durch Bandbreite in Bit/s.\n• Byte: 450 · 10^6 = 450.000.000 Byte\n• Bit: 450.000.000 · 8 = 3.600.000.000 Bit\n• Dauer: 3.600.000.000 Bit / 40.000.000 Bit/s = 90 s\nMerke: Mbit/s bedeutet Millionen Bit je Sekunde.",
+    "verweis": "Modul 03, Abschnitt 3.3 – Übertragungsraten und Rechenbeispiele",
+    "wissenspunkt": {
+      "id": "M03-uebertragung",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-955",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Datenmengen"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Daten & Übertragung",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 2,
+    "frage": "Ein unkomprimiertes Bild der Ulmenhof Grafikwerkstatt GmbH hat 1.200 × 900 Pixel bei 16 Bit Farbtiefe. Berechne die Pixelzahl, die Bit, die Byte und den Speicherbedarf in KB (dezimal).",
+    "einheit": "KB",
+    "zwischen": [
+      {
+        "id": "px",
+        "name": "Pixelzahl",
+        "wert": 1080000,
+        "punkte": 1
+      },
+      {
+        "id": "bit",
+        "name": "Datenmenge in Bit",
+        "wert": 17280000,
+        "punkte": 1,
+        "folge": "px*16"
+      },
+      {
+        "id": "byte",
+        "name": "Datenmenge in Byte",
+        "wert": 2160000.0,
+        "punkte": 1,
+        "folge": "bit/8"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Speicherbedarf in KB",
+      "wert": 2160.0,
+      "punkte": 1,
+      "folge": "byte/1000"
+    },
+    "musterweg": [
+      "Pixel: 1.200 · 900 = 1.080.000",
+      "Bit: 1.080.000 · 16 = 17.280.000 Bit",
+      "Byte: 17.280.000 Bit / 8 = 2.160.000 Byte",
+      "KB: 2.160.000 Byte / 1.000 = 2.160 KB"
+    ],
+    "erklaerungKurz": "Das Bild braucht 2.160 KB.",
+    "erklaerungLang": "Pixel mal Farbtiefe ergibt Bit, durch 8 Byte.\n• Pixel: 1.200 · 900 = 1.080.000\n• Bit: 1.080.000 · 16 = 17.280.000 Bit\n• Byte: 17.280.000 Bit / 8 = 2.160.000 Byte\n• KB: 2.160.000 Byte / 1.000 = 2.160 KB\nMerke: 1 KB = 1.000 Byte (dezimal).",
+    "verweis": "Modul 03, Abschnitt 3.3 – Speicherbedarf von Bilddaten – Auflösung und Farbtiefe",
+    "wissenspunkt": {
+      "id": "M03-speicherbedarf",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-956",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Energiekosten"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Energie",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 2,
+    "frage": "Ein Server der Vogelsang Druckhaus GmbH nimmt 900 W auf und läuft 14 Stunden am Tag. Der Strompreis beträgt 0,34 €/kWh. Berechne den Verbrauch in Wh und kWh sowie die täglichen Stromkosten (auf zwei Nachkommastellen).",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "wh",
+        "name": "Verbrauch in Wh",
+        "wert": 12600,
+        "punkte": 1
+      },
+      {
+        "id": "kwh",
+        "name": "Verbrauch in kWh",
+        "wert": 12.6,
+        "punkte": 1,
+        "folge": "wh/1000"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Tägliche Stromkosten in €",
+      "wert": 4.28,
+      "punkte": 1,
+      "toleranz": 0.01,
+      "folge": "kwh*0.34"
+    },
+    "musterweg": [
+      "Wh: 900 W · 14 h = 12.600 Wh",
+      "kWh: 12.600 Wh / 1.000 = 12,6 kWh",
+      "Kosten: 12,6 kWh · 0,34 €/kWh = 4,28 €"
+    ],
+    "erklaerungKurz": "12,6 kWh am Tag kosten 4,28 €.",
+    "erklaerungLang": "Wattstunden durch 1.000 ergeben Kilowattstunden.\n• Wh: 900 W · 14 h = 12.600 Wh\n• kWh: 12.600 Wh / 1.000 = 12,6 kWh\n• Kosten: 12,6 kWh · 0,34 €/kWh = 4,28 €\nMerke: Strompreise gelten je kWh.",
+    "verweis": "Modul 03, Abschnitt 3.3 – Strom, Spannung, Leistung und Energiekosten",
+    "wissenspunkt": {
+      "id": "M03-energiekosten",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-957",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Präfixe"
+    },
+    "modul": "M03",
+    "thema": "Datenmengen & Präfixe",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein RAM-Modul der Pohlmann Systemwartung GmbH fasst 6 GiB. Rechne schrittweise über MiB, KiB und Byte in Bit um.",
+    "einheit": "Bit",
+    "zwischen": [
+      {
+        "id": "mib",
+        "name": "Größe in MiB",
+        "wert": 6144,
+        "punkte": 1
+      },
+      {
+        "id": "kib",
+        "name": "Größe in KiB",
+        "wert": 6291456,
+        "punkte": 1,
+        "folge": "mib*1024"
+      },
+      {
+        "id": "byte",
+        "name": "Größe in Byte",
+        "wert": 6442450944,
+        "punkte": 1,
+        "folge": "kib*1024"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Größe in Bit",
+      "wert": 51539607552,
+      "punkte": 1,
+      "folge": "byte*8"
+    },
+    "musterweg": [
+      "MiB: 6 · 1.024 = 6.144 MiB",
+      "KiB: 6.144 · 1.024 = 6.291.456 KiB",
+      "Byte: 6.291.456 · 1.024 = 6.442.450.944 Byte",
+      "Bit: 6.442.450.944 · 8 = 51.539.607.552 Bit"
+    ],
+    "erklaerungKurz": "6 GiB sind 6.442.450.944 Byte oder 51.539.607.552 Bit.",
+    "erklaerungLang": "Binäre Präfixe rechnen mit 1.024.\n• MiB: 6 · 1.024 = 6.144 MiB\n• KiB: 6.144 · 1.024 = 6.291.456 KiB\n• Byte: 6.291.456 · 1.024 = 6.442.450.944 Byte\n• Bit: 6.442.450.944 · 8 = 51.539.607.552 Bit\nMerke: Von GiB bis Byte dreimal mal 1.024, dann mal 8.",
+    "verweis": "Modul 03, Abschnitt 3.1 und 3.3 – Speichermedien und Kenngrößen",
+    "wissenspunkt": {
+      "id": "M03-praefixe-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-958",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Energiekosten"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Energie",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 2,
+    "frage": "Ein Server der Wiegand Rechenzentrumsdienste GmbH nimmt 350 W auf und läuft 5.000 Stunden im Jahr. Der Strompreis beträgt 0,29 €/kWh. Berechne den Jahresverbrauch in Wh und kWh und die jährlichen Energiekosten.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "wh",
+        "name": "Jahresverbrauch in Wh",
+        "wert": 1750000,
+        "punkte": 1
+      },
+      {
+        "id": "kwh",
+        "name": "Jahresverbrauch in kWh",
+        "wert": 1750.0,
+        "punkte": 1,
+        "folge": "wh/1000"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Jährliche Energiekosten in €",
+      "wert": 507.5,
+      "punkte": 1,
+      "folge": "kwh*0.29"
+    },
+    "musterweg": [
+      "Wh: 350 W · 5.000 h = 1.750.000 Wh",
+      "kWh: 1.750.000 Wh / 1.000 = 1.750 kWh",
+      "Kosten: 1.750 kWh · 0,29 €/kWh = 507,5 €"
+    ],
+    "erklaerungKurz": "1.750 kWh im Jahr kosten 507,50 €.",
+    "erklaerungLang": "Leistung mal Betriebsstunden ergibt die Energie.\n• Wh: 350 W · 5.000 h = 1.750.000 Wh\n• kWh: 1.750.000 Wh / 1.000 = 1.750 kWh\n• Kosten: 1.750 kWh · 0,29 €/kWh = 507,5 €\nMerke: Erst kWh bilden, dann den Preis anwenden.",
+    "verweis": "Modul 03, Abschnitt 3.3 – Strom, Spannung, Leistung und Energiekosten",
+    "wissenspunkt": {
+      "id": "M03-energiekosten",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-959",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Datenmengen"
+    },
+    "modul": "M03",
+    "thema": "Datenmengen & Präfixe",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Zumbrock Lehrfilm GmbH zeichnet ein Video mit 16 Mbit/s auf, Dauer 2.400 Sekunden. Berechne die Datenmenge in Bit, in Byte und die Dateigröße in GB (dezimal).",
+    "einheit": "GB",
+    "zwischen": [
+      {
+        "id": "bit",
+        "name": "Datenmenge in Bit",
+        "wert": 38400000000,
+        "punkte": 1
+      },
+      {
+        "id": "byte",
+        "name": "Datenmenge in Byte",
+        "wert": 4800000000.0,
+        "punkte": 1,
+        "folge": "bit/8"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Dateigröße in GB",
+      "wert": 4.8,
+      "punkte": 1,
+      "folge": "byte/1000000000"
+    },
+    "musterweg": [
+      "Bit: 16.000.000 Bit/s · 2.400 s = 38.400.000.000 Bit",
+      "Byte: 38.400.000.000 / 8 = 4.800.000.000 Byte",
+      "GB: 4.800.000.000 Byte / 10^9 = 4,8 GB"
+    ],
+    "erklaerungKurz": "Das Video belegt 4,8 GB.",
+    "erklaerungLang": "Bitrate mal Dauer ergibt die Datenmenge in Bit.\n• Bit: 16.000.000 Bit/s · 2.400 s = 38.400.000.000 Bit\n• Byte: 38.400.000.000 / 8 = 4.800.000.000 Byte\n• GB: 4.800.000.000 Byte / 10^9 = 4,8 GB\nMerke: Durch 8 für Byte, durch 10^9 für GB.",
+    "verweis": "Modul 03, Abschnitt 3.1 und 3.3 – Speichermedien und Kenngrößen",
+    "wissenspunkt": {
+      "id": "M03-praefixe-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-983",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03/03.04 Energie/Amortisation"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Energie",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 4,
+    "frage": "Die Hillebrand Serverbetrieb GmbH ersetzt 10 Altserver mit je 260 W durch 4 neue mit je 130 W. Alle laufen 8.760 Stunden im Jahr, der Strompreis beträgt 0,28 €/kWh, die Investition 6.000 €. Berechne die Gesamtleistung der alten und der neuen Server in W, die je Jahr eingesparte Energie in kWh, die Ersparnis in € und nach wie vielen Jahren sich die Investition bezahlt gemacht hat (Ersparnis in € auf zwei, Jahre auf eine Nachkommastelle)?",
+    "einheit": "Jahre",
+    "zwischen": [
+      {
+        "id": "alt",
+        "name": "Leistung Altbestand in W",
+        "wert": 2600,
+        "punkte": 1
+      },
+      {
+        "id": "neu",
+        "name": "Leistung neu in W",
+        "wert": 520,
+        "punkte": 1
+      },
+      {
+        "id": "kwh",
+        "name": "Eingesparte Energie je Jahr in kWh",
+        "wert": 18220.8,
+        "punkte": 1,
+        "folge": "(alt-neu)/1000*8760"
+      },
+      {
+        "id": "eur",
+        "name": "Ersparnis je Jahr in €",
+        "wert": 5101.82,
+        "punkte": 1,
+        "toleranz": 0.01,
+        "folge": "kwh*0.28"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Amortisationszeit in Jahren",
+      "wert": 1.2,
+      "punkte": 1,
+      "toleranz": 0.1,
+      "folge": "6000/eur"
+    },
+    "musterweg": [
+      "Alt: 10 · 260 W = 2.600 W",
+      "Neu: 4 · 130 W = 520 W",
+      "Ersparnis: (2.600 W − 520 W) / 1.000 · 8.760 h = 18.220,8 kWh",
+      "Euro: 18.220,8 kWh · 0,28 €/kWh = 5.101,82 € pro Jahr",
+      "Amortisation: 6.000 € / 5.101,82 € = 1,2 Jahre"
+    ],
+    "erklaerungKurz": "Nach rund 1,2 Jahren ist die Investition durch die Stromersparnis gedeckt.",
+    "erklaerungLang": "Verglichen wird die Gesamtleistung beider Bestände.\n• Alt: 10 · 260 W = 2.600 W\n• Neu: 4 · 130 W = 520 W\n• Ersparnis: (2.600 W − 520 W) / 1.000 · 8.760 h = 18.220,8 kWh\n• Euro: 18.220,8 kWh · 0,28 €/kWh = 5.101,82 € pro Jahr\n• Amortisation: 6.000 € / 5.101,82 € = 1,2 Jahre\nMerke: Investition geteilt durch jährliche Ersparnis.",
+    "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung, Leistung und Energiekosten",
+    "wissenspunkt": {
+      "id": "M03-energiekosten",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-984",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 USV"
+    },
+    "modul": "M03",
+    "thema": "Hardware-Komponenten",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Für den Serverraum der Krumme Haustechnik GmbH sind 1.100 W Last berechnet. Angeboten wird eine USV mit 1.500 VA und einem Leistungsfaktor von 0,7. Berechne die Wirkleistung der USV und die fehlende Wirkleistung.",
+    "einheit": "W",
+    "zwischen": [
+      {
+        "id": "wirk",
+        "name": "Wirkleistung der USV in W",
+        "wert": 1050.0,
+        "punkte": 2
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Fehlende Wirkleistung in W",
+      "wert": 50,
+      "punkte": 1,
+      "folge": "1100-wirk"
+    },
+    "musterweg": [
+      "Wirkleistung: 1.500 VA · 0,7 = 1.050 W",
+      "Fehlbetrag: 1.100 W − 1.050 W = 50 W – die USV reicht nicht"
+    ],
+    "erklaerungKurz": "Die USV liefert nur 1.050 W; es fehlen 50 W.",
+    "erklaerungLang": "Die Angabe in VA ist Scheinleistung; maßgeblich für die Last ist die Wirkleistung.\n• Wirkleistung: 1.500 VA · 0,7 = 1.050 W\n• Fehlbetrag: 1.100 W − 1.050 W = 50 W – die USV reicht nicht\nMerke: P = S · Leistungsfaktor.",
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "wissenspunkt": {
+      "id": "M03-usv",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-985",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Netzteil"
+    },
+    "modul": "M03",
+    "thema": "Hardware-Komponenten",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 2,
+    "frage": "In einen Rechner der Brockhaus Fertigungstechnik GmbH mit 550-W-Netzteil soll eine Grafikkarte mit 380 W eingebaut werden, die übrigen Komponenten brauchen unter Last 230 W. Berechne den Gesamtbedarf, den Fehlbetrag zum vorhandenen Netzteil und die nötige Nennleistung mit 20 % Reserve.",
+    "einheit": "W",
+    "zwischen": [
+      {
+        "id": "ges",
+        "name": "Gesamtbedarf in W",
+        "wert": 610,
+        "punkte": 1
+      },
+      {
+        "id": "fehl",
+        "name": "Fehlbetrag in W",
+        "wert": 60,
+        "punkte": 1,
+        "folge": "ges-550"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Nennleistung mit 20 % Reserve in W",
+      "wert": 732.0,
+      "punkte": 1,
+      "folge": "ges*1.2"
+    },
+    "musterweg": [
+      "Bedarf: 380 W + 230 W = 610 W",
+      "Fehlbetrag: 610 W − 550 W = 60 W",
+      "Mit Reserve: 610 W · 1,2 = 732 W"
+    ],
+    "erklaerungKurz": "Bedarf 610 W, 60 W mehr als das Netzteil liefert; mit Reserve sind 732 W nötig.",
+    "erklaerungLang": "Liegt der Bedarf über der Nennleistung, drohen Abschaltungen unter Last.\n• Bedarf: 380 W + 230 W = 610 W\n• Fehlbetrag: 610 W − 550 W = 60 W\n• Mit Reserve: 610 W · 1,2 = 732 W\nMerke: Bedarf zuerst summieren, dann die Reserve aufschlagen.",
+    "verweis": "Modul 03, Abschnitt 3.3 – Hardwareplanung: SATA vs. NVMe, Engpässe, Netzteil",
+    "wissenspunkt": {
+      "id": "M03-leistungsbewertung",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-986",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Netzteil/Gütesiegel"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Energie",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Lemförder Konstruktionsbüro GmbH plant einen Arbeitsplatz mit CPU 105 W, Grafikkarte 200 W, Mainboard 45 W, RAM 12 W, SSD 8 W und Lüftern 20 W. Berechne den Gesamtbedarf, den Bedarf mit 30 % Reserve und die Restreserve eines 550-W-Netzteils darüber.",
+    "einheit": "W",
+    "zwischen": [
+      {
+        "id": "ges",
+        "name": "Gesamtbedarf in W",
+        "wert": 390,
+        "punkte": 1
+      },
+      {
+        "id": "res",
+        "name": "Bedarf mit 30 % Reserve in W",
+        "wert": 507.0,
+        "punkte": 1,
+        "folge": "ges*1.3"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Restreserve des 550-W-Netzteils in W",
+      "wert": 43,
+      "punkte": 1,
+      "folge": "550-res"
+    },
+    "musterweg": [
+      "Summe: 105 W + 200 W + 45 W + 12 W + 8 W + 20 W = 390 W",
+      "Mit 30 % Reserve: 390 W · 1,3 = 507 W",
+      "550 W − 507 W = 43 W Luft"
+    ],
+    "erklaerungKurz": "Bedarf 390 W, mit Reserve 507 W; ein 550-W-Netzteil hat 43 W darüber.",
+    "erklaerungLang": "Die nächstgrößere übliche Netzteilklasse über dem Bedarf mit Reserve wählen.\n• Summe: 105 W + 200 W + 45 W + 12 W + 8 W + 20 W = 390 W\n• Mit 30 % Reserve: 390 W · 1,3 = 507 W\n• 550 W − 507 W = 43 W Luft\nMerke: Erst summieren, dann Reserve, dann die Größe wählen.",
+    "verweis": "Modul 03, Abschnitt 3.3 – Hardwareplanung: SATA vs. NVMe, Engpässe, Netzteil",
+    "wissenspunkt": {
+      "id": "M03-leistung-wirkungsgrad",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-987",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Netzteil"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Energie",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Für eine Simulationsstation der Ebbinghaus Automation GmbH sind geplant: CPU 150 W, Grafikkarte 320 W, Mainboard und RAM 55 W, drei SSDs je 7 W, Lüfter und Pumpe 25 W. Berechne die Summe und den Bedarf mit 25 % Reserve (auf zwei Nachkommastellen).",
+    "einheit": "W",
+    "zwischen": [
+      {
+        "id": "ges",
+        "name": "Summe in W",
+        "wert": 571,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Bedarf mit Reserve in W",
+      "wert": 713.75,
+      "punkte": 2,
+      "toleranz": 0.01,
+      "folge": "ges*1.25"
+    },
+    "musterweg": [
+      "Summe: 150 W + 320 W + 55 W + 3 · 7 W + 25 W = 571 W",
+      "Mit 25 % Reserve: 571 W · 1,25 = 713,75 W, also ein Netzteil mit 750 W"
+    ],
+    "erklaerungKurz": "713,75 W Bedarf mit Reserve – ein 750-W-Netzteil ist die kleinste gängige passende Größe.",
+    "erklaerungLang": "Mehrfach vorhandene Teile mitzählen.\n• Summe: 150 W + 320 W + 55 W + 3 · 7 W + 25 W = 571 W\n• Mit 25 % Reserve: 571 W · 1,25 = 713,75 W, also ein Netzteil mit 750 W\nMerke: Die Reserve mit dem Faktor 1,25 aufschlagen.",
+    "verweis": "Modul 03, Abschnitt 3.3 – Hardwareplanung: SATA vs. NVMe, Engpässe, Netzteil",
+    "wissenspunkt": {
+      "id": "M03-leistung-wirkungsgrad",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-978",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 TCO/Angebotsvergleich"
+    },
+    "modul": "M03",
+    "thema": "Wirtschaftlichkeit & TCO",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Für 25 Büroarbeitsplätze der Harmsen Kanzlei GmbH liegen zwei Angebote vor. A: 580 € je Gerät, 55 W. B: 660 € je Gerät, 25 W. 2.000 Betriebsstunden pro Jahr, 5 Jahre Nutzung, 0,32 €/kWh, Wartung gleich. Berechne die Stromkosten je Gerät für A und B über die 5 Jahre, die Gesamtkosten beider Angebote und den Vorteil des günstigeren.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "sa",
+        "name": "Stromkosten je Gerät A in €",
+        "wert": 176.0,
+        "punkte": 1
+      },
+      {
+        "id": "sb",
+        "name": "Stromkosten je Gerät B in €",
+        "wert": 80.0,
+        "punkte": 1
+      },
+      {
+        "id": "ga",
+        "name": "Gesamtkosten A in €",
+        "wert": 18900,
+        "punkte": 1,
+        "folge": "25*(580+sa)"
+      },
+      {
+        "id": "gb",
+        "name": "Gesamtkosten B in €",
+        "wert": 18500,
+        "punkte": 1,
+        "folge": "25*(660+sb)"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Vorteil von B in €",
+      "wert": 400,
+      "punkte": 1,
+      "folge": "ga-gb"
+    },
+    "musterweg": [
+      "Strom A: 55 W · 2.000 h · 5 / 1.000 = 550 kWh; 550 kWh · 0,32 €/kWh = 176 €",
+      "Strom B: 25 W · 2.000 h · 5 / 1.000 = 250 kWh; 250 kWh · 0,32 €/kWh = 80 €",
+      "A: 25 · (580 € + 176 €) = 18.900 €",
+      "B: 25 · (660 € + 80 €) = 18.500 €",
+      "Vorteil B: 18.900 € − 18.500 € = 400 €"
+    ],
+    "erklaerungKurz": "B ist über fünf Jahre um 400 € günstiger, obwohl der Kaufpreis höher ist.",
+    "erklaerungLang": "Angebote mit unterschiedlichem Verbrauch vergleicht man über die Gesamtkosten.\n• Strom A: 55 W · 2.000 h · 5 / 1.000 = 550 kWh; 550 kWh · 0,32 €/kWh = 176 €\n• Strom B: 25 W · 2.000 h · 5 / 1.000 = 250 kWh; 250 kWh · 0,32 €/kWh = 80 €\n• A: 25 · (580 € + 176 €) = 18.900 €\n• B: 25 · (660 € + 80 €) = 18.500 €\n• Vorteil B: 18.900 € − 18.500 € = 400 €\nMerke: Der Anschaffungspreis allein führt hier zur falschen Wahl.",
+    "verweis": "Modul 03, Abschnitt 3.4 – Total Cost of Ownership (TCO)",
+    "wissenspunkt": {
+      "id": "M03-tco",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-979",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 TCO"
+    },
+    "modul": "M03",
+    "thema": "Hardware-Komponenten",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Ahrens Lohnbüro GmbH vergleicht zwei PCs. PC A kostet 550 € und verursacht 110 € Energiekosten pro Jahr, PC B kostet 780 € und 45 € pro Jahr. Nutzungsdauer 6 Jahre, sonstige Kosten gleich. Berechne die TCO beider Geräte und den Vorteil des günstigeren.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "ta",
+        "name": "TCO PC A in €",
+        "wert": 1210,
+        "punkte": 1
+      },
+      {
+        "id": "tb",
+        "name": "TCO PC B in €",
+        "wert": 1050,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Vorteil von B in €",
+      "wert": 160,
+      "punkte": 1,
+      "folge": "ta-tb"
+    },
+    "musterweg": [
+      "TCO A: 550 € + 6 · 110 € = 1.210 €",
+      "TCO B: 780 € + 6 · 45 € = 1.050 €",
+      "Vorteil B: 1.210 € − 1.050 € = 160 €"
+    ],
+    "erklaerungKurz": "B ist über 6 Jahre um 160 € günstiger.",
+    "erklaerungLang": "TCO = Anschaffung + Betrieb über die Nutzungsdauer.\n• TCO A: 550 € + 6 · 110 € = 1.210 €\n• TCO B: 780 € + 6 · 45 € = 1.050 €\n• Vorteil B: 1.210 € − 1.050 € = 160 €\nMerke: Die Energiekosten mit der Nutzungsdauer multiplizieren.",
+    "verweis": "Modul 03, Abschnitt 3.4 – Total Cost of Ownership (TCO)",
+    "wissenspunkt": {
+      "id": "M03-tco",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-965",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 USV"
+    },
+    "modul": "M03",
+    "wissenspunkt": {
+      "id": "M03-usv",
+      "naehe": "kern"
+    },
+    "thema": "Hardware-Komponenten",
+    "gebiet": "A2",
+    "typ": "erklaeren",
+    "schwierigkeit": 3,
+    "frage": "Aufgabe 1A: Ein mittelständisches Unternehmen betreibt einen zentralen Serverraum. Dort befinden sich: zwei Core-Switches, vier Access-Switches, zwei physische Server, ein zentrales NAS-System, eine Firewall, eine zentrale USV. Die beiden Core-Switches sind redundant miteinander verbunden. Beide hängen aber an derselben USV. Nach einem Stromausfall von etwa 15 Minuten treten folgende Probleme auf: Beide Core-Switches fallen gleichzeitig aus. Die Server sind nicht mehr erreichbar. Die USV hat die Systeme nicht ordnungsgemäß heruntergefahren. Ein Mitarbeiter berichtet, dass die letzte Datensicherung fünf Tage zurückliegt. 1A.3 Dimensionierung einer USV, c: Für die Geräte im Serverraum wurde eine Mindestleistung der USV von 1.950 W (1.560 W plus 25 % Reserve) berechnet. Begründen Sie, warum diese Leistung allein noch nicht ausreicht, um eine USV auszuwählen. Nennen Sie dazu drei weitere Auswahlkriterien.",
+    "musterloesung": "Die Watt-Angabe allein reicht nicht: (1) USVs werden in Voltampere (VA, Scheinleistung) angegeben – die Wirkleistung muss über den Leistungsfaktor umgerechnet werden (bei 0,9: 1.950 W / 0,9 ≈ 2.167 VA). (2) Die geforderte Überbrückungszeit bestimmt die nötige Akkukapazität. (3) Für Server ist die Bauart wichtig: eine Online-USV (VFI, Doppelwandler) liefert unterbrechungsfrei saubere Spannung. (4) Eine Schnittstelle (USB/Netzwerk) muss das automatische Herunterfahren der Server auslösen.",
+    "punkteliste": {
+      "nennungen": 3,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Scheinleistung in VA: Watt über den Leistungsfaktor umrechnen (1.950 W / 0,9 ≈ 2.167 VA)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "VA",
+              "Voltampere",
+              "Scheinleistung",
+              "Leistungsfaktor",
+              "cos φ",
+              "cos phi"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Überbrückungszeit bzw. Akkukapazität",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Überbrückungszeit",
+              "Akkukapazität",
+              "Akku",
+              "Laufzeit",
+              "Autonomiezeit",
+              "Batteriekapazität"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Bauart: Online-USV (VFI, Doppelwandler) für Server",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Online",
+              "VFI",
+              "Doppelwandler"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Schnittstelle zum automatischen Herunterfahren der Server (Shutdown)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Herunterfahren",
+              "Shutdown",
+              "Schnittstelle",
+              "USB",
+              "SNMP",
+              "Netzwerkkarte"
+            ]
+          ]
+        }
+      ]
+    },
+    "schluesselbegriffe": {
+      "pflicht": [
+        [
+          "VA",
+          "Voltampere",
+          "Scheinleistung",
+          "Leistungsfaktor"
+        ],
+        [
+          "Überbrückungszeit",
+          "Akkukapazität",
+          "Akku",
+          "Laufzeit"
+        ]
+      ],
+      "kuer": [
+        "Online",
+        "VFI",
+        "Bauart",
+        "Herunterfahren"
+      ]
+    },
+    "erklaerungKurz": "1.950 W sagen nur, wie viel Last die USV trägt. Für die Auswahl fehlen noch die Scheinleistung in VA (Leistungsfaktor), die nötige Überbrückungszeit und die Bauart.",
+    "erklaerungLang": "Die Mindestleistung in Watt ist erst der Anfang der Auswahl.\n• USVs werden in VA angegeben; über den Leistungsfaktor umrechnen (bei 0,9: 1.950 W / 0,9 ≈ 2.167 VA).\n• Die Akkukapazität bestimmt die Überbrückungszeit – sie muss bis zum sauberen Herunterfahren reichen.\n• Für Server eignet sich eine Online-USV (VFI): Sie versorgt dauerhaft über den Wechselrichter, ohne Umschaltzeit.\n• Eine Schnittstelle (USB, Netzwerk) löst das automatische Herunterfahren aus.\nMerke: Watt sagt, wie viel Last – nicht, wie lange und in welcher Qualität die USV sie trägt.",
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV"
   }
 ]

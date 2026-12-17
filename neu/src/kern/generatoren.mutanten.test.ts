@@ -346,7 +346,7 @@ describe("Tabellen auf Modulebene (frisch geladen)", () => {
     const ist = Object.entries(g.GENERATOREN).map(([k, e]) => [k, e.name, e.modul, e.thema, e.ap2 ?? false, e.stufe]);
     expect(ist).toEqual([
       ["uebertragung", "Übertragungszeit", "M03", "Datenübertragung & Übertragungszeit", false, 3],
-      ["subnetting", "Subnetting", "M04", "Subnetting", true, 3],
+      ["subnetting", "Subnetting", "M04", "Subnetting", false, 3],
       ["zahlensysteme", "Zahlensysteme", "M03", "Zahlensysteme", false, 2],
       ["datenmengen", "Datenmengen (GiB/GB, Bit/Byte)", "M03", "Datenmengen & Präfixe", false, 2],
       ["raid", "RAID-Kapazität (AP2-Zusatz)", "M03", "RAID", true, 3],

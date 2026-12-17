@@ -199,41 +199,39 @@
     "modul": "M02",
     "thema": "Nutzwertanalyse",
     "gebiet": "A1",
-    "typ": "freitext",
+    "typ": "rechenweg",
     "schwierigkeit": 4,
-    "rechner": true,
-    "frage": "Die Rehburg Zahntechnik GmbH vergleicht zwei Monitor-Angebote für die Büroarbeitsplätze. Folgende Bewertungskriterien gelten mit diesen Gewichtungen: Preis (30%), Bildqualität (40%), ergonomische Eigenschaften (30%). Monitor A erhält folgende Bewertungen: Preis 7 Punkte, Bildqualität 8 Punkte, Ergonomie 6 Punkte. Monitor B: Preis 9 Punkte, Bildqualität 6 Punkte, Ergonomie 8 Punkte. Führe eine Nutzwertanalyse durch und benenne den Gewinner mit Begründung.",
-    "musterloesung": "Nutzwertanalyse Monitor-Vergleich Rehburg Zahntechnik GmbH:\n\nMonitor A:\n- Preis: 7 × 0,30 = 2,1\n- Bildqualität: 8 × 0,40 = 3,2\n- Ergonomie: 6 × 0,30 = 1,8\n- Gesamtpunkte: 2,1 + 3,2 + 1,8 = 7,1\n\nMonitor B:\n- Preis: 9 × 0,30 = 2,7\n- Bildqualität: 6 × 0,40 = 2,4\n- Ergonomie: 8 × 0,30 = 2,4\n- Gesamtpunkte: 2,7 + 2,4 + 2,4 = 7,5\n\nGewinner: Monitor B mit 7,5 Punkten.\n\nBegründung: Obwohl Monitor A bei Bildqualität punktet (stärkstes Kriterium mit 40%), führt das günstigere Preis-Leistungs-Verhältnis von Monitor B insgesamt zu höherem Nutzen. Monitor B schneidet bei Preis und Ergonomie besser ab und gleicht den Rückstand bei Bildqualität aus. Die Gewichtung (Preis 30%, Bildqualität 40%) macht deutlich, dass Qualität wichtig ist, aber Rehburg Zahntechnik auch auf Wirtschaftlichkeit achtet.",
-    "erklaerungKurz": "Nutzwertanalyse multipliziert Bewertungspunkte mit Gewichtungen und summiert die Werte. Die Alternative mit höchster Gesamtpunktzahl gewinnt. Monitor B ist Sieger mit 7,5 zu 7,1 Punkten.",
-    "erklaerungLang": "Die Nutzwertanalyse macht mehrere Alternativen objektiv vergleichbar.\n• Jedes Kriterium wird mit seiner Gewichtung multipliziert.\n• Die Summe der gewichteten Werte bestimmt die Rangfolge.\n• Hier gewinnt Monitor B trotz schwächerer Bildqualität, weil er bei Preis und Ergonomie deutlich besser ist.\n• Sensitivitätsanalyse: Bei genau 50 % Gewichtung der Bildqualität stehen beide exakt gleichauf – unabhängig davon, wie die restlichen 50 % auf Preis und Ergonomie verteilt werden. Erst darüber, etwa bei 60 %, gewinnt Monitor A.\nMerke: Transparent und nachvollziehbar – aber nur so gut wie Gewichtung und Bewertung.",
-    "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
-    "schluesselbegriffe": {
-      "pflicht": [
-        [
-          "Nutzwertanalyse",
-          "Nutzwert",
-          "gewichtete Bewertung",
-          "gewichteten Bewertung"
-        ],
-        [
-          "7,1",
-          "7.1"
-        ],
-        [
-          "7,5",
-          "7.5"
-        ],
-        [
-          "Monitor B",
-          "Modell B"
-        ]
-      ],
-      "kuer": [
-        "Bildqualität",
-        "Ergonomie",
-        "Gesamtpunkte"
-      ]
+    "frage": "Die Rehburg Zahntechnik GmbH vergleicht zwei Monitore. Gewichtung: Preis 30 %, Bildqualität 40 %, Ergonomie 30 %. Monitor A: Preis 7, Bildqualität 8, Ergonomie 6 Punkte. Monitor B: Preis 9, Bildqualität 6, Ergonomie 8 Punkte. Berechne den Gesamtnutzwert beider Monitore und den Punktevorsprung des Gewinners.",
+    "einheit": "Punkte",
+    "zwischen": [
+      {
+        "id": "nwa",
+        "name": "Gesamtnutzwert Monitor A",
+        "wert": 7.1,
+        "punkte": 2
+      },
+      {
+        "id": "nwb",
+        "name": "Gesamtnutzwert Monitor B",
+        "wert": 7.5,
+        "punkte": 2
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Punktevorsprung des Gewinners",
+      "wert": 0.4,
+      "punkte": 1,
+      "folge": "nwb-nwa"
     },
+    "musterweg": [
+      "Monitor A: 7 · 0,30 + 8 · 0,40 + 6 · 0,30 = 2,1 + 3,2 + 1,8 = 7,1",
+      "Monitor B: 9 · 0,30 + 6 · 0,40 + 8 · 0,30 = 2,7 + 2,4 + 2,4 = 7,5",
+      "Monitor B gewinnt: 7,5 − 7,1 = 0,4"
+    ],
+    "erklaerungKurz": "Je Monitor Punkte · Gewichtung summieren: A = 7,1, B = 7,5. Monitor B gewinnt mit 0,4 Punkten.",
+    "erklaerungLang": "Nutzwertanalyse: je Kriterium Punkte · Gewichtung, die Summe ist der Gesamtnutzwert; der höhere Wert gewinnt.\n• Monitor A: 7 · 0,30 + 8 · 0,40 + 6 · 0,30 = 2,1 + 3,2 + 1,8 = 7,1\n• Monitor B: 9 · 0,30 + 6 · 0,40 + 8 · 0,30 = 2,7 + 2,4 + 2,4 = 7,5\n• Monitor B gewinnt: 7,5 − 7,1 = 0,4\nMerke: Die Gewichtungen ergeben zusammen 100 % (30 + 40 + 30); das Ergebnis ist nur so gut wie Gewichtung und Bewertung.",
+    "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
     "wissenspunkt": {
       "id": "M02-nutzwert-rechnen",
       "naehe": "kern"
@@ -372,6 +370,79 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Nutzwertanalyse",
     "musterloesung": "Nutzwertanalyse ist ein strukturiertes Entscheidungshilfeverfahren zur Bewertung mehrerer Alternativen (z. B. Angebote, Lösungen) anhand definierter Kriterien. Dabei werden Bewertungspunkte mit Gewichtungsfaktoren multipliziert, um die relative Wichtigkeit jedes Kriteriums abzubilden. Die Alternative mit der höchsten Gesamtpunktzahl wird als beste Lösung ausgewählt. Das Verfahren ermöglicht objektive, nachvollziehbare und transparente Entscheidungen, besonders wichtig bei komplexen Kaufentscheidungen in IT-Projekten.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Verfahren zur Entscheidungshilfe: Alternativen werden bewertet",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Alternativen",
+              "Entscheidungshilfe",
+              "Entscheidung",
+              "Bewertung",
+              "Vergleich"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "anhand definierter Kriterien",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Kriterien",
+              "Kriterium"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Kriterien werden gewichtet",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Gewichtung",
+              "gewichtet",
+              "Gewichtungsfaktor",
+              "Gewichtungsfaktoren",
+              "Wichtigkeit"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Punkte mal Gewicht, aufsummiert zum Gesamtwert",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Summe",
+              "Gesamtpunktzahl",
+              "Gesamtnutzwert",
+              "addiert",
+              "multipliziert",
+              "Teilnutzwert"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Alternative mit höchstem Wert wird gewählt",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "höchste",
+              "höchsten",
+              "beste",
+              "Rangfolge",
+              "gewählt",
+              "Sieger"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Nutzwertanalyse ist ein Bewertungsverfahren, bei dem mehrere Alternativen systematisch nach gewichteten Kriterien beurteilt werden. Die beste Alternative hat die höchste Gesamtpunktzahl.",
     "erklaerungLang": "Die Nutzwertanalyse (Scoring-Modell) unterstützt Entscheidungen.\n• Sie zerlegt eine komplexe Entscheidung in messbare Kriterien.\n• Sie gewichtet die Kriterien nach Wichtigkeit.\n• Sie bewertet jede Alternative je Kriterium; der Nutzwert ist die Summe der gewichteten Punkte.\n• Wertvoll bei IT-Beschaffung (Preis, Qualität, Support, Integration zusammen).\nMerke: Schafft Transparenz und dokumentiert die Entscheidung nachvollziehbar.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
@@ -424,6 +495,70 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Käufermarkt",
     "musterloesung": "Käufermarkt entsteht, wenn das Angebot größer ist als die Nachfrage (Angebot > Nachfrage). In dieser Marktsituation hat der Käufer die Verhandlungsstärke und kann Preise nach unten drücken, bessere Konditionen verlangen und zwischen vielen Angeboten wählen. Der Anbieter ist unter Druck, seine Preise zu senken und Leistungen zu verbessern, um wettbewerbsfähig zu bleiben. Ein Käufermarkt führt zu sinkenden Preisen und besseren Bedingungen für Käufer, tritt aber auch in Rezessionen oder nach Überproduktion auf.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Angebot größer als Nachfrage",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Angebot größer",
+              "Angebot übersteigt",
+              "Überangebot",
+              "Angebot > Nachfrage",
+              "Angebot>Nachfrage",
+              "Angebot höher",
+              "mehr Angebot"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Käufer hat die stärkere Verhandlungsposition",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Verhandlungsstärke",
+              "Verhandlungsposition",
+              "Verhandlungsmacht",
+              "Macht",
+              "verhandeln",
+              "Käufer bestimmt"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Preise sinken",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "sinken",
+              "Preisdruck",
+              "günstiger",
+              "Preise fallen",
+              "niedrigere Preise",
+              "Preissenkung"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Anbieter unter Wettbewerbsdruck, bessere Konditionen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Wettbewerb",
+              "Konditionen",
+              "Rabatte",
+              "Konkurrenz",
+              "Wettbewerbsdruck"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Käufermarkt herrscht vor, wenn Angebot > Nachfrage. Der Käufer hat Verhandlungsmacht und kann Preise senken.",
     "erklaerungLang": "Im Käufermarkt übersteigt das Angebot die Nachfrage deutlich.\n• Viele Anbieter konkurrieren um wenige Käufer.\n• Der Käufer kann verhandeln, Rabatte verlangen, Lieferbedingungen diktieren und zwischen Alternativen wählen – die Preise sinken.\n• Beispiel: nach der Dotcom-Blase 2000–2002 fielen die Preise für Server und PCs stark.\nMerke: Gegenteil ist der Verkäufermarkt (Nachfrage > Angebot), wo der Anbieter die Macht hat.",
     "verweis": "Modul 02, Abschnitt 2.1 Marktsituationen bewerten können",
@@ -550,6 +685,93 @@
     "schwierigkeit": 3,
     "frage": "Die Mühlensiep Backwaren GmbH erhält folgende Zahlungsbedingung im Angebot: „Zahlbar innerhalb von 40 Tagen netto; bei Zahlung innerhalb von 10 Tagen 2 % Skonto.“ Erklären Sie, warum Skonto ein wirtschaftlicher Anreiz für schnelle Zahlung ist, und berechnen Sie den effektiven Jahreszins, der im Skontoverzicht steckt (Zahlung nach 40 statt 10 Tagen; Rechnung mit 360 Tagen/Jahr).",
     "musterloesung": "Skonto ist ein Preisnachlass für schnelle Zahlung: Bei einem Rechnungsbetrag von beispielsweise 10.000 EUR zahlt die Mühlensiep Backwaren GmbH innerhalb von 10 Tagen nur 9.800 EUR.\n\nEffektiver Jahreszins des Skontoverzichts:\n- Zusätzliche Zahlungsfrist bei Verzicht: 40 − 10 = 30 Tage\n- Skontosatz bezogen auf den Zahlbetrag: 2 % ÷ 98 % ≈ 2,04 %\n- Hochrechnung aufs Jahr: 2,04 % × (360 ÷ 30) = 2,04 % × 12 ≈ 24,5 % p. a.\n\nFazit: Auf Skonto zu verzichten entspricht einem „Kredit“ zu ca. 24,5 % Jahreszins. Ein Bankkredit (z. B. 6–10 % p. a.) wäre deutlich günstiger — Skonto sollte also möglichst immer genutzt werden.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Skonto ist ein Preisnachlass für schnelle Zahlung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Preisnachlass",
+              "Nachlass",
+              "Rabatt",
+              "Abzug"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Anreiz: Verzicht ist teuer, Liquidität früher",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Anreiz",
+              "Liquidität",
+              "teuer",
+              "Kredit",
+              "früher",
+              "schnell"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Zeitgewinn bei Verzicht: 30 Tage",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "30 Tage",
+              "30 Tagen",
+              "40 - 10",
+              "40-10",
+              "40 − 10"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Zinssatz auf den Zahlbetrag: 2 % von 98 % = 2,04 %",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "2,04",
+              "2.04",
+              "2/98",
+              "2 / 98"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Hochrechnung auf das Jahr: mal 12 (360 durch 30)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "12",
+              "360/30",
+              "360 / 30",
+              "360 : 30",
+              "360 ÷ 30"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Ergebnis: rund 24,5 % Jahreszins",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "24,5",
+              "24.5",
+              "24,49",
+              "24,50",
+              "24,4"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Skonto ist ein Anreiz für schnelle Zahlung. Der implizierte Effektivzinssatz ist oft sehr hoch (hier rund 24,5 % p. a.), weshalb schnelle Zahlung finanziell sinnvoll ist.",
     "erklaerungLang": "Skonto verschafft dem Lieferanten schneller Geld und gibt dem Käufer einen Anreiz, zügig zu zahlen.\n• Auf 2 % Skonto zu verzichten (bei 30 Tagen Verzögerung) entspricht rund 24,5 % Jahreszins.\n• Das liegt deutlich über üblichen Kreditkonditionen.\n• Also Skonto nutzen, wenn Kapital verfügbar ist oder ein Kredit billiger ist.\nMerke: Skonto ziehen lohnt fast immer – es gehört zur Liquiditätsplanung.",
     "verweis": "Modul 02, Abschnitt 2.1 – Zahlungsbedingungen lesen und Skonto bewerten",
@@ -1194,40 +1416,71 @@
     "modul": "M02",
     "thema": "Bezugskalkulation & Skonto",
     "gebiet": "A2",
-    "typ": "freitext",
+    "typ": "rechenweg",
     "schwierigkeit": 4,
-    "rechner": true,
-    "frage": "Die Greifenhagen Immobilien GmbH kauft 10 Docking-Stationen für Büroarbeitsplätze. Listenpreis pro Stück: 180 EUR, Mengenrabatt 15%, Skonto 3%, Lieferkosten insgesamt 45 EUR. Berechne den Bezugspreis (Gesamtkosten für alle 10 Stationen) und zeige jeden Rechenschritt.",
-    "musterloesung": "Bezugskalkulation Greifenhagen Immobilien GmbH — 10 Docking-Stationen:\n\nSchritt 1 — Gesamtlistenpreis:\n10 Stück × 180 EUR = 1.800 EUR\n\nSchritt 2 — Mengenrabatt 15% abziehen:\n1.800 EUR − (1.800 EUR × 0,15) = 1.800 EUR − 270 EUR = 1.530 EUR\n\nSchritt 3 — Skonto 3% abziehen:\n1.530 EUR − (1.530 EUR × 0,03) = 1.530 EUR − 45,90 EUR = 1.484,10 EUR\n\nSchritt 4 — Lieferkosten addieren:\n1.484,10 EUR + 45 EUR = 1.529,10 EUR\n\n**Gesamtbezugspreis: 1.529,10 EUR**\n\nKaufmännische Regel: Der Rabatt (15 %) wird VOR dem Skonto (3 %) berechnet — beide werden nacheinander (kaskadierend) abgezogen, die Bezugskosten kommen zum Schluss dazu. Der Gesamtnachlass ist deshalb nicht einfach 15 % + 3 % = 18 %, sondern 18 % − (15 % × 3 %) ≈ 17,55 %.",
-    "erklaerungKurz": "Bezugspreis = Gesamtlistenpreis × (1 − Rabatt) × (1 − Skonto) + Lieferkosten. Rabatt und Skonto werden kaskadierend (nacheinander) berechnet.",
-    "erklaerungLang": "Die Bezugskalkulation folgt einer strikten kaufmännischen Reihenfolge.\n• Schritt 1: Listenpreis minus Rabatt (Mengenermäßigung für große Bestellungen).\n• Schritt 2: Skonto auf den rabattierten Preis (Anreiz für schnelle Zahlung).\n• Schritt 3: Bezugskosten addieren.\n• Rabatt und Skonto werden kaskadenförmig abgezogen – nicht addiert.\nMerke: Eine der wichtigsten Rechenaufgaben für Einkauf und IT-Beschaffung.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: Listenpreis bis Bezugspreis",
-    "schluesselbegriffe": {
-      "pflicht": [
-        [
-          "1.529,10",
-          "1529,10"
-        ],
-        [
-          "1.800",
-          "1800"
-        ],
-        [
-          "1.530",
-          "1530"
-        ]
-      ],
-      "kuer": [
-        "Mengenrabatt",
-        "Skonto",
-        "Lieferkosten",
-        "Bezugspreis"
-      ]
+    "frage": "Die Greifenhagen Immobilien GmbH kauft 10 Docking-Stationen. Listenpreis pro Stück: 180 €, Mengenrabatt 15 %, Skonto 3 %, Lieferkosten insgesamt 45 €. Berechne den Bezugspreis für alle 10 Stationen.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "liste",
+        "name": "Gesamtlistenpreis in €",
+        "wert": 1800,
+        "punkte": 1
+      },
+      {
+        "id": "ziel",
+        "name": "Zieleinkaufspreis (nach Rabatt) in €",
+        "wert": 1530,
+        "punkte": 1,
+        "folge": "liste*0.85"
+      },
+      {
+        "id": "bar",
+        "name": "Bareinkaufspreis (nach Skonto) in €",
+        "wert": 1484.1,
+        "punkte": 1,
+        "folge": "ziel*0.97"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Bezugspreis",
+      "wert": 1529.1,
+      "punkte": 1,
+      "folge": "bar+45"
     },
+    "musterweg": [
+      "10 · 180 € = 1.800 €",
+      "1.800 € · 0,85 = 1.530 € (Rabatt 15 %: 270 €)",
+      "1.530 € · 0,97 = 1.484,10 € (Skonto 3 %: 45,90 €)",
+      "1.484,10 € + 45 € = 1.529,10 €"
+    ],
+    "erklaerungKurz": "Rabatt und Skonto werden nacheinander abgezogen, die Lieferkosten kommen zum Schluss dazu: 1.529,10 €.",
+    "erklaerungLang": "Bezugskalkulation: Listenpreis − Rabatt = Zieleinkaufspreis, − Skonto = Bareinkaufspreis, + Bezugskosten = Bezugspreis.\n• 10 · 180 € = 1.800 €\n• 1.800 € · 0,85 = 1.530 € (Rabatt 15 %: 270 €)\n• 1.530 € · 0,97 = 1.484,10 € (Skonto 3 %: 45,90 €)\n• 1.484,10 € + 45 € = 1.529,10 €\nMerke: Rabatt und Skonto werden kaskadiert abgezogen (nicht 15 % + 3 % addiert); Bezugskosten zählen erst am Ende.",
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
       "naehe": "kern"
-    }
+    },
+    "wege": [
+      {
+        "liste": {
+          "wert": 180
+        },
+        "ziel": {
+          "wert": 153,
+          "folge": "liste*0.85"
+        },
+        "bar": {
+          "wert": 148.41,
+          "folge": "ziel*0.97"
+        },
+        "e": {
+          "wert": 1529.1,
+          "folge": "bar*10+45"
+        }
+      }
+    ]
   },
   {
     "id": "M02-103",
@@ -1556,6 +1809,71 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Multi-Channel-Vertrieb (Mehrkanal-Vertrieb)",
     "musterloesung": "Multi-Channel-Vertrieb bedeutet, dass ein Hersteller seine Produkte über mehrere unterschiedliche Kanäle (Vertriebswege) gleichzeitig anbietet — nicht nur direkt oder nur indirekt.\n\nBeispiele von Kanälen:\n1. Direkter Vertrieb: Hersteller-Website, Verkaufsteam, Showroom\n2. Indirekter Vertrieb: Distributoren, Fachhändler, Systemintegratoren\n3. Online-Marktplätze: Amazon, eBay, Spezialisierte B2B-Plattformen\n4. Einzelhandel: Filialen, Franchises\n\nVorteil:\n- Größtmögliche Marktabdeckung (online + offline, direkt + indirekt)\n- Kunden können ihren bevorzugten Kanal wählen\n- Höhere Verkaufsvolumina durch Kanalpluralität\n\nHerausforderung:\n- Kanal-Konflikte (Distributor verdient weniger, wenn Hersteller auch online verkauft)\n- Preis-Konsistenz (gleiche Preise in allen Kanälen?)\n- Marken-Kontrolle (Partner setzen eigene Preise)\n\nIT-Beispiel: Microsoft verkauft Office-Lizenzen direkt (microsoft.com), über Distributoren (Ingram Micro, TD SYNNEX) und über Cloud-Marktplätze (Azure Marketplace).",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Produkte über mehrere Vertriebskanäle gleichzeitig",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "mehrere Kanäle",
+              "mehrere Vertriebswege",
+              "verschiedene Kanäle",
+              "unterschiedliche Kanäle",
+              "mehrere Vertriebskanäle",
+              "parallel"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Kanäle: direkt und indirekt (z. B. Website, Distributor, Marktplatz)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "direkt",
+              "indirekt",
+              "Distributor",
+              "Fachhändler",
+              "Marktplatz",
+              "Online-Marktplätze",
+              "Onlineshop"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Vorteil: größere Marktabdeckung bzw. Kundenwahl",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Marktabdeckung",
+              "Reichweite",
+              "Kunden wählen",
+              "Absatz",
+              "Verkaufsvolumen",
+              "Kundenwahl"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Herausforderung: Kanalkonflikte bzw. Preiskonsistenz",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Kanalkonflikt",
+              "Kanalkonflikte",
+              "Konflikt",
+              "Preiskonsistenz",
+              "Preis-Konsistenz",
+              "Kannibalismus"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Multi-Channel-Vertrieb kombiniert mehrere Vertriebswege (direkt, indirekt, online, offline) zur maximalen Marktabdeckung.",
     "erklaerungLang": "Multi-Channel ist für Großhersteller strategisch, um Marktanteile zu maximieren.\n• Ein Single-Channel-Ansatz (nur direkt oder nur Distributoren) ist zu begrenzt.\n• Moderne IT-Hersteller kombinieren bewusst: direkt über die Website (hohe Marge), über Distributoren im Fachhandel (breite Abdeckung) und über Marktplätze (Online-Nutzer).\n• Die Balance ist schwierig: zu viele Kanäle führen zu Konflikten und Kannibalismus (Kanäle konkurrieren untereinander).\nMerke: Reichweite gegen Kanalkonflikte abwägen.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
@@ -1602,6 +1920,58 @@
     "schwierigkeit": 3,
     "frage": "Du führst ein Verkaufsgespräch für einen neuen Bürodrucker bei Kerkhoff Rechtsanwälte PartG mbB. Der Einkaufsleiter sagt: „Wir brauchen einen neuen Drucker.“ Formuliere 3 offene Fragen, um den Bedarf zu konkretisieren (wer nutzt ihn, Volumen, Anforderungen).",
     "musterloesung": "Drei offene Fragen zur Bedarfsermittlung Drucker:\n\n1. „Wie viele Mitarbeiter nutzen täglich den Drucker, und welche Abteilungen sind beteiligt?“\n   → Ziel: Nutzerzahl und organisatorische Struktur verstehen\n\n2. „Welche Art von Dokumenten drucken Sie hauptsächlich (z. B. technische Zeichnungen, Geschäftsberichte, Verträge), und in welcher Häufigkeit?“\n   → Ziel: Datenvolumen, Qualitätsanforderungen, Farbe vs. Schwarzweiß\n\n3. „Welche Anforderungen sind Ihnen besonders wichtig (z. B. Schnelligkeit, Netzwerk-Integration, Kopierfunktion, automatischer beidseitiger Druck, Sicherheit, Kostenersparnis)?“\n   → Ziel: Priorisierung von Funktionen und Kriterien\n\nBonus-Frage (optional):\n4. „Wie lange nutzen Sie typischerweise einen Drucker, und sind Wartung/Service über den Hersteller oder einen lokalen Partner wichtig?“\n   → Ziel: Lebenszyklus, Support-Anforderungen\n\nFazit: Offene Fragen ermöglichen kreative, detaillierte Antworten und zeigen, dass der Berater ernsthaft zuhört.",
+    "punkteliste": {
+      "nennungen": 3,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Frage nach Nutzern bzw. Nutzerzahl",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Mitarbeiter",
+              "Nutzer",
+              "wer nutzt",
+              "Personen",
+              "Abteilung",
+              "Abteilungen"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Frage nach Druckvolumen und Häufigkeit",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Volumen",
+              "Seiten",
+              "Dokumente",
+              "Häufigkeit",
+              "wie oft",
+              "wie viel"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Frage nach Anforderungen an den Drucker",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Anforderungen",
+              "Funktionen",
+              "wichtig",
+              "Netzwerk",
+              "Duplex",
+              "beidseitig",
+              "Farbe",
+              "Sicherheit"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Offene Fragen zur Bedarfsermittlung ermöglichen freie Antworten und helfen, echte Kundenprobleme zu verstehen — nicht nur oberflächliche Anforderungen.",
     "erklaerungLang": "Ein häufiger Fehler ist, zu früh auf geschlossene Fragen zu wechseln („Farbe oder Schwarzweiß?“).\n• Besser offen fragen: „Was drucken Sie täglich, und in welchem Volumen?“\n• Der Kunde erzählt dann von echten Problemen (Engpässe bei Hochlast, teuer wartbarer Altdrucker).\n• So kann der Berater eine maßgeschneiderte Lösung anbieten statt einer Standardantwort.\nMerke: Offene Fragen zuerst – sie decken den echten Bedarf auf.",
     "verweis": "Modul 02, Abschnitt 2.2 Zielgruppengerechte Bedarfsanalyse durchführen können",
@@ -1906,6 +2276,82 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Direktvertrieb",
     "musterloesung": "Direktvertrieb ist ein Vertriebskanal, bei dem der Hersteller oder Produzent seine Produkte oder Dienstleistungen DIREKT an den Endkunden verkauft, ohne Zwischenhändler (Distributoren, Einzelhandelsketten, Systemintegratoren). Der Kontakt zwischen Hersteller und Kunde ist unmittelbar. Beispiele für Direktvertrieb: (1) Hersteller-eigene Website mit E-Commerce (z. B. Dell.com, Microsoft Store), (2) Unternehmenseigene Vertriebsteams im Außendienst, die Geschäftskunden vor Ort besuchen, (3) Showrooms und Flagship Stores von Herstellern. Vorteile des Direktvertriebs: (a) Höhere Gewinnmarge — keine Intermediär-Provisionen; (b) Direkter Kundenkontakt — unmittelbares Feedback und Anforderungsverständnis; (c) Vollständige Kontrolle über Produktpräsentation und Kundenerlebnis; (d) Schnellere Marktreaktion auf Nachfrageänderungen. Nachteile: (a) Höhere Vertriebskosten — Aufbau von Verkaufsteams und IT-Infrastruktur; (b) Begrenzte geografische Abdeckung — nicht alle Regionen erreichbar; (c) Schwierigkeit bei Massenprodukten mit großer Vertriebsbreite. Im IT-Kontext: Microsoft verkauft Office-Lizenzen teilweise direkt über microsoft.com, hat aber auch Distributoren und Systemintegratoren, um Marktabdeckung zu sichern.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Hersteller verkauft direkt an den Endkunden",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Endkunde",
+              "Endkunden",
+              "direkt an",
+              "Hersteller verkauft",
+              "Verbraucher"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "ohne Zwischenhändler",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "ohne Zwischenhändler",
+              "Zwischenhändler",
+              "ohne Händler",
+              "kein Händler",
+              "Distributor",
+              "Vermittler"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Beispiele: Website, Außendienst, Showroom",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Website",
+              "Onlineshop",
+              "Webshop",
+              "Außendienst",
+              "Vertriebsteam",
+              "Showroom"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Vorteil: Marge, Kundenkontakt, Kontrolle",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Marge",
+              "Gewinnmarge",
+              "Kundenkontakt",
+              "Kontrolle",
+              "Feedback"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Nachteil: hohe Vertriebskosten bzw. begrenzte Reichweite",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Vertriebskosten",
+              "Kosten",
+              "Abdeckung",
+              "Reichweite",
+              "aufwendig"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Direktvertrieb: Hersteller verkauft ohne Intermediär direkt an Endkunde. Höhere Marge, direkter Kontakt, aber höhere Kosten und begrenzte Abdeckung.",
     "erklaerungLang": "Direktvertrieb ist strategisch wichtig, allein aber oft nicht optimal – große Unternehmen nutzen Multi-Channel (direkt und indirekt gemischt).\n• Reiner Direktvertrieb passt zu kleinen/mittleren Herstellern mit hochwertigen, komplexen IT-Lösungen und zu Online-nativen Unternehmen (Direct-to-Consumer).\n• Nur indirekter Vertrieb passt zu Massenproduzenten (z. B. Schokolade, Spielzeug) mit Millionen Transaktionen – direkt wäre das zu teuer.\nMerke: Die Vertriebsform richtet sich nach Produktwert und Transaktionsmenge.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
@@ -2048,6 +2494,104 @@
     "schwierigkeit": 3,
     "frage": "Begründen Sie, warum in der Anfragephase eine sorgfältige Bedarfserhebung für die spätere Wertschöpfung entscheidend ist, und nennen Sie drei mögliche Fragekategorien.",
     "musterloesung": "Die Bedarfserhebung legt fest, welche Leistung überhaupt angeboten und später erbracht wird; jeder Fehler an dieser Stelle wirkt sich auf alle folgenden Schritte aus. Wird der Bedarf zu knapp erfasst, muss im Projekt nachgebessert werden: Es entstehen zusätzliche Arbeitsstunden und zugekaufte Vorleistungen, die im Angebotspreis nicht enthalten sind, sodass die Wertschöpfung als Differenz zwischen Leistungswert und Vorleistungen sinkt. Wird der Bedarf zu großzügig erfasst, wird das Angebot teurer als nötig und der Auftrag geht an den Wettbewerb. Eine sorgfältige Erhebung sichert damit sowohl die Kalkulationsgrundlage als auch die Kundenzufriedenheit und vermeidet Nachträge, Gewährleistungsfälle und Doppelarbeit. Drei mögliche Fragekategorien sind erstens funktionale Anforderungen, also welche Aufgaben die Lösung fachlich erfüllen soll, zweitens technische Rahmenbedingungen wie vorhandene Systeme, Schnittstellen, Datenmengen und Zahl der Nutzer, und drittens organisatorische Anforderungen wie Termine, Budget, Ansprechpartner, Schulungsbedarf sowie rechtliche Vorgaben zu Datenschutz und Verfügbarkeit.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Bedarfserhebung ist Grundlage: Fehler wirken auf alle Folgeschritte",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Grundlage",
+              "Folge",
+              "Folgeschritte",
+              "wirkt sich aus",
+              "Kalkulation",
+              "Angebot"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "zu knapp erfasst: Nacharbeit, Nachträge, Mehrkosten",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Nacharbeit",
+              "Nachträge",
+              "nachbessern",
+              "Mehrkosten",
+              "Zusatzkosten",
+              "Nachforderung",
+              "Nachforderungen"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Wertschöpfung bzw. Kundenzufriedenheit leidet",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Wertschöpfung",
+              "Vorleistungen",
+              "Kundenzufriedenheit",
+              "Wettbewerb",
+              "Marge"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Fragekategorie: funktionale Anforderungen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "funktional",
+              "funktionale",
+              "Funktion",
+              "Funktionen",
+              "Aufgaben",
+              "Zweck"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Fragekategorie: technische Rahmenbedingungen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "technisch",
+              "technische",
+              "Schnittstellen",
+              "vorhandene Systeme",
+              "Datenmengen",
+              "Nutzerzahl",
+              "IT-Umgebung"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Fragekategorie: organisatorische oder rechtliche Vorgaben",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "organisatorisch",
+              "organisatorische",
+              "Termin",
+              "Termine",
+              "Budget",
+              "Ansprechpartner",
+              "Schulung",
+              "rechtlich",
+              "Datenschutz"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Die Bedarfserhebung bestimmt Leistungsumfang und Kalkulation. Zu knapp erhoben entstehen unbezahlte Nacharbeiten und Vorleistungen, zu großzügig wird das Angebot unbezahlbar. Fragekategorien: funktional, technisch, organisatorisch.",
     "erklaerungLang": "Die Anfragephase kostet wenig Zeit und entscheidet über die Marge des gesamten Auftrags.\n• Wertschöpfung ist die Differenz zwischen dem Wert der erbrachten Leistung und den eingesetzten Vorleistungen. Nacharbeit erhöht die Vorleistungen, ohne den vereinbarten Preis zu erhöhen.\n• Ein zu knapp erhobener Bedarf führt zu Nachträgen, die der Kunde oft nicht akzeptiert – die Kosten bleiben beim Dienstleister.\n• Ein zu großzügig erhobener Bedarf verteuert das Angebot; der Auftrag geht verloren, obwohl er machbar gewesen wäre.\n• Fragekategorien: funktional (was soll die Lösung fachlich können), technisch (Systeme, Schnittstellen, Datenmengen, Nutzerzahl), organisatorisch (Termine, Budget, Ansprechpartner, Schulung, Datenschutz).\nMerke: Was in der Anfrage nicht gefragt wurde, steht später als unbezahlte Zusatzleistung im Projektplan.",
     "verweis": "Modul 02, Abschnitt 2.2 – Zielgruppengerechte Bedarfsanalyse durchführen können",
@@ -2565,6 +3109,85 @@
     "schwierigkeit": 3,
     "frage": "Erkläre die Unterschiede zwischen Teilnutzwert und Gesamtnutzwert in einer Nutzwertanalyse. Warum ist die Gewichtung der Kriterien so wichtig?",
     "musterloesung": "Begriffe:\n\n1. Teilnutzwert:\n- Ist die gewichtete Bewertung EINES Kriteriums für EINE Alternative\n- Berechnung: Bewertungspunkte x Gewichtung (Dezimal)\n- Beispiel: Server A, Kriterium „Preis“: 8 Punkte x 0,30 (30% Gewichtung) = 2,4 Teilnutzwert\n\n2. Gesamtnutzwert (auch Gesamtpunktzahl genannt):\n- Ist die Summe ALLER Teilnutzwerte einer Alternative\n- Berechnung: Teilnutzwert_Preis + Teilnutzwert_Leistung + Teilnutzwert_Support + ... = Gesamtnutzwert\n- Beispiel: Server A = 2,4 + 2,1 + 1,2 = 5,7 Gesamtnutzwert\n\nWichtigkeit der Gewichtung:\n\nDie Gewichtung bestimmt die Bedeutung jedes Kriteriums und damit das Endergebnis.\n\nBeispiel mit zwei Szenarien für denselben Server:\n- Szenario 1 (Preisfokus): Preis 50%, Leistung 30%, Support 20%\n  Server A könnte gewinnen, weil er günstiger ist\n- Szenario 2 (Leistungsfokus): Preis 20%, Leistung 50%, Support 30%\n  Server B könnte gewinnen, weil er leistungsstärker ist\n\nSchlussfolgerung:\nDie Gewichtung ist STRATEGISCH - sie widerspiegelt die Geschäftspriorität des Unternehmens. Ein Unternehmen mit knappem Budget gewichtet Preis höher. Ein Unternehmen mit hohem Verfügbarkeits-Anspruch gewichtet Leistung und Support höher.\n\nDeshalb muss die Gewichtung TRANSPARENT und BEGRÜNDET sein - sie muss von der Geschäftsführung oder dem Einkauf gemeinsam festgelegt werden, nicht vom Einzelnen allein.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Teilnutzwert: Punkte mal Gewichtung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Punkte mal Gewichtung",
+              "Punkte x Gewichtung",
+              "Punkte × Gewichtung",
+              "Punkte * Gewichtung",
+              "Bewertung mal Gewichtung",
+              "multipliziert",
+              "Teilnutzwert"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Teilnutzwert gilt für ein Kriterium einer Alternative",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "ein Kriterium",
+              "einzelnes Kriterium",
+              "je Kriterium",
+              "pro Kriterium",
+              "einzelne Kriterium"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Gesamtnutzwert: Summe aller Teilnutzwerte",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Summe",
+              "Gesamtnutzwert",
+              "addiert",
+              "Gesamtpunktzahl",
+              "aufsummiert"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Gewichtung bestimmt die Bedeutung der Kriterien bzw. das Ergebnis",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Bedeutung",
+              "Wichtigkeit",
+              "Endergebnis",
+              "Ergebnis",
+              "Priorität",
+              "Prioritäten"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "andere Gewichtung führt zu anderem Sieger (Geschäftspriorität)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Geschäftspriorität",
+              "anderer",
+              "anderen Sieger",
+              "Szenario",
+              "Strategie",
+              "Unternehmensziele",
+              "Unternehmensprioritäten"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Teilnutzwert = Punkte x Gewichtung (für ein Kriterium). Gesamtnutzwert = Summe aller Teilnutzwerte. Gewichtung bestimmt, welche Kriterien wichtiger sind.",
     "erklaerungLang": "In der Nutzwertanalyse zeigt die Gewichtung die relativen Prioritäten.\n• Eine unausgesprochene oder falsche Gewichtung führt zu Fehlentscheidungen.\n• Best Practice: die Gewichtung VOR der Bewertung der Alternativen vereinbaren, um spätere Konflikte zu vermeiden.\nMerke: Die Nutzwertanalyse ist nur so gut wie ihre Eingaben (Gewichtung und Punkte).",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
@@ -2889,6 +3512,82 @@
     "schwierigkeit": 2,
     "frage": "Erkläre den Unterschied zwischen einem IT-Distributor und einem IT-Systemintegrator. Welche Rolle spielt jeder im Vertriebsprozess?",
     "musterloesung": "IT-Distributor:\n\nDefinition: Großhändler für Hardware und Software, Bindeglied zwischen Hersteller und Fachhandel.\n\nRollen und Funktionen:\n- Lagerhaltung und Bestandsverwaltung von Herstellerprodukten\n- Mengenrabatte für Reseller und Systemhäuser verhandeln\n- Logistik und Versand koordinieren\n- Finanzierungsoptionen anbieten (z. B. Konsignationslager)\n- Technischer Support für Reseller (nicht für Endkunden)\n- Preisgestaltung gegenüber Resellern\n\nBeispiele: Ingram Micro, TD SYNNEX, Arrow Electronics\n\nFokus: Transaktionen, Volumen, Effizienz\n\n---\n\nIT-Systemintegrator (Systemhaus):\n\nDefinition: Beratungs- und Integrationsfirma, die maßgeschneiderte IT-Lösungen für Kunden entwickelt.\n\nRollen und Funktionen:\n- Bedarfsanalyse und Konsultation mit Endkunden\n- Auswahl und Konfiguration von Produkten und Services\n- Implementierung und Installation vor Ort\n- Integration mehrerer Komponenten (Hardware, Software, Services)\n- Schulung und Wissenstransfer\n- Laufender Support und Wartung\n- Oft Lizenzpartner bei Herstellern (z. B. Microsoft Solutions Partner, Cisco Partner)\n\nBeispiele: Lokale IT-Firmen (z. B. XY-Systemhaus München), große Integratoren (z. B. T-Systems, Capgemini)\n\nFokus: Kundenbeziehung, Lösungsorientierung, Service\n\n---\n\nUnterschiede in der Vertriebskette:\n\nHersteller (z. B. Microsoft, HPE)\n      ↓\n   Distributor (z. B. TD SYNNEX)\n      ↓\n   Systemintegrator (z. B. lokales Systemhaus)\n      ↓\n   Endkunde (z. B. ein mittelständischer Handwerksbetrieb)\n\nAlternativ: Hersteller → Systemintegrator → Endkunde (direktere Beziehung bei größeren Projekten)\n\nÖkonomische Unterschiede:\n- Distributor: kleine Gewinnmarge, aber hohes Volumen\n- Systemintegrator: höhere Gewinnmarge wegen Beratung und Service, aber weniger Transaktionen\n\nFazit:\nVertriebsprozess erfordert beide: Distributor organisiert Logistik und Massenverteilung, Systemintegrator organisiert Kundenbeziehung und Lösungsanpassung.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Distributor: Großhändler zwischen Hersteller und Fachhandel",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Großhändler",
+              "Großhandel",
+              "Zwischenstufe",
+              "Bindeglied",
+              "Hersteller und Fachhandel"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Distributor: Lagerhaltung, Logistik, Mengenrabatte",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Lagerhaltung",
+              "Logistik",
+              "Lager",
+              "Mengenrabatt",
+              "Mengenrabatte",
+              "Versand"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Systemintegrator: Beratung und Bedarfsanalyse beim Kunden",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Beratung",
+              "Bedarfsanalyse",
+              "Lösung",
+              "Lösungen",
+              "Konzept"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Systemintegrator: Implementierung, Integration, Support",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Implementierung",
+              "Installation",
+              "Integration",
+              "Support",
+              "Wartung",
+              "Schulung"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Kundenkreis: Distributor beliefert Reseller, Integrator den Endkunden",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Reseller",
+              "Endkunde",
+              "Endkunden",
+              "Fachhändler",
+              "Wiederverkäufer"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Distributor = Großhändler (Logistik, Bestände). Systemintegrator = Berater und Lösungsintegrator (Kundennähe, Service).",
     "erklaerungLang": "Distributor und Systemintegrator sind komplementär, nicht konkurrierend.\n• Ein Distributor ohne Systemintegratoren verkauft nur Standard-Hardware – keine maßgeschneiderten Lösungen.\n• Ein Systemintegrator ohne Distributoren müsste direkt bei Herstellern beschaffen – ineffizient und teuer.\n• In modernen Märkten nutzen Systemintegratoren Distributoren, um die Kosten niedrig zu halten, und konzentrieren sich auf Beratung und Integration.\nMerke: Distributoren verdienen am Transaktionsvolumen, Systemintegratoren an Lösungskomplexität und Service.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
@@ -4627,6 +5326,61 @@
     }
   },
   {
+    "id": "M02-997",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05"
+    },
+    "modul": "M02",
+    "thema": "Nutzwertanalyse",
+    "gebiet": "A1",
+    "typ": "rechenweg",
+    "schwierigkeit": 2,
+    "frage": "Ein Angebot erhält in der Nutzwertanalyse beim Preis (Gewichtung 40 %) 7 Punkte, bei der Leistung (Gewichtung 35 %) 9 Punkte und beim Service (Gewichtung 25 %) 6 Punkte. Berechne die Teilnutzwerte und den Gesamtnutzwert.",
+    "zwischen": [
+      {
+        "id": "preis",
+        "name": "Teilnutzwert Preis",
+        "wert": 2.8,
+        "punkte": 1
+      },
+      {
+        "id": "leistung",
+        "name": "Teilnutzwert Leistung",
+        "wert": 3.15,
+        "punkte": 1
+      },
+      {
+        "id": "service",
+        "name": "Teilnutzwert Service",
+        "wert": 1.5,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Gesamtnutzwert",
+      "wert": 7.45,
+      "punkte": 1,
+      "folge": "preis+leistung+service"
+    },
+    "musterweg": [
+      "7 · 0,40 = 2,8",
+      "9 · 0,35 = 3,15",
+      "6 · 0,25 = 1,5",
+      "2,8 + 3,15 + 1,5 = 7,45"
+    ],
+    "erklaerungKurz": "Teilnutzwert = Punkte × Gewichtung: 2,8 + 3,15 + 1,5 = 7,45 Gesamtnutzwert.",
+    "erklaerungLang": "Nutzwertanalyse: Jedes Kriterium bekommt einen Teilnutzwert, die Summe ist der Gesamtnutzwert.\n• Teilnutzwert = Punkte · Gewichtung.\n• Preis: 7 · 0,40 = 2,8.\n• Leistung: 9 · 0,35 = 3,15.\n• Service: 6 · 0,25 = 1,5.\n• Gesamtnutzwert: 2,8 + 3,15 + 1,5 = 7,45.\nMerke: Die Gewichtungen ergeben zusammen 100 % (40 + 35 + 25); das Angebot mit dem höchsten Gesamtnutzwert schneidet am besten ab.",
+    "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
+    "wissenspunkt": {
+      "id": "M02-nutzwert-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
     "id": "M02-998",
     "pruefungsteil": "AP1",
     "modul": "M02",
@@ -4675,6 +5429,436 @@
       "ap2": 0,
       "grund": "ZPA 2024: T1-02.01 (quantitative Angebotsbewertung)"
     },
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-989",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01 (quantitative Angebotsbewertung)"
+    },
+    "modul": "M02",
+    "thema": "Bezugskalkulation & Skonto",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Brandes Logistik GmbH erhält ein Angebot für Switches: Listenpreis 3.500 €, 8 % Mengenrabatt, 3 % Skonto, 70 € Lieferkosten. Berechne den Bezugspreis.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "ziel",
+        "name": "Zieleinkaufspreis (nach Rabatt) in €",
+        "wert": 3220.0,
+        "punkte": 1
+      },
+      {
+        "id": "bar",
+        "name": "Bareinkaufspreis (nach Skonto) in €",
+        "wert": 3123.4,
+        "punkte": 1,
+        "folge": "ziel*0.97"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Bezugspreis",
+      "wert": 3193.4,
+      "punkte": 1,
+      "folge": "bar+70"
+    },
+    "musterweg": [
+      "3.500 € · 0,92 = 3.220 € (Rabatt 280 €)",
+      "3.220 € · 0,97 = 3.123,40 € (Skonto 96,60 €)",
+      "3.123,40 € + 70 € = 3.193,40 €"
+    ],
+    "erklaerungKurz": "Erst Rabatt, dann Skonto, zuletzt die Lieferkosten: 3.193,40 €.",
+    "erklaerungLang": "Bezugspreis = Listenpreis · (1 − Rabatt) · (1 − Skonto) + Lieferkosten.\n• 3.500 € · 0,92 = 3.220 € (Rabatt 280 €)\n• 3.220 € · 0,97 = 3.123,40 € (Skonto 96,60 €)\n• 3.123,40 € + 70 € = 3.193,40 €\nMerke: Rabatt und Skonto werden nacheinander abgezogen, nicht zu 11 % addiert.",
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-988",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
+    "modul": "M02",
+    "thema": "Bezugskalkulation & Skonto",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 4,
+    "frage": "Die Lindlar Bauträger GmbH braucht 30 Router und vergleicht zwei Angebote. Lieferant X: 120 € je Stück, 10 % Rabatt, 2 % Skonto, Fracht 90 €. Lieferant Y: 130 € je Stück, 15 % Rabatt, 3 % Skonto, Fracht 60 €. Die Skontofrist wird eingehalten. Berechne den Bezugspreis beider Angebote und den Unterschied in Euro (auf zwei Nachkommastellen gerundet).",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "barx",
+        "name": "Bareinkaufspreis X in €",
+        "wert": 3175.2,
+        "punkte": 1
+      },
+      {
+        "id": "bary",
+        "name": "Bareinkaufspreis Y in €",
+        "wert": 3215.55,
+        "punkte": 1
+      },
+      {
+        "id": "bezx",
+        "name": "Bezugspreis X in €",
+        "wert": 3265.2,
+        "punkte": 1,
+        "folge": "barx+90"
+      },
+      {
+        "id": "bezy",
+        "name": "Bezugspreis Y in €",
+        "wert": 3275.55,
+        "punkte": 1,
+        "folge": "bary+60"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Unterschied (Y − X)",
+      "wert": 10.35,
+      "punkte": 1,
+      "folge": "bezy-bezx"
+    },
+    "musterweg": [
+      "X: 30 · 120 € = 3.600 €; · 0,90 = 3.240 €; · 0,98 = 3.175,20 €",
+      "Y: 30 · 130 € = 3.900 €; · 0,85 = 3.315 €; · 0,97 = 3.215,55 €",
+      "Bezugspreis X: 3.175,20 € + 90 € = 3.265,20 €",
+      "Bezugspreis Y: 3.215,55 € + 60 € = 3.275,55 €",
+      "Unterschied: 3.275,55 € − 3.265,20 € = 10,35 € (X ist günstiger)"
+    ],
+    "erklaerungKurz": "X kostet 3.265,20 €, Y 3.275,55 € – X ist trotz kleinerem Rabatt um 10,35 € günstiger.",
+    "erklaerungLang": "Angebote werden über den Bezugspreis verglichen, nicht über Listenpreis oder Rabatt allein.\n• X: 30 · 120 € = 3.600 €; · 0,90 = 3.240 €; · 0,98 = 3.175,20 €\n• Y: 30 · 130 € = 3.900 €; · 0,85 = 3.315 €; · 0,97 = 3.215,55 €\n• Bezugspreis X: 3.175,20 € + 90 € = 3.265,20 €\n• Bezugspreis Y: 3.215,55 € + 60 € = 3.275,55 €\n• Unterschied: 3.275,55 € − 3.265,20 € = 10,35 € (X ist günstiger)\nMerke: Beide Angebote vollständig bis zum Bezugspreis rechnen (Rabatt, Skonto, Fracht), dann erst vergleichen.",
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-987",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
+    "modul": "M02",
+    "thema": "Bezugskalkulation & Skonto",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Ostermann Metallbau GmbH erhält ein Angebot: Listenpreis 8.000 €, Mengenrabatt 15 %, Skonto 2 % bei Zahlung innerhalb von 14 Tagen, Lieferkosten 200 €. Berechne den Bezugspreis (Skonto wird genutzt).",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "ziel",
+        "name": "Zieleinkaufspreis in €",
+        "wert": 6800.0,
+        "punkte": 1
+      },
+      {
+        "id": "bar",
+        "name": "Bareinkaufspreis in €",
+        "wert": 6664,
+        "punkte": 1,
+        "folge": "ziel*0.98"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Bezugspreis",
+      "wert": 6864,
+      "punkte": 1,
+      "folge": "bar+200"
+    },
+    "musterweg": [
+      "8.000 € · 0,85 = 6.800 €",
+      "6.800 € · 0,98 = 6.664 €",
+      "6.664 € + 200 € = 6.864 €"
+    ],
+    "erklaerungKurz": "8.000 · 0,85 · 0,98 + 200 = 6.864 €.",
+    "erklaerungLang": "Kaskadierende Berechnung: Rabatt und Skonto nacheinander, dann die Lieferkosten.\n• 8.000 € · 0,85 = 6.800 €\n• 6.800 € · 0,98 = 6.664 €\n• 6.664 € + 200 € = 6.864 €\nMerke: Das Skonto wird vom bereits rabattierten Preis berechnet, nicht vom Listenpreis.",
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-986",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01; T1-03.04"
+    },
+    "modul": "M02",
+    "thema": "Bezugskalkulation & Skonto",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 4,
+    "frage": "Ein Lieferant bietet: „40 Tage netto, 2 % Skonto bei Zahlung innerhalb von 10 Tagen.“ Berechne den Zinssatz des Skontoverzichts für den Zeitraum, den man länger zahlt (in Prozent, zwei Nachkommastellen), und den effektiven Jahreszins (360 Tage, in Prozent, zwei Nachkommastellen).",
+    "einheit": "%",
+    "zwischen": [
+      {
+        "id": "tage",
+        "name": "Kreditzeitraum in Tagen",
+        "wert": 30,
+        "punkte": 1
+      },
+      {
+        "id": "zins",
+        "name": "Zinssatz für den Zeitraum in %",
+        "wert": 2.04,
+        "punkte": 1,
+        "toleranz": 0.01
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Effektiver Jahreszins",
+      "wert": 24.49,
+      "punkte": 1,
+      "toleranz": 0.05,
+      "folge": "zins*360/tage"
+    },
+    "musterweg": [
+      "Kreditzeitraum: 40 − 10 = 30 Tage",
+      "Zinssatz für den Zeitraum: 2 / 98 · 100 = 2,04 %",
+      "Jahreszins: 2 / 98 · 360 / 30 · 100 = 24,49 %"
+    ],
+    "erklaerungKurz": "Skontoverzicht ist ein Kredit über 30 Tage mit 2,04 % Zins, hochgerechnet rund 24,49 % p. a.",
+    "erklaerungLang": "Wer das Skonto nicht nutzt, nimmt vom Lieferanten einen teuren Kredit auf.\n• Kreditzeitraum: 40 − 10 = 30 Tage\n• Zinssatz für den Zeitraum: 2 / 98 · 100 = 2,04 %\n• Jahreszins: 2,04 % · 360 / 30 = 24,49 %\nMerke: Der Zins wird auf den Zahlbetrag nach Skonto (98 %) bezogen und auf 360 Tage hochgerechnet.",
+    "verweis": "Modul 02, Abschnitt 2.1 – Zahlungsbedingungen lesen und Skonto bewerten",
+    "wissenspunkt": {
+      "id": "M02-skonto",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-985",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05"
+    },
+    "modul": "M02",
+    "thema": "Nutzwertanalyse",
+    "gebiet": "A1",
+    "typ": "rechenweg",
+    "schwierigkeit": 4,
+    "frage": "Die Meyerhoff Tagungshotel GmbH wählt zwischen zwei IT-Dienstleistern. Gewichtung: Kosten 30 %, Verfügbarkeit 45 %, Support 25 %. Dienstleister A: Kosten 8, Verfügbarkeit 6, Support 7 Punkte. Dienstleister B: Kosten 6, Verfügbarkeit 9, Support 7 Punkte. Berechne beide Gesamtnutzwerte und den Punktevorsprung des Gewinners.",
+    "einheit": "Punkte",
+    "zwischen": [
+      {
+        "id": "nwa",
+        "name": "Gesamtnutzwert A",
+        "wert": 6.85,
+        "punkte": 2
+      },
+      {
+        "id": "nwb",
+        "name": "Gesamtnutzwert B",
+        "wert": 7.6,
+        "punkte": 2
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Punktevorsprung des Gewinners",
+      "wert": 0.75,
+      "punkte": 1,
+      "folge": "nwb-nwa"
+    },
+    "musterweg": [
+      "A: 8 · 0,30 + 6 · 0,45 + 7 · 0,25 = 2,4 + 2,7 + 1,75 = 6,85",
+      "B: 6 · 0,30 + 9 · 0,45 + 7 · 0,25 = 1,8 + 4,05 + 1,75 = 7,6",
+      "B gewinnt: 7,6 − 6,85 = 0,75"
+    ],
+    "erklaerungKurz": "A erreicht 6,85, B 7,6 Punkte – B gewinnt mit 0,75 Punkten Vorsprung.",
+    "erklaerungLang": "Nutzwertanalyse: Punkte · Gewichtung je Kriterium, summiert zum Gesamtnutzwert.\n• A: 8 · 0,30 + 6 · 0,45 + 7 · 0,25 = 2,4 + 2,7 + 1,75 = 6,85\n• B: 6 · 0,30 + 9 · 0,45 + 7 · 0,25 = 1,8 + 4,05 + 1,75 = 7,6\n• B gewinnt: 7,6 − 6,85 = 0,75\nMerke: Der höchste Gesamtnutzwert gewinnt; die Gewichtungen müssen zusammen 100 % ergeben (30 + 45 + 25).",
+    "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
+    "wissenspunkt": {
+      "id": "M02-nutzwert-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-984",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01; T1-03.04 Angebotsvergleich"
+    },
+    "modul": "M02",
+    "thema": "Bezugskalkulation & Skonto",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Dorsten Steuerberatung GmbH holt für neue Switches zwei Angebote ein. A: Listenpreis 6.000 € netto, 12 % Rabatt, 2 % Skonto, Fracht 150 €. B: Listenpreis 5.800 € netto, 8 % Rabatt, 3 % Skonto, Fracht 90 €. Skonto wird in beiden Fällen genutzt. Berechne beide Bezugspreise und den Unterschied (auf zwei Nachkommastellen gerundet).",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "bara",
+        "name": "Bareinkaufspreis A in €",
+        "wert": 5174.4,
+        "punkte": 1
+      },
+      {
+        "id": "barb",
+        "name": "Bareinkaufspreis B in €",
+        "wert": 5175.92,
+        "punkte": 1
+      },
+      {
+        "id": "beza",
+        "name": "Bezugspreis A in €",
+        "wert": 5324.4,
+        "punkte": 1,
+        "folge": "bara+150"
+      },
+      {
+        "id": "bezb",
+        "name": "Bezugspreis B in €",
+        "wert": 5265.92,
+        "punkte": 1,
+        "folge": "barb+90"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Unterschied (A − B)",
+      "wert": 58.48,
+      "punkte": 1,
+      "folge": "beza-bezb"
+    },
+    "musterweg": [
+      "A: 6.000 € · 0,88 = 5.280 €; · 0,98 = 5.174,40 €",
+      "B: 5.800 € · 0,92 = 5.336 €; · 0,97 = 5.175,92 €",
+      "Bezugspreis A: 5.174,40 € + 150 € = 5.324,40 €",
+      "Bezugspreis B: 5.175,92 € + 90 € = 5.265,92 €",
+      "Unterschied: 5.324,40 € − 5.265,92 € = 58,48 € (B ist günstiger)"
+    ],
+    "erklaerungKurz": "A 5.324,40 €, B 5.265,92 € – B ist um 58,48 € günstiger.",
+    "erklaerungLang": "Verglichen wird der Bezugspreis: Listenpreis − Rabatt − Skonto + Bezugskosten.\n• A: 6.000 € · 0,88 = 5.280 €; · 0,98 = 5.174,40 €\n• B: 5.800 € · 0,92 = 5.336 €; · 0,97 = 5.175,92 €\n• Bezugspreis A: 5.174,40 € + 150 € = 5.324,40 €\n• Bezugspreis B: 5.175,92 € + 90 € = 5.265,92 €\n• Unterschied: 5.324,40 € − 5.265,92 € = 58,48 € (B ist günstiger)\nMerke: Je Angebot alle Stufen rechnen; die Reihenfolge Rabatt, Skonto, Fracht ist festgelegt.",
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-983",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
+    "modul": "M02",
+    "thema": "Bezugskalkulation & Skonto",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Kramer Stahlhandel GmbH bestellt Material zu einem Listenpreis von 12.500 € netto, 12 % Rabatt, 2 % Skonto, 240 € Bezugskosten. Berechne den Zieleinkaufspreis, den Bareinkaufspreis und den Bezugspreis.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "ziel",
+        "name": "Zieleinkaufspreis in €",
+        "wert": 11000.0,
+        "punkte": 1
+      },
+      {
+        "id": "bar",
+        "name": "Bareinkaufspreis in €",
+        "wert": 10780,
+        "punkte": 1,
+        "folge": "ziel*0.98"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Bezugspreis",
+      "wert": 11020,
+      "punkte": 1,
+      "folge": "bar+240"
+    },
+    "musterweg": [
+      "12.500 € · 0,88 = 11.000 €",
+      "11.000 € · 0,98 = 10.780 €",
+      "10.780 € + 240 € = 11.020 €"
+    ],
+    "erklaerungKurz": "Zielpreis 11.000 €, Barpreis 10.780 €, Bezugspreis 11.020 €.",
+    "erklaerungLang": "Bezugskalkulation: Liste − Rabatt = Ziel, − Skonto = Bar, + Bezugskosten = Bezugspreis.\n• 12.500 € · 0,88 = 11.000 €\n• 11.000 € · 0,98 = 10.780 €\n• 10.780 € + 240 € = 11.020 €\nMerke: Die Bezugskosten (Fracht, Versicherung) werden erst nach dem Skonto addiert.",
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-982",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01; T1-01.02 Vor-/Nachkalkulation"
+    },
+    "modul": "M02",
+    "thema": "Bezugskalkulation & Skonto",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Lieferant nennt für Material einen Listenpreis von 2.400 €. Die Wedel Haustechnik GmbH erhält 15 % Rabatt und nutzt 3 % Skonto; hinzu kommen 80 € Bezugskosten. Berechne den Bezugspreis.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "ziel",
+        "name": "Zieleinkaufspreis in €",
+        "wert": 2040.0,
+        "punkte": 1
+      },
+      {
+        "id": "bar",
+        "name": "Bareinkaufspreis in €",
+        "wert": 1978.8,
+        "punkte": 1,
+        "folge": "ziel*0.97"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Bezugspreis",
+      "wert": 2058.8,
+      "punkte": 1,
+      "folge": "bar+80"
+    },
+    "musterweg": [
+      "2.400 € · 0,85 = 2.040 €",
+      "2.040 € · 0,97 = 1.978,80 €",
+      "1.978,80 € + 80 € = 2.058,80 €"
+    ],
+    "erklaerungKurz": "2.040 € nach Rabatt, 1.978,80 € nach Skonto, mit Bezugskosten 2.058,80 €.",
+    "erklaerungLang": "Der Bezugspreis (Einstandspreis) ist der tatsächliche Preis frei Lager.\n• 2.400 € · 0,85 = 2.040 €\n• 2.040 € · 0,97 = 1.978,80 €\n• 1.978,80 € + 80 € = 2.058,80 €\nMerke: Rabatt vor Skonto, Bezugskosten zum Schluss – nicht alles vom Listenpreis abziehen.",
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
       "naehe": "kern"

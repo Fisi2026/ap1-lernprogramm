@@ -19,6 +19,7 @@ import { FRAGEN } from "@/daten/laden";
 import { Karteikarte } from "./Karteikarte";
 import { svgAltFuer } from "@/kern/schalter";
 import { gewichtsKontext } from "@/kern/ziehen";
+import { nurPruefform } from "@/kern/auswahl";
 import { lade } from "@/kern/stand";
 import { useState } from "react";
 import { useLernstand } from "@/huelle/useLernstand";
@@ -226,5 +227,17 @@ describe("Prüfungsnah gewichten (relevanzGewichtung)", () => {
     await nutzer.click(screen.getByRole("switch", { name: "Prüfungsnah gewichten" }));
     expect(gespeichert().relevanzGewichtung).toBe(false);
     expect(gewichtsKontext(lade().stand, []).relevanzAn).toBe(false);
+  });
+});
+
+describe("Prüfungsform (Runde 426 Weg B)", () => {
+  it("der Schalter schreibt den Lernstand, und die Ziehung liest ihn", async () => {
+    const nutzer = userEvent.setup({ delay: null });
+    render(<App />);
+    expect(nurPruefform(lade().stand, 1), "Voreinstellung aus").toBe(false);
+    await geheZu(nutzer, "Einstellungen");
+    await nutzer.click(screen.getByRole("switch", { name: "Prüfungsform" }));
+    expect(gespeichert().pruefungsform).toBe(true);
+    expect([1, 2, 3, 4].some((z) => nurPruefform(lade().stand, z))).toBe(true);
   });
 });

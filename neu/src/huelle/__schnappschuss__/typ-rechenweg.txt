@@ -18,12 +18,12 @@ main
   banner
     heading "Einzelne Frage" [Ebene 1]
   heading "Einzelne Frage" [Ebene 2]
-  img "Schwierigkeit 2 von 4"
+  img "Schwierigkeit 3 von 4"
   button "Zum gezielten Wiederholen markieren"
   button "⚑ Frage melden"
   checkbox "Diese Bedienhilfe nicht mehr zeigen" [checked=false]
   textbox "Rechenweg"
-  textbox "Ergebnis (in €)"
+  textbox "Ergebnis (in %)"
   button "Antwort prüfen" [gesperrt]
   button "Aufgeben"
   button "Taschenrechner"

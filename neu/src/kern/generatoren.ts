@@ -616,7 +616,7 @@ export function genNetzteil(rng?: Zufall): Generatoraufgabe {
 export interface GeneratorEintrag { name: string; modul: string; thema: string; ap2?: boolean; stufe: number; fn: (rng?: Zufall) => Generatoraufgabe }
 export const GENERATOREN: Record<string, GeneratorEintrag> = {
   uebertragung: { name: "Übertragungszeit", modul: "M03", thema: "Datenübertragung & Übertragungszeit", stufe: 3, fn: function (rng) { return genUebertragung(rng); } },
-  subnetting: { name: "Subnetting", modul: "M04", thema: "Subnetting", ap2: true, stufe: 3, fn: function (rng) { return genSubnetting(rng); } },
+  subnetting: { name: "Subnetting", modul: "M04", thema: "Subnetting", stufe: 3, fn: function (rng) { return genSubnetting(rng); } },
   zahlensysteme: { name: "Zahlensysteme", modul: "M03", thema: "Zahlensysteme", stufe: 2, fn: function (rng) { return genZahlensysteme(rng); } },
   datenmengen: { name: "Datenmengen (GiB/GB, Bit/Byte)", modul: "M03", thema: "Datenmengen & Präfixe", stufe: 2, fn: function (rng) { return genDatenmengen(rng); } },
   raid: { name: "RAID-Kapazität (AP2-Zusatz)", modul: "M03", thema: "RAID", ap2: true, stufe: 3, fn: function (rng) { return genRaid(rng); } },

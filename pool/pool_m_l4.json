@@ -372,47 +372,32 @@
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
-    "typ": "hotspot",
+    "typ": "rechenweg",
     "schwierigkeit": 3,
-    "frage": "Ein 19-Zoll-Serverschrank der Münchhausener Netzwerktechnik GmbH hat eine nutzbare Höhe von 42 Höheneinheiten (HE). Bereits verbaut sind: 1 Patchpanel (2 HE), 2 Switches (je 1 HE), 1 Server (4 HE) und 1 USV (3 HE). Wie viele Höheneinheiten (HE) sind noch frei? Klicke das richtige Feld an.",
-    "svg": "<svg viewBox='0 0 300 150' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11'><text x='150' y='25' text-anchor='middle'>Serverschrank: 42 HE nutzbar – wie viele HE frei?</text><rect x='10' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='42' y='90' text-anchor='middle'>11 HE</text><rect x='85' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='117' y='90' text-anchor='middle'>31 HE</text><rect x='160' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='192' y='90' text-anchor='middle'>34 HE</text><rect x='235' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='267' y='90' text-anchor='middle'>42 HE</text></svg>",
-    "zonen": [
+    "frage": "Ein 19-Zoll-Serverschrank der Münchhausener Netzwerktechnik GmbH hat 42 Höheneinheiten (HE) nutzbare Höhe. Verbaut sind: 1 Patchpanel (2 HE), 2 Switches (je 1 HE), 1 Server (4 HE) und 1 USV (3 HE). Berechne die belegten und die noch freien Höheneinheiten.",
+    "einheit": "HE",
+    "zwischen": [
       {
-        "x": 10,
-        "y": 60,
-        "w": 65,
-        "h": 50,
-        "richtig": false,
-        "label": "11 HE"
-      },
-      {
-        "x": 85,
-        "y": 60,
-        "w": 65,
-        "h": 50,
-        "richtig": true,
-        "label": "31 HE"
-      },
-      {
-        "x": 160,
-        "y": 60,
-        "w": 65,
-        "h": 50,
-        "richtig": false,
-        "label": "34 HE"
-      },
-      {
-        "x": 235,
-        "y": 60,
-        "w": 65,
-        "h": 50,
-        "richtig": false,
-        "label": "42 HE"
+        "id": "belegt",
+        "name": "Belegte HE",
+        "wert": 11,
+        "punkte": 1
       }
     ],
-    "erklaerungKurz": "Belegt: 2+1+1+4+3 = 11 HE. Frei: 42 − 11 = 31 HE.",
-    "erklaerungLang": "Eine Höheneinheit (HE) entspricht 1,75 Zoll bzw. 4,45 cm Einbauhöhe im 19-Zoll-Rack. Die belegte Höhe ergibt sich aus der Summe aller verbauten Geräte: Patchpanel 2 HE + 2 Switches à 1 HE (=2 HE) + Server 4 HE + USV 3 HE = 2+2+4+3 = 11 HE. Bei einer nutzbaren Gesamthöhe von 42 HE verbleiben somit 42 − 11 = 31 HE frei für zukünftige Erweiterungen.",
-    "verweis": "Modul 03, Abschnitt 3.1 – Höheneinheiten (HE) im 19-Zoll-Rack",
+    "ergebnis": {
+      "id": "e",
+      "name": "Freie HE",
+      "wert": 31,
+      "punkte": 1,
+      "folge": "42-belegt"
+    },
+    "musterweg": [
+      "Belegt: 2 + 2 · 1 + 4 + 3 = 11 HE",
+      "Frei: 42 − 11 = 31 HE"
+    ],
+    "erklaerungKurz": "Belegt sind 2 + 1 + 1 + 4 + 3 = 11 HE, frei bleiben 42 − 11 = 31 HE.",
+    "erklaerungLang": "Die freien Höheneinheiten sind die nutzbare Höhe minus der Summe aller verbauten Geräte.\n• Belegt: 2 + 2 · 1 + 4 + 3 = 11 HE\n• Frei: 42 − 11 = 31 HE\nMerke: Geräte mit Anzahl · HE ansetzen (zwei Switches = 2 HE) und erst dann von 42 abziehen.",
+    "verweis": "Modul 03, Abschnitt 3.1 – Serverraum und 19-Zoll-Rack",
     "wissenspunkt": {
       "id": "M03-serverschrank",
       "naehe": "kern"

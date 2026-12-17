@@ -325,6 +325,127 @@
     "schwierigkeit": 4,
     "frage": "Ein Techniker der Fritzlarer IT-Service GmbH ist bei der Schlosserei Voss vor Ort, um eine Störung an der Fertigungssteuerungs-Software zu beheben. Der Kunde sagt gereizt: \"Typisch IT – schon wieder funktioniert gar nichts, und ich habe wieder Ausfallzeit an der Maschine!\" Der Techniker antwortet knapp: \"Ich kann doch nichts dafür, dass Ihre Mitarbeiter falsch damit umgehen.\" Die Situation eskaliert, der Kunde droht mit Kündigung des Wartungsvertrags.\n\nAnalysieren Sie die Aussage des Kunden mit dem Vier-Ohren-Modell (Schulz von Thun): Welche vier Botschaften sendet er, und mit welchem Ohr hört der Techniker? Ordnen Sie das Missverständnis außerdem in das Sender-Empfänger-Modell ein. Entwickeln Sie anschließend eine deeskalierende Reaktion des Technikers mit den Mitteln des aktiven Zuhörens.",
     "musterloesung": "VIER-OHREN-MODELL (Schulz von Thun) – die Aussage des Kunden:\n- Sachinhalt: Die Fertigungssoftware funktioniert nicht, die Maschine steht still.\n- Selbstoffenbarung: Ich bin gestresst und frustriert, der Ausfall kostet mich Geld und Liefertermine.\n- Beziehung: Auf euch als IT-Dienstleister ist kein Verlass („Typisch IT“, „schon wieder“).\n- Appell: Behebt das sofort und sorgt dafür, dass es nicht wieder passiert.\n\nDer Techniker hört vor allem mit dem Beziehungsohr: Er nimmt „Typisch IT“ als persönlichen Vorwurf und antwortet mit einem Gegenvorwurf an die Mitarbeiter des Kunden. Damit sendet er selbst eine Beziehungsbotschaft („Ihr seid schuld“) und überhört Selbstoffenbarung (Stress) und Appell (schnelle Hilfe) – der Konflikt eskaliert.\n\nSENDER-EMPFÄNGER-MODELL: Der Kunde codiert Ärger und Bitte um Hilfe in einen pauschalen Vorwurf; der Techniker decodiert die Nachricht nur als Angriff. Die Störung liegt nicht im Übertragungskanal, sondern in der Decodierung beim Empfänger. Die Rückkopplung (Nachfragen, Bestätigen) fehlt.\n\nDEESKALIERENDE REAKTION (aktives Zuhören): Gefühl spiegeln, Appell aufgreifen, Ich-Botschaft statt Schuldzuweisung, erst danach zur Sache, z. B.: „Ich verstehe, dass der Stillstand Sie gerade unter Druck setzt – und dass es nicht das erste Mal ist, ist ärgerlich. Ich kümmere mich jetzt sofort darum und sage Ihnen in zehn Minuten, woran es liegt und wie lange es dauert.“ Damit sind Selbstoffenbarung (Stress anerkannt), Beziehung (Verlässlichkeit zeigen) und Appell (sofort handeln) bedient; die Ursache (Bedienfehler oder Softwarefehler) wird danach sachlich geklärt und nicht als Vorwurf formuliert.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Sachinhalt: Software funktioniert nicht, Maschine steht",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Sachinhalt",
+              "Sachebene",
+              "Sachseite",
+              "Software funktioniert nicht",
+              "Maschine steht"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Selbstoffenbarung: Stress, Frust, Zeitdruck",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Selbstoffenbarung",
+              "Selbstkundgabe",
+              "gestresst",
+              "Frust",
+              "frustriert",
+              "Stress"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Beziehung: kein Verlass auf die IT",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Beziehung",
+              "Beziehungsebene",
+              "Beziehungsseite",
+              "kein Verlass",
+              "Typisch IT"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Appell: sofort beheben",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Appell",
+              "Aufforderung",
+              "sofort",
+              "beheben",
+              "Behebung"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Techniker hört mit dem Beziehungsohr (Vorwurf)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Beziehungsohr",
+              "Beziehungsseite",
+              "persönlicher Vorwurf",
+              "Gegenvorwurf",
+              "Angriff"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Sender-Empfänger: Decodierung bzw. fehlende Rückkopplung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Decodierung",
+              "decodiert",
+              "Dekodierung",
+              "Rückkopplung",
+              "Feedback",
+              "Codierung",
+              "Kodierung"
+            ]
+          ]
+        },
+        {
+          "id": "p7",
+          "text": "aktives Zuhören: Gefühl spiegeln, Verständnis zeigen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "aktiv zuhören",
+              "aktives Zuhören",
+              "spiegeln",
+              "Verständnis",
+              "nachfragen",
+              "paraphrasieren"
+            ]
+          ]
+        },
+        {
+          "id": "p8",
+          "text": "Ich-Botschaft und konkrete Zusage",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Ich-Botschaft",
+              "Ich-Botschaften",
+              "sofort kümmern",
+              "Lösung",
+              "Zeitangabe",
+              "deeskalieren"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Der Kunde sendet vier Botschaften: Sache (Maschine steht), Selbstoffenbarung (Stress), Beziehung (kein Verlass auf die IT) und Appell (sofort beheben). Der Techniker hört mit dem Beziehungsohr nur den Vorwurf und kontert mit einem Gegenvorwurf. Deeskalation: aktiv zuhören, Gefühl und Appell aufgreifen, Ich-Botschaft statt Schuldzuweisung, dann die Sache klären.",
     "erklaerungLang": "Konflikte im Kundengespräch eskalieren selten wegen der Sachfrage, sondern weil eine Seite eine andere Botschaft heraushört, als gemeint war. Das Vier-Ohren-Modell zeigt, welche: Wer „Typisch IT“ mit dem Beziehungsohr hört, fühlt sich angegriffen und verteidigt sich – und sendet mit der Schuldzuweisung selbst eine Beziehungsbotschaft. Das Sender-Empfänger-Modell ergänzt den Blick auf den Ablauf: Die Störung liegt in der Decodierung beim Empfänger, nicht im Kanal, und es fehlt die Rückkopplung durch Nachfragen. Aktives Zuhören setzt genau dort an: Gefühle spiegeln, den Inhalt mit eigenen Worten wiederholen, nachfragen. Erst wenn der Kunde sich ernst genommen fühlt, ist das Gespräch wieder auf der Sachebene möglich.\nMerke: Erst die Beziehung klären, dann die Sache – und Vorwürfe nie mit Gegenvorwürfen beantworten.",
     "verweis": "Modul 02, Abschnitt 2.3 – Kommunikationsmodelle in Kundengesprächen",
@@ -382,6 +503,82 @@
     "schwierigkeit": 4,
     "frage": "Ein Mitarbeiter der Borkener Kunststoffwerk GmbH meldet: \"Ich kann das interne Wiki nicht mehr über http://wiki.borkener.local erreichen. Wenn ich aber direkt die IP-Adresse 10.20.30.40 im Browser eingebe, öffnet sich die Seite normal. Ping auf die IP-Adresse funktioniert einwandfrei, Ping auf den Namen liefert „Host nicht gefunden“.\"\n\nAnalysieren Sie das Problem schichtweise anhand des OSI-Modells: Welche Schichten funktionieren nachweislich? Auf welcher Schicht liegt die Störung mit hoher Wahrscheinlichkeit? Wie würden Sie die Ursache weiter eingrenzen?",
     "musterloesung": "Schichtweise Analyse:\n\nSchicht 1–3 (Bitübertragung, Sicherung, Vermittlung): Der Ping auf die IP-Adresse 10.20.30.40 funktioniert einwandfrei. Das belegt, dass die physische Verbindung (Kabel/WLAN), die Datensicherungsschicht (MAC-Adressierung, Switching) und die Vermittlungsschicht (IP-Routing) fehlerfrei arbeiten – das Netzwerk als solches ist erreichbar.\n\nSchicht 4 (Transport): Da sich die Wiki-Seite über die IP-Adresse im Browser normal öffnet, wird auch erfolgreich eine TCP-Verbindung auf Port 80/443 zum Webserver aufgebaut. Die Transportschicht funktioniert also ebenfalls fehlerfrei.\n\nSchicht 7 (Anwendung): DNS ist ein Protokoll der Anwendungsschicht (Port 53). Genau hier tritt der Fehler auf: Der Name wiki.borkener.local kann nicht in die IP-Adresse aufgelöst werden („Host nicht gefunden“), während der direkte Zugriff per IP-Adresse – der DNS umgeht – problemlos funktioniert. Die Störung liegt also nicht im Netzwerktransport, sondern isoliert bei der Namensauflösung auf Anwendungsschicht-Ebene.\n\nWeitere Eingrenzung: (1) Client-Konfiguration prüfen (z. B. ipconfig /all): Welcher DNS-Server ist beim Client eingetragen, ist dieser erreichbar (Ping auf die DNS-Server-IP)? (2) Direkte Abfrage des DNS-Servers mit nslookup wiki.borkener.local <DNS-Server-IP>, um zu prüfen, ob der DNS-Dienst selbst antwortet und ob der Eintrag dort überhaupt existiert bzw. korrekt gepflegt ist. (3) Prüfen, ob der DNS-Dienst auf dem Server läuft und die Zone/den A-Eintrag für 'wiki' korrekt enthält. (4) Prüfen, ob nur dieser eine Client betroffen ist (dann eher Client-Konfiguration) oder alle Clients (dann eher DNS-Server/Zonenfehler).\n\nFazit: Kein Kabel-, Switching- oder Routingproblem, sondern eine gestörte Namensauflösung (Anwendungsschicht, DNS-Dienst bzw. dessen Konfiguration oder Erreichbarkeit).",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Ping auf die IP funktioniert: Schichten 1 bis 3 in Ordnung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Ping",
+              "Schicht 1",
+              "Schicht 3",
+              "Vermittlungsschicht",
+              "Netzwerkschicht",
+              "Verbindung"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Zugriff per IP im Browser: Transportschicht in Ordnung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Schicht 4",
+              "Transport",
+              "Transportschicht",
+              "Port 80",
+              "Port 443",
+              "TCP",
+              "Browser"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Störung bei der Namensauflösung (DNS, Anwendungsschicht)",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "DNS",
+              "Namensauflösung",
+              "Anwendungsschicht",
+              "Schicht 7"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Eingrenzen mit nslookup",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "nslookup",
+              "dig",
+              "Namensauflösung testen",
+              "DNS-Server abfragen"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "DNS-Server bzw. Eintrag des Clients prüfen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "ipconfig",
+              "DNS-Server",
+              "DNS-Eintrag",
+              "Zone",
+              "A-Eintrag",
+              "Client-Konfiguration"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Ping per IP und Laden der Seite per IP funktionieren – damit sind Schicht 1–4 (Physik, Sicherung, Vermittlung, Transport) nachweislich in Ordnung. Nur die Namensauflösung (DNS, Anwendungsschicht 7) schlägt fehl. Die Fehlersuche muss sich also gezielt auf DNS-Konfiguration und -Erreichbarkeit konzentrieren, nicht auf das Netzwerk selbst.",
     "erklaerungLang": "Diese Aufgabe verlangt die Fähigkeit, ein Störungsbild anhand des OSI-Schichtenmodells strukturiert einzugrenzen, statt wahllos zu testen. Grundprinzip: Jeder erfolgreiche Test auf einer höheren Schicht beweist implizit, dass alle darunterliegenden Schichten funktionieren. Da der Zugriff per IP-Adresse (inklusive Ping und vollständigem HTTP-Seitenaufbau) funktioniert, sind Schicht 1 bis 4 sowie sogar Teile der Anwendungsschicht (HTTP) bereits als fehlerfrei bewiesen. Der einzige Unterschied zwischen „per Name“ und „per IP“ ist der vorgeschaltete DNS-Auflösungsschritt – ein eigenständiges Anwendungsschicht-Protokoll (Port 53), das rein logisch getrennt von HTTP arbeitet. Die Fehlersuche muss daher zielgerichtet bei DNS ansetzen: Erreichbarkeit des DNS-Servers, Korrektheit der Client-Konfiguration und Vorhandensein/Korrektheit des DNS-Eintrags. Diese Vorgehensweise – vom Groben (funktioniert das Netz grundsätzlich) zum Feinen (welcher konkrete Dienst versagt) – ist die in der AP1 geprüfte systematische Fehlereingrenzung nach dem OSI-Modell, ohne dass eine Subnetz-Berechnung nötig wäre.",
     "verweis": "Modul 03, Abschnitt 3.2: OSI-Modell und schichtweise Fehlersuche",
@@ -430,6 +627,101 @@
     "schwierigkeit": 4,
     "frage": "Bei der Schwalmstädter Buchversand GmbH melden mehrere Mitarbeiter, dass der interne ERP-Server „manchmal“ nicht erreichbar ist – mal funktioniert der Zugriff einwandfrei, mal bricht die Verbindung ab oder ist sehr langsam. Es gibt keine feste, reproduzierbare Fehlermeldung, das Problem tritt unregelmäßig auf.\n\nEntwerfen Sie eine begründete Diagnosestrategie: Welche Konsolenbefehle bzw. Werkzeuge setzen Sie in welcher Reihenfolge ein? Begründen Sie die Reihenfolge fachlich, und erläutern Sie, wie Sie die jeweiligen Ergebnisse interpretieren würden.",
     "musterloesung": "Da das Problem NICHT dauerhaft, sondern zeitweise auftritt, darf man sich nicht auf Einzelmessungen verlassen, sondern muss über einen längeren Zeitraum beobachten, um Muster zu erkennen. Vorgehen vom Allgemeinen zum Speziellen:\n\n1. Dauer-Ping (z. B. ping -t <Server-IP> mit Zeitstempel-Protokollierung) über mehrere Stunden laufen lassen: Zeigt, ob und wann Paketverlust oder stark schwankende Antwortzeiten auftreten. Interpretation: Regelmäßiger Paketverlust deutet auf ein Netzwerkproblem (Kabel, Switch, WLAN-Störung) hin; kein Paketverlust trotz gemeldeter Verbindungsabbrüche deutet eher auf ein serverseitiges oder anwendungsseitiges Problem hin.\n\n2. tracert/traceroute zum Server, wiederholt zu unterschiedlichen Zeitpunkten (auch während einer Störungsphase): Zeigt, ob Verzögerungen an einer bestimmten Zwischenstation (z. B. einem bestimmten Switch oder Router) auftreten – hilft, das Problem im Netzwerkpfad einzugrenzen statt pauschal „das Netzwerk“ zu vermuten.\n\n3. netstat -an sowohl auf betroffenen Client-Rechnern als auch auf dem Server während einer Störungsphase: Zeigt bestehende Verbindungen und deren Status. Viele Verbindungen im Status TIME_WAIT oder eine sehr hohe Anzahl gleichzeitiger Verbindungen können auf einen Ressourcenengpass (z. B. erschöpfte Verbindungs-Slots) hindeuten.\n\n4. Ressourcenauslastung auf dem Server prüfen (Task-Manager/Ressourcenmonitor bzw. Systemprotokolle für CPU, RAM, Festplatten-I/O, Netzwerklast): Wird geprüft, ob die Aussetzer zeitlich mit Lastspitzen zusammenfallen (z. B. Backup-Jobs, Batch-Verarbeitung, viele gleichzeitige Nutzer).\n\n5. Windows-Ereignisanzeige (Event Log) am Server auf den exakten Zeitpunkt der gemeldeten Aussetzer prüfen: Zeigt eventuelle Dienstneustarts, Fehler oder Warnungen, die zeitlich korrelieren.\n\n6. Ergänzend nslookup/DNS-Konfiguration prüfen, um kurzzeitige DNS-Aussetzer als Ursache für „nicht erreichbar“ auszuschließen, da diese sich ähnlich wie ein genereller Verbindungsabbruch äußern können, obwohl das Netzwerk selbst funktioniert.\n\nBegründung der Reihenfolge: Zunächst wird die grundsätzliche Netzwerk-Erreichbarkeit über die Zeit erfasst (Ping/Tracert), da dies am schnellsten ein Netzwerkproblem von einem Server-/Anwendungsproblem trennt. Erst danach wird auf Verbindungsebene (netstat) und schließlich serverseitig (Ressourcen, Ereignisprotokolle) tiefer analysiert, um die Ursache immer weiter einzugrenzen, statt vorschnell eine Komponente auszutauschen. Die Korrelation der Zeitstempel aus allen Schritten liefert am Ende die wahrscheinliche Ursache (z. B. Netzwerkinstabilität vs. Serverüberlastung zu bestimmten Uhrzeiten).",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Dauer-Ping (ping -t) über einen längeren Zeitraum: zeigt Paketverlust und schwankende Antwortzeiten",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Dauer-Ping",
+              "ping -t",
+              "Dauerping",
+              "längeren Zeitraum",
+              "Paketverlust"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "tracert/traceroute wiederholt, auch während einer Störung: Verzögerung auf dem Pfad eingrenzen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "tracert",
+              "traceroute"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "netstat -an auf Client und Server: Verbindungsstatus (z. B. TIME_WAIT, sehr viele Verbindungen)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "netstat",
+              "TIME_WAIT",
+              "Verbindungen"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Ressourcenauslastung des Servers (CPU, RAM, Platten-I/O, Netzlast) und Lastspitzen prüfen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Ressourcen",
+              "Auslastung",
+              "CPU",
+              "RAM",
+              "Lastspitzen",
+              "Ressourcenmonitor"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Ereignisanzeige bzw. Logfiles zum Zeitpunkt der Aussetzer auswerten",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Ereignisanzeige",
+              "Event Log",
+              "Logfiles",
+              "Systemprotokolle",
+              "Ereignisprotokoll"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "nslookup/DNS-Konfiguration prüfen, um kurzzeitige DNS-Aussetzer auszuschließen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "nslookup",
+              "DNS"
+            ]
+          ]
+        },
+        {
+          "id": "p7",
+          "text": "Begründete Reihenfolge (vom Allgemeinen zum Speziellen) und Zeitstempel aller Messungen korrelieren",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "korrelieren",
+              "Korrelation",
+              "vom Allgemeinen zum Speziellen",
+              "Zeitstempel",
+              "eingrenzen"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Bei zeitweisen Störungen ist eine Langzeit-Beobachtung nötig statt einzelner Stichproben. Sinnvolle Reihenfolge: Dauer-Ping/Tracert (Netzwerkebene), dann netstat (Verbindungsebene), dann Server-Ressourcen und Ereignisprotokolle (Serverebene) – jeweils mit Zeitstempeln, um die Aussetzer zeitlich zu korrelieren und Netzwerk- von Server-Ursachen zu unterscheiden.",
     "erklaerungLang": "Diese Aufgabe prüft die Fähigkeit, bei einem diffusen, nicht reproduzierbaren Fehlerbild eine systematische, zeitbasierte Diagnosestrategie zu entwerfen – eine typische Transferleistung, die über reines Befehlswissen hinausgeht. Entscheidend ist, dass bei „manchmal auftretenden“ Problemen Einzelmessungen (ein einmaliger Ping) wenig aussagekräftig sind; erst die kontinuierliche Protokollierung über die Zeit erlaubt es, Muster zu erkennen und Zeitpunkte der Störung mit anderen Ereignissen (Serverlast, Backup-Fenster, Ereignisprotokoll-Einträge) zu korrelieren. Die Reihenfolge folgt dem Prinzip „vom Allgemeinen zum Speziellen bzw. vom Netzwerk zum Server“: Erst wird geprüft, ob überhaupt eine stabile Netzwerkverbindung besteht (Ping/Tracert), danach die Verbindungsebene (netstat) und zuletzt die serverseitigen Ressourcen und Protokolle. Diese Struktur verhindert, dass vorschnell die falsche Komponente (z. B. das Netzwerk) verdächtigt wird, obwohl die eigentliche Ursache z. B. in einer überlasteten Anwendung auf dem Server liegt.",
     "verweis": "Modul 04, Abschnitt 4.5: Strukturierte Fehlersuche mit Konsolenbefehlen",
@@ -597,6 +889,104 @@
     "schwierigkeit": 4,
     "frage": "Die Alsfelder Onlinemarketing GmbH möchte einen Cloud-Analytics-Dienst eines Anbieters mit Serverstandort in den USA nutzen, um Kundendaten (Name, Adresse, Bestellhistorie) für Marketingzwecke auszuwerten. Der Anbieter verarbeitet die Daten ausschließlich nach Weisung der Alsfelder Onlinemarketing GmbH.\n\nErläutern Sie: (a) um welche Art der Verarbeitung es sich datenschutzrechtlich handelt und welcher Vertrag dafür zwingend erforderlich ist; (b) welches zusätzliche datenschutzrechtliche Problem durch den Serverstandort USA entsteht und wie es gelöst werden kann; (c) auf welcher Rechtsgrundlage die Verarbeitung der Kundendaten für Marketingzwecke überhaupt zulässig sein könnte und welche Rechte betroffene Kunden dabei haben.",
     "musterloesung": "(a) Auftragsverarbeitung: Der Cloud-Anbieter verarbeitet die Kundendaten weisungsgebunden im Auftrag der Alsfelder Onlinemarketing GmbH, die datenschutzrechtlich Verantwortliche bleibt. Nach Art. 28 DSGVO ist dafür zwingend ein Auftragsverarbeitungsvertrag (AVV) abzuschließen, der u. a. Gegenstand und Dauer der Verarbeitung, Weisungsgebundenheit, Vertraulichkeitspflichten, technische und organisatorische Maßnahmen (TOM), Regelungen zu Unterauftragsverarbeitern sowie Lösch- und Rückgabepflichten nach Vertragsende regelt.\n\n(b) Drittlandtransfer: Die USA gelten datenschutzrechtlich als Drittland ohne durchgängig anerkanntes, der EU gleichwertiges Datenschutzniveau. Eine Datenübermittlung dorthin ist deshalb nur zulässig, wenn zusätzliche Garantien vorliegen – z. B. eine Zertifizierung des Anbieters nach dem EU-US Data Privacy Framework (Angemessenheitsbeschluss für teilnehmende Unternehmen) oder der Abschluss von EU-Standardvertragsklauseln (Standard Contractual Clauses, SCC) der EU-Kommission zwischen Alsfelder Onlinemarketing GmbH und dem Anbieter. Zusätzlich sollten ergänzende technische Maßnahmen (z. B. Verschlüsselung der Daten, bei der der Anbieter keinen Zugriff auf den Klartext hat) geprüft werden, um Bedenken bezüglich möglicher Zugriffe US-amerikanischer Behörden zu begegnen.\n\n(c) Rechtsgrundlage nach Art. 6 Abs. 1 DSGVO: Für Marketingauswertungen bestehender Kundendaten kommt insbesondere das berechtigte Interesse (Art. 6 Abs. 1 lit. f DSGVO) in Betracht, sofern eine Interessenabwägung zugunsten des Unternehmens ausfällt und die Kunden angemessen informiert werden; alternativ kann eine ausdrückliche Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) eingeholt werden, was insbesondere bei weitergehender Direktwerbung (z. B. E-Mail-Marketing) regelmäßig zusätzlich erforderlich ist. Den betroffenen Kunden stehen dabei insbesondere folgende Rechte zu: Auskunftsrecht (Art. 15), Recht auf Berichtigung (Art. 16), Recht auf Löschung (Art. 17), Recht auf Einschränkung der Verarbeitung (Art. 18), Recht auf Datenübertragbarkeit (Art. 20) sowie vor allem das jederzeitige, ohne Begründung auszuübende Widerspruchsrecht gegen die Verarbeitung zu Marketingzwecken (Art. 21 Abs. 2 DSGVO).",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Auftragsverarbeitung: der Anbieter verarbeitet weisungsgebunden, das Unternehmen bleibt Verantwortlicher",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Auftragsverarbeitung",
+              "Auftragsverarbeiter",
+              "weisungsgebunden"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Zwingend nötig: Auftragsverarbeitungsvertrag (AVV) nach Art. 28 DSGVO",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "AVV",
+              "Auftragsverarbeitungsvertrag",
+              "Art. 28"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Problem: USA sind Drittland, Übermittlung nur mit zusätzlichen Garantien",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Drittland",
+              "Drittlandtransfer",
+              "Drittstaat",
+              "Datenübermittlung",
+              "internationaler Datentransfer"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Lösung: Zertifizierung nach EU-US Data Privacy Framework oder Standardvertragsklauseln (ggf. ergänzt durch Verschlüsselung)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Standardvertragsklauseln",
+              "SCC",
+              "Data Privacy Framework",
+              "DPF",
+              "Angemessenheitsbeschluss"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Rechtsgrundlage: berechtigtes Interesse (Art. 6 Abs. 1 lit. f) oder Einwilligung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "berechtigtes Interesse",
+              "berechtigte Interesse",
+              "Einwilligung",
+              "lit. f",
+              "lit. a"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Betroffenenrechte: Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Auskunft",
+              "Löschung",
+              "Berichtigung",
+              "Einschränkung",
+              "Datenübertragbarkeit",
+              "Art. 15",
+              "Art. 17"
+            ]
+          ]
+        },
+        {
+          "id": "p7",
+          "text": "Jederzeitiges Widerspruchsrecht gegen die Verarbeitung zu Marketingzwecken (Art. 21 Abs. 2)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Widerspruch",
+              "Widerspruchsrecht",
+              "Art. 21"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Der Fall verbindet drei DSGVO-Aspekte: Auftragsverarbeitung (Art. 28, AVV zwingend), Drittlandtransfer in die USA (zusätzliche Garantien wie SCC oder Data-Privacy-Framework-Zertifizierung nötig) und Rechtsgrundlage für Marketing (Art. 6 Abs. 1 lit. f berechtigtes Interesse oder lit. a Einwilligung), verbunden mit einem umfassenden Widerspruchsrecht der Kunden nach Art. 21 Abs. 2.",
     "erklaerungLang": "Diese Aufgabe verknüpft mehrere zentrale DSGVO-Bausteine zu einem realistischen Unternehmensfall. Erstens: Sobald ein externer Dienstleister personenbezogene Daten ausschließlich nach Weisung des Unternehmens verarbeitet (keine eigenen Zwecke), handelt es sich um Auftragsverarbeitung nach Art. 28 DSGVO, die zwingend vertraglich (AVV) geregelt werden muss – die datenschutzrechtliche Verantwortung bleibt beim auftraggebenden Unternehmen. Zweitens: Da der Server in einem Drittland (USA) steht, greift zusätzlich das Kapitel V der DSGVO zu internationalen Datentransfers; ohne einen pauschalen Angemessenheitsbeschluss für alle US-Anbieter braucht es entweder eine Zertifizierung des konkreten Anbieters nach dem EU-US Data Privacy Framework oder vertragliche Garantien wie Standardvertragsklauseln, ergänzt um technische Schutzmaßnahmen. Drittens: Die Verarbeitung selbst benötigt unabhängig vom Auftragsverarbeiter und vom Transfer eine eigene Rechtsgrundlage nach Art. 6 – bei Bestandskundendaten für Marketing meist berechtigtes Interesse, wobei Kunden jederzeit gemäß Art. 21 Abs. 2 widersprechen können, was dann eine sofortige Beendigung der Verarbeitung zu Marketingzwecken erzwingt. Die Kombination aller drei Aspekte in einem Fall entspricht dem Transfer- und Analyseniveau der AP1-Prüfung.",
     "verweis": "Modul 06, Abschnitt 6.1 – DSGVO – Auftragsverarbeitung, Drittlandtransfer und Rechtsgrundlagen",

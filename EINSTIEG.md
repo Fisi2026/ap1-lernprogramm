@@ -16,12 +16,12 @@ naechsten Griff. Verbrauch: die `[limits]`-Zeilen des Plugin-Hooks (seit 12.10. 
 
 ## 2. Stand (aus START_PROMPT.md gezogen)
 
-**APP_VERSION 2.14.36 · app-sw ap1-app-2.14.36 · Pool 1543 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
-**LIVE beim Lerner: v2.14.36 · committet auf main: v2.14.36 · PUSH DURCH**
+**APP_VERSION 2.14.37 · app-sw ap1-app-2.14.37 · Pool 1623 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
+**LIVE beim Lerner: v2.14.37 · committet auf main: v2.14.37 · PUSH DURCH**
 
 ## 3. Naechster Griff (letzter BUILD_LOG-Eintrag)
 
-**Damit offen:** Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen · Sichtprüfung v2.14.36 live (M04-871..873, auch 375 px) · optional R-Batch `_to_delete/helfer/r-rechenweg/neu_rechenweg_umstellung.json` (7 Fragen) · danach G3 (auf `U1_stand.patch`, nie vorab pushen), N (Entwürfe `Desktop/Prüfungen AP1 digital/_uebergabe/R_rechenweg_<termin>.json`) · Mutationswert von `src/kern/neutypen` im nächsten Nachtlauf lesen (Schwelle 91 %)
+**Damit offen:** Live-Sichtprüfung v2.14.37 (Schalter „Prüfungsform“, AP1-Zahl 1366, eine Punkteliste, eine rechenweg-Frage, Subnetting-Generator unter „nur AP1“) · M07-104/987/988 `folge` am Ergebnis (evalFormel kennt kein min) · G3b (geht mit Paket N, `Desktop/Prüfungen AP1 digital/_uebergabe/G3b_stand.patch`): pruefer-Fund 1 und F2 entscheiden; danach G3 (auf `U1_stand.patch`, nie vorab pushen), N (Entwürfe `Desktop/Prüfungen AP1 digital/_uebergabe/R_rechenweg_<termin>.json`) · ER-Modell/SQL kam in 6 von 9 AP1-Terminen He21–He25 vor (55 P.); nach dem Katalog seit 2025 nur Teil 2 – beobachten, ob AP1 2026/27 es noch bringt · Plan `docs/plaene/PLAN_REFERENZ_ABLOESEN.md` Stufe 1 fertig messen (M3 Abdeckung, M4 Mutanten), dann Stufe 2 einordnen (AskUserQuestion) · Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf · erste Sonnet-Etappe mit `/advisor opus` messen · Mutationswert von `src/kern/neutypen` im nächsten Nachtlauf lesen (Schwelle 91 %)
 
 **Nutzer:** computer-use, scheduled-tasks, mcp-registry in der App abschalten (Maßnahme 5 Kontext-Sparen, je 0 Aufrufe) · Sitzung „Leitung Cloud: Stand nach BUILD_LOG 378“ von Hand archivieren (Nutzer; Auto-Modus lehnte archive_session ab) · anderer PC (frueestens in einer Woche): lokalen A20-Commit verwerfen, nicht pushen (A20 ist per PR #9 auf main) · Schritt 14 auf den anderen zwei PCs (27.11. kein PC verbunden – nicht pruefbar)
 

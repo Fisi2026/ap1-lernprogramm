@@ -251,6 +251,74 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Service Level Agreement (SLA)",
     "musterloesung": "Ein Service Level Agreement (SLA) ist eine Vereinbarung zwischen einem Dienstanbieter und einem Kunden über die Qualität einer Dienstleistung. Das SLA definiert konkrete, messbare Kennzahlen wie Verfügbarkeit (z. B. 99,9 % Uptime), Reaktionszeit (z. B. 1 Stunde bei kritischen Fehlern) und Lösungszeit (z. B. 4 Stunden bei Standard-Tickets). Diese Kennzahlen sind verbindlich und dienen der Überwachung der Servicequalität. Wird das SLA nicht erfüllt, greifen die vereinbarten Folgen – sofern eine Pönale vereinbart ist, z. B. eine Gutschrift oder Service-Credits. SLAs schaffen Transparenz und Verantwortlichkeit für Dienstleister.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Vereinbarung zwischen Dienstanbieter und Kunde über die Qualität einer Dienstleistung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Vereinbarung",
+              "Vertrag",
+              "Abkommen",
+              "vereinbart",
+              "Servicevertrag"
+            ],
+            [
+              "Anbieter",
+              "Dienstleister",
+              "Kunde",
+              "Auftraggeber",
+              "Auftragnehmer"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Enthält konkrete, messbare Kennzahlen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "messbar",
+              "messbare",
+              "Kennzahlen",
+              "Kennzahl",
+              "Metriken"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Beispiele: Verfügbarkeit, Reaktionszeit, Lösungszeit",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Verfügbarkeit",
+              "Reaktionszeit",
+              "Lösungszeit",
+              "Uptime"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Folgen bei Nichteinhaltung (z. B. Service-Credits oder Pönale, sofern vereinbart)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Service-Credits",
+              "Service-Credit",
+              "Gutschrift",
+              "Pönale",
+              "Vertragsstrafe",
+              "Konsequenzen",
+              "Folgen"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Ein SLA ist ein Dienstleistungsvertrag mit messbaren Qualitätskriterien wie Verfügbarkeit und Reaktionszeiten.",
     "erklaerungLang": "Ein SLA verwandelt abstrakte Servicequalität in konkrete, überprüfbare Ziele (SLA = Service Level Agreement, Dienstgütevereinbarung).\n• SLAs sind essenzielle Instrumente für das IT-Servicemanagement (IT = Informationstechnik).\n• Ein SLA verpflichtet den Dienstanbieter, eine bestimmte Verfügbarkeit zuzusichern, z. B. 99,9 %.\n• Verfehlt der Anbieter diese Ziele, greift eine Kompensation nur, wenn sie vereinbart ist – etwa eine Pönale in Form von Service-Credits.\n• SLAs fördern die Kundenzufriedenheit durch Klarheit und Rechenschaft (Accountability).\nMerke: Üblich sind sie insbesondere bei 24/7-Services, Helpdesk-Unterstützung und kritischen Systeminfrastrukturen.",
     "verweis": "Modul 07, Abschnitt 7.1 – Service Level Agreement",
@@ -363,37 +431,37 @@
       "grund": "ZPA 2024: T1-07.07 Nachkalkulation"
     },
     "modul": "M07",
+    "thema": "Soll-Ist & Nachkalkulation",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein IT-Unternehmen hat Projektleistungen für 3.600 € angeboten (40 Stunden à 90 €/h). Tatsächlich fallen 48 Stunden à 90 €/h an. Berechne die tatsächlichen Kosten und den Kostenerreichungsgrad der Nachkalkulation in Prozent.",
+    "einheit": "%",
+    "zwischen": [
+      {
+        "id": "ist",
+        "name": "Tatsächliche Kosten in €",
+        "wert": 4320,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Kostenerreichungsgrad",
+      "wert": 120.0,
+      "punkte": 2,
+      "folge": "ist/3600*100"
+    },
+    "musterweg": [
+      "Ist-Kosten: 48 h · 90 €/h = 4.320 €",
+      "Kostenerreichungsgrad: 4.320 € / 3.600 € · 100 = 120 %"
+    ],
+    "erklaerungKurz": "Ist-Kosten 4.320 € gegen Plan 3.600 €: Kostenerreichungsgrad 120 %, also 20 % über Plan.",
+    "erklaerungLang": "Der Kostenerreichungsgrad setzt die tatsächlichen Kosten ins Verhältnis zu den geplanten.\n• Ist-Kosten: 48 h · 90 €/h = 4.320 €\n• Kostenerreichungsgrad: 4.320 € / 3.600 € · 100 = 120 %\nMerke: Über 100 % heißt: teurer als geplant; unter 100 %: günstiger.",
+    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
     "wissenspunkt": {
       "id": "M07-nachkalkulation",
       "naehe": "kern"
-    },
-    "thema": "Soll-Ist & Nachkalkulation",
-    "gebiet": "A5",
-    "typ": "freitext",
-    "schwierigkeit": 3,
-    "rechner": true,
-    "frage": "Ein IT-Unternehmen bietet Projektleistungen für 3.600 EUR an (40 Stunden à 90 EUR/h). Tatsächlich fallen 48 Stunden à 90 EUR/h an. Berechnen Sie den Kostenerreichungsgrad der Nachkalkulation in Prozent und bewerten Sie die Wirtschaftlichkeit.",
-    "musterloesung": "Angebot: 40 h × 90 EUR/h = 3.600 EUR. Ist-Kosten: 48 h × 90 EUR/h = 4.320 EUR. Nachkalkulation: (4.320 EUR / 3.600 EUR) × 100 % = 120 %. Das Projekt hat 20 % über Plan gekostet. Die Wirtschaftlichkeit ist schlecht – das Unternehmen hat 720 EUR Mehrkosten zu tragen (oder muss dies dem Kunden nachberechnen, wenn ein Change-Request möglich ist). Ursachen sollten analysiert werden: Waren die Anforderungen unklar? War die Personalausstattung ineffizient? Für zukünftige Projekte sollte ein Puffer oder bessere Schätzung eingebaut werden.",
-    "erklaerungKurz": "Die Nachkalkulation zeigt, dass das Projekt um 20 % über den geplanten Kosten liegt. Dies deutet auf Schätzungsfehler oder ineffiziente Ausführung hin.",
-    "erklaerungLang": "Die Nachkalkulation vergleicht das Angebot (Soll) mit den tatsächlich entstandenen Kosten (Ist).\n• Sie ist ein zentrales Controlling-Instrument.\n• Ein Wert über 100 % bedeutet Mehrkosten gegenüber der Kalkulation – der Gewinn sinkt. Ein Verlust liegt erst vor, wenn die Ist-Kosten den Angebots- bzw. Festpreis übersteigen.\n• Bei 120 % sind 20 % der geplanten Kosten zusätzlich aufgelaufen.\n• Über längere Zeit führt das zu Gewinnerosion.\n• Die Ursachen müssen ermittelt werden: schlechte Schätzung, unklarer Kundenbedarf, technische Probleme.\nMerke: Die Erkenntnisse fließen in zukünftige Kalkulationen ein – Puffer erhöhen, Standards überprüfen.",
-    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation und Soll-Ist-Vergleich",
-    "schluesselbegriffe": {
-      "pflicht": [
-        [
-          "4.320",
-          "4320"
-        ],
-        [
-          "120",
-          "120 %"
-        ]
-      ],
-      "kuer": [
-        "3.600",
-        "720",
-        "über Plan",
-        "Wirtschaftlichkeit"
-      ]
     }
   },
   {
@@ -415,6 +483,82 @@
     "schwierigkeit": 3,
     "frage": "Beschreiben Sie, wie Sie mit einem Mitarbeiter umgehen würden, der eine geplante Windows-11-Migration ablehnt, da er seit vielen Jahren mit Windows 10 arbeitet und sich überfordert fühlt. Welcher Personentyp ist dies und welche Maßnahmen leiten Sie ein?",
     "musterloesung": "Dies ist ein Skeptiker oder Bremser – jemand, der Bedenken hat (Angst vor Kompetenzverlust, Gewohnheit). Maßnahmen: (1) Offenes Gespräch führen – Ängste anerkennen, nicht belächeln; (2) Schulung anbieten – Blended Learning (Workshop + E-Learning-Videos); (3) Mentoring – Ein Power-User oder erfahrener Kollege betreut ihn; (4) Erfolgsgeschichten zeigen – Testimonials anderer Abteilungen, dass Windows 11 produktiver macht; (5) Kleine Schritte – Pilot-Phase, freiwilliger Start. Ziel: Vertrauensaufbau, Kompetenzentwicklung und positive Einstellung zur Veränderung.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Personentyp: Skeptiker bzw. Bremser (Angst vor Kompetenzverlust, Gewohnheit)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Skeptiker",
+              "Bremser",
+              "Widerstand"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Offenes Gespräch: Ängste und Bedenken ernst nehmen, nicht belächeln",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Gespräch",
+              "Ängste",
+              "Bedenken",
+              "Sorgen",
+              "einbinden"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Schulung anbieten (z. B. Workshop, E-Learning)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Schulung",
+              "Training",
+              "schulen",
+              "Workshop",
+              "E-Learning"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Mentoring durch Power-User oder erfahrene Kollegen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Mentoring",
+              "Mentor",
+              "Power-User",
+              "Multiplikator",
+              "Pate",
+              "Kollege",
+              "Kollegin"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Kleine Schritte: Pilotphase, freiwilliger Start, Erfolgsgeschichten zeigen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "kleine Schritte",
+              "Pilot",
+              "Pilotphase",
+              "Erfolgsgeschichten",
+              "freiwillig",
+              "wellenweise",
+              "Zeit"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Widerstand gegen Veränderungen ist normal. Die Strategie: Ängste ernst nehmen, Schulung und Mentoring, Erfolgserlebnisse aufzeigen.",
     "erklaerungLang": "Widerstand bei IT-Migrationen begegnet man mit Empathie, Schulung und Zeit – nicht mit Druck (IT = Informationstechnik).\n• Mitarbeiter-Widerstand entsteht oft durch Angst vor Kompetenzverlust oder durch Gewohnheit.\n• Keine Bestrafung, kein Druck, sondern Verständnis.\n• Gezielt schulen: Workshop vor Ort, E-Learning-Videos zum Selbstlernen, FAQ-Hotline (FAQ = Frequently Asked Questions, häufig gestellte Fragen).\n• Mentoring durch Power-User oder eine Kollegin.\n• Kleine Erfolge feiern, z. B. die erste E-Mail in Windows 11.\n• Zeitpuffer geben – nicht alles auf einmal, sondern wellenweise ausrollen.\n• Multiplikatoren, also geschulte Kolleginnen und Kollegen, sind wertvoll als lokale Ansprechpartner.\nMerke: Transparente Kommunikation über Ziele und Zeitplan reduziert Unsicherheit.",
     "verweis": "Modul 07, Abschnitt 7.5 – Veränderungsprozesse und Personentypen",
@@ -636,6 +780,70 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Lessons Learned im Kontext eines IT-Projektabschlusses",
     "musterloesung": "Lessons Learned ist eine systematische Dokumentation von Erkenntnissen am Ende eines IT-Projekts. Es geht um: (1) Was lief gut? (z. B. Kommunikation mit dem Kunden war ausgezeichnet); (2) Was hätte besser sein können? (z. B. Testumgebung war zu knapp dimensioniert); (3) Konkrete Verbesserungsmaßnahmen für zukünftige Projekte (z. B. immer 1 Woche Testing in der Planung vorsehen). Lessons Learned verhindern, dass dieselben Fehler wiederholt werden. Sie stärken zudem die Kundenbeziehung: Wenn das Unternehmen kontinuierlich besser wird, steigt die Wahrscheinlichkeit von Nachfolgeaufträgen und Empfehlungen. Das ist nicht nur ein Projektmanagement-Prozess, sondern auch ein Instrument der Kundenbindung.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Systematische Dokumentation der Erkenntnisse am Ende des Projekts",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Lessons Learned",
+              "Erkenntnisse",
+              "Erfahrungen",
+              "Auswertung",
+              "Dokumentation",
+              "Lernpunkte"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Inhalt: was gut lief und was besser sein könnte",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "gut",
+              "besser",
+              "Probleme",
+              "Fehler",
+              "Herausforderungen"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Konkrete Verbesserungsmaßnahmen: dieselben Fehler in künftigen Projekten nicht wiederholen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Verbesserung",
+              "Verbesserungsmaßnahmen",
+              "wiederholen",
+              "Wiederholung",
+              "künftige",
+              "zukünftige",
+              "KVP"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Stärkt die Kundenbeziehung und die Chance auf Nachfolgeaufträge",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Kundenbindung",
+              "Kundenbeziehung",
+              "Nachfolgeaufträge",
+              "Folgeaufträge",
+              "Empfehlungen",
+              "Vertrauen"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Lessons Learned sind dokumentierte Erkenntnisse, was gut/schlecht war, um Fehler in Zukunft zu vermeiden und Kundenbeziehung zu stärken.",
     "erklaerungLang": "Lessons Learned sind die systematische Auswertung am Projektende – zentral für den KVP (Kontinuierlicher Verbesserungsprozess, japanisch Kaizen).\n• Dokumentiert werden die Erfolge: zeitig geliefert, Budget eingehalten, gute Kommunikation.\n• Dokumentiert werden die Herausforderungen: fehlende Infrastruktur, unklare Anforderungen, Personalausfälle.\n• Dokumentiert werden die Lösungen: mehr Puffer in der Planung, Anforderungs-Checkliste mit dem Kunden vorab, standardisierte Dokumentation.\n• Diese Erkenntnisse fließen in Prozess-Templates, Kalkulationen und Schulungen für andere Teams ein.\n• Gegenüber dem Kunden signalisiert das: Wir lernen aus der Erfahrung, künftige Projekte werden noch besser.\nMerke: Das schafft Vertrauen für Nachfolgeaufträge.",
     "verweis": "Modul 07, Abschnitt 7.7 – Lessons Learned und Generierung von Nachfolgeaufträgen",
@@ -1671,6 +1879,112 @@
     "schwierigkeit": 4,
     "frage": "Die Ohrdrufer Speditionsgesellschaft mbH führt an fünf Standorten eine neue Dispositionssoftware ein. 300 Beschäftigte arbeiten im Schichtbetrieb; eine Präsenzschulung, bei der alle gleichzeitig anwesend sind, ist ausgeschlossen. Entwerfen Sie ein Schulungskonzept nach dem Blended-Learning-Ansatz: Welche Inhalte gehören in die Selbstlernphase, welche in die Präsenzphase, und welche Aufgabe haben Multiplikatoren dabei?",
     "musterloesung": "Blended Learning kombiniert eine zeitlich flexible Selbstlernphase mit einer Präsenzphase; genau das passt zum Schichtbetrieb, weil niemand für den Grundlagenteil aus der Schicht geholt werden muss.\n\nSelbstlernphase: Alles, was standardisiert und für alle gleich ist. Also Aufbau der Oberfläche, Anmeldung, Navigation, die Grundbegriffe der Disposition in dieser Software und der Weg eines einfachen Auftrags durch das System. Geeignete Formen sind kurze Videos, ein Klick-Rundgang und eine Übungsumgebung mit Testdaten, in der nichts kaputtgehen kann. Der Vorteil: Jede und jeder lernt im eigenen Tempo und zur eigenen Schichtzeit, Wiederholung kostet nichts.\n\nPräsenzphase: Alles, was Rückfragen, Diskussion oder den echten Arbeitsablauf braucht. Also die standortspezifischen Besonderheiten, die Schnittstellen zu vorhandenen Abläufen, Ausnahme- und Störfälle sowie das gemeinsame Durchspielen typischer Tagesabläufe. Sie ist kurz zu halten und setzt die Selbstlernphase voraus – sonst wird sie wieder zur Grundlagenschulung.\n\nMultiplikatoren: Je Standort und Schicht werden einzelne Beschäftigte vorab intensiv geschult. Sie leiten die Präsenzphase vor Ort, sind danach erste Anlaufstelle bei Rückfragen und melden wiederkehrende Probleme gebündelt an das Systemhaus zurück. Damit skaliert die Schulung über Standorte und Schichten hinweg, ohne dass das Systemhaus 300 Personen einzeln erreichen muss. Wichtig ist die Auswahl: Multiplikatoren müssen den täglichen Arbeitsablauf kennen und in ihrer Schicht ansprechbar sein – nicht die Führungsebene.\n\nOrganisatorisch gehören dazu: eine verbindliche Frist für die Selbstlernphase, eine Anwenderdokumentation, die auch nach der Schulung auffindbar ist, und eine Regelung für Beschäftigte, die erst nach der Einführung dazukommen.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Selbstlernphase: Videos, E-Learning bzw. Übungsumgebung im eigenen Tempo und zur eigenen Schichtzeit",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Selbstlernphase",
+              "Selbstlernen",
+              "E-Learning",
+              "Videos",
+              "Übungsumgebung",
+              "eigenes Tempo",
+              "Lernplattform"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Inhalt der Selbstlernphase: standardisierte Grundlagen (Oberfläche, Navigation, Standardfall)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Grundlagen",
+              "Navigation",
+              "Oberfläche",
+              "Standardfall",
+              "Standardabläufe",
+              "Anmeldung",
+              "Bedienung"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Präsenzphase kurz und praxisnah",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Präsenzphase",
+              "Präsenz",
+              "Workshop",
+              "vor Ort"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Inhalt der Präsenzphase: Rückfragen, Ausnahme- und Störfälle, standortspezifische Abläufe",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Rückfragen",
+              "Störfälle",
+              "Ausnahmen",
+              "Ausnahmefälle",
+              "standortspezifisch",
+              "Arbeitsablauf",
+              "Praxis",
+              "Fragen"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Multiplikatoren je Standort und Schicht werden vorab intensiv geschult und leiten die Präsenzphase",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Multiplikatoren",
+              "Multiplikator"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Multiplikatoren sind danach erste Anlaufstelle und melden Probleme gebündelt zurück",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Anlaufstelle",
+              "Ansprechpartner",
+              "Ansprechperson",
+              "Rückmeldung",
+              "Support",
+              "Fragen beantworten"
+            ]
+          ]
+        },
+        {
+          "id": "p7",
+          "text": "Organisatorisch: Frist für die Selbstlernphase, auffindbare Anwenderdokumentation",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Frist",
+              "Dokumentation",
+              "Anwenderdokumentation",
+              "Neueinstellungen",
+              "Testdaten"
+            ]
+          ]
+        }
+      ]
+    },
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -1846,6 +2160,99 @@
     "schwierigkeit": 4,
     "frage": "Ein Systemhaus hat bei einem Pflegedienst mit 40 Beschäftigten eine neue Tourenplanungs-Software eingeführt. Die Einweisung ist erfolgt, das System läuft. Nach drei Wochen häufen sich Störungsmeldungen, die sich als Bedienfehler herausstellen. Die Geschäftsführung wirft dem Systemhaus eine mangelhafte Schulung vor. Beurteilen Sie die Lage und beschreiben Sie ein angemessenes Vorgehen.",
     "musterloesung": "Beurteilung: Gehäufte Bedienfehler nach drei Wochen sind ein Hinweis, aber noch kein Beweis für eine mangelhafte Schulung. Zu prüfen ist zunächst, WAS genau falsch bedient wird und WER betroffen ist. Typische Ursachen: (1) Die Einweisung deckte den tatsächlichen Arbeitsablauf nicht ab – geschult wurde am System, gearbeitet wird anders. (2) Es wurden nicht alle Anwender erreicht (Schichtdienst, Urlaub, Neueinstellungen nach dem Termin). (3) Die Anwenderdokumentation ist vorhanden, aber nicht auffindbar oder nicht auf den Arbeitsablauf bezogen. (4) Das System selbst führt zu Fehlbedienung (unklare Masken) – dann ist es kein Schulungs-, sondern ein Produktthema. Vorgehen: Zuerst die Störungsmeldungen auswerten und nach Bedienfehler-Typ und Person gruppieren – das zeigt, ob es ein flächiges oder ein punktuelles Problem ist. Danach das Gespräch mit der Geschäftsführung auf Fakten stellen, statt den Vorwurf pauschal zurückzuweisen oder pauschal anzuerkennen. Bei flächigen Fehlern eine kurze Nachschulung genau zu diesen Punkten anbieten und die Anwenderdokumentation an den betroffenen Stellen nachbessern; bei einzelnen Personen eine Einzelunterstützung. Für die Anwender, die beim Termin nicht dabei waren, ist eine Einweisung eine NEUE Leistung, die angeboten und beauftragt werden muss – das ist offen anzusprechen, aber nicht der erste Satz im Gespräch. Vertragliche Einordnung: Wurde die vereinbarte Einweisung nachweislich erbracht (Teilnehmerliste, Protokoll, Unterlagen), liegt kein Mangel der Leistung vor; Nachschulung ist dann eine kostenpflichtige Zusatzleistung. War die Einweisung dagegen nachweislich unzureichend – etwa weil ein vereinbarter Inhalt gar nicht behandelt wurde –, handelt es sich um eine mangelhafte Leistung mit Anspruch auf Nachbesserung.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Nicht vorschnell urteilen: Störungsmeldungen auswerten (Art der Bedienfehler, betroffene Personen)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "auswerten",
+              "Auswertung",
+              "analysieren",
+              "gruppieren",
+              "Ursache",
+              "Ursachen",
+              "Fehlertyp"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Mögliche Ursachen: Einweisung deckte den Arbeitsablauf nicht ab, nicht alle Anwender erreicht, Dokumentation oder Masken unklar",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Arbeitsablauf",
+              "nicht alle Anwender",
+              "nicht erreicht",
+              "Schichtdienst",
+              "Neueinstellungen",
+              "Masken"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Nachweise für die erbrachte Einweisung prüfen (Teilnehmerliste, Protokoll): erbracht = kein Mangel, unzureichend = Nachbesserung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Teilnehmerliste",
+              "Protokoll",
+              "Nachweis",
+              "Unterlagen",
+              "Mangel",
+              "mangelhaft",
+              "Nachbesserung"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Gespräch mit dem Kunden auf Fakten stellen, Vorwurf nicht pauschal zurückweisen oder anerkennen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Fakten",
+              "sachlich",
+              "faktenbasiert",
+              "nicht pauschal"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Gezielte Nachschulung und Nachbesserung der Anwenderdokumentation",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Nachschulung",
+              "Nachschulungen",
+              "Schulung",
+              "nachbessern",
+              "Anwenderdokumentation"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Einweisung für nicht erreichte Anwender ist eine neue, zu beauftragende Leistung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "neue Leistung",
+              "Zusatzleistung",
+              "beauftragt",
+              "Angebot",
+              "kostenpflichtig",
+              "Zusatzauftrag"
+            ]
+          ]
+        }
+      ]
+    },
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -2110,43 +2517,44 @@
       "grund": "ZPA 2024: T1-07.01 Konventionalstrafe"
     },
     "modul": "M07",
+    "thema": "Vertragsstörungen & Mängel",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Unternehmen beauftragt die Lohbrück IT-Systeme GmbH mit einer IT-Lösung zum Auftragswert von 20.000 €. Vereinbart ist eine Konventionalstrafe von 0,3 % je Werktag Verzug, maximal 5 % der Auftragssumme. Die Lieferung verspätet sich um 8 Werktage. Berechne die Strafe nach Verzug, die Obergrenze und den fälligen Betrag.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "strafe",
+        "name": "Strafe nach 8 Werktagen in €",
+        "wert": 480.0,
+        "punkte": 1
+      },
+      {
+        "id": "deckel",
+        "name": "Obergrenze (5 %) in €",
+        "wert": 1000.0,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Fällige Konventionalstrafe",
+      "wert": 480,
+      "punkte": 1,
+      "folge": "strafe"
+    },
+    "musterweg": [
+      "Strafe: 20.000 € · 0,3 % · 8 = 480 €",
+      "Obergrenze: 20.000 € · 5 % = 1.000 €",
+      "480 € liegt unter 1.000 €, die Deckelung greift nicht: fällig sind 480 €"
+    ],
+    "erklaerungKurz": "480 € Strafe liegen unter der Obergrenze von 1.000 € – es sind 480 € fällig.",
+    "erklaerungLang": "Die Konventionalstrafe wird je Werktag berechnet und durch die vereinbarte Obergrenze gedeckelt.\n• Strafe: 20.000 € · 0,3 % · 8 = 480 €\n• Obergrenze: 20.000 € · 5 % = 1.000 €\n• 480 € liegt unter 1.000 €, die Deckelung greift nicht: fällig sind 480 €\nMerke: Immer beides ausrechnen: die Strafe und die Obergrenze – fällig ist der kleinere Betrag.",
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörungen",
     "wissenspunkt": {
       "id": "M07-konventionalstrafe",
       "naehe": "kern"
-    },
-    "thema": "Vertragsstörungen & Mängel",
-    "gebiet": "A5",
-    "typ": "freitext",
-    "schwierigkeit": 3,
-    "rechner": true,
-    "frage": "Ein Unternehmen beauftragt die Lohbrück IT-Systeme GmbH mit einer IT-Lösung zum Auftragswert von 20.000 EUR. Vereinbart ist eine Konventionalstrafe von 0,3 % je Werktag Verzug, maximal 5 % der Gesamtsumme. Die Lieferung verspätet sich um 8 Werktage. Berechnen Sie die Konventionalstrafe und prüfen Sie, ob die Deckelung greift.",
-    "musterloesung": "Berechnung Konventionalstrafe: 20.000 EUR × 0,3 % × 8 Werktage = 20.000 × 0,003 × 8 = 480 EUR. Deckelung: 5 % von 20.000 EUR = 1.000 EUR. Da 480 EUR < 1.000 EUR, greift die Deckelung NICHT. Die fällige Konventionalstrafe beträgt 480 EUR. Dies ist wirtschaftlich akzeptabel für das Unternehmen. Bei längeren Verzögerungen (z. B. 17+ Werktagen) würde die Deckelung greifen.",
-    "erklaerungKurz": "Konventionalstrafe: 20.000 × 0,003 × 8 = 480 EUR. Deckelung: 1.000 EUR. 480 EUR liegt unter der Deckelung → 480 EUR sind fällig.",
-    "erklaerungLang": "Konventionalstrafen sind Vorausschätzungen von Schadensersatz für Verzug.\n• Sie erleichtern die Abrechnung, da kein Nachweis eines tatsächlichen Schadens nötig ist.\n• Basis: ein Prozentsatz des Auftragswerts.\n• Zeitfaktor: die Anzahl der Verzugstage.\n• Deckelung: eine maximale Höchstgrenze in Prozent oder als absoluter Betrag.\n• Im gegebenen Fall: 20.000 × 0,003 × 8 = 480 EUR – deutlich unter der Deckelung (1.000 EUR).\nMerke: Kurzzeitverzögerungen (bis ~16 Werktage) sind in dieser Konstellation durch die Deckelung nicht existenzbedrohend für den Auftragnehmer.",
-    "verweis": "Modul 07, Abschnitt 7.1 – Konventionalstrafen-Berechnung und Deckelung",
-    "schluesselbegriffe": {
-      "pflicht": [
-        [
-          "480",
-          "480 EUR"
-        ],
-        [
-          "1.000",
-          "1000"
-        ],
-        [
-          "Deckelung",
-          "gedeckelt",
-          "Höchstgrenze",
-          "maximal"
-        ]
-      ],
-      "kuer": [
-        "Konventionalstrafe",
-        "Werktage",
-        "Verzug",
-        "0,3"
-      ]
     }
   },
   {
@@ -2446,6 +2854,82 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Multiplikator im Kontext von Change Management.",
     "musterloesung": "Ein Multiplikator ist ein geschulter Mitarbeiter, der als interner Trainer fungiert und andere Mitarbeiter bei der Einführung neuer Systeme/Prozesse schult. Im Gegensatz zu externen Trainern (teuer, anonym) sind Multiplikatoren Kolleginnen und Kollegen aus der gleichen Abteilung, die das neue System/die neue Lösung intensiv beherrschen und Fragen von „innen heraus“ beantworten können. Effekt: (1) Kostenersparnis – externe Trainer entfallen; (2) Schneller Wissenstransfer – Kollegen aus derselben Abteilung verstehen Probleme besser; (3) Reduzierter Widerstand – „Wenn die Kollegin am Nachbartisch das schafft, schaffe ich das auch“; (4) Nachhaltigkeit – Multiplikator ist auch nach dem Projekt als Anlaufstelle vor Ort. Klassisches Beispiel: Bei einer Windows-11-Migration werden 20 Power-User geschult, die anschließend je rund 15 Kolleginnen und Kollegen einweisen. So skaliert Schulung ohne externe Kosten.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Geschulter Mitarbeiter, der als interner Trainer sein Wissen an Kollegen weitergibt",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "interner Trainer",
+              "schult",
+              "schulen",
+              "gibt Wissen weiter",
+              "Wissensweitergabe",
+              "Weitergabe",
+              "Multiplikator"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Kommt aus der gleichen Abteilung und ist vor Ort ansprechbar",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Kollege",
+              "Kollegen",
+              "Kolleginnen",
+              "gleiche Abteilung",
+              "derselben Abteilung",
+              "vor Ort"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Spart Kosten gegenüber externen Trainern",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Kosten",
+              "Kostenersparnis",
+              "günstiger",
+              "extern",
+              "externe Trainer"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Verringert Widerstände, erhöht die Akzeptanz",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Akzeptanz",
+              "Widerstand",
+              "Widerstände",
+              "Vertrauen",
+              "Hemmschwelle"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Bleibt nach dem Projekt dauerhaft Anlaufstelle",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Anlaufstelle",
+              "Ansprechpartner",
+              "Nachhaltigkeit",
+              "dauerhaft"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Ein Multiplikator ist ein geschulter Mitarbeiter, der als interner Trainer andere Beschäftigte schult. Dies spart Kosten und schafft lokale Unterstützung.",
     "erklaerungLang": "Ein Multiplikator wird intensiv geschult und gibt sein Wissen vor Ort weiter.\n• Multiplikatoren sind ein Schlüsselelement des Change Management.\n• Sie werden intensiv geschult, z. B. in einem 2-Tages-Workshop.\n• Danach schulen sie ihre Kolleginnen und Kollegen vor Ort, z. B. in einem 2-Stunden-Workshop plus E-Learning.\n• Das ist effizienter, als jeden einzelnen Mitarbeiter extern zu schulen – das wäre viel teurer.\n• Es ist auch wirksamer, als nur zentrale Dokumentation zu verteilen.\n• Ein Multiplikator reduziert außerdem Widerstände: Wenn jemand aus meinem Team mir zeigt, wie es funktioniert, ist das weniger beängstigend als „die IT-Abteilung erzwingt uns etwas Neues“ (IT = Informationstechnik).\nMerke: Multiplikatoren erhalten oft eine Aufwandsentschädigung oder sind im Schichtplan berücksichtigt.",
     "verweis": "Modul 07, Abschnitt 7.5 – Veränderungsprozesse mit Multiplikatoren-Strategie",
@@ -2494,6 +2978,85 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Wartungsvertrag im Kontext von IT-Service.",
     "musterloesung": "Ein Wartungsvertrag ist ein wiederkehrendes Dienstleistungs-Abkommen, das nach Projektabschluss die laufende Instandhaltung und Unterstützung eines Systems regelt. Kernelemente: (1) Umfang – z. B. „24/7-Monitoring, Patch-Management, Incident-Response“; (2) Reaktionszeiten – z. B. „1 Stunde für Critical, 8 Stunden für Standard“; (3) Verfügbarkeits-Garantie – SLA mit z. B. 99,5 % Uptime; (4) Preis – typisch monatlich oder jährlich, z. B. „500 EUR/Monat“. Wartungsverträge unterscheiden sich von Werkverträgen (einmalige Leistung) durch ihre Dauerhaftigkeit. Sie sind für den IT-Anbieter eine Quelle stabiler, wiederkehrender Einnahmen (Recurring Revenue). Beispiel: Nach Netzwerk-Installation wird ein Wartungsvertrag angeboten: „24h Supporthotline, Softwareupdate-Verwaltung, Austausch defekter Hardware bis 5.000 EUR pro Jahr, 600 EUR/Monat“.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Wiederkehrender Dauervertrag nach Projektabschluss für laufende Instandhaltung und Betreuung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Instandhaltung",
+              "laufende Unterstützung",
+              "laufende Betreuung",
+              "Betrieb",
+              "Betriebssicherung"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Leistungsumfang: z. B. Monitoring, Patch-Management, Support, Incident-Response, Hardware-Austausch",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Monitoring",
+              "Patch-Management",
+              "Patches",
+              "Updates",
+              "Incident-Response",
+              "Support",
+              "Hotline",
+              "Hardware-Austausch"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Reaktionszeiten und Verfügbarkeitszusage (SLA)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Reaktionszeit",
+              "Reaktionszeiten",
+              "SLA",
+              "Verfügbarkeit",
+              "Verfügbarkeitsgarantie"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Preis, meist pauschal monatlich oder jährlich",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Preis",
+              "monatlich",
+              "jährlich",
+              "pauschal",
+              "Gebühr",
+              "Vergütung"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Abgrenzung: Dauerleistung statt einmaliger Werkleistung, für den Anbieter wiederkehrende Einnahmen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Dauer",
+              "dauerhaft",
+              "Werkvertrag",
+              "einmalig",
+              "wiederkehrend",
+              "Recurring"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Ein Wartungsvertrag ist eine laufende Servicevereinbarung mit definierten Reaktionszeiten und Verfügbarkeitszielen (SLA), nicht eine einmalige Werkleistung.",
     "erklaerungLang": "Ein Wartungsvertrag ist ein Pauschal-Modell für den laufenden Betrieb und sichert dem Anbieter wiederkehrende Umsätze.\n• Wartungsverträge garantieren dem IT-Anbieter stabile Umsätze (Recurring Revenue = wiederkehrende Einnahmen; IT = Informationstechnik).\n• Nach Abschluss eines Großprojekts wird dem Kunden ein Wartungsvertrag angeboten: „Für monatlich X EUR übernehmen wir die Betriebssicherung.“\n• Monitoring: Server und Netzwerk werden 24/7 überwacht.\n• Patch Management: Updates werden eingespielt.\n• Helpdesk: Support bei Benutzerfragen.\n• Hardware-Austausch: Ersatz defekter Komponenten.\n• SLA-Garantie: z. B. 99,9 % Verfügbarkeit (SLA = Service Level Agreement).\nMerke: Das unterscheidet sich vom ad-hoc-Support, bei dem der Kunde anruft und pro Stunde zahlt.",
     "verweis": "Modul 07, Abschnitt 7.7 – Generierung von Nachfolgeaufträgen (Wartungsverträge)",
@@ -2578,6 +3141,82 @@
     "rechner": true,
     "frage": "Ein Projekt für die Alsterkamp Projektservice GmbH war mit 6 Wochen und 50.000 EUR veranschlagt. Tatsächlich hat es 7 Wochen gedauert (1 Woche Verzögerung durch verspätete Anforderungen des Kunden) und hat 48.000 EUR gekostet (2.000 EUR unter Plan). Nennen Sie zwei Abweichungen und je eine mögliche Ursache. Bewerten Sie das Projekt insgesamt.",
     "musterloesung": "Abweichung 1 – ZEIT: Soll 6 Wochen, Ist 7 Wochen. Abweichung: +1 Woche (16,7 % Überschreitung). Ursache: Verspätete Anforderungs-Freigaben durch Kunde (externe Abhängigkeit). Abweichung 2 – KOSTEN: Soll 50.000 EUR, Ist 48.000 EUR. Abweichung: -2.000 EUR (4 % Ersparnis). Ursache: Effiziente Implementierung oder Einsatz von Automation/Templates, dadurch weniger Stunden nötig. Nachkalkulation: (48.000 / 50.000) × 100 % = 96 % → Wirtschaftlicher als geplant! BEWERTUNG: Gemischte Bilanz. Zeitlich überschritten (Kundenrisiko für Integration/Deployment-Window), aber budgetär besser. Insgesamt akzeptabel, wenn Kundenzufriedenheit stimmt. Lessons Learned: (1) Zukünftig Anforderungs-Prozess mit Kunde vorab klären (Checkliste); (2) Automation-Ansätze funktionieren – weiter ausbauen.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Zeitabweichung: 7 statt 6 Wochen, also 1 Woche (16,7 %) über Plan",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "1 Woche",
+              "eine Woche",
+              "16,7",
+              "16,67"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Ursache der Verzögerung: Der Kunde hat seine Anforderungen verspätet geliefert",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Kunde",
+              "Kunden",
+              "Auftraggeber"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Kostenabweichung: 48.000 € statt 50.000 €, also 2.000 € unter Plan (96 %)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "2.000",
+              "2000",
+              "96"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Ursache der Ersparnis: effizientere Umsetzung, z. B. durch Automatisierung oder Vorlagen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "effizient",
+              "effizientere",
+              "Effizienz",
+              "Automatisierung",
+              "Automation",
+              "automatisiert",
+              "Vorlagen",
+              "Templates",
+              "weniger Stunden",
+              "weniger Aufwand"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Bewertung insgesamt: gemischte Bilanz – wirtschaftlich besser als geplant, aber Termin überschritten",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "gemischt",
+              "gemischte",
+              "teils",
+              "einerseits",
+              "zwar",
+              "sowohl",
+              "positiv und negativ"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Zeitverzug durch Kunden-Abhängigkeit; Kostenersparnis durch Effizienz. Projekt war budgetär erfolgreich, zeitlich aber kritisch.",
     "erklaerungLang": "Soll-Ist-Vergleiche müssen beide Abweichungen analysieren – Zeit und Kosten sind oft gegenläufig.\n• Die Verzögerung entstand extern, weil der Kunde seine Anforderungen verspätet geliefert hat → kein Verschulden des Dienstleisters, aber dennoch ein Zeitrisiko.\n• Die Kostenersparnis entstand durch technische Effizienz – das ist gut.\n• Die Nachkalkulation zeigt wirtschaftlichen Erfolg: 96 % liegt unter Plan.\n• ABER: Eine Woche Verspätung kann erhebliche Konsequenzen haben, z. B. ein verpasstes Deployment-Fenster oder ein verschobenes Folgeprojekt.\n• Die Bewertung muss kontextuell sein: Ist der Kunde zufrieden, unabhängig von der Zeit? Können Nachfolgearbeiten noch durchgeführt werden? War die Zeit-Überschreitung verschuldbar?\nMerke: Diese qualitative Bewertung ergänzt die Zahlen.",
     "verweis": "Modul 07, Abschnitt 7.7 – Soll-Ist-Vergleich und Abweichungsanalyse",
@@ -3301,6 +3940,65 @@
     "schwierigkeit": 3,
     "frage": "Erkläre den Begriff: Falschlieferung (aliud) und grenze sie von der Schlechtleistung ab.",
     "musterloesung": "Eine Falschlieferung liegt vor, wenn der Auftragnehmer eine ANDERE Sache liefert als vertraglich vereinbart – im Recht als aliud bezeichnet. Beispiel: Vereinbart waren 10 Cisco-Switches, geliefert wurden 10 D-Link-Switches. Menge und Qualität können dabei einwandfrei sein; entscheidend ist allein, dass es nicht die vereinbarte Sache ist. Auch technische Gleichwertigkeit ändert daran nichts, solange der Auftraggeber nicht zustimmt. Bei der SCHLECHTLEISTUNG wird dagegen die richtige Sache geliefert, sie erfüllt aber die vereinbarte Beschaffenheit nicht – zum Beispiel erreicht das installierte Netzwerk statt zugesagter 99,5 % nur 95 % Verfügbarkeit. Kurz: Falschlieferung ist ein Fehler in der Art der Leistung, Schlechtleistung ein Fehler in ihrer Qualität. In beiden Fällen kann der Auftraggeber zunächst Nacherfüllung verlangen.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Falschlieferung (aliud): geliefert wird eine andere als die vereinbarte Sache",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "andere Sache",
+              "anderes",
+              "aliud",
+              "nicht die vereinbarte",
+              "andere Ware",
+              "anderes Fabrikat"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Menge und Qualität können einwandfrei sein; technische Gleichwertigkeit ändert nichts, solange der Auftraggeber nicht zustimmt",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "gleichwertig",
+              "Gleichwertigkeit",
+              "Zustimmung",
+              "einwandfrei",
+              "trotzdem"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Schlechtleistung: richtige Sache, aber die vereinbarte Beschaffenheit wird nicht erreicht",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Schlechtleistung",
+              "Beschaffenheit",
+              "Qualität",
+              "Qualitätsmangel",
+              "richtige Sache"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Rechtsfolge zunächst in beiden Fällen: Nacherfüllung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Nacherfüllung",
+              "Nachbesserung",
+              "Ersatzlieferung"
+            ]
+          ]
+        }
+      ]
+    },
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -4456,6 +5154,67 @@
     "schwierigkeit": 3,
     "frage": "Ein Cloud-Service-Anbieter vermietet an die Hehlingen Cloudservice GmbH drei virtuelle Maschinen gegen eine monatliche Gebühr von 2.000 EUR. Die VMs sind konfiguriert und laufen rund um die Uhr. Der Anbieter schuldet eine Verfügbarkeit von 99,5 %. Um welche Vertragsart handelt es sich? Begründen Sie.",
     "musterloesung": "Dies ist ein Servicevertrag (mit SLA) oder – aus vertragsrechtlicher Perspektive – ein Mietvertrag mit Servicevereinbarung. Es ist NICHT: (1) Werkvertrag – es wird kein Werk erstellt, sondern eine laufende Leistung (Betrieb); (2) Kaufvertrag – es gibt keinen Eigentumsübergang; (3) Dienstvertrag im klassischen Sinne – es ist eine Dauerleistung mit definierten Qualitätsstandards. Begründung: Der Anbieter schuldet die VERFÜGBARKEIT einer Leistung (99,5 %), nicht nur Bemühen (wie beim Dienstvertrag). Die monatliche Gebühr ist wiederkehrend (Miet-Struktur). Das SLA mit Verfügbarkeitszusage ist typisch für moderne IT-Service-Verträge und konkretisiert die messbare Servicegüte, ohne die Vertragsart zu ersetzen.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Vertragsart: Servicevertrag mit SLA bzw. Mietvertrag mit Servicevereinbarung",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Servicevertrag",
+              "Mietvertrag",
+              "Dauerleistung",
+              "Servicevereinbarung",
+              "IT-Servicevertrag"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Begründung: Dauerleistung gegen wiederkehrende monatliche Gebühr (Mietstruktur)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "monatliche Gebühr",
+              "wiederkehrend",
+              "laufend",
+              "Dauerleistung",
+              "Miete",
+              "regelmäßig",
+              "Dauerschuldverhältnis"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Der Anbieter schuldet die zugesagte Verfügbarkeit (99,5 %), nicht nur Bemühen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Verfügbarkeit",
+              "99,5",
+              "SLA",
+              "nicht nur Bemühen"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Abgrenzung: kein Werkvertrag (kein Werk), kein Kaufvertrag (kein Eigentumsübergang)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Werkvertrag",
+              "Kaufvertrag",
+              "kein Werk",
+              "Eigentumsübergang",
+              "Dienstvertrag"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Cloud-Miete mit SLA ist ein moderner Servicevertrag – eine Dauerleistung mit definierten Verfügbarkeitskennzahlen.",
     "erklaerungLang": "Ein Cloud-Service-Vertrag mit SLA ist ein Servicevertrag – vertragsrechtlich ein Mietvertrag mit Servicevereinbarung.\n• Das SLA ersetzt die Vertragsart nicht, es konkretisiert die messbare Servicegüte.\n• Miete: monatliche Gebühr, keine Eigentums-Übertragung.\n• Zusage: SLA mit 99,5 % Verfügbarkeit (SLA = Service Level Agreement).\n• Kein Werkvertrag (kein Werk) und kein Kaufvertrag (kein Eigentumsübergang).\n• Wichtig: Der Anbieter schuldet eine Leistung – die Verfügbarkeit –, nicht nur Bemühen.\nMerke: Fällt die Verfügbarkeit unter 99,5 %, hat der Kunde Anspruch auf Service-Credits oder eine Gutschrift – sofern eine Pönale vereinbart ist.",
     "verweis": "Modul 07, Abschnitt 7.1 – Moderner Servicevertrag (Cloud, SaaS, Hosting)",
@@ -4689,6 +5448,69 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Gefahrenübergang (im Kontext der Abnahme).",
     "musterloesung": "Der Gefahrenübergang ist der Zeitpunkt, ab dem der AUFTRAGGEBER das Risiko trägt, wenn das Werk beschädigt, zerstört oder verloren geht. VOR Abnahme: Das Risiko trägt der AUFTRAGNEHMER – wird der Server auf der Baustelle ohne Verschulden eines Beteiligten durch einen Wasserschaden zerstört, muss er trotzdem neu leisten und erhält dafür keine zusätzliche Vergütung. NACH Abnahme: Das Risiko trägt der AUFTRAGGEBER – wenn der Server unmittelbar nach Abnahme durch Blitzschlag zerstört wird, trägt der Auftraggeber den Schaden (es sei denn, es war eine Folge von Mängeln). Der Gefahrenübergang ist AUTOMATISCH mit der Abnahme verbunden (§ 644 BGB). Dies ist bedeutsam für Versicherungen: Nach Abnahme sollte der Auftraggeber die Versicherung auf das neue Werk übertragen.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Zeitpunkt, ab dem der Auftraggeber das Risiko für Beschädigung oder Untergang des Werks trägt",
+          "punkte": 1,
+          "begriffe": [
+            "Auftraggeber",
+            [
+              "Risiko",
+              "Gefahr",
+              "Schaden"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Der Gefahrenübergang erfolgt mit der Abnahme (§ 644 BGB)",
+          "punkte": 1,
+          "begriffe": [
+            "Abnahme",
+            [
+              "Gefahr",
+              "Risiko",
+              "übergeht",
+              "geht über",
+              "Übergang"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Vor der Abnahme trägt der Auftragnehmer das Risiko und muss ggf. neu leisten",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "vor der Abnahme",
+              "vor Abnahme",
+              "Auftragnehmer"
+            ],
+            [
+              "neu leisten",
+              "Risiko",
+              "Gefahr",
+              "trägt",
+              "ohne Vergütung"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Folge: nach der Abnahme sollte der Auftraggeber das Werk versichern",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Versicherung",
+              "versichern",
+              "versichert"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Mit Abnahme geht das Risiko vom Auftragnehmer auf den Auftraggeber über. Ab sofort trägt der Auftraggeber den Schaden, wenn das Werk beschädigt wird.",
     "erklaerungLang": "Der Gefahrenübergang ist der Moment, in dem das Risiko vom Auftragnehmer auf den Auftraggeber wechselt.\n• Solange der Auftragnehmer die Gefahr trägt, muss er bei zufälligem Untergang oder Beschädigung neu leisten – auch ohne eigenes Verschulden, z. B. bei Transport oder Lagerung.\n• Mit der Abnahme vollzieht sich der Wechsel: Der Auftraggeber trägt nun das Risiko.\n• Das hat versicherungsrechtliche Konsequenzen – ab der Abnahme sollte der Auftraggeber das Werk selbst versichern.\nMerke: Rechtlich ist der Gefahrenübergang ein klarer Punkt: Mit der Abnahme – meist durch die Unterschrift unter das Protokoll belegt – geht die Gefahr über (§ 644 BGB).",
     "verweis": "Modul 07, Abschnitt 7.6 – Gefahrenübergang bei Abnahme (§ 644 BGB)",
@@ -4813,6 +5635,72 @@
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Service-Credits im Kontext von Service Level Agreements.",
     "musterloesung": "Service-Credits sind im SLA vereinbarte, pauschale Kompensationen, die automatisch fällig werden, wenn ein Dienstleister die zugesicherten Werte nicht einhält. Beispiel: Ein Cloud-Anbieter garantiert 99,5% Verfügbarkeit. Fällt der Service auf 98,5% (1% Unterschreitung), schuldet der Anbieter automatisch einen Service-Credit, z. B. „2% der monatlichen Gebühr als Gutschrift“ oder „50 EUR Rabatt nächste Rechnung“. Service-Credits sind ein Anreiz für den Dienstleister, die SLA einzuhalten, und eine Kompensation für den Kunden ohne komplizierte Schadensersatz-Prozesse. WICHTIG: Service-Credits ersetzen nicht immer den tatsächlichen Schaden – sie sind oft deutlich günstiger. Ob der Kunde darüber hinaus Schadensersatz verlangen kann, hängt vom Vertrag ab – oft sind die Service-Credits als abschließende Regelung vereinbart. Service-Credits sind aber leichter zu berechnen und schneller auszuzahlen.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Im SLA vereinbarte pauschale Kompensation (Gutschrift) bei verfehlten Zusagen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Gutschrift",
+              "Kompensation",
+              "Rabatt",
+              "Service-Credit",
+              "Entschädigung",
+              "Erstattung"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Pauschal und automatisch fällig, wenn das SLA nicht eingehalten wird",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "automatisch",
+              "pauschal"
+            ],
+            [
+              "nicht eingehalten",
+              "unterschritten",
+              "Verfehlung",
+              "verfehlt",
+              "SLA"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Anreiz für den Dienstleister, kein aufwendiger Schadensnachweis nötig",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Anreiz",
+              "Schadensnachweis",
+              "ohne Nachweis",
+              "einfach berechnen",
+              "schnell"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Ersetzen nicht immer den tatsächlichen Schaden; weitere Ansprüche hängen vom Vertrag ab",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "abschließend",
+              "tatsächlichen Schaden",
+              "weitergehend",
+              "zusätzlicher Schadensersatz",
+              "Bruchteil",
+              "Schadensersatz"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Service-Credits sind automatische Gutschriften, wenn das SLA verfehlt wird – schnelle und unkomplizierte Kompensation ohne Schadensnachweis.",
     "erklaerungLang": "Service-Credits sind vorab definierte, automatisch fällige Gutschriften bei SLA-Verfehlung (SLA = Service Level Agreement).\n• Sie werden im Vertrag vorab festgelegt (Pönale) und sind dann automatisch fällig – keine Diskussion, kein Schadensnachweis nötig.\n• Typische Staffel: „Verfügbarkeit 99,9 %–99,5 %: 5 % der Monatsgebühr zurück“.\n• „Verfügbarkeit 99,4 %–99,0 %: 10 % zurück“.\n• „Unter 99,0 %: 15 % zurück“.\n• Das ist für beide Seiten vorteilhaft: Der Kunde erhält schnelle Entschädigung, und der Dienstleister weiß, wie viel Kompensation maximal kostet.\n• Allerdings sind Service-Credits oft ein Bruchteil des tatsächlichen Schadens. Ein Kunde, dessen E-Commerce-Plattform 10 Stunden ausfällt und 500.000 EUR Umsatz verliert, wird von 10% Service-Credit (z. B. 500 EUR bei 5.000 EUR Monatsgebühr) nicht zufrieden sein.\nMerke: Ob zusätzlich Schadensersatz möglich ist, regelt der Vertrag – Service-Credits sind oft als abschließende Entschädigung vereinbart.",
     "verweis": "Modul 07, Abschnitt 7.1 – Service-Credits bei SLA-Verfehlung",
@@ -4968,37 +5856,37 @@
       "grund": "ZPA 2024: T1-07.07 Nachkalkulation"
     },
     "modul": "M07",
+    "thema": "Soll-Ist & Nachkalkulation",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 4,
+    "frage": "Ein IT-Projekt der Windheim Projektbetreuung GmbH wurde mit 40.000 € Budget geplant. Die Hochrechnung ergab Gesamtkosten von 34.000 €. Davon entfallen 6.000 € Restarbeiten (durch Automatisierung überflüssig), dafür kommen 2.000 € Nacharbeiten hinzu. Berechne die tatsächlichen Gesamtkosten und den Kostenerreichungsgrad in Prozent.",
+    "einheit": "%",
+    "zwischen": [
+      {
+        "id": "ist",
+        "name": "Tatsächliche Gesamtkosten in €",
+        "wert": 30000,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Kostenerreichungsgrad",
+      "wert": 75.0,
+      "punkte": 2,
+      "folge": "ist/40000*100"
+    },
+    "musterweg": [
+      "Tatsächliche Kosten: 34.000 € − 6.000 € + 2.000 € = 30.000 €",
+      "Kostenerreichungsgrad: 30.000 € / 40.000 € · 100 = 75 %"
+    ],
+    "erklaerungKurz": "30.000 € tatsächlich bei 40.000 € Budget: Kostenerreichungsgrad 75 %, also 25 % unter Plan.",
+    "erklaerungLang": "Erst die tatsächlichen Gesamtkosten korrigieren, dann ins Verhältnis zum Budget setzen.\n• Tatsächliche Kosten: 34.000 € − 6.000 € + 2.000 € = 30.000 €\n• Kostenerreichungsgrad: 30.000 € / 40.000 € · 100 = 75 %\nMerke: Entfallene Kosten werden abgezogen, zusätzliche addiert; Bezugsgröße ist das geplante Budget.",
+    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
     "wissenspunkt": {
       "id": "M07-nachkalkulation",
       "naehe": "kern"
-    },
-    "thema": "Soll-Ist & Nachkalkulation",
-    "gebiet": "A5",
-    "typ": "freitext",
-    "schwierigkeit": 4,
-    "rechner": true,
-    "frage": "Ein IT-Projekt der Windheim Projektbetreuung GmbH wurde mit einem Budget von 40.000 EUR geplant. In der Nachkalkulation stellt sich heraus: Die Hochrechnung zum Projektstand ergab Gesamtkosten von 34.000 EUR. Davon sind noch nicht angefallene Restarbeiten über 6.000 EUR entfallen, weil eine Automatisierung sie überflüssig gemacht hat; dafür kamen Nacharbeiten wegen Kundenverzögerungen über 2.000 EUR hinzu. Berechnen Sie: (1) Die tatsächlichen Gesamtkosten, (2) den Kostenerreichungsgrad und (3) bewerten Sie die Wirtschaftlichkeit.",
-    "musterloesung": "(1) Gesamtkosten: 34.000 EUR (Hochrechnung) − 6.000 EUR (entfallene Restarbeiten) + 2.000 EUR (Nacharbeiten) = 30.000 EUR. (2) Kostenerreichungsgrad: (30.000 EUR / 40.000 EUR) × 100 % = 75 %. Das Projekt hat nur 75 % der geplanten Kosten gekostet – 25 % Ersparnis! (3) Bewertung: Wirtschaftlich erfolgreich, aber erklärungsbedürftig. Mit 75 % liegt das Projekt deutlich unter Budget – das kann für gute Effizienz sprechen oder für eine zu großzügige Vorkalkulation. Ursachen: Durch Automatisierung (z. B. Skripte, Deployment-Werkzeuge) konnten manuelle Arbeiten reduziert werden. Die Nacharbeiten (2.000 EUR) wegen Kundenverzögerungen sind üblich und wurden durch die Automatisierungs-Einsparungen mehr als ausgeglichen. Dies ist ein Fall von effizienter, wirtschaftlicher Abwicklung. Lessons Learned: (1) Automatisierung in zukünftige Projekte stärker einplanen; (2) Kundenverzögerungen akzeptieren, aber mit Puffer kalkulieren.",
-    "erklaerungKurz": "Tatsächliche Kosten 30.000 EUR bei 40.000 EUR Budget = 75 % Kostenerreichungsgrad = 25 % Kostenersparnis. Projekt war wirtschaftlich sehr erfolgreich.",
-    "erklaerungLang": "Diese Nachkalkulation zeigt ein komplexes Bild: 30.000 EUR tatsächlich sind nur 75 % des Budgets.\n• Die Hochrechnung weist 34.000 EUR aus und liegt damit bereits unter Budget.\n• Die Automatisierung macht Restarbeiten über 6.000 EUR überflüssig – das ist Mehrwert und zeigt Fachkompetenz.\n• Nacharbeiten kosten 2.000 EUR extra – bei Kundenprojekten normal.\n• Das ist NICHT automatisch gut: Es könnte gute Effizienz bedeuten (positiv) oder schlechte Planung bzw. einen Kalkulationsfehler (negativ – hätte man andere Qualität abgeben sollen?).\n• Sind Qualität und Kundenzufriedenheit in Ordnung, ist es positiv.\nMerke: Dann kann das überschüssige Budget (10.000 EUR) für Gewinn oder zukünftige Puffer eingesetzt werden.",
-    "verweis": "Modul 07, Abschnitt 7.7 – Soll-Ist-Vergleich mit komplexer Kostenanalyse",
-    "schluesselbegriffe": {
-      "pflicht": [
-        [
-          "30.000",
-          "30000"
-        ],
-        [
-          "75",
-          "75 %"
-        ]
-      ],
-      "kuer": [
-        "40.000",
-        "Ersparnis",
-        "Automatisierung",
-        "unter Budget"
-      ]
     }
   },
   {
@@ -5119,6 +6007,65 @@
     "schwierigkeit": 3,
     "frage": "Prokurist Baumann verkauft im Namen der Volkacher Obstverwertung eG ohne weitere Vollmacht das Firmengrundstück an einen Investor. Ist dieses Geschäft wirksam? Erkläre anhand des § 49 HGB.",
     "musterloesung": "Die Prokura berechtigt nach § 49 Abs. 1 HGB grundsätzlich zu allen gewöhnlichen und außergewöhnlichen Geschäften des Handelsgewerbes. Nach § 49 Abs. 2 HGB sind aber die Veräußerung und Belastung von Grundstücken von dieser Berechtigung ausgenommen. Für den Verkauf von Grundstücken braucht ein Prokurist deshalb eine besondere Sondervollmacht, die Baumann hier nicht besitzt. Ohne diese Sondervollmacht ist der Grundstücksverkauf nicht von der Prokura gedeckt und das Geschäft grundsätzlich unwirksam, solange die Geschäftsleitung es nicht nachträglich genehmigt.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Prokura umfasst nach § 49 Abs. 1 HGB grundsätzlich alle gewöhnlichen und außergewöhnlichen Geschäfte",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "49 Abs. 1",
+              "alle Geschäfte",
+              "alle gewöhnlichen",
+              "außergewöhnliche",
+              "gewöhnliche"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Ausnahme nach § 49 Abs. 2 HGB: Veräußerung und Belastung von Grundstücken",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Grundstück",
+              "Grundstücke",
+              "Grundstücks",
+              "Veräußerung",
+              "Belastung",
+              "49 Abs. 2"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Dafür ist eine besondere Sondervollmacht nötig, die Baumann nicht besitzt",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Sondervollmacht",
+              "besondere Vollmacht",
+              "ausdrückliche Vollmacht"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Ergebnis: Geschäft nicht wirksam (schwebend unwirksam) bis zur Genehmigung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "unwirksam",
+              "nicht wirksam",
+              "schwebend",
+              "Genehmigung",
+              "genehmigt"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Die Prokura deckt gewöhnliche und außergewöhnliche Geschäfte (§ 49 Abs. 1 HGB), aber Grundstücksgeschäfte sind nach § 49 Abs. 2 HGB ausgenommen; ohne Sondervollmacht ist der Verkauf unwirksam.",
     "erklaerungLang": "§ 49 Abs. 1 HGB gibt dem Prokuristen eine sehr weitreichende Vertretungsmacht für alle Geschäfte, die der Betrieb eines Handelsgewerbes mit sich bringt. § 49 Abs. 2 HGB schränkt diese Macht jedoch bei besonders bedeutsamen Geschäften ein: Die Veräußerung und Belastung von Grundstücken ist nur mit einer ausdrücklich erteilten Sondervollmacht möglich. Da Baumann keine solche Sondervollmacht besitzt, überschreitet er mit dem Grundstücksverkauf seine Vertretungsmacht. Das Geschäft ist deshalb schwebend unwirksam und wird nur wirksam, wenn die Geschäftsleitung der Volkacher Obstverwertung eG es nachträglich genehmigt.",
     "verweis": "Modul 07, Abschnitt 7.4 – Handlungsvollmacht und Prokura",
@@ -5344,6 +6291,81 @@
     "schwierigkeit": 3,
     "frage": "Ein Prokurist unterschreibt für die Meyer GmbH mit dem Zusatz ‚Meyer GmbH, ppa. Schmidt‘. Beurteilen Sie die formale Richtigkeit dieser Unterschrift.",
     "musterloesung": "Die Unterschrift ist formal richtig. Wer als Prokurist zeichnet, hat der Firma seinen Namen mit einem Zusatz beizufügen, der die Prokura andeutet; üblich und anerkannt ist die Abkürzung ‚ppa.‘ für per procura. Die Unterschrift besteht damit aus drei Bestandteilen, die hier alle vorhanden sind: der Firma des Unternehmens, dem Vertretungszusatz und dem eigenen Namen des Prokuristen. Der Zusatz erfüllt einen doppelten Zweck. Zum einen macht er dem Geschäftspartner erkennbar, dass nicht der Unterzeichner persönlich, sondern die Gesellschaft verpflichtet wird; zum anderen zeigt er den Umfang der Vertretungsmacht an, denn die Prokura ist gesetzlich festgelegt und im Umfang nicht wirksam beschränkbar. Zur Abgrenzung: Ein Handlungsbevollmächtigter zeichnet mit ‚i. V.‘ oder ‚i. A.‘, ein Geschäftsführer oder Vorstand als gesetzlicher Vertreter dagegen ohne Vertretungszusatz. Würde Schmidt nur mit seinem Namen ohne Firma und ohne Zusatz unterschreiben, bestünde die Gefahr, dass er persönlich in Anspruch genommen wird. Bei einer Gesamtprokura müsste zusätzlich ein zweiter Prokurist mitzeichnen; aus dem Sachverhalt ergibt sich dafür kein Anhaltspunkt.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Beurteilung: Die Unterschrift ist formal richtig",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "richtig",
+              "korrekt",
+              "zulässig",
+              "in Ordnung"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "ppa. steht für per procura und kennzeichnet den Prokuristen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "ppa.",
+              "ppa",
+              "per procura"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Bestandteile: Firma, Vertretungszusatz und eigener Name",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Firma",
+              "Name der Gesellschaft",
+              "Gesellschaft"
+            ],
+            [
+              "Zusatz",
+              "Vertretungszusatz",
+              "Name"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Zweck: erkennbar machen, dass die Gesellschaft verpflichtet wird und wie weit die Vertretungsmacht reicht",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Gesellschaft verpflichtet",
+              "Vertretungsmacht",
+              "Vertretung",
+              "Umfang",
+              "erkennbar"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Abgrenzung: Handlungsbevollmächtigte zeichnen mit i. V. oder i. A.",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "i. V.",
+              "i.V.",
+              "i. A.",
+              "i.A.",
+              "Handlungsbevollmächtigter",
+              "in Vollmacht"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Formal richtig: Firma + Vertretungszusatz ‚ppa.‘ + eigener Name. ‚ppa.‘ steht für per procura und ist der Zusatz des Prokuristen; der Handlungsbevollmächtigte zeichnet mit ‚i. V.‘ oder ‚i. A.‘.",
     "erklaerungLang": "Die Zeichnungszusätze sind ein beliebter Prüfungsstoff, weil sie den Umfang der Vertretungsmacht sichtbar machen.\n• ‚ppa.‘ – per procura, zeichnet der Prokurist. Vertretungsmacht gesetzlich festgelegt und nach außen nicht beschränkbar.\n• ‚i. V.‘ – in Vollmacht, zeichnet der Handlungsbevollmächtigte mit weiterreichender Befugnis.\n• ‚i. A.‘ – im Auftrag, zeichnet, wer nur eine Erklärung überbringt oder eng begrenzt bevollmächtigt ist.\n• Ohne Zusatz zeichnen die gesetzlichen Vertreter: Geschäftsführer der GmbH, Vorstand der AG, der Einzelkaufmann selbst.\n• Der Zusatz schützt auch den Unterzeichner: Wer ohne Firma und ohne Zusatz unterschreibt, riskiert die persönliche Inanspruchnahme.\nMerke: Die Firma sagt, WER verpflichtet wird, der Zusatz sagt, WIE WEIT die Vollmacht reicht.",
     "verweis": "Modul 07, Abschnitt 7.4 – Handlungsvollmacht und Prokura",
@@ -5390,6 +6412,80 @@
     "schwierigkeit": 3,
     "frage": "Ein Auszubildender im 2. Lehrjahr soll für den Betrieb kleine Einkäufe bis 500 EUR tätigen dürfen. Welche Art der Vollmacht ist rechtlich passend, und wer darf sie erteilen?",
     "musterloesung": "Passend ist eine Handlungsvollmacht nach § 54 HGB, und zwar in der Ausprägung als Artvollmacht: Sie erlaubt eine bestimmte, wiederkehrende Art von Geschäften – hier Einkäufe – und nicht den gesamten Geschäftsbetrieb. Die betragliche Obergrenze von 500 EUR ist eine Beschränkung im Innenverhältnis, die der Betrieb dem Auszubildenden vorgibt. Eine Prokura kommt ausdrücklich nicht in Betracht: Sie ist im Umfang gesetzlich festgelegt, umfasst auch außergewöhnliche Geschäfte und lässt sich Dritten gegenüber nicht wirksam beschränken; sie wäre für kleine Einkäufe völlig unverhältnismäßig. Erteilen darf die Handlungsvollmacht der Inhaber beziehungsweise bei der GmbH der Geschäftsführer; anders als bei der Prokura kann sie aber auch durch einen selbst Bevollmächtigten erteilt werden, etwa durch einen Prokuristen oder einen Abteilungsleiter mit entsprechender Befugnis. Eine Form ist nicht vorgeschrieben, die Erteilung kann ausdrücklich oder stillschweigend erfolgen; aus Beweisgründen ist Schriftform zu empfehlen. Eine Eintragung ins Handelsregister findet nicht statt, die Handlungsvollmacht ist nicht eintragungsfähig. Zu beachten ist noch: Überschreitet der Auszubildende die 500 EUR, wirkt die interne Grenze gegenüber einem gutgläubigen Dritten nur, wenn dieser sie kannte oder kennen musste.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Passend ist die Handlungsvollmacht (§ 54 HGB)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Handlungsvollmacht",
+              "§ 54",
+              "54 HGB"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Ausprägung Artvollmacht: bestimmte, wiederkehrende Art von Geschäften",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Artvollmacht",
+              "Arthandlungsvollmacht",
+              "bestimmte Art",
+              "bestimmte Geschäfte"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Prokura passt nicht: zu weitreichend, gesetzlich festgelegt und nach außen nicht beschränkbar",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "zu weitreichend",
+              "zu weitgehend",
+              "unverhältnismäßig",
+              "nicht beschränkbar",
+              "nach außen nicht",
+              "gesetzlich festgelegt"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Erteilung durch Inhaber bzw. Geschäftsführer, auch durch Bevollmächtigte",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Inhaber",
+              "Geschäftsführer",
+              "gesetzlicher Vertreter",
+              "Bevollmächtigte",
+              "Prokurist",
+              "Abteilungsleiter"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "500-EUR-Grenze nur im Innenverhältnis; Erteilung formfrei, nicht eintragungsfähig",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Innenverhältnis",
+              "intern",
+              "formfrei",
+              "keine Form",
+              "stillschweigend",
+              "Weisung"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Eine Handlungsvollmacht (Artvollmacht) für Einkäufe, mit interner Betragsgrenze. Erteilen kann sie der Inhaber oder Geschäftsführer – anders als die Prokura auch ein Bevollmächtigter. Keine Form, keine Eintragung.",
     "erklaerungLang": "Die Aufgabe prüft die Wahl der richtigen Vollmachtsart und den Unterschied bei der Erteilung.\n• Arten der Handlungsvollmacht: allgemeine (gesamter Betrieb) · Artvollmacht (bestimmte Geschäftsart, hier Einkauf) · Einzelvollmacht (ein einzelnes Geschäft).\n• Warum keine Prokura: Ihr Umfang ist gesetzlich festgelegt und nach außen nicht beschränkbar. Eine 500-EUR-Grenze ließe sich Dritten gegenüber nicht durchsetzen.\n• Erteilung: Prokura nur durch den Inhaber oder gesetzlichen Vertreter, ausdrücklich. Handlungsvollmacht auch durch Bevollmächtigte und auch stillschweigend.\n• Register: Prokura eintragungsfähig, Handlungsvollmacht nicht.\n• Innen und außen trennen: Die Betragsgrenze ist eine Weisung im Innenverhältnis. Gegenüber einem gutgläubigen Dritten wirkt sie nur bei dessen Kenntnis oder Kennenmüssen.\nMerke: Je kleiner der Auftrag, desto enger die Vollmacht – die Prokura ist kein Ausweis, sondern eine sehr weitreichende Befugnis.",
     "verweis": "Modul 07, Abschnitt 7.4 – Handlungsvollmacht und Prokura",
@@ -5652,6 +6748,54 @@
     "schwierigkeit": 3,
     "frage": "Ein Mitarbeiter beschwert sich: ‚Ich bekomme widersprüchliche Anweisungen von der Fachabteilung und vom Teamleiter.‘ Beurteilen Sie, welches Leitungssystem vorliegen dürfte, und schlagen Sie eine organisatorische Lösung vor.",
     "musterloesung": "Die Beschwerde beschreibt eine Mehrfachunterstellung: Der Mitarbeiter erhält Weisungen aus zwei Richtungen, von der Fachabteilung und vom Teamleiter. Das ist das Kennzeichen des Mehrliniensystems, in dem mehrere Fachvorgesetzte gegenüber derselben Stelle weisungsbefugt sind. Der Vorteil dieses Systems liegt in der Spezialisierung und in kurzen Wegen; sein struktureller Nachteil sind genau die geschilderten Kompetenzkonflikte, weil der Grundsatz der Einheit der Auftragserteilung durchbrochen ist. Denkbar wäre auch eine Matrixorganisation, wenn die zweite Weisungslinie aus einer Projektdimension stammt; dort ist die Doppelunterstellung sogar gewollt. Als organisatorische Lösung bietet sich der Übergang zu einem Stabliniensystem an: Die Fachabteilung wird zur Stabsstelle, die fachlich berät, aber keine Weisungsbefugnis mehr gegenüber operativen Stellen hat; verbindliche Anweisungen kommen dann ausschließlich vom Teamleiter aus der Linie. Bleibt die Doppelunterstellung fachlich gewollt, ist die Alternative eine klare Abgrenzung der Weisungsbereiche in einer Kompetenzregelung: Der Teamleiter entscheidet über Einsatz, Zeit und Priorität, die Fachabteilung nur über die fachliche Methode, und für den Konfliktfall wird eine Eskalationsinstanz benannt.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Diagnose: Mehrliniensystem bzw. Mehrfachunterstellung",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Mehrliniensystem",
+              "Mehrlinien",
+              "Mehrfachunterstellung"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Folge: Weisungen von zwei Vorgesetzten widersprechen sich, Einheit der Auftragserteilung ist durchbrochen (Kompetenzkonflikte)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Kompetenzkonflikt",
+              "Kompetenzkonflikte",
+              "widersprüchlich",
+              "Einheit der Auftragserteilung",
+              "zwei Vorgesetzte",
+              "Doppelunterstellung"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Lösung: eindeutige Weisungsstruktur, z. B. Stabliniensystem (Fachabteilung berät nur) oder klare Kompetenzabgrenzung mit Eskalationsweg",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Stablinie",
+              "Stabliniensystem",
+              "Stabsstelle",
+              "Kompetenzregelung",
+              "Abgrenzung",
+              "Weisungsbereiche",
+              "Eskalation",
+              "Zuständigkeiten"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Widersprüchliche Weisungen aus zwei Richtungen sind das Kennzeichen des Mehrliniensystems. Lösung: Fachabteilung zur beratenden Stabsstelle machen (Stablinie) oder die Weisungsbereiche klar abgrenzen.",
     "erklaerungLang": "Die Aufgabe verlangt zwei Schritte: erkennen, welches System vorliegt, und einen Vorschlag machen.\n• Diagnose: Weisungen von zwei Vorgesetzten gleichzeitig gibt es nur bei Mehrfachunterstellung, also im Mehrlinien- oder im Matrixsystem. Kompetenzkonflikte sind dort strukturell angelegt, kein Zufall.\n• Der Unterschied: Im Mehrliniensystem stammen beide Linien aus der Fachdimension, in der Matrix aus zwei Dimensionen (Funktion und Projekt).\n• Lösung A – Stablinie: Die Fachabteilung berät, weist aber nicht mehr an. Die Weisungsbefugnis liegt eindeutig in der Linie.\n• Lösung B – Kompetenzabgrenzung: Doppelunterstellung bleibt, aber jede Linie bekommt einen eigenen, klar beschriebenen Weisungsbereich plus Eskalationsweg.\n• Was NICHT hilft: mehr Personal oder ein Ticketsystem. Der Fehler steckt in der Aufbauorganisation, nicht in der Kapazität.\nMerke: Widersprüchliche Anweisungen sind ein Strukturproblem – wer sie mit Kommunikation lösen will, behandelt das Symptom.",
     "verweis": "Modul 07, Abschnitt 7.4 – Leitungssysteme der Aufbauorganisation",
@@ -5784,6 +6928,56 @@
     "schwierigkeit": 3,
     "frage": "Im Support der Wallendorfer Systemhaus GmbH werden Kundenaufträge stark verzögert. Skizzieren Sie zwei Hebel innerhalb der Aufbauorganisation, mit denen sich die Wertschöpfung verbessern lässt, und begründen Sie jeweils.",
     "musterloesung": "Ein erster Hebel ist die Verringerung der Hierarchiestufen zwischen Support und Entscheidung. Muss ein Mitarbeitender für jede Ersatzteilbestellung oder Kulanzentscheidung eine Instanz höher fragen, entstehen Liege- und Wartezeiten, die keinen Wert schaffen; werden Entscheidungsbefugnisse bis zu einer festen Wertgrenze auf die Sachbearbeiterstelle verlagert, sinkt die Durchlaufzeit, ohne dass zusätzliche Vorleistungen eingekauft werden müssen – die Wertschöpfung je Auftrag steigt. Ein zweiter Hebel ist die eindeutige Zuordnung der Weisungswege. Erhält der Support Anweisungen sowohl vom Teamleiter als auch aus den Fachabteilungen, entstehen Kompetenzkonflikte und Doppelarbeit; die Umstellung auf eindeutige Zuständigkeiten, etwa durch ein Stabliniensystem mit klar beratender statt weisungsbefugter Fachabteilung, beseitigt widersprüchliche Aufträge. Ergänzend lässt sich die Aufgabensynthese neu ausrichten: Werden Stellen nach Kundengruppen statt nach Verrichtungen gebildet, entfallen Übergaben zwischen Stellen, die jeweils Wartezeit und Fehlerrisiko erzeugen. Alle drei Ansätze setzen an der Struktur an und nicht an zusätzlichem Personal, senken also die unproduktiven Anteile der Durchlaufzeit.",
+    "punkteliste": {
+      "nennungen": 2,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Hebel: weniger Hierarchiestufen bzw. Entscheidungsbefugnis verlagern, damit entfallen Wartezeiten",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Hierarchie",
+              "Hierarchiestufen",
+              "Entscheidungsbefugnis",
+              "Entscheidungsbefugnisse",
+              "Entscheidungskompetenz",
+              "Instanzen"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Hebel: eindeutige Weisungswege, damit keine widersprüchlichen Aufträge und Doppelarbeit entstehen",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Weisungswege",
+              "Weisungsbefugnis",
+              "Weisungssystem",
+              "Stablinie",
+              "eindeutige Zuständigkeiten",
+              "Kompetenzkonflikte"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Hebel: Stellen nach Kundengruppen statt Verrichtungen bilden, weniger Übergaben",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Kundengruppen",
+              "Aufgabensynthese",
+              "Stellenbildung",
+              "Übergaben",
+              "Objektprinzip",
+              "ganzheitlich"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Hebel der Aufbauorganisation sind flachere Hierarchien mit verlagerter Entscheidungsbefugnis und eindeutige Weisungswege. Beide senken Warte- und Abstimmungszeiten, ohne Vorleistungen zu erhöhen.",
     "erklaerungLang": "Die Aufgabe verlangt ausdrücklich Hebel der Aufbauorganisation – also an der Struktur, nicht am Ablauf oder am Personalbestand.\n• Entscheidungsbefugnis verlagern: Jede Rückfrage nach oben ist Wartezeit ohne Wertzuwachs. Eine Wertgrenze, bis zu der die Stelle selbst entscheidet, wirkt sofort.\n• Weisungswege eindeutig machen: Widersprüchliche Anweisungen aus Linie und Fachabteilung sind das Kennzeichen des Mehrliniensystems und erzeugen Doppelarbeit.\n• Stellen nach Kundengruppen statt nach Verrichtungen bilden: Jede Übergabe zwischen Stellen kostet Zeit und erzeugt Fehlerrisiko.\n• Der Bezug zur Wertschöpfung: Sie ist der Unterschied zwischen Leistungswert und Vorleistungen. Strukturhebel senken die unproduktive Zeit, ohne die Vorleistungen zu erhöhen.\nMerke: Wer bei einer Organisationsaufgabe mehr Personal fordert, hat die Frage nach der Struktur nicht beantwortet.",
     "verweis": "Modul 07, Abschnitt 7.4 – Handlungs- und Entscheidungsspielräume (Aufbauorganisation als Hebel)",
@@ -6312,6 +7506,114 @@
     "schwierigkeit": 4,
     "frage": "Nach einem erfolgreichen 3-Monats-Projekt (Migration von 50 Arbeitsplätzen auf Windows 11) bieten Sie dem Kunden einen Wartungsvertrag an. Beschreiben Sie, welche Leistungen dieser Vertrag enthalten sollte und welche wirtschaftlichen Vorteile er für Ihr Unternehmen hat.",
     "musterloesung": "Leistungen: (1) Laufende Sicherheits-Updates: Monatliche Patches, Treiber-Updates, regelmäßige Vulnerability-Scans. (2) Benutzer-Support und Monitoring: Helpdesk (Mo-Fr 8-17:00) für Anfragen, Probleme, Schulung neuer User; Überwachung der Systeme mit Notfall-Support. (3) Präventive Wartung: quartalsweise Kontrollen vor Ort (Hardware-Zustand, Festplattenbelegung, Backup-Funktion). (4) Hardware-Erneuerung: Budget für Austausch ausgefallener Komponenten (z. B. RAM, HDD). (5) Dokumentation: Aktualisierung der IT-Bestandsliste und Sicherheitsdokumentation. Wirtschaftliche Vorteile: (1) Planbare Einnahmen: Monatlich 2.000–3.000 € (z. B. 50 mal 40–60 €/Monat/PC). (2) Customer Lifetime Value: Wartung über 5 Jahre = 120.000–180.000 € Zusatzerlös. (3) Langzeitbindung: Kunde ist durch Wartung gebunden, Up- und Cross-Selling fallen leichter. (4) Fehler-Minimierung: Präventive Wartung reduziert teure Notfall-Einsätze. (5) Ressourcen-Effizienz: Geplante Arbeit vs. ad-hoc Support ist planbar und kosteneffizient.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Leistung: Support bzw. Helpdesk und Monitoring",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Support",
+              "Helpdesk",
+              "Monitoring",
+              "Notfall-Support",
+              "Notfall",
+              "SLA"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Leistung: laufende Updates und Sicherheits-Patches",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Update",
+              "Updates",
+              "Patch",
+              "Patches",
+              "Sicherheits-Updates",
+              "Vulnerability"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Leistung: präventive Wartung mit regelmäßigen Kontrollen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "präventive",
+              "Prävention",
+              "quartalsweise",
+              "regelmäßige Kontrollen",
+              "Kontrollen vor Ort"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Leistung: Hardware-Austausch und aktuelle Dokumentation",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Hardware",
+              "Austausch",
+              "Dokumentation",
+              "Bestandsliste",
+              "Erneuerung"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Vorteil: planbare, wiederkehrende Einnahmen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "planbare Einnahmen",
+              "wiederkehrende Einnahmen",
+              "Recurring",
+              "Umsatz",
+              "Einnahmen",
+              "monatlich"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Vorteil: Kundenbindung, Cross- und Up-Selling, Folgeaufträge",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Kundenbindung",
+              "Langzeitbindung",
+              "Customer Lifetime Value",
+              "Cross-Selling",
+              "Up-Selling",
+              "Nachfolgeaufträge",
+              "Folgeaufträge"
+            ]
+          ]
+        },
+        {
+          "id": "p7",
+          "text": "Vorteil: weniger teure Notfalleinsätze, planbare Auslastung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Notfall",
+              "ad-hoc",
+              "planbar",
+              "Ressourcen",
+              "Auslastung",
+              "kosteneffizient"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Wartungsvertrag = wiederholbare Einnahmen + Kundenbindung + Fehler-Prävention + Effizienz.",
     "erklaerungLang": "Nach einem großen Projekt ist der optimale Moment für einen Wartungsvertrag.\n• Wartungsverträge sind wirtschaftlich attraktiv, weil sie Einnahmen stabilisieren – unabhängig von Projekten – und die Kundenbeziehung vertiefen.\n• Nach einer Migration hat der Kunde gerade massiv in IT investiert und braucht Kontinuität (IT = Informationstechnik).\n• Ein Supportvertrag für 50 PCs kann 2.000–3.000 €/Monat generieren.\n• Über 5 Jahre sind das 120.000–180.000 € Zusatzumsatz – deutlich effizienter, als ständig neue Projekte zu akquirieren.\nMerke: Präventive Wartung (monatliche Checks, Updates) reduziert außerdem ad-hoc-Notfallkosten und Ausfallzeiten für den Kunden.",
     "verweis": "Modul 07, Abschnitt 7.7 – Service und Wartungsverträge als Geschäftsmodell",
@@ -6495,6 +7797,68 @@
     "schwierigkeit": 3,
     "frage": "Formulieren Sie für die Glückstadt Fischverarbeitung GmbH Mission, Vision und Leitbild sowie mindestens zwei konkrete Nachhaltigkeitsziele (ein ökologisches, ein soziales).",
     "musterloesung": "Mission: „Die Glückstadt Fischverarbeitung GmbH verarbeitet Fisch aus regionaler und zertifizierter Fischerei zu Frischeprodukten für den Lebensmitteleinzelhandel im norddeutschen Raum.“ Vision: „Wir wollen ein Betrieb sein, der hochwertige Lebensmittel herstellt, ohne die Bestände zu übernutzen, von denen er lebt.“ Leitbild: „Wir arbeiten nach den Grundsätzen von Qualität, Rückverfolgbarkeit und Verantwortung gegenüber Mensch und Meer.“ Konkrete Nachhaltigkeitsziele: (1) Bis 2030 den Energie- und Wasserverbrauch je Tonne Fertigware um 30 % senken, durch Wärmerückgewinnung in der Kühlkette und geschlossene Wasserkreisläufe (ökologisches Ziel). (2) Die Ausbildungsquote auf 10 % erhöhen und jeder Beschäftigten mindestens 5 Weiterbildungstage im Jahr ermöglichen, auch in der Produktion (soziales Ziel).",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Mission: was das Unternehmen für wen tut (konkret formuliert)",
+          "punkte": 1,
+          "begriffe": [
+            "Mission"
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Vision: wohin das Unternehmen will (inspirierend formuliert)",
+          "punkte": 1,
+          "begriffe": [
+            "Vision"
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Leitbild: Werte und Grundsätze des Handelns",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Leitbild",
+              "Werte",
+              "Grundsätze"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Konkretes ökologisches Nachhaltigkeitsziel (z. B. Energie-, Wasser- oder CO2-Reduktion)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "ökologisch",
+              "CO2",
+              "Energie",
+              "Wasser",
+              "Recycling",
+              "Verbrauch"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Konkretes soziales Nachhaltigkeitsziel (z. B. Ausbildung, Weiterbildung, Arbeitsbedingungen)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "sozial",
+              "Ausbildung",
+              "Ausbildungsquote",
+              "Weiterbildung",
+              "Arbeitsbedingungen",
+              "Gesundheit"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "Mission, Vision und Leitbild sind drei Ebenen: was wir tun, wohin wir wollen, nach welchen Grundsätzen. Messbare Nachhaltigkeitsziele machen sie prüfbar.",
     "erklaerungLang": "Mission, Vision und Leitbild sind drei Ebenen, die zusammenpassen müssen: Mission konkret, Vision inspirierend, Leitbild mit gelebten Werten.\n• Mission beantwortet, was wir für wen tun – und ist konkret.\n• Vision beantwortet, wohin wir gehen – und ist inspirierend.\n• Das Leitbild nennt Werte und Grundsätze – sie müssen gelebt werden, nicht nur aufgeschrieben.\n• Nachhaltigkeitsziele sollten alle drei Säulen abdecken; hier ökologisch (Energie und Wasser) und sozial (Ausbildung und Weiterbildung).\n• Der ökologische Aspekt muss zum Betrieb passen: In der Lebensmittelverarbeitung sind das Energie, Wasser und Herkunft der Rohware – nicht allgemeine Digitalisierungsziele.\n• Der soziale Aspekt zeigt den Mitarbeiter-Fokus: Bindung und Kompetenz.\nMerke: Ein Leitbild ist nicht nur Marketing, sondern Verhaltenskompass für Entscheidungen.",
     "verweis": "Modul 07, Abschnitt 7.2 – Leitbild und Nachhaltigkeitsziele",
@@ -7750,6 +9114,87 @@
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Umfeld"
   },
   {
+    "id": "M07-997",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA-Rechnung"
+    },
+    "modul": "M07",
+    "thema": "SLA & Servicevertrag",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Servicevertrag sichert für einen Monat mit 30 Tagen bei Betrieb rund um die Uhr eine Verfügbarkeit von 99,5 % zu. In diesem Monat fiel der Dienst insgesamt 5 Stunden aus. Berechne, um wie viele Minuten die zulässige Ausfallzeit überschritten wurde.",
+    "einheit": "min",
+    "zwischen": [
+      {
+        "id": "std",
+        "name": "Stunden im Monat",
+        "wert": 720,
+        "punkte": 1
+      },
+      {
+        "id": "zul",
+        "name": "Zulässige Ausfallzeit in Stunden",
+        "wert": 3.6,
+        "punkte": 1,
+        "folge": "std*0.005"
+      },
+      {
+        "id": "zulmin",
+        "name": "Zulässige Ausfallzeit in Minuten",
+        "wert": 216,
+        "punkte": 1,
+        "folge": "zul*60"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Überschreitung",
+      "wert": 84,
+      "punkte": 1,
+      "folge": "300-zulmin"
+    },
+    "wege": [
+      {
+        "std": {
+          "wert": 43200,
+          "folge": "30*24*60"
+        },
+        "zul": {
+          "wert": 216,
+          "folge": "std*0.005"
+        },
+        "zulmin": "zul"
+      },
+      {
+        "zulmin": {
+          "wert": 1.4,
+          "folge": "5-zul"
+        },
+        "e": {
+          "wert": 84,
+          "folge": "zulmin*60"
+        }
+      }
+    ],
+    "musterweg": [
+      "30 · 24 = 720 Std.",
+      "720 · 0,005 = 3,6 Std.",
+      "3,6 · 60 = 216 min",
+      "5 · 60 − 216 = 84 min"
+    ],
+    "erklaerungKurz": "0,5 % von 720 Stunden sind 3,6 Stunden = 216 Minuten erlaubt; 300 Minuten Ausfall überschreiten das um 84 Minuten.",
+    "erklaerungLang": "Erlaubte Ausfallzeit = Gesamtzeit · (1 − Verfügbarkeit).\n• Gesamtzeit: 30 Tage · 24 h = 720 h.\n• Erlaubter Ausfall: 720 h · 0,5 % = 3,6 h = 216 min.\n• Tatsächlicher Ausfall: 5 h = 300 min.\n• Überschreitung: 300 min − 216 min = 84 min.\nMerke: 99,5 % Verfügbarkeit heißt 0,5 % erlaubte Ausfallzeit; erst alles in Minuten umrechnen, dann abziehen.",
+    "verweis": "Modul 07, Abschnitt 7.1 SLA & Servicevertrag",
+    "wissenspunkt": {
+      "id": "M07-sla-verfuegbarkeit",
+      "naehe": "kern"
+    }
+  },
+  {
     "id": "M07-998",
     "pruefungsteil": "AP1",
     "modul": "M07",
@@ -7798,5 +9243,811 @@
       "id": "M07-nachkalkulation",
       "naehe": "kern"
     }
+  },
+  {
+    "id": "M07-990",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA"
+    },
+    "modul": "M07",
+    "thema": "SLA & Servicevertrag",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Wittmund Energieversorgung AG vereinbart in einem SLA eine Verfügbarkeit von 99,8 %. Der Monat hat 30 Tage. Berechne die Gesamtstunden des Monats, die höchstens erlaubte Ausfallzeit in Stunden und in Minuten.",
+    "einheit": "min",
+    "zwischen": [
+      {
+        "id": "ges",
+        "name": "Gesamtstunden im Monat",
+        "wert": 720,
+        "punkte": 1
+      },
+      {
+        "id": "h",
+        "name": "Erlaubte Ausfallzeit in Stunden",
+        "wert": 1.44,
+        "punkte": 1,
+        "folge": "ges*0.002"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Erlaubte Ausfallzeit in Minuten",
+      "wert": 86.4,
+      "punkte": 1,
+      "folge": "h*60"
+    },
+    "musterweg": [
+      "Gesamtzeit: 30 · 24 h = 720 h",
+      "Ausfallanteil 0,2 %: 720 h · 0,002 = 1,44 h",
+      "In Minuten: 1,44 h · 60 = 86,4 min"
+    ],
+    "erklaerungKurz": "720 h · 0,2 % = 1,44 h = 86,4 Minuten erlaubte Ausfallzeit je Monat.",
+    "erklaerungLang": "Erlaubte Ausfallzeit = Gesamtzeit · (1 − Verfügbarkeit).\n• Gesamtzeit: 30 · 24 h = 720 h\n• Ausfallanteil 0,2 %: 720 h · 0,002 = 1,44 h\n• In Minuten: 1,44 h · 60 = 86,4 min\nMerke: Der Ausfallanteil ist 100 % minus Verfügbarkeit (hier 0,2 % = 0,002).",
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
+    "wissenspunkt": {
+      "id": "M07-sla-verfuegbarkeit",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M07-989",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA"
+    },
+    "modul": "M07",
+    "thema": "SLA & Servicevertrag",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein SLA garantiert 99,95 % Verfügbarkeit. Der Monat hat 30 Tage. Berechne die Gesamtminuten des Monats und die höchstens erlaubte Ausfallzeit in Minuten.",
+    "einheit": "min",
+    "zwischen": [
+      {
+        "id": "ges",
+        "name": "Gesamtminuten im Monat",
+        "wert": 43200,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Erlaubte Ausfallzeit in Minuten",
+      "wert": 21.6,
+      "punkte": 1,
+      "folge": "ges*0.0005"
+    },
+    "musterweg": [
+      "Gesamtzeit: 30 · 24 · 60 = 43.200 min",
+      "Ausfallanteil 0,05 % = 0,0005: 43.200 min · 0,0005 = 21,6 min"
+    ],
+    "erklaerungKurz": "43.200 min · 0,05 % = 21,6 Minuten Ausfallzeit je Monat.",
+    "erklaerungLang": "Die erlaubte Ausfallzeit ergibt sich aus dem Anteil, der an der Verfügbarkeit fehlt.\n• Gesamtzeit: 30 · 24 · 60 = 43.200 min\n• Ausfallanteil 0,05 % = 0,0005: 43.200 min · 0,0005 = 21,6 min\nMerke: 100 % − 99,95 % = 0,05 % = 0,0005 als Faktor.",
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
+    "wissenspunkt": {
+      "id": "M07-sla-verfuegbarkeit",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M07-988",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Konventionalstrafe"
+    },
+    "modul": "M07",
+    "thema": "Vertragsstörungen & Mängel",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Auftrag an die Tiedemann Netzwerktechnik GmbH über 60.000 € ist mit einer Konventionalstrafe von 0,4 % des Auftragswerts je Werktag Verzug geregelt, maximal 5 % der Auftragssumme. Die Lieferung verspätet sich um 14 Werktage. Berechne die Strafe nach Verzug, die Obergrenze und den fälligen Betrag.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "strafe",
+        "name": "Strafe nach 14 Werktagen in €",
+        "wert": 3360.0,
+        "punkte": 1
+      },
+      {
+        "id": "deckel",
+        "name": "Obergrenze (5 %) in €",
+        "wert": 3000.0,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Fällige Konventionalstrafe",
+      "wert": 3000,
+      "punkte": 1,
+      "folge": "deckel"
+    },
+    "musterweg": [
+      "Strafe: 60.000 € · 0,4 % · 14 = 3.360 €",
+      "Obergrenze: 60.000 € · 5 % = 3.000 €",
+      "3.360 € übersteigt 3.000 €, die Deckelung greift: fällig sind 3.000 €"
+    ],
+    "erklaerungKurz": "Die errechnete Strafe (3.360 €) übersteigt die Obergrenze – fällig sind 3.000 €.",
+    "erklaerungLang": "Die Konventionalstrafe wird je Werktag berechnet und durch die vereinbarte Obergrenze gedeckelt.\n• Strafe: 60.000 € · 0,4 % · 14 = 3.360 €\n• Obergrenze: 60.000 € · 5 % = 3.000 €\n• 3.360 € übersteigt 3.000 €, die Deckelung greift: fällig sind 3.000 €\nMerke: Fällig ist immer der kleinere Betrag aus Strafe und Obergrenze.",
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörungen",
+    "wissenspunkt": {
+      "id": "M07-konventionalstrafe",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M07-987",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Verzug"
+    },
+    "modul": "M07",
+    "thema": "Vertragsstörungen & Mängel",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 4,
+    "frage": "Ein Kunde beauftragt die Hinrichs Infrastrukturservice GmbH mit einer Migration (Auftragswert 70.000 €, Lieferfrist 10 Wochen). Es gibt 6 Wochen Verzug. Vereinbart sind 400 € Konventionalstrafe je Woche, höchstens 5 % des Auftragswerts. Berechne die Strafe nach Verzug, die Obergrenze und den fälligen Betrag.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "strafe",
+        "name": "Strafe nach 6 Wochen in €",
+        "wert": 2400,
+        "punkte": 1
+      },
+      {
+        "id": "deckel",
+        "name": "Obergrenze (5 %) in €",
+        "wert": 3500.0,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Fällige Konventionalstrafe",
+      "wert": 2400,
+      "punkte": 1,
+      "folge": "strafe"
+    },
+    "musterweg": [
+      "Strafe: 6 · 400 € = 2.400 €",
+      "Obergrenze: 70.000 € · 5 % = 3.500 €",
+      "2.400 € liegt unter 3.500 €, die Deckelung greift nicht: fällig sind 2.400 €"
+    ],
+    "erklaerungKurz": "2.400 € Strafe liegen unter der Obergrenze von 3.500 € – 2.400 € sind fällig.",
+    "erklaerungLang": "Bei Verzug fällt die vereinbarte Strafe je Woche an, begrenzt durch die Obergrenze.\n• Strafe: 6 · 400 € = 2.400 €\n• Obergrenze: 70.000 € · 5 % = 3.500 €\n• 2.400 € liegt unter 3.500 €, die Deckelung greift nicht: fällig sind 2.400 €\nMerke: Beide Werte ausrechnen und vergleichen – nur wenn die Strafe die Obergrenze übersteigt, greift die Deckelung.",
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörungen",
+    "wissenspunkt": {
+      "id": "M07-konventionalstrafe",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M07-986",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA"
+    },
+    "modul": "M07",
+    "thema": "SLA & Servicevertrag",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Cloud-Dienst sichert im SLA 99,9 % Verfügbarkeit pro Jahr (365 Tage) zu. Berechne die Gesamtstunden des Jahres und die höchstens erlaubte Ausfallzeit in Stunden.",
+    "einheit": "h",
+    "zwischen": [
+      {
+        "id": "ges",
+        "name": "Gesamtstunden im Jahr",
+        "wert": 8760,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Erlaubte Ausfallzeit in Stunden",
+      "wert": 8.76,
+      "punkte": 1,
+      "folge": "ges*0.001"
+    },
+    "musterweg": [
+      "Gesamtzeit: 365 · 24 = 8.760 h",
+      "Ausfallanteil 0,1 % = 0,001: 8.760 h · 0,001 = 8,76 h"
+    ],
+    "erklaerungKurz": "8.760 h · 0,1 % = 8,76 Stunden Ausfallzeit je Jahr.",
+    "erklaerungLang": "Erlaubte Ausfallzeit = Gesamtzeit · (1 − Verfügbarkeit).\n• Gesamtzeit: 365 · 24 = 8.760 h\n• Ausfallanteil 0,1 % = 0,001: 8.760 h · 0,001 = 8,76 h\nMerke: 99,9 % Verfügbarkeit erlauben 0,1 % Ausfall – im Jahr knapp 9 Stunden.",
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
+    "wissenspunkt": {
+      "id": "M07-sla-verfuegbarkeit",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M07-985",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Nachkalkulation"
+    },
+    "modul": "M07",
+    "thema": "Soll-Ist & Nachkalkulation",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Projekt war mit 45.000 € Kosten geplant. Tatsächlich entstanden 49.500 €. Berechne die Kostenabweichung in Euro und den Kostenerreichungsgrad der Nachkalkulation in Prozent.",
+    "einheit": "%",
+    "zwischen": [
+      {
+        "id": "abw",
+        "name": "Kostenabweichung in €",
+        "wert": 4500,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Kostenerreichungsgrad",
+      "wert": 110.0,
+      "punkte": 2,
+      "folge": "(45000+abw)/45000*100"
+    },
+    "musterweg": [
+      "Abweichung: 49.500 € − 45.000 € = 4.500 €",
+      "Kostenerreichungsgrad: 49.500 € / 45.000 € · 100 = 110 %"
+    ],
+    "erklaerungKurz": "49.500 € gegen 45.000 € Plan: 110 % Kostenerreichungsgrad, also 10 % über Plan.",
+    "erklaerungLang": "Der Kostenerreichungsgrad setzt die Ist-Kosten ins Verhältnis zu den geplanten Kosten.\n• Abweichung: 49.500 € − 45.000 € = 4.500 €\n• Kostenerreichungsgrad: 49.500 € / 45.000 € · 100 = 110 %\nMerke: Über 100 % heißt teurer als geplant; Bezugsgröße ist immer der Plan.",
+    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
+    "wissenspunkt": {
+      "id": "M07-nachkalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M07-984",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA-Rechnung"
+    },
+    "modul": "M07",
+    "thema": "SLA & Servicevertrag",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Cloud-Service-Provider verspricht eine Verfügbarkeit von 99,7 % pro Jahr (365 Tage zu 24 Stunden). Berechne die höchstens zulässige Ausfallzeit in Stunden (zwei Nachkommastellen) und in Minuten (eine Nachkommastelle).",
+    "einheit": "min",
+    "zwischen": [
+      {
+        "id": "ges",
+        "name": "Gesamtstunden im Jahr",
+        "wert": 8760,
+        "punkte": 1
+      },
+      {
+        "id": "h",
+        "name": "Zulässige Ausfallzeit in Stunden",
+        "wert": 26.28,
+        "punkte": 1,
+        "toleranz": 0.01,
+        "folge": "ges*0.003"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Zulässige Ausfallzeit in Minuten",
+      "wert": 1576.8,
+      "punkte": 1,
+      "toleranz": 0.1,
+      "folge": "h*60"
+    },
+    "musterweg": [
+      "Gesamtzeit: 365 · 24 = 8.760 h",
+      "Ausfallanteil 0,3 %: 8.760 h · 0,003 = 26,28 h",
+      "In Minuten: 26,28 h · 60 = 1.576,8 min"
+    ],
+    "erklaerungKurz": "8.760 h · 0,3 % = 26,28 h = 1.576,8 Minuten Ausfallzeit pro Jahr.",
+    "erklaerungLang": "Die zulässige Ausfallzeit ist der Anteil der Gesamtzeit, der an 100 % Verfügbarkeit fehlt.\n• Gesamtzeit: 365 · 24 = 8.760 h\n• Ausfallanteil 0,3 %: 8.760 h · 0,003 = 26,28 h\n• In Minuten: 26,28 h · 60 = 1.576,8 min\nMerke: Für Minuten die Stunden mit 60 multiplizieren.",
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
+    "wissenspunkt": {
+      "id": "M07-sla-verfuegbarkeit",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M07-983",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Nachkalkulation"
+    },
+    "modul": "M07",
+    "thema": "Soll-Ist & Nachkalkulation",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Systemintegrator arbeitet an einer Kundenanlage. Geplant waren 40 Stunden à 85 €/Stunde, tatsächlich benötigt er 52 Stunden. Laut Vertrag werden Stunden über dem Angebot mit dem 1,5-fachen Stundensatz abgerechnet. Berechne die Gesamtabrechnung.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "soll",
+        "name": "Kosten der Sollstunden in €",
+        "wert": 3400,
+        "punkte": 1
+      },
+      {
+        "id": "mehr",
+        "name": "Mehrstunden",
+        "wert": 12,
+        "punkte": 1
+      },
+      {
+        "id": "mk",
+        "name": "Kosten der Mehrstunden in €",
+        "wert": 1530,
+        "punkte": 1,
+        "folge": "mehr*85*1.5"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Gesamtabrechnung",
+      "wert": 4930,
+      "punkte": 1,
+      "folge": "soll+mk"
+    },
+    "musterweg": [
+      "Sollstunden: 40 · 85 € = 3.400 €",
+      "Mehrstunden: 52 − 40 = 12 h",
+      "Mehrstunden-Kosten: 12 · 85 € · 1,5 = 1.530 €",
+      "Gesamt: 3.400 € + 1.530 € = 4.930 €"
+    ],
+    "erklaerungKurz": "3.400 € Sollstunden plus 1.530 € Mehrstunden (1,5-facher Satz) ergibt 4.930 €.",
+    "erklaerungLang": "Die Abrechnung folgt dem Vertrag: Sollstunden zum Normalsatz, Mehrstunden zum erhöhten Satz.\n• Sollstunden: 40 · 85 € = 3.400 €\n• Mehrstunden: 52 − 40 = 12 h\n• Mehrstunden-Kosten: 12 · 85 € · 1,5 = 1.530 €\n• Gesamt: 3.400 € + 1.530 € = 4.930 €\nMerke: Erst die Mehrstunden bestimmen, dann nur diese mit 1,5 multiplizieren.",
+    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
+    "wissenspunkt": {
+      "id": "M07-nachkalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M07-982",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA-Rechnung"
+    },
+    "modul": "M07",
+    "thema": "SLA & Servicevertrag",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Hosting-Provider garantiert der Karstedt Serverhosting GmbH eine Verfügbarkeit von 99,7 % pro Monat (30 Tage zu 24 Stunden). Berechne die Gesamtminuten des Monats und die höchstens zulässige Ausfallzeit in Minuten (eine Nachkommastelle).",
+    "einheit": "min",
+    "zwischen": [
+      {
+        "id": "ges",
+        "name": "Gesamtminuten im Monat",
+        "wert": 43200,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Zulässige Ausfallzeit in Minuten",
+      "wert": 129.6,
+      "punkte": 1,
+      "toleranz": 0.1,
+      "folge": "ges*0.003"
+    },
+    "musterweg": [
+      "Gesamtzeit: 30 · 24 · 60 = 43.200 min",
+      "Ausfallanteil 0,3 %: 43.200 min · 0,003 = 129,6 min"
+    ],
+    "erklaerungKurz": "43.200 Minuten · 0,3 % = 129,6 Minuten zulässige Ausfallzeit je Monat.",
+    "erklaerungLang": "Die zulässige Ausfallzeit ist der Anteil, der an 100 % Verfügbarkeit fehlt.\n• Gesamtzeit: 30 · 24 · 60 = 43.200 min\n• Ausfallanteil 0,3 %: 43.200 min · 0,003 = 129,6 min\nMerke: 100 % − 99,7 % = 0,3 % = 0,003 als Faktor.",
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
+    "wissenspunkt": {
+      "id": "M07-sla-verfuegbarkeit",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M07-981",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Soll-Ist"
+    },
+    "modul": "M07",
+    "thema": "Soll-Ist & Nachkalkulation",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 2,
+    "frage": "Für einen Auftrag der Reinecke Serienfertigung GmbH wurden Sollkosten von 24.000 € kalkuliert; die Nachkalkulation ergibt Istkosten von 27.600 €. Berechne die absolute Abweichung in Euro und die prozentuale Abweichung bezogen auf die Sollkosten.",
+    "einheit": "%",
+    "zwischen": [
+      {
+        "id": "abw",
+        "name": "Absolute Abweichung in €",
+        "wert": 3600,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Prozentuale Abweichung",
+      "wert": 15.0,
+      "punkte": 2,
+      "folge": "abw/24000*100"
+    },
+    "musterweg": [
+      "Absolute Abweichung: 27.600 € − 24.000 € = 3.600 €",
+      "Prozentuale Abweichung: 3.600 € / 24.000 € · 100 = 15 %"
+    ],
+    "erklaerungKurz": "3.600 € Mehrkosten bei 24.000 € Soll sind 15 % Abweichung.",
+    "erklaerungLang": "Die prozentuale Abweichung bezieht die Differenz auf die Sollkosten.\n• Absolute Abweichung: 27.600 € − 24.000 € = 3.600 €\n• Prozentuale Abweichung: 3.600 € / 24.000 € · 100 = 15 %\nMerke: Ist − Soll = absolute Abweichung; geteilt durch Soll und mal 100 ergibt Prozent.",
+    "verweis": "Modul 07, Abschnitt 7.7 – Soll-Ist-Vergleich und Abweichungsanalyse",
+    "wissenspunkt": {
+      "id": "M07-nachkalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M07-965",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Nachkalkulation"
+    },
+    "modul": "M07",
+    "wissenspunkt": {
+      "id": "M07-nachkalkulation",
+      "naehe": "kern"
+    },
+    "thema": "Soll-Ist & Nachkalkulation",
+    "gebiet": "A5",
+    "typ": "freitext",
+    "schwierigkeit": 3,
+    "frage": "Die Bredenbek Softwareservice GmbH hat Projektleistungen zum Festpreis von 3.600 € angeboten (40 Stunden à 90 €/h). Tatsächlich sind 48 Stunden angefallen, also 4.320 € Kosten; der Kostenerreichungsgrad liegt bei 120 %. Bewerten Sie die Wirtschaftlichkeit des Projekts und nennen Sie zwei sinnvolle Konsequenzen.",
+    "musterloesung": "Bewertung: Das Projekt war unwirtschaftlich – 720 € Mehrkosten (20 % über Plan) gehen beim Festpreis voll zulasten des Gewinns. Konsequenzen: (1) Prüfen, ob der Mehraufwand vom Kunden verursacht wurde, und ihn dann per Change Request nachberechnen. (2) Die Ursachen analysieren (unklare Anforderungen, Fehlschätzung, ineffiziente Abläufe). (3) Künftig realistischer schätzen und einen Puffer einkalkulieren.",
+    "punkteliste": {
+      "nennungen": 3,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Bewertung: unwirtschaftlich – 720 € Mehrkosten (20 % über Plan) mindern beim Festpreis den Gewinn",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "unwirtschaftlich",
+              "nicht wirtschaftlich",
+              "schlecht",
+              "negativ",
+              "Verlust",
+              "Gewinn sinkt",
+              "weniger Gewinn",
+              "geringerer Gewinn",
+              "Gewinneinbuße",
+              "schmälert den Gewinn",
+              "mindert den Gewinn",
+              "mindern den Gewinn",
+              "schmälern den Gewinn"
+            ],
+            [
+              "720",
+              "Mehrkosten",
+              "20 %",
+              "120",
+              "über Plan",
+              "teurer",
+              "überschritten",
+              "Überschreitung",
+              "mehr als geplant"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Konsequenz: vom Kunden verursachten Mehraufwand per Change Request nachberechnen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Change Request",
+              "nachberechnen",
+              "Nachforderung",
+              "nachträglich berechnen",
+              "in Rechnung stellen",
+              "Nachtrag"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Konsequenz: die Ursachen der Abweichung analysieren",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Ursache",
+              "Ursachen",
+              "analysieren",
+              "Analyse",
+              "Abweichungsanalyse"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Konsequenz: künftig realistischer schätzen und einen Puffer einplanen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Puffer",
+              "Reserve",
+              "realistischer",
+              "genauer schätzen",
+              "bessere Schätzung",
+              "Schätzung"
+            ]
+          ]
+        }
+      ]
+    },
+    "schluesselbegriffe": {
+      "pflicht": [
+        [
+          "unwirtschaftlich",
+          "720"
+        ],
+        [
+          "Festpreis",
+          "Change Request",
+          "nachberechnen"
+        ]
+      ],
+      "kuer": [
+        "Mehrkosten",
+        "Puffer",
+        "Ursachen",
+        "Gewinn"
+      ]
+    },
+    "erklaerungKurz": "120 % heißt 720 € Mehrkosten – beim Festpreis schmälern sie direkt den Gewinn. Folgen: nachberechnen, wenn möglich, Ursachen klären, künftig Puffer einplanen.",
+    "erklaerungLang": "Ein Kostenerreichungsgrad über 100 % bedeutet Mehrkosten gegenüber der Kalkulation.\n• Beim Festpreis trägt der Auftragnehmer die 720 € selbst – der Gewinn sinkt.\n• Die 90 €/h sind ein Verrechnungssatz mit Gewinnanteil: Die 8 unbezahlten Mehrstunden zehren diesen Gewinn auf; übersteigen sie ihn, entsteht ein Verlust.\n• Hat der Kunde den Mehraufwand verursacht (geänderte Anforderungen), lässt er sich über einen Change Request nachberechnen.\n• Die Ursachen fließen in künftige Kalkulationen ein (Puffer, bessere Schätzung).\nMerke: Bewerten heißt, die Zahl in ihre Folge für das Unternehmen zu übersetzen.",
+    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation"
+  },
+  {
+    "id": "M07-966",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Konventionalstrafe"
+    },
+    "modul": "M07",
+    "wissenspunkt": {
+      "id": "M07-konventionalstrafe",
+      "naehe": "kern"
+    },
+    "thema": "Vertragsstörungen & Mängel",
+    "gebiet": "A5",
+    "typ": "erklaeren",
+    "schwierigkeit": 3,
+    "frage": "Die Wittensee Medientechnik GmbH liefert eine IT-Lösung zum Auftragswert von 20.000 €. Vereinbart ist eine Konventionalstrafe von 0,3 % je Werktag Verzug, höchstens 5 % der Auftragssumme (1.000 €). Die Lieferung verspätet sich um 8 Werktage, die Strafe beträgt damit 480 €. Begründen Sie, ob die Deckelung greift, ermitteln Sie, ab welchem Verzugstag sie greifen würde, und bewerten Sie die Strafe aus Sicht der Wittensee Medientechnik GmbH.",
+    "musterloesung": "Die Deckelung greift nicht: 480 € liegen unter der Obergrenze von 1.000 €, fällig sind 480 €. Je Werktag fallen 20.000 € · 0,3 % = 60 € an; 1.000 € / 60 € = 16,67 – ab dem 17. Werktag (17 · 60 € = 1.020 €) würde die Deckelung greifen. Bewertung: 480 € sind 2,4 % des Auftragswerts und für den Auftragnehmer wirtschaftlich tragbar; die Deckelung begrenzt das Risiko auf höchstens 1.000 €.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Die Deckelung greift nicht: 480 € liegen unter der Obergrenze von 1.000 €, fällig sind 480 €",
+          "punkte": 1,
+          "begriffe": [
+            "480",
+            [
+              "1.000",
+              "1000"
+            ],
+            [
+              "greift nicht",
+              "nicht greift",
+              "kleiner",
+              "weniger als",
+              "unterhalb",
+              "nicht erreicht",
+              "darunter"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Je Werktag 60 €; 1.000 € / 60 € = 16,67 – die Deckelung greift ab dem 17. Werktag",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "17",
+              "16,67",
+              "16,7",
+              "siebzehnten"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Bewertung: 480 € sind nur 2,4 % des Auftragswerts, also gering und für den Auftragnehmer gut tragbar; die Deckelung begrenzt sein Risiko",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "2,4",
+              "gering",
+              "geringe",
+              "wirtschaftlich tragbar",
+              "gut tragbar",
+              "gut verkraftbar",
+              "kleiner Teil"
+            ]
+          ]
+        }
+      ]
+    },
+    "schluesselbegriffe": {
+      "pflicht": [
+        [
+          "480",
+          "480 €"
+        ],
+        [
+          "1.000",
+          "1000"
+        ],
+        [
+          "17",
+          "16,67",
+          "16,7"
+        ]
+      ],
+      "kuer": [
+        "Deckelung",
+        "Obergrenze",
+        "tragbar",
+        "60"
+      ]
+    },
+    "erklaerungKurz": "480 € liegen unter 1.000 € – die Deckelung greift nicht. Bei 60 € je Werktag wäre sie ab dem 17. Werktag erreicht.",
+    "erklaerungLang": "Die Konventionalstrafe wächst je Werktag, bis die vereinbarte Obergrenze erreicht ist.\n• Je Werktag: 20.000 € · 0,3 % = 60 €.\n• Nach 8 Werktagen: 480 € – unter der Obergrenze von 1.000 €, also voll fällig.\n• Grenze: 1.000 € / 60 € = 16,67 → ab dem 17. Werktag (1.020 €) greift die Deckelung, fällig blieben 1.000 €.\n• Für den Auftragnehmer ist das Risiko damit kalkulierbar.\nMerke: Strafe und Obergrenze vergleichen; fällig ist immer der kleinere Betrag.",
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörungen"
+  },
+  {
+    "id": "M07-967",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Nachkalkulation"
+    },
+    "modul": "M07",
+    "wissenspunkt": {
+      "id": "M07-nachkalkulation",
+      "naehe": "kern"
+    },
+    "thema": "Soll-Ist & Nachkalkulation",
+    "gebiet": "A5",
+    "typ": "freitext",
+    "schwierigkeit": 4,
+    "frage": "Ein IT-Projekt der Sittensen Projektbetreuung GmbH war mit 40.000 € geplant. Die Hochrechnung zum Projektstand ergab 34.000 €. Davon entfielen 6.000 € Restarbeiten, weil eine Automatisierung sie überflüssig gemacht hat; dafür kamen 2.000 € Nacharbeiten wegen Verzögerungen des Kunden hinzu. Tatsächlich hat das Projekt damit 30.000 € gekostet, der Kostenerreichungsgrad liegt bei 75 %. Bewerten Sie dieses Ergebnis und nennen Sie zwei Lehren für künftige Projekte.",
+    "musterloesung": "Bewertung: Wirtschaftlich erfolgreich – 10.000 € bzw. 25 % unter Budget. Das Ergebnis ist aber erklärungsbedürftig: Eine so große Unterschreitung kann auch auf eine zu großzügige Vorkalkulation hindeuten. Lehren: (1) Automatisierung in künftigen Projekten von Anfang an einplanen. (2) Für Verzögerungen des Kunden einen Puffer kalkulieren. (3) Die Vorkalkulation mit den Ist-Werten abgleichen und realistischer schätzen.",
+    "punkteliste": {
+      "nennungen": 3,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Bewertung: wirtschaftlich erfolgreich, 10.000 € (25 %) unter Budget – aber erklärungsbedürftig, ggf. war die Vorkalkulation zu großzügig",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "erfolgreich",
+              "positiv",
+              "unter Budget",
+              "unter Plan",
+              "Ersparnis",
+              "eingespart",
+              "günstiger"
+            ],
+            [
+              "erklärungsbedürftig",
+              "großzügig",
+              "zu hoch kalkuliert",
+              "zu hoch geplant",
+              "überschätzt",
+              "Schätzfehler",
+              "Vorkalkulation",
+              "zu viel Puffer"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Lehre: Automatisierung künftig von Anfang an einplanen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Automatisierung",
+              "automatisieren",
+              "automatisiert",
+              "Skripte"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Lehre: einen Puffer für Verzögerungen des Kunden kalkulieren",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Puffer",
+              "Reserve",
+              "Zeitpuffer"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Lehre: die Vorkalkulation mit den Ist-Werten abgleichen und realistischer schätzen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Vorkalkulation",
+              "Kalkulation",
+              "realistischer",
+              "Schätzung",
+              "schätzen",
+              "Planung"
+            ]
+          ]
+        }
+      ]
+    },
+    "schluesselbegriffe": {
+      "pflicht": [
+        [
+          "unter Budget",
+          "10.000",
+          "25 %"
+        ],
+        [
+          "Automatisierung",
+          "erklärungsbedürftig",
+          "großzügig"
+        ]
+      ],
+      "kuer": [
+        "erfolgreich",
+        "Puffer",
+        "Vorkalkulation",
+        "wirtschaftlich"
+      ]
+    },
+    "erklaerungKurz": "75 % heißt 25 % unter Budget – wirtschaftlich gut, aber zu prüfen: Effizienz oder zu großzügig kalkuliert?",
+    "erklaerungLang": "Auch eine Unterschreitung des Budgets wird bewertet, nicht nur gefeiert.\n• 30.000 € von 40.000 € sind 75 % – 10.000 € weniger als geplant.\n• Die Hochrechnung lag schon 6.000 € unter Plan; die Automatisierung sparte weitere 6.000 €, die Nacharbeiten kosteten 2.000 € – das spricht teils für Effizienz.\n• Eine so große Abweichung kann aber auch heißen, dass die Vorkalkulation zu großzügig war.\n• Nacharbeiten wegen Kundenverzögerungen sind üblich – künftig mit Puffer einplanen.\nMerke: Jede deutliche Abweichung, ob nach oben oder unten, gehört in die Lessons Learned.",
+    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation"
   }
 ]

@@ -34,11 +34,15 @@ const legeStand = (extra: Record<string, unknown>) =>
 const kennung = () => screen.getByText(/^M\d\d-\d+$/).textContent!;
 const A4 = gebietName("A4");
 /** Antworten, egal welcher Typ gezogen wurde: „Aufgeben", und wo der Mensch urteilt
-    (`freitext`/`erklaeren` buchen „Aufgeben" absichtlich nicht), „Wusste ich nicht". */
+    (`freitext`/`erklaeren` buchen „Aufgeben" absichtlich nicht), „Wusste ich nicht" – bzw. mit Punkteliste „Bewertung abschließen". */
 async function antworte(nutzer: ReturnType<typeof userEvent.setup>) {
   await nutzer.click(screen.getByRole("button", { name: "Aufgeben" }));
   const selbst = screen.queryByRole("button", { name: /^Wusste ich nicht/ });  /* der Vorschlag hängt „(Vorschlag)" an */
   if (selbst) await nutzer.click(selbst);
+  /* Runde 426: mit `punkteliste` gibt es keine Selbsteinschaetzung; nach „Aufgeben“ (leere Antwort) bucht erst
+     „Bewertung abschließen“ (Freitext.tsx, nurAbschluss). Ohne diesen Klick blieb „Nächste Frage“ zufallsabhaengig gesperrt. */
+  const abschluss = screen.queryByRole("button", { name: "Bewertung abschließen" });
+  if (abschluss) await nutzer.click(abschluss);
 }
 
 /** Stand, in dem A4 das schwächste Gebiet ist. */

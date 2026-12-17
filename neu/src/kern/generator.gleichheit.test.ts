@@ -83,17 +83,26 @@ describe("Dieselben Arten kommen in Frage", () => {
   /* ⛔⛔ GEMESSEN AM 14.09.2026, und es aendert, wie man die Auswahl liest:
      **VIER der sechs Generator-Arten haben gar kein Gebiet** — `L.gebietFuer`
      liefert fuer `uebertragung`, `zahlensysteme`, `raid` und `netzplan`
-     `undefined`. Nur `datenmengen` (A2) und `subnetting` (B2) tragen eines.
+     `undefined`. Nur `datenmengen` (A2) und `subnetting` (B2, seit 17.12.2026 A3) tragen eines.
      ►► Folge: sobald der Lerner IRGENDEIN Gebiet waehlt, fallen die vier heraus —
         sie kaemen nur ueber ihr Feinthema ("modul|thema") wieder herein. Das ist
         Verhalten der ALTEN App, kein Fehler; aber wer die Einstreuung vermisst,
         soll hier lesen koennen, warum. */
+  /* E60 „je Fall“ (Runde 426, Nutzer-Entscheid 17.12.2026 „nach aktuellem Katalog“): subnetting ist AP1 (Gebiet A3),
+     die eingefrorene alte App fuehrt es als AP2 (ap2: true, Gebiet B2). Erwartet wird darum die alte Menge, nur mit
+     subnetting nach neuer Regel: unter „nur AP1“ dabei, unter „nur AP2“ nicht. */
+  const nachKatalog = (a: string[], stand: Lernstand): string[] => {
+    const ohne = a.filter((x) => x !== "subnetting");
+    if (stand.uebenAP === "ap2") return ohne;
+    if (stand.uebenAP === "ap1" && !(stand.gebiete?.length || stand.themen?.length)) return [...ohne, "subnetting"].sort();
+    return a;
+  };
   const STAENDE: Array<[string, Lernstand, "leer" | "voll"]> = [
     ["Grundzustand", leererStand(), "voll"],
     ["nur AP1", { ...leererStand(), uebenAP: "ap1" } as Lernstand, "voll"],
     ["nur AP2", { ...leererStand(), uebenAP: "ap2" } as Lernstand, "voll"],
     ["Gebiet A2 — datenmengen traegt es", { ...leererStand(), gebiete: [gebietVon(G.datenmengen.modul, G.datenmengen.thema)] } as Lernstand, "voll"],
-    ["Gebiet B2 — subnetting traegt es", { ...leererStand(), uebenAP: "beide", gebiete: [gebietVon(G.subnetting.modul, G.subnetting.thema)] } as Lernstand, "voll"],
+    ["Feinthema von subnetting (Gebiet seit 17.12.2026 A3, alte App B2)", { ...leererStand(), uebenAP: "beide", themen: [G.subnetting.modul + "|" + G.subnetting.thema] } as Lernstand, "voll"],
     ["Feinthema von raid", { ...leererStand(), uebenAP: "beide", themen: [G.raid.modul + "|" + G.raid.thema] } as Lernstand, "voll"],
     ["Feinthema von uebertragung (ohne Gebiet!)", { ...leererStand(), themen: [G.uebertragung.modul + "|" + G.uebertragung.thema] } as Lernstand, "voll"],
     ["raid ist AP2 — mit AP1-Filter bleibt nichts", { ...leererStand(), uebenAP: "ap1", themen: [G.raid.modul + "|" + G.raid.thema] } as Lernstand, "leer"],
@@ -102,7 +111,7 @@ describe("Dieselben Arten kommen in Frage", () => {
 
   it.each(STAENDE)("%s", (name, stand, erwartung) => {
     setzeStand(stand);
-    const a = alteArten();
+    const a = nachKatalog(alteArten(), stand);
     const b = arten(stand).filter((x) => x in Lroh.GENERATOREN).sort();   /* K3-Arten gibt es in der alten App nicht */
     expect(b).toEqual(a);
     if (erwartung === "voll") {

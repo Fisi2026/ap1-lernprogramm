@@ -27,6 +27,7 @@ main
     radio "Nur AP1" [checked=true]
     radio "Nur AP2" [checked=false]
   switch "Prüfungsnah gewichten" [checked=true]
+  switch "Prüfungsform" [checked=false]
   switch "Abruf-Übung" [checked=true]
   heading "Anzeige und Hilfe" [Ebene 2]
   switch "Begriffs-Tooltips im Fragetext" [checked=true]

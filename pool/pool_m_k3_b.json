@@ -14,6 +14,52 @@
     "schwierigkeit": 3,
     "frage": "Aufgabe 1A: Ein mittelständisches Unternehmen betreibt einen zentralen Serverraum. Dort befinden sich: zwei Core-Switches, vier Access-Switches, zwei physische Server, ein zentrales NAS-System, eine Firewall, eine zentrale USV. Die beiden Core-Switches sind redundant miteinander verbunden. Beide hängen aber an derselben USV. Nach einem Stromausfall von etwa 15 Minuten treten folgende Probleme auf: Beide Core-Switches fallen gleichzeitig aus. Die Server sind nicht mehr erreichbar. Die USV hat die Systeme nicht ordnungsgemäß heruntergefahren. Ein Mitarbeiter berichtet, dass die letzte Datensicherung fünf Tage zurückliegt. 1A.1 Fehleranalyse (3 Punkte): Erklären Sie, warum trotz redundanter Core-Switches kein ausreichender Schutz vor einem vollständigen Netzwerkausfall besteht. Verwenden Sie dabei die Begriffe Single Point of Failure, Redundanz und gemeinsame Stromversorgung.",
     "musterloesung": "Erwartete Aussagen (je 1 Punkt):\n• Redundanz: Die beiden Core-Switches sind doppelt vorhanden und redundant verbunden. Das schützt nur vor dem Ausfall EINES Switches (Defekt, Wartung), weil dann der zweite dessen Aufgabe übernimmt.\n• Gemeinsame Stromversorgung: Beide Core-Switches hängen an derselben USV. Ist deren Akku nach etwa 15 Minuten leer, verlieren beide gleichzeitig den Strom – dieselbe Ursache trifft beide redundanten Geräte, die Redundanz wirkt nicht.\n• Single Point of Failure: Die zentrale USV ist eine einzelne Komponente, deren Ausfall das gesamte Netz ausfallen lässt. Die Redundanz muss deshalb auch die Stromversorgung umfassen (zweite USV bzw. getrennte Stromkreise, Geräte mit zwei Netzteilen).",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Redundanz schützt nur vor Ausfall eines Switches",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Redundanz",
+              "redundant",
+              "doppelt",
+              "Ausfall eines Switches",
+              "zweite"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "gemeinsame Stromversorgung: beide an derselben USV",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "dieselbe USV",
+              "derselben USV",
+              "gemeinsame Stromversorgung",
+              "gemeinsamen USV",
+              "gleiche USV",
+              "eine USV"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "USV ist ein Single Point of Failure",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Single Point of Failure",
+              "SPOF",
+              "einzelne Fehlerquelle",
+              "einzelne Komponente"
+            ]
+          ]
+        }
+      ]
+    },
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -62,6 +108,68 @@
     "schwierigkeit": 3,
     "frage": "Aufgabe 1A: Ein mittelständisches Unternehmen betreibt einen zentralen Serverraum. Dort befinden sich: zwei Core-Switches, vier Access-Switches, zwei physische Server, ein zentrales NAS-System, eine Firewall, eine zentrale USV. Die beiden Core-Switches sind redundant miteinander verbunden. Beide hängen aber an derselben USV. Nach einem Stromausfall von etwa 15 Minuten treten folgende Probleme auf: Beide Core-Switches fallen gleichzeitig aus. Die Server sind nicht mehr erreichbar. Die USV hat die Systeme nicht ordnungsgemäß heruntergefahren. Ein Mitarbeiter berichtet, dass die letzte Datensicherung fünf Tage zurückliegt. 1A.2 USV-Konzept (4 Punkte, je Aspekt mit Begründung 1 Punkt): Entwickeln Sie ein Konzept, mit dem die Stromversorgung im Serverraum verbessert wird. Gehen Sie auf die folgenden vier Aspekte ein und begründen Sie jeweils Ihre Entscheidung: Aufgabe einer USV, Überbrückungszeit, automatisches Herunterfahren der Server, redundante Stromversorgung.",
     "musterloesung": "Erwartete Aussagen (je Aspekt mit Begründung 1 Punkt):\n• Aufgabe einer USV: Sie überbrückt Stromausfälle sowie Spannungsschwankungen sofort und unterbrechungsfrei aus Akkus. Begründung: Server und Netzwerk laufen ohne Absturz weiter, offene Dateien und Datenbanken werden nicht beschädigt.\n• Überbrückungszeit: Die Akkukapazität wird so gewählt, dass die Laufzeit unter der tatsächlichen Last mindestens bis zum vollständigen, kontrollierten Herunterfahren reicht (mit Reserve, ggf. bis zum Anlauf eines Notstromaggregats). Begründung: Im Szenario war der Akku nach etwa 15 Minuten leer, bevor die Systeme sicher aus waren.\n• Automatisches Herunterfahren: Die USV meldet den Stromausfall über ihre Netzwerkkarte (oder USB) an eine Shutdown-Software auf den Servern, die bei einer festgelegten Restlaufzeit geordnet herunterfährt. Begründung: verhindert Datenverlust und defekte Dateisysteme, auch wenn niemand vor Ort ist.\n• Redundante Stromversorgung: Server und Core-Switches mit zwei Netzteilen an zwei getrennten USVs bzw. Stromkreisen (A/B-Einspeisung). Begründung: Die eine zentrale USV ist sonst ein Single Point of Failure.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Aufgabe einer USV: Stromausfälle überbrücken, Begründung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "überbrückt",
+              "überbrücken",
+              "Akku",
+              "Batterie",
+              "unterbrechungsfrei",
+              "Spannungsschwankungen"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Überbrückungszeit passend wählen, Begründung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Überbrückungszeit",
+              "Laufzeit",
+              "Autonomiezeit",
+              "Akkukapazität",
+              "Kapazität"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "automatisches Herunterfahren der Server, Begründung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "herunterfahren",
+              "Shutdown",
+              "heruntergefahren",
+              "Netzwerkkarte",
+              "Shutdown-Software"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "zwei Netzteile an zwei getrennten USVs bzw. Stromkreisen (A/B), Begründung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "zwei Netzteile",
+              "redundante Netzteile",
+              "zweite USV",
+              "zwei USV",
+              "getrennte Stromkreise",
+              "A/B"
+            ]
+          ]
+        }
+      ]
+    },
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -114,40 +222,31 @@
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
-    "typ": "erklaeren",
+    "typ": "rechenweg",
     "schwierigkeit": 3,
-    "rechner": true,
-    "frage": "Aufgabe 1A: Ein mittelständisches Unternehmen betreibt einen zentralen Serverraum. Dort befinden sich: zwei Core-Switches, vier Access-Switches, zwei physische Server, ein zentrales NAS-System, eine Firewall, eine zentrale USV. Die beiden Core-Switches sind redundant miteinander verbunden. Beide hängen aber an derselben USV. Nach einem Stromausfall von etwa 15 Minuten treten folgende Probleme auf: Beide Core-Switches fallen gleichzeitig aus. Die Server sind nicht mehr erreichbar. Die USV hat die Systeme nicht ordnungsgemäß heruntergefahren. Ein Mitarbeiter berichtet, dass die letzte Datensicherung fünf Tage zurückliegt. 1A.3 Dimensionierung einer USV (3 Punkte: a, b und c je 1 Punkt): Berechnen Sie die Leistung, die die USV mindestens liefern muss. Nutzen Sie dafür die folgende Tabelle. Die USV soll zusätzlich eine Leistungsreserve von 25 % bieten. Komponente – Leistungsaufnahme: Server 1 – 450 W; Server 2 – 550 W; Core-Switch 1 – 80 W; Core-Switch 2 – 80 W; Access-Switch 1 bis 4 – je 40 W; Firewall – 60 W; NAS – 180 W. a) Berechnen Sie die gesamte Leistungsaufnahme. b) Berechnen Sie die Mindestleistung der USV inklusive Leistungsreserve. c) Begründen Sie, warum die berechnete Leistung allein noch nicht ausreicht, um eine USV auszuwählen.",
-    "musterloesung": "Erwartete Aussagen (je 1 Punkt):\n• a) Gesamte Leistungsaufnahme: 450 W + 550 W + 80 W + 80 W + 4 × 40 W + 60 W + 180 W = 1560 W.\n• b) Mindestleistung mit 25 % Reserve: 1560 W × 1,25 = 1950 W.\n• c) Die Leistung allein reicht nicht: USVs werden in Voltampere (VA, Scheinleistung) angegeben, die Watt müssen über den Leistungsfaktor umgerechnet werden (z. B. 1950 W ÷ 0,9 ≈ 2167 VA). Außerdem entscheiden die geforderte Überbrückungszeit (Akkukapazität), die Bauart (für Server eine Online-USV/VFI) und die Schnittstelle zum automatischen Herunterfahren über die Auswahl.",
-    "schluesselbegriffe": {
-      "pflicht": [
-        [
-          "1560",
-          "1.560"
-        ],
-        [
-          "1950",
-          "1.950"
-        ],
-        [
-          "VA",
-          "Voltampere",
-          "Scheinleistung",
-          "Leistungsfaktor",
-          "Überbrückungszeit",
-          "Akkukapazität"
-        ]
-      ],
-      "kuer": [
-        "1,25",
-        "Leistungsfaktor",
-        "Überbrückungszeit",
-        "Online",
-        "Bauart"
-      ]
+    "frage": "Aufgabe 1A: Ein mittelständisches Unternehmen betreibt einen zentralen Serverraum. Dort befinden sich: zwei Core-Switches, vier Access-Switches, zwei physische Server, ein zentrales NAS-System, eine Firewall, eine zentrale USV. Die beiden Core-Switches sind redundant miteinander verbunden. Beide hängen aber an derselben USV. Nach einem Stromausfall von etwa 15 Minuten treten folgende Probleme auf: Beide Core-Switches fallen gleichzeitig aus. Die Server sind nicht mehr erreichbar. Die USV hat die Systeme nicht ordnungsgemäß heruntergefahren. Ein Mitarbeiter berichtet, dass die letzte Datensicherung fünf Tage zurückliegt. 1A.3 Dimensionierung einer USV, a und b: Laut Tabelle nehmen auf: Server 1 450 W, Server 2 550 W, die zwei Core-Switches je 80 W, die vier Access-Switches je 40 W, die Firewall 60 W und das NAS 180 W. Die USV soll zusätzlich 25 % Leistungsreserve bieten. Berechnen Sie die gesamte Leistungsaufnahme und die Mindestleistung der USV.",
+    "einheit": "W",
+    "zwischen": [
+      {
+        "id": "ges",
+        "name": "Gesamte Leistungsaufnahme in W",
+        "wert": 1560,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Mindestleistung der USV",
+      "wert": 1950.0,
+      "punkte": 2,
+      "folge": "ges*1.25"
     },
-    "erklaerungKurz": "Summe 1560 W, mit 25 % Reserve 1950 W. Für die Auswahl fehlen noch die Scheinleistung in VA (Leistungsfaktor), die nötige Überbrückungszeit und die Bauart.",
-    "erklaerungLang": "Gerechnet wird in zwei Schritten, dann kommt die Auswahl.\n• a) 450 + 550 + 80 + 80 + 4 × 40 + 60 + 180 = 1560 W – die vier Access-Switches nicht vergessen.\n• b) 1560 W × 1,25 = 1950 W.\n• c) USVs werden in VA angegeben; über den Leistungsfaktor umrechnen (bei 0,9: 1950 W ÷ 0,9 ≈ 2167 VA).\n• c) Außerdem bestimmen Akkukapazität (Überbrückungszeit), Bauart (Online-USV für Server) und Anschlüsse die Wahl.\nMerke: Watt sagt, wie viel Last – nicht, wie lange und in welcher Qualität die USV sie trägt.",
+    "musterweg": [
+      "Summe: 450 + 550 + 2 · 80 + 4 · 40 + 60 + 180 = 1.560 W",
+      "Mit 25 % Reserve: 1.560 W · 1,25 = 1.950 W"
+    ],
+    "erklaerungKurz": "Erst alle Verbraucher addieren (1.560 W), dann mit 1,25 für die Reserve multiplizieren: 1.950 W.",
+    "erklaerungLang": "Die USV wird nach der Summe aller angeschlossenen Verbraucher plus Reserve dimensioniert.\n• Summe: 450 + 550 + 2 · 80 + 4 · 40 + 60 + 180 = 1.560 W\n• Mit 25 % Reserve: 1.560 W · 1,25 = 1.950 W\nMerke: Gleiche Geräte als Anzahl · Leistung ansetzen; die Reserve von 25 % ist der Faktor 1,25.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
     "wissenspunkt": {
       "id": "M03-usv",
@@ -225,6 +324,44 @@
     "schwierigkeit": 2,
     "frage": "Aufgabe 1B: Ein Unternehmen betreibt einen zentralen Serverraum. Dort befinden sich zwei Core-Switches, an die insgesamt vier Access-Switches angeschlossen sind. Während einer Wartung fällt einer der beiden Core-Switches aus. Danach verlieren drei Abteilungen ihre Netzwerkverbindung. Die Geschäftsführung fordert eine Lösung, bei der der Ausfall einer zentralen Netzwerkkomponente möglichst keine Auswirkungen auf den Geschäftsbetrieb hat. 1B.3 (2 Punkte: Bewertung 1 Punkt, Verbesserung 1 Punkt): Bewerten Sie die folgende Lösung hinsichtlich der Ausfallsicherheit und schlagen Sie eine Verbesserung vor: Bei der Umsetzung stellt sich heraus, dass beide Core-Switches über dieselbe Stromversorgung betrieben werden.",
     "musterloesung": "Erwartete Aussagen (je 1 Punkt):\n• Bewertung: Die Lösung ist hinsichtlich der Ausfallsicherheit unzureichend. Die gemeinsame Stromversorgung ist ein Single Point of Failure – fällt sie aus, fallen beide Core-Switches gleichzeitig aus, und die Redundanz der Switches ist wirkungslos.\n• Verbesserung: Die Stromversorgung ebenfalls redundant auslegen – die Core-Switches an zwei getrennte Stromkreise bzw. zwei USVs anschließen (A/B-Einspeisung), idealerweise jeder Switch mit zwei Netzteilen, je eines an jeder Quelle.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Bewertung: Lösung unzureichend (Single Point of Failure)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "unzureichend",
+              "nicht ausreichend",
+              "ungenügend",
+              "mangelhaft",
+              "nicht ausfallsicher",
+              "Schwachstelle",
+              "nicht redundant",
+              "ungeeignet",
+              "Single Point of Failure",
+              "SPOF"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Verbesserung: zweite USV bzw. getrennte Stromkreise",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "zwei USV",
+              "zweite USV",
+              "getrennte Stromkreise",
+              "zwei Netzteile",
+              "redundante Stromversorgung",
+              "A/B"
+            ]
+          ]
+        }
+      ]
+    },
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -367,29 +504,39 @@
     "modul": "M03",
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
-    "typ": "lueckentext",
+    "typ": "rechenweg",
     "schwierigkeit": 3,
-    "rechner": true,
-    "frage": "Die Ostwald Laborbedarf GmbH plant eine USV für ihren Serverraum: zwei Server mit je 350 W, zwei Core-Switches mit je 75 W, vier Access-Switches mit je 30 W, eine Firewall mit 50 W und ein NAS mit 180 W. Die gesamte Leistungsaufnahme beträgt ___ W. Mit 25 % Reserve muss die USV mindestens ___ W liefern. Bei einem Leistungsfaktor von 0,8 entspricht das einer Scheinleistung von ___ Voltampere.",
-    "luecken": [
-      [
-        "1200",
-        "1200 W",
-        "1.200"
-      ],
-      [
-        "1500",
-        "1500 W",
-        "1.500"
-      ],
-      [
-        "1875",
-        "1875 VA",
-        "1.875"
-      ]
+    "frage": "Die Ostwald Laborbedarf GmbH plant eine USV für ihren Serverraum: zwei Server mit je 350 W, zwei Core-Switches mit je 75 W, vier Access-Switches mit je 30 W, eine Firewall mit 50 W und ein NAS mit 180 W. Berechne die gesamte Leistungsaufnahme, die Mindestleistung mit 25 % Reserve und die Scheinleistung in VA bei einem Leistungsfaktor von 0,8.",
+    "einheit": "VA",
+    "zwischen": [
+      {
+        "id": "ges",
+        "name": "Gesamte Leistungsaufnahme in W",
+        "wert": 1200,
+        "punkte": 1
+      },
+      {
+        "id": "min",
+        "name": "Mindestleistung mit Reserve in W",
+        "wert": 1500,
+        "punkte": 1,
+        "folge": "ges*1.25"
+      }
     ],
-    "erklaerungKurz": "700 + 150 + 120 + 50 + 180 = 1200 W; × 1,25 = 1500 W; 1500 W ÷ 0,8 = 1875 VA.",
-    "erklaerungLang": "Die USV-Rechnung hat drei Schritte: Summe, Reserve, Umrechnung in Scheinleistung.\n• Summe: 2 × 350 + 2 × 75 + 4 × 30 + 50 + 180 = 700 + 150 + 120 + 50 + 180 = 1200 W.\n• Reserve: 1200 W × 1,25 = 1500 W.\n• Scheinleistung: Watt ÷ Leistungsfaktor = 1500 ÷ 0,8 = 1875 VA – die VA-Zahl ist immer die größere.\nMerke: VA = W ÷ Leistungsfaktor.",
+    "ergebnis": {
+      "id": "e",
+      "name": "Scheinleistung in VA",
+      "wert": 1875.0,
+      "punkte": 1,
+      "folge": "min/0.8"
+    },
+    "musterweg": [
+      "Summe: 2 · 350 + 2 · 75 + 4 · 30 + 50 + 180 = 1.200 W",
+      "Mit 25 % Reserve: 1.200 W · 1,25 = 1.500 W",
+      "Scheinleistung: 1.500 W / 0,8 = 1.875 VA"
+    ],
+    "erklaerungKurz": "1.200 W Summe, mit Reserve 1.500 W, durch den Leistungsfaktor 0,8 ergibt 1.875 VA.",
+    "erklaerungLang": "USVs werden in Voltampere (Scheinleistung) angegeben; Watt werden über den Leistungsfaktor umgerechnet.\n• Summe: 2 · 350 + 2 · 75 + 4 · 30 + 50 + 180 = 1.200 W\n• Mit 25 % Reserve: 1.200 W · 1,25 = 1.500 W\n• Scheinleistung: 1.500 W / 0,8 = 1.875 VA\nMerke: VA = W / Leistungsfaktor – der Leistungsfaktor ist kleiner als 1, also ist die Scheinleistung größer als die Wirkleistung.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
     "wissenspunkt": {
       "id": "M03-usv",
@@ -883,6 +1030,81 @@
     "schwierigkeit": 3,
     "frage": "Aufgabe 1A: Ein mittelständisches Unternehmen betreibt einen zentralen Serverraum. Dort befinden sich: zwei Core-Switches, vier Access-Switches, zwei physische Server, ein zentrales NAS-System, eine Firewall, eine zentrale USV. Die beiden Core-Switches sind redundant miteinander verbunden. Beide hängen aber an derselben USV. Nach einem Stromausfall von etwa 15 Minuten treten folgende Probleme auf: Beide Core-Switches fallen gleichzeitig aus. Die Server sind nicht mehr erreichbar. Die USV hat die Systeme nicht ordnungsgemäß heruntergefahren. Ein Mitarbeiter berichtet, dass die letzte Datensicherung fünf Tage zurückliegt. 1A.4 Wiederherstellungsziele (4 Punkte: zwei Begriffe und zwei Zuordnungen je 1 Punkt): Erklären Sie die Begriffe Recovery Point Objective (RPO) und Recovery Time Objective (RTO). Ordnen Sie danach die beiden Anforderungen der Geschäftsführung dem passenden Begriff zu. Anforderungen der Geschäftsführung: Im Katastrophenfall dürfen höchstens die Daten der letzten Stunde verloren gehen. Die wichtigsten IT-Systeme müssen innerhalb von vier Stunden wieder verfügbar sein.",
     "musterloesung": "Erwartete Aussagen (je 1 Punkt):\n• Recovery Point Objective (RPO): der maximal tolerierbare Datenverlust, ausgedrückt als Zeitspanne zwischen der letzten Sicherung und dem Ausfall. Er bestimmt, wie häufig gesichert werden muss.\n• Recovery Time Objective (RTO): die maximal tolerierbare Ausfallzeit, also die Zeit vom Ausfall bis zum Wiederanlauf der Systeme. Er bestimmt, wie schnell Wiederherstellung und Ersatz funktionieren müssen.\n• „Höchstens die Daten der letzten Stunde dürfen verloren gehen“ → RPO = 1 Stunde (mindestens stündlich sichern bzw. Snapshots).\n• „Die wichtigsten IT-Systeme müssen innerhalb von vier Stunden wieder verfügbar sein“ → RTO = 4 Stunden.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "RPO: maximal tolerierbarer Datenverlust als Zeitspanne zwischen letzter Sicherung und Ausfall",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "RPO",
+              "Recovery Point"
+            ],
+            [
+              "Datenverlust",
+              "verlorene Daten",
+              "Daten verloren",
+              "Zeitspanne",
+              "Sicherung"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "RTO: maximal tolerierbare Ausfallzeit bis zum Wiederanlauf der Systeme",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "RTO",
+              "Recovery Time"
+            ],
+            [
+              "Ausfallzeit",
+              "Wiederanlauf",
+              "wieder verfügbar",
+              "Wiederherstellungszeit",
+              "Stillstand"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Zuordnung: Daten der letzten Stunde dürfen verloren gehen → RPO = 1 Stunde",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "RPO",
+              "Recovery Point"
+            ],
+            [
+              "1 Stunde",
+              "eine Stunde",
+              "1 h",
+              "einer Stunde",
+              "letzte Stunde"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Zuordnung: Systeme in vier Stunden wieder verfügbar → RTO = 4 Stunden",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "RTO",
+              "Recovery Time"
+            ],
+            [
+              "4 Stunden",
+              "vier Stunden",
+              "4 h",
+              "4 Std"
+            ]
+          ]
+        }
+      ]
+    },
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -936,6 +1158,107 @@
     "schwierigkeit": 3,
     "frage": "Aufgabe 1A: Ein mittelständisches Unternehmen betreibt einen zentralen Serverraum. Dort befinden sich: zwei Core-Switches, vier Access-Switches, zwei physische Server, ein zentrales NAS-System, eine Firewall, eine zentrale USV. Die beiden Core-Switches sind redundant miteinander verbunden. Beide hängen aber an derselben USV. Nach einem Stromausfall von etwa 15 Minuten treten folgende Probleme auf: Beide Core-Switches fallen gleichzeitig aus. Die Server sind nicht mehr erreichbar. Die USV hat die Systeme nicht ordnungsgemäß heruntergefahren. Ein Mitarbeiter berichtet, dass die letzte Datensicherung fünf Tage zurückliegt. 1A.5 Datensicherung und Wiederherstellung (5 Punkte: a 3 Punkte, b 2 Punkte): a) Erläutern Sie den Unterschied zwischen einer vollständigen, einer inkrementellen und einer differenziellen Datensicherung. b) Schlagen Sie eine Backup-Strategie vor, die die Anforderungen aus 1A.4 erfüllt, und begründen Sie Ihren Vorschlag. Zusatz: 3-2-1-Regel sowie Vorteile des Großvater-Vater-Sohn-Prinzips erläutern. (Anforderungen aus 1A.4: höchstens die Daten der letzten Stunde dürfen verloren gehen; die wichtigsten Systeme müssen innerhalb von vier Stunden wieder verfügbar sein.)",
     "musterloesung": "Erwartete Aussagen (a: je Sicherungsart 1 Punkt, b: Vorschlag und Begründung je 1 Punkt):\n• Vollständige Sicherung: sichert jedes Mal den gesamten Datenbestand – größter Speicher- und Zeitbedarf, aber die Wiederherstellung braucht nur diese eine Sicherung.\n• Inkrementelle Sicherung: sichert nur die Änderungen seit der letzten Sicherung (gleich welcher Art) – kleinste und schnellste Sicherung, die Wiederherstellung braucht aber die Vollsicherung plus ALLE Inkremente in der richtigen Reihenfolge.\n• Differenzielle Sicherung: sichert alle Änderungen seit der letzten Vollsicherung – wächst von Tag zu Tag, die Wiederherstellung braucht nur die Vollsicherung plus die letzte Differenz.\n• Vorschlag (b): wöchentlich eine Vollsicherung, täglich differenziell oder inkrementell und zusätzlich stündlich Snapshots bzw. stündliche inkrementelle Sicherungen der wichtigen Daten (erfüllt RPO 1 h); Sicherung auf ein schnell zurückspielbares Ziel (NAS/Disk), dokumentierter und regelmäßig getesteter Restore-Ablauf (erfüllt RTO 4 h).\n• Begründung mit 3-2-1-Regel und Großvater-Vater-Sohn: drei Kopien auf zwei Medientypen, eine davon außer Haus bzw. offline – schützt gegen Brand, Diebstahl und Ransomware. Die Rotation nach Großvater-Vater-Sohn (Sohn täglich, Vater wöchentlich, Großvater monatlich) hält mehrere Generationen bei überschaubarer Medienzahl vor; ein unbemerkt beschädigter Stand lässt sich aus einer älteren Generation zurückholen.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Vollständige Sicherung: sichert jedes Mal den gesamten Datenbestand",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "vollständig",
+              "vollständige",
+              "Vollsicherung",
+              "Vollbackup",
+              "gesamten Datenbestand",
+              "gesamte Datenbestand"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Inkrementell: nur die Änderungen seit der letzten Sicherung; Wiederherstellung braucht Vollsicherung plus alle Inkremente",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "inkrementell",
+              "inkrementelle",
+              "Inkrement",
+              "Inkremente"
+            ],
+            [
+              "Änderungen",
+              "geänderte",
+              "seit der letzten Sicherung"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Differenziell: alle Änderungen seit der letzten Vollsicherung; Wiederherstellung braucht Vollsicherung plus letzte Differenz",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "differenziell",
+              "differenzielle",
+              "differentiell",
+              "Differenz"
+            ],
+            [
+              "Vollsicherung",
+              "seit der letzten",
+              "Änderungen",
+              "geänderte"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Strategie für RPO 1 h: stündliche Snapshots bzw. stündliche inkrementelle Sicherung, dazu regelmäßige Vollsicherung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "stündlich",
+              "stündliche",
+              "stündlichen",
+              "Snapshot",
+              "Snapshots"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Für RTO 4 h: schnell zurückspielbares Ziel und getesteter Restore-Ablauf",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Restore",
+              "Restore-Test",
+              "getestet",
+              "testen",
+              "Test",
+              "Wiederherstellungstest"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Begründung mit 3-2-1-Regel und Großvater-Vater-Sohn (mehrere Generationen, eine Kopie außer Haus)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "3-2-1",
+              "drei Kopien",
+              "Großvater",
+              "Generationenprinzip",
+              "Generationen",
+              "außer Haus",
+              "offline"
+            ]
+          ]
+        }
+      ]
+    },
     "schluesselbegriffe": {
       "pflicht": [
         [
