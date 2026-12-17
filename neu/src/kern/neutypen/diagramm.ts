@@ -5,7 +5,7 @@
    ============================================================================ */
 import { istObjekt, istText } from "../pruefe.ts";
 import { elemente, leseSoll, leseVorgabe, objekte, type Element, type Kante, type Knoten, type Modell, type Soll } from "./diagramm_lesen.ts";
-import { paletteVon, type Palette } from "./diagramm_paletten.ts";
+import { istNamenlos, paletteVon, type Palette } from "./diagramm_paletten.ts";
 import { istKard, normName, vergleiche } from "./diagramm_vergleich.ts";
 import { istHalbePunkte } from "./punkteliste.ts";
 import type { Need, NeuFrage, NeuTyp } from "./vertrag.ts";
@@ -30,14 +30,22 @@ const istNamen = (n: readonly string[]): boolean => n.length > 0 && n.every((x) 
 
 function pruefeKnoten(palette: Palette, soll: Soll, vorgabe: Modell, need: Need): void {
   for (const art of palette.knoten.keys()) {
+    if (istNamenlos(palette, art)) continue;
     const namen = [...soll.knoten.filter((k) => k.art === art).flatMap((k) => verschieden(k.namen)),
                    ...vorgabe.knoten.filter((k) => k.art === art).map((k) => normName(k.name))];
     need(`name (je ${palette.knoten.get(art)?.titel ?? art} eigene Namen)`, eindeutig(namen));
   }
-  need("vorgabe.knoten (art, name)", vorgabe.knoten.every((k) => palette.knoten.has(k.art) && normName(k.name) !== ""));
+  /* Auswahltexte in „von“/„nach“ wie DiagrammZeilen sie bildet, ueber alle Arten: doppelte waeren nicht zu unterscheiden
+     (zwei namenlose Vorgaben derselben Art, Akteur und Anwendungsfall gleichen Namens; Nutzer-Entscheid 17.12.2026). */
+  need("name (Auswahltexte in „von“/„nach“ eindeutig)", eindeutig([
+    ...vorgabe.knoten.map((k) => normName(k.name.trim() || `${palette.knoten.get(k.art)?.titel ?? k.art} (vorgegeben)`)),
+    ...soll.knoten.flatMap((k) => verschieden(k.namen))]));
+  need("vorgabe.knoten (art, name)", vorgabe.knoten.every((k) => palette.knoten.has(k.art) &&
+    (istNamenlos(palette, k.art) ? k.name === "" : normName(k.name) !== "")));
   for (const k of soll.knoten) {
     need(`${k.id}.art`, palette.knoten.has(k.art));
-    need(`${k.id}.name`, istNamen(k.namen));
+    /* Namenlose Arten tragen keinen Namen: er wuerde nie verglichen. */
+    need(`${k.id}.name`, istNamenlos(palette, k.art) ? k.namen.length === 0 : istNamen(k.namen));
     for (const l of k.listen) {
       need(`${k.id}.${l.feld} (Namen)`, l.eintraege.every((e) => istNamen(e.namen)) &&
         eindeutig(l.eintraege.flatMap((e) => verschieden(e.namen))));
@@ -74,8 +82,12 @@ function pruefePunkte(frage: NeuFrage, alle: readonly Element[], need: Need): vo
 }
 
 /** `leseSoll` laesst Kaputtes weg – hier faellt auf, wenn dabei etwas verloren ging. */
-function pruefeForm(frage: NeuFrage, soll: Soll, vorgabe: Modell, need: Need): void {
+function pruefeForm(frage: NeuFrage, palette: Palette, soll: Soll, vorgabe: Modell, need: Need): void {
   const roh = istObjekt(frage.soll) ? frage.soll : {}, gegeben = istObjekt(frage.vorgabe) ? frage.vorgabe : {};
+  /* `leseSoll` liest nur die Listen der Art – eine fremde (Methoden an einer Entitaet) fiele still weg. */
+  const eigeneListen = (k: Record<string, unknown>): boolean => (["attribute", "methoden"] as const).every((feld) =>
+    k[feld] === undefined || palette.knoten.get(String(k.art))?.listen.some((l) => l.feld === feld) === true);
+  need("knoten (nur Listen ihrer Art)", [...objekte(roh.knoten), ...objekte(gegeben.knoten)].every(eigeneListen));
   const voll = (x: unknown, n: number): boolean => Array.isArray(x) && x.length === n;
   need("soll (knoten, kanten: Listen)", voll(roh.knoten, soll.knoten.length) && voll(roh.kanten, soll.kanten.length));
   need("vorgabe (knoten, kanten: Listen)", frage.vorgabe === undefined ||
@@ -90,7 +102,7 @@ function pruefe(frage: NeuFrage, need: Need): void {
   if (!palette) return;
   const soll = leseSoll(frage, palette), vorgabe = leseVorgabe(frage), alle = elemente(frage, palette);
   need("soll (mindestens ein Element)", alle.length > 0);
-  pruefeForm(frage, soll, vorgabe, need);
+  pruefeForm(frage, palette, soll, vorgabe, need);
   pruefeKnoten(palette, soll, vorgabe, need);
   pruefeKanten(palette, soll, vorgabe, need);
   pruefePunkte(frage, alle, need);

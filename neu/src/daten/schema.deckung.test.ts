@@ -185,6 +185,16 @@ const NUR_KERN = [
   "struktogramm.bausteine:liste | bausteine (Texte, nicht leer, ohne Doppelte)",
   "struktogramm.soll:objekt | alternativ (Liste gueltiger Baeume mit denselben id und punkte)",
   "struktogramm.soll:objekt | soll (mindestens ein Block mit id und punkte)",
+  /* T8b (17.12.2026, Runde 425): Querverweise der Paletten (Art passt, von/nach bekannt, Punkte im Block) prueft nur der Kern
+     (gemessen mit DECKUNG_AUSGABE). */
+  "diagramm.sammel:liste | fN: punkte (eigene oder im Block, nicht beides)",
+  "diagramm.sammel:liste | kN.attrN: punkte (eigene oder im Block, nicht beides)",
+  "diagramm.sammel:weg | fN: punkte (eigene oder im Block, nicht beides)",
+  "diagramm.sammel:weg | kN.attrN: punkte (eigene oder im Block, nicht beides)",
+  "diagramm.soll:objekt | fN (art, von, nach)",
+  "diagramm.soll:objekt | sammel.elemente (bekannt, jedes nur einmal)",
+  "diagramm.vorgabe:objekt | vorgabe.kanten (art, von, nach)",
+  "diagramm.vorgabe:weg | fN (art, von, nach)",
 ];
 
 it("der ganze Pool ist fuer BEIDE gueltig", () => {

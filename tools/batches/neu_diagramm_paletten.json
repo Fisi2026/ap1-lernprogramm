@@ -1,0 +1,479 @@
+[
+ {
+  "id": "M04-871",
+  "pruefungsteil": "AP1",
+  "modul": "M04",
+  "thema": "UML & Schreibtischtest",
+  "gebiet": "A3",
+  "typ": "diagramm",
+  "schwierigkeit": 2,
+  "frage": "Für die Selbstverbuchung einer Stadtbücherei ist ein Use-Case-Diagramm angefangen: der Leser kann ein Medium ausleihen. Ergänze: Der Leser kann Medien auch zurückgeben. Bei der Ausleihe und bei der Rückgabe wird immer der Leserausweis geprüft. Ein Bibliothekar kann alles, was ein Leser kann, und verwaltet zusätzlich die Gebühren.",
+  "palette": "usecase",
+  "erklaerungKurz": "Neue Anwendungsfälle „Medium zurückgeben“, „Ausweis prüfen“, „Gebühren verwalten“; Akteur Bibliothekar erbt vom Leser (Generalisierung); Ausleihe und Rückgabe binden die Ausweisprüfung per «include» ein.",
+  "erklaerungLang": "Im Use-Case-Diagramm (UML) zeigen Akteure (Strichmännchen) und Anwendungsfälle (Ovale), wer das System wofür nutzt.\n• Neue Anwendungsfälle: „Medium zurückgeben“, „Ausweis prüfen“ und „Gebühren verwalten“; der Leser ist über eine Assoziation (durchgezogene Linie) mit „Medium zurückgeben“ verbunden.\n• «include» (gestrichelter Pfeil, vom Basisfall zum eingebundenen Fall): Die Ausweisprüfung läuft bei Ausleihe UND Rückgabe immer mit, deshalb zeigt je ein «include»-Pfeil von „Medium ausleihen“ und von „Medium zurückgeben“ auf „Ausweis prüfen“.\n• Generalisierung (durchgezogene Linie mit offenem Dreieck am Leser): Der Bibliothekar kann alles, was ein Leser kann, erbt also dessen Anwendungsfälle; zusätzlich ist er mit „Gebühren verwalten“ assoziiert.\nMerke: «include» = immer dabei (Pflicht); Generalisierung = Akteur erbt die Fälle des Oberakteurs („ist ein“).",
+  "verweis": "Modul 04, Abschnitt 4.7: UML-Use-Case-Diagramm",
+  "wichtigkeit": {
+   "ap1": 3,
+   "ap2": 1,
+   "grund": "ZPA 2024: T1-04.07 Use Case"
+  },
+  "wissenspunkt": {
+   "id": "M04-uml-diagrammarten",
+   "naehe": "kern"
+  },
+  "vorgabe": {
+   "knoten": [
+    {
+     "id": "v1",
+     "art": "akteur",
+     "name": "Leser"
+    },
+    {
+     "id": "v2",
+     "art": "anwendungsfall",
+     "name": "Medium ausleihen"
+    }
+   ],
+   "kanten": [
+    {
+     "von": "v1",
+     "nach": "v2",
+     "art": "assoziation"
+    }
+   ]
+  },
+  "soll": {
+   "knoten": [
+    {
+     "id": "k1",
+     "art": "anwendungsfall",
+     "name": [
+      "Medium zurückgeben",
+      "Rückgabe",
+      "Medium zurückbringen"
+     ],
+     "punkte": 0.5
+    },
+    {
+     "id": "k2",
+     "art": "anwendungsfall",
+     "name": [
+      "Ausweis prüfen",
+      "Leserausweis prüfen",
+      "Ausweisprüfung"
+     ],
+     "punkte": 0.5
+    },
+    {
+     "id": "k3",
+     "art": "akteur",
+     "name": [
+      "Bibliothekar",
+      "Bibliothekarin",
+      "Mitarbeiter"
+     ],
+     "punkte": 1
+    },
+    {
+     "id": "k4",
+     "art": "anwendungsfall",
+     "name": [
+      "Gebühren verwalten",
+      "Gebührenverwaltung"
+     ],
+     "punkte": 0.5
+    }
+   ],
+   "kanten": [
+    {
+     "id": "r1",
+     "art": "assoziation",
+     "von": "v1",
+     "nach": "k1",
+     "punkte": 0.5
+    },
+    {
+     "id": "r2",
+     "art": "include",
+     "von": "v2",
+     "nach": "k2",
+     "punkte": 0.5
+    },
+    {
+     "id": "r3",
+     "art": "include",
+     "von": "k1",
+     "nach": "k2",
+     "punkte": 0.5
+    },
+    {
+     "id": "r4",
+     "art": "generalisierung",
+     "von": "k3",
+     "nach": "v1",
+     "punkte": 1
+    },
+    {
+     "id": "r5",
+     "art": "assoziation",
+     "von": "k3",
+     "nach": "k4",
+     "punkte": 0.5
+    }
+   ]
+  }
+ },
+ {
+  "id": "M04-872",
+  "pruefungsteil": "AP1",
+  "modul": "M04",
+  "thema": "UML & Schreibtischtest",
+  "gebiet": "A3",
+  "typ": "diagramm",
+  "schwierigkeit": 3,
+  "frage": "Ein Einkaufsprozess beginnt mit dem Startknoten und der Aktion „Bestellung erfassen“ (vorgegeben). Danach gilt: Ist der Betrag größer als 500 €, muss eine Freigabe eingeholt werden, sonst nicht. Anschließend werden gleichzeitig die Bestellung gesendet und das Budget gebucht. Danach endet der Prozess. Ergänze das UML-Aktivitätsdiagramm (Entscheidung mit Bedingungen, Zusammenführung, Teilung, Synchronisation, Endknoten).",
+  "palette": "aktivitaet",
+  "erklaerungKurz": "Entscheidung nach dem Erfassen: [Betrag > 500 €] → Freigabe einholen, [sonst] direkt weiter; beide Wege laufen in einer Zusammenführung zusammen. Teilung: Bestellung senden und Budget buchen parallel, Synchronisation, Endknoten.",
+  "erklaerungLang": "Das UML-Aktivitätsdiagramm beschreibt den Ablauf eines Prozesses, auch mit Bedingungen und parallelen Zweigen.\n• Entscheidung (Raute) nach „Bestellung erfassen“: Die ausgehenden Pfeile tragen Bedingungen in eckigen Klammern, hier [Betrag > 500 €] zur Aktion „Freigabe einholen“ und [sonst] direkt weiter.\n• Zusammenführung (Raute mit mehreren Eingängen, einem Ausgang): Beide Wege laufen wieder zu einem Ablauf zusammen; sie wartet nicht auf alle Eingänge, es genügt der eine, der tatsächlich ankommt.\n• Teilung (Fork, dicker Balken): Ab hier laufen „Bestellung senden“ und „Budget buchen“ gleichzeitig.\n• Synchronisation (Join, dicker Balken): Der Ablauf geht erst weiter, wenn BEIDE parallelen Zweige fertig sind; danach folgt der Endknoten (⊚).\nMerke: Raute = entweder/oder (Entscheidung, Zusammenführung); Balken = gleichzeitig (Teilung, Synchronisation).",
+  "verweis": "Modul 04, Abschnitt 4.7: UML-Aktivitätsdiagramm",
+  "wichtigkeit": {
+   "ap1": 3,
+   "ap2": 1,
+   "grund": "ZPA 2024: T1-04.07 Aktivitätsdiagramm"
+  },
+  "wissenspunkt": {
+   "id": "M04-uml-diagrammarten",
+   "naehe": "kern"
+  },
+  "vorgabe": {
+   "knoten": [
+    {
+     "id": "v1",
+     "art": "start"
+    },
+    {
+     "id": "v2",
+     "art": "aktion",
+     "name": "Bestellung erfassen"
+    }
+   ],
+   "kanten": [
+    {
+     "von": "v1",
+     "nach": "v2",
+     "art": "fluss"
+    }
+   ]
+  },
+  "soll": {
+   "knoten": [
+    {
+     "id": "e1",
+     "art": "entscheidung",
+     "punkte": 1
+    },
+    {
+     "id": "a1",
+     "art": "aktion",
+     "name": [
+      "Freigabe einholen",
+      "Freigabe anfordern",
+      "Genehmigung einholen"
+     ],
+     "punkte": 1
+    },
+    {
+     "id": "z1",
+     "art": "zusammenfuehrung",
+     "punkte": 0.5
+    },
+    {
+     "id": "t1",
+     "art": "teilung",
+     "punkte": 1
+    },
+    {
+     "id": "b1",
+     "art": "aktion",
+     "name": [
+      "Bestellung senden",
+      "Bestellung versenden",
+      "Bestellung verschicken"
+     ],
+     "punkte": 0.5
+    },
+    {
+     "id": "b2",
+     "art": "aktion",
+     "name": [
+      "Budget buchen",
+      "Budget belasten"
+     ],
+     "punkte": 0.5
+    },
+    {
+     "id": "s1",
+     "art": "synchronisation",
+     "punkte": 1
+    },
+    {
+     "id": "x1",
+     "art": "ende",
+     "punkte": 0.5
+    }
+   ],
+   "kanten": [
+    {
+     "id": "f1",
+     "art": "fluss",
+     "von": "v2",
+     "nach": "e1"
+    },
+    {
+     "id": "f2",
+     "art": "fluss",
+     "von": "e1",
+     "nach": "a1",
+     "name": [
+      "Betrag > 500 €",
+      "Betrag größer 500 €",
+      "Betrag über 500 €",
+      "> 500 €",
+      "über 500 €",
+      "ja"
+     ]
+    },
+    {
+     "id": "f3",
+     "art": "fluss",
+     "von": "e1",
+     "nach": "z1",
+     "name": [
+      "sonst",
+      "Betrag <= 500 €",
+      "Betrag ≤ 500 €",
+      "<= 500 €",
+      "≤ 500 €",
+      "nein",
+      "else"
+     ]
+    },
+    {
+     "id": "f4",
+     "art": "fluss",
+     "von": "a1",
+     "nach": "z1"
+    },
+    {
+     "id": "f5",
+     "art": "fluss",
+     "von": "z1",
+     "nach": "t1"
+    },
+    {
+     "id": "f6",
+     "art": "fluss",
+     "von": "t1",
+     "nach": "b1"
+    },
+    {
+     "id": "f7",
+     "art": "fluss",
+     "von": "t1",
+     "nach": "b2"
+    },
+    {
+     "id": "f8",
+     "art": "fluss",
+     "von": "b1",
+     "nach": "s1"
+    },
+    {
+     "id": "f9",
+     "art": "fluss",
+     "von": "b2",
+     "nach": "s1"
+    },
+    {
+     "id": "f10",
+     "art": "fluss",
+     "von": "s1",
+     "nach": "x1"
+    }
+   ]
+  },
+  "sammel": [
+   {
+    "id": "pf",
+    "punkte": 2,
+    "elemente": [
+     "f1",
+     "f4",
+     "f5",
+     "f6",
+     "f7",
+     "f8",
+     "f9",
+     "f10"
+    ]
+   },
+   {
+    "id": "pb",
+    "punkte": 1,
+    "elemente": [
+     "f2",
+     "f3"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "M04-873",
+  "pruefungsteil": "AP1",
+  "modul": "M04",
+  "thema": "UML & Schreibtischtest",
+  "gebiet": "A3",
+  "typ": "diagramm",
+  "schwierigkeit": 2,
+  "frage": "Ein Fahrzeugverleih modelliert seine Fahrzeuge als UML-Klassendiagramm. Jedes Fahrzeug hat ein Kennzeichen und einen Tagespreis und kann seinen Mietpreis berechnen (mietpreisBerechnen()). Ein PKW hat zusätzlich eine Anzahl Sitzplätze, ein Transporter ein Ladevolumen und die Methode ladeflaecheReservieren(). Die Klasse Kunde ist vorgegeben: ein Kunde mietet beliebig viele Fahrzeuge, jedes Fahrzeug ist höchstens einem Kunden vermietet. Erstelle die Klassen mit gemeinsamer Oberklasse und die Beziehungen mit Multiplizitäten.",
+  "palette": "klasse",
+  "erklaerungKurz": "Oberklasse Fahrzeug (Kennzeichen, Tagespreis; mietpreisBerechnen()), Unterklassen PKW (Sitzplätze) und Transporter (Ladevolumen; ladeflaecheReservieren()) mit Vererbung. Assoziation Kunde 0..1 – 0..* Fahrzeug.",
+  "erklaerungLang": "Im UML-Klassendiagramm steht jede Klasse als Rechteck mit Name, Attributen und Methoden; gemeinsame Eigenschaften gehören in die Oberklasse.\n• Oberklasse Fahrzeug: Kennzeichen, Tagespreis und mietpreisBerechnen(), weil alle Fahrzeuge sie haben.\n• Unterklassen PKW (Sitzplätze) und Transporter (Ladevolumen, ladeflaecheReservieren()) enthalten nur das Zusätzliche und erben den Rest über die Vererbung (Generalisierung, durchgezogene Linie mit offenem Dreieck an der Oberklasse, „ist-ein“).\n• Assoziation Kunde – Fahrzeug mit Multiplizitäten: Ein Kunde mietet beliebig viele Fahrzeuge (0..* an der Fahrzeug-Seite), ein Fahrzeug ist höchstens einem Kunden vermietet (0..1 an der Kunden-Seite).\nMerke: Multiplizität steht am Ende der Linie und gibt an, wie viele Objekte dieser Seite zu EINEM Objekt der Gegenseite gehören.",
+  "verweis": "Modul 04, Abschnitt 4.7 – UML-Klassendiagramm",
+  "wichtigkeit": {
+   "ap1": 3,
+   "ap2": 1,
+   "grund": "ZPA 2024: T1-04.07 Klassendiagramm"
+  },
+  "wissenspunkt": {
+   "id": "M04-uml-klassendiagramm",
+   "naehe": "kern"
+  },
+  "vorgabe": {
+   "knoten": [
+    {
+     "id": "v1",
+     "art": "klasse",
+     "name": "Kunde"
+    }
+   ],
+   "kanten": []
+  },
+  "soll": {
+   "knoten": [
+    {
+     "id": "k1",
+     "art": "klasse",
+     "name": [
+      "Fahrzeug"
+     ],
+     "punkte": 1,
+     "attribute": [
+      {
+       "name": [
+        "Kennzeichen"
+       ]
+      },
+      {
+       "name": [
+        "Tagespreis"
+       ]
+      }
+     ],
+     "methoden": [
+      {
+       "name": [
+        "mietpreisBerechnen()",
+        "mietpreisBerechnen"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "k2",
+     "art": "klasse",
+     "name": [
+      "PKW",
+      "Pkw"
+     ],
+     "punkte": 0.5,
+     "attribute": [
+      {
+       "name": [
+        "Sitzplätze",
+        "AnzahlSitzplätze",
+        "Sitzplatzanzahl"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "k3",
+     "art": "klasse",
+     "name": [
+      "Transporter"
+     ],
+     "punkte": 0.5,
+     "attribute": [
+      {
+       "name": [
+        "Ladevolumen"
+       ]
+      }
+     ],
+     "methoden": [
+      {
+       "name": [
+        "ladeflaecheReservieren()",
+        "ladeflaecheReservieren",
+        "ladeflächeReservieren"
+       ]
+      }
+     ]
+    }
+   ],
+   "kanten": [
+    {
+     "id": "r1",
+     "art": "vererbung",
+     "von": "k2",
+     "nach": "k1",
+     "punkte": 1
+    },
+    {
+     "id": "r2",
+     "art": "vererbung",
+     "von": "k3",
+     "nach": "k1",
+     "punkte": 1
+    },
+    {
+     "id": "r3",
+     "art": "assoziation",
+     "von": "v1",
+     "nach": "k1",
+     "punkte": 1,
+     "kard": [
+      "0..1",
+      "0..*"
+     ],
+     "kardPunkte": 1
+    }
+   ]
+  },
+  "sammel": [
+   {
+    "id": "pa",
+    "punkte": 2,
+    "elemente": [
+     "k1.attr0",
+     "k1.attr1",
+     "k1.meth0",
+     "k2.attr0",
+     "k3.attr0",
+     "k3.meth0"
+    ]
+   }
+  ]
+ }
+]

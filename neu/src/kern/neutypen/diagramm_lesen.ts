@@ -1,6 +1,6 @@
 /* T8a (16.12.2026, PLAN_IHK_TYPEN 4.8): liest Frage und Antwort des Diagramms aus rohem JSON. Wirft nie; Kaputtes faellt weg. */
 import { istObjekt, istText, istZahl } from "../pruefe.ts";
-import { paletteVon, type ListenName, type Palette } from "./diagramm_paletten.ts";
+import { istNamenlos, kardTitel, paletteVon, type ListenName, type Palette } from "./diagramm_paletten.ts";
 import type { NeuFrage } from "./vertrag.ts";
 
 type Roh = Readonly<Record<string, unknown>>;
@@ -74,12 +74,21 @@ export function elemente(frage: NeuFrage, palette: Palette | undefined = palette
   }
   const element = (id: string, eigene: unknown, titel: string, loesung: string): Element =>
     ({ id, eigene, titel, loesung, punkte: istZahl(eigene) ? eigene : (bloecke.get(id) ?? 0) });
-  const namen = new Map([...leseVorgabe(frage).knoten.map((k) => [k.id, k.name] as const),
-                         ...soll.knoten.map((k) => [k.id, k.namen[0] ?? ""] as const)]);
+  const artTitel = (art: string): string => palette?.knoten.get(art)?.titel ?? art;
+  const namen = new Map([...leseVorgabe(frage).knoten.map((k) => [k.id, k.name.trim() || artTitel(k.art)] as const),
+                         ...soll.knoten.map((k) => [k.id, k.namen[0] ?? artTitel(k.art)] as const)]);
+  /* Ein namenloser Knoten (Entscheidung …) heisst nach seinem Vorgaenger, sonst nach seinem Nachfolger. */
+  const kanten = [...leseVorgabe(frage).kanten, ...soll.kanten];
+  const beschreibe = (k: SollKnoten): string => {
+    const vor = kanten.find((x) => x.nach === k.id && x.von !== k.id), nach = kanten.find((x) => x.von === k.id && x.nach !== k.id);
+    return vor ? `${artTitel(k.art)} nach „${namen.get(vor.von) ?? vor.von}“`
+      : nach ? `${artTitel(k.art)} vor „${namen.get(nach.nach) ?? nach.nach}“` : artTitel(k.art);
+  };
   return [
     ...soll.knoten.flatMap((k) => {
       const name = k.namen[0] ?? "";
-      return [element(k.id, k.punkte, `${palette?.knoten.get(k.art)?.titel ?? k.art} ${name}`, k.namen.join(" / "))].concat(
+      if (istNamenlos(palette, k.art)) return [element(k.id, k.punkte, beschreibe(k), beschreibe(k))];
+      return [element(k.id, k.punkte, `${artTitel(k.art)} ${name}`, k.namen.join(" / "))].concat(
         k.listen.flatMap((l) => l.eintraege.map((e) =>
           element(e.id, e.punkte, `${l.titel} ${e.namen[0] ?? ""} (${name})`, e.namen.join(" / ") + (e.schluessel ? " – Schlüssel" : "")))));
     }),
@@ -87,7 +96,8 @@ export function elemente(frage: NeuFrage, palette: Palette | undefined = palette
       const enden = `${namen.get(k.von) ?? k.von} – ${namen.get(k.nach) ?? k.nach}`;
       const titel = palette?.kanten.get(k.art)?.titel ?? k.art;
       const selbst = element(k.id, k.punkte, `${titel} ${enden}`, k.namen.length > 0 ? `${enden}: ${k.namen.join(" / ")}` : enden);
-      return k.kard ? [selbst, element(`${k.id}.kard`, k.kardPunkte, `Kardinalität ${enden}`, `${enden} = ${kardText(k.kard)}`)] : [selbst];
+      const kt = palette ? kardTitel(palette, k.art) : "Kardinalität";
+      return k.kard ? [selbst, element(`${k.id}.kard`, k.kardPunkte, `${kt} ${enden}`, `${enden} = ${kardText(k.kard)}`)] : [selbst];
     }),
   ];
 }

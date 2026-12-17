@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.14.36
+
+- 3 neue UML-Aufgaben zum Zeichnen: Use-Case-Diagramm, Aktivitätsdiagramm und Klassendiagramm (mit Multiplizitäten). Du baust das Diagramm Zeile für Zeile und siehst es live entstehen.
+
 ## v2.14.35
 
 - 27 neue Aufgaben im Stil der IHK-Prüfung: Tabellen ausfüllen (Subnetting, RAID, Nutzwertanalyse), Rechenwege mit Zwischenschritten, Netzplan und Gantt-Balkenplan, SQL und Pseudocode schreiben, Struktogramme bauen, ER-Diagramme zeichnen sowie Nennungen mit Punkteliste. Unsichere Treffer bestätigst du selbst.

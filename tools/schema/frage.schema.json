@@ -2112,7 +2112,10 @@
         },
         "palette": {
           "enum": [
-            "er"
+            "er",
+            "usecase",
+            "aktivitaet",
+            "klasse"
           ]
         },
         "vorgabe": {
@@ -2131,8 +2134,7 @@
                 "additionalProperties": false,
                 "required": [
                   "id",
-                  "art",
-                  "name"
+                  "art"
                 ],
                 "properties": {
                   "id": {
@@ -2141,7 +2143,18 @@
                   },
                   "art": {
                     "enum": [
-                      "entitaet"
+                      "entitaet",
+                      "anwendungsfall",
+                      "akteur",
+                      "aktion",
+                      "start",
+                      "ende",
+                      "ablaufende",
+                      "entscheidung",
+                      "zusammenfuehrung",
+                      "teilung",
+                      "synchronisation",
+                      "klasse"
                     ]
                   },
                   "name": {
@@ -2164,6 +2177,23 @@
                         },
                         "schluessel": {
                           "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "methoden": {
+                    "type": "array",
+                    "minItems": 0,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "name"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
                         }
                       }
                     }
@@ -2193,7 +2223,15 @@
                   },
                   "art": {
                     "enum": [
-                      "beziehung"
+                      "beziehung",
+                      "assoziation",
+                      "include",
+                      "extend",
+                      "generalisierung",
+                      "fluss",
+                      "aggregation",
+                      "komposition",
+                      "vererbung"
                     ]
                   },
                   "name": {
@@ -2230,8 +2268,7 @@
                 "additionalProperties": false,
                 "required": [
                   "id",
-                  "art",
-                  "name"
+                  "art"
                 ],
                 "properties": {
                   "id": {
@@ -2240,7 +2277,18 @@
                   },
                   "art": {
                     "enum": [
-                      "entitaet"
+                      "entitaet",
+                      "anwendungsfall",
+                      "akteur",
+                      "aktion",
+                      "start",
+                      "ende",
+                      "ablaufende",
+                      "entscheidung",
+                      "zusammenfuehrung",
+                      "teilung",
+                      "synchronisation",
+                      "klasse"
                     ]
                   },
                   "name": {
@@ -2282,6 +2330,31 @@
                         }
                       }
                     }
+                  },
+                  "methoden": {
+                    "type": "array",
+                    "minItems": 0,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "name"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "array",
+                          "minItems": 1,
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "punkte": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        }
+                      }
+                    }
                   }
                 }
               }
@@ -2305,7 +2378,15 @@
                   },
                   "art": {
                     "enum": [
-                      "beziehung"
+                      "beziehung",
+                      "assoziation",
+                      "include",
+                      "extend",
+                      "generalisierung",
+                      "fluss",
+                      "aggregation",
+                      "komposition",
+                      "vererbung"
                     ]
                   },
                   "von": {

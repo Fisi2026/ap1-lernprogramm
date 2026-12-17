@@ -1,8 +1,8 @@
 /* T8a: die Zeichnung – nur Anzeige, angeordnet von `kern/neutypen/diagramm_anordnung.ts`. Alles, was sie zeigt, steht auch in
    den Zeilen darueber; deshalb ein Bild mit einem Namen. Sie rollt in ihrem eigenen Rahmen, nie die Seite. */
 import { ordneAn, type Kasten, type Linie, type Punkt } from "@/kern/neutypen/diagramm_anordnung";
-import type { Eintrag, Knoten, Modell } from "@/kern/neutypen/diagramm_lesen";
-import type { Palette } from "@/kern/neutypen/diagramm_paletten";
+import type { Eintrag, Kante, Knoten, Modell } from "@/kern/neutypen/diagramm_lesen";
+import { istNamenlos, type Palette } from "@/kern/neutypen/diagramm_paletten";
 
 const ZEILE = 18, KOPF = 26;
 /* Geist 12–13 px: rund 7,5 px je Zeichen (geschaetzt, lieber zu breit). */
@@ -11,16 +11,19 @@ const textBreite = (s: string): number => s.length * 7.5;
 interface KnotenBild { knoten: Knoten; zeilen: Eintrag[] }
 
 export function DiagrammZeichnung({ palette, modell, fest, titel }: { palette: Palette; modell: Modell; fest: ReadonlySet<string>; titel: string }) {
-  const bilder = modell.knoten.filter((k) => k.name.trim() !== "").map((knoten): KnotenBild => ({
-    knoten, zeilen: (palette.knoten.get(knoten.art)?.listen ?? []).flatMap((l) => knoten[l.feld] ?? []).filter((e) => e.name.trim() !== "") }));
+  /* Namenlose Knoten (Start, Entscheidung …) zeigen ihre Art; ohne sie fehlten ihre Kanten im Bild. */
+  const bilder = modell.knoten.filter((k) => k.name.trim() !== "" || istNamenlos(palette, k.art)).map((knoten): KnotenBild => ({
+    knoten: knoten.name.trim() === "" ? { ...knoten, name: palette.knoten.get(knoten.art)?.titel ?? knoten.art } : knoten, zeilen: (palette.knoten.get(knoten.art)?.listen ?? []).flatMap((l) => knoten[l.feld] ?? []).filter((e) => e.name.trim() !== "") }));
   const da = new Set(bilder.map((b) => b.knoten.id));
   const kanten = modell.kanten.filter((k) => da.has(k.von) && da.has(k.nach));
   if (bilder.length === 0) return null;
+  /* Mehrere Kantenarten (include, Vererbung …): ohne Namen steht die Art in der Raute. */
+  const kantenText = (k: Kante): string => k.name ?? (palette.kanten.size > 1 ? (palette.kanten.get(k.art)?.titel ?? "") : "");
   const grad = (id: string): number => kanten.reduce((n, k) => n + Number(k.von === id) + Number(k.nach === id), 0);
   const kaesten: Kasten[] = [
     ...bilder.map(({ knoten, zeilen }) => ({ id: knoten.id, hoehe: KOPF + zeilen.length * ZEILE + (zeilen.length > 0 ? 8 : 0),
       breite: Math.max(90, grad(knoten.id) * 48, ...[knoten.name, ...zeilen.map((z) => z.name)].map((t) => textBreite(t) + 20)) })),
-    ...kanten.map((k, i) => ({ id: `kante ${i}`, breite: Math.max(48, textBreite(k.name ?? "") * 1.3 + 36), hoehe: 40 })),
+    ...kanten.map((k, i) => ({ id: `kante ${i}`, breite: Math.max(48, textBreite(kantenText(k)) * 1.3 + 36), hoehe: 40 })),
   ];
   const linien: Linie[] = kanten.flatMap((k, i) => [{ knoten: k.von, kante: `kante ${i}` }, { knoten: k.nach, kante: `kante ${i}` }]);
   const { breite, hoehe, plaetze, wege } = ordneAn(kaesten, linien);
@@ -46,7 +49,7 @@ export function DiagrammZeichnung({ palette, modell, fest, titel }: { palette: P
           {kanten.map((k, i) => {
             const p = plaetze.get(`kante ${i}`);
             // oxlint-disable-next-line react/no-array-index-key -- Index = Stelle in der Antwort, Kanten haben keine id
-            return p && <Raute key={i} text={k.name ?? ""} an={p} />;
+            return p && <Raute key={i} text={kantenText(k)} an={p} />;
           })}
         </svg>
       </section>

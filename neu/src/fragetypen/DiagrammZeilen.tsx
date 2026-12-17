@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import type { Eintrag, Kante, Knoten, Modell } from "@/kern/neutypen/diagramm_lesen";
-import type { ListenFeld, Palette } from "@/kern/neutypen/diagramm_paletten";
+import { istNamenlos, kardTitel, type ListenFeld, type Palette } from "@/kern/neutypen/diagramm_paletten";
 import { ersetzt, kanteAus, knotenAus, kuerze, kuerzeListe, neueId, nurWennVoll } from "@/kern/neutypen/diagramm_zeilen";
 
 interface Rahmen { palette: Palette; gesperrt: boolean }
@@ -19,12 +19,16 @@ export function DiagrammZeilen({ palette, vorgabe, eigen, gesperrt, aufModell }:
   eigen: Modell;
   aufModell: (m: Modell) => void;
 }) {
-  const melde = (m: Modell) => aufModell(kuerze(m));
+  const standard = palette.knoten.keys().next().value ?? "";
+  const kantenStandard = palette.kanten.keys().next().value ?? "";
+  const melde = (m: Modell) => aufModell(kuerze(m, standard, kantenStandard));
   const ids = [...vorgabe.knoten, ...eigen.knoten].map((k) => k.id);
-  const neuerKnoten: Knoten = { id: neueId(ids), art: palette.knoten.keys().next().value ?? "", name: "" };
-  const neueKante: Kante = { von: "", nach: "", art: palette.kanten.keys().next().value ?? "" };
-  const wahl = [...vorgabe.knoten.map((k) => ({ id: k.id, name: k.name })),
-    ...eigen.knoten.map((k, i) => ({ id: k.id, name: k.name.trim() || `${palette.knoten.get(k.art)?.titel ?? ""} ${i + 1} (ohne Namen)` }))];
+  const neuerKnoten: Knoten = { id: neueId(ids), art: standard, name: "" };
+  const neueKante: Kante = { von: "", nach: "", art: kantenStandard };
+  /* Namenlose Knoten (Start, Entscheidung …) heissen in der Auswahl nach Art und Zeile. */
+  const titel = (k: Knoten) => palette.knoten.get(k.art)?.titel ?? "";
+  const wahl = [...vorgabe.knoten.map((k) => ({ id: k.id, name: k.name.trim() || `${titel(k)} (vorgegeben)` })),
+    ...eigen.knoten.map((k, i) => ({ id: k.id, name: k.name.trim() || `${titel(k)} ${i + 1}${istNamenlos(palette, k.art) ? "" : " (ohne Namen)"}` }))];
   return (
     <div className="flex flex-col gap-3">
       {[...eigen.knoten, ...(gesperrt ? [] : [neuerKnoten])].map((k, i) => (
@@ -75,7 +79,7 @@ function KnotenZeile({ nr, knoten, neu, palette, gesperrt, aufKnoten, aufLoesche
         {palette.knoten.size > 1 && (
           <Artwahl name={`${name}: Art`} arten={palette.knoten} art={knoten.art} gesperrt={gesperrt} aufArt={(x) => aufKnoten({ ...knoten, art: x })} />
         )}
-        <Textfeld id={id} name={`${name}: Name`} sicht="Name" wert={knoten.name} gesperrt={gesperrt} aufWert={(w) => aufKnoten({ ...knoten, name: w })} />
+        <Textfeld id={id} name={`${name}: Name`} sicht={art?.namenlos ? "Bezeichnung (frei, nicht bewertet)" : "Name"} wert={knoten.name} gesperrt={gesperrt} aufWert={(w) => aufKnoten({ ...knoten, name: w })} />
         {!neu && !gesperrt && <Loeschen name={name} ziel={id} aufLoeschen={aufLoeschen} />}
       </div>
       {!neu && art?.listen.map((l) => (
@@ -138,7 +142,7 @@ function KantenZeile({ nr, kante, neu, palette, gesperrt, wahl, aufKante, aufLoe
         {wahl.map((k) => <NativeSelectOption key={k.id} value={k.id}>{k.name}</NativeSelectOption>)}
       </NativeSelect>
       {art?.kard && (
-        <Textfeld name={`${name}: Kardinalität bei „${seite}“`} sicht="Kard." wert={kard[i]} gesperrt={gesperrt} breit="w-16 shrink-0 font-mono"
+        <Textfeld name={`${name}: ${kardTitel(palette, kante.art)} bei „${seite}“`} sicht={kardTitel(palette, kante.art).slice(0, 5) + "."} wert={kard[i]} gesperrt={gesperrt} breit="w-16 shrink-0 font-mono"
                   aufWert={(w) => aufKante(nurWennVoll({ ...kante, kard: i === 0 ? [w, kard[1]] : [kard[0], w] }))} />
       )}
     </div>
@@ -151,7 +155,7 @@ function KantenZeile({ nr, kante, neu, palette, gesperrt, wahl, aufKante, aufLoe
         {palette.kanten.size > 1 && (
           <Artwahl name={`${name}: Art`} arten={palette.kanten} art={kante.art} gesperrt={gesperrt} aufArt={(x) => aufKante({ ...kante, art: x })} />
         )}
-        <Textfeld name={`${name}: Name`} sicht="Name der Verbindung" wert={kante.name ?? ""} gesperrt={gesperrt}
+        <Textfeld name={`${name}: Name`} sicht={art?.nameTitel ?? "Name der Verbindung"} wert={kante.name ?? ""} gesperrt={gesperrt}
                   aufWert={(w) => aufKante(nurWennVoll({ ...kante, name: w }))} />
         {!neu && !gesperrt && <Loeschen name={name} ziel={id} aufLoeschen={aufLoeschen} />}
       </div>

@@ -9,9 +9,9 @@ import { normFreitext } from "../freitext.ts";
 import { TIPP_MINLAENGE } from "../tabellen/konfig.ts";
 import {
   elemente, kardText, leseModell, leseSoll, leseVorgabe,
-  type Eintrag, type Kante, type Kard, type Knoten, type Modell, type SollKante, type SollKnoten,
+  type Eintrag, type Kante, type Kard, type Knoten, type Modell, type Soll, type SollKante, type SollKnoten,
 } from "./diagramm_lesen.ts";
-import { paletteVon, type Palette } from "./diagramm_paletten.ts";
+import { istNamenlos, paletteVon, type Palette } from "./diagramm_paletten.ts";
 import type { ElementUrteil, NeuFrage } from "./vertrag.ts";
 
 interface Urteil { vorschlag: boolean; sicher: boolean; grund?: string }
@@ -22,8 +22,13 @@ export interface Vergleich {
   offen: string[];
 }
 
+/** Vergleichszeichen (Waechter im Aktivitaetsdiagramm: „[Betrag ≥ 1000 €]“) werden Woerter, sonst fielen sie mit den
+    Sonderzeichen weg und „> 500“ waere „≤ 500“. Laengere Zeichen zuerst. */
+const VERGLEICH: ReadonlyArray<readonly [RegExp, string]> = [
+  [/>=|=>|≥/g, " ge "], [/<=|=<|≤/g, " le "], [/!=|<>|≠/g, " ne "], [/>/g, " gt "], [/</g, " lt "], [/=/g, " eq "]];
 /** Bezeichner vergleichen ohne Leer- und Sonderzeichen: „Kunden-Nr.“ = „KundenNr“. */
-export const normName = (s: string): string => normFreitext(s).replace(/ /g, "");
+export const normName = (s: string): string =>
+  normFreitext(VERGLEICH.reduce((t, [muster, wort]) => t.replace(muster, wort), s)).replace(/ /g, "");
 
 /** Welche Eintraege gehoeren zu welchem Ziel? Erst gleiche Namen; was dann noch frei ist, darf einen Tippfehler haben,
     wenn er nur zu EINEM freien Ziel passt. `tipp`: nur so zugeordnet – das bestaetigt der Lerner (Nutzer-Entscheid
@@ -72,11 +77,12 @@ const NICHT_EINDEUTIG = "Nicht eindeutig zuzuordnen – vergleiche selbst.";
 const gefunden = (eindeutig: boolean): Urteil => (eindeutig ? { vorschlag: true, sicher: true } : { vorschlag: true, sicher: false, grund: NICHT_EINDEUTIG });
 const tippUrteil = (name: string): Urteil => ({ vorschlag: true, sicher: false, grund: `Nur ein Tippfehler oder ein anderer Begriff? Du hast „${name.trim()}“.` });
 
-function vergleicheKnoten(lage: Lage, soll: readonly SollKnoten[]): void {
-  const { palette, eigen, vorgabe, ort } = lage;
+function vergleicheKnoten(lage: Lage, alles: Soll): void {
+  const { palette, eigen, vorgabe, ort } = lage, soll = alles.knoten;
   const zugeordnet = new Set<Knoten>();
   for (const v of vorgabe.knoten) ort.set(v.id, { ziel: v.id, eindeutig: true });
   for (const art of palette.knoten.keys()) {
+    if (istNamenlos(palette, art)) continue;
     const ziele = [...soll.filter((k) => k.art === art), ...vorgabe.knoten.filter((k) => k.art === art).map((k) => ({ id: k.id, namen: [k.name] }))];
     const { treffer, tipp } = ordneZu(ziele, eigen.knoten.filter((k) => k.art === art), (k) => k.name);
     if (tipp.size > 0) lage.ungeklaert = true;
@@ -85,11 +91,92 @@ function vergleicheKnoten(lage: Lage, soll: readonly SollKnoten[]): void {
       urteileKnoten(lage, ziel, soll.find((k) => k.id === ziel), hits, hits.find((k) => tipp.has(k)));
     }
   }
+  for (const k of ordneNamenlose(lage, alles)) zugeordnet.add(k);
   for (const k of eigen.knoten) if (!zugeordnet.has(k)) {
     vergleicheListen(lage, undefined, [k], false);
     const titel = palette.knoten.get(k.art)?.titel ?? k.art;
-    if (k.name.trim() !== "") lage.offen.push(`${titel} „${k.name.trim()}“`);
+    if (istNamenlos(palette, k.art)) lage.offen.push(titel + (k.name.trim() && ` „${k.name.trim()}“`));
+    else if (k.name.trim() !== "") lage.offen.push(`${titel} „${k.name.trim()}“`);
   }
+}
+
+/* ---- namenlose Knoten (T8b: Start, Entscheidung, Teilung …) ---- */
+/** Die Nachbarn eines Knotens als Schluessel „Art, Richtung, Zielknoten“. `ziel` liefert fuer das andere Ende den Zielknoten
+    oder `undefined`, solange er nicht zugeordnet ist. */
+function nachbarn(palette: Palette, id: string, kanten: ReadonlyArray<{ art: string; von: string; nach: string }>,
+                  ziel: (id: string) => string | undefined): Set<string> {
+  const aus = new Set<string>();
+  for (const k of kanten) {
+    const richtung = palette.kanten.get(k.art)?.gerichtet ? ["aus", "ein"] : ["mit", "mit"];
+    for (const [hier, dort, r] of [[k.von, k.nach, richtung[0]], [k.nach, k.von, richtung[1]]] as const) {
+      const z = hier === id && dort !== id ? ziel(dort) : undefined;
+      if (z !== undefined) aus.add(JSON.stringify([k.art, r, z]));
+    }
+  }
+  return aus;
+}
+
+/** Ordnet namenlose Lerner-Knoten ueber ihre schon zugeordneten Nachbarn zu, Runde um Runde (Ketten: Entscheidung →
+    Zusammenfuehrung → …). Zugeordnet wird nur ein Paar, das sich gegenseitig als EINZIGES passt. Bleibt je Art genau ein Soll- und ein
+    Lerner-Knoten, gehoeren sie zusammen – nie sicher (kein gemeinsamer Nachbar). Sicher ist ein Paar erst am Ende, wenn
+    ALLE Nachbarn gleich sind, gerechnet mit der fertigen Zuordnung (sonst hinge es von der Runde ab, pruefer 16.12.).
+    Gibt die zugeordneten Lerner-Knoten zurueck. */
+function ordneNamenlose(lage: Lage, soll: Soll): Set<Knoten> {
+  const { palette, eigen, vorgabe, ort } = lage, aus = new Set<Knoten>();
+  const sollKanten = [...vorgabe.kanten, ...soll.kanten];
+  const offenSoll = soll.knoten.filter((k) => istNamenlos(palette, k.art));
+  const offenEigen = eigen.knoten.filter((k) => istNamenlos(palette, k.art));
+  const gleich = (a: ReadonlySet<string>, b: ReadonlySet<string>) => a.size === b.size && [...a].every((x) => b.has(x));
+  const gefundene: Array<{ s: SollKnoten; k: Knoten; nachbar: boolean }> = [];
+  const nimm = (s: SollKnoten, k: Knoten, nachbar: boolean) => {
+    offenSoll.splice(offenSoll.indexOf(s), 1);
+    offenEigen.splice(offenEigen.indexOf(k), 1);
+    aus.add(k);
+    gefundene.push({ s, k, nachbar });
+    ort.set(k.id, { ziel: s.id, eindeutig: false });
+  };
+  for (let weiter = true; weiter;) {
+    /* Was beide Seiten als Nachbarn kennen: Soll-Ziele, die schon ein Lerner-Knoten traegt (und die Vorgabe). */
+    const getragen = new Set([...ort.values()].map((o) => o.ziel));
+    const sollSicht = new Map(offenSoll.map((s) => [s, nachbarn(palette, s.id, sollKanten, (id) => (getragen.has(id) ? id : undefined))]));
+    const eigenSicht = new Map(offenEigen.map((k) => [k, nachbarn(palette, k.id, eigen.kanten, (id) => ort.get(id)?.ziel)]));
+    const passt = (s: SollKnoten, k: Knoten) => s.art === k.art && [...(eigenSicht.get(k) ?? [])].some((x) => sollSicht.get(s)?.has(x));
+    weiter = paareUeberNachbarn(offenSoll, offenEigen, passt, nimm) || einzigesPaarJeArt(palette.knoten.keys(), offenSoll, offenEigen, nimm);
+  }
+  const getragen = new Set([...ort.values()].map((o) => o.ziel));
+  for (const { s, k, nachbar } of gefundene) {
+    const eindeutig = nachbar && gleich(nachbarn(palette, s.id, sollKanten, (id) => (getragen.has(id) ? id : undefined)),
+                                        nachbarn(palette, k.id, eigen.kanten, (id) => ort.get(id)?.ziel));
+    lage.treffer.set(s.id, gefunden(eindeutig));
+  }
+  for (const { s, k, nachbar } of gefundene) if (nachbar && lage.treffer.get(s.id)?.sicher) ort.set(k.id, { ziel: s.id, eindeutig: true });
+  return aus;
+}
+
+type Nimm = (s: SollKnoten, k: Knoten, nachbar: boolean) => void;
+
+/** Eine Runde ueber Nachbarn: nimmt jedes Paar, das sich gegenseitig als EINZIGES passt. Gibt zurueck, ob eines genommen wurde. */
+function paareUeberNachbarn(offenSoll: readonly SollKnoten[], offenEigen: readonly Knoten[],
+                            passt: (s: SollKnoten, k: Knoten) => boolean, nimm: Nimm): boolean {
+  let genommen = false;
+  for (const s of [...offenSoll]) {
+    const kandidaten = offenEigen.filter((k) => passt(s, k)), [k] = kandidaten;
+    if (kandidaten.length !== 1 || !k || offenSoll.filter((x) => passt(x, k)).length !== 1) continue;
+    nimm(s, k, true);
+    genommen = true;
+  }
+  return genommen;
+}
+
+/** Bleibt bei einer Art genau ein Soll- und ein Lerner-Knoten, nimmt es das ERSTE solche Paar (nie sicher). */
+function einzigesPaarJeArt(arten: Iterable<string>, offenSoll: readonly SollKnoten[], offenEigen: readonly Knoten[], nimm: Nimm): boolean {
+  for (const art of arten) {
+    const [s, ...mehrS] = offenSoll.filter((x) => x.art === art), [k, ...mehrK] = offenEigen.filter((x) => x.art === art);
+    if (!s || !k || mehrS.length > 0 || mehrK.length > 0) continue;
+    nimm(s, k, false);
+    return true;
+  }
+  return false;
 }
 
 /** `hits` gehoeren zu `ziel` (Soll oder Vorgabe); `geraten` ist der davon, der nur ueber einen Tippfehler passt. */
@@ -220,7 +307,7 @@ export function vergleiche(frage: NeuFrage, werte: unknown, palette: Palette | u
   const lage: Lage = { palette: palette ?? { knoten: new Map(), kanten: new Map() }, vorgabe, treffer: new Map(), offen: [], ungeklaert: false, ort: new Map(),
     eigen: { knoten: eigen.knoten.filter((k) => !gegeben.has(k.id)), kanten: eigen.kanten } };
   const soll = leseSoll(frage, palette);
-  vergleicheKnoten(lage, soll.knoten);
+  vergleicheKnoten(lage, soll);
   vergleicheKanten(lage, soll.kanten);
   /* Ungetroffen: solange etwas Eigenes uebrig ist, koennte es gemeint sein – sonst steht dort nichts (2.2). */
   const rest: Urteil = { vorschlag: false, sicher: lage.offen.length === 0 && !lage.ungeklaert };

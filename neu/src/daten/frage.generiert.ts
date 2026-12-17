@@ -543,21 +543,27 @@ abhaengigkeit?: number
 }
 } | {
 typ: "diagramm"
-palette: "er"
+palette: ("er" | "usecase" | "aktivitaet" | "klasse")
 vorgabe?: {
 /**
  * @minItems 0
  */
 knoten: {
 id: string
-art: "entitaet"
-name: string
+art: ("entitaet" | "anwendungsfall" | "akteur" | "aktion" | "start" | "ende" | "ablaufende" | "entscheidung" | "zusammenfuehrung" | "teilung" | "synchronisation" | "klasse")
+name?: string
 /**
  * @minItems 0
  */
 attribute?: {
 name: string
 schluessel?: boolean
+}[]
+/**
+ * @minItems 0
+ */
+methoden?: {
+name: string
 }[]
 }[]
 /**
@@ -566,7 +572,7 @@ schluessel?: boolean
 kanten: {
 von: string
 nach: string
-art: "beziehung"
+art: ("beziehung" | "assoziation" | "include" | "extend" | "generalisierung" | "fluss" | "aggregation" | "komposition" | "vererbung")
 name?: string
 /**
  * @minItems 2
@@ -581,11 +587,11 @@ soll: {
  */
 knoten: {
 id: string
-art: "entitaet"
+art: ("entitaet" | "anwendungsfall" | "akteur" | "aktion" | "start" | "ende" | "ablaufende" | "entscheidung" | "zusammenfuehrung" | "teilung" | "synchronisation" | "klasse")
 /**
  * @minItems 1
  */
-name: string[]
+name?: string[]
 punkte?: number
 /**
  * @minItems 0
@@ -598,13 +604,23 @@ name: string[]
 schluessel?: boolean
 punkte?: number
 }[]
+/**
+ * @minItems 0
+ */
+methoden?: {
+/**
+ * @minItems 1
+ */
+name: string[]
+punkte?: number
+}[]
 }[]
 /**
  * @minItems 0
  */
 kanten: {
 id: string
-art: "beziehung"
+art: ("beziehung" | "assoziation" | "include" | "extend" | "generalisierung" | "fluss" | "aggregation" | "komposition" | "vererbung")
 von: string
 nach: string
 /**
