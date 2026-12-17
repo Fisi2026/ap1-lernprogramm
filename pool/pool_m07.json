@@ -2542,7 +2542,7 @@
       "name": "Fällige Konventionalstrafe",
       "wert": 480,
       "punkte": 1,
-      "folge": "strafe"
+      "folge": "min(strafe, deckel)"
     },
     "musterweg": [
       "Strafe: 20.000 € · 0,3 % · 8 = 480 €",
@@ -9370,7 +9370,7 @@
       "name": "Fällige Konventionalstrafe",
       "wert": 3000,
       "punkte": 1,
-      "folge": "deckel"
+      "folge": "min(strafe, deckel)"
     },
     "musterweg": [
       "Strafe: 60.000 € · 0,4 % · 14 = 3.360 €",
@@ -9419,7 +9419,7 @@
       "name": "Fällige Konventionalstrafe",
       "wert": 2400,
       "punkte": 1,
-      "folge": "strafe"
+      "folge": "min(strafe, deckel)"
     },
     "musterweg": [
       "Strafe: 6 · 400 € = 2.400 €",

@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.14.38
+
+Rechenweg: Wer bei einer Konventionalstrafe mit Deckelung (M07-104, M07-987, M07-988) mit einem falschen Zwischenwert richtig weiterrechnet, bekommt jetzt den Folgefehler-Punkt – es zählt der kleinere Betrag aus Strafe und Deckel.
+
 ## v2.14.37
 
 - 102 Freitext- und Erklärfragen haben jetzt eine Punkteliste wie in der IHK-Bewertung.
