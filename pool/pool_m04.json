@@ -4151,9 +4151,9 @@
     "id": "M04-130",
     "pruefungsteil": "AP1",
     "wichtigkeit": {
-      "ap1": 3,
+      "ap1": 1,
       "ap2": 1,
-      "grund": "E4-Gegenstück zu M04-701: ZPA 2024: T1-04.07 Pseudocode/PAP"
+      "grund": "E4-Gegenstück zu M04-701: ZPA 2024: T1-04.07 Pseudocode/PAP · Katalog 2. Aufl.: Struktogramm/PAP für AP1 gestrichen – ap1 1 „ältere Prüfungen“, nicht in der AP1-Simulation (Nutzer-Entscheid 18.12.2026, FQ-1)"
     },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
@@ -4186,9 +4186,9 @@
     "id": "M04-131",
     "pruefungsteil": "AP1",
     "wichtigkeit": {
-      "ap1": 3,
+      "ap1": 1,
       "ap2": 1,
-      "grund": "E4-Gegenstück zu M04-701: ZPA 2024: T1-04.07 Pseudocode/PAP"
+      "grund": "E4-Gegenstück zu M04-701: ZPA 2024: T1-04.07 Pseudocode/PAP · Katalog 2. Aufl.: Struktogramm/PAP für AP1 gestrichen – ap1 1 „ältere Prüfungen“, nicht in der AP1-Simulation (Nutzer-Entscheid 18.12.2026, FQ-1)"
     },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
@@ -7946,9 +7946,9 @@
     "id": "M04-701",
     "pruefungsteil": "AP1",
     "wichtigkeit": {
-      "ap1": 3,
+      "ap1": 1,
       "ap2": 1,
-      "grund": "ZPA 2024: T1-04.07 Pseudocode/PAP"
+      "grund": "ZPA 2024: T1-04.07 Pseudocode/PAP · Katalog 2. Aufl.: Struktogramm/PAP für AP1 gestrichen – ap1 1 „ältere Prüfungen“, nicht in der AP1-Simulation (Nutzer-Entscheid 18.12.2026, FQ-1)"
     },
     "modul": "M04",
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
@@ -11882,9 +11882,9 @@
     "erklaerungLang": "Die kopfgesteuerte Schleife prüft ihre Bedingung vor jedem Durchlauf.\n• Vor der Schleife stehen die Anweisungen summe := 0, Eingabe n und i := 1.\n• Die Bedingung i <= n schließt n ein (i < n würde n auslassen); im Rumpf wird summiert, dann i erhöht.\n• Die Ausgabe folgt nach der Schleife. Eingabe n und i := 1 dürfen vertauscht werden.\nMerke: Initialisieren, Bedingung prüfen, im Rumpf rechnen und den Zähler erhöhen.",
     "verweis": "Modul 04, Abschnitt 4.7 – Struktogramm und Programmablaufplan",
     "wichtigkeit": {
-      "ap1": 3,
+      "ap1": 1,
       "ap2": 1,
-      "grund": "E4-Gegenstück zu M04-701: ZPA 2024: T1-04.07 Pseudocode/PAP"
+      "grund": "E4-Gegenstück zu M04-701: ZPA 2024: T1-04.07 Pseudocode/PAP · Katalog 2. Aufl.: Struktogramm/PAP für AP1 gestrichen – ap1 1 „ältere Prüfungen“, nicht in der AP1-Simulation (Nutzer-Entscheid 18.12.2026, FQ-1)"
     },
     "wissenspunkt": {
       "id": "M04-pap",
@@ -12242,9 +12242,9 @@
     "erklaerungLang": "Mehrere Schwellen werden als verschachtelte Verzweigung (Alternative) im Struktogramm abgebildet.\n• Zuerst die höhere Schwelle prüfen: betrag >= 500 gibt 10 %, sonst betrag >= 100 gibt 5 %, sonst 0 %.\n• Prüft man zuerst betrag >= 100, muss die Prüfung >= 500 darin verschachtelt werden.\n• Ein Rabatt von 5 % bei 500 € ist falsch; betrag > 500 wäre falsch, weil genau 500 € schon 10 % erhält.\nMerke: Bei gestaffelten Schwellen die Reihenfolge der Prüfungen beachten.",
     "verweis": "Modul 04, Abschnitt 4.7 – Struktogramm und Programmablaufplan",
     "wichtigkeit": {
-      "ap1": 3,
+      "ap1": 1,
       "ap2": 1,
-      "grund": "E4-Gegenstück zu M04-701: ZPA 2024: T1-04.07 Pseudocode/PAP"
+      "grund": "E4-Gegenstück zu M04-701: ZPA 2024: T1-04.07 Pseudocode/PAP · Katalog 2. Aufl.: Struktogramm/PAP für AP1 gestrichen – ap1 1 „ältere Prüfungen“, nicht in der AP1-Simulation (Nutzer-Entscheid 18.12.2026, FQ-1)"
     },
     "wissenspunkt": {
       "id": "M04-pap",
@@ -12906,7 +12906,7 @@
     "musterloesung": "SELECT Bezeichnung, Baujahr\nFROM Geraet\nWHERE Raum = 'R12'\nORDER BY Baujahr ASC;",
     "erklaerungKurz": "WHERE wählt die Zeilen aus, ORDER BY sortiert das Ergebnis; ASC ist die Vorgabe.",
     "erklaerungLang": "Eine SQL-Abfrage besteht aus Klauseln, die jeweils eine Aufgabe haben.\n• SELECT nennt die Spalten (Bezeichnung, Baujahr), FROM die Tabelle (Geraet).\n• WHERE Raum = 'R12' wählt die Zeilen aus; ORDER BY Baujahr sortiert, ASC (aufsteigend) ist die Vorgabe und damit die älteste zuerst.\nMerke: WHERE filtert Zeilen, ORDER BY sortiert das Ergebnis.",
-    "verweis": "Modul 04, Abschnitt 4.8 – Kardinalitäten: 1:1, 1:n, m:n",
+    "verweis": "Modul 04, Abschnitt 4.8 – SQL-Abfragen (AP2)",
     "wichtigkeit": {
       "ap1": 0,
       "ap2": 3,
@@ -12988,7 +12988,7 @@
     "musterloesung": "SELECT Standort, COUNT(*) AS Anzahl\nFROM Ticket\nWHERE Status = 'offen'\nGROUP BY Standort;",
     "erklaerungKurz": "GROUP BY bildet je Standort eine Gruppe, COUNT zählt deren Zeilen.",
     "erklaerungLang": "Zählen je Gruppe braucht eine Aggregatfunktion und GROUP BY.\n• WHERE Status = 'offen' filtert zuerst die Zeilen, bevor gruppiert wird.\n• GROUP BY Standort bildet je Standort eine Gruppe; COUNT(*) zählt die Zeilen jeder Gruppe.\n• Die Spalte Standort steht im SELECT, weil sie nach GROUP BY gruppiert ist.\nMerke: Spalte plus COUNT im SELECT, die Spalte auch in GROUP BY.",
-    "verweis": "Modul 04, Abschnitt 4.8 – Kardinalitäten: 1:1, 1:n, m:n",
+    "verweis": "Modul 04, Abschnitt 4.8 – SQL-Abfragen (AP2)",
     "wichtigkeit": {
       "ap1": 0,
       "ap2": 3,

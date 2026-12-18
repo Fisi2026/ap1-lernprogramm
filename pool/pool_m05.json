@@ -3103,9 +3103,9 @@
     "erklaerungLang": "Eine Zählschleife wiederholt einen Rumpf eine feste Anzahl von Malen.\n• Der Zähler fehler := 0 steht vor der Schleife; sonst würde er in jedem Durchlauf neu auf 0 gesetzt.\n• Im Rumpf wird der Testfall ausgeführt und mit einer Verzweigung geprüft: ist <> soll erhöht fehler um 1.\n• Nach der Schleife wird die Fehlerzahl ausgegeben. Die umgekehrte Prüfung ist gleichwertig, wenn ist = soll der Fall ohne Fehler bleibt.\nMerke: Zähler vor der Schleife setzen, Ergebnis danach ausgeben.",
     "verweis": "Modul 05, Abschnitt 5.2, Beispiel Testprotokoll Büroarbeitsplatz",
     "wichtigkeit": {
-      "ap1": 3,
+      "ap1": 1,
       "ap2": 2,
-      "grund": "ZPA 2024: T1-05.02, T2-03.02"
+      "grund": "ZPA 2024: T1-05.02, T2-03.02 · Katalog 2. Aufl.: Struktogramm/PAP für AP1 gestrichen – ap1 1 „ältere Prüfungen“, nicht in der AP1-Simulation (Nutzer-Entscheid 18.12.2026, FQ-1)"
     },
     "wissenspunkt": {
       "id": "M05-testprotokoll-inhalt",

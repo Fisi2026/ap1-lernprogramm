@@ -13,6 +13,8 @@
 import { Suspense, useCallback, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Schiene } from "@/huelle/Schiene";
+import { UntereLeiste } from "@/huelle/UntereLeiste";
+import { useSchmal } from "@/huelle/useSchmal";
 import { lies, type Bereich, type Route } from "@/kern/route";
 import { Einstieg } from "@/schirme/Einstieg";
 import { merkeAuswahlZeit, weiterUeben } from "@/kern/einstieg";
@@ -190,12 +192,17 @@ export default function App() {
 
   const kopf = TITEL[bereich] ?? { titel: bereich, untertitel: "" };
   const titelRef = useTitelUndFokus(bereich, kopf.titel, bereich === "kurs" && !!route.ziel);
+  /* A68: unter 768 px die untere Leiste statt der Schiene (Nutzer-Entscheid 18.12.2026). */
+  const schmal = useSchmal();
 
   return (
     <TooltipProvider delayDuration={300}>
       {/* N31/E27: ein Zuschauer-Tab zeigt nur an - alles darunter ist dann `inert`. */}
-      <div className="grid h-screen grid-cols-[3.5rem_minmax(0,1fr)] overflow-hidden" inert={lernstand.rolle === "zuschauer"}>
-        <Schiene aktiv={bereich} aufBereich={geheZu} />
+      <div className={schmal
+             ? "grid h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] overflow-hidden"
+             : "grid h-screen grid-cols-[3.5rem_minmax(0,1fr)] overflow-hidden"}
+           inert={lernstand.rolle === "zuschauer"}>
+        {!schmal && <Schiene aktiv={bereich} aufBereich={geheZu} />}
         <main className="grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)]">
           <Kopf
             titelRef={titelRef}
@@ -205,7 +212,7 @@ export default function App() {
             messwerte={messwerte}
           />
           {/* N32/E29: wirft ein Schirm, faellt nur dieser Bereich (key: frische Grenze je Bereich). */}
-          <Bereichsgrenze key={bereich} bereich={bereich} zurStart={() => geheZu("start")}>
+          <Bereichsgrenze key={bereich} bereich={bereich} zurStart={() => geheZu("start")} laeuft={lernstand.lauf !== null}>
           <Suspense fallback={<SchirmLaedt />}>
           {poolDa || OHNE_POOL.has(bereich)
             ? SCHIRME[bereich]({ lernstand, poolDa, route, geheZu, serienLauf, setSerienLauf, uebenLaeuft, starteUeben, zumEinstieg })
@@ -213,6 +220,7 @@ export default function App() {
           </Suspense>
           </Bereichsgrenze>
         </main>
+        {schmal && <UntereLeiste aktiv={bereich} aufBereich={geheZu} />}
       </div>
       <Zuschauer lernstand={lernstand} />
       {/* N33: nie waehrend einer Simulation oder Tagesserie dieses Tabs. */}

@@ -1557,6 +1557,53 @@ und an der anderen nicht, widersprechen sich die Daten.
 **Merksatz zur 3. NF:** *Jedes Feld beschreibt den Schlüssel, den ganzen Schlüssel und nichts
 als den Schlüssel.*
 
+### SQL-Abfragen (AP2 – in AP1 nur bis 2024)
+
+> ⚠️ **Prüfungsteil:** Laut Prüfungskatalog (2. Auflage) ist SQL **ausschließlich Thema der AP2**. In AP1-Prüfungen
+> kam es nur bis 2024 vor. Dieser Abschnitt ist die Grundlage für die SQL-Übungen der App.
+
+Mit **SQL** (*Structured Query Language*) fragt man Daten aus Tabellen ab. Eine Abfrage hat eine feste
+Reihenfolge der Klauseln:
+
+| Klausel | Aufgabe | Beispiel |
+|---|---|---|
+| `SELECT` | welche **Spalten** ausgegeben werden (`*` = alle) | `SELECT Bezeichnung, Baujahr` |
+| `FROM` | aus welcher **Tabelle** | `FROM Geraet` |
+| `WHERE` | welche **Zeilen** (Bedingung vor dem Gruppieren) | `WHERE Raum = 'R12'` |
+| `GROUP BY` | Zeilen mit gleichem Wert zu **Gruppen** zusammenfassen | `GROUP BY Standort` |
+| `HAVING` | Bedingung **auf Gruppen** (nach dem Gruppieren) | `HAVING COUNT(*) > 5` |
+| `ORDER BY` | **Sortierung**: `ASC` aufsteigend (Vorgabe), `DESC` absteigend | `ORDER BY Baujahr ASC` |
+
+Text steht in einfachen Anführungszeichen (`'R12'`), Zahlen ohne. Bedingungen verknüpft man mit `AND`, `OR`
+und `NOT`; `LIKE 'Mü%'` sucht nach Mustern (`%` = beliebig viele Zeichen).
+
+**Aggregatfunktionen** fassen viele Zeilen zu einem Wert zusammen: `COUNT(*)` (Anzahl), `SUM(Spalte)`,
+`AVG(Spalte)`, `MIN(Spalte)`, `MAX(Spalte)`. Jede Spalte im `SELECT`, die nicht in einer Aggregatfunktion steht,
+muss im `GROUP BY` stehen.
+
+```sql
+SELECT Standort, COUNT(*) AS Anzahl
+FROM Ticket
+WHERE Status = 'offen'
+GROUP BY Standort
+ORDER BY Anzahl DESC;
+```
+
+*Zählt je Standort die offenen Tickets und zeigt die Standorte mit den meisten zuerst.*
+
+**Tabellen verknüpfen (JOIN):** Über den Fremdschlüssel holt man Daten aus zwei Tabellen in eine Ausgabe.
+`INNER JOIN` liefert nur Zeilen, die in **beiden** Tabellen einen Partner haben.
+
+```sql
+SELECT Kunde.Name, Auftrag.Datum
+FROM Kunde
+INNER JOIN Auftrag ON Auftrag.KundenNr = Kunde.KundenNr
+WHERE Auftrag.Datum >= '2026-01-01';
+```
+
+⚠️ **WHERE vs. HAVING:** `WHERE` filtert einzelne Zeilen **vor** dem Gruppieren, `HAVING` filtert die
+**Gruppen danach** – eine Bedingung mit `COUNT(*)` gehört deshalb ins `HAVING`.
+
 ### Praxisbeispiel 1: Online-Shop (Kunde–Auftrag–Produkt)
 
 **Entitäten und Attribute:**
