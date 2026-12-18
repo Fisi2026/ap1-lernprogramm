@@ -2,6 +2,7 @@
    Gemessen wird je Zustand: Bedienelemente in main, Elemente die rechts aus
    main herausragen, waagerechter Rollweg des Dokuments, Konsolenfehler. */
 const { chromium } = require("playwright-core");
+const { LS_SCHLUESSEL } = require("./schluessel.js");
 const fs = require("fs"), path = require("path");
 const ids = JSON.parse(fs.readFileSync(path.join(__dirname, "ids.json"), "utf8"));
 const AUS = path.join(__dirname, "../../_to_delete/helfer/sicht4");
@@ -32,7 +33,7 @@ const ZUSTAENDE = [
         p.on("console", (m) => { if (m.type() === "error") fehler.push(m.text().slice(0, 120)); });
         p.on("pageerror", (e) => fehler.push("PAGEERROR " + String(e).slice(0, 120)));
         await p.goto(url, { waitUntil: "domcontentloaded" });
-        await p.evaluate((s) => localStorage.setItem("ap1v2_state", JSON.stringify(s)), STAND);
+        await p.evaluate(([s, k]) => localStorage.setItem(k, s), [JSON.stringify(STAND), LS_SCHLUESSEL]);
         await p.goto(url + adresse, { waitUntil: "networkidle" });
         await p.reload({ waitUntil: "networkidle" });
         await p.waitForTimeout(500);
