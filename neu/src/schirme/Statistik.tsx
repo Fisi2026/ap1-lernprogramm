@@ -13,6 +13,7 @@ import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cn } from "cn";
+import { useSchmal } from "@/huelle/useSchmal";
 import { GEBIETE, GEBIET_KURZ } from "@/daten/typen";
 import { bereitschaftJeTeil, kennzahlen, type Bereitschaft } from "@/kern/kennzahlen";
 import type { Frage } from "@/daten/typen";
@@ -84,6 +85,9 @@ export function Statistik({ stand, fragen = KEINE }: { stand: Lernstand; fragen?
 /* N46-20: bei 390 px rollt die Tabelle waagerecht – dann muss die Tastatur hineinkommen. */
 function Gebietstabelle({ nachCode }: { nachCode: Map<string, Bereitschaft["gebiete"][number]> }) {
   const faecher = GEBIETE.filter((g) => g.teil !== "M09");
+  /* A68 (Nutzer-Entscheid 18.12.2026): unter 768 px zwei Zeilen je Gebiet statt der Tabelle.
+     Gemessen vorher bei 390 px: Tabelle 416 px breit in 246 px Platz – Bereitschaft und Quote erst nach Wischen. */
+  if (useSchmal()) return <GebietListe faecher={faecher} nachCode={nachCode} />;
   return (
     <Table className="table-fixed" rahmen={{ tabIndex: 0, role: "region", "aria-label": "Tabelle je Prüfungsgebiet" }}>
       <TableHeader>
@@ -118,6 +122,31 @@ function Gebietstabelle({ nachCode }: { nachCode: Map<string, Bereitschaft["gebi
       })}
       </TableBody>
     </Table>
+  );
+}
+
+function GebietListe({ faecher, nachCode }: {
+  faecher: typeof GEBIETE[number][]; nachCode: Map<string, Bereitschaft["gebiete"][number]>;
+}) {
+  return (
+    <ul aria-label="Je Prüfungsgebiet" className="m-0 flex list-none flex-col gap-3 p-0">
+      {faecher.map((f) => {
+        const g = nachCode.get(f.id);
+        return (
+          <li key={f.id} className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1" data-gebiet={f.id}>
+            <span className="font-mono text-[0.8125rem] text-muted-foreground">{f.id}</span>
+            <span className="truncate text-[0.875rem]" title={f.name}>{GEBIET_KURZ[f.id]}</span>
+            <span className={cn("text-right text-[0.875rem] tabular-nums", g ? AMPELFARBE[g.ampel] : "text-muted-foreground")}>
+              {g ? `${g.score} % · ${g.antworten}` : "—"}
+            </span>
+            <span className="col-start-2 col-end-4">
+              {g ? <Progress value={g.score ?? 0} className="h-2" aria-label={`Bereitschaft ${GEBIET_KURZ[f.id]}`} />
+                 : <span className="text-[0.8125rem] text-muted-foreground">noch nichts geübt</span>}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
