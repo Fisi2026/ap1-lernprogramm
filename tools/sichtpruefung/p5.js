@@ -2,6 +2,7 @@
    Markiert, Fehler-Deck, Meldungsliste - je gefuellt und leer. Die Meldungsliste
    bekommt ihren Server ueber p.route (http.server kennt kein /api). Masse wie p4.js. */
 const { chromium } = require("playwright-core");
+const { LS_SCHLUESSEL } = require("./schluessel.js");
 const fs = require("fs"), path = require("path");
 const ids = JSON.parse(fs.readFileSync(path.join(__dirname, "ids.json"), "utf8"));
 const AUS = path.join(__dirname, "../../_to_delete/helfer/sicht5");
@@ -45,8 +46,8 @@ const ZUSTAENDE = [
         await p.route("**/api/meldungen**", (r) => r.fulfill({ json: { meldungen: zeilen ?? [] } }));
         await p.goto(url, { waitUntil: "domcontentloaded" });
         await p.evaluate(([s, k]) => {
-          localStorage.setItem("ap1v2_state", JSON.stringify(s));
-        }, [lern]);
+          localStorage.setItem(k, JSON.stringify(s));
+        }, [lern, LS_SCHLUESSEL]);
         await p.goto(url + adresse, { waitUntil: "networkidle" });
         await p.reload({ waitUntil: "networkidle" });   /* Falle 1: Hash-Wechsel laedt nicht neu */
         /* N46-11: der Schluessel wird nicht gespeichert – er wird je Aufbau eingetippt. */
