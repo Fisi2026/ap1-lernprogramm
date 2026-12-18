@@ -39,6 +39,14 @@ export function auswahlLeer(a: Auswahl): boolean {
   return !a.gebiete.length && !a.themen.length && !a.wirtschaft;
 }
 
+/** A68 (18.12.2026): die eine Zeile über dem zugeklappten Filter am Handy – was gewählt ist.
+    Gebiete als Code, „Wirtschaft", Themen mit Namen; ab dem vierten Eintrag „+ n weitere". */
+export function auswahlKurz(a: Auswahl): string {
+  if (auswahlLeer(a)) return "alles im Teil";
+  const teile = [...a.gebiete, ...(a.wirtschaft ? ["Wirtschaft"] : []), ...a.themen.map((k) => k.slice(k.indexOf("|") + 1))];
+  return teile.length <= 3 ? teile.join(", ") : `${teile.slice(0, 3).join(", ")} + ${teile.length - 3} weitere`;
+}
+
 /** Schaltet einen Eintrag der Mehrfachwahl um (Gebiet „A1“, Thema „M01|…“ oder „wirtschaft“). */
 export function umschalten(a: Auswahl, art: "gebiet" | "thema" | "wirtschaft", key: string): Auswahl {
   if (art === "wirtschaft") return { ...a, wirtschaft: !a.wirtschaft };
