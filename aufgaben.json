@@ -2,6 +2,14 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
+   "id": "A153",
+   "titel": "`tools/sichtpruefung/n48p4.js` `sichtbar()` zählt Ziele, die ein rollender Vorfahr wegschneidet (seit der unteren Leiste 31× Checkbox „So geht's“ als `klein`, BUILD_LOG 429) – Schnitt mit dem sichtbaren Rechteck der Rollvorfahren ergänzen, Gegenprobe am Stand 51f56ec",
+   "status": "erledigt",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 429",
+   "erledigt": "BUILD_LOG 429 (Rollen statt Weglassen, --probe 9/9, Gegenproben Fall 4 und 9 rot)"
+  },
+  {
    "id": "A152",
    "titel": "Plan referenz M4: nach dem nächsten Nachtlauf `gh run download <id> -n mutation-json` (Artefakt seit BUILD_LOG 428), je Mutant `killedBy` auswerten (Mutanten, die nur ein Gleichheitstest tötet), Ergebnis in `docs/plaene/PLAN_REFERENZ_ABLOESEN.md`; dann Stufe 2 (W/G/B, AskUserQuestion mit gemessener Empfehlung). Dieselbe Datei liefert den Mutationswert von `src/kern/neutypen` (A142)",
    "status": "offen",
@@ -421,9 +429,10 @@
   {
    "id": "A68",
    "titel": "Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 362"
+   "beleg": "BUILD_LOG 362",
+   "erledigt": "BUILD_LOG 429 (untere Leiste unter 768 px, Filter am Handy zu, Statistik zweizeilig; Nutzer-Zuruf 18.12.)"
   },
   {
    "id": "A70",
