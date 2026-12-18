@@ -49,12 +49,27 @@ jobs:
           key: stryker-inc-${{ github.run_id }}
           restore-keys: stryker-inc-
 
+      # Robuster (Nutzer 18.12.2026, Idee 9): Am 16. und 18.12. brach Stryker nach ~6 min mit rc 1 ab, ohne Ergebnis; die Ursache
+      # stand nur im Protokoll, das ohne Anmeldung nicht lesbar ist. Darum: Ausgabe nach lauf.log mitschreiben; endet ein Lauf
+      # in weniger als 30 min ohne mutation.json und lag eine inkrementelle Datei aus dem Cache vor, EIN zweiter Versuch ohne sie
+      # (eine veraltete Datei ist der einzige Unterschied zwischen kurzem und vollem Lauf, den der Job selbst beheben kann).
       - name: Stryker
         id: lauf
         run: |
           set +e
-          bash tools/stryker_lauf.sh --concurrency "$(nproc)"
-          echo "rc=$?" >> "$GITHUB_OUTPUT"
+          mkdir -p _to_delete/helfer/stryker
+          inc=_to_delete/helfer/stryker/incremental.json
+          lauf() { bash tools/stryker_lauf.sh --concurrency "$(nproc)" 2>&1 | tee -a _to_delete/helfer/stryker/lauf.log; return "${PIPESTATUS[0]}"; }
+          start=$SECONDS
+          lauf; rc=$?
+          if [ "$rc" != 0 ] && [ ! -s _to_delete/helfer/stryker/mutation.json ] && [ -s "$inc" ] && [ $((SECONDS - start)) -lt 1800 ]; then
+            echo "::warning::Stryker rc $rc nach $((SECONDS - start)) s ohne Ergebnis - zweiter Versuch ohne inkrementelle Datei"
+            echo "----- zweiter Versuch ohne inkrementelle Datei -----" >> _to_delete/helfer/stryker/lauf.log
+            rm -f "$inc"
+            lauf; rc=$?
+            echo "zweiter=ja" >> "$GITHUB_OUTPUT"
+          fi
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
       - name: Urteil
         id: urteil
         if: always()
@@ -75,7 +90,9 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mutation-json
-          path: _to_delete/helfer/stryker/mutation.json
+          path: |
+            _to_delete/helfer/stryker/mutation.json
+            _to_delete/helfer/stryker/lauf.log
           if-no-files-found: warn
           retention-days: 14
       - name: Issue bei Abfall
@@ -87,6 +104,11 @@ jobs:
         run: |
           titel="Mutationstest unter Schwelle"
           text=$(printf '%s\n\nStryker rc %s · Lauf: %s\n' "${ZEILE:-kein Ergebnis}" "${{ steps.lauf.outputs.rc }}" "$LAUF")
+          # Ohne Ergebnis: die letzten Zeilen des Protokolls ins Issue - lesbar ohne Anmeldung (Repo oeffentlich; Stryker gibt
+          # nur Dateinamen, Mutanten und Fehlermeldungen aus, keine Geheimnisse).
+          if [ -z "$ZEILE" ] && [ -s _to_delete/helfer/stryker/lauf.log ]; then
+            text=$(printf '%s\n\n<details><summary>Letzte Zeilen des Protokolls</summary>\n\n```\n%s\n```\n</details>\n' "$text" "$(grep -v '^\s*$' _to_delete/helfer/stryker/lauf.log | tail -n 40 | cut -c1-300)")
+          fi
           nr=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$titel\" in:title" --json number --jq '.[0].number // empty')
           if [ -n "$nr" ]; then gh issue comment "$nr" --repo "$GITHUB_REPOSITORY" --body "$text"
           else gh issue create --repo "$GITHUB_REPOSITORY" --title "$titel" --body "$text"; fi

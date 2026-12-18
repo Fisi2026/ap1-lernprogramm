@@ -9326,7 +9326,7 @@
     },
     "musterweg": [
       "Gesamtzeit: 30 · 24 · 60 = 43.200 min",
-      "Ausfallanteil 0,05 % = 0,0005: 43.200 min · 0,0005 = 21,6 min"
+      "Ausfallanteil 0,05 % (also 0,0005): 43.200 min · 0,0005 = 21,6 min"
     ],
     "erklaerungKurz": "43.200 min · 0,05 % = 21,6 Minuten Ausfallzeit je Monat.",
     "erklaerungLang": "Die erlaubte Ausfallzeit ergibt sich aus dem Anteil, der an der Verfügbarkeit fehlt.\n• Gesamtzeit: 30 · 24 · 60 = 43.200 min\n• Ausfallanteil 0,05 % = 0,0005: 43.200 min · 0,0005 = 21,6 min\nMerke: 100 % − 99,95 % = 0,05 % = 0,0005 als Faktor.",
@@ -9466,7 +9466,7 @@
     },
     "musterweg": [
       "Gesamtzeit: 365 · 24 = 8.760 h",
-      "Ausfallanteil 0,1 % = 0,001: 8.760 h · 0,001 = 8,76 h"
+      "Ausfallanteil 0,1 % (also 0,001): 8.760 h · 0,001 = 8,76 h"
     ],
     "erklaerungKurz": "8.760 h · 0,1 % = 8,76 Stunden Ausfallzeit je Jahr.",
     "erklaerungLang": "Erlaubte Ausfallzeit = Gesamtzeit · (1 − Verfügbarkeit).\n• Gesamtzeit: 365 · 24 = 8.760 h\n• Ausfallanteil 0,1 % = 0,001: 8.760 h · 0,001 = 8,76 h\nMerke: 99,9 % Verfügbarkeit erlauben 0,1 % Ausfall – im Jahr knapp 9 Stunden.",

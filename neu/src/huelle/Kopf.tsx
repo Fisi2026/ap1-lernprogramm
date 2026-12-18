@@ -5,6 +5,8 @@
 import type { Ref } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { cn } from "cn";
+import { useSchmal } from "@/huelle/useSchmal";
 
 export interface Messwert {
   wert: string;
@@ -22,19 +24,23 @@ export function Kopf({
   messwerte: Messwert[];
   faelligeKarten?: number;
 }) {
+  /* A68-Nachtrag (Nutzer-Entscheid 18.12.2026): am Handy (unter 768 px) kompakt – ohne Untertitel, engere Abstände.
+     Gemessen vorher bei 390 px: Kopf 167 von 844 px hoch (20 %). */
+  const schmal = useSchmal();
   return (
-    <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b px-6 py-4">
+    <header className={cn("flex flex-wrap items-center justify-between border-b",
+                          schmal ? "gap-x-4 gap-y-1.5 px-4 py-2.5" : "gap-x-6 gap-y-3 px-6 py-4")}>
       <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h1 ref={titelRef} tabIndex={-1} className="text-2xl font-semibold tracking-tight">{titel}</h1>
-        {untertitel && (
+        <h1 ref={titelRef} tabIndex={-1} className={cn("font-semibold tracking-tight", schmal ? "text-xl" : "text-2xl")}>{titel}</h1>
+        {untertitel && !schmal && (
           <p className="truncate text-sm text-muted-foreground">{untertitel}</p>
         )}
       </div>
 
-      <div className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-2">
+      <div className={cn("flex min-w-0 flex-wrap items-center", schmal ? "gap-x-3 gap-y-1" : "gap-x-5 gap-y-2")}>
         {messwerte.map((m, i) => (
-          <div key={m.bezeichnung} className="flex items-center gap-5">
-            {i > 0 && <Separator orientation="vertical" className="h-8" />}
+          <div key={m.bezeichnung} className={cn("flex items-center", schmal ? "gap-3" : "gap-5")}>
+            {i > 0 && <Separator orientation="vertical" className={schmal ? "h-6" : "h-8"} />}
             <div className="flex flex-col gap-px">
               <b
                 className={
@@ -51,7 +57,7 @@ export function Kopf({
           </div>
         ))}
         {faelligeKarten !== undefined && (
-          <Badge variant="outline" className="ml-1 rounded-full px-3 py-1.5 text-[0.8125rem]">
+          <Badge variant="outline" className={cn("ml-1 rounded-full text-[0.8125rem]", schmal ? "px-2.5 py-1" : "px-3 py-1.5")}>
             Fehler-Deck fällig <b className="ml-1 text-destructive tabular-nums">{faelligeKarten}</b>
           </Badge>
         )}

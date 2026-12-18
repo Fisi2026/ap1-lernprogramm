@@ -1,10 +1,7 @@
 /* Werkzeugschiene links. FÜNFZEHN Bereiche (A67: dazu „Kurs“) (dreizehn ab dem Tag nach der Klausur, K3-E41): die Startseite oben (seit N22), sechs im nächsten Block
    (seit N21 mit „Tagesserie", seit N28 mit „Klausurvorbereitung"), zwei Bloecke zu je drei, dazu Einstellungen unten (nachgezaehlt 17.09.2026 am Typ `Bereich`).
    Symbole aus lucide-react — gezeichnete SVG in einheitlicher Strichstaerke, keine Emoji. */
-import {
-  BookOpenCheck, Layers, Timer, Calculator, Network, GanttChartSquare,
-  BookA, FileText, BookOpen, BarChart3, Settings, Star, CalendarCheck, House, GraduationCap,
-} from "lucide-react";
+import { BookOpenCheck, Settings } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
 import { cn } from "cn";
@@ -14,38 +11,7 @@ import { cn } from "cn";
 import type { Bereich } from "@/kern/route";
 export type { Bereich };
 import { useState } from "react";
-import { KLAUSUR_SET, klausurVorbei } from "@/kern/klausur";
-/* K3-E41: einmal je Einhängen der Schiene bestimmt – im useState-Initialisierer, nicht im Zeichnen
-   (Date.now() dort ist unrein – oxlint react/purity) und NICHT beim Laden des Moduls: dort lief es vor
-   jeder festen Uhr der Tests, und ab dem Tag nach der Klausur wurden 36 Tests rot (BUILD_LOG 318). */
-function ohneKlausurJetzt(): boolean {
-  return klausurVorbei(KLAUSUR_SET, Date.now());
-}
-
-const BLOECKE: Array<Array<{ id: Bereich; name: string; Symbol: typeof BookOpenCheck }>> = [
-  [
-    { id: "start", name: "Startseite", Symbol: House },
-  ],
-  [
-    { id: "ueben", name: "Üben", Symbol: BookOpenCheck },
-    { id: "unterricht", name: "Klausurvorbereitung", Symbol: GraduationCap },
-    { id: "serie", name: "Tagesserie", Symbol: CalendarCheck },
-    { id: "fd", name: "Fehler-Deck", Symbol: Layers },
-    { id: "markiert", name: "Markierte Fragen", Symbol: Star },
-    { id: "sim", name: "Prüfungssimulation", Symbol: Timer },
-  ],
-  [
-    { id: "gen", name: "Rechen-Generator", Symbol: Calculator },
-    { id: "netzplan", name: "Netzplan", Symbol: Network },
-    { id: "gantt", name: "Gantt", Symbol: GanttChartSquare },
-  ],
-  [
-    { id: "glossar", name: "Glossar", Symbol: BookA },
-    { id: "spickzettel", name: "Spickzettel", Symbol: FileText },
-    { id: "kurs", name: "Kurs", Symbol: BookOpen },
-    { id: "stat", name: "Statistik", Symbol: BarChart3 },
-  ],
-];
+import { BLOECKE, ohneKlausurJetzt } from "@/huelle/bereiche";
 
 /* N32: ausserhalb von Schiene() - innerhalb entstand bei jedem Zeichnen ein NEUER Komponententyp,
    React baute alle Knoepfe samt Tooltip jedes Mal neu auf (oxlint static-components). */
@@ -92,7 +58,9 @@ export function Schiene({
   return (
     <nav
       aria-label="Bereiche"
-      className="flex h-screen w-14 flex-col items-center gap-0.5 border-r bg-sidebar py-3"
+      /* Proben 18.12.2026 (Nutzer-Entscheid „Schiene scrollbar"): bei 844×390 (Handy quer) lagen 6 von 14 Knöpfen
+         unter dem Rand, bei 1024×600 „Einstellungen" – jetzt rollt die Schiene senkrecht, Kinder schrumpfen nicht. */
+      className="flex h-screen w-14 flex-col items-center gap-0.5 overflow-x-hidden overflow-y-auto border-r bg-sidebar py-3 [scrollbar-width:none] *:shrink-0"
     >
       <div className="mb-4 grid size-8 place-items-center rounded-md bg-primary text-sm font-bold tracking-tight text-primary-foreground">
         A1

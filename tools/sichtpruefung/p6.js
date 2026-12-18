@@ -3,6 +3,7 @@
    Abschnitt OHNE Hoehe sieht in jsdom aus wie ein aufgeklappter Abschnitt - das ist
    dieselbe Klasse wie die leere Lupe von N23 bis P4. `offen0` zaehlt genau das. */
 const { chromium } = require("playwright-core");
+const { LS_SCHLUESSEL } = require("./schluessel.js");
 const fs = require("fs"), path = require("path");
 const AUS = path.join(__dirname, "../../_to_delete/helfer/sicht6");
 const STAENDE = { alt: "http://127.0.0.1:8766/v2/", neu: "http://127.0.0.1:8765/v2/" };
@@ -32,7 +33,7 @@ const ZUSTAENDE = [
         p.on("console", (m) => { if (m.type() === "error") fehler.push(m.text().slice(0, 120)); });
         p.on("pageerror", (e) => fehler.push("PAGEERROR " + String(e).slice(0, 120)));
         await p.goto(url, { waitUntil: "domcontentloaded" });
-        await p.evaluate((s) => localStorage.setItem("ap1v2_state", JSON.stringify(s)), lern);
+        await p.evaluate(([s, k]) => localStorage.setItem(k, JSON.stringify(s)), [lern, LS_SCHLUESSEL]);
         await p.goto(url + adresse, { waitUntil: "networkidle" });
         await p.reload({ waitUntil: "networkidle" });
         await p.waitForTimeout(600);
