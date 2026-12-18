@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.14.39
+
+- Handy-Ansicht: Unter 768 px Breite steht die Navigation als Leiste unten – Startseite, Üben, Simulation, Statistik und „Mehr“ für alle übrigen Bereiche und die Einstellungen. Der Kopf ist am Handy kompakter, und Hinweise unten verdecken die Leiste nicht mehr.
+- Üben am Handy: Die Auswahl „Was willst du heute lernen?“ ist zugeklappt; eine Zeile zeigt, was gewählt ist und wie viele Fragen kommen.
+- Statistik: Am Handy zeigt jedes Prüfungsgebiet seinen Wert ohne seitliches Wischen. Die Ampel ist jetzt echt grün, gelb und rot – Gelb war vorher kaum lesbar.
+- Bei Handy quer und auf kleinen Bildschirmen lässt sich die Leiste links rollen, alle Bereiche und die Einstellungen sind erreichbar.
+- Fehlt nach einer neuen Fassung ein Teil der App, lädt die Seite einmal selbst neu statt „Bereich abgestürzt“ zu zeigen (nie während einer Simulation oder Tagesserie).
+
 ## v2.14.38
 
 Rechenweg: Wer bei einer Konventionalstrafe mit Deckelung (M07-104, M07-987, M07-988) mit einem falschen Zwischenwert richtig weiterrechnet, bekommt jetzt den Folgefehler-Punkt – es zählt der kleinere Betrag aus Strafe und Deckel.
