@@ -11,11 +11,12 @@ import { ChevronRight } from "lucide-react";
 import { cn } from "cn";
 import { FRAGEN } from "@/daten/laden";
 import type { StandHaken } from "@/huelle/useLernstand";
+import { useSchmal } from "@/huelle/useSchmal";
 import { uebenBestand, uebenUndAuswahl } from "@/kern/auswahl";
 import { istGekonnt } from "@/kern/gekonnt";
 import { alsNaechstes, naechstesTeile } from "@/kern/startseite";
 import {
-  auswahlAus, auswahlInStand, auswahlLeer, gebieteImTeil, themenJeGebiet, umschalten, vorschlaege,
+  auswahlAus, auswahlInStand, auswahlKurz, auswahlLeer, gebieteImTeil, themenJeGebiet, umschalten, vorschlaege,
   type Auswahl, type Vorschlag,
 } from "@/kern/einstieg";
 import type { Teil } from "@/kern/wichtigkeit";
@@ -72,16 +73,43 @@ export function Einstieg({ lernstand, starte, jetzt = Date.now }: { lernstand: S
 
       <Card className="gap-4 p-5">
         <h2 className="text-[0.9375rem] font-semibold">2. Was willst du heute lernen?</h2>
-        <p className="text-[0.8125rem] text-muted-foreground">
-          Gebiete und/oder Themen wählen – mehrere gehen. Die Zahl sagt, wie viele Fragen im gewählten Teil kommen können.
-        </p>
-        <Suche a={a} setA={setA} zahl={zahl} />
-        <GebietWahl a={a} setA={setA} bestand={bestand} />
-        <ThemenWahl a={a} setA={setA} bestand={bestand} />
+        <Filter a={a} setA={setA} zahl={zahl} bestand={bestand} summe={summe} />
       </Card>
 
       <Startleiste a={a} summe={summe} gesamt={bestand.gesamt} los={los} />
     </div>
+  );
+}
+
+/** A68 (Nutzer-Entscheid 18.12.2026): am Handy (unter 768 px) ist der Filter zu, eine Zeile sagt, was gewählt ist.
+    Gemessen vorher bei 390 px und „Beide": die Karte 963 px hoch, sichtbar 677 px. Am PC bleibt er offen wie bisher. */
+function Filter({ a, setA, zahl, bestand, summe }: { a: Auswahl; setA: Setze; zahl: ZahlFn; bestand: Bestand; summe: number }) {
+  const schmal = useSchmal();
+  const [offen, setOffen] = useState(false);
+  const inhalt = (
+    <>
+      <p className="text-[0.8125rem] text-muted-foreground">
+        Gebiete und/oder Themen wählen – mehrere gehen. Die Zahl sagt, wie viele Fragen im gewählten Teil kommen können.
+      </p>
+      <Suche a={a} setA={setA} zahl={zahl} />
+      <GebietWahl a={a} setA={setA} bestand={bestand} />
+      <ThemenWahl a={a} setA={setA} bestand={bestand} />
+    </>
+  );
+  if (!schmal) return inhalt;
+  return (
+    <Collapsible open={offen} onOpenChange={setOffen} className="group/filter grid gap-4">
+      <CollapsibleTrigger data-teil="filter-schalter"
+        className="flex w-full cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-left text-[0.8125rem] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none">
+        <span className="min-w-0 flex-1">
+          <span className="text-muted-foreground">Gewählt: </span>{auswahlKurz(a)}
+          <span className="text-muted-foreground"> · {summe} {summe === 1 ? "Frage" : "Fragen"}</span>
+        </span>
+        <span className="shrink-0 text-muted-foreground">{offen ? "zuklappen" : "ändern"}</span>
+        <ChevronRight className="size-3.5 shrink-0 transition-transform group-data-[state=open]/filter:rotate-90" aria-hidden />
+      </CollapsibleTrigger>
+      <CollapsibleContent className="grid gap-4">{inhalt}</CollapsibleContent>
+    </Collapsible>
   );
 }
 
@@ -164,7 +192,7 @@ function ThemenWahl({ a, setA, bestand }: { a: Auswahl; setA: Setze; bestand: Be
         {gebieteImTeil(a.teil).map((g) => (
           /* `Collapsible` statt `<details>` (Rohe-Elemente-Wächter); zugeklappt steht der Inhalt nicht im DOM. */
           <Collapsible key={g.id} className="group/thema text-[0.8125rem]">
-            <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1 rounded-sm text-muted-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none">
+            <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1 rounded-sm text-left text-muted-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none">
               <ChevronRight className="size-3.5 transition-transform group-data-[state=open]/thema:rotate-90" aria-hidden />
               Themen in {g.id} {g.name}
             </CollapsibleTrigger>

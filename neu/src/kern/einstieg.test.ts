@@ -5,7 +5,7 @@ import { FRAGEN } from "@/daten/laden";
 import { leererStand } from "./stand";
 import { inAuswahl, uebenUndAuswahl, uebenPasst, istWirtschaft } from "./auswahl";
 import {
-  auswahlAus, auswahlInStand, auswahlLeer, umschalten, gebieteImTeil, themenJeGebiet, vorschlaege,
+  auswahlAus, auswahlInStand, auswahlKurz, auswahlLeer, umschalten, gebieteImTeil, themenJeGebiet, vorschlaege,
   weiterUeben, merkeAuswahlZeit, WEITER_MS,
 } from "./einstieg";
 
@@ -99,5 +99,17 @@ describe("Neuladen auf #ueben: 2-h-Timer (Nutzer-Entscheid 07.12.2026)", () => {
     expect(nachher).toEqual({ auswahlZeit: t0, level: 3 });
     expect(vorher.auswahlZeit).toBe(0);
     expect(weiterUeben(nachher.auswahlZeit, t0 + 1)).toBe(true);
+  });
+});
+
+describe("auswahlKurz (A68, Handy-Zeile über dem Filter)", () => {
+  it("leer, bis drei Einträge, ab vier „+ n weitere“", () => {
+    const a = { teil: "beide" as const, gebiete: [] as string[], themen: [] as string[], wirtschaft: false };
+    expect(auswahlKurz(a)).toBe("alles im Teil");
+    expect(auswahlKurz({ ...a, gebiete: ["A3", "B1"] })).toBe("A3, B1");
+    expect(auswahlKurz({ ...a, wirtschaft: true, themen: ["M01|Netze"] })).toBe("Wirtschaft, Netze");
+    expect(auswahlKurz({ ...a, gebiete: ["A1", "A2"], wirtschaft: true })).toBe("A1, A2, Wirtschaft");
+    expect(auswahlKurz({ ...a, gebiete: ["A1", "A2"], wirtschaft: true, themen: ["M02|X", "M03|Y"] }))
+      .toBe("A1, A2, Wirtschaft + 2 weitere");
   });
 });

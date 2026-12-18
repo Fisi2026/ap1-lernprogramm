@@ -2,8 +2,46 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
+   "id": "A153",
+   "titel": "`tools/sichtpruefung/n48p4.js` `sichtbar()` zählt Ziele, die ein rollender Vorfahr wegschneidet (seit der unteren Leiste 31× Checkbox „So geht's“ als `klein`, BUILD_LOG 429) – Schnitt mit dem sichtbaren Rechteck der Rollvorfahren ergänzen, Gegenprobe am Stand 51f56ec",
+   "status": "erledigt",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 429",
+   "erledigt": "BUILD_LOG 429 (Rollen statt Weglassen, --probe 9/9, Gegenproben Fall 4 und 9 rot)"
+  },
+  {
+   "id": "A154",
+   "titel": "`tools/sichtpruefung/p6.js` Fall `glossar-abk`: der Klick auf „Abkürzungen“ läuft in den 30-s-Timeout – alt (51f56ec) UND neu gleich, also Werkzeug veraltet – Ursache: p4/p5/p6 schrieben den Lernstand unter `ap1v2_state` statt `fisi_ap1_stand`",
+   "status": "erledigt",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 429",
+   "erledigt": "BUILD_LOG 429 (tools/sichtpruefung/schluessel.js; p6 glossar-abk ohne Timeout, p5 markiert/fd 0 → 2 Einträge, p4 alt = neu)"
+  },
+  {
+   "id": "A155",
+   "titel": "Issue 127 (live, v2.14.34): „Failed to fetch dynamically imported module“ in der Simulation – ein Lerner mit altem Stand lädt einen faulen Schirm, dessen Chunk nach einem Release fehlt; die Bereichsgrenze zeigt „abgestürzt“. Mit v2.14.39 ändern sich wieder viele Chunk-Namen – vorher prüfen, ob die Grenze bei genau diesem Fehler einmal selbst neu laden soll (Nutzer fragen)",
+   "status": "erledigt",
+   "wer": "chat",
+   "beleg": "Issue 127",
+   "erledigt": "BUILD_LOG 429 (Nutzer-Entscheid 18.12. „einmal selbst neu laden“; kern/ladefehler.ts, Bereichsgrenze; im Browser nachgestellt: 1 Neuladen, 0 Berichte, danach Hinweis)"
+  },
+  {
+   "id": "A156",
+   "titel": "Audit AU18-1: `semver` 7.8.5 (GHSA-rfgr-cjwv-66j6, moderate) über `@stryker-mutator/*` in `neu/` dev – `npm audit fix` (nur Lockfile), `check.sh`, Nachtlauf; Frist laut SECURITY.md 90 Tage ab 18.12.2026",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "docs/befunde/BEFUNDE_AUDIT_2026-12-18.md"
+  },
+  {
+   "id": "A157",
+   "titel": "Audit AU18-6: in den Repo-Einstellungen (Code security) „Secret scanning – non-provider patterns“ und „validity checks“ einschalten (öffentliches Repo, kostenlos)",
+   "status": "offen",
+   "wer": "nutzer",
+   "beleg": "docs/befunde/BEFUNDE_AUDIT_2026-12-18.md"
+  },
+  {
    "id": "A152",
-   "titel": "Plan referenz M4: nach dem nächsten Nachtlauf `gh run download <id> -n mutation-json` (Artefakt seit BUILD_LOG 428), je Mutant `killedBy` auswerten (Mutanten, die nur ein Gleichheitstest tötet), Ergebnis in `docs/plaene/PLAN_REFERENZ_ABLOESEN.md`; dann Stufe 2 (W/G/B, AskUserQuestion mit gemessener Empfehlung). Dieselbe Datei liefert den Mutationswert von `src/kern/neutypen` (A142)",
+   "titel": "Nachtlauf Mutation 18.12. (Run 50259113164, 51f56ec) OHNE Ergebnis: Stryker rc 1 nach 6 min, kein Artefakt `mutation-json` (wie 16.12.; 17.12. lief 5,5 h, 87,33 % < 91, Issue 126) – zuerst Ursache am PC `gh run view 50259113164 --log-failed`, dann Plan referenz M4: nach dem nächsten Nachtlauf `gh run download <id> -n mutation-json` (Artefakt seit BUILD_LOG 428), je Mutant `killedBy` auswerten (Mutanten, die nur ein Gleichheitstest tötet), Ergebnis in `docs/plaene/PLAN_REFERENZ_ABLOESEN.md`; dann Stufe 2 (W/G/B, AskUserQuestion mit gemessener Empfehlung). Dieselbe Datei liefert den Mutationswert von `src/kern/neutypen` (A142)",
    "status": "offen",
    "wer": "chat",
    "beleg": "BUILD_LOG 428"
@@ -421,9 +459,10 @@
   {
    "id": "A68",
    "titel": "Handy zurückgestellt (Nutzer 03.12.: „handy ist erstmal raus“): untere Navigation statt Icon-Leiste (~15 % Breite bei 390 px), Gebiets-Filter am Handy zusammenklappbar (nimmt seit v2.14.15 ~halbe Höhe), Zeile „B1 IT-Systeme“ eingerückt – nicht anfangen ohne Zuruf",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 362"
+   "beleg": "BUILD_LOG 362",
+   "erledigt": "BUILD_LOG 429 (untere Leiste unter 768 px, Filter am Handy zu, Statistik zweizeilig; Nutzer-Zuruf 18.12.)"
   },
   {
    "id": "A70",
