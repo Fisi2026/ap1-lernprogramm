@@ -206,6 +206,35 @@ await h['prompt.submit'](ohne2, { context: [] }, id)
 z = (await h['prompt.submit'](ohne2, { context: [] }, id)).context.join(NL)
 pruefe('L ohne Messwerte: regeln nur einmal je Modul', zaehle(z) === 0, z)
 
+// P: [postfach]-Zeile (Plugin 1.3.38, 21.12.2026) - erster Prompt jeder Sitzung genau einmal, auch ohne Messwerte;
+//    nie bei Folge-Prompts, Riegeln, nach Neustart oder Werkzeugaufrufen
+const { POSTFACH } = await import(ziel + '?v=' + n++)
+const zaehleP = (t) => t.split(POSTFACH).length - 1
+pruefe('P Wortlaut', typeof POSTFACH === 'string' && POSTFACH.startsWith('[postfach] ') && POSTFACH.includes('issues/3/comments?per_page=1&page=$n')
+  && POSTFACH.includes('"\\n"') && POSTFACH.includes('Weckkan') && POSTFACH.includes('postfach.sh'), POSTFACH)
+pruefe('P kurz (<= 400 Zeichen, Kontextkosten einmal je Sitzung)', POSTFACH.length <= 400, POSTFACH.length)
+const PS = machStore()
+const SP = 1792300777000
+h = await lade()
+z = await schritt(h, dollar(SP, PS), 100, 50)
+pruefe('P erster Prompt: genau einmal, limits bleibt erste Zeile', zaehleP(z) === 1 && erste(z).startsWith('[limits] Kontext'), z)
+z = await schritt(h, dollar(SP, PS), 130, 52)
+pruefe('P Folge-Prompt mit Bewegung: keine', zaehleP(z) === 0, z)
+z = await schritt(h, dollar(SP, PS), 132, 71)
+pruefe('P Riegel (SCHWELLE): keine', z.includes('SCHWELLE 7T 70%') && zaehleP(z) === 0, z)
+await h['session.measure'](dollar(SP, PS), mess(300, 90), id)
+const tp = await h['tool.call'](dollar(SP, PS), {}, async () => ({}))
+pruefe('P Werkzeugaufruf: keine', !(tp.context ?? []).join(NL).includes('[postfach]'), JSON.stringify(tp))
+h = await lade()
+z = await schritt(h, dollar(SP, PS), 301, 90)
+pruefe('P nach Neustart: keine', zaehleP(z) === 0, z)
+h = await lade()
+const ohneP = { ...dollar(SP + 1, machStore()), session: { usage: async () => { throw new Error('keine Messung') } } }
+z = (await h['prompt.submit'](ohneP, { context: [] }, id)).context.join(NL)
+pruefe('P ohne Messwerte: erster Prompt traegt sie', zaehleP(z) === 1, z)
+z = ((await h['prompt.submit'](ohneP, { context: [] }, id)).context ?? []).join(NL)
+pruefe('P ohne Messwerte: zweiter Prompt nicht', zaehleP(z) === 0, z)
+
 if (fehler.length) {
   console.log(`[limits_probe] ${fehler.length} von ${faelle} Faellen falsch:`)
   for (const f of fehler) console.log('  - ' + f)

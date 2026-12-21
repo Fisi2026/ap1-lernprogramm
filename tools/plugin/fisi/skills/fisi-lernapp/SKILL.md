@@ -27,6 +27,8 @@ lädt diesen Skill und `start.sh --neuer-chat` nicht; sie liest, was der Brief n
 `git log --oneline -3`. Alles andere hier gilt für die Leitung und für Sitzungen ohne Brief.
 
 ```
+- [ ] 0. Postfach: letzte Übergabe aus Issue #3 lesen – Befehl in der [postfach]-Zeile des ersten Prompts, VOR dem Nachziehen
+         (nie die postfach.sh eines alten Klons; PR #1/#2 sind nur Weckkanäle, keine Übergaben)
 - [ ] 1. Verbindung: im Code-Tab auf dem PC entfällt sie; sonst verbindung.md
 - [ ] 2. Konto vom Nutzer (gmail | web.de), falls nicht bekannt – beide arbeiten am selben Arbeitsbaum
 - [ ] 3. bash tools/start.sh --neuer-chat <konto>  (misst Umgebung, Baum, Log, Remote, Ungepushtes, CI, Plugin; nennt den nächsten Griff)
@@ -40,7 +42,7 @@ lädt diesen Skill und `start.sh --neuer-chat` nicht; sie liest, was der Brief n
 gleichnamige ohne Präfix sind alte Konto-Skills, die der Nutzer löscht.
 
 **5. Verbrauch:** Der Hook hängt jeder Nachricht `[limits] Kontext … · 5h … · 7T …` an. Werte dem Nutzer NUR bei
-`[limits] SCHWELLE …` zeigen – und tun, was sie sagt. Jeder Nutzer-Prompt trägt `[regeln] …`: befolgen, nicht zeigen.
+`[limits] SCHWELLE …` zeigen – und tun, was sie sagt. Der erste Prompt trägt `[regeln] …` (weitere nur bei Riegel) und `[postfach] …` (Start Schritt 0): befolgen, nicht zeigen.
 Eine eigene Grenze des Nutzers für die Sitzung gilt zusätzlich.
 Keine `[limits]`-Zeile: Notfall `python3 tools/wache.py start --konto <k>` und `bash tools/plugin/soll.sh <konto>`.
 
