@@ -19,7 +19,8 @@ Dann bleibt die Karte („own_initiative“); sie verliert `source_branch` – d
 - [ ] 4. Offene Fragen an den Nutzer? Dann erst klären
 - [ ] 5. Neue Leit-Sitzung starten (start_session/create_session, target local, IMMER use_worktree: true; Brief: Stand, laufende Unterchats mit IDs und Zweigen, Modell),
          SOFORT detach_session(<neue ID>) – geteilter Checkout ist nicht detachbar; die neue Leitung ruft zuerst detach_session("self")
-- [ ] 6. Übergabe zusätzlich ins Postfach Fisi2026/ap1-postfach (an gmail = PR 1, an web.de = PR 2)
+- [ ] 6. Übergabe zusätzlich ins Postfach: gh issue comment 3 --repo Fisi2026/ap1-postfach --body-file <datei> (Issue #3 „an nächste Leitung“,
+         egal welches Konto weiterarbeitet); PR 1 (gmail) / PR 2 (web.de) nur als Weckkanal an eine bestimmte laufende Leitung
 - [ ] 7. Unterchats die neue ID melden; alte Leitung archiviert sich (archive_session „self“), sonst tut es die neue. Nie den Nutzer
          eine Sitzung archivieren lassen, unter der eine idle Sitzung hängt, die weiterleben soll – sie geht mit (vorher detachen; `regeln/git.md` 07.12.)
 ```
