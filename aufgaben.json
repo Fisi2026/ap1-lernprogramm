@@ -2,6 +2,13 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
+   "id": "A155",
+   "titel": "Skill `fisi-lernapp` an Issue #3 angleichen: `uebergabe.md` Schritt 6 „Übergabe ins Postfach Issue #3 (an nächste Leitung, egal welches Konto); PR 1/2 nur Weckkanal“ – mit der nächsten Plugin-Version (Bump vorher erfragen, Release über die Training Shell)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 432"
+  },
+  {
    "id": "A153",
    "titel": "Mutation in Teilen (BUILD_LOG 430): ersten Lauf auswerten – Plan-Zusammenfassung (Teilezahl), je Teil Laufzeit unter 340 Min., Gesamt-Job: Zwischenstand gesichert (Cache stryker-inc2-), Rate gemessen, Artefakt `mutation-json` da",
    "status": "offen",

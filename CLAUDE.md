@@ -39,7 +39,8 @@ Feste Projekt-Agenten in `.claude/agents/` (Modell und Werkzeuge stehen dort): `
 - Lese-Schritte, die nicht voneinander abhängen (Read, Grep, `git log`, `wc`), in EINEM Schritt abschicken – jeder einzelne Schritt liest den ganzen Kontext neu.
 - Nach einer Änderung an der Live-Seite selbst im eingebauten Browser prüfen (`regeln/git.md`, 26.11.2026).
 - Am Ende einer Runde: `BUILD_LOG.md`-Eintrag mit Schlusszeile „Damit offen: …“.
-- Übergaben gehen IMMER (auch) ins Postfach `Fisi2026/ap1-postfach`: an gmail = Kommentar in PR 1, an web.de = PR 2
-  (Nutzer-Entscheid 06.12.2026, `regeln/git.md`).
+- Übergaben gehen IMMER (auch) ins Postfach `Fisi2026/ap1-postfach`, **Issue #3 „an nächste Leitung“ – egal, welches Konto weiterarbeitet**
+  (`gh issue comment 3 --repo Fisi2026/ap1-postfach --body-file <datei>`; Nutzer-Entscheid 21.12.2026, `regeln/git.md`). Der Start zeigt die letzte Übergabe
+  ganz oben. PR 1 (gmail) / PR 2 (web.de) bleiben Weckkanäle an eine bestimmte laufende Leitung.
 - Seit 07.12.2026 laufen Leit- und Unter-Sitzungen wieder auf dem Desktop (Nutzer: „arbeite auf dem desktop“, hebt „mache ab jetzt alles in der cloud“ vom
   06.12. auf): `target: "local"`; Cloud-Sitzungen nur auf ausdrücklichen Zuruf. Eine Cloud-Sitzung kann sich nicht auf den PC umhängen – neu starten.
