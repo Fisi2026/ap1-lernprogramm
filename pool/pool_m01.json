@@ -5179,7 +5179,7 @@
         "quadrant": 3
       }
     ],
-    "erklaerungKurz": "Zwei Aufgaben sind wichtig und noch nicht dringend (Sortieranlage, Strategiekonzept), zwei sind dringend, aber fachlich anspruchslos und deshalb delegierbar (Flyerfreigabe, Verteilerpflege).",
+    "erklaerungKurz": "Zwei Aufgaben sind wichtig und noch nicht dringend (Sortieranlage, Strategie der nächsten 5 Jahre), zwei sind dringend, aber fachlich anspruchslos und deshalb delegierbar (Flyerfreigabe, Verteilerpflege).",
     "erklaerungLang": "Diese Aufgabe hat sechs statt vier Einträge, damit sichtbar wird, dass jedes Feld mehrfach belegt sein kann. DRINGEND sind die Aufgaben mit engem Termin: die fehlende Lieferung für die Produktion von morgen früh, die Flyerfreigabe bis 16 Uhr und die Verteilerpflege für den Versand am Abend. WICHTIG sind die, deren Wirkung weit reicht: ein Kunde mit 18 Prozent Umsatzanteil, die Investition in die Sortieranlage und das Strategiekonzept für den Aufsichtsrat. Die Reklamation ist beides und wird sofort selbst übernommen. Sortieranlage und Strategiekonzept sind folgenreich, haben aber fünf beziehungsweise acht Monate Zeit - sie werden terminiert, und zwar wirklich, sonst verdrängt sie das Tagesgeschäft. Flyerfreigabe und Verteilerpflege haben einen harten Termin, verlangen aber kein Urteil der Betriebsleitung: Die Assistenz kennt die Öffnungszeiten, die Verteilerpflege ist ohnehin Aufgabe der Systemadministration - beides wird delegiert. Die Besucherliste von 2023 ist durch das CRM überholt und entfällt ersatzlos. Merke: Delegierbar ist eine Aufgabe nicht deshalb, weil sie lästig ist, sondern weil jemand anders sie zuständig und sachgerecht erledigen kann.",
     "verweis": "Modul 01, Abschnitt 1.2 – Priorisierung mit der Eisenhower-Matrix"
   },
@@ -5342,12 +5342,12 @@
         "quadrant": 3
       },
       {
-        "text": "Im Sammelpostfach liegen 600 Support-Mails aus 2023, deren Vorgänge alle geschlossen sind und deren Aufbewahrungsfrist abgelaufen ist.",
+        "text": "Im Sammelpostfach liegen 600 Werbe-Newsletter von Herstellern, die jemand nach Datum in Unterordner sortieren möchte; gelesen hat sie seit zwei Jahren niemand.",
         "quadrant": 2
       }
     ],
     "erklaerungKurz": "Dringlichkeit erkennt man am Zeitdruck (41 Grad und steigend gegen Frist am 30. November), Wichtigkeit an der Wirkung auf das Geschäft. Die Klimaanlage duldet keine Minute Aufschub, die Backup-Planung wirkt langfristig und hat noch dreieinhalb Monate Zeit.",
-    "erklaerungLang": "Die Eisenhower-Matrix verlangt zwei getrennte Urteile: dringend und wichtig.\n• DRINGEND (enger Zeitbezug): die steigende Serverraum-Temperatur nahe der Abschaltgrenze, der wartende Kollege am Drucker.\n• NICHT dringend: die Backup-Planung mit Frist in dreieinhalb Monaten, das Aufräumen des Postfachs ohne Frist.\n• WICHTIG (zahlt auf das Geschäftsziel ein): Schalten die Server ab, steht das Büro; eine tragfähige Backup-Strategie entscheidet im Ernstfall über den Fortbestand.\n• Der Tonerwechsel ist eilig, aber fachlich anspruchslos und im Aushang beschrieben → delegieren. Das Aufräumen alter Mails ist weder eilig noch folgenreich (Frist abgelaufen) → entfällt.\nMerke: Der häufigste Fehler ist, alles Dringende auch für wichtig zu halten und die Backup-Planung immer weiter zu verschieben.",
+    "erklaerungLang": "Die Eisenhower-Matrix verlangt zwei getrennte Urteile: dringend und wichtig.\n• DRINGEND (enger Zeitbezug): die steigende Serverraum-Temperatur nahe der Abschaltgrenze, der wartende Kollege am Drucker.\n• NICHT dringend: die Backup-Planung mit Frist in dreieinhalb Monaten, das Sortieren der Newsletter ohne Frist.\n• WICHTIG (zahlt auf das Geschäftsziel ein): Schalten die Server ab, steht das Büro; eine tragfähige Backup-Strategie entscheidet im Ernstfall über den Fortbestand.\n• Der Tonerwechsel ist eilig, aber fachlich anspruchslos und im Aushang beschrieben → delegieren. Das Sortieren alter Newsletter ist weder eilig noch folgenreich → entfällt.\nMerke: Der häufigste Fehler ist, alles Dringende auch für wichtig zu halten und die Backup-Planung immer weiter zu verschieben.",
     "verweis": "Modul 01, Abschnitt 1.2 – Priorisierung mit der Eisenhower-Matrix"
   },
   {
@@ -5554,7 +5554,7 @@
     "gebiet": "A1",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "Eine ___ ist ein regelmäßig durchgeführtes Meeting am Ende einer Iteration, in dem das Team Erkenntnisse aus der Zusammenarbeit sammelt und Verbesserungsmaßnahmen ableitet. Im Gegensatz dazu ist eine ___ nur eine Überprüfung der fachlichen Lieferergebnisse (Demo des Produkts). ___ sind dokumentierte Erkenntnisse aus abgeschlossenen Projekten, die für zukünftige Projekte genutzt werden.",
+    "frage": "Eine ___ ist ein regelmäßig durchgeführtes Meeting am Ende einer Iteration, in dem das Team Erkenntnisse aus der Zusammenarbeit sammelt und Verbesserungsmaßnahmen ableitet. Im Gegensatz dazu prüft das Team in einem ___ gemeinsam mit den Stakeholdern das fertige Produktergebnis. ___ sind dokumentierte Erkenntnisse aus abgeschlossenen Projekten, die für zukünftige Projekte genutzt werden.",
     "luecken": [
       {
         "optionen": [
@@ -5621,7 +5621,9 @@
               "moderiert",
               "Konfliktmoderation",
               "Mediation",
-              "Konfliktgespräch"
+              "Konfliktgespräch",
+              "Aussprache",
+              "Einzelgespräche"
             ]
           ]
         },
@@ -5725,7 +5727,7 @@
       "Das Team liefert alle zwei bis vier Wochen ein nutzbares Zwischenergebnis aus",
       "Änderungen im laufenden Projekt sind nur über ein formales Änderungsverfahren möglich",
       "Die Reihenfolge der Arbeitspakete legt das Team zu Beginn jedes Abschnitts neu fest",
-      "Der Auftraggeber sieht das fertige Ergebnis erstmals am Projektende"
+      "Der Auftraggeber wird zwischen Projektstart und Projektende nicht einbezogen"
     ],
     "loesungIndizes": [
       0,
@@ -5957,7 +5959,7 @@
     "frage": "Welche Aussagen über die Arbeit mit einem Ticketsystem sind zutreffend? (Mehrere Antworten richtig)",
     "optionen": [
       "Jede Meldung wird erfasst und ist vom Eingang bis zum Abschluss nachvollziehbar",
-      "Die Einstufung nach Dringlichkeit steuert, welche Meldung zuerst bearbeitet wird",
+      "Die Einstufung nach Dringlichkeit und Auswirkung steuert, welche Meldung zuerst bearbeitet wird",
       "Reicht das Wissen der ersten Anlaufstelle nicht aus, wird die Meldung an eine höhere Stufe weitergegeben",
       "Die erste Anlaufstelle ist für die tiefergehende Fehleranalyse und für Änderungen am Quellcode zuständig",
       "Meldungen werden stets in der Reihenfolge ihres Eingangs bearbeitet, unabhängig von ihrer Einstufung",

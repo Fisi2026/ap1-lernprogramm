@@ -6,3 +6,6 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Lösung steht in der Formulierung** (M01-004, M01-005, M01-117): Nur eine Option beschreibt einen Mangel, der Methodenname steht in der Aussage, die Option zeigt den Rechenweg. Suchweg: Optionen ohne den Fragetext lesen.
 - **Mitbestimmung und Zuständigkeit falsch** (M01-051, M01-109): Datenschutzbeauftragte beraten (Art. 39 DSGVO), der Betriebsrat bestimmt mit (§ 87 BetrVG). Suchweg: `Datenschutzbeauftragt|Betriebsrat` mit `zustimm|genehmig|Veto|einbezieh`.
 - **Eigene Zahlen prüfen die Regel nicht** (M01-050): Trennt der falsche Weg vom richtigen? Den typischen Fehler einmal mitrechnen.
+- **Falsche Option stimmt wörtlich** (M01-700, M01-462): Jede falsche Aussage einzeln als Wahr/Falsch-Satz lesen, ohne die Erklärung.
+- **Fast gleiche Fragen** (M01-003/M01-462, M01-051/M01-551): Vor dem Umbau `pool_query.js suche` mit dem neuen Motiv.
+- **Ablauf:** Nach Pool-Änderungen `suite.sh didaktik matrix gantt freitext wirtschaft` VOR dem Commit lesen; `pruef_push.sh` prüft die Suiten nicht. Matrixfragen: Die Kurzerklärung muss eine Zahl aus den Elementen nennen.
