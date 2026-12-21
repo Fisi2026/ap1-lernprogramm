@@ -16,7 +16,7 @@ ausgeliefert als `v2/` über Cloudflare; der Fragenpool liegt in `pool/`.
 3. Nur lesen, was der nächste Griff braucht: Werkzeug/Neubau → `EINSTIEG.md`; sonst `START_PROMPT.md` (Kern).
 
 ## Was wann gelesen wird
-Die Pflichttabelle steht in `START_PROMPT.md` Abschnitt 6. Die Themendateien `regeln/*.md` werden ganz gelesen. Ist eine davon schon in Regelkern + Belege geteilt (bisher `regeln/git.md`, A156),
+Die Pflichttabelle steht in `START_PROMPT.md` Abschnitt 6. Die Themendateien `regeln/*.md` werden ganz gelesen. Ist eine davon schon in Regelkern + Belege geteilt (`git`, `messen`, `pool`, `bruecke`, A156),
 steht die Herleitung in `regeln/belege/<thema>.md` – nur lesen, wenn eine Regel geändert, angezweifelt oder im Einzelfall ausgelegt wird.
 Beim Arbeiten an passenden Pfaden erinnern die pfadbezogenen Regeln in `.claude/rules/` daran.
 
