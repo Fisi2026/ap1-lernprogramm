@@ -31,7 +31,7 @@
       "Projekte haben Abhängigkeiten und komplexe Struktur."
     ],
     "erklaerungKurz": "Ein Projekt erfüllt sechs Merkmale: Einmaligkeit, Zielvorgabe, zeitliche Begrenzung, begrenzte Ressourcen, Komplexität und projektspezifische Organisation. Dies unterscheidet es von Routine-Arbeiten.",
-    "erklaerungLang": "Nach DIN 69901 ist ein Projekt eine temporäre Organisationsform für eine einmalige Aufgabe.\n• Klar definierter Anfang und definiertes Ende.\n• Ein eigens dafür gebildetes Team.\n• Abhängigkeiten zwischen den Arbeitspaketen.\nMerke: Diese Merkmale ermöglichen systematisches Management und Kontrolle – anders als bei laufenden Routineaufgaben.",
+    "erklaerungLang": "Nach DIN 69901 ist ein Projekt ein Vorhaben, das vor allem durch die Einmaligkeit seiner Bedingungen gekennzeichnet ist.\n• Klar definierter Anfang und definiertes Ende.\n• Ein eigens dafür gebildetes Team.\n• Abhängigkeiten zwischen den Arbeitspaketen.\nMerke: Diese Merkmale ermöglichen systematisches Management und Kontrolle – anders als bei laufenden Routineaufgaben.",
     "verweis": "Modul 01, Abschnitt 1.1 – Merkmale eines Projektes"
   },
   {
@@ -109,7 +109,7 @@
         "loesung": 2
       }
     ],
-    "erklaerungKurz": "SAZ (Spätester Anfangszeitpunkt) ist der später mögliche Starttermin. Mit GP = SAZ − FAZ werden Puffer berechnet. GP = 0 bedeutet kein Spielraum.",
+    "erklaerungKurz": "SAZ (Spätester Anfangszeitpunkt) ist der spätestmögliche Starttermin. Mit GP = SAZ − FAZ werden Puffer berechnet. GP = 0 bedeutet kein Spielraum.",
     "erklaerungLang": "Die Netzplan-Zeitpunkt-Methode rechnet in zwei Richtungen.\n• Vorwärtsrechnung: FAZ (frühest möglicher Anfang).\n• Rückwärtsrechnung: SAZ (spätestens noch erlaubter Anfang).\n• Gesamtpuffer: GP = SAZ − FAZ.\nMerke: Ein Vorgang mit GP = 0 hat keinen Spielraum und liegt auf dem kritischen Weg, der die Projektdauer bestimmt.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplan-Parameter und Kritischer Weg"
   },
@@ -130,22 +130,22 @@
     "gebiet": "A1",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Die Seeliger Bauunternehmung GmbH formuliert ein Projektziel: „Wir wollen die Netzwerk-Verfügbarkeit verbessern.“ Welches SMART-Kriterium ist nicht erfüllt?",
+    "frage": "Die Seeliger Bauunternehmung GmbH formuliert ein Projektziel: „Wir wollen die Verfügbarkeit des Netzwerks in der Zentrale bis zum Jahresende verbessern.“ Welches SMART-Kriterium ist nicht erfüllt?",
     "optionen": [
-      "Spezifisch – der Gegenstand „Netzwerk-Verfügbarkeit“ ist klar benannt",
-      "Messbar – es gibt keine konkrete Kennzahl wie 99,9 % Verfügbarkeit",
-      "Attraktiv – ein stabiles Netzwerk wird vom gesamten Team sehr gewünscht",
-      "Realistisch – die Umsetzung ist mit der vorhandenen Technik machbar"
+      "Spezifisch – es bleibt offen, welcher Gegenstand verbessert werden soll",
+      "Messbar – es fehlt ein Zielwert, an dem sich der Erfolg prüfen lässt",
+      "Terminiert – es fehlt ein Zeitpunkt, bis zu dem das Ziel erreicht ist",
+      "Realistisch – das Ziel ist mit üblicher Netzwerktechnik unerreichbar"
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
-      "Spezifisch ist erfüllt: „Netzwerk-Verfügbarkeit“ ist konkret.",
+      "Der Gegenstand ist benannt: die Verfügbarkeit des Netzwerks in der Zentrale.",
       "",
-      "Attraktivität ist gegeben: ein stabiles Netzwerk wird vom Team akzeptiert.",
-      "Realismus ist gegeben: Verfügbarkeit ist technisch erreichbar."
+      "Der Termin steht im Ziel: bis zum Jahresende.",
+      "Eine höhere Verfügbarkeit ist mit üblicher Technik erreichbar, etwa durch redundante Switches."
     ],
-    "erklaerungKurz": "„Verbessern“ ist nicht messbar. Ein SMART-Ziel muss messbar sein, z. B. „99,9 % Verfügbarkeit innerhalb von 6 Monaten“. Ohne Zahlenwert ist Erfolg nicht überprüfbar.",
-    "erklaerungLang": "SMART-Ziele müssen messbar und terminiert sein – nur dann lässt sich Erfolg objektiv prüfen.\n• „Verbessern“ ist subjektiv: niemand kann eindeutig sagen, ob es erreicht wurde.\n• Besser: „99,9 % Netzwerk-Verfügbarkeit (Uptime) bis 30.09.2026 erreichen“.\n• Das M steht für Messbar (Zielwert + Messgröße), das T für Terminiert (fester Stichtag).\nMerke: Ohne Zahl und Datum ist ein Ziel nur ein Wunsch.",
+    "erklaerungKurz": "„Verbessern“ ist nicht messbar. Ein SMART-Ziel braucht eine Messgröße mit Zielwert, z. B. „99,9 % Verfügbarkeit bis zum Jahresende“. Ohne Zahlenwert lässt sich der Erfolg nicht prüfen.",
+    "erklaerungLang": "SMART-Ziele müssen messbar und terminiert sein – nur dann lässt sich Erfolg objektiv prüfen.\n• „Verbessern“ ist subjektiv: niemand kann eindeutig sagen, ob es erreicht wurde.\n• Besser: „99,9 % Netzwerk-Verfügbarkeit (Uptime) bis zum Jahresende erreichen“.\n• Das M steht für Messbar (Zielwert + Messgröße), das T für Terminiert (fester Stichtag).\nMerke: Ohne Zahl und Datum ist ein Ziel nur ein Wunsch.",
     "verweis": "Modul 01, Abschnitt 1.1 – SMART-Prinzip für Ziele"
   },
   {
@@ -172,8 +172,8 @@
         "Wasserfallmodell"
       ],
       [
-        "Anforderungen können in jedem Sprint angepasst werden",
-        "SCRUM"
+        "Anforderungen dürfen während des Projekts laufend angepasst werden",
+        "Scrum"
       ],
       [
         "Vollständige Dokumentation vor Implementierung",
@@ -181,20 +181,20 @@
       ],
       [
         "Regelmäßige Feedback-Schleifen mit Kunden",
-        "SCRUM"
+        "Scrum"
       ],
       [
         "Sequenzielle Phasen: Analyse → Entwurf → Implementierung",
         "Wasserfallmodell"
       ],
       [
-        "Iterative Blöcke von 1–4 Wochen (Sprints)",
-        "SCRUM"
+        "Kurze, sich wiederholende Arbeitsblöcke von höchstens einem Monat",
+        "Scrum"
       ]
     ],
-    "erklaerungKurz": "Wasserfall ist starr und sequenziell, SCRUM ist flexibel und iterativ. Diese Unterschiede prägen das gesamte Projekt-Management.",
+    "erklaerungKurz": "Wasserfall ist starr und sequenziell, Scrum ist flexibel und iterativ. Diese Unterschiede prägen das gesamte Projekt-Management.",
     "erklaerungLang": "Wasserfall und Scrum unterscheiden sich in der Art, wie die Arbeit abläuft.\n• Wasserfall: durchläuft die Phasen linear; die Rückkehr zu einer früheren Phase ist teuer.\n• Scrum: organisiert die Arbeit in kurzen, wiederholten Zyklen (Sprints) mit laufendem Feedback.\nMerke: Wasserfall passt bei stabilen Anforderungen, Scrum bei dynamischen, kundennahen Projekten.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Wasserfallmodell vs. SCRUM"
+    "verweis": "Modul 01, Abschnitt 1.1 – Wasserfallmodell vs. Scrum"
   },
   {
     "id": "M01-006",
@@ -270,7 +270,10 @@
               "Dokumentation",
               "Vertretung",
               "Vertretungsregelung",
-              "Stellvertretung"
+              "Stellvertretung",
+              "einarbeiten",
+              "Schulung",
+              "Ersatzkraft"
             ]
           ]
         },
@@ -284,7 +287,10 @@
               "Backup",
               "früher bestellen",
               "frühzeitig bestellen",
-              "Ausweichlieferant"
+              "Ausweichlieferant",
+              "rechtzeitig bestellen",
+              "Zeitpuffer",
+              "Pufferzeit"
             ]
           ]
         },
@@ -303,7 +309,7 @@
         }
       ]
     },
-    "erklaerungKurz": "R1 hat extreme Schadenshöhe (S=5, Projektausfall), daher Maßnahmen zur Verminderung. R2 hat mittlere Priorität und kann durch Planung und Ausweichoptionen gemindert werden.",
+    "erklaerungKurz": "R1 hat extreme Schadenshöhe (S=5, Projektausfall), daher Maßnahmen zur Verminderung. R2 hat mit 12 die höhere Priorität und lässt sich durch frühe Bestellung und einen zweiten Lieferanten vermindern.",
     "erklaerungLang": "Risiko = Eintrittswahrscheinlichkeit (E) × Schadensausmaß (S).\n• R1: niedrige Wahrscheinlichkeit (2), aber katastrophaler Schaden (5) → Verminderung (Dokumentation, Wissenstransfer, Vertretung).\n• R2: höhere Wahrscheinlichkeit (3), moderater Schaden (4) → frühe Bestellung und Lieferanten-Backup senken die Wahrscheinlichkeit.\nMerke: Beide Maßnahmen sind präventiv – sie setzen an, bevor das Risiko eintritt.",
     "verweis": "Modul 01, Abschnitt 1.2 – Risikoanalyse und Maßnahmentypen",
     "schluesselbegriffe": {
@@ -408,7 +414,7 @@
     "optionen": [
       "Beobachten: minimaler Aufwand, gelegentliche Information, keine aktive Kommunikation",
       "Informieren: regelmäßige schriftliche Berichte, aber keine Mitsprache bei Beschlüssen",
-      "Eng managen: Intensive Kommunikation, regelmäßige Abstimmung, Entscheidungsbeteiligung",
+      "Eng managen: intensive Kommunikation, regelmäßige Abstimmung, Entscheidungsbeteiligung",
       "Zufriedenstellen: gezielte Information zu Meilensteinen, aber kein tiefes Engagement"
     ],
     "loesungIndex": 2,
@@ -832,7 +838,7 @@
       "Komplexität allein macht noch kein Projekt – es fehlen Einmaligkeit und definierter Endtermin.",
       "Einfachheit ist kein Ausschlusskriterium; entscheidend ist die Routine ohne Endtermin."
     ],
-    "erklaerungKurz": "Ein Projekt ist einmalig, zeitlich begrenzt und hat Endtermin. Tägliche Support-Arbeit ist Routine und daher kein Projekt.",
+    "erklaerungKurz": "Ein Projekt ist einmalig, zeitlich begrenzt und hat einen Endtermin. Tägliche Support-Arbeit ist Routine und daher kein Projekt.",
     "erklaerungLang": "Ein Helpdesk führt Prozesse durch, keine Projekte – die Tätigkeiten sind wiederkehrend, ohne Endtermin und ohne eigenes Projektteam (eher ein Linien-Team).\n• Projekt wäre: Migration auf eine neue Ticketsystem-Software.\n• Projekt wäre: Aufbau eines neuen Service-Katalogs.\n• Projekt wäre: Umstrukturierung des Helpdesks.\nMerke: Projekte sind zeitlich begrenzte Initiativen mit klarem Ziel, kein Dauerbetrieb.",
     "verweis": "Modul 01, Abschnitt 1.1 – Merkmale eines Projektes"
   },
@@ -951,15 +957,15 @@
     "frage": "Ordnen Sie jeder Zielformulierung den SMART-Punkt zu, gegen den sie verstößt.",
     "paare": [
       [
-        "„Wir verbessern bis zum 31.03.2026 einen Kennwert des Helpdesks um 15 %.“",
+        "„Wir verbessern bis zum 31.03. einen Kennwert des Helpdesks um 15 %.“",
         "Spezifisch – es ist nicht benannt, WELCHER Kennwert verbessert werden soll"
       ],
       [
-        "„Die Zufriedenheit der Anwender mit dem Helpdesk soll bis zum 30.06.2026 spürbar steigen.“",
+        "„Die Zufriedenheit der Anwender mit dem Helpdesk soll bis zum 30.06. spürbar steigen.“",
         "Messbar – es fehlt eine Kennzahl, an der sich der Erfolg ablesen lässt"
       ],
       [
-        "„Wir senken die Reaktionszeit im Helpdesk bis zum 31.12.2026 auf null Minuten.“",
+        "„Wir senken die Reaktionszeit im Helpdesk bis zum 31.12. auf null Minuten.“",
         "Realistisch – das Ziel ist mit den vorhandenen Mitteln nicht erreichbar"
       ],
       [
@@ -971,7 +977,7 @@
       "Attraktiv – die Beteiligten akzeptieren das Ziel nicht"
     ],
     "erklaerungKurz": "Jede der vier Formulierungen erfüllt die übrigen SMART-Punkte und verletzt genau einen: einmal fehlt der Gegenstand, einmal die Kennzahl, einmal die Machbarkeit und einmal der Termin.",
-    "erklaerungLang": "Ein Ziel scheitert selten an allen fünf SMART-Punkten gleichzeitig – meist fehlt genau einer, und der fällt beim Nachlesen kaum auf.\n• „Einen Kennwert um 15 %“ ist messbar, terminiert und machbar – aber es steht nicht da, WELCHER Kennwert gemeint ist: Erreichbarkeit, Lösungszeit oder Erstlösungsquote? Das Ziel ist nicht spezifisch.\n• „Spürbar steigen“ benennt den Gegenstand und den Termin, aber keine Kennzahl. Ohne sie kann niemand entscheiden, ob es erreicht wurde. Das Ziel ist nicht messbar.\n• „Reaktionszeit auf null Minuten bis 31.12.2026“ ist spezifisch, messbar und terminiert, aber technisch unmöglich. Das Ziel ist nicht realistisch.\n• „Von 55 % auf 70 %“ ist spezifisch, messbar und erreichbar – es fehlt nur die Angabe, bis wann. Das Ziel ist nicht terminiert.\nMerke: Beim Prüfen einer Zielformulierung die fünf Punkte einzeln durchgehen; der fehlende ist fast immer nur einer.",
+    "erklaerungLang": "Ein Ziel scheitert selten an allen fünf SMART-Punkten gleichzeitig – meist fehlt genau einer, und der fällt beim Nachlesen kaum auf.\n• „Einen Kennwert um 15 %“ ist messbar, terminiert und machbar – aber es steht nicht da, WELCHER Kennwert gemeint ist: Erreichbarkeit, Lösungszeit oder Erstlösungsquote? Das Ziel ist nicht spezifisch.\n• „Spürbar steigen“ benennt den Gegenstand und den Termin, aber keine Kennzahl. Ohne sie kann niemand entscheiden, ob es erreicht wurde. Das Ziel ist nicht messbar.\n• „Reaktionszeit auf null Minuten bis 31.12.“ ist spezifisch, messbar und terminiert, aber technisch unmöglich. Das Ziel ist nicht realistisch.\n• „Von 55 % auf 70 %“ ist spezifisch, messbar und erreichbar – es fehlt nur die Angabe, bis wann. Das Ziel ist nicht terminiert.\nMerke: Beim Prüfen einer Zielformulierung die fünf Punkte einzeln durchgehen; der fehlende ist fast immer nur einer.",
     "verweis": "Modul 01, Abschnitt 1.1 – Zielformulierung nach SMART"
   },
   {
@@ -1041,7 +1047,7 @@
       "Der Erfahrungsstand des Teams ist eine mögliche Risikoursache, aber keine Bewertungsgröße der Matrix."
     ],
     "erklaerungKurz": "Die Risikopriorität ergibt sich aus Eintrittswahrscheinlichkeit mal Schadenshöhe. Beide werden meist auf einer Skala von 1 bis 5 geschätzt; das Produkt ergibt die Rangfolge.",
-    "erklaerungLang": "In der Risikomatrix wird jedes Risiko auf zwei Achsen eingetragen und daraus seine Priorität berechnet.\n• Eintrittswahrscheinlichkeit: Wie wahrscheinlich ist es, dass das Risiko überhaupt eintritt? Übliche Schätzskala 1 (sehr unwahrscheinlich) bis 5 (fast sicher).\n• Schadenshöhe: Wie groß wäre der Schaden, wenn es einträte? Ebenfalls 1 bis 5, gemessen an Kosten, Zeitverzug oder Ansehen.\n• Die Priorität ist das Produkt beider Werte. Ein Risiko mit E = 2 und S = 5 hat die Priorität 10, eines mit E = 3 und S = 4 die Priorität 12 – das zweite wird also zuerst bearbeitet.\n• Die Matrix ordnet damit auch seltene, aber existenzbedrohende Risiken richtig ein: Eine kleine Wahrscheinlichkeit mal ein sehr großer Schaden ergibt immer noch einen hohen Wert.\nMerke: Nicht das wahrscheinlichste Risiko kommt zuerst dran, sondern das mit dem höchsten Produkt.",
+    "erklaerungLang": "In der Risikomatrix wird jedes Risiko auf zwei Achsen eingetragen und daraus seine Priorität berechnet.\n• Eintrittswahrscheinlichkeit: Wie wahrscheinlich ist es, dass das Risiko überhaupt eintritt? Übliche Schätzskala 1 (sehr unwahrscheinlich) bis 5 (fast sicher).\n• Schadenshöhe: Wie groß wäre der Schaden, wenn es einträte? Ebenfalls 1 bis 5, gemessen an Kosten, Zeitverzug oder Ansehen.\n• Die Priorität ist das Produkt beider Werte. Ein Risiko mit E = 2 und S = 5 hat die Priorität 10, eines mit E = 3 und S = 4 die Priorität 12 – das zweite wird also zuerst bearbeitet.\n• Schwäche des Produkts: Ein sehr seltenes, aber existenzbedrohendes Risiko (E = 1, S = 5) kommt nur auf 5 von 25. Solche Risiken behält man trotz des niedrigen Werts gesondert im Blick.\nMerke: Nicht das wahrscheinlichste Risiko kommt zuerst dran, sondern das mit dem höchsten Produkt.",
     "verweis": "Modul 01, Abschnitt 1.2 – Stakeholder und Risikoanalyse"
   },
   {
@@ -1217,7 +1223,7 @@
     "code": [
       "Vorgang A: Dauer 3, kein Vorgänger",
       "Vorgang B: Dauer 4, Vorgänger A",
-      "Vorgang C: Dauer 6, Vorgänger A",
+      "Vorgang C: Dauer 7, Vorgänger A",
       "Vorgang D: Dauer 2, Vorgänger B",
       "Vorgang E: Dauer 5, Vorgänger C und D (Projektende)"
     ],
@@ -1240,7 +1246,7 @@
       [
         "C",
         "3",
-        "9"
+        "10"
       ],
       [
         "D",
@@ -1249,12 +1255,12 @@
       ],
       [
         "E",
-        "9",
-        "14"
+        "10",
+        "15"
       ]
     ],
-    "erklaerungKurz": "FAZ ist der späteste FEZ aller Vorgänger, FEZ = FAZ + Dauer. Bei E treffen C (FEZ 9) und D (FEZ 9) zusammen, die Projektdauer beträgt 14 Tage.",
-    "erklaerungLang": "Die Vorwärtsrechnung läuft von links nach rechts und hat genau eine Regel, an der es hakt.\n• FAZ eines Vorgangs ohne Vorgänger ist 0; FEZ ist immer FAZ + Dauer.\n• Bei mehreren Vorgängern gilt der SPÄTESTE FEZ – nicht der früheste und nicht der Mittelwert. Ein Vorgang kann erst beginnen, wenn ALLE Vorgänger fertig sind.\n• Bei E treffen C mit FEZ 9 und D mit FEZ 9 zusammen; hier sind beide gleich, weshalb der Fall harmlos aussieht.\n• Der Weg über C ist mit 3 + 6 = 9 genauso lang wie der über B und D (3 + 4 + 2 = 9). Beide Wege sind damit kritisch, das Projekt dauert 14 Tage.\n• Wer bei E den früheren Wert nimmt, verkürzt das Projekt rechnerisch und verfehlt den kritischen Pfad.\nMerke: Vorwärts wird das MAXIMUM der Vorgänger genommen – rückwärts später das Minimum der Nachfolger.",
+    "erklaerungKurz": "FAZ ist der späteste FEZ aller Vorgänger, FEZ = FAZ + Dauer. Bei E treffen C (FEZ 10) und D (FEZ 9) zusammen, es gilt die 10; die Projektdauer beträgt 15 Tage.",
+    "erklaerungLang": "Die Vorwärtsrechnung läuft von links nach rechts und hat genau eine Regel, an der es hakt.\n• FAZ eines Vorgangs ohne Vorgänger ist 0; FEZ ist immer FAZ + Dauer.\n• Bei mehreren Vorgängern gilt der SPÄTESTE FEZ – nicht der früheste und nicht der Mittelwert. Ein Vorgang kann erst beginnen, wenn ALLE Vorgänger fertig sind.\n• Bei E treffen C mit FEZ 10 und D mit FEZ 9 zusammen: Der FAZ von E ist 10.\n• Der Weg über C ist mit 3 + 7 = 10 Tagen länger als der über B und D (3 + 4 + 2 = 9). Kritisch ist damit A–C–E, das Projekt dauert 10 + 5 = 15 Tage.\n• Wer bei E den früheren Wert 9 nimmt, kommt auf 14 Tage und verfehlt den kritischen Pfad.\nMerke: Vorwärts wird das MAXIMUM der Vorgänger genommen – rückwärts später das Minimum der Nachfolger.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärtsrechnung"
   },
   {
@@ -1289,7 +1295,7 @@
         "quadrant": 1
       },
       {
-        "text": "Die Datenschutzbeauftragte muss der Verarbeitung zustimmen, hat aber in drei Monaten keine einzige Rückfrage gestellt.",
+        "text": "Der Betriebsrat muss der Einführung des Systems zustimmen, hat aber in drei Monaten keine einzige Rückfrage gestellt.",
         "quadrant": 0
       },
       {
@@ -1301,8 +1307,8 @@
         "quadrant": 2
       }
     ],
-    "erklaerungKurz": "Der IT-Leiter mit Budgethoheit und wöchentlicher Nachfrage wird eng gemanagt, die stille Datenschutzbeauftragte zufriedengestellt, die 30 Beschäftigten informiert und eingebunden, der Hausmeisterdienst nur beobachtet.",
-    "erklaerungLang": "Die Matrix verlangt zwei getrennte Urteile: Wie viel Einfluss hat jemand, und wie stark interessiert er sich?\n• Der IT-Leiter hat beides – Budgethoheit und aktives Interesse. Solche Schlüsselpersonen werden eng eingebunden, weil sie das Vorhaben tragen oder stoppen können.\n• Die Datenschutzbeauftragte hat hohen Einfluss (ohne Zustimmung geht es nicht), zeigt aber wenig Interesse. Sie wird zufriedengestellt: rechtzeitig informiert, nicht mit Details überschüttet – schweigende Macht wird gefährlich, wenn sie spät aufwacht.\n• Die 30 Beschäftigten haben großes Interesse, aber keine Entscheidungsmacht. Sie werden informiert und eingebunden; ihre 20 Anmerkungen sind fachlich wertvoll.\n• Der Hausmeisterdienst hat weder Einfluss noch Interesse und wird schlicht beobachtet.\nMerke: Wenig Interesse heißt nicht wenig Macht – die stille Person mit Vetorecht ist das eigentliche Risiko.",
+    "erklaerungKurz": "Der IT-Leiter mit Budgethoheit und wöchentlicher Nachfrage wird eng gemanagt, der stille Betriebsrat zufriedengestellt, die 30 Beschäftigten informiert und eingebunden, der Hausmeisterdienst nur beobachtet.",
+    "erklaerungLang": "Die Matrix verlangt zwei getrennte Urteile: Wie viel Einfluss hat jemand, und wie stark interessiert er sich?\n• Der IT-Leiter hat beides – Budgethoheit und aktives Interesse. Solche Schlüsselpersonen werden eng eingebunden, weil sie das Vorhaben tragen oder stoppen können.\n• Der Betriebsrat hat hohen Einfluss (er bestimmt bei Systemen mit, die Verhalten oder Leistung der Beschäftigten überwachen können), zeigt aber wenig Interesse. Er wird zufriedengestellt: rechtzeitig und vollständig informiert, ohne ihn in jede Detailrunde zu ziehen – schweigende Macht wird gefährlich, wenn sie spät aufwacht.\n• Die 30 Beschäftigten haben großes Interesse, aber keine Entscheidungsmacht. Sie werden informiert und eingebunden; ihre 20 Anmerkungen sind fachlich wertvoll.\n• Der Hausmeisterdienst hat weder Einfluss noch Interesse und wird schlicht beobachtet.\nMerke: Wenig Interesse heißt nicht wenig Macht – wer mitbestimmen darf und schweigt, ist das eigentliche Risiko.",
     "verweis": "Modul 01, Abschnitt 1.2 – Stakeholder-Analyse"
   },
   {
@@ -1323,7 +1329,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 4,
     "frage": "Ein Kunde möchte eine Netzwerkmodernisierung, die nach Ihrer Schätzung 40 Personentage und 60.000 Euro Material kostet. Sein Budget beträgt 45.000 Euro insgesamt, der Termin ist in acht Wochen gesetzt. Erläutern Sie, wie Sie mit dieser Lage umgehen.",
-    "musterloesung": "Ausgangspunkt: Budget und Umfang passen nicht zusammen – allein das Material übersteigt das Gesamtbudget. Das ist kein Verhandlungsspielraum, sondern ein Widerspruch, der vor Vertragsschluss aufzulösen ist. Vorgehen: (1) Zahlen prüfen und belegen: Schätzung nachvollziehbar aufschlüsseln (Material, Personentage, Puffer), damit die Aussage nicht als Verhandlungstaktik erscheint. (2) Das magische Dreieck offenlegen: Umfang, Zeit und Kosten lassen sich nicht gleichzeitig festhalten. Bleibt das Budget fest, muss der Umfang sinken oder der Termin fallen. (3) Handlungsoptionen anbieten statt nur abzulehnen: Umfang reduzieren (nur kritische Bereiche modernisieren, Rest später), stufenweise Umsetzung über zwei Haushaltsjahre, günstigere Komponenten mit dokumentierten Einbußen, Miet- oder Leasingmodell zur Verteilung der Zahlungen. (4) Risiken benennen: Ein Projekt, das mit unrealistischem Budget begonnen wird, endet in Nachforderungen, Streit über den Leistungsumfang oder einer halbfertigen Anlage – das schadet beiden Seiten mehr als eine unbequeme Absage. (5) Ergebnis schriftlich festhalten: Welche Variante der Kunde wählt und welche Leistungen dadurch entfallen, gehört ins Angebot beziehungsweise in eine Änderungsvereinbarung. Fachlich falsch wäre: den Auftrag zum Wunschpreis annehmen und auf Nachträge hoffen; die Schätzung ohne sachlichen Grund kleinrechnen; oder pauschal ablehnen, ohne dem Kunden eine gangbare Alternative zu zeigen.",
+    "musterloesung": "Ausgangspunkt: Budget und Umfang passen nicht zusammen – allein das Material übersteigt das Gesamtbudget. Das ist kein Verhandlungsspielraum, sondern ein Widerspruch, der vor Vertragsschluss aufzulösen ist. Vorgehen: (1) Zahlen prüfen und belegen: Schätzung nachvollziehbar aufschlüsseln (Material, Personentage, Puffer), damit die Aussage nicht als Verhandlungstaktik erscheint. (2) Das magische Dreieck offenlegen: Umfang, Zeit und Kosten lassen sich nicht gleichzeitig festhalten. Bleibt das Budget fest, muss der Umfang sinken oder die Zahlung gestreckt werden; ein späterer Termin allein macht das Material nicht billiger. (3) Handlungsoptionen anbieten statt nur abzulehnen: Umfang reduzieren (nur kritische Bereiche modernisieren, Rest später), stufenweise Umsetzung über zwei Haushaltsjahre, günstigere Komponenten mit dokumentierten Einbußen, Miet- oder Leasingmodell zur Verteilung der Zahlungen. (4) Risiken benennen: Ein Projekt, das mit unrealistischem Budget begonnen wird, endet in Nachforderungen, Streit über den Leistungsumfang oder einer halbfertigen Anlage – das schadet beiden Seiten mehr als eine unbequeme Absage. (5) Ergebnis schriftlich festhalten: Welche Variante der Kunde wählt und welche Leistungen dadurch entfallen, gehört ins Angebot beziehungsweise in eine Änderungsvereinbarung. Fachlich falsch wäre: den Auftrag zum Wunschpreis annehmen und auf Nachträge hoffen; die Schätzung ohne sachlichen Grund kleinrechnen; oder pauschal ablehnen, ohne dem Kunden eine gangbare Alternative zu zeigen.",
     "punkteliste": {
       "punkte": [
         {
@@ -1432,7 +1438,7 @@
       ]
     },
     "erklaerungKurz": "Budget und Umfang widersprechen sich. Die Schätzung belegen, das magische Dreieck offenlegen und echte Alternativen anbieten – Umfang kürzen, stufenweise umsetzen oder Zahlung strecken. Das Ergebnis gehört schriftlich ins Angebot.",
-    "erklaerungLang": "Der Fall prüft, ob eine unangenehme Zahl sachlich vertreten werden kann.\n• Der Widerspruch ist eindeutig: 60.000 Euro Material bei 45.000 Euro Gesamtbudget – das lässt sich nicht durch Verhandlungsgeschick auflösen.\n• Das magische Dreieck ist hier kein Schlagwort, sondern das Argument: Wenn die Kosten feststehen, muss Umfang oder Termin nachgeben.\n• Wer den Auftrag trotzdem annimmt und auf Nachträge hofft, verlagert den Streit nur nach hinten – und steht dann schlechter da.\n• Eine bloße Absage ist ebenfalls schwach: Der Kunde hat ein echtes Problem und braucht einen Weg, nicht nur ein Nein.\n• Was vereinbart wird, gehört ins Angebot oder eine Änderungsvereinbarung; mündliche Zusagen zum Leistungsumfang sind die Wurzel der meisten Projektstreitigkeiten.\nMerke: Unrealistische Zusagen kosten mehr als unbequeme Wahrheiten – und ein Nein ohne Alternative ist auch keine Beratung.",
+    "erklaerungLang": "Der Fall prüft, ob eine unangenehme Zahl sachlich vertreten werden kann.\n• Der Widerspruch ist eindeutig: 60.000 Euro Material bei 45.000 Euro Gesamtbudget – das lässt sich nicht durch Verhandlungsgeschick auflösen.\n• Das magische Dreieck ist hier kein Schlagwort, sondern das Argument: Wenn die Kosten feststehen, muss der Umfang nachgeben – ein späterer Termin allein macht das Material nicht billiger.\n• Wer den Auftrag trotzdem annimmt und auf Nachträge hofft, verlagert den Streit nur nach hinten – und steht dann schlechter da.\n• Eine bloße Absage ist ebenfalls schwach: Der Kunde hat ein echtes Problem und braucht einen Weg, nicht nur ein Nein.\n• Was vereinbart wird, gehört ins Angebot oder eine Änderungsvereinbarung; mündliche Zusagen zum Leistungsumfang sind die Wurzel der meisten Projektstreitigkeiten.\nMerke: Unrealistische Zusagen kosten mehr als unbequeme Wahrheiten – und ein Nein ohne Alternative ist auch keine Beratung.",
     "verweis": "Modul 01, Abschnitt 1.2 – Machbarkeitsanalyse und magisches Dreieck"
   },
   {
@@ -1716,7 +1722,7 @@
     "gebiet": "A1",
     "typ": "zuordnung",
     "schwierigkeit": 3,
-    "frage": "Ordne die SCRUM-Rollen und Sprint-Events ihren Aufgaben zu:",
+    "frage": "Ordne die Scrum-Rollen und Sprint-Events ihren Aufgaben zu:",
     "paare": [
       [
         "Verwaltet die Anforderungen, priorisiert sie und vertritt die fachlichen Interessen gegenüber dem Team",
@@ -1746,9 +1752,9 @@
     "extra": [
       "Sprint Planning"
     ],
-    "erklaerungKurz": "SCRUM hat 3 Rollen (Product Owner, Scrum Master, Team) und 4 Rhythmen (Daily, Review, Retrospektive, Planning).",
+    "erklaerungKurz": "Scrum hat 3 Rollen (Product Owner, Scrum Master, Team) und 4 Rhythmen (Daily, Review, Retrospektive, Planning).",
     "erklaerungLang": "Die Scrum-Rollen und -Termine bilden zusammen ein selbstorganisiertes, agiles Umfeld.\n• Product Owner: vertritt Geschäftswert und Kunde.\n• Scrum Master: Prozess-Coach, kein Mikro-Manager.\n• Team: liefert das Ergebnis.\n• Daily: kurze tägliche Abstimmung; Sprint Review: zeigt den Fortschritt; Retrospektive: fördert kontinuierliche Verbesserung.\nMerke: Klare Rollen plus feste Termine = selbstorganisiertes Arbeiten.",
-    "verweis": "Modul 01, Abschnitt 1.1 – SCRUM und agile Methoden"
+    "verweis": "Modul 01, Abschnitt 1.1 – Scrum und agile Methoden"
   },
   {
     "id": "M01-106",
@@ -2397,8 +2403,8 @@
     "gebiet": "A1",
     "typ": "erklaeren",
     "schwierigkeit": 1,
-    "frage": "Erkläre den Begriff: Sprint (im SCRUM-Kontext)",
-    "musterloesung": "Ein Sprint ist ein fester, zeitlich begrenzter Arbeitsblock im SCRUM-Framework, typisch 1–4 Wochen (häufig 2 Wochen). Während eines Sprints arbeitet das Entwicklungsteam an einer definierten Menge Features (Sprint Backlog), die vom Product Owner priorisiert wurden. Am Ende jedes Sprints gibt es ein fertiges Inkrement (Funktionalität, die produktionsreif oder lieferbar ist). Der Ablauf ist iterativ: Nach der Sprint Review und Retrospektive beginnt der nächste Sprint mit angepassten Anforderungen. Das ermöglicht schnelle Feedbackschleifen und kontinuierliche Anpassung.",
+    "frage": "Erkläre den Begriff: Sprint (im Scrum-Kontext)",
+    "musterloesung": "Ein Sprint ist ein fester, zeitlich begrenzter Arbeitsblock im Scrum-Framework, typisch 1–4 Wochen (häufig 2 Wochen). Während eines Sprints arbeitet das Entwicklungsteam an einer definierten Menge Features (Sprint Backlog), die vom Product Owner priorisiert wurden. Am Ende jedes Sprints gibt es ein fertiges Inkrement (Funktionalität, die produktionsreif oder lieferbar ist). Der Ablauf ist iterativ: Nach der Sprint Review und Retrospektive beginnt der nächste Sprint mit angepassten Anforderungen. Das ermöglicht schnelle Feedbackschleifen und kontinuierliche Anpassung.",
     "punkteliste": {
       "punkte": [
         {
@@ -2476,7 +2482,7 @@
     },
     "erklaerungKurz": "Ein Sprint ist ein 1–4 Wochen langer Arbeitsblock mit fixem Umfang, Ziel ist ein getestetes, potenziell lieferbares Inkrement.",
     "erklaerungLang": "Scrum zerlegt das Projekt in Sprints statt in lange, aufeinanderfolgende Phasen (wie Wasserfall). Jeder Sprint hat:\n• Planning: das Team wählt Features aus dem Product Backlog (der priorisierten Aufgabenliste).\n• Ausführung: tägliche Dailys, Fokus auf das Sprint-Ziel.\n• Review: Demo für die Stakeholder.\n• Retrospektive: das Team reflektiert Verbesserungen.\nMerke: Ergebnis jedes Sprints ist ein Inkrement (etwas Fertiges); geänderte Anforderungen kommen ins nächste Sprint Backlog – das macht Scrum flexibel und kundennah.",
-    "verweis": "Modul 01, Abschnitt 1.1 – SCRUM und agile Methoden",
+    "verweis": "Modul 01, Abschnitt 1.1 – Scrum und agile Methoden",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -2934,7 +2940,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Retrospektive",
-    "musterloesung": "Eine Retrospektive (kurz: Retro) ist ein Reflexions-Meeting am Ende einer Arbeitsphase (z. B. nach einem 2-Wochen-Sprint in SCRUM), in dem das Team gemeinsam überprüft: (1) Was lief gut? (2) Was könnte besser laufen? (3) Was tun wir konkret anders nächstes Mal? Oft wird ein strukturiertes Format verwendet: ‚Start–Stop–Continue‘: Was sollen wir STARTEN (Neue Praktiken), was STOPPEN (funktioniert nicht), was FORTSETZEN (funktioniert)? Ziel: Kontinuierliche Verbesserung des Prozesses und der Zusammenarbeit.",
+    "musterloesung": "Eine Retrospektive (kurz: Retro) ist ein Reflexions-Meeting am Ende einer Arbeitsphase (z. B. nach einem 2-Wochen-Sprint in Scrum), in dem das Team gemeinsam überprüft: (1) Was lief gut? (2) Was könnte besser laufen? (3) Was tun wir konkret anders nächstes Mal? Oft wird ein strukturiertes Format verwendet: ‚Start–Stop–Continue‘: Was sollen wir STARTEN (Neue Praktiken), was STOPPEN (funktioniert nicht), was FORTSETZEN (funktioniert)? Ziel: Kontinuierliche Verbesserung des Prozesses und der Zusammenarbeit.",
     "punkteliste": {
       "punkte": [
         {
@@ -3019,7 +3025,7 @@
       "kuer": [
         "Sprint",
         "Team",
-        "SCRUM",
+        "Scrum",
         "Start-Stop-Continue"
       ]
     }
@@ -3130,9 +3136,9 @@
     "frage": "Die Ehrenfeld Maschinenbau GmbH plant eine Software für Echtzeit-Maschinensteuerung. Die Anforderungen sind zu Projektstart unklar und werden sich regelmäßig ändern (neue Sensoren, Algorithmen kommen hinzu). Welches Vorgehensmodell ist besser geeignet?",
     "optionen": [
       "Wasserfall: Die Phasen Anforderung, Design, Entwicklung, Test und Release laufen nacheinander ab und werden jeweils abgeschlossen.",
-      "SCRUM/Agil: Die Arbeit läuft in kurzen Sprints; nach jedem Sprint wird das Ergebnis vorgestellt und die Planung angepasst.",
+      "Scrum/Agil: Die Arbeit läuft in kurzen Sprints; nach jedem Sprint wird das Ergebnis vorgestellt und die Planung angepasst.",
       "V-Modell: Jeder Entwicklungsphase ist eine Testphase zugeordnet; die Anforderungen werden zu Beginn vollständig festgelegt.",
-      "Hybrid: Wasserfall für Hardware, SCRUM nur für die Bedien-App."
+      "Hybrid: Wasserfall für Hardware, Scrum nur für die Bedien-App."
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
@@ -3141,7 +3147,7 @@
       "Das V-Modell ist ein plangetriebenes Modell mit festgeschriebenen Anforderungen und passt daher nicht zu sich ständig ändernden Anforderungen.",
       "Ein hybrides Vorgehen ist in der Praxis möglich. Gefragt ist hier aber das Modell, das mit den unklaren, sich ändernden Anforderungen am besten umgeht — und das ist Scrum."
     ],
-    "erklaerungKurz": "Änderungsfreudige Anforderungen → SCRUM/Agil. Stabile Anforderungen → Wasserfall.",
+    "erklaerungKurz": "Änderungsfreudige Anforderungen → Scrum/Agil. Stabile Anforderungen → Wasserfall.",
     "erklaerungLang": "Wasserfall und Scrum unterscheiden sich im Ablauf und in der Änderbarkeit.\n• Wasserfall: linear (Anforderung → Design → Code → Test → Release); jede Phase dauert lange (3–6 Monate), ein Zurück ist teuer – ein fehlender Sensor am Ende kostet Wochen an Umarbeit.\n• Scrum: in 2-Wochen-Sprints; Sprint 1 liefert z. B. 3 Sensoren plus Grundsteuerung, Sprint 2 bessere Algorithmen und einen weiteren Sensor.\n• Feedback fließt laufend ein.\nMerke: Scrum bringt schnellere Time-to-Value und erkennt falsche Anforderungen früh.",
     "verweis": "Modul 01, Abschnitt 1.1 – Vorgehensmodelle und Anforderungsvolatilität"
   },
@@ -3720,7 +3726,7 @@
     ],
     "erklaerungKurz": "Das Wasserfallmodell durchläuft seine Phasen linear: erst die Anforderungen vollständig erheben, dann entwerfen, umsetzen, testen und schließlich in Betrieb nehmen. Jede Phase beginnt erst, wenn die vorige abgeschlossen ist.",
     "erklaerungLang": "Im Wasserfallmodell sind die Phasen sequenziell und bauen aufeinander auf – daher der Name: das Wasser fließt nur nach unten.\n• Anforderungsanalyse: legt fest, WAS entstehen soll. Weil spätere Änderungen teuer sind, muss hier alles auf den Tisch.\n• Entwurf: legt fest, WIE es gebaut wird – Architektur, Schnittstellen, Datenmodell.\n• Implementierung: die eigentliche Umsetzung.\n• Test: Abgleich mit den Anforderungen aus der ersten Phase.\n• Betrieb und Wartung: Übergabe in den laufenden Betrieb.\n• Der Rücksprung in eine frühere Phase ist möglich, aber teuer – deshalb laufen Änderungen über ein formales Änderungsverfahren.\nMerke: Nicht zu verwechseln mit den Prozessgruppen des Projektmanagements (Initialisierung, Planung, Durchführung, Überwachung, Abschluss) – die beschreiben das Führen des Projekts, nicht das Entstehen des Produkts.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Projektphasen: Wasserfallmodell vs. SCRUM"
+    "verweis": "Modul 01, Abschnitt 1.1 – Projektphasen: Wasserfallmodell vs. Scrum"
   },
   {
     "id": "M01-432",
@@ -5716,7 +5722,7 @@
     ],
     "erklaerungKurz": "Das Wasserfallmodell ist plangetrieben: feste Reihenfolge der Phasen, feste Anforderungen, Änderungen nur über ein Änderungsverfahren.",
     "erklaerungLang": "Das Wasserfallmodell arbeitet sequenziell: Analyse, Entwurf, Umsetzung, Test, Einführung. Jede Phase baut auf der vorigen auf.\n• Deshalb müssen die Anforderungen früh feststehen.\n• Weil der Plan die Vertragsgrundlage ist, laufen spätere Änderungen über ein formales Änderungsverfahren.\n• Nicht dazu gehören: regelmäßige Zwischenlieferungen und laufende Neuplanung von Arbeitspaketen – das sind agile Merkmale (Scrum, dort „Sprints“).\n• Auch im Wasserfall gibt es Abstimmungen, Reviews und Teilabnahmen am Phasenende.\nMerke: Wasserfall = feste Phasen mit früh fixierten Anforderungen, Änderungen nur formal.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Wasserfallmodell vs. SCRUM",
+    "verweis": "Modul 01, Abschnitt 1.1 – Wasserfallmodell vs. Scrum",
     "distraktorErklaerungen": [
       "",
       "",
