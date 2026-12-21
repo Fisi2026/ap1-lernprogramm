@@ -50,8 +50,8 @@ eingebaute Explore. **Effort** setzt das Frontmatter-Feld `effort` (low … max)
 (Opus 5.5 und Haiku 5.5: medium).
 
 **Preise je Mio. Tokens Ein-/Ausgabe** (API-Listenpreise; im Abo zählt der Anteil am 5h-/7T-Limit, Opus „uses meaningfully more“):
-Fable 5.2 8/40 $ · Opus 5.5 4/20 $ · Sonnet 5.5 2/10 $ · Haiku 5.5 0,10/0,50 $ (bis 100K Prompt, darüber 0,50/2,50 $).
-Quelle: platform.claude.com/docs/en/about-claude/models/overview (gelesen 26.11.2026) und Skill claude-api (Stand 03.11.2026).
+Fable 5.2 8/40 $ · Opus 5.6 4/20 $ · Sonnet 5.6 2/10 $ · Haiku 5.5 0,10/0,50 $ (bis 100K Prompt, darüber 0,50/2,50 $).
+Quelle: platform.claude.com/docs/en/about-claude/models/overview (gelesen 21.12.2026; Haiku-Staffel: Skill claude-api, Stand 03.11.2026).
 
 **Advisor (experimentell):** statt eines Prüf-Agenten kann der Hauptchat ein stärkeres Beratermodell zuschalten
 (`/advisor <modell>`, Einstellung `advisorModel`, Flag `claude --advisor <modell>`; aus: `/advisor off`); der Berater muss

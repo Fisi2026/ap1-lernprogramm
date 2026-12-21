@@ -208,10 +208,10 @@ pruefe('L ohne Messwerte: regeln nur einmal je Modul', zaehle(z) === 0, z)
 
 // P: [postfach]-Zeile (Plugin 1.3.38, 21.12.2026) - erster Prompt jeder Sitzung genau einmal, auch ohne Messwerte;
 //    nie bei Folge-Prompts, Riegeln, nach Neustart oder Werkzeugaufrufen
-const { POSTFACH } = await import(ziel + '?v=' + n++)
+const { POSTFACH, FASSUNG } = await import(ziel + '?v=' + n++)
 const zaehleP = (t) => t.split(POSTFACH).length - 1
 pruefe('P Wortlaut', typeof POSTFACH === 'string' && POSTFACH.startsWith('[postfach] ') && POSTFACH.includes('issues/3/comments?per_page=1&page=$n')
-  && POSTFACH.includes('"\\n"') && POSTFACH.includes('Weckkan') && POSTFACH.includes('postfach.sh'), POSTFACH)
+  && POSTFACH.includes('"\\n"') && !/PR #?[12]/.test(POSTFACH) && POSTFACH.includes('postfach.sh'), POSTFACH)
 pruefe('P kurz (<= 400 Zeichen, Kontextkosten einmal je Sitzung)', POSTFACH.length <= 400, POSTFACH.length)
 const PS = machStore()
 const SP = 1792300777000
@@ -234,6 +234,52 @@ z = (await h['prompt.submit'](ohneP, { context: [] }, id)).context.join(NL)
 pruefe('P ohne Messwerte: erster Prompt traegt sie', zaehleP(z) === 1, z)
 z = ((await h['prompt.submit'](ohneP, { context: [] }, id)).context ?? []).join(NL)
 pruefe('P ohne Messwerte: zweiter Prompt nicht', zaehleP(z) === 0, z)
+
+// Q: Fassung = plugin.json; [regeln]/[postfach]/Riegel nur in Projekt-Sitzungen (Plugin 1.3.39)
+const { readFileSync } = await import('node:fs')
+const PJ = JSON.parse(readFileSync(new URL('./fisi/.claude-plugin/plugin.json', import.meta.url), 'utf8'))
+pruefe('Q FASSUNG = plugin.json', FASSUNG === PJ.version, FASSUNG + ' / ' + PJ.version)
+const mitOrt = (sa, store, ort) => { const d = dollar(sa, store); return { ...d, session: { ...d.session, cwd: async () => ort } } }
+const sagt = async (g, $, text, t, p) => { await g['session.measure']($, mess(t, p), id); return ((await g['prompt.submit']($, { context: [], text }, id)).context ?? []).join(NL) }
+const FREMD = 'C:\\Users\\x\\scratch-workspaces\\1', HEIM = 'C:\\Users\\x\\Claude\\Projects\\Training'
+const QS = machStore(), SQ = 1792400777000
+h = await lade()
+z = await sagt(h, mitOrt(SQ, QS, FREMD), 'Steam-Anmeldung funktioniert nicht', 70, 50)
+pruefe('Q fremd: limits ja, regeln/postfach nein', z.startsWith('[limits] Kontext') && zaehle(z) === 0 && zaehleP(z) === 0, z)
+z = await sagt(h, mitOrt(SQ, QS, FREMD), 'und jetzt?', 300, 71)
+pruefe('Q fremd: kein Uebergabe-Riegel, Kontowert meldet', !z.includes('BERGABE') && !z.includes('Start+150k erreicht') && zaehle(z) === 0 && z.includes('SCHWELLE 7T 70%'), z)
+h = await lade()
+z = await sagt(h, mitOrt(SQ, QS, FREMD), 'noch eine Frage', 301, 71)
+pruefe('Q fremd bleibt fremd nach Neustart', zaehle(z) === 0 && zaehleP(z) === 0 && !z.includes('BERGABE'), z)
+z = await sagt(h, mitOrt(SQ, QS, FREMD), 'weiter, die Leitung ist langsam', 301, 71)
+pruefe('Q fremd: mehrdeutige Woerter schalten spaeter nicht um', zaehle(z) === 0 && zaehleP(z) === 0 && !z.includes('BERGABE'), z)
+z = await sagt(h, mitOrt(SQ, QS, FREMD), 'mach mit der lern-app los', 302, 71)
+pruefe('Q spaeter genannt: regeln, postfach und Riegel kommen', zaehle(z) === 1 && zaehleP(z) === 1 && z.includes('BERGABE F'), z)
+z = await sagt(h, mitOrt(SQ, QS, FREMD), 'und jetzt?', 303, 71)
+pruefe('Q danach postfach nicht noch einmal', zaehleP(z) === 0 && z.includes('BERGABE F'), z)
+let q = 0
+for (const [text, ort, soll] of [['moin weiter mit postfach in fisi', FREMD, 1], ['Weiter', FREMD, 1], ['Übergabe', FREMD, 1], ['erkläre das', HEIM, 1],
+  ['erkläre das', HEIM + '\\.claude\\worktrees\\a', 1], ['erkläre das', '/root/ap1-lernprogramm', 1], ['Reddit durchsuchen', FREMD, 0], ['Weiterbildung suchen', FREMD, 0], ['moin weiter', FREMD, 1], ['wie geht es weiter mit Steam', FREMD, 0], ['erkläre das', '', 1]]) {
+  h = await lade()
+  z = await sagt(h, mitOrt(SQ + 1 + q++, machStore(), ort), text, 70, 50)
+  pruefe(`Q Erkennung „${text}" in ${ort}`, zaehle(z) === soll && zaehleP(z) === soll, z)
+}
+h = await lade()
+z = await sagt(h, { ...ohneP, session: { ...ohneP.session, cwd: async () => { throw new Error('weg') } } }, 'erkläre das', 70, 50)
+pruefe('Q Ordner nicht lesbar: gilt als Projekt', zaehleP(z) === 1, z)
+
+h = await lade()
+z = await sagt(h, { ...ohneP, session: { ...ohneP.session, cwd: () => { throw new Error('sofort') } } }, 'erkläre das', 70, 50)
+pruefe('Q cwd wirft synchron: gilt als Projekt', zaehleP(z) === 1, z)
+h = await lade()
+z = await sagt(h, mitOrt(SQ + 90, machStore(), FREMD), 'Reddit durchsuchen', 300, 50)
+pruefe('Q fremd, erste Messung schon ueber 60 %: keine Kontext-SCHWELLE', !z.includes('SCHWELLE Kontext') && !z.includes('BERGABE'), z)
+const NS = machStore()
+NS.m.set('sitzung:' + (SQ + 91), { startK: 70, ueber: [], gesehen: true, fremd: true })
+h = await lade()
+await h['prompt.submit']({ ...mitOrt(SQ + 91, NS, FREMD), session: { cwd: async () => FREMD, usage: async () => { throw new Error('keine') } } }, { context: [], text: 'lern-app bitte' }, id)
+z = await sagt(h, mitOrt(SQ + 91, NS, FREMD), 'und jetzt?', 300, 50)
+pruefe('Q Entscheid ohne Messwerte haelt gegen den Store', z.includes('BERGABE F'), z)
 
 if (fehler.length) {
   console.log(`[limits_probe] ${fehler.length} von ${faelle} Faellen falsch:`)

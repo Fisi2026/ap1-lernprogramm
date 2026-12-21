@@ -2,6 +2,34 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
+   "id": "A169",
+   "titel": "Hooks (Messung BUILD_LOG 439): (1) sobald fisi 1.3.39 in beiden Konten ist, SessionStart-Haken `postfach.sh start` durch `alt_klon_weiche.sh` ersetzen (doppelt zur Zeile `[postfach]`); (2) `git_riegel.js` um V7 „Training Shell in einer Worktree-Sitzung“ und „voller check.sh im Worktree“ erweitern, erst Fehlalarme an den Protokollen prüfen",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 439"
+  },
+  {
+   "id": "A168",
+   "titel": "fisi 1.3.39 in gmail und web.de installieren (web.de hat 1.3.37), danach `installiert.txt` nachziehen",
+   "status": "offen",
+   "wer": "nutzer",
+   "beleg": "BUILD_LOG 439"
+  },
+  {
+   "id": "A167",
+   "titel": "Skill `fisi-lernapp` kürzen: Abschnitt „Parallel arbeiten“ steht inhaltlich auch in `regeln/git.md` Abschnitt 6 – Doppeltes messen, Abgleich alt→neu Zeile für Zeile, pruefer, Nutzer-Entscheid",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 439"
+  },
+  {
+   "id": "A166",
+   "titel": "Mutationswert gesamt 88,64 % < 91: 602 statische Mutanten in `freitext-synonyme.ts` zählen als überlebt statt ignoriert (einziger Test in `coveredBy`: `schirme/datenschutz.jsdom.test.tsx`, erster Test; Muster wie `vitest.stryker.config.ts`, BUILD_LOG 220) – Ursache messen (`src/pruefstand.ts`, `ladeFauleSchirme`), beheben, Schwelle nicht senken; ohne die 602 rechnerisch 91,6 %",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 439"
+  },
+  {
    "id": "A165",
    "titel": "Fragen-Audit FQ-3: SQL-Fragen M04-988/989 verweisen auf 4.8 Kardinalitäten, Kurs 04 und Spickzettel enthalten kein SQL – kurzer SQL-Abschnitt oder anderer Verweis (Nutzer-Entscheid, AP2-Stoff)",
    "status": "erledigt",
@@ -82,9 +110,10 @@
   {
    "id": "A155",
    "titel": "Skill `fisi-lernapp`: Tabelle „Was lesen“ auf Regelkern/Belege und Verweis „`regeln/git.md` Block 07.12.2026 – aus Skill …“ (SKILL.md Z. 11 und 126) auf `regeln/belege/git.md` B-git-20 bzw. Kern Abschnitt 7; Verweise auf „Blöcke“ in `regeln/bruecke.md` (SKILL.md Z. 10, verbindung.md, uebergabe.md) auf `regeln/belege/bruecke.md` (Teil Issue #3 erledigt in fisi 1.3.38, BUILD_LOG 436)",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 432"
+   "beleg": "BUILD_LOG 432",
+   "erledigt": "BUILD_LOG 439 (fisi 1.3.39)"
   },
   {
    "id": "A153",
@@ -103,7 +132,7 @@
   },
   {
    "id": "A152",
-   "titel": "Plan referenz M4: nach dem nächsten Nachtlauf `gh run download <id> -n mutation-json` (Artefakt seit BUILD_LOG 428), je Mutant `killedBy` auswerten (Mutanten, die nur ein Gleichheitstest tötet), Ergebnis in `docs/plaene/PLAN_REFERENZ_ABLOESEN.md`; dann Stufe 2 (W/G/B, AskUserQuestion mit gemessener Empfehlung). Dieselbe Datei liefert den Mutationswert von `src/kern/neutypen` (A142)",
+   "titel": "Plan referenz M4: `gh run download 50872619112 -n mutation-json` (Lauf vom 21.12., Artefakt 14 Tage), je Mutant `killedBy` auswerten (Mutanten, die nur ein Gleichheitstest tötet), Ergebnis in `docs/plaene/PLAN_REFERENZ_ABLOESEN.md`; dann Stufe 2 (W/G/B, AskUserQuestion mit gemessener Empfehlung)",
    "status": "offen",
    "wer": "chat",
    "beleg": "BUILD_LOG 428"
@@ -134,7 +163,7 @@
   },
   {
    "id": "A148",
-   "titel": "G3b (geht mit Paket N, `Desktop/Prüfungen AP1 digital/_uebergabe/G3b_stand.patch`): pruefer-Fund 1 und F2 entscheiden; danach G3 (auf `U1_stand.patch`, nie vorab pushen), N (Entwürfe `Desktop/Prüfungen AP1 digital/_uebergabe/R_rechenweg_<termin>.json`)",
+   "titel": "G3b (geht mit Paket N, `Desktop/Prüfungen AP1 digital/_uebergabe/G3b_stand.patch`): Nutzer-Entscheide 17.12.: pruefer-Fund 1 „Starten fragt nach“ (noch bauen), F2 „Ablehnen wie bisher“ (kein Code); danach G3 (auf `U1_stand.patch`, nie vorab pushen), N (Entwürfe `Desktop/Prüfungen AP1 digital/_uebergabe/R_rechenweg_<termin>.json`)",
    "status": "offen",
    "wer": "chat",
    "beleg": "BUILD_LOG 426"
@@ -1064,9 +1093,10 @@
   {
    "id": "A142",
    "titel": "Mutationswert von `src/kern/neutypen` auf ≥ 91 % (21.12.: 77,6 %, 25 Testdateien `*.mutanten.test.ts` gegen Überlebende geschrieben) – Wirkung im Mutationslauf nach dem Push lesen, Rest gezielt nachziehen",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 436"
+   "beleg": "BUILD_LOG 436",
+   "erledigt": "BUILD_LOG 439 (Lauf 50872619112: kern/neutypen 92,90 %)"
   },
   {
    "id": "A143",
