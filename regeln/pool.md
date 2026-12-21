@@ -1,335 +1,122 @@
-# regeln/pool.md – POOL – Arbeit an Pool, Fragen, Verweisen, Lehrtext und Spickzettel
+# regeln/pool.md – POOL: Fragen, Verweise, Lehrtext, Spickzettel (Regelkern)
 
-**Wann lesen:** Pflicht vor jedem Griff an `pool/*.json`, an eine Frage, einen Verweis, eine Kursdatei `0X_*.md` oder `99_Spickzettel.md`.
+**Wann lesen:** GANZ, Pflicht vor jedem Griff an `pool/*.json`, an eine Frage, einen Verweis, eine Kursdatei `0X_*.md` oder `99_Spickzettel.md`.
+**Regelkern** (A156, 21.12.2026): hier steht jede gültige Regel knapp. Anlass, Messung, Wortlaut und Geschichte stehen wörtlich in
+`regeln/belege/pool.md` – nur lesen, wenn eine Regel geändert, angezweifelt oder im Einzelfall ausgelegt wird.
+`(Beleg: B-pool-<nr>)` zeigt auf den Block dort. ⛔ Neue Regel: Kernsatz hier + Beleg-Block dort am Ende, mit Datum (Wächter 4e21).
+Diese Datei trägt keinen Stand (der steht in den zwei Standzeilen von `START_PROMPT.md`). Zahlen mit Datum sind der damalige Messwert.
 
-⚠️ Entstanden am 11.10.2026 (N49 W1, Nutzer-Entscheid): die Bloecke unten stehen **verbatim** aus `START_PROMPT.md` und `docs/archiv/LEHREN.md` (verschoben mit `tools/rotiere.py`, Gegenprobe 0) – nichts gekuerzt, nichts umformuliert. Abschnittsnummern und „siehe oben“ darin beziehen sich auf die Ur-Fassung (`git log -p START_PROMPT.md`, Stand vor N49 W1).
-⛔ Diese Datei traegt keinen Stand (der steht in den zwei Standzeilen von `START_PROMPT.md`). **Neue Lehren kommen ans Ende, mit Datum und Beleg.**
+## 1. Vor jeder Pool-Arbeit
+- NIE `json.load`/`json.dump` in Korrekturskripten auf Pool-Dateien (formatiert die Datei um). Rezept: Block von der ID bis zur nächsten ID abgrenzen,
+  alten Wert auf GENAU EINE Fundstelle prüfen, `json.loads` als Syntaxprobe VOR dem Schreiben, vorher sichern. (10.09./11.10., Beleg: B-pool-06, B-pool-11, B-pool-12)
+- Wird eine Pool-Datei doch von Hand neu geschrieben, dann wie `apply_batch`: `json.dump(..., ensure_ascii=False, indent=2)` + `sort(key=id)` + Schluss-Newline.
+  Nach JEDEM Hand-Eingriff `validate_schema` (`apply_batch` prüft nur den äußeren Feldtyp). (27.07., Beleg: B-pool-18)
+- Verfahren je Modul: 1. Vorabmessung (`node tools/pool_query.js`) · 2. Batches von 8–12 Fragen VOLLSTÄNDIG ausgeben, einzeln prüfen (Antwort,
+  Distraktoren, Längen, Erklärung) · 3. jeden Sachbefund poolweit als Fehlerklasse nachscannen · 4. Bildfragen selbst nachrechnen ·
+  5. Befunde vorlegen → Entscheide → EIN Lauf → build → Suiten. (Beleg: B-pool-11, B-pool-12)
+- Reihenfolge je Modul: erst Inhalt, dann NEU MESSEN, dann Längen. Gleichstand zählt als Treffer. (Beleg: B-pool-04)
+- Vor jeder Löschung fragen „was hängt daran“ – eine Frage kann redundant und trotzdem Bestand sein. (25.08., Beleg: B-pool-01)
+- Zeichen-Normalisierung per Regex ist erst fertig, wenn der Diff sie bestätigt. In `rechenassistent`-Fragen ist das Minus INNERHALB von `{…}`
+  Formelsyntax und darf nie ersetzt werden (`test_rechner` fängt das). (Beleg: B-pool-11, B-pool-12)
+- Arbeitsdateien nach `tools/`, nie in den Wurzelordner: `.assetsignore` schließt `tools/**` aus, aber weder `*.json` noch `*.txt` – eine solche Datei im Wurzelordner geht an den Lerner.
+  Den Ungepusht-Guard nach jedem Commit LESEN. (06.09., Beleg: B-pool-10, B-pool-18)
+- Gehört `/tmp` einem anderen Benutzer, laufen `check.sh`/`suite.sh` über `CHECK_NM_SPIEGEL`/`CHECK_WORK`/`SUITE_WORK` (Zeile in `TASKLIST.md`). (Beleg: B-pool-03)
 
-## Aus START_PROMPT.md verschoben am 11.10.2026 (N49 W1, verbatim, rotiere.py)
+## 2. Prüfen und Scannen
+- VOR jeder Meldung über den Pool die auswertende Funktion lesen. Die Vorabmessung einer Runde ist selbst ein Messwert; Standzeilen neu ableiten,
+  nie aus der Vorgängerzeile fortschreiben. Eine Messung gilt nur für das Gemessene (Beleg „34/34“ galt den Verweiszielen, nicht dem Inhalt). (Beleg: B-pool-03, B-pool-06)
+- Fehlerklassen in dieser Reihenfolge suchen: erfundenes Gesetzeszitat · falsche Absatzangabe · Bestand widerspricht sich selbst (auch über Module) ·
+  Distraktorerklärung erfindet eine Bedeutung · Zufallsaufgabe bricht erst beim Ziehen · Bild erst im Rendern kaputt · alternde Namen/Jahreszahlen ·
+  Fachbegriff verdreht · Aufgabe und Bewertungsschlüssel driften (M04-735) · Verweisziel existiert, der Begriff der Frage fehlt darin. (Beleg: B-pool-03)
+- Ein Sachbefund ist ein Verdacht auf eine Fehlerklasse: nach JEDEM fachlichen Befund poolweit nachscannen. (Beleg: B-pool-20)
+- Pool-Scans IMMER über das GANZE Frage-Objekt (`json.dumps`: `verweis`, `optionen`, `distraktorErklaerungen`, `musterloesung`, `paare`); bei der
+  Bewertung nur prüfen, was der Pool als WAHR behauptet – falsche Optionen sind absichtlich falsch. (Beleg: B-pool-22)
+- Eine Korrektur, die nur den Scanner zufriedenstellt, ist keine: die Gegenprüfung darf nicht dieselbe sein, an der sich die Korrektur orientiert hat;
+  wer eine Fehlerklasse scannt, sucht auch nach der ZWEITEN Schreibweise. (Beleg: B-pool-19)
+- Eine Gegenprobe braucht eine Zusicherung, dass sie stattgefunden hat (`tools/sabotage.sh`). Jeder neue Filter braucht Gegenproben mit bekannter
+  Antwort VOR dem ersten Urteil. (07.09., Beleg: B-pool-03, B-pool-06)
+- Lehren 07.09.: Was ein Werkzeug nicht AUSDRUCKT, ist nicht geprüft · Lehrtext gegen die MUSTERLÖSUNG schreiben, nicht gegen den Fragetext ·
+  wer einen fehlenden Begriff nachträgt, prüft die Nachbarn desselben Themas mit · „Begriff steht in anderem Abschnitt“ ≠ „Verweis falsch“. (Beleg: B-pool-06)
+- Die Wächter sind meist klüger: schlägt beim Schreiben neuer Fragen einer an, nicht zuerst den Wächter verdächtigen. Nie das Gebiet raten
+  (`apply_batch.py` sagt es). `test_matrix` verlangt: konkrete Zahl je Element · kein Beispielmotiv in mehr als 3 Matrix-Fragen · Kurzerklärung greift
+  eine Zahl der Elemente auf. `schluesselbegriffe` ist ein Objekt `{pflicht:[[...]], kuer:[...]}`, `pflicht`-Einträge sind String ODER Liste mit
+  mindestens zwei Synonymen. Der Abkürzungs-Wächter liest nur `f.frage` (Spaltenköpfe nicht): ins Lexikon nur nach Nutzer-Entscheid (vorher fragen) oder im Fragetext ausschreiben. (27.07., Beleg: B-pool-18)
+- Jeder Pool-Wächter braucht einen „Werkzeug stumm“- und einen ok-Zweig (`check.sh` 4e10, `waechter_zusicherung.py`), keine Ausnahmeliste. Zwei
+  Prüfungen heißen beide `4e2` – bekannt, Umbenennen wäre ein Entscheid. (10.09., Beleg: B-pool-06)
 
-### aus START_PROMPT.md, Zeilen 67-69 der Ur-Fassung
+## 3. Längen (Antwortoptionen)
+- mc-Poolfragen in den Modulen aus `laengen_ausnahmen.json` `rang_fenster.module` (seit 14.12.2026 M01–M08): richtige Antwort auf jedem Längenrang 1–4
+  in 10–40 % der Fragen, Rang 1 höchstens 1,15 × längster Distraktor. Vor jeder Längenänderung `node tools/pool_query.js laengen`. `apply_batch.py`
+  lässt dort „richtige = längste“ bis 1,15 × zu und prüft die Rangverteilung inklusive Batch. (11.12., Beleg: B-pool-28)
+- Die 3-%-Schwelle „richtige = längste“ und die Rang-2-Ratsche gelten nur noch für ein künftiges Modul außerhalb des Fensters: Ratsche Ziel 3,0 ·
+  Schwelle 3,0 (`test_didaktik.js`), NUR SENKEN, NIE ANHEBEN; der Nenner enthält Fall-Teilaufgaben, Stufenlücken und Gebietsanteile lesen nur `FRAGEN`. (27.08./11.12., Beleg: B-pool-04, B-pool-28)
+- mc-Fall-Teilaufgaben (B86, gilt weiter): kein Längen-Tell – ein Distraktor ist LÄNGER als die richtige Antwort, höchstens 1,15 × (`test_didaktik.js` prüft für Fall-Teile: kein einziger Tell, Gleichstand zählt – strenger als die Ratsche). (Beleg: B-pool-03, B-pool-28)
+- Der Tell entsteht beim Schreiben von selbst: VOR dem Einsortieren messen (`tools/apply_batch.py` weist zurück, Fenster-Module siehe oben). (Beleg: B-pool-17)
+- Angleichen nicht übertreiben (Gleichstand ±15 %, der Wächter meldet Überlänge nicht); NIEMALS die richtige Antwort kürzen. (Beleg: B-pool-21)
+- Stehen lassen, nicht melden (Nutzer-Entscheide 27./28.07.; die Länge steckt in der Sache; `check.sh` hält Prosa und `laengen_ausnahmen.json` bündig):
+  **16 IDs BLEIBEN ABSICHTLICH STEHEN**: M01-117 · M02-017 · M02-301 · M03-001 · M03-002 · M03-018 · M03-020 · M03-715 · M04-308 · M04-317 ·
+  M06-002 · M06-008 · M06-011 · M06-306 · M06-307 · M07-008. M04-317 ist ein Fehlalarm (DHCP-Option). (Beleg: B-pool-04, B-pool-06)
+- Die richtige Antwort steht oft auf Platz 1 (71 %): kein Problem, die Optionen werden beim Anzeigen gemischt – nicht „reparieren“. (Beleg: B-pool-23)
 
-# ► **E3 (185 `verweis`-Ziele), DIE DOPPELTE FRAGE UND DIE M09-AUFLÖSUNG SIND DURCH** (24./25.08.,
-#   04.08.) – Volltext im Archiv. **Was weiter gilt:** ⚠️ **eine Frage kann redundant und trotzdem
-#   Bestand sein – vor jeder Löschung fragen „was hängt daran".**
+## 4. Lehrtext, Verweise, Belege
+- Lernunterlagen sind Bestand (Ziel der Verweise); `begriffe`, `zitate`, `firmen`, `kontext`, `suche` lesen sie mit. Wer einen Pool-Fehler behebt,
+  sieht im Lehrtext nach. (27.08., Beleg: B-pool-03)
+- Wer einen Fachsatz im Lehrtext anfasst, liest die Fragen dazu (`pool_query.js suche`) und sucht denselben Satz im Spickzettel. (02.09., Beleg: B-pool-14)
+- Wer einen Fachfehler korrigiert, trägt den Begriff in `begriffe_belegt.json` ein. (27.08., Beleg: B-pool-03)
+- Ein Anker prüft den Wortlaut, den er kennt, nicht die Aussage: Nachbarlisten so kurz wie möglich, Ursache messen statt vermuten. Den Anker nach dem
+  Wort wählen, das AN der Fehlerstelle steht; `fenster: 0` fällt still auf 200 zurück; am Ur-Zustand gegenproben, BEVOR korrigiert wird, und erst
+  eintragen, wenn die Gegenprobe die Fundstelle MELDET (0 → 1 → 0). (31.08./11.10., Beleg: B-pool-13, B-pool-26, B-pool-27)
+- Ein Verweisziel kann existieren und leer sein (`verweis` prüft nur die Existenz): `python3 tools/e3_gegenprobe.py --alle`. Ziel da und Begriff drin
+  heißt noch nicht richtig. (31.08., Beleg: B-pool-14)
+- Vor jeder neuen Lehrtext-Runde `python3 tools/e3_gegenprobe.py --streng` – die nur gezählten Einzel-Kandidaten mitlesen (B136). (Beleg: B-pool-03)
+- Titel ≠ Inhaltsverzeichnis: ein Abschnitt kann ein Thema, das der Titel nahelegt, nicht führen – es steht woanders (M03 3.1/3.2/3.3). (Beleg: B-pool-15)
+- Ein Abschnitt mit dünnem Inhalt ist trotzdem der richtige: „kein Fundort“ ≠ „zu wenig Inhalt“. (Beleg: B-pool-16)
+- 42 Verweise nennen absichtlich mehrere Abschnitte („3.1 und 3.3“) – kein Fehler. Anker ist die Kursdatei, nie die Mehrheit der Fragen (die kann
+  falsch sein). Keine Hochrechnung aus einem Modul. Messen `pool_query.js verweise [modul]`, setzen `tools/verweis_setzen.py --batch <datei>`. (Beleg: B-pool-11, B-pool-12)
+- `inhaltstraeger.json` ist Pflicht: jede Zelle `gelesen` oder `nein: <Grund>` (`check.sh` 4e7 zählt nach). (Beleg: B-pool-03)
+- Freitext: je mehr Freitextfragen in EINEM Thema, desto enger der Trennschärfe-Wächter (`test_freitext`, Grenze 60) – Grenze nicht anheben,
+  Pflichtbegriffe schärfen. Die Kür ist die zweite Hälfte der Schwelle; ein Pflichtbegriff wirkt über seinen STAMM. (09.09., Beleg: B-pool-02, B-pool-11, B-pool-12)
+- `test_freitext`: themenfremde Paare = Fehler (0), Paare desselben Feinthemas = Hinweis mit Zahl (Stand 09.09.: 2) – steigt sie, wachsen zwei zusammen. (Beleg: B-pool-02)
+- Grenze 6 und Ziffernsperre der Tippfehler-Toleranz sind gemessen: vor jeder Lockerung neu messen. (04.08., Beleg: B-pool-11, B-pool-12)
 
-### aus START_PROMPT.md, Zeilen 74-77 der Ur-Fassung
+## 5. Bilder und Firmennamen
+- Wer eine Grafik ändert: `pool_query.js svg` UND ansehen (`python3 tools/svg_bilder.py --id <ID>`). Wer eine Bildfrage prüft, rendert sie – die
+  SVG-Wächter (`check.sh` 4e9) prüfen nie, ob das Bild die Frage BEANTWORTET. (07.09., Beleg: B-pool-03, B-pool-08)
+- Beim Prüfen auf Vollständigkeit `svg` mitlesen (M08-335: der Aufgabentext steht dort). (Beleg: B-pool-08)
+- Firmennamen mit Umlauten: messen `pool_query.js firmen`, setzen `tools/firmen_umlaut_setzen.py`; `check.sh` 4e3 meldet Rückfall als FEHLER,
+  Ausnahmen stehen im Werkzeug. (25.08., Beleg: B-pool-08)
 
-# ✅ **TRENNSCHÄRFE-RUNDE DURCH (09.09.): 52 → 30 → 2.** Nicht nachprüfen. Zwei Lehren im Archiv:
-#   **die Kür ist die zweite Hälfte der Schwelle** · **ein Pflichtbegriff wirkt über seinen STAMM**.
-# ⚠️ **`test_freitext` TRENNT SEIT 09.09. THEMENFREMD VON THEMENGLEICH:** themenfremd = FEHLER (0),
-#   Paare DESSELBEN Feinthemas = HINWEIS mit Zahl (Stand 2). ⛔ **Steigt sie, wachsen zwei zusammen.**
+## 6. Externe Maßstäbe und Mengenaussagen
+- Pflicht vor JEDER Ergänzung aus Katalog oder Buch: MASSGEBLICH ist der Prüfungskatalog, nicht das Lehrbuch (er führt die Lernfeld-Zuordnung amtlich).
+  Gegen die geparste Struktur messen (`tools/katalog/abdeckung.py`, Daten privat in `../Buch/katalog`), nicht per `grep`. Sein Anhang ist Referenzmaterial,
+  kein Umfangsverzeichnis – aus der Anwesenheit dort folgt nichts. (Beleg: B-pool-05, B-pool-09, B-pool-10)
+- Eine Lücke gegenüber einer Quelle ist keine Lücke bei uns: vor jeder Ergänzung im Katalog nachschlagen UND den Teil (AP1/AP2) prüfen. (04.09., Beleg: B-pool-10)
+- Das Lehrbuch (LF1-5) liegt außerhalb des Repos, deckt nur die Grundstufe, ist OCR: was eine Änderung auslöst, am Seitenbild bestätigen (`buch.py bild`);
+  seine Ankerläufe sind ausgeschöpft. Das Buch kann falsch sein (B127): bei Widerspruch entscheidet die SACHE. Anker-Abgleich (Normen, Paragrafen,
+  Fristen) trägt, Prosa-Abgleich nicht. (Beleg: B-pool-10)
+- Vor JEDER Mengenaussage den Nenner benennen (Fälle: `json.dumps` zählte Felder statt Fragen · Stufen-Knappheit gilt je Thema, nie global · zwei
+  verschiedene Nenner in EINEM Bericht). (09.09., Beleg: B-pool-10)
+- Kandidatenfilter übersehen auch Lücken: in jeder Inhaltsrunde alle Katalogpunkte des Bereichs zusätzlich gegen `frage`/`optionen`/`paare`/
+  `musterloesung` scannen; Fehlalarme UND verschluckte Treffer prüfen. (10.10., Beleg: B-pool-24, B-pool-25)
+- Gebietsverteilung und A4-Vorrat: Zahlen nicht von Hand, nachrechnen mit `tools/gebiete_stand.py` (Block in `docs/befunde/SORTIERUNG_PRUEFUNGSORDNUNG.md`, 4e2b3). (Beleg: B-pool-03, B-pool-11, B-pool-12)
+- Startlast: drei Viertel waren die Pool-Datei – die Poolgröße kostet Übertragung, keine Rechenzeit; der Gerätewert bleibt offen und wird NICHT nachgefragt. (27.07., Beleg: B-pool-11, B-pool-12)
 
-### aus START_PROMPT.md, Zeilen 125-155 der Ur-Fassung
+## 7. Gemessen, verworfen oder durch – NICHT erneut vorschlagen, nachprüfen oder neu anfangen
+- Durch: E3 (`verweis`-Ziele), doppelte Frage, M09-Auflösung und M09-Tabu (Kategorie bleibt) · Trennschärfe-Runde · Q1–Q3 · Etappe 3 (M01–M03, M07, M08) und
+  poolweiter Längengriff · W1 „Werkzeuge, Wächter, Aufräumen“ (A–E; E1/E4 und F1/F2 gemessen und gestrichen) · Stufe-3/4-Lücken · `lueckentext` 6 → 12 ·
+  alle 96 Bildfragen gerendert · 37 Firmennamen. (Beleg: B-pool-01, B-pool-02, B-pool-03, B-pool-04, B-pool-06, B-pool-08)
+- Sieben gemessene Punkte: 1. die 96 `svg`-Fragen · 2. Katalog-Abdeckung und `--streng` · 3. Wächter Lehrtext↔Pool (G2, verworfen, ~200 Ausnahmen nötig;
+  und überhaupt kein Wächter aus den fünf Lehren vom 07.09.) · 4. Dubletten-Filter über Wortüberlappung (misst Vokabular, nicht Aussage; `gradeTeilpunkte` kann das,
+  `test_freitext` tut es) · 5. „A4 ist knapp“ (widerlegt) · 6. Stufe-4-Vorrat (kein Ausbau nötig) · 7. Modul-Abweichung der Lernfluss-Probe
+  (M08 −5,9 Punkte ist Sollwert der Relevanzgewichtung, Gegenprobe `--ohne-relevanz`). (07.–10.09., Beleg: B-pool-03, B-pool-06)
+- War der Griff getan, gibt es keinen Plan: keine Etappe erfinden, sondern MESSEN und vorlegen: `pool_query.js duenn|typen|stufe <1-4>` · `gebiete_stand.py` ·
+  `probe_lernfluss.js <kopie> 60 50 --antworten 0.8 --kette` (misst in der App). Stand 10.09.: kein Handlungsbedarf am Pool; offen, keine Befunde: drei
+  dünnste A3-Feinthemen (M04 WLAN & VPN, M04 GUI-Entwurf, M06 SbD), M05, Typ `konsole`. M08-Themen sind B3/AP2 – Dünne dort kein AP1-Befund. (Beleg: B-pool-06)
+- M01 hat für „Meilenstein“ fast keinen Lehrtext – dort DIN 69901. M08 hat Kurs 08 (seit 02.12., E092); frühere Messungen galten dem Stand ohne. (Beleg: B-pool-06)
 
-#   **SCHRITT 2: Q1–Q3 SIND DURCH; DIE EINE OFFENE ETAPPE IST W1 (Abschnitt 3).** Protokolle:
-#      `BEFUNDE_*.md`, `docs/archiv/PLAENE_ARCHIV.md`, Archiv. **Nicht neu anfangen, nicht nachpruefen.**
-#      ⛔ **Der Wächter für den Widerspruch Lehrtext ↔ Pool ist am 06./07.09. als G2 GEMESSEN UND
-#      VERWORFEN.** Nicht erneut vorschlagen. ⚠️ **A4 IST NICHT MEHR KNAPP** (09.09. nachgerechnet)
-#      – ⛔ **Zahl NICHT hier**: erzeugter Block in `docs/befunde/SORTIERUNG_PRUEFUNGSORDNUNG.md`,
-#      nachrechnen mit `tools/gebiete_stand.py`.
-#      ►► **Vor jeder neuen Lehrtext-Runde:** `python3 tools/e3_gegenprobe.py --streng` – aber
-#      **die Einzel-Kandidaten mitlesen, die es nur zaehlt** (B136, Abschnitt 3).
-#      ⚠️ **DREI DER VIER SVG-WÄCHTER FANGEN FEHLER VON MIR** (B, C, D in `check.sh` 4e9). Wer eine
-#      Grafik ändert: `pool_query.js svg` UND ansehen (`python3 tools/svg_bilder.py --id <ID>`).
-#      ⚠️ **B86:** keine mc-Fall-Teilaufgabe darf den Längen-Tell haben – ein Distraktor muss
-#      LÄNGER sein als die richtige Antwort, höchstens 1,15x (`test_didaktik.js` prüft NULL).
-#   ⛔⛔ **WER EINEN FACHFEHLER KORRIGIERT, TRÄGT DEN BEGRIFF IN `begriffe_belegt.json` EIN.**
-#      Beleg 27.08.: GPL eingetragen – der Wächter fand sofort VIER weitere Fundstellen.
-#   ⚠️ **DIE LERNUNTERLAGEN SIND BESTAND** (Ziel von 961 Verweisen). Seit 27.08. lesen `begriffe`,
-#      `zitate`, `firmen`, `kontext` und `suche` sie mit (Bestand `T`, Fundstellen `04#452 <…>`).
-#      **Wer einen Pool-Fehler behebt, sieht im Lehrtext nach.**
-#   ⚠️ **`inhaltstraeger.json` IST PFLICHT:** jede Zelle `gelesen` oder `nein: <Grund>`, 4e7 zählt
-#      nach. Anlass: fünfmal an einem Tag meldete eine Prüfung grün über Ungeprüftes.
-#   ► **DIE FEHLERKLASSEN – IN DIESER REIHENFOLGE SUCHEN:** erfundenes Gesetzeszitat · falsche
-#      Absatzangabe · **der Bestand widerspricht sich selbst** (6 Fälle, einer über Modulgrenzen)
-#      · **Distraktorerklärung erfindet eine Bedeutung** (4) · Zufallsaufgabe bricht nur beim
-#      Ziehen · **Bild erst im Rendern kaputt** (3) · alternde Namen und Jahreszahlen · Fachbegriff
-#      verdreht · Aufgabe und Bewertungsschlüssel driften (M04-735) · **das Verweisziel existiert,
-#      aber der Begriff der Frage steht nicht darin** (B90/B91, Etappe VI).
-#   ⚠️ **VOR JEDER MELDUNG ÜBER DEN POOL DIE AUSWERTENDE FUNKTION LESEN** (zwei Fehlalarme so
-#      verhindert). ⚠️ **DIE VORABMESSUNG EINER RUNDE IST SELBST EIN MESSWERT** – **Standzeilen
-#      neu ableiten, nie aus der Vorgängerzeile fortschreiben.**
-#   ⚠️ **EINE GEGENPROBE BRAUCHT SELBST EINE ZUSICHERUNG, DASS SIE STATTGEFUNDEN HAT** –
-#   dafür gibt es `tools/sabotage.sh`. ⚠️ **Wenn /tmp einem anderen Benutzer gehört**, laufen
-#   `check.sh`/`suite.sh` über `CHECK_NM_SPIEGEL`/`CHECK_WORK`/`SUITE_WORK` (Zeile: `TASKLIST.md`).
-
-### aus START_PROMPT.md, Zeilen 157-170 der Ur-Fassung
-
-# ► **ETAPPE 3 (M01–M03, M07, M08) UND DER POOLWEITE LAENGENGRIFF SIND DURCH** – **nicht nachpruefen** (`ETAPPE3_M0X_BEFUNDE.md`).
-# ⛔⛔ **16 IDs BLEIBEN ABSICHTLICH STEHEN – NUTZER-ENTSCHEIDE 27./28.07. Wer eine davon im
-#   Messlauf sieht: STEHEN LASSEN, NICHT MELDEN.** Bei allen steckt die Länge in der Sache
-#   (Rechenterme, Fachbegriffe mit Übersetzung, feststehende Kategorien) – formal Treffer,
-#   didaktisch keine: **M01-117 · M02-017 · M02-301 · M03-001 · M03-002 · M03-018 · M03-020 ·
-#   M03-715 · M04-308 · M04-317 · M06-002 · M06-008 · M06-011 · M06-306 · M06-307 · M07-008.**
-#   ⚠️ **11 davon stehen in `laengen_ausnahmen.json`**, fünf meldet der Messlauf weiter und sie
-#   stehen trotzdem. **`check.sh` hält beide Listen bündig.**
-# ✅ **DIE RATSCHE STEHT AUF ZIEL 3,0 · SCHWELLE 3,0** (`test_didaktik.js`, gesenkt am 27.08. von
-#   5,0/8,0, gegengeprobt). **NUR SENKEN, NIE ANHEBEN.** Istwert **6 von 302 = 1,99 %**.
-#   ⚠️ **DER NENNER ENTHÄLT SEIT 27.08. DIE FALL-TEILAUFGABEN** (302 statt 287); dort hatten 10 von
-#   14 den Tell. **Stufenlücken und Gebietsanteile lesen weiter nur `FRAGEN`.**
-# ⚠️ **REIHENFOLGE JE MODUL: erst Inhalt, dann NEU MESSEN, dann Längen** – viermal war die vorab
-#   notierte Faktor-Tabelle danach überholt. **Gleichstand zählt als Treffer.** Herleitung: Archiv.
-
-### aus START_PROMPT.md, Zeilen 195-196 der Ur-Fassung
-
-# ► **ZWEI EXTERNE MASSSTÄBE (Prüfungskatalog vor Lehrbuch, Nenner benennen) → `docs/archiv/LEHREN.md`.**
-#   ⛔ Pflicht vor JEDER Ergänzung aus Katalog oder Buch und vor jeder Mengenaussage.
-
-### aus START_PROMPT.md, Zeilen 198-241 der Ur-Fassung
-
-# ============
-# 3) NÄCHSTER GRIFF
-# ============
-# ✅ **W1 „WERKZEUGE, WÄCHTER, AUFRÄUMEN" IST ABGESCHLOSSEN (10.09.).** A–E durch, **E1/E4 und
-#   F1/F2 GEMESSEN UND GESTRICHEN** – nicht erneut vorschlagen (`docs/befunde/BEFUNDE_WERKZEUGE.md` §11).
-#   ⚠️ **Aus E blieb die ZUSICHERUNG, nicht die Form:** `check.sh` 4e10 verlangt von jedem
-#   Pool-Wächter einen **Werkzeug-stumm-** und einen **ok-Zweig** (`waechter_zusicherung.py`,
-#   Selbsttest läuft mit). ⛔ **Keine Ausnahmeliste.** ⚠️ **Zwei Prüfungen heißen beide `4e2`**
-#   (Stand-Zeile · Verweis-Ziele) – bekannt, **Umbenennen wäre ein Entscheid, kein Aufräumen.**
-# **Q3, TRENNSCHÄRFE und die Stufe-3/4-Lücken sind durch** (`*_ARCHIV.md`, `BEFUNDE_*.md`).
-# **Nicht nachprüfen.** ⚠️ **M01 hat für „Meilenstein" fast keinen Lehrtext** – dort **DIN 69901**.
-# ⛔ **WAR DER GRIFF GETAN, GIBT ES WIEDER KEINEN PLAN.** Wer das vorfindet, **erfindet keine
-#   Etappe**, sondern MISST und legt vor: `pool_query.js duenn|typen|stufe <1-4>` · `gebiete_stand.py`
-#   · `probe_lernfluss.js <kopie> 60 50 --antworten 0.8 --kette` (misst IN der App, nicht daneben).
-# ✅ **AM 10.09. GEFAHREN** (B148–B150, `docs/befunde/BEFUNDE_LERNFLUSS.md`): **kein Handlungsbedarf am Pool,
-#   drei Fehler im MESSWERKZEUG**, behoben. **Der Lernweg steigt** (Sitzung 1 → 60: 1,35 → 3,03).
-#   ► **OFFEN, KEINE BEFUNDE:** die drei dünnsten A3-Feinthemen (je 6: M04 WLAN & VPN, M04
-#   GUI-Entwurf, M06 SbD) · M05 · Typ `konsole` (26 Poolfragen, 0,3 % der Ziehungen).
-#   ⛔ **M08-Themen sind B3/AP2 – dort ist Dünne kein AP1-Befund.**
-# ⛔⛔ **DIESE SIEBEN SIND GEMESSEN – NICHT WIEDERHOLEN, NICHT ERNEUT VORSCHLAGEN** (Herleitungen:
-#   Archiv, `BEFUNDE_*.md`): **1.** die 96 `svg`-Fragen (07.09.) · **2.** Katalog-Abdeckung und
-#   `--streng` (07.09.) · **3.** der Wächter Lehrtext↔Pool (07.09. verworfen, ~200 Ausnahmen nötig) ·
-#   **4.** ein Dubletten-Filter über Wortüberlappung (09.09. verworfen – **er misst Vokabular, nicht
-#   Aussage**; das kann nur `gradeTeilpunkte`, und `test_freitext` tut es an allen 15006 Paaren) ·
-#   **5.** „A4 ist knapp" (09.09. widerlegt) · **6.** der Stufe-4-Vorrat (09.09.: kein Ausbau nötig,
-#   `docs/befunde/BEFUNDE_LERNFLUSS.md` 4b) · **7.** **die Modul-Abweichung der Lernfluss-Probe** (10.09.: M08
-#   −5,9 Punkte sind der SOLLWERT der Relevanzgewichtung – Gegenprobe `--ohne-relevanz` → ±0,3).
-# ✅ **`lueckentext` AUSGEBAUT (09.09.): 6 → 12** – acht AP1-Themen standen auf null. **Nicht nachprüfen.**
-# ►►► **DIE FÜNF LEHREN DES 07.09. GELTEN WEITER – WORTLAUT UND HERLEITUNG: ARCHIV; Rezepte und
-#   Zahlen: `docs/befunde/BEFUNDE_LERNUNTERLAGE.md` (B136–B138).** Kurz: **1.** Was ein Werkzeug nicht
-#   AUSDRUCKT, ist nicht geprüft – auch wenn es die Zahl nennt. **2.** Lehrtext gegen die
-#   MUSTERLÖSUNG schreiben, nicht gegen den Fragetext. **3.** Wer einen fehlenden Begriff nachträgt,
-#   prüft die Nachbarn desselben Themas mit. **4.** **Jeder neue Filter braucht Gegenproben mit
-#   bekannter Antwort VOR dem ersten Urteil.** **5.** „Der Begriff steht in einem anderen Abschnitt"
-#   ≠ „der Verweis ist falsch". ⛔⛔ Ein Wächter daraus ist am 07.09. gemessen und VERWORFEN – nicht
-#   erneut vorschlagen. ⚠️ **M08 hatte ABSICHTLICH keine Kursdatei** (24.08.) – **aufgehoben durch E092 (02.12.): Kurs 08 wird angelegt (A59)**;
-#   Kurs 08 seit 02.12.2026 (`08_Wirtschafts_und_Sozialkunde.md`, A59); vorher gab es keine Kursdatei 08 – Messungen davor galten diesem Stand.
-#
-#   ⚠️ **M04-317 bleibt ein Fehlalarm** (DHCP-Option). ⛔⛔ **EINE MESSUNG GILT FÜR DAS GEMESSENE** –
-#   „Lernunterlage ohne belegte Lücke (34/34)" galt den VERWEISZIELEN, nicht dem Inhalt.
-# ► **POOL-ARBEIT: Verfahren je Modul, Korrekturskripte, Verweis- und Toleranzregeln → `docs/archiv/LEHREN.md`.**
-#   ⛔ Pflicht vor jeder Pool-Runde. Kurz: NIE `json.load`/`json.dump` auf Pool-Dateien.
-#
-# ✅ **M09-TABU ERLEDIGT (04.08.)**, die Kategorie bleibt.
-#
-
-### aus START_PROMPT.md, Zeilen 245-246 der Ur-Fassung
-
-#   ⚠️ **„Fortschritt-Export/Import nicht weiterverfolgen" (27.08.) ist mit v2.2.0 überholt:** der
-#      Lernstand als Datei ist gebaut (Audit, BUILD_LOG 55, `kern/lernstanddatei.ts`).
-
-### aus START_PROMPT.md, Zeilen 250-272 der Ur-Fassung
-
-#   ► **ALLE ENTSCHEIDE VOM 04./24./25.08. SIND GEFALLEN UND UMGESETZT** (Volltext im Archiv).
-#      **Nicht erneut vortragen.** (Der offene „Wiedereintritt" hing an `gotoSeite` der alten App – entfallen mit N29.)
-#   1. ✅ **ALLE 96 BILDFRAGEN GERENDERT UND ANGESEHEN (07.09.)** – `docs/befunde/BEFUNDE_BILDFRAGEN.md` §3.
-#      ⛔⛔ **Alle vier SVG-Wächter waren dabei grün – sie prüfen nie, ob das Bild die Frage
-#      BEANTWORTET.** ►► **WER EINE BILDFRAGE PRÜFT, RENDERT SIE** (`tools/svg_bilder.py --id <ID>`).
-#   2.–9. ✅ **ALLE ERLEDIGT** → `START_PROMPT_ARCHIV.md`. ⚠️ **M08-335: der Aufgabentext steht
-#      im `svg`-Feld** – wer eine Frage auf Vollständigkeit prüft, MUSS `svg` mitlesen.
-#   ► ✅ **37 FIRMENNAMEN AUF UMLAUTE GEZOGEN (25.08.).** Messen `pool_query.js firmen` (Pool
-#      über `tools/pool_laden.js`), setzen `tools/firmen_umlaut_setzen.py`; `check.sh` 4e3
-#      meldet jeden Rückfall als FEHLER. ⚠️ Ausnahmen stehen sichtbar im Werkzeug.
-#
-# **NUTZER-ENTSCHEIDE VOM 03./04.09.2026 – NICHT ERNEUT VORTRAGEN.**
-#   ✅ **Die Rechte am Lehrbuch liegen vor**, ausdruecklich auch fuer den Wortlaut (Nutzer, 03.09.).
-#      **Die Urheberrechtsfrage ist damit beantwortet — nicht erneut aufwerfen.** Dass die App
-#      oeffentlich abrufbar ist, ist einmal benannt worden; die Entscheidung liegt beim Nutzer.
-#   ⛔ **KEIN `buchbeleg`-FELD IM POOL** (Entscheid 03.09.): die Kursdateien bleiben das EINZIGE
-#      Verweisziel, Buchbelege stehen nur in den Protokollen. **Nicht erneut vorschlagen** — es
-#      waere eine Schema-Aenderung plus Waechter plus Pflege bei 1074 Fragen.
-#   ✅ B126 (Art. 33/72 h) und B129 (PAP/Struktogramm): **stehen lassen**, beide belegt entschieden.
-#
-# **NUTZER-ENTSCHEIDE VOM 27./28.07.2026 – NICHT ERNEUT VORTRAGEN.** Volltext im Archiv. Kurz:
-#   „IHK-Standard" = **DIN 69901** · Eisenhower im Feinthema Risiko & Stakeholder · Umlaute auch in
-#   Firmennamen · Längengriff abgeschlossen · CI auf `@v6` · Positionsverweise als Inhaltszitat.
-
-## Aus docs/archiv/LEHREN.md verschoben am 11.10.2026 (N49 W1, verbatim, rotiere.py)
-
-### aus docs/archiv/LEHREN.md, Zeilen 14-40 der Ur-Fassung
-
-### aus START_PROMPT.md, Zeilen 185-208 der Ur-Fassung
-
-# ► **ZWEI EXTERNE MASSSTAEBE – UND SIE SIND NICHT GLEICHWERTIG.**
-#   ⚠️⚠️ **MASSGEBLICH IST DER PRUEFUNGSKATALOG**, nicht das Lehrbuch: `tools/katalog/` (48 Seiten
-#      OCR) plus **`katalog_teil1.json` und `abdeckung.py` – gegen die GEPARSTE Struktur messen,
-#      nicht per `grep` raten.** Er fuehrt die Lernfeld-Zuordnung amtlich.
-#      ⛔ Er liegt in `tools/`, weil `.assetsignore` `tools/**` ausschliesst, `*.txt` aber NICHT.
-#      ⚠️ **Sein Anhang ist Referenzmaterial, KEIN Umfangsverzeichnis** – er ordnet nichts einem
-#      Pruefungsteil zu (SQL steht neben dem Musterbeleg, obwohl Teil 2; BEFUNDE §16).
-#      **Aus der Anwesenheit im Anhang folgt nichts.**
-#   ⚠️ **Das Lehrbuch (LF1-5) liegt AUSSERHALB des Repos** (`Buch/_aufbereitung/`, `buch.py`), deckt
-#      nur die Grundstufe, ist durchweg OCR – **was eine Aenderung ausloest, wird am Seitenbild
-#      bestaetigt** (`buch.py bild`) – und seine Ankerlaeufe sind **ausgeschoepft.**
-#   ⛔⛔ **EINE LUECKE GEGENUEBER EINER QUELLE IST KEINE LUECKE BEI UNS.** Dreimal am 03./04.09. sah
-#      es nach Handlungsbedarf aus und war keiner (BPMN · SQL/RAID · Verpackungsgesetz – alle AP2
-#      oder nur Vorbemerkung). ►► **Vor jeder Ergaenzung im Katalog nachschlagen UND den Teil
-#      pruefen.** Ein blankes `grep` haette dreimal AP2-Stoff in eine AP1-Frage getragen.
-#   ⛔⛔ **DAS BUCH KANN SELBST FALSCH SEIN – UND IST ES** (B127, am Seitenbild belegt; unser Pool
-#      war richtig). ►► **Wo Quelle und Pool sich widersprechen, entscheidet die SACHE.** Ein
-#      ungeprueft uebernommener Buchsatz verschlechtert den Pool – das ist die groessere Gefahr.
-#      ►► **Anker-Abgleich (Normen, Paragrafen, Fristen) traegt; Prosa-Abgleich nicht** – der
-#      OCR-Text erzeugt Scheinwidersprueche.
-#   ⛔⛔ **EINE KENNZAHL KANN RICHTIG GERECHNET UND AM FALSCHEN NENNER SEIN – 3x BELEGT, VOR JEDER
-#      MENGENAUSSAGE DEN NENNER BENENNEN:** `json.dumps` zaehlt FELDER statt Fragen (03.09.;
-#      `abdeckung.py --begriff`) · Stufen-Knappheit JE THEMA, nie global · 26 % Generatoren als
-#      „Stufe 1" (beide 09.09., zwei Nenner in EINEM Bericht).
-
-
-### aus docs/archiv/LEHREN.md, Zeilen 41-69 der Ur-Fassung
-
-### aus START_PROMPT.md, Zeilen 249-274 der Ur-Fassung
-
-# ► **WAS AUS DEN ERLEDIGTEN ETAPPEN WEITER GILT** (Chronik: `START_PROMPT_ARCHIV.md`) ◄
-#   ⚠️ **DIE GRENZE 6 UND DIE ZIFFERNSPERRE DER TIPPFEHLER-TOLERANZ SIND GEMESSEN, NICHT
-#      GESETZT** – vor jeder Lockerung neu messen (BUILD_LOG 04.08. (3)).
-#   ⚠️ **Je mehr Freitextfragen in EIN Thema fallen, desto enger der Trennschärfe-Wächter**
-#      (`test_freitext`, Grenze 60). **Grenze nicht anheben – Pflichtbegriffe schärfen.**
-#   ⚠️⚠️ **42 VERWEISE NENNEN ABSICHTLICH MEHRERE ABSCHNITTE** („Abschnitt 3.1 und 3.3"), meist in
-#      M03 – **kein Fehler.** ⚠️⚠️ **DIE MEHRHEIT KANN DIE FALSCHE SEITE SEIN:** in M04 zeigten 21
-#      Fragen auf 4.3 und nur 8 auf 4.6 – **richtig waren die acht. Anker ist die Kursdatei, nie
-#      die Verteilung.** ⛔⛔ **KEINE HOCHRECHNUNG AUS EINEM MODUL** – 11 % in M01, 52 % in M04.
-#      ► Messen `pool_query.js verweise [modul]` · Setzen `tools/verweis_setzen.py --batch <datei>`.
-#   ✅ **Startlast gemessen: drei Viertel sind `fragen.js`** – die Poolgröße kostet Übertragung,
-#      keine Rechenzeit. ⛔ Zahl NICHT hier; **der Gerätewert bleibt offen und wird NICHT
-#      nachgefragt** (27.07.). ✅ **GEBIETSVERTEILUNG: `tools/gebiete_stand.py`**, Block in
-#      `docs/befunde/SORTIERUNG_PRUEFUNGSORDNUNG.md`, 4e2b3.
-#
-# 📋 **DAS BEWÄHRTE VERFAHREN JE MODUL:**
-#   1. Vorabmessung (`node tools/pool_query.js`), 2. Batches von 8–12 Fragen VOLLSTÄNDIG ausgeben
-#   und einzeln prüfen (Antwort · Distraktoren · Längen · Erklärung), 3. **jeden Sachbefund poolweit
-#   als Fehlerklasse nachscannen** (bei M01 fünfmal Zusatzfunde, zweimal Verdacht entkräftet),
-#   4. Bildfragen selbst nachrechnen, 5. Befunde vorlegen → Entscheide → EIN Lauf → build → Suiten.
-#   ⚠️ **KORREKTURSKRIPTE: NIE über `json.load`/`json.dump`** – das formatiert die Pool-Datei um.
-#      **Rezept (Volltext im Archiv):** Block von ID bis zur nächsten ID abgrenzen, alten Wert auf
-#      **genau eine** Fundstelle prüfen, `json.loads` als Syntaxprobe VOR dem Schreiben, vorher sichern.
-#   ⚠️ **ZEICHEN-NORMALISIERUNG PER REGEX IST ERST FERTIG, WENN DER DIFF SIE BESTÄTIGT.**
-#      ⛔ **In `rechenassistent`-Fragen ist das Minus INNERHALB von `{…}` FORMELSYNTAX** und darf nie
-#      ersetzt werden. `test_rechner` fängt das.
-
-
-### aus docs/archiv/LEHREN.md, Zeilen 91-94 der Ur-Fassung
-
-# ⛔⛔ **EIN ANKER PRÜFT DEN WORTLAUT, DEN ER KENNT – NICHT DIE AUSSAGE.** Am 31.08. schwiegen
-#   `GPL` und `Pay-per-Use` bei drei Fundstellen genau ihrer Klasse. ►► **Nachbarlisten so kurz wie
-#   möglich** und **am Ur-Zustand gegenproben, BEVOR korrigiert wird.** ⚠️ **Ursache messen, nicht
-#   vermuten** – ein Sonderweg gegen eine vermutete Ursache meldete zwei RICHTIGE Stellen.
-
-### aus docs/archiv/LEHREN.md, Zeilen 95-103 der Ur-Fassung
-
-# ⚠⚠ **EIN VERWEISZIEL KANN EXISTIEREN UND TROTZDEM LEER SEIN.** `verweis` prüft, **ob** ein
-#   Abschnitt existiert – nie, **ob der Begriff der Frage darin vorkommt.** Am 31.08.: `IaaS`/`PaaS`
-#   in **keiner** Kursdatei, in M07 **14 Fragen auf einmal** auf 7.6 ohne einen Satz dazu. **Der
-#   Lerner klickt den Verweis genau dann, wenn er die Frage falsch hatte.** ►► `python3
-#   tools/e3_gegenprobe.py --alle` prüft das. **Kandidatenfilter:** M03 5 von 7 Fehlalarme, M07 0 von 5.
-#   ⛔ **UND DIE NÄCHSTE STUFE SIEHT KEIN WÄCHTER: ZIEL DA, BEGRIFF DRIN – UND TROTZDEM FALSCH**
-#   (B106, 02.09.: der Lehrtext definierte Leasing gegen die eigene Frage `M07-003`). ►► **Wer einen
-#   Fachsatz im Lehrtext anfasst, liest die Fragen dazu** (`pool_query.js suche`) **und sucht
-#   denselben Satz im Spickzettel** – dort stand die fünfte, zuerst übersehene Stelle.
-
-### aus docs/archiv/LEHREN.md, Zeilen 110-112 der Ur-Fassung
-
-# ⚠️ **DER TITEL EINES ABSCHNITTS IST KEIN INHALTSVERZEICHNIS.** Modul 03: 3.2 „Typische
-#   IT-Systeme" führt **kein einziges Netzwerkgerät** (die stehen in 3.1), 3.3 enthält die
-#   802.11-Tabelle und LWL. **21 der 33 M03-Fehler kamen aus diesen zwei Verwechslungen.**
-
-### aus docs/archiv/LEHREN.md, Zeilen 120-122 der Ur-Fassung
-
-# ⚠️ **EIN ABSCHNITT MIT DÜNNEM INHALT IST TROTZDEM DER RICHTIGE ABSCHNITT.** „Modul 07 hält für
-#   ‚Einweisung & Schulung' keinen Fundort vor" – **7.6 heißt wörtlich „… und Einweisungen".**
-#   15 Fragen lagen einen Monat falsch. **„kein Fundort" ≠ „zu wenig Inhalt".**
-
-### aus docs/archiv/LEHREN.md, Zeilen 128-131 der Ur-Fassung
-
-# ⚠️ **DER LÄNGEN-TELL ENTSTEHT BEIM SCHREIBEN VON SELBST** – die richtige Antwort ist eben die
-#   vollständige (5 von 6 bzw. 4 von 12 neuen mc-Fragen). **VOR dem Einsortieren messen**;
-#   `tools/apply_batch.py` weist per `assert` jede Frage mit Tell zurück.
-#
-
-### aus docs/archiv/LEHREN.md, Zeilen 132-150 der Ur-Fassung
-
-# ⚠️ **DIE WÄCHTER SIND KLÜGER ALS ICH – SIE HABEN AM 27.07. FÜNFMAL RECHT BEHALTEN.** Wer beim
-#   Schreiben neuer Fragen einen Wächter anschlagen sieht, **verdächtigt NICHT zuerst den Wächter**;
-#   alle Fälle waren echte Fehler von mir. **Die Fälle stehen verbatim im Archiv, die Regeln hier:**
-#   * **Nie das Gebiet raten – `apply_batch.py` sagt es** (viermal falsch vermutet, u. a.
-#     „Netzwerkkomponenten & Medien" und „Netzplan & Puffer").
-#   * **`test_matrix` hat drei INHALTLICHE Wächter:** konkrete Zahl je Element · kein Beispielmotiv
-#     in mehr als 3 Matrix-Fragen · Kurzerklärung greift eine Zahl aus den Elementen auf.
-#   * **`schluesselbegriffe` ist ein OBJEKT** `{pflicht:[[...]], kuer:[...]}`, und `pflicht` verlangt
-#     String ODER Liste mit **mindestens zwei** Synonymen. `apply_batch` prüft nur den ÄUSSEREN
-#     Feldtyp. ►► **Nach JEDEM Hand-Eingriff in eine Pool-Datei `validate_schema`.**
-#   * ⛔ **`.assetsignore` SCHLIESST `*.json` NICHT AUS — EINE .json IM WURZELORDNER GEHT AN DEN
-#     LERNER** (06.09.). **Arbeitsdateien nach `tools/`**, nie in den Wurzelordner – und **den
-#     Ungepusht-Guard nach jedem Commit LESEN**, nicht nur laufen lassen; er hat es gefunden.
-#   * **Pool-Datei von Hand geändert → so zurückschreiben, wie `apply_batch` schreibt:**
-#     `json.dump(..., ensure_ascii=False, indent=2)` + `sort(key=id)` + Schluss-Newline
-#     (`indent=1` machte aus einer Feldkorrektur 12485 geänderte Zeilen).
-#   * **Der Abkürzungs-Wächter liest NUR `f.frage`** – Spaltenköpfe nicht. Zwei Wege: ins Lexikon
-#     (Nutzer-Entscheid nötig!) oder im Fragetext ausschreiben.
-#
-
-### aus docs/archiv/LEHREN.md, Zeilen 158-161 der Ur-Fassung
-
-# ⚠️ **EINE KORREKTUR, DIE NUR DEN SCANNER ZUFRIEDENSTELLT, IST KEINE KORREKTUR.** M02-771 galt als
-#   erledigt, weil `Option \d` dort nichts mehr fand – die Positionsverweise waren nur zu „(0) … (1)
-#   …" umgeschrieben. **Die Gegenprüfung darf nicht dieselbe sein, an der die Korrektur sich
-#   orientiert hat**, und wer eine Fehlerklasse scannt, sucht nach der ZWEITEN Schreibweise.
-
-### aus docs/archiv/LEHREN.md, Zeilen 162-163 der Ur-Fassung
-
-# ⚠️ **EIN SACHBEFUND IST EIN VERDACHT AUF EINE FEHLERKLASSE.** Der TLS-Befund galt als Einzelfall;
-#   im selben Modul lagen drei weitere. **Nach JEDEM fachlichen Befund poolweit nachscannen.**
-
-### aus docs/archiv/LEHREN.md, Zeilen 164-167 der Ur-Fassung
-
-# ⚠️ **NICHT ÜBER DAS ZIEL HINAUSSCHIESSEN.** Angeglichene Distraktoren waren im ersten Entwurf fast
-#   doppelt so lang wie die richtige Antwort – **der Wächter meldet das NICHT**, er misst nur
-#   „richtige ist die längste". **Ziel: Gleichstand ±15 %, mit mindestens einem Distraktor über der
-#   richtigen Antwort.** ⚠️ **NIEMALS die richtige Antwort kürzen** – das kostet Präzision.
-
-### aus docs/archiv/LEHREN.md, Zeilen 168-170 der Ur-Fassung
-
-# ⚠️ **Pool-Scans IMMER über das GANZE Frage-Objekt** (`json.dumps`): Fehler stecken auch in
-#   `verweis`, `optionen`, `distraktorErklaerungen`, `musterloesung`, `paare`. ⚠️ ABER: bei der
-#   BEWERTUNG nur prüfen, was der Pool als WAHR behauptet – falsche Optionen sind ABSICHTLICH falsch.
-
-### aus docs/archiv/LEHREN.md, Zeilen 171-172 der Ur-Fassung
-
-# ⚠️ **Die Positionsverteilung der richtigen Antwort (71 % auf Platz 1) ist KEIN Problem** – die
-#   Optionen werden beim Anzeigen gemischt (`app_loeser.js:65`). Nicht „reparieren".
-
-### aus docs/archiv/LEHREN.md, Zeilen 284-290 der Ur-Fassung
-
-### 10.10.2026, gmail – der Kandidatenfilter uebersieht Luecken, nicht nur meldet er zu viele
-⛔ **Beleg:** Inhaltsrunde 1 (03): `abdeckung.py` meldete 31 Kandidaten, 29 davon Fehlalarme. Zwei echte Luecken
-(Mobile Geraete, Sensoren) fehlten ganz in der Liste: „Smartphone" stand nur in MFA-Fragen, „Sensor" nur in
-Erklaerungen – der Wortabgleich zaehlte das als belegt. Kein einziger Fragetext pruefte das Thema.
-►► **Regel:** In jeder Inhaltsrunde alle Katalogpunkte des Bereichs zusaetzlich gegen `frage`/`optionen`/`paare`/
-`musterloesung` scannen. Ein Filter, der Fehlalarme hat, kann auch Treffer verschlucken – beide Richtungen pruefen.
-
-
-### aus docs/archiv/LEHREN.md, Zeilen 296-302 der Ur-Fassung
-
-### 11.10.2026, gmail – ein Begriffsanker muss an der Fehlerstelle STEHEN
-⛔ **Beleg:** Fuer den Fachfehler „Empfohlene Massnahmen (Standard, Kern, Zusatz)“ (Lehrtext 06#228) stand der erste
-Eintrag in `begriffe_belegt.json` unter „Kern-Absicherung“. Gegenprobe am Ur-Zustand: **0 Treffer** – `pool_query
-begriffe` sucht zuerst den BEGRIFF und erst in dessen Fenster die verbotenen Nachbarn, und der fehlerhafte Satz nennt
-„Kern-Absicherung“ gar nicht. Ausserdem faellt `fenster: 0` still auf 200 zurueck (`b.fenster || 200`).
-►► **Regel:** Den Anker nach dem Wort waehlen, das AN der Fehlerstelle steht (hier „Baustein“), nicht nach dem
-richtigen Fachbegriff – und erst eintragen, wenn die Gegenprobe am Ur-Zustand die Fundstelle MELDET (hier 0 → 1 → 0).
-
-### 11.12.2026 – Längenwächter: Rang-Fenster je Modul (A132, E096 F6)
-►► Module in `laengen_ausnahmen.json` `rang_fenster.module` (seit 14.12.2026 alle, M01–M08): die richtige Antwort liegt auf jedem Längenrang 1–4 in 10–40 % der Fragen,
-Rang 1 höchstens 1,15 × längster Distraktor. Die 3-%-Schwelle „richtige = längste“ und die Rang-2-Ratsche gelten nur noch für ein künftiges Modul außerhalb des Fensters.
-Ältere Regeln oben („ein Distraktor muss länger sein“, „RATSCHE … 3,0“) sind damit für mc-Poolfragen überholt; für Fall-Teilaufgaben (B86) gelten sie weiter. Vor jeder Längenänderung: `node tools/pool_query.js laengen`. `tools/apply_batch.py` lässt in Fenster-Modulen „richtige = längste“ bis 1,15 × zu und prüft die Rangverteilung inklusive Batch.
+## 8. Nutzer-Entscheide – NICHT erneut vortragen
+- Alle Entscheide vom 04./24./25.08. sind gefallen und umgesetzt. (Beleg: B-pool-08)
+- 03./04.09.: Die Rechte am Lehrbuch liegen vor, auch für den Wortlaut – Urheberrecht nicht erneut aufwerfen. KEIN `buchbeleg`-Feld im Pool (Kursdateien
+  bleiben einziges Verweisziel, Buchbelege nur in Protokollen). Die öffentliche Abrufbarkeit der App ist einmal benannt, die Entscheidung liegt beim Nutzer. B126 (Art. 33/72 h) und B129 (PAP/Struktogramm) stehen lassen. (Beleg: B-pool-08)
+- 27./28.07.: „IHK-Standard“ = DIN 69901 · Eisenhower im Feinthema Risiko & Stakeholder · Umlaute auch in Firmennamen · Längengriff abgeschlossen ·
+  CI auf `@v6` · Positionsverweise als Inhaltszitat. (Beleg: B-pool-08)
