@@ -40,7 +40,7 @@ interface FreitextAntwort {
 const STUFE_TEXT: Record<Stufe, string> = {
   richtig: "wahrscheinlich richtig",
   teilweise: "teilweise richtig",
-  "unvollständig": "eher unvollständig",
+  "unvollständig": "wenig erkannt, prüfe selbst",
   unklar: "nicht sicher bewertbar",
   leer: "keine Antwort erkannt",
 };
@@ -51,7 +51,7 @@ const STUFE_TEXT: Record<Stufe, string> = {
 const STUFE_RAHMEN: Record<Stufe, string> = {
   richtig: "border-chart-1/40",
   teilweise: "border-input",
-  "unvollständig": "border-destructive/50",
+  "unvollständig": "border-input",
   unklar: "border-input",
   leer: "border-destructive/50",
 };
@@ -85,12 +85,12 @@ function kernText(befund: AutoBefund | TeilpunkteBefund): string {
 }
 
 /* Vorschlag wie in der alten App: richtig -> "wusste ich", teilweise -> Mitte,
-   leer/unvollstaendig -> "wusste ich nicht", unklar -> kein Vorschlag.
+   leer -> "wusste ich nicht", unvollstaendig/unklar -> kein Vorschlag (B3).
    Die Zahl ist die Stelle in KNOEPFE, -1 = keiner. */
 const VORSCHLAG: Record<Stufe, number> = {
   richtig: 1,   /* A130 FT V1: die Automatik bestaetigt nie „Wusste ich" – hoechstens „Teilweise" (Befund FT B1) */
   teilweise: 1,
-  "unvollständig": 2,
+  "unvollständig": -1,   /* B3 (22.12.2026): nicht erkannt ist nicht falsch – der Abgleich zaehlt nur Woerter */
   unklar: -1,
   leer: 2,
 };
@@ -238,7 +238,7 @@ function Einschaetzung({ befund }: { befund: AutoBefund | TeilpunkteBefund }) {
     <div className={cn("rounded-md border px-4 py-3", STUFE_RAHMEN[befund.stufe])}>
       <div className="text-[0.9375rem]">
         <b className="font-medium">Automatische Einschätzung:</b> {kernText(befund)} →{" "}
-        <b className={cn("font-semibold", befund.stufe === "unvollständig" || befund.stufe === "leer"
+        <b className={cn("font-semibold", befund.stufe === "leer"
           ? "text-destructive" : "text-foreground")}>
           {STUFE_TEXT[befund.stufe]}
         </b>

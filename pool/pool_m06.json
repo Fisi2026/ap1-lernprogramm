@@ -237,14 +237,63 @@
           "begriffe": [
             [
               "personenbezogene Daten",
-              "personenbezogen"
+              "personenbezogen",
+              "Namen",
+              "echter Name",
+              "Name ersetzt",
+              "Name ersetzen",
+              "Name ausgetauscht",
+              "Personendaten",
+              "persönliche Daten",
+              "Kundendaten",
+              "Patientendaten",
+              "Mitarbeiterdaten",
+              "Daten einer Person",
+              "Daten von Personen",
+              "Daten Personen",
+              "private Daten",
+              "Personenbezug",
+              "Identität",
+              "Klarnamen",
+              "Identifikationsmerkmale"
             ],
             [
               "zusätzliche Informationen",
               "zusätzlichen Informationen",
               "Zusatzinformation",
               "Zuordnung",
-              "zugeordnet"
+              "zugeordnet",
+              "Nummer statt",
+              "Name durch Nummer",
+              "Name Nummer",
+              "Name Code",
+              "Name Kürzel",
+              "Name Kennung",
+              "durch eine Nummer",
+              "durch ein Kürzel",
+              "durch einen Code",
+              "Decknamen",
+              "Deckname",
+              "Kundennummer",
+              "Code statt",
+              "Kürzel statt",
+              "ID statt",
+              "falscher Name",
+              "Ersatzname",
+              "um wen es geht",
+              "wer das ist",
+              "wer dahinter steckt",
+              "wer gemeint",
+              "keiner weiß wer",
+              "Rückschluss Person",
+              "Rückschlüsse Person",
+              "Zusatzinfos",
+              "Zusatzwissen",
+              "zuordnen",
+              "nicht erkennen",
+              "nicht mehr erkennen",
+              "nicht erkennbar",
+              "nicht mehr erkennbar"
             ]
           ]
         },
@@ -254,12 +303,42 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Schlüssel",
               "Zuordnungstabelle",
               "Zuordnungsliste",
               "ID-Mapping",
               "getrennt",
-              "separat"
+              "separat",
+              "Zuordnungsdatei",
+              "Zuordnung Datei",
+              "Liste liegt woanders",
+              "liegt woanders",
+              "woanders gespeichert",
+              "woanders aufbewahrt",
+              "extra Tabelle",
+              "extra Liste",
+              "extra Datei",
+              "extra gespeichert",
+              "eigene Liste",
+              "andere Datei",
+              "anderer Ort",
+              "an anderer Stelle",
+              "andere Tabelle",
+              "Referenztabelle",
+              "Referenzliste",
+              "Liste welche Nummer",
+              "Tabelle welche Nummer",
+              "Liste Nummer Name",
+              "Tabelle Nummer Name",
+              "Mapping",
+              "Zuordnungsschlüssel",
+              "gesondert",
+              "Key",
+              "Geheimliste",
+              "zweite Tabelle",
+              "zweite Liste",
+              "Übersetzungstabelle",
+              "Verknüpfungstabelle",
+              "Code-Liste"
             ]
           ]
         },
@@ -274,7 +353,37 @@
               "reversibel",
               "wieder identifiziert",
               "wieder bestimmbar",
-              "wieder zugeordnet"
+              "wieder zugeordnet",
+              "wieder herausfinden",
+              "wieder rausfinden",
+              "wieder rausbekommen",
+              "wieder herausbekommen",
+              "wieder herstellen",
+              "wiederherstellen",
+              "wiederherstellbar",
+              "wieder zurück",
+              "zurückverwandeln",
+              "zurückverfolgen",
+              "zurückverfolgbar",
+              "zurückrechnen",
+              "zurückwandeln",
+              "zurücksetzen",
+              "wieder auf die Person",
+              "wieder Person",
+              "wieder auflösen",
+              "wieder erkennen",
+              "wieder zuordnen",
+              "wieder Namen",
+              "wieder sichtbar",
+              "rückführbar",
+              "rückverfolgbar",
+              "aufgehoben werden",
+              "wieder rückgängig",
+              "wieder identifizieren",
+              "identifizieren Schlüssel",
+              "wieder ermitteln",
+              "umkehren",
+              "umgekehrt werden"
             ]
           ]
         },
@@ -285,7 +394,9 @@
           "begriffe": [
             [
               "Anonymisierung",
-              "anonymisiert"
+              "anonymisiert",
+              "anonymisieren",
+              "anonymisierte"
             ]
           ]
         }
@@ -977,13 +1088,21 @@
           "punkte": 2,
           "begriffe": [
             [
-              "ein Monat",
+              "Monat",
               "einen Monat",
+              "ein Monat",
               "1 Monat",
               "einen Kalendermonat",
               "Kalendermonat",
               "eines Monats",
-              "Monat"
+              "4 Wochen",
+              "vier Wochen",
+              "30 Tage",
+              "30 Tagen",
+              "dreißig Tage",
+              "31 Tage",
+              "einem Monat",
+              "one month"
             ]
           ]
         },
@@ -995,7 +1114,33 @@
             [
               "Zweck",
               "Verarbeitungszweck",
-              "Zwecke"
+              "Zwecke",
+              "wofür Daten",
+              "wofür benutzt",
+              "wofür genutzt",
+              "wofür verwendet",
+              "wofür gebraucht",
+              "wofür gespeichert",
+              "wofür verarbeitet",
+              "warum Daten",
+              "warum gespeichert",
+              "warum verarbeitet",
+              "wozu Daten",
+              "wozu gespeichert",
+              "wozu verwendet",
+              "wozu genutzt",
+              "Grund der Speicherung",
+              "Grund der Verarbeitung",
+              "Grund Daten gespeichert",
+              "was mit den Daten gemacht",
+              "was mit Daten passiert",
+              "Verwendungszweck",
+              "Nutzung der Daten",
+              "weshalb Daten",
+              "weshalb gespeichert",
+              "wieso Daten",
+              "wieso gespeichert",
+              "Verwendung der Daten"
             ]
           ]
         },
@@ -1004,7 +1149,28 @@
           "text": "Pflichtangabe: Empfänger der Daten",
           "punkte": 1,
           "begriffe": [
-            "Empfänger"
+            [
+              "Empfänger",
+              "weitergegeben",
+              "weitergibt",
+              "Weitergabe",
+              "weitergeleitet",
+              "wer die Daten bekommt",
+              "wer Daten bekommt",
+              "wer Daten bekommen",
+              "wer Daten erhält",
+              "wer Daten erhalten",
+              "wer Zugriff",
+              "an wen Daten",
+              "an wen übermittelt",
+              "an wen gesendet",
+              "an wen geschickt",
+              "wem Daten gegeben",
+              "welche Firmen Daten bekommen",
+              "mit wem geteilt",
+              "Dritte Daten",
+              "an Dritte"
+            ]
           ]
         },
         {
@@ -1015,7 +1181,22 @@
             [
               "Speicherdauer",
               "Dauer der Speicherung",
-              "Löschfristen"
+              "Löschfristen",
+              "wie lange gespeichert",
+              "wie lange aufbewahrt",
+              "wie lange Daten",
+              "wie lange behalten",
+              "wie lange gelagert",
+              "Aufbewahrungsdauer",
+              "Aufbewahrungszeit",
+              "Speicherfrist",
+              "Speicherzeit",
+              "Dauer der Aufbewahrung",
+              "Speicherungsdauer",
+              "Löschfrist",
+              "wann gelöscht",
+              "bis wann gespeichert",
+              "Zeitraum Speicherung"
             ]
           ]
         },
@@ -1028,7 +1209,38 @@
               "Herkunft",
               "gespeicherte personenbezogene Daten",
               "gespeicherten Daten",
-              "Kategorien"
+              "Kategorien",
+              "woher Daten",
+              "woher die Daten",
+              "woher stammen",
+              "Datenquelle",
+              "Ursprung der Daten",
+              "wo Daten her",
+              "welche Daten gespeichert",
+              "welche Daten über",
+              "welche Daten vorhanden",
+              "welche Daten vorliegen",
+              "welche Daten Firma hat",
+              "welche personenbezogenen Daten",
+              "was gespeichert ist",
+              "was gespeichert wurde",
+              "was über ihn gespeichert",
+              "alle gespeicherten Daten",
+              "gespeicherte Daten",
+              "gespeicherte Kundendaten",
+              "Name und Adresse",
+              "Name Anschrift",
+              "Name Adresse",
+              "Art der Daten",
+              "Bestellhistorie",
+              "Kaufhistorie",
+              "Datenkategorien",
+              "E-Mail-Adresse",
+              "Daten über die Person",
+              "Daten die gespeichert",
+              "Daten gespeichert sind",
+              "Liste der Daten",
+              "Kopie der Daten"
             ]
           ]
         },
@@ -1043,7 +1255,21 @@
               "Löschung",
               "Widerspruch",
               "Einschränkung",
-              "Beschwerderecht"
+              "Beschwerderecht",
+              "Rechte des Kunden",
+              "Rechte des Betroffenen",
+              "Rechte der Betroffenen",
+              "löschen lassen",
+              "löschen kann",
+              "Daten löschen ändern",
+              "Daten ändern lassen",
+              "ändern lassen",
+              "berichtigen",
+              "korrigieren lassen",
+              "widersprechen",
+              "beschweren",
+              "Beschwerde",
+              "Korrektur falscher Daten"
             ]
           ]
         }
@@ -4472,10 +4698,36 @@
           "text": "Managementsystem für die geplante, gesteuerte und dauerhafte Informationssicherheit im Unternehmen",
           "punkte": 1,
           "begriffe": [
-            "Managementsystem",
+            [
+              "Managementsystem",
+              "plant steuert",
+              "planen steuern",
+              "plant und steuert",
+              "organisiert",
+              "organisieren",
+              "gesteuert",
+              "steuern",
+              "Abläufe Regeln",
+              "Abläufe und Regeln",
+              "Prozesse Regeln",
+              "dauerhaft im Griff",
+              "Rahmenwerk",
+              "Framework",
+              "Konzept Unternehmen",
+              "Zuständigkeiten Maßnahmen",
+              "geregelt Unternehmen"
+            ],
             [
               "Informationssicherheit",
-              "Sicherheit"
+              "Informationen geschützt",
+              "Informationen schützen",
+              "Schutz Informationen",
+              "Daten schützen",
+              "Daten geschützt",
+              "Schutz Daten",
+              "Schutz von Informationen",
+              "schützt Daten",
+              "Informationsschutz"
             ]
           ]
         },
@@ -4488,7 +4740,20 @@
               "Risiko",
               "Risiken",
               "Risikoanalyse",
-              "risikobasiert"
+              "risikobasiert",
+              "Gefahren",
+              "Gefahr",
+              "Bedrohungen",
+              "Gefährdungen",
+              "was passieren kann",
+              "was alles passieren",
+              "was passieren könnte",
+              "was schiefgehen",
+              "was schief gehen",
+              "Schwachstellen",
+              "Sicherheitslücken suchen",
+              "Schwachstellenanalyse",
+              "Gefährdungsanalyse"
             ]
           ]
         },
@@ -4502,7 +4767,29 @@
               "Richtlinie",
               "Verfahren",
               "Maßnahmenpläne",
-              "dokumentiert"
+              "dokumentiert",
+              "feste Regeln",
+              "klare Regeln",
+              "Regeln aufgeschrieben",
+              "Regeln festgelegt",
+              "aufgeschrieben",
+              "schriftlich",
+              "schriftlich fest",
+              "Leitlinie",
+              "Leitlinien",
+              "Sicherheitsleitlinie",
+              "Abläufe Regeln",
+              "Abläufe und Regeln",
+              "Policies",
+              "Policy",
+              "Dokumente",
+              "Anweisungen",
+              "Handbuch",
+              "Vorschriften",
+              "Regeln erstellt",
+              "Regeln für Mitarbeiter",
+              "Regeln gibt",
+              "Konzepte schriftlich"
             ]
           ]
         },
@@ -4513,12 +4800,37 @@
           "begriffe": [
             [
               "PDCA",
-              "kontinuierlich",
               "regelmäßig überprüft",
               "Plan Do Check Act",
               "KVP",
               "ISO 27001",
-              "Verbesserung"
+              "Verbesserung",
+              "immer wieder",
+              "ständig besser",
+              "ständig verbessert",
+              "ständig geprüft",
+              "stetig verbessert",
+              "dauernd verbessert",
+              "laufend verbessert",
+              "laufend angepasst",
+              "laufend überprüft",
+              "regelmäßig geprüft",
+              "regelmäßig kontrolliert",
+              "regelmäßig verbessert",
+              "regelmäßig angepasst",
+              "regelmäßig überarbeitet",
+              "regelmäßig nachschauen",
+              "Jahr geprüft",
+              "jährlich geprüft",
+              "nachgebessert",
+              "nachbessern",
+              "verbessert",
+              "aktuell gehalten",
+              "Kreislauf",
+              "Audits",
+              "Audit",
+              "ISO 27000",
+              "27001"
             ]
           ]
         }
@@ -6475,7 +6787,24 @@
             [
               "Hashwert",
               "Hash",
-              "Prüfsumme"
+              "Prüfsumme",
+              "Fingerabdruck",
+              "digitaler Fingerabdruck",
+              "Quersumme",
+              "Checksumme",
+              "SHA",
+              "SHA-256",
+              "MD5",
+              "Kontrollsumme",
+              "Prüfwert",
+              "Kontrollwert",
+              "Prüfziffer",
+              "Hashfunktion",
+              "eindeutiger Wert Nachricht",
+              "Kurzfassung Nachricht",
+              "Fingerprint",
+              "wird gehasht",
+              "gehasht wird"
             ]
           ]
         },
@@ -6488,12 +6817,30 @@
               "privater Schlüssel",
               "privaten Schlüssel",
               "privaten Key",
-              "private Key"
+              "private Key",
+              "geheimer Schlüssel",
+              "geheimen Schlüssel",
+              "eigener Schlüssel",
+              "eigenen Schlüssel",
+              "privater Key",
+              "Private-Key",
+              "privatem Schlüssel",
+              "persönlicher Schlüssel",
+              "persönlichen Schlüssel"
             ],
             [
               "verschlüsselt",
               "signiert",
-              "Signatur"
+              "verschlüsseln",
+              "unterschreibt",
+              "unterschrieben",
+              "unterschreiben",
+              "Unterschrift",
+              "signieren",
+              "signierte",
+              "unterzeichnet",
+              "codiert",
+              "kodiert"
             ]
           ]
         },
@@ -6505,14 +6852,44 @@
             [
               "öffentlicher Schlüssel",
               "öffentlichen Schlüssel",
-              "Public Key"
+              "Public Key",
+              "Schlüssel öffentlich",
+              "öffentlichem Schlüssel",
+              "öffentlicher Key",
+              "öffentlichen Key",
+              "Public-Key",
+              "allgemein bekannter Schlüssel",
+              "frei verfügbarer Schlüssel",
+              "öffentlich bekannten Schlüssel",
+              "zugänglicher Schlüssel"
             ],
             [
               "vergleicht",
               "Vergleich",
               "übereinstimmen",
               "stimmen überein",
-              "gleich"
+              "gleich",
+              "vergleichen",
+              "verglichen",
+              "abgleichen",
+              "Abgleich",
+              "gleicht ab",
+              "gegenprüfen",
+              "rechnet nach",
+              "rechnet selbst",
+              "selbst berechnet",
+              "passt zusammen",
+              "passen zusammen",
+              "identisch",
+              "dasselbe",
+              "dasselbe rauskommt",
+              "derselbe Wert",
+              "übereinstimmt",
+              "übereinstimmung",
+              "überprüft",
+              "kontrolliert",
+              "stimmt überein",
+              "stimmt der Wert"
             ]
           ]
         },
@@ -6524,8 +6901,34 @@
             [
               "Authentizität",
               "authentisch",
-              "Absender",
-              "Sender"
+              "von wem",
+              "von wem es kommt",
+              "wer es geschickt",
+              "wer gesendet",
+              "wer geschrieben",
+              "wer unterschrieben",
+              "wer der Verfasser",
+              "Verfasser",
+              "Urheber",
+              "Herkunft",
+              "wirklich von ihm",
+              "wirklich von der Person",
+              "wirklich von dem",
+              "tatsächlich von",
+              "echt ist",
+              "nur einer hat",
+              "niemand sonst hat Schlüssel",
+              "ausgibt jemand anderes",
+              "wer dahinter",
+              "Versender",
+              "Unterzeichner",
+              "Nichtabstreitbarkeit",
+              "gefälscht Person",
+              "Identität nachweisen",
+              "Identität bestätigt",
+              "Identität prüfen",
+              "nur der Absender",
+              "nur der Sender"
             ]
           ]
         },
@@ -6539,7 +6942,38 @@
               "unverändert",
               "verändert",
               "Veränderung",
-              "manipuliert"
+              "manipuliert",
+              "nichts geändert",
+              "etwas geändert",
+              "was geändert",
+              "was ändert",
+              "wurde geändert",
+              "geändert wurde",
+              "geändert hat",
+              "ändert sich der Hash",
+              "Änderung",
+              "Änderungen",
+              "nicht geändert",
+              "abgeändert",
+              "manipulation",
+              "Manipulationen",
+              "manipulieren",
+              "noch im Original",
+              "Original ist",
+              "originaler Inhalt",
+              "verfälscht",
+              "unverfälscht",
+              "gefälscht Inhalt",
+              "bearbeitet wurde",
+              "vollständig und richtig",
+              "passt nicht mehr",
+              "stimmt nicht mehr",
+              "dran rumgepfuscht",
+              "kaputt gegangen",
+              "nicht verändert",
+              "nicht manipuliert",
+              "keine Veränderung",
+              "keine Manipulation"
             ]
           ]
         },
@@ -6548,12 +6982,41 @@
           "text": "Gegensatz: Verschlüsselung mit öffentlichem Schlüssel schützt nur die Vertraulichkeit, denn verschlüsseln kann jeder",
           "punkte": 1,
           "begriffe": [
-            "Vertraulichkeit",
+            [
+              "Vertraulichkeit",
+              "vertraulich",
+              "geheim bleibt",
+              "geheim halten",
+              "bleibt geheim",
+              "Geheimhaltung",
+              "mitlesen",
+              "mitliest",
+              "keiner lesen",
+              "niemand lesen",
+              "nicht lesen",
+              "nicht lesbar",
+              "lesen können",
+              "Fremder lesen",
+              "Fremde lesen",
+              "Unbefugte lesen",
+              "andere lesen",
+              "Lesen schützt",
+              "Schutz vor Lesen",
+              "nur Empfänger lesen",
+              "Inhalt versteckt",
+              "nur geheim",
+              "Inhalt geheim"
+            ],
             [
               "Verschlüsselung",
               "verschlüsseln",
               "verschlüsselt",
-              "jeder"
+              "jeder",
+              "Verschlüsselungen",
+              "verschlüsselte",
+              "verschlüsselter",
+              "Verschlüsseln allein",
+              "Chiffrieren"
             ]
           ]
         }

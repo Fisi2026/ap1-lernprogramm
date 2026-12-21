@@ -75,18 +75,56 @@
         [
           "Access-Port",
           "Access Port",
-          "Accessport"
+          "Accessport",
+          "Zugangsport",
+          "nur ein VLAN",
+          "nur einem VLAN",
+          "genau ein VLAN",
+          "genau einem VLAN",
+          "einziges VLAN",
+          "einzelnes VLAN",
+          "Endgerät VLAN",
+          "Port für Endgeräte",
+          "Endgeräteport"
         ],
         [
           "Trunk-Port",
           "Trunk Port",
-          "Trunk"
+          "Trunk",
+          "mehrere VLANs",
+          "mehreren VLANs",
+          "alle VLANs",
+          "viele VLANs",
+          "verschiedene VLANs",
+          "mehrere VLANs Leitung",
+          "VLANs ein Kabel",
+          "zwischen zwei Switchen VLANs",
+          "Uplink VLANs",
+          "Switche VLANs"
         ],
         [
-          "Tag",
           "tagged",
           "getaggt",
-          "802.1Q"
+          "802.1Q",
+          "Tagging",
+          "taggt",
+          "dot1q",
+          "Markierung",
+          "markiert",
+          "Paket markiert",
+          "Paket Markierung",
+          "gekennzeichnet",
+          "Kennzeichnung",
+          "VLAN-Nummer",
+          "VLAN-ID",
+          "VLAN ID im Frame",
+          "Nummer im Frame",
+          "Etikett",
+          "beschriftet",
+          "Zusatzinfo VLAN",
+          "Aufkleber",
+          "ohne Tag",
+          "kein Tag"
         ]
       ],
       "kuer": [

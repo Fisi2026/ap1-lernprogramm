@@ -41,7 +41,8 @@ export function Bestaetigung({ urteile, texte, maximum, antwort, aufAntwort, auf
       </output>
       {offen && (
         <p className="text-muted-foreground">
-          Vergleiche deine Textantworten mit der Lösung und hake an, was stimmt. Nicht Angehaktes zählt nicht.
+          Vergleiche deine Textantworten mit der Lösung und hake an, was stimmt. Auch sinngemäß
+          Richtiges zählt: Die App erkennt nur Wörter, nicht die Bedeutung. Nicht Angehaktes zählt nicht.
         </p>
       )}
       {unfertig && nurAnzeige && <p className="text-muted-foreground">Die Bewertung wurde nicht abgeschlossen.</p>}
@@ -84,7 +85,7 @@ function Element({ u, text, an, offen, aufgegeben, unfertig, aufHaken }: {
         <div className="flex items-center gap-2">
           <Checkbox id={id} checked={an} onCheckedChange={(c) => aufHaken(c === true)} />
           <Label htmlFor={id} className="text-[0.8125rem] font-normal">
-            {`${name} ${punkte} – Vorschlag: ${u.vorschlag ? "richtig" : "nicht richtig"}`}
+            {`${name} ${punkte} – ${u.vorschlag ? "Vorschlag: richtig" : "nicht erkannt, prüfe selbst"}`}
           </Label>
         </div>
       ) : (

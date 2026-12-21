@@ -8,6 +8,7 @@
    Nennung nicht leer ist; sonst sicher ✗ (Abschnitt 14 Nr. 9).
    ============================================================================ */
 import { istObjekt, istText, istZahl } from "../pruefe.ts";
+import { istWortsalat } from "../wortsalat.ts";
 import { istBegriffe, trifftBegriffe, type Begriffe } from "./begriffe.ts";
 import type { ElementUrteil, Need } from "./vertrag.ts";
 
@@ -74,7 +75,8 @@ export const PUNKTELISTE = {
     const zaehlend = n === undefined ? [alle.join("\n")] : alle.slice(0, n);
     const leer = zaehlend.every((t) => t.trim() === "");
     if (leer) return kp.map((p) => ({ id: p.id, punkte: p.punkte, vorschlag: false, sicher: true }));
-    const treffer = kp.map((p) => zaehlend.map((t) => t.trim() !== "" && trifftBegriffe(t, p.begriffe, m)));
+    /* B3 (22.12.2026): eine Reihe Fachwoerter ohne Aussage trifft nichts. Sie bleibt unsicher: der Lerner darf anhaken. */
+    const treffer = kp.map((p) => zaehlend.map((t) => t.trim() !== "" && !istWortsalat(t) && trifftBegriffe(t, p.begriffe, m)));
     if (n === undefined) {
       return kp.map((p, k) => ({ id: p.id, punkte: p.punkte, vorschlag: treffer[k]?.[0] === true, sicher: false }));
     }

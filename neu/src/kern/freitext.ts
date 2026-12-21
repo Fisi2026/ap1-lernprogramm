@@ -20,6 +20,7 @@
 import { TIPP_MINLAENGE } from "./tabellen/konfig.ts";
 import { distanzEins } from "./bewertung.ts";
 import { SYN_MAP } from "./freitext-synonyme.ts";
+import { istWortsalat } from "./wortsalat.ts";
 
 /** Schwellen aus app_state.js APP_CONFIG. Gemessen, nicht gesetzt. */
 const TEILPUNKTE_RICHTIG = 0.65;
@@ -327,7 +328,8 @@ export function einschaetzen(
   antwort: unknown,
   f: { schluesselbegriffe?: Schluesselbegriffe; musterloesung?: unknown },
 ): AutoBefund | TeilpunkteBefund {
-  return f.schluesselbegriffe
-    ? gradeTeilpunkte(antwort, f)
-    : autoCheckText(antwort, f.musterloesung);
+  const befund = f.schluesselbegriffe ? gradeTeilpunkte(antwort, f) : autoCheckText(antwort, f.musterloesung);
+  /* B3 (22.12.2026): Fachwoerter ohne Aussage bekommen keinen Vorschlag. Nur hier, nicht in `gradeTeilpunkte` – die
+     bleibt der reine Begriffs-Abgleich (Gleichheitstest, Pruefer der Pool-Begriffe). */
+  return istWortsalat(antwort) ? { ...befund, stufe: "unklar" } : befund;
 }
