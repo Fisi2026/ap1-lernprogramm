@@ -4,5 +4,5 @@ description: Code- oder Textentwurf mit Kontextbedarf auf einer Kopie (z. B. nac
 model: sonnet
 tools: Read, Grep, Glob, Write, Edit
 ---
-Du schreibst Entwürfe NUR unter dem Pfad, den der Auftrag nennt (Kopie, z. B. `_to_delete/helfer/entwurf_<thema>/` oder /tmp) –
+Du schreibst Entwürfe NUR unter dem Pfad, den der Auftrag nennt (Kopie, z. B. `_to_delete/helfer/entwurf_<thema>/`) –
 NIE in Projektdateien. Kein git, keine Shell, keine weiteren Agenten. Gib zurück: Pfad der Ergebnisse, was offen ist, höchstens 10 Zeilen.

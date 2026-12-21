@@ -16,8 +16,8 @@ ausgeliefert als `v2/` über Cloudflare; der Fragenpool liegt in `pool/`.
 3. Nur lesen, was der nächste Griff braucht: Werkzeug/Neubau → `EINSTIEG.md`; sonst `START_PROMPT.md` (Kern).
 
 ## Was wann gelesen wird
-Die Pflichttabelle steht in `START_PROMPT.md` Abschnitt 6. Die Themendateien `regeln/*.md` werden ganz gelesen. Ist eine davon schon in Regelkern + Belege geteilt (`git`, `messen`, `pool`, `bruecke`, A156),
-steht die Herleitung in `regeln/belege/<thema>.md` – nur lesen, wenn eine Regel geändert, angezweifelt oder im Einzelfall ausgelegt wird.
+Die Pflichttabelle steht in `START_PROMPT.md` Abschnitt 6. Die Themendateien `regeln/*.md` werden ganz gelesen. Die Herleitung zu `git`, `messen`, `pool`
+und `bruecke` steht in `regeln/belege/<thema>.md` – nur lesen, wenn eine Regel geändert, angezweifelt oder im Einzelfall ausgelegt wird.
 Beim Arbeiten an passenden Pfaden erinnern die pfadbezogenen Regeln in `.claude/rules/` daran.
 
 ## Riegel (deterministisch, nicht verhandelbar)
@@ -40,8 +40,8 @@ Feste Projekt-Agenten in `.claude/agents/` (Modell und Werkzeuge stehen dort): `
 - Lese-Schritte, die nicht voneinander abhängen (Read, Grep, `git log`, `wc`), in EINEM Schritt abschicken – jeder einzelne Schritt liest den ganzen Kontext neu.
 - Nach einer Änderung an der Live-Seite selbst im eingebauten Browser prüfen (`regeln/git.md`, 26.11.2026).
 - Am Ende einer Runde: `BUILD_LOG.md`-Eintrag mit Schlusszeile „Damit offen: …“.
-- Übergaben gehen IMMER (auch) ins Postfach `Fisi2026/ap1-postfach`, **Issue #3 „an nächste Leitung“ – egal, welches Konto weiterarbeitet**
-  (`gh issue comment 3 --repo Fisi2026/ap1-postfach --body-file <datei>`; Nutzer-Entscheid 21.12.2026, `regeln/git.md`). Der Start zeigt die letzte Übergabe
-  ganz oben. Es ist der einzige Kanal; PR 1/2 sind geschlossen (Nutzer-Entscheid 21.12.2026, BUILD_LOG 439).
-- Seit 07.12.2026 laufen Leit- und Unter-Sitzungen wieder auf dem Desktop (Nutzer: „arbeite auf dem desktop“, hebt „mache ab jetzt alles in der cloud“ vom
-  06.12. auf): `target: "local"`; Cloud-Sitzungen nur auf ausdrücklichen Zuruf. Eine Cloud-Sitzung kann sich nicht auf den PC umhängen – neu starten.
+- Jede Übergabe geht als Kommentar in **Issue #3 „an nächste Leitung“** von `Fisi2026/ap1-postfach`, egal welches Konto weiterarbeitet
+  (`gh issue comment 3 --repo Fisi2026/ap1-postfach --body-file <datei>`; Nutzer-Entscheid 21.12.2026, `regeln/git.md`). Das ist der einzige Kanal;
+  der Start zeigt die letzte Übergabe ganz oben.
+- Leit- und Unter-Sitzungen laufen auf dem Desktop (`target: "local"`), Cloud-Sitzungen nur auf ausdrücklichen Zuruf (Nutzer-Entscheid 07.12.2026,
+  `regeln/git.md`). Eine Cloud-Sitzung kann sich nicht auf den PC umhängen – neu starten.
