@@ -7,8 +7,8 @@ description: "Einstieg und Arbeitsablauf für die FISI-2026-Lern-App (AP1-Lernpr
 
 Quelle: `tools/plugin/fisi/skills/fisi-lernapp/` im Repo; ändern nur dort ([skill-aendern.md](skill-aendern.md)).
 Kein Projektstand, keine Projektregeln – die stehen im Repo (`START_PROMPT.md`, `TASKLIST.md`). Widerspricht der Skill dem
-Repo, gilt das Repo; Widerspruch dem Nutzer melden. Belege und Seltenes: `regeln/bruecke.md` (Blöcke „08.10.2026 – Belege aus
-den fisi-Skills“, „07.12.2026 – aus Skill fisi-lernapp ausgelagert“) und `regeln/git.md` (Block „07.12.2026 – aus Skill …“).
+Repo, gilt das Repo; Widerspruch dem Nutzer melden. Belege und Seltenes: `regeln/belege/bruecke.md`
+(B-bruecke-27, Block „08.10.2026 – Belege aus den fisi-Skills“) und `regeln/belege/git.md` (B-git-20).
 
 **Nachschlagedateien** (neben dieser Datei, Base directory des Skills) – lies die Datei, wenn der Fall eintritt:
 
@@ -28,7 +28,7 @@ lädt diesen Skill und `start.sh --neuer-chat` nicht; sie liest, was der Brief n
 
 ```
 - [ ] 0. Postfach: letzte Übergabe aus Issue #3 lesen – Befehl in der [postfach]-Zeile des ersten Prompts, VOR dem Nachziehen
-         (nie die postfach.sh eines alten Klons; PR #1/#2 sind nur Weckkanäle, keine Übergaben)
+         (nie die postfach.sh eines alten Klons; Issue #3 ist der einzige Kanal)
 - [ ] 1. Verbindung: im Code-Tab auf dem PC entfällt sie; sonst verbindung.md
 - [ ] 2. Konto vom Nutzer (gmail | web.de), falls nicht bekannt – beide arbeiten am selben Arbeitsbaum
 - [ ] 3. bash tools/start.sh --neuer-chat <konto>  (misst Umgebung, Baum, Log, Remote, Ungepushtes, CI, Plugin; nennt den nächsten Griff)
@@ -54,6 +54,7 @@ Keine `[limits]`-Zeile: Notfall `python3 tools/wache.py start --konto <k>` und `
 | Pool, Frage, Verweis, Lehrtext, Spickzettel | `START_PROMPT.md` (Kern), `regeln/pool.md`, `regeln/messen.md` – ganz |
 | Brücke, Rechnerwechsel, Skript schreibt Projektdateien | zusätzlich `regeln/bruecke.md` |
 | Commit, Push, Release, Stand beim Lerner | zusätzlich `regeln/git.md` |
+| Regel ändern, anzweifeln, im Einzelfall auslegen | `regeln/belege/<thema>.md` (git, messen, pool, bruecke) |
 | zusätzlich bei `neu/` | `SCHIENE_NEU.md`, `docs/plaene/PLAN_NEUBAU.md`, letzter `BUILD_LOG.md`-Eintrag |
 
 Einzelne Abschnitte: `python3 tools/abschnitt.py <datei> <marke>` (rc 2 = kein Treffer). `regeln/*.md` immer ganz;
@@ -125,7 +126,7 @@ MCP `claude-code-remote` `create_session` / `send_message` / `archive_session` �
    Änderung an `pool/`, `99_Spickzettel.md` oder den Kursdateien `0[1-8]_*.md` (E094 V7).
 8. **Leitung schlank:** zerlegen, übernehmen, gemeinsame Dateien, ein `check.sh`, Commit/Push. Messungen, Proben, Live-Prüfungen,
    Recherchen gehen an Unter-Sitzungen.
-9. Einrichtung einer Unter-Sitzung und Push-Fallback (`format-patch`): `regeln/git.md` Block „07.12.2026 – aus Skill fisi-lernapp ausgelagert“.
+9. Einrichtung einer Unter-Sitzung und Push-Fallback (`format-patch`): `regeln/git.md` Abschnitt 7.
 
 Sitzungen sind keine Subagenten: Subagenten regelt [agenten.md](agenten.md) (vorher lesen). Jeder Brief an eine Folgesitzung trägt
 „Parallel arbeiten = Standard“ und „Orchestrator“ mit.

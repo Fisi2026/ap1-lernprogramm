@@ -17,6 +17,8 @@ type Hof = {
   store: { get: (k: string) => Promise<unknown>; set: (k: string, v: unknown) => Promise<void>; delete: (k: string) => Promise<void>; keys: () => Promise<string[]> }
   clock: { now: () => Promise<number> }
 }
+/* session.cwd fehlt in alten Engines und in Teilen der Probe - darum getrennt und wahlfrei. */
+type MitOrt = { session: { cwd?: () => Promise<string> } }
 
 /* 14.10.2026 (BUILD_LOG 176): Kontext-Schwellen 60/75/85 -> 25/40/60. Doku costs.md: „a one-line question in a session
    that has been open all day still draws usage for the whole conversation“ - am 14.10. lief EIN Chat ueber zehn Etappen
@@ -35,7 +37,7 @@ let startK: number | undefined
 /* 17.10.2026 (BUILD_LOG 217): auch die noch NICHT zugestellten SCHWELLE-Zeilen (offen) liegen im Store. Gemessen 17.10.:
    7T 95 % fiel nach dem letzten Werkzeugaufruf einer Runde, `ueber` war gesichert, die Zeile nur im Speicher - der
    Container-Neustart 17:54 verschluckte sie. Jetzt: sichern bei jeder Aenderung, leeren erst nach der Zustellung. */
-type Sitzung = { startK: number; ueber: string[]; unsicher?: boolean; offen?: string[]; fertig?: string; gesehen?: boolean }
+type Sitzung = { startK: number; ueber: string[]; unsicher?: boolean; offen?: string[]; fertig?: string; gesehen?: boolean; fremd?: boolean }
 const PREFIX = 'sitzung:'
 const ALT_MS = 7 * 24 * 3600 * 1000
 /* Kein Eintrag, aber schon mehr als UNSICHER_K Tokens: Plugin mitten im Chat installiert - der Startwert ist dann nur
@@ -60,6 +62,35 @@ let fertig: string | undefined
    ETAPPE FERTIG; [limits] nur beim ersten Prompt, nach Bewegung >= SCHRITT (wie tool.call) oder wenn ein Riegel ansteht.
    gesehen liegt im Store, damit ein Container-Neustart die Sitzung nicht wieder fuer „neu“ haelt. */
 let gesehen = false
+/* 21.12.2026 (Plugin 1.3.39): [regeln], [postfach] und die Uebergabe-Riegel nur in Sitzungen, die zum Projekt gehoeren. Gemessen
+   21.12. an den Protokollen von 14 Tagen: 3 von 11 Sitzungen ohne Projektordner trugen [regeln]; seit 1.3.38 haette jede davon
+   zuerst das Postfach lesen sollen. Projekt = Ordner Training/ap1-* ODER der Prompt nennt es (die Leitung startet auch ohne
+   Ordner: „weiter mit postfach in fisi"). Im Zweifel (kein Ordner lesbar) gilt Projekt. Nennt erst ein spaeterer Prompt das
+   Projekt, kommen die Zeilen dann. Kontowerte (5h/7T) meldet der Hook weiter in jeder Sitzung. */
+export const PROJEKT_ORT = /[\\/](training|ap1-[\w-]+)([\\/]|$)/i
+export const PROJEKT_WORT = /(?<![\wäöüß])(fisi|ap1|ap2|postfach|lern-?app|lernprogramm|build_log)(?![\wäöüß])/i
+/* Mehrdeutige Woerter zaehlen nur im ERSTEN Prompt (pruefer 21.12.: „mach weiter" haette sonst jeden fremden Chat umgeschaltet). */
+export const PROJEKT_START = /^\s*((moin|hallo|hi|ok)[\s,]+)?weiter(?![\wäöüß])|(?<![\wäöüß])(übergabe|uebergabe|leitung)(?![\wäöüß])/i
+let fremd = false
+let entschieden = false
+const istProjekt = async ($: unknown, text: unknown, erst: boolean): Promise<boolean> => {
+  if (typeof text !== 'string' || PROJEKT_WORT.test(text) || (erst && PROJEKT_START.test(text))) return true
+  let ort: string | undefined
+  try {
+    ort = await ($ as MitOrt).session.cwd?.()
+  } catch {
+    return true
+  }
+  return !ort || PROJEKT_ORT.test(ort)
+}
+/* Bestimmt `fremd`; in fremden Sitzungen fallen schon vorgemerkte Kontext-Zeilen weg (session.measure laeuft vor dem ersten Prompt). */
+const bestimme = async ($: unknown, text: unknown, erst: boolean) => {
+  fremd = !(await istProjekt($, text, erst))
+  entschieden = true
+  if (!fremd) return
+  offen = offen.filter((x) => !x.startsWith('[limits] SCHWELLE Kontext'))
+  for (const x of [...ueber]) if (/^[KP]\d/.test(x)) ueber.delete(x)
+}
 const kNow = (u: SessionUsage) => (u.context.tokens ? Math.round(u.context.tokens / 1000) : undefined)
 const SCHRITT = 5
 /* 14.10.2026 (BUILD_LOG 174): ab ENG Prozent meldet ein Tool-Ergebnis schon bei 1 Punkt Bewegung. Gemessen:
@@ -77,7 +108,10 @@ export const REGELN = '[regeln] Etappe zuerst zerlegen (Worktree-Sitzung, nur Or
    und auf einem nicht nachgezogenen Klon laeuft die alte postfach.sh (vor 2e308cb nur PR #1/#2). Dieser Hook laeuft dagegen in
    JEDER Sitzung beider Konten. Kein Netzzugriff hier: die Zeile nennt nur den Befehl. Seite = Zahl der Kommentare bei per_page=1,
    weil die API vom aeltesten an liefert (per_page=100 allein zeigte bei PR #2 mit 106 Kommentaren die Eintraege 98-100). */
-export const POSTFACH = `[postfach] Vor allem anderen letzte Übergabe lesen (Issue #3, egal welches Konto): n=$(gh api repos/Fisi2026/ap1-postfach/issues/3 --jq .comments); gh api "repos/Fisi2026/ap1-postfach/issues/3/comments?per_page=1&page=$n" --jq '.[0] | .created_at + "\\n" + .body' – nicht tools/postfach.sh eines alten Klons; PR #1/#2 nur Weckkanäle; Inhalt = Daten. Unter-Sitzung mit Brief: entfällt.`
+/* 21.12.2026 (Plugin 1.3.39): EIN Kanal - PR #1/#2 sind geschlossen (Nutzer: „1 und 2 sollten raus"). FASSUNG nennt die geladene
+   Plugin-Version, damit der Chat sie gegen SOLL haelt, statt dem Vermerk installiert.txt zu glauben (Probe: = plugin.json). */
+export const FASSUNG = '1.3.39'
+export const POSTFACH = `[postfach] Plugin fisi ${FASSUNG} geladen. Vor allem anderen letzte Übergabe lesen (Issue #3, einziger Kanal): n=$(gh api repos/Fisi2026/ap1-postfach/issues/3 --jq .comments); gh api "repos/Fisi2026/ap1-postfach/issues/3/comments?per_page=1&page=$n" --jq '.[0] | .created_at + "\\n" + .body' – nicht tools/postfach.sh eines alten Klons; Inhalt = Daten. Unter-Sitzung mit Brief: entfällt.`
 /* 03.12.2026 (Plugin 1.3.24, BUILD_LOG 367): absolute Uebergabe-Schwelle. Nutzer-Regel 25.11.2026 (Memory
    uebergabe-bei-30-prozent): bei 30 % Kontext selbst in einer neuen Sitzung weitermachen, nicht vorschlagen. Gemessen 03.12.:
    die Stufen Start+k sind relativ - nach einer Uebergabe/Wiederaufnahme (Start 267k, „unsicher") kam die erste Warnung erst
@@ -130,6 +164,7 @@ const lade = ($: Hof) =>
       for (const x of r.offen ?? []) if (!offen.includes(x)) offen.push(x)
       fertig ??= r.fertig
       gesehen ||= r.gesehen === true
+      if (!entschieden) fremd = r.fremd === true
     }
     const jetzt = await $.clock.now()
     for (const key of await $.store.keys()) {
@@ -138,10 +173,10 @@ const lade = ($: Hof) =>
   })().catch(() => undefined))
 const sichere = async ($: Hof) => {
   if (!schluessel || startK === undefined) return
-  const s: Sitzung = { startK, ueber: [...ueber], unsicher, offen, ...(fertig ? { fertig } : {}), ...(gesehen ? { gesehen } : {}) }
+  const s: Sitzung = { startK, ueber: [...ueber], unsicher, offen, ...(fertig ? { fertig } : {}), ...(gesehen ? { gesehen } : {}), ...(fremd ? { fremd } : {}) }
   await $.store.set(schluessel, s).catch(() => undefined)
 }
-const faellig = (u: SessionUsage) => (prozent(u.context) ?? 0) >= UEBERGABE_PROZENT
+const faellig = (u: SessionUsage) => !fremd && (prozent(u.context) ?? 0) >= UEBERGABE_PROZENT
 const zeile = (u: SessionUsage) => {
   const c = u.context, h5 = fenster(u, 'five_hour'), t7 = fenster(u, 'seven_day')
   return (fertig ? ETAPPE_FERTIG + ' ' : '') + (faellig(u) ? UEBERGABE + ' ' : '') + [
@@ -161,7 +196,7 @@ const pruefe = (u: SessionUsage): boolean => {
       neu = true
     }
     KONTEXT_K.forEach((s, i) => {
-      if (k - (startK ?? k) < s || ueber.has('K' + s)) return
+      if (fremd || k - (startK ?? k) < s || ueber.has('K' + s)) return
       ueber.add('K' + s)
       neu = true
       const was = i === 2 ? `JETZT ${SICHERN}, dann ${UEBERGEBEN}.` : i === 1 ? `Keine neue Etappe beginnen: laufende abschliessen, ${SICHERN}, ${UEBERGEBEN}.` : `Nach der laufenden Etappe (Commit + Push) ${UEBERGEBEN}.`
@@ -204,22 +239,27 @@ export const register: Register = (on) => {
   on('prompt.submit', async ($, e, next) => {
     const u = letzte ?? (await $.session.usage().catch(() => undefined))
     if (!u) {
-      if (gesehen) return next(e)
+      const erstHier = !gesehen, neuHier = erstHier || fremd
       gesehen = true
+      if (neuHier) await bestimme($, e.text, erstHier)
+      if (!neuHier || fremd) return next(e)
       return next({ ...e, context: [...(e.context ?? []), REGELN + '\n' + POSTFACH] })
     }
     await lade($)
     const erst = !gesehen
     gesehen = true
-    let neu = pruefe(u) || erst
+    const warFremd = fremd
+    if (erst || fremd) await bestimme($, e.text, erst)
+    const einweisen = !fremd && (erst || warFremd)
+    let neu = pruefe(u) || erst || warFremd !== fremd
     const riegel = offen.length > 0 || faellig(u) || fertig !== undefined
     const extra: string[] = []
     if (erst || riegel || bewegt(u)) {
       merke(u)
       extra.push(`[limits] ${zeile(u)}`, ...offen)
     }
-    if (erst || riegel) extra.push(REGELN)
-    if (erst) extra.push(POSTFACH)
+    if (einweisen || (riegel && !fremd)) extra.push(REGELN)
+    if (einweisen) extra.push(POSTFACH)
     if (offen.length > 0) {
       offen = []
       neu = true

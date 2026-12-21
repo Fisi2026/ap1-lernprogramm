@@ -359,7 +359,7 @@ gemeinsamen Notizordner oder unter `_to_delete/helfer/<auftrag>/`. Das gilt für
 nächsten Nachtlauf nach dem Merge; überlebende Mutanten in neuen Dateien gehen als Auftrag in die nächste Runde. Ausnahme nur auf Zuruf des Nutzers.
 
 ### 21.12.2026 – Übergabe in EINEN Kanal, egal welches Konto weiterarbeitet (BUILD_LOG 432)
-**Anker:** B-git-27
+**Anker:** B-git-27 · Satz „PR #1/#2 bleiben Weckkanäle“ ersetzt durch B-git-28
 ⛔ **Beleg (Nutzer, 21.12.2026):** „können wir Postfach nicht so machen das die Übergabe so geht das es egal ist wer weiterarbeitet“. Bis dahin hieß die
 Regel (06.12.) „an gmail = PR 1, an web.de = PR 2“ – der Absender musste den Nachfolger kennen. Gemessen dabei: `tools/postfach.sh start` las mit
 `per_page=100` nur die ERSTE Seite; PR #2 hatte 106 Kommentare, der Start zeigte die Einträge 98–100 statt der neuesten (die Übergaben L82–L85 vom 17.12. fehlten).
@@ -367,3 +367,10 @@ Regel (06.12.) „an gmail = PR 1, an web.de = PR 2“ – der Absender musste d
 (`gh issue comment 3 --repo Fisi2026/ap1-postfach --body-file <datei>`, Cloud: REST `issues/3/comments`). `tools/postfach.sh start` (Start-Hook) zeigt den
 neuesten Kommentar dort ganz oben und liest alle Kanäle von der letzten Seite. PR #1/#2 bleiben Weckkanäle für Nachrichten an eine bestimmte laufende
 Leitung. Hebt den Übergabe-Teil des Blocks 06.12. („an gmail = PR 1, an web.de = PR 2“) auf; der Skill `fisi-lernapp` (`uebergabe.md` Schritt 6) folgt mit der nächsten Plugin-Version – bis dahin gilt das Repo.
+
+### 21.12.2026 – Weckkanäle PR #1/#2 geschlossen, Issue #3 ist der einzige Kanal (BUILD_LOG 439)
+**Anker:** B-git-28
+⛔ **Beleg (Nutzer, 21.12.2026):** „wir hatten eigl kanal 3 gemacht um eine übergabe von allen für alle zu haben und 1 und 2 sollten raus“; auf den Vorschlag
+„schließen, Verweise streichen, Plugin 1.3.39“: „ja so umsetzten“. Gemessen: seit der ersten Übergabe in Issue #3 kein Kommentar mehr in PR #1/#2; PR #2 war
+für web.de nie abonnierbar (B-bruecke-26). Zwei Nutzer-Entscheide zu G3b vom 17.12. standen nur in PR #2 (jetzt in A148) – der Grund für EINEN Kanal.
+►► **Regel:** Übergaben und Nachrichten über Konten nur in Issue #3. Ersetzt den Satz „PR #1/#2 bleiben Weckkanäle“ aus B-git-27.
