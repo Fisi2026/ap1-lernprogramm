@@ -4,6 +4,14 @@ import {
   netzplanTexte, soll, vorgaenge,
 } from "./netzplan_rechnen.ts";
 
+/* A166: `netzplan_rechnen.ts` mit werfender Rechnung. ⛔ HIER laden, nicht im Test: sonst laufen alle nachgeladenen Module IN einem
+   Test, und Stryker zaehlt ihre statischen Mutanten als „ueberlebt“ statt „ignoriert“ (`vitest.stryker.config.ts`). */
+vi.resetModules();
+vi.doMock("../generatoren.ts", () => ({ netzplanBerechne: () => { throw new Error("kaputt"); } }));
+const kaputt = await import("./netzplan_rechnen.ts");
+vi.doUnmock("../generatoren.ts");
+vi.resetModules();
+
 const v = (id: string, dauer: number, ...vorgaenger: string[]) => ({ id, dauer, vorgaenger });
 /* A(3) → B(2), C(4) → D(1). A 0/3/0/3, B 3/5/5/7 GP2, C 3/7/3/7, D 7/8/7/8. */
 const VORGAENGE = [{ ...v("A", 3), name: "Analyse" }, v("B", 2, "A"), v("C", 4, "A"), v("D", 1, "B", "C")];
@@ -68,16 +76,8 @@ describe("soll", () => {
   it("Ueberlauf der Dauer: kein Soll", () => {
     expect(soll({ vorgaenge: [v("A", 1e308), v("B", 1e308, "A")] })).toBeNull();
   });
-  it("wirft nie: scheitert die Rechnung, gibt es kein Soll", async () => {
-    vi.resetModules();
-    vi.doMock("../generatoren.ts", () => ({ netzplanBerechne: () => { throw new Error("kaputt"); } }));
-    try {
-      const frisch = await import("./netzplan_rechnen.ts");
-      expect(frisch.soll(FRAGE)).toBeNull();
-    } finally {
-      vi.doUnmock("../generatoren.ts");
-      vi.resetModules();
-    }
+  it("wirft nie: scheitert die Rechnung, gibt es kein Soll", () => {
+    expect(kaputt.soll(FRAGE)).toBeNull();
   });
 });
 

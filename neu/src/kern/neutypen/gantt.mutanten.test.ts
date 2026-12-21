@@ -1,6 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
 import { achse, GANTT, gegebene, lerner, soll } from "./gantt.ts";
 
+/* A166: `gantt.ts` mit werfender Rechnung. ⛔ HIER laden, nicht im Test: sonst laufen alle nachgeladenen Module IN einem
+   Test, und Stryker zaehlt ihre statischen Mutanten als „ueberlebt“ statt „ignoriert“ (`vitest.stryker.config.ts`). */
+vi.resetModules();
+vi.doMock("../generatoren.ts", () => ({ ganttBerechne: () => { throw new Error("kaputt"); } }));
+const kaputt = await import("./gantt.ts");
+vi.doUnmock("../generatoren.ts");
+vi.resetModules();
+
 type F = Record<string, unknown>;
 const v = (id: string, dauer: number, ...vorgaenger: string[]) => ({ id, name: id, dauer, vorgaenger });
 /* A 1–3, B 4–5, C 4–7, D 8–8. */
@@ -44,16 +52,8 @@ describe("gantt – soll und Punkte", () => {
     expect(soll({ vorgaenge: [v("A", 366)] })?.get("A")).toEqual({ start: 1, ende: 366 });
     expect(soll({ vorgaenge: [v("A", 1), v("B", 0)] })).toBeNull();
   });
-  it("wirft nie: scheitert die Rechnung, gibt es kein Soll", async () => {
-    vi.resetModules();
-    vi.doMock("../generatoren.ts", () => ({ ganttBerechne: () => { throw new Error("kaputt"); } }));
-    try {
-      const frisch = await import("./gantt.ts");
-      expect(frisch.soll(FRAGE)).toBeNull();
-    } finally {
-      vi.doUnmock("../generatoren.ts");
-      vi.resetModules();
-    }
+  it("wirft nie: scheitert die Rechnung, gibt es kein Soll", () => {
+    expect(kaputt.soll(FRAGE)).toBeNull();
   });
   it.each<[unknown]>([[0.3], ["1"]])("Gewicht %s zaehlt 0", (g) => {
     expect(urteil({}, "B.balken", { ...FRAGE, gewichte: { balken: g } })?.punkte).toBe(0);
