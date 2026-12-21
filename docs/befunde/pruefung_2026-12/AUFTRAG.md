@@ -1,0 +1,83 @@
+# Große Prüfung Dezember 2026 – Auftrag für jeden Cloud-Lauf
+
+Nutzer-Auftrag vom 21.12.2026 (drei Fragerunden in der Leit-Sitzung, Konto web.de). Jeder Lauf ist eine frische Cloud-Sitzung ohne
+Vorwissen; der Stand steht nur auf dem Zweig `pruefung/2026-12`. Niemand sitzt am Rechner: nie eine Frage stellen, nie auf Antwort warten.
+Unklares kommt nach `offen.md`, dann weiter.
+
+## 1. Entscheide des Nutzers
+- Umfang in der Reihenfolge von `stand.txt`: alle Fragen und Fälle, Lehrtext und Katalog, App, Regeln und Werkzeuge.
+- Selbst ändern erlaubt: Fragen neu fassen, Fragetyp wechseln, neue Fragen schreiben, doppelte entfernen, Lehrtext berichtigen,
+  App-Fehler beheben, Aussehen und Bedienung verbessern.
+- Alles nur auf dem Sammelzweig. Kein PR, kein Merge, kein Push auf main, kein Release, kein Version-Bump: live entscheidet der Nutzer am Ende.
+- Opus prüft und schreibt, Sonnet prüft jeden Fund und jede Änderung gegen.
+- Das Wochenlimit darf ganz verbraucht werden: erst web.de, danach übernimmt gmail (regelt `lauf.py`).
+- Eine Handy-Nachricht am Tag. Sind alle Pakete fertig: zweiter Durchgang (Abschnitt 6).
+
+## 2. Ablauf eines Laufs
+`D=docs/befunde/pruefung_2026-12`, `<konto>` steht im Startauftrag.
+1. `git fetch origin && git switch pruefung/2026-12 && git pull --ff-only`. Dann `python3 $D/lauf.py start <konto>`.
+   Rückgabewert 3 = Sitzung sofort beenden, ein Satz genügt, nichts lesen, nichts einrichten.
+2. `git config user.name Fisi2026`, `git config user.email 304312238+Fisi2026@users.noreply.github.com`. Dann `python3 $D/lauf.py naechstes`,
+   committen, pushen. Wird der Push abgelehnt, war ein anderer Lauf schneller: beenden.
+3. Nur lesen, was das Paket braucht: Fragen/Lehrtext → `regeln/pool.md` und `regeln/messen.md` ganz; App → `EINSTIEG.md`, `SCHIENE_NEU.md`,
+   passende `.claude/rules/`; dazu `lehren.md` hier. Der Skill `fisi:fisi-lernapp` und `tools/start.sh` gelten für diese Läufe nicht.
+4. Paket bearbeiten (Abschnitt 3–5), Funde nach `$D/funde/<paket>.md`, jede Änderung als Zeile in `aenderungen.txt`,
+   `python3 $D/lauf.py fertig <paket> "<Ergebnis mit Zahlen>"`, `python3 $D/lauf.py puls`, committen, pushen.
+5. Nächstes Paket, solange der Kontext unter etwa der Hälfte liegt. Danach `python3 $D/lauf.py frei`, committen, pushen, Sitzung beenden;
+   der nächste stündliche Lauf macht weiter. Keine Wartezeiten, keine eigenen Zeitpläne, keine weiteren Sitzungen.
+
+**Commit und Push:** `bash $D/pruef_push.sh` muss rc 0 liefern (Rot erst beheben). Nur eigene Pfade adden,
+`bash tools/gitc.sh commit -F <datei>` (Nachricht endet mit `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`), dann
+`git push origin pruefung/2026-12`. `gitc.sh push` gilt hier nicht: Es verlangt den vollen Prüflauf und legt einen PR auf main an.
+Nie `--force`. Vor jedem Push `git fetch`: Steht auf dem Zweig in `sperre.json` eine andere Zahl bei `laeufe` als in deinem Lauf,
+arbeitet inzwischen ein anderer Lauf – eigene Arbeit verwerfen und beenden. Bricht ein Lauf am Limit ab, ist nur das laufende Paket verloren.
+
+**Meldung:** am Ende eines Laufs `python3 $D/lauf.py meldung`; bei JA `PushNotification` mit höchstens drei kurzen Sätzen: Pakete fertig von
+gesamt, Funde und Änderungen, was klemmt. Ausnahme sofort: ein Paket steht neu auf `klemmt` oder Push/Einrichtung scheitert.
+
+**Öffentlich:** Das Repo ist öffentlich. Keine Namen, Adressen, Rechnerpfade, keine wörtlichen Prüfungs- oder Buchtexte. Eine ausnutzbare Lücke
+(Paket A6) wird behoben oder nur als „1 Fund, Einzelheiten in der Sitzung“ vermerkt; die Einzelheiten stehen in der letzten Nachricht des Laufs.
+
+## 3. Fragen prüfen (F, C, D, N)
+Jede Frage vollständig lesen: `node tools/pool_query.js` bzw. den Block aus der Pool-Datei. Zuerst selbst lösen, dann mit der Lösung vergleichen.
+| Punkt | Frage |
+|---|---|
+| Richtigkeit | Stimmt die Lösung? Ist sie die einzig richtige? Rechnung mit Skript nachgerechnet, Einheiten und Rundung klar? |
+| Sinn | Prüft sie etwas, das in der AP1 zählt, ist die Situation glaubwürdig und ohne Rätselraten lösbar? |
+| Fragetyp | Passt der Typ zum Lernziel und zur Prüfung, oder prüft ein anderer besser? |
+| Falsche Antworten | Plausibel, eindeutig falsch, ähnlich lang, ohne Hinweis auf die Lösung? |
+| Erklärung | Sagt sie, warum richtig und warum die anderen falsch? Stimmt sie selbst? |
+| Bewertung | Erfassen Punkteliste, Schreibweisen und Zahlenformate normale richtige Antworten? |
+| Verweis | Zeigt er auf eine Stelle, die den Begriff wirklich behandelt? |
+| Aktualität | Gesetz, Norm, Preis, Version: per Websuche mit Quelle prüfen |
+| Sprache, Stufe | Rechtschreibung, Verständlichkeit, Schwierigkeit und AP1/AP2 richtig eingeordnet |
+
+- Nur ändern, was messbar besser wird: Der Fund nennt den Mangel, der Beleg Kursstelle, Rechnung oder Quelle. Eine gute Frage bleibt, wie sie ist;
+  „geprüft, ohne Fund“ ist ein volles Ergebnis. Entscheide in `regeln/pool.md` Abschnitt 7 und 8 gelten weiter.
+- **Gegenprüfung vor dem Eintragen:** ein Subagent (`general-purpose`, `model: "sonnet"`) je Paket bekommt Fragen, Funde und neue Fassungen,
+  löst jede geänderte Frage selbst und antwortet je Fund mit bestätigt/widerlegt samt Grund. Widerlegtes wird nicht umgesetzt. Bleiben beide
+  uneins, kommt es mit beiden Gründen nach `offen.md`.
+- Gleiche ID behalten, auch beim Typwechsel. Löschen nur mit `tools/frage_loeschen.py` und nur, wenn eine bessere Frage dasselbe Lernziel deckt;
+  im Zweifel stehen lassen und nach `offen.md`.
+- Neue Fragen: nur für Lücken aus L-KAT, höchstens 10 je Paket, Zahlen und Firma eigen, nach den Pool-Regeln.
+- Nach Pool-Änderungen `node tools/validate_pool.js` und die betroffene Suite (`bash tools/suite.sh <name>`).
+- Eine Fehlerart, die mehr als einmal vorkommt, als Zeile in `lehren.md` und poolweit nachsuchen.
+
+`aenderungen.txt` (Tabulator-getrennt): Zeit, Paket, ID, Art (`loesung` `text` `typ` `neu` `geloescht` `verweis` `tippfehler` `kurs` `app` `aussehen`), Feld,
+vorher und nachher (je höchstens 200 Zeichen), Grund, Beleg. Danach sieht der Nutzer durch – ohne Zeile keine Änderung.
+
+## 4. Lehrtext und App
+- Lehrtext: abschnittsweise lesen; Fachfehler, Veraltetes und Widersprüche zu den Fragen mit Beleg berichtigen, sonst nichts umschreiben.
+- App-Fehler: erst nachstellen, dann ein Test, der rot ist, dann beheben. Aussehen: Bild vorher und nachher im Browser ansehen
+  (hell, dunkel, 390 und 1280 px), nur im bestehenden Stil verbessern, keine neuen Farben, Schriften oder Abhängigkeiten.
+- Mutationstest nie starten, Workflows nicht von Hand auslösen, GitHub-Issues und PRs nicht anlegen, ändern oder schließen.
+
+## 5. Kontrolle (K)
+Einrichten: `npm ci` in Wurzel, `neu/` und `.tooling/`; `pip install -r tools/requirements-werkzeuge.txt`; bei neu/ `cd neu && npx vite build`. Dann
+`env -u CLAUDECODE -u AI_AGENT bash check.sh` im Hintergrund. Sollwerte (Zahl der Fragen je Typ usw.) nachziehen, wenn die Änderung gewollt ist;
+eine Prüfregel nie abschwächen, damit sie grün wird. Ergebnis und Commit in `funde/K<n>.md`. Bleibt Rot übrig, die Ursache nach `offen.md`.
+
+## 6. Wenn kein Paket offen ist
+Zuerst `BERICHT.md` schreiben (auch jedes Mal, wenn ein Kontroll-Paket fertig wird, damit nie ein Bericht fehlt): Zahlen je Thema, die wichtigsten Funde,
+was der Nutzer entscheiden muss, was ungeprüft blieb. Danach neue Zeilen an `stand.txt` hängen, je 15 IDs, Kennung `Z001` …: zuerst alle geänderten und neuen
+Fragen aus `aenderungen.txt`, dann Stufe 4 und 3, Rechenfragen und Freitext. Alle 20 Pakete ein `K`-Paket. Prüfer in Z sieht nur die Frage, nicht den alten Grund.
