@@ -2,15 +2,36 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
+   "id": "A172",
+   "titel": "Repo `ap1-postfach`: `README.md` und `EINRICHTUNG.md` nennen noch PR #1/#2 – auf Issue #3 umstellen (Nutzer-Entscheid 21.12.; Commit mit `git -C <…/ap1-postfach> commit`, der Riegel lässt es seit BUILD_LOG 440 durch)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 440"
+  },
+  {
+   "id": "A171",
+   "titel": "Probe-Sammlung für Regeländerungen (Nutzer-Entscheid 21.12.): 20–50 echte Fehlerfälle aus BUILD_LOG/Belegen, gegen die Änderungen an Regeln und Skill geprüft werden – eigene Etappe, Plan zuerst (Opus)",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 440"
+  },
+  {
+   "id": "A170",
+   "titel": "Nachtlauf Mutation nach BUILD_LOG 440 lesen (erster Lauf kalt, Cache stryker-inc3-, je Teil ~119 Min. geplant): Gesamtwert ≥ 91 (rechnerisch 92,47 %), `freitext-synonyme.ts` 602 ignoriert; dann Issue „Mutationstest unter Schwelle“ nur mit Nutzer-OK schließen",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 440"
+  },
+  {
    "id": "A169",
-   "titel": "Hooks (Messung BUILD_LOG 439): (1) sobald fisi 1.3.39 in beiden Konten ist, SessionStart-Haken `postfach.sh start` durch `alt_klon_weiche.sh` ersetzen (doppelt zur Zeile `[postfach]`); (2) `git_riegel.js` um V7 „Training Shell in einer Worktree-Sitzung“ und „voller check.sh im Worktree“ erweitern, erst Fehlalarme an den Protokollen prüfen",
+   "titel": "SessionStart-Haken (Nutzer-Entscheid 21.12.: umsetzen): sobald gmail fisi 1.3.39 hat (A168), `postfach.sh start` durch `alt_klon_weiche.sh` ersetzen bzw. nur mit matcher `compact` behalten (doppelt zur Zeile `[postfach]`)",
    "status": "offen",
    "wer": "chat",
    "beleg": "BUILD_LOG 439"
   },
   {
    "id": "A168",
-   "titel": "fisi 1.3.39 in gmail und web.de installieren (web.de hat 1.3.37), danach `installiert.txt` nachziehen",
+   "titel": "fisi 1.3.39 in gmail installieren (hat 1.3.38; web.de erledigt 21.12.), danach `installiert.txt` nachziehen",
    "status": "offen",
    "wer": "nutzer",
    "beleg": "BUILD_LOG 439"
@@ -25,9 +46,10 @@
   {
    "id": "A166",
    "titel": "Mutationswert gesamt 88,64 % < 91: 602 statische Mutanten in `freitext-synonyme.ts` zählen als überlebt statt ignoriert (einziger Test in `coveredBy`: `schirme/datenschutz.jsdom.test.tsx`, erster Test; Muster wie `vitest.stryker.config.ts`, BUILD_LOG 220) – Ursache messen (`src/pruefstand.ts`, `ladeFauleSchirme`), beheben, Schwelle nicht senken; ohne die 602 rechnerisch 91,6 %",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 439"
+   "beleg": "BUILD_LOG 439",
+   "erledigt": "BUILD_LOG 440 (Ursache: `vi.resetModules` + `import()` IM Test in gantt.mutanten/netzplan_rechnen.mutanten, nicht der Datenschutz-Test; Testnummern beim Zusammenführen vertauscht; rechnerisch 92,47 %)"
   },
   {
    "id": "A165",
@@ -94,7 +116,7 @@
   },
   {
    "id": "A157",
-   "titel": "Am PC `/doctor prompt-audit` im Training-Repo (Plan `docs/plaene/PLAN_REGELN_KERN.md` Schritt 7; Ergebnis nach `docs/befunde/`, Funde je Nutzer-Entscheid)",
+   "titel": "Am PC `/doctor prompt-audit` im Training-Repo – der Nutzer tippt den Befehl, Nutzer-Entscheid 21.12.: ja (Plan `docs/plaene/PLAN_REGELN_KERN.md` Schritt 7; Ergebnis nach `docs/befunde/`, Funde je Nutzer-Entscheid)",
    "status": "offen",
    "wer": "chat",
    "beleg": "BUILD_LOG 434"
@@ -132,7 +154,7 @@
   },
   {
    "id": "A152",
-   "titel": "Plan referenz M4: `gh run download 50872619112 -n mutation-json` (Lauf vom 21.12., Artefakt 14 Tage), je Mutant `killedBy` auswerten (Mutanten, die nur ein Gleichheitstest tötet), Ergebnis in `docs/plaene/PLAN_REFERENZ_ABLOESEN.md`; dann Stufe 2 (W/G/B, AskUserQuestion mit gemessener Empfehlung)",
+   "titel": "Plan referenz M4: Bericht `_to_delete/helfer/a152/mutation_50872619112_richtig.json` (nur Hauptordner dieses PCs) oder `mutation-json` eines Laufs NACH BUILD_LOG 440 – im Artefakt von 50872619112 sind die Testnummern vertauscht, je Mutant `killedBy` auswerten (Mutanten, die nur ein Gleichheitstest tötet), Ergebnis in `docs/plaene/PLAN_REFERENZ_ABLOESEN.md`; dann Stufe 2 (W/G/B, AskUserQuestion mit gemessener Empfehlung)",
    "status": "offen",
    "wer": "chat",
    "beleg": "BUILD_LOG 428"

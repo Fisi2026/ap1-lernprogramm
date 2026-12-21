@@ -124,6 +124,32 @@ function rateAus(meta) {
   return Number.isFinite(r) && r >= RATE_GRENZEN[0] && r <= RATE_GRENZEN[1] ? r : RATE_STANDARD;
 }
 
+/** Testnummern vereinheitlichen: Stryker zaehlt die Tests je Lauf neu durch - dieselbe Nummer meint in zwei Teilen
+ * verschiedene Tests (A166, Lauf 50872619112: 3421 von 3639). Ein Test ist Datei + Name + Stelle (+ wievielter gleicher).
+ * @param {Bericht} b @param {Record<string, unknown>} tests  Ziel (waechst) @param {Map<string, string>} nummern  Schluessel -> neue Nummer
+ * @returns {Map<string, string>} alte -> neue Nummer */
+function vereineTests(b, tests, nummern) {
+  /** @type {Map<string, string>} */
+  const neu = new Map();
+  for (const [datei, roh] of Object.entries(b.testFiles || {})) {
+    const t = /** @type {{ tests?: Array<{ id: string, name: string, location?: { start?: unknown } }> }} */ (roh);
+    if (!Array.isArray(t?.tests)) { if (!(datei in tests)) tests[datei] = roh; continue; }
+    if (!(datei in tests)) tests[datei] = { ...t, tests: [] };
+    const ziel = /** @type {{ tests: unknown[] }} */ (tests[datei]).tests;
+    /** @type {Map<string, number>} */
+    const wievielter = new Map();
+    for (const x of t.tests) {
+      const k = JSON.stringify([datei, x.name, x.location?.start ?? null]);
+      const n = wievielter.get(k) || 0;
+      wievielter.set(k, n + 1);
+      let id = nummern.get(`${k}#${n}`);
+      if (id === undefined) { id = String(nummern.size); nummern.set(`${k}#${n}`, id); ziel.push({ ...x, id }); }
+      neu.set(x.id, id);
+    }
+  }
+  return neu;
+}
+
 /** Berichte vereinen; eine Datei in zwei Berichten ist ein Fehler (Teile sind disjunkt).
  * @param {Bericht[]} berichte @returns {{ bericht: Bericht | null, fehler: string | null }} */
 function zusammen(berichte) {
@@ -132,13 +158,17 @@ function zusammen(berichte) {
   const aus = { ...berichte[0], files: {}, testFiles: {} };
   const files = /** @type {Record<string, BerichtDatei>} */ (aus.files);
   const tests = /** @type {Record<string, unknown>} */ (aus.testFiles);
+  /** @type {Map<string, string>} */
+  const nummern = new Map();
   for (const b of berichte) {
     if (!b || typeof b.files !== "object" || b.files === null) return { bericht: null, fehler: "Bericht ohne files" };
+    const neu = vereineTests(b, tests, nummern);
+    const um = (/** @type {unknown} */ ids) => /** @type {string[]} */ (ids).map((i) => neu.get(i) ?? i);
     for (const [k, d] of Object.entries(b.files)) {
       if (k in files) return { bericht: null, fehler: `Datei doppelt: ${k}` };
-      files[k] = d;
+      files[k] = !d.mutants ? d : { ...d, mutants: d.mutants.map((m) => ({
+        ...m, ...(m.coveredBy ? { coveredBy: um(m.coveredBy) } : {}), ...(m.killedBy ? { killedBy: um(m.killedBy) } : {}) })) };
     }
-    for (const [k, t] of Object.entries(b.testFiles || {})) if (!(k in tests)) tests[k] = t;
   }
   return { bericht: aus, fehler: null };
 }
@@ -205,6 +235,14 @@ function probe() {
   const z = zusammen([{ files: { a: { mutants: [] } }, testFiles: { t: 1 }, schemaVersion: "2" }, { files: { b: { mutants: [] } }, testFiles: { t: 2, u: 3 } }]);
   fall("Zusammen: Dateien vereint, testFiles ohne Doppel, Kopf vom ersten",
     () => !z.fehler && Object.keys(z.bericht?.files || {}).join() === "a,b" && Object.keys(z.bericht?.testFiles || {}).join() === "t,u" && z.bericht?.schemaVersion === "2");
+  const ta = { id: "0", name: "A" }, tb = { id: "1", name: "B" };
+  const zn = zusammen([
+    { files: { a: { mutants: [{ coveredBy: ["1"] }] } }, testFiles: { t: { tests: [ta, tb] } } },
+    { files: { b: { mutants: [{ coveredBy: ["0", "2"], killedBy: ["0"] }] } }, testFiles: { t: { tests: [{ id: "0", name: "B" }, { id: "1", name: "A" }, { id: "2", name: "C" }] } } },
+  ]).bericht;
+  fall("Zusammen: gleiche Nummer, anderer Test -> coveredBy/killedBy zeigen weiter auf den eigenen Test (A166)",
+    () => JSON.stringify(zn?.testFiles?.t) === JSON.stringify({ tests: [ta, tb, { id: "2", name: "C" }] })
+      && JSON.stringify([zn?.files?.a.mutants, zn?.files?.b.mutants]) === JSON.stringify([[{ coveredBy: ["1"] }], [{ coveredBy: ["1", "2"], killedBy: ["1"] }]]));
   const voll = { files: { "/r/neu/src/kern/a.ts": { mutants: [{}] }, "src/kern/b.ts": {}, "src/server/c.ts": {} }, testFiles: { t: 1 } };
   const f1 = filtern(voll, ["src/kern/a.ts", "src/server/c.ts"]);
   fall("Filtern: nur Dateien des Teils (absolut wie relativ), testFiles bleiben",

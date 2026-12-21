@@ -45,15 +45,14 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
-      # Gemeinsamer Zwischenstand; `stryker-inc-` ist der Schluessel vor BUILD_LOG 430 (gleicher Pfad, gleiches Format).
+      # Gemeinsamer Zwischenstand. inc3 (A166): aeltere Staende nicht mehr lesen - ihre Testnummern waren beim Zusammenfuehren
+      # vertauscht, und 602 falsche „ueberlebt“ blieben sonst stehen (neu/vitest.stryker.config.ts). Der erste Lauf ist kalt.
       - name: Zwischenstand aus dem Cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: _to_delete/helfer/stryker/incremental.json
-          key: stryker-inc2-${{ github.run_id }}
-          restore-keys: |
-            stryker-inc2-
-            stryker-inc-
+          key: stryker-inc3-${{ github.run_id }}
+          restore-keys: stryker-inc3-
       - name: Gemessene Rate aus dem Cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -188,7 +187,7 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: _to_delete/helfer/stryker/incremental.json
-          key: stryker-inc2-${{ github.run_id }}
+          key: stryker-inc3-${{ github.run_id }}
       - name: Rate sichern
         if: always() && hashFiles('_to_delete/helfer/stryker/meta.json') != ''
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

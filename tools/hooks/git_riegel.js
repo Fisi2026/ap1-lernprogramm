@@ -7,12 +7,19 @@
 // Force-Push auf main sperrt zusaetzlich der Ruleset „main“ auf GitHub (BUILD_LOG 285).
 // Paket 1 (27.11.2026, BUILD_LOG 316): main nimmt nur noch PRs an (Ruleset: Pflicht-Checks). Direktes `git push … main`
 // sperrt der Hook darum auch – der Weg ist `bash tools/gitc.sh push origin main` (PR-Zweig, gh pr create, Auto-Merge).
+// 21.12.2026 (BUILD_LOG 440, Nutzer-Entscheide): Training Shell in einer Worktree-Sitzung gesperrt (V7: sie arbeitet immer im
+// Hauptordner; 52 Aufrufe in 2 Sitzungen trotz Regel) · `git -C <…/ap1-postfach> commit` frei (dort gibt es kein check.sh).
 // Selbsttest: node tools/hooks/git_riegel.js --probe   (regeln/messen.md: --probe vor dem Einsatz)
 "use strict";
 
+/** Genau EIN `-C <Ordner ap1-postfach>` vor `commit`, ohne weitere Git-Optionen: der Commit landet sicher im Postfach-Repo. */
+const POSTFACH_COMMIT = /^git(\.exe)?\s+-C\s+(\S*[\\/])?ap1-postfach[\\/]?\s+commit(\s|$)/;
+
 // Liefert den Sperrgrund oder "" (frei).
-/** @param {unknown} befehl @returns {string} */
-function pruefe(befehl) {
+/** @param {unknown} befehl @param {string} [werkzeug] @param {string} [ordner] @returns {string} */
+function pruefe(befehl, werkzeug = "", ordner = "") {
+  if (werkzeug === "mcp__Training_Shell__run" && /[\\/]\.claude[\\/]worktrees[\\/]/.test(ordner))
+    return "Training Shell ist in einer Worktree-Sitzung gesperrt (V7: sie arbeitet im Hauptordner, nicht hier) – das eigene Bash nehmen.";
   if (typeof befehl !== "string" || !befehl.trim()) return "";
   // Heredoc-Inhalte (cat > datei <<'EOF' … EOF) und Zeichenketten in Anfuehrungszeichen (Commit-Texte, echo)
   // nicht als Befehl lesen. Fehlalarm 26.11. ohne die Heredoc-Regel: eine Commit-NACHRICHT wurde gesperrt.
@@ -23,7 +30,7 @@ function pruefe(befehl) {
   for (const teil of ohneText.split(/;|&&|\|\||\||\n/)) {
     const t = teil.trim();
     // git [-C pfad] [-c k=v]… commit  (nicht commit-tree, nicht gitc.sh)
-    if (/(^|[\s(])git(\.exe)?(\s+-[Cc]\s+\S+)*\s+commit(\s|$)/.test(t))
+    if (/(^|[\s(])git(\.exe)?(\s+-[Cc]\s+\S+)*\s+commit(\s|$)/.test(t) && !POSTFACH_COMMIT.test(t))
       return "git commit direkt ist gesperrt – committen nur ueber `bash tools/gitc.sh commit -F <datei>` (Stempel nach gruenem check.sh).";
     // Force-Push in jeder Form, auch ueber gitc.sh
     if (/(^|[\s(])(git(\.exe)?(\s+-[Cc]\s+\S+)*|bash\s+\S*gitc\.sh|\S*gitc\.sh)\s+push\b/.test(t)) {
@@ -65,14 +72,31 @@ function probe() {
     ["cat > m.txt <<EOF\ngit push --force\nEOF", ""],
     ["cat > m.txt <<'EOF'\nText\nEOF\ngit commit -F m.txt", "commit"],
   ];
+  const WT = "C:\\x\\Training\\.claude\\worktrees\\a1", TS = "mcp__Training_Shell__run";
+  /** @type {Array<[string, string, string?, string?]>} */
+  const mitOrt = [
+    ["git status", "Training Shell", TS, WT],
+    ["git status", "Training Shell", TS, "/c/x/Training/.claude/worktrees/a1/neu"],
+    ["git status", "", TS, "C:\\x\\Training"],
+    ["git status", "", "Bash", WT],
+    ["git commit -m x", "commit", "Bash", WT],
+    ["git -C ../ap1-postfach commit -F m.txt", ""],
+    ["cd /x && git -C C:/x/ap1-postfach/ commit -m 'y'", ""],
+    ["git -C ap1-postfach commit -m x; git commit -m y", "commit"],
+    ["git -C ap1-postfach -C ../Training commit -m x", "commit"],
+    ["git -C ap1-postfach/../Training commit -m x", "commit"],
+    ["git -C mein-ap1-postfach commit -m x", "commit"],
+    ["git -C ap1-postfach push --force", "Force"],
+  ];
   let fehler = 0;
-  for (const [cmd, soll] of faelle) {
-    const ist = pruefe(cmd);
+  const alle = [...faelle, ...mitOrt];
+  for (const [cmd, soll, werkzeug, ordner] of alle) {
+    const ist = pruefe(cmd, werkzeug, ordner);
     const gut = soll === "" ? ist === "" : ist.includes(soll);
     if (!gut) { fehler++; console.log(`[git_riegel] FALSCH: ${JSON.stringify(cmd)} -> ${ist || "frei"} (soll ${soll || "frei"})`); }
   }
-  const rot = faelle.filter(f => f[1]).length;
-  console.log(`[git_riegel] ${faelle.length - fehler}/${faelle.length} Faelle richtig (${rot} gesperrt erwartet)`);
+  const rot = alle.filter(f => f[1]).length;
+  console.log(`[git_riegel] ${alle.length - fehler}/${alle.length} Faelle richtig (${rot} gesperrt erwartet)`);
   process.exit(fehler ? 1 : 0);
 }
 
@@ -84,7 +108,7 @@ else {
   process.stdin.on("end", () => {
     let ein;
     try { ein = JSON.parse(roh); } catch { process.exit(0); } // kein JSON: nicht sperren
-    const grund = pruefe(ein && ein.tool_input && ein.tool_input.command);
+    const grund = pruefe(ein && ein.tool_input && ein.tool_input.command, String(ein?.tool_name ?? ""), String(ein?.cwd ?? ""));
     if (grund) { process.stderr.write(`[git_riegel] ${grund}\n`); process.exit(2); }
     process.exit(0);
   });
