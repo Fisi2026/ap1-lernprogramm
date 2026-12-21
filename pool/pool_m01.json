@@ -1295,7 +1295,7 @@
         "quadrant": 1
       },
       {
-        "text": "Der Betriebsrat muss der Einführung des Systems zustimmen, hat aber in drei Monaten keine einzige Rückfrage gestellt.",
+        "text": "Der Finanzvorstand kann das Vorhaben jederzeit stoppen, hat aber in drei Monaten keine einzige Rückfrage gestellt.",
         "quadrant": 0
       },
       {
@@ -1307,8 +1307,8 @@
         "quadrant": 2
       }
     ],
-    "erklaerungKurz": "Der IT-Leiter mit Budgethoheit und wöchentlicher Nachfrage wird eng gemanagt, der stille Betriebsrat zufriedengestellt, die 30 Beschäftigten informiert und eingebunden, der Hausmeisterdienst nur beobachtet.",
-    "erklaerungLang": "Die Matrix verlangt zwei getrennte Urteile: Wie viel Einfluss hat jemand, und wie stark interessiert er sich?\n• Der IT-Leiter hat beides – Budgethoheit und aktives Interesse. Solche Schlüsselpersonen werden eng eingebunden, weil sie das Vorhaben tragen oder stoppen können.\n• Der Betriebsrat hat hohen Einfluss (er bestimmt bei Systemen mit, die Verhalten oder Leistung der Beschäftigten überwachen können), zeigt aber wenig Interesse. Er wird zufriedengestellt: rechtzeitig und vollständig informiert, ohne ihn in jede Detailrunde zu ziehen – schweigende Macht wird gefährlich, wenn sie spät aufwacht.\n• Die 30 Beschäftigten haben großes Interesse, aber keine Entscheidungsmacht. Sie werden informiert und eingebunden; ihre 20 Anmerkungen sind fachlich wertvoll.\n• Der Hausmeisterdienst hat weder Einfluss noch Interesse und wird schlicht beobachtet.\nMerke: Wenig Interesse heißt nicht wenig Macht – wer mitbestimmen darf und schweigt, ist das eigentliche Risiko.",
+    "erklaerungKurz": "Der IT-Leiter mit Budgethoheit und wöchentlicher Nachfrage wird eng gemanagt, der stille Finanzvorstand zufriedengestellt, die 30 Beschäftigten informiert und eingebunden, der Hausmeisterdienst nur beobachtet.",
+    "erklaerungLang": "Die Matrix verlangt zwei getrennte Urteile: Wie viel Einfluss hat jemand, und wie stark interessiert er sich?\n• Der IT-Leiter hat beides – Budgethoheit und aktives Interesse. Solche Schlüsselpersonen werden eng eingebunden, weil sie das Vorhaben tragen oder stoppen können.\n• Der Finanzvorstand hat hohen Einfluss (er kann das Vorhaben stoppen), zeigt aber wenig Interesse. Er wird zufriedengestellt: rechtzeitig informiert, nicht mit Details überschüttet – schweigende Macht wird gefährlich, wenn sie spät aufwacht.\n• Die 30 Beschäftigten haben großes Interesse, aber keine Entscheidungsmacht. Sie werden informiert und eingebunden; ihre 20 Anmerkungen sind fachlich wertvoll.\n• Der Hausmeisterdienst hat weder Einfluss noch Interesse und wird schlicht beobachtet.\nMerke: Wenig Interesse heißt nicht wenig Macht – wer das Vorhaben stoppen kann und schweigt, ist das eigentliche Risiko.",
     "verweis": "Modul 01, Abschnitt 1.2 – Stakeholder-Analyse"
   },
   {
@@ -4674,7 +4674,7 @@
     "frage": "Vervollständige die Netzplan-Formeln, indem du die passenden Bausteine einsetzt.",
     "geruest": [
       "Vorwärtsrechnung:  FEZ = [1] + Dauer",
-      "Rückwärtsrechnung:  SEZ = SAZ + [2]",
+      "Rückwärtsrechnung:  SAZ = SEZ − [2]",
       "Gesamtpuffer:  GP = [3] − FAZ",
       "Kritischer Pfad: alle Vorgänge mit GP = [4]"
     ],
@@ -4704,7 +4704,7 @@
       "FEZ",
       "1"
     ],
-    "erklaerungKurz": "FEZ = FAZ + Dauer (vorwärts), SEZ = SAZ + Dauer (rückwärts), GP = SAZ − FAZ; auf dem kritischen Pfad ist der Gesamtpuffer 0.",
+    "erklaerungKurz": "FEZ = FAZ + Dauer (vorwärts), SAZ = SEZ − Dauer (rückwärts), GP = SAZ − FAZ; auf dem kritischen Pfad ist der Gesamtpuffer 0.",
     "erklaerungLang": "Die Vorwärtsrechnung liefert die frühesten Zeitpunkte (FAZ/FEZ), die Rückwärtsrechnung die spätesten (SAZ/SEZ). Der Gesamtpuffer GP = SAZ − FAZ (gleichwertig SEZ − FEZ) gibt an, wie weit sich ein Vorgang verschieben darf, ohne das Projektende zu gefährden. Vorgänge ohne Puffer (GP = 0) bilden den kritischen Pfad und bestimmen die Projektdauer.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärts- und Rückwärtsrechnung"
   },
@@ -4785,7 +4785,7 @@
       "Falsch: Die Richtung stimmt nicht. Der Strukturplan ist die Vorstufe: erst die Arbeitspakete, dann die Termine."
     ],
     "erklaerungKurz": "Der Strukturplan zerlegt das Projekt hierarchisch in Arbeitspakete und schafft damit Vollständigkeit; der Balkenplan ordnet die bekannten Vorgänge zeitlich an. Wer ihn überspringt, plant, was ihm einfällt.",
-    "erklaerungLang": "Die beiden Pläne beantworten verschiedene Fragen — deshalb kommen sie nacheinander.\n• Der Strukturplan (Work Breakdown Structure) zerlegt das Gesamtprojekt in Phasen, Arbeitspakete und Tätigkeiten. Er beantwortet: WAS ist alles zu tun?\n• Erst darauf setzen Kostenschätzung und Ressourcenverteilung auf — beides braucht die vollständige Liste.\n• Der Balkenplan beantwortet: WANN und in welcher Reihenfolge? Er kann nur anordnen, was jemand vorher benannt hat.\n• Genau darum tauchen ohne Strukturplan Arbeiten mitten im Projekt auf: Sie wurden nie zerlegt, also nie eingeplant.\nMerke: Erst zerlegen, dann terminieren — ein Balkenplan ist so vollständig wie die Liste, aus der er entstand.",
+    "erklaerungLang": "Die beiden Pläne beantworten verschiedene Fragen — deshalb kommen sie nacheinander.\n• Der Strukturplan (Work Breakdown Structure) zerlegt das Gesamtprojekt in Teilprojekte oder Phasen und diese in Arbeitspakete. Er beantwortet: WAS ist alles zu tun?\n• Erst darauf setzen Kostenschätzung und Ressourcenverteilung auf — beides braucht die vollständige Liste.\n• Der Balkenplan beantwortet: WANN und in welcher Reihenfolge? Er kann nur anordnen, was jemand vorher benannt hat.\n• Genau darum tauchen ohne Strukturplan Arbeiten mitten im Projekt auf: Sie wurden nie zerlegt, also nie eingeplant.\nMerke: Erst zerlegen, dann terminieren — ein Balkenplan ist so vollständig wie die Liste, aus der er entstand.",
     "verweis": "Modul 01, Abschnitt 1.1 – Strukturplan und Arbeitspakete"
   },
   {
@@ -4957,7 +4957,7 @@
     "frage": "Im Gantt-Diagramm der Heppenheimer Elektrobau GmbH sind drei Vorgänge geplant: Vorgang 1 dauert {dauer1} Tage. Vorgang 2 beginnt bereits {ueberlappung} Tage vor dem Ende von Vorgang 1 (Überlappung) und dauert {dauer2} Tage. Vorgang 3 beginnt erst, wenn Vorgang 2 abgeschlossen ist, und dauert {dauer3} Tage. Berechne die Gesamtprojektdauer.",
     "schritte": [
       {
-        "text": "Berechne den Starttag von Vorgang 2 (Dauer Vorgang 1 minus Überlappung).",
+        "text": "Berechne, nach wie vielen Tagen Vorgang 2 beginnt (Dauer Vorgang 1 minus Überlappung).",
         "einheit": "Tag",
         "formel": "dauer1-ueberlappung"
       },
@@ -5015,7 +5015,7 @@
     "gebiet": "A5",
     "typ": "trace",
     "schwierigkeit": 3,
-    "frage": "Ein Gantt-Diagramm der Zwingenberger Anlagenservice GmbH plant drei Vorgänge. Trage je Woche ein, welcher Vorgang in dieser Woche abgeschlossen wird, und die verbleibende Restdauer bis zum Projektende (Woche 6).",
+    "frage": "Ein Gantt-Diagramm der Zwingenberger Anlagenservice GmbH plant drei Vorgänge. Trage je Woche ein, welcher Vorgang in dieser Woche abgeschlossen wird (keiner: –), und wie viele Wochen am Ende dieser Woche bis zum Projektende (Woche 6) verbleiben.",
     "code": [
       "Vorgang A: Start Woche 1, Dauer 2 Wochen (Woche 1-2)",
       "Vorgang B: Start Woche 2, Dauer 3 Wochen (Woche 2-4, überlappt mit A in Woche 2)",
@@ -5171,7 +5171,7 @@
         "quadrant": 2
       },
       {
-        "text": "Für die Strategie 2027 ist ein Grundkonzept zu neuen Märkten zu erstellen; der Aufsichtsrat erwartet es zur Sitzung in acht Monaten.",
+        "text": "Für die Strategie der nächsten 5 Jahre ist ein Grundkonzept zu neuen Märkten zu erstellen; der Aufsichtsrat erwartet es zur Sitzung in acht Monaten.",
         "quadrant": 0
       },
       {
@@ -5179,7 +5179,7 @@
         "quadrant": 3
       }
     ],
-    "erklaerungKurz": "Zwei Aufgaben sind wichtig und noch nicht dringend (Sortieranlage, Strategie 2027), zwei sind dringend, aber fachlich anspruchslos und deshalb delegierbar (Flyerfreigabe, Verteilerpflege).",
+    "erklaerungKurz": "Zwei Aufgaben sind wichtig und noch nicht dringend (Sortieranlage, Strategiekonzept), zwei sind dringend, aber fachlich anspruchslos und deshalb delegierbar (Flyerfreigabe, Verteilerpflege).",
     "erklaerungLang": "Diese Aufgabe hat sechs statt vier Einträge, damit sichtbar wird, dass jedes Feld mehrfach belegt sein kann. DRINGEND sind die Aufgaben mit engem Termin: die fehlende Lieferung für die Produktion von morgen früh, die Flyerfreigabe bis 16 Uhr und die Verteilerpflege für den Versand am Abend. WICHTIG sind die, deren Wirkung weit reicht: ein Kunde mit 18 Prozent Umsatzanteil, die Investition in die Sortieranlage und das Strategiekonzept für den Aufsichtsrat. Die Reklamation ist beides und wird sofort selbst übernommen. Sortieranlage und Strategiekonzept sind folgenreich, haben aber fünf beziehungsweise acht Monate Zeit - sie werden terminiert, und zwar wirklich, sonst verdrängt sie das Tagesgeschäft. Flyerfreigabe und Verteilerpflege haben einen harten Termin, verlangen aber kein Urteil der Betriebsleitung: Die Assistenz kennt die Öffnungszeiten, die Verteilerpflege ist ohnehin Aufgabe der Systemadministration - beides wird delegiert. Die Besucherliste von 2023 ist durch das CRM überholt und entfällt ersatzlos. Merke: Delegierbar ist eine Aufgabe nicht deshalb, weil sie lästig ist, sondern weil jemand anders sie zuständig und sachgerecht erledigen kann.",
     "verweis": "Modul 01, Abschnitt 1.2 – Priorisierung mit der Eisenhower-Matrix"
   },
@@ -5223,8 +5223,8 @@
         "formel": "s2+s3"
       }
     ],
-    "erklaerungKurz": "Angebotskalkulation = Personalkosten + Material + Anfahrt + Gewinnzuschlag. Der Zuschlag wird auf die Gesamtkosten gerechnet — nicht auf den Verkaufspreis (das wäre eine Handelsspanne).",
-    "erklaerungLang": "So rechnest du den Angebotspreis Schritt für Schritt:\n• Schritt 1: {stunden} h × {satz} EUR/h = {s1} EUR Personalkosten.\n• Schritt 2: {s1} EUR + {material} EUR + {anfahrt} EUR = {s2} EUR Gesamtkosten.\n• Schritt 3: {s2} EUR × {marge/100|2} = {s3} EUR Gewinn.\n• Schritt 4: {s2} EUR + {s3} EUR = {s4} EUR Angebotspreis.\nMerke: Erst alle Kosten summieren, dann die Marge aufschlagen.",
+    "erklaerungKurz": "Angebotskalkulation = Personalkosten + Material + Anfahrt + Gewinnzuschlag. Der Zuschlag wird auf die Gesamtkosten gerechnet — nicht auf den Verkaufspreis (das wäre eine Marge).",
+    "erklaerungLang": "So rechnest du den Angebotspreis Schritt für Schritt:\n• Schritt 1: {stunden} h × {satz} EUR/h = {s1} EUR Personalkosten.\n• Schritt 2: {s1} EUR + {material} EUR + {anfahrt} EUR = {s2} EUR Gesamtkosten.\n• Schritt 3: {s2} EUR × {marge/100|2} = {s3} EUR Gewinn.\n• Schritt 4: {s2} EUR + {s3} EUR = {s4} EUR Angebotspreis.\nMerke: Erst alle Kosten summieren, dann den Gewinnzuschlag aufschlagen.",
     "verweis": "Modul 01, Abschnitt 1.2 Machbarkeit & Kalkulation",
     "variablen": {
       "stunden": {
@@ -5298,8 +5298,8 @@
         "quadrant": 2
       }
     ],
-    "erklaerungKurz": "Der Einfluss ergibt sich daraus, WER etwas verhindern oder freigeben kann - 240.000 Euro Budget oder die Zustimmung nach § 87 BetrVG -, das Interesse daraus, WIE OFT und WIE INTENSIV sich jemand einbringt. Die Geschäftsführerin bringt beides mit, der Betriebsrat nur ein Vetorecht, die Sachbearbeiterinnen nur Betroffenheit, der Lieferant nichts von beidem.",
-    "erklaerungLang": "Die Power-Interest-Matrix trennt zwei leicht vermischte Fragen: Wie viel MACHT hat jemand über das Projekt, und wie stark INTERESSIERT es ihn?\n• Geschäftsführerin: gibt das Budget frei (Macht) und fordert wöchentliche Berichte (Interesse) – eng einbinden.\n• Betriebsrat: hartes Zustimmungsrecht nach § 87 Abs. 1 Nr. 6 BetrVG (ohne Zustimmung darf ein zur Leistungs- und Verhaltenskontrolle geeignetes System nicht eingeführt werden = viel Macht), hat das Thema aber in vier Sitzungen nicht aufgerufen (wenig Interesse) – zufriedenstellen, damit er nicht spät blockiert.\n• 45 Sachbearbeiterinnen: täglich betroffen, 30 Vorschläge, entscheiden aber nicht mit – informieren und einbinden, sonst kippt die Akzeptanz.\n• Lieferant: weder betroffen noch beteiligt – beobachten genügt.\nMerke: Macht und Interesse getrennt bewerten, dann die passende Strategie wählen.",
+    "erklaerungKurz": "Der Einfluss ergibt sich daraus, WER etwas verhindern oder freigeben kann - 240.000 Euro Budget oder die Zustimmung nach § 87 BetrVG -, das Interesse daraus, WIE OFT und WIE INTENSIV sich jemand einbringt. Die Geschäftsführerin bringt beides mit, der Betriebsrat nur sein Mitbestimmungsrecht, die Sachbearbeiterinnen nur Betroffenheit, der Lieferant nichts von beidem.",
+    "erklaerungLang": "Die Power-Interest-Matrix trennt zwei leicht vermischte Fragen: Wie viel MACHT hat jemand über das Projekt, und wie stark INTERESSIERT es ihn?\n• Geschäftsführerin: gibt das Budget frei (Macht) und fordert wöchentliche Berichte (Interesse) – eng einbinden.\n• Betriebsrat: hartes Zustimmungsrecht nach § 87 Abs. 1 Nr. 6 BetrVG (ohne seine Zustimmung oder einen Spruch der Einigungsstelle darf ein zur Leistungs- und Verhaltenskontrolle geeignetes System nicht eingeführt werden = viel Macht), hat das Thema aber in vier Sitzungen nicht aufgerufen (wenig Interesse) – zufriedenstellen, damit er nicht spät blockiert.\n• 45 Sachbearbeiterinnen: täglich betroffen, 30 Vorschläge, entscheiden aber nicht mit – informieren und einbinden, sonst kippt die Akzeptanz.\n• Lieferant: weder betroffen noch beteiligt – beobachten genügt.\nMerke: Macht und Interesse getrennt bewerten, dann die passende Strategie wählen.",
     "verweis": "Modul 01, Abschnitt 1.2 – Stakeholderanalyse (Power-Interest-Matrix)"
   },
   {
