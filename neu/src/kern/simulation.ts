@@ -94,7 +94,7 @@ export function istSimKarte(f: SimFrage): f is SimFrage & SimKarte {
   return ok;
 }
 
-/** Die echte AP1 dauert 90 Minuten (`docs/plaene/IDEEN_2026-07-18.md:29`); ein voller Lauf hat 40 Fragen
+/** Die echte AP1 dauert 90 Minuten (`docs/archiv/plaene/IDEEN_2026-07-18.md:29`); ein voller Lauf hat 40 Fragen
     (`simablauf.ts`: `simAnzahl || 40`). */
 const AP1_MINUTEN = 90;
 const AP1_FRAGEN = 40;

@@ -7315,8 +7315,8 @@
       "folge": "sez-fez"
     },
     "musterweg": [
-      "FEZ = FAZ + Dauer = 6 + 5 = 11",
-      "SEZ = SAZ + Dauer = 10 + 5 = 15",
+      "FEZ (FAZ + Dauer): 6 + 5 = 11",
+      "SEZ (SAZ + Dauer): 10 + 5 = 15",
       "GP = SEZ − FEZ = 15 − 11 = 4 Tage"
     ],
     "erklaerungKurz": "FEZ 11, SEZ 15, daraus GP = 15 − 11 = 4 Tage (gleich SAZ − FAZ = 10 − 6).",
@@ -7358,8 +7358,8 @@
       "folge": "saz+4"
     },
     "musterweg": [
-      "SAZ = FAZ + GP = 9 + 5 = 14",
-      "SEZ = SAZ + Dauer = 14 + 4 = 18"
+      "SAZ (FAZ + GP): 9 + 5 = 14",
+      "SEZ (SAZ + Dauer): 14 + 4 = 18"
     ],
     "erklaerungKurz": "SAZ = 9 + 5 = 14; SEZ = 14 + 4 = 18 Tage.",
     "erklaerungLang": "Der späteste Anfang liegt um den Gesamtpuffer hinter dem frühesten Anfang.\n• SAZ = FAZ + GP = 9 + 5 = 14\n• SEZ = SAZ + Dauer = 14 + 4 = 18\nMerke: SAZ = FAZ + GP; das späteste Ende erhält man, indem man die Dauer auf den SAZ addiert.",

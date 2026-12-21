@@ -49,8 +49,12 @@ export function termWert(roh: string, namen: ReadonlyMap<string, number>): numbe
   if (t === "") return null;
   /* 1. Namen (laengste zuerst) durch Platzhalter: weder Einheiten- noch Zahlregel darf sie anfassen. */
   const werte: number[] = [];
+  /* FQ-2 U5 (18.12.2026): „20 % von 1.800 €“ – „von“ ist hier ein Malzeichen (`rechne` teilt „%“ durch 100). */
+  t = t.replace(/%\s*von(?![${BUCHSTABE}])/gi, "% *");
   for (const [name, wert] of [...namen].sort((a, b) => b[0].length - a[0].length)) {
-    const muster = new RegExp(`(?<![${BUCHSTABE}0-9_])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![${BUCHSTABE}0-9_])`, "gi");
+    /* FQ-2 U3: direkt hinter einer Zahl (auch „0,34 €/kWh“) ist ein Wort Einheit, kein Name – sonst wird aus
+       „12.600 Wh / 1.000“ mit einer Zeile „Wh: …“ der Term „12.600 (Wert) / 1.000“ und nichts ist lesbar. */
+    const muster = new RegExp(`(?<!\\d\\s*(?:€\\s*)?(?:\\/\\s*)?)(?<![${BUCHSTABE}0-9_])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![${BUCHSTABE}0-9_])`, "gi");
     t = t.replace(muster, () => PLATZ + String(werte.push(wert) - 1) + PLATZ);
   }
   /* 2. Malzeichen auf Papier – „x“ vor den Einheiten, die es sonst als Wort hinter der Zahl schluckten. */
@@ -76,42 +80,95 @@ export function termWert(roh: string, namen: ReadonlyMap<string, number>): numbe
   return r.ok ? r.wert : null;
 }
 
+/** Teile einer Zeile: Gleichungsketten, getrennt an „;“ (FQ-2 U2). Beginnt ein Stueck mit einem Rechenzeichen
+    („= 5.280 €; · 0,98 = 5.174,40 €“), rechnet es mit dem Wert des Stuecks davor weiter. */
+const RECHENZEICHEN = /^[·⋅∙•*xX×/:+\-−–]/;
+function ketten(t: string): string[][] {
+  const stuecke = t.split(/;\s*/).map((x) => x.trim()).filter((x) => x !== "");
+  if (stuecke.length < 2 || !stuecke.every((x) => x.includes("="))) return [t.split("=").map((x) => x.trim())];
+  const aus: string[][] = [];
+  for (const st of stuecke) {
+    const teile = st.split("=").map((x) => x.trim());
+    const vorher = aus[aus.length - 1];
+    if (vorher && RECHENZEICHEN.test(teile[0]!)) {
+      const m = ZAHL.exec(vorher[vorher.length - 1]!);
+      if (m) teile[0] = `${m[0].trim()} ${teile[0]!}`;
+    }
+    aus.push(teile);
+  }
+  return aus;
+}
+
+/** FQ-2 U1: „Mit 25 % Reserve: …“, „Ist-Kosten: …“ – ein Etikett, das kein reiner Name ist. Nur als Ersatzlesart:
+    `liesZeilen` nimmt sie erst, wenn die Zeile damit vollstaendig UND stimmig ist („300 Euro : 2 = 150“ bleibt unklar). */
+function etikett(roh: string, vorne: string, rest: string, namen: string[]): string[][] | null {
+  if (!/[A-Za-zÄÖÜäöüß%)]\s*$/.test(vorne) || !/^\s/.test(roh.slice(roh.indexOf(":") + 1)) || !rest.includes("=")) return null;
+  const aus = ketten(rest);
+  /* „FEZ (FAZ + Dauer): 6 + 5 = 11“ – der Name vor der Klammer benennt die Zeile wie „FEZ: …“. */
+  const vorKlammer = /^([^(]+)\(/.exec(vorne.trim());
+  if (vorKlammer && istName(vorKlammer[1]!.trim())) namen.push(vorKlammer[1]!.trim().toLowerCase());
+  /* „Bei 24 V: I = 10 W / 24 V = 0,42 A“ – die benannte Groesse vor dem ersten „=“ ist keine Rechnung. */
+  const k0 = aus[0]!;
+  if (aus.length === 1 && k0.length > 2 && istName(k0[0]!)) k0.shift();
+  return aus;
+}
+
+/** „9.000 € Schulung“: Worte hinter der Zahl (ohne € und Einheit wie „Std.“) benennen die Zeile. */
+function nameHinten(letzter: string, m: RegExpExecArray): string {
+  const hinten = ohneEnde(letzter.slice(m.index + m[0].length).replace(/€/g, "")).split(/\s+/).filter((w) => w !== "");
+  return hinten.filter((w) => !EINHEIT_WORT.test(w) && !/^[a-zäöü]{1,4}\.$/i.test(w) && istName(w)).join(" ");
+}
+
 /** Zerlegt die Zeile; Namen anderer Zeilen loest erst `liesZeilen` auf. */
-function zerlege(roh: string): { wert: number | null; teile: string[]; namen: string[] } {
+function zerlege(roh: string): { wert: number | null; ketten: string[][]; namen: string[]; ohneEtikett: string[][] | null } {
   let t = glatt(roh);
   const namen: string[] = [];
   /* „Schulung: 6 · 300 = 1.800“ */
   const doppel = /^([^:=]+):\s*(.*)$/.exec(t);
+  let ohneEtikett: string[][] | null = null;
   if (doppel && istName(doppel[1]!.trim())) { namen.push(doppel[1]!.trim().toLowerCase()); t = doppel[2]!; }
-  const teile = t.split("=").map((s) => s.trim());
+  else if (doppel) ohneEtikett = etikett(roh, doppel[1]!, doppel[2]!, namen);
+  const kette = ketten(t);
+  const erste = kette[0]!;
   /* „Schulung = 6 · 300 = 1.800“ */
-  if (teile.length > 1 && istName(teile[0]!)) namen.push(teile.shift()!.toLowerCase());
-  const letzter = teile[teile.length - 1] ?? "";
+  if (kette.length === 1 && erste.length > 1 && istName(erste[0]!)) namen.push(erste.shift()!.toLowerCase());
+  const letzteKette = kette[kette.length - 1]!;
+  const letzter = letzteKette[letzteKette.length - 1] ?? "";
   const m = ZAHL.exec(letzter);
   const wert = m ? zahl(m[0]) : null;
-  /* „9.000 € Schulung“: Worte hinter der Zahl (ohne € und Einheit wie „Std.“) */
-  if (m) {
-    const hinten = ohneEnde(letzter.slice(m.index + m[0].length).replace(/€/g, "")).split(/\s+/).filter((w) => w !== "");
-    const wort = hinten.filter((w) => !EINHEIT_WORT.test(w) && !/^[a-zäöü]{1,4}\.$/i.test(w) && istName(w)).join(" ");
-    if (wort !== "") namen.push(wort.toLowerCase());
-  }
-  return { wert: wert !== null && Number.isFinite(wert) ? wert : null, teile, namen };
+  const wort = m ? nameHinten(letzter, m) : "";
+  if (wort !== "") namen.push(wort.toLowerCase());
+  return { wert: wert !== null && Number.isFinite(wert) ? wert : null, ketten: kette, namen, ohneEtikett };
 }
+
+/** Die Gleichungen einer Kettenliste; rechts vom letzten „=“ jeder Kette steht deren erste Zahl. */
+function paareAus(liste: readonly string[][], namen: ReadonlyMap<string, number>): Paar[] {
+  const paare: Paar[] = [];
+  for (const t of liste) {
+    for (let k = 0; k + 1 < t.length; k++) {
+      const m = k + 2 === t.length ? ZAHL.exec(t[k + 1]!) : null;
+      const rechts = k + 2 === t.length ? (m ? zahl(m[0]) : null) : termWert(t[k + 1]!, namen);
+      paare.push({ links: termWert(t[k]!, namen), rechts: rechts !== null && Number.isFinite(rechts) ? rechts : null, text: t[k]! });
+    }
+  }
+  return paare;
+}
+const stimmig = (p: readonly Paar[]): boolean => p.length > 0 &&
+  p.every((x) => x.links !== null && x.rechts !== null && Math.abs(x.links - x.rechts) <= Math.max(0.01, 0.005 * Math.abs(x.rechts)));
 
 /** Liest alle Zeilen. Ein Name gilt in jeder ANDEREN Zeile; nennen ihn zwei, zaehlt die naechste darueber. */
 export function liesZeilen(roh: readonly string[]): Zeile[] {
   const z = roh.map((s, i) => ({ nr: i + 1, ...zerlege(s) }));
   return z.flatMap((zeile, i) => {
-    if (zeile.teile.join("") === "") return [];
+    if (zeile.ketten.every((k) => k.join("") === "")) return [];
     const namen = new Map<string, number>();
     /* Erst die Zeilen darunter, dann die darueber (naechste zuletzt): die naechste darueber gewinnt. */
     const reihe = [...z.slice(i + 1).reverse(), ...z.slice(0, i)];
     for (const andere of reihe) if (andere.wert !== null) for (const n of andere.namen) namen.set(n, andere.wert);
-    const paare: Paar[] = [];
-    const t = zeile.teile;
-    for (let k = 0; k + 1 < t.length; k++) {
-      const rechts = k + 2 === t.length ? zeile.wert : termWert(t[k + 1]!, namen);
-      paare.push({ links: termWert(t[k]!, namen), rechts, text: t[k]! });
+    let paare = paareAus(zeile.ketten, namen);
+    if (zeile.ohneEtikett && paare.some((p) => p.links === null || p.rechts === null)) {
+      const alt = paareAus(zeile.ohneEtikett, namen);
+      if (stimmig(alt)) paare = alt;
     }
     return [{ nr: zeile.nr, wert: zeile.wert, paare, namen: zeile.namen }];
   });

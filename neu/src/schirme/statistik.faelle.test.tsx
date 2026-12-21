@@ -44,8 +44,9 @@ describe("Kacheln 'Bereitschaft AP1' und 'Bereitschaft AP2'", () => {
   });
 
   it.each([
-    [10, 10, "gruen", "text-chart-1"],
-    [7, 10, "gelb", "text-chart-4"],
+    /* 18.12.2026 (Nutzer-Entscheid, BUILD_LOG 435): echte Ampelfarben statt chart-1/chart-4 (gelb hatte 1,7 : 1). */
+    [10, 10, "gruen", "text-emerald-400"],
+    [7, 10, "gelb", "text-amber-400"],
     [1, 10, "rot", "text-destructive"],
   ])("%i von %i richtig: Ampel %s faerbt die Zahl (%s)", (r, g, ampel, klasse) => {
     const s = mitAllenThemen(r, g);
@@ -65,7 +66,7 @@ describe("Kacheln 'Bereitschaft AP1' und 'Bereitschaft AP2'", () => {
     expect(b.gesamt.ampel).not.toBe("gruen");
     expect(b.gesamt.score!).toBeLessThan(10);
     render(<Statistik stand={s} fragen={FRAGEN} />);
-    expect(wertVon("Bereitschaft AP1").className).not.toContain("text-chart-1");
+    expect(wertVon("Bereitschaft AP1").className).not.toContain("text-emerald-400");
     expect(fussVon("Bereitschaft AP1")).toMatch(/^1 von \d+ Themen geübt$/);
   });
 });
@@ -166,7 +167,7 @@ describe("Gebietstabelle", () => {
     const zeile = screen.getAllByRole("row").find((r) => within(r).queryByText(g.code))!;
     const zellen = within(zeile).getAllByRole("cell");
     expect(zellen[3]!.textContent).toBe(`${g.score} % · ${g.antworten}`);
-    expect(zellen[3]!.className).toContain({ gruen: "text-chart-1", gelb: "text-chart-4", rot: "text-destructive" }[g.ampel]!);
+    expect(zellen[3]!.className).toContain({ gruen: "text-emerald-400", gelb: "text-amber-400", rot: "text-destructive" }[g.ampel]!);
     expect(zellen[3]!.className).not.toContain("text-muted-foreground");
     const balken = zellen[2]!.querySelector('[data-slot="progress-indicator"]') as HTMLElement;
     expect(balken.style.transform).toBe(`translateX(-${100 - g.score!}%)`);
