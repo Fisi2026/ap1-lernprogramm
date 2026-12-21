@@ -57,8 +57,10 @@ describe("rechenweg: Funde der Gegenpruefung", () => {
     const t = performance.now();
     const x = u(f, zeilen, "176");
     expect(Object.values(x).filter((y) => y.vorschlag).length).toBe(4);
-    /* Grenze gegen exponentielles Wachstum, nicht gegen Rechnerlast: im parallelen Lauf gemessen 662 ms (16.12.2026). */
-    expect(performance.now() - t).toBeLessThan(5000);
+    /* Grenze gegen exponentielles Wachstum, nicht gegen Rechnerlast: im parallelen Lauf gemessen 662 ms (16.12.2026).
+       Unter Strykers Instrumentierung (Nachtlauf mutation.yml) gemessen 6427–6541 ms – der Probelauf brach am 16./18./19.12.2026
+       daran ab; dort gilt darum 30 s (Nutzer-Entscheid 19.12.2026), ohne Stryker bleiben 5 s. */
+    expect(performance.now() - t).toBeLessThan("__stryker__" in globalThis ? 30000 : 5000);
   });
   it("9: Vorzeichen mit Leerzeichen bleibt", () => {
     const f = { typ: "rechenweg", zwischen: [], ergebnis: { id: "e", wert: -200, punkte: 1 } };
