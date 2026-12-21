@@ -322,7 +322,7 @@ Das Projekt-Dokument „Training" in beiden Konten (gmail, web.de) wird **nicht*
 
 ## 4. Stellen im Repo, die Namen oder Alt-Repo voraussetzen (grep über `tools/`, `tools/plugin/`, `.github/`, `*.md`, `neu/`, `wrangler.jsonc`, Training-Shell-Code; *gemessen* 18.10.2026)
 Suchbegriffe: `Fisi2026`, `ap1-lernprogramm`, `fisi2026lernapp`, `github.com/`, `releases/`, `--repo`, `gh release`, `gh run`, `gh api`, `add_repo`, „privat". Ohne Treffer: `neu/src`, `tests/`, `tools/training-shell/index.js`, `v2/_headers`,
-`neu/index.html` (kein Repo-Name, keine GitHub-Adresse). Ausgenommen sind Verlaufsdateien (`BUILD_LOG*.md`, `*ARCHIV*.md`, `referenz/`, `entscheide/`, `docs/plaene/PLAN_NACHT_18-10.md`, `package-lock.json`-Fremdlinks).
+`neu/index.html` (kein Repo-Name, keine GitHub-Adresse). Ausgenommen sind Verlaufsdateien (`BUILD_LOG*.md`, `*ARCHIV*.md`, `referenz/`, `entscheide/`, `docs/archiv/plaene/PLAN_NACHT_18-10.md`, `package-lock.json`-Fremdlinks).
 **Ä** = nach dem Umzug zu ändern · **P** = prüfen/Voraussetzung · **–** = bleibt, weil der Name gleich bleibt.
 
 | # | Datei:Zeile | Inhalt | |
