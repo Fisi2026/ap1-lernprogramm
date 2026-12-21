@@ -156,7 +156,7 @@
 #   PFLICHT: eine Kennzahl, Quote oder Mengenaussage melden → `regeln/messen.md`
 #   PFLICHT: ein Python-Skript, das Projektdateien schreibt → `regeln/bruecke.md`
 #   PFLICHT: mehr als einen Einzeiler über die Brücke schicken, Rechner- oder Kontowechsel → `regeln/bruecke.md`
-#   PFLICHT: committen, pushen, Release, Aussage über den Stand beim Lerner → `regeln/git.md`
+#   PFLICHT: committen, pushen, Release, Aussage über den Stand beim Lerner → `regeln/git.md` (Regelkern; Herleitung `regeln/belege/git.md` nur bei Bedarf)
 #   PFLICHT: eine Steuer- oder Protokolldatei suchen → `regeln/dateien.md`
 #   PFLICHT: einen Nutzer-Entscheid festhalten (ab E072 je eine Datei) → `entscheide/README.md`
 #   PFLICHT: ein Mess- oder Hilfsskript schreiben wollen → `WERKZEUGE.md` (es gibt es meist schon)
