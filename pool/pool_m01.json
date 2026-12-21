@@ -3844,7 +3844,7 @@
       }
     ],
     "erklaerungKurz": "Projekte sind einmalig, nicht routinemäßig. Sie haben eindeutig definierte Ziele und zeitliche Grenzen, was sie von Dauerprozessen unterscheidet.",
-    "erklaerungLang": "Nach DIN 69901 ist ein Projekt eine temporäre Organisationsform mit sechs Merkmalen:\n• Einmaligkeit (nicht wiederkehrend).\n• Zeitliche Begrenzung.\n• Eindeutige, messbare Zielvorgabe.\n• Begrenzte Ressourcen.\n• Komplexität.\n• Projektspezifische Organisation.\nMerke: Diese Merkmale grenzen ein Projekt klar von einem Routine-Geschäftsprozess ab.",
+    "erklaerungLang": "Nach DIN 69901 ist ein Projekt ein Vorhaben, das vor allem durch Einmaligkeit gekennzeichnet ist. Geprüft werden meist sechs Merkmale:\n• Einmaligkeit (nicht wiederkehrend).\n• Zeitliche Begrenzung.\n• Eindeutige, messbare Zielvorgabe.\n• Begrenzte Ressourcen.\n• Komplexität.\n• Projektspezifische Organisation.\nMerke: Diese Merkmale grenzen ein Projekt klar von einem Routine-Geschäftsprozess ab.",
     "verweis": "Modul 01, Abschnitt 1.1 – Merkmale eines Projektes"
   },
   {
@@ -3864,7 +3864,7 @@
     "gebiet": "A5",
     "typ": "dropdown",
     "schwierigkeit": 3,
-    "frage": "Im Netzplan wird der Gesamtpuffer mit der Formel GP = ___ − FAZ berechnet. Ein Vorgang mit GP = 0 hat ___ zeitlichen Spielraum und liegt auf dem ___.",
+    "frage": "Im Netzplan wird der freie Puffer eines Vorgangs so berechnet: FP = FAZ des Nachfolgers − ___ des Vorgangs. Er zeigt, um wie viele Tage sich der Vorgang verschieben lässt, ohne ___ zu verzögern, und ist nie größer als der ___.",
     "luecken": [
       {
         "optionen": [
@@ -3873,30 +3873,30 @@
           "FEZ",
           "SEZ"
         ],
-        "loesung": 1
+        "loesung": 2
       },
       {
         "optionen": [
-          "viel",
-          "keinen",
-          "reichlich",
-          "geringen"
+          "das Projektende",
+          "den Nachfolger",
+          "den Projektstart",
+          "den Vorgänger"
         ],
         "loesung": 1
       },
       {
         "optionen": [
-          "kritischen Weg",
-          "Pufferpfad",
-          "schnellsten Weg",
-          "Nebenpfad"
+          "Gesamtpuffer",
+          "kritische Weg",
+          "FEZ des Vorgangs",
+          "Puffer des Vorgängers"
         ],
         "loesung": 0
       }
     ],
-    "erklaerungKurz": "SAZ ist der späteste zulässige Anfangszeitpunkt. Gesamtpuffer = SAZ − FAZ. Wenn GP = 0, keine Verzögerung möglich → kritischer Weg.",
-    "erklaerungLang": "Die Netzplan-Analyse berechnet Zeitpunkte in zwei Richtungen.\n• Vorwärtsrechnung: FAZ und FEZ.\n• Rückwärtsrechnung: SAZ und SEZ.\n• Gesamtpuffer GP = SAZ − FAZ zeigt, um wie viele Tage ein Vorgang verschiebbar ist, ohne die Projektdauer zu verlängern.\nMerke: Vorgänge mit GP = 0 liegen auf dem kritischen Weg und bestimmen die Projektdauer.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan-Berechnung und kritischer Weg"
+    "erklaerungKurz": "Freier Puffer = FAZ des Nachfolgers − FEZ des Vorgangs. Er zählt bis zum frühesten Start des Nachfolgers, der Gesamtpuffer bis zum Projektende; deshalb gilt FP ≤ GP.",
+    "erklaerungLang": "Der Netzplan kennt zwei Puffer, die leicht verwechselt werden.\n• Freier Puffer: FP = FAZ(Nachfolger) − FEZ(Vorgang). Beispiel: Der Vorgang endet nach Tag 8, der Nachfolger beginnt frühestens nach Tag 11 – der freie Puffer beträgt 3 Tage. Gibt es mehrere Nachfolger, zählt der kleinste FAZ.\n• Gesamtpuffer: GP = SAZ − FAZ. So viele Tage darf sich der Vorgang verschieben, ohne das Projektende zu gefährden.\n• Der freie Puffer reicht nur bis zum Nachfolger, der Gesamtpuffer bis zum Projektende.\nMerke: FP schützt den Nachfolger, GP schützt den Endtermin.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan, freier Puffer und Gesamtpuffer"
   },
   {
     "id": "M01-471",
@@ -4159,7 +4159,7 @@
       }
     ],
     "erklaerungKurz": "Die Kernbohrung endet nach Tag 13, die Montage beginnt zu Tag 17 - dazwischen liegen die Tage 14, 15 und 16 ohne Balken, also 3 Tage. Das Projekt läuft von Tag 1 bis Tag 20, das sind 20 Tage.",
-    "erklaerungLang": "Zwei oft verwechselte Größen: die LÜCKE zwischen zwei Balken und die GESAMTDAUER.\n• Lücke: von der rechten Kante des einen bis zur linken Kante des nächsten Balkens – hier von der Grenze nach Tag 13 bis zur Grenze vor Tag 17, also drei Tagesfelder (14, 15, 16).\n• Gesamtdauer: von der linken Kante des ersten bis zur rechten Kante des letzten Balkens – Tag 1 bis einschließlich Tag 20 = 20 Tage.\n• NICHT 17 Tage: das wäre die Summe aller Balkenlängen (2+3+1+3+2+2+2+2) und unterschlägt die drei Wartetage.\n• Eine solche Lücke deutet meist auf eine äußere Abhängigkeit hin – z. B. Wartezeit auf einen Fachbetrieb oder auf Material, bevor montiert wird.\nMerke: Aufwand = Summe der Balken, Durchlaufzeit = Gesamtdauer inklusive Wartezeiten.",
+    "erklaerungLang": "Zwei oft verwechselte Größen: die LÜCKE zwischen zwei Balken und die GESAMTDAUER.\n• Lücke: von der rechten Kante des einen bis zur linken Kante des nächsten Balkens – hier von der Grenze nach Tag 13 bis zur Grenze vor Tag 17, also drei Tagesfelder (14, 15, 16).\n• Gesamtdauer: von der linken Kante des ersten bis zur rechten Kante des letzten Balkens – Tag 1 bis einschließlich Tag 20 = 20 Tage.\n• NICHT 17 Tage: das wäre die Summe aller Balkenlängen (2+3+1+3+2+2+2+2) und unterschlägt die drei Wartetage.\n• Eine solche Lücke deutet meist auf eine äußere Abhängigkeit hin – z. B. Wartezeit auf einen Fachbetrieb oder auf Material, bevor montiert wird.\nMerke: Summe der Balken = addierte Vorgangsdauern, Durchlaufzeit = Zeit vom ersten Start bis zum letzten Ende. Der Aufwand in Personentagen ist etwas Drittes.",
     "verweis": "Modul 01, Abschnitt 1.1 - Gantt-Diagramm lesen"
   },
   {
