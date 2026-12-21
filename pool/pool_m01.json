@@ -1689,11 +1689,11 @@
         "Netzplan"
       ],
       [
-        "Visuelle Darstellung von Vorgängen, Abhängigkeiten, Zeitverlauf für Stakeholder",
+        "Darstellung von Beginn, Dauer und Ende der Vorgänge entlang einer Zeitachse",
         "Gantt-Diagramm"
       ],
       [
-        "Erkennung von Engpässen und Abhängigkeiten zwischen Vorgängen",
+        "Bestimmung der Vorgänge, deren Verzögerung den Endtermin sofort verschiebt",
         "Netzplan"
       ],
       [
@@ -1774,10 +1774,10 @@
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Ein Projektziel lautet: „Wir wollen die Netzwerk-Performance verbessern.“ Formulieren Sie dieses Ziel SMART um und benennen Sie, welches SMART-Kriterium Ihre Formulierung jeweils erfüllt.",
-    "erklaerungKurz": "SMART fordert Messbarkeit (ms statt „verbessern“), Terminierung (Datum) und Erfolgskriterium (Messmethode).",
-    "erklaerungLang": "Das Ziel „Performance verbessern“ ist subjektiv – niemand kann prüfen, ob es erfüllt ist. SMART macht es konkret:\n• S – Spezifisch: Latenz unter 50 ms.\n• M – Messbar: in Millisekunden, über Monitoring.\n• A – Attraktiv: ein schnelleres Netzwerk nützt allen.\n• R – Realistisch: moderne Hardware ermöglicht das.\n• T – Terminiert: bis 31.12.2026.\nMerke: Erst wenn alle fünf Kriterien erfüllt sind, ist Erfolg objektiv überprüfbar.",
+    "erklaerungKurz": "SMART fordert Messbarkeit (Mbit/s statt „verbessern“), Terminierung (Datum) und Erfolgskriterium (Messmethode).",
+    "erklaerungLang": "Das Ziel „Performance verbessern“ ist subjektiv – niemand kann prüfen, ob es erfüllt ist. SMART macht es konkret:\n• S – Spezifisch: Datendurchsatz zwischen Arbeitsplätzen und Fileserver.\n• M – Messbar: mindestens 700 Mbit/s, über Monitoring gemessen.\n• A – Attraktiv: ein schnelleres Netzwerk nützt allen.\n• R – Realistisch: Gigabit-Switches ermöglichen das.\n• T – Terminiert: bis zum 31.12. dieses Jahres.\nMerke: Erst wenn alle fünf Kriterien erfüllt sind, ist Erfolg objektiv überprüfbar.",
     "verweis": "Modul 01, Abschnitt 1.1 – SMART-Ziele",
-    "musterloesung": "Beispiel einer SMART-Formulierung: „Die durchschnittliche Netzwerk-Latenz zwischen den Arbeitsplätzen und dem Fileserver wird bis zum 31.12. dieses Jahres von 80 ms auf unter 50 ms gesenkt; gemessen wird wöchentlich per Monitoring-Tool.“ Spezifisch: Latenz Arbeitsplätze↔Fileserver (nicht „Performance allgemein“). Messbar: Zielwert unter 50 ms, Messverfahren definiert. Attraktiv/Akzeptiert: schnellere Zugriffe nützen allen Mitarbeitern. Realistisch: von 80 auf 50 ms ist technisch erreichbar (z. B. Switch-Upgrade). Terminiert: Stichtag 31.12.",
+    "musterloesung": "Beispiel einer SMART-Formulierung: „Der durchschnittliche Datendurchsatz zwischen den Arbeitsplätzen und dem Fileserver wird bis zum 31.12. dieses Jahres von 90 Mbit/s auf mindestens 700 Mbit/s erhöht; gemessen wird wöchentlich per Monitoring-Tool.“ Spezifisch: Durchsatz Arbeitsplätze↔Fileserver (nicht „Performance allgemein“). Messbar: Zielwert mindestens 700 Mbit/s, Messverfahren definiert. Attraktiv/Akzeptiert: schnellere Zugriffe nützen allen Mitarbeitern. Realistisch: technisch erreichbar, wenn 100-Mbit/s-Switches gegen Gigabit-Switches getauscht werden. Terminiert: Stichtag 31.12.",
     "punkteliste": {
       "punkte": [
         {
@@ -1992,10 +1992,10 @@
     "gebiet": "A1",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein Betriebsrat eines IT-Projekts hat hohen Einfluss (kann Projekt blockieren) und niedriges Interesse (möchte nicht aktiv beteiligt sein). In welchen Quadrant der Power-Interest-Matrix fällt er und welche Strategie ist angemessen?",
+    "frage": "Der Betriebsrat eines Unternehmens hat hohen Einfluss auf ein IT-Projekt (er kann es blockieren) und niedriges Interesse (er möchte nicht laufend beteiligt sein). In welchen Quadranten der Power-Interest-Matrix fällt er und welche Strategie ist angemessen?",
     "optionen": [
       "Informieren: regelmäßige Updates per E-Mail, aber keine tiefe Einbindung in das Vorhaben",
-      "Zufriedenstellen: gezielt informieren, nicht verärgern, aber nicht in Entscheidungen einbeziehen",
+      "Zufriedenstellen: gezielt informieren, nicht verärgern, aber nicht mit laufenden Details überhäufen",
       "Eng managen: intensive Kommunikation, kurze Abstimmungswege und volle Beteiligung an allen Entscheidungen",
       "Beobachten: nur bei Bedarf informieren, ansonsten kein besonderer Aufwand für diesen Beteiligten im Projekt"
     ],
@@ -2027,7 +2027,7 @@
     "gebiet": "A5",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "Ein Support-Ticket durchläuft folgende Zustände: ___ (gerade eingegangen) → ___ (einem Bearbeiter zugeordnet, wartet) → ___ (Techniker arbeitet dran) → ___ (Lösung umgesetzt, wartet auf Kundenbestätigung) → ___ (Kunde bestätigt, archiviert).",
+    "frage": "Ein Support-Ticket durchläuft folgende Zustände: ___ (gerade eingegangen) → ___ (bestätigt, wartet auf einen Bearbeiter) → ___ (Techniker arbeitet dran) → ___ (Lösung umgesetzt, wartet auf Kundenbestätigung) → ___ (Kunde bestätigt, archiviert).",
     "luecken": [
       {
         "optionen": [
@@ -2075,7 +2075,7 @@
         "loesung": 1
       }
     ],
-    "erklaerungKurz": "Ticket-Lebenszyklus: Neu → Offen → In Bearbeitung → Gelöst → Geschlossen. Jeder Zustand hat eine Aufgabe (Aufnahme → Zuweisung → Arbeit → Implementierung → Abschluss).",
+    "erklaerungKurz": "Ticket-Lebenszyklus: Neu → Offen → In Bearbeitung → Gelöst → Geschlossen. Jeder Zustand hat eine Aufgabe (Aufnahme → Bestätigung → Arbeit → Lösung → Abschluss).",
     "erklaerungLang": "Das Ticketsystem strukturiert den Support-Prozess über feste Status.\n• Neu: Anfrage kommt an und wird erfasst.\n• Offen: bestätigt, wartet auf einen freien Techniker.\n• In Bearbeitung: Techniker diagnostiziert und hält das Ticket.\n• Gelöst: Workaround oder Fix umgesetzt; wartet auf Kundenbestätigung (oft 48 h).\n• Geschlossen: Kunde bestätigt, Problem gelöst.\nMerke: Geschlossene Tickets bilden die Wissensbasis für künftige ähnliche Fälle.",
     "verweis": "Modul 01, Abschnitt 1.3 – Ticketsystem und Lebenszyklus"
   },
@@ -2097,7 +2097,7 @@
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Ein IT-Helpdesk plant, einen Chatbot (KI-basiert) zur automatischen Ticket-Klassifizierung und FAQ-Beantwortung einzuführen. Nennen Sie zwei Chancen und zwei Grenzen dieser KI-Anwendung.",
-    "musterloesung": "Chancen: (1) Schnellere Ticket-Bearbeitung: Chatbot klassifiziert häufige Anfragen sofort, leitet richtig weiter, reduziert manuelle Eingabe. (2) 24/7-Verfügbarkeit: Chatbot antwortet nachts/am Wochenende, verbessert Kundenerlebnis. Grenzen: (1) Mehrdeutige oder komplexe Anfragen werden fehlinterpretiert, echte Techniker sind nötig. (2) Emotionale/kritische Tickets brauchen Empathie und Verständnis – KI erkennt Kundenfrust nicht zuverlässig (Stimmungsanalyse hilft nur begrenzt), Empathie fehlt.",
+    "musterloesung": "Chancen: (1) Schnellere Ticket-Bearbeitung: Chatbot klassifiziert häufige Anfragen sofort, leitet richtig weiter, reduziert manuelle Eingabe. (2) 24/7-Verfügbarkeit: Chatbot antwortet nachts/am Wochenende, verbessert Kundenerlebnis. Grenzen: (1) Mehrdeutige oder komplexe Anfragen werden fehlinterpretiert, echte Techniker sind nötig. (2) Emotionale/kritische Tickets brauchen Empathie und Verständnis – KI erkennt Kundenfrust nicht zuverlässig (Stimmungsanalyse hilft nur begrenzt), Empathie fehlt. Ebenfalls richtig als Grenze: Datenschutz – personenbezogene Daten dürfen nur sparsam und mit Auftragsverarbeitungsvertrag an einen externen KI-Dienst gehen.",
     "punkteliste": {
       "nennungen": 4,
       "punkte": [
@@ -2158,6 +2158,18 @@
               "Kundenfrust",
               "Mensch",
               "Kundenzufriedenheit"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Grenze: Datenschutz bei personenbezogenen Daten",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Datenschutz",
+              "DSGVO",
+              "personenbezogen"
             ]
           ]
         }
@@ -2480,8 +2492,8 @@
         }
       ]
     },
-    "erklaerungKurz": "Ein Sprint ist ein 1–4 Wochen langer Arbeitsblock mit fixem Umfang, Ziel ist ein getestetes, potenziell lieferbares Inkrement.",
-    "erklaerungLang": "Scrum zerlegt das Projekt in Sprints statt in lange, aufeinanderfolgende Phasen (wie Wasserfall). Jeder Sprint hat:\n• Planning: das Team wählt Features aus dem Product Backlog (der priorisierten Aufgabenliste).\n• Ausführung: tägliche Dailys, Fokus auf das Sprint-Ziel.\n• Review: Demo für die Stakeholder.\n• Retrospektive: das Team reflektiert Verbesserungen.\nMerke: Ergebnis jedes Sprints ist ein Inkrement (etwas Fertiges); geänderte Anforderungen kommen ins nächste Sprint Backlog – das macht Scrum flexibel und kundennah.",
+    "erklaerungKurz": "Ein Sprint ist ein 1–4 Wochen langer Arbeitsblock mit festem Sprint-Ziel; am Ende steht ein getestetes, potenziell lieferbares Inkrement.",
+    "erklaerungLang": "Scrum zerlegt das Projekt in Sprints statt in lange, aufeinanderfolgende Phasen (wie Wasserfall). Jeder Sprint hat:\n• Planning: das Team wählt Features aus dem Product Backlog (der priorisierten Aufgabenliste).\n• Ausführung: tägliche Dailys, Fokus auf das Sprint-Ziel.\n• Review: Demo für die Stakeholder.\n• Retrospektive: das Team reflektiert Verbesserungen.\nMerke: Ergebnis jedes Sprints ist ein Inkrement (etwas Fertiges); geänderte Anforderungen kommen ins Product Backlog und werden im nächsten Planning ausgewählt – das macht Scrum flexibel und kundennah.",
     "verweis": "Modul 01, Abschnitt 1.1 – Scrum und agile Methoden",
     "schluesselbegriffe": {
       "pflicht": [
@@ -2569,12 +2581,12 @@
     "typ": "mc",
     "schwierigkeit": 3,
     "rechner": true,
-    "frage": "Die Ammerland Pflegedienst gGmbH erstellt eine Vorkalkulation für ein Server-Upgrade. Material: 3.000 €, IT-Techniker 40 h à 95 €/h (höherer Satz für kritisches System), Konfiguration/Test 2.500 € pauschal. Angebotssumme (Netto)?",
+    "frage": "Die Ammerland Pflegedienst gGmbH erstellt eine Vorkalkulation für ein Server-Upgrade. Material: 3.000 €, IT-Techniker 40 h à 95 €/h (höherer Satz für kritisches System), Konfiguration/Test 2.500 € pauschal. Wie hoch ist die Angebotssumme (netto)?",
     "optionen": [
-      "3.000 + (40 × 95) + 2.500 = 9.300 €",
-      "3.000 + 40 + 95 + 2.500 = 5.635 €",
-      "3.000 + (40 × 95) = 6.800 €",
-      "(3.000 + 2.500) × 1,19 = 6.545 €"
+      "9.300 €",
+      "5.635 €",
+      "6.800 €",
+      "6.545 €"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -2685,7 +2697,7 @@
     "distraktorErklaerungen": [
       "Kritisch ist für Geschäftsprozess-Blockade (alle betroffen). Ein einzelner Nutzer + Workaround = nicht kritisch.",
       "",
-      "Der Impact ist niedrig, weil nur ein Nutzer betroffen ist und ein Workaround besteht; niedrig ist die Dringlichkeit nicht, er kann gerade nicht drucken.",
+      "Der Impact ist niedrig, weil nur ein Nutzer betroffen ist. Die Dringlichkeit ist dagegen mittel, nicht niedrig: An seinem Drucker geht nichts, er hat aber mit dem anderen Drucker einen Workaround.",
       "Weil ein Workaround bereitsteht (ein anderer Drucker), ist die Dringlichkeit nicht hoch. Und selbst bei hoher Dringlichkeit ergibt eine niedrige Auswirkung noch keine hohe Priorität – beide Achsen zählen."
     ],
     "erklaerungKurz": "Dringlichkeit (Urgency) = wie zeitkritisch (Workaround da = mittel). Auswirkung (Impact) = wie viele betroffen (nur ein Nutzer = niedrig). Kombination: Mittel + Niedrig = niedrige Priorität.",
@@ -2825,7 +2837,7 @@
     "frage": "Welche der folgenden Zielformulierungen ist vollständig SMART?",
     "optionen": [
       "Wir wollen die Mitarbeiterzufriedenheit im gesamten Unternehmen deutlich verbessern und dafür in nächster Zeit geeignete Maßnahmen ergreifen und begleiten.",
-      "Bis 30.06.2026 erhöhen wir die Netzwerk-Verfügbarkeit von 95 % auf 99 %, gemessen durch automatische Monitoring-Tools. Zielwert: höchstens 87,6 Stunden Ausfallzeit pro Jahr.",
+      "Bis zum 30.06. des kommenden Jahres erhöhen wir die Netzwerk-Verfügbarkeit von 95 % auf 99 %, gemessen durch automatische Monitoring-Tools. Zielwert: höchstens 87,6 Stunden Ausfallzeit pro Jahr.",
       "Wir möchten in den kommenden Jahren spürbar schneller wachsen als der Wettbewerb und unsere Marktposition in der gesamten Region weiter ausbauen.",
       "Die IT-Systeme sollen zuverlässiger werden, damit die Fachabteilungen zügig arbeiten können; die Umsetzung übernimmt die IT-Abteilung zeitnah in Eigenregie und berichtet regelmäßig."
     ],
@@ -2836,7 +2848,7 @@
       "Zu vage: „schneller“ hat kein Messkriterium.",
       "Zu vage: „zuverlässiger“ ist subjektiv; keine Metriken, kein Datum."
     ],
-    "erklaerungKurz": "Das Ziel mit 95 % → 99 % erfüllt alle fünf Punkte: (S) Spezifisch: Netzwerk-Verfügbarkeit; (M) Messbar: von 95 % auf 99 % via Monitoring; (A) Akzeptiert: mehr Zuverlässigkeit nützt allen; (R) Realistisch: 99 % ist mit moderner Infrastruktur erreichbar; (T) Terminiert: 30.06.2026.",
+    "erklaerungKurz": "Das Ziel mit 95 % → 99 % erfüllt alle fünf Punkte: (S) Spezifisch: Netzwerk-Verfügbarkeit; (M) Messbar: von 95 % auf 99 % via Monitoring; (A) Akzeptiert: mehr Zuverlässigkeit nützt allen; (R) Realistisch: 99 % ist mit moderner Infrastruktur erreichbar; (T) Terminiert: 30.06. des kommenden Jahres.",
     "erklaerungLang": "SMART-Ziele sind objektiv überprüfbar; ein schwammiges Ziel führt am Ende zu Streit, ob es erreicht wurde.\n• „Wir werden besser“ lässt sich nicht messen – ein gutes Ziel schon (per Messung oder Audit).\n• Die Grenze von 87,6 Stunden Ausfall pro Jahr ist konkret: 1 % von 8.760 Jahresstunden. (99,9 % wären 8,76 Stunden, 99,99 % nur 53 Minuten.)\n• Ohne Datum, Messkriterium oder Zielwert bleibt es ein Wunsch, kein Projektauftrag.\nMerke: Messbar + terminiert = überprüfbar.",
     "verweis": "Modul 01, Abschnitt 1.1 – SMART-Ziele"
   },
@@ -3059,7 +3071,7 @@
       "Das ist das Merkmal eines PSP.",
       "",
       "Kosten lassen sich per PSP pro Arbeitspaket budgetieren.",
-      "Der PSP grenzt die Arbeitspakete voneinander ab; aus dieser Abgrenzung ergibt sich, wer für welches Paket verantwortlich ist."
+      "Jedes Arbeitspaket im PSP hat eine verantwortliche Person; das hält seine Beschreibung fest."
     ],
     "erklaerungKurz": "PSP ist eine hierarchische Zerlegung (WAS wird getan), NICHT eine zeitliche Abfolge (WANN wird getan). Die zeitliche Reihenfolge kommt durch Netzplan oder Gantt-Diagramm.",
     "erklaerungLang": "Der PSP beantwortet „Was gehört wozu?“, der Zeitplan „Was kommt vor was?“.\n• PSP-Beispiel: Projekt → Hardware-Migration + Netzwerk-Upgrade + Datensicherung, jeweils in Arbeitspakete zerlegt.\n• Der PSP zeigt die Gliederung, aber KEINE Reihenfolge.\n• Netzplan oder Gantt zeigen die Abfolge: Hardware-Beschaffung (Woche 1) → Installation (Woche 2) → Test (Woche 3).\nMerke: PSP und Gantt nicht verwechseln – ein häufiger Anfängerfehler.",
@@ -3568,7 +3580,7 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Falsch: Start- und Endtermin sind festgelegt — damit ist die zeitliche Begrenzung erfüllt.",
+      "Falsch: Der Endtermin steht fest — damit ist die zeitliche Begrenzung erfüllt.",
       "Falsch: Für diesen Betrieb ist die Umstellung einmalig; sie ist kein Serienprodukt und keine wiederkehrende Routine.",
       "Falsch: Ein klares, definiertes Ziel liegt schriftlich vor. Das Merkmal verlangt keine Zielvereinbarung je Abteilung."
     ],
