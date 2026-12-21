@@ -57,6 +57,8 @@ Jede Frage vollständig lesen: `node tools/pool_query.js` bzw. den Block aus der
 - **Gegenprüfung vor dem Eintragen:** ein Subagent (`general-purpose`, `model: "sonnet"`) je Paket bekommt Fragen, Funde und neue Fassungen,
   löst jede geänderte Frage selbst und antwortet je Fund mit bestätigt/widerlegt samt Grund. Widerlegtes wird nicht umgesetzt. Bleiben beide
   uneins, kommt es mit beiden Gründen nach `offen.md`.
+- **Gesetz, Norm, Standard, Preis, Version als Beleg:** vor der Änderung per `WebSearch` nachschlagen und die Fundstelle (Adresse) in die Spalte
+  Beleg schreiben. Findet sich keine, steht dort „angenommen“, und die Frage kommt zusätzlich nach `offen.md`.
 - Gleiche ID behalten, auch beim Typwechsel. Löschen nur mit `tools/frage_loeschen.py` und nur, wenn eine bessere Frage dasselbe Lernziel deckt;
   im Zweifel stehen lassen und nach `offen.md`.
 - Neue Fragen: nur für Lücken aus L-KAT, höchstens 10 je Paket, Zahlen und Firma eigen, nach den Pool-Regeln.
@@ -81,3 +83,5 @@ eine Prüfregel nie abschwächen, damit sie grün wird. Ergebnis und Commit in `
 Zuerst `BERICHT.md` schreiben (auch jedes Mal, wenn ein Kontroll-Paket fertig wird, damit nie ein Bericht fehlt): Zahlen je Thema, die wichtigsten Funde,
 was der Nutzer entscheiden muss, was ungeprüft blieb. Danach neue Zeilen an `stand.txt` hängen, je 15 IDs, Kennung `Z001` …: zuerst alle geänderten und neuen
 Fragen aus `aenderungen.txt`, dann Stufe 4 und 3, Rechenfragen und Freitext. Alle 20 Pakete ein `K`-Paket. Prüfer in Z sieht nur die Frage, nicht den alten Grund.
+Im zweiten Durchgang nur noch echte Fehler ändern (falsch, mehrdeutig, Lösung verraten, Bewertung lehnt Richtiges ab), nichts mehr umformulieren.
+Je Frage höchstens ein zweiter Durchgang; eine Frage, die schon in einem Z-Paket stand, kommt in kein weiteres.
