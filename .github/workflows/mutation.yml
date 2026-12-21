@@ -2,13 +2,20 @@ name: Mutation
 
 # N43 M3 (E71, 27.11.2026, BUILD_LOG 303): Mutationstest (Stryker) fuer kern/ + server/ als Zeitplan-Job.
 # * Naechtlich und von Hand vor jedem Release (`gh workflow run Mutation --ref main`).
-# * Laeuft ueber `tools/stryker_lauf.sh` (heilt die inPlace-Umschreibungen) mit `neu/stryker.config.json`;
-#   die inkrementelle Datei wird im Actions-Cache gehalten - ohne Aenderung in kern/server ist der Lauf kurz,
-#   der erste Lauf ist voll (am PC 1,8-2,9 h mit 6 Arbeitern, BUILD_LOG-Archiv).
-# * Urteil per `tools/stryker_wert.js` gegen `thresholds.break`: darunter (oder ohne Wert) ist der Job rot und
+# * Laeuft ueber `tools/stryker_lauf.sh` (heilt die inPlace-Umschreibungen) mit `neu/stryker.config.json`.
+# * Urteil per `tools/stryker_wert.js` gegen `thresholds.break`: darunter (oder ohne Wert) ist der Lauf rot und
 #   es gibt EIN offenes Issue „Mutationstest unter Schwelle“ - weitere rote Laeufe kommentieren dort, statt neue
 #   Issues anzulegen (eins je Ursache, nicht je Lauf).
-# * Rechte wie in ci.yml: Vorgabe keine, der Job nennt, was er braucht; Actions am vollen SHA.
+# * Rechte wie in ci.yml: Vorgabe keine, jeder Job nennt, was er braucht; Actions am vollen SHA.
+#
+# BUILD_LOG 430 (Nutzer-Entscheid 21.12.2026): in Teile zerlegt. Ein Job darf hoechstens 360 Min. laufen; der volle
+# Lauf brauchte 336 Min. (17.12.) bzw. ~411 (20.12., Abbruch am Limit). Und actions/cache sicherte den Zwischenstand
+# nur nach gruenem Job - jede Nacht begann mit demselben Rueckstand.
+# * plan:   `tools/stryker_teile.js plan` rechnet die Teilezahl JEDES MAL neu (mindestens 4; mehr, sobald ein Teil
+#           ohne Zwischenstand das Budget von 200 Min. sprengen wuerde) und verteilt die Dateien nach Mutantenzahl.
+# * teil:   je Teil ein Job (Matrix), alle mit demselben gemeinsamen Zwischenstand, `--mutate` = Dateien des Teils.
+# * gesamt: fuehrt Zwischenstand und Bericht zusammen, sichert den Zwischenstand IMMER (auch bei rotem Urteil),
+#           misst die Rate fuer den naechsten Plan, faellt das Urteil, legt `mutation-json` ab (Plan referenz M4).
 on:
   schedule:
     - cron: "37 2 * * *"
@@ -21,13 +28,65 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  stryker:
-    name: Stryker kern/ + server/
+  plan:
+    name: Plan (Teile)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      teile: ${{ steps.plan.outputs.teile }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      # Gemeinsamer Zwischenstand; `stryker-inc-` ist der Schluessel vor BUILD_LOG 430 (gleicher Pfad, gleiches Format).
+      - name: Zwischenstand aus dem Cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: _to_delete/helfer/stryker/incremental.json
+          key: stryker-inc2-${{ github.run_id }}
+          restore-keys: |
+            stryker-inc2-
+            stryker-inc-
+      - name: Gemessene Rate aus dem Cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: _to_delete/helfer/stryker/meta.json
+          key: stryker-meta-${{ github.run_id }}
+          restore-keys: stryker-meta-
+      - name: Plan
+        id: plan
+        run: |
+          s=_to_delete/helfer/stryker
+          mkdir -p "$s"
+          node tools/stryker_teile.js plan --basis "$s/incremental.json" --meta "$s/meta.json" --aus "$s/plan.json" | tee "$s/plan.txt"
+          { echo "### Mutationstest: Plan"; echo; echo '```'; cat "$s/plan.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          echo "teile=$(node tools/stryker_teile.js teile "$s/plan.json")" >> "$GITHUB_OUTPUT"
+      - name: Plan und Zwischenstand weitergeben
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: stryker-basis
+          path: _to_delete/helfer/stryker/
+          if-no-files-found: error
+          retention-days: 3
+
+  teil:
+    name: Stryker Teil ${{ matrix.teil }}
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 340
     permissions:
       contents: read
-      issues: write   # ein Issue bei Abfall unter die Schwelle
+    strategy:
+      fail-fast: false
+      matrix:
+        teil: ${{ fromJSON(needs.plan.outputs.teile) }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -42,34 +101,120 @@ jobs:
       - name: Install neu/ dependencies
         working-directory: neu
         run: npm ci --no-fund --no-audit --loglevel=error
-      - name: Inkrementelle Datei aus dem Cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Plan und Zwischenstand holen
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: stryker-basis
+          path: _to_delete/helfer/stryker
+      - name: Stryker
+        env:
+          TEIL: ${{ matrix.teil }}
+        run: |
+          s=_to_delete/helfer/stryker
+          mutate=$(node tools/stryker_teile.js mutate "$s/plan.json" "$TEIL") || exit 2
+          set +e
+          bash tools/stryker_lauf.sh --concurrency "$(nproc)" --mutate "$mutate" 2>&1 | tee "$s/lauf.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          node tools/stryker_teile.js messen "$s/lauf.log" --aus "$s/messung.json"
+          echo "Stryker rc $rc"
+          # Ein Wert unter der Schwelle (rc 1) wird erst im Gesamt-Job beurteilt; rot ist der Teil nur ohne Bericht.
+          test -s "$s/mutation.json"
+      - name: Ergebnis des Teils ablegen
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: stryker-teil-${{ matrix.teil }}
+          path: |
+            _to_delete/helfer/stryker/mutation.json
+            _to_delete/helfer/stryker/incremental.json
+            _to_delete/helfer/stryker/messung.json
+          if-no-files-found: warn
+          retention-days: 3
+
+  gesamt:
+    name: Stryker kern/ + server/ (gesamt)
+    needs: [plan, teil]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write   # ein Issue bei Abfall unter die Schwelle
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Plan und alten Zwischenstand holen
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: stryker-basis
+          path: _to_delete/helfer/stryker
+      - name: Ergebnisse der Teile holen
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: stryker-teil-*
+          path: _to_delete/helfer/teile
+      - name: Zusammenfuehren
+        id: zus
+        run: |
+          s=_to_delete/helfer/stryker; t=_to_delete/helfer/teile; z=_to_delete/helfer/zus
+          mkdir -p "$z"
+          inc=(); mut=(); mess=(); fehlt=""
+          for n in $(node tools/stryker_teile.js teile "$s/plan.json" | tr -d '[]' | tr ',' ' '); do
+            d="$t/stryker-teil-$n"
+            # Zwischenstand: neuer des Teils, sonst der alte - in beiden Faellen nur die Dateien dieses Teils.
+            q="$d/incremental.json"; [ -s "$q" ] || q="$s/incremental.json"
+            if [ -s "$q" ]; then node tools/stryker_teile.js filtern "$s/plan.json" "$n" "$q" "$z/inc_$n.json"; inc+=("$z/inc_$n.json"); fi
+            if [ -s "$d/mutation.json" ]; then
+              node tools/stryker_teile.js filtern "$s/plan.json" "$n" "$d/mutation.json" "$z/mut_$n.json"; mut+=("$z/mut_$n.json")
+            else fehlt="$fehlt $n"; fi
+            if [ -s "$d/messung.json" ]; then mess+=("$d/messung.json"); fi
+          done
+          if [ ${#inc[@]} -gt 0 ]; then node tools/stryker_teile.js zusammen "$z/incremental.json" "${inc[@]}" && cp "$z/incremental.json" "$s/incremental.json"; fi
+          if [ ${#mut[@]} -gt 0 ]; then node tools/stryker_teile.js zusammen "$s/mutation.json" "${mut[@]}"; fi
+          node tools/stryker_teile.js rate "$s/meta.json" "${mess[@]}"
+          echo "fehlt=${fehlt# }" >> "$GITHUB_OUTPUT"
+      # Immer sichern - auch bei rotem Urteil; sonst beginnt jede Nacht mit demselben Rueckstand (BUILD_LOG 429).
+      - name: Zwischenstand sichern
+        if: always() && hashFiles('_to_delete/helfer/stryker/incremental.json') != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: _to_delete/helfer/stryker/incremental.json
-          key: stryker-inc-${{ github.run_id }}
-          restore-keys: stryker-inc-
-
-      - name: Stryker
-        id: lauf
-        run: |
-          set +e
-          bash tools/stryker_lauf.sh --concurrency "$(nproc)"
-          echo "rc=$?" >> "$GITHUB_OUTPUT"
+          key: stryker-inc2-${{ github.run_id }}
+      - name: Rate sichern
+        if: always() && hashFiles('_to_delete/helfer/stryker/meta.json') != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: _to_delete/helfer/stryker/meta.json
+          key: stryker-meta-${{ github.run_id }}
       - name: Urteil
         id: urteil
-        if: always()
+        env:
+          FEHLT: ${{ steps.zus.outputs.fehlt }}
+          TEILE: ${{ needs.teil.result }}
         run: |
           schwelle=$(node -p "require('./neu/stryker.config.json').thresholds.break")
-          set +e
-          aus=$(node tools/stryker_wert.js _to_delete/helfer/stryker/mutation.json --schwelle "$schwelle")
-          rc=$?
+          if [ -n "$FEHLT" ]; then
+            aus="Kein Gesamtwert: Teil(e) $FEHLT ohne Bericht (Teile: $TEILE) - Zwischenstand der fertigen Teile ist gesichert."
+            rc=2
+          else
+            set +e
+            aus=$(node tools/stryker_wert.js _to_delete/helfer/stryker/mutation.json --schwelle "$schwelle")
+            rc=$?
+            set -e
+          fi
           echo "$aus"
-          { echo "### Mutationstest"; echo; echo "$aus"; echo; echo "Stryker rc ${{ steps.lauf.outputs.rc }} · Urteil rc $rc"; } >> "$GITHUB_STEP_SUMMARY"
-          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          { echo "### Mutationstest"; echo; echo "$aus"; echo; echo "Urteil rc $rc"; } >> "$GITHUB_STEP_SUMMARY"
           { echo "zeile<<ENDE"; echo "$aus"; echo "ENDE"; } >> "$GITHUB_OUTPUT"
-          [ "$rc" = 0 ] && [ "${{ steps.lauf.outputs.rc }}" = 0 ]
+          [ "$rc" = 0 ]
       # Plan referenz M4 (Nutzer-Entscheid 17.12.2026, BUILD_LOG 428): mutation.json (killedBy je Mutant, perTest)
-      # als Artefakt ablegen - vorher ging sie mit dem Runner verloren. Abholen: gh run download <id> -n mutation-json
+      # als Artefakt ablegen. Abholen: gh run download <id> -n mutation-json
       - name: mutation.json ablegen
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -86,7 +231,7 @@ jobs:
           LAUF: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           titel="Mutationstest unter Schwelle"
-          text=$(printf '%s\n\nStryker rc %s · Lauf: %s\n' "${ZEILE:-kein Ergebnis}" "${{ steps.lauf.outputs.rc }}" "$LAUF")
+          text=$(printf '%s\n\nLauf: %s\n' "${ZEILE:-kein Ergebnis}" "$LAUF")
           nr=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$titel\" in:title" --json number --jq '.[0].number // empty')
           if [ -n "$nr" ]; then gh issue comment "$nr" --repo "$GITHUB_REPOSITORY" --body "$text"
           else gh issue create --repo "$GITHUB_REPOSITORY" --title "$titel" --body "$text"; fi

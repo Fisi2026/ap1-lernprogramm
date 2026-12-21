@@ -3,17 +3,17 @@
  "aufgaben": [
   {
    "id": "A153",
-   "titel": "Mutation-Nachtlauf nach dem Merge von BUILD_LOG 429 von Hand starten (`gh workflow run Mutation --ref main`): Probelauf grün (Zeittest rechenweg 6/7 unter Stryker 30 s), Artefakt `mutation-json` da",
+   "titel": "Mutation in Teilen (BUILD_LOG 430): ersten Lauf auswerten – Plan-Zusammenfassung (Teilezahl), je Teil Laufzeit unter 340 Min., Gesamt-Job: Zwischenstand gesichert (Cache stryker-inc2-), Rate gemessen, Artefakt `mutation-json` da",
    "status": "offen",
    "wer": "chat",
-   "beleg": "BUILD_LOG 429"
+   "beleg": "BUILD_LOG 429/430"
   },
   {
    "id": "A154",
    "titel": "Mutation-Laufzeit: voller Lauf 336 Min. (17.12.) bzw. Abbruch am `timeout-minutes: 340` (20.12.); der Cache der inkrementellen Datei wird nur nach grünem Lauf gesichert, darum seit 15.12. Fast-Volllauf; Wert 87,33 % < 91 % – Nutzer fragen (Zeitlimit hoch, Cache auch bei Rot sichern oder Lauf teilen), Empfehlung vorher messen",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 429"
+   "beleg": "BUILD_LOG 430 (Aufteilung, Nutzer 21.12.)"
   },
   {
    "id": "A152",

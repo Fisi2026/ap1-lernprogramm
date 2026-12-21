@@ -295,3 +295,7 @@ Werkzeuge: `tools/requirements-werkzeuge.txt` (mit Hashes, `bash tools/einrichte
 `node tools/hooks/git_riegel.js` ....... **PreToolUse-Hook** (seit 26.11.2026, BUILD_LOG 296; eingetragen in `.claude/settings.json`, Matcher
                                      `Bash|PowerShell|mcp__Training_Shell__run`): sperrt direktes `git commit` (nur `tools/gitc.sh`) und jeden Force-Push, rc 2.
 `... --probe` ........................ 18 Faelle, 7 muessen sperren (Commit-Texte in Anfuehrungszeichen und Heredocs bleiben frei); `check.sh` 4e17 faehrt sie.
+`node tools/stryker_teile.js plan` ... **Mutationstest in Teile zerlegen** (BUILD_LOG 430, Nachtlauf `mutation.yml`): Teilezahl jedes Mal neu
+                                     (mindestens 4, mehr wenn ein Teil kalt ueber 200 Min. kaeme; Rate 31,7/Min. gemessen 17.12., danach aus
+                                     den Laeufen), Dateien nach Mutantenzahl verteilt. Dazu `mutate`, `teile`, `filtern`, `zusammen`, `messen`, `rate`.
+`... --probe` ........................ 16 Faelle (Glob, Gewichte, Teilezahl, Ober-/Untergrenze, Filtern, Zusammen, Messen, Rate); Datei doppelt muss rot sein.
