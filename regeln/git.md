@@ -319,3 +319,12 @@ gemeinsamen Notizordner oder unter `_to_delete/helfer/<auftrag>/`. Das gilt für
 `.github/workflows/mutation.yml` jede Nacht läuft (cron `37 2 * * *`) und `src/kern/**` ohnehin mitnimmt.
 ►► **Regel:** Kein lokaler Stryker-Lauf und kein zusätzlicher `workflow_dispatch`, auch nicht je Paket. Den Wert (Schwelle 91 %) liest die Leitung aus dem
 nächsten Nachtlauf nach dem Merge; überlebende Mutanten in neuen Dateien gehen als Auftrag in die nächste Runde. Ausnahme nur auf Zuruf des Nutzers.
+
+### 21.12.2026 – Übergabe in EINEN Kanal, egal welches Konto weiterarbeitet (BUILD_LOG 432)
+⛔ **Beleg (Nutzer, 21.12.2026):** „können wir Postfach nicht so machen das die Übergabe so geht das es egal ist wer weiterarbeitet“. Bis dahin hieß die
+Regel (06.12.) „an gmail = PR 1, an web.de = PR 2“ – der Absender musste den Nachfolger kennen. Gemessen dabei: `tools/postfach.sh start` las mit
+`per_page=100` nur die ERSTE Seite; PR #2 hatte 106 Kommentare, der Start zeigte die Einträge 98–100 statt der neuesten (die Übergaben L82–L85 vom 17.12. fehlten).
+►► **Regel (Nutzer-Entscheid 21.12.2026, AskUserQuestion „Ein Übergabe-Kanal“):** Jede Übergabe geht als Kommentar in **Issue #3 „an nächste Leitung“**
+(`gh issue comment 3 --repo Fisi2026/ap1-postfach --body-file <datei>`, Cloud: REST `issues/3/comments`). `tools/postfach.sh start` (Start-Hook) zeigt den
+neuesten Kommentar dort ganz oben und liest alle Kanäle von der letzten Seite. PR #1/#2 bleiben Weckkanäle für Nachrichten an eine bestimmte laufende
+Leitung. Hebt den Übergabe-Teil des Blocks 06.12. („an gmail = PR 1, an web.de = PR 2“) auf; der Skill `fisi-lernapp` (`uebergabe.md` Schritt 6) folgt mit der nächsten Plugin-Version – bis dahin gilt das Repo.
