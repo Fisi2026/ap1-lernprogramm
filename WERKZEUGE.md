@@ -90,6 +90,9 @@ Hilfsskript hier nachsehen** – am 28.07. entstanden acht Wegwerf-Skripte, eine
 #                              ins Archiv, Ersatztext in den Kopf, **Gegenprobe eingebaut** (jede
 #                              nicht leere Zeile muss im Archiv ODER im neuen Kopf stehen).
 #                              ⛔ **Schreibt nie bei Verlust.** Loest die Handarbeit vom 03./04.09. ab.
+#   `python3 tools/regelkern.py --pruefe|--probe|--gegenprobe ALT NEU` .. **Regelkern + Belege** (A156, 21.12.2026):
+#                              jeder Beleg-Block in `regeln/belege/<thema>.md` hat einen Kernsatz in `regeln/<thema>.md` oder
+#                              ist „aufgehoben … durch …“; `--gegenprobe` = jede Zeile von ALT steht in NEU (`git:<rev>:<pfad>` geht). Wächter 4e21.
 #   `bash tools/umgebung.sh` . Umgebungsbefund (meldet auch, ob der Spiegel WARM oder KALT ist)
 #   `python3 tools/befunde_index.py --pruefe --setze` .. erzeugt `docs/befunde/BEFUNDE_INDEX.md`; `waechter_zusicherung.py` prueft die Pool-Waechter
 #   `bash tools/start.sh --neuer-chat <konto>` .. **DER CHAT-START IN EINEM AUFRUF:** Umgebung,

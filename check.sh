@@ -217,6 +217,7 @@ billige_guards(){
     4e18_dora \
     4e19_wichtigkeit \
     4e20_wissenspunkte \
+    4e21_regelkern \
     4e13_geheimnisse \
     4e14_veroeffentlichung \
     4f_buildlog \
@@ -269,7 +270,7 @@ if [ "$MODUS" = "block" ] && [ "$FEHLER" -eq 0 ]; then rm -rf "$BLOCK_WORK"; fi
 #   er ab - dann ist der volle Lauf Pflicht. ⛔ neu/, pool/, v2/, tools/*.sh, check.sh selbst: NIE doku.
 if [ "$MODUS" = "doku" ]; then
   DOKU_FREMD="$(git status --porcelain --untracked-files=all 2>/dev/null | cut -c4- | sed 's/.* -> //' \
-    | grep -v -E '^(_to_delete/|tools/plugin/)' | grep -v -E '^([^/]+|regeln/[^/]+|entscheide/[^/]+)\.md$' )
+    | grep -v -E '^(_to_delete/|tools/plugin/)' | grep -v -E '^([^/]+|regeln/[^/]+|regeln/belege/[^/]+|entscheide/[^/]+)\.md$' )
 $(git status --porcelain --untracked-files=all 2>/dev/null | cut -c4- | sed 's/.* -> //' | grep -E '^0[1-8]_[^/]*\.md$')"
   # A67 / E094 V7b (09.12.2026): die Kursdateien 0[1-8]_*.md liegen als tabellen/kurs.ts in der App -> nie doku.
   DOKU_FREMD="$(printf '%s\n' "$DOKU_FREMD" | grep -v '^$' || true)"

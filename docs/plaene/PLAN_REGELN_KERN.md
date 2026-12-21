@@ -59,6 +59,14 @@ Aufgehobene Regeln stehen nicht im Kern, sondern nur als Beleg mit Vermerk „au
 4. Messen: Zeichen vorher/nachher; Wächter grün.
 5. Mit Nutzer-OK dieselbe Runde für `messen.md`, `pool.md`, `bruecke.md` – je eigener Commit.
 6. Skill-Text (`fisi-lernapp`, Tabelle „Was lesen“) folgt mit der nächsten Plugin-Version (zusammen mit A155; Bump vorher erfragen).
+7. **Am PC (Nutzer-Entscheid 21.12.2026: „auch noch planen am PC doctor zu machen“):** in einer Claude-Code-Sitzung im Training-Repo
+   `/doctor prompt-audit` laufen lassen (Anthropic Doku „Memory“, Abschnitt „Audit your instruction files“: findet veraltete Anweisungen,
+   Verweise auf fehlende Dateien, Widersprüche). Erwarteter Fund: Skill `uebergabe.md` Schritt 6 (PR 1/2) gegen Issue #3. Ergebnis als Datei
+   unter `docs/befunde/`, Funde je mit Nutzer-Entscheid. Zuerst nach `regeln/git.md`, danach je geteilter Datei erneut.
+
+**Stand 21.12.2026 (BUILD_LOG 434):** Schritte 1–4 für `regeln/git.md` erledigt – 36.539 → 14.983 Zeichen (330 → 120 Zeilen), Gegenprobe 0,
+Wächter 4e21 grün (27 Belege, 1 aufgehoben), Gegenprüfer 8 Funde eingearbeitet, Nutzer-Entscheid „Übernehmen“. Abgleich mit Best practices / Memory /
+Context Engineering in BUILD_LOG 434. Offen: Schritt 5 (`messen.md`, `pool.md`, `bruecke.md`), 6, 7.
 
 ## 6. Offen / nicht gemessen
 

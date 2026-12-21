@@ -10,4 +10,4 @@ paths:
   - "wrangler.jsonc"
 ---
 # Commit, Push, Release, Auslieferung
-Pflicht vorher: `regeln/git.md` GANZ lesen. Einen Version-Bump vorher beim Nutzer erfragen.
+Pflicht vorher: `regeln/git.md` (Regelkern) GANZ lesen; `regeln/belege/git.md` nur, wenn eine Regel geändert oder angezweifelt wird. Einen Version-Bump vorher beim Nutzer erfragen.
