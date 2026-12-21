@@ -94,3 +94,24 @@ Ergebnis je Frage in `zweitpruefung.txt`: ID, `bestaetigt` / `berichtigt` / `une
 geänderte Fragen bekommen danach noch ein Z-Paket.
 
 **Schluss:** Ist auch das fertig, `BERICHT.md` abschließen, eine leere Datei `SCHLUSS` anlegen und pushen. Danach beendet `lauf.py` jeden weiteren Lauf sofort.
+
+## 7. Faire Bewertung offener Antworten (B, P; Nutzer-Auftrag 22.12.2026: „Bewertung zu streng“)
+Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwartete Schlagwort fehlt. Eine falsche bekommt sie weiterhin nicht.
+- **B1:** Websuche nach Quellen zur Korrektur der AP1: Prüfungsordnung, Hinweise der IHK, ZPA und AkA, Korrekturrichtlinien, Berichte von Prüfern.
+  Fragen: Punkte je Teilaspekt, sinngemäße Antworten, Folgefehler, „nennen“ gegen „erläutern“, zu viele Nennungen, Stichworte statt Sätze,
+  Rechtschreibung. Nach `BEWERTUNG.md`: Regel, Quelle mit Adresse, belegt oder angenommen, und was daraus für die App folgt. Nur sinngemäß, keine
+  Prüfungstexte abschreiben.
+- **B2:** Stand lesen: `neu/src/kern/freitext.ts`, `freitext-synonyme.ts`, `neutypen/begriffe.ts`, `neutypen/punkteliste.ts`, `tools/mess_freitext.js`,
+  `docs/befunde/ZUGPROBE_2026-12.md` (Stichwortsalat galt bei 151 von 151 Fragen als richtig). Die App schlägt Punkte vor, der Lerner bestätigt.
+  Testsatz für 40 Fragen quer durch die Themen, geschrieben von einem Subagenten, der nur die Frage sieht, nicht die Schlagwörter: je 3 richtige in
+  eigenen Worten, 1 halbe, 2 falsche, 1 Wortsalat. Ein zweiter Subagent urteilt wie ein Prüfer nach BEWERTUNG.md. Als `bewertung_testsatz.json`
+  sichern, danach nicht mehr ändern. Messwerte: zu Unrecht abgelehnt, zu Unrecht anerkannt.
+- **B3:** Wege vergleichen und den besten umsetzen: mehr Umschreibungen je Kernpunkt, Kernpunkt statt Pflichtwort, Folgefehler, klare Anzeige „nicht
+  erkannt, prüfe selbst“ statt „falsch“, leichteres Bestätigen neben Kernpunkt und Musterlösung. Die Kalibrierung in `freitext.ts` darf dafür
+  geändert werden, `freitext.gleichheit.test.ts` dann mit Begründung nachziehen. Abnahme am Testsatz: zu Unrecht abgelehnt deutlich weniger, zu Unrecht
+  anerkannt nicht mehr als vorher; vorher und nachher in `funde/B3.md`. Bewertung durch eine KI im Netz nur als Vorschlag nach `funktionen.md`
+  (Kosten, Datenschutz, Offline), nicht bauen.
+- **P:** je Frage die Kernpunkte nach BEWERTUNG.md, übliche Umschreibungen und Punkte prüfen und ergänzen; je Frage 3 richtige und 2 falsche Antworten
+  durch die Bewertung schicken. Bis B3 fertig ist, ergänzen F-Pakete nur Begriffe und bauen an der Bewertung nichts um.
+- **T:** jede Rechenfrage: vollständiger Weg mit Formel, Einsetzen, Zwischenwert, Einheit; Erklärung nennt den typischen Fehler und sein falsches Ergebnis.
+- **G:** neue Fälle stehen als `neu` in `aenderungen.txt` und zusätzlich mit einem Satz in `offen.md`, weil der Nutzer sie einzeln freigibt.
