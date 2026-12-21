@@ -81,7 +81,8 @@ def main(a):
     jetzt = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     if len(a) == 2 and a[0] == "start" and a[1] in ("web.de", "gmail"):
         d = lies()
-        grund = entscheide(d, a[1], jetzt)
+        schluss = os.path.exists(os.path.join(HIER, "SCHLUSS"))
+        grund = "alles fertig (Datei SCHLUSS)" if schluss else entscheide(d, a[1], jetzt)
         if grund:
             print("NICHTS TUN:", grund)
             return 3

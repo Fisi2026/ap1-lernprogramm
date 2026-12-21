@@ -6,9 +6,12 @@ Unklares kommt nach `offen.md`, dann weiter.
 
 ## 1. Entscheide des Nutzers
 - Umfang in der Reihenfolge von `stand.txt`: alle Fragen und Fälle, Lehrtext und Katalog, App, Regeln und Werkzeuge.
-- Selbst ändern erlaubt: Fragen neu fassen, Fragetyp wechseln, neue Fragen schreiben, doppelte entfernen, Lehrtext berichtigen,
+- Selbst ändern erlaubt: Fragen neu fassen, neue Fragen schreiben, doppelte entfernen, Lehrtext berichtigen,
   App-Fehler beheben, Aussehen und Bedienung verbessern.
 - Alles nur auf dem Sammelzweig. Kein PR, kein Merge, kein Push auf main, kein Release, kein Version-Bump: live entscheidet der Nutzer am Ende.
+- **Fragetyp nicht wechseln, nur vorschlagen** (22.12.2026): ID, alter und neuer Typ, Grund und fertige neue Fassung nach `typvorschlaege.md`.
+- **Doppelt prüfen** (22.12.2026): Jede geänderte Frage wird ein zweites Mal unabhängig geprüft (Z-Pakete). Der Nutzer sieht danach nur die
+  wichtigen: geänderte Lösungen, neue und gelöschte Fragen, Uneiniges. Dafür muss die Spalte `Art` stimmen.
 - Opus prüft und schreibt, Sonnet prüft jeden Fund und jede Änderung gegen.
 - Das Wochenlimit darf ganz verbraucht werden: erst web.de, danach übernimmt gmail (regelt `lauf.py`).
 - Eine Handy-Nachricht am Tag. Sind alle Pakete fertig: zweiter Durchgang (Abschnitt 6).
@@ -59,13 +62,13 @@ Jede Frage vollständig lesen: `node tools/pool_query.js` bzw. den Block aus der
   uneins, kommt es mit beiden Gründen nach `offen.md`.
 - **Gesetz, Norm, Standard, Preis, Version als Beleg:** vor der Änderung per `WebSearch` nachschlagen und die Fundstelle (Adresse) in die Spalte
   Beleg schreiben. Findet sich keine, steht dort „angenommen“, und die Frage kommt zusätzlich nach `offen.md`.
-- Gleiche ID behalten, auch beim Typwechsel. Löschen nur mit `tools/frage_loeschen.py` und nur, wenn eine bessere Frage dasselbe Lernziel deckt;
+- Gleiche ID behalten, Typ nicht ändern. Löschen nur mit `tools/frage_loeschen.py` und nur, wenn eine bessere Frage dasselbe Lernziel deckt;
   im Zweifel stehen lassen und nach `offen.md`.
 - Neue Fragen: nur für Lücken aus L-KAT, höchstens 10 je Paket, Zahlen und Firma eigen, nach den Pool-Regeln.
 - Nach Pool-Änderungen `node tools/validate_pool.js` und die betroffene Suite (`bash tools/suite.sh <name>`).
 - Eine Fehlerart, die mehr als einmal vorkommt, als Zeile in `lehren.md` und poolweit nachsuchen.
 
-`aenderungen.txt` (Tabulator-getrennt): Zeit, Paket, ID, Art (`loesung` `text` `typ` `neu` `geloescht` `verweis` `tippfehler` `kurs` `app` `aussehen`), Feld,
+`aenderungen.txt` (Tabulator-getrennt): Zeit, Paket, ID, Art (`loesung` `text` `neu` `geloescht` `verweis` `tippfehler` `kurs` `app` `aussehen`), Feld,
 vorher und nachher (je höchstens 200 Zeichen), Grund, Beleg. Danach sieht der Nutzer durch – ohne Zeile keine Änderung.
 
 ## 4. Lehrtext und App
@@ -85,3 +88,9 @@ was der Nutzer entscheiden muss, was ungeprüft blieb. Danach neue Zeilen an `st
 Fragen aus `aenderungen.txt`, dann Stufe 4 und 3, Rechenfragen und Freitext. Alle 20 Pakete ein `K`-Paket. Prüfer in Z sieht nur die Frage, nicht den alten Grund.
 Im zweiten Durchgang nur noch echte Fehler ändern (falsch, mehrdeutig, Lösung verraten, Bewertung lehnt Richtiges ab), nichts mehr umformulieren.
 Je Frage höchstens ein zweiter Durchgang; eine Frage, die schon in einem Z-Paket stand, kommt in kein weiteres.
+Ergebnis je Frage in `zweitpruefung.txt`: ID, `bestaetigt` / `berichtigt` / `uneinig`, Grund.
+
+**Dritte Phase:** Sind alle Z-Pakete fertig, den Inhalt von `phase3.txt` einmal an `stand.txt` hängen und abarbeiten. Dort gefundene neue oder
+geänderte Fragen bekommen danach noch ein Z-Paket.
+
+**Schluss:** Ist auch das fertig, `BERICHT.md` abschließen, eine leere Datei `SCHLUSS` anlegen und pushen. Danach beendet `lauf.py` jeden weiteren Lauf sofort.

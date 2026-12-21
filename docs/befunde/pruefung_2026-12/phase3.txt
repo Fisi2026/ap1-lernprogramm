@@ -1,0 +1,19 @@
+X01	Simulation	offen	0	3 Prüfungssimulationen Teil 1 komplett durchspielen wie ein mittlerer Prüfling: Zeit, Punkte, Mischung, Auswertung mit eigenem Urteil vergleichen	-
+X02	Simulation	offen	0	3 weitere mit schwachem und starkem Prüfling; Abbruch, Neuladen und Zeitablauf mittendrin	-
+X03	Bewertung	offen	0	Freitext und Erklären, erste Hälfte: je Frage 3 richtige in eigenen Worten, 2 halbe, 2 falsche Antworten durch die Bewertung schicken	-
+X04	Bewertung	offen	0	Freitext und Erklären, zweite Hälfte, wie zuvor	-
+X05	Bewertung	offen	0	Zahleneingaben aller Rechentypen: Komma, Punkt, Einheit, Leerzeichen, Rundung, Tausenderpunkt	-
+X06	Bewertung	offen	0	Netzplan, Gantt, Subnetz, Speicher und Nutzwert gegen eine eigene, unabhängig geschriebene Rechnung mit Zufallswerten prüfen	-
+X07	Lernweg	offen	0	4 Wochen Lernen simulieren (schwach, mittel, stark): Wiederholungen, liegengebliebene Themen, Anzeige der Prüfungsreife	-
+X08	Bilder	offen	0	Alle Bildfragen: stimmt das gezeichnete Bild mit Frage, Lösung und Alternativtext überein, hell und dunkel lesbar?	-
+X09	Begriffe	offen	0	Ein Begriff je Sache über Fragen, Kurs, Spickzettel und App; Abweichungen angleichen	-
+X10	Lehrtext	offen	0	Spickzettel gegen Kurs und Katalog: fehlt Prüfungswichtiges, steht Überflüssiges darin?	-
+X11	App	offen	0	Robustheit: beschädigter, voller oder alter Lernstand, Import und Export, Offline mitten in der Prüfung, zwei offene Fenster	-
+X12	App	offen	0	Neuer Nutzer: die ersten 10 Minuten am Handy (390 px) und am PC durchgehen, Stolperstellen beheben	-
+X13	App	offen	0	Andere Browser: Hauptwege in Firefox und WebKit (Playwright), falls installierbar	-
+X14	Code	offen	0	neu/src: doppelter, toter und unnötig verwickelter Code; nur verhaltensgleiche Verbesserungen mit vorhandenen oder neuen Tests	-
+X15	Code	offen	0	Fehlende Tests: wichtige Wege in neu/src/kern ohne Test finden und Tests schreiben, die bei einem eingebauten Fehler rot werden	-
+X16	Code	offen	0	Überlebende Mutanten aus dem jüngsten Bericht lesen (nichts starten) und sinnvolle Tests ergänzen	-
+X17	Werkzeuge	offen	0	Laufzeit von check.sh und Tests messen, Zeitfresser finden, Beschleunigung ohne Verlust einer Prüfung	-
+X18	Werkzeuge	offen	0	tools/ und docs/: ungenutzte Skripte, tote Verweise, Doppeltes; nur Liste, nichts löschen	-
+X19	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben, BERICHT.md abschließen	-
