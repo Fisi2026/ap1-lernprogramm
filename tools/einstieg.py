@@ -70,9 +70,7 @@ def baue():
          "", "## 3. Naechster Griff (letzter BUILD_LOG-Eintrag)", ""] + offen + ["", nutzer] + [
          "", "## 4. Die harten Grenzen der Bruecke", "",
          "* Jeder Aufruf **60 s** - alles Laengere per `nohup` im Hintergrund, auf die `.fertig`-Marke warten.",
-         "* Jeder Aufruf **~8190 Zeichen** - STILL gekuerzt, Rueckgabewert 0. Ueber 4000 Zeichen",
-         "  schliesst der Befehl mit einer eigenen Zeile `#ENDE`; ueber ~6000 in Stuecken schreiben,",
-         "  danach `wc -c` lesen.",
+         "* Befehle ueber 4000 Zeichen schliessen mit einer eigenen Zeile `#ENDE`, sonst lehnt der Server ab.",
          "* Tests, Bau, git und Push laufen ueber die **Training Shell**, nicht ueber `device_bash`.",
          "", "## 5. Arbeitsregeln (Kurztitel - Volltext in START_PROMPT.md Abschnitt 5)", ""] + \
         entkommentiere(regeln) + [

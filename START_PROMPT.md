@@ -70,7 +70,7 @@
 # ══ DER STAND STEHT IN GENAU DIESEN ZWEI ZEILEN – NIRGENDWO SONST IN DIESER DATEI. ══
 # **APP_VERSION 2.14.39 · app-sw ap1-app-2.14.39 · Pool 1623 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
 # **LIVE beim Lerner: v2.14.39 · committet auf main: v2.14.39 · PUSH DURCH**
-# ►►► **TRAINING SHELL, `device_bash`, 60-s- und 8190-Zeichen-Deckel, Verknüpfung je Chat:** `regeln/bruecke.md`.
+# ►►► **TRAINING SHELL, `device_bash`, 60-s-Deckel, `#ENDE` über 4000 Zeichen, Verknüpfung je Chat:** `regeln/bruecke.md`.
 #   ►► https://ap1-lernprogramm.fisi2026lernapp.workers.dev · Stand-Guard, Tag als Live-Beleg, Bump-Regel: `regeln/git.md`.
 # ►►► **DER NEUBAU `neu/` (React+TS) IST DIE APP** (seit N29, 24.09.; gerechnet wird seit N34 in `neu/src/kern`) – `SCHIENE_NEU.md`, Plan+Entscheide `docs/plaene/PLAN_NEUBAU.md`; WIE gebaut, geprüft und ausgeliefert wird: ARBEITSANLEITUNG unter N25 in `docs/plaene/PLAN_NEUBAU.md`. Die zwei Standzeilen oben gelten IHM; die alte App liegt nur als Referenz in `referenz/`. **Der nächste Griff steht NUR in der Schlusszeile „Damit offen" des letzten BUILD_LOG-Eintrags.**
 # ►►► **ÜBERGABE: SCHRITT 1 IST DER PUSH-STAND** – Rezept, Belege und Verbote in `regeln/git.md`. Pool-Stand: `regeln/pool.md`.
@@ -160,7 +160,7 @@
 #   PFLICHT: eine Steuer- oder Protokolldatei suchen → `regeln/dateien.md`
 #   PFLICHT: einen Nutzer-Entscheid festhalten (ab E072 je eine Datei) → `entscheide/README.md`
 #   PFLICHT: ein Mess- oder Hilfsskript schreiben wollen → `WERKZEUGE.md` (es gibt es meist schon)
-#   PFLICHT: am Neubau `neu/` arbeiten → `SCHIENE_NEU.md` und `docs/plaene/PLAN_NEUBAU.md`
+#   PFLICHT: am Neubau `neu/` arbeiten → `SCHIENE_NEU.md`, aus `docs/plaene/PLAN_NEUBAU.md` Abschnitt 4 und die Arbeitsanleitung N25
 #   PFLICHT: Agenten einsetzen → `tools/plugin/fisi/skills/fisi-lernapp/agenten.md`; Ausgaben kürzen, Tooling-Fallstricke → `TASKLIST.md`
 #   PFLICHT: eine Inhaltsrunde (Katalog-Luecken) planen oder fahren → `docs/plaene/PLAN_INHALT.md`
 #   ⚠️ **Im Zweifel lesen.** Eine Lehre, die man nicht gelesen hat, wird wiederholt – belegt fünfmal.

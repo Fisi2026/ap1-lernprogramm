@@ -753,7 +753,7 @@ Sie stehen ausführlich in `SCHIENE_NEU.md` Abschnitt 5; hier die, an denen dies
 
 1. `START_PROMPT.md` — die Einstiegsdatei des ganzen Projekts
 2. `SCHIENE_NEU.md` — was der Neubau ist, die zehn Bereiche, wie gemessen wird, die Werkzeugfallen
-3. **diese Datei** — was entschieden ist und was noch ansteht
+3. **diese Datei**, nur Abschnitt 4 und die Arbeitsanleitung unter N25; der Rest zum Nachschlagen, was entschieden ist
 4. `BUILD_LOG.md`, letzter Eintrag — wie weit es ist („Damit offen: …")
 5. Beim Arbeiten an N25: die **Arbeitsanleitung** unter N25 (Ablauf A, Verträge B, Ziele C, Wächter D)
 

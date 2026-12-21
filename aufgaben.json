@@ -2,11 +2,19 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
-   "id": "A172",
-   "titel": "Repo `ap1-postfach`: `README.md` und `EINRICHTUNG.md` nennen noch PR #1/#2 – auf Issue #3 umstellen (Nutzer-Entscheid 21.12.; Commit mit `git -C <…/ap1-postfach> commit`, der Riegel lässt es seit BUILD_LOG 440 durch)",
+   "id": "A173",
+   "titel": "Skill `fisi-lernapp` richtigstellen (Audit P1–P3, `docs/befunde/BEFUNDE_PROMPT_AUDIT_2026-12-21.md`): Werkzeug-Release nicht mehr „nur über die Training Shell“ (dazu `regeln/git.md` Abschnitt Release; vorher messen, ob es im eigenen Bash läuft), Satz zur Skill-Liste, Satz „jeder Nachricht [limits]“ – mit der nächsten Plugin-Version, Bump vorher erfragen",
    "status": "offen",
    "wer": "chat",
-   "beleg": "BUILD_LOG 440"
+   "beleg": "BUILD_LOG 441"
+  },
+  {
+   "id": "A172",
+   "titel": "Repo `ap1-postfach`: `README.md` und `EINRICHTUNG.md` nennen noch PR #1/#2 – auf Issue #3 umstellen (Nutzer-Entscheid 21.12.; Commit mit `git -C <…/ap1-postfach> commit`, der Riegel lässt es seit BUILD_LOG 440 durch)",
+   "status": "erledigt",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 440",
+   "erledigt": "BUILD_LOG 441 (ap1-postfach PR 4 gemergt)"
   },
   {
    "id": "A171",
@@ -117,9 +125,10 @@
   {
    "id": "A157",
    "titel": "Am PC `/doctor prompt-audit` im Training-Repo – der Nutzer tippt den Befehl, Nutzer-Entscheid 21.12.: ja (Plan `docs/plaene/PLAN_REGELN_KERN.md` Schritt 7; Ergebnis nach `docs/befunde/`, Funde je Nutzer-Entscheid)",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 434"
+   "beleg": "BUILD_LOG 434",
+   "erledigt": "BUILD_LOG 441 (docs/befunde/BEFUNDE_PROMPT_AUDIT_2026-12-21.md; Nutzer: F1–F7 und F9)"
   },
   {
    "id": "A156",
