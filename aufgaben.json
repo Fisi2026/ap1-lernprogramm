@@ -2,6 +2,20 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
+   "id": "A153",
+   "titel": "Mutation-Nachtlauf nach dem Merge von BUILD_LOG 429 von Hand starten (`gh workflow run Mutation --ref main`): Probelauf grün (Zeittest rechenweg 6/7 unter Stryker 30 s), Artefakt `mutation-json` da",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 429"
+  },
+  {
+   "id": "A154",
+   "titel": "Mutation-Laufzeit: voller Lauf 336 Min. (17.12.) bzw. Abbruch am `timeout-minutes: 340` (20.12.); der Cache der inkrementellen Datei wird nur nach grünem Lauf gesichert, darum seit 15.12. Fast-Volllauf; Wert 87,33 % < 91 % – Nutzer fragen (Zeitlimit hoch, Cache auch bei Rot sichern oder Lauf teilen), Empfehlung vorher messen",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 429"
+  },
+  {
    "id": "A152",
    "titel": "Plan referenz M4: nach dem nächsten Nachtlauf `gh run download <id> -n mutation-json` (Artefakt seit BUILD_LOG 428), je Mutant `killedBy` auswerten (Mutanten, die nur ein Gleichheitstest tötet), Ergebnis in `docs/plaene/PLAN_REFERENZ_ABLOESEN.md`; dann Stufe 2 (W/G/B, AskUserQuestion mit gemessener Empfehlung). Dieselbe Datei liefert den Mutationswert von `src/kern/neutypen` (A142)",
    "status": "offen",
