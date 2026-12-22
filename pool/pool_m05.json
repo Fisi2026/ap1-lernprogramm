@@ -612,7 +612,7 @@
     "typ": "mc",
     "schwierigkeit": 2,
     "optionen": [
-      "Zertifizierung ist ein formales Verfahren, bei dem eine akkreditierte externe Stelle prüft, ob ein Unternehmen die Anforderungen von ISO 9001 erfüllt. Das Zertifikat wird bei Bestehen für 3 Jahre vergeben und danach jährlich durch Überwachungsaudits überprüft.",
+      "Zertifizierung ist ein formales Verfahren, bei dem eine akkreditierte externe Stelle prüft, ob ein Unternehmen die Anforderungen von ISO 9001 erfüllt. Das Zertifikat wird bei Bestehen für 3 Jahre vergeben und in dieser Zeit jährlich durch Überwachungsaudits überprüft.",
       "Zertifizierung ist ein interner Prozess, bei dem das Unternehmen in Eigenregie überprüft, ob die Anforderungen der ISO 9000 erfüllt sind, und sich das Ergebnis anschließend selbst bescheinigt. Ein so erteiltes Zertifikat ist mehrere Jahre gültig und wird danach erneuert.",
       "Eine Zertifizierung muss jedes Jahr vollständig neu beantragt werden und wird vom Unternehmen selbst durchgeführt. Externe Auditoren sind daran nicht beteiligt; es genügt, die eigenen Prüfergebnisse bei der zuständigen Kammer einzureichen.",
       "Zertifizierung ist eine einmalige Überprüfung durch eine externe Stelle. Ist das Zertifikat erst einmal erteilt, sind Überwachungsaudits nur bei Beanstandungen notwendig; es bleibt ansonsten fünf Jahre ohne weitere Nachweise bestehen."
@@ -625,7 +625,7 @@
       "Überwachungsaudits finden jährlich statt und das Zertifikat gilt 3 Jahre."
     ],
     "erklaerungKurz": "Zertifizierung nach ISO 9001 ist ein formales Verfahren durch externe, akkreditierte Stellen. Das Zertifikat ist 3 Jahre gültig und wird durch jährliche Überwachungsaudits bestätigt.",
-    "erklaerungLang": "Die Zertifizierung erteilt ein externer, akkreditierter Auditor; das Zertifikat gilt 3 Jahre.\n• Der Auditor prüft objektiv, ob das Unternehmen alle Anforderungen von ISO 9001 erfüllt (ISO = International Organization for Standardization).\n• Bei erfolgreichem Audit erhält das Unternehmen ein Zertifikat, das für 3 Jahre gültig ist.\n• Während dieser Zeit führt die Zertifizierungsstelle jährlich Überwachungsaudits durch.\n• Das ist nicht nur für Kunden ein Vertrauenssignal, sondern auch eine Geschäftsanforderung bei vielen großen Auftraggebern.\nMerke: Zertifizierung ist ein formales Qualitätsmerkmal, das Vertrauen schafft.",
+    "erklaerungLang": "Das Zertifikat erteilt eine externe, akkreditierte Zertifizierungsstelle; es gilt 3 Jahre.\n• Ihr Auditor prüft objektiv, ob das Unternehmen alle Anforderungen von ISO 9001 erfüllt (ISO = International Organization for Standardization).\n• Bei erfolgreichem Audit erhält das Unternehmen ein Zertifikat, das für 3 Jahre gültig ist.\n• Während dieser Zeit führt die Zertifizierungsstelle jährlich Überwachungsaudits durch.\n• Das ist nicht nur für Kunden ein Vertrauenssignal, sondern auch eine Geschäftsanforderung bei vielen großen Auftraggebern.\nMerke: Zertifizierung ist ein formales Qualitätsmerkmal, das Vertrauen schafft.",
     "verweis": "Modul 05, Abschnitt 5.1, Zertifizierung",
     "frage": "Welche Aussage zur ISO-9001-Zertifizierung ist korrekt?"
   },
@@ -916,7 +916,7 @@
       "Nach der 10er-Regel ist Fehlerbehebung im Feld deutlich teurer als Prävention."
     ],
     "erklaerungKurz": "Qualitätskosten setzen sich aus Fehlerverhütung (Prävention), Prüfung und Fehlerbehebung zusammen. Prävention ist wirtschaftlich vorteilhaft (10er-Regel).",
-    "erklaerungLang": "Das Qualitätskostenmodell in der Industrie teilt sich auf drei Säulen auf.\n• Fehlerverhütungskosten = Aufwendungen zur Vermeidung von Fehlern, z.B. Checklisten, Schulung, standardisierte Prozesse, Prüfmittel.\n• Prüfkosten = Kosten für Qualitätskontrolle und Tests.\n• Fehlerkosten = Kosten für die Behebung fehlerhafter Produkte oder Dienstleistungen.\n• Die 10er-Regel besagt: Ein Euro in Prävention spart etwa 10 Euro in Fehlerbehebung.\n• Das ist die ökonomische Grundlage für Investitionen in Qualitätsmanagementsysteme.\nMerke: Im Beispiel der Vennekamp Elektromotoren GmbH ist die Checkliste eine Fehlerverhütungsmaßnahme, die langfristig Geld spart.",
+    "erklaerungLang": "Das Qualitätskostenmodell in der Industrie teilt sich auf drei Säulen auf.\n• Fehlerverhütungskosten = Aufwendungen zur Vermeidung von Fehlern, z.B. Checklisten, Schulung, standardisierte Prozesse, Aufbau einer Testumgebung.\n• Prüfkosten = Kosten für Qualitätskontrolle und Tests.\n• Fehlerkosten = Kosten für die Behebung fehlerhafter Produkte oder Dienstleistungen.\n• Die 10er-Regel besagt: Ein Euro in Prävention spart etwa 10 Euro in Fehlerbehebung.\n• Das ist die ökonomische Grundlage für Investitionen in Qualitätsmanagementsysteme.\nMerke: Im Beispiel der Vennekamp Elektromotoren GmbH ist die Checkliste eine Fehlerverhütungsmaßnahme, die langfristig Geld spart.",
     "verweis": "Modul 05, Abschnitt 5.1 — Qualitätskosten und Kostensparen durch Prävention"
   },
   {
@@ -1048,7 +1048,7 @@
     "gebiet": "A3",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "Ein Testprotokoll für die Arbeitsplatzeinrichtung muss folgende Pflichtinformationen enthalten: Prüfdatum, Name des ___ , alle Prüfpunkte mit ihrem Ergebnis (OK/Fehler), sowie als Gesamtergebnis die ___ (ja oder nein).",
+    "frage": "Ein Testprotokoll für die Arbeitsplatzeinrichtung muss folgende Pflichtinformationen enthalten: Prüfdatum, Name des ___, alle Prüfpunkte mit ihrem Ergebnis (OK/Fehler), sowie als Gesamtergebnis die ___ (ja oder nein).",
     "luecken": [
       {
         "optionen": [
@@ -2223,10 +2223,10 @@
     "distraktorErklaerungen": [
       "",
       "Falsch: Interne Audits (Selbstbewertung) und externe Audits (Fremd-Bewertung durch akkreditierte Stelle) sind grundsätzlich unterschiedlich. Das Unternehmen kann sich nicht „eins aussuchen“.",
-      "Falsch: Interne Audits sind sehr wertvoll als kontinuierliche Selbstkontrolle. Sie ermöglichen frühzeitige Erkennung von Problemen vor dem externen Audit.",
-      "Das externe Audit ist Voraussetzung für das Zertifikat."
+      "Falsch: Die ISO 9001 verlangt selbst interne Audits. Sie decken Probleme schon vor dem externen Audit auf.",
+      "Die Norm verlangt interne Audits in geplanten Abständen; einen Dreimonatstakt schreibt sie nicht vor. Das externe Audit ist Voraussetzung für das Zertifikat."
     ],
-    "erklaerungKurz": "Interne Audits = Selbstkontrolle des Unternehmens. Externe Audits = unabhängige Prüfung durch akkreditierte Stelle. Beide sind sinnvoll.",
+    "erklaerungKurz": "Interne Audits = Selbstkontrolle des Unternehmens. Externe Audits = unabhängige Prüfung durch akkreditierte Stelle. Für das Zertifikat sind beide nötig.",
     "erklaerungLang": "Das Audit-System der ISO 9001 arbeitet auf zwei Ebenen: intern zur Vorbereitung, extern für das Zertifikat.\n• Interne Audits sind ein Werkzeug des Unternehmens selbst (ISO = International Organization for Standardization).\n• Ein geschulter interner Auditor oder ein Team prüft in geplanten Abständen – meist jährlich – die eigenen Prozesse und Dokumentationen gegen die ISO 9001-Anforderungen.\n• So findet das Unternehmen Schwachstellen und kann Korrekturmaßnahmen einleiten, bevor der externe Auditor kommt.\n• Externe Audits sind Prüfungen durch eine akkreditierte, unabhängige Zertifizierungsstelle; der externe Auditor prüft objektiv, ob das Unternehmen tatsächlich die ISO 9001-Anforderungen erfüllt.\n• Bei Bestehen wird das Zertifikat ausgestellt, danach folgen jährliche Überwachungsaudits.\nMerke: Beide Audit-Arten zusammen gewährleisten, dass Qualität kontinuierlich gelebt wird, nicht nur für die Zertifizierung.",
     "verweis": "Modul 05, Abschnitt 5.1 — Interne und externe Audits im Zertifizierungsprozess"
   },
@@ -2247,7 +2247,7 @@
     "gebiet": "A3",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "Eine ___ prüft, ob ein Produkt oder Prozess die technische Spezifikation erfüllt. Eine ___ prüft, ob das Produkt dem eigentlichen Geschäftszweck des Kunden dient. Beide Verfahren sind notwendig: Wenn nur das erste durchgeführt wird, ist das Risiko hoch, dass ein ___ Produkt entsteht, das den Spezifikationen entspricht, aber für den Kunden wertlos ist.",
+    "frage": "Eine ___ prüft, ob ein Produkt oder Prozess die technische Spezifikation erfüllt. Eine ___ prüft, ob das Produkt dem eigentlichen Geschäftszweck des Kunden dient. Beide Verfahren sind notwendig: Wenn nur das erste durchgeführt wird, ist das Risiko hoch, dass ein zwar ___, für den Kunden aber wertloses Produkt entsteht.",
     "luecken": [
       {
         "optionen": [
@@ -2271,7 +2271,7 @@
         "optionen": [
           "fehlerhaftes",
           "unbrauchbares",
-          "funktional korrektes",
+          "technisch korrektes",
           "mangelhaftes"
         ],
         "loesung": 2
@@ -3031,7 +3031,7 @@
       4
     ],
     "erklaerungKurz": "Ins Testprotokoll gehören Testfall-ID, Datum und Tester, Soll- und Ist-Ergebnis sowie die Testumgebung – so wird der Test nachvollziehbar und reproduzierbar.",
-    "erklaerungLang": "Ein Testprotokoll dokumentiert die Testdurchführung nachvollziehbar und reproduzierbar.\n• Testfall-Nummer und Bezeichnung.\n• Datum und Tester.\n• Erwartetes und tatsächliches Ergebnis.\n• Status: bestanden oder nicht bestanden.\n• Testumgebung mit Versionsangaben – nur so lässt sich ein Fehler später unter gleichen Bedingungen nachstellen.\n• Persönliche Daten wie Gehälter gehören nicht hinein.\nMerke: Eine Garantie auf Fehlerfreiheit kann Testen grundsätzlich nicht liefern – Tests zeigen die Anwesenheit von Fehlern, nie deren Abwesenheit.",
+    "erklaerungLang": "Ein Testprotokoll dokumentiert die Testdurchführung nachvollziehbar und reproduzierbar.\n• Testfall-Nummer und Bezeichnung.\n• Datum und Tester.\n• Erwartetes und tatsächliches Ergebnis.\n• Status: bestanden oder nicht bestanden.\n• Testumgebung mit Versionsangaben – nur so lässt sich ein Fehler später unter gleichen Bedingungen nachstellen.\n• Projektkosten, Stundensätze und Lizenzschlüssel gehören nicht hinein.\nMerke: Eine Garantie auf Fehlerfreiheit kann Testen grundsätzlich nicht liefern – Tests zeigen die Anwesenheit von Fehlern, nie deren Abwesenheit.",
     "verweis": "Modul 05, Abschnitt 5.2 – Testprotokoll & Mängeldokumentation",
     "distraktorErklaerungen": [
       "",

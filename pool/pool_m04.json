@@ -8660,7 +8660,7 @@
     "gebiet": "A3",
     "typ": "mehrfach",
     "schwierigkeit": 3,
-    "frage": "Die Eingabemaske der Sundhoff Sozialverband e.V. soll barrierefrei gestaltet werden. Welche Maßnahmen verbessern die Barrierefreiheit? (Mehrfachauswahl)",
+    "frage": "Die Eingabemaske des Sundhoff Sozialverband e.V. soll barrierefrei gestaltet werden. Welche Maßnahmen verbessern die Barrierefreiheit? (Mehrfachauswahl)",
     "optionen": [
       "Ausreichende Farbkontraste zwischen Text und Hintergrund verwenden",
       "Die komplette Bedienung auch per Tastatur (ohne Maus) ermöglichen",
@@ -9739,7 +9739,8 @@
         "prompt": "Zeige alle aktiven Verbindungen und lauschenden Ports rein numerisch an.",
         "akzeptiert": [
           "netstat -an",
-          "netstat -na"
+          "netstat -na",
+          "netstat -ano"
         ]
       },
       {
@@ -9779,6 +9780,8 @@
           "ip addr",
           "ip address",
           "ip addr show",
+          "ip address show",
+          "ip a show",
           "ip a s"
         ]
       },
@@ -9795,6 +9798,7 @@
           "ip r",
           "ip route",
           "ip route show",
+          "ip route list",
           "ip r s"
         ]
       }
@@ -10377,7 +10381,7 @@
     ],
     "erklaerungKurz": "Die Schleife multipliziert die Zahlen von 1 bis 5 auf und berechnet so 5 Fakultät.",
     "erklaerungLang": "Die Schleife berechnet die Fakultät 5! als fortlaufendes Produkt.\n• produkt wird zu Beginn auf 1 gesetzt.\n• In jedem Durchlauf wird produkt mit dem aktuellen i multipliziert: 1*1=1, 1*2=2, 2*3=6, 6*4=24, 24*5=120.\n• Nach dem letzten Durchlauf (i=5) steht in produkt das Ergebnis 120, also 5!.\nMerke: Fakultät n! = Produkt aller Zahlen von 1 bis n.",
-    "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Schleifen und Rekursion",
+    "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Zählschleife",
     "wissenspunkt": {
       "id": "M04-schreibtischtest",
       "naehe": "kern"
@@ -10517,7 +10521,7 @@
     "gebiet": "A3",
     "typ": "trace",
     "schwierigkeit": 3,
-    "frage": "Aufgabenstellung: Ermittle per Schreibtischtest den kleinsten Wert der Liste und dokumentiere jeden Vergleich.",
+    "frage": "Aufgabenstellung: Ermittle per Schreibtischtest den kleinsten Wert der Liste (das erste Element hat den Index 1) und dokumentiere jeden Vergleich.",
     "code": [
       "Liste = [7, 3, 9, 2, 5]",
       "min = Liste[1]",
@@ -10641,7 +10645,7 @@
     "gebiet": "A3",
     "typ": "trace",
     "schwierigkeit": 2,
-    "frage": "Aufgabenstellung: Zähle per Schreibtischtest, wie viele gerade Zahlen in der Liste enthalten sind.",
+    "frage": "Aufgabenstellung: Zähle per Schreibtischtest, wie viele gerade Zahlen in der Liste enthalten sind (das erste Element hat den Index 1).",
     "code": [
       "Liste = [1, 2, 3, 4, 5, 6]",
       "zaehler = 0",
@@ -10770,7 +10774,7 @@
     "gebiet": "A3",
     "typ": "trace",
     "schwierigkeit": 3,
-    "frage": "Aufgabenstellung: Berechne den größten gemeinsamen Teiler nach dem Euklid-Verfahren (Subtraktionsmethode) per Schreibtischtest.",
+    "frage": "Aufgabenstellung: Berechne den größten gemeinsamen Teiler nach dem Euklid-Verfahren (Subtraktionsmethode) per Schreibtischtest. Schreibe die Ausgabe in der Form a=…, b=….",
     "code": [
       "Eingabe: a = 24, b = 18",
       "SOLANGE a <> b:",
@@ -11026,7 +11030,7 @@
     "gebiet": "A3",
     "typ": "trace",
     "schwierigkeit": 3,
-    "frage": "Aufgabenstellung: Berechne den laufenden Mittelwert der Werteliste per Schreibtischtest.",
+    "frage": "Aufgabenstellung: Berechne den laufenden Mittelwert der Werteliste per Schreibtischtest (das erste Element hat den Index 1).",
     "code": [
       "Werte = [10, 20, 30, 40]",
       "summe = 0",
@@ -11088,7 +11092,7 @@
     "gebiet": "A3",
     "typ": "trace",
     "schwierigkeit": 3,
-    "frage": "Aufgabenstellung: Verfolge den Sortierdurchlauf mit Tausch zweier Variablen per Schreibtischtest (das erste Element hat den Index 1).",
+    "frage": "Aufgabenstellung: Verfolge den Sortierdurchlauf mit Tausch zweier Variablen per Schreibtischtest (das erste Element hat den Index 1). Trage bei „getauscht“ ja oder nein ein und schreibe die Liste ohne Klammern, z. B. 5,2,8,1.",
     "code": [
       "Liste = [5, 2, 8, 1]",
       "FÜR i = 1 BIS 3:",
@@ -12477,7 +12481,7 @@
         }
       ]
     },
-    "erklaerungKurz": "Wird zuerst die höhere Schwelle geprüft, reicht eine Kette. Wird zuerst >= 100 geprüft, muss >= 500 darin verschachtelt sein.",
+    "erklaerungKurz": "Wird zuerst die höhere Schwelle geprüft, reicht eine Kette. Wird zuerst >= 100 geprüft, muss >= 500 darin verschachtelt sein oder als eigene Prüfung danach folgen.",
     "alternativ": [
       {
         "art": "folge",
@@ -12749,9 +12753,169 @@
             "punkte": 0.5
           }
         ]
+      },
+      {
+        "art": "folge",
+        "kinder": [
+          {
+            "art": "anweisung",
+            "text": "Eingabe betrag",
+            "id": "b1",
+            "punkte": 0.5
+          },
+          {
+            "art": "anweisung",
+            "text": "rabatt := 0",
+            "id": "b6",
+            "punkte": 1
+          },
+          {
+            "art": "wenn",
+            "bed": "betrag >= 100",
+            "ja": [
+              {
+                "art": "anweisung",
+                "text": "rabatt := 5",
+                "id": "b5",
+                "punkte": 1
+              }
+            ],
+            "nein": [],
+            "id": "b4",
+            "punkte": 1
+          },
+          {
+            "art": "wenn",
+            "bed": "betrag >= 500",
+            "ja": [
+              {
+                "art": "anweisung",
+                "text": "rabatt := 10",
+                "id": "b3",
+                "punkte": 1
+              }
+            ],
+            "nein": [],
+            "id": "b2",
+            "punkte": 1
+          },
+          {
+            "art": "anweisung",
+            "text": "Ausgabe betrag * (100 - rabatt) / 100",
+            "id": "b7",
+            "punkte": 0.5
+          }
+        ]
+      },
+      {
+        "art": "folge",
+        "kinder": [
+          {
+            "art": "anweisung",
+            "text": "rabatt := 0",
+            "id": "b6",
+            "punkte": 1
+          },
+          {
+            "art": "anweisung",
+            "text": "Eingabe betrag",
+            "id": "b1",
+            "punkte": 0.5
+          },
+          {
+            "art": "wenn",
+            "bed": "betrag >= 100",
+            "ja": [
+              {
+                "art": "anweisung",
+                "text": "rabatt := 5",
+                "id": "b5",
+                "punkte": 1
+              }
+            ],
+            "nein": [],
+            "id": "b4",
+            "punkte": 1
+          },
+          {
+            "art": "wenn",
+            "bed": "betrag >= 500",
+            "ja": [
+              {
+                "art": "anweisung",
+                "text": "rabatt := 10",
+                "id": "b3",
+                "punkte": 1
+              }
+            ],
+            "nein": [],
+            "id": "b2",
+            "punkte": 1
+          },
+          {
+            "art": "anweisung",
+            "text": "Ausgabe betrag * (100 - rabatt) / 100",
+            "id": "b7",
+            "punkte": 0.5
+          }
+        ]
+      },
+      {
+        "art": "folge",
+        "kinder": [
+          {
+            "art": "anweisung",
+            "text": "Eingabe betrag",
+            "id": "b1",
+            "punkte": 0.5
+          },
+          {
+            "art": "wenn",
+            "bed": "betrag >= 100",
+            "ja": [
+              {
+                "art": "anweisung",
+                "text": "rabatt := 5",
+                "id": "b5",
+                "punkte": 1
+              }
+            ],
+            "nein": [
+              {
+                "art": "anweisung",
+                "text": "rabatt := 0",
+                "id": "b6",
+                "punkte": 1
+              }
+            ],
+            "id": "b4",
+            "punkte": 1
+          },
+          {
+            "art": "wenn",
+            "bed": "betrag >= 500",
+            "ja": [
+              {
+                "art": "anweisung",
+                "text": "rabatt := 10",
+                "id": "b3",
+                "punkte": 1
+              }
+            ],
+            "nein": [],
+            "id": "b2",
+            "punkte": 1
+          },
+          {
+            "art": "anweisung",
+            "text": "Ausgabe betrag * (100 - rabatt) / 100",
+            "id": "b7",
+            "punkte": 0.5
+          }
+        ]
       }
     ],
-    "erklaerungLang": "Mehrere Schwellen werden als verschachtelte Verzweigung (Alternative) im Struktogramm abgebildet.\n• Zuerst die höhere Schwelle prüfen: betrag >= 500 gibt 10 %, sonst betrag >= 100 gibt 5 %, sonst 0 %.\n• Prüft man zuerst betrag >= 100, muss die Prüfung >= 500 darin verschachtelt werden.\n• Ein Rabatt von 5 % bei 500 € ist falsch; betrag > 500 wäre falsch, weil genau 500 € schon 10 % erhält.\nMerke: Bei gestaffelten Schwellen die Reihenfolge der Prüfungen beachten.",
+    "erklaerungLang": "Mehrere Schwellen werden als verschachtelte Verzweigung (Alternative) im Struktogramm abgebildet.\n• Zuerst die höhere Schwelle prüfen: betrag >= 500 gibt 10 %, sonst betrag >= 100 gibt 5 %, sonst 0 %.\n• Prüft man zuerst betrag >= 100, muss die Prüfung >= 500 darin verschachtelt werden oder als eigene Prüfung danach folgen; sie überschreibt dann die 5 %.\n• Ein Rabatt von 5 % bei 500 € ist falsch; betrag > 500 wäre falsch, weil genau 500 € schon 10 % erhält.\nMerke: Bei gestaffelten Schwellen die Reihenfolge der Prüfungen beachten.",
     "verweis": "Modul 04, Abschnitt 4.7 – Struktogramm und Programmablaufplan",
     "wichtigkeit": {
       "ap1": 1,
@@ -12832,7 +12996,8 @@
         "prompt": "Zeige alle aktiven TCP-Verbindungen und Listening-Ports mit numerischen Adressen an (Windows).",
         "akzeptiert": [
           "netstat -an",
-          "netstat -a -n"
+          "netstat -a -n",
+          "netstat -ano"
         ]
       },
       {
@@ -12868,14 +13033,16 @@
       {
         "prompt": "Zeige die vollständige lokale Routing-Tabelle des Windows-Rechners an.",
         "akzeptiert": [
-          "route print"
+          "route print",
+          "netstat -r"
         ]
       },
       {
         "prompt": "Zeige die physikalischen MAC-Adressen aller Netzwerkadapter des Windows-Rechners an.",
         "akzeptiert": [
           "getmac",
-          "getmac /v"
+          "getmac /v",
+          "ipconfig /all"
         ]
       },
       {
@@ -12961,7 +13128,8 @@
         "prompt": "Prüfe das Laufwerk C: auf Fehler und behebe gefundene Fehler automatisch (Windows).",
         "akzeptiert": [
           "chkdsk c: /f",
-          "chkdsk c: /f /r"
+          "chkdsk c: /f /r",
+          "chkdsk c: /r"
         ]
       },
       {
@@ -13001,7 +13169,9 @@
           "ip addr",
           "ip address",
           "ip addr show",
-          "ip address show"
+          "ip address show",
+          "ip a show",
+          "ip a s"
         ]
       },
       {
@@ -13009,7 +13179,9 @@
         "akzeptiert": [
           "ip r",
           "ip route",
-          "ip route show"
+          "ip route show",
+          "ip route list",
+          "ip r s"
         ]
       },
       {
@@ -13058,7 +13230,8 @@
       {
         "prompt": "Verfolge den Weg der Pakete zu www.example.de über alle Zwischenstationen (Linux).",
         "akzeptiert": [
-          "traceroute www.example.de"
+          "traceroute www.example.de",
+          "tracepath www.example.de"
         ]
       },
       {
@@ -13158,7 +13331,10 @@
       {
         "prompt": "Zeige den Inhalt des aktuellen Verzeichnisses in einer detaillierten Langansicht (mit Rechten, Eigentümer, Größe) an (Linux).",
         "akzeptiert": [
-          "ls -l"
+          "ls -l",
+          "ls -la",
+          "ls -lh",
+          "ls -lah"
         ]
       }
     ],
@@ -13201,7 +13377,8 @@
         "prompt": "Kopiere das Verzeichnis /daten inklusive aller Unterverzeichnisse rekursiv nach /daten_sicherung (Linux).",
         "akzeptiert": [
           "cp -r /daten /daten_sicherung",
-          "cp -R /daten /daten_sicherung"
+          "cp -R /daten /daten_sicherung",
+          "cp -a /daten /daten_sicherung"
         ]
       }
     ],
@@ -13247,7 +13424,9 @@
           "grep \"error\" /var/log/syslog",
           "grep error /var/log/syslog",
           "grep -r \"error\" /var/log/syslog",
-          "grep -r error /var/log/syslog"
+          "grep -r error /var/log/syslog",
+          "grep -n \"error\" /var/log/syslog",
+          "grep -n error /var/log/syslog"
         ]
       }
     ],
@@ -13277,14 +13456,18 @@
       {
         "prompt": "Zeige den Inhalt der Datei /etc/hosts auf dem Bildschirm an (Linux).",
         "akzeptiert": [
-          "cat /etc/hosts"
+          "cat /etc/hosts",
+          "less /etc/hosts",
+          "more /etc/hosts"
         ]
       },
       {
         "prompt": "Finde im Verzeichnis /var/log alle Dateien, deren Name auf \".log\" endet (Linux).",
         "akzeptiert": [
           "find /var/log -name \"*.log\"",
-          "find /var/log -name '*.log'"
+          "find /var/log -name '*.log'",
+          "find /var/log -type f -name \"*.log\"",
+          "find /var/log -name \"*.log\" -type f"
         ]
       },
       {
@@ -13322,7 +13505,8 @@
         "prompt": "Zeige alle laufenden Prozesse aller Benutzer mit vollständigen Details an (Linux).",
         "akzeptiert": [
           "ps aux",
-          "ps -aux"
+          "ps -aux",
+          "ps -ef"
         ]
       },
       {

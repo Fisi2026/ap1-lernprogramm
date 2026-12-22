@@ -751,7 +751,7 @@ nur in der aktuellen Shell-Sitzung**; dauerhaft wird er erst durch einen Eintrag
 2. **Offer:** DHCP-Server (192.168.1.1) antwortet: „Hier: 192.168.1.100, Gateway 192.168.1.1, DNS 8.8.8.8"
 3. **Request:** Notebook bestätigt: „Ich nehme 192.168.1.100"
 4. **Acknowledge:** Server: „OK, die IP ist für 24 Stunden dein"
-5. **Nach 24 Stunden:** Erneuerung (ebenfalls DORA-Ablauf)
+5. **Nach 12 Stunden (50 % der Lease, T1):** Das Notebook verlängert mit Request und Acknowledge direkt beim Server; ein neuer DORA-Ablauf ist erst nach abgelaufener Lease nötig
 
 ### Praxisbeispiel 2: Kommandozeilendiagnose
 
