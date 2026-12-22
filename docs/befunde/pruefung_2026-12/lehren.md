@@ -17,3 +17,6 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Kursdatei geändert:** danach `python3 tools/build_kurs.py`, sonst ist `kurs.gleichheit.test.ts` rot (K1).
 - **Watt als „Stromverbrauch“** (M02-956, M03-007): Watt und Kilowatt sind Leistungsaufnahme, Verbrauch steht in kWh. Suchweg: `W Stromverbrauch|Stromverbrauch: \d+ W`, auch in den Kursdateien.
 - **Anklickbild ohne Zonen für alle gezeichneten Felder** (M03-051): Nicht anklickbare Felder verraten sich als falsch. Suchweg: Zahl der Kästen im Bild gegen Zahl der Zonen.
+- **Dateisystem-Schutz nicht verwechseln** (M03-606, M03-607): APFS und Btrfs arbeiten mit Copy-on-Write, Journaling haben NTFS, ext3, ext4 und XFS. Standard bei Red Hat ist XFS, nicht ext4. Suchweg: `APFS|Btrfs|CentOS`.
+- **Kurzerklärung ohne Inhalt** (M03-309, M03-310): Sätze wie „… unterscheiden sich in …“ oder „haben spezialisierte Aufgaben“ durch die Lösung in einem Satz ersetzen.
+- **Punkte in der Frage gegen die Punkteliste** (M03-618): Die Zahl im Text muss zum Höchstwert der `punkteliste` passen. Poolweit gemessen: Es bleibt M06-544 (Text 5, Liste 6), dort im eigenen Paket prüfen.

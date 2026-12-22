@@ -1074,7 +1074,7 @@
     "id": "M03-618",
     "typ": "erklaeren",
     "schwierigkeit": 2,
-    "frage": "Aufgabe 4 (Fortsetzung) – CAD-Arbeitsplatz, Budget 1.600 Euro: System A hat eine 1-TB-SATA-SSD, System B eine 1-TB-NVMe-SSD.\n\n4.2 (2 Punkte: Schnittstelle 1 Punkt, Leistungsfähigkeit 1 Punkt)\nErklären Sie den Unterschied zwischen einer SATA-SSD und einer NVMe-SSD hinsichtlich Schnittstelle und Leistungsfähigkeit.\nZusatz: Erläutern Sie auch das Protokoll und nennen Sie mehrere Anwendungsfälle.",
+    "frage": "Aufgabe 4 (Fortsetzung) – CAD-Arbeitsplatz, Budget 1.600 Euro: System A hat eine 1-TB-SATA-SSD, System B eine 1-TB-NVMe-SSD.\n\n4.2 (2 Punkte: Schnittstelle 1 Punkt, Leistungsfähigkeit 1 Punkt)\nErklären Sie den Unterschied zwischen einer SATA-SSD und einer NVMe-SSD hinsichtlich Schnittstelle und Leistungsfähigkeit.\nZusatz (2 Punkte extra): Erläutern Sie auch das Protokoll und nennen Sie mehrere Anwendungsfälle (je 1 Punkt).",
     "musterloesung": "Erwartete Aussagen:\n• Schnittstelle: Die SATA-SSD hängt am SATA-III-Anschluss (6 Gbit/s), der für Festplatten gebaut wurde. Die NVMe-SSD hängt direkt an PCI Express (PCIe, meist 4 Lanes, oft M.2).\n• Leistung: SATA schafft höchstens ca. 550–600 MB/s. NVMe schafft ca. 3.500 MB/s (PCIe 3.0) bis 7.000 MB/s (PCIe 4.0), dazu mehr IOPS und weniger Latenz.\n• Protokoll: SATA nutzt AHCI (Advanced Host Controller Interface): 1 Warteschlange mit 32 Befehlen. NVMe ist für Flash gebaut: sehr viele Warteschlangen gleichzeitig.\n• Anwendungsfälle: NVMe für CAD, Videoschnitt, Datenbank- und Virtualisierungsserver. SATA für Büro-PCs, ältere Rechner ohne M.2-Steckplatz und günstigen Datenspeicher.",
     "punkteliste": {
       "punkte": [
@@ -1249,6 +1249,28 @@
               "ersetzen",
               "tauschen",
               "aufrüsten"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Ursache Überhitzung, Maßnahme Kühlung verbessern",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Überhitzung",
+              "überhitzt",
+              "zu heiß",
+              "drosselt",
+              "Throttling"
+            ],
+            [
+              "Kühlung",
+              "Kühler",
+              "Lüfter",
+              "Wärmeleitpaste",
+              "reinigen",
+              "Staub"
             ]
           ]
         }

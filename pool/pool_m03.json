@@ -5639,7 +5639,7 @@
       "Das 2,4-GHz-Band wird von Mikrowellen und Bluetooth stärker gestört als 5 GHz."
     ],
     "erklaerungKurz": "2,4 GHz: hohe Reichweite, viele Störer (ISM-Band), niedrige Datenrate. 5 GHz: hohe Datenrate, weniger Störung, kleinere Reichweite, höhere Dämpfung.",
-    "erklaerungLang": "Das ISM-Band (Industrial, Scientific, Medical) bei 2,4 GHz ist lizenzfrei und stark belegt.\n• Nutzer: WLAN (802.11b/g/n), Bluetooth, Zigbee, Mikrowellen, schnurlose Telefone, Babyphone → Kollisionen und Störungen.\n• 2,4 GHz durchdringt Wände gut (größere Reichweite).\n• 5 GHz: weniger überlastet, höhere Datenraten (802.11ac Wave 1 bis 1.300 Mbit/s, Wave 2 bis etwa 3,5 Gbit/s), viele Kanäle – aber stärker gedämpft, kürzere Reichweite (typisch 30–50 m statt 50–100 m).\nMerke: In Büros mit wenig Störung 5 GHz nutzen, in Hallen mit dicken Wänden 2,4 GHz als Rückfallebene.",
+    "erklaerungLang": "Das ISM-Band (Industrial, Scientific, Medical) bei 2,4 GHz ist lizenzfrei und stark belegt.\n• Nutzer: WLAN (802.11b/g/n), Bluetooth, Zigbee, Mikrowellen, schnurlose Telefone, Babyphone → Kollisionen und Störungen.\n• 2,4 GHz durchdringt Wände gut (größere Reichweite).\n• 5 GHz: weniger überlastet, höhere Datenraten (802.11ac Wave 1 bis 1.300 Mbit/s, Wave 2 bis etwa 3,5 Gbit/s), viele Kanäle – aber stärker gedämpft, kürzere Reichweite (typisch 30–50 m statt 50–100 m).\nMerke: Wo viele Funknetze stören, 5 GHz nutzen; wo dicke Wände oder weite Wege das Signal schwächen, 2,4 GHz.",
     "verweis": "Modul 03, Abschnitt 3.3 – WLAN-Frequenzanforderungen",
     "wissenspunkt": {
       "id": "M03-wlan-baender",
@@ -5682,7 +5682,7 @@
       "2,4 GHz exklusiv, bis 54 Mbit/s, älterer Standard"
     ],
     "erklaerungKurz": "WLAN-Standards entwickeln sich: 802.11n (Dual-Band), 802.11ac (5 GHz exklusiv), 802.11ax/Wi-Fi 6 (2,4/5 GHz; 6 GHz als Wi-Fi 6E). Ethernet ist kein WLAN. Nachfolger: Wi-Fi 7 (802.11be).",
-    "erklaerungLang": "Die Evolution der WLAN-Standards.\n• 802.11n (Wi-Fi 4, 2009): erstes MIMO (Multiple Input Multiple Output), 2,4 und 5 GHz, realistisch bis 600 Mbit/s.\n• 802.11ac (Wi-Fi 5, 2013): nur 5 GHz, breite Kanäle (80, 160 MHz); Wave 1 bis 1.300 Mbit/s, Wave 2 bis etwa 3,5 Gbit/s.\n• 802.11ax (Wi-Fi 6, 2019): 2,4 und 5 GHz, OFDMA, bis 9.600 Mbit/s aggregiert; das 6-GHz-Band kam erst mit Wi-Fi 6E hinzu.\nMerke: Ethernet ist kabelgebunden und kein WLAN.",
+    "erklaerungLang": "Die Evolution der WLAN-Standards.\n• 802.11n (Wi-Fi 4, 2009): erstes MIMO (Multiple Input Multiple Output), 2,4 und 5 GHz, theoretisch bis 600 Mbit/s.\n• 802.11ac (Wi-Fi 5, 2013): nur 5 GHz, breite Kanäle (80, 160 MHz); Wave 1 bis 1.300 Mbit/s, Wave 2 bis etwa 3,5 Gbit/s.\n• 802.11ax (Wi-Fi 6, 2019): 2,4 und 5 GHz, OFDMA, bis 9.600 Mbit/s aggregiert; das 6-GHz-Band kam erst mit Wi-Fi 6E hinzu.\nMerke: Ethernet ist kabelgebunden und kein WLAN.",
     "verweis": "Modul 03, Abschnitt 3.3 – WLAN-Standards und deren Entwicklung",
     "wissenspunkt": {
       "id": "M03-wlan-standards",
@@ -5704,14 +5704,14 @@
     "schwierigkeit": 3,
     "frage": "Die Killwangen Fotostudio GmbH muss einen USB-Stick für Datenaustausch zwischen Windows-PCs, Mac-Computern und einem Autoradio mit USB-Port vorbereiten. Die Dateien sind alle < 4 GB. Welches Dateisystem ist optimal?",
     "optionen": [
-      "NTFS: nur von Windows und – mit Zusatzsoftware – von Macs lesbar, vom Autoradio dagegen nicht.",
+      "NTFS: von Windows voll nutzbar, von Macs ohne Zusatzsoftware nur lesbar, vom Autoradio meist gar nicht.",
       "HFS+: nur unter macOS nativ nutzbar, mit Windows und dem Autoradio dagegen nicht kompatibel.",
-      "FAT32 oder exFAT: Universelle Kompatibilität, aber FAT32 begrenzt auf 4 GB pro Datei.",
+      "FAT32: von Windows und macOS les- und beschreibbar, vom Autoradio meist lesbar; höchstens 4 GB je Datei.",
       "Ext4: der Linux-Standard; Windows und macOS benötigen dafür zusätzliche Treiber."
     ],
     "loesungIndex": 2,
     "distraktorErklaerungen": [
-      "NTFS ist zu Windows-fokussiert; Autoradios erkennen nur FAT32/exFAT.",
+      "NTFS ist auf Windows ausgerichtet; viele Autoradios lesen nur FAT32.",
       "HFS+ ist Apple-exklusiv.",
       "",
       "Ext4 ist zu spezialisiert auf Linux."
@@ -5794,7 +5794,7 @@
       "IP-Adressen gehören zu Schicht 3; im Ethernet-Header stehen MAC-Adressen."
     ],
     "erklaerungKurz": "Router arbeitet auf Schicht 3 (IP-Ebene). Er liest die IP-Zieladresse, konsultiert die Routing-Tabelle und entscheidet: Über welchen Port geht das Paket raus?",
-    "erklaerungLang": "Aufgaben der OSI-Schichten beim Weiterleiten eines Pakets.\n• Schicht 1–2: physikalische Übertragung und lokale Frames (MAC-Adressen, Switches).\n• Schicht 3: IP-Routing über Netzgrenzen (IP-Adressen, Subnetz-Entscheidungen).\n• Schicht 4: Ende-zu-Ende-Verbindungen (TCP/UDP, Ports).\n• Ein Router prüft die Ziel-IP (z. B. 192.168.2.50) gegen die Routing-Tabelle: passt die Route „über eth2, Gateway 192.168.1.1“, wird das Paket umadressiert und weitergeleitet.\nMerke: Der Router entscheidet auf Schicht 3 anhand der Ziel-IP.",
+    "erklaerungLang": "Aufgaben der OSI-Schichten beim Weiterleiten eines Pakets.\n• Schicht 1–2: physikalische Übertragung und lokale Frames (MAC-Adressen, Switches).\n• Schicht 3: IP-Routing über Netzgrenzen (IP-Adressen, Subnetz-Entscheidungen).\n• Schicht 4: Ende-zu-Ende-Verbindungen (TCP/UDP, Ports).\n• Ein Router prüft die Ziel-IP (z. B. 192.168.2.50) gegen die Routing-Tabelle: passt die Route „über eth2, Gateway 192.168.1.1“, packt der Router das Paket in einen neuen Frame mit der MAC-Adresse des nächsten Geräts und leitet es weiter; die Ziel-IP bleibt gleich.\nMerke: Der Router entscheidet auf Schicht 3 anhand der Ziel-IP.",
     "verweis": "Modul 03, Abschnitt 3.2 – OSI-Modell und Router",
     "wissenspunkt": {
       "id": "M03-osi-schichten",
@@ -5854,17 +5854,17 @@
       "IaaS (Infrastructure as a Service): Lengerich mietet virtuelle Server und installiert Exchange und Office darauf selbst.",
       "PaaS (Platform as a Service): eine vorkonfigurierte Entwicklungsplattform für selbst entwickelte Anwendungen.",
       "SaaS (Software as a Service): Lengerich nutzt Microsoft 365 oder Google Workspace — fertiges E-Mail + Office im Browser, keine Installation, zentral verwaltet.",
-      "DaaS (Desktop as a Service): ein vollständiger virtueller Desktop für jeden Mitarbeiter — für reines E-Mail und Office deutlich überdimensioniert und unnötig teuer."
+      "DaaS (Desktop as a Service): Lengerich mietet für jeden Mitarbeiter einen vollständigen virtuellen Desktop, auf dem Windows und alle Programme laufen."
     ],
     "loesungIndex": 2,
     "distraktorErklaerungen": [
       "IaaS würde Lengerich selbst einen Server administrieren lassen; das ist teurer.",
       "PaaS ist für Entwicklung, nicht für E-Mail/Office-Standardnutzung.",
       "",
-      "DaaS ist möglich, aber für diesen Zweck unnötig komplex und teuer."
+      "DaaS ist möglich, aber überdimensioniert: Gebraucht werden nur E-Mail und Office, kein ganzer Desktop."
     ],
     "erklaerungKurz": "E-Mail + Office als gehosteter Service = SaaS. Kein Server-Aufwand, zentrale Verwaltung, Browser-Zugriff.",
-    "erklaerungLang": "Cloud-Modelle am Beispiel Lengerich.\n• On-Premise: eigene Server, Exchange + Office selbst installieren und verwalten – teuer, IT-intensiv.\n• IaaS: virtuelle Server mieten (z. B. AWS), Serverkomponenten selbst installieren – weniger Hardware, aber noch Verwaltung.\n• SaaS: Microsoft 365 oder Google Workspace abonnieren – keine Installation, alles im Browser/Thin Client; der Anbieter kümmert sich um Patches, Verfügbarkeit, Sicherheit.\n• Einziger Nachteil: Abhängigkeit vom Anbieter.\nMerke: Für einen Betrieb ohne eigene Serverlandschaft ist SaaS hier wirtschaftlich am sinnvollsten.",
+    "erklaerungLang": "Cloud-Modelle am Beispiel Lengerich.\n• On-Premise: eigene Server, Exchange + Office selbst installieren und verwalten – teuer, IT-intensiv.\n• IaaS: virtuelle Server mieten (z. B. AWS), Serverkomponenten selbst installieren – weniger Hardware, aber noch Verwaltung.\n• SaaS: Microsoft 365 oder Google Workspace abonnieren – keine Installation, alles im Browser/Thin Client; der Anbieter kümmert sich um Patches, Verfügbarkeit, Sicherheit.\n• Nachteile: Abhängigkeit vom Anbieter und vom Internetzugang sowie laufende Kosten; außerdem ist der Datenschutz vertraglich zu regeln.\nMerke: Für einen Betrieb ohne eigene Serverlandschaft ist SaaS hier wirtschaftlich am sinnvollsten.",
     "verweis": "Modul 03, Abschnitt 3.1 – Cloudlösungen",
     "wissenspunkt": {
       "id": "M03-cloud-modelle",
@@ -6129,7 +6129,7 @@
       "Falsch: exFAT ist ausdrücklich für große Sticks, Karten UND externe Platten gedacht; NTFS ist am Mac ohne Zusatz nur lesbar."
     ],
     "erklaerungKurz": "exFAT löst die Plattformfrage — Windows und macOS lesen und schreiben es — bringt aber weder Zugriffsrechte noch Journaling mit. Für vertrauliche Daten muss der Schutz von woanders kommen.",
-    "erklaerungLang": "Die beiden Anforderungen ziehen in verschiedene Richtungen, und genau das ist zu erkennen.\n• Plattformübergreifend les- und schreibbar: exFAT erfüllt das, NTFS ist am Mac ohne Zusatzsoftware nur lesbar.\n• Zugriffsrechte und Journaling: exFAT hat beides nicht — es ist der Nachfolger von FAT32 und bewusst schlank.\n• Damit liegen die Personalakten unverschlüsselt und für jeden lesbar, der die Platte ansteckt.\n• Tragfähige Wege: die Akten in einen verschlüsselten Container legen, oder die Platte NTFS formatieren und am Mac einen Treiber einsetzen, oder Archiv und Austausch auf zwei Datenträger trennen.\nMerke: Ein Dateisystem wird nach BEIDEN Anforderungen gewählt — was es nicht kann, muss eine andere Maßnahme tragen.",
+    "erklaerungLang": "Die beiden Anforderungen ziehen in verschiedene Richtungen, und genau das ist zu erkennen.\n• Plattformübergreifend les- und schreibbar: exFAT erfüllt das, NTFS ist am Mac ohne Zusatzsoftware nur lesbar.\n• Zugriffsrechte und Journaling: exFAT hat beides nicht — es ist der Nachfolger von FAT32 und bewusst schlank.\n• Damit liegen die Personalakten unverschlüsselt und für jeden lesbar, der die Platte ansteckt.\n• Tragfähige Wege: die Akten in einen verschlüsselten Container legen, oder die ganze Platte verschlüsseln, oder Archiv und Austausch auf zwei Datenträger trennen und das Archiv verschlüsseln.\nMerke: Ein Dateisystem wird nach BEIDEN Anforderungen gewählt — was es nicht kann, muss eine andere Maßnahme tragen.",
     "verweis": "Modul 03, Abschnitt 3.3 – Dateisysteme und Software",
     "wissenspunkt": {
       "id": "M03-dateisysteme",
@@ -6650,7 +6650,7 @@
     "schwierigkeit": 2,
     "frage": "Die Telgter Versicherungsmakler GmbH richtet ein Callcenter mit 40 gleichartigen Arbeitsplätzen ein. Alle Anwendungen sollen zentral auf einem Terminalserver laufen, Updates nur dort eingespielt werden, und auf den Geräten am Platz sollen keine Kundendaten liegen. Welche Geräteklasse passt am besten?",
     "optionen": [
-      "Ein Thin Client, der nur Bild und Eingaben zum Terminalserver überträgt",
+      "Ein Thin Client, der nur das Bild anzeigt und jede Eingabe sofort weiterleitet",
       "Ein All-in-One-PC, der Rechner und Monitor platzsparend in einem Gehäuse vereint",
       "Ein leistungsstarker Desktop-PC mit lokal installierten Anwendungen",
       "Ein Notebook mit eigenem Datenspeicher, damit auch Homeoffice möglich ist"
@@ -6933,7 +6933,7 @@
       }
     ],
     "erklaerungKurz": "Umstellung der Leistungsformel: I = P / U = 12 W / 5 V = 2,4 A.",
-    "erklaerungLang": "USB-Netzteil: gleiche Leistung, niedrigere Spannung → höherer Strom.\n• Schritt 1: Leistung P = 12 W (soll gleich sein wie beim 24-V-Netzteil).\n• Schritt 2: USB-Spannung U = 5 V.\n• Schritt 3: I = P ÷ U = 12 W ÷ 5 V = 2,4 A.\n• Ein Standard-USB-Port (5 V/0,5 A) liefert das nicht – nötig wäre USB-PD (Power Delivery) oder ein Adapter.\nMerke: Bei gleicher Leistung steigt der Strom, wenn die Spannung sinkt (Laptop-Netzteile nutzen dazu 19,5 V mit kleineren Strömen).",
+    "erklaerungLang": "USB-Netzteil: gleiche Leistung, niedrigere Spannung → höherer Strom.\n• Schritt 1: Leistung P = 12 W (soll gleich sein wie beim 24-V-Netzteil).\n• Schritt 2: USB-Spannung U = 5 V.\n• Schritt 3: I = P ÷ U = 12 W ÷ 5 V = 2,4 A.\n• Ein Standard-USB-Port (5 V/0,5 A) liefert das nicht – nötig ist ein Ladegerät oder USB-C-Anschluss, der bei 5 V mindestens 2,4 A liefert (USB-C kann bei 5 V bis zu 3 A liefern).\nMerke: Bei gleicher Leistung steigt der Strom, wenn die Spannung sinkt (Laptop-Netzteile nutzen dazu 19,5 V mit kleineren Strömen).",
     "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung und Leistung",
     "wissenspunkt": {
       "id": "M03-leistung-wirkungsgrad",
@@ -7035,7 +7035,7 @@
       }
     ],
     "erklaerungKurz": "3 GB = 3 × 8.000 Megabit = 24.000 Megabit; 24.000 Mbit / 100 Mbit/s = 240 Sekunden.",
-    "erklaerungLang": "Übertragungszeit von 3 GB über 100 Mbit/s.\n• Schritt 1: 3 GB × 1.000 MB/GB = 3.000 MB.\n• Schritt 2: 3.000 MB × 8 Bit/Byte = 24.000 Mbit.\n• Schritt 3: Zeit = 24.000 Mbit ÷ 100 Mbit/s = 240 Sekunden = 4 Minuten.\n• Bit (kleines b) und Byte (großes B) nicht verwechseln – sonst Faktor-8-Fehler.\nMerke: Praktisch etwas länger (ca. 250-260 s) durch Overhead und Jitter.",
+    "erklaerungLang": "Übertragungszeit von 3 GB über 100 Mbit/s.\n• Schritt 1: 3 GB × 1.000 MB/GB = 3.000 MB.\n• Schritt 2: 3.000 MB × 8 Bit/Byte = 24.000 Mbit.\n• Schritt 3: Zeit = 24.000 Mbit ÷ 100 Mbit/s = 240 Sekunden = 4 Minuten.\n• Bit (kleines b) und Byte (großes B) nicht verwechseln – sonst Faktor-8-Fehler.\nMerke: Praktisch etwas länger (ca. 250-260 s) durch den Overhead der Protokolle.",
     "verweis": "Modul 03, Abschnitt 3.3, Datenmengen und Übertragungsraten",
     "wissenspunkt": {
       "id": "M03-uebertragung",
@@ -7055,7 +7055,7 @@
     "gebiet": "A2",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Eine Datenbank wird täglich gesichert. Jedes Backup benötigt 8 GB. Nach 45 Tagen Sicherungen ohne Archivierung liegt der Gesamtspeicherbedarf bei ___ GB.",
+    "frage": "Eine Datenbank wird täglich gesichert. Jedes Backup benötigt 8 GB. Alte Sicherungen werden nicht gelöscht. Nach 45 Tagen liegt der Gesamtspeicherbedarf bei ___ GB.",
     "optionen": [
       "240 GB",
       "320 GB",
@@ -7173,14 +7173,14 @@
         "Bietet drahtlose WLAN-Verbindungen für mobile Geräte"
       ],
       [
-        "Network-Hub (veraltete Technologie)",
-        "Verteilt Signale an alle Ports; führt zu Kollisionen; veraltet gegenüber Switch"
+        "Hub",
+        "Verteilt jedes Signal an alle Ports; führt dadurch zu Kollisionen"
       ]
     ],
     "extra": [
       "Wandelt Signale zwischen Kupfer und Glasfaser um"
     ],
-    "erklaerungKurz": "Unterschiedliche Netzwerk-Komponenten haben spezialisierte Aufgaben in der Topologie.",
+    "erklaerungKurz": "Router verbindet Netze (Schicht 3), Switch verbindet Geräte im lokalen Netz (Schicht 2), Access Point bringt WLAN, Hub gibt alles an alle Ports weiter (Schicht 1).",
     "erklaerungLang": "Netzwerkgeräte und ihre Schichten.\n• Router (Gateway): Schicht 3 (IP), trennt Netzwerkdomänen und verbindet intern mit extern (Internet).\n• Switch: Schicht 2 (MAC), verbindet Geräte lokal.\n• Access Point: ermöglicht WLAN ohne Kabel.\n• Hub (veraltet, 1990er): verteilte Signale unintelligent und erzeugte Kollisionen – durch Switches ersetzt.\nMerke: Router am Interneteingang, dahinter die Switches, daran die Access Points.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.2, Netzwerkkomponenten und OSI-Modell",
     "wissenspunkt": {
@@ -7223,7 +7223,7 @@
     "extra": [
       "Kupferkabel, bis 100 Mbit/s, älterer Standard"
     ],
-    "erklaerungKurz": "Netzwerk-Medien unterscheiden sich in Datenrate, Reichweite, Störfestigkeit und Kosten.",
+    "erklaerungKurz": "Cat 5e: 1 Gbit/s über 100 m. Cat 6: 1 Gbit/s über 100 m, 10 Gbit/s nur bis etwa 55 m. Cat 7: 10 Gbit/s über 100 m. Glasfaser: Licht statt Strom, viele Kilometer weit und störfest.",
     "erklaerungLang": "Kupfer- und Glasfaser-Kabel im Vergleich.\n• Cat 5e: der Standard für Gigabit-Ethernet (1000BASE-T) über 100 m; 100 Mbit/s war noch Cat 5.\n• Cat 6: moderner, 10 Gigabit (10GBase-T) über kürzere Distanzen; höhere Frequenz (250 MHz), weniger Übersprechen (Crosstalk).\n• Cat 7: durchgehend geschirmt, volle 100 Meter mit 10 Gbit/s.\n• Glasfaser: sehr lange Reichweite, extrem hohe Bandbreite, immun gegen Funkstörungen (RFI/EMI) – aber teurere Installation.\nMerke: Im Büro Cat 6 oder Cat 7, im Rechenzentrum und zwischen Gebäuden Glasfaser.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3 – Strukturierte Verkabelung, Kenngrößen und Leistungsdaten",
     "wissenspunkt": {
@@ -7302,7 +7302,7 @@
       "Vertrieb und Absatz: Produkte an Kunden verkaufen und liefern"
     ],
     "erklaerungKurz": "Wertschöpfung folgt dem klassischen Schema: erst beschaffen, dann lagern, dann produzieren, dann prüfen, dann verkaufen.",
-    "erklaerungLang": "Die Wertschöpfungskette zeigt die Wertvernichtung und Wertsteigerung Stufe für Stufe. Sennhofer Bauteilefertigung kauft Stahl ein (Beschaffung), lagert es (Lagerlogistik), verarbeitet es in Stanzereimaschinen zu Karosserieteilen (Produktion), prüft Toleranzen und Oberflächengüte (Qualität), und verkauft die Teile an Autobauer (Vertrieb). Der Wert des Endprodukts ergibt sich aus Rohstoffwert + Bearbeitungswert + Gewinn.",
+    "erklaerungLang": "Die Wertschöpfungskette zeigt, auf welcher Stufe dem Produkt Wert hinzugefügt wird. Sennhofer Bauteilefertigung kauft Stahl ein (Beschaffung), lagert es (Lagerlogistik), verarbeitet es in Stanzmaschinen zu Karosserieteilen (Produktion), prüft Toleranzen und Oberflächengüte (Qualität), und verkauft die Teile an Autobauer (Vertrieb). Die Wertschöpfung ist der Verkaufserlös abzüglich der eingekauften Vorleistungen (hier vor allem der Stahl).",
     "verweis": "Modul 03, Abschnitt 3.4 – Wertschöpfung",
     "wissenspunkt": {
       "id": "M03-wertschoepfung",
@@ -7826,12 +7826,28 @@
         "label": "Switch"
       },
       {
+        "x": 55,
+        "y": 150,
+        "w": 54,
+        "h": 30,
+        "richtig": false,
+        "label": "PC 1"
+      },
+      {
         "x": 173,
         "y": 150,
         "w": 54,
         "h": 30,
         "richtig": false,
         "label": "PC 2"
+      },
+      {
+        "x": 291,
+        "y": 150,
+        "w": 54,
+        "h": 30,
+        "richtig": false,
+        "label": "PC 3"
       }
     ],
     "erklaerungKurz": "Der Router arbeitet auf OSI-Schicht 3 (Vermittlung) und verbindet unterschiedliche Netze – nur er koppelt das LAN ans Internet.",
@@ -8410,7 +8426,7 @@
       "Sicherungsschicht",
       "Bitübertragungsschicht"
     ],
-    "erklaerungKurz": "Von oben (7) nach unten (1): Anwendung, Darstellung, Sitzung, Transport, Vermittlung, Sicherung, Bitübertragung. Merksatz: „Alle Priester Saufen Tequila Nach Der Predigt.“",
+    "erklaerungKurz": "Von oben (7) nach unten (1): Anwendung, Darstellung, Sitzung, Transport, Vermittlung, Sicherung, Bitübertragung. Merksatz mit den englischen Anfangsbuchstaben (Application, Presentation, Session, Transport, Network, Data Link, Physical): „Alle Priester Saufen Tequila Nach Der Predigt.“",
     "erklaerungLang": "Das OSI-Modell hat sieben Schichten, von oben nach unten:\n• 7 Anwendung (HTTP, DNS, SSH), 6 Darstellung (Verschlüsselung, Codierung), 5 Sitzung (Auf-/Abbau).\n• 4 Transport (TCP/UDP, Ports), 3 Vermittlung (IP, Router, Routing).\n• 2 Sicherung (Ethernet, MAC, Switch), 1 Bitübertragung (Kabel, Funk, Signale).\nMerke: Von 7 (Anwendung) bis 1 (physisch) – die Aufgaben je Schicht kennen.",
     "verweis": "Modul 03, Abschnitt 3.2 – OSI-Referenzmodell (7 Schichten)",
     "wissenspunkt": {
@@ -8704,7 +8720,7 @@
       }
     ],
     "erklaerungKurz": "FAT32 kann maximal 4-GB-Dateien speichern; dies ist eine architektonische Begrenzung.",
-    "erklaerungLang": "FAT32 (File Allocation Table, 32 Bit) war Standard bei Windows 98 und früher.\n• Grenzen: max. 4 GB pro Datei (das Feld für die Dateigröße ist 32 Bit breit) und rund 2 TB Volumen.\n• Ein 2-Stunden-Full-HD-Video (20−50 GB) passt daher nicht auf FAT32.\n• Trotzdem noch verbreitet: universelle Kompatibilität (Windows, macOS, Linux, Kameras, Konsolen) und kleine Laufwerke wie USB-Sticks.\nMerke: Alternativen sind exFAT (praktisch ohne Größengrenze, etwas weniger kompatibel) oder NTFS (Windows nativ; macOS liest nur, Linux schreibt seit Kernel 5.15 auch nativ).",
+    "erklaerungLang": "FAT32 (File Allocation Table, 32 Bit) kam mit Windows 95 OSR2 (1996) und war Standard bei Windows 98 und ME.\n• Grenzen: max. 4 GB pro Datei (das Feld für die Dateigröße ist 32 Bit breit) und rund 2 TB Volumen.\n• Ein 2-Stunden-Full-HD-Video (20−50 GB) passt daher nicht auf FAT32.\n• Trotzdem noch verbreitet: universelle Kompatibilität (Windows, macOS, Linux, Kameras, Konsolen) und kleine Laufwerke wie USB-Sticks.\nMerke: Alternativen sind exFAT (praktisch ohne Größengrenze, etwas weniger kompatibel) oder NTFS (Windows nativ; macOS liest nur, Linux schreibt seit Kernel 5.15 auch nativ).",
     "verweis": "Modul 03, Abschnitt 3.3 – Dateisysteme: FAT32, NTFS, exFAT; Kompatibilität und Limits",
     "wissenspunkt": {
       "id": "M03-dateisysteme",
@@ -8729,7 +8745,7 @@
       "FAT32 – universell lesbar, aber ohne Zugriffsrechte und mit Dateien nur bis 4 GB.",
       "NTFS – Rechte, Journaling, Dateien > 4 GB; auf dem Mac ohne Zusatzsoftware aber leider nur lesbar und nicht beschreibbar.",
       "exFAT – keine Rechteverwaltung, aber Dateien über 4 GB und universelle Kompatibilität, dafür ohne Journaling weniger robust als NTFS.",
-      "APFS – beste Sicherheit und Journaling, aber ausschließlich unter macOS und iOS nutzbar."
+      "APFS – Verschlüsselung und Schutz bei Abstürzen, aber ausschließlich unter macOS und iOS nutzbar."
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
@@ -8739,7 +8755,7 @@
       "APFS ist nur macOS/iOS; nicht für Windows-Kompatibilität geeignet."
     ],
     "erklaerungKurz": "NTFS bietet Rechte, Journaling und > 4 GB Dateien; Mac-Schreibzugriff via Third-Party-Tools möglich.",
-    "erklaerungLang": "Dateisysteme im Feature-Vergleich.\n• FAT32: keine Zugriffsrechte, kein Journaling (Datenverlust bei Stromausfall), max. 4 GB je Datei – aber universell kompatibel.\n• NTFS: Dateirechte (Verschlüsselung via EFS), Journaling, Dateien bis 8 Petabyte in aktuellen Windows-Versionen (die Architektur erlaubt theoretisch 16 Exabyte) – auf macOS von Haus aus nur lesend.\n• exFAT: Kompromiss – keine Rechte, aber > 4 GB und gute Kompatibilität; ohne Journaling weniger robust.\n• APFS: modern (Journaling, Verschlüsselung), aber nur macOS/iOS.\nMerke: Für vertrauliche Firmendaten ist NTFS die beste Wahl (mit Tool-Unterstützung für Mac-Nutzer).",
+    "erklaerungLang": "Dateisysteme im Feature-Vergleich.\n• FAT32: keine Zugriffsrechte, kein Journaling (Datenverlust bei Stromausfall), max. 4 GB je Datei – aber universell kompatibel.\n• NTFS: Dateirechte (Verschlüsselung via EFS), Journaling, Dateien bis 8 Petabyte in aktuellen Windows-Versionen (die Architektur erlaubt theoretisch 16 Exabyte) – auf macOS von Haus aus nur lesend.\n• exFAT: Kompromiss – keine Rechte, aber > 4 GB und gute Kompatibilität; ohne Journaling weniger robust.\n• APFS: modern (Verschlüsselung, Copy-on-Write statt Journaling), aber nur macOS/iOS.\nMerke: Für vertrauliche Firmendaten ist NTFS die beste Wahl (mit Tool-Unterstützung für Mac-Nutzer).",
     "verweis": "Modul 03, Abschnitt 3.3 – Dateisysteme: Vergleich NTFS, exFAT, FAT32, APFS",
     "wissenspunkt": {
       "id": "M03-dateisysteme",
@@ -8762,7 +8778,7 @@
     "frage": "Welche Aussagen zu Dateisystemen sind korrekt? (Mehrfachauswahl)",
     "optionen": [
       "NTFS unterstützt Dateirechte und Zugriffskontrolle (ACL).",
-      "ext4 ist das Standard-Dateisystem für moderne Linux-Systeme.",
+      "ext4 ist bei vielen Linux-Distributionen das Standard-Dateisystem.",
       "FAT32 kann Dateien bis 4 GB speichern und ist immer noch auf modernen USB-Sticks verbreitet.",
       "Journaling ist eine Sicherheitstechnologie, die nur NTFS kann.",
       "Partitionieren und Formatieren sind das Gleiche."
@@ -8772,14 +8788,14 @@
       1,
       2
     ],
-    "erklaerungKurz": "NTFS: Rechte + ACL; ext4: Linux-Standard; FAT32: 4 GB Limit, USB-Sticks. Journaling gibt es auch in ext4/APFS. Partitionieren ≠ Formatieren.",
-    "erklaerungLang": "Richtig und falsch zu Dateisystemen.\n• NTFS bietet Dateirechte und Zugriffskontrolllisten (ACL).\n• ext4 ist das Standard-Dateisystem unter Linux (Debian/Ubuntu/CentOS).\n• FAT32 begrenzt Dateien auf 4 GB, ist aber hochkompatibel (USB-Sticks, Kameras, Konsolen).\n• Falsch: Journaling gibt es auch in ext3 (seit 2001), ext4 (seit 2008), APFS und Btrfs – nicht exklusiv NTFS.\n• Falsch: Partitionieren (logische Aufteilung in Laufwerke, z. B. C:, D:) ist nicht dasselbe wie Formatieren (Dateisystem auf einer Partition anlegen).\nMerke: Partitionieren ist logisch, Formatieren legt das Dateisystem an.",
+    "erklaerungKurz": "NTFS: Rechte + ACL; ext4: Linux-Standard; FAT32: 4 GB Limit, USB-Sticks. Journaling gibt es auch in ext4 und XFS. Partitionieren ≠ Formatieren.",
+    "erklaerungLang": "Richtig und falsch zu Dateisystemen.\n• NTFS bietet Dateirechte und Zugriffskontrolllisten (ACL).\n• ext4 ist bei vielen Linux-Distributionen Standard (z. B. Debian, Ubuntu); Red Hat Enterprise Linux nutzt XFS.\n• FAT32 begrenzt Dateien auf 4 GB, ist aber hochkompatibel (USB-Sticks, Kameras, Konsolen).\n• Falsch: Journaling gibt es auch in ext3 (seit 2001), ext4 (seit 2008) und XFS – nicht exklusiv NTFS. APFS schützt sich anders, mit Copy-on-Write.\n• Falsch: Partitionieren (logische Aufteilung in Laufwerke, z. B. C:, D:) ist nicht dasselbe wie Formatieren (Dateisystem auf einer Partition anlegen).\nMerke: Partitionieren ist logisch, Formatieren legt das Dateisystem an.",
     "verweis": "Modul 03, Abschnitt 3.3 – Dateisysteme: NTFS, ext4, FAT32, Journaling, Partitionieren vs Formatieren",
     "distraktorErklaerungen": [
       "",
       "",
       "",
-      "Journaling gibt es auch bei ext4 und APFS, nicht nur bei NTFS.",
+      "Journaling gibt es auch bei ext4 und XFS, nicht nur bei NTFS.",
       "Partitionieren legt Partitionen an, Formatieren erstellt das Dateisystem – zwei unterschiedliche Schritte."
     ],
     "wissenspunkt": {
@@ -8867,7 +8883,7 @@
       ]
     },
     "erklaerungKurz": "Partitionieren = Unterteilung der Festplatte. Formatieren = Dateisystem-Erstellung auf einer Partition.",
-    "erklaerungLang": "Partitionieren und Formatieren sind zwei aufeinanderfolgende Schritte.\n• Partitionieren: die Festplatte logisch in Partitionen aufteilen (fdisk, GParted, Datenträgerverwaltung) – danach noch ohne Dateisystem.\n• Formatieren: ein Dateisystem auf einer Partition anlegen (format, mkfs) – danach ist die Partition nutzbar.\n• Praxis: eine 1-TB-SSD in 500 GB (OS) + 500 GB (Daten) partitionieren, beide mit NTFS formatieren, Windows auf die erste installieren.\nMerke: Ohne Formatieren existiert nur eine leere Partitionstabelle.",
+    "erklaerungLang": "Partitionieren und Formatieren sind zwei aufeinanderfolgende Schritte.\n• Partitionieren: die Festplatte logisch in Partitionen aufteilen (fdisk, GParted, Datenträgerverwaltung) – danach noch ohne Dateisystem.\n• Formatieren: ein Dateisystem auf einer Partition anlegen (format, mkfs) – danach ist die Partition nutzbar.\n• Praxis: eine 1-TB-SSD in 500 GB (OS) + 500 GB (Daten) partitionieren, beide mit NTFS formatieren, Windows auf die erste installieren.\nMerke: Ohne Formatieren gibt es zwar Partitionen, aber kein Dateisystem, in dem man Dateien ablegen kann.",
     "verweis": "Modul 04, Abschnitt 4.1 – Installation und Einrichtung von Systemen",
     "schluesselbegriffe": {
       "pflicht": [
@@ -8971,7 +8987,7 @@
       "Erhöht die Bildschirmhelligkeit, damit Farben kräftiger wirken"
     ],
     "erklaerungKurz": "Ergonomie am Bildschirmplatz: Abstand, Blickwinkel, matte Oberfläche, höhenverstellbar, indirekte Beleuchtung.",
-    "erklaerungLang": "Ergonomie am Bildschirmarbeitsplatz senkt die Belastung.\n• Sehabstand 50−70 cm: optimaler Fokus ohne Überanstrengung.\n• Blickwinkel leicht nach unten (15−20°): natürliche Kopfhaltung, entspannter Nacken.\n• Matte Oberflächen: vermeiden Spiegelungen und Blendung.\n• Höhenverstellbarkeit und Unterarmwinkel ~90°: schützen Rücken und Schultern. Die Beleuchtung wirkt indirekt und seitlich: Licht von vorn blendet, Licht von hinten spiegelt sich im Bildschirm.\nMerke: Diese Standards stehen im Anhang Nummer 6 der Arbeitsstättenverordnung (ArbStättV) und in ergänzenden Regeln wie der ASR A6.",
+    "erklaerungLang": "Ergonomie am Bildschirmarbeitsplatz senkt die Belastung.\n• Sehabstand 50−70 cm: optimaler Fokus ohne Überanstrengung.\n• Blickwinkel leicht nach unten (15−20°): natürliche Kopfhaltung, entspannter Nacken.\n• Matte Oberflächen: vermeiden Spiegelungen und Blendung.\n• Höhenverstellbarkeit und Unterarmwinkel ~90°: schützen Rücken und Schultern. Die Beleuchtung wirkt indirekt und seitlich: Licht von vorn blendet, Licht von hinten spiegelt sich im Bildschirm.\nMerke: Der Anhang Nummer 6 der Arbeitsstättenverordnung (ArbStättV) nennt die Anforderungen, Richtwerte wie den Sehabstand von mindestens 50 cm stehen in ergänzenden Regeln wie der ASR A6.",
     "verweis": "Modul 03, Abschnitt 3.3 – Ergonomie am Bildschirmarbeitsplatz (ArbStättV Anhang 6)",
     "wissenspunkt": {
       "id": "M03-ergonomie",
@@ -9043,7 +9059,7 @@
     "typ": "freitext",
     "schwierigkeit": 4,
     "frage": "Ein Unternehmen muss den Arbeitsplatz eines Mitarbeiters mit stark herabgesetzter Sehschärfe (Visus 0,1 statt normal 1,0) und leichtem Tremor (zitternde Hände) barrierefrei gestalten. Nennen Sie mindestens vier konkrete technische oder ergonomische Maßnahmen.",
-    "musterloesung": "Maßnahmen: (1) Screenreader-Installation (z. B. NVDA, JAWS) und Test aller Softwareanwendungen auf Kompatibilität; Alt-Texte für Bilder. (2) Bildschirm-Lupe/Zoom auf mindestens 200−300% (Windows Lupe, Browser-Zoom) für größere Darstellung. (3) Hoher Kontrast-Modus aktivieren (Windows High Contrast, dark themes in Applikationen); minimales Kontrastverhältnis 7:1 für Text. (4) Tastatur-Navigation aktivieren – Maus wird schwierig durch Tremor; Tab-Tastatur sollte alle Funktionen erreichbar machen, große Clickable Areas (>44×44 px). (5) Trackball statt Maus für Tremor-Kontrolle (oder Spracherkennung Dragon). (6) Ergonomischer Arbeitsplatz mit Armstütze zur Stabilisierung bei Tremor. (7) Spracherkennung als Alternative zu Tastatur (Dragon NaturallySpeaking, Windows Sprachsteuerung). (8) Helligkeit-Anpassung, blaulichtsperrende Brille, entspiegelte Monitore.",
+    "musterloesung": "Maßnahmen: (1) Screenreader-Installation (z. B. NVDA, JAWS) und Test aller Softwareanwendungen auf Kompatibilität; Alt-Texte für Bilder. (2) Bildschirm-Lupe/Zoom auf mindestens 200−300% (Windows Lupe, Browser-Zoom) für größere Darstellung. (3) Hoher Kontrast-Modus aktivieren (Windows High Contrast, dark themes in Applikationen); minimales Kontrastverhältnis 7:1 für Text. (4) Tastatur-Navigation aktivieren – Maus wird schwierig durch Tremor; Tab-Tastatur sollte alle Funktionen erreichbar machen, große Clickable Areas (>44×44 px). (5) Trackball statt Maus für Tremor-Kontrolle (oder Spracherkennung Dragon). (6) Ergonomischer Arbeitsplatz mit Armstütze zur Stabilisierung bei Tremor. (7) Spracherkennung als Alternative zu Tastatur (Dragon NaturallySpeaking, Windows Sprachsteuerung). (8) Helligkeit anpassen, entspiegelter Monitor, blendfreie Beleuchtung.",
     "punkteliste": {
       "nennungen": 4,
       "punkte": [
@@ -9280,8 +9296,8 @@
       2,
       3
     ],
-    "erklaerungKurz": "2,4 GHz: 3 nicht-überlappende Kanäle (1,6,11), 14 Kanäle total, 25-MHz-Abstand, störanfällig, 80-MHz-Kanäle riskieren Interferenz.",
-    "erklaerungLang": "Das 2,4-GHz-ISM-Band (Industrial, Scientific, Medical) ist öffentlich und stark belegt.\n• Kanäle: insgesamt 14 (1−14); erlaubt sind USA/Kanada/Europa 1−11 bzw. 1−13, Japan 1−14.\n• Nicht-überlappend: Kanäle brauchen 25 MHz Abstand (802.11b/g/n nutzen 20 MHz) → nur 1, 6, 11.\n• Überlappende Kanäle (z. B. 1 & 2) verursachen massive Interferenz und Datenverluste.\n• Störquellen im Band: Mikrowellen (2,4 GHz), Bluetooth (2,4−2,485 GHz), ältere schnurlose Telefone und Funkkameras. DECT sendet dagegen bei 1,9 GHz und stört hier nicht.\n• 80-MHz-Kanäle (802.11n/ac) sind im 2,4-GHz-Band unmöglich ohne massive Interferenz, im 5-GHz-Band dagegen machbar.\nMerke: Im 2,4-GHz-Band nur 1, 6, 11 nutzen; 80 MHz gehören ins 5-GHz-Band.",
+    "erklaerungKurz": "2,4 GHz: 3 nicht-überlappende Kanäle (1,6,11), 14 Kanäle total, 25-MHz-Abstand, störanfällig, keine 80-MHz-Kanäle (802.11n: höchstens 40 MHz).",
+    "erklaerungLang": "Das 2,4-GHz-ISM-Band (Industrial, Scientific, Medical) ist öffentlich und stark belegt.\n• Kanäle: insgesamt 14 (1−14); erlaubt sind USA/Kanada/Europa 1−11 bzw. 1−13, Japan 1−14.\n• Nicht-überlappend: Kanäle brauchen 25 MHz Abstand (802.11b/g/n nutzen 20 MHz) → nur 1, 6, 11.\n• Überlappende Kanäle (z. B. 1 & 2) verursachen massive Interferenz und Datenverluste.\n• Störquellen im Band: Mikrowellen (2,4 GHz), Bluetooth (2,4−2,485 GHz), ältere schnurlose Telefone und Funkkameras. DECT sendet dagegen bei 1,9 GHz und stört hier nicht.\n• 80-MHz-Kanäle gibt es erst ab 802.11ac und dort nur im 5-GHz-Band; 802.11n nutzt höchstens 40 MHz.\nMerke: Im 2,4-GHz-Band nur 1, 6, 11 nutzen; 80 MHz gehören ins 5-GHz-Band.",
     "verweis": "Modul 03, Abschnitt 3.3 – WLAN 2,4 GHz: Kanäle, Interferenz, Standards",
     "distraktorErklaerungen": [
       "",
@@ -9308,7 +9324,7 @@
     "gebiet": "A2",
     "typ": "freitext",
     "schwierigkeit": 4,
-    "frage": "Ein Unternehmen plant ein WLAN in einem 50 m × 30 m großen Bürogebäude (mehrere Wände, dicke Mauern). Der Access Point sollte beide 2,4 GHz und 5 GHz unterstützen. Beschreiben Sie, warum ein einziger Access Point nicht ausreichen wird, und erläutern Sie eine sinnvolle Strategie mit mehreren APs (mindestens zwei).",
+    "frage": "Ein Unternehmen plant ein WLAN in einem 50 m × 30 m großen Bürogebäude (mehrere Wände, dicke Mauern). Jeder Access Point unterstützt 2,4 GHz und 5 GHz. Beschreiben Sie, warum ein einziger Access Point nicht ausreichen wird, und erläutern Sie eine sinnvolle Strategie mit mehreren APs (mindestens zwei).",
     "musterloesung": "Ein einzelner AP reicht nicht aus, weil: (1) 5-GHz-Reichweite: 15−30 m; bei rund 58 m Diagonale (√(50² + 30²)) liegen entfernte Ecken außerhalb der 5-GHz-Reichweite. (2) Kapazität: Ein AP begrenzt Gesamtdurchsatz; mit vielen Clients sinkt Datenrate. Strategie mit zwei APs: (1) Je ein AP mittig in jeder Gebäudehälfte (ca. 25 m Abstand). (2) Beide APs auf GLEICHE SSID und Passphrase einstellen (Roaming-Setup). (3) 5-GHz-Reichweite wird damit auf ~15−30 m pro AP begrenzt, aber Coverage ist jetzt genug für die 50×30-m-Fläche. (4) 2,4-GHz: Gleiche SSID erlaubt Fallback-Roaming, wenn 5 GHz schwach wird. (5) Kanäle: Beide APs im 2,4-GHz auf nicht-überlappenden Kanälen (1 und 11), im 5-GHz auf DFS-freien Kanälen (36−48). Alternative: Sogar 3 APs für großes Gebäude.",
     "punkteliste": {
       "punkte": [
