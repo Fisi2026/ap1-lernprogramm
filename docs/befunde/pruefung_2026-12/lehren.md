@@ -53,3 +53,4 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Bild widerspricht dem Richtwert** (M03-707): Winkel, Maße und Reihenfolge im gerenderten Bild gegen die Lösung halten, nicht nur die Nummern.
 - **Rundung im Schritt nicht genannt** (M03-532, M03-761, M03-950, M03-952): in T01 bis T05 behoben. Neue Rechenassistenten: Kann ein Schritt mehr als zwei Nachkommastellen haben, gehört die Rundung in den Schritttext.
 - **Kilobyte ohne Umrechnung** (M03-103): Steht das Ergebnis mit 1.024 als Option da, muss die Frage sagen, was gilt. Poolweit gesucht (ST3): sonst kein Fall.
+- **Eine Lücke verrät die andere** (M04-210): Lösungswort einer Lücke in den Optionen einer anderen suchen. Poolweit gesucht (ST4): sonst kein klarer Fall.
