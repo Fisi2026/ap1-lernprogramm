@@ -1259,5 +1259,296 @@
         "verweis": "Modul 04, Abschnitt 4.7 – Struktogramm und Schreibtischtest"
       }
     ]
+  },
+  {
+    "id": "FALL-10",
+    "modul": "M04",
+    "thema": "Software auswählen: Standard oder individuell, Kosten, Cloud",
+    "pruefungsteil": "AP1",
+    "titel": "Neue Auftragsverwaltung – Software für einen Gartenbaubetrieb auswählen",
+    "szenario": "Die Rhöntal Gartenbau GmbH verwaltet Kunden, Termine und Rechnungen bisher in Tabellen. In drei Monaten beginnt die Saison, dann soll eine Auftragsverwaltung für 20 Benutzer laufen. Die Abläufe sind branchenüblich. Es liegen zwei Angebote vor, verglichen werden vier Jahre (48 Monate).\nAngebot A: Standardsoftware aus der Cloud (SaaS), 28,00 € je Benutzer und Monat, einmalige Einrichtung 1.800,00 €, in drei Wochen einsatzbereit.\nAngebot B: Individualsoftware für den eigenen Server, Entwicklung 36.000,00 €, Wartung 3.000,00 € je Jahr, Fertigstellung in neun Monaten.\nSie bereiten die Entscheidung vor.",
+    "teilaufgaben": [
+      {
+        "typ": "mc",
+        "schwierigkeit": 3,
+        "frage": "a) Wie viel kostet Angebot A in den vier Jahren insgesamt?",
+        "optionen": [
+          "28.680,00 €",
+          "26.880,00 €",
+          "34.080,00 €",
+          "8.520,00 €"
+        ],
+        "loesungIndex": 0,
+        "distraktorErklaerungen": [
+          "",
+          "Das ist nur die Miete: 20 · 28,00 € · 48. Die einmalige Einrichtung von 1.800,00 € fehlt.",
+          "Hier wurde die Einrichtung viermal gerechnet. Sie fällt nur einmal an.",
+          "Das sind die Kosten des ersten Jahres. Verglichen werden 48 Monate."
+        ],
+        "erklaerungKurz": "20 Benutzer · 28,00 € · 48 Monate = 26.880,00 €. Dazu kommt einmalig die Einrichtung: 26.880,00 € + 1.800,00 € = 28.680,00 €.",
+        "erklaerungLang": "Einmalige und laufende Kosten werden getrennt gerechnet und dann addiert.\n• Miete je Monat: 20 · 28,00 € = 560,00 €.\n• Miete in vier Jahren: 560,00 € · 48 = 26.880,00 €.\n• Einmalige Einrichtung: 1.800,00 €.\n• Summe Angebot A: 28.680,00 €.\n• Zum Vergleich Angebot B: 36.000,00 € + 4 · 3.000,00 € = 48.000,00 €. Der Betrieb des eigenen Servers ist darin noch nicht enthalten.\n• Unterschied: 48.000,00 € − 28.680,00 € = 19.320,00 €.\nMerke: Einmalige Kosten zählen einmal, laufende Kosten so oft, wie sie im Zeitraum anfallen.",
+        "verweis": "Modul 03, Abschnitt 3.4 – Total Cost of Ownership (TCO)"
+      },
+      {
+        "typ": "mehrfach",
+        "schwierigkeit": 3,
+        "frage": "b) Welche Gründe sprechen in dieser Situation für Angebot A? (Mehrere Antworten richtig)",
+        "optionen": [
+          "Angebot A ist vor Beginn der Saison einsatzbereit, Angebot B erst danach.",
+          "Die branchenüblichen Abläufe lassen sich meist auch mit Standardsoftware abbilden.",
+          "Die gesamten Kosten über vier Jahre sind bei Angebot A niedriger als bei Angebot B.",
+          "Bei Angebot A kann der Betrieb den Quellcode jederzeit selbst an seine Wünsche anpassen.",
+          "Bei Angebot A darf der Betrieb die Software nach dem Vertragsende ohne Zahlung weiter nutzen."
+        ],
+        "loesungIndizes": [
+          0,
+          1,
+          2
+        ],
+        "distraktorErklaerungen": [
+          "",
+          "",
+          "",
+          "Den Quellcode von Standardsoftware aus der Cloud ändert nur der Anbieter. Kunden passen höchstens Einstellungen an.",
+          "Bei SaaS wird die Nutzung gemietet. Mit dem Vertrag endet auch das Nutzungsrecht."
+        ],
+        "erklaerungKurz": "Für A sprechen der Termin (drei Wochen statt neun Monate), die branchenüblichen Abläufe und die Kosten (28.680,00 € gegen 48.000,00 €).",
+        "erklaerungLang": "Eine gute Begründung greift auf Angaben aus der Situation zurück.\n• Zeit: Die Saison beginnt in drei Monaten. A braucht drei Wochen, B neun Monate.\n• Abläufe: Sind sie branchenüblich, deckt eine Standardsoftware sie meist ab.\n• Kosten: 28.680,00 € gegen 48.000,00 € in vier Jahren.\n• Gegen A spricht: Der Betrieb hängt vom Anbieter und von der Internetverbindung ab, eigene Sonderwünsche sind nur begrenzt möglich.\nMerke: Individualsoftware lohnt sich, wenn kein fertiges Produkt zu den Abläufen passt.",
+        "verweis": "Modul 04, Abschnitt 4.3 – Standard- vs. Individualsoftware"
+      },
+      {
+        "typ": "mtf",
+        "schwierigkeit": 3,
+        "frage": "c) Von März bis Oktober (acht Monate) helfen acht Saisonkräfte im Büro. Statt Notebooks mit fest installierten Programmen prüfen Sie Cloud-Arbeitsplätze (Desktop as a Service, DaaS) für 45,00 € je Person und Monat, monatlich kündbar. Bewerten Sie die folgenden Aussagen jeweils als wahr oder falsch.",
+        "aussagen": [
+          {
+            "text": "Die Cloud-Arbeitsplätze kosten je Saison 2.880,00 €.",
+            "wahr": true
+          },
+          {
+            "text": "Fällt im Büro das Internet aus, sind die Cloud-Arbeitsplätze dort nicht erreichbar.",
+            "wahr": true
+          },
+          {
+            "text": "Mit DaaS brauchen die Saisonkräfte keine Endgeräte mehr.",
+            "wahr": false
+          },
+          {
+            "text": "Nach der Saison können die Zugänge gekündigt werden, die Kosten enden dann.",
+            "wahr": true
+          },
+          {
+            "text": "Weil der Anbieter die Desktops betreibt, muss der Betrieb keine Zugriffsrechte mehr festlegen.",
+            "wahr": false
+          }
+        ],
+        "erklaerungKurz": "8 Personen · 45,00 € · 8 Monate = 2.880,00 €. DaaS braucht Internet und ein Endgerät zur Anzeige. Wer worauf zugreifen darf, legt weiter der Betrieb fest.",
+        "erklaerungLang": "Bei DaaS läuft der ganze Desktop im Rechenzentrum des Anbieters, übertragen wird nur das Bild.\n• Kosten je Saison: 8 · 45,00 € · 8 = 2.880,00 €. Außerhalb der Saison fällt bei monatlicher Kündigung nichts an.\n• Internet: Ohne Verbindung ist der Desktop nicht erreichbar.\n• Endgerät: Bildschirm, Tastatur und ein einfaches Gerät für die Anzeige bleiben nötig, zum Beispiel ein Thin Client oder ein älterer PC.\n• Zugriffsrechte: Der Anbieter betreibt die Technik. Welche Person welche Daten sehen darf, entscheidet der Betrieb.\nMerke: DaaS passt gut zu Bedarf auf Zeit, wenn die Internetverbindung zuverlässig ist.",
+        "verweis": "Modul 03, Abschnitt 3.1 – Cloudlösungen, DaaS"
+      },
+      {
+        "typ": "mc",
+        "schwierigkeit": 3,
+        "frage": "d) Für das Büro stehen sechs neue PCs mit Windows 11 Home bereit. Sie sollen in die vorhandene Windows-Domäne (Active Directory) aufgenommen und zentral über Gruppenrichtlinien verwaltet werden. Was ist nötig?",
+        "optionen": [
+          "Die PCs auf Windows 11 Pro umstellen, denn Home kann keiner Domäne beitreten",
+          "Nichts, denn Windows 11 Home kann einer Domäne ebenso beitreten wie Windows 11 Pro",
+          "Auf jedem PC zusätzlich ein Serverbetriebssystem installieren, das Richtlinien liefert",
+          "Die Auftragsverwaltung kaufen, denn sie ersetzt die Anmeldung an der Domäne"
+        ],
+        "loesungIndex": 0,
+        "distraktorErklaerungen": [
+          "",
+          "Der Beitritt zu einer Active-Directory-Domäne ist erst ab der Edition Pro möglich.",
+          "Die Richtlinien verteilt der vorhandene Domänencontroller. Die PCs brauchen nur eine passende Edition.",
+          "Die Auftragsverwaltung ist ein Anwendungsprogramm. Sie verwaltet weder PCs noch Domänenkonten."
+        ],
+        "erklaerungKurz": "Windows 11 Home kann keiner Active-Directory-Domäne beitreten. Dafür ist mindestens die Edition Pro nötig, ein Wechsel ist per Lizenz möglich.",
+        "erklaerungLang": "Bei der Auswahl zählt nicht nur das Betriebssystem, sondern auch die Edition.\n• Home ist für Privatgeräte gedacht. Der Beitritt zu einer Domäne fehlt, damit auch die zentrale Verwaltung über Gruppenrichtlinien der Domäne.\n• Pro und Enterprise können beitreten.\n• Der Wechsel von Home auf Pro geht mit einer passenden Lizenz, ohne das Gerät neu aufzusetzen. Die Kosten dafür gehören in den Angebotsvergleich.\nMerke: Vor dem Kauf prüfen, welche Edition vorinstalliert ist.",
+        "verweis": "Modul 04, Abschnitt 4.3 – Betriebssysteme"
+      },
+      {
+        "typ": "dropdown",
+        "schwierigkeit": 3,
+        "frage": "e) Der Anbieter von Angebot A speichert Namen und Adressen der Kunden im Auftrag der Rhöntal Gartenbau GmbH. Ergänzen Sie: Dafür schließen beide einen Vertrag zur ___. Verantwortlich für die Daten bleibt gegenüber den Kunden ___. Damit die Daten bei einem späteren Wechsel nicht verloren gehen, wird vorab ein ___ vereinbart.",
+        "luecken": [
+          {
+            "optionen": [
+              "Datenschutz-Folgenabschätzung",
+              "Auftragsverarbeitung",
+              "Arbeitnehmerüberlassung",
+              "Vertraulichkeitsstufe"
+            ],
+            "loesung": 1
+          },
+          {
+            "optionen": [
+              "der Anbieter der Software",
+              "die Aufsichtsbehörde",
+              "die Rhöntal Gartenbau GmbH",
+              "das Rechenzentrum des Anbieters"
+            ],
+            "loesung": 2
+          },
+          {
+            "optionen": [
+              "Datenexport",
+              "Passwortwechsel",
+              "Preisnachlass",
+              "Lizenzschlüssel"
+            ],
+            "loesung": 0
+          }
+        ],
+        "erklaerungKurz": "Verarbeitet ein Anbieter personenbezogene Daten im Auftrag, ist ein Vertrag zur Auftragsverarbeitung nötig (Art. 28 DSGVO). Verantwortlich bleibt der Auftraggeber. Ein Datenexport sichert den späteren Wechsel.",
+        "erklaerungLang": "Mit der Cloud gibt der Betrieb die Technik ab, nicht die Verantwortung.\n• Vertrag zur Auftragsverarbeitung: Er regelt, welche Daten der Anbieter wofür verarbeitet und wie er sie schützt.\n• Verantwortlich im Sinne der DSGVO ist, wer über Zweck und Mittel der Verarbeitung entscheidet, hier die Rhöntal Gartenbau GmbH.\n• Datenexport: Ist vor Vertragsschluss geklärt, in welchem Format die Daten herausgegeben werden, bleibt ein Anbieterwechsel möglich.\n• Zur Abgrenzung: Eine Datenschutz-Folgenabschätzung ist kein Vertrag, sondern eine Prüfung bei hohem Risiko.\nMerke: Auslagern lässt sich die Verarbeitung, nicht die Verantwortung.",
+        "verweis": "Modul 06, Abschnitt 6.1 – Auftragsverarbeitung (Art. 28 DSGVO)"
+      }
+    ]
+  },
+  {
+    "id": "FALL-11",
+    "modul": "M01",
+    "thema": "Ticketsystem & Support-Level",
+    "pruefungsteil": "AP1",
+    "titel": "Störung am Arbeitsplatz – vom Anruf bis zum geschlossenen Ticket",
+    "szenario": "Sie arbeiten im First-Level-Support der Ulstertal Fensterbau GmbH. Um 8:40 Uhr meldet sich Frau Demir aus dem Vertrieb: „Seit heute Morgen geht nichts mehr, kein Laufwerk, keine E-Mail, kein Internet!“ Ihre Kollegen im selben Raum arbeiten normal. Um 10:00 Uhr braucht sie eine Präsentation vom Dateiserver für einen Kundentermin. Am Wochenende hat sie das Notebook zu Hause benutzt.\nFirmennetz: 10.20.30.0/24, Standardgateway 10.20.30.1, Adressen vergibt ein DHCP-Server.\nService Level Agreement (SLA) für einzelne Arbeitsplätze: Reaktionszeit 30 Minuten, Lösungszeit 4 Stunden, jeweils ab der Meldung.",
+    "teilaufgaben": [
+      {
+        "typ": "mc",
+        "schwierigkeit": 2,
+        "frage": "a) Frau Demir ist verärgert. Mit welcher Frage kommen Sie am Telefon am besten weiter?",
+        "optionen": [
+          "„Das ist vor dem Termin ärgerlich. Was wurde denn zuletzt am Notebook geändert?“",
+          "„Bei allen anderen läuft es doch. Was haben Sie denn am Wochenende wieder verstellt?“",
+          "„Haben Sie schon geprüft, ob der DHCP-Client eine Lease im richtigen Subnetz hat?“",
+          "„Können Sie bitte ein Ticket schreiben und morgen noch einmal bei uns anrufen?“"
+        ],
+        "loesungIndex": 0,
+        "distraktorErklaerungen": [
+          "",
+          "Der Vorwurf bringt die Anruferin in die Verteidigung. Dann erfahren Sie weniger.",
+          "Mit Fachbegriffen kann die Anruferin wenig anfangen. Diese Prüfung übernehmen Sie selbst.",
+          "Der Termin ist um 10:00 Uhr. Wer auf morgen verweist, hat die Dringlichkeit nicht erfasst."
+        ],
+        "erklaerungKurz": "Verständnis zeigen und dann offen und ohne Vorwurf nach der letzten Änderung fragen. Das beruhigt und liefert den wichtigsten Hinweis zur Ursache.",
+        "erklaerungLang": "Ein Störungsgespräch hat zwei Aufgaben: die Person ernst nehmen und Tatsachen sammeln.\n• Verständnis: Ein Satz genügt, dann geht es zur Sache.\n• Offene Frage: „Was wurde zuletzt geändert?“ lässt mehr zu als eine Frage, die nur Ja oder Nein erlaubt.\n• Letzte Änderung: Viele Störungen beginnen kurz nach einer Änderung.\n• Vermeiden: Vorwürfe, Fachsprache und Vertrösten.\nMerke: Erst zuhören, dann fragen, dann handeln.",
+        "verweis": "Modul 01, Abschnitt 1.3 – Kundenkommunikation"
+      },
+      {
+        "typ": "dropdown",
+        "schwierigkeit": 3,
+        "frage": "b) Sie legen das Ticket an und schätzen es mit der vereinfachten Matrix (hoch oder gering) ein. Die Dringlichkeit ist ___, die Auswirkung ist ___. Nach dem SLA müssen Sie spätestens um ___ mit der Bearbeitung beginnen.",
+        "luecken": [
+          {
+            "optionen": [
+              "hoch",
+              "gering"
+            ],
+            "loesung": 0
+          },
+          {
+            "optionen": [
+              "hoch",
+              "gering"
+            ],
+            "loesung": 1
+          },
+          {
+            "optionen": [
+              "8:55 Uhr",
+              "9:10 Uhr",
+              "10:00 Uhr",
+              "12:40 Uhr"
+            ],
+            "loesung": 1
+          }
+        ],
+        "erklaerungKurz": "Dringlichkeit hoch, weil der Termin um 10:00 Uhr ist. Auswirkung gering, weil nur eine Person betroffen ist. Reaktionszeit: 8:40 Uhr + 30 Minuten = 9:10 Uhr.",
+        "erklaerungLang": "Beide Achsen werden getrennt eingeschätzt.\n• Dringlichkeit: Von 8:40 Uhr bis 10:00 Uhr bleiben 80 Minuten, also hoch.\n• Auswirkung: Ein einzelner Arbeitsplatz ist betroffen, also gering.\n• Reaktionszeit: Bis 9:10 Uhr muss die Bearbeitung beginnen.\n• Lösungszeit: 8:40 Uhr + 4 Stunden = 12:40 Uhr. Das hält zwar den Vertrag ein, wäre für den Kundentermin aber zu spät.\nMerke: Das SLA nennt die späteste erlaubte Zeit, nicht die sinnvolle.",
+        "verweis": "Modul 01, Abschnitt 1.3 – Ticketsystem, Priorisierung"
+      },
+      {
+        "typ": "mc",
+        "schwierigkeit": 3,
+        "frage": "c) Sie lassen Frau Demir den Befehl ipconfig /all ausführen. Die Ausgabe zeigt: DHCP aktiviert: Nein · IPv4-Adresse 192.168.178.50 · Subnetzmaske 255.255.255.0 · Standardgateway 192.168.178.1. Was ist die Ursache?",
+        "optionen": [
+          "Am Notebook ist von Hand eine Adresse eingetragen, die nicht zum Firmennetz passt.",
+          "Der DHCP-Server der Firma ist ausgefallen, deshalb fehlt dem Notebook eine Adresse.",
+          "Das Netzwerkkabel ist nicht eingesteckt, deshalb zeigt es die alte Adresse an.",
+          "Nur der DNS-Server ist falsch eingetragen, deshalb findet das Notebook den Dateiserver nicht."
+        ],
+        "loesungIndex": 0,
+        "distraktorErklaerungen": [
+          "",
+          "Dann hätte Windows bei eingeschaltetem DHCP eine Adresse aus 169.254.0.0/16. Hier ist DHCP aber ausgeschaltet.",
+          "Ohne Kabel meldet Windows „Medium getrennt“ und zeigt keine IPv4-Adresse an.",
+          "Die genannten Zeilen sagen nichts zum DNS-Server. Schon Adresse und Gateway liegen im falschen Netz."
+        ],
+        "erklaerungKurz": "„DHCP aktiviert: Nein“ heißt: Die Adresse ist fest eingetragen. 192.168.178.50/24 gehört nicht zum Firmennetz 10.20.30.0/24.",
+        "erklaerungLang": "Die Ausgabe wird Zeile für Zeile mit dem Sollzustand verglichen.\n• DHCP aktiviert: Nein. Das Notebook fragt keinen DHCP-Server, sondern nutzt feste Werte.\n• Adresse 192.168.178.50 mit der Maske 255.255.255.0: Das Notebook hält nur 192.168.178.1 bis 192.168.178.254 für direkt erreichbar.\n• Gateway 192.168.178.1: Dieses Gerät steht vermutlich zu Hause, im Firmennetz gibt es dort keinen Router. Damit ist jeder Weg nach außen versperrt.\n• Lösung: In den Adaptereinstellungen „IP-Adresse automatisch beziehen“ und „DNS-Serveradresse automatisch beziehen“ wählen.\nMerke: Zuerst Adresse, Maske und Gateway mit dem Netzplan vergleichen, dann weitersuchen.",
+        "verweis": "Modul 04, Abschnitt 4.1 – Netzwerkanbindung und IP-Konfiguration"
+      },
+      {
+        "typ": "zuordnung",
+        "schwierigkeit": 3,
+        "frage": "d) Sie haben die Einstellung am Notebook berichtigt und prüfen nun Schritt für Schritt. Ordnen Sie jedem Befehl zu, was Sie damit hier feststellen oder auslösen.",
+        "paare": [
+          [
+            "ipconfig /renew",
+            "fordert beim DHCP-Server eine Adresse an"
+          ],
+          [
+            "ipconfig /all",
+            "zeigt Adresse, Gateway, DNS-Server und ob DHCP eingeschaltet ist"
+          ],
+          [
+            "ping 10.20.30.1",
+            "prüft, ob das Standardgateway antwortet"
+          ],
+          [
+            "nslookup srv-datei",
+            "prüft, ob der Name des Dateiservers aufgelöst wird"
+          ]
+        ],
+        "extra": [
+          "leert den Zwischenspeicher für Namen",
+          "listet die Router auf dem Weg zu einem Ziel auf"
+        ],
+        "erklaerungKurz": "Von innen nach außen prüfen: Adresse holen (/renew), Einstellungen lesen (/all), Gateway anpingen, Namensauflösung testen (nslookup).",
+        "erklaerungLang": "Die Reihenfolge folgt dem Weg der Daten.\n• ipconfig /renew: Das Notebook bekommt eine neue Adresse, erwartet wird eine aus 10.20.30.0/24.\n• ipconfig /all: Kontrolle, ob Adresse, Maske, Gateway und DNS-Server jetzt stimmen.\n• ping 10.20.30.1: Antwortet das Gateway, steht die Verbindung im eigenen Netz.\n• nslookup srv-datei: Liefert der DNS-Server eine Adresse, ist auch die Namensauflösung in Ordnung.\n• Nicht gefragt: Den Zwischenspeicher für Namen leert ipconfig /flushdns, die Router auf dem Weg listet tracert auf.\nMerke: Erst die eigene Adresse, dann das Gateway, dann der Name, zuletzt die Anwendung.",
+        "verweis": "Modul 04, Abschnitt 4.5 – Konsolenbefehle-Tabelle"
+      },
+      {
+        "typ": "mtf",
+        "schwierigkeit": 3,
+        "frage": "e) Um 9:20 Uhr funktioniert alles wieder. Frau Demir erzählt, sie habe am Wochenende eine Einstellung am Notebook geändert, um zu Hause drucken zu können. Bewerten Sie die folgenden Aussagen zum Abschluss jeweils als wahr oder falsch.",
+        "aussagen": [
+          {
+            "text": "Bevor das Ticket geschlossen wird, sollte Frau Demir bestätigen, dass Laufwerk, E-Mail und Internet gehen.",
+            "wahr": true
+          },
+          {
+            "text": "Die Störung war 40 Minuten nach der Meldung behoben, die Lösungszeit ist eingehalten.",
+            "wahr": true
+          },
+          {
+            "text": "Weil die Lösung einfach war, reicht im Ticket der Eintrag „erledigt“.",
+            "wahr": false
+          },
+          {
+            "text": "Damit es zu Hause weiter druckt, sollte sie die Einstellung vom Wochenende wieder setzen.",
+            "wahr": false
+          },
+          {
+            "text": "Ursache und Lösung gehören ins Ticket, damit der nächste gleiche Fall schneller gelöst wird.",
+            "wahr": true
+          }
+        ],
+        "erklaerungKurz": "Von 8:40 Uhr bis 9:20 Uhr sind es 40 Minuten, erlaubt waren 4 Stunden. Vor dem Schließen bestätigt die Nutzerin die Lösung, Ursache und Lösung stehen im Ticket.",
+        "erklaerungLang": "Eine Störung ist erst erledigt, wenn die betroffene Person wieder arbeiten kann.\n• Bestätigung: Das Ticket steht zuerst auf „gelöst“ und nach der Rückmeldung auf „geschlossen“.\n• Zeit: 9:20 Uhr − 8:40 Uhr = 40 Minuten, die Lösungszeit von 4 Stunden ist eingehalten.\n• Dokumentation: „Feste IP-Adresse aus dem Heimnetz, DHCP wieder eingeschaltet“ hilft beim nächsten Fall, „erledigt“ nicht.\n• Vorbeugen: Das Notebook bleibt auf DHCP. Braucht zu Hause ein Gerät eine feste Adresse, dann der Drucker, zum Beispiel über eine DHCP-Reservierung im Router.\nMerke: Lösen, bestätigen lassen, dokumentieren, schließen.",
+        "verweis": "Modul 01, Abschnitt 1.3 – Ticket-Lebenszyklus, Dokumentation"
+      }
+    ]
   }
 ]

@@ -19,3 +19,4 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - E1: 8 neue Fragen: `verweis.bestand.test.ts` jetzt 1717 und 1778 (gemessen), erzeugte Dateien neu bauen, Pool-Sollwerte nachziehen.
 - RT1 (gemessen in E1): `schema.deckung.test.ts` meldet jetzt 136 statt 129 bekannte Abweichungen, darunter neue Zeilen „netzplan.gewichte“ und „netzplan.vorgaenge“ durch die neuen Netzpläne. Nach dem Lesen nachziehen.
 - E1: M02-901, M02-906 und M02-907 bei 390 px ansehen (lange Texte, acht Schritte).
+- G1: 2 neue Fälle (FALL-10, FALL-11), jetzt 11 Fälle und 55 Teilaufgaben: `simulation.test.ts` Zeile 274 (9 auf 11) und die Kommentare mit „9 Fälle“ und „45 Teilaufgaben“ nachziehen. Beide Fälle bei 390 px ansehen, das Szenario hat Zeilenumbrüche.
