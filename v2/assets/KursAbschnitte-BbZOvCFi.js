@@ -1,4 +1,4 @@
-import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{r as t,t as n}from"./jsx-runtime-BxN1YdH5.js";import{B as r,F as i,L as a,P as o,R as s,z as c}from"./index-DJbkhRWo.js";import{a as l,n as u}from"./spickzettel-0qgE-Pbx.js";var d=e(t(),1),f=/(`[^`]+`)|\[([^\]]+)\]\(([^)\s]*)\)|<br\s*\/?>|<strong>(.*?)<\/strong>/g;function p(e){let t=/^#(\d)(\d)-/.exec(e);return t?`${t[1]}.${t[2]}`:null}function m(e){let t=[],n=0;f.lastIndex=0;for(let r=f.exec(e);r;r=f.exec(e))if(r.index>n&&t.push(...l(e.slice(n,r.index))),n=r.index+r[0].length,r[1]!==void 0)t.push({art:`code`,text:r[1].slice(1,-1)});else if(r[2]!==void 0){let e=r[3]??``;e.startsWith(`#`)?t.push({art:`link`,text:r[2],href:e,abschnitt:p(e)}):t.push({art:`text`,text:r[2]})}else r[4]===void 0?t.push({art:`umbruch`}):t.push({art:`fett`,text:r[4]});return n<e.length&&t.push(...l(e.slice(n))),t}var h=/\s*\{#[^}]*\}\s*$/;function g(e,t){let n=/^(\d)\.(\d)\s/.exec(e);return t===2&&n?`kurs-${n[1]}-${n[2]}`:null}function _(e){let t=e.map(e=>e.trim().replace(/^\|/,``).replace(/\|\s*$/,``).split(`|`).map(e=>e.trim()));return{art:`tabelle`,kopf:(t[0]??[]).map(m),zeilen:t.slice(2).map(e=>e.map(m))}}function v(e){return/^[ \t]*/.exec(e)[0].replace(/\t/g,`    `).length}var y=/^\s*[-*]\s+\S/,b=/^\s*\d+\.\s+\S/,x=/^\s*\|/,S=/^\s*$|^\s*-{3,}\s*$|^\s*```|^\s*<\/?details|^#{1,6}\s|^>|^\s*[-*]\s+\S|^\s*\d+\.\s+\S|^\s*\|/;function C(e,t){let n=/^\s*```\s*(\S*)\s*$/.exec(e[t]);if(!n)return null;let r=t+1;for(;r<e.length&&!/^\s*```\s*$/.test(e[r]);)r++;return{block:{art:`code`,sprache:n[1]??``,text:e.slice(t+1,r).join(`
+import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{r as t,t as n}from"./jsx-runtime-BxN1YdH5.js";import{B as r,F as i,L as a,P as o,R as s,z as c}from"./index-BHFA7fHk.js";import{a as l,n as u}from"./spickzettel-CP8rRsYb.js";var d=e(t(),1),f=/(`[^`]+`)|\[([^\]]+)\]\(([^)\s]*)\)|<br\s*\/?>|<strong>(.*?)<\/strong>/g;function p(e){let t=/^#(\d)(\d)-/.exec(e);return t?`${t[1]}.${t[2]}`:null}function m(e){let t=[],n=0;f.lastIndex=0;for(let r=f.exec(e);r;r=f.exec(e))if(r.index>n&&t.push(...l(e.slice(n,r.index))),n=r.index+r[0].length,r[1]!==void 0)t.push({art:`code`,text:r[1].slice(1,-1)});else if(r[2]!==void 0){let e=r[3]??``;e.startsWith(`#`)?t.push({art:`link`,text:r[2],href:e,abschnitt:p(e)}):t.push({art:`text`,text:r[2]})}else r[4]===void 0?t.push({art:`umbruch`}):t.push({art:`fett`,text:r[4]});return n<e.length&&t.push(...l(e.slice(n))),t}var h=/\s*\{#[^}]*\}\s*$/;function g(e,t){let n=/^(\d)\.(\d)\s/.exec(e);return t===2&&n?`kurs-${n[1]}-${n[2]}`:null}function _(e){let t=e.map(e=>e.trim().replace(/^\|/,``).replace(/\|\s*$/,``).split(`|`).map(e=>e.trim()));return{art:`tabelle`,kopf:(t[0]??[]).map(m),zeilen:t.slice(2).map(e=>e.map(m))}}function v(e){return/^[ \t]*/.exec(e)[0].replace(/\t/g,`    `).length}var y=/^\s*[-*]\s+\S/,b=/^\s*\d+\.\s+\S/,x=/^\s*\|/,S=/^\s*$|^\s*-{3,}\s*$|^\s*```|^\s*<\/?details|^#{1,6}\s|^>|^\s*[-*]\s+\S|^\s*\d+\.\s+\S|^\s*\|/;function C(e,t){let n=/^\s*```\s*(\S*)\s*$/.exec(e[t]);if(!n)return null;let r=t+1;for(;r<e.length&&!/^\s*```\s*$/.test(e[r]);)r++;return{block:{art:`code`,sprache:n[1]??``,text:e.slice(t+1,r).join(`
 `)},weiter:r+1}}function w(e,t){let n=e[t];if(!/^\s*<details[^>]*>\s*(<summary>.*)?$/.test(n))return null;let r=1,i=t+1;for(;i<e.length&&(/<details[^>]*>/.test(e[i])&&r++,!(/<\/details>/.test(e[i])&&(r--,r===0)));)i++;let a=n.replace(/^\s*<details[^>]*>\s*/,``),o=[...a?[a]:[],...e.slice(t+1,i)],s=[],c=o.findIndex(e=>/^\s*<summary>/.test(e));return c>=0&&(s=m((/<summary>(.*?)(<\/summary>|$)/.exec(o[c])?.[1]??``).trim()),o=[...o.slice(0,c),...o.slice(c+1)]),{block:{art:`details`,titel:s,kinder:N(o.join(`
 `))},weiter:i+1}}function T(e,t){let n=/^(#{1,6})\s+(.*)$/.exec(e[t]);if(!n)return null;let r=n[2].replace(h,``).trim(),i=n[1].length;return{block:{art:`ueberschrift`,ebene:i,teile:m(r),id:g(r,i)},weiter:t+1}}function E(e,t){if(!/^>/.test(e[t]))return null;let n=u(e,t,/^>/);return{block:{art:`zitat`,zeilen:n.map(e=>m(e.replace(/^>\s?/,``)))},weiter:t+n.length}}function D(e,t){if(!x.test(e[t]))return null;let n=u(e,t,x);return{block:_(n),weiter:t+n.length}}function O(e,t,n){return e!==void 0&&(t.test(e)||/^\s+\S/.test(e)&&n)}function k(e,t){let n=e[t],r=y.test(n);if(!r&&!b.test(n))return null;let i=r?y:b,a=v(n),o=[],s=r?1:Number(/^\s*(\d+)\./.exec(n)[1]),c=t;for(;c<e.length;){let t=e[c];if(/^\s*<\/?details/.test(t))break;if(/^\s*$/.test(t)){if(!O(e[c+1],i,o.length>0))break;c++}else if(y.test(t)||b.test(t)){let e=Math.max(0,Math.round((v(t)-a)/2));o.push({ebene:e,teile:m(t.replace(/^\s*(?:[-*]|\d+\.)\s+/,``))}),c++}else if(/^\s+\S/.test(t)&&o.length){let e=o[o.length-1];e.teile=[...e.teile,{art:`text`,text:` `},...m(t.trim())],c++}else break}return{block:{art:`liste`,geordnet:!r,start:s,punkte:o},weiter:c}}function A(e,t){let n=t+1;for(;n<e.length&&!S.test(e[n]);)n++;let r=[];return e.slice(t,n).forEach((e,t)=>{t>0&&!/^\s*<br/.test(e)&&r.push({art:`text`,text:` `}),r.push(...m(e.trim()))}),{block:{art:`absatz`,teile:r},weiter:n}}var j=[M,C,w,T,E,k,D,A];function M(e,t){return/^\s*-{3,}\s*$/.test(e[t])?{block:{art:`trenner`},weiter:t+1}:null}function N(e){let t=e.replace(/\r\n?/g,`
 `).split(`
@@ -3305,7 +3305,7 @@ nur in der aktuellen Shell-Sitzung**; dauerhaft wird er erst durch einen Eintrag
 2. **Offer:** DHCP-Server (192.168.1.1) antwortet: „Hier: 192.168.1.100, Gateway 192.168.1.1, DNS 8.8.8.8"
 3. **Request:** Notebook bestätigt: „Ich nehme 192.168.1.100"
 4. **Acknowledge:** Server: „OK, die IP ist für 24 Stunden dein"
-5. **Nach 24 Stunden:** Erneuerung (ebenfalls DORA-Ablauf)
+5. **Nach 12 Stunden (50 % der Lease, T1):** Das Notebook verlängert mit Request und Acknowledge direkt beim Server; ein neuer DORA-Ablauf ist erst nach abgelaufener Lease nötig
 
 ### Praxisbeispiel 2: Kommandozeilendiagnose
 
@@ -4633,7 +4633,7 @@ Häufig wird als viertes Ziel die **Authentizität** genannt (Echtheit des Absen
 - IT-Sicherheitsrichtlinien und Policies (z. B. Passwort-Policy)
 - Schulungen und Awareness-Programme (Phishing-Simulation, Sensibilisierung)
 - Berechtigungskonzepte (Prinzip der minimalen Rechte)
-- Zutritts- und Zugriffskontrolle
+- Regeln für Zutritt und Zugriff (wer darf wohin, wer darf was); die Durchsetzung mit Zutrittskarte oder Dateirechten ist technisch
 - Berichtswesen und Incident Management
 
 **Wirkungszeitpunkt:** Jede TOM wirkt entweder **präventiv** (vorbeugend, bevor etwas passiert – Firewall, Verschlüsselung,
@@ -4750,7 +4750,7 @@ Die DSGVO gilt als EU-Verordnung unmittelbar; das BDSG ergänzt sie dort, wo sie
 für Anbieter außerhalb der EU, sobald sie Personen in der EU Waren oder Dienste anbieten oder ihr Verhalten beobachten.
 
 **Rechte der Betroffenen:**
-- **Auskunftspflicht:** Unternehmen muss offenlegen, welche Daten es speichert, **wozu** (Zwecke), **woher** sie stammen, **an wen** sie gehen (Empfänger) und **wie lange** sie gespeichert werden (Art. 15) – Antwort **binnen eines Monats**
+- **Auskunft:** Das Unternehmen muss offenlegen, welche Daten es speichert, **wozu** (Zwecke), **woher** sie stammen, **an wen** sie gehen (Empfänger) und **wie lange** sie gespeichert werden (Art. 15) – Antwort **binnen eines Monats**
   (Art. 12 Abs. 3), bei komplexen oder vielen Anträgen um zwei Monate verlängerbar
 - **Berichtigung:** Fehlerhafte Daten müssen korrigiert werden
 - **Löschung (Recht auf Vergessenwerden):** Daten müssen gelöscht werden, wenn Grund entfällt
@@ -5117,10 +5117,11 @@ eine **USV**, nicht das RAID.
 
 | Kontrollart | Frage | Beispiel | Maßnahme |
 |---|---|---|---|
-| **Zugang** (Access Control) | Wer kommt an das System? | Gebäudezutritt, Login am PC | Ausweiskarten, Passwort, Biometrie |
+| **Zutritt** (physisch) | Wer kommt in Gebäude und Räume? | Eingang, Serverraum | Ausweiskarte, Schlüssel, Pförtner |
+| **Zugang** (Access Control) | Wer kommt an das System? | Login am PC | Passwort, PIN, Biometrie, 2FA |
 | **Zugriff** (Authorization) | Wer darf welche Daten nutzen? | Dateiberechtigungen, DB-Rollen | ACL (Access Control List), RBAC (Role-Based) |
 
-**Merksatz:** Zugang ist das Türschloss zum Gebäude/System, Zugriff ist der Schlüssel zum einzelnen Aktenschrank (den Daten)!
+**Merksatz:** Zutritt ist die Tür zum Gebäude, Zugang die Anmeldung am System, Zugriff der Schlüssel zum einzelnen Aktenschrank (den Daten)!
 
 **Beispiel Dateiserver (Freigabe und NTFS):** Eine Netzfreigabe hat zwei Ebenen: die **Freigabeberechtigung** (wer über das Netz mit welcher Stufe zugreifen darf) und die **NTFS-Berechtigung** (wer darf im Dateisystem was). Beim Zugriff über das Netz gilt die **jeweils restriktivere**. Nach dem Prinzip der minimalen Rechte trägt auch die Freigabeebene nur die tatsächlich benötigte Gruppe ein; **Jeder – Vollzugriff** ist zu weit gefasst, weil der Schutz dann allein an den NTFS-Rechten hängt.
 
@@ -5357,7 +5358,7 @@ Beide Varianten durchrechnen (Vollsicherung Mo: 500 GB Datenbestand, danach täg
 <details>
 <summary>Lösung anzeigen</summary>
 
-- **Zugang:** Wer kommt ins Gebäude/zum PC? → Ausweiskarte, Login + Passwort.
+- **Zugang:** Wer kommt an das System? → Login mit Benutzername und Passwort. (Ins Gebäude zu kommen, z. B. mit Ausweiskarte, ist **Zutritt**.)
 - **Zugriff:** Wer darf welche Daten sehen? → Dateirechte: Max (Entwickler) hat Zugriff auf Quellcode, Maria (HR) nicht.
 - **Praxis:** Max kann sich am PC anmelden (Zugang), aber nicht die Personaldatenbank öffnen (Zugriff blockiert).
 
@@ -5383,7 +5384,7 @@ Beide Varianten durchrechnen (Vollsicherung Mo: 500 GB Datenbestand, danach täg
 **Eselsbrücken:**
 - **CIA:** Vertraulichkeit (C), Integrität (I), Verfügbarkeit (A) — drei Säulen, keine Verzichte!
 - **TOM:** Technische + Organisatorische Maßnahmen = Doppelschlag gegen Risiken
-- **Zugang vs. Zugriff:** Zugang = Tür (Wer?), Zugriff = Akte (Was darf?).
+- **Zutritt, Zugang, Zugriff:** Zutritt = Tür zum Gebäude, Zugang = Anmeldung am System, Zugriff = Akte (Was darf?).
 - **Anonymisierung:** Weg für immer; Pseudonymisierung: Wiederherstellbar mit Schlüssel.
 - **3-2-1:** Drei Kopien, zwei Medien, eine offsite.
 
