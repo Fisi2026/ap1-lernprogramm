@@ -21,7 +21,7 @@
       "KI-Systeme können \"halluzinieren\" und dem Nutzer falsche, aber überzeugend formulierte Lösungsvorschläge liefern",
       "KI-Chatbots können höchstens 50 % aller IT-Probleme lösen und lassen sich darüber hinaus nicht skalieren",
       "KI-Systeme dürfen nach der DSGVO grundsätzlich nicht im First-Level-Support eingesetzt werden",
-      "KI-Chatbots verstehen nur Anfragen, die exakt so formuliert sind wie in der Wissensdatenbank, und brechen sonst ab"
+      "KI-Chatbots verstehen Anfragen erst, wenn sie exakt so wie in der Wissensdatenbank formuliert sind, und brechen sonst ab"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -57,7 +57,8 @@
       "Hohe Datenqualität und Konsistenz in den Trainingsquellen (FAQ, Tickets, Handbücher)",
       "Klare Eskalationsregeln, damit KI komplexe oder unbekannte Probleme an Menschen übergeben kann",
       "Datenschutzkonforme Verarbeitung (externe KI-Dienste nur nach Datenminimierung und mit Auftragsverarbeitungsvertrag)",
-      "Vollständiger Verzicht auf menschliche Eskalation, weil die KI alle Störungen eigenständig abschließend löst"
+      "Vollständiger Verzicht auf menschliche Eskalation, weil die KI alle Störungen eigenständig abschließend löst",
+      "Training allein mit öffentlichen Forenbeiträgen statt mit eigenen Tickets und Handbüchern, um Pflegeaufwand zu sparen"
     ],
     "loesungIndizes": [
       0,
@@ -70,7 +71,8 @@
       "",
       "",
       "",
-      "Falsch: KI unterstützt, ersetzt aber die menschliche Eskalation nicht – komplexe/unbekannte Fälle müssen an Fachkräfte übergeben werden."
+      "Falsch: KI unterstützt, ersetzt aber die menschliche Eskalation nicht – komplexe/unbekannte Fälle müssen an Fachkräfte übergeben werden.",
+      "Falsch: Ohne betriebseigene Daten fehlen Antworten zu den eigenen Systemen, und die Qualität der Beiträge ist ungeprüft."
     ],
     "erklaerungKurz": "KI im Support braucht Wissensgrundlage, saubere Daten, klare Grenzen und Datenschutz – alles essentiell für sichere Nutzung.",
     "erklaerungLang": "Damit KI-Assistenten im First-Level-Support effektiv und sicher arbeiten, sind mehrere Faktoren notwendig: (1) Eine zuverlässige, gepflegte Wissensdatenbank (KB), die regelmäßig aktualisiert wird – ohne diese würde die KI \"blind\" arbeiten. (2) Hohe Datenqualität in Trainingsdaten (FAQ, Ticketsystem, Handbücher), denn \"Müll rein, Müll raus\". (3) Klare Eskalationsregeln: Die KI muss wissen, wann sie unsicher ist und an einen Techniker übergeben muss (Confidence-Schwellwert, unbekannte Kategorien). (4) Datenschutz: Im Servicecenter geht es um Kundendaten – personenbezogene Daten gehen nur mit Auftragsverarbeitungsvertrag und nach Datenminimierung an einen externen KI-Dienst, sonst werden sie intern verarbeitet. Alle vier Punkte sind notwendig.",
@@ -219,7 +221,7 @@
       "Datensparsamkeit: Die Anwendung erhebt und speichert nur die Kundendaten, die wirklich nötig sind",
       "Sichere Algorithmen und Verschlüsselung werden von Anfang an in der Architektur vorgegeben, nicht optional",
       "Eingabevalidierung ist in jedem Eingabefeld integriert, um SQL-Injection und XSS zu verhindern",
-      "Eine nachträgliche Dokumentation aller Sicherheitsmaßnahmen als PDF am Ende des Projekts",
+      "Dokumentation: Alle Sicherheitsmaßnahmen werden am Ende des Projekts nachträglich in einem PDF festgehalten",
       "Ein Penetrationstest wird erst nach dem Go-live beauftragt, um verbliebene Lücken im Livebetrieb zu finden",
       "Alle optionalen Datenfelder sind bei der Registrierung vorausgefüllt und aktiviert"
     ],
@@ -919,7 +921,7 @@
     "optionen": [
       "Aggregation, Fertigungsauftrag 1 -- 0..* Auftragsposition, da die einzelnen Positionen als eigenständige Teile auch ohne den zugehörigen Fertigungsauftrag im System weiterbestehen können.",
       "Komposition, Fertigungsauftrag 1 -- 1..* Auftragsposition; die Auftragsposition ist existenzabhängig vom Fertigungsauftrag und wird beim Löschen des Ganzen automatisch mitgelöscht.",
-      "Assoziation, Fertigungsauftrag 0..* -- 0..* Auftragsposition, da beide Klassen gleichberechtigt und unabhängig voneinander verwaltet werden.",
+      "Assoziation, Fertigungsauftrag 0..* -- 0..* Auftragsposition; beide Klassen werden gleichberechtigt und unabhängig voneinander verwaltet.",
       "Komposition, Fertigungsauftrag 0..1 -- 1..* Auftragsposition, da eine Auftragsposition auch ohne zugehörigen Auftrag angelegt werden kann."
     ],
     "loesungIndex": 1,
@@ -1277,7 +1279,8 @@
       "Gestaffelte Eskalationsstufen (z. B. Kategorisierung nach Kritikalität wie kritisch/hoch/mittel/niedrig) mit jeweils eigenen Reaktions- und Wiederherstellungszeiten, damit produktionskritische Störungen priorisiert behandelt werden.",
       "Vertraglich vereinbarte Wartungsfenster außerhalb der Produktionszeiten, die klar von ungeplanten Ausfallzeiten abgegrenzt werden, damit geplante Wartung nicht in die Verfügbarkeitsberechnung einfließt.",
       "Vertragsstrafen (Service-Credits) bei Nichteinhaltung der vereinbarten Zeiten, um einen wirtschaftlichen Anreiz für den Dienstleister zur Einhaltung der SLA-Werte zu schaffen.",
-      "Eine einzige pauschale Verfügbarkeitskennzahl von „99% im Jahresmittel“ ohne Unterscheidung nach Störungsschwere oder Tageszeit reicht für ein geschäftskritisches Produktionssystem aus, da der Prozentwert bereits ausreichend Aussagekraft über die tatsächliche Betriebssicherheit besitzt."
+      "Eine einzige pauschale Verfügbarkeitskennzahl von „99% im Jahresmittel“ ohne Unterscheidung nach Störungsschwere oder Tageszeit reicht für ein geschäftskritisches Produktionssystem aus, da der Prozentwert bereits ausreichend Aussagekraft über die tatsächliche Betriebssicherheit besitzt.",
+      "Eine Klausel, nach der ungeplante Ausfälle unter vier Stunden weder gemeldet noch in die Verfügbarkeit eingerechnet werden (Bagatellgrenze), damit die monatlichen Berichte des Dienstleisters übersichtlich bleiben."
     ],
     "loesungIndizes": [
       0,
@@ -1290,7 +1293,8 @@
       "",
       "",
       "",
-      "Eine reine Jahres-Durchschnittsverfügbarkeit von 99% würde theoretisch einen einzelnen, sehr langen Ausfall von bis zu ca. 3,65 Tagen im Jahr zulassen, ohne dass dies zeitlich oder nach Kritikalität eingegrenzt wird. Für ein produktionskritisches System sind zusätzlich klare Reaktions-/Wiederherstellungszeiten je Störungsklasse sowie idealerweise eine Kernzeit-Verfügbarkeit nötig, da ein einzelner tagelanger Ausfall während der Produktionszeit weitaus schädlicher ist als viele kurze Unterbrechungen außerhalb davon."
+      "Eine reine Jahres-Durchschnittsverfügbarkeit von 99% würde theoretisch einen einzelnen, sehr langen Ausfall von bis zu ca. 3,65 Tagen im Jahr zulassen, ohne dass dies zeitlich oder nach Kritikalität eingegrenzt wird. Für ein produktionskritisches System sind zusätzlich klare Reaktions-/Wiederherstellungszeiten je Störungsklasse sowie idealerweise eine Kernzeit-Verfügbarkeit nötig, da ein einzelner tagelanger Ausfall während der Produktionszeit weitaus schädlicher ist als viele kurze Unterbrechungen außerhalb davon.",
+      "Bei einer Fertigungssteuerung bedeutet schon ein kurzer Ausfall Produktionsstillstand. Er muss gemeldet und mitgezählt werden, sonst zeigt die Kennzahl ein falsches Bild."
     ],
     "erklaerungKurz": "Ein SLA für geschäftskritische Systeme braucht mehr als eine pauschale Jahres-Verfügbarkeit: getrennte Reaktions-/Wiederherstellungszeiten, nach Kritikalität gestaffelte Eskalationsstufen, klar abgegrenzte Wartungsfenster und Service-Credits als wirtschaftlicher Anreiz. Eine einzelne 99%-Jahreskennzahl ohne weitere Differenzierung ist dafür NICHT ausreichend.",
     "erklaerungLang": "Die Bewertung einer SLA-Gestaltung erfordert, über die reine Prozentrechnung hinauszudenken und zu beurteilen, welche vertraglichen Instrumente ein Ausfallrisiko für ein geschäftskritisches System wirksam begrenzen. Reaktionszeit und Wiederherstellungszeit sind bewusst zu trennen, da „schnell reagieren“ (z. B. Ticket wird in 15 Minuten bearbeitet) nicht gleichbedeutend mit „schnell behoben“ ist. Eskalationsstufen nach Kritikalität stellen sicher, dass ein Totalausfall der Fertigungssteuerung nicht in derselben Warteschlange wie eine kleine Komfortstörung landet. Wartungsfenster müssen vertraglich klar von ungeplanten Ausfällen abgegrenzt sein, damit die Verfügbarkeitsberechnung nicht durch geplante Arbeiten verfälscht wird. Service-Credits schaffen einen wirtschaftlichen Anreiz, die vereinbarten Zeiten tatsächlich einzuhalten. Der Distraktor zur pauschalen 99%-Jahresverfügbarkeit prüft ein verbreitetes Missverständnis: Eine hohe Durchschnittskennzahl kann einen einzelnen, sehr langen zusammenhängenden Ausfall verdecken, der für ein geschäftskritisches Produktionssystem besonders schädlich wäre – ein SLA muss deshalb zusätzlich zeitliche und kritikalitätsbezogene Differenzierungen enthalten, keine reine Jahresdurchschnittsangabe.",

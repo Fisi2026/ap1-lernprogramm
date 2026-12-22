@@ -1736,7 +1736,7 @@
     "frage": "Die Hochwald Logistik GmbH hat im Service-Desk einen neuen Prozess für die Störungsannahme eingeführt. Ziel laut Prozessbeschreibung: Mindestens 65 % der Störungen werden beim ersten Kontakt gelöst. Welche Angabe belegt nach drei Monaten, dass der Prozess wirkt?",
     "optionen": [
       "Die Quote der beim ersten Kontakt gelösten Störungen liegt seit drei Monaten bei 71 %; vor der Einführung waren es 52 %.",
-      "Die neue Verfahrensanweisung ist von der Geschäftsleitung freigegeben und allen zwölf Mitarbeitenden ausgehändigt worden.",
+      "Die neue Verfahrensanweisung ist von der Geschäftsleitung freigegeben und den zwölf Mitarbeitenden ausgehändigt worden.",
       "Alle Mitarbeitenden des Service-Desks haben die zweitägige Schulung zum neuen Prozess vollständig besucht und bestanden.",
       "Seit der Einführung werden im Service-Desk 40 % mehr Tickets angelegt und vollständig im Ticketsystem dokumentiert als vorher."
     ],
@@ -1847,7 +1847,7 @@
     "optionen": [
       "Er reicht einen Verbesserungsvorschlag ein, den Prüfpunkt fest in die Protokollvorlage aufzunehmen – so wird die Vorlage laufend verbessert.",
       "Er wartet auf das nächste externe Audit, weil ausschließlich die externen Auditoren eine Änderung an der Vorlage für Testprotokolle anstoßen dürfen.",
-      "Er lässt den Prüfpunkt künftig weg, weil ein Testprotokoll nur genau die Prüfpunkte enthalten darf, die schon bei der Planung festgelegt wurden.",
+      "Er lässt den Prüfpunkt künftig weg und hält sich im Testprotokoll genau an die Prüfpunkte, die schon bei der Planung festgelegt wurden.",
       "Er sammelt die Fälle bis zur nächsten Zertifizierung, weil Verbesserungen am QM-System grundsätzlich nur im Abstand von drei Jahren zulässig sind."
     ],
     "loesungIndex": 0,
@@ -2430,7 +2430,7 @@
     "frage": "Die Wetzlarer Prüftechnik GmbH richtet täglich rund 50 gleichartige Arbeitsplätze ein und prüft sie per Stichprobe. Seit zwei Wochen häufen sich Fehler in den Stichproben. Der Teamleiter verdoppelt daraufhin den Stichprobenumfang und lässt es dabei bewenden. Wie ist die Maßnahme zu beurteilen?",
     "optionen": [
       "Sie sichert ab, behebt aber nichts: Die Stichprobe prüft den Prozess, nicht das Einzelstück. Häufen sich Fehler, ist die Ursache im Prozess zu suchen und abzustellen — sonst misst der größere Umfang denselben Fehler nur genauer.",
-      "Sie ist ausreichend, weil ein größerer Stichprobenumfang die Fehlerquote senkt: Es werden mehr Geräte geprüft, dadurch gelangen weniger fehlerhafte Arbeitsplätze zu den Anwendern, und der Prozess pendelt sich von selbst wieder ein.",
+      "Sie ist ausreichend; ein größerer Stichprobenumfang senkt die Fehlerquote: Es werden mehr Geräte geprüft, dadurch gelangen weniger fehlerhafte Arbeitsplätze zu den Anwendern, und der Prozess pendelt sich von selbst wieder ein.",
       "Sie ist unnötig, weil steigende Fehlerzahlen bei gleichartigen Einheiten die normale Streuung einer Stichprobe sind. Solange die Konfiguration unverändert bleibt, gibt es keinen Anlass, an der Prüfung oder am Prozess etwas zu ändern.",
       "Sie ist unzureichend, weil beim ersten Fehler in einer Stichprobe zwingend die lückenlose Vollprüfung aller Einheiten vorgeschrieben ist — unabhängig von Ursache, Stückzahl und Aufwand der Prüfung."
     ],
@@ -3019,7 +3019,7 @@
     "optionen": [
       "Testfall-Nummer und Bezeichnung des Testfalls",
       "Datum der Durchführung und Name des Testers",
-      "Erwartetes Ergebnis und tatsächliches Ergebnis (Soll und Ist)",
+      "Erwartetes und tatsächliches Ergebnis, also Soll und Ist",
       "Die Projektkosten des Testprojekts und die Stundensätze der Tester",
       "Angaben zur Testumgebung, z. B. Betriebssystem und Softwareversion",
       "Die Lizenzschlüssel aller auf den Testrechnern installierten Programme"

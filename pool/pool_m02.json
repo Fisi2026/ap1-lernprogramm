@@ -2301,7 +2301,7 @@
     "optionen": [
       "Es geht am Bedarf vorbei: Zielgruppe und Kaufkraft bestimmen, was angemessen ist. Ein Betrieb dieser Größe braucht eine Lösung im Rahmen seines Budgets, nicht die Ausstattung eines Großunternehmens.",
       "Es ist sachgerecht, weil die Ausstattung eines Großunternehmens jedem Betrieb offensteht: Da Verfügbarkeit und Lizenzumfang immer der oberste Maßstab sind, liegt die Entscheidung am Ende allein beim Kunden.",
-      "Es ist sachgerecht, sofern das Systemhaus eine Ratenzahlung anbietet: Damit ist die Frage der Kaufkraft vollständig beantwortet, und der Kunde erhält eine Lösung, die technisch keinen Wunsch offen lässt.",
+      "Es ist sachgerecht, sofern das Systemhaus eine Ratenzahlung anbietet: Die Frage der Kaufkraft ist dann vollständig beantwortet, und der Kunde erhält eine Lösung, die technisch keinen Wunsch offen lässt.",
       "Es geht am Bedarf vorbei, weil Betriebe unter 50 Beschäftigten weder Rund-um-die-Uhr-Betreuung noch Lizenzen beziehen dürfen — die Zielgruppeneinteilung schreibt hier ausdrücklich Standardsoftware vor."
     ],
     "loesungIndex": 0,
@@ -2609,7 +2609,8 @@
       "Anfragen sollten schnell beantwortet werden, um Verkaufsabschlüsse nicht zu gefährden.",
       "Unerklärter Fachjargon kann Kunden abschrecken und sollte vermieden werden.",
       "Der Preis muss völlig unverbindlich mitgeteilt werden.",
-      "Kundenorientierung bedeutet, Nutzungseigenschaften klar zu erklären."
+      "Kundenorientierung bedeutet, Nutzungseigenschaften klar zu erklären.",
+      "Rückfragen zum Bedarf sollten unterbleiben, um den Kunden nicht zu verunsichern."
     ],
     "loesungIndizes": [
       0,
@@ -2620,7 +2621,8 @@
       "",
       "",
       "Preistransparenz ist wichtig, nicht völlige Unverbindlichkeit.",
-      ""
+      "",
+      "Rückfragen gehören dazu: Ohne geklärten Bedarf passt das Angebot oft nicht."
     ],
     "erklaerungKurz": "Anfrage schnell beantworten, Fachbegriffe vermeiden, Nutzungseigenschaften erklären.",
     "erklaerungLang": "Bei der Beantwortung einer Anfrage gilt: Anfragen nicht aufschieben — schnelle Antwort erhöht Abschluss-Chancen; Fachbegriffe vermeiden — einfach erklären; Preis begründen durch Nutzungseigenschaften. Dies ist Kundenorientierung im Verkauf.",
@@ -3045,7 +3047,7 @@
     "optionen": [
       "Bezugspreis nach Abzug von Rabatt und Skonto",
       "Lieferzeit in Arbeitstagen ab dem Tag der Bestellung",
-      "Gesamtkosten (TCO) über eine Nutzungsdauer von fünf Jahren",
+      "Gesamtkosten über eine Nutzungsdauer von fünf Jahren",
       "Freundlichkeit und Kompetenz der Hotline-Mitarbeiter",
       "Referenzen und Ruf des Anbieters bei anderen Kanzleien",
       "Eindruck aus der Produktpräsentation beim Vor-Ort-Termin"
@@ -3643,7 +3645,7 @@
     "schwierigkeit": 3,
     "frage": "Ein Software-Hersteller vertreibt seine Produkte ausschließlich über lokale IT-Systemhäuser und Distributoren. Welchen Nachteil muss er dafür in Kauf nehmen?",
     "optionen": [
-      "Er muss den gesamten Support selbst leisten, weil die Partner nur den Verkauf übernehmen",
+      "Er muss den gesamten Support selbst leisten, weil die Partner den Support ablehnen",
       "Er gibt Marge an die Partner ab und verliert Kontrolle über die Kundenbeziehung",
       "Er erreicht nur noch Großkunden, weil Systemhäuser keine kleineren Betriebe betreuen",
       "Er darf seine Software aus kartellrechtlichen Gründen nur noch regional anbieten"

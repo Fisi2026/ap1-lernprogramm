@@ -460,7 +460,7 @@
       "optionen": [
         "An die MAC-Adresse der SVI für VLAN 10 auf dem Core-Switch",
         "An die MAC-Adresse von NAS1, weil NAS1 das eigentliche Ziel ist",
-        "An die Broadcast-MAC, damit der Core-Switch den Frame weiterleitet"
+        "An die Broadcast-MAC; der Core-Switch leitet den Frame dann weiter"
       ],
       "loesungIndex": 0
     },
@@ -621,7 +621,7 @@
       "Ohne Tag; der Empfänger ordnet ungetaggte Frames seinem nativen VLAN zu",
       "Mit Tag 1, damit der Empfänger sie von den Frames aus VLAN 10 und 20 trennt",
       "Gar nicht, weil das native VLAN nur auf Access-Ports und nie auf Trunks gilt",
-      "Mit Tag 0, weil im Tag des nativen VLANs immer die VLAN-Nummer 0 steht"
+      "Mit Tag 0, der festen VLAN-Nummer für das native VLAN auf einem Trunk"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -978,7 +978,7 @@
       "frage": "Die IT will solche Angriffe künftig automatisch stoppen. Welche Ergänzung leistet das?",
       "optionen": [
         "Ein IPS inline zwischen Firewall und DMZ, das erkannte Angriffe sofort verwirft",
-        "Ein zweites IDS an einem weiteren Spiegelport, damit kein Paket unbemerkt bleibt",
+        "Ein zweites IDS an einem weiteren Spiegelport, das auch das LAN mitüberwacht",
         "Ein VPN für den Webserver, damit Besucher nur noch verschlüsselt zugreifen können"
       ],
       "loesungIndex": 0

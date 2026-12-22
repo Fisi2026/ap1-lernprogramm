@@ -824,7 +824,7 @@
     "optionen": [
       "Kunde—Bestellung: 1:n; Bestellung—Produkt: m:n über die Zwischentabelle Auftragsposition",
       "Kunde—Bestellung: m:n; Bestellung—Produkt: 1:n, weil ein Produkt nur in einer Bestellung vorkommt",
-      "Kunde—Bestellung: m:n; Bestellung—Produkt: m:n, weil mehrere Kunden gemeinsam bestellen",
+      "Kunde—Bestellung: m:n; Bestellung—Produkt: m:n über die Zwischentabelle Auftragsposition",
       "Alle Beziehungen sind 1:1, weil jede Tabelle über genau einen Fremdschlüssel (FK) verbunden wird"
     ],
     "loesungIndex": 0,
@@ -1290,7 +1290,7 @@
     "optionen": [
       "Mit dem Eingrenzen des Problems, also was genau nicht geht, seit wann und ob es andere Arbeitsplätze betrifft",
       "Mit dem sofortigen Austausch der Netzwerkkarte, weil sie erfahrungsgemäß die häufigste Ursache ist",
-      "Mit einem Neustart des zentralen Switches, weil dadurch alle Verbindungen neu aufgebaut werden",
+      "Mit einem Neustart des zentralen Switches, der dabei alle Verbindungen im Haus neu aufbaut",
       "Mit der Neuinstallation des Betriebssystems, weil sich so alle Netzwerkeinstellungen zurücksetzen"
     ],
     "loesungIndex": 0,
@@ -1585,7 +1585,7 @@
       "Maßgeblich ist das freigegebene Pflichtenheft; die Abweichung hätte vor der Freigabe beanstandet werden müssen",
       "Maßgeblich ist das Lastenheft, weil die Anforderungen des Auftraggebers Vorrang vor dem Pflichtenheft haben",
       "Die Abnahme ist unwirksam, weil Lasten- und Pflichtenheft nicht voneinander abweichen dürfen",
-      "Der Auftragnehmer muss die tägliche Sicherung ohne Kosten nachrüsten, da das Lastenheft gilt"
+      "Der Auftragnehmer muss die tägliche Sicherung nach dem Lastenheft ohne Mehrkosten nachrüsten"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -1848,7 +1848,7 @@
     "typ": "mc",
     "frage": "Die Lippischer Werkzeugbau GmbH hat ihre Zentrale in Detmold und eine Filiale in Lemgo mit 12 Arbeitsplätzen, die dauerhaft auf die Server der Zentrale zugreifen sollen. Zusätzlich wählen sich 3 Außendienstmitarbeiter mit ihren Notebooks von unterwegs ein. Die IT will möglichst wenig Software auf Geräten installieren. Welche VPN-Lösung (Virtual Private Network) passt?",
     "optionen": [
-      "Ein End-to-Site-VPN mit VPN-Client auf allen 12 Filialrechnern und den 3 Notebooks, weil der Tunnel immer am einzelnen Gerät enden muss.",
+      "Ein End-to-Site-VPN mit VPN-Client auf allen 12 Filialrechnern und den 3 Notebooks, bei dem jeder Tunnel erst am einzelnen Gerät endet.",
       "Ein Site-to-Site-VPN zwischen den Routern für die Filiale und zusätzlich je eines pro Notebook, weil jedes Notebook ein eigenes Netz bildet und dauerhaft gekoppelt bleibt.",
       "Ein Site-to-Site-VPN zwischen den Routern von Zentrale und Filiale für die 12 Arbeitsplätze und ein End-to-Site-VPN mit VPN-Client nur auf den 3 Notebooks.",
       "Eine reine End-to-End-Verschlüsselung zwischen den einzelnen Geräten, weil ein VPN nur zwei einzelne Rechner und keine ganzen Netze verbinden kann."
@@ -1955,9 +1955,9 @@
     "optionen": [
       "Die 20 Lagerrechner brauchen keinen VPN-Client, weil der Tunnel am Router des Lagers endet.",
       "Ohne VPN-Client auf jedem Rechner wäre die Verbindung zur Zentrale unverschlüsselt.",
-      "Die Pakete werden im Tunnel in neue Pakete verpackt (Kapselung); wer unterwegs mitliest, sieht nur den äußeren Umschlag.",
+      "Die Pakete werden im Tunnel in neue Pakete gekapselt; wer unterwegs mitliest, sieht nur den äußeren Umschlag.",
       "Site-to-Site unterscheidet sich von End-to-Site dadurch, dass es eine stärkere Verschlüsselung verwendet.",
-      "Der Unterschied zwischen Site-to-Site und End-to-Site liegt im Endpunkt des Tunnels (Router statt Gerät), nicht in der Verschlüsselung.",
+      "Der Unterschied zwischen Site-to-Site und End-to-Site liegt im Endpunkt des Tunnels, also Router statt Gerät, nicht in der Verschlüsselung.",
       "Ein Lagerrechner erreicht die Zentrale nur, wenn der Benutzer vorher am eigenen Gerät eine VPN-Verbindung aufgebaut hat."
     ],
     "loesungIndizes": [
@@ -1990,7 +1990,7 @@
       "Nur dieser Arbeitsplatz ist betroffen und der DHCP-Server antwortet anderen Geräten; ihrem Rechner fehlt die Verbindung zum Netz. Zuerst Schicht 1 prüfen, also Patchkabel, Netzdose und Switchport, danach erst die Einstellungen am Rechner.",
       "Der DHCP-Server ist die Ursache, weil der Rechner von ihm keine Adresse erhalten hat; er wird neu gestartet, bevor am Arbeitsplatz von Frau Lenz irgendetwas geprüft oder geändert wird, und erst danach folgt die Prüfung von Kabel und Switchport.",
       "Der Netzwerktreiber ist beschädigt; er wird neu installiert und gleichzeitig wird das Patchkabel getauscht, damit die Störung so schnell wie möglich behoben ist und der Arbeitsplatz wieder arbeiten kann.",
-      "Es liegt ein DNS-Problem vor, weil die Namensauflösung fehlt; zuerst mit nslookup den DNS-Server abfragen und danach den Zwischenspeicher mit ipconfig /flushdns leeren, bevor weitere Schritte folgen."
+      "Es liegt ein DNS-Problem mit fehlender Namensauflösung vor; zuerst mit nslookup den DNS-Server abfragen und danach den Zwischenspeicher mit ipconfig /flushdns leeren, bevor weitere Schritte folgen."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -2023,7 +2023,7 @@
     "frage": "Ein Arbeitsplatz der Hallertauer Verpackungstechnik GmbH erreicht keine Webseiten über ihren Namen. Die Diagnose ergibt: ping auf das Standardgateway 192.168.10.1 und ping 8.8.8.8 antworten, ping www.beispiel.de meldet, dass der Host nicht gefunden wurde, und nslookup www.beispiel.de endet in einer Zeitüberschreitung. ipconfig /all zeigt als DNS-Server 192.168.10.5; dieser Eintrag wurde vor Wochen von Hand gesetzt. Die Nachbarrechner erhalten ihre Einstellungen per DHCP, nennen 192.168.10.2 als DNS-Server und lösen Namen problemlos auf. Welche Maßnahme ist begründet?",
     "optionen": [
       "Der von Hand eingetragene DNS-Server 192.168.10.5 antwortet nicht; die Einstellung auf automatischen Bezug per DHCP umstellen, danach den DNS-Zwischenspeicher mit ipconfig /flushdns leeren und mit nslookup erneut prüfen.",
-      "Das Standardgateway ist falsch eingetragen, weil Webseiten über den Router laufen; ein anderes Gateway eintragen und anschließend mit tracert den Weg zum Webserver prüfen, bevor weitere Schritte am Rechner folgen und der DNS-Eintrag geprüft wird.",
+      "Das Standardgateway ist falsch eingetragen und leitet die Webseiten nicht weiter; ein anderes Gateway eintragen und anschließend mit tracert den Weg zum Webserver prüfen, bevor weitere Schritte am Rechner folgen und der DNS-Eintrag geprüft wird.",
       "Die Netzwerkkarte ist defekt, weil keine Webseite geladen wird; die Karte tauschen und den Rechner danach neu starten, damit die Verbindung zum Internet wieder vollständig aufgebaut werden kann.",
       "Eine Firewall am Internetzugang sperrt den Verkehr zu allen Webservern; die Firewallregeln lockern, damit die Namensauflösung wieder funktioniert und die Webseiten über ihren Namen erreichbar werden. Der eingetragene DNS-Server bleibt dabei ungeprüft."
     ],
@@ -2095,7 +2095,7 @@
       "Alle Rechner in Halle 2 sind betroffen, das übrige Netz arbeitet; die gemeinsame Komponente ist der Switch in Halle 2 oder seine Verbindung zum Hauptgebäude. Zuerst Stromversorgung, LEDs und das Uplink-Kabel dieses Switches prüfen.",
       "Die Netzwerkkarten der 14 Rechner sind defekt, weil alle dieselbe Störung zeigen; auf jedem der 14 Rechner wird der Netzwerktreiber neu installiert, bevor ein anderes Gerät, der Switch oder die Verkabelung in Halle 2 betrachtet wird.",
       "Der DHCP-Server im Hauptgebäude ist ausgefallen, denn 169.254.22.9 entsteht nur, wenn er nicht antwortet; er wird neu gestartet, bevor der Switch oder die Verkabelung in Halle 2 betrachtet werden, obwohl das übrige Netz störungsfrei arbeitet.",
-      "Der Internetanbieter hat eine Störung, weil in Halle 2 kein Internet ankommt; die Störung wird dem Anbieter gemeldet, und erst danach wird im eigenen Netz nach einer weiteren Ursache gesucht."
+      "Der Internetanbieter hat eine Störung, die sich zuerst in Halle 2 zeigt; die Störung wird dem Anbieter gemeldet, und erst danach wird im eigenen Netz nach einer weiteren Ursache gesucht."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -2470,7 +2470,7 @@
     "schwierigkeit": 4,
     "frage": "Die Pfeiffer Haustechnik GmbH will ihr Netz 192.168.40.0/24 in gleich große Subnetze für 5 Abteilungen teilen. Jede Abteilung bekommt ein eigenes Subnetz, die größte Abteilung hat 40 Geräte. Welche Aussage trifft zu?",
     "optionen": [
-      "Mit /27 gelingt es: Die 8 Subnetze decken die 5 Abteilungen ab, und die größte Abteilung mit ihren 40 Geräten findet in einem dieser Subnetze ausreichend Platz, weil jedes Subnetz 2^5 = 32 Adressen und damit genug Reserve bietet; drei Subnetze bleiben frei.",
+      "Mit /27 gelingt es: Die 8 Subnetze decken die 5 Abteilungen ab, und die größte Abteilung mit ihren 40 Geräten findet in einem dieser Subnetze ausreichend Platz; jedes Subnetz bietet 2^5 = 32 Adressen und genug Reserve, und drei Subnetze bleiben frei.",
       "Mit /25 gelingt es: Die 126 Hosts je Subnetz reichen für 40 Geräte, und aus dem /24 ergeben sich vier solche Subnetze, sodass jede der 5 Abteilungen ein eigenes erhält; eine weitere Teilung ist nicht nötig, und für spätere Abteilungen bleibt sogar noch Reserve.",
       "Das geht mit diesem Netz nicht: 5 Subnetze brauchen 3 geliehene Bits (/27, nur 30 Hosts), 40 Hosts brauchen höchstens /26 (62 Hosts, aber nur 4 Subnetze). Nötig ist ein größerer Adressblock, z. B. 192.168.40.0/23 mit acht /26-Subnetzen.",
       "Mit /26 gelingt es: 62 Hosts genügen für die größte Abteilung mit ihren 40 Geräten, und die 5 Abteilungen erhalten je ein eigenes Subnetz, weil das /26 insgesamt 5 Subnetze liefert; ein größerer Adressblock wird deshalb hier nicht benötigt."
@@ -2738,9 +2738,9 @@
       "Punkt (1) ist zu beanstanden: „hohe Verfügbarkeit“ ist nicht messbar und bei der Abnahme nicht prüfbar.",
       "Punkt (3) ist zu beanstanden: Ein Musskriterium des Lastenhefts wird nur als spätere Option zugesagt.",
       "Punkt (2) ist in Ordnung: Das Musskriterium des Lastenhefts wird im Pflichtenheft aufgegriffen.",
-      "Die Beanstandungen können bis zur Abnahme warten, weil das Pflichtenheft vor der Abnahme noch nicht verbindlich ist.",
+      "Die Beanstandungen können bis zur Abnahme warten: Vorher ist das Pflichtenheft noch nicht verbindlich.",
       "Der Auftraggeber muss das Lastenheft ändern, damit es zum Pflichtenheft passt, bevor er das Pflichtenheft freigibt.",
-      "Nach der Freigabe ließen sich alle drei Punkte kostenlos nachfordern, weil das Lastenheft dem Pflichtenheft immer vorgeht."
+      "Nach der Freigabe ließen sich alle drei Punkte kostenlos nachfordern: Das Lastenheft geht dem Pflichtenheft immer vor."
     ],
     "loesungIndizes": [
       0,
@@ -4315,7 +4315,7 @@
       "Es werden nicht 8, sondern 3 Bits geliehen (2^3 = 8); richtig ist daher /16 + 3 = /19.",
       "Es genügen 2 geliehene Bits, weil 4 Subnetze reichen (2^2 = 4); richtig wäre daher ein /18.",
       "Die Rechnung stimmt; falsch ist nur die Hostzahl, denn ein /24 bietet 254 Adressen je Netz.",
-      "Es werden 4 Bits geliehen, weil erstes und letztes Subnetz nicht nutzbar sind; richtig wäre /20."
+      "Es werden 4 Bits geliehen, erstes und letztes Subnetz sind nicht nutzbar; richtig wäre daher /20."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -8278,7 +8278,7 @@
       "Mitteilung von Gateway-Adresse und Routing-Informationen",
       "Bereitstellung von DNS-Server-Adressen",
       "Verschlüsselung aller Netzwerk-Kommunikation",
-      "Festlegung der Lease-Dauer (wie lange die Adresse gültig ist)",
+      "Festlegung der Lease-Dauer, also wie lange die Adresse gilt",
       "Automatische Aktualisierung von Firewall-Regeln"
     ],
     "loesungIndizes": [
@@ -9301,7 +9301,7 @@
     "frage": "Die ISO 9241-110 nennt Grundsätze der Dialoggestaltung für Software. Was bedeutet der Grundsatz \"Aufgabenangemessenheit\"?",
     "optionen": [
       "Der Dialog unterstützt den Benutzer, seine Arbeitsaufgabe effizient und ohne unnötige Schritte zu erledigen",
-      "Der Dialog erklärt jeden einzelnen Bedienschritt durch ausführliche, mehrzeilige Hilfetexte am Bildschirmrand",
+      "Der Dialog erklärt die einzelnen Bedienschritte durch ausführliche, mehrzeilige Hilfetexte am Bildschirmrand",
       "Der Dialog sieht auf allen Endgeräten exakt identisch aus, unabhängig von der Bildschirmgröße und der Auflösung",
       "Der Dialog verhindert von vornherein jede Fehleingabe, indem alle Eingabefelder bis zur Freigabe gesperrt bleiben"
     ],
@@ -9371,7 +9371,7 @@
     "frage": "Die Eingabemaske des Sundhoff Sozialverband e.V. soll barrierefrei gestaltet werden. Welche Maßnahmen verbessern die Barrierefreiheit? (Mehrfachauswahl)",
     "optionen": [
       "Ausreichende Farbkontraste zwischen Text und Hintergrund verwenden",
-      "Die komplette Bedienung auch per Tastatur (ohne Maus) ermöglichen",
+      "Die komplette Bedienung auch allein per Tastatur ermöglichen",
       "Alternativtexte für Bilder und Icons hinterlegen, damit Screenreader sie vorlesen können",
       "Statusinformationen ausschließlich über die Farben Rot und Grün codieren",
       "Eine möglichst kleine, nicht veränderbare Schriftgröße wählen, um mehr Inhalt anzuzeigen"
@@ -11214,7 +11214,7 @@
     "frage": "Das Pflichtenheft der Marienfelder Kunststofftechnik GmbH für 25 Arbeitsplätze ist vom Auftraggeber freigegeben. Zwei Wochen später verlangt er fünf zusätzliche Arbeitsplätze. Der Auftragnehmer kalkuliert je Arbeitsplatz 2 Stunden zu 80 EUR. Wie ist vorzugehen?",
     "optionen": [
       "Die Erweiterung läuft über einen Änderungsantrag mit einem Mehrpreis von 5 × 2 Stunden × 80 EUR = 800 EUR, die Ergänzung wird vereinbart und im Pflichtenheft nachgezogen",
-      "Die Erweiterung wird ohne Änderungsantrag umgesetzt und mit 5 × 80 EUR = 400 EUR berechnet, weil fünf Plätze mehr noch vom freigegebenen Umfang mit abgedeckt sind",
+      "Die Erweiterung wird ohne Änderungsantrag umgesetzt und mit 5 × 80 EUR = 400 EUR berechnet; fünf Plätze mehr sind noch vom freigegebenen Umfang mit abgedeckt",
       "Die Erweiterung wird abgelehnt, weil ein freigegebenes Pflichtenheft verbindlich ist und Zusatzwünsche erst in einem neuen, eigenen Projekt beauftragt werden können",
       "Die Erweiterung wird zum vereinbarten Festpreis geliefert, weil die Zahl der Arbeitsplätze im Lastenheft als ungefähre, unverbindliche Angabe des Auftraggebers gilt"
     ],

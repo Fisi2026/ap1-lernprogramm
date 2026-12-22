@@ -567,7 +567,7 @@
       "Die zentrale USV, weil ihr Ausfall beide Core-Switches zugleich abschaltet",
       "Jeder einzelne Core-Switch, weil an ihm alle Access-Switches gemeinsam hängen",
       "Das Management-VLAN, weil ohne es keine Frames zwischen den Switches fließen",
-      "Jeder Access-Switch, weil sein Ausfall das gesamte Firmennetz lahmlegt"
+      "Ein Access-Switch, weil sein Ausfall das gesamte Firmennetz lahmlegt"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [

@@ -2129,7 +2129,7 @@
       "An einen Spiegelport des Switches, weil dieser den gesamten Verkehr in Kopie erhält",
       "Inline zwischen Firewall und Switch, sodass wirklich alle Pakete durch das IDS laufen",
       "Als Standardgateway aller Clients, damit es jeden ausgehenden Verkehr selbst routet und prüft",
-      "In der DMZ (neben dem Webserver), wo es allerdings nur den Verkehr zu diesem Server sieht"
+      "In der DMZ (neben dem Webserver), wo es den Verkehr zu diesem Server mitliest"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -2610,7 +2610,7 @@
     "optionen": [
       "Sie erkennt Anwendungen und bringt oft ein integriertes IPS mit",
       "Sie filtert Pakete ausschließlich nach IP-Adresse und Portnummer",
-      "Sie arbeitet nur auf Schicht 2 und wertet MAC-Adressen der Clients aus",
+      "Sie arbeitet vor allem auf Schicht 2 und wertet MAC-Adressen aus",
       "Sie ersetzt jede Netzwerksegmentierung, VLANs werden damit überflüssig"
     ],
     "loesungIndex": 0,
@@ -3119,7 +3119,7 @@
     "frage": "Die Lippstädter Gartenwelt GmbH will einen Webshop-Server aus dem Internet erreichbar machen. Wozu richtet sie dafür eine DMZ (Demilitarisierte Zone) ein?",
     "optionen": [
       "Der Server liegt in einem eigenen Netzsegment; wird er übernommen, steht der Angreifer in der DMZ und nicht im LAN.",
-      "Die DMZ ersetzt die Firewall, sodass der Webshop-Server ohne Regeln aus dem Internet erreichbar ist.",
+      "Die DMZ ersetzt die Firewall und macht den Webshop-Server ohne Regeln aus dem Internet erreichbar.",
       "Die DMZ beschleunigt den Zugriff der Kunden, weil der Verkehr aus dem Internet nicht mehr durch eine Firewall laufen muss.",
       "Der Webshop-Server erhält im internen LAN eine öffentliche IP-Adresse, damit er ohne Portweiterleitung erreichbar ist."
     ],
@@ -3226,7 +3226,7 @@
     "optionen": [
       "Es sieht auch Angriffsversuche, die die Firewall abweist; üblich ist der Platz hinter der Firewall.",
       "Es erkennt dort nur verschlüsselten Verkehr und alarmiert ständig; üblich ist ein Platz am Internetanschluss.",
-      "Die Firewall reicht alle Angriffe an das NIDS weiter; üblich ist ein Platz als Ersatz für die Firewall.",
+      "Die Firewall reicht erkannte Angriffe an das NIDS weiter; üblich ist ein Platz als Ersatz für die Firewall.",
       "Es blockiert dort zu viele Pakete und stört den Betrieb; üblich ist der Einsatz als HIDS auf jedem Client."
     ],
     "loesungIndex": 0,
@@ -3478,7 +3478,7 @@
     "typ": "mehrfach",
     "frage": "Die Gütersloher Pflegedienst GmbH setzt Windows-Notebooks ein. Die IT will verhindern, dass das Tauschbörsen-Programm „ShareIt“ ins Internet kommt, ohne den Webbrowser zu stören. Die Notebooks werden auch in Cafés genutzt, und Beschäftigte sollen die Regeln nicht selbst abschalten können. Welche Maßnahmen sind richtig? (Mehrere Antworten richtig)",
     "optionen": [
-      "Eine ausgehende Regel für das Programm „ShareIt“ (Programmpfad) mit der Aktion Blockieren anlegen.",
+      "Eine ausgehende Regel für den Programmpfad von „ShareIt“ mit der Aktion Blockieren anlegen.",
       "Eine eingehende Regel für „ShareIt“ mit der Aktion Blockieren anlegen, weil eingehende Regeln auch den Verkehr nach außen sperren.",
       "Die Regeln zentral per Gruppenrichtlinie verteilen, damit Benutzer sie nicht abschalten oder aufweichen können.",
       "Port 443 ausgehend für alle Programme sperren, weil „ShareIt“ nur über diesen Port ins Internet kommt.",
@@ -3585,7 +3585,7 @@
       "Hinter der Firewall blieben nur die Alarme zu Verkehr, den die Firewall durchgelassen hat, also 60 Alarme mit rund 2 Stunden Prüfaufwand statt 40 Stunden – und Angriffe über Port 443 blieben sichtbar.",
       "Hinter der Firewall bliebe die Zahl auf 60 Alarme mit rund 2 Stunden Prüfaufwand, doch Angriffe über Port 443 wären dort nicht mehr erkennbar, weil die Firewall bereits alle Angriffe abgewiesen hat.",
       "Der Platz vor der Firewall ist richtig, weil das IDS dort die meisten Alarme meldet; der Prüfaufwand von rund 40 Stunden täglich belegt, dass die Angriffserkennung besonders gründlich arbeitet.",
-      "Hinter der Firewall sänke der Prüfaufwand auf rund 12 Minuten täglich, weil nur 6 durchgelassene Alarme bleiben, und Angriffe über Port 443 blieben für das IDS weiterhin vollständig sichtbar."
+      "Hinter der Firewall sänke der Prüfaufwand auf rund 12 Minuten täglich für die 6 durchgelassenen Alarme, und Angriffe über Port 443 blieben für das IDS weiterhin vollständig sichtbar."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -3655,7 +3655,7 @@
       "Das IDS sieht weiterhin Adressen, Ports und Zeitpunkte und erkennt so etwa einen Portscan; Angriffe im verschlüsselten Inhalt erkennt es erst, wenn der Verkehr an einer Stelle entschlüsselt wird (TLS-Inspection) oder ein hostbasiertes IDS auf dem Server prüft.",
       "Das IDS erkennt auch im verschlüsselten Inhalt alle Angriffe, weil der Spiegelport eine vollständige Kopie des Verkehrs liefert; dass es seit Wochen nichts meldet, zeigt, dass keine Angriffe stattgefunden haben; weitere Maßnahmen sind deshalb weder an der Firewall noch am Server erforderlich.",
       "Das IDS sieht wegen der Verschlüsselung weder Inhalt noch Adressen oder Ports; deshalb muss der Webserver auf eine unverschlüsselte Übertragung umgestellt werden, damit das IDS wieder Angriffe erkennen kann und die Inhalte ausgewertet werden.",
-      "Ein Portscan bliebe unsichtbar, weil auch Adressen und Ports verschlüsselt sind; Abhilfe schafft nur ein IPS (Intrusion Prevention System), das den verschlüsselten Verkehr inline blockiert, ohne ihn jemals entschlüsseln zu müssen, und bei dem jeder Fehlalarm folgenlos bleibt."
+      "Ein Portscan bliebe bei verschlüsselten Adressen und Ports unsichtbar; Abhilfe schafft nur ein IPS (Intrusion Prevention System), das den verschlüsselten Verkehr inline blockiert, ohne ihn jemals entschlüsseln zu müssen, und bei dem jeder Fehlalarm folgenlos bleibt."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -3757,7 +3757,7 @@
     "schwierigkeit": 4,
     "frage": "Die Möhnesee Küchenbau GmbH ersetzt in ihrer Filiale den einfachen Paketfilter durch eine Next-Generation Firewall. Anforderungen: Anwendungen sollen unabhängig vom Port erkannt werden, ein getrenntes IPS (Intrusion Prevention System) soll möglichst entfallen, und der Internetanschluss der Filiale ist stark ausgelastet. Welche Aussagen begründen die Entscheidung oder nennen, was vor dem Kauf zu prüfen ist? (Mehrere Antworten richtig)",
     "optionen": [
-      "Eine NGFW erkennt Anwendungen und Inhalte (Deep Packet Inspection), auch wenn sie nicht den üblichen Port nutzen",
+      "Eine NGFW erkennt Anwendungen und Inhalte per Deep Packet Inspection, auch wenn sie nicht den üblichen Port nutzen",
       "Eine NGFW bringt oft ein integriertes IPS mit, sodass ein getrenntes Gerät entfallen kann",
       "Je tiefer die Firewall prüft, desto langsamer arbeitet sie; bei dem ausgelasteten Anschluss ist der Durchsatz mit aktiver Inhaltsprüfung vor dem Kauf zu prüfen",
       "Ein einfacher Paketfilter erkennt Anwendungen ebenfalls, weil er Adressen und Ports auswertet",
@@ -5191,7 +5191,8 @@
       "IT-Systeme, zum Beispiel ein Dateiserver",
       "Räume und Infrastruktur, zum Beispiel der Serverraum",
       "Kommunikationsverbindungen, zum Beispiel eine Standleitung",
-      "Einzelne Mitarbeitende nach ihrer Betriebszugehörigkeit"
+      "Einzelne Mitarbeitende nach ihrer Betriebszugehörigkeit",
+      "Lieferanten, zum Beispiel der Händler der Server"
     ],
     "loesungIndizes": [
       0,
@@ -5518,7 +5519,7 @@
     "optionen": [
       "Eine Kommunikationsverbindung zwischen zwei Standorten",
       "Eine Anwendung, weil Messdaten verarbeitet werden",
-      "Ein IT-System, weil die Leitung angemietet wurde",
+      "Ein IT-System mit angemieteter Leitungstechnik",
       "Ein Raum, weil sie zur baulichen Infrastruktur zählt"
     ],
     "loesungIndex": 0,
@@ -5595,7 +5596,7 @@
     "frage": "Neben der DSGVO gilt in Deutschland das Bundesdatenschutzgesetz (BDSG). In welchem Verhältnis stehen die beiden?",
     "optionen": [
       "Das BDSG ergänzt die DSGVO dort, wo sie den Staaten Spielraum lässt",
-      "Das BDSG ersetzt die DSGVO für alle Unternehmen mit Sitz in Deutschland",
+      "Das BDSG ersetzt die DSGVO für Unternehmen mit Sitz in Deutschland",
       "Das BDSG gilt nur für Behörden, die DSGVO nur für private Unternehmen",
       "Das BDSG steht über der DSGVO, weil nationales Recht immer Vorrang hat"
     ],
@@ -6498,7 +6499,7 @@
       "Webserver und Mailserver in die DMZ, den Dateiserver der Buchhaltung ins interne LAN hinter der inneren Firewall.",
       "Alle drei Server in die DMZ, weil die äußere Firewall sie dort ausreichend vor Angriffen aus dem Internet schützt.",
       "Den Webserver in die DMZ, Mail- und Dateiserver ins LAN, weil E-Mails vertrauliche Inhalte der Buchhaltung enthalten.",
-      "Alle drei Server ins interne LAN, weil die innere Firewall dort zusätzlich schützt und die DMZ dann entfallen kann."
+      "Alle drei Server ins interne LAN hinter die innere Firewall, die dort zusätzlich schützt und die DMZ entbehrlich macht."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -6568,7 +6569,7 @@
       "Beide ergänzen sich: Die Firewall sperrt Verbindungen nach Regeln, der Virenscanner findet Schadcode in Dateien.",
       "Sie hat recht: Die Firewall prüft jede Datei auf Schadcode, ein Virenscanner würde dieselbe Prüfung doppelt machen.",
       "Umgekehrt: Der Virenscanner ersetzt die Firewall, weil er auch alle unerwünschten Verbindungen ins Firmennetz sperrt.",
-      "Beide sind überflüssig, sobald alle Daten auf den Arbeitsplätzen und dem Server verschlüsselt gespeichert werden."
+      "Beide sind überflüssig, sobald die Daten auf den Arbeitsplätzen und dem Server verschlüsselt gespeichert werden."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -7513,9 +7514,9 @@
       "Vertraulichkeit (Confidentiality) – nur autorisierte Personen dürfen Daten einsehen",
       "Integrität (Integrity) – Daten müssen vollständig und unverändert bleiben",
       "Verfügbarkeit (Availability) – Systeme müssen erreichbar und funktionstüchtig sein",
-      "Authentizität – die Echtheit von Absender und Daten ist zweifelsfrei nachweisbar",
-      "Skalierbarkeit – das System lässt sich für wachsende Nutzerzahlen erweitern",
-      "Compliance – Gesetze, Normen und interne Vorgaben werden eingehalten"
+      "Authentizität (Authenticity) – die Echtheit von Absender und Daten ist zweifelsfrei nachweisbar",
+      "Skalierbarkeit (Scalability) – das System lässt sich für wachsende Nutzerzahlen erweitern",
+      "Regeltreue (Compliance) – Gesetze, Normen und interne Vorgaben werden eingehalten"
     ],
     "loesungIndizes": [
       0,
@@ -7556,9 +7557,9 @@
       "Wissen – etwas das der Nutzer weiß (Passwort, PIN, Sicherheitsfrage)",
       "Besitz – etwas das der Nutzer hat (Smartphone, Hardware-Token, Smartcard)",
       "Biometrie – etwas das der Nutzer ist (Fingerabdruck, Iris-Scan, Gesichtserkennung)",
-      "Vertrauen – der Nutzer wird vom System für vertrauenswürdig befunden",
-      "Standort – die geografische Position des Nutzers wird überprüft",
-      "Lernfähigkeit – künstliche Intelligenz lernt das Nutzerverhalten"
+      "Vertrauen – der Nutzer gilt als vertrauenswürdig (Betriebszugehörigkeit, Rolle)",
+      "Standort – die Position des Nutzers wird überprüft (GPS, IP-Adresse)",
+      "Lernfähigkeit – künstliche Intelligenz lernt das Nutzerverhalten (Tippen, Uhrzeiten)"
     ],
     "loesungIndizes": [
       0,
@@ -7596,7 +7597,7 @@
     "schwierigkeit": 2,
     "frage": "Welche der folgenden Maßnahmen sind Beispiele für technische oder organisatorische Maßnahmen (TOM) nach Art. 32 DSGVO? (Mehrere Antworten richtig)",
     "optionen": [
-      "Verschlüsselung von Daten in Ruhe (At-Rest) und in Übertragung (In-Transit)",
+      "Verschlüsselung von Daten bei der Speicherung und bei der Übertragung",
       "Regelmäßige Schulung von Mitarbeitern zum Datenschutz und Sicherheit",
       "Implementierung von Backup- und Disaster-Recovery-Verfahren",
       "Abschluss einer Cyberversicherung gegen die finanziellen Folgen eines Datenlecks",
@@ -8497,7 +8498,8 @@
       "Regelmäßige Awareness-Schulungen zu Phishing und Social Engineering",
       "Eine Phishing-Simulation mit anschließender gemeinsamer Auswertung",
       "Ein klarer, einfacher Meldeweg für verdächtige E-Mails an die IT-Abteilung",
-      "Das automatische Löschen aller E-Mails mit Anhang direkt auf dem Mailserver"
+      "Das automatische Löschen aller E-Mails mit Anhang direkt auf dem Mailserver",
+      "Eine Regel auf der Firewall, die den Aufruf bekannter Phishing-Seiten sperrt"
     ],
     "loesungIndizes": [
       0,
@@ -8508,7 +8510,8 @@
       "",
       "",
       "",
-      "Das ist eine rein technische Sperre – sie verändert das Bewusstsein der Mitarbeitenden nicht und behindert zudem die normale Arbeit."
+      "Das ist eine rein technische Sperre – sie verändert das Bewusstsein der Mitarbeitenden nicht und behindert zudem die normale Arbeit.",
+      "Auch das ist eine technische Maßnahme. Sie schützt im Hintergrund, schult aber niemanden."
     ],
     "erklaerungKurz": "Sicherheitsbewusstsein entsteht durch personelle bzw. organisatorische Maßnahmen: Schulung, Simulation mit Auswertung und ein einfacher Meldeweg.",
     "erklaerungLang": "Social Engineering greift den Menschen an – deshalb muss auch der Mensch geschult werden.\n• Awareness-Schulungen vermitteln die typischen Merkmale von Phishing und Social Engineering.\n• Eine Phishing-Simulation macht das Gelernte erlebbar; entscheidend ist die gemeinsame Auswertung, nicht die Bloßstellung.\n• Ein einfacher Meldeweg sorgt dafür, dass ein Verdacht schnell bei der IT ankommt.\n• Technische Filter ergänzen das, ersetzen es aber nicht.\nMerke: Der Prüfungskatalog nennt die „Entwicklung des Sicherheitsbewusstseins“ als personelle Maßnahme.",
@@ -8534,7 +8537,7 @@
     "frage": "Bei einer Phishing-Simulation der Gifhorner Baustoffhandel GmbH haben 30 % der Mitarbeitenden auf den präparierten Link geklickt. Welcher nächste Schritt ist am sinnvollsten?",
     "optionen": [
       "Eine gezielte Schulung anhand der Auswertung und nach einigen Wochen eine erneute Simulation",
-      "Die Namen aller betroffenen Mitarbeitenden im Intranet veröffentlichen, um die anderen abzuschrecken",
+      "Die Namen der betroffenen Mitarbeitenden im Intranet veröffentlichen, um die anderen abzuschrecken",
       "Den Empfang externer E-Mails mit Anhängen oder Links für alle Mitarbeitenden vollständig sperren",
       "Die Simulation sofort einstellen, weil das Ergebnis offensichtlich das Betriebsklima belastet"
     ],

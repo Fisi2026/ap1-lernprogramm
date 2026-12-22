@@ -71,3 +71,4 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Eine Seite genügt nicht für die Tarifbindung** (L08, Kurs 8.6): „Betrieb ist im Verband, also gilt der Tarif“ stimmt nur für Gewerkschaftsmitglieder. Suchweg: `Verband` mit `müsste|gilt|muss`, auch in Spickzettel und Kurzseiten.
 - **Klammer oder Doppelpunkt nur in der richtigen Antwort** (MU1: M03-036, M08-603): Erläuterungen landen beim Schreiben fast nur bei der Lösung. Eine falsche Antwort genauso erläutern oder die Klammer in den Satz ziehen. Nicht überall entfernen, sonst kippt es ins Gegenteil.
 - **„weil“ nur in den falschen Antworten** (MU1b): Falsche Antworten begründen sich, die richtige nicht. Entweder begründen alle oder keine.
+- **Falsche Begründung gestrichen, Option plötzlich vertretbar** (MU1b: M03-849): Steckt der Fehler einer Option nur in ihrem „weil“, wird sie ohne ihn womöglich richtig. Nach dem Streichen jede Option allein lesen und die Fehlererklärung dazu anpassen.

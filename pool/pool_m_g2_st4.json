@@ -226,7 +226,7 @@
       "Lange Passphrasen zulassen und die Mindestlänge anheben, statt vor allem viele verschiedene Zeichenklassen zu erzwingen",
       "Einen verpflichtenden Passwortwechsel alle 30 Tage vorschreiben, auch ohne konkreten Anlass oder einen Verdacht auf Kompromittierung",
       "Für alle Fernzugriffe einen zweiten Faktor verpflichtend machen, zum Beispiel eine TOTP-App oder einen FIDO2-Sicherheitsschlüssel",
-      "Passwörter serverseitig ausschließlich als Hashwert mit individuellem Salt und einem bewusst rechenintensiven Verfahren (etwa Argon2 oder bcrypt) speichern",
+      "Passwörter serverseitig ausschließlich als Hashwert mit individuellem Salt und einem bewusst rechenintensiven Verfahren wie Argon2 oder bcrypt speichern",
       "Neue Passwörter gegen eine Liste bekannter, bereits kompromittierter Passwörter prüfen und Treffer ablehnen",
       "Passwörter zusätzlich rückholbar hinterlegen, damit der Support sie den Beschäftigten am Telefon bei Bedarf nennen kann"
     ],
@@ -265,7 +265,7 @@
     "optionen": [
       "Die Funktion ist ohne weitere Vereinbarung und ohne Mehrkosten umzusetzen, weil das Lastenheft dem Pflichtenheft immer vorgeht und der Auftraggeber sich jederzeit auf seine ursprünglich formulierte Anforderung berufen kann, unabhängig vom später abgestimmten Leistungsumfang.",
       "Die Lücke zwischen geforderter Anforderung und zugesagter Realisierung wird dokumentiert und mit dem Auftraggeber bewertet; soll die Funktion realisiert werden, wird dies über eine Änderung des Pflichtenhefts mit Auswirkung auf Aufwand, Termin und Preis vereinbart.",
-      "Die Funktion entfällt endgültig, weil ausschließlich das Pflichtenheft verbindlich ist und Änderungen daran nach der beiderseitigen Abstimmung ausgeschlossen sind.",
+      "Die Funktion entfällt endgültig; verbindlich ist das Pflichtenheft, und Änderungen daran sind nach der beiderseitigen Abstimmung ausgeschlossen.",
       "Das Team ergänzt die Funktion still während der laufenden Umsetzung, weil kleinere Nachbesserungen am vereinbarten Umfang keiner gesonderten Vereinbarung bedürfen."
     ],
     "loesungIndex": 1,

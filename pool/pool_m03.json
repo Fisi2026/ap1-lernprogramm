@@ -1600,7 +1600,7 @@
     "frage": "Die Steuerungsnetze der Brünning Kunststofftechnik GmbH dürfen nicht ausfallen; jede Stunde Stillstand kostet fünfstellig, Kabelkosten sind zweitrangig. Welche Topologie ist zu empfehlen?",
     "optionen": [
       "Eine teilvermaschte Struktur mit redundanten Wegen zwischen den Switches",
-      "Ein einfacher Stern mit nur einem zentralen Switch für alle Steuerungen",
+      "Ein einfacher Stern mit einem zentralen Switch für die Steuerungen",
       "Ein Bus, weil er mit nur einer Leitung am wenigsten Kabel benötigt",
       "Ein Baum mit genau einem Kern-Switch an der Wurzel aller Etagen"
     ],
@@ -1748,14 +1748,14 @@
     "optionen": [
       "Ein WLAN-Mesh, also eine vermaschte Topologie",
       "Ein Bus, weil alle Geräte einen Funkkanal teilen",
-      "Ein Ring, weil die Punkte im Kreis angeordnet sind",
+      "Ein Ring, also eine zum Kreis geschlossene Kette",
       "Ein Baum, weil der Router die Wurzel bildet"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "Der geteilte Kanal betrifft das Medium, nicht die Verbindung der Zugangspunkte untereinander.",
-      "Die räumliche Anordnung bestimmt keine Ringtopologie; Mesh-Knoten haben mehrere Wege.",
+      "Im Ring hat jeder Knoten genau zwei Nachbarn in einem geschlossenen Kreis; Mesh-Knoten haben mehrere Wege.",
       "Mesh-Knoten wählen ihre Wege selbst und haben Ausweichrouten – das ist kein starrer Baum."
     ],
     "erklaerungKurz": "Beim WLAN-Mesh sind die Zugangspunkte (Knoten) per Funk über mehrere Wege verbunden. Fällt ein Knoten aus, suchen die anderen einen neuen Weg.",
@@ -3617,7 +3617,7 @@
     "frage": "Die Werner Logistik GmbH plant die strukturierte Verkabelung ihres Geländes mit einer Lagerhalle und einem Verwaltungsgebäude mit drei Etagen. Welche Zuordnungen sind richtig? (Mehrere Antworten richtig)",
     "optionen": [
       "Die Strecke zwischen Lagerhalle und Verwaltungsgebäude gehört zum Primärbereich; sie endet im Standortverteiler und wird in der Regel mit Glasfaser verlegt.",
-      "Die Verbindung zwischen den drei Etagen im Verwaltungsgebäude ist der Sekundärbereich (Steigbereich) und läuft über den Gebäudeverteiler.",
+      "Die Verbindung zwischen den drei Etagen im Verwaltungsgebäude ist der Sekundärbereich, auch Steigbereich genannt, und läuft über den Gebäudeverteiler.",
       "Die Strecke vom Etagenverteiler bis zur Anschlussdose am Arbeitsplatz gehört zum Tertiärbereich.",
       "Das Patchpanel im Etagenverteiler ist ein aktives Gerät, weil es jedes Kabel einem Switchport zuordnet und so den Weg der Daten bestimmt.",
       "Die Geländeverkabelung zwischen den Gebäuden ist der Tertiärbereich, weil dort die kleinsten Strecken der Verkabelung liegen.",
@@ -3760,9 +3760,9 @@
       "Beide Switches werten nur den Ethernet-Frame (Schicht 2) aus und entscheiden anhand der Ziel-MAC-Adresse über den Port.",
       "Der Router wertet das IP-Paket (Schicht 3) aus und entscheidet anhand der Ziel-IP-Adresse, über welche Schnittstelle es ins andere Netz geht.",
       "Die Portnummer 443 steht im TCP-Segment (Schicht 4); für die Weiterleitung brauchen weder die Switches noch der Router sie.",
-      "Die Switches entscheiden anhand der Ziel-IP-Adresse, weil sie Frames erst nach dem Auspacken des IP-Pakets weiterleiten können.",
-      "Der Router reicht den Ethernet-Frame unverändert weiter; Quell- und Ziel-MAC-Adresse bleiben auf dem ganzen Weg gleich.",
-      "Das IP-Paket enthält als Nutzdaten den Ethernet-Frame, der wiederum das TCP-Segment einschließt – die Kapselung läuft von innen nach außen."
+      "Die Switches entscheiden anhand der Ziel-IP-Adresse (Schicht 3), weil sie Frames erst nach dem Auspacken des IP-Pakets weiterleiten können.",
+      "Der Router reicht den Ethernet-Frame (Schicht 2) unverändert weiter; Quell- und Ziel-MAC-Adresse bleiben auf dem ganzen Weg gleich.",
+      "Das IP-Paket (Schicht 3) enthält als Nutzdaten den Ethernet-Frame, der wiederum das TCP-Segment einschließt – die Kapselung läuft von innen nach außen."
     ],
     "loesungIndizes": [
       0,
@@ -3907,7 +3907,7 @@
     "optionen": [
       "Der Empfänger setzt die Datei ohne Segment 2 zusammen, weil TCP verlorene Segmente nicht bemerkt; erst die Anwendung muss die Datei später auf Vollständigkeit prüfen.",
       "Der Empfänger erkennt die Lücke an den Sequenznummern und bestätigt Segment 2 nicht; der Sender sendet es erneut, und die Reihenfolge wird wiederhergestellt.",
-      "Der Drei-Wege-Handshake beginnt von vorn, weil ein verlorenes Segment die TCP-Verbindung sofort beendet und alle bisher übertragenen Segmente verwirft.",
+      "Der Drei-Wege-Handshake beginnt von vorn; ein verlorenes Segment beendet die TCP-Verbindung sofort und verwirft alle bisher übertragenen Segmente.",
       "Der Router, der das Segment verloren hat, fordert es selbstständig beim Sender erneut an und stellt es zu, weil Router die Zustellung auf Schicht 4 absichern."
     ],
     "loesungIndex": 1,
@@ -5519,7 +5519,7 @@
     "optionen": [
       "Fällt er aus, fehlt die zentrale Anmeldung – ein Single Point of Failure",
       "Jeder Benutzer braucht trotzdem an jedem PC zusätzlich ein lokales Konto",
-      "Kennwörter und Rechte müssen trotzdem an jedem Client gepflegt werden",
+      "Kennwörter und Rechte müssen trotzdem lokal am Client gepflegt werden",
       "Gruppenrichtlinien gelten nur für Administratoren, nicht für die Benutzer"
     ],
     "loesungIndex": 0,
@@ -5594,7 +5594,7 @@
       "2,4 GHz hat größere Reichweite und teilt sich einen Frequenzbereich mit vielen anderen Geräten wie Mikrowelle, Bluetooth und Babyfon. 5 GHz ist schneller und weniger gestört, aber mit kleinerer Reichweite und höherer Absorption durch Wände.",
       "2,4 GHz ist grundsätzlich besser; nur veraltete Geräte im Haushalt verursachen überhaupt Störungen, moderne nicht mehr.",
       "5 GHz hat die größere Reichweite und durchdringt Wände besser, wird dafür aber stärker von Mikrowellen, Bluetooth und Babyfonen gestört. 2,4 GHz ist weniger gestört, bietet aber nur eine geringere Reichweite und eine niedrigere Datenrate.",
-      "Beide Bänder unterscheiden sich nur in der Kanalbreite; Störungen durch Mikrowellen treten bei beiden gleich stark auf"
+      "Beide Bänder unterscheiden sich vor allem in der Kanalbreite; Störungen durch Mikrowellen treten bei beiden gleich stark auf"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -6083,7 +6083,7 @@
     "optionen": [
       "Sie erfüllt die Plattformanforderung und verfehlt die Schutzanforderung: exFAT kennt weder Zugriffsrechte noch Journaling. Die Vertraulichkeit muss anders getragen werden, etwa durch Verschlüsselung.",
       "Sie ist tragfähig, weil Zugriffsrechte bei externen Datenträgern ohnehin wirkungslos sind: Sobald eine Platte an einem anderen Rechner hängt, setzt jedes Dateisystem die gespeicherten Rechte automatisch zurück.",
-      "Sie ist tragfähig, sobald die Ordner sprechend benannt und nur der Personalleitung mitgeteilt werden. Damit ist die Zugriffsbeschränkung organisatorisch geregelt und ein technischer Schutz entbehrlich.",
+      "Sie ist tragfähig, sobald die Ordner sprechend benannt und der Personalleitung mitgeteilt werden. Die Zugriffsbeschränkung ist dann organisatorisch geregelt und ein technischer Schutz entbehrlich.",
       "Sie ist falsch gewählt, weil exFAT ausschließlich für Speicherkarten zugelassen ist: Für externe Festplatten sieht der Standard NTFS vor, das auch an Mac-Rechnern ohne Zusatzsoftware beschreibbar ist."
     ],
     "loesungIndex": 0,
@@ -6236,7 +6236,7 @@
     "schwierigkeit": 2,
     "frage": "Die Wesseling Lagerlogistik GmbH will in ihrer Halle 40 batteriebetriebene Temperaturfühler verteilen, die ihre Messwerte per Funk an eine Zentrale melden. Nach welchen Kriterien beurteilen Sie die angebotenen Sensoren? (Mehrere Antworten richtig)",
     "optionen": [
-      "Kommunikationsfähigkeit, also ob der Funkstandard (z. B. Zigbee, LoRaWAN) zur Zentrale passt",
+      "Kommunikationsfähigkeit, also ob der Funkstandard, etwa Zigbee oder LoRaWAN, zur Zentrale passt",
       "Messgenauigkeit der Temperaturerfassung",
       "Batterielaufzeit bis zum nächsten Wechsel",
       "Anzahl der PCIe-Steckplätze für Erweiterungskarten",
@@ -9233,7 +9233,7 @@
     "schwierigkeit": 3,
     "frage": "Welche Aussagen zu Dateisystemen sind korrekt? (Mehrfachauswahl)",
     "optionen": [
-      "NTFS unterstützt Dateirechte und Zugriffskontrolle (ACL).",
+      "NTFS unterstützt Dateirechte und Zugriffskontrolllisten.",
       "ext4 ist bei vielen Linux-Distributionen das Standard-Dateisystem.",
       "FAT32 kann Dateien bis 4 GB speichern und ist immer noch auf modernen USB-Sticks verbreitet.",
       "Journaling ist eine Sicherheitstechnologie, die nur NTFS kann.",
@@ -9744,7 +9744,8 @@
       "Der Abstand zwischen nicht-überlappenden Kanälen beträgt 25 MHz; überlappende Kanäle stören sich gegenseitig und senken die Datenrate.",
       "Im 2,4-GHz-Band sind insgesamt 14 Kanäle definiert, aber nicht alle in allen Ländern erlaubt (z. B. Kanal 14 nur in Japan).",
       "Das 2,4-GHz-Band ist störanfälliger als 5 GHz, weil Mikrowellen und Bluetooth auch 2,4 GHz nutzen.",
-      "802.11n kann 80 MHz breite Kanäle im 2,4-GHz-Band nutzen, ohne Interferenz zu riskieren."
+      "802.11n kann 80 MHz breite Kanäle im 2,4-GHz-Band nutzen, ohne Interferenz zu riskieren.",
+      "Das 2,4-GHz-Band hat bei gleicher Sendeleistung eine kleinere Reichweite als das 5-GHz-Band."
     ],
     "loesungIndizes": [
       0,
@@ -9760,7 +9761,8 @@
       "",
       "",
       "",
-      "802.11n nutzt im 2,4-GHz-Band maximal 40-MHz-Kanäle; breitere Kanäle erhöhen die Interferenzgefahr, statt sie zu vermeiden."
+      "802.11n nutzt im 2,4-GHz-Band maximal 40-MHz-Kanäle; breitere Kanäle erhöhen die Interferenzgefahr, statt sie zu vermeiden.",
+      "Umgekehrt: 2,4 GHz reicht weiter und durchdringt Wände besser als 5 GHz."
     ],
     "wissenspunkt": {
       "id": "M03-wlan-baender",
@@ -10372,7 +10374,7 @@
       "A ist kleiner: 8 TB sind dezimal gerechnet rund 7,28 TiB und reichen für das Archiv nicht. Nur B mit 7,5 TiB fasst die 7,4 TiB — der Vergleich zweier Angaben verlangt dieselbe Einheit.",
       "A ist größer, weil 8 vor 7,5 kommt und die Einheiten TB und TiB dasselbe bezeichnen: Das kleine i steht lediglich für die englische Schreibweise und ändert am Zahlenwert eines Angebots nichts.",
       "Beide Geräte sind gleich groß, weil die Hersteller ihre Angaben seit der Normung einheitlich binär rechnen. Der Unterschied entsteht erst später durch die Formatierung und den Verwaltungsbereich.",
-      "A ist größer: 8 TB entsprechen binär rund 8,8 TiB, weil beim Umrechnen von dezimal nach binär mit 1024 statt 1000 multipliziert wird. Damit bietet A den deutlich größeren Speicherplatz."
+      "A ist größer: Beim Umrechnen von dezimal nach binär wird mit 1024 statt 1000 multipliziert, 8 TB entsprechen also rund 8,8 TiB. A bietet den deutlich größeren Speicherplatz."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -10919,7 +10921,7 @@
     "frage": "Welche Aussagen zu Datenmengen und Präfixen sind korrekt? (Mehrere Antworten möglich)",
     "optionen": [
       "1 Gibit entspricht 2^30 Bit = 1.073.741.824 Bit.",
-      "Netzwerk-Übertragungsraten wie „1 Gbit/s“ verwenden dezimale Präfixe (10^9 Bit/s).",
+      "Netzwerk-Übertragungsraten wie „1 Gbit/s“ verwenden dezimale Präfixe, hier also 10^9 Bit/s.",
       "Ein mit 64 GB beworbener USB-Stick zeigt im Betriebssystem ca. 59,6 GiB an, ohne dass Speicherplatz fehlt.",
       "1 MB entspricht 8 Mbit.",
       "GiB und GB bezeichnen exakt dieselbe Datenmenge.",
@@ -11310,7 +11312,7 @@
     "frage": "Ein neuer Büro-Arbeitsplatz der Aldenhoven Versicherungsbüro e.K. wird an das Firmennetzwerk angebunden. Welche Aussagen zur Ausstattung sind korrekt? (Mehrfachauswahl)",
     "optionen": [
       "Eine Cat-6a-Verkabelung ermöglicht bis zu 10 Gbit/s über maximal 100 m.",
-      "Über PoE (Power over Ethernet) kann das IP-Telefon direkt über das Netzwerkkabel mit Strom versorgt werden.",
+      "Über Power over Ethernet, kurz PoE, kann das IP-Telefon direkt über das Netzwerkkabel mit Strom versorgt werden.",
       "Ein Switch verbindet die Arbeitsplätze im lokalen Netzwerk auf Schicht 2 des OSI-Modells.",
       "Ein Repeater trennt Broadcastdomänen voneinander.",
       "Der Arbeitsplatz-PC benötigt zwingend eine öffentliche IP-Adresse."

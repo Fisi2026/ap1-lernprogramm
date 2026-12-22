@@ -568,7 +568,8 @@
       "Ein kritischer Fehler im Rechnungsmodul wurde behoben.",
       "Die Payment-Gateway-Integration wurde aktualisiert.",
       "Der Export von Reports funktioniert in allen Fällen fehlerfrei.",
-      "Auf mobilen Geräten ist die Benutzeroberfläche noch nicht vollständig optimiert."
+      "Auf mobilen Geräten ist die Benutzeroberfläche noch nicht vollständig optimiert.",
+      "Die Protokollierung von Fehlern wurde in dieser Version abgeschaltet."
     ],
     "loesungIndizes": [
       0,
@@ -581,7 +582,8 @@
       "",
       "",
       "Der Changelog nennt unter \"Known issues\": \"Report export may time out with large datasets\" – bei großen Datenmengen kann es Timeouts geben.",
-      ""
+      "",
+      "Im Text steht \"Improved error logging\": Die Fehlerprotokollierung wurde verbessert."
     ],
     "erklaerungKurz": "Veröffentlichung im Juni 2026, behobener Fehler im Rechnungsmodul und aktualisierte Payment-Gateway-Integration stehen direkt im Text. \"Known issues\" nennt Optimierungsbedarf auf mobilen Geräten; Timeouts beim Report-Export sind ein bekanntes Problem.",
     "erklaerungLang": "Changelogs folgen typischen Mustern: Versionsnummer, Release-Datum, Bugfixes, Updates, Known Issues. \"May time out\" = bekanntes Problem, das auftreten kann, aber nicht jedes Mal auftritt. \"Needs optimization\" = noch nicht optimiert. Das Verständnis solcher technischen Ankündigungen ist zentral für IT-Profis.",
@@ -645,7 +647,8 @@
       "Die Betriebstemperatur liegt zwischen -5°C und 45°C.",
       "Die Garantie deckt Teile und Arbeit für zwei Jahre ab.",
       "Der Automat ist innerhalb von 4 Wochen versandfertig.",
-      "Die Leistungsaufnahme liegt unter 2 Kilowatt."
+      "Die Leistungsaufnahme liegt unter 2 Kilowatt.",
+      "Der Automat bietet Platz für 20.000 Einheiten."
     ],
     "loesungIndizes": [
       0,
@@ -658,9 +661,10 @@
       "",
       "",
       "",
-      "Der Text sagt 2.5 kW (2,5 Kilowatt), nicht unter 2 kW."
+      "Der Text sagt 2.5 kW (2,5 Kilowatt), nicht unter 2 kW.",
+      "Der Text nennt 2,000 units, also 2.000 Einheiten. Das Komma trennt im Englischen die Tausender."
     ],
-    "erklaerungKurz": "\"150 picks per hour\", \"Operating temperature range -5°C to 45°C\", \"24 months parts and labor\", \"Ready for shipment within 4 weeks\" (= innerhalb von 4 Wochen) – alles korrekt außer der Leistungsaufnahme (2,5 kW, nicht unter 2 kW).",
+    "erklaerungKurz": "\"150 picks per hour\", \"Operating temperature range -5°C to 45°C\", \"24 months parts and labor\", \"Ready for shipment within 4 weeks\" (= innerhalb von 4 Wochen) – alles korrekt. Falsch sind die Leistungsaufnahme (2,5 kW, nicht unter 2 kW) und die Kapazität (2.000 Einheiten, nicht 20.000).",
     "erklaerungLang": "Datenblätter (Datasheets) sind technische Spezifikationen. \"Throughput\" = Leistung pro Stunde, \"Operating temperature range\" = Betriebstemperaturbereich, \"Warranty ... parts and labor\" = Garantie für Teile und Arbeit, \"within 4 weeks\" = innerhalb von 4 Wochen (spätestens). \"2.5 kW\" ist nicht \"unter 2 kW\".",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
     "wissenspunkt": {

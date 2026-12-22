@@ -183,7 +183,8 @@
       "Adressen mit dem Präfix fe80::/10 sind Link-Local-Adressen und gelten nur innerhalb desselben Netzsegments",
       "Führende Nullen innerhalb einer Gruppe dürfen weggelassen werden",
       "Die Kurzschreibweise :: darf in einer Adresse nur ein einziges Mal vorkommen",
-      "IPv6 kennt weiterhin eine Broadcastadresse, mit der alle Geräte des Subnetzes gleichzeitig angesprochen werden"
+      "IPv6 kennt weiterhin eine Broadcastadresse, mit der alle Geräte des Subnetzes gleichzeitig angesprochen werden",
+      "Eine IPv6-Adresse ist 64 Bit lang und wird in vier Gruppen zu je 16 Bit geschrieben"
     ],
     "loesungIndizes": [
       0,
@@ -196,10 +197,11 @@
       "",
       "",
       "",
-      "IPv6 hat den Broadcast abgeschafft. Diese Aufgabe übernehmen Multicast-Adressen (ff00::/8), zum Beispiel ff02::1 für alle Knoten im lokalen Segment."
+      "IPv6 hat den Broadcast abgeschafft. Diese Aufgabe übernehmen Multicast-Adressen (ff00::/8), zum Beispiel ff02::1 für alle Knoten im lokalen Segment.",
+      "Eine IPv6-Adresse ist 128 Bit lang und wird in acht Gruppen zu je 16 Bit geschrieben."
     ],
     "erklaerungKurz": "Ein /64-Präfix trennt Netzanteil und Interface-ID sauber in zwei Hälften. fe80::/10 kennzeichnet Link-Local-Adressen, die nicht geroutet werden. Zur Verkürzung dürfen führende Nullen einer Gruppe entfallen; :: ersetzt zusammenhängende Nullgruppen und ist genau einmal erlaubt, weil die Adresse sonst nicht mehr eindeutig rekonstruierbar wäre. Einen Broadcast gibt es in IPv6 nicht mehr – dafür sorgt Multicast.",
-    "erklaerungLang": "Die vier richtigen Aussagen beschreiben Aufbau und Schreibweise, die fünfte behauptet ein Verfahren, das IPv6 abgeschafft hat.\n• /64 für Endgeräte-Subnetze: Die obere Hälfte ist Netzanteil, die untere die Interface-ID. Diese saubere Halbierung ist Voraussetzung für die zustandslose Autokonfiguration (SLAAC).\n• fe80::/10 sind Link-Local-Adressen. Jedes IPv6-Interface hat eine, sie werden von keinem Router weitergeleitet und dienen der Kommunikation im selben Segment, etwa für Neighbor Discovery.\n• Führende Nullen einer Gruppe dürfen entfallen: 0db8 wird db8, 0000 wird 0.\n• Das Kürzel :: ersetzt eine zusammenhängende Folge von Nullgruppen und ist genau EINMAL erlaubt. Käme es zweimal vor, wäre nicht mehr berechenbar, wie viele Nullgruppen auf welche Stelle fallen – die Adresse würde mehrdeutig.\n• Broadcast gibt es in IPv6 nicht mehr. Seine Aufgaben übernimmt Multicast, etwa ff02::1 für alle Knoten im Segment – gezielter und ohne alle Geräte zu belasten.\nMerke: IPv6 kennt Unicast, Multicast und Anycast – aber keinen Broadcast.",
+    "erklaerungLang": "Die vier richtigen Aussagen beschreiben Aufbau und Schreibweise. Falsch sind die Länge von 64 Bit (richtig: 128 Bit in acht Gruppen) und der Broadcast, den IPv6 abgeschafft hat.\n• /64 für Endgeräte-Subnetze: Die obere Hälfte ist Netzanteil, die untere die Interface-ID. Diese saubere Halbierung ist Voraussetzung für die zustandslose Autokonfiguration (SLAAC).\n• fe80::/10 sind Link-Local-Adressen. Jedes IPv6-Interface hat eine, sie werden von keinem Router weitergeleitet und dienen der Kommunikation im selben Segment, etwa für Neighbor Discovery.\n• Führende Nullen einer Gruppe dürfen entfallen: 0db8 wird db8, 0000 wird 0.\n• Das Kürzel :: ersetzt eine zusammenhängende Folge von Nullgruppen und ist genau EINMAL erlaubt. Käme es zweimal vor, wäre nicht mehr berechenbar, wie viele Nullgruppen auf welche Stelle fallen – die Adresse würde mehrdeutig.\n• Broadcast gibt es in IPv6 nicht mehr. Seine Aufgaben übernimmt Multicast, etwa ff02::1 für alle Knoten im Segment – gezielter und ohne alle Geräte zu belasten.\nMerke: IPv6 kennt Unicast, Multicast und Anycast – aber keinen Broadcast.",
     "verweis": "Modul 04, Abschnitt 4.1: Praxisbeispiel IPv6-Konfiguration",
     "wissenspunkt": {
       "id": "M04-ipv6",
@@ -302,7 +304,8 @@
       "Im asymmetrischen Modus (Bandwidth Boost) sind bis zu 120 Gbit/s in eine Richtung möglich",
       "Intel gibt für Thunderbolt 5 verbindliche Mindestanforderungen vor, die jedes zertifizierte Gerät erfüllen muss",
       "Technisch baut Thunderbolt 5 auf denselben Grundlagen auf wie USB4 Version 2.0",
-      "Thunderbolt 5 verwendet einen eigenen Steckertyp, der mechanisch nicht zu USB-C passt"
+      "Thunderbolt 5 verwendet einen eigenen Steckertyp, der mechanisch nicht zu USB-C passt",
+      "Thunderbolt 5 überträgt nur Bild und Daten, ein Notebook lässt sich darüber nicht laden"
     ],
     "loesungIndizes": [
       0,
@@ -315,11 +318,12 @@
       "",
       "",
       "",
-      "Thunderbolt nutzt seit Version 3 den USB-C-Steckverbinder; ein eigener Steckertyp existiert nicht."
+      "Thunderbolt nutzt seit Version 3 den USB-C-Steckverbinder; ein eigener Steckertyp existiert nicht.",
+      "Thunderbolt 5 überträgt auch Strom und kann Notebooks über dasselbe Kabel laden."
     ],
     "verweis": "Modul 03, Abschnitt 3.1 – Hardwareprodukte und Kenngrößen",
     "erklaerungKurz": "Thunderbolt 5 und USB4 Version 2.0 beruhen auf derselben Technik, unterscheiden sich aber in der Verbindlichkeit: Intel schreibt für Thunderbolt 5 unter anderem 80 Gbit/s bidirektional, den asymmetrischen 120-Gbit/s-Modus und vier PCIe-4.0-Lanes zwingend vor. Bei USB4 sind vergleichbare Merkmale optional. Der Stecker ist in beiden Fällen USB-C.",
-    "erklaerungLang": "Thunderbolt 5 und USB4 Version 2.0 sind technisch fast dasselbe – der Unterschied liegt nicht in der Physik, sondern in der Verbindlichkeit.\n• Gemeinsame Grundlage: beide nutzen USB-C als Stecker, dieselbe Signalcodierung (PAM-3) und dieselbe Tunneling-Architektur für PCIe und DisplayPort.\n• Bei Thunderbolt 5 schreibt Intel die Leistungsmerkmale ZWINGEND vor: 80 Gbit/s bidirektional, der asymmetrische Bandwidth-Boost auf bis zu 120 Gbit/s in eine Richtung und vier PCIe-4.0-Lanes.\n• Bei USB4 sind genau diese Merkmale optional – deshalb kann ein USB4-Gerät formal korrekt sein und trotzdem nur 20 Gbit/s liefern.\n• Der asymmetrische Modus ist für Bildschirme gedacht: 120 Gbit/s zum Monitor hin, 40 Gbit/s zurück, weil der Rückkanal bei Displays kaum Daten trägt.\n• Falsch ist allein der eigene Steckertyp: Thunderbolt nutzt seit Version 3 USB-C und ist mechanisch voll kompatibel.\nMerke: Thunderbolt 5 ist USB4 Version 2.0 mit Pflichtenheft – gleiche Technik, garantierte Werte.",
+    "erklaerungLang": "Thunderbolt 5 und USB4 Version 2.0 sind technisch fast dasselbe – der Unterschied liegt nicht in der Physik, sondern in der Verbindlichkeit.\n• Gemeinsame Grundlage: beide nutzen USB-C als Stecker, dieselbe Signalcodierung (PAM-3) und dieselbe Tunneling-Architektur für PCIe und DisplayPort.\n• Bei Thunderbolt 5 schreibt Intel die Leistungsmerkmale ZWINGEND vor: 80 Gbit/s bidirektional, der asymmetrische Bandwidth-Boost auf bis zu 120 Gbit/s in eine Richtung und vier PCIe-4.0-Lanes.\n• Bei USB4 sind genau diese Merkmale optional – deshalb kann ein USB4-Gerät formal korrekt sein und trotzdem nur 20 Gbit/s liefern.\n• Der asymmetrische Modus ist für Bildschirme gedacht: 120 Gbit/s zum Monitor hin, 40 Gbit/s zurück, weil der Rückkanal bei Displays kaum Daten trägt.\n• Falsch sind die Aussagen zum eigenen Steckertyp und zum Laden: Thunderbolt nutzt seit Version 3 USB-C, ist mechanisch voll kompatibel und versorgt Geräte auch mit Strom.\nMerke: Thunderbolt 5 ist USB4 Version 2.0 mit Pflichtenheft – gleiche Technik, garantierte Werte.",
     "wissenspunkt": {
       "id": "M03-schnittstellen",
       "naehe": "kern"
@@ -379,7 +383,8 @@
       "Modulation bis 4096-QAM (4K-QAM)",
       "Nutzung der Frequenzbänder 2,4 GHz, 5 GHz und 6 GHz",
       "Multi-Link Operation (MLO)",
-      "Kanalbreiten von bis zu 640 MHz"
+      "Kanalbreiten von bis zu 640 MHz",
+      "Nutzung des Frequenzbands 60 GHz (Millimeterwellen)"
     ],
     "loesungIndizes": [
       0,
@@ -392,11 +397,12 @@
       "",
       "",
       "",
-      "Wi-Fi 7 erlaubt höchstens 320 MHz Kanalbreite."
+      "Wi-Fi 7 erlaubt höchstens 320 MHz Kanalbreite.",
+      "60 GHz nutzen IEEE 802.11ad und 802.11ay, nicht Wi-Fi 7."
     ],
     "verweis": "Modul 03, Abschnitt 3.3 – WLAN-Standards",
     "erklaerungKurz": "Wi-Fi 7 verdoppelt die maximale Kanalbreite auf 320 MHz, hebt die Modulation auf 4096-QAM an, arbeitet in allen drei Bändern (2,4/5/6 GHz) und führt Multi-Link Operation ein. Die oft genannten Spitzenwerte von rund 46 Gbit/s sind theoretische Bruttoraten unter Idealbedingungen; reale Datenraten liegen wegen Störungen, Entfernung und Geräteausstattung erheblich niedriger.",
-    "erklaerungLang": "Die vier richtigen Merkmale sind die Kennzahlen von 802.11be, das fünfte ist falsch: Mehr als 320 MHz sieht der Standard nicht vor.\n• 320 MHz Kanalbreite: Verdopplung gegenüber Wi-Fi 6 – und nur im 6-GHz-Band überhaupt möglich, weil nur dort so viel zusammenhängendes Spektrum frei ist.\n• 4096-QAM: Jedes Symbol trägt 12 Bit statt 10 wie bei 1024-QAM. Das bringt rund 20 Prozent mehr Rate, verlangt aber ein sehr gutes Signal-Rausch-Verhältnis, also kurze Distanz.\n• Alle drei Bänder plus Multi-Link Operation: Damit kann ein Gerät mehrere Bänder gleichzeitig für dieselbe Verbindung nutzen – das ist der strukturelle Sprung.\n• Die 46 Gbit/s sind eine theoretische BRUTTORATE unter Idealbedingungen: maximale Kanalbreite, höchste Modulation, volle Antennenzahl, kein Störer. Reale Werte liegen um ein Vielfaches darunter, und der Overhead des Protokolls ist noch nicht abgezogen.\nMerke: Bei WLAN-Angaben immer fragen, ob brutto oder netto und unter welchen Bedingungen – garantierte Raten gibt es im Funk nie.",
+    "erklaerungLang": "Die vier richtigen Merkmale sind die Kennzahlen von 802.11be. Falsch sind 640 MHz (mehr als 320 MHz sieht der Standard nicht vor) und 60 GHz (dieses Band nutzen 802.11ad und 802.11ay).\n• 320 MHz Kanalbreite: Verdopplung gegenüber Wi-Fi 6 – und nur im 6-GHz-Band überhaupt möglich, weil nur dort so viel zusammenhängendes Spektrum frei ist.\n• 4096-QAM: Jedes Symbol trägt 12 Bit statt 10 wie bei 1024-QAM. Das bringt rund 20 Prozent mehr Rate, verlangt aber ein sehr gutes Signal-Rausch-Verhältnis, also kurze Distanz.\n• Alle drei Bänder plus Multi-Link Operation: Damit kann ein Gerät mehrere Bänder gleichzeitig für dieselbe Verbindung nutzen – das ist der strukturelle Sprung.\n• Die 46 Gbit/s sind eine theoretische BRUTTORATE unter Idealbedingungen: maximale Kanalbreite, höchste Modulation, volle Antennenzahl, kein Störer. Reale Werte liegen um ein Vielfaches darunter, und der Overhead des Protokolls ist noch nicht abgezogen.\nMerke: Bei WLAN-Angaben immer fragen, ob brutto oder netto und unter welchen Bedingungen – garantierte Raten gibt es im Funk nie.",
     "wissenspunkt": {
       "id": "M03-wlan-standards",
       "naehe": "kern"

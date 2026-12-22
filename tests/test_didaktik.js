@@ -290,7 +290,7 @@ function szenario2Laengste(pool) {
    ⚠️ Bei mehrfach liegt der Wert nahe an der Zufallserwartung (viele Optionen sind richtig, 90 gegen 85 am
    03.12.) - die Ratsche haelt den Stand, sie behauptet nicht, jeder Treffer sei ein Fehler
    (tools/item_flaws_befund.md, Abschnitt 3). */
-const TYP_LAENGSTE_MAX = { dropdown: 14, mehrfach: 88, bild: 5 };   /* mehrfach 89->88: Fälle FALL-04 bis FALL-09 (große Prüfung C2/C3, 22.12.2026) · bild 6->5: M04-119 faellt unter min_optionslaenge (Zugprobe Pool D, 10.12.2026) · dropdown 15->14: M06-461 (große Prüfung F085, 22.12.2026) */
+const TYP_LAENGSTE_MAX = { dropdown: 14, mehrfach: 82, bild: 5 };   /* mehrfach 88->82: zweite falsche Option ergaenzt (MU1b, 22.12.2026) · mehrfach 89->88: Fälle FALL-04 bis FALL-09 (große Prüfung C2/C3, 22.12.2026) · bild 6->5: M04-119 faellt unter min_optionslaenge (Zugprobe Pool D, 10.12.2026) · dropdown 15->14: M06-461 (große Prüfung F085, 22.12.2026) */
 const TYP_GRUNDMENGE_MIN = { dropdown: 30, mehrfach: 100, bild: 10 };   /* Riegel gegen eine leer laufende Messung */
 function typLaengste(pool, typ) {
   let gesamt = 0;
@@ -532,8 +532,8 @@ function rang2Verstoss(verteilung, maxProzent, fertig) {
    Alle Werte = Istwert vom 11.12.2026 (aufgerundet auf 0,1), duerfen NUR SINKEN. Ziele stehen dahinter.
    Die Untergrenzen verhindern das Gegenmuster (regeln/messen.md, „einseitiger Waechter"). */
 const KLAMMER_MAX = 40.0;          /* mc mit genau EINER Klammer-Option: Anteil, in dem sie richtig ist. Ziel <= 40 erreicht (MU1, 22.12.2026: 33 %) */
-const ABSOLUT_DIFF_MAX = 15.5;     /* Absolutwoerter: Anteil in falschen minus richtigen mc-Optionen (Punkte). Ziel <= 5 */
-const BEGRUENDUNG_DIFF_MAX = 15.0; /* Begruendungswoerter, ebenso. Ziel <= 5 */
+const ABSOLUT_DIFF_MAX = 13.5;     /* 15.5->13.5 (MU1b, 22.12.2026: 13,1). Absolutwoerter: Anteil in falschen minus richtigen mc-Optionen (Punkte). Ziel <= 5 */
+const BEGRUENDUNG_DIFF_MAX = 10.5; /* 15.0->10.5 (MU1b, 22.12.2026: 10,2). Begruendungswoerter, ebenso. Ziel <= 5 */
 const ZAHL_MITTE_MAX = 86.5;       /* vier Zahlen: richtige ist 2./3. nach Wert. Ziel <= 60 */
 const MTF_WAHR_MAX = 63.0;         /* mtf: Anteil wahrer Aussagen. Ziel 40-60 */
 const MEHRFACH_K_MAX = 68.4;       /* mehrfach: Anteil der haeufigsten Anzahl richtiger Optionen. Ziel <= 50 */

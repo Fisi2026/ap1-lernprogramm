@@ -473,7 +473,7 @@
     "frage": "Ein Messrechner in der staubigen Fertigungshalle der Hollmann Gerätebau GmbH schaltet sich unter Last ab, die Lüfter sind laut. Welche Maßnahmen sind sinnvoll? (Mehrere Antworten richtig)",
     "optionen": [
       "Temperaturen von CPU und Grafik mit einem Diagnosewerkzeug oder im UEFI auslesen",
-      "Lüfter und Kühlkörper reinigen (Strom getrennt, ESD-Schutz) und die Lüfter prüfen",
+      "Lüfter und Kühlkörper stromlos und mit ESD-Schutz reinigen und die Lüfter prüfen",
       "Ausgetrocknete Wärmeleitpaste zwischen CPU und Kühler erneuern",
       "Die Lüftersteuerung im UEFI auf den leisesten Modus stellen, damit die Lüfter länger halten",
       "Das Gehäuse dauerhaft offen betreiben, weil das die Kühlung immer verbessert"
@@ -516,7 +516,7 @@
       "Im abgesicherten Modus starten und den vorherigen Treiber per Rollback wiederherstellen",
       "Die Grafikkarte sofort tauschen, weil ein Bluescreen immer einen Hardwaredefekt bedeutet",
       "Das UEFI auf Standard (Werkseinstellung) zurücksetzen, weil der Grafiktreiber dort gespeichert ist",
-      "Den Arbeitsspeicher aufrüsten, weil ein neuer Treiber grundsätzlich mehr RAM verbraucht"
+      "Den Arbeitsspeicher aufrüsten und dem neuen Treiber so mehr RAM zur Verfügung stellen"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -771,7 +771,7 @@
       "frage": "Wie gehst du als 1st Level vor?",
       "optionen": [
         "Ticket mit hoher Priorität anlegen, Piepcode festhalten und Standardprüfungen an Kabel und Monitor machen",
-        "Ticket mit niedriger Priorität anlegen, weil nur ein einzelner PC in der Fertigung betroffen ist",
+        "Ticket mit niedriger Priorität anlegen und den einzelnen PC beim nächsten Rundgang ansehen",
         "Sofort ein neues Mainboard bestellen, weil Pieptöne beim Start in jedem Fall ein defektes Mainboard bedeuten"
       ],
       "loesungIndex": 0
@@ -825,7 +825,7 @@
       "frage": "Die defekte SSD soll zurück an den Händler. Was ist zu beachten?",
       "optionen": [
         "Als Gewährleistungs- oder Garantiefall abwickeln und Firmendaten vorher sicher löschen oder die SSD einbehalten",
-        "Ohne Rücksicht auf die Daten einsenden, weil defekte SSDs grundsätzlich nicht mehr auslesbar sind",
+        "Ohne Rücksicht auf die Daten einsenden; defekte SSDs sind grundsätzlich nicht mehr auslesbar",
         "Die SSD vor dem Einsenden mit einem Schnellformat leeren, weil das die Firmendaten sicher entfernt"
       ],
       "loesungIndex": 0
@@ -1580,7 +1580,7 @@
     "frage": "Bei der Hollmann Gerätebau GmbH wird ein CAD-Arbeitsplatz der Entwicklung (16 Kerne, 16 GB RAM, SSD mit rund 550 MB/s, Grafikkarte mit 4 GB Grafikspeicher) sehr langsam, sobald drei Baugruppen gleichzeitig geöffnet sind. Der Task-Manager zeigt: CPU 35 %, Arbeitsspeicher 97 %, Datenträger 100 %, GPU-Speicher 3,9 von 4 GB. Welche Maßnahmen beheben einen Engpass? (Mehrere Antworten richtig)",
     "optionen": [
       "Arbeitsspeicher auf 32 GB oder mehr erweitern, damit nicht mehr ausgelagert wird",
-      "Grafikkarte mit mehr Grafikspeicher (VRAM) einsetzen, weil der VRAM voll ist",
+      "Grafikkarte mit mehr Grafikspeicher einsetzen, weil der vorhandene voll ist",
       "SATA-SSD durch eine NVMe-SSD ersetzen, weil der Datenträger bei 100 % steht",
       "Die CPU höher takten, damit sie die Auslagerung auf die SSD schneller abarbeitet",
       "Die Auslagerungsdatei abschalten, damit die SSD nicht mehr belastet wird"
@@ -1675,7 +1675,7 @@
       "optionen": [
         "Arbeitsspeicher auf 32 GB und eine Grafikkarte mit mehr VRAM – samt passend größerem Netzteil",
         "Nur eine CPU mit mehr Kernen, weil sie die Engpässe bei Arbeitsspeicher und Grafik vollständig ausgleicht",
-        "Nur eine NVMe-SSD, weil das Auslagern dann so schnell ist, dass 16 GB Arbeitsspeicher ausreichen"
+        "Nur eine NVMe-SSD; das Auslagern ist dann so schnell, dass 16 GB Arbeitsspeicher ausreichen"
       ],
       "loesungIndex": 0
     },

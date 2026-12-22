@@ -1186,7 +1186,7 @@
     "optionen": [
       "Der Uplink-Port zum Core-Switch, über den der Relay antwortet",
       "Jeder Port, an dem ein Mess-Rechner oder Drucker angeschlossen ist",
-      "Nur der Port, an dem zuletzt ein Discover empfangen wurde",
+      "Der Port, an dem zuletzt ein Discover empfangen wurde",
       "Kein Port – trusted Ports schalten das Snooping wieder aus"
     ],
     "loesungIndex": 0,
@@ -1536,7 +1536,7 @@
     "frage": "Ein Mitarbeiter fragt, warum der Dateiserver eine feste Adresse hat, sein Arbeitsplatz aber eine per DHCP. Welche Begründung ist richtig?",
     "optionen": [
       "Der Server muss unter gleicher Adresse erreichbar sein; Arbeitsplätze nicht",
-      "Statische Adressen sind schneller, deshalb erhalten sie nur besonders wichtige Geräte",
+      "Statische Adressen sind schneller, deshalb bekommen Server eine davon",
       "DHCP kann nur Adressen an Geräte mit Windows-Betriebssystem vergeben",
       "Arbeitsplätze dürfen aus Datenschutzgründen keine feste Adresse haben"
     ],
