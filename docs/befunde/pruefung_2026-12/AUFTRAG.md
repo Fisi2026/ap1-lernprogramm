@@ -127,7 +127,7 @@ Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwar
   390 px prüfen, Bild vorher und nachher ansehen, je Funktion Art `app` in `aenderungen.txt`.
 - **DL, ST:** Subagent bekommt nur Frage und Antwortmöglichkeiten, nicht Lösung und Erklärung. Abweichung: selbst klären, Ergebnis nach `zweitpruefung.txt`.
   ST zieht mit festem Startwert aus Fragen ohne Eintrag in `aenderungen.txt` und nennt die Fehlerquote; über 4 % kommen die übrigen als neue F-Pakete dazu.
-- **BW:** Testsatz wie in B2 mit anderen Fragen. BW2 gilt nur, wenn auf beiden Testsätzen weniger Falsches und nicht mehr Richtiges verloren geht; sonst
+- **BW1, BR6:** Testsatz wie in B2 mit anderen Fragen. Eine Änderung an der Bewertung gilt nur, wenn auf beiden Testsätzen weniger Falsches und nicht mehr Richtiges verloren geht; sonst
   zurücknehmen und das Ergebnis berichten.
 - **TI:** Der Tipp nennt den Denkweg oder die Formel, nie die Lösung oder ein Wort, das nur in der richtigen Antwort steht. Höchstens 160 Zeichen.
   In Simulation und Prüfungssatz gibt es keine Tipps.
@@ -135,3 +135,23 @@ Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwar
 - **PS:** vorhandene Fragen und Fälle zusammenstellen, höchstens ein Drittel neu; neue einzeln in `offen.md`, weil der Nutzer sie freigibt.
 - **FS1:** eine Datei ohne fremde Quellen: geänderte Lösungen, neue und gelöschte Fragen, neue Fälle und Prüfungssätze, Uneiniges, Typvorschläge; je Eintrag
   vorher, nachher, Grund, Beleg; Filter nach Art und Modul; reine Textkorrekturen nur als Zahl.
+
+## 9. Vollprüfung der Bewertung (BR; Nutzer-Auftrag 22.12.2026)
+Frage des Nutzers: Wie können wir die Bewertung anders oder besser machen? Antwort mit Recherche, Messung und Testprüfungen, nicht aus dem Gedächtnis.
+- **BR1:** mindestens 12 Quellen, Primärquellen zuerst (Studien, Dokumentation), je mit Adresse und Datum. Vergleichen: Schlagwörter mit Umschreibungen, unscharfer
+  Wortvergleich, Wortstamm und Verneinung im Deutschen, Kernaussagen als Checkliste, Satzähnlichkeit mit kleinem Modell im Browser, Bewertung durch
+  ein Sprachmodell, geführte Selbstbewertung, Mischformen. Je Verfahren: Genauigkeit laut Quelle, Deutsch, ohne Netz, Größe, Kosten, Datenschutz, Aufwand,
+  bekannte Fehler (Wortsalat, Verneinung). Nach `bewertung_recherche.md`.
+- **BR2:** Erwartungshorizont, Punktvergabe in halben Schritten, Zweitkorrektur, Folgefehler, Ermessen; dazu, was Lernende nachweislich weiterbringt
+  (Rückmeldung je Kernpunkt, Selbstbewertung mit Muster). In dieselbe Datei. Fremde Prüfungs- und Korrekturtexte nie abschreiben.
+- **BR3, BR4:** für jeden der 28 Typen eine Zeile: heutige Regel (Datei und Zeile), Regel nach BEWERTUNG.md, Probe mit richtig, teilweise und falsch,
+  Urteil fair, zu streng oder zu mild. Klare Fehler mit rotem Test beheben; Geschmacksfragen nach `offen.md`.
+- **BR5:** gleiche Antworten, gleiche Maßzahlen für alle Verfahren: zu Unrecht abgelehnt, zu Unrecht anerkannt, Wortsalat, mittlere Punktabweichung zum Prüfer.
+  KI-Urteil: Subagenten mit `model: "haiku"` und `"sonnet"` sehen nur Frage, Kernpunkte und Antwort, nicht das Prüferurteil. Das misst, was eine KI hinter
+  der App brächte, ohne sie einzubauen. Satzähnlichkeit nur als Versuch außerhalb der App; ein Modell oder Paket kommt nicht ins Repo.
+- **BR6:** nur Verfahren ohne Netz, Kosten und neue Abhängigkeit einbauen. Alles andere mit Messwert, Kosten und Datenschutz als Vorschlag nach `funktionen.md`.
+- **BR7, BR8:** je Testprüfung eine volle Simulation der App ziehen. Drei Subagenten schreiben Antworten als schwacher, mittlerer und starker Prüfling, ohne
+  Lösungen zu sehen. Ein weiterer korrigiert wie ein Prüfer, ohne das App-Ergebnis zu kennen. Vergleich je Frage und Gesamtpunkte; Ziel: höchstens 5 von 100 Punkten
+  Abstand. Selbstbestätigung einmal ohne Eingriff und einmal ehrlich ausgefüllt messen.
+- **BR9:** eine Seite in einfacher Sprache: Was ist jetzt fair, was nicht, was brächte eine KI in Zahlen, was sollte der Nutzer entscheiden.
+Grenze offen nennen: Testantworten und Prüferurteile stammen von einer KI, nicht von echten Prüflingen und Prüfern.
