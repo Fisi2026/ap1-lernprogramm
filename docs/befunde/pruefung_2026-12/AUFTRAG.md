@@ -40,8 +40,9 @@ Gelöschte oder neue Fragen, die in `neu/src` oder `pool/sets/` namentlich stehe
    passende `.claude/rules/`; dazu `lehren.md` hier. Der Skill `fisi:fisi-lernapp` und `tools/start.sh` gelten für diese Läufe nicht.
 4. Paket bearbeiten (Abschnitt 3–5), Funde nach `$D/funde/<paket>.md`, jede Änderung als Zeile in `aenderungen.txt`,
    `python3 $D/lauf.py fertig <paket> "<Ergebnis mit Zahlen>"`, `python3 $D/lauf.py puls`, committen, pushen.
-   **Lebenszeichen:** Nach 75 Minuten ohne Puls hält der nächste Lauf diesen für tot und übernimmt. Bei jedem Paket über 30 Minuten (App, Code, Kontrolle,
-   Endprüfung) deshalb mindestens alle 30 Minuten `lauf.py puls` und, wenn lauffähig, den Zwischenstand committen und pushen. `puls` gehört in jeden Commit.
+   **Lebenszeichen:** Nach 75 Minuten ohne gepushten Puls hält der nächste Lauf diesen für tot und übernimmt; eigene Arbeit ist dann verloren. Darum bei jedem Paket über
+   20 Minuten alle 20 bis 30 Minuten `bash $D/puls.sh`. Das geht jederzeit, auch mit unfertiger Arbeit und rotem `check.sh`, denn es fasst den Arbeitsbaum nicht an.
+   Lange Befehle (`check.sh`, Bau, Suiten) im Hintergrund starten und zwischendurch `puls.sh` rufen. Lauffähige Zwischenstände zusätzlich committen und mit `hoch.sh` sichern.
    **Sammellisten** (`offen.md`, `fuer_c.md`, `lehren.md` …): nie bestehende Zeilen ändern, sondern unten anhängen, auch „erledigt: …“; mehrere Spuren schreiben hinein.
 5. Nächstes Paket, solange der Kontext unter etwa der Hälfte liegt. Danach erst `lauf.py meldung`, dann `python3 $D/lauf.py frei`,
    beides zusammen committen, pushen, Sitzung beenden;
@@ -51,7 +52,7 @@ Gelöschte oder neue Fragen, die in `neu/src` oder `pool/sets/` namentlich stehe
 `bash tools/gitc.sh commit -F <datei>` (Nachricht endet mit `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`), dann
 `bash $D/hoch.sh`. Es fährt `pruef_push.sh` (Rot erst beheben), pusht und holt die Arbeit der anderen Spuren dazu, wenn sie schneller war. „Pushen“ heißt überall
 dieses Skript. rc 3: eigene Arbeit verwerfen, beenden. rc 4: `git rebase origin/pruefung/2026-12` von Hand, beide Änderungen erhalten, betroffene Fragen neu lesen, dann nochmal.
-rc 5: `git reset --hard origin/pruefung/2026-12`, `naechstes` neu aufrufen; darum `fertig` immer pushen, bevor `naechstes` läuft. rc 1 „nicht committet“: neue Berichte und Dateien
+rc 5: Ist nur `naechstes` in den lokalen Commits, `git reset --hard origin/pruefung/2026-12` und neu aufrufen; steckt fertige Arbeit darin, wie rc 4 zusammenführen. Darum `fertig` immer pushen, bevor `naechstes` läuft. rc 1 „nicht committet“: neue Berichte und Dateien
 mit adden, Hilfsdateien löschen. **Rot erst nach dem Zusammenführen** behebt der Lauf, der pushen will, auch wenn fremde Arbeit beteiligt ist (häufig: Obergrenzen in
 `tests/test_didaktik.js` auf den gemeinsamen Ist-Wert nachziehen, nie anheben).
 `gitc.sh push` gilt hier nicht: Es verlangt den vollen Prüflauf und legt einen PR auf main an. Nie `--force`.
@@ -94,7 +95,8 @@ Jede Frage vollständig lesen: `node tools/pool_query.js` bzw. den Block aus der
 
 `aenderungen.txt` (Tabulator-getrennt): Zeit, Paket, ID, Art (`loesung` `bewertung` `text` `neu` `geloescht` `verweis` `tippfehler` `tipp` `stufe` `kurs` `app` `aussehen` `regel`), Feld,
 vorher und nachher (je höchstens 200 Zeichen), Grund, Beleg. `bewertung` = Punkteliste, Pflichtbegriffe, akzeptierte Antworten; `regel` = Prüfregel oder Test; bei `kurs` steht in ID der Dateiname
-(`03_….md`, auch Kurzseiten mit ihrer Kursnummer). Danach sieht der Nutzer durch – ohne Zeile keine Änderung.
+(`03_….md`, auch Kurzseiten mit ihrer Kursnummer). Prüfungssatz: Art `app`, ID `PS1`, jede neue Frage darin eine eigene Zeile `neu`.
+ Danach sieht der Nutzer durch – ohne Zeile keine Änderung.
 
 ## 4. Lehrtext und App
 - Lehrtext: abschnittsweise lesen; Fachfehler, Veraltetes und Widersprüche zu den Fragen mit Beleg berichtigen, sonst nichts umschreiben. L01–L08 dürfen zusätzlich
@@ -171,7 +173,7 @@ Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwar
 - **TI:** Der Tipp nennt den Denkweg oder die Formel, nie die Lösung oder ein Wort, das nur in der richtigen Antwort steht. Höchstens 160 Zeichen.
   In Simulation und Prüfungssatz gibt es keine Tipps.
 - **Ablage:** Kurzseiten `kurz/kurz_01.md` bis `kurz_08.md`, Formelsammlung `kurz/kurz_99_formeln.md`, Prüfungstag `kurz/kurz_99_pruefungstag.md`; nie `0X_*.md` im
-  Wurzelordner (bricht `build_kurs.py`). In `aenderungen.txt` steht der Dateiname in ID. Ein Z-Paket „Kursdatei NN“ prüft auch `kurz/kurz_NN*`.
+  Wurzelordner (bricht `build_kurs.py`). KS5 liest `kurz/*.md` direkt beim Bau ein oder ergänzt einen Gleichheitstest und trägt den Bau-Befehl in Abschnitt 5 ein. In `aenderungen.txt` steht der Dateiname in ID. Ein Z-Paket „Kursdatei NN“ prüft auch `kurz/kurz_NN*`.
 - **AB1:** Neue Glossar- und Abkürzungseinträge deckt die Auswahl des Nutzers vom 22.12.2026 („Alle Abkürzungen und Fachbegriffe sammeln, einheitlich erklären“); sie stehen in der Freigabe.
 - **GW1:** Sollanteile mit Quelle zuerst festhalten, vorher und nachher je 1.000 Ziehungen messen. Nur übernehmen, wenn die Abweichung sinkt und kein Thema ausfällt;
   die M08-Abweichung (`regeln/pool.md` Abschnitt 7) bleibt.
@@ -237,5 +239,6 @@ es durch einfacheren Aufbau, nicht durch Suchen nach Kopien. Keine Zielzahl: „
   Je Lücke eine Prüfregel ergänzen oder die Grenze im Bericht nennen.
 - **EP1, EP2, EV1:** vorher lokal `build_kurs.py`, `build_spick.py` und den Bau laufen lassen, in Spur B das Erzeugte nicht committen (verwerfen). Nach `endpruefung.md`, je Punkt Ergebnis und Bild (Bilder nicht ins Repo). EV1 baut `origin/main` lokal; Abweichungen ohne Eintrag in `aenderungen.txt` klären.
 - **EA1–EA4:** drei frische Prüfer mit getrenntem Kontext, sie bekommen weder Berichte noch Begründungen. Uneiniges nach `offen.md`.
-- **LG1 zusätzlich:** Livegang in mehreren kleinen Schritten mit Rückweg je Schritt, dazu eine Checkliste für die ersten sieben Tage: was ansehen, ab wann zurück.
+  EA3 prüft zusätzlich jeden neuen oder geänderten Glossar- und Abkürzungseintrag fachlich.
+- **LG1 zusätzlich:** Einmischen von main nur in einem eigenen `git worktree` außerhalb des Baums, dort nie `hoch.sh`. Livegang in mehreren kleinen Schritten mit Rückweg je Schritt, dazu eine Checkliste für die ersten sieben Tage: was ansehen, ab wann zurück.
 - **FS1 zusätzlich:** oben Ampel je Bereich mit Beleg und eine Empfehlung: live, erst nachbessern oder nicht. Rot bei offenem Fachfehler, offener Lücke, rotem Test oder verlorenem Lernstand.

@@ -49,6 +49,7 @@ BRAUCHT = {
 BRAUCHT.update({f"P{i:02d}": ["BR6"] for i in range(1, 9)})
 BRAUCHT.update({f"TI{i}": ["TI0", "SE4", "P08", "T05"] for i in range(1, 21)})
 BRAUCHT.update({p: ["KR0", "GV1", "CR1", "CR2", "CR3"] for p in ("CK1", "CK2", "CK3", "WK1", "TA1")})
+BRAUCHT["TA1"] = BRAUCHT["TA1"] + ["X17"]
 BRAUCHT["TI20"] = BRAUCHT["TI20"] + ["PS3", "FE1"]
 ARTEN = ("loesung", "bewertung", "text", "neu", "geloescht", "verweis", "tippfehler", "tipp", "stufe", "kurs", "app", "aussehen", "regel")
 FRAGE = re.compile(r"M\d\d-\d+|FALL-\d+[a-z]?")
@@ -160,7 +161,7 @@ def lage(jetzt, eigene=None):
 
 def kursdateien(s):
     """'Kursdatei 06', 'KURS-08', '03_Netz.md', 'kurz/kurz_01.md, kurz/kurz_02.md', 'Spickzettel' -> Kursnummern; [] = keine"""
-    n = re.findall(r"(?<!\d)(0[1-8]|99)(?!\d)", s)
+    n = re.findall(r"(?<!\d)(0[1-8]|99)(?!\d)", FRAGE.sub(" ", s))
     return sorted(set(n + (["99"] if "spickzettel" in s.lower() else [])))
 
 
@@ -188,7 +189,7 @@ def zweitpakete(aend):
                 art.setdefault(i, set()).add("klein")
             else:
                 art.setdefault(i, set()).add("bewertung" if re.match(r"punkteliste|schluesselbegriffe|akzeptiert", x[4]) else x[3])
-        if x[3] not in ("app", "aussehen", "regel") and not FRAGE.search(x[2]):
+        if x[3] not in ("app", "aussehen", "regel"):
             kurs += [k for k in kursdateien(x[2]) if k not in kurs]
     ids = sorted(i for i in art if i not in weg)
     erst = [i for i in ids if art[i] & {"loesung", "neu", "bewertung"}]
@@ -291,10 +292,10 @@ def probe():
     kopf = [["x"] * 9]
     neu = zweitpakete(kopf + [["t", "p", f"M01-{i:03d}", "tipp" if i > 40 else "text", "tipp" if i > 40 else "frage"] for i in range(1, 101)]
                        + [["t", "p", "M02-001", "loesung", "optionen"], ["t", "p", "M01-001", "geloescht", "-"], ["t", "p", "03_Netz.md", "kurs", "-"], ["t", "p", "Kursdatei 06", "kurs", "6.1"],
-                          ["t", "p", "KURS-08", "kurs", "8.8"], ["t", "p", "Spickzettel", "kurs", "Modul 06"], ["t", "p", "M02-002", "text", "punkteliste.begriffe"], ["t", "p", "Kurs 01 und 02", "tippfehler", "1.1"]])
+                          ["t", "p", "KURS-08", "kurs", "8.8"], ["t", "p", "Spickzettel", "kurs", "Modul 06"], ["t", "p", "M02-002", "text", "punkteliste.begriffe"], ["t", "p", "Kurs 01 und 02", "tippfehler", "1.1"], ["t", "p", "M02-002, Kursdatei 05", "kurs", "5.1"]])
     zz = [x for s in SPUREN for x in neu[s] if Z_NR.match(x[0])]
     pruef = [neu["C"][0][0] == "KZ0", "M02-001" in neu["A"][0][4], "M02-002" in neu["A"][0][4], sum(x[4].count("M0") for x in zz) == 101,
-             not any("M01-001" in x[4] for x in zz), sum("Kursdatei" in x[4] for x in zz) == 6,
+             not any("M01-001" in x[4] for x in zz), sum("Kursdatei" in x[4] for x in zz) == 7,
              zeile_unklar(["t", "p", "M01-001", "gelöscht", "-"]) != "", zeile_unklar(["t", "p", "formel.md", "kurs", "-"]) != "", zeile_unklar(["t", "p", "x", "app", "-"]) == ""]
     falsch += [i for i, w in enumerate(pruef) if not w]
     k = [["x"] * 6, ["P01", "t", "offen", "5", "x", "-"], ["X19", "t", "offen", "5", "x", "-"], ["X19", "t", "offen", "5", "x", "zweiter Anlauf"]]
