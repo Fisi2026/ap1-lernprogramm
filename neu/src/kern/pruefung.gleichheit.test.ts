@@ -44,9 +44,9 @@ const QUELLEN: Array<[string, Lx]> = [
   ["referenz/logik.js", req(altQuelle(WURZEL, "logik.js")) as Lx],
 ];
 const NAMEN = ["wuerfelPunkte", "note", "metaFuer", "aufgabeVon", "simBewertbar", "fallFuerSim", "istFallTeil",
-  "baueAP1Pruefung", "simErgebnis", "aufgabenPunkte", "nachThema"];
-/* Nur noch die Namen, die es in `L` gibt (aufgabenPunkte ist neu in A130 Teil C, nachThema in GW1). */
-const NAMEN_IN_L = NAMEN.filter((n) => n !== "aufgabenPunkte" && n !== "nachThema");
+  "baueAP1Pruefung", "simErgebnis", "aufgabenPunkte", "nachThema", "themenPunkte"];
+/* Nur noch die Namen, die es in `L` gibt (aufgabenPunkte ist neu in A130 Teil C, nachThema in GW1, themenPunkte in LP1). */
+const NAMEN_IN_L = NAMEN.filter((n) => n !== "aufgabenPunkte" && n !== "nachThema" && n !== "themenPunkte");
 
 /* A130 C: was `L` als simBewertbar kennt – darauf wird verglichen (siehe Kopf, Abweichung 1). */
 const LS = QUELLEN[0]![1];

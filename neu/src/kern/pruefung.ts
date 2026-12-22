@@ -215,6 +215,23 @@ export function nachThema<T extends SimFrage>(fragen: readonly T[], n: number, r
   return gemischt.filter((f) => genommen.has(f)).slice(0, n);
 }
 
+/* Darf die Frage in die AP1-Simulation? */
+const inSimulation = (f: SimFrage): boolean =>
+  f.modul !== "M08" && f.modul !== "M09" && simBewertbar(f) && imTeil(f, "ap1");
+
+/** Wie viele der 100 Punkte die Simulation im Mittel je Thema (`<modul>|<thema>`) vergibt: die Punkte der Aufgabe,
+    verteilt nach `THEMA_RELEVANZ` wie in `nachThema`. Naeherung: ohne Fallaufgabe und ohne Themen, denen die Fragen ausgehen. */
+export function themenPunkte(pool: readonly SimFrage[]): Map<string, number> {
+  const jeAufgabe: Map<string, number>[] = AP1_AUFGABEN.map(() => new Map());
+  for (const f of pool) if (inSimulation(f)) jeAufgabe[aufgabeVon(f)]!.set(f.modul + "|" + f.thema, THEMA_RELEVANZ[String(f.thema)] || 2);
+  const out = new Map<string, number>();
+  jeAufgabe.forEach((themen, a) => {
+    const summe = [...themen.values()].reduce((x, y) => x + y, 0);
+    for (const [k, g] of themen) out.set(k, AP1_AUFGABEN[a]!.punkte * g / summe);
+  });
+  return out;
+}
+
 export interface PruefungsOptionen<T extends SimFrage> {
   pool?: readonly T[] | null;
   faelle?: readonly SimFall[] | null;
@@ -239,7 +256,7 @@ export function baueAP1Pruefung<T extends SimFrage>(opt: PruefungsOptionen<T>): 
     ? opt.punkte : AP1_AUFGABEN.map((a) => a.punkte);
   /* ⛔ ABWEICHUNG (Teilfilter-Audit 07.12.2026): nur Fragen im Teil AP1 (`imTeil`, Wichtigkeit bzw.
      `pruefungsteil`) – vorher kamen AP2-Fragen (gemessen 140 von 945, z. B. M03-029) in die AP1-Simulation. */
-  const basis = pool.filter((f) => f.modul !== "M08" && f.modul !== "M09" && simBewertbar(f) && imTeil(f, "ap1"));
+  const basis = pool.filter(inSimulation);
   const proBlock: SimFrage[][] = [[], [], [], []];
   basis.forEach((f) => { proBlock[aufgabeVon(f)]!.push(f); });
   const soll = AP1_AUFGABEN.map((_a, bi) => Math.max(3, Math.round(anzahl * punkte[bi]! / 100)));
