@@ -13,6 +13,7 @@ import type { Frage } from "@/daten/typen";
 import type { Lernstand } from "./stand";
 import type { DeckEintrag, DeckStand } from "./fehlerdeck.ts";
 import { uebenPasst } from "./auswahl.ts";
+import { istFehlerKarte } from "./fehlerdeck.ts";
 import { istGekonnt } from "./gekonnt.ts";
 import { themaKey } from "./lernen.ts";
 import { metaFuer } from "./pruefung.ts";
@@ -85,13 +86,15 @@ export function themenRunde(k: RundenKontext, key: string): RundenKarte[] {
 /* ---------------------------------------------------------------- aehnliche Aufgabe */
 
 /** Eine andere Frage zum selben Wissenspunkt, oder `null`: im Pruefungsteil, nicht „Kann ich schon“, nicht unter
-    den letzten zehn. Erst Fragen, die den Punkt im Kern treffen, darunter die mit der naechsten Schwierigkeit. */
+    den letzten zehn und nicht selbst als Fehler-Karte im Deck (die kommt nie als Original). Erst Fragen, die den Punkt im Kern treffen, darunter die mit der naechsten Schwierigkeit. */
 export function aehnlicheAufgabe(k: RundenKontext, f: Frage): string | null {
   const punkt = f.wissenspunkt?.id;
   if (!punkt || !k.nachPunkt) return null;
   const letzte10 = k.stand.lastShown.slice(-10);
+  const imDeck = (id: string) => { const e = k.stand.fehlerDeck[id]; return !!e && istFehlerKarte(e); };
   const moeglich = k.nachPunkt(punkt).filter((x) =>
-    x.id !== f.id && uebenPasst(k.stand, x) && !istGekonnt(k.stand, x.id) && !letzte10.includes(x.id));
+    x.id !== f.id && uebenPasst(k.stand, x) && !istGekonnt(k.stand, x.id) && !letzte10.includes(x.id) &&
+    !imDeck(x.id));
   const abstand = (x: Frage) =>
     (x.wissenspunkt?.naehe === "kern" ? 0 : 10) + Math.abs(x.schwierigkeit - f.schwierigkeit);
   const bester = Math.min(...moeglich.map(abstand));

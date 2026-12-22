@@ -3,14 +3,15 @@
 import { describe, it, expect, vi } from "vitest"
 import { Suspense } from "react"
 import { render, screen } from "@testing-library/react"
-import { leererStand } from "@/kern/stand"
+import { useLernstand } from "@/huelle/useLernstand"
 
 describe("faule Schirme", () => {
   it("vor dem Laden steht der Rueckfall, danach der Schirm selbst", async () => {
     /* frisches Modul: der Pruefstand laedt die faulen Schirme sonst vorab (setup) */
     vi.resetModules()
     const { Glossar } = await import("./faulschirme")
-    render(<Suspense fallback={<p>Wird geladen …</p>}><Glossar stand={leererStand()} /></Suspense>)
+    const Buehne = () => <Glossar lernstand={useLernstand()} />
+    render(<Suspense fallback={<p>Wird geladen …</p>}><Buehne /></Suspense>)
     expect(screen.getByText("Wird geladen …")).toBeTruthy()
     expect(await screen.findByRole("button", { name: /^Begriffe \(/ }, { timeout: 15000 })).toBeTruthy()
     expect(screen.queryByText("Wird geladen …")).toBeNull()

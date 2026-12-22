@@ -1,7 +1,8 @@
 /* ============================================================================
    DAS GLOSSAR (Bereich `glossar`) — Begriffslexikon und Abkuerzungen
 
-   Zwei Reiter, genau wie `sGlossar` in app_pages2.js. ⛔ Der zweite ist VERSPERRT,
+   Zwei Reiter, genau wie `sGlossar` in app_pages2.js, dazu seit UE2 (22.12.2026) „Trainieren“
+   (`Abkuerzungstraining.tsx`). ⛔ Der zweite und dritte sind VERSPERRT,
    solange nicht mehr als `CONFIG.gate` Fragen beantwortet sind — und das Tor
    sagt, wie viele noch fehlen, statt bloss zu fehlen.
 
@@ -23,10 +24,13 @@ import {
   begriffe, abkuerzungen, abkuerzungenFrei, nochBisFrei, passendeBegriffe, passendeAbk,
 } from "@/kern/glossar";
 import type { Lernstand } from "@/kern/stand";
+import type { StandHaken } from "@/huelle/useLernstand";
+import { Abkuerzungstraining } from "./Abkuerzungstraining";
 
-type Reiter = "begriffe" | "abk";
+type Reiter = "begriffe" | "abk" | "training";
 
-export function Glossar({ stand }: { stand: Lernstand }) {
+export function Glossar({ lernstand }: { lernstand: StandHaken }) {
+  const { stand } = lernstand;
   /* Beide Listen entstehen einmal — der Bestand aendert sich im Betrieb nicht. */
   const BEGRIFFE = useMemo(() => begriffe(FRAGEN), []);
   const ABK = useMemo(() => abkuerzungen(), []);
@@ -47,7 +51,7 @@ export function Glossar({ stand }: { stand: Lernstand }) {
   const offen: Reiter = reiter;
   /* N38 Q1: zwei Listen statt einer Union, die unten per Umwandlung wieder getrennt wurde. */
   const begriffTreffer = offen === "begriffe" ? passendeBegriffe(BEGRIFFE, suche) : [];
-  const abkTreffer = offen === "begriffe" ? [] : passendeAbk(ABK, suche);
+  const abkTreffer = offen === "abk" ? passendeAbk(ABK, suche) : [];
 
   function wechsle(r: Reiter) {
     setReiter(r);
@@ -70,7 +74,7 @@ export function Glossar({ stand }: { stand: Lernstand }) {
           wechsle={wechsle}
         />
         {/* Dasselbe Suchfeld wie im Spickzettel (P6: InputGroup mit Lupe). */}
-        <InputGroup className="h-9 bg-card">
+        {offen !== "training" && <InputGroup className="h-9 bg-card">
           <InputGroupAddon><SearchIcon aria-hidden="true" /></InputGroupAddon>
           <InputGroupInput
             type="search"
@@ -81,14 +85,14 @@ export function Glossar({ stand }: { stand: Lernstand }) {
               ? "Begriff oder Definition durchsuchen …"
               : "Kürzel, Langform, Definition oder Kategorie durchsuchen …"}
           />
-        </InputGroup>
+        </InputGroup>}
       </div>
 
       <div className="min-h-0 overflow-auto">
-        <Trefferliste
+        {offen === "training" ? <Abkuerzungstraining lernstand={lernstand} liste={ABK} /> : <Trefferliste
           offen={offen} begriffTreffer={begriffTreffer} abkTreffer={abkTreffer}
           offeneBegriffe={offeneBegriffe} setOffeneBegriffe={setOffeneBegriffe}
-        />
+        />}
       </div>
     </div>
   );
@@ -112,10 +116,16 @@ function ReiterWahl({
         Begriffe ({begriffeZahl})
       </Button>
       {frei ? (
-        <Button size="sm" variant={offen === "abk" ? "default" : "outline"}
-                onClick={() => wechsle("abk")}>
-          Abkürzungen ({abkZahl})
-        </Button>
+        <>
+          <Button size="sm" variant={offen === "abk" ? "default" : "outline"}
+                  onClick={() => wechsle("abk")}>
+            Abkürzungen ({abkZahl})
+          </Button>
+          <Button size="sm" variant={offen === "training" ? "default" : "outline"}
+                  onClick={() => wechsle("training")}>
+            Abkürzungen trainieren
+          </Button>
+        </>
       ) : (
         /* ⚠️ Das Tor sagt die ZAHL. "Noch nicht freigeschaltet" allein waere
            eine Wand ohne Klinke. */

@@ -17,6 +17,10 @@ navigation "Bereiche"
 main
   banner
     heading "Fehler-Deck" [Ebene 1]
+  heading "Nach Thema wiederholen" [Ebene 2]
+  list
+    listitem
+      button "SMART-Ziele wiederholen"
   heading "Jetzt fällig (1)" [Ebene 2]
   list
     listitem

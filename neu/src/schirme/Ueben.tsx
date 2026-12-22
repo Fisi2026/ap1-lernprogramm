@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { FRAGEN, frageMitId, nachPunkt } from "@/daten/laden";
@@ -14,6 +14,8 @@ import {
   zieheFuerUeben, aktuellerEintrag, istLive, kannZurueck, amEnde, type UebenAktion, type UebenZustand,
 } from "@/kern/uebenablauf";
 import { serienKandidaten, starteSerie } from "@/kern/serie";
+import { aehnlicheAufgabe } from "@/kern/uebungsrunde";
+import { nachDemZiehen } from "@/kern/ziehen";
 import { Karteikarte } from "./Karteikarte";
 import { Zufallskarte } from "./Zufallskarte";
 import { useZiehung, type Ziehlage } from "./useZiehung";
@@ -51,6 +53,8 @@ export function Ueben({ lernstand, aendereAuswahl }: { lernstand: StandHaken; ae
   const { ablauf, schritt, zieheNaechste, aufErgebnis } =
     useZiehung(lernstand, zieheImUeben, ausloeser, serieImUeben);
 
+  const aehnlich = useAehnliche(lernstand, ablauf, schritt);
+
   function beideTeile() {
     schritt({ art: "wechsle" });
     lernstand.aendere((s) => ({ ...s, uebenAP: "beide" }));
@@ -71,13 +75,43 @@ export function Ueben({ lernstand, aendereAuswahl }: { lernstand: StandHaken; ae
       </div>
 
       <div className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto_auto] px-6 pt-3.5 pb-6 text-base">
-        <UebenKarte ablauf={ablauf} schritt={schritt} lernstand={lernstand} aufErgebnis={aufErgebnis}
+        <UebenKarte ablauf={ablauf} schritt={schritt} lernstand={lernstand}
+                    aufErgebnis={(f, korrekt) => { aufErgebnis(f, korrekt); aehnlich.merke(); }}
                     naechste={zieheNaechste} leerText={leerHinweis} />
 
-        <Unterleiste ablauf={ablauf} stand={stand} schritt={schritt} naechste={zieheNaechste} />
+        <Unterleiste ablauf={ablauf} stand={stand} schritt={schritt} naechste={zieheNaechste}
+                     zusatz={aehnlich.stelle && (
+                       <Button variant="secondary" size="sm" onClick={aehnlich.stelle}>Ähnliche Aufgabe</Button>
+                     )} />
       </div>
     </div>
   );
+}
+
+/** UE2 (22.12.2026): nach der Antwort eine andere Frage zum selben Wissenspunkt anbieten (`aehnlicheAufgabe`).
+    `stelle` fehlt, wenn es keine gibt oder eine andere Karte zu sehen ist. */
+function useAehnliche(lernstand: StandHaken, ablauf: UebenZustand, schritt: (a: UebenAktion) => void) {
+  /* Die Stelle im Verlauf gehört dazu: dieselbe Frage kann später noch einmal kommen. */
+  const [angebot, setAngebot] = useState<{ id: string; idx: number; neu: string } | null>(null);
+  const passt = angebot !== null && istLive(ablauf) && ablauf.idx === angebot.idx && aktuellerEintrag(ablauf)?.id === angebot.id;
+  function merke() {
+    const id = aktuellerEintrag(ablauf)?.id;
+    const roh = id === undefined ? undefined : frageMitId(id);
+    const neu = roh ? aehnlicheAufgabe({
+      stand: lernstand.stand, alle: FRAGEN, nachId: frageMitId, heute: Date.now(),
+      /* Was in der laufenden Themen-Serie noch kommt, käme sonst zweimal. */
+      nachPunkt: (p) => nachPunkt(p).filter((x) => !ablauf.serie.includes(x.id)),
+    }, roh) : null;
+    setAngebot(neu && id !== undefined ? { id, idx: ablauf.idx, neu } : null);
+  }
+  function stelle() {
+    const f = angebot ? frageMitId(angebot.neu) : undefined;
+    if (!f) return;
+    /* Gebucht und vermerkt wie ein Zug der Themen-Serie, die ebenfalls „mehr zu diesem Thema“ stellt. */
+    lernstand.aendere((s) => nachDemZiehen(s, { id: f.id, herkunft: "serie", deckNeu: false, seen: s.seen }, f));
+    schritt({ art: "gezogen", ergebnis: { art: "pool", id: f.id, herkunft: "serie", thema: f.thema }, serieVerbraucht: false });
+  }
+  return { merke, stelle: passt ? stelle : undefined };
 }
 
 /** Eine Zeile: was gerade gezogen wird (Teil und Auswahl). */
@@ -216,35 +250,41 @@ export function Warnungen({ lernstand }: { lernstand: StandHaken }) {
 
 /** ⚠️ Das Angebot steht UNTER der Karte, nicht darin: die Karteikarte
     weiss nichts von Serien, und sie soll auch nichts davon wissen. */
-export function Serienzeile({ ablauf, schritt }: { ablauf: UebenZustand; schritt: (a: UebenAktion) => void }) {
+export function Serienzeile({ ablauf, schritt, zusatz }: {
+  ablauf: UebenZustand; schritt: (a: UebenAktion) => void; zusatz?: ReactNode | undefined;
+}) {
   const { angebot, serie } = ablauf;
   if (angebot) {
     return (
-      <div className="pt-3">
-        <Button variant="secondary" size="sm"
+      <div className="flex flex-wrap gap-2 pt-3">
+        <Button variant="secondary" size="sm" className="h-auto min-h-8 shrink whitespace-normal"
                 onClick={() => schritt({ art: "serieStarten", ids: starteSerie(angebot.ids) })}>
           📚 Mehr zu diesem Thema üben ({angebot.frage.thema})
         </Button>
+        {zusatz}
       </div>
     );
   }
   if (serie.length) {
     return (
-      <div className="pt-3 text-[0.8125rem] text-muted-foreground">
-        Themen-Serie läuft — noch {serie.length}{" "}
-        {serie.length === 1 ? "Frage" : "Fragen"} zu diesem Thema.
+      <div className="flex flex-wrap items-center gap-2 pt-3 text-[0.8125rem] text-muted-foreground">
+        <span>
+          Themen-Serie läuft — noch {serie.length}{" "}
+          {serie.length === 1 ? "Frage" : "Fragen"} zu diesem Thema.
+        </span>
+        {zusatz}
       </div>
     );
   }
-  return <div />;
+  return zusatz ? <div className="pt-3">{zusatz}</div> : <div />;
 }
 
 /** Zurueck, Zaehler und der Weg vorwaerts. */
 /** Serienzeile und Fussleiste – gemeinsam fuer Ueben und Klausurvorbereitung (jscpd-Ratsche: kein Doppel). */
-export function Unterleiste(p: { ablauf: UebenZustand; stand: Lernstand; schritt: (a: UebenAktion) => void; naechste: () => void }) {
+export function Unterleiste(p: { ablauf: UebenZustand; stand: Lernstand; schritt: (a: UebenAktion) => void; naechste: () => void; zusatz?: ReactNode | undefined }) {
   return (
     <>
-      <Serienzeile ablauf={p.ablauf} schritt={p.schritt} />
+      <Serienzeile ablauf={p.ablauf} schritt={p.schritt} zusatz={p.zusatz} />
       <Fussleiste ablauf={p.ablauf} stand={p.stand} schritt={p.schritt} naechste={p.naechste} />
     </>
   );

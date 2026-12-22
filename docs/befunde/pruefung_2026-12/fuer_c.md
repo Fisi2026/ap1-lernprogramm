@@ -50,3 +50,4 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - erledigt (KX1): bei 390 px gemessen, nichts ragt ohne eigenen Rollbereich heraus: Kursdateien 01, 03 bis 08 (L04 bis L08), Spickzettel (L99), M02-901, M02-906, M02-907, M01-904, M01-908, M04-804. Tabellen und Textbilder lassen sich seitlich schieben.
 - offen aus KX1: die sechs neuen Fälle FALL-10 bis FALL-15 bei 390 px in der Simulation ansehen (A3 oder BR7). Die Punkte zu X08 gehören A5, A3 und HA1, die zu `kurz/` gehören KS5.
 - UE1 (für KX2): 27 neue Tests in `neu/` (2 Dateien), Sollwert der Testzahl nachziehen. `v2/` ist damit nicht neu gebaut, die neuen Funktionen haben bis UE2 keinen Aufrufer.
+- UE2 (für KX2): 11 neue Tests in `neu/` (`ue2.jsdom.test.tsx`), zusammen mit UE1 38; Sollwert nachziehen. Zwei Schnappschüsse (fd, start) sind erneuert. `v2/` ist nicht neu gebaut.

@@ -7,14 +7,13 @@
       auf Klick entfernt, nicht still übergangen (Lehre N10).
    25.11.2026 (Nutzer-Entscheid): darunter „Übersprungen“ – die per „Kann ich schon“ ausgeblendeten
    Fragen (kern/gekonnt.ts), je Frage und alle auf einmal zurückholbar. */
-import { useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
+import { useState, type ReactNode } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item";
 import { frageMitId } from "@/daten/laden";
-import { bucheMitPunkt } from "./bucheMitPunkt";
 import { markierteIds, verwaisteMarkierungen, entferneMarkierung, modulName } from "@/kern/markiert";
 import { teilAus } from "@/kern/wichtigkeit";
 
@@ -22,48 +21,12 @@ const TEIL_NAME = { ap1: "AP1", ap2: "AP2", beide: "AP1 + AP2" } as const;
 import { gekonnteIds, gekonnteArten, genSchluessel, verwaisteGekonnte, holeZurueck, holeAlleZurueck } from "@/kern/gekonnt";
 import { artName } from "@/kern/generator";
 import type { StandHaken } from "@/huelle/useLernstand";
-import { Karteikarte } from "./Karteikarte";
+import { Rundenlauf } from "./Rundenlauf";
 import { Kennung } from "./Kennung";
 import { shuffle } from "@/kern/zufall";
 
 const nachId = (id: string) => frageMitId(id);
 const mische = shuffle as (a: string[]) => string[];
-
-interface Runde { reihe: string[]; pos: number; beantwortet: boolean }
-
-function Uebungsrunde({ lernstand, runde, setRunde }: {
-  lernstand: StandHaken; runde: Runde; setRunde: Dispatch<SetStateAction<Runde | null>>;
-}) {
-  const id = runde.reihe[runde.pos];
-  if (id === undefined) {
-    return (
-      <div className="grid place-items-center p-10 text-center">
-        <div className="flex flex-col items-center gap-3">
-          <p className="text-[0.9375rem]">Fertig – alle markierten Fragen dieser Runde sind durch.</p>
-          <Button variant="secondary" onClick={() => setRunde(null)}>Zur Übersicht</Button>
-        </div>
-      </div>
-    );
-  }
-  const weiter = () => setRunde((r) => (r ? { ...r, pos: r.pos + 1, beantwortet: false } : r));
-  return (
-    <div className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-3 px-6 pt-4 pb-6">
-      <Karteikarte key={`${id}-${runde.pos}`} frage={frageMitId(id)!} /* markierteIds laesst nur Fragen aus dem Pool durch */ nummer={runde.pos + 1}
-                   buche={bucheMitPunkt(lernstand.buche)} merk={lernstand} abruf={lernstand.stand.abrufAn}
-                   aufErgebnis={() => setRunde((r) => (r ? { ...r, beantwortet: true } : r))}
-                   ueberspringen={weiter} />
-      <div className="flex items-center justify-between gap-3 text-[0.8125rem] text-muted-foreground">
-        <span className="tabular-nums">Markierte Frage {runde.pos + 1} von {runde.reihe.length}</span>
-        <div className="flex gap-2">
-          <Button variant="secondary" onClick={() => setRunde(null)}>Runde beenden</Button>
-          <Button disabled={!runde.beantwortet} onClick={weiter}>
-            Nächste markierte Frage
-          </Button>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function Uebersicht({ ids, aendere, oeffneFrage }: {
   ids: string[]; aendere: StandHaken["aendere"]; oeffneFrage?: ((id: string) => void) | undefined;
@@ -106,9 +69,13 @@ export function Markiert({ lernstand, oeffneFrage }: { lernstand: StandHaken; oe
   const verwaist = verwaisteMarkierungen(stand, nachId);
   /* Die Übungsrunde: feste Reihenfolge beim Start, danach unabhängig davon,
      ob in der Runde Markierungen entfernt werden. */
-  const [runde, setRunde] = useState<Runde | null>(null);
+  const [runde, setRunde] = useState<string[] | null>(null);
 
-  if (runde) return <Uebungsrunde lernstand={lernstand} runde={runde} setRunde={setRunde} />;
+  if (runde) {
+    return <Rundenlauf lernstand={lernstand} karten={runde.map((id) => ({ id }))} name="Markierte Frage"
+                       weiterText="Nächste markierte Frage" beenden={() => setRunde(null)}
+                       fertigText={() => "Fertig – alle markierten Fragen dieser Runde sind durch."} />;
+  }
 
   return (
     <div className="grid min-h-0 auto-rows-max content-start gap-5 overflow-auto p-6">
@@ -129,7 +96,7 @@ export function Markiert({ lernstand, oeffneFrage }: { lernstand: StandHaken; oe
           </Empty>
         ) : (
           <Button className="self-start"
-                  onClick={() => setRunde({ reihe: mische(ids.slice()), pos: 0, beantwortet: false })}>
+                  onClick={() => setRunde(mische(ids.slice()))}>
             Markierte üben ({ids.length})
           </Button>
         )}

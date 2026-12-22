@@ -49,7 +49,7 @@ const TITEL: Partial<Record<Bereich, { titel: string; untertitel: string }>> = {
   serie: { titel: "Tagesserie", untertitel: "Fünf Fragen aus einem Gebiet – gezielt auf deine Schwäche, sobald Daten da sind" },
   stat: { titel: "Statistik", untertitel: "Bereitschaft je Prüfungsgebiet" },
   einst: { titel: "Einstellungen", untertitel: "Prüfung, Üben, Anzeige und Hilfe" },
-  fd: { titel: "Fehler-Deck", untertitel: "Was ansteht — geübt wird im Karteikasten" },
+  fd: { titel: "Fehler-Deck", untertitel: "Was ansteht — hier nach Thema üben oder nebenbei im Karteikasten" },
   markiert: { titel: "Markierte Fragen", untertitel: "Per ★ gemerkt — gezielt wiederholen" },
   meldungen: { titel: "Meldungen aller Lerner", untertitel: "Geschützt — nur mit Schlüssel" },
   spickzettel: { titel: "Spickzettel", untertitel: "Die wichtigsten Fakten, Formeln und Merksätze" },
@@ -96,7 +96,7 @@ const SCHIRME: Record<Bereich, (k: SchirmKontext) => ReactNode> = {
   spickzettel: () => <Spickzettel />,
   kurs: ({ route, geheZu }) => <Kurs ziel={route.ziel ?? null} geheZu={geheZu} />,
   gen: ({ lernstand }) => <RechenGenerator lernstand={lernstand} />,
-  glossar: ({ lernstand }) => <Glossar stand={lernstand.stand} />,
+  glossar: ({ lernstand }) => <Glossar lernstand={lernstand} />,
   gantt: ({ lernstand }) => <Gantt lernstand={lernstand} />,
   netzplan: ({ lernstand }) => <Netzplan lernstand={lernstand} />,
   /* Der Lauf wird beim Betreten gezogen (`wechsle`) – ohne Lauf gibt es nichts zu zeigen. */

@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { ChevronRight } from "lucide-react";
 import { cn } from "cn";
-import { FRAGEN } from "@/daten/laden";
+import { FRAGEN, frageMitId, nachPunkt } from "@/daten/laden";
 import type { StandHaken } from "@/huelle/useLernstand";
 import { useSchmal } from "@/huelle/useSchmal";
 import { uebenBestand, uebenUndAuswahl } from "@/kern/auswahl";
@@ -20,6 +20,8 @@ import {
   type Auswahl, type Vorschlag,
 } from "@/kern/einstieg";
 import type { Teil } from "@/kern/wichtigkeit";
+import { baueKurzuebung, type RundenKarte } from "@/kern/uebungsrunde";
+import { Rundenlauf } from "./Rundenlauf";
 
 const TEILE: Array<{ wert: Teil; name: string }> = [
   { wert: "ap1", name: "AP1" }, { wert: "ap2", name: "AP2" }, { wert: "beide", name: "Beide" },
@@ -41,6 +43,7 @@ type Bestand = ReturnType<typeof uebenBestand>;
 export function Einstieg({ lernstand, starte, jetzt = Date.now }: { lernstand: StandHaken; starte: () => void; jetzt?: () => number }) {
   const { stand, aendere } = lernstand;
   const [a, setA] = useState<Auswahl>(() => auswahlAus(stand));
+  const [kurz, setKurz] = useState<RundenKarte[] | null>(null);
   const gekonnt = stand.gekonnt;
   const bestand = useMemo(() => uebenBestand({ uebenAP: a.teil, gekonnt }, FRAGEN), [a.teil, gekonnt]);
   const zahl: ZahlFn = (art, key) =>
@@ -57,9 +60,18 @@ export function Einstieg({ lernstand, starte, jetzt = Date.now }: { lernstand: S
   const naechstes = useMemo(
     () => alsNaechstes({ ...stand, uebenAP: a.teil }, FRAGEN, jetzt()), [stand, a.teil, jetzt]);
 
+  if (kurz) {
+    return <Rundenlauf lernstand={lernstand} karten={kurz} name="Kurzübung: Frage" weiterText="Nächste Frage" merkeGezeigt
+                       beenden={() => setKurz(null)}
+                       fertigText={(r, n) => `Kurzübung fertig – ${r} von ${n} richtig.`} />;
+  }
+
   return (
     <div className="grid min-h-0 auto-rows-max gap-5 overflow-auto p-6 pb-28" data-teil="einstieg">
       <Naechstes n={naechstes} a={a} los={los} />
+      <Kurzuebung moeglich={bestand.gesamt > 0} los={() => setKurz(baueKurzuebung({
+        stand: { ...stand, uebenAP: a.teil }, alle: FRAGEN, nachId: frageMitId, nachPunkt, heute: jetzt(),
+      }).karten)} />
       <Card className="gap-3 p-5">
         <h2 className="text-[0.9375rem] font-semibold">1. Welcher Prüfungsteil?</h2>
         <fieldset aria-label="Prüfungsteil" className={cn(GRUPPE, "flex flex-wrap gap-2")}>
@@ -126,6 +138,16 @@ function Naechstes({ n, a, los }: { n: ReturnType<typeof alsNaechstes>; a: Auswa
           Jetzt üben: {n.gebiet.code}
         </Button>
       )}
+    </Card>
+  );
+}
+
+/** UE2 (22.12.2026): fünf Minuten nach den Richtzeiten je Fragetyp, quer durch den gewählten Prüfungsteil. */
+function Kurzuebung({ moeglich, los }: { moeglich: boolean; los: () => void }) {
+  return (
+    <Card className="flex-row flex-wrap items-center gap-3 p-4" data-teil="kurzuebung">
+      <p className="min-w-0 flex-1 text-[0.875rem]"><strong>Wenig Zeit?</strong> Ein paar kurze Fragen quer durch den Prüfungsteil.</p>
+      <Button type="button" size="sm" variant="outline" disabled={!moeglich} onClick={los}>Kurzübung (5 Minuten)</Button>
     </Card>
   );
 }

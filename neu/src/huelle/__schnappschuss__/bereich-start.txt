@@ -18,6 +18,7 @@ main
   banner
     heading "Start" [Ebene 1]
   button "Jetzt üben: A1"
+  button "Kurzübung (5 Minuten)"
   heading "1. Welcher Prüfungsteil?" [Ebene 2]
   group "Prüfungsteil"
     button "AP1" [pressed=true]
