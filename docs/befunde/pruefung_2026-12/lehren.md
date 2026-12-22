@@ -8,6 +8,8 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Eigene Zahlen prüfen die Regel nicht** (M01-050): Trennt der falsche Weg vom richtigen? Den typischen Fehler einmal mitrechnen.
 - **Falsche Option stimmt wörtlich** (M01-700, M01-462): Jede falsche Aussage einzeln als Wahr/Falsch-Satz lesen, ohne die Erklärung.
 - **Fast gleiche Fragen** (M01-003/M01-462, M01-051/M01-551): Vor dem Umbau `pool_query.js suche` mit dem neuen Motiv.
-- **Ablauf:** Nach Pool-Änderungen `suite.sh didaktik matrix gantt freitext wirtschaft` VOR dem Commit lesen; `pruef_push.sh` prüft die Suiten nicht. Matrixfragen: Die Kurzerklärung muss eine Zahl aus den Elementen nennen.
+- **Ablauf:** Nach Pool-Änderungen `suite.sh didaktik matrix gantt freitext wirtschaft` VOR dem Commit lesen; ``pruef_push.sh` fährt sie seit 22.12. mit. Matrixfragen: Die Kurzerklärung muss eine Zahl aus den Elementen nennen.
 - **Umschreibungen ohne Gegenbeispiele machen die Bewertung zu milde** (B3): Erst Ergänzen allein hob falsche Aussagen von 23 auf 35 von 94. Immer frische falsche Antworten dagegenhalten, Verfahren in `funde/B3.md`.
 - **„nicht“ zählt in Mehrwort-Begriffen nicht mit** (B3): „erfüllt nicht“ trifft auch „erfüllt“. Verneinte Gedanken als feste Wortfolge oder mit eigenem Wort fassen („kein Angebot“).
+- **Etikett oder Zuordnung trägt das Wort der Lösung** (M01-960, M02-309): Klammerzusätze und Nachsätze in Etiketten, Paaren und Bildtexten gegeneinander lesen.
+- **„Bewerten Sie“ ohne Maßstab** (M01-965): Steht der Grenzwert nur in der Lösung, gehört er in die Frage.

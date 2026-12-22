@@ -218,7 +218,8 @@
         "loesung": 0,
         "akzeptiert": [
           "Gesamtpuffer",
-          "Zeitpuffer"
+          "Zeitpuffer",
+          "Pufferzeit"
         ]
       },
       {
@@ -231,7 +232,16 @@
         "loesung": 0,
         "akzeptiert": [
           "Anfangslage",
-          "Anfangszeit"
+          "Anfangszeit",
+          "Anfangszeitpunkt",
+          "Startzeit",
+          "Startzeitpunkt",
+          "Anfang",
+          "Endlage",
+          "Endzeit",
+          "Endzeitpunkt",
+          "Ende",
+          "Zeitpunkt"
         ]
       }
     ]

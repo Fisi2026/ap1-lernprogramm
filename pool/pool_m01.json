@@ -6748,7 +6748,7 @@
         "quadrant": 3
       }
     ],
-    "erklaerungKurz": "Der Serverausfall läuft jetzt und kostet 40 Aufträge pro Stunde - sofort selbst. Die Migration entscheidet über die Sicherheit, hat aber sechs Monate Vorlauf - terminieren.",
+    "erklaerungKurz": "Der Serverausfall läuft jetzt und kostet 40 Aufträge pro Stunde – sofort selbst erledigen. Die Migration entscheidet über die Sicherheit, hat aber sechs Monate Vorlauf – fest einplanen.",
     "erklaerungLang": "Wichtigkeit und Dringlichkeit sind zwei verschiedene Fragen – die Eisenhower-Matrix zwingt zur getrennten Antwort.\n• Serverausfall: beides – läuft seit 15 Minuten und kostet 40 Aufträge je Stunde → sofort und persönlich angehen.\n• Migration von 300 Servern: mindestens ebenso folgenreich (ohne Support keine Sicherheitsupdates), aber sechs Monate Vorlauf → fest terminieren, sonst wird in fünf Monaten ein Notfall daraus.\n• Passwort-Zurücksetzen: eilig (jemand wartet), aber anspruchslos und Service-Desk-Routine → delegieren.\n• 2.300 alte Mails ohne Aufbewahrungspflicht: weder eilig noch folgenreich → ersatzlos entfallen.\nMerke: Die Kunst liegt im Feld „wichtig, nicht dringend“ – wer dort nichts einplant, verbringt den Tag dauerhaft im Feuerlösch-Modus.",
     "verweis": "Modul 01, Abschnitt 1.2 – Projektmanagement – Aufgabenpriorisierung nach dem Eisenhower-Prinzip"
   },
@@ -6780,7 +6780,7 @@
     ],
     "elemente": [
       {
-        "text": "Den monatlichen Umsatzreport per Skript erzeugen: rund sechs Stunden Entwicklung, danach entfällt eine Handarbeit von zwei Stunden pro Monat, in der im letzten Jahr 7 Zahlendreher steckten.",
+        "text": "Den Lagerbestand stündlich per Skript in den Webshop übertragen: rund sechs Stunden Entwicklung; im letzten Jahr mussten 4.800 Bestellungen storniert werden, weil der Shop schon ausverkaufte Ware anbot.",
         "quadrant": 0
       },
       {
@@ -6796,8 +6796,8 @@
         "quadrant": 3
       }
     ],
-    "erklaerungKurz": "Sechs Stunden Aufwand gegen zwei gesparte Stunden pro Monat ist ein Quick Win. 14 Personenmonate für 9 von 240.000 Sendungen steht in keinem Verhältnis.",
-    "erklaerungLang": "Im Projektportfolio werden Vorhaben nach strategischem Nutzen und Umsetzungsaufwand sortiert, damit begrenzte Entwicklerzeit das Meiste bewirkt.\n• Report-Skript: amortisiert sich nach drei Monaten und beseitigt eine Fehlerquelle → Quick Win, sofort mitnehmen.\n• ERP-Einführung (ERP = Enterprise Resource Planning): 2,1 Mio. Euro und drei Jahre, beseitigt aber die Trennung von vier Datenbeständen → strategisches Großprojekt, in Stufen umsetzen.\n• Alphabetische Menüsortierung: eine Konfigurationszeile, von keinem der 30 Anwender gewünscht → nur nebenbei mitnehmen, nicht einplanen.\n• Zollsoftware für 9 von 240.000 Sendungen: hoher Aufwand für einen Sonderfall → vermeiden (von Hand oder per Dienstleister lösen).\nMerke: Der Nutzen bemisst sich daran, wie viel Arbeit oder Risiko ein Vorhaben dauerhaft beseitigt – nicht daran, wie interessant es technisch ist.",
+    "erklaerungKurz": "Sechs Stunden Aufwand gegen 4.800 stornierte Bestellungen im Jahr ist ein Quick Win. 14 Personenmonate für 9 von 240.000 Sendungen steht in keinem Verhältnis.",
+    "erklaerungLang": "Im Projektportfolio werden Vorhaben nach strategischem Nutzen und Umsetzungsaufwand sortiert, damit begrenzte Entwicklerzeit das Meiste bewirkt.\n• Bestandsabgleich per Skript: sechs Stunden Aufwand, verhindert aber einen Großteil der 4.800 Stornos und hält Kunden → Quick Win, sofort umsetzen.\n• ERP-Einführung (ERP = Enterprise Resource Planning): 2,1 Mio. Euro und drei Jahre, beseitigt aber die Trennung von vier Datenbeständen → strategisches Großprojekt, in Stufen umsetzen.\n• Alphabetische Menüsortierung: eine Konfigurationszeile, von keinem der 30 Anwender gewünscht → nur nebenbei mitnehmen, nicht einplanen.\n• Zollsoftware für 9 von 240.000 Sendungen: hoher Aufwand für einen Sonderfall → vermeiden (von Hand oder per Dienstleister lösen).\nMerke: Der Nutzen bemisst sich daran, wie viel Arbeit oder Risiko ein Vorhaben dauerhaft beseitigt – nicht daran, wie interessant es technisch ist.",
     "verweis": "Modul 01, Abschnitt 1.2 – Aufwand-Nutzen-Matrix (Priorisierung von Vorhaben)"
   },
   {
@@ -6826,7 +6826,7 @@
       },
       {
         "nr": 2,
-        "loesung": "Dauer (Balkenlänge)"
+        "loesung": "Dauer"
       },
       {
         "nr": 3,
@@ -6835,7 +6835,7 @@
     ],
     "labels": [
       "Vorgang",
-      "Dauer (Balkenlänge)",
+      "Dauer",
       "Meilenstein",
       "Puffer"
     ],
@@ -7323,7 +7323,7 @@
       "gesamt": 5
     },
     "erklaerungKurz": "GP = SAZ − FAZ; FP = kleinstes FAZ der Nachfolger − eigenes FEZ (am Ende: Projektdauer − FEZ). C: GP 2, FP 2; D: GP 3, FP 3; A, B, E liegen ohne Puffer auf dem kritischen Weg.",
-    "erklaerungLang": "Gesamtpuffer und freier Puffer sagen, wie weit ein Vorgang sich verschieben darf.\n• GP = SAZ − FAZ: A, B und E haben 0 und liegen auf dem kritischen Weg; C hat 5 − 3 = 2, D hat 6 − 3 = 3.\n• FP = kleinstes FAZ der Nachfolger − eigenes FEZ: für C und D ist das FAZ von E (7); C: 7 − 5 = 2, D: 7 − 4 = 3.\n• Hier sind GP und FP gleich, weil E direkt auf C und D folgt und nichts weiter verschoben werden muss.\nMerke: GP betrifft das ganze Projektende, FP nur den nächsten Nachfolger.",
+    "erklaerungLang": "Gesamtpuffer und freier Puffer sagen, wie weit ein Vorgang sich verschieben darf.\n• GP = SAZ − FAZ: A, B und E haben 0 und liegen auf dem kritischen Weg; C hat 5 − 3 = 2, D hat 6 − 3 = 3.\n• FP = kleinstes FAZ der Nachfolger − eigenes FEZ: für C und D ist das FAZ von E (7); C: 7 − 5 = 2, D: 7 − 4 = 3.\n• Hier sind GP und FP gleich, weil der Nachfolger E keinen Puffer hat: Er liegt auf dem kritischen Weg.\nMerke: GP betrifft das ganze Projektende, FP nur den nächsten Nachfolger.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
     "wichtigkeit": {
       "ap1": 3,
@@ -7594,7 +7594,7 @@
     "gebiet": "A1",
     "typ": "rechenweg",
     "schwierigkeit": 2,
-    "frage": "Ein Betrieb schult sechs Beschäftigte zu je 300 € und bucht diese Schulung für drei Standorte. Dazu kommen 3.600 € Lizenzkosten und 1.800 € für die Einrichtung. Berechne die Gesamtkosten.",
+    "frage": "Ein Betrieb schult an drei Standorten je sechs Beschäftigte; die Schulung kostet 300 € je Person. Dazu kommen 3.600 € Lizenzkosten und 1.800 € für die Einrichtung. Berechne die Gesamtkosten.",
     "einheit": "€",
     "zwischen": [
       {
@@ -7844,14 +7844,14 @@
     "gebiet": "A1",
     "typ": "freitext",
     "schwierigkeit": 3,
-    "frage": "Die Kalkreuth Buchhandel KG hat ein Datenmigrationsprojekt mit 120 Std. à 80 €/Std. = 9.600 € vorkalkuliert. Die Nachkalkulation ergibt 130 Std. à 80 €/Std. = 10.400 €, also 800 € oder 8,33 % mehr. Bewerten Sie diese Abweichung und nennen Sie zwei mögliche Ursachen.",
-    "musterloesung": "Bewertung: 8,33 % Mehrkosten liegen über der üblichen Toleranz von etwa 5 % – die Schätzung war zu optimistisch, die Ursache gehört in die Lessons Learned. Mögliche Ursachen: (1) Die Datenqualität der Altdaten war schlechter als erwartet, die Bereinigung dauerte länger. (2) Unvorhergesehene Kompatibilitätsprobleme machten zusätzliche Tests nötig. (3) Die Anforderungen waren unklar oder haben sich geändert. (4) Personalausfall oder die Einarbeitung neuer Mitarbeiter kosteten Zeit. Lehre: Daten vorab analysieren und einen Puffer für Altlasten einplanen.",
+    "frage": "Die Kalkreuth Buchhandel KG hat ein Datenmigrationsprojekt mit 120 Std. à 80 €/Std. = 9.600 € vorkalkuliert. Die Nachkalkulation ergibt 130 Std. à 80 €/Std. = 10.400 €, also 800 € oder 8,33 % mehr. Intern gelten bis zu 5 % Abweichung als tolerierbar. Bewerten Sie diese Abweichung und nennen Sie zwei mögliche Ursachen.",
+    "musterloesung": "Bewertung: 8,33 % Mehrkosten liegen über der tolerierbaren Abweichung von 5 % – die Schätzung war zu optimistisch, die Ursache gehört in die Lessons Learned. Mögliche Ursachen: (1) Die Datenqualität der Altdaten war schlechter als erwartet, die Bereinigung dauerte länger. (2) Unvorhergesehene Kompatibilitätsprobleme machten zusätzliche Tests nötig. (3) Die Anforderungen waren unklar oder haben sich geändert. (4) Personalausfall oder die Einarbeitung neuer Mitarbeiter kosteten Zeit. Lehre: Daten vorab analysieren und einen Puffer für Altlasten einplanen.",
     "punkteliste": {
       "nennungen": 3,
       "punkte": [
         {
           "id": "p1",
-          "text": "Bewertung: 8,33 % liegen über der Toleranz von etwa 5 % – die Schätzung war zu optimistisch",
+          "text": "Bewertung: 8,33 % liegen über den tolerierbaren 5 % – die Schätzung war zu optimistisch",
           "punkte": 2,
           "begriffe": [
             [
@@ -7865,6 +7865,10 @@
               "oberhalb der Toleranz",
               "mehr als 5",
               "über 5",
+              "über den 5",
+              "über den internen 5",
+              "über den tolerierbaren 5",
+              "nicht tolerierbar",
               "zu hoch"
             ]
           ]
@@ -7953,8 +7957,8 @@
         "Nachkalkulation"
       ]
     },
-    "erklaerungKurz": "8,33 % Mehrkosten liegen über der Faustregel von etwa 5 % – ein Schätzfehler, dessen Ursache geklärt werden muss.",
-    "erklaerungLang": "Der Vergleich von Vor- und Nachkalkulation zeigt, wie gut geschätzt wurde.\n• Bis etwa 5 % gelten als tolerierbar (Modul 07, Abschnitt 7.7); 8,33 % liegen darüber.\n• Bei Datenmigrationen sind schlechte Altdaten und Kompatibilitätsprobleme typische Ursachen.\n• Unklare oder geänderte Anforderungen erhöhen den Aufwand ebenfalls.\nMerke: Nicht nur die Zahl nennen – bewerten heißt, sie an einem Maßstab zu messen und die Ursache zu benennen.",
+    "erklaerungKurz": "8,33 % Mehrkosten liegen über den tolerierbaren 5 % – ein Schätzfehler, dessen Ursache geklärt werden muss.",
+    "erklaerungLang": "Der Vergleich von Vor- und Nachkalkulation zeigt, wie gut geschätzt wurde.\n• Der Betrieb toleriert bis zu 5 %, das ist auch eine übliche Faustregel (Modul 07, Abschnitt 7.7); 8,33 % liegen darüber.\n• Bei Datenmigrationen sind schlechte Altdaten und Kompatibilitätsprobleme typische Ursachen.\n• Unklare oder geänderte Anforderungen erhöhen den Aufwand ebenfalls.\nMerke: Nicht nur die Zahl nennen – bewerten heißt, sie an einem Maßstab zu messen und die Ursache zu benennen.",
     "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation"
   }
 ]

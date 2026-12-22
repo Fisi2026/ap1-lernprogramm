@@ -21,14 +21,14 @@
       "KI-Systeme können \"halluzinieren\" und dem Nutzer falsche, aber überzeugend formulierte Lösungsvorschläge liefern",
       "KI-Chatbots können höchstens 50 % aller IT-Probleme lösen und lassen sich darüber hinaus nicht skalieren",
       "KI-Systeme dürfen nach der DSGVO grundsätzlich nicht im First-Level-Support eingesetzt werden",
-      "KI-Chatbots vergessen alles Gelernte automatisch nach 24 Stunden und müssen täglich neu trainiert werden"
+      "KI-Chatbots verstehen nur Anfragen, die exakt so formuliert sind wie in der Wissensdatenbank, und brechen sonst ab"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "Die Prozentgrenze ist nicht wissenschaftlich belegt; KI kann skalieren, wenn richtig gestaltet.",
       "DSGVO verbietet KI nicht – es braucht aber sichere Datenverarbeitung und Datenschutzerklärung.",
-      "KI-Modelle vergessen nicht automatisch; sie benötigen Retraining für neue Informationen."
+      "Gerade das Verstehen freier Formulierungen unterscheidet KI-Chatbots von starren Menü- oder Stichwortsystemen."
     ],
     "erklaerungKurz": "KI-Chatbots können plausible, aber falsche Antworten generieren (\"Halluzinationen\"), z.B. erfundene Commands oder fehlerhafte Lösungsschritte. Das ist ein dokumentiertes Risiko.",
     "erklaerungLang": "Eine bekannte Limitation von Language Models ist die sogenannte \"Halluzination\": Das Modell erzeugt grammatikalisch korrekte, fachlich aber falsche Auskünfte. Im IT-Support kann dies fatal sein – z.B. ein erfundenes Kommando zum Beheben eines Netzwerkfehlers, das in Wahrheit das System beschädigt. Deshalb ist bei KI-Einsatz im IT-Support eine menschliche Eskalation und Validierung obligatorisch. Die anderen Optionen sind entweder übertrieben oder faktisch falsch.",
@@ -56,7 +56,7 @@
       "Eine gepflegte, aktualisierte Wissensdatenbank mit häufigen Problemen und bewährten Lösungen",
       "Hohe Datenqualität und Konsistenz in den Trainingsquellen (FAQ, Tickets, Handbücher)",
       "Klare Eskalationsregeln, damit KI komplexe oder unbekannte Probleme an Menschen übergeben kann",
-      "Datenschutz-konforme Verarbeitung (externe KI-Dienste nur nach Datenminimierung und mit Auftragsverarbeitungsvertrag)",
+      "Datenschutzkonforme Verarbeitung (externe KI-Dienste nur nach Datenminimierung und mit Auftragsverarbeitungsvertrag)",
       "Vollständiger Verzicht auf menschliche Eskalation, weil die KI alle Störungen eigenständig abschließend löst"
     ],
     "loesungIndizes": [

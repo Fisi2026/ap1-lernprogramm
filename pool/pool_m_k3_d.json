@@ -198,7 +198,9 @@
               "Arbeitsspeicher",
               "Handbuch",
               "neu stecken",
-              "Riegel"
+              "Riegel",
+              "Grafikkarte",
+              "Monitorkabel"
             ]
           ]
         },
@@ -315,7 +317,7 @@
     "id": "M01-775",
     "typ": "zuordnung",
     "schwierigkeit": 2,
-    "frage": "Ordne jedem Fehlerbild die Baugruppe zu, die zuerst zu prüfen ist.",
+    "frage": "Ordne jedem Fehlerbild zu, was zuerst zu prüfen ist.",
     "paare": [
       [
         "Piepcode laut Mainboard-Handbuch: Speicherfehler, kein Bild",
@@ -653,7 +655,7 @@
     "id": "M01-784",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "An drei Mess-PCs der Fertigung fällt im Monat mehrfach dieselbe Netzwerkkarte aus; der Helpdesk startet die PCs jeweils neu, dann geht es wieder. Was ist richtig?",
+    "frage": "An drei Mess-PCs der Fertigung fällt im Monat mehrfach die Netzwerkkarte aus, in allen drei PCs steckt dasselbe Modell. Der Helpdesk startet die PCs jeweils neu, dann geht es wieder. Was ist richtig?",
     "optionen": [
       "Jeder Ausfall ist ein Incident; die gemeinsame Ursache wird als Problem untersucht und beseitigt",
       "Jeder Ausfall ist ein Problem; ein Incident entsteht erst dann, wenn die gemeinsame Ursache bekannt ist",
