@@ -33,10 +33,10 @@ for i in 1 2 3 4 5; do
     K=$(git diff --name-only --diff-filter=U); git rebase --abort
     if echo "$K" | grep -qE "/(sperre$S\.json|stand$S\.txt)$"; then
       git show "origin/$Z:$D/sperre$S.json" > "${TMPDIR:-/tmp}/sperre_dort.json"
-      if grep -qF "$(grep -o '"kennung": "[^"]*"' $D/sperre$S.json)" "${TMPDIR:-/tmp}/sperre_dort.json"; then echo "ANDERE SPUR hat Pakete angelegt"; exit 5; fi
+      if grep -qF "$(grep -o '"kennung": "[^"]*"' $D/sperre$S.json)" "${TMPDIR:-/tmp}/sperre_dort.json"; then echo "ANDERE SPUR hat Stand-Dateien geschrieben; Konflikt in: $K"; exit 5; fi
       echo "ANDERER LAUF hat diese Spur"; exit 3
     fi
-    if echo "$K" | grep -qE '/(sperre|stand)(_[bc])?\.(json|txt)$'; then echo "ANDERE SPUR hat Pakete angelegt"; exit 5; fi
+    if echo "$K" | grep -qE '/(sperre|stand)(_[bc])?\.(json|txt)$'; then echo "ANDERE SPUR hat Stand-Dateien geschrieben; Konflikt in: $K"; exit 5; fi
     echo "KONFLIKT in: $K"; exit 4
   fi
 done

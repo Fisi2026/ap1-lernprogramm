@@ -43,6 +43,7 @@ Gelöschte oder neue Fragen, die in `neu/src` oder `pool/sets/` namentlich stehe
    **Lebenszeichen:** Nach 75 Minuten ohne gepushten Puls hält der nächste Lauf diesen für tot und übernimmt; eigene Arbeit ist dann verloren. Darum bei jedem Paket über
    20 Minuten alle 20 bis 30 Minuten `bash $D/puls.sh`. Das geht jederzeit, auch mit unfertiger Arbeit und rotem `check.sh`, denn es fasst den Arbeitsbaum nicht an.
    Lange Befehle (`check.sh`, Bau, Suiten) im Hintergrund starten und zwischendurch `puls.sh` rufen. Lauffähige Zwischenstände zusätzlich committen und mit `hoch.sh` sichern.
+   `puls.sh` rc 3: wie bei `hoch.sh` eigene Arbeit verwerfen, beenden; rc 1: nochmal. War `pruef_push.sh` länger rot, vor `hoch.sh` nochmals `lauf.py puls` und committen.
    **Sammellisten** (`offen.md`, `fuer_c.md`, `lehren.md` …): nie bestehende Zeilen ändern, sondern unten anhängen, auch „erledigt: …“; mehrere Spuren schreiben hinein.
 5. Nächstes Paket, solange der Kontext unter etwa der Hälfte liegt. Danach erst `lauf.py meldung`, dann `python3 $D/lauf.py frei`,
    beides zusammen committen, pushen, Sitzung beenden;
@@ -95,8 +96,8 @@ Jede Frage vollständig lesen: `node tools/pool_query.js` bzw. den Block aus der
 
 `aenderungen.txt` (Tabulator-getrennt): Zeit, Paket, ID, Art (`loesung` `bewertung` `text` `neu` `geloescht` `verweis` `tippfehler` `tipp` `stufe` `kurs` `app` `aussehen` `regel`), Feld,
 vorher und nachher (je höchstens 200 Zeichen), Grund, Beleg. `bewertung` = Punkteliste, Pflichtbegriffe, akzeptierte Antworten; `regel` = Prüfregel oder Test; bei `kurs` steht in ID der Dateiname
-(`03_….md`, auch Kurzseiten mit ihrer Kursnummer). Prüfungssatz: Art `app`, ID `PS1`, jede neue Frage darin eine eigene Zeile `neu`.
- Danach sieht der Nutzer durch – ohne Zeile keine Änderung.
+(`03_….md`, auch Kurzseiten mit ihrer Kursnummer). Prüfungssatz: Art `app`, ID `PS1`, jede neue Frage darin eine eigene Zeile `neu`. Glossar, Abkürzungen und Bewertungscode: Art `app`.
+Danach sieht der Nutzer durch – ohne Zeile keine Änderung.
 
 ## 4. Lehrtext und App
 - Lehrtext: abschnittsweise lesen; Fachfehler, Veraltetes und Widersprüche zu den Fragen mit Beleg berichtigen, sonst nichts umschreiben. L01–L08 dürfen zusätzlich
@@ -126,7 +127,8 @@ auf `verschoben`; im Bericht nennen: Geprüfte Änderungen sind wichtiger als we
 2. Sind alle Z fertig, hängt `lauf.py naechstes` den Inhalt von `schluss.txt` an (dritter Blick, Endprüfung, Livegang-Probe, Freigabeseite, letzter Prüflauf; Abschnitt 11).
    Ab hier nur noch echte Fehler beheben. Jede Änderung prüft ein anderer Subagent im selben Paket gegen, danach laufen die betroffenen Suiten neu.
    Nach FS1 ändert sich keine Frage und kein Code mehr, außer X19 ist rot; dann Ampel und Freigabeseite nachziehen.
-   Ist am 27.12.2026 um 00:00 UTC noch etwas davon offen: `lauf.py` verschiebt den Rest und gibt nur noch LG1, FS1 und X19 aus. Die Ampel zeigt Verschobenes als Gelb.
+   Ist am 27.12.2026 um 00:00 UTC noch etwas davon offen: `lauf.py` verschiebt den Rest und gibt nur noch LG1, FS1 und X19 aus. Die Ampel zeigt jedes Paket mit `verschoben` oder `klemmt` mindestens als Gelb;
+   bei Z-Paketen nennt die Freigabeseite die betroffenen IDs als nicht zweitgeprüft.
 3. Erst wenn LG1, FS1 und X19 auf `fertig` stehen, oder wenn `lauf.py naechstes` „ALLES ERLEDIGT“ meldet (klemmt etwas, dann im Bericht nennen, was
    klemmt), eine leere Datei `SCHLUSS` anlegen und pushen. Danach beendet `lauf.py` jeden weiteren Lauf sofort.
 
@@ -179,6 +181,10 @@ Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwar
   die M08-Abweichung (`regeln/pool.md` Abschnitt 7) bleibt.
 - **L, KS, BSP:** nichts Richtiges kürzen, Überschriften und Verweisziele behalten, Beispiele nachrechnen.
 - **PS:** vorhandene Fragen und Fälle zusammenstellen, höchstens ein Drittel neu; neue einzeln in `offen.md`, weil der Nutzer sie freigibt.
+  Je Satz eine Datei `pool/sets/uebung_1.json` bis `uebung_3.json`: vier Aufgaben wie `AP1_AUFGABEN` (`neu/src/kern/tabellen/pruefung.ts`), feste Reihenfolge, IDs von Fragen und
+  Fall-Teilaufgaben, je Aufgabe 20 bis 30 Punkte, Summe 100, kein Ablaufdatum. PS1 legt das Format fest, PS2 und PS3 übernehmen es.
+- **PA1:** die drei Sätze in der **Prüfungssimulation** auswählbar machen: Uhr 90 Minuten, Ergebnis und Note wie dort, keine Tipps. Nicht in der Klausurvorbereitung, denn die ist
+  seit dem 28.11.2026 ausgeblendet und zieht zufällig. Ein Test belegt je Satz: alle IDs gefunden, Summe 100, Satz sichtbar und startbar.
 - **FS1:** eine Datei ohne fremde Quellen: geänderte Lösungen, neue und gelöschte Fragen, neue Fälle und Prüfungssätze, Uneiniges, Typvorschläge; je Eintrag
   vorher, nachher, Grund, Beleg; Filter nach Art und Modul. Dazu je ein eigener Teil: Kurs, App und Aussehen (mit Bild), Bewertung (Art `bewertung` sowie alte Zeilen mit Feld `punkteliste*`,
   `schluesselbegriffe*`, `akzeptiert`), Prüfregeln. Tipps, Stufen und reine Textkorrekturen als Zahl mit aufklappbarer Liste.
@@ -197,6 +203,7 @@ Frage des Nutzers: Wie können wir die Bewertung anders oder besser machen? Antw
   KI-Urteil: Subagenten mit `model: "haiku"` und `"sonnet"` sehen nur Frage, Kernpunkte und Antwort, nicht das Prüferurteil. Das misst, was eine KI hinter
   der App brächte, ohne sie einzubauen. Satzähnlichkeit nur als Versuch außerhalb der App; ein Modell oder Paket kommt nicht ins Repo.
 - **BR6:** nur Verfahren ohne Netz, Kosten und neue Abhängigkeit einbauen. Alles andere mit Messwert, Kosten und Datenschutz als Vorschlag nach `funktionen.md`.
+- **BR7** misst zuerst beide Testsätze neu. Ist „zu Unrecht anerkannt“ höher als nach BR6, die verursachenden Umschreibungen aus P01–P08 zurücknehmen und die Fragen neu proben.
 - **BR7, BR8:** je Testprüfung eine volle Simulation der App ziehen. Drei Subagenten schreiben Antworten als schwacher, mittlerer und starker Prüfling, ohne
   Lösungen zu sehen. Ein weiterer korrigiert wie ein Prüfer, ohne das App-Ergebnis zu kennen. Vergleich je Frage und Gesamtpunkte; Ziel: höchstens 5 von 100 Punkten
   Abstand. Selbstbestätigung einmal ohne Eingriff und einmal ehrlich ausgefüllt messen.
