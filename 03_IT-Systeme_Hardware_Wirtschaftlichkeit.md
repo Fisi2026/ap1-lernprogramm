@@ -731,7 +731,7 @@ Die Richtwerte, die in Prüfungen abgefragt werden:
 | **Ellenbogenwinkel** | ca. **90°** |
 | **Kniewinkel** | ca. **90°** |
 | **Bildschirmoberkante** | auf oder **leicht unter** Augenhöhe |
-| **Blickwinkel** | ca. 15–20° **unter** der Waagerechten |
+| **Blickwinkel** | etwa 30–35° **unter** der Waagerechten (ASR A6); verbreitet ist auch der ältere Wert 15–20° |
 
 ⚠️ **Der Bildschirm muss ENTSPIEGELT sein, nicht spiegelnd.** Spiegelungen blenden und ermüden
 die Augen — das ist die klassische Falschantwort in Prüfungsaufgaben.

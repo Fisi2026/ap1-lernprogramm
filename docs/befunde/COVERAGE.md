@@ -83,7 +83,7 @@ Grundlage: Prüfungskatalog FIS 2024, Fragenkomplexe FK01-FK07.
 | Barrierefreiheit | Ja | M03 Ergonomie & Barrierefreiheit (9) |
 | Übertragungsraten/-zeiten, Datenmengen | Ja | M03 Berechnungen: Daten & Übertragung (12), Datenmengen & Präfixe (11); plus Generatoren |
 | Strom/Leistung/Wirkungsgrad/Energiekosten | Ja | M03 Berechnungen: Energie (16) |
-| Kostenarten, Leasing/Kauf/Pay-per-Use, Wertschöpfung | Ja | M03 Wirtschaftlichkeit & TCO (22); Kostenarten 11 Treffer, Leasing/Pay-per-Use 13, Wertschöpfung 5. ⚠️ **War „teilweise, Wertschöpfung 0 Treffer" – am 2026-07-10 geschlossen (M03-741…743).** M09-Zusatz: eigenes Thema Wertschöpfung (8) |
+| Kostenarten, Leasing/Kauf/Pay-per-Use, Wertschöpfung | Ja | M03 Wirtschaftlichkeit & TCO (22); Kostenarten 11 Treffer, Leasing/Pay-per-Use 13, Wertschöpfung 5. ⚠️ **War „teilweise, Wertschöpfung 0 Treffer" – am 2026-07-10 geschlossen (M03-741…743; M03-741 am 22.12.2026 als doppelt gelöscht).** M09-Zusatz: eigenes Thema Wertschöpfung (8) |
 
 ### FK04 - Programmierung, Software, Netzwerkeinrichtung (S. 12-13)
 
@@ -216,7 +216,7 @@ Alle in der Lückenliste priorisierten Punkte wurden geschlossen:
 |---|---|---|
 | Englische Fachtexte (FK02) | geschlossen | M02-731…735 (5: mc/dropdown/mehrfach, neues Thema "Englische Fachtexte") |
 | Security by Design/Default (FK06) | geschlossen | M06-731…734 (4, neues Thema "Security by Design") |
-| Wertschöpfung (FK03) | geschlossen | M03-741…743 (3, Thema "Wirtschaftlichkeit & TCO") |
+| Wertschöpfung (FK03) | geschlossen | M03-716, M03-742, M03-743 (3, Thema "Wirtschaftlichkeit & TCO") |
 | GUI-Maskenentwurf/Ergonomie (FK04) | geschlossen | M04-731…735 (5, neues Thema "GUI-Entwurf & Software-Ergonomie") |
 | KI im Störungsmanagement (FK01) | geschlossen | M01-731…733 (3, neues Thema "KI im Störungsmanagement") |
 | DÜNN: M03 Netzwerk-/Arbeitsplatz-Ausstattung | aufgefüllt (+2) | M03-744, M03-745 |

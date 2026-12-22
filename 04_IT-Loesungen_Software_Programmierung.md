@@ -513,6 +513,7 @@ Das Urheberrechtsgesetz (UrhG) schützt automatisch:
 - **Besonderheit:** Gebunden an ein bestimmtes Gerät (z. B. Laptop)
 - **Vorteil:** Günstiger als Einzelplatzlizenz
 - **Nachteil:** Nicht übertragbar auf andere Hardware
+- **Rechtslage:** Prüfungen erwarten „an die Hardware gebunden“; rechtlich ist der Weiterverkauf ohne Gerät in Deutschland aber erlaubt (BGH, I ZR 244/97).
 
 #### GNU GPL (General Public License)
 
