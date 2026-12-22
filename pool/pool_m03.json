@@ -10920,7 +10920,7 @@
       ]
     ],
     "erklaerungKurz": "Die TCO setzt sich aus Anschaffungskosten sowie den über die Nutzungsdauer laufenden Wartungs- und Stromkosten zusammen; Entsorgungskosten und Restwert gehören ebenfalls dazu, sind hier aber nicht angegeben. Die Jahreswerte ergeben sich durch Division durch die Anzahl der Jahre.",
-    "erklaerungLang": "TCO Schritt für Schritt.\n• Wartungskosten gesamt = 500,00 × 3 = 1.500,00 EUR.\n• Stromkosten gesamt = 300,00 × 3 = 900,00 EUR.\n• TCO gesamt = 6.000,00 + 1.500,00 + 900,00 = 8.400,00 EUR.\n• TCO pro Jahr = 8.400,00 ÷ 3 = 2.800,00 EUR.\nMerke: Anschaffung plus alle laufenden Kosten ergeben die TCO.",
+    "erklaerungLang": "TCO Schritt für Schritt.\n• Wartungskosten gesamt = 500,00 × 3 = 1.500,00 EUR.\n• Stromkosten gesamt = 300,00 × 3 = 900,00 EUR.\n• TCO gesamt = 6.000,00 + 1.500,00 + 900,00 = 8.400,00 EUR.\n• TCO pro Jahr = 8.400,00 ÷ 3 = 2.800,00 EUR.\n• Typischer Fehler: Wer Wartung und Strom nur für ein Jahr ansetzt, erhält 6.800,00 EUR statt 8.400,00 EUR.\nMerke: Anschaffung plus alle laufenden Kosten ergeben die TCO.",
     "verweis": "Modul 03, Abschnitt 3.4 – Total Cost of Ownership",
     "wissenspunkt": {
       "id": "M03-tco",
@@ -10994,7 +10994,7 @@
       ]
     ],
     "erklaerungKurz": "Beim Kauf werden die einmaligen Anschaffungskosten und die über 4 Jahre laufenden Wartungskosten addiert; bei Miete werden die Monatskosten auf das Jahr und anschließend auf 4 Jahre hochgerechnet.",
-    "erklaerungLang": "Kauf gegen Miete über vier Jahre.\n• Miete pro Jahr = 150,00 × 12 = 1.800,00 EUR.\n• Kauf über 4 Jahre = 4.800,00 + (200,00 × 4) = 4.800,00 + 800,00 = 5.600,00 EUR.\n• Miete über 4 Jahre = 1.800,00 × 4 = 7.200,00 EUR.\nMerke: Hier ist der Kauf (5.600) günstiger als die Miete (7.200).",
+    "erklaerungLang": "Kauf gegen Miete über vier Jahre.\n• Miete pro Jahr = 150,00 × 12 = 1.800,00 EUR.\n• Kauf über 4 Jahre = 4.800,00 + (200,00 × 4) = 4.800,00 + 800,00 = 5.600,00 EUR.\n• Miete über 4 Jahre = 1.800,00 × 4 = 7.200,00 EUR.\n• Typischer Fehler: Wer die Wartung beim Kauf nur für ein Jahr ansetzt, erhält 5.000,00 EUR statt 5.600,00 EUR.\nMerke: Hier ist der Kauf (5.600) günstiger als die Miete (7.200).",
     "verweis": "Modul 03, Abschnitt 3.4 – Wirtschaftlichkeitsvergleich Kauf/Miete",
     "wissenspunkt": {
       "id": "M03-kauf-leasing",
@@ -11081,7 +11081,7 @@
       ]
     ],
     "erklaerungKurz": "kWh ergibt sich aus Leistung (kW) × Zeit (h); die Stromkosten ergeben sich aus kWh × Strompreis pro kWh.",
-    "erklaerungLang": "Energieverbrauch und Stromkosten pro Monat.\n• Pro Tag = 400 W ÷ 1000 × 24 h = 0,4 kW × 24 h = 9,6 kWh.\n• Pro Monat = 9,6 kWh × 30 = 288 kWh.\n• Stromkosten pro Monat = 288 kWh × 0,30 EUR/kWh = 86,40 EUR.\nMerke: Erst den Verbrauch (kWh), dann mit dem Strompreis multiplizieren.",
+    "erklaerungLang": "Energieverbrauch und Stromkosten pro Monat.\n• Pro Tag = 400 W ÷ 1000 × 24 h = 0,4 kW × 24 h = 9,6 kWh.\n• Pro Monat = 9,6 kWh × 30 = 288 kWh.\n• Stromkosten pro Monat = 288 kWh × 0,30 EUR/kWh = 86,40 EUR.\n• Typischer Fehler: Wer nur den Tagesverbrauch mit dem Strompreis malnimmt, erhält 2,88 EUR statt 86,40 EUR.\nMerke: Erst den Verbrauch (kWh), dann mit dem Strompreis multiplizieren.",
     "verweis": "Modul 03, Abschnitt 3.3 – Energiekostenberechnung",
     "wissenspunkt": {
       "id": "M03-energiekosten",
@@ -11177,7 +11177,7 @@
       ]
     ],
     "erklaerungKurz": "kWh ergibt sich aus Leistung (kW) × Zeit (h); die Stromkosten pro Jahr ergeben sich aus dem jährlichen kWh-Verbrauch × Strompreis pro kWh.",
-    "erklaerungLang": "Energieverbrauch und Stromkosten pro Jahr.\n• Pro Tag = 250 W ÷ 1000 × 8 h = 0,25 kW × 8 h = 2 kWh.\n• Pro Jahr = 2 kWh × 220 Tage = 440 kWh.\n• Stromkosten pro Jahr = 440 kWh × 0,32 EUR/kWh = 140,80 EUR.\nMerke: kWh = kW × Stunden, dann × Strompreis.",
+    "erklaerungLang": "Energieverbrauch und Stromkosten pro Jahr.\n• Pro Tag = 250 W ÷ 1000 × 8 h = 0,25 kW × 8 h = 2 kWh.\n• Pro Jahr = 2 kWh × 220 Tage = 440 kWh.\n• Stromkosten pro Jahr = 440 kWh × 0,32 EUR/kWh = 140,80 EUR.\n• Typischer Fehler: Wer mit 365 statt 220 Tagen rechnet, erhält 233,60 EUR statt 140,80 EUR.\nMerke: kWh = kW × Stunden, dann × Strompreis.",
     "verweis": "Modul 03, Abschnitt 3.3 – Energiekostenberechnung",
     "wissenspunkt": {
       "id": "M03-energiekosten",
@@ -11273,7 +11273,7 @@
       ]
     ],
     "erklaerungKurz": "kWh/Tag = 65 W ÷ 1000 × 8 h = 0,52. Jahr: 0,52 × 200 = 104 kWh. Kosten: 104 × 0,30 = 31,20 EUR.",
-    "erklaerungLang": "Energie = Leistung (kW) × Zeit (h).\n• 65 Watt = 0,065 kW.\n• Pro Tag: 0,065 × 8 = 0,52 kWh.\n• Pro Jahr: 0,52 × 200 Arbeitstage = 104 kWh.\n• Stromkosten = 104 × 0,30 = 31,20 EUR pro Jahr.\nMerke: Solche Rechnungen sind die Grundlage für Wirtschaftlichkeits- und TCO-Betrachtungen.",
+    "erklaerungLang": "Energie = Leistung (kW) × Zeit (h).\n• 65 Watt = 0,065 kW.\n• Pro Tag: 0,065 × 8 = 0,52 kWh.\n• Pro Jahr: 0,52 × 200 Arbeitstage = 104 kWh.\n• Stromkosten = 104 × 0,30 = 31,20 EUR pro Jahr.\n• Typischer Fehler: Wer nicht durch 1.000 teilt, erhält 31.200 EUR statt 31,20 EUR.\nMerke: Solche Rechnungen sind die Grundlage für Wirtschaftlichkeits- und TCO-Betrachtungen.",
     "verweis": "Modul 03, Abschnitt 3.3 – Energiekosten (kWh, Stromkosten)",
     "wissenspunkt": {
       "id": "M03-energiekosten",
@@ -12571,7 +12571,7 @@
       "In Monaten: 2,8 · 12 = 33,6 Monate (kürzer als die 5 Jahre Nutzungsdauer)"
     ],
     "erklaerungKurz": "Rückfluss 15.000 € im Jahr, Amortisation nach 2,8 Jahren (33,6 Monaten), also innerhalb der Nutzungsdauer.",
-    "erklaerungLang": "Geteilt wird durch den Rückfluss nach Abzug der Mehrkosten.\n• Rückfluss: 19.500 € − 4.500 € = 15.000 € pro Jahr\n• Amortisationszeit: 42.000 € / 15.000 € = 2,8 Jahre\n• In Monaten: 2,8 · 12 = 33,6 Monate (kürzer als die 5 Jahre Nutzungsdauer)\nMerke: Mehrkosten mindern den Rückfluss; die Amortisationszeit sagt nichts über die Rentabilität.",
+    "erklaerungLang": "Geteilt wird durch den Rückfluss nach Abzug der Mehrkosten.\n• Rückfluss: 19.500 € − 4.500 € = 15.000 € pro Jahr\n• Amortisationszeit: 42.000 € / 15.000 € = 2,8 Jahre\n• In Monaten: 2,8 · 12 = 33,6 Monate (kürzer als die 5 Jahre Nutzungsdauer)\n• Typischer Fehler: Wer die zusätzlichen Betriebskosten nicht abzieht, erhält 25,8 statt 33,6 Monate.\nMerke: Mehrkosten mindern den Rückfluss; die Amortisationszeit sagt nichts über die Rentabilität.",
     "verweis": "Modul 03, Abschnitt 3.4 – ROI und Amortisationszeit",
     "wissenspunkt": {
       "id": "M03-amortisation",
@@ -12627,7 +12627,7 @@
       "Unterschied: 13.200 € − 11.500 € = 1.700 €"
     ],
     "erklaerungKurz": "Kauf 11.500 €, L1 11.880 €, L2 13.200 €; zwischen Kauf und L2 liegen 1.700 €.",
-    "erklaerungLang": "Beim Leasing zählen Raten und verbleibende Betriebskosten, beim Kauf mindert der Restwert die Kosten.\n• Kauf: 9.000 € + 1.500 € · 3 − 2.000 € = 11.500 €\n• L1: 290 € · 36 + 480 € · 3 = 11.880 €\n• L2: 250 € · 36 + 1.400 € · 3 = 13.200 €\n• Unterschied: 13.200 € − 11.500 € = 1.700 €\nMerke: Die Monatsrate allein sagt nichts über die Gesamtkosten.",
+    "erklaerungLang": "Beim Leasing zählen Raten und verbleibende Betriebskosten, beim Kauf mindert der Restwert die Kosten.\n• Kauf: 9.000 € + 1.500 € · 3 − 2.000 € = 11.500 €\n• L1: 290 € · 36 + 480 € · 3 = 11.880 €\n• L2: 250 € · 36 + 1.400 € · 3 = 13.200 €\n• Unterschied: 13.200 € − 11.500 € = 1.700 €\n• Typischer Fehler: Wer bei L2 nur die Raten zählt, erhält 9.000 € und hält L2 für die günstigste Variante.\nMerke: Die Monatsrate allein sagt nichts über die Gesamtkosten.",
     "verweis": "Modul 03, Abschnitt 3.4 – Erwerbsmodelle im Vergleich",
     "wissenspunkt": {
       "id": "M03-kauf-leasing",
@@ -12688,7 +12688,7 @@
       "Amortisation: 180 € / 299,95 € · 12 = 7,2 Monate"
     ],
     "erklaerungKurz": "B spart rund 299,95 € im Jahr, der Mehrpreis ist nach rund 7,2 Monaten eingespielt.",
-    "erklaerungLang": "Verglichen werden die Eingangsleistungen beider Netzteile bei gleicher Ausgangsleistung.\n• Eingangsleistung A: 600 W / 0,80 = 750 W\n• Eingangsleistung B: 600 W / 0,92 = 652,17 W\n• Differenz: 750 W − 652,17 W = 97,83 W; 97,83 W · 8.760 h / 1.000 = 856,99 kWh\n• Ersparnis: 856,99 kWh · 0,35 €/kWh = 299,95 € pro Jahr\n• Amortisation: 180 € / 299,95 € · 12 = 7,2 Monate\nMerke: P_ein = P_aus / Wirkungsgrad; nicht die Prozentpunkte auf die Ausgangsleistung anwenden.",
+    "erklaerungLang": "Verglichen werden die Eingangsleistungen beider Netzteile bei gleicher Ausgangsleistung.\n• Eingangsleistung A: 600 W / 0,80 = 750 W\n• Eingangsleistung B: 600 W / 0,92 = 652,17 W\n• Differenz: 750 W − 652,17 W = 97,83 W; 97,83 W · 8.760 h / 1.000 = 856,99 kWh\n• Ersparnis: 856,99 kWh · 0,35 €/kWh = 299,95 € pro Jahr\n• Amortisation: 180 € / 299,95 € · 12 = 7,2 Monate\n• Typischer Fehler: Wer die 12 Prozentpunkte auf die 600 W Ausgangsleistung anwendet (72 W), erhält 9,8 statt 7,2 Monate.\nMerke: P_ein = P_aus / Wirkungsgrad; nicht die Prozentpunkte auf die Ausgangsleistung anwenden.",
     "verweis": "Modul 03, Abschnitt 3.3 – Strom, Spannung, Leistung und Energiekosten",
     "wissenspunkt": {
       "id": "M03-amortisation",
@@ -12730,7 +12730,7 @@
       "Alle Fotos: 60 MB · 200 / 1.000 = 12 GB"
     ],
     "erklaerungKurz": "Ein Foto hat 60 MB, 200 Fotos brauchen 12 GB.",
-    "erklaerungLang": "24 Bit Farbtiefe sind 3 Byte je Pixel.\n• Ein Foto: 5.000 · 4.000 · 3 Byte / 1.000.000 = 60 MB\n• Alle Fotos: 60 MB · 200 / 1.000 = 12 GB\nMerke: Pixel mal Byte je Pixel ergibt die Dateigröße; erst am Ende auf GB umrechnen.",
+    "erklaerungLang": "24 Bit Farbtiefe sind 3 Byte je Pixel.\n• Ein Foto: 5.000 · 4.000 · 3 Byte / 1.000.000 = 60 MB\n• Alle Fotos: 60 MB · 200 / 1.000 = 12 GB\n• Typischer Fehler: Wer 24 Byte statt 24 Bit je Pixel rechnet, erhält 480 MB je Foto und 96 GB statt 12 GB.\nMerke: Pixel mal Byte je Pixel ergibt die Dateigröße; erst am Ende auf GB umrechnen.",
     "verweis": "Modul 03, Abschnitt 3.3, Datenmengen und Speicherberechnung",
     "wissenspunkt": {
       "id": "M03-speicherbedarf",
@@ -12768,11 +12768,11 @@
       "folge": "mbit/120"
     },
     "musterweg": [
-      "Datenmenge: 3 GB · 1.000 MB · 8 = 24.000 Mbit",
+      "Datenmenge: 3 GB · 1.000 MB/GB · 8 Mbit/MB = 24.000 Mbit",
       "Rate: 24.000 Mbit / 120 s = 200 Mbit/s"
     ],
     "erklaerungKurz": "24.000 Mbit in 120 s entsprechen 200 Mbit/s.",
-    "erklaerungLang": "Die Rate ist Datenmenge durch Zeit – in Bit, nicht in Byte.\n• Datenmenge: 3 GB · 1.000 MB · 8 = 24.000 Mbit\n• Rate: 24.000 Mbit / 120 s = 200 Mbit/s\nMerke: Wer das Mal-8 vergisst, erhält MB/s statt Mbit/s.",
+    "erklaerungLang": "Die Rate ist Datenmenge durch Zeit – in Bit, nicht in Byte.\n• Datenmenge: 3 GB · 1.000 MB/GB · 8 Mbit/MB = 24.000 Mbit\n• Rate: 24.000 Mbit / 120 s = 200 Mbit/s\n• Typischer Fehler: Wer das Mal-8 vergisst, erhält 25 statt 200. Das sind MB/s, nicht Mbit/s.\nMerke: Rate = Datenmenge / Zeit; Leitungen werden in Mbit/s angegeben.",
     "verweis": "Modul 03, Abschnitt 3.3, Übertragungsraten und Rechenbeispiele",
     "wissenspunkt": {
       "id": "M03-uebertragung",
@@ -12814,7 +12814,7 @@
       "Mit 30 % Reserve: 530 W · 1,3 = 689 W"
     ],
     "erklaerungKurz": "Bedarf 530 W, mit 30 % Reserve 689 W.",
-    "erklaerungLang": "Die Reserve wird auf die Summe aller Verbraucher aufgeschlagen.\n• Summe: 180 W + 270 W + 80 W = 530 W\n• Mit 30 % Reserve: 530 W · 1,3 = 689 W\nMerke: 30 % Reserve heißt Faktor 1,3.",
+    "erklaerungLang": "Die Reserve wird auf die Summe aller Verbraucher aufgeschlagen.\n• Summe: 180 W + 270 W + 80 W = 530 W\n• Mit 30 % Reserve: 530 W · 1,3 = 689 W\n• Typischer Fehler: Wer nur die Reserve ausrechnet und sie nicht zum Bedarf addiert, erhält 159 W statt 689 W.\nMerke: 30 % Reserve heißt Faktor 1,3.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Netzteile und Leistungsberechnung",
     "wissenspunkt": {
       "id": "M03-leistungsbewertung",
@@ -12865,7 +12865,7 @@
       "Kosten: 1.490,4 kWh · 0,38 €/kWh = 566,35 €"
     ],
     "erklaerungKurz": "372,6 kWh im Jahr, über 4 Jahre 566,35 € Stromkosten.",
-    "erklaerungLang": "Energiekosten sind Leistung mal Zeit mal Strompreis.\n• Jahr: 180 W · 9 h · 230 / 1.000 = 372,6 kWh\n• 4 Jahre: 372,6 kWh · 4 = 1.490,4 kWh\n• Kosten: 1.490,4 kWh · 0,38 €/kWh = 566,35 €\nMerke: Die Nutzungsdauer erst nach dem Jahresverbrauch hinzurechnen.",
+    "erklaerungLang": "Energiekosten sind Leistung mal Zeit mal Strompreis.\n• Jahr: 180 W · 9 h · 230 / 1.000 = 372,6 kWh\n• 4 Jahre: 372,6 kWh · 4 = 1.490,4 kWh\n• Kosten: 1.490,4 kWh · 0,38 €/kWh = 566,35 €\n• Typischer Fehler: Wer nur ein Jahr rechnet, erhält 141,59 € statt 566,35 €.\nMerke: Die Nutzungsdauer erst nach dem Jahresverbrauch hinzurechnen.",
     "verweis": "Modul 03, Abschnitt 3.3 und 3.4, Energiekosten und TCO",
     "wissenspunkt": {
       "id": "M03-energiekosten",
@@ -12907,7 +12907,7 @@
       "Gesamt: 16.000 € + 2.880 € = 18.880 €"
     ],
     "erklaerungKurz": "2.880 € Zinsen, zusammen 18.880 €.",
-    "erklaerungLang": "Bei endfälliger Tilgung wird jedes Jahr auf den vollen Betrag Zinsen gezahlt.\n• Zinsen: 16.000 € · 6 % · 3 = 2.880 €\n• Gesamt: 16.000 € + 2.880 € = 18.880 €\nMerke: Zinsen = Kreditbetrag · Zinssatz · Laufzeit.",
+    "erklaerungLang": "Bei endfälliger Tilgung wird jedes Jahr auf den vollen Betrag Zinsen gezahlt.\n• Zinsen: 16.000 € · 6 % · 3 = 2.880 €\n• Gesamt: 16.000 € + 2.880 € = 18.880 €\n• Typischer Fehler: Wer die Zinsen nur für ein Jahr rechnet, erhält 16.960 € statt 18.880 €.\nMerke: Zinsen = Kreditbetrag · Zinssatz · Laufzeit.",
     "verweis": "Modul 03, Abschnitt 3.4 – Kostenarten",
     "wissenspunkt": {
       "id": "M03-kauf-leasing",
@@ -12950,7 +12950,7 @@
       "Bei 5 V: I = 10 W / 5 V = 2 A"
     ],
     "erklaerungKurz": "0,42 A bei 24 V, aber 2 A bei 5 V.",
-    "erklaerungLang": "Bei gleicher Leistung steigt der Strom, wenn die Spannung sinkt.\n• Bei 24 V: I = 10 W / 24 V = 0,42 A\n• Bei 5 V: I = 10 W / 5 V = 2 A\nMerke: I = P / U – Kabel und Netzteil müssen den höheren Strom vertragen.",
+    "erklaerungLang": "Bei gleicher Leistung steigt der Strom, wenn die Spannung sinkt.\n• Bei 24 V: I = 10 W / 24 V = 0,42 A\n• Bei 5 V: I = 10 W / 5 V = 2 A\n• Typischer Fehler: Wer Spannung durch Leistung teilt, erhält bei 5 V nur 0,5 A statt 2 A.\nMerke: I = P / U – Kabel und Netzteil müssen den höheren Strom vertragen.",
     "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung und Leistung",
     "wissenspunkt": {
       "id": "M03-leistung-wirkungsgrad",
@@ -12989,10 +12989,10 @@
     },
     "musterweg": [
       "Verbrauch: 1.400 W · 4 h · 225 / 1.000 = 1.260 kWh",
-      "Kosten: 1.260 kWh · 0,36 €/kWh = 453,6 €"
+      "Kosten: 1.260 kWh · 0,36 €/kWh = 453,60 €"
     ],
     "erklaerungKurz": "1.260 kWh im Jahr, Kosten 453,60 €.",
-    "erklaerungLang": "Watt mal Stunden ergibt Wattstunden, durch 1.000 die kWh.\n• Verbrauch: 1.400 W · 4 h · 225 / 1.000 = 1.260 kWh\n• Kosten: 1.260 kWh · 0,36 €/kWh = 453,6 €\nMerke: Der Strompreis gilt je kWh, nicht je Watt.",
+    "erklaerungLang": "Watt mal Stunden ergibt Wattstunden, durch 1.000 die kWh.\n• Verbrauch: 1.400 W · 4 h · 225 / 1.000 = 1.260 kWh\n• Kosten: 1.260 kWh · 0,36 €/kWh = 453,60 €\n• Typischer Fehler: Wer nicht durch 1.000 teilt, erhält 453.600 € statt 453,60 €.\nMerke: Der Strompreis gilt je kWh, nicht je Watt.",
     "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung, Leistung und Energiekosten",
     "wissenspunkt": {
       "id": "M03-energiekosten",
@@ -13036,7 +13036,7 @@
       "Verlust: 652,17 W − 600 W = 52,17 W"
     ],
     "erklaerungKurz": "Aufnahme rund 652,17 W, davon 52,17 W Verlust.",
-    "erklaerungLang": "Bei gegebener Ausgangsleistung wird durch den Wirkungsgrad geteilt.\n• Eingang: 600 W / 0,92 = 652,17 W\n• Verlust: 652,17 W − 600 W = 52,17 W\nMerke: P_ein = P_aus / η – Multiplizieren wäre falsch.",
+    "erklaerungLang": "Bei gegebener Ausgangsleistung wird durch den Wirkungsgrad geteilt.\n• Eingang: 600 W / 0,92 = 652,17 W\n• Verlust: 652,17 W − 600 W = 52,17 W\n• Typischer Fehler: Wer mit 0,92 malnimmt, erhält 552 W Eingang. Das wäre weniger, als herauskommt.\nMerke: P_ein = P_aus / η – Multiplizieren wäre falsch.",
     "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung, Leistung und Wirkungsgrad",
     "wissenspunkt": {
       "id": "M03-leistung-wirkungsgrad",
@@ -13078,7 +13078,7 @@
       "Dauer: 56.000 Mbit / 400 Mbit/s = 140 s"
     ],
     "erklaerungKurz": "56.000 Mbit bei 400 Mbit/s dauern 140 s.",
-    "erklaerungLang": "Datenmenge in Bit durch Bandbreite in Bit/s ergibt Sekunden.\n• Datenmenge: 7 GB · 1.000 · 8 = 56.000 Mbit\n• Dauer: 56.000 Mbit / 400 Mbit/s = 140 s\nMerke: GB mal 8.000 ergibt Mbit.",
+    "erklaerungLang": "Datenmenge in Bit durch Bandbreite in Bit/s ergibt Sekunden.\n• Datenmenge: 7 GB · 1.000 · 8 = 56.000 Mbit\n• Dauer: 56.000 Mbit / 400 Mbit/s = 140 s\n• Typischer Fehler: Wer den Faktor 8 vergisst, erhält 17,5 s statt 140 s.\nMerke: GB mal 8.000 ergibt Mbit.",
     "verweis": "Modul 03, Abschnitt 3.3, Datenmengen und Übertragungsraten",
     "wissenspunkt": {
       "id": "M03-uebertragung",
@@ -13116,11 +13116,11 @@
       "folge": "gb/1000"
     },
     "musterweg": [
-      "14 GB · 75 = 1.050 GB",
-      "1.050 GB / 1.000 = 1,05 TB"
+      "Alle Sicherungen: 14 GB · 75 = 1.050 GB",
+      "In TB: 1.050 GB / 1.000 = 1,05 TB"
     ],
     "erklaerungKurz": "75 Sicherungen zu 14 GB ergeben 1.050 GB oder 1,05 TB.",
-    "erklaerungLang": "Bei Vollsicherungen vervielfacht sich die Datenmenge mit der Anzahl der Stände.\n• 14 GB · 75 = 1.050 GB\n• 1.050 GB / 1.000 = 1,05 TB\nMerke: Anzahl der Sicherungen mal Größe je Sicherung.",
+    "erklaerungLang": "Bei Vollsicherungen vervielfacht sich die Datenmenge mit der Anzahl der Stände.\n• Alle Sicherungen: 14 GB · 75 = 1.050 GB\n• In TB: 1.050 GB / 1.000 = 1,05 TB\n• Typischer Fehler: Wer beim Umrechnen durch 1.024 teilt, erhält 1,03 statt 1,05. Das wäre der binäre Teiler, gefragt ist dezimal.\nMerke: Anzahl der Sicherungen mal Größe je Sicherung.",
     "verweis": "Modul 03, Abschnitt 3.3, Speicherplanung und Datenmengen",
     "wissenspunkt": {
       "id": "M03-speicherbedarf",
@@ -13163,7 +13163,7 @@
       "Auslastung: 7.680 Mbit / 3.600 s = 2,13 Mbit/s"
     ],
     "erklaerungKurz": "7.680 Mbit je Stunde entsprechen im Mittel 2,13 Mbit/s.",
-    "erklaerungLang": "Die Menge je Stunde wird in Bit umgerechnet und durch 3.600 Sekunden geteilt.\n• Datenmenge: 80 · 12 MB · 8 = 7.680 Mbit je Stunde\n• Auslastung: 7.680 Mbit / 3.600 s = 2,13 Mbit/s\nMerke: Der Mittelwert sagt nichts über Lastspitzen.",
+    "erklaerungLang": "Die Menge je Stunde wird in Bit umgerechnet und durch 3.600 Sekunden geteilt.\n• Datenmenge: 80 · 12 MB · 8 = 7.680 Mbit je Stunde\n• Auslastung: 7.680 Mbit / 3.600 s = 2,13 Mbit/s\n• Typischer Fehler: Wer durch 60 statt durch 3.600 teilt, erhält 128 statt 2,13. Das sind Mbit je Minute, nicht je Sekunde.\nMerke: Der Mittelwert sagt nichts über Lastspitzen.",
     "verweis": "Modul 03, Abschnitt 3.3, Bandbreitenbedarf und Netzwerkplanung",
     "wissenspunkt": {
       "id": "M03-uebertragung",
@@ -13210,10 +13210,10 @@
     "musterweg": [
       "Tag: 0,75 kW · 16 h = 12 kWh",
       "Jahr: 12 kWh · 365 = 4.380 kWh",
-      "Kosten: 4.380 kWh · 0,31 €/kWh = 1.357,8 €"
+      "Kosten: 4.380 kWh · 0,31 €/kWh = 1.357,80 €"
     ],
     "erklaerungKurz": "12 kWh am Tag, 4.380 kWh im Jahr, 1.357,80 € Stromkosten.",
-    "erklaerungLang": "Erst Kilowatt, dann Kilowattstunden, dann Euro.\n• Tag: 0,75 kW · 16 h = 12 kWh\n• Jahr: 12 kWh · 365 = 4.380 kWh\n• Kosten: 4.380 kWh · 0,31 €/kWh = 1.357,8 €\nMerke: 1 kW = 1.000 W.",
+    "erklaerungLang": "Erst Kilowatt, dann Kilowattstunden, dann Euro.\n• Tag: 0,75 kW · 16 h = 12 kWh\n• Jahr: 12 kWh · 365 = 4.380 kWh\n• Kosten: 4.380 kWh · 0,31 €/kWh = 1.357,80 €\n• Typischer Fehler: Wer mit 24 statt 16 Stunden am Tag rechnet, erhält 2.036,70 € statt 1.357,80 €.\nMerke: 1 kW = 1.000 W.",
     "verweis": "Modul 03, Abschnitt 3.3 Berechnungen: Energie",
     "wissenspunkt": {
       "id": "M03-energiekosten",
@@ -13263,7 +13263,7 @@
       "In Minuten: 240 s / 60 = 4 min"
     ],
     "erklaerungKurz": "14.400 Mbit bei 60 Mbit/s dauern 240 s, also 4 Minuten.",
-    "erklaerungLang": "Erst in Bit umrechnen, dann durch die Bandbreite teilen.\n• Datenmenge: 1,8 GB · 1.000 · 8 = 14.400 Mbit\n• Dauer: 14.400 Mbit / 60 Mbit/s = 240 s\n• In Minuten: 240 s / 60 = 4 min\nMerke: 1 Byte = 8 Bit – das ist die häufigste Fehlerquelle.",
+    "erklaerungLang": "Erst in Bit umrechnen, dann durch die Bandbreite teilen.\n• Datenmenge: 1,8 GB · 1.000 · 8 = 14.400 Mbit\n• Dauer: 14.400 Mbit / 60 Mbit/s = 240 s\n• In Minuten: 240 s / 60 = 4 min\n• Typischer Fehler: Wer den Faktor 8 vergisst, erhält 30 s und damit 0,5 statt 4 Minuten.\nMerke: 1 Byte = 8 Bit – das ist die häufigste Fehlerquelle.",
     "verweis": "Modul 03, Abschnitt 3.3 – Übertragungsraten und Rechenbeispiele",
     "wissenspunkt": {
       "id": "M03-uebertragung",
@@ -13313,7 +13313,7 @@
       "In GB: 16.200 MB / 1.000 = 16,2 GB"
     ],
     "erklaerungKurz": "270 MB pro Tag ergeben über 60 Tage 16,2 GB.",
-    "erklaerungLang": "Redundanzfaktor und Aufbewahrungsdauer vervielfachen die Datenmenge.\n• Pro Tag: 90 MB · 3 = 270 MB\n• 60 Tage: 270 MB · 60 = 16.200 MB\n• In GB: 16.200 MB / 1.000 = 16,2 GB\nMerke: MB und GB sind dezimal: Teiler 1.000.",
+    "erklaerungLang": "Redundanzfaktor und Aufbewahrungsdauer vervielfachen die Datenmenge.\n• Pro Tag: 90 MB · 3 = 270 MB\n• 60 Tage: 270 MB · 60 = 16.200 MB\n• In GB: 16.200 MB / 1.000 = 16,2 GB\n• Typischer Fehler: Wer die dreifache Ablage vergisst, erhält 5,4 GB statt 16,2 GB.\nMerke: MB und GB sind dezimal: Teiler 1.000.",
     "verweis": "Modul 03, Abschnitt 3.3 – Übertragungsraten und Rechenbeispiele",
     "wissenspunkt": {
       "id": "M03-speicherbedarf",
@@ -13363,7 +13363,7 @@
       "TCO: 92.500 € − 9.000 € = 83.500 €"
     ],
     "erklaerungKurz": "Nach Abzug des Restwerts betragen die TCO 83.500 €.",
-    "erklaerungLang": "TCO = Anschaffung + Betrieb + Entsorgung − Restwert.\n• Betrieb: 7.500 € · 5 = 37.500 €\n• Anschaffung + Betrieb: 55.000 € + 37.500 € = 92.500 €\n• TCO: 92.500 € − 9.000 € = 83.500 €\nMerke: Der Restwert mindert die Kosten.",
+    "erklaerungLang": "TCO = Anschaffung + Betrieb + Entsorgung − Restwert.\n• Betrieb: 7.500 € · 5 = 37.500 €\n• Anschaffung + Betrieb: 55.000 € + 37.500 € = 92.500 €\n• TCO: 92.500 € − 9.000 € = 83.500 €\n• Typischer Fehler: Wer den Restwert addiert statt ihn abzuziehen, erhält 101.500 € statt 83.500 €.\nMerke: Der Restwert mindert die Kosten.",
     "verweis": "Modul 03, Abschnitt 3.4 – Total Cost of Ownership (TCO)",
     "wissenspunkt": {
       "id": "M03-kauf-leasing",
@@ -13413,7 +13413,7 @@
       "Anteil: 78 W / 650 W · 100 = 12 %"
     ],
     "erklaerungKurz": "572 W werden abgegeben, 78 W (12 %) werden zu Wärme.",
-    "erklaerungLang": "Der Verlustanteil ist 100 % minus Wirkungsgrad.\n• Ausgang: 650 W · 0,88 = 572 W\n• Verlust: 650 W − 572 W = 78 W\n• Anteil: 78 W / 650 W · 100 = 12 %\nMerke: Verlustleistung entsteht als Abwärme, die die Kühlung abführen muss.",
+    "erklaerungLang": "Der Verlustanteil ist 100 % minus Wirkungsgrad.\n• Ausgang: 650 W · 0,88 = 572 W\n• Verlust: 650 W − 572 W = 78 W\n• Anteil: 78 W / 650 W · 100 = 12 %\n• Typischer Fehler: Wer 650 W durch 0,88 teilt, erhält 738,64 W Ausgangsleistung. Das wäre mehr, als hineingeht.\nMerke: Verlustleistung entsteht als Abwärme, die die Kühlung abführen muss.",
     "verweis": "Modul 03, Abschnitt 3.3 Berechnungen: Energie",
     "wissenspunkt": {
       "id": "M03-leistung-wirkungsgrad",
@@ -13465,7 +13465,7 @@
       "Vorsprung B: 11,5 TiB − 10,91 TiB = 0,59 TiB; nur B fasst die 11 TiB"
     ],
     "erklaerungKurz": "A hat nur 10,91 TiB und reicht nicht; B liegt 0,59 TiB darüber.",
-    "erklaerungLang": "Angaben in TB und TiB müssen vor dem Vergleich auf dieselbe Einheit gebracht werden.\n• Gerät A: 12 · 10^12 = 12.000.000.000.000 Byte\n• In TiB: 12.000.000.000.000 Byte / 2^40 = 10,91 TiB\n• Vorsprung B: 11,5 TiB − 10,91 TiB = 0,59 TiB; nur B fasst die 11 TiB\nMerke: TB rechnet mit 1.000er-, TiB mit 1.024er-Schritten.",
+    "erklaerungLang": "Angaben in TB und TiB müssen vor dem Vergleich auf dieselbe Einheit gebracht werden.\n• Gerät A: 12 · 10^12 = 12.000.000.000.000 Byte\n• In TiB: 12.000.000.000.000 Byte / 2^40 = 10,91 TiB\n• Vorsprung B: 11,5 TiB − 10,91 TiB = 0,59 TiB; nur B fasst die 11 TiB\n• Typischer Fehler: Wer TB und TiB gleichsetzt, sieht A mit 12 zu 11,5 vorn und wählt das zu kleine Gerät.\nMerke: TB rechnet mit 1.000er-, TiB mit 1.024er-Schritten.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen",
     "wissenspunkt": {
       "id": "M03-praefixe-rechnen",
@@ -13503,11 +13503,11 @@
       "folge": "5400/diff"
     },
     "musterweg": [
-      "Unterschied: 0,35 € − 0,05 € = 0,3 € je Auswertung",
-      "Gleichstand: 5.400 € / 0,3 € = 18.000 Auswertungen"
+      "Unterschied: 0,35 € − 0,05 € = 0,30 € je Auswertung",
+      "Gleichstand: 5.400 € / 0,30 € = 18.000 Auswertungen"
     ],
     "erklaerungKurz": "Ab mehr als 18.000 Auswertungen ist der Kauf (A) günstiger.",
-    "erklaerungLang": "Der Kaufpreis muss durch die Ersparnis je Auswertung wieder hereingeholt werden.\n• Unterschied: 0,35 € − 0,05 € = 0,3 € je Auswertung\n• Gleichstand: 5.400 € / 0,3 € = 18.000 Auswertungen\nMerke: Gleichstand: Fixkosten geteilt durch den Unterschied der variablen Kosten.",
+    "erklaerungLang": "Der Kaufpreis muss durch die Ersparnis je Auswertung wieder hereingeholt werden.\n• Unterschied: 0,35 € − 0,05 € = 0,30 € je Auswertung\n• Gleichstand: 5.400 € / 0,30 € = 18.000 Auswertungen\n• Typischer Fehler: Wer die 0,05 € bei Angebot A vergisst und durch 0,35 € teilt, erhält rund 15.429 statt 18.000 Auswertungen.\nMerke: Gleichstand: Fixkosten geteilt durch den Unterschied der variablen Kosten.",
     "verweis": "Modul 03, Abschnitt 3.4 – Break-even-Punkt",
     "wissenspunkt": {
       "id": "M03-kostenarten",
@@ -13549,7 +13549,7 @@
       "Wertschöpfung: 1.250.000 € − 700.000 € = 550.000 €"
     ],
     "erklaerungKurz": "Wertschöpfung 550.000 € bei 700.000 € Vorleistungen.",
-    "erklaerungLang": "Wertschöpfung ist Gesamtleistung minus von außen bezogene Leistungen.\n• Vorleistungen: 520.000 € + 180.000 € = 700.000 €\n• Wertschöpfung: 1.250.000 € − 700.000 € = 550.000 €\nMerke: Vorleistungen werden abgezogen, nie addiert.",
+    "erklaerungLang": "Wertschöpfung ist Gesamtleistung minus von außen bezogene Leistungen.\n• Vorleistungen: 520.000 € + 180.000 € = 700.000 €\n• Wertschöpfung: 1.250.000 € − 700.000 € = 550.000 €\n• Typischer Fehler: Wer die Fremdleistungen vergisst, erhält 730.000 € statt 550.000 €.\nMerke: Vorleistungen werden abgezogen, nie addiert.",
     "verweis": "Modul 03, Abschnitt 3.4 – Wertschöpfung",
     "wissenspunkt": {
       "id": "M03-wertschoepfung",
@@ -13592,7 +13592,7 @@
       "GiB: 750.000.000.000 Byte / 2^30 = 698,49 GiB"
     ],
     "erklaerungKurz": "750 GB werden als 698,49 GiB angezeigt – reiner Umrechnungseffekt, kein Fehler.",
-    "erklaerungLang": "Hersteller rechnen dezimal, das Betriebssystem binär.\n• Byte: 750 · 10^9 = 750.000.000.000 Byte\n• GiB: 750.000.000.000 Byte / 2^30 = 698,49 GiB\nMerke: 1 GiB = 2^30 Byte = 1.073.741.824 Byte.",
+    "erklaerungLang": "Hersteller rechnen dezimal, das Betriebssystem binär.\n• Byte: 750 · 10^9 = 750.000.000.000 Byte\n• GiB: 750.000.000.000 Byte / 2^30 = 698,49 GiB\n• Typischer Fehler: Wer nur einmal mit 1.024 rechnet (750 · 1.000 / 1.024), erhält 732,42 GiB statt 698,49 GiB.\nMerke: 1 GiB = 2^30 Byte = 1.073.741.824 Byte.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen",
     "wissenspunkt": {
       "id": "M03-praefixe-rechnen",
@@ -13633,10 +13633,10 @@
     "musterweg": [
       "6 TB: 6 · 10^12 = 6.000.000.000.000 Byte",
       "1 GiB = 2^30 = 1.073.741.824 Byte",
-      "6.000.000.000.000 Byte / 1.073.741.824 = 5.587,9 GiB"
+      "Anzeige: 6.000.000.000.000 Byte / 1.073.741.824 = 5.587,9 GiB"
     ],
     "erklaerungKurz": "6 TB erscheinen als 5.587,9 GiB.",
-    "erklaerungLang": "Binäre Präfixe teilen durch Zweierpotenzen.\n• 6 TB: 6 · 10^12 = 6.000.000.000.000 Byte\n• 1 GiB = 2^30 = 1.073.741.824 Byte\n• 6.000.000.000.000 Byte / 1.073.741.824 = 5.587,9 GiB\nMerke: TB ist 10^12, GiB ist 2^30.",
+    "erklaerungLang": "Binäre Präfixe teilen durch Zweierpotenzen.\n• 6 TB: 6 · 10^12 = 6.000.000.000.000 Byte\n• 1 GiB = 2^30 = 1.073.741.824 Byte\n• Anzeige: 6.000.000.000.000 Byte / 1.073.741.824 = 5.587,9 GiB\n• Typischer Fehler: Wer durch 2^40 teilt, erhält 5,46. Das sind TiB, nicht GiB.\nMerke: TB ist 10^12, GiB ist 2^30.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen",
     "wissenspunkt": {
       "id": "M03-praefixe-rechnen",
@@ -13686,7 +13686,7 @@
       "Mbit: 5.120.000.000 Bit / 10^6 = 5.120 Mbit"
     ],
     "erklaerungKurz": "640 MB sind 5.120 Mbit.",
-    "erklaerungLang": "Byte mal 8 ergibt Bit.\n• Byte: 640 · 10^6 = 640.000.000 Byte\n• Bit: 640.000.000 · 8 = 5.120.000.000 Bit\n• Mbit: 5.120.000.000 Bit / 10^6 = 5.120 Mbit\nMerke: Kurzform: MB · 8 = Mbit.",
+    "erklaerungLang": "Byte mal 8 ergibt Bit.\n• Byte: 640 · 10^6 = 640.000.000 Byte\n• Bit: 640.000.000 · 8 = 5.120.000.000 Bit\n• Mbit: 5.120.000.000 Bit / 10^6 = 5.120 Mbit\n• Typischer Fehler: Wer durch 8 teilt statt malzunehmen, erhält 80 Mbit statt 5.120 Mbit.\nMerke: Kurzform: MB · 8 = Mbit.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen",
     "wissenspunkt": {
       "id": "M03-praefixe-rechnen",
