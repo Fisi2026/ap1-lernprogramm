@@ -83,3 +83,5 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Oktette allein trennen nichts** (P03: M04-118): Punkte werden zu Leerzeichen. „.192“ trifft jede 192.168-Adresse, „.255“ jede Maske, „.64“ auch „64 Adressen“. Nur Oktette verlangen, die sonst nirgends vorkommen.
 - **Überschrift statt Inhalt** (P03: M04-206, M04-106): „Entität“, „Attribute“ oder „Schreibtischtest“ als Pflichtbegriff lobt das Etikett und straft die richtige Lösung ohne Etikett. Den Inhalt verlangen.
 - **Pflichtbegriffe nach dem Ändern gegen fremde Musterlösungen prüfen** (P03): `bash tools/suite.sh freitext`. Einzelne Ziffern und Wörter wie „anderes Netz“ treffen dort schnell.
+- **Kurzer Stamm trifft fremde Wörter** (P04): „Vertrag“ trifft „vertraulich“, „Router“ trifft „Route“, „Prüfer“ trifft „prüfen“, „Schloss“ trifft „Schlüssel“, „Nachweis“ und „Beleg“ treffen über die Synonymliste „Protokoll“. Vor dem Eintragen den Fragetext selbst als Antwort durchschicken: Er darf keinen Punkt bringen.
+- **„auch“, „nur“, „nach“, „nicht“ zählen im Mehrwort-Begriff nicht mit** (P04: M04-316, M04-565): „auch im WLAN“ trifft jedes „WLAN“, „nach 8 Stunden“ jedes „8 Stunden“.

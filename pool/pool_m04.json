@@ -6378,14 +6378,40 @@
               "schnell",
               "startklar",
               "keine eigene Hardware",
-              "Abo",
-              "sofort"
+              "sofort",
+              "gleich loslegen",
+              "direkt loslegen",
+              "direkt nutzen",
+              "sofort nutzbar",
+              "keine Hardware",
+              "keine eigenen Server",
+              "kein eigener Server",
+              "keine teure Hardware",
+              "keine Anschaffung",
+              "nichts installieren",
+              "keine Installation",
+              "Anbieter kümmert",
+              "Wartung Anbieter",
+              "wenig Aufwand",
+              "kein Aufwand",
+              "geringer Aufwand",
+              "einfach zu starten",
+              "immer aktuell",
+              "günstiger Einstieg",
+              "geringe Anfangskosten",
+              "günstig am Anfang",
+              "skalierbar",
+              "Anbieter pflegt",
+              "neueste Modell",
+              "kümmert sich der Anbieter",
+              "Fernzugriff",
+              "von überall"
             ]
           ]
         },
         {
           "id": "p2",
-          "text": "Cloud – Nachteil: vertrauliche Eingaben verlassen das Unternehmen, Gefahr der Nutzung zum Training",
+          "text": "Cloud – Nachteil: vertrauliche Eingaben verlassen das Unternehmen (Gefahr der Nutzung zum Training), dauerhafte Abo-Kosten oder Abhängigkeit vom Internet",
           "punkte": 1,
           "begriffe": [
             [
@@ -6393,20 +6419,83 @@
               "Training",
               "trainier",
               "Datenabfluss",
-              "Anbieter"
+              "aus der Hand",
+              "außer Haus",
+              "fremden Servern",
+              "fremde Server",
+              "fremden Server",
+              "fremder Server",
+              "landen beim",
+              "nach draußen",
+              "an Dritte",
+              "an fremde Firma",
+              "Daten raus",
+              "Daten im Internet",
+              "Kontrolle verlieren",
+              "keine Kontrolle",
+              "weiß nicht was mit den Daten",
+              "Daten gehen",
+              "auf anderen Servern",
+              "Datenschutz Risiko",
+              "Datenschutzrisiko",
+              "Datenschutz problematisch",
+              "beim Anbieter",
+              "zum Anbieter",
+              "Abhängigkeit vom Anbieter",
+              "nicht in unserer Hand",
+              "Daten Hand",
+              "laufende Kosten",
+              "monatliche Kosten",
+              "Abokosten",
+              "dauerhafte Kosten",
+              "Internet nötig",
+              "Internetverbindung nötig",
+              "ohne Internet",
+              "braucht Internet",
+              "Internetausfall"
             ]
           ]
         },
         {
           "id": "p3",
-          "text": "Lokal – Vorteil: die Daten bleiben im Haus",
+          "text": "Lokal – Vorteil: die Daten bleiben im Haus, unabhängig von Anbieter und Internet",
           "punkte": 1,
           "begriffe": [
             [
               "bleiben im Haus",
-              "im eigenen Haus",
               "im Haus",
-              "Daten bleiben"
+              "Daten bleiben",
+              "Daten im eigenen",
+              "bleibt im Haus",
+              "bleibt alles im",
+              "bleibt alles intern",
+              "Daten intern",
+              "bleiben intern",
+              "volle Kontrolle",
+              "eigene Kontrolle",
+              "Kontrolle über Daten",
+              "verlassen Haus nicht",
+              "verlassen die Firma nicht",
+              "nichts nach draußen",
+              "bei uns",
+              "in der Firma bleiben",
+              "im eigenen Netz",
+              "im Unternehmen bleiben",
+              "bleiben im Unternehmen",
+              "bleibt im Unternehmen",
+              "bleiben in der Firma",
+              "bleibt in der Firma",
+              "verlässt nichts",
+              "nichts verlässt",
+              "nichts Firmennetz verlässt",
+              "keine Abokosten",
+              "keine Abo-Kosten",
+              "keine laufenden Lizenzkosten",
+              "unabhängig vom Internet",
+              "offline",
+              "unabhängig vom Anbieter",
+              "selbst anpassen",
+              "frei anpassbar"
             ]
           ]
         },
@@ -6416,11 +6505,46 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Hardware",
               "Grafikprozessor",
               "GPU",
               "eigener Betrieb",
-              "Betrieb"
+              "eigene Server",
+              "eigenen Server",
+              "starke Rechner",
+              "starker Rechner",
+              "teure Technik",
+              "teure Rechner",
+              "teure Server",
+              "teuren Server",
+              "Grafikkarte",
+              "Grafikkarten",
+              "selbst betreiben",
+              "selber betreiben",
+              "selbst warten",
+              "selber warten",
+              "selbst kümmern",
+              "selber kümmern",
+              "Wartungsaufwand",
+              "Fachpersonal",
+              "Know-how",
+              "hohe Anschaffungskosten",
+              "teurer Anschaffung",
+              "hohe Investition",
+              "eigenes Personal",
+              "teuer am Anfang",
+              "Leistungsfähige Rechner",
+              "muss man warten",
+              "leistungsfähige Hardware",
+              "teure Hardware",
+              "starke Hardware",
+              "eigene Hardware nötig",
+              "Hardware kaufen",
+              "Hardware anschaffen",
+              "Hardware selbst",
+              "eigener Hardware",
+              "Betrieb selbst",
+              "Hardware nötig",
+              "Hardware braucht"
             ]
           ]
         },
@@ -6434,7 +6558,29 @@
               "empfehle",
               "lokale Lösung",
               "On-Premises",
-              "Vertrag"
+              "würde nehmen",
+              "nehme",
+              "würde ich",
+              "ich würde",
+              "rate zu",
+              "rate ich",
+              "empfohlen",
+              "Empfehle",
+              "im Haus nehmen",
+              "lokal weil",
+              "lokal wegen",
+              "Inhouse",
+              "eigene Lösung wegen",
+              "sinnvoller",
+              "besser geeignet",
+              "Entscheidung",
+              "mein Tipp",
+              "meine Wahl",
+              "deshalb lokal",
+              "daher lokal",
+              "fällt die Wahl",
+              "vertraglich",
+              "Vertrag mit Anbieter"
             ]
           ]
         }
@@ -7472,7 +7618,22 @@
               "Kunde",
               "Auftragnehmer",
               "Dienstleister",
-              "Ersteller"
+              "Ersteller",
+              "Auftragnehmers",
+              "wer schreibt",
+              "geschrieben von",
+              "schreibt Firma",
+              "vom Kunden",
+              "Kunden",
+              "Käufer",
+              "Lieferant",
+              "Anbieter",
+              "IT-Firma",
+              "Softwarefirma",
+              "Verfasser",
+              "Hersteller",
+              "Entwickler",
+              "Besteller"
             ]
           ]
         },
@@ -7486,21 +7647,56 @@
               "Anforderungen",
               "technische",
               "Realisierung",
-              "Lösung"
+              "Lösung",
+              "was gebraucht wird",
+              "was und wie",
+              "was wie",
+              "Wünsche",
+              "Wunsch",
+              "Wunschliste",
+              "gewünscht",
+              "wie es gemacht",
+              "wie umgesetzt",
+              "wie genau",
+              "was Kunde will",
+              "umgesetzt",
+              "lösen",
+              "gelöst",
+              "Forderungen",
+              "grob genau",
+              "grob detailliert",
+              "detailliert",
+              "allgemein",
+              "Detailtiefe"
             ]
           ]
         },
         {
           "id": "p3",
-          "text": "Verbindlichkeit: Lastenheft ist Orientierung, Pflichtenheft Vertragsbestandteil und bindend",
+          "text": "Verbindlichkeit und Zeitpunkt: Lastenheft kommt zuerst und ist Orientierung, Pflichtenheft folgt und ist als Vertragsbestandteil verbindlich",
           "punkte": 2,
           "begriffe": [
             [
               "Vertragsbestandteil",
               "verbindlich",
               "bindend",
-              "Vertrag",
-              "Verbindlichkeit"
+              "Verbindlichkeit",
+              "verpflichtend",
+              "rechtlich",
+              "unterschrieben",
+              "Ausschreibung",
+              "baut auf",
+              "vereinbart",
+              "unverbindlich",
+              "Angebot einholen",
+              "Angebote einholen",
+              "Lastenheft zuerst",
+              "Pflichtenheft danach",
+              "Lastenheft kommt zuerst",
+              "Bestandteil des Vertrags",
+              "Vertragspartner",
+              "vertragliche Grundlage",
+              "vertraglich"
             ]
           ]
         }
@@ -7764,15 +7960,50 @@
         [
           "m:n",
           "viele-zu-vielen",
-          "n:m"
+          "n:m",
+          "viele zu viele",
+          "n zu m",
+          "m zu n",
+          "viele zu vielen"
         ],
         [
-          "mehreren Projekten",
-          "mehrere Mitarbeiter"
+          "beide Richtungen",
+          "beiden Richtungen",
+          "beiden Seiten",
+          "beide Seiten",
+          "umgekehrt",
+          "andersrum",
+          "andersherum",
+          "mehrere Projekte mehrere Mitarbeiter",
+          "mehreren Projekten mehrere Mitarbeiter",
+          "viele Projekte viele Mitarbeiter",
+          "mehrere Leute",
+          "viele Leute",
+          "jeweils mehrere",
+          "auf beiden",
+          "beidseitig"
         ],
         [
           "Zwischentabelle",
-          "Fremdschlüssel"
+          "Verknüpfungstabelle",
+          "Zuordnungstabelle",
+          "Verbindungstabelle",
+          "dritte Tabelle",
+          "zusätzliche Tabelle",
+          "extra Tabelle",
+          "Hilfstabelle",
+          "Kreuztabelle",
+          "Beziehungstabelle",
+          "Koppeltabelle",
+          "weitere Tabelle",
+          "Tabelle dazwischen",
+          "Assoziationstabelle",
+          "zwei Fremdschlüssel",
+          "zwei Fremdschlüsseln",
+          "beiden Fremdschlüsseln",
+          "beiden Fremdschlüssel",
+          "beide Schlüssel",
+          "IDs von beiden"
         ]
       ],
       "kuer": [
@@ -8050,7 +8281,36 @@
               "implizite Vertrauenswürdigkeit",
               "kein Vertrauen",
               "niemandem vertraut",
-              "Sicherheitsmodell"
+              "keinem vertrauen",
+              "keinem vertraut",
+              "niemandem vertrauen",
+              "niemanden vertraut",
+              "niemandem automatisch",
+              "niemand vertraut",
+              "vertraut niemandem",
+              "vertraut keinem",
+              "vertraut man keinem",
+              "vertraut man niemandem",
+              "nicht automatisch vertraut",
+              "grundsätzlich misstraut",
+              "misstrauen",
+              "misstraut",
+              "nichts vertraut",
+              "traue niemandem",
+              "null Vertrauen",
+              "Vertrauen niemand",
+              "traut keinem",
+              "traut man keinem",
+              "traut man niemandem",
+              "automatisch vertrauenswürdig",
+              "blind vertraut",
+              "vertraue niemandem",
+              "nie vertrauen",
+              "niemals vertrauen",
+              "kein Gerät vertraut",
+              "nicht als sicher",
+              "gelten nicht als sicherer",
+              "gilt nicht als sicher"
             ]
           ]
         },
@@ -8064,7 +8324,29 @@
               "autorisiert",
               "überprüft",
               "geprüft",
-              "Authentifizierung"
+              "Authentifizierung",
+              "jedes Mal",
+              "jedes mal prüfen",
+              "jeder Zugriff",
+              "jeden Zugriff",
+              "jede Anfrage",
+              "bei jedem Zugriff",
+              "immer wieder prüfen",
+              "immer geprüft",
+              "ständig geprüft",
+              "kontrolliert",
+              "ausweisen",
+              "nachweisen",
+              "neu anmelden",
+              "erneut anmelden",
+              "identifizieren",
+              "legitimieren",
+              "Anmeldung geprüft",
+              "MFA",
+              "Zwei-Faktor",
+              "überprüfen",
+              "bestätigen",
+              "verifiziert"
             ]
           ]
         },
@@ -8074,34 +8356,67 @@
           "punkte": 1,
           "begriffe": [
             [
-              "WLAN",
-              "VPN",
-              "verbunden"
+              "obwohl im WLAN",
+              "obwohl VPN",
+              "trotz VPN",
+              "trotz WLAN",
+              "auch innerhalb",
+              "WLAN reicht nicht",
+              "VPN reicht nicht",
+              "obwohl verbunden",
+              "schon im VPN drin",
+              "WLAN allein reicht",
+              "VPN allein reicht",
+              "WLAN genügt nicht",
+              "VPN genügt nicht",
+              "macht keinen Unterschied",
+              "kein automatisches Vertrauen",
+              "nicht automatisch vertrauenswürdig",
+              "egal ob geprüft",
+              "egal woher geprüft",
+              "eingewählt trotzdem",
+              "verbunden trotzdem",
+              "auch intern geprüft",
+              "gelten nicht als sicher",
+              "gelten nicht als sicherer",
+              "gilt nicht als sicher"
             ]
           ]
         },
         {
           "id": "p4",
-          "text": "Geprüft werden z. B. Nutzer-ID, Gerätestatus, Ort und Zeit",
+          "text": "Geprüft werden z. B. Nutzer-ID, Gerätestatus, Ort und Zeit; Zugriff nur auf das Nötige",
           "punkte": 1,
           "begriffe": [
             [
               "Gerätestatus",
               "Nutzer-ID",
               "Standort",
-              "Ort und Zeit"
-            ]
-          ]
-        },
-        {
-          "id": "p5",
-          "text": "Abgrenzung zur alten Perimeter-Sicherheit („wer im VPN ist, darf alles“)",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "Perimeter",
-              "Perimeter-Sicherheit",
-              "darf alles"
+              "Ort und Zeit",
+              "Benutzer Gerät",
+              "Nutzer Gerät",
+              "Person Gerät",
+              "wer Gerät",
+              "Gerät aktuell",
+              "Identität Gerät",
+              "Zustand Gerät",
+              "Gerät sicher",
+              "Identität",
+              "Rechte",
+              "nur das Nötigste",
+              "nur was er braucht",
+              "nur was man braucht",
+              "nur Zugriff",
+              "geringste Rechte",
+              "minimale Rechte",
+              "nur auf das",
+              "nur die Ressourcen",
+              "nur freigegebene",
+              "Passwort Gerät",
+              "Uhrzeit",
+              "freigeschaltet",
+              "nur die Anwendungen",
+              "genau die Anwendungen"
             ]
           ]
         }
@@ -8373,18 +8688,29 @@
           "begriffe": [
             [
               "ipconfig",
-              "ifconfig"
+              "ifconfig",
+              "ip a",
+              "ip addr",
+              "ip address",
+              "eigene IP",
+              "IP-Konfiguration",
+              "eigene Adresse"
             ]
           ]
         },
         {
           "id": "p2",
-          "text": "169.254.x.x deutet auf ein DHCP-Problem",
+          "text": "Zwischenschritt: Gateway anpingen (eigene Adresse 169.254.x.x hieße: kein DHCP-Server erreichbar)",
           "punkte": 1,
           "begriffe": [
             [
               "169.254",
-              "DHCP"
+              "Gateway",
+              "127.0.0.1",
+              "localhost",
+              "Loopback",
+              "Router anpingen",
+              "ping Router"
             ]
           ]
         },
@@ -8393,7 +8719,12 @@
           "text": "ping zum Server: Erreichbarkeit prüfen",
           "punkte": 1,
           "begriffe": [
-            "ping"
+            [
+              "ping",
+              "anpingen",
+              "pingen",
+              "angepingt"
+            ]
           ]
         },
         {
@@ -8403,7 +8734,12 @@
           "begriffe": [
             [
               "tracert",
-              "traceroute"
+              "traceroute",
+              "trace",
+              "Weg verfolgen",
+              "Route verfolgen",
+              "pathping",
+              "mtr"
             ]
           ]
         },
@@ -8414,18 +8750,30 @@
           "begriffe": [
             [
               "nslookup",
-              "DNS"
+              "DNS",
+              "Namensauflösung",
+              "Namen auflösen",
+              "Name aufgelöst",
+              "dig"
             ]
           ]
         },
         {
           "id": "p6",
-          "text": "Bei Firewall-Verdacht: arp -a und die Firewall-Regeln am Server prüfen",
+          "text": "Bei Firewall- oder Dienstverdacht: arp -a, Port und Firewall-Regeln am Server prüfen",
           "punkte": 1,
           "begriffe": [
             [
               "Firewall",
-              "arp"
+              "arp",
+              "Test-NetConnection",
+              "telnet",
+              "Ports prüfen",
+              "Port offen",
+              "Port erreichbar",
+              "netstat",
+              "Dienst läuft",
+              "Port"
             ]
           ]
         }
@@ -9704,13 +10052,36 @@
       "punkte": [
         {
           "id": "p1",
-          "text": "Mangel 1 – verletztes Prinzip: Selbstbeschreibungsfähigkeit (ISO 9241-110)",
+          "text": "Mangel 1 – verletztes Prinzip: Software-Ergonomie, genauer Selbstbeschreibungsfähigkeit (ISO 9241-110)",
           "punkte": 1,
           "begriffe": [
             [
               "Selbstbeschreibungsfähigkeit",
               "Selbstbeschreibungsfähig",
-              "ISO 9241-110"
+              "ISO 9241-110",
+              "selbsterklärend",
+              "selbsterklärende",
+              "nicht selbsterklärend",
+              "selbstbeschreibend",
+              "Erwartungskonformität",
+              "verständlich",
+              "Verständlichkeit",
+              "Benutzerführung",
+              "Benutzerfreundlichkeit",
+              "Usability",
+              "nicht erkennbar",
+              "nicht klar",
+              "Nutzer weiß nicht",
+              "User weiß nicht",
+              "Ergonomie Stern",
+              "Ergonomie Sternchen",
+              "Ergonomie kennzeichnen",
+              "Ergonomie markieren",
+              "Ergonomie Pflicht dazuschreiben",
+              "Ergonomie hervorheben",
+              "Ergonomie Pflichtfeld",
+              "Ergonomie Pflichtfelder",
+              "Ergonomie Mangel 1"
             ]
           ]
         },
@@ -9723,7 +10094,24 @@
               "Stern",
               "Legende",
               "Pflichtfelder kennzeichnen",
-              "Pflichtfelder markieren"
+              "Pflichtfelder markieren",
+              "Sternchen",
+              "markieren",
+              "mit Stern",
+              "rot umranden",
+              "Hinweis Pflichtfeld",
+              "Pflichtfelder hervorheben",
+              "hervorheben",
+              "Pflicht dranschreiben",
+              "Pflichtfeld schreiben",
+              "umrahmen",
+              "umranden",
+              "Feld einfärben",
+              "mit Hinweis kennzeichnen",
+              "Pflichtfeld hinschreiben",
+              "Pflicht dazuschreiben",
+              "farbig markieren",
+              "rot markieren"
             ]
           ]
         },
@@ -9736,7 +10124,20 @@
               "Barrierefreiheit",
               "barrierefrei",
               "nur über Farbe",
-              "Rot-Grün-Sehschwäche"
+              "Rot-Grün-Sehschwäche",
+              "Farbenblinde",
+              "farbenblind",
+              "Farbenblinden",
+              "Farbenblindheit",
+              "Farbfehlsichtig",
+              "Farbfehlsichtige",
+              "Rot-Grün-Schwäche",
+              "Sehschwäche",
+              "Rotgrün",
+              "Rot-Grün-Blinde",
+              "Zugänglichkeit",
+              "Barrierefrei",
+              "nicht barrierefrei"
             ]
           ]
         },
@@ -9749,18 +10150,65 @@
               "zusätzlich Text",
               "Text ergänzen",
               "Symbole",
-              "Beschriftung"
+              "Beschriftung",
+              "Text dazu",
+              "Text daneben",
+              "Wort dazu",
+              "Wort daneben",
+              "dazuschreiben",
+              "danebenschreiben",
+              "dranschreiben",
+              "Status schreiben",
+              "Status als Text",
+              "als Text",
+              "mit Text",
+              "Symbol",
+              "Icon",
+              "Icons",
+              "Haken",
+              "Häkchen",
+              "offen erledigt",
+              "offen geschlossen",
+              "ausschreiben",
+              "Text anzeigen",
+              "Beschriften",
+              "beschriftet",
+              "offen gelöst",
+              "Statustext"
             ]
           ]
         },
         {
           "id": "p5",
-          "text": "Mangel 3 – verletztes Prinzip: Fehlertoleranz bzw. Steuerbarkeit",
+          "text": "Mangel 3 – verletztes Prinzip: Software-Ergonomie, genauer Fehlertoleranz bzw. Steuerbarkeit",
           "punkte": 1,
           "begriffe": [
             [
               "Fehlertoleranz",
-              "Steuerbarkeit"
+              "Steuerbarkeit",
+              "Fehlertolerant",
+              "fehlertolerante",
+              "Robustheit gegen Benutzungsfehler",
+              "Robustheit",
+              "versehentlich",
+              "aus Versehen",
+              "Fehlbedienung",
+              "verzeiht",
+              "Datenverlust",
+              "Schutz vor Fehlern",
+              "Fehlerrobustheit",
+              "Nutzerfehler",
+              "Ergonomie Sicherheitsabfrage",
+              "Ergonomie Bestätigung",
+              "Ergonomie nachfragen",
+              "Ergonomie Warnung",
+              "Ergonomie Rückfrage einbauen",
+              "Ergonomie Dialog",
+              "Ergonomie Rückgängig",
+              "Ergonomie Popup",
+              "Ergonomie Abbrechen",
+              "Ergonomie Button",
+              "Ergonomie Mangel 3"
             ]
           ]
         },
@@ -9771,9 +10219,28 @@
           "begriffe": [
             [
               "Sicherheitsabfrage",
-              "Rückfrage",
-              "Entwurf",
-              "Wiederherstellen"
+              "Wiederherstellen",
+              "Wirklich abbrechen",
+              "wirklich verwerfen",
+              "wirklich löschen",
+              "sind Sie sicher",
+              "Bist du sicher",
+              "nachfragen",
+              "Nachfrage",
+              "Bestätigung",
+              "Bestätigungsdialog",
+              "bestätigen",
+              "Dialog",
+              "Rückgängig",
+              "zwischenspeichern",
+              "Zwischenspeicherung",
+              "Popup",
+              "Pop-up",
+              "Meldung wirklich",
+              "Warnung",
+              "Abfrage",
+              "Entwurf speichern",
+              "als Entwurf"
             ]
           ]
         },
@@ -9785,7 +10252,15 @@
             [
               "Corporate Identity",
               "Corporate Design",
-              "Erscheinungsbild"
+              "Erscheinungsbild",
+              "einheitliches Aussehen",
+              "einheitliches Auftreten",
+              "einheitlicher Auftritt",
+              "Wiedererkennung",
+              "Wiedererkennungswert",
+              "Firmenauftritt",
+              "einheitlich",
+              "CI"
             ]
           ]
         },
@@ -9797,8 +10272,25 @@
             [
               "Styleguide",
               "Firmenfarben",
-              "Logo",
-              "Schriftarten"
+              "Schriftarten",
+              "eigenes Logo",
+              "eigene Logo",
+              "eigenen Farben",
+              "eigene Farben",
+              "richtige Logo",
+              "richtige Logo einsetzen",
+              "richtigen Logo",
+              "Hausfarben",
+              "Style-Guide",
+              "Firmenlogo",
+              "Logo austauschen",
+              "Logo tauschen",
+              "Farben anpassen",
+              "Gestaltungsrichtlinien",
+              "CD-Vorgaben",
+              "Logo einbauen",
+              "Design-Vorlage",
+              "richtigen Farben"
             ]
           ]
         }

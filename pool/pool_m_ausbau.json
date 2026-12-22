@@ -887,7 +887,23 @@
               "ping -t",
               "Dauerping",
               "längeren Zeitraum",
-              "Paketverlust"
+              "Paketverlust",
+              "Ping laufen lassen",
+              "Ping laufen",
+              "durchgehend pingen",
+              "dauerhaft pingen",
+              "Dauerhafter Ping",
+              "ständig pingen",
+              "mehrere Stunden",
+              "über Stunden",
+              "Pakete verloren",
+              "Pakete gehen verloren",
+              "verlorene Pakete",
+              "Zeitüberschreitung",
+              "Antwortzeiten",
+              "Ping lange",
+              "Ping Endlosschleife",
+              "länger laufen"
             ]
           ]
         },
@@ -898,7 +914,16 @@
           "begriffe": [
             [
               "tracert",
-              "traceroute"
+              "traceroute",
+              "pathping",
+              "mtr",
+              "auf dem Weg",
+              "Weg zum Server",
+              "welcher Hop",
+              "welchem Hop",
+              "welcher Station",
+              "welcher Stelle",
+              "Strecke"
             ]
           ]
         },
@@ -910,7 +935,11 @@
             [
               "netstat",
               "TIME_WAIT",
-              "Verbindungen"
+              "offene Ports",
+              "Verbindungen anzeigen",
+              "offene Verbindungen",
+              "Verbindungsstatus",
+              "zu viele Verbindungen"
             ]
           ]
         },
@@ -925,7 +954,24 @@
               "CPU",
               "RAM",
               "Lastspitzen",
-              "Ressourcenmonitor"
+              "Ressourcenmonitor",
+              "Task-Manager",
+              "Taskmanager",
+              "überlastet",
+              "Überlastung",
+              "Last",
+              "Prozessor",
+              "Speicher",
+              "Arbeitsspeicher",
+              "ausgelastet",
+              "Server voll",
+              "Performance Monitor",
+              "Perfmon",
+              "Leistungsüberwachung",
+              "Leistungsmonitor",
+              "zu bestimmten Zeiten",
+              "Serverlast",
+              "Servermonitoring"
             ]
           ]
         },
@@ -939,7 +985,17 @@
               "Event Log",
               "Logfiles",
               "Systemprotokolle",
-              "Ereignisprotokoll"
+              "Ereignisprotokoll",
+              "Logs",
+              "Log",
+              "Log-Dateien",
+              "Logdateien",
+              "Eventlog",
+              "Event Viewer",
+              "Ereignisse",
+              "Ereignisprotokolle",
+              "Serverlogs",
+              "eventvwr"
             ]
           ]
         },
@@ -950,7 +1006,11 @@
           "begriffe": [
             [
               "nslookup",
-              "DNS"
+              "DNS",
+              "Namensauflösung",
+              "Name aufgelöst",
+              "Namen auflösen",
+              "ipconfig DNS"
             ]
           ]
         },
@@ -964,7 +1024,53 @@
               "Korrelation",
               "vom Allgemeinen zum Speziellen",
               "Zeitstempel",
-              "eingrenzen"
+              "eingrenzen",
+              "erst danach",
+              "von einfach nach",
+              "vom Einfachen",
+              "erst Netzwerk dann Server",
+              "erst Netz dann Server",
+              "erst Leitung dann",
+              "zuerst Netzwerk",
+              "zuerst Netz",
+              "von unten nach oben",
+              "unterste Schicht",
+              "von außen nach innen",
+              "Schritt für Schritt",
+              "einkreisen",
+              "Uhrzeiten",
+              "Zeitpunkt vergleichen",
+              "Zeiten vergleichen",
+              "Zeitpunkte vergleichen",
+              "vom Groben",
+              "vom Netzwerk zum Server",
+              "vom Client zum Server"
+            ]
+          ]
+        },
+        {
+          "id": "p8",
+          "text": "Weitere Prüfung: Kabel und Switchport, doppelte IP-Adresse (arp) oder Paketmitschnitt mit Wireshark",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Wireshark",
+              "Paketmitschnitt",
+              "Mitschnitt",
+              "Netzwerkkabel",
+              "Kabel tauschen",
+              "Kabel prüfen",
+              "Switchport",
+              "Port am Switch",
+              "Switch prüfen",
+              "CRC",
+              "Link-LED",
+              "IP-Konflikt",
+              "IP-Adresskonflikt",
+              "Adresse doppelt",
+              "doppelte IP",
+              "arp",
+              "ipconfig"
             ]
           ]
         }

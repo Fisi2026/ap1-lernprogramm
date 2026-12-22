@@ -220,6 +220,7 @@
     "frage": "Bei der Hollmann Gerätebau GmbH vergibt bisher ein einziger DHCP-Server (192.168.30.10) alle Adressen, die Lease-Zeit beträgt 8 Stunden. Die Geschäftsleitung fragt: „Was passiert, wenn dieser Server am Freitagmittag ausfällt, und wie verhindern wir das künftig mit einem zweiten Server 192.168.30.11?“ Beantworten Sie die Frage in 5 Aussagen mit Begründung (je Aussage 1 Punkt).",
     "musterloesung": "1. Neue oder neu gestartete Geräte erhalten sofort keine Adresse mehr – ihr Discover bleibt unbeantwortet, Windows setzt eine APIPA-Adresse 169.254.x.x und der Client ist praktisch offline.\n2. Laufende Geräte arbeiten zunächst weiter – ihre Lease ist noch gültig; sie versuchen bei 50 % (T1, nach 4 h) und bei 87,5 % (T2, nach 7 h) vergeblich zu verlängern und verlieren die Adresse spätestens 8 h nach der letzten Erneuerung.\n3. Die Lease-Zeit ist damit die Frist für die Reparatur – eine längere Lease verschafft mehr Zeit, verlängert aber auch die Zeit, bis geänderte Optionen bei allen Clients ankommen.\n4. Split-Scope 80/20: beide Server kennen denselben Bereich, Server 1 vergibt 80 %, Server 2 die übrigen 20 % (der Rest ist jeweils ausgeschlossen) – keine Doppelvergabe, aber ohne Abgleich der Leases.\n5. DHCP-Failover: beide Server teilen sich den Bereich und gleichen die Lease-Datenbank ab – im Lastenausgleich vergeben beide gleichzeitig, im Hot-Standby springt der zweite erst beim Ausfall ein.",
     "punkteliste": {
+      "nennungen": 5,
       "punkte": [
         {
           "id": "p1",
@@ -230,7 +231,22 @@
               "APIPA",
               "169.254",
               "keine Adresse",
-              "offline"
+              "offline",
+              "keine IP",
+              "bekommen keine IP",
+              "kriegen keine IP",
+              "keine IP-Adresse",
+              "kein Netz",
+              "neue Geräte",
+              "neuen Geräte",
+              "neu gestartet",
+              "neu gestartete",
+              "wer neu",
+              "neue Clients",
+              "neu dazukommen",
+              "kommen nicht ins Netz",
+              "nicht ins Netz",
+              "frisch gestartet"
             ]
           ]
         },
@@ -240,36 +256,100 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Lease",
               "T1",
               "T2",
               "50 %",
-              "87,5"
+              "87,5",
+              "laufen weiter",
+              "laufende Geräte",
+              "laufen erstmal weiter",
+              "weiterarbeiten",
+              "arbeiten weiter",
+              "behalten Adresse",
+              "behalten IP",
+              "behalten ihre",
+              "noch gültig",
+              "bis Ablauf",
+              "bis abläuft",
+              "Adresse behalten",
+              "solange gültig",
+              "Halbzeit",
+              "halben Zeit",
+              "nach 4 Stunden",
+              "bis die 8 Stunden",
+              "merken erstmal nichts",
+              "merkt erst"
             ]
           ]
         },
         {
           "id": "p3",
-          "text": "Die Lease-Zeit ist die Frist für die Reparatur; eine längere Lease verschafft mehr Zeit",
+          "text": "Die Lease-Zeit ist die Frist für die Reparatur (danach sind alle offline); eine längere Lease verschafft mehr Zeit",
           "punkte": 1,
           "begriffe": [
             [
               "Frist",
               "Reparatur",
               "längere Lease",
-              "mehr Zeit"
+              "mehr Zeit",
+              "Zeit zum Reparieren",
+              "Zeit reparieren",
+              "reparieren",
+              "bis dahin",
+              "Lease verlängern",
+              "Lease-Zeit verlängern",
+              "Lease erhöhen",
+              "längere Lease-Zeit",
+              "höhere Lease",
+              "Puffer",
+              "Wochenende",
+              "am Montag",
+              "Montag",
+              "Lease-Zeit hochsetzen",
+              "länger einstellen",
+              "Zeitfenster",
+              "spätestens abends",
+              "Freitagabend",
+              "spätestens abgelaufen",
+              "alle offline",
+              "verlieren ihre Adresse",
+              "verlieren die Adresse",
+              "Adresse verfällt",
+              "abgelaufen",
+              "ist Schluss"
             ]
           ]
         },
         {
           "id": "p4",
-          "text": "Split-Scope 80/20: beide Server teilen den Bereich ohne Abgleich auf",
+          "text": "Adressbereich aufteilen (Split-Scope, z. B. 80/20), damit keine Adresse doppelt vergeben wird",
           "punkte": 1,
           "begriffe": [
             [
               "Split-Scope",
               "80/20",
-              "80 %"
+              "80 %",
+              "aufteilen",
+              "aufgeteilt",
+              "teilt auf",
+              "teilen sich Bereich",
+              "teilen Adressbereich",
+              "Bereich teilen",
+              "Adressen aufteilen",
+              "Hälfte der Adressen",
+              "getrennte Bereiche",
+              "unterschiedliche Bereiche",
+              "verschiedene Bereiche",
+              "eigenen Teil",
+              "Teil der Adressen",
+              "nicht überschneiden",
+              "nicht überlappen",
+              "nicht doppelt",
+              "doppelt vergeben",
+              "doppelte Vergabe",
+              "doppelte Adressen",
+              "Split Scope",
+              "unterschiedliche Adressbereiche"
             ]
           ]
         },
@@ -282,7 +362,41 @@
               "Failover",
               "Hot-Standby",
               "Lastenausgleich",
-              "Load Balancing"
+              "Load Balancing",
+              "übernimmt",
+              "übernehmen",
+              "springt ein",
+              "einspringen",
+              "zweiter übernimmt",
+              "gleichen ab",
+              "gleicht ab",
+              "abgleichen",
+              "synchronisieren",
+              "synchronisiert",
+              "Synchronisation",
+              "Lease-Datenbank",
+              "gemeinsame Datenbank",
+              "tauschen aus",
+              "Hot Standby",
+              "replizieren",
+              "Ausfallsicherheit",
+              "redundant",
+              "Redundanz"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Am DHCP-Relay (IP-Helper) der Router auch die zweite Serveradresse eintragen, sonst erreichen Anfragen aus anderen Netzen ihn nicht",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Relay-Agent",
+              "Relay",
+              "IP-Helper",
+              "Helper-Adresse",
+              "Helper",
+              "Helper-Adressen"
             ]
           ]
         }
@@ -356,7 +470,29 @@
               "fremder DHCP-Server",
               "nicht autorisiert",
               "unberechtigt",
-              "unerlaubt"
+              "unerlaubt",
+              "zweiter DHCP-Server",
+              "zweiter DHCP",
+              "zweiten DHCP",
+              "eigener DHCP",
+              "eigenen DHCP",
+              "eigenes DHCP",
+              "Router verteilt Adressen",
+              "Router vergibt Adressen",
+              "Router verteilt IPs",
+              "Router vergibt IPs",
+              "verteilt selbst Adressen",
+              "verteilt auch Adressen",
+              "fremder DHCP",
+              "fremden DHCP",
+              "nicht erlaubter",
+              "zwei DHCP-Server",
+              "vergibt eigene",
+              "verteilt eigene",
+              "DHCP eingebaut",
+              "spielt DHCP-Server",
+              "spielt DHCP",
+              "Router selbst DHCP"
             ]
           ]
         },
@@ -369,7 +505,24 @@
               "Offer",
               "erste Angebot",
               "erste Antwort",
-              "schnellste"
+              "schnellste",
+              "wer zuerst antwortet",
+              "zuerst antwortet",
+              "schneller antwortet",
+              "schnellere Antwort",
+              "antwortet schneller",
+              "zuerst kommt",
+              "wer schneller",
+              "das erste nehmen",
+              "nehmen die erste",
+              "nimmt die erste",
+              "nimmt das erste",
+              "erste nimmt",
+              "erster antwortet",
+              "wer als erstes",
+              "als erstes antwortet",
+              "erstes Angebot",
+              "erstbeste"
             ]
           ]
         },
@@ -380,26 +533,50 @@
           "begriffe": [
             [
               "Man-in-the-Middle",
-              "Gateway",
               "mitlesen",
               "Ausfall",
-              "Sicherheitsrisiko"
+              "Sicherheitsrisiko",
+              "falsches Netz",
+              "falschen Netz",
+              "nicht mehr ins",
+              "kommen nicht",
+              "kein Zugriff",
+              "keinen Zugriff",
+              "nicht erreichen",
+              "erreichen nichts",
+              "nicht erreichbar",
+              "abhören",
+              "umleiten",
+              "umgeleitet",
+              "abfangen",
+              "Verkehr über Router",
+              "kein Internet",
+              "ausspionieren",
+              "Sicherheitslücke",
+              "falsches Gateway",
+              "falschen Gateway",
+              "falschem Gateway"
             ]
           ]
         },
         {
           "id": "p4",
-          "text": "Gegenmaßnahme DHCP-Snooping: nur trusted Ports dürfen DHCP-Antworten senden",
+          "text": "Gegenmaßnahme am Switch: DHCP-Snooping (nur vertrauenswürdige Ports dürfen DHCP-Antworten senden)",
           "punkte": 1,
           "begriffe": [
             [
               "Snooping",
-              "DHCP-Snooping"
-            ],
-            [
-              "trusted",
-              "vertrauenswürdig",
-              "vertrauenswürdige"
+              "DHCP-Snooping",
+              "Port-Security",
+              "Port Security",
+              "802.1X",
+              "nur erlaubte Ports",
+              "nur bestimmte Ports",
+              "DHCP-Antworten blockieren",
+              "DHCP-Antworten verwerfen",
+              "DHCP-Antworten nur",
+              "blockiert DHCP",
+              "filtert DHCP"
             ]
           ]
         }
@@ -705,10 +882,23 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Bereich",
-              "Scope",
               "Adresspool",
-              "Pool"
+              "Pool",
+              "Topf",
+              "verteilen darf",
+              "vergeben darf",
+              "verteilt werden",
+              "vergeben werden",
+              "Vorrat",
+              "Spanne",
+              "rausgeben darf",
+              "verliehen werden",
+              "alle Adressen Netz",
+              "verteilen kann",
+              "vergeben kann",
+              "verleihen darf",
+              "von wo bis wo",
+              "darf verteilen"
             ]
           ]
         },
@@ -718,10 +908,38 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Ausschluss",
               "ausgeschlossen",
               "ausnehmen",
-              "Adresskonflikt"
+              "Adresskonflikt",
+              "nicht vergeben",
+              "nicht vergibt",
+              "nicht verteilt",
+              "nicht rausgeben",
+              "nicht herausgeben",
+              "nicht rausgegeben",
+              "nicht verteilen",
+              "gesperrt",
+              "ausgenommen",
+              "ausgeklammert",
+              "rausgenommen",
+              "herausgenommen",
+              "ausgespart",
+              "überspringt",
+              "übersprungen",
+              "niemals vergeben",
+              "doppelt vergeben",
+              "tabu",
+              "Lücke",
+              "nicht automatisch",
+              "fest vergeben",
+              "frei gehalten",
+              "freihalten",
+              "Stück sperren",
+              "davon sperren",
+              "davon raus",
+              "nimmt raus",
+              "einzelne raus",
+              "keine Doppelten"
             ]
           ]
         },
@@ -731,13 +949,27 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Reservierung",
-              "reserviert"
+              "reserviert",
+              "immer dieselbe",
+              "immer die gleiche",
+              "immer gleiche",
+              "immer die selbe",
+              "feste Adresse",
+              "feste IP",
+              "gleiche Adresse",
+              "gleiche IP",
+              "dieselbe IP",
+              "dieselbe Adresse"
             ],
             [
               "MAC",
               "MAC-Adresse",
-              "Hardwareadresse"
+              "Hardwareadresse",
+              "Geräteadresse",
+              "per DHCP",
+              "trotz DHCP",
+              "über DHCP",
+              "im DHCP-Server"
             ]
           ]
         },
@@ -747,11 +979,27 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Option",
-              "Optionen",
               "003",
               "006",
-              "015"
+              "015",
+              "Gateway mitgeben",
+              "Gateway DNS",
+              "zusätzliche Einstellungen",
+              "zusätzliche Infos",
+              "zusätzliche Angaben",
+              "weitere Einstellungen",
+              "weitere Infos",
+              "weitere Angaben",
+              "mitgeschickt",
+              "mitgeliefert",
+              "mitgegeben",
+              "mitgibt",
+              "mitschickt",
+              "Zusatzinfos",
+              "DNS-Server",
+              "Standardgateway",
+              "zusätzlich mitgeteilt",
+              "Gateway mitgeteilt"
             ]
           ]
         }
