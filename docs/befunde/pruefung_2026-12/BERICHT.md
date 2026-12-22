@@ -1,6 +1,6 @@
-# Zwischenbericht der großen Prüfung (Stand nach K6, 22.12.2026)
+# Zwischenbericht der großen Prüfung (Stand nach D1, 22.12.2026)
 
-124 von 170 Paketen fertig. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. `check.sh` zuletzt nach C3 voll grün, `v2/` neu gebaut (`funde/K6.md`).
+125 von 170 Paketen fertig. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. `check.sh` zuletzt nach C3 voll grün, `v2/` neu gebaut (`funde/K6.md`); danach nur M04-585 geändert.
 
 | Thema | Geprüft | Geändert |
 |---|---|---|
@@ -39,11 +39,12 @@ Eine Zeile je Änderung steht in `aenderungen.txt`, der Mangel je Frage in `fund
 - Blickwinkel am Bildschirm: 15–20° lassen oder auf die neue Regel (30–35°) umstellen? (`offen.md`)
 - OEM-Lizenz: Prüfungen erwarten „nicht übertragbar“, der BGH erlaubt den Weiterverkauf. Hinweis ergänzen? (`offen.md`)
 - Fast gleicher Schreibtischtest: M04-901/M04-940. Einen löschen? (`offen.md`)
+- Vier weitere fast gleiche Paare: M03-703/M03-971, M03-471/M03-973, M04-007/M04-313, M03-854/M03-933. Je eine löschen? (`offen.md`)
 - Fast gleiche Nachkalkulation: M07-921/M07-922. Eine löschen? (`offen.md`)
 - Beobachten: Die 20-Personen-Grenze für Datenschutzbeauftragte und die 72-Stunden-Meldefrist sollen sich ändern. Beides gilt am 22.12.2026 noch. (`offen.md`)
 - Ob der Zweig am Ende live geht.
 
 ## Noch ungeprüft
-- 46 Pakete: Dubletten, Lehrtext, Katalog, App, Regeln und Werkzeuge.
+- 45 Pakete: Lehrtext, Katalog, App, Regeln und Werkzeuge.
 - Punktelisten der offenen Fragen (P-Pakete). Bekannt: M01-733 wertet zwei verschiedene Risiken teils nur einmal, M01-774 wertet nur ganze Paare.
 - Die Zweitprüfung aller geänderten Fragen steht noch aus.

@@ -1434,7 +1434,7 @@
       "Ports gehören zu UDP; DHCP selbst liegt darüber."
     ],
     "erklaerungKurz": "DHCP ist ein Anwendungsprotokoll (Schicht 7), transportiert über UDP (Schicht 4) und IP (Schicht 3).",
-    "erklaerungLang": "Ein Protokoll wird nach seiner eigenen Funktion eingeordnet, nicht nach dem Inhalt, den es überträgt.\n• DHCP-Nachrichten stecken in UDP-Segmenten (Ports 67/68).\n• UDP steckt in IP-Paketen, auch wenn der Client noch 0.0.0.0 als Absender nutzt.\n• Vergleich: ARP liegt zwischen Schicht 2 und 3, DNS wie DHCP auf Schicht 7.\nMerke: DHCP: Schicht 7 über UDP.",
+    "erklaerungLang": "Ein Protokoll wird nach seiner eigenen Funktion eingeordnet, nicht nach dem Inhalt, den es überträgt.\n• DHCP-Nachrichten stecken in UDP-Segmenten (Ports 67/68).\n• UDP steckt in IP-Paketen, auch wenn der Client noch 0.0.0.0 als Absender nutzt.\n• Vergleich: ARP wird meist Schicht 2 zugeordnet, DNS wie DHCP Schicht 7.\nMerke: DHCP: Schicht 7 über UDP.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",
     "wissenspunkt": {
       "id": "M04-dhcp-ablauf",
