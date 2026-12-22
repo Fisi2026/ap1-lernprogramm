@@ -69,7 +69,8 @@
     ],
     "erklaerungKurz": "Vorwärtsrechnung: A (0–3), B (0–2), C startet nach max(3;2)=3 (3–7), D (7–9), E (9–10). Projektdauer = 10 Tage. Kritischer Weg: A→C→D→E; B hat 1 Tag Puffer.",
     "erklaerungLang": "A und B starten parallel, also bestimmt der spätere von beiden den Start von C.\n• FAZ(C) = max(FEZ A; FEZ B) = max(3; 2) = 3.\n• Weiter: C (3–7), D (7–9), E (9–10).\n• Projektdauer = größter FEZ = 10 Tage.\n• B hat Gesamtpuffer 1 Tag (SAZ 1 − FAZ 0); A, C, D, E liegen mit GP = 0 auf dem kritischen Weg A→C→D→E.\nMerke: Der kritische Weg besteht aus den Vorgängen mit Gesamtpuffer 0.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan und kritischer Weg"
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan und kritischer Weg",
+    "tipp": "Rechne vorwärts: Ein Vorgang mit zwei Vorgängern startet erst, wenn der spätere von beiden fertig ist."
   },
   {
     "id": "M01-003",
@@ -194,7 +195,8 @@
     ],
     "erklaerungKurz": "Wasserfall ist starr und sequenziell, Scrum ist flexibel und iterativ. Diese Unterschiede prägen das gesamte Projekt-Management.",
     "erklaerungLang": "Wasserfall und Scrum unterscheiden sich in der Art, wie die Arbeit abläuft.\n• Wasserfall: durchläuft die Phasen linear; die Rückkehr zu einer früheren Phase ist teuer.\n• Scrum: organisiert die Arbeit in kurzen, wiederholten Zyklen (Sprints) mit laufendem Feedback.\nMerke: Wasserfall passt bei stabilen Anforderungen, Scrum bei dynamischen, kundennahen Projekten.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Wasserfallmodell vs. Scrum"
+    "verweis": "Modul 01, Abschnitt 1.1 – Wasserfallmodell vs. Scrum",
+    "tipp": "Frage bei jedem Merkmal: Steht der Plan am Anfang fest, oder wird in kurzen Abständen nachgesteuert?"
   },
   {
     "id": "M01-006",
@@ -350,6 +352,7 @@
     "erklaerungKurz": "R1 hat extreme Schadenshöhe (S=5, Projektausfall), daher Maßnahmen zur Verminderung. R2 hat mit 12 die höhere Priorität und lässt sich durch frühe Bestellung und einen zweiten Lieferanten vermindern.",
     "erklaerungLang": "Risiko = Eintrittswahrscheinlichkeit (E) × Schadensausmaß (S).\n• R1: niedrige Wahrscheinlichkeit (2), aber katastrophaler Schaden (5) → Verminderung (Dokumentation, Wissenstransfer, Vertretung).\n• R2: höhere Wahrscheinlichkeit (3), moderater Schaden (4) → frühe Bestellung und Lieferanten-Backup senken die Wahrscheinlichkeit.\nMerke: Beide Maßnahmen sind präventiv – sie setzen an, bevor das Risiko eintritt.",
     "verweis": "Modul 01, Abschnitt 1.2 – Risikoanalyse und Maßnahmentypen",
+    "tipp": "Frage je Risiko: Kann ich die Ursache beseitigen, E oder S senken, einen anderen dafür einstehen lassen oder es bewusst tragen?",
     "schluesselbegriffe": {
       "pflicht": [
         "Vermindern",
@@ -426,6 +429,7 @@
     "erklaerungKurz": "Beide Kalkulationen ausrechnen, die Differenz (800 €) auf die Vorkalkulation beziehen: 8,33 % über Plan.",
     "erklaerungLang": "Die Abweichung der Nachkalkulation wird in Prozent der Vorkalkulation (dem Plan) angegeben.\n• Vorkalkulation: 120 Std. · 80 €/Std. = 9.600 €\n• Nachkalkulation: 130 Std. · 80 €/Std. = 10.400 €\n• Abweichung: 10.400 € − 9.600 € = 800 €\n• In Prozent des Plans: 800 € / 9.600 € · 100 = 8,33 %\n• Typischer Fehler: Wer die 800 € auf die Nachkalkulation bezieht, erhält 7,69 % statt 8,33 %.\nMerke: Prozentuale Abweichung = (Ist − Plan) / Plan · 100 – der Plan ist die Bezugsgröße.",
     "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
+    "tipp": "Abweichung in Prozent = Unterschied geteilt durch den geplanten Wert, mal 100.",
     "wissenspunkt": {
       "id": "M01-kalkulation",
       "naehe": "kern"
@@ -464,7 +468,8 @@
     ],
     "erklaerungKurz": "Hoher Einfluss + hohes Interesse = „Eng managen“. Diese Stakeholder sind kritisch und brauchen regelmäßige Abstimmung.",
     "erklaerungLang": "Die Power-Interest-Matrix priorisiert das Stakeholder-Management.\n• Eine Geschäftsführung mit Entscheidungsmacht und Projektinteresse steht bei beiden Faktoren ganz oben.\n• Strategie „Manage Closely“: regelmäßige Jour-fixes, proaktive Kommunikation von Risiken und Chancen, Beteiligung an kritischen Entscheidungen, schnelle Eskalation.\nMerke: Ein Fehler bei diesen Stakeholdern gefährdet das ganze Projekt.",
-    "verweis": "Modul 01, Abschnitt 1.2 – Stakeholderanalyse und Power-Interest-Grid"
+    "verweis": "Modul 01, Abschnitt 1.2 – Stakeholderanalyse und Power-Interest-Grid",
+    "tipp": "Die Matrix hat zwei Achsen: Einfluss und Interesse. Wie viel Aufwand verdient jemand, bei dem beide Werte hoch sind?"
   },
   {
     "id": "M01-010",
@@ -1403,7 +1408,8 @@
     ],
     "erklaerungKurz": "FAZ ist der späteste FEZ aller Vorgänger, FEZ = FAZ + Dauer. Bei E treffen C (FEZ 10) und D (FEZ 9) zusammen, es gilt die 10; die Projektdauer beträgt 15 Tage.",
     "erklaerungLang": "Die Vorwärtsrechnung läuft von links nach rechts und hat genau eine Regel, an der es hakt.\n• FAZ eines Vorgangs ohne Vorgänger ist 0; FEZ ist immer FAZ + Dauer.\n• Bei mehreren Vorgängern gilt der SPÄTESTE FEZ – nicht der früheste und nicht der Mittelwert. Ein Vorgang kann erst beginnen, wenn ALLE Vorgänger fertig sind.\n• Bei E treffen C mit FEZ 10 und D mit FEZ 9 zusammen: Der FAZ von E ist 10.\n• Der Weg über C ist mit 3 + 7 = 10 Tagen länger als der über B und D (3 + 4 + 2 = 9). Kritisch ist damit A–C–E, das Projekt dauert 10 + 5 = 15 Tage.\n• Wer bei E den früheren Wert 9 nimmt, kommt auf 14 Tage und verfehlt den kritischen Pfad.\nMerke: Vorwärts wird das MAXIMUM der Vorgänger genommen – rückwärts später das Minimum der Nachfolger.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärtsrechnung"
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärtsrechnung",
+    "tipp": "Frühester Anfang = größter Wert unter den frühesten Enden aller Vorgänger. Frühestes Ende = Anfang plus Dauer."
   },
   {
     "id": "M01-051",
@@ -1451,7 +1457,8 @@
     ],
     "erklaerungKurz": "Der IT-Leiter mit Budgethoheit und wöchentlicher Nachfrage wird eng gemanagt, der stille Finanzvorstand zufriedengestellt, die 30 Beschäftigten informiert und eingebunden, der Hausmeisterdienst nur beobachtet.",
     "erklaerungLang": "Die Matrix verlangt zwei getrennte Urteile: Wie viel Einfluss hat jemand, und wie stark interessiert er sich?\n• Der IT-Leiter hat beides – Budgethoheit und aktives Interesse. Solche Schlüsselpersonen werden eng eingebunden, weil sie das Vorhaben tragen oder stoppen können.\n• Der Finanzvorstand hat hohen Einfluss (er kann das Vorhaben stoppen), zeigt aber wenig Interesse. Er wird zufriedengestellt: rechtzeitig informiert, nicht mit Details überschüttet – schweigende Macht wird gefährlich, wenn sie spät aufwacht.\n• Die 30 Beschäftigten haben großes Interesse, aber keine Entscheidungsmacht. Sie werden informiert und eingebunden; ihre 20 Anmerkungen sind fachlich wertvoll.\n• Der Hausmeisterdienst hat weder Einfluss noch Interesse und wird schlicht beobachtet.\nMerke: Wenig Interesse heißt nicht wenig Macht – wer das Vorhaben stoppen kann und schweigt, ist das eigentliche Risiko.",
-    "verweis": "Modul 01, Abschnitt 1.2 – Stakeholder-Analyse"
+    "verweis": "Modul 01, Abschnitt 1.2 – Stakeholder-Analyse",
+    "tipp": "Beurteile jede Gruppe zweimal getrennt: Kann sie über das Projekt entscheiden? Fragt sie nach oder ist sie täglich betroffen?"
   },
   {
     "id": "M01-052",
@@ -1713,7 +1720,8 @@
     },
     "erklaerungKurz": "Budget und Umfang widersprechen sich. Die Schätzung belegen, das magische Dreieck offenlegen und echte Alternativen anbieten – Umfang kürzen, stufenweise umsetzen oder Zahlung strecken. Das Ergebnis gehört schriftlich ins Angebot.",
     "erklaerungLang": "Der Fall prüft, ob eine unangenehme Zahl sachlich vertreten werden kann.\n• Der Widerspruch ist eindeutig: 60.000 Euro Material bei 45.000 Euro Gesamtbudget – das lässt sich nicht durch Verhandlungsgeschick auflösen.\n• Das magische Dreieck ist hier kein Schlagwort, sondern das Argument: Wenn die Kosten feststehen, muss der Umfang nachgeben – ein späterer Termin allein macht das Material nicht billiger.\n• Wer den Auftrag trotzdem annimmt und auf Nachträge hofft, verlagert den Streit nur nach hinten – und steht dann schlechter da.\n• Eine bloße Absage ist ebenfalls schwach: Der Kunde hat ein echtes Problem und braucht einen Weg, nicht nur ein Nein.\n• Was vereinbart wird, gehört ins Angebot oder eine Änderungsvereinbarung; mündliche Zusagen zum Leistungsumfang sind die Wurzel der meisten Projektstreitigkeiten.\nMerke: Unrealistische Zusagen kosten mehr als unbequeme Wahrheiten – und ein Nein ohne Alternative ist auch keine Beratung.",
-    "verweis": "Modul 01, Abschnitt 1.2 – Machbarkeitsanalyse und magisches Dreieck"
+    "verweis": "Modul 01, Abschnitt 1.2 – Machbarkeitsanalyse und magisches Dreieck",
+    "tipp": "Vergleiche zuerst nur die Materialkosten mit dem Budget. Überlege dann, welche Vorgabe des Kunden nachgeben könnte."
   },
   {
     "id": "M01-053",
@@ -1756,7 +1764,8 @@
     ],
     "erklaerungKurz": "1st Level löst nach Anleitung, 2nd Level analysiert im eigenen Zuständigkeitsbereich, 3rd Level zieht Hersteller oder Spezialisten hinzu. Eine SLA-Verletzung ist kein technisches Ticket, sondern ein Vertragsthema.",
     "erklaerungLang": "Die Zuordnung entscheidet über Bearbeitungszeit und Kosten – deshalb ist sie mehr als eine Formalie.\n• Der gesperrte Zugang ist der Standardfall des 1st Level: Es gibt eine Anleitung, es braucht keine Analyse.\n• Fünf von 60 betroffenen Anwendern sind ein Muster, kein Zufall – hier wird analysiert (Gruppenzugehörigkeit, Anmeldeskript, Berechtigungen). Das ist 2nd Level.\n• Ein reproduzierbarer Absturz nach einem Herstellerupdate ist ein Produktfehler. Weiterprobieren im eigenen Haus kostet nur Zeit; das gehört zum Hersteller.\n• Die überschrittene Reaktionszeit ist die eigentliche Falle der Aufgabe: Sie beschreibt keinen technischen Fehler, sondern eine Vertragsverletzung. Sie gehört in die Eskalation und zum Vertragsverantwortlichen, nicht in die Störungsbearbeitung.\nMerke: Nicht jedes Ticket ist ein technisches Problem – manche sind ein Vertragsproblem im Gewand einer Störungsmeldung.",
-    "verweis": "Modul 01, Abschnitt 1.3 – Support-Level und Eskalation"
+    "verweis": "Modul 01, Abschnitt 1.3 – Support-Level und Eskalation",
+    "tipp": "Frage je Meldung: Hilft eine Anleitung, braucht es eine Analyse, braucht es fremdes Fachwissen, oder ist es gar keine Störung der Technik?"
   },
   {
     "id": "M01-054",
@@ -1793,7 +1802,8 @@
     ],
     "erklaerungKurz": "C liegt auf dem kritischen Pfad (A–C–D–E = 16 Tage) und hat keinen Puffer. Eine Verzögerung um 3 Tage verschiebt das Projektende um genau 3 Tage auf 19 Tage.",
     "erklaerungLang": "Die Frage lässt sich nur beantworten, wenn zuerst der kritische Pfad bestimmt wird.\n• Es gibt zwei Wege von A nach D: über B mit 3 + 4 = 7 Tagen und über C mit 3 + 6 = 9 Tagen.\n• Maßgeblich ist der längere: D beginnt nach 9 Tagen. Der kritische Pfad ist damit A–C–D–E mit 3 + 6 + 5 + 2 = 16 Tagen.\n• Vorgang B hat einen Puffer von 2 Tagen (9 minus 7) – er darf sich verzögern, ohne das Projekt zu verlängern.\n• Vorgang C hat keinen Puffer. Jeder Tag Verzögerung schlägt eins zu eins auf das Projektende durch: 16 + 3 = 19 Tage.\n• Genau hier entsteht der häufigste Fehler: Der Puffer wird dem falschen Vorgang zugeschrieben.\nMerke: Puffer hat nur, wer NICHT auf dem längsten Weg liegt – auf dem kritischen Pfad wirkt jede Verzögerung voll.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Kritischer Pfad und Pufferzeiten"
+    "verweis": "Modul 01, Abschnitt 1.1 – Kritischer Pfad und Pufferzeiten",
+    "tipp": "Rechne die Dauer beider Wege aus. Gehört C zum längeren oder zum kürzeren? Nur Puffer fängt eine Verzögerung auf."
   },
   {
     "id": "M01-101",
@@ -1863,7 +1873,8 @@
     ],
     "erklaerungKurz": "Vorwärts: A(0–4), B(4–7), C(4–6), D startet nach max(7;6)=7 (7–12), E(12–14) → Projektdauer 14 Tage. Rückwärts: SAZ(D)=7 → SEZ(C)=7, SAZ(C)=7−2=5. GP(C) = SAZ − FAZ = 5 − 4 = 1.",
     "erklaerungLang": "Vorwärts- und Rückwärtsrechnung ergeben zusammen Puffer und kritischen Weg.\n• Vorwärts: A (0–4), B (4–7), C (4–6); D wartet auf B und C: FAZ(D) = max(7; 6) = 7, FEZ(D) = 12; E (12–14). Projektdauer = größter FEZ = 14 Tage.\n• Rückwärts: SEZ(E) = 14, SAZ(E) = 12; SEZ(D) = 12, SAZ(D) = 7; SEZ(C) = SAZ(D) = 7, SAZ(C) = 5; SEZ(B) = 7, SAZ(B) = 4; SEZ(A) = min(SAZ B; SAZ C) = 4, SAZ(A) = 0.\n• GP(C) = 5 − 4 = 1 Tag – C ist nicht kritisch.\nMerke: Kritischer Weg A→B→D→E (alle GP = 0).",
-    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan-Rechenaufgabe"
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan-Rechenaufgabe",
+    "tipp": "Rechne vorwärts bis zum Projektende, dann rückwärts. Spätestes Ende von C = spätester Anfang von D."
   },
   {
     "id": "M01-102",
@@ -1898,7 +1909,8 @@
     ],
     "erklaerungKurz": "Freier Puffer (FP) ist der Spielraum, ohne Nachfolger zu verzögern. Gesamtpuffer (GP) ist der Spielraum ohne Projektdauer zu beeinträchtigen. FP ≤ GP immer.",
     "erklaerungLang": "Freier Puffer (FP) und Gesamtpuffer (GP) wirken auf verschiedenen Ebenen.\n• Verzögerung um 2 Tage: gefährdet keinen Nachfolger (FP = 2).\n• Verzögerung von mehr als 2 bis 5 Tage: gefährdet einen Nachfolger, aber nicht die Gesamtprojektdauer — der Nachfolger hat selbst noch Puffer, sodass die Verzögerung nicht bis ans Projektende durchschlägt.\n• Verzögerung über 5 Tage: erst dann leidet die Gesamtprojektdauer.\nMerke: FP ist lokal (nur der nächste Vorgang), GP ist global (das ganze Projekt).",
-    "verweis": "Modul 01, Abschnitt 1.1 – Freier Puffer und Gesamtpuffer"
+    "verweis": "Modul 01, Abschnitt 1.1 – Freier Puffer und Gesamtpuffer",
+    "tipp": "Zwei Puffer, zwei Grenzen: Überlege bei jedem, welcher Termin sich durch eine Verschiebung gerade noch nicht ändern darf."
   },
   {
     "id": "M01-103",
@@ -1977,7 +1989,8 @@
     ],
     "erklaerungKurz": "PSP zerlegt logisch, Netzplan berechnet mathematisch, Gantt visualisiert zeitlich. Alle drei sind komplementär.",
     "erklaerungLang": "Ein Projekt nutzt drei Werkzeuge mit klarer Aufgabenteilung.\n• Projektstrukturplan (PSP): zerlegt das Gesamtziel hierarchisch in Arbeitspakete.\n• Netzplan (Zeitpunkt-Methode): berechnet FAZ, FEZ, SAZ, SEZ und GP und findet den kritischen Weg.\n• Gantt-Diagramm (Balkenplan): zeichnet diese Infos als zeitliche Balken, ideal zur Kundenkommunikation.\nMerke: Erst PSP erstellen, dann Netzplan rechnen, dann Gantt zeigen.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Planungswerkzeuge"
+    "verweis": "Modul 01, Abschnitt 1.1 – Planungswerkzeuge",
+    "tipp": "Welches Werkzeug gliedert nur, welches rechnet, welches zeigt den Verlauf als Bild?"
   },
   {
     "id": "M01-105",
@@ -2028,7 +2041,8 @@
     ],
     "erklaerungKurz": "Scrum hat 3 Rollen (Product Owner, Scrum Master, Team) und 4 Rhythmen (Daily, Review, Retrospektive, Planning).",
     "erklaerungLang": "Die Scrum-Rollen und -Termine bilden zusammen ein selbstorganisiertes, agiles Umfeld.\n• Product Owner: vertritt Geschäftswert und Kunde.\n• Scrum Master: Prozess-Coach, kein Mikro-Manager.\n• Team: liefert das Ergebnis.\n• Daily: kurze tägliche Abstimmung; Sprint Review: zeigt den Fortschritt; Retrospektive: fördert kontinuierliche Verbesserung.\nMerke: Klare Rollen plus feste Termine = selbstorganisiertes Arbeiten.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Scrum und agile Methoden"
+    "verweis": "Modul 01, Abschnitt 1.1 – Scrum und agile Methoden",
+    "tipp": "Trenne zuerst Personen und Termine. Bei den Terminen am Sprintende: Geht es um das Produkt oder um die Zusammenarbeit?"
   },
   {
     "id": "M01-106",
@@ -2051,6 +2065,7 @@
     "erklaerungKurz": "SMART fordert Messbarkeit (Mbit/s statt „verbessern“), Terminierung (Datum) und Erfolgskriterium (Messmethode).",
     "erklaerungLang": "Das Ziel „Performance verbessern“ ist subjektiv – niemand kann prüfen, ob es erfüllt ist. SMART macht es konkret:\n• S – Spezifisch: Datendurchsatz zwischen Arbeitsplätzen und Dateiserver.\n• M – Messbar: mindestens 700 Mbit/s, über Monitoring gemessen.\n• A – Attraktiv: ein schnelleres Netzwerk nützt allen.\n• R – Realistisch: Gigabit-Switches ermöglichen das.\n• T – Terminiert: bis zum 31.12. dieses Jahres.\nMerke: Erst wenn alle fünf Kriterien erfüllt sind, ist Erfolg objektiv überprüfbar.",
     "verweis": "Modul 01, Abschnitt 1.1 – SMART-Ziele",
+    "tipp": "Ersetze „verbessern“ durch einen Wert mit Einheit und einen Zeitpunkt. Gehe dann die fünf Buchstaben einzeln durch.",
     "musterloesung": "Beispiel einer SMART-Formulierung: „Der durchschnittliche Datendurchsatz zwischen den Arbeitsplätzen und dem Dateiserver wird bis zum 31.12. dieses Jahres von 90 Mbit/s auf mindestens 700 Mbit/s erhöht; gemessen wird wöchentlich per Monitoring-Tool.“ Spezifisch: Durchsatz Arbeitsplätze↔Dateiserver (nicht „Performance allgemein“). Messbar: Zielwert mindestens 700 Mbit/s, Messverfahren definiert. Attraktiv/Akzeptiert: schnellere Zugriffe nützen allen Mitarbeitern. Realistisch: technisch erreichbar, wenn 100-Mbit/s-Switches gegen Gigabit-Switches getauscht werden. Terminiert: Stichtag 31.12.",
     "punkteliste": {
       "punkte": [
@@ -2258,6 +2273,7 @@
     "erklaerungKurz": "Jede Position einzeln ausrechnen (Stunden · Satz, Anzahl · Anfahrt), dann alle drei addieren: 3.360 € netto.",
     "erklaerungLang": "Die Vorkalkulation addiert Personal, Material und Nebenkosten zur Angebotssumme.\n• Techniker: 24 h · 85 €/h = 2.040 €\n• Anfahrten: 3 · 40 € = 120 €\n• Angebotssumme mit Material: 2.040 € + 1.200 € + 120 € = 3.360 €\n• Typischer Fehler: Wer nur eine der drei Anfahrten rechnet, erhält 3.280 € statt 3.360 €.\nMerke: Erst die Positionen mit Menge und Preis ausrechnen, dann alles zur Summe addieren; die Umsatzsteuer kommt erst danach.",
     "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
+    "tipp": "Rechne je Position Menge mal Preis und addiere dann alles. Pauschal heißt: Der Betrag steht schon fest.",
     "wissenspunkt": {
       "id": "M01-kalkulation",
       "naehe": "kern"
@@ -2305,7 +2321,8 @@
     ],
     "erklaerungKurz": "Vier Maßnahmentypen: Vermeiden (nicht eingehen), Vermindern (Wahrscheinlichkeit/Schaden reduzieren), Übertragen (an Dritte), Akzeptieren (bewusst, mit Plan).",
     "erklaerungLang": "Jedes Risiko braucht eine Maßnahme – vier Grundstrategien:\n• Vermeiden: das Risiko ganz ausschalten (z. B. andere Technologie wählen).\n• Vermindern: Eintrittswahrscheinlichkeit oder Schaden reduzieren (z. B. Doppelbesetzung, frühe Bestellung).\n• Übertragen: das Risiko an Versicherung oder Lieferant delegieren.\n• Akzeptieren: das Risiko bewusst eingehen, aber mit Notfallplan (Contingency).\nMerke: Die Wahl hängt vom Risikowert ab (E × S = Eintrittswahrscheinlichkeit × Schaden).",
-    "verweis": "Modul 01, Abschnitt 1.2 – Risikomaßnahmen"
+    "verweis": "Modul 01, Abschnitt 1.2 – Risikomaßnahmen",
+    "tipp": "Frage je Beispiel: Fällt das Risiko ganz weg, wird es kleiner, trägt es ein anderer, oder nimmt man es hin?"
   },
   {
     "id": "M01-109",
@@ -2340,7 +2357,8 @@
     ],
     "erklaerungKurz": "Hoher Einfluss + niedriges Interesse = „Zufriedenstellen“ (Keep Satisfied). Der Betriebsrat könnte blockieren, daher gezielt informieren, damit er zufrieden bleibt.",
     "erklaerungLang": "Ein Betriebsrat ist ein mächtiger Stakeholder (kann per Mitbestimmung verzögern), interessiert sich aber nicht für tägliche Details.\n• Proaktiv über den Fortschritt informieren (monatlicher Report).\n• Seine Bedenken (z. B. um Arbeitsplätze) ernst nehmen.\n• Ihn bei kritischen Meilensteinen einbinden.\n• Nicht mit täglichen Updates überfluten.\nMerke: Ziel ist Vertrauen, damit er das Projekt nicht blockiert.",
-    "verweis": "Modul 01, Abschnitt 1.2 – Stakeholder-Management"
+    "verweis": "Modul 01, Abschnitt 1.2 – Stakeholder-Management",
+    "tipp": "Kann diese Gruppe das Projekt stoppen? Will sie laufend eingebunden werden? Beide Antworten zusammen ergeben das Feld."
   },
   {
     "id": "M01-110",
@@ -2633,6 +2651,7 @@
     "erklaerungKurz": "KI automatisiert Routine (FAQ, Klassifizierung), kann aber Komplexes und Emotionales nicht handhaben. Hybrid (KI + Mensch) ist das Ziel.",
     "erklaerungLang": "KI-Chatbots (KI = Künstliche Intelligenz) skalieren den Support: Sie beantworten häufige Fragen sofort und sind rund um die Uhr verfügbar. Aber sie haben Grenzen:\n• Neue Problemtypen erkennen sie nicht (trainiert auf historische Daten).\n• Mehrdeutige Anfragen („E-Mail funktioniert nicht“ – Authentifizierung? Speicher? Netzwerk?) werden falsch klassifiziert.\n• Kundenfrust erkennen sie schlecht – ein frustrierter Kunde braucht einen Menschen, keinen Bot.\nMerke: Chatbot für Standardfälle, Mensch prüft die Fehlklassifizierungen.",
     "verweis": "Modul 01, Abschnitt 1.3 – KI im Support",
+    "tipp": "Chancen: Was kann ein Programm ausdauernder als eine Person? Grenzen: Was passiert bei ungewöhnlichen oder heiklen Anfragen?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -2696,7 +2715,8 @@
     ],
     "erklaerungKurz": "L1 (Helpdesk) prüft 15–30 Min Standard-Troubleshooting. Danach L2 (Spezialist). L2 prüft Logs und Systemkonfiguration. Bei Hersteller-Bug: L3 (Vendor).",
     "erklaerungLang": "Der Eskalationspfad führt ein Ticket stufenweise zum passenden Fachwissen.\n• L1 (Standard: Neustart, Rechte, Verbindung): 15–30 Minuten.\n• L2 (Spezialist Datenbank/Netzwerk): prüft Systemlogs, DB-Verbindungen, Firewall-Regeln, Lizenzen – kann 2–4 Stunden dauern.\n• Ist es ein Hersteller-Bug (z. B. fehlender Patch), eskaliert L2 mit Fehlerdetails zu L3.\n• L3 (Entwickler oder Hersteller-Support) erstellt den Patch und gibt ihn an L2 zurück.\nMerke: L2 setzt den Fix um, informiert L1, und L1 kommuniziert mit dem Nutzer.",
-    "verweis": "Modul 01, Abschnitt 1.3 – Support-Levels und Eskalation"
+    "verweis": "Modul 01, Abschnitt 1.3 – Support-Levels und Eskalation",
+    "tipp": "Die einfachen Schritte sind gemacht. Welche Stelle kommt als nächste, und was muss sie bei „Connection timeout“ untersuchen?"
   },
   {
     "id": "M01-113",
@@ -2733,7 +2753,8 @@
     ],
     "erklaerungKurz": "Die Freigabe liegt über Tag 19 und 20 und hat damit die am weitesten rechts liegende Balkenkante. Sie bestimmt das Projektende.",
     "erklaerungLang": "Den letzten Vorgang findet man über die RECHTEN Balkenkanten – nicht über die Balkenlängen.\n• Die Implementierung ist mit fünf Tagen der längste Balken, endet aber schon nach Tag 13.\n• Dokumentation und Integrationstest laufen ab Tag 15 parallel; der Abnahmetest endet nach Tag 18.\n• Am weitesten rechts steht die Freigabe (Tag 19 bis 20) – ihre rechte Kante markiert das Projektende an Tag 20.\n• Die Raute an der Grenze nach Tag 14 ist ein Meilenstein (Code-Freeze): ein Zeitpunkt ohne eigene Dauer.\nMerke: Meilensteine verlängern das Projekt nicht – deshalb Raute statt Balken.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Gantt-Diagramm"
+    "verweis": "Modul 01, Abschnitt 1.1 – Gantt-Diagramm",
+    "tipp": "Achte auf die rechte Kante der Balken, nicht auf ihre Länge."
   },
   {
     "id": "M01-114",
@@ -3158,7 +3179,8 @@
     ],
     "erklaerungKurz": "Freier Puffer FP(C) = FAZ(D) − FEZ(C) = 11 − 8 = 3 Tage. C kann bis zu 3 Tage später enden, ohne D zu verzögern.",
     "erklaerungLang": "Der Freie Puffer (FP) ist der Spielraum eines Vorgangs, der nicht auf Nachfolger übergreift.\n• Formel: FP = FAZ(nächster Vorgang) − FEZ(aktueller).\n• Beispiel: C endet Tag 8, D kann frühestens an Tag 11 starten → FP(C) = 11 − 8 = 3.\n• C darf sich um 1, 2 oder 3 Tage verzögern und endet immer noch vor dem D-Start; bei 4 Tagen verzögert es auch D.\nMerke: FP ≤ GP – der Freie Puffer ist der „sicherere“ Puffer.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Freier Puffer"
+    "verweis": "Modul 01, Abschnitt 1.1 – Freier Puffer",
+    "tipp": "Freier Puffer = frühester Anfang des Nachfolgers minus frühestes Ende des Vorgangs."
   },
   {
     "id": "M01-117",
@@ -3194,7 +3216,8 @@
     ],
     "erklaerungKurz": "Techniker: 40 h × 95 € = 3.800 €. Angebotssumme = 3.000 + 3.800 + 2.500 = 9.300 € (netto).",
     "erklaerungLang": "Vorkalkulation Position für Position, erst am Ende summieren:\n• Material: 3.000 €.\n• Arbeitsleistung: 40 h × 95 €/h = 3.800 €.\n• Konfiguration/Test pauschal: 2.500 €.\n• Summe: 3.000 + 3.800 + 2.500 = 9.300 € netto.\nMerke: In der Prüfung jede Position einzeln ausweisen – das gibt Teilpunkte, auch wenn sich ein Rechenfehler einschleicht.",
-    "verweis": "Modul 01, Abschnitt 1.2 – Vorkalkulation"
+    "verweis": "Modul 01, Abschnitt 1.2 – Vorkalkulation",
+    "tipp": "Nur eine der drei Positionen ist noch keine fertige Summe: Stunden mal Satz. Danach alles addieren."
   },
   {
     "id": "M01-118",
@@ -3229,7 +3252,8 @@
     ],
     "erklaerungKurz": "Organisatorische Machbarkeit prüft, ob Ressourcen (Personal, Know-how, Kapazität) vorhanden sind. Ein Systemadmin-Ausfall ist ein gravierendes organisatorisches Risiko.",
     "erklaerungLang": "Die Machbarkeitsanalyse hat vier Dimensionen; hier ist die organisatorische der Knackpunkt.\n• Technisch: Gibt es die Technologien? Ja (AWS – Amazon Web Services, eine Cloud-Plattform).\n• Wirtschaftlich: Rentabel? Ja (ROI 25 %, Return on Investment).\n• Organisatorisch: Hat das Team Kapazität und Know-how? Nein – die Schlüsselperson geht verloren.\n• Rechtlich: DSGVO erfüllbar? Ja (EU-Region wählen).\nMerke: Ohne die Schlüsselperson fehlt die Expertise – Gegenmaßnahme: rechtzeitig Knowledge-Transfer starten und eine Backup-Person schulen.",
-    "verweis": "Modul 01, Abschnitt 1.2 – Machbarkeitsanalyse"
+    "verweis": "Modul 01, Abschnitt 1.2 – Machbarkeitsanalyse",
+    "tipp": "Zwei der drei Angaben sind positiv. Was fehlt dem Projekt, wenn die dritte eintritt: Gerät, Geld, Erlaubnis oder Können?"
   },
   {
     "id": "M01-119",
@@ -3299,7 +3323,8 @@
     ],
     "erklaerungKurz": "Dringlichkeit (Urgency) = wie zeitkritisch (Workaround da = mittel). Auswirkung (Impact) = wie viele betroffen (nur ein Nutzer = niedrig). Kombination: Mittel + Niedrig = niedrige Priorität.",
     "erklaerungLang": "Die Priorisierungsmatrix kombiniert zwei Faktoren.\n• Dringlichkeit (Urgency): Ein Workaround existiert → mittel, nicht kritisch.\n• Auswirkung (Impact): einzelner Nutzer, nicht unternehmenskritisch → niedrig.\n• Kombination: niedrige Priorität – das Ticket kommt nach den kritischen (System down, alle Nutzer) dran.\nMerke: L1 kann den Drucker-Treiber reparieren, aber eine schnelle Lösung ist hier nicht nötig.",
-    "verweis": "Modul 01, Abschnitt 1.3 – Ticketpriorisierung"
+    "verweis": "Modul 01, Abschnitt 1.3 – Ticketpriorisierung",
+    "tipp": "Dringlichkeit: Wie sehr drängt es, wenn es einen Ausweg gibt? Auswirkung: Wie viele sind betroffen?"
   },
   {
     "id": "M01-121",
@@ -3447,7 +3472,8 @@
     ],
     "erklaerungKurz": "Das Ziel mit 95 % → 99 % erfüllt alle fünf Punkte: (S) Spezifisch: Netzwerk-Verfügbarkeit; (M) Messbar: von 95 % auf 99 % via Monitoring; (A) Akzeptiert: mehr Zuverlässigkeit nützt allen; (R) Realistisch: 99 % ist mit moderner Infrastruktur erreichbar; (T) Terminiert: 30.06. des kommenden Jahres.",
     "erklaerungLang": "SMART-Ziele sind objektiv überprüfbar; ein schwammiges Ziel führt am Ende zu Streit, ob es erreicht wurde.\n• „Wir werden besser“ lässt sich nicht messen – ein gutes Ziel schon (per Messung oder Audit).\n• Die Grenze von 87,6 Stunden Ausfall pro Jahr ist konkret: 1 % von 8.760 Jahresstunden. (99,9 % wären 8,76 Stunden, 99,99 % nur 53 Minuten.)\n• Ohne Datum, Messkriterium oder Zielwert bleibt es ein Wunsch, kein Projektauftrag.\nMerke: Messbar + terminiert = überprüfbar.",
-    "verweis": "Modul 01, Abschnitt 1.1 – SMART-Ziele"
+    "verweis": "Modul 01, Abschnitt 1.1 – SMART-Ziele",
+    "tipp": "Suche in jedem Satz einen Wert mit Einheit, ein Datum und eine Messmethode. Fehlt eines davon, scheidet der Satz aus."
   },
   {
     "id": "M01-202",
@@ -3529,7 +3555,8 @@
     ],
     "erklaerungKurz": "Storming ist die Konflikt-Phase nach Tuckman: Um Rollen und Verantwortlichkeiten wird gerungen. Das ist normal und gesund für Teamentwicklung.",
     "erklaerungLang": "Das Tuckman-Modell (1965) beschreibt vier Phasen der Teamentwicklung.\n• Forming: höfliche, oberflächliche Kontakte, Vertrauen baut sich auf.\n• Storming: Konflikte und Spannungen, Subgruppen bilden sich – das ist NORMAL und notwendig.\n• Norming: Konflikte gelöst, Regeln etabliert, gegenseitiger Respekt.\n• Performing: hochleistungsfähiges Team mit wenig Konflikt.\n• Häufiger Fehler: die Projektleitung fürchtet das Storming und unterdrückt Konflikte – das ist kontraproduktiv.\nMerke: Das Storming zu durchlaufen führt danach zu einem besseren Team; die Retrospektive hilft dabei, aus den Konflikten tragfähige Absprachen zu machen.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Tuckman-Phasen und Teambildung"
+    "verweis": "Modul 01, Abschnitt 1.1 – Tuckman-Phasen und Teambildung",
+    "tipp": "Übersetze die vier englischen Namen. Welcher passt zur Stimmung im Team?"
   },
   {
     "id": "M01-204",
@@ -3694,7 +3721,8 @@
     ],
     "erklaerungKurz": "PSP ist eine hierarchische Zerlegung (WAS wird getan), NICHT eine zeitliche Abfolge (WANN wird getan). Die zeitliche Reihenfolge kommt durch Netzplan oder Gantt-Diagramm.",
     "erklaerungLang": "Der PSP beantwortet „Was gehört wozu?“, der Zeitplan „Was kommt vor was?“.\n• PSP-Beispiel: Projekt → Hardware-Migration + Netzwerk-Upgrade + Datensicherung, jeweils in Arbeitspakete zerlegt.\n• Der PSP zeigt die Gliederung, aber KEINE Reihenfolge.\n• Netzplan oder Gantt zeigen die Abfolge: Hardware-Beschaffung (Woche 1) → Installation (Woche 2) → Test (Woche 3).\nMerke: PSP und Gantt nicht verwechseln – ein häufiger Anfängerfehler.",
-    "verweis": "Modul 01, Abschnitt 1.1 – PSP und zeitliche Dimension"
+    "verweis": "Modul 01, Abschnitt 1.1 – PSP und zeitliche Dimension",
+    "tipp": "Stell dir den PSP als Baum aus Arbeitspaketen vor. Lässt sich die Angabe an ein einzelnes Kästchen schreiben?"
   },
   {
     "id": "M01-206",
@@ -3780,7 +3808,8 @@
     ],
     "erklaerungKurz": "Änderungsfreudige Anforderungen → Scrum/Agil. Stabile Anforderungen → Wasserfall.",
     "erklaerungLang": "Wasserfall und Scrum unterscheiden sich im Ablauf und in der Änderbarkeit.\n• Wasserfall: linear (Anforderung → Design → Code → Test → Release); jede Phase dauert lange (3–6 Monate), ein Zurück ist teuer – ein fehlender Sensor am Ende kostet Wochen an Umarbeit.\n• Scrum: in 2-Wochen-Sprints; Sprint 1 liefert z. B. 3 Sensoren plus Grundsteuerung, Sprint 2 bessere Algorithmen und einen weiteren Sensor.\n• Feedback fließt laufend ein.\nMerke: Scrum bringt schnellere Time-to-Value und erkennt falsche Anforderungen früh.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Vorgehensmodelle und Anforderungsvolatilität"
+    "verweis": "Modul 01, Abschnitt 1.1 – Vorgehensmodelle und Anforderungsvolatilität",
+    "tipp": "Frage dich bei jedem Modell: Wie teuer wird es, wenn sich eine Anforderung mitten im Projekt ändert?"
   },
   {
     "id": "M01-208",
@@ -3954,7 +3983,8 @@
     ],
     "erklaerungKurz": "Der tägliche Neustart ist ein Workaround: Er hält den Betrieb am Laufen, beseitigt die Ursache aber nicht. Die dauerhafte Lösung braucht eine Ursachenanalyse.",
     "erklaerungLang": "Workaround und dauerhafte Lösung sind zwei verschiedene Dinge.\n• Workaround: schnelle Umgehung, damit die Nutzer weiterarbeiten können.\n• Dauerhafte Lösung: Ursache finden (Root Cause Analysis) und beseitigen.\n• Beides gehört ins Ticket, damit der nächste Fall schneller gelöst wird.\nMerke: Wer nur das Symptom behebt, sieht den Fehler morgen wieder.",
-    "verweis": "Modul 01, Abschnitt 1.3 – Fehlermanagement & Störungs-Management"
+    "verweis": "Modul 01, Abschnitt 1.3 – Fehlermanagement & Störungs-Management",
+    "tipp": "Trenne Symptom und Auslöser: Was genau ändert der Neustart, und was bleibt so, wie es vorher war?"
   },
   {
     "id": "M01-213",
@@ -4119,7 +4149,8 @@
     ],
     "erklaerungKurz": "Die Projektdauer bestimmt der kritische Weg. Nur wer einen Vorgang auf diesem Weg verkürzt – hier B –, holt Zeit auf.",
     "erklaerungLang": "Bei Terminproblemen zählt nur der kritische Weg.\n• Zusätzliche Ressourcen auf einem kritischen Vorgang verkürzen das Projekt, kosten aber Geld.\n• Ein Vorgang mit Puffer bestimmt das Ende nicht; ihn zu beschleunigen, bringt keinen Tag.\n• Personal aus Vorgängen mit Puffer kann auf den kritischen Weg wechseln, solange deren Puffer reicht.\nMerke: Beschleunigen lohnt nur auf dem kritischen Weg.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Lösungsmöglichkeiten bei Terminproblemen"
+    "verweis": "Modul 01, Abschnitt 1.1 – Lösungsmöglichkeiten bei Terminproblemen",
+    "tipp": "Überlege bei jedem Vorschlag: Endet das Projekt wirklich früher, oder wächst nur ein Puffer?"
   },
   {
     "id": "M01-217",
@@ -4205,7 +4236,8 @@
     ],
     "erklaerungKurz": "Alle Merkmale nach DIN 69901 sind erfüllt bis auf die projektspezifische Organisation: Es gibt kein eigens gebildetes Team mit klarer Struktur, die Arbeiten laufen nebenher in der Linie.",
     "erklaerungLang": "Die Merkmale nach DIN 69901 werden einzeln am Fall geprüft, nicht im Gesamteindruck.\n• Einmaligkeit: Die Umstellung ist für diesen Betrieb einmalig — erfüllt.\n• Zielvorgabe: Das Ziel ist schriftlich und klar — erfüllt.\n• Zeitliche Begrenzung: Endtermin steht fest — erfüllt.\n• Begrenzte Ressourcen: Das Budget steht fest — erfüllt.\n• Komplexität (nicht in der Norm, aber meist mitgenannt): Drei Abteilungen und ihre Abhängigkeiten sind betroffen — erfüllt.\n• Projektspezifische Organisation: kein Team, keine Leitung, keine eigene Struktur — nicht erfüllt. Genau daran scheitern Vorhaben in der Praxis, weil niemand entscheidet und niemand verantwortlich ist.\nMerke: Ein Vorhaben ohne eigene Organisation ist kein Projekt, sondern Mehrarbeit in der Linie.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Merkmale eines Projektes nach DIN 69901"
+    "verweis": "Modul 01, Abschnitt 1.1 – Merkmale eines Projektes nach DIN 69901",
+    "tipp": "Gehe die Merkmale einzeln durch und suche zu jedem einen Beleg im Text. Welches hat keinen?"
   },
   {
     "id": "M01-401",
@@ -4328,7 +4360,8 @@
     ],
     "erklaerungKurz": "Zielvorgabe und begrenzte Ressourcen sind Definitionsmerkmale eines Projektes. Eine zusätzliche Leistung verändert beide und muss vereinbart sowie in Ziel-, Termin- und Kostenplan aufgenommen werden.",
     "erklaerungLang": "Der Wunsch klingt klein und trifft zwei der sechs Merkmale.\n• Zielvorgabe: Das Ziel war klar definiert. Die Telefonanlage gehörte nicht dazu — mit ihr ist es ein anderes Ziel.\n• Begrenzte Ressourcen: Budget, Personal und Material sind limitiert. Zusätzliche Arbeit verbraucht davon, auch wenn das Team ohnehin im Haus ist.\n• Zeitliche Begrenzung: Der Endtermin bleibt nur haltbar, wenn die Zusatzarbeit in den Plan passt — das ist zu rechnen, nicht zu hoffen.\n• Richtig ist deshalb: Aufwand schätzen, Auswirkung auf Termin und Kosten benennen, Änderung ausdrücklich vereinbaren und die Pläne fortschreiben.\nMerke: Ein Projekt hat seine Merkmale nicht am Anfang, sondern durchgehend — wer den Umfang stillschweigend erweitert, nimmt ihm den Maßstab, an dem es gemessen wird.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Merkmale eines Projektes nach DIN 69901"
+    "verweis": "Modul 01, Abschnitt 1.1 – Merkmale eines Projektes nach DIN 69901",
+    "tipp": "Mehr Leistung bei gleichem Geld und gleicher Zeit: Was wird aus dem, was am Anfang festgelegt wurde?"
   },
   {
     "id": "M01-431",
@@ -4413,7 +4446,8 @@
     ],
     "erklaerungKurz": "Netzplan-Analyse erfolgt in vier Schritten: vorwärts rechnen, rückwärts rechnen, Puffer berechnen, kritischen Pfad finden.",
     "erklaerungLang": "Die Netzplan-Analyse läuft in zwei Richtungen und liefert die Puffer.\n• Vorwärtspfad: früheste Anfangs- und Endzeiten.\n• Rückwärtspfad: späteste Zeiten.\n• Gesamtpuffer (SAZ − FAZ): zeigt die erlaubte Verzögerung.\n• Vorgänge mit Puffer = 0 sind kritisch – ihre Verzögerung verzögert das ganze Projekt.\nMerke: Das ist der Kern des Terminmanagements.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan-Rechnung und kritischer Pfad"
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan-Rechnung und kritischer Pfad",
+    "tipp": "Frage bei jedem Schritt, welche Werte er braucht und welcher andere Schritt sie liefert."
   },
   {
     "id": "M01-461",
@@ -4515,7 +4549,8 @@
     ],
     "erklaerungKurz": "Freier Puffer = FAZ des Nachfolgers − FEZ des Vorgangs. Er zählt bis zum frühesten Start des Nachfolgers, der Gesamtpuffer bis zum Projektende; deshalb gilt FP ≤ GP.",
     "erklaerungLang": "Der Netzplan kennt zwei Puffer, die leicht verwechselt werden.\n• Freier Puffer: FP = FAZ(Nachfolger) − FEZ(Vorgang). Beispiel: Der Vorgang endet nach Tag 8, der Nachfolger beginnt frühestens nach Tag 11 – der freie Puffer beträgt 3 Tage. Gibt es mehrere Nachfolger, zählt der kleinste FAZ.\n• Gesamtpuffer: GP = SAZ − FAZ. So viele Tage darf sich der Vorgang verschieben, ohne das Projektende zu gefährden.\n• Der freie Puffer reicht nur bis zum Nachfolger, der Gesamtpuffer bis zum Projektende.\nMerke: FP schützt den Nachfolger, GP schützt den Endtermin.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan, freier Puffer und Gesamtpuffer"
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan, freier Puffer und Gesamtpuffer",
+    "tipp": "Zeichne zwei Balken mit einer Lücke: Zwischen welchen Kanten misst du, und wer merkt nichts, solange die Verschiebung hineinpasst?"
   },
   {
     "id": "M01-471",
@@ -4572,7 +4607,8 @@
     ],
     "erklaerungKurz": "Weg A–B–D = 3+5+4 = 12 Tage (kritisch). Weg A–C–D = 3+2+4 = 9 Tage. C hat 3 Tage Puffer und liegt nicht auf dem kritischen Weg.",
     "erklaerungLang": "Der kritische Weg ist der längste Weg durch den Netzplan und bestimmt die Projektdauer.\n• A–B–D dauert 12 Tage, A–C–D nur 9 Tage → A–B–D ist kritisch (Puffer 0).\n• Vorgang C darf sich bis zu 3 Tage verzögern (Gesamtpuffer = 12 − 9 = 3), ohne die Projektdauer zu verlängern – er liegt als Einziger nicht auf dem kritischen Weg.\n• A und D liegen auf beiden Wegen und sind damit ebenfalls kritisch.\nMerke: Puffer hat nur, wer nicht auf dem kritischen Weg liegt.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan, kritischer Weg und Puffer"
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan, kritischer Weg und Puffer",
+    "tipp": "Addiere die Dauern auf beiden Wegen. Der längere Weg ist der kritische."
   },
   {
     "id": "M01-481",
@@ -4609,7 +4645,8 @@
     ],
     "erklaerungKurz": "Der Entwicklungs-Balken beginnt an der Grenze zu Tag 6 und endet an der Grenze nach Tag 15. Er überdeckt damit zehn Tagesfelder: 10 Tage.",
     "erklaerungLang": "Die Dauer eines Vorgangs liest man an der BREITE seines Balkens ab (in Tagesfeldern der Zeitachse).\n• Der Entwicklungs-Balken reicht von der linken Kante des Tages 6 bis zur rechten Kante des Tages 15 – Tage 6 bis 15, also 10 Tage.\n• Fehler 1: die Dauer eines anderen Balkens ablesen (das Code-Review dauert 5 Tage).\n• Fehler 2: die Restlaufzeit ab Vorgangsstart nehmen (Tag 6 bis 20 = 15 Tage).\n• Fehler 3: die Gesamtdauer des Projekts angeben (20 Tage).\nMerke: Entwicklung und Code-Review überlappen sich von Tag 11 bis 15, Testen und Schulung ab Tag 16 – Balken dürfen sich überschneiden, wenn Vorgänge gleichzeitig laufen.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Projektplanung mit Strukturplan, Netzplan und Gantt-Diagramm"
+    "verweis": "Modul 01, Abschnitt 1.1 – Projektplanung mit Strukturplan, Netzplan und Gantt-Diagramm",
+    "tipp": "Zähle die Tagesfelder, die der Balken überdeckt. Endtag minus Anfangstag allein ergibt einen Tag zu wenig."
   },
   {
     "id": "M01-482",
@@ -4995,6 +5032,7 @@
     "erklaerungKurz": "Da B und C beide direkt nach A beginnen und erst später zusammengeführt werden, bestimmt der längere Pfad (hier C) die späteste zulässige Endzeit von B; die Differenz FEZ_C minus FEZ_B ergibt den Gesamtpuffer von B.",
     "erklaerungLang": "B und C starten beide nach A. Der längere der beiden Zweige bestimmt, wann es weitergeht.\n• A: FEZ = 0 + {dauerA} = {s1} Tage.\n• B: FEZ = {s1} + {dauerB} = {s2} Tage.\n• C: FEZ = {s1} + {dauerC} = {s3} Tage. C ist länger und damit kritisch, sein Gesamtpuffer ist 0.\n• B muss spätestens mit C fertig sein, also SEZ von B = {s3}. GP = SEZ − FEZ = {s3} − {s2} = {s4} Tage.\n• Typischer Fehler: Wer SEZ − FAZ rechnet, erhält {s3} − {s1} = {dauerC} Tage. Darin steckt noch die Dauer von B.\nMerke: GP = SEZ − FEZ; der längere parallele Zweig gibt das späteste Ende vor.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärts- und Rückwärtsrechnung",
+    "tipp": "Frühestes Ende = frühester Anfang plus Dauer. Der Unterschied am Ende der beiden Zweige ist der Spielraum des kürzeren.",
     "variablen": {
       "dauerA": {
         "min": 2,
@@ -5056,6 +5094,7 @@
     "erklaerungKurz": "Die Projektdauer entspricht der Summe des längeren Pfades (kritischer Pfad); der kürzere Pfad hat einen Puffer in Höhe der Differenz beider Pfadsummen.",
     "erklaerungLang": "Bei parallelen Pfaden bestimmt der längere die Projektdauer, er ist der kritische Pfad.\n• Pfad 1: {a1} + {a2} = {s1} Tage.\n• Pfad 2: {b1} + {b2} = {s2} Tage.\n• Projektdauer: der größere Wert, also {s3} Tage. Pfad 1 ist kritisch und hat keinen Puffer.\n• Puffer von Pfad 2: {s1} − {s2} = {s4} Tage.\n• Typischer Fehler: Wer beide Pfade addiert, erhält {s1+s2} statt {s3} Tage. Die Pfade laufen aber gleichzeitig.\nMerke: Projektdauer = längster Pfad; Puffer des kürzeren Pfads = Differenz der Pfadsummen.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärts- und Rückwärtsrechnung",
+    "tipp": "Parallele Pfade zählt man nicht zusammen: Der längere bestimmt das Projektende, der Unterschied ist der Puffer.",
     "variablen": {
       "a1": {
         "min": 6,
@@ -5242,7 +5281,8 @@
     ],
     "erklaerungKurz": "Vorwärtsrechnung: FEZ = FAZ + Dauer, FAZ des Nachfolgers = größter FEZ der Vorgänger. Rückwärtsrechnung: SAZ = SEZ - Dauer, SEZ des Vorgängers = kleinste SAZ der Nachfolger. GP = SAZ - FAZ; kritischer Pfad hat GP = 0.",
     "erklaerungLang": "Erst vorwärts rechnen (FAZ, FEZ), dann rückwärts (SEZ, SAZ), zum Schluss den Puffer.\n• Vorwärts, FEZ = FAZ + Dauer: A 0 + 3 = 3; B 3 + 4 = 7; C 3 + 6 = 9.\n• D wartet auf B und C, zählt also ab dem größeren FEZ: FAZ = 9, FEZ = 9 + 2 = 11. Das ist die Projektdauer.\n• Rückwärts, SAZ = SEZ − Dauer: D 11 − 2 = 9; C 9 − 6 = 3; B 9 − 4 = 5.\n• A muss vor dem früheren SAZ von B und C enden: SEZ = 3, SAZ = 3 − 3 = 0.\n• GP = SAZ − FAZ: A 0, B 5 − 3 = 2, C 0, D 0. Der kritische Pfad ist A–C–D.\n• Typischer Fehler: Wer D schon nach B beginnen lässt (FAZ = 7), erhält 9 statt 11 Tage.\nMerke: Vorwärts zählt der größte FEZ der Vorgänger, rückwärts der kleinste SAZ der Nachfolger.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärts- und Rückwärtsrechnung"
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärts- und Rückwärtsrechnung",
+    "tipp": "Vorwärts: Anfang plus Dauer, bei zwei Vorgängern zählt der größere Wert. Rückwärts: Ende minus Dauer, bei zwei Nachfolgern der kleinere. GP = SAZ − FAZ."
   },
   {
     "id": "M01-504",
@@ -5271,7 +5311,8 @@
     "fehlerZeile": 2,
     "erklaerungKurz": "FEZ = FAZ + Dauer: für Vorgang C ist 10 + 3 = 13, nicht 14 – die Zeile rechnet falsch.",
     "erklaerungLang": "Nach der Vorwärtsrechnung gilt für jeden Vorgang FEZ = FAZ + Dauer, und die FAZ eines Nachfolgers entspricht der FEZ seines Vorgängers (bei nur einem Vorgänger). Vorgang A: FAZ 0 + Dauer 4 = FEZ 4 (korrekt). Vorgang B: FAZ 4 (= FEZ von A) + Dauer 6 = FEZ 10 (korrekt). Vorgang C: FAZ 10 (= FEZ von B) + Dauer 3 müsste FEZ 13 ergeben, die Zeile nennt aber fälschlich 14. Die letzte Zeile bestätigt mit 13 Tagen sogar die korrekte Gesamtprojektdauer, wodurch der Rechenfehler in Zeile 3 (10 + 3 = 14) offensichtlich wird.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärts- und Rückwärtsrechnung"
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärts- und Rückwärtsrechnung",
+    "tipp": "Rechne in jeder Zeile Anfang plus Dauer selbst nach und vergleiche erst dann mit dem angegebenen Ergebnis."
   },
   {
     "id": "M01-505",
@@ -5370,7 +5411,8 @@
     ],
     "erklaerungKurz": "Eine Verzögerung auf dem kritischen Pfad verschiebt den Endtermin um denselben Betrag. Gegenmittel sind Parallelisieren nachfolgender Vorgänge oder deren Verkürzung durch zusätzliche Mittel.",
     "erklaerungLang": "Der kritische Pfad ist die längste Kette von Vorgängen ohne Puffer; seine Länge ist die Projektdauer.\n• Deshalb wirkt jede Verzögerung darauf unmittelbar und vollständig auf den Endtermin – hier 2 Tage.\n• Puffer außerhalb des kritischen Pfades helfen nicht: Sie liegen auf anderen Ketten und verkürzen die längste Kette nicht.\n• Parallelisieren nachfolgender Vorgänge verkürzt die Kette, erhöht aber das Risiko, weil Arbeiten ohne fertigen Vorgänger beginnen.\n• Zusätzliche Mittel verkürzen Vorgangsdauern, kosten aber Geld und wirken nicht bei jedem Vorgangstyp.\n• Achtung: Verkürzt man den kritischen Pfad genug, kann eine andere Kette zum neuen kritischen Pfad werden – danach neu rechnen.\nMerke: Puffer, der nicht auf dem kritischen Pfad liegt, hilft dem Endtermin nicht.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärts- und Rückwärtsrechnung"
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärts- und Rückwärtsrechnung",
+    "tipp": "Welchen Spielraum hat ein Vorgang auf dem kritischen Pfad? Prüfe bei jeder Maßnahme, ob sie das Projektende wirklich beeinflusst."
   },
   {
     "id": "M01-507",
@@ -5405,7 +5447,8 @@
     ],
     "erklaerungKurz": "Der Strukturplan zerlegt das Projekt hierarchisch in Arbeitspakete und schafft damit Vollständigkeit; der Balkenplan ordnet die bekannten Vorgänge zeitlich an. Wer ihn überspringt, plant, was ihm einfällt.",
     "erklaerungLang": "Die beiden Pläne beantworten verschiedene Fragen — deshalb kommen sie nacheinander.\n• Der Strukturplan (Work Breakdown Structure) zerlegt das Gesamtprojekt in Teilprojekte oder Phasen und diese in Arbeitspakete. Er beantwortet: WAS ist alles zu tun?\n• Erst darauf setzen Kostenschätzung und Ressourcenverteilung auf — beides braucht die vollständige Liste.\n• Der Balkenplan beantwortet: WANN und in welcher Reihenfolge? Er kann nur anordnen, was jemand vorher benannt hat.\n• Genau darum tauchen ohne Strukturplan Arbeiten mitten im Projekt auf: Sie wurden nie zerlegt, also nie eingeplant.\nMerke: Erst zerlegen, dann terminieren — ein Balkenplan ist so vollständig wie die Liste, aus der er entstand.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Strukturplan und Arbeitspakete"
+    "verweis": "Modul 01, Abschnitt 1.1 – Strukturplan und Arbeitspakete",
+    "tipp": "Überlege, wozu jeder der beiden Pläne da ist und wie die drei Arbeiten durchrutschen konnten."
   },
   {
     "id": "M01-508",
@@ -5821,7 +5864,8 @@
     ],
     "erklaerungKurz": "Ein Vorgang gilt als fertig am Ende der Woche, in der seine Dauer abläuft. Die Restdauer ergibt sich aus Projektende (Woche 6) minus aktueller Woche.",
     "erklaerungLang": "Vorgang A läuft Woche 1-2 und ist am Ende von Woche 2 fertig. Vorgang B beginnt bereits in Woche 2 (Überlappung mit A) und läuft bis Woche 4, ist also am Ende von Woche 4 fertig. Vorgang C beginnt in Woche 4 (Überlappung mit B) und läuft bis Woche 6, ist also am Ende von Woche 6 fertig. Die Restdauer in Woche n beträgt 6 - n: Woche 1 → 5, Woche 2 → 4, Woche 3 → 3, Woche 4 → 2, Woche 5 → 1, Woche 6 → 0. In den Wochen 1, 3 und 5 wird kein Vorgang neu abgeschlossen.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Gantt-Diagramm"
+    "verweis": "Modul 01, Abschnitt 1.1 – Gantt-Diagramm",
+    "tipp": "Ein Vorgang ist am Ende seiner letzten Woche fertig. Restdauer = Projektende minus aktuelle Woche."
   },
   {
     "id": "M01-515",
@@ -5886,7 +5930,8 @@
     "fehlerZeile": 3,
     "erklaerungKurz": "Zeile 4 verstößt gegen das T in SMART: Ein Ziel ohne Endtermin ist nicht terminiert. Ohne Termin lässt sich nie feststellen, ob das Ziel verfehlt wurde – es ist immer noch in Arbeit.",
     "erklaerungLang": "Der Entwurf erfüllt vier der fünf SMART-Anforderungen und scheitert an der fünften.\n• Spezifisch und messbar sind erfüllt: eine benannte Kennzahl mit Ausgangs- und Zielwert (Zeile 1) und eine feste Erhebung (Zeile 2).\n• Akzeptiert ist erfüllt: Das Team trägt das Ziel ausdrücklich mit (Zeile 3).\n• Realistisch ist erfüllt: Schulung und Wissensdatenbank sind die Mittel zur Erreichung (Zeile 5).\n• Terminiert ist verletzt: Zeile 4 lässt den Endtermin bewusst offen. Der genannte Grund klingt fürsorglich, hebelt aber die Nachverfolgung aus.\nMerke: Ohne Termin gibt es keinen Zeitpunkt, an dem ein Ziel als verfehlt gilt – und damit auch keinen Anlass nachzusteuern.",
-    "verweis": "Modul 01, Abschnitt 1.1 – SMART-Ziele"
+    "verweis": "Modul 01, Abschnitt 1.1 – SMART-Ziele",
+    "tipp": "Gehe die fünf Buchstaben S, M, A, R, T durch und suche zu jedem die Zeile, die ihn erfüllt oder verletzt."
   },
   {
     "id": "M01-521",
@@ -5987,6 +6032,7 @@
     "erklaerungKurz": "Angebotskalkulation = Personalkosten + Material + Anfahrt + Gewinnzuschlag. Der Zuschlag wird auf die Gesamtkosten gerechnet — nicht auf den Verkaufspreis (das wäre eine Marge).",
     "erklaerungLang": "So rechnest du den Angebotspreis Schritt für Schritt:\n• Schritt 1: {stunden} h × {satz} EUR/h = {s1} EUR Personalkosten.\n• Schritt 2: {s1} EUR + {material} EUR + {anfahrt} EUR = {s2} EUR Gesamtkosten.\n• Schritt 3: {s2} EUR × {marge/100|2} = {s3} EUR Gewinn.\n• Schritt 4: {s2} EUR + {s3} EUR = {s4} EUR Angebotspreis.\n• Typischer Fehler: Wer den Zuschlag nur auf die Personalkosten rechnet, erhält {s2+s1*marge/100|2} statt {s4|2} EUR.\nMerke: Erst alle Kosten summieren, dann den Gewinnzuschlag aufschlagen.",
     "verweis": "Modul 01, Abschnitt 1.2 Machbarkeit & Kalkulation",
+    "tipp": "Reihenfolge: Arbeitskosten, dann alle Kosten zusammen, dann der Zuschlag auf diese Summe, zuletzt beides addieren.",
     "variablen": {
       "stunden": {
         "min": 20,
@@ -6061,7 +6107,8 @@
     ],
     "erklaerungKurz": "Der Einfluss ergibt sich daraus, WER etwas verhindern oder freigeben kann - 240.000 Euro Budget oder die Zustimmung nach § 87 BetrVG -, das Interesse daraus, WIE OFT und WIE INTENSIV sich jemand einbringt. Die Geschäftsführerin bringt beides mit, der Betriebsrat nur sein Mitbestimmungsrecht, die Sachbearbeiterinnen nur Betroffenheit, der Lieferant nichts von beidem.",
     "erklaerungLang": "Die Power-Interest-Matrix trennt zwei leicht vermischte Fragen: Wie viel MACHT hat jemand über das Projekt, und wie stark INTERESSIERT es ihn?\n• Geschäftsführerin: gibt das Budget frei (Macht) und fordert wöchentliche Berichte (Interesse) – eng einbinden.\n• Betriebsrat: hartes Zustimmungsrecht nach § 87 Abs. 1 Nr. 6 BetrVG (ohne seine Zustimmung oder einen Spruch der Einigungsstelle darf ein zur Leistungs- und Verhaltenskontrolle geeignetes System nicht eingeführt werden = viel Macht), hat das Thema aber in vier Sitzungen nicht aufgerufen (wenig Interesse) – zufriedenstellen, damit er nicht spät blockiert.\n• 45 Sachbearbeiterinnen: täglich betroffen, 30 Vorschläge, entscheiden aber nicht mit – informieren und einbinden, sonst kippt die Akzeptanz.\n• Lieferant: weder betroffen noch beteiligt – beobachten genügt.\nMerke: Macht und Interesse getrennt bewerten, dann die passende Strategie wählen.",
-    "verweis": "Modul 01, Abschnitt 1.2 – Stakeholderanalyse (Power-Interest-Matrix)"
+    "verweis": "Modul 01, Abschnitt 1.2 – Stakeholderanalyse (Power-Interest-Matrix)",
+    "tipp": "Einfluss: Wer kann etwas freigeben oder verhindern? Interesse: Wer fragt nach oder arbeitet täglich damit? Beurteile beides getrennt."
   },
   {
     "id": "M01-552",
@@ -6109,7 +6156,8 @@
     ],
     "erklaerungKurz": "Dringlichkeit erkennt man am Zeitdruck (41 Grad und steigend gegen Frist am 30. November), Wichtigkeit an der Wirkung auf das Geschäft. Die Klimaanlage duldet keine Minute Aufschub, die Backup-Planung wirkt langfristig und hat noch dreieinhalb Monate Zeit.",
     "erklaerungLang": "Die Eisenhower-Matrix verlangt zwei getrennte Urteile: dringend und wichtig.\n• DRINGEND (enger Zeitbezug): die steigende Serverraum-Temperatur nahe der Abschaltgrenze, der wartende Kollege am Drucker.\n• NICHT dringend: die Backup-Planung mit Frist in dreieinhalb Monaten, das Sortieren der Newsletter ohne Frist.\n• WICHTIG (zahlt auf das Geschäftsziel ein): Schalten die Server ab, steht das Büro; eine tragfähige Backup-Strategie entscheidet im Ernstfall über den Fortbestand.\n• Der Tonerwechsel ist eilig, aber fachlich anspruchslos und im Aushang beschrieben → delegieren. Das Sortieren alter Newsletter ist weder eilig noch folgenreich → entfällt.\nMerke: Der häufigste Fehler ist, alles Dringende auch für wichtig zu halten und die Backup-Planung immer weiter zu verschieben.",
-    "verweis": "Modul 01, Abschnitt 1.2 – Priorisierung mit der Eisenhower-Matrix"
+    "verweis": "Modul 01, Abschnitt 1.2 – Priorisierung mit der Eisenhower-Matrix",
+    "tipp": "Dringlich: Was passiert, wenn es heute liegen bleibt? Wichtig: Wie stark trifft es den Betrieb? Beurteile beides getrennt."
   },
   {
     "id": "M01-553",
@@ -6157,7 +6205,8 @@
     ],
     "erklaerungKurz": "Aus „zweimal seit 1998“ folgt eine geringe Wahrscheinlichkeit, aus „2,4 Mio. Euro“ eine hohe Schadenshöhe - solche Risiken versichert man. Aus „14 Angriffsversuche im Quartal“ und „Netzsteuerung steht still“ folgt beides hoch: vermeiden, also das Altsystem ablösen.",
     "erklaerungLang": "Die Risikomatrix multipliziert gedanklich Wahrscheinlichkeit und Schadenshöhe.\n• Wahrscheinlichkeit aus der Häufigkeit: zweimal in über 25 Jahren = selten; 14 Angriffsversuche in drei Monaten und 30 Zahlendreher im Monat = häufig; ein Ausfall pro Jahr ist im Vergleich dazu selten (mit Ersatzgerät folgenlos).\n• Schadenshöhe aus Betrag/Reichweite: 2,4 Mio. Euro und eine stillstehende Netzsteuerung = existenzbedrohend; 8 Euro je Korrektur und ein Ersatzgerät im Schrank = gering.\n• Vier Standardstrategien: großer Schaden + geringe Wahrscheinlichkeit → ÜBERTRAGEN (Versicherung); großer Schaden + hohe Wahrscheinlichkeit → VERMEIDEN (Altsystem ablösen); kleiner Schaden + hohe Wahrscheinlichkeit → VERMINDERN (z. B. Plausibilitätsprüfung); kleiner Schaden + geringe Wahrscheinlichkeit → AKZEPTIEREN.\nMerke: Jede Maßnahme muss billiger sein als der Schaden, den sie verhindert.",
-    "verweis": "Modul 01, Abschnitt 1.2 – Risikoanalyse (Risikomatrix, Maßnahmentypen)"
+    "verweis": "Modul 01, Abschnitt 1.2 – Risikoanalyse (Risikomatrix, Maßnahmentypen)",
+    "tipp": "Suche in jedem Text zwei Angaben: Wie oft kommt es vor? Wie groß wäre der Schaden eines einzelnen Falls?"
   },
   {
     "id": "M01-561",
@@ -6249,7 +6298,8 @@
     ],
     "erklaerungKurz": "Tuckman-Norming: Das Team hat Konflikte bearbeitet und etabliert jetzt Normen und Spielregeln. Dies ist typisch die 3. von 5 Phasen.",
     "erklaerungLang": "Tuckman definiert fünf Teambildungs-Phasen.\n• Forming: Orientierung, Höflichkeit, Vorsicht.\n• Storming: Konflikte, Machtgefechte, Widerstände.\n• Norming: Regeln, Standards, Zusammengehörigkeit.\n• Performing: hohe Produktivität, Selbststeuerung.\n• Adjourning: Auflösung und Reflexion.\nMerke: Die Norming-Phase ist erreicht, wenn das Team Spielregeln hat, erste Konflikte bewältigt sind und gegenseitige Abhängigkeiten akzeptiert werden.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Phasen der Teambildung (Tuckman-Modell)"
+    "verweis": "Modul 01, Abschnitt 1.1 – Phasen der Teambildung (Tuckman-Modell)",
+    "tipp": "Ordne die vier Phasen zeitlich. Was hat das Team schon hinter sich, und was fängt gerade an?"
   },
   {
     "id": "M01-602",
@@ -6296,7 +6346,8 @@
     ],
     "erklaerungKurz": "Die fünf Tuckman-Phasen folgen einer logischen Abfolge von Orientierung über Konflikte zu stabiler Hochleistung und schließlich Auflösung.",
     "erklaerungLang": "Das Tuckman-Modell zeigt den Weg eines Teams durch fünf Phasen.\n• Forming: Kennenlernen mit gegenseitiger Vorsicht.\n• Storming: unterschiedliche Vorstellungen kollidieren.\n• Norming: Vereinbarungen stabilisieren das Team.\n• Performing: die gewonnene Kraft fließt in Leistung.\n• Adjourning: bewusste Auflösung mit Reflexion.\nMerke: Nicht jedes Team durchläuft alle Phasen – manche bleiben im Storming stecken.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Phasen der Teambildung (Tuckman-Modell)"
+    "verweis": "Modul 01, Abschnitt 1.1 – Phasen der Teambildung (Tuckman-Modell)",
+    "tipp": "Übersetze die englischen Namen und bringe sie in die Reihenfolge, die ein Team vom Start bis zum Ende durchläuft."
   },
   {
     "id": "M01-603",
@@ -6552,6 +6603,7 @@
     "erklaerungKurz": "Aus Storming zu Norming: Moderation von Konflikten, Rollenklärung, Aufbau gemeinsamer Regeln und gegenseitiger Akzeptanz.",
     "erklaerungLang": "Die Storming-Phase überwindet man mit gezielten Maßnahmen.\n• Moderation: die Projektleitung moderiert Konflikte (z. B. Gewaltfreie Kommunikation, Harvard-Konzept) und lässt verschiedene Perspektiven zu Wort kommen.\n• Rollenklarheit: unklare Zuständigkeiten werden schriftlich dokumentiert und mit dem Team abgestimmt.\n• Regeln: das Team definiert Spielregeln für Kommunikation, Entscheidungen und Konfliktlösung.\n• Optional: soziale Aktivitäten außerhalb der Arbeit fördern das Vertrauen.\nMerke: Diese Maßnahmen sind typisch für Change-Management und Agile-Coaching.",
     "verweis": "Modul 01, Abschnitt 1.1 – Phasen der Teambildung (Tuckman-Modell)",
+    "tipp": "Warum streiten zwei Gruppen? Suche für jeden Grund etwas, das die Leitung oder das Team sofort tun kann.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -6716,7 +6768,8 @@
     ],
     "erklaerungKurz": "Ein Fall in 2.000 Betriebsjahren bei sechs Wochen Stillstand gehört oben links: übertragen. Ein beantragter Urlaub ohne Vertretung ist dagegen so gut wie sicher – und projektkritisch: vermeiden.",
     "erklaerungLang": "Aus nackten Angaben wird eine Risiko-Einstufung abgeleitet.\n• „Ein Fall in 2.000 Betriebsjahren“ (sehr geringe Wahrscheinlichkeit) + „sechs Wochen Stillstand“ (sehr hoher Schaden) → ÜBERTRAGEN (Versicherung).\n• Urlaub des einzigen Fachadministrators, bereits beantragt (Wahrscheinlichkeit praktisch 1, ohne ihn steht die Einführung) → VERMEIDEN (Urlaub in der Einführungswoche verschieben; eine Vertretung einzuarbeiten wäre Vermindern).\n• Geräteausfall alle zwei Jahre bei zwei Ersatzgeräten (kostet nichts Nennenswertes) → AKZEPTIEREN.\n• 60 Tippfehler, sicher auftretend, je zwei Minuten → VERMINDERN (Importlauf mit Prüfregeln statt manueller Erfassung).\nMerke: Vermeiden = Ursache beseitigen, Vermindern = Eintritt/Schaden verkleinern, Übertragen = finanzielle Folgen abgeben, Akzeptieren = Risiko bewusst tragen.",
-    "verweis": "Modul 01, Abschnitt 1.2 – Risikoanalyse & Risikostrategien"
+    "verweis": "Modul 01, Abschnitt 1.2 – Risikoanalyse & Risikostrategien",
+    "tipp": "Suche in jedem Text zwei Angaben: Wie wahrscheinlich ist der Fall? Wie schlimm wäre er für das Projekt?"
   },
   {
     "id": "M01-703",
@@ -6764,7 +6817,8 @@
     ],
     "erklaerungKurz": "Auswirkung misst man an der Zahl der Betroffenen, Dringlichkeit am verbleibenden Zeitraum. 14 Stationen ohne Befunde ist beides zugleich (Major Incident); das Notebook betrifft eine Person, duldet aber keinen Aufschub.",
     "erklaerungLang": "Die Priorität ergibt sich aus AUSWIRKUNG (Impact) × DRINGLICHKEIT (Urgency).\n• Auswirkung aus der Reichweite: 14 Stationen und 900 Clients = groß; eine Oberärztin und ein Auszubildender = klein.\n• Dringlichkeit aus dem Zeitfenster: 10 Minuten Ausfall und 60 Minuten bis zum Vortrag = akut; ein Stichtag in vier Wochen und Bedarf ab dem nächsten Quartal = nicht akut.\n• Ausfall des Klinikinformationssystems (groß + akut) = Major Incident, sofort eskalieren (Patientensicherheit). Sicherheitsupdate (viele, aber vier Wochen Vorlauf) = sauber einplanen. Notebook der Oberärztin (nur sie, aber dringend) = schnell lösen, ohne den Major Incident zu unterbrechen. Zweite Maus = Standardbearbeitung.\nMerke: Der häufigste Fehler ist, die Lautstärke des Meldenden für Dringlichkeit zu halten.",
-    "verweis": "Modul 01, Abschnitt 1.3 – Ticketpriorisierung (Auswirkung/Dringlichkeit)"
+    "verweis": "Modul 01, Abschnitt 1.3 – Ticketpriorisierung (Auswirkung/Dringlichkeit)",
+    "tipp": "Auswirkung: Wie viele Menschen trifft es? Dringlichkeit: Wie viel Zeit bleibt noch? Beurteile beides getrennt."
   },
   {
     "id": "M01-704",
@@ -7011,7 +7065,8 @@
     ],
     "erklaerungKurz": "KI-Klassifizierung basiert auf Mustern aus historischen Daten. Neue Störungsbilder, ungewöhnliche Formulierungen oder verzerrte Trainingsdaten führen zu Fehlklassifizierungen – deshalb sind Stichproben und eine Prüfschleife für kritische Tickets nötig.",
     "erklaerungLang": "Eine KI (Künstliche Intelligenz) im Ticketsystem hat klare Grenzen und Risiken:\n• Fehlklassifizierung: falsche Kategorie oder zu niedrige Priorität bei kritischen Störungen.\n• Abhängigkeit von der Qualität der Trainingsdaten (Bias, also verzerrte Daten).\n• Blackbox: die Entscheidungen sind schwer nachvollziehbar.\n• Datenschutz bei personenbezogenen Ticketinhalten und laufender Pflegeaufwand.\nMerke: Bewährt ist „Human in the Loop“ – die KI schlägt Kategorie und Priorität vor, der Mensch entscheidet, und die Trefferquote wird regelmäßig ausgewertet.",
-    "verweis": "Modul 01, Abschnitt 1.3 – KI im Störungsmanagement"
+    "verweis": "Modul 01, Abschnitt 1.3 – KI im Störungsmanagement",
+    "tipp": "Überlege, wie eine KI ihr Wissen bekommt. Prüfe jede Aussage daran."
   },
   {
     "id": "M01-733",
@@ -7221,6 +7276,7 @@
     "erklaerungKurz": "Chancen: 24/7-Verfügbarkeit, Entlastung, schnellere und konsistente Erstreaktion, Vorqualifizierung von Tickets. Grenzen: Halluzinationen/Fehlklassifizierung, notwendige Eskalation an Menschen, Datenschutz, Pflegeaufwand und Akzeptanz.",
     "erklaerungLang": "In der Prüfung wird eine ausgewogene Bewertung erwartet: KI (Künstliche Intelligenz) als Unterstützung des Störungsmanagements, nicht als Ersatz der Support-Level.\n• Chancen mit dem Ticketprozess verbinden: schnelle Erstreaktion, Einhalten der SLA (Service Level Agreement), Entlastung des First-Level.\n• Risiken mit konkreten Gegenmaßnahmen: menschliche Kontrolle, klarer Eskalationspfad, DSGVO-konforme Datenverarbeitung, regelmäßige Qualitätsprüfung.\nMerke: Gut ist eine Antwort, die Chancen UND Risiken jeweils mit dem Ticketprozess verknüpft.",
     "verweis": "Modul 01, Abschnitt 1.3 – KI im Störungsmanagement",
+    "tipp": "Vergleiche den Chatbot mit einer Person am Telefon: Was macht er besser, und wann würdest du lieber mit der Person sprechen?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -8164,7 +8220,8 @@
     ],
     "erklaerungKurz": "Aus „alle 100 Jahre“ folgt selten, aus „14 Tage Bestelldaten verloren“ hoher Schaden. Aus „seit acht Wochen offen“ und „wöchentliche Versuche“ folgt häufig, aus „gesamter Kundenbestand“ hoher Schaden.",
     "erklaerungLang": "Die Risikomatrix bewertet jedes Risiko nach Eintrittswahrscheinlichkeit und Schadenshöhe – beide Größen stehen als nachprüfbare Angabe im Text.\n• Wahrscheinlichkeit: behördlich erwartetes Jahrhundertereignis = selten; acht Wochen offene Sicherheitslücke mit wöchentlich gezählten Angriffen = häufig; Geräteausfall alle 18 Monate = selten; mehrmals tägliche Abbrüche = häufig.\n• Schaden: 14 Tage verlorene Bestelldaten und ein kompletter Kundenbestand = groß; ein Ersatzdrucker in zehn Minuten und eine Pausenküche ohne Arbeitsplatz = klein.\n• Achsen sauber trennen: Das WLAN fällt viel öfter aus als das Verteilzentrum überflutet – trotzdem ist das Hochwasser das gravierendere Risiko.\nMerke: Häufigkeit allein sagt nichts über die Folgen – genau diese Trennung ist der Zweck der Matrix.",
-    "verweis": "Modul 01, Abschnitt 1.2 – Risikomanagement – Risikomatrix (Eintrittswahrscheinlichkeit × Schadenshöhe)"
+    "verweis": "Modul 01, Abschnitt 1.2 – Risikomanagement – Risikomatrix (Eintrittswahrscheinlichkeit × Schadenshöhe)",
+    "tipp": "Suche in jedem Text zwei Angaben: Wie oft kommt es vor? Was wäre danach verloren oder gestört?"
   },
   {
     "id": "M01-951",
@@ -8212,7 +8269,8 @@
     ],
     "erklaerungKurz": "Einfluss zeigt sich an Entscheidungs- und Vetorechten (Freigabe über 100.000 Euro, Budgetverantwortung), Interesse an der Beteiligung (wöchentlicher Bericht, 140 Anmerkungen). Beides ist unabhängig voneinander.",
     "erklaerungLang": "Die Stakeholder-Matrix verhindert den häufigsten Kommunikationsfehler: alle gleich zu behandeln.\n• Konzernvorstand: mit der Freigabegrenze von 100.000 Euro viel Einfluss, verfolgt das Projekt aber nicht → knapp und anlassbezogen informieren.\n• Projektauftraggeberin: Einfluss UND Interesse → eng einbinden.\n• 60 Mitarbeiterinnen der Kundenabrechnung: 140 Anmerkungen (hohes Interesse), aber keine Entscheidungsmacht mehr (Auswahl ist gefallen) → informieren und ernst nehmen, denn sie entscheiden über die Alltags-Akzeptanz.\n• Kollegin aus dem Fuhrpark: weder betroffen noch beteiligt → geringer Aufwand.\nMerke: Wer viel Einfluss und wenig Interesse hat, ist der gefährlichste Fall – er schweigt lange und kann das Projekt spät kippen.",
-    "verweis": "Modul 01, Abschnitt 1.2 – Projektmanagement – Stakeholderanalyse (Einfluss-Interesse-Matrix)"
+    "verweis": "Modul 01, Abschnitt 1.2 – Projektmanagement – Stakeholderanalyse (Einfluss-Interesse-Matrix)",
+    "tipp": "Einfluss: Wer entscheidet oder gibt Geld frei? Interesse: Wer fragt nach oder nutzt das System? Beurteile beides getrennt."
   },
   {
     "id": "M01-952",
@@ -8308,7 +8366,8 @@
     ],
     "erklaerungKurz": "Sechs Stunden Aufwand gegen 4.800 stornierte Bestellungen im Jahr ist ein Quick Win. 14 Personenmonate für 9 von 240.000 Sendungen steht in keinem Verhältnis.",
     "erklaerungLang": "Im Projektportfolio werden Vorhaben nach strategischem Nutzen und Umsetzungsaufwand sortiert, damit begrenzte Entwicklerzeit das Meiste bewirkt.\n• Bestandsabgleich per Skript: sechs Stunden Aufwand, verhindert aber einen Großteil der 4.800 Stornos und hält Kunden → Quick Win, sofort umsetzen.\n• ERP-Einführung (ERP = Enterprise Resource Planning): 2,1 Mio. Euro und drei Jahre, beseitigt aber die Trennung von vier Datenbeständen → strategisches Großprojekt, in Stufen umsetzen.\n• Alphabetische Menüsortierung: eine Konfigurationszeile, von keinem der 30 Anwender gewünscht → nur nebenbei mitnehmen, nicht einplanen.\n• Zollsoftware für 9 von 240.000 Sendungen: hoher Aufwand für einen Sonderfall → vermeiden (von Hand oder per Dienstleister lösen).\nMerke: Der Nutzen bemisst sich daran, wie viel Arbeit oder Risiko ein Vorhaben dauerhaft beseitigt – nicht daran, wie interessant es technisch ist.",
-    "verweis": "Modul 01, Abschnitt 1.2 – Aufwand-Nutzen-Matrix (Priorisierung von Vorhaben)"
+    "verweis": "Modul 01, Abschnitt 1.2 – Aufwand-Nutzen-Matrix (Priorisierung von Vorhaben)",
+    "tipp": "Suche in jedem Text zwei Angaben: Wie groß ist der Aufwand? Was bringt es dem Unternehmen?"
   },
   {
     "id": "M01-960",
@@ -8511,6 +8570,7 @@
     "erklaerungKurz": "C: Tag 4 bis 5, D: 8 bis 13, E: 8 bis 10, F: 14 bis 15, G: 16 bis 17. G wartet auf den späteren der beiden Vorgänger (F).",
     "erklaerungLang": "Aus Dauer und Vorgängern ergibt sich jeder Balken der Reihe nach.\n• C startet nach A an Tag 4 und endet an Tag 5; D folgt auf B (Ende Tag 7) und C, also Tag 8–13.\n• E hängt nur an B und läuft Tag 8–10, parallel zu D; F folgt auf D: Tag 14–15.\n• G wartet auf E (Ende Tag 10) und F (Ende Tag 15), also Tag 16–17.\nMerke: Das spätere Ende der Vorgänger bestimmt den Start.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "tipp": "Ein Nachfolger beginnt am Tag nach dem spätesten Vorgänger. Endtag = Starttag plus Dauer minus 1.",
     "wichtigkeit": {
       "ap1": 3,
       "ap2": 1,
@@ -8835,6 +8895,7 @@
     "erklaerungKurz": "GP = SAZ − FAZ; FP = kleinstes FAZ der Nachfolger − eigenes FEZ (am Ende: Projektdauer − FEZ). C: GP 2, FP 2; D: GP 3, FP 3; A, B, E liegen ohne Puffer auf dem kritischen Weg.",
     "erklaerungLang": "Gesamtpuffer und freier Puffer sagen, wie weit ein Vorgang sich verschieben darf.\n• GP = SAZ − FAZ: A, B und E haben 0 und liegen auf dem kritischen Weg; C hat 5 − 3 = 2, D hat 6 − 3 = 3.\n• FP = kleinstes FAZ der Nachfolger − eigenes FEZ: für C und D ist das FAZ von E (7); C: 7 − 5 = 2, D: 7 − 4 = 3.\n• Hier sind GP und FP gleich, weil der Nachfolger E keinen Puffer hat: Er liegt auf dem kritischen Weg.\nMerke: GP betrifft das ganze Projektende, FP nur den nächsten Nachfolger.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "tipp": "GP = SAZ − FAZ. FP = kleinster FAZ der Nachfolger minus eigenes FEZ; beim letzten Vorgang zählt das Projektende.",
     "wichtigkeit": {
       "ap1": 3,
       "ap2": 1,
@@ -9183,6 +9244,7 @@
     "erklaerungKurz": "Techniker 36 · 92 = 3.312 €; mit Material und Pauschale ergibt sich 9.312 € netto.",
     "erklaerungLang": "Die Vorkalkulation addiert Material, Personal (Stunden · Satz) und Pauschalen zur Angebotssumme.\n• Techniker: 36 h · 92 €/h = 3.312 €\n• Angebotssumme: 4.200 € + 3.312 € + 1.800 € = 9.312 €\n• Typischer Fehler: Wer den Stundensatz nur einmal ansetzt, erhält 6.092 € statt 9.312 €.\nMerke: Stunden und Stundensatz werden multipliziert, nie addiert; die Umsatzsteuer kommt erst nach der Nettosumme.",
     "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
+    "tipp": "Nur eine Position musst du ausrechnen: Stunden mal Satz. Pauschale und Material kommen einfach dazu.",
     "wissenspunkt": {
       "id": "M01-kalkulation",
       "naehe": "kern"
@@ -9241,6 +9303,7 @@
     "erklaerungKurz": "Gesamtkosten 3.920 € plus 15 % Gewinn (588 €) ergibt 4.508 € Angebotspreis.",
     "erklaerungLang": "Angebotskalkulation: Personal + Material + Anfahrt = Gesamtkosten, darauf der Gewinnzuschlag.\n• Personal: 40 · 75 € = 3.000 €\n• Gesamtkosten: 3.000 € + 800 € + 120 € = 3.920 €\n• Gewinn: 3.920 € · 15 % = 588 €\n• Angebotspreis: 3.920 € + 588 € = 4.508 €\n• Typischer Fehler: Wer die 15 % nur auf die Personalkosten rechnet, erhält 4.370 € statt 4.508 €.\nMerke: Der Zuschlag wird auf die Gesamtkosten gerechnet, nicht auf den Verkaufspreis.",
     "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
+    "tipp": "Reihenfolge: Arbeitskosten, dann alle Kosten zusammen, dann der Zuschlag auf diese Summe, zuletzt beides addieren.",
     "wissenspunkt": {
       "id": "M01-kalkulation",
       "naehe": "kern"
@@ -9290,6 +9353,7 @@
     "erklaerungKurz": "FEZ 11, SEZ 15, daraus GP = 15 − 11 = 4 Tage (gleich SAZ − FAZ = 10 − 6).",
     "erklaerungLang": "Der Gesamtpuffer ist die Zeit, um die ein Vorgang sich verschieben darf, ohne den Endtermin zu gefährden.\n• FEZ = FAZ + Dauer = 6 + 5 = 11\n• SEZ = SAZ + Dauer = 10 + 5 = 15\n• GP = SEZ − FEZ = 15 − 11 = 4 Tage\n• Typischer Fehler: Wer SEZ − FAZ rechnet, erhält 9 statt 4 Tage. Darin steckt noch die Dauer des Vorgangs.\nMerke: GP = SAZ − FAZ = SEZ − FEZ; beide Wege liefern denselben Wert.",
     "verweis": "Modul 01, Abschnitt 1.1 – Rechenbeispiel: Netzplan mit Zeitpunkt-Methode",
+    "tipp": "Ende = Anfang plus Dauer, einmal für den frühesten und einmal für den spätesten Fall. Der Unterschied ist der Puffer.",
     "wissenspunkt": {
       "id": "M01-puffer",
       "naehe": "kern"
@@ -9332,6 +9396,7 @@
     "erklaerungKurz": "SAZ = 9 + 5 = 14; SEZ = 14 + 4 = 18 Tage.",
     "erklaerungLang": "Der späteste Anfang liegt um den Gesamtpuffer hinter dem frühesten Anfang.\n• SAZ = FAZ + GP = 9 + 5 = 14\n• SEZ = SAZ + Dauer = 14 + 4 = 18\n• Typischer Fehler: Wer die Dauer auf den FAZ statt auf den SAZ addiert, erhält 13. Das ist das früheste Ende (FEZ), nicht das späteste.\nMerke: SAZ = FAZ + GP; das späteste Ende erhält man, indem man die Dauer auf den SAZ addiert.",
     "verweis": "Modul 01, Abschnitt 1.1 – Rechenbeispiel: Netzplan mit Zeitpunkt-Methode",
+    "tipp": "Spätester Anfang = frühester Anfang plus Puffer. Für das späteste Ende kommt dann noch die Dauer dazu.",
     "wissenspunkt": {
       "id": "M01-puffer",
       "naehe": "kern"
@@ -9549,6 +9614,7 @@
     },
     "erklaerungKurz": "8,33 % Mehrkosten liegen über den tolerierbaren 5 % – ein Schätzfehler, dessen Ursache geklärt werden muss.",
     "erklaerungLang": "Der Vergleich von Vor- und Nachkalkulation zeigt, wie gut geschätzt wurde.\n• Der Betrieb toleriert bis zu 5 %, das ist auch eine übliche Faustregel (Modul 07, Abschnitt 7.7); 8,33 % liegen darüber.\n• Bei Datenmigrationen sind schlechte Altdaten und Kompatibilitätsprobleme typische Ursachen.\n• Unklare oder geänderte Anforderungen erhöhen den Aufwand ebenfalls.\nMerke: Nicht nur die Zahl nennen – bewerten heißt, sie an einem Maßstab zu messen und die Ursache zu benennen.",
-    "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation"
+    "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
+    "tipp": "Vergleiche die Abweichung mit der internen Grenze. Überlege dann, was bei einer Datenmigration länger dauern kann als gedacht."
   }
 ]

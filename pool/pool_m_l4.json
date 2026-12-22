@@ -55,7 +55,8 @@
     ],
     "erklaerungKurz": "Der Gesamtpuffer ergibt sich aus GP = SAZ − FAZ = 7 − 5 = 2 Tage.",
     "erklaerungLang": "Der Gesamtpuffer (GP) eines Vorgangs berechnet sich als GP = SAZ − FAZ = 7 − 5 = 2 Tage. Zur Kontrolle: FEZ = FAZ + Dauer = 5 + 4 = 9, SEZ = SAZ + Dauer = 7 + 4 = 11, also GP = SEZ − FEZ = 11 − 9 = 2 Tage (beide Rechenwege liefern denselben Wert). Der Gesamtpuffer gibt an, um wie viele Tage sich ein Vorgang verschieben darf, ohne den Projektendtermin zu gefährden.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Pufferberechnung"
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Pufferberechnung",
+    "tipp": "Der Gesamtpuffer ist der Abstand zwischen spätestem und frühestem Anfang. Die Dauer brauchst du dafür nicht."
   },
   {
     "id": "M01-991",
@@ -113,7 +114,8 @@
     ],
     "erklaerungKurz": "SAZ = FAZ + GP = 8 + 3 = 11 Tage.",
     "erklaerungLang": "Aus der Definition des Gesamtpuffers GP = SAZ − FAZ folgt umgestellt SAZ = FAZ + GP = 8 + 3 = 11 Tage. Zur Kontrolle: FEZ = FAZ + Dauer = 8 + 6 = 14, SEZ = SAZ + Dauer = 11 + 6 = 17, also GP = SEZ − FEZ = 17 − 14 = 3 Tage – stimmt mit der Vorgabe überein.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Pufferberechnung"
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Pufferberechnung",
+    "tipp": "Spätester Anfang = frühester Anfang plus Gesamtpuffer. Die Dauer gehört erst zum Ende, nicht zum Anfang."
   },
   {
     "id": "M01-992",
@@ -165,7 +167,8 @@
     ],
     "erklaerungKurz": "Kritischer Pfad A-B-D (GP=0 bei allen dreien); Vorgang C hat einen Gesamtpuffer von 3 Tagen und ist nicht kritisch.",
     "erklaerungLang": "Vorwärtsrechnung: FAZ_A=0, FEZ_A=0+4=4. FAZ_B=4 (nach A), FEZ_B=4+6=10. FAZ_C=4 (nach A), FEZ_C=4+3=7. FAZ_D=max(FEZ_B,FEZ_C)=max(10,7)=10, FEZ_D=10+2=12 (Projektdauer). Rückwärtsrechnung: SEZ_D=12, SAZ_D=12−2=10. SEZ_B=SAZ_D=10, SAZ_B=10−6=4. SEZ_C=SAZ_D=10, SAZ_C=10−3=7. SEZ_A=min(SAZ_B,SAZ_C)=min(4,7)=4, SAZ_A=4−4=0. Gesamtpuffer: GP_A=SAZ_A−FAZ_A=0, GP_B=SAZ_B−FAZ_B=4−4=0, GP_C=SAZ_C−FAZ_C=7−4=3, GP_D=SAZ_D−FAZ_D=10−10=0. Der kritische Pfad A-B-D hat GP=0 und bestimmt mit 4+6+2=12 Tagen die Projektdauer; C liegt mit 3 Tagen Puffer nicht auf dem kritischen Pfad.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärts-/Rückwärtsrechnung und kritischer Pfad"
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärts-/Rückwärtsrechnung und kritischer Pfad",
+    "tipp": "Es gibt zwei Wege von A nach D. Rechne beide aus; der Unterschied ist der Puffer des Vorgangs auf dem kürzeren Weg."
   },
   {
     "id": "M03-990",

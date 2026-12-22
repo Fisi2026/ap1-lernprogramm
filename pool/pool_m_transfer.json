@@ -32,7 +32,8 @@
     ],
     "erklaerungKurz": "Kritischer Pfad + Gesamtpuffer 0 ⇒ jede Verzögerung trifft den Endtermin. Das gemeldete Lieferrisiko ist daher hochprioritär abzusichern.",
     "erklaerungLang": "Der kritische Pfad ist die längste Kette von Vorgängen ohne Pufferzeit; sein Gesamtpuffer ist 0. Verzögert sich ein solcher Vorgang, verschiebt sich der Projektendtermin um denselben Betrag. Koppelt man dies mit dem Risikomanagement, folgt: Ein gemeldetes Lieferrisiko auf einem kritischen Vorgang muss priorisiert behandelt werden – etwa durch Zweitlieferant, Pufferbestand oder vorgezogene Bestellung. Vorgänge mit großem Puffer sind dagegen terminlich unkritischer. Risiken werden über den gesamten Projektverlauf beobachtet und aktualisiert.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik (kritischer Pfad, Pufferzeiten) gekoppelt mit Risiko-/Stakeholdermanagement"
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik (kritischer Pfad, Pufferzeiten) gekoppelt mit Risiko-/Stakeholdermanagement",
+    "tipp": "Was bedeutet ein Gesamtpuffer von 0 für den Endtermin, und wie wichtig wird dadurch die Meldung des Lieferanten?"
   },
   {
     "id": "M01-771",
@@ -67,7 +68,8 @@
     ],
     "erklaerungKurz": "GP = SAZ − FAZ = 3 Tage. Eine Verzögerung von 4 Tagen ist 1 Tag größer als der Puffer, also verschiebt sich der Endtermin um 1 Tag.",
     "erklaerungLang": "Der Gesamtpuffer (GP) eines Vorgangs gibt an, um wie viel er sich verschieben darf, ohne den Projektendtermin zu gefährden: GP = SAZ − FAZ = SEZ − FEZ. Hier GP = 8 − 5 = 3 Tage. Ein Risiko, das den Vorgang um 4 Tage verzögert, verbraucht die 3 Tage Puffer vollständig und schiebt den Endtermin um den überschießenden einen Tag nach hinten. Diese Kopplung von Puffer-Berechnung (Netzplan) und Risikofolge zeigt, warum Puffergrößen die Risikotoleranz eines Vorgangs bestimmen.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Zeitrechnung im Netzplan (Gesamtpuffer) gekoppelt mit Risikobewertung"
+    "verweis": "Modul 01, Abschnitt 1.1 – Zeitrechnung im Netzplan (Gesamtpuffer) gekoppelt mit Risikobewertung",
+    "tipp": "Bestimme zuerst aus FAZ und SAZ den Spielraum von B und vergleiche ihn dann mit der möglichen Verzögerung."
   },
   {
     "id": "M01-772",
@@ -108,7 +110,8 @@
     ],
     "erklaerungKurz": "Kritische Vorgänge sind risikovorrangig, große Puffer senken das Terminrisiko, einflussreiche Stakeholder werden eng eingebunden. Risiken werden laufend gepflegt, Puffer bleiben relevant.",
     "erklaerungLang": "Die Kopplung von Netzplan und Risikomanagement bedeutet: (1) Vorgänge ohne Puffer (kritischer Pfad) haben die höchste Terminwirkung und damit Risikopriorität. (2) Ein großer Gesamtpuffer ist ein Terminpolster – er senkt das Risiko, dass eine Störung den Endtermin verschiebt. (3) Die Stakeholder-Matrix (Einfluss × Betroffenheit) steuert die Einbindung; einflussreiche, stark betroffene Stakeholder werden aktiv gemanagt. Falsch sind die statische Einmalerfassung von Risiken (Risiken werden fortlaufend überwacht) und die Behauptung, Puffer seien nach Risikoerkennung irrelevant – sie definieren gerade die Toleranz.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Puffer/kritischer Pfad) + Risiko- und Stakeholdermanagement"
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Puffer/kritischer Pfad) + Risiko- und Stakeholdermanagement",
+    "tipp": "Prüfe jede Aussage einzeln: Passt sie dazu, wie Puffer, Termine und Beteiligte im laufenden Projekt zusammenhängen?"
   },
   {
     "id": "M03-770",
