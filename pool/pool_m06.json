@@ -927,7 +927,7 @@
         },
         {
           "id": "p3",
-          "text": "Organisatorische Maßnahme: Richtlinie, Schulung oder Verbot für den Transport sensibler Daten",
+          "text": "Zweite Maßnahme, z. B. Richtlinie, Schulung oder Verbot für den Transport sensibler Daten; auch technisch: USB-Anschlüsse sperren oder Daten zentral statt auf USB-Sticks speichern",
           "punkte": 1,
           "begriffe": [
             [
@@ -937,7 +937,20 @@
               "schulen",
               "Verbot",
               "Regelung",
-              "Awareness"
+              "Awareness",
+              "USB-Ports sperren",
+              "USB-Ports gesperrt",
+              "USB-Anschlüsse sperren",
+              "USB-Anschlüsse gesperrt",
+              "USB sperren",
+              "USB-Sperre",
+              "USB deaktivieren",
+              "USB-Anschluss deaktivieren",
+              "statt USB",
+              "statt auf USB",
+              "zentral ablegen",
+              "zentral speichern",
+              "zentral gespeichert"
             ]
           ]
         },
@@ -1005,22 +1018,22 @@
     "typ": "mc",
     "schwierigkeit": 3,
     "rechner": true,
-    "frage": "Ein Unternehmen hat 200 GB Datenbestand. Montag erfolgt eine Vollsicherung. Von Dienstag bis Freitag entstehen täglich 20 GB neue oder geänderte Daten. Wie viel Speicherplatz wird für die differenziellen Tagessicherungen von Dienstag bis Freitag insgesamt benötigt?",
+    "frage": "Ein Unternehmen hat 300 GB Datenbestand. Montag erfolgt eine Vollsicherung. Von Dienstag bis Freitag entstehen täglich 20 GB neue oder geänderte Daten. Wie viel Speicherplatz wird für die differenziellen Tagessicherungen von Dienstag bis Freitag insgesamt benötigt?",
     "optionen": [
       "200 GB",
-      "150 GB",
+      "380 GB",
       "80 GB",
-      "260 GB"
+      "500 GB"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "150 GB wäre zu wenig: 20+40+60+80 = 200 GB, nicht 150 GB.",
+      "380 GB sind die Vollsicherung plus vier inkrementelle Sicherungen zu je 20 GB (300 + 80).",
       "80 GB ist nur 4 × 20 GB, ignoriert das Wachstum der differenziellen Sicherung.",
-      "260 GB ist zu viel."
+      "500 GB enthalten die Vollsicherung vom Montag (300 + 200); gefragt sind nur die Tagessicherungen."
     ],
     "erklaerungKurz": "Differenzielle Sicherung Di–Fr: Di 20 GB + Mi 40 GB + Do 60 GB + Fr 80 GB = 200 GB insgesamt.",
-    "erklaerungLang": "Bei differenzieller Sicherung werden ALLE Änderungen seit der Vollsicherung gespeichert – die Sicherungen wachsen also täglich.\n• Montag Vollsicherung: 200 GB.\n• Dienstag 20 GB – alle Änderungen seit Montag.\n• Mittwoch 40 GB – alle Änderungen seit Montag, insgesamt 2 Tage × 20 GB.\n• Donnerstag 60 GB (3 Tage), Freitag 80 GB (4 Tage).\n• Summe: 20+40+60+80 = 200 GB.\nMerke: Differenzielle Sicherungen wachsen täglich und sind bei längeren Zeiträumen speicherintensiv.",
+    "erklaerungLang": "Bei differenzieller Sicherung werden ALLE Änderungen seit der Vollsicherung gespeichert – die Sicherungen wachsen also täglich.\n• Montag Vollsicherung: 300 GB (hier nicht gefragt).\n• Dienstag 20 GB – alle Änderungen seit Montag.\n• Mittwoch 40 GB – alle Änderungen seit Montag, insgesamt 2 Tage × 20 GB.\n• Donnerstag 60 GB (3 Tage), Freitag 80 GB (4 Tage).\n• Summe: 20+40+60+80 = 200 GB.\nMerke: Differenzielle Sicherungen wachsen täglich und sind bei längeren Zeiträumen speicherintensiv.",
     "verweis": "Modul 06, Abschnitt 6.4 Datensicherung Backup-Verfahren"
   },
   {
@@ -1057,7 +1070,7 @@
       "Alle Risiken in der Matrix sind einzustufen."
     ],
     "erklaerungKurz": "Punkt X liegt in der roten Zone (hohe Wahrscheinlichkeit × sehr hohe Schadenshöhe) → kritisches Risiko, sofort handeln.",
-    "erklaerungLang": "Der Punkt X liegt oben rechts – hohe Wahrscheinlichkeit und sehr hohe Schadenshöhe, also ein kritisches Risiko.\n• Die Risikomatrix ist ein Standard-Werkzeug der Schutzbedarfsanalyse.\n• Die Achsen sind Eintrittswahrscheinlichkeit (horizontal) und Schadenshöhe (vertikal).\n• Der Punkt X liegt im roten Bereich: hohe Eintrittswahrscheinlichkeit (über 50 Prozent) und sehr hohe Schadenshöhe.\n• Ein solches Risiko muss sofort durch technische oder organisatorische Maßnahmen minimiert werden – oder das System wird abgeschaltet.\n• Im grünen Bereich unten links liegen niedrige Risiken, die überwacht werden, aber keinen sofortigen Handlungsbedarf haben.\nMerke: Über die Dringlichkeit entscheidet die Lage in der Matrix, nicht das Bauchgefühl.",
+    "erklaerungLang": "Der Punkt X liegt oben rechts – hohe Wahrscheinlichkeit und sehr hohe Schadenshöhe, also ein kritisches Risiko.\n• Die Risikomatrix ist ein Standard-Werkzeug der Risikoanalyse.\n• Die Achsen sind Eintrittswahrscheinlichkeit (horizontal) und Schadenshöhe (vertikal).\n• Der Punkt X liegt im roten Bereich: hohe Eintrittswahrscheinlichkeit (über 50 Prozent) und sehr hohe Schadenshöhe.\n• Ein solches Risiko muss sofort durch technische oder organisatorische Maßnahmen minimiert werden – oder das System wird abgeschaltet.\n• Im grünen Bereich unten links liegen niedrige Risiken, die überwacht werden, aber keinen sofortigen Handlungsbedarf haben.\nMerke: Über die Dringlichkeit entscheidet die Lage in der Matrix, nicht das Bauchgefühl.",
     "verweis": "Modul 06, Abschnitt 6.3 Risiko-Klassifikation"
   },
   {
@@ -1077,8 +1090,8 @@
     "gebiet": "A3",
     "typ": "freitext",
     "schwierigkeit": 3,
-    "frage": "Die Halverscheid Versandapotheke GmbH erhält ein Auskunftsersuchen von einem Kunden nach Art. 15 DSGVO. In welcher Frist muss das Unternehmen antworten? Nennen Sie zwei Daten, die in der Auskunft genannt werden müssen.",
-    "musterloesung": "Frist: 1 Monat ab Erhalt des Auskunftsersuchens (kann um 2 Monate verlängert werden bei komplexen Anfragen). Zwei Beispiel-Daten, die in der Auskunft zu nennen sind: (1) Herkunft der Daten, soweit sie nicht beim Kunden selbst erhoben wurden; (2) Gespeicherte personenbezogene Daten (z. B. Name, Adresse, E-Mail, Telefon, Kundennummer, Kaufhistorie); (3) Zweck der Verarbeitung (z. B. Vertragserfüllung, Marketing); (4) Empfänger der Daten (z. B. Logistik-Partner, Steuerberater); (5) Speicherdauer; (6) Betroffenenrechte (Berichtigung, Löschung, Widerspruch). Eine vollständige Antwort nennt mindestens 2–3 dieser Punkte.",
+    "frage": "Die Halverscheid Versandapotheke GmbH erhält ein Auskunftsersuchen von einem Kunden nach Art. 15 DSGVO. In welcher Frist muss das Unternehmen antworten? Nennen Sie zwei Angaben, die die Auskunft enthalten muss.",
+    "musterloesung": "Frist: 1 Monat ab Erhalt des Auskunftsersuchens (kann um 2 Monate verlängert werden bei komplexen Anfragen). Pflichtangaben der Auskunft, zwei davon genügen: (1) Herkunft der Daten, soweit sie nicht beim Kunden selbst erhoben wurden; (2) Gespeicherte personenbezogene Daten (z. B. Name, Adresse, E-Mail, Telefon, Kundennummer, Kaufhistorie); (3) Zweck der Verarbeitung (z. B. Vertragserfüllung, Marketing); (4) Empfänger der Daten (z. B. Logistik-Partner, Steuerberater); (5) Speicherdauer; (6) Betroffenenrechte (Berichtigung, Löschung, Widerspruch).",
     "punkteliste": {
       "nennungen": 3,
       "punkte": [
