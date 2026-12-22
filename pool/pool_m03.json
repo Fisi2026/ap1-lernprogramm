@@ -6838,6 +6838,41 @@
     }
   },
   {
+    "id": "M03-233",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 Cloud"
+    },
+    "modul": "M03",
+    "thema": "Cloud & Virtualisierung",
+    "gebiet": "A2",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Die Vredener Messebau GmbH beschäftigt für ein Projekt fünf Monate lang 25 zusätzliche Kräfte, die von zu Hause aus einen vollständigen Büro-Desktop brauchen. Eigene Server hat sie nicht, eine Anschaffung ist nicht gewünscht. Welche Lösung passt am besten?",
+    "optionen": [
+      "Desktops als Dienst aus der Cloud, gemietet für die Dauer des Projekts",
+      "Virtuelle Desktops auf neu gekauften Servern im eigenen Serverraum",
+      "Eine einzelne Büroanwendung als SaaS, die den Desktop der Kräfte ersetzt",
+      "25 neue PCs, die nach dem Projekt im Lager für später aufbewahrt werden"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Eigene virtuelle Desktops verlangen Server und Betreuung im Haus; genau diese Anschaffung ist nicht gewünscht.",
+      "SaaS stellt eine Anwendung bereit, keinen vollständigen Desktop.",
+      "Der Kauf ist eine Anschaffung, und nach fünf Monaten stünden die Geräte ungenutzt herum."
+    ],
+    "erklaerungKurz": "DaaS liefert fertige Desktops aus der Cloud zur Miete, ohne eigene Server und nur für die Projektdauer.",
+    "erklaerungLang": "Drei Angaben führen zur Lösung: kurze Dauer, vollständiger Desktop, keine eigenen Server.\n• DaaS (Desktop as a Service): Der Anbieter betreibt die Desktops, der Betrieb bezahlt sie als Dienst.\n• Eigene virtuelle Desktops (VDI) brauchen Server, Lizenzen und Betreuung im Haus.\n• SaaS liefert einzelne Anwendungen, keinen ganzen Desktop.\n• Zu prüfen bleiben Internetverbindung, Datenschutz und Vertragslaufzeit. Bei langer Nutzung kann DaaS teurer werden als eigene Technik.\nMerke: Kurzfristiger Bedarf ohne eigene Server spricht für DaaS.",
+    "verweis": "Modul 03, Abschnitt 3.1 – DaaS (Desktop as a Service)",
+    "wissenspunkt": {
+      "id": "M03-cloud-modelle",
+      "naehe": "kern"
+    }
+  },
+  {
     "id": "M03-301",
     "pruefungsteil": "AP1",
     "wichtigkeit": {

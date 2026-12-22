@@ -6362,6 +6362,714 @@
     }
   },
   {
+    "id": "M04-233",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.03 Standard/Individual"
+    },
+    "modul": "M04",
+    "thema": "Lizenzen & Urheberrecht",
+    "gebiet": "A2",
+    "typ": "zuordnung",
+    "schwierigkeit": 2,
+    "frage": "Ein Betrieb vergleicht Individualsoftware mit fertiger Standardsoftware. Ordnen Sie jedem Vergleichspunkt zu, was dabei für die Individualsoftware gilt.",
+    "paare": [
+      [
+        "Kosten am Anfang",
+        "Ein Auftraggeber bezahlt die gesamte Entwicklung"
+      ],
+      [
+        "Zeit bis zur Nutzung",
+        "Erst nach Analyse, Programmierung und Test einsatzbereit"
+      ],
+      [
+        "Anpassung an Abläufe",
+        "Die Funktionen richten sich nach den Vorgaben des Betriebs"
+      ],
+      [
+        "Weiterentwicklung",
+        "Neue Fassungen entstehen nur, wenn der Betrieb sie beauftragt"
+      ]
+    ],
+    "extra": [
+      "Viele Käufer teilen sich den Aufwand für das Programm"
+    ],
+    "erklaerungKurz": "Individualsoftware kostet am Anfang mehr und braucht länger, passt aber genau. Um Updates muss sich der Betrieb selbst kümmern.",
+    "erklaerungLang": "Individualsoftware entsteht im Auftrag eines einzigen Kunden, daraus folgen alle vier Merkmale.\n• Kosten am Anfang: Es gibt keine anderen Käufer, auf die sich die Entwicklung verteilt.\n• Zeit: Analyse, Programmierung und Test liegen noch vor der ersten Nutzung; Standardsoftware ist sofort erhältlich.\n• Anpassung: Der Auftraggeber legt die Funktionen fest.\n• Weiterentwicklung: Bei Standardsoftware plant der Hersteller die Updates für alle Kunden, hier muss der Betrieb sie beauftragen.\nMerke: Standard ist schnell und günstig, individuell ist passend und teuer.",
+    "verweis": "Modul 04, Abschnitt 4.3 – Standard- vs. Individualsoftware",
+    "wissenspunkt": {
+      "id": "M04-software-auswahl",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M04-234",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.03 Standard/Individual"
+    },
+    "modul": "M04",
+    "thema": "Lizenzen & Urheberrecht",
+    "gebiet": "A2",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Die Nottulner Getränkehandel GmbH braucht in sechs Wochen ein Programm für Rechnungen und Buchhaltung. Ihre Abläufe sind branchenüblich, das Budget ist knapp. Welche Empfehlung passt?",
+    "optionen": [
+      "Standardsoftware, weil der Hersteller gewünschte Sonderfunktionen kostenlos einbaut",
+      "Standardsoftware, weil sie übliche Abläufe abdeckt und schnell eingeführt werden kann",
+      "Individualsoftware, weil sie übliche Abläufe abdeckt und sofort eingesetzt werden kann",
+      "Individualsoftware, weil sich viele Kunden mit gleichen Abläufen die Kosten teilen"
+    ],
+    "loesungIndex": 1,
+    "distraktorErklaerungen": [
+      "Standardsoftware lässt sich nur begrenzt anpassen; Sonderfunktionen kosten in der Regel extra oder sind gar nicht möglich.",
+      "",
+      "Abdecken könnte sie die Abläufe, aber sie muss erst entwickelt und getestet werden; das dauert meist Monate.",
+      "Die Kosten teilen sich viele Kunden bei Standardsoftware; Individualsoftware bezahlt ein Auftraggeber allein."
+    ],
+    "erklaerungKurz": "Übliche Abläufe, wenig Zeit und wenig Geld sprechen für Standardsoftware, die über Einstellungen angepasst wird.",
+    "erklaerungLang": "Die drei Angaben im Fall entscheiden.\n• Branchenübliche Abläufe: Fertige Programme decken sie ab, eine eigene Entwicklung brächte keinen Vorteil.\n• Sechs Wochen: Standardsoftware ist sofort erhältlich, eine Entwicklung dauert meist Monate.\n• Knappes Budget: Bei Standardsoftware tragen viele Kunden die Entwicklungskosten gemeinsam.\nMerke: Individualsoftware lohnt sich erst, wenn eigene Abläufe von keinem fertigen Produkt abgedeckt werden.",
+    "verweis": "Modul 04, Abschnitt 4.3 – Standard- vs. Individualsoftware",
+    "wissenspunkt": {
+      "id": "M04-software-auswahl",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M04-235",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.03 Standard/Individual"
+    },
+    "modul": "M04",
+    "thema": "Lizenzen & Urheberrecht",
+    "gebiet": "A2",
+    "typ": "freitext",
+    "schwierigkeit": 3,
+    "frage": "Die Dülmener Prüftechnik GmbH prüft Bauteile mit einem selbst entwickelten Messverfahren. Kein Programm am Markt kann diese Messdaten auswerten. Für die Einführung einer Auswertungssoftware sind zwölf Monate Zeit. Entscheiden Sie zwischen Standard- und Individualsoftware, begründen Sie Ihre Wahl mit zwei Angaben aus dem Text und nennen Sie einen Nachteil Ihrer Wahl. (4 Punkte)",
+    "musterloesung": "Ich empfehle Individualsoftware. Erstens gibt es am Markt kein Programm, das die Messdaten des eigenen Verfahrens auswerten kann. Zweitens reichen zwölf Monate Zeit für Entwicklung und Test aus. Ein Nachteil sind die hohen Entwicklungskosten, die der Betrieb allein bezahlt.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Entscheidung: Individualsoftware",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Individualsoftware",
+              "individuelle Software",
+              "Individuallösung",
+              "Individualentwicklung",
+              "Eigenentwicklung",
+              "eigene Software",
+              "maßgeschneiderte Software",
+              "Software programmieren lassen",
+              "Software entwickeln lassen",
+              "selbst entwickeln lassen",
+              "eigenes Programm",
+              "Individualprogramm",
+              "Maßanfertigung",
+              "nach Maß",
+              "eigene Lösung",
+              "programmieren lassen",
+              "entwickeln lassen"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Begründung: Kein fertiges Programm am Markt kann die Messdaten auswerten",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "kein Programm",
+              "kein fertiges",
+              "keine fertige",
+              "keine passende",
+              "kein passendes",
+              "keine Standardsoftware",
+              "nichts Passendes",
+              "nichts Fertiges",
+              "gibt es am Markt nicht",
+              "Standardsoftware kann nicht",
+              "nicht zu kaufen",
+              "nicht kaufen",
+              "Markt findet man nichts",
+              "kein Anbieter",
+              "kein Hersteller",
+              "niemand verkauft",
+              "nicht auswerten"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Zweite Begründung: Zwölf Monate reichen für die Entwicklung oder das Messverfahren ist selbst entwickelt",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "zwölf Monate",
+              "12 Monate",
+              "zwölf Monaten",
+              "12 Monaten",
+              "ein Jahr",
+              "ganzes Jahr",
+              "kein großer Zeitdruck",
+              "selber erfunden",
+              "selbst erfunden",
+              "Eigenerfindung",
+              "eigene Erfindung",
+              "Verfahren einzigartig",
+              "genug Zeit",
+              "genügend Zeit",
+              "ausreichend Zeit",
+              "Zeit reicht",
+              "kein Zeitdruck",
+              "eigenes Messverfahren",
+              "eigenen Verfahrens",
+              "eigenes Verfahren",
+              "selbst entwickeltes Verfahren",
+              "selbst entwickelten Messverfahren",
+              "selbst entwickeltes Messverfahren",
+              "spezielles Verfahren"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Nachteil: hohe Kosten, lange Entwicklung, Pflege muss selbst beauftragt werden oder Abhängigkeit vom Entwickler",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "hohe Kosten",
+              "hohen Kosten",
+              "Entwicklungskosten",
+              "teuer",
+              "teurer",
+              "viel Geld",
+              "kostet viel",
+              "selbst bezahlen",
+              "allein bezahlen",
+              "dauert länger",
+              "länger dauert",
+              "viel länger",
+              "hängt an der Firma",
+              "hängt Firma",
+              "angewiesen",
+              "gebunden",
+              "kostet mehr",
+              "höhere Kosten",
+              "dauert lange",
+              "lange Entwicklung",
+              "lange Entwicklungszeit",
+              "abhängig vom Entwickler",
+              "Abhängigkeit",
+              "Wartung selbst",
+              "Updates selbst",
+              "Updates beauftragen",
+              "Wartungskosten",
+              "mehr Fehler",
+              "anfangs Fehler",
+              "noch Fehler"
+            ]
+          ]
+        }
+      ]
+    },
+    "erklaerungKurz": "Individualsoftware: Kein fertiges Produkt passt zum eigenen Verfahren, und zwölf Monate reichen für eine Entwicklung. Nachteil sind vor allem die hohen Kosten.",
+    "erklaerungLang": "Entscheidend ist, ob ein fertiges Produkt die Aufgabe überhaupt erfüllt.\n• Das Messverfahren gibt es nur in diesem Betrieb, und der Markt bietet nichts Passendes: Standardsoftware scheidet aus.\n• Die Entwicklung braucht Zeit. Mit zwölf Monaten ist sie hier vorhanden.\n• Der Preis dafür: hohe Entwicklungskosten, spätere Änderungen muss der Betrieb selbst beauftragen, und er hängt vom Entwickler ab.\nMerke: Erst prüfen, ob es etwas Fertiges gibt, dann über eine eigene Entwicklung entscheiden.",
+    "verweis": "Modul 04, Abschnitt 4.3 – Standard- vs. Individualsoftware",
+    "schluesselbegriffe": {
+      "pflicht": [
+        [
+          "Individualsoftware",
+          "Individualentwicklung",
+          "Eigenentwicklung"
+        ],
+        [
+          "Messdaten",
+          "Messverfahren",
+          "Markt"
+        ],
+        [
+          "Kosten",
+          "teuer",
+          "Abhängigkeit"
+        ]
+      ],
+      "kuer": [
+        "zwölf Monate",
+        "Entwicklung",
+        "Test",
+        "Nachteil"
+      ]
+    },
+    "wissenspunkt": {
+      "id": "M04-software-auswahl",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M04-236",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.03 Beurteilungskriterien"
+    },
+    "modul": "M04",
+    "thema": "Lizenzen & Urheberrecht",
+    "gebiet": "A2",
+    "typ": "zuordnung",
+    "schwierigkeit": 3,
+    "frage": "Nach der Einführung eines neuen Programms zeigen sich vier Probleme. Ordnen Sie jedem Problem das Kriterium zu, das bei der Auswahl zu wenig geprüft wurde.",
+    "paare": [
+      [
+        "Daten müssen von Hand in die Buchhaltung übertragen werden",
+        "Schnittstellen"
+      ],
+      [
+        "Ein betrieblich nötiges Eingabefeld lässt sich nicht ergänzen",
+        "Anpassbarkeit"
+      ],
+      [
+        "Eine gemeldete Sicherheitslücke bleibt monatelang offen",
+        "Wartbarkeit"
+      ],
+      [
+        "Betreuung und Schulung kosten jährlich mehr als der Kauf",
+        "Folgekosten"
+      ]
+    ],
+    "extra": [
+      "Mehrsprachigkeit"
+    ],
+    "erklaerungKurz": "Handübertragung weist auf Schnittstellen, fehlende Felder auf Anpassbarkeit, offene Sicherheitslücken auf Wartbarkeit, teure Verträge auf Folgekosten.",
+    "erklaerungLang": "Jedes Problem hätte eine Frage vor dem Kauf verhindert.\n• Schnittstellen: Kann das Programm Daten mit den vorhandenen Systemen austauschen?\n• Anpassbarkeit: Lassen sich Felder und Abläufe an den Betrieb anpassen?\n• Wartbarkeit: Liefert der Hersteller regelmäßig Updates und Fehlerbehebungen?\n• Folgekosten: Was kosten Wartung, Schulung und Betrieb nach dem Kauf?\n• Mehrsprachigkeit: Sie spielt bei keinem der vier Probleme eine Rolle.\nMerke: Der Kaufpreis allein sagt wenig über die Eignung einer Software.",
+    "verweis": "Modul 04, Abschnitt 4.3 – Beurteilungskriterien",
+    "wissenspunkt": {
+      "id": "M04-software-auswahl",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M04-237",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.03 Beurteilungskriterien"
+    },
+    "modul": "M04",
+    "thema": "Lizenzen & Urheberrecht",
+    "gebiet": "A2",
+    "typ": "mehrfach",
+    "schwierigkeit": 3,
+    "frage": "Die Lüdinghauser Fahrradteile GmbH sucht eine neue Auftragsverwaltung. Sie soll Artikel und Bestellungen automatisch mit dem vorhandenen Webshop abgleichen und mindestens zehn Jahre sicher genutzt werden. Welche Fragen an die Anbieter prüfen genau diese beiden Anforderungen? (Mehrere Antworten richtig)",
+    "optionen": [
+      "Gibt es eine Schnittstelle, über die sich Daten austauschen lassen?",
+      "Wie viele Unternehmen aus der Region setzen das Programm schon ein?",
+      "Wie lange sind Updates und Fehlerbehebungen für das Programm zugesagt?",
+      "Lassen sich Farben und Schriftgröße der Oberfläche je Benutzer frei einstellen?",
+      "In welcher Programmiersprache wurde das Programm entwickelt?"
+    ],
+    "loesungIndizes": [
+      0,
+      2
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "Referenzen zeigen die Verbreitung, sagen aber nichts über den Abgleich mit dem Webshop oder die Dauer der Updates.",
+      "",
+      "Das betrifft die Bedienung, nicht Datenaustausch oder sichere Nutzung.",
+      "Die Programmiersprache verrät weder, ob eine passende Schnittstelle vorhanden ist, noch wie lange es Updates gibt."
+    ],
+    "erklaerungKurz": "Der Abgleich mit dem Webshop hängt an der Schnittstelle, die sichere Nutzung über zehn Jahre an Updates.",
+    "erklaerungLang": "Aus jeder Anforderung wird eine Prüffrage.\n• Automatischer Abgleich: Das Programm braucht eine Schnittstelle (API), die zum Webshop passt.\n• Zehn Jahre sichere Nutzung: Der Hersteller muss so lange Updates liefern, sonst bleiben Sicherheitslücken offen.\n• Referenzen, Oberfläche und Programmiersprache können interessant sein, beantworten aber keine der beiden Anforderungen.\nMerke: Erst die Anforderungen festlegen, dann daraus die Kriterien ableiten.",
+    "verweis": "Modul 04, Abschnitt 4.3 – Beurteilungskriterien",
+    "wissenspunkt": {
+      "id": "M04-software-auswahl",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M04-238",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.03 Beurteilungskriterien"
+    },
+    "modul": "M04",
+    "thema": "Lizenzen & Urheberrecht",
+    "gebiet": "A2",
+    "typ": "freitext",
+    "schwierigkeit": 3,
+    "frage": "Die Halterner Pflegeheim gGmbH vergleicht zwei Programme für die Zeiterfassung. Kaufpreis und Funktionen sind gleich. Nennen Sie drei weitere Kriterien für die Auswahl und erläutern Sie jedes in einem Satz am Beispiel der Zeiterfassung. (6 Punkte)",
+    "musterloesung": "1. Schnittstellen: Die erfassten Stunden sollen automatisch an die Lohnabrechnung übergeben werden.\n2. Anpassbarkeit: Die Schichtmodelle des Pflegeheims müssen sich einstellen lassen.\n3. Wartbarkeit: Der Hersteller soll regelmäßig Updates liefern, damit Fehler und Sicherheitslücken behoben werden.",
+    "punkteliste": {
+      "nennungen": 3,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Schnittstellen: Stunden automatisch an die Lohnabrechnung übergeben",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Schnittstelle",
+              "Schnittstellen",
+              "API",
+              "Lohnabrechnung",
+              "Lohnprogramm",
+              "Lohnbuchhaltung",
+              "Datenaustausch",
+              "Export",
+              "exportieren",
+              "mit anderen Programmen",
+              "Austausch",
+              "Verbindung zum",
+              "automatisch übertragen",
+              "ohne Abtippen",
+              "Dienstplan",
+              "Integration",
+              "kompatibel",
+              "Kompatibilität"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Anpassbarkeit: Schichtmodelle und Zuschläge einstellbar",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Anpassbarkeit",
+              "anpassbar",
+              "anpassen",
+              "Anpassung",
+              "Schichtmodelle",
+              "Schichten einstellen",
+              "Flexibilität",
+              "flexibel",
+              "konfigurierbar",
+              "umstellen",
+              "einstellbar",
+              "einstellen lassen",
+              "erweiterbar"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Wartbarkeit: Hersteller liefert regelmäßig Updates und behebt Fehler",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Wartbarkeit",
+              "Updates",
+              "Update",
+              "Aktualisierungen",
+              "Fehlerbehebung",
+              "Bugfixes",
+              "Sicherheitslücken",
+              "weiterentwickelt"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Folgekosten: laufende Ausgaben für Wartungsvertrag, Schulung und weitere Lizenzen",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Folgekosten",
+              "laufende Kosten",
+              "Kosten danach",
+              "spätere Kosten",
+              "Kosten pro Jahr",
+              "Kosten Wartung",
+              "Kosten Schulung",
+              "Wartungskosten",
+              "Schulungskosten",
+              "Betriebskosten",
+              "jährliche Kosten",
+              "monatliche Kosten",
+              "Lizenzkosten"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Bedienbarkeit: Pflegekräfte können ohne lange Einarbeitung stempeln",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Bedienbarkeit",
+              "Bedienung",
+              "Handhabung",
+              "einfach zu benutzen",
+              "leicht zu benutzen",
+              "bedienen",
+              "benutzerfreundlich",
+              "Benutzerfreundlichkeit",
+              "Usability",
+              "leicht verständlich",
+              "übersichtlich",
+              "Einarbeitung",
+              "Schulungsaufwand",
+              "Barrierefreiheit"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Support: Hotline des Anbieters hilft bei Störungen schnell",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Support",
+              "Hotline",
+              "Ansprechpartner",
+              "Kundendienst",
+              "Reaktionszeit",
+              "Hilfe vom Hersteller",
+              "Hilfe bei Störungen"
+            ]
+          ]
+        },
+        {
+          "id": "p7",
+          "text": "Datenschutz: Arbeitszeiten der Beschäftigten sind vor Unbefugten geschützt",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Datenschutz",
+              "Schutz der Daten",
+              "Daten geschützt",
+              "DSGVO",
+              "personenbezogene Daten",
+              "Zugriffsrechte",
+              "Datensicherheit",
+              "Verschlüsselung",
+              "Unbefugte"
+            ]
+          ]
+        },
+        {
+          "id": "p8",
+          "text": "Skalierbarkeit: weitere Beschäftigte oder Standorte lassen sich später aufnehmen",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Skalierbarkeit",
+              "skalierbar",
+              "mitwachsen",
+              "mitwächst",
+              "mehr Mitarbeiter",
+              "weitere Standorte",
+              "mehr Benutzer"
+            ]
+          ]
+        },
+        {
+          "id": "p9",
+          "text": "Systemanforderungen: läuft auf den vorhandenen Rechnern und Terminals",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Systemanforderungen",
+              "vorhandene Hardware",
+              "vorhandenen Rechnern",
+              "vorhandenen Computern",
+              "vorhandenen PCs",
+              "Betriebssystem",
+              "neue Hardware"
+            ]
+          ]
+        },
+        {
+          "id": "p10",
+          "text": "Zuverlässigkeit: Stempeln ist auch nachts und am Wochenende möglich, das System fällt selten aus",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Zuverlässigkeit",
+              "zuverlässig",
+              "Verfügbarkeit",
+              "Ausfallsicherheit",
+              "stabil",
+              "abstürzen",
+              "stürzt ab",
+              "fällt selten aus"
+            ]
+          ]
+        }
+      ]
+    },
+    "erklaerungKurz": "Neben Preis und Funktionen zählen zum Beispiel Schnittstellen, Anpassbarkeit, Updates, Folgekosten, Bedienbarkeit, Support und Datenschutz.",
+    "erklaerungLang": "Je Kriterium zählt der Begriff zusammen mit dem Bezug zur Zeiterfassung.\n• Schnittstellen: Die Stunden gelangen ohne Abtippen in die Lohnabrechnung.\n• Anpassbarkeit: Schichtmodelle und Zuschläge des Heims lassen sich einstellen.\n• Wartbarkeit: Der Hersteller liefert regelmäßig Updates, auch bei neuen gesetzlichen Vorgaben.\n• Folgekosten: Wartung, Schulung und weitere Lizenzen kosten jedes Jahr Geld.\n• Ebenfalls richtig: einfache Bedienung, erreichbarer Support, Datenschutz, Skalierbarkeit, passende Systemanforderungen und Zuverlässigkeit.\nMerke: Ein Kriterium überzeugt erst mit einem Beispiel aus dem Betrieb.",
+    "verweis": "Modul 04, Abschnitt 4.3 – Beurteilungskriterien",
+    "schluesselbegriffe": {
+      "pflicht": [
+        [
+          "Schnittstellen",
+          "Lohnabrechnung",
+          "Datenaustausch"
+        ],
+        [
+          "Anpassbarkeit",
+          "anpassen",
+          "Schichtmodelle",
+          "Bedienung"
+        ],
+        [
+          "Updates",
+          "Wartbarkeit",
+          "Folgekosten",
+          "Support"
+        ]
+      ],
+      "kuer": [
+        "Datenschutz",
+        "Stunden",
+        "Hersteller",
+        "Schulung",
+        "Sicherheitslücken"
+      ]
+    },
+    "wissenspunkt": {
+      "id": "M04-software-auswahl",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M04-239",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.03 Betriebssysteme"
+    },
+    "modul": "M04",
+    "thema": "Lizenzen & Urheberrecht",
+    "gebiet": "A2",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Die Ochtruper Werbetechnik GmbH hat zehn PCs, die zentral über Windows-Gruppenrichtlinien verwaltet werden. Ein neues Schneideprogramm gibt es laut Hersteller nur für Windows und macOS. Welches Betriebssystem ist für die Arbeitsplätze am besten geeignet?",
+    "optionen": [
+      "macOS, weil sich damit das Programm und die vorhandenen PCs nutzen lassen",
+      "Linux, weil Programme für Windows dort unverändert laufen können",
+      "Windows, weil Programm, vorhandene PCs und Verwaltung dazu passen",
+      "Linux, weil die Lizenzkosten entfallen und das Programm zweitrangig ist"
+    ],
+    "loesungIndex": 2,
+    "distraktorErklaerungen": [
+      "Das Programm liefe unter macOS, aber Apple erlaubt macOS nur auf eigenen Geräten; die zehn PCs müssten ersetzt werden.",
+      "Windows-Programme laufen unter Linux nicht ohne Weiteres; Hilfsprogramme wie Wine helfen nur teilweise, und der Hersteller unterstützt es nicht.",
+      "",
+      "Fehlende Lizenzkosten helfen nicht, wenn das benötigte Programm nicht läuft."
+    ],
+    "erklaerungKurz": "Windows: Das Schneideprogramm läuft dort, und die vorhandenen PCs samt zentraler Verwaltung bleiben nutzbar.",
+    "erklaerungLang": "Ein Betriebssystem wird nach dem Bedarf gewählt, nicht nach dem Preis allein.\n• Programme: Das Schneideprogramm verlangt Windows oder macOS, Linux wird vom Hersteller nicht unterstützt.\n• Geräte: macOS ist nur für Apple-Rechner vorgesehen, die zehn PCs müssten ersetzt werden.\n• Verwaltung: Die Gruppenrichtlinien sind für Windows eingerichtet und bleiben nutzbar.\nMerke: Zuerst fragen, welche Programme laufen müssen, danach Geräte, Verwaltung und Kosten prüfen.",
+    "verweis": "Modul 04, Abschnitt 4.3 – Betriebssysteme",
+    "wissenspunkt": {
+      "id": "M04-betriebssystem-auswahl",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M04-240",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.03 Betriebssysteme"
+    },
+    "modul": "M04",
+    "thema": "Lizenzen & Urheberrecht",
+    "gebiet": "A2",
+    "typ": "zuordnung",
+    "schwierigkeit": 2,
+    "frage": "Ordnen Sie jedem Bedarf das passende Betriebssystem zu.",
+    "paare": [
+      [
+        "Webserver ohne grafische Oberfläche und ohne Lizenzkosten",
+        "Linux"
+      ],
+      [
+        "Büro-PCs in einer Domäne mit Gruppenrichtlinien",
+        "Windows 11 Pro"
+      ],
+      [
+        "Entwicklungsrechner für iPhone-Apps mit Xcode",
+        "macOS"
+      ],
+      [
+        "Mobile Lagerscanner verschiedener Hersteller mit Touch-Bedienung",
+        "Android"
+      ]
+    ],
+    "extra": [
+      "iOS"
+    ],
+    "erklaerungKurz": "Server ohne Oberfläche: Linux. Büro mit Domäne: Windows 11 Pro. iPhone-Apps entwickeln: macOS. Handgeräte verschiedener Hersteller: Android.",
+    "erklaerungLang": "Der Einsatzzweck entscheidet über das Betriebssystem.\n• Linux läuft ohne grafische Oberfläche, wird über die Kommandozeile verwaltet und ist ohne Lizenzkosten erhältlich, daher ist es auf Webservern verbreitet.\n• Windows 11 Pro kann einer Domäne beitreten und Gruppenrichtlinien umsetzen, die Home-Ausgabe kann das nicht.\n• Apples Entwicklungsumgebung Xcode läuft nur unter macOS.\n• Android gibt es auf Geräten vieler Hersteller, iOS nur auf dem iPhone. iOS ist also das System, für das entwickelt wird, nicht das, auf dem entwickelt wird.\nMerke: Erst der Bedarf, dann das Betriebssystem.",
+    "verweis": "Modul 04, Abschnitt 4.3 – Betriebssysteme",
+    "wissenspunkt": {
+      "id": "M04-betriebssystem-auswahl",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M04-241",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.03 Betriebssysteme"
+    },
+    "modul": "M04",
+    "thema": "Lizenzen & Urheberrecht",
+    "gebiet": "A2",
+    "typ": "mehrfach",
+    "schwierigkeit": 3,
+    "frage": "Die Gronauer Hausverwaltung GmbH will ihre 40 Büro-PCs von Windows auf Linux umstellen, um Lizenzkosten zu sparen. Was muss sie vor der Entscheidung prüfen? (Mehrere Antworten richtig)",
+    "optionen": [
+      "Ob für die Fachprogramme eine Linux-Fassung oder ein Ersatz vorhanden ist",
+      "Ob der Betrieb seine eigenen Dokumente künftig veröffentlichen muss",
+      "Ob es für die vorhandenen Drucker und Scanner Linux-Treiber gibt",
+      "Ob die Internetadresse des Betriebs beim Wechsel neu beantragt werden muss",
+      "Wie viel Aufwand Umstellung, Schulung und Betreuung verursachen",
+      "Ob Office-Dateien unter Linux gespeichert werden können"
+    ],
+    "loesungIndizes": [
+      0,
+      2,
+      4
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "Die Nutzung von Linux verpflichtet nicht dazu, eigene Dokumente zu veröffentlichen.",
+      "",
+      "Eine Internetadresse (Domain) hängt nicht am Betriebssystem der Büro-PCs.",
+      "",
+      "Office-Dateien lassen sich unter Linux speichern und zum Beispiel mit LibreOffice bearbeiten; zu prüfen wäre höchstens die genaue Darstellung."
+    ],
+    "erklaerungKurz": "Vor dem Wechsel zählen Fachprogramme, Treiber für die vorhandenen Geräte und der Aufwand für Schulung und Betreuung.",
+    "erklaerungLang": "Gesparte Lizenzkosten sind nur ein Teil der Rechnung.\n• Programme: Läuft die Fachsoftware nicht unter Linux, braucht der Betrieb einen Ersatz.\n• Geräte: Drucker und Scanner benötigen passende Treiber.\n• Menschen: Umstellung, Schulung und Betreuung kosten Zeit und Geld.\n• Eine Pflicht, eigene Unterlagen oder Programme offenzulegen, entsteht durch die bloße Nutzung nicht.\nMerke: Bei einem Wechsel des Betriebssystems die Folgekosten gegen die gesparten Lizenzen rechnen.",
+    "verweis": "Modul 04, Abschnitt 4.3 – Betriebssysteme",
+    "wissenspunkt": {
+      "id": "M04-betriebssystem-auswahl",
+      "naehe": "kern"
+    }
+  },
+  {
     "id": "M04-300",
     "pruefungsteil": "AP1",
     "wichtigkeit": {

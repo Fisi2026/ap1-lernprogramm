@@ -9,3 +9,5 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - ST4 (gemessen in ZF1): `bewertung.pool.test.ts` „tippbar“ meldet M04-210#l0 seit der Option „{…}“; „…“ steht nicht auf der Tastatur. Etwa „{Zusatz}“ statt „{…}“ schreiben und gegenprüfen.
 - X08 für A5: Bilder haben keinen inhaltlichen Alternativtext (`kern/schalter.ts` `bildBeschriftung`: „Zeichnung zur Frage …“). Prüfen, ob sich der Text im SVG (Kastentexte) als Beschreibung ausgeben lässt, ohne die Lösung zu nennen.
 - X08 für A3/HA1: Die Lupe (`fragetypen/Bildflaeche.tsx`) füllt nur 92 % der Bildschirmbreite, auf 390 px wächst ein Bild also kaum; 34 Bilder haben dort Schrift unter 8 px. Lösung etwa: Mindestbreite im Zoom und seitlich schieben.
+- N1: 10 neue Fragen: `verweis.bestand.test.ts` jetzt 1689 und 1750 (statt 1664 und 1725, ZF1 eingerechnet); erzeugte Dateien neu bauen (`fragen-ids.ts`), Pool-Sollwerte nachziehen.
+- ZF1 (gemessen in N1): `neu/src/daten/schema.deckung.test.ts` ist schon ohne N1 rot, 133 statt 129 bekannte Abweichungen; es sind 5 neue und 1 entfallener Eintrag „platzhalter aufloesbar“. Liste nach dem Lesen nachziehen.

@@ -98,6 +98,16 @@
       "inhalt": "Neben Bedarf, Kosten und Schnittstellen zählen bei KI-Software Datenschutz (DSGVO, Auftragsverarbeitungsvertrag, Verarbeitung möglichst in der EU), Vertraulichkeit (Trainingsnutzung der Eingaben), Betriebsart Cloud oder lokal, die Prüfung der Ergebnisse durch Menschen wegen Halluzinationen und die Nutzungsrechte."
     },
     {
+      "id": "M04-software-auswahl",
+      "titel": "Software auswählen: Standard oder individuell, Kriterien",
+      "inhalt": "Standardsoftware ist sofort erhältlich und günstig, aber nur begrenzt anpassbar; Individualsoftware passt genau, kostet aber mehr und braucht Entwicklungszeit. Zur Auswahl zählen neben Kaufpreis und Funktionen Anpassbarkeit, Wartbarkeit (Updates), Schnittstellen und Folgekosten."
+    },
+    {
+      "id": "M04-betriebssystem-auswahl",
+      "titel": "Betriebssystem passend zum Bedarf auswählen",
+      "inhalt": "Windows, Linux und macOS nach Einsatzzweck wählen: Zuerst zählt, ob die benötigten Programme laufen, danach vorhandene Geräte und Treiber, zentrale Verwaltung, Lizenzkosten sowie Aufwand für Schulung und Betreuung."
+    },
+    {
       "id": "M04-wlan-wpa",
       "titel": "WLAN-Absicherung: WPA2/WPA3 PSK und Enterprise",
       "inhalt": "PSK nutzt ein gemeinsames Passwort (für kleine Büros); Enterprise (802.1X/RADIUS) authentifiziert je Benutzer zentral, ein Ausgeschiedener wird durch Sperren seines Kontos ausgesperrt; RADIUS leistet Authentifizierung, Autorisierung und Accounting (AAA)."

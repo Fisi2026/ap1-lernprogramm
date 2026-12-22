@@ -146,10 +146,10 @@ T04	Rechenwege	fertig	1	Loesungsweg Schritt fuer Schritt, Erklaerung typischer F
 T05	Rechenwege	fertig	1	Loesungsweg Schritt fuer Schritt, Erklaerung typischer Fehler: M06-994,M06-997,M06-998,M06-999,M07-010,M07-104,M07-314,M07-536,M07-537,M07-543,M07-760,M07-921,M07-922,M07-940,M07-941,M07-942,M07-981,M07-982,M07-983,M07-984,M07-985,M07-986,M07-987,M07-988,M07-989,M07-990,M07-997,M07-998	28 geprüft, 28 Erklärungen um den typischen Fehler ergänzt, 3 Wege beschriftet, 2 neu gegliedert; keine Lösung geändert
 ZF1	Rechenwege	fertig	1	Bis zu 15 neue Rechenfragen mit wechselnden Zahlen (rechenassistent), jede Variante automatisch nachgerechnet	15 neue Rechenfragen, 49.515 Varianten nachgerechnet, 2 Textmängel aus der Gegenprüfung behoben; 1 App-Fehler (Tausenderpunkt mit Einheit) nach fuer_c.md
 X08	Bilder	fertig	1	Alle Bildfragen: stimmt das gezeichnete Bild mit Frage, Lösung und Alternativtext überein, auf dem dunklen Hintergrund lesbar?	93 Bildfragen angesehen und blind gelöst, 27 Bilder verbessert, keine Lösung geändert; 2 Punkte für Spur C
-N1	Neue Fragen	offen	1	bis zu 10 neue Fragen zu den hoechsten Luecken aus L-KAT	-
-N2	Neue Fragen	offen	0	bis zu 10 neue Fragen zu den hoechsten Luecken aus L-KAT	-
-N3	Neue Fragen	offen	0	bis zu 10 neue Fragen zu den hoechsten Luecken aus L-KAT	-
-N4	Neue Fragen	offen	0	bis zu 10 neue Fragen zu den hoechsten Luecken aus L-KAT	-
+N1	Neue Fragen	fertig	1	bis zu 10 neue Fragen zu den hoechsten Luecken aus L-KAT	10 neue Fragen (Standard/Individual 3, Kriterien 3, Betriebssystem 3, DaaS 1), alle blind bestätigt, 3 Mängel aus der Gegenprüfung behoben
+N2	Neue Fragen	fertig	0	bis zu 10 neue Fragen zu den hoechsten Luecken aus L-KAT	keine Lücke: alle Lücken aus L-KAT sind mit N1 gedeckt, keine Frage geschrieben
+N3	Neue Fragen	fertig	0	bis zu 10 neue Fragen zu den hoechsten Luecken aus L-KAT	keine Lücke: alle Lücken aus L-KAT sind mit N1 gedeckt, keine Frage geschrieben
+N4	Neue Fragen	fertig	0	bis zu 10 neue Fragen zu den hoechsten Luecken aus L-KAT	keine Lücke: alle Lücken aus L-KAT sind mit N1 gedeckt, keine Frage geschrieben
 RT1	Neue Fragen	offen	0	5 neue Fragen vom Typ Netzplan	-
 RT2	Neue Fragen	offen	0	5 neue Fragen vom Typ Gantt	-
 RT3	Neue Fragen	offen	0	5 neue Fragen vom Typ Diagramm: UML Anwendungsfall, Aktivitaet, Klassen (Struktogramm ist fuer AP1 gestrichen)	-
