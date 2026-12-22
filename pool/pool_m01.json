@@ -2426,7 +2426,7 @@
       }
     ],
     "erklaerungKurz": "Ticket-Lebenszyklus: Neu → Offen → In Bearbeitung → Gelöst → Geschlossen. Jeder Zustand hat eine Aufgabe (Aufnahme → Bestätigung → Arbeit → Lösung → Abschluss).",
-    "erklaerungLang": "Das Ticketsystem strukturiert den Support-Prozess über feste Status.\n• Neu: Anfrage kommt an und wird erfasst.\n• Offen: bestätigt, wartet auf einen freien Techniker.\n• In Bearbeitung: Techniker diagnostiziert und hält das Ticket.\n• Gelöst: Workaround oder Fix umgesetzt; wartet auf Kundenbestätigung (oft 48 h).\n• Geschlossen: Kunde bestätigt, Problem gelöst.\nMerke: Geschlossene Tickets bilden die Wissensbasis für künftige ähnliche Fälle.",
+    "erklaerungLang": "Das Ticketsystem strukturiert den Support-Prozess über feste Status.\n• Neu: Anfrage kommt an und wird erfasst.\n• Offen: bestätigt, wartet auf einen freien Techniker.\n• In Bearbeitung: Techniker diagnostiziert und hält das Ticket.\n• Gelöst: Workaround oder Fix umgesetzt; wartet auf Kundenbestätigung (oft 48 h).\n• Geschlossen: Kunde bestätigt, Problem gelöst.\n• Typischer Fehler: Tickets zu früh schließen. „Gelöst“ heißt nur, dass die Lösung umgesetzt ist; „Geschlossen“ erst, wenn der Kunde sie bestätigt hat.\nMerke: Geschlossene Tickets bilden die Wissensbasis für künftige ähnliche Fälle.",
     "verweis": "Modul 01, Abschnitt 1.3 – Ticketsystem und Lebenszyklus"
   },
   {
@@ -3772,7 +3772,7 @@
       }
     ],
     "erklaerungKurz": "Gantt-Struktur: x=Zeit (horizontal, von links nach rechts), y=Vorgänge (vertikal, Liste), Balkenlänge=Dauer.",
-    "erklaerungLang": "Ein Gantt-Diagramm visualisiert einen Zeitplan.\n• Horizontale Achse (x): Zeitlinie in Tagen, Wochen oder Monaten.\n• Vertikale Achse (y): Liste aller Vorgänge/Arbeitspakete (z. B. Analyse, Design, Implementierung, Test).\n• Balken: ein Rechteck je Vorgang – linke Kante = FAZ, rechte Kante = FEZ, Länge = Dauer.\n• Balken können sich überlappen (parallele Vorgänge) oder hintereinanderliegen (sequenziell).\nMerke: Diese intuitive Darstellung macht Gantt perfekt zur Stakeholder-Kommunikation.",
+    "erklaerungLang": "Ein Gantt-Diagramm visualisiert einen Zeitplan.\n• Horizontale Achse (x): Zeitlinie in Tagen, Wochen oder Monaten.\n• Vertikale Achse (y): Liste aller Vorgänge/Arbeitspakete (z. B. Analyse, Design, Implementierung, Test).\n• Balken: ein Rechteck je Vorgang – linke Kante = FAZ, rechte Kante = FEZ, Länge = Dauer.\n• Balken können sich überlappen (parallele Vorgänge) oder hintereinanderliegen (sequenziell).\n• Typischer Fehler: die Balkenlänge für den Fertigstellungsgrad halten. Die Länge zeigt nur die Dauer; der Fortschritt wird, wenn überhaupt, zusätzlich im Balken markiert.\nMerke: Diese intuitive Darstellung macht Gantt perfekt zur Stakeholder-Kommunikation.",
     "verweis": "Modul 01, Abschnitt 1.1 – Gantt-Diagramm Struktur"
   },
   {
@@ -3916,6 +3916,14 @@
       0,
       1,
       2
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Das beschreibt eine gewöhnliche Beurteilung durch die Führungskraft. 360° heißt: Rückmeldungen aus mehreren Richtungen.",
+      "Feedback wirkt zeitnah zum Anlass. Nach Monaten erinnert sich niemand mehr genau an die Situation.",
+      "Rückfragen sind erwünscht, und Feedback ist ein Angebot: Der Empfänger entscheidet selbst, was er umsetzt."
     ],
     "erklaerungKurz": "360°-Feedback holt Rückmeldungen aus allen Richtungen plus Selbsteinschätzung ein. Der Nehmer hört zu, fragt nach und entscheidet selbst über die Umsetzung.",
     "erklaerungLang": "Feedback-Kultur heißt: regelmäßig, offen und in beide Richtungen.\n• 360°: Vorgesetzte, Kollegen, Mitarbeiter, gegebenenfalls Kunden – und die eigene Einschätzung zum Vergleich.\n• Der Nehmer hört zu, rechtfertigt sich nicht, fragt nach und bedankt sich.\n• Feedback ist ein Angebot: Was er umsetzt, entscheidet er selbst – und es kommt zeitnah, nicht einmal im Jahr.\nMerke: Feedback aus allen Richtungen, Umsetzung in eigener Verantwortung.",
@@ -4112,6 +4120,14 @@
       1,
       2
     ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Die Reihenfolge der Vorgänge zeigt der Netzplan. Der Projektstrukturplan gliedert nur, was zu tun ist.",
+      "Umgekehrt: Teilprojekte und Phasen stehen im Projektstrukturplan über den Arbeitspaketen.",
+      "Arbeitspakete entstehen in der Planung. Lessons Learned halten am Projektende Erfahrungen fest."
+    ],
     "erklaerungKurz": "Das Arbeitspaket ist die unterste, nicht weiter zerlegte Einheit des PSP – mit Ergebnis, Verantwortlichem, Termin und Aufwand. Die Reihenfolge zeigt erst der Netzplan.",
     "erklaerungLang": "Arbeitspakete sind die Bausteine der Planung.\n• Unterste Ebene des PSP: Teilprojekte und Phasen stehen darüber, nicht darunter.\n• Jedes Paket hat ein Ergebnis, einen Verantwortlichen, einen Termin und einen geschätzten Aufwand – daraus entstehen Kosten- und Zeitplan.\n• Die Reihenfolge der Vorgänge gehört in den Netzplan, nicht in den PSP.\nMerke: Der PSP sagt WAS, der Netzplan sagt WANN.",
     "verweis": "Modul 01, Abschnitt 1.1 – Strukturplan"
@@ -4200,7 +4216,7 @@
       }
     ],
     "erklaerungKurz": "Parallelisieren spart Zeit, erhöht aber das Risiko. Zusätzliches Personal verkürzt kritische Vorgänge, kostet aber Geld. Den Umfang zu kürzen, muss der Auftraggeber mittragen.",
-    "erklaerungLang": "Jede Lösung für Terminprobleme hat ihren Preis.\n• Parallelisierung: Ein Vorgang beginnt, bevor sein Vorgänger fertig ist – das spart Zeit und erhöht das Risiko.\n• Ressourcen aufstocken: Überstunden, weitere Mitarbeiter oder externe Kräfte – das kostet Geld.\n• Umfang kürzen oder in eine spätere Ausbaustufe verschieben: Das ändert den Auftrag, also nur mit dem Auftraggeber.\nMerke: Zeit gegen Risiko, Zeit gegen Geld, Zeit gegen Umfang.",
+    "erklaerungLang": "Jede Lösung für Terminprobleme hat ihren Preis.\n• Parallelisierung: Ein Vorgang beginnt, bevor sein Vorgänger fertig ist – das spart Zeit und erhöht das Risiko.\n• Ressourcen aufstocken: Überstunden, weitere Mitarbeiter oder externe Kräfte – das kostet Geld.\n• Umfang kürzen oder in eine spätere Ausbaustufe verschieben: Das ändert den Auftrag, also nur mit dem Auftraggeber.\n• Typischer Fehler: glauben, dass Parallelisieren die einzelnen Vorgänge verkürzt. Jeder Vorgang dauert so lange wie vorher, nur überlappen sie sich.\nMerke: Zeit gegen Risiko, Zeit gegen Geld, Zeit gegen Umfang.",
     "verweis": "Modul 01, Abschnitt 1.1 – Lösungsmöglichkeiten bei Terminproblemen"
   },
   {
@@ -6397,7 +6413,7 @@
       }
     ],
     "erklaerungKurz": "Retrospektive = Prozessverbesserung; Review = Produktprüfung; Lessons Learned = Dokumentierte Erkenntnisse.",
-    "erklaerungLang": "Drei Rückblick-Werkzeuge mit unterschiedlichem Fokus.\n• Retrospektive (Retro): auf Zusammenarbeit und Prozesse – Was lief gut? Was verbessern? Das Team notiert und priorisiert Maßnahmen.\n• Review (Sprint Review): das fertige Produkt/die Features werden den Stakeholdern präsentiert (Demo). Werkzeug aus Scrum/Agile.\n• Lessons Learned: Erkenntnisse in einer Dokumentation (z. B. Projektabschlussbericht) für künftige Projekte – über die einzelne Iteration hinaus gültig.\nMerke: Retro = Prozess, Review = Produkt, Lessons Learned = dauerhaftes Wissen.",
+    "erklaerungLang": "Drei Rückblick-Werkzeuge mit unterschiedlichem Fokus.\n• Retrospektive (Retro): auf Zusammenarbeit und Prozesse – Was lief gut? Was verbessern? Das Team notiert und priorisiert Maßnahmen.\n• Review (Sprint Review): das fertige Produkt/die Features werden den Stakeholdern präsentiert (Demo). Werkzeug aus Scrum/Agile.\n• Lessons Learned: Erkenntnisse in einer Dokumentation (z. B. Projektabschlussbericht) für künftige Projekte – über die einzelne Iteration hinaus gültig.\n• Typischer Fehler: Review und Retrospektive verwechseln. Sind Stakeholder dabei und geht es um das Ergebnis, ist es das Review.\nMerke: Retro = Prozess, Review = Produkt, Lessons Learned = dauerhaftes Wissen.",
     "verweis": "Modul 01, Abschnitt 1.1 – Reflektionsmethoden"
   },
   {

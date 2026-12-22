@@ -962,6 +962,14 @@
       1,
       2
     ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Ein Notstromaggregat braucht einige Sekunden zum Anlaufen. Diese Lücke muss die USV überbrücken.",
+      "Akkus altern unbemerkt. Ohne regelmäßigen Test fällt das erst beim nächsten Stromausfall auf.",
+      "Mehr Last verkürzt die Überbrückungszeit. Dann bleibt den Servern noch weniger Zeit zum Herunterfahren."
+    ],
     "erklaerungKurz": "Shutdown-Software mit Signal der USV, eine an Last und Herunterfahrzeit angepasste Überbrückungszeit und eine zweite USV für Geräte mit zwei Netzteilen.",
     "erklaerungLang": "Ein USV-Konzept muss Laufzeit, Herunterfahren und Redundanz abdecken.\n• Shutdown-Software: wertet die Meldung der USV-Netzwerkkarte aus und fährt rechtzeitig herunter.\n• Überbrückungszeit: nach Last und benötigter Zeit zum Herunterfahren bemessen.\n• Zweite USV: Geräte mit zwei Netzteilen an zwei Quellen beseitigen den Single Point of Failure.\n• Falsch: Ein Notstromaggregat braucht Anlaufzeit, Akkus müssen regelmäßig getestet werden, Arbeitsplätze überlasten die Server-USV.\nMerke: Laufzeit, Herunterfahren, Redundanz – die drei Säulen des USV-Konzepts.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
@@ -2220,6 +2228,14 @@
       1,
       2
     ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Zwischen zwei Sicherungen läge bis zu ein Monat. Erlaubt ist höchstens eine Stunde Datenverlust (RPO).",
+      "RAID ersetzt keine Sicherung, denn Löschen und Ransomware treffen es sofort mit. Im selben Raum trifft auch ein Brand beide.",
+      "Ein dauerhaft eingebundenes NAS kann Ransomware mitverschlüsseln. Es fehlt eine Kopie, die offline oder außer Haus liegt."
+    ],
     "erklaerungKurz": "Stündliche Snapshots bzw. Inkremente (RPO), eine Kopie offline oder außer Haus (3-2-1) und geprobte, gemessene Restores (RTO).",
     "erklaerungLang": "Jede Anforderung braucht ihren eigenen Baustein.\n• RPO 1 h: stündlich sichern – Snapshots oder inkrementelle Sicherungen.\n• RTO 4 h: Restore muss geübt und seine Dauer gemessen sein.\n• 3-2-1: eine Kopie getrennt vom Netz bzw. außer Haus gegen Brand und Ransomware.\n• Falsch: monatliche Vollsicherung verletzt das RPO; ein zweites RAID oder ein dauerhaft eingebundenes NAS ist keine getrennte Sicherung.\nMerke: Takt, Trennung, Test.",
     "verweis": "Modul 06, Abschnitt 6.4 – Wiederherstellungsziele, Generationenprinzip und Snapshots"
@@ -2402,6 +2418,13 @@
       0,
       1,
       2
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Beide arbeiten nur mit Spiegelung und Striping. Verteilte Parität gibt es bei RAID 5 und RAID 6.",
+      "Fällt in jedem der beiden Stripesätze eine Platte aus, sind beide Hälften defekt und die Daten verloren."
     ],
     "erklaerungKurz": "Beide haben 50 % Nettokapazität; RAID 0+1 spiegelt Stripesätze, RAID 10 stripet über Spiegelpaare und übersteht einen zweiten Ausfall öfter.",
     "erklaerungLang": "RAID 0+1 und RAID 10 kombinieren dieselben Verfahren in umgekehrter Reihenfolge.\n• Kapazität: bei beiden die Hälfte des Rohspeichers.\n• Aufbau: 0+1 = gespiegelte Stripesätze, 10 = gestripte Spiegelpaare.\n• Zweiter Ausfall: bei RAID 10 nur tödlich, wenn er den Partner trifft – deshalb robuster.\n• Keines von beiden nutzt Parität; zwei beliebige Ausfälle verkraftet keines sicher.\nMerke: Gleiche Kapazität, unterschiedliche Ausfallsicherheit.",

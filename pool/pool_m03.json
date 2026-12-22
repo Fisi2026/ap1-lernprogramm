@@ -214,7 +214,7 @@
       }
     ],
     "erklaerungKurz": "Umrechnung: 2,5 GB = 2,5 × 8.000 Megabit; geteilt durch 100 Mbit/s = 200 Sekunden.",
-    "erklaerungLang": "Übertragungszeit einer 2,5-GB-Datei über 100 Mbit/s.\n• Schritt 1: 2,5 GB = 2,5 × 1.000 × 1.000 × 1.000 Byte (dezimal) = 2.500.000.000 Byte.\n• Schritt 2: 2.500.000.000 Byte × 8 Bit/Byte = 20.000.000.000 Bit = 20.000 Megabit.\n• Schritt 3: 20.000 Mbit ÷ 100 Mbit/s = 200 Sekunden.\nMerke: Das entspricht etwa 3 Minuten 20 Sekunden.",
+    "erklaerungLang": "Übertragungszeit einer 2,5-GB-Datei über 100 Mbit/s.\n• Schritt 1: 2,5 GB = 2,5 × 1.000 × 1.000 × 1.000 Byte (dezimal) = 2.500.000.000 Byte.\n• Schritt 2: 2.500.000.000 Byte × 8 Bit/Byte = 20.000.000.000 Bit = 20.000 Megabit.\n• Schritt 3: 20.000 Mbit ÷ 100 Mbit/s = 200 Sekunden.\n• Typischer Fehler: Byte und Bit verwechseln. 2.500 MB ÷ 100 = 25 Sekunden lässt den Faktor 8 weg.\nMerke: Das entspricht etwa 3 Minuten 20 Sekunden.",
     "verweis": "Modul 03, Abschnitt 3.3, Übertragungsraten und Rechenbeispiele",
     "wissenspunkt": {
       "id": "M03-uebertragung",
@@ -1941,6 +1941,14 @@
       1,
       2
     ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Fällt der zentrale Switch aus, sind alle angeschlossenen Geräte getrennt. Er ist die Schwachstelle des Sterns.",
+      "Der Stern braucht mehr Kabel als der Bus, denn jedes Gerät hat eine eigene Leitung zum Switch.",
+      "Das wäre eine Vollvermaschung. Im Stern ist jedes Gerät nur mit dem Switch verbunden."
+    ],
     "erklaerungKurz": "Der Stern isoliert Kabelfehler, ist leicht erweiterbar und gut zu diagnostizieren. Sein Schwachpunkt bleibt der zentrale Switch; er braucht mehr Kabel als ein Bus.",
     "erklaerungLang": "Der Stern hat sich im LAN durchgesetzt.\n• Eigene Leitung je Gerät: Kabelfehler bleiben lokal.\n• Erweiterbar: ein freier Switchport genügt.\n• Diagnose: Port-LEDs und Switch-Statistik zeigen den Fehlerort.\n• Nachteile: mehr Kabel als beim Bus, zentraler Switch als Single Point of Failure.\n• „Jeder mit jedem“ wäre eine Vollvermaschung.\nMerke: Stern = robust am Rand, empfindlich in der Mitte.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerktopologien vertieft (AP2)",
@@ -2256,6 +2264,14 @@
       0,
       1,
       2
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Ein einfacher Switch arbeitet auf Schicht 2 und entscheidet nach der MAC-Adresse. Nach der IP-Adresse entscheidet der Router.",
+      "Ein Hub kennt keine Adressen und gibt jedes Signal an alle anderen Ports aus. Gezielt leitet erst der Switch weiter.",
+      "Pakete für fremde Netze schickt der Client an das Standardgateway. Fehlt es, bleibt er auf das eigene Netz beschränkt."
     ],
     "erklaerungKurz": "Switch: lernt MAC-Adressen, entscheidet auf Schicht 2. Router: verbindet Netze und hält Broadcasts zurück. Ohne Standardgateway bleibt ein Client in seinem Netz.",
     "erklaerungLang": "Switch und Router haben getrennte Aufgaben.\n• Switch: MAC-Adresstabelle, Weiterleitung im eigenen Netz.\n• Router: Routingtabelle, Weiterleitung zwischen Netzen, Broadcasts enden hier.\n• Hub: verteilt jedes Signal an alle Ports.\n• Standardgateway: ohne ihn erreicht ein Client keine fremden Netze.\nMerke: MAC-Adresse im Netz, IP-Adresse zwischen Netzen.",
@@ -3634,6 +3650,14 @@
       1,
       2
     ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Im Büronetz leitet der Switch die Frames weiter. Der Router wird nur für den Weg in andere Netze gebraucht.",
+      "Ein Switch arbeitet unabhängig vom Router: Er leitet Frames anhand der MAC-Adressen weiter.",
+      "Das gilt für ein defektes Kabel. Hier fällt der Router aus, und ohne ihn fehlt allen das Internet."
+    ],
     "erklaerungKurz": "Fällt der Router eines Sterns aus, arbeitet das Büronetz über den Switch weiter, das Internet fehlt, und neue Geräte erhalten ohne DHCP-Server eine 169.254-Adresse.",
     "erklaerungLang": "Gesucht sind die Folgen eines Routerausfalls im Stern.\n• Der Switch bildet den Stern und leitet Frames zwischen den Geräten im Büronetz weiter; Dateiserver, Drucker und Arbeitsplätze mit gültiger Adresse arbeiten intern weiter.\n• Der Router verbindet mit dem Internet: Ohne ihn fehlt das Internet für alle Arbeitsplätze.\n• Läuft DHCP auf dem Router, bekommen neue Geräte keine Adresse und weichen auf eine APIPA-Adresse aus 169.254.0.0/16 aus; bereits vergebene Adressen gelten bis zum Ende der Lease-Time weiter.\nMerke: Router weg heißt im Stern: Büronetz läuft intern weiter, das Internet fehlt, und wo DHCP auf dem Router liegt, auch neue Adressen.",
     "verweis": "Modul 03, Abschnitt 3.1 – Topologie bewerten (Ausfälle im Stern); DHCP und APIPA siehe Modul 04, Abschnitt 4.5",
@@ -3776,6 +3800,14 @@
       2,
       5
     ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Über diesen Switch läuft nur die 2. Etage. Die anderen Etagen hängen direkt am Kern-Switch.",
+      "Zwischen den Etagen-Switches gibt es keine Leitung, also auch keinen Ersatzweg, auf den sie umschalten könnten.",
+      ""
+    ],
     "erklaerungKurz": "Im Baum wirkt ein Ausfall nur auf den Ast darunter: Endgerät → ein Gerät, Etagen-Switch → eine Etage, Kern-Switch → das ganze Netz. Ohne zweite Verkabelung gibt es keinen Ersatzweg.",
     "erklaerungLang": "Die Wirkung eines Ausfalls hängt von der Ebene im Baum ab.\n• Patchkabel oder Endgerät: nur dieses Gerät.\n• Etagen-Switch: die 24 Arbeitsplätze dieser Etage; die anderen Etagen bleiben mit dem Kern-Switch und dem Server verbunden.\n• Kern-Switch (Wurzel): kein Weg zum Server, kein Weg zwischen den Etagen.\n• Ohne zweite Verkabelung gibt es keinen automatischen Ersatzweg.\n• Gegenmittel: zweiter Kern-Switch und redundante Uplinks.\nMerke: Je höher im Baum, desto größer der Schaden.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerktopologien vertieft (AP2)",
@@ -3845,6 +3877,14 @@
       0,
       1,
       2
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Ein Patchpanel führt Kabel nur zusammen und braucht keinen Strom: Es ist passiv. Den Weg der Daten bestimmt der Switch.",
+      "Zwischen Gebäuden liegt der Primärbereich, meist mit den längsten Strecken. Der Tertiärbereich liegt auf der Etage.",
+      "Etagen anzubinden ist Aufgabe des Sekundärbereichs. Zum Primärbereich zählt die Strecke zwischen den Gebäuden, egal wie groß sie sind."
     ],
     "erklaerungKurz": "Primär = Gebäude untereinander (Standortverteiler, meist Glasfaser), sekundär = Etagen im Gebäude (Gebäudeverteiler), tertiär = Etage bis Arbeitsplatz (Etagenverteiler). Das Patchpanel ist passiv.",
     "erklaerungLang": "Die Gliederung geht von außen nach innen.\n• Primärbereich: Gelände, Gebäude untereinander, Standortverteiler, in der Regel Glasfaser.\n• Sekundärbereich: Steigbereich zwischen den Etagen, Gebäudeverteiler.\n• Tertiärbereich: vom Etagenverteiler zur Anschlussdose (TO) am Arbeitsplatz.\n• Das Patchpanel rangiert nur Kabel und ist passiv; aktiv ist erst der Switch.\nMerke: Primär ist das Größte, Tertiär das Kleinste.",
@@ -3987,6 +4027,14 @@
       1,
       2
     ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Ein Switch auf Schicht 2 packt das IP-Paket nicht aus. Ihm genügt die Ziel-MAC-Adresse im Frame.",
+      "Der Router entfernt den alten Frame und baut für das nächste Netz einen neuen. Dabei wechseln beide MAC-Adressen.",
+      "Umgekehrt: Der Frame umschließt das IP-Paket, und dieses enthält das TCP-Segment."
+    ],
     "erklaerungKurz": "Switch: Schicht 2 (Frame, MAC). Router: Schicht 3 (Paket, IP). Der Port steht im Segment (Schicht 4). Kapselung von außen nach innen: Frame → Paket → Segment → Nutzdaten.",
     "erklaerungLang": "Jedes Gerät wertet nur die Schichten aus, auf denen es arbeitet.\n• Switch (Schicht 2): liest den Ethernet-Frame und entscheidet nach der Ziel-MAC-Adresse.\n• Router (Schicht 3): liest das IP-Paket und entscheidet nach der Ziel-IP-Adresse; für das andere Netz entsteht ein neuer Frame mit neuen MAC-Adressen.\n• Die Portnummer gehört zum TCP-Segment (Schicht 4) und wird für die Weiterleitung nicht gebraucht.\n• Kapselung: von außen nach innen Ethernet-Frame, IP-Paket, TCP-Segment, Nutzdaten.\nMerke: Switch = MAC, Router = IP, Port = Dienst auf dem Zielrechner.",
     "verweis": "Modul 03, Abschnitt 3.2 – Kapselung im OSI- und TCP/IP-Modell",
@@ -4101,7 +4149,7 @@
       }
     ],
     "erklaerungKurz": "DNS (Schicht 7) löst Namen auf, TLS (6) verschlüsselt, TCP (4) baut die Verbindung per Handshake auf, der Router (3) wertet die IP-Adresse aus, der Switch (2) die MAC-Adresse.",
-    "erklaerungLang": "Eine einzige Webanfrage durchläuft mehrere Schichten.\n• Schicht 7: DNS übersetzt den Namen in eine IP-Adresse.\n• Schicht 6: TLS verschlüsselt die Nutzdaten von HTTPS.\n• Schicht 4: TCP baut die Verbindung mit SYN, SYN-ACK und ACK auf.\n• Schicht 3: Der Router entscheidet anhand der Ziel-IP-Adresse; Schicht 2: Der Switch anhand der Ziel-MAC-Adresse.\nMerke: Name → IP → Verbindung → Verschlüsselung – jede Schicht hat ihre Adresse.",
+    "erklaerungLang": "Eine einzige Webanfrage durchläuft mehrere Schichten.\n• Schicht 7: DNS übersetzt den Namen in eine IP-Adresse.\n• Schicht 6: TLS verschlüsselt die Nutzdaten von HTTPS.\n• Schicht 4: TCP baut die Verbindung mit SYN, SYN-ACK und ACK auf.\n• Schicht 3: Der Router entscheidet anhand der Ziel-IP-Adresse; Schicht 2: Der Switch anhand der Ziel-MAC-Adresse.\n• Typischer Fehler: DNS und ARP verwechseln. DNS findet zum Namen die IP-Adresse, ARP zur IP-Adresse die MAC-Adresse.\nMerke: Name → IP → Verbindung → Verschlüsselung – jede Schicht hat ihre Adresse.",
     "verweis": "Modul 03, Abschnitt 3.2 – Kapselung im OSI- und TCP/IP-Modell",
     "wissenspunkt": {
       "id": "M03-protokollablauf",
@@ -4205,7 +4253,7 @@
       }
     ],
     "erklaerungKurz": "4000 × 3000 × 3 Byte = 36.000.000 Byte = 36 MB (dezimal).",
-    "erklaerungLang": "Speicherbedarf eines Fotos.\n• Schritt 1: Pixelanzahl = 4000 × 3000 = 12.000.000 Pixel.\n• Schritt 2: Bytes = 12.000.000 × 3 Byte/Pixel (24 Bit = 3 Byte) = 36.000.000 Byte.\n• Schritt 3: in MB = 36.000.000 ÷ 1.000.000 = 36 MB (dezimal).\nMerke: Zentral für die Speicherplanung.",
+    "erklaerungLang": "Speicherbedarf eines Fotos.\n• Schritt 1: Pixelanzahl = 4000 × 3000 = 12.000.000 Pixel.\n• Schritt 2: Bytes = 12.000.000 × 3 Byte/Pixel (24 Bit = 3 Byte) = 36.000.000 Byte.\n• Schritt 3: in MB = 36.000.000 ÷ 1.000.000 = 36 MB (dezimal).\n• Typischer Fehler: die Farbtiefe weglassen oder in Bit rechnen. 12 ist nur die Zahl der Megapixel, 288 sind Megabit (× 24 statt × 3).\nMerke: Zentral für die Speicherplanung.",
     "verweis": "Modul 03, Abschnitt 3.3, Datenmengen und Speicherberechnung",
     "wissenspunkt": {
       "id": "M03-speicherbedarf",
@@ -5608,7 +5656,7 @@
       }
     ],
     "erklaerungKurz": "250 W × 10 h × 220 Tage = 550 kWh/Jahr; 550 × 0,35 × 3 Jahre = 577,50 €.",
-    "erklaerungLang": "Energiekosten eines PCs über drei Jahre.\n• Schritt 1: Jahresstunden = 10 h/Tag × 220 Tage = 2.200 Stunden.\n• Schritt 2: Energieaufnahme = 250 W × 2.200 h = 550.000 Wh = 550 kWh.\n• Schritt 3: Jahreskosten = 550 kWh × 0,35 €/kWh = 192,50 € pro Jahr.\n• Schritt 4: 3-Jahres-Kosten = 192,50 € × 3 = 577,50 €.\n• Ein effizienteres Modell (z. B. 175 W, 30 % weniger) spart etwa 173 € über 3 Jahre (30 % von 577,50 €); bei 50 PCs sind das 8.650 €.\nMerke: Energieeffizienz ist ein echtes Wirtschaftlichkeitsargument.",
+    "erklaerungLang": "Energiekosten eines PCs über drei Jahre.\n• Schritt 1: Jahresstunden = 10 h/Tag × 220 Tage = 2.200 Stunden.\n• Schritt 2: Energieaufnahme = 250 W × 2.200 h = 550.000 Wh = 550 kWh.\n• Schritt 3: Jahreskosten = 550 kWh × 0,35 €/kWh = 192,50 € pro Jahr.\n• Schritt 4: 3-Jahres-Kosten = 192,50 € × 3 = 577,50 €.\n• Ein effizienteres Modell (z. B. 175 W, 30 % weniger) spart etwa 173 € über 3 Jahre (30 % von 577,50 €); bei 50 PCs sind das 8.650 €.\n• Typischer Fehler: nach einem Jahr aufhören. 192,50 € sind die Kosten für ein Jahr, gefragt sind drei.\nMerke: Energieeffizienz ist ein echtes Wirtschaftlichkeitsargument.",
     "verweis": "Modul 03, Abschnitt 3.3 und 3.4, Energiekosten und TCO",
     "wissenspunkt": {
       "id": "M03-energiekosten",
@@ -6367,6 +6415,13 @@
       1,
       2
     ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Journaling schützt das Dateisystem nach einem Absturz. Auf Bild und Ton einer Konferenz hat es keinen Einfluss.",
+      "Eine USV sichert die Stromversorgung. Das ist eine Frage der Verfügbarkeit, keine Anforderung der Videokonferenz an jedes Endgerät."
+    ],
     "erklaerungKurz": "Videokonferenzsysteme brauchen Bandbreite (≥ 2,5 Mbit/s für HD), niedrige Latenz (< 150 ms) und Ende-zu-Ende-Verschlüsselung.",
     "erklaerungLang": "Echtzeit-Audio und -Video stellen andere Anforderungen als der Dateiaustausch: Nicht die Datenmenge entscheidet, sondern ob sie rechtzeitig ankommt.\n• Bandbreite: mindestens 2,5 Mbit/s für eine HD-Übertragung – darunter regelt das System die Auflösung herunter.\n• Latenz: unter 150 Millisekunden, sonst reden die Teilnehmenden übereinander hinweg.\n• Ende-zu-Ende-Verschlüsselung: bei Mandantengesprächen keine Kür, sondern Voraussetzung für die Vertraulichkeit.\n• Journaling und USV sind sinnvolle Maßnahmen für Datensicherheit und Verfügbarkeit, aber keine Anforderung des Videokonferenzsystems.\nMerke: Bandbreite, Latenz, Verschlüsselung – bei Echtzeitdiensten zählt die Verzögerung genauso wie der Durchsatz.",
     "verweis": "Modul 03, Abschnitt 3.2 – Kommunikationssysteme: Videokonferenzsysteme",
@@ -6878,7 +6933,7 @@
       }
     ],
     "erklaerungKurz": "Zinsen: 10.000 € × 5 % × 2 Jahre = 1.000 €; Gesamtkosten 10.000 € + 1.000 € = 11.000 €.",
-    "erklaerungLang": "Bei einem Kauf auf Kredit kommen die Zinsen als Finanzierungskosten zum Kaufpreis hinzu.\n• Zinsen je Jahr: 10.000 € × 5 % = 500 €.\n• Über 2 Jahre: 500 € × 2 = 1.000 €, weil der volle Betrag bis zum Ende geliehen bleibt.\n• Gesamt: 10.000 € + 1.000 € = 11.000 € – Betriebskosten kämen im vollständigen Vergleich noch dazu.\nMerke: Kredit = Kaufpreis plus Zinsen.",
+    "erklaerungLang": "Bei einem Kauf auf Kredit kommen die Zinsen als Finanzierungskosten zum Kaufpreis hinzu.\n• Zinsen je Jahr: 10.000 € × 5 % = 500 €.\n• Über 2 Jahre: 500 € × 2 = 1.000 €, weil der volle Betrag bis zum Ende geliehen bleibt.\n• Gesamt: 10.000 € + 1.000 € = 11.000 € – Betriebskosten kämen im vollständigen Vergleich noch dazu.\n• Typischer Fehler: die Zinsen nur für ein Jahr rechnen. Mit 500 € käme man auf 10.500 €; der Kredit läuft aber zwei Jahre.\nMerke: Kredit = Kaufpreis plus Zinsen.",
     "verweis": "Modul 03, Abschnitt 3.4 – Kostenarten: Finanzierungskosten",
     "wissenspunkt": {
       "id": "M03-kauf-leasing",
@@ -7351,7 +7406,7 @@
       }
     ],
     "erklaerungKurz": "1.000 W x 6 h x 240 Tage = 1.440.000 Wh = 1.440 kWh; 1.440 kWh x 0,32 €/kWh = 460,80 €.",
-    "erklaerungLang": "Betriebskosten eines Hochleistungsgeräts.\n• Schritt 1: Jahresstunden = 6 h/Tag × 240 Tage = 1.440 Stunden.\n• Schritt 2: Energieaufnahme = 1.000 W × 1.440 h = 1.440.000 Wh = 1.440 kWh.\n• Schritt 3: Jahreskosten = 1.440 kWh × 0,32 €/kWh = 460,80 € pro Jahr.\nMerke: Geräte wie Laserdrucker verursachen hohe Betriebskosten – Energiesparbetrieb und Sleep-Mode senken sie deutlich.",
+    "erklaerungLang": "Betriebskosten eines Hochleistungsgeräts.\n• Schritt 1: Jahresstunden = 6 h/Tag × 240 Tage = 1.440 Stunden.\n• Schritt 2: Energieaufnahme = 1.000 W × 1.440 h = 1.440.000 Wh = 1.440 kWh.\n• Schritt 3: Jahreskosten = 1.440 kWh × 0,32 €/kWh = 460,80 € pro Jahr.\n• Typischer Fehler: beim Verbrauch stehen bleiben. 1.440 sind die Kilowattstunden; die Kosten ergeben sich erst durch Malnehmen mit 0,32 €/kWh.\nMerke: Geräte wie Laserdrucker verursachen hohe Betriebskosten – Energiesparbetrieb und Sleep-Mode senken sie deutlich.",
     "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung, Leistung und Energiekosten",
     "wissenspunkt": {
       "id": "M03-energiekosten",
@@ -7385,7 +7440,7 @@
       }
     ],
     "erklaerungKurz": "Eingangsleistung P_in = P_out ÷ η = 500 W ÷ 0,90 = 555,56 W ≈ 556 W.",
-    "erklaerungLang": "Eingangsleistung und Verlustwärme über den Wirkungsgrad.\n• Schritt 1: Nutzleistung P_out = 500 W.\n• Schritt 2: Wirkungsgrad η = 90 % = 0,90.\n• Schritt 3: P_in = P_out ÷ η = 500 W ÷ 0,90 = 555,56 W ≈ 556 W.\n• Schritt 4: Verlustwärme = 556 − 500 = 56 W.\n• Ein 80-PLUS-Gold-Netzteil erreicht bei Standardlast (z. B. 50 %) 90 % Wirkungsgrad.\nMerke: Je effizienter das Netzteil, desto weniger Abwärme, Kühllast und Stromkosten.",
+    "erklaerungLang": "Eingangsleistung und Verlustwärme über den Wirkungsgrad.\n• Schritt 1: Nutzleistung P_out = 500 W.\n• Schritt 2: Wirkungsgrad η = 90 % = 0,90.\n• Schritt 3: P_in = P_out ÷ η = 500 W ÷ 0,90 = 555,56 W ≈ 556 W.\n• Schritt 4: Verlustwärme = 556 − 500 = 56 W.\n• Ein 80-PLUS-Gold-Netzteil erreicht bei Standardlast (z. B. 50 %) 90 % Wirkungsgrad.\n• Typischer Fehler: mit dem Wirkungsgrad malnehmen. 500 W × 0,90 = 450 W wäre weniger als die Ausgangsleistung, und das ist unmöglich.\nMerke: Je effizienter das Netzteil, desto weniger Abwärme, Kühllast und Stromkosten.",
     "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung, Leistung und Wirkungsgrad",
     "wissenspunkt": {
       "id": "M03-leistung-wirkungsgrad",
@@ -7522,7 +7577,7 @@
       }
     ],
     "erklaerungKurz": "50 × 15 MB/Stunde = 750 MB/Stunde; 750 MB x 8 Bit/Byte = 6.000 Mbit; 6.000 Mbit / 3.600 Sekunden = 1,67 Mbit/s.",
-    "erklaerungLang": "Bandbreitenbedarf eines Büros.\n• Schritt 1: Download pro Stunde = 50 Mitarbeiter × 15 MB = 750 MB/Stunde.\n• Schritt 2: in Megabit = 750 MB × 8 = 6.000 Mbit pro Stunde.\n• Schritt 3: pro Sekunde = 6.000 Mbit ÷ 3.600 s = 1,67 Mbit/s.\n• Unterschied beachten: Dateigröße (MB) vs. Bandbreite (Mbit/s).\nMerke: Eine 50-100-Mbit/s-Leitung trägt 1,67 Mbit/s problemlos.",
+    "erklaerungLang": "Bandbreitenbedarf eines Büros.\n• Schritt 1: Download pro Stunde = 50 Mitarbeiter × 15 MB = 750 MB/Stunde.\n• Schritt 2: in Megabit = 750 MB × 8 = 6.000 Mbit pro Stunde.\n• Schritt 3: pro Sekunde = 6.000 Mbit ÷ 3.600 s = 1,67 Mbit/s.\n• Unterschied beachten: Dateigröße (MB) vs. Bandbreite (Mbit/s).\n• Typischer Fehler: den Faktor 8 vergessen. 750 MB ÷ 3.600 s = 0,21 sind Megabyte je Sekunde, gefragt sind Megabit.\nMerke: Eine 50-100-Mbit/s-Leitung trägt 1,67 Mbit/s problemlos.",
     "verweis": "Modul 03, Abschnitt 3.3, Bandbreitenbedarf und Netzwerkplanung",
     "wissenspunkt": {
       "id": "M03-uebertragung",
@@ -8116,7 +8171,7 @@
       }
     ],
     "erklaerungKurz": "Anwendungsschicht (S7) = Services. Vermittlungsschicht (S3) = Routing/IP. Bitübertragungsschicht (S1) = Kabel und Signale.",
-    "erklaerungLang": "Die sieben OSI-Schichten strukturieren die Netzwerkfunktionen hierarchisch.\n• S7 (Anwendung): Benutzerdienste.\n• S3 (Netzwerk): Routing über IP.\n• S1 (Physikalisch): Kabel und Strom.\nMerke: Jede Schicht hat klare Verantwortlichkeiten – Grundlage für Troubleshooting und Systemintegration.",
+    "erklaerungLang": "Die sieben OSI-Schichten strukturieren die Netzwerkfunktionen hierarchisch.\n• S7 (Anwendung): Benutzerdienste.\n• S3 (Netzwerk): Routing über IP.\n• S1 (Physikalisch): Kabel und Strom.\n• Typischer Fehler: Vermittlungsschicht (3) und Sicherungsschicht (2) verwechseln. Schicht 3 arbeitet mit IP-Adressen, Schicht 2 mit MAC-Adressen.\nMerke: Jede Schicht hat klare Verantwortlichkeiten – Grundlage für Troubleshooting und Systemintegration.",
     "verweis": "Modul 03, Abschnitt 3.2 – Netzwerkprotokolle und OSI-Modell",
     "wissenspunkt": {
       "id": "M03-osi-schichten",
@@ -8170,7 +8225,7 @@
       }
     ],
     "erklaerungKurz": "CPU = Prozessor (Rechnen). Cache = Schnellspeicher zwischen CPU und RAM. SSD = Datenspeicher (dauerhaft).",
-    "erklaerungLang": "Zentrale Leistungskomponenten.\n• CPU: das Herzstück, bewertet nach Taktfrequenz und Kernen.\n• Cache (L1/L2/L3): On-Chip-Speicher mit sehr hohem Tempo.\n• SSD: schneller als HDD, charakterisiert nach Kapazität (GB/TB) und IOPS.\nMerke: Diese Komponenten arbeiten zusammen für die Systemleistung.",
+    "erklaerungLang": "Zentrale Leistungskomponenten.\n• CPU: das Herzstück, bewertet nach Taktfrequenz und Kernen.\n• Cache (L1/L2/L3): On-Chip-Speicher mit sehr hohem Tempo.\n• SSD: schneller als HDD, charakterisiert nach Kapazität (GB/TB) und IOPS.\n• Typischer Fehler: RAM und SSD verwechseln. Der RAM verliert seinen Inhalt ohne Strom, die SSD behält ihn.\nMerke: Diese Komponenten arbeiten zusammen für die Systemleistung.",
     "verweis": "Modul 03, Abschnitt 3.1 – Hardwarekomponenten",
     "wissenspunkt": {
       "id": "M03-pc-komponenten",
@@ -10427,7 +10482,7 @@
       }
     ],
     "erklaerungKurz": "2,4 GHz: größere Reichweite, störanfällig. 5 GHz: kürzere Reichweite, schneller, weniger Störung.",
-    "erklaerungLang": "WLAN-Frequenzbänder unterscheiden sich in Reichweite, Bandbreite und Interferenz.\n• 2,4 GHz (802.11b/g/n): größere Reichweite (lange Wellenlänge durchdringt Hindernisse besser). Nur 3 nicht-überlappende Kanäle (1, 6, 11), Störungen durch Mikrowellen, schnurlose Telefone, Bluetooth.\n• 5 GHz (802.11a/n/ac/ax): höhere Datenraten (bis 1.300 Mbit/s), viele Kanäle (25+), weniger Interferenz – aber kürzere Reichweite, weil höhere Frequenzen stärker gedämpft werden.\nMerke: Große Flächen mit überlappenden 5-GHz-APs abdecken, 2,4 GHz als Reichweiten-Fallback.",
+    "erklaerungLang": "WLAN-Frequenzbänder unterscheiden sich in Reichweite, Bandbreite und Interferenz.\n• 2,4 GHz (802.11b/g/n): größere Reichweite (lange Wellenlänge durchdringt Hindernisse besser). Nur 3 nicht-überlappende Kanäle (1, 6, 11), Störungen durch Mikrowellen, schnurlose Telefone, Bluetooth.\n• 5 GHz (802.11a/n/ac/ax): höhere Datenraten (bis 1.300 Mbit/s), viele Kanäle (25+), weniger Interferenz – aber kürzere Reichweite, weil höhere Frequenzen stärker gedämpft werden.\n• Typischer Fehler: höhere Frequenz mit größerer Reichweite gleichsetzen. Es ist umgekehrt: Je höher die Frequenz, desto stärker dämpfen Wände das Signal.\nMerke: Große Flächen mit überlappenden 5-GHz-APs abdecken, 2,4 GHz als Reichweiten-Fallback.",
     "verweis": "Modul 03, Abschnitt 3.3 – WLAN 2,4 GHz vs 5 GHz: Reichweite, Kanäle, Störanfälligkeit",
     "wissenspunkt": {
       "id": "M03-wlan-baender",
@@ -11607,7 +11662,7 @@
       }
     ],
     "erklaerungKurz": "Binär (IEC): Kibi = 2^10, Mebi = 2^20, Gibi = 2^30, Tebi = 2^40. Dezimal (SI): k = 10^3, M = 10^6, G = 10^9, T = 10^12.",
-    "erklaerungLang": "Binäre und dezimale Präfixe.\n• Binär: 1 KiB = 2^10 Byte = 1.024 Byte; die Reihe Kibi (Ki, 2^10), Mebi (Mi, 2^20), Gibi (Gi, 2^30), Tebi (Ti, 2^40), Pebi (Pi, 2^50).\n• Dezimal: 1 kB = 10^3 Byte = 1.000 Byte; Kilo, Mega, Giga, Tera als Zehnerpotenzen.\n• Das eingeschobene „bi“ signalisiert die binäre Basis.\nMerke: Mit „i“ (Ki, Mi, Gi, Ti) = binär, ohne = dezimal.",
+    "erklaerungLang": "Binäre und dezimale Präfixe.\n• Binär: 1 KiB = 2^10 Byte = 1.024 Byte; die Reihe Kibi (Ki, 2^10), Mebi (Mi, 2^20), Gibi (Gi, 2^30), Tebi (Ti, 2^40), Pebi (Pi, 2^50).\n• Dezimal: 1 kB = 10^3 Byte = 1.000 Byte; Kilo, Mega, Giga, Tera als Zehnerpotenzen.\n• Das eingeschobene „bi“ signalisiert die binäre Basis.\n• Typischer Fehler: kB und KiB gleichsetzen. Der Unterschied beträgt beim Kilobyte 2,4 % und wächst mit jeder Stufe; bei TB und TiB sind es rund 10 %.\nMerke: Mit „i“ (Ki, Mi, Gi, Ti) = binär, ohne = dezimal.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen",
     "wissenspunkt": {
       "id": "M03-praefixe",

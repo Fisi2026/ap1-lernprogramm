@@ -61,3 +61,4 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - RO1 (für KX2): `neu/` gemessen 4211 bestanden und 2 übersprungen; Sollwert der Testzahl nachziehen, `v2/` bauen.
 - RO1 (für CR2): Frage melden bei vollem Speicher, siehe `offen.md`.
 - RO1 (für X13): `lib/download.ts` gibt die Dateiadresse sofort nach dem Klick frei; prüfen, ob das Speichern in Safari (WebKit) und Firefox trotzdem klappt. Hier nicht gemessen.
+- FE1: 35 Mehrfachfragen und 40 Dropdown-Fragen haben neue Erklärungen. Schnappschüsse und feste Zahlen nachziehen, falls rot.

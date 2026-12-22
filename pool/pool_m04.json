@@ -155,7 +155,7 @@
       }
     ],
     "erklaerungKurz": "DHCP-DORA ist ein vierschrittiger Prozess der automatischen IP-Vergabe: Discover (Anfrage), Offer (Angebot), Request (Akzeptanz), Acknowledge (Bestätigung). Dies ist ein Merksatz für die IHK-Prüfung.",
-    "erklaerungLang": "DHCP vergibt IP-Adressen im vierstufigen DORA-Ablauf (DHCP = Dynamic Host Configuration Protocol; DORA = Discover–Offer–Request–Acknowledge).\n• Discover: Der Client sendet eine Broadcast-Anfrage ins LAN, wer ein DHCP-Server ist.\n• Offer: Der Server antwortet mit einer verfügbaren IP, Gateway und DNS.\n• Request: Der Client sendet eine Bestätigung zurück.\n• Acknowledge: Der Server schließt ab und setzt die Lease-Time (z. B. 24 Stunden); schon bei 50 % der Lease (T1) erneuert der Client sie per Request und Acknowledge; erst wenn sie ganz abläuft, beginnt der Ablauf von vorn.\nMerke: DORA = Discover, Offer, Request, Acknowledge – so bekommt ein Client automatisch seine IP.",
+    "erklaerungLang": "DHCP vergibt IP-Adressen im vierstufigen DORA-Ablauf (DHCP = Dynamic Host Configuration Protocol; DORA = Discover–Offer–Request–Acknowledge).\n• Discover: Der Client sendet eine Broadcast-Anfrage ins LAN, wer ein DHCP-Server ist.\n• Offer: Der Server antwortet mit einer verfügbaren IP, Gateway und DNS.\n• Request: Der Client sendet eine Bestätigung zurück.\n• Acknowledge: Der Server schließt ab und setzt die Lease-Time (z. B. 24 Stunden); schon bei 50 % der Lease (T1) erneuert der Client sie per Request und Acknowledge; erst wenn sie ganz abläuft, beginnt der Ablauf von vorn.\n• Typischer Fehler: Request an den Anfang stellen. Beim ersten Bezug kann der Client erst anfordern, wenn ihm ein Server eine Adresse angeboten hat.\nMerke: DORA = Discover, Offer, Request, Acknowledge – so bekommt ein Client automatisch seine IP.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP-DORA-Ablauf",
     "wissenspunkt": {
       "id": "M04-dhcp-ablauf",
@@ -1484,6 +1484,14 @@
       1,
       2
     ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Servermodelle sind bereits die Lösung (WIE). Sie legt der Auftragnehmer im Pflichtenheft fest.",
+      "Kalkulation und Stundensätze sind Sache des Auftragnehmers. Der Preis steht in seinem Angebot.",
+      "Das Feinkonzept der Tabellen ist technische Umsetzung. Im Lastenheft steht nur, welche Daten gebraucht werden."
+    ],
     "erklaerungKurz": "Das Lastenheft beschreibt aus Sicht des Auftraggebers, WAS gebraucht wird: Ausgangslage, Ziele, Anforderungen und Rahmenbedingungen. Technik, Kalkulation und Feinkonzept beschreiben das WIE und gehören ins Pflichtenheft bzw. Angebot.",
     "erklaerungLang": "Ein Lastenheft sammelt die Anforderungen des Auftraggebers, ohne die technische Lösung vorwegzunehmen.\n• Typische Inhalte: Ist-Zustand, Ziele (Soll-Zustand), funktionale und nichtfunktionale Anforderungen.\n• Anforderungen werden nach Muss-, Kann- und Abgrenzungskriterien gegliedert.\n• Rahmenbedingungen wie Termine, Budget und Schnittstellen gehören ebenfalls hinein.\n• Servermodelle, Datenbankfeinkonzept und Kalkulation legt der Auftragnehmer fest – im Pflichtenheft bzw. Angebot.\nMerke: Lastenheft = Anforderungen und Ziele (WAS), keine Lösungstechnik.",
     "verweis": "Modul 04, Abschnitt 4.1: IT-Systeme konzeptionieren",
@@ -2005,6 +2013,14 @@
       2,
       4
     ],
+    "distraktorErklaerungen": [
+      "",
+      "Zero-Trust regelt, wer worauf zugreifen darf. Die Übertragung muss weiterhin verschlüsselt sein.",
+      "",
+      "Verschlüsselung schützt den Transportweg, sagt aber nichts über das Gerät. Zero-Trust vertraut keinem Gerät allein wegen des Tunnels.",
+      "",
+      "Eine einmalige Anmeldung mit freiem Zugriff danach ist das Perimeter-Modell. Zero-Trust prüft jeden Zugriff erneut."
+    ],
     "erklaerungKurz": "Perimeter prüft einmal an der Tür, Zero-Trust bei jeder Ressource – mit Identität, Gerätestatus, Ort und Zeit. Ein gestohlener Zugang öffnet dann nicht mehr das ganze Netz.",
     "erklaerungLang": "Perimeter-Sicherheit und Zero-Trust unterscheiden sich darin, wann geprüft wird.\n• Perimeter: einmal an der Tür – wer drin ist (WLAN, VPN-Tunnel), gilt als vertrauenswürdig.\n• Zero-Trust: jeder Zugriff wird erneut authentifiziert und autorisiert, mit Identität, Gerätestatus, Ort und Zeit.\n• Ein gestohlener VPN-Zugang öffnet dadurch nicht mehr das ganze Netz.\nMerke: Perimeter fragt einmal an der Tür, Zero-Trust bei jeder Ressource.",
     "verweis": "Modul 04, Abschnitt 4.5 – VPN (Virtual Private Network)",
@@ -2074,6 +2090,14 @@
       0,
       2,
       4
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "Verschlüsselt wird zwischen den beiden Routern, also auf dem ganzen Weg durch das Internet. Ein Client je Rechner ist dafür nicht nötig.",
+      "",
+      "Beide Arten können dieselben Verfahren nutzen. Sie unterscheiden sich darin, wo der Tunnel endet.",
+      "",
+      "Das wäre End-to-Site. Hier halten die Router den Tunnel dauerhaft bereit, der Benutzer muss nichts tun."
     ],
     "erklaerungKurz": "Beim Site-to-Site-VPN endet der Tunnel an den Routern: Die Lagerrechner brauchen keinen Client. Die Pakete sind gekapselt; der Unterschied zu End-to-Site ist der Endpunkt.",
     "erklaerungLang": "Ein Site-to-Site-VPN koppelt zwei ganze Netze über die Router.\n• Der Tunnel endet an den beiden Routern, deshalb braucht kein Lagerrechner eine VPN-Software.\n• Im Tunnel werden die Pakete in neue Pakete verpackt (Kapselung); Mitlesende sehen nur den äußeren Umschlag.\n• End-to-Site und Site-to-Site unterscheiden sich im Endpunkt des Tunnels, nicht in der Verschlüsselung.\nMerke: Bei Site-to-Site merken die Endgeräte vom VPN nichts.",
@@ -2178,6 +2202,14 @@
       0,
       1,
       2
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Ein einzelner Ping zeigt nur einen Augenblick. Die Aussetzer liegen meist am Vormittag, gemessen wurde um 14 Uhr.",
+      "Wer mehrere Teile zugleich tauscht, erfährt nicht, woran es lag. Außerdem ist ein Hardwarefehler noch gar nicht belegt.",
+      "Der Mittelwert verdeckt kurze Aussetzer. Aussagekräftig sind Paketverluste und Ausreißer mit ihrer Uhrzeit."
     ],
     "erklaerungKurz": "Ein sporadischer Fehler wird über die Zeit beobachtet: Dauer-Ping mit Zeitstempel, Logfiles und Auslastung zu den Aussetzerzeiten, Vergleich mit den Stoßzeiten – ein einzelner ping beweist nichts.",
     "erklaerungLang": "Gesucht sind Schritte für einen Fehler, der nur manchmal auftritt.\n• Dauer-Ping mit Zeitstempel (ping -t unter Windows) über Stunden oder Tage: Gesucht sind Paketverluste und Ausreißer, nicht der Durchschnitt.\n• Logfiles und Auslastung des Servers zu genau diesen Zeitpunkten: Läuft ein Cronjob, ein Backup oder ein Virenscan? Fallen die Aussetzer auf Stoßzeiten?\n• Erst die Korrelation von Zeitpunkt und Last macht aus der Beobachtung eine Diagnose. Ein einzelner fehlerfreier ping widerlegt die Meldung nicht, und mehrere gleichzeitige Änderungen verdecken die Ursache.\nMerke: Sporadische Fehler über die Zeit beobachten – erst Zeitpunkt gegen Last, dann Maßnahme.",
@@ -2627,6 +2659,14 @@
       1,
       2
     ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      ".96 ist die Netzadresse und darf keinem Gerät gegeben werden. Die erste Host-Adresse ist .97.",
+      ".112 gehört schon zum nächsten /28-Subnetz. Außerdem sind alle 14 Host-Adressen vergeben.",
+      "Von den 16 Adressen entfallen Netzadresse und Broadcastadresse: 16 − 2 = 14 nutzbare Host-Adressen."
+    ],
     "erklaerungKurz": "/28 → Blockgröße 16: Das Subnetz .96 reicht von .96 (Netzadresse) bis .111 (Broadcast), nutzbar sind .97 bis .110 = 14 Hosts. .112 beginnt das nächste Subnetz.",
     "erklaerungLang": "Bei /28 bleiben 4 Bit für den Hostanteil: Blockgröße 16, nutzbare Hosts 2^4 − 2 = 14.\n• Das Subnetz mit der Netzadresse .96 endet bei .111 (Broadcast); die Host-Adressen sind .97 bis .110.\n• 12 PCs + Drucker + Gateway = 14 Geräte: Das Subnetz ist damit voll.\n• .100 und .108 liegen beide zwischen .96 und .111, also im selben Subnetz.\n• .96 ist die Netzadresse (nicht vergebbar), .112 die Netzadresse des nächsten Subnetzes.\nMerke: Nutzbare Hosts = Blockgröße − 2; die erste Host-Adresse ist immer Netzadresse + 1.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting und Adressierung",
@@ -2856,6 +2896,14 @@
       0,
       1,
       2
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Bei der Abnahme wird gegen das freigegebene Pflichtenheft geprüft. Beanstandungen müssen deshalb vor der Freigabe kommen.",
+      "Umgekehrt: Das Pflichtenheft antwortet auf das Lastenheft. Also muss der Auftragnehmer nachbessern.",
+      "Mit der Freigabe stimmt der Auftraggeber dem Pflichtenheft zu. Spätere Wünsche laufen über einen Änderungsantrag und können Geld kosten."
     ],
     "erklaerungKurz": "Vor der Freigabe prüft der Auftraggeber: Ist jedes Musskriterium aufgegriffen und messbar? (1) ist nicht messbar, (3) fehlt als Zusage, (2) passt. Danach ist nur noch ein Änderungsantrag möglich.",
     "erklaerungLang": "Die Freigabe ist der Kontrollpunkt des Auftraggebers.\n• Nichtfunktionale Anforderungen müssen messbar sein, sonst sind sie bei der Abnahme nicht prüfbar: „hohe Verfügbarkeit“ statt 99,5 %.\n• Ein Musskriterium darf nicht zur späteren Option werden.\n• Punkt (2) übernimmt die Anforderung unverändert – kein Einwand.\n• Mit der Freigabe wird das Pflichtenheft verbindlich; Abweichungen muss der Auftraggeber VOR der Freigabe beanstanden, danach läuft eine Änderung über einen Änderungsantrag.\nMerke: Pflichtenheft vor der Freigabe Punkt für Punkt gegen die Musskriterien prüfen.",
@@ -3091,7 +3139,7 @@
       }
     ],
     "erklaerungKurz": "IPv6 ist 128 Bit (vierfache Länge der 32 Bit von IPv4). Link-Local-Adressen beginnen mit fe80 und ermöglichen lokale Kommunikation ohne DHCP.",
-    "erklaerungLang": "IPv6-Adressen sind 128 Bit lang und werden hexadezimal in acht Blöcken geschrieben.\n• 128 Bit = acht Gruppen zu je vier Hexziffern (je 16 Bit), durch Doppelpunkte getrennt (z. B. 2001:0db8:85a3:0000:0000:8a2e:0370:7334).\n• Vereinfachung mit :: (einmalig für längere Nullreihen): 2001:db8:85a3::8a2e:370:7334.\n• Link-Local-Adressen (fe80::/10) werden auf jeder IPv6-Schnittstelle automatisch erzeugt, auch ohne DHCP; sie gelten nur im lokalen Subnetz.\nMerke: IPv6 = 128 Bit hexadezimal; :: kürzt eine Nullfolge (nur einmal pro Adresse).",
+    "erklaerungLang": "IPv6-Adressen sind 128 Bit lang und werden hexadezimal in acht Blöcken geschrieben.\n• 128 Bit = acht Gruppen zu je vier Hexziffern (je 16 Bit), durch Doppelpunkte getrennt (z. B. 2001:0db8:85a3:0000:0000:8a2e:0370:7334).\n• Vereinfachung mit :: (einmalig für längere Nullreihen): 2001:db8:85a3::8a2e:370:7334.\n• Link-Local-Adressen (fe80::/10) werden auf jeder IPv6-Schnittstelle automatisch erzeugt, auch ohne DHCP; sie gelten nur im lokalen Subnetz.\n• Typischer Fehler: die Präfixe verwechseln. fc00::/7 sind private Adressen für das eigene Netz, ff02 steht für Multicast, 2001 gehört zu den weltweit gültigen Adressen.\nMerke: IPv6 = 128 Bit hexadezimal; :: kürzt eine Nullfolge (nur einmal pro Adresse).",
     "verweis": "Modul 04, Abschnitt 4.1 – IPv6 und Link-Local-Adressen",
     "wissenspunkt": {
       "id": "M04-ipv6",
@@ -7583,7 +7631,7 @@
       }
     ],
     "erklaerungKurz": "Lastenheft = WAS (vom Auftraggeber), Pflichtenheft = WIE (vom Auftragnehmer). Diese Unterscheidung ist zentral für die Projektplanung.",
-    "erklaerungLang": "Der Auftraggeber schreibt das Lastenheft (WAS), der Auftragnehmer das Pflichtenheft (WIE).\n• Lastenheft = Anforderung des Kunden: WAS soll erreicht werden.\n• Pflichtenheft = Lösung des IT-Dienstleisters: WIE wird es umgesetzt.\n• Der Auftraggeber definiert seine Wünsche im Lastenheft, der Auftragnehmer konkretisiert sie technisch im Pflichtenheft.\n• Das Pflichtenheft kann Abweichungen vom Lastenheft enthalten – die müssen aber dokumentiert und genehmigt sein.\nMerke: Lastenheft = WAS (Kunde), Pflichtenheft = WIE (Dienstleister).",
+    "erklaerungLang": "Der Auftraggeber schreibt das Lastenheft (WAS), der Auftragnehmer das Pflichtenheft (WIE).\n• Lastenheft = Anforderung des Kunden: WAS soll erreicht werden.\n• Pflichtenheft = Lösung des IT-Dienstleisters: WIE wird es umgesetzt.\n• Der Auftraggeber definiert seine Wünsche im Lastenheft, der Auftragnehmer konkretisiert sie technisch im Pflichtenheft.\n• Das Pflichtenheft kann Abweichungen vom Lastenheft enthalten – die müssen aber dokumentiert und genehmigt sein.\n• Typischer Fehler: beide Hefte vertauschen. Eselsbrücke: Der Kunde lädt dem Dienstleister seine Last auf, der Dienstleister verpflichtet sich zur Lösung.\nMerke: Lastenheft = WAS (Kunde), Pflichtenheft = WIE (Dienstleister).",
     "verweis": "Modul 04, Abschnitt 4.1: Anforderungen und Lösungsspezifikation",
     "wissenspunkt": {
       "id": "M04-lasten-pflichtenheft",
@@ -8211,7 +8259,7 @@
       }
     ],
     "erklaerungKurz": "VPN = Virtual Private Network. Tunnel = verschlüsselter Datenpfad. Der Client wird Netzwerk-Mitglied. Site-to-Site = zwei Netzstandorte werden verbunden.",
-    "erklaerungLang": "Ein VPN schafft einen verschlüsselten Tunnel durch ein unsicheres Netz (z. B. das Internet); es gibt zwei Grundformen.\n• Der Tunnel wird verschlüsselt (z. B. IPsec, TLS). Der Client erhält eine IP-Adresse im VPN-Netz und kann auf interne Ressourcen zugreifen, als wäre er lokal im LAN.\n• Remote-Access-VPN (Client–Server): ein einzelner Nutzer/Rechner verbindet sich.\n• Site-to-Site-VPN: zwei ganze Netzwerk-Standorte sind dauerhaft verbunden (z. B. Standort Berlin zu Standort Hamburg über einen IPsec-Tunnel).\nMerke: Remote-Access = einzelner Nutzer, Site-to-Site = zwei Standorte dauerhaft verbunden.",
+    "erklaerungLang": "Ein VPN schafft einen verschlüsselten Tunnel durch ein unsicheres Netz (z. B. das Internet); es gibt zwei Grundformen.\n• Der Tunnel wird verschlüsselt (z. B. IPsec, TLS). Der Client erhält eine IP-Adresse im VPN-Netz und kann auf interne Ressourcen zugreifen, als wäre er lokal im LAN.\n• Remote-Access-VPN (Client–Server): ein einzelner Nutzer/Rechner verbindet sich.\n• Site-to-Site-VPN: zwei ganze Netzwerk-Standorte sind dauerhaft verbunden (z. B. Standort Berlin zu Standort Hamburg über einen IPsec-Tunnel).\n• Typischer Fehler: den Tunnel für das Gateway halten. Das Gateway ist das Gerät, an dem der Tunnel endet; der Tunnel ist die verschlüsselte Verbindung.\nMerke: Remote-Access = einzelner Nutzer, Site-to-Site = zwei Standorte dauerhaft verbunden.",
     "verweis": "Modul 04, Abschnitt 4.5: VPN-Architektur",
     "wissenspunkt": {
       "id": "M04-vpn",
@@ -9025,7 +9073,7 @@
       }
     ],
     "erklaerungKurz": "Lastenheft = Kundenseite (Was?). Pflichtenheft = Auftragnehmerseite (Wie und Womit?).",
-    "erklaerungLang": "Das Lastenheft enthält die Anforderungen des Auftraggebers, das Pflichtenheft die technische Antwort des Auftragnehmers.\n• Lastenheft: das Anforderungsdokument des Auftraggebers („Lasten“ = Anforderungen).\n• Es beschreibt, WAS umgesetzt werden soll – ohne den Lösungsweg festzulegen.\n• Pflichtenheft: die Antwort des Auftragnehmers; es konkretisiert, WIE und WOMIT technisch umgesetzt wird.\nMerke: Ein klares Lastenheft und ein konsistentes Pflichtenheft minimieren Missverständnisse in IT-Projekten.",
+    "erklaerungLang": "Das Lastenheft enthält die Anforderungen des Auftraggebers, das Pflichtenheft die technische Antwort des Auftragnehmers.\n• Lastenheft: das Anforderungsdokument des Auftraggebers („Lasten“ = Anforderungen).\n• Es beschreibt, WAS umgesetzt werden soll – ohne den Lösungsweg festzulegen.\n• Pflichtenheft: die Antwort des Auftragnehmers; es konkretisiert, WIE und WOMIT technisch umgesetzt wird.\n• Typischer Fehler: das Pflichtenheft für einen unverbindlichen Entwurf halten. Nach der Freigabe durch den Auftraggeber ist es die Grundlage für die Abnahme.\nMerke: Ein klares Lastenheft und ein konsistentes Pflichtenheft minimieren Missverständnisse in IT-Projekten.",
     "verweis": "Modul 04, Abschnitt 4.1 – Lastenheft und Pflichtenheft",
     "wissenspunkt": {
       "id": "M04-lasten-pflichtenheft",
@@ -9076,7 +9124,7 @@
       }
     ],
     "erklaerungKurz": "Klasse A: 1–126 (10.0.0.0/8). Klasse C: 192–223 (z. B. 192.168.1.0/24). Localhost: 127.0.0.1.",
-    "erklaerungLang": "IPv4-Adressen werden nach ihrem ersten Byte in Klassen eingeteilt.\n• Klasse A (1–126): 16.777.216 Adressen pro Netzwerk.\n• Klasse C (192–223): 256 Adressen pro Netzwerk.\n• 127.0.0.0/8 ist für Loopback-Tests und die Localhost-Kommunikation innerhalb eines Rechners reserviert.\nMerke: Die Klasse erkennt man am ersten Byte; 127.0.0.0/8 ist immer der eigene Rechner (Loopback).",
+    "erklaerungLang": "IPv4-Adressen werden nach ihrem ersten Byte in Klassen eingeteilt.\n• Klasse A (1–126): 16.777.216 Adressen pro Netzwerk.\n• Klasse C (192–223): 256 Adressen pro Netzwerk.\n• 127.0.0.0/8 ist für Loopback-Tests und die Localhost-Kommunikation innerhalb eines Rechners reserviert.\n• Typischer Fehler: alle privaten Netze für Klasse C halten. 10.0.0.0 ist Klasse A, 172.16.0.0 Klasse B (128–191), 192.168.0.0 Klasse C.\nMerke: Die Klasse erkennt man am ersten Byte; 127.0.0.0/8 ist immer der eigene Rechner (Loopback).",
     "verweis": "Modul 04, Abschnitt 4.1 – IP-Adressierung und IPv4-Adressklassen",
     "wissenspunkt": {
       "id": "M04-ipv4-aufbau",

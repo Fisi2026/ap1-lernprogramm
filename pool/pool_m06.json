@@ -538,7 +538,7 @@
       }
     ],
     "erklaerungKurz": "Die 3-2-1-Regel ist ein Backup-Standard: 3 Kopien (Original + 2 Backups), 2 Medientypen (z. B. Festplatte + Tape), 1 Kopie offsite (außerhalb des Gebäudes).",
-    "erklaerungLang": "Die 3-2-1-Regel ist ein bewährtes Backup-Konzept zum Schutz vor Datenverlust.\n• 3 Kopien: das Original plus 2 Backups.\n• 2 verschiedene Medientypen, z. B. Festplatte im NAS und externes Tape oder Cloud (NAS = Network Attached Storage, netzgebundener Speicher).\n• 1 Kopie räumlich getrennt (offsite), um Risiken wie Brand, Diebstahl oder Naturkatastrophen zu minimieren.\n• Praktisches Beispiel: Original im Serverraum, Backup1 im NAS, Backup2 in Cloud oder externem Rechenzentrum.\nMerke: Drei Kopien, zwei Medien, eine davon außer Haus.",
+    "erklaerungLang": "Die 3-2-1-Regel ist ein bewährtes Backup-Konzept zum Schutz vor Datenverlust.\n• 3 Kopien: das Original plus 2 Backups.\n• 2 verschiedene Medientypen, z. B. Festplatte im NAS und externes Tape oder Cloud (NAS = Network Attached Storage, netzgebundener Speicher).\n• 1 Kopie räumlich getrennt (offsite), um Risiken wie Brand, Diebstahl oder Naturkatastrophen zu minimieren.\n• Praktisches Beispiel: Original im Serverraum, Backup1 im NAS, Backup2 in Cloud oder externem Rechenzentrum.\n• Typischer Fehler: zwei Partitionen als zwei Medien zählen. Fällt die Festplatte aus, sind beide Partitionen weg.\nMerke: Drei Kopien, zwei Medien, eine davon außer Haus.",
     "verweis": "Modul 06, Abschnitt 6.4 3-2-1-Regel"
   },
   {
@@ -1777,6 +1777,14 @@
       1,
       2
     ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Fallen beide Platten desselben Spiegelpaars aus, sind die Daten verloren. „Beliebig“ stimmt deshalb nicht.",
+      "RAID 10 spiegelt und berechnet keine Parität. Eine eigene Paritätsplatte hat RAID 4.",
+      "Gegen Löschen, Ransomware oder Brand hilft Spiegelung nicht. RAID ersetzt kein Backup."
+    ],
     "erklaerungKurz": "RAID 10 spiegelt Paare und verbindet sie per Striping: 50 % Nettokapazität, je Paar darf eine Platte ausfallen. Fallen beide Platten EINES Paares aus, sind die Daten verloren.",
     "erklaerungLang": "Bei RAID 10 kommt es darauf an, WELCHE Platten ausfallen.\n• Aufbau: RAID 1 (Spiegelpaare), darüber RAID 0 (Striping).\n• Nettokapazität: die Hälfte des Rohspeichers.\n• Ausfall je einer Platte in verschiedenen Paaren: unkritisch.\n• Ausfall beider Platten desselben Paares: Datenverlust – darum nicht „zwei beliebige“.\n• Parität nutzt RAID 10 nicht; ein Backup ersetzt es auch nicht.\nMerke: RAID 10 überlebt je Spiegelpaar einen Ausfall.",
     "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
@@ -2302,6 +2310,14 @@
       0,
       1,
       2
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Ein IDS erkennt und meldet nur. Pakete verwerfen kann das IPS.",
+      "Den Verkehr zwischen zwei Standorten verschlüsselt ein VPN. Ein IPS prüft Verkehr und blockiert Angriffe.",
+      "Ein IDS meldet Auffälligkeiten, entfernt aber keine Schadsoftware auf dem Client. Beide Systeme ergänzen sich."
     ],
     "erklaerungKurz": "Ein IPS greift ein, ein IDS meldet nur. Beide ergänzen Firewall und Virenschutz, ersetzen sie aber nicht; Signaturen brauchen Updates. Verschlüsselung leistet ein VPN.",
     "erklaerungLang": "IDS und IPS sind Bausteine eines mehrstufigen Schutzes (Defense in Depth).\n• IPS: blockiert erkannte Angriffe selbst.\n• IDS: erkennt und meldet, verwirft selbst keine Pakete.\n• Signaturbasierte Erkennung braucht aktuelle Muster.\n• Firewall, Virenschutz und VPN bleiben nötig – jedes deckt andere Risiken ab.\nMerke: mehrere Schutzschichten statt einer.",
@@ -3296,6 +3312,14 @@
       2,
       3
     ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "",
+      "Der Dateiserver ist ein interner Server und bleibt im LAN. Der Außendienst greift über ein VPN zu.",
+      "Die DMZ ist aus dem Internet erreichbar. Wäre DMZ → LAN offen, käme ein Angreifer von einem übernommenen DMZ-Server ins ganze LAN."
+    ],
     "erklaerungKurz": "Richtig: nur nötige Dienste aus dem Internet in die DMZ, Internet → LAN gesperrt, interne Server im LAN, DMZ → LAN nur eng begrenzt.",
     "erklaerungLang": "Die DMZ-Regeln folgen dem Prinzip der kleinsten Öffnung.\n• Internet → DMZ: nur nötige Dienste, z. B. TCP 443 zum Webserver.\n• Internet → LAN: gesperrt.\n• DMZ → LAN: gesperrt bis auf enge Ausnahmen, z. B. Webserver → Datenbank auf einem Port.\n• Dateiserver und Datenbank mit Kundendaten gehören nicht in die DMZ.\nMerke: Je weiter innen ein Server steht, desto weniger darf von außen an ihn heran.",
     "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2)",
@@ -3550,6 +3574,14 @@
       2,
       4
     ],
+    "distraktorErklaerungen": [
+      "",
+      "Regel 2 gilt nur für den Webserver (.10). Der Mailserver (.20) trifft auf das Verbot in Regel 3.",
+      "",
+      "Regel 2 erlaubt nur die Datenbank (.20) auf Port 3306. Ziel .30 mit Port 445 fällt unter das Verbot in Regel 3.",
+      "",
+      "Regel 2 gilt nur für den Webserver als Quelle, für das Internet passt keine Erlaubnis. Am Ende greift Regel 5."
+    ],
     "erklaerungKurz": "Erlaubt sind nur die Verbindungen, die zuerst auf eine Erlaubnisregel treffen: Internet → Webserver (Regel 1), LAN-Client → Webserver (Regel 1) und Webserver → Datenbank (Regel 2).",
     "erklaerungLang": "Die Firewall prüft von oben nach unten; die erste passende Regel entscheidet.\n• Internet → Webserver und LAN-Client → Webserver passen auf Regel 1 (Ziel 192.168.50.10, Port 443, Quelle beliebig).\n• Webserver → Datenbank erlaubt Regel 2 genau für diese Quelle, dieses Ziel und diesen Port.\n• Mailserver → Datenbank und Webserver → Dateiserver treffen auf das Verbot in Regel 3; Internet → Datenbank endet im Schlussverbot (Regel 5).\nMerke: Erste passende Regel gewinnt – enge Erlaubnis oben, Standardverbot unten.",
     "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2)"
@@ -3619,6 +3651,14 @@
       0,
       2,
       4
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "Eingehende Regeln betreffen nur Verbindungen, die von außen aufgebaut werden. „ShareIt“ baut sie selbst nach außen auf.",
+      "",
+      "Port 443 ist HTTPS. Mit dieser Sperre würde auch der Webbrowser kaum noch eine Seite laden.",
+      "",
+      "Der Router steht im Betrieb und schützt im Café nicht. Welches Programm sendet, sieht zuverlässig nur die Personal Firewall auf dem Notebook."
     ],
     "erklaerungKurz": "Richtig sind die ausgehende Blockierregel für das Programm, die zentrale Verteilung per Gruppenrichtlinie und das strenge öffentliche Netzwerkprofil für Cafés.",
     "erklaerungLang": "Die Personal Firewall kennt Programme und lässt sich zentral steuern.\n• Programm sperren: eine ausgehende Regel mit dem Programmpfad und der Aktion Blockieren; der Browser bleibt unberührt.\n• Zentral: Die IT setzt die Regeln per Gruppenrichtlinie, damit Benutzer sie nicht abschalten oder aufweichen.\n• Im öffentlichen Netzwerkprofil (Café-WLAN) gelten die strengsten Regeln.\nMerke: Programm sperren = ausgehende Regel mit Blockieren; die Netzwerk-Firewall kennt keine Programme.",
@@ -3759,6 +3799,14 @@
       1,
       2
     ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Ein Teil der Werkzeuge war längst bekannt. Mit aktuellen Signaturen wäre dieser Teil aufgefallen.",
+      "Auch tägliche Updates enthalten nur bekannte Muster. Für eine unbekannte Schwachstelle gibt es noch keine Signatur.",
+      "Ohne Lernphase kennt die Erkennung das normale Verhalten nicht. Ihr fehlt der Vergleich, um Abweichungen zuverlässig zu beurteilen."
+    ],
     "erklaerungKurz": "Die Signaturerkennung braucht Updates für Bekanntes; neue Angriffe erkennt nur die anomaliebasierte Erkennung, die dafür mehr Fehlalarme liefert und geprüft werden muss.",
     "erklaerungLang": "Beide Erkennungsmethoden haben Stärken und Schwächen.\n• Signaturbasiert: erkennt Muster bekannter Angriffe, wenige Fehlalarme, braucht regelmäßige Updates und ist blind für Neues (Zero-Day).\n• Anomaliebasiert: lernt zuerst das normale Verhalten und meldet Abweichungen; erkennt auch neue Angriffe, neigt aber zu mehr Fehlalarmen.\n• Beide Bauformen können beide Methoden nutzen – ein Verzicht auf Updates oder eine Erkennung ohne Lernphase hilft nicht.\nMerke: Signaturen für das Bekannte, Anomalieerkennung für das Neue.",
     "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
@@ -3864,6 +3912,14 @@
       1,
       2
     ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Selbst blockieren kann erst ein IPS. Ein IDS meldet, was es erkennt, greift aber nicht in Verbindungen ein.",
+      "Verkehr nach Regeln zulassen oder sperren ist die Aufgabe der Firewall. Das IDS beobachtet und meldet.",
+      "Der Virenscanner prüft Dateien auf den Büro-PCs. Einen Portscan im Netz sieht und verhindert er nicht."
+    ],
     "erklaerungKurz": "Jedes System deckt etwas anderes ab: Die Firewall lässt erlaubten Verkehr durch, das IDS meldet Angriffe, der Virenscanner findet Schadsoftware in Dateien. Sie ergänzen sich.",
     "erklaerungLang": "Die drei Systeme lösen unterschiedliche Aufgaben.\n• Firewall: erlaubt oder sperrt Verbindungen nach Regeln – Port 443 ist erlaubt, der Angriff darüber läuft durch.\n• IDS: erkennt Angriffe und meldet sie, etwa den Portscan (viele Ports, eine Adresse); es blockiert nicht selbst.\n• Virenscanner: findet Schadsoftware in Dateien auf dem Rechner, nicht im Netzverkehr.\nMerke: IDS und IPS ergänzen Firewall und Virenschutz, sie ersetzen sie nicht.",
     "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
@@ -3898,6 +3954,14 @@
       0,
       1,
       2
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Adressen und Ports verraten nicht, welche Anwendung sendet. Nutzt sie einen anderen Port, erkennt der Paketfilter sie nicht.",
+      "Umgekehrt: Die NGFW prüft auch den Inhalt. Das kostet Rechenzeit und macht sie langsamer als einen Paketfilter.",
+      "Die NGFW sieht nur Daten, die durch sie hindurchgehen. Schadsoftware von einem USB-Stick bemerkt sie nicht."
     ],
     "erklaerungKurz": "Die NGFW erkennt Anwendungen unabhängig vom Port und hat oft ein IPS eingebaut; die tiefere Prüfung kostet Geschwindigkeit, deshalb gehört der Durchsatz vor den Kauf.",
     "erklaerungLang": "Eine NGFW prüft tiefer als ein Paketfilter.\n• Paketfilter: wertet Adressen und Ports aus; die NGFW erkennt zusätzlich Anwendungen und Inhalte (Deep Packet Inspection), unabhängig vom Port.\n• Sie bringt oft ein integriertes IPS mit – ob das gewählte Modell es enthält, ist zu klären.\n• Je tiefer die Prüfung, desto langsamer die Firewall: Bei ausgelastetem Anschluss ist der Durchsatz vorab zu messen.\nMerke: Je tiefer die Firewall prüft, desto mehr erkennt sie – und desto langsamer ist sie.",
@@ -4005,6 +4069,14 @@
       0,
       1,
       2
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Die Hot Spare liegt nur bereit und speichert keine Daten. Gerechnet wird mit den vier RAID-Platten: (4 − 1) × 8 TB.",
+      "Der Rebuild berechnet die Daten aus den übrigen Platten und der Parität. Ein Backup braucht er dafür nicht.",
+      "RAID 5 verkraftet nur einen Ausfall. Die Hot Spare verkürzt die Zeit ohne Redundanz, bringt aber keine zweite Redundanz."
     ],
     "erklaerungKurz": "RAID 5 aus 4 Platten: 24 TB netto. Die Hot Spare startet den Rebuild selbst (aus Parität, nicht aus dem Backup); bis er fertig ist, gibt es keine Redundanz.",
     "erklaerungLang": "Die Hot Spare verkürzt die Zeit ohne Redundanz, sie ersetzt aber weder Parität noch Backup.\n• Kapazität: Nur die vier RAID-Platten zählen, (4 − 1) × 8 TB = 24 TB. Die Hot Spare liegt bereit und trägt keine Daten.\n• Ausfall: Der Controller baut die Daten aus der Parität auf der Hot Spare neu auf – automatisch, ohne Eingriff.\n• Währenddessen ist das RAID degradiert: Ein zweiter Ausfall bedeutet bei RAID 5 Datenverlust.\nMerke: Hot Spare = automatischer Rebuild, aber keine zusätzliche Kapazität und keine zweite Redundanz.",
@@ -4164,6 +4236,14 @@
       0,
       1,
       2
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Im Zustand „degraded“ ist die Redundanz schon verbraucht. Jeder weitere Ausfall bedeutet Datenverlust.",
+      "RAID 0 hat keine Redundanz, dann wäre auch ein Rebuild nicht mehr möglich. Die Parität wird gerade jetzt gebraucht.",
+      "RAID 5 fängt nur einen Plattenausfall ab und ersetzt kein Backup. Beim zweiten Ausfall bliebe nur der drei Tage alte Stand."
     ],
     "erklaerungKurz": "Im Zustand „degraded“ fehlt die Redundanz: sofort tauschen, aktuelles Backup sicherstellen, Last während des Rebuilds gering halten. RAID ersetzt kein Backup.",
     "erklaerungLang": "Nach dem ersten Ausfall zählt jede Stunde.\n• Platte sofort tauschen: Der Rebuild berechnet die Daten aus der Parität neu.\n• Backup aktualisieren: Ein zweiter Ausfall bedeutet bei RAID 5 Totalverlust; ein drei Tage altes Backup ist dann die letzte Rückfallebene.\n• Last gering halten: Der Rebuild liest alle Platten vollständig; Platten derselben Charge altern gleich, das Risiko ist erhöht.\n• Ein Umwandeln in RAID 0 würde die Redundanz endgültig aufgeben.\nMerke: Degraded = ohne Netz – tauschen, sichern, entlasten.",
@@ -5538,6 +5618,14 @@
       2,
       3
     ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "",
+      "Personen sind kein Objekt der Schutzbedarfsfeststellung. Für sie gibt es personelle Maßnahmen.",
+      "Festgestellt wird der Bedarf für eigene Anwendungen, Systeme, Räume und Verbindungen, nicht für Händler."
+    ],
     "erklaerungKurz": "Der Schutzbedarf wird für vier Objektarten festgestellt: Anwendungen, IT-Systeme, Räume und Infrastruktur sowie Kommunikationsverbindungen.",
     "erklaerungLang": "Der erste Schritt der Schutzbedarfsfeststellung ist immer, das Objekt zu bestimmen – erst danach wird je Schutzziel bewertet.\n• Anwendungen: die fachlichen Verfahren, zum Beispiel Warenwirtschaft, Lohnbuchhaltung, Kundendatenbank.\n• IT-Systeme: die Technik, auf der die Anwendungen laufen – Server, Clients, Netzkomponenten.\n• Räume und Infrastruktur: Serverraum, Verteilerschrank, Stromversorgung, Klimatisierung.\n• Kommunikationsverbindungen: Standleitungen, VPN-Strecken, WLAN-Abschnitte zwischen Standorten.\n• Personen sind kein Objekt der Schutzbedarfsfeststellung; für sie greifen personelle Maßnahmen und Rollen.\nMerke: Vier Objektarten – Anwendung, IT-System, Raum, Verbindung. Der Mensch gehört nicht dazu.",
     "verweis": "Modul 06, Abschnitt 6.2 – Vorgehen der Schutzbedarfsfeststellung"
@@ -6244,7 +6332,7 @@
       }
     ],
     "erklaerungKurz": "Die Personal Firewall läuft auf dem Rechner selbst, kennt dessen Programme und sperrt einen Softwarezugriff mit einer ausgehenden Regel.",
-    "erklaerungLang": "Zwei Firewalls, zwei Standorte.\n• Die Netzwerk-Firewall schützt das Netz an der Grenze zum Internet und sieht nur Adressen und Ports.\n• Die Personal Firewall (Host-Firewall) schützt nur den Rechner, auf dem sie läuft, und kann Regeln für einzelne Programme setzen.\n• Ein Programm, das nach draußen funkt, wird mit einer ausgehenden Regel gesperrt.\nMerke: Netzwerk-Firewall schützt das Netz, Personal Firewall den Rechner – und kennt die Programme.",
+    "erklaerungLang": "Zwei Firewalls, zwei Standorte.\n• Die Netzwerk-Firewall schützt das Netz an der Grenze zum Internet und sieht nur Adressen und Ports.\n• Die Personal Firewall (Host-Firewall) schützt nur den Rechner, auf dem sie läuft, und kann Regeln für einzelne Programme setzen.\n• Ein Programm, das nach draußen funkt, wird mit einer ausgehenden Regel gesperrt.\n• Typischer Fehler: eine eingehende Regel anlegen. Sie betrifft nur Verbindungen, die von außen aufgebaut werden; das Programm baut seine selbst auf.\nMerke: Netzwerk-Firewall schützt das Netz, Personal Firewall den Rechner – und kennt die Programme.",
     "verweis": "Modul 06, Abschnitt 6.4 – Personal Firewall konfigurieren"
   },
   {
@@ -6423,7 +6511,7 @@
       }
     ],
     "erklaerungKurz": "Erst wird der Schutzbedarf festgestellt, dann bekommt jedes Zielobjekt seine Bausteine; ein Büro-Rechner ist ein IT-System (SYS).",
-    "erklaerungLang": "Die Modellierung baut auf den vorherigen Schritten auf.\n• Zuerst werden die Zielobjekte erfasst und ihr Schutzbedarf festgestellt.\n• Danach erhält jedes Zielobjekt die passenden Bausteine aus dem Kompendium.\n• Der Büro-Rechner ist ein IT-System; passend ist der Baustein SYS.2.1 Allgemeiner Client. Räume gehören zur Infrastruktur, Programme wie der Webbrowser zu den Anwendungen.\nMerke: erst Schutzbedarf, dann Bausteine zuordnen.",
+    "erklaerungLang": "Die Modellierung baut auf den vorherigen Schritten auf.\n• Zuerst werden die Zielobjekte erfasst und ihr Schutzbedarf festgestellt.\n• Danach erhält jedes Zielobjekt die passenden Bausteine aus dem Kompendium.\n• Der Büro-Rechner ist ein IT-System; passend ist der Baustein SYS.2.1 Allgemeiner Client. Räume gehören zur Infrastruktur, Programme wie der Webbrowser zu den Anwendungen.\n• Typischer Fehler: Schutzbedarfskategorien und Bausteine verwechseln. Kategorien (normal, hoch, sehr hoch) sagen, wie wichtig ein Objekt ist; Bausteine sagen, was zu tun ist.\nMerke: erst Schutzbedarf, dann Bausteine zuordnen.",
     "verweis": "Modul 06, Abschnitt 6.3 – BSI IT-Grundschutz-Kompendium"
   },
   {
@@ -6550,7 +6638,7 @@
       }
     ],
     "erklaerungKurz": "Jederzeit widerrufbar, Wirkung nur für die Zukunft, Nachweis beim Verantwortlichen.",
-    "erklaerungLang": "Art. 7 DSGVO verteilt Rechte und Pflichten klar.\n• Die betroffene Person kann jederzeit widerrufen (Abs. 3), ohne Frist und ohne Begründung.\n• Was bis zum Widerruf verarbeitet wurde, bleibt rechtmäßig; danach endet die Verarbeitung für diesen Zweck.\n• Die Beweislast trägt der Verantwortliche (Abs. 1) – deshalb speichert er Zeitpunkt und Weg der Einwilligung.\nMerke: Die Person kann jederzeit gehen, das Unternehmen muss die Einwilligung belegen.",
+    "erklaerungLang": "Art. 7 DSGVO verteilt Rechte und Pflichten klar.\n• Die betroffene Person kann jederzeit widerrufen (Abs. 3), ohne Frist und ohne Begründung.\n• Was bis zum Widerruf verarbeitet wurde, bleibt rechtmäßig; danach endet die Verarbeitung für diesen Zweck.\n• Die Beweislast trägt der Verantwortliche (Abs. 1) – deshalb speichert er Zeitpunkt und Weg der Einwilligung.\n• Typischer Fehler: den Widerruf für rückwirkend halten. Er wirkt nur für die Zukunft; was bis dahin verarbeitet wurde, bleibt rechtmäßig.\nMerke: Die Person kann jederzeit gehen, das Unternehmen muss die Einwilligung belegen.",
     "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzgesetze: DSGVO und BDSG"
   },
   {
@@ -7087,7 +7175,7 @@
       }
     ],
     "erklaerungKurz": "MFA kombiniert mindestens 2 Faktoren: Was man weiß (Passwort), besitzt (Token) und ist (Biometrie).",
-    "erklaerungLang": "Bei Multi-Faktor-Authentifizierung werden mindestens zwei verschiedene Faktoren kombiniert: Wissen, Besitz und Biometrie.\n• Wissen (Knowledge): Passwort, PIN, Sicherheitsfrage (PIN = Personal Identification Number).\n• Besitz (Possession): Smartphone, Hardware-Token, Smartcard.\n• Inhärenz/Biometrie (Inherence): Fingerabdruck, Iris-Scan, Gesichtserkennung.\n• 2FA kombiniert zwei dieser Faktoren, z. B. Passwort + SMS-Code oder Passwort + Fingerabdruck (SMS = Short Message Service).\n• MFA ist der Oberbegriff: zwei Faktoren oder mehr, aus verschiedenen Kategorien (MFA = Multi-Factor Authentication, Multi-Faktor-Authentifizierung).\n• Für sensible Daten gilt MFA als Stand der Technik im Sinne von Art. 32 DSGVO (DSGVO = Datenschutz-Grundverordnung).\nMerke: Ein Angreifer müsste mehrere unabhängige Faktoren gleichzeitig kompromittieren, was deutlich schwerer ist.",
+    "erklaerungLang": "Bei Multi-Faktor-Authentifizierung werden mindestens zwei verschiedene Faktoren kombiniert: Wissen, Besitz und Biometrie.\n• Wissen (Knowledge): Passwort, PIN, Sicherheitsfrage (PIN = Personal Identification Number).\n• Besitz (Possession): Smartphone, Hardware-Token, Smartcard.\n• Inhärenz/Biometrie (Inherence): Fingerabdruck, Iris-Scan, Gesichtserkennung.\n• 2FA kombiniert zwei dieser Faktoren, z. B. Passwort + SMS-Code oder Passwort + Fingerabdruck (SMS = Short Message Service).\n• MFA ist der Oberbegriff: zwei Faktoren oder mehr, aus verschiedenen Kategorien (MFA = Multi-Factor Authentication, Multi-Faktor-Authentifizierung).\n• Für sensible Daten gilt MFA als Stand der Technik im Sinne von Art. 32 DSGVO (DSGVO = Datenschutz-Grundverordnung).\n• Typischer Fehler: Passwort und PIN als zwei Faktoren zählen. Beide sind Wissen, also nur ein Faktor.\nMerke: Ein Angreifer müsste mehrere unabhängige Faktoren gleichzeitig kompromittieren, was deutlich schwerer ist.",
     "verweis": "Modul 06, Abschnitt 6.1 und 6.4 Multi-Faktor-Authentifizierung"
   },
   {
@@ -8251,7 +8339,7 @@
       }
     ],
     "erklaerungKurz": "Vollbackup = alle Daten. Differenziell = Änderungen seit letztem Vollbackup. Inkrementell = Änderungen seit letztem Backup (jeglicher Art).",
-    "erklaerungLang": "Die drei Backup-Arten unterscheiden sich vor allem im Wiederherstellungsprofil.\n• Vollbackup: dauert lange, aber die Wiederherstellung ist einfach.\n• Differenzielles Backup: spart Platz, erfordert Vollbackup und letztes Differenzielles.\n• Inkrementelles Backup: spart noch mehr Platz, erfordert aber mehrere Inkremente zur Wiederherstellung.\nMerke: Für die RTO/RPO-Anforderungen muss der richtige Mix gewählt werden (RTO = Recovery Time Objective, zulässige Ausfalldauer; RPO = Recovery Point Objective, zulässiger Datenverlust).",
+    "erklaerungLang": "Die drei Backup-Arten unterscheiden sich vor allem im Wiederherstellungsprofil.\n• Vollbackup: dauert lange, aber die Wiederherstellung ist einfach.\n• Differenzielles Backup: spart Platz, erfordert Vollbackup und letztes Differenzielles.\n• Inkrementelles Backup: spart noch mehr Platz, erfordert aber mehrere Inkremente zur Wiederherstellung.\n• Typischer Fehler: differenziell und inkrementell verwechseln. Differenziell bezieht sich immer auf die letzte Vollsicherung, inkrementell auf die letzte Sicherung überhaupt.\nMerke: Für die RTO/RPO-Anforderungen muss der richtige Mix gewählt werden (RTO = Recovery Time Objective, zulässige Ausfalldauer; RPO = Recovery Point Objective, zulässiger Datenverlust).",
     "verweis": "Modul 06, Abschnitt 6.4 – Sicherungs- und Verfügbarkeitskonzepte"
   },
   {

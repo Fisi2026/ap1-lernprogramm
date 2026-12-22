@@ -229,7 +229,7 @@
       }
     ],
     "erklaerungKurz": "SLAs sind Verträge mit messbaren Zielen. Verfügbarkeit von 99,9 % ist Standard für kritische Services. Die Lösungszeit legt fest, bis wann ein Problem behoben sein muss, z. B. 4 Stunden bei Standard-Tickets.",
-    "erklaerungLang": "Ein SLA legt messbare Kennzahlen fest: Verfügbarkeit, Reaktionszeit und Lösungszeit (SLA = Service Level Agreement, Dienstgütevereinbarung).\n• Service Level Agreements sind Serviceverträge mit definierten, überprüfbaren Kennzahlen.\n• Eine Verfügbarkeit von 99,9 % bedeutet, dass ein System maximal 43 Minuten pro Monat ausfallen darf.\n• Die Reaktionszeit ist die Zeit bis zur ersten Antwort auf ein Ticket – oft 1 Stunde für kritische Issues.\n• Die Lösungszeit (MTTR – Mean Time to Resolution) ist die Zeit bis zur Problem-Behebung, z. B. 4 Stunden bei Standard-Tickets; den konkreten Wert legt der Vertrag fest.\nMerke: Ein SLA macht Servicequalität messbar – sonst bleibt sie Verhandlungssache.",
+    "erklaerungLang": "Ein SLA legt messbare Kennzahlen fest: Verfügbarkeit, Reaktionszeit und Lösungszeit (SLA = Service Level Agreement, Dienstgütevereinbarung).\n• Service Level Agreements sind Serviceverträge mit definierten, überprüfbaren Kennzahlen.\n• Eine Verfügbarkeit von 99,9 % bedeutet, dass ein System maximal 43 Minuten pro Monat ausfallen darf.\n• Die Reaktionszeit ist die Zeit bis zur ersten Antwort auf ein Ticket – oft 1 Stunde für kritische Issues.\n• Die Lösungszeit (MTTR – Mean Time to Resolution) ist die Zeit bis zur Problem-Behebung, z. B. 4 Stunden bei Standard-Tickets; den konkreten Wert legt der Vertrag fest.\n• Typischer Fehler: Reaktionszeit und Lösungszeit gleichsetzen. Spätestens nach der Reaktionszeit kümmert sich jemand, spätestens nach der Lösungszeit läuft es wieder.\nMerke: Ein SLA macht Servicequalität messbar – sonst bleibt sie Verhandlungssache.",
     "verweis": "Modul 07, Abschnitt 7.1 – Servicevertrag mit SLA"
   },
   {
@@ -1641,6 +1641,14 @@
       1,
       2
     ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Die Kalkulation ist ein Geschäftsgeheimnis des Auftragnehmers und gehört nicht in ein Dokument für den Kunden.",
+      "Das Protokoll wird abgelegt und weitergereicht. Kennwörter werden getrennt und auf sicherem Weg übergeben.",
+      "Das Protokoll hält Sachen und Zeitpunkte fest. Eine Bewertung von Personen gehört nicht hinein, auch wegen des Datenschutzes."
+    ],
     "erklaerungKurz": "In ein Übergabeprotokoll gehören Datum und Unterschriften, die Liste des Übergebenen und die offenen Punkte. Interne Kalkulation, Klartext-Kennwörter und Personenbewertungen gehören nicht hinein.",
     "erklaerungLang": "Das Übergabeprotokoll ist ein Beweisdokument – es hält fest, was zu welchem Zeitpunkt übergeben wurde.\n• Datum und beidseitige Unterschrift machen es überhaupt erst beweiskräftig („Datum der Übergabe sowie Name und …“).\n• Die Liste der Geräte mit Seriennummern und der übergebenen Zugänge sagt genau, worüber gesprochen wird („Liste der übergebenen Geräte mit Seriennummern …“).\n• Offene Punkte gehören ausdrücklich hinein („Offene Punkte und bekannte Einschränkungen, die …“): Was hier steht, kann später niemand als verschwiegenen Mangel darstellen.\n• Warum „Die interne Kalkulation des Auftragnehmers mit …“ nicht stimmt: Die Kalkulation ist ein Geschäftsgeheimnis des Auftragnehmers und geht den Kunden nichts an.\n• Warum „Die vollständigen Administrator-Kennwörter im Klartext für …“ nicht stimmt: Kennwörter im Klartext in einem Dokument, das herumgereicht wird, sind ein Sicherheitsverstoß – Zugänge werden getrennt und über einen sicheren Weg übergeben.\n• Warum „Eine Bewertung der fachlichen Eignung der …“ nicht stimmt: Eine Bewertung von Personen ist keine Sachangabe und wäre zudem datenschutzrechtlich heikel.\nMerke: Das Protokoll dokumentiert Sachen und Zeitpunkte, keine Geheimnisse und keine Personen.",
     "verweis": "Modul 07, Abschnitt 7.6 – Übergabeprotokoll"
@@ -1809,6 +1817,14 @@
       0,
       1,
       2
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Beim Anschließen von Geräten oder bei Fragen zum Arbeitsplatz ist ein Termin vor Ort oft nicht zu ersetzen.",
+      "Zum Üben genügen Testdaten. Echte personenbezogene Daten wären für alle Teilnehmer sichtbar und für diesen Zweck nicht nötig.",
+      "Eine heimliche Aufzeichnung ist unzulässig. Die Teilnehmer müssen vorher informiert sein und zustimmen."
     ],
     "erklaerungKurz": "Fernwartung braucht Zustimmung und Verschlüsselung, kleinere Gruppen und aktive Teilnehmer. Sie ersetzt nicht jeden Vor-Ort-Termin, Echtdaten gehören nicht in die Übung, und heimliche Aufzeichnungen sind unzulässig.",
     "erklaerungLang": "Eine Einweisung aus der Ferne spart Fahrtzeit, verlangt aber mehr Sorgfalt.\n• Die Zustimmung zur Bildschirmübertragung und eine verschlüsselte Verbindung sind Pflicht („Der Kunde muss der Bildschirmübertragung vorher …“) – auf dem Bildschirm können fremde Daten sichtbar werden.\n• Kleinere Gruppen sind nötig („Die Gruppe sollte kleiner sein als …“): Ratlose Gesichter sieht man über eine Freigabe kaum, und wer nicht mitkommt, meldet sich seltener als im Raum.\n• Die Teilnehmer sollten selbst steuern („Die Teilnehmer sollten selbst die Steuerung …“) – sonst wird aus der Einweisung eine Vorführung.\n• Warum „Eine Fernwartungssitzung ersetzt jede Einweisung vor …“ nicht stimmt: Bei Hardware, Peripherie oder Arbeitsplatzergonomie führt an einem Termin vor Ort nichts vorbei.\n• Warum „Personenbezogene Echtdaten sind ideal geeignet, weil …“ nicht stimmt: Für Übungen werden Testdaten verwendet; personenbezogene Echtdaten gehören wegen Zweckbindung und Datenminimierung (Art. 5 DSGVO) nicht in eine Übung.\n• Warum „Eine Aufzeichnung der Sitzung darf ohne …“ nicht stimmt: Eine Aufzeichnung ohne Wissen der Teilnehmer ist unzulässig – sie bedarf der Information und der Zustimmung.\nMerke: Fernwartung verschiebt den Ort, nicht die Sorgfaltspflichten.",
@@ -2140,6 +2156,14 @@
       0,
       1,
       2
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Eine Überraschung erzeugt genau die Unruhe, die vermieden werden soll. Die Betroffenen können sich nicht vorbereiten.",
+      "Verschwiegene Kritik löst kein Problem. Die Leitung erfährt zu spät, wo es hakt, und verliert Vertrauen.",
+      "Neue Software erklärt sich selten von selbst. Ohne Begleitung entstehen Fehler, Rückfragen und Ablehnung."
     ],
     "erklaerungKurz": "Frühe Information, Beteiligung der Betroffenen und rechtzeitige Schulung erleichtern die Einführung. Überraschung, geschönte Berichte und fehlende Begleitung erschweren sie.",
     "erklaerungLang": "Die Einführung gelingt oder scheitert selten an der Technik, meist an den Menschen.\n• Frühe und offene Information nimmt Gerüchten den Raum („Frühzeitig und offen über Ziel, Zeitplan …“) – wer nichts erfährt, denkt sich etwas aus.\n• Beteiligung schafft Verantwortung („Betroffene an der Auswahl und an …“): Wer die künftigen Abläufe mitgestaltet hat, verteidigt sie später.\n• Schulung vor dem Produktivstart („Schulungen anbieten, bevor das neue System …“) verhindert, dass die ersten Erfahrungen mit dem System Misserfolge sind.\n• Warum „Die Umstellung ohne Vorankündigung vollziehen, damit …“ nicht stimmt: Eine Umstellung ohne Vorankündigung erzeugt genau die Unruhe, die sie vermeiden soll.\n• Warum „Kritische Rückmeldungen aus der Belegschaft aus …“ nicht stimmt: Geschönte Berichte kosten die Projektleitung ihre Glaubwürdigkeit und verdecken echte Probleme.\n• Warum „Auf jede Begleitung verzichten, weil sich …“ nicht stimmt: Selbsterklärend ist Software fast nie – und die Annahme lädt die Kosten beim Anwender ab.\nMerke: Information, Beteiligung, Schulung – in dieser Reihenfolge, und alle drei vor dem Produktivstart.",
@@ -3188,7 +3212,7 @@
       }
     ],
     "erklaerungKurz": "99,9% Verfügbarkeit erlaubt 0,1% Ausfallzeit. 720 h × 60 min/h × 0,001 = 43,2 Minuten Ausfallzeit pro Monat.",
-    "erklaerungLang": "Bei 99,9% Verfügbarkeit und 720 Stunden im Monat ist nur eine knappe Dreiviertelstunde Ausfall erlaubt.\n• (1 - 0,999) = 0,001 = 0,1% Ausfallzeit sind erlaubt.\n• 720 Stunden × 60 Minuten/Stunde × 0,001 = 43,2 Minuten.\n• Das ist ein hoher Wert, der Redundanz verlangt – als Ziel für zentrale Dienste wie das Netzwerk aber durchaus üblich.\n• Im IT-Kontext bedeutet das: Das Rechenzentrum oder die Cloud-Plattform darf maximal ca. 43 Minuten pro Monat offline sein (IT = Informationstechnik).\nMerke: Je mehr Neunen, desto teurer die dahinterstehende Redundanz.",
+    "erklaerungLang": "Bei 99,9% Verfügbarkeit und 720 Stunden im Monat ist nur eine knappe Dreiviertelstunde Ausfall erlaubt.\n• (1 - 0,999) = 0,001 = 0,1% Ausfallzeit sind erlaubt.\n• 720 Stunden × 60 Minuten/Stunde × 0,001 = 43,2 Minuten.\n• Das ist ein hoher Wert, der Redundanz verlangt – als Ziel für zentrale Dienste wie das Netzwerk aber durchaus üblich.\n• Im IT-Kontext bedeutet das: Das Rechenzentrum oder die Cloud-Plattform darf maximal ca. 43 Minuten pro Monat offline sein (IT = Informationstechnik).\n• Typischer Fehler: mit 0,999 malnehmen. Das ergibt die Zeit, in der das System laufen muss, nicht die erlaubte Ausfallzeit.\nMerke: Je mehr Neunen, desto teurer die dahinterstehende Redundanz.",
     "verweis": "Modul 07, Abschnitt 7.1 – SLA-Berechnung Verfügbarkeit"
   },
   {
@@ -5679,7 +5703,7 @@
       }
     ],
     "erklaerungKurz": "Schlechte Erfahrung mit früheren Umstellungen ist persönliche Historie und braucht Vertrauen; fehlendes Bedienwissen ist eine Wissenslücke und braucht Schulung.",
-    "erklaerungLang": "Zwei Beschäftigte, zwei Ursachen.\n• Persönliche Historie: Frühere Projekte sind schiefgelaufen, deshalb wird der neuen Umstellung misstraut.\n• Dagegen helfen offene Kommunikation und sichtbare erste Erfolge, etwa ein gelungener Pilot.\n• Wissenslücke: Das Bedienwissen fehlt noch; dagegen helfen Schulung und Dokumentation.\nMerke: Misstrauen braucht Vertrauen, Unwissen braucht Schulung.",
+    "erklaerungLang": "Zwei Beschäftigte, zwei Ursachen.\n• Persönliche Historie: Frühere Projekte sind schiefgelaufen, deshalb wird der neuen Umstellung misstraut.\n• Dagegen helfen offene Kommunikation und sichtbare erste Erfolge, etwa ein gelungener Pilot.\n• Wissenslücke: Das Bedienwissen fehlt noch; dagegen helfen Schulung und Dokumentation.\n• Typischer Fehler: jeden Widerstand mit einer Schulung beantworten. Wer schlechte Erfahrungen gemacht hat, kann das Programm vielleicht bedienen, traut der Umstellung aber nicht.\nMerke: Misstrauen braucht Vertrauen, Unwissen braucht Schulung.",
     "verweis": "Modul 07, Abschnitt 7.5 – Ursachen von Widerständen erkennen"
   },
   {
@@ -6940,7 +6964,7 @@
       }
     ],
     "erklaerungKurz": "Reaktionszeit = erste Kontaktaufnahme (z. B. 1 h bei kritischen Fällen). Lösungszeit = Problemlösung (z. B. 4 h bei Standard-Tickets). Die Werte legt der Vertrag fest; die Reaktion ist immer kürzer als die Lösung.",
-    "erklaerungLang": "Die Reaktionszeit ist die Zeit bis zur ersten Kontaktaufnahme, die Lösungszeit die Zeit bis zur Behebung.\n• Beide KPIs sind zentral für IT-Service-Level-Agreements (KPI = Key Performance Indicator, Leistungskennzahl; IT = Informationstechnik).\n• Reaktionszeit (auch MTTA – Mean Time To Acknowledge): die Verpflichtung, dass der Support-Agent den Kunden kontaktiert – egal ob das Problem gelöst ist. Das schafft Sicherheit: „Es kümmert sich jemand um mein Problem“.\n• Beispiel: 1 Stunde für kritische Tickets; den genauen Wert legt der Vertrag fest.\n• Lösungszeit (MTTR – Mean Time to Resolution; dieselbe Abkürzung wird auch als Mean Time To Repair für die reine Instandsetzungszeit benutzt): die Zeit bis zur tatsächlichen Behebung oder bis zu einem akzeptablen Workaround.\n• Diese ist länger, z. B. 4 Stunden bei Standard-Tickets, da das Problem oft komplexer zu beheben ist.\nMerke: Reaktion heißt, jemand meldet sich; Lösung heißt, das Problem ist weg.",
+    "erklaerungLang": "Die Reaktionszeit ist die Zeit bis zur ersten Kontaktaufnahme, die Lösungszeit die Zeit bis zur Behebung.\n• Beide KPIs sind zentral für IT-Service-Level-Agreements (KPI = Key Performance Indicator, Leistungskennzahl; IT = Informationstechnik).\n• Reaktionszeit (auch MTTA – Mean Time To Acknowledge): die Verpflichtung, dass der Support-Agent den Kunden kontaktiert – egal ob das Problem gelöst ist. Das schafft Sicherheit: „Es kümmert sich jemand um mein Problem“.\n• Beispiel: 1 Stunde für kritische Tickets; den genauen Wert legt der Vertrag fest.\n• Lösungszeit (MTTR – Mean Time to Resolution; dieselbe Abkürzung wird auch als Mean Time To Repair für die reine Instandsetzungszeit benutzt): die Zeit bis zur tatsächlichen Behebung oder bis zu einem akzeptablen Workaround.\n• Diese ist länger, z. B. 4 Stunden bei Standard-Tickets, da das Problem oft komplexer zu beheben ist.\n• Typischer Fehler: die Reaktionszeit für die Zeit bis zur Lösung halten. Eine schnelle Rückmeldung sagt noch nichts darüber, wann das Problem behoben ist.\nMerke: Reaktion heißt, jemand meldet sich; Lösung heißt, das Problem ist weg.",
     "verweis": "Modul 07, Abschnitt 7.1 – SLA-Metriken: Reaktionszeit vs. Lösungszeit"
   },
   {
@@ -9023,7 +9047,7 @@
       }
     ],
     "erklaerungKurz": "SLA = Servicevertrag mit Leistungsstandards (Verfügbarkeit, Reaktionszeit). Typische Kennzahlen: Verfügbarkeit (99,5%), RTO, RPO.",
-    "erklaerungLang": "Ein SLA ist ein verbindlicher Vertrag zwischen IT-Service-Provider und Kunde (SLA = Service Level Agreement; IT = Informationstechnik).\n• Es definiert Leistungsstandards wie die Verfügbarkeit (99,9%).\n• Response Time (2 Stunden).\n• RTO – 4 Stunden bis zur Wiederherstellung (RTO = Recovery Time Objective).\n• RPO – maximal 1 Stunde Datenverlust (RPO = Recovery Point Objective).\n• Nicht-Einhaltung führt oft zu Gutschriften oder Strafen.\nMerke: SLAs sind essenziell für die Geschäftskontinuität.",
+    "erklaerungLang": "Ein SLA ist ein verbindlicher Vertrag zwischen IT-Service-Provider und Kunde (SLA = Service Level Agreement; IT = Informationstechnik).\n• Es definiert Leistungsstandards wie die Verfügbarkeit (99,9%).\n• Response Time (2 Stunden).\n• RTO – 4 Stunden bis zur Wiederherstellung (RTO = Recovery Time Objective).\n• RPO – maximal 1 Stunde Datenverlust (RPO = Recovery Point Objective).\n• Nicht-Einhaltung führt oft zu Gutschriften oder Strafen.\n• Typischer Fehler: RTO und RPO verwechseln. RTO ist die Zeit bis zur Wiederherstellung, RPO der höchstens erlaubte Datenverlust.\nMerke: SLAs sind essenziell für die Geschäftskontinuität.",
     "verweis": "Modul 07, Abschnitt 7.1 – Service Level Agreements (SLA); RTO und RPO siehe Modul 06, Abschnitt 6.4"
   },
   {

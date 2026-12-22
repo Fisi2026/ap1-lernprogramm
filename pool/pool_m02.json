@@ -105,7 +105,7 @@
       }
     ],
     "erklaerungKurz": "Offene Fragen erlauben freie Antworten, geschlossene Fragen haben vordefinierte Antwortkategorien. Skalenfragen ermöglichen Abstufungen.",
-    "erklaerungLang": "Die drei Fragetypen der Kundenbefragung dienen verschiedenen Zwecken.\n• Offene Fragen: kreative, umfassende Antworten – aber aufwändig auszuwerten.\n• Geschlossene Fragen (ja/nein oder Multiple-Choice): schnell zu beantworten und auszuwerten – können aber Aspekte übersehen.\n• Skalenfragen (Likert-Skala 1–5): nuancierte Bewertung von Zufriedenheit oder Wichtigkeit.\nMerke: Den Fragetyp nach dem Ziel wählen – Tiefe gegen Auswertbarkeit.",
+    "erklaerungLang": "Die drei Fragetypen der Kundenbefragung dienen verschiedenen Zwecken.\n• Offene Fragen: kreative, umfassende Antworten – aber aufwändig auszuwerten.\n• Geschlossene Fragen (ja/nein oder Multiple-Choice): schnell zu beantworten und auszuwerten – können aber Aspekte übersehen.\n• Skalenfragen (Likert-Skala 1–5): nuancierte Bewertung von Zufriedenheit oder Wichtigkeit.\n• Typischer Fehler: Suggestivfragen für eine normale Frageform halten. Sie legen die Antwort schon nahe („Sie sind doch auch zufrieden?“) und verfälschen die Befragung.\nMerke: Den Fragetyp nach dem Ziel wählen – Tiefe gegen Auswertbarkeit.",
     "verweis": "Modul 02, Abschnitt 2.2 Zielgruppengerechte Bedarfsanalyse durchführen können",
     "wissenspunkt": {
       "id": "M02-bedarfsermittlung",
@@ -769,7 +769,7 @@
       }
     ],
     "erklaerungKurz": "Nutzwertanalyse: Punkte × Gewichtung = Teilnutzwert. Alle Teilnutzwerte summieren → Gesamtpunktzahl.",
-    "erklaerungLang": "Die Nutzwertanalyse rechnet zweistufig.\n• Schritt 1: je Kriterium Bewertungspunkte × Gewichtung (Dezimal oder Prozent) = Teilnutzwert.\n• Schritt 2: alle Teilnutzwerte addieren = Gesamtnutzwert.\n• Beispiel: Kriterium „Preis“ mit 8 Punkten und 30 % → 8 × 0,30 = 2,4 Teilnutzwert.\nMerke: Der Gesamtnutzwert bestimmt die Rangfolge der Alternativen.",
+    "erklaerungLang": "Die Nutzwertanalyse rechnet zweistufig.\n• Schritt 1: je Kriterium Bewertungspunkte × Gewichtung (Dezimal oder Prozent) = Teilnutzwert.\n• Schritt 2: alle Teilnutzwerte addieren = Gesamtnutzwert.\n• Beispiel: Kriterium „Preis“ mit 8 Punkten und 30 % → 8 × 0,30 = 2,4 Teilnutzwert.\n• Typischer Fehler: Punkte ohne Gewichtung addieren. Dann zählt ein unwichtiges Kriterium genauso viel wie das wichtigste.\nMerke: Der Gesamtnutzwert bestimmt die Rangfolge der Alternativen.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
     "wissenspunkt": {
       "id": "M02-nutzwert-rechnen",
@@ -1725,7 +1725,7 @@
       }
     ],
     "erklaerungKurz": "Teilnutzwert = Punkte × Gewichtung. 6 × 0,25 = 1,5. Die Summe aller Teilnutzwerte = Gesamtnutzwert.",
-    "erklaerungLang": "Die Nutzwertanalyse rechnet zweistufig.\n• Schritt 1: je Kriterium Bewertungspunkte × Gewichtung = Teilnutzwert.\n• Schritt 2: alle Teilnutzwerte addieren = Gesamtpunktzahl (Gesamtnutzwert).\nMerke: Die Alternative mit der höchsten Gesamtpunktzahl wird ausgewählt.",
+    "erklaerungLang": "Die Nutzwertanalyse rechnet zweistufig.\n• Schritt 1: je Kriterium Bewertungspunkte × Gewichtung = Teilnutzwert.\n• Schritt 2: alle Teilnutzwerte addieren = Gesamtpunktzahl (Gesamtnutzwert).\n• Typischer Fehler: mit 25 statt mit 0,25 rechnen. 6 × 25 = 150 ist hundertmal zu groß.\nMerke: Die Alternative mit der höchsten Gesamtpunktzahl wird ausgewählt.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
     "wissenspunkt": {
       "id": "M02-nutzwert-rechnen",
@@ -2356,7 +2356,7 @@
       }
     ],
     "erklaerungKurz": "Teilnutzwert Preis: 8 × 0,40 = 3,2. Gesamtnutzwert A: 3,2 + (7 × 0,30 = 2,1) + (6 × 0,20 = 1,2) + (9 × 0,10 = 0,9) = 7,4.",
-    "erklaerungLang": "Jeder Teilnutzwert = Punkte × Gewichtung.\n• Preis: 8 × 0,40 = 3,2.\n• Leistung: 7 × 0,30 = 2,1.\n• Service: 6 × 0,20 = 1,2.\n• Garantie: 9 × 0,10 = 0,9.\n• Gesamtnutzwert = 3,2 + 2,1 + 1,2 + 0,9 = 7,4.\nMerke: Kontrolle – die Gewichte müssen zusammen 100 % ergeben (40 + 30 + 20 + 10 = 100).",
+    "erklaerungLang": "Jeder Teilnutzwert = Punkte × Gewichtung.\n• Preis: 8 × 0,40 = 3,2.\n• Leistung: 7 × 0,30 = 2,1.\n• Service: 6 × 0,20 = 1,2.\n• Garantie: 9 × 0,10 = 0,9.\n• Gesamtnutzwert = 3,2 + 2,1 + 1,2 + 0,9 = 7,4.\n• Typischer Fehler: den einfachen Durchschnitt nehmen. (8 + 7 + 6 + 9) ÷ 4 = 7,5 lässt die Gewichtung weg.\nMerke: Kontrolle – die Gewichte müssen zusammen 100 % ergeben (40 + 30 + 20 + 10 = 100).",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
     "wissenspunkt": {
       "id": "M02-nutzwert-rechnen",
@@ -3316,6 +3316,14 @@
       1,
       2
     ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Je größer die Gruppe, desto unterschiedlicher sind ihre Bedürfnisse. Gezielte Werbung braucht eine eng gefasste Zielgruppe.",
+      "Alter und Einkommen sind demografische Merkmale, die Unternehmensgröße beschreibt Geschäftskunden. Psychografisch sind Werte, Einstellungen und Lebensstil.",
+      "Jedes Produkt kann andere Käufer haben, und Märkte ändern sich. Die Zielgruppe wird je Angebot festgelegt und überprüft."
+    ],
     "erklaerungKurz": "Zielgruppen werden abgegrenzt, Geschäftskunden entscheiden oft im Team, und Werbung wie Angebot richten sich nach der Zielgruppe.",
     "erklaerungLang": "Die Zielgruppe steuert das Marketing.\n• Abgrenzung: Wer nicht dazugehört, wird bewusst nicht angesprochen.\n• B2B: mehrere Entscheider, Entscheidung nach Wirtschaftlichkeit; B2C: meist eine Person.\n• Alter, Einkommen und Größe sind demografisch, nicht psychografisch – und je Produkt kann die Zielgruppe eine andere sein.\nMerke: eng gefasst, passend angesprochen.",
     "verweis": "Modul 02, Abschnitt 2.1 – Zielgruppendefinition und -abgrenzung",
@@ -3350,6 +3358,14 @@
       0,
       1,
       2
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Freundlichkeit und Kompetenz lassen sich nicht direkt messen, nur beurteilen: ein qualitatives Kriterium.",
+      "Ein guter Ruf ist eine Einschätzung anderer Kunden und keine Messgröße: ein qualitatives Kriterium.",
+      "Ein Eindruck ist subjektiv und fällt je nach Person anders aus: ein qualitatives Kriterium."
     ],
     "erklaerungKurz": "Quantitative Kriterien sind in Zahlen messbar: Preis, Lieferzeit, Gesamtkosten. Hotline-Qualität, Referenzen und Eindruck sind qualitativ.",
     "erklaerungLang": "Angebote werden quantitativ und qualitativ bewertet.\n• Quantitativ: messbar und direkt vergleichbar – Bezugspreis, Lieferzeit, TCO.\n• Qualitativ: nicht direkt messbar – Service, Zuverlässigkeit, Referenzen, Eindruck.\n• Beide Arten gehören in die Entscheidung; zusammengeführt werden sie in einer Nutzwertanalyse.\nMerke: Zahl = quantitativ, Urteil = qualitativ.",
@@ -4452,7 +4468,7 @@
       }
     ],
     "erklaerungKurz": "Polypol = viele Anbieter, viele Nachfrager (vollständiger Wettbewerb). Monopol = ein Anbieter (seltener Fall). Oligopol = wenige Anbieter.",
-    "erklaerungLang": "Die Marktformentheorie ordnet Märkte nach der Zahl der Anbieter und Nachfrager.\n• Polypol: fragmentierte Märkte (z. B. lokale IT-Services), viele kleine Firmen bleiben konkurrenzfähig.\n• Monopol: selten und oft reguliert (z. B. historisch die Telekommunikation).\n• Oligopol: dominiert viele Hightech-Branchen (Cloud, Prozessoren).\nMerke: Jede Marktform führt zu einer anderen Preisdynamik.",
+    "erklaerungLang": "Die Marktformentheorie ordnet Märkte nach der Zahl der Anbieter und Nachfrager.\n• Polypol: fragmentierte Märkte (z. B. lokale IT-Services), viele kleine Firmen bleiben konkurrenzfähig.\n• Monopol: selten und oft reguliert (z. B. historisch die Telekommunikation).\n• Oligopol: dominiert viele Hightech-Branchen (Cloud, Prozessoren).\n• Typischer Fehler: Polypol und Oligopol verwechseln. „Poly“ heißt viele, „Oligo“ heißt wenige, „Mono“ heißt ein einziger.\nMerke: Jede Marktform führt zu einer anderen Preisdynamik.",
     "verweis": "Modul 02, Abschnitt 2.1 – Marktsituationen bewerten können",
     "wissenspunkt": {
       "id": "M02-marktformen",
@@ -4503,7 +4519,7 @@
       }
     ],
     "erklaerungKurz": "Sachebene = Fakten, Selbstoffenbarungsebene = Gefühle/Zustand des Senders, Appellebene = Wunsch oder Aufforderung, offen oder versteckt.",
-    "erklaerungLang": "Nach Schulz von Thun hat jede Nachricht vier Ebenen.\n• Der Empfänger kann jede Ebene anders interpretieren – so entstehen Missverständnisse.\n• Professionelle Kommunikation ist sich aller vier Ebenen bewusst und drückt sich klar und zielgerichtet aus.\nMerke: Besonders wichtig in IT-Kundengesprächen.",
+    "erklaerungLang": "Nach Schulz von Thun hat jede Nachricht vier Ebenen.\n• Der Empfänger kann jede Ebene anders interpretieren – so entstehen Missverständnisse.\n• Professionelle Kommunikation ist sich aller vier Ebenen bewusst und drückt sich klar und zielgerichtet aus.\n• Typischer Fehler: Selbstoffenbarung und Beziehung verwechseln. Die Selbstoffenbarung sagt etwas über den Sender, die Beziehungsebene darüber, wie er zum Empfänger steht.\nMerke: Besonders wichtig in IT-Kundengesprächen.",
     "verweis": "Modul 02, Abschnitt 2.3 – Zielgerichtete Methoden zur Kundenberatung",
     "wissenspunkt": {
       "id": "M02-vier-ohren",
