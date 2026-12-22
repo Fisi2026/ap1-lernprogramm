@@ -9754,6 +9754,7 @@
     "erklaerungKurz": "Pro Woche ein Vollbackup und sechs inkrementelle: 290 GB; vier Wochen = 1.160 GB = 1,16 TB (dezimales Präfix).",
     "erklaerungLang": "Speicherbedarf einer Sicherungsreihe: erst eine Woche rechnen, dann den Aufbewahrungszeitraum.\n• Inkrementelle Sicherungen je Woche: 6 Tage · 15 GB = 90 GB (Montag bis Samstag).\n• Eine Woche: 200 GB Vollbackup + 90 GB = 290 GB.\n• Vier Wochen: 4 · 290 GB = 1.160 GB.\n• In TB: 1.160 GB / 1.000 = 1,16 TB.\n• Typischer Fehler: Wer nur ein Vollbackup für alle vier Wochen rechnet, erhält 0,56 TB statt 1,16 TB.\nMerke: Jede Woche beginnt mit einem neuen Vollbackup; bei vier Wochen Aufbewahrung liegen vier Vollbackups und 24 inkrementelle Sicherungen vor.",
     "verweis": "Modul 06, Abschnitt 6.4 Datensicherung und Backup-Verfahren",
+    "tipp": "Rechne zuerst den Bedarf einer Woche aus: Vollsicherung plus alle Tagessicherungen. Prüfe, wie viele Tage Montag bis Samstag sind.",
     "wissenspunkt": {
       "id": "M06-sicherungsarten",
       "naehe": "kern"
@@ -10446,6 +10447,7 @@
     "erklaerungKurz": "Differenziell wächst täglich um 15 GB: 15 + 30 + 45 + 60 = 150 GB.",
     "erklaerungLang": "Eine differenzielle Sicherung enthält alles, was sich seit der letzten Vollsicherung geändert hat.\n• Dienstag: 15 GB (Änderungen seit Montag)\n• Mittwoch: 2 · 15 = 30 GB\n• Donnerstag: 3 · 15 = 45 GB\n• Freitag: 4 · 15 = 60 GB\n• Summe: 15 + 30 + 45 + 60 = 150 GB\n• Typischer Fehler: Wer für jeden Tag nur 15 GB ansetzt, erhält 60 GB statt 150 GB. Das wäre die inkrementelle Sicherung.\nMerke: Jede Tagessicherung enthält die Änderungen aller Tage seit der Vollsicherung – sie wird täglich größer.",
     "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung und Backup-Verfahren",
+    "tipp": "Differenziell heißt: alles seit der letzten Vollsicherung. Die Größe wächst also von Tag zu Tag. Bestimme jeden Tag einzeln.",
     "wissenspunkt": {
       "id": "M06-sicherungsarten",
       "naehe": "kern"
@@ -10503,6 +10505,7 @@
     "erklaerungKurz": "2.000 MB + 2.400 MB = 4.400 MB = 4,4 GB.",
     "erklaerungLang": "Speicherbedarf = Vollsicherungen + differenzielle Sicherungen über die Aufbewahrungsdauer.\n• Vollsicherungen: 28 Tage sind 4 Wochen, 4 · 500 MB = 2.000 MB\n• Anzahl: 5 Arbeitstage · 4 Wochen = 20 differenzielle Sicherungen\n• Differenzielle Sicherungen: 20 · 120 MB = 2.400 MB\n• Gesamt: (2.000 MB + 2.400 MB) / 1.000 = 4,4 GB\n• Typischer Fehler: Wer an allen 28 Tagen eine differenzielle Sicherung zählt, erhält 5,36 GB statt 4,4 GB.\nMerke: Dezimal umrechnen: 1 GB = 1.000 MB; die Anzahl der Sicherungen kommt aus den Wochen.",
     "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung und Backup-Verfahren",
+    "tipp": "Rechne die Aufbewahrung zuerst in Wochen um. Zähle dann je Sicherungsart: Anzahl mal Größe, und addiere erst am Ende.",
     "wissenspunkt": {
       "id": "M06-sicherungsarten",
       "naehe": "kern"
