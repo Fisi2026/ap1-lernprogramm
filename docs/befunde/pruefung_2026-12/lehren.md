@@ -55,3 +55,4 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Kilobyte ohne Umrechnung** (M03-103): Steht das Ergebnis mit 1.024 als Option da, muss die Frage sagen, was gilt. Poolweit gesucht (ST3): sonst kein Fall.
 - **Eine Lücke verrät die andere** (M04-210): Lösungswort einer Lücke in den Optionen einer anderen suchen. Poolweit gesucht (ST4): sonst kein klarer Fall.
 - **`apply_batch.py --write` formatiert die Pool-Datei um** (ZF1): Es schreibt die ganze Datei neu (über 9.000 Zeilen Unterschied bei 15 Fragen). Mit `--batch` ohne `--write` prüfen, dann den Block als Text an der sortierten Stelle einfügen; `git diff --stat` darf nur Einfügungen zeigen.
+- **Bildrand schneidet den letzten Kasten ab** (M03-980, M04-997, M06-970): Bei gestapelten Kästen reicht die viewBox genau bis zur Unterkante. Suchweg: `y + height` der Kästen gegen die viewBox, mindestens 5 Einheiten Abstand. Poolweit erledigt (X08).
