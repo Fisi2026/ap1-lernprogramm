@@ -31,3 +31,4 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - L99: `99_Spickzettel.md` geändert: `python3 tools/build_spick.py` nötig; der Kommentar im Kopf von `neu/src/kern/spickzettel.ts` („neun Abschnitten“) stimmt weiter. Bei 390 px ansehen: neue Tabelle zum Subnetting (Modul 04, fünf Spalten) und der Abschnitt „Nur AP2“.
 - PT1: neue Datei `kurz/kurz_99_pruefungstag.md`, noch nicht in der App (macht KS5). Sie enthält Kontrollkästchen (`- [ ]`), Tabellen und Links: Darstellung bei 390 px ansehen.
 - BSP1: neue Datei `kurz/kurz_99_formeln.md`, noch nicht in der App (macht KS5). Bei 390 px ansehen: Netzplan-Tabelle mit acht Spalten, Balkenplan als Textbild (49 Zeichen breit), Nutzwert-Tabelle mit sechs Spalten.
+- BSP2: `kurz/kurz_99_formeln.md` hat jetzt die Abschnitte 5 bis 10. Bei 390 px ansehen: Stellenwert-Tabelle mit acht Spalten (Abschnitt 5), Maskentabelle mit fünf Spalten (Abschnitt 6).
