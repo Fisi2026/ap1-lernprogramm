@@ -115,3 +115,23 @@ Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwar
   durch die Bewertung schicken. Bis B3 fertig ist, ergänzen F-Pakete nur Begriffe und bauen an der Bewertung nichts um.
 - **T:** jede Rechenfrage: vollständiger Weg mit Formel, Einsetzen, Zwischenwert, Einheit; Erklärung nennt den typischen Fehler und sein falsches Ergebnis.
 - **G:** neue Fälle stehen als `neu` in `aenderungen.txt` und zusätzlich mit einem Satz in `offen.md`, weil der Nutzer sie einzeln freigibt.
+
+## 8. Entscheide und Zusatzpakete vom 22.12.2026
+- **U1:** (a) Löschen mit `tools/frage_loeschen.py`: M03-025, M03-741, M03-971, M03-973. Die anderen vier Paare (M04-901/940, M07-921/922, M04-007/313,
+  M03-854/933) bleiben. (b) Blickwinkel (M03-206, M03-609, M03-610, Kurs 03): beide Werte nennen, 30–35° nach ASR A6 und 15–20° als verbreiteten älteren Wert;
+  keine Frage verlangt einen genauen Wert, die Lösungen bleiben. Fundstelle vorher selbst nachschlagen. (c) OEM (M04-008, M04-021, M04-055, FALL-01c, Kurs 04):
+  ein Satz, dass Prüfungen „an die Hardware gebunden“ erwarten, der Weiterverkauf nach BGH I ZR 244/97 aber erlaubt ist; Lösungen bleiben. (d) § 38 BDSG und
+  72 Stunden: nur beobachten. Erledigte Zeilen in `offen.md` als entschieden kennzeichnen.
+- **Bauen erlaubt** sind genau diese Funktionen: Tipps, Handy-Navigation und Filter, Fehlerheft, Lernplan, Lernstand sichern. Zuerst nachsehen, was es davon
+  schon gibt, und darauf aufbauen. Nur vorhandene Farben, Bausteine und Abhängigkeiten, alter Lernstand muss weiter ladbar sein (Test), Tastatur und
+  390 px prüfen, Bild vorher und nachher ansehen, je Funktion Art `app` in `aenderungen.txt`.
+- **DL, ST:** Subagent bekommt nur Frage und Antwortmöglichkeiten, nicht Lösung und Erklärung. Abweichung: selbst klären, Ergebnis nach `zweitpruefung.txt`.
+  ST zieht mit festem Startwert aus Fragen ohne Eintrag in `aenderungen.txt` und nennt die Fehlerquote; über 4 % kommen die übrigen als neue F-Pakete dazu.
+- **BW:** Testsatz wie in B2 mit anderen Fragen. BW2 gilt nur, wenn auf beiden Testsätzen weniger Falsches und nicht mehr Richtiges verloren geht; sonst
+  zurücknehmen und das Ergebnis berichten.
+- **TI:** Der Tipp nennt den Denkweg oder die Formel, nie die Lösung oder ein Wort, das nur in der richtigen Antwort steht. Höchstens 160 Zeichen.
+  In Simulation und Prüfungssatz gibt es keine Tipps.
+- **KA, BSP:** nichts Richtiges kürzen, Überschriften und Verweisziele behalten, Beispiele nachrechnen.
+- **PS:** vorhandene Fragen und Fälle zusammenstellen, höchstens ein Drittel neu; neue einzeln in `offen.md`, weil der Nutzer sie freigibt.
+- **FS1:** eine Datei ohne fremde Quellen: geänderte Lösungen, neue und gelöschte Fragen, neue Fälle und Prüfungssätze, Uneiniges, Typvorschläge; je Eintrag
+  vorher, nachher, Grund, Beleg; Filter nach Art und Modul; reine Textkorrekturen nur als Zahl.
