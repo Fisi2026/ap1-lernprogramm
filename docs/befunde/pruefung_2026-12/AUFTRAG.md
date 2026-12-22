@@ -5,7 +5,7 @@ Vorwissen; der Stand steht nur auf dem Zweig `pruefung/2026-12`. Niemand sitzt a
 Unklares kommt nach `offen.md`, dann weiter.
 
 ## 1. Entscheide des Nutzers
-- Umfang in der Reihenfolge von `stand.txt`: alle Fragen und Fälle, Lehrtext und Katalog, App, Regeln und Werkzeuge.
+- Umfang in der Reihenfolge von `stand.txt` und `stand_b.txt`: alle Fragen und Fälle, Lehrtext und Katalog, App, Regeln und Werkzeuge.
 - Selbst ändern erlaubt: Fragen neu fassen, neue Fragen schreiben, doppelte entfernen, Lehrtext berichtigen,
   App-Fehler beheben, Aussehen und Bedienung verbessern.
 - Alles nur auf dem Sammelzweig. Kein PR, kein Merge, kein Push auf main, kein Release, kein Version-Bump: live entscheidet der Nutzer am Ende.
@@ -13,15 +13,20 @@ Unklares kommt nach `offen.md`, dann weiter.
 - **Doppelt prüfen** (22.12.2026): Jede geänderte Frage wird ein zweites Mal unabhängig geprüft (Z-Pakete). Der Nutzer sieht danach nur die
   wichtigen: geänderte Lösungen, neue und gelöschte Fragen, Uneiniges. Dafür muss die Spalte `Art` stimmen.
 - Opus prüft und schreibt, Sonnet prüft jeden Fund und jede Änderung gegen.
-- Das Wochenlimit darf ganz verbraucht werden: erst web.de, danach übernimmt gmail (regelt `lauf.py`).
+- Das Wochenlimit beider Konten darf ganz verbraucht werden, und es soll so schnell wie möglich fertig werden, ohne Abstriche an der Qualität (22.12.2026).
+  Darum arbeiten zwei Spuren gleichzeitig (Abschnitt 2); fällt ein Konto aus, übernimmt das andere (regelt `lauf.py`).
 - Eine Handy-Nachricht am Tag. Sind alle Pakete fertig: Zweitprüfung und Schluss (Abschnitt 6).
 
 ## 2. Ablauf eines Laufs
 `D=docs/befunde/pruefung_2026-12`, `<konto>` steht im Startauftrag.
+**Zwei Spuren:** A (`stand.txt`, `sperre.json`): Fragen, App, Code; zuerst web.de. B (`stand_b.txt`, `sperre_b.json`): Lehrtext, Recherche, Stichprobe, Tipps;
+zuerst gmail. `lauf.py start` weist die Spur zu, alle weiteren Befehle kennen sie. Wo unten „`stand.txt`“ steht, ist die Datei der eigenen Spur gemeint; die Stand- und
+Sperrdatei der anderen Spur nie ändern. Abhängigkeiten zwischen Paketen kennt `lauf.py` (`BRAUCHT`), darum kann es Pakete überspringen. `v2/` und `BERICHT.md` ändert nur Spur A.
+In Pool- und Kursdateien nur die Zeilen des eigenen Pakets ändern, nie eine Datei neu formatieren oder umsortieren.
 1. `git fetch origin && git switch pruefung/2026-12 && git pull --ff-only`. Dann `python3 $D/lauf.py start <konto>`.
    Rückgabewert 3 = Sitzung sofort beenden, ein Satz genügt, nichts lesen, nichts einrichten.
 2. `git config user.name Fisi2026`, `git config user.email 304312238+Fisi2026@users.noreply.github.com`. Dann `python3 $D/lauf.py naechstes`,
-   committen, pushen. Wird der Push abgelehnt, war ein anderer Lauf schneller: beenden.
+   committen, `bash $D/hoch.sh`. Rückgabewert 3 heißt: Ein anderer Lauf hat diese Spur, beenden.
 3. Nur lesen, was das Paket braucht: Fragen/Lehrtext → `regeln/pool.md` und `regeln/messen.md` ganz; App → `EINSTIEG.md`, `SCHIENE_NEU.md`,
    passende `.claude/rules/`; dazu `lehren.md` hier. Der Skill `fisi:fisi-lernapp` und `tools/start.sh` gelten für diese Läufe nicht.
 4. Paket bearbeiten (Abschnitt 3–5), Funde nach `$D/funde/<paket>.md`, jede Änderung als Zeile in `aenderungen.txt`,
@@ -32,11 +37,12 @@ Unklares kommt nach `offen.md`, dann weiter.
    beides zusammen committen, pushen, Sitzung beenden;
    der nächste stündliche Lauf macht weiter. Keine Wartezeiten, keine eigenen Zeitpläne, keine weiteren Sitzungen.
 
-**Commit und Push:** `bash $D/pruef_push.sh` muss rc 0 liefern (Rot erst beheben). Nur eigene Pfade adden,
+**Commit und Push:** Nur eigene Pfade adden,
 `bash tools/gitc.sh commit -F <datei>` (Nachricht endet mit `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`), dann
-`git push origin pruefung/2026-12`. `gitc.sh push` gilt hier nicht: Es verlangt den vollen Prüflauf und legt einen PR auf main an.
-Nie `--force`. Vor jedem Push `git fetch`: Steht auf dem Zweig in `sperre.json` eine andere Zahl bei `laeufe` als in deinem Lauf,
-arbeitet inzwischen ein anderer Lauf – eigene Arbeit verwerfen und beenden. Bricht ein Lauf am Limit ab, ist nur das laufende Paket verloren.
+`bash $D/hoch.sh`. Es fährt `pruef_push.sh` (Rot erst beheben), pusht und holt die Arbeit der anderen Spur dazu, wenn sie schneller war. „Pushen“ heißt überall
+dieses Skript. rc 3: eigene Arbeit verwerfen, beenden. rc 4: `git rebase origin/pruefung/2026-12` von Hand, beide Änderungen erhalten, betroffene Fragen neu lesen, dann nochmal.
+`gitc.sh push` gilt hier nicht: Es verlangt den vollen Prüflauf und legt einen PR auf main an. Nie `--force`.
+Bricht ein Lauf am Limit ab, ist nur das laufende Paket verloren.
 
 **Meldung:** am Ende eines Laufs `python3 $D/lauf.py meldung`; bei JA `PushNotification` mit höchstens drei kurzen Sätzen: Pakete fertig von
 gesamt, Funde und Änderungen, was klemmt. Ausnahme sofort: ein Paket steht neu auf `klemmt` oder Push/Einrichtung scheitert.
@@ -91,20 +97,19 @@ eine Prüfregel nie abschwächen, damit sie grün wird. Ergebnis und Commit in `
 
 ## 6. Zweitprüfung und Schluss (ganz am Ende, Nutzer-Entscheid 22.12.2026)
 `BERICHT.md` wird bei jedem Kontroll-Paket nachgezogen, damit nie ein Bericht fehlt.
-**Beginn:** wenn in `stand.txt` kein Paket mehr offen ist, spätestens aber am 25.12.2026 um 00:00 UTC. Dann setzt `lauf.py naechstes` offene Pakete selbst
+**Beginn:** wenn in beiden Spuren kein Paket mehr offen ist, spätestens aber am 25.12.2026 um 00:00 UTC. Dann setzt `lauf.py naechstes` offene Pakete selbst
 auf `verschoben`; im Bericht nennen: Geprüfte Änderungen sind wichtiger als weitere.
-0. Zuerst ein Kontroll-Paket `KZ0` (Abschnitt 5), damit die Zweitprüfung auf einem grünen Stand beginnt.
-1. **Z-Pakete** anhängen, je 15 IDs (Fragen, bei denen nur der Tipp neu ist: je 40, geprüft wird nur der Tipp), Kennung `Z001` …: alle geänderten und neuen Fragen und Fälle aus `aenderungen.txt`, jede in ihrer letzten Fassung mit
-   allen Feldern, auch Tipp, Rechenweg und Punkteliste. Reihenfolge: Art `loesung` und `neu` zuerst, dann der Rest. Danach geänderte Kursabschnitte,
-   je Kursdatei ein Paket. Alle 20 Pakete ein Kontroll-Paket, Kennung `KZ1`, `KZ2` …, Thema `Kontrolle`. Der Prüfer sieht nur die Frage, nicht den alten Grund.
-   Hier nur noch echte Fehler ändern (falsch, mehrdeutig, Lösung verraten, Bewertung lehnt Richtiges ab), nichts umformulieren. Jede Frage steht in
-   höchstens einem Z-Paket; wird dabei etwas geändert, prüft es ein anderer Subagent im selben Paket gegen.
-   Ergebnis je Frage in `zweitpruefung.txt`: ID, `bestaetigt` / `berichtigt` / `uneinig`, Grund.
-2. Sind alle Z fertig, den Inhalt von `schluss.txt` anhängen (dritter Blick, Endprüfung, Livegang-Probe, Freigabeseite, letzter Prüflauf; Abschnitt 11).
+1. **`lauf.py naechstes` legt die Pakete selbst an**, aus `aenderungen.txt`: zuerst `KZ0` (voller Prüflauf, alle Z warten darauf), dann `Z001` …, verteilt auf beide Spuren,
+   Art `loesung` und `neu` zuerst, je 15 Fragen, reine Tipps je 40, dazu je geänderter Kursdatei ein Paket und alle 40 Pakete ein `KZ`. Darum muss jede Änderung mit
+   richtiger ID (`M01-001`, `FALL-01c`) und Art in `aenderungen.txt` stehen, Tipps mit Feld `tipp`, Kursdateien mit Dateiname in der Spalte ID und Art `kurs`.
+   Geprüft wird jede Frage in ihrer letzten Fassung mit allen Feldern, auch Tipp, Rechenweg und Punkteliste. Der Prüfer sieht nur die Frage, nicht den alten Grund.
+   Hier nur noch echte Fehler ändern (falsch, mehrdeutig, Lösung verraten, Bewertung lehnt Richtiges ab), nichts umformulieren. Wird dabei etwas geändert, prüft es
+   ein anderer Subagent im selben Paket gegen. Ergebnis je Frage in `zweitpruefung.txt`: ID, `bestaetigt` / `berichtigt` / `uneinig`, Grund.
+2. Sind alle Z fertig, hängt `lauf.py naechstes` den Inhalt von `schluss.txt` an (dritter Blick, Endprüfung, Livegang-Probe, Freigabeseite, letzter Prüflauf; Abschnitt 11).
    Ab hier nur noch echte Fehler beheben. Jede Änderung prüft ein anderer Subagent im selben Paket gegen, danach laufen die betroffenen Suiten neu.
    Nach FS1 ändert sich keine Frage und kein Code mehr, außer X19 ist rot; dann Ampel und Freigabeseite nachziehen.
    Ist am 27.12.2026 um 00:00 UTC noch etwas davon offen: `lauf.py` verschiebt den Rest und gibt nur noch LG1, FS1 und X19 aus. Die Ampel zeigt Verschobenes als Gelb.
-3. Erst wenn LG1, FS1 und X19 auf `fertig` stehen, oder wenn `lauf.py naechstes` nach dem zweiten Anlauf nichts mehr ausgibt (dann im Bericht nennen, was
+3. Erst wenn LG1, FS1 und X19 auf `fertig` stehen, oder wenn `lauf.py naechstes` „ALLES ERLEDIGT“ meldet (klemmt etwas, dann im Bericht nennen, was
    klemmt), eine leere Datei `SCHLUSS` anlegen und pushen. Danach beendet `lauf.py` jeden weiteren Lauf sofort.
 
 ## 7. Faire Bewertung offener Antworten (B, P; Nutzer-Auftrag 22.12.2026: „Bewertung zu streng“)
@@ -141,7 +146,7 @@ Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwar
   390 px prüfen, Bild vorher und nachher ansehen, je Funktion Art `app` in `aenderungen.txt`.
 - **DL, ST:** Subagent bekommt nur Frage und Antwortmöglichkeiten, nicht Lösung und Erklärung. Abweichung: selbst klären, Ergebnis nach `zweitpruefung.txt`.
   ST zieht mit festem Startwert aus Fragen ohne Eintrag in `aenderungen.txt` und nennt die Fehlerquote; erst nach ST4 über alle 200 Fragen auswerten.
-  Nur Module mit mindestens 3 echten Fehlern und über 4 % kommen als neue F-Pakete (ab `F113`, je 30 IDs) direkt nach KX1 dazu.
+  Nur Module mit mindestens 3 echten Fehlern und über 4 % kommen als neue F-Pakete (ab `F113`, je 30 IDs) in die eigene Stand-Datei direkt nach ST4.
 - **BW1, BR6:** Testsatz wie in B2 mit anderen Fragen. Eine Änderung an der Bewertung gilt nur, wenn auf beiden Testsätzen
   „zu Unrecht anerkannt“ oder „zu Unrecht abgelehnt“ sinkt und keiner der beiden Werte steigt; sonst
   zurücknehmen und das Ergebnis berichten.
