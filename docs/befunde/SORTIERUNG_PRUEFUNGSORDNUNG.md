@@ -22,17 +22,17 @@ geschriebene Zahl ist eine Behauptung, kein Messwert.** Der Block unten erzeugt
 
 | Code | Prüfungsteil | Gebiet / Prüfungsbereich | Fragen | Anteil an AP1 |
 |---|---|---|---|---|
-| A1 | AP1 | Kundenbedarfe ermitteln | 187 | 13.73 % |
-| A2 | AP1 | Hard- und Software auswählen & beschaffen | 323 | 23.72 % |
-| A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 536 | 39.35 % |
-| A4 | AP1 | Kunden und Kundinnen einweisen | 72 | 5.29 % |
-| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 244 | 17.91 % |
+| A1 | AP1 | Kundenbedarfe ermitteln | 197 | 13.92 % |
+| A2 | AP1 | Hard- und Software auswählen & beschaffen | 343 | 24.24 % |
+| A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 546 | 38.59 % |
+| A4 | AP1 | Kunden und Kundinnen einweisen | 72 | 5.09 % |
+| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 257 | 18.16 % |
 | B1 | AP2 | Konzeption und Administration von IT-Systemen | 15 | — |
 | B2 | AP2 | Analyse und Entwicklung von Netzwerken | 145 | — |
 | B3 | AP2 | Wirtschafts- und Sozialkunde | 97 | — |
-| | | **Nenner AP1 (A1–A5)** | **1362** | 100 % |
+| | | **Nenner AP1 (A1–A5)** | **1415** | 100 % |
 
-**Ohne Gebiet (so gewollt):** 9 — die Fälle FALL-01, FALL-02, FALL-03, FALL-04, FALL-05, FALL-06, FALL-07, FALL-08, FALL-09.
+**Ohne Gebiet (so gewollt):** 15 — die Fälle FALL-01, FALL-02, FALL-03, FALL-04, FALL-05, FALL-06, FALL-07, FALL-08, FALL-09, FALL-10, FALL-11, FALL-12, FALL-13, FALL-14, FALL-15.
 
 <!-- /GEBIETE-BLOCK -->
 
@@ -88,42 +88,42 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 
 ## Zuordnung: Feinthema -> Gebiet (mit alter Herkunft Modul)
 
-### A1 – Kundenbedarfe ermitteln (AP1, 187 Fragen)
+### A1 – Kundenbedarfe ermitteln (AP1, 197 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
-| Machbarkeit & Kalkulation | M01 | 14 |
+| Machbarkeit & Kalkulation | M01 | 15 |
 | Projektmerkmale & Meilensteine | M01 | 12 |
 | Risiko & Stakeholder | M01 | 16 |
 | SMART-Ziele | M01 | 8 |
 | Scrum & Wasserfall | M01 | 7 |
 | Teambildung & Reflexion | M01 | 12 |
 | Bedarfsanalyse & Marktforschung | M02 | 16 |
-| Englische Fachtexte | M02 | 23 |
+| Englische Fachtexte | M02 | 31 |
 | Kommunikationsmodelle | M02 | 15 |
 | Marktformen & Marktsituation | M02 | 10 |
-| Nutzwertanalyse | M02 | 21 |
+| Nutzwertanalyse | M02 | 22 |
 | Vertriebsformen | M02 | 7 |
 | Lastenheft & Pflichtenheft | M04 | 26 |
 
-### A2 – Hard- und Software auswählen & beschaffen (AP1, 323 Fragen)
+### A2 – Hard- und Software auswählen & beschaffen (AP1, 343 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
-| Bezugskalkulation & Skonto | M02 | 28 |
-| Berechnungen: Daten & Übertragung | M03 | 24 |
-| Berechnungen: Energie | M03 | 31 |
-| Cloud & Virtualisierung | M03 | 13 |
+| Bezugskalkulation & Skonto | M02 | 31 |
+| Berechnungen: Daten & Übertragung | M03 | 28 |
+| Berechnungen: Energie | M03 | 32 |
+| Cloud & Virtualisierung | M03 | 14 |
 | Dateisysteme & Software | M03 | 14 |
 | Datenmengen & Präfixe | M03 | 19 |
-| Hardware-Komponenten | M03 | 61 |
+| Hardware-Komponenten | M03 | 62 |
 | Netzwerk- und Arbeitsplatz-Ausstattung | M03 | 17 |
 | Netzwerkkomponenten & Medien | M03 | 43 |
 | WLAN & Übertragungsstandards | M03 | 10 |
-| Wirtschaftlichkeit & TCO | M03 | 48 |
-| Lizenzen & Urheberrecht | M04 | 15 |
+| Wirtschaftlichkeit & TCO | M03 | 49 |
+| Lizenzen & Urheberrecht | M04 | 24 |
 
-### A3 – IT-Arbeitsplatz konfigurieren, testen & absichern (AP1, 536 Fragen)
+### A3 – IT-Arbeitsplatz konfigurieren, testen & absichern (AP1, 546 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
@@ -134,9 +134,9 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | IP-Adressierung | M04 | 12 |
 | Konsolenbefehle & Fehlersuche | M04 | 45 |
 | Praxisszenarien | M04 | 15 |
-| Programmiersprachen, Kontrollstrukturen & Systemgrundlagen | M04 | 62 |
+| Programmiersprachen, Kontrollstrukturen & Systemgrundlagen | M04 | 67 |
 | Subnetting | M04 | 16 |
-| UML & Schreibtischtest | M04 | 42 |
+| UML & Schreibtischtest | M04 | 47 |
 | WLAN & VPN | M04 | 15 |
 | Audit & Prüfverfahren | M05 | 10 |
 | PDCA & KVP | M05 | 15 |
@@ -165,18 +165,18 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | Change Management | M07 | 14 |
 | Einweisung & Schulung | M07 | 20 |
 
-### A5 – Leistungserbringung kontrollieren & protokollieren (AP1, 244 Fragen)
+### A5 – Leistungserbringung kontrollieren & protokollieren (AP1, 257 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
 | Gantt & PSP | M01 | 21 |
 | KI im Störungsmanagement | M01 | 7 |
-| Netzplan & Puffer | M01 | 39 |
+| Netzplan & Puffer | M01 | 50 |
 | Ticketsystem & Support-Level | M01 | 33 |
 | Aufbauorganisation & Vollmachten | M07 | 36 |
 | Onsite/Remote & Nachfolgeaufträge | M07 | 15 |
-| SLA & Servicevertrag | M07 | 25 |
-| Soll-Ist & Nachkalkulation | M07 | 21 |
+| SLA & Servicevertrag | M07 | 26 |
+| Soll-Ist & Nachkalkulation | M07 | 22 |
 | Unternehmensziele & Leitbild | M07 | 9 |
 | Vertragsarten | M07 | 19 |
 | Vertragsstörungen & Mängel | M07 | 19 |

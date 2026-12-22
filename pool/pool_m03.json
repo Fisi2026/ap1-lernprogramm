@@ -8068,7 +8068,7 @@
     ],
     "erklaerungKurz": "{s1} Mbit ÷ {s2} Mbit/s ≈ {s3} s ≈ {s4|2} Stunden.",
     "erklaerungLang": "Die Dauer ist Datenmenge ÷ Datenrate. Es zählt die nutzbare Rate, nicht die Angabe im Vertrag.\n• Schritt 1: {gb} GB × 1.000 × 8 = {s1} Mbit.\n• Schritt 2: {bw} Mbit/s × {nutz/100|2} = {s2} Mbit/s nutzbar.\n• Schritt 3: {s1} Mbit ÷ {s2} Mbit/s ≈ {s3} s.\n• Schritt 4: {s3} s ÷ 3.600 ≈ {s4|2} Stunden.\n• Typischer Fehler: Wer mit den vollen {bw} Mbit/s rechnet, erhält {s1/bw/3600|2} statt {s4|2} Stunden und plant das Zeitfenster zu knapp.\nMerke: Erst die nutzbare Datenrate bestimmen, dann Megabit durch Mbit/s teilen.",
-    "verweis": "Modul 03, Abschnitt 3.3 – Berechnungen: Daten & Übertragung",
+    "verweis": "Modul 03, Abschnitt 3.3 – Übertragungsraten und Rechenbeispiele",
     "variablen": {
       "gb": {
         "min": 400,
@@ -8182,7 +8182,7 @@
     ],
     "erklaerungKurz": "{gb} GB = {s1} Mbit; {h} h = {s2} s; {s1} ÷ {s2} ≈ {s3|2} Mbit/s.",
     "erklaerungLang": "Die nötige Datenrate ist Datenmenge ÷ Zeit. Datenraten stehen in Bit pro Sekunde, Dateigrößen in Byte.\n• Schritt 1: {gb} GB × 1.000 × 8 = {s1} Mbit.\n• Schritt 2: {h} h × 3.600 = {s2} s.\n• Schritt 3: {s1} Mbit ÷ {s2} s ≈ {s3|2} Mbit/s.\n• Bei der Auswahl des Anschlusses zählt die Senderate (Upload), denn die Firma verschickt die Daten.\n• Typischer Fehler: Wer den Faktor 8 vergisst, erhält {gb*1000/s2|2} statt {s3|2}. Das wären Megabyte pro Sekunde.\nMerke: Datenrate = Datenmenge in Megabit ÷ Zeit in Sekunden.",
-    "verweis": "Modul 03, Abschnitt 3.3 – Berechnungen: Daten & Übertragung",
+    "verweis": "Modul 03, Abschnitt 3.3 – Übertragungsraten und Rechenbeispiele",
     "variablen": {
       "gb": {
         "min": 90,
@@ -8371,7 +8371,7 @@
     ],
     "erklaerungKurz": "Gleich teuer nach {k} ÷ {s1} ≈ {s2|1} Monaten; nach 48 Monaten spart der Kauf {s5} EUR.",
     "erklaerungLang": "Der Break-even-Punkt ist erreicht, wenn die Summe der monatlichen Ersparnisse die einmaligen Kosten deckt.\n• Schritt 1: {c} EUR − {w} EUR = {s1} EUR Ersparnis je Monat.\n• Schritt 2: {k} EUR ÷ {s1} EUR ≈ {s2|1} Monate.\n• Schritt 3: {k} EUR + 48 × {w} EUR = {s3} EUR für den Kauf.\n• Schritt 4: 48 × {c} EUR = {s4} EUR für die Cloud.\n• Schritt 5: {s4} EUR − {s3} EUR = {s5} EUR Ersparnis. Bei kürzerer Nutzung als {s2|1} Monaten wäre die Cloud günstiger.\n• Typischer Fehler: Wer die Betriebskosten des gekauften Servers vergisst, erhält {k/c|1} statt {s2|1} Monate.\nMerke: Break-even = Unterschied der einmaligen Kosten ÷ Unterschied der laufenden Kosten.",
-    "verweis": "Modul 03, Abschnitt 3.4 – Erwerbsmodelle im Vergleich und Break-even-Punkt",
+    "verweis": "Modul 03, Abschnitt 3.4 – Break-even-Punkt",
     "variablen": {
       "k": {
         "min": 4800,

@@ -1,6 +1,6 @@
-# Zwischenbericht der großen Prüfung (Stand nach D1, 22.12.2026)
+# Zwischenbericht der großen Prüfung (Stand nach KX1, 22.12.2026)
 
-125 von 170 Paketen fertig. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. `check.sh` zuletzt nach C3 voll grün, `v2/` neu gebaut (`funde/K6.md`); danach nur M04-585 geändert.
+198 von 281 Paketen fertig. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. Der volle Prüflauf (`check.sh`) ist grün, `v2/` neu gebaut (`funde/KX1.md`).
 
 | Thema | Geprüft | Geändert |
 |---|---|---|
@@ -14,8 +14,13 @@
 | Fragen Modul 08 (F106–F112) | 97, alle | 50 |
 | Große Fälle (C1–C3) | 45 Teilaufgaben, alle | 23 |
 | Bewertung offener Antworten (B1–B3) | 40 Testfragen | 40 Fragen, dazu Wortsalat-Sperre und neue Anzeige |
+| Neue Fragen und Fälle | 53 Fragen, 6 Fälle mit 30 Teilaufgaben | neu, einzeln freizugeben |
+| Rechenwege (T01–T05) | 148 Rechenfragen | typischer Fehler in jeder Erklärung ergänzt |
+| Schwierigkeit (SE1–SE4) | 1.619 blind geschätzt | 109 Stufen |
+| Lehrtext (L01–L08, L99, QL1–QL7) | 8 Kursdateien und Spickzettel | siehe `funde/` |
+| Stichprobe (ST1–ST4) | 200 blind gelöst | 5 echte Mängel (2,5 %), keine falsche Lösung |
 
-Eine Zeile je Änderung steht in `aenderungen.txt`, der Mangel je Frage in `funde/<Paket>.md`. Keine Frage gelöscht, keine neue geschrieben.
+Eine Zeile je Änderung steht in `aenderungen.txt`, der Mangel je Frage in `funde/<Paket>.md`. Vier doppelte Fragen gelöscht (dein Entscheid).
 
 ## Wichtigste Funde
 - **Fachfehler:** M01-022, M01-051, M01-106, M01-109 und M01-115 (Lauf 1). M02-009: Empfehlungen des BSI galten als verbindlich. M02-206: falsche Aussage zur gesetzlichen Bindefrist.
@@ -32,19 +37,22 @@ Eine Zeile je Änderung steht in `aenderungen.txt`, der Mangel je Frage in `fund
 - **Richtige Antworten abgelehnt:** M01-774, M01-955, M01-965, M02-207, M02-535, M03-743, M06-017, M06-998, M07-760 (352 von 585 richtig gerundeten Eingaben).
 - **Rechnungen:** In den Paketen F009–F048 stimmten alle Ergebnisse bis auf eine Prozentangabe (M03-119).
 - **Bewertung offener Antworten:** zu Unrecht abgelehnt 5 statt 41 von 120. Falsche Aussagen mit den richtigen Fachwörtern erkennt die App weiter nicht besser (23 von 94).
+- **Bewertung auf neuen Fragen (BW1):** Der Gewinn oben gilt nur für die 40 ergänzten Fragen. Auf 40 anderen ist die App weiter in 36 % der Fälle zu streng und erkennt 40 % der falschen Aussagen an. Von elf Verfahren half ohne Netz keines deutlich; eine KI lag im Test bei 0 bis 2 % (BR5).
+- **Geschlossene Fragetypen (BR3, BR4):** 28 Typen gemessen, 8 Fehler behoben, etwa „1.000 W“, das als 1 gelesen wurde.
+- **Lehrtext:** falsche Subnetz-Regel, falsche Backup-Tabelle, Abnahme ohne Unterschrift, ISO 9001 als Pflicht, AP2-Stoff ohne Kennzeichnung; berichtigt.
+- **Neu zum Lernen:** Tipp-Knopf, 80 Abkürzungen und 56 Fachbegriffe im Lexikon, Kurzseiten und Formelsammlung (noch nicht in der App).
 
 ## Was du entscheiden musst
-- Idee „KI bewertet Freitext“ besprechen, wenn alles durch ist; erst mit dem Testsatz messen, nichts gebaut (`offen.md`).
-- Zwei fast gleiche Fragenpaare: M03-003/M03-025 und M03-716/M03-741. Je eine löschen? (`offen.md`)
-- Blickwinkel am Bildschirm: 15–20° lassen oder auf die neue Regel (30–35°) umstellen? (`offen.md`)
-- OEM-Lizenz: Prüfungen erwarten „nicht übertragbar“, der BGH erlaubt den Weiterverkauf. Hinweis ergänzen? (`offen.md`)
-- Fast gleicher Schreibtischtest: M04-901/M04-940. Einen löschen? (`offen.md`)
-- Vier weitere fast gleiche Paare: M03-703/M03-971, M03-471/M03-973, M04-007/M04-313, M03-854/M03-933. Je eine löschen? (`offen.md`)
-- Fast gleiche Nachkalkulation: M07-921/M07-922. Eine löschen? (`offen.md`)
-- Beobachten: Die 20-Personen-Grenze für Datenschutzbeauftragte und die 72-Stunden-Meldefrist sollen sich ändern. Beides gilt am 22.12.2026 noch. (`offen.md`)
+Alle Punkte mit Belegen stehen in `offen.md`. Die wichtigsten:
+- 53 neue Fragen und sechs neue Fälle (FALL-10 bis FALL-15) freigeben?
+- KI als Prüfer für offene Antworten: deutlich genauer, braucht aber Netz und Geld. Nichts gebaut.
+- Soll eine Antwort nach geöffnetem Tipp weniger zählen? Heute zählt sie voll.
+- Pseudocode-Fragen in die Prüfungssimulation aufnehmen?
+- 51 ungenutzte Dateien löschen (WK2)?
+- M06-004: „12 Zeichen“ ist keiner der beiden BSI-Wege. Frage anpassen?
+- Beobachten: Die 20-Personen-Grenze für Datenschutzbeauftragte und die 72-Stunden-Meldefrist sollen sich ändern.
 - Ob der Zweig am Ende live geht.
 
 ## Noch ungeprüft
-- 45 Pakete: Lehrtext, Katalog, App, Regeln und Werkzeuge.
-- Punktelisten der offenen Fragen (P-Pakete). Bekannt: M01-733 wertet zwei verschiedene Risiken teils nur einmal, M01-774 wertet nur ganze Paare.
+- 83 Pakete: Punktelisten der offenen Fragen (P01–P08), Tipps, Prüfungssätze, App-Ausbau, Code, Sicherheit, Endprüfung.
 - Die Zweitprüfung aller geänderten Fragen steht noch aus.

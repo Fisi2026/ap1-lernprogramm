@@ -4441,7 +4441,7 @@
     ],
     "erklaerungKurz": "{s1} EUR + {g} % Gewinn = {s3|2} EUR netto; + 19 % Umsatzsteuer = {s5|2} EUR brutto je Stück.",
     "erklaerungLang": "Vom Bezugspreis geht es über den Gewinnzuschlag zum Nettopreis und über die Umsatzsteuer zum Bruttopreis.\n• Schritt 1: {menge*stk} EUR ÷ {menge} Stück = {s1} EUR je Stück.\n• Schritt 2: {s1} EUR × {g/100|2} = {s2|2} EUR Gewinnzuschlag.\n• Schritt 3: {s1} EUR + {s2|2} EUR = {s3|2} EUR netto.\n• Schritt 4: {s3|2} EUR × 0,19 ≈ {s4|2} EUR Umsatzsteuer.\n• Schritt 5: {s3|2} EUR + {s4|2} EUR = {s5|2} EUR brutto.\n• Typischer Fehler: Wer die Umsatzsteuer vom Bezugspreis rechnet, erhält {s3+s1*0.19|2} statt {s5|2} EUR.\nMerke: Gewinn auf den Bezugspreis, Umsatzsteuer auf den Nettoverkaufspreis.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Verkaufspreiskalkulation: Gewinnzuschlag und Umsatzsteuer",
+    "verweis": "Modul 02, Abschnitt 2.1 – Vom Einstandspreis zum Verkaufspreis",
     "variablen": {
       "menge": {
         "min": 10,
@@ -4507,7 +4507,7 @@
     ],
     "erklaerungKurz": "A kostet {s4|2} EUR je Stück, B {b} EUR; A ist um {s5|2} EUR je Stück günstiger, obwohl der Listenpreis höher ist.",
     "erklaerungLang": "Angebote sind erst über den Bezugspreis je Stück vergleichbar, nicht über den Listenpreis.\n• Schritt 1: {m} × {a} EUR = {m*a} EUR; × {1-ra/100|2} = {s1} EUR Zieleinkaufspreis.\n• Schritt 2: {s1} EUR × 0,98 = {s2|2} EUR Bareinkaufspreis.\n• Schritt 3: {s2|2} EUR + {f} EUR Fracht = {s3|2} EUR Bezugspreis.\n• Schritt 4: {s3|2} EUR ÷ {m} ≈ {s4|2} EUR je Stück.\n• Schritt 5: {b} EUR − {s4|2} EUR = {s5|2} EUR Vorteil für A. Bei B ist der Bezugspreis gleich dem Stückpreis.\n• Typischer Fehler: Wer nur die Listenpreise vergleicht, hält B für {a-b} EUR günstiger.\nMerke: Rabatt und Skonto abziehen, Fracht addieren, dann durch die Menge teilen.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation und Skonto",
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
     "variablen": {
       "m": {
         "min": 20,

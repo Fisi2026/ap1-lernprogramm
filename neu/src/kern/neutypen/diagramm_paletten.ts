@@ -26,6 +26,8 @@ interface KantenArt {
   umlKard?: boolean;
   /** So heisst der Name der Kante hier (Aktivitaet: Bedingung). Vorgabe „Name der Verbindung“. */
   nameTitel?: string;
+  /** Hinweis unter der Zeile, wenn „von“ und „nach“ eine feste Bedeutung haben. */
+  richtung?: string;
   /** Welche Knotenarten sie verbindet: [von, nach]. Ungerichtete Kanten nennen beide Reihenfolgen. */
   erlaubt: ReadonlyArray<readonly [string, string]>;
 }
@@ -92,10 +94,10 @@ const PALETTEN: ReadonlyMap<unknown, Palette> = new Map<unknown, Palette>([
     kanten: new Map([
       ["assoziation", { ...KLASSE_BEZIEHUNG, titel: "Assoziation", gerichtet: false }],
       /* von = das Teil, nach = das Ganze (dort sitzt die Raute). */
-      ["aggregation", { ...KLASSE_BEZIEHUNG, titel: "Aggregation" }],
-      ["komposition", { ...KLASSE_BEZIEHUNG, titel: "Komposition" }],
+      ["aggregation", { ...KLASSE_BEZIEHUNG, titel: "Aggregation", richtung: "von = Teil, nach = Ganzes (Raute)" }],
+      ["komposition", { ...KLASSE_BEZIEHUNG, titel: "Komposition", richtung: "von = Teil, nach = Ganzes (Raute)" }],
       /* von = die Unterklasse, nach = die Oberklasse (Pfeil mit Dreieck). */
-      ["vererbung", { titel: "Vererbung", gerichtet: true, kard: false, erlaubt: [["klasse", "klasse"]] }],
+      ["vererbung", { titel: "Vererbung", gerichtet: true, kard: false, richtung: "von = Unterklasse, nach = Oberklasse (Pfeil)", erlaubt: [["klasse", "klasse"]] }],
     ]),
   }],
 ]);

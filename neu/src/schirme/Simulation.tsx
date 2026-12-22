@@ -279,7 +279,7 @@ function Laufschirm({
               Fallaufgabe
             </div>
             <div className="text-[0.9375rem] font-medium">{String(frage.fallTitel)}</div>
-            <p className="mt-1 max-w-[80ch] text-[0.8125rem] leading-relaxed text-muted-foreground">
+            <p className="mt-1 max-w-[80ch] text-[0.8125rem] leading-relaxed whitespace-pre-line text-muted-foreground">
               {frage.fallSzenario}
             </p>
           </Card>

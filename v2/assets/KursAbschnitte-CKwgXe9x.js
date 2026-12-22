@@ -1,4 +1,4 @@
-import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{r as t,t as n}from"./jsx-runtime-BxN1YdH5.js";import{B as r,F as i,L as a,P as o,R as s,z as c}from"./index-BzuiNPU-.js";import{a as l,n as u}from"./spickzettel-CP8rRsYb.js";var d=e(t(),1),f=/(`[^`]+`)|\[([^\]]+)\]\(([^)\s]*)\)|<br\s*\/?>|<strong>(.*?)<\/strong>/g;function p(e){let t=/^#(\d)(\d)-/.exec(e);return t?`${t[1]}.${t[2]}`:null}function m(e){let t=[],n=0;f.lastIndex=0;for(let r=f.exec(e);r;r=f.exec(e))if(r.index>n&&t.push(...l(e.slice(n,r.index))),n=r.index+r[0].length,r[1]!==void 0)t.push({art:`code`,text:r[1].slice(1,-1)});else if(r[2]!==void 0){let e=r[3]??``;e.startsWith(`#`)?t.push({art:`link`,text:r[2],href:e,abschnitt:p(e)}):t.push({art:`text`,text:r[2]})}else r[4]===void 0?t.push({art:`umbruch`}):t.push({art:`fett`,text:r[4]});return n<e.length&&t.push(...l(e.slice(n))),t}var h=/\s*\{#[^}]*\}\s*$/;function g(e,t){let n=/^(\d)\.(\d)\s/.exec(e);return t===2&&n?`kurs-${n[1]}-${n[2]}`:null}function _(e){let t=e.map(e=>e.trim().replace(/^\|/,``).replace(/\|\s*$/,``).split(`|`).map(e=>e.trim()));return{art:`tabelle`,kopf:(t[0]??[]).map(m),zeilen:t.slice(2).map(e=>e.map(m))}}function v(e){return/^[ \t]*/.exec(e)[0].replace(/\t/g,`    `).length}var y=/^\s*[-*]\s+\S/,b=/^\s*\d+\.\s+\S/,x=/^\s*\|/,S=/^\s*$|^\s*-{3,}\s*$|^\s*```|^\s*<\/?details|^#{1,6}\s|^>|^\s*[-*]\s+\S|^\s*\d+\.\s+\S|^\s*\|/;function C(e,t){let n=/^\s*```\s*(\S*)\s*$/.exec(e[t]);if(!n)return null;let r=t+1;for(;r<e.length&&!/^\s*```\s*$/.test(e[r]);)r++;return{block:{art:`code`,sprache:n[1]??``,text:e.slice(t+1,r).join(`
+import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{r as t,t as n}from"./jsx-runtime-BxN1YdH5.js";import{B as r,F as i,L as a,P as o,R as s,z as c}from"./index-UsKXy7t3.js";import{a as l,n as u}from"./spickzettel-Bg9SJLxy.js";var d=e(t(),1),f=/(`[^`]+`)|\[([^\]]+)\]\(([^)\s]*)\)|<br\s*\/?>|<strong>(.*?)<\/strong>/g;function p(e){let t=/^#(\d)(\d)-/.exec(e);return t?`${t[1]}.${t[2]}`:null}function m(e){let t=[],n=0;f.lastIndex=0;for(let r=f.exec(e);r;r=f.exec(e))if(r.index>n&&t.push(...l(e.slice(n,r.index))),n=r.index+r[0].length,r[1]!==void 0)t.push({art:`code`,text:r[1].slice(1,-1)});else if(r[2]!==void 0){let e=r[3]??``;e.startsWith(`#`)?t.push({art:`link`,text:r[2],href:e,abschnitt:p(e)}):t.push({art:`text`,text:r[2]})}else r[4]===void 0?t.push({art:`umbruch`}):t.push({art:`fett`,text:r[4]});return n<e.length&&t.push(...l(e.slice(n))),t}var h=/\s*\{#[^}]*\}\s*$/;function g(e,t){let n=/^(\d)\.(\d)\s/.exec(e);return t===2&&n?`kurs-${n[1]}-${n[2]}`:null}function _(e){let t=e.map(e=>e.trim().replace(/^\|/,``).replace(/\|\s*$/,``).split(`|`).map(e=>e.trim()));return{art:`tabelle`,kopf:(t[0]??[]).map(m),zeilen:t.slice(2).map(e=>e.map(m))}}function v(e){return/^[ \t]*/.exec(e)[0].replace(/\t/g,`    `).length}var y=/^\s*[-*]\s+\S/,b=/^\s*\d+\.\s+\S/,x=/^\s*\|/,S=/^\s*$|^\s*-{3,}\s*$|^\s*```|^\s*<\/?details|^#{1,6}\s|^>|^\s*[-*]\s+\S|^\s*\d+\.\s+\S|^\s*\|/;function C(e,t){let n=/^\s*```\s*(\S*)\s*$/.exec(e[t]);if(!n)return null;let r=t+1;for(;r<e.length&&!/^\s*```\s*$/.test(e[r]);)r++;return{block:{art:`code`,sprache:n[1]??``,text:e.slice(t+1,r).join(`
 `)},weiter:r+1}}function w(e,t){let n=e[t];if(!/^\s*<details[^>]*>\s*(<summary>.*)?$/.test(n))return null;let r=1,i=t+1;for(;i<e.length&&(/<details[^>]*>/.test(e[i])&&r++,!(/<\/details>/.test(e[i])&&(r--,r===0)));)i++;let a=n.replace(/^\s*<details[^>]*>\s*/,``),o=[...a?[a]:[],...e.slice(t+1,i)],s=[],c=o.findIndex(e=>/^\s*<summary>/.test(e));return c>=0&&(s=m((/<summary>(.*?)(<\/summary>|$)/.exec(o[c])?.[1]??``).trim()),o=[...o.slice(0,c),...o.slice(c+1)]),{block:{art:`details`,titel:s,kinder:N(o.join(`
 `))},weiter:i+1}}function T(e,t){let n=/^(#{1,6})\s+(.*)$/.exec(e[t]);if(!n)return null;let r=n[2].replace(h,``).trim(),i=n[1].length;return{block:{art:`ueberschrift`,ebene:i,teile:m(r),id:g(r,i)},weiter:t+1}}function E(e,t){if(!/^>/.test(e[t]))return null;let n=u(e,t,/^>/);return{block:{art:`zitat`,zeilen:n.map(e=>m(e.replace(/^>\s?/,``)))},weiter:t+n.length}}function D(e,t){if(!x.test(e[t]))return null;let n=u(e,t,x);return{block:_(n),weiter:t+n.length}}function O(e,t,n){return e!==void 0&&(t.test(e)||/^\s+\S/.test(e)&&n)}function k(e,t){let n=e[t],r=y.test(n);if(!r&&!b.test(n))return null;let i=r?y:b,a=v(n),o=[],s=r?1:Number(/^\s*(\d+)\./.exec(n)[1]),c=t;for(;c<e.length;){let t=e[c];if(/^\s*<\/?details/.test(t))break;if(/^\s*$/.test(t)){if(!O(e[c+1],i,o.length>0))break;c++}else if(y.test(t)||b.test(t)){let e=Math.max(0,Math.round((v(t)-a)/2));o.push({ebene:e,teile:m(t.replace(/^\s*(?:[-*]|\d+\.)\s+/,``))}),c++}else if(/^\s+\S/.test(t)&&o.length){let e=o[o.length-1];e.teile=[...e.teile,{art:`text`,text:` `},...m(t.trim())],c++}else break}return{block:{art:`liste`,geordnet:!r,start:s,punkte:o},weiter:c}}function A(e,t){let n=t+1;for(;n<e.length&&!S.test(e[n]);)n++;let r=[];return e.slice(t,n).forEach((e,t)=>{t>0&&!/^\s*<br/.test(e)&&r.push({art:`text`,text:` `}),r.push(...m(e.trim()))}),{block:{art:`absatz`,teile:r},weiter:n}}var j=[M,C,w,T,E,k,D,A];function M(e,t){return/^\s*-{3,}\s*$/.test(e[t])?{block:{art:`trenner`},weiter:t+1}:null}function N(e){let t=e.replace(/\r\n?/g,`
 `).split(`
@@ -25,9 +25,10 @@ Fragenkomplex 01 (Taxonomiestufe: kennen, beurteilen, anwenden können). Projekt
 
 ### Merkmale eines Projektes
 
-Ein Projekt ist durch folgende Charakteristika definiert — sie stammen aus der
-**DIN 69901**, der deutschen Norm für Projektmanagement, und werden in der Prüfung oft
-ausdrücklich danach gefragt:
+Ein Projekt ist durch folgende Charakteristika definiert. Grundlage ist die
+**DIN 69901**, die deutsche Norm für Projektmanagement; in der Prüfung wird oft
+ausdrücklich nach diesen Merkmalen gefragt. Nur die Komplexität steht nicht in der Definition der Norm,
+sie wird aber meist als weiteres Merkmal mitgenannt:
 - **Einmaligkeit**: Kein Serienprodukt, jedes Projekt ist einzigartig
 - **Zielvorgabe**: Klare, definierte Ziele (z. B. „Netzwerk in Zweigstelle einrichten")
 - **Zeitliche Begrenzung**: Festgelegte Start- und Endtermine
@@ -38,9 +39,9 @@ ausdrücklich danach gefragt:
 ### Projektplanung mit Strukturplan, Netzplan und Gantt-Diagramm
 
 #### Strukturplan
-- Hierarchische Zerlegung des Gesamtprojekts in Arbeitspakete (Work Breakdown Structure, WBS)
+- Der **Projektstrukturplan (PSP)** zerlegt das Gesamtprojekt schrittweise in Arbeitspakete (englisch Work Breakdown Structure, WBS)
 - Ermöglicht Übersicht, Kostenschätzung, Ressourcenverteilung
-- Baumstruktur: Projekt → Phasen → Arbeitspakete → Tätigkeiten
+- Baumstruktur: Projekt → Teilprojekte oder Phasen → Arbeitspakete. Die einzelnen Tätigkeiten stehen in der Beschreibung des Arbeitspakets, nicht im Baum
 - **Arbeitspaket:** die unterste Ebene des PSP, die nicht weiter zerlegt wird. Es hat ein festgelegtes Ergebnis, einen Verantwortlichen, einen Termin und einen geschätzten Aufwand – darauf bauen Kostenplanung und Netzplan auf.
 - **Gliederungsarten:** objektorientiert (nach Bestandteilen des Ergebnisses, z. B. Server, Netzwerk, Clients), funktionsorientiert (nach Tätigkeiten, z. B. Beschaffen, Installieren, Testen), phasenorientiert (nach Projektphasen, z. B. Analyse, Umsetzung, Abnahme). Gemischte Formen sind üblich.
 - **Codierung:** Jedes Element erhält eine Nummer nach seiner Lage im Baum (z. B. 2.3 = drittes Arbeitspaket im zweiten Teilprojekt).
@@ -51,12 +52,12 @@ Zur **Terminplanung** werden folgende Parameter berechnet:
 
 | Parameter | Bedeutung |
 |-----------|-----------|
-| **FAZ** | Frühester Anfangszeitpunkt (Vorwärtsrechnung) |
+| **FAZ** | Frühester Anfangszeitpunkt (Vorwärtsrechnung) = größter FEZ aller Vorgänger; ohne Vorgänger 0 |
 | **FEZ** | Frühester Endzeitpunkt (FEZ = FAZ + Dauer) |
-| **SAZ** | Spätester Anfangszeitpunkt (Rückwärtsrechnung) |
-| **SEZ** | Spätester Endzeitpunkt |
+| **SAZ** | Spätester Anfangszeitpunkt (Rückwärtsrechnung; SAZ = SEZ − Dauer) |
+| **SEZ** | Spätester Endzeitpunkt = kleinster SAZ aller Nachfolger; beim letzten Vorgang = Projektende |
 | **GP** | Gesamtpuffer = SAZ − FAZ (oder SEZ − FEZ) |
-| **FP** | Freier Puffer = FAZ(Nachfolger) − FEZ(aktuell) |
+| **FP** | Freier Puffer = FAZ(Nachfolger) − FEZ(aktuell); bei mehreren Nachfolgern zählt der kleinste FAZ |
 
 **Kritischer Weg (KW), auch kritischer Pfad (englisch *critical path*):** Kette von Vorgängen ohne Pufferzeit (GP = 0); bestimmt die Gesamtprojektdauer. ⚠️ **Beide Bezeichnungen meinen dasselbe** und kommen in Prüfungsaufgaben nebeneinander vor.
 
@@ -66,6 +67,11 @@ Zur **Terminplanung** werden folgende Parameter berechnet:
 - Kürzung von Teilaufgaben (Scope Management): Umfang verringern oder Teile in eine spätere Ausbaustufe verschieben – nur in Absprache mit dem Auftraggeber
 - Lässt sich der Termin nicht halten: den Auftraggeber frühzeitig informieren und einen neuen Termin vereinbaren
 - ⚠️ **Nur Maßnahmen an Vorgängen des kritischen Wegs verkürzen die Projektdauer.** Wer einen Vorgang mit Puffer beschleunigt, gewinnt keinen Tag.
+
+⚠️ **Typische Fallen beim Netzplan:**
+- Bei mehreren Vorgängern den kleinsten statt den **größten** FEZ nehmen (vorwärts).
+- Bei mehreren Nachfolgern den größten statt den **kleinsten** SAZ nehmen (rückwärts).
+- Die Dauern aller Vorgänge addieren: Die Projektdauer ist der größte FEZ, nicht die Summe.
 
 #### Gantt-Diagramm
 - Balkendiagramm: y-Achse = Vorgänge, x-Achse = Zeit
@@ -151,14 +157,15 @@ Zur **Terminplanung** werden folgende Parameter berechnet:
 - **Sprint**: Iterative Arbeitsblöcke (typisch 1–4 Wochen)
 - **Product Owner**: Verwaltet Anforderungen, priorisiert Features
 - **Scrum Master**: Prozessverantwortlicher, moderiert Rituale
-- **Entwicklungsteam**: Umsetzt Features
+- **Entwicklungsteam** (seit dem Scrum Guide 2020 „Developer“): setzt die Features um und organisiert sich dabei selbst
 - **Product Backlog**: Alle Anforderungen und Verbesserungen
 - **Sprint Backlog**: Aufgaben für aktuellen Sprint
+- **Sprint Planning**: Zu Beginn des Sprints legt das Team fest, welche Aufgaben es übernimmt und wie es sie umsetzt
 - **Daily (Daily Standup)**: Täglich 15 Min Austausch (Was habe ich gemacht? Was mache ich heute? Wo stecke ich fest?)
-- **Sprint Review**: Demonstrationen von fertigen Inkrementen
+- **Sprint Review**: Das Team zeigt am Ende des Sprints das fertige Teilergebnis (**Inkrement**) und holt Rückmeldung ein
 - **Sprint Retrospektive**: Team reflektiert Verbesserungspotenzial
 
-**Merkmale:** Flexibel, iterativ; Anforderungen können sich ändern; regelmäßiges Feedback; kürzere Time-to-Market.
+**Merkmale:** Flexibel, iterativ; Anforderungen können sich ändern; regelmäßiges Feedback; ein nutzbares Ergebnis ist früher beim Kunden (kürzere *Time-to-Market*).
 
 **Vergleich:**
 | Aspekt | Wasserfall | Scrum |
@@ -212,7 +219,7 @@ Ein Einführungsplan ordnet jede Aufgabe einer Phase zu. Beispiel: Werkstattsoft
 
 - **GP = SAZ − FAZ**: Gesamtpuffer aus Spätestem und Frühestem Anfang
 - **Kritischer Weg = Longest Path**: Längste ununterbrochene Vorgangskette bestimmt Projektdauer
-- **SMART-Ziele** sind nicht verhandelbar in Projekten
+- **SMART-Ziele**: Erst Messgröße und Termin machen ein Ziel überprüfbar
 - **Wasserfall = planbar; Scrum = flexibel**
 
 ### Selbsttest
@@ -255,7 +262,7 @@ Eine Machbarkeitsanalyse (Feasibility Study) prüft vier zentrale Dimensionen:
 
 2. **Wirtschaftliche Machbarkeit:**
    - Liegen geschätzte Kosten unter dem Budget?
-   - Amortisiert sich die Investition (ROI, Return on Investment)?
+   - Lohnt sich die Investition? Amortisationszeit = Dauer, bis sie sich bezahlt macht; ROI (Return on Investment) = Gewinn im Verhältnis zum eingesetzten Geld
    - Welche Kostenrisiken bestehen?
 
 3. **Organisatorische Machbarkeit:**
@@ -327,10 +334,13 @@ zwei plausible Ursachen, dann die Lehre für die nächste Vorkalkulation.**
 Implementierung waren aufwändiger, die Schulung effizienter als erwartet.
 ⚠️ **11 % sind keine Kleinigkeit:** Als Faustregel gilt eine Abweichung bis etwa **5 %** als
 tolerierbar (siehe Modul 07, Abschnitt 7.7). Hier gehören die Ursachen in die Lessons Learned und
-in die nächste Vorkalkulation — die Ist-Stunden für die Implementierung lagen 25 % über der Schätzung (75 h statt 60 h).
+in die nächste Vorkalkulation — die Iststunden für die Implementierung lagen 25 % über der Schätzung (75 h statt 60 h).
 ⚠️ **Nachrechnen ist der Sinn der Übung:** Die Gesamtkosten sind die **Summe der Positionen**
 (3.825 + 2.400 + 6.375 + 1.500), die Abweichung ihre Differenz zur Vorkalkulation
 (14.100 − 12.700). Wer die Summenzeile nicht nachrechnet, übernimmt jeden Fehler darin.
+
+⚠️ **Typische Falle bei der Prozentzahl:** Geteilt wird durch den **Planwert** aus der Vorkalkulation, nicht durch die tatsächlichen Kosten:
+1.400 € ÷ 12.700 € × 100 = 11,0 %. Ein Plus heißt teurer als geplant, ein Minus günstiger.
 
 ### Aufgabenpriorisierung: die Eisenhower-Matrix
 
@@ -453,12 +463,12 @@ Die Tabelle ist die Faustregel für die Prüfung; in der Praxis zählt zusätzli
 
 2. **Ein Projekt hat geplante Kosten von 50.000 € und tatsächliche Kosten von 48.000 €. Ist das ein Erfolg?**
    <details><summary>Lösung anzeigen</summary>
-   Ja, monetär: 4 % unter Budget ist eine positive Abweichung. Aber die Qualität muss geprüft werden: War Scope vollständig? Wurde Zeit gespart oder wurde qualitativ geschnitten? Nachkalkulation allein sagt nicht alles.
+   Ja, monetär: Die Kosten liegen 4 % unter dem Budget (2.000 € ÷ 50.000 €), das ist günstig. Aber die Qualität muss geprüft werden: Wurde der vereinbarte Umfang (Scope) vollständig geliefert? Wurde an der Qualität gespart? Nachkalkulation allein sagt nicht alles.
    </details>
 
 3. **Ein IT-Manager (hoher Einfluss, hohes Interesse) hat Zweifel am Projekt. Welche Strategie wählst du?**
    <details><summary>Lösung anzeigen</summary>
-   Der Manager gehört zur Kategorie „Manage" (Power-Interest-Grid). Strategie: **Intensive Kommunikation**, regelmäßige Updates, aktive Einbindung in Entscheidungen, Bedenken ernst nehmen und lösungsorientiert adressieren. Ziel: Überzeugung und aktive Unterstützung.
+   Der Manager gehört zum Feld „Eng managen“ (Einfluss/Interesse-Matrix). Strategie: **Intensive Kommunikation**, regelmäßige Updates, aktive Einbindung in Entscheidungen, Bedenken ernst nehmen und lösungsorientiert adressieren. Ziel: Überzeugung und aktive Unterstützung.
    </details>
 
 4. **Wie priorisierst du zwei Risiken: R1 (E=4, S=3) und R2 (E=2, S=5)?**
@@ -510,7 +520,7 @@ Professionelle Kundenkommunikation ist Basis aller IT-Serviceaufgaben:
 
 ### Ticketsystem & Ticket-Lebenszyklus
 
-Ein Ticketsystem (z. B. Jira Service Desk, osTicket, Zendesk) strukturiert Support-Anfragen:
+Ein Ticketsystem (z. B. Jira Service Management, osTicket, Zendesk) strukturiert Support-Anfragen:
 
 **Ticket-Lebens­zyklus (Standard):**
 
@@ -544,15 +554,17 @@ Ein Ticketsystem (z. B. Jira Service Desk, osTicket, Zendesk) strukturiert Suppo
 
 KI ermöglicht Automatisierung und Effizienzsteigerung:
 
-- **Chatbots**: Automatisierte Beantwortung häufiger Fragen (FAQ), Ticket-Erstellung ohne Umschweife
+- **Chatbots**: Automatisierte Beantwortung häufiger Fragen (FAQ), legen auf Wunsch gleich ein Ticket an
 - **Automatische Ticket-Klassifizierung**: KI erkennt Ticket-Kategorie, priorisiert und leitet an passende Warteschlange
-- **Predictive Ticketing**: KI vorhersagt ähnliche Probleme, schlägt Lösungsmuster vor
+- **Predictive Ticketing**: KI sagt anhand früherer Tickets voraus, welche Störungen bald auftreten, und schlägt Lösungen vor
 - **Wissensbase-Integration**: KI durchsucht Lösungsdatenbank, präsentiert passende Artikel
 - **Stimmungsanalyse (Sentiment Analysis)**: erkennt Anzeichen von Kundenfrust im Ticket-Text (unsicher, z. B. bei Ironie) und eskaliert kritische Fälle an Menschen – Frust wird nur begrenzt zuverlässig erkannt und nicht verstanden, Empathie fehlt der KI
 
 **Vorsicht:** KI (Künstliche Intelligenz) ersetzt nicht die persönliche Kommunikation bei komplexen Problemen; Datenschutz beachten (DSGVO): Personenbezogene Daten gehen nur nach **Datenminimierung** und nur mit **Auftragsverarbeitungsvertrag** an einen externen KI-Dienst; keine sensiblen Kundendaten in öffentliche KI-APIs, sonst intern verarbeiten.
 
 ### Support-Levels: First-, Second-, Third-Level-Support
+
+Die Zeiten und Anteile unten sind grobe Richtwerte. Verbindliche Zeiten legt der Betrieb fest, z. B. im SLA (Service Level Agreement, vereinbarte Servicequalität).
 
 **First-Level-Support (1st-Line, L1):**
 - Erste Kontaktperson des Kunden (Helpdesk)
@@ -570,7 +582,7 @@ KI ermöglicht Automatisierung und Effizienzsteigerung:
 
 **Third-Level-Support (3rd-Line, L3):**
 - Entwickler, Architekten, Hersteller-Support (Vendor Support)
-- **Aufgaben:** Entwicklung neuer Hotfixes, Architektur-Änderungen, Koordination mit Herstellern
+- **Aufgaben:** Entwicklung neuer Hotfixes (schnelle Fehlerkorrekturen), Architektur-Änderungen, Koordination mit Herstellern
 - **Eskalationskriterien:** Kritische Fehler, neue Probleme ohne Lösung in der Datenbank
 - **Kompetenz:** Höchste technische Expertise, Systemkompetenz
 - **Anteil:** ~5–10 % der Tickets
@@ -636,7 +648,7 @@ Datenträgers Firmendaten sichern und **sicher löschen** – oder den Datenträ
 
 ### Merksätze
 
-- **L1 = Gatekeeper:** Filtert 60–70 % der Tickets, nur schwierige eskalieren
+- **L1 = erste Anlaufstelle:** löst den größten Teil der Tickets selbst (Richtwert 60–70 %) und gibt nur schwierige weiter
 - **Ticketsystem = goldenes Gedächtnis:** Jedes Problem wird dokumentiert; nächstes Mal schneller lösen
 - **Priorität zuerst:** Kritische Tickets vor Nice-to-Have, sonst Chaos
 - **KI hilft, ersetzt aber nicht:** Automatisierung für Routine, Mensch für Empathie und Komplexes
@@ -656,7 +668,7 @@ Datenträgers Firmendaten sichern und **sicher löschen** – oder den Datenträ
 
 3. **Wann eskaliert man vom First-Level zum Second-Level?**
    <details><summary>Lösung anzeigen</summary>
-   Wenn nach **15–30 Minuten** kein Erfolg oder es geht über Basis-Troubleshooting hinaus (z. B. Systemkonfiguration, Fehleranalyse in Logs, Hardware-Defekt). Kriterium: L1 kann es nicht lösen und es erfordert Spezial-Wissen.
+   Wenn nach **15–30 Minuten** (Richtwert) keine Lösung gefunden ist oder das Problem über die einfache Fehlersuche hinausgeht (z. B. Systemkonfiguration, Fehleranalyse in Logs, Hardware-Defekt). Kriterium: L1 kann es nicht lösen und es erfordert Spezial-Wissen.
    </details>
 
 4. **Ein Chatbot-System klassifiziert automatisch Tickets. Welche Grenzen hat dieses System?**
@@ -707,7 +719,7 @@ Marktformen beschreiben die Struktur und Wettbewerbsintensität eines Marktes au
 
 **Polypol (Polypoly)**
 - Viele Anbieter, viele Nachfrager
-- Vollständiger Wettbewerb, Anbieter nimmt Marktpreis
+- Vollständiger Wettbewerb: Kein einzelner Anbieter kann den Preis bestimmen, jeder muss sich am Marktpreis ausrichten
 - Beispiel IT: IT-Dienstleistungen, Softwareentwicklung, Systemintegration (regional fragmentiert)
 
 **Raster nach beiden Marktseiten** (Anbieter × Nachfrager):
@@ -731,16 +743,16 @@ Wenige Anbieter gegen viele Nachfrager sind das Oligopol (siehe oben). Das Monop
 
 **Abgrenzung:**
 - **Demografisch:** Alter, Geschlecht, Einkommen, Unternehmensgröße
-- **Psychografisch:** Werte, Lebensstil, Technikafinität
+- **Psychografisch:** Werte, Lebensstil, Technikaffinität (Interesse an Technik)
 - **Verhaltensbezogen:** Kaufverhalten, Loyalität, Nutzungshäufigkeit
 - **Geografisch:** Region, Standort, Einzugsgebiet (z. B. Betriebe im Umkreis von 50 km für Vor-Ort-Service)
 
-**Geschäftskunden und Privatkunden:** B2B-Kunden (Unternehmen, Behörden) kaufen nach Wirtschaftlichkeit, oft mit mehreren Entscheidern und festen Beschaffungswegen; B2C-Kunden (Privatpersonen) entscheiden meist allein und stärker nach Preis und Bedienkomfort.
+**Geschäftskunden und Privatkunden:** B2B-Kunden (*Business-to-Business*: Unternehmen, Behörden) kaufen nach Wirtschaftlichkeit, oft mit mehreren Entscheidern und festen Beschaffungswegen; B2C-Kunden (*Business-to-Consumer*: Privatpersonen) entscheiden meist allein und stärker nach Preis und Bedienkomfort.
 
-**Abgrenzung heißt auch: festlegen, wer NICHT zur Zielgruppe gehört.** Wer alle ansprechen will, erreicht keinen gezielt. Ein Systemhaus mit Vor-Ort-Service grenzt z. B. Großkonzerne mit eigener IT-Abteilung und Privatkunden aus und spricht KMU in der Region an – Werbung, Angebot und Sprache richten sich dann nach dieser Gruppe.
+**Abgrenzung heißt auch: festlegen, wer NICHT zur Zielgruppe gehört.** Wer alle ansprechen will, erreicht keinen gezielt. Ein Systemhaus mit Vor-Ort-Service grenzt z. B. Großkonzerne mit eigener IT-Abteilung und Privatkunden aus und spricht KMU (kleine und mittlere Unternehmen) in der Region an – Werbung, Angebot und Sprache richten sich dann nach dieser Gruppe.
 
 **Beispiel:** IT-Systemintegrator betreut
-- **Zielgruppe A:** KMUs (Kleine und Mittlere Unternehmen) mit 20–100 Mitarbeitern, Kaufkraft 5.000–20.000 EUR p.a. für IT
+- **Zielgruppe A:** KMUs (Kleine und Mittlere Unternehmen) mit 20–100 Mitarbeitern, Kaufkraft 5.000–20.000 EUR pro Jahr für IT
 - **Zielgruppe B:** Großunternehmen ab 500 Mitarbeitern, Kaufkraft 100.000+ EUR, Anforderung: SLAs (Service Level Agreements)
 
 ### Quantitative und qualitative Angebotsbewertung
@@ -751,9 +763,11 @@ Wenige Anbieter gegen viele Nachfrager sind das Oligopol (siehe oben). Das Monop
 - **TCO (Total Cost of Ownership):** Gesamtkostenbetrachtung über Lebenszyklus (Kauf + Betrieb + Wartung + Entsorgung)
 
 **Qualitativ (subjektiv, nicht direkt messbar):**
-- **Service:** Support-Qualität, Reaktionszeit, Erreichbarkeit
-- **Qualität:** Zuverlässigkeit, Fehlerrate, Haltbarkeit
+- **Service:** Qualität des Supports, Freundlichkeit und Kompetenz am Telefon
+- **Qualität:** Eindruck von Zuverlässigkeit, Verarbeitung und Bedienbarkeit
 - **Referenzen:** Kundenerfahrungen, Bewertungen, Fallstudien
+
+⚠️ **Typische Falle:** Entscheidend ist, ob eine Zahl dahintersteht, nicht das Thema. „Guter Support" ist qualitativ, „Reaktionszeit höchstens 4 Stunden" oder „3 Jahre Garantie" ist quantitativ.
 
 **Beispiel:** Vergleich zweier Netzwerk-Switches
 | Kriterium | Angebot A | Angebot B |
@@ -764,7 +778,7 @@ Wenige Anbieter gegen viele Nachfrager sind das Oligopol (siehe oben). Das Monop
 | Support | Mo–Fr 9–17 Uhr | 24/7 |
 | Referenzen | 2 bekannte Kunden | 15+ DAX-Unternehmen |
 
-**Bewertung:** Angebot B ist teurer, aber qualitativ höherwertig → bei kritischen Systemen vorteilhaft.
+**Bewertung:** Angebot B ist teurer, bietet aber mehr: längere Garantie, kürzere Lieferzeit, Support rund um die Uhr, mehr Referenzen → bei kritischen Systemen vorteilhaft.
 
 **Zusammenführen:** Quantitative Kriterien lassen sich direkt vergleichen (z. B. Bezugspreis nach Rabatt und Skonto), qualitative nicht. Damit beide in eine Entscheidung eingehen, werden sie in einer **Nutzwertanalyse** gewichtet und mit Punkten bewertet (Abschnitt 2.5). Wer nur den Preis vergleicht, übersieht Service und Zuverlässigkeit.
 
@@ -775,12 +789,15 @@ Der Listenpreis taugt dafür nicht — er sagt nichts über Rabatt, Skonto und F
 vergleichbare Wert ist der **Bezugspreis** (auch **Einstandspreis**): der Betrag, mit dem die Ware
 am Ende im Lager liegt.
 
+Gerechnet wird **ohne Umsatzsteuer** (netto), denn ein Unternehmen bekommt sie in der Regel als Vorsteuer
+vom Finanzamt zurück. Steht im Angebot ein Bruttopreis, zuerst die Umsatzsteuer herausrechnen: bei 19 % durch 1,19 teilen.
+
 **Das Stufenschema — immer in dieser Reihenfolge:**
 
 | Stufe | Rechenschritt | Was sie bedeutet |
 |---|---|---|
 | **Listeneinkaufspreis** | | Preis aus der Preisliste des Lieferanten, ohne jeden Abzug |
-| − **Rabatt** | z. B. 20 % vom Listenpreis | Preisnachlass auf den Listenpreis, z. B. **Mengen**-, **Treue**- oder **Handelsrabatt** (z. B. 10 % für Großkunden): gibt es für die Bestellung bzw. die Geschäftsbeziehung, unabhängig vom Zahlungszeitpunkt – nicht zu verwechseln mit Skonto |
+| − **Rabatt** | z. B. 20 % vom Listenpreis | Preisnachlass auf den Listenpreis, z. B. **Mengenrabatt** (z. B. 10 % für Großkunden), **Treuerabatt** oder **Handelsrabatt** (für Wiederverkäufer): gibt es für die Bestellung bzw. die Geschäftsbeziehung, unabhängig vom Zahlungszeitpunkt – nicht zu verwechseln mit Skonto |
 | = **Zieleinkaufspreis** | | Preis nach Rabatt, noch vor Skonto |
 | − **Skonto** | z. B. 2 % vom Zieleinkaufspreis | **Zahlungs**ermäßigung: gibt es nur bei schneller Zahlung |
 | = **Bareinkaufspreis** | | der Betrag, der tatsächlich überwiesen wird |
@@ -819,13 +836,21 @@ Zinssatz  =  --------------  ×  --------------------------------  ×  100
              100 − Skontosatz    Zahlungsziel − Skontofrist
 \`\`\`
 
+**Zahlungsziel** heißt: bis zu diesem Tag muss spätestens gezahlt sein. **Skontofrist** heißt: bis dahin gibt es den Abzug.
+
 **Beispiel:** 2 % Skonto in 10 Tagen, 50 Tage netto → Kreditdauer 50 − 10 = **40 Tage**.
-2 ÷ 98 × 360 ÷ 40 × 100 = **18,4 % p. a.**
+2 ÷ 98 × 360 ÷ 40 × 100 = **18,4 % p. a.** (*per annum*, pro Jahr)
 ⚠️ **Das ×100 nicht vergessen** — ohne es steht dort 0,18 statt 18,4.
 
 ⚠️ **Ein Bankkredit zu 7 % ist billiger als 18,4 %.** Deshalb lautet die IHK-Antwort in solchen
 Fällen fast immer: **Skonto ziehen, notfalls den Bankkredit dafür aufnehmen.** Nur wenn der
 Skontovorteil unter den Kreditzinsen liegt, lohnt sich das Zahlungsziel.
+
+**Derselbe Vergleich in Euro:** Rechnung 10.000,00 EUR, 3 % Skonto in 10 Tagen, sonst 30 Tage netto, Kredit zu 9 %.
+1. Skonto: 10.000,00 × 3 % = **300,00 EUR**
+2. Zahlbetrag, so hoch muss der Kredit sein: 10.000,00 − 300,00 = 9.700,00 EUR
+3. Kreditzinsen für 20 Tage: 9.700,00 × 9 % × 20 ÷ 360 = **48,50 EUR**
+4. Vorteil: 300,00 − 48,50 = **251,50 EUR**
 
 ### Vom Einstandspreis zum Verkaufspreis
 
@@ -840,7 +865,11 @@ Wer die Ware weiterverkauft, rechnet in dieselbe Richtung weiter:
 | = **Bruttoverkaufspreis** | **5.979,75** |
 
 ⚠️ **Der Gewinnzuschlag wird auf den Bezugspreis gerechnet, die Umsatzsteuer auf den
-Nettoverkaufspreis.** Wer die USt auf den Bezugspreis rechnet, verschenkt den Gewinn.
+Nettoverkaufspreis.** Wer die USt auf den Bezugspreis rechnet, weist zu wenig Umsatzsteuer aus.
+
+Das ist das verkürzte Schema. In der ausführlichen Handelskalkulation kommen vor dem Gewinn noch die
+**Handlungskosten** dazu (z. B. Miete, Löhne): Bezugspreis + Handlungskosten = **Selbstkosten**. Der Gewinnzuschlag
+wird dann auf die Selbstkosten gerechnet. Welches Schema gilt, steht in der Aufgabe.
 
 **Zusammenhang mit der Nachkalkulation:** Die Bezugskalkulation rechnet **vor** dem Kauf, die
 Nachkalkulation (Modul 07, Abschnitt 7.7) rechnet **nach** dem Auftrag nach, ob die Annahmen
@@ -864,22 +893,23 @@ erst dort — im Kostenerreichungsgrad (Ist ÷ Soll × 100 %).
 - **Käufermarkt:** Angebot > Nachfrage → Preise sinken, Käufer hat die Macht. **Verkäufermarkt:** Nachfrage > Angebot → Preise steigen, Verkäufer hat die Macht.
 - **Li-Ra-Zi-Sk-Ba-Be-Be:** **Li**stenpreis − **Ra**batt = **Zi**eleinkaufspreis − **Sk**onto = **Ba**reinkaufspreis + **Be**zugskosten = **Be**zugspreis
 - **Rabatt = Menge, Skonto = Schnelligkeit.** Der Rabatt hängt an der Bestellung, das Skonto am Zahlungstag.
-- **Skonto immer vom Zieleinkaufspreis**, nie vom Listenpreis — sonst rechnet man den Rabatt doppelt.
+- **Skonto immer vom Zieleinkaufspreis**, nie vom Listenpreis — sonst rechnet man Skonto auch auf den Rabattbetrag, den man gar nicht bezahlt.
 
 ### Selbsttest
 
-**1. Ein Softwareunternehmen bietet ERP-Systeme an. Der Markt wird von 3–4 großen Herstellern beherrscht (SAP, Oracle, Infor, Workday). Welche Marktform liegt vor?**
+**1. Ein Softwareunternehmen bietet ERP-Systeme an (Programme, die alle Abläufe eines Unternehmens steuern). Der Markt wird von 3–4 großen Herstellern beherrscht (SAP, Oracle, Infor, Workday). Welche Marktform liegt vor?**
 
 <details>
 <summary>Lösung anzeigen</summary>
 **Oligopol** — wenige Anbieter (3–4) mit großer Marktmacht, beeinflussen sich gegenseitig strategisch. Standardantwort IHK.
 </details>
 
-**2. Ein Systemintegrator konkurriert mit 80 anderen regionalen Anbietern um IT-Dienstleistungen. Welche Marktform und welche Marktseite dominiert?**
+**2. Ein Systemintegrator konkurriert mit 80 anderen regionalen Anbietern um IT-Dienstleistungen. Zurzeit vergeben die Betriebe der Region nur wenige Aufträge. Welche Marktform liegt vor, und welche Marktseite ist im Vorteil?**
 
 <details>
 <summary>Lösung anzeigen</summary>
-**Polypol, Käufermarkt** — viele Anbieter führen zu intensivem Wettbewerb und niedriger Gewinnmarge; Kunde kann verhandeln.
+**Polypol, und die Käufer sind im Vorteil** — viele Anbieter werben um wenige Aufträge. Der Wettbewerb ist stark, die Gewinnmarge niedrig, der Kunde kann verhandeln.
+⚠️ Ein Polypol ist nicht automatisch ein Käufermarkt. Die Marktform zählt Anbieter und Nachfrager; Käufermarkt heißt, dass das **Angebot größer ist als die Nachfrage**.
 </details>
 
 **3. Nenne zwei Gründe, warum die Zielgruppendefinition für Kundenberatung wichtig ist.**
@@ -899,7 +929,7 @@ erst dort — im Kostenerreichungsgrad (Ist ÷ Soll × 100 %).
 ⚠️ Skonto von 1.800,00, nicht von 2.000,00.
 </details>
 
-**5. „3 % Skonto in 10 Tagen, 30 Tage netto." Lohnt sich der Skontoabzug, wenn der Kontokorrentkredit 9 % kostet?**
+**5. „3 % Skonto in 10 Tagen, 30 Tage netto." Lohnt sich der Skontoabzug, wenn der Kontokorrentkredit (Überziehung des Geschäftskontos) 9 % kostet?**
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -942,6 +972,12 @@ Primärdaten werden direkt beim Kunden erhoben — am häufigsten durch Befragun
 - Nutzung: Zufriedenheit, Wichtigkeit, Zustimmung messen
 - Beispiel: „Wie wichtig ist Ihnen lange Akkulaufzeit (1=unwichtig … 5=sehr wichtig)?"
 
+⚠️ **Typische Falle:** **Suggestivfragen** legen die Antwort schon in den Mund („Sie wollen doch sicher auch ein schnelleres Gerät?"). Sie verfälschen das Ergebnis und gehören nicht in eine Bedarfsanalyse.
+
+**Zwei Arten, Daten zu erheben:**
+- **Quantitativ:** Viele Teilnehmer beantworten dieselben geschlossenen Fragen, das Ergebnis lässt sich in Zahlen auswerten. Beispiel: Online-Fragebogen mit 1.000 Teilnehmern
+- **Qualitativ:** Wenige Teilnehmer werden ausführlich befragt oder beobachtet, um Gründe und Wünsche zu verstehen. Beispiele: Interview mit Fachleuten, Gruppendiskussion (Fokusgruppe), Beobachtung am Arbeitsplatz
+
 **Beispiel Befragungsleitfaden (Büroarbeitsplatz):**
 1. Wie viele und welche Anwendungen nutzen Sie täglich? (offen)
 2. Arbeiten Sie hauptsächlich mit Office, Design oder Programmierung? (Multiple-Choice)
@@ -949,7 +985,7 @@ Primärdaten werden direkt beim Kunden erhoben — am häufigsten durch Befragun
 
 ### Auswertung vorhandener Daten
 
-**Sekundärdaten:** bereits vorhandene Daten (z. B. aus früheren Projekten, Anforderungskataloge, Lastenheft)
+**Sekundärdaten:** bereits vorhandene Daten, die nur noch ausgewertet werden (z. B. aus früheren Projekten, Anforderungskataloge, Ticketdaten, Verkaufszahlen, Branchenstudien)
 
 **Auswertung von Anforderungen an Büroarbeitsplätze:**
 - Typische Anforderungen dokumentieren (z. B. „mind. 16 GB RAM", „Dual Monitor", „Videokonferenzen")
@@ -979,7 +1015,7 @@ Primärdaten werden direkt beim Kunden erhoben — am häufigsten durch Befragun
 
 ### Selbsttest
 
-**1. Welche Fragetyp ist am schnellsten auszuwerten, und warum?**
+**1. Welcher Fragetyp ist am schnellsten auszuwerten, und warum?**
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -990,7 +1026,7 @@ Primärdaten werden direkt beim Kunden erhoben — am häufigsten durch Befragun
 
 <details>
 <summary>Lösung anzeigen</summary>
-**Likert-Skala 1–5** (oder 1–10) — ermöglicht, Zufriedenheit oder Wichtigkeit abgestuft zu erfassen, nicht nur ja/nein.
+**Skala von 1 bis 5 (Likert-Skala)** oder von 1 bis 10 — ermöglicht, Zufriedenheit oder Wichtigkeit abgestuft zu erfassen, nicht nur ja/nein.
 </details>
 
 **3. Aus früheren Projekten liegt eine Übersicht vor: „95% aller Büroarbeitsplätze haben einen 2. Monitor". Handelt es sich um Primär- oder Sekundärdaten?**
@@ -1009,13 +1045,13 @@ Primärdaten werden direkt beim Kunden erhoben — am häufigsten durch Befragun
 ### Situationsgerechte Kundenkommunikation
 
 Die Kommunikation muss an den Kontext angepasst werden:
-- **Kommunikationskanal:** Face-to-Face, Telefon, E-Mail, Chat (Reichweite, Missverständnisrisiko unterschiedlich)
+- **Kommunikationskanal:** persönliches Gespräch, Telefon, E-Mail, Chat. Je weniger man vom anderen hört und sieht, desto leichter entstehen Missverständnisse
 - **Gesprächskontext:** Erste Kontaktaufnahme, Problemlösung, Verkauf, Reklamation
 - **Zielgruppe:** Technische vs. kaufmännische Entscheidungsträger, Expertise-Level
 
 **Beispiel:** Neue Software soll erklärt werden
-- **Techniker:** detaillierte Architektur, APIs, Schnittstellen
-- **Geschäftsführung:** ROI (Return on Investment), Effizienzgewinne, Kosten
+- **Techniker:** detaillierter Aufbau, Schnittstellen (APIs)
+- **Geschäftsführung:** ROI (Return on Investment: Gewinn im Verhältnis zum eingesetzten Geld), Effizienzgewinne, Kosten
 - **Endnutzer:** Bedienung, Schulung, Support
 
 ### Kommunikationsmodelle
@@ -1027,8 +1063,8 @@ entstehen vier Felder:
 
 | | **mir bekannt** | **mir unbekannt** |
 |---|---|---|
-| **anderen bekannt** | **Öffentlich** — was offen zutage liegt | **Blinder Fleck** — was alle sehen, nur ich nicht |
-| **anderen unbekannt** | **Geheim** — was ich für mich behalte | **Unbekannt** — was noch niemand kennt |
+| **anderen bekannt** | **Öffentlich** (Arena) — was offen zutage liegt | **Blinder Fleck** — was alle sehen, nur ich nicht |
+| **anderen unbekannt** | **Geheim** (Privatperson, Fassade) — was ich für mich behalte | **Unbekannt** — was noch niemand kennt |
 
 ⚠️ **Die Zuordnung hängt an den Signalwörtern, nicht am Gefühl.** „Ich war ehrlich überrascht,
 als es angesprochen wurde" heißt **mir unbekannt**; „darüber habe ich mit niemandem gesprochen"
@@ -1051,7 +1087,7 @@ Jede Nachricht wird vom Empfänger auf vier Ebenen interpretiert:
 
 *„Ihre neue Firewall ist leider offline gegangen. Ich kümmere mich sofort darum!"*
 
-1. **Sachebene:** Firewall ist Down; sofortige Abhilfe erfolgt
+1. **Sachebene:** Die Firewall ist ausgefallen; an der Behebung wird sofort gearbeitet
 2. **Selbstoffenbarung:** Sender ist engagiert, zeigt Verantwortung
 3. **Beziehung:** Sender signalisiert: „Du bist mir wichtig, ich kümmere mich um Dich"
 4. **Appell:** „Vertrau mir, bleib ruhig, entspann dich"
@@ -1066,13 +1102,21 @@ Sender → Nachricht → Kanal → Empfänger → Rückmeldung
                    Störquellen/Rauschen
 \`\`\`
 
-**Störquellen (Noise):**
-- **Technisch:** schlechte Telefonverbindung, unlesbar geschriebene E-Mail
-- **Semantisch:** Fachbegriffe, die der Empfänger nicht versteht
-- **Organisatorisch:** falsche Adressaten, Zeitverzug
+**Codieren** heißt: Der Sender fasst seinen Gedanken in Worte oder Zeichen. **Decodieren** heißt: Der Empfänger deutet sie.
 
-**Feedback (Rückkopplung):** Bestätigung, dass die Botschaft verstanden wurde
+**Störquellen (Noise):**
+- **Technisch** (Übertragung): schlechte Telefonverbindung, E-Mail landet im Spam-Ordner
+- **Semantisch** (Bedeutung): Fachbegriffe, die der Empfänger nicht versteht
+- **Organisatorisch** (Ablauf): falscher Adressat, zugesagte Frist wird nicht eingehalten
+
+**Feedback (Rückkopplung):** Bestätigung, dass die Botschaft verstanden wurde. Im ursprünglichen Modell von Shannon und Weaver läuft die Nachricht nur in eine Richtung; die Rückmeldung im Schema oben ist eine spätere Ergänzung.
 - Beispiel: Kunde wiederholt das Angebot in eigenen Worten → Sender erkennt Missverständnis früh
+
+**Techniken des aktiven Zuhörens:**
+- **Paraphrasieren:** das Gesagte in eigenen Worten wiederholen („Wenn ich Sie richtig verstehe, …")
+- **Nachfragen:** gezielt eingrenzen („Wie oft passiert das, und auf welchen Rechnern?")
+- **Empathie zeigen:** Verständnis für die Lage ausdrücken („Das ist ärgerlich, wenn die Arbeit stockt.")
+- **Zusammenfassen:** am Ende die wichtigsten Punkte kurz nennen
 
 **Aktives Zuhören im Konflikt (Deeskalation):**
 - **Gefühl spiegeln** („Sie sind verärgert, weil …") und den Inhalt mit eigenen Worten wiederholen – das zeigt **Verständnis**, ohne dem Vorwurf zuzustimmen
@@ -1085,7 +1129,15 @@ Sender → Nachricht → Kanal → Empfänger → Rückmeldung
 **Bedarfsermittlung:**
 1. **Offene Fragen stellen** (nicht: „Brauchen Sie einen Monitor?", sondern: „Welche Arbeiten führen Sie täglich durch?")
 2. **Aktiv zuhören** (Verständnisfragen stellen, Notizen machen)
-3. **Bedarf priorisieren** (Muss-Kriterien, Soll-Kriterien, Kann-Kriterien)
+3. **Bedarf priorisieren** (Musskriterien, Sollkriterien, Kannkriterien)
+
+**Von der Anfrage zum Angebot, in dieser Reihenfolge:**
+1. Anfrage aufnehmen, festhalten und den Eingang bestätigen
+2. Bedarf erheben
+3. Machbarkeit prüfen: eigene Kapazitäten und benötigte Fremdleistungen
+4. Kalkulieren
+5. Angebot schriftlich erstellen: Leistung, Preis, Lieferzeit, Bindefrist (bis wann das Angebot gilt)
+6. Intern freigeben und versenden
 
 **Angebote unterbreiten:**
 - **Mehrere Alternativen anbieten** (Budget, Leistung, Service-Level)
@@ -1135,7 +1187,30 @@ Englische Fachbegriffe sind in IT-Datenblättern, Fehlermeldungen und Dokumentat
 | | **CAUTION** | warnt vor leichten bis mittelschweren Verletzungen |
 | | **NOTICE** | warnt vor reinen Sachschäden |
 
-**Signalwörter für Bedingungen und Fristen:** *unless* (es sei denn), *no later than* (spätestens bis), *within* (innerhalb von), *before / after* (vor / nach), *only* (nur), *at least* (mindestens). Wer eine Frist oder Bedingung übersetzt, liest genau, **worauf** sie sich bezieht („immediately" in „notify you immediately once the shipment leaves" gilt für die Benachrichtigung, nicht für die Ankunft).
+**Pflicht, Rat oder Verbot** (kleine Wörter, große Wirkung):
+
+| Englisch | Deutsch |
+|---|---|
+| must | muss (Pflicht) |
+| **must not** | **darf nicht** (Verbot), nicht: „muss nicht" |
+| should | soll, wird empfohlen |
+| not required | nicht erforderlich |
+| minimum requirements | Mindestanforderungen: Darunter sichert der Hersteller den Betrieb nicht zu |
+| recommended | empfohlen: Damit läuft es gut, Pflicht ist es nicht |
+| in writing | schriftlich |
+
+**Falsche Freunde** (klingen deutsch, heißen aber etwas anderes):
+
+| Englisch | bedeutet | nicht |
+|---|---|---|
+| actual | tatsächlich | aktuell (= current) |
+| eventually | schließlich, nach einiger Zeit | eventuell (= possibly) |
+| billion | Milliarde | Billion (= trillion) |
+| sensitive | bei Daten: vertraulich, schutzbedürftig; bei Geräten: empfindlich | vernünftig (= sensible) |
+
+⚠️ **Typische Falle bei Zahlen:** Punkt und Komma sind im Englischen vertauscht. „2,000 units" sind zweitausend Stück, „2.5 kW" sind zweieinhalb Kilowatt.
+
+**Signalwörter für Bedingungen und Fristen:** *unless* (es sei denn), *no later than* (spätestens bis), *within* (innerhalb von), *before / after* (vor / nach), *only* (nur), *at least* (mindestens), *once* (sobald), *not … until* (erst wenn). Beispiel mit *unless*: „The contract renews unless cancelled in writing" heißt: Der Vertrag verlängert sich, **es sei denn**, er wird schriftlich gekündigt. Wer eine Frist oder Bedingung übersetzt, liest genau, **worauf** sie sich bezieht („immediately" in „notify you immediately once the shipment leaves" gilt für die Benachrichtigung, nicht für die Ankunft).
 
 **Beispiel Fehlermeldung:**
 *„Warning: Disk space low (< 5% free). Backup failed."*
@@ -1191,11 +1266,11 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 **Technische Texte (z. B. Datenblätter, Fehlerprotokolle)**
 - Merkmal: präzise, fachlich, Abkürzungen, formale Struktur
 - Ziel: exakte Spezifikationen vermitteln
-- Beispiel: „CPU: Intel Xeon Platinum 8480H, 60 Cores, 3.8 GHz, TDP 350W"
+- Beispiel: „CPU: Intel Xeon Platinum 8490H, 60 Cores, 1.9 GHz, TDP 350W" (60 Rechenkerne, Grundtakt 1,9 GHz, Wärmeabgabe bei Dauerlast, für die die Kühlung ausgelegt sein muss, 350 Watt)
 - Zielgruppe: Techniker, IT-Administratoren
 
-**Kaufmännische Texte (z. B. Kostenvoranschläge, Verträge)**
-- Merkmal: verbindlich, rechtlich präzise, Preise/Konditionen, Klauseln
+**Kaufmännische Texte (z. B. Angebote, Kostenvoranschläge, Verträge)**
+- Merkmal: rechtlich präzise, oft verbindlich (Vertrag ja, Angebot in der Regel, Kostenvoranschlag im Regelfall nicht), Preise/Konditionen, Klauseln
 - Ziel: Vereinbarungen festhalten
 - Beispiel: „Lieferfrist: 14 Tage ab Auftragsbestätigung, Zahlungsbedingungen: 30 Tage netto, 2% Skonto bei Zahlung innerhalb von 10 Tagen"
 - Zielgruppe: Einkauf, Geschäftsführung, Vertragspartner
@@ -1227,8 +1302,11 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 **Medienkompetenz (Folien, Grafiken):**
 - **Textmenge:** max. 5–7 Zeilen pro Folie (keine Fließtexte)
 - **Visualisierung:** Diagramme statt Tabellen (schneller zu erfassen)
-- **Farben/Design:** Einheitlich, Corporate Design, gute Kontrastierung
-- **Grafiken:** Qualität hochwertig, nicht verpixelt
+- **Farben/Design:** einheitlich, im Erscheinungsbild der Firma (*Corporate Design*), hoher Kontrast zwischen Text und Hintergrund
+- **Schrift:** so groß, dass auch die letzte Reihe sie lesen kann
+- **Ein Gedanke je Folie:** Das Publikum kann nicht gleichzeitig viel lesen und zuhören
+- **Grafiken:** scharf, nicht verpixelt
+- **Quellen angeben:** Fremde Texte und Bilder sind urheberrechtlich geschützt, und nur mit Quelle lässt sich eine Aussage nachprüfen. Zur Quellenangabe gehören Urheber, Titel, Fundstelle und bei Internetseiten das Abrufdatum. Sie ersetzt keine Erlaubnis, wenn für ein Bild eine Lizenz nötig ist
 
 ### Bewertung von Quellen: Seriosität, Aktualität, Urheber
 
@@ -1237,7 +1315,9 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 - **Autor:** Qualifikation, Vertrauenswürdigkeit (Hersteller > unbekannter Blogger)
 - **Reputation:** Bekanntes Fachmagazin vs. anonyme Seite
 
-**Kriterium:** Hersteller-Datenblatt hat höchste Reliabilität; anonyme Tipps im Forum sehr niedrig.
+**Kriterium:** Für technische Daten ist das Datenblatt des Herstellers die verlässlichste Quelle; anonyme Tipps im Forum sind es am wenigsten.
+
+⚠️ **Typische Falle:** Für Werturteile („das beste Gerät am Markt") gilt das nicht. Der Hersteller will verkaufen; dafür eine unabhängige Quelle nehmen, z. B. einen Testbericht.
 
 **Aktualität (Currency):**
 - **Veröffentlichungsdatum:** Ist es noch relevant? (Technologie ändert sich schnell)
@@ -1247,17 +1327,17 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 **Kriterium:** Ein Datenblatt aus dem laufenden oder vergangenen Jahr ist aktuell; ein Windows-XP-Guide aus der Zeit vor dem Support-Ende ist veraltet. ⚠️ **Feste Jahreszahlen taugen als Maßstab nicht** — sie altern mit. Gefragt ist der **Abstand zum heutigen Tag** und die Frage, ob sich die Sache seither geändert hat.
 
 **Urheber (Authority):**
-- **Organigramm / Kontaktangaben:** Vertrauenswürdig?
+- **Impressum / Kontaktangaben:** Ist erkennbar, wer die Seite verantwortet?
 - **Qualifikationen:** Zertifizierungen, Branchenerfahrung
 - **Interessenskonflikte:** Verkauft der Autor selbst das Produkt? (Bias)
 
 **Beispiel Bewertung: Vergleich zwei Quellen für „sichere Passwortrichtlinie"**
 
-| Kriterium | Quelle A: BSI.de (Bundesamt für Sicherheit) | Quelle B: RandomBlog.net (anonym) |
+| Kriterium | Quelle A: bsi.bund.de (Bundesamt für Sicherheit in der Informationstechnik) | Quelle B: RandomBlog.net (anonym) |
 |-----------|---------------------------------------------|----------------------------------|
 | Seriosität | Sehr hoch (Behörde) | Sehr niedrig (anonym, Hobby) |
 | Aktualität | im laufenden Jahr aktualisiert | letztes Update vor drei Jahren |
-| Urheber | Zertifizierte Sicherheitsexperten | Unbekannt |
+| Urheber | Fachleute einer Bundesbehörde | Unbekannt |
 | **Eignung für Kundenberatung** | **Empfohlen** | **Nicht empfohlen** |
 
 ### Typische IHK-Aufgabenstellungen
@@ -1270,7 +1350,7 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 ### Merksätze / Eselsbrücken
 
 - **SAU-Kriterien:** **S**eriosität (Quelle?), **A**ktualität (Datum?), **U**rheber (Wer schreibt?)
-- **Hersteller-Datenblatt > Magazin > Forum > Anonyme Blogs**
+- **Bei technischen Daten:** **Hersteller-Datenblatt > Magazin > Forum > Anonyme Blogs**
 
 ### Selbsttest
 
@@ -1278,7 +1358,8 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 
 <details>
 <summary>Lösung anzeigen</summary>
-**(A) Stiftung Warentest** — unabhängige, vertrauenswürdige Quelle mit hohem Ruf. Der Blog ist zwar aktueller, aber Hacker könnten wirtschaftliche Interessen haben (eigene Security-Tools verkaufen). Im B2B-Umfeld: Stiftung Warentest oder BSI vorziehen.
+**(A) Stiftung Warentest** — unabhängige, vertrauenswürdige Quelle mit hohem Ruf. Der Blog ist zwar aktueller, aber Hacker könnten wirtschaftliche Interessen haben (eigene Security-Tools verkaufen). 
+⚠️ Drei Jahre sind bei Sicherheitsthemen lang. Vor der Beratung prüfen, ob die Aussagen noch gelten, am besten auf der aktuellen Seite des BSI.
 </details>
 
 **2. Nenne zwei Unterschiede zwischen einem technischen Datenblatt und einem Kostenvoranschlag.**
@@ -1304,13 +1385,13 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 
 ### Nutzwertanalyse (Scoring-Modell / Scoring Matrix)
 
-**Definition:** Strukturiertes Verfahren zur Bewertung mehrerer Alternativen nach definierten Kriterien. Ermöglicht objektive, nachvollziehbare Entscheidungen.
+**Definition:** Strukturiertes Verfahren zur Bewertung mehrerer Alternativen nach definierten Kriterien. Es macht Entscheidungen nachvollziehbar. Gewichte und Punkte bleiben aber Einschätzungen, deshalb werden sie begründet.
 
 **Schritte:**
 
 1. **Alternativen/Angebote definieren:** mind. 2, üblich 3–4
 2. **Bewertungskriterien festlegen:** z. B. Preis, Leistung, Service, Lieferzeit (4–5 Kriterien)
-3. **Gewichtung festlegen:** wie wichtig ist jedes Kriterium? (in %)
+3. **Gewichtung festlegen:** wie wichtig ist jedes Kriterium? In Prozent mit der Summe 100 %, manchmal auch in ganzen Zahlen (z. B. 4, 3, 2, 1)
 4. **Punkte vergeben:** jede Alternative pro Kriterium bewerten (1–10 Punkte)
 5. **Gewichtete Summen berechnen:** Punkte × Gewichtung = Wertzahl
    ⚠️ Diese Wertzahl heißt **Teilnutzwert**: die gewichtete Bewertung **eines** Kriteriums für
@@ -1320,6 +1401,11 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
    ►► **Ohne Gewichtung wären alle Kriterien gleich wichtig** — dann entschiede die Zahl der
    Kriterien statt ihrer Bedeutung. Die Gewichtung bildet ab, worauf es dem Kunden ankommt.
 7. **Entscheidung treffen:** beste Alternative wählen
+
+⚠️ **Typische Fallen bei der Nutzwertanalyse:**
+- **Punkte und Preis verwechseln:** Viele Punkte heißen „gut". Das **billigste** Angebot bekommt beim Preis also die **meisten** Punkte.
+- **Prozent nicht umrechnen:** 35 % sind 0,35. Also 8 × 0,35 = 2,8 und nicht 280.
+- **Gewichte nicht prüfen:** Prozentgewichte müssen zusammen 100 % ergeben.
 
 **VOLLSTÄNDIGES RECHENBEISPIEL: IT-Systemintegrator muss Monitoring-Software wählen**
 
@@ -1342,8 +1428,8 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 **Entscheidung:** **Angebot C gewinnt mit 7,6 Punkten.** Knapp vor Angebot A und B.
 
 **Interpretation:**
-- Angebot C hat besten Gesamtwert trotz nicht höchstem Support-Score
-- Angebot A: besser bei Integrationsfähigkeit, aber teurer
+- Angebot C hat den höchsten Gesamtnutzwert, obwohl es beim Support nicht vorn liegt
+- Angebot A: beste Integrationsfähigkeit, aber teurer als C (8 statt 9 Punkte beim Preis)
 - Angebot B: beste Benutzerfreundlichkeit, aber insgesamt nicht das beste Verhältnis
 
 **Knappes Ergebnis: Sensitivitätsanalyse.** Liegen die Gesamtpunkte nah beieinander, verschiebt man die Gewichtung um einige Prozentpunkte und prüft, ob das Ergebnis kippt. Kippt es, ist die Entscheidung nicht robust: kritische Gewichtungen noch einmal mit dem Auftraggeber klären (ggf. neu verhandeln). Beispiel: Steigt „Preis" von 35 % auf 40 % und sinkt „Support" von 25 % auf 20 %, bleibt C vorn (7,7 gegen 7,5 und 7,3). Wird dagegen „Preis" auf 25 % gesenkt und „Support" auf 35 % erhöht, gewinnt B (7,6 gegen 7,4 und 7,2); bei 30 % / 30 % liegen B und C gleichauf (je 7,5) – die Entscheidung hängt dann an der Gewichtung.
@@ -1357,14 +1443,14 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 - **IT-Beispiel:** Microsoft verkauft direkt an Unternehmen; Apple-Stores (direkter Einzelhandel)
 
 **Indirekter Vertrieb (Indirect Sales / Channel Distribution)**
-- **Definition:** Hersteller nutzt Handelspartner (Distributoren, Wiederverkäufer, Reseller)
+- **Definition:** Hersteller nutzt Handelspartner, z. B. Großhändler (Distributoren) und Wiederverkäufer (Reseller)
 - **Vorteil:** niedrigere Vertriebskosten, breite Marktabdeckung, Partner kennt lokale Kunden
 - **Nachteil:** geringere Gewinnmarge, geringere Kontrolle über Kundenbeziehung, Abhängigkeit von Partnern
-- **IT-Beispiel:** Dell verkauft über Distributoren und lokale Systemintegratoren; HP über Fachhändler
+- **IT-Beispiel:** HP verkauft über Distributoren, Fachhändler und Systemhäuser
 
 **Hybridansatz (Multi-Channel):**
 - Kombination aus direktem und indirektem Vertrieb
-- Beispiel: Software als Online-SaaS (direkt) + lokale Implementierungs-Partner (indirekt)
+- Beispiel: Software als Mietangebot im Netz (SaaS, *Software as a Service*, direkt) + lokale Implementierungs-Partner (indirekt)
 - **Kanalkonflikt:** Verkauft der Hersteller zusätzlich selbst online, verdient der Distributor weniger an derselben Ware – Partner fürchten dann den eigenen Hersteller als Wettbewerber
 
 **Vertriebskette (indirekter Vertrieb):** Hersteller → **Distributor** (Großhändler: Logistik und hohes Volumen bei kleiner Gewinnmarge je Stück) → **Systemintegrator / Systemhaus** (Beratung, Lösung, Integration, Service; höhere Marge für seine Leistung) → Endkunde. Die „niedrigere Marge" in der Vergleichstabelle ist die des **Herstellers** gegenüber dem Direktvertrieb; die Margen der Händler in der Kette sind davon getrennt zu betrachten.
@@ -1374,7 +1460,7 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 | Aspekt | Direkter Vertrieb | Indirekter Vertrieb |
 |--------|------------------|---------------------|
 | Gewinnmarge | Höher (keine Mittler) | Niedriger (Partner-Marge) |
-| Marktabdeckung | Intensiv in Kernmärkte | Flächendeckend, schneller |
+| Marktabdeckung | Intensiv in Kernmärkten | Flächendeckend, schneller |
 | Kundenbeziehung | Eng, direkt | Vermittelt durch Partner |
 | Vertriebskosten | Hoch (Eigenpersonal) | Niedriger (Partner trägt mit) |
 
@@ -1460,42 +1546,57 @@ Dieses Modul behandelt die Kompetenz, marktgängige IT-Systeme und kundenspezifi
 
 | Kriterium | Aspekt | Beispiele |
 |-----------|--------|----------|
-| **Funktional** | Erfüllung von Anforderungen | Leistung, Kompatibilität, Skalierbarkeit |
-| **Ökonomisch** | Kosteneffizienz | Anschaffungs-, Betriebskosten, ROI |
+| **Funktional** | Erfüllung von Anforderungen | Leistung, Kompatibilität (passt zu Vorhandenem), Skalierbarkeit (wächst mit) |
+| **Ökonomisch** | Kosteneffizienz | Anschaffungs- und Betriebskosten, ROI (Kapitalrendite, siehe 3.4) |
 | **Ökologisch** | Umweltverträglichkeit | Energieverbrauch, Recyclingfähigkeit, Emissionen |
 
 ### Hardwareprodukte
 
 **CPU (Central Processing Unit – Zentralprozessor)**  
-Die CPU ist die **zentrale Recheneinheit** eines Computers. Sie besteht nach von Neumann aus **Rechenwerk** (ALU – rechnet und vergleicht) und **Steuerwerk** (holt Befehle, entschlüsselt sie, steuert den Ablauf). ⚠️ **Das Rechenwerk ist ein Teil der CPU, nicht ihr Synonym.** Beurteilungskriterien: Taktfrequenz (GHz), Anzahl Kerne und Threads, Cache-Größe, Leistungsaufnahme (W), Architektur (x86/ARM), Wärmeleistung (TDP – Thermal Design Power).
+Die CPU ist die **zentrale Recheneinheit** eines Computers. Sie besteht nach von Neumann aus **Rechenwerk** (ALU – rechnet und vergleicht) und **Steuerwerk** (holt Befehle, entschlüsselt sie, steuert den Ablauf). ⚠️ **Das Rechenwerk ist ein Teil der CPU, nicht ihr Synonym.** Beurteilungskriterien: Taktfrequenz (GHz), Anzahl Kerne und Threads, Cache-Größe, Leistungsaufnahme (W), Architektur (x86 in den meisten PCs, ARM in Smartphones und vielen sparsamen Geräten), Wärmeleistung (TDP – Thermal Design Power: Wärme in Watt, die der Kühler abführen muss). Kerne, Threads und Cache erklärt Abschnitt 3.3.
 
 **Motherboard (Hauptplatine)**  
-Verbindet alle Komponenten und verwaltet Datenfluss sowie Stromversorgung. Wichtig: Chipset-Generation, Steckplätze (CPU-Socket, RAM-Slots, PCIe), BIOS/UEFI-Funktionen, Erweiterbarkeit.
+Verbindet alle Komponenten und verwaltet Datenfluss sowie Stromversorgung. Wichtig: Chipsatz (verbindet die CPU mit USB, SATA und weiteren Anschlüssen), Steckplätze (CPU-Sockel, RAM-Steckplätze, **PCIe** für Grafik- und Erweiterungskarten), BIOS/UEFI-Funktionen, Erweiterbarkeit.
+
+⚠️ **Typische Falle:** CPU und RAM müssen zum Mainboard passen. Sockel und RAM-Typ (DDR4 oder DDR5) vor dem Kauf prüfen.
 
 **Speicher (RAM – Random Access Memory)**  
-Arbeitsspeicher für aktive Daten und Programme. Beurteilung nach: Kapazität (GB), Typ (DDR4/DDR5), Geschwindigkeit (MHz), Latenz, ECC-Unterstützung (wichtig für Server).
+Arbeitsspeicher für aktive Daten und Programme. Er ist **flüchtig**: Ohne Strom ist der Inhalt weg. Beurteilung nach: Kapazität (GB), Typ (DDR4/DDR5), Geschwindigkeit (in MT/s = Millionen Übertragungen pro Sekunde, im Handel oft als „MHz“ angegeben), Latenz (Wartezeit, bis die ersten Daten kommen), ECC (Error Correcting Code – erkennt und korrigiert einzelne Bitfehler, wichtig für Server).
 
 **Datenspeicher**  
-- **SSD (Solid State Drive):** Speichert Daten ohne bewegliche Teile, sehr schnell (IOPS, Durchsatz MB/s), geringerer Stromverbrauch, teurer pro GB als HDD.
-- **HDD (Hard Disk Drive):** Magnetische Speicherung, langsamer aber kapazitätsreich und kostengünstig. Beurteilung: Umdrehungen (U/min), Zugriffszeit (ms), MTBF (Mean Time Between Failures).
+- **SSD (Solid State Drive):** Speichert Daten ohne bewegliche Teile, sehr schnell (viele IOPS = Lese- und Schreibvorgänge pro Sekunde, hoher Durchsatz in MB/s), geringerer Stromverbrauch, teurer pro GB als HDD.
+- **HDD (Hard Disk Drive):** Magnetische Speicherung, langsamer aber kapazitätsreich und kostengünstig. Beurteilung: Umdrehungen (U/min), Zugriffszeit (ms), MTBF (Mean Time Between Failures – mittlere Zeit zwischen zwei Ausfällen).
 
 **Netzteile (Power Supply Unit – PSU)**  
-Wandelt Wechselstrom in Gleichstrom um. Beurteilung: Nennleistung (Watt), Wirkungsgrad (η in %), Modularität, Sicherheitszertifikate (80 PLUS), Redundanz bei Servern.
+Wandelt Wechselstrom in Gleichstrom um. Beurteilung: Nennleistung (Watt), Wirkungsgrad (η, sprich „eta“, in %), Effizienzsiegel (80 PLUS), abnehmbare Kabel (modular), Redundanz (zweites Netzteil) bei Servern.
 
 **Grafikkarte (GPU – Graphics Processing Unit)**  
-Verarbeitet grafische Daten und entlastet die CPU. Wichtig: VRAM-Kapazität (GB), Schnittstellen (DisplayPort, HDMI), Stromverbrauch, bei Gaming/CAD: Speicherbandbreite (GB/s).
+Verarbeitet grafische Daten und entlastet die CPU. Wichtig: Kapazität des **VRAM** (Video-RAM, eigener Speicher der Grafikkarte, in GB), Schnittstellen (DisplayPort, HDMI), Leistungsaufnahme (W), bei Spielen und CAD (Konstruktion am Rechner) auch die Speicherbandbreite (GB/s).
 
 **Peripheriegeräte**  
 Drucker, Scanner, Tastaturen, Maus: Beurteilung nach Zuverlässigkeit, Kompatibilität, Ergonomie, Verfügbarkeit von Treibern und Wartungsteilen.
+
+**Schnittstellen (Anschlüsse)**
+
+| Anschluss | Wofür |
+|---|---|
+| **USB-C** | Steckerform für Daten, Bild und Laden |
+| **HDMI** | Bild und Ton, z. B. Fernseher, Beamer, Monitor |
+| **DisplayPort** | Bild und Ton mit hoher Auflösung, z. B. Monitore am Arbeitsplatz |
+| **RJ45** | Netzwerkkabel (Ethernet) |
+| **Thunderbolt** | sehr schnelle Verbindung (40 Gbit/s und mehr) über den USB-C-Stecker, z. B. für Docks |
+
+⚠️ **Typische Falle:** USB-C ist nur die **Form des Steckers**, keine Geschwindigkeit. Auch „USB4“ allein sagt wenig: Bei
+Notebooks sind nur 20 Gbit/s Pflicht, 40 Gbit/s und mehr sind freiwillig. Ins Datenblatt schauen.
 
 **Sensoren und Aktoren**  
 IoT-Geräte (Internet of Things), Bewegungsmelder, Temperaturfühler: Wichtig ist die Kommunikationsfähigkeit (Bluetooth, Zigbee, LoRaWAN), Messgenauigkeit, Batterielaufzeit. Ein **Sensor** erfasst eine physikalische Größe (z. B. Temperatur, Bewegung, Feuchte) und meldet sie als Messwert; ein **Aktor** setzt ein Steuersignal in eine Handlung um (z. B. Relais, Stellmotor, Lüfter, Türöffner).
 
 **Netzwerkkomponenten**
-- **WLAN-Router:** Verteilt drahtlose Netzwerksignale. Beurteilung: Frequenzband (2,4 GHz, 5 GHz, 6 GHz), Datenrate (Standard), Reichweite, QoS (Quality of Service)-Funktionen.
-- **Switch (Netzwerk-Switch):** Verbindet Geräte in LAN, leitet Frames nach MAC-Adresse weiter. Wichtig: Anzahl Ports, Durchsatz (Gbps), VLAN-Unterstützung, PoE (Power over Ethernet). **PoE-Stufen:** 802.3af 15,4 W am Port / 12,95 W am Gerät · 802.3at (PoE+) 30 / 25,5 W · 802.3bt bis 90 / 71,3 W; ausgelegt wird nach dem Wert am Gerät.
+- **WLAN-Router:** verbindet das Heim- oder Büronetz mit dem Internet und spannt zugleich ein WLAN auf (Router und Access Point in einem Gerät). Beurteilung: Frequenzband (2,4 GHz, 5 GHz, 6 GHz), Datenrate (Standard), Reichweite, QoS (Quality of Service – wichtige Daten wie Telefonie bekommen Vorrang).
+- **Switch (Netzwerk-Switch):** Verbindet Geräte in LAN, leitet Frames nach MAC-Adresse weiter. Wichtig: Anzahl Ports, Durchsatz (Gbit/s), VLAN-Unterstützung, PoE (Power over Ethernet – Strom über das Netzwerkkabel, z. B. für Access Points und IP-Telefone). **PoE-Stufen:** 802.3af 15,4 W am Port / 12,95 W am Gerät · 802.3at (PoE+) 30 / 25,5 W · 802.3bt bis 90 / 71,3 W; ausgelegt wird nach dem Wert am Gerät.
 - **Gateway:** Übergang zwischen Netzen (im Alltag der Router, im engeren Sinn ein Gerät, das Protokollwelten umsetzt, siehe 3.2). Beurteilung: Durchsatzfähigkeit, VPN-Funktionen, Firewall-Leistung, Redundanz.
-- **Access Point (AP):** Wireless-Zugriffspunkt, erweitert WLAN-Reichweite. Wichtig: Standard (802.11n/ac/ax), Antennenkonfiguration, PoE-Verfügbarkeit.
+- **Access Point (AP):** Funkzugangspunkt, verbindet WLAN-Geräte mit dem kabelgebundenen Netz. Wichtig: Standard (802.11n/ac/ax/be), Antennenkonfiguration, PoE-Verfügbarkeit.
 
 ### Serverraum und 19-Zoll-Rack
 
@@ -1551,7 +1652,7 @@ die längsten Strecken — dort liegt in der Regel Glasfaser.
 Patchkabel → Switch.**
 
 **Länge und Kategorie:** Twisted-Pair-Kupfer trägt Ethernet höchstens **100 m** je Strecke – **90 m festverlegt** plus
-zusammen rund 10 m Patchkabel an beiden Enden; längere Wege, etwa zwischen Gebäuden, laufen über Glasfaser – oder die Strecke wird durch einen Zwischenverteiler mit aktivem Gerät (Switch) in zwei Strecken geteilt. Die
+zusammen rund 10 m Patchkabel an beiden Enden; längere Wege, etwa zwischen Gebäuden, laufen über Glasfaser. Eine zweite Möglichkeit: Ein Zwischenverteiler mit aktivem Gerät (Switch) teilt den Weg in zwei Strecken. Die
 **Kategorie** bestimmt die Datenrate: **Cat 5e** reicht für 1 Gbit/s, **Cat 6** für 1 Gbit/s und 10 Gbit/s nur bis
 rund **55 m**, **Cat 6a** für **10 Gbit/s auf vollen 100 m**. **Cat 7** ist durchgehend geschirmt und für 10 Gbit/s bis 100 m ausgelegt; Cat 6 hat gegenüber Cat 5e bessere Übertragungseigenschaften (höhere Frequenz, weniger Übersprechen): Cat 5e ist bis **100 MHz** spezifiziert, Cat 6 bis **250 MHz**, Cat 6a bis **500 MHz**.
 
@@ -1560,9 +1661,9 @@ ist erst der Switch. Wer im Prüfungsbild das „aktive Gerät" sucht, meint den
 
 ### Netzwerktopologien
 
-> **Klausur 3 (LF3).** Der Stern mit seinen Komponenten und die Folgen eines Ausfalls (Single Point of Failure) sind
-> AP1-Stoff; mehrere Topologien vergleichen und bewerten geht darüber hinaus (AP2, Prüfungskatalog Teil 2:
-> „Netzwerktopologie“).
+> **Klausur 3 (LF3).** Netzwerktopologien stehen im Prüfungskatalog in Teil 2 („Netzwerktopologie“), auch der Stern:
+> Das ist AP2-Stoff. Aus diesem Abschnitt zählt für AP1 nur, was Switch, Router und Access Point tun und was passiert, wenn eine
+> Komponente ohne Ersatz ausfällt (Single Point of Failure).
 
 Die **Topologie** beschreibt, **wie** die Geräte eines Netzes miteinander verbunden sind. Sie
 entscheidet nicht über die Geschwindigkeit, sondern über zwei andere Fragen: **Was passiert bei
@@ -1779,18 +1880,18 @@ dort geht es um die Protokolle, hier um den physischen Aufbau.
 
 **Branchensoftware**
 - **ERP (Enterprise Resource Planning):** Integriert Vertrieb, Produktion, Lagerwirtschaft, Finanzen (z. B. SAP, NetSuite)
-- **SCM (Supply Chain Management):** Optimiert Lieferkettenflüsse (z. B. Kinaxis, Blue Yonder)
+- **SCM (Supply Chain Management):** Plant und steuert die Lieferkette vom Lieferanten bis zum Kunden (z. B. Kinaxis, Blue Yonder)
 - **CRM (Customer Relationship Management):** Verwaltung von Kundenbeziehungen (z. B. Salesforce, HubSpot)
 
 **Systemsoftware**
 Betriebssysteme (Windows, Linux, macOS), Treiber, Firmware, BIOS/UEFI und Dienstprogramme (z. B. Datensicherung, Datenträgerprüfung) – bildet Basis für Hardwarenutzung. Systemsoftware betreibt und verwaltet den Rechner; **Anwendungssoftware** (Standard- und Branchensoftware) löst die Aufgaben des Benutzers.
 
 **Entwicklungssysteme**
-- **Compiler:** Übersetzt Quellcode in Maschinencode (z. B. gcc für C/C++)
-- **Virtuelle Maschinen (VM):** Emuliert Computersystem (z. B. VirtualBox, Hyper-V)
-- **Interpreter:** Führt Code Zeile für Zeile aus (z. B. Python, JavaScript)
-- **Editoren:** IDE wie Visual Studio Code, IntelliJ für Programmierung
-- **Debugger:** Analysiert Fehler in Programmen
+- **Compiler:** übersetzt den ganzen Quellcode vor dem Start in Maschinencode (z. B. gcc für C/C++)
+- **Interpreter:** übersetzt und führt den Code Schritt für Schritt während der Laufzeit aus (z. B. für Python)
+- **Editor und IDE:** Ein Editor ist zum Schreiben von Code da (z. B. Visual Studio Code). Eine **IDE** (Integrated Development Environment – Entwicklungsumgebung) vereint Editor, Compiler und Debugger (z. B. IntelliJ IDEA)
+- **Debugger:** hält ein Programm an gewählten Stellen an und zeigt die Werte der Variablen, damit man Fehler findet
+- **Virtuelle Maschinen (VM):** bilden einen kompletten Computer nach, z. B. zum gefahrlosen Testen (z. B. VirtualBox, Hyper-V)
 
 ### Cloudlösungen
 
@@ -1807,8 +1908,8 @@ Kunde selbst betreibt.** Von IaaS über PaaS zu SaaS wächst der Anteil des Anbi
 das Modell bestimmen soll, fragt: *Wo verläuft die Grenze zwischen Anbieter und Kunde?*
 
 **Bereitstellungsmodelle** – unabhängig von IaaS, PaaS oder SaaS: *wem gehört die Infrastruktur?*
-- **Public Cloud:** geteilte Infrastruktur eines Anbieters für viele Kunden; bezahlt wird laufend nach Nutzung (**OPEX**).
-- **Private Cloud:** eigene, nur für ein Unternehmen betriebene Infrastruktur; die Anschaffung ist eine Investition (**CAPEX**).
+- **Public Cloud:** geteilte Infrastruktur eines Anbieters für viele Kunden; bezahlt wird laufend nach Nutzung (**OPEX**, laufende Betriebskosten, siehe 3.4).
+- **Private Cloud:** eigene, nur für ein Unternehmen betriebene Infrastruktur; die Anschaffung ist eine Investition (**CAPEX**, einmalige Anschaffungskosten).
 - **Hybrid Cloud:** beides kombiniert – sensible Daten bleiben lokal bzw. in der Private Cloud, Lastspitzen und
   Standarddienste laufen in der Public Cloud.
 
@@ -1842,7 +1943,7 @@ virtuelle Server auf seiner Hardware.
 | Gekapselt wird | eine ganze Maschine | nur die Anwendung samt ihren Abhängigkeiten |
 | Start und Bedarf | langsamer, mehr Arbeitsspeicher und Plattenplatz | schnell, ressourcenarm |
 | Trennung | **stark** — bis auf die Hardware-Ebene | **schwächer** — gemeinsamer Kernel |
-| Ressourcen | **fest zuteilbar** — CPU-Kerne und Arbeitsspeicher gehören dieser VM | teilen sich die Ressourcen des Wirts und **beeinflussen sich gegenseitig** |
+| Ressourcen | **fest zuteilbar** — CPU-Kerne und Arbeitsspeicher gehören dieser VM | teilen sich die Ressourcen des Wirts und **beeinflussen sich gegenseitig**, solange keine Grenzen gesetzt sind |
 
 ⚠️ **Daraus folgt die Abwägung, und zwar in beide Richtungen.** Container gewinnen bei vielen
 gleichartigen Diensten, die schnell starten und wenig kosten sollen. **Eine VM gewinnt in vier
@@ -1851,9 +1952,9 @@ Altsoftware, die eine bestimmte Systemumgebung braucht (Kompatibilität, Treiber
 bei dauerhaft hoher Last**, weil sich einer VM CPU und Arbeitsspeicher **fest zuteilen** lassen.
 „Container sind moderner" ist keine Begründung — gefragt ist, **wie stark getrennt werden muss
 und wie verlässlich die Ressourcen gehören müssen**.
-⚠️⚠️ **„Leichter" heisst nicht „leistungsfähiger".** Container brauchen *im Leerlauf* weniger,
-teilen sich die Maschine aber mit allen anderen: **unter Last bremsen sie sich gegenseitig**,
-während eine VM ihren Anteil behält.
+⚠️⚠️ **„Leichter" heißt nicht „leistungsfähiger".** Container brauchen *im Leerlauf* weniger,
+teilen sich die Maschine aber mit allen anderen: Ohne gesetzte Grenzen für CPU und Arbeitsspeicher **bremsen
+sie sich unter Last gegenseitig**, während eine VM mit fester Zuteilung ihren Anteil behält.
 
 ### KI-Software und virtuelle Desktops
 
@@ -1868,20 +1969,20 @@ während eine VM ihren Anteil behält.
 
 ### Kommunikationssysteme
 
-**Videokonferenzsysteme:** Ermöglichen Echtzeit-Audio/Video (z. B. Zoom, Microsoft Teams, Cisco Webex). Anforderungen: Bandbreite (≥ 2,5 Mbit/s für HD), niedrige Latenz (< 150 ms), End-to-End-Verschlüsselung.
+**Videokonferenzsysteme:** Ermöglichen Echtzeit-Audio/Video (z. B. Zoom, Microsoft Teams, Cisco Webex). Anforderungen: Bandbreite (≥ 2,5 Mbit/s für HD), niedrige Latenz (Verzögerung < 150 ms, sonst fällt man sich ins Wort), Ende-zu-Ende-Verschlüsselung (nur die Teilnehmer können mithören, nicht der Anbieter).
 
-**Social-Media-Systeme:** Plattformen für Kommunikation und Datenaustausch (LinkedIn, Slack, WhatsApp). Im Unternehmen: Collaboration-Tools wie Mattermost oder Rocket.Chat.
+**Social-Media-Systeme:** öffentliche Plattformen für Außendarstellung und Kontaktpflege (z. B. LinkedIn). Davon zu trennen sind **Kollaborationswerkzeuge** für den laufenden Austausch im Team (z. B. Slack, Mattermost, Rocket.Chat).
 
 ### Client-Server-Systeme und Domänen
 
 **Architektur:** Ein zentraler Server verwaltet Ressourcen; viele Clients greifen darauf zu.  
-**Einbindung in Domäne:** Alle Benutzer und Computer registrieren sich bei einem Domain Controller (DC). Windows-Domäne nutzt Active Directory (AD) zur zentralen Verwaltung von Benutzern, Gruppen, Policies und Ressourcenberechtigungen. Vorteil: Einheitliche Authentisierung, Skalierbarkeit; Nachteil: Single Point of Failure bei DC-Ausfall.
+**Einbindung in Domäne:** Eine **Domäne** ist ein zentral verwalteter Verbund von Benutzern und Computern. Die Rechner werden in die Domäne aufgenommen, die Benutzer melden sich beim **Domain Controller (DC)** an. Eine Windows-Domäne nutzt dafür **Active Directory (AD)**, ein Verzeichnis für Benutzer, Gruppen, Richtlinien und Berechtigungen. Vorteil: ein Konto für alle Rechner, Änderungen an einer Stelle. Nachteil: Gibt es nur **einen** DC, ist er ein Single Point of Failure; Gegenmittel ist ein zweiter DC.
 
 ### Mobile Geräte
 
 **Smartphone:** Tragbarer Computer mit Mobilfunk, GPS, Kameras, Sensoren. Beurteilung: Betriebssystem (iOS/Android), Speicher, Akkulaufzeit, Konnektivität (4G/5G, Bluetooth).
 
-**Tablet:** Tablet-förmiges Gerät mit Touchscreen, zwischen Smartphone und Laptop. Einsatz: Mobile Anwendungen, Content-Consumption, leichte Produktivität (Office).
+**Tablet:** flaches Gerät mit großem Touchscreen, zwischen Smartphone und Laptop. Einsatz: mobile Anwendungen, Formulare ausfüllen, Inhalte ansehen, leichte Büroarbeit.
 
 ### Stationäre Geräteklassen
 
@@ -1895,7 +1996,8 @@ während eine VM ihren Anteil behält.
 
 ### Netzwerkprotokolle und OSI-Modell
 
-**OSI-Modell (7 Schichten):**
+**OSI-Modell (OSI-Referenzmodell, 7 Schichten):** Es zerlegt die Netzwerkkommunikation in sieben Teilaufgaben. Jede
+Schicht erledigt eine davon und nutzt dafür die Schicht darunter. So lässt sich ein Fehler Schicht für Schicht eingrenzen.
 
 | Schicht | Deutsch | English | Funktion | Beispiel |
 |---------|---------|---------|----------|----------|
@@ -1942,8 +2044,8 @@ während eine VM ihren Anteil behält.
 | 3 Vermittlung | **Router**, Layer-3-Switch | **IP-Adresse** – das Paket wird zwischen Netzen weitergeleitet |
 | 4–7 | **Gateway** im engeren Sinn, Proxy, Application-Firewall | Inhalt bis hinauf zur Anwendung |
 
-⚠️ **„Gateway" wird doppelt benutzt:** im Alltag heißt der Router am Netzübergang „Standard-Gateway"
-(Schicht 3); im engeren Sinn ist ein Gateway ein Gerät, das **unterschiedliche Protokollwelten**
+⚠️ **„Gateway" wird doppelt benutzt:** im Alltag heißt der Router am Netzübergang „Standardgateway"
+(englisch Default Gateway, Schicht 3); im engeren Sinn ist ein Gateway ein Gerät, das **unterschiedliche Protokollwelten**
 verbindet und dafür bis Schicht 7 hinaufreicht.
 
 **Die Dateneinheit heißt auf jeder Schicht anders (PDU):**
@@ -1996,21 +2098,31 @@ Standardgateways. **DNS** löst den Namen in die IP-Adresse des Servers auf. Dan
 ### Kenngrößen und Leistungsdaten
 
 **BIOS/UEFI-Einstellungen:**  
-UEFI (Unified Extensible Firmware Interface) ist das moderne Gegenstück zu BIOS (Basic Input/Output System). Im UEFI lassen sich Taktfrequenzen (Undervolting, Overclocking), Hyperthreading, Secure Boot und Energiesparmodi einstellen. **Secure Boot** startet nur Bootloader und Betriebssysteme mit gültiger digitaler Signatur und hält so Schadsoftware ab, die sich vor dem Betriebssystem einnisten will (Bootkit). Diese Einstellungen gelten für die Hardware selbst, noch bevor ein Betriebssystem läuft.
+UEFI (Unified Extensible Firmware Interface) ist das moderne Gegenstück zu BIOS (Basic Input/Output System). Beides ist **Firmware**: fest gespeicherte Software auf dem Mainboard, die beim Einschalten die Hardware startet. Im UEFI lassen sich Takt (Overclocking = höher takten), Spannung (Undervolting = Spannung senken), Hyperthreading, Secure Boot und Energiesparmodi einstellen. **Secure Boot** startet nur Bootloader und Betriebssysteme mit gültiger digitaler Signatur und hält so Schadsoftware ab, die sich vor dem Betriebssystem einnisten will (Bootkit). Diese Einstellungen gelten für die Hardware selbst, noch bevor ein Betriebssystem läuft.
 
 **CPU-Parameter:**
-- **Takt (GHz):** Clockspeed, höher = schneller Berechnung
-- **Kerne/Cores:** Physische Prozessoren (z. B. 8-Core-CPU führt 8 Operationen parallel aus)
-- **Threads:** Logische Prozessoren (mit Hyperthreading z. B. 8 Kerne × 2 = 16 Threads)
-- **Cache (L1/L2/L3):** Schneller Zwischenspeicher für häufige Daten
+- **Takt (GHz):** Arbeitsschritte pro Sekunde, 1 GHz = 1 Milliarde Takte. Bei gleicher Bauart gilt: mehr Takt = mehr Tempo.
+- **Kerne (Cores):** eigenständige Recheneinheiten in einem Prozessor; 8 Kerne bearbeiten 8 Aufgaben wirklich gleichzeitig
+- **Threads:** logische Prozessoren, die das Betriebssystem sieht. Mit Hyperthreading (Intel) bzw. SMT (AMD) bearbeitet ein Kern zwei Threads: 8 Kerne × 2 = 16 Threads
+- **Cache (L1/L2/L3):** sehr schneller, kleiner Zwischenspeicher im Prozessor für häufig gebrauchte Daten
+
+⚠️ **Typische Falle:** Mehr GHz heißt nicht immer schneller. Eine neuere CPU schafft oft mehr Arbeit je Takt. Und 16 Threads sind nicht 16 Kerne: Die Rechenleistung verdoppelt sich dadurch nicht.
 
 **RAM:** Kapazität in GB (z. B. 16 GB DDR5), wichtig für Multitasking und große Datenmengen.
+
+**Speicherpyramide – je schneller, desto kleiner und teurer je GB:**
+
+| Speicher | Tempo | Größe (typisch) | Ohne Strom |
+|---|---|---|---|
+| **Cache** (in der CPU) | am schnellsten | KB bis MB | Inhalt weg |
+| **RAM** | schnell | einige GB | Inhalt weg |
+| **SSD / HDD** | am langsamsten | einige hundert GB bis viele TB | Inhalt bleibt |
 
 **Datenspeicher:** SSD-Geschwindigkeit in IOPS (Input/Output Operations per Second, z. B. 100.000 IOPS) oder sequenzielle Leserate (z. B. 500 MB/s); HDD nach Umdrehungen und MTBF.
 
 **Dateisysteme:**
 
-| Dateisystem | Max. Dateigröße | Einsatz | Besonderheiten |
+| Dateisystem | Max. Dateigröße (theoretisch) | Einsatz | Besonderheiten |
 |---|---|---|---|
 | FAT32 | 4 GB | USB-Sticks, alte Systeme | Kompatibilität, einfach, veraltet |
 | exFAT | 16 EB | Große USB-Sticks, SD-Karten, externe Platten | Nachfolger von FAT32: Dateien > 4 GB und von Windows, macOS und Linux les- und schreibbar — aber **keine Zugriffsrechte und kein Journaling** |
@@ -2018,16 +2130,23 @@ UEFI (Unified Extensible Firmware Interface) ist das moderne Gegenstück zu BIOS
 | APFS | 8 EB | macOS/iOS | Optimiert für SSDs, Snapshots |
 | ext4 | 16 TB | Linux-Standard | Zuverlässig, Journaling, Performance |
 
+**Journaling:** Das Dateisystem schreibt Änderungen zuerst in ein Protokoll (Journal). Nach einem Absturz findet es so schnell
+wieder einen heilen Zustand. **Snapshot:** ein festgehaltener Stand, zu dem man zurückkehren kann. 1 EB (Exabyte) = 1 Million TB.
+
+⚠️ **Typische Falle:** Eine 5-GB-Datei passt nicht auf einen FAT32-Stick, auch wenn 30 GB frei sind. Die Grenze gilt je **Datei**, nicht für den ganzen Stick.
+
 **Grafikkarte:** VRAM (z. B. 12 GB GDDR6X), Speicherbandbreite (z. B. 648 GB/s), CUDA-Kerne (bei NVIDIA) oder Stream-Prozessoren (bei AMD).
 
-**Netzwerkkarte/Gateway/Router:** Durchsatz in Gbps (z. B. Gigabit Ethernet = 1 Gbps, 10 Gigabit = 10 Gbps).
+**Netzwerkkarte/Gateway/Router:** Durchsatz in Gbit/s (z. B. Gigabit Ethernet = 1 Gbit/s, 10 Gigabit = 10 Gbit/s).
 
 **LWL (Lichtwellenleiter):** Glasfaserkabel für sehr hohe Übertragungsraten (bis mehrere Tbit/s), immun gegenüber elektromagnetischen Störungen. **Singlemode**-Faser trägt lange Strecken (zweistellige Kilometer, mit passender Optik 100+ km), **Multimode**-Faser einige hundert Meter bis rund 2 km und ist günstiger.
 
 **Ethernet-Standards:**
 - 100 Base-T: 100 Mbit/s
-- Gigabit Ethernet: 1.000 Mbit/s = 1 Gbps
-- 10 Gigabit Ethernet: 10 Gbps
+- Gigabit Ethernet: 1.000 Mbit/s = 1 Gbit/s
+- 10 Gigabit Ethernet: 10 Gbit/s
+
+(„Gbps“ und „Mbps“ sind die englischen Kürzel für Gbit/s und Mbit/s.)
 
 **WLAN-Standards:**
 - **Ältere Standards:** 802.11b (Wi-Fi 1) und 802.11g (Wi-Fi 3) nutzen nur 2,4 GHz, 802.11a nur 5 GHz.
@@ -2035,7 +2154,7 @@ UEFI (Unified Extensible Firmware Interface) ist das moderne Gegenstück zu BIOS
 - **802.11ac (Wi-Fi 5):** bis 3,5 Gbit/s (nur 5 GHz)
 - **802.11ax (Wi-Fi 6):** bis 9.600 Mbit/s (≈ 10 Gbit/s), **2,4 GHz und 5 GHz**, OFDMA
 - **Wi-Fi 6E:** kein eigener Standard, sondern 802.11ax **im zusätzlichen 6-GHz-Band**
-- **802.11be (Wi-Fi 7, seit 2024):** alle drei Bänder **gleichzeitig** (Multi-Link Operation), 4096-QAM, Kanalbreite bis **320 MHz** (Wi-Fi 6: 160 MHz), Spitzenrate rund 46 Gbit/s
+- **802.11be (Wi-Fi 7, seit 2024):** 2,4, 5 und 6 GHz; **eine Verbindung** kann mehrere Bänder **gleichzeitig** nutzen (Multi-Link Operation), 4096-QAM, Kanalbreite bis **320 MHz** (Wi-Fi 6: 160 MHz), Spitzenrate rund 46 Gbit/s
 
 **WLAN-Planung in einem Gebäude — drei Größen entscheiden:**
 - **Reichweite:** 5 GHz trägt rund **15–30 m** und wird von Wänden und dicken Mauern stark
@@ -2051,13 +2170,13 @@ dann die Clientzahl gegen die Kapazität — und in beiden Fällen endet es bei 
 einer SSID**, nicht bei einem stärkeren Gerät.
 
 ⚠️ **Das 6-GHz-Band kam erst mit Wi-Fi 6E, nicht mit Wi-Fi 6.** Das ist die klassische
-Verwechslung: **Wi-Fi 6 = 2,4 + 5 GHz · Wi-Fi 6E = zusätzlich 6 GHz · Wi-Fi 7 = alle drei
-gleichzeitig.**
+Verwechslung: **Wi-Fi 6 = 2,4 + 5 GHz · Wi-Fi 6E = zusätzlich 6 GHz · Wi-Fi 7 = eine
+Verbindung über mehrere Bänder gleichzeitig.**
 
 ### Hardwareplanung: SATA vs. NVMe, Engpässe, Netzteil
 
 Typische Klausuraufgabe: zwei Systeme gegen **Anforderungen und Budget** bewerten und eine **begründete** Kaufentscheidung
-treffen. Erst die Muss-Anforderungen prüfen (große CAD-Modelle, mehrere Anwendungen, 3D-Darstellung, Ladezeiten, Monitore),
+treffen. Erst die Mussanforderungen prüfen (große CAD-Modelle, mehrere Anwendungen, 3D-Darstellung, Ladezeiten, Monitore),
 dann das Budget. Ein System im Budget, das die Mindestanforderungen nicht erfüllt, ist eine **Fehlinvestition**; ein System
 darüber braucht eine begründete Freigabe der Mehrkosten – oder ein angepasstes Angebot.
 
@@ -2065,7 +2184,7 @@ darüber braucht eine begründete Freigabe der Mehrkosten – oder ein angepasst
 
 | Komponente | Kenngröße | Wofür entscheidend |
 |---|---|---|
-| CPU | Kerne / Threads (z. B. 12 / 24 durch Simultaneous Multithreading, bei Intel Hyper-Threading), Takt | mehrere Anwendungen und Berechnungen **parallel**; ein Programm, das nur einen Kern nutzt, profitiert kaum von mehr Kernen |
+| CPU | Kerne / Threads (z. B. 12 / 24 durch Simultaneous Multithreading, bei Intel Hyperthreading), Takt | mehrere Anwendungen und Berechnungen **parallel**; ein Programm, das nur einen Kern nutzt, profitiert kaum von mehr Kernen |
 | RAM | Kapazität (GB), DDR4 / DDR5 | große Modelle, Multitasking; DDR5 ist schneller, aber **nicht steckkompatibel** mit DDR4-Steckplätzen |
 | Grafikkarte (GPU) | VRAM (GB) | 3D-Darstellung, mehrere hochauflösende Monitore – Modelle und Texturen liegen im Grafikspeicher (VRAM); die integrierte Grafik teilt sich den Arbeitsspeicher mit der CPU, eine dedizierte Karte hat eigenen VRAM |
 | SSD | Schnittstelle SATA oder NVMe | Ladezeiten großer Dateien, Auslagerung, viele parallele Zugriffe |
@@ -2077,7 +2196,7 @@ darüber braucht eine begründete Freigabe der Mehrkosten – oder ein angepasst
 |---|---|---|
 | Schnittstelle | SATA III (6 Gbit/s), für Festplatten entworfen | **PCI Express (PCIe)**, meist 4 Lanes, direkt an CPU oder Chipsatz |
 | Protokoll | **AHCI** (Advanced Host Controller Interface): 1 Befehlswarteschlange mit 32 Befehlen | **NVMe** (Non-Volatile Memory Express): bis 65.535 Warteschlangen mit je bis 65.536 Befehlen, für Flash gebaut |
-| Leistung | ca. 550–600 MB/s | PCIe 3.0 x4 ca. 3.500 MB/s, PCIe 4.0 x4 ca. 7.000 MB/s; mehr IOPS, geringere Latenz |
+| Leistung | ca. 550–600 MB/s | PCIe 3.0 x4 ca. 3.500 MB/s, PCIe 4.0 x4 ca. 7.000 MB/s, PCIe 5.0 x4 ca. 14.000 MB/s; mehr IOPS, geringere Latenz |
 | Einsatzfälle | Büro-PC, Aufrüstung älterer Rechner (2,5-Zoll-Schacht), günstiger Datenspeicher | CAD/3D und Videoschnitt, Datenbank- und Virtualisierungsserver, schnelles Systemlaufwerk |
 
 ⚠️ **M.2 ist eine Bauform, kein Protokoll:** eine M.2-SSD kann über SATA **oder** über NVMe angebunden sein.
@@ -2120,8 +2239,10 @@ Die häufigste Fehlerquelle beim Rechnen mit Datenmengen: **1 kB und 1 KiB sind 
 Zweierpotenzen; k, M, G, T ohne „bi" sind Zehnerpotenzen.
 
 ⚠️ **Warum das praktisch wichtig ist:** Festplattenhersteller rechnen **dezimal** (1 TB =
-10¹² Byte), Betriebssysteme zeigen oft **binär** an. Eine „1-TB"-Platte erscheint in Windows
-deshalb als rund **931 GiB** — sie ist nicht kleiner geworden, sie wird nur anders gezählt.
+10¹² Byte), Betriebssysteme zeigen oft **binär** an. Eine „1-TB"-Platte hat
+deshalb rund **931 GiB** — sie ist nicht kleiner geworden, sie wird nur anders gezählt. Windows schreibt dabei
+„931 **GB**", rechnet aber binär und meint GiB.
+Rechenweg: 1.000.000.000.000 Byte ÷ 1.073.741.824 Byte ≈ **931 GiB**.
 
 ⚠️ **Und: 1 Byte = 8 Bit.** Übertragungsraten werden in **Bit** pro Sekunde angegeben
 (100 Mbit/s), Dateigrößen in **Byte**. Wer das verwechselt, rechnet um den Faktor 8 falsch.
@@ -2132,7 +2253,7 @@ deshalb als rund **931 GiB** — sie ist nicht kleiner geworden, sie wird nur an
 **Screenreader** (Vorlesesoftware wie **NVDA** oder **JAWS**), dazu Alt-Texte für Bilder und ein
 Test aller Anwendungen auf Kompatibilität · **Bildschirmlupe/Zoom** auf 200–300 % · **hoher
 Kontrast** und dunkle Themes · größerer Bildschirm mit hoher Auflösung · **Tastatur-Navigation**
-statt Mausbedienung, ergänzend Trackball oder Spracheingabe.
+statt Mausbedienung, ergänzend Trackball oder Spracheingabe · **Braillezeile** (zeigt den Text in fühlbarer Punktschrift).
 ⚠️ **Ein Hilfsmittel allein genügt nicht** — geprüft wird immer die Kette aus Ausgabe (sehen oder
 hören), Eingabe (bedienen) und Software (unterstützt sie das überhaupt).
 
@@ -2146,7 +2267,7 @@ Lautsprecher – dann zählen Text und Bild.
 Die **BITV** (Barrierefreie-Informationstechnik-Verordnung) bindet **öffentliche Stellen des Bundes** und verlangt für deren Websites und IT-Anwendungen Barrierefreiheit. Daneben stehen zwei weitere Rechtsgrundlagen – sie regeln **verschiedene Dinge** und ersetzen einander nicht:
 
 - **§ 164 Abs. 4 SGB IX – der Arbeitsplatz des Beschäftigten:** Der Arbeitgeber richtet den Arbeitsplatz eines schwerbehinderten Beschäftigten behinderungsgerecht ein. Das gilt in jedem Unternehmen.
-- **BFSG (Barrierefreiheitsstärkungsgesetz) – das Produkt für den Verbraucher:** Seit dem **28.06.2025** müssen auch **private** Unternehmen bestimmte Produkte und Dienstleistungen barrierefrei anbieten – unter anderem Online-Shops, E-Books, Bankdienstleistungen und Selbstbedienungsterminals. Kleinstunternehmen (unter 10 Beschäftigte und höchstens 2 Mio. € Jahresumsatz) sind bei Dienstleistungen ausgenommen. Das BFSG setzt den European Accessibility Act um.
+- **BFSG (Barrierefreiheitsstärkungsgesetz) – das Produkt für den Verbraucher:** Seit dem **28.06.2025** müssen auch **private** Unternehmen bestimmte Produkte und Dienstleistungen barrierefrei anbieten – unter anderem Online-Shops, E-Books, Bankdienstleistungen und Selbstbedienungsterminals. Kleinstunternehmen (unter 10 Beschäftigte und höchstens 2 Mio. € Jahresumsatz oder Jahresbilanzsumme) sind bei Dienstleistungen ausgenommen. Das BFSG setzt den European Accessibility Act um.
 
 ⚠️ **Merke die Zuordnung:** **BITV** = öffentliche Stellen des Bundes · **BFSG** = private Anbieter gegenüber Verbrauchern · **§ 164 SGB IX** = eigener Beschäftigter am Arbeitsplatz.
 
@@ -2170,8 +2291,8 @@ Die Richtwerte, die in Prüfungen abgefragt werden:
 
 ⚠️ **Der Bildschirm muss ENTSPIEGELT sein, nicht spiegelnd.** Spiegelungen blenden und ermüden
 die Augen — das ist die klassische Falschantwort in Prüfungsaufgaben.
-Weiter gefordert: **höhenverstellbarer Tisch** (Wechsel zwischen Sitzen und Stehen),
-blendfreie Beleuchtung und ausreichend Bewegungsfläche.
+Weiter gefordert: blendfreie Beleuchtung und ausreichend Bewegungsfläche.
+Empfohlen (ASR A6): **höhenverstellbarer Tisch** (Wechsel zwischen Sitzen und Stehen).
 
 Weitere Auswahlkriterien für Monitore: ausreichende **Größe und Auflösung** für die Arbeitsaufgabe (z. B. 24 Zoll, Full HD oder höher), **flimmerfrei**, Blaulichtfilter.
 Der Bildschirm steht **seitlich** (im rechten Winkel) zum Fenster, nicht mit Blick zum Fenster und nicht mit dem Fenster im Rücken, sonst blenden oder spiegeln die Lichtquellen.
@@ -2181,13 +2302,15 @@ Der Bildschirm steht **seitlich** (im rechten Winkel) zum Fenster, nicht mit Bli
 - **Energy Star:** International anerkannt, Mindestanforderungen für Stromverbrauch
 - **Blauer Engel:** Deutsches Gütesiegel, hohe Umweltstandards, Langlebigkeit
 - **EPEAT:** Electronic Product Environmental Assessment Tool, auch Recyclingfähigkeit bewertet
-- **80 PLUS:** Effizienzsiegel für Netzteile; mit steigender Stufe (Bronze → Silver → Gold → Platinum → Titanium) steigt der garantierte Wirkungsgrad von ca. 82 % bis über 92 % (abhängig von Auslastung)
+- **80 PLUS:** Effizienzsiegel für Netzteile; mit steigender Stufe (Bronze → Silver → Gold → Platinum → Titanium) steigt der garantierte Wirkungsgrad von ca. 82 % bis über 92 % (abhängig von Auslastung). Oberhalb von Titanium gibt es inzwischen die Stufe **Ruby**, die vor allem für Rechenzentren gedacht ist
 
 ### Übertragungsraten und Rechenbeispiele
 
 **Formel:** Übertragungszeit = Datenmenge / Übertragungsrate
 
 **Wichtig:** Unterscheidung zwischen dezimalen (kB = 1000 B) und binären (KiB = 1024 B) Einheiten; 1 Byte = 8 Bits.
+
+**In drei Schritten:** 1. Datenmenge in Bit umrechnen (Byte × 8). 2. Beide Werte auf dieselbe Vorsilbe bringen (z. B. Mbit). 3. Teilen.
 
 **Beispiel 1:**  
 Eine 2,5 GB große Datei soll über eine 50 Mbit/s-Internetleitung übertragen werden.
@@ -2197,6 +2320,18 @@ Eine 2,5 GB große Datei soll über eine 50 Mbit/s-Internetleitung übertragen w
 - Zeit = 20.000 Mbit ÷ 50 Mbit/s = 400 Sekunden ≈ 6 Minuten 40 Sekunden
 
 (Hinweis: IHK-Aufgaben können dezimal (GB = 1 Mrd. Byte) oder binär (GiB = 1024³ Byte) rechnen; Aufgabentext beachten!)
+
+**Speicherbedarf unkomprimierter Bilder (Bilddaten):** Breite × Höhe × Farbtiefe ÷ 8 = Größe in Byte. Die **Farbtiefe** sagt, wie viele Bit
+ein Bildpunkt (Pixel) braucht; üblich sind 24 Bit, also 3 Byte.
+
+Beispiel: 1.920 × 1.080 Pixel mit 24 Bit
+- 1.920 × 1.080 = 2.073.600 Pixel
+- 2.073.600 × 24 Bit = 49.766.400 Bit
+- 49.766.400 ÷ 8 = 6.220.800 Byte ≈ **6,22 MB**
+
+**Speicherbedarf eines Videos:** Datenrate × Dauer in Sekunden ÷ 8. Beispiel: 8 Mbit/s über 10 Minuten: 8 × 600 = 4.800 Mbit, ÷ 8 = **600 MB**.
+
+⚠️ **Typische Falle:** Die Farbtiefe steht in **Bit**, das Ergebnis wird in **Byte** verlangt. Das Teilen durch 8 nicht vergessen.
 
 ### Strom, Spannung, Leistung und Energiekosten
 
@@ -2208,7 +2343,12 @@ Eine 2,5 GB große Datei soll über eine 50 Mbit/s-Internetleitung übertragen w
 **Wirkungsgrad:** η (eta) = P_out / P_in × 100%  
 P_out ist die nutzbare **Ausgangsleistung**, P_in die zugeführte **Eingangsleistung**; der
 Wirkungsgrad ist also das **Verhältnis** der beiden. Die Differenz geht als Wärme verloren.
-Bei 80 PLUS Gold (η = 90%): Bei 1000 W Stromaufnahme werden nur 900 W genutzt, 100 W gehen als Wärme verloren.
+Beispiel 80 PLUS Gold (η = 90 %): Bei 1000 W Leistungsaufnahme werden nur 900 W genutzt, 100 W gehen als Wärme verloren.
+
+**Rückwärts gerechnet:** P_in = P_out ÷ η. Braucht ein Server 450 W und hat sein Netzteil η = 90 %, zieht er
+450 W ÷ 0,90 = **500 W** aus der Steckdose.
+
+⚠️ **Typische Falle:** Hier 450 × 0,90 = 405 W zu rechnen, ist falsch. Aus der Steckdose kommt immer **mehr**, als das Gerät nutzt. Für die Stromkosten zählt die Eingangsleistung.
 
 **Beispiel 2: Energiekosten eines Office-PCs**
 - Leistungsaufnahme: 150 W
@@ -2219,7 +2359,9 @@ Bei 80 PLUS Gold (η = 90%): Bei 1000 W Stromaufnahme werden nur 900 W genutzt, 
 Rechnung:
 - Jahresbetrieb: 150 W × 8 h × 220 Tage = 264.000 Wh = 264 kWh/Jahr
 - Jahreskosten: 264 kWh × 0,35 €/kWh = 92,40 €/Jahr
-- **Lifetime (5 Jahre):** 92,40 € × 5 = 462,00 €
+- **Nutzungsdauer (5 Jahre):** 92,40 € × 5 = 462,00 €
+
+⚠️ **Typische Falle:** Watt durch 1.000 teilen, bevor mit dem Preis je kWh gerechnet wird. Und auf die Zeit achten: Ein Büro-PC läuft an etwa 220 Arbeitstagen, ein Server an 365 Tagen rund um die Uhr.
 
 ---
 
@@ -2244,7 +2386,7 @@ Einmalige Ausgaben für Hard- und Software (z. B. Kauf eines Servers für 5.000 
 
 **Lizenzkosten:** Ermäßigungen durch Volumenlizenzverträge (z. B. Microsoft Campus-Lizenz).
 
-**Finanzierungskosten:** Bei Kreditfinanzierung Zinsen einkalkulieren.
+**Finanzierungskosten:** Bei einem Kredit kommen die Zinsen zum Kaufpreis dazu. Beispiel: 6.000 € zu 4 % im Jahr, Laufzeit 3 Jahre, Rückzahlung am Ende in einer Summe: 6.000 × 4 % = 240 € im Jahr, × 3 = 720 € Zinsen, zusammen **6.720 €**.
 
 ### Erwerbsmodelle im Vergleich
 
@@ -2255,7 +2397,9 @@ Einmalige Ausgaben für Hard- und Software (z. B. Kauf eines Servers für 5.000 
 | **Finanzierung** | Teilweise | Mittel-Hoch | Selbst | Ab Bezahlung | Mittel |
 | **Pay-per-Use** | — | Niedrig-Hoch | Provider | Nein | Hoch |
 
-Zur Zeile Leasing: Beim **Operating-Leasing** wartet und versichert der Leasinggeber, beim **Finanzierungsleasing** der Leasingnehmer (Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext). In Rechenaufgaben steht deshalb immer in der Angabe, ob die Betriebskosten in der Rate enthalten sind.
+Zur Zeile Leasing: Beim **Operating-Leasing** wartet und versichert der Leasinggeber, beim **Finanzierungsleasing** der Leasingnehmer (Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext). In Rechenaufgaben deshalb zuerst nachsehen, ob die Betriebskosten in der Rate enthalten sind.
+
+⚠️ **Typische Falle:** Leasingraten sind meist **monatlich**, Betriebskosten **jährlich** angegeben. Erst alles auf dieselbe Laufzeit bringen (Monate = Jahre × 12), dann vergleichen. Den Restwert nur beim Kauf abziehen, denn geleaste Geräte gehören dem Leasinggeber.
 
 **Beispiel 3: Kostenvergleich Kauf vs. Leasing (3 Jahre)**
 
@@ -2280,7 +2424,7 @@ Szenario: Server-System für KMU, Anschaffungspreis 8.000 €
 ### Preis-Leistungs-Verhältnis und Angebotsvergleich
 
 **Preis-Leistungs-Verhältnis (PLV):** (Leistung in Punkten) / (Preis in €)  
-Höhere PLV-Quote = besseres Angebot.
+Je höher der Wert, desto mehr Leistung gibt es je Euro. Beispiel: 9.000 Punkte ÷ 600 € = 15 Punkte je Euro; 10.000 Punkte ÷ 800 € = 12,5 Punkte je Euro. Das erste Gerät hat das bessere Verhältnis, obwohl es langsamer ist.
 
 **Qualitativer Vergleich:**
 - Herstellerreputation, Sicherheit, Datenschutz
@@ -2288,8 +2432,8 @@ Höhere PLV-Quote = besseres Angebot.
 - Zukunftssicherheit (längere Software-Updates)
 
 **Quantitativer Vergleich:**
-- CPU-Leistung (FLOPS, Benchmark-Punkte)
-- Speicher (GB RAM, TB Storage)
+- CPU-Leistung (Punkte aus einem Benchmark, also einem genormten Leistungstest)
+- Speicher (GB RAM, TB Datenspeicher)
 - Durchsatz (Mbit/s, Transaktionen/Sekunde)
 
 **Nutzwertanalyse (NWA):** Gewichtet qualitative und quantitative Kriterien (wird ausführlich in Modul 02 behandelt; hier: Schema kennen).
@@ -2304,7 +2448,11 @@ Beispiel:
 | Energieeffizienz | 10% | 6 → 0,6 | 8 → 0,8 |
 | **Gesamtnutzwert** | — | **7,9** | **8,3** |
 
-→ Angebot B ist trotz höherem Preis wirtschaftlicher.
+So wird gerechnet: Punkte × Gewicht, z. B. Leistung bei A: 8 × 0,40 = 3,2. Die Spalte ergibt zusammen den Gesamtnutzwert.
+
+→ Angebot B hat trotz des höheren Preises den höheren Nutzwert und passt besser zu den Anforderungen.
+
+⚠️ **Typische Falle:** Der Nutzwert ist eine Punktzahl, kein Geldbetrag. Er sagt nicht, welches Angebot billiger ist; das zeigt die TCO.
 
 ### Break-even-Punkt
 
@@ -2356,7 +2504,7 @@ Die TCO zählt nur **Kosten**. ROI und Amortisationszeit beziehen zusätzlich di
 das, was die Investition einspart oder zusätzlich einbringt (z. B. weniger Personal-, Lager- oder
 Stromkosten).
 
-- **ROI (Return on Investment – Kapitalrückfluss):** setzt die Rückflüsse ins Verhältnis zu den
+- **ROI (Return on Investment – Kapitalrendite):** setzt die Rückflüsse ins Verhältnis zu den
   Investitionskosten. Je nach Formel als Faktor über die Nutzungsdauer (Rückflüsse ÷
   Investitionskosten) oder als Rendite in % pro Jahr.
 - **Amortisationszeit** (Tilgungs-, Abzahlungsdauer): die Zeit, bis die Investitionskosten durch
@@ -2367,6 +2515,11 @@ Stromkosten).
 **Beispiel:** Ein Warenwirtschaftssystem kostet 100.000 € und spart jährlich 67.000 €;
 Nutzungsdauer 3 Jahre. ROI = 3 × 67.000 ÷ 100.000 = **2,01** · Amortisationszeit = 100.000 ÷
 67.000 ≈ **1,49 Jahre ≈ 17,9 Monate** (gleichwertig: 36 Monate ÷ 2,01).
+
+Häufig wird der ROI als Prozentwert mit dem **Gewinn** gerechnet: **ROI = Gewinn ÷ eingesetztes Kapital × 100**.
+Im Beispiel: Gewinn = 3 × 67.000 − 100.000 = 101.000 €, ROI = 101.000 ÷ 100.000 × 100 = **101 %** über drei Jahre.
+
+⚠️ **Typische Falle:** Faktor 2,01 und 101 % beschreiben dieselbe Investition. Zuerst in der Aufgabe nachsehen, welche Formel gilt.
 
 **Bewertung:**
 - Die Amortisationszeit muss **kürzer als die Nutzungsdauer** sein – sonst ist das System ersetzt,
@@ -2384,6 +2537,7 @@ im eigenen Betrieb erzeugt wurde — Hardware, Lizenzen, Fremdleistungen.
 ►► **Rechenschema:** Verkaufserlös − Vorleistungen = Wertschöpfung. Wer 12.000 € Hardware und
 3.000 € Lizenzen einkauft und die installierte Lösung für 22.000 € verkauft, schöpft **7.000 €**
 Wert — das ist die eigene Leistung: Planung, Installation, Einweisung, Gewährleistung.
+**Wertschöpfungsquote** = Wertschöpfung ÷ Gesamtleistung (hier der Verkaufserlös) × 100, also 7.000 ÷ 22.000 × 100 ≈ **31,8 %**.
 ⚠️ **Nicht mit Gewinn verwechseln:** von der Wertschöpfung gehen noch Löhne und Gemeinkosten ab.
 
 **Wertschöpfungskette:** Die Leistung eines Unternehmens entsteht in einer Folge von **Kernprozessen** –
@@ -2398,7 +2552,7 @@ Nicht nur Kosten senken, sondern auch Mehrwert schaffen:
 - Produktivitätssteigerung (Zeit pro Vorgang ↓)
 - Fehlerreduktion (Audit-Kosten ↓)
 - Skalierbarkeit (Zukünftiges Wachstum ermöglicht)
-- Wettbewerbsvorteil (unique selling proposition)
+- Wettbewerbsvorteil (USP, *unique selling proposition*: ein Merkmal, das nur dieses Angebot hat)
 
 ---
 
@@ -2417,7 +2571,7 @@ Nicht nur Kosten senken, sondern auch Mehrwert schaffen:
    → Achten Sie auf korrekte Bit/Byte-Umrechnung und Dezimal/Binär-Konvention.
 
 5. **"Skizzieren Sie das Netz einer Filiale als Stern-Topologie und benennen Sie den Single Point of Failure."**  
-   → Zentraler Switch, daran Client-PCs und Server, Router zum Internet. Ausfallpunkt ist der Switch; Gegenmittel Redundanz und USV.
+   → (Die Topologie ist AP2-Stoff und kommt in der LF3-Klausur vor, der Single Point of Failure zählt auch für AP1.) Zentraler Switch, daran Client-PCs und Server, Router zum Internet. Ausfallpunkt ist der Switch; Gegenmittel Redundanz und USV.
 
 ---
 
@@ -2425,7 +2579,7 @@ Nicht nur Kosten senken, sondern auch Mehrwert schaffen:
 
 - **OSI-Schichten (von oben, 7 → 1):** *Alle Priester Saufen Tequila Nach Der Predigt* (Anwendung → Darstellung/Presentation → Sitzung → Transport → Vermittlung/Network → Sicherung/Data Link → Bitübertragung/Physical)
 
-- **Energieeffizienz:** *Je höher der η (Wirkungsgrad), desto weniger Strom geht verloren.*
+- **Energieeffizienz:** *Je höher der Wirkungsgrad η, desto weniger Energie geht als Wärme verloren.*
 
 - **Wirtschaftlichkeit:** *TCO = Anschaffung + (Betriebskosten × Jahre) + Entsorgung − Restwert*
 
@@ -2475,7 +2629,7 @@ Eine Datei von 3 GB soll über eine 25 Mbit/s-Leitung übertragen werden. Wie la
 <details>
 <summary><strong>Frage 3: Energiekosten</strong></summary>
 
-Ein Server verbraucht 400 W durchgehend (24/7, 365 Tage). Strompreis: 0,40 €/kWh. Wie viel kostet der Betrieb im ersten Jahr?
+Ein Server nimmt durchgehend 400 W auf (24/7, 365 Tage). Strompreis: 0,40 €/kWh. Wie viel kostet der Betrieb im ersten Jahr?
 
 - Jahresstunden: 24 h × 365 Tage = 8.760 h
 - Jahresenergie: 400 W × 8.760 h = 3.504.000 Wh = 3.504 kWh
@@ -2556,9 +2710,9 @@ d) **Redundanter zweiter Switch** (Ausweichpfad) und **USV für den Verteilersch
 
 ## Modulübersicht
 
-Dieses Modul behandelt den IHK-Fragenkomplex 04 „Entwickeln, Erstellen und Betreuen von IT-Lösungen" aus dem Prüfungskatalog 2. Auflage 2024 für die Abschlussprüfung Teil 1 (AP1) Fachinformatiker Systemintegration. Der Schwerpunkt liegt auf der Konzeptionierung und Konfiguration von IT-Systemen, bedarfsgerechter Hardware- und Softwareauswahl, Lizenzierungsfragen, Installationsaktivitäten, Programmiergrundlagen und Datenbankmodellierung.
+Dieses Modul behandelt den IHK-Fragenkomplex 04 „Entwickeln, Erstellen und Betreuen von IT-Lösungen" aus dem Prüfungskatalog 2. Auflage 2024 für die Abschlussprüfung Teil 1 (AP1) Fachinformatiker Systemintegration. Der Schwerpunkt liegt auf der Konzeptionierung und Konfiguration von IT-Systemen, bedarfsgerechter Hardware- und Softwareauswahl, Lizenzierungsfragen, Installationsaktivitäten, Programmiergrundlagen. Dazu kommt die Datenbankmodellierung (nur AP2).
 
-**Hinweis:** SQL und RAID werden in AP2 behandelt und sind hier nicht enthalten.
+**Hinweis:** Nicht AP1 sind der ganze Abschnitt 4.8 (ER-Modell, Normalformen, SQL) sowie Struktogramm und PAP in 4.7. Abschnitt 4.8 dient als Grundlage für die AP2 und für die Übungen der App, Struktogramm und PAP stehen nur zur Ergänzung hier.
 
 ## Inhaltsverzeichnis
 
@@ -2591,7 +2745,7 @@ Die Bedarfsanalyse ist die erste Phase eines IT-Projektes:
 | **Frage** | WAS will der Auftraggeber? | WIE setzt der Auftragnehmer um? |
 | **Ersteller** | Auftraggeber (Kunde) | Auftragnehmer (Dienstleister/IT-Unternehmen) |
 | **Zweck** | Anforderungsspezifikation | Lösungsspezifikation |
-| **Inhalt** | Businessanforderungen, Ziele, Umfang | Technische Architektur, Implementierungsdetails, Termine, Kosten |
+| **Inhalt** | Fachliche Anforderungen, Ziele, Umfang | Technische Architektur, Implementierungsdetails, Termine, Kosten |
 | **Verbindlichkeit** | Orientierungsvorgabe | Vertragsbestandteil, verbindlich |
 
 **Merksatz:** Lastenheft = was? (Kunde), Pflichtenheft = wie? (Dienstleister)
@@ -2627,18 +2781,18 @@ Kannkriterium ohne Zusage und ein Abgrenzungskriterium sind kein Mangel, ein neu
 #### Netzwerkanbindung und IP-Konfiguration
 
 **IPv4 (32 Bit, dezimal):**
-- Länge: 4 Oktette (z. B. 192.168.1.100)
+- Länge: 4 Oktette, also 4 Zahlen zu je 8 Bit (z. B. 192.168.1.100)
 - Private Bereiche (RFC 1918):
   - 10.0.0.0/8 (10.0.0.0 – 10.255.255.255)
   - 172.16.0.0/12 (172.16.0.0 – 172.31.255.255)
   - 192.168.0.0/16 (192.168.0.0 – 192.168.255.255)
 
 **IPv6 (128 Bit, hexadezimal):**
-- Format: 8 Blöcke à 4 Hexziffern, durch Doppelpunkt getrennt (z. B. 2001:0db8:85a3::8a2e:0370:7334)
+- Format: 8 Blöcke à 4 Hexziffern, durch Doppelpunkt getrennt (z. B. 2001:0db8:85a3::8a2e:0370:7334; \`::\` steht für weggelassene Nullblöcke)
 - Link-Local-Adresse: fe80::/10 (Automatische Konfiguration ohne DHCP möglich)
 
 #### Remote Desktop und KI-Software
-- Remote Desktop: Fernzugriff auf den Arbeitsplatz (RDP, SSH)
+- Remote Desktop: Fernzugriff auf die grafische Oberfläche eines Rechners (RDP). SSH führt dagegen auf die Kommandozeile.
 - KI-Software (Künstliche Intelligenz): Integration von Sprachassistenten, Bildverarbeitung (z. B. ChatGPT, Copilot)
 
 **Remote Desktop einrichten (Windows):** Das **Remote Desktop Protocol (RDP)** überträgt Bildschirm,
@@ -2673,6 +2827,8 @@ wie viele der 32 Bit zum Netzanteil gehören.
 | **A** | 1 – 126 | /8 (255.0.0.0) | sehr große Netze |
 | **B** | 128 – 191 | /16 (255.255.0.0) | mittlere Netze |
 | **C** | 192 – 223 | /24 (255.255.255.0) | kleine Netze, Standard im Büro |
+
+Heute legt allein die Subnetzmaske die Grenze fest, die Klassen sind nur noch eine Merkhilfe: \`10.1.2.0/24\` liegt im Bereich der Klasse A, ist aber ein kleines Netz.
 
 ⚠️ **127 fehlt in der Tabelle mit Absicht:** \`127.0.0.0/8\` ist für **Loopback** reserviert.
 \`127.0.0.1\` ist immer der eigene Rechner — ein Ping darauf testet den TCP/IP-Stack, nicht das Netz.
@@ -2727,7 +2883,7 @@ Nutzbare Hosts:          2^(32 − Präfix) − 2
 8 Subnetze → 2^3 = 8 → **3 Bits** → **/27**, Maske **255.255.255.224**, **30 Geräte** je Subnetz.
 
 **Zu welchem Subnetz gehört ein Host?** Blockgröße bestimmen, dann abwärts runden.
-Beispiel: \`192.168.20.135\` bei /26 → Blockgröße 64 → 135 ÷ 64 = 2 Rest 7 → **Subnetz
+Beispiel: \`192.168.20.135\` bei /26 → Blockgröße 64 → 135 ÷ 64 = 2 Rest 7 → 2 × 64 = 128 → **Subnetz
 192.168.20.128/26** (es reicht von .128 bis .191).
 
 **Die vier Eckwerte eines Subnetzes — am Beispiel 10.0.5.0/25:**
@@ -2748,8 +2904,10 @@ Zahl der Subnetze mit der Zahl der Hosts verwechseln: hier ist der Hostbedarf di
 
 **Passen Subnetzzahl und Hostbedarf nicht zusammen?** Beide Vorgaben getrennt rechnen. Beispiel: 5 Abteilungen mit
 je bis zu 40 Geräten aus einem /24. Fünf Subnetze brauchen 3 Bit (/27, nur 30 Hosts); 40 Hosts brauchen mindestens
-/26 (62 Hosts), das ergibt aber nur 4 Subnetze. Ergeben die beiden Präfixe nicht dasselbe, ist der Adressblock zu
-klein – es braucht einen größeren (z. B. ein /23, daraus entstehen acht /26-Subnetze). ⚠️ Plant man mit Wachstum,
+/26 (62 Hosts), das ergibt aber nur 4 Subnetze. Ist die Präfixzahl aus der
+Subnetzzahl **größer** als die aus dem Hostbedarf (hier 27 > 26), ist der Adressblock zu klein – es braucht einen größeren
+(z. B. ein /23, daraus entstehen acht /26-Subnetze). Ist sie kleiner oder gleich, passt beides: 4 Subnetze (/26) mit je
+20 Geräten (/27 genügt) gehen mit /26 auf. ⚠️ Plant man mit Wachstum,
 rechnet man den **künftigen** Bedarf (28 Geräte + 20 % = 34, aufgerundet) und wählt danach das Präfix.
 Aus einer Subnetzmaske wird zuerst das Präfix bestimmt (255.255.255.240 = /28), dann der Block: Das Standardgateway
 bekommt häufig die **erste Host-Adresse** (Netzadresse + 1), der DHCP-Bereich umfasst die übrigen Host-Adressen.
@@ -2777,11 +2935,11 @@ Kurzform des Beispiels: \`2001:db8::ff00:42:8329\`
 **Szenario:** Ein Mittelständler möchte sein Büronetzwerk modernisieren.
 - **Bedarfsanalyse-Ergebnisse:** 25 Mitarbeiter, diverse Betriebssysteme, zentrale Datenverwaltung erforderlich
 - **Lastenheft:** „Bereitstellung von aktuellen Windows-11-Arbeitsplätzen mit Netzwerkanbindung, zentrale Datenspeicherung mit Backuplösung, Remote-Zugriff für mobile Mitarbeiter"
-- **Pflichtenheft (Auszug):** „Installation von 25 Windows-11-Systemen mit IPv4-Adressen aus dem Bereich 192.168.1.0/24, Fileserver mit täglicher Datensicherung, VPN-Zugang via OpenVPN"
+- **Pflichtenheft (Auszug):** „Installation von 25 Windows-11-Systemen mit IPv4-Adressen aus dem Bereich 192.168.1.0/24, Dateiserver mit täglicher Datensicherung, VPN-Zugang via OpenVPN"
 
 ### Praxisbeispiel 2: IPv6-Konfiguration
 
-Ein Unternehmen plant die Migration zu IPv6. Ein Client erhält die Link-Local-Adresse fe80::1 und kann sich ohne zusätzliche Konfiguration in das lokale Netzwerk einfügen.
+Ein Unternehmen plant die Migration zu IPv6. Ein Client erhält die Link-Local-Adresse fe80::1 und kann damit ohne weitere Einstellung mit Geräten im selben Netzsegment sprechen. Für das Internet reicht das nicht: Dafür braucht er zusätzlich eine globale IPv6-Adresse.
 
 ### Typische IHK-Aufgabenstellungen
 
@@ -2815,13 +2973,13 @@ Das Lastenheft dokumentiert die Anforderungen und Wünsche des Auftraggebers (WA
 **Frage 2:** Nennen Sie zwei Unterschiede zwischen IPv4 und IPv6.
 <details>
 <summary>Lösung anzeigen</summary>
-IPv4 hat 32 Bit (dezimal), IPv6 hat 128 Bit (hexadezimal). IPv6 unterstützt z. B. Link-Local-Adressen (fe80::/10) für lokale Netze ohne DHCP.
+IPv4 ist 32 Bit lang und wird dezimal in 4 Oktetten geschrieben, IPv6 ist 128 Bit lang und wird hexadezimal in 8 Blöcken geschrieben. Außerdem: Eine Link-Local-Adresse (fe80::/10) ist bei IPv6 normal; bei IPv4 zeigt sie (169.254.x.x) meist einen DHCP-Fehler an.
 </details>
 
 **Frage 3:** Was ist eine Link-Local-IPv6-Adresse und wofür wird sie verwendet?
 <details>
 <summary>Lösung anzeigen</summary>
-Link-Local-Adressen (fe80::/10) werden automatisch konfiguriert und ermöglichen die Kommunikation im lokalen Netz ohne externe DHCP-Server.
+Link-Local-Adressen (fe80::/10) werden automatisch konfiguriert und ermöglichen die Kommunikation im lokalen Netz ohne DHCP-Server.
 </details>
 
 **Frage 4:** Das Netz 192.168.1.0/24 soll in 8 gleich große Subnetze aufgeteilt werden. Präfix, Maske, nutzbare Hosts?
@@ -2853,7 +3011,7 @@ Die Broadcastadresse ist die letzte: **192.168.5.127**. Nutzbar sind .65 bis .12
 | **Desktop-PC** | Büro, Arbeitsplatz mit hohen Leistungsanforderungen | Gute Leistung, günstig, erweiterbar | Unflexibel, platzbedürftig |
 | **Notebook** | Mobiles Arbeiten, Außendienst | Mobil, kompakt | Höherer Preis, begrenzte Leistung, Wärmeabfuhr |
 | **All-in-One** | Platzlimitierte Büros, Empfangsbereich | Platzsparend, elegant | Schwer reparierbar, höherer Preis |
-| **Thin Client** | Terminal-Arbeitsplätze, VDI (Virtual Desktop Infrastructure) | Stromsparend, günstig, zentrale Verwaltung | Abhängig von Server, geringe Offline-Fähigkeit |
+| **Thin Client** | Terminal-Arbeitsplätze, VDI (Virtual Desktop Infrastructure: Der Desktop läuft auf dem Server, das Gerät zeigt ihn nur an) | Stromsparend, günstig, zentrale Verwaltung | Abhängig von Server, geringe Offline-Fähigkeit |
 | **Tablet** | Präsentationen, Vor-Ort-Arbeiten, Notizen | Mobil, intuitiv, leicht | Begrenzte Leistung, kleine Bildschirme |
 | **Smartphone** | Mobile Kommunikation, Fernzugriff | Sehr mobil, vernetzt | Kleine Bildschirme, begrenzte Produktivität |
 
@@ -2861,21 +3019,21 @@ Die Broadcastadresse ist die letzte: **192.168.5.127**. Nutzbar sind .65 bis .12
 
 - **Stationäre Systeme:** Desktop-PC mit LAN-Anschluss (kabelgebunden, stabil)
 - **Mobile Systeme:** Notebook, Tablet mit WLAN-Zugang
-- **Terminal-Arbeitsplätze:** Thin Client mit LAN zu Zentralserver (Apple Remote Desktop, RDP)
+- **Terminal-Arbeitsplätze:** Thin Client, per LAN mit einem zentralen Server verbunden (z. B. über RDP)
 
 ### Barrierefreiheit
 
-Unterstützende Zusatzhardware für Menschen mit Behinderungen:
-- **Sehbehinderung:** Größerer Monitor, Braillezeile, Screenreader
+Hilfsmittel (Hardware und Software) für Menschen mit Behinderungen:
+- **Sehbehinderung:** Größerer Monitor, Braillezeile (gibt Text als tastbare Punkte aus), Screenreader (liest den Bildschirm vor)
 - **Motorische Behinderung:** Ergonomische Tastatur, Trackpad, Joystick-Maus
-- **Hörbehinderung:** Visuelle Indikatoren, Lautsprecher mit hoher Lautstärke
+- **Hörbehinderung:** Sichtbare Signale (Blinken statt Ton), Untertitel, Lautsprecher mit hoher Lautstärke
 
 ### Praxisbeispiel 1: Büro mit Telearbeitsquote
 
-**Szenario:** Ein Unternehmen mit 20 Mitarbeitern, davon 70 % im Homeoffice.
+**Szenario:** Ein Unternehmen mit 20 Mitarbeitern, davon 70 % im Homeoffice: 20 × 0,70 = 14 im Homeoffice, 6 im Büro.
 - **Für Büro:** 6 Desktop-PCs mit LAN (stabil, günstig)
 - **Für Homeoffice:** 14 Notebooks mit WLAN (mobil, flexibel)
-- **Für VDI-Terminalraum:** 4 Thin Clients mit zentraler Datenhaltung
+- **Zusätzlich für einen gemeinsam genutzten Raum (VDI):** 4 Thin Clients mit zentraler Datenhaltung
 
 ### Praxisbeispiel 2: Barrierefreiheit am Arbeitsplatz
 
@@ -2893,6 +3051,9 @@ Ein Mitarbeiter mit Sehbehinderung benötigt:
 ### Merksätze
 
 - **Desktop = Leistung, Notebook = Flexibilität, Thin Client = Zentralität**
+
+⚠️ **Typische Fallen:** Ein Thin Client spart Strom am Arbeitsplatz, der Server braucht dafür mehr Leistung, und ohne Netz steht
+der Arbeitsplatz still. Und: Die Wahl eines Geräts immer mit dem Bedarf aus der Aufgabe begründen, nicht mit „ist moderner“.
 
 ### Selbsttest
 
@@ -2924,7 +3085,7 @@ Ergonomische oder programmierbare Tastatur, Trackpad-Alternativen, oder externe 
 
 - **Bürosoftware:** MS Office, LibreOffice (Tabellenkalkulation, Textverarbeitung)
 - **Kommunikation:** Outlook, Teams, Slack
-- **Spezialisierte Software (Branchensoftware):** CAD, ERP, CRM
+- **Spezialisierte Software (Branchensoftware):** CAD (technisches Zeichnen), ERP (Warenwirtschaft, Buchhaltung und Personal in einem System), CRM (Kundenverwaltung)
 - **Entwicklertools:** IDE (Integrated Development Environment), Compiler, Debugger
   ⚠️ Eine **IDE** vereint diese Werkzeuge in einer Oberfläche: **Editor** mit Syntax-Hervorhebung,
   **Compiler/Interpreter**, **Debugger** (Haltepunkte, Variablen inspizieren) und die
@@ -2936,8 +3097,17 @@ Ergonomische oder programmierbare Tastatur, Trackpad-Alternativen, oder externe 
 |--------|---------|-------|-------|
 | **Einsatzzweck** | Büro, Gaming, Enterprise | Server, Entwicklung, Open Source | Designer, Apple-Ökosystem |
 | **Filemanagement** | Windows-Explorer | Dateimanager (Nautilus, Dolphin) | Finder |
-| **Freigaben verwalten** | Samba/SMB, Group Policy | NFS, Samba | Sharing-Funktionen |
+| **Freigaben verwalten** | SMB-Freigaben, Rechte über NTFS | NFS, Samba | Sharing-Funktionen |
 | **Lizenzmodell** | Proprietär | Meist GPL | Proprietär |
+
+**Weitere Systeme und Ausgaben:**
+- **Android** läuft auf Smartphones, Tablets und Handscannern vieler Hersteller, **iOS** nur auf dem iPhone.
+- **macOS** ist für Apple-Rechner vorgesehen; Apps für das iPhone entwickelt man dort mit Xcode.
+- **Windows 11 Pro** kann einer Domäne beitreten und Gruppenrichtlinien umsetzen (zentrale Vorgaben für viele PCs), **Windows 11 Home** nicht.
+
+**Auswahl:** erst die nötigen Programme, dann vorhandene Geräte und Verwaltung, zuletzt die Lizenzkosten.
+⚠️ **Typische Falle beim Wechsel zu Linux:** Gesparte Lizenzen sind nur ein Teil der Rechnung. Vorher prüfen: Gibt es die Fachprogramme
+oder einen Ersatz, gibt es Treiber für Drucker und Scanner, was kosten Umstellung, Schulung und Betreuung?
 
 **Die vier klassischen Hauptaufgaben eines Betriebssystems:**
 
@@ -2957,14 +3127,14 @@ Programme, die auf dem Betriebssystem laufen, nicht seine Kernaufgaben.
 |-----------|-----------------|-------------------|
 | **Zweck** | Allgemeine Anforderungen mehrerer Kunden | Spezifische Anforderungen eines Kunden |
 | **Kosten (initial)** | Niedrig | Hoch (Entwicklung) |
-| **Kosten (Wartung)** | Gering | Hoch (Support, Updates) |
+| **Kosten (Wartung)** | Auf viele Kunden verteilt | Hoch: Jede Änderung zahlt der eine Auftraggeber |
 | **Flexibilität** | Begrenzt | Hoch, vollständig anpassbar |
-| **Time-to-Market** | Kurz (sofort verfügbar) | Lang (Entwicklungszeit) |
-| **Beispiele** | MS Office, SAP, Adobe | Branchen-spezifische Systeme |
+| **Time-to-Market** (Zeit bis zum Einsatz) | Kurz (sofort verfügbar) | Lang (Entwicklungszeit) |
+| **Beispiele** | MS Office, SAP, Adobe | eigens programmierte Auswertung für ein selbst entwickeltes Messverfahren |
 
 ### Open Source vs. Proprietäre Software
 
-- **Open Source (z. B. Linux, Apache):** Quellcode öffentlich einsehbar und veränderbar, Lizenzen wie GPL, MIT oder Apache License, Community-Support. ⚠️ **Meist ohne Lizenzkosten erhältlich — aber „Open Source" heißt quelloffen, nicht kostenlos.** Es gibt bezahlte Distributionen (z. B. Red Hat Enterprise Linux), und Support kostet in jedem Fall.
+- **Open Source (z. B. Linux, Apache):** Quellcode öffentlich einsehbar und veränderbar, Lizenzen wie GPL, MIT oder Apache License, Community-Support. ⚠️ **Meist ohne Lizenzkosten erhältlich — aber „Open Source" heißt quelloffen, nicht kostenlos.** Es gibt bezahlte Distributionen (z. B. Red Hat Enterprise Linux), und professioneller Support kostet meist Geld.
 - **Proprietär (z. B. Windows, SAP):** Quellcode verschlossen, kommerzielle Lizenzen, professioneller Support
 
 ### Beurteilungskriterien
@@ -2972,11 +3142,15 @@ Programme, die auf dem Betriebssystem laufen, nicht seine Kernaufgaben.
 - **Anpassbarkeit:** Kann die Software an spezifische Prozesse angepasst werden?
 - **Wartbarkeit:** Sind Updates und Bugfixes regelmäßig verfügbar?
 - **Schnittstellen:** Lässt sich die Software mit anderen Systemen integrieren (API, Datenimport/Export)?
-- **KI-Software:** Automatisierung von Prozessen, Predictive Analytics, Chatbots
+- **Folgekosten:** Was kosten Wartung, Schulung, Betrieb und weitere Lizenzen nach dem Kauf?
+- **Support:** Wer hilft bei Störungen, wie schnell und in welcher Sprache?
+- **Bedienbarkeit:** Kommen die Beschäftigten ohne lange Schulung zurecht?
+
+⚠️ **Typische Falle:** Nur den Kaufpreis zu vergleichen. In der Prüfung jedes Kriterium mit dem Betrieb aus der Aufgabe begründen.
 
 ### KI-Software auswählen
 
-KI-Software (z. B. Chat-Assistenten, Übersetzung, Bild- und Spracherkennung) wird wie jede Software
+KI-Software (z. B. Chat-Assistenten, Übersetzung, Bild- und Spracherkennung, Automatisierung von Abläufen, Vorhersagen aus Daten = Predictive Analytics) wird wie jede Software
 nach Bedarf, Kosten und Schnittstellen beurteilt. Dazu kommen Kriterien, die bei KI besonders zählen:
 - **Datenschutz:** Werden personenbezogene Daten eingegeben, gilt die DSGVO. Bei einem Cloud-Dienst
   braucht es einen **Auftragsverarbeitungsvertrag**, und die Verarbeitung sollte möglichst in der EU
@@ -3003,7 +3177,7 @@ Betriebsart und Vertrag.
 ### Praxisbeispiel 2: IDE für Programmierung
 
 Ein Entwickler wählt zwischen:
-- **Visual Studio Code (VS Code):** Leicht, kostenfrei, Open Source, gute Community
+- **Visual Studio Code (VS Code):** Schlanker, kostenfreier Editor, wird mit Erweiterungen fast zur IDE; Quellcode größtenteils offen, große Community
 - **JetBrains IntelliJ:** Mächtig, kommerzielle Lizenz, ausgezeichneter Debugger für Java
 
 ### Typische IHK-Aufgabenstellungen
@@ -3072,7 +3246,7 @@ Das Urheberrechtsgesetz (UrhG) schützt automatisch:
 #### GNU GPL (General Public License)
 
 - **Zweck:** Copyleft-Lizenz für Open Source (z. B. Linux, GIMP; der Apache HTTP Server steht dagegen unter der permissiven Apache License)
-- **Verpflichtung (Copyleft-Klausel):** Wenn Sie eine geänderte Fassung **weitergeben**, müssen Sie den Quellcode dieser Fassung unter der GPL offenlegen. Wer GPL-Software nur im eigenen Betrieb anpasst und nicht weitergibt, muss nichts veröffentlichen.
+- **Verpflichtung (Copyleft-Klausel):** Wenn Sie eine geänderte Fassung **weitergeben**, müssen Sie den Empfängern den Quellcode dieser Fassung unter der GPL offenlegen. Auch bei unveränderter Weitergabe müssen die Empfänger an den Quellcode kommen. Wer GPL-Software nur im eigenen Betrieb anpasst und nicht weitergibt, muss nichts veröffentlichen.
 - **Nicht verwechseln:** GPL heißt **nicht kostenlos**. Frei ist der Quellcode, nicht der Preis — GPL-Software darf verkauft werden.
 - **Beispiel:** Linux ist GPL-lizenziert; jeder darf den Code nutzen und ändern. Wer eine geänderte Fassung als Produkt vertreibt, gibt den Quellcode mit heraus.
 - **Weitere freie Lizenzen:** Auch **MPL** und **LGPL** gehören zu den freien Lizenzen mit abgeschwächtem Copyleft; z. B. steht LibreOffice unter MPL 2.0 / LGPLv3. Die Kernregel bleibt: Wer die Software nur einsetzt und nicht weitergibt, muss nichts offenlegen.
@@ -3089,14 +3263,16 @@ Das Urheberrechtsgesetz (UrhG) schützt automatisch:
 
 | Modell | Preis | Übertragbar | Quellcode | Beispiel |
 |--------|-------|------------|-----------|----------|
-| **Einzelplatzlizenz** | Mittelhoch | Nein | Nein | MS Word Einzellizenz |
-| **Volumenlizenz** | Gering (pro Platz) | Nein | Nein | MS Office für 50 Mitarbeiter |
+| **Einzelplatzlizenz** | Mittelhoch | Laut Vertrag oft nein, siehe unten | Nein | MS Word Einzellizenz |
+| **Volumenlizenz** | Gering (pro Platz) | Laut Vertrag oft nein, siehe unten | Nein | MS Office für 50 Mitarbeiter |
 | **OEM-Lizenz** | Niedrig | Nur mit Hardware | Nein | Windows auf Neugerät |
 | **GPL** | meist ohne Lizenzkosten — **nicht per Definition kostenlos** | Ja | Ja, offen | Linux |
-| **Subskription (Abo)** | feste Gebühr je Nutzer und Zeitraum | Ja | Nein | MS 365, Adobe Creative Cloud |
-| **Pay-per-Use** | schwankend, **nach tatsächlicher Nutzung** | Ja | Nein | Cloud-Rechenzeit je Stunde, API-Aufrufe je tausend |
-| **Freeware** | Kostenlos | Ja | Nein | Adobe Acrobat Reader |
+| **Subskription (Abo)** | feste Gebühr je Nutzer und Zeitraum | Nein, endet mit dem Vertrag | Nein | MS 365, Adobe Creative Cloud |
+| **Pay-per-Use** | schwankend, **nach tatsächlicher Nutzung** | Nein, an den Vertrag gebunden | Nein | Cloud-Rechenzeit je Stunde, API-Aufrufe je tausend |
+| **Freeware** | Kostenlos | Je nach Lizenz | Nein | Adobe Acrobat Reader |
 | **Shareware** | Probe kostenlos | Bedingt | Nein | WinRAR (Probeversion) |
+
+**Rechtslage beim Weiterverkauf:** Eine **gekaufte**, zeitlich unbegrenzte Lizenz darf man weiterverkaufen, auch gegen den Vertrag, wenn man die eigene Kopie unbrauchbar macht (EuGH C-128/11). Das gilt auch für einzelne Lizenzen aus einer Volumenlizenz (BGH, I ZR 8/13). Gemietete Software (Abo) fällt nicht darunter.
 
 ### Praxisbeispiel 1: Lizenzauswahl für ein Unternehmen
 
@@ -3104,11 +3280,11 @@ Das Urheberrechtsgesetz (UrhG) schützt automatisch:
 
 **Option 1 – Einzellizenz:** 20 × 150 € = 3.000 € (teuer)
 **Option 2 – Volumenlizenz:** 20 × 80 € = 1.600 € (wirtschaftlich)
-**Option 3 – Subskription (Microsoft 365):** 20 × 10 €/Monat = 2.400 €/Jahr (flexibel, aber dauerhaft). ⚠️ **Das ist ein Abo, kein Pay-per-Use** — der Betrag steht vorab fest.
+**Option 3 – Subskription (Microsoft 365):** 20 × 10 € × 12 Monate = 2.400 €/Jahr (flexibel, aber dauerhaft). ⚠️ **Das ist ein Abo, kein Pay-per-Use** — der Betrag steht vorab fest.
 
 ### Praxisbeispiel 2: GPL-Verpflichtungen
 
-Ein Unternehmen integriert Linux-Kernel (GPL) in ein Produkt. Nach Verkauf an Kunden müssen die Änderungen am Kernel offengelegt werden (Copyleft-Pflicht).
+Ein Unternehmen integriert Linux-Kernel (GPL) in ein Produkt. Mit dem Verkauf haben die Kunden Anspruch auf den Quellcode des Kernels samt den Änderungen (Copyleft-Pflicht).
 
 ### Typische IHK-Aufgabenstellungen
 
@@ -3121,7 +3297,10 @@ Ein Unternehmen integriert Linux-Kernel (GPL) in ein Produkt. Nach Verkauf an Ku
 
 - **UrhG: Schutz mit Schöpfung, keine Registrierung nötig**
 - **GPL: Quellcode frei — und wer eine geänderte Fassung WEITERGIBT, gibt den Quellcode mit (Copyleft).** Wer nur intern anpasst, muss nichts veröffentlichen.
-- **Pay-per-Use: Flexibel, langfristig teurer**
+- **Pay-per-Use: flexibel, bei dauerhaft hoher Nutzung oft teurer**
+
+⚠️ **Typische Fallen:** Freeware mit Open Source verwechseln (kostenlos gegen quelloffen) · „Ich habe die Software gekauft, also
+gehört sie mir“ (gekauft ist ein Nutzungsrecht) · Abo mit Pay-per-Use gleichsetzen.
 
 ### Selbsttest
 
@@ -3150,7 +3329,7 @@ Das kommt darauf an, ob Sie das Produkt <strong>weitergeben</strong>.
 
 ## 4.5 Installation, Konfiguration und Netzwerk {#45-installation-konfiguration}
 
-**Einordnung:** Praktische Kompetenzen für IT-Fachkräfte. Taxonomiestufe: Anwenden und Analyse. Sehr hohe Prüfungsrelevanz (Praktikumsanteile).
+**Einordnung:** Praktische Kompetenzen für IT-Fachkräfte. Taxonomiestufe: Anwenden und Analyse. Sehr hohe Prüfungsrelevanz.
 
 ### Installation und Konfiguration
 
@@ -3170,8 +3349,8 @@ Das kommt darauf an, ob Sie das Produkt <strong>weitergeben</strong>.
 DHCP (Dynamic Host Configuration Protocol) ermöglicht automatische IP-Zuweisung:
 
 1. **Discover:** Client sendet Broadcast-Anfrage „Wer ist ein DHCP-Server?"
-2. **Offer:** DHCP-Server antwortet mit Angebot (IP, Gateway, DNS)
-3. **Request:** Client akzeptiert Angebot und fordert die IP an
+2. **Offer:** DHCP-Server antwortet mit Angebot (IP-Adresse, Subnetzmaske, Gateway, DNS-Server)
+3. **Request:** Client nimmt ein Angebot an und fordert die IP an, wieder als Broadcast: So erfahren auch andere DHCP-Server, dass ihr Angebot nicht gebraucht wird
 4. **Acknowledge:** Server bestätigt endgültig die IP-Zuweisung
 
 **Gültigkeitsdauer:** Lease-Time (z. B. 24 Stunden), dann Erneuerung nötig.
@@ -3234,7 +3413,8 @@ hilft DHCP-Snooping.
 ### VPN (Virtual Private Network)
 
 - **Zweck:** Sichere Verschlüsselung von Datenverkehr über unsichere Netze (z. B. öffentliches WLAN)
-- **Implementierung:** OpenVPN, WireGuard, IPsec
+- **Use-Case:** Remote-Mitarbeiter verbinden sich vom Homeoffice ins Unternehmensnetz
+- **Implementierung:** OpenVPN, WireGuard, IPsec. Bei IPsec werden die Sitzungsschlüssel mit **Diffie-Hellman** ausgehandelt, die Daten verschlüsselt meist **AES**.
 
 **Zero-Trust — „Never Trust, Always Verify".** Klassische Netze arbeiten mit **Perimeter-
 Sicherheit**: Wer drinnen ist (im WLAN, im VPN-Tunnel), gilt als vertrauenswürdig. Genau diese
@@ -3242,7 +3422,6 @@ Sicherheit**: Wer drinnen ist (im WLAN, im VPN-Tunnel), gilt als vertrauenswürd
 authentifiziert und autorisiert** — geprüft werden Nutzer-Identität, Gerätestatus, Ort und Zeit.
 ►► **Der Unterschied in einem Satz:** Perimeter-Sicherheit fragt einmal an der Tür, Zero-Trust
 fragt bei jeder Ressource. Ein gestohlener VPN-Zugang öffnet damit nicht mehr das ganze Netz.
-- **Use-Case:** Remote-Mitarbeiter verbinden sich vom Homeoffice ins Unternehmensnetz
 
 **Der Tunnel — das Grundprinzip.** Ein VPN legt über das unsichere Netz einen **Tunnel**: einen
 verschlüsselten Datenpfad zwischen zwei Endpunkten. Die ursprünglichen Pakete werden dabei in
@@ -3273,7 +3452,7 @@ Site-to-Site kein einziger Arbeitsplatz eine VPN-Software.
 | **IP-Konfiguration anzeigen** | \`ipconfig\` oder \`ipconfig /all\` | \`ifconfig\` oder \`ip addr show\` (iproute2) |
 | **Alias (Kurznamen) setzen** | \`doskey ls=dir\` | \`alias ls='ls --color'\` |
 | **ARP-Tabelle** | \`arp -a\` | \`arp -a\` oder \`ip neigh\` |
-| **Datei/Ordner löschen** | \`del datei.txt\` oder \`rmdir\` | \`rm datei.txt\` |
+| **Datei/Ordner löschen** | \`del datei.txt\` oder \`rmdir /s ordner\` | \`rm datei.txt\` oder \`rm -r ordner\` |
 | **Datei kopieren** | \`copy quelle ziel\` | \`cp quelle ziel\` |
 | **Dateiberechtigungen/-attribute ändern** | \`icacls\` (Berechtigungen), \`attrib\` (Attribute) | \`chmod 755 datei\` |
 | **Ping (Erreichbarkeit testen)** | \`ping 8.8.8.8\` | \`ping 8.8.8.8\` |
@@ -3281,7 +3460,7 @@ Site-to-Site kein einziger Arbeitsplatz eine VPN-Software.
 | **DNS-Abfrage** | \`nslookup example.com\` | \`nslookup example.com\` oder \`dig\` |
 | **DNS-Zwischenspeicher leeren** | \`ipconfig /flushdns\` | \`resolvectl flush-caches\` |
 | **Aktive Verbindungen und offene Ports** | \`netstat -an\` | \`netstat -an\` oder \`ss -tuln\` (mit \`-p\` zusätzlich der Prozess: \`ss -tulpn\`) |
-| **Routing-Tabelle anzeigen** | \`route print\` | \`ip route\` oder \`route -n\` |
+| **Routingtabelle anzeigen** | \`route print\` | \`ip route\` oder \`route -n\` |
 | **MAC-Adressen der Adapter** | \`getmac\` | \`ip link\` |
 | **NetBIOS-Namen eines Zielrechners** | \`nbtstat -a name\` | – (Windows-eigen) |
 | **Laufende Prozesse anzeigen** | \`tasklist\` | \`ps aux\` |
@@ -3297,6 +3476,32 @@ Fehlersuche nur bremst. **\`tasklist\` liefert die PID (Process Identifier)**, d
 listet alle gesetzten Aliase · \`unalias ll\` entfernt ihn wieder. ⚠️ **Ein so gesetzter Alias gilt
 nur in der aktuellen Shell-Sitzung**; dauerhaft wird er erst durch einen Eintrag in der Datei
 \`~/.bashrc\`. Unter Windows übernimmt \`doskey\` diese Rolle.
+
+**Weitere Befehle:**
+
+| Zweck | Windows | Linux |
+|-------|---------|-------|
+| **Verzeichnis wechseln** | \`cd /d C:\\Daten\` | \`cd /var/log\` |
+| **Aktuelles Verzeichnis anzeigen** | \`cd\` (ohne Zusatz) | \`pwd\` |
+| **Inhalt mit Rechten, Eigentümer, Größe** | \`dir /q\` (Eigentümer) | \`ls -l\` |
+| **Ordner samt fehlenden Oberordnern anlegen** | \`mkdir a\\b\\c\` | \`mkdir -p a/b/c\` |
+| **Ordner mit Inhalt kopieren** | \`xcopy quelle ziel /e\` | \`cp -r quelle ziel\` |
+| **Datei verschieben** | \`move quelle ziel\` | \`mv quelle ziel\` |
+| **Textdatei anzeigen** | \`type datei.txt\` | \`cat datei.txt\` |
+| **Text in einer Datei suchen** | \`findstr "ERROR" datei.log\` | \`grep "ERROR" datei.log\` |
+| **Dateien nach Namen suchen** | \`dir *.log /s\` | \`find /var/log -name "*.log"\` |
+| **Eigentümer und Gruppe ändern** | – | \`chown nutzer:gruppe datei\` |
+| **Zustand eines Dienstes** | \`sc query dienst\` | \`systemctl status dienst\` |
+| **Netzwerkgeräte und Profile (NetworkManager)** | – | \`nmcli device status\`, \`nmcli connection show\` |
+| **Systemdateien prüfen und reparieren** | \`sfc /scannow\` | – |
+| **Laufwerk prüfen und Fehler beheben** | \`chkdsk C: /f\` | – |
+| **Gruppenrichtlinien sofort neu laden** | \`gpupdate /force\` | – |
+
+**Linux-Rechte als Zahl:** lesen (r) = 4, schreiben (w) = 2, ausführen (x) = 1. Die drei Ziffern gelten für Eigentümer, Gruppe und
+alle anderen. \`chmod 755\` heißt also: 7 = 4 + 2 + 1 (rwx) für den Eigentümer, 5 = 4 + 1 (r-x) für Gruppe und andere.
+
+**Statische Route (Windows):** \`route add 192.168.20.0 mask 255.255.255.0 192.168.10.254\` schickt Pakete für das Netz 192.168.20.0/24
+an den Router 192.168.10.254. ⚠️ Dieses Gateway muss im **eigenen** Subnetz liegen, sonst ist es nicht erreichbar.
 
 ### Praxisbeispiel 1: DHCP-Ablauf in einem Büro
 
@@ -3315,10 +3520,10 @@ Ein Mitarbeiter kann nicht ins Internet:
 C:\\> ipconfig /all
 → IP ist 169.254.x.x, kein Standardgateway (APIPA: keine Antwort vom DHCP-Server)
 C:\\> ping 192.168.1.1
-→ Zeitüberschreitung (der Router liegt in einem anderen Netz als die APIPA-Adresse)
+→ keine Antwort vom Router (er liegt in einem anderen Netz als die APIPA-Adresse, und ein Gateway fehlt)
 \`\`\`
 
-**Diagnose:** Der PC hat keine DHCP-Adresse erhalten – ein DHCP-Fehler, kein DNS-Problem. Prüfen: Kabel und Switch-Port, ob der DHCP-Dienst läuft und ob sein Adresspool erschöpft ist; danach \`ipconfig /renew\`. Erst mit gültiger IP-Adresse lohnen \`ping 8.8.8.8\` und \`nslookup\`.
+**Diagnose:** Der PC hat keine DHCP-Adresse erhalten – ein DHCP-Fehler, kein DNS-Problem. Ein gezogenes Kabel scheidet aus, dann stünde bei \`ipconfig\` „Medium getrennt“. Prüfen: Switchport, ob der DHCP-Dienst läuft und ob sein Adresspool erschöpft ist; danach \`ipconfig /renew\`. Erst mit gültiger IP-Adresse lohnen \`ping 8.8.8.8\` und \`nslookup\`.
 
 ### Die DNS-Zonendatei
 
@@ -3347,7 +3552,7 @@ Zeit**, bis ein Muster sichtbar wird:
   über Stunden mitprotokolliert. Gesucht sind **Paketverluste und Ausreißer in der Antwortzeit**,
   nicht der Durchschnitt.
 - **Logfiles und Auslastung** des betroffenen Servers zu genau diesen Zeitpunkten: Läuft ein
-  Cronjob, ein Backup, ein Virenscan? Fallen die Aussetzer auf **Stoßzeiten**?
+  Cronjob (zeitgesteuerter Auftrag unter Linux), ein Backup, ein Virenscan? Fallen die Aussetzer auf **Stoßzeiten**?
 ►► **Erst die Korrelation Zeitpunkt ↔ Last macht aus der Beobachtung eine Diagnose.**
 
 „Das Netzwerk geht nicht" ist keine Fehlermeldung, sondern eine Beobachtung. Die Suche folgt
@@ -3367,11 +3572,13 @@ immer derselben Reihenfolge:
 
 ⚠️ **Die häufigste Falle ist der Sprung zur Vermutung:** Wer sofort den Treiber neu installiert,
 ohne zu wissen, ob der Nachbarplatz auch betroffen ist, sucht am falschen Ende.
+⚠️ **Zweite Falle:** Ein \`ping\` ohne Antwort beweist nicht, dass der Server aus ist; oft blockiert nur die Firewall den Ping. 
+Außerdem: Klappt \`ping 8.8.8.8\`, aber keine Webseite über ihren Namen, liegt es meist am DNS.
 
 ### Typische IHK-Aufgabenstellungen
 
 - Erklären Sie den DHCP-DORA-Ablauf Schritt für Schritt.
-- Unterscheiden Sie WPA2 PSK und WPA2 Enterprise. Wann setzen Sie welches ein?
+- Unterscheiden Sie WPA2-PSK und WPA2-Enterprise. Wann setzen Sie welches ein?
 - Sie können kein Internet trotz LAN-Anschluss. Welche Befehle nutzen Sie zur Diagnose?
 - Ordnen Sie Konsolenbefehle ihrem Zweck zu, z. B. \`ipconfig\` (Windows) und \`ip addr\` (Linux) zur Anzeige der IP-Konfiguration.
 
@@ -3385,7 +3592,7 @@ ohne zu wissen, ob der Nachbarplatz auch betroffen ist, sucht am falschen Ende.
 **Frage 1:** Ein Notebook erhält die IP 169.254.1.1. Was ist passiert?
 <details>
 <summary>Lösung anzeigen</summary>
-Das Notebook konnte keine IP vom DHCP-Server erhalten und hat sich selbst eine Link-Local-Adresse (169.254.x.x) zugewiesen. DHCP-Server ist unerreichbar oder offline.
+Das Notebook konnte keine IP vom DHCP-Server erhalten und hat sich selbst eine Link-Local-Adresse (169.254.x.x) zugewiesen. Der DHCP-Server ist nicht erreichbar, ausgeschaltet oder hat keine freie Adresse mehr.
 </details>
 
 **Frage 2:** Welcher Befehl zeigt Dir unter Linux die aktuelle IP-Adresse?
@@ -3410,13 +3617,17 @@ Wenn Mitarbeiter von extern (z. B. öffentliches WLAN, Homeoffice) sich sicher i
 
 | Typ | Funktionsweise | Vorteile | Nachteile | Beispielsprachen |
 |-----|---|---|---|---|
-| **Compiler** | Übersetzt Quellcode einmalig zu Maschinencode (.exe, .bin) | Schnelle Ausführung, keine Abhängigkeiten | Längere Kompilierung, plattformabhängig | C, C++, Rust, Java (zu Bytecode) |
+| **Compiler** | Übersetzt Quellcode einmalig zu Maschinencode (.exe, .bin) | Schnelle Ausführung, auf dem Zielrechner ist kein Compiler nötig | Längere Kompilierung, plattformabhängig | C, C++, Rust, Java (zu Bytecode) |
 | **Interpreter** | Führt Quellcode zeilenweise aus (on-the-fly) | Plattformunabhängig, schnelle Fehlersuche | Langsamere Ausführung | Python, JavaScript, Bash, Ruby |
 | **JIT (Just-in-Time)** | Hybridansatz: Kompilierung bei Ausführung | Balance zwischen Geschwindigkeit und Flexibilität | Komplexer | Java (JVM), C# (.NET) |
 
+**Linker (Binder):** Er fügt die einzeln übersetzten Dateien (Objektdateien) und die benutzten Bibliotheken zu einem ausführbaren Programm
+zusammen. Ablauf bei C: Quelldateien → Compiler → Objektdateien → **Linker** → Programm.
+⚠️ **Typische Falle:** Meldet der Compiler keinen Fehler, entsteht aber trotzdem kein Programm, sucht man beim Linker: Oft fehlt eine Bibliothek.
+
 ### Prozedurale und objektorientierte Programmierung
 
-**Prozedural (Imperativ):**
+**Prozedural (eine Form der imperativen, also anweisenden Programmierung):**
 - Ablauf: Schritt-für-Schritt-Anweisungen
 - Fokus: **Wie** soll es getan werden? Der Ablauf steht im Mittelpunkt. (HOW)
 - Beispiele: C, Pascal, Bash, Fortran
@@ -3438,12 +3649,15 @@ Wenn Mitarbeiter von extern (z. B. öffentliches WLAN, Homeoffice) sich sicher i
 | **Char (char)** | 8/16 Bit | einzelnes Zeichen | 'A', '5' |
 | **String** | Variabel | Text beliebiger Länge | "Hallo Welt" |
 
+⚠️ **Typische Fallen:** Ein \`int\` speichert keine Nachkommastellen: Beim Umwandeln und bei der Ganzzahldivision fallen sie weg. \`float\` und \`double\` speichern viele Dezimalbrüche nur angenähert, für
+Geldbeträge nimmt man darum lieber einen Dezimaltyp (C#: \`decimal\`, Java: \`BigDecimal\`). \`'5'\` ist ein Zeichen und \`"5"\` ein Text, mit beiden rechnet man nicht wie mit der Zahl 5.
+
 ### Datenstrukturen
 
 - **Array:** Feste Größe, gleiche Datentypen, Index 0..n-1
   \`\`\`
   int zahlen[5] = {10, 20, 30, 40, 50};
-  zahlen[2] = 30  // Index 2
+  zahlen[2]       // liefert 30, das dritte Element (Index 0, 1, 2)
   \`\`\`
 
 - **Liste (dynamisch):** Variable Größe, auch unterschiedliche Datentypen
@@ -3477,6 +3691,7 @@ switch (variable) {
         // Standardfall
 }
 \`\`\`
+\`break\` beendet den Fall. Fehlt es, laufen in C und Java auch die folgenden Fälle mit. \`default\` gilt, wenn kein Fall passt.
 
 #### Schleifen (for, while, do-while)
 
@@ -3506,7 +3721,7 @@ class Auto {
     // Attribute (Sichtbarkeit)
     public String farbe;      // Öffentlich
     private int baujahr;      // Privat
-    protected int ps;         // Geschützt (nur Subklassen)
+    protected int ps;         // Geschützt (Subklassen, in Java auch dasselbe Paket)
     
     // Methoden
     public void fahren() {
@@ -3522,7 +3737,7 @@ class Auto {
 **Sichtbarkeit:**
 - \`public (+)\`: Von überall sichtbar und nutzbar
 - \`private (-)\`: Nur innerhalb der Klasse
-- \`protected (#)\`: Innerhalb der Klasse und Subklassen
+- \`protected (#)\`: Innerhalb der Klasse und ihrer Subklassen (abgeleitete Klassen); in Java zusätzlich im selben Paket
 
 ### Bibliotheken und Frameworks
 
@@ -3539,11 +3754,12 @@ class Auto {
 
 - **Formale Fehler (Syntaxfehler):** Falsche Grammatik, Compiler/Interpreter erkennt sie
 - **Inhaltliche Fehler (Logikfehler):** Programm läuft, aber liefert falsche Ergebnisse
+- **Laufzeitfehler:** Das Programm startet, bricht aber bei bestimmten Werten ab (z. B. Division durch 0)
   
 **Debugging-Methoden:**
 - Print-Statements (Variablen ausgeben)
-- Debugger (Breakpoints, Step-Into, Watch-Variablen)
-- Unit-Tests
+- Debugger: an Haltepunkten (Breakpoints) anhalten, Zeile für Zeile weitergehen (Step-Over) oder in eine aufgerufene Funktion hineinspringen (Step-Into), Variablen beobachten (Watch)
+- Unit-Tests (automatische Tests einzelner Funktionen)
 
 **Fehler vermeiden und finden:**
 - **Sprechende Bezeichner:** Variablen und Funktionen nach ihrer Aufgabe benennen (\`anzahlBestellungen\` statt \`x\`) – so fallen Logikfehler beim Lesen auf.
@@ -3655,7 +3871,7 @@ max.info();
 
 **Compiler (Java):**
 1. Quellcode → \`javac\` → Bytecode (.class)
-2. JVM führt Bytecode aus (plattformunabhängig)
+2. Die JVM (Java Virtual Machine) führt den Bytecode aus und übersetzt häufig genutzte Teile dabei in Maschinencode (JIT). Der Bytecode ist plattformunabhängig, Java ist also eine Mischform
 3. Schnell, aber Kompilierzeit
 
 **Interpreter (Python):**
@@ -3678,7 +3894,7 @@ max.info();
 
 ### Selbsttest
 
-**Frage 1:** Welche Schleife läuft mindestens 1x aus?
+**Frage 1:** Welche Schleife wird mindestens einmal durchlaufen?
 <details>
 <summary>Lösung anzeigen</summary>
 Die do-while-Schleife (fußgesteuert), da die Bedingung erst nach der Ausführung geprüft wird.
@@ -3727,6 +3943,8 @@ ENDE FÜR
 \`\`\`
 
 ### Struktogramm und Programmablaufplan
+
+> **Nicht AP1:** Struktogramm und PAP sind im Prüfungskatalog (2. Auflage) gestrichen. Für die AP1 zählen Pseudocode und UML.
 
 Beides sind **grafische Darstellungen eines Algorithmus** — der Unterschied liegt in der Form,
 nicht im Inhalt.
@@ -3813,10 +4031,11 @@ darstellen — genau das ist der Zweck: es erzwingt strukturierte Programmierung
   verbunden (Implementierung) — im Unterschied zur durchgezogenen Linie bei der Vererbung.
 
 **Beziehungen:**
-- **Vererbung (Generalisierung):** Leere Pfeilspitze nach oben (z. B. Auto → Fahrzeug)
+- **Vererbung (Generalisierung):** Durchgezogene Linie mit leerer Pfeilspitze, die auf die Oberklasse zeigt (z. B. Auto → Fahrzeug)
 - **Assoziation:** Verbindungslinie (z. B. Fahrer —— Auto), ggf. mit Pfeil für Navigationsrichtung; Multiplizitäten an den Enden (1, *, 0..1)
-- **Komposition:** Volle Raute (z. B. Haus ◆ Zimmer, starke Abhängigkeit)
-- **Aggregation:** Leere Raute (z. B. Team ◇ Spieler, schwache Abhängigkeit)
+- **Komposition:** Volle Raute (z. B. Haus ◆ Zimmer, starke Abhängigkeit: ohne Haus kein Zimmer)
+- **Aggregation:** Leere Raute (z. B. Team ◇ Spieler, schwache Abhängigkeit: der Spieler bleibt, wenn sich das Team auflöst)
+- ⚠️ **Typische Falle:** Die Raute sitzt immer am **Ganzen** (Haus, Team), nie am Teil.
 
 **Multiplizitäten:**
 - \`1\` genau eine
@@ -3827,24 +4046,16 @@ darstellen — genau das ist der Zweck: es erzwingt strukturierte Programmierung
 **Beispiel: E-Commerce-Klassen**
 
 \`\`\`
-       +-------+
-       |Product|
-       +-------+
-         ^  |
-         |  | kauft (0..*)
-         |  |
-      +--+--+----+
-      |  Order   |
-      +----------+
-      | - orderId|
-      | - date   |
-      +----------+
-         ^ (1)
-         | erstellt von
-      +-----+
-      |User |
-      +-----+
++------+ 1  erstellt  0..* +-----------+ 0..*  enthält  1..* +---------+
+| User |-------------------| Order     |---------------------| Product |
++------+                   +-----------+                     +---------+
+                           | - orderId |
+                           | - date    |
+                           +-----------+
 \`\`\`
+So liest man es: Ein User erstellt keine oder viele Orders, jede Order gehört zu genau einem User. Eine Order enthält mindestens ein
+Product, ein Product kann in keiner oder in vielen Orders stehen. ⚠️ Die Zahl liest man am
+anderen Ende: Wie viele Products gehören zu **einer** Order? Die Antwort (1..*) steht beim Product.
 
 #### Aktivitätsdiagramm
 
@@ -3855,7 +4066,8 @@ darstellen — genau das ist der Zweck: es erzwingt strukturierte Programmierung
 - **Endknoten:** ausgefüllter Kreis in einem Ring (◉)
 - **Aktion:** Rechteck mit abgerundeten Ecken
 - **Entscheidung/Verzweigung:** Raute
-- **Parallele Abläufe:** Dicke Balken (Synchronisierung)
+- **Parallele Abläufe:** Dicke Balken (Synchronisierung); am ersten Balken teilt sich der Ablauf, am zweiten wartet er auf alle Teile
+- ⚠️ **Typische Falle:** Hinter der Raute läuft nur **ein** Weg, hinter dem Balken laufen **alle** Wege. An den Ausgängen der Raute steht die Bedingung in eckigen Klammern.
 
 **Beispiel: Bestellprozess**
 
@@ -3863,18 +4075,18 @@ darstellen — genau das ist der Zweck: es erzwingt strukturierte Programmierung
           ●
           |
           v
-    [Artikel auswählen]
+    (Artikel auswählen)
           |
           v
        Raute (Zahlungsart?)
        /              \\
-   (online)        (Lastschrift)
+   [online]        [Lastschrift]
      /                  \\
     v                    v
-[Kreditkarte]      [Kontoinfo]
+(Kreditkarte)      (Kontoinfo)
     \\                  /
      v                v
- [Bestellung verarbeiten]
+ (Bestellung verarbeiten)
     |
     v
    ◉
@@ -3885,7 +4097,7 @@ darstellen — genau das ist der Zweck: es erzwingt strukturierte Programmierung
 **Zweck:** Visualisierung von Benutzeroberflächen vor Implementierung
 
 **Prinzipien:**
-- **Softwareergonomie:** Einfach, intuitiv, keine Überladung
+- **Software-Ergonomie:** Einfach, intuitiv, keine Überladung
 - **Corporate Identity:** Farben, Logos, Schriftzüge des Unternehmens
 - **Barrierefreiheit:** Große Schriften, hoher Kontrast, Tastaturzugriff
 
@@ -3907,7 +4119,9 @@ darstellen — genau das ist der Zweck: es erzwingt strukturierte Programmierung
 **Die Grundsätze der Dialoggestaltung nach ISO 9241-110**
 
 Die Norm nennt **sieben** Grundsätze dafür, wann eine Benutzeroberfläche gebrauchstauglich ist —
-alle sieben werden geprüft:
+alle sieben werden geprüft. Die Tabelle nutzt die bekannten Namen der älteren Fassung. Seit 2020 heißt
+Fehlertoleranz „Robustheit gegen Benutzungsfehler“ und Lernförderlichkeit „Erlernbarkeit“;
+Individualisierbarkeit gehört zur Steuerbarkeit, neu ist die „Benutzerbindung“:
 
 | Grundsatz | Bedeutung | Beispiel aus dem Maskenentwurf |
 |---|---|---|
@@ -3952,6 +4166,9 @@ for (int i = 1; i <= 5; i++) {
 Der Schreibtischtest wird meist an einer **Zählschleife** (FÜR-Schleife) geführt: Die Zahl der
 Durchläufe steht vorher fest, deshalb lässt sich jede Zeile der Tabelle nachvollziehen. Bei
 verschachtelten oder bedingungsgesteuerten Schleifen wird jede Wiederholung einzeln eingetragen.
+
+⚠️ **Typische Fallen:** mit dem alten statt dem neuen Wert weiterrechnen · den letzten Durchlauf vergessen (\`BIS n\` schließt n ein) · eine
+Ausgabe **vor** der Änderung mit dem Wert **danach** eintragen. Immer Zeile für Zeile in der Reihenfolge des Codes arbeiten.
 
 **Pseudocode-Programm:**
 
@@ -4001,17 +4218,16 @@ Ausgabe: "Finale Summe: " + Summe
 ### Praxisbeispiel 2: Klassendiagramm für Bibliothek
 
 \`\`\`
-+---------+        +---------+
-| Benutzer|--------|  Buch   |
-+---------+        +---------+
-| - id    |        | - isbn  |
-| - name  | borgt  | - titel |
-+---------+ -----> +---------+
-                   | - autor |
-                   | - jahr  |
-                   +---------+
-     (0..*)          (1..*)
++----------+ 0..*   leiht   0..* +---------+
+| Benutzer |---------------------|  Buch   |
++----------+                     +---------+
+| - id     |                     | - isbn  |
+| - name   |                     | - titel |
++----------+                     | - autor |
+                                 | - jahr  |
+                                 +---------+
 \`\`\`
+Ein Benutzer kann keine oder viele Bücher leihen, ein Buch wird nacheinander von keinem oder vielen Benutzern geliehen.
 
 ### Typische IHK-Aufgabenstellungen
 
@@ -4052,7 +4268,9 @@ Mit dicken Balken (Synchronisierungsbalken) oben und unten. Sie teilen den Fluss
 
 ## 4.8 Grundlagen relationaler Datenbanken {#48-datenbanken}
 
-**Einordnung:** Verständnis von Datenmodellierung für Anwendungssysteme. Taxonomiestufe: Verstehen und Anwenden. Mittlere Prüfungsrelevanz (AP2 behandelt SQL und Normalformen).
+**Einordnung:** Verständnis von Datenmodellierung für Anwendungssysteme. Taxonomiestufe: Verstehen und Anwenden.
+
+> **Nur AP2:** Der ganze Abschnitt 4.8 (ER-Modell, Schlüssel, Normalformen, SQL) zählt nicht für die AP1. Wer nur für die AP1 lernt, kann ihn überspringen.
 
 ### ER-Modell (Entity-Relationship-Modell)
 
@@ -4206,6 +4424,8 @@ WHERE Auftrag.Datum >= '2026-01-01';
 
 ### Typische IHK-Aufgabenstellungen
 
+(Alle nur AP2.)
+
 - Erstellen Sie ein ER-Modell für ein Flugverwaltungssystem (Flughafen, Flugzeug, Flug, Passagier).
 - Unterscheiden Sie die Kardinalitäten 1:1, 1:n und m:n mit je einem Beispiel.
 - Erklären Sie, warum m:n-Beziehungen durch eine Zwischentabelle aufgelöst werden.
@@ -4214,7 +4434,7 @@ WHERE Auftrag.Datum >= '2026-01-01';
 ### Merksätze
 
 - **1:1 = eindeutig, 1:n = hierarchisch, m:n = flexibel (Zwischentabelle)**
-- **ER vor SQL:** Modell erst konzeptionell — SQL kommt erst in der AP2
+- **ER vor SQL:** Erst das Modell entwerfen, dann die Tabellen anlegen und abfragen (beides AP2)
 
 ### Selbsttest
 
@@ -4250,13 +4470,13 @@ Dieses Modul hat die acht zentralen Themen des Fragenkomplexes 04 der IHK AP1 Sy
 - ✓ Installation, Konfiguration, Netzwerk (4.5)
 - ✓ Programmiersprachen kennen und einordnen (4.6)
 - ✓ Programmierwerkzeuge: Pseudocode, UML, Schreibtischtest (4.7)
-- ✓ Grundlagen relationaler Datenbanken: ER-Modelle (4.8)
+- ✓ Grundlagen relationaler Datenbanken: ER-Modelle (4.8, nur AP2)
 
 **Vorbereitung auf die Prüfung:**
 - Üben Sie Schreibtischtests und UML-Diagramme
 - Lernen Sie DHCP-DORA-Ablauf auswendig
 - Merken Sie sich RFC-1918-Bereiche und IPv6-Grundlagen
-- Erstellen Sie ER-Modelle für verschiedene Szenarien
+- Nur für die AP2: Erstellen Sie ER-Modelle für verschiedene Szenarien
 
 **Viel Erfolg bei der IHK-Prüfung!**
 `,"05":`# Modul 05 – Qualitätssicherung
@@ -4279,9 +4499,13 @@ Dieses Modul behandelt die Grundlagen und praktische Anwendung von Qualitätsman
 **Einordnung:**  
 Fragenkomplex 05, Taxonomiestufe „Grundverständnis nachweisen". Grundlagen-Verständnis der QM-Begrifflichkeit ist zentral für die AP1. Häufige Aufgabenform: Definitionen zuordnen, Unterschiede erklären.
 
-### Was ist Qualitätsmanagementsystem (QM-System)?
+### Was ist ein Qualitätsmanagementsystem (QM-System)?
 
-Ein **Qualitätsmanagementsystem (QMS; Quality Management System)** ist die organisierte Gesamtheit aller Prozesse, Richtlinien und Verfahren, um die Qualität von Produkten und Dienstleistungen sicherzustellen und ständig zu verbessern.
+**Qualität** heißt: Ein Produkt oder eine Dienstleistung **erfüllt die festgelegten Anforderungen und die Erwartungen des Kunden**. Qualität heißt nicht „teuer“, „besonders langlebig“ oder „technisch das Beste“. Ein günstiger PC hat gute Qualität, wenn er alles kann, was vereinbart war.
+
+Ein **Qualitätsmanagementsystem (QMS; Quality Management System)** ist die organisierte Gesamtheit aller Prozesse, Richtlinien und Verfahren. Es soll die Qualität von Produkten und Dienstleistungen sicherstellen und ständig verbessern.
+
+**Kurzformen:** **QM** steht für Qualitätsmanagement, also alle Tätigkeiten rund um die Qualität. **QMS** ist das System dahinter. In Aufgaben steht „QM“ oft für beides.
 
 **Ziele eines QM-Systems:**
 - Kundenerwartungen erfüllen und übertreffen
@@ -4289,19 +4513,23 @@ Ein **Qualitätsmanagementsystem (QMS; Quality Management System)** ist die orga
 - Vertrauen und Verlässlichkeit aufbauen
 - Kontinuierliche Verbesserung (KVP — Kontinuierlicher Verbesserungsprozess) verankern
 
+**Woran misst man, ob es wirkt?** An messbaren Ergebnissen: weniger Fehler, erfüllte Kundenerwartungen, erreichte Kennzahlen. Die Zahl der geschriebenen Dokumente sagt darüber nichts aus.
+
 **KVP (Kaizen):**  
-Systematischer Prozess, bei dem Mitarbeiter regelmäßig kleine, nachhaltige Verbesserungen einbringen. Im IT-Kontext: z. B. Optimierung von Ticketing-Prozessen, Automatisierung von Patches.
+Systematischer Prozess, bei dem Mitarbeiter regelmäßig kleine, nachhaltige Verbesserungen einbringen. „Kaizen“ ist das japanische Wort dafür. Vorschläge kommen von **allen** Beschäftigten, nicht nur von der Leitung. Im IT-Kontext: z. B. Optimierung von Ticketing-Prozessen, Automatisierung von Patches, ein fehlender Prüfpunkt wird fest in die Protokollvorlage aufgenommen.
 
 ### QS-Normen: DIN EN ISO 9000er-Familie
 
 **ISO 9000 – Grundlagen und Begriffe**
-- Definiert Kernbegriffe des Qualitätsmanagements (z. B. Qualität, Konformität, Abweichung)
-- Orientierungshilfe für QM-Verständnis
+- Definiert Kernbegriffe des Qualitätsmanagements (z. B. Qualität, Konformität = Anforderung erfüllt, Abweichung = Anforderung nicht erfüllt)
+- Orientierungshilfe für QM-Verständnis, **nicht zertifizierbar**
 
 **ISO 9001 – Anforderungen an QM-Systeme (zertifizierbar)**
-- Verbindliches Regelwerk für Aufbau und Betrieb von QM-Systemen
-- Unternehmen, die zertifiziert sein möchten, müssen alle Anforderungen erfüllen
+- Verbindliche Anforderungen an Aufbau und Betrieb von QM-Systemen
+- Die Anwendung ist freiwillig, sie ist kein Gesetz. Wer zertifiziert sein möchte, muss aber alle Anforderungen erfüllen
+- Sie stellt Anforderungen an das **Managementsystem**, nicht an ein einzelnes Produkt. Sie garantiert keine Fehlerfreiheit und schreibt keine bestimmten Werkzeuge vor
 - Gilt branchenübergreifend (Industrie, Dienstleistung, auch IT-Betriebe)
+- **Neue Fassung:** 2026 ist die ISO 9001:2026 erschienen und ersetzt die Fassung von 2015. Für Zertifikate nach der alten Fassung gibt es eine Übergangszeit.
 
 **Nutzen von Normen:**
 - Einheitliche, überprüfbare Standards
@@ -4320,10 +4548,12 @@ ist die Aussage:
 | **Fehlerverhütungskosten** (Prävention) | **bevor** etwas passiert | Schulung der Techniker, Checklisten und Standardprozesse entwickeln, Testumgebung aufbauen |
 | **Prüfkosten** | **während bzw. nach** der Herstellung, vor der Übergabe | Testprotokoll je Arbeitsplatz, Abnahmeprüfung, internes Audit, Messmittel |
 | **Interne Fehlerkosten** | Fehler wird **im Haus** entdeckt | Nacharbeit vor der Übergabe, Neuinstallation eines falsch aufgesetzten PCs, Ausschuss |
-| **Externe Fehlerkosten** | Fehler erreicht den **Kunden** | Vor-Ort-Einsatz zur Nachbesserung, Gewährleistung, Kulanz, Vertragsstrafe, Imageschaden |
+| **Externe Fehlerkosten** | Fehler erreicht den **Kunden** | Vor-Ort-Einsatz zur Nachbesserung, Gewährleistung, Kulanz (freiwilliges Entgegenkommen), Vertragsstrafe, Imageschaden |
 
 ⚠️ **Die ersten beiden sind gewollte Ausgaben, die letzten beiden sind Schäden.** Prävention und
 Prüfung sind planbar; Fehlerkosten sind es nicht.
+
+⚠️ **Typische Fallen:** Nacharbeit nach der Endkontrolle im Haus gehört zu den **internen Fehlerkosten**, nicht zu den Prüfkosten · entscheidend ist der **Zeitpunkt**, nicht die Höhe des Betrags · eine Checkliste **entwickeln** ist Verhütung, mit ihr **prüfen** sind Prüfkosten.
 
 **Die Zehnerregel der Fehlerkosten (10er-Regel)**
 
@@ -4337,6 +4567,8 @@ Prüfung sind planbar; Fehlerkosten sind es nicht.
 | bei der internen Prüfung | **100 €** |
 | beim Kunden | **1.000 €** |
 
+Die Regel ist eine **Faustregel**: Sie zeigt die Größenordnung, keine exakten Beträge.
+
 **Faustregel (Prävention):** 1 € für Fehlerverhütung (Schulung, Checkliste) spart etwa 10 € Fehlerkosten.
 
 **Beispiel:** Ein Konfigurationsfehler, der in der Planung 1 € gekostet hätte, kostet beim Kunden
@@ -4349,9 +4581,13 @@ Kunden.**
 
 **Ablauf einer Zertifizierung:**
 1. **Vorbereitung** – Unternehmen implementiert QM-System nach ISO 9001
-2. **Externes Audit** – Akkreditierte Zertifizierungsstelle prüft Konformität
-3. **Zertifikatsvergabe** – Bei Bestehen (Gültigkeitsdauer i. d. R. **3 Jahre**)
-4. **Überwachungsaudits** – i. d. R. jährlich, um Konformität zu bestätigen
+2. **Internes Audit** – eigene Mitarbeiter suchen vorab nach Schwachstellen
+3. **Externes Audit** – Akkreditierte Zertifizierungsstelle (ihre Eignung ist amtlich geprüft) prüft Konformität
+4. **Zertifikatsvergabe** – Bei Bestehen (Gültigkeitsdauer i. d. R. **3 Jahre**)
+5. **Überwachungsaudits** – i. d. R. jährlich, um Konformität zu bestätigen
+6. **Rezertifizierung** – vor Ablauf der 3 Jahre ein neues, umfassendes Audit, sonst endet das Zertifikat
+
+⚠️ **Typische Fallen:** Zertifikate gelten **nicht unbefristet** und nicht fünf Jahre · mit einem abgelaufenen Zertifikat darf der Betrieb nicht mehr werben · ISO 9000 und ISO 9001 verwechseln: Nur die **9001** ist zertifizierbar · das Unternehmen kann sich das Zertifikat nicht selbst ausstellen.
 
 **Nutzen für das Unternehmen:**
 - **Vertrauensaufbau:** Kunden sehen externe Bestätigung der Qualität
@@ -4366,7 +4602,7 @@ gegen einen Maßstab (Norm, Richtlinie, Vertrag), nicht nach Gefühl.
 
 | | **Internes Audit** | **Externes Audit** |
 |---|---|---|
-| **Wer prüft** | eigene, geschulte Mitarbeiter — **nicht im eigenen Bereich** | Zertifizierungsstelle, Kunde oder Lieferant |
+| **Wer prüft** | eigene, geschulte Mitarbeiter — **nicht im eigenen Bereich** | Zertifizierungsstelle oder Kunde (er prüft seinen Lieferanten) |
 | **Zweck** | Schwachstellen **selbst** finden, bevor es jemand anderes tut | Konformität nach außen belegen |
 | **Folge** | Verbesserungsmaßnahmen | Zertifikat oder Auflagen |
 
@@ -4374,6 +4610,8 @@ gegen einen Maßstab (Norm, Richtlinie, Vertrag), nicht nach Gefühl.
 selbst prüft, findet die Lücken, solange sie noch nichts kosten.
 ⚠️ **Unabhängigkeit heißt: niemand auditiert die eigene Arbeit.** Sonst prüft man die eigene
 Betriebsblindheit mit.
+
+**Was nach dem Audit passiert:** Jede Abweichung wird dokumentiert. Dazu gehören eine **Maßnahme**, eine **zuständige Person** und ein **Termin**. Den Bericht bekommen auch die geprüften Fachbereiche, denn sie sollen die Mängel beheben. Ein internes Audit **ersetzt das externe nicht**.
 
 **Verifizierung und Validierung — die Standardverwechslung**
 
@@ -4387,6 +4625,8 @@ Standardsoftware. Die **Verifizierung** ist bestanden: alles wie spezifiziert. S
 dass die Anwenderin ein CAD-Programm braucht, das damit nicht läuft, ist die **Validierung**
 gescheitert: richtig gebaut, aber das Falsche.
 
+⚠️ **Typische Falle:** Fehlt etwas, das für den Zweck nötig ist, aber **nicht in der Spezifikation stand**, kann die Verifizierung trotzdem bestanden sein. Gescheitert ist dann die Validierung.
+
 **Vollprüfung oder Stichprobe?**
 
 | | Wann sinnvoll |
@@ -4395,7 +4635,8 @@ gescheitert: richtig gebaut, aber das Falsche.
 | **Stichprobenprüfung** | **viele gleichartige Einheiten** — z. B. 50 Arbeitsplätze täglich. Wirtschaftlich, solange der Prozess stabil ist |
 
 ⚠️ **Die Stichprobe prüft den Prozess, nicht das Einzelstück.** Häufen sich Fehler in den
-Stichproben, wird nicht mehr Stichprobe geprüft — dann wird der Prozess korrigiert.
+Stichproben, muss die Ursache im Prozess gesucht und behoben werden. Nur mehr Geräte zu prüfen
+sichert ab, behebt aber nichts.
 
 ### Abgrenzung: QS und QM
 
@@ -4407,6 +4648,8 @@ Stichproben, wird nicht mehr Stichprobe geprüft — dann wird der Prozess korri
 
 **Faustregel:** QM ist der Rahmen, QS ist ein Werkzeug *innerhalb* dieses Rahmens.
 
+⚠️ **Typische Falle:** QS und QM sind nicht dasselbe. QS ist auch nicht die übergeordnete Strategie, das ist das QM.
+
 ### Typische IHK-Aufgabenstellungen
 - „Ordne die Begriffe QM, QS, KVP und ISO 9001 sachgerecht zu."
 - „Erläutere, warum ISO 9001-Zertifizierung für den IT-Service-Betrieb vorteilhaft ist."
@@ -4415,7 +4658,7 @@ Stichproben, wird nicht mehr Stichprobe geprüft — dann wird der Prozess korri
 
 ### Merksätze
 - **„QM ist die Strategie, QS ist die Praxis."**
-- **„ISO 9001 = die Spielregeln, die ein Unternehmen befolgen muss."**
+- **„ISO 9001 = die Spielregeln, die ein Unternehmen befolgen muss, wenn es zertifiziert sein will."**
 - **„KVP = kleine Schritte, große Wirkung."**
 
 ### Selbsttest
@@ -4432,7 +4675,7 @@ ISO 9001 – Anforderungen an Qualitätsmanagementsysteme. Sie legt die verbindl
 
 **Frage 3:** Wie lange ist eine ISO 9001-Zertifizierung gültig, und wie wird sie überwacht?  
 <details><summary>Lösung anzeigen</summary>
-Gültigkeitsdauer: i. d. R. 3 Jahre. Überwachung durch jährliche Überwachungsaudits einer akkreditierten Zertifizierungsstelle.
+Gültigkeitsdauer: i. d. R. 3 Jahre. Überwachung durch jährliche Überwachungsaudits einer akkreditierten Zertifizierungsstelle. Vor Ablauf folgt die Rezertifizierung.
 </details>
 
 **Frage 4:** Nenne einen wesentlichen Unterschied zwischen Qualitätssicherung (QS) und Qualitätsmanagementsystem (QM).  
@@ -4475,25 +4718,42 @@ Fragenkomplex 05, Taxonomiestufe „kennen, planen und anwenden". Die praktische
 
 **Die vier Phasen im Überblick (Beispiel Backup):**
 
-| Phase | Aufgabe | IT-Beispiel |
-|---|---|---|
-| **Planung** | Ziele festlegen, Prozess entwerfen | „Verfügbarkeit mind. 99,5 %“, tägliche Backups, Checkliste festlegen |
-| **Lenkung** | laufend steuern, bei Abweichung eingreifen | Backup-Status täglich prüfen, bei Fehler sofort manuell sichern |
-| **Sicherung** | systematisch prüfen und dokumentieren | Audit alle sechs Monate |
-| **Verbesserung** | aus Befunden lernen | Verschlüsselung einführen |
+| Phase | Aufgabe | IT-Beispiel | PDCA-Phase (siehe unten) |
+|---|---|---|---|
+| **Planung** | Ziele festlegen, Prozess entwerfen | „Verfügbarkeit mind. 99,5 %“, tägliche Backups, Checkliste festlegen | Plan |
+| **Lenkung** | laufend steuern, bei Abweichung eingreifen | Backup-Status täglich prüfen, bei Fehler sofort manuell sichern | Do |
+| **Sicherung** | systematisch prüfen und dokumentieren | Audit alle sechs Monate | Check |
+| **Verbesserung** | aus Befunden lernen | Verschlüsselung einführen | Act |
+
+Die Zuordnung zu den PDCA-Phasen ist ein vereinfachtes Lehrbuchmodell. In Aufgaben wird sie so erwartet.
+
+⚠️ **Typische Falle: Lenkung oder Sicherung?** Beide prüfen. **Lenkung** greift während der Arbeit **sofort** ein und korrigiert. **Sicherung** prüft **systematisch**, ob die Vorgaben eingehalten werden, und hält das fest (z. B. Audit, Testprotokoll).
+
+**So wird ein Prozess im QM festgelegt:**
+- Eine **Verfahrensanweisung** beschreibt schriftlich, wie eine wiederkehrende Tätigkeit auszuführen ist.
+- Für jeden Prozess gibt es eine **verantwortliche Person**.
+- **Kennzahlen** zeigen, ob der Prozess sein Ziel erreicht. Beispiel: der Anteil der Störungen, die beim ersten Kontakt gelöst werden (Ziel: mindestens 65 %).
+- Die Beschreibung wird überprüft und angepasst. Rückmeldungen von Kunden zählen dabei mit.
 
 ### Der PDCA-Zyklus (Deming-Kreis)
 
-Der **PDCA-Zyklus (Plan-Do-Check-Act, Deming-Kreis)** ist das Kernmodell des Qualitätsmanagements. Er ist iterativ und läuft kontinuierlich.
+Der **PDCA-Zyklus (Plan-Do-Check-Act, Deming-Kreis)** ist das Kernmodell des Qualitätsmanagements. Er ist iterativ, das heißt: Er wird immer wieder durchlaufen.
 
 | **Phase** | **Erklärung** | **IT-Beispiel: Installation neuer Arbeitsplätze** |
 |---|---|---|
 | **P – Plan** | Ist-Zustand analysieren, Ziel setzen, Maßnahmen planen | Aktuelle Fehlerquote: 5 %. Ziel: 2 %. Maßnahme: Checkliste + Schulung |
-| **D – Do** | Plan umsetzen, Prozess durchführen | Checkliste einführen, Techniker schulen, erste 20 Installationen mit Checkliste durchführen |
+| **D – Do** | Plan umsetzen, Prozess durchführen; am besten zuerst **im kleinen Rahmen** erproben | Checkliste einführen, Techniker schulen, erste 20 Installationen mit Checkliste durchführen |
 | **C – Check** | Ergebnisse messen, prüfen, mit Ziel vergleichen | Fehlerquote nach 1 Monat messen: 3,5 % erreicht → Verbesserung, aber noch nicht am Ziel |
-| **A – Act** | Erkenntnisse nutzen, Maßnahmen anpassen, standardisieren | Checkliste ergänzen (fehlende Prüfpunkte hinzufügen), weitere Schulung, Prozess standardisieren, nächster PDCA-Zyklus starten |
+| **A – Act** | Erkenntnisse nutzen, Maßnahmen anpassen, standardisieren | Checkliste ergänzen (fehlende Prüfpunkte hinzufügen), weitere Schulung, Prozess standardisieren, nächsten PDCA-Zyklus starten |
 
 **Wichtig:** Der Zyklus ist kein einmaliger Durchlauf, sondern **kontinuierlich** — nach Act folgt wieder Plan (spiralförmige Verbesserung).
+
+**Was passiert in Act?**
+- Maßnahme **wirkt**: Sie wird zum neuen Standard, z. B. als feste Vorlage oder Arbeitsanweisung.
+- Maßnahme **wirkt, aber noch nicht genug**: Was sich bewährt hat, wird Standard. Für den Rest wird nachgebessert und der nächste Zyklus geplant.
+- Maßnahme **wirkt nicht**: Sie wird nicht zum Standard, sondern neu geplant.
+
+⚠️ **Typische Fallen:** Messen und mit dem Ziel vergleichen ist **Check**, daraus eine Maßnahme ableiten ist **Act** · auch wenn das Ziel erreicht ist, entfällt Act nicht · ohne messbares Ziel aus Plan ist kein sinnvoller Check möglich · die Reihenfolge ist immer Plan, Do, Check, Act.
 
 ### Testprotokoll für Arbeitsplatzeinrichtung
 
@@ -4506,28 +4766,47 @@ Der **PDCA-Zyklus (Plan-Do-Check-Act, Deming-Kreis)** ist das Kernmodell des Qua
 **Typische Inhalte eines Testprotokolls:**
 - Prüfdatum, Prüfer (Name, Unterschrift)
 - Arbeitsplatz-Identifikation (Raum, Benutzer, Arbeitsplatz-Nr.)
-- Prüfpunkte (z. B. Boot, Netzwerk, Software, Peripherie)
-- Ergebnis je Prüfpunkt: OK / Fehler
+- Testumgebung (z. B. Betriebssystem, Softwareversion)
+- Prüfpunkte (z. B. Boot = Systemstart, Netzwerk, Software, Peripherie = angeschlossene Geräte); bei Tests mit Testfällen Nummer und Bezeichnung des Testfalls
+- Ergebnis je Prüfpunkt: OK / Fehler; bei Tests mit Testfällen erwartetes und tatsächliches Ergebnis (Soll und Ist)
 - Bemerkungen / Abweichungen
 - Gesamtergebnis: Freigegeben ja/nein
 
+**Nicht hinein gehören** Projektkosten, Stundensätze und Lizenzschlüssel.
+
+**Ein Protokoll je Arbeitsplatz:** Auch bei zwölf gleichen Arbeitsplätzen bekommt jeder geprüfte Arbeitsplatz sein eigenes Protokoll. Sonst lässt sich später nicht nachweisen, was dort geprüft wurde.
+
 **Testfall:** Ein Testfall besteht aus **Vorbedingung** (z. B. „Drucker betriebsbereit“), Schritten bzw. Eingabe, **erwartetem Ergebnis (Soll)** und **tatsächlichem Ergebnis (Ist)**. Bestanden heißt: Ist gleich Soll.
+
+**Ablauf eines Tests:**
+1. Testfall festlegen (Vorbedingung, Schritte, erwartetes Ergebnis)
+2. Testumgebung und Testdaten vorbereiten
+3. Test durchführen und das Ist-Ergebnis protokollieren
+4. Soll und Ist vergleichen
+5. Abweichung als Fehler melden und den Nachtest planen
+
+**Ist weicht vom Soll ab?** Dann ist der Testfall **nicht bestanden**, auch wenn die Abweichung harmlos wirkt. Sie wird als Mangel dokumentiert. Danach wird sie behoben, oder der Auftraggeber gibt die geänderte Vorgabe **schriftlich** frei. Eine mündliche Absprache reicht nicht.
 
 **Vorbedingung nicht erfüllt?** Dann ist der Durchlauf **ungültig** (nicht „Fehler“): Vorbedingung herstellen, den Testfall **wiederholen** und **beide Läufe protokollieren** – den abgebrochenen mit Datum und Grund, den Wiederholungslauf mit Ergebnis.
 
+⚠️ **Typische Fallen:** das Soll ohne schriftliche Freigabe nachträglich an das Ist anpassen · den Testfall löschen, weil das Ergebnis stört · nur den gelungenen zweiten Lauf notieren · den Test durchführen, aber kein Ergebnis eintragen.
+
 ### Beispiel: Testprotokoll Büroarbeitsplatz
+
+**Arbeitsplatz:** Raum 2.14, Arbeitsplatz-Nr. 07, Benutzer j.mueller  
+**Testumgebung:** Windows 11 Pro, Standardabbild der IT-Abteilung
 
 | **Prüfpunkt** | **Beschreibung** | **Ergebnis** | **Bemerkungen** |
 |---|---|---|---|
 | **Boot** | Rechner startet, Windows lädt, Desktop erreichbar | ✓ OK | Startzeit ca. 45 Sekunden |
 | **Netzwerk** | Netzwerkverbindung aktiv (LAN/WLAN), Ping Test erfolgreich | ✓ OK | IP: 192.168.1.45 zugewiesen |
 | **Domänenanmeldung** | Anmeldung an AD-Domäne erfolgreich, Benutzerprofile geladen | ✓ OK | Benutzer: j.mueller |
-| **Peripherie – Monitor** | Monitor erkannt, Auflösung 1920×1080 eingestellt | ✓ OK | DP-Kabel verwendet |
-| **Peripherie – Drucker** | Netzwerkdrucker sichtbar, Testseite gedruckt | ○ Fehler | Drucker nicht im Netzwerk erreichbar → IT-Support benachrichtigt |
+| **Peripherie – Monitor** | Monitor erkannt, Auflösung 1920×1080 eingestellt | ✓ OK | DisplayPort-Kabel verwendet |
+| **Peripherie – Drucker** | Netzwerkdrucker sichtbar, Testseite gedruckt | ✗ Fehler | Drucker nicht im Netzwerk erreichbar → IT-Support benachrichtigt |
 | **Peripherie – Headset/USB** | USB-Ports funktionieren, Headset erkannt | ✓ OK | Alle 4 USB-3-Ports getestet |
-| **Software – Office** | Office 365 installiert, Outlook konfiguriert | ✓ OK | Lizenz aktiviert |
+| **Software – Office** | Microsoft 365 installiert, Outlook konfiguriert | ✓ OK | Lizenz aktiviert |
 | **Software – VPN** | VPN-Client installiert, Test-Verbindung erfolgreich | ✓ OK | Verbindung stabil |
-| **Software – Antivirus** | Windows Defender aktiv, Signaturen aktuell | ✓ OK | Letzte Aktualisierung heute |
+| **Software – Antivirus** | Microsoft Defender Antivirus aktiv, Signaturen aktuell | ✓ OK | Letzte Aktualisierung heute |
 | **Benutzer-Ordner** | Persönlicher Ordner auf Dateiserver erreichbar (Z:\\) | ✓ OK | Vollzugriff bestätigt |
 
 ---
@@ -4544,7 +4823,7 @@ Der **PDCA-Zyklus (Plan-Do-Check-Act, Deming-Kreis)** ist das Kernmodell des Qua
 ### Typische IHK-Aufgabenstellungen
 - „Ordne die folgenden Aktivitäten den PDCA-Phasen zu: Messung durchführen, Prozess optimieren, Checkliste erstellen, Ergebnisse prüfen."
 - „Erstelle ein Testprotokoll für die Einrichtung eines Arbeitsplatzes mit mindestens 8 Prüfpunkten."
-- „Beschreibe, wie ein fehlgeschlagener Drucktest in Prüfpunkt C (Check) des PDCA-Zyklus zu Maßnahmen in Phase A (Act) führt."
+- „Beschreibe, wie ein fehlgeschlagener Drucktest in Phase C (Check) des PDCA-Zyklus zu Maßnahmen in Phase A (Act) führt."
 - „Erkläre, warum die Dokumentation in einem Testprotokoll notwendig ist."
 
 ### Merksätze
@@ -4574,7 +4853,7 @@ Z. B.: (1) Boot/Systemstart, (2) Netzwerkanmeldung/Domäne, (3) Peripherie (Druc
 
 **Frage 4:** Warum ist die Dokumentation in einem Testprotokoll wichtig?  
 <details><summary>Lösung anzeigen</summary>
-(1) Nachweis, dass alle Prüfpunkte durchgeführt wurden, (2) Nachvollziehbarkeit bei Fehlern/Reklamationen, (3) Grundlage für interne/externe Audits, (4) Qualitätssicherung und Compliance.
+(1) Nachweis, dass alle Prüfpunkte durchgeführt wurden, (2) Nachvollziehbarkeit bei Fehlern/Reklamationen, (3) Grundlage für interne/externe Audits, (4) Qualitätssicherung und Compliance (Einhaltung von Regeln und Vorgaben).
 </details>
 
 **Frage 5:** Der PDCA-Zyklus ist iterativ. Was bedeutet das praktisch für ein Unternehmen?  
@@ -4586,7 +4865,7 @@ Nach einem durchlaufenen Zyklus folgt sofort ein neuer Zyklus — es ist ein kon
 
 ## Zusammenfassung
 
-Qualitätsmanagement ist in modernen IT-Abteilungen unverzichtbar. Die **ISO 9001-Zertifizierung** bildet den formalen Rahmen, während der **PDCA-Zyklus** das operative Werkzeug für ständige Verbesserung ist. **Testprotokolle** sind die konkrete Dokumentation von Qualitätskontrolle im täglichen Handwerk — insbesondere bei kritischen Prozessen wie der Arbeitsplatzeinrichtung. Ziel ist nicht perfektionistische Bürokratie, sondern **systematisch verankertes Vertrauen in die eigene Arbeit.**
+Qualitätsmanagement ist in modernen IT-Abteilungen unverzichtbar. Die **ISO 9001-Zertifizierung** bildet den formalen Rahmen, während der **PDCA-Zyklus** das operative Werkzeug für ständige Verbesserung ist. **Testprotokolle** halten im Alltag fest, was geprüft wurde und mit welchem Ergebnis, zum Beispiel beim Einrichten von Arbeitsplätzen. Ziel ist nicht möglichst viel Papier, sondern **nachweisbar gute Arbeit.**
 `,"06":`# Modul 06 – IT-Sicherheit und Datenschutz
 
 ## Modulübersicht
@@ -4614,20 +4893,29 @@ Die drei Schutzziele bilden das Fundament jeder IT-Sicherheitsstrategie:
 | **Vertraulichkeit** (Confidentiality) | Nur berechtigte Personen können auf Daten zugreifen | Kundendaten bleiben privat, keine unbefugte Einsicht | Verschlüsselung, Zugriffsrechte, Authentifizierung |
 | **Integrität** (Integrity) | Daten sind vollständig und unverändert | Datenbank wurde nicht manipuliert | Hashwerte, digitale Signaturen, Änderungsprotokolle |
 
-**Merksatz:** CIA = Drei Säulen der Sicherheit – keiner darf wegfallen!
+**Merksatz:** CIA = drei Säulen der Sicherheit – keine darf wegfallen!
 
-Häufig wird als viertes Ziel die **Authentizität** genannt (Echtheit des Absenders; Maßnahmen: digitale Signatur, Zertifikat). Erweitert kommt die **Zurechenbarkeit (Verbindlichkeit)** hinzu – Protokolle, persönliche Konten und Zeitstempel weisen nach, WER gehandelt hat.
+**So finden Sie das verletzte Schutzziel:** Fragen Sie, was mit den Daten passiert ist.
+- Jemand **liest** sie unbefugt → **Vertraulichkeit**
+- Jemand **ändert** sie unbefugt → **Integrität**
+- Berechtigte **kommen nicht mehr heran** (Ausfall, Verschlüsselung durch Ransomware) → **Verfügbarkeit**
+
+⚠️ **Typische Fallen:** Ein Vorfall kann mehrere Ziele zugleich verletzen, z. B. wenn Ransomware Daten vor dem Verschlüsseln kopiert. Und: Authentizität gehört **nicht** zu den drei CIA-Zielen, auch wenn sie oft daneben genannt wird.
+
+Häufig wird als viertes Ziel die **Authentizität** genannt (Echtheit des Absenders; Maßnahmen: digitale Signatur, Zertifikat). Erweitert kommt die **Zurechenbarkeit (Verbindlichkeit)** hinzu: Protokolle, persönliche Konten und Zeitstempel weisen nach, WER gehandelt hat. Damit soll niemand seine Handlung später abstreiten können (Nichtabstreitbarkeit).
 
 ### Technische und organisatorische Maßnahmen (TOM)
 
-**Rechtliche Grundlage:** Art. 32 DSGVO (Datenschutz-Grundverordnung) verpflichtet zur Implementierung angemessener technischer und organisatorischer Maßnahmen.
+**Rechtliche Grundlage:** Art. 32 DSGVO (Datenschutz-Grundverordnung) verpflichtet zur Implementierung angemessener technischer und organisatorischer Maßnahmen. **Angemessen** heißt: Die Maßnahmen passen zum Risiko. Dabei zählen auch der Stand der Technik und die Kosten. Darum gibt es keine feste Liste: Wer Gesundheitsdaten vieler Patienten verarbeitet, muss mehr tun als ein Verein mit einer einfachen Mitgliederliste.
+
+**So unterscheiden Sie die beiden Gruppen:** **Technisch** ist, was ein Gerät, ein Programm oder eine Vorrichtung (z. B. ein Türschloss) selbst durchsetzt. **Organisatorisch** ist, was Regeln, Abläufe und Schulung bei Menschen bewirken.
 
 **Technische Maßnahmen (T):**
 - **Verschlüsselung:** Symmetrisch (schnell, ein Schlüssel, z. B. AES), asymmetrisch (langsam, Schlüsselpaar öffentlich/privat, z. B. RSA), hybrid (Sitzungsschlüssel symmetrisch, Austausch asymmetrisch, z. B. TLS)
 - Virenschutz und Malware-Protection
 - Personal Firewall (Softwarezugriff auf Netzwerk limitieren)
 - Backup und Notfallwiederherstellung (Verfügbarkeit)
-- Netzwerk-Segmentierung und DMZ (Demilitarisierte Zone)
+- Netzwerk-Segmentierung (das Netz in getrennte Bereiche teilen) und DMZ (Demilitarisierte Zone; eigener Bereich für Server, die aus dem Internet erreichbar sind – Aufbau: AP2, siehe 6.4)
 - **Pseudonymisierung** personenbezogener Daten, wo möglich (Art. 32 Abs. 1 lit. a DSGVO; Erklärung siehe unten)
 
 **Organisatorische Maßnahmen (O):**
@@ -4635,7 +4923,9 @@ Häufig wird als viertes Ziel die **Authentizität** genannt (Echtheit des Absen
 - Schulungen und Awareness-Programme (Phishing-Simulation, Sensibilisierung)
 - Berechtigungskonzepte (Prinzip der minimalen Rechte)
 - Regeln für Zutritt und Zugriff (wer darf wohin, wer darf was); die Durchsetzung mit Zutrittskarte oder Dateirechten ist technisch
-- Berichtswesen und Incident Management
+- Berichtswesen und Incident Management (Umgang mit Sicherheitsvorfällen)
+
+⚠️ **Typische Falle:** Die Passwort-**Richtlinie** ist organisatorisch, die technische **Prüfung** der Passwortlänge bei der Anmeldung ist technisch. Schulungen zählen zu den organisatorischen Maßnahmen; manche Quellen führen sie als eigene, personelle Gruppe.
 
 **Wirkungszeitpunkt:** Jede TOM wirkt entweder **präventiv** (vorbeugend, bevor etwas passiert – Firewall, Verschlüsselung,
 Schulung) oder **reaktiv** (nach dem Vorfall, um den Schaden zu begrenzen – Backup zurückspielen, Notfallplan aktivieren).
@@ -4645,7 +4935,16 @@ Art (technisch/organisatorisch) und Zeitpunkt sind unabhängig: Ein gutes Sicher
 
 ### Virenschutz (Malware-Schutz)
 
-Virenschutz ist eine **technische Maßnahme** (TOM) gegen Schadsoftware (Malware: Viren, Würmer, Trojaner, Ransomware). Ein Virenschutzprogramm erkennt Schadsoftware auf drei Wegen:
+Virenschutz ist eine **technische Maßnahme** (TOM) gegen Schadsoftware (Malware). Die wichtigsten Arten:
+
+| Art | Kennzeichen |
+|---|---|
+| **Virus** | hängt sich an eine Datei und verbreitet sich, wenn sie geöffnet oder weitergegeben wird |
+| **Wurm** | verbreitet sich selbstständig über das Netz, ohne dass jemand eine Datei öffnet |
+| **Trojaner** | tarnt sich als nützliches Programm und führt heimlich Schadfunktionen aus |
+| **Ransomware** | verschlüsselt Daten und fordert Lösegeld |
+
+Ein Virenschutzprogramm erkennt Schadsoftware auf drei Wegen:
 
 | Verfahren | Wie es erkennt | Stärke / Grenze |
 |---|---|---|
@@ -4669,30 +4968,34 @@ Virenschutz ist eine **technische Maßnahme** (TOM) gegen Schadsoftware (Malware
 | Rolle | Aufgabe | Rechtsgrundlage | Pflicht? |
 |---|---|---|---|
 | **IT-Sicherheitsbeauftragter** | Informationssicherheit im Unternehmen generell (Schutzziele, Maßnahmen) | Unternehmensverantwortung, BSI-Empfehlungen | Meist freiwillig |
-| **Datenschutzbeauftragter (DSB)** | Schutz personenbezogener Daten, Compliance mit DSGVO/BDSG | Art. 37 DSGVO, § 38 BDSG | Pflicht (meist ab ~20 Personen mit ständiger automatisierter Verarbeitung) |
+| **Datenschutzbeauftragter (DSB)** | berät beim Schutz personenbezogener Daten und überwacht, ob DSGVO und BDSG eingehalten werden | Art. 37 bis 39 DSGVO, § 38 BDSG | Pflicht in der Regel ab 20 Personen, die ständig mit der automatisierten Verarbeitung beschäftigt sind |
+
+⚠️ **Typische Falle:** Beauftragte beraten und überwachen. **Verantwortlich bleibt das Unternehmen.**
 
 ### IT-Sicherheitsrichtlinien – Passwort-Policy
 
 Moderne BSI-Empfehlungen (Stand 2024):
-- **Länge statt Komplexität:** Mindestens 12 Zeichen, lieber lange Passphrasen (z. B. „Blauer!Elefant-tanzt7x")
+- **Länge statt Komplexität:** Mindestens 12 Zeichen sind ein verbreiteter Richtwert, lieber lange Passphrasen (z. B. „Blauer!Elefant-tanzt7x"). Das BSI selbst nennt zwei Wege: **kurz und komplex** (mindestens 8 Zeichen, vier Zeichenarten) oder **lang und einfacher** (mindestens 25 Zeichen, z. B. eine Wortfolge)
 - **Keine erzwungenen regelmäßigen Wechsel** ohne Anlass (führt zu schwachen Passwörtern)
 - **Passwort-Historie:** die letzten 5 Passwörter nicht erneut verwenden
 - **Pro Dienst ein eigenes Passwort** – sonst öffnet ein Leak bei einem Dienst alle Konten (Credential-Stuffing: Angreifer probieren gestohlene Zugangsdaten bei vielen anderen Diensten aus)
-- **Speicherung nur gehasht mit Salt** – mit einem bewusst langsamen Verfahren wie **bcrypt, scrypt oder Argon2**;
+- **Speicherung nur gehasht mit Salt** – gehasht heißt: Statt des Passworts wird ein nicht umkehrbarer Prüfwert gespeichert. Das **Salt** ist ein Zufallswert je Benutzer, der vor dem Hashen an das Passwort angehängt und mit dem Prüfwert gespeichert wird; dadurch nützen vorberechnete Hash-Tabellen (Rainbow Tables) nichts. Nötig ist ein bewusst langsames Verfahren wie **bcrypt, scrypt oder Argon2**;
   ein schneller Hash wie SHA-256 allein genügt für Passwörter nicht
-- **Multi-Faktor-Authentifizierung (MFA)** bevorzugt (2. Faktor: SMS, Authenticator-App, Hardware-Token)
+- **Multi-Faktor-Authentifizierung (MFA)** bevorzugt (2. Faktor: SMS, Authenticator-App, Hardware-Token) – die SMS ist der schwächste davon, weil Angreifer eine Rufnummer auf eine eigene SIM-Karte übertragen lassen können (SIM-Swapping)
+- **Passkeys** als Alternative: Anmeldung ohne Passwort. Der private Schlüssel bleibt beim Nutzer (z. B. auf dem Smartphone, freigegeben per PIN oder Fingerabdruck),
+  der Dienst speichert nur den öffentlichen Schlüssel. Auf einer gefälschten Anmeldeseite funktioniert er nicht, weil er an die echte Webadresse gebunden ist; das schützt vor Phishing
 - **Passwort-Manager** empfohlen: erzeugt für jeden Dienst ein eigenes zufälliges Passwort und legt alle in einem Tresor ab,
   der mit dem Master-Passwort verschlüsselt ist – das Master-Passwort selbst wird nirgends gespeichert
 
 ### Social Engineering: der Angriff auf den Menschen
 
-Die meisten erfolgreichen Angriffe brechen keine Verschlüsselung — sie **umgehen die Technik
+Viele erfolgreiche Angriffe brechen keine Verschlüsselung — sie **umgehen die Technik
 und sprechen den Menschen an**. Beim **Social Engineering** bringt der Angreifer ein Opfer dazu,
-freiwillig Daten herauszugeben oder eine Handlung auszuführen. Ausgenutzt werden dabei immer
-dieselben vier Hebel: **Autorität, Zeitdruck, Hilfsbereitschaft und Neugier.**
+freiwillig Daten herauszugeben oder eine Handlung auszuführen. Ausgenutzt werden dabei vor allem
+diese Hebel: **Autorität, Zeitdruck, Vertrauen, Hilfsbereitschaft und Neugier.**
 
-⚠️ **Deshalb hilft gegen Social Engineering keine Firewall.** Die Gegenmaßnahme ist
-organisatorisch: Schulung, klare Meldewege und feste Regeln für Ausnahmen.
+⚠️ **Deshalb genügt gegen Social Engineering keine Firewall.** Am wichtigsten sind organisatorische
+Maßnahmen: Schulung, klare Meldewege und feste Regeln für Ausnahmen. Technik wie Mailfilter, zweiter Faktor und Passkeys ergänzt sie.
 
 **Die Angriffsarten, die man unterscheiden können muss:**
 
@@ -4700,7 +5003,7 @@ organisatorisch: Schulung, klare Meldewege und feste Regeln für Ausnahmen.
 |---|---|---|
 | **Phishing** | Massenhafte gefälschte E-Mails oder Webseiten, die zur Eingabe sensibler Daten verleiten | unpersönliche Anrede, generischer Text, an viele gleichzeitig |
 | **Spear-Phishing** | **Gezielter** Angriff auf eine bestimmte Person, mit echtem Namen, Abteilung und Vorgang | wirkt persönlich und plausibel — deshalb gefährlicher |
-| **CEO-Fraud / BEC** | Angeblicher Chef oder Geschäftspartner fordert eine **sofortige Überweisung** oder Daten | Autorität + extremer Zeitdruck, „streng vertraulich, keine Rückfragen" |
+| **CEO-Fraud / BEC** (Business Email Compromise) | Angeblicher Chef oder Geschäftspartner fordert eine **sofortige Überweisung** oder Daten | Autorität + extremer Zeitdruck, „streng vertraulich, keine Rückfragen" |
 | **Pretexting** | Der Angreifer erfindet einen **Vorwand** und gibt sich als jemand anderes aus („Ich bin der IT-Support") | eine Rolle, die Vertrauen schafft, meist am Telefon |
 | **Baiting** | Ein **Köder** wird ausgelegt, z. B. ein USB-Stick auf dem Parkplatz | „Gefundene" Datenträger, verlockende Downloads |
 | **Shoulder Surfing** | Der Angreifer schaut **über die Schulter** mit — PIN, Passwort, Ausweis | physische Nähe, offene Bildschirme |
@@ -4735,17 +5038,26 @@ Fünf Merkmale, von denen in einer Prüfungsaufgabe meist drei genannt werden so
   **Verschweigen ist der teuerste Fehler** — je später die Meldung, desto größer der Schaden.
 
 **Organisatorische Gegenmaßnahmen im Unternehmen:**
-- **Awareness-Schulungen und Phishing-Simulationen** (siehe TOM, organisatorische Maßnahmen)
-- **Vier-Augen-Prinzip bei Zahlungen** — die wirksamste Einzelmaßnahme gegen CEO-Fraud
+- **Awareness-Schulungen und Phishing-Simulationen** (Awareness = Sicherheitsbewusstsein; siehe TOM, organisatorische Maßnahmen).
+  Nach einer Simulation folgen Auswertung, gezielte Schulung und eine **neue Simulation**. Niemand wird bloßgestellt, sonst meldet keiner mehr etwas.
+- **Vier-Augen-Prinzip bei Zahlungen** (zwei Personen müssen zustimmen) — besonders wirksam gegen CEO-Fraud
 - **Feste Rückrufregel** bei Zahlungs- oder Datenanfragen per Mail
-- **Besucherausweise und Zutrittsregeln** gegen Tailgating, **Clean Desk** und Blickschutzfilter
+- **Besucherausweise und Zutrittsregeln** gegen Tailgating, **Clean Desk** (leerer Schreibtisch beim Verlassen des Platzes) und Blickschutzfilter
   gegen Shoulder Surfing
 
 ### Datenschutzgesetze: DSGVO und BDSG
 
 Die DSGVO gilt als EU-Verordnung unmittelbar; das BDSG ergänzt sie dort, wo sie den Mitgliedstaaten Spielraum lässt (Öffnungsklauseln, z. B. Art. 37 Abs. 4 DSGVO → § 38 BDSG). Bei Widerspruch geht das Unionsrecht vor.
 
-**Personenbezogene Daten (Art. 4 DSGVO):** Alle Informationen, die sich auf eine natürliche Person beziehen (Name, Adresse, IP-Adresse, Cookies, Metadaten).
+**Personenbezogene Daten (Art. 4 DSGVO):** Alle Informationen, die sich auf eine **identifizierte oder identifizierbare natürliche Person** (einen Menschen, keine Firma) beziehen. Identifizierbar heißt: Mit weiteren Angaben lässt sich herausfinden, wer es ist. Beispiele: Name, Adresse, dienstliche E-Mail-Adresse mit Namen, Kfz-Kennzeichen, IP-Adresse, Cookie-Kennung.
+
+**Besondere Kategorien (Art. 9 DSGVO):** besonders schutzwürdige Daten, z. B. zu Gesundheit, Religion, Gewerkschaft oder biometrische Daten zur Identifizierung. Ihre Verarbeitung ist grundsätzlich verboten, außer eine Ausnahme erlaubt sie, z. B. eine ausdrückliche Einwilligung.
+
+**Grundsätze (Art. 5 DSGVO):** Diese Regeln gelten für jede Verarbeitung, unter anderem:
+- **Rechtmäßigkeit:** Es gibt eine Rechtsgrundlage (Art. 6), z. B. Vertrag, Gesetz, Einwilligung oder berechtigtes Interesse.
+- **Zweckbindung:** Daten nur für den festgelegten Zweck nutzen.
+- **Datenminimierung:** nur erheben, was für den Zweck nötig ist (früher „Datensparsamkeit“).
+- **Speicherbegrenzung:** löschen, sobald der Zweck entfällt und keine Aufbewahrungspflicht besteht.
 
 **Geltungsbereich – Marktortprinzip (Art. 3 DSGVO):** Die DSGVO gilt nicht nur für Stellen mit Sitz in der EU, sondern auch
 für Anbieter außerhalb der EU, sobald sie Personen in der EU Waren oder Dienste anbieten oder ihr Verhalten beobachten.
@@ -4754,9 +5066,9 @@ für Anbieter außerhalb der EU, sobald sie Personen in der EU Waren oder Dienst
 - **Auskunft:** Das Unternehmen muss offenlegen, welche Daten es speichert, **wozu** (Zwecke), **woher** sie stammen, **an wen** sie gehen (Empfänger) und **wie lange** sie gespeichert werden (Art. 15) – Antwort **binnen eines Monats**
   (Art. 12 Abs. 3), bei komplexen oder vielen Anträgen um zwei Monate verlängerbar
 - **Berichtigung:** Fehlerhafte Daten müssen korrigiert werden
-- **Löschung (Recht auf Vergessenwerden):** Daten müssen gelöscht werden, wenn Grund entfällt
+- **Löschung (Recht auf Vergessenwerden):** Daten müssen gelöscht werden, wenn der Grund für die Speicherung entfällt. ⚠️ Ausnahme: Gesetzliche Aufbewahrungspflichten gehen vor, z. B. für Rechnungen
 - **Einschränkung der Verarbeitung:** Keine Nutzung, aber Speicherung
-- **Datenübertragbarkeit:** Daten in strukturierter Form exportieren
+- **Datenübertragbarkeit:** die selbst bereitgestellten Daten in strukturierter Form erhalten und an eine andere Stelle übertragen lassen
 - **Widerspruch:** Gegen bestimmte Verarbeitungen Widerspruch einlegen (z. B. Direktwerbung)
 
 **Einwilligung (Art. 6 Abs. 1 lit. a und Art. 7 DSGVO):** eine von mehreren Rechtsgrundlagen – neben Vertragserfüllung, rechtlicher Verpflichtung und berechtigtem Interesse. Wirksam ist sie nur, wenn sie
@@ -4776,14 +5088,16 @@ für Anbieter außerhalb der EU, sobald sie Personen in der EU Waren oder Dienst
 | **Anonymisierung** | Personenbezug ist unmöglich herzustellen | Nein | Statistik: „5 Kunden kauften Produkt X" |
 | **Pseudonymisierung** | Zuordnung nur mit separatem Schlüssel möglich | Ja | Kundennr. 12345 statt Name + separates ID-Mapping |
 
-**Merksatz:** Anonymisiert = für immer weg; pseudonymisiert = nur gesperrt, aber wiederherstellbar.
+**Merksatz:** Anonymisiert = für immer weg; pseudonymisiert = Name ersetzt, mit dem Schlüssel wieder zuzuordnen.
+
+⚠️ **Typische Falle:** Pseudonymisierte Daten **bleiben personenbezogen**, die DSGVO gilt weiter. Nur für wirklich anonyme Daten gilt sie nicht. Eine Liste mit Kundennummern statt Namen ist pseudonymisiert, solange es im Unternehmen die Zuordnung gibt.
 
 ### Datenschutzverletzung, Auftragsverarbeitung und Drittlandtransfer
 
 **Meldepflicht bei einer Datenschutzverletzung (Art. 33 und 34 DSGVO)**
 
 Geht ein unverschlüsseltes Notebook oder ein USB-Stick mit personenbezogenen Daten verloren, ist
-das eine **meldepflichtige Verletzung des Schutzes personenbezogener Daten**.
+das eine **Verletzung des Schutzes personenbezogener Daten**. Sie ist in der Regel meldepflichtig.
 
 | Wem | Frist | Grundlage |
 |---|---|---|
@@ -4793,13 +5107,19 @@ das eine **meldepflichtige Verletzung des Schutzes personenbezogener Daten**.
 ⚠️ **Die 72 Stunden laufen ab Bekanntwerden, nicht ab dem Vorfall.** Eine Meldung entfällt nur,
 wenn ein Risiko für die Betroffenen **unwahrscheinlich** ist. Wer nach 72 Stunden meldet, muss die Verzögerung begründen.
 ⚠️ **Verschlüsselung ist der Ausweg:** War das Gerät vollständig verschlüsselt, sind die Daten
-für den Finder unzugänglich — das Risiko sinkt, und die Benachrichtigung der Betroffenen kann
-entfallen. **Deshalb ist Geräteverschlüsselung keine Kür.**
+für den Finder unzugänglich — das Risiko sinkt. Dann kann die Benachrichtigung der Betroffenen
+entfallen, oft auch die Meldung an die Behörde. **Deshalb ist Geräteverschlüsselung keine Kür.**
+Ein Anmeldekennwort allein genügt nicht: Wer die Festplatte ausbaut, liest sie an einem anderen Rechner aus.
+
+**Ablauf bei einer Datenpanne:** (1) intern melden (Vorgesetzte, DSB) → (2) eindämmen, z. B. Zugänge sperren →
+(3) Risiko für die Betroffenen bewerten → (4) bei Risiko Meldung an die Aufsichtsbehörde → (5) bei hohem Risiko
+Betroffene benachrichtigen → (6) dokumentieren und Wiederholung verhindern. **Dokumentiert wird jede Verletzung**, auch
+eine, die nicht gemeldet werden muss (Art. 33 Abs. 5 DSGVO).
 
 **Erste Schritte bei einem Sicherheitsvorfall:** **melden und eindämmen** — betroffenes System
 vom Netz trennen, Zuständige informieren, **Beweise sichern statt vernichten**.
-⛔ **Nicht sofort neu aufsetzen** — das löscht die Spuren, die man für die Ursachenanalyse und
-die Meldung braucht.
+⛔ **Nicht sofort neu aufsetzen und nicht neu starten** — das löscht die Spuren, die man für die Ursachenanalyse und
+die Meldung braucht. Bei Ransomware **kein Lösegeld zahlen**: Niemand garantiert, dass die Daten zurückkommen.
 
 **Incident Response in fünf Phasen:** (1) **Erkennen und Melden** → (2) **Eindämmen** (Containment, System isolieren) →
 (3) **Beseitigen** (Eradication, Ursache entfernen) → (4) **Wiederherstellen** (Recovery, aus sauberem Backup zurück in den
@@ -4809,20 +5129,24 @@ Normalbetrieb) → (5) **Nachbereiten** (Lessons Learned: dokumentieren, Maßnah
 
 Verarbeitet ein Dienstleister personenbezogene Daten **im Auftrag** — Cloud-Hosting,
 Newsletter-Versand, externe Lohnbuchhaltung —, braucht es einen **Auftragsverarbeitungsvertrag
-(AVV)**. ⚠️ **Die Verantwortung bleibt beim Auftraggeber**; der Dienstleister ist weisungsgebunden.
+(AVV)**. ⚠️ **Die Verantwortung bleibt beim Auftraggeber**; der Dienstleister ist weisungsgebunden. Im AVV
+stehen unter anderem Gegenstand und Dauer der Verarbeitung, die Weisungsbindung, die Vertraulichkeit, die TOM des
+Dienstleisters und Regeln für Unterauftragnehmer. Eine Geheimhaltungsvereinbarung oder ein SLA ersetzt den AVV nicht.
 
 **Drittlandtransfer**
 
 Ein **Drittland** ist jedes Land außerhalb der EU/des EWR. Werden Daten dorthin übermittelt,
-reicht der AVV nicht — es braucht **zusätzliche Garantien**: einen Angemessenheitsbeschluss der
-EU-Kommission, **Standardvertragsklauseln (SCC)** oder eine entsprechende Zertifizierung.
+reicht der AVV nicht — es braucht **zusätzlich** eine dieser Grundlagen:
+- einen **Angemessenheitsbeschluss** der EU-Kommission: Sie stellt fest, dass das Datenschutzniveau dort vergleichbar ist (Art. 45 DSGVO). Für die USA
+  gilt er nur bei Anbietern, die nach dem **EU-US Data Privacy Framework** zertifiziert sind.
+- oder **geeignete Garantien**, vor allem **Standardvertragsklauseln (SCC)**: von der EU-Kommission vorgegebene Vertragstexte (Art. 46 DSGVO).
+
 ⚠️ **Ein US-Cloud-Anbieter ist deshalb nicht automatisch unzulässig, aber nie ohne Prüfung.**
 
 ### Beispiel: Datenschutz in der Praxis
 Ein Unternehmen speichert Kundendaten (Name, E-Mail, Kaufhistorie). Maßnahmen:
 - **Technisch:** Verschlüsselte Datenbank, regelmäßige Backups
-- **Organisatorisch:** Zugriff nur für Sales-Team, Datenschutzrichtlinie, Schulung
-- **Personell:** DSB benannt, Incident-Response definiert
+- **Organisatorisch:** Berechtigungskonzept (Zugriff nur für den Vertrieb), Datenschutzrichtlinie, Schulung, DSB benannt, Ablauf für Sicherheitsvorfälle festgelegt
 
 ---
 
@@ -4842,6 +5166,13 @@ Ein Unternehmen speichert Kundendaten (Name, E-Mail, Kaufhistorie). Maßnahmen:
    - **Kumulationseffekt:** Viele Anwendungen mit normalem Bedarf auf einem System können in Summe einen höheren Schutzbedarf ergeben
    - **Verteilungseffekt:** Redundanz (z. B. gespiegelte Systeme) kann den Schutzbedarf eines einzelnen Systems senken
 
+**Beispiel zur Vererbung:** Auf einem Server laufen Zeiterfassung (normal), E-Mail (hoch) und Kantinenplan (normal). Nach dem **Maximumprinzip** bekommt der Server **hoch**. Laufen dort 30 Anwendungen, die alle nur **normal** sind, fällt mit dem Server alles zugleich aus. Durch den **Kumulationseffekt** kann er trotzdem **hoch** bekommen.
+
+⚠️ **Typische Fallen:**
+- Der Schutzbedarf fragt nur: **Wie schlimm wäre der Schaden?** Die Eintrittswahrscheinlichkeit gehört erst zur Risikoanalyse (6.3).
+- Zuerst kommt die Bestandsaufnahme (Anwendungen und Daten), nicht die Auswahl von Maßnahmen.
+- Bewertet wird **jedes Schutzziel einzeln**, immer mit Begründung.
+
 ### Schutzbedarfskategorien
 
 | Kategorie | Schadensausmaß | Beispiel |
@@ -4854,19 +5185,21 @@ Ein Unternehmen speichert Kundendaten (Name, E-Mail, Kaufhistorie). Maßnahmen:
 
 | Objekt | Schutzziel | Kategorie | Begründung |
 |---|---|---|---|
-| **PC** | Verfügbarkeit | Normal | Lokal-Backup, 1–2h Ausfall verkraftbar |
+| **PC** | Verfügbarkeit | Normal | Ersatzgerät steht bereit, Daten liegen zentral; 1–2 Stunden Ausfall verkraftbar |
 | **PC** | Vertraulichkeit | Hoch | Kundendaten (DSGVO), Geschäftsdaten |
 | **PC** | Integrität | Hoch | Falsche Kundendaten → Geschäftsschaden |
 | **Netzwerk** | Verfügbarkeit | Hoch | Kundenzugriff zentral abhängig |
 | **Netzwerk** | Vertraulichkeit | Hoch | Kundendaten laufen über das Netz; Verschlüsselung nötig |
 
-**Gesamtschutz: Hoch** (gewählt nach Maximumprinzip)
+**Gesamtschutzbedarf: Hoch** (Maximumprinzip: Der höchste Einzelwert zählt)
 
 ---
 
 ## 6.3 Modellierung eines arbeitsplatzbezogenen Sicherheitskonzeptes nach BSI IT-Grundschutz {#63-modellierung}
 
 **Einordnung:** Die Modellierung zeigt die praktische Anwendung des Grundschutz-Kompendiums und wird in AP1 oft mit Schutzbedarfsanalyse kombiniert.
+
+**Ausblick:** Das BSI entwickelt den IT-Grundschutz unter dem Namen **Grundschutz++** weiter. Dieses Kapitel beschreibt den bisherigen IT-Grundschutz mit dem Kompendium.
 
 ### BSI IT-Grundschutz-Kompendium
 
@@ -4890,23 +5223,35 @@ Jeder Baustein enthält:
 - die **Gefährdungslage** (typische Gefährdungen für das Zielobjekt),
 - die **Anforderungen**, gegliedert in **Basis-Anforderungen** (vorrangig umzusetzen), **Standard-Anforderungen** (für normalen Schutzbedarf; zusammen mit den Basis-Anforderungen der Stand der Technik) und **Anforderungen bei erhöhtem Schutzbedarf**.
 
-**Modellierung:** Jedem Zielobjekt des Informationsverbunds (Anwendung, IT-System, Raum, Verbindung) werden die passenden Bausteine zugeordnet – nach der Schutzbedarfsfeststellung.
+**Modellierung:** Jedem Zielobjekt des Informationsverbunds (Anwendung, IT-System, Raum, Verbindung) werden die passenden Bausteine zugeordnet – nach der Schutzbedarfsfeststellung. **Zielobjekt** heißt jedes Teil, das geschützt werden soll. Der **Informationsverbund** ist die Gesamtheit aller betrachteten Zielobjekte, z. B. eine Abteilung mit ihrer IT.
+
+**Die Reihenfolge im Überblick:** Strukturanalyse (Was haben wir?) → Schutzbedarfsfeststellung (Wie wichtig ist es?) → Modellierung (Welche Bausteine passen?) → Grundschutz-Check (Welche Anforderungen sind schon erfüllt, welche fehlen?) → bei erhöhtem Schutzbedarf Risikoanalyse → fehlende Maßnahmen umsetzen.
+
+**Beispiel Büro-Arbeitsplatz:** Der Rechner bekommt SYS.2.1 (Allgemeiner Client), der Browser einen Baustein aus APP, die Datensicherung einen aus CON.
 
 ⚠️ **Nicht verwechseln:** Basis-, Kern- und Standard-Absicherung sind die drei **Vorgehensweisen** nach BSI-Standard 200-2 – sie legen fest, wie umfassend eine Institution den IT-Grundschutz umsetzt. Anforderungsstufen eines Bausteins sind sie nicht.
 
 ### ISMS – Informations-Sicherheitsmanagementsystem
+
+**Langform:** Informationssicherheits-Managementsystem.
 
 **Zweck:** Ein geplanter, gesteuerter, kontinuierlicher Prozess zur Etablierung und Aufrechterhaltung der Informationssicherheit im Unternehmen.
 
 **Merkmale:**
 - Risikobasiert (Schutzbedarf analysieren, Restrisiken akzeptieren)
 - Dokumentiert (Richtlinien, Verfahren, Maßnahmen)
-- Regelmäßig überprüft und angepasst (PDCA-Zyklus: Plan, Do, Check, Act)
-- **Norm:** ISO 27001 (internationale Norm für ISMS)
+- Regelmäßig überprüft und angepasst im PDCA-Zyklus: **Plan** (Risiken analysieren, Maßnahmen festlegen) → **Do** (umsetzen, schulen) → **Check** (mit Audits und Kennzahlen prüfen) → **Act** (Abweichungen beheben, verbessern)
+- **Norm:** ISO/IEC 27001 (internationale Norm für ISMS)
+
+⚠️ **Typische Falle:** Ein ISMS ist **keine Software** und keine einmalige Zertifizierung, sondern ein dauerhafter Prozess. Es ersetzt Firewall, Virenschutz und Backup nicht, sondern steuert sie.
 
 ### Risiko-Klassifikation
 
 **Risiko = Eintrittswahrscheinlichkeit × Schadenshöhe**
+
+**Rechenbeispiel:** Ein Serverausfall tritt mit 10 % Wahrscheinlichkeit im Jahr ein und kostet 20.000 €. Risiko = 0,10 × 20.000 € = **2.000 € pro Jahr**. Eine Schutzmaßnahme für 500 € im Jahr lohnt sich, wenn sie das Risiko um mehr als 500 € im Jahr senkt, hier also um mehr als ein Viertel.
+
+Meist schätzt man nur in Stufen. Die Prozentgrenzen in der Tabelle sind Beispielwerte, jedes Unternehmen legt eigene fest:
 
 | Wahrscheinlichkeit | Schaden: normal | Schaden: hoch | Schaden: sehr hoch |
 |---|---|---|---|
@@ -4918,6 +5263,8 @@ Jeder Baustein enthält:
 - **Kritisch:** Sofort beheben oder System abschalten
 - **Hoch:** Priorisiert umsetzen
 - **Mittel/Niedrig:** Überwachen, bei Gelegenheit beheben
+
+⚠️ Seltene Ereignisse mit sehr hohem Schaden (z. B. Brand im Serverraum) landen hier nur bei „Mittel“. Abgesichert werden sollten sie trotzdem, z. B. durch eine Kopie außer Haus und eine Versicherung; siehe die Matrix im nächsten Abschnitt.
 
 ---
 
@@ -4958,12 +5305,25 @@ unterschiedlich dringend sein — die Einordnung ist der Anfang der Diskussion, 
 - **Security by Design:** Sicherheit von Anfang an in Entwicklung und Planung einbeziehen (nicht nachträglich)
 - **Security by Default:** Sichere Voreinstellungen ab Werk (z. B. Firewall aktiv, unnötige Ports geschlossen)
 
+| | Security by **Design** | Security by **Default** |
+|---|---|---|
+| Wann? | während Planung und Entwicklung | im Auslieferungszustand |
+| Beispiele | Rechtekonzept und Verschlüsselung schon im Pflichtenheft, Bedrohungsanalyse (Threat Modeling) im Entwurf, Prüfung aller Eingaben, Code-Reviews | eigenes Gerätepasswort statt „admin“, Fernzugriff aus, optionale Dienste aus |
+
+Für den Datenschutz gilt dasselbe Paar als **Privacy by Design** und **Privacy by Default** (Art. 25 DSGVO): von Anfang an nur nötige Daten erheben, datenschutzfreundlich voreinstellen.
+
+⚠️ **Typische Falle:** Ein Sicherheitstest (Penetrationstest) erst **nach** der Fertigstellung ist nützlich, aber kein Security by Design.
+
 ### Härtung des Betriebssystems
 
-- Unnötige Dienste deaktivieren (Angriffsfläche minimieren)
-- Updates und Patches zeitnah einspielen (Schwachstellen schließen)
-- Minimale Rechte vergeben (Least Privilege Principle)
-- Audit-Logging aktivieren (Änderungen protokollieren)
+**Härten** heißt: ein System auf das Nötige reduzieren und den Rest absichern.
+
+- Unnötige Dienste und Ports deaktivieren (Angriffsfläche minimieren, also die Zahl der Stellen, an denen man angreifen kann)
+- Updates und Patches zeitnah einspielen (bekannte Schwachstellen schließen)
+- **Standardpasswörter ersetzen** (sie sind allgemein bekannt)
+- Minimale Rechte vergeben (**Least Privilege:** so viele Rechte wie nötig, so wenige wie möglich). Das gilt auch für Programme: Ein Webserver läuft unter einem eigenen Benutzer, nicht als Administrator oder root
+- Fernwartung nur verschlüsselt (SSH statt Telnet) und nur aus dem Admin-Netz erlauben
+- Audit-Logging aktivieren (Ereignisse protokollieren) **und die Protokolle auswerten**
 
 ### Datensicherung und Backup-Verfahren
 
@@ -4991,11 +5351,29 @@ man zum **Wiederherstellen** braucht — bei differenzieller Sicherung immer **V
 eine letzte Differenz**, nie mehr. „Belegter Speicher" ist die **Summe aller geschriebenen
 Sicherungen** und wächst über die Woche. **Prüfungsaufgaben fragen mal das eine, mal das andere —
 lies genau, wonach gefragt ist.**
-⚠️ **Bei inkrementeller Sicherung fallen die zwei Spalten auseinander:** der belegte Speicher ist
-kleiner (je 10 GB statt wachsend), der Restore braucht dafür **Vollsicherung + ALLE**
-inkrementellen Sätze in der richtigen Reihenfolge.
 
-**3-2-1-Regel:** Mindestens 3 Kopien (Original + 2 Backups), auf 2 verschiedenen Medientypen (z. B. Festplatte + Tape), 1 Kopie offsite (räumlich getrennt).
+**Dieselbe Woche mit inkrementeller Sicherung:** Jeder Tag kostet nur 10 GB.
+
+| Tag | Verfahren | Größe | **Für den Restore nötig** | **Belegter Speicher (kumuliert)** |
+|---|---|---|---|---|
+| Mo | Vollsicherung | 100 GB | 100 GB (Voll) | 100 GB |
+| Di | Inkrement (seit Mo) | 10 GB | 110 GB (Voll + Di) | 110 GB |
+| Mi | Inkrement (seit Di) | 10 GB | 120 GB (Voll + Di + Mi) | 120 GB |
+| Do | Inkrement (seit Mi) | 10 GB | 130 GB (Voll + Di + Mi + Do) | 130 GB |
+| Fr | Inkrement (seit Do) | 10 GB | 140 GB (Voll + Di + Mi + Do + Fr) | 140 GB |
+
+Hier sind beide Spalten bis zur nächsten Vollsicherung **gleich**, weil der Restore **alle** Sätze braucht. Der
+Vergleich am Freitag: differenziell 200 GB belegt, aber nur 2 Sätze einzuspielen; inkrementell 140 GB belegt, dafür
+5 Sätze in der richtigen Reihenfolge. **Fehlt ein Inkrement oder ist es defekt, gehen alle Änderungen ab diesem Tag verloren.**
+
+**Rechenweg mit Aufbewahrung** (häufige Aufgabe): sonntags Vollsicherung 100 GB, Montag bis Samstag je 10 GB inkrementell, Aufbewahrung 28 Tage.
+1. Speicher je Woche: 100 GB + 6 × 10 GB = 160 GB
+2. Zahl der Wochen: 28 Tage ÷ 7 = 4
+3. Gesamt: 4 × 160 GB = **640 GB** = 0,64 TB (1 TB = 1.000 GB)
+
+⚠️ **Typische Fallen:** bei „differenziell“ das tägliche Wachsen vergessen (Di–Fr sind 10 + 20 + 30 + 40 = 100 GB, nicht 4 × 10 GB) und die Vollsicherung mitzählen, obwohl nur nach den Tagessicherungen gefragt ist.
+
+**3-2-1-Regel:** Mindestens 3 Kopien (Original + 2 Backups), auf 2 verschiedenen Medientypen (z. B. Festplatte + Tape), 1 Kopie offsite (räumlich getrennt, außer Haus). Brand, Wasser oder Diebstahl treffen sonst Original und Sicherung zugleich. Was das Haus verlässt, wird **verschlüsselt**.
 
 **Ein Backup, das nie zurückgespielt wurde, ist kein Backup — es ist eine Hoffnung.**
 
@@ -5005,8 +5383,9 @@ inkrementellen Sätze in der richtigen Reihenfolge.
   im Ernstfall:** ein Sicherungsjob, der seit Wochen mit Fehler endet, ein defektes Band, eine
   Sicherung ohne die entscheidende Datenbank.
 - **Offline-Kopie (Air-Gap):** Mindestens eine Sicherung liegt **physisch getrennt vom Netz** —
-  ausgeworfenes Band, abgestecktes Laufwerk, unveränderbarer Cloud-Speicher. ⛔ **Ransomware
-  verschlüsselt alles, was erreichbar ist**, und das schließt ein online eingebundenes NAS ein.
+  ausgeworfenes Band oder abgestecktes Laufwerk. Einen ähnlichen Schutz bietet unveränderbarer Cloud-Speicher (immutable):
+  Er ist zwar online, die Sicherung lässt sich aber bis zum Ablauf einer Frist nicht ändern oder löschen. ⛔ **Ransomware
+  verschlüsselt alles, was sie erreichen und beschreiben kann**, und das schließt ein online eingebundenes NAS ein.
 - **Aufbewahrungsdauer** (Retention) und **Sicherungsfenster** gehören ins Konzept: Wie viele
   Generationen werden aufbewahrt, und wann darf gesichert werden, ohne den Betrieb zu stören?
 
@@ -5120,21 +5499,32 @@ eine **USV**, nicht das RAID.
 |---|---|---|---|
 | **Zutritt** (physisch) | Wer kommt in Gebäude und Räume? | Eingang, Serverraum | Ausweiskarte, Schlüssel, Pförtner |
 | **Zugang** (Access Control) | Wer kommt an das System? | Login am PC | Passwort, PIN, Biometrie, 2FA |
-| **Zugriff** (Authorization) | Wer darf welche Daten nutzen? | Dateiberechtigungen, DB-Rollen | ACL (Access Control List), RBAC (Role-Based) |
+| **Zugriff** (Authorization) | Wer darf welche Daten nutzen? | Dateiberechtigungen, DB-Rollen | ACL (Access Control List: Liste am Ordner, wer was darf), RBAC (Role-Based Access Control: Rechte hängen an Rollen wie „Buchhaltung“, Personen bekommen nur die Rolle) |
 
 **Merksatz:** Zutritt ist die Tür zum Gebäude, Zugang die Anmeldung am System, Zugriff der Schlüssel zum einzelnen Aktenschrank (den Daten)!
+
+⚠️ **Typische Falle:** Kann sich jemand anmelden, aber einen Ordner nicht öffnen, wirkt die **Zugriffs**kontrolle, nicht die Zugangskontrolle.
 
 **Beispiel Dateiserver (Freigabe und NTFS):** Eine Netzfreigabe hat zwei Ebenen: die **Freigabeberechtigung** (wer über das Netz mit welcher Stufe zugreifen darf) und die **NTFS-Berechtigung** (wer darf im Dateisystem was). Beim Zugriff über das Netz gilt die **jeweils restriktivere**. Nach dem Prinzip der minimalen Rechte trägt auch die Freigabeebene nur die tatsächlich benötigte Gruppe ein; **Jeder – Vollzugriff** ist zu weit gefasst, weil der Schutz dann allein an den NTFS-Rechten hängt.
 
 ### Verschlüsselungstechniken (Wiederholung + Vertiefung)
 
-- **Symmetrisch:** AES-256 (schnell, sicher), für Daten in Ruhe (At-Rest)
-- **Asymmetrisch:** RSA-2048 (langsam), für Schlüsselaustausch
+- **Symmetrisch:** ein gemeinsamer Schlüssel, z. B. AES-256 (schnell, sicher). Geeignet für große Datenmengen und gespeicherte Daten („in Ruhe“, At-Rest). Problem: Der geheime Schlüssel muss sicher zum Empfänger kommen (Schlüsselaustausch)
+- **Asymmetrisch:** Schlüsselpaar aus öffentlichem und privatem Schlüssel, z. B. RSA (langsam), für Schlüsselaustausch und Signaturen. Es löst das Austauschproblem, weil der öffentliche Schlüssel jedem bekannt sein darf. Das BSI empfiehlt für RSA seit 2024 mindestens 3.000 Bit; 2.048 Bit gelten als überholt
 - **Hybrid:** TLS mit temporären Sessionkeys (praktischer Standard) – asymmetrisch für Authentifizierung und
   Schlüsselaustausch, symmetrisch (AES) für die Nutzdaten, weil asymmetrische Verfahren für große Datenmengen zu langsam sind
 - **Schlüsselaustausch seit TLS 1.3:** Client und Server **berechnen** den Sitzungsschlüssel gemeinsam per **ECDHE** (Elliptic
   Curve Diffie-Hellman Ephemeral); er wird nie übertragen. Daraus folgt **Forward Secrecy (PFS):** Wer später den privaten
   Serverschlüssel stiehlt, kann alte Mitschnitte nicht entschlüsseln. Den früheren RSA-Schlüsseltransport hat TLS 1.3 gestrichen.
+
+⚠️ **Typische Falle: Welcher Schlüssel wofür?** (asymmetrisch)
+
+| Ziel | Absender benutzt | Empfänger benutzt |
+|---|---|---|
+| **Verschlüsseln** (nur der Empfänger soll lesen) | **öffentlichen** Schlüssel des **Empfängers** | eigenen **privaten** Schlüssel |
+| **Signieren** (Herkunft und Unverändertheit belegen) | eigenen **privaten** Schlüssel | **öffentlichen** Schlüssel des **Absenders** |
+
+Der private Schlüssel wird **nie** verschickt.
 
 **Unsichere Protokolle und ihr sicherer Ersatz:** Telnet, HTTP, FTP und POP3 übertragen alles im Klartext – auch Passwörter.
 
@@ -5145,6 +5535,8 @@ eine **USV**, nicht das RAID.
 | FTP | **SFTP** (Dateiübertragung über SSH) oder FTPS (FTP über TLS) |
 | POP3 / IMAP | **POP3S** (Port 995) / **IMAPS** (Port 993) |
 
+Netzfreigaben gibt man nie ins Internet frei. Außendienst und Homeoffice greifen über ein **VPN** zu (siehe Modul 04, Abschnitt „VPN“).
+
 **Sicherheitsmaßnahme und OSI-Schicht:** VLAN-Trennung und Port-Security → Schicht 2 · Paketfilter → Schicht 3 und 4
 (IP-Adresse, Port) · IPsec-VPN → Schicht 3 · TLS → Schicht 6 (Prüfungszuordnung) · Proxy-Firewall → Schicht 7.
 
@@ -5152,35 +5544,51 @@ eine **USV**, nicht das RAID.
 
 | Konzept | Definition | Einsatz | Beispiel |
 |---|---|---|---|
-| **Hashwert** | Einwegfunktion; gleicher Input → gleicher Hashwert | Integritätsprüfung; Passwort-Speicherung nur mit langsamem Verfahren und Salt | SHA-256 (Integrität), bcrypt/scrypt/Argon2 (Passwörter) |
-| **Zertifikat** | Digitale Identität (ausgestellt von CA = Certificate Authority) | Webseiten-Authentizität, Vertrauen | SSL/TLS-Zertifikat |
-| **Digitale Signatur** | Hash wird mit privatem Schlüssel signiert → Authentizität + Integrität (Nicht-Abstreitbarkeit; rechtlich der Unterschrift gleichgestellt nur als qualifizierte Signatur nach eIDAS) | E-Mail-Authentizität, Vertragsunterzeichnung | Signierung mit privatem RSA-Schlüssel |
+| **Hashwert** | Ergebnis einer Einwegfunktion, wie ein Fingerabdruck der Datei: gleiche Eingabe → gleicher Hashwert, schon eine kleine Änderung → völlig anderer Hashwert; nicht umkehrbar | Integritätsprüfung; Passwort-Speicherung nur mit langsamem Verfahren und Salt | SHA-256 (Integrität), bcrypt/scrypt/Argon2 (Passwörter) |
+| **Zertifikat** | bestätigt, dass ein öffentlicher Schlüssel zu einer Person oder einem Server gehört; ausgestellt und signiert von einer Zertifizierungsstelle (CA = Certificate Authority) | Webseiten-Authentizität, Vertrauen | SSL/TLS-Zertifikat |
+| **Digitale Signatur** | Hash wird mit privatem Schlüssel signiert → Authentizität + Integrität (Nichtabstreitbarkeit; rechtlich der Unterschrift gleichgestellt nur als qualifizierte Signatur nach eIDAS) | E-Mail-Authentizität, Vertragsunterzeichnung | Signierung mit privatem RSA-Schlüssel |
+
+**Digitale Signatur Schritt für Schritt:**
+1. Der Absender bildet den Hashwert des Dokuments.
+2. Er verschlüsselt den Hashwert mit seinem **privaten** Schlüssel. Das Ergebnis ist die Signatur.
+3. Dokument und Signatur gehen zusammen an den Empfänger.
+4. Der Empfänger entschlüsselt die Signatur mit dem **öffentlichen** Schlüssel des Absenders und erhält den ursprünglichen Hashwert.
+5. Er bildet den Hashwert des Dokuments selbst und vergleicht. Sind beide gleich, ist das Dokument unverändert und stammt vom Absender.
+
+⚠️ **Typische Fallen:**
+- Eine Signatur macht den Inhalt **nicht geheim**, dafür braucht es zusätzlich Verschlüsselung.
+- Ein **selbstsigniertes Zertifikat** passt nur für Tests. Browser warnen davor, weil keine Zertifizierungsstelle die Identität bestätigt.
+- Ein Zertifikat sagt nichts darüber, ob der Server frei von Schadsoftware ist.
 
 ### Authentifizierung und Autorisierung
 
-**Authentifizierungs-Faktoren (Was/Wer bin ich?):**
-1. **Wissen:** Passwort, PIN, Geheimfrage
-2. **Besitz:** Hardware-Token, Smartphone, Smartcard
-3. **Biometrie:** Fingerabdruck, Iris-Scan, Gesichtserkennung
+**Authentifizierung** prüft, **wer** jemand ist (z. B. Anmeldung mit Passwort). **Autorisierung** legt danach fest, **was** er darf (z. B. Ordner lesen, aber nicht ändern).
 
-**Zwei-Faktor-Authentifizierung (2FA):** Kombination von mindestens 2 Faktoren (z. B. Passwort + SMS-Code oder Yubikey).
+**Authentifizierungs-Faktoren:**
+1. **Wissen** (was ich weiß): Passwort, PIN, Geheimfrage. Schwäche: lässt sich erraten oder per Phishing abfangen
+2. **Besitz** (was ich habe): Hardware-Token, Smartphone, Smartcard. Schwäche: kann verloren gehen
+3. **Biometrie** (was ich bin): Fingerabdruck, Iris-Scan, Gesichtserkennung. Schwäche: lässt sich nach einem Diebstahl nicht zurücksetzen
+
+**Zwei-Faktor-Authentifizierung (2FA):** Kombination von zwei **verschiedenen** Faktoren (z. B. Passwort + Authenticator-App oder Hardware-Token). Der Oberbegriff für zwei oder mehr Faktoren ist MFA.
+
+⚠️ **Typische Falle:** Passwort + PIN ist **keine** Zwei-Faktor-Authentifizierung, denn beides ist Wissen.
 
 **Passwort-Policy bewerten:**
 - ✓ Mindestens 12 Zeichen, Passphrasen bevorzugt
 - ✓ Keine erzwungenen Wechsel ohne Anlass
-- ✓ Sichere Speicherung (gehashed mit Salt)
-- ✗ Keine unnötigen Sonderzeichen erzwingen (führt zu Schwachstellen)
-- ✗ Keine regelmäßigen Rotationen (BSI empfiehlt dagegen)
+- ✓ Sichere Speicherung (gehasht mit Salt, langsames Verfahren)
+- ✗ Viele Zeichenarten erzwingen statt Länge (führt zu Mustern wie „Sommer2026!“)
+- ✗ Regelmäßiger Wechsel ohne Anlass (das BSI rät davon ab)
 
 ### Personal Firewall konfigurieren
 
 Eine **Personal Firewall** (Host-Firewall, z. B. die Windows-Firewall) läuft **auf dem einzelnen Rechner** und schützt nur ihn. Anders als die Netzwerk-Firewall am Übergang zum Internet kennt sie die **Programme**: Ihre Regeln können für eine bestimmte Anwendung gelten.
 
 - **Ein-/Ausgangsregeln definieren:** Welche Anwendung darf nach draußen, welche Verbindung darf herein?
-- **Beispiel:** Webbrowser erlaubt, aber P2P-Software blockiert
+- **Beispiel:** Webbrowser erlaubt, aber P2P-Software (Peer-to-Peer, z. B. Tauschbörsen) blockiert
 - **Softwarezugriff auf das Internet sperren:** eine **ausgehende** Regel für das Programm (Programmpfad) mit der Aktion **Blockieren** – das Programm läuft weiter, kommt aber nicht mehr ins Netz. In der Werkseinstellung blockiert die Windows-Firewall eingehende und erlaubt ausgehende Verbindungen; darum braucht das Sperren eine ausgehende Regel.
 - **Standardrichtung:** Deny by default (erst zulassen, was nötig ist)
-- **Regelreihenfolge:** Ein Firewall-Regelwerk wird **von oben nach unten** geprüft; die **erste passende Regel** entscheidet, spätere werden nicht mehr gelesen. Ein breites Verbot vor einer engen Erlaubnis macht diese wirkungslos – darum stehen spezielle Regeln oben und die Standardregel (alles verbieten) ganz unten. Das gilt für die Personal Firewall wie für die Netzwerk-Firewall.
+- **Regelreihenfolge:** Ein Firewall-Regelwerk wird **von oben nach unten** geprüft; die **erste passende Regel** entscheidet, spätere werden nicht mehr gelesen. Ein breites Verbot vor einer engen Erlaubnis macht diese wirkungslos – darum stehen spezielle Regeln oben und die Standardregel (alles verbieten) ganz unten. So arbeiten die meisten Netzwerk-Firewalls und Paketfilter, und so rechnen Prüfungsaufgaben mit nummerierten Regeln. ⚠️ **Ausnahme Windows-Firewall:** Dort zählt nicht die Reihenfolge. Eine Blockieren-Regel hat Vorrang vor einer Zulassen-Regel.
 - **Netzwerkprofile:** Windows unterscheidet Domäne, Privat und Öffentlich; im öffentlichen WLAN gelten die strengsten Regeln.
 - **Zentral statt am Einzelplatz:** Im Unternehmen setzt die IT die Regeln per Gruppenrichtlinie, damit Benutzer sie nicht abschalten oder aufweichen.
 
@@ -5287,7 +5695,7 @@ flüchtige Spuren im Arbeitsspeicher (RAM) (4) Schwachstelle beheben, System ber
 1. **Schutzbedarfsanalyse für ein konkretes Szenario durchführen** (Tabelle ausfüllen, Begründungen geben)
 2. **Unterschied zwischen Anonymisierung und Pseudonymisierung erklären** und DSGVO-Konsequenzen benennen
 3. **Backup-Verfahren vergleichen** (Speicherbedarf, Wiederherstellung, Wochenplan berechnen)
-4. **Sicherheitsmaßnahmen für einen Arbeitsplatz mit sensiblen Daten empfehlen** (technisch, organisatorisch, personell)
+4. **Sicherheitsmaßnahmen für einen Arbeitsplatz mit sensiblen Daten empfehlen** (technisch und organisatorisch)
 5. **BSI IT-Grundschutz-Bausteine einem Szenario zuordnen** und Maßnahmen ableiten
 6. **Social-Engineering-Angriffe unterscheiden und Gegenmaßnahmen ableiten** (Phishing, Spear-Phishing, CEO-Fraud, Pretexting, Baiting, Tailgating)
 7. **Drei Erkennungsmerkmale einer Phishing-Mail nennen und begründen**, warum sie ein Warnsignal sind
@@ -5301,9 +5709,9 @@ flüchtige Spuren im Arbeitsspeicher (RAM) (4) Schwachstelle beheben, System ber
 <details>
 <summary>Lösung anzeigen</summary>
 
-- **Verfügbarkeit:** System ist verfügbar, wenn es angefordert wird (z. B. Webserver erreichbar). Gegenmaßnahme: Redundante Server, Backups.
-- **Vertraulichkeit:** Nur berechtigte können Daten einsehen (z. B. Gehälter). Gegenmaßnahme: Verschlüsselung, Zugriffskontrolle.
-- **Integrität:** Daten sind unverfälscht (z. B. Rechnungsbetrag nicht manipuliert). Gegenmaßnahme: Hashwerte, digitale Signaturen.
+- **Verfügbarkeit:** System ist verfügbar, wenn es angefordert wird (z. B. Webserver erreichbar). Maßnahme: Redundante Server, Backups.
+- **Vertraulichkeit:** Nur Berechtigte können Daten einsehen (z. B. Gehälter). Maßnahme: Verschlüsselung, Zugriffskontrolle.
+- **Integrität:** Daten sind unverfälscht (z. B. Rechnungsbetrag nicht manipuliert). Maßnahme: Hashwerte, digitale Signaturen.
 
 </details>
 
@@ -5314,7 +5722,7 @@ flüchtige Spuren im Arbeitsspeicher (RAM) (4) Schwachstelle beheben, System ber
 
 - **IT-Sicherheitsbeauftragter:** Generelle Informationssicherheit (Schutzziele, Richtlinien), i. d. R. freiwillig.
 - **Datenschutzbeauftragter:** Speziell personenbezogene Daten, DSGVO/BDSG-Compliance.
-- **Pflicht:** Ja — nach § 38 BDSG i. d. R. ab 20 Personen, die ständig mit automatisierter Verarbeitung personenbezogener Daten beschäftigt sind; unabhängig davon nach Art. 37 DSGVO u. a. bei umfangreicher Verarbeitung besonderer Datenkategorien.
+- **Pflicht:** Nicht für jeden Betrieb, sondern unter Bedingungen — nach § 38 BDSG i. d. R. ab 20 Personen, die ständig mit automatisierter Verarbeitung personenbezogener Daten beschäftigt sind; unabhängig davon nach Art. 37 DSGVO u. a. bei umfangreicher Verarbeitung besonderer Datenkategorien.
 
 </details>
 
@@ -5345,12 +5753,12 @@ Beide Varianten durchrechnen (Vollsicherung Mo: 500 GB Datenbestand, danach täg
 **3-2-1-Regel:**
 - **3 Kopien:** Original + 2 Backups (Original + Backup1 vor Ort + Backup2 offsite)
 - **2 Medientypen:** z. B. Festplatte (NAS) + Tape oder Cloud
-- **1 Kopie offsite:** Schutz vor Gebäudezerfall, Brand, Diebstahl
+- **1 Kopie offsite:** Schutz vor Brand, Wasserschaden, Diebstahl
 
 **Beispiel für Mittelstand:**
 - Backup1: NAS im Serverraum (täglich)
-- Backup2: externe HDD oder Tape Vault (wöchentlich)
-- Backup3: Cloud-Speicher oder externes Rechenzentrum (monatlich)
+- Backup2: externe Festplatte oder Band, vom Netz getrennt und außer Haus gelagert (wöchentlich)
+- Zusätzlich möglich, Backup3: Cloud-Speicher oder externes Rechenzentrum (monatlich)
 
 </details>
 
@@ -5383,7 +5791,7 @@ Beide Varianten durchrechnen (Vollsicherung Mo: 500 GB Datenbestand, danach täg
 ## Zusammenfassung & Lernhilfen
 
 **Eselsbrücken:**
-- **CIA:** Vertraulichkeit (C), Integrität (I), Verfügbarkeit (A) — drei Säulen, keine Verzichte!
+- **CIA:** Vertraulichkeit (C), Integrität (I), Verfügbarkeit (A) — drei Säulen, auf keine kann man verzichten!
 - **TOM:** Technische + Organisatorische Maßnahmen = Doppelschlag gegen Risiken
 - **Zutritt, Zugang, Zugriff:** Zutritt = Tür zum Gebäude, Zugang = Anmeldung am System, Zugriff = Akte (Was darf?).
 - **Anonymisierung:** Weg für immer; Pseudonymisierung: Wiederherstellbar mit Schlüssel.
@@ -5417,15 +5825,15 @@ Fragenkomplex 07, Taxonomiestufe Wissen und Verständnis. Essenziell für die re
 ### Vertragsarten im IT-Kontext
 
 **Kaufvertrag**  
-Kauf einer Ware (z. B. Server, Laptop). Übergabe und Eigentum gehen auf den Käufer über. Gewährleistung: 2 Jahre.
+Kauf einer Ware (z. B. Server, Laptop). Der Verkäufer übergibt die Ware und verschafft dem Käufer das Eigentum daran, der Käufer zahlt den Preis (§ 433 BGB). Gewährleistung: 2 Jahre.
 
 **Mietvertrag**  
-Überlassung einer Sache zur Nutzung gegen Miete, Eigentum bleibt beim Vermieter. Beispiel: Miete einer Serverinfrastruktur im Rechenzentrum (aber ohne Service = reines Hosting).
+Überlassung einer Sache zur Nutzung gegen Miete, Eigentum bleibt beim Vermieter. Beispiel: Miete einer Serverinfrastruktur im Rechenzentrum (aber ohne Service = reines Hosting). Geht die Mietsache während der Mietzeit ohne Schuld des Mieters kaputt, muss der **Vermieter** sie instand setzen (§ 535 BGB).
 
 **Leasing**  
 Nutzung auf Zeit gegen eine Rate, das Eigentum bleibt beim Leasinggeber. Wer Wartung, Versicherung und die Gefahr des Untergangs trägt, hängt von der Vertragsart ab – genau daran wird in der Prüfung unterschieden:
-- **Operating-Leasing:** kurze Laufzeit, meist kündbar. Wartung, Versicherung und Restwertrisiko bleiben beim **Leasinggeber**. Das ist das „Gesamtpaket mit Service". Beispiel: 20 Arbeitsplatzcomputer inklusive Wartung und Austausch defekter Geräte.
-- **Finanzierungsleasing:** lange Grundmietzeit, in der Grundmietzeit unkündbar, oft mit Kaufoption am Ende. Instandhaltung, Versicherung und Sachgefahr trägt der **Leasingnehmer**. Das ist der in der Praxis häufigere Fall.
+- **Operating-Leasing:** kurze Laufzeit, meist kündbar. Wartung, Versicherung und Restwertrisiko (das Risiko, dass das Gerät am Ende weniger wert ist als gedacht) bleiben beim **Leasinggeber**. Das ist das „Gesamtpaket mit Service". Beispiel: 20 Arbeitsplatzcomputer inklusive Wartung und Austausch defekter Geräte.
+- **Finanzierungsleasing:** lange Grundmietzeit (fest vereinbarte Mindestlaufzeit), in dieser Zeit unkündbar, oft mit Kaufoption am Ende (Recht, das Gerät zu kaufen). Instandhaltung, Versicherung und Sachgefahr trägt der **Leasingnehmer**. Das ist der in der Praxis häufigere Fall.
 
 Unterschied zur Miete: Beim Mietvertrag muss der Vermieter die Sache während der ganzen Mietzeit in vertragsgemäßem Zustand erhalten (§ 535 BGB). Beim Finanzierungsleasing ist genau diese Pflicht auf den Leasingnehmer abgewälzt – deshalb ist Leasing keine schlichte „Miete mit Service".
 
@@ -5436,12 +5844,16 @@ Einräumung von Nutzungsrechten an Software oder immateriellen Gütern. Beispiel
 Vereinbarung über Dienstleistungen mit messbaren Kennzahlen. Typische Größen:
 - Verfügbarkeit: z. B. 99,9 % (Netzwerk sollte mindestens 99,9 % der Zeit erreichbar sein)
   **Erlaubte Ausfallzeit = Gesamtzeit × (1 − Verfügbarkeit).** Beispiel: 99,0 % im Monat mit 31 Tagen → 31 × 24 h = 744 h; 744 h × 1 % = **7,44 h**; 99,9 % im Monat mit 30 Tagen → 30 × 24 h = 720 h; 720 h × 0,1 % = 0,72 h = **43,2 Minuten**. Je mehr Neunen, desto kürzer die erlaubte Ausfallzeit.
+
+  **Rückwärts gerechnet – wurde das SLA eingehalten?** Erreichte Verfügbarkeit = (Gesamtzeit − Ausfallzeit) ÷ Gesamtzeit × 100 %. Beispiel: 30 Tage, 2 h Ausfall → (720 h − 2 h) ÷ 720 h × 100 % = **99,72 %**. Zugesagt waren 99,9 %, also 43,2 Minuten; 120 Minuten − 43,2 Minuten = **76,8 Minuten zu viel**.
+
+  ⚠️ **Typische Falle:** Mit dem Monat aus der Aufgabe rechnen (30 oder 31 Tage) und auf die Einheit achten (Stunden oder Minuten). Angekündigte Wartung zählt nur dann nicht als Ausfall, wenn der Vertrag das so sagt.
 - Reaktionszeit: z. B. "Critical Issues innerhalb von 1 Stunde beantwortet" (= **Beginn der Bearbeitung**)
 - Lösungszeit (MTTR – **Mean Time to Resolution**): z. B. 4 Stunden bei Standard-Tickets. Gleichbedeutend spricht man von **Wiederherstellungszeit**: bis der **Betrieb wieder verfügbar** ist (nicht bis zum Beginn der Bearbeitung).
   ⚠️ Dieselbe Abkürzung wird auch als *Mean Time To Repair* (reine Instandsetzungszeit)
-  aufgelöst. **Im SLA ist die Lösungszeit gemeint** — die Zeit, bis der Kunde wieder arbeiten
+  aufgelöst. *Mean* heißt Mittelwert: MTTR ist genau genommen der Durchschnitt über viele Störungen. **Im SLA ist die Lösungszeit gemeint** — die Zeit, bis der Kunde wieder arbeiten
   kann, nicht die Zeit am Schraubenzieher.
-- **RTO/RPO** (Wiederanlaufzeit/maximaler Datenverlust, siehe Modul 06, 6.4) werden ebenfalls als typische SLA-Kennzahlen vereinbart.
+- **RTO** (Recovery Time Objective: Wie lange darf der Wiederanlauf höchstens dauern?) und **RPO** (Recovery Point Objective: Wie viel Datenverlust ist höchstens erlaubt, in Zeit gemessen?), siehe Modul 06, 6.4, werden ebenfalls als typische SLA-Kennzahlen vereinbart.
 - Servicezeiten und Wartungsfenster: wann die zugesicherten Werte überhaupt gelten
   (z. B. Mo–Fr 8–18 Uhr) und wann geplant gewartet werden darf.
 - **Pönale (Vertrags- oder Konventionalstrafe, in SLAs oft als Service-Credits ausgestaltet):** die im Vertrag vereinbarte Folge, wenn ein
@@ -5457,10 +5869,14 @@ Vereinbarung über Dienstleistungen mit messbaren Kennzahlen. Typische Größen:
 | Kriterium | Werkvertrag | Dienstvertrag |
 |-----------|-------------|---------------|
 | **Leistungspflicht** | Erfolg geschuldet | Tätigkeit/Bemühen geschuldet |
-| **Haftung** | Unternehmer haftet für Fertigstellung | Dienstleister haftet nicht für Erfolg |
+| **Haftung** | Unternehmer haftet für das vereinbarte Ergebnis | Dienstleister haftet nicht für Erfolg, muss aber sorgfältig arbeiten |
 | **Beispiel (IT)** | Implementierung eines Netzwerks; Entwicklung einer Software; Datenmigration mit Abnahme | Beratungsstunden; Administrator-Support nach Stundensatz; Ticketbearbeitung |
-| **Gewährleistung** | 2 Jahre möglich (Werkvertrag) | Keine Gewährleistung wie beim Kaufvertrag |
-| **Abnahme** | Mit Abnahmeprotokoll → Gefahrenübergang | Nicht zwingende Abnahme |
+| **Gewährleistung** | in der Regel 2 Jahre ab Abnahme (§ 634a BGB) | Keine Gewährleistung wie beim Kaufvertrag |
+| **Abnahme** | Ja (§ 640 BGB) → Gefahrenübergang, Vergütung fällig, Gewährleistung beginnt | Nicht vorgesehen |
+
+⚠️ **Typische Falle: Die Art der Bezahlung entscheidet nicht.** Fragen Sie immer: *Was ist versprochen?* Ist ein fertiges Ergebnis versprochen, ist es ein Werkvertrag, auch bei Abrechnung nach Stunden. Ist nur das Tätigwerden versprochen, ist es ein Dienstvertrag, auch bei einem festen Monatsbetrag.
+
+⚠️ **„Servicevertrag" ist keine eigene Vertragsart im BGB.** Laufender Betrieb und Support sind meist ein Dienstvertrag. Verspricht der Vertrag ein Ergebnis, kann es auch ein Werkvertrag sein; werden Server zur Nutzung überlassen, steckt ein Mietvertrag darin.
 
 ### Vertragsbestandteile
 
@@ -5469,25 +5885,37 @@ Vereinbarung über Dienstleistungen mit messbaren Kennzahlen. Typische Größen:
 3. **Entgelte:** Festpreis oder Stundensatz. Beispiel: "Pauschalpreis 5.000 EUR" oder "80 EUR/h"
 4. **Sanktionen/Konventionalstrafen:** Strafen bei Verzug oder Nichterfüllung. Beispiel: "Bei Verzug 100 EUR pro Tag, max. 10 % der Auftragssumme"
 
+**Konventionalstrafe berechnen – drei Schritte.** Beispiel: Auftragswert 50.000 EUR, 0,4 % je Werktag Verzug, höchstens 5 % der Auftragssumme, 15 Werktage Verzug.
+1. Strafe ohne Grenze: 50.000 EUR × 0,4 % = 200 EUR je Werktag; 200 EUR × 15 = **3.000 EUR**
+2. Obergrenze (Deckel): 50.000 EUR × 5 % = **2.500 EUR**
+3. Der **kleinere** Betrag ist fällig: **2.500 EUR**
+
+⚠️ **Typische Falle:** Schritt 2 wird vergessen. Der Deckel greift aber nur, wenn die errechnete Strafe höher ist: Bei 10 Werktagen sind es 2.000 EUR, also werden 2.000 EUR fällig.
+
 ### Vertragsstörungen
 
 **Nicht-Leistung (Leistung nicht erbracht)**  
-Der Schuldner erfüllt die Leistungspflicht überhaupt nicht. Beispiel: Beauftragter Server wird nicht geliefert.
+Der Schuldner erfüllt die Leistungspflicht überhaupt nicht. Beispiel: Der bestellte Server wird gar nicht geliefert.
 
 **Schlechtleistung (mangelhafte Qualität)**  
-Leistung wird erbracht, entspricht aber nicht den Anforderungen. Beispiel: Netzwerk ist installiert, aber die dokumentierte Verfügbarkeit von 99,5 % wird nur zu 95 % erreicht.
+Leistung wird erbracht, entspricht aber nicht den Anforderungen. Beispiel: Das Netzwerk ist installiert, erreicht aber statt der zugesagten 99,5 % nur 95 % Verfügbarkeit.
 
 **Verzug**
 - **Lieferverzug:** Ware/Leistung kommt zu spät an.
 - **Zahlungsverzug:** Kunde zahlt nicht pünktlich.
+- **Annahmeverzug:** Der Besteller nimmt die ordnungsgemäß angebotene Leistung nicht an, z. B. weil zum vereinbarten Termin niemand da ist.
 
-**Rechte bei Verzug:** Nachfrist zur Leistung setzen → bei Fristablauf **Rücktritt**; **Schadensersatz** bei Verschulden; eine vereinbarte **Konventionalstrafe** (z. B. je Woche, meist mit Deckel). **Nacherfüllung ist ein Mängelrecht, kein Verzugsrecht.**
+**Ab wann liegt Liefer- oder Zahlungsverzug vor?** Die Leistung muss fällig sein, und in der Regel braucht es eine **Mahnung**. Wer für die Verspätung nichts kann, ist nicht in Verzug. Keine Mahnung ist nötig, wenn der Termin nach dem Kalender feststeht (z. B. „Lieferung am 15. März"). Bei Rechnungen tritt der Verzug auch ohne Mahnung spätestens **30 Tage** nach Fälligkeit und Zugang der Rechnung ein; gegenüber Verbrauchern nur, wenn die Rechnung darauf hinweist (§ 286 BGB).
+
+**Rechte bei Lieferverzug:** Nachfrist zur Leistung setzen → bei Fristablauf **Rücktritt**; **Schadensersatz** bei Verschulden; eine vereinbarte **Konventionalstrafe** (z. B. je Woche, meist mit Deckel). **Nacherfüllung ist ein Mängelrecht, kein Verzugsrecht.**
 
 **Rechte des Käufers bei mangelhafter Leistung (Mängelrechte, Kurzform):**
-- Nacherfüllung (Nachbesserung)
-- Minderung der Vergütung
-- Rücktritt vom Vertrag
-- Schadensersatz
+- **Zuerst:** Nacherfüllung (Nachbesserung = reparieren, oder Ersatzlieferung = neu liefern)
+- **Erst danach:** Minderung (Preis herabsetzen), Rücktritt vom Vertrag (Vertrag rückgängig machen) oder Schadensersatz statt der Leistung
+
+**Wer wählt zwischen Reparatur und Ersatz?** Beim Kauf der Käufer (§ 439 BGB), beim Werkvertrag der Auftragnehmer (§ 635 BGB). Beim Werkvertrag gibt es zusätzlich die **Selbstvornahme** (§ 637 BGB): Ist die Frist zur Nacherfüllung erfolglos abgelaufen, darf der Auftraggeber den Mangel selbst beheben oder beheben lassen und die Kosten verlangen.
+
+⚠️ **Typische Falle:** Die Rechnung sofort selbst um einen geschätzten Betrag zu kürzen, ist kein zulässiger Weg. Erst Frist setzen, dann mindern. Etwas anderes ist es, bei einem Mangel einen angemessenen Teil vorläufig **zurückzuhalten**, bis er behoben ist (siehe 7.6).
 
 ### Gewährleistung, Garantie und die Mängelrüge
 
@@ -5504,11 +5932,14 @@ nicht, sie kommt obendrauf.
 
 **Fristen:** Die Gewährleistung beginnt beim Werkvertrag mit der **Abnahme**, beim Kauf mit der **Ablieferung** der Ware (Werkvertrag: § 634a Abs. 2 BGB, Kauf: § 438 Abs. 2 BGB), und beträgt typischerweise
 **zwei Jahre**. Nach Ablauf dieser Frist sind Mängelansprüche **verjährt** — der Auftraggeber
-kann sie dann nicht mehr durchsetzen, auch wenn der Mangel echt ist.
+kann sie dann nicht mehr durchsetzen, wenn sich die Gegenseite auf die Verjährung beruft, auch wenn der Mangel echt ist.
+
+**Neu für Kaufverträge ab dem 31.07.2026 (Recht auf Reparatur):** Kauft ein **Verbraucher** bei einem Unternehmer und wird die mangelhafte Ware
+**repariert** statt ersetzt, verlängert sich die Frist einmalig um **12 Monate** (§ 475e BGB). Für Käufe zwischen zwei Unternehmen gilt das nicht. Die Grundregel bleibt: zwei Jahre.
 
 **Die Mängelrüge nach § 377 HGB — nur beim beidseitigen Handelskauf**
 
-Kaufen zwei Kaufleute voneinander, gilt eine verschärfte Pflicht:
+Eine **Mängelrüge** ist die Mitteilung an den Verkäufer, welcher Mangel vorliegt. **Unverzüglich** heißt: ohne schuldhaftes Zögern. Kaufen zwei Kaufleute voneinander, gilt eine verschärfte Pflicht:
 
 1. **Ware unverzüglich nach Eingang untersuchen**
 2. **Erkennbare Mängel unverzüglich rügen**
@@ -5516,13 +5947,15 @@ Kaufen zwei Kaufleute voneinander, gilt eine verschärfte Pflicht:
 4. **Angemessene Frist** zur Nacherfüllung setzen
 5. **Erst nach erfolglosem Fristablauf:** Rücktritt, Minderung oder Schadensersatz
 
-⛔⛔ **Wird die Rüge versäumt, gilt die Ware als genehmigt — sämtliche Gewährleistungsrechte
-sind verloren.** Das ist die härteste Rechtsfolge in diesem Modul und der Kern jeder
+**Versteckte Mängel** zeigen sich erst später. Sie sind unverzüglich nach der **Entdeckung** zu rügen (§ 377 Abs. 3 HGB).
+
+⛔⛔ **Wird die Rüge versäumt, gilt die Ware als genehmigt — die Gewährleistungsrechte
+für diesen Mangel sind verloren** (außer der Verkäufer hat ihn arglistig verschwiegen). Das ist die härteste Rechtsfolge in diesem Modul und der Kern jeder
 Prüfungsaufgabe dazu.
 
-⚠️ **Die Rangfolge ist nicht wählbar:** Nacherfüllung kommt IMMER zuerst. Rücktritt, Minderung
-und Schadensersatz sind erst möglich, wenn die Nachfrist fruchtlos verstrichen ist. Wer sofort
-zurücktritt, verliert vor Gericht.
+⚠️ **Die Rangfolge ist nicht wählbar:** Nacherfüllung kommt zuerst. Rücktritt, Minderung
+und Schadensersatz statt der Leistung sind in der Regel erst möglich, wenn die Nachfrist erfolglos verstrichen ist. Wer sofort
+zurücktritt, hat dazu meist kein Recht. Ausnahme: Die Frist ist entbehrlich, z. B. wenn der Verkäufer die Nacherfüllung endgültig verweigert.
 
 ⚠️ **Rücktritt nur bei erheblichem Mangel** (§ 323 Abs. 5 BGB): Bei einem geringfügigen Mangel ist der
 Rücktritt ausgeschlossen, Minderung und Schadensersatz bleiben. **Schadensersatz setzt Verschulden
@@ -5533,20 +5966,20 @@ voraus** (§ 280 Abs. 1 BGB) – Nacherfüllung, Minderung und Rücktritt nicht.
 | Vertragsart | Leistungsgegenstand | IT-Beispiel | Gewährleistung |
 |------------|-------------------|-----------|----------------|
 | Kaufvertrag | Ware | 10 × Notebook | 2 Jahre |
-| Mietvertrag | Nutzung einer Sache | Rechenzentrum-Platz | Nach Vertrag |
+| Mietvertrag | Nutzung einer Sache | Rechenzentrum-Platz | Vermieter hält die Sache während der Mietzeit instand (§ 535 BGB) |
 | Leasing | Nutzung auf Zeit gegen Rate | 20 × PCs; Wartung beim Geber (Operating) oder beim Nehmer (Finanzierung) | Nach Vertrag |
 | Lizenzvertrag | Nutzungsrecht | Microsoft 365 | Nach Lizenzgeber |
 | Servicevertrag (SLA) | Dienstleistung mit Kennzahlen | 24/7-Helpdesk, 99,9 % Verfügbarkeit | Nach SLA |
-| Werkvertrag | Erfolg/Werk | Netzwerk-Installation komplett | 2 Jahre (möglich) |
+| Werkvertrag | Erfolg/Werk | Netzwerk-Installation komplett | in der Regel 2 Jahre ab Abnahme |
 | Dienstvertrag | Tätigkeit | Admin-Support, 40 h/Monat | Nach Vereinbarung |
 
 ### Praxisnahe Beispiele
 
 **Beispiel 1: Werkvertrag**  
-Ein Unternehmen beauftragt eine IT-Firma mit der kompletten Umstellung eines Standortes von Windows 7 auf Windows 11. Zielleistung ist klar definiert: 100 Arbeitsplätze mit funktionierendem Windows 11, aktuellem Office, Netzwerkanbindung. Der IT-Dienstleister haftet für die Fertigstellung. Bei Abnahmeprotokoll gehen Gefahren und Gewährleistung über.
+Ein Unternehmen beauftragt eine IT-Firma mit der kompletten Umstellung eines Standortes von Windows 7 auf Windows 11. Zielleistung ist klar definiert: 100 Arbeitsplätze mit funktionierendem Windows 11, aktuellem Office, Netzwerkanbindung. Der IT-Dienstleister haftet für die Fertigstellung. Mit der Abnahme geht die Gefahr auf den Auftraggeber über, und die Gewährleistungsfrist beginnt.
 
 **Beispiel 2: Dienstvertrag**  
-Ein Unternehmen beschäftigt einen freiberuflichen IT-Consultant für 20 Stunden pro Monat zur Beratung bei Infrastruktur-Entscheidungen. Der Consultant schuldet keinen konkreten Erfolg, sondern die Durchführung der Beratung. Die Qualität wird subjektiv beurteilt.
+Ein Unternehmen beschäftigt einen freiberuflichen IT-Consultant für 20 Stunden pro Monat zur Beratung bei Infrastruktur-Entscheidungen. Der Consultant schuldet keinen konkreten Erfolg, sondern die Durchführung der Beratung. Er muss sorgfältig beraten, ein bestimmtes Ergebnis ist nicht zugesagt.
 
 ### Typische IHK-Aufgabenstellungen
 
@@ -5560,7 +5993,7 @@ Ein Unternehmen beschäftigt einen freiberuflichen IT-Consultant für 20 Stunden
 - **Werkvertrag = Werk/Erfolg geschuldet** → Dienstleister haftet für die fertige Lösung.
 - **Dienstvertrag = Dienst/Bemühen geschuldet** → Dienstleister haftet nur für Durchführung, nicht für Erfolg.
 - **SLA = messbar** → Service Level Agreements müssen konkrete Zahlen (z. B. 99,9 %) enthalten.
-- **Abnahmeprotokoll beim Werkvertrag** → Mit Unterschrift beginnt Gewährleistungszeit und ist die Vergütung fällig.
+- **Abnahme beim Werkvertrag** → Mit ihr beginnt die Gewährleistungszeit, und die Vergütung wird fällig. Die Unterschrift unter dem Protokoll beweist sie, nötig ist sie nicht (siehe 7.6).
 
 ### Selbsttest
 
@@ -5570,7 +6003,7 @@ Der Werkvertrag schuldet Erfolg. Der Dienstleister muss das Werk fertig abliefer
 </details>
 
 <details>
-<summary>Frage 2: Nennen Sie drei Bestandteile eines IT-Servicevertrag mit SLA.</summary>
+<summary>Frage 2: Nennen Sie drei Bestandteile eines IT-Servicevertrags mit SLA.</summary>
 - Verfügbarkeit (z. B. 99,9 %)
 - Reaktionszeit (z. B. 1 Stunde für kritische Tickets)
 - Lösezeit/MTTR (z. B. 4 Stunden für Standard-Tickets)
@@ -5583,7 +6016,7 @@ Beides ist Nutzung auf Zeit ohne Eigentumserwerb. Bei der Miete muss der Vermiet
 
 <details>
 <summary>Frage 4: Was ist die Folge einer mangelhaften Lieferung?</summary>
-Die Folge ist Schlechtleistung. Der Käufer kann Nacherfüllung, Minderung, Rücktritt oder Schadensersatz verlangen.
+Es liegt eine Schlechtleistung vor. Der Käufer verlangt zuerst Nacherfüllung mit angemessener Frist. Bleibt sie erfolglos, kann er mindern, bei einem erheblichen Mangel zurücktreten oder bei Verschulden Schadensersatz verlangen.
 </details>
 
 <details>
@@ -5604,14 +6037,16 @@ Fragenkomplex 07, Taxonomiestufe Verständnis. Zeigt, dass IT-Leistungserbringun
 - **Mission:** *Was tun wir, für wen, womit?* Das Geschäft von heute in einem Satz.
 - **Vision:** *Wo wollen wir hin?* Ein anzustrebender Zustand in der Zukunft, bewusst ambitioniert.
 - **Leitbild:** *Nach welchen Grundsätzen?* Die Werte, an denen die Arbeit gemessen wird, samt **Kundenversprechen** (was wir unseren Kunden zusagen).
-►► **Ein brauchbares Leitbild wird an messbaren Zielen fest** — „bis 2030 klimaneutral
+►► **Ein brauchbares Leitbild wird an messbaren Zielen festgemacht** — „bis 2030 klimaneutral
 produzieren" ist prüfbar, „Verantwortung übernehmen" allein nicht.
+
+**Strategische und operative Ziele:** Strategische Ziele gelten für mehrere Jahre (z. B. „bis 2030 klimaneutral"). Operative Ziele werden daraus abgeleitet und gelten für kurze Zeit, etwa ein Quartal oder ein Jahr (z. B. „bis Jahresende 20 alte Server ersetzen").
 
 **Ökonomische Ziele**  
 Gewinn-, Rentabilitäts- und Umsatzziele. Beispiele:
 - Umsatzsteigerung von 10 % pro Jahr
 - Kostenreduktion um 5 % durch Automatisierung
-- Rentabilität von min. 12 %
+- Rentabilität von mindestens 12 % (Gewinn im Verhältnis zum eingesetzten Kapital oder zum Umsatz)
 
 Im IT-Kontext: Projekte sollen kosteneffizient umgesetzt werden, Lizenzen sparen, Ausfallzeiten minimieren.
 
@@ -5622,8 +6057,8 @@ Ressourcenschonung, Umweltschutz, Green IT. Beispiele:
 - Recycling von Alt-Hardware, Rückgabe an zertifizierte Recycler
 - Nutzung von Grünstrom für Rechenzentren
 
-**Soziale Ziele (Corporate Social Responsibility)**  
-Arbeitsbedingungen, Mitarbeiter-Wohlbefinden, Weiterbildung. Beispiele:
+**Soziale Ziele**  
+Arbeitsbedingungen, Mitarbeiter-Wohlbefinden, Weiterbildung. Der Begriff **Corporate Social Responsibility (CSR)** ist weiter: Er meint die Verantwortung eines Unternehmens für Gesellschaft **und** Umwelt. Beispiele für soziale Ziele:
 - Flexible Arbeitszeiten, Home-Office-Optionen
 - Jährliche Weiterbildungsbudgets für jeden Mitarbeiter
 - Chancengleichheit und Vielfalt in der Belegschaft
@@ -5638,7 +6073,9 @@ Ziele unterstützen sich gegenseitig. Beispiel: Digitalisierung (ökonomisch) un
 Ziele behindern sich gegenseitig. Beispiel: Kostensenkung (ökonomisch) vs. Höchstes Sicherheitsniveau (kann teuer sein).
 
 **Neutrale Ziele**  
-Ziele beeinflussen sich nicht gegenseitig. Beispiel: Umsatzsteigerung und Schulungsangebot haben keinen direkten Zusammenhang.
+Ziele beeinflussen sich nicht gegenseitig. Beispiel: Papierverbrauch im Büro senken und die Antwortzeit im Helpdesk verkürzen – das eine wirkt nicht auf das andere.
+
+⚠️ **Typische Falle:** Dasselbe Ziel kann komplementär oder konkurrierend sein, je nachdem, womit man es vergleicht. „Energieverbrauch senken" passt zu „Kosten senken" (**komplementär**), steht aber „mehr Serverleistung" im Weg (**konkurrierend**). Fragen Sie: *Wenn ich Ziel A erreiche, wird Ziel B dann leichter, schwerer oder bleibt es gleich?*
 
 ### Praxisbeispiel
 
@@ -5695,7 +6132,9 @@ Fragenkomplex 07, Taxonomiestufe Wissen. Zentral für die praktische Planung von
 |--------|---------|
 | Zeitersparnis, ortsunabhängig | Nicht bei Hardwareaustausch möglich |
 | Kosteneffizienz | Abhängig von stabiler Internetverbindung |
-| Schnelle Skalierbarkeit | Begrenzte Diagnose bei physischen Problemen |
+| Schnelle Skalierbarkeit (ein Techniker kann viele Standorte betreuen) | Begrenzte Diagnose bei physischen Problemen |
+
+⚠️ **Fernwartung nur mit Zustimmung des Kunden und über eine verschlüsselte Verbindung.** Faustregel: Muss etwas angefasst werden, oder ist das System über das Netz nicht erreichbar → **Onsite**. Ist nur eine Einstellung falsch und der Zugang vorhanden → **Remote**.
 
 **Hybrid-Modell**  
 Kombination: Initialer Onsite-Besuch zur Erfassung, dann regelmäßige Remote-Unterstützung, Onsite nur bei Hardware-Austausch.
@@ -5704,7 +6143,7 @@ Kombination: Initialer Onsite-Besuch zur Erfassung, dann regelmäßige Remote-Un
 
 Verweis auf Modul 01: Das Ticketsystem strukturiert die Leistungserbringung durch:
 - Zentrale Dokumentation von Anfragen
-- Priorisierung (Critical, High, Medium, Low)
+- Priorisierung (Critical, High, Medium, Low) nach Auswirkung (wie viele sind betroffen?) und Dringlichkeit (wie eilig ist es?), siehe Modul 01, 1.3
 - Zuordnung an Techniker
 - Nachverfolgung bis Abschluss
 - Basis für SLA-Monitoring
@@ -5723,16 +6162,18 @@ Wo findet die Leistung statt? Beim Kunden oder beim Dienstleister? Wichtig für 
 - Infrastruktur: "Muss in einem deutschen Rechenzentrum laufen" (Datenschutz)
 - Sicherheit: "ISO 27001 zertifiziert"
 
+⚠️ **Typische Falle:** „Muss in einem deutschen Rechenzentrum laufen" ist eine **technische Voraussetzung**, nicht der Erfüllungsort. Der Erfüllungsort sagt, wo der Dienstleister seine Arbeit erbringt.
+
 **Einhaltung des Budgets:**  
-Kosten dürfen Vereinbartes nicht übersteigen. Falls Nacharbeiten nötig: Nachkalkulation, Preisanpassung, ggf. Kulanzregelung.
+Kosten dürfen Vereinbartes nicht übersteigen. Beim **Festpreis** trägt der Auftragnehmer den Mehraufwand selbst. Mehr Geld gibt es in der Regel nur, wenn der Kunde den Mehraufwand verursacht, vor allem durch eine vereinbarte Änderung (Change Request = Änderungsantrag). Aus **Kulanz** kann der Auftragnehmer auch freiwillig nacharbeiten, ohne dass er dazu verpflichtet ist.
 
 ### Praxisbeispiel
 
-Ein Mittelständler beauftragt eine IT-Firma mit der Datenmigration von 300 Rechnern von Windows 7 zu Windows 11:
+Ein Mittelständler beauftragt eine IT-Firma mit der Umstellung von 300 Rechnern von Windows 7 auf Windows 11:
 - **Termine:** 8 Wochen, mit Meilenstein nach 4 Wochen (50 % Rechner migriert)
 - **Erfüllungsort:** Beim Kunden vor Ort (3 Techniker 2 Wochen täglich)
-- **Technische Vorgaben:** Nur Corporate-Windows-Versionen, Netzwerk-anbindung via DHCP, keine lokalen Admin-Accounts
-- **Budget:** 8.000 EUR pauschal
+- **Technische Vorgaben:** Nur Corporate-Windows-Versionen, Netzwerkanbindung über DHCP (Adressen werden automatisch vergeben), keine lokalen Admin-Accounts
+- **Budget:** 20.400 EUR pauschal (3 Techniker × 10 Arbeitstage × 8 h = 240 h; 240 h × 85 EUR = 20.400 EUR)
 
 ### Typische IHK-Aufgabenstellungen
 
@@ -5742,7 +6183,7 @@ Ein Mittelständler beauftragt eine IT-Firma mit der Datenmigration von 300 Rech
 
 ### Merksätze
 
-- **Onsite = Qualität, Remote = Effizienz** → Oft hybrid kombinieren.
+- **Onsite = Hardware und persönlicher Kontakt, Remote = schnell und günstig** → Oft hybrid kombinieren.
 - **Kundenvorgaben sind Nebenbedingungen** → Budget, Termin, Ort bestimmen Machbarkeit.
 
 ### Selbsttest
@@ -5794,11 +6235,17 @@ Admin  Support
 **Mehrliniensystem**
 
 \`\`\`
-        Geschäftsführung
-         /            \\
-   IT-Abteilung   Personal-Abteilung
-      /    \\
-  Spez1  Spez2 (jeder hat mehrere "Chefs")
+         Geschäftsführung
+          /            \\
+Leiter Netzwerk    Leiter Server
+     |    \\          /    |
+     |      \\      /      |
+     |        \\  /        |
+     |        /  \\        |
+     |      /      \\      |
+     |    /          \\    |
+   Admin 1          Admin 2
+   (beide haben zwei Fachvorgesetzte)
 \`\`\`
 
 **Merkmal:** Ein Mitarbeiter hat mehrere Fachvorgesetzte derselben Dimension, jeder weisungsbefugt für sein Sachgebiet
@@ -5809,7 +6256,7 @@ Admin  Support
 **Vorteile:**
 - Hohe Spezialisierung
 - Flexibilität bei Ressourceneinsatz
-- Schnellere Entscheidungen in Fachgruppen
+- Kurze Wege: Fachfragen gehen direkt an den zuständigen Vorgesetzten
 
 **Nachteile:**
 - Kompetenzkonflikte ("Wer hat das Sagen?")
@@ -5818,17 +6265,14 @@ Admin  Support
 
 **Matrixorganisation**
 
-\`\`\`
-        Geschäftsführung
-         /            \\
-    Funktional    Projekte
-      /    \\       /    \\
-   Admin  Netz  Proj1  Proj2
-    |      |     |      |
-    +------+--+--+------+
-         |  |  |  |
-      Team-Mitglieder (Dual Reporting)
-\`\`\`
+Unter der Geschäftsführung stehen zwei Arten von Leitung nebeneinander: Fachleitungen und Projektleitungen. Jeder Mitarbeiter steht an einem Kreuzungspunkt:
+
+| | **Projektleitung 1** | **Projektleitung 2** |
+|---|---|---|
+| **Fachleitung Administration** | Mitarbeiterin A | Mitarbeiter B |
+| **Fachleitung Netzwerk** | Mitarbeiter C | Mitarbeiterin D |
+
+So lesen Sie das: Mitarbeiterin A bekommt Weisungen von der Fachleitung Administration (Zeile) **und** von Projektleitung 1 (Spalte).
 
 **Merkmal:** Zwei Dimensionen (z. B. Funktion × Projekt). Mitarbeiter berichten an Funktionsleiter (Admin, Netzwerk) und Projektleiter parallel.
 
@@ -5862,10 +6306,12 @@ eine einzige Frage: Geht es um Personen und Zuständigkeiten oder um Zeit?**
 
 | | **Aufbauorganisation** | **Ablauforganisation** |
 |---|---|---|
-| **Sicht** | statisch — **wer** ist wofür zuständig | dynamisch — **wann** geschieht was |
+| **Sicht** | statisch — **wer** ist wofür zuständig | dynamisch — **wann** und **wo** geschieht was |
 | **Ergebnis** | Stellen, Abteilungen, Instanzen, Weisungswege | Arbeitsschritte in ihrer Reihenfolge |
 | **Darstellung** | **Organigramm** | Ablaufdiagramm, **Netzplan**, Gantt-Diagramm |
 | **Typische Begriffe** | Stelle, Instanz, Stabsstelle, Leitungsspanne | Reihenfolge, Durchlaufzeit, kritischer Pfad, Pufferzeit |
+
+**Leitungsspanne** = Zahl der Mitarbeiter, die einer Instanz direkt unterstellt sind. **Durchlaufzeit** = Zeit vom Beginn bis zum Ende eines Auftrags, samt Wartezeiten.
 
 **Wie eine Aufbauorganisation entsteht — Aufgabenanalyse und Aufgabensynthese:**
 
@@ -5911,12 +6357,15 @@ Mitarbeiter benötigen klare Grenzen ihrer Entscheidungsbefugnisse:
 Berechtigung, im Namen des Unternehmens tätig zu werden (z. B. Service-Leiter darf bis 2.000 EUR investieren ohne Geschäftsführung-Genehmigung).
 
 **Prokura**  
-Umfassende, gesetzlich geregelte Vollmacht (§§ 48 ff. HGB (Handelsgesetzbuch)): berechtigt zu nahezu allen Geschäften, die der Betrieb eines Handelsgewerbes mit sich bringt (ausgenommen z. B. Verkauf des Unternehmens, Grundstücksveräußerung nur mit besonderer Befugnis). Wird ins Handelsregister eingetragen. Seltener in IT-Abteilungen, eher im kaufmännischen Bereich.
+Umfassende, gesetzlich geregelte Vollmacht (§§ 48 ff. HGB (Handelsgesetzbuch)): berechtigt zu nahezu allen Geschäften, die der Betrieb eines Handelsgewerbes mit sich bringt, auch zu **außergewöhnlichen** wie der Aufnahme eines Kredits (ausgenommen z. B. Verkauf des Unternehmens, Grundstücke verkaufen oder belasten nur mit besonderer Befugnis). Wird ins Handelsregister eingetragen. Seltener in IT-Abteilungen, eher im kaufmännischen Bereich.
 
 ⚠️ **Erteilung, Übertragbarkeit, Eintragung:** Prokura erteilt nur der **Inhaber** des Handelsgeschäfts oder sein gesetzlicher
 Vertreter, und nur **ausdrücklich** (§ 48 Abs. 1 HGB). Sie ist **nicht übertragbar** (§ 52 Abs. 2) und **jederzeit widerruflich**
-(§ 52 Abs. 1). Sie ist zur Eintragung ins Handelsregister anzumelden (§ 53), die Eintragung wirkt aber nur **deklaratorisch**:
-Wirksam ist die Prokura schon mit der Erteilung.
+(§ 52 Abs. 1). Sie ist zur Eintragung ins Handelsregister anzumelden (§ 53), die Eintragung wirkt aber nur **deklaratorisch** (sie macht nur bekannt, was schon gilt):
+Wirksam ist die Prokura schon mit der Erteilung. Auch der Widerruf wirkt sofort und braucht keine Form.
+
+⚠️ **Typische Falle:** Solange das Erlöschen nicht im Handelsregister eingetragen und bekannt gemacht ist, darf ein Geschäftspartner,
+der vom Widerruf nichts weiß, weiter auf die Prokura vertrauen (§ 15 Abs. 1 HGB). Der Vertrag bindet dann das Unternehmen.
 
 ⚠️ **Wie ein Prokurist zeichnet — drei Bestandteile, alle drei nötig:** die **Firma** (der Name
 der Gesellschaft), ein Zusatz, der die Prokura andeutet, und der eigene Name. Üblich und
@@ -5932,11 +6381,14 @@ und **keine Prozesse führen**.
 ⚠️ **Handlungsvollmacht im Überblick:** Erteilt durch den Inhaber, bei der GmbH den Geschäftsführer, oder durch einen
 selbst Bevollmächtigten (anders als die Prokura). **Formfrei** (ausdrücklich oder stillschweigend), **nicht eintragungsfähig**.
 Eine interne Beschränkung wirkt nach außen nur, wenn der Dritte sie kannte oder kennen musste (§ 54 Abs. 3 HGB). Fehlt die
-Befugnis auch nach außen, ist das Geschäft schwebend unwirksam und wird erst durch **nachträgliche Genehmigung** des Inhabers wirksam (§ 177 BGB). Umfasst die Vollmacht
+Befugnis auch nach außen, ist das Geschäft schwebend unwirksam (es gilt vorerst nicht) und wird erst durch **nachträgliche Genehmigung** des Inhabers wirksam (§ 177 BGB). Umfasst die Vollmacht
 alle gewöhnlichen Geschäfte des Betriebs, heißt sie **Generalhandlungsvollmacht** (Artvollmacht: eine Art, Einzelvollmacht: ein
 Geschäft). Die **Prokura** ist dagegen nach außen **nicht beschränkbar** (§ 50 HGB).
 
 **Vertretungsregeln**  
+Bei Abwesenheit des Vorgesetzten muss feststehen, wer entscheidet: eine benannte Stellvertretung oder eine Eskalationskette (feste Reihenfolge, wer als Nächstes gefragt wird).
+
+**Aufbauorganisation als Hebel**  
 ⚠️ **Die Aufbauorganisation ist ein Hebel auf die Durchlaufzeit, nicht nur ein Schaubild.**
 Zwei Ansatzpunkte, wenn Aufträge liegenbleiben: **(1) Hierarchiestufen verringern** — muss für
 jede Ersatzteilbestellung eine Instanz höher gefragt werden, entstehen Liege- und Wartezeiten,
@@ -5944,7 +6396,6 @@ die **keine Wertschöpfung** erzeugen; **Entscheidungsbefugnisse bis zu einer fe
 auf die Sachbearbeitung zu verlagern, beseitigt sie. **(2) Weisungswege eindeutig machen** —
 widersprüchliche Anweisungen aus Fach- und Projektlinie (**Mehrfachunterstellung**) kosten
 Rückfragen; eine klare Kompetenzregelung sagt, wer im Konflikt entscheidet.
-Bei Abwesenheit des Vorgesetzten: Wer entscheidet? (z. B. Deputy-Struktur, Eskalationskette).
 
 ### Praxisbeispiel
 
@@ -5988,8 +6439,8 @@ Fragenkomplex 07, Taxonomiestufe Verständnis und Handlung. Change Management is
 ### Motivierte Herangehensweise
 
 Der Schlüssel zu erfolgreicher Veränderung ist die **positive Grundhaltung**:
-- Chancen und Vorteile betonen (z. B. "Mit Windows 11 arbeiten Sie schneller")
-- Nicht nur Probleme aufzählen
+- Chancen und Vorteile betonen (z. B. "Sie sehen künftig auf einen Blick, welche Anfragen offen sind") – konkret für die eigene Arbeit
+- Nicht nur Probleme aufzählen, sie aber auch nicht verschweigen
 - Mitarbeiter als Partner, nicht Objekte sehen
 - Unsicherheiten anerkennen und reduzieren
 
@@ -6003,12 +6454,16 @@ Der Schlüssel zu erfolgreicher Veränderung ist die **positive Grundhaltung**:
 
 **Visualisierung:** Gantt-Diagramme, Roadmaps, einfache Grafiken helfen, das "Große Bild" zu vermitteln.
 
+**Eine Einführung läuft meist in dieser Reihenfolge:** (1) Kick-off und Information → (2) Pilot mit einer kleinen Testgruppe → (3) Schulung und Rollout (Einführung bei allen) → (4) Rückmeldungen auswerten.
+
 ### Der Change-Management-Prozess
 
 Neben der menschlichen Seite hat jede Änderung eine formale: **Wer darf was wann ändern, und
 wer hat es genehmigt?** Der strukturierte Ablauf in fünf Phasen:
 
 **Antrag → Genehmigung → Umsetzung → Monitoring → Dokumentation**
+
+⚠️ **Typische Falle: zwei Abläufe.** Die vier Schritte oben beschreiben, wie man **Menschen** mitnimmt. Die fünf Phasen hier beschreiben, wie eine **technische Änderung** beantragt, freigegeben und überwacht wird (Monitoring = beobachten, ob nach der Änderung alles läuft).
 
 ⚠️ **Die Genehmigung steht VOR der Umsetzung, die Dokumentation danach.** Ein Change ohne
 Genehmigung ist ein unkontrolliertes Risiko; ein Change ohne Dokumentation ist beim nächsten
@@ -6029,6 +6484,8 @@ Kombination aus:
 - Dokumentation, Hilfe-Center
 - Post-Training-Support (FAQ, Helpdesk für Fragen)
 
+**So wird aufgeteilt:** Gleiche Grundlagen für alle kommen in die Selbstlernphase, Fragen und Üben an echten Abläufen in die Präsenzphase. Das passt besonders gut zu Schichtbetrieb und mehreren Standorten.
+
 **Einsatz von Multiplikatoren**  
 Geschulte Mitarbeiter ("Botschafter", "Champions") werden intern Trainer:
 - Pro Abteilung ein Power-User, der Windows 11 intensiv beherrscht
@@ -6044,7 +6501,9 @@ Geschulte Mitarbeiter ("Botschafter", "Champions") werden intern Trainer:
 | **Unterstützer** | Befürworten Veränderung, sind aber nicht aktiv | Regelmäßig informieren, Erfolgsgeschichten zeigen |
 | **Skeptiker** | Haben Bedenken, sind aber offen für Diskussion | Transparente Kommunikation, Fragen beantworten, Versuchsphasen anbieten |
 | **Bremser** | Sehen Risiken, sind passiv-resistent | Sachlich auf Argumente eingehen, Bedenken ernst nehmen, ggf. Zusicherungen treffen |
-| **Widerständler** | Lehnen Veränderung aktiv ab | Offenes Gespräch suchen, Root Causes klären, ggf. Konsequenzen aufzeigen |
+| **Widerständler** | Lehnen Veränderung aktiv ab | Einzelgespräch suchen, Ursachen klären, Unterstützung anbieten, ggf. Konsequenzen aufzeigen |
+
+⚠️ **Typische Falle – Skeptiker, Bremser oder Widerständler?** Achten Sie auf das Verhalten: Er fragt nach und hört zu → **Skeptiker**. Er mahnt zur Vorsicht oder zieht nur zögerlich mit, arbeitet aber nicht offen dagegen → **Bremser**. Er lehnt offen und aktiv ab → **Widerständler**.
 
 ### Ursachen von Widerständen erkennen
 
@@ -6065,20 +6524,20 @@ Geschulte Mitarbeiter ("Botschafter", "Champions") werden intern Trainer:
 4. **Blended Learning:** 1-Stunden-Workshop + 15-Min-Videos zum Selbstlernen
 5. **FAQ-Hotline:** Support-Team antwortet auf Fragen
 6. **Welle-für-Welle:** Rollout monatlich 75 PCs, damit IT-Team nicht überfordert ist
-7. **Erfolgs-Stories:** Regelmäßige Kommunikation: "Abteilung X arbeitet 20 % schneller mit Windows 11"
+7. **Erfolgs-Stories:** Regelmäßige Kommunikation: "In Abteilung X gibt es nach zwei Wochen nur noch halb so viele Rückfragen" – nur echte, gemessene Werte nennen
 
 ### Typische IHK-Aufgabenstellungen
 
 - Identifizieren Sie in einem Fallbeispiel Promotoren, Skeptiker, Bremser.
-- Entwickeln Sie ein Change-Management-Plan für eine neue IT-Lösung.
+- Entwickeln Sie einen Change-Management-Plan für eine neue IT-Lösung.
 - Welche Widerstände erwarten Sie und wie begegnen Sie ihnen?
 - Erklären Sie den Nutzen von Multiplikatoren im Schulungsprozess.
 
 ### Merksätze
 
-- **Chancen betonen, nicht Probleme** → Motiviert statt frustriert
-- **Multiplikatoren sparen Zeit und Kosten** → Skalieren Sie Schulung auf interne Trainer
-- **Widerstand ist normal** → Vorausplanung und Kommunikation reduzieren es
+- **Chancen betonen, Probleme nicht verschweigen** → Motiviert statt frustriert
+- **Multiplikatoren sparen Zeit und Kosten** → Geschulte Kollegen geben ihr Wissen weiter
+- **Widerstand ist normal** → Vorausplanung und Kommunikation verringern ihn
 
 ### Selbsttest
 
@@ -6088,8 +6547,8 @@ Blended Learning kombiniert Präsenztermine mit E-Learning. So kann der Mitarbei
 </details>
 
 <details>
-<summary>Frage 2: Ein Mitarbeiter lehnt die neue Dokumentenverwaltungs-Software ab: "Ich nutze immer noch Ordner auf der Festplatte." Welcher Personentyp ist das und wie gehen Sie vor?</summary>
-Wahrscheinlich ein Skeptiker oder Bremser (Gewohnheit, evtl. Kompetenzangst). Vorgehen: Offenes Gespräch, zeigen, wie die neue Software Zeit spart, Schulung anbieten, Übergangsfrist setzen.
+<summary>Frage 2: Ein Mitarbeiter arbeitet weiter mit Ordnern auf der Festplatte, obwohl die neue Dokumentenverwaltung läuft. Offen beschwert er sich nicht. Welcher Personentyp ist das und wie gehen Sie vor?</summary>
+Ein Bremser: Er macht nicht mit, lehnt die Umstellung aber nicht offen ab (Ursache oft Gewohnheit oder Angst vor Kompetenzverlust). Vorgehen: Offenes Gespräch, zeigen, wie die neue Software Zeit spart, Schulung anbieten, Übergangsfrist setzen.
 </details>
 
 <details>
@@ -6102,7 +6561,7 @@ Z. B. Angst vor Kompetenzverlust, Wissenslücken, Angst um den Arbeitsplatz, Gew
 ## 7.6 Leistungsübergabe und Einweisungen planen und dokumentieren
 
 **Einordnung:**  
-Fragenkomplex 07, Taxonomiestufe Wissen und Handlung. Das Abnahmeprotokoll ist rechtlich bindend und zentral für Projektabschluss.
+Fragenkomplex 07, Taxonomiestufe Wissen und Handlung. Die Abnahme hat rechtliche Folgen, das Abnahmeprotokoll beweist sie. Beides ist zentral für den Projektabschluss.
 
 ### Inhalt des Abnahmeprotokolls
 
@@ -6117,6 +6576,8 @@ Das Abnahmeprotokoll dokumentiert die formale Übergabe und Abnahme einer Leistu
 | **Frist zur Nachbesserung** | Wenn Mängel: Wie lange hat der Auftragnehmer Zeit diese zu beheben? (z. B. "2 Wochen") |
 | **Unterschriften** | Beider Parteien (mit Datum) |
 
+**Ablauf einer förmlichen Abnahme:** (1) Übergabe → (2) Prüfung gegen den Vertrag → (3) Protokoll: Abnahme oder Mängelliste → (4) Nachbesserung, falls nötig → (5) Nachprüfung.
+
 ### Formen der Abnahme
 
 ⚠️ **Eine Abnahme braucht nicht zwingend eine Unterschrift.** Das ist der häufigste Irrtum zu
@@ -6126,7 +6587,7 @@ diesem Abschnitt. § 640 BGB kennt drei Wege:
 |---|---|---|
 | **ausdrückliche Abnahme** | Erklärung, in der Regel durch **Unterschrift** unter das Protokoll | Auftraggeber unterschreibt das Abnahmeprotokoll |
 | **konkludente (stillschweigende) Abnahme** | durch **schlüssiges Verhalten** – der Auftraggeber nutzt die Leistung produktiv, ohne Mängel zu rügen | Kunde arbeitet täglich mit dem neuen System und zahlt die Rechnung |
-| **fiktive Abnahme** (§ 640 Abs. 2 BGB) | Der Auftragnehmer setzt eine **angemessene Frist** zur Abnahme; verweigert der Auftraggeber sie nicht **unter Angabe mindestens eines Mangels**, gilt das Werk nach Fristablauf als abgenommen | Frist von zwei Wochen läuft ab, der Kunde schweigt |
+| **fiktive Abnahme** (§ 640 Abs. 2 BGB) | Der Auftragnehmer setzt **nach der Fertigstellung** eine **angemessene Frist** zur Abnahme (Verbraucher muss er zusätzlich in Textform auf die Folgen hinweisen); verweigert der Auftraggeber sie nicht **unter Angabe mindestens eines Mangels**, gilt das Werk nach Fristablauf als abgenommen | Frist von zwei Wochen läuft ab, der Kunde schweigt |
 
 ⛔ **Die konkludente Abnahme ist rechtlich genauso wirksam wie die unterschriebene.** Wer die
 Leistung in Betrieb nimmt und monatelang nutzt, kann später nicht sagen „abgenommen wurde nie".
@@ -6144,18 +6605,18 @@ BGB) – siehe Merksätze am Ende des Abschnitts.
 
 ### Rechtliche Bedeutung des Abnahmeprotokolls
 
-**Was die Abnahme ist:** die Erklärung des Auftraggebers, dass die Leistung **im Wesentlichen vertragsgemäß** erbracht ist. Wegen **unwesentlicher Mängel** darf er die Abnahme nicht verweigern (§ 640 Abs. 1 Satz 2 BGB); die Mängel werden im Protokoll festgehalten und vorbehalten. Eine völlig mängelfreie Leistung ist also keine Wirksamkeitsvoraussetzung (gilt für den Werkvertrag; beim Kauf gilt die unverzügliche Mängelrüge, siehe 7.1). ⚠️ **Abnahme heißt nicht Haftungsende:** Für Mängel haftet der Auftragnehmer während der Verjährungsfrist weiter.
+**Was die Abnahme ist:** die Erklärung des Auftraggebers, dass die Leistung **im Wesentlichen vertragsgemäß** erbracht ist. Wegen **unwesentlicher Mängel** darf er die Abnahme nicht verweigern (§ 640 Abs. 1 Satz 2 BGB); die Mängel werden im Protokoll festgehalten und vorbehalten. Eine völlig mängelfreie Leistung ist also keine Wirksamkeitsvoraussetzung (gilt für den Werkvertrag; beim Kauf unter Kaufleuten gilt stattdessen die unverzügliche Mängelrüge, siehe 7.1). ⚠️ **Abnahme heißt nicht Haftungsende:** Für Mängel haftet der Auftragnehmer während der Verjährungsfrist weiter.
 
 1. **Gefahrenübergang:** Mit der Abnahme (auch ohne Unterschrift, § 644 BGB) gehen Risiken vom Auftragnehmer auf Auftraggeber über. **Vor** der Abnahme trägt der Auftragnehmer die Gefahr: Wird das Werk ohne Verschulden eines Beteiligten zerstört (z. B. Wasserschaden), muss er neu leisten und erhält dafür keine zusätzliche Vergütung. **Nach** der Abnahme trägt der Auftraggeber das Risiko – wird der Server danach z. B. durch Blitzschlag zerstört, trägt er den Schaden (außer es war Folge eines schon vorher bestehenden Mangels); er sollte das Werk jetzt selbst versichern.
 2. **Beginn Gewährleistungszeit:** Gewährleistung läuft ab Abnahme (z. B. 2 Jahre bei Werkvertrag).
-3. **Fälligkeit der Vergütung:** Mit Abnahme wird die Rechnung fällig. Vor Abnahme kann der Auftraggeber die Zahlung verweigern.
+3. **Fälligkeit der Vergütung:** Mit der Abnahme wird die Vergütung fällig (§ 641 BGB), der Auftraggeber muss jetzt zahlen. Bei Mängeln darf er einen angemessenen Teil zurückhalten, in der Regel das Doppelte der Kosten für die Beseitigung (§ 641 Abs. 3 BGB). Vor der Abnahme kann der Auftraggeber die Schlusszahlung verweigern; Abschlagszahlungen (Teilzahlungen für schon erbrachte Leistungen) sind möglich (§ 632a BGB).
 4. **Beweismittel und Beweislast:** Im Streitfall ist das Protokoll Beweis für Leistungserbringung. Nach der Abnahme muss der Auftraggeber den Mangel beweisen (**Beweislastumkehr**; Beweislast für Mängel geht auf den Besteller über); vorher muss der Auftragnehmer die Mangelfreiheit belegen.
 
 ### Mängel und Mängelarten
 
 **Schlechtleistung (mangelhafte Qualität)**  
 Die Leistung ist erbracht, entspricht aber nicht den Anforderungen.
-- **IT-Beispiel:** Server ist installiert, aber der dokumentierte SLA von 99,5 % Verfügbarkeit wird nur 95 % erreicht
+- **IT-Beispiel:** Der Server ist installiert, erreicht aber statt der zugesagten 99,5 % nur 95 % Verfügbarkeit
 
 **Falschlieferung (aliud — etwas anderes geliefert)**  
 Der Auftragnehmer liefert eine andere Leistung als vereinbart.
@@ -6164,6 +6625,14 @@ Der Auftragnehmer liefert eine andere Leistung als vereinbart.
 **Minderlieferung**  
 Zu wenig geliefert (quantitativ).
 - **IT-Beispiel:** Vertraglich vereinbart: "100 Lizenzen Microsoft 365"; tatsächlich: "80 Lizenzen"
+
+⚠️ **So unterscheiden Sie die Fälle – fragen Sie der Reihe nach:**
+1. Kam überhaupt etwas? Nein → **Nicht-Leistung**
+2. Kam die vereinbarte Sache? Nein → **Falschlieferung**, auch wenn das andere Fabrikat gleich gut ist
+3. Kam genug davon? Nein → **Minderlieferung**
+4. Hat sie die zugesagte Qualität? Nein → **Schlechtleistung** (z. B. richtiger PC, aber 16 GB statt 32 GB RAM)
+
+Kommt alles richtig, aber zu spät, ist es **Lieferverzug**. Ein zusätzlicher Wunsch, der weder vereinbart noch üblicherweise zu erwarten war, ist kein Mangel, sondern ein Änderungswunsch.
 
 ### Beispielhaftes Abnahmeprotokoll als Tabelle
 
@@ -6181,7 +6650,7 @@ Auftraggeber:      Hans Müller, IT-Leiter XYZ (Unterschrift: _____)
 Auftragnehmer:     Anna Schmidt, Projektleiter IT-Service (Unterschrift: _____)
 
 LEISTUNGSUMFANG (Vereinbart):
-- Austausch 5 × Core Switch gegen Cisco Catalyst 9300 48 PoE+
+- Austausch 5 × Switch gegen Cisco Catalyst 9300 (48 Ports, PoE+)
 - Konfiguration VLAN 10 (Management), VLAN 20 (User), VLAN 30 (Drucker)
 - Verkabelung CAT.6A, Dokumentation, Schulung IT-Team (2 Stunden)
 
@@ -6194,12 +6663,16 @@ LEISTUNGSUMFANG (Erbracht):
 
 FESTGESTELLTE MÄNGEL:
 Bei gemeinsamer Begehung am Abnahmetag festgestellt:
-- Kleines Leck in Kabelkanal bei Schrank 3 (keine Auswirkung auf Funktionalität)
+- Abdeckung am Kabelkanal bei Schrank 3 gerissen (keine Auswirkung auf Funktionalität)
 - Dokumentation erwähnt Failover-Konfiguration nicht (wird nötig für Redundanz)
 
 Vereinbarte Nachbesserung:
-1. Leck beheben: bis TT.MM.JJJJ (zwei Wochen nach Abnahme)
+1. Abdeckung ersetzen: bis TT.MM.JJJJ (zwei Wochen nach Abnahme)
 2. Dokumentation Failover-Konfiguration ergänzen: bis TT.MM.JJJJ (zwei Wochen nach Abnahme)
+
+ERKLÄRUNG:
+Die Leistung wird abgenommen unter Vorbehalt der Rechte
+wegen der oben genannten Mängel.
 
 UNTERSCHRIFT:
 Auftraggeber:    _________________ Datum: ____________
@@ -6212,7 +6685,7 @@ Ein Unternehmen hat eine neue CRM-Software entwickelt. Im Abnahmeprotokoll wird 
 - Alle vereinbarten Module (Kundenverwaltung, Reporting, Schnittstelle zu Buchhaltung) getestet
 - Bug: "Druck-Funktion funktioniert nicht zuverlässig" → Nachbesserungsfrist 1 Woche
 - Schulung der User durchgeführt und dokumentiert
-- Mit Unterschrift: Leistung angenommen (trotz Minor-Bug), Gewährleistung läuft 24 Monate, Rechnung wird fällig
+- Mit Unterschrift **unter Vorbehalt der Nachbesserung**: Leistung abgenommen (trotz des kleinen Fehlers), Gewährleistung läuft 24 Monate, Rechnung wird fällig
 
 ### Einweisung der Anwender
 
@@ -6229,6 +6702,8 @@ Kunden, keine Vorführung des eigenen Könnens.
 | **Anwenderdokumentation** | **Wie bedient** man es? | Endanwender |
 | **Systemdokumentation** | **Wie ist es aufgebaut?** | IT-Betrieb, Administration |
 | **Schulungsunterlage** | Begleitmaterial **zur Einweisung** | Teilnehmer der Schulung |
+
+**In das Übergabeprotokoll gehören:** Datum, Namen und Unterschriften beider Seiten, eine Liste der übergebenen Geräte (mit Seriennummern), Zugänge und Unterlagen sowie offene Punkte. **Nicht hinein gehören:** Kennwörter im Klartext, die interne Kalkulation und Bewertungen von Personen.
 
 ⚠️ **Anwender- und Systemdokumentation werden regelmäßig verwechselt.** Eine gute
 **Anwender**dokumentation beschreibt **Arbeitsabläufe in der Sprache des Anwenders** und ist
@@ -6292,13 +6767,13 @@ und war die Einweisung vertragsgemäß erbracht, ist die Nachschulung ein neuer 
 ### Typische IHK-Aufgabenstellungen
 
 - Erstellen Sie ein Abnahmeprotokoll für eine gegebene IT-Dienstleistung.
-- Welche Auswirkung hat die Abnahmeprotokoll auf die Fälligkeit der Zahlung?
+- Welche Auswirkung hat die Abnahme auf die Fälligkeit der Zahlung?
 - Unterscheiden Sie: Schlechtleistung vs. Falschlieferung mit IT-Beispielen.
-- Ein Auftraggeber möchte das Abnahmeprotokoll nicht unterzeichnen, da er die Schulung vergessen hat. Wie ist die Rechtslage?
+- Ein Auftraggeber möchte das Abnahmeprotokoll nicht unterzeichnen, da die vereinbarte Schulung noch fehlt. Wie ist die Rechtslage?
 
 ### Merksätze
 
-- **Abnahmeprotokoll = Beweis der Leistung** → Ohne Unterschrift kein Nachweis
+- **Abnahmeprotokoll = Beweis der Abnahme** → Auch ohne Unterschrift kann abgenommen sein (durch Nutzung oder Fristablauf), das ist nur schwerer zu beweisen
 - **Mit Abnahme → Gewährleistung läuft + Zahlung fällig** → Kritisch!
 - **Bekannte Mängel immer ins Protokoll aufnehmen** → Wer einen bekannten Mangel bei der Abnahme nicht vorbehält (§ 640 Abs. 3 BGB), verliert dafür Nacherfüllung, Selbstvornahme, Minderung und Rücktritt (Schadensersatz bleibt)
 
@@ -6350,7 +6825,7 @@ Gegenüberstellung vereinbarter (Soll) vs. tatsächlicher (Ist) Größen:
 Warum gibt es Abweichungen? Ursachen identifizieren:
 
 1. **Zeitverzug (+1 Woche über Plan):** Ursache: Kunde war 1 Woche nicht erreichbar zur Freigabe → Klassisch, externe Abhängigkeit
-2. **Budget unterschritten (−1.500 EUR Abweichung):** Ursache: Einsatz eines Senior-Entwicklers (höhere Produktivität, nicht mehr Stunden, aber schneller) → Positiv, Effizienzgewinn
+2. **Budget unterschritten (−1.500 EUR Abweichung):** Ursache: Einsatz eines Senior-Entwicklers (höherer Stundensatz, aber deutlich weniger Stunden) → Positiv, Effizienzgewinn
 3. **Qualität übertroffen:** Ursache: Zusätzliche Testphase investiert (aus Eigeninitiative) → Gut, aber ggf. als Kalkulation nicht vorgesehen
 
 ### Nachkalkulation
@@ -6367,20 +6842,22 @@ Die Nachkalkulation bewertet, wie wirtschaftlich das Projekt war:
 | **Kostenerreichungsgrad** | Ist ÷ Soll × 100 % | **101,5 %** |
 | **Kostenabweichung** | (Ist − Soll) ÷ Soll × 100 % | **+1,5 %** |
 
+**Kostenerreichungsgrad in Worten:** Wie viel Prozent der geplanten Kosten sind tatsächlich angefallen?
+
 ⛔ **Wer nach „der prozentualen Abweichung" gefragt wird, meint die zweite Zeile.** Beide Werte
 beschreiben dieselbe Lage, aber nur einer heißt Abweichung. Für Stunden gilt beides genauso
-(Ist-Stunden gegen Angebots-Stunden).
+(Iststunden gegen Angebotsstunden).
 ⚠️ **Die Abweichung darf negativ sein** — ein Minus ist eine Kosten**unter**schreitung, kein
 Rechenfehler.
 
 **Bewertung am Erreichungsgrad:**
-- < 100 % = wirtschaftlicher als geplant (Gewinn höher als kalkuliert)
+- < 100 % = wirtschaftlicher als geplant (beim Festpreis: Gewinn höher als kalkuliert). Bei sehr großer Unterschreitung prüfen, ob zu großzügig geplant wurde
 - = 100 % = wie geplant kalkuliert
 - > 100 % = unwirtschaftlicher als geplant (Kalkulation prüfen!)
 
 ### Zahlenbeispiel: Nachkalkulation
 
-**Angebot an Kunde:**
+**Vorkalkulation (geplante Kosten):**
 - Projektleiter: 10 h à 120 EUR
 - Techniker: 30 h à 90 EUR
 - **Gesamt: (10 × 120) + (30 × 90) = 1.200 + 2.700 = 3.900 EUR**
@@ -6393,14 +6870,21 @@ Rechenfehler.
 **Nachkalkulation:**
 - Abweichung: 3.960 EUR - 3.900 EUR = +60 EUR (Mehrkosten)
 - Erreichungsgrad: (3.960 / 3.900) × 100 % = 101,5 % · **Abweichung: +60 / 3.900 = +1,5 %**
-- **Bewertung:** 1,5 % über Plan → Leicht unwirtschaftlich, aber im Toleranzbereich (meist < 5 % akzeptabel)
+- **Bewertung:** 1,5 % über Plan → Leicht unwirtschaftlich, aber im Rahmen, wenn der Betrieb z. B. bis 5 % Abweichung akzeptiert
 
 **Analyse:** Warum +60 EUR Mehrkosten?
 - Projektleiter brauchte 2 h mehr (Kundenkommunikation war intensiver)
 - Techniker sparte 2 h ein (effiziente Umsetzung)
 - Netto: +60 EUR
 
-**Kalkulation für Zukunft:** Kundentyp braucht intensivere Betreuung → In nächsten Angeboten 15 % Kommunikationspuffer einrechnen.
+**Kalkulation für Zukunft:** Kundentyp braucht intensivere Betreuung → In nächsten Angeboten bei der Projektleitung 20 % mehr Zeit einrechnen (hier waren es 12 h statt 10 h).
+
+**Was bleibt als Gewinn?** Gewinn = Angebotspreis − Kosten. Angenommen, der Festpreis war 5.000 EUR (netto):
+- geplanter Gewinn: 5.000 − 3.900 = **1.100 EUR**
+- tatsächlicher Gewinn: 5.000 − 3.960 = **1.040 EUR**
+- Rückgang: 60 EUR; 60 ÷ 1.100 × 100 % = **5,5 %**
+
+⚠️ **Typische Falle:** Die Kosten stiegen nur um 1,5 %, der Gewinn sank aber um 5,5 %. Lesen Sie genau, **worauf** sich die Prozentzahl bezieht. Und: Was der Kunde zahlt, steht im Vertrag (Festpreis oder Stunden, manchmal mit Zuschlag); die Nachkalkulation zeigt nur, was der Auftrag gekostet hat.
 
 ### Lessons Learned
 
@@ -6413,17 +6897,19 @@ Systematische Dokumentation, was gut und schlecht lief:
 | Budget eingehalten | Schulung wurde unterschätzt | 4 h Schulung immer einkalkulieren |
 | Dokumentation vollständig | – | Standard-Template für nächste Projekte |
 
-**Nutzen:** Lessons Learned verhindern, dass gleiche Fehler wiederholt werden. Bessere Folgeprojekte stärken die Kundenbeziehung – das erhöht die Chance auf Nachfolgeaufträge (Kundenbindung). Kontinuierliche Verbesserung (KVP / Kaizen).
+**Nutzen:** Lessons Learned verhindern, dass gleiche Fehler wiederholt werden. Bessere Folgeprojekte stärken die Kundenbeziehung – das erhöht die Chance auf Nachfolgeaufträge (Kundenbindung). Lessons Learned sind damit ein Teil des kontinuierlichen Verbesserungsprozesses (KVP, japanisch Kaizen: Verbesserung in kleinen Schritten).
 
 ### Generierung von Nachfolgeaufträgen
 
-Zufriedene Kunden sind die beste Quelle für neue Aufträge:
+Ein **Nachfolgeauftrag** ist ein weiterer Auftrag desselben Kunden, der sich aus einem abgeschlossenen Auftrag ergibt. Zufriedene Kunden sind die beste Quelle dafür:
 
 **Cross-Selling**  
 Der Kunde hat Problem A gelöst bekommen → Zeige Lösung für Problem B. Beispiel: "Sie haben jetzt modernes Netzwerk. Wie steht es mit Ihrer Cybersecurity?"
 
 **Wartungsverträge**  
-Nach Projektabschluss: Angebot eines SLA-Servicevertrag für laufende Wartung. Beispiel: "Für 500 EUR/Monat übernehmen wir 24/7-Monitoring, laufende Updates/Patches und Notfall-Support."
+Nach Projektabschluss: Angebot eines SLA-Servicevertrags für laufende Wartung. Beispiel: "Für 500 EUR/Monat übernehmen wir 24/7-Monitoring, laufende Updates/Patches und Notfall-Support."
+- **Inhalt:** Leistungen, SLA-Kennzahlen, Wartungsplan (feste Termine), Service-Credits, Laufzeit und Kündigung
+- **Nutzen für den Anbieter:** regelmäßige Einnahmen (Recurring Revenue) und Kontakt zum Kunden. **Nutzen für den Kunden:** weniger Ausfälle, feste Ansprechpartner, planbare Kosten
 
 **Upgrades und Erweiterungen (Up-Selling)**  
 Bestehende Systeme erweitern oder aufwerten. Beispiel (höherwertige Variante): "Mit der nächsthöheren Lizenz-Edition bzw. einem leistungsstärkeren Server erhalten Sie mehr Funktionen und Reserven." Eine reine Mengenerweiterung ist etwas anderes: "Sie haben 100 User-Lizenzen. Mit 200 Lizenzen könnten Sie die Außenstelle anschließen."
@@ -6439,7 +6925,7 @@ Ohne positive Erfahrung keine Nachfolgeaufträge. Daher:
 
 **Projekt:** Windows 11-Migration für 100 PCs
 
-**Geplant (Angebot):**
+**Geplant (Vorkalkulation):**
 - Vorbereitung + Planung: 20 h
 - Migration selbst: 80 h
 - Testing und Dokumentation: 20 h
@@ -6450,7 +6936,7 @@ Ohne positive Erfahrung keine Nachfolgeaufträge. Daher:
 - Vorbereitung: 18 h (2 h Ersparnis durch bessere Tools)
 - Migration: 90 h (10 h mehr wegen Hardware-Inkompatibilität 5 PCs)
 - Testing: 18 h (2 h Ersparnis durch Automation)
-- Schulung: 12 h (2 h mehr, weil CEO mitgeschult werden wollte)
+- Schulung: 12 h (2 h mehr, weil die Geschäftsführung mitgeschult werden wollte)
 - **Total: 138 h à 85 EUR = 11.730 EUR**
 
 **Nachkalkulation:**
@@ -6460,7 +6946,7 @@ Ohne positive Erfahrung keine Nachfolgeaufträge. Daher:
 
 **Lessons Learned:**
 - Hardware-Kompatibilität vor Projekt prüfen (wird in nächsten Angeboten berücksichtigt)
-- Schulung für C-Level extra einplanen
+- Schulung für die Geschäftsführung extra einplanen
 - Tools-Automation hat sich bewährt → Weiter nutzen
 
 **Nachfolgeauftrag:**
@@ -6472,20 +6958,20 @@ Ohne positive Erfahrung keine Nachfolgeaufträge. Daher:
 - Führen Sie einen Soll-Ist-Vergleich für ein gegebenes Projekt durch und analysieren Sie Abweichungen.
 - Berechnen Sie die Nachkalkulation und bewerten Sie die Wirtschaftlichkeit.
 - Dokumentieren Sie Lessons Learned für ein Projekt und leiten Sie Verbesserungen ab.
-- Wie leiten Sie aus zufriedenen Kunden Nachfolgeaufträge ein?
+- Wie gewinnen Sie aus zufriedenen Kunden Nachfolgeaufträge?
 
 ### Merksätze
 
 - **Soll-Ist-Vergleich = Transparenz über die Projektleistung** → Basis für kontinuierliche Verbesserung
-- **Nachkalkulation > 100 % = Mehrkosten, Gewinn sinkt** → Verlust erst, wenn die Ist-Kosten den Angebots-/Festpreis übersteigen; Kalkulationen überprüfen und anpassen
-- **Lessons Learned vermeiden Wiederholungsfehler** → Systemisch dokumentieren
-- **Zufriedener Kunde = beste Neukundenquelle** → In Nachbetreuung investieren
+- **Nachkalkulation > 100 % = Mehrkosten, Gewinn sinkt** → Verlust erst, wenn die Istkosten den Angebots-/Festpreis übersteigen; Kalkulationen überprüfen und anpassen
+- **Lessons Learned vermeiden Wiederholungsfehler** → Systematisch dokumentieren
+- **Zufriedener Kunde = beste Quelle für neue Aufträge** → In Nachbetreuung investieren
 
 ### Selbsttest
 
 <details>
 <summary>Frage 1: Ihre Vorkalkulation für ein Projekt ergibt Kosten von 10.000 EUR. Die Nachkalkulation ergibt 11.200 EUR. War das Projekt wirtschaftlich?</summary>
-Nein. Kostenerreichungsgrad (11.200 / 10.000) × 100 % = 112 %: Das Projekt hat 1.200 EUR (12 %) mehr gekostet als kalkuliert → Mehrkosten, der Gewinn sinkt. Ein Verlust entsteht erst, wenn die Ist-Kosten den Angebots- bzw. Festpreis übersteigen. Ursache ermitteln und in nächsten Angeboten berücksichtigen.
+Nein. Kostenerreichungsgrad (11.200 / 10.000) × 100 % = 112 %: Das Projekt hat 1.200 EUR (12 %) mehr gekostet als kalkuliert → Mehrkosten, der Gewinn sinkt. Ein Verlust entsteht erst, wenn die Istkosten den Angebots- bzw. Festpreis übersteigen. Ursache ermitteln und in nächsten Angeboten berücksichtigen.
 </details>
 
 <details>
@@ -6493,16 +6979,15 @@ Nein. Kostenerreichungsgrad (11.200 / 10.000) × 100 % = 112 %: Das Projekt hat 
 1. Was lief gut?
 2. Was hätte besser sein können?
 3. Konkrete Maßnahmen für nächste Projekte
-(Optional: Kenntnis-Beobachtungen, Risiken, die hätten verhindert werden können)
+(Optional: Risiken, die hätten verhindert werden können)
 </details>
 
 <details>
 <summary>Frage 3: Ein Projekt war technisch erfolgreich, aber 20 % über Budget. Was tun Sie?</summary>
 1. Ursachen analysieren (Nachkalkulation)
-2. Mit Kunde klären (ggf. Change-Request-Prozess, Zusatzrechnung)
+2. Prüfen, ob der Kunde den Mehraufwand verursacht hat, z. B. durch Änderungen. Beim Festpreis kommt in der Regel nur dann eine Zusatzrechnung in Frage (Change Request = Änderungsantrag)
 3. Lessons Learned dokumentieren
-4. Kalkulationen überprüfen und Buffers anpassen
-5. In ähnlichen Projekten Puffer einrechnen
+4. Kalkulation überprüfen und in ähnlichen Projekten einen Puffer einrechnen
 </details>
 
 <details>
@@ -6516,12 +7001,12 @@ Cross-Selling: ein ergänzendes Produkt aus einem anderen Bereich (Netzwerk → 
 
 | Thema | Kernpunkt | Merkregel |
 |-------|-----------|-----------|
-| 7.1 Verträge | Werkvertrag = Erfolg, Dienstvertrag = Bemühen | Abnahmeprotokoll rechtlich bindend |
+| 7.1 Verträge | Werkvertrag = Erfolg, Dienstvertrag = Bemühen | Ist ein Ergebnis oder eine Tätigkeit versprochen? |
 | 7.2 Ziele | Ökonomisch, ökologisch, sozial | Leitbild bestimmt Maßnahmen |
 | 7.3 Umsetzung | Onsite vs. Remote | Kundenvorgaben sind Nebenbedingungen |
 | 7.4 Organisation | Einlinie, Mehrlinie, Matrix | Klare Vollmachten vermeiden Konflikte |
 | 7.5 Veränderung | Chancen betonen, Multiplikatoren nutzen | Widerstand ist normal; proaktiv kommunizieren |
-| 7.6 Übergabe | Abnahmeprotokoll dokumentiert Mängel | Unterschrift = Gefahrenübergang + Fälligkeit |
+| 7.6 Übergabe | Abnahmeprotokoll dokumentiert Mängel | Abnahme (auch ohne Unterschrift) = Gefahrenübergang + Fälligkeit |
 | 7.7 Bewertung | Soll-Ist, Nachkalkulation, Lessons Learned | Zufriedenheit schafft Nachfolgeaufträge |
 
 ---
@@ -6601,7 +7086,7 @@ Der Berufsausbildungsvertrag wird zwischen dem **Ausbildenden** (Betrieb) und de
 
 **Vergütung und Geltungsbereich:** Der Ausbildende muss eine **angemessene Vergütung** zahlen (§ 17 BBiG, Einzelheiten in Abschnitt 8.2). Sie ist keine freiwillige Leistung. Das BBiG gilt **unabhängig vom Alter** der Auszubildenden, bei Minderjährigen kommt zusätzlich das Jugendarbeitsschutzgesetz hinzu.
 
-**Nichtige Vereinbarungen (§ 12 BBiG):** Unwirksam sind u. a. Abreden, die den Auszubildenden für die Zeit nach der Ausbildung in der Berufsausübung beschränken (Ausnahme: Übernahmeabrede in den letzten sechs Monaten), Vertragsstrafen und pauschalierter Schadensersatz.
+**Nichtige (von Anfang an unwirksame) Vereinbarungen (§ 12 BBiG):** Dazu gehören u. a. Abreden, die den Auszubildenden für die Zeit nach der Ausbildung in der Berufsausübung beschränken (Ausnahme: Übernahmeabrede in den letzten sechs Monaten), Vertragsstrafen und pauschalierter Schadensersatz (ein vorab festgelegter Betrag, egal wie hoch der Schaden wirklich ist).
 
 **Eintragung:** Der Ausbildende reicht den Vertrag bei der Kammer ein, die ihn in das **Verzeichnis der Berufsausbildungsverhältnisse** einträgt (§ 34 BBiG). Das ist keine Aufgabe der Agentur für Arbeit und nicht das Handelsregister. Die Eintragung ist eine **Voraussetzung für die Zulassung zur Abschlussprüfung** (§ 43 BBiG).
 
@@ -6610,31 +7095,33 @@ Das Berufsausbildungsverhältnis beginnt mit der Probezeit. Sie muss **mindesten
 
 Während der Probezeit kann **jede Seite jederzeit ohne Frist und ohne Angabe von Gründen** kündigen (§ 22 Abs. 1 BBiG). Das gilt für Betrieb und Auszubildenden gleichermaßen. Nach der Probezeit gilt das strengere Recht aus Abschnitt 8.4.
 
+⚠️ **Typische Falle:** Die Probezeit der **Ausbildung** (1 bis 4 Monate) ist nicht die Probezeit im **Arbeitsverhältnis** (höchstens 6 Monate, Frist zwei Wochen, Abschnitt 8.4). Antworten mit sechs Monaten oder zwei Wochen gehören zum Arbeitsverhältnis.
+
 ### Berufsschule, Freistellung und Anrechnung (§ 15 BBiG)
 Der Ausbildende muss den Auszubildenden für die Berufsschule und für Prüfungen **freistellen** (bezahlt) und diese Zeiten **auf die Ausbildungszeit anrechnen**. Der Stand seit 1.8.2024:
 
 - **Anrechnung der Berufsschulzeit:** Angerechnet werden die Unterrichtszeit **einschließlich der Pausen** und die **notwendigen Wegezeiten** zwischen Berufsschule und Ausbildungsstätte (§ 15 Abs. 2 Nr. 1 BBiG). Die Wegezeit ist neu seit 1.8.2024.
-- **Langer Berufsschultag:** Hat ein Berufsschultag **mehr als fünf Unterrichtsstunden von mindestens je 45 Minuten**, wird er **einmal pro Woche** mit der **durchschnittlichen täglichen Ausbildungszeit** angerechnet. An diesem Tag muss der Auszubildende nicht mehr in den Betrieb. Ein zweiter langer Berufsschultag in derselben Woche zählt nur mit der tatsächlichen Unterrichtszeit samt Pausen.
+- **Langer Berufsschultag:** Hat ein Berufsschultag **mehr als fünf Unterrichtsstunden von mindestens je 45 Minuten**, wird er **einmal pro Woche** mit der **durchschnittlichen täglichen Ausbildungszeit** angerechnet. An diesem Tag muss der Auszubildende nicht mehr in den Betrieb. Ein zweiter langer Berufsschultag in derselben Woche zählt nur mit der tatsächlichen Unterrichtszeit samt Pausen und notwendiger Wegezeit.
 - **Blockunterricht:** In Berufsschulwochen mit mindestens 25 Unterrichtsstunden an mindestens fünf Tagen wird die Woche mit der durchschnittlichen wöchentlichen Ausbildungszeit angerechnet.
 - **Prüfungen:** Für die Teilnahme an Zwischen- und Abschlussprüfungen (bei der gestreckten Prüfung auch Teil 1) und an Ausbildungsmaßnahmen außerhalb der Ausbildungsstätte wird bezahlt freigestellt.
-- **Arbeitstag vor der schriftlichen Abschlussprüfung:** Seit der Novelle zum 1.1.2020 hat **jeder** Auszubildende, nicht nur Jugendliche unter 18, an dem Arbeitstag frei, der der **schriftlichen** Abschlussprüfung unmittelbar vorangeht (§ 15 Abs. 1 Satz 2 Nr. 5 BBiG). Das gilt bei der gestreckten Prüfung auch vor dem schriftlichen Teil 1. Maßgeblich ist der letzte Arbeitstag unmittelbar vor der Prüfung (bei einer Montagsprüfung also in der Regel der Freitag); fällt dieser Tag auf einen Berufsschultag, ist der Auszubildende ohnehin freigestellt. Für Jugendliche gelten daneben die §§ 9 und 10 JArbSchG.
+- **Arbeitstag vor der schriftlichen Abschlussprüfung:** Seit der Gesetzesänderung (Novelle) zum 1.1.2020 hat **jeder** Auszubildende, nicht nur Jugendliche unter 18, an dem Arbeitstag frei, der der **schriftlichen** Abschlussprüfung unmittelbar vorangeht (§ 15 Abs. 1 Satz 2 Nr. 5 BBiG). Das gilt bei der gestreckten Prüfung auch vor dem schriftlichen Teil 1. Der Tag direkt vor der Prüfung muss aber ein Arbeitstag sein: Bei einer Prüfung am Montag nach einem arbeitsfreien Wochenende, nach einem Feiertag oder nach einem Berufsschultag gibt es nach Auslegung mehrerer IHKs keinen zusätzlichen freien Tag. Für Jugendliche gelten daneben die §§ 9 und 10 JArbSchG.
 - **Kein allgemeiner Lerntag:** Einen gesetzlichen Anspruch auf mehrere Lerntage vor der Prüfung gibt es **nicht**. Tarifvertrag, Betriebsvereinbarung oder Ausbildungsvertrag können mehr gewähren.
 
 **Rechenbeispiel (40-Stunden-Woche an 5 Tagen, durchschnittliche tägliche Ausbildungszeit 8 Stunden):**
 - Montag: 6 Unterrichtsstunden, also ein langer Berufsschultag, angerechnet mit 8 Stunden, kein Betrieb.
-- Dienstag: 3 Unterrichtsstunden einschließlich Pausen plus 1 Stunde notwendiger Weg zum Betrieb, angerechnet mit 4 Stunden, danach 4 Stunden im Betrieb.
+- Dienstag: 3 Zeitstunden Unterricht einschließlich Pausen plus 1 Stunde notwendiger Weg zum Betrieb, angerechnet mit 4 Stunden, danach 4 Stunden im Betrieb.
 - Mittwoch bis Freitag: je 8 Stunden im Betrieb.
-- Im Betrieb bleiben 40 − 8 − 4 = **28 Stunden**.
+- Im Betrieb bleiben 40 − 8 − 4 = **28 Stunden**. Probe: Dienstag 4 + Mittwoch bis Freitag 3 × 8 = 4 + 24 = 28.
 
 ### Gestreckte Abschlussprüfung
-Bei Fachinformatikern ist die Abschlussprüfung **gestreckt** (§ 5 Abs. 2 BBiG, § 44 BBiG und Ausbildungsordnung): Sie besteht aus **Teil 1** (AP1) und **Teil 2** (AP2). Teil 1 findet im vierten Ausbildungshalbjahr statt (etwa Mitte des zweiten Ausbildungsjahres) und **ersetzt die Zwischenprüfung**, ist aber schon ein Teil der Abschlussprüfung.
+Bei Fachinformatikern ist die Abschlussprüfung **gestreckt** (§ 5 Abs. 2 BBiG, § 44 BBiG und Ausbildungsordnung): Sie besteht aus **Teil 1** (AP1) und **Teil 2** (AP2). Teil 1 findet im vierten Ausbildungshalbjahr statt (zweite Hälfte des zweiten Ausbildungsjahres) und **ersetzt die Zwischenprüfung**, ist aber schon ein Teil der Abschlussprüfung.
 - **Gewichtung:** Teil 1 zählt mit **20 %**, Teil 2 mit **80 %** zum Gesamtergebnis. Die Gewichtung der Prüfungsbereiche innerhalb von Teil 2 regelt die Ausbildungsordnung.
 - Die **Berufsschulnoten** fließen nicht in das Prüfungsergebnis ein.
 - Die Zulassung zur Abschlussprüfung setzt u. a. die zurückgelegte Ausbildungszeit, vorgelegte Ausbildungsnachweise (Berichtsheft, Abschnitt 8.2) und die Eintragung im Verzeichnis voraus (§ 43 BBiG).
 - Das Ausbildungsverhältnis endet mit Ablauf der Ausbildungsdauer, bei vorzeitigem Bestehen mit Bekanntgabe des Ergebnisses durch den Prüfungsausschuss. Besteht der Auszubildende nicht, kann er die Verlängerung bis zur nächstmöglichen Wiederholungsprüfung verlangen, höchstens um ein Jahr (§ 21 BBiG). Es braucht dafür keine Kündigung.
 
 ### Praxisbeispiel
-Eine Auszubildende zur Fachinformatikerin für Systemintegration startet am 1. August in einem Systemhaus. Der Betrieb schickt ihr Mitte Juli den Vertrag als PDF per E-Mail und dokumentiert den Eingang (Textform, § 11 BBiG, rechtzeitig vor Beginn). Die Probezeit beträgt vier Monate. Die Kammer trägt den Vertrag in das Verzeichnis der Berufsausbildungsverhältnisse ein. Berufsschule ist montags (6 Unterrichtsstunden, langer Berufsschultag, angerechnet mit der durchschnittlichen täglichen Ausbildungszeit) und dienstags (3 Stunden plus 1 Stunde Fahrt in den Betrieb, angerechnet mit 4 Stunden). Am Arbeitstag vor der schriftlichen AP1 ist sie freigestellt, weil das seit 2020 für alle Auszubildenden gilt. Wollte sie zwei Lerntage haben, müsste das Tarifvertrag oder Ausbildungsvertrag vorsehen.
+Eine Auszubildende zur Fachinformatikerin für Systemintegration startet am 1. August in einem Systemhaus. Der Betrieb schickt ihr Mitte Juli den Vertrag als PDF per E-Mail und dokumentiert den Eingang (Textform, § 11 BBiG, rechtzeitig vor Beginn). Die Probezeit beträgt vier Monate. Die Kammer trägt den Vertrag in das Verzeichnis der Berufsausbildungsverhältnisse ein. Berufsschule ist montags (6 Unterrichtsstunden, langer Berufsschultag, angerechnet mit der durchschnittlichen täglichen Ausbildungszeit) und dienstags (3 Stunden plus 1 Stunde Fahrt in den Betrieb, angerechnet mit 4 Stunden). Am Arbeitstag vor der schriftlichen AP1 ist sie freigestellt, weil das seit 2020 für alle Auszubildenden gilt. Zwei zusätzliche Lerntage bekäme sie nur, wenn Tarifvertrag, Betriebsvereinbarung oder Ausbildungsvertrag das vorsehen.
 
 ### Typische IHK-Aufgabenstellungen
 - Ordnen Sie Betrieb, Berufsschule, Kammer und Prüfungsausschuss ihre Aufgaben im dualen System zu.
@@ -6649,7 +7136,7 @@ Eine Auszubildende zur Fachinformatikerin für Systemintegration startet am 1. A
 - **Dual = Betrieb (Praxis) + Berufsschule (Theorie), Kammer überwacht und prüft.** Die Kammer genehmigt keine Ausbildungspläne.
 - **Vertrag in Textform, spätestens vor Ausbildungsbeginn.** Eintragung bei der Kammer, nicht bei der Agentur für Arbeit.
 - **Probezeit 1 bis 4 Monate, in dieser Zeit fristlos und ohne Grund kündbar.**
-- **Berufsschule zählt mit Pausen und Wegezeit, der lange Berufsschultag (über 5 Stunden) einmal pro Woche mit dem Tagesdurchschnitt.**
+- **Berufsschule zählt mit Pausen und Wegezeit, der lange Berufsschultag (mehr als 5 Unterrichtsstunden) einmal pro Woche mit dem Tagesdurchschnitt.**
 - **Freier Arbeitstag vor der schriftlichen Abschlussprüfung für alle, aber kein gesetzlicher Anspruch auf mehrere Lerntage.**
 - **Gestreckte Prüfung: AP1 20 %, AP2 80 %.**
 
@@ -6718,7 +7205,7 @@ Der **Ausbildende** ist der Betrieb. Er bildet selbst aus oder beauftragt ausdr�
 | **Eignung** | Wer ausbildet, braucht persönliche und fachliche Eignung | §§ 28–30 BBiG |
 | **Vertrag abfassen** | Wesentlichen Inhalt in Textform vor Beginn | § 11 BBiG |
 
-**Vergütung:** Eurobeträge der Mindestvergütung ändern sich jährlich und werden hier nicht gelernt. Wichtig sind die Regeln: **angemessen**, **jährlich steigend** und **nicht unter der gesetzlichen Mindestausbildungsvergütung** (§ 17 BBiG). Sie wird auch bei Freistellung und bei Krankheit fortgezahlt (§ 19 BBiG, Entgeltfortzahlung nach dem EFZG).
+**Vergütung:** Eurobeträge der Mindestvergütung ändern sich jährlich und werden hier nicht gelernt. Wichtig sind die Regeln: **angemessen**, **jährlich steigend** und **nicht unter der gesetzlichen Mindestausbildungsvergütung** (§ 17 BBiG). Sie wird auch bei Freistellung fortgezahlt (§ 19 BBiG), ebenso bei Krankheit, dann bis zu sechs Wochen (Entgeltfortzahlungsgesetz, EFZG).
 
 ### Das Berichtsheft (Ausbildungsnachweis)
 - **Pflicht des Auszubildenden:** Er führt den Ausbildungsnachweis schriftlich oder elektronisch (§ 13 Satz 2 Nr. 7 BBiG). Üblich ist wöchentlich oder täglich.
@@ -6731,7 +7218,7 @@ Dem Auszubildenden dürfen nur Aufgaben übertragen werden, die dem **Ausbildung
 - Aufträge für **private Kunden** des Ausbilders,
 - dauerhaft berufsfremde Arbeiten, z. B. regelmäßig **Pakete ausliefern** in einem IT-Systemhaus.
 
-**Grenzfälle:** Aufträge des regulären Geschäftsbetriebs sind zulässig, soweit sie für den Ausbildungsberuf relevant sind. Eine kurzzeitige, gelegentliche Mithilfe (Aufräumen nach dem Projekt) ist nicht ausgeschlossen, wenn sie das Ausbildungsziel nicht gefährdet. Reine Hilfsarbeiten als Dauerzustand sind es.
+**Grenzfälle:** Aufträge des regulären Geschäftsbetriebs sind zulässig, soweit sie für den Ausbildungsberuf relevant sind. Eine kurzzeitige, gelegentliche Mithilfe (Aufräumen nach dem Projekt) ist nicht ausgeschlossen, wenn sie das Ausbildungsziel nicht gefährdet. Reine Hilfsarbeiten als Dauerzustand sind dagegen unzulässig.
 
 **Was der Auszubildende tun kann:**
 - die Tätigkeit **ablehnen**, soweit sie ausbildungsfremd ist, und sich beschweren,
@@ -6739,15 +7226,17 @@ Dem Auszubildenden dürfen nur Aufgaben übertragen werden, die dem **Ausbildung
 - sich an die **Jugend- und Auszubildendenvertretung (JAV)** oder den **Betriebsrat** wenden, sofern vorhanden (Abschnitt 8.5),
 - die **Ausbildungsberatung der Kammer** einschalten, die die Ausbildung überwacht und beraten muss (§ 76 BBiG).
 
-Der Verstoß gegen § 14 BBiG kann als **Ordnungswidrigkeit** verfolgt werden (§ 101 BBiG); im Extremfall kann die Eignung zum Ausbilden entzogen werden.
+Der Verstoß gegen § 14 BBiG kann als **Ordnungswidrigkeit** verfolgt werden (§ 101 BBiG); im Extremfall kann die zuständige Behörde dem Betrieb das Ausbilden untersagen (§ 33 BBiG).
 
 ### Überstunden und Mehrarbeit
 - Überstunden sind in der Ausbildung **unüblich** und nur im Ausnahmefall zulässig, wenn sie dem Ausbildungszweck dienen. Ein Auszubildender ist keine billige Arbeitskraft.
 - **Ausgleich:** Eine Beschäftigung über die vereinbarte regelmäßige tägliche Ausbildungszeit hinaus ist **besonders zu vergüten oder durch entsprechende Freizeit auszugleichen** (§ 17 Abs. 7 BBiG). Das Gesetz nennt keinen festen Zuschlag, Tarifverträge können Zuschläge vorsehen.
-- **Jugendliche unter 18:** Es gelten zusätzlich die Grenzen des JArbSchG (höchstens 8 Stunden täglich, 40 Stunden wöchentlich, § 8 JArbSchG). Mehrarbeit ist nur in engen Ausnahmen zulässig und binnen drei Wochen durch Freizeit auszugleichen (§ 21 JArbSchG). Siehe Abschnitt 8.3.
+- **Jugendliche unter 18:** Es gelten zusätzlich die Grenzen des JArbSchG (in der Regel höchstens 8 Stunden täglich, 40 Stunden wöchentlich, § 8 JArbSchG). Mehrarbeit ist nur in engen Ausnahmen zulässig und binnen drei Wochen durch Freizeit auszugleichen (§ 21 JArbSchG). Siehe Abschnitt 8.3.
+
+⚠️ **Typische Falle:** **Ausbildender** und **Ausbilder** sind nicht dasselbe. Der Ausbildende ist der Betrieb als Vertragspartner, der Ausbilder ist die Person, die im Auftrag des Betriebs ausbildet. Die Pflichten aus dem Vertrag treffen den Ausbildenden.
 
 ### Praxisbeispiel
-Ein Systemhaus setzt eine Auszubildende zur Fachinformatikerin wöchentlich mehrere Stunden als Botin ein, sie soll Pakete zu Kunden bringen. Das dient dem Ausbildungsziel nicht und verstößt gegen § 14 Abs. 3 BBiG. Sie spricht zuerst mit dem Ausbilder, bleibt das folgenlos, wendet sie sich an die JAV oder den Betriebsrat und an die Ausbildungsberatung der Kammer. Ein anderer Fall: Der Ausbilder lässt am Freitag vor der Prüfung einen Auszubildenden für sich einkaufen und einen privaten Kundenauftrag bearbeiten. Beides ist ausbildungsfremd, und zusätzlich steht dem Auszubildenden an diesem Tag die Freistellung vor der schriftlichen Prüfung zu (Abschnitt 8.1). Bleibt ein Auszubildender wegen eines dringenden Kundentermins zwei Stunden länger, muss der Betrieb das vergüten oder durch Freizeit ausgleichen.
+Ein Systemhaus setzt eine Auszubildende zur Fachinformatikerin wöchentlich mehrere Stunden als Botin ein, sie soll Pakete zu Kunden bringen. Das dient dem Ausbildungsziel nicht und verstößt gegen § 14 Abs. 3 BBiG. Sie spricht zuerst mit dem Ausbilder, bleibt das folgenlos, wendet sie sich an die JAV oder den Betriebsrat und an die Ausbildungsberatung der Kammer. Ein anderer Fall: Der Ausbilder lässt am Montag, dem Arbeitstag vor der schriftlichen Prüfung am Dienstag, einen Auszubildenden für sich einkaufen und einen privaten Kundenauftrag bearbeiten. Beides ist ausbildungsfremd, und zusätzlich steht dem Auszubildenden an diesem Tag die Freistellung vor der schriftlichen Prüfung zu (Abschnitt 8.1). Bleibt ein Auszubildender wegen eines dringenden Kundentermins zwei Stunden länger, muss der Betrieb das vergüten oder durch Freizeit ausgleichen.
 
 ### Typische IHK-Aufgabenstellungen
 - Ordnen Sie Rechte und Pflichten dem Auszubildenden oder dem Ausbildungsbetrieb zu.
@@ -6821,7 +7310,7 @@ Das JArbSchG gilt für **Jugendliche**, das sind Personen ab 15 und unter 18 Jah
 
 | Thema | Regel | Norm |
 |---|---|---|
-| **Tägliche und wöchentliche Arbeitszeit** | höchstens **8 Stunden täglich** und **40 Stunden wöchentlich** | § 8 JArbSchG |
+| **Tägliche und wöchentliche Arbeitszeit** | höchstens **8 Stunden täglich** und **40 Stunden wöchentlich**; bis 8,5 Stunden am Tag, wenn an anderen Tagen derselben Woche weniger als 8 Stunden gearbeitet wird (Abs. 2a) | § 8 JArbSchG |
 | **Fünf-Tage-Woche** | Jugendliche dürfen nur an fünf Tagen in der Woche beschäftigt werden | § 15 JArbSchG |
 | **Ruhepausen** | mind. 30 Minuten bei mehr als 4,5 bis 6 Stunden, mind. 60 Minuten bei mehr als 6 Stunden | § 11 JArbSchG |
 | **Tägliche Freizeit (Ruhezeit)** | mind. **12 Stunden** zwischen zwei Arbeitstagen | § 13 JArbSchG |
@@ -6831,10 +7320,10 @@ Das JArbSchG gilt für **Jugendliche**, das sind Personen ab 15 und unter 18 Jah
 | **Untersuchungen** | Erstuntersuchung **vor** Beginn der Beschäftigung, Nachuntersuchung nach einem Jahr | §§ 32, 33 JArbSchG |
 | **Urlaub** | gestaffelt nach Alter (unten) | § 19 JArbSchG |
 
-Nachtarbeit ist für typische Ausbildungen **nicht** erlaubt, die Ausnahmen betreffen bestimmte Branchen und Altersgruppen. Der pauschale Satz Jugendliche dürfen nur 4 Stunden täglich arbeiten ist falsch.
+Nachtarbeit ist für typische Ausbildungen **nicht** erlaubt, die Ausnahmen betreffen bestimmte Branchen und Altersgruppen. Falsch ist auch die pauschale Aussage: „Jugendliche dürfen nur 4 Stunden täglich arbeiten.“
 
 ### Arbeitszeitgesetz (ArbZG) für Erwachsene
-- **Tägliche Arbeitszeit:** höchstens **8 Stunden werktäglich** (§ 3 ArbZG). Werktage sind Montag bis Samstag, daher bis zu 48 Stunden in der Woche. Sie darf auf **bis zu 10 Stunden** verlängert werden, wenn innerhalb von **sechs Kalendermonaten oder 24 Wochen** im Durchschnitt 8 Stunden werktäglich nicht überschritten werden.
+- **Tägliche Arbeitszeit:** höchstens **8 Stunden werktäglich** (§ 3 ArbZG). Werktage sind Montag bis Samstag, daher bis zu 48 Stunden in der Woche. Sie darf auf **bis zu 10 Stunden** verlängert werden, wenn innerhalb von **sechs Kalendermonaten oder 24 Wochen** im Durchschnitt 8 Stunden werktäglich nicht überschritten werden. Beispiel: Wer in einer Woche an sechs Werktagen je 10 Stunden arbeitet (60 Stunden), braucht zum Ausgleich etwa eine Woche mit 36 Stunden, denn (60 + 36) : 2 = 48.
 - **Ruhepausen** (§ 4 ArbZG): bei **mehr als 6 bis 9 Stunden** Arbeitszeit mindestens **30 Minuten**, bei **mehr als 9 Stunden** mindestens **45 Minuten**. Nach höchstens sechs Stunden ohne Pause ist eine Pause fällig. Exakt 6 Stunden lösen noch keinen Anspruch aus.
 - **Ruhezeit** (§ 5 ArbZG): nach Arbeitsende mindestens **11 Stunden** ununterbrochen, **nicht 8**. Das ist die am häufigsten verwechselte Zahl.
 - **Sonn- und Feiertage:** grundsätzlich Beschäftigungsverbot mit Ausnahmen (§ 9 ArbZG).
@@ -6843,7 +7332,7 @@ Nachtarbeit ist für typische Ausbildungen **nicht** erlaubt, die Ausnahmen betr
 
 | | Erwachsene (ArbZG) | Jugendliche unter 18 (JArbSchG) |
 |---|---|---|
-| Täglich | 8 Std., auf 10 Std. verlängerbar bei Durchschnitt 8 | 8 Std. |
+| Täglich | 8 Std., auf 10 Std. verlängerbar bei Durchschnitt 8 | 8 Std. (ausnahmsweise 8,5) |
 | Wöchentlich | bis 48 Std. (6 Werktage) | 40 Std. (5-Tage-Woche) |
 | Pausen | 30 Min. (über 6 bis 9 Std.), 45 Min. (über 9 Std.) | 30 Min. (über 4,5 bis 6 Std.), 60 Min. (über 6 Std.) |
 | Ruhezeit | 11 Std. | 12 Std. |
@@ -6853,14 +7342,15 @@ Nachtarbeit ist für typische Ausbildungen **nicht** erlaubt, die Ausnahmen betr
 - **Erwachsene (BUrlG):** gesetzlicher Mindesturlaub **24 Werktage** bei einer Sechstagewoche (§ 3 BUrlG). Bei einer **Fünftagewoche** sind das **20 Arbeitstage**, in beiden Fällen **vier Wochen**. Urlaub von nur 10 Tagen für alle ist falsch.
 - **Jugendliche (JArbSchG § 19):** nach Alter **zu Beginn des Kalenderjahres** gestaffelt, mindestens **30 Werktage** (unter 16), **27 Werktage** (unter 17), **25 Werktage** (unter 18). Es gilt der bessere Schutz des JArbSchG, nicht allein das BUrlG.
 - Urlaub ist **zusammenhängend** zu gewähren; eine Teilung ist nur bei dringenden betrieblichen oder in der Person liegenden Gründen zulässig, ein Teil muss mindestens 12 Werktage umfassen (§ 7 Abs. 2 BUrlG).
+- ⚠️ **Typische Falle:** **Werktage** sind Montag bis Samstag (6 je Woche), **Arbeitstage** nur die Tage, an denen wirklich gearbeitet wird. Umrechnen: Werktage × Arbeitstage je Woche : 6, also 24 × 5 : 6 = 20.
 - Der volle Urlaubsanspruch entsteht erstmals nach **sechs Monaten** Bestehen des Arbeitsverhältnisses (Wartezeit, § 4 BUrlG).
 - **Tarifverträge** gewähren oft mehr, häufig 30 Arbeitstage.
 
 ### Fürsorgepflicht
-Der Arbeitgeber ist verpflichtet, Leben und Gesundheit der Beschäftigten zu schützen (Fürsorgepflicht, vgl. §§ 241, 618 BGB). Arbeitsschutz, Unterweisung, Jugendschutz und Arbeitszeitgrenzen sind ihre Ausformungen.
+Der Arbeitgeber ist verpflichtet, Leben und Gesundheit der Beschäftigten zu schützen (Fürsorgepflicht, vgl. §§ 241, 618 BGB). Arbeitsschutz, Unterweisung, Jugendschutz und Arbeitszeitgrenzen setzen diese Pflicht um.
 
 ### Praxisbeispiel
-Ein Azubi im Systemhaus, der am 1.1. des Jahres 17 Jahre alt ist, beginnt zum 1.8. Vor der ersten Tätigkeit im Serverraum wird er unterwiesen (Brandschutz, Elektrosicherheit, Erste Hilfe), die Unterweisung wird dokumentiert und nach spätestens sechs Monaten wiederholt (§ 29 JArbSchG), bei den erwachsenen Kollegen reicht ein Jahr. Er darf höchstens 8 Stunden am Tag und 40 Stunden in der Woche arbeiten, braucht ab einer Arbeitszeit über 6 Stunden eine Stunde Pause und zwischen zwei Arbeitstagen 12 Stunden Freizeit. Eine Nachtschicht um 22 Uhr ist nicht zulässig. Er hat im Vollurlaubsjahr Anspruch auf mindestens 25 Werktage Urlaub (unter 18; im Eintrittsjahr nur anteilig, 1/12 je vollem Monat, § 5 BUrlG), ein 30-jähriger Kollege auf 24 Werktage bei Sechstagewoche (bei Fünftagewoche 20 Arbeitstage), tarifvertraglich oft mehr.
+Ein Azubi im Systemhaus, der am 1.1. des Jahres 17 Jahre alt ist, beginnt zum 1.8. Vor der ersten Tätigkeit im Serverraum wird er unterwiesen (Brandschutz, Elektrosicherheit, Erste Hilfe), die Unterweisung wird dokumentiert und nach spätestens sechs Monaten wiederholt (§ 29 JArbSchG), bei den erwachsenen Kollegen reicht ein Jahr. Bis zu seinem 18. Geburtstag darf er in der Regel höchstens 8 Stunden am Tag und 40 Stunden in der Woche arbeiten, braucht ab einer Arbeitszeit über 6 Stunden eine Stunde Pause und zwischen zwei Arbeitstagen 12 Stunden Freizeit. Eine Nachtschicht um 22 Uhr ist nicht zulässig. Sein Jahresurlaub richtet sich nach dem Alter am 1.1.: 17 Jahre, also unter 18, das sind mindestens 25 Werktage. Im Eintrittsjahr bekommt er davon nur den Anteil für fünf volle Monate (August bis Dezember): 25 × 5 / 12 = rund 10,4 Werktage (§ 5 BUrlG). Am nächsten 1.1. ist er schon 18, dann gelten wie beim 30-jährigen Kollegen 24 Werktage bei Sechstagewoche (bei Fünftagewoche 20 Arbeitstage), tarifvertraglich oft mehr.
 
 ### Typische IHK-Aufgabenstellungen
 - Wann und wie oft muss der Arbeitgeber in Arbeitssicherheit unterweisen (Erwachsene, Jugendliche)?
@@ -6890,7 +7380,7 @@ Der Arbeitgeber (Gefährdungsbeurteilung, Schutzausrüstung, Unterweisung). Die 
 
 <details>
 <summary>Frage 3: Ein 17-jähriger Azubi soll 9 Stunden pro Tag und bis 22 Uhr arbeiten. Zulässig?</summary>
-Nein. Jugendliche dürfen höchstens 8 Stunden täglich und 40 Stunden wöchentlich arbeiten (§ 8 JArbSchG) und nur zwischen 6 und 20 Uhr beschäftigt werden (§ 14 JArbSchG, Ausnahmen für einzelne Branchen und Altersgruppen). Typisch für eine Ausbildung zum Fachinformatiker greift keine Ausnahme.
+Nein. Jugendliche dürfen höchstens 8 Stunden (bei Ausgleich in derselben Woche 8,5 Stunden) täglich und 40 Stunden wöchentlich arbeiten (§ 8 JArbSchG) und nur zwischen 6 und 20 Uhr beschäftigt werden (§ 14 JArbSchG, Ausnahmen für einzelne Branchen und Altersgruppen). Typisch für eine Ausbildung zum Fachinformatiker greift keine Ausnahme.
 </details>
 
 <details>
@@ -6930,10 +7420,10 @@ Im **Ausbildungsverhältnis** ist die ordentliche Kündigung durch den Betrieb n
 | **Nach der Probezeit**, Berufsaufgabe oder -wechsel (§ 22 Abs. 2 Nr. 2) | **nur der Auszubildende** | **vier Wochen Frist**, ohne festen Endtermin (anders als § 622 BGB), Grund muss angegeben werden |
 
 **Form und Frist (§ 22 Abs. 3 und 4 BBiG):**
-- Die Kündigung muss **schriftlich** erfolgen, die elektronische Form ist ausgeschlossen. Nach der Probezeit sind die **Kündigungsgründe anzugeben**. Schlagworte genügen nicht, nicht genannte Gründe lassen sich nicht nachschieben.
-- Eine Kündigung aus wichtigem Grund ist **unwirksam**, wenn die zugrunde liegenden Tatsachen dem Kündigungsberechtigten **länger als zwei Wochen bekannt** sind (§ 22 Abs. 4 BBiG, ebenso § 626 Abs. 2 BGB). Ein vorgesehenes Güteverfahren vor einer Schlichtungsstelle hemmt die Frist.
+- Die Kündigung muss **schriftlich** erfolgen, die elektronische Form ist ausgeschlossen. Nach der Probezeit sind die **Kündigungsgründe anzugeben**. Schlagworte genügen nicht. Gründe, die im Schreiben fehlen, lassen sich später nicht nachreichen.
+- Eine Kündigung aus wichtigem Grund ist **unwirksam**, wenn die zugrunde liegenden Tatsachen dem Kündigungsberechtigten **länger als zwei Wochen bekannt** sind (§ 22 Abs. 4 BBiG, ebenso § 626 Abs. 2 BGB). Ist ein Güteverfahren (ein Einigungsversuch vor einer Schlichtungsstelle) eingeleitet, ruht die Frist bis zu dessen Ende.
 
-**Beispiel Sparziel:** Ein Betrieb kündigt nach der Probezeit mit der Begründung, man müsse Geld sparen. Das ist **kein wichtiger Grund**, die Kündigung ist unwirksam. Betriebswirtschaftliche Gründe rechtfertigen im Ausbildungsverhältnis keine Kündigung.
+**Beispiel Sparziel:** Ein Betrieb kündigt nach der Probezeit mit der Begründung, man müsse Geld sparen. Das ist **kein wichtiger Grund**, die Kündigung ist unwirksam. Betriebswirtschaftliche Gründe rechtfertigen im Ausbildungsverhältnis in der Regel keine Kündigung. Eine Ausnahme kann die Stilllegung des Betriebs sein.
 
 **Beispiele für einen wichtigen Grund:** Diebstahl oder Unterschlagung, Weitergabe von Betriebsgeheimnissen, Gewalt, schwere Sicherheitsverstöße, beharrliche Arbeitsverweigerung, wiederholtes unentschuldigtes Fehlen nach Abmahnung.
 
@@ -6946,16 +7436,18 @@ Im **Ausbildungsverhältnis** ist die ordentliche Kündigung durch den Betrieb n
 - Der **Arbeitnehmer** behält auch nach 20 Jahren die Grundfrist von vier Wochen. Für ihn darf keine längere Frist vereinbart werden als für den Arbeitgeber (Abs. 6).
 - **Probezeit im Arbeitsverhältnis:** bei vereinbarter Probezeit (höchstens sechs Monate) gilt eine Frist von **zwei Wochen** (Abs. 3). Das ist nicht die Probezeit der Ausbildung.
 
+⚠️ **Typische Falle: vier Wochen sind nicht ein Monat.** Die Grundfrist beträgt 28 Tage zum 15. oder Monatsende. Erst ab zwei Jahren Betriebszugehörigkeit gilt für den Arbeitgeber **ein Monat zum Monatsende**.
+
 **Außerordentliche Kündigung (§ 626 BGB):**
-- Sie setzt einen **wichtigen Grund** voraus: Tatsachen, aufgrund derer die Fortsetzung bis zum Ablauf der Frist **unzumutbar** ist, nach Abwägung der Interessen beider Seiten (Abs. 1).
-- Sie muss **innerhalb von zwei Wochen** ab Kenntnis der maßgebenden Tatsachen erklärt werden (Abs. 2). Der Grund ist dem anderen Teil auf Verlangen unverzüglich schriftlich mitzuteilen.
+- Sie setzt einen **wichtigen Grund** voraus: Es liegen Tatsachen vor, die eine Fortsetzung bis zum Ablauf der Kündigungsfrist **unzumutbar** machen. Dabei werden die Interessen beider Seiten abgewogen (Abs. 1).
+- Sie muss **innerhalb von zwei Wochen** ab Kenntnis der maßgebenden Tatsachen erklärt werden (Abs. 2). Das ist eine Frist zum **Erklären**, keine Kündigungsfrist: Die Kündigung wirkt sofort mit dem Zugang. Der Grund ist dem anderen Teil auf Verlangen unverzüglich schriftlich mitzuteilen.
 
 **Kündigungsschutzgesetz (KSchG), Grundzüge:**
 - gilt für Arbeitsverhältnisse, die länger als **sechs Monate** bestehen (§ 1 Abs. 1), in Betrieben mit **mehr als zehn Arbeitnehmern** (§ 23 Abs. 1, Auszubildende zählen nicht mit),
-- die Kündigung muss **sozial gerechtfertigt** sein: **personenbedingt** (z. B. dauernde Krankheit), **verhaltensbedingt** (Pflichtverletzung, in der Regel nach Abmahnung) oder **betriebsbedingt** (dringende betriebliche Erfordernisse, mit sozialer Auswahl) (§ 1 Abs. 2),
+- die Kündigung muss **sozial gerechtfertigt** sein, also auf einem von drei anerkannten Gründen beruhen: **personenbedingt** (z. B. dauernde Krankheit), **verhaltensbedingt** (Pflichtverletzung, in der Regel nach Abmahnung) oder **betriebsbedingt** (dringende betriebliche Erfordernisse, mit sozialer Auswahl nach Betriebszugehörigkeit, Alter, Unterhaltspflichten und Schwerbehinderung) (§ 1 Abs. 2 und 3),
 - Klage gegen die Kündigung binnen **drei Wochen** nach Zugang (§ 4 KSchG).
 
-Das KSchG gilt **nicht für das Berufsausbildungsverhältnis**, dort schützt § 22 BBiG.
+Dieser allgemeine Kündigungsschutz (§ 1 KSchG) gilt **nicht für das Berufsausbildungsverhältnis**, dort schützt § 22 BBiG.
 
 **Betriebsrat und Sonderkündigungsschutz:** Besteht ein Betriebsrat, muss er **vor jeder Kündigung angehört** werden, sonst ist sie unwirksam (§ 102 BetrVG, Abschnitt 8.5). Besonderen Schutz haben u. a. Schwangere, Schwerbehinderte, Betriebsratsmitglieder und Beschäftigte in Elternzeit.
 
@@ -6975,7 +7467,7 @@ Das KSchG gilt **nicht für das Berufsausbildungsverhältnis**, dort schützt §
 
 **Beispiel Unpünktlichkeit:** Ein Auszubildender kommt in zwei Monaten dreimal 15 Minuten zu spät. Ohne vorherige Abmahnung ist eine fristlose Kündigung in der Regel unwirksam. Eine ordentliche Kündigung mit zwei Wochen Frist steht dem Betrieb nach der Probezeit gar nicht offen.
 
-**Beispiel dreimal unentschuldigt gefehlt plus Widerspruch gegen Anweisungen:** Zuerst Abmahnung mit konkreter Beschreibung des Verhaltens und Warnung. Wiederholt sich das Verhalten, kann der Betrieb schriftlich unter Angabe der Gründe außerordentlich kündigen, innerhalb der Zwei-Wochen-Frist ab Kenntnis. Der Auszubildende kann sich bei JAV, Betriebsrat und Ausbildungsberatung beraten lassen, vor einer Klage gegebenenfalls den Schlichtungsausschuss anrufen und die Abmahnung inhaltlich angreifen (z. B. weil die Fehlzeiten krankheitsbedingt und attestiert waren).
+**Beispiel dreimal unentschuldigt gefehlt und Anweisungen nicht befolgt:** Zuerst mahnt der Betrieb ab: Er beschreibt das Verhalten konkret und warnt vor der Kündigung. Wiederholt sich das Verhalten, kann der Betrieb schriftlich unter Angabe der Gründe außerordentlich kündigen, innerhalb der Zwei-Wochen-Frist ab Kenntnis. Der Auszubildende kann sich bei JAV, Betriebsrat und Ausbildungsberatung beraten lassen, vor einer Klage gegebenenfalls den Schlichtungsausschuss anrufen und die Abmahnung inhaltlich angreifen (z. B. weil die Fehlzeiten krankheitsbedingt und attestiert waren).
 
 ### Praxisbeispiel
 Ein Auszubildender will nach acht Monaten (die Probezeit ist vorbei) in einen anderen Beruf wechseln. Er kündigt schriftlich, unterschrieben, mit vier Wochen Frist und Angabe des Grundes (Wechsel des Berufs). Einen festen Termin wie den 15. oder das Monatsende braucht er nicht. Der Betrieb hätte nur bei einem wichtigen Grund kündigen können. Ein Kollege im Arbeitsverhältnis, sechs Jahre im Betrieb, kündigt mit der Grundfrist von vier Wochen zum 15. oder Monatsende, sein Arbeitgeber müsste ihm dagegen mit zwei Monaten Frist zum Monatsende kündigen. Eine Mitarbeiterin, die Konstruktionspläne an einen Konkurrenten weitergibt, wird mündlich entlassen und bekommt danach eine E-Mail. Beides ist unwirksam, nötig ist ein unterschriebenes Kündigungsschreiben.
@@ -7056,7 +7548,7 @@ AP2 / WiSo, für AP1 nicht prüfungsrelevant. Fragenkomplex 08 (Katalogstelle T2
 - **Wer wählt, wer ist wählbar?** Wahlberechtigt sind Arbeitnehmer ab 16 Jahren (§ 7 BetrVG, seit dem Betriebsrätemodernisierungsgesetz 2021). Wählbar sind Wahlberechtigte ab 18 Jahren, die dem Betrieb seit sechs Monaten angehören (§ 8 BetrVG).
 - **Amtszeit:** vier Jahre (§ 21 BetrVG); die regulären Wahlen finden alle vier Jahre zwischen dem 1. März und dem 31. Mai statt (§ 13 BetrVG). 2026 war ein solches Wahljahr.
 - **Zahl der Mitglieder** steigt mit der Belegschaftsgröße (§ 9 BetrVG): Bei 5 bis 20 Wahlberechtigten besteht der Betriebsrat aus einer Person, bei 21 bis 50 aus drei.
-- **Abgrenzung:** Der Betriebsrat vertritt **alle** Arbeitnehmer des Betriebs. Er ist **kein** Verhandlungspartner für Tarifverträge (das sind Gewerkschaft und Arbeitgeber, siehe 8.6), sondern schließt **Betriebsvereinbarungen** mit dem Arbeitgeber (§ 77 BetrVG).
+- **Abgrenzung:** Der Betriebsrat vertritt **alle** Arbeitnehmer des Betriebs, auch die Auszubildenden (nicht aber leitende Angestellte, § 5 Abs. 3 BetrVG). Er ist **kein** Verhandlungspartner für Tarifverträge (das sind Gewerkschaft und Arbeitgeber, siehe 8.6), sondern schließt **Betriebsvereinbarungen** mit dem Arbeitgeber (§ 77 BetrVG).
 
 ### Die JAV: Gründung, Wahl, Amtszeit
 
@@ -7070,9 +7562,9 @@ AP2 / WiSo, für AP1 nicht prüfungsrelevant. Fragenkomplex 08 (Katalogstelle T2
 
 - Die JAV vertritt die besonderen Belange der jungen Beschäftigten, vor allem Fragen der Berufsbildung, der Übernahme nach der Ausbildung und des Jugendarbeitsschutzes (§ 70 BetrVG).
 - **Sie hat keine eigenen Mitbestimmungsrechte.** Sie beantragt Maßnahmen **beim Betriebsrat**, überwacht die Einhaltung von Gesetzen und Verträgen zugunsten der jungen Beschäftigten und gibt Anregungen. Sie kann daher auch **keine Betriebsvereinbarungen** abschließen; das tut der Betriebsrat.
-- Die JAV kann an den Sitzungen des Betriebsrats teilnehmen (§ 67 BetrVG). Betrifft ein Beschluss überwiegend junge Beschäftigte, haben die JAV-Vertreter dort Stimmrecht.
-- Das Beratungs- und Mitwirkungsrecht bei der betrieblichen Berufsbildung, etwa zu Ausbildungsinhalten und zur Eignung von Ausbildern, liegt **beim Betriebsrat** (§§ 96 bis 98 BetrVG); die JAV wirkt über ihn mit. Die JAV greift das Thema auf (Ausbildungsinhalte, Qualifikation der Ausbilder), das Recht dazu übt aber der Betriebsrat aus; die Aussage, die JAV berate selbst mit dem Arbeitgeber darüber, ist deshalb falsch.
-- **Freistellung:** Betriebsrat und JAV üben ihr Amt als Ehrenamt aus. Notwendige Gremienarbeit in der Arbeitszeit ist ohne Minderung des Entgelts zu ermöglichen (§ 37 BetrVG, für die JAV über § 65 BetrVG). Eine dauerhafte Vollfreistellung kennt nur der Betriebsrat (§ 38 BetrVG, ab größeren Belegschaften).
+- Die JAV kann zu allen Sitzungen des Betriebsrats einen Vertreter entsenden. Geht es besonders um junge Beschäftigte, darf zu diesem Punkt die ganze JAV teilnehmen (§ 67 BetrVG). Betrifft ein Beschluss überwiegend junge Beschäftigte, haben die JAV-Vertreter dort Stimmrecht.
+- Das Beratungs- und Mitwirkungsrecht bei der betrieblichen Berufsbildung, etwa zu Ausbildungsinhalten und zur Eignung von Ausbildern, liegt **beim Betriebsrat** (§§ 96 bis 98 BetrVG); die JAV wirkt über ihn mit. Die JAV greift das Thema auf (Ausbildungsinhalte, Qualifikation der Ausbilder). Das Recht dazu übt aber der Betriebsrat aus. Falsch ist deshalb die Aussage, die JAV berate selbst mit dem Arbeitgeber darüber.
+- **Freistellung:** Betriebsrat und JAV üben ihr Amt als Ehrenamt aus. Notwendige Gremienarbeit in der Arbeitszeit ist ohne Minderung des Entgelts zu ermöglichen (§ 37 BetrVG, für die JAV über § 65 BetrVG). Eine dauerhafte Vollfreistellung kennt nur der Betriebsrat (§ 38 BetrVG, in der Regel ab 200 Arbeitnehmern).
 - **Schutz:** Mitglieder beider Gremien dürfen wegen ihrer Tätigkeit nicht benachteiligt werden (§ 78 BetrVG). JAV-Mitglieder können nach der Ausbildung unter bestimmten Voraussetzungen die Weiterbeschäftigung verlangen (§ 78a BetrVG).
 
 | Merkmal | Betriebsrat | JAV |
@@ -7090,11 +7582,13 @@ Das Gesetz kennt nicht nur eine Mitbestimmung, sondern abgestufte Rechte:
 
 1. **Echte Mitbestimmung (soziale Angelegenheiten, § 87 BetrVG).** Der Arbeitgeber kann nicht allein entscheiden; es ist eine Einigung nötig. Typische Felder: Beginn und Ende der täglichen Arbeitszeit **einschließlich der Pausen** und Verteilung auf die Wochentage (Nr. 2), die **vorübergehende** Verkürzung oder Verlängerung der betriebsüblichen Arbeitszeit (Nr. 3), technische Einrichtungen zur Leistungs- und Verhaltenskontrolle (Nr. 6), Regelungen zur Unfallverhütung und zum Gesundheitsschutz (Nr. 7), Fragen der betrieblichen Lohngestaltung (Nr. 10). Gilt für die Frage schon eine gesetzliche oder tarifliche Regelung, bleibt für die Mitbestimmung kein Raum.
    - Kommt keine Einigung zustande, entscheidet die **Einigungsstelle** (§ 76 BetrVG): gleich viele Beisitzer beider Seiten und ein unparteiischer Vorsitzender. Ihr Spruch ersetzt die Einigung (§ 87 Abs. 2 BetrVG).
-   - **Folge bei Verstoß:** Eine Maßnahme, die der Arbeitgeber ohne die erforderliche Beteiligung einseitig anordnet, ist unwirksam (Theorie der Wirksamkeitsvoraussetzung). Die bisherigen Bedingungen gelten weiter.
-2. **Anhörung vor jeder Kündigung (§ 102 BetrVG).** Der Betriebsrat muss vor **jeder** Kündigung angehört werden; auch bei Auszubildenden und in der Probezeit. Eine Kündigung ohne ordnungsgemäße Anhörung ist unwirksam. Der Betriebsrat kann Bedenken oder Widerspruch äußern; ein echtes Vetorecht, das die Kündigung allein verhindert, hat er damit nicht.
-3. **Information und Beratung bei wirtschaftlichen Angelegenheiten.** Bei Investitionen, Betriebsänderungen und geplanten Schließungen wird der Betriebsrat (bei Unternehmen mit mehr als 100 ständig Beschäftigten über den Wirtschaftsausschuss, § 106 BetrVG) unterrichtet und beraten; bei Betriebsänderungen gilt das in Unternehmen mit mehr als 20 wahlberechtigten Arbeitnehmern (§ 111 BetrVG). Einen **Interessenausgleich** kann er nicht erzwingen; einen **Sozialplan** zum Ausgleich wirtschaftlicher Nachteile schon (§ 112 BetrVG).
+   - **Folge bei Verstoß:** Eine Maßnahme, die der Arbeitgeber ohne die erforderliche Beteiligung einseitig anordnet, ist gegenüber den Beschäftigten unwirksam, denn die Beteiligung ist Voraussetzung für die Wirksamkeit (Fachausdruck: Theorie der Wirksamkeitsvoraussetzung). Die bisherigen Bedingungen gelten weiter.
+2. **Anhörung vor jeder Kündigung (§ 102 BetrVG).** Der Betriebsrat muss vor **jeder** Kündigung angehört werden; auch bei Auszubildenden und in der Probezeit. Eine Kündigung ohne ordnungsgemäße Anhörung ist unwirksam. Der Betriebsrat kann Bedenken oder Widerspruch äußern; ein Vetorecht (Recht, die Kündigung allein zu verhindern) hat er damit nicht.
+3. **Information und Beratung bei wirtschaftlichen Angelegenheiten.** Der Arbeitgeber muss informieren und sich beraten, entscheidet aber selbst. Bei **Betriebsänderungen**, etwa einer Schließung, gilt das gegenüber dem Betriebsrat in Unternehmen mit mehr als 20 wahlberechtigten Arbeitnehmern (§ 111 BetrVG). Über die **wirtschaftliche Lage und Investitionen** unterrichtet der Unternehmer in Unternehmen mit mehr als 100 ständig Beschäftigten den Wirtschaftsausschuss, dessen Mitglieder der Betriebsrat bestimmt (§§ 106, 107 BetrVG). Einen **Interessenausgleich** (Einigung, ob, wann und wie die Änderung kommt) kann er nicht erzwingen. Einen **Sozialplan** (Ausgleich der Nachteile, z. B. Abfindungen) kann er in der Regel erzwingen (§ 112 BetrVG).
 
-**Wichtig – was in der Mitte liegt:** Bei **Einstellungen und Versetzungen** (in Unternehmen mit mehr als 20 wahlberechtigten Arbeitnehmern, § 99 BetrVG) kann der Betriebsrat die Zustimmung aus bestimmten gesetzlichen Gründen verweigern; der Arbeitgeber muss sie dann gerichtlich ersetzen lassen. Der Betriebsrat entscheidet aber **nicht allein** über Einstellungen und schon gar nicht über Gehälter im Einzelfall; die Entscheidung bleibt Arbeitgebersache, das Recht ist ein Zustimmungsverweigerungsrecht.
+**Wichtig – was in der Mitte liegt:** Bei **Einstellungen und Versetzungen** (in Unternehmen mit mehr als 20 wahlberechtigten Arbeitnehmern, § 99 BetrVG) kann der Betriebsrat die Zustimmung aus bestimmten gesetzlichen Gründen verweigern; der Arbeitgeber muss die Zustimmung dann beim Arbeitsgericht ersetzen lassen, wenn er bei seinem Plan bleibt. Der Betriebsrat entscheidet aber **nicht allein** über Einstellungen und schon gar nicht über Gehälter im Einzelfall; die Entscheidung bleibt Arbeitgebersache, das Recht ist ein Zustimmungsverweigerungsrecht.
+
+⚠️ **Typische Falle bei den Zahlen:** **5** Arbeitnehmer reichen für die Wahl des Betriebsrats, **mehr als 20** braucht es für die Zustimmung bei Einstellungen (§ 99) und die Beratung bei Betriebsänderungen (§ 111), **mehr als 100** für den Wirtschaftsausschuss (§ 106). Die Anhörung vor Kündigungen (§ 102) gilt in jedem Betrieb mit Betriebsrat.
 
 ### Praxisbeispiel
 
@@ -7121,7 +7615,7 @@ Zweites Beispiel (Bramstedter Fördertechnik GmbH, 60 Personen, davon 12 Auszubi
 - **Betriebsrat: alle, 4 Jahre, im Frühjahr. JAV: die Jungen, 2 Jahre, im Herbst.**
 - **Die JAV wird gewählt, nicht ernannt – und sie hat keine eigene Mitbestimmung.** Sie geht über den Betriebsrat.
 - **Betriebsvereinbarung = Betriebsrat. Tarifvertrag = Gewerkschaft.**
-- **Mitbestimmung (§ 87) > Anhörung (§ 102) > Information.** Ohne Anhörung ist die Kündigung unwirksam.
+- **Vom stärksten zum schwächsten Recht: Mitbestimmung (§ 87), Anhörung (§ 102), Information.** Ohne Anhörung ist die Kündigung unwirksam.
 - **Pausen und Lage der Arbeitszeit sind echte Mitbestimmung; die Betriebszeitung ersetzt keine Einigung.**
 
 ### Selbsttest
@@ -7138,7 +7632,7 @@ Wahlberechtigt sind die Arbeitnehmer unter 18 und alle Auszubildenden (ohne Alte
 
 <details>
 <summary>Frage 3: Darf die JAV allein eine Betriebsvereinbarung mit dem Arbeitgeber schließen? Was kann sie stattdessen tun?</summary>
-Nein. Sie hat keine eigenen Mitbestimmungsrechte. Sie beantragt Maßnahmen beim Betriebsrat, überwacht Schutzvorschriften, nimmt an dessen Sitzungen teil und hat Stimmrecht, wenn ein Beschluss überwiegend junge Beschäftigte betrifft (§§ 67, 70 BetrVG). Betriebsvereinbarungen schließt der Betriebsrat (§ 77 BetrVG).
+Nein. Sie hat keine eigenen Mitbestimmungsrechte. Sie beantragt Maßnahmen beim Betriebsrat, überwacht Schutzvorschriften, entsendet einen Vertreter in dessen Sitzungen (bei Punkten, die besonders junge Beschäftigte betreffen, nimmt die ganze JAV teil) und hat Stimmrecht, wenn ein Beschluss überwiegend junge Beschäftigte betrifft (§§ 67, 70 BetrVG). Betriebsvereinbarungen schließt der Betriebsrat (§ 77 BetrVG).
 </details>
 
 <details>
@@ -7166,9 +7660,9 @@ AP2 / WiSo, für AP1 nicht prüfungsrelevant. Fragenkomplex 08 (Katalogstelle T2
 ### Tarifautonomie und Tarifvertragsparteien
 
 - **Tarifautonomie** heißt: Gewerkschaften und Arbeitgeber(verbände) regeln Löhne und Arbeitsbedingungen **selbst**, ohne dass der Staat sie festlegt. Verfassungsgrundlage ist die Koalitionsfreiheit in Art. 9 Abs. 3 GG: das Recht, zur Wahrung und Förderung der Arbeits- und Wirtschaftsbedingungen Vereinigungen zu bilden.
-- Der Staat setzt nur Untergrenzen, zum Beispiel den gesetzlichen Mindestlohn (MiLoG), Höchstgrenzen der Arbeitszeit (ArbZG) und die Mindestausbildungsvergütung (§ 17 BBiG).
+- Der Staat setzt nur einen Mindestschutz: den gesetzlichen Mindestlohn (MiLoG), die Höchstgrenzen der Arbeitszeit (ArbZG) und die Mindestausbildungsvergütung (§ 17 BBiG).
 - **Tarifvertragsparteien** sind Gewerkschaften, einzelne Arbeitgeber und Vereinigungen von Arbeitgebern (§ 2 TVG). Der **Betriebsrat ist keine Tarifpartei.** Er verhandelt nicht über Tarifverträge, sondern schließt Betriebsvereinbarungen (8.5).
-- Ein Tarifvertrag ist eine schriftliche Vereinbarung (§ 1 TVG). Sein **normativer Teil** enthält Rechtsnormen über Inhalt, Abschluss und Beendigung von Arbeitsverhältnissen, der **schuldrechtliche Teil** Pflichten der Parteien untereinander, zum Beispiel die Friedenspflicht.
+- Ein Tarifvertrag ist eine schriftliche Vereinbarung (§ 1 TVG). Sein **normativer Teil** wirkt wie ein Gesetz für die einzelnen Arbeitsverhältnisse (Inhalt, Abschluss, Beendigung). Der **schuldrechtliche Teil** regelt die Pflichten der Vertragsparteien untereinander, zum Beispiel die Friedenspflicht.
 
 ### Arten und Inhalte
 
@@ -7187,33 +7681,35 @@ Nach Gegenstand unterscheidet man **Manteltarifvertrag** (allgemeine Arbeitsbedi
 Der Tarifvertrag gilt **nicht für alle** Beschäftigten oder Betriebe einer Branche, sondern für die **tarifgebundenen**:
 
 - **Tarifgebunden** sind die Mitglieder der Tarifvertragsparteien und der Arbeitgeber, der selbst Partei eines Haustarifvertrags ist (§ 3 Abs. 1 TVG). Der Tarifvertrag wirkt dann **unmittelbar und zwingend** (§ 4 Abs. 1 TVG): Er gilt direkt für das Arbeitsverhältnis, ohne dass der Arbeitsvertrag ihn erwähnen muss.
-- Beide Seiten müssen gebunden sein: der Betrieb über die Verbandsmitgliedschaft **und** der Beschäftigte über die Gewerkschaftsmitgliedschaft. Fehlt eine Seite, besteht keine unmittelbare Tarifwirkung.
-- **Allgemeinverbindlicherklärung (AVE, § 5 TVG):** Auf gemeinsamen Antrag der Tarifvertragsparteien kann das Bundesarbeitsministerium im Einvernehmen mit dem Tarifausschuss, wenn es im öffentlichen Interesse geboten erscheint, einen Tarifvertrag für allgemeinverbindlich erklären; er erfasst dann auch Außenseiter im Geltungsbereich. Das ist die Ausnahme, nicht die Regel.
+- Beide Seiten müssen gebunden sein: der Betrieb über die Verbandsmitgliedschaft (oder als Partei eines Haustarifvertrags) **und** der Beschäftigte über die Gewerkschaftsmitgliedschaft. Fehlt eine Seite, besteht keine unmittelbare Tarifwirkung.
+- **Allgemeinverbindlicherklärung (AVE, § 5 TVG):** Das Bundesarbeitsministerium kann einen Tarifvertrag für allgemeinverbindlich erklären. Dafür müssen die Tarifvertragsparteien es gemeinsam beantragen, der Tarifausschuss muss zustimmen (Einvernehmen), und es muss im öffentlichen Interesse geboten sein. Der Tarifvertrag gilt dann im Geltungsbereich auch für Außenseiter, also für nicht gebundene Betriebe und Beschäftigte. Das ist die Ausnahme, nicht die Regel.
 - **Weitere Wege zum Tarif:** Der Arbeitsvertrag kann auf den Tarifvertrag verweisen (Bezugnahmeklausel); viele tarifgebundene Betriebe wenden ihn so auch auf Nichtmitglieder an. Dann gilt er kraft Vertrag, nicht kraft Gesetzes.
-- **Austritt aus dem Verband** befreit nicht von einem laufenden Tarifvertrag: Die Bindung bleibt bis zu dessen Ende bestehen (§ 3 Abs. 3 TVG). Danach wirken die Tarifnormen nach, bis eine andere Abmachung sie ersetzt (§ 4 Abs. 5 TVG, Nachwirkung).
+- **Austritt aus dem Verband** befreit nicht von einem laufenden Tarifvertrag: Die Bindung bleibt bis zu dessen Ende bestehen (§ 3 Abs. 3 TVG). Danach gelten die Tarifregeln weiter, bis eine andere Abmachung sie ersetzt (§ 4 Abs. 5 TVG, Nachwirkung).
 - **Ohne Tarifbindung** gilt der Einzelvertrag. Er darf aber nie die gesetzlichen Untergrenzen unterschreiten, etwa Mindestausbildungsvergütung (§ 17 BBiG), Mindestlohn oder gesetzlichen Mindesturlaub. Für Auszubildende gilt zusätzlich: Unterschreitet die Vergütung den einschlägigen Tarif um mehr als 20 Prozent, ist sie in der Regel nicht angemessen (§ 17 Abs. 4 BBiG), auch wenn der Betrieb nicht tarifgebunden ist. Ein Betrieb ohne Tarifbindung ist daher **nicht völlig frei**, aber auch nicht an die höheren Tarifwerte gebunden.
 
 ### Günstigkeitsprinzip: der Tarifvertrag als Untergrenze
 
 - **Abweichungen vom Tarifvertrag sind nur zulässig, wenn sie den Arbeitnehmer besserstellen** oder der Tarifvertrag sie ausdrücklich gestattet (§ 4 Abs. 3 TVG).
-- **Praktisch:** Der Tarifvertrag ist ein Mindeststandard, **keine Obergrenze.** Nach oben darf abgewichen werden, nach unten nicht. Eine ungünstigere Klausel im Arbeitsvertrag ist insoweit unwirksam; der Rest des Vertrags bleibt bestehen.
+- **Praktisch:** Der Tarifvertrag ist ein Mindeststandard, **keine Obergrenze.** Nach oben darf abgewichen werden, nach unten nur, wenn der Tarifvertrag das selbst erlaubt (Öffnungsklausel). Eine nicht erlaubte ungünstigere Klausel im Arbeitsvertrag ist insoweit unwirksam; der Rest des Vertrags bleibt bestehen.
 - **Beispiel:** Tarifvertrag 30 Urlaubstage, Arbeitsvertrag 26 Tage, beide Seiten tarifgebunden → es gelten 30 Tage. Stünden im Arbeitsvertrag 32 Tage, gälten 32. Der gesetzliche Mindesturlaub wäre nur die Untergrenze und spielt hier keine Rolle. Ein Mittelwert oder der Vorrang der jüngeren Vereinbarung gilt im Tarifrecht nicht.
 - **Rangfolge im Überblick:** Gesetz (Mindeststandard) → Tarifvertrag → Betriebsvereinbarung → Arbeitsvertrag; jeweils darf zugunsten der Beschäftigten abgewichen werden. Betriebsvereinbarungen über Entgelt und andere üblicherweise tariflich geregelte Arbeitsbedingungen sind allerdings grundsätzlich ausgeschlossen, wenn ein Tarifvertrag besteht oder üblich ist (Tarifvorrang, § 77 Abs. 3 BetrVG).
+
+⚠️ **Typische Falle:** Erst die **Tarifbindung** prüfen, dann die **Günstigkeit**. Ist nur eine Seite gebunden und gibt es weder AVE noch Bezugnahmeklausel, gilt der Tarifvertrag für das Arbeitsverhältnis nicht, auch wenn er günstiger wäre (Ausnahme: betriebliche Regelungen, § 3 Abs. 2 TVG).
 
 ### Friedenspflicht und Arbeitskampf
 
 - **Friedenspflicht:** Solange ein Tarifvertrag gilt, darf über die darin geregelten Gegenstände **nicht gestreikt** werden, und der Arbeitgeber darf nicht aussperren. Das ist die **relative** Friedenspflicht; sie ist jedem Tarifvertrag eigen. Eine **absolute** Friedenspflicht, die jeden Arbeitskampf ausschließt, müsste ausdrücklich vereinbart werden.
 - **Ende der Friedenspflicht:** Sie endet mit dem Ablauf des Tarifvertrags. In den anschließenden Verhandlungen sind Warnstreiks und weitere Arbeitskämpfe zulässig, soweit das Kampfziel tariflich regelbar ist und die Maßnahmen verhältnismäßig bleiben.
-- **Arbeitskampfmittel:** Streik der Arbeitnehmerseite, Aussperrung der Arbeitgeberseite (als Abwehr, die das Arbeitsverhältnis meist nur suspendiert). Ein Streik wird in der Regel von einer Gewerkschaft getragen; ob eine **Urabstimmung** nötig ist, regelt deren Satzung. Warnstreiks sind kurze, befristete Arbeitsniederlegungen während der Verhandlungen.
-- **Zusammenhang mit der Autonomie:** Mitsprache (Tarifautonomie) wird gegen Planungssicherheit (Friedenspflicht) getauscht: Beschäftigte handeln echte Bedingungen aus, Betriebe können während der Laufzeit mit festen Kosten kalkulieren.
+- **Arbeitskampfmittel:** Streik der Arbeitnehmerseite, Aussperrung der Arbeitgeberseite (meist als Abwehr; das Arbeitsverhältnis ruht dann in der Regel nur, es endet nicht). Ein Streik wird in der Regel von einer Gewerkschaft getragen; ob eine **Urabstimmung** (Abstimmung der Mitglieder über den Streik) nötig ist, regelt deren Satzung. Warnstreiks sind kurze, befristete Arbeitsniederlegungen während der Verhandlungen.
+- **Zusammenhang mit der Autonomie:** Beide Seiten tauschen Mitsprache (Tarifautonomie) gegen Planungssicherheit (Friedenspflicht). Die Gewerkschaft handelt für die Beschäftigten die Bedingungen aus, die Betriebe rechnen während der Laufzeit mit festen Kosten.
 
 ### Praxisbeispiel
 
 Ein Flächentarifvertrag der Metall- und Elektroindustrie sieht 30 Urlaubstage und 2.800 Euro Vergütung für Auszubildende im dritten Ausbildungsjahr vor. Die Kaltenweider Metallbau GmbH ist kein Verbandsmitglied und zahlt 2.500 Euro bei 20 Urlaubstagen. Der Tarifvertrag ist **nicht** für allgemeinverbindlich erklärt.
 
 - Ohne Verbandsmitgliedschaft und ohne AVE besteht keine Tarifbindung. Es gilt der Einzelvertrag.
-- Er darf aber die gesetzlichen Untergrenzen nicht unterschreiten (§ 17 BBiG; gesetzlicher Mindesturlaub). Innerhalb dieser Grenzen sind 2.500 Euro und 20 Tage zulässig; 2.500 Euro liegen weniger als 20 Prozent unter 2.800 Euro (Grenze 2.240 Euro).
-- Wäre der Tarifvertrag für allgemeinverbindlich erklärt oder der Betrieb im Verband, müsste er 30 Tage und 2.800 Euro gewähren.
+- Er darf aber die gesetzlichen Untergrenzen nicht unterschreiten (§ 17 BBiG; gesetzlicher Mindesturlaub). Innerhalb dieser Grenzen sind 2.500 Euro zulässig: Die Grenze liegt bei 80 Prozent des Tarifs, also 2.800 × 0,8 = 2.240 Euro. 20 Tage sind bei Volljährigen mit Fünftagewoche zulässig; Jugendliche haben mehr Urlaub (Abschnitt 8.3).
+- Wäre der Tarifvertrag für allgemeinverbindlich erklärt, müsste der Betrieb 30 Tage und 2.800 Euro gewähren. Wäre der Betrieb nur im Verband, gälte das unmittelbar allein für Auszubildende, die Mitglied der Gewerkschaft sind; für die anderen nur, wenn ihr Vertrag auf den Tarif verweist.
 - **Gegenfall:** Ein IT-Systemhaus im Arbeitgeberverband und eine gewerkschaftlich organisierte Fachkraft mit 26 Urlaubstagen im Vertrag trotz tariflicher 30 Tage → Günstigkeitsprinzip, es gelten 30 Tage.
 
 ### Typische IHK-Aufgabenstellungen
@@ -7243,7 +7739,7 @@ Ein Flächentarifvertrag der Metall- und Elektroindustrie sieht 30 Urlaubstage u
 
 <details>
 <summary>Frage 2: Gilt ein nicht allgemeinverbindlicher Flächentarifvertrag für einen Betrieb, der nicht im Arbeitgeberverband ist?</summary>
-Nein, es besteht keine Tarifbindung (§§ 3, 4, 5 TVG). Es gilt der Einzelvertrag, begrenzt durch die gesetzlichen Untergrenzen (zum Beispiel Mindestausbildungsvergütung, Mindesturlaub; bei Auszubildenden höchstens 20 Prozent unter Tarif, § 17 Abs. 4 BBiG). Der Betrieb kann den Tarifvertrag freiwillig oder per Bezugnahme anwenden.
+Nein, es besteht keine Tarifbindung (§§ 3, 4, 5 TVG). Es gilt der Einzelvertrag, begrenzt durch die gesetzlichen Untergrenzen (zum Beispiel Mindestausbildungsvergütung, Mindesturlaub; bei Auszubildenden in der Regel höchstens 20 Prozent unter Tarif, § 17 Abs. 4 BBiG). Der Betrieb kann den Tarifvertrag freiwillig oder per Bezugnahme anwenden.
 </details>
 
 <details>
@@ -7277,7 +7773,7 @@ Taxonomiestufe 1–3 (Begriffe zuordnen, Fälle prüfen, Namen beurteilen). Die 
 ### Kaufmann, Gewerbebetrieb und Kleingewerbe
 
 Das HGB kennt den **Kaufmann** als Träger besonderer Rechte und Pflichten (Buchführung, Firma, Handelsregister, Prokura möglich,
-strengere Regeln bei Rügepflicht und Form). Kaufmann ist nach § 1 Abs. 1 HGB, wer ein **Handelsgewerbe** betreibt.
+strengere Regeln bei der Rügepflicht, § 377 HGB, dafür weniger Formvorschriften, z. B. ist seine Bürgschaft auch mündlich wirksam, § 350 HGB). Kaufmann ist nach § 1 Abs. 1 HGB, wer ein **Handelsgewerbe** betreibt.
 
 Ein **Gewerbebetrieb** liegt vor, wenn die Tätigkeit
 - **selbstständig** ausgeübt wird (nicht als Arbeitnehmer),
@@ -7288,7 +7784,7 @@ Ein **Gewerbebetrieb** liegt vor, wenn die Tätigkeit
 
 Nach § 1 Abs. 2 HGB gilt jeder Gewerbebetrieb als Handelsgewerbe – **außer** er erfordert nach Art oder Umfang keinen
 kaufmännisch eingerichteten Geschäftsbetrieb. Solche Betriebe heißen **Kleingewerbe**. Die Vermutung spricht also für den Kaufmann;
-wer sich auf das Kleingewerbe beruft, muss es darlegen.
+wer sich auf das Kleingewerbe beruft, muss das begründen und beweisen.
 
 ### Der Istkaufmann (§ 1 HGB)
 
@@ -7299,14 +7795,14 @@ Handelsregister anzumelden (§ 29 HGB).
 ### Kaufmännisch eingerichteter Geschäftsbetrieb – Gesamtbetrachtung
 
 Ob ein **kaufmännisch eingerichteter Geschäftsbetrieb** erforderlich ist, entscheidet eine **Gesamtbetrachtung von Art und Umfang**.
-Das HGB nennt **keine festen Schwellenwerte** – weder für Umsatz noch für Mitarbeiter. Typische **Indizien**:
+Das HGB nennt **keine festen Schwellenwerte** – weder für Umsatz noch für Mitarbeiter. Typische **Indizien** (Anzeichen, die zusammen ein Bild ergeben):
 
 | Indiz | spricht für kaufmännische Einrichtung | spricht für Kleingewerbe |
 |---|---|---|
 | Geschäftsvorfälle | viele, vielfältig, laufend | wenige, einfach |
 | Buchführungsbedarf | geordnete Buchführung mit Bilanz nötig | Kassenbuch reicht |
 | Organisation | Verwaltung, Ablage, Schriftverkehr, Personal | Inhaber erledigt alles allein |
-| Lager und Kredit | Lagerhaltung, Kreditgeschäfte, Debitoren | keine |
+| Lager und Kredit | Lagerhaltung, Kreditgeschäfte, Debitoren (Kunden mit offenen Rechnungen) | keine |
 | Größe | hoher Umsatz, mehrere Mitarbeiter, mehrere Standorte | kleiner Umsatz, keine Mitarbeiter |
 
 ⚠️ **Typischer Fehler in der Klausur:** eine Umsatz- oder Mitarbeitergrenze nennen. Die Größe ist ein Indiz unter mehreren,
@@ -7320,7 +7816,7 @@ Firma ins Handelsregister eintragen. **Erst durch die Eintragung** ist er Kaufma
 (rechtsbegründend). Ohne Eintragung bleibt er **Nichtkaufmann** und unterliegt den Sonderregeln des HGB nicht.
 Für Land- und Forstwirtschaft gibt es eine ähnliche Wahlmöglichkeit (§ 3 HGB).
 
-Wer als Kleingewerbetreibender eingetragen ist, wird nach § 5 HGB als Kaufmann behandelt; auch das beruht auf der Eintragung.
+Ist die Firma eines Gewerbes eingetragen, zählt der Einwand nicht mehr, es sei nur ein Kleingewerbe: Wer sich auf die Eintragung beruft, darf den Inhaber als Kaufmann behandeln (§ 5 HGB).
 
 ### Der Formkaufmann (§ 6 HGB)
 
@@ -7359,7 +7855,7 @@ bürgerlichen Namen.
 | Firmenart | Bildung | Beispiel |
 |---|---|---|
 | **Personenfirma** | Name eines oder mehrerer Inhaber | Hilde Brandt e.K. |
-| **Sachfirma** | Gegenstand des Unternehmens | Nordlicht Netzwerktechnik GmbH |
+| **Sachfirma** | Gegenstand des Unternehmens | Kieler Netzwerktechnik GmbH |
 | **Fantasiefirma** | frei erfundener Name | Lumavio GmbH |
 | **Mischfirma** | Kombination daraus | Brandt Systemhaus GmbH (Name + Gegenstand) |
 
@@ -7426,6 +7922,8 @@ Das Register ist in zwei Abteilungen gegliedert:
 Am Kürzel der Nummer erkennt man die Abteilung und damit die Rechtsformgruppe (Personenunternehmen oder Kapitalgesellschaft); welche
 Rechtsform es genau ist, zeigt die Firma mit ihrem Zusatz.
 
+⚠️ **Typische Falle:** Die **GmbH & Co. KG** steht in Abteilung **A**, denn sie ist eine KG. Ihre Komplementärin, die GmbH, hat zusätzlich einen eigenen Eintrag in Abteilung **B**.
+
 **Inhalt eines Registerauszugs** (Beispiel, frei erfunden):
 
 | Feld | Eintrag |
@@ -7449,7 +7947,7 @@ Aus dem Auszug liest man:
 ### Haftung des e.K.
 
 Der eingetragene Kaufmann ist **keine juristische Person**, sondern eine **natürliche Person**. Die Firma (z. B. Hilde Brandt e.K.)
-ist nur ihr Handelsname und **kein eigenes Rechtssubjekt und kein Haftungsschild**. Verpflichtungen aus dem Betrieb treffen
+ist nur ihr Handelsname und **kein eigenes Rechtssubjekt** (sie kann selbst nichts besitzen oder schulden) **und kein Haftungsschild**. Verpflichtungen aus dem Betrieb treffen
 daher den Inhaber persönlich:
 
 - **unbeschränkt** (der Höhe nach unbegrenzt) und **unmittelbar** (kein Gesellschaftsvermögen, das vorher haften müsste),
@@ -7466,7 +7964,7 @@ bei Firmenkunden gewinnen will, meldet sie ihre Firma zur Eintragung an (Voss IT
 **Kannkaufmann** – die Eintragung ist konstitutiv. Drei Jahre später beschäftigt sie acht Mitarbeitende, handelt mit
 Lizenzen und braucht Buchführung mit Bilanz: Sie ist jetzt **Istkauffrau** nach § 1 HGB, und die Eintragung wirkt nur noch
 feststellend. Gründet sie später die Voss IT Solutions GmbH, ist die GmbH **Formkaufmann** (Handelsregister **HRB**), und
-Voss haftet mit der GmbH nicht mehr mit dem Privatvermögen.
+für neue Schulden der GmbH haftet nur das Gesellschaftsvermögen. Für ihre alten Schulden als e.K. haftet Voss weiter persönlich.
 
 ### Typische IHK-Aufgabenstellungen
 
@@ -7545,8 +8043,9 @@ Taxonomiestufe 1–4 (Merkmale zuordnen, Rechtsformen vergleichen und für einen
 Die **Rechtsform** legt fest, **wer das Unternehmen trägt, wer haftet, wer leitet und wie viel Kapital nötig ist**.
 Man unterscheidet:
 
-- **Personenunternehmen** (e.K., OHG, KG): keine juristische Person (Ausnahme: OHG und KG sind rechtsfähig, aber ihre
-  persönlich haftenden Gesellschafter haften mit); persönliche Haftung; kein Mindestkapital.
+- **Personenunternehmen** (e.K., OHG, KG): keine juristische Person; mindestens eine Person haftet persönlich; kein
+  Mindestkapital. OHG und KG können zwar selbst Verträge schließen und klagen (sie sind rechtsfähig), ihre persönlich haftenden
+  Gesellschafter haften aber mit.
 - **Kapitalgesellschaften** (GmbH, UG, AG): **juristische Person** mit eigenem Vermögen; Haftung nur mit dem
   **Gesellschaftsvermögen**; Mindestkapital.
 
@@ -7566,7 +8065,8 @@ Einlage (§ 13 Abs. 2 GmbHG). Bei OHG und KG gilt § 126 HGB (OHG) bzw. § 171 H
 
 Die **offene Handelsgesellschaft (OHG)** ist eine Gesellschaft von **mindestens zwei Gesellschaftern**, die ein Handelsgewerbe
 unter gemeinsamer Firma betreiben. **Alle** Gesellschafter haften den Gläubigern **unbeschränkt, persönlich und gesamtschuldnerisch**
-(§ 126 HGB). Alle sind grundsätzlich gleichberechtigt zur Geschäftsführung und Vertretung berufen.
+(§ 126 HGB). Gesamtschuldnerisch (auch: solidarisch) heißt: Der Gläubiger darf die ganze Summe von einem einzigen Gesellschafter
+verlangen; dieser holt sich den Anteil der anderen intern zurück. Alle sind grundsätzlich gleichberechtigt zur Geschäftsführung und Vertretung berufen.
 
 Die **Kommanditgesellschaft (KG)** hat zwei Arten von Gesellschaftern (§ 161 HGB): mindestens einen **Komplementär**
 (Vollhafter) und mindestens einen **Kommanditisten** (Teilhafter).
@@ -7577,7 +8077,7 @@ Leitgedanke: **Wer das Risiko trägt, entscheidet – wer nur Geld gibt, kontrol
 
 | | **Komplementär** | **Kommanditist** |
 |---|---|---|
-| **Haftung** | unbeschränkt, unmittelbar, mit Privatvermögen | nur bis zur im Register eingetragenen **Hafteinlage** (§ 171 HGB); nach voller Leistung keine weitere Haftung |
+| **Haftung** | unbeschränkt, unmittelbar, mit Privatvermögen | nur bis zur im Register eingetragenen **Hafteinlage** (§ 171 HGB); hat er sie voll eingezahlt und nicht zurückbekommen, haftet er nicht weiter (§ 172 Abs. 4 HGB). Beispiel: 10.000 EUR eingetragen, 6.000 EUR eingezahlt, also noch 4.000 EUR persönliche Haftung |
 | **Geschäftsführung** | ja | **ausgeschlossen** (§ 164 HGB) |
 | **Vertretung nach außen** | ja – nur er kann die KG verpflichten | **keine Vertretungsmacht** |
 | **Rechte trotzdem** | – | **Zustimmungsrecht** bei außergewöhnlichen Geschäften (§§ 164, 116 Abs. 2 HGB), **Kontrollrecht** (Einsicht in den Jahresabschluss, § 166 HGB), Mitwirkung bei Grundlagengeschäften |
@@ -7602,6 +8102,8 @@ Die **GmbH** (Gesellschaft mit beschränkter Haftung) ist eine **juristische Per
   **Unternehmensregister** (DiRUG); kleine
   Gesellschaften dürfen erleichterte Angaben machen.
 
+⚠️ **Typische Falle:** **Stammkapital** (GmbH, UG) und **Grundkapital** (AG) nicht vertauschen. Und: 12.500 EUR ist nur die Mindest**einzahlung** bei der Anmeldung, das Stammkapital bleibt 25.000 EUR. Den Rest schulden die Gesellschafter der GmbH.
+
 ### Ein-Personen-GmbH
 
 Eine GmbH kann auch von **nur einer Person** gegründet werden (§ 1 GmbHG). Dann ist sie einziger Gesellschafter, haftet aber
@@ -7616,8 +8118,9 @@ Gründer mit wenig Kapital:
 
 - **Stammkapital ab 1 EUR**, aber unter 25.000 EUR; Haftung wie bei der GmbH auf das Gesellschaftsvermögen beschränkt.
 - **Vollständige Bareinzahlung vor der Anmeldung; Sacheinlagen sind ausgeschlossen.**
-- **Gesetzliche Rücklage:** Jährlich ist **ein Viertel (25 %) des Jahresüberschusses** zurückzulegen, bis das Stammkapital von
-  25.000 EUR erreicht ist (**Thesaurierungspflicht**).
+- **Gesetzliche Rücklage:** Jährlich ist **ein Viertel (25 %) des Jahresüberschusses** zurückzulegen (**Thesaurierungspflicht**, Pflicht zum
+  Ansparen). Ein Verlust aus dem Vorjahr wird vorher abgezogen. Die Pflicht endet erst, wenn das Stammkapital auf mindestens 25.000 EUR
+  **erhöht** ist; eine Rücklage in dieser Höhe allein genügt nicht. Beispiel: 20.000 EUR Jahresüberschuss, also 5.000 EUR Rücklage.
 - **Firma:** Zusatz **UG (haftungsbeschränkt)** (oder Unternehmergesellschaft (haftungsbeschränkt)); als GmbH darf sie sich
   erst nach Kapitalerhöhung auf mindestens 25.000 EUR bezeichnen. Eine **Zwangsumwandlung** nach einem Jahr gibt es nicht.
 - Vereinfachte Gründung per **Musterprotokoll** bei höchstens drei Gesellschaftern und einem Geschäftsführer (§ 2 Abs. 1a GmbHG).
@@ -7625,7 +8128,7 @@ Gründer mit wenig Kapital:
 **Beurteilung:** Die UG passt bei **wenig Startkapital** und gewünschter **Haftungsbeschränkung**. Nachteile: Rücklagenbindung,
 geringe Kapitalausstattung wirkt auf Banken und Lieferanten, voller Buchführungs- und Offenlegungsaufwand einer
 Kapitalgesellschaft. Pauschalaussagen wie immer die beste Rechtsform sind falsch; bei viel Kapital passt die GmbH, bei zwei
-Partnern ohne Haftungsbeschränkung die GbR oder OHG, und wer einen Geldgeber ohne Geschäftsführung will, wählt die KG (der Kommanditist steht im Handelsregister und haftet nach außen
+Partnern ohne Haftungsbeschränkung die GbR oder OHG. Wer einen Geldgeber ohne Geschäftsführung will, wählt die KG (der Kommanditist steht im Handelsregister und haftet nach außen
 bis zur Hafteinlage; die stille Gesellschaft ist etwas anderes).
 
 ### AG
@@ -7649,12 +8152,12 @@ Der Gewinn wird als **Dividende je Aktie** ausgeschüttet; über die Verwendung 
 
 Die Ausgabe neuer Aktien ist eine **Kapitalerhöhung** und damit **Eigenfinanzierung (Beteiligungsfinanzierung)** von außen:
 
-1. **Beschluss der Hauptversammlung** mit mindestens **Dreiviertelmehrheit des vertretenen Grundkapitals** (§ 182 AktG; die
+1. **Beschluss der Hauptversammlung** mit mindestens **Dreiviertelmehrheit des vertretenen Grundkapitals** (der Aktien, die bei der Abstimmung vertreten sind; § 182 AktG; die
    Satzung kann etwas anderes bestimmen).
 2. **Zeichnung** der neuen Aktien und **Einzahlung** (§ 185 AktG).
 3. **Anmeldung und Eintragung** ins Handelsregister; mit der Eintragung ist das Grundkapital erhöht (§§ 188, 189 AktG).
 
-Den Altaktionären steht ein **Bezugsrecht** zu (§ 186 AktG), damit ihr Anteil nicht ungewollt verwässert wird.
+Den Altaktionären steht ein **Bezugsrecht** zu (§ 186 AktG), damit ihr Anteil am Unternehmen nicht ungewollt kleiner wird (Verwässerung).
 
 **Vorteile gegenüber dem Bankkredit:** Es fließt **Eigenkapital statt Fremdkapital** zu – **keine Zinsen, keine Tilgung, keine
 Sicherheiten**, unbefristet verfügbar; die **Eigenkapitalquote steigt**, was spätere Kredite erleichtert. **Nachteile:**
@@ -7667,7 +8170,7 @@ Eigenkapital kostet Einfluss.
 |---|---|---|
 | **e.K.** | zu 100 % an den Inhaber | unbeschränkt, privat |
 | **OHG** | unter den Gesellschaftern nach Vertrag, sonst nach gesetzlicher Regel | alle persönlich |
-| **KG** | Verteilung nach Vertrag; Kommanditist erhält seinen vertraglichen Anteil | Komplementär persönlich, Kommanditist nur mit Einlage |
+| **KG** | Verteilung nach Vertrag; Kommanditist erhält seinen vertraglichen Anteil | Komplementär persönlich, Kommanditist nur bis zur Hafteinlage |
 | **GmbH** | Ausschüttung an die Gesellschafter (§ 29 GmbHG) | nicht persönlich |
 | **AG** | **Dividende je Aktie** | nicht persönlich |
 
@@ -7677,9 +8180,9 @@ Zu **jedem** Kriterium nennt man beide Seiten **und die praktische Folge**:
 
 | Kriterium | Einzelunternehmen | GmbH | Folge für den Gründer |
 |---|---|---|---|
-| **Haftung** | unbeschränkt mit Geschäfts- und Privatvermögen | nur Gesellschaftsvermögen (eigene juristische Person) | Existenzrisiko gegen begrenzten Verlust |
+| **Haftung** | unbeschränkt mit Geschäfts- und Privatvermögen | nur Gesellschaftsvermögen (eigene juristische Person) | Existenzrisiko gegen begrenzten Verlust; Banken verlangen vom GmbH-Gründer aber oft eine private Bürgschaft |
 | **Mindestkapital** | keines | 25.000 EUR, bei Gründung mind. 12.500 EUR eingezahlt | schnelle, billige Gründung gegen gebundenes Kapital, Notar- und Registerkosten |
-| **Publizität** | keine Offenlegung des Jahresabschlusses; als Kleingewerbe nicht einmal Buchführungspflicht nach HGB | Offenlegung des Jahresabschlusses (§ 325 HGB; früher Bundesanzeiger, heute Unternehmensregister; erleichtert für kleine Gesellschaften) | Diskretion gegen Vertrauensvorschuss bei Banken und Großkunden |
+| **Publizität** (Pflicht, Zahlen zu veröffentlichen) | keine Offenlegung des Jahresabschlusses; als Kleingewerbe nicht einmal Buchführungspflicht nach HGB | Offenlegung des Jahresabschlusses (§ 325 HGB; früher Bundesanzeiger, heute Unternehmensregister; erleichtert für kleine Gesellschaften) | Diskretion gegen Vertrauensvorschuss bei Banken und Großkunden |
 
 Ergänzend nennbar: Firma (e.K. gegen GmbH), Gründungsaufwand (Gewerbeanmeldung gegen Notar und Handelsregister), Besteuerung
 (Einkommensteuer gegen Körperschaftsteuer). ⚠️ Die GmbH gilt nicht deshalb als seriöser, weil sie beschränkt haftet, sondern
@@ -7703,7 +8206,7 @@ Frau Keller und Herr Bosch wollen mit **15.000 EUR Startkapital** eine Konstrukt
 Einlage beschränken. Eine **GmbH** ginge nur mit 25.000 EUR Stammkapital, von dem bei der Anmeldung mindestens 12.500 EUR eingezahlt
 sein müssen (§ 7 Abs. 2 GmbHG); den Rest schulden sie der Gesellschaft – bei 15.000 EUR Kapital ist das knapp und riskant. **GbR und OHG** scheiden aus (unbeschränkte persönliche Haftung).
 Naheliegend ist die **UG (haftungsbeschränkt)**: ab 1 EUR gründbar, Haftung auf das Gesellschaftsvermögen. Dafür müssen sie jährlich
-**25 % des Jahresüberschusses** als Rücklage bilden, bis 25.000 EUR erreicht sind, und im Außenverkehr den Zusatz
+**25 % des Jahresüberschusses** als Rücklage bilden, bis das Stammkapital auf mindestens 25.000 EUR erhöht ist, und im Außenverkehr den Zusatz
 **UG (haftungsbeschränkt)** führen. Wächst die Firma, können sie das Stammkapital erhöhen und als GmbH firmieren.
 
 ### Typische IHK-Aufgabenstellungen
@@ -7718,7 +8221,7 @@ Naheliegend ist die **UG (haftungsbeschränkt)**: ab 1 EUR gründbar, Haftung au
 
 ### Merksätze
 
-- **e.K. und OHG: alle persönlich. KG: Komplementär voll, Kommanditist nur mit Einlage.**
+- **e.K. und OHG: alle persönlich. KG: Komplementär voll, Kommanditist nur bis zur Hafteinlage.**
 - **GmbH 25.000 EUR, AG 50.000 EUR, UG ab 1 EUR** – GmbH, UG und AG sind juristische Personen.
 - **OHG und KG brauchen mindestens zwei Gründer; e.K., GmbH, UG und AG gehen auch allein.**
 - **UG: 25 % des Jahresüberschusses in die Rücklage, nur Bareinlagen, Zusatz UG (haftungsbeschränkt).**
@@ -7743,7 +8246,7 @@ eingetragenen Hafteinlage, ist von Geschäftsführung und Vertretung ausgeschlos
 <details>
 <summary>Frage 3: Eine Gründerin hat 4.000 EUR Startkapital und will beschränkt haften. Welche Rechtsform, und was muss sie beachten?</summary>
 **UG (haftungsbeschränkt)** (§ 5a GmbHG): ab 1 EUR, nur Bareinlage, Zusatz im Firmennamen, jährlich **25 % des Jahresüberschusses**
-in die Rücklage, bis 25.000 EUR erreicht sind. Eine Pflicht zur Umwandlung nach einem Jahr gibt es nicht.
+in die Rücklage, bis das Stammkapital auf mindestens 25.000 EUR erhöht ist. Eine Pflicht zur Umwandlung nach einem Jahr gibt es nicht.
 </details>
 
 <details>
@@ -7791,8 +8294,8 @@ Situationen die beste Wahl** – bei Krisen kann Autorität nötig sein.
 
 ### Führungsstil für ein erfahrenes Team
 
-Ein Team **erfahrener Ingenieure**, das **selbstständig** Bauteile entwickeln soll, wird **kooperativ** geführt (bei sehr hohem Reifegrad
-mit Delegation): Die Fachleute werden beteiligt, ihr Wissen und ihre Motivation werden genutzt. **Autoritär** wäre ungeeignet,
+Ein Team **erfahrener Ingenieure**, das **selbstständig** Bauteile entwickeln soll, wird **kooperativ** geführt (bei sehr hohem Reifegrad, also
+viel Können und Wollen, mit Delegation): Die Fachleute werden beteiligt, ihr Wissen und ihre Motivation werden genutzt. **Autoritär** wäre ungeeignet,
 weil es Eigenständigkeit bremst und Kompetenz ungenutzt lässt. **Laissez-faire** birgt bei gemeinsamen Projektzielen die Gefahr
 unkoordinierter Arbeit.
 
@@ -7854,7 +8357,7 @@ Abschnitt 7.4**. Ergänzend gilt für die Vertiefung:
 2. **Aufgabenanalyse:** Zerlegung in Teilaufgaben (Anfrage, Angebot, Produktion, Lieferung).
 3. Weiterzerlegung in **Elementaraufgaben** (Mail schreiben, Preis kalkulieren, Termin prüfen).
 4. **Aufgabensynthese:** Bündelung zu **Stellen** (Sachbearbeiter, Kalkulator, Logistiker).
-5. Ergebnis: **Organigramm** mit Instanzen, Abteilungen und Aufgabenzuordnung.
+5. Ergebnis: **Organigramm** mit Instanzen (Stellen mit Weisungsrecht), Abteilungen und Aufgabenzuordnung.
 
 Die Analyse läuft **top-down** (vom Ganzen zum Einzelnen), die Synthese **bottom-up**. Eine Synthese ohne vorherige Analyse hätte
 keine Aufgaben, die man bündeln könnte; die umgekehrte Reihenfolge ist daher falsch.
@@ -7879,15 +8382,15 @@ Die **Anfrage** des Kunden (z. B. nach Stahlträgern mit Menge und Termin) ist *
 eines Angebots **nicht bestellen**. Ein Vertrag kommt erst durch **Angebot und Annahme** zustande.
 
 Auch **Kataloge, Preislisten, Schaufenster, Webshop-Anzeigen mit Preis** und die **Bitte um ein Angebot** sind nur
-**Aufforderungen zur Angebotsabgabe**. Wer sich unbegrenzt binden würde, müsste auch liefern, wenn der Vorrat erschöpft ist.
+**Aufforderungen zur Angebotsabgabe**. Der Grund: Wäre schon die Anzeige bindend, müsste der Händler jedem Besteller liefern, auch wenn der Vorrat erschöpft ist.
 
 ### Das Angebot als Antrag
 
-Das **Angebot** ist rechtlich ein **Antrag** (§ 145 BGB): eine empfangsbedürftige Willenserklärung, die den Anbieter **bindet**.
+Das **Angebot** ist rechtlich ein **Antrag** (§ 145 BGB): eine Willenserklärung, die erst wirkt, wenn sie beim Empfänger ankommt (empfangsbedürftig), und die den Anbieter **bindet**.
 Es gilt als Antrag, wenn es
 1. an eine **bestimmte Person** gerichtet ist,
 2. dieser **zugegangen** ist und
-3. **vollständig** und ohne Freizeichnung verbindlich ist (Inhalt bestimmt, keine Freizeichnungsklauseln wie freibleibend).
+3. **vollständig** (Ware, Menge und Preis stehen fest) und **verbindlich** ist (keine Freizeichnungsklausel wie „freibleibend“).
 
 Dann ist der Anbieter an sein Angebot gebunden. Die Bindung ist durch Klauseln ausschließbar (siehe nächster Abschnitt).
 
@@ -7907,7 +8410,7 @@ Dann ist der Anbieter an sein Angebot gebunden. Die Bindung ist durch Klauseln a
 verbindlich. Auch zzgl. MwSt. betrifft nur den Preis (Nettobetrag), nicht die Bindung, und eine Lieferfrist von vier Wochen
 regelt die Leistungszeit, nicht die Annahmefrist.
 
-⚠️ **Folge von freibleibend:** Die Rollen kehren sich um. Das Angebot ist unverbindlich, die **Bestellung des Kunden** wird zum
+⚠️ **Typische Falle, Folge von freibleibend:** Die Rollen kehren sich um. Das Angebot ist unverbindlich, die **Bestellung des Kunden** wird zum
 Antrag, den der Anbieter erst noch **annehmen** muss.
 
 ### Bindefrist und Annahme
@@ -7924,7 +8427,8 @@ Wie lange der Antrag gilt, regeln §§ 147, 148 BGB:
 seine Ware verfügen könnte.
 
 Die **Annahme** ist die zustimmende Willenserklärung des Kunden: **fristgerecht und unverändert**. Wer das Angebot mit
-Änderungen annimmt, **lehnt es ab und macht ein neues Angebot** (§ 150 Abs. 2 BGB). Mit der fristgerechten, unveränderten
+Änderungen annimmt, **lehnt es ab und macht ein neues Angebot** (§ 150 Abs. 2 BGB). Auch eine **verspätete** Annahme gilt als neues
+Angebot (§ 150 Abs. 1 BGB); der Anbieter kann es annehmen, muss es aber nicht. Mit der fristgerechten, unveränderten
 Annahme ist der **Vertrag** (Kaufvertrag) zustande gekommen.
 
 ### Praxisbeispiel
@@ -7951,13 +8455,13 @@ sich aus Verantwortung sucht, bekommt eine Aufgabe **delegiert**.
 
 - **Kooperativ motiviert, braucht aber Zeit; autoritär ist schnell, aber demotivierend; situativ ist das Ideal.**
 - **Team-Stil (9,9) ist der Idealfall im Verhaltensgitter; Aufgabe und Mensch sind kein Gegensatz.**
-- **Kann das Können oder das Wollen fehlen? Erst messen, dann führen:** eng führen · qualifizieren · motivieren · delegieren.
+- **Wie steht es um Können und Wollen? Erst klären, dann führen:** eng führen · qualifizieren · motivieren · delegieren.
 - **MbO = Ziele vereinbaren, MbE = nur bei Abweichung, MbD = Aufgabe, Kompetenz und Verantwortung übertragen.**
 - **Erst Analyse, dann Synthese.** Kosiol: Verrichtung, Objekt, Rang, Phase, Zweckbeziehung – nicht der Marktpreis.
 - **Die Anfrage bindet niemanden. Bindung entsteht durch das Angebot (Antrag) und die Annahme.**
 - **Freibleibend, unverbindlich, solange der Vorrat reicht = Freizeichnung; Liefer- und Zahlungsbedingungen binden weiter.**
 - **Bindefrist: Anwesende sofort, Brief etwa eine Woche, gesetzte Frist bis zum Fristablauf.**
-- **Annahme mit Änderung = neues Angebot.**
+- **Annahme mit Änderung oder zu spät = neues Angebot.**
 
 ### Selbsttest
 
@@ -8003,7 +8507,7 @@ Die ersten drei. Lieferung frei Haus (Lieferbedingung) sowie Zahlungsziel und Sk
 <details>
 <summary>Frage 8: Welche Bindefristen gelten, und warum braucht ein Angebot eine Annahmefrist?</summary>
 Unter Anwesenden nur sofort, per Brief etwa eine Woche, mit gesetzter Frist bis zum Fristablauf. Ohne Frist wäre der Anbieter unbegrenzt gebunden und
-könnte nicht anderweitig disponieren.
+könnte die Ware nicht anderweitig verkaufen.
 </details>
 
 ---
@@ -8015,7 +8519,7 @@ könnte nicht anderweitig disponieren.
 | Duales System | Betrieb (Praxis), Berufsschule (Theorie), Kammer überwacht, führt Verzeichnis und errichtet Prüfungsausschüsse; keine Genehmigung von Ausbildungsplänen | Dual = Betrieb plus Schule, Kammer überwacht |
 | Ausbildungsvertrag | Wesentlicher Inhalt in Textform (seit 1.8.2024) spätestens vor Beginn; Eintragung im Verzeichnis der Kammer | Textform, vor Beginn, Kammer |
 | Probezeit | 1 bis 4 Monate (§ 20 BBiG); jederzeit fristlos ohne Grund kündbar | 1 bis 4, fristlos |
-| Berufsschule und Prüfung | Unterricht mit Pausen und Wegezeit angerechnet; langer Berufsschultag (über 5 Std.) einmal pro Woche mit Tagesdurchschnitt; freier Tag vor der schriftlichen Prüfung für alle, kein Lerntage-Anspruch | Pause und Weg zählen, ein Tag vor der Prüfung |
+| Berufsschule und Prüfung | Unterricht mit Pausen und Wegezeit angerechnet; langer Berufsschultag (mehr als 5 Unterrichtsstunden) einmal pro Woche mit Tagesdurchschnitt; freier Tag vor der schriftlichen Prüfung für alle, kein Lerntage-Anspruch | Pause und Weg zählen, ein Tag vor der Prüfung |
 | Gestreckte Prüfung | AP1 20 %, AP2 80 %; Teil 1 ersetzt die Zwischenprüfung | 20 zu 80 |
 | Rechte und Pflichten | Azubi: lernen, Weisungen im Ausbildungsrahmen, Berichtsheft, Geheimhaltung; Betrieb: ausbilden, Mittel kostenlos, freistellen, angemessen vergüten | Nur Aufgaben mit Ausbildungszweck |
 | Berichtsheft | Azubi führt es, Betrieb gibt Zeit und sieht es durch; Zulassungsvoraussetzung zur Abschlussprüfung | Pflicht, nicht freiwillig |
@@ -8029,7 +8533,7 @@ könnte nicht anderweitig disponieren.
 | Betriebsrat (8.5) | Wahl ab 5 ständigen wahlberechtigten Arbeitnehmern (3 wählbar), nicht Pflicht; Amtszeit 4 Jahre; Rechte gestuft: Mitbestimmung (§ 87), Anhörung (§ 102), Information | Betriebsrat: alle, 4 Jahre; Pausen und Arbeitszeitlage = echte Mitbestimmung |
 | JAV (8.5) | Ab 5 Arbeitnehmern unter 18 / Azubis jeden Alters (Grenze 25 für Azubis 2021 gestrichen), setzt Betriebsrat voraus; von den Betroffenen gewählt; 2 Jahre; keine eigene Mitbestimmung, Antrag über den Betriebsrat | JAV: die Jungen, 2 Jahre, gewählt, nie ernannt |
 | Tarifvertrag (8.6) | Tarifautonomie (Art. 9 Abs. 3 GG); Parteien: Gewerkschaft und Arbeitgeber(verband); Flächen- und Haustarif; Bindung für Tarifgebundene oder per AVE | Tarifbindung braucht Mitgliedschaft auf beiden Seiten, sonst gilt der Einzelvertrag |
-| Günstigkeit und Friedenspflicht (8.6) | Abweichung nur zugunsten des Beschäftigten (§ 4 Abs. 3 TVG); relative Friedenspflicht bis Vertragsende, danach Warnstreik möglich | Günstiger geht immer, schlechter nie; Friedenspflicht = Planungssicherheit |
+| Günstigkeit und Friedenspflicht (8.6) | Abweichung nur zugunsten des Beschäftigten oder wenn der Tarifvertrag sie erlaubt (§ 4 Abs. 3 TVG); relative Friedenspflicht bis Vertragsende, danach Warnstreik möglich | Günstiger geht immer, schlechter nur mit Erlaubnis des Tarifvertrags; Friedenspflicht = Planungssicherheit |
 | 8.7 Kaufmann, Firma, Handelsregister | Ist-/Kann-/Formkaufmann; Firma = Handelsname mit Rechtsformzusatz; HRA/HRB | Istkaufmann: Eintragung deklaratorisch, Kannkaufmann: konstitutiv; keine festen Schwellenwerte |
 | 8.8 Rechtsformen | e.K./OHG/KG persönlich, GmbH/UG/AG beschränkt; 25.000 / ab 1 / 50.000 EUR | Wer Risiko trägt, entscheidet; allein gründen ≠ unbeschränkt haften |
 | 8.9 Führung, Organisation, Vertragsanbahnung | Führungsstile, Will-Skill, MbO/MbE/MbD; Kosiol; Anfrage bindet nicht, Antrag bindet | Erst Analyse, dann Synthese; Freibleibend = unverbindlich |

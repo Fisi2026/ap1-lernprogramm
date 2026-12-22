@@ -112,9 +112,16 @@ const NUR_KERN = [
   "lueckentext.luecken:liste | frage (Lücken)", "mehrfach.optionen:liste | loesungIndizes",
   "rechenassistent.schritte:liste | formeln rechenbar (Formel: unbekannte Variable ",
   "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN|N})",
-  /* A30 (30.11.2026, BUILD_LOG 329): mit M02-534 fiel die Stichprobe ({sN|N},{sN|N}); M03-541 rueckt in die ersten 12
-     rechenassistent-Fragen nach und bringt dieselbe Regel mit ({sN},{sN/jahre|N}). */
-  "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN},{sN/jahre|N})",
+  /* Große Prüfung, KX1 (22.12.2026): Die neuen Rechen- und Netzplanfragen rücken in die ersten 12 je Typ. Es sind dieselben
+     Querregeln mit anderen Platzhaltern bzw. Vorgängen; dafür entfiel ({sN},{sN/jahre|N}) von M03-541. */
+  "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN|N},{sN|N})",
+  "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN|N},{sN|N},{sN|N})",
+  "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN|N},{sN|N},{sN|N},{sN+sN*N.N|N})",
+  "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN},{sN},{sN|N})",
+  "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN},{sN},{sN})",
+  "netzplan.gewichte:objekt | gewichte.vorgangSonst (> N, Vielfaches von N,N; fuer A, B, C, D, E)",
+  "netzplan.gewichte:objekt | gewichte.vorgangSonst (> N, Vielfaches von N,N; fuer A, B, C, D, E, F)",
+  "netzplan.vorgaenge:liste | gegeben.B (passt zur Loesung)",
   "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN})",
   "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN},{sN|N})",
   "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN},{sN})",

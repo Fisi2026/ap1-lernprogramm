@@ -5,9 +5,10 @@ cd "$(git rev-parse --show-toplevel)" || exit 1
 D=docs/befunde/pruefung_2026-12; Z=pruefung/2026-12
 W="$(mktemp -d)/puls"; N="$(mktemp)"
 printf 'Große Prüfung: Lebenszeichen\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n' > "$N"
+# shellcheck disable=SC2329  # aufgerufen ueber trap
 weg() { git worktree remove --force "$W" >/dev/null 2>&1; rm -f "$N"; }
 trap weg EXIT
-for i in 1 2 3 4 5; do
+for _ in 1 2 3 4 5; do
   git fetch -q origin "+$Z:refs/remotes/origin/$Z" || { sleep 5; continue; }
   git worktree remove --force "$W" >/dev/null 2>&1
   git worktree add -q --detach "$W" "origin/$Z" || exit 1

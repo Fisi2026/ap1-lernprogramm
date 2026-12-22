@@ -12,7 +12,8 @@
       Fallfragen und fallen durch denselben Filter. Sie stehen namentlich in
       `GLOSSAR_M09_BEGRIFFE`, ihre Definition in `GLOSSAR_TIPS` — eine Quelle fuer
       Tooltip UND Lexikon, so haelt es die alte App ausdruecklich.
-   ⚠️ DIE ABKUERZUNGEN (131) liegen seit N34 T6b in `tabellen/abkuerzungen.ts`
+   ⚠️ UND 56 FACHBEGRIFFE aus Kurs und Pool ohne eigene Frage (`tabellen/fachbegriffe.ts`, 22.12.2026).
+   ⚠️ DIE ABKUERZUNGEN (224) liegen seit N34 T6b in `tabellen/abkuerzungen.ts`
       (vorher `abkuerzungen.js` an der Wurzel). Sie stehen hinter einem Tor: erst nach mehr als
       `CONFIG.gate` beantworteten Fragen. Das ist keine Gaengelei, sondern die
       Regel der alten App (`sGlossar`), und sie gehoert hierher, nicht in den Schirm.
@@ -21,6 +22,7 @@ import { CONFIG } from "./tabellen/konfig.ts";
 import type { Frage } from "@/daten/typen";
 import * as GLOSSAR from "./tabellen/glossar.ts";
 import { ABKUERZUNGEN } from "./tabellen/abkuerzungen.ts";
+import { FACHBEGRIFFE } from "./tabellen/fachbegriffe.ts";
 import type { Lernstand } from "./stand";
 import { anzahlBeantwortet } from "./ziehen";
 
@@ -70,6 +72,7 @@ export interface Klausurquelle {
 export function begriffe(
   alle: readonly Frage[],   /* N37 U1: der Bestand kommt von aussen – `kern/` laedt keinen Pool */
   quelle: Klausurquelle = GLOSSAR,
+  fach: readonly Begriff[] = FACHBEGRIFFE,
 ): Begriff[] {
   const gesehen = new Set<string>();
   const liste: Begriff[] = [];
@@ -90,6 +93,12 @@ export function begriffe(
     if (gesehen.has(k)) continue;
     gesehen.add(k);
     liste.push({ term, def, modul: "M09" });
+  }
+  for (const { term, def, modul } of fach) {
+    const k = term.toLowerCase();
+    if (gesehen.has(k)) continue;
+    gesehen.add(k);
+    liste.push({ term, def, modul });
   }
   liste.sort((a, b) => a.term.localeCompare(b.term, "de"));
   return liste;

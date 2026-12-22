@@ -1,18 +1,19 @@
 var e=/\n(?=#{1,2}\s)/;function t(t=`# AP1-Spickzettel – Die wichtigsten Fakten, Formeln und Merksätze
 
-Kompakte Gesamtzusammenfassung aller Module. Prüfung: „Einrichten eines IT-gestützten Arbeitsplatzes", 90 Minuten, 4 ungebundene Aufgaben, 100 Punkte, 20 % der Gesamtprüfung. **Nicht in AP1:** SQL, RAID, Normalformen, Struktogramm/PAP, WiSo als eigener Bereich.
+Kompakte Gesamtzusammenfassung aller Module. Prüfung: „Einrichten eines IT-gestützten Arbeitsplatzes", 90 Minuten, 4 ungebundene Aufgaben, 100 Punkte, 20 % der Gesamtprüfung. **Nicht in AP1:** SQL, ER-Modell und Normalformen, RAID, Netzwerktopologien, IDS/IPS und DMZ, Struktogramm/PAP, WiSo als eigener Bereich. Was hier trotzdem kurz dazu steht, findest du unten unter „Nur AP2“.
 
 ---
 
 ## Modul 01 – Projektmanagement
 
 **Projektmerkmale:** einmalig, klares Ziel, zeitlich begrenzt, begrenzte Ressourcen, komplex, eigene Organisation.
+**Projektstrukturplan (PSP):** Projekt → Teilprojekte oder Phasen → **Arbeitspakete** (unterste Ebene). Er zeigt, **was** zu tun ist, keine Reihenfolge und keine Dauer.
 
 **Netzplan (Zeitpunkt-Methode):**
-- FAZ (Frühester Anfangszeitpunkt), FEZ = FAZ + Dauer → Vorwärtsrechnung
-- SEZ (Spätester Endzeitpunkt), SAZ = SEZ − Dauer → Rückwärtsrechnung
+- FAZ (Frühester Anfangszeitpunkt), FEZ = FAZ + Dauer → Vorwärtsrechnung; bei mehreren Vorgängern zählt der **größte** FEZ
+- SEZ (Spätester Endzeitpunkt), SAZ = SEZ − Dauer → Rückwärtsrechnung; bei mehreren Nachfolgern zählt der **kleinste** SAZ
 - **GP (Gesamtpuffer) = SAZ − FAZ** (oder SEZ − FEZ)
-- **FP (Freier Puffer) = FAZ(Nachfolger) − FEZ(aktuell)**
+- **FP (Freier Puffer) = FAZ(Nachfolger) − FEZ(aktuell)**; bei mehreren Nachfolgern zählt der **kleinste** FAZ
 - **Kritischer Weg:** alle Vorgänge mit GP = 0 → bestimmt die Projektdauer
 
 **SMART:** Spezifisch, Messbar, Attraktiv/Akzeptiert, Realistisch, Terminiert.
@@ -23,16 +24,16 @@ Kompakte Gesamtzusammenfassung aller Module. Prüfung: „Einrichten eines IT-ge
 - **Überschneidung:** nur bei *gemeinsamen* Zeitabschnitten – Balken, die sich an der Grenze berühren, überschneiden sich **nicht**
 - Gantt zeigt Zeit und Auslastung anschaulich; Puffer und kritischen Weg nur, wenn die Abhängigkeiten bekannt sind (Pfeile oder Text) – berechnet werden sie im **Netzplan**
 
-**Managementtechniken:** **MbO** (Führung über vereinbarte Ziele) · **MbE** (Eingriff nur bei Abweichung) · **MbD** (Aufgabe, Kompetenz *und* Verantwortung delegieren).
-
 **Eisenhower-Matrix** (Wichtigkeit × Dringlichkeit): wichtig+dringend → sofort selbst · wichtig+nicht dringend → terminieren · nicht wichtig+dringend → delegieren · keins von beidem → weglassen.
 **Aufwand-Nutzen-Matrix** (Vorhaben priorisieren): hoher Nutzen+geringer Aufwand → Quick Win · hoher Nutzen+hoher Aufwand → strategisches Projekt · geringer Nutzen+geringer Aufwand → Lückenfüller · geringer Nutzen+hoher Aufwand → vermeiden. **Magisches Dreieck:** Umfang – Zeit – Kosten; wird eine Größe festgelegt, geben die anderen nach.
 
-**Scrum:** Product Owner (WAS, Backlog), Scrum Master (Prozess), Entwicklungsteam (WIE); Sprint (1–4 Wochen), Daily, Review (Produkt), Retrospektive (Prozess). Wasserfall = sequenziell/planbar, Scrum = iterativ/flexibel.
+**Scrum:** Product Owner (WAS, Backlog), Scrum Master (Prozess), Entwicklungsteam (WIE, seit 2020 „Developer“); Sprint (1–4 Wochen), Sprint Planning (was kommt in den Sprint?), Daily, Review (Produkt), Retrospektive (Prozess). Wasserfall = sequenziell/planbar, Scrum = iterativ/flexibel.
 
 **Tuckman:** Forming → Storming → Norming → Performing (→ Adjourning).
 
 **Risiko = Eintrittswahrscheinlichkeit × Schadenshöhe.** Maßnahmen: vermeiden, vermindern, übertragen, akzeptieren.
+
+**Kostenabweichung:** (Ist − Plan) ÷ Plan × 100 %. *12.700 € geplant, 14.100 € Ist → +1.400 € ÷ 12.700 € = +11,0 %.*
 
 **Support-Level:** 1st Level = Annahme + Standardfälle, 2nd = Spezialisten, 3rd = Entwickler/Hersteller.
 
@@ -54,29 +55,44 @@ Kompakte Gesamtzusammenfassung aller Module. Prüfung: „Einrichten eines IT-ge
 **Nutzwertanalyse (DIE Rechenaufgabe!):**
 1. Kriterien festlegen → 2. gewichten (Summe 100 %) → 3. Punkte vergeben (z. B. 1–10) → 4. Punkte × Gewicht → 5. Summe je Alternative → höchste Summe gewinnt.
 
+**Bezugskalkulation:** Listeneinkaufspreis − Rabatt = Zieleinkaufspreis − Skonto = Bareinkaufspreis + Bezugskosten = **Bezugspreis**. Skonto immer vom **Zieleinkaufspreis** rechnen. *5.000 € − 20 % = 4.000 € − 2 % = 3.920 € + 100 € Fracht = 4.020 €.*
+**Skonto oder Zahlungsziel?** Zinssatz im Jahr = Skontosatz ÷ (100 − Skontosatz) × 360 ÷ (Zahlungsziel − Skontofrist) × 100. *2 % in 10 Tagen, sonst 50 Tage: 2 ÷ 98 × 360 ÷ 40 × 100 = 18,4 %.* Ist der Kreditzins niedriger, lohnt sich Skonto auch auf Kredit.
+
+**Anfrage → Angebot:** Die **Anfrage** ist unverbindlich und nennt Grund, Bedarf nach **Menge und Qualität**, Konditionen und Liefertermin. Ablauf beim Anbieter: Eingang bestätigen → Bedarf erheben → Machbarkeit prüfen → kalkulieren → Angebot schreiben (Leistung, Preis, Lieferzeit, Bindefrist) → freigeben und versenden.
+
 **Vertrieb:** direkt (Hersteller → Kunde: hohe Marge, hohe Kosten) vs. indirekt (über Händler: Reichweite, geringere Marge).
 
 **Quellenbewertung (SAU):** Seriosität, Aktualität, Urheber.
+
+**Englisch, leicht verwechselt:** *must not* = darf nicht · *should* = sollte · *not required* = nicht nötig · *actual* = tatsächlich · *eventually* = schließlich · *billion* = Milliarde.
 
 ---
 
 ## Modul 03 – IT-Systeme, Hardware, Wirtschaftlichkeit
 
-**OSI-Modell (7→1):** Anwendung, Darstellung, Sitzung, Transport, Vermittlung (IP), Sicherung (Ethernet/MAC), Bitübertragung. *„Alle Priester Saufen Tequila Nach Der Predigt."*
+**OSI-Modell (7→1):** Anwendung, Darstellung, Sitzung, Transport, Vermittlung (IP), Sicherung (Ethernet/MAC), Bitübertragung. *„Alle Priester Saufen Tequila Nach Der Predigt."* (Application, Presentation, Session, Transport, Network, Data Link, Physical)
 DNS/HTTP/SSH = Schicht 7, TCP/UDP = 4, IP/Router = 3, Switch/MAC = 2.
 **TCP/IP-Modell:** Anwendung (OSI 5–7) · Transport (4) · Internet (3) · Netzzugang (1–2).
 
-**Twisted Pair:** max. **100 m** (90 m fest + Patchkabel), darüber Glasfaser. Cat 5e = 1 Gbit/s · Cat 6 = 1 Gbit/s (10 Gbit/s nur bis ~55 m) · Cat 6a = 10 Gbit/s auf 100 m. Cat 7 = durchgehend geschirmt, 10 Gbit/s bis 100 m. LWL: Singlemode 100+ km, Multimode bis ca. 2 km (günstiger).
+**Twisted Pair:** max. **100 m** (90 m fest + Patchkabel), darüber Glasfaser. Cat 5e = 1 Gbit/s · Cat 6 = 1 Gbit/s (10 Gbit/s nur bis ~55 m) · Cat 6a = 10 Gbit/s auf 100 m. Cat 7 = durchgehend geschirmt, 10 Gbit/s bis 100 m. LWL: Singlemode zweistellige Kilometer (mit passender Optik 100+ km), Multimode einige hundert Meter bis ca. 2 km (günstiger).
 
-**Dateisysteme:** FAT32 (max. 4-GB-Dateien, kompatibel), NTFS (Windows, Rechte/Journaling; unter macOS nur lesbar), APFS (macOS), ext4 (Linux).
+**Dateisysteme:** FAT32 (max. 4-GB-Dateien, kompatibel), exFAT (Dateien über 4 GB, Windows, macOS und Linux, aber keine Zugriffsrechte), NTFS (Windows, Rechte/Journaling; unter macOS nur lesbar), APFS (macOS), ext4 (Linux).
 
-**WLAN:** 802.11n = Wi-Fi 4 (2,4 + 5 GHz), ac = Wi-Fi 5 (nur 5 GHz), ax = Wi-Fi 6 (2,4 + 5 GHz). **6 GHz erst mit Wi-Fi 6E**; alle drei Bänder gleichzeitig erst mit Wi-Fi 7 (802.11be, seit 2024), Kanalbreite bis 320 MHz.
+**WLAN:** 802.11n = Wi-Fi 4 (2,4 + 5 GHz), ac = Wi-Fi 5 (nur 5 GHz), ax = Wi-Fi 6 (2,4 + 5 GHz). **6 GHz erst mit Wi-Fi 6E**; eine Verbindung über mehrere Bänder gleichzeitig erst mit Wi-Fi 7 (802.11be, seit 2024), Kanalbreite bis 320 MHz.
+
+**Cloud:** **IaaS** (nur virtuelle Server, Speicher, Netz; Betriebssystem pflegt der Kunde) → **PaaS** (zusätzlich Betriebssystem und Laufzeitumgebung) → **SaaS** (fertige Anwendung). **DaaS** = ganzer Desktop aus der Cloud. Public (geteilt) · Private (nur ein Unternehmen) · Hybrid (beides).
+**Hardware:** Speicher nach Tempo: Cache → RAM → SSD → HDD; Cache und RAM verlieren den Inhalt ohne Strom. 8 Kerne mit 16 Threads sind **nicht** 16 Kerne.
 
 **Formeln:**
 - **Übertragungszeit = Datenmenge ÷ Übertragungsrate** — Einheiten! 1 Byte = 8 Bit; GB → Mbit: ×8×1000. *Beispiel: 2,5 GB über 50 Mbit/s = 20.000 Mbit ÷ 50 = 400 s ≈ 6:40 min.*
 - **Energie: kWh = (Watt ÷ 1000) × Stunden; Kosten = kWh × Preis.** *150 W × 8 h × 220 Tage = 264 kWh × 0,35 € = 92,40 €/Jahr.*
-- **Wirkungsgrad η = P_ab ÷ P_auf** (80-PLUS-Stufen für Netzteile).
+- **Wirkungsgrad η = P_ab ÷ P_auf** (80-PLUS-Stufen für Netzteile). Rückwärts: **P_auf = P_ab ÷ η**. *450 W ÷ 0,90 = 500 W aus der Steckdose.*
+- **USV: VA = W ÷ Leistungsfaktor**, vorher Reserve aufschlagen. *1.560 W × 1,25 = 1.950 W; 1.950 W ÷ 0,8 ≈ 2.438 VA.*
+- **Bildgröße in Byte = Breite × Höhe × Farbtiefe (Bit) ÷ 8.** *1.920 × 1.080 × 24 ÷ 8 = 6.220.800 Byte ≈ 6,22 MB.*
+- **Präfixe:** dezimal 1 GB = 1.000 MB, binär 1 GiB = 1.024 MiB. Es gilt, was die Aufgabe sagt.
 - **TCO = Anschaffung + Betriebskosten × Jahre + Entsorgung − Restwert.** (Aufgaben ohne Entsorgungsposten rechnen die Kurzform.)
+- **Amortisationszeit = Investition ÷ jährliche Rückflüsse.** *100.000 € ÷ 67.000 € ≈ 1,5 Jahre.*
+- **Break-even-Menge = Fixkosten ÷ (Preis − variable Kosten je Stück)**; beim Vergleich zweier Angebote: Unterschied der Fixkosten ÷ Unterschied der variablen Kosten je Stück.
 
 **Kostenarten:** einmalig (CAPEX) vs. laufend (OPEX); fix vs. variabel. Kauf vs. Leasing vs. Pay-per-Use über Laufzeit vergleichen.
 
@@ -93,18 +109,31 @@ DNS/HTTP/SSH = Schicht 7, TCP/UDP = 4, IP/Router = 3, Switch/MAC = 2.
 **Lastenheft = WAS (Auftraggeber), Pflichtenheft = WIE (Auftragnehmer, verbindlich).**
 
 **Private IPv4-Bereiche (RFC 1918):** 10.0.0.0/8 · 172.16.0.0/12 · 192.168.0.0/16.
-**IPv6:** 128 Bit, hexadezimal; Link-Local fe80::/10. **APIPA 169.254.x.x = kein DHCP erreichbar!**
+**IPv6:** 128 Bit, hexadezimal; Link-Local fe80::/10. **APIPA 169.254.x.x = Verbindung da, aber kein DHCP-Server erreichbar!**
+
+**Subnetting:** geliehene Bits n: 2^n ≥ Zahl der Subnetze · neues Präfix = altes + n · **nutzbare Hosts = 2^(32 − Präfix) − 2** (ohne Netz- und Broadcastadresse).
+| Präfix | Maske endet auf | Subnetze aus /24 | Blockgröße | Hosts |
+|---|---|---|---|---|
+| /25 | .128 | 2 | 128 | 126 |
+| /26 | .192 | 4 | 64 | 62 |
+| /27 | .224 | 8 | 32 | 30 |
+| /28 | .240 | 16 | 16 | 14 |
+
+*Host .135 bei /26: 135 ÷ 64 = 2 Rest 7 → Netzadresse .128, erster Host .129, letzter .190, Broadcast .191.*
 
 **DHCP-Ablauf: DORA** – Discover, Offer, Request, Acknowledge.
 
 **WLAN-Auth:** PSK (gemeinsames Passwort, privat/KMU) vs. Enterprise (802.1X/RADIUS, pro Benutzer, einzeln sperrbar). RADIUS = AAA: Authentifizierung, Autorisierung, Accounting.
+**VPN:** verschlüsselter Tunnel durch das Internet ins Firmennetz (z. B. OpenVPN, WireGuard, IPsec).
+**Ports:** SSH 22 · HTTP 80 · HTTPS 443.
 
 **Konsolenbefehle:** dir/ls, mkdir, del/rm, copy/cp, ipconfig / ip addr, arp, chmod (Linux-Rechte), ping, tracert/traceroute, nslookup.
 
-**Lizenzen:** EULA (Endnutzer), OEM (an Gerät gebunden), GNU GPL (Copyleft: wer eine geänderte Fassung weitergibt, muss den Quellcode offenlegen), Pay-per-Use. UrhG: Schutz entsteht automatisch mit der Schöpfung; das Urheberrecht ist nicht übertragbar, nur Nutzungsrechte (§ 29 UrhG).
+**Lizenzen:** EULA (Endnutzer), OEM (Prüfungen erwarten „an die Hardware gebunden“; rechtlich ist der Weiterverkauf ohne Gerät erlaubt, BGH I ZR 244/97), GNU GPL (Copyleft: wer weitergibt, muss den **Empfängern** den Quellcode zugänglich machen, auch den der eigenen Änderungen; nur intern genutzt: keine Pflicht), Pay-per-Use. UrhG: Schutz entsteht automatisch mit der Schöpfung; das Urheberrecht ist nicht übertragbar, nur Nutzungsrechte (§ 29 UrhG).
 
 **Programmierung:**
-- Compiler (einmal übersetzen, schnell: C/C++) vs. Interpreter (zeilenweise: Python, JS)
+- Compiler (einmal übersetzen, schnell: C/C++) vs. Interpreter (zeilenweise: Python, JS); der **Linker** fügt übersetzte Teile und Bibliotheken zum Programm zusammen
+- **Klasse** = Bauplan, **Objekt** = konkretes Exemplar, **Vererbung** = Unterklasse übernimmt Attribute und Methoden der Oberklasse
 - Schleifen: for/while = kopfgesteuert, do-while = fußgesteuert (läuft mind. 1×)
 - Funktion = Rückgabewert, Prozedur = keiner
 - Sichtbarkeit: + public, − private, # protected
@@ -114,21 +143,19 @@ DNS/HTTP/SSH = Schicht 7, TCP/UDP = 4, IP/Router = 3, Switch/MAC = 2.
 
 **Schreibtischtest:** Tabelle mit einer Spalte je Variable, Zeile für Zeile den Code durchgehen.
 
-**ER-Modell:** Entität (Rechteck), Attribut (Oval), Beziehung (Raute); Kardinalitäten 1:1, 1:n, m:n — **m:n immer über Zwischentabelle auflösen.**
-
 ---
 
 ## Modul 05 – Qualitätssicherung
 
 **QM** = Gesamtsystem, **QS** = Teil davon (prüfen/dokumentieren). **KVP** = kontinuierlicher Verbesserungsprozess.
 
-**Normen:** ISO 9000 (Begriffe), **ISO 9001 (zertifizierbar, Anforderungen)**. Zertifikat: externes Audit, gültig i. d. R. 3 Jahre, jährliche Überwachungsaudits.
+**Normen:** ISO 9000 (Begriffe), **ISO 9001 (zertifizierbar, Anforderungen)**. Die Zertifizierung ist freiwillig: externes Audit, gültig i. d. R. 3 Jahre, jährliche Überwachungsaudits.
 
 **PDCA:** Plan (Ist/Ziel/Maßnahmen) → Do (umsetzen) → Check (messen) → Act (anpassen, standardisieren) → wieder Plan.
 
-**QM-Phasen:** Planung (Ziele) · Lenkung (laufend steuern) · Sicherung (prüfen, **Audit**) · Verbesserung (aus Befunden lernen). **Testfall:** Vorbedingung + Schritte + Soll/Ist; Vorbedingung fehlt → Durchlauf ungültig, wiederholen, beide Läufe protokollieren.
+**QM-Phasen:** Planung (Ziele) · Lenkung (während der Arbeit steuern, sofort eingreifen) · Sicherung (systematisch prüfen, **Audit**) · Verbesserung (aus Befunden lernen). **Testfall:** Vorbedingung + Schritte + Soll/Ist; Vorbedingung fehlt → Durchlauf ungültig, wiederholen, beide Läufe protokollieren.
 
-**Testprotokoll Arbeitsplatz:** Datum, Prüfer, Prüfpunkte (Boot, Netzwerk/Domäne, Peripherie, Software), Ergebnis OK/Fehler, Bemerkung, Unterschrift, Freigabe.
+**Testprotokoll Arbeitsplatz (je Arbeitsplatz eines):** Datum, Prüfer, Raum und Arbeitsplatz-Nummer, Testumgebung, Prüfpunkte (Boot, Netzwerk/Domäne, Peripherie, Software), Ergebnis OK/Fehler, Bemerkung, Unterschrift, Freigabe.
 
 > Merke: „Plan ohne Do ist Theorie, Do ohne Check ist Glücksspiel, Check ohne Act ist sinnlos."
 
@@ -147,11 +174,13 @@ Auch TOM: **Pseudonymisierung** (Art. 32). **DSGVO ↔ BDSG:** BDSG ergänzt die
 **Verschlüsselung:** symmetrisch (1 Schlüssel, schnell, AES) / asymmetrisch (Schlüsselpaar, langsam, RSA) / **hybrid = Daten symmetrisch, Schlüsselaustausch asymmetrisch (TLS)**.
 
 **Hash** = Einwegfunktion (Integrität, SHA-256); **Zertifikat** = Identität von CA bestätigt; **digitale Signatur** = Hash mit privatem Schlüssel → Authentizität + Integrität.
+**Welcher Schlüssel?** Verschlüsseln mit dem **öffentlichen** Schlüssel des **Empfängers**, entschlüsseln mit dessen privatem. Signieren mit dem **eigenen privaten**, prüfen mit dem öffentlichen des Absenders.
 
-**Authentifizierungsfaktoren:** Wissen, Besitz, Biometrie → 2FA = zwei davon kombinieren.
+**Authentifizierungsfaktoren:** Wissen, Besitz, Biometrie → 2FA = zwei **verschiedene** davon kombinieren (Passwort + PIN zählt nicht, beides ist Wissen).
 **Passwort (BSI aktuell):** lang statt komplex, kein anlassloser Wechselzwang, gehasht + Salt speichern.
 
 **Betroffenenrechte (DSGVO):** Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch.
+**Datenpanne:** Meldung an die Aufsichtsbehörde **unverzüglich, möglichst binnen 72 Stunden** nach Bekanntwerden (Art. 33 DSGVO); sie entfällt nur, wenn ein Risiko für die Betroffenen unwahrscheinlich ist.
 **Anonymisierung** = Personenbezug unumkehrbar weg; **Pseudonymisierung** = mit Schlüssel umkehrbar.
 
 **BSI IT-Grundschutz:** Schutzbedarf je Objekt (Anwendung, System, Raum, Verbindung) und Schutzziel bewerten. Kategorien: **normal / hoch / sehr hoch**. Vererbung: **Maximumprinzip** (höchster Bedarf gewinnt), Kumulationseffekt (viele normale → hoch), Verteilungseffekt (Redundanz senkt).
@@ -163,8 +192,10 @@ Auch TOM: **Pseudonymisierung** (Art. 32). **DSGVO ↔ BDSG:** BDSG ergänzt die
 - **Differenziell** = alles seit letzter VOLLsicherung, wächst täglich (Restore: Voll + letzte Diff)
 - **Inkrementell** = nur seit letzter Sicherung, klein (Restore: Voll + ALLE Inkremente)
 - **3-2-1-Regel:** 3 Kopien, 2 Medientypen, 1 extern.
+- **RPO** = höchstens hinnehmbarer Datenverlust (bestimmt den Sicherungstakt), **RTO** = höchstens hinnehmbare Ausfallzeit
 
-**Härtung:** unnötige Dienste aus, Patches zeitnah, minimale Rechte. **Security by Design/Default.**
+**Härtung:** unnötige Dienste aus, Patches zeitnah, minimale Rechte. **Security by Design** (von Anfang an mitgeplant) / **by Default** (sicher voreingestellt). **Personal Firewall** schützt nur den einzelnen Rechner und kennt die Programme.
+**Phishing:** nicht klicken, keine Daten eingeben, über einen **bekannten zweiten Kanal** rückfragen, der IT melden.
 
 ---
 
@@ -181,30 +212,40 @@ Auch TOM: **Pseudonymisierung** (Art. 32). **DSGVO ↔ BDSG:** BDSG ergänzt die
 | Lizenzvertrag | Nutzungsrecht | Microsoft 365 |
 | Servicevertrag/SLA | messbare Servicewerte | 99,9 % Verfügbarkeit, Reaktionszeit |
 
-**Abnahmeprotokoll (Werkvertrag):** Gefahrenübergang, Gewährleistungsbeginn, Vergütung wird fällig, Beweismittel. Gefahrenübergang mit der Abnahme (auch ohne Unterschrift, § 644 BGB); danach liegt die **Beweislast** für Mängel beim Auftraggeber. Bekannte Mängel immer vorbehalten – sonst gehen Nacherfüllung, Selbstvornahme, Minderung und Rücktritt verloren, Schadensersatz bleibt (§ 640 Abs. 3 BGB)!
+**Verfügbarkeit = (Gesamtzeit − Ausfallzeit) ÷ Gesamtzeit × 100 %.** *30 Tage, 2 h Ausfall: 718 h ÷ 720 h = 99,72 %, also unter 99,9 %.* **Reaktionszeit** = bis die Bearbeitung beginnt, **Lösungszeit** = bis der Betrieb wieder läuft.
 
-**Mängelarten:** Schlechtleistung (schlechte Qualität), Falschlieferung (aliud – etwas anderes), Minderlieferung (zu wenig). Rechte: Nacherfüllung, Minderung, Rücktritt, Schadensersatz.
+**Abnahme (Werkvertrag):** Gefahrenübergang, Gewährleistungsbeginn, Vergütung wird fällig, **Beweislast** für Mängel geht auf den Auftraggeber über. Das löst die **Abnahme** aus, auch ohne Unterschrift (§§ 640, 644 BGB); das **Abnahmeprotokoll** dient als Beweismittel. Bekannte Mängel immer vorbehalten – sonst gehen Nacherfüllung, Selbstvornahme, Minderung und Rücktritt verloren, Schadensersatz bleibt (§ 640 Abs. 3 BGB)!
+
+**Mängelarten:** Schlechtleistung (schlechte Qualität), Falschlieferung (aliud – etwas anderes), Minderlieferung (zu wenig). Rechte: **zuerst Nacherfüllung**, nach erfolgloser Frist Minderung oder Rücktritt (nur bei erheblichem Mangel); Schadensersatz nur bei Verschulden. Unter Kaufleuten: Ware unverzüglich prüfen und rügen (§ 377 HGB).
 
 **Unternehmensziele:** ökonomisch, ökologisch, sozial. Beziehungen: komplementär, konkurrierend, neutral.
 
-**Organisation:** Einlinie (1 Chef, klar, langsam), Mehrlinie (mehrere Chefs, Spezialisierung, Konflikte), **Stablinie** (Linie + beratende Stäbe: Stabsstelle berät, hat **keine Weisungsbefugnis**, im Organigramm gestrichelt), Matrix (Funktion × Projekt, flexibel, Konfliktpotenzial).
+**Organisation:** Einlinie (1 Chef, klar, langsam), Mehrlinie (mehrere Fachvorgesetzte, Spezialisierung, Konflikte), **Stablinie** (Linie + beratende Stäbe: Stabsstelle berät, hat **keine Weisungsbefugnis**, im Organigramm gestrichelt), Matrix (Funktion × Projekt, flexibel, Konfliktpotenzial).
 
 **Aufbau = wer. Ablauf = wann.** Aufbauorganisation ist statisch (Stellen, Abteilungen, Instanzen; Werkzeug **Organigramm**), Ablauforganisation ist dynamisch (Reihenfolge und Termine; Werkzeuge **Gantt-Diagramm und Netzplan**). Die Aufbauorganisation entsteht aus **Aufgabenanalyse** (Gesamtaufgabe zerlegen) und **Aufgabensynthese** (Teilaufgaben zu Stellen bündeln).
 **Dimensionen der Aufgabenanalyse:** Inhalt · Träger · Menge · Zeit · Rang · Sachmittel. *Der Marktpreis ist keine Dimension.*
 
-**Vollmachten:** Handlungsvollmacht (§ 54 HGB) nur **gewöhnliche** Geschäfte; Prokura (§§ 48 ff. HGB) auch **außergewöhnliche**, aber nie Grundlagengeschäfte (Firma veräußern, Bilanz unterzeichnen, Insolvenzantrag) und Grundstücke nur mit Sondervollmacht (§ 49 II). Prokura erteilt **nur der Kaufmann selbst**; sie wirkt **ab Erteilung**, die Eintragung ins Handelsregister ist **deklaratorisch**.
+**Vollmachten:** Handlungsvollmacht (§ 54 HGB) nur **gewöhnliche** Geschäfte; Prokura (§§ 48 ff. HGB) auch **außergewöhnliche**, aber nie Grundlagengeschäfte (Firma veräußern, Bilanz unterzeichnen, Insolvenzantrag) und Grundstücke verkaufen oder belasten nur mit besonderer Befugnis (§ 49 Abs. 2 HGB). Prokura erteilt **nur der Kaufmann selbst**; sie wirkt **ab Erteilung**, die Eintragung ins Handelsregister ist **deklaratorisch**.
 
-**Anfrage und Angebot:** Die **Anfrage** ist unverbindlich und nennt Grund, Bedarf nach **Menge und Qualität**, Konditionen und Liefertermin. Das **Angebot** ist ein **Antrag** im Sinne des BGB, wenn es an eine bestimmte Person gerichtet, zugegangen und vollständig ist – der Vertrag entsteht erst durch **Antrag und Annahme**.
-**Bindefristen:** unter Anwesenden sofort · per Brief etwa eine Woche · bei gesetzter Frist bis zum Fristablauf.
-**Freizeichnungsklauseln** machen es unverbindlich: „freibleibend", „Preisänderung vorbehalten", „solange der Vorrat reicht".
+**Change Management:** Promotoren einbinden · Skeptiker (fragt nach, ist offen) informieren · Bremser (zieht nur zögerlich mit) mit Argumenten gewinnen · Widerständler (lehnt offen ab) im Einzelgespräch nach Ursachen fragen. Widerstandsursachen: Angst vor Kompetenzverlust, Wissenslücken, persönliche Historie. Werkzeuge: Blended Learning, Multiplikatoren.
 
-**Change Management:** Promotoren einbinden, Skeptiker informieren, Widerständler ernst nehmen. Widerstandsursachen: Angst vor Kompetenzverlust, Wissenslücken, persönliche Historie. Werkzeuge: Blended Learning, Multiplikatoren.
-
-**Nachkalkulation:** Ist ÷ Soll × 100 % — über 100 % = unwirtschaftlicher als geplant. Danach: Soll-Ist-Vergleich, Abweichungsanalyse, Lessons Learned, Nachfolgeaufträge (Cross-Selling, Wartungsvertrag).
+**Nachkalkulation:** Kostenerreichungsgrad = Istkosten ÷ Sollkosten × 100 % — über 100 % = teurer als geplant. *11.200 € ÷ 10.000 € = 112 %.* Danach: Soll-Ist-Vergleich, Abweichungsanalyse, Lessons Learned, Nachfolgeaufträge (Cross-Selling, Wartungsvertrag).
 
 ---
 
-## Die 10 häufigsten Rechenaufgaben-Typen der AP1
+## Nur AP2 (in der AP1 nicht gefragt)
+
+**Managementtechniken:** **MbO** (Führung über vereinbarte Ziele) · **MbE** (Eingriff nur bei Abweichung) · **MbD** (Aufgabe, Kompetenz *und* Verantwortung delegieren).
+
+**ER-Modell:** Entität (Rechteck), Attribut (Oval), Beziehung (Raute); Kardinalitäten 1:1, 1:n, m:n — **m:n immer über Zwischentabelle auflösen.**
+
+**Angebot rechtlich:** Das **Angebot** ist ein **Antrag** im Sinne des BGB, wenn es an eine bestimmte Person gerichtet, zugegangen und vollständig ist – der Vertrag entsteht erst durch **Antrag und Annahme**.
+**Bindefristen:** unter Anwesenden sofort · per Brief etwa eine Woche · bei gesetzter Frist bis zum Fristablauf.
+**Freizeichnungsklauseln** machen es unverbindlich: „freibleibend", „Preisänderung vorbehalten", „solange der Vorrat reicht".
+
+---
+
+## Typische Rechenaufgaben der AP1
 
 1. Netzplan: FAZ/FEZ/SAZ/SEZ, Puffer, kritischer Weg
 2. Nutzwertanalyse mit Gewichtung
@@ -216,6 +257,10 @@ Auch TOM: **Pseudonymisierung** (Art. 32). **DSGVO ↔ BDSG:** BDSG ergänzt die
 8. Backup-Speicherbedarf (voll/differenziell/inkrementell)
 9. Schreibtischtest (Variablen verfolgen)
 10. Lizenzkostenvergleich (Einzel/Volumen/Abo)
+11. Subnetting (Präfix, Maske, nutzbare Hosts)
+12. Bezugskalkulation und Skonto
+13. Speicherbedarf von Bildern und Daten
+14. Verfügbarkeit im SLA
 
 **Prüfungstipps:** Einheiten immer mitschreiben und umrechnen (Bit vs. Byte!). Rechenweg zeigen — Teilpunkte! Bei „nennen" reichen Stichworte, bei „erläutern/begründen" ganze Sätze. Operatoren im Aufgabentext beachten.
 `){return t.split(e).filter(e=>e.trim()).map(e=>({titel:(e.match(/^#{1,6}\s+(.+)/)??[])[1]??`Abschnitt`,koerper:e.replace(/^#{1,6}\s+.+\n?/,``),suchtext:e.toLowerCase()}))}function n(e,t){let n=(t||``).toLowerCase().trim();return n?e.filter(e=>e.suchtext.indexOf(n)>=0):[...e]}var r=/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/;function i(e){let t=[];for(let n of e.split(r))n&&(n.startsWith(`**`)&&n.endsWith(`**`)&&n.length>4?t.push({art:`fett`,text:n.slice(2,-2)}):n.startsWith("`")&&n.endsWith("`")&&n.length>2?t.push({art:`code`,text:n.slice(1,-1)}):n.startsWith(`*`)&&n.endsWith(`*`)&&n.length>2?t.push({art:`kursiv`,text:n.slice(1,-1)}):t.push({art:`text`,text:n}));return t}function a(e,t,n){let r=t;for(;r<e.length&&n.test(e[r]);)r++;return e.slice(t,r)}function o(e,t,n){return{art:`liste`,geordnet:n,punkte:e.map(e=>i(e.replace(t,``)))}}function s(e){let t=e.map(e=>e.trim().replace(/^\|/,``).replace(/\|\s*$/,``).split(`|`).map(e=>e.trim()));return{art:`tabelle`,kopf:(t[0]??[]).map(i),zeilen:t.slice(2).map(e=>e.map(i))}}function c(e){let t=e.split(`

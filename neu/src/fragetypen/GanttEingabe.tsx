@@ -168,7 +168,7 @@ function Vorschau({ frage, lerner: l, fest, soll: s }: { frage: Frage; lerner: L
           );
         })}
       </svg>
-      <figcaption className="mt-2 text-[0.75rem] text-muted-foreground">{`Zeitachse in ${einheit} ${von} bis ${bis}. Ende-Start-Beziehung, Tag 1 = Projektstart.`}</figcaption>
+      <figcaption className="mt-2 text-[0.75rem] text-muted-foreground">{`Zeitachse in ${einheit} ${von} bis ${bis}. Ende-Start-Beziehung, ${einheit} 1 = Projektstart.`}</figcaption>
     </figure>
   );
 }

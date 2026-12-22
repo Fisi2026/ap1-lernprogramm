@@ -160,6 +160,7 @@ function KantenZeile({ nr, kante, neu, palette, gesperrt, wahl, aufKante, aufLoe
         {!neu && !gesperrt && <Loeschen name={name} ziel={id} aufLoeschen={aufLoeschen} />}
       </div>
       {ende("nach", 1)}
+      {art?.richtung && <p className="text-xs text-muted-foreground">{art.richtung}</p>}
     </FieldSet>
   );
 }

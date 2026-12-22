@@ -191,7 +191,7 @@ const SCHWELLE_GEBIET_MIN = 4.8;
       test_abk an zwei Stellen nachgezogen). „IT" war mit 72 Treffern der groesste Einzelposten;
       der Istwert faellt damit von 196 auf **124 Treffer in 41 Kuerzeln**. Naechste Kandidaten
       nach Haeufigkeit: PC 13 · AG 12 · GP 11 · FAZ 11 · SAZ 7 · FEZ 6 · ER 6 · TOM 6. */
-const SCHWELLE_ABK = 124;
+const SCHWELLE_ABK = 50; // KX1 22.12.2026: 124 -> 50, 80 Abkuerzungen aus AB1 im Lexikon
 
 /* 5) mc-Fragen, in denen ein DISTRAKTOR mehr als MAX_FAKTOR mal so lang ist wie die richtige
       Antwort. ⚠️ NACHGERUESTET AM 28.07.2026 – DIE GEGENRICHTUNG VON WAECHTER 1.

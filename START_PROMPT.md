@@ -68,7 +68,7 @@
 # ============
 #
 # ══ DER STAND STEHT IN GENAU DIESEN ZWEI ZEILEN – NIRGENDWO SONST IN DIESER DATEI. ══
-# **APP_VERSION 2.14.39 · app-sw ap1-app-2.14.39 · Pool 1619 Fragen + 9 Fälle · 7 von 7 Suiten GRÜN**
+# **APP_VERSION 2.14.39 · app-sw ap1-app-2.14.39 · Pool 1672 Fragen + 15 Fälle · 7 von 7 Suiten GRÜN**
 # **LIVE beim Lerner: v2.14.39 · committet auf main: v2.14.39 · PUSH DURCH**
 # ►►► **TRAINING SHELL, `device_bash`, 60-s-Deckel, `#ENDE` über 4000 Zeichen, Verknüpfung je Chat:** `regeln/bruecke.md`.
 #   ►► https://ap1-lernprogramm.fisi2026lernapp.workers.dev · Stand-Guard, Tag als Live-Beleg, Bump-Regel: `regeln/git.md`.

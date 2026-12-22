@@ -12,6 +12,7 @@ import { FRAGEN } from "@/daten/laden";
 import type { Frage } from "@/daten/typen";
 import * as GLOSSAR from "./tabellen/glossar.ts";
 import { ABKUERZUNGEN as ROH_ABK } from "./tabellen/abkuerzungen.ts";
+import { FACHBEGRIFFE } from "./tabellen/fachbegriffe.ts";
 import { leererStand } from "./stand";
 import type { Lernstand } from "./stand";
 import {
@@ -68,9 +69,29 @@ describe("Das Lexikon aus dem Bestand", () => {
     }
     expect(ausPool.size).toBeGreaterThan(20);
     const m09 = new Set(GLOSSAR.GLOSSAR_M09_BEGRIFFE.map((t) => t.toLowerCase()));
+    const fach = new Set(FACHBEGRIFFE.map((b) => b.term.toLowerCase()));
     for (const b of ALLE) {
-      expect(ausPool.has(b.term.toLowerCase()) || m09.has(b.term.toLowerCase()), b.term).toBe(true);
+      const k = b.term.toLowerCase();
+      expect(ausPool.has(k) || m09.has(k) || fach.has(k), b.term).toBe(true);
     }
+  });
+
+  it("zeigt jeden Fachbegriff aus Kurs und Pool mit seinem Modul, nie als Klausurbegriff (AB1)", () => {
+    expect(FACHBEGRIFFE.length).toBe(56);
+    const drin = new Map(ALLE.map((b) => [b.term, b]));
+    for (const b of FACHBEGRIFFE) {
+      expect(b.modul, b.term).toMatch(/^M0[1-8]$/);
+      expect(drin.get(b.term), b.term).toEqual(b);
+    }
+    /* Nur diese sieben waren schon vorher Tooltips; ein weiterer koennte Loesungen verraten. */
+    expect(FACHBEGRIFFE.map((b) => b.term).filter((t) => t in GLOSSAR.GLOSSAR_TIPS).sort())
+      .toEqual(["Integrität", "Lastenheft", "Netzplan", "Pflichtenheft", "Subnetzmaske", "Verfügbarkeit", "Vertraulichkeit"]);
+  });
+
+  it("laesst bei gleichem Begriff den Pool gewinnen, nicht die Fachliste (AB1)", () => {
+    const pool = ALLE.find((b) => b.modul !== "M09" && !FACHBEGRIFFE.some((f) => f.term === b.term))!;
+    const l = begriffe(FRAGEN, GLOSSAR, [{ term: pool.term.toUpperCase(), def: "Zweite Fassung", modul: "M01" }]);
+    expect(l.filter((b) => b.term.toLowerCase() === pool.term.toLowerCase())).toEqual([pool]);
   });
 
   it("nimmt die Klausurbegriffe mit — Definition aus GLOSSAR_TIPS", () => {
@@ -135,7 +156,7 @@ describe("Das Lexikon aus dem Bestand", () => {
       frage({ id: "A", frage: "Erkläre Hashwert", musterloesung: "Erste Fassung" }),
       frage({ id: "B", frage: "Erkläre den Begriff: hashwert", musterloesung: "Zweite Fassung" }),
     ];
-    const l = begriffe(zwei, { GLOSSAR_M09_BEGRIFFE: [], GLOSSAR_TIPS: {} });
+    const l = begriffe(zwei, { GLOSSAR_M09_BEGRIFFE: [], GLOSSAR_TIPS: {} }, []);
     expect(l.length).toBe(1);
     expect(l[0].def).toBe("Erste Fassung");
   });

@@ -86,7 +86,7 @@ export function bauePruefung(
 /** N38: die GRENZE von `SimFrage` (lose) zu `SimKarte` – gleiche Tiefe wie `istFrage` beim Laden
     (Kennung, Text, Thema, bekannter Typ), nur ohne `gebiet`, das die Fall-Teile nicht haben.
     ⚠️ Ein Satz, der hier scheitert, faellt heraus (laut, wie beim Laden). Gemessen 30.09.2026:
-       alle 45 Teilaufgaben der 9 Faelle bestehen (`simulation.test.ts`). */
+       alle 75 Teilaufgaben der 15 Faelle bestehen (`simulation.test.ts`). */
 export function istSimKarte(f: SimFrage): f is SimFrage & SimKarte {
   const ok = typeof f.id === "string" && typeof f.frage === "string" && typeof f.thema === "string" &&
     FRAGETYPEN.some((t) => t === f.typ);
