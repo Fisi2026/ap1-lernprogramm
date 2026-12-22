@@ -125,7 +125,9 @@ describe("diagramm_paletten: Use-Case und Klasse", () => {
       { ...n("c", "klasse", "Transporter"), attribute: [{ name: "Ladevolumen" }], methoden: [{ name: "ladeflaecheReservieren()" }] }];
     const kanten = [{ von: "b", nach: "a", art: "vererbung" }, { von: "c", nach: "a", art: "vererbung" },
       { von: "a", nach: "v1", art: "assoziation", name: "mietet", kard: ["*", "0..1"] }];
-    expect(kurz(UK ?? {}, knoten, kanten)).toEqual({ ...alle(UK ?? {}, "✓"), "r3.kard": "✗?" });
+    /* BR3 (22.12.2026): „*“ ist in UML die Kurzform von „0..*“ (vorher galt es als Abweichung). „1..*“ bleibt etwas anderes. */
+    expect(kurz(UK ?? {}, knoten, kanten)).toEqual(alle(UK ?? {}, "✓"));
+    expect(kurz(UK ?? {}, knoten, kanten.map((k) => (k.art === "assoziation" ? Object.assign({}, k, { kard: ["1..*", "0..1"] }) : k)))).toMatchObject({ "r3.kard": "✗?" });
     expect(kurz(UK ?? {}, knoten, kanten.map((k) => (k.art === "assoziation" ? Object.assign({}, k, { kard: ["0..*", "0..1"] }) : k)))).toEqual(alle(UK ?? {}, "✓"));
   });
 });

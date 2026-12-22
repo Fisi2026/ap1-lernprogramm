@@ -1,7 +1,7 @@
 paket	thema	status	versuche	inhalt	ergebnis
 UP1	Technik	fertig	1	Offene Update-PRs 135, 136, 137 auf dem Zweig nachbilden (Lockfiles), alle Tests; PRs selbst nicht anfassen; Rot = weglassen und berichten	PR 137 ganz und PR 135 ohne jscpd übernommen, PR 136 nur Vorschlag; check.sh voll grün
 BW1	Bewertung	fertig	1	Zweiter Testsatz mit 40 anderen Fragen, heutige Bewertung daran messen	Neue Fragen: 36 % zu streng, 40 % der falschen Aussagen und 18 % Wortsalat anerkannt; B3-Gewinn gilt nur für die 40 ergänzten Fragen
-BR3	Bewertung	offen	2	Vollpruefung geschlossene Typen: Teilpunkte, Folgefehler, Abzug, Rundung je Typ gegen BEWERTUNG.md	-
+BR3	Bewertung	fertig	2	Vollpruefung geschlossene Typen: Teilpunkte, Folgefehler, Abzug, Rundung je Typ gegen BEWERTUNG.md	16 Typen gemessen, 4 Fehler behoben (Kreuztabelle, Reihenfolge, Struktogramm, Klassendiagramm), 3 Ermessensfragen in offen.md
 BR4	Bewertung	offen	0	Vollpruefung offene Typen und Zahleneingaben, dazu Simulation: Punkte, Note, Rundung	-
 BR5	Bewertung	offen	0	Verfahren im Vergleich auf beiden Testsaetzen messen, auch KI-Urteil per Subagent (Abschnitt 9)	-
 BR6	Bewertung	offen	0	Bestes Verfahren ohne Netz und Kosten einbauen, auch falsche Aussagen mit richtigen Fachwoertern erkennen	-

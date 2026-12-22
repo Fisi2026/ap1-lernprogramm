@@ -22,6 +22,8 @@ interface KantenArt {
   kard: boolean;
   /** So heisst die Kardinalitaet hier (Klasse: Multiplizitaet). Vorgabe „Kardinalität“. */
   kardTitel?: string;
+  /** UML-Schreibweise: „*“ heisst dasselbe wie „0..*“. */
+  umlKard?: boolean;
   /** So heisst der Name der Kante hier (Aktivitaet: Bedingung). Vorgabe „Name der Verbindung“. */
   nameTitel?: string;
   /** Welche Knotenarten sie verbindet: [von, nach]. Ungerichtete Kanten nennen beide Reihenfolgen. */
@@ -51,7 +53,7 @@ const AKTIVITAET_KNOTEN = new Map<string, KnotenArt>([
 const AKTIVITAET_FLUSS = [...AKTIVITAET_KNOTEN.keys()].flatMap((von) => [...AKTIVITAET_KNOTEN.keys()]
   .filter((nach) => von !== "ende" && von !== "ablaufende" && nach !== "start").map((nach) => [von, nach] as const));
 
-const KLASSE_BEZIEHUNG = { gerichtet: true, kard: true, kardTitel: "Multiplizität", erlaubt: [["klasse", "klasse"]] } as const;
+const KLASSE_BEZIEHUNG = { gerichtet: true, kard: true, kardTitel: "Multiplizität", umlKard: true, erlaubt: [["klasse", "klasse"]] } as const;
 
 const PALETTEN: ReadonlyMap<unknown, Palette> = new Map<unknown, Palette>([
   ["er", {

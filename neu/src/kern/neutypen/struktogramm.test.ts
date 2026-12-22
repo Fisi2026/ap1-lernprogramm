@@ -56,12 +56,20 @@ describe("struktogramm – bewerten", () => {
     expect(treffer([a("x := 0"), a("Eingabe n"), schleife("i <= n", [a("i := i + 1"), a("x := x + i")]), wenn()]))
       .toHaveLength(5);
   });
+  /* BR3 (22.12.2026, BEWERTUNG.md Regel 4): vorher war mit der Schleife auch ihr ganzer Inhalt sicher falsch. */
+  it("falsche Schleifenart: die Schleife ist falsch, ihr Inhalt bleibt zu bestaetigen", () => {
+    const baum = [a("x := 0"), a("Eingabe n"), b("wiederhole", "i <= n", [a("x := x + i"), a("i := i + 1")]), wenn()];
+    expect(treffer(baum)).toEqual(["e", "r", "i", "w", "j"]);
+    const u = urteile(baum);
+    expect([u.s?.sicher, u.s?.vorschlag, u.r?.sicher, u.r?.vorschlag]).toEqual([true, false, false, true]);
+    expect(treffer([a("x := 0"), a("Eingabe n"), b("wenn", "i <= n", [a("x := x + i"), a("i := i + 1")], []), wenn()])).toEqual(["e", "w", "j"]);
+  });
   it("falscher Elternblock zaehlt nicht: Anweisung neben statt in der Schleife", () => {
     expect(treffer([a("Eingabe n"), schleife("i <= n", [a("i := i + 1")]), a("x := x + i"), wenn()])).toEqual(["e", "s", "i", "w", "j"]);
     expect(treffer([a("Eingabe n"), schleife(), wenn([], [a("Ausgabe x")])])).toEqual(["e", "s", "r", "i", "w"]);
   });
-  it("falsche Blockart nimmt alles darunter mit", () => {
-    const u = urteile([a("Eingabe n"), b("wiederhole", "i <= n", [a("x := x + i"), a("i := i + 1")])]);
+  it("falsche Blockart (Verzweigung statt Schleife) nimmt alles darunter mit", () => {
+    const u = urteile([a("Eingabe n"), b("wenn", "i <= n", [a("x := x + i"), a("i := i + 1")], [])]);
     for (const id of ["s", "r", "i"]) expect(u[id]).toMatchObject({ vorschlag: false, sicher: true, grund: "Kein passender Block an dieser Stelle." });
   });
   it("falscher Baustein ist sicher falsch, der Rumpf zaehlt trotzdem", () => {

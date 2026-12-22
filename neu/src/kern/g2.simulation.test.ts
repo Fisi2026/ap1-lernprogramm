@@ -126,9 +126,27 @@ describe("teilPunkte: fuenf alte Typen (PLAN 6 Nr. 3)", () => {
   });
   it("reihenfolge je richtig platziertem Schritt; falsche Laenge = 0", () => {
     const f = { typ: "reihenfolge", schritte: ["a", "b", "c", "d"] };
-    expect(teilPunkte(f, [0, 1, 3, 2])).toBe(0.5);
     expect(teilPunkte(f, [0, 1, 2, 3])).toBe(1);
     expect(teilPunkte(f, [0, 1, 2])).toBe(0);
+    expect(teilPunkte(f, [3, 1, 2, 0])).toBe(0.5);
+    expect(teilPunkte(f, [3, 2, 1, 0])).toBe(0);
+  });
+  /* BR3 (22.12.2026): vorher 0 bzw. 0,5 – ein verrutschter Schritt nahm alle folgenden mit. */
+  it("reihenfolge: ein einzelner verrutschter Schritt kostet genau einen Schritt", () => {
+    const f = { typ: "reihenfolge", schritte: ["a", "b", "c", "d", "e"] };
+    expect(teilPunkte(f, [1, 2, 3, 4, 0])).toBe(0.8);
+    expect(teilPunkte(f, [4, 0, 1, 2, 3])).toBe(0.8);
+    expect(teilPunkte(f, [0, 1, 2, 4, 3])).toBe(0.8);
+    expect(teilPunkte(f, [1, 0, 2, 4, 3])).toBe(0.2);
+    expect(teilPunkte({ typ: "reihenfolge", schritte: ["a", "b", "c"] }, [1, 2, 0])).toBe(0);   // bei drei Schritten waere fast alles „ein Schritt“
+  });
+  it("reihenfolge: doppelte oder fremde Nummern geben nichts", () => {
+    const f = { typ: "reihenfolge", schritte: ["a", "b", "c", "d"] };
+    expect(teilPunkte(f, [0, 1, 1, 2])).toBe(0);
+    expect(teilPunkte(f, [1, 2, 3, 9])).toBe(0);
+    expect(teilPunkte(f, [-1, 0, 1, 2])).toBe(0);
+    expect(teilPunkte(f, [0.5, 1, 2, 3])).toBe(0);
+    expect(teilPunkte(f, ["0", "1", "2", "3"])).toBe(0);
   });
   it("nicht ganz richtig bleibt unter 1 (Kappung)", () => {
     const f = { typ: "matrix", elemente: Array.from({ length: 200 }, () => ({ quadrant: 0 })) };

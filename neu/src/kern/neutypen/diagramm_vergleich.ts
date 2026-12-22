@@ -56,7 +56,12 @@ function ordneZu<T>(ziele: readonly Ziel[], eigene: readonly T[], nameVon: (t: T
     am fremden Ende – gleichsetzen hiesse raten. */
 const normKard = (s: string): string => s.toLowerCase().replace(/[\s()[\]]/g, "").replace(/[m*]/g, "n").replace(/;/g, ",");
 export const istKard = (s: string): boolean => /^([01n]|[0-9]+(,|\.\.)([0-9]+|n))$/.test(normKard(s));
-const kardGleich = (a: Kard, b: Kard): boolean => normKard(a[0]) === normKard(b[0]) && normKard(a[1]) === normKard(b[1]);
+/** `uml`: Dort ist „*“ (auch als „n“ geschrieben) die Kurzform von „0..*“ (BR3, 22.12.2026). Im ER-Modell bleiben N und (0,n) verschieden. */
+const kardGleich = (a: Kard, b: Kard, uml: boolean): boolean => {
+  const norm = (s: string): string => (uml && normKard(s) === "n" ? "0..n" : normKard(s));
+  return norm(a[0]) === norm(b[0]) && norm(a[1]) === norm(b[1]);
+};
+const istUml = (palette: Palette, art: string): boolean => palette.kanten.get(art)?.umlKard === true;
 const gedreht = (k: Kard): Kard => [k[1], k[0]];
 const kardLeer = (k: Kard | undefined): boolean => !k || (k[0].trim() === "" && k[1].trim() === "");
 
@@ -256,7 +261,7 @@ function kantenHinweis({ palette, vorgabe, eigen }: Lage, k: Kante): string[] {
 /** Die Kardinalitaet der Lerner-Kante in der Richtung der Soll-Kante. */
 function kardVon(lage: Lage, s: SollKante, k: Kante): Kard | undefined {
   if (!k.kard) return undefined;
-  const dreht = s.von === s.nach ? !(s.kard && kardGleich(s.kard, k.kard)) : lage.ort.get(k.von)?.ziel !== s.von;
+  const dreht = s.von === s.nach ? !(s.kard && kardGleich(s.kard, k.kard, istUml(lage.palette, s.art))) : lage.ort.get(k.von)?.ziel !== s.von;
   return dreht ? gedreht(k.kard) : k.kard;
 }
 
@@ -275,7 +280,7 @@ function paare(lage: Lage, gesucht: readonly SollKante[], vorgegeben: readonly S
     /* Tippfehler im Namen: wie ein abweichender Name – zugeordnet ueber die Enden, der Name zu bestaetigen. */
     if (k) nimm(s, k, tipp.has(k) ? einzig : perName.get(s.id)?.length === 1, !tipp.has(k));
   }
-  const gleicheKard = (s: SollKante, k: Kante) => { const ist = kardVon(lage, s, k); return !!s.kard && !!ist && kardGleich(s.kard, ist); };
+  const gleicheKard = (s: SollKante, k: Kante) => { const ist = kardVon(lage, s, k); return !!s.kard && !!ist && kardGleich(s.kard, ist, istUml(lage.palette, s.art)); };
   for (const passt of [gleicheKard, () => true]) for (const s of alle) {
     if (paar.has(s)) continue;
     const k = [...frei].find((x) => passt(s, x));
@@ -295,7 +300,7 @@ function urteileKante(lage: Lage, s: SollKante, p: Paar): void {
   if (!s.kard || !p.kard || kardLeer(p.kard)) return;
   /* Ein anderer Name kann eine andere Beziehung meinen: dann ist auch ihre Kardinalitaet zu bestaetigen. */
   const gemeint = p.nameOk || !p.kante.name?.trim();
-  if (kardGleich(s.kard, p.kard)) { lage.treffer.set(`${s.id}.kard`, gefunden(p.eindeutig && gemeint)); return; }
+  if (kardGleich(s.kard, p.kard, istUml(lage.palette, s.art))) { lage.treffer.set(`${s.id}.kard`, gefunden(p.eindeutig && gemeint)); return; }
   lage.treffer.set(`${s.id}.kard`, { vorschlag: false, sicher: false, grund: `Du hast ${kardText(p.kard)} eingetragen.` });
   lage.ungeklaert = true;
 }
