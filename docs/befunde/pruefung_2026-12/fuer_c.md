@@ -13,3 +13,6 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - ZF1 (gemessen in N1): `neu/src/daten/schema.deckung.test.ts` ist schon ohne N1 rot, 133 statt 129 bekannte Abweichungen; es sind 5 neue und 1 entfallener Eintrag „platzhalter aufloesbar“. Liste nach dem Lesen nachziehen.
 - RT2: `neu/src/fragetypen/GanttEingabe.tsx` Zeile 171: „Tag 1 = Projektstart“ steht fest im Text, auch wenn die Achse in Wochen oder Stunden läuft (M01-908, M01-909). Die `einheit` einsetzen, mit rotem Test.
 - RT1/RT2: 10 neue Fragen: `verweis.bestand.test.ts` jetzt 1699 und 1760 (vor dem Eintragen messen), erzeugte Dateien neu bauen, Pool-Sollwerte nachziehen.
+- RT3: `neu/src/kern/neutypen/diagramm_vergleich.ts` `normKard`: Im Klassendiagramm gilt „*“ nicht als „0..*“, obwohl UML beides gleich setzt (M04-873, M04-804). Nur für die Palette `klasse` gleichsetzen, mit rotem Test.
+- RT3: Aggregation und Komposition erwarten die Richtung „vom Teil zum Ganzen“ (`diagramm_paletten.ts` Zeile 92), die Eingabe sagt das nirgends. Hinweis neben „von“ und „nach“ prüfen.
+- RT3/RT4: 10 neue Fragen: `verweis.bestand.test.ts` um weitere 10 erhöhen (vor dem Eintragen messen), erzeugte Dateien neu bauen, Pool-Sollwerte nachziehen.

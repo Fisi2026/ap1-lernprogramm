@@ -152,8 +152,8 @@ N3	Neue Fragen	fertig	0	bis zu 10 neue Fragen zu den hoechsten Luecken aus L-KAT
 N4	Neue Fragen	fertig	0	bis zu 10 neue Fragen zu den hoechsten Luecken aus L-KAT	keine Lücke: alle Lücken aus L-KAT sind mit N1 gedeckt, keine Frage geschrieben
 RT1	Neue Fragen	fertig	1	5 neue Fragen vom Typ Netzplan	5 neue Netzpläne (M01-900 bis M01-904), alle blind nachgerechnet, 1 Vorgangsname geändert
 RT2	Neue Fragen	fertig	1	5 neue Fragen vom Typ Gantt	5 neue Balkenpläne (M01-905 bis M01-909), alle blind nachgerechnet, 2 Mängel behoben, 1 App-Fund nach fuer_c.md
-RT3	Neue Fragen	offen	1	5 neue Fragen vom Typ Diagramm: UML Anwendungsfall, Aktivitaet, Klassen (Struktogramm ist fuer AP1 gestrichen)	-
-RT4	Neue Fragen	offen	0	5 neue Fragen vom Typ Code: nur Pseudocode, kein SQL	-
+RT3	Neue Fragen	fertig	1	5 neue Fragen vom Typ Diagramm: UML Anwendungsfall, Aktivitaet, Klassen (Struktogramm ist fuer AP1 gestrichen)	5 neue UML-Diagramme (M04-800 bis M04-804), blind gelöst, vertauschte Kompositionsrichtung behoben, 2 App-Funde nach fuer_c.md
+RT4	Neue Fragen	fertig	1	5 neue Fragen vom Typ Code: nur Pseudocode, kein SQL	5 neue Pseudocode-Fragen (M04-805 bis M04-809), Code ausgeführt, 1 falsche Aussage in der Erklärung behoben; Frage zur Simulation in offen.md
 E1	Englisch	offen	0	Alle englischen Fragen und Texte: sprachlich richtig, pruefungsnah, genug? Luecken mit bis zu 8 neuen fuellen	-
 G1	Neue Faelle	offen	0	2 neue grosse Faelle im Aufbau der bestehenden 9, je mit eigener Firma, durchgerechnet; Themen aus L-KAT, keine Doppelung	-
 G2	Neue Faelle	offen	0	2 neue grosse Faelle im Aufbau der bestehenden 9, je mit eigener Firma, durchgerechnet; Themen aus L-KAT, keine Doppelung	-

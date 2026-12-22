@@ -9601,6 +9601,904 @@
     }
   },
   {
+    "id": "M04-800",
+    "pruefungsteil": "AP1",
+    "modul": "M04",
+    "thema": "UML & Schreibtischtest",
+    "gebiet": "A3",
+    "typ": "diagramm",
+    "schwierigkeit": 2,
+    "frage": "Ein Ticketsystem soll als Use-Case-Diagramm dargestellt werden. Ein Mitarbeiter kann eine Störung melden und den Status abfragen. Ein Techniker kann den Status ebenfalls abfragen und außerdem ein Ticket schließen. Erstelle das Diagramm mit Akteuren, Anwendungsfällen und Assoziationen.",
+    "palette": "usecase",
+    "soll": {
+      "knoten": [
+        {
+          "id": "k1",
+          "art": "akteur",
+          "name": [
+            "Mitarbeiter",
+            "Mitarbeiterin",
+            "Anwender",
+            "Benutzer"
+          ],
+          "punkte": 0.5
+        },
+        {
+          "id": "k2",
+          "art": "akteur",
+          "name": [
+            "Techniker",
+            "Technikerin",
+            "IT-Techniker"
+          ],
+          "punkte": 0.5
+        },
+        {
+          "id": "k3",
+          "art": "anwendungsfall",
+          "name": [
+            "Störung melden",
+            "Störungsmeldung"
+          ],
+          "punkte": 0.5
+        },
+        {
+          "id": "k4",
+          "art": "anwendungsfall",
+          "name": [
+            "Status abfragen",
+            "Statusabfrage",
+            "Status prüfen"
+          ],
+          "punkte": 0.5
+        },
+        {
+          "id": "k5",
+          "art": "anwendungsfall",
+          "name": [
+            "Ticket schließen",
+            "Ticket abschließen",
+            "Störung schließen"
+          ],
+          "punkte": 0.5
+        }
+      ],
+      "kanten": [
+        {
+          "id": "r1",
+          "art": "assoziation",
+          "von": "k1",
+          "nach": "k3",
+          "punkte": 0.5
+        },
+        {
+          "id": "r2",
+          "art": "assoziation",
+          "von": "k1",
+          "nach": "k4",
+          "punkte": 0.5
+        },
+        {
+          "id": "r3",
+          "art": "assoziation",
+          "von": "k2",
+          "nach": "k4",
+          "punkte": 0.5
+        },
+        {
+          "id": "r4",
+          "art": "assoziation",
+          "von": "k2",
+          "nach": "k5",
+          "punkte": 0.5
+        }
+      ]
+    },
+    "erklaerungKurz": "Zwei Akteure (Mitarbeiter, Techniker) und drei Anwendungsfälle. „Status abfragen“ gibt es nur einmal, beide Akteure sind damit verbunden.",
+    "erklaerungLang": "Im Use-Case-Diagramm steht jeder Anwendungsfall genau einmal, auch wenn mehrere Akteure ihn nutzen.\n• Akteure: Mitarbeiter und Techniker (Strichmännchen außerhalb des Systems).\n• Anwendungsfälle: „Störung melden“, „Status abfragen“, „Ticket schließen“ (Ovale im System).\n• Assoziationen (durchgezogene Linien): Mitarbeiter mit „Störung melden“ und „Status abfragen“, Techniker mit „Status abfragen“ und „Ticket schließen“.\n• Typischer Fehler: „Status abfragen“ für jeden Akteur einzeln zeichnen.\nMerke: Akteur = wer, Anwendungsfall = was, Linie = wer nutzt was.",
+    "verweis": "Modul 04, Abschnitt 4.7: Use-Case-Diagramm (Anwendungsfalldiagramm)",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Use Case"
+    },
+    "wissenspunkt": {
+      "id": "M04-uml-diagrammarten",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M04-801",
+    "pruefungsteil": "AP1",
+    "modul": "M04",
+    "thema": "UML & Schreibtischtest",
+    "gebiet": "A3",
+    "typ": "diagramm",
+    "schwierigkeit": 3,
+    "frage": "Für die Online-Terminvergabe einer Fahrradwerkstatt ist ein Use-Case-Diagramm angefangen: Der Kunde kann einen Termin buchen. Ergänze: Bei jeder Buchung wird die Verfügbarkeit geprüft. Auf Wunsch lässt sich bei der Buchung ein Leihrad reservieren. Der Kunde kann einen Termin auch absagen.",
+    "palette": "usecase",
+    "vorgabe": {
+      "knoten": [
+        {
+          "id": "v1",
+          "art": "akteur",
+          "name": "Kunde"
+        },
+        {
+          "id": "v2",
+          "art": "anwendungsfall",
+          "name": "Termin buchen"
+        }
+      ],
+      "kanten": [
+        {
+          "von": "v1",
+          "nach": "v2",
+          "art": "assoziation"
+        }
+      ]
+    },
+    "soll": {
+      "knoten": [
+        {
+          "id": "k1",
+          "art": "anwendungsfall",
+          "name": [
+            "Verfügbarkeit prüfen",
+            "Verfügbarkeit überprüfen",
+            "Verfügbarkeitsprüfung",
+            "freie Termine prüfen"
+          ],
+          "punkte": 1
+        },
+        {
+          "id": "k2",
+          "art": "anwendungsfall",
+          "name": [
+            "Leihrad reservieren",
+            "Leihrad buchen",
+            "Leihradreservierung"
+          ],
+          "punkte": 1
+        },
+        {
+          "id": "k3",
+          "art": "anwendungsfall",
+          "name": [
+            "Termin absagen",
+            "Termin stornieren",
+            "Terminabsage"
+          ],
+          "punkte": 1
+        }
+      ],
+      "kanten": [
+        {
+          "id": "r1",
+          "art": "include",
+          "von": "v2",
+          "nach": "k1",
+          "punkte": 1
+        },
+        {
+          "id": "r2",
+          "art": "extend",
+          "von": "k2",
+          "nach": "v2",
+          "punkte": 1
+        },
+        {
+          "id": "r3",
+          "art": "assoziation",
+          "von": "v1",
+          "nach": "k3",
+          "punkte": 1
+        }
+      ]
+    },
+    "erklaerungKurz": "„Verfügbarkeit prüfen“ ist per «include» eingebunden, „Leihrad reservieren“ erweitert die Buchung per «extend». Der Pfeil von «extend» zeigt auf „Termin buchen“.",
+    "erklaerungLang": "Signalwörter im Text entscheiden zwischen «include» und «extend».\n• „Bei jeder Buchung“ bedeutet Pflicht: «include», der Pfeil zeigt von „Termin buchen“ auf „Verfügbarkeit prüfen“.\n• „Auf Wunsch“ bedeutet freiwillig: «extend», der Pfeil zeigt von „Leihrad reservieren“ auf „Termin buchen“.\n• „Termin absagen“ ist ein eigener Anwendungsfall mit einer Assoziation zum Kunden.\n• Typischer Fehler: den «extend»-Pfeil in dieselbe Richtung zeichnen wie «include».\nMerke: «include» zeigt auf das, was mitläuft, «extend» zeigt auf das, was erweitert wird.",
+    "verweis": "Modul 04, Abschnitt 4.7: Use-Case-Diagramm (Anwendungsfalldiagramm)",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Use Case"
+    },
+    "wissenspunkt": {
+      "id": "M04-uml-diagrammarten",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M04-802",
+    "pruefungsteil": "AP1",
+    "modul": "M04",
+    "thema": "UML & Schreibtischtest",
+    "gebiet": "A3",
+    "typ": "diagramm",
+    "schwierigkeit": 2,
+    "frage": "Ein neuer Mitarbeiter wird eingestellt. Vorgegeben sind der Startknoten und die Aktion „Vertrag ablegen“. Danach werden gleichzeitig ein Benutzerkonto angelegt und ein Notebook eingerichtet. Erst wenn beides fertig ist, wird die Einweisung durchgeführt, danach endet der Ablauf. Ergänze das UML-Aktivitätsdiagramm.",
+    "palette": "aktivitaet",
+    "vorgabe": {
+      "knoten": [
+        {
+          "id": "v1",
+          "art": "start"
+        },
+        {
+          "id": "v2",
+          "art": "aktion",
+          "name": "Vertrag ablegen"
+        }
+      ],
+      "kanten": [
+        {
+          "von": "v1",
+          "nach": "v2",
+          "art": "fluss"
+        }
+      ]
+    },
+    "soll": {
+      "knoten": [
+        {
+          "id": "t1",
+          "art": "teilung",
+          "punkte": 1
+        },
+        {
+          "id": "a1",
+          "art": "aktion",
+          "name": [
+            "Benutzerkonto anlegen",
+            "Konto anlegen",
+            "Benutzerkonto erstellen",
+            "Benutzerkonto einrichten"
+          ],
+          "punkte": 0.5
+        },
+        {
+          "id": "a2",
+          "art": "aktion",
+          "name": [
+            "Notebook einrichten",
+            "Laptop einrichten"
+          ],
+          "punkte": 0.5
+        },
+        {
+          "id": "s1",
+          "art": "synchronisation",
+          "punkte": 1
+        },
+        {
+          "id": "a3",
+          "art": "aktion",
+          "name": [
+            "Einweisung durchführen",
+            "Einweisung",
+            "Mitarbeiter einweisen"
+          ],
+          "punkte": 0.5
+        },
+        {
+          "id": "x1",
+          "art": "ende",
+          "punkte": 0.5
+        }
+      ],
+      "kanten": [
+        {
+          "id": "f1",
+          "art": "fluss",
+          "von": "v2",
+          "nach": "t1"
+        },
+        {
+          "id": "f2",
+          "art": "fluss",
+          "von": "t1",
+          "nach": "a1"
+        },
+        {
+          "id": "f3",
+          "art": "fluss",
+          "von": "t1",
+          "nach": "a2"
+        },
+        {
+          "id": "f4",
+          "art": "fluss",
+          "von": "a1",
+          "nach": "s1"
+        },
+        {
+          "id": "f5",
+          "art": "fluss",
+          "von": "a2",
+          "nach": "s1"
+        },
+        {
+          "id": "f6",
+          "art": "fluss",
+          "von": "s1",
+          "nach": "a3"
+        },
+        {
+          "id": "f7",
+          "art": "fluss",
+          "von": "a3",
+          "nach": "x1"
+        }
+      ]
+    },
+    "sammel": [
+      {
+        "id": "pf",
+        "punkte": 3.5,
+        "elemente": [
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6",
+          "f7"
+        ]
+      }
+    ],
+    "erklaerungKurz": "Teilung, darunter „Benutzerkonto anlegen“ und „Notebook einrichten“, Synchronisation, dann „Einweisung durchführen“ und Endknoten.",
+    "erklaerungLang": "Gleichzeitige Schritte stehen im Aktivitätsdiagramm zwischen zwei dicken Balken.\n• Teilung (Fork): Nach „Vertrag ablegen“ verzweigt der Ablauf in zwei parallele Wege.\n• „Benutzerkonto anlegen“ und „Notebook einrichten“ laufen unabhängig voneinander.\n• Synchronisation (Join): Erst wenn beide Wege angekommen sind, folgt „Einweisung durchführen“, danach der Endknoten.\n• Typischer Fehler: eine Raute statt des Balkens. Eine Raute lässt nur einen der beiden Wege zu.\nMerke: „gleichzeitig“ = Teilung, „erst wenn beides fertig ist“ = Synchronisation.",
+    "verweis": "Modul 04, Abschnitt 4.7: Aktivitätsdiagramm",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Aktivitätsdiagramm"
+    },
+    "wissenspunkt": {
+      "id": "M04-uml-diagrammarten",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M04-803",
+    "pruefungsteil": "AP1",
+    "modul": "M04",
+    "thema": "UML & Schreibtischtest",
+    "gebiet": "A3",
+    "typ": "diagramm",
+    "schwierigkeit": 3,
+    "frage": "Eine Anmeldung läuft so ab: Der Benutzer gibt sein Kennwort ein. Ist es richtig, wird die Startseite angezeigt und der Ablauf endet. Ist es falsch, wird eine Fehlermeldung angezeigt und das Kennwort wird erneut eingegeben. Vorgegeben sind der Startknoten, eine Zusammenführung und die Aktion „Kennwort eingeben“. Ergänze das UML-Aktivitätsdiagramm.",
+    "palette": "aktivitaet",
+    "vorgabe": {
+      "knoten": [
+        {
+          "id": "v1",
+          "art": "start"
+        },
+        {
+          "id": "v2",
+          "art": "zusammenfuehrung"
+        },
+        {
+          "id": "v3",
+          "art": "aktion",
+          "name": "Kennwort eingeben"
+        }
+      ],
+      "kanten": [
+        {
+          "von": "v1",
+          "nach": "v2",
+          "art": "fluss"
+        },
+        {
+          "von": "v2",
+          "nach": "v3",
+          "art": "fluss"
+        }
+      ]
+    },
+    "soll": {
+      "knoten": [
+        {
+          "id": "e1",
+          "art": "entscheidung",
+          "punkte": 1
+        },
+        {
+          "id": "a1",
+          "art": "aktion",
+          "name": [
+            "Startseite anzeigen",
+            "Startseite zeigen",
+            "Startseite öffnen"
+          ],
+          "punkte": 1
+        },
+        {
+          "id": "a2",
+          "art": "aktion",
+          "name": [
+            "Fehlermeldung anzeigen",
+            "Fehler anzeigen",
+            "Fehlermeldung ausgeben",
+            "Fehlermeldung"
+          ],
+          "punkte": 1
+        },
+        {
+          "id": "x1",
+          "art": "ende",
+          "punkte": 0.5
+        }
+      ],
+      "kanten": [
+        {
+          "id": "f1",
+          "art": "fluss",
+          "von": "v3",
+          "nach": "e1"
+        },
+        {
+          "id": "f2",
+          "art": "fluss",
+          "von": "e1",
+          "nach": "a1",
+          "name": [
+            "richtig",
+            "Kennwort richtig",
+            "Kennwort ist richtig",
+            "Kennwort korrekt",
+            "korrekt",
+            "ja",
+            "Passwort richtig"
+          ]
+        },
+        {
+          "id": "f3",
+          "art": "fluss",
+          "von": "e1",
+          "nach": "a2",
+          "name": [
+            "falsch",
+            "Kennwort falsch",
+            "Kennwort ist falsch",
+            "nicht richtig",
+            "nicht korrekt",
+            "nein",
+            "sonst",
+            "else",
+            "Passwort falsch"
+          ]
+        },
+        {
+          "id": "f4",
+          "art": "fluss",
+          "von": "a1",
+          "nach": "x1"
+        },
+        {
+          "id": "f5",
+          "art": "fluss",
+          "von": "a2",
+          "nach": "v2"
+        }
+      ]
+    },
+    "sammel": [
+      {
+        "id": "pb",
+        "punkte": 1,
+        "elemente": [
+          "f2",
+          "f3"
+        ]
+      },
+      {
+        "id": "pf",
+        "punkte": 1.5,
+        "elemente": [
+          "f1",
+          "f4",
+          "f5"
+        ]
+      }
+    ],
+    "erklaerungKurz": "Nach der Eingabe folgt eine Entscheidung. [richtig] führt zu „Startseite anzeigen“ und zum Ende, [falsch] über „Fehlermeldung anzeigen“ zurück zur Zusammenführung.",
+    "erklaerungLang": "Eine Wiederholung entsteht, wenn ein Weg zu einer früheren Stelle zurückführt.\n• Entscheidung (Raute) nach „Kennwort eingeben“ mit den Bedingungen [richtig] und [falsch].\n• [richtig]: „Startseite anzeigen“, danach Endknoten.\n• [falsch]: „Fehlermeldung anzeigen“, danach zurück zur Zusammenführung vor der Eingabe.\n• Die Zusammenführung nimmt zwei Wege auf: vom Start und aus der Wiederholung. Sie wartet nicht auf beide.\n• Typischer Fehler: die Bedingungen an den Pfeilen vergessen.\nMerke: Jeder Pfeil aus einer Entscheidung braucht eine Bedingung in eckigen Klammern.",
+    "verweis": "Modul 04, Abschnitt 4.7: Aktivitätsdiagramm",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Aktivitätsdiagramm"
+    },
+    "wissenspunkt": {
+      "id": "M04-uml-diagrammarten",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M04-804",
+    "pruefungsteil": "AP1",
+    "modul": "M04",
+    "thema": "UML & Schreibtischtest",
+    "gebiet": "A3",
+    "typ": "diagramm",
+    "schwierigkeit": 4,
+    "frage": "Ein Handwerksbetrieb modelliert seine Rechnungen als UML-Klassendiagramm. Eine Rechnung hat eine Nummer und ein Datum und kann ihre Summe berechnen (summeBerechnen()). Sie besteht aus mindestens einer Position mit Menge und Einzelpreis. Eine Position gehört zu genau einer Rechnung und wird mit ihr gelöscht. Die Klasse Kunde ist vorgegeben: Ein Kunde erhält beliebig viele Rechnungen, jede Rechnung gehört zu genau einem Kunden. Ergänze Klassen, Beziehungen und Multiplizitäten. Trage die Beziehung zwischen beiden neuen Klassen vom Teil zum Ganzen ein und schreibe Multiplizitäten als 1, 0..1, 0..* oder 1..*.",
+    "palette": "klasse",
+    "vorgabe": {
+      "knoten": [
+        {
+          "id": "v1",
+          "art": "klasse",
+          "name": "Kunde"
+        }
+      ],
+      "kanten": []
+    },
+    "soll": {
+      "knoten": [
+        {
+          "id": "k1",
+          "art": "klasse",
+          "name": [
+            "Rechnung"
+          ],
+          "punkte": 1,
+          "attribute": [
+            {
+              "name": [
+                "Nummer",
+                "Rechnungsnummer",
+                "RechnungsNr"
+              ]
+            },
+            {
+              "name": [
+                "Datum",
+                "Rechnungsdatum"
+              ]
+            }
+          ],
+          "methoden": [
+            {
+              "name": [
+                "summeBerechnen()",
+                "summeBerechnen"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "k2",
+          "art": "klasse",
+          "name": [
+            "Position",
+            "Rechnungsposition"
+          ],
+          "punkte": 1,
+          "attribute": [
+            {
+              "name": [
+                "Menge",
+                "Anzahl"
+              ]
+            },
+            {
+              "name": [
+                "Einzelpreis",
+                "Preis"
+              ]
+            }
+          ]
+        }
+      ],
+      "kanten": [
+        {
+          "id": "r1",
+          "art": "komposition",
+          "von": "k2",
+          "nach": "k1",
+          "punkte": 1,
+          "kard": [
+            "1..*",
+            "1"
+          ],
+          "kardPunkte": 1
+        },
+        {
+          "id": "r2",
+          "art": "assoziation",
+          "von": "v1",
+          "nach": "k1",
+          "punkte": 1,
+          "kard": [
+            "1",
+            "0..*"
+          ],
+          "kardPunkte": 1
+        }
+      ]
+    },
+    "sammel": [
+      {
+        "id": "pa",
+        "punkte": 2,
+        "elemente": [
+          "k1.attr0",
+          "k1.attr1",
+          "k1.meth0",
+          "k2.attr0",
+          "k2.attr1"
+        ]
+      }
+    ],
+    "erklaerungKurz": "Klassen Rechnung und Position. Zwischen ihnen steht eine Komposition (1 zu 1..*), zwischen Kunde und Rechnung eine Assoziation (1 zu 0..*).",
+    "erklaerungLang": "Entscheidend ist der Satz „wird mit ihr gelöscht“.\n• Rechnung: Attribute Nummer und Datum, Methode summeBerechnen(). Position: Menge und Einzelpreis.\n• Komposition (ausgefüllte Raute an der Rechnung): Eine Position kann ohne ihre Rechnung nicht bestehen. Multiplizität: 1 bei der Rechnung, 1..* bei der Position.\n• Assoziation Kunde und Rechnung: 1 beim Kunden, 0..* bei der Rechnung.\n• Typischer Fehler: Aggregation wählen (leere Raute). Sie passt nur, wenn die Teile auch ohne das Ganze bestehen.\nMerke: „mindestens eine“ = 1..*, „beliebig viele“ = 0..*, „genau eine“ = 1.",
+    "verweis": "Modul 04, Abschnitt 4.7: Klassendiagramm",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Klassendiagramm"
+    },
+    "wissenspunkt": {
+      "id": "M04-uml-klassendiagramm",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M04-805",
+    "pruefungsteil": "AP1",
+    "modul": "M04",
+    "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
+    "gebiet": "A3",
+    "typ": "code",
+    "schwierigkeit": 3,
+    "frage": "Der Code soll den größten Wert der Liste w ausgeben, auch wenn alle Werte negativ sind. Die Liste hat n Werte (mindestens einen), der erste steht bei w[0]. Zwei Zeilen sind falsch. Korrigiere sie.",
+    "sprache": "pseudocode",
+    "vorgabe": "max = 0\nfor i = 0 to n - 1\n  if w[i] < max then\n    max = w[i]\n  end if\nend for\nprint max",
+    "zeilen": [
+      {
+        "id": "c1",
+        "soll": [
+          "max = w[0]",
+          "max = w[n - 1]"
+        ],
+        "punkte": 2
+      },
+      {
+        "id": "c2",
+        "soll": [
+          "if w[i] > max then",
+          "if w[i] >= max then",
+          "if max < w[i] then",
+          "if max <= w[i] then",
+          "if w[i] > max",
+          "if max < w[i]",
+          "if w[i] >= max"
+        ],
+        "punkte": 1
+      }
+    ],
+    "musterloesung": "max = w[0]\nfor i = 0 to n - 1\n  if w[i] > max then\n    max = w[i]\n  end if\nend for\nprint max",
+    "erklaerungKurz": "max muss mit dem ersten Listenwert beginnen, und der Vergleich muss „größer als“ heißen.",
+    "erklaerungLang": "Beim Suchen des größten Wertes merkt sich max immer den bisher größten.\n• Startwert: Mit max = 0 bliebe bei lauter negativen Werten 0 stehen, obwohl 0 gar nicht in der Liste ist. Richtig ist der erste Wert w[0].\n• Vergleich: Mit < würde der kleinste Wert gesucht. Richtig ist w[i] > max.\n• Probe mit −5, −2, −9: max wird −5, dann −2 und bleibt −2.\nMerke: Bei der Suche nach dem größten oder kleinsten Wert mit einem Wert aus der Liste starten.",
+    "verweis": "Modul 04, Abschnitt 4.7 – Pseudocode für Kontrollstrukturen",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Fehler in Quellcode"
+    },
+    "wissenspunkt": {
+      "id": "M04-programmfehler",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M04-806",
+    "pruefungsteil": "AP1",
+    "modul": "M04",
+    "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
+    "gebiet": "A3",
+    "typ": "code",
+    "schwierigkeit": 2,
+    "frage": "Ab einem Bestellwert von 500 € (500 € zählt mit) bekommt der Kunde 10 % Rabatt. Der Code soll den Endbetrag ausgeben. Zwei Zeilen sind falsch. Korrigiere sie.",
+    "sprache": "pseudocode",
+    "vorgabe": "rabatt = 0\nif betrag > 500 then\n  rabatt = betrag * 10\nend if\nendbetrag = betrag - rabatt\nprint endbetrag",
+    "zeilen": [
+      {
+        "id": "c1",
+        "soll": [
+          "if betrag >= 500 then",
+          "if betrag >= 500",
+          "if 500 <= betrag then",
+          "if not (betrag < 500) then"
+        ],
+        "punkte": 1
+      },
+      {
+        "id": "c2",
+        "soll": [
+          "rabatt = betrag * 0.1",
+          "rabatt = betrag * 0.10",
+          "rabatt = betrag * 0,1",
+          "rabatt = betrag * 0,10",
+          "rabatt = 0.1 * betrag",
+          "rabatt = 0.10 * betrag",
+          "rabatt = 0,1 * betrag",
+          "rabatt = 0,10 * betrag",
+          "rabatt = betrag / 10",
+          "rabatt = betrag * 10 / 100",
+          "rabatt = betrag / 100 * 10",
+          "rabatt = (betrag * 10) / 100",
+          "rabatt = (betrag / 100) * 10",
+          "rabatt = betrag * 10 / 100.0",
+          "rabatt = betrag * (10 / 100)"
+        ],
+        "punkte": 1
+      }
+    ],
+    "musterloesung": "rabatt = 0\nif betrag >= 500 then\n  rabatt = betrag * 0.1\nend if\nendbetrag = betrag - rabatt\nprint endbetrag",
+    "erklaerungKurz": "„Ab 500 €“ heißt >= 500, und 10 % sind der Faktor 0,1 statt 10.",
+    "erklaerungLang": "Jeder Fehler braucht seinen eigenen Testwert: 500 € für die Grenze, ein höherer Betrag für den Prozentsatz.\n• Grenze: Mit > 500 ginge ein Kunde mit genau 500 € leer aus. „Ab“ schließt den Grenzwert ein, also >=.\n• Prozent: Bei 600 € ergäbe betrag * 10 einen Rabatt von 6.000 €. 10 % sind 10 / 100 = 0,1.\n• Probe: 600 · 0,1 = 60, Endbetrag 600 − 60 = 540 €.\nMerke: Grenzwerte einzeln testen: knapp darunter, genau darauf, knapp darüber.",
+    "verweis": "Modul 04, Abschnitt 4.7 – Pseudocode für Kontrollstrukturen",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Fehler in Quellcode"
+    },
+    "wissenspunkt": {
+      "id": "M04-programmfehler",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M04-807",
+    "pruefungsteil": "AP1",
+    "modul": "M04",
+    "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
+    "gebiet": "A3",
+    "typ": "code",
+    "schwierigkeit": 3,
+    "frage": "Die Anmeldung soll höchstens drei Versuche erlauben und nach der richtigen PIN sofort enden. Der Code hat zwei Fehler: Eine Zeile ist falsch, eine fehlt. Korrigiere ihn.",
+    "sprache": "pseudocode",
+    "vorgabe": "versuche = 0\nok = false\nwhile versuche < 3 or ok == false\n  read pin\n  if pin == gespeichert then\n    ok = true\n  end if\nend while\nprint ok",
+    "zeilen": [
+      {
+        "id": "c1",
+        "soll": [
+          "while versuche < 3 and ok == false",
+          "while ok == false and versuche < 3",
+          "while versuche < 3 and not ok",
+          "while not ok and versuche < 3",
+          "while versuche <= 2 and ok == false",
+          "while versuche < 3 and ok = false",
+          "while versuche < 3 and ok != true",
+          "while (versuche < 3) and (ok == false)"
+        ],
+        "punkte": 2
+      },
+      {
+        "id": "c2",
+        "soll": [
+          "versuche = versuche + 1",
+          "versuche = 1 + versuche",
+          "versuche += 1",
+          "versuche++"
+        ],
+        "punkte": 2
+      }
+    ],
+    "musterloesung": "versuche = 0\nok = false\nwhile versuche < 3 and ok == false\n  read pin\n  versuche = versuche + 1\n  if pin == gespeichert then\n    ok = true\n  end if\nend while\nprint ok",
+    "erklaerungKurz": "Beide Bedingungen müssen zugleich gelten (and), und der Zähler versuche muss in jedem Durchlauf steigen.",
+    "erklaerungLang": "Eine Schleife mit zwei Abbruchgründen braucht eine genau durchdachte Bedingung.\n• Weiterlaufen darf sie nur, solange noch Versuche übrig sind UND die PIN noch nicht stimmt. Mit or liefe sie weiter, obwohl eine der beiden Grenzen erreicht ist.\n• Ohne versuche = versuche + 1 bleibt der Zähler bei 0, die Begrenzung wirkt nie.\n• Probe: dreimal falsche PIN, versuche ist 3, die Schleife endet, ausgegeben wird false.\nMerke: „höchstens drei Mal und nur bis zum Erfolg“ = beide Bedingungen mit and verknüpfen.",
+    "verweis": "Modul 04, Abschnitt 4.7 – Pseudocode für Kontrollstrukturen",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Fehler in Quellcode"
+    },
+    "wissenspunkt": {
+      "id": "M04-programmfehler",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M04-808",
+    "pruefungsteil": "AP1",
+    "modul": "M04",
+    "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
+    "gebiet": "A3",
+    "typ": "code",
+    "schwierigkeit": 3,
+    "frage": "Ein Sensor liefert n Messwerte (ab m[0]). Negative Werte sind Messfehler und sollen nicht zählen. Der Code soll den Durchschnitt der gültigen Werte ausgeben, mindestens ein Wert ist gültig. Er hat zwei Fehler: Eine Zeile ist falsch, eine fehlt. Korrigiere ihn.",
+    "sprache": "pseudocode",
+    "vorgabe": "summe = 0\nanzahl = 0\nfor i = 0 to n - 1\n  if m[i] >= 0 then\n    summe = summe + m[i]\n  end if\nend for\nprint summe / n",
+    "zeilen": [
+      {
+        "id": "c1",
+        "soll": [
+          "anzahl = anzahl + 1",
+          "anzahl = 1 + anzahl",
+          "anzahl += 1",
+          "anzahl++"
+        ],
+        "punkte": 2
+      },
+      {
+        "id": "c2",
+        "soll": [
+          "print summe / anzahl",
+          "print (summe / anzahl)",
+          "print(summe / anzahl)"
+        ],
+        "punkte": 1
+      }
+    ],
+    "musterloesung": "summe = 0\nanzahl = 0\nfor i = 0 to n - 1\n  if m[i] >= 0 then\n    summe = summe + m[i]\n    anzahl = anzahl + 1\n  end if\nend for\nprint summe / anzahl",
+    "erklaerungKurz": "Die gültigen Werte müssen mitgezählt werden, und geteilt wird durch diese Anzahl statt durch n.",
+    "erklaerungLang": "Ein Durchschnitt teilt die Summe durch die Zahl der Werte, die wirklich in der Summe stecken.\n• Im if-Block fehlt anzahl = anzahl + 1. Nur dort werden gültige Werte gezählt.\n• summe / n teilt auch durch die ungültigen Werte, das Ergebnis wäre zu klein.\n• Probe mit 20, −1, 22: Summe 42, Anzahl 2, Durchschnitt 21. Der fehlerhafte Code gäbe 42 / 3 = 14 aus.\nMerke: Wer beim Summieren filtert, muss beim Zählen genauso filtern.",
+    "verweis": "Modul 04, Abschnitt 4.7 – Pseudocode für Kontrollstrukturen",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Fehler in Quellcode"
+    },
+    "wissenspunkt": {
+      "id": "M04-programmfehler",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M04-809",
+    "pruefungsteil": "AP1",
+    "modul": "M04",
+    "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
+    "gebiet": "A3",
+    "typ": "code",
+    "schwierigkeit": 4,
+    "frage": "Der Code sucht eine Gerätenummer in der Liste nr mit n Einträgen (nr[0] bis nr[n - 1]) und soll die Position ausgeben. Kommt die Nummer nicht vor, soll er -1 ausgeben. Zwei Zeilen sind falsch. Korrigiere sie.",
+    "sprache": "pseudocode",
+    "vorgabe": "position = 0\ni = 0\nwhile i <= n and position == -1\n  if nr[i] == gesucht then\n    position = i\n  end if\n  i = i + 1\nend while\nprint position",
+    "zeilen": [
+      {
+        "id": "c1",
+        "soll": [
+          "position = -1"
+        ],
+        "punkte": 1
+      },
+      {
+        "id": "c2",
+        "soll": [
+          "while i < n and position == -1",
+          "while i <= n - 1 and position == -1",
+          "while position == -1 and i < n",
+          "while position == -1 and i <= n - 1",
+          "while i < n and position = -1",
+          "while (i < n) and (position == -1)",
+          "while i < n and position < 0"
+        ],
+        "punkte": 2
+      }
+    ],
+    "musterloesung": "position = -1\ni = 0\nwhile i < n and position == -1\n  if nr[i] == gesucht then\n    position = i\n  end if\n  i = i + 1\nend while\nprint position",
+    "erklaerungKurz": "position muss mit −1 beginnen, und die Schleife darf nur bis i < n laufen.",
+    "erklaerungLang": "Die lineare Suche prüft einen Eintrag nach dem anderen und hört beim ersten Treffer auf.\n• Startwert: Mit position = 0 startet die Schleife gar nicht, denn sie läuft nur bei position == -1. Ausgegeben würde immer 0.\n• Grenze: Der letzte Eintrag ist nr[n - 1]. Mit i <= n griffe der Code auf nr[n] zu, das es nicht gibt.\n• Probe mit 3 Einträgen ohne Treffer: i läuft 0, 1, 2, dann ist i = 3 und die Schleife endet mit −1.\nMerke: Eine Liste mit n Einträgen ab 0 endet bei n − 1.",
+    "verweis": "Modul 04, Abschnitt 4.7 – Pseudocode für Kontrollstrukturen",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-04.07 Fehler in Quellcode"
+    },
+    "wissenspunkt": {
+      "id": "M04-programmfehler",
+      "naehe": "kern"
+    }
+  },
+  {
     "id": "M04-871",
     "pruefungsteil": "AP1",
     "modul": "M04",
