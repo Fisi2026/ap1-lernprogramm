@@ -23,7 +23,7 @@
     "distraktorErklaerungen": [
       "",
       "Das ist das Pflichtenheft – es wird vom Auftragnehmer erstellt und beantwortet die technische Umsetzung.",
-      "Der Auftraggeber interessiert sich primär für Anforderungen (WAS), nicht für externe Berater oder Termine.",
+      "Termine stehen im Lastenheft nur als Rahmenbedingung, die Hauptfrage ist WAS. Ein Berater kann helfen, Ersteller bleibt der Auftraggeber.",
       "Die Frage WER steht nicht im Fokus von Lastenheft oder Pflichtenheft."
     ],
     "erklaerungKurz": "Das Lastenheft dokumentiert die ANFORDERUNGEN des Kunden (WAS). Das Pflichtenheft ist die LÖSUNGSSPEZIFIKATION des Dienstleisters (WIE). Dies ist eine zentrale Unterscheidung in der Projektplanung.",
@@ -176,7 +176,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: DHCP-Lease",
-    "musterloesung": "Eine DHCP-Lease ist die Gültigkeitsdauer einer vom DHCP-Server zugewiesenen IP-Adresse (z. B. 24 Stunden). Nach Ablauf der Lease muss der Client diese erneuern (DHCP-Renewal), sonst verliert er die IP und erhält automatisch eine Link-Local-Adresse (169.254.x.x). Die Lease verhindert, dass verwaiste Adressen im Netz bleiben.",
+    "musterloesung": "Eine DHCP-Lease ist die Gültigkeitsdauer einer vom DHCP-Server zugewiesenen IP-Adresse (z. B. 24 Stunden). Vor Ablauf der Lease muss der Client sie erneuern (DHCP-Renewal), sonst verliert er die IP und fordert eine neue an. Antwortet kein Server, setzt er eine Link-Local-Adresse (169.254.x.x). Die Lease verhindert, dass verwaiste Adressen im Netz bleiben.",
     "punkteliste": {
       "punkte": [
         {
@@ -247,8 +247,8 @@
         }
       ]
     },
-    "erklaerungKurz": "Lease = Mietzeit einer IP-Adresse. Nach Ablauf muss erneuert werden.",
-    "erklaerungLang": "Der DHCP-Server vergibt eine IP nicht dauerhaft, sondern zeitlich begrenzt (Lease bzw. Lease-Time), um Adressen nicht zu verschwenden.\n• Die Lease gilt z. B. 24 Stunden.\n• Der Client versucht die Erneuerung (Renewal) nach der Hälfte der Lease-Dauer (T1), spätestens bei 87,5 Prozent (T2).\n• Läuft die Lease ab, ohne erneuert zu werden, gibt sich der Client automatisch eine Link-Local-Adresse im Bereich 169.254.x.x.\nMerke: Die Lease-Time begrenzt die Gültigkeit einer DHCP-Adresse; abgemeldete Clients geben ihre IP dadurch von selbst frei.",
+    "erklaerungKurz": "Lease = Mietzeit einer IP-Adresse. Der Client muss sie vor Ablauf erneuern, sonst verliert er die Adresse.",
+    "erklaerungLang": "Der DHCP-Server vergibt eine IP nicht dauerhaft, sondern zeitlich begrenzt (Lease bzw. Lease-Time), um Adressen nicht zu verschwenden.\n• Die Lease gilt z. B. 24 Stunden.\n• Der Client versucht die Erneuerung (Renewal) nach der Hälfte der Lease-Dauer (T1); ab 87,5 Prozent (T2) fragt er per Broadcast jeden DHCP-Server.\n• Läuft die Lease ab, ohne erneuert zu werden, gibt der Client die Adresse auf und fragt neu an. Antwortet kein Server, gibt er sich eine Link-Local-Adresse im Bereich 169.254.x.x.\nMerke: Die Lease-Time begrenzt die Gültigkeit einer DHCP-Adresse; abgemeldete Clients geben ihre IP dadurch von selbst frei.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP-DORA-Ablauf und Lease-Management",
     "schluesselbegriffe": {
       "pflicht": [
@@ -345,7 +345,7 @@
     "schwierigkeit": 3,
     "frage": "Unterscheiden Sie WPA2 Pre-Shared Key (PSK) und WPA2 Enterprise (802.1X/RADIUS). Wann nutzen Sie welche Lösung?",
     "optionen": [
-      "PSK für kleine Netze/Homeoffice mit einfachem Passwort; Enterprise für professionelle Umgebungen mit Benutzername/Passwort pro Nutzer",
+      "PSK für kleine Netze/Homeoffice mit einem gemeinsamen Passwort; Enterprise für professionelle Umgebungen mit Benutzername/Passwort pro Nutzer",
       "WPA2-Enterprise eignet sich für kleine Netze und das Homeoffice, WPA2-PSK dagegen für große Unternehmen mit vielen Standorten",
       "WPA2-PSK und WPA2-Enterprise bezeichnen dasselbe Verfahren; die Namen stammen lediglich aus verschiedenen Herstellerwelten",
       "WPA2-PSK ist grundsätzlich veraltet und darf in keinem Netz mehr eingesetzt werden, auch nicht im privaten Umfeld"
@@ -358,7 +358,7 @@
       "PSK ist immer noch verbreitet und praktisch für kleine Umgebungen."
     ],
     "erklaerungKurz": "WPA2 PSK ist einfach (ein gemeinsames Passwort), aber weniger sicher für große Netze. WPA2 Enterprise nutzt 802.1X/RADIUS und erlaubt Authentifizierung pro Benutzer — sicherer und zentraler verwaltet, aber komplexer.",
-    "erklaerungLang": "WPA2 gibt es in zwei Varianten – PSK für kleine Netze, Enterprise für Organisationen (WPA2 = Wi-Fi Protected Access 2).\n• WPA2-PSK (Pre-Shared Key): ein gemeinsames Passwort für alle Geräte; geeignet für Homeoffice und kleine Büros.\n• WPA2-Enterprise (802.1X/RADIUS): erfordert einen RADIUS-Server und authentifiziert jeden Benutzer einzeln mit Benutzername/Passwort (RADIUS = Remote Authentication Dial-In User Service).\n• Enterprise ist zentral verwaltbar und sicherer – deshalb in Unternehmen, Schulen und öffentlichen Netzen bevorzugt.\nMerke: PSK = ein gemeinsames Passwort (klein), Enterprise = Login pro Benutzer über RADIUS (groß).",
+    "erklaerungLang": "WPA2 gibt es in zwei Varianten – PSK für kleine Netze, Enterprise für Organisationen (WPA2 = Wi-Fi Protected Access 2).\n• WPA2-PSK (Pre-Shared Key): ein gemeinsames Passwort für alle Geräte; geeignet für Homeoffice und kleine Büros.\n• WPA2-Enterprise (802.1X/RADIUS): erfordert einen RADIUS-Server und authentifiziert jeden Benutzer einzeln mit Benutzername/Passwort (RADIUS = Remote Authentication Dial-In User Service).\n• Enterprise ist zentral verwaltbar und sicherer – deshalb in Unternehmen, Schulen und Hochschulen bevorzugt.\nMerke: PSK = ein gemeinsames Passwort (klein), Enterprise = Login pro Benutzer über RADIUS (groß).",
     "verweis": "Modul 04, Abschnitt 4.5: WLAN-Zugang und Sicherheit",
     "wissenspunkt": {
       "id": "M04-wlan-wpa",
@@ -426,7 +426,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 2,
     "frage": "Erkläre den Begriff: Copyleft (GPL)",
-    "musterloesung": "Copyleft ist ein Prinzip der GPL-Lizenz: Wenn Sie eine GPL-Software verwenden oder verändern und das Produkt weitergeben, müssen Sie die Änderungen und den Quellcode ebenfalls öffentlich machen — unter GPL. Dies sichert die Freiheit des Codes für alle Nutzer. Beispiel: Linux ist GPL; wer den Kernel verändert und als Produkt verkauft, muss diese Änderungen offenlegen.",
+    "musterloesung": "Copyleft ist ein Prinzip der GPL-Lizenz: Wer GPL-Software weitergibt, muss den Empfängern auch den Quellcode offenlegen, bei Änderungen den geänderten – wieder unter der GPL. Wer sie nur selbst nutzt oder intern anpasst, muss nichts offenlegen. Dies sichert die Freiheit des Codes für alle Nutzer. Beispiel: Linux ist GPL; wer den Kernel verändert und als Produkt verkauft, muss diese Änderungen offenlegen.",
     "punkteliste": {
       "punkte": [
         {
@@ -594,7 +594,7 @@
       ]
     },
     "erklaerungKurz": "Copyleft = wer GPL-Software geändert weitergibt, muss den Quellcode offenlegen.",
-    "erklaerungLang": "Copyleft ist das Gegenteil von Copyright: Statt Rechte zu beschränken, verpflichtet es dazu, Freiheit zu bewahren.\n• Wenn Sie GPL-Software (z. B. Linux, GIMP) verwenden oder modifizieren und als Produkt verkaufen, müssen Sie den Quellcode veröffentlichen (GPL = GNU General Public License).\n• Sie müssen die GPL beibehalten.\n• Und Sie müssen die Änderungen dokumentieren.\n• Das sichert die Gemeinschaft – alle können weiterentwickeln. Unternehmen müssen das beachten, sonst drohen rechtliche Konsequenzen.\nMerke: Proprietäre Software (Windows, SAP) hat keine Copyleft-Pflicht.",
+    "erklaerungLang": "Copyleft nutzt das Urheberrecht (Copyright), um Freiheit zu sichern: Es verpflichtet dazu, dieselben Rechte weiterzugeben.\n• Wenn Sie GPL-Software (z. B. Linux, GIMP) weitergeben, verändert oder nicht, etwa als Produkt verkaufen, müssen Sie den Empfängern den Quellcode offenlegen (GPL = GNU General Public License).\n• Sie müssen die GPL beibehalten.\n• Und Sie müssen die Änderungen dokumentieren.\n• Das sichert die Gemeinschaft – alle können weiterentwickeln. Unternehmen müssen das beachten, sonst drohen rechtliche Konsequenzen.\nMerke: Proprietäre Software (Windows, SAP) hat keine Copyleft-Pflicht.",
     "verweis": "Modul 04, Abschnitt 4.4: GPL und Copyleft-Lizenzen",
     "schluesselbegriffe": {
       "pflicht": [
@@ -655,7 +655,7 @@
       "Interpreter können Fehler sofort anzeigen; Compiler erst beim Kompilieren."
     ],
     "erklaerungKurz": "Compiler übersetzt Code einmal zu einer ausführbaren Datei (.exe) — schnell, aber plattformabhängig. Interpreter führt Code zeilenweise aus — langsamer, aber portabel und flexibel für Fehlersuche.",
-    "erklaerungLang": "Programmiersprachen werden je nach Übersetzungsart in drei Gruppen eingeteilt: Compiler-, Interpreter- und Hybridsprachen.\n• Compiler (C, C++, Rust): Der Quellcode wird einmalig komplett zu Maschinencode (.exe, .bin) übersetzt – schnelle Ausführung, aber längere Kompilierzeit und plattformabhängig (x86, ARM).\n• Interpreter (Python, JavaScript, Bash): Der Interpreter liest den Quellcode zeilenweise und führt ihn direkt aus – portabel (überall lauffähig) und schnelle Fehlersuche, aber langsamer.\n• Hybrid (Java, C#): Der Code wird zu Bytecode kompiliert und dann von einer virtuellen Maschine (JVM = Java Virtual Machine; .NET) interpretiert – Balance zwischen Geschwindigkeit und Flexibilität.\nMerke: Compiler = einmal ganz übersetzt, Interpreter = zeilenweise ausgeführt, Hybrid = Bytecode + virtuelle Maschine.",
+    "erklaerungLang": "Programmiersprachen werden je nach Übersetzungsart in drei Gruppen eingeteilt: Compiler-, Interpreter- und Hybridsprachen.\n• Compiler (C, C++, Rust): Der Quellcode wird einmalig komplett zu Maschinencode (.exe, .bin) übersetzt – schnelle Ausführung, aber längere Kompilierzeit und plattformabhängig (x86, ARM).\n• Interpreter (Python, JavaScript, Bash): Der Interpreter liest den Quellcode zeilenweise und führt ihn direkt aus – portabel (überall lauffähig) und schnelle Fehlersuche, aber langsamer.\n• Hybrid (Java, C#): Der Code wird zu Bytecode kompiliert und dann von einer virtuellen Maschine (JVM = Java Virtual Machine; .NET) ausgeführt, meist per JIT-Übersetzung zur Laufzeit (JIT = Just-in-Time) – Balance zwischen Geschwindigkeit und Flexibilität.\nMerke: Compiler = einmal ganz übersetzt, Interpreter = zeilenweise ausgeführt, Hybrid = Bytecode + virtuelle Maschine.",
     "verweis": "Modul 04, Abschnitt 4.6: Compiler, Linker und Interpreter",
     "wissenspunkt": {
       "id": "M04-sprachen",
@@ -780,11 +780,11 @@
     "paare": [
       [
         "Use-Case-Diagramm",
-        "Wer (Akteur) macht Was (Anwendungsfall) mit dem System?"
+        "Wer (Akteur) nutzt welche Funktion des Systems?"
       ],
       [
         "Klassendiagramm",
-        "Welche Klassen, Attribute und Methoden gibt es? Wie sind sie verknüpft?"
+        "Aus welchen Bausteinen mit Attributen und Methoden besteht das Programm, und wie hängen sie zusammen?"
       ],
       [
         "Aktivitätsdiagramm",
@@ -792,7 +792,7 @@
       ],
       [
         "ER-Modell (Entity-Relationship)",
-        "Wie sind Entitäten (z. B. Kunde, Produkt) datenbankkonzeptionell verknüpft?"
+        "Welche Daten (z. B. Kunde, Produkt) speichert die Datenbank, und wie sind sie verknüpft (1:1, 1:n, m:n)?"
       ]
     ],
     "extra": [
@@ -834,8 +834,8 @@
       "Eine Bestellung gehört genau einem Kunden, Kunde—Bestellung ist 1:n.",
       "1:1 wäre viel zu restriktiv für einen realistischen Online-Shop."
     ],
-    "erklaerungKurz": "1:n zwischen Kunde und Bestellung, weil ein Kunde viele Bestellungen hat. m:n zwischen Bestellung und Produkt, weil eine Bestellung viele Produkte enthält und ein Produkt in vielen Bestellungen vorkommt. m:n wird durch die Zwischentabelle Auftragsposition (AuftragID, ProduktID, Menge) aufgelöst.",
-    "erklaerungLang": "Im Online-Shop stecken zwei verschiedene Kardinalitäten – eine 1:n- und eine m:n-Beziehung.\n• Ein Kunde erstellt mehrere Bestellungen, aber jede Bestellung gehört nur einem Kunden → 1:n.\n• Eine Bestellung enthält mehrere Produkte, und ein Produkt kann in mehreren Bestellungen auftauchen → m:n.\n• Die m:n-Beziehung wird in relationalen Datenbanken durch eine Zwischentabelle aufgelöst: Auftragsposition(AuftragID, ProduktID, Menge).\n• Dadurch entstehen zwei 1:n-Beziehungen: Auftrag—Auftragsposition (1:n) und Produkt—Auftragsposition (1:n).\nMerke: So wird die komplexe m:n-Struktur datenbankkonform gespeichert.",
+    "erklaerungKurz": "1:n zwischen Kunde und Bestellung, weil ein Kunde viele Bestellungen hat. m:n zwischen Bestellung und Produkt, weil eine Bestellung viele Produkte enthält und ein Produkt in vielen Bestellungen vorkommt. m:n wird durch die Zwischentabelle Auftragsposition (BestellID, ProduktID, Menge) aufgelöst.",
+    "erklaerungLang": "Im Online-Shop stecken zwei verschiedene Kardinalitäten – eine 1:n- und eine m:n-Beziehung.\n• Ein Kunde erstellt mehrere Bestellungen, aber jede Bestellung gehört nur einem Kunden → 1:n.\n• Eine Bestellung enthält mehrere Produkte, und ein Produkt kann in mehreren Bestellungen auftauchen → m:n.\n• Die m:n-Beziehung wird in relationalen Datenbanken durch eine Zwischentabelle aufgelöst: Auftragsposition(BestellID, ProduktID, Menge).\n• Dadurch entstehen zwei 1:n-Beziehungen: Bestellung—Auftragsposition (1:n) und Produkt—Auftragsposition (1:n).\nMerke: So wird die komplexe m:n-Struktur datenbankkonform gespeichert.",
     "verweis": "Modul 04, Abschnitt 4.8: ER-Modell und Kardinalitäten",
     "wissenspunkt": {
       "id": "M04-er-kardinalitaet",
@@ -855,8 +855,8 @@
     "gebiet": "A3",
     "typ": "freitext",
     "schwierigkeit": 4,
-    "frage": "Ein Mitarbeiter der Tegtmeier Schreinerei GmbH meldet: \"Ich habe kein Internet. Mein Computer ist ins LAN-Kabel angeschlossen, aber die Webseite lädt nicht. Ich kann auch nicht drucken.\" Nennen Sie die ERSTEN 3 PRÜFSCHRITTE in sinnvoller Reihenfolge, um die Ursache zu diagnostizieren.",
-    "musterloesung": "PRÜFSCHRITTE IN REIHENFOLGE:\n\n1. PHYSIKALISCHE VERBINDUNG PRÜFEN\n   - Ist das LAN-Kabel am Computer und am Switch/Router sicher eingesteckt?\n   - Leuchtet die LED am Netzwerkport (grün/orange = Verbindung OK)?\n   - Falls WLAN genutzt: Ist das WLAN sichtbar und verbunden?\n   → Falls nein: Techniker muss Hardware überprüfen.\n\n2. EIGENE IP-ADRESSE PRÜFEN\n   Befehl: ipconfig (Windows) oder ifconfig/ip addr (Linux)\n   - Hat der PC eine IP aus dem Netz (z. B. 192.168.x.x)?\n   - Falls IP = 169.254.x.x → DHCP-Server nicht erreichbar (Lease-Problem)\n   - Falls IP = 0.0.0.0 oder leer → NIC-Treiber oder Netzwerkadapter-Problem\n   → Falls Problem: DHCP-Server prüfen oder Adapter neustarten.\n\n3. GATEWAY/DNS ERREICHBARKEIT PRÜFEN\n   Befehle der Reihe nach:\n   a) ping 192.168.x.1 (Gateway) → Antwortet der Router?\n   b) ping 8.8.8.8 (öffentliche DNS von Google) → Ist das Internet erreichbar?\n   c) nslookup www.google.com → Funktioniert die DNS-Auflösung?\n   → Wenn (a) antwortet, aber (b)/(c) nicht: Internetleitung/Router-Problem.\n   → Wenn (a) nicht antwortet: Gateway-Adresse falsch oder Router offline.",
+    "frage": "Ein Mitarbeiter der Tegtmeier Schreinerei GmbH meldet: \"Ich habe kein Internet. Mein Computer ist per LAN-Kabel angeschlossen, aber die Webseite lädt nicht. Ich kann auch nicht drucken.\" Nennen Sie die ERSTEN 3 PRÜFSCHRITTE in sinnvoller Reihenfolge, um die Ursache zu diagnostizieren.",
+    "musterloesung": "PRÜFSCHRITTE IN REIHENFOLGE:\n\n1. PHYSIKALISCHE VERBINDUNG PRÜFEN\n   - Ist das LAN-Kabel am Computer und am Switch/Router sicher eingesteckt?\n   - Leuchtet die LED am Netzwerkport (grün/orange = Verbindung OK)?\n   - Falls WLAN genutzt: Ist das WLAN sichtbar und verbunden?\n   → Falls nein: Techniker muss Hardware überprüfen.\n\n2. EIGENE IP-ADRESSE PRÜFEN\n   Befehl: ipconfig (Windows) oder ifconfig/ip addr (Linux)\n   - Hat der PC eine IP aus dem Netz (z. B. 192.168.x.x)?\n   - Falls IP = 169.254.x.x → DHCP-Server nicht erreichbar (Lease-Problem)\n   - Falls IP = 0.0.0.0 oder leer → NIC-Treiber oder Netzwerkadapter-Problem\n   → Falls Problem: DHCP-Server prüfen oder Adapter neustarten.\n\n3. GATEWAY/DNS ERREICHBARKEIT PRÜFEN\n   Befehle der Reihe nach:\n   a) ping 192.168.x.1 (Gateway) → Antwortet der Router?\n   b) ping 8.8.8.8 (öffentliche DNS von Google) → Ist das Internet erreichbar?\n   c) nslookup www.google.com → Funktioniert die DNS-Auflösung?\n   → Wenn (a) antwortet, aber (b) nicht: Internetleitung/Router-Problem.\n   → Wenn (a) und (b) antworten, aber (c) nicht: DNS-Problem.\n   → Wenn (a) nicht antwortet: Gateway-Adresse falsch oder Router offline.",
     "punkteliste": {
       "nennungen": 3,
       "punkte": [
@@ -906,8 +906,8 @@
         }
       ]
     },
-    "erklaerungKurz": "Strukturierte Fehlersuche: 1. Physik (Kabel, LED). 2. Eigene IP (ipconfig, DHCP-Status). 3. Erreichbarkeit (ping Gateway, ping Internet, nslookup DNS). Dies ist die Standardvorgehensweise nach dem OSI-Modell (Layer 1→3).",
-    "erklaerungLang": "Eine geordnete Diagnose arbeitet sich von der untersten Schicht nach oben (OSI = Open Systems Interconnection, Referenzmodell mit sieben Schichten).\n• Physische Ebene (OSI Layer 1): Kabel, Stecker und LEDs prüfen (LED = Light Emitting Diode, Leuchtdiode).\n• IP-Konfiguration (OSI Layer 3): ipconfig zeigt die zugewiesene IP-Adresse (IP = Internet Protocol). Steht dort 169.254.x (Link-Local), hat der DHCP-Server nicht reagiert (DHCP = Dynamic Host Configuration Protocol, vergibt IP-Adressen automatisch).\n• Erreichbarkeit (OSI Layers 3–4): ping schickt ICMP an das lokale Gateway, also den Router (ICMP = Internet Control Message Protocol). Antwortet der Router? Kommt man ins Internet (8.8.8.8)? Funktioniert DNS (DNS = Domain Name System, löst Namen in IP-Adressen auf)?\nMerke: Erst das Kabel, dann die Adresse, dann die Erreichbarkeit – diese Reihenfolge ist effizient und wird in der Industrie angewandt.",
+    "erklaerungKurz": "Strukturierte Fehlersuche: 1. Physik (Kabel, LED). 2. Eigene IP (ipconfig, DHCP-Status). 3. Erreichbarkeit (ping Gateway, ping Internet, nslookup DNS). Dies ist die Standardvorgehensweise von unten nach oben im OSI-Modell.",
+    "erklaerungLang": "Eine geordnete Diagnose arbeitet sich von der untersten Schicht nach oben (OSI = Open Systems Interconnection, Referenzmodell mit sieben Schichten).\n• Physische Ebene (OSI Layer 1): Kabel, Stecker und LEDs prüfen (LED = Light Emitting Diode, Leuchtdiode).\n• IP-Konfiguration (OSI Layer 3): ipconfig zeigt die zugewiesene IP-Adresse (IP = Internet Protocol). Steht dort 169.254.x (Link-Local), hat der DHCP-Server nicht reagiert (DHCP = Dynamic Host Configuration Protocol, vergibt IP-Adressen automatisch).\n• Erreichbarkeit (ping: OSI Layer 3, DNS: Layer 7): ping schickt ICMP an das lokale Gateway, also den Router (ICMP = Internet Control Message Protocol). Antwortet der Router? Kommt man ins Internet (8.8.8.8)? Funktioniert DNS (DNS = Domain Name System, löst Namen in IP-Adressen auf)?\nMerke: Erst das Kabel, dann die Adresse, dann die Erreichbarkeit – diese Reihenfolge ist effizient und wird in der Industrie angewandt.",
     "verweis": "Modul 04, Abschnitt 4.5: Netzwerkdiagnose und Konsolenbefehle",
     "schluesselbegriffe": {
       "pflicht": [
@@ -954,22 +954,22 @@
     "schwierigkeit": 3,
     "unterTyp": "mc",
     "svg": "<svg viewBox='0 0 560 250' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='12.2'><style>.e{fill:#eef2fb;stroke:#2A2F39;stroke-width:2}.r{fill:#fdf0d5;stroke:#2A2F39;stroke-width:2}.t{text-anchor:middle;fill:#1b1f27}.k{text-anchor:middle;fill:#b03a2e;font-weight:bold}.h{text-anchor:middle;fill:#4a5262;font-size:12.2}.v{stroke:#2A2F39;stroke-width:2}.gestrichelt{stroke:#9aa1ad;stroke-width:2;stroke-dasharray:6 5}</style><text x='280' y='24' class='t' font-weight='bold' font-size='14'>ER-Modell: Kunde und Bestellung</text><line class='v' x1='150' y1='90' x2='222' y2='90'/><line class='v' x1='338' y1='90' x2='410' y2='90'/><line class='gestrichelt' x1='488' y1='118' x2='488' y2='168'/><rect class='e' x='40' y='66' width='110' height='48' rx='3'/><text x='95' y='84' class='t' font-weight='bold'>Kunde</text><text x='95' y='104' class='t'>KundenID, Name</text><polygon class='r' points='280,66 338,90 280,114 222,90'/><text x='280' y='94' class='t' font-weight='bold'>hat</text><rect class='e' x='410' y='66' width='120' height='48' rx='3'/><text x='470' y='84' class='t' font-weight='bold'>Bestellung</text><text x='470' y='104' class='t'>BestellID, Datum</text><text x='186' y='82' class='k'>1</text><text x='374' y='82' class='k'>n</text><rect x='420' y='168' width='140' height='40' rx='3' fill='#fff' stroke='#9aa1ad' stroke-width='2' stroke-dasharray='6 5'/><text x='490' y='192' class='h'>Produkt – fehlt noch</text><text x='280' y='236' class='h'>Eine Bestellung darf mehrere Produkte enthalten.</text></svg>",
-    "frage": "Betrachten Sie das ER-Modell oben. Es zeigt nur die Beziehung 1:n zwischen Kunde und Bestellung. Warum ist das NICHT ausreichend, wenn eine Bestellung MEHRERE PRODUKTE enthalten darf?",
+    "frage": "Betrachten Sie das ER-Modell oben. Es zeigt nur die Beziehung 1:n zwischen Kunde und Bestellung. Warum ist das NICHT ausreichend, wenn eine Bestellung MEHRERE PRODUKTE enthalten darf und dasselbe Produkt in vielen Bestellungen vorkommt?",
     "optionen": [
       "Weil die m:n-Beziehung zwischen Bestellung und Produkt eine Zwischentabelle benötigt (z. B. Auftragsposition)",
-      "Weil 1:n immer ausreichend ist für alle Datenmodelle",
-      "Weil das ER-Modell generell nicht für Bestellsysteme genutzt wird",
-      "Weil Produkte nur in 1 Bestellung vorkommen können"
+      "Weil dafür die Beziehung zwischen Kunde und Bestellung von 1:n auf m:n geändert werden muss",
+      "Weil ein ER-Modell nur zwei Entitäten verbinden kann und für Produkte ein zweites Modell nötig ist",
+      "Weil nur eine weitere 1:n-Beziehung fehlt, da jedes Produkt nur in einer einzigen Bestellung stehen kann"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Nein, 1:n ist nicht überall ausreichend — bei m:n-Beziehungen braucht man Zwischentabellen.",
-      "ER-Modell ist ideal für Bestellsysteme.",
-      "Produkte können in vielen Bestellungen vorkommen — das ist die m:n-Beziehung."
+      "Eine Bestellung gehört weiter genau einem Kunden. Diese 1:n-Beziehung stimmt; es fehlt die zum Produkt.",
+      "Ein ER-Modell kann beliebig viele Entitäten enthalten; das Produkt kommt in dasselbe Modell.",
+      "Dasselbe Produkt kann in vielen Bestellungen stehen, und eine Bestellung kann viele Produkte enthalten – das ist m:n, nicht 1:n."
     ],
     "erklaerungKurz": "Das Diagramm zeigt nur Kunde—Bestellung (1:n), aber nicht die komplexe Beziehung Bestellung—Produkt (m:n). Eine Bestellung mit mehreren Produkten erfordert eine Zwischentabelle wie Auftragsposition, um die m:n-Beziehung datenbankkonform zu speichern.",
-    "erklaerungLang": "Ein 1:n zwischen Kunde und Bestellung reicht nicht aus, weil eine Bestellung mehrere Produkte enthalten kann und ein Produkt in mehreren Bestellungen vorkommt.\n• Das Diagramm zeigt 1:n zwischen Kunde und Bestellung – das ist vereinfacht.\n• Ein realistisches E-Commerce-Datenmodell braucht: Kunde (1:n) Bestellung und Bestellung (m:n) Produkt.\n• Die m:n-Beziehung wird durch die Zwischentabelle Auftragsposition aufgelöst: Auftragsposition(AuftragID, ProduktID, Menge).\n• Daraus werden zwei 1:n-Beziehungen, und die m:n-Struktur ist in einem relationalen DB-System (DB = Datenbank) handhabbar.\nMerke: Die Kardinalitäten sind zentral für die Datenbankmodellierung.",
+    "erklaerungLang": "Ein 1:n zwischen Kunde und Bestellung reicht nicht aus, weil eine Bestellung mehrere Produkte enthalten kann und ein Produkt in mehreren Bestellungen vorkommt.\n• Das Diagramm zeigt 1:n zwischen Kunde und Bestellung – das ist vereinfacht.\n• Ein realistisches E-Commerce-Datenmodell braucht: Kunde (1:n) Bestellung und Bestellung (m:n) Produkt.\n• Die m:n-Beziehung wird durch die Zwischentabelle Auftragsposition aufgelöst: Auftragsposition(BestellID, ProduktID, Menge).\n• Daraus werden zwei 1:n-Beziehungen, und die m:n-Struktur ist in einem relationalen DB-System (DB = Datenbank) handhabbar.\nMerke: Die Kardinalitäten sind zentral für die Datenbankmodellierung.",
     "verweis": "Modul 04, Abschnitt 4.8: ER-Modell, Kardinalitäten und Zwischentabellen",
     "wissenspunkt": {
       "id": "M04-er-kardinalitaet",
@@ -1062,7 +1062,7 @@
     "frage": "Die Rickmers Agrarhandel GmbH nutzt eine quelloffene, GPL-lizenzierte ERP-Lösung. Sie möchte ein Modul anpassen und das angepasste Modul an Partnerbetriebe verkaufen. Welche Verpflichtung haben Sie durch die GPL-Lizenz?",
     "optionen": [
       "Sie müssen den Käufern den geänderten Quellcode ebenfalls unter der GPL zur Verfügung stellen",
-      "Sie dürfen die Software beliebig verändern und einsetzen, ohne die Änderungen offenzulegen",
+      "Sie dürfen das geänderte Modul verkaufen, ohne den Käufern den Quellcode zugänglich zu machen",
       "GPL-Software darf überhaupt nicht verändert werden; erlaubt ist ausschließlich die unveränderte Nutzung",
       "Sie müssen nur Fehlerkorrekturen offenlegen, eigene Erweiterungen und Zusatzmodule dagegen nicht"
     ],
@@ -1074,7 +1074,7 @@
       "Bei Weitergabe gelten die GPL-Pflichten für alle Änderungen, nicht nur für Fehlerkorrekturen."
     ],
     "erklaerungKurz": "Die GPL-Copyleft-Klausel verpflichtet: Wenn Sie GPL-Software modifizieren und das Produkt weitergeben, MÜSSEN Sie Änderungen und Quellcode offenlegen. Das sichert die Gemeinschaft.",
-    "erklaerungLang": "Die GPL ist eine Copyleft-Lizenz: Nutzen und Ändern sind frei, aber die Weitergabe verpflichtet zur Offenlegung (GPL = GNU General Public License).\n• Sie dürfen GPL-Software kostenlos nutzen, kopieren und ändern.\n• Geben Sie das modifizierte Produkt weiter (z. B. an Kunden), müssen Sie den veränderten Quellcode veröffentlichen.\n• Und Sie müssen unter der GPL bleiben.\n• Beispiel: Rickmers ändert ein ERP-Modul (ERP = Enterprise Resource Planning, Planung der Unternehmensressourcen) und verkauft es an Partnerbetriebe – damit müssen diese Änderungen offengelegt werden. Bliebe das Modul im eigenen Haus, entstünde keine Pflicht.\n• Bei proprietärer Software (Windows, SAP) ist das fundamental anders – dort bleiben Änderungen privat.\nMerke: Erst die Weitergabe löst die Pflichten aus – wer sie juristisch nicht einhält, riskiert Schadensersatzforderungen.",
+    "erklaerungLang": "Die GPL ist eine Copyleft-Lizenz: Nutzen und Ändern sind frei, aber die Weitergabe verpflichtet zur Offenlegung (GPL = GNU General Public License).\n• Sie dürfen GPL-Software kostenlos nutzen, kopieren und ändern.\n• Geben Sie das modifizierte Produkt weiter (z. B. an Kunden), müssen Sie ihnen den veränderten Quellcode offenlegen.\n• Und Sie müssen unter der GPL bleiben.\n• Beispiel: Rickmers ändert ein ERP-Modul (ERP = Enterprise Resource Planning, Planung der Unternehmensressourcen) und verkauft es an Partnerbetriebe – damit müssen diese Änderungen offengelegt werden. Bliebe das Modul im eigenen Haus, entstünde keine Pflicht.\n• Bei proprietärer Software (Windows, SAP) ist das fundamental anders – dort bleiben Änderungen privat.\nMerke: Erst die Weitergabe löst die Pflichten aus – wer sie juristisch nicht einhält, riskiert Schadensersatzforderungen.",
     "verweis": "Modul 04, Abschnitt 4.4: GPL und Copyleft",
     "wissenspunkt": {
       "id": "M04-gpl-open-source",
@@ -1096,7 +1096,7 @@
     "schwierigkeit": 3,
     "frage": "Was ist der Unterschied zwischen einer PROZEDUR und einer FUNKTION?",
     "optionen": [
-      "Prozedur: Keinen Rückgabewert (void); Funktion: Gibt einen Wert zurück",
+      "Prozedur: kein Rückgabewert (void); Funktion: gibt einen Wert zurück",
       "Funktion: kein Rückgabewert (void); Prozedur: gibt einen Wert zurück",
       "Prozedur und Funktion bezeichnen dasselbe, nur in verschiedenen Sprachen",
       "Prozedur: besitzt keine Parameter; Funktion: darf Parameter erhalten"
@@ -1216,7 +1216,7 @@
       ],
       [
         "Klassendiagramm",
-        "Welche Klassen es gibt, welche Attribute sie haben und wie sie zusammenhängen"
+        "Aus welchen Bausteinen mit Attributen und Methoden das System besteht und wie sie zusammenhängen"
       ],
       [
         "Aktivitätsdiagramm",
@@ -1486,7 +1486,7 @@
         "Musskriterium",
         "Muss-Kriterien",
         "musskriterien",
-        "Mussanforderungen"
+        "Mussanforderungen", "Mussanforderung"
       ]
     ],
     "erklaerungKurz": "Abgrenzungskriterien legen fest, was nicht zum Auftrag gehört; Musskriterien sind die Pflichtanforderungen für die Abnahme.",
@@ -1916,7 +1916,7 @@
     "schwierigkeit": 4,
     "id": "M04-042",
     "typ": "mc",
-    "frage": "Die Bielefelder Werbeagentur GmbH hat 45 Beschäftigte und gibt jährlich etwa 8 Personen ab. Alle nutzen ein WLAN (Wireless Local Area Network) mit WPA2 (Wi-Fi Protected Access 2) und gemeinsamem Passwort (Pre-Shared Key). Ausgeschiedene sollen einzeln gesperrt werden, und Gäste sollen nur ins Internet, nicht ins Firmennetz. Welche Lösung passt?",
+    "frage": "Die Bielefelder Werbeagentur GmbH hat 45 Beschäftigte und jedes Jahr scheiden etwa 8 Personen aus. Alle nutzen ein WLAN (Wireless Local Area Network) mit WPA2 (Wi-Fi Protected Access 2) und gemeinsamem Passwort (Pre-Shared Key). Ausgeschiedene sollen einzeln gesperrt werden, und Gäste sollen nur ins Internet, nicht ins Firmennetz. Welche Lösung passt?",
     "optionen": [
       "Beim PSK bleiben und es nach jedem Austritt von Hand auf allen 45 Geräten der Agentur ändern; Gäste bekommen dasselbe Passwort wie die Beschäftigten und werden allein über Regeln am Router vom Firmennetz getrennt.",
       "WPA2-Enterprise mit RADIUS-Server (Remote Authentication Dial-In User Service): ein Konto pro Beschäftigtem, Ausgeschiedene werden einzeln gesperrt, die Autorisierung beschränkt Gäste auf das Internet.",
@@ -1985,22 +1985,22 @@
     "id": "M04-044",
     "typ": "mc",
     "schwierigkeit": 4,
-    "frage": "In der Buchhaltung der Gudensberger Metallbau GmbH meldet Frau Lenz am Montagmorgen: „Das Netz geht nicht.“ Die Kollegen im selben Raum arbeiten ohne Probleme. Die IT stellt fest: Auf ihrem Rechner zeigt ipconfig die Adresse 169.254.31.8, die Link-LED am Switchport ihres Arbeitsplatzes ist aus, und ein Notebook, das am Nachbarplatz angeschlossen wird, erhält sofort eine gültige Adresse vom DHCP-Server. Welche Schlussfolgerung und welcher nächste Schritt sind begründet?",
+    "frage": "In der Buchhaltung der Gudensberger Metallbau GmbH meldet Frau Lenz am Montagmorgen: „Das Netz geht nicht.“ Die Kollegen im selben Raum arbeiten ohne Probleme. Die IT stellt fest: Auf ihrem Rechner meldet ipconfig beim LAN-Adapter „Medienstatus: Medium getrennt“, die Link-LED am Switchport ihres Arbeitsplatzes ist aus, und ein Notebook, das am Nachbarplatz angeschlossen wird, erhält sofort eine gültige Adresse vom DHCP-Server. Welche Schlussfolgerung und welcher nächste Schritt sind begründet?",
     "optionen": [
-      "Nur dieser Arbeitsplatz ist betroffen und der DHCP-Server antwortet anderen Geräten; die Adresse 169.254.31.8 ist die Folge der fehlenden Verbindung. Zuerst Schicht 1 prüfen: Patchkabel, Netzdose und Switchport, danach erst die Einstellungen am Rechner.",
-      "Der DHCP-Server ist die Ursache, weil eine Adresse aus 169.254.0.0/16 nur entsteht, wenn er nicht antwortet; er wird neu gestartet, bevor am Arbeitsplatz von Frau Lenz irgendetwas geprüft oder geändert wird, und erst danach folgt die Prüfung von Kabel und Switchport.",
+      "Nur dieser Arbeitsplatz ist betroffen und der DHCP-Server antwortet anderen Geräten; ihrem Rechner fehlt die Verbindung zum Netz. Zuerst Schicht 1 prüfen: Patchkabel, Netzdose und Switchport, danach erst die Einstellungen am Rechner.",
+      "Der DHCP-Server ist die Ursache, weil der Rechner von ihm keine Adresse erhalten hat; er wird neu gestartet, bevor am Arbeitsplatz von Frau Lenz irgendetwas geprüft oder geändert wird, und erst danach folgt die Prüfung von Kabel und Switchport.",
       "Der Netzwerktreiber ist beschädigt; er wird neu installiert und gleichzeitig wird das Patchkabel getauscht, damit die Störung so schnell wie möglich behoben ist und der Arbeitsplatz wieder arbeiten kann.",
       "Es liegt ein DNS-Problem vor, weil die Namensauflösung fehlt; zuerst mit nslookup den DNS-Server abfragen und danach den Zwischenspeicher mit ipconfig /flushdns leeren, bevor weitere Schritte folgen."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Das Notebook am Nachbarplatz erhält sofort eine Adresse – der DHCP-Server arbeitet. Die Adresse 169.254.31.8 entsteht, weil der Rechner von Frau Lenz ihn nicht erreicht.",
+      "Das Notebook am Nachbarplatz erhält sofort eine Adresse – der DHCP-Server arbeitet. Der Rechner von Frau Lenz hat keine, weil ihm die Verbindung fehlt.",
       "Zwei Änderungen auf einmal: Hilft es, weiß niemand, was die Ursache war. Die erloschene Link-LED zeigt zudem auf Schicht 1 und nicht auf den Treiber.",
-      "Eine Adresse aus 169.254.0.0/16 ist kein DNS-Fehler; ohne Verbindung zum Netz kann auch keine Namensauflösung funktionieren."
+      "Ein getrenntes Medium ist kein DNS-Fehler; ohne Verbindung zum Netz kann auch keine Namensauflösung funktionieren."
     ],
     "erklaerungKurz": "Ein betroffener Arbeitsplatz, andere Geräte mit gültiger Adresse und eine erloschene Link-LED: Die Ursache liegt am Anschluss, also von unten nach oben zuerst Schicht 1 prüfen.",
-    "erklaerungLang": "Gesucht ist die Eingrenzung vor dem ersten Befehl.\n• Nur ein Arbeitsplatz ist betroffen und das Nachbargerät erhält sofort eine Adresse: DHCP-Server und gemeinsame Technik arbeiten, die Ursache liegt am Gerät oder an seinem Anschluss.\n• 169.254.31.8 ist eine APIPA-Adresse (Automatic Private IP Addressing); sie entsteht, wenn der DHCP-Server nicht erreicht wird – hier, weil die Verbindung fehlt (Link-LED aus).\n• Die Suche geht von unten nach oben: Kabel und LED, dann IP-Adresse, Gateway, Namensauflösung. Es wird immer nur eine Änderung auf einmal gemacht.\nMerke: Erst eingrenzen, dann von unten nach oben prüfen – eine Ursache nach der anderen.",
+    "erklaerungLang": "Gesucht ist die Eingrenzung vor dem ersten Befehl.\n• Nur ein Arbeitsplatz ist betroffen und das Nachbargerät erhält sofort eine Adresse: DHCP-Server und gemeinsame Technik arbeiten, die Ursache liegt am Gerät oder an seinem Anschluss.\n• „Medium getrennt“ heißt: Der Adapter hat keinen Link (Link-LED aus) und deshalb auch keine IP-Adresse. Eine APIPA-Adresse (Automatic Private IP Addressing, 169.254.x.x) entsteht, wenn die Verbindung steht, aber kein DHCP-Server antwortet.\n• Die Suche geht von unten nach oben: Kabel und LED, dann IP-Adresse, Gateway, Namensauflösung. Es wird immer nur eine Änderung auf einmal gemacht.\nMerke: Erst eingrenzen, dann von unten nach oben prüfen – eine Ursache nach der anderen.",
     "verweis": "Modul 04, Abschnitt 4.5 – Strukturierte Fehlersuche; DHCP-Ablauf und APIPA",
     "gebiet": "A3",
     "wissenspunkt": {
