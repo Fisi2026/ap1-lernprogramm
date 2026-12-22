@@ -44,3 +44,6 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **HGB alter Stand** (M08-311): Seit 1.1.2024 müssen Kommanditisten außergewöhnlichen Geschäften zustimmen (§§ 164, 116 Abs. 2 HGB), das Widerspruchsrecht ist überholt.
 - **„Meist 2 bis 3 Abmahnungen“** (M08-203, M08-604): Eine feste Zahl gibt es nicht. Suchweg: `zweite Abmahnung|mehrere Abmahnungen`.
 - **Zwei gleichwertige Etiketten in der Zuordnung** (M08-607): „Betriebsrat“ und „Betriebsrat (JAV nur indirekt)“ nebeneinander werten Richtiges als falsch.
+- **Genau eine von fünf Optionen falsch** (FALL-04c, 05d, 07d, 08d, 09d): Als Muster erkennbar („alle bis auf eine“). Suchweg: typ `mehrfach`, Zahl der falschen Optionen gleich 1.
+- **„Die erste Formulierung“ in der Erklärung** (FALL-04e): Optionen werden gemischt, Positionen zeigen ins Leere. Poolweit gesucht (C2): einziger weiterer Fall war M03-901, behoben.
+- **Wartung ist nicht immer Dienstvertrag** (FALL-07a): Verspricht sie Funktionsfähigkeit, ist sie meist Werkvertrag (BGH III ZR 79/09). Der Inhalt muss in der Frage stehen.

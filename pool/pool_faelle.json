@@ -83,7 +83,7 @@
           ]
         ],
         "erklaerungKurz": "Lizenzmodelle unterscheiden sich darin, woran das Nutzungsrecht hängt: an einem Arbeitsplatz, an der Zahl gleichzeitiger Nutzer, an einer laufenden Zahlung, an einer Offenlegungspflicht oder an einem Gerät.",
-        "erklaerungLang": "Für die Werkstatt sind zwölf Plätze zu versorgen, an denen selten alle gleichzeitig arbeiten – eine Concurrent-User-Lizenz über sechs Plätze ist dann günstiger als zwölf Einzelplatzlizenzen. Zwei Punkte werden in der Prüfung regelmäßig verwechselt. Erstens: Die GPL bedeutet NICHT kostenlos. GPL-Software darf verkauft werden; frei ist der Quellcode, nicht der Preis. Zweitens: Die Offenlegungspflicht greift bei der WEITERGABE einer geänderten Fassung. Wer GPL-Software nur im eigenen Betrieb anpasst und nicht weitergibt, muss nichts veröffentlichen. Die Subskription verschiebt die Kosten vom einmaligen Kauf in einen laufenden Aufwand – planbar, aber ohne dauerhaftes Nutzungsrecht.",
+        "erklaerungLang": "Für die Werkstatt sind zwölf Plätze zu versorgen, an denen selten alle gleichzeitig arbeiten – eine Concurrent-User-Lizenz für sechs gleichzeitige Nutzer kann dann günstiger sein als zwölf Einzelplatzlizenzen. Zwei Punkte werden in der Prüfung regelmäßig verwechselt. Erstens: Die GPL bedeutet NICHT kostenlos. GPL-Software darf verkauft werden; frei ist der Quellcode, nicht der Preis. Zweitens: Die Offenlegungspflicht greift bei der WEITERGABE einer geänderten Fassung. Wer GPL-Software nur im eigenen Betrieb anpasst und nicht weitergibt, muss nichts veröffentlichen. Die Subskription verschiebt die Kosten vom einmaligen Kauf in einen laufenden Aufwand – planbar, aber ohne dauerhaftes Nutzungsrecht.",
         "verweis": "Modul 04, Abschnitt 4.4 – Lizenzmodelle, GPL und Copyleft"
       },
       {
@@ -261,7 +261,7 @@
           "Umgekehrt: Die Verfügungsgewalt ist eingeschränkt. Der Leasingnehmer ist nicht Eigentümer; Umbauten und vorzeitige Rückgabe sind vertraglich geregelt."
         ],
         "erklaerungKurz": "Für Leasing sprechen Planbarkeit, Liquidität und der einfache Gerätewechsel. Dagegen sprechen höhere Gesamtkosten und weniger Verfügungsgewalt. Der Kauf bringt Eigentum, Abschreibung und in der Regel niedrigere Gesamtkosten.",
-        "erklaerungLang": "Die Entscheidung hängt an drei Fragen.\n• Wie lange wird genutzt? Wer sechs Jahre plant, fährt mit dem Kauf meist günstiger; wer alle drei Jahre wechseln will, mit Leasing.\n• Wie steht es um die Liquidität? Der Kauf bindet auf einen Schlag Kapital, das Leasing verteilt die Belastung gleichmäßig – genau das ist sein Planbarkeitsvorteil, nicht der des Kaufs.\n• Wie wird gebucht? Beim Kauf wird das Gerät aktiviert und über die betriebsgewöhnliche Nutzungsdauer abgeschrieben; beim Operating-Leasing bleibt es beim Leasinggeber in der Bilanz, und die Rate ist beim Leasingnehmer sofort in voller Höhe Aufwand.\nFür die zwölf Schulungsnotebooks mit sechs Jahren geplanter Nutzung spricht deshalb mehr für den Kauf – die Frage nach den Leasingargumenten prüft, ob die Vorteile der jeweils anderen Seite zugeordnet werden können.",
+        "erklaerungLang": "Die Entscheidung hängt an drei Fragen.\n• Wie lange wird genutzt? Wer sechs Jahre plant, fährt mit dem Kauf meist günstiger; wer alle drei Jahre wechseln will, hat es mit Leasing einfacher, zahlt in der Summe aber meist mehr.\n• Wie steht es um die Liquidität? Der Kauf bindet auf einen Schlag Kapital, das Leasing verteilt die Belastung gleichmäßig – genau das ist sein Planbarkeitsvorteil, nicht der des Kaufs.\n• Wie wird gebucht? Beim Kauf wird das Gerät aktiviert und über die betriebsgewöhnliche Nutzungsdauer abgeschrieben; beim Operating-Leasing bleibt es beim Leasinggeber in der Bilanz, und die Rate ist beim Leasingnehmer sofort in voller Höhe Aufwand.\nFür die zwölf Schulungsnotebooks mit sechs Jahren geplanter Nutzung spricht deshalb mehr für den Kauf – die Frage nach den Leasingargumenten prüft, ob die Vorteile der jeweils anderen Seite zugeordnet werden können.",
         "verweis": "Modul 03, Abschnitt 3.4 – Kauf, Leasing und Erwerbsmodelle"
       },
       {
@@ -343,7 +343,7 @@
           ]
         ],
         "erklaerungKurz": "Verschlüsselung und Mehr-Faktor-Anmeldung schützen die Vertraulichkeit, Prüfsummen die Integrität, Sicherungen die Verfügbarkeit. Protokolle gehören zur Zurechenbarkeit – sie weisen nach, WER etwas getan hat.",
-        "erklaerungLang": "Die drei klassischen Schutzziele sind Vertraulichkeit, Integrität und Verfügbarkeit. In der Praxis kommt ein viertes hinzu, das in der Prüfung gern mit der Integrität verwechselt wird: die Zurechenbarkeit.\n• Vertraulichkeit heißt: Nur Berechtigte sehen die Daten. Mittel sind Verschlüsselung, Zugriffsrechte und starke Anmeldeverfahren.\n• Integrität heißt: Die Daten sind unverändert. Mittel sind Prüfsummen, Hashwerte und digitale Signaturen – sie machen eine Veränderung SICHTBAR.\n• Verfügbarkeit heißt: Die Daten sind da, wenn man sie braucht. Mittel sind Sicherungen, Redundanz und Notfallpläne.\n• Zurechenbarkeit heißt: Eine Handlung lässt sich einer Person zuordnen. Mittel sind Protokolle, persönliche Konten und Zeitstempel.\nEin Protokoll sagt nichts darüber, ob eine Datei verändert wurde – es sagt, wer angemeldet war. Deshalb ist es Zurechenbarkeit und nicht Integrität.",
+        "erklaerungLang": "Die drei klassischen Schutzziele sind Vertraulichkeit, Integrität und Verfügbarkeit. In der Praxis kommt ein weiteres hinzu, das in der Prüfung gern mit der Integrität verwechselt wird: die Zurechenbarkeit.\n• Vertraulichkeit heißt: Nur Berechtigte sehen die Daten. Mittel sind Verschlüsselung, Zugriffsrechte und starke Anmeldeverfahren.\n• Integrität heißt: Die Daten sind unverändert. Mittel sind Prüfsummen, Hashwerte und digitale Signaturen – sie machen eine Veränderung SICHTBAR.\n• Verfügbarkeit heißt: Die Daten sind da, wenn man sie braucht. Mittel sind Sicherungen, Redundanz und Notfallpläne.\n• Zurechenbarkeit heißt: Eine Handlung lässt sich einer Person zuordnen. Mittel sind Protokolle, persönliche Konten und Zeitstempel.\nEin Protokoll sagt nichts darüber, ob eine Datei verändert wurde – es sagt, wer angemeldet war. Deshalb ist es Zurechenbarkeit und nicht Integrität.",
         "verweis": "Modul 06, Abschnitt 6.1 – Schutzziele und technische Maßnahmen"
       },
       {
@@ -373,7 +373,7 @@
           }
         ],
         "erklaerungKurz": "Melden ohne unangemessene Verzögerung, Richtwert 72 Stunden ab Bekanntwerden. Betroffene benachrichtigen, wenn ein hohes Risiko besteht – bei verschlüsselten Daten kann das entfallen. Dokumentiert wird jeder Vorfall.",
-        "erklaerungLang": "Ein verlorenes Gerät ist kein Bagatellfall: Sobald personenbezogene Daten betroffen sind, greift die Kette der Pflichten.\n• Der Begriff: Nach Artikel 4 Nummer 12 DSGVO ist schon der Verlust personenbezogener Daten eine Verletzung ihres Schutzes – ein nachgewiesener Missbrauch ist nicht nötig.\n• Meldung nach Artikel 33 DSGVO: ohne unangemessene Verzögerung, als Richtwert binnen 72 Stunden ab Bekanntwerden – nicht ab Abschluss der Untersuchung. Wer später meldet, muss die Verzögerung begründen. Eine unvollständige Meldung darf nachgereicht werden.\n• Benachrichtigung der Betroffenen nach Artikel 34 DSGVO: nötig bei voraussichtlich hohem Risiko. Nach Absatz 3 Buchstabe a entfällt sie, wenn die Daten durch geeignete Maßnahmen – ausdrücklich genannt: Verschlüsselung – für Unbefugte unzugänglich sind. Genau das ist der wirtschaftliche Wert der Verschlüsselung.\n• Dokumentation nach Artikel 33 Absatz 5 DSGVO: JEDER Vorfall wird festgehalten, mit Art, Umfang, Folgen und ergriffenen Maßnahmen – auch wenn am Ende keine Meldung nötig war. Das ist die Nachweispflicht gegenüber der Aufsicht.\nMerke: Melden, benachrichtigen, dokumentieren – die drei Pflichten hängen nicht voneinander ab.",
+        "erklaerungLang": "Ein verlorenes Gerät ist kein Bagatellfall: Sobald personenbezogene Daten betroffen sind, greift die Kette der Pflichten.\n• Der Begriff: Nach Artikel 4 Nummer 12 DSGVO ist schon der Verlust personenbezogener Daten eine Verletzung ihres Schutzes – ein nachgewiesener Missbrauch ist nicht nötig.\n• Meldung nach Artikel 33 DSGVO: ohne unangemessene Verzögerung, als Richtwert binnen 72 Stunden ab Bekanntwerden – nicht ab Abschluss der Untersuchung. Wer später meldet, muss die Verzögerung begründen. Fehlende Angaben dürfen nachgereicht werden. Die Meldung entfällt nur, wenn voraussichtlich kein Risiko für die Betroffenen besteht.\n• Benachrichtigung der Betroffenen nach Artikel 34 DSGVO: nötig bei voraussichtlich hohem Risiko. Nach Absatz 3 Buchstabe a entfällt sie, wenn die Daten durch geeignete Maßnahmen – ausdrücklich genannt: Verschlüsselung – für Unbefugte unzugänglich sind. Genau das ist der wirtschaftliche Wert der Verschlüsselung.\n• Dokumentation nach Artikel 33 Absatz 5 DSGVO: JEDER Vorfall wird festgehalten, mit Art, Umfang, Folgen und ergriffenen Maßnahmen – auch wenn am Ende keine Meldung nötig war. Das ist die Nachweispflicht gegenüber der Aufsicht.\nMerke: Melden, benachrichtigen, dokumentieren – die drei Pflichten hängen nicht voneinander ab.",
         "verweis": "Modul 06, Abschnitt 6.1 – Meldepflichten nach der DSGVO"
       },
       {
@@ -447,7 +447,7 @@
       {
         "typ": "mc",
         "schwierigkeit": 2,
-        "frage": "a) Ihre Ausbilderin fragt, woran man erkennt, dass es sich hier tatsächlich um ein Projekt handelt und nicht um Tagesgeschäft. Welche Begründung trifft zu?",
+        "frage": "a) Die Ausbildungsleitung fragt, woran man erkennt, dass es sich hier tatsächlich um ein Projekt handelt und nicht um Tagesgeschäft. Welche Begründung trifft zu?",
         "optionen": [
           "Der Auftrag ist einmalig, zeitlich befristet, hat ein klares Ziel sowie begrenzte Ressourcen und ist fachübergreifend – das sind typische Projektmerkmale",
           "Es handelt sich um ein Projekt, weil mehr als zehn Arbeitsplätze betroffen sind; unterhalb dieser Grenze spricht man vom laufenden Tagesgeschäft der Fachabteilung",
@@ -490,7 +490,7 @@
           }
         ],
         "erklaerungKurz": "In der Vorwärtsrechnung gilt FEZ = FAZ + Dauer. Ein Vorgang ohne Puffer (GP = 0) liegt auf dem kritischen Weg: Jede Verzögerung dort verschiebt den Projektendtermin.",
-        "erklaerungLang": "Der Netzplan wird in zwei Richtungen gerechnet. Die Vorwärtsrechnung ermittelt die frühesten Zeitpunkte: FAZ ist der früheste Anfangszeitpunkt, FEZ = FAZ + Dauer der früheste Endzeitpunkt. Die Rückwärtsrechnung liefert die spätesten Zeitpunkte SAZ und SEZ. Aus beiden ergibt sich der Gesamtpuffer GP = SAZ − FAZ (gleichwertig SEZ − FEZ). Vorgänge mit GP = 0 haben keinen zeitlichen Spielraum und bilden zusammen den kritischen Weg, der die Gesamtprojektdauer bestimmt. Für die Werkstatt heißt das: Verzögert sich ein Vorgang auf dem kritischen Weg, ist der 1. September nicht mehr zu halten.",
+        "erklaerungLang": "Der Netzplan wird in zwei Richtungen gerechnet. Die Vorwärtsrechnung ermittelt die frühesten Zeitpunkte: FAZ ist der früheste Anfangszeitpunkt, FEZ = FAZ + Dauer der früheste Endzeitpunkt. Die Rückwärtsrechnung liefert die spätesten Zeitpunkte SAZ und SEZ. Aus beiden ergibt sich der Gesamtpuffer GP = SAZ − FAZ (gleichwertig SEZ − FEZ). Vorgänge mit GP = 0 haben keinen zeitlichen Spielraum und bilden zusammen den kritischen Weg, der die Gesamtprojektdauer bestimmt. Für die Werkstatt heißt das: Verzögert sich ein Vorgang auf dem kritischen Weg, verschiebt sich das Projektende, und der 1. September ist in Gefahr.",
         "verweis": "Modul 01, Abschnitt 1.1 – Netzplan-Parameter"
       },
       {
@@ -499,10 +499,11 @@
         "frage": "c) Welche der folgenden Punkte sind echte Projektrisiken, die Sie in die Risikoanalyse aufnehmen sollten? (Mehrere Antworten richtig)",
         "optionen": [
           "Die bestellten Rechner werden wegen Lieferengpässen erst nach dem 1. September geliefert",
-          "Die Elektroinstallation der Werkstatt ist noch nicht abgenommen, sodass die Netzwerkverkabelung nicht beginnen kann",
-          "Die Schulungssoftware benötigt eine Lizenzform, die im Budget nicht eingeplant wurde",
+          "Die Abnahme der Elektroinstallation verzögert sich, sodass die Netzwerkverkabelung nicht rechtzeitig beginnen kann",
+          "Für die Schulungssoftware wird eine Lizenzform nötig, die im Budget nicht eingeplant ist",
           "Der zuständige Kollege fällt während der Hauptarbeitsphase längere Zeit aus und niemand ist eingearbeitet",
-          "Die Ausbildungswerkstatt wird von der Geschäftsführung als wichtig eingestuft"
+          "Die Ausbildungswerkstatt wird von der Geschäftsführung als wichtig eingestuft",
+          "Der Ausbildungsbeginn am 1. September steht als Endtermin fest"
         ],
         "loesungIndizes": [
           0,
@@ -515,7 +516,8 @@
           "",
           "",
           "",
-          "Eine hohe Bedeutung des Vorhabens ist kein Risiko, sondern eine Rahmenbedingung. Ein Risiko ist ein unsicheres Ereignis, das das Projektziel gefährden könnte."
+          "Eine hohe Bedeutung des Vorhabens ist kein Risiko, sondern eine Rahmenbedingung. Ein Risiko ist ein unsicheres Ereignis, das das Projektziel gefährden könnte.",
+          "Ein fester Termin ist eine bekannte Rahmenbedingung. Ein Risiko wäre erst ein unsicheres Ereignis, das ihn gefährdet."
         ],
         "erklaerungKurz": "Ein Risiko ist ein mögliches künftiges Ereignis mit negativer Auswirkung auf Termin, Kosten oder Qualität. Lieferverzug, Abhängigkeit von Vorgewerken, unklare Lizenzkosten und Personalausfall erfüllen das; die Wichtigkeit des Projekts an sich nicht.",
         "erklaerungLang": "In der Risikoanalyse werden mögliche Störereignisse gesammelt und nach Eintrittswahrscheinlichkeit und Schadenshöhe bewertet; aus dem Produkt beider ergibt sich die Priorität. Für jedes relevante Risiko wird eine Maßnahme festgelegt – vermeiden, vermindern, übertragen oder bewusst tragen. Lieferverzug lässt sich etwa durch frühzeitige Bestellung und Pufferzeiten vermindern, der Personalausfall durch eine eingearbeitete Vertretung. Die strategische Bedeutung des Projekts ist dagegen eine Rahmenbedingung: Sie beeinflusst die Priorisierung von Ressourcen, ist aber selbst kein unsicheres Ereignis.",
@@ -524,7 +526,7 @@
       {
         "typ": "mtf",
         "schwierigkeit": 2,
-        "frage": "d) Die Ausbildungsleitung schlägt vor, das Vorhaben agil nach Scrum abzuwickeln. Bewerte die folgenden Aussagen jeweils als wahr oder falsch.",
+        "frage": "d) Die Ausbildungsleitung schlägt vor, das Vorhaben agil nach Scrum abzuwickeln. Bewerten Sie die folgenden Aussagen jeweils als wahr oder falsch.",
         "aussagen": [
           {
             "text": "Im Wasserfallmodell werden die Phasen nacheinander durchlaufen; eine Phase beginnt erst, wenn die vorherige abgeschlossen ist.",
@@ -568,7 +570,7 @@
           "„Deutlich verbessert“ und „zufriedener“ sind nicht messbar und es fehlt ein Termin.",
           "Ohne feste Stückzahl und ohne Termin ist das Ziel weder spezifisch noch messbar noch terminiert."
         ],
-        "erklaerungKurz": "SMART verlangt Ziele, die spezifisch, messbar, attraktiv/akzeptiert, realistisch und terminiert sind. Nur die erste Formulierung nennt eine konkrete Stückzahl, ein überprüfbares Ergebnis, eine Budgetgrenze und einen festen Termin.",
+        "erklaerungKurz": "SMART verlangt Ziele, die spezifisch, messbar, attraktiv/akzeptiert, realistisch und terminiert sind. Nur das Ziel mit den zwölf betriebsbereiten Arbeitsplätzen nennt eine konkrete Stückzahl, ein überprüfbares Ergebnis, eine Budgetgrenze und einen festen Termin.",
         "erklaerungLang": "SMART ist eine Prüfregel für Zielformulierungen. Spezifisch: Was genau soll erreicht werden (zwölf Arbeitsplätze, betriebsbereit, im Netz erreichbar)? Messbar: Woran wird der Erfolg festgestellt (Stückzahl, Budgeteinhaltung)? Attraktiv beziehungsweise akzeptiert: Tragen die Beteiligten das Ziel mit? Realistisch: Ist es mit den vorhandenen Mitteln erreichbar? Terminiert: Bis wann (31.08.)? Unscharfe Ziele wie „möglichst bald“ oder „deutlich verbessert“ lassen sich am Projektende nicht überprüfen und taugen daher nicht als Abnahmemaßstab.",
         "verweis": "Modul 01, Abschnitt 1.1 – SMART-Prinzip für Ziele"
       }
@@ -634,7 +636,7 @@
       {
         "typ": "mtf",
         "schwierigkeit": 2,
-        "frage": "c) Bewerte die folgenden Aussagen zu Rabatt und Skonto jeweils als wahr oder falsch.",
+        "frage": "c) Bewerten Sie die folgenden Aussagen zu Rabatt und Skonto jeweils als wahr oder falsch.",
         "aussagen": [
           {
             "text": "Skonto wird vom bereits um den Rabatt verminderten Betrag berechnet, nicht vom Listenpreis.",
@@ -657,7 +659,7 @@
             "wahr": false
           }
         ],
-        "erklaerungKurz": "Rabatt und Skonto werden nacheinander auf jeweils den verbliebenen Betrag angewendet. Ein Addieren der Prozentsätze führt zu einem zu niedrigen Ergebnis, weil das Skonto sonst auch auf den bereits rabattierten Teil gewährt würde.",
+        "erklaerungKurz": "Rabatt und Skonto werden nacheinander auf jeweils den verbliebenen Betrag angewendet. Ein Addieren der Prozentsätze führt zu einem zu niedrigen Ergebnis, weil das Skonto dann auch auf den schon abgezogenen Rabattbetrag gerechnet würde.",
         "erklaerungLang": "Prozentsätze, die auf unterschiedliche Grundwerte wirken, dürfen nicht addiert werden. Der Rabatt bezieht sich auf den Listeneinkaufspreis, das Skonto dagegen auf den Zieleinkaufspreis, also auf den bereits geminderten Betrag. Im Beispiel: 15 % von 1.200,00 € sind 180,00 €, aber 2 % Skonto sind nur 20,40 € (von 1.020,00 €) und nicht 24,00 € (von 1.200,00 €). Die Differenz von 3,60 € je Gerät summiert sich bei zwölf Geräten bereits auf 43,20 €. Bezugskosten werden hinzugerechnet, weil sie den Einkauf tatsächlich verteuern.\nEin letzter Punkt wird oft übersehen: Skonto wird nur auf den Warenwert gewährt, nicht auf die Bezugskosten. Deshalb steht im Schema erst der Skontoabzug und danach die Addition von Fracht und Verpackung – die Reihenfolge ist keine Formsache, sie verändert das Ergebnis.",
         "verweis": "Modul 02, Abschnitt 2.1 – Rabatt, Skonto, Bezugskosten"
       },
@@ -670,7 +672,8 @@
           "Für jedes Kriterium wird je Anbieter eine Punktzahl vergeben und mit der Gewichtung multipliziert",
           "Die Nutzwertanalyse erlaubt es, auch nicht-monetäre Kriterien wie Lieferzeit oder Servicequalität einzubeziehen",
           "Den Zuschlag erhält das Angebot mit der höchsten gewichteten Gesamtpunktzahl",
-          "Die Nutzwertanalyse liefert ein objektives Ergebnis, das unabhängig von den gewählten Gewichtungen ist"
+          "Die Nutzwertanalyse liefert ein objektives Ergebnis, das unabhängig von den gewählten Gewichtungen ist",
+          "Der Anschaffungspreis darf nicht als Kriterium eingehen, weil er in Euro gemessen wird"
         ],
         "loesungIndizes": [
           0,
@@ -683,7 +686,8 @@
           "",
           "",
           "",
-          "Das Ergebnis hängt unmittelbar von der Wahl und Gewichtung der Kriterien ab. Die Nutzwertanalyse macht die Entscheidung nachvollziehbar, aber nicht objektiv im strengen Sinn."
+          "Das Ergebnis hängt unmittelbar von der Wahl und Gewichtung der Kriterien ab. Die Nutzwertanalyse macht die Entscheidung nachvollziehbar, aber nicht objektiv im strengen Sinn.",
+          "Der Preis darf ein Kriterium sein. Er wird wie alle anderen in Punkte umgerechnet und gewichtet."
         ],
         "erklaerungKurz": "Die Nutzwertanalyse macht eine Entscheidung mit mehreren, auch nicht in Euro messbaren Kriterien nachvollziehbar: Kriterien festlegen, gewichten, je Anbieter Punkte vergeben, Punkte mal Gewicht summieren. Objektiv ist sie dadurch nicht – Auswahl und Gewichtung bleiben Ermessensentscheidungen.",
         "erklaerungLang": "Der Ablauf ist stets gleich: Zuerst werden die Bewertungskriterien bestimmt (etwa Preis, Lieferzeit, Service, Garantie) und mit Gewichtungen versehen, deren Summe üblicherweise 100 % ergibt. Anschließend erhält jedes Angebot je Kriterium eine Punktzahl auf einer einheitlichen Skala. Punktzahl mal Gewichtung ergibt den Teilnutzen, die Summe aller Teilnutzen den Gesamtnutzwert. Das höchste Ergebnis gewinnt. Wichtig für die Prüfung: Die Methode strukturiert die Entscheidung und macht sie begründbar, verlagert die Subjektivität aber in die Festlegung der Gewichte – wer den Preis mit 70 % gewichtet, erhält ein anderes Ergebnis als bei 30 %. Deshalb müssen Kriterien und Gewichte vor der Bewertung feststehen.",
@@ -744,7 +748,7 @@
       {
         "typ": "mtf",
         "schwierigkeit": 2,
-        "frage": "b) Bewerte die folgenden Aussagen zum Testprotokoll jeweils als wahr oder falsch.",
+        "frage": "b) Bewerten Sie die folgenden Aussagen zum Testprotokoll jeweils als wahr oder falsch.",
         "aussagen": [
           {
             "text": "Ein Testprotokoll hält fest, welcher Testfall mit welchem Ergebnis wann und von wem durchgeführt wurde.",
@@ -830,7 +834,7 @@
       {
         "typ": "mc",
         "schwierigkeit": 3,
-        "frage": "e) Als Sofortmaßnahme wollen Sie verhindern, dass sich der Fehler beim nächsten Rollout wiederholt. Welches Vorgehen entspricht dem KVP-Gedanken am besten?",
+        "frage": "e) Sie wollen verhindern, dass sich der Fehler beim nächsten Rollout wiederholt. Welches Vorgehen entspricht dem KVP-Gedanken am besten?",
         "optionen": [
           "Ursache des fehlgeschlagenen Software-Starts ermitteln, das Image korrigieren, einen Testfall dafür in die Rollout-Checkliste aufnehmen und die Checkliste verbindlich machen",
           "Die betroffenen Geräte einzeln von Hand nachinstallieren, den davon betroffenen Auszubildenden kurz Bescheid geben und den Vorfall anschließend im Protokoll als erledigt abhaken",
@@ -861,7 +865,7 @@
       {
         "typ": "mc",
         "schwierigkeit": 3,
-        "frage": "a) Wie sind die beiden Leistungen vertraglich einzuordnen: die einmalige Installation des Netzwerks und die anschließende laufende Betreuung?",
+        "frage": "a) Wie sind die beiden Leistungen vertraglich einzuordnen: die einmalige Installation des Netzwerks und die anschließende laufende Betreuung, bei der der Dienstleister jeden Monat eine vereinbarte Zahl an Arbeitsstunden leistet, ohne für einen bestimmten Erfolg einzustehen?",
         "optionen": [
           "Die Installation ist ein Werkvertrag (geschuldet ist der Erfolg), die laufende Betreuung ein Dienstvertrag (geschuldet ist das Tätigwerden)",
           "Beide Leistungen sind Werkverträge, weil in beiden Fällen ein funktionierendes Netzwerk geschuldet wird",
@@ -871,12 +875,12 @@
         "loesungIndex": 0,
         "distraktorErklaerungen": [
           "",
-          "Bei der laufenden Betreuung wird kein bestimmter Erfolg geschuldet – niemand kann garantieren, dass keine Störung auftritt.",
+          "Bei der laufenden Betreuung sind die vereinbarten Arbeitsstunden geschuldet, kein bestimmter Erfolg.",
           "Bei der Installation wird sehr wohl ein Erfolg geschuldet: ein funktionsfähiges Netzwerk. Das ist das Kennzeichen des Werkvertrags.",
           "Zwar wird auch Hardware geliefert, der Schwerpunkt der Installationsleistung liegt aber auf der Herstellung eines funktionsfähigen Werks."
         ],
-        "erklaerungKurz": "Beim Werkvertrag (§ 631 BGB) wird ein Erfolg geschuldet, beim Dienstvertrag (§ 611 BGB) nur das Tätigwerden. Die Installation schuldet ein funktionierendes Netzwerk, die Wartung dagegen sorgfältige Betreuung – nicht die Abwesenheit jeder Störung.",
-        "erklaerungLang": "Die Abgrenzung entscheidet über Abnahme, Gewährleistung und Vergütung. Beim Werkvertrag nach § 631 BGB schuldet der Unternehmer die Herstellung des versprochenen Werks; erst mit der Abnahme wird die Vergütung fällig, und es bestehen Mängelrechte nach § 634 BGB. Beim Dienstvertrag nach § 611 BGB schuldet der Dienstverpflichtete das fachgerechte Tätigwerden, nicht dessen Erfolg; die Vergütung ist zeitabhängig, eine Abnahme gibt es nicht. Gemischte Verträge wie hier sind in der Praxis üblich und werden für jeden Leistungsteil getrennt beurteilt. Wichtig für die Prüfung: Ein SLA verändert diese Einordnung nicht, es konkretisiert lediglich die geschuldete Dienstleistungsqualität und macht sie über Kennzahlen messbar.",
+        "erklaerungKurz": "Beim Werkvertrag (§ 631 BGB) wird ein Erfolg geschuldet, beim Dienstvertrag (§ 611 BGB) nur das Tätigwerden. Die Installation schuldet ein funktionierendes Netzwerk, die Betreuung nach Stunden dagegen nur sorgfältige Arbeit – nicht die Abwesenheit jeder Störung.",
+        "erklaerungLang": "Die Abgrenzung entscheidet über Abnahme, Gewährleistung und Vergütung. Beim Werkvertrag nach § 631 BGB schuldet der Unternehmer die Herstellung des versprochenen Werks; erst mit der Abnahme wird die Vergütung fällig, und es bestehen Mängelrechte nach § 634 BGB. Beim Dienstvertrag nach § 611 BGB schuldet der Dienstverpflichtete das fachgerechte Tätigwerden, nicht dessen Erfolg; die Vergütung ist zeitabhängig, eine Abnahme gibt es nicht. Gemischte Verträge wie hier sind in der Praxis üblich und werden für jeden Leistungsteil getrennt beurteilt. Es zählt der Inhalt, nicht die Überschrift: Verspricht ein Wartungsvertrag, dass die Anlage funktionsfähig bleibt, kann er ein Werkvertrag sein. Der vorliegende Entwurf sagt zusätzlich eine Verfügbarkeit zu; vor der Unterschrift ist deshalb zu klären, ob damit ein Erfolg geschuldet sein soll. Ein SLA ist keine eigene Vertragsart, es macht die geschuldete Leistung über Kennzahlen messbar.",
         "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten"
       },
       {
@@ -892,18 +896,18 @@
         "loesungIndex": 0,
         "distraktorErklaerungen": [
           "",
-          "Das entspräche einer Verfügbarkeit von 99 %, also einem Zehntel der zugesagten Güte.",
+          "Das entspräche einer Verfügbarkeit von 99 %, also der zehnfachen Ausfallzeit.",
           "Das entspräche 99,99 % – eine Zehnerpotenz besser als zugesagt.",
           "Das ist die zulässige Ausfallzeit pro Monat bei 99,9 %, nicht pro Jahr."
         ],
         "erklaerungKurz": "8.760 h × 0,1 % = 8,76 Stunden pro Jahr. Jede weitere Neun verzehnfacht die Anforderung: 99 % sind 87,6 h, 99,99 % nur noch 52,6 Minuten im Jahr.",
-        "erklaerungLang": "Die Verfügbarkeit ist der Anteil der Zeit, in dem ein System vereinbarungsgemäß nutzbar ist. Die zulässige Ausfallzeit ergibt sich aus dem Gegenwert: Ein Jahr hat 365 × 24 = 8.760 Stunden; 100 % − 99,9 % = 0,1 % davon sind 8,76 Stunden. Zum Vergleich: 99 % erlauben 87,6 Stunden, 99,99 % nur 52,56 Minuten und 99,999 % gut fünf Minuten pro Jahr. Praktisch wichtig ist die Bezugsgröße: Bezieht sich die Zusage auf die vereinbarte Servicezeit (hier montags bis freitags 8–17 Uhr, also rund 2.350 Stunden im Jahr) statt auf das Kalenderjahr, ist dieselbe Prozentzahl deutlich weniger wert. Genau das gehört beim Prüfen eines SLA hinterfragt.",
+        "erklaerungLang": "Die Verfügbarkeit ist der Anteil der Zeit, in dem ein System vereinbarungsgemäß nutzbar ist. Die zulässige Ausfallzeit ergibt sich aus dem Gegenwert: Ein Jahr hat 365 × 24 = 8.760 Stunden; 100 % − 99,9 % = 0,1 % davon sind 8,76 Stunden. Zum Vergleich: 99 % erlauben 87,6 Stunden, 99,99 % nur 52,56 Minuten und 99,999 % gut fünf Minuten pro Jahr. Praktisch wichtig ist die Bezugsgröße: Bezieht sich die Zusage auf die vereinbarte Servicezeit (hier montags bis freitags 8–17 Uhr, also rund 2.350 Stunden im Jahr) statt auf das Kalenderjahr, sind nur rund 2,3 Stunden Ausfall erlaubt, dafür zählen Ausfälle außerhalb der Servicezeit nicht mit. Diese Bezugsgröße gehört beim Prüfen eines SLA geklärt.",
         "verweis": "Modul 07, Abschnitt 7.1 – Verfügbarkeit und Kennzahlen"
       },
       {
         "typ": "mtf",
         "schwierigkeit": 2,
-        "frage": "c) Bewerte die folgenden Aussagen zum Service Level Agreement jeweils als wahr oder falsch.",
+        "frage": "c) Bewerten Sie die folgenden Aussagen zum Service Level Agreement jeweils als wahr oder falsch.",
         "aussagen": [
           {
             "text": "Die Reaktionszeit gibt an, wie schnell mit der Bearbeitung einer gemeldeten Störung begonnen wird.",
@@ -922,7 +926,7 @@
             "wahr": false
           },
           {
-            "text": "Eine Verfügbarkeit von 99,9 % ist gleich viel wert, ob sie sich auf das Kalenderjahr oder nur auf die vereinbarte Servicezeit bezieht.",
+            "text": "Eine Verfügbarkeit von 99,9 % erlaubt gleich viele Stunden Ausfall, ob sie sich auf das Kalenderjahr oder nur auf die vereinbarte Servicezeit bezieht.",
             "wahr": false
           }
         ],
@@ -939,7 +943,8 @@
           "Die Gefahr geht auf den Auftraggeber über",
           "Die Verjährungsfrist für Mängelansprüche beginnt zu laufen",
           "Die Beweislast für das Vorliegen eines Mangels geht auf den Auftraggeber über",
-          "Sämtliche Mängelansprüche des Auftraggebers erlöschen"
+          "Sämtliche Mängelansprüche des Auftraggebers erlöschen",
+          "Der Dienstleister wird zur laufenden Wartung des Netzwerks verpflichtet"
         ],
         "loesungIndizes": [
           0,
@@ -952,10 +957,11 @@
           "",
           "",
           "",
-          "Die Mängelansprüche bleiben bestehen und verjähren erst nach Ablauf der Frist. Nur wer einen bei der Abnahme bereits bekannten Mangel nicht vorbehält, verliert insoweit Rechte (§ 640 Abs. 3 BGB)."
+          "Die Mängelansprüche bleiben bestehen und verjähren erst nach Ablauf der Frist. Nur wer einen bei der Abnahme bereits bekannten Mangel nicht vorbehält, verliert insoweit Rechte (§ 640 Abs. 3 BGB).",
+          "Eine laufende Betreuung entsteht nicht durch die Abnahme, sondern nur durch eine eigene Vereinbarung."
         ],
         "erklaerungKurz": "Die Abnahme nach § 640 BGB ist der zentrale Wendepunkt des Werkvertrags: Vergütung wird fällig (§ 641), Gefahr geht über (§ 644), die Verjährung beginnt (§ 634a) und die Beweislast kehrt sich um. Mängelansprüche erlöschen dadurch aber nicht.",
-        "erklaerungLang": "Mit der Abnahme erklärt der Besteller, das Werk als im Wesentlichen vertragsgemäß entgegenzunehmen. Vier Folgen sind prüfungsrelevant: Erstens wird die Vergütung fällig (§ 641 BGB). Zweitens geht die Leistungsgefahr auf den Besteller über (§ 644 BGB) – ein danach eintretender Zufallsschaden geht zu seinen Lasten. Drittens beginnt die Verjährungsfrist für Mängelansprüche (§ 634a BGB). Viertens muss ab der Abnahme der Besteller beweisen, dass ein Mangel vorliegt und bereits bei Abnahme vorhanden war; vorher trifft diese Last den Unternehmer. Deshalb ist ein sorgfältiges Abnahmeprotokoll so wichtig: Bekannte Mängel müssen ausdrücklich vorbehalten werden, sonst gehen die Rechte aus § 634 Nr. 1 bis 3 BGB insoweit verloren (§ 640 Abs. 3 BGB).",
+        "erklaerungLang": "Mit der Abnahme erklärt der Besteller, das Werk als im Wesentlichen vertragsgemäß entgegenzunehmen. Vier Folgen sind prüfungsrelevant: Erstens wird die Vergütung fällig (§ 641 BGB). Zweitens geht die Gefahr auf den Besteller über (§ 644 BGB) – ein danach eintretender Zufallsschaden geht zu seinen Lasten. Drittens beginnt die Verjährungsfrist für Mängelansprüche (§ 634a BGB). Viertens muss ab der Abnahme der Besteller beweisen, dass ein Mangel vorliegt und bereits bei Abnahme vorhanden war; vorher trifft diese Last den Unternehmer. Deshalb ist ein sorgfältiges Abnahmeprotokoll so wichtig: Bekannte Mängel müssen ausdrücklich vorbehalten werden, sonst gehen die Rechte aus § 634 Nr. 1 bis 3 BGB insoweit verloren (§ 640 Abs. 3 BGB).",
         "verweis": "Modul 07, Abschnitt 7.6 – Abnahme und Übergabe"
       },
       {
@@ -972,7 +978,7 @@
         "distraktorErklaerungen": [
           "",
           "Die Selbstvornahme nach § 637 BGB setzt grundsätzlich voraus, dass zuvor erfolglos eine angemessene Frist zur Nacherfüllung gesetzt wurde.",
-          "Der Rücktritt kommt erst in Betracht, wenn die Nacherfüllung fehlgeschlagen oder unzumutbar ist; zudem wäre er bei einem unerheblichen Mangel ausgeschlossen.",
+          "Der Rücktritt kommt erst in Betracht, wenn die Frist zur Nacherfüllung erfolglos abgelaufen, die Nacherfüllung fehlgeschlagen oder unzumutbar ist; zudem wäre er bei einem unerheblichen Mangel ausgeschlossen.",
           "Die Abnahme verbraucht die Mängelansprüche nicht – sie lässt lediglich die Verjährungsfrist beginnen und kehrt die Beweislast um."
         ],
         "erklaerungKurz": "Das Gesetz gibt der Nacherfüllung den Vorrang: Erst wenn eine angemessene Frist erfolglos verstrichen ist, kommen Selbstvornahme, Minderung, Rücktritt oder Schadensersatz in Betracht.",
@@ -1034,7 +1040,7 @@
       {
         "typ": "mtf",
         "schwierigkeit": 2,
-        "frage": "c) Bewerte die folgenden Aussagen zu den WLAN-Frequenzbändern jeweils als wahr oder falsch.",
+        "frage": "c) Bewerten Sie die folgenden Aussagen zu den WLAN-Frequenzbändern jeweils als wahr oder falsch.",
         "aussagen": [
           {
             "text": "Das 2,4-GHz-Band hat bei gleicher Sendeleistung die größere Reichweite und durchdringt Wände besser als das 5-GHz-Band.",
@@ -1058,7 +1064,7 @@
           }
         ],
         "erklaerungKurz": "Niedrigere Frequenzen reichen weiter und durchdringen Hindernisse besser, höhere bieten mehr Bandbreite und Kanäle. Die Sendeleistung pauschal hochzudrehen schadet in Mehrzellen-Umgebungen, weil sich die Zellen dann gegenseitig stören.",
-        "erklaerungLang": "Mit steigender Frequenz nimmt die Dämpfung durch Wände, Maschinen und Regale zu: 2,4 GHz reicht weiter, ist aber schmalbandiger und stark belegt – auch durch Bluetooth und Mikrowellen. 5 GHz bietet deutlich mehr überlappungsfreie Kanäle bei geringerer Reichweite, 6 GHz kam mit Wi-Fi 6E hinzu und ist bislang wenig belegt. Der letzte Punkt ist ein verbreiteter Praxisfehler: Werden alle Access Points auf maximale Sendeleistung gestellt, vergrößern sich die Funkzellen, überlappen stärker und die Clients halten zu lange an einem weit entfernten Access Point fest, statt zum nächstgelegenen zu wechseln. In Mehrzellen-Umgebungen wird die Sendeleistung deshalb bewusst begrenzt und die Zellgröße über Standort und Antennenwahl gesteuert.\nZu beachten ist außerdem die Fremdbelegung: Im 2,4-GHz-Band funken auch Bluetooth-Geräte, schnurlose Telefone und Mikrowellenherde. Sie erscheinen in keiner Kanalplanung, verschlechtern die Lage aber messbar – ein weiterer Grund, dicht genutzte Bereiche auf 5 GHz zu legen.",
+        "erklaerungLang": "Mit steigender Frequenz nimmt die Dämpfung durch Wände, Maschinen und Regale zu: 2,4 GHz reicht weiter, ist aber schmalbandiger und stark belegt – auch durch Bluetooth und Mikrowellen. 5 GHz bietet deutlich mehr überlappungsfreie Kanäle bei geringerer Reichweite, 6 GHz kam mit Wi-Fi 6E hinzu und ist bislang wenig belegt. Ein verbreiteter Praxisfehler ist zu hohe Sendeleistung: Werden alle Access Points auf maximale Sendeleistung gestellt, vergrößern sich die Funkzellen, überlappen stärker und die Clients halten zu lange an einem weit entfernten Access Point fest, statt zum nächstgelegenen zu wechseln. In Mehrzellen-Umgebungen wird die Sendeleistung deshalb bewusst begrenzt und die Zellgröße über Standort und Antennenwahl gesteuert.\nZu beachten ist außerdem die Fremdbelegung: Im 2,4-GHz-Band funken auch Bluetooth-Geräte, schnurlose Telefone und Mikrowellenherde. Sie erscheinen in keiner Kanalplanung, verschlechtern die Lage aber messbar – ein weiterer Grund, dicht genutzte Bereiche auf 5 GHz zu legen.",
         "verweis": "Modul 03, Abschnitt 3.3 – Frequenzbänder und Ausleuchtung"
       },
       {
@@ -1070,7 +1076,8 @@
           "Benachbarten Funkzellen unterschiedliche, überlappungsfreie Kanäle zuweisen",
           "Für dicht genutzte Bereiche bevorzugt das 5-GHz-Band verwenden",
           "PoE-fähige Switches mit ausreichendem Gesamtleistungsbudget einsetzen",
-          "Alle Access Points auf maximale Sendeleistung stellen und auf denselben Kanal legen"
+          "Alle Access Points auf maximale Sendeleistung stellen und auf denselben Kanal legen",
+          "Im 2,4-GHz-Band 40 MHz breite Kanäle einstellen, damit jede Funkzelle mehr Durchsatz erhält"
         ],
         "loesungIndizes": [
           0,
@@ -1083,7 +1090,8 @@
           "",
           "",
           "",
-          "Das verschlechtert die Lage doppelt: Gleicher Kanal bedeutet geteiltes Medium, maximale Sendeleistung vergrößert die Überlappung und erschwert den Wechsel zwischen den Zellen."
+          "Das verschlechtert die Lage doppelt: Gleicher Kanal bedeutet geteiltes Medium, maximale Sendeleistung vergrößert die Überlappung und erschwert den Wechsel zwischen den Zellen.",
+          "Ein 40 MHz breiter Kanal belegt etwa die Hälfte des Bandes. Für die Nachbarzellen bleiben dann zu wenige überlappungsfreie Kanäle."
         ],
         "erklaerungKurz": "Gute WLAN-Planung beruht auf Messung, sauberer Kanalverteilung, bewusster Bandwahl und einer tragfähigen Stromversorgung. Pauschal maximale Sendeleistung auf einem gemeinsamen Kanal ist der klassische Fehlgriff.",
         "erklaerungLang": "Eine belastbare Planung beginnt mit der Ausleuchtungsmessung: Sie zeigt Dämpfung durch Regale und Maschinen, Reflexionen und Fremdnetze und liefert die Grundlage für Anzahl und Standorte der Access Points. Danach werden benachbarte Zellen auf überlappungsfreie Kanäle gelegt und die Sendeleistung so eingestellt, dass sich die Zellen nur leicht überlappen – gerade genug für einen sauberen Übergang der Clients. In dicht genutzten Bereichen entlastet das 5-GHz-Band, weil es mehr Kanäle bietet und weniger belegt ist. Auf der Verkabelungsseite ist das Leistungsbudget der PoE-Switches zu prüfen: Nicht die Zahl der Ports entscheidet, sondern ob die Summe der angeschlossenen Geräte im Gesamtbudget bleibt.",
@@ -1096,8 +1104,8 @@
         "optionen": [
           "gut 5 Minuten",
           "rund 40 Sekunden",
-          "rund 40 Minuten",
-          "rund 2,5 Minuten"
+          "rund 43 Minuten",
+          "rund 2,7 Minuten"
         ],
         "loesungIndex": 0,
         "distraktorErklaerungen": [
@@ -1107,7 +1115,7 @@
           "Das entspräche der halben Datenmenge oder der doppelten Datenrate."
         ],
         "erklaerungKurz": "20 GB entsprechen 160 Gbit (20 × 8). Bei 500 Mbit/s sind das 160.000 Mbit ÷ 500 Mbit/s = 320 Sekunden, also rund 5 Minuten und 20 Sekunden.",
-        "erklaerungLang": "Der häufigste Fehler bei Übertragungsrechnungen ist das Vermischen von Byte und Bit: Dateigrößen werden in Byte angegeben, Datenraten in Bit pro Sekunde. Der Rechenweg lautet daher: 20 GB × 8 = 160 Gbit; 160 Gbit = 160.000 Mbit; 160.000 Mbit ÷ 500 Mbit/s = 320 s = 5 min 20 s. Wer den Faktor 8 vergisst, landet bei 40 Sekunden, wer ihn doppelt anwendet, bei rund 42 Minuten. In der Praxis kommt hinzu, dass die Nettorate im WLAN deutlich unter der Bruttorate liegt – gerechnet wird deshalb sinnvollerweise mit gemessenen Nettowerten wie hier.",
+        "erklaerungLang": "Der häufigste Fehler bei Übertragungsrechnungen ist das Vermischen von Byte und Bit: Dateigrößen werden in Byte angegeben, Datenraten in Bit pro Sekunde. Der Rechenweg lautet daher: 20 GB × 8 = 160 Gbit; 160 Gbit = 160.000 Mbit; 160.000 Mbit ÷ 500 Mbit/s = 320 s = 5 min 20 s. Wer den Faktor 8 vergisst, landet bei 40 Sekunden, wer ihn doppelt anwendet, bei rund 43 Minuten. In der Praxis kommt hinzu, dass die Nettorate im WLAN deutlich unter der Bruttorate liegt – gerechnet wird deshalb sinnvollerweise mit gemessenen Nettowerten wie hier.",
         "verweis": "Modul 03, Abschnitt 3.3 – Datenmengen und Übertragungszeiten"
       }
     ]
@@ -1165,7 +1173,7 @@
       {
         "typ": "mtf",
         "schwierigkeit": 2,
-        "frage": "c) Bewerte die folgenden Aussagen zu Kontrollstrukturen und Datentypen jeweils als wahr oder falsch.",
+        "frage": "c) Bewerten Sie die folgenden Aussagen zu Kontrollstrukturen und Datentypen jeweils als wahr oder falsch.",
         "aussagen": [
           {
             "text": "Eine Verzweigung (WENN … DANN … SONST) führt abhängig von einer Bedingung unterschiedliche Anweisungen aus.",
@@ -1201,7 +1209,8 @@
           "Grenzfälle wie eine leere Inventarliste gezielt behandeln",
           "Das Skript mit Testfällen prüfen, deren erwartetes Ergebnis vorher feststeht",
           "Fehlerhafte Eingabedaten abfangen, statt das Skript abstürzen zu lassen",
-          "Variablennamen möglichst auf einzelne Buchstaben kürzen, um Tipparbeit zu sparen"
+          "Variablennamen möglichst auf einzelne Buchstaben kürzen, um Tipparbeit zu sparen",
+          "Auf eine Dokumentation verzichten, sobald das Skript fehlerfrei läuft"
         ],
         "loesungIndizes": [
           0,
@@ -1214,7 +1223,8 @@
           "",
           "",
           "",
-          "Einbuchstabige Namen sparen kaum Zeit, erschweren aber Lesbarkeit und Wartung erheblich. Übliche Ausnahme sind kurze Laufvariablen wie i in Zählschleifen."
+          "Einbuchstabige Namen sparen kaum Zeit, erschweren aber Lesbarkeit und Wartung erheblich. Übliche Ausnahme sind kurze Laufvariablen wie i in Zählschleifen.",
+          "Auch ein fehlerfreies Skript wird später geändert. Ohne Dokumentation muss sich jeder neu einarbeiten."
         ],
         "erklaerungKurz": "Lesbarkeit, bewusste Behandlung von Grenzfällen, Fehlerbehandlung und nachvollziehbare Testfälle machen ein Skript wartbar. Möglichst kurze Namen sind kein Qualitätsmerkmal.",
         "erklaerungLang": "Wartbarkeit entsteht vor allem durch Lesbarkeit: Sprechende Bezeichner machen Kommentare oft überflüssig, weil der Code seine Absicht selbst erklärt. Grenzfälle sind die klassische Fehlerquelle – die leere Liste, genau ein Element, der größte zulässige Wert. Fehlerhafte oder unerwartete Eingabedaten müssen abgefangen werden, damit das Programm kontrolliert reagiert statt abzustürzen. Testfälle mit vorab festgelegtem Sollergebnis machen die Prüfung wiederholbar und decken Regressionen auf, wenn das Skript später erweitert wird. Extrem kurze Variablennamen sparen praktisch keine Zeit, kosten aber jeden späteren Leser Verständnisaufwand; lediglich kurzlebige Laufvariablen in Schleifen sind hiervon üblicherweise ausgenommen.",
