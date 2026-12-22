@@ -10,6 +10,7 @@
    ============================================================================ */
 import { AP1_AUFGABEN, M04_NETZ } from "./tabellen/pruefung.ts";
 import { NOTEN_SCHLUESSEL, NOTE_BESTANDEN_AB } from "./tabellen/noten.ts";
+import { THEMA_RELEVANZ } from "./tabellen/gebiete.ts";
 import { TYP_META_DEFAULT } from "./tabellen/fragetypen.ts";
 import { typDaten } from "./typdaten.ts";
 import { SIM_TYPEN_AP1 } from "./tabellen/simtypen.ts";
@@ -167,6 +168,53 @@ export function istFallTeil(f: unknown): boolean {
   return istObjekt(f) && (typeof f.fallSzenario === "string" || typeof f.fallTitel === "string");
 }
 
+/* Erwartete Fragenzahl je Thema: `n` nach `THEMA_RELEVANZ` verteilt, hoechstens so viele, wie das Thema hat;
+   was ein volles Thema nicht fasst, geht an die uebrigen. Voraussetzung: `n` ist kleiner als alle Fragen zusammen. */
+function themenSoll(gruppen: readonly (readonly SimFrage[])[], n: number): number[] {
+  const gewicht = gruppen.map((g) => THEMA_RELEVANZ[String(g[0]!.thema)] || 2);
+  const soll = gruppen.map(() => -1);
+  for (;;) {
+    const offen = gruppen.map((_g, i) => i).filter((i) => soll[i]! < 0);
+    const rest = n - soll.reduce((s, x) => s + Math.max(0, x), 0);
+    const summe = offen.reduce((s, i) => s + gewicht[i]!, 0);
+    const voll = offen.filter((i) => rest * gewicht[i]! / summe >= gruppen[i]!.length);
+    if (!voll.length) {
+      offen.forEach((i) => { soll[i] = rest * gewicht[i]! / summe; });
+      return soll;
+    }
+    voll.forEach((i) => { soll[i] = gruppen[i]!.length; });
+  }
+}
+
+/* Zieht `n` Fragen so, dass die THEMEN nach ihrer Pruefungsrelevanz vorkommen, nicht nach der Zahl der Fragen,
+   die der Pool zu ihnen hat. Systematische Stichprobe: Jedes Thema bekommt seinen Sollwert, auf- oder abgerundet, und
+   im Mittel genau ihn. Innerhalb des Themas entscheidet der Zufall.
+   ⛔ ABWEICHUNG von `referenz/logik.js` (GW1, 22.12.2026, bewusst): dort zog jede Frage mit gleicher Chance. Gemessen
+      ueber 1.000 Pruefungen kamen Themen mit vielen Fragen (UML, Netzplan, Englisch) rund doppelt so oft wie ihr Soll, Themen
+      mit wenigen (Ergonomie, Scrum) weniger als halb so oft (`docs/befunde/pruefung_2026-12/funde/GW1.md`). */
+export function nachThema<T extends SimFrage>(fragen: readonly T[], n: number, rng?: Zufall): T[] {
+  const gemischt = shuffle(fragen, rng);
+  if (n <= 0) return [];
+  if (gemischt.length <= n) return gemischt;
+  const jeThema = new Map<string, T[]>();
+  gemischt.forEach((f) => {
+    const k = f.modul + "|" + f.thema, g = jeThema.get(k);
+    if (g) g.push(f); else jeThema.set(k, [f]);
+  });
+  const gruppen = [...jeThema.values()], soll = themenSoll(gruppen, n), start = (rng ?? Math.random)();
+  const genommen = new Set<T>();
+  let bis = 0, zahl = 0;
+  gruppen.forEach((g, i) => {
+    bis += soll[i]!;
+    const neu = Math.ceil(bis - start);
+    g.slice(0, neu - zahl).forEach((f) => genommen.add(f));
+    zahl = neu;
+  });
+  /* Rundungsfehler der Kommazahlen: Es fehlt hoechstens eine Frage oder ist eine zu viel. */
+  for (const f of gemischt) { if (genommen.size >= n) break; genommen.add(f); }
+  return gemischt.filter((f) => genommen.has(f)).slice(0, n);
+}
+
 export interface PruefungsOptionen<T extends SimFrage> {
   pool?: readonly T[] | null;
   faelle?: readonly SimFall[] | null;
@@ -203,9 +251,9 @@ export function baueAP1Pruefung<T extends SimFrage>(opt: PruefungsOptionen<T>): 
   proBlock.forEach((topf, bi) => {
     let zielN = soll[bi]! - (bi === fallBlock ? fall!.teile.length : 0);
     zielN = Math.max(bi === fallBlock ? 0 : 3, zielN);
-    const frisch = shuffle(topf.filter((f) => !vermeide[f.id]), rng);
-    const alt = shuffle(topf.filter((f) => vermeide[f.id]), rng);
-    blockFragen[bi] = frisch.concat(alt).slice(0, Math.min(zielN, topf.length));
+    const frisch = nachThema(topf.filter((f) => !vermeide[f.id]), zielN, rng);
+    const alt = nachThema(topf.filter((f) => vermeide[f.id]), zielN - frisch.length, rng);
+    blockFragen[bi] = frisch.concat(alt);
   });
   if (fall) blockFragen[fallBlock] = blockFragen[fallBlock]!.concat(fall.teile);
   const fragen = blockFragen[0]!.concat(blockFragen[1]!, blockFragen[2]!, blockFragen[3]!);
