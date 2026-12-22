@@ -5657,7 +5657,7 @@
       ]
     ],
     "erklaerungKurz": "Nutzwert = Summe aus Gewicht mal Punkten: A 0,4·7 + 0,6·8 = 7,6; B 0,4·9 + 0,6·5 = 6,6.",
-    "erklaerungLang": "Die Nutzwertanalyse gewichtet jedes Kriterium und addiert die Teilnutzen.\n• Nutzwert = Summe aus Gewicht mal Punkten: Laser A 0,4 · 7 + 0,6 · 8 = 2,8 + 4,8 = 7,6.\n• Tinte B: 0,4 · 9 + 0,6 · 5 = 3,6 + 3,0 = 6,6.\n• Der höhere Gesamtnutzwert gewinnt: Laser A wird gekauft, Tinte B nicht.\nMerke: Gewicht mal Punkte, summieren, dann den höchsten Nutzwert wählen.",
+    "erklaerungLang": "Die Nutzwertanalyse gewichtet jedes Kriterium und addiert die Teilnutzen.\n• Nutzwert = Summe aus Gewicht mal Punkten: Laser A 0,4 · 7 + 0,6 · 8 = 2,8 + 4,8 = 7,6.\n• Tinte B: 0,4 · 9 + 0,6 · 5 = 3,6 + 3,0 = 6,6.\n• Der höhere Gesamtnutzwert gewinnt: Laser A wird gekauft, Tinte B nicht.\n• Typischer Fehler: Wer die Gewichte vertauscht (60 % Kosten, 40 % Qualität), erhält für beide Drucker 7,4 und kann nicht entscheiden.\nMerke: Gewicht mal Punkte, summieren, dann den höchsten Nutzwert wählen.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
     "wichtigkeit": {
       "ap1": 3,
@@ -5711,13 +5711,13 @@
       "folge": "preis+leistung+service"
     },
     "musterweg": [
-      "7 · 0,40 = 2,8",
-      "9 · 0,35 = 3,15",
-      "6 · 0,25 = 1,5",
-      "2,8 + 3,15 + 1,5 = 7,45"
+      "Preis: 7 · 0,40 = 2,8",
+      "Leistung: 9 · 0,35 = 3,15",
+      "Service: 6 · 0,25 = 1,5",
+      "Gesamtnutzwert: 2,8 + 3,15 + 1,5 = 7,45"
     ],
     "erklaerungKurz": "Teilnutzwert = Punkte × Gewichtung: 2,8 + 3,15 + 1,5 = 7,45 Gesamtnutzwert.",
-    "erklaerungLang": "Nutzwertanalyse: Jedes Kriterium bekommt einen Teilnutzwert, die Summe ist der Gesamtnutzwert.\n• Teilnutzwert = Punkte · Gewichtung.\n• Preis: 7 · 0,40 = 2,8.\n• Leistung: 9 · 0,35 = 3,15.\n• Service: 6 · 0,25 = 1,5.\n• Gesamtnutzwert: 2,8 + 3,15 + 1,5 = 7,45.\nMerke: Die Gewichtungen ergeben zusammen 100 % (40 + 35 + 25); das Angebot mit dem höchsten Gesamtnutzwert schneidet am besten ab.",
+    "erklaerungLang": "Nutzwertanalyse: Jedes Kriterium bekommt einen Teilnutzwert, die Summe ist der Gesamtnutzwert.\n• Teilnutzwert = Punkte · Gewichtung.\n• Preis: 7 · 0,40 = 2,8.\n• Leistung: 9 · 0,35 = 3,15.\n• Service: 6 · 0,25 = 1,5.\n• Gesamtnutzwert: 2,8 + 3,15 + 1,5 = 7,45.\n• Typischer Fehler: Wer ohne Gewichtung nur den Durchschnitt der Punkte bildet, erhält 7,33 statt 7,45.\nMerke: Die Gewichtungen ergeben zusammen 100 % (40 + 35 + 25); das Angebot mit dem höchsten Gesamtnutzwert schneidet am besten ab.",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
     "wissenspunkt": {
       "id": "M02-nutzwert-rechnen",
@@ -5762,11 +5762,11 @@
       }
     ],
     "musterweg": [
-      "2.000 € − 10 % = 1.800 €",
-      "1.800 € − 2 % = 1.764 €"
+      "Nach Rabatt: 2.000 € · 0,90 = 1.800 €",
+      "Nach Skonto: 1.800 € · 0,98 = 1.764 €"
     ],
     "erklaerungKurz": "Erst den Rabatt abziehen, dann vom verminderten Preis das Skonto.",
-    "erklaerungLang": "Rabatt und Skonto werden nacheinander abgezogen, jeweils vom verminderten Preis.\n• Rabatt: 2.000 € − 10 % = 1.800 €.\n• Skonto: 2 % von 1.800 € = 36 €, also 1.800 € − 36 € = 1.764 € (= 1.800 € · 0,98).\n• Beide Prozentsätze nicht addieren: 12 % von 2.000 € wären falsch.\nMerke: Zuerst Rabatt, dann Skonto vom rabattierten Preis.",
+    "erklaerungLang": "Rabatt und Skonto werden nacheinander abgezogen, jeweils vom verminderten Preis.\n• Rabatt: 10 % von 2.000 € = 200 €, also 2.000 € − 200 € = 1.800 € (= 2.000 € · 0,90).\n• Skonto: 2 % von 1.800 € = 36 €, also 1.800 € − 36 € = 1.764 € (= 1.800 € · 0,98).\n• Typischer Fehler: Wer beide Prozentsätze addiert (12 %), erhält 1.760 € statt 1.764 €.\nMerke: Zuerst Rabatt, dann Skonto vom rabattierten Preis.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
     "wichtigkeit": {
       "ap1": 3,
@@ -5816,12 +5816,12 @@
       "folge": "bar+70"
     },
     "musterweg": [
-      "3.500 € · 0,92 = 3.220 € (Rabatt 280 €)",
-      "3.220 € · 0,97 = 3.123,40 € (Skonto 96,60 €)",
-      "3.123,40 € + 70 € = 3.193,40 €"
+      "Zieleinkaufspreis: 3.500 € · 0,92 = 3.220 € (Rabatt 280 €)",
+      "Bareinkaufspreis: 3.220 € · 0,97 = 3.123,40 € (Skonto 96,60 €)",
+      "Bezugspreis: 3.123,40 € + 70 € = 3.193,40 €"
     ],
     "erklaerungKurz": "Erst Rabatt, dann Skonto, zuletzt die Lieferkosten: 3.193,40 €.",
-    "erklaerungLang": "Bezugspreis = Listenpreis · (1 − Rabatt) · (1 − Skonto) + Lieferkosten.\n• 3.500 € · 0,92 = 3.220 € (Rabatt 280 €)\n• 3.220 € · 0,97 = 3.123,40 € (Skonto 96,60 €)\n• 3.123,40 € + 70 € = 3.193,40 €\nMerke: Rabatt und Skonto werden nacheinander abgezogen, nicht zu 11 % addiert.",
+    "erklaerungLang": "Bezugspreis = Listenpreis · (1 − Rabatt) · (1 − Skonto) + Lieferkosten.\n• Zieleinkaufspreis: 3.500 € · 0,92 = 3.220 € (Rabatt 280 €)\n• Bareinkaufspreis: 3.220 € · 0,97 = 3.123,40 € (Skonto 96,60 €)\n• Bezugspreis: 3.123,40 € + 70 € = 3.193,40 €\n• Typischer Fehler: Wer Rabatt und Skonto zu 11 % addiert, erhält 3.185 € statt 3.193,40 €.\nMerke: Rabatt und Skonto werden nacheinander abgezogen, jeweils vom verminderten Preis.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
@@ -5886,7 +5886,7 @@
       "Unterschied: 3.275,55 € − 3.265,20 € = 10,35 € (X ist günstiger)"
     ],
     "erklaerungKurz": "X kostet 3.265,20 €, Y 3.275,55 € – X ist trotz kleinerem Rabatt um 10,35 € günstiger.",
-    "erklaerungLang": "Angebote werden über den Bezugspreis verglichen, nicht über Listenpreis oder Rabatt allein.\n• X: 30 · 120 € = 3.600 €; · 0,90 = 3.240 €; · 0,98 = 3.175,20 €\n• Y: 30 · 130 € = 3.900 €; · 0,85 = 3.315 €; · 0,97 = 3.215,55 €\n• Bezugspreis X: 3.175,20 € + 90 € = 3.265,20 €\n• Bezugspreis Y: 3.215,55 € + 60 € = 3.275,55 €\n• Unterschied: 3.275,55 € − 3.265,20 € = 10,35 € (X ist günstiger)\nMerke: Beide Angebote vollständig bis zum Bezugspreis rechnen (Rabatt, Skonto, Fracht), dann erst vergleichen.",
+    "erklaerungLang": "Angebote werden über den Bezugspreis verglichen, nicht über Listenpreis oder Rabatt allein.\n• X: 30 · 120 € = 3.600 €; · 0,90 = 3.240 €; · 0,98 = 3.175,20 €\n• Y: 30 · 130 € = 3.900 €; · 0,85 = 3.315 €; · 0,97 = 3.215,55 €\n• Bezugspreis X: 3.175,20 € + 90 € = 3.265,20 €\n• Bezugspreis Y: 3.215,55 € + 60 € = 3.275,55 €\n• Unterschied: 3.275,55 € − 3.265,20 € = 10,35 € (X ist günstiger)\n• Typischer Fehler: Wer Rabatt und Skonto addiert (12 % und 18 %), erhält für beide Angebote 3.258 € und sieht keinen Unterschied.\nMerke: Beide Angebote vollständig bis zum Bezugspreis rechnen (Rabatt, Skonto, Fracht), dann erst vergleichen.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
@@ -5931,12 +5931,12 @@
       "folge": "bar+200"
     },
     "musterweg": [
-      "8.000 € · 0,85 = 6.800 €",
-      "6.800 € · 0,98 = 6.664 €",
-      "6.664 € + 200 € = 6.864 €"
+      "Zieleinkaufspreis (nach Rabatt): 8.000 € · 0,85 = 6.800 €",
+      "Bareinkaufspreis (nach Skonto): 6.800 € · 0,98 = 6.664 €",
+      "Bezugspreis (mit Lieferkosten): 6.664 € + 200 € = 6.864 €"
     ],
     "erklaerungKurz": "8.000 · 0,85 · 0,98 + 200 = 6.864 €.",
-    "erklaerungLang": "Kaskadierende Berechnung: Rabatt und Skonto nacheinander, dann die Lieferkosten.\n• 8.000 € · 0,85 = 6.800 €\n• 6.800 € · 0,98 = 6.664 €\n• 6.664 € + 200 € = 6.864 €\nMerke: Das Skonto wird vom bereits rabattierten Preis berechnet, nicht vom Listenpreis.",
+    "erklaerungLang": "Kaskadierende Berechnung: Rabatt und Skonto nacheinander, dann die Lieferkosten.\n• Zieleinkaufspreis (nach Rabatt): 8.000 € · 0,85 = 6.800 €\n• Bareinkaufspreis (nach Skonto): 6.800 € · 0,98 = 6.664 €\n• Bezugspreis (mit Lieferkosten): 6.664 € + 200 € = 6.864 €\n• Typischer Fehler: Wer Rabatt und Skonto zu 17 % addiert, erhält 6.840 € statt 6.864 €.\nMerke: Das Skonto wird vom bereits rabattierten Preis berechnet, nicht vom Listenpreis.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
@@ -5987,7 +5987,7 @@
       "Jahreszins: 2 / 98 · 360 / 30 · 100 = 24,49 %"
     ],
     "erklaerungKurz": "Skontoverzicht ist ein Kredit über 30 Tage mit 2,04 % Zins, hochgerechnet rund 24,49 % p. a.",
-    "erklaerungLang": "Wer das Skonto nicht nutzt, nimmt vom Lieferanten einen teuren Kredit auf.\n• Kreditzeitraum: 40 − 10 = 30 Tage\n• Zinssatz für den Zeitraum: 2 / 98 · 100 = 2,04 %\n• Jahreszins: 2 / 98 · 100 · 360 / 30 = 24,49 % (mit den gerundeten 2,04 % kommt 24,48 % heraus, das zählt auch)\nMerke: Der Zins wird auf den Zahlbetrag nach Skonto (98 %) bezogen und auf 360 Tage hochgerechnet.",
+    "erklaerungLang": "Wer das Skonto nicht nutzt, nimmt vom Lieferanten einen teuren Kredit auf.\n• Kreditzeitraum: 40 − 10 = 30 Tage\n• Zinssatz für den Zeitraum: 2 / 98 · 100 = 2,04 %\n• Jahreszins: 2 / 98 · 100 · 360 / 30 = 24,49 % (mit den gerundeten 2,04 % kommt 24,48 % heraus, das zählt auch)\n• Typischer Fehler: Wer mit 40 statt 30 Tagen rechnet, erhält 18,37 % statt 24,49 %. Die ersten 10 Tage sind auch mit Skonto frei.\nMerke: Der Zins wird auf den Zahlbetrag nach Skonto (98 %) bezogen und auf 360 Tage hochgerechnet.",
     "verweis": "Modul 02, Abschnitt 2.1 – Zahlungsbedingungen lesen und Skonto bewerten",
     "wissenspunkt": {
       "id": "M02-skonto",

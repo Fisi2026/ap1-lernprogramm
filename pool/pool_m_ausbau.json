@@ -1328,7 +1328,7 @@
       }
     ],
     "erklaerungKurz": "{watt} W x {stunden} h = {s1} Wh = {s2} kWh; x {preisCent/100|2} EUR = {s3|2} EUR.",
-    "erklaerungLang": "Schritt 1: {watt} W x {stunden} h/Jahr = {s1} Wh. Schritt 2: {s1} Wh / 1.000 = {s2} kWh. Schritt 3: {s2} kWh x {preisCent/100|2} EUR/kWh = {s3|2} EUR Jahres-Energiekosten.",
+    "erklaerungLang": "So rechnest du die jährlichen Energiekosten:\n• Schritt 1: {watt} W × {stunden} h = {s1} Wh pro Jahr.\n• Schritt 2: {s1} Wh ÷ 1.000 = {s2} kWh pro Jahr.\n• Schritt 3: {s2} kWh × {preisCent/100|2} EUR/kWh = {s3|2} EUR pro Jahr.\n• Typischer Fehler: Wer nicht durch 1.000 teilt, erhält das Tausendfache: {s3*1000|2} EUR.\nMerke: Energie = Leistung × Zeit; der Strompreis gilt je Kilowattstunde.",
     "verweis": "Modul 03, Abschnitt 3.3 – Energieeffizienz & Betriebskosten",
     "variablen": {
       "watt": {
@@ -1378,13 +1378,13 @@
         "formel": "s1/8"
       },
       {
-        "text": "Rechne die Datenmenge von Byte in Gigabyte um (dezimal: 1 GB = 1.000.000.000 Byte).",
+        "text": "Rechne die Datenmenge von Byte in Gigabyte um (dezimal: 1 GB = 1.000.000.000 Byte, auf 2 Dezimalstellen runden).",
         "einheit": "GB",
         "formel": "s2/1000000000"
       }
     ],
     "erklaerungKurz": "{bitrate} Mbit/s x {dauer} s = {s1} Bit = {s2} Byte = {s3|2} GB (dezimal).",
-    "erklaerungLang": "Schritt 1: {bitrate} Mbit/s = {bitrate*1000000} Bit/s; {bitrate*1000000} Bit/s x {dauer} s = {s1} Bit. Schritt 2: {s1} Bit / 8 = {s2} Byte. Schritt 3: {s2} Byte / 1.000.000.000 = {s3|2} GB (dezimale Präfixe, Basis 1000).",
+    "erklaerungLang": "So rechnest du von der Bitrate zur Dateigröße:\n• Bitrate in Bit/s: {bitrate} Mbit/s = {bitrate*1000000} Bit/s.\n• Schritt 1: {bitrate*1000000} Bit/s × {dauer} s = {s1} Bit.\n• Schritt 2: {s1} Bit ÷ 8 = {s2} Byte.\n• Schritt 3: {s2} Byte ÷ 1.000.000.000 ≈ {s3|2} GB (dezimale Präfixe, Basis 1000).\n• Typischer Fehler: Wer nicht durch 8 teilt, erhält {s1/1000000000|2} statt {s3|2} GB. Das wären Gigabit.\nMerke: Datenmenge = Bitrate × Dauer; durch 8 wird aus Bit Byte.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3 – Speichermedien und Kenngrößen",
     "variablen": {
       "bitrate": {

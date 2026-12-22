@@ -246,7 +246,7 @@
       "Mit 25 % Reserve: 1.560 W · 1,25 = 1.950 W"
     ],
     "erklaerungKurz": "Erst alle Verbraucher addieren (1.560 W), dann mit 1,25 für die Reserve multiplizieren: 1.950 W.",
-    "erklaerungLang": "Die USV wird nach der Summe aller angeschlossenen Verbraucher plus Reserve dimensioniert.\n• Summe: 450 + 550 + 2 · 80 + 4 · 40 + 60 + 180 = 1.560 W\n• Mit 25 % Reserve: 1.560 W · 1,25 = 1.950 W\nMerke: Gleiche Geräte als Anzahl · Leistung ansetzen; die Reserve von 25 % ist der Faktor 1,25.",
+    "erklaerungLang": "Die USV wird nach der Summe aller angeschlossenen Verbraucher plus Reserve dimensioniert.\n• Summe: 450 + 550 + 2 · 80 + 4 · 40 + 60 + 180 = 1.560 W\n• Mit 25 % Reserve: 1.560 W · 1,25 = 1.950 W\n• Typischer Fehler: Wer die Switches nur je einmal zählt, erhält 1.360 W und damit 1.700 W statt 1.950 W.\nMerke: Gleiche Geräte als Anzahl · Leistung ansetzen; die Reserve von 25 % ist der Faktor 1,25.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
     "wissenspunkt": {
       "id": "M03-usv",
@@ -627,7 +627,7 @@
       "Scheinleistung: 1.500 W / 0,8 = 1.875 VA"
     ],
     "erklaerungKurz": "1.200 W Summe, mit Reserve 1.500 W, durch den Leistungsfaktor 0,8 ergibt 1.875 VA.",
-    "erklaerungLang": "USVs werden in Voltampere (Scheinleistung) angegeben; Watt werden über den Leistungsfaktor umgerechnet.\n• Summe: 2 · 350 + 2 · 75 + 4 · 30 + 50 + 180 = 1.200 W\n• Mit 25 % Reserve: 1.200 W · 1,25 = 1.500 W\n• Scheinleistung: 1.500 W / 0,8 = 1.875 VA\nMerke: VA = W / Leistungsfaktor – ist der Leistungsfaktor kleiner als 1, ist die Scheinleistung größer als die Wirkleistung; bei 1 sind beide gleich.",
+    "erklaerungLang": "USVs werden in Voltampere (Scheinleistung) angegeben; Watt werden über den Leistungsfaktor umgerechnet.\n• Summe: 2 · 350 + 2 · 75 + 4 · 30 + 50 + 180 = 1.200 W\n• Mit 25 % Reserve: 1.200 W · 1,25 = 1.500 W\n• Scheinleistung: 1.500 W / 0,8 = 1.875 VA\n• Typischer Fehler: Wer mit 0,8 malnimmt statt zu teilen, erhält 1.200 VA statt 1.875 VA.\nMerke: VA = W / Leistungsfaktor – ist der Leistungsfaktor kleiner als 1, ist die Scheinleistung größer als die Wirkleistung; bei 1 sind beide gleich.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
     "wissenspunkt": {
       "id": "M03-usv",
