@@ -7471,7 +7471,7 @@
     "thema": "IT-Sicherheit und Datenschutz-Vorfall",
     "gebiet": "A3",
     "typ": "lueckentext",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "frage": "Nach einer Verletzung des Schutzes personenbezogener Daten ist die Aufsichtsbehörde unverzüglich, möglichst binnen ___ Stunden zu benachrichtigen; die Rechtsgrundlage dafür ist Art. ___ DSGVO. Die Frist beginnt mit dem ___ der Verletzung, nicht mit dem Zeitpunkt des Vorfalls selbst.",
     "luecken": [
       [
@@ -7742,7 +7742,7 @@
     "thema": "Passwörter & Authentifizierung",
     "gebiet": "A3",
     "typ": "fehlersuche",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Ein Unternehmen entwickelt ein Sicherheitskonzept für die Benutzerverwaltung. Folgende Spezifikationen werden dokumentiert. Klicke die fehlerhafte Zeile an.",
     "zeilen": [
       "Mindestlänge Passwort: 12 Zeichen",
@@ -8069,7 +8069,7 @@
     "thema": "Verschlüsselung & Signaturen",
     "gebiet": "A3",
     "typ": "reihenfolge",
-    "schwierigkeit": 4,
+    "schwierigkeit": 2,
     "frage": "Die Vosswinkel Ingenieurgesellschaft mbH versieht ein Angebotsdokument mit einer digitalen Signatur. Bringe die Schritte in die richtige Reihenfolge:",
     "schritte": [
       "Absender bildet mit einer Hashfunktion den Hashwert des Dokuments",
@@ -9166,7 +9166,7 @@
     "thema": "Schutzziele (CIA)",
     "gebiet": "A3",
     "typ": "felder",
-    "schwierigkeit": 1,
+    "schwierigkeit": 3,
     "frage": "Nenne zu jedem Vorfall das verletzte Schutzziel und eine passende Gegenmaßnahme.",
     "spalten": [
       "Vorfall",
