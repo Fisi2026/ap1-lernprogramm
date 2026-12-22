@@ -5937,7 +5937,7 @@
     "gebiet": "A5",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "Ein Helpdesk-Vertrag definiert eine Reaktionszeit (Zeit bis zur ersten Kontaktaufnahme mit dem Kunden, im Kursbeispiel 1 Stunde für kritische Fälle) und eine Lösungszeit (Zeit bis zur Behebung des Problems oder Workaround, im Kursbeispiel 4 Stunden bei Standard-Tickets). Die Reaktionszeit ist typisch ___, die Lösungszeit ist typisch ___ .",
+    "frage": "Ein Helpdesk-Vertrag definiert eine Reaktionszeit (Zeit bis zur ersten Kontaktaufnahme mit dem Kunden) und eine Lösungszeit (Zeit bis zur Behebung des Problems oder bis zu einem Workaround). Die Reaktionszeit ist typisch ___, die Lösungszeit ist typisch ___ .",
     "luecken": [
       {
         "optionen": [
@@ -5980,7 +5980,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Service-Credits im Kontext von Service Level Agreements.",
-    "musterloesung": "Service-Credits sind im SLA vereinbarte, pauschale Kompensationen, die automatisch fällig werden, wenn ein Dienstleister die zugesicherten Werte nicht einhält. Beispiel: Ein Cloud-Anbieter garantiert 99,5% Verfügbarkeit. Fällt der Service auf 98,5% (1% Unterschreitung), schuldet der Anbieter automatisch einen Service-Credit, z. B. „2% der monatlichen Gebühr als Gutschrift“ oder „50 EUR Rabatt nächste Rechnung“. Service-Credits sind ein Anreiz für den Dienstleister, die SLA einzuhalten, und eine Kompensation für den Kunden ohne komplizierte Schadensersatz-Prozesse. WICHTIG: Service-Credits ersetzen nicht immer den tatsächlichen Schaden – sie sind oft deutlich günstiger. Ob der Kunde darüber hinaus Schadensersatz verlangen kann, hängt vom Vertrag ab – oft sind die Service-Credits als abschließende Regelung vereinbart. Service-Credits sind aber leichter zu berechnen und schneller auszuzahlen.",
+    "musterloesung": "Service-Credits sind im SLA vereinbarte, pauschale Kompensationen, die automatisch fällig werden, wenn ein Dienstleister die zugesicherten Werte nicht einhält. Beispiel: Ein Cloud-Anbieter garantiert 99,5% Verfügbarkeit. Fällt der Service auf 98,5% (1 Prozentpunkt zu wenig), schuldet der Anbieter automatisch einen Service-Credit, z. B. „2% der monatlichen Gebühr als Gutschrift“ oder „50 EUR Rabatt nächste Rechnung“. Service-Credits sind ein Anreiz für den Dienstleister, die SLA einzuhalten, und eine Kompensation für den Kunden ohne komplizierte Schadensersatz-Prozesse. WICHTIG: Service-Credits ersetzen nicht immer den tatsächlichen Schaden – sie sind oft deutlich günstiger. Ob der Kunde darüber hinaus Schadensersatz verlangen kann, hängt vom Vertrag ab – oft sind die Service-Credits als abschließende Regelung vereinbart. Service-Credits sind aber leichter zu berechnen und schneller auszuzahlen.",
     "punkteliste": {
       "punkte": [
         {
@@ -6048,7 +6048,7 @@
       ]
     },
     "erklaerungKurz": "Service-Credits sind automatische Gutschriften, wenn das SLA verfehlt wird – schnelle und unkomplizierte Kompensation ohne Schadensnachweis.",
-    "erklaerungLang": "Service-Credits sind vorab definierte, automatisch fällige Gutschriften bei SLA-Verfehlung (SLA = Service Level Agreement).\n• Sie werden im Vertrag vorab festgelegt (Pönale) und sind dann automatisch fällig – keine Diskussion, kein Schadensnachweis nötig.\n• Typische Staffel: „Verfügbarkeit 99,9 %–99,5 %: 5 % der Monatsgebühr zurück“.\n• „Verfügbarkeit 99,4 %–99,0 %: 10 % zurück“.\n• „Unter 99,0 %: 15 % zurück“.\n• Das ist für beide Seiten vorteilhaft: Der Kunde erhält schnelle Entschädigung, und der Dienstleister weiß, wie viel Kompensation maximal kostet.\n• Allerdings sind Service-Credits oft ein Bruchteil des tatsächlichen Schadens. Ein Kunde, dessen E-Commerce-Plattform 10 Stunden ausfällt und 500.000 EUR Umsatz verliert, wird von 10% Service-Credit (z. B. 500 EUR bei 5.000 EUR Monatsgebühr) nicht zufrieden sein.\nMerke: Ob zusätzlich Schadensersatz möglich ist, regelt der Vertrag – Service-Credits sind oft als abschließende Entschädigung vereinbart.",
+    "erklaerungLang": "Service-Credits sind vorab definierte, automatisch fällige Gutschriften bei SLA-Verfehlung (SLA = Service Level Agreement).\n• Sie werden im Vertrag vorab festgelegt (Pönale) und sind dann automatisch fällig – keine Diskussion, kein Schadensnachweis nötig.\n• Typische Staffel: „Verfügbarkeit 99,9 %–99,5 %: 5 % der Monatsgebühr zurück“.\n• „Verfügbarkeit 99,4 %–99,0 %: 10 % zurück“.\n• „Unter 99,0 %: 15 % zurück“.\n• Das ist für beide Seiten vorteilhaft: Der Kunde erhält schnelle Entschädigung, und der Dienstleister weiß, wie viel Kompensation maximal kostet.\n• Allerdings sind Service-Credits oft ein Bruchteil des tatsächlichen Schadens. Ein Kunde, dessen E-Commerce-Plattform 10 Stunden im Monat ausfällt und 500.000 EUR Umsatz verliert, wird von 15 % Service-Credit (750 EUR bei 5.000 EUR Monatsgebühr) nicht zufrieden sein.\nMerke: Ob zusätzlich Schadensersatz möglich ist, regelt der Vertrag – Service-Credits sind oft als abschließende Entschädigung vereinbart.",
     "verweis": "Modul 07, Abschnitt 7.1 – Service-Credits bei SLA-Verfehlung",
     "schluesselbegriffe": {
       "pflicht": [
@@ -6180,14 +6180,14 @@
       "105 % (5 % Überschreitung)",
       "103 % (3 % Überschreitung)",
       "110 % (10 % Überschreitung)",
-      "97 % (3 % Ersparnisse)"
+      "97 % (3 % Ersparnis)"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "Die Formel ist Ist/Soll × 100 %. 63.000 / 60.000 × 100 = 105 %, nicht 103 %.",
       "Das wäre 66.000 EUR (10 % von 60.000), nicht 63.000 EUR.",
-      "97 % würde bedeuten Ersparnisse, aber es gibt Mehrkosten."
+      "97 % würde eine Ersparnis bedeuten, hier entstanden aber Mehrkosten."
     ],
     "erklaerungKurz": "Nachkalkulation: 63.000 EUR (Ist) / 60.000 EUR (Soll) × 100 % = 105 %. Das Projekt hat 5 % über Plan gekostet.",
     "erklaerungLang": "Die Nachkalkulations-Formel setzt Ist- und Soll-Kosten ins Verhältnis.\n• Sie ist zentral im Projekt-Controlling.\n• Berechnung: (Ist-Kosten / Soll-Kosten) × 100 %. Ein Wert über 100 % bedeutet Mehrkosten.\n• Hier: (63.000 / 60.000) × 100 = 105 %. Das Projekt hat also 5 % über dem Budget gekostet.\n• Ausgedrückt in EUR: 63.000 - 60.000 = 3.000 EUR Mehrkosten.\n• 5 % liegen an der Grenze dessen, was als tolerierbar gilt (Faustregel bis etwa 5 %, Abschnitt 7.7).\nMerke: Der Kostenerreichungsgrad setzt Ist und Soll ins Verhältnis; die absolute Abweichung beträgt 3.000 EUR. Der Zeitaspekt (13 statt 12 Wochen) wird separat analysiert.",
@@ -6252,7 +6252,7 @@
     "gebiet": "A5",
     "typ": "mehrfach",
     "schwierigkeit": 3,
-    "frage": "Welche der folgenden Merkmale gehören zu einem IT-Service-Vertrag oder Leistungsbeschreibung? (Mehrere Antworten richtig)",
+    "frage": "Welche der folgenden Punkte gehören in einen IT-Service-Vertrag samt Leistungsbeschreibung? (Mehrere Antworten richtig)",
     "optionen": [
       "Konkrete Beschreibung der zu erbringenden Services (z. B. Help-Desk, Wartung, Schulung)",
       "Service-Level-Agreement (SLA) mit Verfügbarkeitsgarantien (z. B. 99,5 % Uptime)",
@@ -6332,7 +6332,7 @@
       ]
     ],
     "verweis": "Modul 07, Abschnitt 7.4 – Handlungsvollmacht und Prokura",
-    "erklaerungLang": "Die Generalhandlungsvollmacht (§ 54 HGB) deckt nur die gewöhnlichen, branchenüblichen Geschäfte ab; für Kredite, Wechsel, Prozesse und Grundstücke braucht der Handlungsbevollmächtigte eine besondere Befugnis (§ 54 II). Die Prokura (§§ 48–49 HGB) umfasst auch außergewöhnliche Geschäfte einschließlich Kreditaufnahme. Grundstücke veräußern oder belasten darf auch der Prokurist nur mit Sondervollmacht (§ 49 II); Grundlagengeschäfte wie die Veräußerung der Firma sind beiden Vollmachten entzogen."
+    "erklaerungLang": "Die Generalhandlungsvollmacht (§ 54 HGB) deckt nur die gewöhnlichen, branchenüblichen Geschäfte ab; für Kredite, Wechsel, Prozesse sowie das Veräußern oder Belasten von Grundstücken braucht der Handlungsbevollmächtigte eine besondere Befugnis (§ 54 II). Die Prokura (§§ 48–49 HGB) umfasst auch außergewöhnliche Geschäfte einschließlich Kreditaufnahme. Grundstücke veräußern oder belasten darf auch der Prokurist nur mit Sondervollmacht (§ 49 II); Grundlagengeschäfte wie die Veräußerung der Firma sind beiden Vollmachten entzogen."
   },
   {
     "id": "M07-403",
@@ -6503,19 +6503,19 @@
     "schritt2": {
       "frage": "Wie hätte der Kreditvertrag rechtswirksam abgeschlossen werden können?",
       "optionen": [
-        "Mit besonderer Befugnis für Kreditgeschäfte oder durch nachträgliche Genehmigung des Inhabers",
+        "Mit besonderer Befugnis für Kredite oder durch nachträgliche Genehmigung der Geschäftsführung",
         "Es reicht, wenn die Geschäftsführung den Vertrag nachträglich stillschweigend nicht beanstandet",
         "Handlungsvollmachten gelten automatisch auch für Kredite, solange der Betrag unter 100.000 € liegt"
       ],
       "loesungIndex": 0
     },
     "feedback1": [
-      "Richtig: § 54 II HGB nimmt Kredit-, Wechsel-, Prozess- und Grundstücksgeschäfte ausdrücklich aus der normalen Handlungsvollmacht aus – dafür ist eine besondere Befugnis nötig.",
+      "Richtig: § 54 II HGB nimmt Kredite, Wechsel, Prozesse sowie das Veräußern oder Belasten von Grundstücken ausdrücklich aus der normalen Handlungsvollmacht aus – dafür ist eine besondere Befugnis nötig.",
       "Falsch: Auch eine General-Handlungsvollmacht deckt nur die gewöhnlichen Geschäfte des Betriebs ab; Kreditgeschäfte gehören zu den Ausnahmen nach § 54 II HGB.",
       "Falsch: Die Handlungsvollmacht ist – anders als die Prokura – gar nicht eintragungsfähig; eine Registereintragung existiert für Herrn Thoma nicht."
     ],
-    "erklaerungKurz": "Eine (General-)Handlungsvollmacht deckt nur gewöhnliche Geschäfte ab; für Kredit-, Wechsel-, Prozess- und Grundstücksgeschäfte ist nach § 54 II HGB eine ausdrückliche besondere Befugnis erforderlich.",
-    "erklaerungLang": "Die Handlungsvollmacht nach § 54 HGB berechtigt – je nach Art (General-, Art-, Einzelvollmacht) – zu den gewöhnlichen Geschäften des jeweiligen Handelsgewerbes. § 54 II HGB nimmt jedoch ausdrücklich Kredit-, Wechsel-, Prozess- und Grundstücksgeschäfte aus; für diese braucht es eine besondere, ausdrücklich erteilte Befugnis des Betriebsinhabers. Herr Thoma durfte den Kreditvertrag daher nicht allein aufgrund seiner Generalhandlungsvollmacht unterschreiben. Der Vertrag ist schwebend unwirksam; der Inhaber kann ihn ausdrücklich genehmigen (§ 177 BGB) – bloßes Schweigen genügt nicht. Zusätzlich gilt: Die Handlungsvollmacht ist – anders als die Prokura – nicht ins Handelsregister eintragungsfähig, sie wird nur durch Zeichnung „i.V.“ nach außen erkennbar.",
+    "erklaerungKurz": "Eine (General-)Handlungsvollmacht deckt nur gewöhnliche Geschäfte ab; für Kredite, Wechsel, Prozesse sowie das Veräußern oder Belasten von Grundstücken ist nach § 54 II HGB eine ausdrückliche besondere Befugnis erforderlich.",
+    "erklaerungLang": "Die Handlungsvollmacht nach § 54 HGB berechtigt – je nach Art (General-, Art-, Einzelvollmacht) – zu den gewöhnlichen Geschäften des jeweiligen Handelsgewerbes. § 54 II HGB nimmt jedoch Kredite, Wechsel, Prozesse sowie das Veräußern oder Belasten von Grundstücken aus; dafür braucht es eine besondere Befugnis. Herr Thoma durfte den Kreditvertrag daher nicht allein aufgrund seiner Generalhandlungsvollmacht unterschreiben. Der Vertrag ist schwebend unwirksam; die Geschäftsführung kann ihn genehmigen (§ 177 BGB), auch durch schlüssiges Verhalten – bloßes Schweigen genügt nicht. Zusätzlich gilt: Die Handlungsvollmacht ist – anders als die Prokura – nicht ins Handelsregister eintragungsfähig, sie wird nur durch Zeichnung „i.V.“ nach außen erkennbar.",
     "verweis": "Modul 07, Abschnitt 7.4 – Handlungsvollmacht und Prokura"
   },
   {
@@ -6535,7 +6535,7 @@
     "gebiet": "A5",
     "typ": "szenario2",
     "schwierigkeit": 4,
-    "frage": "Der Inhaber der Wallendorfer Systemhaus GmbH entzieht seinem Prokuristen die Prokura mündlich. Das Handelsregister wird nicht geändert. Zwei Wochen später schließt der frühere Prokurist im Namen der Gesellschaft einen Liefervertrag mit einem Kunden, der von dem Entzug nichts weiß.",
+    "frage": "Die Geschäftsführung der Wallendorfer Systemhaus GmbH entzieht ihrem Prokuristen die Prokura mündlich. Das Handelsregister wird nicht geändert. Zwei Wochen später schließt der frühere Prokurist im Namen der Gesellschaft einen Liefervertrag mit einem Kunden, der von dem Entzug nichts weiß.",
     "schritt1": {
       "frage": "War der mündliche Widerruf der Prokura überhaupt wirksam?",
       "optionen": [
@@ -6555,7 +6555,7 @@
       "loesungIndex": 0
     },
     "feedback1": [
-      "Richtig: Die Prokura ist jederzeit widerruflich, und der Widerruf ist formfrei. Im Verhältnis zwischen Inhaber und Prokurist wirkt er damit sofort.",
+      "Richtig: Die Prokura ist jederzeit widerruflich, und der Widerruf ist formfrei. Im Verhältnis zwischen Gesellschaft und Prokurist wirkt er damit sofort.",
       "Falsch: Die Eintragung ist deklaratorisch. Sie macht das Erlöschen nach außen erkennbar, bewirkt es aber nicht.",
       "Falsch: Eine Schriftform ist für den Widerruf nicht vorgeschrieben. Anzumelden ist er allerdings zur Eintragung."
     ],
@@ -6840,7 +6840,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 3,
     "frage": "Ein Auszubildender im 2. Lehrjahr soll für den Betrieb kleine Einkäufe bis 500 EUR tätigen dürfen. Welche Art der Vollmacht ist rechtlich passend, und wer darf sie erteilen?",
-    "musterloesung": "Passend ist eine Handlungsvollmacht nach § 54 HGB, und zwar in der Ausprägung als Artvollmacht: Sie erlaubt eine bestimmte, wiederkehrende Art von Geschäften – hier Einkäufe – und nicht den gesamten Geschäftsbetrieb. Die betragliche Obergrenze von 500 EUR ist eine Beschränkung im Innenverhältnis, die der Betrieb dem Auszubildenden vorgibt. Eine Prokura kommt ausdrücklich nicht in Betracht: Sie ist im Umfang gesetzlich festgelegt, umfasst auch außergewöhnliche Geschäfte und lässt sich Dritten gegenüber nicht wirksam beschränken; sie wäre für kleine Einkäufe völlig unverhältnismäßig. Erteilen darf die Handlungsvollmacht der Inhaber beziehungsweise bei der GmbH der Geschäftsführer; anders als bei der Prokura kann sie aber auch durch einen selbst Bevollmächtigten erteilt werden, etwa durch einen Prokuristen oder einen Abteilungsleiter mit entsprechender Befugnis. Eine Form ist nicht vorgeschrieben, die Erteilung kann ausdrücklich oder stillschweigend erfolgen; aus Beweisgründen ist Schriftform zu empfehlen. Eine Eintragung ins Handelsregister findet nicht statt, die Handlungsvollmacht ist nicht eintragungsfähig. Zu beachten ist noch: Überschreitet der Auszubildende die 500 EUR, wirkt die interne Grenze gegenüber einem gutgläubigen Dritten nur, wenn dieser sie kannte oder kennen musste.",
+    "musterloesung": "Passend ist eine Handlungsvollmacht nach § 54 HGB, und zwar in der Ausprägung als Artvollmacht: Sie erlaubt eine bestimmte, wiederkehrende Art von Geschäften – hier Einkäufe – und nicht den gesamten Geschäftsbetrieb. Die betragliche Obergrenze von 500 EUR ist eine Beschränkung im Innenverhältnis, die der Betrieb dem Auszubildenden vorgibt. Eine Prokura kommt ausdrücklich nicht in Betracht: Sie ist im Umfang gesetzlich festgelegt, umfasst auch außergewöhnliche Geschäfte und lässt sich Dritten gegenüber nicht wirksam beschränken; sie wäre für kleine Einkäufe völlig unverhältnismäßig. Erteilen darf die Handlungsvollmacht der Inhaber beziehungsweise bei der GmbH der Geschäftsführer; anders als bei der Prokura kann sie aber auch durch einen selbst Bevollmächtigten erteilt werden, etwa durch einen Prokuristen oder einen Abteilungsleiter mit entsprechender Befugnis. Eine Form ist nicht vorgeschrieben, die Erteilung kann ausdrücklich oder stillschweigend erfolgen; aus Beweisgründen ist Schriftform zu empfehlen. Eine Eintragung ins Handelsregister findet nicht statt, die Handlungsvollmacht ist nicht eintragungsfähig. Zu beachten ist noch: Überschreitet der Auszubildende die 500 EUR, wirkt die interne Grenze gegenüber einem Dritten nur, wenn dieser sie kannte oder kennen musste.",
     "punkteliste": {
       "punkte": [
         {
@@ -6916,7 +6916,7 @@
       ]
     },
     "erklaerungKurz": "Eine Handlungsvollmacht (Artvollmacht) für Einkäufe, mit interner Betragsgrenze. Erteilen kann sie der Inhaber oder Geschäftsführer – anders als die Prokura auch ein Bevollmächtigter. Keine Form, keine Eintragung.",
-    "erklaerungLang": "Die Aufgabe prüft die Wahl der richtigen Vollmachtsart und den Unterschied bei der Erteilung.\n• Arten der Handlungsvollmacht: allgemeine (gesamter Betrieb) · Artvollmacht (bestimmte Geschäftsart, hier Einkauf) · Einzelvollmacht (ein einzelnes Geschäft).\n• Warum keine Prokura: Ihr Umfang ist gesetzlich festgelegt und nach außen nicht beschränkbar. Eine 500-EUR-Grenze ließe sich Dritten gegenüber nicht durchsetzen.\n• Erteilung: Prokura nur durch den Inhaber oder gesetzlichen Vertreter, ausdrücklich. Handlungsvollmacht auch durch Bevollmächtigte und auch stillschweigend.\n• Register: Prokura eintragungsfähig, Handlungsvollmacht nicht.\n• Innen und außen trennen: Die Betragsgrenze ist eine Weisung im Innenverhältnis. Gegenüber einem gutgläubigen Dritten wirkt sie nur bei dessen Kenntnis oder Kennenmüssen.\nMerke: Je kleiner der Auftrag, desto enger die Vollmacht – die Prokura ist kein Ausweis, sondern eine sehr weitreichende Befugnis.",
+    "erklaerungLang": "Die Aufgabe prüft die Wahl der richtigen Vollmachtsart und den Unterschied bei der Erteilung.\n• Arten der Handlungsvollmacht: allgemeine (gesamter Betrieb) · Artvollmacht (bestimmte Geschäftsart, hier Einkauf) · Einzelvollmacht (ein einzelnes Geschäft).\n• Warum keine Prokura: Ihr Umfang ist gesetzlich festgelegt und nach außen nicht beschränkbar. Eine 500-EUR-Grenze ließe sich Dritten gegenüber nicht durchsetzen.\n• Erteilung: Prokura nur durch den Inhaber oder gesetzlichen Vertreter, ausdrücklich. Handlungsvollmacht auch durch Bevollmächtigte und auch stillschweigend.\n• Register: Prokura eintragungsfähig, Handlungsvollmacht nicht.\n• Innen und außen trennen: Die Betragsgrenze ist eine Weisung im Innenverhältnis. Gegenüber einem Dritten wirkt sie nur bei dessen Kenntnis oder Kennenmüssen.\nMerke: Je kleiner der Auftrag, desto enger die Vollmacht – die Prokura ist kein Ausweis, sondern eine sehr weitreichende Befugnis.",
     "verweis": "Modul 07, Abschnitt 7.4 – Handlungsvollmacht und Prokura",
     "schluesselbegriffe": {
       "pflicht": [
