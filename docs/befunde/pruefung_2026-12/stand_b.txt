@@ -31,7 +31,7 @@ SI4	Sicherheit	fertig	1	Ganze Git-Historie nach Schluesseln und privaten Daten d
 WK2	Code	fertig	1	tools/archiv (26 Dateien) und Ungenutztes in tools/: Loeschliste fuer den Nutzer, nichts loeschen	Löschliste: 51 ungenutzte Dateien (6.472 Zeilen) empfohlen, 2 weitere nur gegen Entscheid E043; Probe ohne sie bringt keine neuen Fehler; nichts gelöscht, 2 Zeilen in offen.md
 R1	Regeln	fertig	1	A171 Plan und Fallliste der Probe-Sammlung (20-50 echte Faelle aus BUILD_LOG und regeln/belege)	Plan mit 40 Fällen aus Belegen und BUILD_LOG (docs/plaene/PLAN_PROBE_SAMMLUNG.md), 36 davon gegengeprüft, 12 berichtigt; nichts gebaut, 2 Zeilen in offen.md
 R2	Regeln	fertig	1	A170 Mutationswert des juengsten Nachtlaufs lesen (nichts starten, Issue nicht schliessen)	Nachtlauf 22.12.: 92,42 % (Schwelle 91), bestanden; schwächste Datei kursmd.ts 57,11 %; Rangliste für CR1; nichts gestartet, 1 Zeile in offen.md
-R3	Werkzeuge	offen	0	Regeln, Doku, docs/: Veraltetes, Widersprueche, Ungenutztes; nur Liste (tools/ siehe WK2)	-
+R3	Werkzeuge	offen	1	Regeln, Doku, docs/: Veraltetes, Widersprueche, Ungenutztes; nur Liste (tools/ siehe WK2)	-
 PO1	Werkzeuge	offen	0	Ordnung der Pool-Dateien: nur Plan mit Nutzen und Risiko	-
 X17	Werkzeuge	offen	0	Laufzeit von check.sh, Tests und GitHub-Pruefungen messen; nur vorschlagen, Vorschlaege nach fuer_c.md (umgesetzt wird in TA1 nach dessen Regeln)	-
 TI1	Tipps	offen	0	Tipp schreiben: M01-002,M01-003,M01-005,M01-006,M01-007,M01-008,M01-009,M01-015,M01-050,M01-051,M01-052,M01-053,M01-054,M01-101,M01-102,M01-104,M01-105,M01-106,M01-107,M01-108,M01-109,M01-111,M01-112,M01-113,M01-116,M01-117,M01-118,M01-120,M01-201,M01-202,M01-203,M01-205,M01-207,M01-212,M01-216,M01-400,M01-402,M01-403,M01-433,M01-461,M01-462,M01-471,M01-481,M01-501,M01-502	-
