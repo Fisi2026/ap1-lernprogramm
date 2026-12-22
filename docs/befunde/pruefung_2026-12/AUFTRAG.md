@@ -27,7 +27,8 @@ Unklares kommt nach `offen.md`, dann weiter.
 | C | `stand_c.txt`, `sperre_c.json` | Bewertung, App, Code, Sicherheit, alle Kontrollen | web.de |
 
 `lauf.py start` weist die Spur zu, alle weiteren Befehle kennen sie. Wo unten „`stand.txt`“ steht, ist die Datei der eigenen Spur gemeint; Stand- und Sperrdateien der
-anderen Spuren nie von Hand ändern. Abhängigkeiten kennt `lauf.py` (`BRAUCHT`), darum kann es Pakete überspringen. Druckt es „MITCOMMITTEN“, alle drei Stand-Dateien zusammen committen. Meldet es „NICHTS FREI“, den Lauf sauber beenden.
+anderen Spuren nie von Hand ändern. Abhängigkeiten kennt `lauf.py` (`BRAUCHT`), darum kann es Pakete überspringen. Steht eine Voraussetzung auf `klemmt`, ihr Ergebnis nicht annehmen: im eigenen Paket kurz selbst messen, sonst
+ohne neue Inhalte abschließen und das nennen. Druckt es „MITCOMMITTEN“, alle drei Stand-Dateien zusammen committen. Meldet es „NICHTS FREI“, den Lauf sauber beenden.
 Damit sich die Spuren nicht stören: `v2/`, `BERICHT.md`, Sollwerte in `check.sh` und alles unter `neu/src` ändert nur Spur C. `sollwerte.env` zieht jede Spur nach, wenn eine gewollte Ergänzung die Testzahl erhöht. Braucht ein Paket aus A oder B dort etwas, kommt es als
 Zeile nach `fuer_c.md`; jedes Kontroll-Paket arbeitet diese Liste ab. In Pool- und Kursdateien nur die Zeilen des eigenen Pakets ändern, nie eine Datei neu formatieren
 oder umsortieren. **Erzeugte Dateien** (`neu/src/kern/tabellen/`, `neu/src/server/fragen-ids.ts`) erzeugen A und B nie; das macht jedes Kontroll-Paket (Abschnitt 5).
@@ -89,7 +90,7 @@ Jede Frage vollständig lesen: `node tools/pool_query.js` bzw. den Block aus der
   Bei mehreren Entscheiden zum selben Thema gilt der jüngste; „Bauen erlaubt“ in Abschnitt 8 (22.12.2026) geht älteren Streichungen vor, auch der des Lernplans vom 15.07.2026.
 - **Nicht AP1 (Katalog 2025, Entscheide 17.12.2026 und FQ-1):** jedes Thema, dessen Fragen im Pool `wichtigkeit.ap1` 0 haben, dazu Struktogramm und PAP (Stand heute: RAID, SQL,
   ER-Modell und Datenbanken, Normalformen, Netzwerktopologien, IDS/IPS, Vertragsanbahnung, ganz M08). Dazu keine neue Frage, kein Fall, keine Aufgabe in PS1–PS3; Bestand und Stufe
-  bleiben. Texte, die etwas anderes sagen (`00_Themenuebersicht.md` Zeile 64, Kursdatei 04 Zeile 1500, Kursdatei 03 um Zeile 128 beim Stern, Spickzettel beim ER-Modell),
+  bleiben. Texte, die etwas anderes sagen (`00_Themenuebersicht.md` Zeile 64, Kursdatei 04 Zeilen 7, 1500, 1655, 1699, 1705, Kursdatei 03 um Zeile 128 beim Stern, Spickzettel beim ER-Modell),
   berichtigen L04, L03 und L99. Zu Netzwerktopologien zählen auch VLAN, NAT/PAT, STP und DHCPv6. Ebenso nicht AP1: Netz-Firewall-Regelwerk und DMZ (E092),
   Verteilerhierarchie Primär-, Sekundär-, Tertiärbereich (E091); Personal Firewall, Patchpanel und Kabellängen bleiben AP1. Subnetting ist AP1 (17.12.2026), `SCHEMA.md` ist dort überholt.
 - **Neue Fragen** tragen `wichtigkeit` {ap1, ap2, grund}, ap1 mindestens 1, und `wissenspunkt` {id, naehe}; `tools/wichtigkeit.py --pruefe` und `tools/wissenspunkte_pruefen.py --pruefe`
@@ -134,7 +135,7 @@ Job `semgrep`). Fehlt Chrome: `npx playwright-core install chrome`. Rot beheben;
 `BERICHT.md` und `livegang.md` als „nicht gemessen“, und die Ampel ist dort höchstens Gelb. Ergebnis und Commit in `funde/K<n>.md`. Bleibt Rot übrig, die Ursache nach `offen.md`.
 
 ## 6. Zweitprüfung und Schluss (ganz am Ende, Nutzer-Entscheid 22.12.2026)
-`BERICHT.md` wird bei jedem Kontroll-Paket nachgezogen, damit nie ein Bericht fehlt.
+`BERICHT.md` wird bei jedem Kontroll-Paket nachgezogen, damit nie ein Bericht fehlt; was in `offen.md` als entschieden steht, dort streichen.
 **Beginn:** wenn in keiner Spur mehr ein Paket offen ist, spätestens aber am 25.12.2026 um 00:00 UTC. Dann setzt `lauf.py naechstes` offene Pakete selbst
 auf `verschoben`; im Bericht nennen: Geprüfte Änderungen sind wichtiger als weitere.
 1. **`lauf.py naechstes` legt die Pakete selbst an**, aus `aenderungen.txt`: zuerst `KZ0` (voller Prüflauf, alle Z warten darauf), dann `Z001` …, verteilt auf alle Spuren,
@@ -205,7 +206,7 @@ Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwar
 - **L, KS, BSP:** nichts Richtiges kürzen, Überschriften und Verweisziele behalten, Beispiele nachrechnen.
 - **PS:** vorhandene Fragen und Fälle zusammenstellen, höchstens ein Drittel neu; neue einzeln in `offen.md`, weil der Nutzer sie freigibt.
   Je Satz eine Datei `pool/sets/uebung_1.json` bis `uebung_3.json`: vier Aufgaben wie `AP1_AUFGABEN` (`neu/src/kern/tabellen/pruefung.ts`), feste Reihenfolge, IDs von Fragen und
-  Fall-Teilaufgaben, je Aufgabe 20 bis 30 Punkte, Summe 100, kein Ablaufdatum. PS1 legt das Format fest, PS2 und PS3 übernehmen es.
+  Fall-Teilaufgaben (`FALL-01c`, a = erste; PA1 übersetzt in die Kennung der Simulation `FALL-01-t2`), je Aufgabe 20 bis 30 Punkte, Summe 100, kein Ablaufdatum. PS1 legt das Format fest, PS2 und PS3 übernehmen es.
   Jede Frage steht in der Aufgabe, die `aufgabeVon` (`neu/src/kern/pruefung.ts`) ihr gibt, und hat einen Typ, den die Simulation zieht (`simtypen.ts`; also kein `code`).
   Nur Fragen mit `imTeil(f, "ap1")`, kein M08, kein M09, etwa 40 je Satz;
   innerhalb einer Aufgabe zählen alle Fragen gleich.
@@ -271,7 +272,9 @@ es durch einfacheren Aufbau, nicht durch Suchen nach Kopien. Keine Zielzahl: „
   Aufzeichnung klein halten (Prüfsummen je Gruppe), vor jedem CK-Paket frisch ziehen, danach vergleichen. Jede Abweichung ist ein Fehler, nie die Aufzeichnung anpassen.
 - **CK, WK1:** Ein Sonnet-Subagent, der das Ziel nicht kennt, beurteilt jede Änderung über 30 Zeilen: klarer, gleich oder schlechter. Nur „klarer“ bleibt. Kein neues Paket.
   CK3 beginnt mit zwei Typen; bringt das nichts, aufhören und berichten.
-- **WK1:** nicht ändern: `tools/hooks/`, `tools/gitc.sh`, `check.sh`, `tools/stryker_lauf.sh`, `tools/plugin/`, `pruef_push.sh`, `lauf.py` und alles, was etwas sperrt.
+- **App-Pakete, FB1, X13, A7, EP:** nur den lokal gebauten Stand des Zweigs testen, nie die Live-Adresse; Melden nur gegen eine lokale Kopie.
+- **CR1:** überlebende Mutanten nur aus dem jüngsten Nachtlauf lesen; nicht erreichbar: nach Testabdeckung und eingebauten Fehlern vorgehen und das nennen.
+- **WK1:** Von jedem geänderten Werkzeug vorher und nachher `--probe` oder `--selbsttest` fahren; was nur `.github/workflows/` aufruft und keine Probe hat, bleibt. Nicht ändern: `tools/hooks/`, `tools/gitc.sh`, `check.sh`, `tools/stryker_lauf.sh`, `tools/plugin/`, `pruef_push.sh`, `lauf.py` und alles, was etwas sperrt.
 - **TA1:** Ein Test fällt nur weg, wenn ein anderer denselben eingebauten Fehler nachweislich fängt; je Test beide Läufe notieren. Riegel- und Sicherheitstests bleiben.
   `*.gleichheit.test.ts` und `*.mutanten.test.ts` nicht löschen, nur vorschlagen (`docs/plaene/PLAN_REFERENZ_ABLOESEN.md`).
 - **SI3:** nur auf 127.0.0.1 mit Wegwerf-Datenbank und Testschlüssel: Schadcode in Meldung, Import und Suche, Umgehen der Grenzen, Verwaltungsbereich ohne und mit falscher Anmeldung.

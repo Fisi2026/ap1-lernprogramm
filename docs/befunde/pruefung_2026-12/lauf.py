@@ -169,12 +169,14 @@ def zeile_unklar(x):
     """Grund, warum eine Zeile aus aenderungen.txt in der Zweitpruefung verloren ginge; '' = in Ordnung"""
     if len(x) < 5:
         return "zu wenige Spalten"
+    if x[3] not in ARTEN:
+        return f"Art '{x[3]}' unbekannt"
+    if x[3] in ("app", "aussehen", "regel"):
+        return ""
     if re.search(r"\d[a-z]?\s*(bis|–|\.\.)\s*(M\d\d-\d|FALL-\d|\d|[a-z]\b)|M\d\d-\d+\s*-\s*M\d\d", x[2]):
         return "Bereich statt einzelner IDs"
     if FRAGE.search(x[2]) and re.search(r"\d{3}", FRAGE.sub(" ", x[2])):
         return "abgekuerzte ID"
-    if x[3] not in ARTEN:
-        return f"Art '{x[3]}' unbekannt"
     if x[3] not in ("app", "aussehen", "regel") and not FRAGE.search(x[2]) and not kursdateien(x[2]):
         return "weder Frage noch Kursnummer in Spalte ID"
     return ""
@@ -302,7 +304,7 @@ def probe():
              not any("M01-001" in x[4] for x in zz), sum("Kursdatei" in x[4] for x in zz) == 7,
              zeile_unklar(["t", "p", "M01-001", "gelöscht", "-"]) != "", zeile_unklar(["t", "p", "formel.md", "kurs", "-"]) != "", zeile_unklar(["t", "p", "M01-002 bis M01-054", "tipp", "-"]) != "",
              zeile_unklar(["t", "p", "M01-001, 002", "text", "-"]) != "", zeile_unklar(["t", "p", "FALL-04a bis FALL-04e", "text", "-"]) != "", zeile_unklar(["t", "p", "00_Themenuebersicht.md", "kurs", "-"]) == "",
-             zeile_unklar(["t", "p", "M01-002, M01-003", "tipp", "-"]) == "", zeile_unklar(["t", "p", "kurz/kurz_01.md, kurz/kurz_02.md", "kurs", "-"]) == "", zeile_unklar(["t", "p", "x", "app", "-"]) == ""]
+             zeile_unklar(["t", "p", "M01-002, M01-003", "tipp", "-"]) == "", zeile_unklar(["t", "p", "kurz/kurz_01.md, kurz/kurz_02.md", "kurs", "-"]) == "", zeile_unklar(["t", "p", "x", "app", "-"]) == "", zeile_unklar(["t", "p", "M01-001 bei 390 px", "aussehen", "-"]) == ""]
     falsch += [i for i, w in enumerate(pruef) if not w]
     k = [["x"] * 6, ["P01", "t", "offen", "5", "x", "-"], ["X19", "t", "offen", "5", "x", "-"], ["X19", "t", "offen", "5", "x", "zweiter Anlauf"]]
     falsch += [] if klemme(k) and [x[2] for x in k[1:]] == ["klemmt", "offen", "klemmt"] and k[2][3] == "3" else ["klemme"]
