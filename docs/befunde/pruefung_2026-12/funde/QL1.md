@@ -1,6 +1,6 @@
 # QL1 – Quellen zu Kurs 01 und 02
 
-**Verfahren:** 74 Zeilen aus L01 und L02 und die drei Punkte aus `offen.md` durchgesehen. 24 Aussagen mit äußerer Quelle geprüft, Liste in `quellen_gelesen.txt`. Ein Sonnet-Subagent hat die Änderungen gegengeprüft; seine Einwände (M01-001, Schema, Satzbezug) sind eingebaut, der zu M01-401 steht in `offen.md`.
+**Verfahren:** 75 Zeilen aus L01 und L02 und die drei Punkte aus `offen.md` durchgesehen. 24 Aussagen mit äußerer Quelle geprüft, Liste in `quellen_gelesen.txt`. Ein Sonnet-Subagent hat die Änderungen gegengeprüft; seine Einwände (M01-001, Schema, Satzbezug) sind eingebaut, der zu M01-401 steht in `offen.md`.
 
 **Ergebnis:** 18 stimmen, 3 berichtigt, 3 nicht gefunden.
 
