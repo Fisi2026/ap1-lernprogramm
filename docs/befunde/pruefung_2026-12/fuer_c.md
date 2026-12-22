@@ -32,3 +32,4 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - PT1: neue Datei `kurz/kurz_99_pruefungstag.md`, noch nicht in der App (macht KS5). Sie enthält Kontrollkästchen (`- [ ]`), Tabellen und Links: Darstellung bei 390 px ansehen.
 - BSP1: neue Datei `kurz/kurz_99_formeln.md`, noch nicht in der App (macht KS5). Bei 390 px ansehen: Netzplan-Tabelle mit acht Spalten, Balkenplan als Textbild (49 Zeichen breit), Nutzwert-Tabelle mit sechs Spalten.
 - BSP2: `kurz/kurz_99_formeln.md` hat jetzt die Abschnitte 5 bis 10. Bei 390 px ansehen: Stellenwert-Tabelle mit acht Spalten (Abschnitt 5), Maskentabelle mit fünf Spalten (Abschnitt 6).
+- KS1: neue Dateien `kurz/kurz_01.md` und `kurz/kurz_02.md`, noch nicht in der App (macht KS5). Die Antworten bei „Frag dich ab“ stehen hinter einem Pfeil in derselben Zeile; schöner wäre Aufklappen wie im Selbsttest der Kursdateien. Bei 390 px die Tabellen mit vier Spalten ansehen.
