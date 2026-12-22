@@ -11555,7 +11555,7 @@
       }
     ],
     "erklaerungKurz": "{gib} GiB entsprechen binär umgerechnet {s3} Byte bzw. {s4} Bit.",
-    "erklaerungLang": "Mehrstufige binäre Umrechnung (Faktor 1024 je Stufe):\n• Schritt 1: {gib} GiB × 1024 = {s1} MiB.\n• Schritt 2: {s1} × 1024 = {s2} KiB.\n• Schritt 3: {s2} × 1024 = {s3} Byte.\n• Schritt 4: {s3} × 8 = {s4} Bit (1 Byte = 8 Bit).\nMerke: Der Unterschied zwischen binären (GiB, MiB, KiB) und dezimalen Präfixen (GB, MB, KB).",
+    "erklaerungLang": "Mehrstufige binäre Umrechnung (Faktor 1024 je Stufe):\n• Schritt 1: {gib} GiB × 1024 = {s1} MiB.\n• Schritt 2: {s1} × 1024 = {s2} KiB.\n• Schritt 3: {s2} × 1024 = {s3} Byte.\n• Schritt 4: {s3} × 8 = {s4} Bit (1 Byte = 8 Bit).\nMerke: Bei binären Präfixen (GiB, MiB, KiB) ist der Faktor je Stufe 1024, bei dezimalen (GB, MB, kB) 1000.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3 – Speichermedien und Kenngrößen",
     "variablen": {
       "gib": {
@@ -11631,7 +11631,7 @@
     "typ": "beschriftung",
     "schwierigkeit": 2,
     "frage": "Ordne jeder Kurzbeschreibung die richtige Netzwerktopologie zu.",
-    "svg": "<svg viewBox='0 0 260 152' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect x='10' y='10' width='240' height='40' rx='4' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='24' y='35' text-anchor='middle' font-weight='bold' font-size='15' fill='#69707D'>1</text><line x1='38' y1='17' x2='38' y2='43' stroke='#C6CCD4' stroke-width='1'/><text x='45' y='34' font-size='10' fill='#2A2F39'>Alle Geräte an zentralem Switch</text><rect x='10' y='56' width='240' height='40' rx='4' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='24' y='81' text-anchor='middle' font-weight='bold' font-size='15' fill='#69707D'>2</text><line x1='38' y1='63' x2='38' y2='89' stroke='#C6CCD4' stroke-width='1'/><text x='45' y='80' font-size='10' fill='#2A2F39'>Alle an einem durchgehenden Kabel</text><rect x='10' y='102' width='240' height='40' rx='4' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='24' y='127' text-anchor='middle' font-weight='bold' font-size='15' fill='#69707D'>3</text><line x1='38' y1='109' x2='38' y2='135' stroke='#C6CCD4' stroke-width='1'/><text x='45' y='126' font-size='10' fill='#2A2F39'>Geräte ringförmig verbunden</text></svg>",
+    "svg": "<svg viewBox='0 0 260 152' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect x='10' y='10' width='240' height='40' rx='4' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='24' y='35' text-anchor='middle' font-weight='bold' font-size='15' fill='#69707D'>1</text><line x1='38' y1='17' x2='38' y2='43' stroke='#C6CCD4' stroke-width='1'/><text x='45' y='34' font-size='10' fill='#2A2F39'>Alle Geräte an zentralem Switch</text><rect x='10' y='56' width='240' height='40' rx='4' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='24' y='81' text-anchor='middle' font-weight='bold' font-size='15' fill='#69707D'>2</text><line x1='38' y1='63' x2='38' y2='89' stroke='#C6CCD4' stroke-width='1'/><text x='45' y='80' font-size='10' fill='#2A2F39'>Alle an einem durchgehenden Kabel</text><rect x='10' y='102' width='240' height='40' rx='4' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='24' y='127' text-anchor='middle' font-weight='bold' font-size='15' fill='#69707D'>3</text><line x1='38' y1='109' x2='38' y2='135' stroke='#C6CCD4' stroke-width='1'/><text x='45' y='126' font-size='10' fill='#2A2F39'>Jedes Gerät hat genau zwei Nachbarn</text></svg>",
     "ziele": [
       {
         "nr": 1,
@@ -11652,7 +11652,7 @@
       "Ring",
       "Masche"
     ],
-    "erklaerungKurz": "Grundlegende Netzwerktopologien sind Stern, Bus und Ring.",
+    "erklaerungKurz": "Stern: alle an einem zentralen Verteiler. Bus: alle an einem gemeinsamen Kabel. Ring: geschlossener Kreis, jedes Gerät hat zwei Nachbarn.",
     "erklaerungLang": "Drei Grundtopologien.\n• Stern: alle Endgeräte über einen zentralen Verteiler (Switch) – fällt er aus, steht das Netz.\n• Bus: alle teilen ein gemeinsames Medium; ein Kabelbruch legt oft das ganze Segment lahm.\n• Ring: kreisförmig verbunden, Daten laufen von Gerät zu Gerät weiter, bis das Ziel erreicht ist.\nMerke: Stern = zentraler Knoten, Bus = gemeinsame Leitung, Ring = Kreis.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerktopologien",
     "wissenspunkt": {
@@ -11674,7 +11674,7 @@
     "typ": "beschriftung",
     "schwierigkeit": 2,
     "frage": "Ordne jeder Beschreibung die passende PC-Komponente zu.",
-    "svg": "<svg viewBox='0 0 260 198' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect x='10' y='10' width='240' height='40' rx='4' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='24' y='35' text-anchor='middle' font-weight='bold' font-size='15' fill='#69707D'>1</text><line x1='38' y1='17' x2='38' y2='43' stroke='#C6CCD4' stroke-width='1'/><text x='45' y='34' font-size='10' fill='#2A2F39'>Führt Rechenbefehle aus (Prozessor)</text><rect x='10' y='56' width='240' height='40' rx='4' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='24' y='81' text-anchor='middle' font-weight='bold' font-size='15' fill='#69707D'>2</text><line x1='38' y1='63' x2='38' y2='89' stroke='#C6CCD4' stroke-width='1'/><text x='45' y='80' font-size='10' fill='#2A2F39'>Flüchtiger Arbeitsspeicher</text><rect x='10' y='102' width='240' height='40' rx='4' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='24' y='127' text-anchor='middle' font-weight='bold' font-size='15' fill='#69707D'>3</text><line x1='38' y1='109' x2='38' y2='135' stroke='#C6CCD4' stroke-width='1'/><text x='45' y='126' font-size='10' fill='#2A2F39'>Dauerhafter Massenspeicher (Flash)</text><rect x='10' y='148' width='240' height='40' rx='4' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='24' y='173' text-anchor='middle' font-weight='bold' font-size='15' fill='#69707D'>4</text><line x1='38' y1='155' x2='38' y2='181' stroke='#C6CCD4' stroke-width='1'/><text x='45' y='172' font-size='10' fill='#2A2F39'>Wandelt 230 V in PC-Spannungen</text></svg>",
+    "svg": "<svg viewBox='0 0 260 198' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect x='10' y='10' width='240' height='40' rx='4' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='24' y='35' text-anchor='middle' font-weight='bold' font-size='15' fill='#69707D'>1</text><line x1='38' y1='17' x2='38' y2='43' stroke='#C6CCD4' stroke-width='1'/><text x='45' y='34' font-size='10' fill='#2A2F39'>Führt Rechenbefehle aus</text><rect x='10' y='56' width='240' height='40' rx='4' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='24' y='81' text-anchor='middle' font-weight='bold' font-size='15' fill='#69707D'>2</text><line x1='38' y1='63' x2='38' y2='89' stroke='#C6CCD4' stroke-width='1'/><text x='45' y='80' font-size='10' fill='#2A2F39'>Flüchtiger Arbeitsspeicher</text><rect x='10' y='102' width='240' height='40' rx='4' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='24' y='127' text-anchor='middle' font-weight='bold' font-size='15' fill='#69707D'>3</text><line x1='38' y1='109' x2='38' y2='135' stroke='#C6CCD4' stroke-width='1'/><text x='45' y='126' font-size='10' fill='#2A2F39'>Dauerhafter Massenspeicher (Flash)</text><rect x='10' y='148' width='240' height='40' rx='4' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='24' y='173' text-anchor='middle' font-weight='bold' font-size='15' fill='#69707D'>4</text><line x1='38' y1='155' x2='38' y2='181' stroke='#C6CCD4' stroke-width='1'/><text x='45' y='172' font-size='10' fill='#2A2F39'>Wandelt 230 V in PC-Spannungen</text></svg>",
     "ziele": [
       {
         "nr": 1,
@@ -11700,7 +11700,7 @@
       "Netzteil",
       "Grafikkarte"
     ],
-    "erklaerungKurz": "Kernkomponenten eines PCs sind CPU, RAM, SSD und Netzteil.",
+    "erklaerungKurz": "Die CPU führt Befehle aus, der RAM hält Daten nur, solange Strom anliegt, die SSD speichert dauerhaft, das Netzteil wandelt die Netzspannung um.",
     "erklaerungLang": "Die vier Grundbausteine eines Rechners.\n• CPU (Prozessor): führt Berechnungen und Programmbefehle aus.\n• RAM (Arbeitsspeicher): speichert Daten und Programme temporär für schnellen Zugriff.\n• SSD: nichtflüchtiger Massenspeicher für Betriebssystem, Programme, Dateien.\n• Netzteil: wandelt die Netzspannung in Gleichspannungen und versorgt das System.\nMerke: CPU rechnet, RAM puffert, SSD speichert, Netzteil versorgt.",
     "verweis": "Modul 03, Abschnitt 3.1 – Hardware-Komponenten",
     "wissenspunkt": {
@@ -11764,7 +11764,7 @@
     "gebiet": "A2",
     "typ": "beschriftung",
     "schwierigkeit": 3,
-    "frage": "Ordne jedem Kopplungselement die OSI-Schicht zu, auf der es arbeitet.",
+    "frage": "Ordne jeder OSI-Schicht das Kopplungselement zu, das auf ihr arbeitet.",
     "svg": "<svg viewBox='0 0 260 134' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='12'><rect x='15' y='10' width='230' height='34' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='30' y='33' font-weight='bold' fill='#69707D'>1</text><text x='140' y='33' text-anchor='middle'>Schicht 1 – Bitübertragung</text><rect x='15' y='50' width='230' height='34' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='30' y='73' font-weight='bold' fill='#69707D'>2</text><text x='140' y='73' text-anchor='middle'>Schicht 2 – Sicherung</text><rect x='15' y='90' width='230' height='34' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='30' y='113' font-weight='bold' fill='#69707D'>3</text><text x='140' y='113' text-anchor='middle'>Schicht 3 – Vermittlung</text></svg>",
     "ziele": [
       {

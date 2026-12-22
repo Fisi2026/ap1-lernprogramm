@@ -261,23 +261,23 @@
     "gebiet": "A2",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein Kollege bestellt für seinen Arbeitsplatz ein Dock, das ausdrücklich „mit USB4“ beworben wird. Im Betrieb ist die Datenrate deutlich niedriger als erwartet. Welche Erklärung trifft zu?",
+    "frage": "Ein Kollege bestellt für seinen Arbeitsplatz ein Notebook, das ausdrücklich „mit USB4“ beworben wird. An einem Dock mit 40 Gbit/s und passendem Kabel ist die Datenrate deutlich niedriger als erwartet. Welche Erklärung trifft zu?",
     "optionen": [
-      "USB4 schreibt nur eine Mindestrate von 20 Gbit/s vor; höhere Raten wie 40 oder 80 Gbit/s sind optional, weshalb die Bezeichnung allein wenig über das tatsächliche Tempo aussagt",
+      "USB4 schreibt für Notebooks nur eine Mindestrate von 20 Gbit/s vor; höhere Raten wie 40 oder 80 Gbit/s sind optional, weshalb die Bezeichnung allein wenig über das tatsächliche Tempo aussagt",
       "USB4 ist auf 10 Gbit/s begrenzt; höhere Angaben der Hersteller beruhen auf der Bündelung mehrerer Kabel",
-      "Jedes USB4-Gerät durchläuft eine Zertifizierung und erreicht deshalb 40 Gbit/s – das Dock muss defekt sein",
-      "Die Datenrate hängt bei USB4 nur von der Kabellänge ab und nicht von der Ausstattung des Docks oder des Hosts; mit einem kürzeren Kabel erreicht das Dock deshalb die vollen 40 Gbit/s"
+      "Jedes USB4-Gerät durchläuft eine Zertifizierung und erreicht deshalb 40 Gbit/s – das Notebook muss defekt sein",
+      "Die Datenrate hängt bei USB4 nur von der Kabellänge ab und nicht von der Ausstattung des Docks oder des Hosts; mit einem kürzeren Kabel erreicht das Notebook deshalb die vollen 40 Gbit/s"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "USB4 sieht mindestens 20 Gbit/s vor, die Aussage ist falsch.",
-      "USB4 garantiert nur 20 Gbit/s Mindestrate; 40 Gbit/s sind nicht garantiert.",
+      "USB4 verlangt vom Notebook nur 20 Gbit/s; 40 Gbit/s sind nicht garantiert.",
       "Die Rate hängt auch von Dock, Host und Kabelspezifikation ab."
     ],
     "verweis": "Modul 03, Abschnitt 3.1 – Hardwareprodukte und Kenngrößen",
-    "erklaerungKurz": "USB4 ist ein Rahmenstandard mit vielen optionalen Merkmalen: Pflicht sind lediglich 20 Gbit/s, während 40 Gbit/s (USB4 Version 1) und 80 Gbit/s (USB4 Version 2.0) freiwillig sind. Zwei Geräte mit identischem USB4-Logo können deshalb sehr unterschiedlich schnell sein – beim Einkauf zählt das konkrete Datenblatt, nicht die Bezeichnung.",
-    "erklaerungLang": "Der Fall zeigt eine Falle, die bei USB4 systematisch eingebaut ist: Der Name sagt weniger, als man erwartet.\n• USB4 ist ein Rahmenstandard. Verbindlich sind nur 20 Gbit/s; 40 Gbit/s (USB4 Version 1) und 80 Gbit/s (USB4 Version 2.0) sind ausdrücklich OPTIONAL.\n• Zwei Geräte mit demselben USB4-Logo können deshalb um den Faktor vier auseinanderliegen, ohne dass eines davon defekt oder falsch beworben ist.\n• Weitere optionale Merkmale: PCIe-Tunneling für externe Grafik oder NVMe, Thunderbolt-3-Kompatibilität und die Höhe der Ladeleistung.\n• Praktische Folge für den Einkauf: nicht auf das Logo schauen, sondern auf die konkrete Gbit/s-Angabe im Datenblatt – und zwar bei Dock, Kabel UND Host, denn die langsamste Komponente bestimmt das Tempo.\n• Zu den Distraktoren: 10 Gbit/s ist die USB-3.2-Gen-2-Rate, nicht die von USB4. Eine Zertifizierung auf 40 Gbit/s gibt es nicht, und die Kabellänge ist nur EIN Faktor unter mehreren.\nMerke: Bei USB4 ist die Zahl im Datenblatt die Zusage, nicht der Name auf der Packung.",
+    "erklaerungKurz": "USB4 ist ein Rahmenstandard mit vielen optionalen Merkmalen: Für Notebooks sind lediglich 20 Gbit/s Pflicht, während 40 Gbit/s (USB4 Version 1) und 80 Gbit/s (USB4 Version 2.0) freiwillig sind. Docks und Hubs müssen dagegen 40 Gbit/s können. Zwei Geräte, die beide nur mit „USB4“ beworben werden, können deshalb sehr unterschiedlich schnell sein – beim Einkauf zählt das konkrete Datenblatt, nicht die Bezeichnung.",
+    "erklaerungLang": "Der Fall zeigt eine Falle, die bei USB4 systematisch eingebaut ist: Der Name sagt weniger, als man erwartet.\n• USB4 ist ein Rahmenstandard. Für Notebooks sind nur 20 Gbit/s verbindlich; 40 Gbit/s (USB4 Version 1) und 80 Gbit/s (USB4 Version 2.0) sind ausdrücklich OPTIONAL. Docks und Hubs müssen dagegen 40 Gbit/s können.\n• Zwei Geräte, die beide nur mit „USB4“ beworben werden, können deshalb um den Faktor vier auseinanderliegen, ohne dass eines davon defekt oder falsch beworben ist.\n• Beim Notebook ebenfalls optional: PCIe-Tunneling für externe Grafik oder NVMe und Thunderbolt-3-Kompatibilität (Docks müssen beides können). Auch die Höhe der Ladeleistung legt der Name USB4 nicht fest.\n• Praktische Folge für den Einkauf: nicht auf den Namen USB4 achten, sondern auf die konkrete Gbit/s-Angabe im Datenblatt – und zwar bei Dock, Kabel UND Host, denn die langsamste Komponente bestimmt das Tempo.\n• Zu den Distraktoren: 10 Gbit/s ist die USB-3.2-Gen-2-Rate, nicht die von USB4. Eine Zertifizierung auf 40 Gbit/s gibt es zwar, aber nicht jedes USB4-Gerät durchläuft sie oder erreicht diese Rate, und die Kabellänge ist nur EIN Faktor unter mehreren.\nMerke: Bei USB4 ist die Zahl im Datenblatt die Zusage, nicht der Name auf der Packung.",
     "wissenspunkt": {
       "id": "M03-schnittstellen",
       "naehe": "kern"
@@ -396,7 +396,7 @@
     ],
     "verweis": "Modul 03, Abschnitt 3.3 – WLAN-Standards",
     "erklaerungKurz": "Wi-Fi 7 verdoppelt die maximale Kanalbreite auf 320 MHz, hebt die Modulation auf 4096-QAM an, arbeitet in allen drei Bändern (2,4/5/6 GHz) und führt Multi-Link Operation ein. Die oft genannten Spitzenwerte von rund 46 Gbit/s sind theoretische Bruttoraten unter Idealbedingungen; reale Datenraten liegen wegen Störungen, Entfernung und Geräteausstattung erheblich niedriger.",
-    "erklaerungLang": "Die vier richtigen Merkmale sind die Kennzahlen von 802.11be, das fünfte ist eine Werbeaussage.\n• 320 MHz Kanalbreite: Verdopplung gegenüber Wi-Fi 6 – und nur im 6-GHz-Band überhaupt möglich, weil nur dort so viel zusammenhängendes Spektrum frei ist.\n• 4096-QAM: Jedes Symbol trägt 12 Bit statt 10 wie bei 1024-QAM. Das bringt rund 20 Prozent mehr Rate, verlangt aber ein sehr gutes Signal-Rausch-Verhältnis, also kurze Distanz.\n• Alle drei Bänder plus Multi-Link Operation: siehe die Nachbarfrage – das ist der strukturelle Sprung.\n• Die 46 Gbit/s sind eine theoretische BRUTTORATE unter Idealbedingungen: maximale Kanalbreite, höchste Modulation, volle Antennenzahl, kein Störer. Reale Werte liegen um ein Vielfaches darunter, und der Overhead des Protokolls ist noch nicht abgezogen.\nMerke: Bei WLAN-Angaben immer fragen, ob brutto oder netto und unter welchen Bedingungen – garantierte Raten gibt es im Funk nie.",
+    "erklaerungLang": "Die vier richtigen Merkmale sind die Kennzahlen von 802.11be, das fünfte ist falsch: Mehr als 320 MHz sieht der Standard nicht vor.\n• 320 MHz Kanalbreite: Verdopplung gegenüber Wi-Fi 6 – und nur im 6-GHz-Band überhaupt möglich, weil nur dort so viel zusammenhängendes Spektrum frei ist.\n• 4096-QAM: Jedes Symbol trägt 12 Bit statt 10 wie bei 1024-QAM. Das bringt rund 20 Prozent mehr Rate, verlangt aber ein sehr gutes Signal-Rausch-Verhältnis, also kurze Distanz.\n• Alle drei Bänder plus Multi-Link Operation: Damit kann ein Gerät mehrere Bänder gleichzeitig für dieselbe Verbindung nutzen – das ist der strukturelle Sprung.\n• Die 46 Gbit/s sind eine theoretische BRUTTORATE unter Idealbedingungen: maximale Kanalbreite, höchste Modulation, volle Antennenzahl, kein Störer. Reale Werte liegen um ein Vielfaches darunter, und der Overhead des Protokolls ist noch nicht abgezogen.\nMerke: Bei WLAN-Angaben immer fragen, ob brutto oder netto und unter welchen Bedingungen – garantierte Raten gibt es im Funk nie.",
     "wissenspunkt": {
       "id": "M03-wlan-standards",
       "naehe": "kern"
