@@ -20,3 +20,5 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - RT1 (gemessen in E1): `schema.deckung.test.ts` meldet jetzt 136 statt 129 bekannte Abweichungen, darunter neue Zeilen „netzplan.gewichte“ und „netzplan.vorgaenge“ durch die neuen Netzpläne. Nach dem Lesen nachziehen.
 - E1: M02-901, M02-906 und M02-907 bei 390 px ansehen (lange Texte, acht Schritte).
 - G1: 2 neue Fälle (FALL-10, FALL-11), jetzt 11 Fälle und 55 Teilaufgaben: `simulation.test.ts` Zeile 274 (9 auf 11) und die Kommentare mit „9 Fälle“ und „45 Teilaufgaben“ nachziehen. Beide Fälle bei 390 px ansehen, das Szenario hat Zeilenumbrüche.
+- G2: 2 weitere Fälle (FALL-12, FALL-13), zusammen mit G1 jetzt 13 Fälle und 65 Teilaufgaben; feste Zahlen wie bei G1 nachziehen, beide bei 390 px ansehen.
+- G1/G2: `neu/src/schirme/Simulation.tsx` Zeile 282: Zeilenumbrüche im Szenario (FALL-10, FALL-11) gehen verloren, weil das Absatz-Element keine `whitespace-pre-line`-Klasse hat. Lesbar bleibt es, mit Umbruch wäre es übersichtlicher.

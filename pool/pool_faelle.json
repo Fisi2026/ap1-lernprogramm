@@ -1550,5 +1550,303 @@
         "verweis": "Modul 01, Abschnitt 1.3 – Ticket-Lebenszyklus, Dokumentation"
       }
     ]
+  },
+  {
+    "id": "FALL-12",
+    "modul": "M06",
+    "thema": "Schutzbedarf, Härtung und Datensicherung",
+    "pruefungsteil": "AP1",
+    "titel": "Empfangsrechner einer Praxis – Schutzbedarf, Härtung und Datensicherung",
+    "szenario": "Die Milseburg Physiotherapie GmbH lässt ihre IT von Ihnen prüfen. Am Empfang steht ein PC im Wartebereich, auf dem die Patientenverwaltung läuft. Alle sechs Beschäftigten melden sich daran mit demselben Administratorkonto an. Die Daten (240 GB) liegen auf dem Praxisserver und werden jeden Abend um 22:00 Uhr auf eine USB-Festplatte gesichert, die dauerhaft am Server angeschlossen ist: sonntags vollständig, montags bis samstags inkrementell mit je 6 GB. Eine weitere Kopie gibt es nicht. Nach Einschätzung der Leitung wäre der Schaden beträchtlich, wenn Patientendaten bekannt würden. Ein Ausfall des Rechners von einem Tag ist mit Papierlisten zu überbrücken, der Schaden bliebe überschaubar.",
+    "teilaufgaben": [
+      {
+        "typ": "dropdown",
+        "schwierigkeit": 3,
+        "frage": "a) Sie stellen den Schutzbedarf der Patientenverwaltung mit den Kategorien normal, hoch und sehr hoch fest. Ergänzen Sie: Für die Vertraulichkeit ist er ___, für die Verfügbarkeit ___. Auf dem Empfangs-PC läuft außerdem ein Büroprogramm mit normalem Schutzbedarf. Dass der PC trotzdem den höheren Wert der Patientenverwaltung übernimmt, nennt man ___.",
+        "luecken": [
+          {
+            "optionen": [
+              "normal",
+              "hoch",
+              "sehr hoch"
+            ],
+            "loesung": 1
+          },
+          {
+            "optionen": [
+              "normal",
+              "hoch",
+              "sehr hoch"
+            ],
+            "loesung": 0
+          },
+          {
+            "optionen": [
+              "Kumulationseffekt",
+              "Maximumprinzip",
+              "Verteilungseffekt",
+              "Minimalprinzip"
+            ],
+            "loesung": 1
+          }
+        ],
+        "erklaerungKurz": "Beträchtlicher Schaden bedeutet hoch, überschaubarer Schaden normal. Nach dem Maximumprinzip bestimmt die Anwendung mit dem höchsten Bedarf den Wert des Systems.",
+        "erklaerungLang": "Maßstab ist der Schaden, der bei einer Verletzung des Schutzziels entsteht.\n• Vertraulichkeit: Die Leitung rechnet mit beträchtlichem Schaden, also hoch. Sehr hoch wäre ein existenzbedrohender Schaden.\n• Verfügbarkeit: Ein Tag lässt sich mit Papierlisten überbrücken, der Schaden ist überschaubar, also normal.\n• Maximumprinzip: Der höchste Schutzbedarf einer Anwendung bestimmt den des Rechners, auf dem sie läuft.\n• Zur Abgrenzung: Beim Kumulationseffekt können viele Anwendungen mit normalem Bedarf zusammen den Wert erhöhen. Beim Verteilungseffekt kann der Bedarf des einzelnen Systems sinken, etwa durch Redundanz.\nMerke: Jedes Schutzziel wird einzeln bewertet.",
+        "verweis": "Modul 06, Abschnitt 6.2 – Schutzbedarfskategorien und Vererbung"
+      },
+      {
+        "typ": "mehrfach",
+        "schwierigkeit": 3,
+        "frage": "b) Welche Maßnahmen härten den Empfangs-PC? (Mehrere Antworten richtig)",
+        "optionen": [
+          "Für jede Person ein eigenes Konto ohne Administratorrechte einrichten",
+          "Nicht benötigte Programme und Dienste entfernen oder abschalten",
+          "Den Bildschirm nach kurzer Zeit ohne Eingabe automatisch sperren",
+          "Updates zeitnah einspielen, am besten außerhalb der Sprechstunde",
+          "Das gemeinsame Konto behalten und nur das Kennwort monatlich ändern",
+          "Alle Ports der Personal Firewall öffnen, damit jedes Programm sofort läuft"
+        ],
+        "loesungIndizes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "distraktorErklaerungen": [
+          "",
+          "",
+          "",
+          "",
+          "Auch mit neuem Kennwort bleibt unklar, wer was getan hat, und alle behalten volle Rechte.",
+          "Offene Ports vergrößern die Angriffsfläche. Freigegeben wird nur, was gebraucht wird."
+        ],
+        "erklaerungKurz": "Härten heißt: nur nötige Rechte, nur nötige Programme und Dienste, aktuelle Software. Eine automatische Sperre schützt den PC im Wartebereich zusätzlich vor fremden Blicken und Zugriffen.",
+        "erklaerungLang": "Ziel der Härtung ist eine kleine Angriffsfläche.\n• Eigene Konten ohne Administratorrechte: Schadsoftware bekommt nicht gleich volle Rechte, und Änderungen lassen sich einer Person zuordnen.\n• Nicht benötigte Programme und Dienste: Was fehlt, kann nicht angegriffen werden.\n• Automatische Sperre: Der PC steht im Wartebereich, dort kommen Fremde vorbei.\n• Updates: zeitnah einspielen, am besten zu einer festen Zeit außerhalb der Sprechstunde.\nMerke: So viele Rechte wie nötig, so wenige wie möglich.",
+        "verweis": "Modul 06, Abschnitt 6.4 – Härtung des Betriebssystems"
+      },
+      {
+        "typ": "mc",
+        "schwierigkeit": 3,
+        "frage": "c) Künftig sollen die Sicherungen von vier vollen Wochen aufbewahrt werden, am bisherigen Wochenplan ändert sich nichts. Wie viel Speicherplatz ist dafür nötig?",
+        "optionen": [
+          "1.104 GB",
+          "276 GB",
+          "960 GB",
+          "1.464 GB"
+        ],
+        "loesungIndex": 0,
+        "distraktorErklaerungen": [
+          "",
+          "Das ist der Bedarf einer einzigen Woche: 240 GB + 6 · 6 GB.",
+          "Hier sind nur die vier Vollsicherungen gezählt, die inkrementellen Sicherungen fehlen.",
+          "So viel braucht eine differenzielle Sicherung. Sie wächst täglich: 6, 12, 18 GB und so weiter."
+        ],
+        "erklaerungKurz": "Je Woche: 240 GB + 6 · 6 GB = 276 GB. In vier Wochen: 4 · 276 GB = 1.104 GB.",
+        "erklaerungLang": "Erst eine Woche rechnen, dann mal vier.\n• Vollsicherung am Sonntag: 240 GB.\n• Inkrementelle Sicherungen von Montag bis Samstag: 6 · 6 GB = 36 GB.\n• Eine Woche: 276 GB.\n• Vier Wochen: 4 · 276 GB = 1.104 GB, also rund 1,1 TB. Eine Festplatte mit 1 TB wäre zu klein.\n• Zum Vergleich differenziell: 6 + 12 + 18 + 24 + 30 + 36 = 126 GB je Woche, zusammen 4 · 366 GB = 1.464 GB.\nMerke: Inkrementell bleibt jeden Tag gleich klein, differenziell wächst bis zur nächsten Vollsicherung.",
+        "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung und Backup-Verfahren"
+      },
+      {
+        "typ": "mtf",
+        "schwierigkeit": 3,
+        "frage": "d) Beurteilen Sie die bisherige Sicherung. Bewerten Sie die folgenden Aussagen jeweils als wahr oder falsch.",
+        "aussagen": [
+          {
+            "text": "Fällt der Server am Donnerstagmittag aus, braucht man die Vollsicherung und drei inkrementelle Sicherungen.",
+            "wahr": true
+          },
+          {
+            "text": "Fällt nur der Server aus und ist die Sicherung lesbar, geht höchstens die Arbeit von knapp einem Tag verloren.",
+            "wahr": true
+          },
+          {
+            "text": "Die dauerhaft angeschlossene Festplatte ist vor Verschlüsselungstrojanern sicher.",
+            "wahr": false
+          },
+          {
+            "text": "Mit dem Original und der USB-Festplatte ist die 3-2-1-Regel erfüllt.",
+            "wahr": false
+          },
+          {
+            "text": "Erst eine Probe der Rücksicherung zeigt, ob sich die Daten wiederherstellen lassen.",
+            "wahr": true
+          }
+        ],
+        "erklaerungKurz": "Donnerstagmittag: Vollsicherung vom Sonntag und die Sicherungen von Montag, Dienstag und Mittwoch. Für 3-2-1 fehlen eine dritte Kopie und ein Ort außer Haus.",
+        "erklaerungLang": "Die Prüfung folgt dem Ernstfall: Was liegt vor, was geht verloren, was hält stand?\n• Rücksicherung am Donnerstagmittag: Sonntag vollständig, dann Montag, Dienstag und Mittwoch in dieser Reihenfolge. Die Sicherung vom Donnerstag läuft erst um 22:00 Uhr.\n• Datenverlust bei lesbarer Sicherung: Kurz vor 22:00 Uhr ist die letzte Sicherung fast 24 Stunden alt.\n• Verschlüsselungstrojaner: Sie verschlüsseln alles, was erreichbar ist, auch die angeschlossene Festplatte.\n• 3-2-1-Regel: drei Kopien, zwei Medientypen, eine außer Haus. Hier gibt es zwei Kopien, beide am selben Ort.\n• Probe der Rücksicherung: Sie deckt defekte oder unvollständige Sicherungen auf, bevor es darauf ankommt.\nMerke: Eine nie zurückgespielte Sicherung ist nur eine Hoffnung.",
+        "verweis": "Modul 06, Abschnitt 6.4 – 3-2-1-Regel, Restore-Test und Offline-Kopie"
+      },
+      {
+        "typ": "zuordnung",
+        "schwierigkeit": 3,
+        "frage": "e) Sie stellen der Praxisleitung vor, was gegen welches Ereignis hilft. Ordnen Sie jedem Ereignis die Maßnahme zu, die am besten dazu passt.",
+        "paare": [
+          [
+            "Ein Brand zerstört Server und USB-Festplatte.",
+            "Zweite Sicherung an einem anderen Ort"
+          ],
+          [
+            "Der Strom fällt für fünf Minuten aus.",
+            "Unterbrechungsfreie Stromversorgung (USV)"
+          ],
+          [
+            "Die Festplatte mit der Sicherung wird gestohlen.",
+            "Verschlüsselung des Datenträgers"
+          ],
+          [
+            "Ein Anruf fragt angeblich im Auftrag der IT nach dem Kennwort.",
+            "Schulung der Beschäftigten"
+          ]
+        ],
+        "extra": [
+          "Längere Aufbewahrung der Sicherungen am selben Ort",
+          "Schnellerer Prozessor für den Server"
+        ],
+        "erklaerungKurz": "Brand: Kopie außer Haus. Kurzer Stromausfall: USV. Diebstahl des Datenträgers: Verschlüsselung. Trick am Telefon: geschulte Beschäftigte.",
+        "erklaerungLang": "Jede Maßnahme wirkt nur gegen bestimmte Ereignisse.\n• Brand: Was im selben Raum liegt, ist mit verloren. Nur eine Kopie an einem anderen Ort bleibt übrig.\n• Stromausfall: Die USV überbrückt kurze Ausfälle und lässt Zeit, den Server geordnet herunterzufahren.\n• Diebstahl: Die Verschlüsselung verhindert nicht den Verlust, aber das Lesen der Patientendaten.\n• Anruf: Das ist Social Engineering. Technik allein reicht dagegen nicht. Es hilft vor allem die geübte Regel, Kennwörter nie am Telefon zu nennen.\nMerke: Erst das Ereignis benennen, dann die Maßnahme wählen.",
+        "verweis": "Modul 06, Abschnitt 6.1 – Technische und organisatorische Maßnahmen (TOM)"
+      }
+    ]
+  },
+  {
+    "id": "FALL-13",
+    "modul": "M07",
+    "thema": "Einweisung & Übergabe",
+    "pruefungsteil": "AP1",
+    "titel": "Tablets für das Lager – Einführung begleiten, einweisen und übergeben",
+    "szenario": "Ihr Systemhaus richtet bei der Haunetal Logistik GmbH eine mobile Lagerverwaltung ein: zwölf Tablets samt Software an drei Standorten. Bisher wurde auf Papier gebucht. Gearbeitet wird in Früh- und Spätschicht. Eingewiesen werden 20 Beschäftigte in Hünfeld, 15 in Bebra und 10 in Alsfeld. Eine Einweisung dauert 90 Minuten, höchstens acht Personen nehmen teil, und jeder Standort wird für sich eingewiesen. Vertraglich vereinbart sind Lieferung, Einrichtung und je eine Einweisung für diese 45 Beschäftigten.",
+    "teilaufgaben": [
+      {
+        "typ": "zuordnung",
+        "schwierigkeit": 3,
+        "frage": "a) Bei der Ankündigung hören Sie vier Aussagen. Ordnen Sie jeder Aussage den Personentyp zu, zu dem sie am besten passt.",
+        "paare": [
+          [
+            "„Ich teste das gern vorab und zeige es meiner Schicht.“",
+            "Promotor"
+          ],
+          [
+            "„Gute Sache. Sagt mir Bescheid, wenn es losgeht.“",
+            "Unterstützer"
+          ],
+          [
+            "„Hält der Akku eine Schicht durch? Dann bin ich dabei.“",
+            "Skeptiker"
+          ],
+          [
+            "„Ich buche weiter auf Papier, das Tablet fasse ich nicht an.“",
+            "Widerständler"
+          ]
+        ],
+        "extra": [
+          "Auftraggeber",
+          "Projektleiter"
+        ],
+        "erklaerungKurz": "Promotoren treiben aktiv voran, Unterstützer sind dafür, aber nicht aktiv, Skeptiker haben Bedenken und bleiben offen, Widerständler lehnen aktiv ab.",
+        "erklaerungLang": "Wer den Typ erkennt, kann passend reagieren.\n• Promotor: Bietet von sich aus Hilfe an. Als Multiplikator einbinden.\n• Unterstützer: Ist einverstanden, wird aber nicht selbst tätig. Regelmäßig informieren.\n• Skeptiker: Stellt eine sachliche Bedingung. Frage beantworten, Gerät ausprobieren lassen.\n• Widerständler: Lehnt offen ab. Unter vier Augen nach der Ursache fragen.\nMerke: Bedenken sind kein Widerstand. Eine ehrliche Antwort macht aus Skeptikern oft Unterstützer.",
+        "verweis": "Modul 07, Abschnitt 7.5 – Personentypen bei Veränderungen"
+      },
+      {
+        "typ": "mc",
+        "schwierigkeit": 3,
+        "frage": "b) Sie planen die Termine für die Einweisung. Wie viele Stunden dauern alle Termine zusammen?",
+        "optionen": [
+          "10,5 Stunden",
+          "9,0 Stunden",
+          "4,5 Stunden",
+          "67,5 Stunden"
+        ],
+        "loesungIndex": 0,
+        "distraktorErklaerungen": [
+          "",
+          "45 Personen durch 8 ergibt aufgerundet sechs Termine. Das übersieht, dass jeder Standort eigene Termine braucht.",
+          "Das wäre ein Termin je Standort. Es dürfen aber höchstens acht Personen teilnehmen.",
+          "Hier ist jede Person einzeln gerechnet: 45 · 1,5 Stunden. Eingewiesen wird in Gruppen."
+        ],
+        "erklaerungKurz": "Hünfeld 20 ÷ 8 = 2,5, also 3 Termine. Bebra 15 ÷ 8, also 2. Alsfeld 10 ÷ 8, also 2. Zusammen 7 Termine · 1,5 Stunden = 10,5 Stunden.",
+        "erklaerungLang": "Je Standort einzeln rechnen und jedes Mal aufrunden.\n• Hünfeld: 20 ÷ 8 = 2,5, aufgerundet 3 Termine.\n• Bebra: 15 ÷ 8 = 1,875, aufgerundet 2 Termine.\n• Alsfeld: 10 ÷ 8 = 1,25, aufgerundet 2 Termine.\n• Summe: 3 + 2 + 2 = 7 Termine.\n• Dauer: 7 · 1,5 Stunden = 10,5 Stunden. Fahrzeiten kommen noch dazu.\nMerke: Bei Gruppen immer aufrunden, denn auch die letzte Person braucht einen Termin.",
+        "verweis": "Modul 07, Abschnitt 7.6 – Einweisung der Anwender"
+      },
+      {
+        "typ": "mehrfach",
+        "schwierigkeit": 3,
+        "frage": "c) Welche Maßnahmen helfen, damit alle 45 Beschäftigten sicher mit den Tablets arbeiten? (Mehrere Antworten richtig)",
+        "optionen": [
+          "Je Standort eine Person gründlicher schulen, die danach Fragen vor Ort beantwortet",
+          "Termine so legen, dass Früh- und Spätschicht während der Arbeitszeit teilnehmen können",
+          "Die Teilnehmer typische Buchungen selbst am Tablet ausführen lassen",
+          "Eine kurze Anleitung mit Bildschirmfotos der wichtigsten Schritte bereitlegen",
+          "Allen die vollständige Systemdokumentation mit Adressen, Schnittstellen und Einstellungen aushändigen",
+          "Beim ersten Termin nur vorführen, damit niemand etwas falsch macht"
+        ],
+        "loesungIndizes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "distraktorErklaerungen": [
+          "",
+          "",
+          "",
+          "",
+          "Die Systemdokumentation ist für die IT gedacht. Im Lager hilft eine kurze Anleitung mit Bildern.",
+          "Vom Zusehen lernt man die Handgriffe nicht. Fehler beim Üben sind erwünscht."
+        ],
+        "erklaerungKurz": "Ansprechpartner vor Ort, Termine in beiden Schichten, eigenes Üben und eine bebilderte Kurzanleitung sichern den Erfolg. Systemdokumentation und reine Vorführung tun das nicht.",
+        "erklaerungLang": "Eine Einweisung wirkt, wenn sie zu den Menschen und ihrem Alltag passt.\n• Multiplikator: Eine geschulte Person je Standort ist auch nach dem Termin noch da.\n• Schichten: Wer nicht kommen kann, wird nicht eingewiesen. Termine in der Arbeitszeit erreichen beide Schichten.\n• Selbst üben: Die typischen Buchungen am eigenen Gerät bleiben im Gedächtnis.\n• Unterlage: Wichtige Schritte mit Bildschirmfotos, keine Technik.\nMerke: Vormachen ist der Anfang, selbst machen ist das Ziel.",
+        "verweis": "Modul 07, Abschnitt 7.5 – Einbeziehung der Mitarbeiter"
+      },
+      {
+        "typ": "mc",
+        "schwierigkeit": 3,
+        "frage": "d) Bei der Übergabe zeigt sich: Zwei der zwölf Tablets haben einen Riss im Display. Alles andere ist in Ordnung. Wie gehen Sie richtig vor?",
+        "optionen": [
+          "Beide Geräte als Mangel mit Frist ins Protokoll aufnehmen, dann unterschreiben beide Seiten.",
+          "Das Protokoll ohne Vermerk unterschreiben lassen und den Austausch am Telefon zusagen.",
+          "Kein Protokoll erstellen, bis der Kunde alle Tablets mehrere Wochen lang benutzt hat.",
+          "Die beiden Geräte aus der Liste streichen und nur zehn Tablets als vereinbarte Menge angeben."
+        ],
+        "loesungIndex": 0,
+        "distraktorErklaerungen": [
+          "",
+          "Ohne Vermerk fehlt der Nachweis. Kennt der Kunde den Mangel und behält ihn sich nicht vor, kann er Rechte verlieren.",
+          "Damit bleibt offen, was wann übergeben wurde. Das Protokoll gehört zur Übergabe.",
+          "Vereinbart waren zwölf Geräte. Das Protokoll hält den wirklichen Stand fest, auch den Mangel."
+        ],
+        "erklaerungKurz": "Der Mangel gehört mit Gerät, Beschreibung und Frist ins Protokoll. Danach unterschreiben beide Seiten.",
+        "erklaerungLang": "Das Protokoll ist der Nachweis für beide Seiten.\n• Hinein gehören: Datum, Beteiligte, gelieferte Leistung, festgestellte Mängel, Frist für die Behebung und die Unterschriften.\n• Genau beschreiben: „Tablet 4 und 9, Riss im Display, Austausch bis zum vereinbarten Termin“ ist prüfbar, „kleinere Mängel“ nicht.\n• Vorbehalt: Wer einen bekannten Mangel ohne Vorbehalt abnimmt, verliert einen Teil seiner Rechte (§ 640 Abs. 3 BGB für Werkverträge).\n• Zugangsdaten: Im Protokoll steht nur, dass sie übergeben wurden. Kennwörter gehen getrennt auf sicherem Weg.\nMerke: Was nicht im Protokoll steht, lässt sich später schwer beweisen.",
+        "verweis": "Modul 07, Abschnitt 7.6 – Inhalt des Abnahmeprotokolls"
+      },
+      {
+        "typ": "mtf",
+        "schwierigkeit": 3,
+        "frage": "e) Einige Wochen später ziehen Sie Bilanz. Bewerten Sie die folgenden Aussagen jeweils als wahr oder falsch.",
+        "aussagen": [
+          {
+            "text": "Die Einweisung war erfolgreich, wenn die Beschäftigten ihre Buchungen ohne Hilfe erledigen.",
+            "wahr": true
+          },
+          {
+            "text": "Eine unterschriebene Teilnehmerliste beweist, dass alle das Tablet bedienen können.",
+            "wahr": false
+          },
+          {
+            "text": "Kommt dieselbe Frage immer wieder, sollte die Schulungsunterlage überarbeitet werden.",
+            "wahr": true
+          },
+          {
+            "text": "Wird eine neue Kraft eingestellt, muss das Systemhaus sie kostenlos einweisen.",
+            "wahr": false
+          },
+          {
+            "text": "Häufen sich Störungsmeldungen, wird zuerst geklärt, ob Software oder Bedienung die Ursache ist.",
+            "wahr": true
+          }
+        ],
+        "erklaerungKurz": "Maßstab ist das selbstständige Arbeiten, nicht die Teilnehmerliste. Vereinbart war eine Einweisung je Person, eine spätere Einweisung neuer Kräfte ist ein neuer Auftrag.",
+        "erklaerungLang": "Nach der Übergabe zählt der Alltag.\n• Erfolg: Die Beschäftigten buchen ohne Rückfragen zur Bedienung.\n• Teilnehmerliste: Sie belegt die Anwesenheit, nicht das Können.\n• Wiederkehrende Fragen: Sie zeigen eine Lücke in der Unterlage.\n• Neue Kraft: Die vereinbarten Einweisungen sind erbracht. Weitere Einweisungen werden beauftragt und bezahlt.\n• Störungsmeldungen: Liegt es an der Software, ist es ein Mangel. Liegt es an der Bedienung und war die Einweisung vertragsgemäß erbracht, ist eine Nachschulung ein neuer Auftrag.\nMerke: Erst die Ursache klären, dann über die Kosten sprechen.",
+        "verweis": "Modul 07, Abschnitt 7.6 – Erfolgskontrolle und Nachschulung"
+      }
+    ]
   }
 ]
