@@ -83,9 +83,13 @@ Jede Frage vollständig lesen: `node tools/pool_query.js` bzw. den Block aus der
 
 - Nur ändern, was messbar besser wird: Der Fund nennt den Mangel, der Beleg Kursstelle, Rechnung oder Quelle. Eine gute Frage bleibt, wie sie ist;
   „geprüft, ohne Fund“ ist ein volles Ergebnis. Entscheide in `regeln/pool.md` Abschnitt 3, 7 und 8 gelten weiter.
-- **Frühere Entscheide gehen vor:** Vor jedem Paket, das etwas neu schreibt, umstellt oder umbaut, in `regeln/`, `docs/befunde/BEFUNDE_*.md` und am Code nach „Nutzer-Entscheid“ zum
+- **Frühere Entscheide gehen vor:** Vor jedem Paket, das etwas neu schreibt, umstellt oder umbaut, in `regeln/`, `docs/befunde/BEFUNDE_*.md`, `docs/plaene/` und am Code nach „Nutzer-Entscheid“ zum
   Thema suchen. Widerspricht die Paketzeile einem Entscheid oder dem, was der Code heute tut, gilt der Entscheid; Paket sinngemäß erfüllen, Abweichung in `funde/` und `offen.md` nennen.
-- **Nicht AP1 (Katalog 2025, Entscheid FQ-1):** SQL, RAID, Normalformen, Struktogramm, PAP. Dazu keine neue Frage, kein Fall, keine Aufgabe in PS1–PS3; Bestand und Stufe bleiben.
+- **Nicht AP1 (Katalog 2025, Entscheide 17.12.2026 und FQ-1):** jedes Thema, dessen Fragen im Pool `wichtigkeit.ap1` 0 haben, dazu Struktogramm und PAP (Stand heute: RAID, SQL,
+  ER-Modell und Datenbanken, Normalformen, Netzwerktopologien, IDS/IPS, Vertragsanbahnung, ganz M08). Dazu keine neue Frage, kein Fall, keine Aufgabe in PS1–PS3; Bestand und Stufe
+  bleiben. Texte, die etwas anderes sagen (`00_Themenuebersicht.md` Zeile 64, Kursdatei 04 Zeile 1500, Spickzettel beim ER-Modell), berichtigen L04 und L99.
+- **Neue Fragen** tragen `wichtigkeit` {ap1, ap2, grund}, ap1 mindestens 1, und `wissenspunkt` {id, naehe}; `tools/wichtigkeit.py --pruefe` und `tools/wissenspunkte_pruefen.py --pruefe`
+  müssen grün sein, PR1 baut beides in die Fragenwerkstatt ein. Abkürzung ohne Lexikoneintrag in der Frage ausschreiben, Eintrag nach `fuer_c.md`.
 - **Gegenprüfung vor dem Eintragen:** ein Subagent (`general-purpose`, `model: "sonnet"`) je Paket bekommt Fragen, Funde und neue Fassungen,
   löst jede geänderte Frage selbst und antwortet je Fund mit bestätigt/widerlegt samt Grund. Widerlegtes wird nicht umgesetzt. Bleiben beide
   uneins, kommt es mit beiden Gründen nach `offen.md`.
@@ -100,18 +104,20 @@ Jede Frage vollständig lesen: `node tools/pool_query.js` bzw. den Block aus der
 `aenderungen.txt` (Tabulator-getrennt): Zeit, Paket, ID, Art (`loesung` `bewertung` `text` `neu` `geloescht` `verweis` `tippfehler` `tipp` `stufe` `kurs` `app` `aussehen` `regel`), Feld,
 vorher und nachher (je höchstens 200 Zeichen), Grund, Beleg. `bewertung` = Punkteliste, Pflichtbegriffe, akzeptierte Antworten; `regel` = Prüfregel oder Test; bei `kurs` steht in ID der Dateiname
 (`03_….md`, auch Kurzseiten mit ihrer Kursnummer). Prüfungssatz: Art `app`, ID `PS1`, jede neue Frage darin eine eigene Zeile `neu`. Glossar, Abkürzungen und Bewertungscode: Art `app`.
+Jede ID einzeln nennen, nie einen Bereich („M01-002 bis M01-054“).
 Danach sieht der Nutzer durch – ohne Zeile keine Änderung.
 
 ## 4. Lehrtext und App
 - Lehrtext: abschnittsweise lesen; Fachfehler, Veraltetes und Widersprüche zu den Fragen mit Beleg berichtigen, sonst nichts umschreiben. L01–L08 dürfen zusätzlich
   Fachwörter erklären, lange Sätze teilen, Zwischenschritte und Warnkästen ergänzen; die Aussage bleibt gleich, nichts Richtiges fällt weg, je Änderung eine Zeile `kurs`.
 - App-Fehler: erst nachstellen, dann ein Test, der rot ist, dann beheben. Aussehen: Bild vorher und nachher im Browser ansehen
-  (hell, dunkel, 390 und 1280 px), nur im bestehenden Stil verbessern, keine neuen Farben, Schriften oder Abhängigkeiten.
+  (390 und 1280 px; die App hat nur ein dunkles Aussehen, kein helles bauen), nur im bestehenden Stil verbessern, keine neuen Farben, Schriften oder Abhängigkeiten.
 - **Für alle Pakete:** `.github/`, `check.sh`, `tools/hooks/` und `tools/gitc.sh` nie ändern, nur messen und vorschlagen (auch X17, PR1, RG1; neue Prüfregeln als
   eigene Suite oder in vorhandenen Suiten). Sollwerte in `check.sh` nur nachziehen, wenn Abschnitt 5 es verlangt.
 - Mutationstest nie starten, Workflows nicht von Hand auslösen, GitHub-Issues und PRs nicht anlegen, ändern oder schließen.
 
 ## 5. Kontrolle (K)
+Kontroll-Pakete sind K, KX, KZ, KE und X19, alle in Spur C.
 **Zuerst** `python3 tools/build_kurs.py`, `python3 tools/build_spick.py`, `node tools/melde_ids.js` und alle offenen Punkte aus `fuer_c.md`, dann der Rest.
 Einrichten (auch für App- und Code-Pakete): `npm ci` in Wurzel, `neu/` und `.tooling/`; `pip install -r tools/requirements-werkzeuge.txt`; bei neu/ `cd neu && npx vite build`. Dann
 `env -u CLAUDECODE -u AI_AGENT bash check.sh` im Hintergrund. Sollwerte (Zahl der Fragen je Typ usw.) nachziehen, wenn die Änderung gewollt ist;
@@ -164,7 +170,9 @@ Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwar
   72 Stunden: nur beobachten. In `offen.md` je Punkt eine Zeile „entschieden: …“ anhängen.
 - **Bauen erlaubt** sind genau diese Funktionen: Tipps, Handy-Navigation und Filter, Fehlerheft, ähnliche Aufgabe, Kurzübung, Abkürzungen trainieren,
   Fehlererklärung je Antwort, Lernplan, Fortschritt, Suche, Notizen und Lesezeichen, Kurzseiten und Formelsammlung, Übungsprüfung auswählen, Lernstand sichern.
-  Vorhanden und auszubauen statt neu zu bauen: `Fehlerdeck`, `Glossar`, `Statistik`, `Tagesserie`, `Klausurvorbereitung`, `Einzelfrage`, `Rechner` in `neu/src/schirme`. Zuerst nachsehen, was es davon
+  Vorhanden und auszubauen statt neu zu bauen: `Fehlerdeck`, `Glossar`, `Statistik`, `Tagesserie`, `Klausurvorbereitung`, `Einzelfrage`, `Rechner` in `neu/src/schirme`,
+  `UntereLeiste` (`huelle/`), Filter in `Einstieg`, `Markiert` (= Lesezeichen), Feld `notizen` im Lernstand, `LernstandDatei` in `Einstellungen`. HA1, SN1 und RO1 prüfen und ergänzen nur;
+  Laden ersetzt den Lernstand und mischt nicht (Entscheid 26.09.). Das Tor `CONFIG.gate` (30 Antworten) bleibt, UE1 und SN1 zeigen davor denselben Hinweis wie das Glossar. Zuerst nachsehen, was es davon
   schon gibt, und darauf aufbauen. Nur vorhandene Farben, Bausteine und Abhängigkeiten, alter Lernstand muss weiter ladbar sein (Test), Tastatur und
   390 px prüfen, Bild vorher und nachher ansehen, je Funktion Art `app` in `aenderungen.txt`.
 - **DL1** umfasst auch die Bewertung (Feld `punkteliste*`, `schluesselbegriffe*`, `akzeptiert`): eine richtige Antwort in eigenen Worten muss Punkte bekommen.
@@ -187,10 +195,11 @@ Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwar
 - **PS:** vorhandene Fragen und Fälle zusammenstellen, höchstens ein Drittel neu; neue einzeln in `offen.md`, weil der Nutzer sie freigibt.
   Je Satz eine Datei `pool/sets/uebung_1.json` bis `uebung_3.json`: vier Aufgaben wie `AP1_AUFGABEN` (`neu/src/kern/tabellen/pruefung.ts`), feste Reihenfolge, IDs von Fragen und
   Fall-Teilaufgaben, je Aufgabe 20 bis 30 Punkte, Summe 100, kein Ablaufdatum. PS1 legt das Format fest, PS2 und PS3 übernehmen es.
-  Jede Frage steht in der Aufgabe, die `aufgabeVon` (`neu/src/kern/pruefung.ts`) ihr gibt, und hat einen Typ, den die Simulation zieht (`simtypen.ts`; also kein `code`);
+  Jede Frage steht in der Aufgabe, die `aufgabeVon` (`neu/src/kern/pruefung.ts`) ihr gibt, und hat einen Typ, den die Simulation zieht (`simtypen.ts`; also kein `code`).
+  Nur Fragen mit `imTeil(f, "ap1")`, kein M08, kein M09, etwa 40 je Satz;
   innerhalb einer Aufgabe zählen alle Fragen gleich.
 - **PA1:** die drei Sätze in der **Prüfungssimulation** auswählbar machen: Uhr 90 Minuten, Ergebnis und Note wie dort, keine Tipps. Nicht in der Klausurvorbereitung, denn die ist
-  seit dem 28.11.2026 ausgeblendet und zieht zufällig. Ein Test belegt je Satz: alle IDs gefunden, Typ und Aufgabe passend, Summe 100, Satz sichtbar und startbar.
+  seit dem 28.11.2026 ausgeblendet und zieht zufällig. Ein Test belegt je Satz: alle IDs gefunden, Teil AP1, Typ und Aufgabe passend, Summe 100, Satz sichtbar und startbar.
 - **FS1:** eine Datei ohne fremde Quellen: geänderte Lösungen, neue und gelöschte Fragen, neue Fälle und Prüfungssätze, Uneiniges, Typvorschläge; je Eintrag
   vorher, nachher, Grund, Beleg; Filter nach Art und Modul. Dazu je ein eigener Teil: Kurs, App und Aussehen (mit Bild), Bewertung (Art `bewertung` sowie alte Zeilen mit Feld `punkteliste*`,
   `schluesselbegriffe*`, `akzeptiert`), Prüfregeln. Tipps, Stufen und reine Textkorrekturen als Zahl mit aufklappbarer Liste.
@@ -228,9 +237,17 @@ Grenze offen nennen: Testantworten und Prüferurteile stammen von einer KI, nich
 - **CK1–CK3, WK1:** kürzer nur, wenn es zugleich klarer ist. Gleiche Funktion: alle Tests vorher und nachher grün, kein Test gelöscht oder abgeschwächt (Ausnahme nur TA1), Bündel nicht
   größer. Schrittweise, je Schritt ein Commit. Kalibrierte Werte und Kommentare mit Begründung bleiben. Bericht: Zeilen vorher und nachher, was bewusst blieb.
 - **SE:** Subagent schätzt nur nach dem Fragetext, ohne die alte Stufe. TI überspringt Fragen, die danach unter Stufe 3 liegen. TI1–TI19 bearbeiten nur ihre Liste;
-  alle übrigen Fragen ab Stufe 3 ohne Tipp nimmt TI20.
+  TI20 schreibt für seine Liste unabhängig von der Stufe und nimmt alle übrigen Fragen ab Stufe 3 ohne Tipp.
+  Maßstab: 1 Begriff erkennen, 2 verstehen oder ein Rechenschritt, 3 auf einen Fall anwenden, 4 mehrere Angaben abwägen oder mehrschrittig rechnen (K2-E29).
+- **L-KAT:** zuerst `docs/plaene/PLAN_INHALT.md`: Alle sieben Katalogbereiche sind seit 11.10.2026 durch, die Lückentabelle in `COVERAGE.md` ist vom Juli und überholt. Jeden Punkt am
+  heutigen Pool nachmessen (`node tools/pool_query.js suche`); die Katalogdaten selbst fehlen in der Cloud. Nur echte Lücken (Entscheid 10.10.2026). Eine kurze oder leere Liste ist ein
+  volles Ergebnis; dann enden N1–N4 mit „keine Lücke“, und G1–G3 nehmen AP1-Themen, die noch keinen Fall haben.
+- **KS, BSP:** AP2-Stoff steht getrennt unter „Nur AP2“, Kurzseite 08 trägt den Hinweis oben.
+- **RT4** fragt in `offen.md`: Pseudocode-Fragen in die Simulation aufnehmen (Entscheid F4: ab 3 Fragen)?
 - **PR1** steht vor allen neuen Fragen: N, RT, ZF, E, G und PS müssen das Werkzeug bestehen.
 - **LG1:** `origin/main` in einen Wegwerf-Zweig ohne Push einmischen, Konflikte beschreiben, vollen Prüflauf fahren, Lernstand der Live-Fassung laden, Rückweg proben.
+  Auch umgekehrt: einen Lernstand der neuen Fassung mit der Live-Fassung laden; Fehlerdeck, Statistik, Markierungen und Verlauf bleiben, sonst steht der Verlust in `livegang.md` und in der Ampel.
+  Neue Datenbank-Migrationen (`ci.yml`) im Rückweg nennen.
   `livegang.md`: Schritte für die Leitung samt Rückweg. Kein Merge auf den Sammelzweig, kein Livegang.
 - **Umfang:** Schafft ein Lauf ein großes Paket nicht: `lauf.py teile <paket> "<was noch fehlt>"`, dann `fertig` für den erledigten Teil. Stand-Dateien nie von Hand ändern.
   Einzige Ausnahme sind neue F-Pakete nach ST4; danach `lauf.py --probe`.
@@ -245,11 +262,13 @@ es durch einfacheren Aufbau, nicht durch Suchen nach Kopien. Keine Zielzahl: „
   CK3 beginnt mit zwei Typen; bringt das nichts, aufhören und berichten.
 - **WK1:** nicht ändern: `tools/hooks/`, `tools/gitc.sh`, `check.sh`, `tools/stryker_lauf.sh`, `tools/plugin/`, `pruef_push.sh`, `lauf.py` und alles, was etwas sperrt.
 - **TA1:** Ein Test fällt nur weg, wenn ein anderer denselben eingebauten Fehler nachweislich fängt; je Test beide Läufe notieren. Riegel- und Sicherheitstests bleiben.
+  `*.gleichheit.test.ts` und `*.mutanten.test.ts` nicht löschen, nur vorschlagen (`docs/plaene/PLAN_REFERENZ_ABLOESEN.md`).
 - **SI3:** nur auf 127.0.0.1 mit Wegwerf-Datenbank und Testschlüssel: Schadcode in Meldung, Import und Suche, Umgehen der Grenzen, Verwaltungsbereich ohne und mit falscher Anmeldung.
 - **SI4:** vorher `git fetch --unshallow`, falls flach. Auf dem Zweig steht nur die Zahl der Funde; Commit und Art kommen in die letzte Nachricht des Laufs, der Wert nirgends.
   Verlauf nicht umschreiben. Ein echter Schlüssel ist eine Sofortmeldung ohne Einzelheiten.
 - **EF1:** 15 Fehler in Fragen, 15 im Code, von einem Subagenten gewählt, den die Prüfer nicht kennen. Kopie außerhalb des Arbeitsbaums, nie committen oder pushen. Nicht Stryker.
   Je Lücke eine Prüfregel ergänzen oder die Grenze im Bericht nennen.
+- **EP1, EP2** spielen mit leerem Lernstand und mit mehr als 30 Antworten.
 - **EP1, EP2, EV1:** vorher lokal `build_kurs.py`, `build_spick.py` und den Bau laufen lassen, in Spur B das Erzeugte nicht committen (verwerfen). Nach `endpruefung.md`, je Punkt Ergebnis und Bild (Bilder nicht ins Repo). EV1 baut `origin/main` lokal; Abweichungen ohne Eintrag in `aenderungen.txt` klären.
 - **EA1–EA4:** drei frische Prüfer mit getrenntem Kontext, sie bekommen weder Berichte noch Begründungen. Uneiniges nach `offen.md`.
   EA3 prüft zusätzlich jeden neuen oder geänderten Glossar- und Abkürzungseintrag fachlich.
