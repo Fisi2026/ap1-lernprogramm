@@ -2,7 +2,7 @@
 """lauf.py - Ablauf der grossen Pruefung (AUFTRAG.md): drei Spuren, Sperren, Kontenwechsel, naechstes Paket.
 
 Spur A (stand.txt, sperre.json): Fragen. Spur B (stand_b.txt, sperre_b.json): Lehrtext, Recherche, Tipps.
-Spur C (stand_c.txt, sperre_c.json): App, Code, alle Kontrollen. web.de arbeitet zuerst in A und C, gmail in B.
+Spur C (stand_c.txt, sperre_c.json): App, Code, alle Kontrollen. web.de arbeitet zuerst in A, dann C; gmail zuerst in C, dann B.
 Haben die eigenen Spuren nichts Freies oder ist eine fremde seit 2 h still, hilft ein Konto dort aus.
 
   python3 lauf.py start <web.de|gmail>   rc 0 = dieser Lauf arbeitet · rc 3 = nichts tun, Sitzung sofort beenden
@@ -28,7 +28,7 @@ MERKER = os.path.join(tempfile.gettempdir(), "pruefung_spur")   # welche Spur di
 SPUREN = "ABC"
 SPERRE = {"A": "sperre.json", "B": "sperre_b.json", "C": "sperre_c.json"}
 STAND = {"A": "stand.txt", "B": "stand_b.txt", "C": "stand_c.txt"}
-EIGEN = {"web.de": "AC", "gmail": "B"}   # eigene Spuren je Konto
+EIGEN = {"web.de": "AC", "gmail": "CB"}   # eigene Spuren je Konto, die erste freie zuerst (C ist der Engpass, 22.12.2026)
 ENDE = "2026-12-27T06:00:00+00:00"   # Wochenlimit web.de setzt dann zurueck
 ZWEIT = "2026-12-25T00:00:00+00:00"  # ab hier nur noch Zweitpruefung und Schluss
 SPAET = "2026-12-27T00:00:00+00:00"  # ab hier nur noch LG1, FS1, X19
@@ -46,6 +46,7 @@ BRAUCHT = {
     "EF1": ["KE1"], "EA1": ["EF1"], "EA2": ["EF1"], "EA3": ["EF1"], "EA4": ["EF1"], "DL1": ["EA3"], "EP1": ["EA1", "EA2", "EA3", "EA4", "DL1"],
     "EP2": ["EA1", "EA2", "EA3", "EA4", "DL1"], "EV1": ["EA1", "EA2", "EA3", "EA4", "DL1"], "KE2": ["EP1", "EP2", "EV1"], "LG1": ["KE2"], "FE1": ["UE2"], "FS1": ["LG1"], "X19": ["FS1"],
 }
+BRAUCHT["QL7"] = ["KS1", "KS2", "KS3", "KS4"]
 BRAUCHT.update({f"P{i:02d}": ["BR6"] for i in range(1, 9)})
 BRAUCHT.update({f"TI{i}": ["TI0", "SE4", "P08", "T05"] for i in range(1, 21)})
 BRAUCHT.update({p: ["KR0", "GV1", "CR1", "CR2", "CR3"] for p in ("CK1", "CK2", "CK3", "WK1", "TA1")})
@@ -142,9 +143,9 @@ def klemme(z):
     return neu
 
 
-def waehle(z, alle):
-    """Erstes offenes Paket der Spur, dessen Voraussetzungen erledigt sind."""
-    return next((x for x in z[1:] if x[2] == "offen" and frei_von(x[0], alle)), None)
+def waehle(z, alle, konto=""):
+    """Erstes offenes Paket der Spur, dessen Voraussetzungen erledigt sind. QL braucht WebFetch, das hat gmail nicht."""
+    return next((x for x in z[1:] if x[2] == "offen" and frei_von(x[0], alle) and not (konto == "gmail" and x[0].startswith("QL"))), None)
 
 
 def lage(jetzt, eigene=None):
@@ -219,7 +220,7 @@ def nimm(spur, jetzt):
         z, neu = lage(jetzt, spur)
         alle = [y for s in SPUREN for y in z[s][1:]]
         fremd = any(besetzt(lies(s), jetzt) for s in SPUREN if s != spur)
-        x = waehle(z[spur], alle)
+        x = waehle(z[spur], alle, lies(spur).get("konto", ""))
         if x and jetzt >= zeit(SPAET) and fremd:
             x = None   # Schluss erst auf ruhigem Stand
         if x:
@@ -276,11 +277,11 @@ def probe():
     sp = lambda a, b, c: {"A": a, "B": b, "C": c}
     an, aus, tot = s(.5, True), s(.5, False), s(3, True)
     faelle = [
-        ("web.de", sp({}, {}, {}), w("ABC"), "A"), ("gmail", sp({}, {}, {}), w("ABC"), "B"),
+        ("web.de", sp({}, {}, {}), w("ABC"), "A"), ("gmail", sp({}, {}, {}), w("ABC"), "C"), ("gmail", sp(an, aus, an), w("ABC"), "B"), ("gmail", sp(aus, aus, aus), w("AB"), "B"),
         ("web.de", sp(an, an, aus), w("ABC"), "C"), ("web.de", sp(an, aus, an), w("ABC"), None), ("web.de", sp(an, tot, an), w("ABC"), "B"),
         ("web.de", sp(s(1.5, True), an, an), w("ABC"), "A"), ("web.de", sp(aus, aus, aus), w("BC"), "C"), ("web.de", sp(aus, aus, aus), w("B"), "B"),
-        ("gmail", sp(aus, aus, aus), w("AC"), "A"), ("gmail", sp(an, aus, aus), w("AC"), "C"), ("gmail", sp(an, an, aus), w("ABC"), None),
-        ("gmail", sp(tot, an, aus), w("ABC"), "A"), ("web.de", sp({}, {}, {}), w(""), None),
+        ("gmail", sp(aus, aus, aus), w("AC"), "C"), ("gmail", sp(aus, aus, an), w("A"), "A"), ("gmail", sp(an, aus, aus), w("AC"), "C"), ("gmail", sp(an, an, aus), w("ABC"), "C"), ("gmail", sp(an, an, an), w("ABC"), None), ("gmail", sp(aus, an, an), w("ABC"), None),
+        ("gmail", sp(tot, an, an), w("ABC"), "A"), ("web.de", sp({}, {}, {}), w(""), None),
     ]
     falsch = [f for f in faelle if spur_fuer(f[0], f[1], f[2], j) != f[3]]
     def fr(tag, *ids):
@@ -295,6 +296,8 @@ def probe():
     vor = [("CR2", o("CR0"), False), ("CR2", o("CR0b"), False), ("CR2", o("CR1"), True), ("Z001", o("KZ0"), False), ("Z001", o("KZ1"), True),
            ("DO1", o("TI7"), False), ("KZ0", o("KZ0"), True), ("X19", o("FS1"), False)]
     falsch += [x for x in vor if frei_von(x[0], x[1]) != x[2]]
+    ql = [["x"] * 6] + o("QL1", "CR1")
+    falsch += [] if (waehle(ql, [], "gmail")[0], waehle(ql, [], "web.de")[0]) == ("CR1", "QL1") else ["QL"]
     kopf = [["x"] * 9]
     neu = zweitpakete(kopf + [["t", "p", f"M01-{i:03d}", "tipp" if i > 40 else "text", "tipp" if i > 40 else "frage"] for i in range(1, 101)]
                        + [["t", "p", "M02-001", "loesung", "optionen"], ["t", "p", "M01-001", "geloescht", "-"], ["t", "p", "03_Netz.md", "kurs", "-"], ["t", "p", "Kursdatei 06", "kurs", "6.1"],

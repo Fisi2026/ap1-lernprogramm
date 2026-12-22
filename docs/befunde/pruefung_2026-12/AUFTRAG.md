@@ -23,8 +23,8 @@ Unklares kommt nach `offen.md`, dann weiter.
 | Spur | Dateien | Inhalt | zuerst |
 |---|---|---|---|
 | A | `stand.txt`, `sperre.json` | Fragen, Rechenwege, neue Fragen, ein Teil der Tipps | web.de |
-| B | `stand_b.txt`, `sperre_b.json` | Lehrtext, Recherche, Stichprobe, Listen, Tipps | gmail |
-| C | `stand_c.txt`, `sperre_c.json` | Bewertung, App, Code, Sicherheit, alle Kontrollen | web.de |
+| B | `stand_b.txt`, `sperre_b.json` | Lehrtext, Recherche, Stichprobe, Listen, Tipps, Werkzeuge (WK1) | gmail, wenn C besetzt ist |
+| C | `stand_c.txt`, `sperre_c.json` | Bewertung, App, Code, Sicherheit, alle Kontrollen | gmail, sonst web.de |
 
 `lauf.py start` weist die Spur zu, alle weiteren Befehle kennen sie. Wo unten „`stand.txt`“ steht, ist die Datei der eigenen Spur gemeint; Stand- und Sperrdateien der
 anderen Spuren nie von Hand ändern. Abhängigkeiten kennt `lauf.py` (`BRAUCHT`), darum kann es Pakete überspringen. Steht eine Voraussetzung auf `klemmt`, ihr Ergebnis nicht annehmen: im eigenen Paket kurz selbst messen, sonst
@@ -203,6 +203,12 @@ Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwar
 - **GW1:** Sollanteile mit Quelle zuerst festhalten, vorher und nachher je 1.000 Ziehungen messen. Nur übernehmen, wenn die Abweichung sinkt und kein Thema ausfällt;
   die M08-Abweichung (`regeln/pool.md` Abschnitt 7) bleibt. `pruefung.gleichheit.test.ts` darf dafür als bewusste Abweichung mit Begründung nachgezogen werden, wie dort für A130,
   ebenso `auswahl.`, `lernen.` und `tabellen.gleichheit.test.ts`; nur die gewollte Abweichung benennen.
+- **QL (Nutzer-Auftrag 22.12.2026, abends):** Quellen der Kursänderungen nachlesen; nur mit Konto web.de, denn gmail darf WebFetch nicht nutzen (`lauf.py` gibt gmail diese Pakete nicht).
+  Durchgehen: jede Zeile der genannten Pakete in `aenderungen.txt` und jede Zeile dazu in `offen.md`, die Gesetz, Norm, Standard, Zahl, Frist, Version oder Technik behauptet und deren Beleg
+  nur Fachwissen, ein Suchtreffer oder eine nicht gelesene Adresse ist. Fundstelle mit WebFetch öffnen, Primärquelle zuerst (Gesetzestext, BSI, Hersteller, Herausgeber der Norm), und mit dem Satz im Kurs vergleichen.
+  Je Aussage eine Zeile in `quellen_gelesen.txt` (Tab: Paket, Stelle, Aussage, Adresse, `stimmt` / `berichtigt` / `nicht gefunden`), nur sinngemäß, kein Zitat. Falsch oder ungenau: Kurs berichtigen
+  und wie üblich in `aenderungen.txt` eintragen, denselben Satz in `kurz/` und im Spickzettel mitziehen; ist eine Lösung betroffen, gilt Abschnitt 3. Nicht gefunden: Satz bleibt, Punkt steht in `offen.md`.
+  Klärt die Quelle eine Frage aus `offen.md`, dort „geklärt: …“ anhängen. Über Berichtigungen hinaus nichts ergänzen.
 - **L, KS, BSP:** nichts Richtiges kürzen, Überschriften und Verweisziele behalten, Beispiele nachrechnen.
 - **PS:** vorhandene Fragen und Fälle zusammenstellen, höchstens ein Drittel neu; neue einzeln in `offen.md`, weil der Nutzer sie freigibt.
   Je Satz eine Datei `pool/sets/uebung_1.json` bis `uebung_3.json`: vier Aufgaben wie `AP1_AUFGABEN` (`neu/src/kern/tabellen/pruefung.ts`), feste Reihenfolge, IDs von Fragen und
