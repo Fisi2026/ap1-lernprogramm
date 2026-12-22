@@ -131,7 +131,7 @@ nicht, sie kommt obendrauf.
 **zwei Jahre**. Nach Ablauf dieser Frist sind Mängelansprüche **verjährt** — der Auftraggeber
 kann sie dann nicht mehr durchsetzen, wenn sich die Gegenseite auf die Verjährung beruft, auch wenn der Mangel echt ist.
 
-**Neu seit dem 31.07.2026 (Recht auf Reparatur):** Kauft ein **Verbraucher** bei einem Unternehmer und wird die mangelhafte Ware
+**Neu für Kaufverträge ab dem 31.07.2026 (Recht auf Reparatur):** Kauft ein **Verbraucher** bei einem Unternehmer und wird die mangelhafte Ware
 **repariert** statt ersetzt, verlängert sich die Frist einmalig um **12 Monate** (§ 475e BGB). Für Käufe zwischen zwei Unternehmen gilt das nicht. Die Grundregel bleibt: zwei Jahre.
 
 **Die Mängelrüge nach § 377 HGB — nur beim beidseitigen Handelskauf**
