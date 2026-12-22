@@ -699,7 +699,7 @@ Ein Flächentarifvertrag der Metall- und Elektroindustrie sieht 30 Urlaubstage u
 
 - **Tarifautonomie: Die Sozialpartner regeln es, nicht der Staat** (Art. 9 Abs. 3 GG).
 - **Tarifbindung braucht Mitgliedschaft auf beiden Seiten, oder AVE – nicht: gilt automatisch.**
-- **Günstiger geht immer, schlechter nie** (§ 4 Abs. 3 TVG).
+- **Günstiger geht immer, schlechter nur, wenn der Tarifvertrag es selbst erlaubt** (§ 4 Abs. 3 TVG).
 - **Friedenspflicht: Solange der Vertrag läuft, kein Streik um seine Inhalte.**
 - **Betriebsrat ≠ Tarifpartei.** Tarifvertrag = Gewerkschaft; Betriebsvereinbarung = Betriebsrat.
 - **Flächentarifvertrag: Verband, Branche. Haustarifvertrag: ein Unternehmen.**

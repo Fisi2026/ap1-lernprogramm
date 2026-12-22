@@ -1,6 +1,6 @@
-# Zwischenbericht der großen Prüfung (Stand nach F106, 22.12.2026)
+# Zwischenbericht der großen Prüfung (Stand nach F112, 22.12.2026)
 
-114 von 170 Paketen fertig. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. `check.sh` voll grün (`funde/K5.md`).
+120 von 170 Paketen fertig. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. `check.sh` zuletzt nach F106 voll grün (`funde/K5.md`), seither nur Pool-Suiten; der volle Lauf und der Bau von `v2/` folgen in K6.
 
 | Thema | Geprüft | Geändert |
 |---|---|---|
@@ -11,7 +11,7 @@
 | Fragen Modul 05 (F070–F074) | 66, alle | 6 |
 | Fragen Modul 06 (F075–F091) | 251, alle | 39 |
 | Fragen Modul 07 (F092–F105) | 208, alle | 42 |
-| Fragen Modul 08 (F106) | 15 bisher | 5 |
+| Fragen Modul 08 (F106–F112) | 97, alle | 50 |
 | Bewertung offener Antworten (B1–B3) | 40 Testfragen | 40 Fragen, dazu Wortsalat-Sperre und neue Anzeige |
 
 Eine Zeile je Änderung steht in `aenderungen.txt`, der Mangel je Frage in `funde/<Paket>.md`. Keine Frage gelöscht, keine neue geschrieben.
@@ -22,9 +22,10 @@ Eine Zeile je Änderung steht in `aenderungen.txt`, der Mangel je Frage in `fund
 - **Fachfehler in Modul 04:** M04-044 (ohne Kabel zeigt Windows „Medium getrennt“, keine 169.254-Adresse), M04-119 (falsche Zeichen für Start und Ende im Aktivitätsdiagramm), M04-005 (Lease wird vor Ablauf erneuert), M04-009 (GPL: Quellcode für die Empfänger, nicht für alle).
 - **Fachfehler in Modul 06:** M06-011 (Gebäudezutritt ist nicht Zugang), M06-109 (Inhalt des Auftragsverarbeitungsvertrags), M06-111 (SHA-256 genügt für Passwörter nicht), M06-202 (veraltete Zahl), M06-209 (Datenschutzbeauftragte überwachen, sie verantworten nicht), M06-623 (IDS am falschen Switch).
 - **Fachfehler in Modul 07:** M07-005 (bei Mängeln darf der Kunde einen Teil einbehalten), M07-023 und M07-024 (Mahnung und Rüge), M07-310 (Gutschrift widersprach der eigenen Staffel), M07-402 und M07-405 (Grenzen der Handlungsvollmacht), M07-413 (Aufsichtsrat erst ab mehr als 500 Arbeitnehmern).
+- **Fachfehler in Modul 08:** M08-311 (Kommanditisten müssen seit 2024 außergewöhnlichen Geschäften zustimmen, das Widerspruchsrecht ist überholt), M08-108 (Zeitpunkt der AP1), M08-112 (Satz zum Tarifvorrang war umgekehrt), M08-332 (Firmenbeständigkeit), M08-604 (feste Zahl von Abmahnungen).
 - **Falsche Antwort stimmte:** M04-019, M04-205. **Lücken vertauschbar:** M04-121.
-- **Zwei vertretbare Lösungen:** M01-953, M01-998, M02-308, M02-951, M02-952, M02-990, M06-102, M06-104, M06-310.
-- **Lösung stand schon da:** M01-960, M02-309, M03-747, M03-961, M01-603, M06-010, M06-018, M06-306, M07-301, M07-302, M07-309, M07-770, M07-931, M07-960 (Artikel, Bildtext oder Zahl im Text verriet sie).
+- **Zwei vertretbare Lösungen:** M01-953, M01-998, M02-308, M02-951, M02-952, M02-990, M06-102, M06-104, M06-310, M08-203, M08-334, M08-607.
+- **Lösung stand schon da:** M01-960, M02-309, M03-747, M03-961, M01-603, M06-010, M06-018, M06-306, M07-301, M07-302, M07-309, M07-770, M07-931, M07-960, M08-114, M08-202 (Artikel, Bildtext oder Zahl im Text verriet sie).
 - **Maßstab fehlte in der Frage:** M01-965 (5 % Abweichung standen nur in der Lösung).
 - **Richtige Antworten abgelehnt:** M01-774, M01-955, M01-965, M02-207, M02-535, M03-743, M06-017, M06-998, M07-760 (352 von 585 richtig gerundeten Eingaben).
 - **Rechnungen:** In den Paketen F009–F048 stimmten alle Ergebnisse bis auf eine Prozentangabe (M03-119).
@@ -41,6 +42,6 @@ Eine Zeile je Änderung steht in `aenderungen.txt`, der Mangel je Frage in `fund
 - Ob der Zweig am Ende live geht.
 
 ## Noch ungeprüft
-- 56 Pakete: Rest von Modul 08, Fälle, Lehrtext, Katalog, App, Regeln und Werkzeuge.
+- 50 Pakete: Fälle, Lehrtext, Katalog, App, Regeln und Werkzeuge.
 - Punktelisten der offenen Fragen (P-Pakete). Bekannt: M01-733 wertet zwei verschiedene Risiken teils nur einmal, M01-774 wertet nur ganze Paare.
 - Die Zweitprüfung aller geänderten Fragen steht noch aus.
