@@ -540,6 +540,7 @@
     "erklaerungKurz": "Ein Testprotokoll dokumentiert systematisch, dass alle erforderlichen Prüfpunkte durchgeführt wurden. Die 5 genannten Punkte decken Boot, Netzwerk, Peripherie, Software und Berechtigungen ab.",
     "erklaerungLang": "Testprotokolle sind Werkzeuge der Qualitätssicherung und dokumentieren die Abnahme neuer Arbeitsplätze.\n• Zuerst wird der Systemstart überprüft – die technische Grundlage.\n• Dann die Netzwerkintegration – die Verbindung zur Infrastruktur.\n• Dann die Peripherie – die Bedienbarkeit.\n• Dann die notwendige Software – die Arbeitsfähigkeit.\n• Abschließend die Berechtigungen – Sicherheit und Datenschutz.\n• Jeder Punkt wird mit Ergebnis (OK/Fehler) und ggf. Bemerkungen dokumentiert.\nMerke: Die Prüfpunkte folgen einer logischen Reihenfolge und ermöglichen Nachvollziehbarkeit, Fehlerverfolgung und Audit-Sicherheit.",
     "verweis": "Modul 05, Abschnitt 5.2, Beispiel Testprotokoll Büroarbeitsplatz",
+    "tipp": "Gehe den ersten Arbeitstag eines Nutzers durch. Frage bei jedem Schritt: Was muss funktionieren, und wie prüft man das mit Ja oder Nein?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -1090,7 +1091,8 @@
     ],
     "erklaerungKurz": "Stichprobenprüfung ist bei vielen ähnlichen Einheiten wirtschaftlich; Vollprüfung bei kritischen oder hochfehlergefährdeten Objekten notwendig. Häufen sich Fehler in den Stichproben, wird der Prozess korrigiert.",
     "erklaerungLang": "Stichproben lohnen bei großen, gleichartigen Mengen; Vollprüfung bei kritischen, riskanten oder auffälligen Fällen.\n• Stichprobenprüfung reduziert Kosten und ist bei großen, homogenen Mengen wirtschaftlich, z.B. täglich 50 neue Arbeitsplätze mit gleicher Konfiguration — solange der Prozess stabil ist.\n• Sie prüft den Prozess, nicht das Einzelstück: Häufen sich Fehler in den Stichproben, wird die Ursache im Prozess gesucht und abgestellt. Den Umfang zu erhöhen oder auf Vollprüfung zu wechseln sichert nur ab, bis die Ursache behoben ist.\n• Vollprüfung ist notwendig bei kritischen, einmaligen Objekten, z.B. Arbeitsplätzen der Leitungsebene.\n• Ebenso bei sehr hohem Fehlerrisiko.\n• Und bei bereits erkannten Problemen.\nMerke: Im Rothenburg-Beispiel könnte bei Standardarbeitsplätzen eine Stichprobe von 10 % reichen; der Arbeitsplatz der Heimleitung würde zu 100 % geprüft.",
-    "verweis": "Modul 05, Abschnitt 5.1 – Vollprüfung oder Stichprobe"
+    "verweis": "Modul 05, Abschnitt 5.1 – Vollprüfung oder Stichprobe",
+    "tipp": "Wäge ab: Was kostet es, jedes Gerät zu prüfen, und was, wenn ein Fehler durchrutscht? Fällt diese Rechnung für jeden Arbeitsplatz gleich aus?"
   },
   {
     "id": "M05-106",
@@ -1132,7 +1134,8 @@
     ],
     "erklaerungKurz": "Die Check-Phase misst und vergleicht; die Act-Phase standardisiert und verbessert. Dies unterscheidet aktive Verbesserung von reiner Datenerfassung.",
     "erklaerungLang": "Messen und Vergleichen ist Check, Ableiten und Standardisieren ist Act.\n• Check ist die Messphase: Ergebnisse werden erfasst (Fehlerquote gemessen) und mit Zielen verglichen (Ist gegen Soll).\n• Check liefert Informationen, ist aber noch nicht die Verbesserung selbst.\n• Act ist die Optimierungsphase: Auf Basis der Check-Erkenntnisse werden Maßnahmen abgeleitet und standardisiert – Checkliste ergänzen, Prozess als neuen Standard verankern.\n• Dadurch schließt sich der Zyklus, und es folgt ein neuer Plan auf Basis des neuen Standards.\nMerke: Wer nur misst, ist bei Check; wer den Standard ändert, ist bei Act.",
-    "verweis": "Modul 05, Abschnitt 5.2 — PDCA-Zyklus Phasen"
+    "verweis": "Modul 05, Abschnitt 5.2 — PDCA-Zyklus Phasen",
+    "tipp": "Achte auf das Tun: Wird hier etwas geplant, umgesetzt, geprüft oder dauerhaft geändert?"
   },
   {
     "id": "M05-107",
@@ -1375,6 +1378,7 @@
     "erklaerungKurz": "Nach Messung (Check) folgt Act — die Optimierungsphase. Aus der Erkenntnis (4 % Fehler noch zu viel) werden Maßnahmen abgeleitet und umgesetzt.",
     "erklaerungLang": "Nach der Check-Phase (Messung: 4 % Fehlerquote) beginnt sofort die Act-Phase.\n• In Act werden nicht nur die positiven Erkenntnisse gewürdigt (Verbesserung von 8 % auf 4 %), sondern auch die verbleibende Lücke analysiert.\n• Checklisten-Optimierung: Die bestehende Checkliste hat bereits gewirkt (Fehler halbiert), hat aber offensichtlich noch Schwachstellen. Die lassen sich gezielt analysieren und in neue Prüfpunkte oder klarere Formulierungen umwandeln.\n• Schulung und Training: Techniker erhalten zusätzliche Schulung in den Bereichen, in denen Fehler weiterhin vorkommen.\n• Arbeitsumgebung: Möglicherweise sind Abläufe zu optimieren oder die Ausrüstung ist zu verbessern.\n• Nach den Act-Maßnahmen folgt sofort ein neuer Plan, in dem die angepassten Prozesse mit dem neuen Ziel (2 %) geplant werden.\nMerke: Ziel nicht erreicht heißt Act, nicht Aufgeben – eine typische IHK-Praxisaufgabe zum PDCA-Verständnis (IHK = Industrie- und Handelskammer).",
     "verweis": "Modul 05, Abschnitt 5.2 — PDCA-Zyklus und kontinuierliche Verbesserung",
+    "tipp": "Ordne jedes Ereignis im Text einer PDCA-Phase zu; gesucht ist die nächste. Leite die Maßnahmen aus der Lücke zwischen Ist und Ziel ab.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -1697,7 +1701,8 @@
     ],
     "erklaerungKurz": "Ein Zertifikat nach ISO 9001 gilt in der Regel drei Jahre und wird durch jährliche Überwachungsaudits aufrechterhalten. Nach vier Jahren ohne Überwachung ist es abgelaufen — die Werbung ist unzulässig.",
     "erklaerungLang": "Eine Zertifizierung ist kein einmaliger Vorgang, sondern ein Zustand, der bestätigt bleiben muss.\n• Ablauf: Das Unternehmen führt ein Qualitätsmanagementsystem nach ISO 9001 ein, eine akkreditierte Zertifizierungsstelle prüft im externen Audit die Konformität, danach wird das Zertifikat vergeben.\n• Gültigkeitsdauer: in der Regel drei Jahre.\n• Überwachungsaudits: in der Regel jährlich, um die Konformität zu bestätigen. Sie sind Bedingung, nicht Kür.\n• Im Fall hier sind vier Jahre vergangen und nur ein Überwachungsaudit stattgefunden: Das Zertifikat ist abgelaufen, die Werbung führt Kunden in die Irre.\n• Wer weiter damit werben will, durchläuft die Zertifizierung erneut.\nMerke: Das Zertifikat bescheinigt einen geprüften Zustand — es altert, und die Überwachungsaudits sind der Beleg, dass der Zustand noch gilt.",
-    "verweis": "Modul 05, Abschnitt 5.1 – Zertifizierung: Gültigkeitsdauer und Überwachungsaudits"
+    "verweis": "Modul 05, Abschnitt 5.1 – Zertifizierung: Gültigkeitsdauer und Überwachungsaudits",
+    "tipp": "Was bescheinigt ein Zertifikat, und für welchen Stand? Prüfe, ob Zeitablauf oder ausgelassene Audits an seiner Aussagekraft etwas ändern."
   },
   {
     "id": "M05-112",
@@ -1732,7 +1737,8 @@
     ],
     "erklaerungKurz": "Ein Qualitätsmanagementsystem wird an seiner Wirksamkeit gemessen: erfüllte Kundenerwartungen, weniger Fehler und Verschwendung, verankerte kontinuierliche Verbesserung. Die Dokumentation ist Mittel zum Zweck.",
     "erklaerungLang": "Die Frage hinter dem Maßstab lautet: Wozu ist das System da?\n• Die Ziele eines Qualitätsmanagementsystems sind Kundenerwartungen erfüllen, Fehler und Verschwendung minimieren, Vertrauen aufbauen und den kontinuierlichen Verbesserungsprozess verankern.\n• Keines dieser Ziele wird durch die Zahl der Verfahrensanweisungen gemessen.\n• Ein Audit prüft systematisch, ob Prozesse und Ergebnisse den festgelegten Anforderungen entsprechen — und ob diese Anforderungen wirksam sind. Genau dort fällt eine reine Papierlage auf.\n• Brauchbare Maßstäbe wären Fehlerquote, Reklamationen, Wiederholungsaufträge, Durchlaufzeiten oder die Zahl umgesetzter Verbesserungsvorschläge.\nMerke: Dokumentation ist das Mittel, Wirksamkeit ist das Ziel — wer das Mittel zählt, misst den Aufwand statt des Nutzens.",
-    "verweis": "Modul 05, Abschnitt 5.1 – Ziele eines Qualitätsmanagementsystems und Wirksamkeit im Audit"
+    "verweis": "Modul 05, Abschnitt 5.1 – Ziele eines Qualitätsmanagementsystems und Wirksamkeit im Audit",
+    "tipp": "Wozu führt ein Betrieb ein Qualitätsmanagement ein? Prüfe, ob die gezählte Größe etwas über dieses Ziel aussagt."
   },
   {
     "id": "M05-113",
@@ -1825,7 +1831,8 @@
     ],
     "erklaerungKurz": "Vier Arten nach Zeitpunkt: Fehlerverhütung (vorher), Prüfkosten (währenddessen), interne (im Haus) und externe Fehlerkosten (beim Kunden).",
     "erklaerungLang": "Die Reihenfolge ist die eigentliche Aussage: sie zeigt, wie teuer ein Fehler wird, je später er auffällt.\n• Fehlerverhütung und Prüfung sind gewollte, planbare Ausgaben – die beiden Fehlerkostenarten sind Schäden und lassen sich nicht budgetieren.\n• Die Zehnerregel besagt, dass sich die Behebungskosten mit jeder Phase verzehnfachen, in der ein Fehler unentdeckt bleibt.\n• Externe Fehlerkosten enthalten mehr als die Reparatur: Gewährleistung, Kulanz, Vertragsstrafe und den Imageschaden, der sich schlecht beziffern lässt.\nMerke: Wer an der Prüfung spart, bezahlt die Ersparnis bei den externen Fehlerkosten zurück – mit Zinsen.",
-    "verweis": "Modul 05, Abschnitt 5.1 – Qualitätskosten"
+    "verweis": "Modul 05, Abschnitt 5.1 – Qualitätskosten",
+    "tipp": "Ordne nach dem Zeitpunkt: vor dem Fehler, beim Prüfen, nach dem Fund. Beim letzten zählt, ob er vor oder nach der Übergabe auffällt."
   },
   {
     "id": "M05-120",
@@ -1895,7 +1902,8 @@
     ],
     "erklaerungKurz": "Eine Stichprobe genügt bei vielen gleichartigen Einheiten aus einem stabilen Prozess – sie prüft den Prozess, nicht das Einzelstück.",
     "erklaerungLang": "Die Stichprobe schließt von wenigen geprüften Einheiten auf den Prozess, aus dem alle stammen.\n• Voraussetzung: viele gleichartige Einheiten und ein stabiler Ablauf – hier dasselbe Installationsabbild für alle 80 Notebooks.\n• Bei wenigen Einheiten, hohem Risiko oder sicherheitskritischen Geräten wird jedes Stück geprüft (Vollprüfung).\n• Häufen sich Fehler in den Stichproben, ist der Prozess nicht mehr stabil: Er wird korrigiert, statt mehr zu prüfen.\nMerke: Die Stichprobe prüft den Prozess, nicht das Einzelstück.",
-    "verweis": "Modul 05, Abschnitt 5.1 – Vollprüfung oder Stichprobe: die Stichprobe prüft den Prozess"
+    "verweis": "Modul 05, Abschnitt 5.1 – Vollprüfung oder Stichprobe: die Stichprobe prüft den Prozess",
+    "tipp": "Von fünf Geräten wird auf 80 geschlossen. Was muss gelten, damit dieser Schluss erlaubt ist?"
   },
   {
     "id": "M05-122",
@@ -1970,7 +1978,8 @@
     ],
     "erklaerungKurz": "Act heißt: aus dem Check (80 % statt 95 %) lernen – Ursache beheben, als Standard festlegen und den nächsten Zyklus anstoßen.",
     "erklaerungLang": "Die Messung von 80 % gegen das Ziel von 95 % war der Check. In der Act-Phase werden daraus Konsequenzen gezogen.\n• Ursache beheben und standardisieren: Das ergänzte Antragsformular wird zur neuen verbindlichen Vorlage.\n• Neuer Zyklus: Das Ziel ist noch nicht erreicht, also beginnt der Kreislauf mit einem neuen Plan von vorn.\n• Den Anteil erheben und mit dem Ziel vergleichen gehört zum Check und ist bereits geschehen.\n• Ein Abschluss nach der ersten Verbesserung widerspricht dem KVP-Gedanken laufender kleiner Schritte.\n• Vorschläge der Mitarbeitenden abzulehnen widerspricht KVP: Er lebt davon, dass alle Beschäftigten mitwirken.\nMerke: Act = anpassen, standardisieren, neuen Zyklus anstoßen – KVP endet nicht nach einem Durchlauf.",
-    "verweis": "Modul 05, Abschnitt 5.2 – PDCA-Zyklus und KVP"
+    "verweis": "Modul 05, Abschnitt 5.2 – PDCA-Zyklus und KVP",
+    "tipp": "Ordne jeden Schritt einer PDCA-Phase zu und prüfe, ob er zum gemessenen Stand, zur Ursache und zum Ziel passt."
   },
   {
     "id": "M05-124",
@@ -2117,7 +2126,8 @@
     ],
     "erklaerungKurz": "Jeder Arbeitsplatz benötigt ein separates Testprotokoll mit Datum, Techniker-Name, Prüfergebnis und Freigabe. Das ist der Qualitätsnachweis für Audits und Gewährleistung.",
     "erklaerungLang": "Ein gemeinsames Protokoll für alle Arbeitsplätze genügt nicht – jeder braucht sein eigenes.\n• Testprotokolle sind keine Formalie, sondern Rückverfolgbarkeits- und Haftungsdokumente.\n• Im Reklamationsfall muss nachweisbar sein: Wer hat den Arbeitsplatz eingerichtet? Wann? Was wurde geprüft? Wurden alle Kriterien erfüllt? Wer hat freigegeben?\n• Ein gemeinsames Protokoll für 12 Arbeitsplätze erfüllt diese Anforderungen nicht.\n• Auditoren – etwa von Kunden oder Zertifizierungsstellen – erwarten einen Nachweis für JEDEN Arbeitsplatz.\n• Nur so ist bei Qualitätsproblemen klar: Arbeitsplatz 5 war nicht akzeptabel, alle anderen waren es. Ohne Protokolle kann das Unternehmen nicht belegen, welche Arbeitsplätze einwandfrei übergeben wurden.\nMerke: Jeder Arbeitsplatz bekommt sein eigenes Protokoll – gern als Vorlage, aber mit individuellen Daten.",
-    "verweis": "Modul 05, Abschnitt 5.2 — Testprotokoll und Dokumentation"
+    "verweis": "Modul 05, Abschnitt 5.2 — Testprotokoll und Dokumentation",
+    "tipp": "Stelle dir vor, an Platz 7 tritt ein Jahr später ein Fehler auf. Was kann der Betrieb dann belegen?"
   },
   {
     "id": "M05-300",
@@ -2152,7 +2162,8 @@
     ],
     "erklaerungKurz": "Ein Audit ist eine systematische, unabhängige Untersuchung. Im internen Audit prüfen eigene, geschulte Mitarbeiter — aber nicht den eigenen Bereich, sonst prüft man die eigene Betriebsblindheit mit.",
     "erklaerungLang": "Die Fachkunde spricht für ihn, die Unabhängigkeit gegen ihn — und die Unabhängigkeit ist Teil der Definition.\n• Ein Audit ist eine systematische, unabhängige Untersuchung gegen einen Maßstab (Norm, Richtlinie, Vertrag), nicht nach Gefühl.\n• Im internen Audit prüfen geschulte eigene Mitarbeiter, ausdrücklich nicht im eigenen Bereich; im externen Audit prüft eine Zertifizierungsstelle, ein Kunde oder ein Lieferant.\n• Zweck des internen Audits ist, Schwachstellen selbst zu finden, bevor es jemand anderes tut. Wer die eigene Arbeit prüft, übersieht genau das, was er beim Aufbau schon übersehen hat.\n• Die Lösung im Fall: Ein geschulter Kollege aus einem anderen Bereich auditiert das Netzwerk, der Administrator steht als Auskunftgeber bereit.\nMerke: Unabhängigkeit heißt nicht fremd, sondern nicht in eigener Sache.",
-    "verweis": "Modul 05, Abschnitt 5.1 – Audits: internes und externes Audit, Unabhängigkeit der Prüfenden"
+    "verweis": "Modul 05, Abschnitt 5.1 – Audits: internes und externes Audit, Unabhängigkeit der Prüfenden",
+    "tipp": "Was soll ein Audit leisten, das der Alltag nicht leistet? Prüfe daran, wer prüfen darf."
   },
   {
     "id": "M05-301",
@@ -2415,6 +2426,7 @@
     "erklaerungKurz": "Testprotokolle sind essenzielle Beweise für korrekte Qualitätskontrolle. Sie schützen das Unternehmen, ermöglichen Fehleranalyse und sind Audit-Nachweis.",
     "erklaerungLang": "Testprotokolle sind nicht „nett zu haben“, sondern notwendig für ein professionelles Qualitätsmanagementsystem.\n• Qualitätssicherung: Die dokumentierte Abnahme stellt sicher, dass jeder Arbeitsplatz nach gleichen Standards geprüft wird. Das reduziert Fehlerquoten und Benutzer-Frustrationen.\n• Risikomanagement und Haftung: Behauptet ein Benutzer später, der Arbeitsplatz funktioniere nicht, kann das Unternehmen zeigen: „Im Testprotokoll vom XX.XX.XXXX wurde dies und das geprüft und war OK.“ Tritt das Problem jetzt auf, ist es wahrscheinlich nach der Abnahme entstanden. Das stärkt die Position bei unberechtigten Reklamationen.\n• Kontinuierliche Verbesserung: Aus den Testprotokollen lassen sich Trends analysieren („9/10 Fehler sind Netzwerk-Konfiguration“). Das ist die Grundlage für KVP – Fehlerprävention durch verbesserte Checklisten und Schulung (KVP = Kontinuierlicher Verbesserungsprozess).\n• ISO 9001-Konformität und Audits: Die ISO 9001 verlangt Nachweise dafür, dass Prozesse kontrolliert werden; Testprotokolle sind dieser Nachweis (ISO = International Organization for Standardization).\nMerke: Ohne Testprotokolle fehlt im Audit und im Streitfall der Nachweis, dass geprüft wurde.",
     "verweis": "Modul 05, Abschnitt 5.2 — Testprotokoll als QM-Grundinstrument",
+    "tipp": "Frage dich: Wer könnte nach der Abnahme wissen wollen, was geprüft wurde, und was hätte man ohne Protokoll in der Hand?",
     "schluesselbegriffe": {
       "pflicht": [
         [

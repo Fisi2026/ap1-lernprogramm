@@ -12580,6 +12580,7 @@
     "erklaerungKurz": "Eine mehrfache Verzweigung nutzt WENN … DANN, weitere Fälle mit SONST WENN … DANN und den Rest mit SONST; Abschluss mit ENDE WENN.",
     "erklaerungLang": "Bei mehr als zwei Fällen erweitert man die Verzweigung mit 'SONST WENN' (else-if).\n• Zuerst 'WENN note = 1 DANN', dann 'SONST WENN note = 2 DANN'; alle übrigen Fälle fängt der 'SONST'-Zweig ab.\n• Es wird genau der erste zutreffende Zweig ausgeführt; danach springt der Ablauf hinter 'ENDE WENN'.\n• 'SONST WENN' ist ein eigener Baustein und nicht dasselbe wie ein einfaches 'WENN'.\nMerke: 'SONST WENN' hängt weitere Bedingungen an; es läuft nur der erste passende Zweig.",
     "verweis": "Modul 04, Abschnitt 4.6 – Kontrollstrukturen (mehrfache Verzweigung)",
+    "tipp": "Lies die Struktur laut vor: erster Fall, weitere Fälle, alles Übrige. Welche Stelle braucht eine Bedingung, welche nicht?",
     "wissenspunkt": {
       "id": "M04-kontrollstrukturen",
       "naehe": "kern"
@@ -12625,6 +12626,7 @@
     "erklaerungKurz": "Die fußgesteuerte Schleife WIEDERHOLE … BIS prüft die Bedingung erst am Ende, läuft also mindestens einmal.",
     "erklaerungLang": "Die fußgesteuerte Schleife 'WIEDERHOLE … BIS <Bedingung>' (do-while / repeat-until) prüft die Abbruchbedingung erst am Ende.\n• Der Rumpf wird zuerst ausgeführt, dann wird die Bedingung geprüft.\n• Dadurch läuft die Schleife garantiert mindestens einmal – ideal für Eingaben, die mindestens einmal abgefragt werden müssen.\n• Hier wird so lange ein Passwort verlangt, BIS die Eingabe 'geheim' lautet.\nMerke: Fußgesteuert = mindestens ein Durchlauf, weil die Prüfung erst am Ende steht.",
     "verweis": "Modul 04, Abschnitt 4.6 – Kontrollstrukturen (fußgesteuerte Schleife)",
+    "tipp": "Das Passwort muss einmal eingegeben sein, bevor man es prüfen kann. Überlege, wo deshalb die Bedingung steht und wann Schluss ist.",
     "wissenspunkt": {
       "id": "M04-kontrollstrukturen",
       "naehe": "kern"
@@ -12913,6 +12915,7 @@
     "erklaerungKurz": "Die WIEDERHOLE-BIS-Schleife verdoppelt zahl in jedem Durchlauf, bis der Wert größer als 20 ist.",
     "erklaerungLang": "In dieser fußgesteuerten Schleife wird der Rumpf mindestens einmal ausgeführt, bevor die Abbruchbedingung geprüft wird.\n• zahl startet bei 1, wird ausgegeben und danach verdoppelt: 1→2, 2→4, 4→8, 8→16, 16→32.\n• Erst wenn zahl = 32 erreicht ist, wird die Bedingung zahl > 20 wahr und die Schleife bricht ab.\nMerke: Fußgesteuert prüft erst am Ende – deshalb wird auch der Wert 32 noch erzeugt, obwohl die Grenze bei 20 liegt.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: WIEDERHOLE-BIS-Schleife",
+    "tipp": "Halte die Reihenfolge ein: erst ausgeben, dann verdoppeln, dann prüfen. Die Bedingung am Ende sagt, wann aufgehört wird.",
     "wissenspunkt": {
       "id": "M04-schreibtischtest",
       "naehe": "kern"
@@ -12975,6 +12978,7 @@
     "erklaerungKurz": "Der Algorithmus sucht durch Vergleich mit dem bisherigen Minimum den kleinsten Wert der Liste.",
     "erklaerungLang": "Die Schleife sucht das Minimum einer Liste und liefert 2.\n• min wird zunächst mit dem ersten Listenelement (7) initialisiert.\n• Für i=2 bis 5 wird geprüft, ob Liste[i] kleiner als min ist.\n• Bei i=2 (Wert 3) trifft dies zu, min wird auf 3 gesetzt. Bei i=3 (Wert 9) trifft es nicht zu, min bleibt 3. Bei i=4 (Wert 2) trifft es zu, min wird auf 2 gesetzt. Bei i=5 (Wert 5) trifft es nicht zu.\n• Das Endergebnis ist min=2.\nMerke: Ein Minimum sucht man, indem man den Startwert mit jedem weiteren Element vergleicht und bei Bedarf verkleinert.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest",
+    "tipp": "Merke dir nur einen Wert, das bisherige Minimum. Tausche ihn nur aus, wenn das neue Element kleiner ist.",
     "wissenspunkt": {
       "id": "M04-schreibtischtest",
       "naehe": "kern"
@@ -13037,6 +13041,7 @@
     "erklaerungKurz": "Der Algorithmus sucht durch Vergleich mit dem bisherigen Maximum den größten Wert der Liste.",
     "erklaerungLang": "Die Schleife sucht das Maximum einer Liste und liefert 10.\n• max wird zunächst mit dem ersten Listenelement (4) initialisiert.\n• Für i = 2 bis 5 wird geprüft, ob Liste[i] größer als max ist.\n• i=2 (Wert 8): trifft zu → max wird 8. i=3 (Wert 3): trifft nicht zu. i=4 (Wert 10): trifft zu → max wird 10. i=5 (Wert 6): trifft nicht zu.\n• Das Endergebnis ist max = 10.\nMerke: Ein Maximum sucht man, indem man den Startwert mit jedem weiteren Element vergleicht und bei Bedarf ersetzt.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest",
+    "tipp": "Merke dir nur einen Wert, das bisherige Maximum. Starte mit dem ersten Element und beginne den Vergleich beim zweiten.",
     "wissenspunkt": {
       "id": "M04-schreibtischtest",
       "naehe": "kern"
@@ -13166,6 +13171,7 @@
     "erklaerungKurz": "Mit DIV und MOD werden die Ziffern der Zahl 173 einzeln extrahiert.",
     "erklaerungLang": "Mit MOD und DIV werden die Ziffern einer Zahl einzeln herausgelöst – hier in umgekehrter Reihenfolge.\n• zahl MOD 10 liefert in jedem Durchlauf die letzte Ziffer, die ausgegeben wird.\n• zahl DIV 10 entfernt diese Ziffer aus der Zahl.\n• Bei zahl = 173: zuerst rest = 3 und zahl = 17, danach rest = 7 und zahl = 1, zuletzt rest = 1 und zahl = 0.\n• Ausgegeben werden die Ziffern somit rückwärts: 3, 7, 1.\nMerke: MOD (Rest der Ganzzahldivision) liefert die letzte Ziffer, DIV (ganzzahliger Quotient) schneidet sie ab.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Ganzzahldivision und Modulo",
+    "tipp": "MOD 10 liefert die letzte Ziffer, DIV 10 schneidet sie ab. Rechne im nächsten Durchlauf mit der gekürzten Zahl weiter.",
     "wissenspunkt": {
       "id": "M04-schreibtischtest",
       "naehe": "kern"
@@ -13223,6 +13229,7 @@
     "erklaerungKurz": "Nach dem Euklid-Verfahren wird der ggT von 24 und 18 durch wiederholtes Subtrahieren berechnet.",
     "erklaerungLang": "Die Schleife berechnet den größten gemeinsamen Teiler (ggT) durch fortlaufendes Subtrahieren und liefert 6.\n• Solange a und b ungleich sind, wird vom größeren Wert der kleinere abgezogen.\n• Zu Beginn ist a=24, b=18, also a>b: a wird zu 24-18=6.\n• Danach ist a=6, b=18, also b>a: b wird zu 18-6=12.\n• Danach ist a=6, b=12, also b>a: b wird zu 12-6=6.\n• Nun sind a und b beide 6, die Schleife endet – der ggT ist somit 6.\nMerke: Der ggT nach dem Subtraktionsverfahren zieht wiederholt den kleineren vom größeren Wert ab, bis beide gleich sind.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Euklidischer Algorithmus",
+    "tipp": "Ziehe immer den kleineren Wert vom größeren ab, der andere bleibt stehen. Schluss ist, wenn beide gleich sind.",
     "wissenspunkt": {
       "id": "M04-schreibtischtest",
       "naehe": "kern"
@@ -13365,6 +13372,7 @@
     "erklaerungKurz": "Die Fibonacci-Folge wird durch fortlaufendes Vertauschen und Addieren der Variablen a und b erzeugt.",
     "erklaerungLang": "Die Schleife erzeugt die Fibonacci-Folge, bei der jeder Wert die Summe der beiden vorherigen ist.\n• Vor jeder Änderung wird der aktuelle Wert von a ausgegeben.\n• Danach wird a der bisherige Wert von b zugewiesen, und b erhält die Summe aus dem alten a (temp) und dem alten b.\n• So entsteht die Folge 0, 1, 1, 2, 3, 5.\nMerke: In der Fibonacci-Folge gilt: neuer Wert = Summe der beiden Vorgänger.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Fibonacci-Folge",
+    "tipp": "Achte auf die Reihenfolge: Ausgegeben wird a vor der Änderung. Die Hilfsvariable merkt sich das alte a für die Summe.",
     "wissenspunkt": {
       "id": "M04-schreibtischtest",
       "naehe": "kern"
@@ -13422,6 +13430,7 @@
     "erklaerungKurz": "Die Quersumme von 456 wird durch schrittweises Extrahieren der Ziffern mit MOD und DIV berechnet.",
     "erklaerungLang": "Die Schleife bildet die Quersumme einer Zahl mit MOD und DIV und liefert 15.\n• zahl MOD 10 liefert je Durchlauf die letzte Ziffer, die zur laufenden summe addiert wird.\n• zahl DIV 10 entfernt die Ziffer anschließend.\n• Bei zahl = 456: zuerst ziffer = 6, summe = 6, zahl = 45. Danach ziffer = 5, summe = 11, zahl = 4. Zuletzt ziffer = 4, summe = 15, zahl = 0.\n• Weil zahl nun 0 ist, endet die Schleife mit dem Ergebnis summe = 15.\nMerke: Quersumme = alle Ziffern aufaddieren; MOD 10 holt die Ziffer, DIV 10 kürzt die Zahl.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Quersummenberechnung",
+    "tipp": "Je Durchlauf drei Schritte: letzte Ziffer holen, zur Summe zählen, Zahl kürzen. Trage erst danach die Werte ein.",
     "wissenspunkt": {
       "id": "M04-schreibtischtest",
       "naehe": "kern"
@@ -13484,6 +13493,7 @@
     "erklaerungKurz": "Der laufende Mittelwert wird nach jedem neu hinzugefügten Wert der Liste neu berechnet.",
     "erklaerungLang": "Die Schleife berechnet nach jedem Wert den laufenden Mittelwert (summe geteilt durch die Anzahl i).\n• Bei i=1 ergibt sich summe=10, mittelwert=10.\n• Bei i=2 summe=30, mittelwert=15.\n• Bei i=3 summe=60, mittelwert=20.\n• Bei i=4 summe=100, mittelwert=25.\nMerke: Der laufende Mittelwert ist die bisherige Summe geteilt durch die Anzahl der bisher betrachteten Werte.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Mittelwertberechnung",
+    "tipp": "Mittelwert = Summe der bisherigen Werte geteilt durch ihre Anzahl. Der Teiler wächst mit jedem Durchlauf.",
     "wissenspunkt": {
       "id": "M04-schreibtischtest",
       "naehe": "kern"
@@ -13541,6 +13551,7 @@
     "erklaerungKurz": "Beim Sortierdurchlauf werden benachbarte Listenelemente mithilfe einer Hilfsvariable vertauscht, wenn sie in falscher Reihenfolge stehen.",
     "erklaerungLang": "Der Durchlauf zeigt einen Schritt des Sortierens durch paarweises Vergleichen und Tauschen.\n• i=1: Liste[1]=5 wird mit Liste[2]=2 verglichen; da 5>2, werden die Werte über die Hilfsvariable temp vertauscht → Liste = [2,5,8,1].\n• i=2: Liste[2]=5 wird mit Liste[3]=8 verglichen; da 5 nicht größer als 8 ist, kein Tausch.\n• i=3: Liste[3]=8 wird mit Liste[4]=1 verglichen; da 8>1, werden die Werte vertauscht → Liste = [2,5,1,8].\nMerke: Beim Vertauschen sichert eine Hilfsvariable (temp) den ersten Wert, bevor er überschrieben wird.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Sortieralgorithmen (Tauschprinzip)",
+    "tipp": "Vergleiche immer nur zwei Nachbarn. Arbeite im nächsten Durchlauf mit der schon geänderten Liste weiter, nicht mit der alten.",
     "wissenspunkt": {
       "id": "M04-schreibtischtest",
       "naehe": "kern"
@@ -13686,6 +13697,7 @@
     "erklaerungKurz": "Die verschachtelte WENN-Anweisung unterscheidet zwischen ungeraden Zahlen, durch 4 teilbaren Zahlen und übrigen geraden Zahlen.",
     "erklaerungLang": "Die verschachtelte Prüfung teilt die Zahlen mit MOD in drei Fälle ein: ungerade, gerade und durch 4 teilbar.\n• Zuerst wird geprüft, ob i gerade ist (i MOD 2 = 0). Ist das nicht der Fall, wird 'ungerade' ausgegeben (i = 1, 3, 5).\n• Ist i gerade, wird zusätzlich geprüft, ob i durch 4 teilbar ist (i MOD 4 = 0).\n• Trifft das zu, wird 'durch 4 teilbar' ausgegeben (i = 4); sonst 'gerade' (i = 2, 6).\nMerke: MOD 2 unterscheidet gerade/ungerade, MOD 4 prüft die Teilbarkeit durch 4.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Verschachtelte Bedingungen",
+    "tipp": "Prüfe von außen nach innen: erst den Rest bei 2, und nur wenn er 0 ist, den Rest bei 4.",
     "wissenspunkt": {
       "id": "M04-schreibtischtest",
       "naehe": "kern"
@@ -13972,6 +13984,7 @@
     "erklaerungKurz": "Buchungen gehen in beide Richtungen mehrfach: m : n. Trainer und Raum gibt es je Kurs genau einmal, sie bedienen aber viele Kurse: 1 : n.",
     "erklaerungLang": "Beziehungen werden nach der Anzahl der Partner auf jeder Seite bewertet: 1 : n oder m : n.\n• Teilnehmer und Kurs: mehrere Kurse je Teilnehmer, mehrere Teilnehmer je Kurs, also m : n.\n• Trainer und Raum: je Kurs genau einer, aber für viele Kurse genutzt, also 1 : n (1 an Trainer bzw. Raum, n an Kurs).\n• Trainer und Raum werden als neue Entitäten ergänzt; der Trainer erhält den Schlüssel TrainerNr.\nMerke: Genau einer je Kurs, viele Kurse je Partner: 1 : n.",
     "verweis": "Modul 04, Abschnitt 4.8 – ER-Modell (Entity-Relationship-Modell)",
+    "tipp": "Lies jede Beziehung in beide Richtungen: Wie viele B gehören zu einem A, und wie viele A zu einem B?",
     "wichtigkeit": {
       "ap1": 0,
       "ap2": 3,
@@ -14067,6 +14080,7 @@
     "erklaerungKurz": "Min-Max zählt, wie oft EIN Datensatz an der Beziehung teilnimmt: Ein Fahrer an 0 bis n Touren, eine Tour an genau einem Haupt- und höchstens einem Ersatzfahrer.",
     "erklaerungLang": "In der Min-Max-Schreibweise gibt (min,max) an, wie oft ein einzelner Datensatz an der Beziehung teilnimmt.\n• Fahrer – „fährt“ – Tour: jede Tour hat genau einen Hauptfahrer (1,1), ein Fahrer fährt keine bis beliebig viele Touren (0,n).\n• Fahrer – „vertritt“ – Tour: höchstens ein Ersatzfahrer je Tour (0,1), ein Fahrer vertritt (0,n) Touren.\n• Zwei verschiedene Beziehungen zwischen denselben Entitäten brauchen zwei benannte Kanten.\nMerke: Min-Max beschreibt immer die Sicht eines Datensatzes auf die Beziehung.",
     "verweis": "Modul 04, Abschnitt 4.8 – ER-Modell (Entity-Relationship-Modell)",
+    "tipp": "Frage für einen einzelnen Fahrer und für eine einzelne Tour: Wie oft kommt er oder sie in dieser Beziehung mindestens und höchstens vor?",
     "wichtigkeit": {
       "ap1": 0,
       "ap2": 3,
@@ -14302,6 +14316,7 @@
     "erklaerungKurz": "SONST WENN prüft weitere Bedingungen, falls die vorherigen nicht zutrafen; der letzte SONST-Zweig fängt alle übrigen Fälle ab.",
     "erklaerungLang": "Bei mehr als zwei sich gegenseitig ausschließenden Fällen setzt man die Kette mit SONST WENN fort, statt mehrere unabhängige WENN-Blöcke zu verwenden.\n• Erst wenn punkte >= 90 nicht zutrifft, wird die nächste Bedingung punkte >= 75 geprüft.\n• Der abschließende SONST-Zweig ohne eigene Bedingung fängt alle restlichen Fälle (hier: unter 75 Punkten) ab und weist 'ausreichend' zu.\nMerke: SONST WENN bildet eine Kette, in der nur der erste zutreffende Zweig läuft; SONST fängt den Rest.",
     "verweis": "Modul 04, Abschnitt 4.6 – Kontrollstrukturen (Mehrfachverzweigung)",
+    "tipp": "Lies das Gerüst laut vor. Welcher Fall braucht noch eine eigene Bedingung, welcher fängt alles Übrige auf?",
     "wissenspunkt": {
       "id": "M04-kontrollstrukturen",
       "naehe": "kern"
@@ -14348,6 +14363,7 @@
     "erklaerungKurz": "Eine äußere und eine innere FÜR-Schleife erzeugen zusammen alle Kombinationen von i und j für die Multiplikationstabelle.",
     "erklaerungLang": "Zwei verschachtelte Zählschleifen erzeugen das kleine Einmaleins.\n• Für jede Zahl i der äußeren Schleife (1 bis 10) durchläuft die innere Schleife alle Werte von j (1 bis 10) und gibt jeweils das Produkt i * j aus.\n• Weil für beide Schleifen die Anzahl der Durchläufe feststeht, ist die Zählschleife FÜR für beide Ebenen richtig.\n• Insgesamt entstehen 10 * 10 = 100 Ausgaben – das gesamte kleine Einmaleins.\nMerke: Verschachtelte FÜR-Schleifen kombinieren jeden Wert der äußeren mit jedem der inneren Schleife.",
     "verweis": "Modul 04, Abschnitt 4.6 – Kontrollstrukturen (verschachtelte Schleifen)",
+    "tipp": "Die innere Schleife läuft je äußerem Wert ganz durch. Welche Schleifenart passt bei fester Anzahl, und was steht in einer Einmaleins-Tabelle?",
     "wissenspunkt": {
       "id": "M04-kontrollstrukturen",
       "naehe": "kern"
@@ -14581,6 +14597,7 @@
     "erklaerungKurz": "maximum wird immer dann aktualisiert, wenn das aktuelle Feldelement größer als der bisherige Maximalwert ist.",
     "erklaerungLang": "Die Variable maximum wird zunächst mit dem ersten Feldelement werte[0] initialisiert und dann bei jedem größeren Element aktualisiert.\n• Bei jedem weiteren Element wird geprüft, ob werte[i] > maximum gilt; ist das der Fall, wird maximum auf werte[i] gesetzt.\n• Die umgekehrte Bedingung werte[i] < maximum würde stattdessen das Minimum ermitteln.\n• maximum = i würde fälschlich den Index statt des Wertes speichern.\nMerke: Maximum-Suche = Startwert setzen und bei jedem größeren Element ersetzen (> für Maximum, < für Minimum).",
     "verweis": "Modul 04, Abschnitt 4.6 – Algorithmen (Minimum-/Maximumsuche)",
+    "tipp": "Wann muss der Merker geändert werden, und was soll er sich dann merken: die Stelle im Feld oder den Inhalt?",
     "wissenspunkt": {
       "id": "M04-kontrollstrukturen",
       "naehe": "kern"
@@ -14674,6 +14691,7 @@
     "erklaerungKurz": "Die fußgesteuerte Schleife WIEDERHOLE...BIS läuft mindestens einmal und endet, sobald die BIS-Bedingung erfüllt ist – hier also, sobald eine gültige Zahl (1 bis 100) eingegeben wurde.",
     "erklaerungLang": "Weil mindestens eine Eingabe erfolgen muss, bevor sie geprüft werden kann, eignet sich die fußgesteuerte Schleife WIEDERHOLE...BIS.\n• Bei einer ungültigen Eingabe (WENN zahl < 1 ODER zahl > 100) wird eine Fehlermeldung ausgegeben.\n• Hinter dem Schlüsselwort BIS steht die Abbruchbedingung: WIEDERHOLE...BIS wiederholt so lange, BIS die Bedingung wahr wird.\n• Damit die Schleife bei einer gültigen Eingabe endet, muss dort die Gültigkeitsbedingung 'zahl >= 1 UND zahl <= 100' stehen.\nMerke: Bei WIEDERHOLE...BIS ist die Bedingung die Abbruch-Bedingung – sie muss bei gültiger Eingabe wahr werden.",
     "verweis": "Modul 04, Abschnitt 4.6 – Eingabevalidierung",
+    "tipp": "Die Meldung erscheint bei ungültiger Eingabe, das Ende der Schleife kommt bei gültiger. Die beiden Bedingungen sind Gegenteile.",
     "wissenspunkt": {
       "id": "M04-kontrollstrukturen",
       "naehe": "kern"
@@ -15465,6 +15483,7 @@
     "erklaerungKurz": "route print zeigt die Routingtabelle, getmac die MAC-Adressen, nbtstat -a die NetBIOS-Namen eines Zielrechners.",
     "erklaerungLang": "Diese Windows-Befehle liefern Routing-Informationen, MAC-Adressen und NetBIOS-Namen.\n• route print: zeigt alle bekannten Netzwerkziele, Gateways und Metriken des lokalen Rechners.\n• getmac: liefert die physischen MAC-Adressen der Netzwerkadapter, z. B. für DHCP-Reservierungen.\n• nbtstat -a <Name>: fragt per NetBIOS-Namen die Namenstabelle eines Remote-Systems ab und zeigt dessen registrierte NetBIOS-Namen und Dienste (nbtstat -A würde stattdessen eine IP-Adresse verwenden).\nMerke: Bei nbtstat gilt – -a fragt per Name ab, -A per IP-Adresse.",
     "verweis": "Modul 04, Abschnitt 4.5 – Konsolenbefehle",
+    "tipp": "Die Befehlsnamen sind englische Kürzel zum Gesuchten. Überlege je Aufgabe: Welches Werkzeug, welche Aktion oder welcher Schalter, welches Ziel?",
     "wissenspunkt": {
       "id": "M04-netzbefehle",
       "naehe": "kern"
@@ -15552,6 +15571,7 @@
     "erklaerungKurz": "sfc /scannow repariert Systemdateien, chkdsk /f behebt Datenträgerfehler, gpupdate /force lädt Gruppenrichtlinien sofort neu.",
     "erklaerungLang": "Diese Windows-Befehle reparieren Systemdateien, prüfen Datenträger und erneuern Gruppenrichtlinien.\n• sfc /scannow: durchsucht alle geschützten Systemdateien und ersetzt beschädigte Versionen aus dem Cache.\n• chkdsk C: /f: prüft das angegebene Laufwerk auf Dateisystemfehler und korrigiert sie (bei einem Systemlaufwerk meist erst nach Neustart); der Zusatz /r prüft zusätzlich auf fehlerhafte Sektoren.\n• gpupdate /force: erzwingt, dass alle Gruppenrichtlinien sofort neu vom Domänencontroller angewendet werden.\nMerke: sfc = Systemdateien, chkdsk = Datenträger, gpupdate /force = Gruppenrichtlinien sofort anwenden.",
     "verweis": "Modul 04, Abschnitt 4.5 – Konsolenbefehle",
+    "tipp": "Die Befehle sind Kürzel aus englischen Wörtern zur Aufgabe. Überlege je Werkzeug, welcher Schalter das Reparieren oder Erzwingen auslöst.",
     "wissenspunkt": {
       "id": "M04-windows-system",
       "naehe": "kern"
@@ -15654,6 +15674,7 @@
     "erklaerungKurz": "ss -tulpen zeigt lauschende Ports mit Prozess, traceroute verfolgt den Paketweg, dig fragt DNS-Einträge gezielt ab.",
     "erklaerungLang": "Diese Linux-Befehle zeigen offene Sockets, den Netzwerkpfad und DNS-Details.\n• ss -tulpen: kombiniert die Optionen -t (TCP), -u (UDP), -l (nur lauschende Sockets), -p (zugehöriger Prozess), -e (erweiterte Infos) und -n (numerisch statt Namensauflösung) und ersetzt das ältere netstat unter modernen Linux-Distributionen.\n• traceroute: zeigt analog zu tracert unter Windows alle Router-Hops auf dem Weg zum Ziel.\n• dig: das unter Linux übliche, detaillierte Werkzeug zur DNS-Abfrage – liefert u. a. Resource Records, TTL (Time To Live) und den zuständigen Nameserver; alternativ ist auch nslookup nutzbar.\nMerke: ss = Sockets/Ports, traceroute = Pfad, dig = detaillierte DNS-Abfrage.",
     "verweis": "Modul 04, Abschnitt 4.5 – Konsolenbefehle",
+    "tipp": "ss: Jeder Schalter ist ein Buchstabe für TCP, UDP, lauschend, Prozess und numerisch. Danach: Weg verfolgen und Namen abfragen.",
     "wissenspunkt": {
       "id": "M04-netzbefehle",
       "naehe": "kern"
@@ -15706,6 +15727,7 @@
     "erklaerungKurz": "nmcli device status, nmcli connection show und nmcli device show eth0 liefern Geräte-, Profil- und Detailinformationen des NetworkManager.",
     "erklaerungLang": "nmcli ist die Kommandozeilenschnittstelle des NetworkManager unter Linux.\n• nmcli device status (Kurzform nmcli d): zeigt alle Netzwerkgeräte mit Typ, Status und zugeordnetem Verbindungsprofil.\n• nmcli connection show: listet alle gespeicherten Verbindungsprofile, egal ob sie aktiv sind oder nicht.\n• nmcli device show eth0: liefert detaillierte Informationen zu genau dieser Schnittstelle, u. a. IP-Adresse, MAC-Adresse und DNS-Server.\nMerke: nmcli steuert Netzwerkgeräte und -profile über die Konsole.",
     "verweis": "Modul 04, Abschnitt 4.5 – Konsolenbefehle",
+    "tipp": "Alle drei Befehle haben denselben Aufbau: Werkzeug, dann Gerät oder Verbindung (englisch), dann was damit geschehen soll.",
     "wissenspunkt": {
       "id": "M04-netzbefehle",
       "naehe": "kern"
@@ -15843,6 +15865,7 @@
     "erklaerungKurz": "mkdir -p legt Verzeichnisbäume an, mv verschiebt Dateien, grep durchsucht Dateien nach einem Suchbegriff, mit -r auch ganze Verzeichnisbäume.",
     "erklaerungLang": "Diese Linux-Befehle legen Verzeichnisse an, verschieben Dateien und durchsuchen Inhalte.\n• mkdir -p: erzeugt das Zielverzeichnis samt aller fehlenden übergeordneten Verzeichnisse in einem Schritt, ohne Fehler, falls Teile bereits existieren.\n• mv: verschiebt (oder benennt) eine Datei bzw. ein Verzeichnis; hier wird bericht.txt in den neuen Projektordner verschoben.\n• grep: durchsucht eine Datei nach einem Suchmuster und gibt alle passenden Zeilen aus – essenziell für die Fehlersuche in Logdateien. Die Option -r braucht man erst, wenn ein ganzes VERZEICHNIS durchsucht werden soll; bei einer einzelnen Datei ist sie überflüssig.\nMerke: mkdir -p = Pfad anlegen, mv = verschieben/umbenennen, grep = suchen (mit -r durch ganze Verzeichnisse).",
     "verweis": "Modul 04, Abschnitt 4.5 – Konsolenbefehle",
+    "tipp": "Die Befehle sind englische Kürzel fürs Tun. Denke beim Anlegen an fehlende Oberordner und beim Suchen an die Reihenfolge von Muster und Datei.",
     "wissenspunkt": {
       "id": "M04-linux-shell",
       "naehe": "kern"
@@ -15938,6 +15961,7 @@
     "erklaerungKurz": "ps aux listet alle Prozesse, kill -9 beendet einen Prozess erzwungen per SIGKILL, systemctl status zeigt den Dienststatus.",
     "erklaerungLang": "Diese Linux-Befehle listen Prozesse, beenden sie und zeigen Dienstzustände.\n• ps aux: zeigt alle laufenden Prozesse aller Benutzer (a), auch ohne Terminal (x), im erweiterten Format (u) mit PID, CPU- und Speicherauslastung.\n• kill -9 <PID>: sendet das Signal SIGKILL, das den Prozess sofort und ohne Möglichkeit zum Aufräumen beendet – im Gegensatz zum sanfteren SIGTERM (Standard bei kill ohne Signalnummer).\n• systemctl status <Dienst>: zeigt bei systemd-basierten Distributionen den Zustand eines Dienstes (aktiv, inaktiv, fehlgeschlagen) sowie die letzten Logeinträge; der Dienstname für SSH lautet je nach Distribution sshd oder ssh.\nMerke: ps aux findet Prozesse, kill -9 erzwingt das Beenden (SIGKILL), systemctl status prüft Dienste.",
     "verweis": "Modul 04, Abschnitt 4.5 – Konsolenbefehle",
+    "tipp": "Drei Werkzeuge: Prozesse auflisten, Signal an eine PID senden, Dienst über systemd abfragen. SIGKILL hat eine feste Nummer.",
     "wissenspunkt": {
       "id": "M04-linux-shell",
       "naehe": "kern"
@@ -16095,6 +16119,7 @@
     "erklaerungKurz": "GROUP BY bildet je Standort eine Gruppe, COUNT zählt deren Zeilen.",
     "erklaerungLang": "Zählen je Gruppe braucht eine Aggregatfunktion und GROUP BY.\n• WHERE Status = 'offen' filtert zuerst die Zeilen, bevor gruppiert wird.\n• GROUP BY Standort bildet je Standort eine Gruppe; COUNT(*) zählt die Zeilen jeder Gruppe.\n• Die Spalte Standort steht im SELECT, weil sie nach GROUP BY gruppiert ist.\nMerke: Spalte plus COUNT im SELECT, die Spalte auch in GROUP BY.",
     "verweis": "Modul 04, Abschnitt 4.8 – SQL-Abfragen (AP2)",
+    "tipp": "Drei Schritte: erst die passenden Zeilen filtern, dann je Standort zusammenfassen, dann die Zeilen jeder Gruppe zählen.",
     "wichtigkeit": {
       "ap1": 0,
       "ap2": 3,
@@ -16258,6 +16283,7 @@
     "erklaerungKurz": "Zeile 2 begrenzt die Schleife auf 4 statt auf 5, wodurch der letzte Summand fehlt.",
     "erklaerungLang": "Der Fehler ist ein klassischer Off-by-one-Fehler an der Schleifengrenze.\n• Richtig sind bereits: die Initialisierung summe = 0 (Zeile 1), das Aufsummieren durch Addition (Zeile 3) und die Ausgabe (Zeile 4).\n• Der Fehler steht in Zeile 2: 'FÜR i = 1 BIS 4' läuft nur über die Werte 1, 2, 3 und 4 und liefert die Summe 10 statt der geforderten 15.\n• Damit die Zahl 5 einbezogen wird, muss die Schleife bis 5 laufen: 'FÜR i = 1 BIS 5'.\nMerke: Ein Off-by-one-Fehler ist eine um eins zu kurze oder zu lange Schleifengrenze.",
     "verweis": "Modul 04, Abschnitt 4.7 – Fehler im Pseudocode finden: Zählschleifen (FOR-Schleife) und Schleifengrenzen",
+    "tipp": "Spiele die Schleife durch und schreibe die Summe nach jedem Durchlauf auf. Vergleiche das Ende mit dem Sollwert.",
     "wissenspunkt": {
       "id": "M04-programmfehler",
       "naehe": "kern"
@@ -16290,6 +16316,7 @@
     "erklaerungKurz": "Zeile 4 weist im Fall a > b fälschlich maximum = b statt maximum = a zu.",
     "erklaerungLang": "Der Fehler ist eine vertauschte Zuweisung innerhalb der Verzweigung.\n• Richtig sind: die Bedingung 'WENN a > b DANN' (Zeile 3) und der SONST-Zweig (Zeile 6), der bei a <= b korrekt maximum = b setzt.\n• Der Fehler steht in Zeile 4: Wenn a > b zutrifft (hier 15 > 8), müsste der größere Wert a zugewiesen werden, also 'maximum = a'.\n• Stattdessen steht dort 'maximum = b', wodurch fälschlich 8 statt 15 ausgegeben wird.\nMerke: Im DANN-Zweig von 'a > b' muss maximum = a stehen – sonst liefert die Verzweigung den falschen Wert.",
     "verweis": "Modul 04, Abschnitt 4.7 – Fehler im Pseudocode finden: Bedingte Anweisungen (WENN-DANN-SONST) und Zuweisungen",
+    "tipp": "Führe das Programm mit den angegebenen Werten aus. Welcher Zweig wird genommen, und was steht danach in der Ausgabe?",
     "wissenspunkt": {
       "id": "M04-programmfehler",
       "naehe": "kern"
@@ -16472,6 +16499,7 @@
     "erklaerungKurz": "Gekürztes Budget 64.000 €, Kosten 78.000 € – es müssen 14.000 € eingespart werden (nur Kannkriterien sind verhandelbar).",
     "erklaerungLang": "Wird das Budget gekürzt, müssen Anforderungen mit mindestens dem Differenzbetrag gestrichen werden.\n• Kosten: 30.000 € + 26.000 € + 12.000 € + 10.000 € = 78.000 €\n• Budget: 80.000 € · 0,80 = 64.000 €\n• Einsparung: 78.000 € − 64.000 € = 14.000 €\n• Typischer Fehler: Wer die Kürzung vergisst, sieht 2.000 € Spielraum statt 14.000 € Einsparbedarf.\nMerke: Gestrichen werden nur Kannkriterien, Musskriterien bleiben im Lastenheft.",
     "verweis": "Modul 04, Abschnitt 4.1 – Lastenheft vs. Pflichtenheft",
+    "tipp": "Gekürztes Budget = Budget mal (100 % minus Kürzung). Zähle dann alle Kriterien zusammen, auch die Kannkriterien, und vergleiche.",
     "wissenspunkt": {
       "id": "M04-abnahme-aenderung",
       "naehe": "kern"
@@ -16514,6 +16542,7 @@
     "erklaerungKurz": "6 Arbeitsplätze · 3 h = 18 h; 18 h · 85 € = 1.530 € Mehrpreis.",
     "erklaerungLang": "Nach der Freigabe läuft jede Erweiterung über einen Änderungsantrag mit eigenem Mehrpreis.\n• Zusätzliche Stunden: 6 · 3 = 18 h\n• Mehrpreis: 18 h · 85 €/h = 1.530 €\n• Typischer Fehler: Wer alle 46 Arbeitsplätze statt der sechs zusätzlichen rechnet, erhält 11.730 € statt 1.530 €.\nMerke: Mehrpreis = zusätzliche Menge · Stunden je Einheit · Stundensatz.",
     "verweis": "Modul 04, Abschnitt 4.1 – Lastenheft vs. Pflichtenheft",
+    "tipp": "Zusätzliche Stunden = weitere Arbeitsplätze mal Stunden je Platz. Mehrpreis = diese Stunden mal Stundensatz. Die 40 Plätze zählen nicht mit.",
     "wissenspunkt": {
       "id": "M04-abnahme-aenderung",
       "naehe": "kern"
