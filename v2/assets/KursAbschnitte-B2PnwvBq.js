@@ -1,4 +1,4 @@
-import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{r as t,t as n}from"./jsx-runtime-BxN1YdH5.js";import{B as r,F as i,L as a,P as o,R as s,z as c}from"./index-Dtz1PyUZ.js";import{a as l,n as u}from"./spickzettel-CP8rRsYb.js";var d=e(t(),1),f=/(`[^`]+`)|\[([^\]]+)\]\(([^)\s]*)\)|<br\s*\/?>|<strong>(.*?)<\/strong>/g;function p(e){let t=/^#(\d)(\d)-/.exec(e);return t?`${t[1]}.${t[2]}`:null}function m(e){let t=[],n=0;f.lastIndex=0;for(let r=f.exec(e);r;r=f.exec(e))if(r.index>n&&t.push(...l(e.slice(n,r.index))),n=r.index+r[0].length,r[1]!==void 0)t.push({art:`code`,text:r[1].slice(1,-1)});else if(r[2]!==void 0){let e=r[3]??``;e.startsWith(`#`)?t.push({art:`link`,text:r[2],href:e,abschnitt:p(e)}):t.push({art:`text`,text:r[2]})}else r[4]===void 0?t.push({art:`umbruch`}):t.push({art:`fett`,text:r[4]});return n<e.length&&t.push(...l(e.slice(n))),t}var h=/\s*\{#[^}]*\}\s*$/;function g(e,t){let n=/^(\d)\.(\d)\s/.exec(e);return t===2&&n?`kurs-${n[1]}-${n[2]}`:null}function _(e){let t=e.map(e=>e.trim().replace(/^\|/,``).replace(/\|\s*$/,``).split(`|`).map(e=>e.trim()));return{art:`tabelle`,kopf:(t[0]??[]).map(m),zeilen:t.slice(2).map(e=>e.map(m))}}function v(e){return/^[ \t]*/.exec(e)[0].replace(/\t/g,`    `).length}var y=/^\s*[-*]\s+\S/,b=/^\s*\d+\.\s+\S/,x=/^\s*\|/,S=/^\s*$|^\s*-{3,}\s*$|^\s*```|^\s*<\/?details|^#{1,6}\s|^>|^\s*[-*]\s+\S|^\s*\d+\.\s+\S|^\s*\|/;function C(e,t){let n=/^\s*```\s*(\S*)\s*$/.exec(e[t]);if(!n)return null;let r=t+1;for(;r<e.length&&!/^\s*```\s*$/.test(e[r]);)r++;return{block:{art:`code`,sprache:n[1]??``,text:e.slice(t+1,r).join(`
+import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{r as t,t as n}from"./jsx-runtime-BxN1YdH5.js";import{B as r,F as i,L as a,P as o,R as s,z as c}from"./index-DyEY_kjc.js";import{a as l,n as u}from"./spickzettel-CP8rRsYb.js";var d=e(t(),1),f=/(`[^`]+`)|\[([^\]]+)\]\(([^)\s]*)\)|<br\s*\/?>|<strong>(.*?)<\/strong>/g;function p(e){let t=/^#(\d)(\d)-/.exec(e);return t?`${t[1]}.${t[2]}`:null}function m(e){let t=[],n=0;f.lastIndex=0;for(let r=f.exec(e);r;r=f.exec(e))if(r.index>n&&t.push(...l(e.slice(n,r.index))),n=r.index+r[0].length,r[1]!==void 0)t.push({art:`code`,text:r[1].slice(1,-1)});else if(r[2]!==void 0){let e=r[3]??``;e.startsWith(`#`)?t.push({art:`link`,text:r[2],href:e,abschnitt:p(e)}):t.push({art:`text`,text:r[2]})}else r[4]===void 0?t.push({art:`umbruch`}):t.push({art:`fett`,text:r[4]});return n<e.length&&t.push(...l(e.slice(n))),t}var h=/\s*\{#[^}]*\}\s*$/;function g(e,t){let n=/^(\d)\.(\d)\s/.exec(e);return t===2&&n?`kurs-${n[1]}-${n[2]}`:null}function _(e){let t=e.map(e=>e.trim().replace(/^\|/,``).replace(/\|\s*$/,``).split(`|`).map(e=>e.trim()));return{art:`tabelle`,kopf:(t[0]??[]).map(m),zeilen:t.slice(2).map(e=>e.map(m))}}function v(e){return/^[ \t]*/.exec(e)[0].replace(/\t/g,`    `).length}var y=/^\s*[-*]\s+\S/,b=/^\s*\d+\.\s+\S/,x=/^\s*\|/,S=/^\s*$|^\s*-{3,}\s*$|^\s*```|^\s*<\/?details|^#{1,6}\s|^>|^\s*[-*]\s+\S|^\s*\d+\.\s+\S|^\s*\|/;function C(e,t){let n=/^\s*```\s*(\S*)\s*$/.exec(e[t]);if(!n)return null;let r=t+1;for(;r<e.length&&!/^\s*```\s*$/.test(e[r]);)r++;return{block:{art:`code`,sprache:n[1]??``,text:e.slice(t+1,r).join(`
 `)},weiter:r+1}}function w(e,t){let n=e[t];if(!/^\s*<details[^>]*>\s*(<summary>.*)?$/.test(n))return null;let r=1,i=t+1;for(;i<e.length&&(/<details[^>]*>/.test(e[i])&&r++,!(/<\/details>/.test(e[i])&&(r--,r===0)));)i++;let a=n.replace(/^\s*<details[^>]*>\s*/,``),o=[...a?[a]:[],...e.slice(t+1,i)],s=[],c=o.findIndex(e=>/^\s*<summary>/.test(e));return c>=0&&(s=m((/<summary>(.*?)(<\/summary>|$)/.exec(o[c])?.[1]??``).trim()),o=[...o.slice(0,c),...o.slice(c+1)]),{block:{art:`details`,titel:s,kinder:N(o.join(`
 `))},weiter:i+1}}function T(e,t){let n=/^(#{1,6})\s+(.*)$/.exec(e[t]);if(!n)return null;let r=n[2].replace(h,``).trim(),i=n[1].length;return{block:{art:`ueberschrift`,ebene:i,teile:m(r),id:g(r,i)},weiter:t+1}}function E(e,t){if(!/^>/.test(e[t]))return null;let n=u(e,t,/^>/);return{block:{art:`zitat`,zeilen:n.map(e=>m(e.replace(/^>\s?/,``)))},weiter:t+n.length}}function D(e,t){if(!x.test(e[t]))return null;let n=u(e,t,x);return{block:_(n),weiter:t+n.length}}function O(e,t,n){return e!==void 0&&(t.test(e)||/^\s+\S/.test(e)&&n)}function k(e,t){let n=e[t],r=y.test(n);if(!r&&!b.test(n))return null;let i=r?y:b,a=v(n),o=[],s=r?1:Number(/^\s*(\d+)\./.exec(n)[1]),c=t;for(;c<e.length;){let t=e[c];if(/^\s*<\/?details/.test(t))break;if(/^\s*$/.test(t)){if(!O(e[c+1],i,o.length>0))break;c++}else if(y.test(t)||b.test(t)){let e=Math.max(0,Math.round((v(t)-a)/2));o.push({ebene:e,teile:m(t.replace(/^\s*(?:[-*]|\d+\.)\s+/,``))}),c++}else if(/^\s+\S/.test(t)&&o.length){let e=o[o.length-1];e.teile=[...e.teile,{art:`text`,text:` `},...m(t.trim())],c++}else break}return{block:{art:`liste`,geordnet:!r,start:s,punkte:o},weiter:c}}function A(e,t){let n=t+1;for(;n<e.length&&!S.test(e[n]);)n++;let r=[];return e.slice(t,n).forEach((e,t)=>{t>0&&!/^\s*<br/.test(e)&&r.push({art:`text`,text:` `}),r.push(...m(e.trim()))}),{block:{art:`absatz`,teile:r},weiter:n}}var j=[M,C,w,T,E,k,D,A];function M(e,t){return/^\s*-{3,}\s*$/.test(e[t])?{block:{art:`trenner`},weiter:t+1}:null}function N(e){let t=e.replace(/\r\n?/g,`
 `).split(`
@@ -7227,7 +7227,7 @@ Ein Flächentarifvertrag der Metall- und Elektroindustrie sieht 30 Urlaubstage u
 
 - **Tarifautonomie: Die Sozialpartner regeln es, nicht der Staat** (Art. 9 Abs. 3 GG).
 - **Tarifbindung braucht Mitgliedschaft auf beiden Seiten, oder AVE – nicht: gilt automatisch.**
-- **Günstiger geht immer, schlechter nie** (§ 4 Abs. 3 TVG).
+- **Günstiger geht immer, schlechter nur, wenn der Tarifvertrag es selbst erlaubt** (§ 4 Abs. 3 TVG).
 - **Friedenspflicht: Solange der Vertrag läuft, kein Streik um seine Inhalte.**
 - **Betriebsrat ≠ Tarifpartei.** Tarifvertrag = Gewerkschaft; Betriebsvereinbarung = Betriebsrat.
 - **Flächentarifvertrag: Verband, Branche. Haustarifvertrag: ein Unternehmen.**
@@ -7407,7 +7407,7 @@ eintragungsfähig.
 - **Fehlender Zusatz:** Ein Name ohne Rechtsformzusatz ist für keine Rechtsform eintragungsfähig.
 
 Zwei **Gestaltungsalternativen** für einen Einzelkaufmann Mustermann im IT-Service: Personenfirma mit sachlichem Zusatz
-(Mustermann IT-Service e.K.) oder Sach-/Fantasiefirma ohne wertende Aussage (Mustermann Systemhaus e.K.).
+(Mustermann IT-Service e.K.) oder Fantasiefirma ohne wertende Aussage (NordIT e.K.).
 
 ### Das Handelsregister und der Registerauszug
 
@@ -7579,9 +7579,9 @@ Leitgedanke: **Wer das Risiko trägt, entscheidet – wer nur Geld gibt, kontrol
 | **Haftung** | unbeschränkt, unmittelbar, mit Privatvermögen | nur bis zur im Register eingetragenen **Hafteinlage** (§ 171 HGB); nach voller Leistung keine weitere Haftung |
 | **Geschäftsführung** | ja | **ausgeschlossen** (§ 164 HGB) |
 | **Vertretung nach außen** | ja – nur er kann die KG verpflichten | **keine Vertretungsmacht** |
-| **Rechte trotzdem** | – | **Widerspruchsrecht** bei außergewöhnlichen Geschäften, **Kontrollrecht** (Einsicht in den Jahresabschluss, § 166 HGB), Mitwirkung bei Grundlagengeschäften |
+| **Rechte trotzdem** | – | **Zustimmungsrecht** bei außergewöhnlichen Geschäften (§§ 164, 116 Abs. 2 HGB), **Kontrollrecht** (Einsicht in den Jahresabschluss, § 166 HGB), Mitwirkung bei Grundlagengeschäften |
 
-**Einsatzfall:** Ein unternehmerisch führender Gesellschafter will Kapital aufnehmen, ohne Mitsprache und Mithaftung abzugeben.
+**Einsatzfall:** Ein unternehmerisch führender Gesellschafter will Kapital aufnehmen, ohne dass die Geldgeber die Geschäfte führen oder unbeschränkt mithaften.
 Bei der **GmbH & Co. KG** ist eine GmbH Komplementärin; formal haftet der Komplementär weiter unbeschränkt – aber nur mit dem
 Gesellschaftsvermögen der GmbH.
 
@@ -7724,7 +7724,7 @@ Naheliegend ist die **UG (haftungsbeschränkt)**: ab 1 EUR gründbar, Haftung au
 - **Allein gründen ≠ unbeschränkt haften** (Ein-Personen-GmbH).
 - **AG: Vorstand leitet, Aufsichtsrat überwacht, Hauptversammlung der Aktionäre.**
 - **Kapitalerhöhung = Eigenkapital: kein Zins, keine Tilgung – kostet aber Gewinn und Einfluss.**
-- **Bei Rechtsformfragen ist immer oder nie ein Zeichen für eine falsche Antwort.**
+- **Bei Rechtsformfragen immer oder nie genau prüfen: Meist hängt die Antwort vom Einzelfall ab.**
 
 ### Selbsttest
 
@@ -7736,7 +7736,7 @@ GmbH · AG · KG · e.K. (Einzelunternehmer, volle persönliche Haftung).
 <details>
 <summary>Frage 2: Wie haften der Komplementär und der Kommanditist, und wer führt die Geschäfte?</summary>
 Der **Komplementär** haftet unbeschränkt und persönlich und führt die Geschäfte; der **Kommanditist** haftet nur bis zur
-eingetragenen Hafteinlage, ist von Geschäftsführung und Vertretung ausgeschlossen, hat aber Widerspruchs- und Kontrollrechte.
+eingetragenen Hafteinlage, ist von Geschäftsführung und Vertretung ausgeschlossen, hat aber Zustimmungs- und Kontrollrechte.
 </details>
 
 <details>

@@ -122,7 +122,7 @@ F112	Fragen	fertig	0	M08-613,M08-614,M08-615,M08-700,M08-701,M08-702,M08-703	7 g
 C1	Faelle	fertig	1	FALL-01,FALL-02,FALL-03	15 Teilaufgaben geloest, 4 Texte berichtigt, Loesungen stimmen
 C2	Faelle	fertig	1	FALL-04,FALL-05,FALL-06	15 Teilaufgaben geloest, 9 berichtigt (2 Faelle mit zweiter falscher Option), Loesungen stimmen
 C3	Faelle	fertig	1	FALL-07,FALL-08,FALL-09	15 Teilaufgaben geloest, 10 berichtigt (FALL-07a war nicht eindeutig), Loesungen stimmen
-K6	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben	-
+K6	Kontrolle	fertig	1	voller check.sh samt Bau v2/, Rot beheben	check.sh voll gruen (Baum 9622a87cc242), v2/ neu gebaut, 1 Obergrenze gesenkt
 D1	Fragen	offen	0	Dubletten und Widersprueche ueber den ganzen Pool; Verteilung von Typ, Schwierigkeit und AP1/AP2 gegen den Katalog	-
 L01	Lehrtext	offen	0	01_Projektmanagement_und_Arbeitsorganisation.md: Fachfehler, Veraltetes (Gesetz, Norm, Zahl), Widerspruch zu Fragen	-
 L02	Lehrtext	offen	0	02_Kundenberatung_Kommunikation_Marketing.md: Fachfehler, Veraltetes (Gesetz, Norm, Zahl), Widerspruch zu Fragen	-
