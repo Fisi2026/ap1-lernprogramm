@@ -9,7 +9,8 @@ D=docs/befunde/pruefung_2026-12; Z=pruefung/2026-12
 [ "$(git branch --show-current)" = "$Z" ] || { echo "ROT: nicht auf dem Zweig $Z"; exit 1; }
 REST="$(git status --porcelain)"
 [ -z "$REST" ] || { echo "ROT: nicht committet (committen oder, wenn ueberfluessig, loeschen):"; echo "$REST" | head -20; exit 1; }
-SPUR="$(python3 $D/lauf.py spur 2>/dev/null || echo A)"
+SPUR="$(python3 $D/lauf.py spur 2>/dev/null)"
+[ -n "$SPUR" ] || { echo "ROT: keine Spur bekannt (Merkdatei fehlt): Lauf sauber beenden, der naechste uebernimmt"; exit 1; }
 case "$SPUR" in B) S=_b ;; C) S=_c ;; *) S= ;; esac
 # Haben nur Lebenszeichen (puls.sh) die eigene Sperre geaendert, gilt die eigene Fassung.
 eigene_sperre() {

@@ -28,7 +28,7 @@ Unklares kommt nach `offen.md`, dann weiter.
 
 `lauf.py start` weist die Spur zu, alle weiteren Befehle kennen sie. Wo unten „`stand.txt`“ steht, ist die Datei der eigenen Spur gemeint; Stand- und Sperrdateien der
 anderen Spuren nie von Hand ändern. Abhängigkeiten kennt `lauf.py` (`BRAUCHT`), darum kann es Pakete überspringen. Druckt es „MITCOMMITTEN“, alle drei Stand-Dateien zusammen committen. Meldet es „NICHTS FREI“, den Lauf sauber beenden.
-Damit sich die Spuren nicht stören: `v2/`, `BERICHT.md`, Sollwerte in `check.sh` und alles unter `neu/src` ändert nur Spur C. Braucht ein Paket aus A oder B dort etwas, kommt es als
+Damit sich die Spuren nicht stören: `v2/`, `BERICHT.md`, Sollwerte in `check.sh` und alles unter `neu/src` ändert nur Spur C. `sollwerte.env` zieht jede Spur nach, wenn eine gewollte Ergänzung die Testzahl erhöht. Braucht ein Paket aus A oder B dort etwas, kommt es als
 Zeile nach `fuer_c.md`; jedes Kontroll-Paket arbeitet diese Liste ab. In Pool- und Kursdateien nur die Zeilen des eigenen Pakets ändern, nie eine Datei neu formatieren
 oder umsortieren. **Erzeugte Dateien** (`neu/src/kern/tabellen/`, `neu/src/server/fragen-ids.ts`) erzeugen A und B nie; das macht jedes Kontroll-Paket (Abschnitt 5).
 Gelöschte oder neue Fragen, die in `neu/src` oder `pool/sets/` namentlich stehen, nach `fuer_c.md`. Bricht die eigene Prüfung an fremder Arbeit, nicht reparieren, sondern in `fuer_c.md` eintragen und weitermachen, solange `pruef_push.sh` grün ist.
@@ -53,7 +53,7 @@ Gelöschte oder neue Fragen, die in `neu/src` oder `pool/sets/` namentlich stehe
 `bash tools/gitc.sh commit -F <datei>` (Nachricht endet mit `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`), dann
 `bash $D/hoch.sh`. Es fährt `pruef_push.sh` (Rot erst beheben), pusht und holt die Arbeit der anderen Spuren dazu, wenn sie schneller war. „Pushen“ heißt überall
 dieses Skript. rc 3: eigene Arbeit verwerfen, beenden. rc 4: `git rebase origin/pruefung/2026-12` von Hand, beide Änderungen erhalten, betroffene Fragen neu lesen, dann nochmal.
-rc 5: Ist nur `naechstes` in den lokalen Commits, `git reset --hard origin/pruefung/2026-12` und neu aufrufen; steckt fertige Arbeit darin, wie rc 4 zusammenführen. Darum `fertig` immer pushen, bevor `naechstes` läuft. rc 1 „nicht committet“: neue Berichte und Dateien
+rc 5: Ist nur `naechstes` in den lokalen Commits, `git reset --hard origin/pruefung/2026-12` und neu aufrufen; steckt fertige Arbeit darin, wie rc 4 zusammenführen (steht das eigene Paket dort inzwischen auf `verschoben` oder `klemmt`: verwerfen). Darum `fertig` immer pushen, bevor `naechstes` läuft. rc 1 „nicht committet“: neue Berichte und Dateien
 mit adden, Hilfsdateien löschen. **Rot erst nach dem Zusammenführen** behebt der Lauf, der pushen will, auch wenn fremde Arbeit beteiligt ist (häufig: Obergrenzen in
 `tests/test_didaktik.js` auf den gemeinsamen Ist-Wert nachziehen, nie anheben).
 `gitc.sh push` gilt hier nicht: Es verlangt den vollen Prüflauf und legt einen PR auf main an. Nie `--force`.
@@ -82,7 +82,10 @@ Jede Frage vollständig lesen: `node tools/pool_query.js` bzw. den Block aus der
 | Sprache, Stufe | Rechtschreibung, Verständlichkeit, Schwierigkeit und AP1/AP2 richtig eingeordnet |
 
 - Nur ändern, was messbar besser wird: Der Fund nennt den Mangel, der Beleg Kursstelle, Rechnung oder Quelle. Eine gute Frage bleibt, wie sie ist;
-  „geprüft, ohne Fund“ ist ein volles Ergebnis. Entscheide in `regeln/pool.md` Abschnitt 7 und 8 gelten weiter.
+  „geprüft, ohne Fund“ ist ein volles Ergebnis. Entscheide in `regeln/pool.md` Abschnitt 3, 7 und 8 gelten weiter.
+- **Frühere Entscheide gehen vor:** Vor jedem Paket, das etwas neu schreibt, umstellt oder umbaut, in `regeln/`, `docs/befunde/BEFUNDE_*.md` und am Code nach „Nutzer-Entscheid“ zum
+  Thema suchen. Widerspricht die Paketzeile einem Entscheid oder dem, was der Code heute tut, gilt der Entscheid; Paket sinngemäß erfüllen, Abweichung in `funde/` und `offen.md` nennen.
+- **Nicht AP1 (Katalog 2025, Entscheid FQ-1):** SQL, RAID, Normalformen, Struktogramm, PAP. Dazu keine neue Frage, kein Fall, keine Aufgabe in PS1–PS3; Bestand und Stufe bleiben.
 - **Gegenprüfung vor dem Eintragen:** ein Subagent (`general-purpose`, `model: "sonnet"`) je Paket bekommt Fragen, Funde und neue Fassungen,
   löst jede geänderte Frage selbst und antwortet je Fund mit bestätigt/widerlegt samt Grund. Widerlegtes wird nicht umgesetzt. Bleiben beide
   uneins, kommt es mit beiden Gründen nach `offen.md`.
@@ -127,7 +130,7 @@ auf `verschoben`; im Bericht nennen: Geprüfte Änderungen sind wichtiger als we
 2. Sind alle Z fertig, hängt `lauf.py naechstes` den Inhalt von `schluss.txt` an (dritter Blick, Endprüfung, Livegang-Probe, Freigabeseite, letzter Prüflauf; Abschnitt 11).
    Ab hier nur noch echte Fehler beheben. Jede Änderung prüft ein anderer Subagent im selben Paket gegen, danach laufen die betroffenen Suiten neu.
    Nach FS1 ändert sich keine Frage und kein Code mehr, außer X19 ist rot; dann Ampel und Freigabeseite nachziehen.
-   Ist am 27.12.2026 um 00:00 UTC noch etwas davon offen: `lauf.py` verschiebt den Rest und gibt nur noch LG1, FS1 und X19 aus. Die Ampel zeigt jedes Paket mit `verschoben` oder `klemmt` mindestens als Gelb;
+   Ist am 27.12.2026 um 00:00 UTC noch etwas davon offen: `lauf.py` verschiebt den Rest und gibt nur noch LG1, FS1 und X19 aus. Wer dann noch an etwas anderem arbeitet: sofort sauber abschließen, Rest mit `teile` abtrennen. Die Ampel zeigt jedes Paket mit `verschoben` oder `klemmt` mindestens als Gelb;
    bei Z-Paketen nennt die Freigabeseite die betroffenen IDs als nicht zweitgeprüft.
 3. Erst wenn LG1, FS1 und X19 auf `fertig` stehen, oder wenn `lauf.py naechstes` „ALLES ERLEDIGT“ meldet (klemmt etwas, dann im Bericht nennen, was
    klemmt), eine leere Datei `SCHLUSS` anlegen und pushen. Danach beendet `lauf.py` jeden weiteren Lauf sofort.
@@ -177,14 +180,17 @@ Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwar
 - **Ablage:** Kurzseiten `kurz/kurz_01.md` bis `kurz_08.md`, Formelsammlung `kurz/kurz_99_formeln.md`, Prüfungstag `kurz/kurz_99_pruefungstag.md`; nie `0X_*.md` im
   Wurzelordner (bricht `build_kurs.py`). KS5 liest `kurz/*.md` direkt beim Bau ein oder ergänzt einen Gleichheitstest und trägt den Bau-Befehl in Abschnitt 5 ein. In `aenderungen.txt` steht der Dateiname in ID. Ein Z-Paket „Kursdatei NN“ prüft auch `kurz/kurz_NN*`.
 - **AB1:** Neue Glossar- und Abkürzungseinträge deckt die Auswahl des Nutzers vom 22.12.2026 („Alle Abkürzungen und Fachbegriffe sammeln, einheitlich erklären“); sie stehen in der Freigabe.
+  Das Kontroll-Paket gibt neuen Begriffen in `neu/src/kern/glossar.ts` das richtige Modul (nicht M09); ein Test belegt, dass jeder neue Begriff im Lexikon erscheint.
 - **GW1:** Sollanteile mit Quelle zuerst festhalten, vorher und nachher je 1.000 Ziehungen messen. Nur übernehmen, wenn die Abweichung sinkt und kein Thema ausfällt;
-  die M08-Abweichung (`regeln/pool.md` Abschnitt 7) bleibt.
+  die M08-Abweichung (`regeln/pool.md` Abschnitt 7) bleibt. `pruefung.gleichheit.test.ts` darf dafür als bewusste Abweichung mit Begründung nachgezogen werden, wie dort für A130.
 - **L, KS, BSP:** nichts Richtiges kürzen, Überschriften und Verweisziele behalten, Beispiele nachrechnen.
 - **PS:** vorhandene Fragen und Fälle zusammenstellen, höchstens ein Drittel neu; neue einzeln in `offen.md`, weil der Nutzer sie freigibt.
   Je Satz eine Datei `pool/sets/uebung_1.json` bis `uebung_3.json`: vier Aufgaben wie `AP1_AUFGABEN` (`neu/src/kern/tabellen/pruefung.ts`), feste Reihenfolge, IDs von Fragen und
   Fall-Teilaufgaben, je Aufgabe 20 bis 30 Punkte, Summe 100, kein Ablaufdatum. PS1 legt das Format fest, PS2 und PS3 übernehmen es.
+  Jede Frage steht in der Aufgabe, die `aufgabeVon` (`neu/src/kern/pruefung.ts`) ihr gibt, und hat einen Typ, den die Simulation zieht (`simtypen.ts`; also kein `code`);
+  innerhalb einer Aufgabe zählen alle Fragen gleich.
 - **PA1:** die drei Sätze in der **Prüfungssimulation** auswählbar machen: Uhr 90 Minuten, Ergebnis und Note wie dort, keine Tipps. Nicht in der Klausurvorbereitung, denn die ist
-  seit dem 28.11.2026 ausgeblendet und zieht zufällig. Ein Test belegt je Satz: alle IDs gefunden, Summe 100, Satz sichtbar und startbar.
+  seit dem 28.11.2026 ausgeblendet und zieht zufällig. Ein Test belegt je Satz: alle IDs gefunden, Typ und Aufgabe passend, Summe 100, Satz sichtbar und startbar.
 - **FS1:** eine Datei ohne fremde Quellen: geänderte Lösungen, neue und gelöschte Fragen, neue Fälle und Prüfungssätze, Uneiniges, Typvorschläge; je Eintrag
   vorher, nachher, Grund, Beleg; Filter nach Art und Modul. Dazu je ein eigener Teil: Kurs, App und Aussehen (mit Bild), Bewertung (Art `bewertung` sowie alte Zeilen mit Feld `punkteliste*`,
   `schluesselbegriffe*`, `akzeptiert`), Prüfregeln. Tipps, Stufen und reine Textkorrekturen als Zahl mit aufklappbarer Liste.
