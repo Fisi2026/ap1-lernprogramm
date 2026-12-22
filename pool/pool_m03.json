@@ -47,7 +47,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Welches Protokoll/Gerät gehört zur Schicht 1 (Bitübertragung) des OSI-Modells?",
+    "frage": "Was gehört zur Schicht 1 (Bitübertragung) des OSI-Modells?",
     "optionen": [
       "Ethernet-Switch (Netzkoppler im LAN)",
       "Router",
@@ -172,7 +172,7 @@
       ],
       [
         "Thunderbolt",
-        "Hochleistungs-Schnittstelle bis 40 Gbit/s, z. B. für Docks und externe GPUs"
+        "Hochleistungs-Schnittstelle mit 40 Gbit/s und mehr, z. B. für Docks und externe GPUs"
       ]
     ],
     "extra": [
@@ -235,7 +235,7 @@
     "typ": "dropdown",
     "schwierigkeit": 3,
     "rechner": true,
-    "frage": "Ein Monitor mit 200 W Stromverbrauch läuft täglich 10 Stunden lang über 100 Betriebstage im Jahr. Bei einem Strompreis von 0,30 €/kWh betragen die jährlichen Energiekosten ___ Euro.",
+    "frage": "Ein Monitor mit 200 W Leistungsaufnahme läuft täglich 10 Stunden lang über 100 Betriebstage im Jahr. Bei einem Strompreis von 0,30 €/kWh betragen die jährlichen Energiekosten ___ Euro.",
     "luecken": [
       {
         "optionen": [
@@ -506,7 +506,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Wirkungsgrad (η – eta)",
-    "musterloesung": "Der Wirkungsgrad (η) gibt das Verhältnis von nutzbarer Ausgangsleistung zu zugeführter Eingangsleistung an. Formel: η = P_out / P_in × 100%. Bei einer η von 90% bedeutet dies: Von 1000 W zugeführter Leistung werden 900 W nutzbar gemacht, während 100 W als Wärme verloren gehen. Ein höherer Wirkungsgrad bedeutet weniger Energieverschwendung und niedrigere Betriebskosten.",
+    "musterloesung": "Der Wirkungsgrad (η) gibt das Verhältnis von nutzbarer Ausgangsleistung zu zugeführter Eingangsleistung an. Formel: η = P_out / P_in × 100%. Bei einem η von 90 % bedeutet dies: Von 1000 W zugeführter Leistung werden 900 W nutzbar gemacht, während 100 W als Wärme verloren gehen. Ein höherer Wirkungsgrad bedeutet weniger Energieverschwendung und niedrigere Betriebskosten.",
     "punkteliste": {
       "punkte": [
         {
@@ -584,7 +584,7 @@
       ]
     },
     "erklaerungKurz": "Wirkungsgrad misst, wie effizient ein Gerät Energie umwandelt (weniger Verlust = höherer Wirkungsgrad).",
-    "erklaerungLang": "Der Wirkungsgrad ist in der Energiewirtschaft zentral.\n• Bei Netzteilen ist er über 80 PLUS zertifiziert: Bronze ~85 %, Silver ~88 %, Gold ~90 %, Platinum ~92 %, Titanium > 95 %.\n• Ein höherer Wirkungsgrad bedeutet weniger Abwärme und niedrigere Energiekosten.\nMerke: Ein 80-PLUS-Gold-Netzteil kostet im Jahr weniger Strom als ein Bronze-Netzteil.",
+    "erklaerungLang": "Der Wirkungsgrad ist in der Energiewirtschaft zentral.\n• Bei Netzteilen ist er über 80 PLUS zertifiziert: Bronze ~85 %, Silver ~88 %, Gold ~90 %, Platinum ~92 %, Titanium ~94 % (Mindestwerte bei halber Last und 115 V; für 230 V liegen sie höher).\n• Ein höherer Wirkungsgrad bedeutet weniger Abwärme und niedrigere Energiekosten.\nMerke: Ein 80-PLUS-Gold-Netzteil kostet im Jahr weniger Strom als ein Bronze-Netzteil.",
     "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung, Leistung und Energiekosten",
     "schluesselbegriffe": {
       "pflicht": [
@@ -753,17 +753,17 @@
     "schwierigkeit": 1,
     "frage": "Welcher WLAN-Standard bietet die höchste theoretische Datenrate?",
     "optionen": [
-      "802.11n (Wi-Fi 4) mit bis zu 600 Mbit/s",
-      "802.11ac (Wi-Fi 5) mit bis zu 3,5 Gbit/s",
-      "802.11ax (Wi-Fi 6) mit bis zu 10 Gbit/s",
-      "802.11a mit bis zu 54 Mbit/s"
+      "IEEE 802.11n",
+      "IEEE 802.11ac",
+      "IEEE 802.11ax",
+      "IEEE 802.11a"
     ],
     "loesungIndex": 2,
     "distraktorErklaerungen": [
-      "802.11n ist älter und langsamer.",
-      "802.11ac ist schneller als 802.11n, aber nicht der neueste Standard.",
+      "802.11n (Wi-Fi 4) schafft bis zu 600 Mbit/s.",
+      "802.11ac (Wi-Fi 5) schafft bis etwa 3,5 Gbit/s und ist damit schneller als 802.11n, aber langsamer als 802.11ax.",
       "",
-      "802.11a ist ein sehr alter Standard."
+      "802.11a stammt von 1999 und schafft bis zu 54 Mbit/s."
     ],
     "erklaerungKurz": "Von den genannten hat Wi-Fi 6 (802.11ax, 2,4/5 GHz) die höchste Rate; 6 GHz kam erst mit Wi-Fi 6E. Aktueller Nachfolger: Wi-Fi 7 (802.11be, seit 2024, bis ca. 46 Gbit/s).",
     "erklaerungLang": "802.11ax (Wi-Fi 6) ist der modernste der genannten Standards.\n• Theoretisch bis zu ca. 10 Gbit/s Datenrate.\n• Nutzt 2,4 GHz und 5 GHz (als Wi-Fi 6E auch 6 GHz).\n• OFDMA (Orthogonal Frequency Division Multiple Access) sorgt für Effizienz bei vielen gleichzeitigen Geräten.\nMerke: Wi-Fi 6 = 802.11ax, sehr hohe Datenrate und viele Geräte.",
@@ -1010,19 +1010,19 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 1,
-    "frage": "Welche deutsche Verordnung regelt die barrierefreie Gestaltung von Informationstechnik (z. B. Bedienbarkeit für Menschen mit Behinderungen)?",
+    "frage": "Welche Verordnung regelt die barrierefreie Gestaltung von Informationstechnik (z. B. Bedienbarkeit für Menschen mit Behinderungen)?",
     "optionen": [
-      "DSGVO (Datenschutz-Grundverordnung)",
-      "BITV (Barrierefreie-Informationstechnik-Verordnung)",
-      "ISO 27001 (Informationssicherheit)",
-      "CE-Kennzeichnung (Produktsicherheit nach EU-Recht)"
+      "DSGVO",
+      "BITV",
+      "PAngV",
+      "BetrSichV"
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
-      "Die DSGVO regelt den Schutz personenbezogener Daten, nicht die Barrierefreiheit.",
+      "Die DSGVO (Datenschutz-Grundverordnung) regelt den Schutz personenbezogener Daten, nicht die Barrierefreiheit.",
       "",
-      "ISO 27001 regelt IT-Sicherheit, nicht Barrierefreiheit.",
-      "CE-Kennzeichnung bescheinigt Sicherheitskonformität, nicht Barrierefreiheit."
+      "Die PAngV (Preisangabenverordnung) regelt, wie Preise gegenüber Verbrauchern angegeben werden.",
+      "Die BetrSichV (Betriebssicherheitsverordnung) regelt die sichere Verwendung von Arbeitsmitteln."
     ],
     "erklaerungKurz": "Die BITV verpflichtet öffentliche Stellen des Bundes, ihre Websites und IT-Anwendungen barrierefrei zu gestalten.",
     "erklaerungLang": "Die BITV (Barrierefreie-Informationstechnik-Verordnung) konkretisiert barrierefreie IT.\n• Verbindlich für öffentliche Stellen des Bundes; für private Anbieter bestimmter Produkte und Dienstleistungen gegenüber Verbrauchern gilt das BFSG, für den behinderungsgerechten Arbeitsplatz eines schwerbehinderten Beschäftigten § 164 Abs. 4 SGB IX.\n• Fordert u. a. Bildschirmvergrößerung, hohe Kontraste, Tastaturnavigation, Sprachausgabe, Untertitel.\n• Für Webinhalte verweist sie auf die WCAG (Web Content Accessibility Guidelines).\nMerke: Die BITV regelt die Barrierefreiheit in der IT, die WCAG sind die Web-Regeln dazu.",
@@ -2272,6 +2272,22 @@
       },
       {
         "x": 40,
+        "y": 64,
+        "w": 220,
+        "h": 34,
+        "richtig": false,
+        "label": "Schicht 6 – Darstellung"
+      },
+      {
+        "x": 40,
+        "y": 102,
+        "w": 220,
+        "h": 34,
+        "richtig": false,
+        "label": "Schicht 5 – Sitzung"
+      },
+      {
+        "x": 40,
         "y": 140,
         "w": 220,
         "h": 34,
@@ -2293,6 +2309,14 @@
         "h": 34,
         "richtig": false,
         "label": "Schicht 2 – Sicherung"
+      },
+      {
+        "x": 40,
+        "y": 254,
+        "w": 220,
+        "h": 34,
+        "richtig": false,
+        "label": "Schicht 1 – Bitübertragung"
       }
     ],
     "erklaerungKurz": "DNS ist ein Anwendungsprotokoll und liegt auf Schicht 7. Dass die IP-Adresse funktioniert, beweist, dass die Schichten 1 bis 4 in Ordnung sind.",
@@ -2566,7 +2590,7 @@
     "unterTyp": "mc",
     "schwierigkeit": 4,
     "frage": "Die Abbildung zeigt die geplante Verkabelung einer Zweigstelle. Welcher Planungsfehler führt im Betrieb zu Problemen?",
-    "svg": "<svg viewBox='0 0 560 240' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect width='560' height='240' fill='#fdfdf5' stroke='#ccc'/><text x='280' y='22' text-anchor='middle' font-size='14' font-weight='bold'>Verkabelungsplan Zweigstelle</text><rect x='30' y='60' width='120' height='45' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='90' y='80' text-anchor='middle' font-size='12.2'>Technikraum</text><text x='90' y='96' text-anchor='middle' font-size='12.2'>Switch</text><line x1='150' y1='82' x2='250' y2='82' stroke='#2A2F39' stroke-width='2'/><text x='200' y='75' text-anchor='middle' font-size='12.2'>Cat 6, 45 m</text><rect x='250' y='60' width='120' height='45' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='310' y='88' text-anchor='middle' font-size='12.2'>Büro 1 (6 Plätze)</text><line x1='150' y1='140' x2='250' y2='140' stroke='#2A2F39' stroke-width='2'/><text x='200' y='133' text-anchor='middle' font-size='12.2'>Cat 6, 120 m</text><rect x='250' y='118' width='120' height='45' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='310' y='146' text-anchor='middle' font-size='12.2'>Lager (2 Plätze)</text><line x1='150' y1='198' x2='250' y2='198' stroke='#2A2F39' stroke-width='2'/><text x='200' y='191' text-anchor='middle' font-size='12.2'>Cat 6, 30 m</text><rect x='250' y='176' width='120' height='45' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='310' y='204' text-anchor='middle' font-size='12.2'>Büro 2 (4 Plätze)</text><rect x='30' y='140' width='120' height='45' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='90' y='168' text-anchor='middle' font-size='12.2'>Patchfeld</text></svg>",
+    "svg": "<svg viewBox='0 0 560 240' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect width='560' height='240' fill='#fdfdf5' stroke='#ccc'/><text x='280' y='22' text-anchor='middle' font-size='14' font-weight='bold'>Verkabelungsplan Zweigstelle</text><rect x='30' y='60' width='120' height='161' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='90' y='124' text-anchor='middle' font-size='12.2'>Technikraum</text><text x='90' y='144' text-anchor='middle' font-size='12.2'>Switch und</text><text x='90' y='160' text-anchor='middle' font-size='12.2'>Patchfeld</text><line x1='150' y1='82' x2='250' y2='82' stroke='#2A2F39' stroke-width='2'/><text x='200' y='75' text-anchor='middle' font-size='12.2'>Cat 6, 45 m</text><rect x='250' y='60' width='120' height='45' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='310' y='88' text-anchor='middle' font-size='12.2'>Büro 1 (6 Plätze)</text><line x1='150' y1='140' x2='250' y2='140' stroke='#2A2F39' stroke-width='2'/><text x='200' y='133' text-anchor='middle' font-size='12.2'>Cat 6, 120 m</text><rect x='250' y='118' width='120' height='45' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='310' y='146' text-anchor='middle' font-size='12.2'>Lager (2 Plätze)</text><line x1='150' y1='198' x2='250' y2='198' stroke='#2A2F39' stroke-width='2'/><text x='200' y='191' text-anchor='middle' font-size='12.2'>Cat 6, 30 m</text><rect x='250' y='176' width='120' height='45' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='310' y='204' text-anchor='middle' font-size='12.2'>Büro 2 (4 Plätze)</text></svg>",
     "optionen": [
       "Die Strecke zum Lager überschreitet mit 120 m die zulässige Länge für Twisted-Pair-Kupferkabel",
       "Für 12 Arbeitsplätze reicht ein einzelner Switch nicht aus, es werden mindestens zwei benötigt",
@@ -3664,7 +3688,7 @@
     "frage": "In der Kanzlei Hartmann arbeiten 30 Mitarbeiter in einem Stern-Netz mit einem zentralen Switch im Verteilerschrank. Fällt er aus, steht das Netz rund 3 Stunden; das ist im letzten Jahr zweimal durch Stromausfälle im Schrank passiert. Eine Mitarbeiterstunde kostet 45 EUR. Vorgeschlagen sind ein zweiter Switch (600 EUR) und eine USV für den Schrank (450 EUR), beides einmalig. Wie ist zu entscheiden?",
     "optionen": [
       "Der Ausfallschaden beträgt nur 135 EUR je Ausfall (3 Stunden × 45 EUR), die Investition von 1.050 EUR lohnt sich deshalb nicht; der Switch bleibt, wie er ist, und das Risiko wird akzeptiert, bis ein Gerät endgültig defekt ist.",
-      "Ein zweiter Router für 500 EUR genügt, weil der Router das LAN mit dem Internet verbindet und deshalb auch den Ausfall des zentralen Switches im LAN abfängt, ohne dass etwas anderes nötig wäre; eine zweite USV braucht es dann auch nicht.",
+      "Ein zweiter Router für 500 EUR genügt, weil der Router das LAN mit dem Internet verbindet und deshalb auch den Ausfall des zentralen Switches im LAN abfängt, ohne dass etwas anderes nötig wäre; eine USV braucht es dann auch nicht.",
       "Zusätzliche Patchkabel für 300 EUR genügen, weil bei einem Switch-Ausfall jeder Rechner dann über das zweite Kabel einen weiteren Weg zu den anderen Rechnern hätte, ohne dass ein zweiter Switch oder eine USV gebraucht werden.",
       "Die Maßnahmen lohnen sich: Ausfallschaden 30 × 3 h × 45 EUR = 4.050 EUR je Ausfall, 8.100 EUR im Jahr, gegen einmalig 1.050 EUR. Der zweite Switch beseitigt den Single Point of Failure, die USV überbrückt den Stromausfall."
     ],
@@ -8313,7 +8337,7 @@
       }
     ],
     "erklaerungKurz": "Wirkungsgrad η = P_Ausgang / P_Eingang. Verlust = P_Eingang - P_Ausgang. Bei {wirkungsgrad} % Wirkungsgrad entstehen {s3} % Verluste als Wärme.",
-    "erklaerungLang": "So rechnest du Verlustleistung und Wärme:\n• Schritt 1: {last} W × {wirkungsgrad/100|2} = {s1} W Ausgangsleistung (nutzbar für den Server).\n• Schritt 2: {last} W - {s1} W = {s2} W Verlustleistung (Wärme, muss gekühlt werden).\n• Schritt 3: {s2} W ÷ {last} W × 100 = {s3} % Verluste.\n• Zur Einordnung: 80-PLUS-Bronze liegt bei etwa 85 %, Gold bei etwa 90 %, Titanium über 94 %.\nMerke: Die Wärmeverluste summieren sich: {s2} W × 24 h × 365 Tage = {s2*24*365/1000|1} kWh pro Jahr.",
+    "erklaerungLang": "So rechnest du Verlustleistung und Wärme:\n• Schritt 1: {last} W × {wirkungsgrad/100|2} = {s1} W Ausgangsleistung (nutzbar für den Server).\n• Schritt 2: {last} W - {s1} W = {s2} W Verlustleistung (Wärme, muss gekühlt werden).\n• Schritt 3: {s2} W ÷ {last} W × 100 = {s3} % Verluste.\n• Zur Einordnung: 80-PLUS-Bronze liegt bei etwa 85 %, Gold bei etwa 90 %, Titanium bei etwa 94 %.\nMerke: Die Wärmeverluste summieren sich: {s2} W × 24 h × 365 Tage = {s2*24*365/1000|1} kWh pro Jahr.",
     "verweis": "Modul 03, Abschnitt 3.3 Berechnungen: Energie",
     "variablen": {
       "last": {

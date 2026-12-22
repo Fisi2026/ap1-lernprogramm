@@ -776,7 +776,7 @@ Wirkungsgrad ist also das **Verhältnis** der beiden. Die Differenz geht als Wä
 Bei 80 PLUS Gold (η = 90%): Bei 1000 W Stromaufnahme werden nur 900 W genutzt, 100 W gehen als Wärme verloren.
 
 **Beispiel 2: Energiekosten eines Office-PCs**
-- Stromverbrauch: 150 W
+- Leistungsaufnahme: 150 W
 - Betriebsdauer: 8 Stunden täglich
 - Arbeitstage pro Jahr: 220 Tage
 - Strompreis: 0,35 €/kWh
