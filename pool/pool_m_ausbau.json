@@ -241,7 +241,8 @@
     ],
     "erklaerungKurz": "Security/Privacy by Design bedeutet: Datensparsamkeit, sichere Algorithmen und Eingabevalidierung von Anfang an – nicht nachträglich dokumentiert.",
     "erklaerungLang": "Security by Design und Privacy by Design sind zwei komplementäre Konzepte aus der modernen Softwareentwicklung: (1) Datensparsamkeit (Privacy by Design): Die Anwendung erhebt und verarbeitet nur die Personendaten, die für den Zweck absolut notwendig sind. Beispiel: Ein Kontaktformular braucht nicht Geburtsdatum, nur Name und E-Mail. (2) Sichere Algorithmen: Bereits in der initialen Architektur werden Verschlüsselung (z.B. AES-256 für Datenspeicherung, TLS für Übertragung) und sichere Hashfunktionen festgelegt – nicht als optionale Ergänzung. (3) Eingabevalidierung: Jedes Eingabefeld ist designt und implementiert mit Validierungsregeln und Sanitizing, um SQL-Injection, XSS und andere Injection-Angriffe zu verhindern. Ein nachträgliches Dokument ist nicht by Design; by Design heißt: Sicherheit und Datenschutz sind von Anfang an fester Teil von Anforderungen und Architektur.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Security by Design und Security by Default"
+    "verweis": "Modul 06, Abschnitt 6.4 – Security by Design und Security by Default",
+    "tipp": "„By Design“ heißt: schon beim Entwerfen mitgedacht. Prüfe bei jeder Maßnahme, zu welchem Zeitpunkt sie greift und wem sie nützt."
   },
   {
     "id": "M06-739",
@@ -311,7 +312,8 @@
     ],
     "erklaerungKurz": "Bei Sicherheitsverdacht: ISOLATION (vom Netz) > DOKUMENTATION > ESKALATION. Nicht löschen/neustarten, das zerstört Beweise.",
     "erklaerungLang": "Wenn ein Sicherheitsvorfall vermutet wird (anomaler Netzwerkverkehr, verdächtige Prozesse, Schadsoftware-Warnung), ist die korrekte Abfolge essentiell: (1) ISOLIEREN: PC sofort vom Netzwerk trennen (Netzwerkkabel ziehen, WLAN ausschalten). So kann sich die Schadsoftware nicht auf andere Systeme ausbreiten, und es fließen keine Daten ab. (2) DOKUMENTIEREN: Der Zustand des Systems, die beobachteten Anomalien, Zeitpunkt, beteiligte Benutzer aufzeichnen. Dies ist wichtig für forensische Analyse. (3) ESKALIEREN: Sofort die IT-Leitung / Incident-Response-Team informieren. Sie entscheiden dann über weitere Maßnahmen (Forensik, Antivirus, Neuaufsetzen). NICHT tun: Das System neu starten oder neu aufsetzen, da dies flüchtige Speicherdaten löscht und Malware-Spuren vernichtet. Auch nicht einfach den Virenscanner laufen lassen, während es noch online ist – zu langsam und zu riskant.",
-    "verweis": "Modul 06, Abschnitt 6.1 – IT-Sicherheit: Notfallmaßnahmen und Incident Response"
+    "verweis": "Modul 06, Abschnitt 6.1 – IT-Sicherheit: Notfallmaßnahmen und Incident Response",
+    "tipp": "Prüfe jede Antwort: Kann sich die Schadsoftware weiter verbreiten, und lässt sich der Vorfall danach noch untersuchen?"
   },
   {
     "id": "M02-750",
@@ -1226,7 +1228,8 @@
     ],
     "erklaerungKurz": "Der Vorfall verletzt alle drei Schutzziele gleichzeitig: Vertraulichkeit (Exfiltration), Integrität (Manipulation der Rechnungsdaten) und Verfügbarkeit (Verschlüsselung). Eine vorschnelle, rein auf Verfügbarkeit fokussierte Wiederherstellung ohne Analyse ist riskant und ein Backup-Restore garantiert nicht automatisch unveränderte Daten, wenn die Manipulation vor dem Sicherungszeitpunkt erfolgte.",
     "erklaerungLang": "Diese Aufgabe verlangt, einen zusammengesetzten Sicherheitsvorfall differenziert nach den drei Schutzzielen der Informationssicherheit zu analysieren: Vertraulichkeit (nur Befugte erhalten Zugriff auf Informationen), Integrität (Daten sind unverändert/korrekt bzw. Änderungen sind nachvollziehbar) und Verfügbarkeit (Daten/Systeme stehen Berechtigten bei Bedarf zur Verfügung). Alle drei sind hier gleichzeitig betroffen. Die beiden Distraktoren prüfen typische Fehlschlüsse im Incident-Management: Erstens darf die Wiederherstellung der Verfügbarkeit nicht reflexhaft und ohne vorherige forensische Sicherung erfolgen, weil sonst Spuren zur Aufklärung der Vertraulichkeits- und Integritätsverletzung verloren gehen und rechtliche Meldepflichten gefährdet werden können. Zweitens ist ein Backup kein automatischer Garant für korrekte Daten – enthält bereits das letzte Backup die manipulierten Werte (weil die Manipulation vor dem Sicherungszeitpunkt lag), würde ein Restore die falschen Daten lediglich reproduzieren. Eine saubere Incident-Response erfordert daher, Backup-Zeitstempel und Integrität der gesicherten Daten aktiv zu prüfen, statt dies anzunehmen.",
-    "verweis": "Modul 06, Abschnitt 6.1 – CIA-Schutzziele der Informationssicherheit"
+    "verweis": "Modul 06, Abschnitt 6.1 – CIA-Schutzziele der Informationssicherheit",
+    "tipp": "Ordne jedem Ereignis ein Schutzziel zu. Überlege dann, was vor einer Wiederherstellung geklärt sein muss und welchen Stand ein Backup enthält."
   },
   {
     "id": "M06-751",
@@ -1477,6 +1480,7 @@
     "erklaerungKurz": "Der Fall verbindet drei DSGVO-Aspekte: Auftragsverarbeitung (Art. 28, AVV zwingend), Drittlandtransfer in die USA (zusätzliche Garantien wie SCC oder Data-Privacy-Framework-Zertifizierung nötig) und Rechtsgrundlage für Marketing (Art. 6 Abs. 1 lit. f berechtigtes Interesse oder lit. a Einwilligung), verbunden mit einem umfassenden Widerspruchsrecht der Kunden nach Art. 21 Abs. 2.",
     "erklaerungLang": "Diese Aufgabe verknüpft mehrere zentrale DSGVO-Bausteine zu einem realistischen Unternehmensfall. Erstens: Sobald ein externer Dienstleister personenbezogene Daten ausschließlich nach Weisung des Unternehmens verarbeitet (keine eigenen Zwecke), handelt es sich um Auftragsverarbeitung nach Art. 28 DSGVO, die zwingend vertraglich (AVV) geregelt werden muss – die datenschutzrechtliche Verantwortung bleibt beim auftraggebenden Unternehmen. Zweitens: Da der Server in einem Drittland (USA) steht, greift zusätzlich das Kapitel V der DSGVO zu internationalen Datentransfers; ohne einen pauschalen Angemessenheitsbeschluss für alle US-Anbieter braucht es entweder eine Zertifizierung des konkreten Anbieters nach dem EU-US Data Privacy Framework oder vertragliche Garantien wie Standardvertragsklauseln, ergänzt um technische Schutzmaßnahmen. Drittens: Die Verarbeitung selbst benötigt unabhängig vom Auftragsverarbeiter und vom Transfer eine eigene Rechtsgrundlage nach Art. 6 – bei Bestandskundendaten für Marketing meist berechtigtes Interesse, wobei Kunden jederzeit gemäß Art. 21 Abs. 2 widersprechen können, was dann eine sofortige Beendigung der Verarbeitung zu Marketingzwecken erzwingt. Die Kombination aller drei Aspekte in einem Fall entspricht dem Transfer- und Analyseniveau der AP1-Prüfung.",
     "verweis": "Modul 06, Abschnitt 6.1 – DSGVO – Auftragsverarbeitung, Drittlandtransfer und Rechtsgrundlagen",
+    "tipp": "Arbeite a bis c einzeln ab: Wer bestimmt über die Daten? Welches Recht gilt am Serverstandort? Was erlaubt Art. 6 DSGVO, was darf der Kunde?",
     "schluesselbegriffe": {
       "pflicht": [
         [

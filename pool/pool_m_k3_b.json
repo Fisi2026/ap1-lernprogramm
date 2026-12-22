@@ -1987,7 +1987,8 @@
     },
     "erklaerungKurz": "Beide verkraften sicher einen Ausfall (RAID 10 mit Glück einen je Spiegelpaar); RAID 10 schreibt schneller (keine Parität) und ist nach einem Ausfall schneller wiederhergestellt (nur Spiegel kopieren).",
     "erklaerungLang": "Der Unterschied kommt aus dem Verfahren: Parität (RAID 5) gegen Spiegelung (RAID 10).\n• Ausfallsicherheit: RAID 5 genau ein Ausfall; RAID 10 einer sicher, ein zweiter nur im anderen Paar.\n• Schreibleistung: RAID 5 muss Parität lesen und neu berechnen (Write Penalty), RAID 10 schreibt nur doppelt.\n• Rebuild: RAID 10 kopiert eine Spiegelplatte; RAID 5 liest alle übrigen Platten und rechnet – länger und belastender.\n• Dafür hat RAID 5 mehr Nettokapazität (75 % statt 50 % bei vier Platten).\nMerke: RAID 10 = schnell und robust, RAID 5 = mehr Platz.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Überlege für beide Verfahren: Was muss beim Schreiben zusätzlich passieren, und welche Platten werden nach einem Ausfall zum Auffüllen gelesen?"
   },
   {
     "id": "M06-547",
@@ -2120,7 +2121,8 @@
     },
     "erklaerungKurz": "Nein: RAID 0+1 spiegelt zwei Stripesets, RAID 10 verbindet Spiegelpaare per Striping. Kapazität gleich, aber RAID 10 übersteht einen zweiten Ausfall öfter und baut schneller neu auf.",
     "erklaerungLang": "Gleiche Zutaten, andere Reihenfolge – und damit ein anderes Ausfallverhalten.\n• RAID 0+1: erst Striping (zwei RAID-0-Sätze), dann Spiegelung der beiden Sätze.\n• RAID 10 (1+0): erst Spiegelpaare (RAID 1), dann Striping über die Paare.\n• Nach einem Ausfall: bei 0+1 ist der ganze Stripesatz weg – 2 der 3 übrigen Platten wären tödlich; bei 10 nur der Partner (1 von 3).\n• Rebuild: RAID 10 kopiert eine Platte, RAID 0+1 den ganzen Stripesatz.\nMerke: Erst spiegeln, dann stripen (RAID 10) ist robuster.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Zeichne beide auf und achte darauf, was zuerst gebildet wird. Lass eine Platte ausfallen und zähle, welcher zweite Ausfall tödlich wäre."
   },
   {
     "id": "M06-548",
@@ -2197,7 +2199,8 @@
     ],
     "erklaerungKurz": "Nicht erfüllt: Fällt das NAS kurz vor der nächsten Sicherung aus, fehlen fast 24 Stunden Daten – erlaubt ist eine.",
     "erklaerungLang": "Das RPO ist der größte erlaubte Abstand zwischen letzter Sicherung und Ausfall.\n• Bei täglicher Sicherung um 22 Uhr kann der Verlust bis knapp 24 Stunden betragen (Ausfall um 21:59 Uhr).\n• Für ein RPO von 1 h braucht es mindestens stündliche Sicherungen oder Snapshots.\n• Die Wiederherstellungsdauer ist das RTO – ein anderes Ziel.\n• RAID schützt vor Plattenausfall, nicht vor Datenverlust durch Löschen oder Ransomware.\nMerke: Sicherungstakt ≤ RPO.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Wiederherstellungsziele, Generationenprinzip und Snapshots"
+    "verweis": "Modul 06, Abschnitt 6.4 – Wiederherstellungsziele, Generationenprinzip und Snapshots",
+    "tipp": "Das RPO sagt, wie alt der letzte gesicherte Stand höchstens sein darf. Suche den ungünstigsten Zeitpunkt für einen Ausfall."
   },
   {
     "id": "M06-550",
@@ -2240,7 +2243,8 @@
     ],
     "erklaerungKurz": "Stündliche Snapshots bzw. Inkremente (RPO), eine Kopie offline oder außer Haus (3-2-1) und geprobte, gemessene Restores (RTO).",
     "erklaerungLang": "Jede Anforderung braucht ihren eigenen Baustein.\n• RPO 1 h: stündlich sichern – Snapshots oder inkrementelle Sicherungen.\n• RTO 4 h: Restore muss geübt und seine Dauer gemessen sein.\n• 3-2-1: eine Kopie getrennt vom Netz bzw. außer Haus gegen Brand und Ransomware.\n• Falsch: monatliche Vollsicherung verletzt das RPO; ein zweites RAID oder ein dauerhaft eingebundenes NAS ist keine getrennte Sicherung.\nMerke: Takt, Trennung, Test.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Wiederherstellungsziele, Generationenprinzip und Snapshots"
+    "verweis": "Modul 06, Abschnitt 6.4 – Wiederherstellungsziele, Generationenprinzip und Snapshots",
+    "tipp": "Frage je Baustein: Begrenzt oder belegt er Datenverlust und Ausfallzeit, auch bei Gerätedefekt, Feuer oder Angriff?"
   },
   {
     "id": "M06-551",
@@ -2319,7 +2323,8 @@
     ],
     "erklaerungKurz": "RAID 0: 18 TB · RAID 5: 15 TB · RAID 6: 12 TB · RAID 10: 9 TB.",
     "erklaerungLang": "Erst den Rohspeicher bilden (6 × 3 TB = 18 TB), dann den Redundanzanteil abziehen.\n• RAID 0: 18 TB, keine Redundanz.\n• RAID 5: (6 − 1) × 3 TB = 15 TB.\n• RAID 6: (6 − 2) × 3 TB = 12 TB.\n• RAID 10: 18 TB ÷ 2 = 9 TB (drei Spiegelpaare).\nMerke: Mehr Platten senken den Paritätsanteil, nicht aber den Spiegelanteil.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "RAID 0 nutzt alle Platten, RAID 5 gibt eine für Parität ab, RAID 6 zwei, RAID 10 die Hälfte. Rest mal Plattengröße."
   },
   {
     "id": "M06-553",
@@ -2354,7 +2359,8 @@
     ],
     "erklaerungKurz": "Beim RAID 10 wird nur die Spiegelplatte auf die Ersatzplatte kopiert; RAID 5 muss alle Platten lesen und die Daten aus der Parität berechnen.",
     "erklaerungLang": "Der Rebuild-Aufwand hängt vom Redundanzverfahren ab.\n• RAID 10: Kopie der einen Spiegelplatte – nur zwei Platten beteiligt.\n• RAID 5: alle übrigen Platten werden vollständig gelesen, die Daten per XOR berechnet.\n• Hot Spares gibt es bei beiden Levels; das Backup wird beim Rebuild nicht gebraucht.\nMerke: Spiegel kopieren ist schneller als Parität rechnen.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Woher kommen die fehlenden Daten beim jeweiligen Verfahren, und was muss der Controller damit tun, bevor er sie schreibt?"
   },
   {
     "id": "M06-554",
@@ -2389,7 +2395,8 @@
     ],
     "erklaerungKurz": "Bei RAID 0+1 fällt mit einer Platte der ganze Stripesatz aus; zwei der drei übrigen Platten wären beim nächsten Ausfall tödlich. Bei RAID 10 ist es nur der Spiegelpartner (eine von drei).",
     "erklaerungLang": "Die Reihenfolge von Spiegeln und Striping entscheidet über den zweiten Ausfall.\n• RAID 0+1: Stripesatz A (2 Platten) ist mit der ersten Platte komplett weg, Satz B trägt alles.\n• Fällt danach eine der beiden Platten von Satz B aus, ist alles verloren – 2 von 3 Fällen.\n• RAID 10: nur der Partner der ausgefallenen Platte ist kritisch – 1 von 3 Fällen.\nMerke: RAID 10 übersteht einen zweiten Ausfall doppelt so oft wie RAID 0+1.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Lies die Namen von links nach rechts: Die erste Zahl sagt, was zuerst gebildet wird. Zeichne beide auf und streiche eine Platte."
   },
   {
     "id": "M06-555",
@@ -2430,7 +2437,8 @@
     ],
     "erklaerungKurz": "Beide haben 50 % Nettokapazität; RAID 0+1 spiegelt Stripesätze, RAID 10 stripet über Spiegelpaare und übersteht einen zweiten Ausfall öfter.",
     "erklaerungLang": "RAID 0+1 und RAID 10 kombinieren dieselben Verfahren in umgekehrter Reihenfolge.\n• Kapazität: bei beiden die Hälfte des Rohspeichers.\n• Aufbau: 0+1 = gespiegelte Stripesätze, 10 = gestripte Spiegelpaare.\n• Zweiter Ausfall: bei RAID 10 nur tödlich, wenn er den Partner trifft – deshalb robuster.\n• Keines von beiden nutzt Parität; zwei beliebige Ausfälle verkraftet keines sicher.\nMerke: Gleiche Kapazität, unterschiedliche Ausfallsicherheit.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Zeichne beide Aufbauten mit vier Platten. Streiche nacheinander jedes mögliche Plattenpaar und prüfe, wann noch alles lesbar ist."
   },
   {
     "id": "M06-556",
@@ -2475,7 +2483,8 @@
     ],
     "erklaerungKurz": "Degraded heißt: alles lesbar, aber ohne Redundanz bis Dienstag. Eine Hot Spare hätte den Rebuild sofort automatisch gestartet und die ungeschützte Zeit auf die Rebuild-Dauer verkürzt.",
     "erklaerungLang": "Im Zustand degraded läuft RAID 5 ohne Netz.\n• Die fehlenden Daten werden laufend aus Parität und übrigen Platten berechnet – nichts ist verloren.\n• Ein zweiter Ausfall vor Ende des Rebuilds kostet alle Daten.\n• Hot Spare: steht bereit, der Rebuild beginnt ohne Warten auf Lieferung oder Personal.\n• Bis dahin: aktuelles Backup sicherstellen, Last gering halten.\nMerke: Hot Spare verkürzt die Zeit ohne Redundanz.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Schritt 1: Wie viele Ausfälle verkraftet RAID 5? Schritt 2: Was genau dauert hier bis Dienstag, und wie ließe sich das umgehen?"
   },
   {
     "id": "M06-557",
@@ -2520,7 +2529,8 @@
     ],
     "erklaerungKurz": "Die Sicherung war online erreichbar und wurde mit verschlüsselt. Nach der 3-2-1-Regel gehört eine Kopie auf ein anderes Medium, offline oder außer Haus.",
     "erklaerungLang": "Eine Sicherung, die der Angreifer erreicht, ist kein Schutz vor Ransomware.\n• Ursache: Das Sicherungsziel war dauerhaft als Freigabe eingebunden.\n• 3-2-1: drei Kopien, zwei Medientypen, eine außer Haus – ergänzt um eine Offline-Kopie (Air-Gap).\n• Eine zweite Freigabe auf demselben NAS hätte dasselbe Schicksal.\nMerke: Mindestens eine Kopie muss für das Netz unerreichbar sein.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung und Backup-Verfahren"
+    "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung und Backup-Verfahren",
+    "tipp": "Schritt 1: Worauf konnte der befallene Rechner schreiben? Schritt 2: Sage, wofür jede Zahl der 3-2-1-Regel steht, und prüfe daran."
   },
   {
     "id": "M06-558",
@@ -2590,7 +2600,8 @@
     ],
     "erklaerungKurz": "Falsch: Snapshots liegen auf demselben System. Fällt es aus oder wird es verschlüsselt, sind sie mit weg; sie ergänzen ein Backup, ersetzen es nicht.",
     "erklaerungLang": "Ein Snapshot friert den Zustand eines Datenträgers ein und speichert danach nur Änderungen.\n• Vorteil: in Sekunden erstellt, schneller Rückgriff auf ältere Stände – gut für ein kurzes RPO.\n• Nachteil: Er liegt auf demselben Speicher; Defekt, Brand oder Ransomware treffen ihn mit.\n• Ein Backup ist eine Kopie auf ein anderes Medium bzw. einen anderen Ort.\nMerke: Snapshot = schneller Rückgriff, Backup = getrennte Kopie.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Wiederherstellungsziele, Generationenprinzip und Snapshots"
+    "verweis": "Modul 06, Abschnitt 6.4 – Wiederherstellungsziele, Generationenprinzip und Snapshots",
+    "tipp": "Stelle dir vor, das NAS geht komplett kaputt. Was hast du dann noch in der Hand?"
   },
   {
     "id": "M06-560",

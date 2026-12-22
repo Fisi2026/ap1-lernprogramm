@@ -8663,7 +8663,8 @@
     ],
     "erklaerungKurz": "Die Wiederherstellung nach 11 Stunden ist Technik und wirkt nachher, die Unterweisung von 210 Beschäftigten ist Organisation und wirkt vorher. Die senkrechte Achse fragt also nach dem MITTEL (Technik oder Regel/Mensch), die waagerechte nach dem ZEITPUNKT (vor dem Vorfall oder danach). Eine Firewall ist Technik und wirkt vorher, eine Wiederherstellung ist Technik und wirkt nachher.",
     "erklaerungLang": "Die TOM nach Art. 32 DSGVO lassen sich nach zwei unabhängigen Merkmalen sortieren: ART und ZEITPUNKT (TOM = technische und organisatorische Maßnahmen; DSGVO = Datenschutz-Grundverordnung).\n• Die ART fragt, WOMIT die Maßnahme wirkt: durch ein technisches System (Firewall, Verschlüsselung, Backup-Wiederherstellung) oder durch eine Regel und das Verhalten von Menschen (Unterweisung, Besucherregelung, Notfallplan).\n• Der ZEITPUNKT fragt, WANN sie wirkt: präventiv, also bevor etwas passiert, oder reaktiv, also um den Schaden nach einem Vorfall zu begrenzen.\n• Beides ist unabhängig – deshalb ergeben sich vier Felder statt zwei.\n• Das Backup ist der klassische Stolperstein: Es anzulegen ist Vorsorge, aber die Maßnahme, die hier beschrieben wird, ist das ZURÜCKSPIELEN nach dem Befall – also technisch-reaktiv.\n• Ebenso der Notfallplan: Ihn zu schreiben ist Vorsorge, ihn zu AKTIVIEREN ist die Reaktion.\n• Die 72-Stunden-Frist aus Art. 33 DSGVO zeigt, dass auch die Reaktion rechtlich verbindlich geregelt ist.\nMerke: Ein gutes Sicherheitskonzept besetzt alle vier Felder; wer nur präventiv denkt, steht nach dem ersten Vorfall ohne Plan da.",
-    "verweis": "Modul 06, Abschnitt 6.1 – Technische und organisatorische Maßnahmen (TOM)"
+    "verweis": "Modul 06, Abschnitt 6.1 – Technische und organisatorische Maßnahmen (TOM)",
+    "tipp": "Stelle zwei Fragen: Wirkt hier ein Gerät oder Programm, oder eine Regel für Menschen? Und wirkt es vor oder nach dem Vorfall?"
   },
   {
     "id": "M06-703",
@@ -8707,7 +8708,8 @@
     ],
     "erklaerungKurz": "Verschlüsselt wird mit dem öffentlichen Schlüssel des Empfängers, übertragen wird der Geheimtext, entschlüsseln kann nur der Empfänger mit seinem privaten Schlüssel.",
     "erklaerungLang": "Bei der asymmetrischen Verschlüsselung besitzt jeder Teilnehmer ein Schlüsselpaar: einen öffentlichen und einen privaten Schlüssel.\n• Wer eine vertrauliche Nachricht senden will, verschlüsselt sie mit dem öffentlichen Schlüssel des Empfängers – dieser darf frei verteilt werden.\n• Übertragen wird nur der Geheimtext (Chiffrat).\n• Entschlüsseln kann ausschließlich der Empfänger mit seinem privaten Schlüssel, der niemals weitergegeben wird.\nMerke: Der private Schlüssel des Senders kommt erst bei der digitalen Signatur ins Spiel.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Asymmetrische Verschlüsselung"
+    "verweis": "Modul 06, Abschnitt 6.4 – Asymmetrische Verschlüsselung",
+    "tipp": "Nur der Empfänger soll lesen können. Welchen Schlüssel darf jeder kennen, welchen hat nur er? Und was ist unterwegs auf der Leitung?"
   },
   {
     "id": "M06-704",
@@ -8737,7 +8739,8 @@
     ],
     "erklaerungKurz": "Erst intern melden und eindämmen, dann Risiko bewerten, binnen 72 Stunden an die Aufsichtsbehörde melden, bei hohem Risiko Betroffene informieren, abschließend dokumentieren.",
     "erklaerungLang": "Die Meldung an die Aufsichtsbehörde muss binnen 72 Stunden nach Bekanntwerden erfolgen (Art. 33 DSGVO = Datenschutz-Grundverordnung).\n• Gemeldet werden muss jede Datenschutzverletzung, die ein Risiko für Betroffene birgt.\n• Vorher steht die interne Meldung an den Datenschutzbeauftragten.\n• Dann folgen Sofortmaßnahmen zur Eindämmung.\n• Dann die Risikobewertung.\n• Besteht voraussichtlich ein hohes Risiko, sind zusätzlich die betroffenen Personen nach Art. 34 DSGVO zu benachrichtigen.\nMerke: Jeder Vorfall wird unabhängig von der Meldepflicht dokumentiert, und es werden Maßnahmen abgeleitet, damit er sich nicht wiederholt.",
-    "verweis": "Modul 06, Abschnitt 6.1 – Vorgehen bei Datenschutzvorfällen (Art. 33/34 DSGVO)"
+    "verweis": "Modul 06, Abschnitt 6.1 – Vorgehen bei Datenschutzvorfällen (Art. 33/34 DSGVO)",
+    "tipp": "Überlege, welche Entscheidung man erst treffen kann, wenn man etwas anderes schon weiß. Und was muss sofort geschehen, damit es nicht schlimmer wird?"
   },
   {
     "id": "M06-705",
@@ -8803,6 +8806,7 @@
     "erklaerungKurz": "Symmetrisch = ein gemeinsamer Schlüssel, schnell (AES); asymmetrisch = Schlüsselpaar, verschlüsselt wird mit dem öffentlichen Schlüssel des Empfängers; hybride Verfahren kombinieren beides. RSA ist asymmetrisch, private Schlüssel werden nie versendet.",
     "erklaerungLang": "Symmetrisch ist schnell, asymmetrisch löst den Schlüsselaustausch, hybrid verbindet beides.\n• Symmetrische Verfahren (z. B. AES) nutzen für Ver- und Entschlüsselung denselben Schlüssel und sind sehr schnell – das Problem ist der sichere Schlüsselaustausch (AES = Advanced Encryption Standard).\n• Asymmetrische Verfahren (z. B. RSA) lösen dieses Problem mit einem Schlüsselpaar: Der öffentliche Schlüssel des Empfängers verschlüsselt, nur sein privater Schlüssel entschlüsselt (RSA = Rivest-Shamir-Adleman). Sie sind aber rechenintensiv.\n• Hybride Verfahren (z. B. bei TLS/HTTPS) kombinieren beides: Der symmetrische Sitzungsschlüssel wird asymmetrisch ausgetauscht, die Nutzdaten werden symmetrisch verschlüsselt.\nMerke: Private Schlüssel verlassen niemals das System ihres Besitzers.",
     "verweis": "Modul 06, Abschnitt 6.4 – Symmetrische, asymmetrische und hybride Verschlüsselung",
+    "tipp": "Überlege jeweils, wer welchen Schlüssel besitzt, was man damit öffnen kann und wie aufwendig das Rechnen ist.",
     "distraktorErklaerungen": [
       "",
       "",
@@ -8928,7 +8932,8 @@
     ],
     "erklaerungKurz": "Security by Design = Maßnahmen im Entwicklungsprozess (Pflichtenheft, Threat Modeling, Code-Reviews). Security by Default = sichere bzw. restriktive Auslieferungs- und Voreinstellungen.",
     "erklaerungLang": "Die Merkregel: Design betrifft die Entwicklung, Default den Auslieferungszustand.\n• Alles, was VOR und WÄHREND der Entwicklung passiert, gehört zu Security by Design: Anforderungen, Architektur, Bedrohungsanalyse, sichere Implementierung, Sicherheitstests.\n• Alles, was den Zustand bei AUSLIEFERUNG bzw. nach der Installation beschreibt, gehört zu Security by Default: Standardeinstellungen, deaktivierte Dienste, Opt-in statt Opt-out.\n• Beide Prinzipien ergänzen sich.\nMerke: Sie sind in Art. 25 DSGVO rechtlich verankert – als Datenschutz durch Technikgestaltung und durch Voreinstellungen (DSGVO = Datenschutz-Grundverordnung).",
-    "verweis": "Modul 06, Abschnitt 6.4 – Security by Design und Security by Default"
+    "verweis": "Modul 06, Abschnitt 6.4 – Security by Design und Security by Default",
+    "tipp": "Frage bei jeder Maßnahme: Geschieht sie, während die Software entsteht, oder beschreibt sie, wie die fertige Software eingestellt ankommt?"
   },
   {
     "id": "M06-734",
@@ -9129,6 +9134,7 @@
     "erklaerungKurz": "Security by Design = Sicherheit von Beginn an im Entwicklungsprozess (Konzept, Architektur, Tests). Security by Default = sichere Werkseinstellungen bei Auslieferung. Rechtliche Verankerung: Art. 25 DSGVO.",
     "erklaerungLang": "Design betrifft den Prozess (WIE wird entwickelt), Default das Produkt im Auslieferungszustand (WIE ist es voreingestellt).\n• In der Prüfung wird oft beides zusammen gefragt.\n• Gute Antworten nennen konkrete Maßnahmen statt allgemeiner Formulierungen.\n• Security by Design: Rechtekonzept im Pflichtenheft, Threat Modeling (Bedrohungsmodellierung), sichere Programmierrichtlinien.\n• Security by Default: erzwungener Passwortwechsel bei der Erstanmeldung, deaktivierte Zusatzdienste, minimale Berechtigungen.\nMerke: Design = Prozess, Default = Voreinstellung.",
     "verweis": "Modul 06, Abschnitt 6.4 – Security by Design und Security by Default",
+    "tipp": "Übersetze beide englischen Begriffe wörtlich. Frage dann, wer jeweils wann handelt, und suche je ein Beispiel zur Zeiterfassung.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -9224,7 +9230,8 @@
     ],
     "erklaerungKurz": "Erste Maßnahme bei Ransomware: Ausbreitung stoppen, also das Gerät sofort vom Netz trennen, und den Vorfall unverzüglich melden. Danach: nicht zahlen, Beweise sichern, System bereinigen bzw. neu aufsetzen und Daten aus sauberem Backup wiederherstellen.",
     "erklaerungLang": "Bei Ransomware gilt: erst isolieren, dann melden, dokumentieren, bereinigen, wiederherstellen, auswerten.\n• Isolieren: Netzwerkverbindungen trennen, betroffene Systeme identifizieren.\n• Melden: IT-Sicherheitsverantwortliche und Vorgesetzte informieren; bei personenbezogenen Daten die Meldepflichten nach Art. 33/34 DSGVO prüfen, ggf. Anzeige bei der Polizei bzw. ZAC (DSGVO = Datenschutz-Grundverordnung; ZAC = Zentrale Ansprechstelle Cybercrime).\n• Dokumentieren und Beweise sichern.\n• Bereinigen: System neu aufsetzen.\n• Wiederherstellen aus einem sauberen, offline gehaltenen Backup.\n• Lessons Learned: Einfallstor schließen, Schulung, Backup-Konzept prüfen.\nMerke: Das BSI rät ausdrücklich von Lösegeldzahlungen ab (BSI = Bundesamt für Sicherheit in der Informationstechnik).",
-    "verweis": "Modul 06, Abschnitt 6.1 – IT-Sicherheit und Datenschutz-Vorfall"
+    "verweis": "Modul 06, Abschnitt 6.1 – IT-Sicherheit und Datenschutz-Vorfall",
+    "tipp": "Die Verschlüsselung läuft noch. Prüfe jede Antwort: Was passiert in den nächsten Minuten mit den anderen Geräten und Freigaben?"
   },
   {
     "id": "M06-742",
@@ -9348,7 +9355,8 @@
     ],
     "erklaerungKurz": "Die Simulation misst das Sicherheitsbewusstsein. Auf das Ergebnis folgen gezielte Schulung und eine erneute Messung – ein Kreislauf wie im PDCA-Zyklus.",
     "erklaerungLang": "Eine Phishing-Simulation ist ein Messinstrument, kein Strafinstrument.\n• Auswerten: Welche Merkmale der Mail wurden übersehen?\n• Schulen: gezielt an diesen Merkmalen, ohne Einzelne bloßzustellen.\n• Erneut messen: Erst eine spätere Simulation zeigt, ob die Schulung gewirkt hat.\n• So entsteht ein kontinuierlicher Verbesserungskreislauf statt einer einmaligen Aktion.\nMerke: Awareness ist ein Prozess – messen, schulen, erneut messen.",
-    "verweis": "Modul 06, Abschnitt 6.1 – Social Engineering: der Angriff auf den Menschen"
+    "verweis": "Modul 06, Abschnitt 6.1 – Social Engineering: der Angriff auf den Menschen",
+    "tipp": "Wozu dient eine Simulation? Denke an den PDCA-Zyklus: Was folgt auf das Messen?"
   },
   {
     "id": "M06-746",
@@ -9418,7 +9426,8 @@
     ],
     "erklaerungKurz": "Was im Netz erreichbar ist, kann Ransomware verschlüsseln – auch das eingebundene NAS. Nötig ist mindestens eine Kopie, die physisch vom Netz getrennt ist.",
     "erklaerungLang": "Das NAS sichert die Verfügbarkeit im Alltag, schützt aber nicht vor jedem Schaden.\n• Ransomware verschlüsselt alle Laufwerke, die der befallene Rechner erreicht – ein dauerhaft eingebundenes NAS gehört dazu.\n• Deshalb braucht das Konzept eine Offline-Kopie (Air-Gap): ausgeworfenes Band, abgestecktes Laufwerk oder unveränderbarer Cloud-Speicher.\n• Die 3-2-1-Regel verlangt zudem eine Kopie an einem anderen Ort.\n• Und erst ein regelmäßiger Restore-Test zeigt, dass die Sicherung wirklich zurückkommt.\nMerke: Ein Backup, das die Schadsoftware erreicht, ist im Ernstfall keins.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung und Backup-Verfahren"
+    "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung und Backup-Verfahren",
+    "tipp": "Überlege, worauf die Schadsoftware von einem befallenen Rechner aus zugreifen kann. Was macht das „dauerhaft“ in der Frage aus?"
   },
   {
     "id": "M06-752",
@@ -9453,7 +9462,8 @@
     ],
     "erklaerungKurz": "Unsichere Werkseinstellungen (Standardkennwort, offener Fernzugriff) verletzen Security by Default: Sicher müsste der Auslieferungszustand sein.",
     "erklaerungLang": "Entscheidend ist, WO der Mangel liegt.\n• Die Sicherheitsfunktionen gibt es – Kennwort und Fernzugriff lassen sich ändern bzw. abschalten.\n• Unsicher ist der Zustand bei Auslieferung: Wer nichts ändert, betreibt ein offenes Gerät.\n• Security by Default verlangt sichere Voreinstellungen, z. B. ein individuelles Kennwort je Gerät und abgeschalteten Fernzugriff.\nMerke: Fehlt eine Sicherheitsfunktion ganz, ist Design verletzt; ist sie nur unsicher eingestellt, Default.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Security by Design und Security by Default"
+    "verweis": "Modul 06, Abschnitt 6.4 – Security by Design und Security by Default",
+    "tipp": "Kläre, wofür jedes der genannten Prinzipien steht, und vergleiche das mit dem Mangel, den der erste Satz beschreibt."
   },
   {
     "id": "M06-950",
@@ -9501,7 +9511,8 @@
     ],
     "erklaerungKurz": "Eine Stunde Ausfall in zehn Jahren ist selten, 14 Stationen ohne Allergiehinweise ist ein sehr hoher Schaden. 25 Phishing-Mails pro Woche sind häufig, 1.900 Gehaltsdatensätze ein hoher Schaden.",
     "erklaerungLang": "Die Risikomatrix bewertet jedes Szenario nach Eintrittswahrscheinlichkeit und Schadenshöhe getrennt.\n• Aus beiden zusammen folgt die Behandlung: sofort behandeln, vermindern, vermeiden oder übertragen, akzeptieren.\n• Die Häufigkeit ergibt sich hier aus den Angaben: eine Stunde in zehn Jahren, 25 Mails pro Woche, zweimal im Jahr, 40 Meldungen täglich.\n• Die Schadenshöhe ergibt sich aus dem, was betroffen ist: Befunde und Allergiehinweise auf 14 Stationen berühren unmittelbar die Patientensicherheit, 1.900 Gehaltsdatensätze sind vertrauliche personenbezogene Daten, ein Wegeplan im Foyer und Messspitzen sind unkritisch.\n• Deshalb gehört der Speicher-Cluster trotz seltener Ausfälle in das obere Feld: Sein Ausfall träfe unmittelbar die Patientensicherheit.\nMerke: Häufigkeit allein sagt nichts über das Risiko – das Monitoring-Tool meldet am öftesten und ist am unwichtigsten.",
-    "verweis": "Modul 06, Abschnitt 6.3 – Risikoanalyse und Risikomatrix"
+    "verweis": "Modul 06, Abschnitt 6.3 – Risikoanalyse und Risikomatrix",
+    "tipp": "Suche in jedem Text zwei Angaben: eine Häufigkeit und eine Folge. Bewerte beide getrennt und lies erst dann das Feld ab."
   },
   {
     "id": "M06-951",
@@ -9549,7 +9560,8 @@
     ],
     "erklaerungKurz": "Seit über zehn Jahren nicht dokumentiert ist selten, „beliebige Überweisungen freigeben“ ist der höchstmögliche Schaden. 34 Versuche seit Jahresbeginn sind häufig, 480.000 Kundenkonten ein sehr hoher Schaden.",
     "erklaerungLang": "Die Risikomatrix zwingt dazu, Häufigkeit und Schadenshöhe getrennt zu bewerten – gerade dort, wo das Bauchgefühl beides vermischt.\n• Der Diebstahl der Signaturschlüssel ist das seltenste Ereignis der vier und zugleich das mit Abstand folgenschwerste, weil damit beliebige Überweisungen freigegeben werden könnten.\n• Solche Fälle werden mit sehr hohem Aufwand abgesichert – Hardware-Sicherheitsmodul, Tresorraum, Mehr-Augen-Prinzip –, obwohl sie fast nie eintreten.\n• Die Verschlüsselungsversuche gegen die Kundendatenbank sind häufig UND folgenschwer und haben deshalb die höchste Priorität.\n• Der Übungsserver der Praktikanten fällt selten aus und enthält keine Kundendaten – hier genügt es, den Ausfall hinzunehmen.\n• Der Wiki-Server fällt am öftesten aus, seine Inhalte liegen aber ausgedruckt vor; die Verfügbarkeit ist damit unkritisch.\nMerke: Aus „fällt oft aus“ folgt kein hohes Risiko, und aus „ist noch nie passiert“ folgt kein niedriges.",
-    "verweis": "Modul 06, Abschnitt 6.3 – Risikoanalyse und Risikomatrix"
+    "verweis": "Modul 06, Abschnitt 6.3 – Risikoanalyse und Risikomatrix",
+    "tipp": "Trenne in jedem Text, wie oft etwas vorkommt und was es anrichten würde. Seltenes kann teuer sein, Häufiges harmlos."
   },
   {
     "id": "M06-952",
@@ -9597,7 +9609,8 @@
     ],
     "erklaerungKurz": "Dringlichkeit kommt vom Zeitdruck (vor 20 Minuten eingegeben / 47 Meldungen in 30 Minuten), das Risiko vom möglichen Schaden. Der geklickte Link ist beides - sofort eskalieren.",
     "erklaerungLang": "Bei Sicherheitsvorfällen wird die Reaktion nach zwei Größen priorisiert: möglicher Schaden und nötige Geschwindigkeit.\n• Der Geschäftsführer hat vor 20 Minuten Zugangsdaten für das Firmenkonto auf einer gefälschten Seite eingegeben – hohes Risiko und höchste Eile, weil jede Minute zählt: Zugang sperren, Passwort zurücksetzen, Bank informieren.\n• Die Massen-Mail ist leicht als Fälschung erkennbar und niemand hat geklickt, das Risiko ist also gering; dringend ist sie trotzdem, weil 47 Meldungen in 30 Minuten den Betrieb binden – eine kurze Rundmail schafft sofort Ruhe.\n• Die BSI-Warnung beschreibt ein reales, hohes Risiko, aber es ist noch keine Mail eingegangen; sie wird beobachtet und in die Filterregeln aufgenommen, ohne den laufenden Vorfall zu verdrängen (BSI = Bundesamt für Sicherheit in der Informationstechnik).\n• Die Werbe-Mail im Spam-Ordner erfordert gar nichts.\nMerke: Viele gleichzeitige Meldungen erzeugen Dringlichkeit, sagen aber nichts über das Risiko - und eine ernste Warnung ohne eigenen Vorfall ist umgekehrt riskant, aber nicht eilig.",
-    "verweis": "Modul 06, Abschnitt 6.1 – IT-Sicherheit – Social Engineering und Phishing-Erkennung"
+    "verweis": "Modul 06, Abschnitt 6.1 – IT-Sicherheit – Social Engineering und Phishing-Erkennung",
+    "tipp": "Stelle zwei getrennte Fragen: Muss jetzt sofort jemand handeln? Und wie groß wäre der Schaden, wenn es schiefgeht?"
   },
   {
     "id": "M06-960",
@@ -9626,7 +9639,8 @@
     ],
     "erklaerungKurz": "Ein IT-Sicherheitsvorfall wird zunächst erkannt und gemeldet, dann eingedämmt, die Ursache beseitigt, die Systeme wiederhergestellt und abschließend im Rahmen von Lessons Learned nachbereitet.",
     "erklaerungLang": "Incident Response folgt einem strukturierten Ablauf, damit Schäden begrenzt und zukünftige Vorfälle vermieden werden.\n• Erkennen und Melden: Der Vorfall wird über Monitoring, IDS/IPS-Meldungen oder Hinweise von Mitarbeitern erkannt und unverzüglich an die zuständige Stelle gemeldet, z. B. den IT-Sicherheitsbeauftragten oder das CERT (IDS = Intrusion Detection System; IPS = Intrusion Prevention System; CERT = Computer Emergency Response Team). Bei personenbezogenen Daten ist ggf. auch eine Meldung an die Aufsichtsbehörde nach Art. 33 DSGVO nötig (DSGVO = Datenschutz-Grundverordnung).\n• Eindämmung (Containment): Betroffene Systeme werden vom Netz getrennt oder isoliert, um eine weitere Ausbreitung – z. B. von Ransomware – zu verhindern.\n• Beseitigung (Eradication): Die eigentliche Ursache – etwa Schadsoftware oder eine ausgenutzte Schwachstelle – wird identifiziert und entfernt bzw. geschlossen.\n• Wiederherstellung (Recovery): Systeme werden aus sauberen Backups wiederhergestellt oder neu aufgesetzt und schrittweise wieder in den Produktivbetrieb überführt, wobei sie zunächst genau beobachtet werden.\n• Nachbereitung (Lessons Learned): Der Vorfall wird vollständig dokumentiert, Ursachen und Reaktionszeiten werden analysiert.\nMerke: Daraus werden Maßnahmen abgeleitet, um vergleichbare Vorfälle künftig zu verhindern oder schneller zu erkennen.",
-    "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzverletzung, Auftragsverarbeitung und Drittlandtransfer (Incident Response)"
+    "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzverletzung, Auftragsverarbeitung und Drittlandtransfer (Incident Response)",
+    "tipp": "Überlege, was die Voraussetzung für den nächsten Schritt ist. Saubere Systeme gibt es erst, wenn die Ursache weg ist."
   },
   {
     "id": "M06-961",

@@ -487,7 +487,8 @@
     ],
     "erklaerungKurz": "Regel 3 erlaubt jeglichen Verkehr von jeder Quelle zu jedem Ziel und jedem Dienst – sie hebelt alle anderen Regeln und die Default-Deny-Regel aus.",
     "erklaerungLang": "Eine Firewall-Regel 'ANY → ANY, Dienst ANY, Erlauben' lässt sämtlichen Datenverkehr unabhängig von Quelle, Ziel und Protokoll passieren. Da Firewall-Regelwerke von oben nach unten in der ersten passenden Zeile ausgewertet werden, greift Regel 3 noch vor der eigentlich sinnvollen Default-Deny-Regel (Regel 4) und macht diese wirkungslos – jeder beliebige Verkehr, auch aus dem Internet in interne Netze, wird durchgelassen. Das widerspricht dem Prinzip der minimalen Rechtevergabe (Need-to-know/Least Privilege), nach dem nur explizit benötigter Verkehr erlaubt werden darf. Regel 1 (ausgehender Web-Zugriff), Regel 2 (eingehender HTTPS-Zugriff auf den DMZ-Webserver) und die abschließende Default-Deny-Regel 4 sind dagegen fachlich korrekt und entsprechen dem Minimalprinzip.",
-    "verweis": "Modul 06, Abschnitt 6.4 Personal Firewall konfigurieren"
+    "verweis": "Modul 06, Abschnitt 6.4 Personal Firewall konfigurieren",
+    "tipp": "Minimale Rechte heißt: nur erlauben, was gebraucht wird. Lies bei jeder Regel Quelle, Ziel, Dienst und Aktion zusammen."
   },
   {
     "id": "M06-972",

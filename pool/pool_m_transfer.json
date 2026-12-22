@@ -375,7 +375,8 @@
     ],
     "erklaerungKurz": "Backups adressieren primär die Verfügbarkeit: Nach Datenverlust (Hardwaredefekt, Ransomware, Fehlbedienung) lässt sich der Betrieb aus der Sicherung wiederherstellen.",
     "erklaerungLang": "Die drei Grundschutzziele sind Vertraulichkeit (Confidentiality), Integrität (Integrity) und Verfügbarkeit (Availability). Ein Backup dient in erster Linie der Verfügbarkeit: Es stellt sicher, dass Daten nach Verlust wieder bereitstehen. Vertraulichkeit erfordert zusätzlich Verschlüsselung/Zugriffsschutz – ein offen gelagertes Backup kann die Vertraulichkeit sogar schwächen. Integrität sichern Prüfsummen und Signaturen. Diese Aufgabe koppelt das CIA-Modell mit dem Maßnahmenbereich Backup/Verfügbarkeit.",
-    "verweis": "Modul 06, Abschnitt 6.1 – Schutzziele (CIA) gekoppelt mit Backup & Verfügbarkeit"
+    "verweis": "Modul 06, Abschnitt 6.1 – Schutzziele (CIA) gekoppelt mit Backup & Verfügbarkeit",
+    "tipp": "Frage dich, wann man ein Backup überhaupt braucht. Welches Ziel ist in diesem Moment verletzt?"
   },
   {
     "id": "M06-771",
@@ -419,7 +420,8 @@
     ],
     "erklaerungKurz": "3-2-1-Regel, Restore-Tests, Redundanz/USV und eine Offline-Kopie erhöhen die Verfügbarkeit. Kopien nur auf demselben Server fallen mit ihm aus.",
     "erklaerungLang": "Ein tragfähiges Backup-/Verfügbarkeitskonzept kombiniert mehrere Bausteine: (1) Die 3-2-1-Regel streut Kopien über Medien und Orte. (2) Restore-Tests beweisen, dass die Sicherung im Ernstfall funktioniert. (3) Redundante Hardware und USV überbrücken Ausfälle – sie ergänzen die Datensicherung, ersetzen sie aber nicht. (4) Eine Offline-/Air-Gap-Kopie kann von Ransomware nicht mitverschlüsselt werden. Falsch ist es, die Sicherungskopien nur auf demselben Server abzulegen: Fällt der Server aus oder wird er verschlüsselt, sind Original und Kopie zugleich verloren.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung: 3-2-1-Regel, Restore-Test, Air-Gap"
+    "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung: 3-2-1-Regel, Restore-Test, Air-Gap",
+    "tipp": "Prüfe je Maßnahme: Trägt sie dazu bei, dass Daten und Dienste bei Brand, Defekt oder Angriff nachweislich nutzbar bleiben?"
   },
   {
     "id": "M06-772",
@@ -454,7 +456,8 @@
     ],
     "erklaerungKurz": "Ein Backup ist nur so gut wie seine Wiederherstellbarkeit. Der Restore-Test belegt, dass die Daten vollständig und integer zurückgeholt werden können.",
     "erklaerungLang": "Diese Aufgabe koppelt die Schutzziele Verfügbarkeit und Integrität mit der Backup-Praxis. Ein ungetestetes Backup kann durch defekte Medien, fehlerhafte Jobs oder unvollständige Auswahl im Ernstfall unbrauchbar sein. Erst ein Restore-Test stellt sicher, dass die Rücksicherung tatsächlich gelingt und die Daten vollständig und unverfälscht (integer) vorliegen. Restore-Tests gehören daher zum Standard eines Backup-Konzepts. Vertraulichkeit wird davon nicht berührt (dafür sorgen Verschlüsselung/Zugriffsschutz).",
-    "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung: Restore-Test und Rücksicherung"
+    "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung: Restore-Test und Rücksicherung",
+    "tipp": "Stelle dir vor, die Sicherung lief ein Jahr lang jede Nacht ohne Fehlermeldung. Was weißt du dann trotzdem noch nicht?"
   },
   {
     "id": "M06-773",
