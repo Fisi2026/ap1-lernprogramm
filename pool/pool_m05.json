@@ -2786,7 +2786,8 @@
     ],
     "erklaerungKurz": "Die Stichprobe prüft den Prozess, nicht das Einzelstück. Häufen sich Fehler, wird der Prozess korrigiert — ein größerer Stichprobenumfang sichert nur ab und misst denselben Fehler genauer.",
     "erklaerungLang": "Die Maßnahme ist als Sofortmaßnahme richtig und als Antwort auf die Ursache falsch.\n• Stichprobenprüfung ist bei vielen gleichartigen Einheiten wirtschaftlich — solange der Prozess stabil ist. Genau diese Bedingung ist hier verletzt.\n• Eine über zwei Wochen steigende Fehlerquote ist die Meldung der Stichprobe, dass sich am Prozess etwas geändert hat: ein neues Image, eine andere Hardwarecharge, ein geänderter Arbeitsschritt.\n• Kurzfristig darf der Umfang erhöht oder auf Vollprüfung gewechselt werden, damit nichts Fehlerhaftes hinausgeht — das ist Absicherung, keine Behebung.\n• Die eigentliche Maßnahme ist, die Ursache zu suchen und den Prozess zu korrigieren. Erst danach darf der Umfang wieder sinken.\nMerke: Die Stichprobe ist ein Messgerät, kein Filter — wer nur feiner misst, hat den Fehler noch nicht abgestellt.",
-    "verweis": "Modul 05, Abschnitt 5.1 – Vollprüfung oder Stichprobe: die Stichprobe prüft den Prozess"
+    "verweis": "Modul 05, Abschnitt 5.1 – Vollprüfung oder Stichprobe: die Stichprobe prüft den Prozess",
+    "tipp": "Trenne zwei Fragen: Was ändert sich an den Geräten, wenn man mehr davon prüft? Und wodurch entstehen die Fehler überhaupt?"
   },
   {
     "id": "M05-401",
@@ -3237,6 +3238,7 @@
     "erklaerungKurz": "PDCA ist iterativ: Plan → Do → Check → Act → Plan (nächster Zyklus). Jeder Zyklus bringt Fortschritt bis zum Ziel.",
     "erklaerungLang": "Der PDCA-Zyklus ist das Kern-Instrument für Verbesserungen in modernen Unternehmen.\n• Plan definiert den Ist-Zustand, das Ziel und die Maßnahmen.\n• Do setzt die Maßnahmen um.\n• Check misst die Ergebnisse und vergleicht sie mit dem Ziel.\n• Act leitet aus den Erkenntnissen Anpassungen ab und standardisiert Verbesserungen.\n• Der Zyklus ist iterativ: Nach Act folgt sofort wieder Plan – mit neuem Zielwert.\nMerke: Das ist zugleich KVP (Kontinuierlicher Verbesserungsprozess) – kleine Verbesserungsschritte in jedem Zyklus addieren sich über Monate und Jahre zu großen Effekten.",
     "verweis": "Modul 05, Abschnitt 5.2 – Praktische PDCA-Anwendung",
+    "tipp": "Gehe die vier Phasen der Reihe nach durch und schreibe zu jeder eine konkrete Handlung für den Helpdesk auf, mit Zahlen aus der Aufgabe.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -3421,7 +3423,8 @@
     ],
     "erklaerungKurz": "Entscheidend ist der ZEITPUNKT, nicht die Höhe: 6.400 Euro Schulung vorher gegen 145.000 Euro Rückruf nachher. Also: vor der Entstehung (Fehlerverhütung), während der Prüfung (Prüfkosten), nach Entdeckung im Haus (interne Fehlerkosten) oder erst beim Kunden (externe Fehlerkosten).",
     "erklaerungLang": "Die Qualitätskosten werden nach dem Zeitpunkt eingeteilt, zu dem sie anfallen.\n• FEHLERVERHÜTUNGSKOSTEN entstehen, bevor überhaupt ein Fehler möglich ist – die Schweißerschulung für 6.400 Euro.\n• PRÜFKOSTEN entstehen durch das Suchen nach Fehlern, unabhängig davon, ob welche gefunden werden – die Wareneingangskontrolle für 52.000 Euro im Jahr.\n• INTERNE FEHLERKOSTEN entstehen, wenn ein Fehler im eigenen Haus entdeckt wird: Ausschuss und Nacharbeit, hier 9.800 Euro Material und 22 Arbeitsstunden.\n• EXTERNE FEHLERKOSTEN entstehen, wenn der Fehler erst beim Kunden auffällt: 31.000 Euro Garantie-Reparaturen und 145.000 Euro Rückruf.\n• Die Zahlen zeigen die zentrale Aussage der Zehnerregel: Je später ein Fehler entdeckt wird, desto teurer wird er – vom Materialwert des Ausschusses über die Garantiereparatur bis zum Rückruf, bei dem zu den 145.000 Euro noch der Imageschaden aus den Fachzeitschriften kommt, der sich nicht beziffern lässt.\nMerke: Geld für Schulung und Prüfung ist fast immer besser angelegt als für Nacharbeit.",
-    "verweis": "Modul 05, Abschnitt 5.1 – Qualitätskosten"
+    "verweis": "Modul 05, Abschnitt 5.1 – Qualitätskosten",
+    "tipp": "Frage je Beispiel: Wird vorgebeugt, geprüft oder ein Fehler bezahlt? Und falls es ein Fehler ist: War die Ware da schon beim Kunden?"
   },
   {
     "id": "M05-703",
@@ -3788,6 +3791,7 @@
     ],
     "erklaerungLang": "Eine Zählschleife wiederholt einen Rumpf eine feste Anzahl von Malen.\n• Der Zähler fehler := 0 steht vor der Schleife; sonst würde er in jedem Durchlauf neu auf 0 gesetzt.\n• Im Rumpf wird der Testfall ausgeführt und mit einer Verzweigung geprüft: ist <> soll erhöht fehler um 1.\n• Nach der Schleife wird die Fehlerzahl ausgegeben. Die umgekehrte Prüfung ist gleichwertig, wenn ist = soll der Fall ohne Fehler bleibt.\nMerke: Zähler vor der Schleife setzen, Ergebnis danach ausgeben.",
     "verweis": "Modul 05, Abschnitt 5.2, Beispiel Testprotokoll Büroarbeitsplatz",
+    "tipp": "Frage bei jedem Baustein: Passiert das einmal vorher, bei jedem Testfall, nur in einem bestimmten Fall oder einmal am Schluss?",
     "wichtigkeit": {
       "ap1": 1,
       "ap2": 2,

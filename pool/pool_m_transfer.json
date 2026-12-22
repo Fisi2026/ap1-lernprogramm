@@ -647,7 +647,8 @@
     ],
     "erklaerungKurz": "Das Prüfen/Testen ist die Check-Phase; die daraus abgeleiteten Korrekturmaßnahmen sind die Act-Phase. So schließt sich der KVP-Kreis.",
     "erklaerungLang": "Der PDCA-Zyklus (Plan-Do-Check-Act) ist das Grundmodell des kontinuierlichen Verbesserungsprozesses (KVP). Diese Aufgabe koppelt das Testprotokoll (Qualitätssicherung) mit PDCA: Das Testen und das Festhalten der Ergebnisse ist die Check-Phase. Zeigt das Protokoll gehäufte Fehler an einer Funktion, werden in der Act-Phase Korrektur- und Verbesserungsmaßnahmen beschlossen und in den nächsten Plan/Do überführt. So wird aus einem Testbefund eine nachhaltige Prozessverbesserung – der Kern des KVP.",
-    "verweis": "Modul 05, Abschnitt 5.2 – Testprotokoll gekoppelt mit PDCA/KVP (Check→Act)"
+    "verweis": "Modul 05, Abschnitt 5.2 – Testprotokoll gekoppelt mit PDCA/KVP (Check→Act)",
+    "tipp": "Übersetze die vier englischen Wörter des Zyklus. Was tut man beim Testen, und was sollte danach mit den Ergebnissen geschehen?"
   },
   {
     "id": "M02-770",

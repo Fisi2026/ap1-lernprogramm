@@ -167,7 +167,8 @@
         "wahr": false
       }
     ],
-    "verweis": "Modul 05, Abschnitt 5.2, PDCA-Zyklus und kontinuierlicher Verbesserungsprozess"
+    "verweis": "Modul 05, Abschnitt 5.2, PDCA-Zyklus und kontinuierlicher Verbesserungsprozess",
+    "tipp": "Ordne jede Handlung nach ihrem Zweck: festlegen, erproben, messen oder verankern. Überlege auch, wann ein Zyklus wirklich endet."
   },
   {
     "id": "M05-963",
@@ -202,7 +203,8 @@
     ],
     "erklaerungKurz": "Soll ungleich Ist bedeutet „nicht bestanden“. Die Abweichung wird als Mangel dokumentiert und behoben – oder die geänderte Sollvorgabe wird schriftlich vom Auftraggeber freigegeben.",
     "erklaerungLang": "Ein Testprotokoll hält je Testfall Vorbedingung, Testschritte, Soll-Ergebnis, Ist-Ergebnis und Bewertung fest. Die Bewertung folgt zwingend dem Vergleich von Soll und Ist – ein „bestanden“ trotz Abweichung macht das Protokoll als Nachweis wertlos. Bei der Abnahme nach § 640 BGB ist das Protokoll die zentrale Grundlage dafür, welche Leistungen vertragsgemäß erbracht wurden; Mängel sollten dort vorbehalten werden. Fachlich korrekt ist deshalb: Bewertung „nicht bestanden“, Abweichung als Mangel dokumentieren, dann entweder nachbessern und erneut testen oder – wenn die Abweichung tatsächlich akzeptabel ist – die Anforderung schriftlich ändern und den Testfall mit neuem Soll erneut durchführen. Nachträgliche Anpassungen des Solls an das Ist oder das Löschen unbequemer Testfälle sind Dokumentationsfehler.",
-    "verweis": "Modul 05, Abschnitt 5.2, Testprotokoll und Abnahme"
+    "verweis": "Modul 05, Abschnitt 5.2, Testprotokoll und Abnahme",
+    "tipp": "Ein Protokoll ist ein Nachweis. Prüfe jede Antwort: Könnte später ein Dritter erkennen, was gemessen wurde und wer was entschieden hat?"
   },
   {
     "id": "M06-973",

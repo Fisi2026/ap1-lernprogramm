@@ -137,7 +137,8 @@
     ],
     "erklaerungKurz": "Moderne BSI-Empfehlungen (2024) lehnen erzwungene regelmäßige Wechsel ab, da diese zu schwachen, merkbaren Passwörtern führen. Besser: lange Passphrasen und Wechsel nur bei Verdacht.",
     "erklaerungLang": "Nicht mehr zeitgemäß ist der erzwungene regelmäßige Passwortwechsel.\n• Ältere Sicherheitsrichtlinien forderten regelmäßige Passwortänderungen, um Risiken zu minimieren.\n• Moderne Forschung zeigt aber, dass das kontraproduktiv ist: Nutzer wählen dann einfachere oder nur leicht veränderte Passwörter, um sie sich merken zu können.\n• Das BSI empfiehlt stattdessen lange Passphrasen, z. B. Blauer!Elefant-tanzt7x; im IT-Grundschutz ist der rein zeitgesteuerte Wechsel gestrichen (ORP.4.A23) (BSI = Bundesamt für Sicherheit in der Informationstechnik).\n• Gewechselt wird nur noch bei konkretem Anlass.\nMerke: Länge schlägt Komplexität – und Wechsel nur bei Verdacht.",
-    "verweis": "Modul 06, Abschnitt 6.1 IT-Sicherheitsrichtlinien Passwort-Policy"
+    "verweis": "Modul 06, Abschnitt 6.1 IT-Sicherheitsrichtlinien Passwort-Policy",
+    "tipp": "Gesucht ist die veraltete Regel. Überlege bei jeder Vorgabe, wie sich Menschen im Alltag verhalten, wenn sie gilt."
   },
   {
     "id": "M06-005",
@@ -464,7 +465,8 @@
     ],
     "erklaerungKurz": "Produktionssteuerungssysteme sind existenzbedrohend bei Ausfall → Kategorie „Sehr hoch“ nach BSI-Grundschutz.",
     "erklaerungLang": "Ein Produktionssteuerungssystem fällt eindeutig in die Kategorie „Sehr hoch“.\n• Der BSI IT-Grundschutz unterscheidet drei Schutzbedarf-Kategorien (BSI = Bundesamt für Sicherheit in der Informationstechnik; IT = Informationstechnik).\n• Normal: überschaubare Schäden.\n• Hoch: beträchtliche wirtschaftliche Schäden oder Reputationsschäden.\n• Sehr hoch: existenzbedrohende, katastrophale Schäden.\n• Produktionssteuerungssysteme sind kritisch: Ein Ausfall führt zu Produktionsstillstand, wirtschaftlichen Verlusten und möglicherweise zur Insolvenz.\nMerke: Wenn ein Ausfall die Existenz bedroht, ist die Kategorie „Sehr hoch“.",
-    "verweis": "Modul 06, Abschnitt 6.2 Schutzbedarfskategorien"
+    "verweis": "Modul 06, Abschnitt 6.2 Schutzbedarfskategorien",
+    "tipp": "Achte darauf, wie schwer die Folgen für das Unternehmen insgesamt sind. Vergleiche das mit den Grenzen zwischen den Kategorien."
   },
   {
     "id": "M06-009",
@@ -1097,6 +1099,7 @@
     "erklaerungKurz": "Vertraulichkeit ist Hauptziel, Verschlüsselung + Richtlinien sind Schutz.",
     "erklaerungLang": "Der Verlust eines unverschlüsselten USB-Sticks verstößt gegen die Vertraulichkeit (USB = Universal Serial Bus).\n• Ggf. ist auch die Verfügbarkeit betroffen, wenn keine Kopie der Daten existiert.\n• Technische Maßnahmen wie Verschlüsselung sind der Standardschutz.\n• Organisatorische Maßnahmen wie ein Regelwerk verhindern das Risiko von vornherein.\n• Zudem ist die Aufsichtsbehörde zu informieren (Art. 33 DSGVO = Datenschutz-Grundverordnung), bei hohem Risiko für ihre Rechte auch die betroffenen Personen (Art. 34 DSGVO).\nMerke: Das Szenario ist realistisch und prüfungsrelevant – Verschlüsselung ist die eine Hälfte, die Meldepflicht die andere.",
     "verweis": "Modul 06, Abschnitt 6.1 und 6.4 – CIA, TOM und Härtung",
+    "tipp": "Gehe die drei Ziele einzeln durch: Kann jemand mitlesen, etwas ändern, oder fehlt etwas? Überlege dann, was den Finder aufgehalten hätte.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -1164,7 +1167,8 @@
     ],
     "erklaerungKurz": "Differenzielle Sicherung Di–Fr: Di 20 GB + Mi 40 GB + Do 60 GB + Fr 80 GB = 200 GB insgesamt.",
     "erklaerungLang": "Bei differenzieller Sicherung werden ALLE Änderungen seit der Vollsicherung gespeichert – die Sicherungen wachsen also täglich.\n• Montag Vollsicherung: 300 GB (hier nicht gefragt).\n• Dienstag 20 GB – alle Änderungen seit Montag.\n• Mittwoch 40 GB – alle Änderungen seit Montag, insgesamt 2 Tage × 20 GB.\n• Donnerstag 60 GB (3 Tage), Freitag 80 GB (4 Tage).\n• Summe: 20+40+60+80 = 200 GB.\nMerke: Differenzielle Sicherungen wachsen täglich und sind bei längeren Zeiträumen speicherintensiv.",
-    "verweis": "Modul 06, Abschnitt 6.4 Datensicherung Backup-Verfahren"
+    "verweis": "Modul 06, Abschnitt 6.4 Datensicherung Backup-Verfahren",
+    "tipp": "Differenziell heißt: alles seit der letzten Vollsicherung. Bestimme die Größe für jeden Tag einzeln und zähle dann zusammen."
   },
   {
     "id": "M06-019",
@@ -1201,7 +1205,8 @@
     ],
     "erklaerungKurz": "Punkt X liegt in der roten Zone (hohe Wahrscheinlichkeit × sehr hohe Schadenshöhe) → kritisches Risiko, sofort handeln.",
     "erklaerungLang": "Der Punkt X liegt oben rechts – hohe Wahrscheinlichkeit und sehr hohe Schadenshöhe, also ein kritisches Risiko.\n• Die Risikomatrix ist ein Standard-Werkzeug der Risikoanalyse.\n• Die Achsen sind Eintrittswahrscheinlichkeit (horizontal) und Schadenshöhe (vertikal).\n• Der Punkt X liegt im roten Bereich: hohe Eintrittswahrscheinlichkeit (über 50 Prozent) und sehr hohe Schadenshöhe.\n• Ein solches Risiko muss sofort durch technische oder organisatorische Maßnahmen minimiert werden – oder das System wird abgeschaltet.\n• Im grünen Bereich unten links liegen niedrige Risiken, die überwacht werden, aber keinen sofortigen Handlungsbedarf haben.\nMerke: Über die Dringlichkeit entscheidet die Lage in der Matrix, nicht das Bauchgefühl.",
-    "verweis": "Modul 06, Abschnitt 6.3 Risiko-Klassifikation"
+    "verweis": "Modul 06, Abschnitt 6.3 Risiko-Klassifikation",
+    "tipp": "Lies den Punkt an beiden Achsen ab: erst senkrecht nach unten, dann waagerecht nach links. Beide Werte zusammen ergeben die Bewertung."
   },
   {
     "id": "M06-020",
@@ -1421,6 +1426,7 @@
     "erklaerungKurz": "Auskunftspflicht: 1 Monat Frist, Offenlegung aller Daten und Verarbeitungszwecke.",
     "erklaerungLang": "Die Frist beträgt einen Kalendermonat, verlängerbar um 2 Monate (DSGVO = Datenschutz-Grundverordnung).\n• Art. 15 DSGVO gibt Betroffenen das Recht auf Auskunft.\n• Das Unternehmen muss transparent mitteilen, was gespeichert wird und warum.\n• Ebenso, wie lange gespeichert wird und wer die Daten erhält.\n• Verlängert werden darf, wenn viele Anfragen eingehen oder die Anfrage besonders komplex ist.\nMerke: Das ist zentral für Transparenz und Vertrauen in der Datenverarbeitung.",
     "verweis": "Modul 06, Abschnitt 6.1 Rechte der Betroffenen und DSGVO Art. 15",
+    "tipp": "Die Frist steht in Art. 12 DSGVO. Für die Angaben: Was würdest du als Kunde über deine Daten bei der Firma wissen wollen?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -1787,7 +1793,8 @@
     ],
     "erklaerungKurz": "RAID 10 spiegelt Paare und verbindet sie per Striping: 50 % Nettokapazität, je Paar darf eine Platte ausfallen. Fallen beide Platten EINES Paares aus, sind die Daten verloren.",
     "erklaerungLang": "Bei RAID 10 kommt es darauf an, WELCHE Platten ausfallen.\n• Aufbau: RAID 1 (Spiegelpaare), darüber RAID 0 (Striping).\n• Nettokapazität: die Hälfte des Rohspeichers.\n• Ausfall je einer Platte in verschiedenen Paaren: unkritisch.\n• Ausfall beider Platten desselben Paares: Datenverlust – darum nicht „zwei beliebige“.\n• Parität nutzt RAID 10 nicht; ein Backup ersetzt es auch nicht.\nMerke: RAID 10 überlebt je Spiegelpaar einen Ausfall.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Zeichne die vier Platten auf und streiche immer zwei davon durch. Gibt es Kombinationen, bei denen ein Teil ganz verloren geht?"
   },
   {
     "id": "M06-030",
@@ -1857,7 +1864,8 @@
     ],
     "erklaerungKurz": "RAID schützt vor dem Ausfall von Hardware, nicht vor Datenverlust durch Löschen, Ransomware, Brand oder Diebstahl – diese Fehler landen sofort auf allen Platten. Nur ein Backup hält ältere Stände getrennt vor.",
     "erklaerungLang": "Redundanz und Datensicherung lösen verschiedene Probleme.\n• RAID: hält den Betrieb aufrecht, wenn eine Platte ausfällt (Verfügbarkeit).\n• Löschen, Überschreiben oder Verschlüsseln durch Schadsoftware wird sofort auf alle Platten geschrieben.\n• Brand, Diebstahl oder Überspannung treffen alle Platten im selben Gehäuse.\n• Ein Backup speichert ältere Stände getrennt – idealerweise nach der 3-2-1-Regel.\nMerke: RAID ersetzt kein Backup.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Überlege, auf welche Arten Daten verloren gehen können und gegen welche davon ein RAID gebaut ist."
   },
   {
     "id": "M06-032",
@@ -1892,7 +1900,8 @@
     ],
     "erklaerungKurz": "RAID 5 nutzt bei vier Platten 75 % der Kapazität und verkraftet einen Plattenausfall – das beste Verhältnis für die genannten Anforderungen.",
     "erklaerungLang": "Bei der Auswahl wiegt man Kapazität gegen Ausfallsicherheit ab.\n• RAID 0: 100 % Kapazität, keine Sicherheit.\n• RAID 5: (n − 1) ÷ n = 75 % bei vier Platten, ein Ausfall verkraftbar.\n• RAID 10: 50 %, ein Ausfall je Spiegelpaar verkraftbar, schneller beim Schreiben.\n• RAID 6: 50 % bei vier Platten, dafür zwei Ausfälle verkraftbar.\nMerke: Viel Kapazität + 1 Ausfall erlaubt → RAID 5.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Rechne für jedes Level aus, wie viele der vier Platten für Daten übrig bleiben. Streiche vorher alles, was keinen Ausfall übersteht."
   },
   {
     "id": "M06-033",
@@ -1927,7 +1936,8 @@
     ],
     "erklaerungKurz": "Im Zustand „degraded“ arbeitet das RAID 5 ohne Redundanz weiter. Bis die Ersatzplatte eingebaut und der Rebuild fertig ist, führt jeder weitere Ausfall zum Datenverlust – also sofort tauschen.",
     "erklaerungLang": "Ein RAID 5 im Zustand „degraded“ läuft weiter, ist aber verwundbar.\n• Die fehlenden Daten werden aus den übrigen Platten und der Parität berechnet.\n• Die Redundanz ist aufgebraucht: ein zweiter Ausfall bedeutet Datenverlust.\n• Der Rebuild belastet die übrigen Platten stark – gerade dann fallen alte Platten gern aus.\n• Gegenmittel: Platte sofort tauschen, Hot Spare vorhalten, aktuelles Backup sicherstellen.\nMerke: degraded = ohne Netz – sofort tauschen.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Frage dich, wie viele Ausfälle dieses Level insgesamt verkraftet und wie viele davon schon verbraucht sind."
   },
   {
     "id": "M06-034",
@@ -2166,7 +2176,8 @@
     ],
     "erklaerungKurz": "Signaturbasiert = bekannte Muster, wenig Fehlalarme, blind für Neues. Anomaliebasiert = Abweichung vom gelernten Normalverhalten, erkennt Neues, aber mehr Fehlalarme.",
     "erklaerungLang": "Beide Erkennungsmethoden haben typische Stärken und Schwächen.\n• Signaturbasiert: wie ein Virenscanner – sicher bei bekannten Angriffen, braucht Updates.\n• Anomaliebasiert: kennt das Normalverhalten (Baseline) und meldet Abweichungen.\n• Anomalieerkennung findet auch Zero-Day-Angriffe, meldet aber öfter Harmloses.\nMerke: Signatur = bekannt, Anomalie = ungewöhnlich.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
+    "tipp": "Die eine Methode vergleicht mit einer Liste, die andere mit dem Alltag im Netz. Was braucht jede dafür, und wo irrt sie sich leicht?"
   },
   {
     "id": "M06-040",
@@ -2201,7 +2212,8 @@
     ],
     "erklaerungKurz": "Eine einfache Firewall entscheidet nach Adresse und Port. Ein Angriff über eine erlaubte Verbindung (z. B. Port 443) kommt durch – das IPS untersucht den Inhalt (Deep Packet Inspection) und kann ihn stoppen – bei HTTPS allerdings nur mit TLS-Inspection (Entschlüsselung an der Firewall oder am Proxy).",
     "erklaerungLang": "Firewall und IPS ergänzen sich.\n• Paketfilter/Stateful Firewall: erlaubt oder sperrt nach IP-Adresse, Port und Verbindungszustand.\n• Ein Angriff innerhalb einer erlaubten Verbindung (z. B. auf die Webanwendung) passiert die Firewall.\n• Das IPS prüft den Inhalt der Pakete und blockiert erkannte Angriffe.\n• Bei HTTPS über Port 443 ist der Inhalt per TLS verschlüsselt: Das IPS sieht ihn nur, wenn der Verkehr vorher entschlüsselt wird (TLS-Inspection); sonst bleiben ihm nur Verbindungsdaten.\n• Next-Generation-Firewalls (NGFW) bringen ein IPS oft schon mit.\nMerke: Firewall = wer darf rein, IPS = was kommt mit rein.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
+    "tipp": "Woran entscheidet eine einfache Firewall, ob ein Paket durchdarf? Überlege, was sie dabei nicht ansieht."
   },
   {
     "id": "M06-041",
@@ -2278,7 +2290,8 @@
     ],
     "erklaerungKurz": "Ein IDS arbeitet passiv: Es bekommt eine Kopie des Verkehrs über einen Spiegelport (SPAN) oder einen TAP. So bremst es nichts und unterbricht bei einem Ausfall nichts.",
     "erklaerungLang": "Die Platzierung folgt aus der Arbeitsweise.\n• IDS (passiv): Anschluss an Spiegelport/SPAN-Port oder Netzwerk-TAP, sieht eine Kopie.\n• IPS (aktiv): inline im Datenstrom – kann blockieren, ist aber selbst ein möglicher Engpass.\n• Ein IDS in der DMZ überwacht nur das, was dort ankommt.\nMerke: IDS am Spiegel, IPS in der Leitung.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
+    "tipp": "Prüfe jeden Anschluss mit einer Frage: Was passiert mit dem Netzverkehr, wenn das Gerät ausfällt? Und sieht es wirklich alles?"
   },
   {
     "id": "M06-043",
@@ -2321,7 +2334,8 @@
     ],
     "erklaerungKurz": "Ein IPS greift ein, ein IDS meldet nur. Beide ergänzen Firewall und Virenschutz, ersetzen sie aber nicht; Signaturen brauchen Updates. Verschlüsselung leistet ein VPN.",
     "erklaerungLang": "IDS und IPS sind Bausteine eines mehrstufigen Schutzes (Defense in Depth).\n• IPS: blockiert erkannte Angriffe selbst.\n• IDS: erkennt und meldet, verwirft selbst keine Pakete.\n• Signaturbasierte Erkennung braucht aktuelle Muster.\n• Firewall, Virenschutz und VPN bleiben nötig – jedes deckt andere Risiken ab.\nMerke: mehrere Schutzschichten statt einer.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
+    "tipp": "Die Buchstaben D und P stehen für Detection und Prevention. Prüfe jede Aussage daran und achte auf Aufgaben, die andere Systeme haben."
   },
   {
     "id": "M06-044",
@@ -2391,7 +2405,8 @@
     ],
     "erklaerungKurz": "RAID 6: (n − 2) × Kapazität = (6 − 2) × 4 TB = 16 TB. Die doppelte Parität erlaubt zwei gleichzeitige Plattenausfälle.",
     "erklaerungLang": "RAID 6 opfert zwei Plattenkapazitäten für die doppelte Parität.\n• Nettokapazität: (n − 2) × Plattengröße = 4 × 4 TB = 16 TB.\n• Bis zu zwei Platten dürfen gleichzeitig ausfallen.\n• Vorteil gegenüber RAID 5: auch während eines Rebuilds bleibt noch eine Reserve.\nMerke: RAID 6 = n − 2, zwei Ausfälle.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Nettokapazität = Datenplatten mal Plattengröße. Überlege, wie viel Platz RAID 6 im Vergleich zu RAID 5 für Parität braucht."
   },
   {
     "id": "M06-046",
@@ -2426,7 +2441,8 @@
     ],
     "erklaerungKurz": "Gespiegelt werden kann nur so viel, wie auf die kleinere Platte passt: 2 TB. Die restlichen 2 TB der großen Platte bleiben ungenutzt.",
     "erklaerungLang": "Bei RAID-Verbünden bestimmt die kleinste Platte die nutzbare Größe.\n• RAID 1 spiegelt jeden Block auf beide Platten.\n• Die kleinere Platte begrenzt die Spiegelkapazität auf 2 TB.\n• Darum werden RAID-Verbünde mit gleich großen Platten aufgebaut.\nMerke: Die kleinste Platte gibt die Größe vor.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Spiegeln heißt: Jeder Block liegt auf beiden Platten. Wann ist dafür auf einer der Platten kein Platz mehr?"
   },
   {
     "id": "M06-047",
@@ -2501,7 +2517,8 @@
     ],
     "erklaerungKurz": "Bei vier Platten: RAID 5 = 3 von 4 (75 %), RAID 6 = 2 von 4 (50 %). Der Gewinn ist die Toleranz gegen einen zweiten Ausfall.",
     "erklaerungLang": "Die Wahl zwischen RAID 5 und 6 ist ein Tausch von Kapazität gegen Sicherheit.\n• RAID 5: (n − 1) ÷ n, verkraftet einen Ausfall.\n• RAID 6: (n − 2) ÷ n, verkraftet zwei Ausfälle.\n• Bei großen Platten dauert der Rebuild lange – RAID 6 schützt in dieser Phase.\nMerke: RAID 6 kostet eine Platte mehr und hält einen Ausfall mehr aus.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Rechne für beide Level: Datenplatten durch alle Platten. Überlege vorher, wie viele Ausfälle jedes verkraftet und was das an Platz kostet."
   },
   {
     "id": "M06-049",
@@ -2565,7 +2582,8 @@
     ],
     "erklaerungKurz": "Erst bewerten, dann eindämmen, dann analysieren, dann beheben – zum Schluss dokumentieren und daraus lernen.",
     "erklaerungLang": "Ein IDS-Alarm ist der Start eines geordneten Vorfallprozesses.\n• Bewerten: nicht jeder Alarm ist ein Angriff (False Positive).\n• Eindämmen: Ausbreitung verhindern.\n• Analysieren und Beweise sichern, bevor bereinigt wird.\n• Beheben, dann dokumentieren und die Erkennung verbessern.\nMerke: bewerten – eindämmen – analysieren – beheben – lernen.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
+    "tipp": "Überlege bei jedem Schritt, was man dafür schon wissen oder erledigt haben muss. Spuren gehen verloren, wenn man zu früh aufräumt."
   },
   {
     "id": "M06-051",
@@ -2621,7 +2639,8 @@
     ],
     "erklaerungKurz": "Die Matrix trennt nach Wahrscheinlichkeit und Schadenshöhe: der zwölf Jahre alte Switch ist selten und teuer (vermeiden oder übertragen), Phishing ist häufig und teuer (sofort behandeln), die 400-Euro-Kaffeemaschine selten und billig (akzeptieren), vergessene Kennwörter häufig und billig (vermindern).",
     "erklaerungLang": "Die Einordnung verlangt zwei Urteile je Fall, nicht eines – deshalb ist die Aufgabe Stufe 4.\n• Backup im selben Raum und alter Switch: Der Schaden wäre existenziell, der Eintritt aber unwahrscheinlich. Solche Risiken werden vermieden (Backup außer Haus lagern, Ersatzgerät vorhalten) oder übertragen, etwa auf eine Versicherung – „ist noch nie passiert“ ist keine Maßnahme.\n• Phishing ohne Schulung und offene Fernwartungszugänge mit geteiltem Kennwort: beides passiert regelmäßig und kann teuer werden. Das gehört sofort behandelt.\n• Die zerstörte Kaffeemaschine ist der Lehrbuchfall für Akzeptanz: geringer Schaden, geringe Wahrscheinlichkeit.\n• Vergessene Kennwörter sind häufig, aber billig – hier lohnt keine große Maßnahme; man vermindert den Aufwand mit Standardmitteln (Selbstbedienungs-Reset).\nMerke: Nicht die Schadenshöhe allein entscheidet und auch nicht die Häufigkeit allein – erst beide zusammen ergeben die Maßnahme.",
-    "verweis": "Modul 06, Abschnitt 6.3 – Risikoanalyse und Risikomatrix"
+    "verweis": "Modul 06, Abschnitt 6.3 – Risikoanalyse und Risikomatrix",
+    "tipp": "Stelle je Fall zwei getrennte Fragen: Wie oft kommt es vor, und wie teuer wird es? Erst beide Antworten zusammen ergeben das Feld."
   },
   {
     "id": "M06-052",
@@ -2733,7 +2752,8 @@
     ],
     "erklaerungKurz": "Der Verlust eines unverschlüsselten Geräts mit Mandantendaten ist eine meldepflichtige Datenschutzverletzung. Eine vollständige Verschlüsselung hätte die Daten unzugänglich gemacht und die Meldepflicht entfallen lassen können.",
     "erklaerungLang": "Der Fall verbindet die Meldepflicht mit der Frage, welche Maßnahme sie überhaupt vermeidet.\n• Gemeldet wird ohne unangemessene Verzögerung, möglichst binnen 72 Stunden nach Bekanntwerden – nicht nach abgeschlossener Aufklärung.\n• Ein Anmeldekennwort schützt die Anmeldung, nicht die Daten: Wer die Platte ausbaut und an einen anderen Rechner hängt, liest sie ungehindert.\n• Genau deshalb ist die Festplattenverschlüsselung die Maßnahme, die den Vorfall entschärft – die Daten sind dann für Unbefugte nicht zugänglich.\n• Zusätzlich zu prüfen ist die Benachrichtigung der Betroffenen nach Art. 34 DSGVO, wenn ein hohes Risiko für deren Rechte besteht.\n• Der Vorfall gehört dokumentiert, auch wenn am Ende keine Meldung nötig wäre – die Dokumentationspflicht besteht unabhängig davon.\nMerke: Das Kennwort schützt die Tür, die Verschlüsselung schützt die Daten. Nur das Zweite hilft, wenn das Gerät weg ist.",
-    "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzvorfall, Meldepflicht (Art. 33, 34 DSGVO)"
+    "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzvorfall, Meldepflicht (Art. 33, 34 DSGVO)",
+    "tipp": "Schritt 1: Welche Art von Daten liegt auf dem Gerät? Schritt 2: Prüfe bei jedem Umstand, ob ein Dieb trotzdem an die Daten käme."
   },
   {
     "id": "M06-054",
@@ -3052,7 +3072,8 @@
     ],
     "erklaerungKurz": "TLS verschlüsselt den Inhalt. Das IDS sieht Adressen, Ports und Zeitpunkte, aber keine Nutzdaten – außer die Verbindung wird an einer Stelle entschlüsselt (TLS-Inspection) oder ein HIDS prüft auf dem Server.",
     "erklaerungLang": "Verschlüsselung schützt auch vor dem eigenen IDS.\n• Sichtbar bleiben Metadaten: Adressen, Ports, Datenmengen.\n• Inhaltsprüfung braucht Entschlüsselung, z. B. TLS-Inspection an Proxy oder NGFW.\n• Alternative: ein HIDS auf dem Server, der den Klartext sieht.\nMerke: Was verschlüsselt ist, kann das NIDS nicht lesen.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
+    "tipp": "Wofür steht das S in HTTPS? Überlege, was ein Mitleser unterwegs dann noch erkennen kann."
   },
   {
     "id": "M06-063",
@@ -3096,7 +3117,8 @@
     ],
     "erklaerungKurz": "Firewall = Regeln für Verbindungen, IDS = erkennen und melden, IPS = erkennen und blockieren, Virenscanner = Schadsoftware in Dateien.",
     "erklaerungLang": "Jedes System deckt einen anderen Teil ab.\n• Firewall: Zugangskontrolle nach Adresse, Port, Zustand.\n• IDS: Überwachung und Alarm.\n• IPS: aktive Abwehr im Datenstrom.\n• Virenscanner: Schutz auf dem Endgerät.\nMerke: Zusammen bilden sie mehrere Schutzschichten.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
+    "tipp": "Achte auf die Tätigkeitswörter: Wer entscheidet nach Regeln, wer meldet nur, wer greift ein? Und wo arbeitet das System, im Netz oder am Rechner?"
   },
   {
     "id": "M06-064",
@@ -3131,7 +3153,8 @@
     ],
     "erklaerungKurz": "Die SSH-Verbindung passt zuerst auf Regel 2 (Verbot) – Regel 3 wird nie gelesen. Die enge Erlaubnis muss vor das breite Verbot.",
     "erklaerungLang": "Firewall-Regeln wirken nach dem Prinzip der ersten passenden Regel.\n• 10.0.1.7 → 10.0.0.5:22 passt auf Regel 2 (alles zum Netz 10.0.0.0/24 verboten).\n• Regel 3 würde erlauben, kommt aber nie zum Zug.\n• Korrektur: Regel 3 vor Regel 2 – spezielle Regeln oben, Standardverbot unten.\nMerke: Erste passende Regel gewinnt – Reihenfolge ist Teil der Regel.",
-    "verweis": "Modul 06, Abschnitt 6.4 Personal Firewall konfigurieren"
+    "verweis": "Modul 06, Abschnitt 6.4 Personal Firewall konfigurieren",
+    "tipp": "Gehe die Regeln mit Quelle 10.0.1.7, Ziel 10.0.0.5 und Port 22 von oben durch. Bei welcher Regel bleibt das Paket hängen?"
   },
   {
     "pruefungsteil": "AP2",
@@ -3244,6 +3267,7 @@
     "erklaerungKurz": "Stateful Inspection führt eine Verbindungstabelle. Die Antwort gehört zu einer erlaubten, von innen aufgebauten Verbindung und darf deshalb durch.",
     "erklaerungLang": "Die Stateful Inspection Firewall kennt den Verbindungszustand.\n• Der Verbindungsaufbau von innen (TCP 443) ist erlaubt und wird in der Verbindungstabelle vermerkt.\n• Antworten auf diese Verbindung lässt die Firewall automatisch durch.\n• Unaufgeforderte Pakete von außen werden nicht durchgelassen.\nMerke: Stateful Inspection erlaubt die Antwort, nicht den Angriff von außen.",
     "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2)",
+    "tipp": "„Stateful“ heißt „mit Zustand“. Was muss die Firewall wissen, um eine Antwort von einem fremden Paket zu unterscheiden?",
     "gebiet": "B2"
   },
   {
@@ -3323,6 +3347,7 @@
     "erklaerungKurz": "Richtig: nur nötige Dienste aus dem Internet in die DMZ, Internet → LAN gesperrt, interne Server im LAN, DMZ → LAN nur eng begrenzt.",
     "erklaerungLang": "Die DMZ-Regeln folgen dem Prinzip der kleinsten Öffnung.\n• Internet → DMZ: nur nötige Dienste, z. B. TCP 443 zum Webserver.\n• Internet → LAN: gesperrt.\n• DMZ → LAN: gesperrt bis auf enge Ausnahmen, z. B. Webserver → Datenbank auf einem Port.\n• Dateiserver und Datenbank mit Kundendaten gehören nicht in die DMZ.\nMerke: Je weiter innen ein Server steht, desto weniger darf von außen an ihn heran.",
     "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2)",
+    "tipp": "Prüfe jede Aussage: Wer muss diesen Dienst wirklich erreichen? Und was kann ein Angreifer tun, der den Webserver übernommen hat?",
     "gebiet": "B2"
   },
   {
@@ -3471,6 +3496,7 @@
     "erklaerungKurz": "Das NIDS gehört in das DMZ-Segment hinter die Firewall: Es sieht den Verkehr über den erlaubten Port 443 und bremst als passives System nichts; den verschlüsselten Inhalt prüft es nur mit TLS-Inspection.",
     "erklaerungLang": "Gesucht ist der Platz, der Angriffe über erlaubte Verbindungen sichtbar macht.\n• Die Firewall lässt Port 443 durch; genau dort kann ein Angriff laufen.\n• In der DMZ sieht das NIDS den Verkehr zu den aus dem Internet erreichbaren Servern.\n• Bei HTTPS sieht es den Inhalt nur, wenn TLS vorher entschlüsselt wird (TLS-Inspection); sonst ergänzt ein HIDS auf dem Webserver die Prüfung.\n• Passiv am Spiegelport bremst es den Betrieb nicht.\nMerke: Ein NIDS sieht nur sein Segment – also dorthin, wo das Ziel steht.",
     "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
+    "tipp": "Ein netzwerkbasiertes IDS überwacht nur den Netzabschnitt, an dem es hängt. Prüfe je Ort: Welcher Verkehr kommt dort vorbei?",
     "gebiet": "B2"
   },
   {
@@ -3541,7 +3567,8 @@
     ],
     "erklaerungKurz": "Ein zustandsloser Paketfilter kennt keine Verbindung. Nur Stateful Inspection lässt Antworten auf erlaubte, von innen aufgebaute Verbindungen durch, ohne von außen etwas zu öffnen.",
     "erklaerungLang": "Ein zustandsloser Paketfilter bewertet jedes Paket einzeln.\n• Antworten bräuchten eine eigene Regel Internet → LAN; sie wäre auch für unaufgeforderten Verkehr von außen offen.\n• Stateful Inspection führt eine Verbindungstabelle und lässt Antworten auf von innen aufgebaute Verbindungen automatisch durch.\n• Unaufgeforderte Pakete von außen bleiben gesperrt.\nMerke: Stateful Inspection erlaubt die Antwort, nicht den Angriff von außen.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2)",
+    "tipp": "Prüfe jede Änderung mit zwei Fragen: Kommen die Antworten an? Und könnte ein Fremder von außen selbst Kontakt ins LAN aufnehmen?"
   },
   {
     "pruefungsteil": "AP2",
@@ -3584,7 +3611,8 @@
     ],
     "erklaerungKurz": "Erlaubt sind nur die Verbindungen, die zuerst auf eine Erlaubnisregel treffen: Internet → Webserver (Regel 1), LAN-Client → Webserver (Regel 1) und Webserver → Datenbank (Regel 2).",
     "erklaerungLang": "Die Firewall prüft von oben nach unten; die erste passende Regel entscheidet.\n• Internet → Webserver und LAN-Client → Webserver passen auf Regel 1 (Ziel 192.168.50.10, Port 443, Quelle beliebig).\n• Webserver → Datenbank erlaubt Regel 2 genau für diese Quelle, dieses Ziel und diesen Port.\n• Mailserver → Datenbank und Webserver → Dateiserver treffen auf das Verbot in Regel 3; Internet → Datenbank endet im Schlussverbot (Regel 5).\nMerke: Erste passende Regel gewinnt – enge Erlaubnis oben, Standardverbot unten.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2)",
+    "tipp": "Suche für jede Verbindung die erste Regel, bei der Quelle, Ziel und Port passen. Dort aufhören, spätere Regeln zählen nicht mehr."
   },
   {
     "pruefungsteil": "AP2",
@@ -3619,7 +3647,8 @@
     ],
     "erklaerungKurz": "Nur das Application-Level-Gateway baut eigene Verbindungen nach außen auf und filtert Inhalte bis Schicht 7; dafür ist es langsamer als ein Paketfilter.",
     "erklaerungLang": "Die Anforderungen nennen genau die Merkmale des Application-Level-Gateways.\n• Eigene Verbindungen nach außen: Client und Server sprechen nie direkt miteinander.\n• Inhalte bis zur Anwendungsschicht (Schicht 7) filtern, z. B. bei HTTP.\n• Der Preis ist die geringere Geschwindigkeit, die hier akzeptiert wird.\nMerke: Je tiefer die Firewall prüft, desto mehr erkennt sie – und desto langsamer ist sie.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2)",
+    "tipp": "Schreibe die Anforderungen als Liste: Inhalt prüfen, keine direkte Verbindung, darf langsamer sein. Welche Art erfüllt alle drei?"
   },
   {
     "pruefungsteil": "AP1",
@@ -3662,7 +3691,8 @@
     ],
     "erklaerungKurz": "Richtig sind die ausgehende Blockierregel für das Programm, die zentrale Verteilung per Gruppenrichtlinie und das strenge öffentliche Netzwerkprofil für Cafés.",
     "erklaerungLang": "Die Personal Firewall kennt Programme und lässt sich zentral steuern.\n• Programm sperren: eine ausgehende Regel mit dem Programmpfad und der Aktion Blockieren; der Browser bleibt unberührt.\n• Zentral: Die IT setzt die Regeln per Gruppenrichtlinie, damit Benutzer sie nicht abschalten oder aufweichen.\n• Im öffentlichen Netzwerkprofil (Café-WLAN) gelten die strengsten Regeln.\nMerke: Programm sperren = ausgehende Regel mit Blockieren; die Netzwerk-Firewall kennt keine Programme.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Personal Firewall konfigurieren"
+    "verweis": "Modul 06, Abschnitt 6.4 – Personal Firewall konfigurieren",
+    "tipp": "Achte auf die Richtung der Verbindung und darauf, wer die Regel ändern kann. Prüfe auch, ob andere Programme mitbetroffen wären."
   },
   {
     "pruefungsteil": "AP1",
@@ -3697,7 +3727,8 @@
     ],
     "erklaerungKurz": "Jan darf sich anmelden (Zugang), aber der Ordner ist falsch berechtigt (Zugriff). Die Ursache liegt in den Berechtigungen, nicht in Login oder Gebäudezutritt.",
     "erklaerungLang": "Zugang und Zugriff sind zwei verschiedene Kontrollen.\n• Zugang (Access Control): Wer kommt an das System? Der Login ist hier in Ordnung, ebenso der Zutritt zum Gebäude mit der Ausweiskarte.\n• Zugriff (Authorization): Wer darf welche Daten nutzen? Der Ordner „Gehälter“ ist für Jan zu offen.\n• Die Ursache behebt, wer die Berechtigungen (ACL, Rollen) nach dem Prinzip der minimalen Rechte anpasst.\nMerke: Zugang ist das Türschloss zum System, Zugriff der Schlüssel zum einzelnen Aktenschrank.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Zugangs- vs. Zugriffskontrolle"
+    "verweis": "Modul 06, Abschnitt 6.4 – Zugangs- vs. Zugriffskontrolle",
+    "tipp": "Verfolge Jans Weg: Gebäude, Anmeldung, Ordner. An welcher Stelle durfte er etwas, das er nicht dürfen sollte?"
   },
   {
     "pruefungsteil": "AP2",
