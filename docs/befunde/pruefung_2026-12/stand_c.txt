@@ -16,7 +16,7 @@ UE2	App	fertig	1	Ueben Oberflaeche dazu; Fehlererklaerung auch fuer mehrfach anz
 LP1	App	fertig	1	Lernplan und Fortschritt, Rechnung: Pruefungstermin, Tagesvorschlag, Staerken, Verlauf, geschaetzte Punkte mit Unsicherheit	Rechenseite für Tagesvorschlag, Tempo, Stärken, Verlauf und geschätzte Punkte als Spanne (Probe: 86 % der Ergebnisse darin), 29 Tests; Gegenprüfung nannte 7 Punkte, behoben; Oberfläche folgt in LP2
 LP2	App	fertig	1	Lernplan und Fortschritt, Oberflaeche	Tagesplan auf der Startseite, geschätzte Punkte als Spanne, Stärken und Wochenverlauf in der Statistik; 21 Tests, 16 eingebaute Fehler erkannt; Gegenprüfung nannte 7 Punkte, behoben
 SN1	App	fertig	1	Suche ueber Kurs, Spickzettel, Glossar und Fragen; Notiz und Lesezeichen je Frage nur auf dem Geraet	Suche über Glossar, Kurs, Spickzettel und Fragen, eigene Notiz je Frage samt Liste; 25 eingebaute Fehler alle erkannt; Gegenprüfung nannte 11 Punkte, 10 behoben; 4192 Tests grün
-RO1	App	offen	0	Robust: Lernstand sichern und umziehen, beschaedigter oder voller Speicher, Absturz eines Bereichs, offline, zwei Fenster	-
+RO1	App	offen	1	Robust: Lernstand sichern und umziehen, beschaedigter oder voller Speicher, Absturz eines Bereichs, offline, zwei Fenster	-
 HA1	App	offen	0	Handy: Navigation unten, Filter einklappbar, alle Bereiche bei 390 px	-
 KS5	App	offen	0	kurz/kurz_*.md (Kurzseiten, Formelsammlung, Pruefungstag) in der App erreichbar machen	-
 PA1	App	offen	0	Uebungspruefungen PS1 bis PS3 in der Pruefungssimulation auswaehlbar machen (Abschnitt 8)	-
