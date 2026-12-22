@@ -52,3 +52,4 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Hausbegriff ohne Erklärung in der Rechenfrage** (M07-985, M07-010, M07-314): „Kostenerreichungsgrad“ steht in keiner Kursdatei; in der Frage sagen, was durch was geteilt wird. Suchweg: gesuchte Größe im Kurs suchen. M07-313, M07-921 und M07-922 blieben (Antwortauswahl bzw. Soll und Ist in der Tabelle); der Begriff fehlt noch in Kurs 07 (Paket L07).
 - **Bild widerspricht dem Richtwert** (M03-707): Winkel, Maße und Reihenfolge im gerenderten Bild gegen die Lösung halten, nicht nur die Nummern.
 - **Rundung im Schritt nicht genannt** (M03-532, M03-761, M03-950, M03-952): in T01 bis T05 behoben. Neue Rechenassistenten: Kann ein Schritt mehr als zwei Nachkommastellen haben, gehört die Rundung in den Schritttext.
+- **Kilobyte ohne Umrechnung** (M03-103): Steht das Ergebnis mit 1.024 als Option da, muss die Frage sagen, was gilt. Poolweit gesucht (ST3): sonst kein Fall.

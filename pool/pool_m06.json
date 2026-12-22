@@ -3376,14 +3376,14 @@
       "Eine Regel „Internet → LAN, alle Ports erlauben“ ergänzen, damit sämtliche Antworten ankommen; die Standardregel „alles verbieten“ bleibt unverändert ganz am Ende des Regelwerks stehen.",
       "Auf Stateful Inspection umstellen: Die Verbindungstabelle lässt Antworten auf die von innen aufgebaute Verbindung automatisch durch, unaufgeforderte Pakete von außen bleiben gesperrt.",
       "Die Standardregel „alles andere verbieten“ löschen, weil ein Paketfilter Antworten nur durchlässt, wenn am Ende des Regelwerks kein Verbot steht.",
-      "Einen Application-Level-Gateway einsetzen, weil er nur Schicht 3 und 4 prüft und deshalb jede Antwort ohne Verbindungstabelle durchlässt."
+      "Ein Application-Level-Gateway einsetzen, weil es nur Schicht 3 und 4 prüft und deshalb jede Antwort ohne Verbindungstabelle durchlässt."
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
       "Damit wäre das LAN für jeden Verbindungsaufbau aus dem Internet offen; die Standardregel steht dahinter und wird nie mehr erreicht.",
       "",
       "Ohne das Schlussverbot wäre alles erlaubt, auch jeder Zugriff von außen; die Antworten wären nur ein Nebeneffekt.",
-      "Ein Application-Level-Gateway prüft bis Schicht 7 und baut eigene Verbindungen auf; er löst das Problem nicht über Schicht 3 und 4."
+      "Ein Application-Level-Gateway prüft bis Schicht 7 und baut eigene Verbindungen auf; es löst das Problem nicht über Schicht 3 und 4."
     ],
     "erklaerungKurz": "Ein zustandsloser Paketfilter kennt keine Verbindung. Nur Stateful Inspection lässt Antworten auf erlaubte, von innen aufgebaute Verbindungen durch, ohne von außen etwas zu öffnen.",
     "erklaerungLang": "Ein zustandsloser Paketfilter bewertet jedes Paket einzeln.\n• Antworten bräuchten eine eigene Regel Internet → LAN; sie wäre auch für unaufgeforderten Verkehr von außen offen.\n• Stateful Inspection führt eine Verbindungstabelle und lässt Antworten auf von innen aufgebaute Verbindungen automatisch durch.\n• Unaufgeforderte Pakete von außen bleiben gesperrt.\nMerke: Stateful Inspection erlaubt die Antwort, nicht den Angriff von außen.",
@@ -3445,7 +3445,7 @@
     "optionen": [
       "Ein zustandsloser Paketfilter, weil er jedes Paket einzeln nach Adressen und Ports prüft und dadurch auch Dateiendungen im Inhalt erkennt.",
       "Eine Stateful Inspection Firewall, weil sie eine Verbindungstabelle führt und deshalb den Inhalt der Pakete bis Schicht 7 lesen kann.",
-      "Ein Application-Level-Gateway (Proxy-Firewall), weil er eigene Verbindungen nach außen aufbaut und Inhalte bis zur Anwendungsschicht (Schicht 7) filtern kann.",
+      "Ein Application-Level-Gateway (Proxy-Firewall), weil es eigene Verbindungen nach außen aufbaut und Inhalte bis zur Anwendungsschicht (Schicht 7) filtern kann.",
       "Eine Personal Firewall auf jedem Rechner, weil sie wie eine Netzwerk-Firewall den gesamten Verkehr der Kanzlei an der Grenze zum Internet prüft und Verbindungen selbst aufbaut."
     ],
     "loesungIndex": 2,
@@ -3455,7 +3455,7 @@
       "",
       "Eine Personal Firewall schützt nur den einzelnen Rechner; sie sitzt nicht an der Grenze zum Internet und ersetzt keinen Proxy."
     ],
-    "erklaerungKurz": "Nur der Application-Level-Gateway baut eigene Verbindungen nach außen auf und filtert Inhalte bis Schicht 7; dafür ist er langsamer als ein Paketfilter.",
+    "erklaerungKurz": "Nur das Application-Level-Gateway baut eigene Verbindungen nach außen auf und filtert Inhalte bis Schicht 7; dafür ist es langsamer als ein Paketfilter.",
     "erklaerungLang": "Die Anforderungen nennen genau die Merkmale des Application-Level-Gateways.\n• Eigene Verbindungen nach außen: Client und Server sprechen nie direkt miteinander.\n• Inhalte bis zur Anwendungsschicht (Schicht 7) filtern, z. B. bei HTTP.\n• Der Preis ist die geringere Geschwindigkeit, die hier akzeptiert wird.\nMerke: Je tiefer die Firewall prüft, desto mehr erkennt sie – und desto langsamer ist sie.",
     "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2)"
   },
