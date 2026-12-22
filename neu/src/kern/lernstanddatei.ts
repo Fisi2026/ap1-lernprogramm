@@ -26,6 +26,19 @@ export function alsDatei(stand: Lernstand, jetzt: number, appVersion: string): s
   }, null, 1);
 }
 
+/** Ein Rohtext aus dem Speicher (Sicherung oder der Stand nach einem Absturz) als Datei: Lesbares im Format von
+    `alsDatei`, damit „Lernstand laden“ es wieder annimmt; Unlesbares unveraendert als Text. `zeit` = ISO oder "". */
+export function rohAlsDatei(roh: string, zeit: string, appVersion: string): { name: string; text: string; mime: string } {
+  const tag = /^\d{4}-\d{2}-\d{2}/.exec(zeit)?.[0] ?? "ohne-datum";
+  let p: unknown;
+  try { p = JSON.parse(roh); } catch { p = undefined; }
+  if (!istObjekt(p)) return { name: `ap1-sicherung-${tag}.txt`, text: roh, mime: "text/plain;charset=utf-8" };
+  return {
+    name: `ap1-sicherung-${tag}.json`, mime: "application/json;charset=utf-8",
+    text: JSON.stringify({ format: DATEI_FORMAT, fassung: DATEI_FASSUNG, exportiert: zeit || null, appVersion, stand: p }, null, 1),
+  };
+}
+
 export type Import =
   | { ok: true; stand: Lernstand; reparaturen: string[]; exportiert: string | null }
   | { ok: false; fehler: string };
@@ -49,5 +62,5 @@ export function ausDatei(text: string): Import {
   const w = migriere(st);
   if (w.fehlt !== undefined) return { ok: false, fehler: `Der Lernstand (Fassung ${w.fehlt}) lässt sich nicht übernehmen.` };
   const p = pruefe(w.stand);
-  return { ok: true, stand: p.stand, reparaturen: p.reparaturen, exportiert: typeof o.exportiert === "string" ? o.exportiert : null };
+  return { ok: true, stand: p.stand, reparaturen: p.reparaturen, exportiert: typeof o.exportiert === "string" && !Number.isNaN(Date.parse(o.exportiert)) ? o.exportiert : null };
 }

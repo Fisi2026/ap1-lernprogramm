@@ -58,3 +58,6 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - SN1 (für KX2): neue Tests in `neu/`, gemessen 4192 bestanden und 2 übersprungen; Sollwert der Testzahl nachziehen. 43 Schnappschüsse sind erneuert (nur „Suche“ und „Eigene Notiz“), einer ist neu. `v2/` ist nicht neu gebaut.
 - SN1 (für KS5): Kurzseiten und Formelsammlung in die Suche aufnehmen (`kern/suche.ts`, eine Quelle dazu wie `spickzettelEintraege`).
 - SN1 (für HA1): „Suche“ steht am Handy nur unter „Mehr“; prüfen, ob sie dort gut genug zu finden ist.
+- RO1 (für KX2): `neu/` gemessen 4211 bestanden und 2 übersprungen; Sollwert der Testzahl nachziehen, `v2/` bauen.
+- RO1 (für CR2): Frage melden bei vollem Speicher, siehe `offen.md`.
+- RO1 (für X13): `lib/download.ts` gibt die Dateiadresse sofort nach dem Klick frei; prüfen, ob das Speichern in Safari (WebKit) und Firefox trotzdem klappt. Hier nicht gemessen.

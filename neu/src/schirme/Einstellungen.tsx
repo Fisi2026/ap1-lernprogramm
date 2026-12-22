@@ -10,7 +10,7 @@
    ⚠️ Geschrieben wird über `aendere`, nie direkt in den Speicher.
    N38 Q2 (30.09.2026): je Abschnitt eine Unterkomponente; der Zustand (Entwürfe, Datei-Import)
       liegt in dem Abschnitt, in dem er wirkt. Markup unverändert (Schnappschuss). */
-import { useId, useRef, useState, type ChangeEvent, type ReactNode } from "react";
+import { useId, useState, type ChangeEvent, type ReactNode } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -26,8 +26,8 @@ import { anzahlMeldungen, meldungenJSON, meldungenText } from "@/kern/markiert";
 import { bieteDateiAn } from "@/lib/download";
 import type { StandHaken } from "@/huelle/useLernstand";
 import { simDauerAus } from "@/kern/schalter";
-import { sicherungen, sichere, sichererSpeicher } from "@/kern/stand";
-import { alsDatei, ausDatei, dateiname, DATEI_GRENZE, type Import } from "@/kern/lernstanddatei";
+import { sicherungen } from "@/kern/stand";
+import { LernstandDatei, Sicherungsliste } from "./LernstandDatei";
 import { DatenschutzHinweis } from "./Datenschutz";
 import { anzahlAusgeblendet, alleHilfenZurueck, TYP_HILFE } from "@/kern/typhilfe";
 
@@ -78,11 +78,12 @@ export function Einstellungen({ lernstand, oeffneMeldungen }: {
    in einen Entwurf; in den Stand geht nur Gueltiges (`uebernimm` entscheidet); beim
    Verlassen zurueck auf den Stand. */
 function useZahlEntwurf(ausStand: string, uebernimm: (eingabe: string) => void) {
-  const [entwurf, setEntwurf] = useState(ausStand);
+  /* null = niemand tippt: dann gilt der Stand – auch, wenn ihn gerade eine Datei ersetzt hat (RO1). */
+  const [entwurf, setEntwurf] = useState<string | null>(null);
   return {
-    value: entwurf,
+    value: entwurf ?? ausStand,
     onChange: (e: ChangeEvent<HTMLInputElement>) => { setEntwurf(e.target.value); uebernimm(e.target.value); },
-    onBlur: () => setEntwurf(ausStand),
+    onBlur: () => setEntwurf(null),
   };
 }
 
@@ -240,8 +241,9 @@ function AbschnittMeldungen({ lernstand: { stand }, oeffneMeldungen }: {
 }
 
 function AbschnittSpeicher({ lernstand }: { lernstand: StandHaken }) {
-  /* N31: einmal beim Oeffnen gezaehlt - die Liste waechst nur beim Laden. */
-  const [sicherungenZahl] = useState(() => sicherungen().length);
+  /* Neu gelesen nach dem Laden einer Datei und nach dem Loeschen – sonst waechst die Liste nur beim Start. */
+  const [liste, setListe] = useState(() => sicherungen());
+  const neuLesen = () => setListe(sicherungen());
   return (
     <Abschnitt teil="speicher" titel="Speicher" beschreibung="Wie sicher dein Lernstand auf diesem Gerät liegt.">
       <Field>
@@ -249,9 +251,10 @@ function AbschnittSpeicher({ lernstand }: { lernstand: StandHaken }) {
         <FieldDescription data-dauerhaft={lernstand.dauerhaft}>{DAUERHAFT[lernstand.dauerhaft]}</FieldDescription>
       </Field>
       <FieldSeparator />
-      <LernstandDatei lernstand={lernstand} />
+      <LernstandDatei lernstand={lernstand} neuLesen={neuLesen} />
       <FieldSeparator />
-      <BeimStartGelesen lernstand={lernstand} sicherungenZahl={sicherungenZahl} />
+      <BeimStartGelesen lernstand={lernstand} sicherungenZahl={liste.length} />
+      <Sicherungsliste lernstand={lernstand} liste={liste} neuLesen={neuLesen} />
       {lernstand.konflikte > 0 && (
         <>
           <FieldSeparator />
@@ -264,86 +267,6 @@ function AbschnittSpeicher({ lernstand }: { lernstand: StandHaken }) {
         </>
       )}
     </Abschnitt>
-  );
-}
-
-function LernstandDatei({ lernstand: { stand, aendere } }: { lernstand: StandHaken }) {
-  /* AUD-B2: Lernstand als Datei. Ein gelesener Import WARTET auf die Rueckfrage, bevor er ersetzt. */
-  const dateiWahl = useRef<HTMLInputElement>(null);
-  const [importBereit, setImportBereit] = useState<Extract<Import, { ok: true }> | null>(null);
-  const [dateiMeldung, setDateiMeldung] = useState<{ art: "ok" | "fehler"; text: string } | null>(null);
-
-  async function waehleDatei(e: ChangeEvent<HTMLInputElement>) {
-    const datei = e.target.files?.[0];
-    e.target.value = "";
-    setImportBereit(null);
-    if (!datei) return;
-    if (datei.size > DATEI_GRENZE) { setDateiMeldung({ art: "fehler", text: "Die Datei ist zu groß für einen Lernstand." }); return; }
-    const r = ausDatei(await datei.text());
-    if (!r.ok) { setDateiMeldung({ art: "fehler", text: r.fehler }); return; }
-    setDateiMeldung(null);
-    setImportBereit(r);
-  }
-
-  function ersetzeStand() {
-    if (!importBereit) return;
-    /* Der bisherige Stand wandert in die Sicherungen (E26) – ein falscher Klick ist so nicht endgueltig. */
-    const sp = sichererSpeicher();
-    if (sp) sichere(sp, JSON.stringify(stand), "vor dem Laden einer Lernstand-Datei", Date.now());
-    const neu = importBereit.stand;
-    const n = importBereit.reparaturen.length;
-    aendere(() => neu);
-    setImportBereit(null);
-    setDateiMeldung({ art: "ok", text: "Lernstand übernommen" + (n ? ` – ${n === 1 ? "eine Stelle" : `${n} Stellen`} repariert.` : ".") });
-  }
-
-  return (
-    <Field data-teil="lernstanddatei">
-      <FieldTitle>Lernstand als Datei</FieldTitle>
-      <FieldDescription>
-        Der Lernstand liegt nur in diesem Browser. Als Datei nimmst du ihn auf ein anderes Gerät mit
-        oder holst ihn nach dem Löschen der Browserdaten zurück.
-      </FieldDescription>
-      <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="secondary"
-                onClick={() => { const zeitpunkt = Date.now(); setDateiMeldung(null);
-                  const f = bieteDateiAn(dateiname(zeitpunkt), alsDatei(stand, zeitpunkt, __APP_VERSION__), "application/json;charset=utf-8");
-                  if (f) setDateiMeldung({ art: "fehler", text: "Speichern nicht möglich: " + f }); }}>
-          Lernstand speichern
-        </Button>
-        <Button size="sm" variant="secondary" onClick={() => dateiWahl.current?.click()}>
-          Lernstand laden …
-        </Button>
-        <input ref={dateiWahl} type="file" accept="application/json,.json" className="hidden"
-               aria-label="Lernstand-Datei wählen" onChange={(e) => void waehleDatei(e)} />
-      </div>
-      {importBereit && <ImportRueckfrage bereit={importBereit} ersetze={ersetzeStand} abbrechen={() => setImportBereit(null)} />}
-      {dateiMeldung && (
-        <output className={"block text-sm " + (dateiMeldung.art === "fehler" ? "text-destructive" : "text-muted-foreground")}>
-          {dateiMeldung.text}
-        </output>
-      )}
-    </Field>
-  );
-}
-
-/** Die Rueckfrage vor dem Ersetzen des Lernstands durch eine gelesene Datei. */
-function ImportRueckfrage({ bereit, ersetze, abbrechen }: {
-  bereit: Extract<Import, { ok: true }>; ersetze: () => void; abbrechen: () => void;
-}) {
-  return (
-    <fieldset aria-label="Lernstand ersetzen?" className="min-w-0 grid gap-2 rounded-md border border-destructive/40 p-3 text-sm">
-      <p>
-        Den Lernstand auf diesem Gerät durch die Datei ersetzen
-        {bereit.exportiert ? ` (gespeichert am ${new Date(bereit.exportiert).toLocaleString("de-DE")})` : ""}?
-        Der bisherige Stand wird vorher auf diesem Gerät gesichert.
-        {bereit.reparaturen.length > 0 && ` ${bereit.reparaturen.length === 1 ? "Eine Stelle wird" : `${bereit.reparaturen.length} Stellen werden`} dabei repariert.`}
-      </p>
-      <div className="flex gap-2">
-        <Button size="sm" variant="destructive" onClick={ersetze}>Ersetzen</Button>
-        <Button size="sm" variant="secondary" onClick={abbrechen}>Abbrechen</Button>
-      </div>
-    </fieldset>
   );
 }
 

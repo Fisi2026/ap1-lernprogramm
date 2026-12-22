@@ -24,7 +24,7 @@ function haken(teil: Partial<Lernstand> = {}, mehr: Partial<StandHaken> = {}) {
   const aendere = vi.fn<(fn: (s: Lernstand) => Lernstand) => void>((fn) => { ergebnisse.set(aendere, fn(stand)); });
   const h = {
     stand, aendere, befund: "gelesen", speicherFehler: false, buche: vi.fn(), zeige: vi.fn(), rolle: "eigen",
-    reparaturen: [], umgestellt: [], gesichert: false, konflikte: 0, dauerhaft: "unbekannt", lauf: null, quelle: {},
+    reparaturen: [], umgestellt: [], gesichert: false, konflikte: 0, dauerhaft: "unbekannt", lauf: null, quelle: { zustand: () => ({ konflikte: 0, speicherFehler: false }) },
     ...mehr,
   } as unknown as StandHaken;
   return { h, aendere, stand };

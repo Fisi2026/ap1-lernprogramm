@@ -20,10 +20,11 @@ import { Einstieg } from "@/schirme/Einstieg";
 import { merkeAuswahlZeit, weiterUeben } from "@/kern/einstieg";
 import { Einzelfrage } from "@/schirme/Einzelfrage";
 import { Kopf } from "@/huelle/Kopf";
+import { Speicherwarnung } from "@/huelle/Speicherwarnung";
 import { Ueben } from "@/schirme/Ueben";
 import { Statistik } from "@/schirme/Statistik";
 import { Markiert } from "@/schirme/Markiert";
-import { sendeAusstehende } from "@/kern/meldeversand";
+import { browserAblage, sendeAusstehende } from "@/kern/meldeversand";
 import { Tagesserie } from "@/schirme/Tagesserie";
 /* N38 P3: diese erst beim Betreten (`huelle/faulschirme.tsx`). */
 import { Einstellungen, Meldungsliste, Spickzettel, RechenGenerator, Glossar, Gantt, Netzplan, Simulation, Kurs, Fehlerdeck, Suche } from "@/huelle/faulschirme";
@@ -119,7 +120,7 @@ export const OHNE_POOL: ReadonlySet<Bereich> = new Set<Bereich>(["stat", "gen", 
    Verbindung nachschicken. ⚠️ Fehler bleiben still – die Meldung wartet weiter. */
 function useMeldeNachschub() {
   useEffect(() => {
-    const nach = () => { void sendeAusstehende(localStorage, (u, i) => fetch(u, i), __APP_VERSION__).catch(() => 0); };
+    const nach = () => { void sendeAusstehende(browserAblage(), (u, i) => fetch(u, i), __APP_VERSION__).catch(() => 0); };
     nach();
     window.addEventListener("online", nach);
     return () => window.removeEventListener("online", nach);
@@ -206,13 +207,17 @@ export default function App() {
            inert={lernstand.rolle === "zuschauer"}>
         {!schmal && <Schiene aktiv={bereich} aufBereich={geheZu} />}
         <main className="grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)]">
-          <Kopf
-            titelRef={titelRef}
-            titel={kopf.titel}
-            untertitel={kopf.untertitel}
-            {...(k.faellig !== null ? { faelligeKarten: k.faellig } : {})}
-            messwerte={messwerte}
-          />
+          {/* ⛔ N25b: Kopf und Warnung sind EIN Grid-Item – ein drittes Kind in `main` fiele in eine implizite Zeile. */}
+          <div className="min-w-0">
+            <Kopf
+              titelRef={titelRef}
+              titel={kopf.titel}
+              untertitel={kopf.untertitel}
+              {...(k.faellig !== null ? { faelligeKarten: k.faellig } : {})}
+              messwerte={messwerte}
+            />
+            <Speicherwarnung lernstand={lernstand} />
+          </div>
           {/* N32/E29: wirft ein Schirm, faellt nur dieser Bereich (key: frische Grenze je Bereich). */}
           <Bereichsgrenze key={bereich} bereich={bereich} zurStart={() => geheZu("start")} laeuft={lernstand.lauf !== null}>
           <Suspense fallback={<SchirmLaedt />}>

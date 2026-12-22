@@ -15,7 +15,8 @@
       (4) schliesst der aktive Tab, bekommt ein wartender die Sperre von selbst.
       (5) `rev`: vor jedem Schreiben wird die Platte gelesen; steht dort ein hoeheres
           `rev`, wird NICHT geschrieben, sondern der Plattenstand uebernommen.
-      Ohne navigator.locks gilt nur (5) - Rolle „ohneSperre".
+      Ohne navigator.locks gilt nur (5) - Rolle „ohneSperre". Ebenso, wenn der Browser die Sperre
+      verbietet (RO1, 22.12.2026: „alle Websitedaten blockieren" -> SecurityError).
    ============================================================================ */
 import { lade, speichere, sichererSpeicher, LS_SCHLUESSEL } from "./stand";
 import type { Lernstand, Ladebefund } from "./stand";
@@ -126,7 +127,7 @@ export interface QuelleMitDauer extends Quelle {
 /** Der Zustand dieses Tabs: halten, melden, schreiben (E27 (2) und (5)). */
 function erzeugeAblage(u: Umgebung) {
   const start = lade(u.speicher, u.jetzt());
-  const schreibenErlaubt = start.schreibenErlaubt;
+  let schreibenErlaubt = start.schreibenErlaubt;
   let z: Zustand = {
     stand: start.stand, befund: start.befund, reparaturen: start.reparaturen, umgestellt: start.umgestellt,
     gesichert: start.gesichert, speicherFehler: !schreibenErlaubt,
@@ -146,6 +147,8 @@ function erzeugeAblage(u: Umgebung) {
   function aendere(fn: (s: Lernstand) => Lernstand) {
     if (z.rolle === "zuschauer") return;          /* (2) schreibt nie */
     const neu: Lernstand = { ...fn(z.stand) };
+    /* RO1: seit dem Start kann Platz frei geworden sein – dann holt `lade` die Sicherung des Rohtexts nach (E26). */
+    if (!schreibenErlaubt) schreibenErlaubt = lade(u.speicher, u.jetzt()).schreibenErlaubt;
     if (!schreibenErlaubt) { setze({ stand: neu, speicherFehler: true }); return; }
     const platte = liesRev(u.speicher);           /* (5) */
     if (platte !== null && platte > z.stand.rev) {
@@ -155,7 +158,8 @@ function erzeugeAblage(u: Umgebung) {
     }
     neu.rev = z.stand.rev + 1;
     const ok = speichere(neu, u.speicher);
-    setze({ stand: neu, speicherFehler: z.speicherFehler || !ok });
+    /* RO1 (22.12.2026): geschrieben wird immer der GANZE Stand - klappt es wieder, fehlt nichts mehr. */
+    setze({ stand: neu, speicherFehler: !ok });
   }
 
   function bitteDauerhaft() {
@@ -183,7 +187,14 @@ function erzeugeTabSperre(u: Umgebung, ablage: Ablage) {
 
   function werdeAktiv() { ablage.uebernimmPlatte(); setze({ rolle: "aktiv" }); }
   function halte(): Promise<void> { return new Promise((res) => { loslassen = res; }); }
-  function verloren() { loslassen = null; setze({ rolle: "zuschauer" }); wartend(); }
+  /** Gestohlen (AbortError): zuschauen und anstellen. Jede andere Ablehnung heisst, dass es hier keine Sperre
+      gibt - neu anstellen liefe dort endlos im Kreis und zeigte einen anderen Tab, den es nicht gibt (RO1). */
+  function verloren(grund: unknown) {
+    loslassen = null;
+    if (!(grund instanceof DOMException && grund.name === "AbortError")) { warten = null; setze({ rolle: "ohneSperre" }); return; }
+    setze({ rolle: "zuschauer" });
+    wartend();
+  }
 
   /** (2)/(4): in die Schlange stellen - wird die Sperre frei, ist dieser Tab dran. */
   function wartend() {
@@ -196,7 +207,7 @@ function erzeugeTabSperre(u: Umgebung, ablage: Ablage) {
       warten = null;
       werdeAktiv();
       return halte();
-    }).then(() => undefined, () => { if (meine === gen && lebt) verloren(); });
+    }).then(() => undefined, (e: unknown) => { if (meine === gen && lebt) verloren(e); });
   }
 
   /** beim Start: die freie Sperre nehmen, sonst zuschauen und warten */
@@ -208,7 +219,7 @@ function erzeugeTabSperre(u: Umgebung, ablage: Ablage) {
       if (!lock) { setze({ rolle: "zuschauer" }); wartend(); return undefined; }
       werdeAktiv();
       return halte();
-    }).then(() => undefined, () => { if (meine === gen && lebt) verloren(); });
+    }).then(() => undefined, (e: unknown) => { if (meine === gen && lebt) verloren(e); });
   }
 
   async function hierWeiter(): Promise<void> {
@@ -222,7 +233,7 @@ function erzeugeTabSperre(u: Umgebung, ablage: Ablage) {
         werdeAktiv();
         fertig();
         return halte();
-      }).then(() => fertig(), () => { fertig(); if (meine === gen && lebt) verloren(); });
+      }).then(() => fertig(), (e: unknown) => { fertig(); if (meine === gen && lebt) verloren(e); });
     });
   }
 

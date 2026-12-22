@@ -404,6 +404,23 @@ export function sicherungen(speicher: Storage | undefined = sichererSpeicher()):
   }
 }
 
+/** Loescht EINE Sicherung – nur auf Klick (Lehre N10), nie von selbst. `false`, wenn es nicht ging. */
+export function loescheSicherung(weg: Sicherung, speicher: Storage | undefined = sichererSpeicher()): boolean {
+  if (!speicher) return false;
+  try {
+    const p = JSON.parse(speicher.getItem(DEFEKT_SCHLUESSEL) ?? "[]") as unknown;
+    if (!Array.isArray(p)) return false;
+    const i = p.findIndex((e) => istSicherung(e) && e.zeit === weg.zeit && e.grund === weg.grund && e.roh === weg.roh);
+    if (i < 0) return false;
+    const rest = p.filter((_, n) => n !== i);
+    if (rest.length === 0) speicher.removeItem(DEFEKT_SCHLUESSEL);
+    else speicher.setItem(DEFEKT_SCHLUESSEL, JSON.stringify(rest));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /* ----------------------------------------------------------------- Laden */
 
 /** Was beim Laden herauskam. ⛔ Ein still verschluckter Lesefehler sieht aus wie ein neuer Lerner. */

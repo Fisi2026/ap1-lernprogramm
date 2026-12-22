@@ -27,7 +27,7 @@ import { istGekonnt } from "@/kern/gekonnt";
 import {
   KLAUSUR_SET, klausurBestand, klausurFortschritt, klausurIds, klausurSicht, zieheFuerKlausur, type KlausurSet,
 } from "@/kern/klausur";
-import { UebenKarte, Unterleiste, Warnungen } from "./Ueben";
+import { UebenKarte, Unterleiste } from "./Ueben";
 import { useZiehung, type Ziehlage } from "./useZiehung";
 
 function datumDeutsch(iso: string): string {
@@ -122,7 +122,6 @@ export function Klausurvorbereitung({ lernstand, set = KLAUSUR_SET }: {
   return (
     <div className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-0">
       <div>
-        <Warnungen lernstand={lernstand} />
         <Klausurkopf set={set} stand={stand} bestand={bestand} themen={themen} gesamt={gesamt}
                      alle={alle} umschalten={umschalten} />
       </div>

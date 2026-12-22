@@ -294,7 +294,7 @@ describe("(5) rev auf der Platte: nur eine ganze Zahl ab 0 zaehlt", () => {
 });
 
 describe("Schreiben: Fehler und Melden", () => {
-  it("scheitert setItem, steht speicherFehler – und bleibt stehen, auch wenn spaeter wieder geschrieben wird", () => {
+  it("scheitert setItem, steht speicherFehler – und geht weg, sobald der ganze Stand wieder geschrieben ist (RO1, vorher blieb er stehen)", () => {
     const w = welt(); const a = w.tab({}, false); a.starte();
     expect(a.zustand().speicherFehler).toBe(false);
     a.aendere(setze(3));
@@ -304,7 +304,7 @@ describe("Schreiben: Fehler und Melden", () => {
     expect(a.zustand()).toMatchObject({ speicherFehler: true, stand: { tagesziel: 4, rev: 2 } });
     w.sperreSchluessel([]);
     a.aendere(setze(5));
-    expect(a.zustand().speicherFehler).toBe(true);
+    expect(a.zustand().speicherFehler).toBe(false);
     expect(platte(w).tagesziel).toBe(5);
   });
   it("ohne Schreiberlaubnis: der Stand aendert sich nur im Tab, rev bleibt, Abonnent hoert es", () => {
@@ -314,6 +314,17 @@ describe("Schreiben: Fehler und Melden", () => {
     a.aendere(setze(3));
     expect(a.zustand()).toMatchObject({ speicherFehler: true, stand: { tagesziel: 3, rev: 0 } });
     expect(cb).toHaveBeenCalledTimes(1);
+  });
+  it("RO1: wird spaeter Platz frei, wird der kaputte Rohtext erst gesichert und dann geschrieben", () => {
+    const w = welt(); w.m.set(LS_SCHLUESSEL, "{kaputt"); w.sperreSchluessel([DEFEKT_SCHLUESSEL]);
+    const a = w.tab({}, false); a.starte();
+    a.aendere(setze(3));
+    expect(w.m.get(LS_SCHLUESSEL)).toBe("{kaputt");
+    w.sperreSchluessel([]);
+    a.aendere(setze(4));
+    expect(w.m.get(DEFEKT_SCHLUESSEL)).toContain("{kaputt");
+    expect(platte(w).tagesziel).toBe(4);
+    expect(a.zustand().speicherFehler).toBe(false);
   });
   it("die Aenderung bekommt eine Kopie: das Ergebnis der Funktion wird nicht veraendert", () => {
     const w = welt(); const a = w.tab({}, false); a.starte();
@@ -517,7 +528,7 @@ describe("(3) hierWeiter: wann es nichts tut", () => {
 describe("Sperre lehnt ab (Fehler im LockManager)", () => {
   it("der Tab wird Zuschauer und stellt sich an; beendet bleibt er start", async () => {
     let n = 0;
-    const sperren: Sperren = { request: (_n, _o, _cb) => { n++; return n === 1 ? Promise.reject(new Error("nein")) : new Promise(() => { /* nie entschieden */ }); } };
+    const sperren: Sperren = { request: (_n, _o, _cb) => { n++; return n === 1 ? Promise.reject(new DOMException("weg", "AbortError")) : new Promise(() => { /* nie entschieden */ }); } };
     const w = welt(); const a = w.tab({ sperren });
     a.starte(); await flush();
     expect(a.zustand().rolle).toBe("zuschauer");
@@ -525,6 +536,16 @@ describe("Sperre lehnt ab (Fehler im LockManager)", () => {
     const sperren2: Sperren = { request: () => Promise.reject(new Error("nein")) };
     const b = w.tab({ sperren: sperren2 }); const eb = b.starte(); eb(); await flush();
     expect(b.zustand().rolle).toBe("start");
+  });
+  it("RO1: verbietet der Browser die Sperre (SecurityError), gilt „ohneSperre“ – genau eine Anfrage, geschrieben wird weiter", async () => {
+    let n = 0;
+    const sperren: Sperren = { request: () => { n++; return n > 5 ? new Promise(() => { /* Notbremse gegen die Endlosschleife */ }) : Promise.reject(new DOMException("denied", "SecurityError")); } };
+    const w = welt(); const a = w.tab({ sperren });
+    a.starte(); await flush(); await flush();
+    expect(n).toBe(1);
+    expect(a.zustand().rolle).toBe("ohneSperre");
+    a.aendere(setze(7));
+    expect(platte(w).tagesziel).toBe(7);
   });
   it("die Anfragen tragen Name und Optionen", async () => {
     const anfragen: { name: string; opt: object }[] = [];

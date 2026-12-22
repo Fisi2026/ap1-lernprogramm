@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
-/* Ueben: die kleinen Teile einzeln (Warnungen, Serienzeile, Fussleiste) und der Schirm mit Fachreitern,
+/* Ueben: die kleinen Teile einzeln (Serienzeile, Fussleiste) und der Schirm mit Fachreitern,
    gebautem Stand und leerer Auswahl. Ziehen, Buchen und Serie ueber die ganze App pruefen
    ueben.jsdom.test.tsx und die Dateien daneben. */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Ueben, Warnungen, Serienzeile, Fussleiste } from "./Ueben";
-import { useLernstand, type StandHaken } from "@/huelle/useLernstand";
+import { Ueben, Serienzeile, Fussleiste } from "./Ueben";
+import { useLernstand } from "@/huelle/useLernstand";
 import { FRAGEN } from "@/daten/laden";
 import { LS_SCHLUESSEL, leererStand, type Lernstand } from "@/kern/stand";
 import { UEBEN_START, type UebenZustand } from "@/kern/uebenablauf";
@@ -18,31 +18,8 @@ beforeEach(() => localStorage.clear());
 
 const nutzer = () => userEvent.setup({ delay: null });
 const NICHTS = () => {};
-const haken = (extra: Partial<StandHaken>) => extra as StandHaken;
 const zustand = (extra: Partial<UebenZustand>): UebenZustand => ({ ...UEBEN_START, ...extra });
 const eintrag = (id: string) => ({ id, antwort: undefined });
-
-describe("Warnungen", () => {
-  it("ohne Fehler steht nichts da", () => {
-    const { container } = render(<Warnungen lernstand={haken({ speicherFehler: false, befund: "ok" as never })} />);
-    expect(container.textContent).toBe("");
-  });
-  it("Speicherfehler: sagt, dass nicht gespeichert wird", () => {
-    render(<Warnungen lernstand={haken({ speicherFehler: true, befund: "ok" as never })} />);
-    expect(screen.getByText(/nicht gespeichert/).parentElement!.textContent).toContain("Was du jetzt übst, geht beim Schließen verloren.");
-    expect(screen.queryByText(/nicht lesbar/)).toBeNull();
-  });
-  it("unlesbarer Stand: sagt, dass mit leerem Stand weitergearbeitet wird", () => {
-    render(<Warnungen lernstand={haken({ speicherFehler: false, befund: "unlesbar" })} />);
-    expect(screen.getByText(/nicht lesbar/).parentElement!.textContent).toContain("es wird mit einem leeren Stand weitergearbeitet");
-    expect(screen.queryByText(/nicht gespeichert/)).toBeNull();
-  });
-  it("beide Fehler: beide Hinweise", () => {
-    render(<Warnungen lernstand={haken({ speicherFehler: true, befund: "unlesbar" })} />);
-    expect(screen.getByText(/nicht gespeichert/)).toBeTruthy();
-    expect(screen.getByText(/nicht lesbar/)).toBeTruthy();
-  });
-});
 
 describe("Serienzeile", () => {
   it("laeuft eine Serie: Zahl der Restfragen, Einzahl bei einer", () => {

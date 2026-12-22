@@ -15,8 +15,19 @@ export const S_GERAET = "ap1v2_geraet";
 const S_ERGEBNIS = "ap1v2_meldeergebnis";
 
 import { istObjekt, istText, istZahl } from "./pruefe.ts";
+import { sichererSpeicher } from "./stand.ts";
 
 export interface Ablage { getItem(k: string): string | null; setItem(k: string, v: string): void }
+
+/** Ersatz ohne Browser-Speicher: haelt bis zum Schliessen des Tabs. */
+const nurDieserTab = new Map<string, string>();
+const ERSATZ: Ablage = {
+  getItem: (k) => nurDieserTab.get(k) ?? null,
+  setItem: (k, v) => { nurDieserTab.set(k, v); },
+};
+/** Der Browser-Speicher fuer Warteschlange und Geraetekennung. ⛔ Nie `localStorage` direkt anfassen: sind alle
+    Websitedaten blockiert, wirft schon der Zugriff – beim Start wurde davon die ganze App weiss (RO1, 22.12.2026). */
+export function browserAblage(): Ablage { return sichererSpeicher() ?? ERSATZ; }
 
 export interface Ausstehend { frageId: string; grund: string; text: string; datum: number }
 export type Versandstand = "gesendet" | "wartet" | "abgewiesen";

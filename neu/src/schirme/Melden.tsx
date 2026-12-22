@@ -15,7 +15,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Textarea } from "@/components/ui/textarea";
 import { MELDE_GRUENDE, meldungFuer, setzeMeldung, entferneMeldung } from "@/kern/markiert";
-import { vormerken, zuruecknehmen, versandstand, sendeAusstehende } from "@/kern/meldeversand";
+import { browserAblage, vormerken, zuruecknehmen, versandstand, sendeAusstehende } from "@/kern/meldeversand";
 import type { Ablage, Sende } from "@/kern/meldeversand";
 import type { Lernstand } from "@/kern/stand";
 import type { StandHaken } from "@/huelle/useLernstand";
@@ -92,7 +92,7 @@ function GrundWahl({ grund, setGrund }: { grund: string; setGrund: (g: string) =
   );
 }
 
-export function Melden({ id, merk, ablage = localStorage, sende = netz }: {
+export function Melden({ id, merk, ablage = browserAblage(), sende = netz }: {
   id: string;
   merk: MerkHaken;
   /** Für Tests austauschbar; in der App der Browser-Speicher und `fetch`. */

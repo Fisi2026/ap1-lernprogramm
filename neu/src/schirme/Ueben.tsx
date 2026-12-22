@@ -32,7 +32,7 @@ import { useZiehung, type Ziehlage } from "./useZiehung";
       die der Lerner sieht.
    ⚠️ Eine Frage aus dem VERLAUF wird nicht noch einmal gebucht — genauso wie in
       der alten App (#52: "Live" ist die neueste, noch unbeantwortete Frage).
-   N38 Q2 (30.09.2026): die Teile des Schirms (Warnungen, Fachreiter, Serienzeile, Fussleiste) sind
+   N38 Q2 (30.09.2026): die Teile des Schirms (Fachreiter, Serienzeile, Fussleiste) sind
       Unterkomponenten; die Zufallskarte steht in `Zufallskarte.tsx`. */
 /* Die Ziehregel des Ueben-Schirms; als Modulfunktion stabil fuer `useZiehung`. */
 /* E3 (08.12.2026, PLAN_E3 §4): NUR Üben zieht das Fehler-Deck nach Wissenspunkt (`punktDeck`). Die Gegenstuecke
@@ -67,7 +67,6 @@ export function Ueben({ lernstand, aendereAuswahl }: { lernstand: StandHaken; ae
     /* ⛔ N25b: Ueben liefert GENAU EIN Grid-Item an `main` (Kopfzeile auto, Karte 1fr). */
     <div className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-0">
       <div>
-        <Warnungen lernstand={lernstand} />
         <div className="flex flex-wrap items-center gap-3 px-6 pt-4 text-[0.8125rem] text-muted-foreground">
           <Button type="button" size="sm" variant="outline" onClick={aendereAuswahl}>Auswahl ändern</Button>
           <span data-teil="auswahl">{auswahlText(stand)}</span>
@@ -225,26 +224,6 @@ function TeilHinweis({ anderer, aktuell, umstellen }: { anderer: "ap1" | "ap2"; 
       </p>
       <Button size="sm" variant="secondary" onClick={umstellen}>Auf „Beide“ umstellen</Button>
     </div>
-  );
-}
-
-/** Speicher- und Lesefehler des Lernstands – oberhalb der Reiter. */
-export function Warnungen({ lernstand }: { lernstand: StandHaken }) {
-  return (
-    <>
-      {lernstand.speicherFehler && (
-        <div className="mx-6 mt-4 rounded-md border border-destructive/50 px-4 py-2.5 text-[0.8125rem] text-destructive">
-          Dein Fortschritt kann gerade <b>nicht gespeichert</b> werden (Speicher voll oder
-          blockiert). Was du jetzt übst, geht beim Schließen verloren.
-        </div>
-      )}
-      {lernstand.befund === "unlesbar" && (
-        <div className="mx-6 mt-4 rounded-md border border-destructive/50 px-4 py-2.5 text-[0.8125rem] text-destructive">
-          Der gespeicherte Lernstand war <b>nicht lesbar</b> — es wird mit einem leeren Stand
-          weitergearbeitet.
-        </div>
-      )}
-    </>
   );
 }
 
