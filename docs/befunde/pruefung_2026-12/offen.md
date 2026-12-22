@@ -117,3 +117,4 @@
 - BR7, M03-115 (Domäne): Kernpunkt „Nachteil: Abhängigkeit vom Domain Controller“ wird in „Erkläre den Begriff“ nicht verlangt. Kernpunkt streichen oder als Zusatz werten? Nicht geändert, für die Zweitprüfung.
 - TI18, M07-702: „Nacherfüllung verlangen“ und „Frist setzen“ stehen als zwei feste Schritte, geschehen aber meist in einem Schreiben. Zusammenfassen? Nicht geändert, für die Zweitprüfung.
 - TI18, M07-536: Die Frage verlangt die Ausfallzeit in Stunden, der letzte Schritt rechnet zusätzlich in Minuten um. Fragetext ergänzen? Nicht geändert, die Rechnung stimmt.
+- TI20, M01-985: Anders als die übrigen Balkenplan-Fragen sagt der Text nicht, dass ein Nachfolger am Tag nach dem Ende seiner Vorgänger beginnt. Satz ergänzen? Nicht geändert, für die Zweitprüfung.

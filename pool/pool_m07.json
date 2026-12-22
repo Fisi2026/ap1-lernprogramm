@@ -9192,6 +9192,7 @@
     "erklaerungKurz": "Geplant {s2} EUR, erzielt {s4} EUR Gewinn: ein Rückgang um {s2-s4} EUR oder {s5|1} %.",
     "erklaerungLang": "Beim Festpreis trägt der Auftragnehmer jede Mehrstunde selbst, sie geht direkt vom Gewinn ab.\n• Schritt 1: {so} h × {satz} EUR/h + {mat} EUR = {s1} EUR Sollkosten.\n• Schritt 2: {fp} EUR − {s1} EUR = {s2} EUR geplanter Gewinn.\n• Schritt 3: {so+d} h × {satz} EUR/h + {mat} EUR = {s3} EUR Istkosten.\n• Schritt 4: {fp} EUR − {s3} EUR = {s4} EUR tatsächlicher Gewinn.\n• Schritt 5: ({s2} EUR − {s4} EUR) ÷ {s2} EUR × 100 ≈ {s5|1} % weniger Gewinn.\n• Typischer Fehler: Wer den Rückgang durch den tatsächlichen statt den geplanten Gewinn teilt, erhält {(s2-s4)/s4*100|1} statt {s5|1} %.\nMerke: Der Planwert ist die Bezugsgröße, also 100 %.",
     "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
+    "tipp": "Der Festpreis bleibt gleich, nur die Kosten steigen. Der Rückgang in Prozent bezieht sich auf den geplanten Gewinn.",
     "variablen": {
       "fp": {
         "min": 5500,
@@ -9268,6 +9269,7 @@
     "erklaerungKurz": "{s2} von {s1} Minuten Ausfall ergeben {s3|2} % Verfügbarkeit; erlaubt sind {s4} Minuten, also {s5} Minuten zu viel.",
     "erklaerungLang": "Verfügbarkeit = (Gesamtzeit − Ausfallzeit) ÷ Gesamtzeit × 100. Was als Ausfall zählt, regelt der Vertrag.\n• Schritt 1: 30 × 24 × 60 = {s1} Minuten.\n• Schritt 2: {a} + {b} = {s2} Minuten. Die angekündigte Wartung bleibt außen vor.\n• Schritt 3: ({s1} − {s2}) ÷ {s1} × 100 ≈ {s3|2} %.\n• Schritt 4: {s1} × 0,005 = {s4} Minuten sind erlaubt.\n• Schritt 5: {s2} − {s4} = {s5} Minuten zu viel, das SLA ist verletzt.\n• Typischer Fehler: Wer die Wartung mitzählt, erhält {a+b+wart} statt {s2} Minuten Ausfall und eine zu große Überschreitung.\nMerke: Erst im Vertrag nachsehen, welche Zeiten als Ausfall zählen, dann rechnen.",
     "verweis": "Modul 07, Abschnitt 7.1 SLA & Servicevertrag",
+    "tipp": "Lies genau, was laut Vertrag als Ausfall zählt. Verfügbarkeit = (Gesamtzeit minus Ausfallzeit) geteilt durch Gesamtzeit mal 100.",
     "variablen": {
       "a": {
         "min": 90,
@@ -11107,7 +11109,8 @@
     ],
     "erklaerungKurz": "Abweichung = Ist − Soll = 55.000 − 50.000 = 5.000 EUR. Kostenerreichungsgrad = Ist ÷ Soll × 100 = 55.000 ÷ 50.000 × 100 = 110 %.",
     "erklaerungLang": "Die Nachkalkulation vergleicht geplante (Soll) und tatsächliche (Ist) Kosten.\n• Absolute Abweichung: 55.000 − 50.000 = 5.000 EUR Mehrkosten.\n• Kostenerreichungsgrad: (Ist ÷ Soll) × 100 = (55.000 ÷ 50.000) × 100 = 110 %.\n• Ein Wert über 100 % bedeutet, dass das Projekt teurer war als geplant – hier 10 % über Budget.\n• Typischer Fehler: Wer Soll durch Ist teilt, erhält 90,9 % statt 110 %.\nMerke: Das ist Anlass für eine Abweichungsanalyse und Lessons Learned.",
-    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation und Soll-Ist-Vergleich"
+    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation und Soll-Ist-Vergleich",
+    "tipp": "Kostenerreichungsgrad = Istkosten geteilt durch Sollkosten mal 100. Er zeigt den ganzen Anteil, nicht nur die Abweichung."
   },
   {
     "id": "M07-922",
@@ -11173,7 +11176,8 @@
     ],
     "erklaerungKurz": "Abweichung = Ist − Soll = 63.000 − 60.000 = 3.000 EUR. Kostenerreichungsgrad = 63.000 ÷ 60.000 × 100 = 105 %.",
     "erklaerungLang": "Die Nachkalkulation vergleicht geplante (Soll) und tatsächliche (Ist) Kosten.\n• Abweichung = 63.000 − 60.000 = 3.000 EUR Mehrkosten.\n• Kostenerreichungsgrad = (Ist ÷ Soll) × 100 = (63.000 ÷ 60.000) × 100 = 105 %.\n• Ein Wert über 100 % zeigt eine Budgetüberschreitung – hier 5 %.\n• Typischer Fehler: Wer 5 % einträgt, nennt die prozentuale Abweichung. Der Kostenerreichungsgrad ist 105 %.\nMerke: Das ist Anlass für eine Abweichungsanalyse.",
-    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation und Soll-Ist-Vergleich"
+    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation und Soll-Ist-Vergleich",
+    "tipp": "Ziehe das Soll vom Ist ab. Für den Grad teilst du dagegen das ganze Ist durch das Soll und nimmst mal 100."
   },
   {
     "id": "M07-940",
@@ -11279,7 +11283,8 @@
     ],
     "erklaerungKurz": "Die Abweichung je Kostenart ergibt sich aus Istkosten minus Sollkosten; die Summenzeile fasst Soll-, Ist- und Abweichungswerte zusammen.",
     "erklaerungLang": "Die Abweichung je Kostenart ist Istkosten minus Sollkosten.\n• Personalkosten: 8.800,00 − 8.000,00 = 800,00 EUR (Mehrkosten).\n• Materialkosten: 1.800,00 − 2.000,00 = −200,00 EUR (Minderkosten).\n• Sonstige Kosten: 1.000,00 − 1.000,00 = 0,00 EUR.\n• Summe Soll: 8.000,00 + 2.000,00 + 1.000,00 = 11.000,00 EUR.\n• Summe Ist: 8.800,00 + 1.800,00 + 1.000,00 = 11.600,00 EUR.\n• Summe Abweichung: 800,00 − 200,00 + 0,00 = 600,00 EUR. Kontrolle: 11.600,00 − 11.000,00 = 600,00 EUR.\n• Typischer Fehler: Wer die Materialkosten mit +200 statt −200 einträgt, erhält als Summe 1.000,00 EUR statt 600,00 EUR.\nMerke: Abweichung = Ist − Soll; ein Plus heißt teurer, ein Minus günstiger als geplant.",
-    "verweis": "Modul 07, Abschnitt 7.7 – Soll-Ist-Vergleich"
+    "verweis": "Modul 07, Abschnitt 7.7 – Soll-Ist-Vergleich",
+    "tipp": "Rechne immer Ist minus Soll, auch wenn das Ergebnis negativ wird. Die Summenzeile muss senkrecht und waagerecht stimmen."
   },
   {
     "id": "M07-941",
@@ -11348,7 +11353,8 @@
     ],
     "erklaerungKurz": "Die Abweichung ist die Differenz zwischen Ist- und Sollkosten; die Abweichungsquote setzt diese Differenz ins Verhältnis zu den Sollkosten.",
     "erklaerungLang": "Die Abweichungsquote ist die absolute Abweichung geteilt durch die Sollkosten.\n• Abweichung = 21.500,00 − 20.000,00 = 1.500,00 EUR.\n• Abweichungsquote = 1.500,00 ÷ 20.000,00 × 100 = 7,5 %.\n• Typischer Fehler: Wer durch die Istkosten teilt, erhält 7,0 % statt 7,5 %.\nMerke: Erst die absolute Abweichung ermitteln, dann die Quote.",
-    "verweis": "Modul 07, Abschnitt 7.7 – Abweichungsanalyse"
+    "verweis": "Modul 07, Abschnitt 7.7 – Abweichungsanalyse",
+    "tipp": "Erst die Differenz in Euro, dann das Verhältnis: Geteilt wird durch den geplanten Wert, nicht durch den tatsächlichen."
   },
   {
     "id": "M07-942",
@@ -11648,6 +11654,7 @@
     "erklaerungKurz": "Stunden mal Stundensatz ergibt netto; die Umsatzsteuer kommt als Aufschlag von 19 % dazu.",
     "erklaerungLang": "Rechnungsbeträge werden stufenweise berechnet: Menge, Netto, dann die Umsatzsteuer.\n• Stunden: 3 · 8 = 24 Std.\n• Netto: 24 Std. · 60 € = 1.440 €.\n• Brutto: Netto · 1,19 = 1.440 € + 19 % (273,60 €) = 1.713,60 €.\n• Typischer Fehler: Wer nur einen Tag rechnet, erhält 571,20 € statt 1.713,60 €.\nMerke: Brutto = Netto · (1 + Steuersatz).",
     "verweis": "Modul 02, Abschnitt 2.1 – Vom Einstandspreis zum Verkaufspreis",
+    "tipp": "Rechne erst die Stunden, dann den Nettobetrag. Die Umsatzsteuer kommt obendrauf: Netto mal 1 plus Steuersatz als Dezimalzahl.",
     "wichtigkeit": {
       "ap1": 3,
       "ap2": 1,
@@ -12130,6 +12137,7 @@
     "erklaerungKurz": "3.600 € Mehrkosten bei 24.000 € Soll sind 15 % Abweichung.",
     "erklaerungLang": "Die prozentuale Abweichung bezieht die Differenz auf die Sollkosten.\n• Absolute Abweichung: 27.600 € − 24.000 € = 3.600 €\n• Prozentuale Abweichung: 3.600 € / 24.000 € · 100 = 15 %\n• Typischer Fehler: Wer durch die Istkosten teilt, erhält 13,04 % statt 15 %.\nMerke: Ist − Soll = absolute Abweichung; geteilt durch Soll und mal 100 ergibt Prozent.",
     "verweis": "Modul 07, Abschnitt 7.7 – Soll-Ist-Vergleich und Abweichungsanalyse",
+    "tipp": "Die Bezugsgröße steht in der Aufgabe: Teile die Abweichung durch die Sollkosten, nicht durch die Istkosten.",
     "wissenspunkt": {
       "id": "M07-nachkalkulation",
       "naehe": "kern"

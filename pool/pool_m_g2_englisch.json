@@ -123,6 +123,7 @@
     "erklaerungKurz": "Tausch binnen 30 Tagen, im laufenden Betrieb möglich, alter Akku nicht in den Hausmüll, neuer Akku mindestens 8 Stunden laden und erst danach den Selbsttest starten.",
     "erklaerungLang": "Gefragt ist der Sinn, keine Übersetzung Wort für Wort.\n• must be replaced within 30 days: Der Tausch ist Pflicht, die Frist beträgt höchstens 30 Tage.\n• while the UPS is running: während die USV läuft. „Mains“ ist das Stromnetz, nicht die Hauptsache.\n• do not dispose of … with household waste: nicht im Hausmüll entsorgen.\n• at least 8 hours before running a self-test: erst mindestens 8 Stunden laden, dann testen.\n• Typischer Fehler: „within“ (innerhalb von) mit „after“ (nach) zu verwechseln.\nMerke: UPS heißt auf Deutsch USV, und Fristwörter wie „within“ und „at least“ gehören in die Antwort.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Gehe Satz für Satz vor. Achte auf „must“, „can“, „do not“ und „before“: Sie sagen, was Pflicht, erlaubt oder verboten ist und in welcher Folge.",
     "wissenspunkt": {
       "id": "M02-englisch-technik",
       "naehe": "kern"
@@ -251,6 +252,7 @@
     "erklaerungKurz": "Duplexdruck und Gigabit Ethernet passen, die empfohlene Druckmenge von höchstens 4.000 Seiten im Monat reicht für 6.000 Seiten nicht. Das Modell ist nicht geeignet.",
     "erklaerungLang": "Jede Anforderung wird einzeln gegen das Datenblatt gehalten.\n• automatic duplex printing: automatischer beidseitiger Druck, Anforderung erfüllt.\n• Gigabit Ethernet: Anschluss für das Netzwerkkabel, Anforderung erfüllt. Das WLAN-Modul („sold separately“ = gesondert zu kaufen) wird nicht gebraucht.\n• recommended monthly page volume: empfohlene Druckmenge im Monat. 6.000 Seiten liegen um 2.000 über der Obergrenze, das Gerät würde dauerhaft überlastet.\n• 40 ppm (pages per minute) ist die Geschwindigkeit und sagt nichts über die Monatsmenge.\n• Typischer Fehler: „4,000“ als 4,0 zu lesen. Im Englischen trennt das Komma die Tausender.\nMerke: Schon eine nicht erfüllte Mussanforderung macht das Gerät ungeeignet.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Lege eine Liste mit drei Zeilen an: Anforderung, Wert im Datenblatt, Urteil. Vergleiche bei Zahlen die obere Grenze.",
     "wissenspunkt": {
       "id": "M02-englisch-technik",
       "naehe": "kern"
@@ -286,6 +288,7 @@
     "erklaerungKurz": "Alle Mindestwerte sind erfüllt: 64 Bit, 8 GB RAM und 25 GB frei bei verlangten 20 GB. Internet braucht der Rechner nur für die Aktivierung.",
     "erklaerungLang": "Bei Systemvoraussetzungen zählt, ob ein Wert Pflicht oder Empfehlung ist.\n• minimum requirements: Mindestanforderungen. Fehlt eine davon, wird der Betrieb nicht zugesichert.\n• recommended: empfohlen. Mit 8 GB läuft die Software, mit 16 GB flüssiger.\n• not supported: nicht unterstützt. Das betrifft ARM-Prozessoren, hier steckt ein x86-Prozessor im Gerät.\n• required for activation only: nur zur Aktivierung nötig. Vor Ort muss also einmal ein Internetzugang eingeplant werden.\nMerke: „Minimum“ und „required“ sind Pflicht, „recommended“ ist ein Rat.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Unterscheide „minimum“ und „recommended“ und lies das Wort „only“ genau: Worauf bezieht es sich?",
     "wissenspunkt": {
       "id": "M02-englisch-technik",
       "naehe": "kern"
@@ -321,6 +324,7 @@
     "erklaerungKurz": "Das Abo verlängert sich automatisch, wenn es nicht mindestens drei Monate vor Laufzeitende schriftlich gekündigt wird. Drei Monate vor dem 31. Dezember ist der 30. September.",
     "erklaerungLang": "Der Satz enthält eine Regel und eine Ausnahme.\n• renews automatically for another 12 months: verlängert sich von selbst um weitere 12 Monate.\n• unless cancelled: es sei denn, es wird gekündigt.\n• in writing: schriftlich.\n• at least three months before the end of the current term: mindestens drei Monate vor dem Ende der laufenden Laufzeit, hier also spätestens am 30. September.\nMerke: „unless“ leitet die Ausnahme ein. Wer es überliest, versteht das Gegenteil.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Übersetze „unless“ mit „es sei denn“. Suche dann zwei Bedingungen: In welcher Form und bis wann muss etwas geschehen?",
     "wissenspunkt": {
       "id": "M02-englisch-geschaeft",
       "naehe": "kern"
@@ -404,6 +408,7 @@
     "erklaerungKurz": "Die Sätze stehen nicht in der Reihenfolge der Arbeit. Maßgeblich sind die Signalwörter after, before, not until und once.",
     "erklaerungLang": "Jedes Signalwort legt fest, was zuerst kommt.\n• before opening the case: Vor dem Öffnen herunterfahren und das Netzkabel abziehen.\n• after removing the slot cover: Erst die Blende entfernen, dann die Karte einstecken.\n• do not … until the case has been closed: Das Netzkabel kommt erst wieder dran, wenn das Gehäuse geschlossen ist.\n• once the computer has started: Sobald der Computer gestartet ist, folgt der Treiber.\n• Typischer Fehler: die Schritte in der Reihenfolge der Sätze abzuarbeiten. Dann wird am offenen Gerät unter Spannung gearbeitet.\nMerke: Erst alle Sätze lesen, dann beginnen.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Der Text erzählt nicht der Reihe nach. Suche „after“, „before“, „not until“ und „once“ und ordne danach, was zuerst kommt.",
     "wissenspunkt": {
       "id": "M02-englisch-technik",
       "naehe": "kern"

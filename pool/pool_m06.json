@@ -10179,6 +10179,7 @@
     "erklaerungKurz": "Voll: alles; inkrementell: seit der letzten Sicherung gleich welcher Art; differenziell: seit der letzten Vollsicherung.",
     "erklaerungLang": "Die drei Sicherungsarten unterscheiden sich darin, wie viele Daten sie sichern.\n• Die Vollsicherung sichert alle Dateien, unabhängig vom Stand der letzten Sicherung.\n• Die inkrementelle Sicherung sichert nur, was sich seit der letzten Sicherung (gleich welcher Art) geändert hat.\n• Die differenzielle Sicherung sichert alles, was sich seit der letzten Vollsicherung geändert hat. Gefragt waren zwei der drei Arten.\n• Typischer Fehler: Inkrementell und differenziell werden vertauscht. Nur die inkrementelle Sicherung bezieht sich auf die jeweils letzte Sicherung.\nMerke: Voll: alles; inkrementell: seit zuletzt; differenziell: seit der letzten Vollsicherung.",
     "verweis": "Modul 06, Abschnitt 6.4 Datensicherung und Backup-Verfahren",
+    "tipp": "Frage je Verfahren: Wird alles gesichert oder nur Geändertes? Und wenn nur Geändertes: Ab welchem Zeitpunkt wird gezählt?",
     "wichtigkeit": {
       "ap1": 3,
       "ap2": 2,
@@ -10273,6 +10274,7 @@
     "erklaerungKurz": "Mitlesen verletzt die Vertraulichkeit, Stillstand die Verfügbarkeit.",
     "erklaerungLang": "Die drei Schutzziele Vertraulichkeit, Integrität und Verfügbarkeit ordnen Vorfälle und Maßnahmen.\n• Unbefugtes Mitlesen verletzt die Vertraulichkeit; dagegen helfen Verschlüsselung und enge Zugriffsrechte.\n• Ein Serverstillstand nach Stromausfall verletzt die Verfügbarkeit; dagegen hilft eine USV (Notstrom).\n• Typischer Fehler: Beim Stillstand wird Integrität gewählt. Die Daten sind unverändert, nur nicht erreichbar.\nMerke: Mitlesen: Vertraulichkeit; Stillstand: Verfügbarkeit.",
     "verweis": "Modul 06, Abschnitt 6.1 CIA-Schutzziele",
+    "tipp": "Frage bei jedem Vorfall: Hat jemand etwas gesehen, etwas verändert, oder fehlt etwas? Die Maßnahme muss genau diese Ursache treffen.",
     "wichtigkeit": {
       "ap1": 3,
       "ap2": 2,
@@ -10376,6 +10378,7 @@
     "erklaerungKurz": "RAID 5 verliert eine Platte an die Parität, RAID 6 zwei.",
     "erklaerungLang": "Die nutzbare Kapazität hängt davon ab, wie viele Platten für Redundanz gebraucht werden.\n• RAID 5 mit vier Platten zu 2 TB: eine Platte an Parität, 3 · 2 TB = 6 TB; eine Platte darf ausfallen.\n• RAID 6: zwei Platten an Parität, 2 · 2 TB = 4 TB; zwei Platten dürfen ausfallen.\n• Die Parität liegt bei RAID 5 verteilt auf allen Platten, bei RAID 6 doppelt.\n• Typischer Fehler: Wer die Parität vergisst und alle vier Platten zählt, erhält 8 TB statt 6 TB und 4 TB.\nMerke: RAID 5 verliert eine, RAID 6 zwei Platten an die Parität.",
     "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Nutzbar = Platten für Daten mal Plattengröße. Überlege, wie viel Platz jedes Level abgibt, um Ausgefallenes wieder berechnen zu können.",
     "wichtigkeit": {
       "ap1": 0,
       "ap2": 3,

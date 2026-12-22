@@ -4987,6 +4987,7 @@
     "erklaerungKurz": "Bei einer reinen Kettenfolge A->B->C ergibt sich FEZ jedes Vorgangs aus FEZ des Vorgängers plus eigener Dauer; FAZ eines Vorgangs entspricht FEZ des Vorgängers.",
     "erklaerungLang": "In einer Kette beginnt jeder Vorgang, wenn der vorige endet: FEZ = FAZ + Dauer, und FAZ = FEZ des Vorgängers.\n• A: 0 + {dauerA} = {s1} Tage.\n• B: {s1} + {dauerB} = {s2} Tage.\n• C: {s2} + {dauerC} = {s3} Tage. Das ist zugleich die Projektdauer.\n• Alle drei Vorgänge liegen auf dem kritischen Pfad, ihr Gesamtpuffer ist 0.\n• Typischer Fehler: Wer bei C nur die eigene Dauer einträgt, erhält {dauerC} statt {s3} Tage.\nMerke: In einer Kette addieren sich alle Dauern zur Projektdauer.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärts- und Rückwärtsrechnung",
+    "tipp": "In einer Kette ohne Lücken beginnt jeder Vorgang genau dann, wenn der vorige endet. Welche Zahl nimmst du also jeweils mit?",
     "variablen": {
       "dauerA": {
         "min": 2,
@@ -5505,6 +5506,7 @@
     "erklaerungKurz": "GP = SEZ − FEZ = {s2} − {s1} = {s3} Tage; FP = FAZ des Nachfolgers − FEZ = {faz+d+fp} − {s1} = {s4} Tage.",
     "erklaerungLang": "Beide Puffer gehen vom FEZ aus. Der Gesamtpuffer misst bis zum spätesten, der freie Puffer bis zum frühesten Anfang des Nachfolgers.\n• Schritt 1: FEZ = {faz} + {d} = {s1}.\n• Schritt 2: Der Nachfolger muss spätestens an Tag {s2} anfangen, also SEZ = {s2}.\n• Schritt 3: GP = {s2} − {s1} = {s3} Tage. So weit darf sich der Vorgang verschieben, ohne das Projektende zu gefährden.\n• Schritt 4: FP = {faz+d+fp} − {s1} = {s4} Tage. So weit darf er sich verschieben, ohne den frühesten Anfang des Nachfolgers zu stören.\n• Typischer Fehler: Wer auch beim freien Puffer den SAZ des Nachfolgers nimmt, erhält {s3} statt {s4} Tage.\nMerke: Gesamtpuffer schützt das Projektende, freier Puffer den Nachfolger.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "tipp": "Beide Puffer rechnest du vom frühesten Ende aus. Der eine blickt auf den spätesten, der andere auf den frühesten Anfang des Nachfolgers.",
     "variablen": {
       "faz": {
         "min": 2,
@@ -5576,6 +5578,7 @@
     "erklaerungKurz": "{pt} × 8 h × {satz} EUR/h = {s2} EUR; + {material} EUR = {s3} EUR; mit {risiko} % Zuschlag {s4} EUR; Rest {s5} EUR.",
     "erklaerungLang": "Ein Vorhaben ist finanziell machbar, wenn die geplanten Gesamtkosten samt Risikozuschlag ins Budget passen.\n• Schritt 1: {pt} Personentage × 8 h = {s1} h.\n• Schritt 2: {s1} h × {satz} EUR/h = {s2} EUR Personalkosten.\n• Schritt 3: {s2} EUR + {material} EUR = {s3} EUR.\n• Schritt 4: {s3} EUR × {1+risiko/100|2} = {s4} EUR mit Risikozuschlag.\n• Schritt 5: {budget} EUR − {s4} EUR = {s5} EUR bleiben übrig, das Vorhaben passt ins Budget.\n• Typischer Fehler: Wer Personentage direkt mit dem Stundensatz malnimmt, erhält {pt*satz} statt {s2} EUR Personalkosten.\nMerke: Erst Personentage in Stunden umrechnen, dann mit dem Stundensatz multiplizieren.",
     "verweis": "Modul 01, Abschnitt 1.2 Machbarkeit & Kalkulation",
+    "tipp": "Der Risikozuschlag gilt für Personal und Material zusammen, also erst addieren. Ziehe das Ergebnis am Ende vom Budget ab.",
     "variablen": {
       "budget": {
         "min": 24000,
@@ -5795,6 +5798,7 @@
     "erklaerungKurz": "Bei überlappenden Vorgängen wird die Überlappung von der Summe der Einzeldauern abgezogen; nachfolgende, nicht überlappende Vorgänge werden addiert.",
     "erklaerungLang": "Vorgang 2 startet vor dem Ende von Vorgang 1, darum wird die Überlappung abgezogen.\n• Start von Vorgang 2: {dauer1} − {ueberlappung} = {s1} Tage nach Projektbeginn.\n• Ende von Vorgang 2: {s1} + {dauer2} = {s2} Tage.\n• Ende von Vorgang 3 und damit Projektdauer: {s2} + {dauer3} = {s3} Tage.\n• Typischer Fehler: Wer die Überlappung vergisst, erhält {dauer1+dauer2+dauer3} statt {s3} Tage.\nMerke: Gesamtdauer = Summe der Dauern − Überlappung.",
     "verweis": "Modul 01, Abschnitt 1.1 – Gantt-Diagramm",
+    "tipp": "Zeichne die Balken untereinander auf eine Zeitachse. Bei einer Überlappung beginnt der zweite Balken, bevor der erste zu Ende ist.",
     "variablen": {
       "dauer1": {
         "min": 8,
@@ -7403,6 +7407,7 @@
     "erklaerungKurz": "Rückwärts gilt SAZ = SEZ − Dauer. B darf bis Tag 7 fertig werden und spätestens bei 4 beginnen, alle anderen Vorgänge haben keinen Spielraum.",
     "erklaerungLang": "Die Rückwärtsrechnung beginnt beim letzten Vorgang mit der Projektdauer.\n• E: SEZ = 10, SAZ = 10 − 1 = 9. D: SEZ = 9, SAZ = 9 − 2 = 7.\n• B und C müssen fertig sein, wenn D spätestens beginnt: SEZ = 7. Daraus folgt für B: SAZ = 7 − 3 = 4, für C: SAZ = 7 − 5 = 2.\n• A hat zwei Nachfolger. Es zählt der kleinere SAZ, also 2 (C): SEZ = 2, SAZ = 0.\n• Typischer Fehler: bei A den größeren SAZ nehmen (4 von B). Dann käme C zu spät.\nMerke: Vorwärts zählt das größte FEZ, rückwärts das kleinste SAZ.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "tipp": "Beginne beim letzten Vorgang: Sein spätestes Ende ist das Projektende. Bei mehreren Nachfolgern zählt der kleinste SAZ.",
     "wichtigkeit": {
       "ap1": 3,
       "ap2": 1,
@@ -7522,6 +7527,7 @@
     "erklaerungKurz": "B hat 3 Tage Gesamtpuffer, aber 0 Tage freien Puffer, weil C direkt anschließt. C hat 3 und 3, E hat 4 und 4, alle anderen haben 0.",
     "erklaerungLang": "Gesamtpuffer (GP) und freier Puffer (FP) sind hier bei einem Vorgang verschieden.\n• GP = SAZ − FAZ: B 5 − 2 = 3, C 8 − 5 = 3, E 6 − 2 = 4; A, D und F haben 0.\n• FP = kleinstes FAZ der Nachfolger − eigenes FEZ: B 5 − 5 = 0, C 10 − 7 = 3, E 10 − 6 = 4.\n• B darf sich also um 3 Tage verschieben, ohne das Projektende zu gefährden, verschiebt dabei aber C.\n• B und C teilen sich diese 3 Tage: Verbraucht B sie, bleibt für C nichts übrig.\nMerke: Der Gesamtpuffer schützt das Projektende, der freie Puffer den nächsten Vorgang.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "tipp": "Gesamtpuffer = SAZ minus FAZ. Freier Puffer = kleinster FAZ der Nachfolger minus FEZ. Ohne Nachfolger zählt das Projektende.",
     "wichtigkeit": {
       "ap1": 3,
       "ap2": 1,
@@ -7603,6 +7609,7 @@
     "erklaerungKurz": "A, B und C beginnen bei 0. D wartet auf A (10), E auf D (11). Kritisch ist A–D–E–F mit 14 Tagen.",
     "erklaerungLang": "Ein Netzplan darf mehrere Startvorgänge haben; jeder beginnt mit FAZ = 0.\n• A 0–10, B 0–2, C 0–4.\n• D wartet auf A und B: größtes FEZ ist 10, also 10–11.\n• E wartet auf C (4) und D (11), also 11–13; F folgt 13–14.\n• Der längste Weg ist A–D–E–F: 10 + 1 + 2 + 1 = 14 Tage.\n• Typischer Fehler: B und C hintereinander nach A einplanen, obwohl sie keinen Vorgänger haben.\nMerke: Ohne Vorgänger beginnt ein Vorgang bei 0.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "tipp": "Drei Vorgänge haben keinen Vorgänger, sie starten also gleich. Bei zwei Vorgängern wartet ein Vorgang auf den, der später fertig wird.",
     "wichtigkeit": {
       "ap1": 3,
       "ap2": 1,
@@ -7688,6 +7695,7 @@
     "erklaerungKurz": "Neu ist A–C–E–F kritisch, die Projektdauer steigt von 10 auf 11 Tage. B und D haben jetzt 1 Tag Gesamtpuffer.",
     "erklaerungLang": "Eine Verzögerung verlängert das Projekt nur um den Teil, den der Puffer nicht auffängt.\n• Vorwärts: A 0–2, B 2–6, D 6–9, C 2–8, E 8–10, F 10–11.\n• Vorher endete der Weg über C und E schon bei 7, der Weg über B und D bei 9. C hatte also 2 Tage Puffer.\n• Von 3 Tagen Verzögerung fängt der Puffer 2 auf, 1 Tag bleibt: 10 + 1 = 11 Tage.\n• Der kritische Pfad wechselt zu A–C–E–F; B und D haben nun 1 Tag Gesamtpuffer.\n• Typischer Fehler: die 3 Tage einfach addieren und 13 Tage nennen.\nMerke: Nach jeder Änderung den kritischen Pfad neu bestimmen.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "tipp": "Rechne vorwärts bis zum Ende und dann rückwärts. Kritisch ist, wer keinen Puffer hat; das kann ein anderer Weg sein als vorher.",
     "wichtigkeit": {
       "ap1": 3,
       "ap2": 1,
@@ -7766,6 +7774,7 @@
     "erklaerungKurz": "Kritisch ist A–B–E mit 10 Stunden. C hat 2 Stunden Gesamtpuffer und 0 freien Puffer, D hat 2 und 2.",
     "erklaerungLang": "Vollständiger Netzplan: vorwärts, rückwärts, dann die Puffer.\n• Vorwärts: A 0–1, B 1–8, C 1–3, D 3–6, E 8–10; E wartet auf B (8), nicht auf D (6).\n• Rückwärts: E 8–10, B 1–8, D 5–8, C 3–5, A 0–1; bei A zählt der kleinere SAZ, also 1 von B.\n• Gesamtpuffer: C 3 − 1 = 2, D 5 − 3 = 2, sonst 0.\n• Freier Puffer: C 3 − 3 = 0, weil D sofort folgt; D 8 − 6 = 2.\nMerke: Hängen zwei Vorgänge mit Puffer hintereinander, hat oft nur der letzte freien Puffer.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "tipp": "Erst vorwärts (größtes FEZ der Vorgänger), dann rückwärts (kleinster SAZ der Nachfolger). Die Puffer kommen ganz zum Schluss.",
     "wichtigkeit": {
       "ap1": 3,
       "ap2": 1,
@@ -7922,6 +7931,7 @@
     "erklaerungKurz": "B und C folgen auf A, D auf B, E auf C und D, F auf E. Die Schulung beginnt an Tag 9, weil der Pilottest bis Tag 8 dauert.",
     "erklaerungLang": "Die Signalwörter im Text nennen die Abhängigkeiten: „danach“, „mit dem fertigen Paket“, „braucht“, „zuletzt“.\n• A läuft Tag 1–2. B (Tag 3–5) und C (Tag 3–6) starten gleichzeitig.\n• D hängt nur am Paket: Tag 6–8.\n• E wartet auf C (Ende Tag 6) und D (Ende Tag 8), also Tag 9–10; F folgt an Tag 11.\n• Typischer Fehler: bei E auch B ankreuzen. B ist nur über D verbunden, also kein direkter Vorgänger.\nMerke: Direkter Vorgänger ist nur, worauf ein Vorgang unmittelbar wartet.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "tipp": "Suche im Text zu jedem Vorgang, was dafür fertig sein muss. Ein Balken mit d Tagen endet an Starttag plus d minus 1.",
     "wichtigkeit": {
       "ap1": 3,
       "ap2": 1,
@@ -8004,6 +8014,7 @@
     "erklaerungKurz": "B: Tag 3 bis 8, D: 9 bis 10, C: 3 bis 7, E: 8 bis 10. Die Freigabe bleibt an Tag 11, der Puffer von 2 Tagen ist aufgebraucht.",
     "erklaerungLang": "Ob sich das Projektende verschiebt, zeigt erst der neu gezeichnete Plan.\n• A läuft Tag 1–2, danach starten B (Tag 3–8) und C (Tag 3–7).\n• D folgt auf B: Tag 9–10. E folgt auf C: Tag 8–10.\n• F wartet auf D und E, die beide an Tag 10 enden, und bleibt an Tag 11.\n• Vorher endete D schon an Tag 8. Diese 2 Tage Puffer sind jetzt verbraucht; jeder weitere Tag verschiebt die Freigabe.\n• Typischer Fehler: die 2 Tage einfach zum Ende addieren und Tag 13 nennen.\nMerke: Eine Verzögerung wirkt erst, wenn der Puffer aufgebraucht ist.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "tipp": "Zeichne beide Wege bis zur Freigabe getrennt ein. Die Freigabe richtet sich nach dem Weg, der später fertig wird.",
     "wichtigkeit": {
       "ap1": 3,
       "ap2": 1,
@@ -8097,6 +8108,7 @@
     "erklaerungKurz": "B: Woche 3 bis 6, C: 3 bis 5, D: 6 bis 10, E: 7, F: 11 bis 12, G: 13. F wartet auf die Programmierung, nicht auf die Texte.",
     "erklaerungLang": "Zwei Zweige laufen nebeneinander und treffen sich bei F.\n• Zweig 1: B Woche 3–6, danach E in Woche 7.\n• Zweig 2: C Woche 3–5, danach D Woche 6–10.\n• F braucht beide Zweige: Das spätere Ende ist Woche 10, also läuft F Woche 11–12, G folgt in Woche 13.\n• Die Texte sind 3 Wochen früher fertig als nötig, dieser Zweig hat also Puffer.\n• Typischer Fehler: E erst nach D einplanen, obwohl E nur an B hängt.\nMerke: Jeden Zweig einzeln durchrechnen, dann das spätere Ende nehmen.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "tipp": "Ende = Start plus Dauer minus 1. Hat ein Vorgang zwei Vorgänger, zählt der, der später fertig ist.",
     "wichtigkeit": {
       "ap1": 3,
       "ap2": 1,
@@ -8180,6 +8192,7 @@
     "erklaerungKurz": "C folgt auf A und B, D nur auf B, E auf C und D, F auf E. Der Funktionstest läuft in den Stunden 8 bis 9, die Freigabe in Stunde 10.",
     "erklaerungLang": "Zuerst die Abhängigkeiten aus dem Text lesen, dann die Balken eintragen.\n• A (Stunde 1–3) und B (Stunde 1) haben keinen Vorgänger.\n• C braucht Sicherung und Server, also Stunde 4–7.\n• D braucht nur den Server und läuft schon in Stunde 2–3.\n• E wartet auf C (Ende Stunde 7) und D (Ende Stunde 3): Stunde 8–9; F folgt in Stunde 10.\n• Typischer Fehler: D erst nach A einplanen. Die Rechte hängen nicht an der Sicherung.\nMerke: Nicht jeder Vorgang wartet auf alle früheren.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "tipp": "Achte im Text auf „sobald“ und „nach“: Sie nennen, worauf genau jeder Vorgang wartet. Ende = Start plus Dauer minus 1.",
     "wichtigkeit": {
       "ap1": 3,
       "ap2": 1,
@@ -8663,6 +8676,7 @@
     "erklaerungKurz": "Direkte Vorgänger: B und C folgen auf A, D auf B und C, E auf D. Die Server können erst an Tag 8 eingebaut werden, weil die Verkabelung bis Tag 7 dauert.",
     "erklaerungLang": "Wer mehrere Vorgänger hat, startet nach dem längsten Zweig.\n• Direkte Vorgänger: B und C folgen auf A, D auf B und C, E auf D.\n• A läuft Tag 1–3, B Tag 4–5, C Tag 4–7: Strom und Verkabelung laufen parallel.\n• D beginnt erst an Tag 8, weil die Verkabelung bis Tag 7 dauert; D läuft Tag 8–9, E am Tag 10.\nMerke: Parallele Vorgänge, aber der Nachfolger wartet auf den längsten.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "tipp": "Lies heraus, was gleichzeitig laufen darf und worauf der Einbau wartet. Ein Balken endet an Starttag plus Dauer minus 1.",
     "wichtigkeit": {
       "ap1": 3,
       "ap2": 1,
@@ -8740,6 +8754,7 @@
     "erklaerungKurz": "Ende = Start + Dauer − 1, der Nachfolger startet am Tag nach dem spätesten Ende seiner Vorgänger. D wartet auf B (Ende Tag 6), nicht auf C (Ende Tag 5).",
     "erklaerungLang": "Im Balkenplan beginnt ein Vorgang erst, wenn alle seine Vorgänger beendet sind – das späteste Ende zählt.\n• A läuft Tag 1–2, B Tag 3–6 und C Tag 3–5, weil beide erst nach A starten.\n• D hat zwei Vorgänger: B endet an Tag 6, C schon an Tag 5. D startet deshalb an Tag 7 und läuft bis Tag 8.\n• E folgt am Tag 9. Ende = Start + Dauer − 1.\nMerke: Der Nachfolger richtet sich nach dem spätesten Ende seiner Vorgänger.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "tipp": "Der Starttag zählt schon mit: Ende = Start plus Dauer minus 1. Bei zwei Vorgängern zählt der spätere.",
     "wichtigkeit": {
       "ap1": 3,
       "ap2": 1,
@@ -8806,6 +8821,7 @@
     "erklaerungKurz": "A 0–4, B 4–10, C 4–7; D beginnt nach dem späteren Vorgänger B bei 10 und endet bei 12. Projektdauer 12 Stunden.",
     "erklaerungLang": "Beim Vorwärtsrechnen gilt FEZ = FAZ + Dauer, und FAZ ist das größte FEZ aller Vorgänger.\n• A läuft 0–4; B (6 Std.) 4–10 und C (3 Std.) 4–7 starten gleichzeitig.\n• D hat zwei Vorgänger und beginnt beim späteren Ende, also bei 10 (B), und endet bei 12.\n• Die Projektdauer ist das FEZ des letzten Vorgangs: 12 Stunden.\nMerke: Vorwärts zählt immer der längste Weg.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "tipp": "FEZ = FAZ plus Dauer. Bei zwei Vorgängern ist der FAZ das größere ihrer FEZ. Die Projektdauer steht beim letzten Vorgang.",
     "wichtigkeit": {
       "ap1": 3,
       "ap2": 1,
@@ -8999,6 +9015,7 @@
     "erklaerungKurz": "Vorwärts: FEZ = FAZ + Dauer, FAZ = größtes FEZ der Vorgänger. Rückwärts: SAZ = SEZ − Dauer, SEZ = kleinstes SAZ der Nachfolger. GP = SAZ − FAZ; kritisch ist A–B–D–E mit 10 Tagen, C hat 2 Tage Puffer.",
     "erklaerungLang": "Netzplan: erst vorwärts rechnen (FAZ, FEZ), dann rückwärts (SAZ, SEZ), danach der Puffer.\n• Vorwärts: A 0–2, B 2–7, C 2–5, D 7–9, E 9–10; FAZ von D ist das größte FEZ der Vorgänger (B mit 7).\n• Rückwärts: E SEZ 10; D SAZ 7; B SAZ 2; C SEZ 7, SAZ 4. GP = SAZ − FAZ: C hat 2 Tage Puffer, alle anderen 0.\n• Kritischer Pfad (GP = 0): A–B–D–E, Projektdauer 10 Tage.\nMerke: Der kritische Pfad ist der Weg ohne Puffer und bestimmt die Projektdauer.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "tipp": "Vorwärts zählt bei mehreren Vorgängern der größte Wert, rückwärts bei mehreren Nachfolgern der kleinste. GP = SAZ minus FAZ.",
     "wichtigkeit": {
       "ap1": 3,
       "ap2": 1,
@@ -9213,6 +9230,7 @@
     "erklaerungKurz": "Erst die Schulung je Standort, dann für drei Standorte, dann Lizenz und Einrichtung dazu.",
     "erklaerungLang": "Mehrstufige Kostenrechnung: erst die Teilbeträge, dann die Summe.\n• Schulung je Standort: 6 · 300 € = 1.800 €.\n• Für drei Standorte: 1.800 € · 3 = 5.400 €.\n• Dazu Lizenz und Einrichtung: 3.600 € + 5.400 € + 1.800 € = 10.800 €.\n• Typischer Fehler: Wer nur einen Standort rechnet, erhält 7.200 € statt 10.800 €.\nMerke: Erst die Teilposten ausrechnen, dann alles zur Gesamtsumme addieren.",
     "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
+    "tipp": "Trenne, was je Person anfällt und was nur einmal. Die Personen zuerst je Standort, dann für alle Standorte rechnen.",
     "wichtigkeit": {
       "ap1": 3,
       "ap2": 0,

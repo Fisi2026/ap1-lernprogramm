@@ -1587,6 +1587,7 @@
     "erklaerungKurz": "{watt} W x {stunden} h = {s1} Wh = {s2} kWh; x {preisCent/100|2} EUR = {s3|2} EUR.",
     "erklaerungLang": "So rechnest du die jährlichen Energiekosten:\n• Schritt 1: {watt} W × {stunden} h = {s1} Wh pro Jahr.\n• Schritt 2: {s1} Wh ÷ 1.000 = {s2} kWh pro Jahr.\n• Schritt 3: {s2} kWh × {preisCent/100|2} EUR/kWh = {s3|2} EUR pro Jahr.\n• Typischer Fehler: Wer nicht durch 1.000 teilt, erhält das Tausendfache: {s3*1000|2} EUR.\nMerke: Energie = Leistung × Zeit; der Strompreis gilt je Kilowattstunde.",
     "verweis": "Modul 03, Abschnitt 3.3 – Energieeffizienz & Betriebskosten",
+    "tipp": "Watt mal Stunden ergibt Wattstunden. Der Strompreis gilt aber je Kilowattstunde, also vorher umrechnen.",
     "variablen": {
       "watt": {
         "min": 100,
@@ -1755,6 +1756,7 @@
     "erklaerungKurz": "{istk} − {sollk} = {s1} EUR; {s1} ÷ {sollk} × 100 = {s2|1} % Abweichung.",
     "erklaerungLang": "Die Abweichung ist Ist minus Soll, die Quote bezieht sie auf die Sollkosten.\n• Schritt 1: {istk} EUR − {sollk} EUR = {s1} EUR absolute Abweichung.\n• Schritt 2: {s1} EUR ÷ {sollk} EUR × 100 = {s2|1} % prozentuale Abweichung.\n• Typischer Fehler: Wer Istkosten durch Sollkosten teilt, erhält {istk/sollk*100|1} %. Das ist das Verhältnis zu den Sollkosten, nicht die Abweichung.\nMerke: Erst die absolute Abweichung, dann die Quote – und immer bezogen auf die SOLL-Kosten. Das Vorzeichen sagt die Richtung: positiv = Kostenüberschreitung, negativ = Unterschreitung.",
     "verweis": "Modul 07, Abschnitt 7.7 – Soll-Ist-Vergleich & Nachkalkulation",
+    "tipp": "Abweichung = Ist minus Soll, sie darf auch negativ sein. Für die Prozentzahl teilst du immer durch die Sollkosten.",
     "variablen": {
       "sollk": {
         "min": 18000,

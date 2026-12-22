@@ -4560,6 +4560,7 @@
     "erklaerungKurz": "A = {s1|2} Punkte, B = {s2|2} Punkte; B liegt mit {s3|2} Punkten vorn.",
     "erklaerungLang": "Der Gesamtnutzwert ist die Summe aller Teilnutzwerte, also Punkte × Gewichtung je Kriterium.\n• Lösung A: {ap} × 0,20 + {af} × {gf/100|2} + {as} × {(80-gf)/100|2} = {ap*0.2|2} + {af*gf/100|2} + {as*(80-gf)/100|2} = {s1|2} Punkte.\n• Lösung B: 6 × 0,20 + {bf} × {gf/100|2} + {bs} × {(80-gf)/100|2} = 1,20 + {bf*gf/100|2} + {bs*(80-gf)/100|2} = {s2|2} Punkte.\n• Vorsprung: {s2|2} − {s1|2} = {s3|2} Punkte, Lösung B ist die bessere Wahl. Ihr schwächerer Preis zählt nur zu 20 %.\n• Typischer Fehler: Wer die Punkte ohne Gewichtung addiert, erhält {ap+af+as} zu {6+bf+bs} und damit {6+bf+bs-ap-af-as} statt {s3|2} Punkte Vorsprung.\nMerke: Erst jede Punktzahl gewichten, dann addieren.",
     "verweis": "Modul 02, Abschnitt 2.5 Nutzwertanalyse durchführen",
+    "tipp": "Rechne jede Lösung für sich: Punkte mal Gewicht als Dezimalzahl, dann addieren. Prüfe vorher, ob die Gewichte zusammen 100 % ergeben.",
     "variablen": {
       "gf": {
         "min": 40,
@@ -4636,6 +4637,7 @@
     "erklaerungKurz": "Skonto {s1} EUR − Kreditzinsen {s3|2} EUR = {s4|2} EUR Vorteil: Skonto lohnt sich trotz Kredit.",
     "erklaerungLang": "Skonto lohnt sich, wenn der Skontobetrag höher ist als die Zinsen für die Tage, um die früher gezahlt wird.\n• Schritt 1: {r} EUR × {k/100|2} = {s1} EUR Skonto.\n• Schritt 2: {r} EUR − {s1} EUR = {s2} EUR Zahlbetrag und Kredit.\n• Schritt 3: {s2} EUR × {z/100|2} × 20 ÷ 360 ≈ {s3|2} EUR Zinsen.\n• Schritt 4: {s1} EUR − {s3|2} EUR = {s4|2} EUR Vorteil.\n• Typischer Fehler: Wer die Zinsen für ein ganzes Jahr ansetzt, erhält {s2*z/100|2} statt {s3|2} EUR und verzichtet fälschlich auf das Skonto.\nMerke: Der Kredit läuft nur vom Skontotag bis zum Zahlungsziel, hier 30 − 10 = 20 Tage.",
     "verweis": "Modul 02, Abschnitt 2.1 – Zahlungsbedingungen lesen und Skonto bewerten",
+    "tipp": "Der Kredit muss nur den Betrag nach Skonto decken. Zinsen = Kredit mal Zinssatz mal Tage geteilt durch 360.",
     "variablen": {
       "r": {
         "min": 6000,
@@ -4702,6 +4704,7 @@
     "erklaerungKurz": "{s1} EUR + {g} % Gewinn = {s3|2} EUR netto; + 19 % Umsatzsteuer = {s5|2} EUR brutto je Stück.",
     "erklaerungLang": "Vom Bezugspreis geht es über den Gewinnzuschlag zum Nettopreis und über die Umsatzsteuer zum Bruttopreis.\n• Schritt 1: {menge*stk} EUR ÷ {menge} Stück = {s1} EUR je Stück.\n• Schritt 2: {s1} EUR × {g/100|2} = {s2|2} EUR Gewinnzuschlag.\n• Schritt 3: {s1} EUR + {s2|2} EUR = {s3|2} EUR netto.\n• Schritt 4: {s3|2} EUR × 0,19 ≈ {s4|2} EUR Umsatzsteuer.\n• Schritt 5: {s3|2} EUR + {s4|2} EUR = {s5|2} EUR brutto.\n• Typischer Fehler: Wer die Umsatzsteuer vom Bezugspreis rechnet, erhält {s3+s1*0.19|2} statt {s5|2} EUR.\nMerke: Gewinn auf den Bezugspreis, Umsatzsteuer auf den Nettoverkaufspreis.",
     "verweis": "Modul 02, Abschnitt 2.1 – Vom Einstandspreis zum Verkaufspreis",
+    "tipp": "Rechne zuerst auf ein Stück herunter. Der Gewinn kommt auf den Bezugspreis, die Umsatzsteuer erst auf den Preis mit Gewinn.",
     "variablen": {
       "menge": {
         "min": 10,
@@ -4768,6 +4771,7 @@
     "erklaerungKurz": "A kostet {s4|2} EUR je Stück, B {b} EUR; A ist um {s5|2} EUR je Stück günstiger, obwohl der Listenpreis höher ist.",
     "erklaerungLang": "Angebote sind erst über den Bezugspreis je Stück vergleichbar, nicht über den Listenpreis.\n• Schritt 1: {m} × {a} EUR = {m*a} EUR; × {1-ra/100|2} = {s1} EUR Zieleinkaufspreis.\n• Schritt 2: {s1} EUR × 0,98 = {s2|2} EUR Bareinkaufspreis.\n• Schritt 3: {s2|2} EUR + {f} EUR Fracht = {s3|2} EUR Bezugspreis.\n• Schritt 4: {s3|2} EUR ÷ {m} ≈ {s4|2} EUR je Stück.\n• Schritt 5: {b} EUR − {s4|2} EUR = {s5|2} EUR Vorteil für A. Bei B ist der Bezugspreis gleich dem Stückpreis.\n• Typischer Fehler: Wer nur die Listenpreise vergleicht, hält B für {a-b} EUR günstiger.\nMerke: Rabatt und Skonto abziehen, Fracht addieren, dann durch die Menge teilen.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
+    "tipp": "Reihenfolge: Listenpreis, Rabatt, Skonto, dann Fracht. Die Fracht gilt für die ganze Lieferung, also erst am Ende durch die Stückzahl teilen.",
     "variablen": {
       "m": {
         "min": 20,
@@ -5658,6 +5662,7 @@
     "erklaerungKurz": "Skonto = 3 % von 5.000 = 150. Zahlbetrag = 5.000 − 150 = 4.850 EUR.",
     "erklaerungLang": "Skonto ist ein Preisnachlass für schnelle Zahlung.\n• Skontobetrag = Rechnungsbetrag × Skontosatz = 5.000 × 3 % = 150 EUR.\n• Zahlbetrag = Rechnungsbetrag − Skontobetrag = 5.000 − 150 = 4.850 EUR.\n• Typischer Fehler: Wer 3 % als 0,3 statt 0,03 rechnet, erhält 1.500 statt 150 EUR Skonto.\nMerke: Skonto lohnt sich fast immer – der auf das Jahr hochgerechnete Zinsvorteil ist sehr hoch.",
     "verweis": "Modul 02, Abschnitt 2.1 – Skontobetrag und Zahlbetrag",
+    "tipp": "Skontobetrag = Rechnungsbetrag mal Skontosatz geteilt durch 100. Überlege, ob dieser Betrag dazukommt oder abgeht.",
     "wissenspunkt": {
       "id": "M02-skonto",
       "naehe": "kern"
@@ -5833,6 +5838,7 @@
     "erklaerungKurz": "Bezugspreis/Stück = 1.750 ÷ 250 = 7,00. + 20 % Aufschlag: 7,00 × 1,20 = 8,40 EUR.",
     "erklaerungLang": "Vom Bezugspreis zum Verkaufspreis je Stück.\n• Bezugspreis je Stück = Gesamt-Bezugspreis ÷ Bestellmenge = 1.750 ÷ 250 = 7,00 EUR.\n• Verkaufspreis mit Gewinn-/Handlungskostenaufschlag: 7,00 × (1 + 20 %) = 7,00 × 1,20 = 8,40 EUR netto.\n• Typischer Fehler: Wer 7,00 durch 0,80 teilt, rechnet 20 % vom Verkaufspreis und erhält 8,75 statt 8,40 EUR.\nMerke: Auf den Nettopreis kommt im Verkauf noch die Umsatzsteuer.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugspreis je Stück und Verkaufspreis",
+    "tipp": "Stückpreis = Gesamtpreis geteilt durch Menge. Der Aufschlag rechnet sich vom Bezugspreis je Stück, nicht vom Gesamtpreis.",
     "wissenspunkt": {
       "id": "M02-verkaufspreis",
       "naehe": "kern"
@@ -6342,6 +6348,7 @@
     "erklaerungKurz": "Nutzwert = Summe aus Gewicht mal Punkten: A 0,4·7 + 0,6·8 = 7,6; B 0,4·9 + 0,6·5 = 6,6.",
     "erklaerungLang": "Die Nutzwertanalyse gewichtet jedes Kriterium und addiert die Teilnutzen.\n• Nutzwert = Summe aus Gewicht mal Punkten: Laser A 0,4 · 7 + 0,6 · 8 = 2,8 + 4,8 = 7,6.\n• Tinte B: 0,4 · 9 + 0,6 · 5 = 3,6 + 3,0 = 6,6.\n• Der höhere Gesamtnutzwert gewinnt: Laser A wird gekauft, Tinte B nicht.\n• Typischer Fehler: Wer die Gewichte vertauscht (60 % Kosten, 40 % Qualität), erhält für beide Drucker 7,4 und kann nicht entscheiden.\nMerke: Gewicht mal Punkte, summieren, dann den höchsten Nutzwert wählen.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
+    "tipp": "Je Gerät: Punkte mal Gewicht als Dezimalzahl, dann zusammenzählen. Bei der Empfehlung vergleichst du nur die beiden Summen.",
     "wichtigkeit": {
       "ap1": 3,
       "ap2": 0,
@@ -6402,6 +6409,7 @@
     "erklaerungKurz": "Teilnutzwert = Punkte × Gewichtung: 2,8 + 3,15 + 1,5 = 7,45 Gesamtnutzwert.",
     "erklaerungLang": "Nutzwertanalyse: Jedes Kriterium bekommt einen Teilnutzwert, die Summe ist der Gesamtnutzwert.\n• Teilnutzwert = Punkte · Gewichtung.\n• Preis: 7 · 0,40 = 2,8.\n• Leistung: 9 · 0,35 = 3,15.\n• Service: 6 · 0,25 = 1,5.\n• Gesamtnutzwert: 2,8 + 3,15 + 1,5 = 7,45.\n• Typischer Fehler: Wer ohne Gewichtung nur den Durchschnitt der Punkte bildet, erhält 7,33 statt 7,45.\nMerke: Die Gewichtungen ergeben zusammen 100 % (40 + 35 + 25); das Angebot mit dem höchsten Gesamtnutzwert schneidet am besten ab.",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
+    "tipp": "Teilnutzwert = Punkte mal Gewichtung als Dezimalzahl. Kontrolle: Die drei Gewichte ergeben zusammen 100 %.",
     "wissenspunkt": {
       "id": "M02-nutzwert-rechnen",
       "naehe": "kern"
@@ -6451,6 +6459,7 @@
     "erklaerungKurz": "Erst den Rabatt abziehen, dann vom verminderten Preis das Skonto.",
     "erklaerungLang": "Rabatt und Skonto werden nacheinander abgezogen, jeweils vom verminderten Preis.\n• Rabatt: 10 % von 2.000 € = 200 €, also 2.000 € − 200 € = 1.800 € (= 2.000 € · 0,90).\n• Skonto: 2 % von 1.800 € = 36 €, also 1.800 € − 36 € = 1.764 € (= 1.800 € · 0,98).\n• Typischer Fehler: Wer beide Prozentsätze addiert (12 %), erhält 1.760 € statt 1.764 €.\nMerke: Zuerst Rabatt, dann Skonto vom rabattierten Preis.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
+    "tipp": "Achte auf die Reihenfolge: Das Skonto bezieht sich auf den schon verminderten Preis, nicht auf den Listenpreis. Prozente nicht addieren.",
     "wichtigkeit": {
       "ap1": 3,
       "ap2": 0,
