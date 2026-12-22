@@ -39,3 +39,8 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Rechenassistent ohne `dezimalen`** (M07-760): Dann gilt eine Toleranz von 0,01, also zwei Nachkommastellen. Zeigt die Erklärung nur eine, wird richtig Gerundetes abgelehnt. Rundung in den Schritttext und `dezimalen` setzen. Poolweit gemessen (F103): offen sind M03-532, M03-950 und M03-952 (Schritt 3, Rundung nicht genannt), dort in T01 bis T05.
 - **Frage setzt eine andere voraus** (M07-717): „eines der gemieteten Geräte“. Jede Frage erscheint einzeln.
 - **Beispiel in Anführungszeichen neben einem Paragrafen** (M07-110): gilt als Gesetzeszitat und macht `check.sh` rot. Nach Änderungen mit „§“ `node tools/pool_query.js zitate` laufen lassen; `pruef_push.sh` prüft das nicht mit.
+- **Die Bewertung verlangt etwas, das die Frage nicht nennt** (M08-111, M08-328): Jede Pflichtgruppe in `schluesselbegriffe` gegen den Fragetext halten; fehlt der Auftrag, die Frage ergänzen. Für P01 bis P08.
+- **Merksatz mit „immer“, „nie“, „alle“** (M08-305, M08-310, M08-112): Ausnahme im Gesetz suchen. Beim Tarif ist es die Öffnungsklausel (§ 4 Abs. 3 TVG).
+- **HGB alter Stand** (M08-311): Seit 1.1.2024 müssen Kommanditisten außergewöhnlichen Geschäften zustimmen (§§ 164, 116 Abs. 2 HGB), das Widerspruchsrecht ist überholt.
+- **„Meist 2 bis 3 Abmahnungen“** (M08-203, M08-604): Eine feste Zahl gibt es nicht. Suchweg: `zweite Abmahnung|mehrere Abmahnungen`.
+- **Zwei gleichwertige Etiketten in der Zuordnung** (M08-607): „Betriebsrat“ und „Betriebsrat (JAV nur indirekt)“ nebeneinander werten Richtiges als falsch.

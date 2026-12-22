@@ -879,7 +879,7 @@ eintragungsfähig.
 - **Fehlender Zusatz:** Ein Name ohne Rechtsformzusatz ist für keine Rechtsform eintragungsfähig.
 
 Zwei **Gestaltungsalternativen** für einen Einzelkaufmann Mustermann im IT-Service: Personenfirma mit sachlichem Zusatz
-(Mustermann IT-Service e.K.) oder Sach-/Fantasiefirma ohne wertende Aussage (Mustermann Systemhaus e.K.).
+(Mustermann IT-Service e.K.) oder Fantasiefirma ohne wertende Aussage (NordIT e.K.).
 
 ### Das Handelsregister und der Registerauszug
 
@@ -1051,9 +1051,9 @@ Leitgedanke: **Wer das Risiko trägt, entscheidet – wer nur Geld gibt, kontrol
 | **Haftung** | unbeschränkt, unmittelbar, mit Privatvermögen | nur bis zur im Register eingetragenen **Hafteinlage** (§ 171 HGB); nach voller Leistung keine weitere Haftung |
 | **Geschäftsführung** | ja | **ausgeschlossen** (§ 164 HGB) |
 | **Vertretung nach außen** | ja – nur er kann die KG verpflichten | **keine Vertretungsmacht** |
-| **Rechte trotzdem** | – | **Widerspruchsrecht** bei außergewöhnlichen Geschäften, **Kontrollrecht** (Einsicht in den Jahresabschluss, § 166 HGB), Mitwirkung bei Grundlagengeschäften |
+| **Rechte trotzdem** | – | **Zustimmungsrecht** bei außergewöhnlichen Geschäften (§§ 164, 116 Abs. 2 HGB), **Kontrollrecht** (Einsicht in den Jahresabschluss, § 166 HGB), Mitwirkung bei Grundlagengeschäften |
 
-**Einsatzfall:** Ein unternehmerisch führender Gesellschafter will Kapital aufnehmen, ohne Mitsprache und Mithaftung abzugeben.
+**Einsatzfall:** Ein unternehmerisch führender Gesellschafter will Kapital aufnehmen, ohne dass die Geldgeber die Geschäfte führen oder unbeschränkt mithaften.
 Bei der **GmbH & Co. KG** ist eine GmbH Komplementärin; formal haftet der Komplementär weiter unbeschränkt – aber nur mit dem
 Gesellschaftsvermögen der GmbH.
 
@@ -1196,7 +1196,7 @@ Naheliegend ist die **UG (haftungsbeschränkt)**: ab 1 EUR gründbar, Haftung au
 - **Allein gründen ≠ unbeschränkt haften** (Ein-Personen-GmbH).
 - **AG: Vorstand leitet, Aufsichtsrat überwacht, Hauptversammlung der Aktionäre.**
 - **Kapitalerhöhung = Eigenkapital: kein Zins, keine Tilgung – kostet aber Gewinn und Einfluss.**
-- **Bei Rechtsformfragen ist immer oder nie ein Zeichen für eine falsche Antwort.**
+- **Bei Rechtsformfragen immer oder nie genau prüfen: Meist hängt die Antwort vom Einzelfall ab.**
 
 ### Selbsttest
 
@@ -1208,7 +1208,7 @@ GmbH · AG · KG · e.K. (Einzelunternehmer, volle persönliche Haftung).
 <details>
 <summary>Frage 2: Wie haften der Komplementär und der Kommanditist, und wer führt die Geschäfte?</summary>
 Der **Komplementär** haftet unbeschränkt und persönlich und führt die Geschäfte; der **Kommanditist** haftet nur bis zur
-eingetragenen Hafteinlage, ist von Geschäftsführung und Vertretung ausgeschlossen, hat aber Widerspruchs- und Kontrollrechte.
+eingetragenen Hafteinlage, ist von Geschäftsführung und Vertretung ausgeschlossen, hat aber Zustimmungs- und Kontrollrechte.
 </details>
 
 <details>

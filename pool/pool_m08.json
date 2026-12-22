@@ -690,7 +690,7 @@
       "Falsch: Der Betrieb kann auch nach der Probezeit kündigen, aber nur aus wichtigem Grund."
     ],
     "erklaerungKurz": "Nach Probezeit (BBiG § 22 Abs. 2): Betrieb darf nur aus wichtigem Grund kündigen, schriftlich, begründet. Auszubildende können selbst mit 4 Wochen Frist kündigen, wenn sie die Ausbildung aufgeben oder den Beruf wechseln.",
-    "erklaerungLang": "Nach Ablauf der Probezeit kann der Betrieb nur noch aus wichtigem Grund kündigen.\n• Während der Probezeit (1–4 Monate) können beide Seiten jederzeit fristlos kündigen (§ 22 Abs. 1 BBiG = Berufsbildungsgesetz).\n• Danach greift der Kündigungsschutz.\n• Ein wichtiger Grund kann sein: wiederholtes, unentschuldigtes Fehlen.\n• Ebenso Diebstahl oder Unterschlagung.\n• Ebenso grobe Verstöße gegen die Betriebssicherheit.\n• Ebenso völliges Versagen in der Ausbildung, sofern es sich nicht durch Nachschulung beheben lässt.\n• Die Kündigung muss schriftlich erfolgen und den Grund enthalten – ein einfaches ‚Das passt nicht‘ reicht nicht aus.\n• Der Auszubildende kann mit 4 Wochen Frist kündigen, wenn er die Ausbildung aufgibt oder den Beruf wechselt – anders als im Arbeitsverhältnis OHNE festen Endtermin (§ 22 Abs. 2).\nMerke: Ohne wichtigen Grund und ohne Schriftform ist die Kündigung durch den Betrieb unwirksam.",
+    "erklaerungLang": "Nach Ablauf der Probezeit kann der Betrieb nur noch aus wichtigem Grund kündigen.\n• Während der Probezeit (1–4 Monate) können beide Seiten jederzeit fristlos kündigen (§ 22 Abs. 1 BBiG = Berufsbildungsgesetz).\n• Danach greift der Kündigungsschutz.\n• Ein wichtiger Grund kann sein: wiederholtes, unentschuldigtes Fehlen.\n• Ebenso Diebstahl oder Unterschlagung.\n• Ebenso grobe Verstöße gegen die Betriebssicherheit.\n• Ebenso völliges Versagen in der Ausbildung, sofern es sich nicht durch Nachschulung beheben lässt.\n• Die Kündigung muss schriftlich erfolgen und den Grund enthalten – ein einfaches ‚Das passt nicht‘ reicht nicht aus.\n• Der Auszubildende kann mit 4 Wochen Frist kündigen, wenn er die Ausbildung aufgibt oder den Beruf wechselt (§ 22 Abs. 2 Nr. 2). Einen festen Endtermin wie den 15. oder das Monatsende braucht er dabei nicht, anders als im Arbeitsverhältnis (§ 622 BGB).\nMerke: Fehlt der wichtige Grund, die Schriftform oder die Angabe des Grundes, ist die Kündigung durch den Betrieb unwirksam.",
     "verweis": "Modul 08, Abschnitt 8.4 – Kündigung im Ausbildungsverhältnis (BBiG § 22)"
   },
   {
@@ -710,7 +710,7 @@
     "gebiet": "B3",
     "typ": "dropdown",
     "schwierigkeit": 1,
-    "frage": "Bei der gestreckten Abschlussprüfung (bei FiSi und anderen Berufen) zählt die Abschlussprüfung 1 (AP1) mit ___ % zur Gesamtnote, während die Abschlussprüfung 2 (AP2) mit ___ % einfließt.",
+    "frage": "Bei der gestreckten Abschlussprüfung der Fachinformatiker zählt die Abschlussprüfung 1 (AP1) mit ___ % zur Gesamtnote, während die Abschlussprüfung 2 (AP2) mit ___ % einfließt.",
     "luecken": [
       {
         "optionen": [
@@ -732,7 +732,7 @@
       }
     ],
     "erklaerungKurz": "Gestreckte AP: AP1 zählt 20 %, AP2 zählt 80 %. Dies betont die Abschlussprüfung als Gesamtkompetenzprüfung.",
-    "erklaerungLang": "Bei der gestreckten Abschlussprüfung (Teil 1 und Teil 2) werden beide Prüfungen gewichtet.\n• AP1 wird üblicherweise nach ca. 2/3 der Ausbildung geschrieben und zählt mit 20 % in die Gesamtnote ein (AP = Abschlussprüfung).\n• AP2 am Ende der Ausbildung zählt mit 80 %.\n• Diese Gewichtung bedeutet: Die abschließende Prüfung hat großes Gewicht und prüft die Gesamtkompetenz.\n• Die gestreckte Prüfung gibt es in vielen modernen Ausbildungsberufen (IHK = Industrie- und Handelskammer).\nMerke: Die Berufsschule wird unabhängig davon bewertet.",
+    "erklaerungLang": "Bei der gestreckten Abschlussprüfung (Teil 1 und Teil 2) werden beide Prüfungen gewichtet.\n• AP1 findet im vierten Ausbildungshalbjahr statt und zählt mit 20 % in die Gesamtnote ein (AP = Abschlussprüfung).\n• AP2 am Ende der Ausbildung zählt mit 80 %.\n• Diese Gewichtung bedeutet: Die abschließende Prüfung hat großes Gewicht und prüft die Gesamtkompetenz.\n• Die gestreckte Prüfung gibt es in vielen Ausbildungsberufen; die Gewichtung regelt jede Ausbildungsordnung selbst, bei Mechatronikern sind es z. B. 40 % und 60 % (IHK = Industrie- und Handelskammer).\nMerke: Die Berufsschule wird unabhängig davon bewertet.",
     "verweis": "Modul 08, Abschnitt 8.1 – Gestreckte Abschlussprüfung (Prüfungsordnung Fachinformatiker FiSi)"
   },
   {
@@ -797,7 +797,7 @@
     "frage": "Ein Auszubildender bekommt 2 Tage vor seiner schriftlichen Abschlussprüfung (AP1) vom Betrieb keine Freistellung gewährt, um zu lernen. Ist das rechtlich zulässig? Begründe kurz mit Gesetzen.",
     "musterloesung": "Differenzierte Rechtslage: (1) Für die TEILNAHME an der Prüfung selbst muss der Betrieb freistellen (§ 15 Abs. 1 BBiG). (2) Zusätzlich ist der Auszubildende an dem Arbeitstag freizustellen, der der schriftlichen Abschlussprüfung UNMITTELBAR vorausgeht (§ 15 Abs. 1 Satz 2 Nr. 5 BBiG). Das gilt seit der BBiG-Novelle zum 1.1.2020 für ALLE Auszubildenden, nicht mehr allein für Jugendliche unter 18 (§ 10 Abs. 1 Nr. 2 JArbSchG), und bei der gestreckten Prüfung auch vor dem schriftlichen Teil 1 (AP1). (3) Einen allgemeinen gesetzlichen Anspruch auf mehrere „Lerntage“ (z. B. 2 Tage vorher) gibt es dagegen NICHT — solche Regelungen können sich aber aus Tarifvertrag, Betriebsvereinbarung oder Ausbildungsvertrag ergeben. Fazit: Verweigert der Betrieb die Freistellung für den Prüfungstag oder den Arbeitstag unmittelbar davor, ist das unzulässig; einen zweiten Lerntag davor kann der Azubi nur verlangen, wenn dies vereinbart ist. Ansprechpartner bei Konflikten: Ausbilder, JAV, IHK-Ausbildungsberatung.",
     "erklaerungKurz": "Freistellung für die Prüfung selbst und für den Arbeitstag unmittelbar davor: § 15 BBiG – seit 2020 für alle Auszubildenden, auch vor der AP1. Weitere „Lerntage“ vorher: kein gesetzlicher Anspruch, nur per Tarif-/Betriebsvereinbarung.",
-    "erklaerungLang": "Auszubildende sind für Prüfungen und für den Arbeitstag davor bezahlt freizustellen – unabhängig vom Alter.\n• Freistellung für Prüfungen (§ 15 Abs. 1 BBiG): Auszubildende müssen für die Teilnahme an Zwischen- und Abschlussprüfungen bezahlt freigestellt werden. Das ist nicht verhandelbar, sondern eine zwingende Regelung (BBiG = Berufsbildungsgesetz).\n• Arbeitstag vor der schriftlichen Abschlussprüfung (§ 15 Abs. 1 Satz 2 Nr. 5 BBiG): Seit der BBiG-Novelle zum 1.1.2020 bekommen ALLE Auszubildenden diesen freien Tag. Vorher stand er allein im Jugendarbeitsschutzgesetz und galt damit nur unter 18 Jahren (§ 10 Abs. 1 Nr. 2 JArbSchG, weiter in Kraft; JArbSchG = Jugendarbeitsschutzgesetz). Bei der gestreckten Prüfung gilt er vor dem schriftlichen Teil 1 und vor dem schriftlichen Teil 2.\n• Im Beispiel: Der Azubi hat Anspruch auf Freistellung am Tag der AP1-Prüfung selbst und am Arbeitstag unmittelbar davor (AP1 = Abschlussprüfung Teil 1); einen zweiten Lerntag kann er nur verlangen, wenn Tarif- oder Ausbildungsvertrag ihn vorsehen.\n• Der Betrieb kann sich nicht freimachen – das sind gesetzliche Schutzrechte.\nMerke: Bei Verstoß schuldet der Betrieb den Lohn, und der Auszubildende kann sich an die IHK wenden (IHK = Industrie- und Handelskammer).",
+    "erklaerungLang": "Auszubildende sind für Prüfungen und für den Arbeitstag davor bezahlt freizustellen – unabhängig vom Alter.\n• Freistellung für Prüfungen (§ 15 Abs. 1 BBiG): Auszubildende müssen für die Teilnahme an Zwischen- und Abschlussprüfungen bezahlt freigestellt werden. Das ist nicht verhandelbar, sondern eine zwingende Regelung (BBiG = Berufsbildungsgesetz).\n• Arbeitstag vor der schriftlichen Abschlussprüfung (§ 15 Abs. 1 Satz 2 Nr. 5 BBiG): Seit der BBiG-Novelle zum 1.1.2020 bekommen ALLE Auszubildenden diesen freien Tag. Vorher stand er allein im Jugendarbeitsschutzgesetz und galt damit nur unter 18 Jahren (§ 10 Abs. 1 Nr. 2 JArbSchG, weiter in Kraft; JArbSchG = Jugendarbeitsschutzgesetz). Bei der gestreckten Prüfung gilt er vor dem schriftlichen Teil 1 und vor dem schriftlichen Teil 2.\n• Im Beispiel: Der Azubi hat Anspruch auf Freistellung am Tag der AP1-Prüfung selbst und am Arbeitstag unmittelbar davor (AP1 = Abschlussprüfung Teil 1); einen zweiten Lerntag kann er nur verlangen, wenn Tarif- oder Ausbildungsvertrag ihn vorsehen.\n• Der Betrieb kann sich nicht freimachen – das sind gesetzliche Schutzrechte.\nMerke: Verweigert der Betrieb die gesetzlich vorgeschriebene Freistellung, ist das eine Ordnungswidrigkeit (§ 101 BBiG), und der Auszubildende kann sich an die IHK wenden (IHK = Industrie- und Handelskammer).",
     "verweis": "Modul 08, Abschnitt 8.1 – Freistellung (BBiG § 15; JArbSchG § 10)",
     "schluesselbegriffe": {
       "pflicht": [
@@ -843,10 +843,10 @@
     "gebiet": "B3",
     "typ": "freitext",
     "schwierigkeit": 3,
-    "frage": "Welche Regelungen gelten für Überstunden bei Auszubildenden in der Wedeler Elektrotechnik GmbH? Wie müssen Überstunden vergütet oder ausgeglichen werden?",
+    "frage": "Welche Regelungen gelten für Überstunden bei Auszubildenden in der Wedeler Elektrotechnik GmbH? Wie müssen Überstunden vergütet oder ausgeglichen werden? Gehe auch auf Auszubildende unter 18 Jahren ein.",
     "musterloesung": "Überstunden bei Auszubildenden sind unüblich und grundsätzlich nur im Ausnahmefall zulässig, wenn sie dem Ausbildungszweck dienen. Wenn Überstunden anfallen, muss eine Vergütung oder ein Freizeitausgleich stattfinden nach § 17 Abs. 7 BBiG. Dies bedeutet: (1) Besondere Vergütung — der Azubi erhält zusätzliches Entgelt für die Stunden über die reguläre Ausbildungszeit hinaus, ODER (2) Freizeitausgleich — dem Auszubildenden werden entsprechende freie Tage eingeräumt. Bei Jugendlichen unter 18 Jahren greifen zusätzlich die Grenzen des JArbSchG: max. 8 h täglich, 40 h wöchentlich. Überstunden über diese Grenzen sind unzulässig; nur Mehrarbeit in Notfällen ist erlaubt und innerhalb der folgenden drei Wochen auszugleichen (§ 21 JArbSchG).",
     "erklaerungKurz": "BBiG § 17 Abs. 7: Überstunden nur im Ausnahmefall. Vergütung oder Freizeitausgleich obligatorisch. Jugendliche: JArbSchG-Grenzen bindend.",
-    "erklaerungLang": "Überstunden von Auszubildenden müssen besonders vergütet oder durch Freizeit ausgeglichen werden.\n• Grundprinzip: Überstunden dürfen nur anfallen, wenn sie dem Ausbildungszweck dienen und die Ausbildungsqualität nicht gefährdet wird – ein Azubi ist keine preiswerte Fachkraft.\n• Vergütung (§ 17 Abs. 7 BBiG): Mehrarbeit ist entweder besonders zu vergüten oder durch Freizeit auszugleichen – einen festen Zuschlagssatz nennt das Gesetz nicht (BBiG = Berufsbildungsgesetz).\n• Eine reine Pflicht zu Überstunden ohne Ausgleich verstößt gegen das Gesetz.\n• Schutz Jugendlicher (JArbSchG): Für Azubis unter 18 Jahren gelten die Grenzen von max. 8 h täglich und 40 h wöchentlich. Mehrarbeit ist nur in Notfällen zulässig und innerhalb der folgenden drei Wochen auszugleichen (§ 21 JArbSchG = Jugendarbeitsschutzgesetz).\nMerke: Im Beispiel Wedeler Elektrotechnik gilt: Bleibt ein Azubi wegen dringender Kundenaufträge 2 Stunden länger, muss das entweder zugezahlt oder durch einen freien Halbtag ausgeglichen werden.",
+    "erklaerungLang": "Überstunden von Auszubildenden müssen besonders vergütet oder durch Freizeit ausgeglichen werden.\n• Grundprinzip: Überstunden dürfen nur anfallen, wenn sie dem Ausbildungszweck dienen und die Ausbildungsqualität nicht gefährdet wird – ein Azubi ist keine preiswerte Fachkraft.\n• Vergütung (§ 17 Abs. 7 BBiG): Mehrarbeit ist entweder besonders zu vergüten oder durch Freizeit auszugleichen – einen festen Zuschlagssatz nennt das Gesetz nicht (BBiG = Berufsbildungsgesetz).\n• Eine reine Pflicht zu Überstunden ohne Ausgleich verstößt gegen das Gesetz.\n• Schutz Jugendlicher (JArbSchG): Für Azubis unter 18 Jahren gelten die Grenzen von max. 8 h täglich und 40 h wöchentlich. Mehrarbeit ist nur in Notfällen zulässig und innerhalb der folgenden drei Wochen auszugleichen (§ 21 JArbSchG = Jugendarbeitsschutzgesetz).\nMerke: Im Beispiel Wedeler Elektrotechnik gilt: Bleibt ein Azubi wegen dringender Kundenaufträge 2 Stunden länger, müssen diese 2 Stunden besonders vergütet oder durch 2 Stunden Freizeit ausgeglichen werden.",
     "verweis": "Modul 08, Abschnitt 8.2 – Überstunden und Mehrarbeit (BBiG § 17 Abs. 7; JArbSchG §§ 8, 21)",
     "schluesselbegriffe": {
       "pflicht": [
@@ -892,9 +892,9 @@
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Günstigkeitsprinzip (Tarifrecht)",
-    "musterloesung": "Das Günstigkeitsprinzip ist ein Grundprinzip des deutschen Arbeitsrechts, das regelt, wie Arbeitsvertrag und Tarifvertrag im Verhältnis zueinander gelten. Es besagt: Ein Arbeitsvertrag darf von einem anwendbaren Tarifvertrag NUR ZUM VORTEIL DES ARBEITNEHMERS abweichen, nicht nachteilig. Praktisch bedeutet dies: Wenn der Tarifvertrag z.B. 30 Tage Urlaub vorsieht, aber der Arbeitsvertrag nur 25 Tage, dann gilt die günstigere Regelung für den Arbeitnehmer — also 30 Tage. Wenn umgekehrt der Arbeitsvertrag 35 Tage und der Tarifvertrag nur 30 Tage vorsieht, bleibt die Individualregelung (35 Tage) gültig, da sie günstiger ist. Das Günstigkeitsprinzip schützt die Arbeitnehmer vor Benachteiligung durch Individualverträge und sichert das Niveau tarifvertraglicher Standards.",
+    "musterloesung": "Das Günstigkeitsprinzip ist ein Grundprinzip des deutschen Arbeitsrechts, das regelt, wie Arbeitsvertrag und Tarifvertrag im Verhältnis zueinander gelten. Es besagt: Ein Arbeitsvertrag darf von einem anwendbaren Tarifvertrag NUR ZUM VORTEIL DES ARBEITNEHMERS abweichen, nicht nachteilig – außer der Tarifvertrag selbst erlaubt es. Praktisch bedeutet dies: Wenn der Tarifvertrag z.B. 30 Tage Urlaub vorsieht, aber der Arbeitsvertrag nur 25 Tage, dann gilt die günstigere Regelung für den Arbeitnehmer — also 30 Tage. Wenn umgekehrt der Arbeitsvertrag 35 Tage und der Tarifvertrag nur 30 Tage vorsieht, bleibt die Individualregelung (35 Tage) gültig, da sie günstiger ist. Das Günstigkeitsprinzip schützt die Arbeitnehmer vor Benachteiligung durch Individualverträge und sichert das Niveau tarifvertraglicher Standards.",
     "erklaerungKurz": "Günstigkeitsprinzip: Arbeitsvertrag darf von Tarifvertrag nur zum AN-Vorteil abweichen. Nachteilige Abweichungen sind unwirksam.",
-    "erklaerungLang": "Das Günstigkeitsprinzip besagt: Vom Tarifvertrag darf nur zugunsten des Arbeitnehmers abgewichen werden.\n• Es ist ein Schutzprinzip des deutschen Arbeitsrechts, verankert im Tarifvertragsgesetz (TVG § 4 Abs. 3).\n• Der Arbeitsvertrag ist bindend, soweit er nicht zugunsten des Arbeitnehmers von einem geltenden Tarifvertrag abweicht.\n• Nachteilige Abweichungen sind unwirksam: Sieht der Tarifvertrag eine Leistung vor und der Arbeitsvertrag eine geringere, ist die nachteilige Klausel nichtig – es gilt die Tarifvorgabe.\n• Vorteilhafte Abweichungen sind gültig: Sieht der Arbeitsvertrag bessere Bedingungen vor als der Tarifvertrag, gelten die besseren Bedingungen.\n• Beispiel Urlaub: Tarifvertrag 30 Tage, Arbeitsvertrag 25 Tage → 30 Tage gelten; steht im Arbeitsvertrag 35 Tage → 35 Tage gelten.\n• Beispiel Lohn: Tarifvertrag 2.500 €, Arbeitsvertrag 2.200 € → 2.500 € gelten; Arbeitsvertrag 2.800 € → 2.800 € gelten.\nMerke: Dieses Prinzip schützt Arbeitnehmer vor schleichender Erosion von Standards.",
+    "erklaerungLang": "Das Günstigkeitsprinzip besagt: Vom Tarifvertrag darf nur zugunsten des Arbeitnehmers abgewichen werden.\n• Es ist ein Schutzprinzip des deutschen Arbeitsrechts, verankert im Tarifvertragsgesetz (TVG § 4 Abs. 3).\n• Der Arbeitsvertrag gilt, soweit er den Arbeitnehmer nicht schlechter stellt als der geltende Tarifvertrag. Schlechter darf er nur sein, wenn der Tarifvertrag das selbst erlaubt.\n• Nachteilige Abweichungen, die der Tarifvertrag nicht erlaubt, sind unwirksam: Sieht der Tarifvertrag eine Leistung vor und der Arbeitsvertrag eine geringere, ist die nachteilige Klausel nichtig – es gilt die Tarifvorgabe.\n• Vorteilhafte Abweichungen sind gültig: Sieht der Arbeitsvertrag bessere Bedingungen vor als der Tarifvertrag, gelten die besseren Bedingungen.\n• Beispiel Urlaub: Tarifvertrag 30 Tage, Arbeitsvertrag 25 Tage → 30 Tage gelten; steht im Arbeitsvertrag 35 Tage → 35 Tage gelten.\n• Beispiel Lohn: Tarifvertrag 2.500 €, Arbeitsvertrag 2.200 € → 2.500 € gelten; Arbeitsvertrag 2.800 € → 2.800 € gelten.\nMerke: Dieses Prinzip schützt Arbeitnehmer vor schleichender Erosion von Standards.",
     "verweis": "Modul 08, Abschnitt 8.6 – Günstigkeitsprinzip (TVG § 4 Abs. 3; BGB)",
     "schluesselbegriffe": {
       "pflicht": [
@@ -1016,23 +1016,23 @@
     "gebiet": "B3",
     "typ": "zuordnung",
     "schwierigkeit": 3,
-    "frage": "Ordnen Sie die Mitbestimmungsrechte des Betriebsrats den korrekten Kategorien zu.",
+    "frage": "Ordnen Sie jedem Beteiligungsrecht des Betriebsrats die passende Situation zu.",
     "paare": [
       [
-        "Echte Mitbestimmung (soziale Angelegenheiten)",
-        "Arbeitszeit-Beginn/-Ende, Pausenregelungen, Betriebssicherheit; Betriebsrat hat Mitsprache bis Einigung (§ 87 BetrVG)"
+        "Echte Mitbestimmung (§ 87 BetrVG)",
+        "Der Arbeitgeber will Beginn und Ende der täglichen Arbeitszeit neu festlegen. Ohne Einigung entscheidet die Einigungsstelle."
       ],
       [
-        "Anhörung bei Kündigungen (§ 102 BetrVG)",
-        "Der Betriebsrat muss VOR Kündigung eines Arbeitnehmers angehört werden (§ 102 BetrVG). Verstoß macht Kündigung unwirksam."
+        "Anhörung (§ 102 BetrVG)",
+        "Der Arbeitgeber will einer Mitarbeiterin kündigen. Übergeht er den Betriebsrat vorher, ist dieser Schritt unwirksam."
       ],
       [
-        "Information/Beratung bei wirtschaftlichen Angelegenheiten",
-        "Der Arbeitgeber informiert über Investitionen, Betriebsänderungen, Schließungen. Betriebsrat berät, hat aber keine Veto-Macht."
+        "Unterrichtung und Beratung (§ 111 BetrVG)",
+        "Der Arbeitgeber plant, einen wesentlichen Betriebsteil stillzulegen. Der Betriebsrat kann das nicht verhindern."
       ]
     ],
     "extra": [
-      "Der Betriebsrat entscheidet allein über Einstellungen und Gehälter"
+      "Der Betriebsrat stellt ohne den Arbeitgeber eine Fachkraft ein und legt ihr Gehalt fest."
     ],
     "erklaerungKurz": "Der Betriebsrat hat drei Beteiligungsstufen: echte Mitbestimmung (soziale Angelegenheiten), Anhörung (Kündigungen), Information (Wirtschaft). Unterschiedliche Stärke.",
     "erklaerungLang": "Die Mitbestimmungsrechte des Betriebsrats sind nach ihrer Stärke abgestuft.\n• Echte Mitbestimmung (soziale Angelegenheiten, § 87 BetrVG): Der Betriebsrat hat paritätisches Mitspracherecht – z. B. bei Anfangs- und Endzeiten der Tagesarbeit, Pausen, Betriebssicherheit sowie Erste-Hilfe- und Sanitätseinrichtungen (BetrVG = Betriebsverfassungsgesetz).\n• Hier ist eine Einigung notwendig; kommt keine zustande, entscheidet eine Einigungsstelle als neutraler Dritter – der Arbeitgeber kann nicht allein entscheiden.\n• Anhörung bei Kündigungen (§ 102 BetrVG): Vor jeder Kündigung MUSS der Betriebsrat angehört werden; eine Verletzung dieser Pflicht macht die Kündigung unwirksam.\n• Der Betriebsrat kann dabei eine Stellungnahme abgeben, hat aber nicht dasselbe Vetorecht wie bei den echten Mitbestimmungsrechten.\n• Information und Beratung bei wirtschaftlichen Angelegenheiten: Bei Investitionen, Betriebsveränderungen und geplanten Schließungen wird der Betriebsrat informiert und kann beraten – eine rechtliche Blockierungskompetenz hat er hier nicht.\nMerke: Diese Staffelung gewährleistet Arbeitnehmerschutz, ohne die Leistungsfähigkeit des Unternehmens zu lähmen.",
@@ -1096,7 +1096,7 @@
     "gebiet": "B3",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "Eine außerordentliche (fristlose) Kündigung muss innerhalb von ___ Wochen nach Kenntnis des wichtigen Grundes erfolgen, gemäß § 626 BGB. Bei Auszubildenden ist eine außerordentliche Kündigung nur aus ___ Grund möglich.",
+    "frage": "Eine außerordentliche (fristlose) Kündigung muss innerhalb von ___ Wochen nach Kenntnis der maßgebenden Tatsachen erfolgen (§ 626 BGB). Einem Auszubildenden kann der Betrieb nach der Probezeit nur aus ___ Grund kündigen.",
     "luecken": [
       {
         "optionen": [
@@ -1117,7 +1117,7 @@
         "loesung": 0
       }
     ],
-    "erklaerungKurz": "Außerordentliche Kündigung: Zwei-Wochen-Frist nach Kenntnisnahme des Grundes (§ 626 BGB). Bei Auszubildenden nur für „wichtigen Grund“ zulässig.",
+    "erklaerungKurz": "Außerordentliche Kündigung: Zwei-Wochen-Frist nach Kenntnisnahme des Grundes (§ 626 BGB). Einem Auszubildenden kann der Betrieb nach der Probezeit nur aus wichtigem Grund kündigen.",
     "erklaerungLang": "Die außerordentliche (fristlose) Kündigung ist eine Notfall-Kündigungsart mit sehr kurzer Erklärungsfrist.\n• Sie ist erlaubt, wenn ein „wichtiger Grund“ die Fortsetzung des Arbeitsverhältnisses unzumutbar macht.\n• Wichtige Gründe können sein: Diebstahl oder Unterschlagung; wiederholte Regelverstöße trotz Abmahnungen; grobe Beleidigung; Gewalttat; völliges Versagen in der Ausbildung, wenn es sich nicht durch Schulung beheben lässt.\n• Die Frist ist kurz: 2 Wochen ab Kenntnisnahme des Grundes (§ 626 BGB = Bürgerliches Gesetzbuch).\n• Der Arbeitgeber muss also zeitnah reagieren und kann nicht Monate später rückwirkend kündigen.\n• Die Kündigung muss schriftlich erfolgen; den Grund muss sie nur im Ausbildungsverhältnis enthalten (§ 22 Abs. 3 BBiG), im Arbeitsverhältnis ist er auf Verlangen mitzuteilen.\n• Für Auszubildende gilt § 22 BBiG: Während der Probezeit kann nach Abs. 1 ohne Grund fristlos gekündigt werden, danach nur noch aus wichtigem Grund nach Abs. 2 Nr. 1 (BBiG = Berufsbildungsgesetz).\nMerke: Das ist ein hoher Schutz für junge Menschen.",
     "verweis": "Modul 08, Abschnitt 8.4 – Außerordentliche Kündigung (BGB § 626; BBiG § 22 Abs. 2 Nr. 1, Abs. 4)"
   },
@@ -1138,12 +1138,12 @@
     "gebiet": "B3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein Auszubildender kommt wiederholt zu spät zum Dienst (3× in 2 Monaten, immer 15 Minuten). Der Betrieb der Uetersener Schlosserei GmbH will sofort fristlos kündigen. Ist das zulässig?",
+    "frage": "Ein Auszubildender der Uetersener Schlosserei GmbH kommt nach der Probezeit wiederholt zu spät (3× in 2 Monaten, immer 15 Minuten). Der Betrieb will sofort fristlos kündigen und hat bisher nicht abgemahnt. Ist das zulässig?",
     "optionen": [
       "Nein – vor einer fristlosen Kündigung muss der Betrieb abmahnen und Gelegenheit zur Besserung geben",
       "Ja, wiederholte Unpünktlichkeit ist ein wichtiger Grund und rechtfertigt die fristlose Kündigung ohne Abmahnung",
       "Nein, der Betrieb muss aber eine Frist von zwei Wochen zum Monatsende einhalten, dann darf er kündigen",
-      "Ja, der Betrieb kann ohne vorherige Abmahnung kündigen, sofern die Verspätungen im Berichtsheft vermerkt sind."
+      "Ja, der Betrieb kann ohne vorherige Abmahnung kündigen, sofern die Verspätungen im Berichtsheft vermerkt sind"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -1153,7 +1153,7 @@
       "Ein Vermerk im Berichtsheft ersetzt keine Abmahnung – der wichtige Grund setzt bei Unpünktlichkeit in der Regel eine vorherige Abmahnung voraus."
     ],
     "erklaerungKurz": "Abmahnungs-Prinzip: Bei Schlechtleistung oder Regelverstößen muss der Arbeitgeber ERST abmahnen, bevor er fristlos kündigen kann. Ausnahme: schwere Verstöße (Diebstahl, Gewalt).",
-    "erklaerungLang": "Vor einer verhaltensbedingten fristlosen Kündigung braucht es in der Regel eine Abmahnung.\n• Die Abmahnung ist eine „gelbe Karte“: Der Arbeitgeber zeigt dem Arbeitnehmer, dass sein Verhalten problematisch ist und Konsequenzen drohen.\n• Erst nach mindestens EINER Abmahnung – je nach Schwere meist 2–3 – ist eine fristlose Kündigung rechtskonform.\n• Im Fall: Der Azubi ist 3× zu spät. Der Betrieb sollte zuerst eine schriftliche Abmahnung erteilen, mit dem Hinweis „Bei wiederholtem Verstoß droht Kündigung“.\n• Dann hat der Azubi Zeit zur Besserung; kommt er trotz Abmahnung erneut zu spät, folgt die zweite Abmahnung.\n• Nach mehreren Abmahnungen ist die fristlose Kündigung möglich. Das ist fair: Der Azubi bekommt eine Chance zur Besserung und weiß, dass es ernst wird.\n• AUSNAHME: Bei sehr schweren Verstößen – Diebstahl, Gewalt, Sabotage – kann sofort fristlos gekündigt werden, auch ohne Abmahnung.\nMerke: Ein Betrieb, der ohne Abmahnungen kündigt, riskiert ein Arbeitsgerichtsverfahren – die Kündigung wird dann für unwirksam befunden und der Azubi muss zurück.",
+    "erklaerungLang": "Vor einer verhaltensbedingten fristlosen Kündigung braucht es in der Regel eine Abmahnung.\n• Die Abmahnung ist eine „gelbe Karte“: Der Arbeitgeber zeigt dem Arbeitnehmer, dass sein Verhalten problematisch ist und Konsequenzen drohen.\n• In der Regel ist mindestens EINE einschlägige Abmahnung nötig; eine feste Zahl gibt es nicht, es kommt auf die Schwere an.\n• Im Fall: Der Azubi ist 3× zu spät. Der Betrieb sollte zuerst eine schriftliche Abmahnung erteilen, mit dem Hinweis „Bei wiederholtem Verstoß droht Kündigung“.\n• Dann hat der Azubi Zeit zur Besserung; kommt er trotz Abmahnung erneut zu spät, kann eine Kündigung gerechtfertigt sein; das hängt vom Einzelfall ab.\n• Das ist fair: Der Azubi bekommt eine Chance zur Besserung und weiß, dass es ernst wird.\n• AUSNAHME: Bei sehr schweren Verstößen – Diebstahl, Gewalt, Sabotage – kann sofort fristlos gekündigt werden, auch ohne Abmahnung.\nMerke: Ein Betrieb, der ohne Abmahnungen kündigt, riskiert ein Arbeitsgerichtsverfahren – ist die Kündigung unwirksam, besteht das Ausbildungsverhältnis weiter.",
     "verweis": "Modul 08, Abschnitt 8.4 – Abmahnung (BGB § 626 Abs. 1; BBiG § 22 Abs. 2 Nr. 1; BAG-Rechtsprechung)"
   },
   {
@@ -1181,7 +1181,7 @@
       ],
       [
         "Flächentarifvertrag",
-        "Tarifvertrag, der für eine ganze Branche in einer Region (oder bundesweit) gilt (z.B. „IT-Tarifvertrag NRW“)"
+        "Tarifvertrag, der für eine ganze Branche in einer Region (oder bundesweit) geschlossen wird (z. B. Metall- und Elektroindustrie NRW)"
       ],
       [
         "Haustarifvertrag",
@@ -1189,7 +1189,7 @@
       ],
       [
         "Friedenspflicht",
-        "Verpflichtung: Während der Tarifvertrag-Laufzeit ist ein Streik/Aussperrung nicht zulässig — Ruhe bis zum Vertragsende"
+        "Verpflichtung: Während der Laufzeit sind Streik und Aussperrung über die geregelten Inhalte nicht zulässig"
       ],
       [
         "Günstigkeitsprinzip",
@@ -1200,7 +1200,7 @@
       "Gilt automatisch für alle Arbeitnehmer eines Landes, auch ohne Tarifbindung"
     ],
     "erklaerungKurz": "Tarifrecht schützt Arbeitnehmer: Autonomie der Sozialpartner; Flächen-/Haustarifverträge; Friedenspflicht = kein Streik; Günstigkeitsprinzip = nur zum Vorteil abweichen.",
-    "erklaerungLang": "Das deutsche Tarifrecht ist ein Grundpfeiler des Arbeitsrechts.\n• Tarifautonomie: Löhne und Arbeitsbedingungen handeln Gewerkschaften und Arbeitgeber selbst aus; der Staat setzt nur Untergrenzen wie den gesetzlichen Mindestlohn (MiLoG). Das schafft Vertrauen und Kompromisse.\n• Flächentarifvertrag: Was z.B. IG Metall und der Arbeitgeberverband „Süd-Metall“ aushandeln, gilt unmittelbar für die Mitgliedsbetriebe des Verbands und die Gewerkschaftsmitglieder – für alle Betriebe der Region nur, wenn er für allgemeinverbindlich erklärt wird (§ 5 TVG). In der Praxis wenden tarifgebundene Betriebe ihn meist per Arbeitsvertrag auch auf Nichtmitglieder an.\n• Haustarifvertrag: Einzelne Unternehmen handeln eigene Tarifverträge aus, weil ihre Lage von der Branche abweicht.\n• Friedenspflicht: Während ein Tarifvertrag läuft – z.B. 3 Jahre – darf über die geregelten Inhalte KEIN Streik stattfinden. Das schafft Planungssicherheit. Mit dem Tarifende endet die Friedenspflicht; dann kann neu verhandelt und nötigenfalls gestreikt werden.\n• Günstigkeitsprinzip: Ein Arbeitsvertrag darf besser sein als der Tarifvertrag, aber nicht schlechter. Das verhindert Lohndumping.\nMerke: Im Beispiel IT-Branche gilt: Sieht ein Flächentarifvertrag 2.500 EUR Mindestgehalt vor, kann ein tarifgebundener Arbeitgeber nicht darunter gehen – auch nicht bei schwierigem Geschäft. Mehr zahlen darf er (IT = Informationstechnik).",
+    "erklaerungLang": "Das deutsche Tarifrecht ist ein Grundpfeiler des Arbeitsrechts.\n• Tarifautonomie: Löhne und Arbeitsbedingungen handeln Gewerkschaften und Arbeitgeber selbst aus; der Staat setzt nur Untergrenzen wie den gesetzlichen Mindestlohn (MiLoG). Das schafft Vertrauen und Kompromisse.\n• Flächentarifvertrag: Was z.B. eine Gewerkschaft und ein Arbeitgeberverband der Metallindustrie aushandeln, gilt unmittelbar für die Gewerkschaftsmitglieder in den Mitgliedsbetrieben des Verbands – für alle Betriebe der Region nur, wenn er für allgemeinverbindlich erklärt wird (§ 5 TVG). In der Praxis wenden tarifgebundene Betriebe ihn meist per Arbeitsvertrag auch auf Nichtmitglieder an.\n• Haustarifvertrag: Einzelne Unternehmen handeln eigene Tarifverträge aus, weil ihre Lage von der Branche abweicht.\n• Friedenspflicht: Während ein Tarifvertrag läuft – z.B. 3 Jahre – darf über die geregelten Inhalte KEIN Streik stattfinden. Das schafft Planungssicherheit. Mit dem Tarifende endet die Friedenspflicht; dann kann neu verhandelt und nötigenfalls gestreikt werden.\n• Günstigkeitsprinzip: Ein Arbeitsvertrag darf besser sein als der Tarifvertrag, aber nicht schlechter. Das verhindert Lohndumping.\nMerke: Im Beispiel IT-Branche gilt: Sieht ein Flächentarifvertrag 2.500 EUR Mindestgehalt vor, kann ein tarifgebundener Arbeitgeber nicht darunter gehen – auch nicht bei schwierigem Geschäft. Mehr zahlen darf er (IT = Informationstechnik).",
     "verweis": "Modul 08, Abschnitt 8.6 – Friedenspflicht (TVG §§ 1 ff., § 4 Abs. 3 (Günstigkeitsprinzip); BAG-Rechtsprechung)"
   },
   {
@@ -2344,7 +2344,7 @@
      "Eingetragene Genossenschaft (eG)"
    ],
    "erklaerungKurz": "e.K.: allein, volle Haftung. OHG: Gesellschafter, alle unbeschränkt. KG: Komplementär + Kommanditist. GmbH: Geschäftsführer. AG: Vorstand, Aufsichtsrat, Hauptversammlung.",
-   "erklaerungLang": "Jede Rechtsform hat charakteristische Merkmale bei Leitung und Haftung. Der Einzelunternehmer entscheidet allein und haftet vollständig. In der OHG sind alle Gesellschafter gleichberechtigt und haften unbegrenzt. In der KG gibt es Komplementäre (wie OHG) und Kommanditisten (Teilhafter, die nur bis zur Höhe ihrer Einlage haften). Die GmbH wird durch einen oder mehrere Geschäftsführer geleitet, die Gesellschafter haften nicht persönlich. Die AG hat Vorstand und Aufsichtsrat – eine Doppelspitze für Kontrollinteressen.",
+   "erklaerungLang": "Jede Rechtsform hat charakteristische Merkmale bei Leitung und Haftung. Der Einzelunternehmer entscheidet allein und haftet vollständig. In der OHG sind alle Gesellschafter gleichberechtigt und haften unbegrenzt. In der KG gibt es Komplementäre (wie OHG) und Kommanditisten (Teilhafter, die nur bis zur Höhe ihrer Einlage haften). Die GmbH wird durch einen oder mehrere Geschäftsführer geleitet, die Gesellschafter haften nicht persönlich. Die AG hat Vorstand und Aufsichtsrat: Der Vorstand leitet, der Aufsichtsrat überwacht ihn.",
    "verweis": "Modul 08, Abschnitt 8.8 – Komplementär und Kommanditist (HGB §§ 105 ff., 161 ff.; GmbHG § 5; AktG § 7)"
   },
   {
@@ -2405,11 +2405,11 @@
    "typ": "kreuztabelle",
    "schwierigkeit": 2,
    "frage": "Kreuze an, welche Eigenschaften auf welche Rechtsformen zutreffen.",
-   "erklaerungKurz": "e.K./OHG/KG: volle persönliche Haftung (KG: Komplementär). GmbH/AG: juristische Personen mit Mindestkapital. Alle Kaufleute stehen im Handelsregister; OHG und KG brauchen mindestens zwei Gründer.",
+   "erklaerungKurz": "e.K./OHG/KG: volle persönliche Haftung (KG: Komplementär). GmbH/AG: juristische Personen mit Mindestkapital. Alle fünf müssen ins Handelsregister; OHG und KG brauchen mindestens zwei Gründer.",
    "zeilen": [
     "Juristische Person (eigenständiges Subjekt)",
     "Mindestkapital erforderlich",
-    "Persönliche volle Haftung der Inhaber",
+    "Mindestens eine Person haftet unbeschränkt mit dem Privatvermögen",
     "Haftung begrenzt auf Vermögen der Gesellschaft",
     "Eintragung ins Handelsregister erforderlich",
     "Mindestens zwei Personen sind zur Gründung erforderlich"
@@ -2466,7 +2466,7 @@
     ]
    ],
    "verweis": "Modul 08, Abschnitt 8.8 – Haftung und Kapital (HGB §§ 105 ff., 161 ff.; GmbHG § 5; AktG § 7)",
-   "erklaerungLang": "e.K., OHG und KG sind Personenunternehmen: keine juristische Person, kein Mindestkapital, persönliche Haftung (bei der KG nur der Komplementär unbeschränkt). GmbH und AG sind juristische Personen mit Mindestkapital (25.000 bzw. 50.000 Euro) und auf das Gesellschaftsvermögen begrenzter Haftung. Alle Kaufleute stehen im Handelsregister – der e.K. heißt gerade deshalb „eingetragener Kaufmann“. OHG und KG brauchen mindestens zwei Gründer, e.K., GmbH und AG sind auch allein gründbar (Ein-Personen-GmbH/-AG)."
+   "erklaerungLang": "e.K., OHG und KG sind Personenunternehmen: keine juristische Person, kein Mindestkapital, persönliche Haftung (bei der KG nur der Komplementär unbeschränkt). GmbH und AG sind juristische Personen mit Mindestkapital (25.000 bzw. 50.000 Euro) und auf das Gesellschaftsvermögen begrenzter Haftung. Alle fünf müssen ins Handelsregister eingetragen werden – der e.K. heißt gerade deshalb „eingetragener Kaufmann“. OHG und KG brauchen mindestens zwei Gründer, e.K., GmbH und AG sind auch allein gründbar (Ein-Personen-GmbH/-AG)."
   },
   {
    "id": "M08-306",
@@ -2488,11 +2488,11 @@
    "frage": "Kreuze an, welche Haftungs- und Gewinnverteilungsregeln auf die Rechtsformen zutreffen.",
    "erklaerungKurz": "e.K.: voller Gewinn, volle Haftung. OHG: Verteilung unter unbeschränkt haftenden Gesellschaftern. KG: Kommanditist haftet nur mit Einlage. GmbH: Ausschüttung an Gesellschafter. AG: Dividende je Aktie.",
    "zeilen": [
-    "Geschäftsführer / Gesellschafter privat haftbar",
-    "Gesellschafter haften nicht persönlich",
+    "Mindestens eine Person haftet mit dem Privatvermögen für die Schulden des Unternehmens",
+    "Den Gläubigern haftet nur das Vermögen der Gesellschaft",
     "Gewinne gehen zu 100% an den Unternehmer",
     "Gewinne werden unter Gesellschaftern verteilt (nach Vereinbarung oder Gesetz)",
-    "Kommanditist haftet nur mit eingelegtem Kapital",
+    "Ein Kommanditist haftet nur bis zur Höhe seiner Hafteinlage",
     "Der Gewinn wird als Dividende je Aktie ausgeschüttet"
    ],
    "spalten": [
@@ -2591,7 +2591,7 @@
     "Falsch: Bei der OHG haften alle Gesellschafter unbeschränkt, persönlich und solidarisch – eine Haftungsbeschränkung ist damit nicht möglich."
    ],
    "erklaerungKurz": "Die UG (haftungsbeschränkt) passt bei wenig Kapital und gewünschter Haftungsbeschränkung; sie muss aber 25 % des Jahresüberschusses zurücklegen, bis das GmbH-Stammkapital von 25.000 € erreicht ist.",
-   "erklaerungLang": "Da Keller und Bosch nur 15.000 € Startkapital haben und trotzdem ihre Haftung beschränken wollen, scheidet die GmbH (Mindeststammkapital 25.000 €) ebenso aus wie GbR und OHG, bei denen die Gesellschafter unbeschränkt persönlich haften. Die UG (haftungsbeschränkt) ist bereits ab 1 € Stammkapital gründbar und beschränkt die Haftung auf das Gesellschaftsvermögen. Im Gegenzug schreibt das Gesetz vor, dass die UG jährlich 25 % ihres Jahresüberschusses als gesetzliche Rücklage bildet, bis das Stammkapital rechnerisch die GmbH-Grenze von 25.000 € erreicht.",
+   "erklaerungLang": "Da Keller und Bosch nur 15.000 € Startkapital haben und trotzdem ihre Haftung beschränken wollen, scheidet die GmbH (Mindeststammkapital 25.000 €) ebenso aus wie GbR und OHG, bei denen die Gesellschafter unbeschränkt persönlich haften. Die UG (haftungsbeschränkt) ist bereits ab 1 € Stammkapital gründbar und beschränkt die Haftung auf das Gesellschaftsvermögen. Im Gegenzug schreibt das Gesetz vor, dass die UG jährlich 25 % ihres Jahresüberschusses als gesetzliche Rücklage bildet, bis das Stammkapital auf mindestens 25.000 € erhöht ist.",
    "verweis": "Modul 08, Abschnitt 8.8 – UG (haftungsbeschränkt) (HGB §§ 105 ff., 161 ff.; GmbHG §§ 5, 5a; AktG § 7)"
   },
   {
@@ -2681,8 +2681,8 @@
     "Falsch: Die UG hat sehr wohl Nachteile – Rücklagenpflicht, geringes Ansehen bei Banken und Lieferanten, Gründungs- und Buchführungsaufwand einer Kapitalgesellschaft.",
     "Falsch: Die Thesaurierungspflicht ist ein Nachteil, macht die UG aber nicht unbrauchbar. Sie ist gerade als Einstieg für kapitalschwache Gründungen gedacht."
    ],
-   "erklaerungKurz": "Pauschalaussagen zu Rechtsformen sind falsch. Die Unternehmergesellschaft passt bei wenig Startkapital und gewünschter Haftungsbeschränkung; sie kostet Rücklagenbindung und Ansehen.",
-   "erklaerungLang": "Die Rechtsformwahl richtet sich nach Kapital, Haftung, Mitsprache, Steuer und Aufwand – nie nach einer Faustregel.\n• Für die UG spricht: Haftungsbeschränkung auf das Gesellschaftsvermögen bereits ab 1 Euro Stammkapital.\n• Gegen die UG spricht: Ein Viertel des Jahresüberschusses ist jährlich als Rücklage zu binden, bis das GmbH-Stammkapital von 25.000 Euro erreicht ist.\n• Weiterer Nachteil: geringe Kapitalausstattung wirkt auf Banken und Lieferanten, dazu kommt der volle Buchführungs- und Offenlegungsaufwand einer Kapitalgesellschaft.\n• Alternativen: GmbH bei ausreichendem Kapital, GbR oder OHG bei Partnern ohne Haftungssorge, KG wenn ein Geldgeber ohne Geschäftsführung einsteigen soll.\nMerke: Bei Rechtsformfragen ist ‚immer‘ und ‚nie‘ das sichere Zeichen einer falschen Antwort.",
+   "erklaerungKurz": "Eine Rechtsform, die immer die beste ist, gibt es nicht. Die Unternehmergesellschaft passt bei wenig Startkapital und gewünschter Haftungsbeschränkung; sie kostet Rücklagenbindung und Ansehen.",
+   "erklaerungLang": "Die Rechtsformwahl richtet sich nach Kapital, Haftung, Mitsprache, Steuer und Aufwand – nie nach einer Faustregel.\n• Für die UG spricht: Haftungsbeschränkung auf das Gesellschaftsvermögen bereits ab 1 Euro Stammkapital.\n• Gegen die UG spricht: Ein Viertel des Jahresüberschusses ist jährlich als Rücklage zu binden, bis das GmbH-Stammkapital von 25.000 Euro erreicht ist.\n• Weiterer Nachteil: geringe Kapitalausstattung wirkt auf Banken und Lieferanten, dazu kommt der volle Buchführungs- und Offenlegungsaufwand einer Kapitalgesellschaft.\n• Alternativen: GmbH bei ausreichendem Kapital, GbR oder OHG bei Partnern ohne Haftungssorge, KG wenn ein Geldgeber ohne Geschäftsführung einsteigen soll.\nMerke: Steht in einer Rechtsformfrage ‚immer‘ oder ‚nie‘, genau prüfen – meist hängt die Antwort vom Einzelfall ab.",
    "verweis": "Modul 08, Abschnitt 8.8 – UG (haftungsbeschränkt) (HGB §§ 105 ff., 161 ff.; GmbHG §§ 5, 5a; AktG § 7)"
   },
   {
@@ -2703,9 +2703,9 @@
    "typ": "erklaeren",
    "schwierigkeit": 3,
    "frage": "Erklären Sie den Unterschied zwischen dem persönlich haftenden Gesellschafter einer KG und dem Kommanditisten. Welche Rolle spielt dies bei der Geschäftsführung?",
-   "musterloesung": "Die Kommanditgesellschaft hat zwei Arten von Gesellschaftern, die sich in Haftung und Mitwirkung unterscheiden. Der persönlich haftende Gesellschafter, der Komplementär, haftet den Gläubigern unbeschränkt, unmittelbar und mit seinem gesamten Vermögen einschließlich des Privatvermögens. Der Kommanditist haftet dagegen nur bis zur Höhe seiner im Handelsregister eingetragenen Hafteinlage; ist diese vollständig geleistet, ist seine persönliche Haftung ausgeschlossen. Diese unterschiedliche Haftung setzt sich unmittelbar in der Geschäftsführung fort, weil Risiko und Einfluss zusammengehören sollen. Die Geschäftsführung und die Vertretung der Gesellschaft nach außen liegen deshalb allein beim Komplementär; nur er kann die KG wirksam verpflichten. Der Kommanditist ist von der Geschäftsführung ausgeschlossen und hat keine Vertretungsmacht. Er besitzt allerdings ein Widerspruchsrecht bei Handlungen, die über den gewöhnlichen Geschäftsbetrieb hinausgehen, sowie Kontrollrechte, insbesondere das Recht, den Jahresabschluss einzusehen und zu prüfen. Bei Grundlagengeschäften wie einer Änderung des Gesellschaftsvertrags muss er ohnehin mitwirken. Für die Praxis heißt das: Die KG eignet sich, wenn ein unternehmerisch führender Gesellschafter Kapital von Geldgebern aufnehmen will, die Geld einbringen, aber weder mithaften noch mitentscheiden sollen. Die verbreitete GmbH & Co. KG nutzt genau das, indem eine GmbH die Rolle des Komplementärs übernimmt und so die unbeschränkte Haftung faktisch begrenzt wird.",
-   "erklaerungKurz": "Der Komplementär haftet unbeschränkt und führt die Geschäfte; der Kommanditist haftet nur bis zur Hafteinlage und ist von der Geschäftsführung ausgeschlossen – er hat aber Widerspruchs- und Kontrollrechte.",
-   "erklaerungLang": "Der Leitgedanke der KG lautet: Wer das Risiko trägt, entscheidet – wer nur Geld gibt, kontrolliert.\n• Komplementär: unbeschränkte, unmittelbare Haftung mit dem Privatvermögen; dafür Geschäftsführung und Vertretung nach außen.\n• Kommanditist: Haftung nur bis zur eingetragenen Hafteinlage, nach voller Leistung ausgeschlossen; dafür kein Geschäftsführungs- und kein Vertretungsrecht.\n• Rechte des Kommanditisten trotzdem: Widerspruch bei außergewöhnlichen Geschäften, Einsicht in den Jahresabschluss, Mitwirkung bei Grundlagengeschäften.\n• Einsatzfall: Kapital aufnehmen, ohne Mitsprache und Mithaftung abzugeben.\n• GmbH & Co. KG: Eine GmbH wird Komplementär. Formal haftet der Komplementär weiter unbeschränkt – aber nur mit dem Gesellschaftsvermögen der GmbH.\nMerke: Der Kommanditist ist Geldgeber, nicht Geschäftsführer. Sein Widerspruchsrecht ist eine Bremse, kein Lenkrad.",
+   "musterloesung": "Die Kommanditgesellschaft hat zwei Arten von Gesellschaftern, die sich in Haftung und Mitwirkung unterscheiden. Der persönlich haftende Gesellschafter, der Komplementär, haftet den Gläubigern unbeschränkt, unmittelbar und mit seinem gesamten Vermögen einschließlich des Privatvermögens. Der Kommanditist haftet dagegen nur bis zur Höhe seiner im Handelsregister eingetragenen Hafteinlage; ist diese vollständig geleistet, ist seine persönliche Haftung ausgeschlossen. Diese unterschiedliche Haftung setzt sich unmittelbar in der Geschäftsführung fort, weil Risiko und Einfluss zusammengehören sollen. Die Geschäftsführung und die Vertretung der Gesellschaft nach außen liegen deshalb allein beim Komplementär; nur er kann die KG wirksam verpflichten. Der Kommanditist ist von der Geschäftsführung ausgeschlossen und hat keine Vertretungsmacht. Geschäften, die über den gewöhnlichen Geschäftsbetrieb hinausgehen, muss er allerdings zustimmen; dazu kommen Kontrollrechte, insbesondere das Recht, den Jahresabschluss einzusehen und zu prüfen. Bei Grundlagengeschäften wie einer Änderung des Gesellschaftsvertrags muss er ohnehin mitwirken. Für die Praxis heißt das: Die KG eignet sich, wenn ein unternehmerisch führender Gesellschafter Kapital von Geldgebern aufnehmen will, die Geld einbringen, aber weder mithaften noch mitentscheiden sollen. Die verbreitete GmbH & Co. KG nutzt genau das, indem eine GmbH die Rolle des Komplementärs übernimmt und so die unbeschränkte Haftung faktisch begrenzt wird.",
+   "erklaerungKurz": "Der Komplementär haftet unbeschränkt und führt die Geschäfte; der Kommanditist haftet nur bis zur Hafteinlage und ist von der Geschäftsführung ausgeschlossen – er hat aber Zustimmungs- und Kontrollrechte.",
+   "erklaerungLang": "Der Leitgedanke der KG lautet: Wer das Risiko trägt, entscheidet – wer nur Geld gibt, kontrolliert.\n• Komplementär: unbeschränkte, unmittelbare Haftung mit dem Privatvermögen; dafür Geschäftsführung und Vertretung nach außen.\n• Kommanditist: Haftung nur bis zur eingetragenen Hafteinlage, nach voller Leistung ausgeschlossen; dafür kein Geschäftsführungs- und kein Vertretungsrecht.\n• Rechte des Kommanditisten trotzdem: Zustimmung bei außergewöhnlichen Geschäften, Einsicht in den Jahresabschluss, Mitwirkung bei Grundlagengeschäften.\n• Einsatzfall: Kapital aufnehmen, ohne dass die Geldgeber die Geschäfte führen oder unbeschränkt mithaften.\n• GmbH & Co. KG: Eine GmbH wird Komplementär. Formal haftet der Komplementär weiter unbeschränkt – aber nur mit dem Gesellschaftsvermögen der GmbH.\nMerke: Der Kommanditist ist Geldgeber, nicht Geschäftsführer. Sein Zustimmungsrecht ist eine Bremse, kein Lenkrad.",
    "verweis": "Modul 08, Abschnitt 8.8 – Komplementär und Kommanditist (HGB §§ 105 ff., 161 ff.; GmbHG § 5; AktG § 7)",
    "schluesselbegriffe": {
     "pflicht": [
@@ -2725,7 +2725,7 @@
     ],
     "kuer": [
      "unbeschränkt",
-     "Widerspruchsrecht",
+     "Zustimmung",
      "Kontrollrecht",
      "GmbH & Co. KG"
     ]
@@ -2805,7 +2805,7 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Die Registereintragung ist Folge der Kaufmannseigenschaft, nicht die Ursache; auch ohne Eintrag kann man Istkaufmann sein.",
+      "Die freiwillige Eintragung macht ein Kleingewerbe zum Kannkaufmann (§ 2 HGB). Istkaufmann ist man auch ohne Eintrag.",
       "Einzelunternehmer sind nicht automatisch Kaufleute — das kommt auf die Art des Gewerbes an.",
       "Handwerkskammer-Berechtigung ist etwas anderes; Handwerker können Kaufleute sein, müssen aber nicht."
     ],
@@ -2848,7 +2848,7 @@
       "Eine feste Mitarbeiterzahl schreibt das HGB nicht vor – Art oder Umfang des Betriebs entscheiden im Gesamtbild."
     ],
     "erklaerungKurz": "Kaufmännische Einrichtung zeigt sich v. a. an geordneter Buchführung/Bilanzierung und kaufmännischer Organisation; feste Schwellenwerte gibt es nicht.",
-    "erklaerungLang": "Nach § 1 Abs. 2 HGB kommt es darauf an, ob das Unternehmen nach Art oder Umfang einen kaufmännisch eingerichteten Geschäftsbetrieb erfordert. Typische Merkmale: (1) räumliche Trennung (Büro vs. Produktionsstätte), Verwaltungspersonal, (2) systematische Buchhaltung (nicht nur Kassenbuch), (3) Lagerhaltung, Logistik, oft EDV-Systeme für Bestellwesen und Versand. Größe (Anzahl Mitarbeiter) ist kein zwingendes Merkmal. Ein Ein-Mann-Handwerksbetrieb ohne kaufmännische Einrichtung ist kein Istkaufmann – er kann aber durch freiwillige Eintragung Kannkaufmann werden (§ 2 HGB) –, während ein Großhandel mit systematischen Prozessen typischerweise Kaufmann ist.",
+    "erklaerungLang": "Nach § 1 Abs. 2 HGB kommt es darauf an, ob das Unternehmen nach Art oder Umfang einen kaufmännisch eingerichteten Geschäftsbetrieb erfordert. Typische Merkmale: (1) räumliche Trennung (Büro vs. Produktionsstätte), Verwaltungspersonal, (2) systematische Buchhaltung (nicht nur Kassenbuch), (3) Lagerhaltung, Logistik, oft EDV-Systeme für Bestellwesen und Versand. Größe (Anzahl Mitarbeiter) ist kein zwingendes Merkmal. Ein Ein-Mann-Handwerksbetrieb, der keine kaufmännische Einrichtung erfordert, ist kein Istkaufmann – er kann aber durch freiwillige Eintragung Kannkaufmann werden (§ 2 HGB) –, während ein Großhandel mit systematischen Prozessen typischerweise Kaufmann ist.",
     "verweis": "Modul 08, Abschnitt 8.7 – Kaufmännisch eingerichteter Geschäftsbetrieb (HGB §§ 1–7)"
   },
   {
@@ -2945,9 +2945,9 @@
     "typ": "freitext",
     "schwierigkeit": 2,
     "frage": "Metallbau-Handwerker Hoffmann betreibt seit Jahren einen kleinen Ein-Mann-Betrieb ohne kaufmännische Buchführung, ohne Lager und ohne Mitarbeiter. Prüfe, ob Hoffmann Kaufmann im Sinne des HGB ist, und begründe dein Ergebnis.",
-    "musterloesung": "Hoffmann ist grundsätzlich kein Istkaufmann nach § 1 HGB, weil sein Betrieb nach Art und Umfang keinen in kaufmännischer Weise eingerichteten Geschäftsbetrieb erfordert. Ohne Buchführung, Lager oder Mitarbeiter fehlt die für § 1 HGB nötige kaufmännische Organisation, sodass sein Handelsgewerbe als Kleingewerbe einzustufen ist. Er könnte sich jedoch freiwillig als Kannkaufmann nach § 2 HGB ins Handelsregister eintragen lassen; diese Eintragung wirkt konstitutiv, das heißt, er wird erst durch die Eintragung zum Kaufmann. Solange Hoffmann keine Eintragung vornimmt, bleibt er Nichtkaufmann und unterliegt nicht den Sonderregeln des HGB.",
-    "erklaerungKurz": "Ohne kaufmännische Organisation ist Hoffmann kein Istkaufmann, sondern Kleingewerbetreibender; erst eine freiwillige Eintragung als Kannkaufmann (§ 2 HGB) würde ihn zum Kaufmann machen.",
-    "erklaerungLang": "§ 1 HGB macht die Kaufmannseigenschaft eines Gewerbetreibenden davon abhängig, ob sein Betrieb nach Art und Umfang eine kaufmännische Einrichtung erfordert, etwa Buchführung, Lagerhaltung oder Personal. Ein kleiner Ein-Mann-Betrieb ohne diese Merkmale gilt als Kleingewerbe und ist damit kein Istkaufmann. Nach § 2 HGB kann sich ein Kleingewerbetreibender aber freiwillig ins Handelsregister eintragen lassen und wird dadurch Kannkaufmann. Diese Eintragung wirkt konstitutiv, das heißt rechtsbegründend – ohne Eintragung bleibt Hoffmann Nichtkaufmann.",
+    "musterloesung": "Hoffmann ist grundsätzlich kein Istkaufmann nach § 1 HGB, weil sein Betrieb nach Art und Umfang keinen in kaufmännischer Weise eingerichteten Geschäftsbetrieb erfordert. Dass Lager und Mitarbeiter fehlen und er ohne kaufmännische Buchführung auskommt, spricht dafür, dass keine kaufmännische Einrichtung erforderlich ist; sein Betrieb ist deshalb ein Kleingewerbe. Er könnte sich jedoch freiwillig als Kannkaufmann nach § 2 HGB ins Handelsregister eintragen lassen; diese Eintragung wirkt konstitutiv, das heißt, er wird erst durch die Eintragung zum Kaufmann. Solange Hoffmann keine Eintragung vornimmt, bleibt er Nichtkaufmann und unterliegt nicht den Sonderregeln des HGB.",
+    "erklaerungKurz": "Sein Betrieb erfordert keine kaufmännische Organisation: Hoffmann ist kein Istkaufmann, sondern Kleingewerbetreibender; erst eine freiwillige Eintragung als Kannkaufmann (§ 2 HGB) würde ihn zum Kaufmann machen.",
+    "erklaerungLang": "§ 1 HGB macht die Kaufmannseigenschaft eines Gewerbetreibenden davon abhängig, ob sein Betrieb nach Art und Umfang eine kaufmännische Einrichtung erfordert, etwa Buchführung, Lagerhaltung oder Personal. Fehlen diese Merkmale wie hier, spricht die Gesamtbetrachtung für ein Kleingewerbe; Hoffmann ist damit kein Istkaufmann. Nach § 2 HGB kann sich ein Kleingewerbetreibender aber freiwillig ins Handelsregister eintragen lassen und wird dadurch Kannkaufmann. Diese Eintragung wirkt konstitutiv, das heißt rechtsbegründend – ohne Eintragung bleibt Hoffmann Nichtkaufmann.",
     "verweis": "Modul 08, Abschnitt 8.7 – Der Kannkaufmann (HGB §§ 1–7)",
     "schluesselbegriffe": {
       "pflicht": [
@@ -3072,8 +3072,8 @@
    "gebiet": "B3",
    "typ": "freitext",
    "schwierigkeit": 3,
-   "frage": "Frau Meyer betreibt einen Online-Shop für Softwarelizenzen mit 8 Mitarbeitenden und rund 600.000 EUR Jahresumsatz. Prüfen Sie, ob sie Istkauffrau nach § 1 HGB ist, und begründen Sie.",
-   "musterloesung": "Nach § 1 Abs. 1 HGB ist Kaufmann, wer ein Handelsgewerbe betreibt. Nach § 1 Abs. 2 HGB gilt jeder Gewerbebetrieb als Handelsgewerbe, es sei denn, das Unternehmen erfordert nach Art oder Umfang keinen in kaufmännischer Weise eingerichteten Geschäftsbetrieb. Der Online-Shop von Frau Meyer ist ein Gewerbebetrieb: eine selbstständige, planmäßige, nach außen gerichtete Tätigkeit mit Gewinnerzielungsabsicht, die kein freier Beruf ist. Entscheidend ist damit allein, ob ein kaufmännisch eingerichteter Geschäftsbetrieb erforderlich ist. Dafür sprechen hier deutlich der Jahresumsatz von rund 600.000 EUR, acht Mitarbeitende und ein Online-Handel mit laufend vielen Einzelgeschäften, Lagerhaltung von Lizenzen, Debitorenverwaltung und entsprechendem Buchführungsbedarf. Ein Betrieb dieser Größe lässt sich ohne geordnete Buchführung, Organisation und kaufmännische Abläufe nicht führen. Frau Meyer ist damit Istkauffrau nach § 1 HGB, und zwar kraft Gesetzes, ohne dass es auf ihren Willen ankommt. Sie ist verpflichtet, sich ins Handelsregister eintragen zu lassen; diese Eintragung wirkt bei ihr nur deklaratorisch, sie stellt die bereits bestehende Kaufmannseigenschaft lediglich fest. Wichtig ist die Abgrenzung: Feste Schwellenwerte nennt das HGB nicht, maßgeblich ist eine Gesamtbetrachtung von Art und Umfang.",
+   "frage": "Frau Meyer betreibt einen Online-Shop für Softwarelizenzen mit 8 Mitarbeitenden und rund 600.000 EUR Jahresumsatz. Prüfen Sie, ob sie Istkauffrau nach § 1 HGB ist, und begründen Sie. Gehen Sie auch auf die Wirkung der Handelsregistereintragung ein.",
+   "musterloesung": "Nach § 1 Abs. 1 HGB ist Kaufmann, wer ein Handelsgewerbe betreibt. Nach § 1 Abs. 2 HGB gilt jeder Gewerbebetrieb als Handelsgewerbe, es sei denn, das Unternehmen erfordert nach Art oder Umfang keinen in kaufmännischer Weise eingerichteten Geschäftsbetrieb. Der Online-Shop von Frau Meyer ist ein Gewerbebetrieb: eine selbstständige, planmäßige, nach außen gerichtete Tätigkeit mit Gewinnerzielungsabsicht, die kein freier Beruf ist. Entscheidend ist damit allein, ob ein kaufmännisch eingerichteter Geschäftsbetrieb erforderlich ist. Dafür sprechen hier deutlich der Jahresumsatz von rund 600.000 EUR, acht Mitarbeitende und ein Online-Handel mit laufend vielen Einzelgeschäften, Lizenzverwaltung, Debitorenverwaltung und entsprechendem Buchführungsbedarf. Ein Betrieb dieser Größe lässt sich ohne geordnete Buchführung, Organisation und kaufmännische Abläufe nicht führen. Frau Meyer ist damit Istkauffrau nach § 1 HGB, und zwar kraft Gesetzes, ohne dass es auf ihren Willen ankommt. Sie ist verpflichtet, sich ins Handelsregister eintragen zu lassen; diese Eintragung wirkt bei ihr nur deklaratorisch, sie stellt die bereits bestehende Kaufmannseigenschaft lediglich fest. Wichtig ist die Abgrenzung: Feste Schwellenwerte nennt das HGB nicht, maßgeblich ist eine Gesamtbetrachtung von Art und Umfang.",
    "erklaerungKurz": "Ja, Istkauffrau nach § 1 HGB. 600.000 EUR Umsatz, 8 Mitarbeitende und laufender Online-Handel erfordern einen kaufmännisch eingerichteten Geschäftsbetrieb. Die Eintragung ist nur deklaratorisch.",
    "erklaerungLang": "Der Prüfungsaufbau ist immer derselbe und sollte in der Klausur auch so hingeschrieben werden.\n• Schritt 1 – Gewerbebetrieb? Selbstständig, planmäßig, nach außen gerichtet, Gewinnerzielungsabsicht, kein freier Beruf. Hier ja.\n• Schritt 2 – Kaufmännisch eingerichteter Geschäftsbetrieb erforderlich? Indizien sind Umsatz, Zahl der Mitarbeitenden, Zahl und Vielfalt der Geschäftsvorfälle, Lagerhaltung, Kreditvolumen, Buchführungsbedarf.\n• Schritt 3 – Ergebnis: § 1 HGB greift, die Kaufmannseigenschaft entsteht kraft Gesetzes, nicht durch Eintragung.\n• Schritt 4 – Wirkung der Eintragung: beim Istkaufmann DEKLARATORISCH. Nur beim Kannkaufmann nach § 2 HGB ist sie konstitutiv.\n• ⚠️ Feste Grenzwerte gibt es nicht. Wer in der Klausur eine Umsatzschwelle nennt, verliert Punkte – gefordert ist die Gesamtbetrachtung.\nMerke: Erst Gewerbebetrieb, dann kaufmännische Einrichtung, dann die Wirkung der Eintragung.",
    "verweis": "Modul 08, Abschnitt 8.7 – Der Istkaufmann (HGB §§ 1–7)",
@@ -3159,7 +3159,7 @@
    "optionen": [
     "Wahrheit: Die Firma darf keine Angaben enthalten, die über wesentliche geschäftliche Verhältnisse irreführen (§ 18 Abs. 2 HGB).",
     "Klarheit: Die Firma muss zur Kennzeichnung des Kaufmanns geeignet sein und Unterscheidungskraft besitzen (§ 18 Abs. 1 HGB).",
-    "Beständigkeit: Die Firma darf während der Geschäftstätigkeit beliebig oft gewechselt werden.",
+    "Beständigkeit: Die Firma muss bei jedem Inhaberwechsel durch einen neuen Namen ersetzt werden (§ 22 HGB).",
     "Ausschließlichkeit: Die Firma muss sich von allen am selben Ort eingetragenen Firmen deutlich unterscheiden (§ 30 HGB)."
    ],
    "loesungIndizes": [
@@ -3170,11 +3170,11 @@
    "distraktorErklaerungen": [
     "",
     "",
-    "Die Beständigkeit bedeutet, dass die Firma NICHT beliebig wechseln sollte; Firmenwechsel sind selten und müssen begründet sein.",
+    "Umgekehrt: Beständigkeit heißt, dass die Firma bei Inhaber- oder Namenswechsel fortgeführt werden darf, beim Inhaberwechsel mit Einwilligung (§§ 21, 22, 24 HGB).",
     ""
    ],
    "erklaerungKurz": "Firmengrundsätze: Wahrheit (nicht täuschend), Klarheit (kennzeichnend, unterscheidungskräftig), Beständigkeit (stabil), Ausschließlichkeit (am Ort einmalig).",
-   "erklaerungLang": "Eine gültige Firma nach HGB muss vier Grundsätze erfüllen: (1) Wahrheit: die Firma darf nicht in die Irre führen über die Natur des Gewerbes, (2) Klarheit: die Firma muss zur Kennzeichnung geeignet sein und Unterscheidungskraft besitzen (§ 18 Abs. 1), (3) Beständigkeit: die Firma bleibt über Zeit gleich; häufige Wechsel schaden dem Vertrauen, (4) Ausschließlichkeit: sie muss sich von allen am selben Ort bestehenden Firmen deutlich unterscheiden (§ 30 HGB). Hinzu kommt die Pflicht, eine Rechtsform-Abkürzung (e.K., GmbH, AG) anzufügen.",
+   "erklaerungLang": "Eine gültige Firma nach HGB muss vier Grundsätze erfüllen: (1) Wahrheit: die Firma darf nicht in die Irre führen über die Natur des Gewerbes, (2) Klarheit: die Firma muss zur Kennzeichnung geeignet sein und Unterscheidungskraft besitzen (§ 18 Abs. 1), (3) Beständigkeit: die Firma darf bei Namens-, Inhaber- oder Gesellschafterwechsel fortgeführt werden (§§ 21, 22, 24 HGB), (4) Ausschließlichkeit: sie muss sich von allen am selben Ort bestehenden Firmen deutlich unterscheiden (§ 30 HGB). Hinzu kommt die Pflicht zum Rechtsformzusatz (auch abgekürzt, z. B. e.K., GmbH, AG).",
    "verweis": "Modul 08, Abschnitt 8.7 – Firmengrundsätze (HGB §§ 8, 17–24)"
   },
   {
@@ -3245,7 +3245,7 @@
    "gebiet": "B3",
    "typ": "mtf",
    "schwierigkeit": 1,
-   "frage": "Bewerte die Zulässigkeit der folgenden Firmennamen als wahr (zulässig) oder falsch (nicht zulässig):",
+   "frage": "Bewerte die folgenden Aussagen zu Firmennamen als wahr oder falsch:",
    "aussagen": [
     {
      "text": "„Stahlbau Vennhorn-Metall GmbH“ ist zulässig, wenn die Gesellschaft tatsächlich Stahlbau betreibt.",
@@ -3256,7 +3256,7 @@
      "wahr": false
     },
     {
-     "text": "„Vennhorn-Metall Software AG“ wäre für das Metallbauunternehmen unzulässig, weil der Name über den Geschäftsgegenstand und die Rechtsform täuscht (Firmenwahrheit).",
+     "text": "„Vennhorn-Metall Software AG“ wäre für eine Metallbau-GmbH unzulässig, weil der Name über den Geschäftsgegenstand und die Rechtsform täuscht (Firmenwahrheit).",
      "wahr": true
     },
     {
@@ -3265,7 +3265,7 @@
     }
    ],
    "erklaerungKurz": "Maßstab sind die Firmengrundsätze: Wahrheit (keine Täuschung), Rechtsformzusatz ist Pflicht, Fantasienamen sind erlaubt, wenn sie unterscheidbar und nicht irreführend sind.",
-   "erklaerungLang": "Firmenzulässigkeit prüft: (1) Rechtsformzusatz Pflicht, (2) Wahrheit: „AG“ darf nicht für GmbH verwendet werden, (3) Beständigkeit: Namen mit variabler Jahreszahl verletzen dies, (4) Klarheit und Ausschließlichkeit.",
+   "erklaerungLang": "Firmenzulässigkeit prüft: (1) Rechtsformzusatz Pflicht, (2) Wahrheit: „AG“ darf nicht für GmbH verwendet werden, (3) Klarheit und Ausschließlichkeit.",
    "verweis": "Modul 08, Abschnitt 8.7 – Rechtsformzusatz (HGB §§ 8, 17–24)"
   },
   {
@@ -3316,7 +3316,7 @@
       }
     ],
     "erklaerungKurz": "Kapitalgesellschaften wie die GmbH werden in Abteilung B des Handelsregisters eingetragen (Abteilung A: e.K., OHG, KG). Herr Berg ist laut Auszug allein vertretungsberechtigt – das ist Einzelprokura.",
-    "erklaerungLang": "Das Handelsregister gliedert sich in Abteilung A (Einzelkaufleute, OHG, KG) und Abteilung B (Kapitalgesellschaften wie GmbH und AG). Da die Creglinger Kellereitechnik GmbH eine GmbH ist, erscheint der Eintrag in Abteilung B (erkennbar an „HRB“ = Handelsregister Abteilung B). Laut Auszug ist Herr Berg allein vertretungsberechtigt – das ist Einzelprokura; im Unterschied zur Gesamtprokura (nur gemeinsam mit einer weiteren Person) berechtigt die Einzelprokura zur alleinigen Vertretung bei allen gewöhnlichen und außergewöhnlichen Geschäften des Handelsgewerbes (§§48–53 HGB), mit Ausnahme der Grundlagengeschäfte.",
+    "erklaerungLang": "Das Handelsregister gliedert sich in Abteilung A (Einzelkaufleute, OHG, KG) und Abteilung B (Kapitalgesellschaften wie GmbH und AG). Da die Creglinger Kellereitechnik GmbH eine GmbH ist, erscheint der Eintrag in Abteilung B (erkennbar an „HRB“ = Handelsregister Abteilung B). Laut Auszug ist Herr Berg allein vertretungsberechtigt – das ist Einzelprokura; im Unterschied zur Gesamtprokura (nur gemeinsam mit einer weiteren Person) berechtigt die Einzelprokura zur alleinigen Vertretung bei allen gewöhnlichen und außergewöhnlichen Geschäften des Handelsgewerbes (§§48–53 HGB), mit Ausnahme der Grundlagengeschäfte und – ohne besondere Befugnis – der Veräußerung und Belastung von Grundstücken.",
     "verweis": "Modul 08, Abschnitt 8.7 – Registerauszug (HGB §§ 8, 17–24)"
   },
   {
@@ -3337,8 +3337,8 @@
    "typ": "erklaeren",
    "schwierigkeit": 2,
    "frage": "Erkläre, warum die Ohrnbacher-Metall GmbH nicht unter dem Namen „Ohrnbacher-Metall Stahl AG“ auftreten darf, obwohl der Name werbewirksamer klingen könnte.",
-   "musterloesung": "Die Firma ist der im Handelsregister eingetragene Name, unter dem ein Kaufmann seine Geschäfte betreibt, und muss den Firmengrundsätzen der §§ 18, 19 HGB entsprechen. Der Grundsatz der Wahrheit verlangt, dass die Firma keine irreführenden Angaben enthält – da das Unternehmen tatsächlich als GmbH und nicht als AG organisiert ist, wäre der Rechtsformzusatz „AG“ unwahr und würde über die tatsächliche Haftungsform täuschen. Der vorgeschriebene Rechtsformzusatz ist Pflichtbestandteil der Firma und muss die reale Rechtsform widerspiegeln, damit Geschäftspartner die Haftungsverhältnisse erkennen können. Deshalb muss das Unternehmen weiterhin den Zusatz „GmbH“ führen und darf sich nicht als „AG“ bezeichnen, auch wenn der Name werblich attraktiver wäre.",
-   "erklaerungKurz": "Der Firmengrundsatz der Wahrheit (§ 18 Abs. 2 HGB) verbietet einen falschen Rechtsformzusatz (§ 19 HGB); die GmbH würde als AG auftreten, was über die tatsächliche Haftungsform täuscht.",
+   "musterloesung": "Die Firma ist der im Handelsregister eingetragene Name, unter dem ein Kaufmann seine Geschäfte betreibt, und muss den Firmengrundsätzen der §§ 18, 19 HGB entsprechen. Der Grundsatz der Wahrheit verlangt, dass die Firma keine irreführenden Angaben enthält – da das Unternehmen tatsächlich als GmbH und nicht als AG organisiert ist, wäre der Rechtsformzusatz „AG“ unwahr und würde über die tatsächliche Rechtsform täuschen. Der vorgeschriebene Rechtsformzusatz ist Pflichtbestandteil der Firma und muss die reale Rechtsform widerspiegeln, damit Geschäftspartner die Haftungsverhältnisse erkennen können. Deshalb muss das Unternehmen weiterhin den Zusatz „GmbH“ führen und darf sich nicht als „AG“ bezeichnen, auch wenn der Name werblich attraktiver wäre.",
+   "erklaerungKurz": "Der Firmengrundsatz der Wahrheit (§ 18 Abs. 2 HGB) verbietet einen falschen Rechtsformzusatz (§ 19 HGB); die GmbH würde als AG auftreten, was über die tatsächliche Rechtsform täuscht.",
    "erklaerungLang": "Nach § 17 HGB ist die Firma der Name, unter dem ein Kaufmann im Handelsregister eingetragen ist und seine Geschäfte führt. Sie muss verschiedenen Grundsätzen genügen, unter anderem der Firmenwahrheit (§ 18 Abs. 2 HGB): Die Firma darf keine falschen Angaben über wesentliche geschäftliche Verhältnisse enthalten. Der Rechtsformzusatz ist Pflichtbestandteil der Firma (§ 19 HGB) und zeigt Geschäftspartnern, wie die Haftung geregelt ist – bei einer GmbH haftet nur das Gesellschaftsvermögen, bei einer AG gelten andere Organe und Kapitalvorschriften. Würde die Ohrnbacher-Metall GmbH den Zusatz „AG“ führen, wäre dies unwahr und irreführend, weshalb der Zusatz „GmbH“ zwingend beibehalten werden muss.",
    "verweis": "Modul 08, Abschnitt 8.7 – Rechtsformzusatz (HGB §§ 17–19)",
    "schluesselbegriffe": {
@@ -3384,8 +3384,8 @@
     "typ": "erklaeren",
     "schwierigkeit": 3,
     "frage": "Erläutern Sie, warum die Firmierung ‚Billig-IT Mustermann‘ vom Registergericht abgelehnt werden könnte, und nennen Sie zwei Gestaltungsalternativen.",
-    "musterloesung": "Das Registergericht prüft eine angemeldete Firma an den Firmengrundsätzen des HGB. Zwei davon sind hier berührt. Erstens der Grundsatz der Firmenwahrheit: Der Bestandteil ‚Billig‘ ist eine Angabe über die Preisstellung des Unternehmens und damit geeignet, über wesentliche geschäftliche Verhältnisse zu täuschen; er wäre nur zulässig, wenn das Unternehmen dauerhaft tatsächlich deutlich unter dem Marktpreis anbietet, was sich weder nachweisen noch auf Dauer sichern lässt. Zweitens fehlt der zwingende Rechtsformzusatz: Jede Firma muss die Rechtsform erkennbar machen, bei einem eingetragenen Einzelkaufmann also ‚e.K.‘, ‚e.Kfm.‘ oder ‚eingetragener Kaufmann‘. Ohne ihn ist die Firma unabhängig vom Wortbestandteil ‚Billig‘ nicht eintragungsfähig. Zwei Gestaltungsalternativen: Erstens eine Personenfirma mit Rechtsformzusatz und sachlichem Tätigkeitshinweis, etwa ‚Mustermann IT-Service e.K.‘ – wahr, klar, unterscheidbar. Zweitens eine Sach- oder Fantasiefirma ohne wertende Preisaussage, etwa ‚Mustermann Systemhaus e.K.‘ oder ‚NordIT Mustermann e.K.‘. Wer die Preisaussage unbedingt kommunizieren möchte, kann sie als Werbeslogan außerhalb der Firma führen; der Slogan unterliegt nicht dem Firmenrecht.",
-    "erklaerungKurz": "‚Billig‘ verstößt gegen die Firmenwahrheit (Täuschung über die Preisstellung), und der Rechtsformzusatz ‚e.K.‘ fehlt. Alternativen: ‚Mustermann IT-Service e.K.‘ oder ‚Mustermann Systemhaus e.K.‘.",
+    "musterloesung": "Das Registergericht prüft eine angemeldete Firma an den Firmengrundsätzen des HGB. Zwei davon sind hier berührt. Erstens der Grundsatz der Firmenwahrheit: Der Bestandteil ‚Billig‘ ist eine Angabe über die Preisstellung des Unternehmens und damit geeignet, über wesentliche geschäftliche Verhältnisse zu täuschen; er wäre nur zulässig, wenn das Unternehmen dauerhaft tatsächlich deutlich unter dem Marktpreis anbietet, was sich weder nachweisen noch auf Dauer sichern lässt. Zweitens fehlt der zwingende Rechtsformzusatz: Jede Firma muss die Rechtsform erkennbar machen, bei einem eingetragenen Einzelkaufmann also ‚e.K.‘, ‚e.Kfm.‘ oder ‚eingetragener Kaufmann‘. Ohne ihn ist die Firma unabhängig vom Wortbestandteil ‚Billig‘ nicht eintragungsfähig. Zwei Gestaltungsalternativen: Erstens eine Personenfirma mit Rechtsformzusatz und sachlichem Tätigkeitshinweis, etwa ‚Mustermann IT-Service e.K.‘ – wahr, klar, unterscheidbar. Zweitens eine Fantasiefirma ohne wertende Preisaussage, etwa ‚NordIT e.K.‘. Wer die Preisaussage unbedingt kommunizieren möchte, kann sie als Werbeslogan außerhalb der Firma führen; der Slogan unterliegt nicht dem Firmenrecht.",
+    "erklaerungKurz": "‚Billig‘ verstößt gegen die Firmenwahrheit (Täuschung über die Preisstellung), und der Rechtsformzusatz ‚e.K.‘ fehlt. Alternativen: ‚Mustermann IT-Service e.K.‘ oder ‚NordIT e.K.‘.",
     "erklaerungLang": "Das Registergericht prüft jede Firma an den Firmengrundsätzen – hier scheitern gleich zwei.\n• Firmenwahrheit: Die Firma darf nicht über wesentliche geschäftliche Verhältnisse täuschen. Wertende Preisangaben wie ‚Billig‘, ‚Günstig‘ oder ‚Discount‘ sind heikel, weil sie eine Zusage machen, die dauerhaft gelten müsste.\n• Rechtsformzusatz: Er ist Pflicht und macht die Haftungsverhältnisse erkennbar. Beim eingetragenen Einzelkaufmann ist das ‚e.K.‘.\n• Die weiteren Grundsätze zur Kontrolle: Klarheit (verständlich und unterscheidbar), Ausschließlichkeit (Unterscheidbarkeit von bestehenden Firmen am Ort), Beständigkeit (bleibt bei Inhaberwechsel), Öffentlichkeit (Eintragung).\n• Fantasienamen sind erlaubt, solange sie nicht irreführen – das Problem ist nicht die Fantasie, sondern die Behauptung.\nMerke: Was die Firma verspricht, muss dauerhaft stimmen. Werbeaussagen gehören in den Slogan, nicht in den Handelsnamen.",
     "verweis": "Modul 08, Abschnitt 8.7 – Rechtsformzusatz (HGB §§ 8, 17–24)",
     "schluesselbegriffe": {
@@ -3592,7 +3592,7 @@
      "Laissez-faire-Stil"
     ],
     [
-     "Kombination aus allen Stilen je nach Situation und Mitarbeiterkompetenz",
+     "Wechsel zwischen den Stilen, je nach Aufgabe und Können der Mitarbeiter",
      "Situativer Führungsstil"
     ]
    ],
@@ -3645,7 +3645,7 @@
     }
    ],
    "erklaerungKurz": "Die Aufgabenorientierung zeigt sich daran, wie klar Ziele gesetzt und verfolgt werden - 20 Seiten Anweisung gegen 3 verschobene Quartale -, die Mitarbeiterorientierung daran, wie ernst Menschen und ihre Einwände genommen werden. Beides ist unabhängig voneinander steigerbar.",
-   "erklaerungLang": "Das Verhaltensgitter von Blake und Mouton beschreibt Führung über zwei getrennte Dimensionen: die Orientierung an der Aufgabe und die an den Menschen. Die Teamleiterin kümmert sich intensiv um ihr Team, vermeidet aber jede Leistungsvorgabe - das ist der Glacehandschuh-Stil (1,9), oft als „Wohlfühlklima ohne Ergebnis“ beschrieben. Der Geschäftsführer treibt die Aufgabe maximal und lässt keinen Menschen zu Wort kommen - Befehl-Gehorsam-Stil (9,1). Der Gruppenleiter tut weder das eine noch das andere und verwaltet nur; das ist der Überlebens- oder Laissez-faire-Stil (1,1), im Modell die schwächste Ausprägung. Der Schichtleiter verbindet beides: klare Ziele UND ernst genommene Einwände, und genau daraus entsteht die bessere Lösung, die den Termin hält. Das ist der Team-Stil (9,9), den Blake und Mouton als Idealfall beschreiben. Der zentrale Gedanke des Modells ist, dass die beiden Dimensionen KEIN Gegensatz sind: Man muss Menschlichkeit nicht gegen Ergebnisorientierung eintauschen.",
+   "erklaerungLang": "Das Verhaltensgitter von Blake und Mouton beschreibt Führung über zwei getrennte Dimensionen: die Orientierung an der Aufgabe und die an den Menschen. Die Teamleiterin kümmert sich intensiv um ihr Team, vermeidet aber jede Leistungsvorgabe - das ist der Glacéhandschuh-Stil (1,9), oft als „Wohlfühlklima ohne Ergebnis“ beschrieben. Der Geschäftsführer treibt die Aufgabe maximal und lässt keinen Menschen zu Wort kommen - Befehl-Gehorsam-Stil (9,1). Der Gruppenleiter tut weder das eine noch das andere und verwaltet nur; das ist der Überlebens- oder Laissez-faire-Stil (1,1), im Modell die schwächste Ausprägung. Der Schichtleiter verbindet beides: klare Ziele UND ernst genommene Einwände, und genau daraus entsteht die bessere Lösung, die den Termin hält. Das ist der Team-Stil (9,9), den Blake und Mouton als Idealfall beschreiben. Der zentrale Gedanke des Modells ist, dass die beiden Dimensionen KEIN Gegensatz sind: Man muss Menschlichkeit nicht gegen Ergebnisorientierung eintauschen.",
    "verweis": "Modul 08, Abschnitt 8.9 – Verhaltensgitter"
   },
   {
