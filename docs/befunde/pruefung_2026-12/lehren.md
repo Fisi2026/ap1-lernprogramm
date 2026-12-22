@@ -96,3 +96,5 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Tipp zu Konsolenbefehlen** (TI13: M04-977, M04-979, M04-985): Die englischen Wörter hinter dem Kürzel („make directory“) nennen den Befehl. Nur auf Schalter, Reihenfolge und Ziel hinweisen.
 - **Tipp zählt die Punkte der Musterlösung auf** (TI13: M05-005, M05-306): Bei „Nennen Sie n“ keine Beispiele oder Zeitpunkte geben, die den Kernpunkten einzeln entsprechen.
 - **Übungsprüfung oder Fall zusammenstellen** (PS1 bis PS3): Alle Teile hintereinander lesen und fragen, ob einer die Lösung eines anderen nennt; der einzelne Teil sieht dabei immer in Ordnung aus.
+- **Tipp warnt vor Signalwörtern** (TI14, TI16: M05-962, M06-750, M06-940): „Achte auf ‚automatisch‘, ‚stets‘, ‚weil‘“ zeigt genau auf die falschen Aussagen oder macht eine wahre verdächtig. Den Sachmaßstab nennen, nicht das Wort.
+- **Tipp zählt je Option ein Merkmal auf** (TI15, TI16: M06-206, M06-622): „Meldet nur, schützt vor Mitlesen, betrifft nur das Internet …“ bildet die Optionen eins zu eins ab. Eine offene Frage stellen statt einer Aufzählung.

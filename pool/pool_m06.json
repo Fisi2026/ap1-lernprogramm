@@ -3763,6 +3763,7 @@
     "erklaerungKurz": "Fehlalarme: 0,4 % von 25.000 = 100 je Tag und Netz – im IPS blockieren sie legitime Verbindungen, im IDS erzeugen sie nur Meldungen. Darum IDS im Produktionsnetz, IPS am Webserver.",
     "erklaerungLang": "Gesucht ist, wo ein Fehlalarm tragbar ist.\n• 0,4 % von 25.000 Verbindungen = 100 Fehlalarme je Tag und Netz.\n• IDS: passiv am Spiegelport, ein Fehlalarm bleibt eine Meldung, ein Ausfall unterbricht nichts – passend für die Maschinensteuerungen.\n• IPS: inline, blockiert Angriffe über den erlaubten Port 443; ein Fehlalarm kann aber eine legitime Verbindung sperren – am Webserver lässt er sich durch gezielte Ausnahmen beherrschen.\n• Weil Port 443 TLS-verschlüsselt ist, erkennt das IPS Angriffe im Inhalt nur mit TLS-Inspection (Entschlüsselung vor dem IPS).\nMerke: Wo ein Fehlalarm nichts unterbrechen darf, meldet ein IDS; wo Angriffe abgewehrt werden müssen, blockiert ein IPS.",
     "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
+    "tipp": "Rechne zuerst die Fehlalarme je Tag aus. Überlege dann für jedes Netz: Was richtet ein Fehlalarm an, wenn das System selbst eingreift?",
     "gebiet": "B2"
   },
   {
@@ -3798,6 +3799,7 @@
     "erklaerungKurz": "Hinter der Firewall bleiben 60 Alarme (1.200 − 1.140) = 2 Stunden Prüfaufwand statt 40 Stunden – und die Verbindungen über den erlaubten Port 443 bleiben sichtbar (ihren verschlüsselten Inhalt prüft es nur mit TLS-Inspection).",
     "erklaerungLang": "Gesucht ist der Platz mit aussagekräftigen Alarmen.\n• Vor der Firewall: 1.200 Alarme × 2 Minuten = 2.400 Minuten = 40 Stunden täglich, davon 1.140 Alarme ohne Handlungsbedarf.\n• Hinter der Firewall: 1.200 − 1.140 = 60 Alarme × 2 Minuten = 120 Minuten = 2 Stunden.\n• Dort sieht das IDS genau die Verbindungen, die über erlaubte Ports wie 443 kommen; den Inhalt verschlüsselter HTTPS-Verbindungen prüft es nur mit TLS-Inspection.\nMerke: Ein NIDS hinter der Firewall liefert wenige, aussagekräftige Alarme.",
     "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
+    "tipp": "Ziehe von allen Alarmen die abgewiesenen ab und nimm die Prüfzeit mal. Frage dich dann, was die Firewall bei Port 443 tut.",
     "gebiet": "B2"
   },
   {
@@ -3841,6 +3843,7 @@
     "erklaerungKurz": "Die Signaturerkennung braucht Updates für Bekanntes; neue Angriffe erkennt nur die anomaliebasierte Erkennung, die dafür mehr Fehlalarme liefert und geprüft werden muss.",
     "erklaerungLang": "Beide Erkennungsmethoden haben Stärken und Schwächen.\n• Signaturbasiert: erkennt Muster bekannter Angriffe, wenige Fehlalarme, braucht regelmäßige Updates und ist blind für Neues (Zero-Day).\n• Anomaliebasiert: lernt zuerst das normale Verhalten und meldet Abweichungen; erkennt auch neue Angriffe, neigt aber zu mehr Fehlalarmen.\n• Beide Bauformen können beide Methoden nutzen – ein Verzicht auf Updates oder eine Erkennung ohne Lernphase hilft nicht.\nMerke: Signaturen für das Bekannte, Anomalieerkennung für das Neue.",
     "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
+    "tipp": "Trenne die zwei Ursachen: bekannte Werkzeuge und unbekannte Schwachstelle. Welche Methode hilft wogegen, und was kostet sie im Alltag?",
     "gebiet": "B2"
   },
   {
@@ -3876,6 +3879,7 @@
     "erklaerungKurz": "Ein NIDS sieht bei HTTPS nur Verbindungsdaten (Portscans bleiben erkennbar); den Inhalt prüft erst eine TLS-Inspection oder ein HIDS auf dem Server.",
     "erklaerungLang": "Gesucht ist, was die Verschlüsselung verbirgt und was nicht.\n• TLS verschlüsselt den Inhalt; Adressen, Ports und Zeitpunkte bleiben sichtbar – ein Portscan fällt dem NIDS weiter auf.\n• Angriffe im Inhalt sieht das NIDS nur, wenn der Verkehr an einer Stelle entschlüsselt wird (TLS-Inspection).\n• Alternativ prüft ein HIDS auf dem Server selbst.\nMerke: Verschlüsselung macht ein NIDS für den Inhalt blind, nicht für die Verbindungsdaten.",
     "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
+    "tipp": "Was verschlüsselt TLS an einem Paket, und was müssen Router unterwegs trotzdem lesen können, um es zuzustellen?",
     "gebiet": "B2"
   },
   {
@@ -3911,6 +3915,7 @@
     "erklaerungKurz": "Alarm prüfen: Server A passt zum Update (wahrscheinlich Fehlalarm), Server B ohne Anlass und mit unbekannter Anmeldung ist Angriffsverdacht – eingrenzen und Spuren sichern.",
     "erklaerungLang": "Gesucht ist die Reaktion, die beide Alarme richtig einordnet.\n• Jeder Alarm wird zuerst geprüft – echter Angriff oder Fehlalarm?\n• Server A: Die Änderung fällt in das Wartungsfenster mit Update, also wahrscheinlich Fehlalarm; Abgleich mit dem Änderungsprotokoll.\n• Server B: kein geplanter Anlass, unbekannte Anmeldung – Verdacht; eingrenzen, zum Beispiel vom Netz trennen, und Spuren sichern, bevor bereinigt wird.\nMerke: Erst prüfen, dann eingrenzen und Spuren sichern – nicht abschalten und nicht blind neu installieren.",
     "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
+    "tipp": "Frage bei jedem Server: Gibt es eine harmlose Erklärung für die Änderung? Und welcher Schritt würde Beweise zerstören?",
     "gebiet": "B2"
   },
   {
@@ -3954,6 +3959,7 @@
     "erklaerungKurz": "Jedes System deckt etwas anderes ab: Die Firewall lässt erlaubten Verkehr durch, das IDS meldet Angriffe, der Virenscanner findet Schadsoftware in Dateien. Sie ergänzen sich.",
     "erklaerungLang": "Die drei Systeme lösen unterschiedliche Aufgaben.\n• Firewall: erlaubt oder sperrt Verbindungen nach Regeln – Port 443 ist erlaubt, der Angriff darüber läuft durch.\n• IDS: erkennt Angriffe und meldet sie, etwa den Portscan (viele Ports, eine Adresse); es blockiert nicht selbst.\n• Virenscanner: findet Schadsoftware in Dateien auf dem Rechner, nicht im Netzverkehr.\nMerke: IDS und IPS ergänzen Firewall und Virenschutz, sie ersetzen sie nicht.",
     "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
+    "tipp": "Schreibe zu jedem der drei Systeme auf, wo es arbeitet und ob es eingreift oder nur Bescheid gibt. Halte dann jede Aussage dagegen.",
     "gebiet": "B2"
   },
   {
@@ -3997,6 +4003,7 @@
     "erklaerungKurz": "Die NGFW erkennt Anwendungen unabhängig vom Port und hat oft ein IPS eingebaut; die tiefere Prüfung kostet Geschwindigkeit, deshalb gehört der Durchsatz vor den Kauf.",
     "erklaerungLang": "Eine NGFW prüft tiefer als ein Paketfilter.\n• Paketfilter: wertet Adressen und Ports aus; die NGFW erkennt zusätzlich Anwendungen und Inhalte (Deep Packet Inspection), unabhängig vom Port.\n• Sie bringt oft ein integriertes IPS mit – ob das gewählte Modell es enthält, ist zu klären.\n• Je tiefer die Prüfung, desto langsamer die Firewall: Bei ausgelastetem Anschluss ist der Durchsatz vorab zu messen.\nMerke: Je tiefer die Firewall prüft, desto mehr erkennt sie – und desto langsamer ist sie.",
     "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
+    "tipp": "Überlege, was ein Paketfilter und was eine NGFW an einem Paket ansieht. Was bedeutet das für die Erkennung und für das Tempo?",
     "gebiet": "B2"
   },
   {
@@ -4032,6 +4039,7 @@
     "erklaerungKurz": "150 von 200 = 75 % False Positives; gefährlicher sind die 10 False Negatives. Fehlalarme senkt man mit gezielten Ausnahmen, nicht mit Abschalten.",
     "erklaerungLang": "Gesucht ist die richtige Einordnung der beiden Fehlerarten.\n• False Positive: Alarm trotz harmlosem Verkehr – hier 150 von 200 Alarmen = 75 %.\n• False Negative: echter Angriff ohne Alarm – hier 10; der gefährlichere Fehler.\n• Gegen Fehlalarme legt man gezielte Ausnahmen für den geprüften Verkehr an; Erkennung und Updates bleiben eingeschaltet.\nMerke: Ein übersehener Angriff wiegt schwerer als ein Fehlalarm.",
     "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
+    "tipp": "False Positive: Alarm ohne Angriff. False Negative: Angriff ohne Alarm. Rechne den Anteil aus und frage dich, was mehr Schaden anrichtet.",
     "gebiet": "B2"
   },
   {
@@ -4068,7 +4076,8 @@
     ],
     "erklaerungKurz": "Zwei beliebige Ausfälle verkraftet nur RAID 6. Für 10 TB netto bei 4-TB-Platten braucht es (n − 2) × 4 ≥ 10, also n = 5 (12 TB); mit 4 Platten wären es nur 8 TB.",
     "erklaerungLang": "Beide Vorgaben müssen zugleich erfüllt sein: Kapazität und Ausfallsicherheit.\n• Zwei beliebige Ausfälle: nur RAID 6 (doppelte Parität). RAID 5 verkraftet einen Ausfall, RAID 10 nur einen sicher.\n• Kapazität RAID 6: (n − 2) × 4 TB ≥ 10 TB → n − 2 ≥ 2,5 → n = 5 mit 12 TB netto. Bei n = 4 sind es nur 8 TB.\n• RAID 5 (4 Platten) und RAID 10 (6 Platten) liefern zwar 12 TB, erfüllen aber die Ausfallvorgabe nicht.\nMerke: Erst die Ausfallsicherheit klären (Level), dann die Plattenzahl aus der Kapazitätsformel.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Streiche zuerst alles, was nicht jede Kombination von zwei Ausfällen übersteht. Rechne danach die Nettokapazität selbst nach."
   },
   {
     "pruefungsteil": "AP2",
@@ -4111,7 +4120,8 @@
     ],
     "erklaerungKurz": "RAID 5 aus 4 Platten: 24 TB netto. Die Hot Spare startet den Rebuild selbst (aus Parität, nicht aus dem Backup); bis er fertig ist, gibt es keine Redundanz.",
     "erklaerungLang": "Die Hot Spare verkürzt die Zeit ohne Redundanz, sie ersetzt aber weder Parität noch Backup.\n• Kapazität: Nur die vier RAID-Platten zählen, (4 − 1) × 8 TB = 24 TB. Die Hot Spare liegt bereit und trägt keine Daten.\n• Ausfall: Der Controller baut die Daten aus der Parität auf der Hot Spare neu auf – automatisch, ohne Eingriff.\n• Währenddessen ist das RAID degradiert: Ein zweiter Ausfall bedeutet bei RAID 5 Datenverlust.\nMerke: Hot Spare = automatischer Rebuild, aber keine zusätzliche Kapazität und keine zweite Redundanz.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Überlege je Aussage: Was tut die fünfte Platte, bevor und nachdem eine andere defekt ist, und was gilt, bis der alte Schutz wieder da ist?"
   },
   {
     "pruefungsteil": "AP2",
@@ -4158,7 +4168,8 @@
     ],
     "erklaerungKurz": "RAID 5: (6 − 1) × 4 = 20 TB · RAID 6: (6 − 2) × 4 = 16 TB · RAID 10: 6 × 4 ÷ 2 = 12 TB · RAID 0: 24 TB · ungleiche Platten zählen nur mit der kleinsten: (3 − 1) × 2 = 4 TB.",
     "erklaerungLang": "Jedes Level hat seine eigene Formel für die Nettokapazität.\n• RAID 0: alle Platten nutzbar, 6 × 4 TB = 24 TB (ohne Redundanz).\n• RAID 5: eine Platte geht für Parität verloren, (6 − 1) × 4 TB = 20 TB.\n• RAID 6: zwei Platten für Parität, (6 − 2) × 4 TB = 16 TB.\n• RAID 10: die Hälfte des Rohspeichers, 24 TB ÷ 2 = 12 TB.\n• Ungleiche Platten: Jede zählt nur mit der kleinsten (2 TB), also (3 − 1) × 2 TB = 4 TB.\nMerke: RAID 0 = n, RAID 5 = n − 1, RAID 6 = n − 2, RAID 10 = n ÷ 2 – jeweils mal die kleinste Plattengröße.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "RAID 0: n Platten, RAID 5: n − 1, RAID 6: n − 2, RAID 10: die Hälfte. Bei ungleichen Platten zählt jede nur so viel wie die kleinste."
   },
   {
     "pruefungsteil": "AP2",
@@ -4193,7 +4204,8 @@
     ],
     "erklaerungKurz": "RAID 6 verkraftet zwei beliebige Ausfälle. RAID 5 verkraftet nur einen, RAID 10 nur einen je Spiegelpaar – Platte 1 + 2 sind dasselbe Paar, die Daten sind verloren.",
     "erklaerungLang": "Entscheidend ist, WELCHE Platten ausfallen.\n• RAID 5: eine Parität – zwei Ausfälle sind nicht abgedeckt.\n• RAID 10: ein Ausfall je Spiegelpaar ist unkritisch; fallen beide Platten eines Paares aus (hier 1 und 2), sind die Daten verloren.\n• RAID 6: doppelte Parität – zwei beliebige Platten dürfen ausfallen.\nMerke: RAID 10 verkraftet zwei Ausfälle nur mit Glück, RAID 6 immer.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Zeichne für jeden Server vier Platten auf und streiche 1 und 2 durch. Achte bei RAID 10 darauf, wo die Kopie jeder Platte liegt."
   },
   {
     "pruefungsteil": "AP2",
@@ -4235,7 +4247,8 @@
     ],
     "erklaerungKurz": "RAID 5: (n − 1) × 4 ≥ 12 → n = 4. RAID 10: n × 4 ÷ 2 ≥ 12 → n = 6. Differenz 2 Platten × 120 EUR = 240 EUR Mehrkosten.",
     "erklaerungLang": "Aus der Kapazitätsformel wird die Plattenzahl rückwärts bestimmt.\n• RAID 5: (n − 1) × 4 TB ≥ 12 TB → n − 1 ≥ 3 → n = 4 Platten.\n• RAID 10: n × 4 TB ÷ 2 ≥ 12 TB → n ≥ 6 Platten (mehr Platten, weil die Hälfte für die Spiegel bleibt).\n• Mehraufwand: 6 − 4 = 2 Platten × 120 EUR = 240 EUR.\n• Dafür vermeidet RAID 10 die Paritätsberechnung beim Schreiben.\nMerke: RAID 10 kostet bei gleicher Nettokapazität mehr Platten als RAID 5 – das ist der Preis für schnelles Schreiben.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "RAID 5: (n − 1) mal Plattengröße, RAID 10: n mal Plattengröße geteilt durch 2. Suche jeweils das kleinste n, das für den Bedarf reicht."
   },
   {
     "pruefungsteil": "AP2",
@@ -4278,7 +4291,8 @@
     ],
     "erklaerungKurz": "Im Zustand „degraded“ fehlt die Redundanz: sofort tauschen, aktuelles Backup sicherstellen, Last während des Rebuilds gering halten. RAID ersetzt kein Backup.",
     "erklaerungLang": "Nach dem ersten Ausfall zählt jede Stunde.\n• Platte sofort tauschen: Der Rebuild berechnet die Daten aus der Parität neu.\n• Backup aktualisieren: Ein zweiter Ausfall bedeutet bei RAID 5 Totalverlust; ein drei Tage altes Backup ist dann die letzte Rückfallebene.\n• Last gering halten: Der Rebuild liest alle Platten vollständig; Platten derselben Charge altern gleich, das Risiko ist erhöht.\n• Ein Umwandeln in RAID 0 würde die Redundanz endgültig aufgeben.\nMerke: Degraded = ohne Netz – tauschen, sichern, entlasten.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Stelle dir vor, morgen früh geht noch eine Platte kaputt. Welche Maßnahmen machen das unwahrscheinlicher oder weniger schlimm?"
   },
   {
     "id": "M06-101",
@@ -4501,7 +4515,8 @@
     ],
     "erklaerungKurz": "CEO-Fraud/Phishing-E-Mail: Verifizierung über bekanntem Kanal + IT-Benachrichtigung ist die sichere Reaktion.",
     "erklaerungLang": "Bei einer angeblichen Chef-Mail gilt: nichts anklicken, den Absender über einen bekannten Kanal verifizieren.\n• Phishing-E-Mails ahmen vertrauenswürdige Personen nach – CEO, Finanzamt, Bank – und erzeugen Druck durch Dringlichkeit (CEO = Chief Executive Officer, oberste Geschäftsführung).\n• Nicht auf Links klicken.\n• Den Absender über einen bekannten Kanal verifizieren, also telefonisch oder persönlich.\n• Das IT-Team informieren (IT = Informationstechnik).\n• Gegebenenfalls alle Mitarbeiter warnen.\nMerke: Ein gutes Awareness-Training schult Mitarbeiter darin, solche Mails zu erkennen.",
-    "verweis": "Modul 06, Abschnitt 6.1 – Social Engineering: der Angriff auf den Menschen"
+    "verweis": "Modul 06, Abschnitt 6.1 – Social Engineering: der Angriff auf den Menschen",
+    "tipp": "Prüfe jede Reaktion doppelt: Was passiert, wenn die Mail echt ist, und was, wenn sie eine Fälschung ist?"
   },
   {
     "id": "M06-107",
@@ -4711,6 +4726,7 @@
     "erklaerungKurz": "Phishing-Merkmale: falsche Absender, Dringlichkeit, verdächtige Links/Anhänge, Fehler, generische Anrede.",
     "erklaerungLang": "Phishing ist eine häufige Angriffsform, die nur mit Benutzer-Bewusstsein zu stoppen ist.\n• Organisationen sollten Awareness-Trainings durchführen.\n• Sie sollten auch interne Phishing-Simulationen starten.\n• Die Erkennungsmerkmale sind gute Indikatoren, aber kein 100%iger Schutz.\nMerke: Technische Maßnahmen wie E-Mail-Filter und Zwei-Faktor-Authentifizierung ergänzen das Training.",
     "verweis": "Modul 06, Abschnitt 6.1 – Eine Phishing-Mail erkennen",
+    "tipp": "Gehe eine Mail gedanklich von oben nach unten durch. Was ist jeweils anders als bei einer echten Mail, und was soll das bei dir auslösen?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -4807,7 +4823,8 @@
     ],
     "erklaerungKurz": "Externe Auftragsverarbeiter benötigen einen Auftragsverarbeitungsvertrag nach Art. 28 DSGVO mit spezifischen Datenschutz-Anforderungen.",
     "erklaerungLang": "Erforderlich ist ein Auftragsverarbeitungsvertrag (DSGVO = Datenschutz-Grundverordnung).\n• Art. 28 DSGVO schreibt vor, dass bei der Auftragsverarbeitung ein Vertrag besteht, der sicherstellt, dass der Auftragsverarbeiter die Datenschutzanforderungen einhält.\n• Er muss Gegenstand und Dauer sowie Art und Zweck der Verarbeitung nennen.\n• Ebenso die Art der Daten, die Gruppen der betroffenen Personen und die Bindung an die Weisungen des Auftraggebers.\n• Ebenso Garantien für die Sicherheit, also technische und organisatorische Maßnahmen.\n• Ebenso die Löschung oder Rückgabe der Daten nach dem Ende des Auftrags.\nMerke: Das ist eine häufige Prüfungsfrage in der AP1 (AP1 = Abschlussprüfung Teil 1).",
-    "verweis": "Modul 06, Abschnitt 6.1 DSGVO Auftragsverarbeitung Art. 28"
+    "verweis": "Modul 06, Abschnitt 6.1 DSGVO Auftragsverarbeitung Art. 28",
+    "tipp": "Frage dich, in welcher Rolle der Anbieter mit den Kundendaten umgeht: für eigene Zwecke oder für den Shop?"
   },
   {
     "id": "M06-110",
@@ -5460,7 +5477,8 @@
     ],
     "erklaerungKurz": "Inkrementelle Wiederherstellung: Vollsicherung (Basis) + ALLE inkrementellen Sicherungen in Reihenfolge, da jede nur seit der vorigen gespeichert hat.",
     "erklaerungLang": "Für die Wiederherstellung am Freitag braucht man ALLE Sicherungen von Montag bis Freitag in exakter Reihenfolge.\n• Die inkrementelle Sicherung sichert nur Änderungen seit der letzten Sicherung, egal welcher Art. Das ist speichereffizient, macht die Wiederherstellung aber aufwendiger.\n• Beispiel: Mo Voll (100 GB), Di Inkr (10 GB — neue Daten seit Mo), Mi Inkr (5 GB — neue Daten seit Di), Do Inkr (8 GB seit Mi), Fr Inkr (3 GB seit Do).\n• Um Freitag wiederherzustellen, braucht man Mo + Di + Mi + Do + Fr in dieser exakten Reihenfolge.\n• Ein Fehler in einer inkrementellen Sicherung macht alle späteren unbrauchbar.\nMerke: Das ist ein Grund, warum die differenzielle Sicherung für kleinere Umgebungen attraktiver ist.",
-    "verweis": "Modul 06, Abschnitt 6.4 Datensicherung und Backup-Verfahren"
+    "verweis": "Modul 06, Abschnitt 6.4 Datensicherung und Backup-Verfahren",
+    "tipp": "Eine inkrementelle Sicherung enthält nur, was sich seit der vorigen Sicherung geändert hat. Was fehlt, wenn man einen Tag auslässt?"
   },
   {
     "id": "M06-119",
@@ -5556,6 +5574,7 @@
     "erklaerungKurz": "Notebook mit Kundendaten: Verfügbarkeit Normal, Vertraulichkeit Hoch, Integrität Hoch → Gesamtschutz Hoch.",
     "erklaerungLang": "Die Schutzbedarfsanalyse erfolgt für jedes CIA-Schutzziel einzeln, danach greift das Maximumprinzip.\n• Das ist ein typisches AP1-Szenario (AP1 = Abschlussprüfung Teil 1; CIA = Confidentiality, Integrity, Availability).\n• Das Notebook mit Kundendaten hat das höchste Risiko bei der Vertraulichkeit (DSGVO = Datenschutz-Grundverordnung), daher Hoch – Sehr hoch erst bei Zahlungs- oder Gesundheitsdaten.\n• Technisch: Verschlüsselung und 2FA (2FA = Zwei-Faktor-Authentifizierung).\n• Organisatorisch: Richtlinien und Backup.\n• Personell: Schulung.\nMerke: Die Maßnahmen müssen alle drei Säulen abdecken – das ist echte Sicherheit in der Praxis.",
     "verweis": "Modul 06, Abschnitt 6.2 und 6.4 – Schutzbedarfsanalyse und Umsetzung",
+    "tipp": "Frage je Schutzziel: Wie groß wäre der Schaden, wenn es verletzt wird? Überschaubar, beträchtlich oder existenzbedrohend? Begründe mit den Daten.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -5925,7 +5944,8 @@
     ],
     "erklaerungKurz": "Art. 32 DSGVO: „Angemessenheit“ bedeutet Risikobasierung. Wer Gesundheitsdaten vieler Patienten verarbeitet, muss mehr tun als ein Verein mit einer einfachen Mitgliederliste.",
     "erklaerungLang": "„Angemessen“ heißt: Die Maßnahme muss zum Risiko passen – eine feste Liste könnte das nicht leisten.\n• Art. 32 Abs. 1 DSGVO ist bewusst flexibel geschrieben: „Unter Berücksichtigung des Stands der Technik, der Implementierungskosten und der Art, des Umfangs, der Umstände und der Zwecke der Verarbeitung sowie der unterschiedlichen Eintrittswahrscheinlichkeit und Schwere des Risikos für die Rechte und Freiheiten natürlicher Personen treffen der Verantwortliche und der Auftragsverarbeiter geeignete technische und organisatorische Maßnahmen, um ein dem Risiko angemessenes Schutzniveau zu gewährleisten.“ (DSGVO = Datenschutz-Grundverordnung)\n• Risikobasiert: Eine Krankenhaus-IT mit Patientendaten braucht andere Maßnahmen als ein Einzelhandels-Geschäft (IT = Informationstechnik).\n• Kostenbetrachtung: Ein KMU muss keine Cloud-Infrastruktur mit redundanten Datacentern haben (KMU = kleines oder mittleres Unternehmen).\n• Stand der Technik: Maßnahmen müssen aktuell sein, nicht beliebig veraltet.\n• Kontext: Remote-Arbeit erfordert VPN und Verschlüsselung, Büroarbeit braucht physische Zutrittskontrolle (VPN = Virtual Private Network).\nMerke: Die Aufsichtsbehörde prüft „War die Maßnahme unter den Umständen angemessen?“ – nicht „War sie auf dieser exakten Checkliste?“",
-    "verweis": "Modul 06, Abschnitt 6.1 — DSGVO Art. 32 und TOM-Angemessenheit"
+    "verweis": "Modul 06, Abschnitt 6.1 — DSGVO Art. 32 und TOM-Angemessenheit",
+    "tipp": "Vergleiche eine Arztpraxis mit einem kleinen Sportverein. Müssten beide denselben Aufwand treiben?"
   },
   {
     "id": "M06-204",
@@ -6011,7 +6031,8 @@
     ],
     "erklaerungKurz": "Credential-Stuffing: Ein gestohlenes Passwort ermöglicht Zugriff auf ALLE Dienste → kritisches Risiko. Prävention: Passwort-Manager (z. B. Bitwarden, 1Password) + 2FA.",
     "erklaerungLang": "Credential-Stuffing nutzt ein geleaktes Passwort automatisiert bei allen anderen Diensten.\n• Ist ein Passwort bekannt, prüft der Angreifer automatisiert, ob es bei Gmail, LinkedIn, PayPal, Banking usw. funktioniert.\n• Es funktioniert überall dort, wo Nutzer dasselbe Passwort wiederverwenden.\n• Im Beispiel kompromittiert das Leak die E-Mail (Zugriff auf Resetmails für alle anderen Services), die Bank (Geldtransfer) und die Cloud (Zugriff auf sensible Unternehmensdaten).\n• Lösung 1 – Passwort-Manager: Eindeutige Passwörter für jeden Service kann sich niemand von Hand merken. Ein Passwort-Manager (Bitwarden, 1Password, KeePass) generiert und speichert starke, eindeutige Passwörter; der Nutzer merkt sich nur 1 starkes Masterpasswort.\n• Lösung 2 – Zwei-Faktor-Authentifizierung (2FA): Auch ein gestohlenes Passwort nützt dem Angreifer ohne den zweiten Faktor nichts, z.B. ohne die Authenticator-App.\n• Lösung 3 – Breach-Monitoring: Tools wie „Have I Been Pwned“ benachrichtigen, wenn eine E-Mail in einem Leak ist.\nMerke: Eine Kombination aus Passwort-Manager und 2FA ist heute der Standard-Schutz.",
-    "verweis": "Modul 06, Abschnitt 6.1 – IT-Sicherheitsrichtlinien – Passwort-Policy"
+    "verweis": "Modul 06, Abschnitt 6.1 – IT-Sicherheitsrichtlinien – Passwort-Policy",
+    "tipp": "Überlege, was jemand mit den erbeuteten Zugangsdaten als Nächstes versucht und wie weit er bei diesem Mitarbeiter damit kommt."
   },
   {
     "id": "M06-206",
@@ -6046,7 +6067,8 @@
     ],
     "erklaerungKurz": "Eine Standleitung zwischen zwei Standorten ist eine Kommunikationsverbindung – die vierte Objektart der Schutzbedarfsfeststellung.",
     "erklaerungLang": "Die Objektart entscheidet, welche Fragen bei der Bewertung gestellt werden – deshalb steht sie am Anfang.\n• Kommunikationsverbindung: die Strecke, über die Daten fließen – Standleitung, VPN-Tunnel, WLAN-Abschnitt.\n• Bei ihr wiegt die Vertraulichkeit besonders schwer, weil die Daten das eigene Gelände verlassen.\n• Die Verfügbarkeit ist ebenfalls zu bewerten: Fällt die Strecke aus, steht die Übertragung, auch wenn beide Standorte laufen.\n• Abgrenzung: Das Auswerteprogramm ist die Anwendung, der Server das IT-System, der Serverraum die Infrastruktur.\nMerke: Wo Daten unterwegs sind, liegt eine Kommunikationsverbindung vor – ein eigenes Objekt mit eigenem Schutzbedarf.",
-    "verweis": "Modul 06, Abschnitt 6.2 – Vorgehen der Schutzbedarfsfeststellung"
+    "verweis": "Modul 06, Abschnitt 6.2 – Vorgehen der Schutzbedarfsfeststellung",
+    "tipp": "Rufe dir die Objektarten der Schutzbedarfsfeststellung ins Gedächtnis und überlege, wozu der Betrieb diese Leitung mietet."
   },
   {
     "id": "M06-207",
@@ -6124,7 +6146,8 @@
     ],
     "erklaerungKurz": "Die DSGVO gilt unmittelbar in der ganzen EU. Das BDSG füllt die Öffnungsklauseln aus, etwa die Pflicht zum Datenschutzbeauftragten nach § 38 BDSG.",
     "erklaerungLang": "Die DSGVO ist eine Verordnung, kein Richtlinienrecht – sie wirkt in jedem Mitgliedstaat unmittelbar und braucht keine Umsetzung.\n• An mehreren Stellen lässt sie den Mitgliedstaaten aber ausdrücklich Spielraum, die sogenannten Öffnungsklauseln.\n• Genau diese füllt das BDSG aus: Beschäftigtendatenschutz, Videoüberwachung, Aufsichtsbehörden.\n• Bekanntestes Beispiel ist die Pflicht zum Datenschutzbeauftragten: nach § 38 BDSG in der Regel ab 20 Personen, die ständig automatisiert personenbezogene Daten verarbeiten – die DSGVO selbst verlangt ihn nur in engeren Fällen nach Art. 37.\n• Widersprechen sich beide, geht das Unionsrecht vor.\nMerke: Die DSGVO gilt überall, das BDSG füllt die Lücken, die sie bewusst lässt.",
-    "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzgesetze: DSGVO und BDSG"
+    "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzgesetze: DSGVO und BDSG",
+    "tipp": "Eine EU-Verordnung gilt in jedem Mitgliedstaat direkt. Welche Aufgabe bleibt dann noch für ein nationales Gesetz?"
   },
   {
     "id": "M06-209",
@@ -6619,7 +6642,8 @@
     ],
     "erklaerungKurz": "Wirksam ist die Einwilligung nur freiwillig, informiert, durch eigenes Handeln und nachweisbar – kein vorangekreuztes Kästchen, keine Kopplung an die Bestellung.",
     "erklaerungLang": "Eine Einwilligung trägt die Verarbeitung nur, wenn sie wirksam ist.\n• Freiwillig: Die Bestellung darf nicht von der Einwilligung in Werbung abhängen (Kopplungsverbot, Art. 7 Abs. 4).\n• Informiert und unmissverständlich: Zweck und Widerrufsmöglichkeit werden genannt, die Kundin kreuzt selbst an.\n• Nachweisbar: Der Verantwortliche muss belegen können, dass eingewilligt wurde (Art. 7 Abs. 1).\nMerke: freiwillig, informiert, selbst angekreuzt, gespeichert.",
-    "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzgesetze: DSGVO und BDSG"
+    "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzgesetze: DSGVO und BDSG",
+    "tipp": "Stelle dir die Kundin beim Bestellen vor und später eine Nachfrage der Aufsicht. Welche Gestaltung hält beidem stand?"
   },
   {
     "id": "M06-221",
@@ -6815,7 +6839,8 @@
     ],
     "erklaerungKurz": "Bei der Auftragsverarbeitung (Art. 28 DSGVO) bleibt der Auftraggeber verantwortlich; der Dienstleister handelt nur auf seine Weisung.",
     "erklaerungLang": "Wer personenbezogene Daten von einem Dienstleister verarbeiten lässt, schließt einen Auftragsverarbeitungsvertrag (AVV) nach Art. 28 DSGVO.\n• Die Verantwortung für die Rechtmäßigkeit bleibt beim Auftraggeber – hier beim Fahrradhandel als Arbeitgeber.\n• Der Dienstleister ist weisungsgebunden und darf die Lohndaten nicht für eigene Zwecke verwenden.\n• Der Datenschutzbeauftragte berät und überwacht; er wird dadurch nicht zum Verantwortlichen.\nMerke: Der AVV gibt die Arbeit ab, nicht die Verantwortung.",
-    "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzverletzung, Auftragsverarbeitung und Drittlandtransfer"
+    "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzverletzung, Auftragsverarbeitung und Drittlandtransfer",
+    "tipp": "Wer legt fest, warum und wie die Lohndaten verarbeitet werden, und welche Rolle hat dabei der Dienstleister?"
   },
   {
     "id": "M06-226",
@@ -6885,7 +6910,8 @@
     ],
     "erklaerungKurz": "Besteht voraussichtlich ein hohes Risiko – hier unverschlüsselte Gesundheitsdaten –, sind auch die Betroffenen unverzüglich zu benachrichtigen (Art. 34 DSGVO).",
     "erklaerungLang": "Die DSGVO kennt zwei Empfänger einer Meldung bei einer Datenschutzverletzung.\n• Aufsichtsbehörde (Art. 33): unverzüglich, möglichst binnen 72 Stunden.\n• Betroffene Personen (Art. 34): unverzüglich, wenn voraussichtlich ein hohes Risiko für sie besteht.\n• Gesundheitsdaten sind besonders schutzwürdig; offen lesbar auf einem verlorenen Stick ist das Risiko hoch.\n• Wäre der Stick vollständig verschlüsselt gewesen, könnte die Benachrichtigung der Betroffenen entfallen.\nMerke: Behörde immer (außer Risiko unwahrscheinlich), Betroffene bei hohem Risiko.",
-    "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzverletzung, Auftragsverarbeitung und Drittlandtransfer"
+    "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzverletzung, Auftragsverarbeitung und Drittlandtransfer",
+    "tipp": "Entscheidend ist, wie schwer die Folgen für die betroffenen Menschen sein können. Achte auf die Art der Daten und den Zustand des Sticks."
   },
   {
     "id": "M06-228",
@@ -6955,7 +6981,8 @@
     ],
     "erklaerungKurz": "Ja: Die DSGVO lässt den Mitgliedstaaten hier Spielraum; § 38 BDSG verlangt einen Datenschutzbeauftragten in der Regel ab 20 Personen mit ständiger automatisierter Verarbeitung.",
     "erklaerungLang": "Die DSGVO gilt als EU-Verordnung unmittelbar; das BDSG ergänzt sie dort, wo sie Spielraum lässt.\n• Art. 37 DSGVO regelt die Benennung eines Datenschutzbeauftragten und erlaubt nationale Ergänzungen.\n• § 38 BDSG: Benennung in der Regel, sobald mindestens 20 Personen ständig mit automatisierter Verarbeitung personenbezogener Daten befasst sind.\n• Mit 25 solchen Beschäftigten muss die Druckerei also einen Datenschutzbeauftragten benennen.\n• Der IT-Sicherheitsbeauftragte ist eine andere Rolle und ersetzt ihn nicht.\nMerke: DSGVO unmittelbar, BDSG ergänzt – der Datenschutzbeauftragte in der Regel ab 20 Personen.",
-    "verweis": "Modul 06, Abschnitt 6.1 – IT-Sicherheitsbeauftragter vs. Datenschutzbeauftragter"
+    "verweis": "Modul 06, Abschnitt 6.1 – IT-Sicherheitsbeauftragter vs. Datenschutzbeauftragter",
+    "tipp": "Zwei Regelwerke gelten nebeneinander. Prüfe, welche Zahl zählt: alle Beschäftigten oder nur die, die ständig mit den Daten arbeiten?"
   },
   {
     "id": "M06-230",
@@ -6990,7 +7017,8 @@
     ],
     "erklaerungKurz": "Nach der Prüfung folgt das Eingrenzen: den PC vom Netz trennen, eingeschaltet lassen und Spuren sichern – erst danach bereinigen.",
     "erklaerungLang": "Die Reaktion auf einen IDS-Alarm folgt einer festen Reihenfolge.\n• (1) Alarm prüfen – hier erledigt: Der Angriff ist echt.\n• (2) Eingrenzen: das betroffene System vom Netz trennen, damit es keine Daten mehr nach außen sendet und nichts weiter befällt.\n• (3) Ursache und Ausmaß analysieren, Spuren sichern – dafür bleibt der PC eingeschaltet.\n• (4) Erst dann bereinigen bzw. neu aufsetzen, (5) dokumentieren und Regeln anpassen.\nMerke: Erst eingrenzen und sichern, dann bereinigen – nicht ausschalten, nicht sofort neu aufsetzen.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2), Reaktion auf einen Alarm"
+    "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2), Reaktion auf einen Alarm",
+    "tipp": "Prüfe jede Antwort auf zwei Fragen: Kann der Angreifer den PC danach noch steuern? Und lässt sich der Vorfall danach noch untersuchen?"
   },
   {
     "id": "M06-231",
@@ -7025,7 +7053,8 @@
     ],
     "erklaerungKurz": "Aus dem Internet erreichbare Server (Web, Mail) stehen in der DMZ; interne Server wie der Dateiserver der Buchhaltung bleiben im LAN.",
     "erklaerungLang": "Die DMZ ist ein eigenes Netzsegment zwischen äußerer und innerer Firewall für Server, die aus dem Internet erreichbar sein müssen.\n• Webserver (Online-Buchung) und Mailserver (Empfang aus dem Internet) müssen von außen erreichbar sein – DMZ.\n• Der Dateiserver der Buchhaltung wird nur intern gebraucht – LAN hinter der inneren Firewall.\n• Wird ein DMZ-Server übernommen, steht der Angreifer in der DMZ und nicht im LAN; die innere Firewall sperrt den Weg weiter.\nMerke: Was von außen erreichbar sein muss, steht in der DMZ, nie im LAN.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2)",
+    "tipp": "Frage bei jedem Server einzeln: Muss jemand aus dem Internet eine Verbindung zu ihm aufbauen können?"
   },
   {
     "id": "M06-232",
@@ -7060,7 +7089,8 @@
     ],
     "erklaerungKurz": "Die erste passende Regel entscheidet: Die breite Erlaubnis in Regel 1 trifft die Pakete vor dem engen Verbot in Regel 2.",
     "erklaerungLang": "Ein Firewall-Regelwerk wird von oben nach unten geprüft; die erste passende Regel entscheidet, spätere werden nicht mehr gelesen.\n• 10.1.20.0/24 liegt in 10.1.0.0/16 – Regel 1 („alles erlauben“) passt sofort.\n• Regel 2 (Port 25 verbieten) wird für diese Pakete nie erreicht und bleibt wirkungslos.\n• Korrektur: Spezielle Regeln nach oben, also Regel 2 vor Regel 1; die Standardregel „alles verweigern“ bleibt unten.\nMerke: Eng vor breit – eine breite Erlaubnis oben macht jedes spätere Verbot wirkungslos.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Personal Firewall konfigurieren (Regelreihenfolge, gilt auch für die Netzwerk-Firewall)"
+    "verweis": "Modul 06, Abschnitt 6.4 – Personal Firewall konfigurieren (Regelreihenfolge, gilt auch für die Netzwerk-Firewall)",
+    "tipp": "Nimm ein Paket von 10.1.20.5 an Port 25 und gehe die Regeln von oben durch. Bei welcher ist die Prüfung zu Ende?"
   },
   {
     "id": "M06-233",
@@ -7130,7 +7160,8 @@
     ],
     "erklaerungKurz": "Gegen Ransomware hilft nur eine Kopie, die sie nicht erreicht: eine Offline-Kopie (Air-Gap) zusätzlich zur Kopie außer Haus nach der 3-2-1-Regel.",
     "erklaerungLang": "Ransomware verschlüsselt alles, was sie erreichen kann – auch ein ständig eingebundenes NAS.\n• Die 3-2-1-Regel verlangt eine Kopie außer Haus (offsite); gegen Ransomware muss mindestens eine Kopie zusätzlich offline sein.\n• Offline-Kopie (Air-Gap): ausgeworfenes Band, abgestecktes Laufwerk oder unveränderbarer Speicher – für die Schadsoftware unerreichbar.\n• Ein zweites NAS im selben Netz oder ein Snapshot auf dem Server ist für die Ransomware erreichbar.\n• So bleibt die Verfügbarkeit gesichert: Die Daten lassen sich aus der unberührten Kopie zurückholen.\nMerke: Ein Backup, das die Ransomware erreicht, ist kein Schutz gegen Ransomware.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung und Backup-Verfahren (Offline-Kopie, 3-2-1-Regel)"
+    "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung und Backup-Verfahren (Offline-Kopie, 3-2-1-Regel)",
+    "tipp": "Ransomware verschlüsselt alles, worauf der befallene Rechner schreiben kann. Prüfe jede Maßnahme genau daran."
   },
   {
     "id": "M06-301",
@@ -7165,7 +7196,8 @@
     ],
     "erklaerungKurz": "Passwort-Manager speichern das Master-Passwort NICHT – weder in der Cloud noch lokal. Sie legen nur den damit verschlüsselten Tresor ab; das Master-Passwort bleibt Geheimnis des Nutzers.",
     "erklaerungLang": "Die Aussage ist falsch: Der Passwort-Manager legt nur ein verschlüsseltes Abbild ab – das Master-Passwort selbst wird nicht gespeichert.\n• Passwort-Manager sind nach modernen Standards empfohlen, auch vom BSI, da sie sichere Passwörter generieren und speichern (BSI = Bundesamt für Sicherheit in der Informationstechnik).\n• Wichtig ist aber: Das Master-Passwort wird nicht einfach in Cloud-Systemen gespeichert.\n• Stattdessen verschlüsselt der Manager alle Daten mit dem Master-Passwort und speichert nur das verschlüsselte Abbild online.\n• Das Master-Passwort selbst bleibt allein im Kopf des Nutzers.\n• Ohne Master-Passwort können die Cloud-Daten nicht entschlüsselt werden.\nMerke: Ein starkes Master-Passwort, am besten eine Passphrase, ist daher zentral.",
-    "verweis": "Modul 06, Abschnitt 6.1 – IT-Sicherheitsrichtlinien – Passwort-Policy"
+    "verweis": "Modul 06, Abschnitt 6.1 – IT-Sicherheitsrichtlinien – Passwort-Policy",
+    "tipp": "Gesucht ist die falsche Aussage. Gehe die Arbeit eines Passwort-Managers vom Öffnen des Tresors bis zur Anmeldung durch."
   },
   {
     "id": "M06-302",
@@ -7250,6 +7282,7 @@
     "erklaerungKurz": "Authentifizierungsmittel haben unterschiedliche Stärken und Schwächen: Passwort bequem aber anfällig, Biometrie stark aber nicht reversibel, Token physisch aber verlierbar, SMS-Code praktisch, aber mit SIM-Swap-Risiko.",
     "erklaerungLang": "Bei der Wahl der Authentifizierungsmittel muss man Sicherheit und Usability (Bedienbarkeit) abwägen.\n• Passwörter sind weit verbreitet, aber anfällig für Phishing, Wörterbuchattacken und Brute-Force.\n• Biometrische Verfahren (Fingerabdruck) sind sehr sicher, können aber nicht wie ein Passwort zurückgesetzt werden – ein einmal kompromittiertes Merkmal bleibt es lebenslang.\n• Smartcards und Hardware-Token (z. B. YubiKey) sind sehr sicher und aus der Ferne kaum angreifbar, sind aber physisch verlierbar.\n• SMS und Authenticator-Apps sind praktisch für 2FA, aber SMS ist anfällig für SIM-Swap-Attacken (SMS = Short Message Service; SIM = Subscriber Identity Module).\nMerke: Best Practice ist eine Kombination: starkes Passwort + Biometrie oder Hardware-Token für höchste Sicherheit.",
     "verweis": "Modul 06, Abschnitt 6.4 Authentifizierungsmittel und deren Eigenschaften",
+    "tipp": "Frage bei jedem Mittel: Weiß ich es, habe ich es oder bin ich es? Die Schwäche hilft bei der Unterscheidung der ähnlichen Fälle.",
     "frage": "Ordnen Sie jedes Authentifizierungsmittel dem Faktor und seiner Charakteristik zu."
   },
   {
@@ -7285,7 +7318,8 @@
     ],
     "erklaerungKurz": "HTTPS bleibt hybrid: asymmetrisch für den Schlüsselaustausch, symmetrisch (AES) für die Daten. Seit TLS 1.3 berechnen beide Seiten den Sitzungsschlüssel per ECDHE selbst - er geht nie über die Leitung. Der frühere RSA-Schlüsseltransport ist gestrichen.",
     "erklaerungLang": "Der AES-Sitzungsschlüssel wird beim TLS-Handshake nicht verschickt, sondern von beiden Seiten getrennt berechnet.\n• Der Client verbindet sich und erhält das Server-Zertifikat mit dem öffentlichen Schlüssel des Servers - damit weist der Server sich aus.\n• Client und Server tauschen je einen kurzlebigen öffentlichen Wert aus. Das Verfahren heißt ECDHE (Elliptic Curve Diffie-Hellman Ephemeral); „ephemeral“ bedeutet: nur für diese eine Sitzung.\n• Aus dem eigenen geheimen und dem fremden öffentlichen Wert rechnet jede Seite denselben Sitzungsschlüssel aus. Der Schlüssel selbst geht nie über die Leitung.\n• Daraus folgt PFS (Perfect Forward Secrecy, vorwärtsgerichtete Geheimhaltung): Wer den privaten Serverschlüssel später stiehlt, kann alte Mitschnitte trotzdem nicht entschlüsseln.\n• Ab hier verschlüsseln beide Seiten alle Daten symmetrisch mit AES (Advanced Encryption Standard) - das ist um ein Vielfaches schneller als asymmetrische Verfahren.\n• Historischer Sonderfall: In TLS 1.0 bis 1.2 durfte der Client den Sitzungsschlüssel auch mit dem öffentlichen RSA-Schlüssel (Rivest-Shamir-Adleman) des Servers verschlüsseln und senden. TLS 1.3 hat diesen RSA-Schlüsseltransport ersatzlos gestrichen, weil ihm PFS fehlt.\nMerke: Hybrid bleibt hybrid - asymmetrisch für den Schlüsselaustausch, symmetrisch für die Daten. Neu ist nur, dass der Schlüssel heute berechnet statt verschickt wird (TLS = Transport Layer Security).",
-    "verweis": "Modul 06, Abschnitt 6.4 – Verschlüsselungstechniken (Hybrid-Verschlüsselung, TLS 1.3)"
+    "verweis": "Modul 06, Abschnitt 6.4 – Verschlüsselungstechniken (Hybrid-Verschlüsselung, TLS 1.3)",
+    "tipp": "Seit TLS 1.3 gilt Forward Secrecy: Wer später den privaten Serverschlüssel stiehlt, kann alte Mitschnitte nicht lesen. Welcher Weg passt dazu?"
   },
   {
     "id": "M06-305",
@@ -7554,6 +7588,7 @@
     "erklaerungKurz": "Digitale Signatur = Hashwert mit privatem Schlüssel verschlüsselt → Authentizität (nur Sender hat privaten Schlüssel) + Integrität (Hashwert-Vergleich).",
     "erklaerungLang": "Die Signatur nutzt den PRIVATEN Schlüssel des Senders und deckt deshalb Authentizität UND Integrität ab.\n• Verschlüsselung mit öffentlichem Schlüssel schützt die Vertraulichkeit (nur mit privatem Schlüssel lesbar), aber nicht die Authentizität – verschlüsseln kann jeder.\n• Die digitale Signatur mit privatem Schlüssel schützt die Authentizität, weil nur der Sender den privaten Schlüssel kennt.\n• Sie schützt zugleich die Integrität, weil der Hashwert jede Veränderung sichtbar macht.\n• Im realen Szenario sendet ein Kunde eine Bestellung mit digitaler Signatur. Der Händler weiß dann sicher: Es war wirklich dieser Kunde (Authentizität), die Bestellung wurde nicht manipuliert (Integrität), und der Kunde kann nicht abstreiten, dass er signiert hat (Nichtabstreitbarkeit).\nMerke: Der eigenhändigen Unterschrift gleichgestellt ist eine Signatur nur als qualifizierte elektronische Signatur nach der eIDAS-Verordnung (eIDAS = electronic Identification, Authentication and Trust Services).",
     "verweis": "Modul 06, Abschnitt 6.4 Digitale Signaturen und asymmetrische Kryptografie",
+    "tipp": "Gehe den Weg Schritt für Schritt: Was tut der Absender mit welchem Schlüssel, und wie prüft der Empfänger es nach? Wer besitzt welchen Schlüssel?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -7916,6 +7951,7 @@
     "erklaerungKurz": "Härtungsplan: Patches, Firewall, minimale Dienste, minimale Rechte, Logging, Admin-Policy, regelmäßige Kontrollen.",
     "erklaerungLang": "Ein Härtungsplan deckt technische Härtung, Zugriffskontrolle und Organisation ab.\n• Technische Härtung: Patches, Firewall, Deaktivierung nicht benötigter Dienste, Verschlüsselung.\n• Zugriffskontrolle: Least Privilege (minimale Rechte), Audit-Logging.\n• Organisatorische Härtung: Richtlinien, Schulungen, regelmäßige Überprüfungen.\nMerke: System-Härtung ist kein einmaliger Prozess, sondern kontinuierlich – ein gut gehärteter Server widersetzt sich den meisten automatischen Angriffen.",
     "verweis": "Modul 06, Abschnitt 6.4 Härtung von Serversystemen und Best Practices",
+    "tipp": "Überlege, worüber ein Angreifer auf einen frisch installierten Server käme. Jede Lücke, die du schließt, ist eine Maßnahme. Technik oder Regel?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -8429,7 +8465,8 @@
     "fehlerZeile": 2,
     "erklaerungKurz": "SSH (Port 22) sollte NICHT von überall zugänglich sein. SSH ist ein administratives Zugriffstool und sollte nur von spezifischen Admin-IPs erlaubt sein. Ein offenes SSH ist ein kritisches Sicherheitsrisiko.",
     "erklaerungLang": "Fehlerhaft ist die SSH-Regel: SSH darf nicht von überall erreichbar sein.\n• SSH (Secure Shell) ist ein Administrationsprotokoll und sollte nach dem Prinzip der minimalen Berechtigung behandelt werden (Principle of Least Privilege).\n• SSH sollte nur von bekannten, vertrauenswürdigen IP-Adressen erreichbar sein, etwa aus dem Admin-Netzwerk – niemals von überall (0.0.0.0/0).\n• Die korrekte Zeile lautet: „Regel 3: Eingehend SSH (Port 22) nur von Admin-IP-Bereich erlauben“ oder ähnlich.\n• HTTPS und HTTP können von überall kommen, weil der Webserver öffentlich ist.\nMerke: Öffentliche Dienste dürfen offen sein, Verwaltungszugänge nie.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Firewall-Konfiguration und Zugriffskontrolle"
+    "verweis": "Modul 06, Abschnitt 6.4 – Firewall-Konfiguration und Zugriffskontrolle",
+    "tipp": "Frage bei jeder Regel: Wer muss diesen Dienst wirklich erreichen, jeder Besucher oder nur bestimmte Personen?"
   },
   {
     "id": "M06-503",
@@ -8458,7 +8495,8 @@
     "fehlerZeile": 3,
     "erklaerungKurz": "In der Produktivumgebung darf NICHT mit einem selbstsignierten Zertifikat gearbeitet werden: Browser stufen es als nicht vertrauenswürdig ein, weil keine Zertifizierungsstelle die Identität bestätigt. Selbstsignierte Zertifikate sind nur für Test- und Entwicklungsumgebungen geeignet.",
     "erklaerungLang": "Fehlerhaft ist das selbstsignierte Zertifikat – im Produktivbetrieb muss eine Zertifizierungsstelle signieren.\n• Selbstsignierte Zertifikate werden von einer nicht-vertrauenswürdigen Stelle signiert und führen zu Sicherheitswarnungen im Browser.\n• Für eine Produktivumgebung ist ein von einer Zertifizierungsstelle signiertes Zertifikat erforderlich, z.B. von DigiCert, Let's Encrypt oder Sectigo (CA = Certificate Authority, Zertifizierungsstelle).\n• Selbstsignierte Zertifikate sind nur für Tests, Entwicklung oder interne Labore akzeptabel.\n• Die korrekte Zeile lautet: „Zertifikat: Von vertrauenswürdiger Zertifizierungsstelle (CA) signiertes Zertifikat“.\nMerke: Das ist ein kritischer Sicherheitsaspekt – eine Browser-Warnung kostet sofort Vertrauen.",
-    "verweis": "Modul 06, Abschnitt 6.4: Verschlüsselung, TLS/SSL und digitale Zertifikate"
+    "verweis": "Modul 06, Abschnitt 6.4: Verschlüsselung, TLS/SSL und digitale Zertifikate",
+    "tipp": "Prüfe jede Zeile einzeln: Wäre diese Einstellung auf einem Server im echten Betrieb mit fremden Besuchern vertretbar?"
   },
   {
     "id": "M06-542",
@@ -8503,6 +8541,7 @@
     "erklaerungKurz": "Speicherbedarf = (Vollbackups × Größe) + (differenzielle × Größe), umgerechnet in GB. 1 GB = 1.000 MB – MB und GB sind dezimale Präfixe; die binäre Umrechnung mit 1.024 gehört zu MiB und GiB.",
     "erklaerungLang": "Der Speicherbedarf ergibt sich aus den Vollbackups plus den differenziellen Backups, umgerechnet in GB.\n• Schritt 1: {tage} ÷ 7 Wochen × {vollMB} MB je Sonntags-Vollbackup = {s1} MB für alle Vollbackups.\n• Schritt 2: 5 Arbeitstage je Woche × ({tage} ÷ 7 Wochen) = {s2} differenzielle Backups.\n• Schritt 3: {s2} × {diffMB} MB = {s3} MB für differenzielle Backups.\n• Schritt 4: ({s1} + {s3}) MB = {s1+s3} MB ÷ 1.000 ≈ {s4|2} GB.\n• Die Ohligschläger Modevertrieb GmbH sollte daher eine Speicherlösung oberhalb von {s4|2} GB (mit Puffer) bereitstellen.\n• Typischer Fehler: Wer an allen {tage} Tagen ein differenzielles Backup zählt, erhält {(s1+tage*diffMB)/1000|2} statt {s4|2} GB.\nMerke: Ein differenzielles Backup sichert alles seit der letzten Vollsicherung; zur Wiederherstellung genügen die letzte Vollsicherung und das letzte differenzielle Backup. Die werktäglichen Läufe senken den möglichen Datenverlust zwischen zwei Vollsicherungen (RPO = Recovery Point Objective, zulässiger Datenverlust).",
     "verweis": "Modul 06, Abschnitt 6.4 – Backup & Verfügbarkeit",
+    "tipp": "Überlege vorab, wie oft jede Sicherungsart im Zeitraum läuft. Passt dein Verhältnis zu einer Woche mit Sonntag und Werktagen?",
     "variablen": {
       "vollMB": {
         "min": 300,

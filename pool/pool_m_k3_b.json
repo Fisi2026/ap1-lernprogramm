@@ -1579,7 +1579,8 @@
     },
     "erklaerungKurz": "RPO = maximal tolerierbarer Datenverlust (Zeit seit letzter Sicherung) → „Daten der letzten Stunde“. RTO = maximal tolerierbare Ausfallzeit bis zum Wiederanlauf → „innerhalb von vier Stunden“.",
     "erklaerungLang": "Die beiden Ziele blicken vom Ausfallzeitpunkt in entgegengesetzte Richtungen.\n• RPO (Point): zurück – wie alt darf die letzte Sicherung höchstens sein? Bestimmt den Sicherungstakt.\n• RTO (Time): nach vorn – wie lange darf der Ausfall dauern? Bestimmt Restore-Verfahren und Ersatzhardware.\n• „Daten der letzten Stunde“ → RPO 1 h; „in vier Stunden verfügbar“ → RTO 4 h.\n• Im Szenario lag die letzte Sicherung fünf Tage zurück – das RPO wäre um ein Vielfaches verfehlt.\nMerke: Point = wie viel Daten weg, Time = wie lange Stillstand.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Wiederherstellungsziele, Generationenprinzip und Snapshots"
+    "verweis": "Modul 06, Abschnitt 6.4 – Wiederherstellungsziele, Generationenprinzip und Snapshots",
+    "tipp": "Bei beiden Begriffen geht es um Zeit rund um den Ausfall. Blickt man vom Ausfall aus zurück oder nach vorn?"
   },
   {
     "id": "M06-544",
@@ -1820,7 +1821,8 @@
     },
     "erklaerungKurz": "Voll = alles, inkrementell = seit letzter Sicherung, differenziell = seit letzter Vollsicherung. Strategie: Vollsicherung wöchentlich, täglich Zwischensicherungen, stündliche Snapshots (RPO 1 h), getesteter schneller Restore (RTO 4 h), 3-2-1 mit Offline-Kopie, Rotation nach Großvater-Vater-Sohn.",
     "erklaerungLang": "Sicherungsart, Takt und Aufbewahrung zusammen ergeben die Strategie.\n• Voll: größter Bedarf, einfachster Restore. Inkrementell: kleinste Sicherung, Restore mit allen Inkrementen.\n• Differenziell: wächst bis zur nächsten Vollsicherung, Restore mit Voll + letzter Differenz.\n• RPO 1 h verlangt einen Stundentakt (Snapshots oder stündlich inkrementell), RTO 4 h einen schnellen, geprobten Restore.\n• 3-2-1: drei Kopien, zwei Medientypen, eine außer Haus – schützt auch vor Brand und Ransomware.\n• Großvater-Vater-Sohn: tägliche, wöchentliche, monatliche Generationen; ältere Stände bleiben erreichbar.\nMerke: Takt aus dem RPO, Verfahren aus dem RTO, Aufbewahrung aus 3-2-1 und Generationenprinzip.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Wiederherstellungsziele, Generationenprinzip und Snapshots"
+    "verweis": "Modul 06, Abschnitt 6.4 – Wiederherstellungsziele, Generationenprinzip und Snapshots",
+    "tipp": "Frage bei a): Was landet am Dienstag, was am Freitag in der Sicherung, und was braucht man für den Restore? Prüfe bei b) die Vorgaben einzeln."
   },
   {
     "id": "M06-545",
