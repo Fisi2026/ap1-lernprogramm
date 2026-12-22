@@ -12,7 +12,7 @@ Das Verb in der Aufgabe sagt dir, wie ausführlich du antworten sollst. Unterstr
 | **Beschreiben** | Wie etwas aussieht oder abläuft, geordnet, ohne Begründung | ganze Sätze |
 | **Erläutern**, erklären | Den Zusammenhang in eigenen Worten: Was ist es, und wie oder warum wirkt es? Ein Schlagwort reicht nicht. | etwa zwei Sätze je verlangtem Vorteil, Grund oder Beispiel |
 | **Begründen** | Eine Aussage und dazu das „weil“, passend zum Fall | ein bis zwei Sätze je Grund |
-| **Vergleichen**, unterscheiden | Beide Seiten am selben Merkmal, zum Beispiel beide beim Preis | Tabelle oder Satzpaare |
+| **Vergleichen**, unterscheiden | Beide Seiten am selben Merkmal, zum Beispiel beide beim Preis: Was ist gleich, was ist anders? | Tabelle oder Satzpaare |
 | **Beurteilen**, bewerten | Dafür und dagegen abwägen, dann ein klares Urteil | mehrere Sätze mit Schluss |
 | **Empfehlen**, entscheiden | Eine Wahl treffen und mit Angaben aus dem Text stützen | Wahl und Grund |
 | **Berechnen**, ermitteln | Rechenweg, Ergebnis und Einheit | alle Schritte |
@@ -104,7 +104,7 @@ Rechne mit **0,8 Minuten je Punkt**. Dann bleiben 10 Minuten zum Lesen und Prüf
 ## Quellen
 
 - Dauer, Zahl der Aufgaben und Punkte: IHK-Prüfungskatalog Fachinformatiker/-in Systemintegration, 2. Auflage 2024.
-- Nennen, beschreiben, erläutern, berechnen: DIHK-Bildungs-GmbH, [Schnellübersicht Operatoren](https://www.dihk-bildungs-gmbh.de/resource/blob/176624/5a7122eb41a759a2bd412d995aa4461f/schnelluebersicht-data.pdf). Die übrigen Aufgabenwörter sind nach dem üblichen Sprachgebrauch erklärt.
+- Nennen, beschreiben, erläutern, erklären, vergleichen, beurteilen, berechnen: DIHK-Bildungs-GmbH, [Schnellübersicht Operatoren](https://www.dihk-bildungs-gmbh.de/resource/blob/176624/5a7122eb41a759a2bd412d995aa4461f/schnelluebersicht-data.pdf). Die übrigen Aufgabenwörter sind nach dem üblichen Sprachgebrauch erklärt.
 - Nur die ersten Nennungen zählen: AkA, [Hinweise für Teilnehmer, Winter 2026/27](https://www.ihk-aka.de/fileadmin/AkA/Hinweise/hinweise_ap.pdf). Sie sind für kaufmännische Berufe geschrieben.
 - Teilpunkte, Folgefehler, andere Lösungswege: IHK, [Leitlinien zur Korrektur, 2022](https://ihk.de/blueprint/servlet/resource/blob/6370510/2c5993564d1e6a95ef4db76e52d578a2/03-2-leitlinien-zur-korrektur-19-05-2022neu2-data.pdf). Eigene Korrekturregeln nur für die AP1 haben wir nicht gefunden. Dass die allgemeinen Regeln auch dort gelten, ist angenommen.
 - Rechtschreibung: IHK Neubrandenburg, [Prüferkongress 2023](https://www.neubrandenburg.ihk.de/fileadmin/user_upload/Aus_und_Weiterbildung/Ausbildung/Pr%C3%A4sentation_Pr%C3%BCferkongress_2023_Eiling.pdf).
