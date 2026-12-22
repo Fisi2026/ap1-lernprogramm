@@ -64,9 +64,8 @@ function verstoesse(alle: Zelle[]): Record<Art, string[]> {
 const ALTLAST: Record<Art, readonly string[]> = {
   tippbar: [],
   ohnePunkt: [],
-  /* Rechenschritte, die „Zahl + eigene Einheit“ ablehnen (App-Code bewertung.ts, nicht Pool). */
-  einheit: ["M03-531#s2", "M03-532#s0", "M03-532#s1", "M03-533#s1", "M03-727#s2", "M03-760#s1", "M03-908#s0",
-    "M03-951#s3", "M03-952#s0", "M03-953#s0", "M06-542#s0", "M06-542#s2", "M07-536#s0", "M07-543#s0"],
+  /* Bis 22.12.2026 lehnten 14 Rechenschritte „1.000 W“ ab (BR4, behoben in `gradeRechenassistent`). */
+  einheit: [],
   gekuerzt: [],
 };
 

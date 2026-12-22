@@ -283,6 +283,35 @@ export function gradeHotspot(frage: BewertbareFrage, index: unknown): boolean { 
 export function gradeFehlersuche(frage: BewertbareFrage, zeileIndex: unknown): boolean { // angeklickte Zeile
   return zeileIndex === frage.fehlerZeile;
 }
+/** Ein fuehrendes „=“ schadet nicht („= 1.250“, BR4 22.12.2026). */
+export const ohneGleich = (t: string): string => t.replace(/^\s*=\s*(?=[^\s=])/, "");
+/** Masseinheiten ausserhalb von `EINHEITEN`: Stehen sie dort, wo eine andere gefragt ist, ist der Wert falsch (BR4). */
+const MASSE: ReadonlySet<string> = new Set(["kbit", "mbit", "gbit", "bit/s", "kbit/s", "mbit/s", "gbit/s", "kb/s", "mb/s", "gb/s", "wh", "kwh", "mwh", "kw",
+  "mw", "kg", "ct", "cent", "mio", "mrd"]);
+/** Keine Masse, sondern Zaehlwoerter: „254 Hosts“ im Adressen-Schritt bleibt richtig. */
+const ZAEHLWORT: ReadonlySet<string> = new Set(["host", "platte"]);
+/** Steht hinter der Zahl eine andere Masseinheit als die des Schritts? Ohne Einheit am Schritt nie („25 %“ fuer 0,25). */
+function andereEinheit(t: string, einheit: string): boolean {
+  /* „Mb“ mit kleinem b ist Megabit, „MB“ Megabyte; „800 Mbit“ im Mbit/s-Schritt ist nur das vergessene „/s“. */
+  const wort = /[0-9]\s*([a-zäöüß€%][a-zäöüß/]*)\.?\s*$/i.exec(t)?.[1]?.replace(/^([KMG])b(?=\/s$|$)/, "$1bit").toLowerCase();
+  if (wort === undefined || einheit === "" || wort === einheit || (/bit$/.test(wort) && `${wort}/s` === einheit)) return false;
+  const ist = EINHEITEN[wort];
+  return ist === undefined ? MASSE.has(wort) : !ZAEHLWORT.has(ist) && ist !== EINHEITEN[einheit];
+}
+/** Die Zahl, die in einem Rechenschritt gemeint ist – NaN, wenn keine. BR4 (22.12.2026): „1.000 W“ galt als 1, weil `zahlAusText`
+    den Tausenderpunkt nur ohne Einheit dahinter erkennt; darum faellt das Wort hinter der Zahl vorher weg. Eine ANDERE bekannte
+    Einheit („5 GB“ im MB-Schritt) macht den Wert falsch wie in `zahlTrifft` und im Rechenweg. */
+export function schrittZahl(eingabe: unknown, soll: number, einheit: unknown): number {
+  if (typeof eingabe !== "string") return zahlFuerSoll(eingabe, soll);
+  const t = normVorzeichen(ohneGleich(eingabe));
+  if (istAdressform(t) || andereEinheit(t, String(einheit ?? "").toLowerCase())) return NaN;   /* A140: „10.0.0.0“ ist keine 10000 */
+  /* Zugprobe P3 (10.12.2026): ein Schritt mit Einheit „%“ fragt den Prozentsatz selbst (M07-536 s2, M07-543 s2: 0,05 %) –
+     „0,05 %“ ist dann 0,05, nicht 0,0005. */
+  const gefragt = EINHEITEN[String(einheit ?? "").toLowerCase()], ist = zahlMitEinheit(t, true);
+  if (gefragt !== undefined && ist !== null && ist.einheit === gefragt) return ist.wert;
+  if (einheit === "%") return zahlAusText(t.replace(/\s*%\s*$/, ""));
+  return zahlFuerSoll(t.replace(/(?<=[0-9])\s*[a-zäöüß][a-zäöüß/]*\.?\s*$/i, ""), soll);
+}
 /* Rechenschritt: { wert?: Zahl; dezimalen?: Zahl; loesung?: Text[] } – gelesen per `feld`. */
 export function gradeRechenassistent(frage: BewertbareFrage, eingaben: unknown): boolean { // Array je Schritt
   const schritte = frage.schritte!;
@@ -293,12 +322,7 @@ export function gradeRechenassistent(frage: BewertbareFrage, eingaben: unknown):
        2 Dezimalen, 1 Cent). Das fängt abweichende Schreibweisen und Zwischenrundungen ab.
        Schritte ohne berechneten Wert bleiben beim bisherigen Schreibweisen-Vergleich.   */
     if (typeof s.wert === "number" && isFinite(s.wert)) {
-      /* Zugprobe P3 (10.12.2026): Minus-Varianten/„+“ wie `normVorzeichen`; ein Schritt mit Einheit „%“ fragt den
-         Prozentsatz selbst (M07-536 s2, M07-543 s2: 0,05 %) – „0,05 %“ ist dann 0,05, nicht 0,0005. */
-      const ein: unknown = eingaben[i];
-      const roh = typeof ein === "string" ? normVorzeichen(ein) : ein;
-      if (istAdressform(roh)) return false;   /* A140: „10.0.0.0“ ist keine 10000 */
-      const e = s.einheit === "%" && typeof roh === "string" ? zahlAusText(roh.replace(/\s*%\s*$/, "")) : zahlFuerSoll(roh, s.wert);
+      const e = schrittZahl(eingaben[i], s.wert, s.einheit);
       if (!isFinite(e)) return false;
       return Math.abs(e - s.wert) <= toleranzFuer(s.dezimalen) + 1e-9;
     }
@@ -456,7 +480,7 @@ function zahlZelleTrifft(loesung: readonly string[], eingabe: unknown): boolean 
   /* ⛔ Nur SAUBERE Zahleingaben: `parseFloat` in `zahlAusText` ignoriert angehaengten Text –
      „1.000,00###falsch" galt sonst als 1000 (gefunden von bewertung.gleichheit, 11.10.). */
   /* Zugprobe P3 (10.12.2026): „−200“, „–200“, „- 200 €“ und „+800“ wie „-200“/„800“ (`normVorzeichen`). */
-  const roh = normVorzeichen(String(eingabe ?? "").replace(/€|EUR|eur/g, ""));
+  const roh = normVorzeichen(ohneGleich(String(eingabe ?? "")).replace(/€|EUR|eur/g, ""));
   if (!/^-?[0-9][0-9., ]*$/.test(roh) || istAdressform(roh)) return false;   /* A140: Adressen nur als Text */
   const ist = zahlAusText(roh);
   if (!isFinite(ist)) return false;

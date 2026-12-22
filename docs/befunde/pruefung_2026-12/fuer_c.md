@@ -40,3 +40,4 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - AB1: Fragen und Kurs geändert: Schnappschüsse und erzeugte Kursdateien nachziehen.
 - KS2: neue Dateien `kurz/kurz_03.md` und `kurz/kurz_04.md`, noch nicht in der App (macht KS5). Mehrere Themen tragen dieselbe Kursnummer (zweimal 3.2, 4.1 und 4.5, dreimal 3.1): Sprungmarken nach dem ganzen Titel bilden. Bei 390 px die OSI-Tabelle und die Befehlstabelle ansehen.
 - erledigt (BR3): „*“ gilt im Klassendiagramm als „0..*“ (RT3, `diagramm_vergleich.ts`).
+- erledigt (BR4): „1.000 W“ im Rechenassistenten (ZF1), Liste `ALTLAST.einheit` ist leer; behoben in `bewertung.ts` statt in `zahlen.ts`.

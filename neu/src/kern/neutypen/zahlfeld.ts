@@ -3,7 +3,7 @@
    `zahlAusText` allein genuegt nicht („10.0.0.0“ → 10000, „1500 falsch“ → 1500). Gelesen wird deshalb ueber
    `zahlMitEinheit`; die Einheit des Feldes darf dastehen oder fehlen, eine ANDERE ist falsch.
    ============================================================================ */
-import { normVorzeichen, zahlMitEinheit } from "../bewertung.ts";
+import { normVorzeichen, ohneGleich, zahlMitEinheit } from "../bewertung.ts";
 
 const glatt = (s: string): string => s.replace(/ /g, " ").replace(/\s+/g, " ").trim();
 const ohnePunkt = (s: string): string => s.replace(/\.$/, "");
@@ -37,7 +37,7 @@ function zerlegt(eingabe: string, soll: string): { rest: string; einheit: string
 
 /** Die eingegebene Zahl – `null`, wenn es keine saubere Zahl ist (Adresse, Zahl + Wort, fremde Einheit). */
 export function saubereZahl(eingabe: unknown, einheit = ""): number | null {
-  const t = normVorzeichen(glatt(String(eingabe ?? "")));
+  const t = normVorzeichen(glatt(ohneGleich(String(eingabe ?? ""))));
   const soll = ohnePunkt(glatt(einheit));
   const teile = soll === "" ? null : zerlegt(t, soll);
   if (teile) {

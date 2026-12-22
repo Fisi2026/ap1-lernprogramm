@@ -18,10 +18,12 @@
    ============================================================================ */
 import {
   gradeBaukasten, gradeBeschriftung, gradeDropdown, gradeKalkulation, gradeKonsole, gradeLueckeTolerant, gradeMatrix,
-  gradeRechenassistent, gradeSim, gradeTrace, mtfTreffer, szenario2Treffer, type BewertbareFrage,
+  gradeRechenassistent, gradeSim, gradeTrace, mtfTreffer, schrittZahl, szenario2Treffer, type BewertbareFrage,
 } from "./bewertung.ts";
 import { OFFENE_TYPEN } from "./tabellen/simtypen.ts";
-import { istObjekt } from "./pruefe.ts";
+import { istObjekt, istText, istZahl } from "./pruefe.ts";
+import { evalFormel } from "./rechenaufgabe.ts";
+import { rundeAuf } from "./zahlen.ts";
 import { PUNKTELISTE } from "./neutypen/punkteliste.ts";
 import { neuMaximum, neuTypFuer, neuUrteile } from "./neutypen/register.ts";
 import { leseAntwort, type ElementUrteil } from "./neutypen/vertrag.ts";
@@ -177,6 +179,33 @@ function teilReihenfolge(f: BewertbareFrage, a: unknown): number {
   return anteil(n > 3 && einerVerrutscht ? n - 1 : a.filter((v, i) => v === i).length, n);
 }
 
+/** Der Wert, den die Formel des Schritts mit den EIGENEN frueheren Werten des Lerners ergibt – `null` ohne Formel oder wenn ein
+    benutzter Schritt leer ist. */
+function folgeWert(formel: unknown, dezimalen: unknown, eigene: Record<string, unknown>): number | null {
+  if (!istText(formel)) return null;
+  try { return rundeAuf(evalFormel(formel, eigene), dezimalen); } catch { return null; }
+}
+/** Rechenassistent: je Schritt. Wer nach einem Fehler richtig weiterrechnet, verliert nur den falschen Schritt (Folgefehler,
+    BEWERTUNG.md Regel 4; BR4, 22.12.2026 – vorher war alles danach falsch). Ausnahme nach Regel 5: Null, ein winziger
+    Wert (die Toleranz von 0,01 traefe ihn blind) oder das falsche Vorzeichen haette auffallen muessen. Dieselbe Zahl in jedem Feld
+    ist geraten, nicht gerechnet. */
+const FOLGE_MIN = 0.1;
+function teilRechenassistent(f: BewertbareFrage, a: unknown): number {
+  if (!Array.isArray(a)) return 0;
+  const schritte = f.schritte!, werte: unknown = Reflect.get(f, "_werte");
+  const eigene: Record<string, unknown> = istObjekt(werte) ? { ...werte } : {};
+  const zahlen = a.map((x, i) => { const s = schritte[i]; return istObjekt(s) && istZahl(s.wert) ? schrittZahl(x, s.wert, s.einheit) : NaN; });
+  const geraten = new Set(zahlen.filter((z) => isFinite(z))).size === 1;
+  return anteil(teileRichtig(schritte.length, (i) => {
+    const s = schritte[i], eingabe: unknown = a[i];
+    if (!istObjekt(s) || !istZahl(s.wert)) return gradeRechenassistent({ schritte: [s] }, [eingabe]);
+    const folge = folgeWert(s.formel, s.dezimalen, eigene);
+    eigene[`s${String(i + 1)}`] = zahlen[i];   // NaN (leer, kaputt): `evalFormel` wirft, also kein Folgefehler
+    if (gradeRechenassistent({ schritte: [s] }, [eingabe])) return true;
+    return !geraten && folge !== null && Math.abs(folge) >= FOLGE_MIN && folge * s.wert > 0 && gradeRechenassistent({ schritte: [{ ...s, wert: folge }] }, [eingabe]);
+  }), schritte.length);
+}
+
 /** Teile einer Liste je Stelle mit `einzeln(i, a)` werten; keine Liste → 0. */
 const jeTeil = (n: (f: BewertbareFrage) => number, einzeln: (f: BewertbareFrage, i: number, a: unknown[]) => boolean): Teilbewerter =>
   (f, a) => {
@@ -237,7 +266,7 @@ const TEIL = new Map<string, Teilbewerter>(Object.entries({
     return gradeLueckeTolerant(Array.isArray(l[i]) ? (l[i] as unknown[]) : [l[i]], a[i]);
   }),
   dropdown: jeTeil((f) => f.luecken!.length, (f, i, a) => gradeDropdown({ luecken: [f.luecken![i]] }, [a[i]])),
-  rechenassistent: jeTeil((f) => f.schritte!.length, (f, i, a) => gradeRechenassistent({ schritte: [f.schritte![i]] }, [a[i]])),
+  rechenassistent: teilRechenassistent,
   konsole: jeTeil((f) => f.aufgaben!.length, (f, i, a) => gradeKonsole({ aufgaben: [f.aufgaben![i]!] }, [a[i]])),
   kalkulation: teilKalkulation,
   /* G2 (PLAN 6 Nr. 3): je Element, Ziel, Zelle bzw. Stelle – ueber dieselben Bewerter mit einem Teil der Frage. */

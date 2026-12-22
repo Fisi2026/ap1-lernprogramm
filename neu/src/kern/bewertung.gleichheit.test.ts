@@ -45,6 +45,8 @@ const ZAHLEN = ["rundeAuf", "runde2", "toleranzFuer", "zahlAusText"];
 const NEU_A130 = ["befehlSchluessel", "konsoleZeilen", "lueckenSchluessel"];
 /* Zugprobe P3 (10.12.2026): Zahl mit/ohne Tausenderpunkt und Einheit, Vorzeichen – geprueft in bewertung.zugprobe.test.ts */
 const NEU_ZUGPROBE = ["normVorzeichen", "zahlMitEinheit"];
+/* BR4 (22.12.2026): „= 1.250“ und „1.000 W“ im Rechenschritt, auch fuer Zahlfeld und Folgefehler – geprueft in bewertung.br4.test.ts */
+const NEU_BR4 = ["ohneGleich", "schrittZahl"];
 
 /** Ergebnis ODER Wurf – beides muss gleich sein. */
 function lauf(fn: Fn, args: unknown[]): unknown {
@@ -85,7 +87,7 @@ function variantenFuer(f: Frage): unknown[] {
 }
 
 it("die Exportmenge ist genau die gepruefte Liste", () => {
-  expect(Object.keys(bewertung).sort()).toEqual([...FUNKTIONEN, "BEWERTER", "TYP", "istAutomatischBewertbar", ...NEU_A130, ...NEU_ZUGPROBE].sort());
+  expect(Object.keys(bewertung).sort()).toEqual([...FUNKTIONEN, "BEWERTER", "TYP", "istAutomatischBewertbar", ...NEU_A130, ...NEU_ZUGPROBE, ...NEU_BR4].sort());
   expect(Object.keys(zahlen).sort()).toEqual([...ZAHLEN, "zahlFuerSoll"].sort());
 });
 
