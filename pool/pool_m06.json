@@ -8931,13 +8931,13 @@
       }
     ],
     "musterweg": [
-      "6 · 15 = 90 GB",
-      "200 + 90 = 290 GB",
-      "290 · 4 = 1.160 GB",
-      "1.160 / 1.000 = 1,16 TB"
+      "Inkrementelle je Woche: 6 · 15 GB = 90 GB",
+      "Eine Woche: 200 GB + 90 GB = 290 GB",
+      "Vier Wochen: 290 GB · 4 = 1.160 GB",
+      "In TB: 1.160 GB / 1.000 = 1,16 TB"
     ],
     "erklaerungKurz": "Pro Woche ein Vollbackup und sechs inkrementelle: 290 GB; vier Wochen = 1.160 GB = 1,16 TB (dezimales Präfix).",
-    "erklaerungLang": "Speicherbedarf einer Sicherungsreihe: erst eine Woche rechnen, dann den Aufbewahrungszeitraum.\n• Inkrementelle Sicherungen je Woche: 6 Tage · 15 GB = 90 GB (Montag bis Samstag).\n• Eine Woche: 200 GB Vollbackup + 90 GB = 290 GB.\n• Vier Wochen: 4 · 290 GB = 1.160 GB.\n• In TB: 1.160 GB / 1.000 = 1,16 TB.\nMerke: Jede Woche beginnt mit einem neuen Vollbackup; bei vier Wochen Aufbewahrung liegen vier Vollbackups und 24 inkrementelle Sicherungen vor.",
+    "erklaerungLang": "Speicherbedarf einer Sicherungsreihe: erst eine Woche rechnen, dann den Aufbewahrungszeitraum.\n• Inkrementelle Sicherungen je Woche: 6 Tage · 15 GB = 90 GB (Montag bis Samstag).\n• Eine Woche: 200 GB Vollbackup + 90 GB = 290 GB.\n• Vier Wochen: 4 · 290 GB = 1.160 GB.\n• In TB: 1.160 GB / 1.000 = 1,16 TB.\n• Typischer Fehler: Wer nur ein Vollbackup für alle vier Wochen rechnet, erhält 0,56 TB statt 1,16 TB.\nMerke: Jede Woche beginnt mit einem neuen Vollbackup; bei vier Wochen Aufbewahrung liegen vier Vollbackups und 24 inkrementelle Sicherungen vor.",
     "verweis": "Modul 06, Abschnitt 6.4 Datensicherung und Backup-Verfahren",
     "wissenspunkt": {
       "id": "M06-sicherungsarten",
@@ -9147,7 +9147,7 @@
       ]
     ],
     "erklaerungKurz": "Voll: alles; inkrementell: seit der letzten Sicherung gleich welcher Art; differenziell: seit der letzten Vollsicherung.",
-    "erklaerungLang": "Die drei Sicherungsarten unterscheiden sich darin, wie viele Daten sie sichern.\n• Die Vollsicherung sichert alle Dateien, unabhängig vom Stand der letzten Sicherung.\n• Die inkrementelle Sicherung sichert nur, was sich seit der letzten Sicherung (gleich welcher Art) geändert hat.\n• Die differenzielle Sicherung sichert alles, was sich seit der letzten Vollsicherung geändert hat. Gefragt waren zwei der drei Arten.\nMerke: Voll: alles; inkrementell: seit zuletzt; differenziell: seit der letzten Vollsicherung.",
+    "erklaerungLang": "Die drei Sicherungsarten unterscheiden sich darin, wie viele Daten sie sichern.\n• Die Vollsicherung sichert alle Dateien, unabhängig vom Stand der letzten Sicherung.\n• Die inkrementelle Sicherung sichert nur, was sich seit der letzten Sicherung (gleich welcher Art) geändert hat.\n• Die differenzielle Sicherung sichert alles, was sich seit der letzten Vollsicherung geändert hat. Gefragt waren zwei der drei Arten.\n• Typischer Fehler: Inkrementell und differenziell werden vertauscht. Nur die inkrementelle Sicherung bezieht sich auf die jeweils letzte Sicherung.\nMerke: Voll: alles; inkrementell: seit zuletzt; differenziell: seit der letzten Vollsicherung.",
     "verweis": "Modul 06, Abschnitt 6.4 Datensicherung und Backup-Verfahren",
     "wichtigkeit": {
       "ap1": 3,
@@ -9241,7 +9241,7 @@
       ]
     ],
     "erklaerungKurz": "Mitlesen verletzt die Vertraulichkeit, Stillstand die Verfügbarkeit.",
-    "erklaerungLang": "Die drei Schutzziele Vertraulichkeit, Integrität und Verfügbarkeit ordnen Vorfälle und Maßnahmen.\n• Unbefugtes Mitlesen verletzt die Vertraulichkeit; dagegen helfen Verschlüsselung und enge Zugriffsrechte.\n• Ein Serverstillstand nach Stromausfall verletzt die Verfügbarkeit; dagegen hilft eine USV (Notstrom).\nMerke: Mitlesen: Vertraulichkeit; Stillstand: Verfügbarkeit.",
+    "erklaerungLang": "Die drei Schutzziele Vertraulichkeit, Integrität und Verfügbarkeit ordnen Vorfälle und Maßnahmen.\n• Unbefugtes Mitlesen verletzt die Vertraulichkeit; dagegen helfen Verschlüsselung und enge Zugriffsrechte.\n• Ein Serverstillstand nach Stromausfall verletzt die Verfügbarkeit; dagegen hilft eine USV (Notstrom).\n• Typischer Fehler: Beim Stillstand wird Integrität gewählt. Die Daten sind unverändert, nur nicht erreichbar.\nMerke: Mitlesen: Vertraulichkeit; Stillstand: Verfügbarkeit.",
     "verweis": "Modul 06, Abschnitt 6.1 CIA-Schutzziele",
     "wichtigkeit": {
       "ap1": 3,
@@ -9344,7 +9344,7 @@
       ]
     ],
     "erklaerungKurz": "RAID 5 verliert eine Platte an die Parität, RAID 6 zwei.",
-    "erklaerungLang": "Die nutzbare Kapazität hängt davon ab, wie viele Platten für Redundanz gebraucht werden.\n• RAID 5 mit vier Platten zu 2 TB: eine Platte an Parität, 3 · 2 TB = 6 TB; eine Platte darf ausfallen.\n• RAID 6: zwei Platten an Parität, 2 · 2 TB = 4 TB; zwei Platten dürfen ausfallen.\n• Die Parität liegt bei RAID 5 verteilt auf allen Platten, bei RAID 6 doppelt.\nMerke: RAID 5 verliert eine, RAID 6 zwei Platten an die Parität.",
+    "erklaerungLang": "Die nutzbare Kapazität hängt davon ab, wie viele Platten für Redundanz gebraucht werden.\n• RAID 5 mit vier Platten zu 2 TB: eine Platte an Parität, 3 · 2 TB = 6 TB; eine Platte darf ausfallen.\n• RAID 6: zwei Platten an Parität, 2 · 2 TB = 4 TB; zwei Platten dürfen ausfallen.\n• Die Parität liegt bei RAID 5 verteilt auf allen Platten, bei RAID 6 doppelt.\n• Typischer Fehler: Wer die Parität vergisst und alle vier Platten zählt, erhält 8 TB statt 6 TB und 4 TB.\nMerke: RAID 5 verliert eine, RAID 6 zwei Platten an die Parität.",
     "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
     "wichtigkeit": {
       "ap1": 0,

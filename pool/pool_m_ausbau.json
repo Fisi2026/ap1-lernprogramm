@@ -1496,7 +1496,7 @@
       }
     ],
     "erklaerungKurz": "{istk} − {sollk} = {s1} EUR; {s1} ÷ {sollk} × 100 = {s2|1} % Abweichung.",
-    "erklaerungLang": "Schritt 1: {istk} EUR − {sollk} EUR = {s1} EUR absolute Abweichung.\n• Schritt 2: {s1} EUR ÷ {sollk} EUR × 100 = {s2|1} % prozentuale Abweichung.\nMerke: Erst die absolute Abweichung, dann die Quote – und immer bezogen auf die SOLL-Kosten. Das Vorzeichen sagt die Richtung: positiv = Kostenüberschreitung, negativ = Unterschreitung.",
+    "erklaerungLang": "Die Abweichung ist Ist minus Soll, die Quote bezieht sie auf die Sollkosten.\n• Schritt 1: {istk} EUR − {sollk} EUR = {s1} EUR absolute Abweichung.\n• Schritt 2: {s1} EUR ÷ {sollk} EUR × 100 = {s2|1} % prozentuale Abweichung.\n• Typischer Fehler: Wer Istkosten durch Sollkosten teilt, erhält {istk/sollk*100|1} %. Das ist das Verhältnis zu den Sollkosten, nicht die Abweichung.\nMerke: Erst die absolute Abweichung, dann die Quote – und immer bezogen auf die SOLL-Kosten. Das Vorzeichen sagt die Richtung: positiv = Kostenüberschreitung, negativ = Unterschreitung.",
     "verweis": "Modul 07, Abschnitt 7.7 – Soll-Ist-Vergleich & Nachkalkulation",
     "variablen": {
       "sollk": {

@@ -457,7 +457,7 @@
       "Kostenerreichungsgrad: 4.320 € / 3.600 € · 100 = 120 %"
     ],
     "erklaerungKurz": "Ist-Kosten 4.320 € gegen Plan 3.600 €: Kostenerreichungsgrad 120 %, also 20 % über Plan.",
-    "erklaerungLang": "Der Kostenerreichungsgrad setzt die tatsächlichen Kosten ins Verhältnis zu den geplanten.\n• Ist-Kosten: 48 h · 90 €/h = 4.320 €\n• Kostenerreichungsgrad: 4.320 € / 3.600 € · 100 = 120 %\nMerke: Über 100 % heißt: teurer als geplant; unter 100 %: günstiger.",
+    "erklaerungLang": "Der Kostenerreichungsgrad setzt die tatsächlichen Kosten ins Verhältnis zu den geplanten.\n• Ist-Kosten: 48 h · 90 €/h = 4.320 €\n• Kostenerreichungsgrad: 4.320 € / 3.600 € · 100 = 120 %\n• Typischer Fehler: Wer Plan durch Ist teilt, erhält 83,33 % statt 120 %.\nMerke: Über 100 % heißt: teurer als geplant; unter 100 %: günstiger.",
     "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
     "wissenspunkt": {
       "id": "M07-nachkalkulation",
@@ -2664,7 +2664,7 @@
       "480 € liegt unter 1.000 €, die Deckelung greift nicht: fällig sind 480 €"
     ],
     "erklaerungKurz": "480 € Strafe liegen unter der Obergrenze von 1.000 € – es sind 480 € fällig.",
-    "erklaerungLang": "Die Konventionalstrafe wird je Werktag berechnet und durch die vereinbarte Obergrenze gedeckelt.\n• Strafe: 20.000 € · 0,3 % · 8 = 480 €\n• Obergrenze: 20.000 € · 5 % = 1.000 €\n• 480 € liegt unter 1.000 €, die Deckelung greift nicht: fällig sind 480 €\nMerke: Immer beides ausrechnen: die Strafe und die Obergrenze – fällig ist der kleinere Betrag.",
+    "erklaerungLang": "Die Konventionalstrafe wird je Werktag berechnet und durch die vereinbarte Obergrenze gedeckelt.\n• Strafe: 20.000 € · 0,3 % · 8 = 480 €\n• Obergrenze: 20.000 € · 5 % = 1.000 €\n• 480 € liegt unter 1.000 €, die Deckelung greift nicht: fällig sind 480 €\n• Typischer Fehler: Wer die 8 Werktage vergisst, erhält 60 € statt 480 €.\nMerke: Immer beides ausrechnen: die Strafe und die Obergrenze – fällig ist der kleinere Betrag.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörungen",
     "wissenspunkt": {
       "id": "M07-konventionalstrafe",
@@ -6228,7 +6228,7 @@
       "Kostenerreichungsgrad: 30.000 € / 40.000 € · 100 = 75 %"
     ],
     "erklaerungKurz": "30.000 € tatsächlich bei 40.000 € Budget: Kostenerreichungsgrad 75 %, also 25 % unter Plan.",
-    "erklaerungLang": "Erst die tatsächlichen Gesamtkosten korrigieren, dann ins Verhältnis zum Budget setzen.\n• Tatsächliche Kosten: 34.000 € − 6.000 € + 2.000 € = 30.000 €\n• Kostenerreichungsgrad: 30.000 € / 40.000 € · 100 = 75 %\nMerke: Entfallene Kosten werden abgezogen, zusätzliche addiert; Bezugsgröße ist das geplante Budget.",
+    "erklaerungLang": "Erst die tatsächlichen Gesamtkosten korrigieren, dann ins Verhältnis zum Budget setzen.\n• Tatsächliche Kosten: 34.000 € − 6.000 € + 2.000 € = 30.000 €\n• Kostenerreichungsgrad: 30.000 € / 40.000 € · 100 = 75 %\n• Typischer Fehler: Wer mit den hochgerechneten 34.000 € weiterrechnet, erhält 85 % statt 75 %.\nMerke: Entfallene Kosten werden abgezogen, zusätzliche addiert; Bezugsgröße ist das geplante Budget.",
     "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
     "wissenspunkt": {
       "id": "M07-nachkalkulation",
@@ -7692,7 +7692,7 @@
       }
     ],
     "erklaerungKurz": "SLA-Ausfallzeit = Jahresstunden × (100 % - Verfügbarkeitsprozentsatz) ÷ 100. Eine {100-ausfallH/100|2} %-Verfügbarkeit erlaubt nur kurze Ausfallzeiten.",
-    "erklaerungLang": "Die maximal zulässige Ausfallzeit ergibt sich aus den Jahresstunden mal dem zulässigen Ausfallanteil.\n• Schritt 1: 365 × 24 = {s1} Stunden pro Jahr.\n• Schritt 2: 100 % - {100-ausfallH/100|2} % = {s2|2} % zulässige Ausfallzeit.\n• Schritt 3: {s1} × {s2|2} % = {s1} × {s2/100|4} = {s3|2} Stunden pro Jahr.\n• Schritt 4: {s3|2} × 60 = {s4|1} Minuten.\n• Dies bedeutet: Der Service darf höchstens {s3|2} Stunden (= {s4|1} Minuten) pro Jahr ausfallen.\n• SLAs mit hohen Verfügbarkeitszusagen (99,9 %, 99,95 %) sind teuer, da sie redundante Systeme und ständige Überwachung erfordern (SLA = Service Level Agreement).\nMerke: Vor dem Abschluss ist abzuwägen, ob die höhere Verfügbarkeit ihren Preis wert ist.",
+    "erklaerungLang": "Die maximal zulässige Ausfallzeit ergibt sich aus den Jahresstunden mal dem zulässigen Ausfallanteil.\n• Schritt 1: 365 × 24 = {s1} Stunden pro Jahr.\n• Schritt 2: 100 % - {100-ausfallH/100|2} % = {s2|2} % zulässige Ausfallzeit.\n• Schritt 3: {s1} × {s2|2} % = {s1} × {s2/100|4} = {s3|2} Stunden pro Jahr.\n• Schritt 4: {s3|2} × 60 = {s4|1} Minuten.\n• Dies bedeutet: Der Service darf höchstens {s3|2} Stunden (= {s4|1} Minuten) pro Jahr ausfallen.\n• SLAs mit hohen Verfügbarkeitszusagen (99,9 %, 99,95 %) sind teuer, da sie redundante Systeme und ständige Überwachung erfordern (SLA = Service Level Agreement).\n• Typischer Fehler: Wer die Prozentzahl nicht durch 100 teilt, erhält {s1*s2|2} statt {s3|2} Stunden.\nMerke: Vor dem Abschluss ist abzuwägen, ob die höhere Verfügbarkeit ihren Preis wert ist.",
     "verweis": "Modul 07, Abschnitt 7.1 SLA & Servicevertrag",
     "variablen": {
       "ausfallH": {
@@ -7743,7 +7743,7 @@
       }
     ],
     "erklaerungKurz": "Die Abrechnung an den Kunden folgt dem Vertrag: Mehrstunden werden hier vereinbarungsgemäß mit dem 1,5-fachen Satz berechnet. Die Nachkalkulation ist davon getrennt – sie vergleicht intern Soll- und Iststunden.",
-    "erklaerungLang": "Die Gesamtabrechnung ergibt sich aus den Sollstunden plus den Überstunden mit Zuschlag.\n• Schritt 1: {soll} × {satz} = {s1} EUR für Sollstunden.\n• Schritt 2: {ist} - {soll} = {s2} Überstunden.\n• Schritt 3: {s2} × {satz} × 1,5 = {s2} × {satz*1.5|2} = {s3} EUR.\n• Schritt 4: {s1} + {s3} = {s4} EUR Gesamtabrechnung.\n• Die Nachkalkulation zeigt, dass der Systemintegrator {(ist-soll)/soll*100|1} % über Plan hinausgegangen ist.\n• Ein Systemintegrator muss solche Abweichungen dokumentieren und Kunden rechtzeitig informieren, um Konflikte zu vermeiden.\nMerke: Für die nächste ähnliche Aufgabe können diese Daten zur Verbesserung der Planung genutzt werden.",
+    "erklaerungLang": "Die Gesamtabrechnung ergibt sich aus den Sollstunden plus den Überstunden mit Zuschlag.\n• Schritt 1: {soll} × {satz} = {s1} EUR für Sollstunden.\n• Schritt 2: {ist} - {soll} = {s2} Überstunden.\n• Schritt 3: {s2} × {satz} × 1,5 = {s2} × {satz*1.5|2} = {s3} EUR.\n• Schritt 4: {s1} + {s3} = {s4} EUR Gesamtabrechnung.\n• Die Nachkalkulation zeigt, dass der Systemintegrator {(ist-soll)/soll*100|1} % über Plan hinausgegangen ist.\n• Ein Systemintegrator muss solche Abweichungen dokumentieren und Kunden rechtzeitig informieren, um Konflikte zu vermeiden.\n• Typischer Fehler: Wer alle {ist} Stunden mit dem 1,5-fachen Satz rechnet, erhält {ist*satz*1.5|2} statt {s4|2} EUR.\nMerke: Für die nächste ähnliche Aufgabe können diese Daten zur Verbesserung der Planung genutzt werden.",
     "verweis": "Modul 07, Abschnitt 7.7 – Soll-Ist-Vergleich und Nachkalkulation",
     "variablen": {
       "soll": {
@@ -7800,7 +7800,7 @@
       }
     ],
     "erklaerungKurz": "{100-ausfallH/100|1} % Verfügbarkeit = max. {s2|1} % Ausfallzeit. Bei {s1} Minuten pro Monat = {s3|1} Minuten maximale Ausfallzeit.",
-    "erklaerungLang": "Die maximal zulässige Ausfallzeit pro Monat ergibt sich aus den Monatsminuten mal dem zulässigen Ausfallanteil.\n• Schritt 1: 30 × 24 × 60 = {s1} Minuten pro Monat.\n• Schritt 2: 100 % - {100-ausfallH/100|1} % = {s2|1} % zulässige Ausfallzeit.\n• Schritt 3: {s1} Minuten × {s2|1} % = {s1} × {s2/100|4} = {s3|1} Minuten.\n• Das bedeutet: Der Service darf pro Monat maximal {s3|1} Minuten ausfallen.\n• Ein {100-ausfallH/100|1} % SLA ist ein hohes Verfügbarkeitsziel, das redundante Systeme, Notfall-Recovery und kontinuierliche Überwachung erfordert (SLA = Service Level Agreement).\nMerke: Die Wangerland Serverhosting GmbH muss prüfen, ob dieses Level für ihre Geschäftskritikalität nötig ist und ob der Preis gerechtfertigt ist.",
+    "erklaerungLang": "Die maximal zulässige Ausfallzeit pro Monat ergibt sich aus den Monatsminuten mal dem zulässigen Ausfallanteil.\n• Schritt 1: 30 × 24 × 60 = {s1} Minuten pro Monat.\n• Schritt 2: 100 % - {100-ausfallH/100|1} % = {s2|1} % zulässige Ausfallzeit.\n• Schritt 3: {s1} Minuten × {s2|1} % = {s1} × {s2/100|4} = {s3|1} Minuten.\n• Das bedeutet: Der Service darf pro Monat maximal {s3|1} Minuten ausfallen.\n• Ein {100-ausfallH/100|1} % SLA ist ein hohes Verfügbarkeitsziel, das redundante Systeme, Notfall-Recovery und kontinuierliche Überwachung erfordert (SLA = Service Level Agreement).\n• Typischer Fehler: Wer mit 365 Tagen rechnet, erhält {365*24*60*s2/100|1} Minuten. Das gilt für ein Jahr, nicht für einen Monat.\nMerke: Die Wangerland Serverhosting GmbH muss prüfen, ob dieses Level für ihre Geschäftskritikalität nötig ist und ob der Preis gerechtfertigt ist.",
     "verweis": "Modul 07, Abschnitt 7.1 SLA & Servicevertrag",
     "variablen": {
       "ausfallH": {
@@ -9294,7 +9294,7 @@
       ]
     ],
     "erklaerungKurz": "Abweichung = Ist − Soll = 55.000 − 50.000 = 5.000 EUR. Kostenerreichungsgrad = Ist ÷ Soll × 100 = 55.000 ÷ 50.000 × 100 = 110 %.",
-    "erklaerungLang": "Die Nachkalkulation vergleicht geplante (Soll) und tatsächliche (Ist) Kosten.\n• Absolute Abweichung: 55.000 − 50.000 = 5.000 EUR Mehrkosten.\n• Kostenerreichungsgrad: (Ist ÷ Soll) × 100 = (55.000 ÷ 50.000) × 100 = 110 %.\n• Ein Wert über 100 % bedeutet, dass das Projekt teurer war als geplant – hier 10 % über Budget.\nMerke: Das ist Anlass für eine Abweichungsanalyse und Lessons Learned.",
+    "erklaerungLang": "Die Nachkalkulation vergleicht geplante (Soll) und tatsächliche (Ist) Kosten.\n• Absolute Abweichung: 55.000 − 50.000 = 5.000 EUR Mehrkosten.\n• Kostenerreichungsgrad: (Ist ÷ Soll) × 100 = (55.000 ÷ 50.000) × 100 = 110 %.\n• Ein Wert über 100 % bedeutet, dass das Projekt teurer war als geplant – hier 10 % über Budget.\n• Typischer Fehler: Wer Soll durch Ist teilt, erhält 90,9 % statt 110 %.\nMerke: Das ist Anlass für eine Abweichungsanalyse und Lessons Learned.",
     "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation und Soll-Ist-Vergleich"
   },
   {
@@ -9360,7 +9360,7 @@
       ]
     ],
     "erklaerungKurz": "Abweichung = Ist − Soll = 63.000 − 60.000 = 3.000 EUR. Kostenerreichungsgrad = 63.000 ÷ 60.000 × 100 = 105 %.",
-    "erklaerungLang": "Die Nachkalkulation vergleicht geplante (Soll) und tatsächliche (Ist) Kosten.\n• Abweichung = 63.000 − 60.000 = 3.000 EUR Mehrkosten.\n• Kostenerreichungsgrad = (Ist ÷ Soll) × 100 = (63.000 ÷ 60.000) × 100 = 105 %.\n• Ein Wert über 100 % zeigt eine Budgetüberschreitung – hier 5 %.\nMerke: Das ist Anlass für eine Abweichungsanalyse.",
+    "erklaerungLang": "Die Nachkalkulation vergleicht geplante (Soll) und tatsächliche (Ist) Kosten.\n• Abweichung = 63.000 − 60.000 = 3.000 EUR Mehrkosten.\n• Kostenerreichungsgrad = (Ist ÷ Soll) × 100 = (63.000 ÷ 60.000) × 100 = 105 %.\n• Ein Wert über 100 % zeigt eine Budgetüberschreitung – hier 5 %.\n• Typischer Fehler: Wer 5 % einträgt, nennt die prozentuale Abweichung. Der Kostenerreichungsgrad ist 105 %.\nMerke: Das ist Anlass für eine Abweichungsanalyse.",
     "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation und Soll-Ist-Vergleich"
   },
   {
@@ -9466,7 +9466,7 @@
       ]
     ],
     "erklaerungKurz": "Die Abweichung je Kostenart ergibt sich aus Istkosten minus Sollkosten; die Summenzeile fasst Soll-, Ist- und Abweichungswerte zusammen.",
-    "erklaerungLang": "Die Abweichung je Kostenart ist Istkosten minus Sollkosten.\n• Personalkosten: 8.800,00 − 8.000,00 = 800,00 EUR (Mehrkosten).\n• Materialkosten: 1.800,00 − 2.000,00 = −200,00 EUR (Minderkosten).\n• Sonstige Kosten: 1.000,00 − 1.000,00 = 0,00 EUR.\n• Summe Soll = 8.000,00+2.000,00+1.000,00 = 11.000,00 EUR.\n• Summe Ist = 8.800,00+1.800,00+1.000,00 = 11.600,00 EUR.\nMerke: Summe Abweichung = 800,00−200,00+0,00 = 600,00 EUR (= 11.600,00−11.000,00).",
+    "erklaerungLang": "Die Abweichung je Kostenart ist Istkosten minus Sollkosten.\n• Personalkosten: 8.800,00 − 8.000,00 = 800,00 EUR (Mehrkosten).\n• Materialkosten: 1.800,00 − 2.000,00 = −200,00 EUR (Minderkosten).\n• Sonstige Kosten: 1.000,00 − 1.000,00 = 0,00 EUR.\n• Summe Soll: 8.000,00 + 2.000,00 + 1.000,00 = 11.000,00 EUR.\n• Summe Ist: 8.800,00 + 1.800,00 + 1.000,00 = 11.600,00 EUR.\n• Summe Abweichung: 800,00 − 200,00 + 0,00 = 600,00 EUR. Kontrolle: 11.600,00 − 11.000,00 = 600,00 EUR.\n• Typischer Fehler: Wer die Materialkosten mit +200 statt −200 einträgt, erhält als Summe 1.000,00 EUR statt 600,00 EUR.\nMerke: Abweichung = Ist − Soll; ein Plus heißt teurer, ein Minus günstiger als geplant.",
     "verweis": "Modul 07, Abschnitt 7.7 – Soll-Ist-Vergleich"
   },
   {
@@ -9535,7 +9535,7 @@
       ]
     ],
     "erklaerungKurz": "Die Abweichung ist die Differenz zwischen Ist- und Sollkosten; die Abweichungsquote setzt diese Differenz ins Verhältnis zu den Sollkosten.",
-    "erklaerungLang": "Die Abweichungsquote ist die absolute Abweichung geteilt durch die Sollkosten.\n• Abweichung = 21.500,00 − 20.000,00 = 1.500,00 EUR.\n• Abweichungsquote = 1.500,00 ÷ 20.000,00 × 100 = 7,5 %.\nMerke: Erst die absolute Abweichung ermitteln, dann die Quote.",
+    "erklaerungLang": "Die Abweichungsquote ist die absolute Abweichung geteilt durch die Sollkosten.\n• Abweichung = 21.500,00 − 20.000,00 = 1.500,00 EUR.\n• Abweichungsquote = 1.500,00 ÷ 20.000,00 × 100 = 7,5 %.\n• Typischer Fehler: Wer durch die Istkosten teilt, erhält 7,0 % statt 7,5 %.\nMerke: Erst die absolute Abweichung ermitteln, dann die Quote.",
     "verweis": "Modul 07, Abschnitt 7.7 – Abweichungsanalyse"
   },
   {
@@ -9619,7 +9619,7 @@
       ]
     ],
     "erklaerungKurz": "Die Istkosten ergeben sich aus der Summe aller tatsächlich angefallenen Kostenarten; der Ist-Gewinn ist die Differenz zwischen Angebotspreis und Istkosten.",
-    "erklaerungLang": "Der Ist-Gewinn ist der Erlös abzüglich der gesamten Istkosten.\n• Istkosten gesamt = 7.500,00 + 3.200,00 + 1.300,00 = 12.000,00 EUR.\n• Ist-Gewinn = 15.000,00 − 12.000,00 = 3.000,00 EUR.\nMerke: Erst alle Istkosten summieren, dann vom Erlös abziehen.",
+    "erklaerungLang": "Der Ist-Gewinn ist der Erlös abzüglich der gesamten Istkosten.\n• Istkosten gesamt = 7.500,00 + 3.200,00 + 1.300,00 = 12.000,00 EUR.\n• Ist-Gewinn = 15.000,00 − 12.000,00 = 3.000,00 EUR.\n• Typischer Fehler: Wer die Fremdleistungen vergisst, erhält 4.300,00 EUR statt 3.000,00 EUR Gewinn.\nMerke: Erst alle Istkosten summieren, dann vom Erlös abziehen.",
     "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation"
   },
   {
@@ -9781,13 +9781,13 @@
       }
     ],
     "musterweg": [
-      "30 · 24 = 720 Std.",
-      "720 · 0,005 = 3,6 Std.",
-      "3,6 · 60 = 216 min",
-      "5 · 60 − 216 = 84 min"
+      "Gesamtzeit: 30 · 24 h = 720 h",
+      "Erlaubter Ausfall: 720 h · 0,005 = 3,6 h",
+      "In Minuten: 3,6 h · 60 = 216 min",
+      "Überschreitung: 5 · 60 min − 216 min = 84 min"
     ],
     "erklaerungKurz": "0,5 % von 720 Stunden sind 3,6 Stunden = 216 Minuten erlaubt; 300 Minuten Ausfall überschreiten das um 84 Minuten.",
-    "erklaerungLang": "Erlaubte Ausfallzeit = Gesamtzeit · (1 − Verfügbarkeit).\n• Gesamtzeit: 30 Tage · 24 h = 720 h.\n• Erlaubter Ausfall: 720 h · 0,5 % = 3,6 h = 216 min.\n• Tatsächlicher Ausfall: 5 h = 300 min.\n• Überschreitung: 300 min − 216 min = 84 min.\nMerke: 99,5 % Verfügbarkeit heißt 0,5 % erlaubte Ausfallzeit; erst alles in Minuten umrechnen, dann abziehen.",
+    "erklaerungLang": "Erlaubte Ausfallzeit = Gesamtzeit · (1 − Verfügbarkeit).\n• Gesamtzeit: 30 Tage · 24 h = 720 h.\n• Erlaubter Ausfall: 720 h · 0,5 % = 3,6 h = 216 min.\n• Tatsächlicher Ausfall: 5 h = 300 min.\n• Überschreitung: 300 min − 216 min = 84 min.\n• Typischer Fehler: Wer 3,6 h als 3 Stunden 6 Minuten liest, erhält 114 statt 84 Minuten.\nMerke: 99,5 % Verfügbarkeit heißt 0,5 % erlaubte Ausfallzeit; erst alles in Minuten umrechnen, dann abziehen.",
     "verweis": "Modul 07, Abschnitt 7.1 SLA & Servicevertrag",
     "wissenspunkt": {
       "id": "M07-sla-verfuegbarkeit",
@@ -9827,12 +9827,12 @@
       "folge": "n*1.19"
     },
     "musterweg": [
-      "3 · 8 Std. = 24 Std.",
-      "24 Std. · 60 €/Std. = 1.440 €",
-      "1.440 € + 19 % = 1.713,60 €"
+      "Stunden: 3 · 8 Std. = 24 Std.",
+      "Netto: 24 Std. · 60 €/Std. = 1.440 €",
+      "Brutto: 1.440 € · 1,19 = 1.713,60 €"
     ],
     "erklaerungKurz": "Stunden mal Stundensatz ergibt netto; die Umsatzsteuer kommt als Aufschlag von 19 % dazu.",
-    "erklaerungLang": "Rechnungsbeträge werden stufenweise berechnet: Menge, Netto, dann die Umsatzsteuer.\n• Stunden: 3 · 8 = 24 Std.\n• Netto: 24 Std. · 60 € = 1.440 €.\n• Brutto: Netto · 1,19 = 1.440 € + 19 % (273,60 €) = 1.713,60 €.\nMerke: Brutto = Netto · (1 + Steuersatz).",
+    "erklaerungLang": "Rechnungsbeträge werden stufenweise berechnet: Menge, Netto, dann die Umsatzsteuer.\n• Stunden: 3 · 8 = 24 Std.\n• Netto: 24 Std. · 60 € = 1.440 €.\n• Brutto: Netto · 1,19 = 1.440 € + 19 % (273,60 €) = 1.713,60 €.\n• Typischer Fehler: Wer nur einen Tag rechnet, erhält 571,20 € statt 1.713,60 €.\nMerke: Brutto = Netto · (1 + Steuersatz).",
     "verweis": "Modul 02, Abschnitt 2.1 – Vom Einstandspreis zum Verkaufspreis (Umsatzsteuer)",
     "wichtigkeit": {
       "ap1": 3,
@@ -9887,7 +9887,7 @@
       "In Minuten: 1,44 h · 60 = 86,4 min"
     ],
     "erklaerungKurz": "720 h · 0,2 % = 1,44 h = 86,4 Minuten erlaubte Ausfallzeit je Monat.",
-    "erklaerungLang": "Erlaubte Ausfallzeit = Gesamtzeit · (1 − Verfügbarkeit).\n• Gesamtzeit: 30 · 24 h = 720 h\n• Ausfallanteil 0,2 %: 720 h · 0,002 = 1,44 h\n• In Minuten: 1,44 h · 60 = 86,4 min\nMerke: Der Ausfallanteil ist 100 % minus Verfügbarkeit (hier 0,2 % = 0,002).",
+    "erklaerungLang": "Erlaubte Ausfallzeit = Gesamtzeit · (1 − Verfügbarkeit).\n• Gesamtzeit: 30 · 24 h = 720 h\n• Ausfallanteil 0,2 %: 720 h · 0,002 = 1,44 h\n• In Minuten: 1,44 h · 60 = 86,4 min\n• Typischer Fehler: Wer 1,44 h als 1 Stunde 44 Minuten liest, erhält 104 statt 86,4 Minuten.\nMerke: Der Ausfallanteil ist 100 % minus Verfügbarkeit (hier 0,2 % = 0,002).",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
     "wissenspunkt": {
       "id": "M07-sla-verfuegbarkeit",
@@ -9929,7 +9929,7 @@
       "Ausfallanteil 0,05 % (also 0,0005): 43.200 min · 0,0005 = 21,6 min"
     ],
     "erklaerungKurz": "43.200 min · 0,05 % = 21,6 Minuten Ausfallzeit je Monat.",
-    "erklaerungLang": "Die erlaubte Ausfallzeit ergibt sich aus dem Anteil, der an der Verfügbarkeit fehlt.\n• Gesamtzeit: 30 · 24 · 60 = 43.200 min\n• Ausfallanteil 0,05 % = 0,0005: 43.200 min · 0,0005 = 21,6 min\nMerke: 100 % − 99,95 % = 0,05 % = 0,0005 als Faktor.",
+    "erklaerungLang": "Die erlaubte Ausfallzeit ergibt sich aus dem Anteil, der an der Verfügbarkeit fehlt.\n• Gesamtzeit: 30 · 24 · 60 = 43.200 min\n• Ausfallanteil 0,05 % = 0,0005: 43.200 min · 0,0005 = 21,6 min\n• Typischer Fehler: Wer 0,05 % als Faktor 0,005 schreibt, erhält 216 statt 21,6 Minuten.\nMerke: 100 % − 99,95 % = 0,05 % = 0,0005 als Faktor.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
     "wissenspunkt": {
       "id": "M07-sla-verfuegbarkeit",
@@ -9978,7 +9978,7 @@
       "3.360 € übersteigt 3.000 €, die Deckelung greift: fällig sind 3.000 €"
     ],
     "erklaerungKurz": "Die errechnete Strafe (3.360 €) übersteigt die Obergrenze – fällig sind 3.000 €.",
-    "erklaerungLang": "Die Konventionalstrafe wird je Werktag berechnet und durch die vereinbarte Obergrenze gedeckelt.\n• Strafe: 60.000 € · 0,4 % · 14 = 3.360 €\n• Obergrenze: 60.000 € · 5 % = 3.000 €\n• 3.360 € übersteigt 3.000 €, die Deckelung greift: fällig sind 3.000 €\nMerke: Fällig ist immer der kleinere Betrag aus Strafe und Obergrenze.",
+    "erklaerungLang": "Die Konventionalstrafe wird je Werktag berechnet und durch die vereinbarte Obergrenze gedeckelt.\n• Strafe: 60.000 € · 0,4 % · 14 = 3.360 €\n• Obergrenze: 60.000 € · 5 % = 3.000 €\n• 3.360 € übersteigt 3.000 €, die Deckelung greift: fällig sind 3.000 €\n• Typischer Fehler: Wer die Obergrenze vergisst, erhält 3.360 € statt 3.000 €.\nMerke: Fällig ist immer der kleinere Betrag aus Strafe und Obergrenze.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörungen",
     "wissenspunkt": {
       "id": "M07-konventionalstrafe",
@@ -10027,7 +10027,7 @@
       "2.400 € liegt unter 3.500 €, die Deckelung greift nicht: fällig sind 2.400 €"
     ],
     "erklaerungKurz": "2.400 € Strafe liegen unter der Obergrenze von 3.500 € – 2.400 € sind fällig.",
-    "erklaerungLang": "Bei Verzug fällt die vereinbarte Strafe je Woche an, begrenzt durch die Obergrenze.\n• Strafe: 6 · 400 € = 2.400 €\n• Obergrenze: 70.000 € · 5 % = 3.500 €\n• 2.400 € liegt unter 3.500 €, die Deckelung greift nicht: fällig sind 2.400 €\nMerke: Beide Werte ausrechnen und vergleichen – nur wenn die Strafe die Obergrenze übersteigt, greift die Deckelung.",
+    "erklaerungLang": "Bei Verzug fällt die vereinbarte Strafe je Woche an, begrenzt durch die Obergrenze.\n• Strafe: 6 · 400 € = 2.400 €\n• Obergrenze: 70.000 € · 5 % = 3.500 €\n• 2.400 € liegt unter 3.500 €, die Deckelung greift nicht: fällig sind 2.400 €\n• Typischer Fehler: Wer die 10 Wochen Lieferfrist statt der 6 Wochen Verzug nimmt, erhält 4.000 € und landet fälschlich bei der Obergrenze von 3.500 €.\nMerke: Beide Werte ausrechnen und vergleichen – nur wenn die Strafe die Obergrenze übersteigt, greift die Deckelung.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörungen",
     "wissenspunkt": {
       "id": "M07-konventionalstrafe",
@@ -10069,7 +10069,7 @@
       "Ausfallanteil 0,1 % (also 0,001): 8.760 h · 0,001 = 8,76 h"
     ],
     "erklaerungKurz": "8.760 h · 0,1 % = 8,76 Stunden Ausfallzeit je Jahr.",
-    "erklaerungLang": "Erlaubte Ausfallzeit = Gesamtzeit · (1 − Verfügbarkeit).\n• Gesamtzeit: 365 · 24 = 8.760 h\n• Ausfallanteil 0,1 % = 0,001: 8.760 h · 0,001 = 8,76 h\nMerke: 99,9 % Verfügbarkeit erlauben 0,1 % Ausfall – im Jahr knapp 9 Stunden.",
+    "erklaerungLang": "Erlaubte Ausfallzeit = Gesamtzeit · (1 − Verfügbarkeit).\n• Gesamtzeit: 365 · 24 = 8.760 h\n• Ausfallanteil 0,1 % = 0,001: 8.760 h · 0,001 = 8,76 h\n• Typischer Fehler: Wer 0,1 % als Faktor 0,01 schreibt, erhält 87,6 statt 8,76 Stunden.\nMerke: 99,9 % Verfügbarkeit erlauben 0,1 % Ausfall – im Jahr knapp 9 Stunden.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
     "wissenspunkt": {
       "id": "M07-sla-verfuegbarkeit",
@@ -10111,7 +10111,7 @@
       "Kostenerreichungsgrad: 49.500 € / 45.000 € · 100 = 110 %"
     ],
     "erklaerungKurz": "49.500 € gegen 45.000 € Plan: 110 % Kostenerreichungsgrad, also 10 % über Plan.",
-    "erklaerungLang": "Der Kostenerreichungsgrad setzt die Ist-Kosten ins Verhältnis zu den geplanten Kosten.\n• Abweichung: 49.500 € − 45.000 € = 4.500 €\n• Kostenerreichungsgrad: 49.500 € / 45.000 € · 100 = 110 %\nMerke: Über 100 % heißt teurer als geplant; Bezugsgröße ist immer der Plan.",
+    "erklaerungLang": "Der Kostenerreichungsgrad setzt die Ist-Kosten ins Verhältnis zu den geplanten Kosten.\n• Abweichung: 49.500 € − 45.000 € = 4.500 €\n• Kostenerreichungsgrad: 49.500 € / 45.000 € · 100 = 110 %\n• Typischer Fehler: Wer Plan durch Ist teilt, erhält 90,91 % statt 110 %.\nMerke: Über 100 % heißt teurer als geplant; Bezugsgröße ist immer der Plan.",
     "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
     "wissenspunkt": {
       "id": "M07-nachkalkulation",
@@ -10163,7 +10163,7 @@
       "In Minuten: 26,28 h · 60 = 1.576,8 min"
     ],
     "erklaerungKurz": "8.760 h · 0,3 % = 26,28 h = 1.576,8 Minuten Ausfallzeit pro Jahr.",
-    "erklaerungLang": "Die zulässige Ausfallzeit ist der Anteil der Gesamtzeit, der an 100 % Verfügbarkeit fehlt.\n• Gesamtzeit: 365 · 24 = 8.760 h\n• Ausfallanteil 0,3 %: 8.760 h · 0,003 = 26,28 h\n• In Minuten: 26,28 h · 60 = 1.576,8 min\nMerke: Für Minuten die Stunden mit 60 multiplizieren.",
+    "erklaerungLang": "Die zulässige Ausfallzeit ist der Anteil der Gesamtzeit, der an 100 % Verfügbarkeit fehlt.\n• Gesamtzeit: 365 · 24 = 8.760 h\n• Ausfallanteil 0,3 %: 8.760 h · 0,003 = 26,28 h\n• In Minuten: 26,28 h · 60 = 1.576,8 min\n• Typischer Fehler: Wer mit 99,7 % statt mit 0,3 % rechnet, erhält 8.733,72 h. Das ist die garantierte Laufzeit, nicht der Ausfall.\nMerke: Für Minuten die Stunden mit 60 multiplizieren.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
     "wissenspunkt": {
       "id": "M07-sla-verfuegbarkeit",
@@ -10220,7 +10220,7 @@
       "Gesamt: 3.400 € + 1.530 € = 4.930 €"
     ],
     "erklaerungKurz": "3.400 € Sollstunden plus 1.530 € Mehrstunden (1,5-facher Satz) ergibt 4.930 €.",
-    "erklaerungLang": "Die Abrechnung folgt dem Vertrag: Sollstunden zum Normalsatz, Mehrstunden zum erhöhten Satz.\n• Sollstunden: 40 · 85 € = 3.400 €\n• Mehrstunden: 52 − 40 = 12 h\n• Mehrstunden-Kosten: 12 · 85 € · 1,5 = 1.530 €\n• Gesamt: 3.400 € + 1.530 € = 4.930 €\nMerke: Erst die Mehrstunden bestimmen, dann nur diese mit 1,5 multiplizieren.",
+    "erklaerungLang": "Die Abrechnung folgt dem Vertrag: Sollstunden zum Normalsatz, Mehrstunden zum erhöhten Satz.\n• Sollstunden: 40 · 85 € = 3.400 €\n• Mehrstunden: 52 − 40 = 12 h\n• Mehrstunden-Kosten: 12 · 85 € · 1,5 = 1.530 €\n• Gesamt: 3.400 € + 1.530 € = 4.930 €\n• Typischer Fehler: Wer alle 52 Stunden mit dem 1,5-fachen Satz rechnet, erhält 6.630 € statt 4.930 €.\nMerke: Erst die Mehrstunden bestimmen, dann nur diese mit 1,5 multiplizieren.",
     "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
     "wissenspunkt": {
       "id": "M07-nachkalkulation",
@@ -10263,7 +10263,7 @@
       "Ausfallanteil 0,3 %: 43.200 min · 0,003 = 129,6 min"
     ],
     "erklaerungKurz": "43.200 Minuten · 0,3 % = 129,6 Minuten zulässige Ausfallzeit je Monat.",
-    "erklaerungLang": "Die zulässige Ausfallzeit ist der Anteil, der an 100 % Verfügbarkeit fehlt.\n• Gesamtzeit: 30 · 24 · 60 = 43.200 min\n• Ausfallanteil 0,3 %: 43.200 min · 0,003 = 129,6 min\nMerke: 100 % − 99,7 % = 0,3 % = 0,003 als Faktor.",
+    "erklaerungLang": "Die zulässige Ausfallzeit ist der Anteil, der an 100 % Verfügbarkeit fehlt.\n• Gesamtzeit: 30 · 24 · 60 = 43.200 min\n• Ausfallanteil 0,3 %: 43.200 min · 0,003 = 129,6 min\n• Typischer Fehler: Wer 0,3 % als Faktor 0,03 schreibt, erhält 1.296 statt 129,6 Minuten.\nMerke: 100 % − 99,7 % = 0,3 % = 0,003 als Faktor.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
     "wissenspunkt": {
       "id": "M07-sla-verfuegbarkeit",
@@ -10305,7 +10305,7 @@
       "Prozentuale Abweichung: 3.600 € / 24.000 € · 100 = 15 %"
     ],
     "erklaerungKurz": "3.600 € Mehrkosten bei 24.000 € Soll sind 15 % Abweichung.",
-    "erklaerungLang": "Die prozentuale Abweichung bezieht die Differenz auf die Sollkosten.\n• Absolute Abweichung: 27.600 € − 24.000 € = 3.600 €\n• Prozentuale Abweichung: 3.600 € / 24.000 € · 100 = 15 %\nMerke: Ist − Soll = absolute Abweichung; geteilt durch Soll und mal 100 ergibt Prozent.",
+    "erklaerungLang": "Die prozentuale Abweichung bezieht die Differenz auf die Sollkosten.\n• Absolute Abweichung: 27.600 € − 24.000 € = 3.600 €\n• Prozentuale Abweichung: 3.600 € / 24.000 € · 100 = 15 %\n• Typischer Fehler: Wer durch die Istkosten teilt, erhält 13,04 % statt 15 %.\nMerke: Ist − Soll = absolute Abweichung; geteilt durch Soll und mal 100 ergibt Prozent.",
     "verweis": "Modul 07, Abschnitt 7.7 – Soll-Ist-Vergleich und Abweichungsanalyse",
     "wissenspunkt": {
       "id": "M07-nachkalkulation",
