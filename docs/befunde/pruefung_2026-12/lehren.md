@@ -47,3 +47,4 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Genau eine von fünf Optionen falsch** (FALL-04c, 05d, 07d, 08d, 09d): Als Muster erkennbar („alle bis auf eine“). Suchweg: typ `mehrfach`, Zahl der falschen Optionen gleich 1.
 - **„Die erste Formulierung“ in der Erklärung** (FALL-04e): Optionen werden gemischt, Positionen zeigen ins Leere. Poolweit gesucht (C2): einziger weiterer Fall war M03-901, behoben.
 - **Wartung ist nicht immer Dienstvertrag** (FALL-07a): Verspricht sie Funktionsfähigkeit, ist sie meist Werkvertrag (BGH III ZR 79/09). Der Inhalt muss in der Frage stehen.
+- **Umschreibungen wirken nur bei der Frage, für die sie geschrieben sind** (BW1): Auf 40 neuen Fragen ist die Bewertung weiter in 36 % der Fälle zu streng. Erfolg immer auf `--satz2` gegenprüfen; beide Testsätze beim Ergänzen nicht lesen.
