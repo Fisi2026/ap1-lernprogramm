@@ -10149,7 +10149,7 @@
       "24.000 ergäbe sich bei einem Preis von 0,20 EUR je Auswertung. Der Umschlagpunkt liegt bei 0,25 EUR entsprechend niedriger."
     ],
     "erklaerungKurz": "4.800,00 EUR / 0,25 EUR je Auswertung = 19.200 Auswertungen. Bei genau 19.200 kosten beide Angebote gleich viel; darüber ist der Kauf günstiger.",
-    "erklaerungLang": "Break-even: die Menge x, bei der beide Angebote gleich teuer sind.\n• Angebot A: 4.800,00 EUR (unabhängig von x).\n• Angebot B: 0,25 EUR × x.\n• Gleichsetzen: 4.800,00 = 0,25 × x → x = 4.800,00 ÷ 0,25 = 19.200 Auswertungen.\n• Probe: 0,25 × 19.200 = 4.800,00 EUR.\nMerke: Bis 19.200 ist B günstiger, ab der 19.201. Auswertung A. Bei etwa 400 Auswertungen im Monat wird das erst nach vier Jahren erreicht – dann prüfen, ob die Software so lange läuft.",
+    "erklaerungLang": "Break-even: die Menge x, bei der beide Angebote gleich teuer sind.\n• Angebot A: 4.800,00 EUR (unabhängig von x).\n• Angebot B: 0,25 EUR × x.\n• Gleichsetzen: 4.800,00 = 0,25 × x → x = 4.800,00 ÷ 0,25 = 19.200 Auswertungen.\n• Probe: 0,25 × 19.200 = 4.800,00 EUR.\nMerke: Unter 19.200 ist B günstiger, bei genau 19.200 kosten beide gleich viel, ab der 19.201. Auswertung ist A günstiger. Bei etwa 400 Auswertungen im Monat wird das erst nach vier Jahren erreicht – dann prüfen, ob die Software so lange läuft.",
     "verweis": "Modul 03, Abschnitt 3.4 – Wirtschaftlichkeit von IT-Systemen (Angebotsvergleich, Break-even)",
     "wissenspunkt": {
       "id": "M03-kostenarten",
@@ -10284,7 +10284,7 @@
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
-      "Der MBR belegt nur wenige Kilobyte; Dateisystem-Overhead erklärt nicht die Differenz von rund 7 %.",
+      "Der MBR belegt nur 512 Byte; Dateisystem-Overhead erklärt nicht die Differenz von rund 7 %.",
       "",
       "Defekte Sektoren würden als Fehler gemeldet; die Differenz entsteht rein durch die unterschiedlichen Umrechnungsbasen.",
       "Die Angabe von 10^12 Byte ist korrekt und zulässig – es handelt sich nur um unterschiedliche Präfix-Systeme."
@@ -10723,7 +10723,7 @@
         },
         {
           "id": "p2",
-          "text": "Kernprozesse und Unterstützungsprozesse",
+          "text": "vom Einkauf bis zum Kunden bzw. Kern- und Unterstützungsprozesse",
           "punkte": 1,
           "begriffe": [
             [
@@ -10731,13 +10731,22 @@
               "Unterstützungsprozesse",
               "Primärprozesse",
               "Sekundärprozesse",
-              "Kernprozess"
+              "Kernprozess",
+              "primäre Aktivitäten",
+              "unterstützende Aktivitäten",
+              "Einkauf Kunde",
+              "Beschaffung Kunde",
+              "Beschaffung Absatz",
+              "Einkauf Verkauf",
+              "Rohstoff Kunde",
+              "Rohstoff Endprodukt",
+              "Lieferant Kunde"
             ]
           ]
         },
         {
           "id": "p3",
-          "text": "Kriterium Kostenvergleich",
+          "text": "erstes Kriterium (z. B. Kostenvergleich)",
           "punkte": 1,
           "begriffe": [
             [
@@ -10745,13 +10754,43 @@
               "Kostenvergleich",
               "günstiger",
               "Einkaufspreis",
-              "wirtschaftlich"
+              "wirtschaftlich",
+              "Kernkompetenz Qualität",
+              "Kernkompetenz Abhängigkeit",
+              "Kernkompetenz Datenschutz",
+              "Kernkompetenz Kapazität",
+              "Kernkompetenz Verfügbarkeit",
+              "Know-how Qualität",
+              "Know-how Abhängigkeit",
+              "Know-how Datenschutz",
+              "Know-how Kapazität",
+              "Know-how Verfügbarkeit",
+              "Kerngeschäft Qualität",
+              "Kerngeschäft Abhängigkeit",
+              "Kerngeschäft Datenschutz",
+              "Kerngeschäft Kapazität",
+              "Kerngeschäft Verfügbarkeit",
+              "strategisch Qualität",
+              "strategisch Abhängigkeit",
+              "strategisch Datenschutz",
+              "strategisch Kapazität",
+              "strategisch Verfügbarkeit",
+              "Qualität Abhängigkeit",
+              "Qualität Datenschutz",
+              "Qualität Kapazität",
+              "Qualität Verfügbarkeit",
+              "Abhängigkeit Datenschutz",
+              "Abhängigkeit Kapazität",
+              "Abhängigkeit Verfügbarkeit",
+              "Datenschutz Kapazität",
+              "Datenschutz Verfügbarkeit",
+              "Kapazität Verfügbarkeit"
             ]
           ]
         },
         {
           "id": "p4",
-          "text": "weiteres Kriterium (Kernkompetenz, Qualität, Abhängigkeit, Datenschutz, Kapazität)",
+          "text": "zweites Kriterium (Kernkompetenz, Qualität, Abhängigkeit, Datenschutz, Kapazität)",
           "punkte": 1,
           "begriffe": [
             [

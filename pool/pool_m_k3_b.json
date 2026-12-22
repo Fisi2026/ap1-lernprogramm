@@ -627,7 +627,7 @@
       "Scheinleistung: 1.500 W / 0,8 = 1.875 VA"
     ],
     "erklaerungKurz": "1.200 W Summe, mit Reserve 1.500 W, durch den Leistungsfaktor 0,8 ergibt 1.875 VA.",
-    "erklaerungLang": "USVs werden in Voltampere (Scheinleistung) angegeben; Watt werden über den Leistungsfaktor umgerechnet.\n• Summe: 2 · 350 + 2 · 75 + 4 · 30 + 50 + 180 = 1.200 W\n• Mit 25 % Reserve: 1.200 W · 1,25 = 1.500 W\n• Scheinleistung: 1.500 W / 0,8 = 1.875 VA\nMerke: VA = W / Leistungsfaktor – der Leistungsfaktor ist kleiner als 1, also ist die Scheinleistung größer als die Wirkleistung.",
+    "erklaerungLang": "USVs werden in Voltampere (Scheinleistung) angegeben; Watt werden über den Leistungsfaktor umgerechnet.\n• Summe: 2 · 350 + 2 · 75 + 4 · 30 + 50 + 180 = 1.200 W\n• Mit 25 % Reserve: 1.200 W · 1,25 = 1.500 W\n• Scheinleistung: 1.500 W / 0,8 = 1.875 VA\nMerke: VA = W / Leistungsfaktor – ist der Leistungsfaktor kleiner als 1, ist die Scheinleistung größer als die Wirkleistung; bei 1 sind beide gleich.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
     "wissenspunkt": {
       "id": "M03-usv",
@@ -698,7 +698,7 @@
       "Eine Reserve ist sinnvoll, eine Pflicht zur halben Auslastung gibt es nicht."
     ],
     "erklaerungKurz": "Wirkleistung = Scheinleistung × Leistungsfaktor = 2000 × 0,8 = 1600 W – zu wenig für 1950 W.",
-    "erklaerungLang": "Auf USVs steht meist die Scheinleistung in Voltampere, die Last wird in Watt gerechnet.\n• Umrechnung: W = VA × Leistungsfaktor, also 2000 VA × 0,8 = 1600 W.\n• 1600 W < 1950 W: Die USV wäre überlastet.\n• Nötig wären mindestens 1950 W ÷ 0,8 ≈ 2438 VA.\nMerke: Die VA-Angabe ist immer größer als die nutzbare Leistung in Watt.",
+    "erklaerungLang": "Auf USVs steht meist die Scheinleistung in Voltampere, die Last wird in Watt gerechnet.\n• Umrechnung: W = VA × Leistungsfaktor, also 2000 VA × 0,8 = 1600 W.\n• 1600 W < 1950 W: Die USV wäre überlastet.\n• Nötig wären mindestens 1950 W ÷ 0,8 ≈ 2438 VA.\nMerke: Die VA-Angabe ist nie kleiner als die nutzbare Leistung in Watt; gleich sind beide nur beim Leistungsfaktor 1.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
     "wissenspunkt": {
       "id": "M03-usv",
@@ -718,7 +718,7 @@
     "gebiet": "B2",
     "typ": "zuordnung",
     "schwierigkeit": 3,
-    "frage": "Ordnen Sie jeder Bauart der unterbrechungsfreien Stromversorgung ihre Arbeitsweise zu.",
+    "frage": "Ordnen Sie jeder Technik zum Schutz vor Stromausfall ihre Arbeitsweise zu.",
     "paare": [
       [
         "Offline-USV (VFD)",
@@ -738,10 +738,10 @@
       ]
     ],
     "extra": [
-      "Überspannungsschutz – leitet Spannungsspitzen ab, hat aber keinen Akku"
+      "Begrenzt kurze Spannungsspitzen und leitet sie zur Erde ab"
     ],
     "erklaerungKurz": "Offline (VFD) schaltet erst bei Ausfall um, Line-Interactive (VI) regelt zusätzlich die Spannung, Online (VFI) wandelt dauernd doppelt und hat keine Umschaltzeit; ein Notstromaggregat überbrückt lange Ausfälle nach Anlauf.",
-    "erklaerungLang": "Die Bauarten unterscheiden sich darin, wie stark die Last vom Stromnetz entkoppelt ist.\n• Offline-USV (VFD): Last am Netz, bei Ausfall Umschaltung auf Akku (wenige Millisekunden) – Arbeitsplätze.\n• Line-Interactive (VI): wie Offline, gleicht aber Über- und Unterspannung aus – kleine Server.\n• Online-USV (VFI, Doppelwandler): Last hängt dauernd am Wechselrichter, keine Umschaltzeit – Serverraum.\n• Notstromaggregat: Generator mit Anlaufzeit, wird mit einer USV kombiniert.\nMerke: Für Server die Online-USV (VFI) – sie hat keine Umschaltzeit.",
+    "erklaerungLang": "Die USV-Bauarten unterscheiden sich darin, wie stark die Last vom Stromnetz entkoppelt ist.\n• Offline-USV (VFD): Last am Netz, bei Ausfall Umschaltung auf Akku (wenige Millisekunden) – Arbeitsplätze.\n• Line-Interactive (VI): wie Offline, gleicht aber Über- und Unterspannung aus – kleine Server.\n• Online-USV (VFI, Doppelwandler): Last hängt dauernd am Wechselrichter, keine Umschaltzeit – Serverraum.\n• Notstromaggregat: keine USV, sondern ein Generator mit Anlaufzeit; wird mit einer USV kombiniert.\nMerke: Für Server die Online-USV (VFI) – sie hat keine Umschaltzeit.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
     "wissenspunkt": {
       "id": "M03-redundanz",
@@ -806,7 +806,7 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "In Reihe hängt alles weiter an der ersten USV: Fällt sie aus, ist auch die zweite ohne Strom – der Single Point of Failure bleibt.",
+      "In Reihe hängen beide Switches an der hinteren USV: Fällt sie aus, sind beide zugleich ohne Strom – der Single Point of Failure bleibt.",
       "Bei Stromausfall fällt dieser Switch sofort aus; Redundanz besteht nur gegen den USV-Defekt.",
       "Mehr Leistung ändert nichts daran, dass es nur EINE USV gibt."
     ],
@@ -1028,7 +1028,7 @@
     "gebiet": "B2",
     "typ": "szenario2",
     "schwierigkeit": 3,
-    "frage": "Die IT der Hollmann Gerätebau GmbH schließt den Access-Switch der Fertigung zusätzlich an Core-Switch 2 an. Auf diesem Access-Switch ist das Spanning Tree Protocol versehentlich abgeschaltet. Minuten später ist das ganze Netz durch Dauerlast lahmgelegt.",
+    "frage": "Die IT der Hollmann Gerätebau GmbH schließt den Access-Switch der Fertigung zusätzlich an Core-Switch 2 an. Auf allen Switches ist das Spanning Tree Protocol versehentlich abgeschaltet. Minuten später ist das ganze Netz durch Dauerlast lahmgelegt.",
     "schritt1": {
       "frage": "Was ist passiert?",
       "optionen": [

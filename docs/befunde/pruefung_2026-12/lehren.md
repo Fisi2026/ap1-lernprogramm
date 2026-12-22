@@ -20,3 +20,5 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Dateisystem-Schutz nicht verwechseln** (M03-606, M03-607): APFS und Btrfs arbeiten mit Copy-on-Write, Journaling haben NTFS, ext3, ext4 und XFS. Standard bei Red Hat ist XFS, nicht ext4. Suchweg: `APFS|Btrfs|CentOS`.
 - **Kurzerklärung ohne Inhalt** (M03-309, M03-310): Sätze wie „… unterscheiden sich in …“ oder „haben spezialisierte Aufgaben“ durch die Lösung in einem Satz ersetzen.
 - **Punkte in der Frage gegen die Punkteliste** (M03-618): Die Zahl im Text muss zum Höchstwert der `punkteliste` passen. Poolweit gemessen: Es bleibt M06-544 (Text 5, Liste 6), dort im eigenen Paket prüfen.
+- **Artikel vor der Dropdown-Lücke verrät die Lösung** (M03-747, M01-603): „Eine ___“ passt nur zu einer Option. Suchweg: Artikel vor `___` gegen das Geschlecht aller Optionen halten. Poolweit durchgesehen (F038), sonst kein eindeutiger Fall.
+- **Erklärung nennt Optionen, die es nicht gibt** (M03-627, M03-773, M03-907): Reste einer alten Fassung. Suchweg: jede verneinte Aussage der Erklärung in den Optionen suchen.
