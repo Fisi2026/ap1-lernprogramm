@@ -2233,7 +2233,7 @@
       ],
       [
         "Der Auftraggeber nutzt das Netz seit acht Wochen produktiv und hat nie etwas gerügt",
-        "Stillschweigende Abnahme, Verjährungsfrist für Mängelansprüche läuft, spätere Rüge nur bei verdeckten Mängeln"
+        "Stillschweigende Abnahme, Verjährungsfrist für Mängelansprüche läuft, für damals bekannte Mängel entfällt die Nacherfüllung"
       ],
       [
         "Der Auftragnehmer setzt eine Frist zur Abnahme, der Auftraggeber lässt sie kommentarlos verstreichen",
@@ -2606,20 +2606,20 @@
     "rechner": true,
     "frage": "Ein Auftrag an die Kettelhack Netzwerktechnik GmbH über die Lieferung und Installation von Servern ist mit einer Konventionalstrafe von 0,5 % des Auftragswerts pro Werktag Verzug geregelt, maximal 5 % der Gesamtsumme. Der Auftrag kostet 100.000 EUR und die Lieferung verspätet sich um 15 Werktage. Wie hoch ist die Konventionalstrafe?",
     "optionen": [
-      "5.000 EUR (Deckelung erreicht)",
-      "500 EUR (ein Werktag Verzug)",
-      "50.000 EUR (halber Auftragswert)",
-      "100.000 EUR (voller Auftragswert)"
+      "5.000 EUR",
+      "500 EUR",
+      "7.500 EUR",
+      "375 EUR"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "Das ist nur 1 Werktag Verzug (0,5 % von 100.000 EUR), nicht 15.",
-      "Das wären 50 % des Auftragswerts – weit über der vereinbarten Deckelung von 5 %.",
-      "Das ist die volle Gesamtsumme, nicht die Konventionalstrafe."
+      "Das ist die Strafe für 15 Werktage ohne Deckelung (100.000 EUR × 0,5 % × 15). Vereinbart sind aber höchstens 5 % der Gesamtsumme.",
+      "Hier wurde der Tagessatz auf die Obergrenze von 5.000 EUR statt auf den Auftragswert gerechnet (5.000 EUR × 0,5 % × 15)."
     ],
     "erklaerungKurz": "Berechnung: 100.000 EUR × 0,5 % × 15 Werktage = 7.500 EUR. Das übersteigt die Deckelung von 5 % (5.000 EUR). Die Konventionalstrafe ist damit auf 5.000 EUR begrenzt.",
-    "erklaerungLang": "Die Konventionalstrafe wird durch die vertraglich vereinbarte Deckelung begrenzt.\n• Konventionalstrafen bei Verzug sind vertraglich vereinbarte Strafzahlungen, die automatisch fällig werden, wenn die Lieferfrist überschritten wird.\n• Die Rechnung ist: Auftragswert × Satz pro Tag × Anzahl Tage.\n• Hier: 100.000 EUR × 0,005 × 15 = 7.500 EUR.\n• ABER: Der Vertrag setzt eine Höchstgrenze (Deckelung) von 5 % fest = 100.000 EUR × 0,05 = 5.000 EUR.\n• Die Strafe wird auf 5.000 EUR begrenzt – die ungedeckelten 7.500 EUR werden nicht fällig.\nMerke: Die Deckelung schützt den Auftragnehmer vor existenzbedrohenden Strafzahlungen.",
+    "erklaerungLang": "Die Konventionalstrafe wird durch die vertraglich vereinbarte Deckelung begrenzt.\n• Konventionalstrafen bei Verzug sind vertraglich vereinbarte Strafzahlungen, die fällig werden, wenn der Auftragnehmer mit der Leistung in Verzug gerät (§ 339 BGB).\n• Die Rechnung ist: Auftragswert × Satz pro Tag × Anzahl Tage.\n• Hier: 100.000 EUR × 0,005 × 15 = 7.500 EUR.\n• ABER: Der Vertrag setzt eine Höchstgrenze (Deckelung) von 5 % fest = 100.000 EUR × 0,05 = 5.000 EUR.\n• Die Strafe wird auf 5.000 EUR begrenzt – die ungedeckelten 7.500 EUR werden nicht fällig.\nMerke: Die Deckelung schützt den Auftragnehmer vor existenzbedrohenden Strafzahlungen.",
     "verweis": "Modul 07, Abschnitt 7.1 – Konventionalstrafe und Verzug"
   },
   {
@@ -2911,7 +2911,7 @@
       "Befugnis, Grundstücke zu verkaufen und zu belasten, ohne besondere Ermächtigung"
     ],
     "erklaerungKurz": "Handlungsvollmacht ist einfach und unbürokratisch; Prokura ist umfassend und gesetzlich geregelt; die Einzelvollmacht deckt nur ein einzelnes, genau bezeichnetes Geschäft.",
-    "erklaerungLang": "Vollmachten regeln, welche Geschäfte ein Mitarbeiter im Namen des Unternehmens tätigen darf.\n• Handlungsvollmacht ist intern definiert, z. B. „IT-Leitung darf bis 5.000 EUR in Software investieren ohne Freigabe der Geschäftsführung“.\n• Prokura ist gesetzlich definiert in §§ 48 ff. HGB und muss ins Handelsregister eingetragen werden (HGB = Handelsgesetzbuch).\n• Sie berechtigt zu nahezu allen Geschäften des Unternehmens – nicht aber zum Verkauf des Unternehmens selbst oder zum Grundstücksverkauf; die brauchen eine spezielle Vollmacht.\n• Die betragliche Grenze legt das Unternehmen selbst fest – sie ergibt sich nicht aus dem Gesetz (IT = Informationstechnik).\nMerke: Handlungsvollmacht = intern gesetzt, Prokura = gesetzlich bestimmt und eingetragen.",
+    "erklaerungLang": "Vollmachten regeln, welche Geschäfte ein Mitarbeiter im Namen des Unternehmens tätigen darf.\n• Handlungsvollmacht umfasst gewöhnliche Geschäfte (§ 54 HGB), ihren Umfang legt das Unternehmen fest, z. B. „IT-Leitung darf bis 5.000 EUR in Software investieren ohne Freigabe der Geschäftsführung“.\n• Prokura ist gesetzlich definiert in §§ 48 ff. HGB und muss ins Handelsregister eingetragen werden (HGB = Handelsgesetzbuch).\n• Sie berechtigt zu nahezu allen Geschäften des Unternehmens – nicht aber zum Verkauf des Unternehmens selbst oder zum Grundstücksverkauf; die brauchen eine spezielle Vollmacht.\n• Die betragliche Grenze legt das Unternehmen selbst fest – sie ergibt sich nicht aus dem Gesetz (IT = Informationstechnik).\nMerke: Handlungsvollmacht = gewöhnliche Geschäfte, beschränkbar; Prokura = fast alle Geschäfte, nach außen nicht beschränkbar, eingetragen.",
     "verweis": "Modul 07, Abschnitt 7.4 – Handlungsvollmacht und Prokura"
   },
   {
