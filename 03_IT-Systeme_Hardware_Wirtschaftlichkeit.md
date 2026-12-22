@@ -32,7 +32,7 @@ Dieses Modul behandelt die Kompetenz, marktgängige IT-Systeme und kundenspezifi
 ### Hardwareprodukte
 
 **CPU (Central Processing Unit – Zentralprozessor)**  
-Die CPU ist die **zentrale Recheneinheit** eines Computers. Sie besteht nach von Neumann aus **Rechenwerk** (ALU – rechnet und vergleicht) und **Steuerwerk** (holt Befehle, entschlüsselt sie, steuert den Ablauf). ⚠️ **Das Rechenwerk ist ein Teil der CPU, nicht ihr Synonym.** Beurteilungskriterien: Taktfrequenz (GHz), Anzahl Kerne und Threads, Cache-Größe, Stromverbrauch (W), Architektur (x86/ARM), Wärmeleistung (TDP – Thermal Design Power).
+Die CPU ist die **zentrale Recheneinheit** eines Computers. Sie besteht nach von Neumann aus **Rechenwerk** (ALU – rechnet und vergleicht) und **Steuerwerk** (holt Befehle, entschlüsselt sie, steuert den Ablauf). ⚠️ **Das Rechenwerk ist ein Teil der CPU, nicht ihr Synonym.** Beurteilungskriterien: Taktfrequenz (GHz), Anzahl Kerne und Threads, Cache-Größe, Leistungsaufnahme (W), Architektur (x86/ARM), Wärmeleistung (TDP – Thermal Design Power).
 
 **Motherboard (Hauptplatine)**  
 Verbindet alle Komponenten und verwaltet Datenfluss sowie Stromversorgung. Wichtig: Chipset-Generation, Steckplätze (CPU-Socket, RAM-Slots, PCIe), BIOS/UEFI-Funktionen, Erweiterbarkeit.

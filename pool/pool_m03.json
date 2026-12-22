@@ -4112,7 +4112,7 @@
     "typ": "mc",
     "schwierigkeit": 3,
     "rechner": true,
-    "frage": "Für einen Gaming-PC werden folgende Komponenten eingeplant: CPU 250 W, GPU 350 W, Speicher und weitere Geräte 100 W. Das Netzteil sollte mit 20 % Reserve dimensioniert werden. Welche Nennleistung wird empfohlen?",
+    "frage": "Für einen Gaming-PC werden folgende Komponenten eingeplant: CPU 250 W, GPU 350 W, Speicher und weitere Geräte 100 W. Das Netzteil sollte mit 20 % Reserve dimensioniert werden. Welche Nennleistung braucht es mindestens?",
     "optionen": [
       "700 W",
       "840 W",
@@ -4123,7 +4123,7 @@
     "distraktorErklaerungen": [
       "Das ist die Summe ohne Reserve: 250 + 350 + 100 = 700 W.",
       "",
-      "Das ist eine Überschätzung (700 W + 20 % = 840 W, nicht 900 W).",
+      "Das reicht aus, ist aber nicht das Mindeste: 700 W + 20 % = 840 W.",
       "Das ist deutlich überdimensioniert und unnötig teuer."
     ],
     "erklaerungKurz": "Gesamtleistung: 250 + 350 + 100 = 700 W; mit 20 % Reserve: 700 × 1,2 = 840 W.",
@@ -4196,7 +4196,7 @@
       "Anwendungen schalten nicht selbst in einen reduzierten Funktionsumfang; das Betriebssystem lagert stattdessen Speicherseiten aus.",
       "Grafikspeicher lässt sich nicht als Arbeitsspeicher für Anwendungen umwidmen; fehlt RAM, wird auf den Massenspeicher ausgelagert."
     ],
-    "erklaerungKurz": "Wenn RAM zu knapp ist, nutzt das OS virtuelle Speicher (Paging/Swapping) auf der SSD; dies ist sehr langsam.",
+    "erklaerungKurz": "Wenn RAM zu knapp ist, nutzt das Betriebssystem virtuellen Speicher (Paging/Swapping) auf der SSD; dies ist sehr langsam.",
     "erklaerungLang": "Reicht der physische RAM nicht, lagert das Betriebssystem seltener genutzte Speicherseiten auf Festplatte/SSD aus (Swapping/Paging).\n• Das sichert die Stabilität, ist aber extrem langsam: SSD ist 100−1.000× langsamer als RAM.\n• Das System wird träge, die Festplattenzugriffe nehmen zu.\n• Lösung: RAM-Upgrade oder ein Programm mit weniger Speicherbedarf.\nMerke: Im Beispiel sollte der Laptop 16 GB RAM haben.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speicher und Performance",
     "wissenspunkt": {
@@ -4232,7 +4232,7 @@
       "Eine USV filtert Spannungsspitzen im Stromnetz, ersetzt aber keinen Gebäudeblitzschutz."
     ],
     "erklaerungKurz": "USV schützt vor Stromausfällen (Blackouts) und Spannungsschwankungen; sie überbrückt Ausfallzeiten.",
-    "erklaerungLang": "Eine USV (Uninterruptible Power Supply) enthält eine Batterie (Lithium oder Blei-Säure), die bei Netzausfall die Versorgung übernimmt.\n• Typisch 5−30 Minuten Laufzeit, um den Betrieb zu stabilisieren oder kontrolliert herunterzufahren.\n• Sie schützt auch vor Überspannungen (Surge) und Spannungseinbrüchen (Sag).\n• Schutzziel: Verfügbarkeit und Datenschutz (keine korrupten Dateien durch unkontrolliertes Abschalten).\nMerke: Für Server und aktive Netzwerkgeräte ist eine USV Standard, für Arbeitsplatzrechner in der Regel nicht.",
+    "erklaerungLang": "Eine USV (Uninterruptible Power Supply) enthält eine Batterie (Lithium oder Blei-Säure), die bei Netzausfall die Versorgung übernimmt.\n• Typisch 5−30 Minuten Laufzeit, um den Betrieb zu stabilisieren oder kontrolliert herunterzufahren.\n• Sie schützt auch vor Überspannungen (Surge) und Spannungseinbrüchen (Sag).\n• Schutzziele: Verfügbarkeit und Integrität der Daten (keine korrupten Dateien durch unkontrolliertes Abschalten).\nMerke: Für Server und aktive Netzwerkgeräte ist eine USV Standard, für Arbeitsplatzrechner in der Regel nicht.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Stromversorgung und Verfügbarkeit",
     "wissenspunkt": {
       "id": "M03-usv",
@@ -4346,26 +4346,26 @@
     "paare": [
       [
         "SaaS (Software as a Service)",
-        "Anwendungen über Internet, Browser-basiert, Benutzer managed nichts (z. B. Microsoft 365, Salesforce)"
+        "Fertige Anwendung im Browser, der Kunde verwaltet nur seine Daten (z. B. Microsoft 365, Salesforce)"
       ],
       [
         "DaaS (Desktop as a Service)",
-        "Virtueller Desktop in der Cloud, Benutzer erhält kompletten Arbeitsplatz als Service"
+        "Virtueller Desktop in der Cloud, der Benutzer erhält einen kompletten Arbeitsplatz als Dienst"
       ],
       [
         "IaaS (Infrastructure as a Service)",
-        "Server, Speicher, Netzwerk als Service (z. B. AWS, Azure), Kundenmanagement von Betriebssystem/Apps"
+        "Server, Speicher und Netzwerk als Dienst (z. B. AWS, Azure), Betriebssystem und Anwendungen verwaltet der Kunde"
       ],
       [
         "PaaS (Platform as a Service)",
-        "Entwicklungsplattform in der Cloud, Kundenentwickler deployt nur Code, Provider managed Infrastruktur"
+        "Entwicklungsplattform in der Cloud, der Kunde liefert nur seinen Code, der Anbieter verwaltet den Rest"
       ]
     ],
     "extra": [
       "Kunde mietet nur einen Stellplatz im Rechenzentrum für eigene Server"
     ],
-    "erklaerungKurz": "Cloud-Modelle unterscheiden sich darin, was der Provider managed und was der Kunde managed.",
-    "erklaerungLang": "Die Cloud-Modelle bilden eine Abstraktions-Pyramide – je höher, desto weniger Eigenverwaltung.\n• SaaS: nichts zu managen, alles gehostet und aktualisiert (höchste Abstraktion).\n• DaaS: der ganze Desktop plus Anwendungen, nur Netzwerk nötig.\n• PaaS: Datenbank, Runtime, Middleware vorbereitet – der Kunde deployt nur seinen Code.\n• IaaS: nur Server-VM, Storage, Netzwerk – der Kunde installiert Betriebssystem und Software.\nMerke: Von IaaS (viel selbst) bis SaaS (fast nichts selbst).",
+    "erklaerungKurz": "Cloud-Modelle unterscheiden sich darin, was der Anbieter und was der Kunde verwaltet.",
+    "erklaerungLang": "Die Cloud-Modelle bilden eine Abstraktions-Pyramide – je höher, desto weniger Eigenverwaltung.\n• SaaS: nur die eigenen Daten verwalten, alles andere hostet und aktualisiert der Anbieter (höchste Abstraktion).\n• DaaS: der ganze Desktop plus Anwendungen, nur Netzwerk nötig.\n• PaaS: Datenbank, Runtime, Middleware vorbereitet – der Kunde bringt nur seinen Code ein.\n• IaaS: nur Server-VM, Storage, Netzwerk – der Kunde installiert Betriebssystem und Software.\nMerke: Von IaaS (viel selbst) bis SaaS (fast nichts selbst).",
     "verweis": "Modul 03, Abschnitt 3.1, Cloudlösungen",
     "wissenspunkt": {
       "id": "M03-cloud-modelle",
@@ -4949,7 +4949,7 @@
     "typ": "freitext",
     "schwierigkeit": 4,
     "frage": "Die Marbecker Callcenter GmbH bezieht 25 neue Monitore für Bildschirmarbeitsplätze. Erstellen Sie eine Kaufberatung mit mindestens 4 Kriterien (Ergonomie und Energieeffizienz kombiniert).",
-    "musterloesung": "1. Größe und Auflösung: Mindestens 24 Zoll mit 1920×1200 Pixel für komfortables Arbeiten ohne Kopfschmerzen über 8 Stunden. 2. Höhenverstellbar und neigbar: Optimale Blickrichtung (leicht abwärts, ca. 20 Grad unter Augenhöhe) schützt Nacken und Schultern. 3. Entspiegelte/matte Oberfläche: Minimiert Blendung und Reflexionen von Deckenleuchten/Fenstern. 4. Energieeffizienz und Stromverbrauch: Watt-Angabe prüfen (24-Zoll-Standard: ca. 20−30 W bei moderner LED-Technik); Energy Star oder Blauer Engel Zertifikat bevorzugen. Zusätzliche Punkte: Flicker-Free-Technologie, Blaulichtfilter, 80 cm Diagonale oder größer, USB-Hub im Monitor (spart zusätzliche Hardware), VESA-Wandbefestigung für Platzeinsparung. Lebenszyklusbetrachtung: 20 W × 8 h/Tag × 250 Tage = 40 kWh je Monitor und Jahr; × 25 Monitore × 6 Jahre = 6.000 kWh Gesamtstromverbrauch; bei 0,30 €/kWh = 1.800 € Energiekosten. Energieeffizienz spart also auch Betriebskosten.",
+    "musterloesung": "1. Größe und Auflösung: Mindestens 24 Zoll mit 1920×1200 Pixel für komfortables Arbeiten ohne Kopfschmerzen über 8 Stunden. 2. Höhenverstellbar und neigbar: Optimale Blickrichtung (leicht abwärts, ca. 20 Grad unter Augenhöhe) schützt Nacken und Schultern. 3. Entspiegelte/matte Oberfläche: Minimiert Blendung und Reflexionen von Deckenleuchten/Fenstern. 4. Energieeffizienz und Stromverbrauch: Watt-Angabe prüfen (24-Zoll-Standard: ca. 20−30 W bei moderner LED-Technik); Energy Star oder Blauer Engel Zertifikat bevorzugen. Zusätzliche Punkte: Flicker-Free-Technologie, Blaulichtfilter, USB-Hub im Monitor (spart zusätzliche Hardware), VESA-Wandbefestigung für Platzeinsparung. Lebenszyklusbetrachtung: 20 W × 8 h/Tag × 250 Tage = 40 kWh je Monitor und Jahr; × 25 Monitore × 6 Jahre = 6.000 kWh Gesamtstromverbrauch; bei 0,30 €/kWh = 1.800 € Energiekosten. Energieeffizienz spart also auch Betriebskosten.",
     "punkteliste": {
       "nennungen": 4,
       "punkte": [
@@ -5210,7 +5210,7 @@
     "unterTyp": "mc",
     "schwierigkeit": 1,
     "frage": "Die Uphoff Bildungswerk gGmbH vergleicht 4 Monitor-Modelle nach Energieverbrauch. Welche zwei Monitore verursachen bei täglicher 8-Stunden-Nutzung und 250 Arbeitstagen pro Jahr die geringsten Energiekosten (bei 0,30 €/kWh)?",
-    "svg": "<svg viewBox='0 0 540 495' xmlns='http://www.w3.org/2000/svg'><defs><style>.bar{fill:#2A4B8D;stroke:#22293a;stroke-width:2px;}.barlow{fill:#90CAF9;stroke:#22293a;stroke-width:2px;}.barmed{fill:#64B5F6;stroke:#22293a;stroke-width:2px;}.barhigh{fill:#1976D2;stroke:#22293a;stroke-width:2px;}.label{font-family:Arial;font-size:14px;text-anchor:middle;dominant-baseline:middle;fill:#22293a;}.labelx{font-family:Arial;font-size:13px;text-anchor:middle;dominant-baseline:middle;fill:#22293a;}.title{font-family:Arial;font-size:18px;font-weight:bold;text-anchor:middle;fill:#22293a;}.valuelabel{font-family:Arial;font-size:12px;text-anchor:middle;dominant-baseline:end;fill:#22293a;font-weight:bold;}</style></defs><text class='title' x='290' y='30'>Energieverbrauch vier Monitor-Modelle</text><text class='labelx' x='290' y='438'>Monitor-Modell</text><text class='labelx' x='30' y='250' transform='rotate(-90 30 250)'>Stromverbrauch (Watt)</text><line x1='65' y1='400' x2='520' y2='400' stroke='#22293a' stroke-width='2'/><line x1='65' y1='50' x2='65' y2='400' stroke='#22293a' stroke-width='2'/><rect class='barlow' x='95' y='280' width='75' height='120'/><text class='label' x='132.5' y='410'>Monitor A</text><text class='valuelabel' x='132.5' y='275'>20 W</text><rect class='barmed' x='201.1' y='232' width='62.2' height='168'/><text class='label' x='232.2' y='410'>Monitor B</text><text class='valuelabel' x='232.2' y='227'>28 W</text><rect class='barhigh' x='294.4' y='190' width='62.2' height='210'/><text class='label' x='325.6' y='410'>Monitor C</text><text class='valuelabel' x='325.6' y='185'>35 W</text><rect class='barmed' x='387.8' y='268' width='62.2' height='132'/><text class='label' x='418.9' y='410'>Monitor D</text><text class='valuelabel' x='418.9' y='263'>22 W</text><text class='labelx' x='270' y='462'>(Die richtige Antwort ist zu berechnen:</text><text class='labelx' x='270' y='480'>Energiekosten = W × 8 h × 250 Tage × 0,30 €/kWh ÷ 1000)</text></svg>",
+    "svg": "<svg viewBox='0 0 540 495' xmlns='http://www.w3.org/2000/svg'><defs><style>.bar{fill:#2A4B8D;stroke:#22293a;stroke-width:2px;}.barlow{fill:#90CAF9;stroke:#22293a;stroke-width:2px;}.barmed{fill:#64B5F6;stroke:#22293a;stroke-width:2px;}.barhigh{fill:#1976D2;stroke:#22293a;stroke-width:2px;}.label{font-family:Arial;font-size:14px;text-anchor:middle;dominant-baseline:middle;fill:#22293a;}.labelx{font-family:Arial;font-size:13px;text-anchor:middle;dominant-baseline:middle;fill:#22293a;}.title{font-family:Arial;font-size:18px;font-weight:bold;text-anchor:middle;fill:#22293a;}.valuelabel{font-family:Arial;font-size:12px;text-anchor:middle;dominant-baseline:end;fill:#22293a;font-weight:bold;}</style></defs><text class='title' x='290' y='30'>Leistungsaufnahme von vier Monitor-Modellen</text><text class='labelx' x='290' y='438'>Monitor-Modell</text><text class='labelx' x='30' y='250' transform='rotate(-90 30 250)'>Leistungsaufnahme (Watt)</text><line x1='65' y1='400' x2='520' y2='400' stroke='#22293a' stroke-width='2'/><line x1='65' y1='50' x2='65' y2='400' stroke='#22293a' stroke-width='2'/><rect class='barlow' x='95' y='280' width='75' height='120'/><text class='label' x='132.5' y='410'>Monitor A</text><text class='valuelabel' x='132.5' y='275'>20 W</text><rect class='barmed' x='201.1' y='232' width='62.2' height='168'/><text class='label' x='232.2' y='410'>Monitor B</text><text class='valuelabel' x='232.2' y='227'>28 W</text><rect class='barhigh' x='294.4' y='190' width='62.2' height='210'/><text class='label' x='325.6' y='410'>Monitor C</text><text class='valuelabel' x='325.6' y='185'>35 W</text><rect class='barmed' x='387.8' y='268' width='62.2' height='132'/><text class='label' x='418.9' y='410'>Monitor D</text><text class='valuelabel' x='418.9' y='263'>22 W</text><text class='labelx' x='270' y='462'>(Die richtige Antwort ist zu berechnen:</text><text class='labelx' x='270' y='480'>Energiekosten = W × 8 h × 250 Tage × 0,30 €/kWh ÷ 1000)</text></svg>",
     "optionen": [
       "Monitor A und B",
       "Monitor A und D",
@@ -5259,7 +5259,7 @@
       }
     ],
     "erklaerungKurz": "250 W × 10 h × 220 Tage = 550 kWh/Jahr; 550 × 0,35 × 3 Jahre = 577,50 €.",
-    "erklaerungLang": "Energiekosten eines PCs über drei Jahre.\n• Schritt 1: Jahresstunden = 10 h/Tag × 220 Tage = 2.200 Stunden.\n• Schritt 2: Energieaufnahme = 250 W × 2.200 h = 550.000 Wh = 550 kWh.\n• Schritt 3: Jahreskosten = 550 kWh × 0,35 €/kWh = 192,50 € pro Jahr.\n• Schritt 4: 3-Jahres-Kosten = 192,50 € × 3 = 577,50 €.\n• Ein effizienteres Modell (z. B. 180 W, 30 % weniger) spart etwa 173 € über 3 Jahre (30 % von 577,50 €); bei 50 PCs sind das 8.650 €.\nMerke: Energieeffizienz ist ein echtes Wirtschaftlichkeitsargument.",
+    "erklaerungLang": "Energiekosten eines PCs über drei Jahre.\n• Schritt 1: Jahresstunden = 10 h/Tag × 220 Tage = 2.200 Stunden.\n• Schritt 2: Energieaufnahme = 250 W × 2.200 h = 550.000 Wh = 550 kWh.\n• Schritt 3: Jahreskosten = 550 kWh × 0,35 €/kWh = 192,50 € pro Jahr.\n• Schritt 4: 3-Jahres-Kosten = 192,50 € × 3 = 577,50 €.\n• Ein effizienteres Modell (z. B. 175 W, 30 % weniger) spart etwa 173 € über 3 Jahre (30 % von 577,50 €); bei 50 PCs sind das 8.650 €.\nMerke: Energieeffizienz ist ein echtes Wirtschaftlichkeitsargument.",
     "verweis": "Modul 03, Abschnitt 3.3 und 3.4, Energiekosten und TCO",
     "wissenspunkt": {
       "id": "M03-energiekosten",
@@ -5552,7 +5552,7 @@
     "schwierigkeit": 2,
     "frage": "Die Fuldataler Steuerkanzlei GmbH betreibt ihre Domäne mit nur einem Domain Controller. Welcher Nachteil ergibt sich daraus vor allem?",
     "optionen": [
-      "Fällt er aus, kann sich niemand mehr anmelden – ein Single Point of Failure",
+      "Fällt er aus, fehlt die zentrale Anmeldung – ein Single Point of Failure",
       "Jeder Benutzer braucht trotzdem an jedem PC zusätzlich ein lokales Konto",
       "Kennwörter und Rechte müssen trotzdem an jedem Client gepflegt werden",
       "Gruppenrichtlinien gelten nur für Administratoren, nicht für die Benutzer"
@@ -5564,7 +5564,7 @@
       "Die zentrale Pflege im Active Directory ist der Vorteil der Domäne, unabhängig von der Zahl der Domain Controller.",
       "Gruppenrichtlinien lassen sich auf Benutzer und Computer anwenden, nicht nur auf Administratoren."
     ],
-    "erklaerungKurz": "Ohne zweiten Domain Controller hängt jede Anmeldung an einem Gerät: Fällt es aus, steht die Anmeldung – ein Single Point of Failure.",
+    "erklaerungKurz": "Ohne zweiten Domain Controller hängt die zentrale Anmeldung an einem Gerät: Fällt es aus, bleiben nur zwischengespeicherte Anmeldungen – ein Single Point of Failure.",
     "erklaerungLang": "Eine Domäne bringt Vorteile und einen typischen Nachteil.\n• Vorteile: einheitliche Anmeldung, zentrale Verwaltung, Skalierbarkeit.\n• Nachteil: Der Domain Controller ist ein Single Point of Failure.\n• Abhilfe: ein zweiter Domain Controller, der das Active Directory repliziert.\nMerke: Zentral heißt bequem – und verwundbar, wenn es nur einen gibt.",
     "verweis": "Modul 03, Abschnitt 3.2, Client-Server-Systeme und Domänen"
   },
