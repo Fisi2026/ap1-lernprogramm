@@ -41,6 +41,7 @@ Systematischer Prozess, bei dem Mitarbeiter regelmäßig kleine, nachhaltige Ver
 - Verbindliches Regelwerk für Aufbau und Betrieb von QM-Systemen
 - Unternehmen, die zertifiziert sein möchten, müssen alle Anforderungen erfüllen
 - Gilt branchenübergreifend (Industrie, Dienstleistung, auch IT-Betriebe)
+- **Neue Fassung:** 2026 ist die ISO 9001:2026 erschienen und ersetzt die Fassung von 2015. Für Zertifikate nach der alten Fassung gibt es eine Übergangszeit.
 
 **Nutzen von Normen:**
 - Einheitliche, überprüfbare Standards

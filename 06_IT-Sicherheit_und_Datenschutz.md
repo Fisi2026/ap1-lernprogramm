@@ -279,6 +279,8 @@ Ein Unternehmen speichert Kundendaten (Name, E-Mail, Kaufhistorie). Maßnahmen:
 
 **Einordnung:** Die Modellierung zeigt die praktische Anwendung des Grundschutz-Kompendiums und wird in AP1 oft mit Schutzbedarfsanalyse kombiniert.
 
+**Ausblick:** Das BSI entwickelt den IT-Grundschutz unter dem Namen **Grundschutz++** weiter. Dieses Kapitel beschreibt den bisherigen IT-Grundschutz mit dem Kompendium.
+
 ### BSI IT-Grundschutz-Kompendium
 
 Das BSI (Bundesamt für Sicherheit in der Informationstechnik) stellt im Kompendium standardisierte **Bausteine** bereit. Sie sind in **zehn Schichten** geordnet:
