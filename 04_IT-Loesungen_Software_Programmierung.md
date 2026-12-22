@@ -972,7 +972,7 @@ class Auto {
 ### Bibliotheken und Frameworks
 
 - **Bibliothek:** Sammlung von vordefinierten Funktionen (z. B. math.h in C, numpy in Python)
-- **Framework:** Strukturierter Rahmen für Anwendungen (z. B. Spring in Java, Django in Python, React in JavaScript)
+- **Framework:** Strukturierter Rahmen für Anwendungen (z. B. Spring in Java, Django in Python, Angular in TypeScript)
 
 ### Skriptsprachen
 
@@ -1296,8 +1296,8 @@ darstellen — genau das ist der Zweck: es erzwingt strukturierte Programmierung
 **Zweck:** Ablauf von Prozessen, Entscheidungen, parallele Aktionen
 
 **Elemente:**
-- **Startknoten:** Kreis mit Punkt (●)
-- **Endknoten:** Kreis mit doppelter Linie (⊚)
+- **Startknoten:** voll ausgefüllter Kreis (●)
+- **Endknoten:** ausgefüllter Kreis in einem Ring (◉)
 - **Aktion:** Rechteck mit abgerundeten Ecken
 - **Entscheidung/Verzweigung:** Raute
 - **Parallele Abläufe:** Dicke Balken (Synchronisierung)
@@ -1322,7 +1322,7 @@ darstellen — genau das ist der Zweck: es erzwingt strukturierte Programmierung
  [Bestellung verarbeiten]
     |
     v
-   ⊚
+   ◉
 ```
 
 ### Bildschirmausgabemasken (UI-Entwurf)

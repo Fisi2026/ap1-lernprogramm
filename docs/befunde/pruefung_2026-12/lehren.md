@@ -22,3 +22,6 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Punkte in der Frage gegen die Punkteliste** (M03-618): Die Zahl im Text muss zum Höchstwert der `punkteliste` passen. Poolweit gemessen: Es bleibt M06-544 (Text 5, Liste 6), dort im eigenen Paket prüfen.
 - **Artikel vor der Dropdown-Lücke verrät die Lösung** (M03-747, M01-603): „Eine ___“ passt nur zu einer Option. Suchweg: Artikel vor `___` gegen das Geschlecht aller Optionen halten. Poolweit durchgesehen (F038), sonst kein eindeutiger Fall.
 - **Erklärung nennt Optionen, die es nicht gibt** (M03-627, M03-773, M03-907): Reste einer alten Fassung. Suchweg: jede verneinte Aussage der Erklärung in den Optionen suchen.
+- **Vertauschbare Lücken** (M04-121): „zwei Teile: den ___ und den ___“ lehnt die umgekehrte richtige Antwort ab. Reihenfolge im Text festlegen („vorn“, „hinten“). Poolweit gemessen (F054): sonst kein Fall bei direkt benachbarten Lücken.
+- **169.254 ohne Verbindung** (M04-044): Ohne Link zeigt Windows „Medium getrennt“, keine APIPA-Adresse. Suchweg: `169\.254` zusammen mit `LED|Kabel`. Poolweit durchgesehen (F051).
+- **GPL „öffentlich machen“** (M04-009, M04-019): Der Quellcode steht den Empfängern zu, nicht der Öffentlichkeit. Suchweg: `GPL` mit `veröffentlich`.

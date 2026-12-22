@@ -799,7 +799,7 @@
       "In welcher zeitlichen Reihenfolge tauschen Objekte Nachrichten aus?"
     ],
     "erklaerungKurz": "Die vier Modelle zeigen unterschiedliche Sichten auf ein System (ER-Modell ist keine UML): Use-Case zeigt Interaktion, Klasse zeigt Struktur, Aktivität zeigt Prozess, ER-Modell zeigt Datenbankkonzepte.",
-    "erklaerungLang": "Drei UML-Diagrammarten und das ER-Modell beantworten je eine andere Frage über ein System (UML = Unified Modeling Language).\n• Use-Case-Diagramm: zeigt Akteure (Strichmännchen) und ihre Interaktionen mit dem System (Ovale) – Frage: Wer macht was?\n• Klassendiagramm: zeigt Klassen (Rechtecke) mit Attributen und Methoden sowie ihre Beziehungen (Vererbung, Assoziation) – Frage: Wie ist die Struktur?\n• Aktivitätsdiagramm: zeigt den Ablauf von Prozessen mit Start (●), Aktionen, Entscheidungen (◇), parallelen Abläufen (Balken) und Ende (⊚) – Frage: Wie läuft es ab?\n• ER-Modell (Entity-Relationship): zeigt Entitäten und ihre datenbankkonzeptionellen Beziehungen (1:1, 1:n, m:n) – Frage: Wie speichern wir die Daten? ⚠️ Das ER-Modell gehört NICHT zur UML; es ist eine eigene Notation (nach Chen). Das UML-Gegenstück für Struktur ist das Klassendiagramm.\nMerke: Use-Case = Wer/Was, Klassendiagramm = Struktur, Aktivitätsdiagramm = Ablauf, ER-Modell = Datenspeicherung.",
+    "erklaerungLang": "Drei UML-Diagrammarten und das ER-Modell beantworten je eine andere Frage über ein System (UML = Unified Modeling Language).\n• Use-Case-Diagramm: zeigt Akteure (Strichmännchen) und ihre Interaktionen mit dem System (Ovale) – Frage: Wer macht was?\n• Klassendiagramm: zeigt Klassen (Rechtecke) mit Attributen und Methoden sowie ihre Beziehungen (Vererbung, Assoziation) – Frage: Wie ist die Struktur?\n• Aktivitätsdiagramm: zeigt den Ablauf von Prozessen mit Start (●), Aktionen, Entscheidungen (◇), parallelen Abläufen (Balken) und Ende (◉) – Frage: Wie läuft es ab?\n• ER-Modell (Entity-Relationship): zeigt Entitäten und ihre datenbankkonzeptionellen Beziehungen (1:1, 1:n, m:n) – Frage: Wie speichern wir die Daten? ⚠️ Das ER-Modell gehört NICHT zur UML; es ist eine eigene Notation (nach Chen). Das UML-Gegenstück für Struktur ist das Klassendiagramm.\nMerke: Use-Case = Wer/Was, Klassendiagramm = Struktur, Aktivitätsdiagramm = Ablauf, ER-Modell = Datenspeicherung.",
     "verweis": "Modul 04, Abschnitt 4.7: UML-Diagramme",
     "frage": "Ordnen Sie die Modellierungs- bzw. Diagrammarten ihrem Zweck zu.",
     "wissenspunkt": {
@@ -2700,7 +2700,7 @@
     "schwierigkeit": 4,
     "frage": "Die Hartung Elektrogroßhandel GmbH hat im Lastenheft für ein Warenwirtschaftssystem fünf Musskriterien und drei Kannkriterien festgelegt. Zwei Anbieter legen ein Pflichtenheft vor: Anbieter A erfüllt alle fünf Musskriterien und ein Kannkriterium und kostet 48.000 EUR. Anbieter B erfüllt vier Musskriterien und alle drei Kannkriterien und kostet 41.000 EUR. Welche Entscheidung ist nach dem Lastenheft richtig?",
     "optionen": [
-      "Anbieter B, weil er drei Kannkriterien mehr erfüllt und 7.000 EUR günstiger ist; das fehlende Musskriterium gleichen Preis und Zusatzfunktionen aus.",
+      "Anbieter B, weil er alle drei Kannkriterien erfüllt und 7.000 EUR günstiger ist; das fehlende Musskriterium gleichen Preis und Zusatzfunktionen aus.",
       "Anbieter A, weil Musskriterien unverzichtbar sind und bei der Abnahme geprüft werden; Anbieter B scheidet trotz Preis und Kannkriterien aus.",
       "Anbieter B, weil insgesamt 7 von 8 Kriterien erfüllt sind gegenüber 6 von 8 bei Anbieter A; Muss- und Kannkriterien zählen gleich viel.",
       "Keiner der beiden Anbieter, weil der Auftraggeber zuerst die Kannkriterien aus dem Lastenheft streichen muss, bevor er ein Pflichtenheft annehmen darf."
@@ -2889,22 +2889,22 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Sie benötigen mindestens 100 nutzbare Host-Adressen in einem Subnetz. Welche Netzmaske (in CIDR-Notation) ist die geringste erforderliche?",
+    "frage": "Ein Subnetz soll mindestens 100 nutzbare Host-Adressen bieten und dabei so klein wie möglich sein. Welches Präfix ist richtig?",
     "optionen": [
-      "/25 (Subnetzmaske 255.255.255.128; 126 nutzbare Hosts)",
-      "/26 (Subnetzmaske 255.255.255.192; 62 nutzbare Hosts je Netz)",
-      "/24 (Subnetzmaske 255.255.255.0; 254 nutzbare Hosts je Netz)",
-      "/28 (Subnetzmaske 255.255.255.240; 14 nutzbare Hosts je Netz)"
+      "/25 (Subnetzmaske 255.255.255.128)",
+      "/26 (Subnetzmaske 255.255.255.192)",
+      "/24 (Subnetzmaske 255.255.255.0)",
+      "/28 (Subnetzmaske 255.255.255.240)"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "/26 bietet nur 62 nutzbare Hosts, nicht ausreichend für 100.",
-      "/24 ist zwar ausreichend, aber größer als nötig.",
+      "/24 reicht mit 254 nutzbaren Hosts zwar aus, ist aber größer als nötig.",
       "/28 bietet nur 14 nutzbare Hosts, viel zu wenig."
     ],
     "erklaerungKurz": "/25 = 2^7 = 128 Adressen gesamt, minus 2 (Netz und Broadcast) = 126 nutzbar. Das ist gerade ausreichend für mindestens 100 Hosts. /26 wäre mit 62 Hosts zu klein.",
-    "erklaerungLang": "Die nutzbare Hostanzahl je Netz ist (2^n) − 2 mit n = (32 − Präfix); gesucht ist die gerade ausreichende Maske.\n• Für /26: 2^6=64, minus 2 = 62 Hosts (zu wenig).\n• Für /25: 2^7=128, minus 2 = 126 Hosts (ausreichend).\n• /24 hätte 254 Hosts (zu groß, Ressourcenverschwendung), /28 nur 14 Hosts.\n• Die gerade ausreichende Maske ist /25 mit 126 nutzbaren Adressen.\nMerke: Nutzbare Hosts = 2^(32−Präfix) − 2; man wählt die kleinste Maske, die noch genug Hosts bietet.",
+    "erklaerungLang": "Die nutzbare Hostanzahl je Netz ist (2^n) − 2 mit n = (32 − Präfix); gesucht ist die gerade ausreichende Maske.\n• Für /26: 2^6=64, minus 2 = 62 Hosts (zu wenig).\n• Für /25: 2^7=128, minus 2 = 126 Hosts (ausreichend).\n• /24 hätte 254 Hosts (zu groß, Ressourcenverschwendung), /28 nur 14 Hosts.\n• Die gerade ausreichende Maske ist /25 mit 126 nutzbaren Adressen.\nMerke: Nutzbare Hosts = 2^(32−Präfix) − 2; man wählt das kleinste Netz, das noch genug Hosts bietet.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting und Hostanzahlberechnung",
     "wissenspunkt": {
       "id": "M04-subnetz-bilden",
@@ -3004,15 +3004,15 @@
     "paare": [
       [
         "10.0.0.0/8",
-        "Private Klasse A; 16.777.216 Adressen (10.0.0.0 bis 10.255.255.255)"
+        "Privat, Klasse A: 16.777.216 Adressen"
       ],
       [
         "172.16.0.0/12",
-        "Private Klasse B; 1.048.576 Adressen (172.16.0.0 bis 172.31.255.255)"
+        "Privat, Klasse B: 1.048.576 Adressen"
       ],
       [
         "192.168.0.0/16",
-        "Private Klasse C; 65.536 Adressen (192.168.0.0 bis 192.168.255.255)"
+        "Privat, Klasse C: 65.536 Adressen"
       ],
       [
         "169.254.0.0/16 (APIPA)",
@@ -3024,7 +3024,7 @@
       "Öffentlich routbarer Bereich, den der Provider dem Kunden zuteilt"
     ],
     "erklaerungKurz": "RFC-1918 definiert drei private Bereiche für interne Netze. 169.254.x.x ist APIPA (Automatic Private IP Addressing) — Fallback, kein RFC-1918.",
-    "erklaerungLang": "RFC 1918 (verwaltet von der IANA) reserviert drei private IPv4-Bereiche, die im öffentlichen Internet nicht routbar sind (RFC = Request for Comments; IANA = Internet Assigned Numbers Authority).\n• 10.0.0.0/8 (Klasse A) — größter privater Bereich, oft in Großunternehmen.\n• 172.16.0.0/12 (Klasse B) — mittlerer Bereich, häufig im Mittelstand.\n• 192.168.0.0/16 (Klasse C) — kleinster Bereich, typisch in Heimbüros und KMU (kleine und mittlere Unternehmen).\n• APIPA (169.254.0.0/16) ist NICHT Teil von RFC 1918; es ist ein automatischer Fallback, wenn DHCP fehlschlägt.\nMerke: Privat nach RFC 1918 sind 10.0.0.0/8, 172.16.0.0/12 und 192.168.0.0/16 – APIPA (169.254.x) zählt nicht dazu.",
+    "erklaerungLang": "RFC 1918 (verwaltet von der IANA) reserviert drei private IPv4-Bereiche, die im öffentlichen Internet nicht routbar sind (RFC = Request for Comments; IANA = Internet Assigned Numbers Authority).\n• 10.0.0.0/8 (Klasse A, 10.0.0.0 bis 10.255.255.255) — größter privater Bereich, oft in Großunternehmen.\n• 172.16.0.0/12 (Klasse B, 172.16.0.0 bis 172.31.255.255) — mittlerer Bereich, häufig im Mittelstand.\n• 192.168.0.0/16 (Klasse C, 192.168.0.0 bis 192.168.255.255) — kleinster Bereich, typisch in Heimbüros und KMU (kleine und mittlere Unternehmen).\n• APIPA (169.254.0.0/16) ist NICHT Teil von RFC 1918; es ist ein automatischer Fallback, wenn DHCP fehlschlägt.\nMerke: Privat nach RFC 1918 sind 10.0.0.0/8, 172.16.0.0/12 und 192.168.0.0/16 – APIPA (169.254.x) zählt nicht dazu.",
     "verweis": "Modul 04, Abschnitt 4.1 – RFC-1918 und private IP-Bereiche",
     "frage": "Ordnen Sie die IP-Adressbereiche ihrer Bedeutung zu (RFC 1918 bzw. APIPA).",
     "wissenspunkt": {
@@ -3180,11 +3180,11 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Eine gefüllte Pfeilspitze steht für eine gerichtete Assoziation. Die Komposition ist eine gefüllte RAUTE, keine Pfeilspitze – und die Vererbung eine leere Dreiecksspitze.",
+      "Am Linienende kennt das Klassendiagramm keine gefüllte Pfeilspitze: Die gerichtete Assoziation hat eine offene Spitze aus zwei Strichen, die Vererbung ein leeres Dreieck, die Komposition eine gefüllte RAUTE.",
       "Eine Doppellinie kennt die UML nicht. Multiplizitäten stehen als Textangabe an den Linienenden (1, 0..1, *).",
-      "Gestrichelte Linien sind für Abhängigkeiten oder <<uses>>/<<extends>>, nicht für Vererbung."
+      "Gestrichelte Linien stehen für Abhängigkeiten oder, mit leerem Dreieck, für die Implementierung einer Schnittstelle, nicht für Vererbung."
     ],
-    "erklaerungKurz": "UML-Vererbung wird mit leerer Pfeilspitze (Generalisierungspfeil) vom Subtyp zum Supertyp dargestellt. Notebook → Computer (offen, weiß).",
+    "erklaerungKurz": "UML-Vererbung wird mit leerer Pfeilspitze (Generalisierungspfeil) vom Subtyp zum Supertyp dargestellt. Notebook → Computer (geschlossenes Dreieck, innen weiß).",
     "erklaerungLang": "Im UML-Klassendiagramm haben die Beziehungsarten unterschiedliche Pfeil- und Liniensymbole.\n• Vererbung (Generalisierung): leere Pfeilspitze vom Kind-Element (Notebook) zum Parent-Element (Computer) – Bedeutung \"Notebook ist eine Art Computer\".\n• Assoziation (z. B. \"Fahrer fährt Auto\"): einfache Linie mit optionalen Pfeilen.\n• Komposition (z. B. \"Haus besteht aus Zimmer\"): gefüllte Raute.\nMerke: Vererbung = leere Pfeilspitze („ist-eine-Art“), Assoziation = Linie, Komposition = gefüllte Raute.",
     "verweis": "Modul 04, Abschnitt 4.7: UML-Klassendiagramm und Vererbung",
     "wissenspunkt": {
@@ -3953,7 +3953,7 @@
       "Die Schritte müssen sequenziell erfolgen."
     ],
     "erklaerungKurz": "Korrekte Reihenfolge: (1) Partitionieren (Festplatte in logische Laufwerke C:, D: aufteilen), (2) Formatieren (Dateisystem NTFS auf jeder Partition erstellen), (3) BS installieren (Windows Installer kopiert Dateien).",
-    "erklaerungLang": "Ein Betriebssystem wird in einer festen Reihenfolge installiert; wird sie vertauscht, schlägt die Installation fehl.\n• Booten: Der Rechner startet über BIOS/UEFI (Firmware, die die Hardware initialisiert) von CD oder USB.\n• Partitionierung: fdisk oder ein grafischer Installer teilt die Platte auf – z. B. 100 GB für C: (System) und 400 GB für D: (Daten).\n• Formatierung: Jede Partition erhält ein Dateisystem (Windows: NTFS; Linux: ext4). Das löscht alle bisherigen Daten und legt die Dateisystem-Metadaten an.\n• BS-Installation: Der Windows-Installer kopiert die Systemdateien auf die C:-Partition und richtet Bootloader, Treiber usw. ein.\nMerke: Reihenfolge Booten → Partitionieren → Formatieren → Installieren; eine falsche Reihenfolge lässt die Installation scheitern.",
+    "erklaerungLang": "Ein Betriebssystem wird in einer festen Reihenfolge installiert; wird sie vertauscht, schlägt die Installation fehl.\n• Booten: Der Rechner startet über BIOS/UEFI (Firmware, die die Hardware initialisiert) von CD oder USB.\n• Partitionierung: Der Windows-Installer (oder diskpart) teilt die Platte auf – z. B. 100 GB für C: (System) und 400 GB für D: (Daten).\n• Formatierung: Jede Partition erhält ein Dateisystem (Windows: NTFS; Linux: ext4). Das löscht alle bisherigen Daten und legt die Dateisystem-Metadaten an.\n• BS-Installation: Der Windows-Installer kopiert die Systemdateien auf die C:-Partition und richtet Bootloader, Treiber usw. ein.\nMerke: Reihenfolge Booten → Partitionieren → Formatieren → Installieren; eine falsche Reihenfolge lässt die Installation scheitern.",
     "verweis": "Modul 04, Abschnitt 4.1: Betriebssystem-Installation — Partitionierung und Formatierung",
     "wissenspunkt": {
       "id": "M04-betriebssystem",
@@ -4117,7 +4117,7 @@
     "typ": "bild",
     "schwierigkeit": 2,
     "unterTyp": "mc",
-    "svg": "<svg viewBox='0 0 420 500' xmlns='http://www.w3.org/2000/svg'>\n  <!-- Hintergrund -->\n  <rect width='420' height='500' fill='#f9f9f9' stroke='#ccc' stroke-width='1'/>\n  \n  <!-- Titel -->\n  <text x='210' y='35' text-anchor='middle' font-size='16' font-weight='bold' fill='#000'>UML-Diagramm: Login-Prozess (welcher Typ?)</text>\n  \n  <g transform='translate(35 0)'>\n  <!-- Start (Kreis mit Punkt) -->\n  <circle cx='100' cy='80' r='12' fill='#22293a' stroke='#2A4B8D' stroke-width='2'/>\n  <circle cx='100' cy='80' r='5' fill='#e8f0fe'/>\n  \n  <!-- Pfeil Start zu Login-Aktion -->\n  <line x1='100' y1='92' x2='100' y2='130' stroke='#2A4B8D' stroke-width='2'/>\n  <polygon points='100,130 95,120 105,120' fill='#2A4B8D'/>\n  \n  <!-- Aktion: Login -->\n  <rect x='50' y='130' width='100' height='50' rx='10' fill='#e8f0fe' stroke='#2A4B8D' stroke-width='2'/>\n  <text x='100' y='160' text-anchor='middle' font-size='12' font-weight='bold' fill='#22293a'>Benutzername</text>\n  <text x='100' y='175' text-anchor='middle' font-size='12' font-weight='bold' fill='#22293a'>und Passwort</text>\n  \n  <!-- Pfeil zu Entscheidung -->\n  <line x1='100' y1='180' x2='100' y2='220' stroke='#2A4B8D' stroke-width='2'/>\n  <polygon points='100,220 95,210 105,210' fill='#2A4B8D'/>\n  \n  <!-- Entscheidung (Raute): Passwort korrekt? -->\n  <polygon points='100,220 140,260 100,300 60,260' fill='#fff9e6' stroke='#ff9900' stroke-width='2'/>\n  <text x='100' y='260' text-anchor='middle' font-size='12' font-weight='bold' fill='#22293a'>Passwort</text>\n  <text x='100' y='275' text-anchor='middle' font-size='12' font-weight='bold' fill='#22293a'>korrekt?</text>\n  \n  <!-- JA-Pfad (rechts) -->\n  <line x1='140' y1='260' x2='250' y2='260' stroke='#2A4B8D' stroke-width='2'/>\n  <text x='190' y='250' text-anchor='middle' font-size='12' font-weight='bold' fill='#ff0000'>ja</text>\n  <polygon points='250,260 240,255 240,265' fill='#2A4B8D'/>\n  \n  <!-- Aktion: Desktop laden -->\n  <rect x='250' y='235' width='100' height='50' rx='10' fill='#e8f0fe' stroke='#2A4B8D' stroke-width='2'/>\n  <text x='300' y='265' text-anchor='middle' font-size='12' font-weight='bold' fill='#22293a'>Desktop laden</text>\n  \n  <!-- Pfeil Desktop zu Ende -->\n  <line x1='300' y1='285' x2='300' y2='330' stroke='#2A4B8D' stroke-width='2'/>\n  <polygon points='300,330 295,320 305,320' fill='#2A4B8D'/>\n  \n  <!-- NEIN-Pfad (links) -->\n  <line x1='60' y1='260' x2='20' y2='260' stroke='#2A4B8D' stroke-width='2'/>\n  <text x='40' y='250' text-anchor='middle' font-size='12' font-weight='bold' fill='#ff0000'>nein</text>\n  \n  \n  <!-- Rückkehrlinie (nein zurück zu Login) -->\n  <path d='M 20 260 L 20 155 L 44 155' fill='none' stroke='#2A4B8D' stroke-width='2'/><polygon points='50,155 40,150 40,160' fill='#2A4B8D'/>\n  <text x='28' y='205' font-size='12' font-weight='bold' fill='#ff0000'>zurück</text>\n  \n  <!-- Ende (Kreis mit doppelter Linie) -->\n  <circle cx='300' cy='350' r='12' fill='none' stroke='#2A4B8D' stroke-width='3'/>\n  <circle cx='300' cy='350' r='8' fill='none' stroke='#2A4B8D' stroke-width='2'/>\n  \n  </g>\n  <!-- Legende -->\n  <rect x='10' y='385' width='400' height='105' fill='#f0f0f0' stroke='#999' stroke-width='1'/>\n  <text x='20' y='405' font-size='12' font-weight='bold' fill='#000'>LEGENDE:</text>\n  <circle cx='30' cy='430' r='8' fill='#22293a' stroke='#2A4B8D' stroke-width='1'/>\n  <circle cx='30' cy='430' r='4' fill='#e8f0fe'/>\n  <text x='46' y='434' font-size='11' fill='#000'>Start</text>\n  <rect x='100' y='415' width='60' height='30' rx='5' fill='#e8f0fe' stroke='#2A4B8D' stroke-width='1'/>\n  <text x='130' y='434' text-anchor='middle' font-size='11' fill='#000'>Aktion</text>\n  <polygon points='199,419 212,430 199,441 186,430' fill='#fff9e6' stroke='#ff9900' stroke-width='1'/>\n  <text x='220' y='434' font-size='11' fill='#000'>Entscheidung/Verzweigung</text>\n  <circle cx='30' cy='468' r='12' fill='none' stroke='#2A4B8D' stroke-width='3'/>\n  <circle cx='30' cy='468' r='8' fill='none' stroke='#2A4B8D' stroke-width='2'/>\n  <text x='50' y='472' font-size='11' fill='#000'>Ende</text>\n  <line x1='105' y1='468' x2='155' y2='468' stroke='#2A4B8D' stroke-width='2'/>\n  <polygon points='155,468 145,463 145,473' fill='#2A4B8D'/>\n  <text x='165' y='472' font-size='11' fill='#000'>Fluss</text>\n</svg>",
+    "svg": "<svg viewBox='0 0 420 500' xmlns='http://www.w3.org/2000/svg'>\n  <!-- Hintergrund -->\n  <rect width='420' height='500' fill='#f9f9f9' stroke='#ccc' stroke-width='1'/>\n  \n  <!-- Titel -->\n  <text x='210' y='35' text-anchor='middle' font-size='16' font-weight='bold' fill='#000'>UML-Diagramm: Login-Prozess (welcher Typ?)</text>\n  \n  <g transform='translate(35 0)'>\n  <!-- Start (Kreis mit Punkt) -->\n  <circle cx='100' cy='80' r='12' fill='#22293a' stroke='#2A4B8D' stroke-width='2'/>\n  \n  <!-- Pfeil Start zu Login-Aktion -->\n  <line x1='100' y1='92' x2='100' y2='130' stroke='#2A4B8D' stroke-width='2'/>\n  <polygon points='100,130 95,120 105,120' fill='#2A4B8D'/>\n  \n  <!-- Aktion: Login -->\n  <rect x='50' y='130' width='100' height='50' rx='10' fill='#e8f0fe' stroke='#2A4B8D' stroke-width='2'/>\n  <text x='100' y='160' text-anchor='middle' font-size='12' font-weight='bold' fill='#22293a'>Benutzername</text>\n  <text x='100' y='175' text-anchor='middle' font-size='12' font-weight='bold' fill='#22293a'>und Passwort</text>\n  \n  <!-- Pfeil zu Entscheidung -->\n  <line x1='100' y1='180' x2='100' y2='220' stroke='#2A4B8D' stroke-width='2'/>\n  <polygon points='100,220 95,210 105,210' fill='#2A4B8D'/>\n  \n  <!-- Entscheidung (Raute): Passwort korrekt? -->\n  <polygon points='100,220 140,260 100,300 60,260' fill='#fff9e6' stroke='#ff9900' stroke-width='2'/>\n  <text x='100' y='260' text-anchor='middle' font-size='12' font-weight='bold' fill='#22293a'>Passwort</text>\n  <text x='100' y='275' text-anchor='middle' font-size='12' font-weight='bold' fill='#22293a'>korrekt?</text>\n  \n  <!-- JA-Pfad (rechts) -->\n  <line x1='140' y1='260' x2='250' y2='260' stroke='#2A4B8D' stroke-width='2'/>\n  <text x='190' y='250' text-anchor='middle' font-size='12' font-weight='bold' fill='#ff0000'>ja</text>\n  <polygon points='250,260 240,255 240,265' fill='#2A4B8D'/>\n  \n  <!-- Aktion: Desktop laden -->\n  <rect x='250' y='235' width='100' height='50' rx='10' fill='#e8f0fe' stroke='#2A4B8D' stroke-width='2'/>\n  <text x='300' y='265' text-anchor='middle' font-size='12' font-weight='bold' fill='#22293a'>Desktop laden</text>\n  \n  <!-- Pfeil Desktop zu Ende -->\n  <line x1='300' y1='285' x2='300' y2='330' stroke='#2A4B8D' stroke-width='2'/>\n  <polygon points='300,330 295,320 305,320' fill='#2A4B8D'/>\n  \n  <!-- NEIN-Pfad (links) -->\n  <line x1='60' y1='260' x2='20' y2='260' stroke='#2A4B8D' stroke-width='2'/>\n  <text x='40' y='250' text-anchor='middle' font-size='12' font-weight='bold' fill='#ff0000'>nein</text>\n  \n  \n  <!-- Rückkehrlinie (nein zurück zu Login) -->\n  <path d='M 20 260 L 20 155 L 44 155' fill='none' stroke='#2A4B8D' stroke-width='2'/><polygon points='50,155 40,150 40,160' fill='#2A4B8D'/>\n  <text x='28' y='205' font-size='12' font-weight='bold' fill='#ff0000'>zurück</text>\n  \n  <!-- Ende (Kreis mit doppelter Linie) -->\n  <circle cx='300' cy='350' r='12' fill='none' stroke='#2A4B8D' stroke-width='3'/>\n  <circle cx='300' cy='350' r='7' fill='#22293a'/>\n  \n  </g>\n  <!-- Legende -->\n  <rect x='10' y='385' width='400' height='105' fill='#f0f0f0' stroke='#999' stroke-width='1'/>\n  <text x='20' y='405' font-size='12' font-weight='bold' fill='#000'>LEGENDE:</text>\n  <circle cx='30' cy='430' r='8' fill='#22293a' stroke='#2A4B8D' stroke-width='1'/>\n  <text x='46' y='434' font-size='11' fill='#000'>Start</text>\n  <rect x='100' y='415' width='60' height='30' rx='5' fill='#e8f0fe' stroke='#2A4B8D' stroke-width='1'/>\n  <text x='130' y='434' text-anchor='middle' font-size='11' fill='#000'>Aktion</text>\n  <polygon points='199,419 212,430 199,441 186,430' fill='#fff9e6' stroke='#ff9900' stroke-width='1'/>\n  <text x='220' y='434' font-size='11' fill='#000'>Entscheidung/Verzweigung</text>\n  <circle cx='30' cy='468' r='12' fill='none' stroke='#2A4B8D' stroke-width='3'/>\n  <circle cx='30' cy='468' r='7' fill='#22293a'/>\n  <text x='50' y='472' font-size='11' fill='#000'>Ende</text>\n  <line x1='105' y1='468' x2='155' y2='468' stroke='#2A4B8D' stroke-width='2'/>\n  <polygon points='155,468 145,463 145,473' fill='#2A4B8D'/>\n  <text x='165' y='472' font-size='11' fill='#000'>Fluss</text>\n</svg>",
     "frage": "Betrachten Sie das abgebildete Diagramm. Welche Diagrammart ist dargestellt?",
     "optionen": [
       "Aktivitätsdiagramm",
@@ -4132,8 +4132,8 @@
       "Klassendiagramm zeigt Klassen und ihre Struktur, nicht Ablauf.",
       "ER-Modell zeigt Datenentitäten, nicht Prozessablauf."
     ],
-    "erklaerungKurz": "Das Diagramm ist ein UML-Aktivitätsdiagramm. Es zeigt den Prozessablauf mit Start (●), Aktionen (Rechtecke), Entscheidung (Raute, ja/nein), und Ende (⊚).",
-    "erklaerungLang": "Ein Aktivitätsdiagramm beschreibt einen Prozess mit festen Symbolen für Anfang, Aktionen, Entscheidungen und Ende.\n• Start (●): Prozessstart.\n• Aktion (Rechteck mit abgerundeten Ecken): eine Aktivität (z. B. \"Benutzername eingeben\").\n• Entscheidung (Raute): bedingte Verzweigung mit ja/nein.\n• Ende (⊚): Prozessende; Pfeile zeigen die Reihenfolge.\n• Beispiel: Login → Passwort prüfen → ja: Desktop laden → Ende; nein: zurück zu Login.\nMerke: ● Start, abgerundetes Rechteck = Aktion, Raute = Entscheidung, ⊚ Ende.",
+    "erklaerungKurz": "Das Diagramm ist ein UML-Aktivitätsdiagramm. Es zeigt den Prozessablauf mit Start (●), Aktionen (Rechtecke), Entscheidung (Raute, ja/nein), und Ende (◉).",
+    "erklaerungLang": "Ein Aktivitätsdiagramm beschreibt einen Prozess mit festen Symbolen für Anfang, Aktionen, Entscheidungen und Ende.\n• Start (●): Prozessstart.\n• Aktion (Rechteck mit abgerundeten Ecken): eine Aktivität (z. B. \"Benutzername eingeben\").\n• Entscheidung (Raute): bedingte Verzweigung mit ja/nein.\n• Ende (◉): Prozessende; Pfeile zeigen die Reihenfolge.\n• Beispiel: Login → Passwort prüfen → ja: Desktop laden → Ende; nein: zurück zu Login.\nMerke: ● Start, abgerundetes Rechteck = Aktion, Raute = Entscheidung, ◉ Ende.",
     "verweis": "Modul 04, Abschnitt 4.7: UML-Aktivitätsdiagramm",
     "wissenspunkt": {
       "id": "M04-uml-diagrammarten",
@@ -4168,7 +4168,7 @@
       "Die Migration ist rechtlich zulässig; Kompatibilität ist die praktische Herausforderung."
     ],
     "erklaerungKurz": "Microsoft 365-Lizenzen laufen monatlich oder jährlich und enden mit der Kündigung. LibreOffice steht unter MPL 2.0 / LGPLv3: Eine Offenlegungspflicht entsteht erst beim Weitergeben veränderter Software – reines Nutzen im Betrieb löst sie nicht aus. Rechtlich unproblematisch.",
-    "erklaerungLang": "Bei der Migration sind drei Dinge zu klären: die Kündbarkeit des Abos, die Open-Source-Lizenz und die Dateikompatibilität.\n• EULA/Lizenzaspekt: Microsoft 365 Enterprise ist eine Subskription (Abo-Lizenz). Sie endet mit dem Ablauf der vereinbarten Laufzeit – bei einem Jahresvertrag zum Laufzeitende, bei monatlicher Laufzeit zum Monatsende. Der Wechsel ist zulässig, die vereinbarte Kündigungsfrist ist aber einzuhalten (EULA = End User License Agreement, Endnutzer-Lizenzvertrag). Ein Abo ist etwas anderes als Pay-per-Use: Beim Abo steht der Betrag je Zeitraum fest, bei Pay-per-Use richtet er sich nach der tatsächlichen Nutzung, etwa nach Rechenzeit oder Zahl der Transaktionen.\n• LibreOffice-Lizenz: LGPL (Lesser General Public License) – der Quellcode ist offen, die Lizenz aber weniger restriktiv als die GPL (General Public License). Sassenhagen darf LibreOffice frei nutzen und sogar anpassen, ohne Änderungen zu veröffentlichen.\n• Datenaspekt: Die vorhandenen Visio-Zeichnungen müssen konvertiert werden (*.vsdx bzw. *.vsd zu *.odg) und nach der Umwandlung geprüft werden.\n• LibreOffice Draw bietet einen Visio-Importfilter, aber keine 100% Kompatibilität – Tests sind erforderlich.\nMerke: Rechtlich ist die Migration unproblematisch, praktisch braucht es Konvertierung und Schulung.",
+    "erklaerungLang": "Bei der Migration sind drei Dinge zu klären: die Kündbarkeit des Abos, die Open-Source-Lizenz und die Dateikompatibilität.\n• EULA/Lizenzaspekt: Microsoft 365 Enterprise ist eine Subskription (Abo-Lizenz). Sie endet mit dem Ablauf der vereinbarten Laufzeit – bei einem Jahresvertrag zum Laufzeitende, bei monatlicher Laufzeit zum Monatsende. Der Wechsel ist zulässig, die vereinbarte Kündigungsfrist ist aber einzuhalten (EULA = End User License Agreement, Endnutzer-Lizenzvertrag). Ein Abo ist etwas anderes als Pay-per-Use: Beim Abo steht der Betrag je Zeitraum fest, bei Pay-per-Use richtet er sich nach der tatsächlichen Nutzung, etwa nach Rechenzeit oder Zahl der Transaktionen.\n• LibreOffice-Lizenz: MPL 2.0 (Mozilla Public License) / LGPLv3 (Lesser General Public License) – der Quellcode ist offen, die Lizenzen sind aber weniger restriktiv als die GPL (General Public License). Sassenhagen darf LibreOffice frei nutzen und sogar anpassen, ohne Änderungen zu veröffentlichen.\n• Datenaspekt: Die vorhandenen Visio-Zeichnungen müssen konvertiert werden (*.vsdx bzw. *.vsd zu *.odg) und nach der Umwandlung geprüft werden.\n• LibreOffice Draw bietet einen Visio-Importfilter, aber keine 100% Kompatibilität – Tests sind erforderlich.\nMerke: Rechtlich ist die Migration unproblematisch, praktisch braucht es Konvertierung und Schulung.",
     "verweis": "Modul 04, Abschnitt 4.4: Lizenzmodelle und EULA",
     "wissenspunkt": {
       "id": "M04-gpl-open-source",
@@ -4188,7 +4188,7 @@
     "gebiet": "A3",
     "typ": "lueckentext",
     "schwierigkeit": 2,
-    "frage": "Eine IPv4-Adresse besteht aus vier Oktetten und zerfällt in zwei Teile: den ___ und den ___. Wo die Grenze zwischen beiden liegt, sagt die Subnetzmaske oder kurz die ___-Notation, etwa /24. Der größte für private Netze reservierte Bereich beginnt bei ___ und umfasst rund 16,7 Millionen Adressen.",
+    "frage": "Eine IPv4-Adresse besteht aus vier Oktetten und zerfällt in zwei Teile: Vorn steht der ___, hinten der ___. Wo die Grenze zwischen beiden liegt, sagt die Subnetzmaske oder kurz die ___-Notation, etwa /24. Der größte für private Netze reservierte Bereich beginnt bei ___ und umfasst rund 16,7 Millionen Adressen.",
     "luecken": [
       [
         "Netzanteil",
@@ -4485,22 +4485,22 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "In einem Kassenprogramm soll der Preis eines Artikels mit Nachkommastellen (z. B. 19,99) gespeichert werden; mit dem Wert soll anschließend gerechnet werden. Welcher Datentyp passt am besten?",
+    "frage": "In einem Messprogramm soll eine Temperatur mit Nachkommastellen (z. B. 21,75 °C) gespeichert werden; mit dem Wert soll anschließend gerechnet werden. Welcher Datentyp passt am besten?",
     "optionen": [
       "float oder double, denn sie speichern Dezimalzahlen mit Nachkommastellen",
       "integer, denn er speichert nur ganze Zahlen ohne Nachkommastellen",
       "boolean, denn er speichert ausschließlich die beiden Werte true und false",
-      "string, denn er speichert Zeichenketten und damit auch jeden Preis als Text"
+      "string, denn er speichert Zeichenketten und damit auch jeden Messwert als Text"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "integer speichert nur ganze Zahlen; die Nachkommastellen (Cent) gingen verloren.",
+      "integer speichert nur ganze Zahlen; die Nachkommastellen gingen verloren.",
       "boolean kennt nur die Werte true und false.",
       "string speichert Text; für Berechnungen mit Nachkommastellen passt float bzw. double."
     ],
     "erklaerungKurz": "Dezimalzahlen mit Nachkommastellen speichert man als float oder double; integer ist für Ganzzahlen.",
-    "erklaerungLang": "Der Datentyp richtet sich nach dem Wert.\n• float/double: Dezimalzahlen wie 3.14 oder 19.99, rechenbar.\n• int: nur ganze Zahlen, Nachkommastellen gehen verloren.\n• boolean: true/false, char: ein Zeichen, string: Text.\nMerke: Dezimalzahl = float/double, Ganzzahl = int.",
+    "erklaerungLang": "Der Datentyp richtet sich nach dem Wert.\n• float/double: Dezimalzahlen wie 3.14 oder 21.75, rechenbar.\n• Für Geldbeträge nimmt man in der Praxis lieber decimal: float und double speichern viele Dezimalbrüche nur angenähert, das gibt Rundungsfehler.\n• int: nur ganze Zahlen, Nachkommastellen gehen verloren.\n• boolean: true/false, char: ein Zeichen, string: Text.\nMerke: Dezimalzahl = float/double, Ganzzahl = int.",
     "verweis": "Modul 04, Abschnitt 4.6 – Variablen und Datentypen",
     "wissenspunkt": {
       "id": "M04-datentypen",
@@ -4824,7 +4824,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein Mitarbeiter der Grevenkamp Reisedienst GmbH kann eine Webseite nicht erreichen (Browser zeigt Timeout). Der IT-Helpdesk führt Diagnose durch: 'ping 8.8.8.8' funktioniert, aber 'ping www.seite.de' schlägt fehl. Welches Problem liegt vor, und welcher nächste Befehl prüft es?",
+    "frage": "Ein Mitarbeiter der Grevenkamp Reisedienst GmbH kann eine Webseite nicht erreichen (der Browser zeigt eine Fehlermeldung). Der IT-Helpdesk führt Diagnose durch: 'ping 8.8.8.8' funktioniert, aber 'ping www.seite.de' meldet, dass der Host nicht gefunden wurde. Welches Problem liegt vor, und welcher nächste Befehl prüft es?",
     "optionen": [
       "DNS-Auflösungsproblem. Nächster Befehl: nslookup www.seite.de (oder dig www.seite.de)",
       "Eine Firewall blockiert die Webseite. Nächster Befehl: tracert www.seite.de",
@@ -4834,11 +4834,11 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "tracert zeigt den Routingpfad, nicht Firewall-Blockaden. Und die Route funktioniert (ping 8.8.8.8 geht).",
-      "Möglich, aber Diagnose ist strukturierter: ping-Fehler deutet auf Netzwerk.",
-      "ping schlägt fehl — das ist netzwerkbezogen, nicht lokal."
+      "tracert www.seite.de braucht selbst die Namensauflösung und scheitert genauso. Eine Firewall erklärt nicht, dass der Name nicht gefunden wird.",
+      "Auch der ping des Helpdesks findet den Host nicht. Ein Tippfehler im Browser erklärt das nicht.",
+      "ping 8.8.8.8 antwortet: Netzwerkkarte, IP-Adresse und Gateway des PCs arbeiten. Es fehlt nur die Namensauflösung."
     ],
-    "erklaerungKurz": "ping 8.8.8.8 geht (Internet-Zugang OK) → ping www.seite.de schlägt fehl (URL auflösbar?). Das ist ein DNS-Problem. nslookup www.seite.de zeigt, ob der DNS-Server die Domain auflösen kann.",
+    "erklaerungKurz": "ping 8.8.8.8 geht (Internet-Zugang OK) → ping www.seite.de findet den Host nicht: Der Name wird nicht aufgelöst. Das ist ein DNS-Problem. nslookup www.seite.de zeigt, ob der DNS-Server die Domain auflösen kann.",
     "erklaerungLang": "Bei „Webseite nicht erreichbar“ arbeitet man ein Diagnose-Flussdiagramm in fester Reihenfolge ab: erst Netzwerk, dann DNS, dann Zielserver.\n• ping 8.8.8.8 (Google DNS): Klappt es, ist die Internet-Anbindung grundsätzlich in Ordnung.\n• ping www.seite.de: Schlägt das fehl, ist entweder DNS schuld (Name nicht auflösbar) oder die Ziel-IP antwortet nicht.\n• nslookup www.seite.de: zeigt, ob DNS die Domain in eine IP übersetzt (z. B. 203.0.113.50). Schlägt nslookup fehl, ist der DNS-Server nicht erreichbar oder kennt die Domain nicht.\n• nslookup OK, aber ping weiterhin fehlgeschlagen: Dann antwortet die Ziel-IP nicht (Firewall der Zielseite oder Server down).\nMerke: Reihenfolge ist entscheidend – erst Netzwerk (ping), dann DNS (nslookup), dann Zielserver.",
     "verweis": "Modul 04, Abschnitt 4.5 – Netzwerk-Diagnostik und Konsolenbefehle",
     "wissenspunkt": {
@@ -4871,7 +4871,7 @@
       ],
       [
         "ping <Gateway-IP>",
-        "Prüft, ob der Default-Gateway (Router) erreichbar ist — Zugang zum LAN"
+        "Prüft, ob das Default-Gateway (Router) erreichbar ist — Zugang zum LAN"
       ],
       [
         "ping 8.8.8.8",
@@ -4889,7 +4889,7 @@
     "extra": [
       "Zeigt die ARP-Tabelle (IP → MAC) des eigenen Rechners"
     ],
-    "erklaerungKurz": "Diagnose-Kommandos strukturiert: Eigene Config → lokaler Gateway → Internet → DNS → Route.",
+    "erklaerungKurz": "Diagnose-Kommandos strukturiert: Eigene Config → lokales Gateway → Internet → DNS → Route.",
     "erklaerungLang": "Netzwerk-Troubleshooting folgt einer festen Hierarchie – von der eigenen Konfiguration nach außen.\n• ipconfig: Bin ich selbst korrekt konfiguriert?\n• ping 127.0.0.1: Funktioniert der eigene TCP/IP-Stack?\n• ping Gateway: Erreiche ich das LAN?\n• ping 8.8.8.8: Funktioniert das Internet?\n• nslookup: Kann der DNS-Server auflösen?\n• tracert: Wo genau stockt der Weg?\n• Diese Abfolge geht systematisch von Schicht 1 bis zur Namensauflösung (Schichten nach dem OSI-Modell; OSI = Open Systems Interconnection).\nMerke: Systematisch von innen nach außen prüfen spart Zeit gegenüber wildem Ausprobieren.",
     "verweis": "Modul 04, Abschnitt 4.5 – Netzwerk-Troubleshooting-Kommandos",
     "wissenspunkt": {
@@ -4915,14 +4915,14 @@
       "Er ist eindeutig pro Zeile und darf nicht leer sein (NOT NULL).",
       "Er darf leer sein, aber muss eindeutig pro Tabelle sein.",
       "Er kann mehrfach vorkommen, solange Kombinationen unterschiedlich sind.",
-      "Er ist optional; ohne Primärschlüssel funktioniert eine Tabelle auch."
+      "Er ist immer eine fortlaufende Nummer und besteht aus genau einem Feld."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "Ein Primärschlüssel darf nie leer sein: Eine Zeile ohne Schlüsselwert wäre nicht identifizierbar. NULL-Werte sind nur in Feldern erlaubt, die nicht zum Primärschlüssel gehören.",
       "Der Primärschlüssel muss eindeutig sein, nicht mehrfach.",
-      "Jede seriöse Tabelle braucht einen Primärschlüssel zur Identifikation."
+      "Eine fortlaufende Nummer ist üblich, aber keine Pflicht. Der Primärschlüssel kann auch aus mehreren Feldern bestehen."
     ],
     "erklaerungKurz": "Primärschlüssel: eindeutig + NOT NULL. Diese zwei Eigenschaften ermöglichen eindeutige Zeilenidentifikation.",
     "erklaerungLang": "Ein Primärschlüssel hat zwei Eigenschaften: Er ist eindeutig und er ist nie leer.\n• Eindeutig (UNIQUE): Keine zwei Zeilen haben denselben Primärschlüssel-Wert.\n• Nicht leer (NOT NULL): Jede Zeile muss einen Primärschlüssel haben.\n• Beispiel Mitarbeiter-Tabelle: Primärschlüssel ist die MitarbeiterID (z. B. M001, M002, ...). Ein Name könnte mehrfach vorkommen (mehrere ‚Max Müller‘), die MitarbeiterID nie.\n• Eine Zeile ohne MitarbeiterID wäre sinnlos, weil sie nicht identifizierbar ist.\n• Ein Primärschlüssel kann ein Einzelfeld sein (z. B. ID) oder zusammengesetzt (z. B. Abteilung + Mitarbeiter-Nummer). Das DBMS (Datenbank-Management-System) erzwingt beide Eigenschaften.\nMerke: Primärschlüssel = eindeutig UND nicht leer – beides zusammen.",
@@ -5731,7 +5731,7 @@
       "Frameworks sind an eine Sprache gebunden; der Unterschied liegt in der Kontrolle über den Ablauf."
     ],
     "erklaerungKurz": "Die Bibliothek ist eine Sammlung vordefinierter Funktionen, die der eigene Code aufruft. Das Framework ist ein Rahmen, der den Aufbau vorgibt und den eigenen Code aufruft.",
-    "erklaerungLang": "Der Unterschied liegt in der Richtung des Aufrufs – daran erkennt man beide sicher.\n• Bibliothek: eine Sammlung vordefinierter Funktionen, zum Beispiel math.h in C oder numpy in Python. Der eigene Code entscheidet, wann er sie aufruft.\n• Framework: ein strukturierter Rahmen für eine Anwendung, zum Beispiel Spring in Java, Django in Python oder React in JavaScript. Es gibt Aufbau und Ablauf vor und ruft den eigenen Code an den dafür vorgesehenen Stellen auf.\n• Praktische Folge: Eine Bibliothek lässt sich leicht austauschen, ein Framework prägt die ganze Anwendung.\n• Beide sparen Arbeit, weil man Bewährtes nicht neu schreibt.\nMerke: Die Bibliothek rufst du auf, das Framework ruft dich auf.",
+    "erklaerungLang": "Der Unterschied liegt in der Richtung des Aufrufs – daran erkennt man beide sicher.\n• Bibliothek: eine Sammlung vordefinierter Funktionen, zum Beispiel math.h in C oder numpy in Python. Der eigene Code entscheidet, wann er sie aufruft.\n• Framework: ein strukturierter Rahmen für eine Anwendung, zum Beispiel Spring in Java, Django in Python oder Angular in TypeScript. Es gibt Aufbau und Ablauf vor und ruft den eigenen Code an den dafür vorgesehenen Stellen auf.\n• Praktische Folge: Eine Bibliothek lässt sich leicht austauschen, ein Framework prägt die ganze Anwendung.\n• Beide sparen Arbeit, weil man Bewährtes nicht neu schreibt.\nMerke: Die Bibliothek rufst du auf, das Framework ruft dich auf.",
     "verweis": "Modul 04, Abschnitt 4.6: Bibliotheken und Frameworks",
     "wissenspunkt": {
       "id": "M04-entwicklungswerkzeuge",
@@ -5782,7 +5782,7 @@
       }
     ],
     "erklaerungKurz": "Bibliothek = Sammlung von Funktionen, Framework = Rahmen für die Anwendung, Binden (Linken) = Zusammenfügen zur ausführbaren Datei.",
-    "erklaerungLang": "Die drei Lücken bilden die Begriffe ab, die der Prüfungskatalog unter den Merkmalen von Programmiersprachen aufführt.\n• Bibliothek: vordefinierte Funktionen zum Aufrufen, zum Beispiel math.h in C oder numpy in Python.\n• Framework: gibt Aufbau und Ablauf einer Anwendung vor und ruft den eigenen Code auf – Spring, Django, React.\n• Binden, auch Linken genannt: der Schritt nach dem Übersetzen, der Objektdateien und Bibliotheken zu einer ausführbaren Datei verbindet.\n• Übersetzen macht der Compiler, Interpretieren der Interpreter, Debuggen der Debugger – drei andere Werkzeuge, drei andere Aufgaben.\nMerke: Erst übersetzen, dann binden – und die Bibliothek kommt beim Binden dazu.",
+    "erklaerungLang": "Die drei Lücken bilden die Begriffe ab, die der Prüfungskatalog unter den Merkmalen von Programmiersprachen aufführt.\n• Bibliothek: vordefinierte Funktionen zum Aufrufen, zum Beispiel math.h in C oder numpy in Python.\n• Framework: gibt Aufbau und Ablauf einer Anwendung vor und ruft den eigenen Code auf – Spring, Django, Angular.\n• Binden, auch Linken genannt: der Schritt nach dem Übersetzen, der Objektdateien und Bibliotheken zu einer ausführbaren Datei verbindet.\n• Übersetzen macht der Compiler, Interpretieren der Interpreter, Debuggen der Debugger – drei andere Werkzeuge, drei andere Aufgaben.\nMerke: Erst übersetzen, dann binden – und die Bibliothek kommt beim Binden dazu.",
     "verweis": "Modul 04, Abschnitt 4.6: Bibliotheken, Frameworks sowie Compiler und Linker",
     "wissenspunkt": {
       "id": "M04-entwicklungswerkzeuge",
@@ -6291,7 +6291,8 @@
       {
         "prompt": "Lass dir alle gesetzten Kurznamen anzeigen.",
         "akzeptiert": [
-          "alias"
+          "alias",
+          "alias -p"
         ]
       },
       {
@@ -6779,7 +6780,7 @@
       "Mehrere Primärschlüssel in einer Tabelle sind nicht möglich; es gibt nur einen PK.",
       "Eine Sicht ist eine virtuelle Tabelle, kein Mittel zur Umsetzung von m:n-Beziehungen."
     ],
-    "erklaerungKurz": "m:n-Beziehungen werden durch eine Zwischentabelle (Junction Table) realisiert, die je ein Fremdschlüssel-Paar der beiden Ursprungstabellen enthält.",
+    "erklaerungKurz": "m:n-Beziehungen werden durch eine Zwischentabelle (Junction Table) realisiert, die zwei Fremdschlüssel enthält, je einen auf jede der beiden Ursprungstabellen.",
     "erklaerungLang": "Eine m:n-Beziehung wird über eine Zwischentabelle mit zwei Fremdschlüsseln realisiert.\n• Produkt und Bestellung stehen in einer m:n-Beziehung: Eine Bestellung kann mehrere Produkte enthalten, ein Produkt kann in mehreren Bestellungen vorkommen.\n• Direkt darstellbar ist das nicht, deshalb kommt eine Zwischentabelle dazu (z. B. BestellungProdukt).\n• Sie enthält zwei Fremdschlüssel: FK_BestellungID und FK_ProduktID (FK = Foreign Key, Fremdschlüssel).\n• Diese Tabelle kann auch zusätzliche Attribute tragen, z. B. Menge oder Preis.\nMerke: Jede m:n-Beziehung wird beim Überführen ins relationale Modell über eine Zwischentabelle in zwei 1:n-Beziehungen zerlegt – das ist Pflicht, nicht Kür.",
     "verweis": "Modul 04, Abschnitt 4.8 – m:n-Beziehungen und Normalisierung",
     "wissenspunkt": {
@@ -6800,8 +6801,8 @@
     "gebiet": "B1",
     "typ": "freitext",
     "schwierigkeit": 3,
-    "frage": "Für die Kettwig Formenbau GmbH wird ein ER-Modell erstellt. Beschreiben Sie die Kardinalität zwischen den Tabellen Mitarbeiter und Projekt. Begründen Sie Ihre Antwort.",
-    "musterloesung": "Die Kardinalität ist m:n (viele-zu-vielen). Begründung: Ein Mitarbeiter kann in mehreren Projekten (parallel oder zeitlich versetzt) arbeiten, und ein Projekt hat mehrere Mitarbeiter arbeiten dran. Eine 1:n- oder 1:1-Beziehung wäre unrealistisch. In der Datenbank wird dies mit einer Zwischentabelle (z. B. MitarbeiterProjekt) mit FK auf beide Tabellen umgesetzt. Optional: Die Zwischentabelle könnte zusätzliche Attribute haben wie Funktion oder Arbeitsstunden.",
+    "frage": "Für die Kettwig Formenbau GmbH wird ein ER-Modell erstellt. Ein Mitarbeiter kann an mehreren Projekten arbeiten, und an jedem Projekt können mehrere Mitarbeiter arbeiten. Nennen und begründen Sie die Kardinalität zwischen Mitarbeiter und Projekt. Beschreiben Sie auch, wie die Beziehung in der relationalen Datenbank umgesetzt wird.",
+    "musterloesung": "Die Kardinalität ist m:n (viele-zu-vielen). Begründung: Ein Mitarbeiter kann in mehreren Projekten (parallel oder zeitlich versetzt) arbeiten, und an einem Projekt arbeiten mehrere Mitarbeiter. Eine 1:n- oder 1:1-Beziehung wäre unrealistisch. In der Datenbank wird dies mit einer Zwischentabelle (z. B. MitarbeiterProjekt) mit FK auf beide Tabellen umgesetzt. Optional: Die Zwischentabelle könnte zusätzliche Attribute haben wie Funktion oder Arbeitsstunden.",
     "erklaerungKurz": "Mitarbeiter–Projekt ist m:n: viele Mitarbeiter arbeiten an vielen Projekten.",
     "erklaerungLang": "Mitarbeiter und Projekt stehen in einer m:n-Beziehung, die über eine Zwischentabelle abgebildet wird.\n• Realistisches Szenario bei Kettwig: Mitarbeiter Max arbeitet in Projekt A (CNC-Programmierung) und parallel in Projekt B (Qualitätskontrolle). CNC = Computerized Numerical Control, rechnergestützte Maschinensteuerung.\n• Gleichzeitig hat Projekt A die Mitarbeiter Max, Petra und Klaus.\n• Beides zusammen ist eindeutig m:n, keine 1:n.\n• Umsetzung: Tabelle MitarbeiterProjekt mit MitarbeiterID (FK = Foreign Key, Fremdschlüssel), ProjektID (FK), ggf. Rolle/Funktion, ggf. Stundenanzahl.\nMerke: Die Zwischentabelle erlaubt flexible Zuordnungen ohne Datenredundanz.",
     "verweis": "Modul 04, Abschnitt 4.8 – ER-Modell für komplexe Szenarien",
@@ -7325,9 +7326,9 @@
     "frage": "Welcher Befehl zeigt die aktuelle IP-Konfiguration eines Rechners an?",
     "optionen": [
       "ipconfig (Windows) / ifconfig (Linux)",
-      "ping 127.0.0.1 (Loopback-Test)",
-      "route print (Anzeige der Routing-Tabelle)",
-      "arp -a (IP-MAC-Zuordnung)"
+      "ping 127.0.0.1 (Windows und Linux)",
+      "route print (Windows) / ip route (Linux)",
+      "arp -a (Windows) / ip neigh (Linux)"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -7336,8 +7337,8 @@
       "route print zeigt die Routing-Tabelle, nicht die IP-Konfiguration.",
       "arp -a zeigt die ARP-Tabelle (MAC-Adress-Zuordnung), nicht die eigene IP."
     ],
-    "erklaerungKurz": "ipconfig (Windows) und ifconfig (Linux) zeigen für jeden Netzwerk-Adapter: IP-Adresse, Subnetzmaske, Gateway, DHCP-Status, MAC-Adresse.",
-    "erklaerungLang": "ipconfig (Windows) und ifconfig (Linux) zeigen die IP-Konfiguration eines Rechners.\n• ipconfig (Windows): alle Netzwerkadapter mit IP-Konfiguration (IPv4 und IPv6), DHCP-Status und Lease-Zeit; mit ipconfig /all zusätzlich DNS, DHCP-Server usw.\n• ifconfig (Linux): zeigt ähnlich alle Schnittstellen; modern: ip addr show (neuere Linux-Systeme).\n• Beide sind essenziell für die Netzwerk-Fehlersuche (Schritt 1: Hat der Rechner überhaupt eine IP?).\nMerke: ipconfig/ifconfig zeigen zuerst, ob überhaupt eine gültige IP vorhanden ist.",
+    "erklaerungKurz": "ipconfig (Windows) und ifconfig (Linux) zeigen für jeden Netzwerk-Adapter: IP-Adresse und Subnetzmaske; ipconfig zusätzlich das Gateway, ifconfig die MAC-Adresse. Unter Windows zeigt erst ipconfig /all MAC-Adresse, DHCP-Status, DNS-Server und Lease-Zeit.",
+    "erklaerungLang": "ipconfig (Windows) und ifconfig (Linux) zeigen die IP-Konfiguration eines Rechners.\n• ipconfig (Windows): alle Netzwerkadapter mit IP-Adresse (IPv4 und IPv6), Subnetzmaske und Gateway; mit ipconfig /all zusätzlich MAC-Adresse, DNS, DHCP-Server und Lease-Zeit.\n• ifconfig (Linux): zeigt ähnlich alle Schnittstellen; modern: ip addr show (neuere Linux-Systeme).\n• Beide sind essenziell für die Netzwerk-Fehlersuche (Schritt 1: Hat der Rechner überhaupt eine IP?).\nMerke: ipconfig/ifconfig zeigen zuerst, ob überhaupt eine gültige IP vorhanden ist.",
     "verweis": "Modul 04, Abschnitt 4.5: Konsolenbefehle für Netzwerk-Diagnose",
     "wissenspunkt": {
       "id": "M04-netzbefehle",
@@ -7520,14 +7521,14 @@
     "gebiet": "A3",
     "typ": "mehrfach",
     "schwierigkeit": 2,
-    "frage": "Welche der folgenden IPv4-Adressbereiche sind nach RFC 1918 private (nicht öffentliche) Adressen? (Mehrere Antworten richtig)",
+    "frage": "Welche der folgenden IPv4-Adressbereiche sind nach RFC 1918 private Adressen? (Mehrere Antworten richtig)",
     "optionen": [
       "10.0.0.0 – 10.255.255.255 (10.0.0.0/8)",
       "172.16.0.0 – 172.31.255.255 (172.16.0.0/12)",
       "192.168.0.0 – 192.168.255.255 (192.168.0.0/16)",
-      "8.8.8.8 – 8.8.8.255 (öffentlicher DNS-Dienst)",
-      "127.0.0.0 – 127.255.255.255 (Loopback-Bereich)",
-      "169.254.0.0 – 169.254.255.255 (Link-Local, APIPA)"
+      "8.8.8.0 – 8.8.8.255 (8.8.8.0/24)",
+      "127.0.0.0 – 127.255.255.255 (127.0.0.0/8)",
+      "169.254.0.0 – 169.254.255.255 (169.254.0.0/16, Link-Local)"
     ],
     "loesungIndizes": [
       0,
@@ -7535,13 +7536,13 @@
       2
     ],
     "erklaerungKurz": "RFC 1918 definiert drei private IPv4-Bereiche: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16. Sie dürfen nicht ins Internet geroutet werden.",
-    "erklaerungLang": "Private IPv4-Adressen nach RFC 1918 sind für interne Netzwerke reserviert und dürfen im öffentlichen Internet nicht verwendet werden.\n• Router im Internet filtern diese Adressen automatisch heraus.\n• Die drei Bereiche bieten unterschiedliche Größen: 10.0.0.0/8 für große Netzwerke (16 Mio. Adressen), 172.16.0.0/12 für mittlere (1.048.576 Adressen), 192.168.0.0/16 für kleine (65.536).\n• Loopback (127.x) und Link-Local (169.254.x) sind spezielle Bereiche, aber keine privaten Adressen im RFC-1918-Sinne.\nMerke: Drei private Bereiche (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16); Loopback und Link-Local gehören nicht dazu.",
+    "erklaerungLang": "Private IPv4-Adressen nach RFC 1918 sind für interne Netzwerke reserviert und dürfen im öffentlichen Internet nicht verwendet werden.\n• Sie werden im Internet nicht geroutet.\n• Die drei Bereiche bieten unterschiedliche Größen: 10.0.0.0/8 für große Netzwerke (16 Mio. Adressen), 172.16.0.0/12 für mittlere (1.048.576 Adressen), 192.168.0.0/16 für kleine (65.536).\n• Loopback (127.x) und Link-Local (169.254.x) sind spezielle Bereiche, aber keine privaten Adressen im RFC-1918-Sinne.\nMerke: Drei private Bereiche (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16); Loopback und Link-Local gehören nicht dazu.",
     "verweis": "Modul 04, Abschnitt 4.1 – IP-Adressierung und RFC 1918",
     "distraktorErklaerungen": [
       "",
       "",
       "",
-      "8.8.8.8 ist eine öffentliche Adresse (Google DNS), kein privater RFC-1918-Bereich.",
+      "8.8.8.0/24 ist ein öffentlicher Bereich (darin liegt der DNS-Dienst 8.8.8.8 von Google), kein RFC-1918-Bereich.",
       "127.0.0.0/8 ist der Loopback-Bereich (localhost), kein RFC-1918-Bereich.",
       "169.254.0.0/16 ist der Link-Local-Bereich (APIPA, RFC 3927), nicht Teil von RFC 1918."
     ],
@@ -7569,7 +7570,7 @@
       "Mitteilung von Gateway-Adresse und Routing-Informationen",
       "Bereitstellung von DNS-Server-Adressen",
       "Verschlüsselung aller Netzwerk-Kommunikation",
-      "Zuteilung von Leasingdauer (wie lange die Adresse gültig ist)",
+      "Festlegung der Lease-Dauer (wie lange die Adresse gültig ist)",
       "Automatische Aktualisierung von Firewall-Regeln"
     ],
     "loesungIndizes": [
@@ -7578,8 +7579,8 @@
       2,
       4
     ],
-    "erklaerungKurz": "DHCP vergibt IP-Adressen, Gateway, DNS und Leasingdauer. Verschlüsselung und Firewall-Updates gehören nicht dazu.",
-    "erklaerungLang": "DHCP (Dynamic Host Configuration Protocol) automatisiert die Konfiguration der Clients im Netzwerk.\n• Der DHCP-Server teilt mit: IP-Adresse aus einem Pool, Subnetzmaske, Gateway/Default-Router und DNS-Server.\n• Die Leasingdauer bestimmt, wie lange die Zuweisung gültig ist (z. B. 24 Stunden).\n• Nach Ablauf muss der Client neu anfragen oder die Lease verlängern.\n• Ohne DHCP müsste man alle Adressen manuell konfigurieren — sehr fehleranfällig.\nMerke: DHCP vergibt IP, Maske, Gateway und DNS automatisch für eine begrenzte Leasingdauer.",
+    "erklaerungKurz": "DHCP vergibt IP-Adressen, Gateway, DNS und Lease-Dauer. Verschlüsselung und Firewall-Updates gehören nicht dazu.",
+    "erklaerungLang": "DHCP (Dynamic Host Configuration Protocol) automatisiert die Konfiguration der Clients im Netzwerk.\n• Der DHCP-Server teilt mit: IP-Adresse aus einem Pool, Subnetzmaske, Gateway/Default-Router und DNS-Server.\n• Die Lease-Dauer bestimmt, wie lange die Zuweisung gültig ist (z. B. 24 Stunden).\n• Vor Ablauf verlängert der Client die Lease; läuft sie ab, muss er neu anfragen.\n• Ohne DHCP müsste man alle Adressen manuell konfigurieren — sehr fehleranfällig.\nMerke: DHCP vergibt IP, Maske, Gateway und DNS automatisch für eine begrenzte Lease-Dauer.",
     "verweis": "Modul 04, Abschnitt 4.5 – DHCP und Netzwerkdienste",
     "distraktorErklaerungen": [
       "",
@@ -7926,7 +7927,7 @@
     "gebiet": "A3",
     "typ": "fehlersuche",
     "schwierigkeit": 3,
-    "frage": "Das Pseudocode-Snippet soll die Variable 'ergebnis' solange erhöhen, bis sie den Wert 10 erreicht. Der Code soll dann beenden. Klicke die fehlerhafte Zeile an.",
+    "frage": "Das Pseudocode-Snippet soll die Variable 'ergebnis' so lange erhöhen, bis sie den Wert 10 erreicht. Danach soll das Programm enden. Klicke die fehlerhafte Zeile an.",
     "zeilen": [
       "ergebnis = 0",
       "SOLANGE ergebnis != 10 TUE",
@@ -7964,7 +7965,7 @@
       "cat interfaces"
     ],
     "fehlerZeile": 2,
-    "erklaerungKurz": "Der ping-Befehl auf Linux verwendet die Option '-c' für die Anzahl der Pakete, nicht '-n'. Die Option '-n' ist Windows-spezifisch.",
+    "erklaerungKurz": "Der ping-Befehl auf Linux verwendet die Option '-c' für die Anzahl der Pakete, nicht '-n'. Unter Linux bedeutet '-n' nur „Adressen als Zahlen ausgeben“ und nimmt keine Anzahl; die 4 wird dann nicht als Anzahl gelesen.",
     "erklaerungLang": "Der Fehler ist die Plattform: 'ping' zählt die Pakete unter Linux und Windows mit unterschiedlichen Optionen.\n• Linux/Unix: 'ping -c' (count) gibt die Anzahl der Pakete an, z. B. 'ping -c 4 8.8.8.8'.\n• Windows: dafür 'ping -n', z. B. 'ping -n 4 8.8.8.8'.\n• 'ping -n 4 8.8.8.8' funktioniert auf Windows, ist auf Linux-Systemen aber falsch.\n• Korrekt für Linux ist: 'ping -c 4 8.8.8.8'.\nMerke: Paketanzahl bei ping – Linux mit -c, Windows mit -n.",
     "verweis": "Modul 04, Abschnitt 4.5 – Linux-Konsolenbefehle und Netzwerk-Diagnose",
     "wissenspunkt": {
@@ -8019,7 +8020,7 @@
       "Netzwerk: 192.168.1.0/24",
       "Anzahl Subnetze: 8",
       "Benötigte Bits: 3 (2^3 = 8)",
-      "Neuer Präfix: /24 + 3 = /27",
+      "Neues Präfix: /24 + 3 = /27",
       "Subnetzmaske: 255.255.255.128"
     ],
     "fehlerZeile": 4,
@@ -9026,7 +9027,7 @@
     "frage": "Ein Einkaufsprozess beginnt mit dem Startknoten und der Aktion „Bestellung erfassen“ (vorgegeben). Danach gilt: Ist der Betrag größer als 500 €, muss eine Freigabe eingeholt werden, sonst nicht. Anschließend werden gleichzeitig die Bestellung gesendet und das Budget gebucht. Danach endet der Prozess. Ergänze das UML-Aktivitätsdiagramm (Entscheidung mit Bedingungen, Zusammenführung, Teilung, Synchronisation, Endknoten).",
     "palette": "aktivitaet",
     "erklaerungKurz": "Entscheidung nach dem Erfassen: [Betrag > 500 €] → Freigabe einholen, [sonst] direkt weiter; beide Wege laufen in einer Zusammenführung zusammen. Teilung: Bestellung senden und Budget buchen parallel, Synchronisation, Endknoten.",
-    "erklaerungLang": "Das UML-Aktivitätsdiagramm beschreibt den Ablauf eines Prozesses, auch mit Bedingungen und parallelen Zweigen.\n• Entscheidung (Raute) nach „Bestellung erfassen“: Die ausgehenden Pfeile tragen Bedingungen in eckigen Klammern, hier [Betrag > 500 €] zur Aktion „Freigabe einholen“ und [sonst] direkt weiter.\n• Zusammenführung (Raute mit mehreren Eingängen, einem Ausgang): Beide Wege laufen wieder zu einem Ablauf zusammen; sie wartet nicht auf alle Eingänge, es genügt der eine, der tatsächlich ankommt.\n• Teilung (Fork, dicker Balken): Ab hier laufen „Bestellung senden“ und „Budget buchen“ gleichzeitig.\n• Synchronisation (Join, dicker Balken): Der Ablauf geht erst weiter, wenn BEIDE parallelen Zweige fertig sind; danach folgt der Endknoten (⊚).\nMerke: Raute = entweder/oder (Entscheidung, Zusammenführung); Balken = gleichzeitig (Teilung, Synchronisation).",
+    "erklaerungLang": "Das UML-Aktivitätsdiagramm beschreibt den Ablauf eines Prozesses, auch mit Bedingungen und parallelen Zweigen.\n• Entscheidung (Raute) nach „Bestellung erfassen“: Die ausgehenden Pfeile tragen Bedingungen in eckigen Klammern, hier [Betrag > 500 €] zur Aktion „Freigabe einholen“ und [sonst] direkt weiter.\n• Zusammenführung (Raute mit mehreren Eingängen, einem Ausgang): Beide Wege laufen wieder zu einem Ablauf zusammen; sie wartet nicht auf alle Eingänge, es genügt der eine, der tatsächlich ankommt.\n• Teilung (Fork, dicker Balken): Ab hier laufen „Bestellung senden“ und „Budget buchen“ gleichzeitig.\n• Synchronisation (Join, dicker Balken): Der Ablauf geht erst weiter, wenn BEIDE parallelen Zweige fertig sind; danach folgt der Endknoten (◉).\nMerke: Raute = entweder/oder (Entscheidung, Zusammenführung); Balken = gleichzeitig (Teilung, Synchronisation).",
     "verweis": "Modul 04, Abschnitt 4.7: Aktivitätsdiagramm",
     "wichtigkeit": {
       "ap1": 3,
