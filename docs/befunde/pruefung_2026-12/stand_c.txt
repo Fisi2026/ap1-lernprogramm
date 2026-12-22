@@ -3,7 +3,7 @@ UP1	Technik	fertig	1	Offene Update-PRs 135, 136, 137 auf dem Zweig nachbilden (L
 BW1	Bewertung	fertig	1	Zweiter Testsatz mit 40 anderen Fragen, heutige Bewertung daran messen	Neue Fragen: 36 % zu streng, 40 % der falschen Aussagen und 18 % Wortsalat anerkannt; B3-Gewinn gilt nur für die 40 ergänzten Fragen
 BR3	Bewertung	fertig	2	Vollpruefung geschlossene Typen: Teilpunkte, Folgefehler, Abzug, Rundung je Typ gegen BEWERTUNG.md	16 Typen gemessen, 4 Fehler behoben (Kreuztabelle, Reihenfolge, Struktogramm, Klassendiagramm), 3 Ermessensfragen in offen.md
 BR4	Bewertung	fertig	1	Vollpruefung offene Typen und Zahleneingaben, dazu Simulation: Punkte, Note, Rundung	12 Typen und Simulation gemessen, 4 Fehler behoben (Zahl mit Einheit, Folgefehler, falsche Einheit, Gleichheitszeichen), 2 Fragen in offen.md; offene Antworten weiter zu streng (BR6)
-BR5	Bewertung	offen	1	Verfahren im Vergleich auf beiden Testsaetzen messen, auch KI-Urteil per Subagent (Abschnitt 9)	-
+BR5	Bewertung	fertig	1	Verfahren im Vergleich auf beiden Testsaetzen messen, auch KI-Urteil per Subagent (Abschnitt 9)	11 Verfahren an 560 Antworten gemessen: ohne Netz bringt keine Regel klaren Gewinn (heute 20 % zu streng, 31 % falsche Aussagen anerkannt); KI Haiku 0 % und 2 %, Sonnet 0 % und 0 %, aber Obergrenze
 BR6	Bewertung	offen	0	Bestes Verfahren ohne Netz und Kosten einbauen, auch falsche Aussagen mit richtigen Fachwoertern erkennen	-
 BR7	Bewertung	offen	0	Testpruefungen 1 bis 3: schwacher, mittlerer, starker Pruefling; App gegen Pruefer; dabei Abbruch, Neuladen, Zeitablauf	-
 BR8	Bewertung	offen	0	Testpruefungen 4 bis 6, ebenso; Abweichungen beheben und nachmessen	-
