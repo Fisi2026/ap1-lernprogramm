@@ -879,7 +879,7 @@
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
     "typ": "mc",
-    "schwierigkeit": 4,
+    "schwierigkeit": 3,
     "frage": "Ein Auszubildender der Ziegenhainer Softwarewerkstatt GmbH schreibt folgenden Pseudocode, um alle 10 Messwerte eines Sensor-Arrays A auszugeben (das Array A hat die gültigen Indizes 0 bis 9):\n\ni = 0\nSOLANGE i <= 10 TUN\n    Ausgabe: A[i]\n    i = i + 1\nENDE SOLANGE\n\nWelche Aussage zum tatsächlichen Verhalten dieses Programms trifft zu?",
     "optionen": [
       "Das Programm gibt alle zehn Werte korrekt aus und terminiert danach ordnungsgemäß, weil die Bedingung i <= 10 den Abbruch genau nach dem zehnten gelesenen Wert sicherstellt und der Zähler bereits bei 0 und nicht erst bei 1 zu zählen beginnt.",

@@ -1807,7 +1807,7 @@
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "mc",
-    "schwierigkeit": 4,
+    "schwierigkeit": 2,
     "frage": "Für eine Datenbank mit sehr vielen Schreibzugriffen soll zwischen RAID 5 und RAID 10 gewählt werden. Welche Begründung spricht für RAID 10?",
     "optionen": [
       "Es muss beim Schreiben keine Parität berechnen und baut nach einem Ausfall schneller neu auf",
@@ -2338,7 +2338,7 @@
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "mc",
-    "schwierigkeit": 4,
+    "schwierigkeit": 3,
     "frage": "Ein RAID 5 aus vier Platten soll durch ein RAID 6 aus denselben vier Platten ersetzt werden. Welche Folge ist richtig?",
     "optionen": [
       "Die Nettokapazität sinkt von 75 % auf 50 %, dafür sind zwei Ausfälle verkraftbar",
@@ -2493,7 +2493,7 @@
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
     "typ": "kreuztabelle",
-    "schwierigkeit": 4,
+    "schwierigkeit": 2,
     "frage": "Kreuze an, welche Aussagen auf die jeweilige Sicherungsart zutreffen.",
     "zeilen": [
       "Sichert bei jedem Lauf den vollständigen Datenbestand",
@@ -2605,7 +2605,7 @@
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "mc",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Was zeichnet eine Next-Generation Firewall (NGFW) gegenüber einem einfachen Paketfilter aus?",
     "optionen": [
       "Sie erkennt Anwendungen und bringt oft ein integriertes IPS mit",
@@ -2640,7 +2640,7 @@
     "thema": "IDS/IPS",
     "gebiet": "B2",
     "typ": "mc",
-    "schwierigkeit": 4,
+    "schwierigkeit": 2,
     "frage": "Ein IPS blockiert nach einem Signatur-Update plötzlich die Verbindungen der Buchhaltungssoftware. Was ist die angemessene Reaktion?",
     "optionen": [
       "Den Fehlalarm prüfen und gezielt eine Ausnahme für diesen Verkehr anlegen",
@@ -2750,7 +2750,7 @@
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "mc",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Auf welchem Prinzip beruht die Parität bei RAID 5, mit der Daten einer ausgefallenen Platte berechnet werden?",
     "optionen": [
       "Auf einer XOR-Verknüpfung der Datenblöcke",
@@ -2785,7 +2785,7 @@
     "thema": "RAID-Systeme",
     "gebiet": "B2",
     "typ": "mc",
-    "schwierigkeit": 4,
+    "schwierigkeit": 2,
     "frage": "Ein NAS mit RAID 5 aus vier gleich alten Platten derselben Charge meldet einen Plattenausfall. Warum ist gerade jetzt besondere Eile geboten?",
     "optionen": [
       "Der Rebuild belastet die gleich alten Platten stark, ein zweiter Ausfall wird wahrscheinlicher",
@@ -4208,7 +4208,7 @@
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
     "typ": "mc",
-    "schwierigkeit": 4,
+    "schwierigkeit": 2,
     "frage": "Auf einem Server der Wiedenbrück Rechenzentrum AG laufen 30 Anwendungen mit normalem Schutzbedarf (z. B. Office, E-Mail, Dateifreigabe). Wie wirkt sich dies auf den Gesamtschutzbedarf des Servers aus?",
     "optionen": [
       "Kumulationseffekt: Der Gesamtschutzbedarf kann auf „Hoch“ ansteigen",
@@ -5184,7 +5184,7 @@
     "thema": "BSI-Grundschutz & Schutzbedarf",
     "gebiet": "A3",
     "typ": "mehrfach",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "frage": "Für welche Arten von Objekten wird nach BSI IT-Grundschutz ein Schutzbedarf festgestellt? (Mehrfachauswahl)",
     "optionen": [
       "Anwendungen, zum Beispiel die Warenwirtschaft",

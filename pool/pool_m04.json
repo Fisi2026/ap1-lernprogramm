@@ -6443,7 +6443,7 @@
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
     "typ": "dropdown",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Das Lastenheft wird vom ___ erstellt und beantwortet die Frage ___. Das Pflichtenheft wird vom ___ erstellt und beschreibt die ___ Umsetzung.",
     "luecken": [
       {
@@ -6714,7 +6714,7 @@
     "thema": "ER-Modell & Datenbanken",
     "gebiet": "B1",
     "typ": "dropdown",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Im ER-Modell ist der ___ der eindeutige Schlüssel einer Tabelle. Ein ___ ist ein Schlüssel einer anderen Tabelle und stellt die Beziehung her. Die Beziehung Kunde–Bestellung ist ___ .",
     "luecken": [
       {
@@ -6765,7 +6765,7 @@
     "thema": "ER-Modell & Datenbanken",
     "gebiet": "B1",
     "typ": "mc",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Eine m:n-Beziehung zwischen Produkt und Bestellung wird in einer relationalen Datenbank mithilfe von _____ realisiert.",
     "optionen": [
       "einer Zwischentabelle",
@@ -6995,7 +6995,7 @@
     "thema": "WLAN & VPN",
     "gebiet": "A3",
     "typ": "dropdown",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Ein VPN stellt einen verschlüsselten ___ zwischen Client und Server her und ermöglicht dem Client, als ___ des VPN-Netzes zu agieren. Ein Site-to-Site-VPN verbindet zwei ___.",
     "luecken": [
       {
@@ -7236,7 +7236,7 @@
     "thema": "DHCP & Netzwerkdienste",
     "gebiet": "A3",
     "typ": "dropdown",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "frage": "Wenn die DHCP-Lease eines Clients abläuft und kein DHCP-Server auf die Erneuerung antwortet, erhält der Client automatisch eine ___ -Adresse aus dem Bereich ___. Diese Adresse ermöglicht ___ Kommunikation im selben Netzsegment.",
     "luecken": [
       {
@@ -7357,7 +7357,7 @@
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
     "typ": "dropdown",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Um zu überprüfen, ob ein Server 192.168.1.100 erreichbar ist, nutzt man ___. Um die Route zu diesem Server zu sehen, nutzt man ___. Um Hostnamen in IPs aufzulösen, nutzt man ___.",
     "luecken": [
       {
@@ -7692,7 +7692,7 @@
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
     "typ": "dropdown",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Das ___ wird vom Auftraggeber geschrieben und beschreibt seine Anforderungen aus Kundensicht. Das ___ wird vom Auftragnehmer erstellt und konkretisiert die ___ Umsetzung mit technischen Details.",
     "luecken": [
       {
@@ -7795,7 +7795,7 @@
     "gebiet": "A3",
     "typ": "bild",
     "unterTyp": "mc",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Das UML-Klassendiagramm zeigt, dass die Klasse 'Auto' von der Klasse 'Fahrzeug' erbt. Was bedeutet diese Vererbungsbeziehung?",
     "svg": "<svg viewBox='0 0 460 220' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11'>\n<defs>\n<style>\n.class-box {fill: #E8F5E9; stroke: #1B5E20; stroke-width: 2;}\n.class-title {font-weight: bold; text-anchor: middle; font-size: 12px;}\n.attribute {text-anchor: start; font-size: 10px;}\n.separator {stroke: #1B5E20; stroke-width: 1;}\n.inheritance-arrow {stroke: #333; stroke-width: 2; fill: none; marker-end: url(#triangle-open);}\n.composition-line {stroke: #E74C3C; stroke-width: 2;}\n.title {font-weight: bold; font-size: 13px; text-anchor: middle;}\n</style>\n<marker id='triangle-open' markerWidth='10' markerHeight='10' refX='9' refY='3' orient='auto'>\n<polygon points='0 0, 10 3, 0 6' fill='#fff' stroke='#333' stroke-width='1.6'/>\n</marker>\n<marker id='diamond' markerWidth='10' markerHeight='10' refX='9' refY='3' orient='auto'>\n<polygon points='5 0, 10 5, 5 10, 0 5' fill='#E74C3C' stroke='#333' stroke-width='1'/>\n</marker>\n</defs>\n<text class='title' x='230' y='25'>UML-Klassendiagramm: Fahrzeug und Auto</text>\n<rect class='class-box' x='20' y='80' width='140' height='120'/>\n<text class='class-title' x='90' y='105'>Fahrzeug</text>\n<line class='separator' x1='20' y1='115' x2='160' y2='115'/>\n<text class='attribute' x='30' y='130'>- marke: String</text>\n<text class='attribute' x='30' y='145'>- baujahr: int</text>\n<line class='separator' x1='20' y1='155' x2='160' y2='155'/>\n<text class='attribute' x='30' y='170'>+ start(): void</text>\n<text class='attribute' x='30' y='185'>+ stop(): void</text>\n<rect class='class-box' x='300' y='80' width='140' height='120'/>\n<text class='class-title' x='370' y='105'>Auto</text>\n<line class='separator' x1='300' y1='115' x2='440' y2='115'/>\n<text class='attribute' x='310' y='130'>- tueren: int</text>\n<text class='attribute' x='310' y='145'>- motor: String</text>\n<line class='separator' x1='300' y1='155' x2='440' y2='155'/>\n<text class='attribute' x='310' y='170'>+ oeffneTuer(): void</text>\n<line class='inheritance-arrow' x1='300' y1='140' x2='160' y2='140'/>\n<text x='205' y='130' font-size='10' fill='#555'>erbt von</text>\n</svg>",
     "optionen": [
@@ -7832,7 +7832,7 @@
     "gebiet": "B1",
     "typ": "bild",
     "unterTyp": "mc",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Welche Kardinalität wird in diesem ER-Diagramm für die Beziehung zwischen Kunde und Bestellung dargestellt?",
     "svg": "<svg viewBox='0 0 460 260' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11'>\n<defs>\n<style>\n.entity {fill: #FFF9C4; stroke: #F57F17; stroke-width: 2;}\n.relationship {fill: #E1BEE7; stroke: #6A1B9A; stroke-width: 2;}\n.label {text-anchor: middle; dominant-baseline: middle; font-weight: bold; font-size: 12px;}\n.attribute {text-anchor: middle; font-size: 10px; fill: #333;}\n.cardinality {text-anchor: middle; font-size: 12px; font-weight: bold; fill: #C62828;}\n.title {font-weight: bold; font-size: 13px; text-anchor: middle;}\n.connection {stroke: #333; stroke-width: 1.5;}\n</style>\n</defs>\n<text class='title' x='230' y='25'>ER-Diagramm: Kunde und Bestellung</text>\n<rect class='entity' x='25' y='100' width='130' height='80'/>\n<text class='label' x='90' y='130'>Kunde</text>\n<text class='attribute' x='90' y='150'>KundenID</text>\n<text class='attribute' x='90' y='165'>Name</text>\n<polygon points='230,105 265,140 230,175 195,140' class='relationship'/>\n<text class='label' x='230' y='145'>hat</text>\n<rect class='entity' x='305' y='100' width='120' height='80'/>\n<text class='label' x='365' y='130'>Bestellung</text>\n<text class='attribute' x='365' y='150'>BestellID</text>\n<text class='attribute' x='365' y='165'>Datum</text>\n<line class='connection' x1='155' y1='140' x2='195' y2='140'/>\n<text class='cardinality' x='164.2' y='125'>1</text>\n<line class='connection' x1='265' y1='140' x2='305' y2='140'/>\n<text class='cardinality' x='289.6' y='125'>n</text>\n<text x='230' y='230' font-size='10' text-anchor='middle' fill='#333'>Welche Kardinalität zeigt diese Beziehung?</text>\n</svg>",
     "optionen": [
@@ -8044,7 +8044,7 @@
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
     "typ": "fehlersuche",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "frage": "Das Pseudocode-Snippet soll die Summe der Zahlen 1 bis 10 berechnen und dann ausgeben. Klicke die fehlerhafte Zeile an.",
     "zeilen": [
       "ausgabe(summe)",
@@ -8380,7 +8380,7 @@
     "thema": "ER-Modell & Datenbanken",
     "gebiet": "B1",
     "typ": "beschriftung",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Benenne die drei Grundsymbole eines ER-Modells. Ziehe den passenden Begriff auf jede nummerierte Form.",
     "svg": "<svg viewBox='0 0 270 100' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='15'><rect x='12' y='28' width='66' height='44' rx='2' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='45' y='55' text-anchor='middle' font-weight='bold' fill='#69707D'>1</text><ellipse cx='140' cy='50' rx='46' ry='24' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='140' y='55' text-anchor='middle' font-weight='bold' fill='#69707D'>2</text><polygon points='230,22 262,50 230,78 198,50' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='230' y='55' text-anchor='middle' font-weight='bold' fill='#69707D'>3</text></svg>",
     "ziele": [
@@ -9227,7 +9227,7 @@
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
     "typ": "diagramm",
-    "schwierigkeit": 2,
+    "schwierigkeit": 4,
     "frage": "Ein Fahrzeugverleih modelliert seine Fahrzeuge als UML-Klassendiagramm. Jedes Fahrzeug hat ein Kennzeichen und einen Tagespreis und kann seinen Mietpreis berechnen (mietpreisBerechnen()). Ein PKW hat zusätzlich eine Anzahl Sitzplätze, ein Transporter ein Ladevolumen und die Methode ladeflaecheReservieren(). Die Klasse Kunde ist vorgegeben: ein Kunde mietet beliebig viele Fahrzeuge, jedes Fahrzeug ist höchstens einem Kunden vermietet. Erstelle die Klassen mit gemeinsamer Oberklasse und die Beziehungen mit Multiplizitäten.",
     "palette": "klasse",
     "erklaerungKurz": "Oberklasse Fahrzeug (Kennzeichen, Tagespreis; mietpreisBerechnen()), Unterklassen PKW (Sitzplätze) und Transporter (Ladevolumen; ladeflaecheReservieren()) mit Vererbung. Assoziation Kunde 0..1 – 0..* Fahrzeug.",
@@ -13892,7 +13892,7 @@
     "thema": "IP-Adressierung",
     "gebiet": "A3",
     "typ": "felder",
-    "schwierigkeit": 2,
+    "schwierigkeit": 4,
     "frage": "Ein Router hat am LAN die Adresse 172.16.8.1/22. Ergänze die Angaben für einen Client im selben Netz.",
     "spalten": [
       "Angabe",
