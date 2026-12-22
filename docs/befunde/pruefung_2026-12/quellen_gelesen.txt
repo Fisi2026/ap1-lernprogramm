@@ -42,3 +42,22 @@ QL2	Kurs 03, 3.3	80 PLUS Bronze ab 82 %, Titanium über 92 %, Gold bei halber La
 QL2	Kurs 03, 3.3	BFSG, Kleinstunternehmen: nur Jahresumsatz genannt	https://www.gesetze-im-internet.de/bfsg/__2.html	berichtigt
 QL2	Kurs 03, 3.3	Höhenverstellbarer Tisch ist gefordert	https://vorschriften.bgn-branchenwissen.de/daten/tr/asr_a6/6.htm	berichtigt
 QL2	Kurs 03, 3.3	Energy Star ist international anerkannt (Siegel besteht weiter, das Abkommen der EU endete 2018)	https://www.umweltbundesamt.de/themen/wirtschaft-konsum/umweltfreundliche-beschaffung/gute-praxisbeispiele/multifunktionsgeraete/landkreis-verden-beschaffung-drucker	stimmt
+QL3	Kurs 04, 4.1	IPv6: jede Schnittstelle hat eine Link-Local-Adresse aus fe80::/10; :: steht für Nullblöcke	https://www.rfc-editor.org/rfc/rfc4291	stimmt
+QL3	Kurs 04, 4.1 und 4.5	169.254.x.x gilt nur im eigenen Netzsegment, Router leiten es nicht weiter	https://www.rfc-editor.org/rfc/rfc3927	stimmt
+QL3	Kurs 04, 4.3	Windows 11 Pro kann einer Domäne beitreten, Home nicht	https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/join-computer-to-domain	stimmt
+QL3	Kurs 04, 4.3	Gruppenrichtlinien sind eine Pro-Funktion	https://www.microsoft.com/de-de/windows/compare-windows-11-home-vs-pro-versions	stimmt
+QL3	Kurs 04, 4.3	VS Code: kostenfrei, Quellcode größtenteils offen, schlanker als eine IDE	https://code.visualstudio.com/docs/supporting/FAQ	stimmt
+QL3	Kurs 04, 4.4	GPL: Wer Programme weitergibt, auch unverändert, muss den Empfängern den Quellcode zugänglich machen	https://www.gnu.org/licenses/gpl-faq.html	stimmt
+QL3	Kurs 04, 4.4	Einzelplatzlizenz ist nicht übertragbar	https://www.lto.de/recht/hintergruende/h/euggh-erlaubt-weiterverkauf-von-gebrauchter-software	berichtigt
+QL3	Kurs 04, 4.4	Volumenlizenz ist nicht übertragbar	https://dejure.org/dienste/vernetzung/rechtsprechung?Text=I+ZR+8/13	berichtigt
+QL3	Kurs 04, 4.5	DHCP-Request geht als Broadcast, damit andere Server ihr Angebot zurückziehen	https://www.rfc-editor.org/rfc/rfc2131	stimmt
+QL3	Kurs 04, 4.5	IPsec handelt Schlüssel mit Diffie-Hellman aus (IKEv2)	https://www.rfc-editor.org/rfc/rfc7296	stimmt
+QL3	Kurs 04, 4.5	doskey legt Kurznamen an	https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/doskey	stimmt
+QL3	Kurs 04, 4.5	rmdir /s löscht einen Ordner samt Inhalt	https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rmdir	stimmt
+QL3	Kurs 04, 4.6	Linker fügt Objektdateien und Bibliotheken zum Programm zusammen	https://en.wikipedia.org/wiki/Linker_(computing)	stimmt
+QL3	Kurs 04, 4.6	Die JVM übersetzt häufig genutzte Teile zur Laufzeit in Maschinencode	https://en.wikipedia.org/wiki/Java_virtual_machine	stimmt
+QL3	Kurs 04, 4.6	protected gilt in Java auch im selben Paket	https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html	stimmt
+QL3	Kurs 04, 4.6	switch ohne break läuft in die folgenden Fälle weiter	https://docs.oracle.com/javase/tutorial/java/nutsandbolts/switch.html	stimmt
+QL3	Kurs 04, 4.6	float und double taugen nicht für Geldbeträge	https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html	stimmt
+QL3	Kurs 04, 4.7	Komposition: volle Raute beim Ganzen, Teile hängen am Ganzen	https://www.uml-diagrams.org/composition.html	stimmt
+QL3	Kurs 04, 4.7	ISO 9241-110: Namen der sieben Grundsätze ohne Hinweis auf die Fassung	https://www.din.de/de/mitwirken/normenausschuesse/naerg/veroeffentlichungen/wdc-beuth:din21:320862700/toc-3147467/download	berichtigt

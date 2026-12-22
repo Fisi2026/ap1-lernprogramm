@@ -351,7 +351,7 @@ ENDE FÜR
 | 2 | 4 | 6 |
 | 3 | 6 | **12** |
 
-**Gute Dialoge: sieben Grundsätze (ISO 9241-110)**
+**Gute Dialoge: sieben Grundsätze (ISO 9241-110, Namen der älteren Fassung; seit 2020 heißen einige anders)**
 
 | Grundsatz | Kurz gesagt |
 |---|---|

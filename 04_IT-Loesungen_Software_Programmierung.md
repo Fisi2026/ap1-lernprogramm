@@ -555,14 +555,16 @@ Das Urheberrechtsgesetz (UrhG) schützt automatisch:
 
 | Modell | Preis | Übertragbar | Quellcode | Beispiel |
 |--------|-------|------------|-----------|----------|
-| **Einzelplatzlizenz** | Mittelhoch | Nein | Nein | MS Word Einzellizenz |
-| **Volumenlizenz** | Gering (pro Platz) | Nein | Nein | MS Office für 50 Mitarbeiter |
+| **Einzelplatzlizenz** | Mittelhoch | Laut Vertrag oft nein, siehe unten | Nein | MS Word Einzellizenz |
+| **Volumenlizenz** | Gering (pro Platz) | Laut Vertrag oft nein, siehe unten | Nein | MS Office für 50 Mitarbeiter |
 | **OEM-Lizenz** | Niedrig | Nur mit Hardware | Nein | Windows auf Neugerät |
 | **GPL** | meist ohne Lizenzkosten — **nicht per Definition kostenlos** | Ja | Ja, offen | Linux |
 | **Subskription (Abo)** | feste Gebühr je Nutzer und Zeitraum | Nein, endet mit dem Vertrag | Nein | MS 365, Adobe Creative Cloud |
 | **Pay-per-Use** | schwankend, **nach tatsächlicher Nutzung** | Nein, an den Vertrag gebunden | Nein | Cloud-Rechenzeit je Stunde, API-Aufrufe je tausend |
 | **Freeware** | Kostenlos | Je nach Lizenz | Nein | Adobe Acrobat Reader |
 | **Shareware** | Probe kostenlos | Bedingt | Nein | WinRAR (Probeversion) |
+
+**Rechtslage beim Weiterverkauf:** Eine **gekaufte**, zeitlich unbegrenzte Lizenz darf man weiterverkaufen, auch gegen den Vertrag, wenn man die eigene Kopie unbrauchbar macht (EuGH C-128/11). Das gilt auch für einzelne Lizenzen aus einer Volumenlizenz (BGH, I ZR 8/13). Gemietete Software (Abo) fällt nicht darunter.
 
 ### Praxisbeispiel 1: Lizenzauswahl für ein Unternehmen
 
@@ -1409,7 +1411,9 @@ anderen Ende: Wie viele Products gehören zu **einer** Order? Die Antwort (1..*)
 **Die Grundsätze der Dialoggestaltung nach ISO 9241-110**
 
 Die Norm nennt **sieben** Grundsätze dafür, wann eine Benutzeroberfläche gebrauchstauglich ist —
-alle sieben werden geprüft:
+alle sieben werden geprüft. Die Tabelle nutzt die bekannten Namen der älteren Fassung. Seit 2020 heißt
+Fehlertoleranz „Robustheit gegen Benutzungsfehler“ und Lernförderlichkeit „Erlernbarkeit“;
+Individualisierbarkeit gehört zur Steuerbarkeit, neu ist die „Benutzerbindung“:
 
 | Grundsatz | Bedeutung | Beispiel aus dem Maskenentwurf |
 |---|---|---|
