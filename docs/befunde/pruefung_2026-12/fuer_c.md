@@ -24,3 +24,4 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - G1/G2: `neu/src/schirme/Simulation.tsx` Zeile 282: Zeilenumbrüche im Szenario (FALL-10, FALL-11) gehen verloren, weil das Absatz-Element keine `whitespace-pre-line`-Klasse hat. Lesbar bleibt es, mit Umbruch wäre es übersichtlicher.
 - G3: 2 weitere Fälle (FALL-14, FALL-15), insgesamt jetzt 15 Fälle und 75 Teilaufgaben; feste Zahlen wie bei G1 nachziehen, beide bei 390 px ansehen. Für GW1/BR7: Die Simulation zieht jetzt aus mehr Fällen, die Ziehung danach neu messen.
 - L04: Kursdatei 04 (4.5 „Weitere Befehle“, 15 Zeilen mit langen Befehlen; 4.7 Klassendiagramme als Textbild, bis 70 Zeichen breit) bei 390 px ansehen: Lassen sie sich seitlich schieben?
+- L05: Kursdatei 05 (5.2, Tabelle „Die vier Phasen im Überblick“, jetzt vier Spalten) bei 390 px ansehen.

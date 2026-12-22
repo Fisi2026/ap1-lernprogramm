@@ -18,9 +18,13 @@ Dieses Modul behandelt die Grundlagen und praktische Anwendung von Qualitätsman
 **Einordnung:**  
 Fragenkomplex 05, Taxonomiestufe „Grundverständnis nachweisen". Grundlagen-Verständnis der QM-Begrifflichkeit ist zentral für die AP1. Häufige Aufgabenform: Definitionen zuordnen, Unterschiede erklären.
 
-### Was ist Qualitätsmanagementsystem (QM-System)?
+### Was ist ein Qualitätsmanagementsystem (QM-System)?
 
-Ein **Qualitätsmanagementsystem (QMS; Quality Management System)** ist die organisierte Gesamtheit aller Prozesse, Richtlinien und Verfahren, um die Qualität von Produkten und Dienstleistungen sicherzustellen und ständig zu verbessern.
+**Qualität** heißt: Ein Produkt oder eine Dienstleistung **erfüllt die festgelegten Anforderungen und die Erwartungen des Kunden**. Qualität heißt nicht „teuer“, „besonders langlebig“ oder „technisch das Beste“. Ein günstiger PC hat gute Qualität, wenn er alles kann, was vereinbart war.
+
+Ein **Qualitätsmanagementsystem (QMS; Quality Management System)** ist die organisierte Gesamtheit aller Prozesse, Richtlinien und Verfahren. Es soll die Qualität von Produkten und Dienstleistungen sicherstellen und ständig verbessern.
+
+**Kurzformen:** **QM** steht für Qualitätsmanagement, also alle Tätigkeiten rund um die Qualität. **QMS** ist das System dahinter. In Aufgaben steht „QM“ oft für beides.
 
 **Ziele eines QM-Systems:**
 - Kundenerwartungen erfüllen und übertreffen
@@ -28,18 +32,21 @@ Ein **Qualitätsmanagementsystem (QMS; Quality Management System)** ist die orga
 - Vertrauen und Verlässlichkeit aufbauen
 - Kontinuierliche Verbesserung (KVP — Kontinuierlicher Verbesserungsprozess) verankern
 
+**Woran misst man, ob es wirkt?** An messbaren Ergebnissen: weniger Fehler, erfüllte Kundenerwartungen, erreichte Kennzahlen. Die Zahl der geschriebenen Dokumente sagt darüber nichts aus.
+
 **KVP (Kaizen):**  
-Systematischer Prozess, bei dem Mitarbeiter regelmäßig kleine, nachhaltige Verbesserungen einbringen. Im IT-Kontext: z. B. Optimierung von Ticketing-Prozessen, Automatisierung von Patches.
+Systematischer Prozess, bei dem Mitarbeiter regelmäßig kleine, nachhaltige Verbesserungen einbringen. „Kaizen“ ist das japanische Wort dafür. Vorschläge kommen von **allen** Beschäftigten, nicht nur von der Leitung. Im IT-Kontext: z. B. Optimierung von Ticketing-Prozessen, Automatisierung von Patches, ein fehlender Prüfpunkt wird fest in die Protokollvorlage aufgenommen.
 
 ### QS-Normen: DIN EN ISO 9000er-Familie
 
 **ISO 9000 – Grundlagen und Begriffe**
-- Definiert Kernbegriffe des Qualitätsmanagements (z. B. Qualität, Konformität, Abweichung)
-- Orientierungshilfe für QM-Verständnis
+- Definiert Kernbegriffe des Qualitätsmanagements (z. B. Qualität, Konformität = Anforderung erfüllt, Abweichung = Anforderung nicht erfüllt)
+- Orientierungshilfe für QM-Verständnis, **nicht zertifizierbar**
 
 **ISO 9001 – Anforderungen an QM-Systeme (zertifizierbar)**
-- Verbindliches Regelwerk für Aufbau und Betrieb von QM-Systemen
-- Unternehmen, die zertifiziert sein möchten, müssen alle Anforderungen erfüllen
+- Verbindliche Anforderungen an Aufbau und Betrieb von QM-Systemen
+- Die Anwendung ist freiwillig, sie ist kein Gesetz. Wer zertifiziert sein möchte, muss aber alle Anforderungen erfüllen
+- Sie stellt Anforderungen an das **Managementsystem**, nicht an ein einzelnes Produkt. Sie garantiert keine Fehlerfreiheit und schreibt keine bestimmten Werkzeuge vor
 - Gilt branchenübergreifend (Industrie, Dienstleistung, auch IT-Betriebe)
 - **Neue Fassung:** 2026 ist die ISO 9001:2026 erschienen und ersetzt die Fassung von 2015. Für Zertifikate nach der alten Fassung gibt es eine Übergangszeit.
 
@@ -60,10 +67,12 @@ ist die Aussage:
 | **Fehlerverhütungskosten** (Prävention) | **bevor** etwas passiert | Schulung der Techniker, Checklisten und Standardprozesse entwickeln, Testumgebung aufbauen |
 | **Prüfkosten** | **während bzw. nach** der Herstellung, vor der Übergabe | Testprotokoll je Arbeitsplatz, Abnahmeprüfung, internes Audit, Messmittel |
 | **Interne Fehlerkosten** | Fehler wird **im Haus** entdeckt | Nacharbeit vor der Übergabe, Neuinstallation eines falsch aufgesetzten PCs, Ausschuss |
-| **Externe Fehlerkosten** | Fehler erreicht den **Kunden** | Vor-Ort-Einsatz zur Nachbesserung, Gewährleistung, Kulanz, Vertragsstrafe, Imageschaden |
+| **Externe Fehlerkosten** | Fehler erreicht den **Kunden** | Vor-Ort-Einsatz zur Nachbesserung, Gewährleistung, Kulanz (freiwilliges Entgegenkommen), Vertragsstrafe, Imageschaden |
 
 ⚠️ **Die ersten beiden sind gewollte Ausgaben, die letzten beiden sind Schäden.** Prävention und
 Prüfung sind planbar; Fehlerkosten sind es nicht.
+
+⚠️ **Typische Fallen:** Nacharbeit nach der Endkontrolle im Haus gehört zu den **internen Fehlerkosten**, nicht zu den Prüfkosten · entscheidend ist der **Zeitpunkt**, nicht die Höhe des Betrags · eine Checkliste **entwickeln** ist Verhütung, mit ihr **prüfen** sind Prüfkosten.
 
 **Die Zehnerregel der Fehlerkosten (10er-Regel)**
 
@@ -77,6 +86,8 @@ Prüfung sind planbar; Fehlerkosten sind es nicht.
 | bei der internen Prüfung | **100 €** |
 | beim Kunden | **1.000 €** |
 
+Die Regel ist eine **Faustregel**: Sie zeigt die Größenordnung, keine exakten Beträge.
+
 **Faustregel (Prävention):** 1 € für Fehlerverhütung (Schulung, Checkliste) spart etwa 10 € Fehlerkosten.
 
 **Beispiel:** Ein Konfigurationsfehler, der in der Planung 1 € gekostet hätte, kostet beim Kunden
@@ -89,9 +100,13 @@ Kunden.**
 
 **Ablauf einer Zertifizierung:**
 1. **Vorbereitung** – Unternehmen implementiert QM-System nach ISO 9001
-2. **Externes Audit** – Akkreditierte Zertifizierungsstelle prüft Konformität
-3. **Zertifikatsvergabe** – Bei Bestehen (Gültigkeitsdauer i. d. R. **3 Jahre**)
-4. **Überwachungsaudits** – i. d. R. jährlich, um Konformität zu bestätigen
+2. **Internes Audit** – eigene Mitarbeiter suchen vorab nach Schwachstellen
+3. **Externes Audit** – Akkreditierte Zertifizierungsstelle (ihre Eignung ist amtlich geprüft) prüft Konformität
+4. **Zertifikatsvergabe** – Bei Bestehen (Gültigkeitsdauer i. d. R. **3 Jahre**)
+5. **Überwachungsaudits** – i. d. R. jährlich, um Konformität zu bestätigen
+6. **Rezertifizierung** – vor Ablauf der 3 Jahre ein neues, umfassendes Audit, sonst endet das Zertifikat
+
+⚠️ **Typische Fallen:** Zertifikate gelten **nicht unbefristet** und nicht fünf Jahre · mit einem abgelaufenen Zertifikat darf der Betrieb nicht mehr werben · ISO 9000 und ISO 9001 verwechseln: Nur die **9001** ist zertifizierbar · das Unternehmen kann sich das Zertifikat nicht selbst ausstellen.
 
 **Nutzen für das Unternehmen:**
 - **Vertrauensaufbau:** Kunden sehen externe Bestätigung der Qualität
@@ -106,7 +121,7 @@ gegen einen Maßstab (Norm, Richtlinie, Vertrag), nicht nach Gefühl.
 
 | | **Internes Audit** | **Externes Audit** |
 |---|---|---|
-| **Wer prüft** | eigene, geschulte Mitarbeiter — **nicht im eigenen Bereich** | Zertifizierungsstelle, Kunde oder Lieferant |
+| **Wer prüft** | eigene, geschulte Mitarbeiter — **nicht im eigenen Bereich** | Zertifizierungsstelle oder Kunde (er prüft seinen Lieferanten) |
 | **Zweck** | Schwachstellen **selbst** finden, bevor es jemand anderes tut | Konformität nach außen belegen |
 | **Folge** | Verbesserungsmaßnahmen | Zertifikat oder Auflagen |
 
@@ -114,6 +129,8 @@ gegen einen Maßstab (Norm, Richtlinie, Vertrag), nicht nach Gefühl.
 selbst prüft, findet die Lücken, solange sie noch nichts kosten.
 ⚠️ **Unabhängigkeit heißt: niemand auditiert die eigene Arbeit.** Sonst prüft man die eigene
 Betriebsblindheit mit.
+
+**Was nach dem Audit passiert:** Jede Abweichung wird dokumentiert. Dazu gehören eine **Maßnahme**, eine **zuständige Person** und ein **Termin**. Den Bericht bekommen auch die geprüften Fachbereiche, denn sie sollen die Mängel beheben. Ein internes Audit **ersetzt das externe nicht**.
 
 **Verifizierung und Validierung — die Standardverwechslung**
 
@@ -127,6 +144,8 @@ Standardsoftware. Die **Verifizierung** ist bestanden: alles wie spezifiziert. S
 dass die Anwenderin ein CAD-Programm braucht, das damit nicht läuft, ist die **Validierung**
 gescheitert: richtig gebaut, aber das Falsche.
 
+⚠️ **Typische Falle:** Fehlt etwas, das für den Zweck nötig ist, aber **nicht in der Spezifikation stand**, kann die Verifizierung trotzdem bestanden sein. Gescheitert ist dann die Validierung.
+
 **Vollprüfung oder Stichprobe?**
 
 | | Wann sinnvoll |
@@ -135,7 +154,8 @@ gescheitert: richtig gebaut, aber das Falsche.
 | **Stichprobenprüfung** | **viele gleichartige Einheiten** — z. B. 50 Arbeitsplätze täglich. Wirtschaftlich, solange der Prozess stabil ist |
 
 ⚠️ **Die Stichprobe prüft den Prozess, nicht das Einzelstück.** Häufen sich Fehler in den
-Stichproben, wird nicht mehr Stichprobe geprüft — dann wird der Prozess korrigiert.
+Stichproben, muss die Ursache im Prozess gesucht und behoben werden. Nur mehr Geräte zu prüfen
+sichert ab, behebt aber nichts.
 
 ### Abgrenzung: QS und QM
 
@@ -147,6 +167,8 @@ Stichproben, wird nicht mehr Stichprobe geprüft — dann wird der Prozess korri
 
 **Faustregel:** QM ist der Rahmen, QS ist ein Werkzeug *innerhalb* dieses Rahmens.
 
+⚠️ **Typische Falle:** QS und QM sind nicht dasselbe. QS ist auch nicht die übergeordnete Strategie, das ist das QM.
+
 ### Typische IHK-Aufgabenstellungen
 - „Ordne die Begriffe QM, QS, KVP und ISO 9001 sachgerecht zu."
 - „Erläutere, warum ISO 9001-Zertifizierung für den IT-Service-Betrieb vorteilhaft ist."
@@ -155,7 +177,7 @@ Stichproben, wird nicht mehr Stichprobe geprüft — dann wird der Prozess korri
 
 ### Merksätze
 - **„QM ist die Strategie, QS ist die Praxis."**
-- **„ISO 9001 = die Spielregeln, die ein Unternehmen befolgen muss."**
+- **„ISO 9001 = die Spielregeln, die ein Unternehmen befolgen muss, wenn es zertifiziert sein will."**
 - **„KVP = kleine Schritte, große Wirkung."**
 
 ### Selbsttest
@@ -172,7 +194,7 @@ ISO 9001 – Anforderungen an Qualitätsmanagementsysteme. Sie legt die verbindl
 
 **Frage 3:** Wie lange ist eine ISO 9001-Zertifizierung gültig, und wie wird sie überwacht?  
 <details><summary>Lösung anzeigen</summary>
-Gültigkeitsdauer: i. d. R. 3 Jahre. Überwachung durch jährliche Überwachungsaudits einer akkreditierten Zertifizierungsstelle.
+Gültigkeitsdauer: i. d. R. 3 Jahre. Überwachung durch jährliche Überwachungsaudits einer akkreditierten Zertifizierungsstelle. Vor Ablauf folgt die Rezertifizierung.
 </details>
 
 **Frage 4:** Nenne einen wesentlichen Unterschied zwischen Qualitätssicherung (QS) und Qualitätsmanagementsystem (QM).  
@@ -215,25 +237,42 @@ Fragenkomplex 05, Taxonomiestufe „kennen, planen und anwenden". Die praktische
 
 **Die vier Phasen im Überblick (Beispiel Backup):**
 
-| Phase | Aufgabe | IT-Beispiel |
-|---|---|---|
-| **Planung** | Ziele festlegen, Prozess entwerfen | „Verfügbarkeit mind. 99,5 %“, tägliche Backups, Checkliste festlegen |
-| **Lenkung** | laufend steuern, bei Abweichung eingreifen | Backup-Status täglich prüfen, bei Fehler sofort manuell sichern |
-| **Sicherung** | systematisch prüfen und dokumentieren | Audit alle sechs Monate |
-| **Verbesserung** | aus Befunden lernen | Verschlüsselung einführen |
+| Phase | Aufgabe | IT-Beispiel | PDCA-Phase (siehe unten) |
+|---|---|---|---|
+| **Planung** | Ziele festlegen, Prozess entwerfen | „Verfügbarkeit mind. 99,5 %“, tägliche Backups, Checkliste festlegen | Plan |
+| **Lenkung** | laufend steuern, bei Abweichung eingreifen | Backup-Status täglich prüfen, bei Fehler sofort manuell sichern | Do |
+| **Sicherung** | systematisch prüfen und dokumentieren | Audit alle sechs Monate | Check |
+| **Verbesserung** | aus Befunden lernen | Verschlüsselung einführen | Act |
+
+Die Zuordnung zu den PDCA-Phasen ist ein vereinfachtes Lehrbuchmodell. In Aufgaben wird sie so erwartet.
+
+⚠️ **Typische Falle: Lenkung oder Sicherung?** Beide prüfen. **Lenkung** greift während der Arbeit **sofort** ein und korrigiert. **Sicherung** prüft **systematisch**, ob die Vorgaben eingehalten werden, und hält das fest (z. B. Audit, Testprotokoll).
+
+**So wird ein Prozess im QM festgelegt:**
+- Eine **Verfahrensanweisung** beschreibt schriftlich, wie eine wiederkehrende Tätigkeit auszuführen ist.
+- Für jeden Prozess gibt es eine **verantwortliche Person**.
+- **Kennzahlen** zeigen, ob der Prozess sein Ziel erreicht. Beispiel: der Anteil der Störungen, die beim ersten Kontakt gelöst werden (Ziel: mindestens 65 %).
+- Die Beschreibung wird überprüft und angepasst. Rückmeldungen von Kunden zählen dabei mit.
 
 ### Der PDCA-Zyklus (Deming-Kreis)
 
-Der **PDCA-Zyklus (Plan-Do-Check-Act, Deming-Kreis)** ist das Kernmodell des Qualitätsmanagements. Er ist iterativ und läuft kontinuierlich.
+Der **PDCA-Zyklus (Plan-Do-Check-Act, Deming-Kreis)** ist das Kernmodell des Qualitätsmanagements. Er ist iterativ, das heißt: Er wird immer wieder durchlaufen.
 
 | **Phase** | **Erklärung** | **IT-Beispiel: Installation neuer Arbeitsplätze** |
 |---|---|---|
 | **P – Plan** | Ist-Zustand analysieren, Ziel setzen, Maßnahmen planen | Aktuelle Fehlerquote: 5 %. Ziel: 2 %. Maßnahme: Checkliste + Schulung |
-| **D – Do** | Plan umsetzen, Prozess durchführen | Checkliste einführen, Techniker schulen, erste 20 Installationen mit Checkliste durchführen |
+| **D – Do** | Plan umsetzen, Prozess durchführen; am besten zuerst **im kleinen Rahmen** erproben | Checkliste einführen, Techniker schulen, erste 20 Installationen mit Checkliste durchführen |
 | **C – Check** | Ergebnisse messen, prüfen, mit Ziel vergleichen | Fehlerquote nach 1 Monat messen: 3,5 % erreicht → Verbesserung, aber noch nicht am Ziel |
-| **A – Act** | Erkenntnisse nutzen, Maßnahmen anpassen, standardisieren | Checkliste ergänzen (fehlende Prüfpunkte hinzufügen), weitere Schulung, Prozess standardisieren, nächster PDCA-Zyklus starten |
+| **A – Act** | Erkenntnisse nutzen, Maßnahmen anpassen, standardisieren | Checkliste ergänzen (fehlende Prüfpunkte hinzufügen), weitere Schulung, Prozess standardisieren, nächsten PDCA-Zyklus starten |
 
 **Wichtig:** Der Zyklus ist kein einmaliger Durchlauf, sondern **kontinuierlich** — nach Act folgt wieder Plan (spiralförmige Verbesserung).
+
+**Was passiert in Act?**
+- Maßnahme **wirkt**: Sie wird zum neuen Standard, z. B. als feste Vorlage oder Arbeitsanweisung.
+- Maßnahme **wirkt, aber noch nicht genug**: Was sich bewährt hat, wird Standard. Für den Rest wird nachgebessert und der nächste Zyklus geplant.
+- Maßnahme **wirkt nicht**: Sie wird nicht zum Standard, sondern neu geplant.
+
+⚠️ **Typische Fallen:** Messen und mit dem Ziel vergleichen ist **Check**, daraus eine Maßnahme ableiten ist **Act** · auch wenn das Ziel erreicht ist, entfällt Act nicht · ohne messbares Ziel aus Plan ist kein sinnvoller Check möglich · die Reihenfolge ist immer Plan, Do, Check, Act.
 
 ### Testprotokoll für Arbeitsplatzeinrichtung
 
@@ -246,28 +285,47 @@ Der **PDCA-Zyklus (Plan-Do-Check-Act, Deming-Kreis)** ist das Kernmodell des Qua
 **Typische Inhalte eines Testprotokolls:**
 - Prüfdatum, Prüfer (Name, Unterschrift)
 - Arbeitsplatz-Identifikation (Raum, Benutzer, Arbeitsplatz-Nr.)
-- Prüfpunkte (z. B. Boot, Netzwerk, Software, Peripherie)
-- Ergebnis je Prüfpunkt: OK / Fehler
+- Testumgebung (z. B. Betriebssystem, Softwareversion)
+- Prüfpunkte (z. B. Boot = Systemstart, Netzwerk, Software, Peripherie = angeschlossene Geräte); bei Tests mit Testfällen Nummer und Bezeichnung des Testfalls
+- Ergebnis je Prüfpunkt: OK / Fehler; bei Tests mit Testfällen erwartetes und tatsächliches Ergebnis (Soll und Ist)
 - Bemerkungen / Abweichungen
 - Gesamtergebnis: Freigegeben ja/nein
 
+**Nicht hinein gehören** Projektkosten, Stundensätze und Lizenzschlüssel.
+
+**Ein Protokoll je Arbeitsplatz:** Auch bei zwölf gleichen Arbeitsplätzen bekommt jeder geprüfte Arbeitsplatz sein eigenes Protokoll. Sonst lässt sich später nicht nachweisen, was dort geprüft wurde.
+
 **Testfall:** Ein Testfall besteht aus **Vorbedingung** (z. B. „Drucker betriebsbereit“), Schritten bzw. Eingabe, **erwartetem Ergebnis (Soll)** und **tatsächlichem Ergebnis (Ist)**. Bestanden heißt: Ist gleich Soll.
+
+**Ablauf eines Tests:**
+1. Testfall festlegen (Vorbedingung, Schritte, erwartetes Ergebnis)
+2. Testumgebung und Testdaten vorbereiten
+3. Test durchführen und das Ist-Ergebnis protokollieren
+4. Soll und Ist vergleichen
+5. Abweichung als Fehler melden und den Nachtest planen
+
+**Ist weicht vom Soll ab?** Dann ist der Testfall **nicht bestanden**, auch wenn die Abweichung harmlos wirkt. Sie wird als Mangel dokumentiert. Danach wird sie behoben, oder der Auftraggeber gibt die geänderte Vorgabe **schriftlich** frei. Eine mündliche Absprache reicht nicht.
 
 **Vorbedingung nicht erfüllt?** Dann ist der Durchlauf **ungültig** (nicht „Fehler“): Vorbedingung herstellen, den Testfall **wiederholen** und **beide Läufe protokollieren** – den abgebrochenen mit Datum und Grund, den Wiederholungslauf mit Ergebnis.
 
+⚠️ **Typische Fallen:** das Soll ohne schriftliche Freigabe nachträglich an das Ist anpassen · den Testfall löschen, weil das Ergebnis stört · nur den gelungenen zweiten Lauf notieren · den Test durchführen, aber kein Ergebnis eintragen.
+
 ### Beispiel: Testprotokoll Büroarbeitsplatz
+
+**Arbeitsplatz:** Raum 2.14, Arbeitsplatz-Nr. 07, Benutzer j.mueller  
+**Testumgebung:** Windows 11 Pro, Standardabbild der IT-Abteilung
 
 | **Prüfpunkt** | **Beschreibung** | **Ergebnis** | **Bemerkungen** |
 |---|---|---|---|
 | **Boot** | Rechner startet, Windows lädt, Desktop erreichbar | ✓ OK | Startzeit ca. 45 Sekunden |
 | **Netzwerk** | Netzwerkverbindung aktiv (LAN/WLAN), Ping Test erfolgreich | ✓ OK | IP: 192.168.1.45 zugewiesen |
 | **Domänenanmeldung** | Anmeldung an AD-Domäne erfolgreich, Benutzerprofile geladen | ✓ OK | Benutzer: j.mueller |
-| **Peripherie – Monitor** | Monitor erkannt, Auflösung 1920×1080 eingestellt | ✓ OK | DP-Kabel verwendet |
-| **Peripherie – Drucker** | Netzwerkdrucker sichtbar, Testseite gedruckt | ○ Fehler | Drucker nicht im Netzwerk erreichbar → IT-Support benachrichtigt |
+| **Peripherie – Monitor** | Monitor erkannt, Auflösung 1920×1080 eingestellt | ✓ OK | DisplayPort-Kabel verwendet |
+| **Peripherie – Drucker** | Netzwerkdrucker sichtbar, Testseite gedruckt | ✗ Fehler | Drucker nicht im Netzwerk erreichbar → IT-Support benachrichtigt |
 | **Peripherie – Headset/USB** | USB-Ports funktionieren, Headset erkannt | ✓ OK | Alle 4 USB-3-Ports getestet |
-| **Software – Office** | Office 365 installiert, Outlook konfiguriert | ✓ OK | Lizenz aktiviert |
+| **Software – Office** | Microsoft 365 installiert, Outlook konfiguriert | ✓ OK | Lizenz aktiviert |
 | **Software – VPN** | VPN-Client installiert, Test-Verbindung erfolgreich | ✓ OK | Verbindung stabil |
-| **Software – Antivirus** | Windows Defender aktiv, Signaturen aktuell | ✓ OK | Letzte Aktualisierung heute |
+| **Software – Antivirus** | Microsoft Defender Antivirus aktiv, Signaturen aktuell | ✓ OK | Letzte Aktualisierung heute |
 | **Benutzer-Ordner** | Persönlicher Ordner auf Dateiserver erreichbar (Z:\) | ✓ OK | Vollzugriff bestätigt |
 
 ---
@@ -284,7 +342,7 @@ Der **PDCA-Zyklus (Plan-Do-Check-Act, Deming-Kreis)** ist das Kernmodell des Qua
 ### Typische IHK-Aufgabenstellungen
 - „Ordne die folgenden Aktivitäten den PDCA-Phasen zu: Messung durchführen, Prozess optimieren, Checkliste erstellen, Ergebnisse prüfen."
 - „Erstelle ein Testprotokoll für die Einrichtung eines Arbeitsplatzes mit mindestens 8 Prüfpunkten."
-- „Beschreibe, wie ein fehlgeschlagener Drucktest in Prüfpunkt C (Check) des PDCA-Zyklus zu Maßnahmen in Phase A (Act) führt."
+- „Beschreibe, wie ein fehlgeschlagener Drucktest in Phase C (Check) des PDCA-Zyklus zu Maßnahmen in Phase A (Act) führt."
 - „Erkläre, warum die Dokumentation in einem Testprotokoll notwendig ist."
 
 ### Merksätze
@@ -314,7 +372,7 @@ Z. B.: (1) Boot/Systemstart, (2) Netzwerkanmeldung/Domäne, (3) Peripherie (Druc
 
 **Frage 4:** Warum ist die Dokumentation in einem Testprotokoll wichtig?  
 <details><summary>Lösung anzeigen</summary>
-(1) Nachweis, dass alle Prüfpunkte durchgeführt wurden, (2) Nachvollziehbarkeit bei Fehlern/Reklamationen, (3) Grundlage für interne/externe Audits, (4) Qualitätssicherung und Compliance.
+(1) Nachweis, dass alle Prüfpunkte durchgeführt wurden, (2) Nachvollziehbarkeit bei Fehlern/Reklamationen, (3) Grundlage für interne/externe Audits, (4) Qualitätssicherung und Compliance (Einhaltung von Regeln und Vorgaben).
 </details>
 
 **Frage 5:** Der PDCA-Zyklus ist iterativ. Was bedeutet das praktisch für ein Unternehmen?  
@@ -326,4 +384,4 @@ Nach einem durchlaufenen Zyklus folgt sofort ein neuer Zyklus — es ist ein kon
 
 ## Zusammenfassung
 
-Qualitätsmanagement ist in modernen IT-Abteilungen unverzichtbar. Die **ISO 9001-Zertifizierung** bildet den formalen Rahmen, während der **PDCA-Zyklus** das operative Werkzeug für ständige Verbesserung ist. **Testprotokolle** sind die konkrete Dokumentation von Qualitätskontrolle im täglichen Handwerk — insbesondere bei kritischen Prozessen wie der Arbeitsplatzeinrichtung. Ziel ist nicht perfektionistische Bürokratie, sondern **systematisch verankertes Vertrauen in die eigene Arbeit.**
+Qualitätsmanagement ist in modernen IT-Abteilungen unverzichtbar. Die **ISO 9001-Zertifizierung** bildet den formalen Rahmen, während der **PDCA-Zyklus** das operative Werkzeug für ständige Verbesserung ist. **Testprotokolle** halten im Alltag fest, was geprüft wurde und mit welchem Ergebnis, zum Beispiel beim Einrichten von Arbeitsplätzen. Ziel ist nicht möglichst viel Papier, sondern **nachweisbar gute Arbeit.**
