@@ -8265,7 +8265,7 @@
       }
     ],
     "erklaerungKurz": "Subnetting teilt ein Netzwerk in kleinere Subnetze. Für 8 Subnets benötigt man 3 Bits (2^3=8). Das neue Präfix ist /27, pro Subnet stehen 30 nutzbare Adressen zur Verfügung.",
-    "erklaerungLang": "Um 8 Subnetze zu bilden, braucht man 3 zusätzliche Bits – das ergibt /27 mit je 30 nutzbaren Host-Adressen.\n• Schritt 1: Für 8 Subnetze gilt 2^n = 8, also n = 3 Bits.\n• Schritt 2: Neues Präfix: /24 + 3 = /27.\n• Schritt 3: Pro Subnetz 2^(32-27) = 2^5 = 32 Adressen insgesamt, minus 2 (Netz- und Broadcast-Adresse) = 30 nutzbare Host-Adressen.\n• Schritt 4: Die 8 Subnetze beginnen bei 192.168.10.0/27 (0), 192.168.10.32/27 (32), 192.168.10.64/27 (64), 192.168.10.96/27 (96), 192.168.10.128/27, 192.168.10.160/27, 192.168.10.192/27, 192.168.10.224/27. Jedes Subnetz hat einen Adressbereich von 32 Adressen (Differenz 32).\nMerke: Subnetting segmentiert ein Netz sauberer und sicherer; jedes zusätzliche Bit verdoppelt die Zahl der Subnetze.",
+    "erklaerungLang": "Um 8 Subnetze zu bilden, braucht man 3 zusätzliche Bits – das ergibt /27 mit je 30 nutzbaren Host-Adressen.\n• Schritt 1: Für 8 Subnetze gilt 2^n = 8, also n = 3 Bits.\n• Schritt 2: Neues Präfix: /24 + 3 = /27.\n• Schritt 3: Pro Subnetz 2^(32-27) = 2^5 = 32 Adressen insgesamt, minus 2 (Netz- und Broadcast-Adresse) = 30 nutzbare Host-Adressen.\n• Schritt 4: Die 8 Subnetze beginnen bei 192.168.10.0/27 (0), 192.168.10.32/27 (32), 192.168.10.64/27 (64), 192.168.10.96/27 (96), 192.168.10.128/27, 192.168.10.160/27, 192.168.10.192/27, 192.168.10.224/27. Jedes Subnetz hat einen Adressbereich von 32 Adressen (Differenz 32).\n• Typischer Fehler: Wer Netz- und Broadcast-Adresse nicht abzieht, erhält 32 statt 30 nutzbare Adressen.\nMerke: Subnetting segmentiert ein Netz sauberer und sicherer; jedes zusätzliche Bit verdoppelt die Zahl der Subnetze.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting: ein Netz in mehrere Netze teilen",
     "varianten": [
       {
@@ -8313,7 +8313,7 @@
           }
         ],
         "erklaerungKurz": "Subnetting teilt ein Netzwerk in kleinere Subnetze. Für 4 Subnets benötigt man 2 Bits (2^2=4). Das neue Präfix ist /26, pro Subnet stehen 62 nutzbare Adressen zur Verfügung.",
-        "erklaerungLang": "Schritt 1: Um 4 Subnets zu erstellen, brauchen wir 2^n = 4, also n = 2 Bits. Schritt 2: Neues Präfix: /24 + 2 = /26. Schritt 3: Pro Subnet: 2^(32-26) = 2^6 = 64 Adressen insgesamt, minus 2 (Netz- und Broadcast-Adresse) = 62 nutzbare Host-Adressen. Schritt 4: Die Subnets beginnen bei: 192.168.20.0/26, 192.168.20.64/26, 192.168.20.128/26, 192.168.20.192/26. Jedes Subnet hat einen Adressbereich von 64 Adressen (Differenz 64). Subnetting ist essentiell für IP-Netzwerkdesign: Es ermöglicht bessere Segmentierung, Sicherheit und Effizienz."
+        "erklaerungLang": "Um 4 Subnetze zu bilden, braucht man 2 zusätzliche Bits – das ergibt /26 mit je 62 nutzbaren Host-Adressen.\n• Schritt 1: Für 4 Subnetze gilt 2^n = 4, also n = 2 Bits.\n• Schritt 2: Neues Präfix: /24 + 2 = /26.\n• Schritt 3: Pro Subnetz 2^(32-26) = 2^6 = 64 Adressen insgesamt, minus 2 (Netz- und Broadcast-Adresse) = 62 nutzbare Host-Adressen.\n• Schritt 4: Die Subnetze beginnen im Abstand von 64 Adressen: 192.168.20.0/26, 192.168.20.64/26, 192.168.20.128/26, 192.168.20.192/26.\n• Typischer Fehler: Wer Netz- und Broadcast-Adresse nicht abzieht, erhält 64 statt 62 nutzbare Adressen.\nMerke: Subnetting segmentiert ein Netz sauberer und sicherer; jedes zusätzliche Bit verdoppelt die Zahl der Subnetze."
       },
       {
         "frage": "Ein Unternehmen nutzt das Netzwerk 172.16.5.0/24. Dieses soll in 16 gleich große Subnets für verschiedene Abteilungen aufgeteilt werden. Berechne die neue Subnetzmaske, die Anzahl der nutzbaren Adressen pro Subnet und gib die ersten vier Subnets an.",
@@ -8360,7 +8360,7 @@
           }
         ],
         "erklaerungKurz": "Subnetting teilt ein Netzwerk in kleinere Subnetze. Für 16 Subnets benötigt man 4 Bits (2^4=16). Das neue Präfix ist /28, pro Subnet stehen 14 nutzbare Adressen zur Verfügung.",
-        "erklaerungLang": "Schritt 1: Um 16 Subnets zu erstellen, brauchen wir 2^n = 16, also n = 4 Bits. Schritt 2: Neues Präfix: /24 + 4 = /28. Schritt 3: Pro Subnet: 2^(32-28) = 2^4 = 16 Adressen insgesamt, minus 2 (Netz- und Broadcast-Adresse) = 14 nutzbare Host-Adressen. Schritt 4: Die Subnets beginnen bei: 172.16.5.0/28, 172.16.5.16/28, 172.16.5.32/28, 172.16.5.48/28, 172.16.5.64/28, 172.16.5.80/28, 172.16.5.96/28, 172.16.5.112/28 usw.. Jedes Subnet hat einen Adressbereich von 16 Adressen (Differenz 16). Subnetting ist essentiell für IP-Netzwerkdesign: Es ermöglicht bessere Segmentierung, Sicherheit und Effizienz."
+        "erklaerungLang": "Um 16 Subnetze zu bilden, braucht man 4 zusätzliche Bits – das ergibt /28 mit je 14 nutzbaren Host-Adressen.\n• Schritt 1: Für 16 Subnetze gilt 2^n = 16, also n = 4 Bits.\n• Schritt 2: Neues Präfix: /24 + 4 = /28.\n• Schritt 3: Pro Subnetz 2^(32-28) = 2^4 = 16 Adressen insgesamt, minus 2 (Netz- und Broadcast-Adresse) = 14 nutzbare Host-Adressen.\n• Schritt 4: Die Subnetze beginnen im Abstand von 16 Adressen: 172.16.5.0/28, 172.16.5.16/28, 172.16.5.32/28, 172.16.5.48/28 und so weiter bis 172.16.5.240/28.\n• Typischer Fehler: Wer Netz- und Broadcast-Adresse nicht abzieht, erhält 16 statt 14 nutzbare Adressen.\nMerke: Subnetting segmentiert ein Netz sauberer und sicherer; jedes zusätzliche Bit verdoppelt die Zahl der Subnetze."
       }
     ],
     "wissenspunkt": {
@@ -13812,7 +13812,7 @@
       ]
     ],
     "erklaerungKurz": "IPv6 kürzt führende Nullen und eine Nullgruppenfolge mit „::“; 2001:db8::/32 ist für Dokumentation reserviert. Eine MAC hat 48 Bit, die ersten 24 sind die Herstellerkennung (OUI).",
-    "erklaerungLang": "IPv6- und MAC-Adressen werden in festen Schreibweisen angegeben.\n• IPv6 kürzt führende Nullen und eine Nullgruppenfolge mit „::“: 2001:0db8:0000:0000:0000:0000:0000:00a1 wird 2001:db8::a1; sie ist 128 Bit lang und liegt im Dokumentationsbereich 2001:db8::/32 (formal im Global-Unicast-Bereich, keine Link-Local-Adresse, die mit fe80:: beginnt).\n• Die MAC 00-1B-44-11-3A-B7 wird mit Doppelpunkten geschrieben: 00:1b:44:11:3a:b7.\n• Eine MAC hat 48 Bit; die ersten 24 Bit sind die Herstellerkennung (OUI). Vergeben wird sie nicht vom Router.\nMerke: IPv6 128 Bit, MAC 48 Bit mit Herstellerkennung in den ersten 24.",
+    "erklaerungLang": "IPv6- und MAC-Adressen werden in festen Schreibweisen angegeben.\n• IPv6 kürzt führende Nullen und eine Nullgruppenfolge mit „::“: 2001:0db8:0000:0000:0000:0000:0000:00a1 wird 2001:db8::a1; sie ist 128 Bit lang und liegt im Dokumentationsbereich 2001:db8::/32 (formal im Global-Unicast-Bereich, keine Link-Local-Adresse, die mit fe80:: beginnt).\n• Die MAC 00-1B-44-11-3A-B7 wird mit Doppelpunkten geschrieben: 00:1b:44:11:3a:b7.\n• Eine MAC hat 48 Bit; die ersten 24 Bit sind die Herstellerkennung (OUI). Vergeben wird sie nicht vom Router.\n• Typischer Fehler: Wer 2001:db8:a1 mit einfachem Doppelpunkt schreibt, erhält eine ungültige Adresse mit nur drei Gruppen.\nMerke: IPv6 128 Bit, MAC 48 Bit mit Herstellerkennung in den ersten 24.",
     "verweis": "Modul 04, Abschnitt 4.1 – IPv6 in Kürze",
     "wichtigkeit": {
       "ap1": 3,
@@ -13957,7 +13957,7 @@
       ]
     ],
     "erklaerungKurz": "/22 fasst vier /24-Netze zusammen: 172.16.8.0 bis 172.16.11.255; das Gateway ist die Router-Adresse, DNS nutzt Port 53.",
-    "erklaerungLang": "Aus Adresse und Präfix lassen sich Netz, Broadcast und Gateway ableiten.\n• /22 fasst vier /24-Netze zusammen: Blockgröße 4 im dritten Oktett (Netzgrenzen 0, 4, 8, 12 …): 8 ist ein Vielfaches von 4, das Netz ist 172.16.8.0/22 und umfasst 172.16.8.0 bis 172.16.11.255.\n• Die Broadcast-Adresse ist die letzte Adresse: 172.16.11.255.\n• Standardgateway ist die Router-Adresse am LAN, 172.16.8.1; DNS-Anfragen nutzen Port 53.\nMerke: Blockgröße im Oktett bestimmen, Broadcast ist die letzte Adresse des Blocks.",
+    "erklaerungLang": "Aus Adresse und Präfix lassen sich Netz, Broadcast und Gateway ableiten.\n• /22 fasst vier /24-Netze zusammen: Blockgröße 4 im dritten Oktett (Netzgrenzen 0, 4, 8, 12 …): 8 ist ein Vielfaches von 4, das Netz ist 172.16.8.0/22 und umfasst 172.16.8.0 bis 172.16.11.255.\n• Die Broadcast-Adresse ist die letzte Adresse: 172.16.11.255.\n• Standardgateway ist die Router-Adresse am LAN, 172.16.8.1; DNS-Anfragen nutzen Port 53.\n• Typischer Fehler: Wer wie bei /24 rechnet, erhält als Broadcast 172.16.8.255 statt 172.16.11.255.\nMerke: Blockgröße im Oktett bestimmen, Broadcast ist die letzte Adresse des Blocks.",
     "verweis": "Modul 04, Abschnitt 4.1 – IP-Adressierung",
     "wichtigkeit": {
       "ap1": 3,
@@ -14060,7 +14060,7 @@
       "Einsparung: 78.000 € − 64.000 € = 14.000 €"
     ],
     "erklaerungKurz": "Gekürztes Budget 64.000 €, Kosten 78.000 € – es müssen 14.000 € eingespart werden (nur Kannkriterien sind verhandelbar).",
-    "erklaerungLang": "Wird das Budget gekürzt, müssen Anforderungen mit mindestens dem Differenzbetrag gestrichen werden.\n• Kosten: 30.000 € + 26.000 € + 12.000 € + 10.000 € = 78.000 €\n• Budget: 80.000 € · 0,80 = 64.000 €\n• Einsparung: 78.000 € − 64.000 € = 14.000 €\nMerke: Gestrichen werden nur Kannkriterien, Musskriterien bleiben im Lastenheft.",
+    "erklaerungLang": "Wird das Budget gekürzt, müssen Anforderungen mit mindestens dem Differenzbetrag gestrichen werden.\n• Kosten: 30.000 € + 26.000 € + 12.000 € + 10.000 € = 78.000 €\n• Budget: 80.000 € · 0,80 = 64.000 €\n• Einsparung: 78.000 € − 64.000 € = 14.000 €\n• Typischer Fehler: Wer die Kürzung vergisst, sieht 2.000 € Spielraum statt 14.000 € Einsparbedarf.\nMerke: Gestrichen werden nur Kannkriterien, Musskriterien bleiben im Lastenheft.",
     "verweis": "Modul 04, Abschnitt 4.1 – Lastenheft vs. Pflichtenheft",
     "wissenspunkt": {
       "id": "M04-abnahme-aenderung",
@@ -14102,7 +14102,7 @@
       "Mehrpreis: 18 h · 85 €/h = 1.530 €"
     ],
     "erklaerungKurz": "6 Arbeitsplätze · 3 h = 18 h; 18 h · 85 € = 1.530 € Mehrpreis.",
-    "erklaerungLang": "Nach der Freigabe läuft jede Erweiterung über einen Änderungsantrag mit eigenem Mehrpreis.\n• Zusätzliche Stunden: 6 · 3 = 18 h\n• Mehrpreis: 18 h · 85 €/h = 1.530 €\nMerke: Mehrpreis = zusätzliche Menge · Stunden je Einheit · Stundensatz.",
+    "erklaerungLang": "Nach der Freigabe läuft jede Erweiterung über einen Änderungsantrag mit eigenem Mehrpreis.\n• Zusätzliche Stunden: 6 · 3 = 18 h\n• Mehrpreis: 18 h · 85 €/h = 1.530 €\n• Typischer Fehler: Wer alle 46 Arbeitsplätze statt der sechs zusätzlichen rechnet, erhält 11.730 € statt 1.530 €.\nMerke: Mehrpreis = zusätzliche Menge · Stunden je Einheit · Stundensatz.",
     "verweis": "Modul 04, Abschnitt 4.1 – Lastenheft vs. Pflichtenheft",
     "wissenspunkt": {
       "id": "M04-abnahme-aenderung",

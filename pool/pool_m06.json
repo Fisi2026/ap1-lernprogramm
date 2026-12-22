@@ -7854,7 +7854,7 @@
       }
     ],
     "erklaerungKurz": "Speicherbedarf = (Vollbackups × Größe) + (differentielle × Größe), umgerechnet in GB. 1 GB = 1.000 MB – MB und GB sind dezimale Präfixe; die binäre Umrechnung mit 1.024 gehört zu MiB und GiB.",
-    "erklaerungLang": "Der Speicherbedarf ergibt sich aus den Vollbackups plus den differentiellen Backups, umgerechnet in GB.\n• Schritt 1: {tage} ÷ 7 Wochen × {vollMB} MB je Sonntags-Vollbackup = {s1} MB für alle Vollbackups.\n• Schritt 2: 5 Arbeitstage je Woche × ({tage} ÷ 7 Wochen) = {s2} differentielle Backups.\n• Schritt 3: {s2} × {diffMB} MB = {s3} MB für differentielle Backups.\n• Schritt 4: ({s1} + {s3}) MB = {s1+s3} MB ÷ 1.000 ≈ {s4|2} GB.\n• Die Ohligschläger Modevertrieb GmbH sollte daher eine Speicherlösung oberhalb von {s4|2} GB (mit Puffer) bereitstellen.\nMerke: Ein differenzielles Backup sichert alles seit der letzten Vollsicherung; zur Wiederherstellung genügen die letzte Vollsicherung und das letzte differenzielle Backup. Die werktäglichen Läufe senken den möglichen Datenverlust zwischen zwei Vollsicherungen (RPO = Recovery Point Objective, zulässiger Datenverlust).",
+    "erklaerungLang": "Der Speicherbedarf ergibt sich aus den Vollbackups plus den differentiellen Backups, umgerechnet in GB.\n• Schritt 1: {tage} ÷ 7 Wochen × {vollMB} MB je Sonntags-Vollbackup = {s1} MB für alle Vollbackups.\n• Schritt 2: 5 Arbeitstage je Woche × ({tage} ÷ 7 Wochen) = {s2} differentielle Backups.\n• Schritt 3: {s2} × {diffMB} MB = {s3} MB für differentielle Backups.\n• Schritt 4: ({s1} + {s3}) MB = {s1+s3} MB ÷ 1.000 ≈ {s4|2} GB.\n• Die Ohligschläger Modevertrieb GmbH sollte daher eine Speicherlösung oberhalb von {s4|2} GB (mit Puffer) bereitstellen.\n• Typischer Fehler: Wer an allen {tage} Tagen ein differenzielles Backup zählt, erhält {(s1+tage*diffMB)/1000|2} statt {s4|2} GB.\nMerke: Ein differenzielles Backup sichert alles seit der letzten Vollsicherung; zur Wiederherstellung genügen die letzte Vollsicherung und das letzte differenzielle Backup. Die werktäglichen Läufe senken den möglichen Datenverlust zwischen zwei Vollsicherungen (RPO = Recovery Point Objective, zulässiger Datenverlust).",
     "verweis": "Modul 06, Abschnitt 6.4 – Backup & Verfügbarkeit",
     "variablen": {
       "vollMB": {
@@ -9415,7 +9415,7 @@
       "Summe: 15 + 30 + 45 + 60 = 150 GB"
     ],
     "erklaerungKurz": "Differenziell wächst täglich um 15 GB: 15 + 30 + 45 + 60 = 150 GB.",
-    "erklaerungLang": "Eine differenzielle Sicherung enthält alles, was sich seit der letzten Vollsicherung geändert hat.\n• Dienstag: 15 GB (Änderungen seit Montag)\n• Mittwoch: 2 · 15 = 30 GB\n• Donnerstag: 3 · 15 = 45 GB\n• Freitag: 4 · 15 = 60 GB\n• Summe: 15 + 30 + 45 + 60 = 150 GB\nMerke: Jede Tagessicherung enthält die Änderungen aller Tage seit der Vollsicherung – sie wird täglich größer.",
+    "erklaerungLang": "Eine differenzielle Sicherung enthält alles, was sich seit der letzten Vollsicherung geändert hat.\n• Dienstag: 15 GB (Änderungen seit Montag)\n• Mittwoch: 2 · 15 = 30 GB\n• Donnerstag: 3 · 15 = 45 GB\n• Freitag: 4 · 15 = 60 GB\n• Summe: 15 + 30 + 45 + 60 = 150 GB\n• Typischer Fehler: Wer für jeden Tag nur 15 GB ansetzt, erhält 60 GB statt 150 GB. Das wäre die inkrementelle Sicherung.\nMerke: Jede Tagessicherung enthält die Änderungen aller Tage seit der Vollsicherung – sie wird täglich größer.",
     "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung und Backup-Verfahren",
     "wissenspunkt": {
       "id": "M06-sicherungsarten",
@@ -9466,13 +9466,13 @@
       "folge": "(voll+diff)/1000"
     },
     "musterweg": [
-      "28 Tage sind 4 Wochen: 4 · 500 MB = 2.000 MB",
-      "5 Arbeitstage · 4 Wochen = 20 differenzielle Sicherungen",
-      "20 · 120 MB = 2.400 MB",
-      "(2.000 MB + 2.400 MB) / 1.000 = 4,4 GB"
+      "Vollsicherungen: 28 Tage sind 4 Wochen, 4 · 500 MB = 2.000 MB",
+      "Anzahl: 5 Arbeitstage · 4 Wochen = 20 differenzielle Sicherungen",
+      "Differenzielle Sicherungen: 20 · 120 MB = 2.400 MB",
+      "Gesamt: (2.000 MB + 2.400 MB) / 1.000 = 4,4 GB"
     ],
     "erklaerungKurz": "2.000 MB + 2.400 MB = 4.400 MB = 4,4 GB.",
-    "erklaerungLang": "Speicherbedarf = Vollsicherungen + differenzielle Sicherungen über die Aufbewahrungsdauer.\n• 28 Tage = 4 Wochen: 4 · 500 MB = 2.000 MB\n• 5 Arbeitstage · 4 Wochen = 20 differenzielle Sicherungen\n• 20 · 120 MB = 2.400 MB\n• (2.000 MB + 2.400 MB) / 1.000 = 4,4 GB\nMerke: Dezimal umrechnen: 1 GB = 1.000 MB; die Anzahl der Sicherungen kommt aus den Wochen.",
+    "erklaerungLang": "Speicherbedarf = Vollsicherungen + differenzielle Sicherungen über die Aufbewahrungsdauer.\n• Vollsicherungen: 28 Tage sind 4 Wochen, 4 · 500 MB = 2.000 MB\n• Anzahl: 5 Arbeitstage · 4 Wochen = 20 differenzielle Sicherungen\n• Differenzielle Sicherungen: 20 · 120 MB = 2.400 MB\n• Gesamt: (2.000 MB + 2.400 MB) / 1.000 = 4,4 GB\n• Typischer Fehler: Wer an allen 28 Tagen eine differenzielle Sicherung zählt, erhält 5,36 GB statt 4,4 GB.\nMerke: Dezimal umrechnen: 1 GB = 1.000 MB; die Anzahl der Sicherungen kommt aus den Wochen.",
     "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung und Backup-Verfahren",
     "wissenspunkt": {
       "id": "M06-sicherungsarten",
