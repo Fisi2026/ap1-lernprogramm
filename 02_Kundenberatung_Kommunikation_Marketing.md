@@ -116,7 +116,7 @@ vom Finanzamt zurück. Steht im Angebot ein Bruttopreis, zuerst die Umsatzsteuer
 | Stufe | Rechenschritt | Was sie bedeutet |
 |---|---|---|
 | **Listeneinkaufspreis** | | Preis aus der Preisliste des Lieferanten, ohne jeden Abzug |
-| − **Rabatt** | z. B. 20 % vom Listenpreis | Preisnachlass auf den Listenpreis, z. B. **Mengen**-, **Treue**- oder **Handelsrabatt** (z. B. 10 % für Großkunden): gibt es für die Bestellung bzw. die Geschäftsbeziehung, unabhängig vom Zahlungszeitpunkt – nicht zu verwechseln mit Skonto |
+| − **Rabatt** | z. B. 20 % vom Listenpreis | Preisnachlass auf den Listenpreis, z. B. **Mengenrabatt** (z. B. 10 % für Großkunden), **Treuerabatt** oder **Handelsrabatt** (für Wiederverkäufer): gibt es für die Bestellung bzw. die Geschäftsbeziehung, unabhängig vom Zahlungszeitpunkt – nicht zu verwechseln mit Skonto |
 | = **Zieleinkaufspreis** | | Preis nach Rabatt, noch vor Skonto |
 | − **Skonto** | z. B. 2 % vom Zieleinkaufspreis | **Zahlungs**ermäßigung: gibt es nur bei schneller Zahlung |
 | = **Bareinkaufspreis** | | der Betrag, der tatsächlich überwiesen wird |
@@ -428,7 +428,7 @@ Sender → Nachricht → Kanal → Empfänger → Rückmeldung
 - **Semantisch** (Bedeutung): Fachbegriffe, die der Empfänger nicht versteht
 - **Organisatorisch** (Ablauf): falscher Adressat, zugesagte Frist wird nicht eingehalten
 
-**Feedback (Rückkopplung):** Bestätigung, dass die Botschaft verstanden wurde
+**Feedback (Rückkopplung):** Bestätigung, dass die Botschaft verstanden wurde. Im ursprünglichen Modell von Shannon und Weaver läuft die Nachricht nur in eine Richtung; die Rückmeldung im Schema oben ist eine spätere Ergänzung.
 - Beispiel: Kunde wiederholt das Angebot in eigenen Worten → Sender erkennt Missverständnis früh
 
 **Techniken des aktiven Zuhörens:**

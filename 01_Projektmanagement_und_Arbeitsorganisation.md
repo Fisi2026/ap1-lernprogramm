@@ -18,9 +18,10 @@ Fragenkomplex 01 (Taxonomiestufe: kennen, beurteilen, anwenden können). Projekt
 
 ### Merkmale eines Projektes
 
-Ein Projekt ist durch folgende Charakteristika definiert — sie stammen aus der
-**DIN 69901**, der deutschen Norm für Projektmanagement, und werden in der Prüfung oft
-ausdrücklich danach gefragt:
+Ein Projekt ist durch folgende Charakteristika definiert. Grundlage ist die
+**DIN 69901**, die deutsche Norm für Projektmanagement; in der Prüfung wird oft
+ausdrücklich nach diesen Merkmalen gefragt. Nur die Komplexität steht nicht in der Definition der Norm,
+sie wird aber meist als weiteres Merkmal mitgenannt:
 - **Einmaligkeit**: Kein Serienprodukt, jedes Projekt ist einzigartig
 - **Zielvorgabe**: Klare, definierte Ziele (z. B. „Netzwerk in Zweigstelle einrichten")
 - **Zeitliche Begrenzung**: Festgelegte Start- und Endtermine
