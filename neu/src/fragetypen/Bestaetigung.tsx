@@ -42,7 +42,8 @@ export function Bestaetigung({ urteile, texte, maximum, antwort, aufAntwort, auf
       {offen && (
         <p className="text-muted-foreground">
           Vergleiche deine Textantworten mit der Lösung und hake an, was stimmt. Auch sinngemäß
-          Richtiges zählt: Die App erkennt nur Wörter, nicht die Bedeutung. Nicht Angehaktes zählt nicht.
+          Richtiges zählt. Die App erkennt nur Wörter, nicht die Bedeutung: Auch ein falscher Satz
+          kann einen Vorschlag auslösen. Nicht Angehaktes zählt nicht.
         </p>
       )}
       {unfertig && nurAnzeige && <p className="text-muted-foreground">Die Bewertung wurde nicht abgeschlossen.</p>}

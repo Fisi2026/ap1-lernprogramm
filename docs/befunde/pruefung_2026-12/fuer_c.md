@@ -42,3 +42,4 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - erledigt (BR3): „*“ gilt im Klassendiagramm als „0..*“ (RT3, `diagramm_vergleich.ts`).
 - erledigt (BR4): „1.000 W“ im Rechenassistenten (ZF1), Liste `ALTLAST.einheit` ist leer; behoben in `bewertung.ts` statt in `zahlen.ts`.
 - KS4: neue Dateien `kurz/kurz_07.md` und `kurz/kurz_08.md`, noch nicht in der App (macht KS5). Seite 08 ist ganz AP2, der Hinweis steht oben und muss sichtbar bleiben. Bei 390 px die Tabelle der Rechtsformen (fünf Spalten) und die der Organisationsformen (vier Spalten) ansehen.
+- BR6, `neu/` (für KX1): 27 Tests rot, auch ohne BR6. Nach `build_kurs.py`, `build_spick.py` und `melde_ids.js` bleiben zu prüfen: `schema.deckung`, `simulation.test` (istSimKarte), `verweis.bestand` (3), `bewertung.pool` (tippbar: neuer Verstoß), `schnappschuss.jsdom` (11).

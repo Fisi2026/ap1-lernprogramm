@@ -44,6 +44,31 @@ function nennungenAus(eingabe: unknown): string[] {
   return istText(eingabe) ? eingabe.split("\n") : [];
 }
 
+/** Einen laengeren Satz zitiert die App nicht: abgeschnitten koennte er das Gegenteil sagen. */
+const MAX_ZITAT = 300;
+/** Satzende = Satzzeichen, dann Leerraum und ein Grossbuchstabe. Kein Ende: nach Ziffer oder Einzelbuchstabe („10. Mai“, „z. B.“) und nach
+    diesen Abkuerzungen. Eine Zeile trennt nur vor einem Aufzaehlungszeichen. Im Zweifel bleibt zusammen, was zusammengehoert. */
+const ABKUERZUNG = /(?:^|[\s(])(?:\p{L}|\d+|abs|allg|art|bspw|bzgl|bzw|ca|dt|engl|etc|evtl|gem|ggf|ggfs|inkl|insb|lt|max|min|mind|mio|mrd|mtl|nr|sog|std|tel|ugs|usw|vgl|zzgl)\.$/iu;
+function saetzeAus(text: string): string[] {
+  const aus: string[] = [];
+  for (const zeile of text.split(/\n(?=\s*(?:[-–•*]|\d+[.)])\s)/)) {
+    let satz = "";
+    for (const teil of zeile.split(/(?<=[.!?][)“"]?)\s+(?=[„"(]?\p{Lu})/u)) {
+      satz = satz === "" ? teil : `${satz} ${teil}`;
+      if (!ABKUERZUNG.test(satz)) { aus.push(satz); satz = ""; }
+    }
+    aus.push(satz);
+  }
+  return aus.map((s) => s.trim()).filter((s) => s !== "");
+}
+/** BR6 (22.12.2026): der eigene Satz, in dem die Begriffe stehen. Der Abgleich zaehlt Woerter; ob die Aussage stimmt (gemessen: 31 % der
+    falschen kommen durch), sieht nur der Lerner. Ein einziger Satz oder ueber Saetze verteilte Begriffe: keine Fundstelle. */
+function fundstelle(text: string, begriffe: Begriffe, muster: string): string | undefined {
+  const saetze = saetzeAus(text);
+  const satz = saetze.length > 1 ? saetze.find((s) => trifftBegriffe(s, begriffe, muster)) : undefined;
+  return satz === undefined || satz.length > MAX_ZITAT ? undefined : `gefunden in: „${satz}“`;
+}
+
 /** Hoechstgewichtige Zuordnung Nennung ↔ Kernpunkt. Kernpunkte nach Punkten absteigend, je einer ueber einen
     erweiternden Weg (Kuhn): fuer Gewichte nur auf einer Seite ist diese gierige Reihenfolge optimal (Transversal-Matroid).
     Liefert je Kernpunkt-Index die Nennung oder -1. */
@@ -78,7 +103,12 @@ export const PUNKTELISTE = {
     /* B3 (22.12.2026): eine Reihe Fachwoerter ohne Aussage trifft nichts. Sie bleibt unsicher: der Lerner darf anhaken. */
     const treffer = kp.map((p) => zaehlend.map((t) => t.trim() !== "" && !istWortsalat(t) && trifftBegriffe(t, p.begriffe, m)));
     if (n === undefined) {
-      return kp.map((p, k) => ({ id: p.id, punkte: p.punkte, vorschlag: treffer[k]?.[0] === true, sicher: false }));
+      return kp.map((p, k) => {
+        const u: ElementUrteil = { id: p.id, punkte: p.punkte, vorschlag: treffer[k]?.[0] === true, sicher: false };
+        const grund = u.vorschlag ? fundstelle(zaehlend[0] ?? "", p.begriffe, m) : undefined;
+        if (grund !== undefined) u.grund = grund;
+        return u;
+      });
     }
     const reihenfolge = staerkste(kp).map((p) => kp.indexOf(p));
     const von = zuordnen(treffer, reihenfolge, zaehlend.length);
