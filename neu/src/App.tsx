@@ -81,13 +81,13 @@ interface SchirmKontext {
    ist ein Typfehler, kein stiller „noch nicht gebaut"-Kasten mehr. */
 const SCHIRME: Record<Bereich, (k: SchirmKontext) => ReactNode> = {
   /* E1 (Nutzer-Entscheid 07.12.2026): die Startseite IST der Einstieg; „Üben“ zeigt ihn, bis „Start“ gedrückt ist. */
-  start: ({ lernstand, starteUeben }) => <Einstieg lernstand={lernstand} starte={starteUeben} />,
+  start: ({ lernstand, starteUeben, geheZu }) => <Einstieg lernstand={lernstand} starte={starteUeben} zurSimulation={() => geheZu("sim")} />,
   frage: ({ lernstand, route, geheZu }) => (
     <Einzelfrage key={route.frageId ?? ""} id={route.frageId} lernstand={lernstand} geheZu={geheZu} />
   ),
-  ueben: ({ lernstand, uebenLaeuft, starteUeben, zumEinstieg }) => uebenLaeuft
+  ueben: ({ lernstand, uebenLaeuft, starteUeben, zumEinstieg, geheZu }) => uebenLaeuft
     ? <Ueben lernstand={lernstand} aendereAuswahl={zumEinstieg} />
-    : <Einstieg lernstand={lernstand} starte={starteUeben} />,
+    : <Einstieg lernstand={lernstand} starte={starteUeben} zurSimulation={() => geheZu("sim")} />,
   stat: ({ lernstand, poolDa }) => <Statistik stand={lernstand.stand} fragen={poolDa ? FRAGEN : []} />,
   einst: ({ lernstand, geheZu }) => <Einstellungen lernstand={lernstand} oeffneMeldungen={() => geheZu("meldungen")} />,
   fd: ({ lernstand, geheZu }) => <Fehlerdeck lernstand={lernstand} oeffneFrage={(id) => geheZu("frage", id)} />,

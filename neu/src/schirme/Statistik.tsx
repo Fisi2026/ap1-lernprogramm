@@ -19,7 +19,9 @@ import { bereitschaftJeTeil, kennzahlen, type Bereitschaft } from "@/kern/kennza
 import type { Frage } from "@/daten/typen";
 import { aktivitaet, simVerlauf } from "@/kern/bereitschaft";
 import { teilDesGebiets } from "@/kern/wichtigkeit";
+import { planThemen, type PlanThema } from "@/kern/lernplan";
 import type { Lernstand } from "@/kern/stand";
+import { Punkteschaetzung, Staerkenkarte, Wochenverlauf } from "./Fortschritt";
 
 /** Die Ampel aus logik.js in eine Farbe uebersetzt — die Namen kommen von dort. */
 /* Proben 18.12.2026 (Nutzer-Entscheid „echte Ampelfarben"): vorher gruen = chart-1 (hellgrau) und gelb = chart-4
@@ -42,6 +44,9 @@ export function Statistik({ stand, fragen = KEINE }: { stand: Lernstand; fragen?
   /* Teilfilter-Audit 07.12.2026: „faellig“ = was Ueben ziehen kann; ohne Pool (fragen leer) keine Zahl. */
   const nachId = useMemo(() => (fragen.length ? new Map(fragen.map((f) => [f.id, f])) : null), [fragen]);
   const k = kennzahlen(stand, undefined, nachId ? (id) => nachId.get(id) : null);
+  /* LP2: ohne Pool kein Themengewicht, dann fehlen Schaetzung, Staerken und Wochenverlauf, bis er da ist. */
+  const themen = useMemo(() => (fragen.length ? planThemen(stand, fragen) : null), [stand, fragen]);
+  const [jetzt] = useState(Date.now);   // Zeitpunkt beim Oeffnen (Date.now() im Rendern ist unrein – oxlint react/purity, wie Einstellungen)
   const nachCode = new Map([
     ...jeTeil.ap1.gebiete.filter((g) => teilDesGebiets(g.code) === "ap1"),
     ...jeTeil.ap2.gebiete.filter((g) => teilDesGebiets(g.code) === "ap2"),
@@ -64,7 +69,9 @@ export function Statistik({ stand, fragen = KEINE }: { stand: Lernstand; fragen?
                 fuss={k.quote === null ? "noch keine Quote" : `${k.quote} % richtig`} />
       </div>
 
-      <Verlauf stand={stand} />
+      {themen && <Punkteschaetzung stand={stand} themen={themen} jetzt={jetzt} />}
+      {themen && <Staerkenkarte themen={themen} />}
+      <Verlauf stand={stand} themen={themen} jetzt={jetzt} />
 
       <Card className="p-5">
         <h2 className="mb-4 text-[0.9375rem] font-semibold">Je Prüfungsgebiet</h2>
@@ -165,9 +172,8 @@ function BereitschaftKachel({ titel, b }: { titel: string; b: Bereitschaft }) {
 
 /* LS V6: Simulationsverlauf (letzte Noten) und Aktivität der letzten 14 Tage. Ohne Daten steht „noch keine“ da,
    kein erfundener Balken. */
-function Verlauf({ stand }: { stand: Lernstand }) {
+function Verlauf({ stand, themen, jetzt }: { stand: Lernstand; themen: readonly PlanThema[] | null; jetzt: number }) {
   const sims = simVerlauf(stand.simHistorie);
-  const [jetzt] = useState(Date.now);   // Zeitpunkt beim Oeffnen (Date.now() im Rendern ist unrein – oxlint react/purity, wie Einstellungen)
   const tage = aktivitaet(stand.dailyCounts, jetzt);
   const max = Math.max(1, ...tage.map((t) => t.n));
   return (
@@ -196,6 +202,7 @@ function Verlauf({ stand }: { stand: Lernstand }) {
           ))}
         </div>
       </div>
+      {themen && <Wochenverlauf stand={stand} themen={themen} jetzt={jetzt} />}
     </Card>
   );
 }

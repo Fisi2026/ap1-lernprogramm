@@ -1,10 +1,11 @@
 /* ============================================================================
-   KURZE RUNDEN MIT FESTER REIHENFOLGE (UE1, 22.12.2026)
+   KURZE RUNDEN MIT FESTER REIHENFOLGE (UE1, LP2, 22.12.2026)
 
-   Drei Wege stellen Karten fuer eine Runde zusammen, alle drei OHNE eigene Zieh- oder Buchungsregel:
+   Vier Wege stellen Karten fuer eine Runde zusammen, alle OHNE eigene Zieh- oder Buchungsregel:
      * Fehlerdeck nach Thema – die faelligen Karten eines Themas (`faelligeAusDeck`, `deckKandidat`)
      * aehnliche Aufgabe     – eine andere Frage zum selben Wissenspunkt (`daten/laden.ts` `nachPunkt`)
      * Kurzuebung            – eine Folge gewoehnlicher Uebungszuege (`ziehe`), bis das Zeitbudget voll ist
+     * Schritt im Lernplan   – ebenso, bis die Zahl erreicht ist (`planRunde`)
    ⛔ Eine Deck-Karte mit Wissenspunkt kommt auch hier nie selbst, sondern als Gegenstueck (Nutzer-Entscheid
       08.12.2026). Deshalb traegt jede Karte `fuer`: gebucht wird mit `bucheMitPunkt(buche, fuer)`.
    ⛔ Diese Datei veraendert keinen Lernstand. Importe relativ mit Endung `.ts` (E49).
@@ -64,17 +65,18 @@ export function deckNachThema(d: Pick<DeckStand, "faellig" | "spaeter">): DeckTh
     b.faellig.length - a.faellig.length || b.spaeter.length - a.spaeter.length || a.key.localeCompare(b.key, "de"));
 }
 
-/** Die Runde zu einem Thema: je faelliger Karte das, was auch Üben dafuer zoege, jede Frage hoechstens einmal.
+/** Die Runde zu einem Thema (`key` `null` = alle Themen, hoechstens `hoechstens` Karten): je faelliger Karte das, was auch Üben dafuer zoege, jede Frage hoechstens einmal.
     Eine Karte, die schon dran war (selbst oder ueber ihr Gegenstueck), kommt in derselben Runde nicht noch einmal.
     Kann kuerzer sein als die Zahl der faelligen Karten: ohne freies Gegenstueck wartet eine Karte. */
-export function themenRunde(k: RundenKontext, key: string): RundenKarte[] {
+export function themenRunde(k: RundenKontext, key: string | null, hoechstens = Infinity): RundenKarte[] {
   const zk = ziehkontext(k);
   const imTeil = (f: Frage) => uebenPasst(k.stand, f);
   const runde: RundenKarte[] = [];
   const belegt = new Set<string>();
   for (const karte of faelligeAusDeck(zk, imTeil)) {
+    if (runde.length >= hoechstens) break;
     const f = k.nachId(karte);
-    if (!f || belegt.has(karte) || themaKey(f.modul, f.thema) !== key) continue;
+    if (!f || belegt.has(karte) || (key !== null && themaKey(f.modul, f.thema) !== key)) continue;
     const id = deckKandidat(zk, (x) => imTeil(x) && !belegt.has(x.id), karte, k.rng);
     if (id === null || belegt.has(id)) continue;
     belegt.add(id).add(karte);
@@ -112,37 +114,57 @@ const FEHLZUEGE = 40;
 
 export interface Kurzuebung { karten: RundenKarte[]; sek: number }
 
-/** Stellt eine Kurzuebung aus dem ganzen Pruefungsteil zusammen (ohne die Themenauswahl von Üben, wie die Tagesserie).
-    Gezogen wird auf einer Kopie des Stands, damit Deck-Quote, Gewichte und Themenwechsel wie beim Üben gelten. */
-export function baueKurzuebung(k: RundenKontext, budget: number = KURZUEBUNG_SEK): Kurzuebung {
-  let stand: Lernstand = { ...k.stand, gebiete: [], themen: [], wirtschaftNur: false };
+/** Eine Folge gewoehnlicher Uebungszuege, jede Frage hoechstens einmal, bis `passt` nichts mehr zulaesst.
+    Gezogen wird auf einer Kopie des Stands, damit Deck-Quote, Gewichte und Themenwechsel wie beim Üben gelten.
+    `im` = was der Weg ueberhaupt stellen darf, `passt` = was jetzt noch in die Runde passt, `nimm` meldet jede genommene Frage. */
+function zieheFolge(
+  k: RundenKontext, auswahl: Pick<Lernstand, "gebiete" | "themen">,
+  im: (f: Frage) => boolean, passt: (f: Frage) => boolean, nimm: (f: Frage) => void,
+): RundenKarte[] {
+  let stand: Lernstand = { ...k.stand, ...auswahl, wirtschaftNur: false };
   const karten: RundenKarte[] = [];
   const belegt = new Set<string>();
   const themen: string[] = [];
-  const passtZeit = (f: Frage) => metaFuer(f).sek <= Math.min(KURZUEBUNG_HOECHSTENS_SEK, budget - sek);
-  const imTeil = (f: Frage) => uebenPasst(k.stand, f);
   /* Gebucht wird erst beim Ueben. Ohne das hier bliebe dieselbe Karte die aelteste faellige und kaeme zweimal. */
   const erledigt = (id: string) => {
     belegt.add(id);
     const e = stand.fehlerDeck[id];
     if (e) e.due = k.heute + TAG_MS;
   };
-  let sek = 0;
   let daneben = 0;
   while (daneben < FEHLZUEGE) {
-    const offen = k.alle.filter((f) => !belegt.has(f.id) && passtZeit(f));
+    const offen = k.alle.filter((f) => !belegt.has(f.id) && im(f) && passt(f));
     if (!offen.length) break;
     const zk: Ziehkontext = { ...ziehkontext({ ...k, stand, alle: offen }), letzteThemen: themen.slice(-2) };
-    const zug = ziehe(zk, imTeil);
+    const zug = ziehe(zk, im);
     const f = zug.id === null ? undefined : k.nachId(zug.id);
     stand = nachDemZiehen(stand, zug, f);
-    if (!f || belegt.has(f.id) || !passtZeit(f)) { daneben++; continue; }
+    if (!f || belegt.has(f.id) || !passt(f)) { daneben++; continue; }
     daneben = 0;
     erledigt(f.id);
     if (zug.fuer) erledigt(zug.fuer);
     themen.push(f.thema);
-    sek += metaFuer(f).sek;
+    nimm(f);
     karten.push(zug.fuer ? { id: f.id, fuer: zug.fuer } : { id: f.id });
   }
+  return karten;
+}
+
+/** Stellt eine Kurzuebung aus dem ganzen Pruefungsteil zusammen (ohne die Themenauswahl von Üben, wie die Tagesserie). */
+export function baueKurzuebung(k: RundenKontext, budget: number = KURZUEBUNG_SEK): Kurzuebung {
+  let sek = 0;
+  const passtZeit = (f: Frage) => metaFuer(f).sek <= Math.min(KURZUEBUNG_HOECHSTENS_SEK, budget - sek);
+  const karten = zieheFolge(k, { gebiete: [], themen: [] }, (f) => uebenPasst(k.stand, f), passtZeit,
+    (f) => { sek += metaFuer(f).sek; });
   return { karten, sek };
+}
+
+/* ---------------------------------------------------------------- Schritt im Lernplan */
+
+/** `n` Fragen aus einem Thema (`key`) oder quer durch den Pruefungsteil (`null`). Weniger, wenn es nicht mehr gibt. */
+export function planRunde(k: RundenKontext, key: string | null, n: number): RundenKarte[] {
+  let frei = n;
+  return zieheFolge(k, { gebiete: [], themen: key === null ? [] : [key] },
+    (f) => uebenPasst(k.stand, f) && (key === null || themaKey(f.modul, f.thema) === key),
+    () => frei > 0, () => { frei--; });
 }

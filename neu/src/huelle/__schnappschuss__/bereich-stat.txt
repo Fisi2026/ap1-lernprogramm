@@ -18,10 +18,24 @@ main
   banner
     heading "Statistik" [Ebene 1]
   region "Statistik"
+    heading "Wo stehst du in der AP1? Grobe Schätzung" [Ebene 2]
+    heading "Stärken und Schwächen in der AP1" [Ebene 2]
+    heading "Stark (über 80 %)" [Ebene 3]
+    heading "Schwach (unter 60 %)" [Ebene 3]
     heading "Verlauf" [Ebene 2]
     heading "Letzte Simulationen" [Ebene 3]
     heading "Aktivität, 14 Tage" [Ebene 3]
     img "Antworten pro Tag, letzte 14 Tage: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0…"
+    heading "Antworten je Woche" [Ebene 3]
+    list "Antworten je Woche"
+      listitem "Woche ab 03.08.: 0 Antworten an 0 Tagen"
+      listitem "Woche ab 10.08.: 0 Antworten an 0 Tagen"
+      listitem "Woche ab 17.08.: 0 Antworten an 0 Tagen"
+      listitem "Woche ab 24.08.: 0 Antworten an 0 Tagen"
+      listitem "Woche ab 31.08.: 0 Antworten an 0 Tagen"
+      listitem "Woche ab 07.09.: 0 Antworten an 0 Tagen"
+      listitem "Woche ab 14.09.: 0 Antworten an 0 Tagen"
+      listitem "Woche ab 21.09.: 0 Antworten an 0 Tagen"
     heading "Je Prüfungsgebiet" [Ebene 2]
     region "Tabelle je Prüfungsgebiet"
       table

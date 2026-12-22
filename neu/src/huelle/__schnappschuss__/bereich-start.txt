@@ -19,6 +19,16 @@ main
     heading "Start" [Ebene 1]
   button "Jetzt üben: A1"
   button "Kurzübung (5 Minuten)"
+  heading "Dein Plan für heute (AP1): noch 20 Fragen bis zum Tagesziel" [Ebene 2]
+  list "Schritte für heute"
+    listitem
+      button "Üben: 1 Frage aus dem Fehler-Deck"
+    listitem
+      button "Üben: 3 Fragen zu Lastenheft & Pflichtenheft (M04)"
+    listitem
+      button "Üben: 3 Fragen zu Lizenzen & Urheberrecht (M04)"
+  button "Noch einen Schritt zeigen"
+  status
   heading "1. Welcher Prüfungsteil?" [Ebene 2]
   group "Prüfungsteil"
     button "AP1" [pressed=true]

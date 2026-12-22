@@ -2,7 +2,7 @@
    die neue Startseite und der Klick auf „Üben“. Schritt 1 Prüfungsteil, Schritt 2 Gebiete und/oder Themen
    (Mehrfachwahl, Suchfeld), dann „Start“. ⛔ Gerechnet wird in `kern/einstieg.ts` und `kern/auswahl.ts`;
    hier wird nur gezeichnet. Der Entwurf lebt lokal und geht erst mit „Start“ in den Stand. */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,6 +21,7 @@ import {
 } from "@/kern/einstieg";
 import type { Teil } from "@/kern/wichtigkeit";
 import { baueKurzuebung, type RundenKarte } from "@/kern/uebungsrunde";
+import { Lernplan } from "./Lernplan";
 import { Rundenlauf } from "./Rundenlauf";
 
 const TEILE: Array<{ wert: Teil; name: string }> = [
@@ -40,10 +41,22 @@ type Setze = (a: Auswahl) => void;
 type ZahlFn = (art: Vorschlag["art"], key: string) => number;
 type Bestand = ReturnType<typeof uebenBestand>;
 
-export function Einstieg({ lernstand, starte, jetzt = Date.now }: { lernstand: StandHaken; starte: () => void; jetzt?: () => number }) {
+type Runde = { art: "kurz" | "plan"; karten: RundenKarte[] };
+
+export function Einstieg({ lernstand, starte, zurSimulation, jetzt = Date.now }: {
+  lernstand: StandHaken; starte: () => void; zurSimulation: () => void; jetzt?: () => number;
+}) {
   const { stand, aendere } = lernstand;
   const [a, setA] = useState<Auswahl>(() => auswahlAus(stand));
-  const [kurz, setKurz] = useState<RundenKarte[] | null>(null);
+  const [runde, setRunde] = useState<Runde | null>(null);
+  /* Zeitpunkt des letzten Betretens oder Rundenendes (Date.now() im Rendern ist unrein – oxlint react/purity). */
+  const [planZeit, setPlanZeit] = useState(jetzt);
+  /* Die App bleibt am Handy ueber Nacht offen: beim Zurueckkommen gilt der neue Tag. */
+  useEffect(() => {
+    const neu = () => { if (document.visibilityState === "visible") setPlanZeit(jetzt()); };
+    document.addEventListener("visibilitychange", neu);
+    return () => document.removeEventListener("visibilitychange", neu);
+  }, [jetzt]);
   const gekonnt = stand.gekonnt;
   const bestand = useMemo(() => uebenBestand({ uebenAP: a.teil, gekonnt }, FRAGEN), [a.teil, gekonnt]);
   const zahl: ZahlFn = (art, key) =>
@@ -60,18 +73,21 @@ export function Einstieg({ lernstand, starte, jetzt = Date.now }: { lernstand: S
   const naechstes = useMemo(
     () => alsNaechstes({ ...stand, uebenAP: a.teil }, FRAGEN, jetzt()), [stand, a.teil, jetzt]);
 
-  if (kurz) {
-    return <Rundenlauf lernstand={lernstand} karten={kurz} name="Kurzübung: Frage" weiterText="Nächste Frage" merkeGezeigt
-                       beenden={() => setKurz(null)}
-                       fertigText={(r, n) => `Kurzübung fertig – ${r} von ${n} richtig.`} />;
+  if (runde) {
+    const name = runde.art === "kurz" ? "Kurzübung" : "Lernplan";
+    return <Rundenlauf lernstand={lernstand} karten={runde.karten} name={`${name}: Frage`} weiterText="Nächste Frage" merkeGezeigt
+                       beenden={() => { setPlanZeit(jetzt()); setRunde(null); }}
+                       fertigText={(r, n) => `${runde.art === "kurz" ? "Kurzübung" : "Schritt"} fertig – ${r} von ${n} richtig.`} />;
   }
 
   return (
     <div className="grid min-h-0 auto-rows-max gap-5 overflow-auto p-6 pb-28" data-teil="einstieg">
       <Naechstes n={naechstes} a={a} los={los} />
-      <Kurzuebung moeglich={bestand.gesamt > 0} los={() => setKurz(baueKurzuebung({
+      <Kurzuebung moeglich={bestand.gesamt > 0} los={() => setRunde({ art: "kurz", karten: baueKurzuebung({
         stand: { ...stand, uebenAP: a.teil }, alle: FRAGEN, nachId: frageMitId, nachPunkt, heute: jetzt(),
-      }).karten)} />
+      }).karten })} />
+      <Lernplan stand={stand} nurAp2={a.teil === "ap2"} jetzt={planZeit} zurSimulation={zurSimulation}
+                starte={(karten) => setRunde({ art: "plan", karten })} />
       <Card className="gap-3 p-5">
         <h2 className="text-[0.9375rem] font-semibold">1. Welcher Prüfungsteil?</h2>
         <fieldset aria-label="Prüfungsteil" className={cn(GRUPPE, "flex flex-wrap gap-2")}>
