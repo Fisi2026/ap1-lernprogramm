@@ -45,7 +45,6 @@ AUSWAHL = {
     4: [  # OSI-Modell
         "M03-027", "M03-028", "M03-001", "M03-461", "M03-703", "M03-561", "M03-436", "M03-501", "M03-930",
         "M03-932", "M03-934", "M03-960", "M03-002", "M03-017", "M03-502", "M03-963", "M03-970", "M03-053", "M03-051",
-        "M03-971",  # BUILD_LOG 195: Hotspot Schicht 4 (TCP/UDP, Ports)
         "M03-065",  # K2 §11 (BUILD_LOG 200): PDU-Namen Bit/Frame/Paket/Segment (neu)
         # K2 §12 G2 (Agent D): +4 St4 (Fehlerort Port 443, Weg ueber Switch/Router/Switch, TCP-Segmentverlust, Reihenfolge
         # DHCP/ARP/DNS/TCP/TLS) und +2 St3 (Beobachtung -> Schicht, Webaufruf-Schichten); keine Frage raus (K2-E31)

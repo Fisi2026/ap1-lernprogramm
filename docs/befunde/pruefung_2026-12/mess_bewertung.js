@@ -1,6 +1,7 @@
 /* mess_bewertung.js – misst die automatische Bewertung offener Antworten am festen Testsatz (Pakete B2/B3).
      node docs/befunde/pruefung_2026-12/mess_bewertung.js [--einzeln]    Messwerte (mit --einzeln: jeder Irrtum, nur ID und Schluessel)
      node docs/befunde/pruefung_2026-12/mess_bewertung.js --probe        bekannte Faelle
+     node docs/befunde/pruefung_2026-12/mess_bewertung.js --satz2        zweiter Testsatz (BW1)
    Gerechnet wird mit den Bewertern der App (PUNKTELISTE, gradeTeilpunkte), nicht mit einem Nachbau.
    Anteil der App: Punkteliste = vorgeschlagene Punkte / Maximum; sonst Stufe richtig 1, teilweise 0,5, alles andere 0.
    zu streng  = Pruefer „voll“, App unter 0,5   ·   nicht voll = Pruefer „voll“, App unter 1
@@ -67,7 +68,7 @@ function probe() {
 }
 
 if (process.argv.includes("--probe")) probe();
-const fragen = JSON.parse(fs.readFileSync(path.join(__dirname, "bewertung_testsatz.json"), "utf8")).fragen;
+const fragen = JSON.parse(fs.readFileSync(path.join(__dirname, process.argv.includes("--satz2") ? "bewertung_testsatz2.json" : "bewertung_testsatz.json"), "utf8")).fragen;
 const pool = Object.fromEntries(require(path.join(WURZEL, "tools/pool_laden.js")).laden().fragen.map((/** @type {any} */ f) => [f.id, f]));
 const { z, einzeln } = messe(pool, fragen);
 const q = (/** @type {number} */ a, /** @type {number} */ b) => `${a} von ${b} (${b ? Math.round((100 * a) / b) : 0} %)`;
