@@ -74,7 +74,7 @@
       "frage": "ipconfig zeigt die IPv4-Adresse 169.254.10.7. Was folgt daraus?",
       "optionen": [
         "Der PC hat keine DHCP-Adresse erhalten (APIPA) – DHCP/Verkabelung prüfen",
-        "Der PC hat eine gültige öffentliche Internetadresse",
+        "Der PC hat eine gültige öffentliche Internetadresse (WAN)",
         "Der DNS-Server ist damit nachweislich korrekt gesetzt"
       ],
       "loesungIndex": 0
@@ -203,7 +203,7 @@
     "schritt1": {
       "frage": "Wie reagiert der Einkauf richtig?",
       "optionen": [
-        "Die Mängel dokumentieren (Fotos) und dem Lieferanten unverzüglich anzeigen",
+        "Die Mängel mit Fotos dokumentieren und dem Lieferanten unverzüglich anzeigen",
         "Die drei Geräte selbst reparieren lassen und dem Lieferanten die Kosten erst bei der nächsten Bestellung nennen",
         "Alle 10 Geräte trotzdem vorbehaltlos als einwandfrei abnehmen"
       ],
@@ -249,7 +249,7 @@
       "frage": "Wie priorisierst bzw. kategorisierst du das Ticket?",
       "optionen": [
         "Höchste Priorität – hohe Auswirkung und Dringlichkeit (Produktionsstillstand)",
-        "Mittlere Priorität – nur ein Server ist betroffen, die Arbeitsplätze funktionieren weiter",
+        "Mittlere Priorität – nur ein Server ist betroffen (die Arbeitsplätze funktionieren weiter)",
         "Als Problem einordnen, weil die Ursache des Ausfalls noch unbekannt ist"
       ],
       "loesungIndex": 0
@@ -290,7 +290,7 @@
     "schritt1": {
       "frage": "Welche Größe ist für den Angebotsvergleich maßgeblich?",
       "optionen": [
-        "Der Bezugspreis: Listenpreis abzüglich Rabatt und Skonto, zuzüglich der Bezugskosten",
+        "Der Bezugspreis, also Listenpreis abzüglich Rabatt und Skonto zuzüglich der Bezugskosten",
         "Der Listenpreis, weil er die Preisstellung des Lieferanten unverfälscht wiedergibt",
         "Der Zieleinkaufspreis, also der Listenpreis nach Rabatt – Skonto und Fracht bleiben außen vor"
       ],
@@ -382,16 +382,16 @@
     "schritt1": {
       "frage": "Welcher Maßstab ist für diese Beschaffungsentscheidung sachgerecht?",
       "optionen": [
-        "Die Gesamtkosten über die Nutzungsdauer (TCO): Anschaffung zuzüglich Betriebs-, Energie-, Support- und Entsorgungskosten",
+        "Die Gesamtkosten (TCO) über die Nutzungsdauer, also Anschaffung zuzüglich Betriebs-, Energie-, Support- und Entsorgungskosten",
         "Allein der Anschaffungspreis, weil nur er zum Entscheidungszeitpunkt sicher feststeht",
-        "Allein die Energiekosten, weil sie über eine Nutzungsdauer von fünf Jahren stets den größten Kostenblock bilden"
+        "Allein die Energiekosten (Strom), weil sie über eine Nutzungsdauer von fünf Jahren stets den größten Kostenblock bilden"
       ],
       "loesungIndex": 0
     },
     "schritt2": {
       "frage": "Welches Angebot ist über die fünf Jahre günstiger?",
       "optionen": [
-        "Angebot B mit 15.800,00 EUR, also 200,00 EUR unter Angebot A (16.000,00 EUR)",
+        "Angebot B mit 15.800,00 EUR, also 200,00 EUR unter Angebot A mit 16.000,00 EUR",
         "Angebot A mit 12.400,00 EUR, weil sein Anschaffungspreis der niedrigere ist",
         "Angebot A, weil die Stromkosten von 3.600,00 EUR gegenüber 1.800,00 EUR den Preisunterschied nicht aufwiegen",
         "Beide sind gleichwertig, weil sich Mehrpreis und Stromersparnis genau ausgleichen"
@@ -432,7 +432,7 @@
     "schritt1": {
       "frage": "Wie ist dieser Testdurchlauf zu bewerten?",
       "optionen": [
-        "Der Durchlauf ist ungültig: Die Vorbedingung war nicht erfüllt, der Testfall wird nach deren Herstellung wiederholt",
+        "Der Durchlauf ist ungültig, weil die Vorbedingung nicht erfüllt war; der Testfall wird nach deren Herstellung wiederholt",
         "Der Testfall gilt als nicht bestanden und wird als Mangel an die Entwicklung gemeldet",
         "Der Testfall gilt als bestanden, weil die Ursache außerhalb der getesteten Funktion lag"
       ],
@@ -441,7 +441,7 @@
     "schritt2": {
       "frage": "Was gehört dazu ins Testprotokoll?",
       "optionen": [
-        "Beide Durchläufe: der abgebrochene mit Datum und Grund sowie der Wiederholungslauf mit seinem Ergebnis",
+        "Beide Durchläufe, also der abgebrochene mit Datum und Grund sowie der Wiederholungslauf mit seinem Ergebnis",
         "Nur der Wiederholungslauf, damit das Protokoll übersichtlich bleibt",
         "Gar nichts weiter, solange die Wiederholung bestanden wird"
       ],

@@ -1352,7 +1352,7 @@
     "schwierigkeit": 4,
     "frage": "Eine Mitarbeiterin der Kaltenkirchener Konstruktionsbüro GmbH gibt vertrauliche Konstruktionspläne an einen Konkurrenten weiter. Sie wird am Mittwoch, 13:00 Uhr mündlich entlassen: „Sie sind raus, ab sofort, Ihre Sachen können Sie sich am Freitag abholen.“ Am Samstag erhält sie per E-Mail eine Kündigungsmitteilung. Welche Rechtslage trifft zu?",
     "optionen": [
-      "Beide Kündigungen sind unwirksam: Die Schriftform des § 623 BGB verlangt eine eigenhändige Unterschrift",
+      "Beide Kündigungen sind unwirksam, weil die Schriftform des § 623 BGB eine eigenhändige Unterschrift verlangt",
       "Die mündliche Entlassung ist gültig, weil bei einem wichtigen Grund von der Schriftform abgesehen werden darf",
       "Die E-Mail ist ausreichend, da sie schriftlich erfolgt (elektronische Form).",
       "Die Kündigung wird wirksam, wenn der Arbeitgeber die Unterschrift beglaubigt."
@@ -1432,7 +1432,7 @@
     "schwierigkeit": 2,
     "frage": "Welche Aussage zu Betriebsrat und JAV bei der Norderstedter Anlagentechnik GmbH (80 Mitarbeiter, davon 25 Jugendliche unter 18 und Auszubildende) ist korrekt?",
     "optionen": [
-      "Beide Gremien sind möglich: der Betriebsrat ab 5 Arbeitnehmern (§ 1 BetrVG), die JAV ab 5 Jugendlichen oder Auszubildenden (§ 60 BetrVG)",
+      "Beide Gremien sind möglich, der Betriebsrat ab 5 Arbeitnehmern (§ 1 BetrVG), die JAV ab 5 Jugendlichen oder Auszubildenden (§ 60 BetrVG)",
       "Nur der Betriebsrat kommt hier in Betracht (§ 1 BetrVG); die JAV ist eine freiwillige Zusatzvertretung ohne eine eigene gesetzliche Grundlage im BetrVG",
       "Die JAV muss vom Betriebsrat genehmigt werden, bevor sie ihre Arbeit aufnehmen darf",
       "In Betrieben mit weniger als 100 Beschäftigten (hier sind es 80) ist weder ein Betriebsrat noch eine Jugend- und Auszubildendenvertretung vorgesehen"
@@ -1623,7 +1623,7 @@
     "schwierigkeit": 3,
     "frage": "Ein Auszubildender wird am Freitag vor der Abschlussprüfung von seinem Ausbilder aufgefordert, private Besorgungen zu machen (Einkaufen, Fax-Versand). Er widerspricht, wird aber zurück an seinen Arbeitsplatz geschickt, wo er Aufgaben für einen privaten Kunden des Ausbilders bearbeitet. Welche Rechtslage trifft zu?",
     "optionen": [
-      "Der Ausbilder verstößt gegen § 14 BBiG (Ausbildungspflicht). Auszubildende dürfen nur für Aufgaben eingesetzt werden, die dem Ausbildungszweck dienen. Private Besorgungen und private Kundenaufträge sind ausbildungsfremde Tätigkeiten und damit unzulässig. Der Auszubildende kann dies ablehnen und sich beschweren.",
+      "Der Ausbilder verstößt gegen die Pflichten aus § 14 BBiG. Auszubildende dürfen nur für Aufgaben eingesetzt werden, die dem Ausbildungszweck dienen. Private Besorgungen und private Kundenaufträge sind ausbildungsfremde Tätigkeiten und damit unzulässig. Der Auszubildende kann dies ablehnen und sich beschweren.",
       "Der Azubi muss sämtliche Weisungen seines Ausbilders befolgen, gleich ob sie der Ausbildung dienen oder nicht – die Weisungsbefugnis des Ausbilders ist Teil der betrieblichen Ordnung, im Ausbildungsvertrag umfassend vereinbart und zusätzlich durch das allgemeine Direktionsrecht des Arbeitgebers gedeckt.",
       "Auf Wunsch des Ausbilders darf der Azubi solche Aufgaben übernehmen, solange im Betrieb gerade keine andere Arbeit anfällt und die Ausbildung dadurch nicht beeinträchtigt wird. Der Ausbilder entscheidet, welche Tätigkeiten dem Ausbildungszweck dienen und welche nicht; der Azubi hat kein Widerspruchsrecht gegen solche Anweisungen.",
       "Private Besorgungen sind zulässig, wenn sie „nebenbei“ erledigt werden."
@@ -2571,7 +2571,7 @@
     "frage": "Welche Rechtsform passt zu ihrer Situation am besten?",
     "optionen": [
      "UG (haftungsbeschränkt) – haftungsbeschränkt bereits ab 1 € Stammkapital gründbar",
-     "GbR – einfache Gründung ohne besondere Kapitalvorgaben",
+     "GbR (Gesellschaft bürgerlichen Rechts) – einfache Gründung ohne Kapitalvorgaben",
      "OHG – bewährte Rechtsform für zwei Gründungspartner"
     ],
     "loesungIndex": 0
@@ -2579,7 +2579,7 @@
    "schritt2": {
     "frage": "Was müssen Keller und Bosch bei der UG zusätzlich beachten?",
     "optionen": [
-     "Sie müssen jährlich 25 % des Jahresüberschusses als Rücklage bilden, bis das Stammkapital einer GmbH (25.000 €) erreicht ist",
+     "Sie müssen jährlich 25 % des Jahresüberschusses als Rücklage bilden, bis das Stammkapital einer GmbH von 25.000 € erreicht ist",
      "Sie haften trotz UG unbeschränkt mit ihrem gesamten Privatvermögen",
      "Die UG muss nach spätestens einem Jahr verpflichtend in eine GmbH umgewandelt werden"
     ],

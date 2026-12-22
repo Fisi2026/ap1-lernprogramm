@@ -18,7 +18,7 @@
     "schwierigkeit": 3,
     "frage": "Im Netzplan eines Projekts bei Felsberger Projektsteuerung liegt der Vorgang \"Serverlieferung\" auf dem kritischen Pfad und hat einen Gesamtpuffer von 0. Ein Stakeholder (der Lieferant) meldet ein Lieferrisiko. Welche Einordnung ist fachlich korrekt?",
     "optionen": [
-      "Da der Vorgang ohne Puffer auf dem kritischen Pfad liegt, verschiebt jede Verzögerung den Projektendtermin – das Lieferrisiko ist vorrangig zu überwachen und abzusichern (z. B. Zweitlieferant, Sicherheitsbestand).",
+      "Da der Vorgang ohne Puffer auf dem kritischen Pfad liegt, verschiebt jede Verzögerung den Projektendtermin – das Lieferrisiko ist vorrangig zu überwachen und abzusichern, etwa per Zweitlieferant oder Sicherheitsbestand.",
       "Der Gesamtpuffer 0 bedeutet, dass eine Verzögerung von den nachfolgenden Vorgängen aufgefangen wird; der Endtermin bleibt davon unberührt und das Lieferrisiko ist deshalb nachrangig zu behandeln.",
       "Risiken einzelner Stakeholder werden erst nach Projektabschluss in der Nachbetrachtung bewertet und wirken sich im laufenden Netzplan grundsätzlich nicht auf die Terminlage aus.",
       "Ein Vorgang auf dem kritischen Pfad kann per Definition kein Risiko tragen, weil er bereits fest eingeplant und mit dem Lieferanten verbindlich terminiert ist – zu überwachen sind allein die Vorgänge mit freiem Puffer."
@@ -273,7 +273,7 @@
     "schwierigkeit": 3,
     "frage": "Ein Rechner zeigt laut ipconfig die Adresse 169.254.14.7. Welche Ursache liegt am ehesten vor und welcher Befehl ist der richtige nächste Diagnose-/Behebungsschritt?",
     "optionen": [
-      "Es ist eine APIPA-Adresse (169.254.0.0/16): der DHCP-Dienst wurde nicht erreicht; mit 'ipconfig /renew' eine neue Adress-Lease anfordern.",
+      "Es ist eine APIPA-Adresse aus 169.254.0.0/16, weil der DHCP-Dienst nicht erreicht wurde; mit 'ipconfig /renew' eine neue Adress-Lease anfordern.",
       "Es ist eine gültige öffentliche Internetadresse; es liegt kein Problem vor und es ist kein weiterer Befehl nötig.",
       "Es ist eine manuell vergebene Server-IP-Adresse; mit 'ping 169.254.0.1' lässt sich die erfolgte Vergabe bestätigen und anschließend dokumentieren.",
       "Es ist die Loopback-Adresse für den Selbsttest des Netzwerkstapels; mit 'nslookup localhost' lässt sich das prüfen."
@@ -431,7 +431,7 @@
     "schwierigkeit": 3,
     "frage": "Warum gehört zu einem Backup-Konzept zwingend das regelmäßige Prüfen der Rücksicherung (Restore-Test)?",
     "optionen": [
-      "Nur ein erfolgreich getesteter Restore beweist, dass die Sicherung im Ernstfall vollständig und unverfälscht (integer) verfügbar ist.",
+      "Nur ein erfolgreich getesteter Restore beweist, dass die Sicherung im Ernstfall vollständig und unverfälscht, also integer, verfügbar ist.",
       "Weil Restore-Tests die Vertraulichkeit der Produktivdaten nachweislich erhöhen, solange sie in einem vom Betrieb abgetrennten Testnetz laufen.",
       "Weil eine Sicherung, die nie zurückgespielt wurde, vom Sicherungssystem automatisch verworfen wird.",
       "Weil erst der Restore-Test die Sicherung verschlüsselt und damit vor Ransomware schützt."
@@ -466,8 +466,8 @@
     "schwierigkeit": 2,
     "frage": "Schauenburger Kundenservice verarbeitet personenbezogene Kundendaten. Welche Kopplung von Rechtsgrundlage (DSGVO) und technisch-organisatorischer Maßnahme (TOM) ist korrekt?",
     "optionen": [
-      "Art. 32 DSGVO verlangt geeignete TOM (z. B. Verschlüsselung, Zugriffskontrolle, Pseudonymisierung) passend zum Risiko der Verarbeitung.",
-      "Die DSGVO benennt ein bestimmtes Antivirenprodukt, das für die Verarbeitung verbindlich einzusetzen ist.",
+      "Art. 32 DSGVO verlangt geeignete TOM wie Verschlüsselung, Zugriffskontrolle oder Pseudonymisierung passend zum Risiko der Verarbeitung.",
+      "Die DSGVO benennt ein Antivirenprodukt (samt Hersteller), das für die Verarbeitung verbindlich einzusetzen ist.",
       "Technische und organisatorische Maßnahmen sind rechtlich unverbindlich und bleiben dem Unternehmen freigestellt.",
       "Liegt eine Einwilligung der betroffenen Person vor, dürfen die Daten ohne jede weitere technische oder organisatorische Schutzmaßnahme verarbeitet werden."
     ],
@@ -543,9 +543,9 @@
     "schwierigkeit": 3,
     "frage": "Habichtswalder Betriebsservice beauftragt einen IT-Dienstleister mit dem laufenden Betrieb und Support der Server (mit vereinbarten Reaktionszeiten). Welche Vertragsart passt, und welches SLA-Element gehört typischerweise dazu?",
     "optionen": [
-      "Dienstvertrag (geschuldet ist das Tätigwerden, kein Werk-Erfolg); im SLA werden Reaktions- und Verfügbarkeitszeiten (z. B. 99,5 %) vereinbart.",
+      "Dienstvertrag, weil das Tätigwerden und kein Erfolg geschuldet ist; im SLA werden Reaktions- und Verfügbarkeitszeiten wie 99,5 % vereinbart.",
       "Werkvertrag, weil beim laufenden Support ein einmaliger, abnahmefähiger Erfolg geschuldet ist, den der Kunde am Ende der Laufzeit förmlich abnimmt.",
-      "Kaufvertrag, weil im Rahmen des Supports auch Software genutzt und dem Kunden dauerhaft überlassen wird.",
+      "Kaufvertrag, weil im Rahmen des Supports auch Software (z. B. Updates) genutzt und dem Kunden dauerhaft überlassen wird.",
       "Es braucht keinen gesonderten Vertrag; SLAs gelten für IT-Leistungen automatisch kraft Gesetzes."
     ],
     "loesungIndex": 0,
@@ -622,7 +622,7 @@
     "schwierigkeit": 3,
     "frage": "In einem Testprotokoll häufen sich Fehler bei einer bestimmten Funktion. Wie ordnet sich dieser Befund in den PDCA-Zyklus (KVP) ein?",
     "optionen": [
-      "Das Testprotokoll gehört zur Check-Phase; aus den Befunden werden in der Act-Phase Korrektur- und Verbesserungsmaßnahmen abgeleitet (KVP).",
+      "Das Testprotokoll gehört zur Check-Phase; aus den Befunden werden in der Act-Phase Korrektur- und Verbesserungsmaßnahmen des KVP abgeleitet.",
       "Testprotokolle gehören zur Plan-Phase; sie entstehen vor jeder Entwicklung und werden danach nicht mehr für Verbesserungen ausgewertet.",
       "Die Fehler gehören zur Do-Phase und sind Teil der normalen Umsetzung; sie werden festgehalten, erfordern aber keine weitere Maßnahme.",
       "Der PDCA-Zyklus endet mit der Check-Phase; eine Act-Phase gibt es nicht, die Häufung wird nur dokumentiert und abgelegt."

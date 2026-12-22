@@ -437,8 +437,8 @@
     "schwierigkeit": 2,
     "frage": "Ein Arbeitsplatzrechner stürzt unregelmäßig mit wechselnden Bluescreens ab – in unterschiedlichen Programmen und ohne erkennbaren Auslöser. Welche Prüfung liegt zuerst nahe?",
     "optionen": [
-      "Den Arbeitsspeicher mit einem Speichertest (z. B. Memtest86) über mehrere Durchläufe prüfen",
-      "Den Grafiktreiber vollständig deinstallieren und dauerhaft mit dem Standardtreiber weiterarbeiten",
+      "Den Arbeitsspeicher mit einem Speichertest wie Memtest86 über mehrere Durchläufe prüfen",
+      "Den Grafiktreiber deinstallieren und dauerhaft mit dem Standardtreiber (Windows) arbeiten",
       "Die Festplatte defragmentieren, weil fragmentierte Systemdateien wechselnde Stop-Codes auslösen",
       "Nur das Benutzerprofil neu anlegen, weil Hardwarefehler grundsätzlich keine Bluescreens auslösen"
     ],
@@ -513,9 +513,9 @@
     "schwierigkeit": 3,
     "frage": "Seit einem Treiber-Update der Grafikkarte zeigt ein CAD-Arbeitsplatz beim Start einen Bluescreen. Welche Maßnahme ist zuerst sinnvoll?",
     "optionen": [
-      "Im abgesicherten Modus starten und den vorherigen Treiber wiederherstellen (Rollback)",
+      "Im abgesicherten Modus starten und den vorherigen Treiber per Rollback wiederherstellen",
       "Die Grafikkarte sofort tauschen, weil ein Bluescreen immer einen Hardwaredefekt bedeutet",
-      "Das UEFI auf Werkseinstellungen zurücksetzen, weil der Grafiktreiber dort gespeichert ist",
+      "Das UEFI auf Standard (Werkseinstellung) zurücksetzen, weil der Grafiktreiber dort gespeichert ist",
       "Den Arbeitsspeicher aufrüsten, weil ein neuer Treiber grundsätzlich mehr RAM verbraucht"
     ],
     "loesungIndex": 0,
@@ -770,7 +770,7 @@
     "schritt1": {
       "frage": "Wie gehst du als 1st Level vor?",
       "optionen": [
-        "Ticket mit hoher Priorität anlegen, Piepcode festhalten und Standardprüfungen (Kabel, Monitor) machen",
+        "Ticket mit hoher Priorität anlegen, Piepcode festhalten und Standardprüfungen an Kabel und Monitor machen",
         "Ticket mit niedriger Priorität anlegen, weil nur ein einzelner PC in der Fertigung betroffen ist",
         "Sofort ein neues Mainboard bestellen, weil Pieptöne beim Start in jedem Fall ein defektes Mainboard bedeuten"
       ],
@@ -779,7 +779,7 @@
     "schritt2": {
       "frage": "Kabel und Monitor sind in Ordnung; das Mainboard-Handbuch nennt für drei kurze Töne einen Speicherfehler. Was folgt?",
       "optionen": [
-        "An den 2nd Level eskalieren: Arbeitsspeicher mit ESD-Schutz neu stecken, Riegel einzeln testen und tauschen",
+        "An den 2nd Level eskalieren, damit er die Speicherriegel mit ESD-Schutz neu steckt, einzeln testet und tauscht",
         "Das Mainboard sofort über den Hersteller tauschen lassen, weil drei Töne auf einen defekten Speichercontroller deuten",
         "Das Betriebssystem neu installieren, weil der Speicherfehler vom Betriebssystem verursacht wird"
       ],
@@ -1719,7 +1719,7 @@
     "schritt2": {
       "frage": "Zur Wahl stehen zwei 650-W-Netzteile: 80 PLUS Bronze und 80 PLUS Gold. Was sagt das Siegel aus?",
       "optionen": [
-        "Gold hat den höheren Wirkungsgrad: weniger Abwärme und geringere Stromkosten bei gleicher Leistung",
+        "Gold hat den höheren Wirkungsgrad, also weniger Abwärme und geringere Stromkosten bei gleicher Leistung",
         "Gold liefert mehr Ausgangsleistung als Bronze, obwohl beide Netzteile mit jeweils 650 W angegeben werden",
         "Gold steht für eine längere Herstellergarantie und eine höhere Lebensdauer der Bauteile"
       ],

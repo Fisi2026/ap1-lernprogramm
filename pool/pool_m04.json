@@ -822,10 +822,10 @@
     "schwierigkeit": 3,
     "frage": "Modellieren Sie einen Online-Shop: Ein Kunde kann mehrere Bestellungen aufgeben, eine Bestellung enthält mehrere Produkte. Welche Kardinalitäten sind korrekt?",
     "optionen": [
-      "Kunde—Bestellung: 1:n; Bestellung—Produkt: m:n (via Zwischentabelle Auftragsposition)",
+      "Kunde—Bestellung: 1:n; Bestellung—Produkt: m:n über die Zwischentabelle Auftragsposition",
       "Kunde—Bestellung: m:n; Bestellung—Produkt: 1:n, weil ein Produkt nur in einer Bestellung vorkommt",
       "Kunde—Bestellung: m:n; Bestellung—Produkt: m:n, weil mehrere Kunden gemeinsam bestellen",
-      "Alle Beziehungen sind 1:1, weil jede Tabelle über genau einen Fremdschlüssel verbunden wird"
+      "Alle Beziehungen sind 1:1, weil jede Tabelle über genau einen Fremdschlüssel (FK) verbunden wird"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -956,7 +956,7 @@
     "svg": "<svg viewBox='0 0 560 250' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='12.2'><style>.e{fill:#eef2fb;stroke:#2A2F39;stroke-width:2}.r{fill:#fdf0d5;stroke:#2A2F39;stroke-width:2}.t{text-anchor:middle;fill:#1b1f27}.k{text-anchor:middle;fill:#b03a2e;font-weight:bold}.h{text-anchor:middle;fill:#4a5262;font-size:12.2}.v{stroke:#2A2F39;stroke-width:2}.gestrichelt{stroke:#9aa1ad;stroke-width:2;stroke-dasharray:6 5}</style><text x='280' y='24' class='t' font-weight='bold' font-size='14'>ER-Modell: Kunde und Bestellung</text><line class='v' x1='150' y1='90' x2='222' y2='90'/><line class='v' x1='338' y1='90' x2='410' y2='90'/><line class='gestrichelt' x1='488' y1='118' x2='488' y2='168'/><rect class='e' x='40' y='66' width='110' height='48' rx='3'/><text x='95' y='84' class='t' font-weight='bold'>Kunde</text><text x='95' y='104' class='t'>KundenID, Name</text><polygon class='r' points='280,66 338,90 280,114 222,90'/><text x='280' y='94' class='t' font-weight='bold'>hat</text><rect class='e' x='410' y='66' width='120' height='48' rx='3'/><text x='470' y='84' class='t' font-weight='bold'>Bestellung</text><text x='470' y='104' class='t'>BestellID, Datum</text><text x='186' y='82' class='k'>1</text><text x='374' y='82' class='k'>n</text><rect x='410' y='168' width='140' height='40' rx='3' fill='#fff' stroke='#9aa1ad' stroke-width='2' stroke-dasharray='6 5'/><text x='480' y='192' class='h'>Produkt – fehlt noch</text><text x='280' y='236' class='h'>Eine Bestellung darf mehrere Produkte enthalten.</text></svg>",
     "frage": "Betrachten Sie das ER-Modell oben. Es zeigt nur die Beziehung 1:n zwischen Kunde und Bestellung. Warum ist das NICHT ausreichend, wenn eine Bestellung MEHRERE PRODUKTE enthalten darf und dasselbe Produkt in vielen Bestellungen vorkommt?",
     "optionen": [
-      "Weil die m:n-Beziehung zwischen Bestellung und Produkt eine Zwischentabelle benötigt (z. B. Auftragsposition)",
+      "Weil die m:n-Beziehung zwischen Bestellung und Produkt eine Zwischentabelle benötigt, etwa eine Auftragsposition",
       "Weil dafür die Beziehung zwischen Kunde und Bestellung von 1:n auf m:n geändert werden muss",
       "Weil ein ER-Modell nur zwei Entitäten verbinden kann und für Produkte ein zweites Modell nötig ist",
       "Weil nur eine weitere 1:n-Beziehung fehlt, da jedes Produkt nur in einer einzigen Bestellung stehen kann"
@@ -991,7 +991,7 @@
     "schwierigkeit": 3,
     "frage": "Die Lauenstein Kurklinik GmbH plant die Migration ihrer Büro-Workstations auf Windows 11 mit zentraler Datenspeicherung. Das Lastenheft wurde von der Geschäftsführung erstellt. Was sollte das anschließende Pflichtenheft enthalten?",
     "optionen": [
-      "Technische Details: Installationsschritte, Systemkonfiguration, Netzwerk-IP-Bereich, Backup-Strategie, Termine, Kosten",
+      "Technische Details wie Installationsschritte, Systemkonfiguration, Netzwerk-IP-Bereich, Backup-Strategie, Termine, Kosten",
       "Dieselben allgemeinen Anforderungen wie im Lastenheft, nur aus Sicht des Dienstleisters neu formuliert und gegliedert",
       "Eine reine Kostenschätzung ohne technische Details, weil die Technik erst bei der Umsetzung festgelegt wird",
       "Die Kundenwünsche zur Software-Auswahl, weil deren Festlegung Aufgabe der Geschäftsführung bleibt"
@@ -1026,9 +1026,9 @@
     "schwierigkeit": 1,
     "frage": "Welcher dieser Begriffe beschreibt einen LOGIKFEHLER (inhaltlichen Fehler)?",
     "optionen": [
-      "Ein Programm läuft fehlerfrei, berechnet aber das falsche Ergebnis (z. B. Multiplikation statt Addition)",
+      "Ein Programm läuft fehlerfrei, berechnet aber das falsche Ergebnis, etwa weil es multipliziert statt addiert",
       "Im Quelltext fehlt ein Semikolon am Ende einer Anweisung, daher lässt sich das Programm nicht übersetzen",
-      "Ein Variablenname ist zu lang und wird vom Compiler nach 32 Zeichen abgeschnitten",
+      "Ein Variablenname ist zu lang (mehr als 32 Zeichen) und wird vom Compiler abgeschnitten",
       "Die Quelldatei konnte nicht geparst werden, weil eine Klammer nicht geschlossen wurde"
     ],
     "loesungIndex": 0,
@@ -1288,7 +1288,7 @@
     "schwierigkeit": 1,
     "frage": "Ein Anwender meldet: „Das Netzwerk geht nicht.“ Womit beginnt eine strukturierte Fehlersuche?",
     "optionen": [
-      "Mit dem Eingrenzen des Problems: Was genau geht nicht, seit wann, und betrifft es andere Arbeitsplätze auch?",
+      "Mit dem Eingrenzen des Problems, also was genau nicht geht, seit wann und ob es andere Arbeitsplätze betrifft",
       "Mit dem sofortigen Austausch der Netzwerkkarte, weil sie erfahrungsgemäß die häufigste Ursache ist",
       "Mit einem Neustart des zentralen Switches, weil dadurch alle Verbindungen neu aufgebaut werden",
       "Mit der Neuinstallation des Betriebssystems, weil sich so alle Netzwerkeinstellungen zurücksetzen"
@@ -1919,7 +1919,7 @@
     "frage": "Die Bielefelder Werbeagentur GmbH hat 45 Beschäftigte und jedes Jahr scheiden etwa 8 Personen aus. Alle nutzen ein WLAN (Wireless Local Area Network) mit WPA2 (Wi-Fi Protected Access 2) und gemeinsamem Passwort (Pre-Shared Key). Ausgeschiedene sollen einzeln gesperrt werden, und Gäste sollen nur ins Internet, nicht ins Firmennetz. Welche Lösung passt?",
     "optionen": [
       "Beim PSK bleiben und es nach jedem Austritt von Hand auf allen 45 Geräten der Agentur ändern; Gäste bekommen dasselbe Passwort wie die Beschäftigten und werden allein über Regeln am Router vom Firmennetz getrennt.",
-      "WPA2-Enterprise mit RADIUS-Server (Remote Authentication Dial-In User Service): ein Konto pro Beschäftigtem, Ausgeschiedene werden einzeln gesperrt, die Autorisierung beschränkt Gäste auf das Internet.",
+      "WPA2-Enterprise mit RADIUS-Server, weil dann jede beschäftigte Person ein eigenes Konto hat, Ausgeschiedene einzeln gesperrt werden und die Autorisierung Gäste auf das Internet beschränkt.",
       "WPA2-Enterprise mit RADIUS-Server, bei dem die Authentifizierung genügt, weil sie schon festlegt, welche Netze ein angemeldeter Gast nutzen darf; eine eigene Autorisierung der Gäste ist deshalb nicht nötig.",
       "Das Accounting des RADIUS-Servers einsetzen, weil es Dauer und Datenmenge erfasst und Ausgeschiedene und Gäste dadurch von selbst sperrt."
     ],
@@ -1987,7 +1987,7 @@
     "schwierigkeit": 4,
     "frage": "In der Buchhaltung der Gudensberger Metallbau GmbH meldet Frau Lenz am Montagmorgen: „Das Netz geht nicht.“ Die Kollegen im selben Raum arbeiten ohne Probleme. Die IT stellt fest: Auf ihrem Rechner meldet ipconfig beim LAN-Adapter „Medienstatus: Medium getrennt“, die Link-LED am Switchport ihres Arbeitsplatzes ist aus, und ein Notebook, das am Nachbarplatz angeschlossen wird, erhält sofort eine gültige Adresse vom DHCP-Server. Welche Schlussfolgerung und welcher nächste Schritt sind begründet?",
     "optionen": [
-      "Nur dieser Arbeitsplatz ist betroffen und der DHCP-Server antwortet anderen Geräten; ihrem Rechner fehlt die Verbindung zum Netz. Zuerst Schicht 1 prüfen: Patchkabel, Netzdose und Switchport, danach erst die Einstellungen am Rechner.",
+      "Nur dieser Arbeitsplatz ist betroffen und der DHCP-Server antwortet anderen Geräten; ihrem Rechner fehlt die Verbindung zum Netz. Zuerst Schicht 1 prüfen, also Patchkabel, Netzdose und Switchport, danach erst die Einstellungen am Rechner.",
       "Der DHCP-Server ist die Ursache, weil der Rechner von ihm keine Adresse erhalten hat; er wird neu gestartet, bevor am Arbeitsplatz von Frau Lenz irgendetwas geprüft oder geändert wird, und erst danach folgt die Prüfung von Kabel und Switchport.",
       "Der Netzwerktreiber ist beschädigt; er wird neu installiert und gleichzeitig wird das Patchkabel getauscht, damit die Störung so schnell wie möglich behoben ist und der Arbeitsplatz wieder arbeiten kann.",
       "Es liegt ein DNS-Problem vor, weil die Namensauflösung fehlt; zuerst mit nslookup den DNS-Server abfragen und danach den Zwischenspeicher mit ipconfig /flushdns leeren, bevor weitere Schritte folgen."
@@ -2022,7 +2022,7 @@
     "schwierigkeit": 4,
     "frage": "Ein Arbeitsplatz der Hallertauer Verpackungstechnik GmbH erreicht keine Webseiten über ihren Namen. Die Diagnose ergibt: ping auf das Standardgateway 192.168.10.1 und ping 8.8.8.8 antworten, ping www.beispiel.de meldet, dass der Host nicht gefunden wurde, und nslookup www.beispiel.de endet in einer Zeitüberschreitung. ipconfig /all zeigt als DNS-Server 192.168.10.5; dieser Eintrag wurde vor Wochen von Hand gesetzt. Die Nachbarrechner erhalten ihre Einstellungen per DHCP, nennen 192.168.10.2 als DNS-Server und lösen Namen problemlos auf. Welche Maßnahme ist begründet?",
     "optionen": [
-      "Der von Hand eingetragene DNS-Server 192.168.10.5 antwortet nicht: Die Einstellung auf automatischen Bezug per DHCP umstellen, danach den DNS-Zwischenspeicher mit ipconfig /flushdns leeren und mit nslookup erneut prüfen.",
+      "Der von Hand eingetragene DNS-Server 192.168.10.5 antwortet nicht; die Einstellung auf automatischen Bezug per DHCP umstellen, danach den DNS-Zwischenspeicher mit ipconfig /flushdns leeren und mit nslookup erneut prüfen.",
       "Das Standardgateway ist falsch eingetragen, weil Webseiten über den Router laufen; ein anderes Gateway eintragen und anschließend mit tracert den Weg zum Webserver prüfen, bevor weitere Schritte am Rechner folgen und der DNS-Eintrag geprüft wird.",
       "Die Netzwerkkarte ist defekt, weil keine Webseite geladen wird; die Karte tauschen und den Rechner danach neu starten, damit die Verbindung zum Internet wieder vollständig aufgebaut werden kann.",
       "Eine Firewall am Internetzugang sperrt den Verkehr zu allen Webservern; die Firewallregeln lockern, damit die Namensauflösung wieder funktioniert und die Webseiten über ihren Namen erreichbar werden. Der eingetragene DNS-Server bleibt dabei ungeprüft."
@@ -2092,7 +2092,7 @@
     "schwierigkeit": 4,
     "frage": "Bei der Neukirchener Anlagenbau GmbH melden um 7:30 Uhr alle 14 Arbeitsplätze in Halle 2: kein Zugriff auf Server und Internet. Im Büro des Hauptgebäudes arbeiten alle Rechner normal, auch mit Internet und Servern. Ein Rechner in Halle 2 zeigt ipconfig 169.254.22.9, die Link-LED an seinem Port leuchtet. Der DHCP-Server steht im Hauptgebäude. Welche Eingrenzung und welcher erste Prüfschritt sind begründet?",
     "optionen": [
-      "Alle Rechner in Halle 2 sind betroffen, das übrige Netz arbeitet: Die gemeinsame Komponente ist der Switch in Halle 2 oder seine Verbindung zum Hauptgebäude. Zuerst Stromversorgung, LEDs und das Uplink-Kabel dieses Switches prüfen.",
+      "Alle Rechner in Halle 2 sind betroffen, das übrige Netz arbeitet; die gemeinsame Komponente ist der Switch in Halle 2 oder seine Verbindung zum Hauptgebäude. Zuerst Stromversorgung, LEDs und das Uplink-Kabel dieses Switches prüfen.",
       "Die Netzwerkkarten der 14 Rechner sind defekt, weil alle dieselbe Störung zeigen; auf jedem der 14 Rechner wird der Netzwerktreiber neu installiert, bevor ein anderes Gerät, der Switch oder die Verkabelung in Halle 2 betrachtet wird.",
       "Der DHCP-Server im Hauptgebäude ist ausgefallen, denn 169.254.22.9 entsteht nur, wenn er nicht antwortet; er wird neu gestartet, bevor der Switch oder die Verkabelung in Halle 2 betrachtet werden, obwohl das übrige Netz störungsfrei arbeitet.",
       "Der Internetanbieter hat eine Störung, weil in Halle 2 kein Internet ankommt; die Störung wird dem Anbieter gemeldet, und erst danach wird im eigenen Netz nach einer weiteren Ursache gesucht."
@@ -3173,7 +3173,7 @@
     "frage": "In einem UML-Klassendiagramm erbt die Klasse \"Notebook\" von der Klasse \"Computer\". Welches Symbol zeigt diese Vererbung?",
     "optionen": [
       "Leere Pfeilspitze (Dreieck) von Notebook zu Computer",
-      "Eine gefüllte Pfeilspitze von Notebook zu Computer",
+      "Gefüllte Pfeilspitze (Dreieck) von Notebook zu Computer",
       "Eine Doppellinie von Notebook zu Computer",
       "Eine gestrichelte Linie mit der Beschriftung \"<<uses>>\""
     ],
@@ -4155,7 +4155,7 @@
     "schwierigkeit": 3,
     "frage": "Die Sassenhagen Planungsbüro GmbH nutzt eine proprietäre Diagramm-Software (MS Visio) für Ablauf- und Netzpläne, lizenziert über Microsoft 365 Enterprise. Nun erwägt die Geschäftsführung eine Migration zu LibreOffice Draw (Open Source). Welche RECHTLICHEN Aspekte sind zu beachten?",
     "optionen": [
-      "Microsoft 365-Lizenzen sind an Nutzer gebunden und enden mit der Kündigung. LibreOffice Draw ist kostenfrei und quelloffen (MPL 2.0 / LGPLv3); wer die Software nur einsetzt und nicht weitergibt, muss nichts offenlegen. Rechtlich unproblematisch.",
+      "Microsoft 365-Lizenzen sind an Nutzer gebunden und enden mit der Kündigung. LibreOffice Draw ist kostenfrei und unter MPL 2.0 und LGPLv3 quelloffen; wer die Software nur einsetzt und nicht weitergibt, muss nichts offenlegen. Rechtlich unproblematisch.",
       "Microsoft 365 kann nicht gekündigt werden, weil die Lizenzen beim Kauf dauerhaft erworben werden und lebenslang gelten. Ein Wechsel auf ein anderes Produkt wäre erst nach dem Ablauf der offiziellen Supportphase möglich, also frühestens in mehreren Jahren.",
       "LibreOffice Draw ist nicht lizenzfrei: Für den gewerblichen Einsatz ist ein kostenpflichtiges Abonnement je Arbeitsplatz erforderlich, das jährlich verlängert werden muss.",
       "Die Migration ist rechtlich verboten, weil in Microsoft-365-Verträgen ein Wechsel zu konkurrierenden Produkten während der Laufzeit ausgeschlossen wird."
@@ -4313,7 +4313,7 @@
     "frage": "Die Tiedemann Druckerei GmbH teilt das Netz 172.20.0.0/16 in 8 gleich große Abteilungsnetze. Ein Azubi rechnet: „8 Subnetze, also /16 + 8 = /24.“ Wo liegt der Fehler?",
     "optionen": [
       "Es werden nicht 8, sondern 3 Bits geliehen (2^3 = 8); richtig ist daher /16 + 3 = /19.",
-      "Es genügen 2 geliehene Bits, weil 2^2 = 4 Subnetze reichen; richtig wäre daher ein /18.",
+      "Es genügen 2 geliehene Bits, weil 4 Subnetze reichen (2^2 = 4); richtig wäre daher ein /18.",
       "Die Rechnung stimmt; falsch ist nur die Hostzahl, denn ein /24 bietet 254 Adressen je Netz.",
       "Es werden 4 Bits geliehen, weil erstes und letztes Subnetz nicht nutzbar sind; richtig wäre /20."
     ],
@@ -4826,10 +4826,10 @@
     "schwierigkeit": 3,
     "frage": "Ein Mitarbeiter der Grevenkamp Reisedienst GmbH kann eine Webseite nicht erreichen (der Browser zeigt eine Fehlermeldung). Der IT-Helpdesk führt Diagnose durch: 'ping 8.8.8.8' funktioniert, aber 'ping www.seite.de' meldet, dass der Host nicht gefunden wurde. Welches Problem liegt vor, und welcher nächste Befehl prüft es?",
     "optionen": [
-      "DNS-Auflösungsproblem. Nächster Befehl: nslookup www.seite.de (oder dig www.seite.de)",
+      "DNS-Auflösungsproblem. Nächster Befehl: nslookup www.seite.de oder dig www.seite.de",
       "Eine Firewall blockiert die Webseite. Nächster Befehl: tracert www.seite.de",
       "Der Mitarbeiter hat die Adresse der Webseite schlicht falsch eingetippt",
-      "Es handelt sich um ein lokales Problem des PCs, nicht um ein Netzwerkproblem"
+      "Es handelt sich um ein lokales Problem des PCs (kein Netzwerkproblem)"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -4912,9 +4912,9 @@
     "schwierigkeit": 1,
     "frage": "Welche zwei Eigenschaften hat der Primärschlüssel einer Datenbanktabelle?",
     "optionen": [
-      "Er ist eindeutig pro Zeile und darf nicht leer sein (NOT NULL).",
+      "Er ist eindeutig pro Zeile und darf nie leer sein, also NOT NULL.",
       "Er darf leer sein, aber muss eindeutig pro Tabelle sein.",
-      "Er kann mehrfach vorkommen, solange Kombinationen unterschiedlich sind.",
+      "Er kann mehrfach vorkommen (solange Kombinationen unterschiedlich sind).",
       "Er ist immer eine fortlaufende Nummer und besteht aus genau einem Feld."
     ],
     "loesungIndex": 0,
@@ -7671,9 +7671,9 @@
     "schwierigkeit": 2,
     "frage": "Welcher Unterschied besteht zwischen WPA2-PSK und WPA2-Enterprise?",
     "optionen": [
-      "PSK nutzt ein gemeinsames Passwort, Enterprise nutzt Authentifizierung pro Nutzer (802.1X/RADIUS)",
+      "PSK nutzt ein gemeinsames Passwort, Enterprise nutzt Authentifizierung pro Nutzer über 802.1X/RADIUS",
       "PSK überträgt die Daten schneller als Enterprise, weil die Anmeldung bei PSK weniger Rechenzeit kostet",
-      "Enterprise verschlüsselt den Datenverkehr nicht, PSK dagegen schon",
+      "Enterprise verschlüsselt den Datenverkehr nicht (PSK dagegen schon)",
       "PSK ist sicherer als Enterprise, weil alle Beteiligten dasselbe Passwort kennen und gegenseitig prüfen"
     ],
     "loesungIndex": 0,
@@ -7757,9 +7757,9 @@
     "schwierigkeit": 3,
     "frage": "Welche Verschlüsselungstechnologie ist typisch für ein IPsec-VPN?",
     "optionen": [
-      "AES (Advanced Encryption Standard) für Datenverschlüsselung und Diffie-Hellman für Schlüsselaustausch",
+      "AES für die Verschlüsselung der übertragenen Daten und Diffie-Hellman für den Austausch der Schlüssel",
       "Eine Base64-Codierung der übertragenen Nutzdaten ohne weitere Verschlüsselung",
-      "DES mit 56 Bit Schlüssellänge für die Datenverschlüsselung und ein Klartextpasswort für den Schlüsselaustausch",
+      "DES (56 Bit Schlüssellänge) für die Datenverschlüsselung und ein Klartextpasswort für den Schlüsselaustausch",
       "Blowfish für den Schlüsselaustausch und Diffie-Hellman für die eigentliche Verschlüsselung der Nutzdaten"
     ],
     "loesungIndex": 0,
@@ -11213,7 +11213,7 @@
     "rechner": true,
     "frage": "Das Pflichtenheft der Marienfelder Kunststofftechnik GmbH für 25 Arbeitsplätze ist vom Auftraggeber freigegeben. Zwei Wochen später verlangt er fünf zusätzliche Arbeitsplätze. Der Auftragnehmer kalkuliert je Arbeitsplatz 2 Stunden zu 80 EUR. Wie ist vorzugehen?",
     "optionen": [
-      "Die Erweiterung läuft über einen Änderungsantrag: Mehrpreis 5 × 2 Stunden × 80 EUR = 800 EUR, die Ergänzung wird vereinbart und im Pflichtenheft nachgezogen",
+      "Die Erweiterung läuft über einen Änderungsantrag mit einem Mehrpreis von 5 × 2 Stunden × 80 EUR = 800 EUR, die Ergänzung wird vereinbart und im Pflichtenheft nachgezogen",
       "Die Erweiterung wird ohne Änderungsantrag umgesetzt und mit 5 × 80 EUR = 400 EUR berechnet, weil fünf Plätze mehr noch vom freigegebenen Umfang mit abgedeckt sind",
       "Die Erweiterung wird abgelehnt, weil ein freigegebenes Pflichtenheft verbindlich ist und Zusatzwünsche erst in einem neuen, eigenen Projekt beauftragt werden können",
       "Die Erweiterung wird zum vereinbarten Festpreis geliefert, weil die Zahl der Arbeitsplätze im Lastenheft als ungefähre, unverbindliche Angabe des Auftraggebers gilt"

@@ -1742,7 +1742,7 @@
     "schwierigkeit": 3,
     "frage": "Ein Vorgang hat Gesamtpuffer (GP) = 5 Tage und Freier Puffer (FP) = 2 Tage. Was bedeutet das?",
     "optionen": [
-      "Der Vorgang kann um 5 Tage verzögert werden, ohne dass ein Nachfolger beeinträchtigt wird; der freie Puffer von 2 Tagen spielt für diese Aussage keine Rolle.",
+      "Der Vorgang kann um 5 Tage verzögert werden, ohne dass ein Nachfolger beeinträchtigt wird; der freie Puffer von 2 Tagen (FP) spielt für diese Aussage keine Rolle.",
       "Der Vorgang kann um 2 Tage verzögert werden, ohne Nachfolger zu beeinträchtigen (FP), aber um bis zu 5 Tage ohne Gesamtprojekt zu gefährden (GP).",
       "Der Vorgang hat 5 Tage Vorsprung und sollte deshalb 2 Tage früher starten, damit der gewonnene Vorsprung nicht ungenutzt verfällt.",
       "Der Vorgang ist unkritisch und kann beliebig lange verzögert werden, weil weder die Nachfolger noch das Projektende davon berührt werden."
@@ -2892,7 +2892,7 @@
     "frage": "In einem Netzplan gibt es zwei parallele Pfade: Pfad 1 (A→B→C): Dauer 5+3+2=10 Tage, alle mit GP=0. Pfad 2 (D→E): Dauer 4+5=9 Tage, beide mit GP=1. Welcher Pfad ist kritisch und warum?",
     "optionen": [
       "Pfad 2, weil der kürzere der beiden Pfade die Projektdauer bestimmt und damit den kritischen Weg bildet.",
-      "Pfad 1, weil er länger ist (10 Tage) und alle Vorgänge GP=0 haben – eine Verzögerung dort gefährdet die Projektdauer.",
+      "Pfad 1, weil er mit 10 Tagen länger ist und alle Vorgänge GP=0 haben – eine Verzögerung dort gefährdet die Projektdauer.",
       "Beide Pfade sind kritisch, weil sie parallel laufen und zum selben Endtermin führen müssen; der Gesamtpuffer spielt dabei keine Rolle.",
       "Keiner der beiden Pfade ist kritisch, da für beide Pfade ein Gesamtpuffer größer null ausgewiesen ist."
     ],
@@ -3075,7 +3075,7 @@
     "frage": "Welche der folgenden Zielformulierungen ist vollständig SMART?",
     "optionen": [
       "Wir wollen die Mitarbeiterzufriedenheit im gesamten Unternehmen deutlich verbessern und dafür in nächster Zeit geeignete Maßnahmen ergreifen und begleiten.",
-      "Bis zum 30.06. des kommenden Jahres erhöhen wir die Netzwerk-Verfügbarkeit von 95 % auf 99 %, gemessen durch automatische Monitoring-Tools. Zielwert: höchstens 87,6 Stunden Ausfallzeit pro Jahr.",
+      "Bis zum 30.06. des kommenden Jahres erhöhen wir die Netzwerk-Verfügbarkeit von 95 % auf 99 %, gemessen durch automatische Monitoring-Tools. Der Zielwert sind höchstens 87,6 Stunden Ausfallzeit pro Jahr.",
       "Wir möchten in den kommenden Jahren spürbar schneller wachsen als der Wettbewerb und unsere Marktposition in der gesamten Region weiter ausbauen.",
       "Die IT-Systeme sollen zuverlässiger werden, damit die Fachabteilungen zügig arbeiten können; die Umsetzung übernimmt die IT-Abteilung zeitnah in Eigenregie und berichtet regelmäßig."
     ],

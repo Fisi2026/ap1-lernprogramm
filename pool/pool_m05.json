@@ -686,7 +686,7 @@
     "optionen": [
       "KVP (Kontinuierlicher Verbesserungsprozess) ist ein systematischer Prozess, bei dem Mitarbeiter regelmäßig kleine, nachhaltige Verbesserungen einbringen. Im IT-Kontext könnte dies z.B. die regelmäßige Optimierung von Ticketing-Systemen oder die Automatisierung wiederkehrender Wartungsaufgaben sein.",
       "KVP ist ein Verfahren der Jahresplanung, das von der Geschäftsleitung durchgeführt wird. Die Verbesserungsziele werden einmal im Jahr festgelegt und von oben nach unten vorgegeben; Vorschläge der Mitarbeiter aus dem Tagesgeschäft fließen erst in die Planung des Folgejahres ein und werden dort gesammelt bewertet.",
-      "KVP bezieht sich auf Kosteneinsparungen: In jedem Bereich wird jährlich ein fester Prozentsatz der Ausgaben gestrichen. Die Qualität der Arbeitsergebnisse wird nur am Rande berücksichtigt.",
+      "KVP (Kontinuierlicher Verbesserungsprozess) bezieht sich auf Einsparungen: In jedem Bereich wird jährlich ein fester Prozentsatz der Ausgaben gestrichen. Die Qualität der Arbeitsergebnisse wird nur am Rande berücksichtigt.",
       "KVP ist ein Qualitätskontrollverfahren, das ausschließlich nach Fehlern sucht. Die gefundenen Fehler werden in einer Liste erfasst und an die zuständige Fachabteilung gemeldet; Maßnahmen zur Verbesserung werden daraus jedoch nicht abgeleitet."
     ],
     "loesungIndex": 0,
@@ -938,7 +938,7 @@
     "schwierigkeit": 2,
     "frage": "Welche Aussage unterscheidet korrekt Verifizierung und Validierung?",
     "optionen": [
-      "Verifizierung prüft, ob ein Produkt oder Prozess den Spezifikationen entspricht („Produkt richtig gebaut“). Validierung prüft, ob das richtige Produkt für den Zweck des Kunden gebaut wurde („richtiges Produkt gebaut“). Beides ist notwendig für hohe Qualität.",
+      "Verifizierung prüft, ob ein Produkt oder Prozess den Spezifikationen entspricht, also richtig gebaut ist. Validierung prüft, ob das richtige Produkt für den Zweck des Kunden gebaut wurde, also seinen Bedarf wirklich trifft. Beides ist notwendig für hohe Qualität.",
       "Verifizierung und Validierung unterscheiden sich nur im Zeitpunkt: Die Verifizierung erfolgt vor, die Validierung nach der Auslieferung an den Kunden; beide beantworten aber dieselbe Frage, nämlich ob das gelieferte Produkt der vereinbarten technischen Spezifikation entspricht.",
       "Validierung ist nur in der Softwareentwicklung relevant, weil dort der Kundennutzen schwer messbar ist. Bei der Einrichtung von Hardware genügt dagegen allein die Verifizierung, da sich Geräte immer vollständig anhand ihres technischen Datenblatts beurteilen lassen.",
       "Validierung ist so aufwendig und teuer, dass sie in der Praxis meist ersatzlos entfällt. Üblich ist allein die Verifizierung gegen die Spezifikation, weil sich die Zufriedenheit des Kunden ohnehin erst lange nach der Übergabe zeigt und dann nicht mehr geprüft werden kann."
@@ -973,7 +973,7 @@
     "schwierigkeit": 3,
     "frage": "In der Rothenburg Pflegeheim gGmbH sollen täglich neue Arbeitsplätze in Betrieb genommen werden. Wann ist Stichprobenprüfung angebracht, wann eher Vollprüfung?",
     "optionen": [
-      "Bei vielen, ähnlichen Einheiten (z.B. 50 Arbeitsplätze täglich) ist Stichprobenprüfung wirtschaftlich sinnvoll. Bei kritischen, einmaligen Objekten (z.B. der Arbeitsplatz der Heimleitung) oder bei hohem Fehlerrisiko ist Vollprüfung erforderlich. Die Ergebnisse jeder einzelnen Prüfung hält das Testprotokoll fest.",
+      "Bei vielen, ähnlichen Einheiten wie 50 Arbeitsplätzen täglich ist Stichprobenprüfung wirtschaftlich sinnvoll. Bei kritischen, einmaligen Objekten wie dem Arbeitsplatz der Heimleitung oder bei hohem Fehlerrisiko ist Vollprüfung erforderlich. Die Ergebnisse jeder einzelnen Prüfung hält das Testprotokoll fest.",
       "Die Stichprobenprüfung ist in der Regel ausreichend und spart Kosten, weil identisch aufgebaute Geräte meist identische Ergebnisse liefern. Eine Vollprüfung ist deshalb auch bei einzelnen, besonders kritischen Arbeitsplätzen nicht nötig.",
       "Die Vollprüfung ist das bevorzugte Verfahren, weil Qualität sonst nicht gewährleistet ist. Auch bei fünfzig gleichartigen Arbeitsplätzen am Tag sollte jede einzelne Position vollständig geprüft und protokolliert werden; Stichproben sind nur bei Messgeräten und Verbrauchsmaterial üblich, nicht aber bei den eingerichteten Arbeitsplätzen.",
       "Die Wahl zwischen Stichprobe und Vollprüfung richtet sich allein nach dem verfügbaren Budget. Wie kritisch ein Arbeitsplatz für den Betrieb ist oder wie hoch das Fehlerrisiko liegt, spielt für diese Entscheidung keine Rolle."
@@ -1502,7 +1502,7 @@
     "schwierigkeit": 3,
     "frage": "Die Hörselberger Systemhaus GmbH wirbt auf ihrer Website mit einer Zertifizierung nach ISO 9001. Das Zertifikat wurde vor vier Jahren ausgestellt; nach dem ersten Überwachungsaudit hat der Betrieb keine weiteren mehr durchführen lassen. Wie ist die Werbeaussage zu bewerten?",
     "optionen": [
-      "Unzulässig: Ein Zertifikat gilt in der Regel drei Jahre und setzt jährliche Überwachungsaudits voraus. Beides ist hier nicht erfüllt, der Betrieb müsste sich neu zertifizieren lassen.",
+      "Unzulässig, weil ein Zertifikat in der Regel drei Jahre gilt und jährliche Überwachungsaudits voraussetzt. Beides ist hier nicht erfüllt, der Betrieb müsste sich neu zertifizieren lassen.",
       "Zulässig, weil das Zertifikat einmal rechtmäßig erteilt wurde. Es gilt zeitlich unbefristet, solange der Betrieb sein Qualitätsmanagementsystem nicht vollständig abschafft.",
       "Zulässig, solange die Zertifizierungsstelle das Zertifikat nicht ausdrücklich entzogen hat. Überwachungsaudits sind eine freiwillige Zusatzleistung ohne Einfluss auf die Gültigkeit.",
       "Zulässig, weil ein Zertifikat nach ISO 9001 fünf Jahre gilt und Überwachungsaudits nur bei Änderungen der Prozesse notwendig sind; vier Jahre liegen noch innerhalb dieser Frist."
@@ -1537,7 +1537,7 @@
     "schwierigkeit": 4,
     "frage": "Die Löhnberger Anlagenbau GmbH hat vor einem Jahr ein Qualitätsmanagementsystem eingeführt. Die Geschäftsführung misst den Erfolg an der Zahl der geschriebenen Verfahrensanweisungen: 120 Dokumente in zwölf Monaten. Wie ist dieser Maßstab zu beurteilen?",
     "optionen": [
-      "Er taugt nicht: Ein Qualitätsmanagementsystem wird an seiner Wirkung gemessen — erfüllte Kundenerwartungen, weniger Fehler, verankerte Verbesserung. Das Audit prüft, ob die Anforderungen wirksam sind.",
+      "Er taugt nicht, weil ein Qualitätsmanagementsystem an seiner Wirkung gemessen wird, also an erfüllten Kundenerwartungen, weniger Fehlern und verankerter Verbesserung. Das Audit prüft, ob die Anforderungen wirksam sind.",
       "Er ist der übliche Maßstab, weil die Zahl der Verfahrensanweisungen den Reifegrad eines Qualitätsmanagementsystems unmittelbar abbildet und sich anders als die Kundenzufriedenheit ohne Aufwand objektiv zählen lässt.",
       "Er taugt nicht, weil sich ein Qualitätsmanagementsystem nur schwer bewerten lässt. Qualität ist eine Haltung der Beschäftigten und entzieht sich Kennzahlen weitgehend ebenso wie einer Prüfung im Audit.",
       "Er ist tragfähig, sobald die Dokumente von der Zertifizierungsstelle abgenommen sind. Die Norm verlangt für wichtige Prozesse jeweils eine schriftlich ausformulierte Verfahrensanweisung."
@@ -1957,7 +1957,7 @@
     "schwierigkeit": 3,
     "frage": "Bei der Amtsberger Netzwerkservice GmbH steht ein internes Audit an. Der Netzwerkadministrator soll dabei die Prozesse und die Dokumentation seines eigenen Bereichs prüfen — mit der Begründung, dort kenne sich niemand besser aus. Wie ist das zu bewerten?",
     "optionen": [
-      "Naheliegend, aber unzulässig: Ein internes Audit führen geschulte eigene Mitarbeiter durch, nur nicht im eigenen Bereich. Wer die eigene Arbeit prüft, prüft die eigene Betriebsblindheit mit.",
+      "Unzulässig, weil geschulte eigene Mitarbeiter ein internes Audit zwar durchführen dürfen, aber nicht im eigenen Bereich. Wer die eigene Arbeit prüft, prüft die eigene Betriebsblindheit mit.",
       "Sachgerecht, weil die Unabhängigkeit im internen Audit ohnehin nicht gefordert ist. Fachkunde wiegt hier schwerer, und niemand kennt die Schwachstellen des Bereichs so genau wie er selbst.",
       "Unzulässig, weil ein internes Audit in der Regel von einer akkreditierten Zertifizierungsstelle durchgeführt wird. Eigene Mitarbeiter dürfen dabei nur als Beobachter auftreten.",
       "Sachgerecht, sofern die Geschäftsführung es schriftlich anordnet. Die Unabhängigkeit gilt allein für das externe Audit; im internen Audit ersetzt die Anordnung die eigene Unabhängigkeit."

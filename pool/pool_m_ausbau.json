@@ -259,9 +259,9 @@
     "schwierigkeit": 2,
     "frage": "Nach DSGVO: Felsberger Versicherungskontor entdeckt eine Datenpanne, bei der 500 Kundenadressen offengelegt wurden. Welche Meldepflicht besteht?",
     "optionen": [
-      "Meldung an die Aufsichtsbehörde (Datenschutzbehörde) innerhalb von 72 Stunden ohne unbegründete Verzögerung – falls ein Risiko für Betroffene besteht",
+      "Meldung an die zuständige Datenschutz-Aufsichtsbehörde innerhalb von 72 Stunden ohne unbegründete Verzögerung – falls ein Risiko für Betroffene besteht",
       "Zuerst sind sämtliche betroffenen Kunden schriftlich und einzeln zu informieren; die Meldung an die zuständige Aufsichtsbehörde erfolgt erst im Anschluss daran",
-      "Zuständig ist die örtliche Polizei; eine Meldung an die Datenschutz-Aufsichtsbehörde ist nicht vorgesehen",
+      "Zuständig ist die Polizei (örtliche Dienststelle); eine Meldung an die Datenschutz-Aufsichtsbehörde ist nicht vorgesehen",
       "Eine Meldung entfällt, sofern die offengelegten Kundenadressen innerhalb von 24 Stunden gelöscht werden"
     ],
     "loesungIndex": 0,
@@ -294,9 +294,9 @@
     "schwierigkeit": 3,
     "frage": "Ein Mitarbeiter bei Gudensberger Verkehrsbetriebe bemerkt, dass sein Arbeitsplatz-PC anomale Netzwerkaktivität zeigt und möglicherweise von Schadsoftware befallen ist. Welche Maßnahme ist die BESTE Sofortmaßnahme?",
     "optionen": [
-      "PC vom Netzwerk isolieren (Kabel ziehen/WLAN deaktivieren), den Incident dokumentieren, und sofort die IT-Leitung informieren",
+      "PC vom Netzwerk isolieren, also Kabel ziehen oder WLAN abschalten, den Incident dokumentieren, und sofort die IT-Leitung informieren",
       "Das System sofort neu starten und anschließend vollständig neu aufsetzen, um die vermutete Schadsoftware zuverlässig und dauerhaft zu entfernen",
-      "Zunächst sämtliche Passwörter des betroffenen Mitarbeiters zurücksetzen und danach weiterarbeiten",
+      "Zunächst die Passwörter (E-Mail, Windows) des betroffenen Mitarbeiters zurücksetzen und danach weiterarbeiten",
       "Abwarten und einen vollständigen Virenscan durchführen, während der PC weiter im Netzwerk bleibt"
     ],
     "loesungIndex": 0,
@@ -883,7 +883,7 @@
     "frage": "Ein Auszubildender der Ziegenhainer Softwarewerkstatt GmbH schreibt folgenden Pseudocode, um alle 10 Messwerte eines Sensor-Arrays A auszugeben (das Array A hat die gültigen Indizes 0 bis 9):\n\ni = 0\nSOLANGE i <= 10 TUN\n    Ausgabe: A[i]\n    i = i + 1\nENDE SOLANGE\n\nWelche Aussage zum tatsächlichen Verhalten dieses Programms trifft zu?",
     "optionen": [
       "Das Programm gibt alle zehn Werte korrekt aus und terminiert danach ordnungsgemäß, weil die Bedingung i <= 10 den Abbruch genau nach dem zehnten gelesenen Wert sicherstellt und der Zähler bereits bei 0 und nicht erst bei 1 zu zählen beginnt.",
-      "Die Schleife führt 11 Durchläufe aus (i = 0 bis 10) und versucht im letzten Durchlauf auf A[10] zuzugreifen – ein Index außerhalb des gültigen Bereichs 0–9, was zu einem Laufzeitfehler bzw. undefiniertem Verhalten führt.",
+      "Die Schleife führt 11 Durchläufe aus, weil i von 0 bis 10 läuft, und versucht im letzten Durchlauf auf A[10] zuzugreifen – ein Index außerhalb des gültigen Bereichs 0–9, was zu einem Laufzeitfehler bzw. undefiniertem Verhalten führt.",
       "Da die Schleife kopfgesteuert ist, wird der erste Wert A[0] übersprungen; die Ausgabe beginnt deshalb erst bei A[1] und endet nach neun Werten.",
       "Das Programm gibt nur neun Werte aus, weil die Bedingung i <= 10 die Schleife bereits vor dem letzten gültigen Index abbricht."
     ],

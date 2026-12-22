@@ -69,3 +69,5 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - erledigt (L07): Der Begriff „Kostenerreichungsgrad“ steht in Kurs 7.7 in der Tabelle und ist jetzt in einem Satz erklärt.
 - **„Mit Unterschrift“ statt „mit Abnahme“** (L07, Kurs 07 an vier Stellen): Die Abnahme wirkt auch ohne Unterschrift. Suchweg: `Unterschrift|Unterzeichnung` mit `Gewährleistung|Gefahr|fällig`, auch in Spickzettel und Kurzseiten.
 - **Eine Seite genügt nicht für die Tarifbindung** (L08, Kurs 8.6): „Betrieb ist im Verband, also gilt der Tarif“ stimmt nur für Gewerkschaftsmitglieder. Suchweg: `Verband` mit `müsste|gilt|muss`, auch in Spickzettel und Kurzseiten.
+- **Klammer oder Doppelpunkt nur in der richtigen Antwort** (MU1: M03-036, M08-603): Erläuterungen landen beim Schreiben fast nur bei der Lösung. Eine falsche Antwort genauso erläutern oder die Klammer in den Satz ziehen. Nicht überall entfernen, sonst kippt es ins Gegenteil.
+- **„weil“ nur in den falschen Antworten** (MU1b): Falsche Antworten begründen sich, die richtige nicht. Entweder begründen alle oder keine.

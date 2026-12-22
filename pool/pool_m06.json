@@ -2126,10 +2126,10 @@
     "schwierigkeit": 4,
     "frage": "Ein netzwerkbasiertes IDS soll den gesamten Verkehr zwischen LAN und Firewall auswerten, ohne den Datenfluss zu verzögern oder bei einem Ausfall zu unterbrechen. Wie wird es angeschlossen?",
     "optionen": [
-      "An einen Spiegelport (Port Mirroring) des Switches, der den Verkehr in Kopie erhält",
+      "An einen Spiegelport des Switches, weil dieser den gesamten Verkehr in Kopie erhält",
       "Inline zwischen Firewall und Switch, sodass wirklich alle Pakete durch das IDS laufen",
       "Als Standardgateway aller Clients, damit es jeden ausgehenden Verkehr selbst routet und prüft",
-      "In der DMZ neben dem Webserver, wo es allerdings nur den Verkehr zu diesem Server sieht"
+      "In der DMZ (neben dem Webserver), wo es allerdings nur den Verkehr zu diesem Server sieht"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -3374,7 +3374,7 @@
     "frage": "Die Warendorfer Lederwaren GmbH betreibt eine Firewall als zustandslosen Paketfilter mit nur zwei Regeln: „LAN (Local Area Network) → Internet, TCP (Transmission Control Protocol) 443 erlauben“ und „alles andere verbieten“. Beschäftigte können keine Webseiten laden, weil die Antworten blockiert werden. Die Geschäftsführung verlangt, dass von außen kein neuer Verbindungsaufbau ins LAN möglich wird. Welche Änderung erfüllt beides?",
     "optionen": [
       "Eine Regel „Internet → LAN, alle Ports erlauben“ ergänzen, damit sämtliche Antworten ankommen; die Standardregel „alles verbieten“ bleibt unverändert ganz am Ende des Regelwerks stehen.",
-      "Auf Stateful Inspection umstellen: Die Verbindungstabelle lässt Antworten auf die von innen aufgebaute Verbindung automatisch durch, unaufgeforderte Pakete von außen bleiben gesperrt.",
+      "Auf Stateful Inspection umstellen, weil die Verbindungstabelle Antworten auf die von innen aufgebaute Verbindung automatisch durchlässt und unaufgeforderte Pakete von außen gesperrt bleiben.",
       "Die Standardregel „alles andere verbieten“ löschen, weil ein Paketfilter Antworten nur durchlässt, wenn am Ende des Regelwerks kein Verbot steht.",
       "Ein Application-Level-Gateway einsetzen, weil es nur Schicht 3 und 4 prüft und deshalb jede Antwort ohne Verbindungstabelle durchlässt."
     ],
@@ -3443,7 +3443,7 @@
     "typ": "mc",
     "frage": "Die Lüdenscheider Steuerberatung GmbH will, dass Beschäftigte im Internet Webseiten aufrufen können, heruntergeladene Dateien mit der Endung .exe aber schon an der Firewall anhand des Inhalts blockiert werden. Beschäftigte und Server im Internet sollen nie direkt miteinander sprechen. Etwas geringere Geschwindigkeit ist akzeptabel. Welche Firewall-Art passt am besten?",
     "optionen": [
-      "Ein zustandsloser Paketfilter, weil er jedes Paket einzeln nach Adressen und Ports prüft und dadurch auch Dateiendungen im Inhalt erkennt.",
+      "Ein zustandsloser Paketfilter (Schicht 3 und 4), weil er jedes Paket einzeln nach Adressen und Ports prüft und dadurch auch Dateiendungen im Inhalt erkennt.",
       "Eine Stateful Inspection Firewall, weil sie eine Verbindungstabelle führt und deshalb den Inhalt der Pakete bis Schicht 7 lesen kann.",
       "Ein Application-Level-Gateway (Proxy-Firewall), weil es eigene Verbindungen nach außen aufbaut und Inhalte bis zur Anwendungsschicht (Schicht 7) filtern kann.",
       "Eine Personal Firewall auf jedem Rechner, weil sie wie eine Netzwerk-Firewall den gesamten Verkehr der Kanzlei an der Grenze zum Internet prüft und Verbindungen selbst aufbaut."
@@ -3514,7 +3514,7 @@
     "frage": "In der Herforder Möbelfabrik GmbH betritt der Praktikant Jan das Gebäude mit einer Ausweiskarte und meldet sich mit eigenem Benutzerkonto und Passwort am Arbeitsplatzrechner an. Trotzdem kann er den Ordner „Gehälter“ auf dem Dateiserver öffnen, obwohl er nur die Ablage der Abteilung Einkauf sehen soll. Welche Maßnahme behebt die Ursache?",
     "optionen": [
       "Die Ausweiskarte und das Benutzerkonto des Praktikanten sperren, weil er sich sonst am System anmelden und damit alle Ordner öffnen kann.",
-      "Die Berechtigungen auf dem Ordner „Gehälter“ anpassen, z. B. per ACL (Access Control List) oder Rolle, weil Zugang (Login) und Zugriff (Berechtigung) verschiedene Kontrollen sind.",
+      "Die Berechtigungen auf dem Ordner „Gehälter“ anpassen, z. B. per Zugriffsliste oder Rolle, weil der Zugang beim Login und der Zugriff auf einzelne Daten verschiedene Kontrollen sind.",
       "Ein längeres Passwort und eine Zwei-Faktor-Authentifizierung am PC einführen, weil dann kein Praktikant und kein Beschäftigter mehr unberechtigt auf Ordner des Dateiservers zugreifen kann.",
       "Die Zutrittskontrolle am Gebäude verschärfen, weil der Ordner nur durch eine strengere Kontrolle des Zugangs vor Praktikanten geschützt werden kann."
     ],
@@ -3547,7 +3547,7 @@
     "schwierigkeit": 4,
     "frage": "Die Ostenfelder Maschinenbau GmbH will ihr Netz mit Angriffserkennung absichern. Im Produktionsnetz laufen Maschinensteuerungen, für die eine fälschlich blockierte Verbindung einen Anlagenstillstand bedeutet. Der aus dem Internet erreichbare Webserver in der DMZ (Demilitarisierte Zone) soll Angriffe über den erlaubten Port 443 nicht nur melden, sondern abwehren. In beiden Netzen laufen täglich rund 25.000 Verbindungen; die Fehlalarmquote des gewählten Systems liegt bei 0,4 %. Welche Entscheidung ist begründet?",
     "optionen": [
-      "Im Produktionsnetz ein IDS (Intrusion Detection System) passiv am Spiegelport, am Webserver ein IPS (Intrusion Prevention System) inline: Die rund 100 Fehlalarme je Tag und Netz bleiben im IDS bloße Meldungen und blockieren nur im IPS-Segment legitime Verbindungen.",
+      "Im Produktionsnetz ein IDS passiv am Spiegelport, weil es nur meldet, und am Webserver ein IPS inline, weil es Angriffe blockiert: Die rund 100 Fehlalarme je Tag und Netz bleiben im IDS bloße Meldungen und blockieren nur im IPS-Segment legitime Verbindungen.",
       "In beiden Netzen ein IPS inline, weil ein IPS Angriffe abwehrt und die rund 100 Fehlalarme je Tag und Netz dabei nur Meldungen erzeugen, ohne dass irgendeine legitime Verbindung unterbrochen wird; so sind Maschinensteuerungen und Webserver mit einem einzigen Systemtyp gleichermaßen geschützt.",
       "In beiden Netzen ein IDS am Spiegelport, weil es die Angriffe auf den Webserver zuverlässig blockiert und die rund 100 Fehlalarme je Tag und Netz folgenlos bleiben, solange es nur passiv mitliest und ein Ausfall des Systems den Betrieb nicht berührt.",
       "Im Produktionsnetz ein IPS inline, am Webserver ein IDS: Bei 0,4 % Fehlalarmen wären nur etwa 10 Verbindungen je Tag betroffen, sodass im Produktionsnetz kein Stillstand durch Blockaden entstehen kann; der Webserver wird vom IDS lediglich beobachtet."
@@ -3582,7 +3582,7 @@
     "schwierigkeit": 4,
     "frage": "Die Hellweger Elektrotechnik GmbH betreibt ein netzwerkbasiertes IDS (Intrusion Detection System) am Spiegelport vor der Firewall, auf der Seite zum Internet. Es meldet täglich 1.200 Alarme; 1.140 davon betreffen Verkehr, den die Firewall ohnehin abweist. Die IT prüft jeden Alarm etwa 2 Minuten lang. Auch Angriffe über den erlaubten Port 443 sollen erkannt werden. Welche Aussage zur Platzierung des Sensors ist richtig?",
     "optionen": [
-      "Hinter der Firewall blieben nur die Alarme zu Verkehr, den die Firewall durchgelassen hat: 60 Alarme mit rund 2 Stunden Prüfaufwand statt 40 Stunden – und Angriffe über Port 443 blieben sichtbar.",
+      "Hinter der Firewall blieben nur die Alarme zu Verkehr, den die Firewall durchgelassen hat, also 60 Alarme mit rund 2 Stunden Prüfaufwand statt 40 Stunden – und Angriffe über Port 443 blieben sichtbar.",
       "Hinter der Firewall bliebe die Zahl auf 60 Alarme mit rund 2 Stunden Prüfaufwand, doch Angriffe über Port 443 wären dort nicht mehr erkennbar, weil die Firewall bereits alle Angriffe abgewiesen hat.",
       "Der Platz vor der Firewall ist richtig, weil das IDS dort die meisten Alarme meldet; der Prüfaufwand von rund 40 Stunden täglich belegt, dass die Angriffserkennung besonders gründlich arbeitet.",
       "Hinter der Firewall sänke der Prüfaufwand auf rund 12 Minuten täglich, weil nur 6 durchgelassene Alarme bleiben, und Angriffe über Port 443 blieben für das IDS weiterhin vollständig sichtbar."
@@ -3687,7 +3687,7 @@
     "schwierigkeit": 4,
     "frage": "Zwei Server der Blomberger Bauelemente GmbH melden um 02:15 Uhr über ihr hostbasiertes IDS (Intrusion Detection System) eine unerwartete Änderung der Prüfsummen (Hashes) von Systemdateien. Server A: Das Änderungsprotokoll nennt ein Wartungsfenster mit Betriebssystem-Update von 02:00 bis 03:00 Uhr. Server B: Es ist kein Update geplant; kurz zuvor gab es eine Anmeldung von einer unbekannten Adresse. Wie ist vorzugehen?",
     "optionen": [
-      "Beide Alarme zuerst prüfen: Bei Server A die Änderungen mit dem Update abgleichen und voraussichtlich als Fehlalarm einordnen, Server B als Angriffsverdacht behandeln, eingrenzen – zum Beispiel vom Netz trennen – und Spuren sichern, bevor bereinigt wird.",
+      "Beide Alarme zuerst prüfen; bei Server A die Änderungen mit dem Update abgleichen und voraussichtlich als Fehlalarm einordnen, Server B als Angriffsverdacht behandeln, eingrenzen – zum Beispiel vom Netz trennen – und Spuren sichern, bevor bereinigt wird.",
       "Beide Server sofort neu installieren, weil geänderte Prüfsummen immer eine Infektion beweisen; die Spuren lassen sich auch nach der Neuinstallation noch sichern, weil die Protokolle auf den Servern liegen bleiben und der Vorfall dann nachträglich dokumentiert werden kann.",
       "Server A als Angriff und Server B als Fehlalarm einstufen, weil die unbekannte Anmeldung vor der Änderung nur ein Anmeldefehler gewesen sein kann; beide Server bis zum Morgen unverändert weiterlaufen lassen und erst dann gemeinsam mit dem Wartungsteam besprechen.",
       "Das hostbasierte IDS auf beiden Servern abschalten, damit Wartungsfenster künftig keine Fehlalarme mehr auslösen, und bei Server B die Anmeldung nur dokumentieren, weil ein Eingrenzen oder Sichern von Spuren nicht nötig ist, solange der Server läuft."
@@ -4407,7 +4407,7 @@
     "schwierigkeit": 2,
     "frage": "Welches der folgenden Datenelemente ist nach DSGVO KEIN personenbezogenes Datum?",
     "optionen": [
-      "Eine anonymisierte Statistik: „5 Kunden kauften Produkt X zwischen Januar und März“",
+      "Eine anonymisierte Statistik wie „5 Kunden kauften Produkt X zwischen Januar und März“",
       "Die IP-Adresse, unter der ein Nutzer eine Webseite aufruft, zusammen mit dem Zeitstempel",
       "Das amtliche Kennzeichen eines Kraftfahrzeugs, das auf dem Firmenparkplatz steht",
       "Eine dienstliche E-Mail-Adresse in der Form max.mueller@firma.de mit Vor- und Nachname"
@@ -5016,7 +5016,7 @@
     "frage": "Ein Unternehmen sichert so: Montag Vollsicherung, Dienstag bis Freitag täglich eine inkrementelle Sicherung. Am Freitagabend fällt die Festplatte aus. Welche Sicherungen werden für die vollständige Wiederherstellung benötigt – und in welcher Reihenfolge?",
     "optionen": [
       "Vollsicherung (Mo) + ALLE inkrementellen Sicherungen (Di, Mi, Do, Fr) in dieser Reihenfolge",
-      "Nur die letzte inkrementelle Sicherung von Freitag, weil sie den aktuellsten Stand enthält",
+      "Nur die letzte inkrementelle Sicherung von Freitag (Fr), weil sie den aktuellsten Stand enthält",
       "Die Vollsicherung von Montag und zusätzlich nur die letzte inkrementelle Sicherung von Freitag",
       "Alle inkrementellen Sicherungen von Dienstag bis Freitag, aber ohne die Vollsicherung von Montag"
     ],
@@ -5395,7 +5395,7 @@
     "schwierigkeit": 3,
     "frage": "Warum verlangt Artikel 32 DSGVO ein „angemessenes Schutzniveau“, statt eine feste Liste von Maßnahmen vorzuschreiben?",
     "optionen": [
-      "Weil der Schutzbedarf je nach Datenart und Geschäftskontext unterschiedlich ist. „Angemessenheit“ ist risikobasiert: Die Maßnahmen müssen zum Schutzbedarf und zur Verarbeitung passen. Stand der Technik und Kosten spielen eine Rolle.",
+      "Weil der Schutzbedarf je nach Datenart und Geschäftskontext unterschiedlich ist. „Angemessenheit“ ist risikobasiert, die Maßnahmen müssen zum Schutzbedarf und zur Verarbeitung passen. Stand der Technik und Kosten spielen eine Rolle.",
       "Weil den Aufsichtsbehörden die Mittel fehlen, eine verbindliche Maßnahmenliste zu pflegen und deren Einhaltung bei jedem einzelnen Unternehmen nachzuhalten; die Verordnung überlässt die Auswahl der Maßnahmen deshalb ausdrücklich dem Markt und den Herstellern.",
       "Weil ohnehin alle Unternehmen dieselben Maßnahmen ergreifen müssen und eine Aufzählung deshalb überflüssig wäre; die Angemessenheit ergibt sich von selbst aus der Branche, sodass die Aufsichtsbehörden keine weiteren Vorgaben machen müssen.",
       "Weil technische Maßnahmen erfahrungsgemäß wirkungslos bleiben und allein organisatorische Regeln über das Schutzniveau eines Unternehmens entscheiden."
@@ -5481,7 +5481,7 @@
     "schwierigkeit": 3,
     "frage": "Ein Mitarbeiter der Wallhausen Fahrschule GmbH verwendet dasselbe Passwort überall: E-Mail, Betriebssystem, Cloud-Services, Online-Banking. Ein Datenleck bei einem Social-Media-Dienst offenbart das Passwort. Welches ist das größte Risiko dieser Praxis?",
     "optionen": [
-      "Credential-Stuffing: Der Angreifer probiert das Passwort auf vielen anderen Services aus. Ein Leak kompromittiert potentiell ALLE Konten des Nutzers. Lösung: Passwort-Manager + eindeutige Passwörter + 2FA.",
+      "Beim Credential-Stuffing probiert der Angreifer das Passwort auf vielen anderen Diensten aus. Ein Leak kompromittiert potentiell ALLE Konten des Nutzers. Es helfen Passwort-Manager, eindeutige Passwörter und 2FA.",
       "Das Passwort ist für heutige Verhältnisse zu kurz. Sobald es auf mindestens sechzehn Zeichen verlängert und um Ziffern und Sonderzeichen ergänzt wird, kann es gefahrlos weiterhin auf allen Diensten gleichzeitig verwendet werden.",
       "Der Mitarbeiter ändert sein Passwort zu selten. Ein täglicher Wechsel des überall gleichen Passworts würde das Risiko aus dem Datenleck vollständig beseitigen, ganz ohne zusätzliche Werkzeuge oder weitere Maßnahmen.",
       "Passwörter sind als Verfahren überholt. Das eigentliche Problem ist, dass der Betrieb noch nicht vollständig auf biometrische Anmeldung umgestellt hat."

@@ -1934,7 +1934,7 @@
     "schritt1": {
       "frage": "Wie ist die Lage einzuschätzen?",
       "optionen": [
-        "Alles ist noch lesbar, aber ohne Redundanz: ein zweiter Ausfall kostet alle Daten",
+        "Alles ist noch lesbar, aber ohne Redundanz, sodass ein zweiter Ausfall alle Daten kostet",
         "Die Daten auf Platte 3 sind verloren, die übrigen Daten bleiben weiterhin doppelt gesichert",
         "Kein Risiko, RAID 5 verkraftet zwei Ausfälle"
       ],

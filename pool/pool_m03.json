@@ -119,7 +119,7 @@
     "schwierigkeit": 3,
     "frage": "Ein Unternehmen wählt zwischen zwei Festplatten: Festplatte A hat 10.000 U/min und eine Zugriffszeit von 3 ms; Festplatte B ist eine SSD mit 100.000 IOPS. Welche Aussage ist richtig?",
     "optionen": [
-      "Festplatte A ist schneller, da 10.000 U/min höher ist.",
+      "Festplatte A (HDD) ist schneller, da 10.000 U/min höher ist.",
       "Festplatte B ist schneller, weil eine SSD mit höherer Drehzahl arbeitet als die HDD.",
       "Festplatte B (SSD) hat deutlich bessere Zugriffszeiten und höhere Leistung als die HDD.",
       "Beide Festplatten sind etwa gleich schnell; der Unterschied ist nicht messbar."
@@ -1599,7 +1599,7 @@
     "schwierigkeit": 2,
     "frage": "Die Steuerungsnetze der Brünning Kunststofftechnik GmbH dürfen nicht ausfallen; jede Stunde Stillstand kostet fünfstellig, Kabelkosten sind zweitrangig. Welche Topologie ist zu empfehlen?",
     "optionen": [
-      "Eine (teil)vermaschte Struktur mit redundanten Wegen zwischen den Switches",
+      "Eine teilvermaschte Struktur mit redundanten Wegen zwischen den Switches",
       "Ein einfacher Stern mit nur einem zentralen Switch für alle Steuerungen",
       "Ein Bus, weil er mit nur einer Leitung am wenigsten Kabel benötigt",
       "Ein Baum mit genau einem Kern-Switch an der Wurzel aller Etagen"
@@ -3214,7 +3214,7 @@
     "rechner": true,
     "frage": "Die Salzufler Getränkehandel GmbH beschafft einen Arbeitsplatzrechner und vergleicht zwei Geräte über eine Nutzungsdauer von 5 Jahren. Gerät A: 780,00 EUR, 120 Watt Leistungsaufnahme, kein Restwert. Gerät B: 940,00 EUR, 65 Watt, Restwert 100,00 EUR. Für beide gelten: 8 Stunden täglich an 220 Arbeitstagen im Jahr, Strompreis 0,32 EUR je Kilowattstunde, Wartung 30,00 EUR im Jahr, Entsorgung am Ende 25,00 EUR je Gerät. Welches Gerät hat die niedrigeren Gesamtkosten (Total Cost of Ownership, TCO), und wie hoch sind sie?",
     "optionen": [
-      "Gerät B mit 1.198,04 EUR gegenüber 1.292,92 EUR bei Gerät A: Der höhere Kaufpreis wird durch die geringeren Stromkosten und den Restwert mehr als ausgeglichen.",
+      "Gerät B mit 1.198,04 EUR gegenüber 1.292,92 EUR bei Gerät A, weil über die Nutzungsdauer die geringeren Stromkosten und der Restwert den höheren Kaufpreis mehr als ausgleichen.",
       "Gerät A mit 1.267,92 EUR gegenüber 1.273,04 EUR bei Gerät B, denn Restwert und Entsorgung betreffen nur das Ende der Nutzung und zählen hier nicht zur Betrachtung.",
       "Gerät A, weil der Kaufpreis mit 780,00 EUR um 160,00 EUR unter dem von Gerät B liegt; die Betriebskosten fallen bei beiden Geräten an und entscheiden deshalb nicht über die Wahl.",
       "Gerät B mit 1.173,04 EUR gegenüber 1.267,92 EUR bei Gerät A, weil die Entsorgung bei beiden Geräten gleich hoch ist und deshalb vollständig aus der Rechnung herausfällt."
@@ -3439,7 +3439,7 @@
     "schwierigkeit": 4,
     "frage": "In einem 40 m langen Bürotrakt der Eschweger Kunststofftechnik GmbH steht ein einziger Access Point am Ende des Flurs. In den Räumen am anderen Ende, rund 35 m entfernt und zwei Wände weiter, ist der Empfang im 5-GHz-Band schwach und bricht ab. Im Besprechungsraum neben dem Access Point sind regelmäßig 25 Notebooks angemeldet; die Datenrate je Gerät ist dort niedrig. Die Mitarbeiter sollen beim Gehen durch den Trakt ohne manuelles Umschalten verbunden bleiben. Welche Maßnahme ist begründet?",
     "optionen": [
-      "Weitere Access Points im hinteren Trakt und im Besprechungsraum aufstellen und allen dieselbe SSID geben: Das verbessert Reichweite und Kapazität, und die Geräte wechseln beim Gehen selbstständig zwischen den Access Points (Roaming).",
+      "Weitere Access Points im hinteren Trakt und im Besprechungsraum aufstellen und allen dieselbe SSID geben, weil das Reichweite und Kapazität verbessert und die Geräte dann beim Gehen per Roaming selbstständig zwischen den Access Points wechseln.",
       "Den vorhandenen Access Point durch ein leistungsstärkeres Einzelgerät ersetzen, weil ein stärkerer Sender Reichweite und Kapazität gleichzeitig löst; Roaming ist dann überflüssig, weil nur noch ein einziger Access Point im ganzen Trakt übrig bleibt.",
       "Zusätzliche Access Points aufstellen, aber jedem einen eigenen WLAN-Namen geben, damit sich die Nutzer den nächstgelegenen selbst auswählen; so lässt sich die Last gleichmäßig auf alle Access Points verteilen.",
       "Alle Geräte auf das 2,4-GHz-Band umstellen, weil es weiter trägt; damit sind die schwache Verbindung im hinteren Trakt und die niedrige Datenrate im Besprechungsraum gleichermaßen behoben."
@@ -3474,7 +3474,7 @@
     "schwierigkeit": 4,
     "frage": "Bei der Melsunger Gerätebau GmbH wird ein neuer Arbeitsplatz angeschlossen. Der Techniker trägt IP-Adresse 192.168.20.45, Subnetzmaske 255.255.255.0 und Standardgateway 192.168.20.1 von Hand ein – identisch zu den Nachbarplätzen. Die Link-LED leuchtet, ping 192.168.20.1 läuft in eine Zeitüberschreitung, und arp -a zeigt keinen Eintrag für 192.168.20.1. Die Nachbarplätze erreichen das Gateway. Die Switch-Konfiguration zeigt: Der Port des neuen Arbeitsplatzes ist ein Access-Port in VLAN 30, die Ports der Nachbarplätze sind Access-Ports in VLAN 20, das Gateway liegt in VLAN 20. Welche Ursache und welche Maßnahme sind begründet?",
     "optionen": [
-      "Der Port liegt im falschen VLAN: Der ARP-Request als Broadcast bleibt in VLAN 30 und erreicht das Gateway in VLAN 20 nicht. Den Port als Access-Port dem VLAN 20 zuordnen, danach ping und arp -a erneut prüfen.",
+      "Der Port liegt im falschen VLAN, denn der ARP-Request als Broadcast bleibt in VLAN 30 und erreicht das Gateway in VLAN 20 nicht. Den Port als Access-Port dem VLAN 20 zuordnen, danach ping und arp -a erneut prüfen.",
       "Die MAC-Adresse des neuen Rechners ist am Port noch nicht gelernt; den Port mit „shutdown“ und „no shutdown“ neu starten, damit der Switch die Adresse lernt, und danach den ping wiederholen.",
       "Der DNS-Server fehlt in der manuellen Konfiguration, weil sonst keine Verbindung zustande kommt; ein DNS-Server wird ergänzt und der Rechner neu gestartet, damit das Gateway danach auf den ping antwortet.",
       "Der Router blockiert den Verkehr aus VLAN 30, weil seine Routingtabelle keinen passenden Eintrag enthält; der Router erhält eine Standardroute 0.0.0.0/0 in Richtung des neuen Arbeitsplatzes, damit der ARP-Request geroutet wird."
@@ -3655,7 +3655,7 @@
       "Der Ausfallschaden beträgt nur 135 EUR je Ausfall (3 Stunden × 45 EUR), die Investition von 1.050 EUR lohnt sich deshalb nicht; der Switch bleibt, wie er ist, und das Risiko wird akzeptiert, bis ein Gerät endgültig defekt ist.",
       "Ein zweiter Router für 500 EUR genügt, weil der Router das LAN mit dem Internet verbindet und deshalb auch den Ausfall des zentralen Switches im LAN abfängt, ohne dass etwas anderes nötig wäre; eine USV braucht es dann auch nicht.",
       "Zusätzliche Patchkabel für 300 EUR genügen, weil bei einem Switch-Ausfall jeder Rechner dann über das zweite Kabel einen weiteren Weg zu den anderen Rechnern hätte, ohne dass ein zweiter Switch oder eine USV gebraucht werden.",
-      "Die Maßnahmen lohnen sich: Ausfallschaden 30 × 3 h × 45 EUR = 4.050 EUR je Ausfall, 8.100 EUR im Jahr, gegen einmalig 1.050 EUR. Der zweite Switch beseitigt den Single Point of Failure, die USV überbrückt den Stromausfall."
+      "Die Maßnahmen lohnen sich, denn der Ausfallschaden beträgt 30 × 3 h × 45 EUR = 4.050 EUR je Ausfall, 8.100 EUR im Jahr, gegen einmalig 1.050 EUR. Der zweite Switch beseitigt den Single Point of Failure, die USV überbrückt den Stromausfall."
     ],
     "loesungIndex": 3,
     "distraktorErklaerungen": [
@@ -3689,7 +3689,7 @@
     "optionen": [
       "Im Ring sucht jede Station selbstständig einen anderen Weg, weil dort wie im Mesh mehrere Wege bestehen; ein Doppelring ist deshalb nicht nötig, und das Netz arbeitet nach dem Kabelbruch ohne jede Unterbrechung und ohne weitere Maßnahmen unverändert weiter.",
       "Ein Bus entlang der vier Gebäude wäre die bessere Wahl, weil bei einem Kabelbruch nur das betroffene Segment ausfällt und alle übrigen Gebäude weiter miteinander verbunden bleiben; ein Doppelring wäre überflüssig.",
-      "Im einfachen Ring ist das Netz nach dem Kabelbruch unterbrochen, weil die Daten nur in eine Richtung laufen. Ein zweiter Ring in Gegenrichtung (Doppelring) leitet den Verkehr an der Bruchstelle um, sodass alle Gebäude erreichbar bleiben.",
+      "Im einfachen Ring ist das Netz nach dem Kabelbruch unterbrochen, weil die Daten nur in eine Richtung laufen. Ein zweiter Ring in Gegenrichtung, also ein Doppelring, leitet den Verkehr an der Bruchstelle um, sodass alle Gebäude erreichbar bleiben.",
       "Nur die Gebäude B und C verlieren ihre Verbindung, alle übrigen erreichen einander weiter; ein Doppelring schützt ausschließlich gegen den Ausfall einer Station im Ring, nicht aber gegen einen Kabelbruch."
     ],
     "loesungIndex": 2,
@@ -3724,7 +3724,7 @@
     "optionen": [
       "Auf Schicht 1 (Bitübertragung), weil die Seite nicht lädt und ein Kabel- oder Steckerproblem die Verbindung stören kann und oft erst im Betrieb auffällt.",
       "Auf Schicht 3 (Vermittlung), weil die IP-Adresse des Servers nicht richtig geroutet wird und deshalb keine Verbindung zum Webserver entsteht.",
-      "Auf Schicht 4 (Transport): Schichten 1 bis 3 sind durch LED, Konfiguration und ping belegt, nur der TCP-Port 443 ist nicht erreichbar.",
+      "Auf Schicht 4 (Transport), weil die Schichten 1 bis 3 durch LED, Konfiguration und ping belegt sind und nur der TCP-Port 443 nicht erreichbar ist.",
       "Auf Schicht 6 (Darstellung), weil ein ungültiges Zertifikat die Verschlüsselung stört, obwohl die TCP-Verbindung zum Server schon steht."
     ],
     "loesungIndex": 2,
@@ -4150,7 +4150,7 @@
     "frage": "Ein Büro-Laptop mit 8 GB RAM wird mit einer Anwendung benutzt, die 10 GB Speicher benötigt. Was passiert?",
     "optionen": [
       "Das System lädt die Anwendung gar nicht erst und meldet einen Speicherfehler.",
-      "Das Betriebssystem lagert Teile in die SSD aus (Swapping); Performance sinkt deutlich.",
+      "Das Betriebssystem lagert Teile in die SSD aus; durch das Swapping sinkt die Leistung deutlich.",
       "Die Anwendung lagert sich selbst aus und läuft mit reduziertem Funktionsumfang weiter.",
       "Das Betriebssystem stellt den Grafikspeicher der Anwendung als Arbeitsspeicher bereit."
     ],
@@ -5591,7 +5591,7 @@
     "schwierigkeit": 3,
     "frage": "Ein WLAN-Netzwerk mit 2,4 GHz wird oft durch Mikrowellen und Bluetooth gestört, während 5 GHz-WLANs sauberer arbeiten. Welche Aussage erklärt diesen Unterschied?",
     "optionen": [
-      "2,4 GHz hat größere Reichweite und teilt sich einen Frequenzbereich mit vielen anderen Geräten (Mikrowelle, Bluetooth, Babyfone). 5 GHz ist schneller und weniger gestört, aber mit kleinerer Reichweite und höherer Absorption durch Wände.",
+      "2,4 GHz hat größere Reichweite und teilt sich einen Frequenzbereich mit vielen anderen Geräten wie Mikrowelle, Bluetooth und Babyfon. 5 GHz ist schneller und weniger gestört, aber mit kleinerer Reichweite und höherer Absorption durch Wände.",
       "2,4 GHz ist grundsätzlich besser; nur veraltete Geräte im Haushalt verursachen überhaupt Störungen, moderne nicht mehr.",
       "5 GHz hat die größere Reichweite und durchdringt Wände besser, wird dafür aber stärker von Mikrowellen, Bluetooth und Babyfonen gestört. 2,4 GHz ist weniger gestört, bietet aber nur eine geringere Reichweite und eine niedrigere Datenrate.",
       "Beide Bänder unterscheiden sich nur in der Kanalbreite; Störungen durch Mikrowellen treten bei beiden gleich stark auf"
@@ -5782,7 +5782,7 @@
     "frage": "Nach der Arbeitsstättenverordnung (ArbStättV) und Ergonomie-Richtlinien: Welche Aussage zu Bildschirmarbeitsplätzen ist korrekt?",
     "optionen": [
       "Der Monitor kann an jeder Stelle im Raum platziert werden; entscheidend ist allein, dass ein Tisch der passenden Höhe vorhanden ist.",
-      "Die obere Displaykante sollte auf oder knapp unter Augenhöhe sein. Blickrichtung zum Fenster ist parallel (nicht frontal), um Spiegelungen zu vermeiden. Sehabstand zum Monitor 50 bis 70 cm.",
+      "Die obere Displaykante sollte auf oder knapp unter Augenhöhe sein. Blickrichtung zum Fenster ist parallel und nicht frontal, um Spiegelungen zu vermeiden. Sehabstand zum Monitor 50 bis 70 cm.",
       "Der Monitor sollte deutlich höher als die Augenhöhe stehen, damit der Nacken entlastet wird. Blickrichtung frontal zum Fenster, um mehr Tageslicht zu haben. Sehabstand zum Monitor 20 bis 30 cm.",
       "Ein Fenster im Rücken ist günstig, weil das einfallende Tageslicht dann von hinten auf den Bildschirm trifft, ihn gleichmäßig aufhellt und eine Blendung des Auges von vorn zuverlässig vermeidet."
     ],
@@ -10734,7 +10734,7 @@
     "frage": "Ein Kunde beschwert sich: Seine neu gekaufte „1 TB“-Festplatte zeigt im Betriebssystem nur ca. 931 GiB an. Was ist die korrekte Erklärung?",
     "optionen": [
       "Das Dateisystem reserviert grundsätzlich 7 % der Gesamtkapazität für den Master Boot Record und die internen Verwaltungsstrukturen.",
-      "Der Hersteller rechnet dezimal (1 TB = 10^12 Byte), das Betriebssystem binär (1 GiB = 2^30 Byte) – es fehlt kein Speicher.",
+      "Der Hersteller rechnet dezimal mit 1 TB = 10^12 Byte, das Betriebssystem binär mit 1 GiB = 2^30 Byte; es fehlt kein Speicher.",
       "Die Festplatte ist fehlerhaft und enthält defekte Sektoren, die vom Hersteller vorsorglich von der Kapazität abgezogen werden.",
       "Der Hersteller gibt bewusst mehr Kapazität an, als physisch auf dem Datenträger vorhanden ist – eine verbreitete Marketingpraxis."
     ],

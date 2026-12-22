@@ -2772,9 +2772,9 @@
     "schwierigkeit": 3,
     "frage": "Ein bekannter Mangel wird bei der Abnahme entdeckt (z. B. Server 1 hat nur 16 GB RAM statt 32 GB). Der Auftraggeber unterzeichnet das Abnahmeprotokoll mit dem Vermerk „unter Vorbehalt dieser Nachbesserung“. Welche Aussage ist wahr?",
     "optionen": [
-      "Der Auftraggeber behält trotz Unterzeichnung alle Mängelrechte (Nachbesserung, Minderung, Rücktritt)",
+      "Der Auftraggeber behält trotz Unterzeichnung alle Mängelrechte wie Nachbesserung, Minderung und Rücktritt",
       "Mit der Unterzeichnung verfallen alle Mängelrechte – der Mangel gilt damit als vorbehaltlos akzeptiert.",
-      "Der Auftraggeber kann nur noch Minderung verlangen, eine Nachbesserung ist ausgeschlossen",
+      "Der Auftraggeber kann nur noch Minderung verlangen (eine Nachbesserung ist ausgeschlossen)",
       "Der Vorbehalt ist rechtlich nicht bindend – der Mangel gilt trotz des Vermerks im Protokoll als akzeptiert"
     ],
     "loesungIndex": 0,
@@ -3596,9 +3596,9 @@
     "rechner": true,
     "frage": "Ein Kunde beauftragt die Rothenmoor Infrastrukturservice GmbH mit einer Infrastruktur-Migration (Auftragswert 80.000 EUR, Lieferfrist 12 Wochen). Nach 16 Wochen ist das Projekt immer noch nicht abgeschlossen (4 Wochen Verzug). Vereinbart ist eine Konventionalstrafe von 500 EUR je Woche Verzug, höchstens 5 % des Auftragswerts. Der Kunde will den Vertrag jetzt kündigen. Welche Rechte hat er?",
     "optionen": [
-      "Rücktritt nach erfolgloser Nachfrist + Konventionalstrafe (2.000 EUR für 4 Wochen) + Schadensersatz bei Verschulden",
+      "Rücktritt nach erfolgloser Nachfrist + Konventionalstrafe von 2.000 EUR für 4 Wochen + Schadensersatz bei Verschulden",
       "Nur die Konventionalstrafe von 2.000 EUR; ein Rücktritt ist wegen der vereinbarten Deckelung von 5 % ausgeschlossen",
-      "Nur Rücktritt, aber keine Konventionalstrafe, weil die Kündigung des Kunden den Strafanspruch rückwirkend entfallen lässt",
+      "Nur Rücktritt (keine Konventionalstrafe), weil die Kündigung des Kunden den Strafanspruch rückwirkend entfallen lässt",
       "Keine Rechte, weil ein Verzug von weniger als sechs Wochen bei Infrastrukturprojekten als branchenüblich gilt"
     ],
     "loesungIndex": 0,
@@ -3674,7 +3674,7 @@
     "schwierigkeit": 3,
     "frage": "Der Kunde der Weddingstedt Anlagenbau GmbH nutzt das neu entwickelte System sofort in der Produktion und arbeitet damit täglich, unterzeichnet aber das Abnahmeprotokoll nicht förmlich und sagt später „Das ist noch nicht abgenommen“. Welche Rechtsfolge hat die produktive Nutzung?",
     "optionen": [
-      "Die produktive Nutzung gilt als konkludente (stillschweigende) Abnahme. Der Kunde kann später nicht mehr einfach sagen „Das ist nicht abgenommen“. Mit dieser Abnahme beginnt die Gewährleistungsfrist.",
+      "Die produktive Nutzung gilt als konkludente, also stillschweigende Abnahme. Der Kunde kann später nicht mehr einfach sagen „Das ist nicht abgenommen“. Mit dieser Abnahme beginnt die Gewährleistungsfrist.",
       "Die produktive Nutzung hat keine Rechtsfolge – rechtlich zählt allein die förmliche Unterschrift unter das Abnahmeprotokoll, und bis dahin bleibt die Leistung in jeder Hinsicht unabgenommen und der Vergütungsanspruch offen.",
       "Der Kunde kann beliebig lange mit dem System arbeiten, ohne es abzunehmen; der Auftragnehmer muss die Abnahme abwarten und kann sie auch durch eine Fristsetzung nicht herbeiführen.",
       "Die produktive Nutzung ohne Unterschrift bedeutet, dass der Kunde das System ablehnt und der Auftragnehmer es zurücknehmen und den Vertrag rückabwickeln muss."
@@ -4123,7 +4123,7 @@
     "schwierigkeit": 3,
     "frage": "Von den 100 bestellten Lizenzen wird bis zum Fälligkeitstag keine einzige bereitgestellt. Wie unterscheidet sich das von einer Minderlieferung?",
     "optionen": [
-      "Es ist Nicht-Leistung: es wurde überhaupt nichts erbracht",
+      "Es ist Nicht-Leistung, weil überhaupt nichts erbracht wurde",
       "Es ist Minderlieferung mit der Liefermenge null Stück",
       "Es ist Schlechtleistung, weil die Qualität nicht prüfbar ist",
       "Es ist Falschlieferung, weil statt der Lizenzen nichts kam"
@@ -5609,8 +5609,8 @@
     "frage": "Der Kunde beauftragt die Sprockhövel Stanztechnik GmbH, 5 Client-PCs mit Windows 11 einzurichten. Tatsächlich werden 3 PCs mit Windows 11, 2 PCs mit Windows 10 Pro ausgeliefert (veraltete Lagerbestände). Was ist dies?",
     "optionen": [
       "Falschlieferung (aliud)",
-      "Schlechtleistung",
-      "Minderlieferung",
+      "Schlechtleistung (Mangel)",
+      "Minderlieferung (Menge)",
       "Garantiemangel"
     ],
     "loesungIndex": 0,
@@ -6094,7 +6094,7 @@
     "schwierigkeit": 3,
     "frage": "Bei der Hillesheimer Kunststofftechnik GmbH erhält eine Systemadministratorin ihre Weisungen von drei Fachverantwortlichen: vom Leiter Netzbetrieb für alles rund um das Netzwerk, vom Leiter Serverbetrieb für die Server und vom Leiter Anwenderbetreuung für die Support-Fälle. Welches Problem ist in dieser Mehrlinienorganisation strukturell angelegt?",
     "optionen": [
-      "Kompetenzkonflikte: Bei widersprüchlichen Weisungen aus mehreren Fachbereichen ist nicht geregelt, welche Vorrang hat",
+      "Es gibt Kompetenzkonflikte, weil bei widersprüchlichen Weisungen aus mehreren Fachbereichen der Vorrang nicht geregelt ist",
       "Der Dienstweg wird länger, weil jede Weisung zuerst die Geschäftsführung passieren muss, bevor sie die Stelle erreicht",
       "Es gibt keine weisungsbefugten Vorgesetzten mehr, sondern nur noch beratende Stabsstellen ohne Entscheidungsrecht",
       "Die Mitarbeiterin ist niemandem mehr unmittelbar unterstellt, eine fachliche Aufsicht findet nicht mehr statt"

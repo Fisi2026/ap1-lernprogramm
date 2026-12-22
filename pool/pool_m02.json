@@ -1410,7 +1410,7 @@
     "rechner": true,
     "frage": "Die Hörstel Fliesenhandel GmbH benötigt 40 Monitore und vergleicht zwei Angebote. Lieferant X: Listeneinkaufspreis 200,00 EUR je Stück, 5 % Rabatt, 2 % Skonto, Fracht 120,00 EUR. Lieferant Y: Listeneinkaufspreis 215,00 EUR je Stück, 12 % Rabatt, 3 % Skonto, Fracht 80,00 EUR. Die Skontofrist wird bei beiden eingehalten. Welches Angebot hat den niedrigeren Bezugspreis, und um wie viel?",
     "optionen": [
-      "Lieferant Y: Bezugspreis 7.420,96 EUR gegenüber 7.568,00 EUR bei X, also 147,04 EUR günstiger – obwohl Y den höheren Listenpreis hat; Rabatt, Skonto und Fracht kehren die Reihenfolge um.",
+      "Lieferant Y mit einem Bezugspreis von 7.420,96 EUR gegenüber 7.568,00 EUR bei X, also 147,04 EUR günstiger – obwohl Y den höheren Listenpreis hat; Rabatt, Skonto und Fracht kehren die Reihenfolge um.",
       "Lieferant Y mit 170,00 EUR Vorsprung, wenn Rabatt und Skonto je Lieferant zu einem Prozentsatz addiert werden (X 7 %, Y 15 %) und dieser vom Listenpreis abgezogen wird, bevor die Fracht dazukommt.",
       "Lieferant Y mit 107,04 EUR Vorsprung, gerechnet bis zum Bareinkaufspreis, weil die Fracht als Kostenart nicht zum Preisvergleich der beiden Angebote gehört und deshalb entfällt.",
       "Lieferant X mit 600,00 EUR Vorsprung, weil X den niedrigeren Listeneinkaufspreis hat und Rabatt und Skonto diesen Unterschied beim Vergleich der Angebote nicht umkehren können."
@@ -1703,8 +1703,8 @@
     "schwierigkeit": 2,
     "frage": "Welche Aussage zur B2B-Zielgruppe (Business-to-Business) trifft zu?",
     "optionen": [
-      "B2B-Kunden kaufen überwiegend aus emotionalen Gründen; der Preis ist dabei nebensächlich",
-      "B2B-Entscheidungsprozesse sind langwieriger und mehrere Entscheidungsträger sind beteiligt (z. B. Einkauf, IT-Leitung, Geschäftsführung)",
+      "B2B-Kunden kaufen überwiegend aus emotionalen Gründen (der Preis ist dabei nebensächlich)",
+      "B2B-Entscheidungsprozesse sind langwieriger und mehrere Entscheidungsträger sind beteiligt, etwa Einkauf, IT-Leitung und Geschäftsführung",
       "B2B-Kommunikation kann im ungezwungenen Ton erfolgen wie in sozialen Medien, weil sich die Beteiligten ohnehin persönlich kennen",
       "B2B-Zielgruppen existieren hauptsächlich online und telefonisch; ein persönlicher Kontakt ist im Geschäftskundenbereich unüblich geworden"
     ],
@@ -3202,7 +3202,7 @@
     "frage": "Ein Lieferant bietet: „50 Tage netto, 2% Skonto bei Zahlung innerhalb von 10 Tagen.“ Ein Unternehmen erhält einen Bankkredit zu 7% p.a. Welcher effektive Jahreszins steckt im Skontoverzicht, und sollte das Unternehmen Skonto nutzen?",
     "optionen": [
       "Effektivzins rund 18,4 % p. a. — das Skonto sollte NICHT genutzt werden, weil der Bankkredit mit 7 % günstiger ist",
-      "Effektivzins rund 18,4 % p. a. — das Skonto sollte genutzt werden, notfalls per Bankkredit (18,4 % gegen 7 %)",
+      "Effektivzins rund 18,4 % p. a. — das Skonto sollte genutzt werden, notfalls per Bankkredit, weil dieser nur 7 % kostet",
       "Effektivzins rund 40 % p. a. — ein Skontoabzug ist wirtschaftlich sinnlos",
       "Effektivzins rund 2 % p. a. — der Skontoverzicht kostet nur den Skontosatz, das Skonto sollte nicht genutzt werden"
     ],

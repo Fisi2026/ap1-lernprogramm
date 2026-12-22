@@ -531,7 +531,7 @@ function rang2Verstoss(verteilung, maxProzent, fertig) {
    Muster, die die Loesung verraten (befund_P1), Sprache und Aufbau (P4/P5), Diagrammschrift.
    Alle Werte = Istwert vom 11.12.2026 (aufgerundet auf 0,1), duerfen NUR SINKEN. Ziele stehen dahinter.
    Die Untergrenzen verhindern das Gegenmuster (regeln/messen.md, „einseitiger Waechter"). */
-const KLAMMER_MAX = 85.0;          /* mc mit genau EINER Klammer-Option: Anteil, in dem sie richtig ist. Ziel <= 40 */
+const KLAMMER_MAX = 40.0;          /* mc mit genau EINER Klammer-Option: Anteil, in dem sie richtig ist. Ziel <= 40 erreicht (MU1, 22.12.2026: 33 %) */
 const ABSOLUT_DIFF_MAX = 15.5;     /* Absolutwoerter: Anteil in falschen minus richtigen mc-Optionen (Punkte). Ziel <= 5 */
 const BEGRUENDUNG_DIFF_MAX = 15.0; /* Begruendungswoerter, ebenso. Ziel <= 5 */
 const ZAHL_MITTE_MAX = 86.5;       /* vier Zahlen: richtige ist 2./3. nach Wert. Ziel <= 60 */

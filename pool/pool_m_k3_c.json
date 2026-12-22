@@ -931,10 +931,10 @@
     "schwierigkeit": 3,
     "frage": "Bei der Hollmann Gerätebau GmbH hängen bisher alle Arbeitsplätze in einem gemeinsamen Netz; die Verwaltung kann auf die Konstruktionsdaten der Entwicklung zugreifen. Welche Maßnahme unterbindet das auf Netzebene am wirksamsten?",
     "optionen": [
-      "Verwaltung und Entwicklung in eigene VLANs legen und den Übergang am Core-Switch per Regelwerk (ACL) beschränken",
+      "Verwaltung und Entwicklung in eigene VLANs legen und den Übergang am Core-Switch per Regelwerk wie einer ACL beschränken",
       "Ein IDS am Spiegelport des Core-Switches einrichten, das jeden Zugriff der Verwaltung auf die Entwicklung erkennt",
       "Für alle internen Verbindungen ein VPN einrichten, damit die Konstruktionsdaten nur noch verschlüsselt übertragen werden",
-      "Die Firewall am Internetzugang verschärfen, sodass nur noch HTTPS-Verbindungen aus dem Unternehmen hinausgelassen werden"
+      "Die Firewall am Internetzugang verschärfen, sodass nur noch HTTPS (Port 443) aus dem Unternehmen hinausgelassen wird"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -1015,7 +1015,7 @@
       "optionen": [
         "Ein VPN-Zugang (Remote Access) auf der Firewall; die Freigabe ist nur noch durch den Tunnel erreichbar",
         "Die Freigabe bleibt im Internet erreichbar, bekommt aber ein längeres Passwort und einen anderen TCP-Port",
-        "Ein IDS am Spiegelport, das jeden Zugriff aus dem Internet auf das NAS erkennt und an die IT meldet"
+        "Ein IDS (am Spiegelport), das jeden Zugriff aus dem Internet auf das NAS erkennt und an die IT meldet"
       ],
       "loesungIndex": 0
     },
