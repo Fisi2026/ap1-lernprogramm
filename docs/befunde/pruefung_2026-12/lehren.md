@@ -87,3 +87,5 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **„auch“, „nur“, „nach“, „nicht“ zählen im Mehrwort-Begriff nicht mit** (P04: M04-316, M04-565): „auch im WLAN“ trifft jedes „WLAN“, „nach 8 Stunden“ jedes „8 Stunden“.
 - **Prüfschritt für P06 bis P08: Fragetext als Antwort** (P05): Den Fragetext durch `PUNKTELISTE.bewerte` bzw. `einschaetzen` schicken. Jeder Treffer ist ein Wort aus der Frage, das Punkte gibt. Gefunden so: „unverschlüsselt“ (M06-017), „Winterdienst“ als „Dienst“ (M06-308), „Zertifizierungsstelle“ (M06-113).
 - **Zahl mit Einheit ohne Leerzeichen** (P05: M06-545): „16TB“ trifft „16 TB“ und „16“ nicht. Beide Schreibweisen eintragen. Für P06 bis P08 ebenso bei „4h“ und „1h“.
+- **Ein Begriff, der bei der Gegenteil-Aussage auch trifft** (P06: „Zuständigkeit“ als Lösung trifft „Zuständigkeiten sind unklar“, „gilt nicht“ trifft „gilt nicht nur“, „Sorgen“ als Nutzen trifft „hat Sorgen“): Zu jedem Begriff einen falschen Satz mit demselben Wort bilden und durchschicken.
+- **Mehrwort-Begriff mit dem Fragewort** (P06): „nur vom Teamleiter“ und „nur zwei Platten“ treffen schon den Fragetext, weil „nur“ nicht zählt.
