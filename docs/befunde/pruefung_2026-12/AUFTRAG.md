@@ -37,7 +37,8 @@ Gelöschte oder neue Fragen, die in `neu/src` oder `pool/sets/` namentlich stehe
 2. `git config user.name Fisi2026`, `git config user.email 304312238+Fisi2026@users.noreply.github.com`. Dann `python3 $D/lauf.py naechstes`,
    committen, `bash $D/hoch.sh`. Rückgabewert 3 heißt: Ein anderer Lauf hat diese Spur, beenden.
 3. Nur lesen, was das Paket braucht: Fragen/Lehrtext → `regeln/pool.md` und `regeln/messen.md` ganz; App → `EINSTIEG.md`, `SCHIENE_NEU.md`,
-   passende `.claude/rules/`; dazu `lehren.md` hier. Der Skill `fisi:fisi-lernapp` und `tools/start.sh` gelten für diese Läufe nicht.
+   passende `.claude/rules/`; dazu `lehren.md` hier. Der Skill `fisi:fisi-lernapp` und `tools/start.sh` gelten für diese Läufe nicht, ebenso nicht
+   `check.sh` vor jedem Commit (statt dessen `pruef_push.sh`; der volle Lauf steht in den Kontroll-Paketen), `BUILD_LOG.md` und die Übergabe in Issue #3.
 4. Paket bearbeiten (Abschnitt 3–5), Funde nach `$D/funde/<paket>.md`, jede Änderung als Zeile in `aenderungen.txt`,
    `python3 $D/lauf.py fertig <paket> "<Ergebnis mit Zahlen>"`, `python3 $D/lauf.py puls`, committen, pushen.
    **Lebenszeichen:** Nach 75 Minuten ohne gepushten Puls hält der nächste Lauf diesen für tot und übernimmt; eigene Arbeit ist dann verloren. Darum bei jedem Paket über
@@ -52,7 +53,7 @@ Gelöschte oder neue Fragen, die in `neu/src` oder `pool/sets/` namentlich stehe
 **Commit und Push:** Nur eigene Pfade adden,
 `bash tools/gitc.sh commit -F <datei>` (Nachricht endet mit `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`), dann
 `bash $D/hoch.sh`. Es fährt `pruef_push.sh` (Rot erst beheben), pusht und holt die Arbeit der anderen Spuren dazu, wenn sie schneller war. „Pushen“ heißt überall
-dieses Skript. rc 3: eigene Arbeit verwerfen, beenden. rc 4: `git rebase origin/pruefung/2026-12` von Hand, beide Änderungen erhalten, betroffene Fragen neu lesen, dann nochmal.
+dieses Skript. rc 3: eigene Arbeit verwerfen, beenden. rc 4: `git rebase origin/pruefung/2026-12` von Hand (weiter mit `GIT_EDITOR=true git rebase --continue`), beide Änderungen erhalten, betroffene Fragen neu lesen, dann nochmal.
 rc 5: Ist nur `naechstes` in den lokalen Commits, `git reset --hard origin/pruefung/2026-12` und neu aufrufen (war es der erste Push, auch `lauf.py start <konto>` neu); steckt fertige Arbeit darin, wie rc 4 zusammenführen (steht das eigene Paket dort inzwischen auf `verschoben` oder `klemmt`: verwerfen). Darum `fertig` immer pushen, bevor `naechstes` läuft. rc 1 „nicht committet“: neue Berichte und Dateien
 mit adden, Hilfsdateien löschen. **Rot erst nach dem Zusammenführen** behebt der Lauf, der pushen will, auch wenn fremde Arbeit beteiligt ist (häufig: Obergrenzen in
 `tests/test_didaktik.js` auf den gemeinsamen Ist-Wert nachziehen, nie anheben).
@@ -67,7 +68,7 @@ EA und jedes andere): Steckt sie auch in `origin/main`, ist die Live-Seite noch 
 `funde/`, `aenderungen.txt` oder Handy-Nachricht. Auf dem Zweig steht nur „1 Fund, Einzelheiten in der Sitzung“; die Einzelheiten samt Korrektur stehen in der letzten
 Nachricht des Laufs, dazu sofort eine Handy-Nachricht „Sicherheitsfund, bitte Leitung fragen“. Diese Regel geht jeder Belegpflicht vor. Nur auf dem Zweig neu Entstandenes beheben.
 
-## 3. Fragen prüfen (F, C, D, N)
+## 3. Fragen prüfen (F, C, D, N; Gegenprüfung und Belegregeln gelten für jedes Paket, das Fragen oder Lehrtext ändert)
 Jede Frage vollständig lesen: `node tools/pool_query.js` bzw. den Block aus der Pool-Datei. Zuerst selbst lösen, dann mit der Lösung vergleichen.
 | Punkt | Frage |
 |---|---|
@@ -85,12 +86,15 @@ Jede Frage vollständig lesen: `node tools/pool_query.js` bzw. den Block aus der
   „geprüft, ohne Fund“ ist ein volles Ergebnis. Entscheide in `regeln/pool.md` Abschnitt 3, 7 und 8 gelten weiter.
 - **Frühere Entscheide gehen vor:** Vor jedem Paket, das etwas neu schreibt, umstellt oder umbaut, in `entscheide/`, `regeln/`, `docs/befunde/BEFUNDE_*.md`, `docs/plaene/` und am Code nach „Nutzer-Entscheid“ zum
   Thema suchen. Widerspricht die Paketzeile einem Entscheid oder dem, was der Code heute tut, gilt der Entscheid; Paket sinngemäß erfüllen, Abweichung in `funde/` und `offen.md` nennen.
+  Bei mehreren Entscheiden zum selben Thema gilt der jüngste; „Bauen erlaubt“ in Abschnitt 8 (22.12.2026) geht älteren Streichungen vor, auch der des Lernplans vom 15.07.2026.
 - **Nicht AP1 (Katalog 2025, Entscheide 17.12.2026 und FQ-1):** jedes Thema, dessen Fragen im Pool `wichtigkeit.ap1` 0 haben, dazu Struktogramm und PAP (Stand heute: RAID, SQL,
   ER-Modell und Datenbanken, Normalformen, Netzwerktopologien, IDS/IPS, Vertragsanbahnung, ganz M08). Dazu keine neue Frage, kein Fall, keine Aufgabe in PS1–PS3; Bestand und Stufe
   bleiben. Texte, die etwas anderes sagen (`00_Themenuebersicht.md` Zeile 64, Kursdatei 04 Zeile 1500, Kursdatei 03 um Zeile 128 beim Stern, Spickzettel beim ER-Modell),
-  berichtigen L04, L03 und L99. Zu Netzwerktopologien zählen auch VLAN, NAT/PAT, STP und DHCPv6. Bei Entscheiden zum selben Thema gilt der jüngere.
+  berichtigen L04, L03 und L99. Zu Netzwerktopologien zählen auch VLAN, NAT/PAT, STP und DHCPv6. Ebenso nicht AP1: Netz-Firewall-Regelwerk und DMZ (E092),
+  Verteilerhierarchie Primär-, Sekundär-, Tertiärbereich (E091); Personal Firewall, Patchpanel und Kabellängen bleiben AP1. Subnetting ist AP1 (17.12.2026), `SCHEMA.md` ist dort überholt.
 - **Neue Fragen** tragen `wichtigkeit` {ap1, ap2, grund}, ap1 mindestens 1, und `wissenspunkt` {id, naehe}; `tools/wichtigkeit.py --pruefe` und `tools/wissenspunkte_pruefen.py --pruefe`
-  müssen grün sein, PR1 baut beides in die Fragenwerkstatt ein. `ap1` ab 1 nur, wenn der Katalog genau diesen Stoff nennt (E087): `grund` nennt die Katalogstelle einer vorhandenen Frage zum selben Stoff; gibt es keine, nach `offen.md` statt schreiben.
+  müssen grün sein, PR1 baut beides in die Fragenwerkstatt ein. `ap1` ab 1 nur, wenn der Katalog genau diesen Stoff nennt (E087): `grund` nennt die Katalogstelle einer vorhandenen Frage zum selben Stoff
+  oder eine, die `docs/befunde/BEFUNDE_BUCH_KATALOG.md`, `QUALITAET_*.md` oder `00_Themenuebersicht.md` für AP1 nennt; gibt es keine, nach `offen.md` statt schreiben.
   Fälle tragen beide Felder nicht; dort jede Teilaufgabe von Hand gegen „Nicht AP1“ prüfen. Abkürzung ohne Lexikoneintrag in der Frage ausschreiben, Eintrag nach `fuer_c.md`.
 - **Gegenprüfung vor dem Eintragen:** ein Subagent (`general-purpose`, `model: "sonnet"`) je Paket bekommt Fragen, Funde und neue Fassungen,
   löst jede geänderte Frage selbst und antwortet je Fund mit bestätigt/widerlegt samt Grund. Widerlegtes wird nicht umgesetzt. Bleiben beide
@@ -196,7 +200,8 @@ Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwar
 - **AB1:** Neue Glossar- und Abkürzungseinträge deckt die Auswahl des Nutzers vom 22.12.2026 („Alle Abkürzungen und Fachbegriffe sammeln, einheitlich erklären“); sie stehen in der Freigabe.
   Das Kontroll-Paket gibt neuen Begriffen in `neu/src/kern/glossar.ts` das richtige Modul (nicht M09); ein Test belegt, dass jeder neue Begriff im Lexikon erscheint.
 - **GW1:** Sollanteile mit Quelle zuerst festhalten, vorher und nachher je 1.000 Ziehungen messen. Nur übernehmen, wenn die Abweichung sinkt und kein Thema ausfällt;
-  die M08-Abweichung (`regeln/pool.md` Abschnitt 7) bleibt. `pruefung.gleichheit.test.ts` darf dafür als bewusste Abweichung mit Begründung nachgezogen werden, wie dort für A130.
+  die M08-Abweichung (`regeln/pool.md` Abschnitt 7) bleibt. `pruefung.gleichheit.test.ts` darf dafür als bewusste Abweichung mit Begründung nachgezogen werden, wie dort für A130,
+  ebenso `auswahl.`, `lernen.` und `tabellen.gleichheit.test.ts`; nur die gewollte Abweichung benennen.
 - **L, KS, BSP:** nichts Richtiges kürzen, Überschriften und Verweisziele behalten, Beispiele nachrechnen.
 - **PS:** vorhandene Fragen und Fälle zusammenstellen, höchstens ein Drittel neu; neue einzeln in `offen.md`, weil der Nutzer sie freigibt.
   Je Satz eine Datei `pool/sets/uebung_1.json` bis `uebung_3.json`: vier Aufgaben wie `AP1_AUFGABEN` (`neu/src/kern/tabellen/pruefung.ts`), feste Reihenfolge, IDs von Fragen und
@@ -204,7 +209,7 @@ Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwar
   Jede Frage steht in der Aufgabe, die `aufgabeVon` (`neu/src/kern/pruefung.ts`) ihr gibt, und hat einen Typ, den die Simulation zieht (`simtypen.ts`; also kein `code`).
   Nur Fragen mit `imTeil(f, "ap1")`, kein M08, kein M09, etwa 40 je Satz;
   innerhalb einer Aufgabe zählen alle Fragen gleich.
-- **PA1:** die drei Sätze in der **Prüfungssimulation** auswählbar machen: Uhr 90 Minuten, Ergebnis und Note wie dort, keine Tipps. Nicht in der Klausurvorbereitung, denn die ist
+- **PA1:** die drei Sätze in der **Prüfungssimulation** auswählbar machen: Uhr immer 90 Minuten, auch bei anderem `simDauerMin` (Test), Ergebnis und Note wie dort, keine Tipps. Nicht in der Klausurvorbereitung, denn die ist
   seit dem 28.11.2026 ausgeblendet und zieht zufällig. Ein Test belegt je Satz: alle IDs gefunden, Teil AP1, Typ und Aufgabe passend, Summe 100, Satz sichtbar und startbar.
 - **FS1:** eine Datei ohne fremde Quellen: geänderte Lösungen, neue und gelöschte Fragen, neue Fälle und Prüfungssätze, Uneiniges, Typvorschläge; je Eintrag
   vorher, nachher, Grund, Beleg; Filter nach Art und Modul. Dazu je ein eigener Teil: Kurs, App und Aussehen (mit Bild), Bewertung (Art `bewertung` sowie alte Zeilen mit Feld `punkteliste*`,
@@ -275,7 +280,7 @@ es durch einfacheren Aufbau, nicht durch Suchen nach Kopien. Keine Zielzahl: „
 - **EF1:** 15 Fehler in Fragen, 15 im Code, von einem Subagenten gewählt, den die Prüfer nicht kennen. Kopie außerhalb des Arbeitsbaums, nie committen oder pushen. Nicht Stryker.
   Je Lücke eine Prüfregel ergänzen oder die Grenze im Bericht nennen.
 - **EP1, EP2** spielen mit leerem Lernstand und mit mehr als 30 Antworten.
-- **EP1, EP2, EV1:** vorher lokal `build_kurs.py`, `build_spick.py` und den Bau laufen lassen, in Spur B das Erzeugte nicht committen (verwerfen). Nach `endpruefung.md`, je Punkt Ergebnis und Bild (Bilder nicht ins Repo). EV1 baut `origin/main` lokal; Abweichungen ohne Eintrag in `aenderungen.txt` klären.
+- **EP1, EP2, EV1:** vorher lokal `build_kurs.py`, `build_spick.py` und den Bau laufen lassen, in Spur B das Erzeugte nicht committen (verwerfen). Nach `endpruefung.md`, je Punkt Ergebnis und Bild (Bilder nicht ins Repo; Ausnahme: FS1 nimmt sie selbst neu auf und bettet sie verkleinert in `freigabe.html` ein). EV1 baut `origin/main` lokal; Abweichungen ohne Eintrag in `aenderungen.txt` klären.
 - **EA1–EA4:** drei frische Prüfer mit getrenntem Kontext, sie bekommen weder Berichte noch Begründungen. Uneiniges nach `offen.md`.
   EA3 prüft zusätzlich jeden neuen oder geänderten Glossar- und Abkürzungseintrag fachlich.
 - **LG1 zusätzlich:** Einmischen von main nur in einem eigenen `git worktree` außerhalb des Baums, dort nie `hoch.sh`. Livegang in mehreren kleinen Schritten mit Rückweg je Schritt, dazu eine Checkliste für die ersten sieben Tage: was ansehen, ab wann zurück.
