@@ -1271,7 +1271,7 @@
     "gebiet": "A5",
     "typ": "mehrfach",
     "schwierigkeit": 4,
-    "frage": "Die Lauterbacher Werkzeugmaschinen GmbH möchte mit einem IT-Dienstleister einen SLA für den Betrieb der geschäftskritischen Fertigungssteuerungs-Software abschließen (ein Ausfall bedeutet unmittelbaren Produktionsstillstand). Welche der folgenden Klauseln bzw. Kennzahlen sind für die Gestaltung dieses SLA sinnvoll bzw. notwendig? (Mehrere Antworten richtig)",
+    "frage": "Die Lauterbacher Werkzeugmaschinen GmbH möchte mit einem IT-Dienstleister ein SLA für den Betrieb der geschäftskritischen Fertigungssteuerungs-Software abschließen (ein Ausfall bedeutet unmittelbaren Produktionsstillstand). Welche der folgenden Klauseln bzw. Kennzahlen sind für die Gestaltung dieses SLA sinnvoll bzw. notwendig? (Mehrere Antworten richtig)",
     "optionen": [
       "Getrennte Definition von Reaktionszeit (Zeit bis zur ersten Rückmeldung/Bearbeitung durch den Dienstleister) und Wiederherstellungszeit (Zeit bis zur vollständigen Behebung der Störung), da beide unterschiedliche Prozessphasen abbilden.",
       "Gestaffelte Eskalationsstufen (z. B. Kategorisierung nach Kritikalität wie kritisch/hoch/mittel/niedrig) mit jeweils eigenen Reaktions- und Wiederherstellungszeiten, damit produktionskritische Störungen priorisiert behandelt werden.",
@@ -1489,9 +1489,10 @@
         "formel": "istk-sollk"
       },
       {
-        "text": "Berechne die prozentuale Abweichung (Abweichung / Sollkosten × 100).",
+        "text": "Berechne die prozentuale Abweichung (Abweichung / Sollkosten × 100, auf 1 Dezimalstelle runden).",
         "einheit": "%",
-        "formel": "s1/sollk*100"
+        "formel": "s1/sollk*100",
+        "dezimalen": 1
       }
     ],
     "erklaerungKurz": "{istk} − {sollk} = {s1} EUR; {s1} ÷ {sollk} × 100 = {s2|1} % Abweichung.",
