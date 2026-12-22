@@ -64,3 +64,4 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Englisch im Fragetext wie Deutsch prüfen** (M02-954, M02-955, M02-957): Verbform, Absender und Platzhalter in eckigen Klammern. Zitate in den Erklärungen müssen wörtlich im Text stehen.
 - **Eine Teilaufgabe verrät die vorige** (FALL-11d): In der Simulation gibt es zwischen den Teilen keine Auflösung. Im Vorspann von b bis e nie das Ergebnis eines früheren Teils nennen.
 - erledigt (L02): Wortliste für Kurs 2.3 aus E1 ist ergänzt (must not, should, falsche Freunde, unless, once, not until).
+- erledigt (L04): Ergänzungen für Kurs 4.3 aus N1 sind drin (Folgekosten, Support, Bedienbarkeit, Android, iOS, Windows 11 Pro gegen Home).

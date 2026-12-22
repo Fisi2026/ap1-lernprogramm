@@ -61,7 +61,7 @@ Status: offen → in Arbeit → fertig → geprüft
 | 4.5 | Installation und Konfiguration (kennen, beurteilen): Hardware-/OS-Installation, Kommandozeile, Netzwerkkonfiguration (IP, DHCP, WLAN PSK/Enterprise, VPN), Konsolenbefehle (dir, ls, mkdir, ipconfig, ip, arp, cp, chmod, ping, traceroute, nslookup …) | geprüft |
 | 4.6 | Programmiersprachen (kennen, einordnen, unterscheiden): Compiler/Linker/Interpreter, prozedural vs. objektorientiert, Variablen, Datentypen, Kontrollstrukturen, Funktionen, Klassen, Bibliotheken, Skriptsprachen, Debugging | geprüft |
 | 4.7 | Programmierwerkzeuge (kennen, anwenden): Pseudocode, UML (Use-Case-, Klassen-, Aktivitätsdiagramm), Bildschirmmasken, Fehlersuche im Quellcode, Schreibtischtest | geprüft |
-| 4.8 | Grundlagen relationaler Datenbanken (kennen, anwenden): einfache ER-Modelle (kein SQL in AP1!) | geprüft |
+| 4.8 | Grundlagen relationaler Datenbanken (kennen, anwenden): einfache ER-Modelle, SQL (alles nur AP2) | geprüft |
 
 ### Modul 05 – Qualitätssicherung (FK 05, LF 3/5/6)
 

@@ -2,9 +2,9 @@
 
 ## Modulübersicht
 
-Dieses Modul behandelt den IHK-Fragenkomplex 04 „Entwickeln, Erstellen und Betreuen von IT-Lösungen" aus dem Prüfungskatalog 2. Auflage 2024 für die Abschlussprüfung Teil 1 (AP1) Fachinformatiker Systemintegration. Der Schwerpunkt liegt auf der Konzeptionierung und Konfiguration von IT-Systemen, bedarfsgerechter Hardware- und Softwareauswahl, Lizenzierungsfragen, Installationsaktivitäten, Programmiergrundlagen und Datenbankmodellierung.
+Dieses Modul behandelt den IHK-Fragenkomplex 04 „Entwickeln, Erstellen und Betreuen von IT-Lösungen" aus dem Prüfungskatalog 2. Auflage 2024 für die Abschlussprüfung Teil 1 (AP1) Fachinformatiker Systemintegration. Der Schwerpunkt liegt auf der Konzeptionierung und Konfiguration von IT-Systemen, bedarfsgerechter Hardware- und Softwareauswahl, Lizenzierungsfragen, Installationsaktivitäten, Programmiergrundlagen. Dazu kommt die Datenbankmodellierung (nur AP2).
 
-**Hinweis:** SQL und RAID werden in AP2 behandelt und sind hier nicht enthalten.
+**Hinweis:** Nicht AP1 sind der ganze Abschnitt 4.8 (ER-Modell, Normalformen, SQL) sowie Struktogramm und PAP in 4.7. Abschnitt 4.8 dient als Grundlage für die AP2 und für die Übungen der App, Struktogramm und PAP stehen nur zur Ergänzung hier.
 
 ## Inhaltsverzeichnis
 
@@ -37,7 +37,7 @@ Die Bedarfsanalyse ist die erste Phase eines IT-Projektes:
 | **Frage** | WAS will der Auftraggeber? | WIE setzt der Auftragnehmer um? |
 | **Ersteller** | Auftraggeber (Kunde) | Auftragnehmer (Dienstleister/IT-Unternehmen) |
 | **Zweck** | Anforderungsspezifikation | Lösungsspezifikation |
-| **Inhalt** | Businessanforderungen, Ziele, Umfang | Technische Architektur, Implementierungsdetails, Termine, Kosten |
+| **Inhalt** | Fachliche Anforderungen, Ziele, Umfang | Technische Architektur, Implementierungsdetails, Termine, Kosten |
 | **Verbindlichkeit** | Orientierungsvorgabe | Vertragsbestandteil, verbindlich |
 
 **Merksatz:** Lastenheft = was? (Kunde), Pflichtenheft = wie? (Dienstleister)
@@ -73,18 +73,18 @@ Kannkriterium ohne Zusage und ein Abgrenzungskriterium sind kein Mangel, ein neu
 #### Netzwerkanbindung und IP-Konfiguration
 
 **IPv4 (32 Bit, dezimal):**
-- Länge: 4 Oktette (z. B. 192.168.1.100)
+- Länge: 4 Oktette, also 4 Zahlen zu je 8 Bit (z. B. 192.168.1.100)
 - Private Bereiche (RFC 1918):
   - 10.0.0.0/8 (10.0.0.0 – 10.255.255.255)
   - 172.16.0.0/12 (172.16.0.0 – 172.31.255.255)
   - 192.168.0.0/16 (192.168.0.0 – 192.168.255.255)
 
 **IPv6 (128 Bit, hexadezimal):**
-- Format: 8 Blöcke à 4 Hexziffern, durch Doppelpunkt getrennt (z. B. 2001:0db8:85a3::8a2e:0370:7334)
+- Format: 8 Blöcke à 4 Hexziffern, durch Doppelpunkt getrennt (z. B. 2001:0db8:85a3::8a2e:0370:7334; `::` steht für weggelassene Nullblöcke)
 - Link-Local-Adresse: fe80::/10 (Automatische Konfiguration ohne DHCP möglich)
 
 #### Remote Desktop und KI-Software
-- Remote Desktop: Fernzugriff auf den Arbeitsplatz (RDP, SSH)
+- Remote Desktop: Fernzugriff auf die grafische Oberfläche eines Rechners (RDP). SSH führt dagegen auf die Kommandozeile.
 - KI-Software (Künstliche Intelligenz): Integration von Sprachassistenten, Bildverarbeitung (z. B. ChatGPT, Copilot)
 
 **Remote Desktop einrichten (Windows):** Das **Remote Desktop Protocol (RDP)** überträgt Bildschirm,
@@ -119,6 +119,8 @@ wie viele der 32 Bit zum Netzanteil gehören.
 | **A** | 1 – 126 | /8 (255.0.0.0) | sehr große Netze |
 | **B** | 128 – 191 | /16 (255.255.0.0) | mittlere Netze |
 | **C** | 192 – 223 | /24 (255.255.255.0) | kleine Netze, Standard im Büro |
+
+Heute legt allein die Subnetzmaske die Grenze fest, die Klassen sind nur noch eine Merkhilfe: `10.1.2.0/24` liegt im Bereich der Klasse A, ist aber ein kleines Netz.
 
 ⚠️ **127 fehlt in der Tabelle mit Absicht:** `127.0.0.0/8` ist für **Loopback** reserviert.
 `127.0.0.1` ist immer der eigene Rechner — ein Ping darauf testet den TCP/IP-Stack, nicht das Netz.
@@ -173,7 +175,7 @@ Nutzbare Hosts:          2^(32 − Präfix) − 2
 8 Subnetze → 2^3 = 8 → **3 Bits** → **/27**, Maske **255.255.255.224**, **30 Geräte** je Subnetz.
 
 **Zu welchem Subnetz gehört ein Host?** Blockgröße bestimmen, dann abwärts runden.
-Beispiel: `192.168.20.135` bei /26 → Blockgröße 64 → 135 ÷ 64 = 2 Rest 7 → **Subnetz
+Beispiel: `192.168.20.135` bei /26 → Blockgröße 64 → 135 ÷ 64 = 2 Rest 7 → 2 × 64 = 128 → **Subnetz
 192.168.20.128/26** (es reicht von .128 bis .191).
 
 **Die vier Eckwerte eines Subnetzes — am Beispiel 10.0.5.0/25:**
@@ -194,8 +196,10 @@ Zahl der Subnetze mit der Zahl der Hosts verwechseln: hier ist der Hostbedarf di
 
 **Passen Subnetzzahl und Hostbedarf nicht zusammen?** Beide Vorgaben getrennt rechnen. Beispiel: 5 Abteilungen mit
 je bis zu 40 Geräten aus einem /24. Fünf Subnetze brauchen 3 Bit (/27, nur 30 Hosts); 40 Hosts brauchen mindestens
-/26 (62 Hosts), das ergibt aber nur 4 Subnetze. Ergeben die beiden Präfixe nicht dasselbe, ist der Adressblock zu
-klein – es braucht einen größeren (z. B. ein /23, daraus entstehen acht /26-Subnetze). ⚠️ Plant man mit Wachstum,
+/26 (62 Hosts), das ergibt aber nur 4 Subnetze. Ist die Präfixzahl aus der
+Subnetzzahl **größer** als die aus dem Hostbedarf (hier 27 > 26), ist der Adressblock zu klein – es braucht einen größeren
+(z. B. ein /23, daraus entstehen acht /26-Subnetze). Ist sie kleiner oder gleich, passt beides: 4 Subnetze (/26) mit je
+20 Geräten (/27 genügt) gehen mit /26 auf. ⚠️ Plant man mit Wachstum,
 rechnet man den **künftigen** Bedarf (28 Geräte + 20 % = 34, aufgerundet) und wählt danach das Präfix.
 Aus einer Subnetzmaske wird zuerst das Präfix bestimmt (255.255.255.240 = /28), dann der Block: Das Standardgateway
 bekommt häufig die **erste Host-Adresse** (Netzadresse + 1), der DHCP-Bereich umfasst die übrigen Host-Adressen.
@@ -227,7 +231,7 @@ Kurzform des Beispiels: `2001:db8::ff00:42:8329`
 
 ### Praxisbeispiel 2: IPv6-Konfiguration
 
-Ein Unternehmen plant die Migration zu IPv6. Ein Client erhält die Link-Local-Adresse fe80::1 und kann sich ohne zusätzliche Konfiguration in das lokale Netzwerk einfügen.
+Ein Unternehmen plant die Migration zu IPv6. Ein Client erhält die Link-Local-Adresse fe80::1 und kann damit ohne weitere Einstellung mit Geräten im selben Netzsegment sprechen. Für das Internet reicht das nicht: Dafür braucht er zusätzlich eine globale IPv6-Adresse.
 
 ### Typische IHK-Aufgabenstellungen
 
@@ -261,13 +265,13 @@ Das Lastenheft dokumentiert die Anforderungen und Wünsche des Auftraggebers (WA
 **Frage 2:** Nennen Sie zwei Unterschiede zwischen IPv4 und IPv6.
 <details>
 <summary>Lösung anzeigen</summary>
-IPv4 hat 32 Bit (dezimal), IPv6 hat 128 Bit (hexadezimal). IPv6 unterstützt z. B. Link-Local-Adressen (fe80::/10) für lokale Netze ohne DHCP.
+IPv4 ist 32 Bit lang und wird dezimal in 4 Oktetten geschrieben, IPv6 ist 128 Bit lang und wird hexadezimal in 8 Blöcken geschrieben. Außerdem: Eine Link-Local-Adresse (fe80::/10) ist bei IPv6 normal; bei IPv4 zeigt sie (169.254.x.x) meist einen DHCP-Fehler an.
 </details>
 
 **Frage 3:** Was ist eine Link-Local-IPv6-Adresse und wofür wird sie verwendet?
 <details>
 <summary>Lösung anzeigen</summary>
-Link-Local-Adressen (fe80::/10) werden automatisch konfiguriert und ermöglichen die Kommunikation im lokalen Netz ohne externe DHCP-Server.
+Link-Local-Adressen (fe80::/10) werden automatisch konfiguriert und ermöglichen die Kommunikation im lokalen Netz ohne DHCP-Server.
 </details>
 
 **Frage 4:** Das Netz 192.168.1.0/24 soll in 8 gleich große Subnetze aufgeteilt werden. Präfix, Maske, nutzbare Hosts?
@@ -299,7 +303,7 @@ Die Broadcastadresse ist die letzte: **192.168.5.127**. Nutzbar sind .65 bis .12
 | **Desktop-PC** | Büro, Arbeitsplatz mit hohen Leistungsanforderungen | Gute Leistung, günstig, erweiterbar | Unflexibel, platzbedürftig |
 | **Notebook** | Mobiles Arbeiten, Außendienst | Mobil, kompakt | Höherer Preis, begrenzte Leistung, Wärmeabfuhr |
 | **All-in-One** | Platzlimitierte Büros, Empfangsbereich | Platzsparend, elegant | Schwer reparierbar, höherer Preis |
-| **Thin Client** | Terminal-Arbeitsplätze, VDI (Virtual Desktop Infrastructure) | Stromsparend, günstig, zentrale Verwaltung | Abhängig von Server, geringe Offline-Fähigkeit |
+| **Thin Client** | Terminal-Arbeitsplätze, VDI (Virtual Desktop Infrastructure: Der Desktop läuft auf dem Server, das Gerät zeigt ihn nur an) | Stromsparend, günstig, zentrale Verwaltung | Abhängig von Server, geringe Offline-Fähigkeit |
 | **Tablet** | Präsentationen, Vor-Ort-Arbeiten, Notizen | Mobil, intuitiv, leicht | Begrenzte Leistung, kleine Bildschirme |
 | **Smartphone** | Mobile Kommunikation, Fernzugriff | Sehr mobil, vernetzt | Kleine Bildschirme, begrenzte Produktivität |
 
@@ -307,21 +311,21 @@ Die Broadcastadresse ist die letzte: **192.168.5.127**. Nutzbar sind .65 bis .12
 
 - **Stationäre Systeme:** Desktop-PC mit LAN-Anschluss (kabelgebunden, stabil)
 - **Mobile Systeme:** Notebook, Tablet mit WLAN-Zugang
-- **Terminal-Arbeitsplätze:** Thin Client mit LAN zu Zentralserver (Apple Remote Desktop, RDP)
+- **Terminal-Arbeitsplätze:** Thin Client, per LAN mit einem zentralen Server verbunden (z. B. über RDP)
 
 ### Barrierefreiheit
 
-Unterstützende Zusatzhardware für Menschen mit Behinderungen:
-- **Sehbehinderung:** Größerer Monitor, Braillezeile, Screenreader
+Hilfsmittel (Hardware und Software) für Menschen mit Behinderungen:
+- **Sehbehinderung:** Größerer Monitor, Braillezeile (gibt Text als tastbare Punkte aus), Screenreader (liest den Bildschirm vor)
 - **Motorische Behinderung:** Ergonomische Tastatur, Trackpad, Joystick-Maus
-- **Hörbehinderung:** Visuelle Indikatoren, Lautsprecher mit hoher Lautstärke
+- **Hörbehinderung:** Sichtbare Signale (Blinken statt Ton), Untertitel, Lautsprecher mit hoher Lautstärke
 
 ### Praxisbeispiel 1: Büro mit Telearbeitsquote
 
-**Szenario:** Ein Unternehmen mit 20 Mitarbeitern, davon 70 % im Homeoffice.
+**Szenario:** Ein Unternehmen mit 20 Mitarbeitern, davon 70 % im Homeoffice: 20 × 0,70 = 14 im Homeoffice, 6 im Büro.
 - **Für Büro:** 6 Desktop-PCs mit LAN (stabil, günstig)
 - **Für Homeoffice:** 14 Notebooks mit WLAN (mobil, flexibel)
-- **Für VDI-Terminalraum:** 4 Thin Clients mit zentraler Datenhaltung
+- **Zusätzlich für einen gemeinsam genutzten Raum (VDI):** 4 Thin Clients mit zentraler Datenhaltung
 
 ### Praxisbeispiel 2: Barrierefreiheit am Arbeitsplatz
 
@@ -339,6 +343,9 @@ Ein Mitarbeiter mit Sehbehinderung benötigt:
 ### Merksätze
 
 - **Desktop = Leistung, Notebook = Flexibilität, Thin Client = Zentralität**
+
+⚠️ **Typische Fallen:** Ein Thin Client spart Strom am Arbeitsplatz, der Server braucht dafür mehr Leistung, und ohne Netz steht
+der Arbeitsplatz still. Und: Die Wahl eines Geräts immer mit dem Bedarf aus der Aufgabe begründen, nicht mit „ist moderner“.
 
 ### Selbsttest
 
@@ -370,7 +377,7 @@ Ergonomische oder programmierbare Tastatur, Trackpad-Alternativen, oder externe 
 
 - **Bürosoftware:** MS Office, LibreOffice (Tabellenkalkulation, Textverarbeitung)
 - **Kommunikation:** Outlook, Teams, Slack
-- **Spezialisierte Software (Branchensoftware):** CAD, ERP, CRM
+- **Spezialisierte Software (Branchensoftware):** CAD (technisches Zeichnen), ERP (Warenwirtschaft, Buchhaltung und Personal in einem System), CRM (Kundenverwaltung)
 - **Entwicklertools:** IDE (Integrated Development Environment), Compiler, Debugger
   ⚠️ Eine **IDE** vereint diese Werkzeuge in einer Oberfläche: **Editor** mit Syntax-Hervorhebung,
   **Compiler/Interpreter**, **Debugger** (Haltepunkte, Variablen inspizieren) und die
@@ -382,8 +389,17 @@ Ergonomische oder programmierbare Tastatur, Trackpad-Alternativen, oder externe 
 |--------|---------|-------|-------|
 | **Einsatzzweck** | Büro, Gaming, Enterprise | Server, Entwicklung, Open Source | Designer, Apple-Ökosystem |
 | **Filemanagement** | Windows-Explorer | Dateimanager (Nautilus, Dolphin) | Finder |
-| **Freigaben verwalten** | Samba/SMB, Group Policy | NFS, Samba | Sharing-Funktionen |
+| **Freigaben verwalten** | SMB-Freigaben, Rechte über NTFS | NFS, Samba | Sharing-Funktionen |
 | **Lizenzmodell** | Proprietär | Meist GPL | Proprietär |
+
+**Weitere Systeme und Ausgaben:**
+- **Android** läuft auf Smartphones, Tablets und Handscannern vieler Hersteller, **iOS** nur auf dem iPhone.
+- **macOS** ist für Apple-Rechner vorgesehen; Apps für das iPhone entwickelt man dort mit Xcode.
+- **Windows 11 Pro** kann einer Domäne beitreten und Gruppenrichtlinien umsetzen (zentrale Vorgaben für viele PCs), **Windows 11 Home** nicht.
+
+**Auswahl:** erst die nötigen Programme, dann vorhandene Geräte und Verwaltung, zuletzt die Lizenzkosten.
+⚠️ **Typische Falle beim Wechsel zu Linux:** Gesparte Lizenzen sind nur ein Teil der Rechnung. Vorher prüfen: Gibt es die Fachprogramme
+oder einen Ersatz, gibt es Treiber für Drucker und Scanner, was kosten Umstellung, Schulung und Betreuung?
 
 **Die vier klassischen Hauptaufgaben eines Betriebssystems:**
 
@@ -403,14 +419,14 @@ Programme, die auf dem Betriebssystem laufen, nicht seine Kernaufgaben.
 |-----------|-----------------|-------------------|
 | **Zweck** | Allgemeine Anforderungen mehrerer Kunden | Spezifische Anforderungen eines Kunden |
 | **Kosten (initial)** | Niedrig | Hoch (Entwicklung) |
-| **Kosten (Wartung)** | Gering | Hoch (Support, Updates) |
+| **Kosten (Wartung)** | Auf viele Kunden verteilt | Hoch: Jede Änderung zahlt der eine Auftraggeber |
 | **Flexibilität** | Begrenzt | Hoch, vollständig anpassbar |
-| **Time-to-Market** | Kurz (sofort verfügbar) | Lang (Entwicklungszeit) |
-| **Beispiele** | MS Office, SAP, Adobe | Branchen-spezifische Systeme |
+| **Time-to-Market** (Zeit bis zum Einsatz) | Kurz (sofort verfügbar) | Lang (Entwicklungszeit) |
+| **Beispiele** | MS Office, SAP, Adobe | eigens programmierte Auswertung für ein selbst entwickeltes Messverfahren |
 
 ### Open Source vs. Proprietäre Software
 
-- **Open Source (z. B. Linux, Apache):** Quellcode öffentlich einsehbar und veränderbar, Lizenzen wie GPL, MIT oder Apache License, Community-Support. ⚠️ **Meist ohne Lizenzkosten erhältlich — aber „Open Source" heißt quelloffen, nicht kostenlos.** Es gibt bezahlte Distributionen (z. B. Red Hat Enterprise Linux), und Support kostet in jedem Fall.
+- **Open Source (z. B. Linux, Apache):** Quellcode öffentlich einsehbar und veränderbar, Lizenzen wie GPL, MIT oder Apache License, Community-Support. ⚠️ **Meist ohne Lizenzkosten erhältlich — aber „Open Source" heißt quelloffen, nicht kostenlos.** Es gibt bezahlte Distributionen (z. B. Red Hat Enterprise Linux), und professioneller Support kostet meist Geld.
 - **Proprietär (z. B. Windows, SAP):** Quellcode verschlossen, kommerzielle Lizenzen, professioneller Support
 
 ### Beurteilungskriterien
@@ -418,11 +434,15 @@ Programme, die auf dem Betriebssystem laufen, nicht seine Kernaufgaben.
 - **Anpassbarkeit:** Kann die Software an spezifische Prozesse angepasst werden?
 - **Wartbarkeit:** Sind Updates und Bugfixes regelmäßig verfügbar?
 - **Schnittstellen:** Lässt sich die Software mit anderen Systemen integrieren (API, Datenimport/Export)?
-- **KI-Software:** Automatisierung von Prozessen, Predictive Analytics, Chatbots
+- **Folgekosten:** Was kosten Wartung, Schulung, Betrieb und weitere Lizenzen nach dem Kauf?
+- **Support:** Wer hilft bei Störungen, wie schnell und in welcher Sprache?
+- **Bedienbarkeit:** Kommen die Beschäftigten ohne lange Schulung zurecht?
+
+⚠️ **Typische Falle:** Nur den Kaufpreis zu vergleichen. In der Prüfung jedes Kriterium mit dem Betrieb aus der Aufgabe begründen.
 
 ### KI-Software auswählen
 
-KI-Software (z. B. Chat-Assistenten, Übersetzung, Bild- und Spracherkennung) wird wie jede Software
+KI-Software (z. B. Chat-Assistenten, Übersetzung, Bild- und Spracherkennung, Automatisierung von Abläufen, Vorhersagen aus Daten = Predictive Analytics) wird wie jede Software
 nach Bedarf, Kosten und Schnittstellen beurteilt. Dazu kommen Kriterien, die bei KI besonders zählen:
 - **Datenschutz:** Werden personenbezogene Daten eingegeben, gilt die DSGVO. Bei einem Cloud-Dienst
   braucht es einen **Auftragsverarbeitungsvertrag**, und die Verarbeitung sollte möglichst in der EU
@@ -449,7 +469,7 @@ Betriebsart und Vertrag.
 ### Praxisbeispiel 2: IDE für Programmierung
 
 Ein Entwickler wählt zwischen:
-- **Visual Studio Code (VS Code):** Leicht, kostenfrei, Open Source, gute Community
+- **Visual Studio Code (VS Code):** Schlanker, kostenfreier Editor, wird mit Erweiterungen fast zur IDE; Quellcode größtenteils offen, große Community
 - **JetBrains IntelliJ:** Mächtig, kommerzielle Lizenz, ausgezeichneter Debugger für Java
 
 ### Typische IHK-Aufgabenstellungen
@@ -518,7 +538,7 @@ Das Urheberrechtsgesetz (UrhG) schützt automatisch:
 #### GNU GPL (General Public License)
 
 - **Zweck:** Copyleft-Lizenz für Open Source (z. B. Linux, GIMP; der Apache HTTP Server steht dagegen unter der permissiven Apache License)
-- **Verpflichtung (Copyleft-Klausel):** Wenn Sie eine geänderte Fassung **weitergeben**, müssen Sie den Quellcode dieser Fassung unter der GPL offenlegen. Wer GPL-Software nur im eigenen Betrieb anpasst und nicht weitergibt, muss nichts veröffentlichen.
+- **Verpflichtung (Copyleft-Klausel):** Wenn Sie eine geänderte Fassung **weitergeben**, müssen Sie den Empfängern den Quellcode dieser Fassung unter der GPL offenlegen. Auch bei unveränderter Weitergabe müssen die Empfänger an den Quellcode kommen. Wer GPL-Software nur im eigenen Betrieb anpasst und nicht weitergibt, muss nichts veröffentlichen.
 - **Nicht verwechseln:** GPL heißt **nicht kostenlos**. Frei ist der Quellcode, nicht der Preis — GPL-Software darf verkauft werden.
 - **Beispiel:** Linux ist GPL-lizenziert; jeder darf den Code nutzen und ändern. Wer eine geänderte Fassung als Produkt vertreibt, gibt den Quellcode mit heraus.
 - **Weitere freie Lizenzen:** Auch **MPL** und **LGPL** gehören zu den freien Lizenzen mit abgeschwächtem Copyleft; z. B. steht LibreOffice unter MPL 2.0 / LGPLv3. Die Kernregel bleibt: Wer die Software nur einsetzt und nicht weitergibt, muss nichts offenlegen.
@@ -539,9 +559,9 @@ Das Urheberrechtsgesetz (UrhG) schützt automatisch:
 | **Volumenlizenz** | Gering (pro Platz) | Nein | Nein | MS Office für 50 Mitarbeiter |
 | **OEM-Lizenz** | Niedrig | Nur mit Hardware | Nein | Windows auf Neugerät |
 | **GPL** | meist ohne Lizenzkosten — **nicht per Definition kostenlos** | Ja | Ja, offen | Linux |
-| **Subskription (Abo)** | feste Gebühr je Nutzer und Zeitraum | Ja | Nein | MS 365, Adobe Creative Cloud |
-| **Pay-per-Use** | schwankend, **nach tatsächlicher Nutzung** | Ja | Nein | Cloud-Rechenzeit je Stunde, API-Aufrufe je tausend |
-| **Freeware** | Kostenlos | Ja | Nein | Adobe Acrobat Reader |
+| **Subskription (Abo)** | feste Gebühr je Nutzer und Zeitraum | Nein, endet mit dem Vertrag | Nein | MS 365, Adobe Creative Cloud |
+| **Pay-per-Use** | schwankend, **nach tatsächlicher Nutzung** | Nein, an den Vertrag gebunden | Nein | Cloud-Rechenzeit je Stunde, API-Aufrufe je tausend |
+| **Freeware** | Kostenlos | Je nach Lizenz | Nein | Adobe Acrobat Reader |
 | **Shareware** | Probe kostenlos | Bedingt | Nein | WinRAR (Probeversion) |
 
 ### Praxisbeispiel 1: Lizenzauswahl für ein Unternehmen
@@ -550,11 +570,11 @@ Das Urheberrechtsgesetz (UrhG) schützt automatisch:
 
 **Option 1 – Einzellizenz:** 20 × 150 € = 3.000 € (teuer)
 **Option 2 – Volumenlizenz:** 20 × 80 € = 1.600 € (wirtschaftlich)
-**Option 3 – Subskription (Microsoft 365):** 20 × 10 €/Monat = 2.400 €/Jahr (flexibel, aber dauerhaft). ⚠️ **Das ist ein Abo, kein Pay-per-Use** — der Betrag steht vorab fest.
+**Option 3 – Subskription (Microsoft 365):** 20 × 10 € × 12 Monate = 2.400 €/Jahr (flexibel, aber dauerhaft). ⚠️ **Das ist ein Abo, kein Pay-per-Use** — der Betrag steht vorab fest.
 
 ### Praxisbeispiel 2: GPL-Verpflichtungen
 
-Ein Unternehmen integriert Linux-Kernel (GPL) in ein Produkt. Nach Verkauf an Kunden müssen die Änderungen am Kernel offengelegt werden (Copyleft-Pflicht).
+Ein Unternehmen integriert Linux-Kernel (GPL) in ein Produkt. Mit dem Verkauf haben die Kunden Anspruch auf den Quellcode des Kernels samt den Änderungen (Copyleft-Pflicht).
 
 ### Typische IHK-Aufgabenstellungen
 
@@ -567,7 +587,10 @@ Ein Unternehmen integriert Linux-Kernel (GPL) in ein Produkt. Nach Verkauf an Ku
 
 - **UrhG: Schutz mit Schöpfung, keine Registrierung nötig**
 - **GPL: Quellcode frei — und wer eine geänderte Fassung WEITERGIBT, gibt den Quellcode mit (Copyleft).** Wer nur intern anpasst, muss nichts veröffentlichen.
-- **Pay-per-Use: Flexibel, langfristig teurer**
+- **Pay-per-Use: flexibel, bei dauerhaft hoher Nutzung oft teurer**
+
+⚠️ **Typische Fallen:** Freeware mit Open Source verwechseln (kostenlos gegen quelloffen) · „Ich habe die Software gekauft, also
+gehört sie mir“ (gekauft ist ein Nutzungsrecht) · Abo mit Pay-per-Use gleichsetzen.
 
 ### Selbsttest
 
@@ -596,7 +619,7 @@ Das kommt darauf an, ob Sie das Produkt <strong>weitergeben</strong>.
 
 ## 4.5 Installation, Konfiguration und Netzwerk {#45-installation-konfiguration}
 
-**Einordnung:** Praktische Kompetenzen für IT-Fachkräfte. Taxonomiestufe: Anwenden und Analyse. Sehr hohe Prüfungsrelevanz (Praktikumsanteile).
+**Einordnung:** Praktische Kompetenzen für IT-Fachkräfte. Taxonomiestufe: Anwenden und Analyse. Sehr hohe Prüfungsrelevanz.
 
 ### Installation und Konfiguration
 
@@ -616,8 +639,8 @@ Das kommt darauf an, ob Sie das Produkt <strong>weitergeben</strong>.
 DHCP (Dynamic Host Configuration Protocol) ermöglicht automatische IP-Zuweisung:
 
 1. **Discover:** Client sendet Broadcast-Anfrage „Wer ist ein DHCP-Server?"
-2. **Offer:** DHCP-Server antwortet mit Angebot (IP, Gateway, DNS)
-3. **Request:** Client akzeptiert Angebot und fordert die IP an
+2. **Offer:** DHCP-Server antwortet mit Angebot (IP-Adresse, Subnetzmaske, Gateway, DNS-Server)
+3. **Request:** Client nimmt ein Angebot an und fordert die IP an, wieder als Broadcast: So erfahren auch andere DHCP-Server, dass ihr Angebot nicht gebraucht wird
 4. **Acknowledge:** Server bestätigt endgültig die IP-Zuweisung
 
 **Gültigkeitsdauer:** Lease-Time (z. B. 24 Stunden), dann Erneuerung nötig.
@@ -680,7 +703,8 @@ hilft DHCP-Snooping.
 ### VPN (Virtual Private Network)
 
 - **Zweck:** Sichere Verschlüsselung von Datenverkehr über unsichere Netze (z. B. öffentliches WLAN)
-- **Implementierung:** OpenVPN, WireGuard, IPsec
+- **Use-Case:** Remote-Mitarbeiter verbinden sich vom Homeoffice ins Unternehmensnetz
+- **Implementierung:** OpenVPN, WireGuard, IPsec. Bei IPsec werden die Sitzungsschlüssel mit **Diffie-Hellman** ausgehandelt, die Daten verschlüsselt meist **AES**.
 
 **Zero-Trust — „Never Trust, Always Verify".** Klassische Netze arbeiten mit **Perimeter-
 Sicherheit**: Wer drinnen ist (im WLAN, im VPN-Tunnel), gilt als vertrauenswürdig. Genau diese
@@ -688,7 +712,6 @@ Sicherheit**: Wer drinnen ist (im WLAN, im VPN-Tunnel), gilt als vertrauenswürd
 authentifiziert und autorisiert** — geprüft werden Nutzer-Identität, Gerätestatus, Ort und Zeit.
 ►► **Der Unterschied in einem Satz:** Perimeter-Sicherheit fragt einmal an der Tür, Zero-Trust
 fragt bei jeder Ressource. Ein gestohlener VPN-Zugang öffnet damit nicht mehr das ganze Netz.
-- **Use-Case:** Remote-Mitarbeiter verbinden sich vom Homeoffice ins Unternehmensnetz
 
 **Der Tunnel — das Grundprinzip.** Ein VPN legt über das unsichere Netz einen **Tunnel**: einen
 verschlüsselten Datenpfad zwischen zwei Endpunkten. Die ursprünglichen Pakete werden dabei in
@@ -719,7 +742,7 @@ Site-to-Site kein einziger Arbeitsplatz eine VPN-Software.
 | **IP-Konfiguration anzeigen** | `ipconfig` oder `ipconfig /all` | `ifconfig` oder `ip addr show` (iproute2) |
 | **Alias (Kurznamen) setzen** | `doskey ls=dir` | `alias ls='ls --color'` |
 | **ARP-Tabelle** | `arp -a` | `arp -a` oder `ip neigh` |
-| **Datei/Ordner löschen** | `del datei.txt` oder `rmdir` | `rm datei.txt` |
+| **Datei/Ordner löschen** | `del datei.txt` oder `rmdir /s ordner` | `rm datei.txt` oder `rm -r ordner` |
 | **Datei kopieren** | `copy quelle ziel` | `cp quelle ziel` |
 | **Dateiberechtigungen/-attribute ändern** | `icacls` (Berechtigungen), `attrib` (Attribute) | `chmod 755 datei` |
 | **Ping (Erreichbarkeit testen)** | `ping 8.8.8.8` | `ping 8.8.8.8` |
@@ -744,6 +767,32 @@ listet alle gesetzten Aliase · `unalias ll` entfernt ihn wieder. ⚠️ **Ein s
 nur in der aktuellen Shell-Sitzung**; dauerhaft wird er erst durch einen Eintrag in der Datei
 `~/.bashrc`. Unter Windows übernimmt `doskey` diese Rolle.
 
+**Weitere Befehle:**
+
+| Zweck | Windows | Linux |
+|-------|---------|-------|
+| **Verzeichnis wechseln** | `cd /d C:\Daten` | `cd /var/log` |
+| **Aktuelles Verzeichnis anzeigen** | `cd` (ohne Zusatz) | `pwd` |
+| **Inhalt mit Rechten, Eigentümer, Größe** | `dir /q` (Eigentümer) | `ls -l` |
+| **Ordner samt fehlenden Oberordnern anlegen** | `mkdir a\b\c` | `mkdir -p a/b/c` |
+| **Ordner mit Inhalt kopieren** | `xcopy quelle ziel /e` | `cp -r quelle ziel` |
+| **Datei verschieben** | `move quelle ziel` | `mv quelle ziel` |
+| **Textdatei anzeigen** | `type datei.txt` | `cat datei.txt` |
+| **Text in einer Datei suchen** | `findstr "ERROR" datei.log` | `grep "ERROR" datei.log` |
+| **Dateien nach Namen suchen** | `dir *.log /s` | `find /var/log -name "*.log"` |
+| **Eigentümer und Gruppe ändern** | – | `chown nutzer:gruppe datei` |
+| **Zustand eines Dienstes** | `sc query dienst` | `systemctl status dienst` |
+| **Netzwerkgeräte und Profile (NetworkManager)** | – | `nmcli device status`, `nmcli connection show` |
+| **Systemdateien prüfen und reparieren** | `sfc /scannow` | – |
+| **Laufwerk prüfen und Fehler beheben** | `chkdsk C: /f` | – |
+| **Gruppenrichtlinien sofort neu laden** | `gpupdate /force` | – |
+
+**Linux-Rechte als Zahl:** lesen (r) = 4, schreiben (w) = 2, ausführen (x) = 1. Die drei Ziffern gelten für Eigentümer, Gruppe und
+alle anderen. `chmod 755` heißt also: 7 = 4 + 2 + 1 (rwx) für den Eigentümer, 5 = 4 + 1 (r-x) für Gruppe und andere.
+
+**Statische Route (Windows):** `route add 192.168.20.0 mask 255.255.255.0 192.168.10.254` schickt Pakete für das Netz 192.168.20.0/24
+an den Router 192.168.10.254. ⚠️ Dieses Gateway muss im **eigenen** Subnetz liegen, sonst ist es nicht erreichbar.
+
 ### Praxisbeispiel 1: DHCP-Ablauf in einem Büro
 
 **Szenario:** Neuer Mitarbeiter steckt sein Notebook ins LAN.
@@ -761,10 +810,10 @@ Ein Mitarbeiter kann nicht ins Internet:
 C:\> ipconfig /all
 → IP ist 169.254.x.x, kein Standardgateway (APIPA: keine Antwort vom DHCP-Server)
 C:\> ping 192.168.1.1
-→ Zeitüberschreitung (der Router liegt in einem anderen Netz als die APIPA-Adresse)
+→ keine Antwort vom Router (er liegt in einem anderen Netz als die APIPA-Adresse, und ein Gateway fehlt)
 ```
 
-**Diagnose:** Der PC hat keine DHCP-Adresse erhalten – ein DHCP-Fehler, kein DNS-Problem. Prüfen: Kabel und Switch-Port, ob der DHCP-Dienst läuft und ob sein Adresspool erschöpft ist; danach `ipconfig /renew`. Erst mit gültiger IP-Adresse lohnen `ping 8.8.8.8` und `nslookup`.
+**Diagnose:** Der PC hat keine DHCP-Adresse erhalten – ein DHCP-Fehler, kein DNS-Problem. Ein gezogenes Kabel scheidet aus, dann stünde bei `ipconfig` „Medium getrennt“. Prüfen: Switch-Port, ob der DHCP-Dienst läuft und ob sein Adresspool erschöpft ist; danach `ipconfig /renew`. Erst mit gültiger IP-Adresse lohnen `ping 8.8.8.8` und `nslookup`.
 
 ### Die DNS-Zonendatei
 
@@ -793,7 +842,7 @@ Zeit**, bis ein Muster sichtbar wird:
   über Stunden mitprotokolliert. Gesucht sind **Paketverluste und Ausreißer in der Antwortzeit**,
   nicht der Durchschnitt.
 - **Logfiles und Auslastung** des betroffenen Servers zu genau diesen Zeitpunkten: Läuft ein
-  Cronjob, ein Backup, ein Virenscan? Fallen die Aussetzer auf **Stoßzeiten**?
+  Cronjob (zeitgesteuerter Auftrag unter Linux), ein Backup, ein Virenscan? Fallen die Aussetzer auf **Stoßzeiten**?
 ►► **Erst die Korrelation Zeitpunkt ↔ Last macht aus der Beobachtung eine Diagnose.**
 
 „Das Netzwerk geht nicht" ist keine Fehlermeldung, sondern eine Beobachtung. Die Suche folgt
@@ -813,6 +862,8 @@ immer derselben Reihenfolge:
 
 ⚠️ **Die häufigste Falle ist der Sprung zur Vermutung:** Wer sofort den Treiber neu installiert,
 ohne zu wissen, ob der Nachbarplatz auch betroffen ist, sucht am falschen Ende.
+⚠️ **Zweite Falle:** Ein `ping` ohne Antwort beweist nicht, dass der Server aus ist; oft blockiert nur die Firewall den Ping. 
+Außerdem: Klappt `ping 8.8.8.8`, aber keine Webseite über ihren Namen, liegt es meist am DNS.
 
 ### Typische IHK-Aufgabenstellungen
 
@@ -831,7 +882,7 @@ ohne zu wissen, ob der Nachbarplatz auch betroffen ist, sucht am falschen Ende.
 **Frage 1:** Ein Notebook erhält die IP 169.254.1.1. Was ist passiert?
 <details>
 <summary>Lösung anzeigen</summary>
-Das Notebook konnte keine IP vom DHCP-Server erhalten und hat sich selbst eine Link-Local-Adresse (169.254.x.x) zugewiesen. DHCP-Server ist unerreichbar oder offline.
+Das Notebook konnte keine IP vom DHCP-Server erhalten und hat sich selbst eine Link-Local-Adresse (169.254.x.x) zugewiesen. Der DHCP-Server ist nicht erreichbar, ausgeschaltet oder hat keine freie Adresse mehr.
 </details>
 
 **Frage 2:** Welcher Befehl zeigt Dir unter Linux die aktuelle IP-Adresse?
@@ -856,13 +907,17 @@ Wenn Mitarbeiter von extern (z. B. öffentliches WLAN, Homeoffice) sich sicher i
 
 | Typ | Funktionsweise | Vorteile | Nachteile | Beispielsprachen |
 |-----|---|---|---|---|
-| **Compiler** | Übersetzt Quellcode einmalig zu Maschinencode (.exe, .bin) | Schnelle Ausführung, keine Abhängigkeiten | Längere Kompilierung, plattformabhängig | C, C++, Rust, Java (zu Bytecode) |
+| **Compiler** | Übersetzt Quellcode einmalig zu Maschinencode (.exe, .bin) | Schnelle Ausführung, auf dem Zielrechner ist kein Compiler nötig | Längere Kompilierung, plattformabhängig | C, C++, Rust, Java (zu Bytecode) |
 | **Interpreter** | Führt Quellcode zeilenweise aus (on-the-fly) | Plattformunabhängig, schnelle Fehlersuche | Langsamere Ausführung | Python, JavaScript, Bash, Ruby |
 | **JIT (Just-in-Time)** | Hybridansatz: Kompilierung bei Ausführung | Balance zwischen Geschwindigkeit und Flexibilität | Komplexer | Java (JVM), C# (.NET) |
 
+**Linker (Binder):** Er fügt die einzeln übersetzten Dateien (Objektdateien) und die benutzten Bibliotheken zu einem ausführbaren Programm
+zusammen. Ablauf bei C: Quelldateien → Compiler → Objektdateien → **Linker** → Programm.
+⚠️ **Typische Falle:** Meldet der Compiler keinen Fehler, entsteht aber trotzdem kein Programm, sucht man beim Linker: Oft fehlt eine Bibliothek.
+
 ### Prozedurale und objektorientierte Programmierung
 
-**Prozedural (Imperativ):**
+**Prozedural (eine Form der imperativen, also anweisenden Programmierung):**
 - Ablauf: Schritt-für-Schritt-Anweisungen
 - Fokus: **Wie** soll es getan werden? Der Ablauf steht im Mittelpunkt. (HOW)
 - Beispiele: C, Pascal, Bash, Fortran
@@ -884,12 +939,15 @@ Wenn Mitarbeiter von extern (z. B. öffentliches WLAN, Homeoffice) sich sicher i
 | **Char (char)** | 8/16 Bit | einzelnes Zeichen | 'A', '5' |
 | **String** | Variabel | Text beliebiger Länge | "Hallo Welt" |
 
+⚠️ **Typische Fallen:** Ein `int` speichert keine Nachkommastellen: Beim Umwandeln und bei der Ganzzahldivision fallen sie weg. `float` und `double` speichern viele Dezimalbrüche nur angenähert, für
+Geldbeträge nimmt man darum lieber einen Dezimaltyp (C#: `decimal`, Java: `BigDecimal`). `'5'` ist ein Zeichen und `"5"` ein Text, mit beiden rechnet man nicht wie mit der Zahl 5.
+
 ### Datenstrukturen
 
 - **Array:** Feste Größe, gleiche Datentypen, Index 0..n-1
   ```
   int zahlen[5] = {10, 20, 30, 40, 50};
-  zahlen[2] = 30  // Index 2
+  zahlen[2]       // liefert 30, das dritte Element (Index 0, 1, 2)
   ```
 
 - **Liste (dynamisch):** Variable Größe, auch unterschiedliche Datentypen
@@ -923,6 +981,7 @@ switch (variable) {
         // Standardfall
 }
 ```
+`break` beendet den Fall. Fehlt es, laufen in C und Java auch die folgenden Fälle mit. `default` gilt, wenn kein Fall passt.
 
 #### Schleifen (for, while, do-while)
 
@@ -952,7 +1011,7 @@ class Auto {
     // Attribute (Sichtbarkeit)
     public String farbe;      // Öffentlich
     private int baujahr;      // Privat
-    protected int ps;         // Geschützt (nur Subklassen)
+    protected int ps;         // Geschützt (Subklassen, in Java auch dasselbe Paket)
     
     // Methoden
     public void fahren() {
@@ -968,7 +1027,7 @@ class Auto {
 **Sichtbarkeit:**
 - `public (+)`: Von überall sichtbar und nutzbar
 - `private (-)`: Nur innerhalb der Klasse
-- `protected (#)`: Innerhalb der Klasse und Subklassen
+- `protected (#)`: Innerhalb der Klasse und ihrer Subklassen (abgeleitete Klassen); in Java zusätzlich im selben Paket
 
 ### Bibliotheken und Frameworks
 
@@ -985,11 +1044,12 @@ class Auto {
 
 - **Formale Fehler (Syntaxfehler):** Falsche Grammatik, Compiler/Interpreter erkennt sie
 - **Inhaltliche Fehler (Logikfehler):** Programm läuft, aber liefert falsche Ergebnisse
+- **Laufzeitfehler:** Das Programm startet, bricht aber bei bestimmten Werten ab (z. B. Division durch 0)
   
 **Debugging-Methoden:**
 - Print-Statements (Variablen ausgeben)
-- Debugger (Breakpoints, Step-Into, Watch-Variablen)
-- Unit-Tests
+- Debugger: an Haltepunkten (Breakpoints) anhalten, Zeile für Zeile weitergehen (Step-Over) oder in eine aufgerufene Funktion hineinspringen (Step-Into), Variablen beobachten (Watch)
+- Unit-Tests (automatische Tests einzelner Funktionen)
 
 **Fehler vermeiden und finden:**
 - **Sprechende Bezeichner:** Variablen und Funktionen nach ihrer Aufgabe benennen (`anzahlBestellungen` statt `x`) – so fallen Logikfehler beim Lesen auf.
@@ -1101,7 +1161,7 @@ max.info();
 
 **Compiler (Java):**
 1. Quellcode → `javac` → Bytecode (.class)
-2. JVM führt Bytecode aus (plattformunabhängig)
+2. Die JVM (Java Virtual Machine) führt den Bytecode aus und übersetzt häufig genutzte Teile dabei in Maschinencode (JIT). Der Bytecode ist plattformunabhängig, Java ist also eine Mischform
 3. Schnell, aber Kompilierzeit
 
 **Interpreter (Python):**
@@ -1124,7 +1184,7 @@ max.info();
 
 ### Selbsttest
 
-**Frage 1:** Welche Schleife läuft mindestens 1x aus?
+**Frage 1:** Welche Schleife wird mindestens einmal durchlaufen?
 <details>
 <summary>Lösung anzeigen</summary>
 Die do-while-Schleife (fußgesteuert), da die Bedingung erst nach der Ausführung geprüft wird.
@@ -1173,6 +1233,8 @@ ENDE FÜR
 ```
 
 ### Struktogramm und Programmablaufplan
+
+> **Nicht AP1:** Struktogramm und PAP sind im Prüfungskatalog (2. Auflage) gestrichen. Für die AP1 zählen Pseudocode und UML.
 
 Beides sind **grafische Darstellungen eines Algorithmus** — der Unterschied liegt in der Form,
 nicht im Inhalt.
@@ -1259,10 +1321,11 @@ darstellen — genau das ist der Zweck: es erzwingt strukturierte Programmierung
   verbunden (Implementierung) — im Unterschied zur durchgezogenen Linie bei der Vererbung.
 
 **Beziehungen:**
-- **Vererbung (Generalisierung):** Leere Pfeilspitze nach oben (z. B. Auto → Fahrzeug)
+- **Vererbung (Generalisierung):** Durchgezogene Linie mit leerer Pfeilspitze, die auf die Oberklasse zeigt (z. B. Auto → Fahrzeug)
 - **Assoziation:** Verbindungslinie (z. B. Fahrer —— Auto), ggf. mit Pfeil für Navigationsrichtung; Multiplizitäten an den Enden (1, *, 0..1)
-- **Komposition:** Volle Raute (z. B. Haus ◆ Zimmer, starke Abhängigkeit)
-- **Aggregation:** Leere Raute (z. B. Team ◇ Spieler, schwache Abhängigkeit)
+- **Komposition:** Volle Raute (z. B. Haus ◆ Zimmer, starke Abhängigkeit: ohne Haus kein Zimmer)
+- **Aggregation:** Leere Raute (z. B. Team ◇ Spieler, schwache Abhängigkeit: der Spieler bleibt, wenn sich das Team auflöst)
+- ⚠️ **Typische Falle:** Die Raute sitzt immer am **Ganzen** (Haus, Team), nie am Teil.
 
 **Multiplizitäten:**
 - `1` genau eine
@@ -1273,24 +1336,16 @@ darstellen — genau das ist der Zweck: es erzwingt strukturierte Programmierung
 **Beispiel: E-Commerce-Klassen**
 
 ```
-       +-------+
-       |Product|
-       +-------+
-         ^  |
-         |  | kauft (0..*)
-         |  |
-      +--+--+----+
-      |  Order   |
-      +----------+
-      | - orderId|
-      | - date   |
-      +----------+
-         ^ (1)
-         | erstellt von
-      +-----+
-      |User |
-      +-----+
++------+ 1  erstellt  0..* +-----------+ 0..*  enthält  1..* +---------+
+| User |-------------------| Order     |---------------------| Product |
++------+                   +-----------+                     +---------+
+                           | - orderId |
+                           | - date    |
+                           +-----------+
 ```
+So liest man es: Ein User erstellt keine oder viele Orders, jede Order gehört zu genau einem User. Eine Order enthält mindestens ein
+Product, ein Product kann in keiner oder in vielen Orders stehen. ⚠️ Die Zahl liest man am
+anderen Ende: Wie viele Products gehören zu **einer** Order? Die Antwort (1..*) steht beim Product.
 
 #### Aktivitätsdiagramm
 
@@ -1301,7 +1356,8 @@ darstellen — genau das ist der Zweck: es erzwingt strukturierte Programmierung
 - **Endknoten:** ausgefüllter Kreis in einem Ring (◉)
 - **Aktion:** Rechteck mit abgerundeten Ecken
 - **Entscheidung/Verzweigung:** Raute
-- **Parallele Abläufe:** Dicke Balken (Synchronisierung)
+- **Parallele Abläufe:** Dicke Balken (Synchronisierung); am ersten Balken teilt sich der Ablauf, am zweiten wartet er auf alle Teile
+- ⚠️ **Typische Falle:** Hinter der Raute läuft nur **ein** Weg, hinter dem Balken laufen **alle** Wege. An den Ausgängen der Raute steht die Bedingung in eckigen Klammern.
 
 **Beispiel: Bestellprozess**
 
@@ -1309,18 +1365,18 @@ darstellen — genau das ist der Zweck: es erzwingt strukturierte Programmierung
           ●
           |
           v
-    [Artikel auswählen]
+    (Artikel auswählen)
           |
           v
        Raute (Zahlungsart?)
        /              \
-   (online)        (Lastschrift)
+   [online]        [Lastschrift]
      /                  \
     v                    v
-[Kreditkarte]      [Kontoinfo]
+(Kreditkarte)      (Kontoinfo)
     \                  /
      v                v
- [Bestellung verarbeiten]
+ (Bestellung verarbeiten)
     |
     v
    ◉
@@ -1399,6 +1455,9 @@ Der Schreibtischtest wird meist an einer **Zählschleife** (FÜR-Schleife) gefü
 Durchläufe steht vorher fest, deshalb lässt sich jede Zeile der Tabelle nachvollziehen. Bei
 verschachtelten oder bedingungsgesteuerten Schleifen wird jede Wiederholung einzeln eingetragen.
 
+⚠️ **Typische Fallen:** mit dem alten statt dem neuen Wert weiterrechnen · den letzten Durchlauf vergessen (`BIS n` schließt n ein) · eine
+Ausgabe **vor** der Änderung mit dem Wert **danach** eintragen. Immer Zeile für Zeile in der Reihenfolge des Codes arbeiten.
+
 **Pseudocode-Programm:**
 
 ```
@@ -1447,17 +1506,16 @@ Ausgabe: "Finale Summe: " + Summe
 ### Praxisbeispiel 2: Klassendiagramm für Bibliothek
 
 ```
-+---------+        +---------+
-| Benutzer|--------|  Buch   |
-+---------+        +---------+
-| - id    |        | - isbn  |
-| - name  | borgt  | - titel |
-+---------+ -----> +---------+
-                   | - autor |
-                   | - jahr  |
-                   +---------+
-     (0..*)          (1..*)
++----------+ 0..*   leiht   0..* +---------+
+| Benutzer |---------------------|  Buch   |
++----------+                     +---------+
+| - id     |                     | - isbn  |
+| - name   |                     | - titel |
++----------+                     | - autor |
+                                 | - jahr  |
+                                 +---------+
 ```
+Ein Benutzer kann keine oder viele Bücher leihen, ein Buch wird nacheinander von keinem oder vielen Benutzern geliehen.
 
 ### Typische IHK-Aufgabenstellungen
 
@@ -1498,7 +1556,9 @@ Mit dicken Balken (Synchronisierungsbalken) oben und unten. Sie teilen den Fluss
 
 ## 4.8 Grundlagen relationaler Datenbanken {#48-datenbanken}
 
-**Einordnung:** Verständnis von Datenmodellierung für Anwendungssysteme. Taxonomiestufe: Verstehen und Anwenden. Mittlere Prüfungsrelevanz (AP2 behandelt SQL und Normalformen).
+**Einordnung:** Verständnis von Datenmodellierung für Anwendungssysteme. Taxonomiestufe: Verstehen und Anwenden.
+
+> **Nur AP2:** Der ganze Abschnitt 4.8 (ER-Modell, Schlüssel, Normalformen, SQL) zählt nicht für die AP1. Wer nur für die AP1 lernt, kann ihn überspringen.
 
 ### ER-Modell (Entity-Relationship-Modell)
 
@@ -1652,6 +1712,8 @@ WHERE Auftrag.Datum >= '2026-01-01';
 
 ### Typische IHK-Aufgabenstellungen
 
+(Alle nur AP2.)
+
 - Erstellen Sie ein ER-Modell für ein Flugverwaltungssystem (Flughafen, Flugzeug, Flug, Passagier).
 - Unterscheiden Sie die Kardinalitäten 1:1, 1:n und m:n mit je einem Beispiel.
 - Erklären Sie, warum m:n-Beziehungen durch eine Zwischentabelle aufgelöst werden.
@@ -1660,7 +1722,7 @@ WHERE Auftrag.Datum >= '2026-01-01';
 ### Merksätze
 
 - **1:1 = eindeutig, 1:n = hierarchisch, m:n = flexibel (Zwischentabelle)**
-- **ER vor SQL:** Modell erst konzeptionell — SQL kommt erst in der AP2
+- **ER vor SQL:** Erst das Modell entwerfen, dann die Tabellen anlegen und abfragen (beides AP2)
 
 ### Selbsttest
 
@@ -1696,12 +1758,12 @@ Dieses Modul hat die acht zentralen Themen des Fragenkomplexes 04 der IHK AP1 Sy
 - ✓ Installation, Konfiguration, Netzwerk (4.5)
 - ✓ Programmiersprachen kennen und einordnen (4.6)
 - ✓ Programmierwerkzeuge: Pseudocode, UML, Schreibtischtest (4.7)
-- ✓ Grundlagen relationaler Datenbanken: ER-Modelle (4.8)
+- ✓ Grundlagen relationaler Datenbanken: ER-Modelle (4.8, nur AP2)
 
 **Vorbereitung auf die Prüfung:**
 - Üben Sie Schreibtischtests und UML-Diagramme
 - Lernen Sie DHCP-DORA-Ablauf auswendig
 - Merken Sie sich RFC-1918-Bereiche und IPv6-Grundlagen
-- Erstellen Sie ER-Modelle für verschiedene Szenarien
+- Nur für die AP2: Erstellen Sie ER-Modelle für verschiedene Szenarien
 
 **Viel Erfolg bei der IHK-Prüfung!**
