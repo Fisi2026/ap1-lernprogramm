@@ -28,7 +28,7 @@ Unklares kommt nach `offen.md`, dann weiter.
 
 `lauf.py start` weist die Spur zu, alle weiteren Befehle kennen sie. Wo unten „`stand.txt`“ steht, ist die Datei der eigenen Spur gemeint; Stand- und Sperrdateien der
 anderen Spuren nie von Hand ändern. Abhängigkeiten kennt `lauf.py` (`BRAUCHT`), darum kann es Pakete überspringen. Druckt es „MITCOMMITTEN“, alle drei Stand-Dateien zusammen committen. Meldet es „NICHTS FREI“, den Lauf sauber beenden.
-Damit sich die Spuren nicht stören: `v2/`, `BERICHT.md`, Sollwerte und alles unter `neu/src` ändert nur Spur C. Braucht ein Paket aus A oder B dort etwas, kommt es als
+Damit sich die Spuren nicht stören: `v2/`, `BERICHT.md`, Sollwerte in `check.sh` und alles unter `neu/src` ändert nur Spur C. Braucht ein Paket aus A oder B dort etwas, kommt es als
 Zeile nach `fuer_c.md`; jedes Kontroll-Paket arbeitet diese Liste ab. In Pool- und Kursdateien nur die Zeilen des eigenen Pakets ändern, nie eine Datei neu formatieren
 oder umsortieren. **Erzeugte Dateien** (`neu/src/kern/tabellen/`, `neu/src/server/fragen-ids.ts`) erzeugen A und B nie; das macht jedes Kontroll-Paket (Abschnitt 5).
 Gelöschte oder neue Fragen, die in `neu/src` oder `pool/sets/` namentlich stehen, nach `fuer_c.md`. Bricht die eigene Prüfung an fremder Arbeit, nicht reparieren, sondern in `fuer_c.md` eintragen und weitermachen, solange `pruef_push.sh` grün ist.
@@ -51,6 +51,9 @@ Gelöschte oder neue Fragen, die in `neu/src` oder `pool/sets/` namentlich stehe
 `bash tools/gitc.sh commit -F <datei>` (Nachricht endet mit `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`), dann
 `bash $D/hoch.sh`. Es fährt `pruef_push.sh` (Rot erst beheben), pusht und holt die Arbeit der anderen Spuren dazu, wenn sie schneller war. „Pushen“ heißt überall
 dieses Skript. rc 3: eigene Arbeit verwerfen, beenden. rc 4: `git rebase origin/pruefung/2026-12` von Hand, beide Änderungen erhalten, betroffene Fragen neu lesen, dann nochmal.
+rc 5: `git reset --hard origin/pruefung/2026-12`, `naechstes` neu aufrufen; darum `fertig` immer pushen, bevor `naechstes` läuft. rc 1 „nicht committet“: neue Berichte und Dateien
+mit adden, Hilfsdateien löschen. **Rot erst nach dem Zusammenführen** behebt der Lauf, der pushen will, auch wenn fremde Arbeit beteiligt ist (häufig: Obergrenzen in
+`tests/test_didaktik.js` auf den gemeinsamen Ist-Wert nachziehen, nie anheben).
 `gitc.sh push` gilt hier nicht: Es verlangt den vollen Prüflauf und legt einen PR auf main an. Nie `--force`.
 Bricht ein Lauf am Limit ab, ist nur das laufende Paket verloren.
 
@@ -85,7 +88,7 @@ Jede Frage vollständig lesen: `node tools/pool_query.js` bzw. den Block aus der
   Beleg schreiben. Findet sich keine, steht dort „angenommen“, und die Frage kommt zusätzlich nach `offen.md`.
 - Gleiche ID behalten, Typ nicht ändern. Löschen nur mit `tools/frage_loeschen.py` und nur, wenn eine bessere Frage dasselbe Lernziel deckt;
   im Zweifel stehen lassen und nach `offen.md`.
-- Neue Fragen: für Lücken aus L-KAT und in den Paketen RT, ZF, E, G, PS, NEU, höchstens 10 je Paket, Zahlen und Firma eigen, nach den Pool-Regeln.
+- Neue Fragen: für Lücken aus L-KAT und in den Paketen RT, ZF, E, G, PS, NEU, höchstens 10 je Paket (ZF1: 15), Zahlen und Firma eigen, nach den Pool-Regeln.
 - Nach Pool-Änderungen `node tools/validate_pool.js` und die betroffene Suite (`bash tools/suite.sh <name>`).
 - Eine Fehlerart, die mehr als einmal vorkommt, als Zeile in `lehren.md` und poolweit nachsuchen.
 
@@ -94,7 +97,8 @@ vorher und nachher (je höchstens 200 Zeichen), Grund, Beleg. `bewertung` = Punk
 (`03_….md`, auch Kurzseiten mit ihrer Kursnummer). Danach sieht der Nutzer durch – ohne Zeile keine Änderung.
 
 ## 4. Lehrtext und App
-- Lehrtext: abschnittsweise lesen; Fachfehler, Veraltetes und Widersprüche zu den Fragen mit Beleg berichtigen, sonst nichts umschreiben.
+- Lehrtext: abschnittsweise lesen; Fachfehler, Veraltetes und Widersprüche zu den Fragen mit Beleg berichtigen, sonst nichts umschreiben. L01–L08 dürfen zusätzlich
+  Fachwörter erklären, lange Sätze teilen, Zwischenschritte und Warnkästen ergänzen; die Aussage bleibt gleich, nichts Richtiges fällt weg, je Änderung eine Zeile `kurs`.
 - App-Fehler: erst nachstellen, dann ein Test, der rot ist, dann beheben. Aussehen: Bild vorher und nachher im Browser ansehen
   (hell, dunkel, 390 und 1280 px), nur im bestehenden Stil verbessern, keine neuen Farben, Schriften oder Abhängigkeiten.
 - **Für alle Pakete:** `.github/`, `check.sh`, `tools/hooks/` und `tools/gitc.sh` nie ändern, nur messen und vorschlagen (auch X17, PR1, RG1; neue Prüfregeln als
@@ -158,13 +162,19 @@ Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwar
   390 px prüfen, Bild vorher und nachher ansehen, je Funktion Art `app` in `aenderungen.txt`.
 - **DL1** umfasst auch die Bewertung (Feld `punkteliste*`, `schluesselbegriffe*`, `akzeptiert`): eine richtige Antwort in eigenen Worten muss Punkte bekommen.
 - **DL, ST:** Subagent bekommt nur Frage und Antwortmöglichkeiten, nicht Lösung und Erklärung. Abweichung: selbst klären, Ergebnis nach `zweitpruefung.txt`.
-  ST zieht mit festem Startwert aus Fragen ohne Eintrag in `aenderungen.txt` und nennt die Fehlerquote; erst nach ST4 über alle 200 Fragen auswerten.
+  ST1 zieht alle 200 IDs auf einmal (Startwert 2026, Fragen ohne Eintrag in `aenderungen.txt`) nach `stichprobe.txt`;
+  jedes ST-Paket prüft die nächsten 50 daraus. Fehlerquote nennen; erst nach ST4 über alle 200 Fragen auswerten.
   Nur Module mit mindestens 3 echten Fehlern und über 4 % kommen als neue F-Pakete (ab `F113`, je 30 IDs) in die eigene Stand-Datei direkt nach ST4.
 - **BW1, BR6:** Testsatz wie in B2 mit anderen Fragen. Eine Änderung an der Bewertung gilt nur, wenn auf beiden Testsätzen
   „zu Unrecht anerkannt“ oder „zu Unrecht abgelehnt“ sinkt und keiner der beiden Werte steigt; sonst
   zurücknehmen und das Ergebnis berichten.
 - **TI:** Der Tipp nennt den Denkweg oder die Formel, nie die Lösung oder ein Wort, das nur in der richtigen Antwort steht. Höchstens 160 Zeichen.
   In Simulation und Prüfungssatz gibt es keine Tipps.
+- **Ablage:** Kurzseiten `kurz/kurz_01.md` bis `kurz_08.md`, Formelsammlung `kurz/kurz_99_formeln.md`, Prüfungstag `kurz/kurz_99_pruefungstag.md`; nie `0X_*.md` im
+  Wurzelordner (bricht `build_kurs.py`). In `aenderungen.txt` steht der Dateiname in ID. Ein Z-Paket „Kursdatei NN“ prüft auch `kurz/kurz_NN*`.
+- **AB1:** Neue Glossar- und Abkürzungseinträge deckt die Auswahl des Nutzers vom 22.12.2026 („Alle Abkürzungen und Fachbegriffe sammeln, einheitlich erklären“); sie stehen in der Freigabe.
+- **GW1:** Sollanteile mit Quelle zuerst festhalten, vorher und nachher je 1.000 Ziehungen messen. Nur übernehmen, wenn die Abweichung sinkt und kein Thema ausfällt;
+  die M08-Abweichung (`regeln/pool.md` Abschnitt 7) bleibt.
 - **L, KS, BSP:** nichts Richtiges kürzen, Überschriften und Verweisziele behalten, Beispiele nachrechnen.
 - **PS:** vorhandene Fragen und Fälle zusammenstellen, höchstens ein Drittel neu; neue einzeln in `offen.md`, weil der Nutzer sie freigibt.
 - **FS1:** eine Datei ohne fremde Quellen: geänderte Lösungen, neue und gelöschte Fragen, neue Fälle und Prüfungssätze, Uneiniges, Typvorschläge; je Eintrag
@@ -202,7 +212,8 @@ Grenze offen nennen: Testantworten und Prüferurteile stammen von einer KI, nich
   oder Geheimnisse ändern, nur vorschlagen. Offene Lücken nie öffentlich beschreiben (Abschnitt 2).
 - **CK1–CK3, WK1:** kürzer nur, wenn es zugleich klarer ist. Gleiche Funktion: alle Tests vorher und nachher grün, kein Test gelöscht oder abgeschwächt (Ausnahme nur TA1), Bündel nicht
   größer. Schrittweise, je Schritt ein Commit. Kalibrierte Werte und Kommentare mit Begründung bleiben. Bericht: Zeilen vorher und nachher, was bewusst blieb.
-- **SE:** Subagent schätzt nur nach dem Fragetext, ohne die alte Stufe. TI überspringt Fragen, die danach unter Stufe 3 liegen, und nimmt neu hinzugekommene mit.
+- **SE:** Subagent schätzt nur nach dem Fragetext, ohne die alte Stufe. TI überspringt Fragen, die danach unter Stufe 3 liegen. TI1–TI19 bearbeiten nur ihre Liste;
+  alle übrigen Fragen ab Stufe 3 ohne Tipp nimmt TI20.
 - **PR1** steht vor allen neuen Fragen: N, RT, ZF, E, G und PS müssen das Werkzeug bestehen.
 - **LG1:** `origin/main` in einen Wegwerf-Zweig ohne Push einmischen, Konflikte beschreiben, vollen Prüflauf fahren, Lernstand der Live-Fassung laden, Rückweg proben.
   `livegang.md`: Schritte für die Leitung samt Rückweg. Kein Merge auf den Sammelzweig, kein Livegang.
@@ -224,7 +235,7 @@ es durch einfacheren Aufbau, nicht durch Suchen nach Kopien. Keine Zielzahl: „
   Verlauf nicht umschreiben. Ein echter Schlüssel ist eine Sofortmeldung ohne Einzelheiten.
 - **EF1:** 15 Fehler in Fragen, 15 im Code, von einem Subagenten gewählt, den die Prüfer nicht kennen. Kopie außerhalb des Arbeitsbaums, nie committen oder pushen. Nicht Stryker.
   Je Lücke eine Prüfregel ergänzen oder die Grenze im Bericht nennen.
-- **EP1, EP2, EV1:** nach `endpruefung.md`, je Punkt Ergebnis und Bild (Bilder nicht ins Repo). EV1 baut `origin/main` lokal; Abweichungen ohne Eintrag in `aenderungen.txt` klären.
+- **EP1, EP2, EV1:** vorher lokal `build_kurs.py`, `build_spick.py` und den Bau laufen lassen, in Spur B das Erzeugte nicht committen (verwerfen). Nach `endpruefung.md`, je Punkt Ergebnis und Bild (Bilder nicht ins Repo). EV1 baut `origin/main` lokal; Abweichungen ohne Eintrag in `aenderungen.txt` klären.
 - **EA1–EA4:** drei frische Prüfer mit getrenntem Kontext, sie bekommen weder Berichte noch Begründungen. Uneiniges nach `offen.md`.
 - **LG1 zusätzlich:** Livegang in mehreren kleinen Schritten mit Rückweg je Schritt, dazu eine Checkliste für die ersten sieben Tage: was ansehen, ab wann zurück.
 - **FS1 zusätzlich:** oben Ampel je Bereich mit Beleg und eine Empfehlung: live, erst nachbessern oder nicht. Rot bei offenem Fachfehler, offener Lücke, rotem Test oder verlorenem Lernstand.

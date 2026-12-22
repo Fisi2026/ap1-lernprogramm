@@ -21,6 +21,7 @@ import os
 import re
 import sys
 import tempfile
+import uuid
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 MERKER = os.path.join(tempfile.gettempdir(), "pruefung_spur")   # welche Spur dieser Lauf hat (nicht im Repo)
@@ -43,12 +44,14 @@ BRAUCHT = {
     "RG1": ["CR2", "CR3", "SI1", "CK1", "CK2", "CK3"],
     "KX2": ["PT1", "SE4"], "K7": ["T05", "P08"], "KX3": ["G3", "E1"], "KX4": ["TI"], "DO1": ["TI", "PS3"], "KX7": ["TI", "R3", "V1", "PS3", "FE1", "AB1", "DO1", "PA1", "BR9"],
     "EF1": ["KE1"], "EA1": ["EF1"], "EA2": ["EF1"], "EA3": ["EF1"], "EA4": ["EF1"], "DL1": ["EA3"], "EP1": ["EA1", "EA2", "EA3", "EA4", "DL1"],
-    "EP2": ["EA1", "EA2", "EA3", "EA4", "DL1"], "EV1": ["EA1", "EA2", "EA3", "EA4", "DL1"], "LG1": ["EP1", "EP2", "EV1"], "FS1": ["LG1"], "X19": ["FS1"],
+    "EP2": ["EA1", "EA2", "EA3", "EA4", "DL1"], "EV1": ["EA1", "EA2", "EA3", "EA4", "DL1"], "KE2": ["EP1", "EP2", "EV1"], "LG1": ["KE2"], "FE1": ["UE2"], "FS1": ["LG1"], "X19": ["FS1"],
 }
 BRAUCHT.update({f"P{i:02d}": ["BR6"] for i in range(1, 9)})
 BRAUCHT.update({f"TI{i}": ["TI0", "SE4", "P08", "T05"] for i in range(1, 21)})
 BRAUCHT.update({p: ["KR0", "GV1", "CR1", "CR2", "CR3"] for p in ("CK1", "CK2", "CK3", "WK1", "TA1")})
 BRAUCHT["TI20"] = BRAUCHT["TI20"] + ["PS3", "FE1"]
+ARTEN = ("loesung", "bewertung", "text", "neu", "geloescht", "verweis", "tippfehler", "tipp", "stufe", "kurs", "app", "aussehen", "regel")
+FRAGE = re.compile(r"M\d\d-\d+|FALL-\d+[a-z]?")
 STATUS = ("offen", "fertig", "klemmt", "verschoben")
 Z_NR = re.compile(r"Z\d")
 
@@ -126,12 +129,12 @@ def frei_von(p, alle):
 
 
 def klemme(z):
-    """Pakete nach zu vielen Versuchen auf klemmt; KZ0, KE1, LG1, FS1, X19 bekommen genau einen zweiten Anlauf. True = etwas geaendert."""
+    """Pakete nach zu vielen Versuchen auf klemmt; KZ0, KE1, KE2, LG1, FS1, X19 bekommen genau einen zweiten Anlauf. True = etwas geaendert."""
     neu = False
     for x in z[1:]:
         if x[2] == "offen" and int(x[3]) >= VERSUCHE:
             neu = True
-            if stamm(x[0]) in ("KZ0", "KE1") + LETZTE and x[5] != "zweiter Anlauf":
+            if stamm(x[0]) in ("KZ0", "KE1", "KE2") + LETZTE and x[5] != "zweiter Anlauf":
                 x[3], x[5] = str(VERSUCHE - 2), "zweiter Anlauf"
             else:
                 x[2] = "klemmt"
@@ -155,12 +158,21 @@ def lage(jetzt, eigene=None):
     return z, neu
 
 
-def kursdatei(s):
-    """'Kursdatei 06', 'KURS-08', '03_Netz.md', 'Spickzettel' -> '06', '08', '03', '99'; sonst None"""
-    if "spickzettel" in s.lower():
-        return "99"
-    m = re.search(r"(?<!\d)(0[1-8]|99)(?!\d)", s)
-    return m.group(1) if m else None
+def kursdateien(s):
+    """'Kursdatei 06', 'KURS-08', '03_Netz.md', 'kurz/kurz_01.md, kurz/kurz_02.md', 'Spickzettel' -> Kursnummern; [] = keine"""
+    n = re.findall(r"(?<!\d)(0[1-8]|99)(?!\d)", s)
+    return sorted(set(n + (["99"] if "spickzettel" in s.lower() else [])))
+
+
+def zeile_unklar(x):
+    """Grund, warum eine Zeile aus aenderungen.txt in der Zweitpruefung verloren ginge; '' = in Ordnung"""
+    if len(x) < 5:
+        return "zu wenige Spalten"
+    if x[3] not in ARTEN:
+        return f"Art '{x[3]}' unbekannt"
+    if x[3] not in ("app", "aussehen", "regel") and not FRAGE.search(x[2]) and not kursdateien(x[2]):
+        return "weder Frage noch Kursnummer in Spalte ID"
+    return ""
 
 
 def zweitpakete(aend):
@@ -169,23 +181,21 @@ def zweitpakete(aend):
     for x in aend[1:]:
         if len(x) < 5:
             continue
-        for i in re.findall(r"M\d\d-\d+|FALL-\d+[a-z]?", x[2]):
+        for i in FRAGE.findall(x[2]):
             if x[3] == "geloescht":
                 weg.add(i)
             elif x[3] in ("tipp", "stufe") or x[4] in ("tipp", "schwierigkeit"):
                 art.setdefault(i, set()).add("klein")
             else:
                 art.setdefault(i, set()).add("bewertung" if re.match(r"punkteliste|schluesselbegriffe|akzeptiert", x[4]) else x[3])
-        if x[3] == "kurs":
-            k = kursdatei(x[2])
-            if k and k not in kurs:
-                kurs.append(k)
+        if x[3] not in ("app", "aussehen", "regel") and not FRAGE.search(x[2]):
+            kurs += [k for k in kursdateien(x[2]) if k not in kurs]
     ids = sorted(i for i in art if i not in weg)
     erst = [i for i in ids if art[i] & {"loesung", "neu", "bewertung"}]
     klein = [i for i in ids if art[i] == {"klein"}]
     rest = [i for i in ids if i not in set(erst) | set(klein)]
     teile = [l[k:k + n] for l, n in ((erst, 15), (rest, 15), (klein, 40)) for k in range(0, len(l), n)]
-    texte = ["Zweitpruefung: " + ",".join(t) for t in teile] + [f"Zweitpruefung Kursdatei {k}: geaenderte Abschnitte" for k in sorted(kurs)]
+    texte = ["Zweitpruefung: " + ",".join(t) for t in teile] + [f"Zweitpruefung Kursdatei {k} samt kurz/kurz_{k}*: geaenderte Abschnitte" for k in sorted(kurs)]
     neu = {"A": [], "B": [], "C": [["KZ0", "Kontrolle", "offen", "0", "voller check.sh samt Bau v2/, Rot beheben (Abschnitt 6)", "-"]]}
     for n, t in enumerate(texte):
         neu[SPUREN[n % 3]].append([f"Z{n + 1:03d}", "Zweitpruefung", "offen", "0", t, "-"])
@@ -281,10 +291,11 @@ def probe():
     kopf = [["x"] * 9]
     neu = zweitpakete(kopf + [["t", "p", f"M01-{i:03d}", "tipp" if i > 40 else "text", "tipp" if i > 40 else "frage"] for i in range(1, 101)]
                        + [["t", "p", "M02-001", "loesung", "optionen"], ["t", "p", "M01-001", "geloescht", "-"], ["t", "p", "03_Netz.md", "kurs", "-"], ["t", "p", "Kursdatei 06", "kurs", "6.1"],
-                          ["t", "p", "KURS-08", "kurs", "8.8"], ["t", "p", "Spickzettel", "kurs", "Modul 06"], ["t", "p", "M02-002", "text", "punkteliste.begriffe"]])
+                          ["t", "p", "KURS-08", "kurs", "8.8"], ["t", "p", "Spickzettel", "kurs", "Modul 06"], ["t", "p", "M02-002", "text", "punkteliste.begriffe"], ["t", "p", "Kurs 01 und 02", "tippfehler", "1.1"]])
     zz = [x for s in SPUREN for x in neu[s] if Z_NR.match(x[0])]
     pruef = [neu["C"][0][0] == "KZ0", "M02-001" in neu["A"][0][4], "M02-002" in neu["A"][0][4], sum(x[4].count("M0") for x in zz) == 101,
-             not any("M01-001" in x[4] for x in zz), sum("Kursdatei" in x[4] for x in zz) == 4]
+             not any("M01-001" in x[4] for x in zz), sum("Kursdatei" in x[4] for x in zz) == 6,
+             zeile_unklar(["t", "p", "M01-001", "gelöscht", "-"]) != "", zeile_unklar(["t", "p", "formel.md", "kurs", "-"]) != "", zeile_unklar(["t", "p", "x", "app", "-"]) == ""]
     falsch += [i for i, w in enumerate(pruef) if not w]
     k = [["x"] * 6, ["P01", "t", "offen", "5", "x", "-"], ["X19", "t", "offen", "5", "x", "-"], ["X19", "t", "offen", "5", "x", "zweiter Anlauf"]]
     falsch += [] if klemme(k) and [x[2] for x in k[1:]] == ["klemmt", "offen", "klemmt"] and k[2][3] == "3" else ["klemme"]
@@ -297,7 +308,7 @@ def probe():
         falsch += sorted({i for i in ids if ids.count(i) > 1})
         for n in list(STAND.values()) + ["schluss.txt"]:   # Format jeder Zeile
             falsch += [f"{n}: {x[0]}" for x in tabelle(n)[n != "schluss.txt":] if len(x) != 6 or not x[3].isdigit() or x[2] not in STATUS]
-        falsch += [f"Kursdatei unklar: {x[2]}" for x in tabelle("aenderungen.txt")[1:] if len(x) > 3 and x[3] == "kurs" and not kursdatei(x[2])]
+        falsch += [f"aenderungen.txt {x[1:3]}: {zeile_unklar(x)}" for x in tabelle("aenderungen.txt")[1:] if zeile_unklar(x)]
     print("PROBE", "OK" if not falsch else f"ROT {falsch}")
     return 1 if falsch else 0
 
@@ -319,11 +330,11 @@ def main(a):
         if not spur:
             print("NICHTS TUN:", grund)
             return 3
-        d = sperren[spur]
-        schreib(spur, {"konto": a[1], "puls": jetzt.isoformat(), "laeuft": True, "laeufe": d.get("laeufe", 0) + 1,
+        d, kennung = sperren[spur], uuid.uuid4().hex[:12]
+        schreib(spur, {"konto": a[1], "puls": jetzt.isoformat(), "laeuft": True, "laeufe": d.get("laeufe", 0) + 1, "kennung": kennung,
                        "letzte_meldung": d.get("letzte_meldung", "")})
         with open(MERKER, "w", encoding="utf-8") as f:
-            f.write(f"{spur} {d.get('laeufe', 0) + 1}")
+            f.write(f"{spur} {kennung}")
         print(f"ARBEITEN in Spur {spur} ({STAND[spur]}): Sperre committen, dann hoch.sh; Rueckgabewert 3 = ein anderer war schneller -> beenden")
         return 0
     if a == ["meins"]:
@@ -331,7 +342,11 @@ def main(a):
             return 0
         with open(MERKER, encoding="utf-8") as f:
             spur, nr = f.read().split()
-        return 0 if lies(spur).get("laeufe") == int(nr) else 3
+        return 0 if lies(spur).get("kennung") == nr else 3
+    if a == ["spur"]:
+        with open(MERKER, encoding="utf-8") as f:
+            print(f.read().split()[0])
+        return 0
     if not os.path.exists(MERKER):
         print("Erst 'start <konto>' aufrufen: Spur unbekannt")
         return 2
@@ -361,7 +376,10 @@ def main(a):
         if n is None:
             print("Paket nicht in dieser Spur")
             return 2
-        z.insert(n + 1, [a[1] + "b", z[n][1], "offen", "0", a[2].replace("\t", " ").replace("\n", " "), "-"])
+        neu, da = a[1] + "b", {x[0] for x in z}
+        while neu in da:
+            neu += "b"
+        z.insert(n + 1, [neu, z[n][1], "offen", "0", a[2].replace("\t", " ").replace("\n", " "), "-"])
         setze(spur, z)
         return 0
     if len(a) == 3 and a[0] == "fertig":
