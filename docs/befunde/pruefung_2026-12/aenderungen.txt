@@ -855,3 +855,4 @@ zeit	paket	id	art	feld	vorher	nachher	grund	beleg
 2026-12-22T11:19Z	U1	M03-971	geloescht	ganze Frage	vorhanden	gelöscht	Doppelt, M03-703 deckt dasselbe Lernziel	Nutzer-Entscheid 22.12.2026, AUFTRAG.md Abschnitt 8
 2026-12-22T11:19Z	U1	M03-973	geloescht	ganze Frage	vorhanden	gelöscht	Doppelt, M03-471 deckt dasselbe Lernziel	Nutzer-Entscheid 22.12.2026, AUFTRAG.md Abschnitt 8
 2026-12-22T11:22Z	U1	M03-117	text	musterloesung	(leicht abwärts, ca. 20 Grad unter Augenhöhe)	(nach unten geneigt; ASR A6: etwa 30–35°, älterer verbreiteter Wert: 15–20°)	Aktuelle Regel ASR A6 nennt 30–35°; bei der Gegenprüfung gefunden	https://vorschriften.bgn-branchenwissen.de/daten/tr/asr_a6/6.htm (6.3.2); Nutzer-Entscheid 22.12.2026
+2026-12-22T11:31Z	UP1	wrangler, playwright-core, jsdom	app	package.json, .tooling/package.json	4.173.1, 1.66.0, 31.2.0	4.176.0, 1.66.1, 31.3.0	Update-PRs 137 und 135 (Teil) nachgebildet	PR 135, PR 137; check.sh grün
