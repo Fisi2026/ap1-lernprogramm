@@ -5629,8 +5629,8 @@
     "schwierigkeit": 2,
     "frage": "Ein Betrieb hat einen Datenschutzbeauftragten benannt und fragt, ob damit auch die IT-Sicherheit abgedeckt ist. Wie unterscheiden sich die beiden Rollen?",
     "optionen": [
-      "Der Datenschutzbeauftragte verantwortet personenbezogene Daten nach DSGVO und BDSG, der IT-Sicherheitsbeauftragte die Informationssicherheit des Unternehmens",
-      "Der IT-Sicherheitsbeauftragte verantwortet personenbezogene Daten nach DSGVO und BDSG, der Datenschutzbeauftragte die Informationssicherheit",
+      "Der Datenschutzbeauftragte überwacht den Schutz personenbezogener Daten nach DSGVO und BDSG, der IT-Sicherheitsbeauftragte betreut die Informationssicherheit insgesamt",
+      "Der IT-Sicherheitsbeauftragte überwacht den Schutz personenbezogener Daten nach DSGVO und BDSG, der Datenschutzbeauftragte betreut die Informationssicherheit insgesamt",
       "Beide Rollen sind gesetzlich vorgeschrieben und müssen zwingend von derselben Person in Personalunion wahrgenommen werden",
       "Der Datenschutzbeauftragte ist stets freiwillig, der IT-Sicherheitsbeauftragte für jedes Unternehmen gesetzlich Pflicht"
     ],
@@ -5641,7 +5641,7 @@
       "Eine Personalunion ist möglich, aber nirgends vorgeschrieben – und der IT-Sicherheitsbeauftragte ist keine allgemeine Pflicht.",
       "Umgekehrt: die Benennung des Datenschutzbeauftragten ist unter den Voraussetzungen des Art. 37 DSGVO Pflicht."
     ],
-    "erklaerungKurz": "Der Datenschutzbeauftragte schützt personenbezogene Daten und stützt sich auf DSGVO und BDSG; der IT-Sicherheitsbeauftragte verantwortet die Informationssicherheit insgesamt und wird meist freiwillig benannt.",
+    "erklaerungKurz": "Der Datenschutzbeauftragte berät und überwacht beim Schutz personenbezogener Daten (DSGVO, BDSG); der IT-Sicherheitsbeauftragte betreut die Informationssicherheit insgesamt und wird meist freiwillig benannt.",
     "erklaerungLang": "Beide Rollen arbeiten zusammen, haben aber verschiedene Schutzgüter und verschiedene Grundlagen.\n• Datenschutzbeauftragter: Schutz personenbezogener Daten und Einhaltung von DSGVO und BDSG. Grundlage sind Art. 37 DSGVO und § 38 BDSG; unter den dort genannten Voraussetzungen ist die Benennung Pflicht.\n• IT-Sicherheitsbeauftragter: Informationssicherheit im Unternehmen insgesamt – Schutzziele, Richtlinien und Maßnahmen. Grundlage sind die Unternehmensverantwortung und die Empfehlungen des BSI; die Benennung ist meist freiwillig.\n• Abgrenzung im Kopf: Der Datenschutz fragt, WESSEN Daten geschützt werden, die Informationssicherheit fragt, WAS geschützt wird – auch Maschinen- und Betriebsdaten ohne jeden Personenbezug.\nMerke: Datenschutzbeauftragter für personenbezogene Daten, IT-Sicherheitsbeauftragter für die Informationssicherheit insgesamt.",
     "verweis": "Modul 06, Abschnitt 6.1 IT-Sicherheitsbeauftragter vs. Datenschutzbeauftragter"
   },
