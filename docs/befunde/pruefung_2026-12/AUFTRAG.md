@@ -28,7 +28,8 @@ Unklares kommt nach `offen.md`, dann weiter.
    `python3 $D/lauf.py fertig <paket> "<Ergebnis mit Zahlen>"`, `python3 $D/lauf.py puls`, committen, pushen.
    **Lebenszeichen:** Nach 75 Minuten ohne Puls hält der nächste Lauf diesen für tot und übernimmt. Bei jedem Paket über 30 Minuten (App, Code, Kontrolle,
    Endprüfung) deshalb mindestens alle 30 Minuten einen lauffähigen Zwischenstand oder nur `lauf.py puls` committen und pushen.
-5. Nächstes Paket, solange der Kontext unter etwa der Hälfte liegt. Danach `python3 $D/lauf.py frei`, committen, pushen, Sitzung beenden;
+5. Nächstes Paket, solange der Kontext unter etwa der Hälfte liegt. Danach erst `lauf.py meldung`, dann `python3 $D/lauf.py frei`,
+   beides zusammen committen, pushen, Sitzung beenden;
    der nächste stündliche Lauf macht weiter. Keine Wartezeiten, keine eigenen Zeitpläne, keine weiteren Sitzungen.
 
 **Commit und Push:** `bash $D/pruef_push.sh` muss rc 0 liefern (Rot erst beheben). Nur eigene Pfade adden,
@@ -40,8 +41,10 @@ arbeitet inzwischen ein anderer Lauf – eigene Arbeit verwerfen und beenden. Br
 **Meldung:** am Ende eines Laufs `python3 $D/lauf.py meldung`; bei JA `PushNotification` mit höchstens drei kurzen Sätzen: Pakete fertig von
 gesamt, Funde und Änderungen, was klemmt. Ausnahme sofort: ein Paket steht neu auf `klemmt` oder Push/Einrichtung scheitert.
 
-**Öffentlich:** Das Repo ist öffentlich. Keine Namen, Adressen, Rechnerpfade, keine wörtlichen Prüfungs- oder Buchtexte. Eine ausnutzbare Lücke
-(Pakete SI, CR, EA) wird behoben oder nur als „1 Fund, Einzelheiten in der Sitzung“ vermerkt; die Einzelheiten stehen in der letzten Nachricht des Laufs.
+**Öffentlich:** Das Repo ist öffentlich. Keine Namen, Adressen, Rechnerpfade, keine wörtlichen Prüfungs- oder Buchtexte. **Ausnutzbare Lücke** (Pakete SI, CR,
+EA und jedes andere): Steckt sie auch in `origin/main`, ist die Live-Seite noch offen. Dann weder Korrektur noch Test noch Beschreibung pushen, auch nicht in Commit,
+`funde/`, `aenderungen.txt` oder Handy-Nachricht. Auf dem Zweig steht nur „1 Fund, Einzelheiten in der Sitzung“; die Einzelheiten samt Korrektur stehen in der letzten
+Nachricht des Laufs, dazu sofort eine Handy-Nachricht „Sicherheitsfund, bitte Leitung fragen“. Diese Regel geht jeder Belegpflicht vor. Nur auf dem Zweig neu Entstandenes beheben.
 
 ## 3. Fragen prüfen (F, C, D, N)
 Jede Frage vollständig lesen: `node tools/pool_query.js` bzw. den Block aus der Pool-Datei. Zuerst selbst lösen, dann mit der Lösung vergleichen.
@@ -77,6 +80,8 @@ vorher und nachher (je höchstens 200 Zeichen), Grund, Beleg. Danach sieht der N
 - Lehrtext: abschnittsweise lesen; Fachfehler, Veraltetes und Widersprüche zu den Fragen mit Beleg berichtigen, sonst nichts umschreiben.
 - App-Fehler: erst nachstellen, dann ein Test, der rot ist, dann beheben. Aussehen: Bild vorher und nachher im Browser ansehen
   (hell, dunkel, 390 und 1280 px), nur im bestehenden Stil verbessern, keine neuen Farben, Schriften oder Abhängigkeiten.
+- **Für alle Pakete:** `.github/`, `check.sh`, `tools/hooks/` und `tools/gitc.sh` nie ändern, nur messen und vorschlagen (auch X17, PR1, RG1; neue Prüfregeln als
+  eigene Suite oder in vorhandenen Suiten). Sollwerte in `check.sh` nur nachziehen, wenn Abschnitt 5 es verlangt.
 - Mutationstest nie starten, Workflows nicht von Hand auslösen, GitHub-Issues und PRs nicht anlegen, ändern oder schließen.
 
 ## 5. Kontrolle (K)
@@ -86,20 +91,21 @@ eine Prüfregel nie abschwächen, damit sie grün wird. Ergebnis und Commit in `
 
 ## 6. Zweitprüfung und Schluss (ganz am Ende, Nutzer-Entscheid 22.12.2026)
 `BERICHT.md` wird bei jedem Kontroll-Paket nachgezogen, damit nie ein Bericht fehlt.
-**Beginn:** wenn in `stand.txt` kein Paket mehr offen ist, spätestens aber am 25.12.2026 um 12:00 UTC. Dann setzt `lauf.py naechstes` offene Pakete selbst
+**Beginn:** wenn in `stand.txt` kein Paket mehr offen ist, spätestens aber am 25.12.2026 um 00:00 UTC. Dann setzt `lauf.py naechstes` offene Pakete selbst
 auf `verschoben`; im Bericht nennen: Geprüfte Änderungen sind wichtiger als weitere.
 0. Zuerst ein Kontroll-Paket `KZ0` (Abschnitt 5), damit die Zweitprüfung auf einem grünen Stand beginnt.
 1. **Z-Pakete** anhängen, je 15 IDs (Fragen, bei denen nur der Tipp neu ist: je 40, geprüft wird nur der Tipp), Kennung `Z001` …: alle geänderten und neuen Fragen und Fälle aus `aenderungen.txt`, jede in ihrer letzten Fassung mit
    allen Feldern, auch Tipp, Rechenweg und Punkteliste. Reihenfolge: Art `loesung` und `neu` zuerst, dann der Rest. Danach geänderte Kursabschnitte,
-   je Kursdatei ein Paket. Alle 20 Pakete ein `K`-Paket. Der Prüfer sieht nur die Frage, nicht den alten Grund.
+   je Kursdatei ein Paket. Alle 20 Pakete ein Kontroll-Paket, Kennung `KZ1`, `KZ2` …, Thema `Kontrolle`. Der Prüfer sieht nur die Frage, nicht den alten Grund.
    Hier nur noch echte Fehler ändern (falsch, mehrdeutig, Lösung verraten, Bewertung lehnt Richtiges ab), nichts umformulieren. Jede Frage steht in
    höchstens einem Z-Paket; wird dabei etwas geändert, prüft es ein anderer Subagent im selben Paket gegen.
    Ergebnis je Frage in `zweitpruefung.txt`: ID, `bestaetigt` / `berichtigt` / `uneinig`, Grund.
 2. Sind alle Z fertig, den Inhalt von `schluss.txt` anhängen (dritter Blick, Endprüfung, Livegang-Probe, Freigabeseite, letzter Prüflauf; Abschnitt 11).
    Ab hier nur noch echte Fehler beheben. Jede Änderung prüft ein anderer Subagent im selben Paket gegen, danach laufen die betroffenen Suiten neu.
    Nach FS1 ändert sich keine Frage und kein Code mehr, außer X19 ist rot; dann Ampel und Freigabeseite nachziehen.
-   Ist am 26.12.2026 um 18:00 UTC noch etwas davon offen: `lauf.py` verschiebt den Rest und gibt nur noch LG1, FS1 und X19 aus. Die Ampel zeigt Verschobenes als Gelb.
-3. Eine leere Datei `SCHLUSS` anlegen und pushen. Danach beendet `lauf.py` jeden weiteren Lauf sofort.
+   Ist am 27.12.2026 um 00:00 UTC noch etwas davon offen: `lauf.py` verschiebt den Rest und gibt nur noch LG1, FS1 und X19 aus. Die Ampel zeigt Verschobenes als Gelb.
+3. Erst wenn LG1, FS1 und X19 auf `fertig` stehen, oder wenn `lauf.py naechstes` nach dem zweiten Anlauf nichts mehr ausgibt (dann im Bericht nennen, was
+   klemmt), eine leere Datei `SCHLUSS` anlegen und pushen. Danach beendet `lauf.py` jeden weiteren Lauf sofort.
 
 ## 7. Faire Bewertung offener Antworten (B, P; Nutzer-Auftrag 22.12.2026: „Bewertung zu streng“)
 Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwartete Schlagwort fehlt. Eine falsche bekommt sie weiterhin nicht.
@@ -134,8 +140,8 @@ Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwar
   schon gibt, und darauf aufbauen. Nur vorhandene Farben, Bausteine und Abhängigkeiten, alter Lernstand muss weiter ladbar sein (Test), Tastatur und
   390 px prüfen, Bild vorher und nachher ansehen, je Funktion Art `app` in `aenderungen.txt`.
 - **DL, ST:** Subagent bekommt nur Frage und Antwortmöglichkeiten, nicht Lösung und Erklärung. Abweichung: selbst klären, Ergebnis nach `zweitpruefung.txt`.
-  ST zieht mit festem Startwert aus Fragen ohne Eintrag in `aenderungen.txt` und nennt die Fehlerquote; in jedem Modul über 4 % kommen dessen übrige Fragen als neue
-  F-Pakete zu je 30 IDs direkt nach KX1 dazu, andere Module nicht.
+  ST zieht mit festem Startwert aus Fragen ohne Eintrag in `aenderungen.txt` und nennt die Fehlerquote; erst nach ST4 über alle 200 Fragen auswerten.
+  Nur Module mit mindestens 3 echten Fehlern und über 4 % kommen als neue F-Pakete (ab `F113`, je 30 IDs) direkt nach KX1 dazu.
 - **BW1, BR6:** Testsatz wie in B2 mit anderen Fragen. Eine Änderung an der Bewertung gilt nur, wenn auf beiden Testsätzen
   „zu Unrecht anerkannt“ oder „zu Unrecht abgelehnt“ sinkt und keiner der beiden Werte steigt; sonst
   zurücknehmen und das Ergebnis berichten.
@@ -181,7 +187,7 @@ Grenze offen nennen: Testantworten und Prüferurteile stammen von einer KI, nich
 - **PR1** steht vor allen neuen Fragen: N, RT, ZF, E, G und PS müssen das Werkzeug bestehen.
 - **LG1:** `origin/main` in einen Wegwerf-Zweig ohne Push einmischen, Konflikte beschreiben, vollen Prüflauf fahren, Lernstand der Live-Fassung laden, Rückweg proben.
   `livegang.md`: Schritte für die Leitung samt Rückweg. Kein Merge auf den Sammelzweig, kein Livegang.
-- **Umfang:** Schafft ein Lauf ein großes Paket nicht, teilt er es: Rest als neue Zeile direkt darunter (Kennung mit `b`), Fertiges sichern.
+- **Umfang:** Schafft ein Lauf ein großes Paket nicht, teilt er es: Rest als neue Zeile direkt darunter (Kennung mit angehängtem `b`, Thema gleich), Fertiges sichern.
 
 ## 11. Kürzen, Angriffsprobe und Endprüfung (Nutzer-Auftrag 22.12.2026)
 Gemessen am 22.12.: App 29.024, tools/ 25.288, Tests 36.958 Zeilen; wörtlich doppelt ist fast nichts (42, 48 und 34 gleiche Sechs-Zeilen-Fenster). Kürzer wird

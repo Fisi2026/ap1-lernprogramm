@@ -17,8 +17,8 @@ import sys
 HIER = os.path.dirname(os.path.abspath(__file__))
 SPERRE, STAND = os.path.join(HIER, "sperre.json"), os.path.join(HIER, "stand.txt")
 ENDE = "2026-12-27T06:00:00+00:00"   # Wochenlimit web.de setzt dann zurueck
-ZWEIT = "2026-12-25T12:00:00+00:00"  # ab hier nur noch Zweitpruefung und Schluss
-SPAET = "2026-12-26T18:00:00+00:00"  # ab hier nur noch LG1, FS1, X19
+ZWEIT = "2026-12-25T00:00:00+00:00"  # ab hier nur noch Zweitpruefung und Schluss
+SPAET = "2026-12-27T00:00:00+00:00"  # ab hier nur noch LG1, FS1, X19
 LAUF_MIN, KONTO_STD, VERSUCHE = 75, 7, 3
 
 
@@ -68,10 +68,10 @@ def fristen(z, schluss, jetzt):
     if jetzt >= zeit(SPAET):
         da = {x[0] for x in z}
         z = z + [x for x in schluss if x[0] in ende and x[0] not in da]
-        bleibt = lambda x: x[0] in ende
+        bleibt = lambda x: x[0].rstrip("b") in ende
     elif jetzt >= zeit(ZWEIT):
         namen = {x[0] for x in schluss} | {"KZ0"}
-        bleibt = lambda x: x[0] in namen or x[0][:1] == "Z" and x[0][1:2].isdigit() or x[1] == "Kontrolle" and x[0][:2] == "KZ"
+        bleibt = lambda x: x[0].rstrip("b") in namen or x[0][:1] == "Z" and x[0][1:2].isdigit() or x[1] == "Kontrolle" and x[0][:2] == "KZ"
     else:
         return z
     for x in z[1:]:
@@ -95,10 +95,10 @@ def probe():
         z = [["paket"] + ["x"] * 5] + [[i, "Kontrolle" if i[0] == "K" else "t", "offen", "0", "i", "-"] for i in ids]
         s = [[i, "t", "offen", "0", "i", "-"] for i in ("DL1", "EP1", "LG1", "FS1", "X19")]
         return [x[0] for x in fristen(z, s, zeit(tag))[1:] if x[2] == "offen"]
-    soll = [("2026-12-25T11:00:00+00:00", ["CK1", "ZT1"], ["CK1", "ZT1"]), ("2026-12-25T12:00:00+00:00", ["CK1", "ZT1", "ZF1", "KX7"], []),
-            ("2026-12-25T13:00:00+00:00", ["CK1", "KZ0", "Z001", "DL1"], ["KZ0", "Z001", "DL1"]),
-            ("2026-12-26T18:00:00+00:00", ["Z009", "DL1", "EP1"], ["LG1", "FS1", "X19"]),
-            ("2026-12-26T19:00:00+00:00", ["EP1", "LG1", "FS1", "X19"], ["LG1", "FS1", "X19"])]
+    soll = [("2026-12-24T23:00:00+00:00", ["CK1", "ZT1"], ["CK1", "ZT1"]), ("2026-12-25T00:00:00+00:00", ["CK1", "ZT1", "ZF1", "KX7"], []),
+            ("2026-12-25T13:00:00+00:00", ["CK1", "KZ0b", "KZ1", "Z001", "Z001b", "DL1b"], ["KZ0b", "KZ1", "Z001", "Z001b", "DL1b"]),
+            ("2026-12-27T00:00:00+00:00", ["Z009", "DL1", "EP1"], ["LG1", "FS1", "X19"]),
+            ("2026-12-27T01:00:00+00:00", ["EP1b", "LG1b", "FS1", "X19"], ["LG1b", "FS1", "X19", "LG1"])]
     falsch += [x for x in soll if fr(x[0], *x[1]) != x[2]]
     faelle += soll
     print(f"PROBE {'OK' if not falsch else 'ROT'} {len(faelle) - len(falsch)}/{len(faelle)}")
@@ -149,6 +149,12 @@ def main(a):
             setze(z)
             print("\t".join(x))
             return 0
+        for x in z[1:]:   # Schluss-Pakete bekommen genau einen zweiten Anlauf
+            if x[2] == "klemmt" and x[0].rstrip("b") in ("KZ0", "LG1", "FS1", "X19") and x[5] != "zweiter Anlauf":
+                x[2], x[3], x[5] = "offen", "1", "zweiter Anlauf"
+                setze(z)
+                print("\t".join(x))
+                return 0
         setze(z)
         print("KEIN PAKET OFFEN - weiter mit AUFTRAG.md Abschnitt 6 (Zweitpruefung, dann schluss.txt)")
         return 0

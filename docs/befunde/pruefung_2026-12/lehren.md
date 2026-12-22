@@ -13,7 +13,7 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **„nicht“ zählt in Mehrwort-Begriffen nicht mit** (B3): „erfüllt nicht“ trifft auch „erfüllt“. Verneinte Gedanken als feste Wortfolge oder mit eigenem Wort fassen („kein Angebot“).
 - **Etikett oder Zuordnung trägt das Wort der Lösung** (M01-960, M02-309): Klammerzusätze und Nachsätze in Etiketten, Paaren und Bildtexten gegeneinander lesen.
 - **„Bewerten Sie“ ohne Maßstab** (M01-965): Steht der Grenzwert nur in der Lösung, gehört er in die Frage.
-- **Einheit neben dem Feld, aber „7,15 Punkte“ gilt als falsch** (M02-535): Beim Rechenassistenten mit fester Lösungsliste zählt nur, was in der Liste steht. Für X05: Die übrigen Fälle stehen in `ALTLAST.einheit` (`bewertung.pool.test.ts`).
+- **Einheit neben dem Feld, aber „7,15 Punkte“ gilt als falsch** (M02-535): Beim Rechenassistenten mit fester Lösungsliste zählt nur, was in der Liste steht. Für BR4: Die übrigen Fälle stehen in `ALTLAST.einheit` (`bewertung.pool.test.ts`).
 - **Kursdatei geändert:** danach `python3 tools/build_kurs.py`, sonst ist `kurs.gleichheit.test.ts` rot (K1).
 - **Watt als „Stromverbrauch“** (M02-956, M03-007): Watt und Kilowatt sind Leistungsaufnahme, Verbrauch steht in kWh. Suchweg: `W Stromverbrauch|Stromverbrauch: \d+ W`, auch in den Kursdateien.
 - **Anklickbild ohne Zonen für alle gezeichneten Felder** (M03-051): Nicht anklickbare Felder verraten sich als falsch. Suchweg: Zahl der Kästen im Bild gegen Zahl der Zonen. Poolweit erledigt (F036, F101).
