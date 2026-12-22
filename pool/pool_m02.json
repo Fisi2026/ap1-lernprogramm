@@ -342,13 +342,13 @@
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
-      "Blogs haben oft private Bias; BSI ist unabhängig und normativ.",
+      "Ein privater Blog gibt oft nur eine Einzelmeinung wieder; das BSI prüft seine Empfehlungen mit eigenen Fachleuten.",
       "",
       "Der Urheber ist ein Kernkriterium: Eine Behörde mit Fachaufsicht wiegt schwerer als eine Einzelmeinung.",
       "Alter allein macht eine private Quelle nicht verlässlicher als die aktuelle Seite einer Fachbehörde."
     ],
     "erklaerungKurz": "Quellen werden nach drei Kriterien bewertet: Seriosität (Autorität der Quelle), Aktualität (Datum) und Urheber (Qualifikation). Das BSI ist eine Behörde mit hoher Autorität.",
-    "erklaerungLang": "Drei Kriterien helfen, Quellen zu bewerten: Seriosität, Aktualität und Urheber.\n• Das BSI (Bundesamt für Sicherheit in der Informationstechnik) ist eine Bundesbehörde – anerkannt und für deutsche Standards verbindlich.\n• Ein privater Blog, auch gut geschrieben, hat keine behördliche Autorität.\n• Bei Sicherheitsfragen ist die Vertrauenswürdigkeit der Quelle essenziell, weil falsche Ratschläge rechtliche Folgen haben.\nMerke: Das BSI ist dem Blog klar vorzuziehen.",
+    "erklaerungLang": "Drei Kriterien helfen, Quellen zu bewerten: Seriosität, Aktualität und Urheber.\n• Das BSI (Bundesamt für Sicherheit in der Informationstechnik) ist eine Bundesbehörde – anerkannt; es veröffentlicht unter anderem den IT-Grundschutz.\n• Ein privater Blog, auch gut geschrieben, hat keine behördliche Autorität.\n• Bei Sicherheitsfragen ist die Vertrauenswürdigkeit der Quelle essenziell, weil falsche Ratschläge rechtliche Folgen haben.\nMerke: Das BSI ist dem Blog klar vorzuziehen.",
     "verweis": "Modul 02, Abschnitt 2.4 Informationen aufbereiten und präsentieren sowie Quellen auswerten können",
     "wissenspunkt": {
       "id": "M02-quellen",
@@ -1345,7 +1345,7 @@
       ],
       [
         "Ein Gedanke je Folie",
-        "Mehrere Aussagen auf einer Folie konkurrieren um die Aufmerksamkeit und bleiben beide nicht hängen"
+        "Mehrere Aussagen auf einer Folie konkurrieren um die Aufmerksamkeit, am Ende bleibt keine hängen"
       ]
     ],
     "verweis": "Modul 02, Abschnitt 2.4 Informationen aufbereiten und präsentieren sowie Quellen auswerten können",
@@ -1739,18 +1739,18 @@
     "frage": "Ein Kunde sagt dem IT-Berater: „Wir haben Probleme mit den Arbeitsplatz-PCs — sie frieren häufig ein.“ Der Berater antwortet: „Können Sie mir sagen, wie oft das passiert und auf welchen Systemen?“ Welche Technik des aktiven Zuhörens wendet der Berater an?",
     "optionen": [
       "Paraphrasieren — er wiederholt das Problem in eigenen Worten",
-      "Nachfragen — er stellt präzisierende Fragen zur Problemkonkretion",
+      "Nachfragen — er stellt gezielte Fragen, um das Problem einzugrenzen",
       "Empathie signalisieren — er drückt ausdrücklich Verständnis aus",
       "Zusammenfassen — er fasst die Aussagen des Kunden kurz zusammen"
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
-      "Paraphrasieren hieße, die Aussage des Kunden in eigenen Worten zusammenzufassen. Der Berater fragt stattdessen gezielt nach Details.",
+      "Paraphrasieren hieße, die Aussage des Kunden in eigenen Worten wiederzugeben. Der Berater fragt stattdessen gezielt nach Details.",
       "",
       "Es wird keine Empathie explizit ausgedrückt.",
       "Der Berater stellt eine präzisierende Frage und fasst nicht zusammen."
     ],
-    "erklaerungKurz": "Aktives Zuhören nutzt mehrere Techniken: Paraphrasieren (Zusammenfassung), Nachfragen (Präzisierung), Empathie (Verständnis signalisieren). Der Berater stellt hier präzisierende Nachfragen.",
+    "erklaerungKurz": "Aktives Zuhören nutzt mehrere Techniken: Paraphrasieren (in eigenen Worten wiederholen), Nachfragen (Präzisierung), Empathie (Verständnis signalisieren). Der Berater stellt hier präzisierende Nachfragen.",
     "erklaerungLang": "Aktives Zuhören ist eine Kernkompetenz der Kundenberatung: gezielte Nachfragen statt passivem Zuhören.\n• Typische Nachfragen: „Wie oft?“, „Auf welchen Systemen?“.\n• Sie zeigen: der Berater hat das Problem verstanden, er braucht mehr Infos, der Kunde wird ernst genommen.\nMerke: Gute Nachfragen führen zu besseren Diagnosen und Lösungen.",
     "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können",
     "wissenspunkt": {
@@ -1829,7 +1829,7 @@
       "Gbps steht für Gigabit pro Sekunde, nicht für Gigabyte pro Sekunde (Faktor 8)."
     ],
     "erklaerungKurz": "Wichtige IT-Begriffe: Gbps (Gigabit pro Sekunde = Durchsatz), ms (Millisekunde = Latenz/Verzögerung), Warranty (Garantie in Jahren).",
-    "erklaerungLang": "Englische Fachbegriffe in IT-Datenblättern sind standardisiert.\n• Throughput = Datenmenge pro Sekunde (Gbps = Gigabit/s, sehr schnell).\n• Latency = Dauer einer Übertragung (ms = Millisekunde; < 2 ms = echtzeitkritisch, z. B. für Videokonferenzen).\n• Warranty = Herstellergarantie.\nMerke: Eine falsche Übersetzung führt zu falschen Kaufentscheidungen.",
+    "erklaerungLang": "Englische Fachbegriffe in IT-Datenblättern sind standardisiert.\n• Throughput = Datenmenge pro Sekunde (Gbps = Gigabit/s, sehr schnell).\n• Latency = Dauer einer Übertragung (ms = Millisekunde; < 2 ms ist sehr wenig und reicht auch für Videokonferenzen).\n• Warranty = Herstellergarantie.\nMerke: Eine falsche Übersetzung führt zu falschen Kaufentscheidungen.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
     "wissenspunkt": {
       "id": "M02-englisch-technik",
@@ -2607,7 +2607,7 @@
     "frage": "Welche Aussagen zur Beantwortung einer Kundenanfrage sind korrekt? (Mehrere Antworten möglich)",
     "optionen": [
       "Anfragen sollten schnell beantwortet werden, um Verkaufsabschlüsse nicht zu gefährden.",
-      "Die Verwendung von Fach-Chinesisch kann Kunden abschrecken und sollte vermieden werden.",
+      "Unerklärter Fachjargon kann Kunden abschrecken und sollte vermieden werden.",
       "Der Preis muss völlig unverbindlich mitgeteilt werden.",
       "Kundenorientierung bedeutet, Nutzungseigenschaften klar zu erklären."
     ],
@@ -2854,7 +2854,7 @@
       "Angebot intern freigeben lassen und an den Kunden versenden"
     ],
     "erklaerungKurz": "Anfrage aufnehmen, Bedarf erheben, Machbarkeit prüfen, kalkulieren, Angebot schreiben, freigeben und versenden. Die Bedarfserhebung steht vor der Kalkulation, sonst wird ins Blaue kalkuliert.",
-    "erklaerungLang": "Die Reihenfolge ist keine Formsache: Jeder Schritt liefert die Grundlage für den nächsten.\n• Ohne dokumentierte Anfrage fehlt später der Nachweis, was der Kunde ursprünglich wollte.\n• Die Bedarfserhebung muss vor der Kalkulation stehen – sonst wird ein Preis für eine Leistung genannt, die noch niemand kennt.\n• Die Machbarkeitsprüfung schützt davor, einen Auftrag anzunehmen, für den Kapazität oder Kompetenz fehlt.\n• Das schriftliche Angebot braucht Bindefrist und Lieferzeit; ohne Bindefrist gilt die gesetzliche Regel und der Anbieter bleibt länger gebunden als gewollt.\nMerke: Erst verstehen, dann rechnen, dann anbieten – jede andere Reihenfolge erzeugt Nachträge.",
+    "erklaerungLang": "Die Reihenfolge ist keine Formsache: Jeder Schritt liefert die Grundlage für den nächsten.\n• Ohne dokumentierte Anfrage fehlt später der Nachweis, was der Kunde ursprünglich wollte.\n• Die Bedarfserhebung muss vor der Kalkulation stehen – sonst wird ein Preis für eine Leistung genannt, die noch niemand kennt.\n• Die Machbarkeitsprüfung schützt davor, einen Auftrag anzunehmen, für den Kapazität oder Kompetenz fehlt.\n• Das schriftliche Angebot braucht Bindefrist und Lieferzeit; ohne Bindefrist gilt die gesetzliche Regel (§ 147 BGB), und es bleibt unklar, wie lange der Anbieter gebunden ist.\nMerke: Erst verstehen, dann rechnen, dann anbieten – jede andere Reihenfolge erzeugt Nachträge.",
     "verweis": "Modul 02, Abschnitt 2.3 – Kundenbedarf ermitteln und Angebote unterbreiten",
     "wissenspunkt": {
       "id": "M02-anfrage-angebot",
@@ -2895,13 +2895,19 @@
         "handlungsoptionen",
         "Alternativen",
         "Optionen",
-        "Varianten"
+        "Varianten",
+        "Lösungsvarianten",
+        "Lösungsoptionen",
+        "Handlungsalternativen",
+        "Lösungsalternativen"
       ],
       [
         "nächsten Schritte",
         "nächste Schritte",
         "Nächsten Schritte",
-        "Nächste Schritte"
+        "Nächste Schritte",
+        "Handlungsaufforderung",
+        "Handlungsaufforderungen"
       ]
     ],
     "erklaerungKurz": "Aufbau: Deckblatt, Agenda, Problemdarstellung, Lösungsvorschlag, Handlungsoptionen, nächste Schritte, Anhang.",
@@ -3208,7 +3214,7 @@
       "Der effektive Jahreszins des Skontoverzichts liegt bei rund 18,4 %, nicht bei 2 %."
     ],
     "erklaerungKurz": "Effektivzins Skontoverzicht = (Skonto % ÷ (100 − Skonto %)) × (360 ÷ (Zahlungsziel − Skontofrist)). Mit 18,4 % p. a. gegen 7 % Bankkredit gilt: Skonto nutzen.",
-    "erklaerungLang": "Effektivzins beim Skontoverzicht – so entsteht er:\n• Zahlungsziel 50 Tage, Skontofrist 10 Tage, Skonto 2 % → zusätzliche Frist 50 − 10 = 40 Tage.\n• Formel: Effektivzins p. a. = (Skonto% ÷ (100 − Skonto%)) × (360 ÷ (Zahlungsziel − Skontofrist)).\n• Schritt 1: 2 ÷ 98 = 0,020408 (2,04 %). Schritt 2: 360 ÷ 40 = 9. Schritt 3: 0,020408 × 9 = 0,18367 ≈ 18,4 % p. a.\n• Wer nicht zieht, „leiht“ sich den Betrag für 40 Tage zu 18,4 % p. a. – teurer als ein Bankkredit zu 7 %.\nMerke: Skonto nutzen; notfalls einen Kredit zu 7 % aufnehmen – die Differenz (18,4 − 7 = 11,4 %) spart sofort.",
+    "erklaerungLang": "Effektivzins beim Skontoverzicht – so entsteht er:\n• Zahlungsziel 50 Tage, Skontofrist 10 Tage, Skonto 2 % → zusätzliche Frist 50 − 10 = 40 Tage.\n• Formel: Effektivzins p. a. = (Skonto% ÷ (100 − Skonto%)) × (360 ÷ (Zahlungsziel − Skontofrist)).\n• Schritt 1: 2 ÷ 98 = 0,020408 (2,04 %). Schritt 2: 360 ÷ 40 = 9. Schritt 3: 0,020408 × 9 = 0,18367 ≈ 18,4 % p. a.\n• Wer nicht zieht, „leiht“ sich den Betrag für 40 Tage zu 18,4 % p. a. – teurer als ein Bankkredit zu 7 %.\nMerke: Skonto nutzen; notfalls einen Kredit zu 7 % aufnehmen – die Ersparnis entspricht rund 11,4 Prozentpunkten Zins pro Jahr (18,4 − 7).",
     "verweis": "Modul 02, Abschnitt 2.1 – Effektivzins des Skontoverzichts",
     "wissenspunkt": {
       "id": "M02-skonto",
@@ -3259,7 +3265,7 @@
       }
     ],
     "erklaerungKurz": "Bezugskalkulation-Sequenz: Listenpreis - Rabatt = Zieleinkaufspreis - Skonto = Bareinkaufspreis + Lieferkosten = Bezugspreis.",
-    "erklaerungLang": "Die Bezugskosten-Kalkulation läuft in fester Reihenfolge.\n• Listenpreis: veröffentlichter Katalogpreis des Herstellers.\n• Rabatt abziehen: Mengenermäßigung (z. B. 10 %, 15 %).\n• Zieleinkaufspreis: Listenpreis nach Rabatt.\n• Skonto abziehen: Zahlungsrabatt für schnelle Zahlung (z. B. 2 %, 3 %).\n• Bareinkaufspreis: Kaufpreis ohne Bezugskosten.\n• Lieferkosten addieren: Transport, Versand, Verpackung, Zoll, Versicherung.\n• Bezugspreis: finaler Gesamtpreis der Rechnung.\nMerke: Rabatt und Skonto kaskadierend (nicht addiert), Lieferkosten zuletzt.",
+    "erklaerungLang": "Die Bezugskosten-Kalkulation läuft in fester Reihenfolge.\n• Listenpreis: veröffentlichter Katalogpreis des Herstellers.\n• Rabatt abziehen: Mengenermäßigung (z. B. 10 %, 15 %).\n• Zieleinkaufspreis: Listenpreis nach Rabatt.\n• Skonto abziehen: Zahlungsrabatt für schnelle Zahlung (z. B. 2 %, 3 %).\n• Bareinkaufspreis: Kaufpreis ohne Bezugskosten.\n• Lieferkosten addieren: Transport, Versand, Verpackung, Zoll, Versicherung.\n• Bezugspreis: was die Ware bis ins eigene Lager kostet (auch Einstandspreis).\nMerke: Rabatt und Skonto kaskadierend (nicht addiert), Lieferkosten zuletzt.",
     "verweis": "Modul 02, Abschnitt 2.1 – Stufen der Bezugskalkulation",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
@@ -3294,7 +3300,7 @@
       "0,1 Punkte sind kein Messfehler, sondern das rechnerische Ergebnis der vergebenen Punkte und Gewichte. Aussagekräftig ist der Vorsprung deshalb trotzdem nicht – er ist nur nicht zufällig."
     ],
     "erklaerungKurz": "Kippt das Ergebnis schon bei einer Verschiebung der Gewichtung um 5 Prozentpunkte, ist die Entscheidung nicht robust. Dann muss die Gewichtung neu begründet oder nachverhandelt werden.",
-    "erklaerungLang": "Die Sensitivitätsanalyse beantwortet nicht die Frage „wer gewinnt“, sondern „wie sicher gewinnt er“.\n• Ausgangslage: A = 7,2, B = 7,3 – ein Vorsprung von 0,1 Punkten.\n• Die Probe verschiebt die Preisgewichtung von 30 auf 35 %. Schon das dreht das Ergebnis: A führt.\n• Antwort JA (Ergebnis kippt) → nicht robust: Die Gewichtung muss neu begründet werden, oder es wird nachverhandelt.\n• Antwort NEIN (Ergebnis hält) → robust: kleine Schwankungen ändern nichts.\n• Nachverhandeln ist der zweite Weg: Senkt A seinen Preis um 2 bis 3 %, ist die Lage ohnehin eindeutig.\nMerke: Ein knapper Vorsprung ist kein Ergebnis, sondern ein Prüfauftrag.",
+    "erklaerungLang": "Die Sensitivitätsanalyse beantwortet nicht die Frage „wer gewinnt“, sondern „wie sicher gewinnt er“.\n• Ausgangslage: A = 7,2, B = 7,3 – ein Vorsprung von 0,1 Punkten.\n• Die Probe verschiebt die Preisgewichtung von 30 auf 35 %. Schon das dreht das Ergebnis: A führt.\n• Antwort JA (Ergebnis kippt) → nicht robust: Die Gewichtung muss neu begründet werden, oder es wird nachverhandelt.\n• Antwort NEIN (Ergebnis hält) → robust: kleine Schwankungen ändern nichts.\n• Nachverhandeln ist der zweite Weg: Ein besserer Preis oder Service ändert die Punkte und kann für einen klaren Vorsprung sorgen.\nMerke: Ein knapper Vorsprung ist kein Ergebnis, sondern ein Prüfauftrag.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
     "wissenspunkt": {
       "id": "M02-nutzwert-methode",
@@ -3439,7 +3445,7 @@
     "gebiet": "A1",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein IT-Consulting-Markt in Deutschland hat etwa 300 IT-Beratungsunternehmen und Zehntausende von kleinen und großen Nachfragern (Unternehmen). Welche Marktform liegt vor?",
+    "frage": "In einer Region bieten rund 300 IT-Beratungen ihre Leistungen an. Ihnen stehen Zehntausende kleine und große Unternehmen als Nachfrager gegenüber. Welche Marktform liegt vor?",
     "optionen": [
       "Monopol - ein einziger Anbieter dominiert den gesamten Markt",
       "Oligopol - wenige große Unternehmen (z. B. Accenture, McKinsey, IBM) beherrschen den Markt",
@@ -3509,22 +3515,22 @@
     "gebiet": "A1",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein Kunde sagt zu seinem IT-Berater: „Die neue Firewall blockiert unsere ERP-Anwendung, wir können nicht arbeiten!“ Auf welcher Ebene des 4-Ohren-Modells liegt die primäre Aussage?",
+    "frage": "Ein Kunde ruft an: „Die neue Firewall blockiert unsere ERP-Anwendung, wir können nicht arbeiten!“ Der IT-Berater antwortet: „Welche Fehlermeldung erscheint, und seit wann tritt das auf?“ Auf welcher Ebene des 4-Ohren-Modells hat der Berater die Nachricht aufgenommen?",
     "optionen": [
-      "Selbstoffenbarungsebene - der Kunde kann die Firewall nicht administrieren",
-      "Sachebene - objektive Feststellung: Firewall blockiert ERP-Anwendung",
-      "Appellebene - der Kunde fordert den Berater zu sofortigen Maßnahmen auf",
-      "Beziehungsebene - der Kunde zeigt dem Berater sein Vertrauen oder Misstrauen"
+      "Selbstoffenbarungsebene – er hört heraus, wie gestresst der Kunde ist",
+      "Sachebene – er greift die gemeldete Tatsache auf und klärt weitere Fakten",
+      "Appellebene – er sagt zu, die Sperre sofort aufzuheben",
+      "Beziehungsebene – er versteht den Satz als Vorwurf gegen seine Arbeit"
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
-      "Das ist eher eine Interpretation von Gefühlen, nicht die sachliche Aussage.",
+      "Dann ginge er auf die Lage des Kunden ein, etwa: „Das ist sicher gerade sehr stressig für Sie.“",
       "",
-      "Das ist der implizite Appell, aber nicht die primäre Information.",
-      "Das ist eher eine Metaebene, nicht die Sachaussage."
+      "Dann würde er auf die Aufforderung im Satz reagieren und sofort handeln, statt nach Fakten zu fragen.",
+      "Dann würde er sich rechtfertigen, etwa: „Das ist nicht meine Schuld.“"
     ],
-    "erklaerungKurz": "Sachebene = reine Information ohne emotionale oder beziehungstechnische Färbung. „Firewall blockiert ERP“ ist eine Faktenfeststellung.",
-    "erklaerungLang": "Das 4-Ohren-Modell (Schulz von Thun): Eine Aussage lässt sich auf vier Ebenen deuten.\n• Sachebene: die reine Information („Firewall blockiert App“).\n• Selbstoffenbarung: was der Sender über sich verrät („Ich bin gestresst“).\n• Beziehungsebene: wie der Sender zum Empfänger steht („Ich traue dem Support nicht“).\n• Appell: was der Sender will („Behebe das sofort“).\nMerke: Der IT-Berater reagiert auf der SACHEBENE mit einer Lösung – nicht emotional und nicht defensiv („Das ist nicht meine Schuld“).",
+    "erklaerungKurz": "Der Berater fragt nach Fehlermeldung und Zeitpunkt, also nach Fakten: Er hat die Nachricht auf der Sachebene gehört. Stress, Vorwurf und Aufforderung stecken ebenfalls im Satz, darauf geht er hier nicht ein.",
+    "erklaerungLang": "Das 4-Ohren-Modell (Schulz von Thun): Eine Aussage lässt sich auf vier Ebenen deuten.\n• Sachebene: die reine Information („Firewall blockiert App“).\n• Selbstoffenbarung: was der Sender über sich verrät („Ich bin gestresst“).\n• Beziehungsebene: wie der Sender zum Empfänger steht („Ich traue dem Support nicht“).\n• Appell: was der Sender will („Behebe das sofort“).\nMerke: Der IT-Berater reagiert auf der SACHEBENE, fragt nach Fakten und löst das Problem – nicht emotional und nicht defensiv („Das ist nicht meine Schuld“).",
     "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können",
     "wissenspunkt": {
       "id": "M02-vier-ohren",
@@ -3547,25 +3553,25 @@
     "paare": [
       [
         "Sachebene",
-        "Kundin sagt: „Das Backup-System ist offline.“ - reine Informationen"
+        "Kundin sagt: „Das Backup-System ist offline.“"
       ],
       [
         "Selbstoffenbarungsebene",
-        "Kundin sagt: „Ich bin völlig frustriert, dass nichts funktioniert!“ - Gefühle, innere Zustände"
+        "Kundin sagt: „Ich bin völlig frustriert, dass nichts funktioniert!“"
       ],
       [
         "Beziehungsebene",
-        "Kundin sagt: „Ihr IT-Support kümmert sich nie um meine Anfragen!“ - wie sie zum Berater steht"
+        "Kundin sagt: „Ihr IT-Support kümmert sich nie um meine Anfragen!“"
       ],
       [
         "Appellebene",
-        "Kundin sagt: „Bitte rufen Sie mich spätestens heute bis 17 Uhr an!“ - Aufforderung zu handeln"
+        "Kundin sagt: „Bitte rufen Sie mich spätestens heute bis 17 Uhr an!“"
       ]
     ],
     "erklaerungKurz": "Die vier Ebenen des 4-Ohren-Modells nach Schulz von Thun: Sachebene (Information), Selbstoffenbarungsebene (Gefühle), Beziehungsebene (Beziehung), Appellebene (Aufforderung).",
     "erklaerungLang": "Professionelle Beratung erkennt und bedient alle vier Ebenen.\n• Sachebene: die Fakten hören, fachlich und lösungsorientiert antworten.\n• Selbstoffenbarung: Stress/Frust erkennen, mit Verständnis reagieren („Ich verstehe, das ist frustrierend“).\n• Beziehungsebene: Vertrauensfragen bemerken, zuverlässig auftreten („Ich kümmere mich darum“).\n• Appell: die Handlungserwartung verstehen, mit Zeitrahmen und Maßnahmen antworten.\nMerke: Häufiger Fehler – nur die Sachebene hören und die emotionale Dimension verpassen.",
     "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können",
-    "frage": "Ordnen Sie die vier Ebenen des 4-Ohren-Modells den Aussagen der IT-Kundin zu.",
+    "frage": "Ordnen Sie jeder Ebene des 4-Ohren-Modells die Aussage der IT-Kundin zu, bei der diese Ebene im Vordergrund steht.",
     "wissenspunkt": {
       "id": "M02-vier-ohren",
       "naehe": "kern"
@@ -3946,7 +3952,7 @@
       4
     ],
     "erklaerungKurz": "Qualitative Methoden erfassen tiefgehendes Verständnis (Interviews, Fokusgruppen, Beobachtung). Quantitativ sind Statistiken und Großstichproben.",
-    "erklaerungLang": "Qualitative Marktforschung will Motive, Bedürfnisse und Verhalten verstehen – über offene Gespräche und Beobachtung.\n• Experteninterviews: erlauben Detailfragen.\n• Fokusgruppen: erzeugen Diskussion und neue Ideen.\n• Beobachtung: zeigt tatsächliches Verhalten, nicht nur Aussagen.\n• Quantitative Methoden dagegen zählen und statistisieren (Massen-Fragebogen, Datenbank-Auswertung).\nMerke: Für die Bedarfsanalyse eines Arbeitsplatz-Refits sind qualitative Methoden oft besser als riesige Umfragen.",
+    "erklaerungLang": "Qualitative Marktforschung will Motive, Bedürfnisse und Verhalten verstehen – über offene Gespräche und Beobachtung.\n• Experteninterviews: erlauben Detailfragen.\n• Fokusgruppen: erzeugen Diskussion und neue Ideen.\n• Beobachtung: zeigt tatsächliches Verhalten, nicht nur Aussagen.\n• Quantitative Methoden dagegen zählen und werten statistisch aus (Massen-Fragebogen, Datenbank-Auswertung).\nMerke: Für die Bedarfsanalyse einer Arbeitsplatz-Modernisierung sind qualitative Methoden oft besser als riesige Umfragen.",
     "verweis": "Modul 02, Abschnitt 2.2 – Zielgruppengerechte Bedarfsanalyse durchführen können",
     "distraktorErklaerungen": [
       "",
@@ -3976,7 +3982,7 @@
     "schwierigkeit": 2,
     "frage": "Bringe die folgenden Phasen einer überzeugenden Präsentation in die richtige Reihenfolge:",
     "schritte": [
-      "Eröffnung: Aufmerksamkeit greifen, Thema einleiten",
+      "Eröffnung: Aufmerksamkeit wecken, Thema einleiten",
       "Problemdarstellung: Herausforderung oder Bedarf des Publikums aufzeigen",
       "Lösungsdarstellung: Mehrwert, Funktionen und Vorteile erklären",
       "Call-to-Action: Nächste Schritte definieren, Diskussion eröffnen"
