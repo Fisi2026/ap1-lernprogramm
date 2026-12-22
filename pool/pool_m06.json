@@ -9194,7 +9194,19 @@
           "art": "text",
           "punkte": 1,
           "begriffe": [
-            "Verschlüsselung"
+            [
+              "Verschlüsselung",
+              "Zugriffskontrolle",
+              "Zugriffsschutz",
+              "Zugriffsbeschränkung",
+              "Zugriffsrechte einschränken",
+              "Zugriffsrechte vergeben",
+              "Berechtigungen einschränken",
+              "Berechtigungskonzept",
+              "Authentifizierung",
+              "TLS",
+              "HTTPS"
+            ]
           ],
           "muster": "Verschlüsselung der Daten"
         }
@@ -9229,7 +9241,7 @@
       ]
     ],
     "erklaerungKurz": "Mitlesen verletzt die Vertraulichkeit, Stillstand die Verfügbarkeit.",
-    "erklaerungLang": "Die drei Schutzziele Vertraulichkeit, Integrität und Verfügbarkeit ordnen Vorfälle und Maßnahmen.\n• Unbefugtes Mitlesen verletzt die Vertraulichkeit; dagegen hilft Verschlüsselung.\n• Ein Serverstillstand nach Stromausfall verletzt die Verfügbarkeit; dagegen hilft eine USV (Notstrom).\nMerke: Mitlesen: Vertraulichkeit; Stillstand: Verfügbarkeit.",
+    "erklaerungLang": "Die drei Schutzziele Vertraulichkeit, Integrität und Verfügbarkeit ordnen Vorfälle und Maßnahmen.\n• Unbefugtes Mitlesen verletzt die Vertraulichkeit; dagegen helfen Verschlüsselung und enge Zugriffsrechte.\n• Ein Serverstillstand nach Stromausfall verletzt die Verfügbarkeit; dagegen hilft eine USV (Notstrom).\nMerke: Mitlesen: Vertraulichkeit; Stillstand: Verfügbarkeit.",
     "verweis": "Modul 06, Abschnitt 6.1 CIA-Schutzziele",
     "wichtigkeit": {
       "ap1": 3,
