@@ -642,7 +642,7 @@ darüber braucht eine begründete Freigabe der Mehrkosten – oder ein angepasst
 |---|---|---|
 | Schnittstelle | SATA III (6 Gbit/s), für Festplatten entworfen | **PCI Express (PCIe)**, meist 4 Lanes, direkt an CPU oder Chipsatz |
 | Protokoll | **AHCI** (Advanced Host Controller Interface): 1 Befehlswarteschlange mit 32 Befehlen | **NVMe** (Non-Volatile Memory Express): bis 65.535 Warteschlangen mit je bis 65.536 Befehlen, für Flash gebaut |
-| Leistung | ca. 550–600 MB/s | PCIe 3.0 x4 ca. 3.500 MB/s, PCIe 4.0 x4 ca. 7.000 MB/s; mehr IOPS, geringere Latenz |
+| Leistung | ca. 550–600 MB/s | PCIe 3.0 x4 ca. 3.500 MB/s, PCIe 4.0 x4 ca. 7.000 MB/s, PCIe 5.0 x4 ca. 14.000 MB/s; mehr IOPS, geringere Latenz |
 | Einsatzfälle | Büro-PC, Aufrüstung älterer Rechner (2,5-Zoll-Schacht), günstiger Datenspeicher | CAD/3D und Videoschnitt, Datenbank- und Virtualisierungsserver, schnelles Systemlaufwerk |
 
 ⚠️ **M.2 ist eine Bauform, kein Protokoll:** eine M.2-SSD kann über SATA **oder** über NVMe angebunden sein.
@@ -746,7 +746,7 @@ Der Bildschirm steht **seitlich** (im rechten Winkel) zum Fenster, nicht mit Bli
 - **Energy Star:** International anerkannt, Mindestanforderungen für Stromverbrauch
 - **Blauer Engel:** Deutsches Gütesiegel, hohe Umweltstandards, Langlebigkeit
 - **EPEAT:** Electronic Product Environmental Assessment Tool, auch Recyclingfähigkeit bewertet
-- **80 PLUS:** Effizienzsiegel für Netzteile; mit steigender Stufe (Bronze → Silver → Gold → Platinum → Titanium) steigt der garantierte Wirkungsgrad von ca. 82 % bis über 92 % (abhängig von Auslastung)
+- **80 PLUS:** Effizienzsiegel für Netzteile; mit steigender Stufe (Bronze → Silver → Gold → Platinum → Titanium) steigt der garantierte Wirkungsgrad von ca. 82 % bis über 92 % (abhängig von Auslastung). Oberhalb von Titanium gibt es inzwischen die Stufe **Ruby**, die vor allem für Rechenzentren gedacht ist
 
 ### Übertragungsraten und Rechenbeispiele
 

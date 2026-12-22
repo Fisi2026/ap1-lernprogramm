@@ -92,6 +92,8 @@ Moderne BSI-Empfehlungen (Stand 2024):
 - **Speicherung nur gehasht mit Salt** – mit einem bewusst langsamen Verfahren wie **bcrypt, scrypt oder Argon2**;
   ein schneller Hash wie SHA-256 allein genügt für Passwörter nicht
 - **Multi-Faktor-Authentifizierung (MFA)** bevorzugt (2. Faktor: SMS, Authenticator-App, Hardware-Token)
+- **Passkeys** als Alternative: Anmeldung ohne Passwort. Der private Schlüssel bleibt beim Nutzer (z. B. auf dem Smartphone, freigegeben per PIN oder Fingerabdruck),
+  der Dienst speichert nur den öffentlichen Schlüssel. Auf einer gefälschten Anmeldeseite funktioniert er nicht, weil er an die echte Webadresse gebunden ist; das schützt vor Phishing
 - **Passwort-Manager** empfohlen: erzeugt für jeden Dienst ein eigenes zufälliges Passwort und legt alle in einem Tresor ab,
   der mit dem Master-Passwort verschlüsselt ist – das Master-Passwort selbst wird nirgends gespeichert
 
