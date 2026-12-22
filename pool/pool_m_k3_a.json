@@ -169,6 +169,7 @@
     "erklaerungKurz": "DHCP-Discover ist ein Broadcast, und Broadcasts enden an der VLAN-Grenze. Der Relay-Agent (ip helper-address) leitet die Anfrage als Unicast zum Server und nennt ihm das Netz des Clients.",
     "erklaerungLang": "Die Aufgabe prüft, ob du die Ursache (Broadcast an der VLAN-Grenze) und die Lösung (Relay) zusammen begründen kannst.\n• DHCP nutzt UDP: der Server hört auf Port 67, der Client auf Port 68.\n• Discover geht an 255.255.255.255, weil der Client noch keine Adresse und keinen Server kennt.\n• Ein VLAN ist eine eigene Broadcast-Domäne; die Layer-3-Schnittstelle routet Unicasts, aber keine Broadcasts.\n• Der Relay-Agent macht aus dem Broadcast einen Unicast an den Server und trägt seine Schnittstellenadresse als giaddr ein.\n• Am giaddr wählt der Server den passenden Bereich – ein Server kann so alle VLANs versorgen.\nMerke: Ein DHCP-Server je VLAN oder ein Relay je VLAN-Schnittstelle – ohne eins von beiden bleibt der Client ohne Adresse.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",
+    "tipp": "Verfolge die erste Anfrage des Clients: An wen geht sie, wie weit kommt sie, und wer kann sie weiterreichen?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -405,6 +406,7 @@
     "erklaerungKurz": "Ausfall: neue Clients sofort ohne Adresse, laufende bis Lease-Ende. Abhilfe: Split-Scope 80/20 (ohne Abgleich) oder Failover (Abgleich, Lastenausgleich oder Hot-Standby).",
     "erklaerungLang": "Entscheidend ist die Lease: Sie bestimmt, wie lange ein Ausfall unbemerkt bleibt.\n• Lease 8 h: Erneuerung ab 4 h (T1, Unicast an den eigenen Server), ab 7 h an jeden Server (T2, Broadcast).\n• Ein Client, der um 11:30 erneuert hat, fällt bei Ausfall um 12:00 erst um 19:30 aus – ein neues Notebook sofort.\n• Split-Scope: zwei Server, getrennte Teilbereiche (80/20) – einfach, aber der kleine Teil reicht nur für wenige Clients.\n• Failover: ein gemeinsamer Bereich mit abgeglichenen Leases – Lastenausgleich (beide aktiv) oder Hot-Standby (einer wartet).\nMerke: Die Lease-Zeit überbrückt einen Ausfall nur für Geräte, die schon eine Adresse haben – neue Geräte trifft er sofort.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",
+    "tipp": "Trenne nach Geräten, die schon eine Adresse haben, und solchen, die eine brauchen. Überlege dann, wie sich zwei Server die Arbeit teilen können.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -585,6 +587,7 @@
     "erklaerungKurz": "Ein fremder DHCP-Server (Rogue-DHCP) beantwortet Discover schneller als der echte. DHCP-Snooping lässt DHCP-Antworten nur über vertrauenswürdige Switchports zu.",
     "erklaerungLang": "Zwei DHCP-Server in einer Broadcastdomäne konkurrieren – der Client fragt nicht nach, wer berechtigt ist.\n• Der Discover-Broadcast erreicht jeden DHCP-Server im VLAN, auch den privaten Router.\n• Der Client nimmt in der Regel das zuerst eintreffende Offer.\n• Falsches Gateway oder falscher DNS-Server leiten den Verkehr um – Ausfall oder Mitlesen.\n• DHCP-Snooping unterscheidet trusted (Uplink, Serverport) und untrusted (Arbeitsplatzdosen) und führt eine Bindungstabelle aus MAC, IP, Port und VLAN.\nMerke: Gegen Rogue-DHCP hilft DHCP-Snooping am Switch: Antworten nur von trusted Ports.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",
+    "tipp": "Woher kommen die falschen Adressen, und warum trifft es nur einige? Überlege danach, an welcher Stelle der Switch eingreifen kann.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -825,6 +828,7 @@
     "erklaerungKurz": "169.254.x.x = APIPA, kein DHCP-Server hat geantwortet. /release und /renew wiederholen die Anfrage; bleibt 169.254, liegt der Fehler auf dem Weg zum Server (Port, VLAN, Relay, Server).",
     "erklaerungLang": "Die Ausgabe von ipconfig /all ist ein Befund, keine Konfiguration.\n• „Autokonfiguration IPv4-Adresse“ statt „IPv4-Adresse“ zeigt: die Adresse stammt nicht vom DHCP-Server.\n• Ein fehlender DHCP-Server-Eintrag bestätigt das – es gibt keine Lease.\n• /release meldet eine Lease ab (DHCP-Release), /renew fordert eine neue an bzw. verlängert sie.\n• Funktionieren andere Rechner in VLAN 40, liegt es am Port oder Kabel; fallen alle in VLAN 40 aus, am Relay oder Bereich.\nMerke: 169.254 heißt: DHCP hat nicht geantwortet – erst den Weg zum Server prüfen, dann den Server.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb – Fehlersuche am Client",
+    "tipp": "Deute erst jede Zeile der Ausgabe: Woher stammt die Adresse, und was fehlt? Beschreibe dann, was jeder der zwei Befehle auslöst.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -1234,6 +1238,7 @@
     "erklaerungKurz": "Laufende Leases bleiben bis zu ihrem Ende gültig; nur neue Geräte trifft der Ausfall sofort. Eine kürzere Lease verschärft den Ausfall.",
     "erklaerungLang": "Die Lease-Zeit ist die Frist, die ein Serverausfall überbrückt.\n• Neues Gerät 12:30: Discover ohne Antwort → APIPA 169.254.x.x.\n• Erneuert um 11:00: gültig bis 19:00 – der Ausfall endet um 17:00, also kein Verlust.\n• Erneuert um 11:30: T1 nach 4 h = 15:30 – der Server ist noch aus, der Unicast-Request bleibt unbeantwortet.\n• Mit 1 h Lease wären fast alle Clients schon nach einer Stunde ohne Adresse.\nMerke: Lange Lease = mehr Puffer bei Serverausfall, kurze Lease = schnellere Änderungen.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",
+    "tipp": "Zeichne eine Zeitachse: letzte Erneuerung, halbe Lease, Lease-Ende. Trage den Ausfall von 12 bis 17 Uhr ein und prüfe jede Aussage daran.",
     "wissenspunkt": {
       "id": "M04-dhcp-lease",
       "naehe": "kern"
@@ -1269,6 +1274,7 @@
     "erklaerungKurz": "100 Adressen, 80 % = 80 Adressen (.100–.179) auf Server 1, 20 % = 20 Adressen (.180–.199) auf Server 2 – ohne Überschneidung.",
     "erklaerungLang": "Beim Split-Scope legen beide Server denselben Bereich an und schließen jeweils den Teil des anderen aus.\n• Server 1: Ausschluss .180–.199, vergibt also .100–.179 (80 Adressen).\n• Server 2: Ausschluss .100–.179, vergibt also .180–.199 (20 Adressen).\n• Die Server gleichen sich nicht ab – deshalb dürfen sich die Teile nicht überschneiden.\n• Fällt Server 1 aus, reichen 20 Adressen nur für einen Teil der Clients.\nMerke: Split-Scope 80/20: getrennte Teilbereiche, keine Überschneidung, kein Abgleich.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",
+    "tipp": "Zähle erst alle Adressen, dabei zählt die erste mit. Prüfe dann jede Aufteilung auf das Verhältnis und auf doppelt vergebene Adressen.",
     "wissenspunkt": {
       "id": "M04-dhcp-ausfallsicherheit",
       "naehe": "kern"
@@ -1312,6 +1318,7 @@
     "erklaerungKurz": "Split-Scope teilt den Bereich ohne Abgleich; Failover gleicht ab – Lastenausgleich (beide aktiv) oder Hot-Standby (einer wartet).",
     "erklaerungLang": "Drei Wege, den DHCP-Dienst gegen den Ausfall eines Servers abzusichern – und ein Notbehelf.\n• Split-Scope: einfach, auch mit verschiedenen Produkten möglich; der kleine Teil reicht nur begrenzt.\n• Failover-Lastenausgleich: beide Server teilen sich die Clients, die Lease-Datenbank wird synchronisiert.\n• Failover-Hot-Standby: aktiver und passiver Partner, typisch bei einem Reserve-Server an einem zweiten Standort.\n• Lange Lease ist keine Redundanz, verschafft aber Zeit für die Reparatur.\nMerke: Failover = gemeinsamer Bereich mit Abgleich; Split-Scope = geteilter Bereich ohne Abgleich.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",
+    "tipp": "Stelle zu jedem Verfahren zwei Fragen: Wie viele Server vergeben zur selben Zeit, und wissen sie voneinander?",
     "wissenspunkt": {
       "id": "M04-dhcp-ausfallsicherheit",
       "naehe": "kern"
@@ -1377,6 +1384,7 @@
     "erklaerungKurz": "Das Gateway muss im eigenen Netz liegen: für VLAN 40 ist es 192.168.40.1, nicht die Gateway-Adresse von VLAN 30.",
     "erklaerungLang": "Ein Client kann nur ein Gateway in seinem eigenen Netz direkt erreichen.\n• 192.168.30.1 liegt außerhalb von 192.168.40.0/24 – der Client kann es nicht per ARP auflösen.\n• Im selben VLAN klappt die Kommunikation, weil dafür kein Gateway nötig ist.\n• Der DNS-Server darf in einem anderen Netz liegen, er wird über das Gateway erreicht.\n• Richtig: Option 003 Router 192.168.40.1.\nMerke: Option 003 = Gateway im EIGENEN Netz des Bereichs.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",
+    "tipp": "Was geht noch, was nicht mehr? Grenze ein, an welcher Stelle der Weg scheitert, und prüfe dann jede Zeile gegen das Netz von VLAN 40.",
     "wissenspunkt": {
       "id": "M04-dhcp-bereich",
       "naehe": "kern"
@@ -1412,6 +1420,7 @@
     "erklaerungKurz": "Der DHCP-Server 192.168.0.1 gehört nicht zur Firma – typisch für einen eingesteckten privaten Router (Rogue-DHCP).",
     "erklaerungLang": "Der Eintrag „DHCP-Server“ in ipconfig /all zeigt, wer die Adresse vergeben hat.\n• Der richtige Server wäre 192.168.30.10 (über den Relay).\n• 192.168.0.1 ist die typische Adresse eines Heimrouters.\n• Abhilfe: Gerät suchen und entfernen, dauerhaft DHCP-Snooping auf den Access-Switches.\nMerke: Fremder DHCP-Server im ipconfig = Rogue-DHCP.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb – Fehlersuche am Client",
+    "tipp": "Vergleiche die gezeigten Adressen mit denen der Firma. Welche Angabe verrät, von wem der Rechner seine Einstellungen hat?",
     "wissenspunkt": {
       "id": "M04-dhcp-stoerung",
       "naehe": "kern"
@@ -1476,6 +1485,7 @@
     "erklaerungKurz": "Ack → T1 (Unicast, 50 %) → T2 (Broadcast, 87,5 %) → Lease-Ende → Discover ohne Antwort → APIPA.",
     "erklaerungLang": "So verliert ein Client bei dauerhaft fehlendem Server seine Adresse.\n• Renewing ab T1: Der Client fragt zuerst seinen bekannten Server direkt.\n• Rebinding ab T2: jeder DHCP-Server darf jetzt verlängern.\n• Nach Lease-Ende beginnt der Client wieder mit Discover.\n• Antwortet niemand, vergibt Windows eine APIPA-Adresse.\nMerke: Erst Unicast, dann Broadcast, dann APIPA.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",
+    "tipp": "Denke an eine Zeitachse von 0 bis 100 % der Lease. Was versucht der Client jeweils, bevor er aufgibt?",
     "wissenspunkt": {
       "id": "M04-dhcp-lease",
       "naehe": "kern"
@@ -1579,6 +1589,7 @@
     "erklaerungKurz": "Broadcast rein, Unicast raus: der Relay-Agent leitet weiter und trägt seine eigene Adresse 192.168.40.1 (giaddr) ein.",
     "erklaerungLang": "Der Relay-Agent verbindet die Broadcast-Welt des Clients mit dem gerouteten Netz.\n• Discover kommt als Broadcast an der VLAN-40-Schnittstelle an.\n• ip helper-address macht die Schnittstelle zum Relay-Agent.\n• Weitergeleitet wird per Unicast an 192.168.30.10.\n• giaddr = 192.168.40.1 sagt dem Server: Bereich 192.168.40.0/24.\nMerke: Relay: Broadcast annehmen, Unicast weitergeben, eigene Schnittstelle als giaddr eintragen.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",
+    "tipp": "Überlege, was der Client beim Start noch nicht weiß und was der Switch dagegen schon kennt. Das bestimmt jeweils die Art der Sendung.",
     "wissenspunkt": {
       "id": "M04-dhcp-relay",
       "naehe": "kern"
@@ -1614,6 +1625,7 @@
     "erklaerungKurz": "Bleibt nach /renew 169.254.x.x, hat kein DHCP-Server geantwortet – Fehler auf dem Weg zum Server oder am Server.",
     "erklaerungLang": "/release und /renew sind die Client-Werkzeuge der DHCP-Fehlersuche.\n• /release gibt die Lease frei (DHCP-Release).\n• /renew startet eine neue Anfrage; ohne Antwort folgt eine Fehlermeldung.\n• Prüfreihenfolge: Kabel und Link, Switchport und VLAN, Relay, DHCP-Server und freie Adressen im Bereich.\nMerke: /renew ohne Erfolg = kein DHCP-Server erreichbar.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb – Fehlersuche am Client",
+    "tipp": "Woher stammt eine Adresse, die mit 169.254 beginnt? Und was bedeutet es, wenn der neue Versuch daran nichts ändert?",
     "wissenspunkt": {
       "id": "M04-dhcp-stoerung",
       "naehe": "kern"
@@ -1763,6 +1775,7 @@
     "erklaerungKurz": "DHCPv6: UDP 546/547, Multicast statt Broadcast. SLAAC: Präfix vom Router, Interface-ID vom Client.",
     "erklaerungLang": "IPv6 hat keine Broadcasts mehr.\n• DHCPv6-Clients senden an die Multicast-Adresse ff02::1:2 (alle DHCP-Server und -Relays).\n• Stateful DHCPv6 führt Buch über Adressen, ähnlich wie DHCP bei IPv4.\n• SLAAC: der Router nennt nur das Präfix, der Client bildet die Interface-ID selbst.\nMerke: IPv6: Multicast statt Broadcast – und SLAAC braucht keinen Server mit Adresstabelle.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb – DHCPv6 und SLAAC",
+    "tipp": "Prüfe jede Aussage für sich: Welche Ports und Sendearten gibt es, wer führt Buch über Clients, wer liefert welchen Teil der Adresse?",
     "wissenspunkt": {
       "id": "M04-ipv6",
       "naehe": "kern"
@@ -1912,6 +1925,7 @@
     "erklaerungKurz": "Der Relay gehört auf die Layer-3-Schnittstelle im VLAN des Clients – hier die Gateway-Schnittstellen des Core-Switches für VLAN 10 und 40.",
     "erklaerungLang": "Der Relay muss den Broadcast des Clients noch sehen können und zugleich routen.\n• Der Broadcast endet an der Gateway-Schnittstelle des VLAN auf dem Core-Switch.\n• Dort wird er als Unicast an 192.168.30.10 weitergeleitet.\n• VLAN 30 braucht keinen Relay – Server und Clients liegen dort im selben Netz.\nMerke: Relay = auf dem Gateway jedes Client-VLANs ohne eigenen DHCP-Server.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",
+    "tipp": "Der Relay muss die Anfrage des Clients hören und in ein anderes Netz weitergeben können. Welches Gerät im Bild kann beides?",
     "wissenspunkt": {
       "id": "M04-dhcp-relay",
       "naehe": "kern"
@@ -1957,6 +1971,7 @@
     "erklaerungKurz": "APIPA in einem ganzen VLAN bei laufendem Server zeigt auf den Weg dorthin: Nach dem Umbau fehlt der Relay (ip helper-address) für VLAN 40.",
     "erklaerungLang": "Die Kette übt das Eingrenzen: erst den Client deuten, dann das Fehlerbild über mehrere Clients.\n• 169.254.x.x heißt: Discover ohne Antwort.\n• Betrifft es ein ganzes VLAN, ist kein einzelner Client schuld.\n• Funktioniert ein anderes VLAN mit demselben Server, läuft der Server.\n• Bleibt: der Weg vom VLAN 40 zum Server – Relay auf der Gateway-Schnittstelle 192.168.40.1.\nMerke: Ein VLAN ohne Adressen, andere VLANs gesund: zuerst den Relay prüfen.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",
+    "tipp": "Vergleiche, was in beiden VLANs gleich ist und was sich geändert hat. Das grenzt die Ursache ein, bevor du etwas umstellst.",
     "wissenspunkt": {
       "id": "M04-dhcp-relay",
       "naehe": "kern"
@@ -2002,6 +2017,7 @@
     "erklaerungKurz": "Ausfall trifft zuerst neue Geräte. Gleichzeitige Vergabe mit Abgleich = Failover-Lastenausgleich; Hot-Standby hält den Partner zurück, Split-Scope gleicht nicht ab.",
     "erklaerungLang": "Die Kette verbindet die Wirkung der Lease mit der Wahl des Verfahrens.\n• Lease 8 h: laufende Clients halten bis zu 8 h durch, neue Clients sofort ohne Adresse.\n• Failover-Lastenausgleich: beide aktiv, gemeinsamer Bereich, Leases synchronisiert.\n• Failover-Hot-Standby: der zweite wartet und springt erst beim Ausfall ein.\n• Split-Scope 80/20: zwei getrennte Teilbereiche ohne Abgleich.\nMerke: Beide aktiv mit Abgleich = Lastenausgleich; einer wartet = Hot-Standby.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",
+    "tipp": "Schritt 1: Wozu braucht ein Gerät den Server und wann? Schritt 2: Frage je Verfahren, wie viele Server aktiv sind und ob sie abgleichen.",
     "wissenspunkt": {
       "id": "M04-dhcp-ausfallsicherheit",
       "naehe": "kern"
@@ -2047,6 +2063,7 @@
     "erklaerungKurz": "Fremder DHCP-Server = Rogue-DHCP. Dauerhafter Schutz: DHCP-Snooping am Access-Switch, Antworten nur über den trusted Uplink.",
     "erklaerungLang": "Rogue-DHCP fällt im ipconfig am fremden DHCP-Server-Eintrag auf.\n• Nur ein Teil der Clients ist betroffen – der fremde Server antwortete schneller.\n• Sofortmaßnahme: Gerät suchen (Switchport, MAC-Tabelle) und entfernen, Clients mit /release und /renew neu versorgen.\n• Dauerhaft: DHCP-Snooping; eine kürzere Lease oder ein zweiter Server ändern am Angriffsweg nichts.\nMerke: Rogue-DHCP erkennen am DHCP-Server-Eintrag, verhindern mit DHCP-Snooping.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",
+    "tipp": "Wenn nur einige im selben Raum betroffen sind: Vergleiche die Adressdaten eines gestörten und eines funktionierenden Rechners.",
     "wissenspunkt": {
       "id": "M04-dhcp-stoerung",
       "naehe": "kern"

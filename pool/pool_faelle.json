@@ -122,7 +122,7 @@
         "frage": "e) Für die Einführung der Werkstattsoftware wird ein Plan aufgestellt. Bewerten Sie die folgenden Aussagen zu Planung, Durchführung und Abschluss jeweils als wahr oder falsch.",
         "aussagen": [
           {
-            "text": "Das Exportieren und Bereinigen der bisherigen Geräteliste gehört bereits in die Planung und nicht erst in die Umstellung.",
+            "text": "Welche alten Gerätedaten übernommen und wie sie bereinigt werden, wird schon in der Planung festgelegt.",
             "wahr": true
           },
           {
@@ -143,7 +143,7 @@
           }
         ],
         "erklaerungKurz": "Planung: Anforderungen abstimmen, Altdaten vorbereiten, Schulung terminieren. Durchführung: installieren, Daten übernehmen, testen, schulen. Abschluss: Umstellung, Dokumentation, Ansprechpartner, Retrospektive. Die Sicherung der Altdaten steht VOR der Umstellung.",
-        "erklaerungLang": "Ein Einführungsplan ordnet jede Aufgabe einer Phase zu, und jede Phase hat ihre eigenen Risiken.\n• Planung: Lastenheft und Pflichtenheft abstimmen, die bisherige Geräteliste exportieren und bereinigen, Schulungstermine legen. Risiko: unvollständige Anforderungen, Terminverzug.\n• Durchführung: Software installieren, Daten übernehmen, Schnittstellen gegen die Inventarliste testen, Anwender schulen. Risiko: fehlerhafte Altdaten, Leistungsprobleme, Widerstand der Anwender.\n• Abschluss: Umstellung, Dokumentation, benannter Ansprechpartner, Retrospektive. Risiko: Ausfall im Betrieb, Datenverlust.\n• Die Sicherung der Altdaten ist die Rückfallebene für die Umstellung. Sie muss VORHER stehen, sonst schützt sie genau in dem Moment nicht, für den sie gedacht ist.\n• Eine ähnliche Oberfläche ersetzt keine Schulung: Die Abläufe dahinter ändern sich, nicht die Knöpfe.\nMerke: Jede Phase endet mit einem Meilenstein und einem Test, bevor die nächste beginnt.",
+        "erklaerungLang": "Ein Einführungsplan ordnet jede Aufgabe einer Phase zu, und jede Phase hat ihre eigenen Risiken.\n• Planung: Lastenheft und Pflichtenheft abstimmen, festlegen, welche Altdaten wie übernommen werden, Schulungstermine legen. Risiko: unvollständige Anforderungen, Terminverzug.\n• Durchführung: Software installieren, Daten übernehmen, Schnittstellen gegen die Inventarliste testen, Anwender schulen. Risiko: fehlerhafte Altdaten, Leistungsprobleme, Widerstand der Anwender.\n• Abschluss: Umstellung, Dokumentation, benannter Ansprechpartner, Retrospektive. Risiko: Ausfall im Betrieb, Datenverlust.\n• Die Sicherung der Altdaten ist die Rückfallebene für die Umstellung. Sie muss VORHER stehen, sonst schützt sie genau in dem Moment nicht, für den sie gedacht ist.\n• Eine ähnliche Oberfläche ersetzt keine Schulung: Die Abläufe dahinter ändern sich, nicht die Knöpfe.\nMerke: Jede Phase endet mit einem Meilenstein und einem Test, bevor die nächste beginnt.",
         "verweis": "Modul 01, Abschnitt 1.1 – Projektphasen: Wasserfallmodell vs. Scrum"
       }
     ]
@@ -1494,7 +1494,7 @@
       {
         "typ": "zuordnung",
         "schwierigkeit": 3,
-        "frage": "d) Sie haben die Einstellung am Notebook berichtigt und prüfen nun Schritt für Schritt. Ordnen Sie jedem Befehl zu, was Sie damit hier feststellen oder auslösen.",
+        "frage": "d) Sie haben den Fehler behoben und prüfen nun Schritt für Schritt. Ordnen Sie jedem Befehl zu, was Sie damit hier feststellen oder auslösen.",
         "paare": [
           [
             "ipconfig /renew",
@@ -1750,7 +1750,7 @@
       {
         "typ": "mc",
         "schwierigkeit": 3,
-        "frage": "b) Sie planen die Termine für die Einweisung. Wie viele Stunden dauern alle Termine zusammen?",
+        "frage": "b) Sie planen die Termine für die Einweisung. Wie viele Stunden dauern alle Termine zusammen mindestens?",
         "optionen": [
           "10,5 Stunden",
           "9,0 Stunden",

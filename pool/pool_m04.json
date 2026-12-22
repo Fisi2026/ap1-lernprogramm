@@ -3419,9 +3419,9 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "In einem Use-Case-Diagramm eines Geldautomaten: Die Aktion \"PIN prüfen\" ist mit include zum Use-Case \"Geld abheben\" verbunden. Die Aktion \"Kontoauszug drucken\" ist mit extend verbunden. Welche Aussage ist korrekt?",
+    "frage": "In einem Use-Case-Diagramm eines Geldautomaten: Der Use-Case \"PIN prüfen\" ist mit include zum Use-Case \"Geld abheben\" verbunden. Der Use-Case \"Kontoauszug drucken\" ist mit extend verbunden. Welche Aussage ist korrekt?",
     "optionen": [
-      "PIN prüfen MUSS immer vor Geldabheben ausgeführt werden; Kontoauszug KANN optional gedruckt werden",
+      "Bei jedem Geldabheben wird auch die PIN geprüft; der Kontoauszug kann zusätzlich gedruckt werden",
       "PIN prüfen ist optional, das Drucken des Kontoauszugs dagegen bei jedem Vorgang Pflicht",
       "Beide Schritte sind optional und können vom Kunden im Menü einzeln abgewählt werden",
       "Beide Schritte sind Pflicht und laufen bei jeder Abhebung automatisch nacheinander ab"
@@ -8830,6 +8830,7 @@
     "erklaerungKurz": "Fehlersuche: ipconfig → ping → tracert/traceroute → nslookup. Schritt für Schritt, von lokal zu remote.",
     "erklaerungLang": "Die systematische Fehlersuche für Kappelrodeck arbeitet sich Schicht für Schicht vom lokalen Rechner bis zum Server vor.\n• Lokal (ipconfig): Erst weitermachen, wenn der Client eine korrekte DHCP- oder statische IP hat. Eine Link-Local-Adresse (169.254) ist ein DHCP-Fehler, kein Server-Problem.\n• Erreichbarkeit (ping): Antwortet ping, ist der Server online und das Netz reicht hin. Bei Timeouts weitersuchen.\n• Pfad (tracert): zeigt jeden Hop bis zum Server; bricht die Kette ab Hop 5 (z. B. an einer Firewall) ab, liegt das Problem dort oder dahinter.\n• DNS (nslookup): nur nötig, wenn ein Hostname verwendet wird.\n• Optional: arp -a zeigt den lokalen ARP-Cache (ARP = Address Resolution Protocol) und deckt doppelte Adressen auf.\nMerke: Von lokal (ipconfig) über Erreichbarkeit (ping) und Pfad (tracert) bis DNS (nslookup) – das ist Best Practice.",
     "verweis": "Modul 04, Abschnitt 4.5: Strukturierte Netzwerk-Fehlersuche",
+    "tipp": "Arbeite dich vom eigenen Rechner Schritt für Schritt zum Ziel vor. Welche Frage beantwortet jeder Befehl, und was folgt aus einem Fehler?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -8995,6 +8996,7 @@
     "erklaerungKurz": "Systematische Fehlersuche verläuft von lokal (eigene Config) zu remote (Internet): zuerst ipconfig, dann Gateway, dann Internet, dann DNS.",
     "erklaerungLang": "Die Befehlsreihenfolge isoliert ein Netzwerkproblem systematisch: lokal, Subnetz, Internet, DNS.\n• ipconfig: zeigt, ob der PC eine gültige IP hat (nicht 169.254.x.x – das ist der APIPA-Fallback bei DHCP-Fehler; APIPA = Automatic Private IP Addressing).\n• ping zum Gateway: prüft die Konnektivität auf Layer-2/3.\n• ping zur externen IP (8.8.8.8): prüft Routing und ISP-Verbindung (ISP = Internet Service Provider, Internetanbieter).\n• nslookup: testet die DNS-Auflösung (ob Domänennamen in IPs aufgelöst werden).\nMerke: Die Hierarchie beantwortet nacheinander: Lokal? Subnet? Internet? DNS?",
     "verweis": "Modul 04, Abschnitt 4.5 – Systematische Netzwerkfehlersuche mit Konsolenbefehlen",
+    "tipp": "Von innen nach außen: Jeder Schritt setzt voraus, dass der vorige geklappt hat. Was liegt am nächsten am eigenen Rechner?",
     "wissenspunkt": {
       "id": "M04-fehlersuche-vorgehen",
       "naehe": "kern"
@@ -9024,6 +9026,7 @@
     "erklaerungKurz": "OS-Installation folgt einer Sequenz: Partitionieren → Formatieren → OS-Installation → Treiber → Updates.",
     "erklaerungLang": "Die Reihenfolge bei einer Betriebssystem-Installation ergibt sich aus technischen Abhängigkeiten.\n• Partitionierung teilt die physische Festplatte in logische Bereiche auf.\n• Formatierung bereitet das Dateisystem vor und löscht alte Daten.\n• Die OS-Installation kopiert die Kernel-Dateien und Grundkomponenten (OS = Operating System, Betriebssystem).\n• Treiber ermöglichen den Hardware-Zugriff – ohne Netzwerk-Treiber gibt es kein Internet.\n• Updates patchen Sicherheitslücken und verbessern die Stabilität.\nMerke: Diese Reihenfolge ist unveränderlich – das OS braucht eine formatierte Partition, die Treiber brauchen das OS.",
     "verweis": "Modul 04, Abschnitt 4.1 – Betriebssystem-Installation und Hardwarekonfiguration",
+    "tipp": "Frage bei jedem Schritt: Was muss schon fertig sein, damit er überhaupt möglich ist?",
     "wissenspunkt": {
       "id": "M04-betriebssystem",
       "naehe": "kern"
@@ -9126,6 +9129,7 @@
     "erklaerungKurz": "Klasse A: 1–126 (10.0.0.0/8). Klasse C: 192–223 (z. B. 192.168.1.0/24). Localhost: 127.0.0.1.",
     "erklaerungLang": "IPv4-Adressen werden nach ihrem ersten Byte in Klassen eingeteilt.\n• Klasse A (1–126): 16.777.216 Adressen pro Netzwerk.\n• Klasse C (192–223): 256 Adressen pro Netzwerk.\n• 127.0.0.0/8 ist für Loopback-Tests und die Localhost-Kommunikation innerhalb eines Rechners reserviert.\n• Typischer Fehler: alle privaten Netze für Klasse C halten. 10.0.0.0 ist Klasse A, 172.16.0.0 Klasse B (128–191), 192.168.0.0 Klasse C.\nMerke: Die Klasse erkennt man am ersten Byte; 127.0.0.0/8 ist immer der eigene Rechner (Loopback).",
     "verweis": "Modul 04, Abschnitt 4.1 – IP-Adressierung und IPv4-Adressklassen",
+    "tipp": "Entscheidend ist nur die erste Zahl der Adresse. Vergleiche sie mit dem Bereich, der in der Klammer steht.",
     "wissenspunkt": {
       "id": "M04-ipv4-aufbau",
       "naehe": "kern"
@@ -9288,6 +9292,7 @@
     "erklaerungKurz": "Die Variable 'ergebnis' wird auf den konstanten Wert 5 gesetzt, nicht erhöht. Die Bedingung 'ergebnis != 10' wird niemals falsch und die Schleife läuft endlos.",
     "erklaerungLang": "Der Fehler ist eine Endlosschleife: Die Variable bleibt ab dem ersten Durchlauf immer 5 und erreicht die 10 nie, deshalb wird die Abbruchbedingung nie falsch.\n• ergebnis=0, Bedingung 0!=10 ist wahr → ergebnis wird auf 5 gesetzt.\n• Nächster Durchlauf: ergebnis=5, Bedingung 5!=10 ist wahr → ergebnis wird wieder auf 5 gesetzt.\n• Das wiederholt sich endlos.\n• Korrekt ist 'ergebnis = ergebnis + 1' bzw. 'ergebnis += 1', damit die Variable schrittweise steigt, bis sie 10 erreicht.\nMerke: Eine Schleife braucht in jedem Durchlauf eine Änderung, die sie der Abbruchbedingung näherbringt – sonst läuft sie endlos.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest und Fehlersuche in Schleifen",
+    "tipp": "Spiele die ersten drei Durchläufe durch und schreibe den Wert der Variablen nach jedem Durchlauf auf.",
     "wissenspunkt": {
       "id": "M04-kontrollstrukturen",
       "naehe": "kern"
@@ -9346,6 +9351,7 @@
     "erklaerungKurz": "Für Dateien ist 644 (rw-r--r--) richtig, 755 (rwxr-xr-x) gehört zu Verzeichnissen. Die '.htaccess' fällt hier aus der Reihe: Sie wird mit 755 ausführbar gesetzt, obwohl sie eine reine Konfigurationsdatei ist – wie die beiden Zeilen davor gehört sie auf 644.",
     "erklaerungLang": "Der Fehler ist die zu weite Berechtigung: eine Konfigurationsdatei darf nicht ausführbar sein.\n• '755' bedeutet: Besitzer lesen/schreiben/ausführen (7), Gruppe lesen/ausführen (5), Andere lesen/ausführen (5) – korrekt für Skripte oder Verzeichnisse.\n• Die Datei '.htaccess' ist eine Konfigurationsdatei für den Apache-Webserver und soll NICHT ausführbar sein.\n• Korrekt ist '644' (Besitzer lesen/schreiben, Gruppe und Andere nur lesen), also: 'chmod 644 .htaccess'.\nMerke: Konfigurationsdateien bekommen 644 (nur lesen/schreiben), ausführbare Dateien 755.",
     "verweis": "Modul 04, Abschnitt 4.5 – Dateiberechtigungen und Sicherheit",
+    "tipp": "Zerlege jede Zahl in Besitzer, Gruppe und andere (r = 4, w = 2, x = 1). Passt das Recht zu dem, was mit der Datei gemacht wird?",
     "wissenspunkt": {
       "id": "M04-linux-shell",
       "naehe": "kern"
@@ -9376,6 +9382,7 @@
     "erklaerungKurz": "Ein /27-Präfix korrespondiert mit der Subnetzmaske 255.255.255.224, nicht 255.255.255.128. Die Maske 255.255.255.128 entspricht einem /25-Präfix.",
     "erklaerungLang": "Der Fehler ist eine falsche Subnetzmaske: /27 ergibt im letzten Oktett 224, nicht 128.\n• Bei /27 sind 27 Bits auf 1 gesetzt und 5 Bits auf 0.\n• Das letzte Oktett ist damit 11100000 (binär) = 224 (dezimal), die Maske also 255.255.255.224.\n• Die fehlerhafte Maske 255.255.255.128 entspricht 10000000 (binär) = 128 und wäre ein /25-Präfix.\n• Korrekt ist: 'Subnetzmaske: 255.255.255.224'.\nMerke: /27 = 255.255.255.224 (letztes Oktett 11100000), /25 = 255.255.255.128.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting und Netzwerkadressierung",
+    "tipp": "Rechne jede Zeile aus der vorigen nach: Bits aus der Subnetzzahl, Präfix aus den Bits, Maske aus den Stellenwerten der Netzbits (128, 64, 32 …).",
     "wissenspunkt": {
       "id": "M04-subnetz-bilden",
       "naehe": "kern"
@@ -9493,6 +9500,7 @@
     "erklaerungKurz": "Die Broadcastadresse (255) sollte NICHT als Gateway verwendet werden. Das Gateway muss eine normale Host-Adresse sein, z. B. die Router-Schnittstelle 192.168.10.1.",
     "erklaerungLang": "Der Fehler ist eine unbrauchbare Gateway-Adresse: Netz- und Broadcastadresse dürfen nicht als Gateway dienen.\n• Im Netzwerk 192.168.10.0/24 ist 192.168.10.0 die Netzadresse und 192.168.10.255 die Broadcastadresse (für Broadcasts an alle Hosts).\n• Das Gateway muss eine reguläre Host-Adresse im Netzwerk sein, typischerweise 192.168.10.1 (die Router-Schnittstelle).\n• Korrekt ist: 'Gateway: 192.168.10.1'.\nMerke: Das Gateway ist eine normale Host-Adresse – nie die Netz- oder Broadcastadresse.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP-Konfiguration und Netzwerk-Architektur",
+    "tipp": "Bestimme zuerst, welche Adressen das Netz hat und welche davon ein Gerät bekommen darf. Prüfe dann jede Zeile.",
     "wissenspunkt": {
       "id": "M04-dhcp-bereich",
       "naehe": "kern"
@@ -9523,6 +9531,7 @@
     "erklaerungKurz": "Die Netzadresse 10.0.5.0 ist NICHT eine verwertbare Host-Adresse. Die erste verwertbare Host-Adresse ist 10.0.5.1 (die Netzadresse ist reserviert).",
     "erklaerungLang": "Der Fehler betrifft die erste Host-Adresse: Sie ist immer Netzadresse + 1.\n• Reserviert (nicht für Hosts nutzbar) sind die Netzadresse (z. B. 10.0.5.0) und die Broadcastadresse (z. B. 10.0.5.127).\n• Die verwertbaren Host-Adressen beginnen immer bei Netzadresse + 1.\n• Beim /25-Subnetz 10.0.5.0/25 reichen die verwertbaren Adressen von 10.0.5.1 bis 10.0.5.126.\n• Korrekt ist: 'Erste verwertbare Host-Adresse: 10.0.5.1'.\nMerke: Erste Host-Adresse = Netzadresse + 1, letzte = Broadcast − 1.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting und verwertbare Host-Adressen",
+    "tipp": "Berechne die Blockgröße des Präfixes und daraus alle fünf Angaben selbst, bevor du vergleichst.",
     "wissenspunkt": {
       "id": "M04-subnetz-zuordnen",
       "naehe": "kern"
@@ -9552,6 +9561,7 @@
     "erklaerungKurz": "Ein Name darf nicht gleichzeitig einen A-Record und einen CNAME-Record haben (RFC 1034/2181): 'www' ist bereits in Zeile 2 als A-Record vergeben. Entweder A oder CNAME – beides zusammen ist unzulässig. Dass ein CNAME auf einen Namen außerhalb der eigenen Zone zeigt, ist dagegen völlig normal.",
     "erklaerungLang": "Der Fehler ist ein Konflikt im DNS: Derselbe Name kann nicht gleichzeitig A-Record und CNAME-Record sein (CNAME = Canonical Name, Alias).\n• Ein Name darf nicht zugleich A- und CNAME-Record sein – Zeile 2 definiert 'www' bereits als A-Record (192.168.1.20).\n• Ein CNAME darf auf einen Namen innerhalb der eigenen Zone oder auf einen externen FQDN zeigen (FQDN = Fully Qualified Domain Name) – nur darf der Aliasname selbst keinen weiteren Eintrag (z. B. A-Record) haben.\n• Die letzte Zeile ist deshalb redundant und fehlerhaft.\n• Korrekt wäre entweder nur 'www  IN  A  192.168.1.20' oder 'www  IN  CNAME  webserver.example.com.' (wenn webserver ein anderer Host ist).\nMerke: Ein Name ist entweder A-Record (IP) oder CNAME (Alias) – nie beides gleichzeitig.",
     "verweis": "Modul 04, Abschnitt 4.5: DNS-Konfiguration und Zonendateien",
+    "tipp": "Lies die Einträge nicht einzeln, sondern zusammen: Welche Regeln gelten, wenn ein Name mehr als einen Eintrag hat?",
     "wissenspunkt": {
       "id": "M04-dns",
       "naehe": "kern"
@@ -9616,6 +9626,7 @@
     "erklaerungKurz": "Subnetting teilt ein Netzwerk in kleinere Subnetze. Für 8 Subnets benötigt man 3 Bits (2^3=8). Das neue Präfix ist /27, pro Subnet stehen 30 nutzbare Adressen zur Verfügung.",
     "erklaerungLang": "Um 8 Subnetze zu bilden, braucht man 3 zusätzliche Bits – das ergibt /27 mit je 30 nutzbaren Host-Adressen.\n• Schritt 1: Für 8 Subnetze gilt 2^n = 8, also n = 3 Bits.\n• Schritt 2: Neues Präfix: /24 + 3 = /27.\n• Schritt 3: Pro Subnetz 2^(32-27) = 2^5 = 32 Adressen insgesamt, minus 2 (Netz- und Broadcastadresse) = 30 nutzbare Host-Adressen.\n• Schritt 4: Die 8 Subnetze beginnen bei 192.168.10.0/27 (0), 192.168.10.32/27 (32), 192.168.10.64/27 (64), 192.168.10.96/27 (96), 192.168.10.128/27, 192.168.10.160/27, 192.168.10.192/27, 192.168.10.224/27. Jedes Subnetz hat einen Adressbereich von 32 Adressen (Differenz 32).\n• Typischer Fehler: Wer Netz- und Broadcastadresse nicht abzieht, erhält 32 statt 30 nutzbare Adressen.\nMerke: Subnetting segmentiert ein Netz sauberer und sicherer; jedes zusätzliche Bit verdoppelt die Zahl der Subnetze.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting: ein Netz in mehrere Netze teilen",
+    "tipp": "Subnetze = 2 hoch geliehene Bits. Präfix = altes Präfix plus diese Bits. Hosts = 2 hoch restliche Bits minus 2. Blockgröße = 2 hoch restliche Bits.",
     "varianten": [
       {
         "frage": "Ein Unternehmen nutzt das Netzwerk 192.168.20.0/24. Dieses soll in 4 gleich große Subnets für verschiedene Abteilungen aufgeteilt werden. Berechne die neue Subnetzmaske, die Anzahl der nutzbaren Adressen pro Subnet und gib die ersten vier Subnets an.",
@@ -9913,6 +9924,7 @@
     "erklaerungKurz": "Open Source erlaubt Einsicht, Änderung und Weitergabe; gekaufte proprietäre Software gewährt nur Nutzungsrechte; die GPL hat Copyleft; Volumenlizenzen gelten für viele Geräte. Freeware ist nur kostenlos, nicht quelloffen; das Urheberrecht ist nicht übertragbar.",
     "erklaerungLang": "Open Source heißt einsehbarer Quellcode, Freeware nur kostenlose Nutzung – gekauft wird immer nur ein Nutzungsrecht.\n• Open-Source-Lizenzen gewähren die Freiheit, den Quellcode einzusehen, zu verändern und weiterzugeben.\n• Freeware ist dagegen lediglich kostenlos nutzbar – der Quellcode bleibt meist verschlossen.\n• Beim Kauf proprietärer Software erhält der Kunde nur ein Nutzungsrecht (Lizenz); das Urheberrecht verbleibt beim Hersteller.\n• In Deutschland ist das Urheberrecht als solches nicht übertragbar (§ 29 UrhG = Urheberrechtsgesetz) – verkauft werden können nur Nutzungsrechte.\n• Copyleft-Lizenzen wie die GPL verpflichten dazu, abgeleitete Werke bei Weitergabe unter dieselbe Lizenz zu stellen (GPL = GNU General Public License).\n• Volumenlizenzen decken eine vereinbarte Anzahl von Installationen ab und vereinfachen die Lizenzverwaltung im Unternehmen.\nMerke: Kostenlos heißt nicht quelloffen – und gekauft wird nie das Urheberrecht, sondern nur die Nutzung.",
     "verweis": "Modul 04, Abschnitt 4.4 – Softwarelizenzen & Urheberrecht",
+    "tipp": "Trenne bei jeder Aussage drei Fragen: Was kostet es, was darf man damit tun, und wem gehört das Werk?",
     "distraktorErklaerungen": [
       "",
       "Freeware ist nur kostenlos nutzbar; der Quellcode bleibt meist proprietär und ist nicht offengelegt.",
@@ -9991,6 +10003,7 @@
     "erklaerungKurz": "Eine Meldung wie \"Fehler 37\" ist nicht selbsterklärend: Der Nutzer erfährt weder Ursache noch Lösungsweg. Das verletzt die Selbstbeschreibungsfähigkeit (und erschwert zugleich die Fehlerkorrektur).",
     "erklaerungLang": "Verletzt ist die Selbstbeschreibungsfähigkeit: Jeder Dialogschritt muss unmittelbar verständlich sein oder auf Anfrage erklärt werden.\n• Eine gute Fehlermeldung nennt WAS falsch ist, z. B. \"Ungültiges Datum\".\n• Sie nennt WO der Fehler liegt – etwa durch Markieren des Feldes.\n• Sie nennt WIE er behoben wird, z. B. \"Format TT.MM.JJJJ verwenden\".\n• Kryptische Fehlercodes ohne Klartext sind ein klassisches Prüfungsbeispiel für einen Verstoß gegen diesen Grundsatz – eng verwandt mit mangelnder Fehlertoleranz.\nMerke: Selbstbeschreibungsfähigkeit heißt WAS, WO und WIE in einer Meldung.",
     "verweis": "Modul 04, Abschnitt 4.7 – Bildschirmausgabemasken und ISO 9241-110",
+    "tipp": "Versetze dich in den Nutzer vor dem Bildschirm: Was fehlt ihm in diesem Moment? Ordne das dem passenden Grundsatz zu.",
     "wissenspunkt": {
       "id": "M04-gui-ergonomie",
       "naehe": "kern"
@@ -10025,6 +10038,7 @@
     "erklaerungKurz": "Barrierefrei sind: hohe Kontraste, vollständige Tastaturbedienung und Alternativtexte für Screenreader. Reine Rot-Grün-Codierung schließt Farbfehlsichtige aus; fixe Kleinstschrift behindert Sehbeeinträchtigte.",
     "erklaerungLang": "Barrierefreie Masken brauchen Kontrast, Bedienbarkeit ohne Maus, Alternativtexte und Informationen, die nicht nur über Farbe laufen.\n• Ausreichender Kontrast: mindestens 4,5:1 für normalen Text.\n• Bedienbarkeit ohne Maus: sinnvolle Tab-Reihenfolge, sichtbarer Fokus.\n• Alternativtexte für Nicht-Text-Inhalte, zum Beispiel Bilder.\n• Informationen nie nur über Farbe vermitteln – zusätzlich Symbol oder Text, wichtig bei Rot-Grün-Schwäche.\n• Skalierbare Schriftgrößen und verständliche Sprache.\n• Die Regeln lehnen sich an WCAG und BITV an (WCAG = Web Content Accessibility Guidelines, Richtlinien für barrierefreie Webinhalte; BITV = Barrierefreie-Informationstechnik-Verordnung).\nMerke: Barrierefreiheit nützt allen Nutzern, nicht nur Menschen mit Behinderung.",
     "verweis": "Modul 04, Abschnitt 4.7 – Bildschirmausgabemasken und ISO 9241-110",
+    "tipp": "Stelle dir Menschen vor, die nicht oder schlecht sehen, Farben verwechseln oder keine Maus nutzen. Hilft oder schadet ihnen die Maßnahme?",
     "distraktorErklaerungen": [
       "",
       "",
@@ -10347,6 +10361,7 @@
     "erklaerungKurz": "Pflichtfelder unmarkiert = Selbstbeschreibungsfähigkeit; nur Farbcodierung = Barrierefreiheit; Abbrechen ohne Rückfrage = Fehlertoleranz/Steuerbarkeit; fremdes Design = Corporate Identity/Design.",
     "erklaerungLang": "Bei einer Maskenbewertung in der AP1 gehören drei Teile in die Antwort: Mangel, Prinzip, Vorschlag (AP1 = Abschlussprüfung Teil 1).\n• Den Mangel benennen.\n• Das verletzte Prinzip korrekt zuordnen – ISO-9241-Grundsatz, Barrierefreiheitsregel oder CI-Vorgabe (ISO = International Organization for Standardization; CI = Corporate Identity).\n• Einen umsetzbaren Verbesserungsvorschlag machen.\n• Wichtig ist die genaue Zuordnung: Nicht jede schlechte Gestaltung ist ein Barrierefreiheitsproblem.\n• Fehlende Rückfragen betreffen die Fehlertoleranz, fehlende Kennzeichnungen die Selbstbeschreibungsfähigkeit, falsche Farben/Logos die Corporate Identity.\nMerke: Mangel – Prinzip – Vorschlag: alle drei Teile gehören in die Antwort.",
     "verweis": "Modul 04, Abschnitt 4.7 – Bildschirmausgabemasken und ISO 9241-110",
+    "tipp": "Frage bei jedem Mangel: Geht es um die Bedienung, den Zugang für alle oder das Firmenbild? Nenne dann ein Prinzip und eine konkrete Änderung.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -11420,6 +11435,7 @@
     "erklaerungKurz": "Entscheidung nach dem Erfassen: [Betrag > 500 €] → Freigabe einholen, [sonst] direkt weiter; beide Wege laufen in einer Zusammenführung zusammen. Teilung: Bestellung senden und Budget buchen parallel, Synchronisation, Endknoten.",
     "erklaerungLang": "Das UML-Aktivitätsdiagramm beschreibt den Ablauf eines Prozesses, auch mit Bedingungen und parallelen Zweigen.\n• Entscheidung (Raute) nach „Bestellung erfassen“: Die ausgehenden Pfeile tragen Bedingungen in eckigen Klammern, hier [Betrag > 500 €] zur Aktion „Freigabe einholen“ und [sonst] direkt weiter.\n• Zusammenführung (Raute mit mehreren Eingängen, einem Ausgang): Beide Wege laufen wieder zu einem Ablauf zusammen; sie wartet nicht auf alle Eingänge, es genügt der eine, der tatsächlich ankommt.\n• Teilung (Fork, dicker Balken): Ab hier laufen „Bestellung senden“ und „Budget buchen“ gleichzeitig.\n• Synchronisation (Join, dicker Balken): Der Ablauf geht erst weiter, wenn BEIDE parallelen Zweige fertig sind; danach folgt der Endknoten (◉).\nMerke: Raute = entweder/oder (Entscheidung, Zusammenführung); Balken = gleichzeitig (Teilung, Synchronisation).",
     "verweis": "Modul 04, Abschnitt 4.7: Aktivitätsdiagramm",
+    "tipp": "Zwei verschiedene Verzweigungen: Die eine wählt einen Weg nach einer Bedingung, die andere startet beide. Jede muss wieder geschlossen werden.",
     "wichtigkeit": {
       "ap1": 3,
       "ap2": 1,
@@ -11811,6 +11827,7 @@
     "erklaerungKurz": "summe akkumuliert 1+2+3+4. Nach den Durchläufen: 1, 3, 6, 10. Ausgabe = jeweils der aktuelle summe-Wert.",
     "erklaerungLang": "Die Zählschleife summiert die Zahlen 1 bis 4 und gibt nach jeder Erhöhung den Zwischenstand aus.\n• i läuft von 1 bis 4, summe startet bei 0 und wird jeweils um i erhöht: 0+1=1, 1+2=3, 3+3=6, 6+4=10.\n• Die Ausgabe steht innerhalb der Schleife – daher werden nacheinander 1, 3, 6, 10 ausgegeben.\n• Das Endergebnis (Summe der Zahlen 1 bis 4) ist 10.\nMerke: Steht die Ausgabe im Schleifenrumpf, sieht man jeden Zwischenstand, nicht nur das Endergebnis.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest (Variablen verfolgen)",
+    "tipp": "Führe eine Tabelle mit i und summe. Die neue Summe ist immer die alte Summe plus das aktuelle i.",
     "wissenspunkt": {
       "id": "M04-schreibtischtest",
       "naehe": "kern"
@@ -11861,6 +11878,7 @@
     "erklaerungKurz": "x wird je Durchlauf um 3 verringert, solange x > 2: 10→7→4→1. Bei x=1 ist die Bedingung falsch, die Schleife endet.",
     "erklaerungLang": "Die kopfgesteuerte SOLANGE-Schleife prüft x > 2 vor jedem Durchlauf.\n• Start x=10: 10>2 wahr → x=7, Ausgabe 7.\n• 7>2 wahr → x=4, Ausgabe 4.\n• 4>2 wahr → x=1, Ausgabe 1.\n• 1>2 ist falsch → Schleife endet. Ausgegeben werden 7, 4, 1 (drei Durchläufe).\nMerke: Kopfgesteuert prüft zuerst – die letzte Ausgabe (1) erfüllt die Bedingung schon nicht mehr.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest, kopfgesteuerte Schleife",
+    "tipp": "Prüfe vor jedem Durchlauf die Bedingung mit dem aktuellen x. Ausgegeben wird erst nach dem Abziehen.",
     "wissenspunkt": {
       "id": "M04-schreibtischtest",
       "naehe": "kern"
@@ -12013,6 +12031,7 @@
     "erklaerungKurz": "Nach der Freigabe läuft jede Änderung über einen Änderungsantrag; Mehrpreis 5 × 2 h × 80 EUR = 800 EUR.",
     "erklaerungLang": "Mit der Freigabe ist das Pflichtenheft verbindlich.\n• Zusatzwünsche danach sind eine Änderung und laufen über einen Änderungsantrag.\n• Kalkulation: 5 Arbeitsplätze × 2 Stunden × 80 EUR = 800 EUR.\n• Der Antrag wird vereinbart, danach wird das Pflichtenheft ergänzt.\nMerke: Nach der Freigabe nur noch per Änderungsantrag.",
     "verweis": "Modul 04, Abschnitt 4.1: IT-Systeme konzeptionieren",
+    "tipp": "Prüfe zwei Dinge getrennt: Was gilt nach der Freigabe für neue Wünsche? Und stimmt der Betrag aus Plätzen, Stunden und Stundensatz?",
     "wissenspunkt": {
       "id": "M04-abnahme-aenderung",
       "naehe": "kern"

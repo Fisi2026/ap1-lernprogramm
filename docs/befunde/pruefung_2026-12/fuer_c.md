@@ -62,3 +62,5 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - RO1 (für CR2): Frage melden bei vollem Speicher, siehe `offen.md`.
 - RO1 (für X13): `lib/download.ts` gibt die Dateiadresse sofort nach dem Klick frei; prüfen, ob das Speichern in Safari (WebKit) und Firefox trotzdem klappt. Hier nicht gemessen.
 - FE1: 35 Mehrfachfragen und 40 Dropdown-Fragen haben neue Erklärungen. Schnappschüsse und feste Zahlen nachziehen, falls rot.
+- PS1 bis PS3 (für PA1): `pool/sets/uebung_1.json` bis `uebung_3.json`, Format in `funde/PS1.md`. `FALL-11a` wird zu `FALL-11-t0`. Manche Fälle sind nicht vollständig dabei: Buchstaben am Anfang der Teilaufgaben („c) …“) im Satz neu vergeben, sonst fehlt einer. `pruef_saetze.mjs` prüft die Regeln, daraus den Test bauen.
+- PS1 bis PS3 (für das nächste Kontroll-Paket): FALL-01e, FALL-11d, FALL-13b und M04-111 geändert, Schnappschüsse nachziehen, falls rot.

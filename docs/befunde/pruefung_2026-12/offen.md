@@ -110,3 +110,6 @@
 | RO1 | `neu/src/kern/meldeversand.ts`, Frage melden | Bei vollem Speicher kommt eine Meldung nicht in die Warteschlange und wird nie gesendet, steht aber als „Gemeldet“ da. Beheben? | Seltener Fall, bestand schon vorher. Empfohlen: ja, in CR2 mit einem Test. |
 - **M01-702** (TI2): Der Urlaub ist nur „beantragt“, die Erklärung nennt ihn „so gut wie sicher“. Vorschlag: in Frage und Erklärung „genehmigt“ schreiben; die Lösung bleibt.
 - **M03-085** (FE1): Die richtige Option sagt, die Strecke zwischen den Gebäuden „endet im Standortverteiler“. Genauer: Sie läuft vom Standortverteiler zum Gebäudeverteiler (angenommen nach EN 50173, nicht nachgelesen). Vorschlag: „sie geht vom Standortverteiler aus“; die Lösung bleibt.
+- **PS1 bis PS3**: Drei Übungsprüfungen mit 41, 41 und 39 vorhandenen Fragen, keine neue. Freigeben? Inhalt je Satz in `funde/PS1.md` bis `PS3.md`.
+- **Anrede in Prüfungen** (PS1 bis PS3): Fragen wechseln zwischen „Sie“ und „du“ („Berechnen Sie“, „Berechne“). Im ganzen Pool vereinheitlichen? Nicht geändert, weil es viele Fragen beträfe und keine Lösung davon abhängt.
+- **Fälle, die sich selbst verraten** (PS2, PS3): FALL-09c nennt, was a und b fragen; FALL-05c den Rechenweg von b; FALL-03e und FALL-08d die Lösung von a. In den Übungsprüfungen fehlen diese Teile, in der normalen Simulation stehen sie noch. Umschreiben?
