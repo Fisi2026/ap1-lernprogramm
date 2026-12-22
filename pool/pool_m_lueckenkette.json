@@ -189,7 +189,7 @@
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
     "typ": "dropdown",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "freitext": true,
     "frage": "Im Netzplan heißt die längste Kette von Vorgängen, die keine Verzögerung verträgt, der ___ Pfad. Der Spielraum, um den ein Vorgang verschoben werden kann, ohne das Projektende zu gefährden, ist der ___. Er ergibt sich als Differenz aus spätester und frühester ___.",
     "erklaerungKurz": "Der kritische Pfad hat keinen Puffer; der Gesamtpuffer ist der Verschiebespielraum eines Vorgangs und ergibt sich aus der Differenz von spätester und frühester Lage (SAZ − FAZ).",

@@ -46,7 +46,7 @@
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
     "typ": "mc",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Was gehört zur Schicht 1 (Bitübertragung) des OSI-Modells?",
     "optionen": [
       "Ethernet-Switch (Netzkoppler im LAN)",
@@ -151,7 +151,7 @@
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
     "typ": "zuordnung",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Ordnen Sie die Schnittstellen ihren primären Einsatzzwecken zu.",
     "paare": [
       [
@@ -785,7 +785,7 @@
     "thema": "Dateisysteme & Software",
     "gebiet": "A2",
     "typ": "mc",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Welches Dateisystem ist speziell für macOS/iOS optimiert und unterstützt Snapshots?",
     "optionen": [
       "FAT32",
@@ -973,7 +973,7 @@
     "gebiet": "A2",
     "typ": "bild",
     "unterTyp": "mc",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Welches Gerät in dieser Netzwerk-Topologie verbindet das lokale Netzwerk (LAN) mit dem Internet?",
     "svg": "<svg viewBox='0 0 490 260' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='13'><style>.k{fill:#e8f4f8;stroke:#333;stroke-width:2}.l{text-anchor:middle;dominant-baseline:middle;fill:#1b1f27}.v{stroke:#333;stroke-width:2}</style><text x='230' y='22' class='l' font-weight='bold' font-size='14'>Netzwerk der Kaltenbrunn Musikschule e.V.</text><line class='v' x1='60'  y1='150' x2='150' y2='150'/><line class='v' x1='210' y1='150' x2='300' y2='150'/><line class='v' x1='340' y1='130' x2='340' y2='75'/><line class='v' x1='340' y1='170' x2='340' y2='225'/><line class='v' x1='300' y1='150' x2='250' y2='210'/><line class='v' x1='380' y1='150' x2='430' y2='210'/><rect class='k' x='20'  y='135' width='80' height='30' rx='4'/><text x='60'  y='150' class='l'>Internet</text><rect class='k' x='150' y='135' width='80' height='30' rx='4'/><text x='190' y='150' class='l'>Router</text><rect class='k' x='300' y='132' width='80' height='36' rx='4'/><text x='340' y='150' class='l'>Switch</text><rect class='k' x='300' y='48'  width='80' height='30' rx='4'/><text x='340' y='63'  class='l'>Server</text><rect class='k' x='210' y='210' width='70' height='30' rx='4'/><text x='245' y='225' class='l'>PC 1</text><rect class='k' x='305' y='222' width='70' height='30' rx='4'/><text x='340' y='237' class='l'>PC 2</text><rect class='k' x='398' y='210' width='70' height='30' rx='4'/><text x='433' y='225' class='l'>PC 3</text></svg>",
     "optionen": [
@@ -1596,7 +1596,7 @@
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
     "typ": "mc",
-    "schwierigkeit": 4,
+    "schwierigkeit": 2,
     "frage": "Die Steuerungsnetze der Brünning Kunststofftechnik GmbH dürfen nicht ausfallen; jede Stunde Stillstand kostet fünfstellig, Kabelkosten sind zweitrangig. Welche Topologie ist zu empfehlen?",
     "optionen": [
       "Eine (teil)vermaschte Struktur mit redundanten Wegen zwischen den Switches",
@@ -2223,7 +2223,7 @@
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
     "typ": "hotspot",
-    "schwierigkeit": 4,
+    "schwierigkeit": 3,
     "frage": "Ein Rechner erreicht Server über deren IP-Adresse, aber nicht über den Namen. Klicke die Schicht an, auf der die Ursache liegt.",
     "svg": "<svg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='13'><text x='150' y='16' text-anchor='middle' font-weight='bold'>OSI-Schichten</text><rect x='40' y='26' width='220' height='34' rx='4' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='150' y='48' text-anchor='middle'>7 Anwendung</text><rect x='40' y='64' width='220' height='34' rx='4' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='150' y='86' text-anchor='middle'>6 Darstellung</text><rect x='40' y='102' width='220' height='34' rx='4' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='150' y='124' text-anchor='middle'>5 Sitzung</text><rect x='40' y='140' width='220' height='34' rx='4' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='150' y='162' text-anchor='middle'>4 Transport</text><rect x='40' y='178' width='220' height='34' rx='4' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='150' y='200' text-anchor='middle'>3 Vermittlung</text><rect x='40' y='216' width='220' height='34' rx='4' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='150' y='238' text-anchor='middle'>2 Sicherung</text><rect x='40' y='254' width='220' height='34' rx='4' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='150' y='276' text-anchor='middle'>1 Bitübertragung</text></svg>",
     "zonen": [
@@ -2304,7 +2304,7 @@
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
     "typ": "hotspot",
-    "schwierigkeit": 4,
+    "schwierigkeit": 3,
     "frage": "Im abgebildeten Netz sollen die Abteilungen Buchhaltung und Vertrieb voneinander getrennt werden, damit sie sich gegenseitig nicht erreichen. Klicke das Gerät an, an dem diese Trennung eingerichtet wird.",
     "svg": "<svg viewBox='0 0 420 250' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='13'><text x='210' y='16' text-anchor='middle' font-weight='bold'>Internet</text><line x1='210' y1='22' x2='210' y2='36' stroke='#2A2F39' stroke-width='2'/><rect x='160' y='36' width='100' height='32' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='210' y='57' text-anchor='middle'>Firewall</text><line x1='210' y1='68' x2='210' y2='96' stroke='#2A2F39' stroke-width='2'/><rect x='160' y='96' width='100' height='32' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='210' y='117' text-anchor='middle'>Switch</text><line x1='210' y1='128' x2='110' y2='170' stroke='#2A2F39' stroke-width='2'/><line x1='210' y1='128' x2='310' y2='170' stroke='#2A2F39' stroke-width='2'/><rect x='45' y='170' width='130' height='32' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='110' y='191' text-anchor='middle'>Buchhaltung</text><rect x='245' y='170' width='130' height='32' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='310' y='191' text-anchor='middle'>Vertrieb</text></svg>",
     "zonen": [
@@ -2361,7 +2361,7 @@
     "thema": "OSI-Modell & Protokolle",
     "gebiet": "A3",
     "typ": "beschriftung",
-    "schwierigkeit": 4,
+    "schwierigkeit": 2,
     "frage": "Beim Aufruf einer verschlüsselten Webseite entstehen die abgebildeten Datenpakete. Ziehe die Protokolle an die richtige Stelle der Kapselung (außen nach innen).",
     "svg": "<svg viewBox='0 0 420 240' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='12'><style>.n{text-anchor:middle;fill:#1b1f27;font-weight:bold;font-size:15}.h{text-anchor:middle;fill:#4a5262;font-size:11}</style><text x='210' y='20' class='n' font-size='13'>Ein Paket beim Aufruf einer Webseite</text><rect x='20'  y='36' width='380' height='170' rx='5' fill='#eef2fb' stroke='#2A2F39' stroke-width='1.5'/><rect x='55'  y='68' width='310' height='118' rx='5' fill='#e3ebfa' stroke='#2A2F39' stroke-width='1.5'/><rect x='90'  y='100' width='240' height='66' rx='5' fill='#d8e4f7' stroke='#2A2F39' stroke-width='1.5'/><rect x='125' y='124' width='170' height='26' rx='5' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='37'  y='54'  class='n'>1</text><text x='72'  y='86'  class='n'>2</text><text x='107' y='118' class='n'>3</text><text x='210' y='142' class='n'>4</text><text x='210' y='228' class='h'>1 ist außen und geht zuerst über die Leitung, 4 trägt die Nutzdaten.</text></svg>",
     "ziele": [
@@ -3542,7 +3542,7 @@
     "id": "M03-083",
     "gebiet": "B2",
     "typ": "mehrfach",
-    "schwierigkeit": 4,
+    "schwierigkeit": 3,
     "frage": "Das Verwaltungsgebäude der Lindemann Bürotechnik GmbH ist als Baum verkabelt: Ein Kern-Switch im Keller (daran hängt auch der Server) verbindet drei Etagen-Switches mit je 24 Arbeitsplätzen. Zwischen den Switches gibt es nur je eine Leitung, keine zweite Verkabelung. Welche Aussagen zu Ausfällen treffen zu? (Mehrere Antworten richtig)",
     "optionen": [
       "Fällt der Etagen-Switch der 2. Etage aus, sind die 24 Arbeitsplätze dieser Etage getrennt; die Etagen 1 und 3 erreichen weiter den Server.",
@@ -3613,7 +3613,7 @@
     "id": "M03-085",
     "gebiet": "B2",
     "typ": "mehrfach",
-    "schwierigkeit": 4,
+    "schwierigkeit": 3,
     "frage": "Die Werner Logistik GmbH plant die strukturierte Verkabelung ihres Geländes mit einer Lagerhalle und einem Verwaltungsgebäude mit drei Etagen. Welche Zuordnungen sind richtig? (Mehrere Antworten richtig)",
     "optionen": [
       "Die Strecke zwischen Lagerhalle und Verwaltungsgebäude gehört zum Primärbereich; sie endet im Standortverteiler und wird in der Regel mit Glasfaser verlegt.",
@@ -3902,7 +3902,7 @@
     "id": "M03-092",
     "gebiet": "A3",
     "typ": "mc",
-    "schwierigkeit": 4,
+    "schwierigkeit": 2,
     "frage": "Die Berger Reisebüro GmbH überträgt eine Datei in drei Segmenten per TCP zwischen zwei Servern. Im Mitschnitt kommen die Segmente 1 und 3 beim Empfänger an, Segment 2 geht auf dem Weg verloren. Wie verhält sich TCP, und warum ist das möglich?",
     "optionen": [
       "Der Empfänger setzt die Datei ohne Segment 2 zusammen, weil TCP verlorene Segmente nicht bemerkt; erst die Anwendung muss die Datei später auf Vollständigkeit prüfen.",
@@ -4216,7 +4216,7 @@
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
     "typ": "zuordnung",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Ordnen Sie die Peripherie-Komponenten ihrer charakteristischen Kenngröße zu.",
     "paare": [
       [

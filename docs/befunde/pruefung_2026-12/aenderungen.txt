@@ -858,3 +858,35 @@ zeit	paket	id	art	feld	vorher	nachher	grund	beleg
 2026-12-22T11:31Z	UP1	wrangler, playwright-core, jsdom	app	package.json, .tooling/package.json	4.173.1, 1.66.0, 31.2.0	4.176.0, 1.66.1, 31.3.0	Update-PRs 137 und 135 (Teil) nachgebildet	PR 135, PR 137; check.sh grün
 2026-12-22T12:08Z	PR1	fragenwerkstatt	regel	tools/fragenwerkstatt.js, WERKZEUGE.md	zehn einzelne Werkzeuge	ein Aufruf mit 35 Textregeln und 21 Prüfungen	Neue Fragen vor dem Eintragen prüfen	--probe 115/115, funde/PR1.md
 2026-12-22T12:08Z	PR1	M04-232	text	frage	Dauerhaft wird ein Linux-Alias erst durch einen Eintrag in der Datei ___.	Dauerhaft gilt ein solcher Kurzname unter Linux erst durch einen Eintrag in der Datei ___.	Das Wort Alias verriet die Lösung der ersten Lücke	Regel W05, Gegenprüfung bestätigt
+2026-12-22T12:12Z	SE1	M01-003	stufe	schwierigkeit	3	2	Pufferformel verstehen und kritischen Weg zuordnen	zwei blinde Schätzungen: 1 und 2; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M01-006	stufe	schwierigkeit	3	1	Tuckman-Phasen wiedererkennen	zwei blinde Schätzungen: 1 und 1; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M01-015	stufe	schwierigkeit	3	1	Auswirkung und Dringlichkeit abrufen	zwei blinde Schätzungen: 1 und 1; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M01-202	stufe	schwierigkeit	3	1	SMART-Buchstaben den Leitfragen zuordnen	zwei blinde Schätzungen: 1 und 1; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M01-402	stufe	schwierigkeit	3	1	SMART-Kriterien erkennen	zwei blinde Schätzungen: 1 und 1; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M01-461	stufe	schwierigkeit	3	1	Projektmerkmale abrufen	zwei blinde Schätzungen: 1 und 1; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M01-955	stufe	schwierigkeit	3	1	Netzplanbegriffe abrufen	zwei blinde Schätzungen: 1 und 1; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M01-985	stufe	schwierigkeit	2	4	Vorgänger bestimmen und fünf Termine mehrschrittig berechnen	zwei blinde Schätzungen: 4 und 4; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M01-986	stufe	schwierigkeit	1	3	Einfache Vorwärtsrechnung mit paralleler Verzweigung	zwei blinde Schätzungen: 3 und 3; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M01-987	stufe	schwierigkeit	1	3	Kurze Vorwärtsrechnung mit einem Maximum	zwei blinde Schätzungen: 3 und 3; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M01-989	stufe	schwierigkeit	2	4	Vorwärts, rückwärts, Puffer und kritischer Pfad	zwei blinde Schätzungen: 4 und 4; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M02-001	stufe	schwierigkeit	3	2	Marktform aus Anbieterzahl einordnen	zwei blinde Schätzungen: 1 und 2; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M02-004	stufe	schwierigkeit	3	1	Vier Ebenen den Beschreibungen zuordnen	zwei blinde Schätzungen: 1 und 1; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M02-009	stufe	schwierigkeit	3	2	Quellen nach Urheber und Aktualität einordnen	zwei blinde Schätzungen: 1 und 2; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M02-013	stufe	schwierigkeit	3	1	Rechenweg der Nutzwertanalyse abrufen	zwei blinde Schätzungen: 1 und 1; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M02-107	stufe	schwierigkeit	3	2	B2B-Merkmal verstehen, Distraktoren offensichtlich falsch	zwei blinde Schätzungen: 1 und 2; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M02-111	stufe	schwierigkeit	3	2	Englische Angaben und Einheiten verstehen	zwei blinde Schätzungen: 1 und 2; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M02-112	stufe	schwierigkeit	3	1	Quellenkriterien mit Erklärung abrufen	zwei blinde Schätzungen: 1 und 1; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M02-200	stufe	schwierigkeit	4	2	Offensichtlich überdimensioniertes Angebot einordnen	zwei blinde Schätzungen: 2 und 2; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M02-462	stufe	schwierigkeit	3	1	Ebenen des 4-Ohren-Modells abrufen	zwei blinde Schätzungen: 1 und 1; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M03-002	stufe	schwierigkeit	3	1	Schicht-1-Komponente erkennen	zwei blinde Schätzungen: 1 und 1; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M03-005	stufe	schwierigkeit	3	1	Schnittstellen ihren Zwecken zuordnen	zwei blinde Schätzungen: 1 und 1; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M03-014	stufe	schwierigkeit	3	1	APFS erkennen	zwei blinde Schätzungen: 1 und 1; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M03-019	stufe	schwierigkeit	3	1	Router in Topologie erkennen	zwei blinde Schätzungen: 1 und 1; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M03-036	stufe	schwierigkeit	4	2	Redundanzbedarf passender Topologie zuordnen	zwei blinde Schätzungen: 2 und 2; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M03-051	stufe	schwierigkeit	4	3	Symptom auf DNS und Schicht zurückführen	zwei blinde Schätzungen: 2 und 3; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M03-052	stufe	schwierigkeit	4	3	Trennung per VLAN auf Fall anwenden	zwei blinde Schätzungen: 2 und 3; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M03-053	stufe	schwierigkeit	4	2	Kapselungsreihenfolge verstehen	zwei blinde Schätzungen: 2 und 2; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M03-083	stufe	schwierigkeit	4	3	Ausfallfolgen in beschriebener Baumtopologie durchdenken	zwei blinde Schätzungen: 2 und 3; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M03-085	stufe	schwierigkeit	4	3	Verkabelungsbereiche auf Gelände anwenden, mehrere Aussagen prüfen	zwei blinde Schätzungen: 2 und 3; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M03-092	stufe	schwierigkeit	4	2	TCP-Sendewiederholung verstehen	zwei blinde Schätzungen: 2 und 2; Maßstab K2-E29
+2026-12-22T12:12Z	SE1	M03-108	stufe	schwierigkeit	3	1	Kenngrößen den Geräten zuordnen	zwei blinde Schätzungen: 1 und 1; Maßstab K2-E29

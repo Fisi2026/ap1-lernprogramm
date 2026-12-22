@@ -87,7 +87,7 @@
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
     "typ": "dropdown",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "frage": "Der Gesamtpuffer (GP) eines Vorgangs berechnet sich nach der Formel: GP = ___ − FAZ. Ein Vorgang mit GP = 0 liegt auf dem ___.",
     "luecken": [
       {
@@ -212,7 +212,7 @@
     "thema": "Teambildung & Reflexion",
     "gebiet": "A1",
     "typ": "zuordnung",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Ordne die Tuckman-Phasen der Teambildung ihren Charakteristika zu:",
     "paare": [
       [
@@ -772,7 +772,7 @@
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
     "typ": "dropdown",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Im Ticketsystem wird die Priorität eines Tickets aus zwei Faktoren bestimmt: ___ (z. B. kritisch, hoch, mittel, niedrig) und ___ (z. B. hoch, mittel, niedrig). Ein Ticket, bei dem beide Faktoren maximal ausgeprägt sind, erhält die ___ Priorität.",
     "luecken": [
       {
@@ -3106,7 +3106,7 @@
     "thema": "SMART-Ziele",
     "gebiet": "A1",
     "typ": "zuordnung",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Ordnen Sie die fünf Buchstaben von SMART ihren Leitfragen zu:",
     "paare": [
       [
@@ -3886,7 +3886,7 @@
     "thema": "SMART-Ziele",
     "gebiet": "A1",
     "typ": "mehrfach",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Welche der folgenden Kriterien gehören zum SMART-Prinzip für Projektziele? (Mehrere Antworten richtig)",
     "optionen": [
       "Spezifisch – das Ziel wird konkret und präzise definiert",
@@ -4050,7 +4050,7 @@
     "thema": "Projektmerkmale & Meilensteine",
     "gebiet": "A1",
     "typ": "dropdown",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Ein Projekt der Lohmeier Gartenbau GmbH muss folgende Merkmale erfüllen: Es ist ___, hat eine ___ Durchführung und ein ___ definiertes Ziel.",
     "luecken": [
       {
@@ -7018,7 +7018,7 @@
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
     "typ": "gantt",
-    "schwierigkeit": 2,
+    "schwierigkeit": 4,
     "frage": "Ein Serverraum wird neu eingerichtet. Nach der Planung können Stromversorgung und Verkabelung gleichzeitig beginnen. Die Server werden erst eingebaut, wenn beides fertig ist; danach folgt der Funktionstest. Kreuze zu jedem Vorgang die direkten Vorgänger an und trage Start- und Endtag ein (Tag 1 = Projektbeginn).",
     "zeitachse": {
       "von": 1,
@@ -7094,7 +7094,7 @@
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
     "typ": "gantt",
-    "schwierigkeit": 1,
+    "schwierigkeit": 3,
     "frage": "Eine Abteilung bekommt neue Notebooks. Trage für jeden offenen Vorgang den frühesten Start- und Endtag in den Balkenplan ein. Tag 1 ist der erste Projekttag, ein Nachfolger beginnt am Tag nach dem Ende seiner Vorgänger.",
     "zeitachse": {
       "von": 1,
@@ -7171,7 +7171,7 @@
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
     "typ": "netzplan",
-    "schwierigkeit": 1,
+    "schwierigkeit": 3,
     "frage": "Ein kleines Datensicherungs-Projekt besteht aus vier Vorgängen (Dauer in Stunden). Rechne vorwärts (FAZ, FEZ) und nenne die Projektdauer.",
     "vorgaenge": [
       {
@@ -7342,7 +7342,7 @@
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
     "typ": "netzplan",
-    "schwierigkeit": 2,
+    "schwierigkeit": 4,
     "frage": "Ein Schulungsraum wird mit neuen Arbeitsplätzen ausgestattet (Dauer in Tagen). Ergänze FAZ, FEZ, SAZ, SEZ und GP aller Vorgänge, kreuze den kritischen Pfad an und nenne die Projektdauer.",
     "vorgaenge": [
       {
