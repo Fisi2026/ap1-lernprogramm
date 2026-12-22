@@ -25,42 +25,57 @@ Dieses Modul behandelt die Kompetenz, marktgängige IT-Systeme und kundenspezifi
 
 | Kriterium | Aspekt | Beispiele |
 |-----------|--------|----------|
-| **Funktional** | Erfüllung von Anforderungen | Leistung, Kompatibilität, Skalierbarkeit |
-| **Ökonomisch** | Kosteneffizienz | Anschaffungs-, Betriebskosten, ROI |
+| **Funktional** | Erfüllung von Anforderungen | Leistung, Kompatibilität (passt zu Vorhandenem), Skalierbarkeit (wächst mit) |
+| **Ökonomisch** | Kosteneffizienz | Anschaffungs- und Betriebskosten, ROI (Kapitalrendite, siehe 3.4) |
 | **Ökologisch** | Umweltverträglichkeit | Energieverbrauch, Recyclingfähigkeit, Emissionen |
 
 ### Hardwareprodukte
 
 **CPU (Central Processing Unit – Zentralprozessor)**  
-Die CPU ist die **zentrale Recheneinheit** eines Computers. Sie besteht nach von Neumann aus **Rechenwerk** (ALU – rechnet und vergleicht) und **Steuerwerk** (holt Befehle, entschlüsselt sie, steuert den Ablauf). ⚠️ **Das Rechenwerk ist ein Teil der CPU, nicht ihr Synonym.** Beurteilungskriterien: Taktfrequenz (GHz), Anzahl Kerne und Threads, Cache-Größe, Leistungsaufnahme (W), Architektur (x86/ARM), Wärmeleistung (TDP – Thermal Design Power).
+Die CPU ist die **zentrale Recheneinheit** eines Computers. Sie besteht nach von Neumann aus **Rechenwerk** (ALU – rechnet und vergleicht) und **Steuerwerk** (holt Befehle, entschlüsselt sie, steuert den Ablauf). ⚠️ **Das Rechenwerk ist ein Teil der CPU, nicht ihr Synonym.** Beurteilungskriterien: Taktfrequenz (GHz), Anzahl Kerne und Threads, Cache-Größe, Leistungsaufnahme (W), Architektur (x86 in den meisten PCs, ARM in Smartphones und vielen sparsamen Geräten), Wärmeleistung (TDP – Thermal Design Power: Wärme in Watt, die der Kühler abführen muss). Kerne, Threads und Cache erklärt Abschnitt 3.3.
 
 **Motherboard (Hauptplatine)**  
-Verbindet alle Komponenten und verwaltet Datenfluss sowie Stromversorgung. Wichtig: Chipset-Generation, Steckplätze (CPU-Socket, RAM-Slots, PCIe), BIOS/UEFI-Funktionen, Erweiterbarkeit.
+Verbindet alle Komponenten und verwaltet Datenfluss sowie Stromversorgung. Wichtig: Chipsatz (verbindet die CPU mit USB, SATA und weiteren Anschlüssen), Steckplätze (CPU-Sockel, RAM-Steckplätze, **PCIe** für Grafik- und Erweiterungskarten), BIOS/UEFI-Funktionen, Erweiterbarkeit.
+
+⚠️ **Typische Falle:** CPU und RAM müssen zum Mainboard passen. Sockel und RAM-Typ (DDR4 oder DDR5) vor dem Kauf prüfen.
 
 **Speicher (RAM – Random Access Memory)**  
-Arbeitsspeicher für aktive Daten und Programme. Beurteilung nach: Kapazität (GB), Typ (DDR4/DDR5), Geschwindigkeit (MHz), Latenz, ECC-Unterstützung (wichtig für Server).
+Arbeitsspeicher für aktive Daten und Programme. Er ist **flüchtig**: Ohne Strom ist der Inhalt weg. Beurteilung nach: Kapazität (GB), Typ (DDR4/DDR5), Geschwindigkeit (in MT/s = Millionen Übertragungen pro Sekunde, im Handel oft als „MHz“ angegeben), Latenz (Wartezeit, bis die ersten Daten kommen), ECC (Error Correcting Code – erkennt und korrigiert einzelne Bitfehler, wichtig für Server).
 
 **Datenspeicher**  
-- **SSD (Solid State Drive):** Speichert Daten ohne bewegliche Teile, sehr schnell (IOPS, Durchsatz MB/s), geringerer Stromverbrauch, teurer pro GB als HDD.
-- **HDD (Hard Disk Drive):** Magnetische Speicherung, langsamer aber kapazitätsreich und kostengünstig. Beurteilung: Umdrehungen (U/min), Zugriffszeit (ms), MTBF (Mean Time Between Failures).
+- **SSD (Solid State Drive):** Speichert Daten ohne bewegliche Teile, sehr schnell (viele IOPS = Lese- und Schreibvorgänge pro Sekunde, hoher Durchsatz in MB/s), geringerer Stromverbrauch, teurer pro GB als HDD.
+- **HDD (Hard Disk Drive):** Magnetische Speicherung, langsamer aber kapazitätsreich und kostengünstig. Beurteilung: Umdrehungen (U/min), Zugriffszeit (ms), MTBF (Mean Time Between Failures – mittlere Zeit zwischen zwei Ausfällen).
 
 **Netzteile (Power Supply Unit – PSU)**  
-Wandelt Wechselstrom in Gleichstrom um. Beurteilung: Nennleistung (Watt), Wirkungsgrad (η in %), Modularität, Sicherheitszertifikate (80 PLUS), Redundanz bei Servern.
+Wandelt Wechselstrom in Gleichstrom um. Beurteilung: Nennleistung (Watt), Wirkungsgrad (η, sprich „eta“, in %), Effizienzsiegel (80 PLUS), abnehmbare Kabel (modular), Redundanz (zweites Netzteil) bei Servern.
 
 **Grafikkarte (GPU – Graphics Processing Unit)**  
-Verarbeitet grafische Daten und entlastet die CPU. Wichtig: VRAM-Kapazität (GB), Schnittstellen (DisplayPort, HDMI), Stromverbrauch, bei Gaming/CAD: Speicherbandbreite (GB/s).
+Verarbeitet grafische Daten und entlastet die CPU. Wichtig: Kapazität des **VRAM** (Video-RAM, eigener Speicher der Grafikkarte, in GB), Schnittstellen (DisplayPort, HDMI), Leistungsaufnahme (W), bei Spielen und CAD (Konstruktion am Rechner) auch die Speicherbandbreite (GB/s).
 
 **Peripheriegeräte**  
 Drucker, Scanner, Tastaturen, Maus: Beurteilung nach Zuverlässigkeit, Kompatibilität, Ergonomie, Verfügbarkeit von Treibern und Wartungsteilen.
+
+**Schnittstellen (Anschlüsse)**
+
+| Anschluss | Wofür |
+|---|---|
+| **USB-C** | Steckerform für Daten, Bild und Laden |
+| **HDMI** | Bild und Ton, z. B. Fernseher, Beamer, Monitor |
+| **DisplayPort** | Bild und Ton mit hoher Auflösung, z. B. Monitore am Arbeitsplatz |
+| **RJ45** | Netzwerkkabel (Ethernet) |
+| **Thunderbolt** | sehr schnelle Verbindung (40 Gbit/s und mehr) über den USB-C-Stecker, z. B. für Docks |
+
+⚠️ **Typische Falle:** USB-C ist nur die **Form des Steckers**, keine Geschwindigkeit. Auch „USB4“ allein sagt wenig: Bei
+Notebooks sind nur 20 Gbit/s Pflicht, 40 Gbit/s und mehr sind freiwillig. Ins Datenblatt schauen.
 
 **Sensoren und Aktoren**  
 IoT-Geräte (Internet of Things), Bewegungsmelder, Temperaturfühler: Wichtig ist die Kommunikationsfähigkeit (Bluetooth, Zigbee, LoRaWAN), Messgenauigkeit, Batterielaufzeit. Ein **Sensor** erfasst eine physikalische Größe (z. B. Temperatur, Bewegung, Feuchte) und meldet sie als Messwert; ein **Aktor** setzt ein Steuersignal in eine Handlung um (z. B. Relais, Stellmotor, Lüfter, Türöffner).
 
 **Netzwerkkomponenten**
-- **WLAN-Router:** Verteilt drahtlose Netzwerksignale. Beurteilung: Frequenzband (2,4 GHz, 5 GHz, 6 GHz), Datenrate (Standard), Reichweite, QoS (Quality of Service)-Funktionen.
-- **Switch (Netzwerk-Switch):** Verbindet Geräte in LAN, leitet Frames nach MAC-Adresse weiter. Wichtig: Anzahl Ports, Durchsatz (Gbps), VLAN-Unterstützung, PoE (Power over Ethernet). **PoE-Stufen:** 802.3af 15,4 W am Port / 12,95 W am Gerät · 802.3at (PoE+) 30 / 25,5 W · 802.3bt bis 90 / 71,3 W; ausgelegt wird nach dem Wert am Gerät.
+- **WLAN-Router:** verbindet das Heim- oder Büronetz mit dem Internet und spannt zugleich ein WLAN auf (Router und Access Point in einem Gerät). Beurteilung: Frequenzband (2,4 GHz, 5 GHz, 6 GHz), Datenrate (Standard), Reichweite, QoS (Quality of Service – wichtige Daten wie Telefonie bekommen Vorrang).
+- **Switch (Netzwerk-Switch):** Verbindet Geräte in LAN, leitet Frames nach MAC-Adresse weiter. Wichtig: Anzahl Ports, Durchsatz (Gbit/s), VLAN-Unterstützung, PoE (Power over Ethernet – Strom über das Netzwerkkabel, z. B. für Access Points und IP-Telefone). **PoE-Stufen:** 802.3af 15,4 W am Port / 12,95 W am Gerät · 802.3at (PoE+) 30 / 25,5 W · 802.3bt bis 90 / 71,3 W; ausgelegt wird nach dem Wert am Gerät.
 - **Gateway:** Übergang zwischen Netzen (im Alltag der Router, im engeren Sinn ein Gerät, das Protokollwelten umsetzt, siehe 3.2). Beurteilung: Durchsatzfähigkeit, VPN-Funktionen, Firewall-Leistung, Redundanz.
-- **Access Point (AP):** Wireless-Zugriffspunkt, erweitert WLAN-Reichweite. Wichtig: Standard (802.11n/ac/ax), Antennenkonfiguration, PoE-Verfügbarkeit.
+- **Access Point (AP):** Funkzugangspunkt, verbindet WLAN-Geräte mit dem kabelgebundenen Netz. Wichtig: Standard (802.11n/ac/ax/be), Antennenkonfiguration, PoE-Verfügbarkeit.
 
 ### Serverraum und 19-Zoll-Rack
 
@@ -116,7 +131,7 @@ die längsten Strecken — dort liegt in der Regel Glasfaser.
 Patchkabel → Switch.**
 
 **Länge und Kategorie:** Twisted-Pair-Kupfer trägt Ethernet höchstens **100 m** je Strecke – **90 m festverlegt** plus
-zusammen rund 10 m Patchkabel an beiden Enden; längere Wege, etwa zwischen Gebäuden, laufen über Glasfaser – oder die Strecke wird durch einen Zwischenverteiler mit aktivem Gerät (Switch) in zwei Strecken geteilt. Die
+zusammen rund 10 m Patchkabel an beiden Enden; längere Wege, etwa zwischen Gebäuden, laufen über Glasfaser. Eine zweite Möglichkeit: Ein Zwischenverteiler mit aktivem Gerät (Switch) teilt den Weg in zwei Strecken. Die
 **Kategorie** bestimmt die Datenrate: **Cat 5e** reicht für 1 Gbit/s, **Cat 6** für 1 Gbit/s und 10 Gbit/s nur bis
 rund **55 m**, **Cat 6a** für **10 Gbit/s auf vollen 100 m**. **Cat 7** ist durchgehend geschirmt und für 10 Gbit/s bis 100 m ausgelegt; Cat 6 hat gegenüber Cat 5e bessere Übertragungseigenschaften (höhere Frequenz, weniger Übersprechen): Cat 5e ist bis **100 MHz** spezifiziert, Cat 6 bis **250 MHz**, Cat 6a bis **500 MHz**.
 
@@ -125,9 +140,9 @@ ist erst der Switch. Wer im Prüfungsbild das „aktive Gerät" sucht, meint den
 
 ### Netzwerktopologien
 
-> **Klausur 3 (LF3).** Der Stern mit seinen Komponenten und die Folgen eines Ausfalls (Single Point of Failure) sind
-> AP1-Stoff; mehrere Topologien vergleichen und bewerten geht darüber hinaus (AP2, Prüfungskatalog Teil 2:
-> „Netzwerktopologie“).
+> **Klausur 3 (LF3).** Netzwerktopologien stehen im Prüfungskatalog in Teil 2 („Netzwerktopologie“), auch der Stern:
+> Das ist AP2-Stoff. Aus diesem Abschnitt zählt für AP1 nur, was Switch, Router und Access Point tun und was passiert, wenn eine
+> Komponente ohne Ersatz ausfällt (Single Point of Failure).
 
 Die **Topologie** beschreibt, **wie** die Geräte eines Netzes miteinander verbunden sind. Sie
 entscheidet nicht über die Geschwindigkeit, sondern über zwei andere Fragen: **Was passiert bei
@@ -344,18 +359,18 @@ dort geht es um die Protokolle, hier um den physischen Aufbau.
 
 **Branchensoftware**
 - **ERP (Enterprise Resource Planning):** Integriert Vertrieb, Produktion, Lagerwirtschaft, Finanzen (z. B. SAP, NetSuite)
-- **SCM (Supply Chain Management):** Optimiert Lieferkettenflüsse (z. B. Kinaxis, Blue Yonder)
+- **SCM (Supply Chain Management):** Plant und steuert die Lieferkette vom Lieferanten bis zum Kunden (z. B. Kinaxis, Blue Yonder)
 - **CRM (Customer Relationship Management):** Verwaltung von Kundenbeziehungen (z. B. Salesforce, HubSpot)
 
 **Systemsoftware**
 Betriebssysteme (Windows, Linux, macOS), Treiber, Firmware, BIOS/UEFI und Dienstprogramme (z. B. Datensicherung, Datenträgerprüfung) – bildet Basis für Hardwarenutzung. Systemsoftware betreibt und verwaltet den Rechner; **Anwendungssoftware** (Standard- und Branchensoftware) löst die Aufgaben des Benutzers.
 
 **Entwicklungssysteme**
-- **Compiler:** Übersetzt Quellcode in Maschinencode (z. B. gcc für C/C++)
-- **Virtuelle Maschinen (VM):** Emuliert Computersystem (z. B. VirtualBox, Hyper-V)
-- **Interpreter:** Führt Code Zeile für Zeile aus (z. B. Python, JavaScript)
-- **Editoren:** IDE wie Visual Studio Code, IntelliJ für Programmierung
-- **Debugger:** Analysiert Fehler in Programmen
+- **Compiler:** übersetzt den ganzen Quellcode vor dem Start in Maschinencode (z. B. gcc für C/C++)
+- **Interpreter:** übersetzt und führt den Code Schritt für Schritt während der Laufzeit aus (z. B. für Python)
+- **Editor und IDE:** Ein Editor ist zum Schreiben von Code da (z. B. Visual Studio Code). Eine **IDE** (Integrated Development Environment – Entwicklungsumgebung) vereint Editor, Compiler und Debugger (z. B. IntelliJ IDEA)
+- **Debugger:** hält ein Programm an gewählten Stellen an und zeigt die Werte der Variablen, damit man Fehler findet
+- **Virtuelle Maschinen (VM):** bilden einen kompletten Computer nach, z. B. zum gefahrlosen Testen (z. B. VirtualBox, Hyper-V)
 
 ### Cloudlösungen
 
@@ -372,8 +387,8 @@ Kunde selbst betreibt.** Von IaaS über PaaS zu SaaS wächst der Anteil des Anbi
 das Modell bestimmen soll, fragt: *Wo verläuft die Grenze zwischen Anbieter und Kunde?*
 
 **Bereitstellungsmodelle** – unabhängig von IaaS, PaaS oder SaaS: *wem gehört die Infrastruktur?*
-- **Public Cloud:** geteilte Infrastruktur eines Anbieters für viele Kunden; bezahlt wird laufend nach Nutzung (**OPEX**).
-- **Private Cloud:** eigene, nur für ein Unternehmen betriebene Infrastruktur; die Anschaffung ist eine Investition (**CAPEX**).
+- **Public Cloud:** geteilte Infrastruktur eines Anbieters für viele Kunden; bezahlt wird laufend nach Nutzung (**OPEX**, laufende Betriebskosten, siehe 3.4).
+- **Private Cloud:** eigene, nur für ein Unternehmen betriebene Infrastruktur; die Anschaffung ist eine Investition (**CAPEX**, einmalige Anschaffungskosten).
 - **Hybrid Cloud:** beides kombiniert – sensible Daten bleiben lokal bzw. in der Private Cloud, Lastspitzen und
   Standarddienste laufen in der Public Cloud.
 
@@ -407,7 +422,7 @@ virtuelle Server auf seiner Hardware.
 | Gekapselt wird | eine ganze Maschine | nur die Anwendung samt ihren Abhängigkeiten |
 | Start und Bedarf | langsamer, mehr Arbeitsspeicher und Plattenplatz | schnell, ressourcenarm |
 | Trennung | **stark** — bis auf die Hardware-Ebene | **schwächer** — gemeinsamer Kernel |
-| Ressourcen | **fest zuteilbar** — CPU-Kerne und Arbeitsspeicher gehören dieser VM | teilen sich die Ressourcen des Wirts und **beeinflussen sich gegenseitig** |
+| Ressourcen | **fest zuteilbar** — CPU-Kerne und Arbeitsspeicher gehören dieser VM | teilen sich die Ressourcen des Wirts und **beeinflussen sich gegenseitig**, solange keine Grenzen gesetzt sind |
 
 ⚠️ **Daraus folgt die Abwägung, und zwar in beide Richtungen.** Container gewinnen bei vielen
 gleichartigen Diensten, die schnell starten und wenig kosten sollen. **Eine VM gewinnt in vier
@@ -416,9 +431,9 @@ Altsoftware, die eine bestimmte Systemumgebung braucht (Kompatibilität, Treiber
 bei dauerhaft hoher Last**, weil sich einer VM CPU und Arbeitsspeicher **fest zuteilen** lassen.
 „Container sind moderner" ist keine Begründung — gefragt ist, **wie stark getrennt werden muss
 und wie verlässlich die Ressourcen gehören müssen**.
-⚠️⚠️ **„Leichter" heisst nicht „leistungsfähiger".** Container brauchen *im Leerlauf* weniger,
-teilen sich die Maschine aber mit allen anderen: **unter Last bremsen sie sich gegenseitig**,
-während eine VM ihren Anteil behält.
+⚠️⚠️ **„Leichter" heißt nicht „leistungsfähiger".** Container brauchen *im Leerlauf* weniger,
+teilen sich die Maschine aber mit allen anderen: Ohne gesetzte Grenzen für CPU und Arbeitsspeicher **bremsen
+sie sich unter Last gegenseitig**, während eine VM mit fester Zuteilung ihren Anteil behält.
 
 ### KI-Software und virtuelle Desktops
 
@@ -433,20 +448,20 @@ während eine VM ihren Anteil behält.
 
 ### Kommunikationssysteme
 
-**Videokonferenzsysteme:** Ermöglichen Echtzeit-Audio/Video (z. B. Zoom, Microsoft Teams, Cisco Webex). Anforderungen: Bandbreite (≥ 2,5 Mbit/s für HD), niedrige Latenz (< 150 ms), End-to-End-Verschlüsselung.
+**Videokonferenzsysteme:** Ermöglichen Echtzeit-Audio/Video (z. B. Zoom, Microsoft Teams, Cisco Webex). Anforderungen: Bandbreite (≥ 2,5 Mbit/s für HD), niedrige Latenz (Verzögerung < 150 ms, sonst fällt man sich ins Wort), Ende-zu-Ende-Verschlüsselung (nur die Teilnehmer können mithören, nicht der Anbieter).
 
-**Social-Media-Systeme:** Plattformen für Kommunikation und Datenaustausch (LinkedIn, Slack, WhatsApp). Im Unternehmen: Collaboration-Tools wie Mattermost oder Rocket.Chat.
+**Social-Media-Systeme:** öffentliche Plattformen für Außendarstellung und Kontaktpflege (z. B. LinkedIn). Davon zu trennen sind **Kollaborationswerkzeuge** für den laufenden Austausch im Team (z. B. Slack, Mattermost, Rocket.Chat).
 
 ### Client-Server-Systeme und Domänen
 
 **Architektur:** Ein zentraler Server verwaltet Ressourcen; viele Clients greifen darauf zu.  
-**Einbindung in Domäne:** Alle Benutzer und Computer registrieren sich bei einem Domain Controller (DC). Windows-Domäne nutzt Active Directory (AD) zur zentralen Verwaltung von Benutzern, Gruppen, Policies und Ressourcenberechtigungen. Vorteil: Einheitliche Authentisierung, Skalierbarkeit; Nachteil: Single Point of Failure bei DC-Ausfall.
+**Einbindung in Domäne:** Eine **Domäne** ist ein zentral verwalteter Verbund von Benutzern und Computern. Die Rechner werden in die Domäne aufgenommen, die Benutzer melden sich beim **Domain Controller (DC)** an. Eine Windows-Domäne nutzt dafür **Active Directory (AD)**, ein Verzeichnis für Benutzer, Gruppen, Richtlinien und Berechtigungen. Vorteil: ein Konto für alle Rechner, Änderungen an einer Stelle. Nachteil: Gibt es nur **einen** DC, ist er ein Single Point of Failure; Gegenmittel ist ein zweiter DC.
 
 ### Mobile Geräte
 
 **Smartphone:** Tragbarer Computer mit Mobilfunk, GPS, Kameras, Sensoren. Beurteilung: Betriebssystem (iOS/Android), Speicher, Akkulaufzeit, Konnektivität (4G/5G, Bluetooth).
 
-**Tablet:** Tablet-förmiges Gerät mit Touchscreen, zwischen Smartphone und Laptop. Einsatz: Mobile Anwendungen, Content-Consumption, leichte Produktivität (Office).
+**Tablet:** flaches Gerät mit großem Touchscreen, zwischen Smartphone und Laptop. Einsatz: mobile Anwendungen, Formulare ausfüllen, Inhalte ansehen, leichte Büroarbeit.
 
 ### Stationäre Geräteklassen
 
@@ -460,7 +475,8 @@ während eine VM ihren Anteil behält.
 
 ### Netzwerkprotokolle und OSI-Modell
 
-**OSI-Modell (7 Schichten):**
+**OSI-Modell (OSI-Referenzmodell, 7 Schichten):** Es zerlegt die Netzwerkkommunikation in sieben Teilaufgaben. Jede
+Schicht erledigt eine davon und nutzt dafür die Schicht darunter. So lässt sich ein Fehler Schicht für Schicht eingrenzen.
 
 | Schicht | Deutsch | English | Funktion | Beispiel |
 |---------|---------|---------|----------|----------|
@@ -561,21 +577,31 @@ Standardgateways. **DNS** löst den Namen in die IP-Adresse des Servers auf. Dan
 ### Kenngrößen und Leistungsdaten
 
 **BIOS/UEFI-Einstellungen:**  
-UEFI (Unified Extensible Firmware Interface) ist das moderne Gegenstück zu BIOS (Basic Input/Output System). Im UEFI lassen sich Taktfrequenzen (Undervolting, Overclocking), Hyperthreading, Secure Boot und Energiesparmodi einstellen. **Secure Boot** startet nur Bootloader und Betriebssysteme mit gültiger digitaler Signatur und hält so Schadsoftware ab, die sich vor dem Betriebssystem einnisten will (Bootkit). Diese Einstellungen gelten für die Hardware selbst, noch bevor ein Betriebssystem läuft.
+UEFI (Unified Extensible Firmware Interface) ist das moderne Gegenstück zu BIOS (Basic Input/Output System). Beides ist **Firmware**: fest gespeicherte Software auf dem Mainboard, die beim Einschalten die Hardware startet. Im UEFI lassen sich Takt (Overclocking = höher takten), Spannung (Undervolting = Spannung senken), Hyperthreading, Secure Boot und Energiesparmodi einstellen. **Secure Boot** startet nur Bootloader und Betriebssysteme mit gültiger digitaler Signatur und hält so Schadsoftware ab, die sich vor dem Betriebssystem einnisten will (Bootkit). Diese Einstellungen gelten für die Hardware selbst, noch bevor ein Betriebssystem läuft.
 
 **CPU-Parameter:**
-- **Takt (GHz):** Clockspeed, höher = schneller Berechnung
-- **Kerne/Cores:** Physische Prozessoren (z. B. 8-Core-CPU führt 8 Operationen parallel aus)
-- **Threads:** Logische Prozessoren (mit Hyperthreading z. B. 8 Kerne × 2 = 16 Threads)
-- **Cache (L1/L2/L3):** Schneller Zwischenspeicher für häufige Daten
+- **Takt (GHz):** Arbeitsschritte pro Sekunde, 1 GHz = 1 Milliarde Takte. Bei gleicher Bauart gilt: mehr Takt = mehr Tempo.
+- **Kerne (Cores):** eigenständige Recheneinheiten in einem Prozessor; 8 Kerne bearbeiten 8 Aufgaben wirklich gleichzeitig
+- **Threads:** logische Prozessoren, die das Betriebssystem sieht. Mit Hyperthreading (Intel) bzw. SMT (AMD) bearbeitet ein Kern zwei Threads: 8 Kerne × 2 = 16 Threads
+- **Cache (L1/L2/L3):** sehr schneller, kleiner Zwischenspeicher im Prozessor für häufig gebrauchte Daten
+
+⚠️ **Typische Falle:** Mehr GHz heißt nicht immer schneller. Eine neuere CPU schafft oft mehr Arbeit je Takt. Und 16 Threads sind nicht 16 Kerne: Die Rechenleistung verdoppelt sich dadurch nicht.
 
 **RAM:** Kapazität in GB (z. B. 16 GB DDR5), wichtig für Multitasking und große Datenmengen.
+
+**Speicherpyramide – je schneller, desto kleiner und teurer je GB:**
+
+| Speicher | Tempo | Größe (typisch) | Ohne Strom |
+|---|---|---|---|
+| **Cache** (in der CPU) | am schnellsten | KB bis MB | Inhalt weg |
+| **RAM** | schnell | einige GB | Inhalt weg |
+| **SSD / HDD** | am langsamsten | einige hundert GB bis viele TB | Inhalt bleibt |
 
 **Datenspeicher:** SSD-Geschwindigkeit in IOPS (Input/Output Operations per Second, z. B. 100.000 IOPS) oder sequenzielle Leserate (z. B. 500 MB/s); HDD nach Umdrehungen und MTBF.
 
 **Dateisysteme:**
 
-| Dateisystem | Max. Dateigröße | Einsatz | Besonderheiten |
+| Dateisystem | Max. Dateigröße (theoretisch) | Einsatz | Besonderheiten |
 |---|---|---|---|
 | FAT32 | 4 GB | USB-Sticks, alte Systeme | Kompatibilität, einfach, veraltet |
 | exFAT | 16 EB | Große USB-Sticks, SD-Karten, externe Platten | Nachfolger von FAT32: Dateien > 4 GB und von Windows, macOS und Linux les- und schreibbar — aber **keine Zugriffsrechte und kein Journaling** |
@@ -583,16 +609,23 @@ UEFI (Unified Extensible Firmware Interface) ist das moderne Gegenstück zu BIOS
 | APFS | 8 EB | macOS/iOS | Optimiert für SSDs, Snapshots |
 | ext4 | 16 TB | Linux-Standard | Zuverlässig, Journaling, Performance |
 
+**Journaling:** Das Dateisystem schreibt Änderungen zuerst in ein Protokoll (Journal). Nach einem Absturz findet es so schnell
+wieder einen heilen Zustand. **Snapshot:** ein festgehaltener Stand, zu dem man zurückkehren kann. 1 EB (Exabyte) = 1 Million TB.
+
+⚠️ **Typische Falle:** Eine 5-GB-Datei passt nicht auf einen FAT32-Stick, auch wenn 30 GB frei sind. Die Grenze gilt je **Datei**, nicht für den ganzen Stick.
+
 **Grafikkarte:** VRAM (z. B. 12 GB GDDR6X), Speicherbandbreite (z. B. 648 GB/s), CUDA-Kerne (bei NVIDIA) oder Stream-Prozessoren (bei AMD).
 
-**Netzwerkkarte/Gateway/Router:** Durchsatz in Gbps (z. B. Gigabit Ethernet = 1 Gbps, 10 Gigabit = 10 Gbps).
+**Netzwerkkarte/Gateway/Router:** Durchsatz in Gbit/s (z. B. Gigabit Ethernet = 1 Gbit/s, 10 Gigabit = 10 Gbit/s).
 
 **LWL (Lichtwellenleiter):** Glasfaserkabel für sehr hohe Übertragungsraten (bis mehrere Tbit/s), immun gegenüber elektromagnetischen Störungen. **Singlemode**-Faser trägt lange Strecken (zweistellige Kilometer, mit passender Optik 100+ km), **Multimode**-Faser einige hundert Meter bis rund 2 km und ist günstiger.
 
 **Ethernet-Standards:**
 - 100 Base-T: 100 Mbit/s
-- Gigabit Ethernet: 1.000 Mbit/s = 1 Gbps
-- 10 Gigabit Ethernet: 10 Gbps
+- Gigabit Ethernet: 1.000 Mbit/s = 1 Gbit/s
+- 10 Gigabit Ethernet: 10 Gbit/s
+
+(„Gbps“ und „Mbps“ sind die englischen Kürzel für Gbit/s und Mbit/s.)
 
 **WLAN-Standards:**
 - **Ältere Standards:** 802.11b (Wi-Fi 1) und 802.11g (Wi-Fi 3) nutzen nur 2,4 GHz, 802.11a nur 5 GHz.
@@ -685,8 +718,10 @@ Die häufigste Fehlerquelle beim Rechnen mit Datenmengen: **1 kB und 1 KiB sind 
 Zweierpotenzen; k, M, G, T ohne „bi" sind Zehnerpotenzen.
 
 ⚠️ **Warum das praktisch wichtig ist:** Festplattenhersteller rechnen **dezimal** (1 TB =
-10¹² Byte), Betriebssysteme zeigen oft **binär** an. Eine „1-TB"-Platte erscheint in Windows
-deshalb als rund **931 GiB** — sie ist nicht kleiner geworden, sie wird nur anders gezählt.
+10¹² Byte), Betriebssysteme zeigen oft **binär** an. Eine „1-TB"-Platte hat
+deshalb rund **931 GiB** — sie ist nicht kleiner geworden, sie wird nur anders gezählt. Windows schreibt dabei
+„931 **GB**", rechnet aber binär und meint GiB.
+Rechenweg: 1.000.000.000.000 Byte ÷ 1.073.741.824 Byte ≈ **931 GiB**.
 
 ⚠️ **Und: 1 Byte = 8 Bit.** Übertragungsraten werden in **Bit** pro Sekunde angegeben
 (100 Mbit/s), Dateigrößen in **Byte**. Wer das verwechselt, rechnet um den Faktor 8 falsch.
@@ -697,7 +732,7 @@ deshalb als rund **931 GiB** — sie ist nicht kleiner geworden, sie wird nur an
 **Screenreader** (Vorlesesoftware wie **NVDA** oder **JAWS**), dazu Alt-Texte für Bilder und ein
 Test aller Anwendungen auf Kompatibilität · **Bildschirmlupe/Zoom** auf 200–300 % · **hoher
 Kontrast** und dunkle Themes · größerer Bildschirm mit hoher Auflösung · **Tastatur-Navigation**
-statt Mausbedienung, ergänzend Trackball oder Spracheingabe.
+statt Mausbedienung, ergänzend Trackball oder Spracheingabe · **Braillezeile** (zeigt den Text in fühlbarer Punktschrift).
 ⚠️ **Ein Hilfsmittel allein genügt nicht** — geprüft wird immer die Kette aus Ausgabe (sehen oder
 hören), Eingabe (bedienen) und Software (unterstützt sie das überhaupt).
 
@@ -754,6 +789,8 @@ Der Bildschirm steht **seitlich** (im rechten Winkel) zum Fenster, nicht mit Bli
 
 **Wichtig:** Unterscheidung zwischen dezimalen (kB = 1000 B) und binären (KiB = 1024 B) Einheiten; 1 Byte = 8 Bits.
 
+**In drei Schritten:** 1. Datenmenge in Bit umrechnen (Byte × 8). 2. Beide Werte auf dieselbe Vorsilbe bringen (z. B. Mbit). 3. Teilen.
+
 **Beispiel 1:**  
 Eine 2,5 GB große Datei soll über eine 50 Mbit/s-Internetleitung übertragen werden.
 
@@ -762,6 +799,18 @@ Eine 2,5 GB große Datei soll über eine 50 Mbit/s-Internetleitung übertragen w
 - Zeit = 20.000 Mbit ÷ 50 Mbit/s = 400 Sekunden ≈ 6 Minuten 40 Sekunden
 
 (Hinweis: IHK-Aufgaben können dezimal (GB = 1 Mrd. Byte) oder binär (GiB = 1024³ Byte) rechnen; Aufgabentext beachten!)
+
+**Speicherbedarf unkomprimierter Bilder (Bilddaten):** Breite × Höhe × Farbtiefe ÷ 8 = Größe in Byte. Die **Farbtiefe** sagt, wie viele Bit
+ein Bildpunkt (Pixel) braucht; üblich sind 24 Bit, also 3 Byte.
+
+Beispiel: 1.920 × 1.080 Pixel mit 24 Bit
+- 1.920 × 1.080 = 2.073.600 Pixel
+- 2.073.600 × 24 Bit = 49.766.400 Bit
+- 49.766.400 ÷ 8 = 6.220.800 Byte ≈ **6,22 MB**
+
+**Speicherbedarf eines Videos:** Datenrate × Dauer in Sekunden ÷ 8. Beispiel: 8 Mbit/s über 10 Minuten: 8 × 600 = 4.800 Mbit, ÷ 8 = **600 MB**.
+
+⚠️ **Typische Falle:** Die Farbtiefe steht in **Bit**, das Ergebnis wird in **Byte** verlangt. Das Teilen durch 8 nicht vergessen.
 
 ### Strom, Spannung, Leistung und Energiekosten
 
@@ -773,7 +822,12 @@ Eine 2,5 GB große Datei soll über eine 50 Mbit/s-Internetleitung übertragen w
 **Wirkungsgrad:** η (eta) = P_out / P_in × 100%  
 P_out ist die nutzbare **Ausgangsleistung**, P_in die zugeführte **Eingangsleistung**; der
 Wirkungsgrad ist also das **Verhältnis** der beiden. Die Differenz geht als Wärme verloren.
-Bei 80 PLUS Gold (η = 90%): Bei 1000 W Stromaufnahme werden nur 900 W genutzt, 100 W gehen als Wärme verloren.
+Beispiel 80 PLUS Gold (η = 90 %): Bei 1000 W Leistungsaufnahme werden nur 900 W genutzt, 100 W gehen als Wärme verloren.
+
+**Rückwärts gerechnet:** P_in = P_out ÷ η. Braucht ein Server 450 W und hat sein Netzteil η = 90 %, zieht er
+450 W ÷ 0,90 = **500 W** aus der Steckdose.
+
+⚠️ **Typische Falle:** Hier 450 × 0,90 = 405 W zu rechnen, ist falsch. Aus der Steckdose kommt immer **mehr**, als das Gerät nutzt. Für die Stromkosten zählt die Eingangsleistung.
 
 **Beispiel 2: Energiekosten eines Office-PCs**
 - Leistungsaufnahme: 150 W
@@ -784,7 +838,9 @@ Bei 80 PLUS Gold (η = 90%): Bei 1000 W Stromaufnahme werden nur 900 W genutzt, 
 Rechnung:
 - Jahresbetrieb: 150 W × 8 h × 220 Tage = 264.000 Wh = 264 kWh/Jahr
 - Jahreskosten: 264 kWh × 0,35 €/kWh = 92,40 €/Jahr
-- **Lifetime (5 Jahre):** 92,40 € × 5 = 462,00 €
+- **Nutzungsdauer (5 Jahre):** 92,40 € × 5 = 462,00 €
+
+⚠️ **Typische Falle:** Watt durch 1.000 teilen, bevor mit dem Preis je kWh gerechnet wird. Und auf die Zeit achten: Ein Büro-PC läuft an etwa 220 Arbeitstagen, ein Server an 365 Tagen rund um die Uhr.
 
 ---
 
@@ -809,7 +865,7 @@ Einmalige Ausgaben für Hard- und Software (z. B. Kauf eines Servers für 5.000 
 
 **Lizenzkosten:** Ermäßigungen durch Volumenlizenzverträge (z. B. Microsoft Campus-Lizenz).
 
-**Finanzierungskosten:** Bei Kreditfinanzierung Zinsen einkalkulieren.
+**Finanzierungskosten:** Bei einem Kredit kommen die Zinsen zum Kaufpreis dazu. Beispiel: 6.000 € zu 4 % im Jahr, Laufzeit 3 Jahre, Rückzahlung am Ende in einer Summe: 6.000 × 4 % = 240 € im Jahr, × 3 = 720 € Zinsen, zusammen **6.720 €**.
 
 ### Erwerbsmodelle im Vergleich
 
@@ -820,7 +876,9 @@ Einmalige Ausgaben für Hard- und Software (z. B. Kauf eines Servers für 5.000 
 | **Finanzierung** | Teilweise | Mittel-Hoch | Selbst | Ab Bezahlung | Mittel |
 | **Pay-per-Use** | — | Niedrig-Hoch | Provider | Nein | Hoch |
 
-Zur Zeile Leasing: Beim **Operating-Leasing** wartet und versichert der Leasinggeber, beim **Finanzierungsleasing** der Leasingnehmer (Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext). In Rechenaufgaben steht deshalb immer in der Angabe, ob die Betriebskosten in der Rate enthalten sind.
+Zur Zeile Leasing: Beim **Operating-Leasing** wartet und versichert der Leasinggeber, beim **Finanzierungsleasing** der Leasingnehmer (Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext). In Rechenaufgaben deshalb zuerst nachsehen, ob die Betriebskosten in der Rate enthalten sind.
+
+⚠️ **Typische Falle:** Leasingraten sind meist **monatlich**, Betriebskosten **jährlich** angegeben. Erst alles auf dieselbe Laufzeit bringen (Monate = Jahre × 12), dann vergleichen. Den Restwert nur beim Kauf abziehen, denn geleaste Geräte gehören dem Leasinggeber.
 
 **Beispiel 3: Kostenvergleich Kauf vs. Leasing (3 Jahre)**
 
@@ -845,7 +903,7 @@ Szenario: Server-System für KMU, Anschaffungspreis 8.000 €
 ### Preis-Leistungs-Verhältnis und Angebotsvergleich
 
 **Preis-Leistungs-Verhältnis (PLV):** (Leistung in Punkten) / (Preis in €)  
-Höhere PLV-Quote = besseres Angebot.
+Je höher der Wert, desto mehr Leistung gibt es je Euro. Beispiel: 9.000 Punkte ÷ 600 € = 15 Punkte je Euro; 10.000 Punkte ÷ 800 € = 12,5 Punkte je Euro. Das erste Gerät hat das bessere Verhältnis, obwohl es langsamer ist.
 
 **Qualitativer Vergleich:**
 - Herstellerreputation, Sicherheit, Datenschutz
@@ -853,8 +911,8 @@ Höhere PLV-Quote = besseres Angebot.
 - Zukunftssicherheit (längere Software-Updates)
 
 **Quantitativer Vergleich:**
-- CPU-Leistung (FLOPS, Benchmark-Punkte)
-- Speicher (GB RAM, TB Storage)
+- CPU-Leistung (Punkte aus einem Benchmark, also einem genormten Leistungstest)
+- Speicher (GB RAM, TB Datenspeicher)
 - Durchsatz (Mbit/s, Transaktionen/Sekunde)
 
 **Nutzwertanalyse (NWA):** Gewichtet qualitative und quantitative Kriterien (wird ausführlich in Modul 02 behandelt; hier: Schema kennen).
@@ -869,7 +927,11 @@ Beispiel:
 | Energieeffizienz | 10% | 6 → 0,6 | 8 → 0,8 |
 | **Gesamtnutzwert** | — | **7,9** | **8,3** |
 
-→ Angebot B ist trotz höherem Preis wirtschaftlicher.
+So wird gerechnet: Punkte × Gewicht, z. B. Leistung bei A: 8 × 0,40 = 3,2. Die Spalte ergibt zusammen den Gesamtnutzwert.
+
+→ Angebot B hat trotz des höheren Preises den höheren Nutzwert und passt besser zu den Anforderungen.
+
+⚠️ **Typische Falle:** Der Nutzwert ist eine Punktzahl, kein Geldbetrag. Er sagt nicht, welches Angebot billiger ist; das zeigt die TCO.
 
 ### Break-even-Punkt
 
@@ -921,7 +983,7 @@ Die TCO zählt nur **Kosten**. ROI und Amortisationszeit beziehen zusätzlich di
 das, was die Investition einspart oder zusätzlich einbringt (z. B. weniger Personal-, Lager- oder
 Stromkosten).
 
-- **ROI (Return on Investment – Kapitalrückfluss):** setzt die Rückflüsse ins Verhältnis zu den
+- **ROI (Return on Investment – Kapitalrendite):** setzt die Rückflüsse ins Verhältnis zu den
   Investitionskosten. Je nach Formel als Faktor über die Nutzungsdauer (Rückflüsse ÷
   Investitionskosten) oder als Rendite in % pro Jahr.
 - **Amortisationszeit** (Tilgungs-, Abzahlungsdauer): die Zeit, bis die Investitionskosten durch
@@ -932,6 +994,11 @@ Stromkosten).
 **Beispiel:** Ein Warenwirtschaftssystem kostet 100.000 € und spart jährlich 67.000 €;
 Nutzungsdauer 3 Jahre. ROI = 3 × 67.000 ÷ 100.000 = **2,01** · Amortisationszeit = 100.000 ÷
 67.000 ≈ **1,49 Jahre ≈ 17,9 Monate** (gleichwertig: 36 Monate ÷ 2,01).
+
+Häufig wird der ROI als Prozentwert mit dem **Gewinn** gerechnet: **ROI = Gewinn ÷ eingesetztes Kapital × 100**.
+Im Beispiel: Gewinn = 3 × 67.000 − 100.000 = 101.000 €, ROI = 101.000 ÷ 100.000 × 100 = **101 %** über drei Jahre.
+
+⚠️ **Typische Falle:** Faktor 2,01 und 101 % beschreiben dieselbe Investition. Zuerst in der Aufgabe nachsehen, welche Formel gilt.
 
 **Bewertung:**
 - Die Amortisationszeit muss **kürzer als die Nutzungsdauer** sein – sonst ist das System ersetzt,
@@ -949,6 +1016,7 @@ im eigenen Betrieb erzeugt wurde — Hardware, Lizenzen, Fremdleistungen.
 ►► **Rechenschema:** Verkaufserlös − Vorleistungen = Wertschöpfung. Wer 12.000 € Hardware und
 3.000 € Lizenzen einkauft und die installierte Lösung für 22.000 € verkauft, schöpft **7.000 €**
 Wert — das ist die eigene Leistung: Planung, Installation, Einweisung, Gewährleistung.
+**Wertschöpfungsquote** = Wertschöpfung ÷ Gesamtleistung (hier der Verkaufserlös) × 100, also 7.000 ÷ 22.000 × 100 ≈ **31,8 %**.
 ⚠️ **Nicht mit Gewinn verwechseln:** von der Wertschöpfung gehen noch Löhne und Gemeinkosten ab.
 
 **Wertschöpfungskette:** Die Leistung eines Unternehmens entsteht in einer Folge von **Kernprozessen** –
@@ -963,7 +1031,7 @@ Nicht nur Kosten senken, sondern auch Mehrwert schaffen:
 - Produktivitätssteigerung (Zeit pro Vorgang ↓)
 - Fehlerreduktion (Audit-Kosten ↓)
 - Skalierbarkeit (Zukünftiges Wachstum ermöglicht)
-- Wettbewerbsvorteil (unique selling proposition)
+- Wettbewerbsvorteil (USP, *unique selling proposition*: ein Merkmal, das nur dieses Angebot hat)
 
 ---
 
@@ -982,7 +1050,7 @@ Nicht nur Kosten senken, sondern auch Mehrwert schaffen:
    → Achten Sie auf korrekte Bit/Byte-Umrechnung und Dezimal/Binär-Konvention.
 
 5. **"Skizzieren Sie das Netz einer Filiale als Stern-Topologie und benennen Sie den Single Point of Failure."**  
-   → Zentraler Switch, daran Client-PCs und Server, Router zum Internet. Ausfallpunkt ist der Switch; Gegenmittel Redundanz und USV.
+   → (Die Topologie ist AP2-Stoff und kommt in der LF3-Klausur vor, der Single Point of Failure zählt auch für AP1.) Zentraler Switch, daran Client-PCs und Server, Router zum Internet. Ausfallpunkt ist der Switch; Gegenmittel Redundanz und USV.
 
 ---
 
@@ -990,7 +1058,7 @@ Nicht nur Kosten senken, sondern auch Mehrwert schaffen:
 
 - **OSI-Schichten (von oben, 7 → 1):** *Alle Priester Saufen Tequila Nach Der Predigt* (Anwendung → Darstellung/Presentation → Sitzung → Transport → Vermittlung/Network → Sicherung/Data Link → Bitübertragung/Physical)
 
-- **Energieeffizienz:** *Je höher der η (Wirkungsgrad), desto weniger Strom geht verloren.*
+- **Energieeffizienz:** *Je höher der Wirkungsgrad η, desto weniger Energie geht als Wärme verloren.*
 
 - **Wirtschaftlichkeit:** *TCO = Anschaffung + (Betriebskosten × Jahre) + Entsorgung − Restwert*
 
@@ -1040,7 +1108,7 @@ Eine Datei von 3 GB soll über eine 25 Mbit/s-Leitung übertragen werden. Wie la
 <details>
 <summary><strong>Frage 3: Energiekosten</strong></summary>
 
-Ein Server verbraucht 400 W durchgehend (24/7, 365 Tage). Strompreis: 0,40 €/kWh. Wie viel kostet der Betrieb im ersten Jahr?
+Ein Server nimmt durchgehend 400 W auf (24/7, 365 Tage). Strompreis: 0,40 €/kWh. Wie viel kostet der Betrieb im ersten Jahr?
 
 - Jahresstunden: 24 h × 365 Tage = 8.760 h
 - Jahresenergie: 400 W × 8.760 h = 3.504.000 Wh = 3.504 kWh
