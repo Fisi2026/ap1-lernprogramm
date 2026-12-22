@@ -1,0 +1,54 @@
+paket	thema	status	versuche	inhalt	ergebnis
+UP1	Technik	offen	0	Offene Update-PRs 135, 136, 137 auf dem Zweig nachbilden (Lockfiles), alle Tests; PRs selbst nicht anfassen; Rot = weglassen und berichten	-
+BW1	Bewertung	offen	0	Zweiter Testsatz mit 40 anderen Fragen, heutige Bewertung daran messen	-
+BR3	Bewertung	offen	0	Vollpruefung geschlossene Typen: Teilpunkte, Folgefehler, Abzug, Rundung je Typ gegen BEWERTUNG.md	-
+BR4	Bewertung	offen	0	Vollpruefung offene Typen und Zahleneingaben, dazu Simulation: Punkte, Note, Rundung	-
+BR5	Bewertung	offen	0	Verfahren im Vergleich auf beiden Testsaetzen messen, auch KI-Urteil per Subagent (Abschnitt 9)	-
+BR6	Bewertung	offen	0	Bestes Verfahren ohne Netz und Kosten einbauen, auch falsche Aussagen mit richtigen Fachwoertern erkennen	-
+BR7	Bewertung	offen	0	Testpruefungen 1 bis 3: schwacher, mittlerer, starker Pruefling; App gegen Pruefer; dabei Abbruch, Neuladen, Zeitablauf	-
+BR8	Bewertung	offen	0	Testpruefungen 4 bis 6, ebenso; Abweichungen beheben und nachmessen	-
+BR9	Bewertung	offen	0	Bericht bewertung_bericht.md: Ergebnis, Rangliste, Empfehlung; voller check.sh	-
+TI0	Tipps	offen	0	Tippfunktion bauen: Feld im Pool, Pruefer, Anzeige, Tests	-
+KX1	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	-
+GW1	Simulation	offen	0	Themen-Gewichtung in Uebung und Simulation gegen Katalog und Termine messen, Ziehung anpassen	-
+UE1	App	offen	0	Ueben Rechnung: Fehlerdeck nach Thema, aehnliche Aufgabe zum selben Wissenspunkt, Kurzuebung 5 Minuten, Abkuerzungen trainieren	-
+UE2	App	offen	0	Ueben Oberflaeche dazu, Fehlererklaerung sichtbar, Sichtpruefung	-
+LP1	App	offen	0	Lernplan und Fortschritt, Rechnung: Pruefungstermin, Tagesvorschlag, Staerken, Verlauf, geschaetzte Punkte mit Unsicherheit	-
+LP2	App	offen	0	Lernplan und Fortschritt, Oberflaeche	-
+SN1	App	offen	0	Suche ueber Kurs, Spickzettel, Glossar und Fragen; Notiz und Lesezeichen je Frage nur auf dem Geraet	-
+RO1	App	offen	0	Robust: Lernstand sichern und umziehen, beschaedigter oder voller Speicher, Absturz eines Bereichs, offline, zwei Fenster	-
+HA1	App	offen	0	Handy: Navigation unten, Filter einklappbar, alle Bereiche bei 390 px	-
+KS5	App	offen	0	Kurzseiten, Formelsammlung und Pruefungstag in der App erreichbar machen	-
+KX2	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	-
+KX5	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	-
+CR1	Code	offen	0	Fehlende Tests und ueberlebende Mutanten im Kern: Tests zuerst (Abschnitt 10)	-
+X06	Bewertung	offen	0	Netzplan, Gantt, Subnetz, Speicher und Nutzwert gegen eine eigene, unabhängig geschriebene Rechnung mit Zufallswerten prüfen	-
+GV1	Code	offen	0	Vergleichsaufzeichnung: Ergebnisse tausender Eingaben vor dem Umbau festhalten, Vergleichslauf bauen (Abschnitt 11)	-
+CR2	Code	offen	0	Audit neu/src/kern nach Pruefliste, Kommentare gegen den Code pruefen	-
+CR3	Code	offen	0	Audit neu/src/schirme, fragetypen, huelle nach Pruefliste, Kommentare gegen den Code pruefen	-
+SI1	Sicherheit	offen	0	Audit Server, Eingaben, Kopfzeilen, Speicher nach OWASP; Datensparsamkeit: welche Daten, wie lange, noetig, Datenschutzhinweis; nur lokal	-
+SI3	Sicherheit	offen	0	Angriff auf lokale Kopie nachspielen, dazu Verwaltungsbereich: Anmeldung, Rechte, Fehlversuche, Protokoll (Abschnitt 11)	-
+SI2	Sicherheit	offen	0	Audit Lieferkette: Workflows, Rechte, Bau; jedes Fremdpaket noetig, gepflegt, Groesse; Unnoetiges ersetzen	-
+K7	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben	-
+CK1	Code	offen	0	Kern kuerzer und klarer: Aehnliches zusammenlegen, Vorhandenes nutzen, grosse Dateien teilen (Abschnitt 10, 11)	-
+CK3	Code	offen	0	28 Fragetypen: gemeinsamen Aufbau herausziehen (Abschnitt 11)	-
+CK2	Code	offen	0	schirme, huelle, components, daten ebenso (Abschnitt 10, 11)	-
+WK1	Code	offen	0	tools/ ausser archiv: Doppeltes zusammenlegen, kuerzen, Kommentare pruefen; Riegel nicht anfassen (Abschnitt 11)	-
+TA1	Code	offen	0	Tests aufraeumen: doppelt oder ohne Beweiskraft (Abschnitt 11)	-
+RG1	Code	offen	0	Funde aus Audit und Kuerzung als feste Pruefregeln, Gegenprobe rot und gruen, Laufzeit messen	-
+K8	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben	-
+KX3	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	-
+A2	App	offen	0	Simulation und Lernlogik, 4 Wochen Lernen mit drei Lerntypen simulieren	-
+A3	App	offen	0	Aussehen hell/dunkel, 390/768/1280 px, alle Bereiche	-
+A4	App	offen	0	Aussehen und Bedienung je Fragetyp	-
+A5	App	offen	0	Barrierefreiheit: Tastatur, Kontrast, Namen (axe, WCAG 2.2 AA)	-
+A7	App	offen	0	Leistung und Offline auch auf gebremstem Handy und schlechtem Netz; erste Uebertragung messen und verkleinern, Bremsen beheben	-
+A8	App	offen	0	Texte der Oberflaeche: Rechtschreibung, Verstaendlichkeit, Hilfen	-
+X13	App	offen	0	Andere Browser: Hauptwege in Firefox und WebKit (Playwright), falls installierbar	-
+ZT1	App	offen	0	Zufallstest: tausende zufaellige Klicks und Eingaben mit festem Startwert, Abstuerze beheben	-
+FB1	App	offen	0	Fremder Blick: neuer Azubi (Handy) und Ausbilder (PC) nutzen die App einen Tag, ehrliche Kritik; klare Stolperstellen beheben	-
+V1	Neue Funktionen	offen	0	Nur Vorschlaege: 5 bis 8 Funktionen mit Nutzen, Aufwand, Skizze, Rang nach funktionen.md; nichts bauen	-
+KX4	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	-
+KX6	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	-
+DO1	Doku	offen	0	Lehren der Pruefung in regeln/ und Anleitungen eintragen, damit neue Fragen gleich richtig entstehen	-
+KX7	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	-

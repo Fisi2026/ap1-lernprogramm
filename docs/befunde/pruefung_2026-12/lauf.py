@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""lauf.py - Ablauf der grossen Pruefung (AUFTRAG.md): zwei Spuren, Sperren, Kontenwechsel, naechstes Paket.
+"""lauf.py - Ablauf der grossen Pruefung (AUFTRAG.md): drei Spuren, Sperren, Kontenwechsel, naechstes Paket.
 
-Spur A (stand.txt, sperre.json): Fragen, App, Code. Spur B (stand_b.txt, sperre_b.json): Lehrtext, Recherche, Tipps.
-web.de arbeitet zuerst in A, gmail in B. Ist die eigene Spur leer oder die andere seit 2 h still, hilft ein Konto dort aus.
+Spur A (stand.txt, sperre.json): Fragen. Spur B (stand_b.txt, sperre_b.json): Lehrtext, Recherche, Tipps.
+Spur C (stand_c.txt, sperre_c.json): App, Code, alle Kontrollen. web.de arbeitet zuerst in A und C, gmail in B.
+Haben die eigenen Spuren nichts Freies oder ist eine fremde seit 2 h still, hilft ein Konto dort aus.
 
   python3 lauf.py start <web.de|gmail>   rc 0 = dieser Lauf arbeitet · rc 3 = nichts tun, Sitzung sofort beenden
   python3 lauf.py puls                   Sperre erneuern (bei jedem Commit, spaetestens alle 30 min)
@@ -21,24 +22,28 @@ import tempfile
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 MERKER = os.path.join(tempfile.gettempdir(), "pruefung_spur")   # welche Spur dieser Lauf hat (nicht im Repo)
-SPERRE = {"A": "sperre.json", "B": "sperre_b.json"}
-STAND = {"A": "stand.txt", "B": "stand_b.txt"}
-EIGEN = {"web.de": "A", "gmail": "B"}
+SPUREN = "ABC"
+SPERRE = {"A": "sperre.json", "B": "sperre_b.json", "C": "sperre_c.json"}
+STAND = {"A": "stand.txt", "B": "stand_b.txt", "C": "stand_c.txt"}
+EIGEN = {"web.de": "AC", "gmail": "B"}   # eigene Spuren je Konto
 ENDE = "2026-12-27T06:00:00+00:00"   # Wochenlimit web.de setzt dann zurueck
 ZWEIT = "2026-12-25T00:00:00+00:00"  # ab hier nur noch Zweitpruefung und Schluss
 SPAET = "2026-12-27T00:00:00+00:00"  # ab hier nur noch LG1, FS1, X19
 LAUF_MIN, FREMD_STD, VERSUCHE = 75, 2, 5
 LETZTE = ("LG1", "FS1", "X19")
-B_SCHLUSS = ("DL1", "EA3", "EP2")    # Schluss-Pakete der Spur B
+SCHLUSS_SPUR = {"DL1": "A", "EA3": "A", "EP2": "B"}   # uebrige Schluss-Pakete: Spur C
 # Paket: was vorher erledigt sein muss (auch aus der anderen Spur). 'TI' = alle Pakete, deren Kennung so beginnt.
 BRAUCHT = {
-    "BR5": ["BR1", "BW1"], "BR6": ["BR2", "BR5"], "NEU1": ["PR1"], "NEU2": ["PR1"], "AB1": ["L99", "PT1"], "KX2": ["PT1"],
+    "BR5": ["BR1", "BW1"], "BR6": ["BR2", "BR5"], "NEU1": ["PR1"], "NEU2": ["PR1"], "AB1": ["L99", "PT1"],
     "N1": ["L-KAT"], "N2": ["L-KAT"], "N3": ["L-KAT"], "N4": ["L-KAT"], "G1": ["L-KAT"], "G2": ["L-KAT"], "G3": ["L-KAT"],
-    "KS5": ["KS4", "BSP2"], "CR1": ["CR0"], "CR2": ["CR0"], "CR3": ["CR0"], "SI1": ["CR0"], "CK1": ["KR0"], "V1": ["KX5"],
-    "DO1": ["TI"], "KX7": ["TI", "R3", "V1"],
+    "PS1": ["GW1", "G3", "RT4"], "PS2": ["GW1", "G3", "RT4"], "PS3": ["GW1", "G3", "RT4"], "MU1": ["RT4", "E1", "G3"],
+    "KS5": ["KS4", "BSP2", "PT1"], "CR1": ["CR0"], "CR2": ["CR0"], "CR3": ["CR0"], "SI1": ["CR0"], "CK1": ["KR0"], "V1": ["KX5"],
+    "KX2": ["PT1", "SE4"], "K7": ["T05", "P08"], "KX3": ["G3", "E1"], "KX4": ["TI"], "DO1": ["TI", "PS3"], "KX7": ["TI", "R3", "V1", "PS3", "FE1", "AB1", "DO1"],
     "EA1": ["EF1"], "EA2": ["EF1"], "EA3": ["EF1"], "EA4": ["EF1"], "DL1": ["EA3"], "EP1": ["EA1", "EA2", "EA3", "EA4", "DL1"],
     "EP2": ["EA1", "EA2", "EA3", "EA4", "DL1"], "EV1": ["EA1", "EA2", "EA3", "EA4", "DL1"], "LG1": ["EP1", "EP2", "EV1"], "FS1": ["LG1"], "X19": ["FS1"],
 }
+BRAUCHT.update({f"P{i:02d}": ["BR6"] for i in range(1, 9)})
+BRAUCHT.update({f"TI{i}": ["TI0", "SE4", "P08", "T05"] for i in range(1, 21)})
 Z_NR = re.compile(r"Z\d")
 
 
@@ -85,10 +90,10 @@ def still(sperre, jetzt):
     return not sperre.get("puls") or jetzt - zeit(sperre["puls"]) >= dt.timedelta(hours=FREMD_STD)
 
 
-def fristen(z, schluss, jetzt, spur="A"):
+def fristen(z, schluss, jetzt, spur="C"):
     """Setzt nach Ablauf der Fristen offene Pakete auf 'verschoben'; LG1, FS1, X19 kommen notfalls aus schluss.txt nach."""
     if jetzt >= zeit(SPAET):
-        if spur == "A":
+        if spur == "C":
             da = {x[0] for x in z}
             z = z + [x for x in schluss if x[0] in LETZTE and x[0] not in da]
         bleibt = lambda x: stamm(x[0]) in LETZTE
@@ -144,21 +149,20 @@ def zweitpakete(aend):
     rest = [i for i in ids if i not in set(erst) | set(nur_tipp)]
     teile = [l[k:k + n] for l, n in ((erst, 15), (rest, 15), (nur_tipp, 40)) for k in range(0, len(l), n)]
     texte = ["Zweitpruefung: " + ",".join(t) for t in teile] + [f"Zweitpruefung Kursdatei {k}: geaenderte Abschnitte" for k in sorted(kurs)]
-    a, b = [["KZ0", "Kontrolle", "offen", "0", "voller check.sh samt Bau v2/, Rot beheben (Abschnitt 6)", "-"]], []
-    for n, t in enumerate(texte, 1):
-        (a if n % 2 else b).append([f"Z{n:03d}", "Zweitpruefung", "offen", "0", t, "-"])
-        if n % 40 == 0:
-            a.append([f"KZ{n // 40}", "Kontrolle", "offen", "0", "voller check.sh samt Bau v2/, Rot beheben", "-"])
-    return a, b
+    neu = {"A": [], "B": [], "C": [["KZ0", "Kontrolle", "offen", "0", "voller check.sh samt Bau v2/, Rot beheben (Abschnitt 6)", "-"]]}
+    for n, t in enumerate(texte):
+        neu[SPUREN[n % 3]].append([f"Z{n + 1:03d}", "Zweitpruefung", "offen", "0", t, "-"])
+        if n % 40 == 39:
+            neu["C"].append([f"KZ{n // 40 + 1}", "Kontrolle", "offen", "0", "voller check.sh samt Bau v2/, Rot beheben", "-"])
+    return neu
 
 
 def nimm(spur, jetzt):
     """(Paket oder None, Hinweis); schreibt die geaenderten Stand-Dateien."""
-    andere = "B" if spur == "A" else "A"
     schluss = tabelle("schluss.txt")
     for _ in range(3):
-        z = {s: fristen(tabelle(STAND[s]), schluss, jetzt, s) for s in "AB"}
-        alle = z["A"][1:] + z["B"][1:]
+        z = {s: fristen(tabelle(STAND[s]), schluss, jetzt, s) for s in SPUREN}
+        alle = [y for s in SPUREN for y in z[s][1:]]
         x = waehle(z[spur], alle)
         if x:
             x[3] = str(int(x[3]) + 1)
@@ -167,51 +171,50 @@ def nimm(spur, jetzt):
         setze(spur, z[spur])
         if any(y[2] == "offen" for y in alle):
             return None, "NICHTS FREI in dieser Spur - frei, committen, hoch.sh, Sitzung beenden"
-        if besetzt(lies(andere), jetzt):
+        if any(besetzt(lies(s), jetzt) for s in SPUREN if s != spur):
             return None, "ANDERE SPUR ARBEITET NOCH - frei, committen, hoch.sh, Sitzung beenden"
         namen = {y[0] for y in alle}
         if "KZ0" not in namen and "X19" not in namen:
-            a, b = zweitpakete(tabelle("aenderungen.txt"))
+            neu = zweitpakete(tabelle("aenderungen.txt"))
         elif "X19" not in namen:
-            a, b = [y for y in schluss if y[0] not in B_SCHLUSS], [y for y in schluss if y[0] in B_SCHLUSS]
+            neu = {s: [y for y in schluss if SCHLUSS_SPUR.get(y[0], "C") == s] for s in SPUREN}
         else:
             break
-        setze("A", z["A"] + a)
-        setze("B", z["B"] + b)
+        for s in SPUREN:
+            setze(s, z[s] + neu[s])
     return None, "ALLES ERLEDIGT - Datei SCHLUSS anlegen (AUFTRAG.md Abschnitt 6 Nr. 3), frei, committen, hoch.sh"
 
 
 def spur_fuer(konto, sperren, arbeit, jetzt):
     """Welche Spur bekommt ein neuer Lauf? None = keine. arbeit = {Spur: gibt es dort ein freies Paket?}"""
     eigen = EIGEN[konto]
-    fremd = "B" if eigen == "A" else "A"
-    if arbeit[eigen] and not besetzt(sperren[eigen], jetzt):
-        return eigen
-    if arbeit[fremd] and not besetzt(sperren[fremd], jetzt) and (not arbeit[eigen] or still(sperren[fremd], jetzt)):
-        return fremd
-    return None
+    frei = [s for s in SPUREN if arbeit[s] and not besetzt(sperren[s], jetzt)]
+    hilft = not any(arbeit[s] for s in eigen)
+    wahl = [s for s in eigen if s in frei] + [s for s in frei if s not in eigen and (hilft or still(sperren[s], jetzt))]
+    return wahl[0] if wahl else None
 
 
 def arbeit(jetzt):
     schluss = tabelle("schluss.txt")
-    z = {s: fristen(tabelle(STAND[s]), schluss, jetzt, s) for s in "AB"}
-    alle = z["A"][1:] + z["B"][1:]
+    z = {s: fristen(tabelle(STAND[s]), schluss, jetzt, s) for s in SPUREN}
+    alle = [y for s in SPUREN for y in z[s][1:]]
     leer = not any(x[2] == "offen" for x in alle)
-    return {s: waehle(z[s], alle) is not None or leer and s == "A" for s in "AB"}
+    return {s: waehle(z[s], alle) is not None or leer and s == "C" for s in SPUREN}
 
 
 def probe():
     j = zeit("2026-12-22T12:00:00+00:00")
     def s(std, laeuft):
         return {"puls": (j - dt.timedelta(hours=std)).isoformat(), "laeuft": laeuft}
-    ja, nein, nur_a, nur_b = {"A": True, "B": True}, {"A": False, "B": False}, {"A": True, "B": False}, {"A": False, "B": True}
+    w = lambda t: {x: x in t for x in SPUREN}
+    sp = lambda a, b, c: {"A": a, "B": b, "C": c}
+    an, aus, tot = s(.5, True), s(.5, False), s(3, True)
     faelle = [
-        ("web.de", {"A": {}, "B": {}}, ja, "A"), ("gmail", {"A": {}, "B": {}}, ja, "B"),
-        ("web.de", {"A": s(.5, True), "B": s(.5, True)}, ja, None), ("web.de", {"A": s(.5, True), "B": s(.5, False)}, ja, None),
-        ("web.de", {"A": s(.5, True), "B": s(3, False)}, ja, "B"), ("web.de", {"A": s(2, True), "B": s(.1, True)}, ja, "A"),
-        ("gmail", {"A": s(.5, False), "B": s(.5, False)}, nur_a, "A"), ("gmail", {"A": s(.5, True), "B": s(.5, False)}, nur_a, None),
-        ("gmail", {"A": s(3, False), "B": s(.2, True)}, ja, "A"), ("web.de", {"A": s(.5, False), "B": s(.5, False)}, nur_b, "B"),
-        ("web.de", {"A": {}, "B": {}}, nein, None),
+        ("web.de", sp({}, {}, {}), w("ABC"), "A"), ("gmail", sp({}, {}, {}), w("ABC"), "B"),
+        ("web.de", sp(an, an, aus), w("ABC"), "C"), ("web.de", sp(an, aus, an), w("ABC"), None), ("web.de", sp(an, tot, an), w("ABC"), "B"),
+        ("web.de", sp(s(1.5, True), an, an), w("ABC"), "A"), ("web.de", sp(aus, aus, aus), w("BC"), "C"), ("web.de", sp(aus, aus, aus), w("B"), "B"),
+        ("gmail", sp(aus, aus, aus), w("AC"), "A"), ("gmail", sp(an, aus, aus), w("AC"), "C"), ("gmail", sp(an, an, aus), w("ABC"), None),
+        ("gmail", sp(tot, an, aus), w("ABC"), "A"), ("web.de", sp({}, {}, {}), w(""), None),
     ]
     falsch = [f for f in faelle if spur_fuer(f[0], f[1], f[2], j) != f[3]]
     def fr(tag, *ids):
@@ -227,13 +230,14 @@ def probe():
            ("DO1", o("TI7"), False), ("KZ0", o("KZ0"), True), ("X19", o("FS1"), False)]
     falsch += [x for x in vor if frei_von(x[0], x[1]) != x[2]]
     kopf = [["x"] * 9]
-    a, b = zweitpakete(kopf + [["t", "p", f"M01-{i:03d}", "tipp" if i > 40 else "text", "tipp" if i > 40 else "frage"] for i in range(1, 101)]
+    neu = zweitpakete(kopf + [["t", "p", f"M01-{i:03d}", "tipp" if i > 40 else "text", "tipp" if i > 40 else "frage"] for i in range(1, 101)]
                        + [["t", "p", "M02-001", "loesung", "optionen"], ["t", "p", "M01-001", "geloescht", "-"], ["t", "p", "03_Netz.md", "kurs", "-"]])
-    n = [len(x[4].split(",")) for x in a[1:] + b]
-    pruef = [a[0][0] == "KZ0", "M02-001" in a[1][4], sum(n) == 101, not any("M01-001" in x[4] for x in a + b), any("Kursdatei 03" in x[4] for x in a + b)]
+    zz = [x for s in SPUREN for x in neu[s] if Z_NR.match(x[0])]
+    pruef = [neu["C"][0][0] == "KZ0", "M02-001" in neu["A"][0][4], sum(x[4].count("M0") for x in zz) == 100,
+             not any("M01-001" in x[4] for x in zz), any("Kursdatei 03" in x[4] for x in zz)]
     falsch += [i for i, w in enumerate(pruef) if not w]
-    if os.path.exists(pfad(STAND["B"])):   # Listen in sich stimmig?
-        ids = [x[0] for x in tabelle(STAND["A"])[1:] + tabelle(STAND["B"])[1:]]
+    if os.path.exists(pfad(STAND["C"])):   # Listen in sich stimmig?
+        ids = [x[0] for s in SPUREN for x in tabelle(STAND[s])[1:]]
         bekannt = set(ids) | {x[0] for x in tabelle("schluss.txt")}
         falsch += [k for k in list(BRAUCHT) + sum(BRAUCHT.values(), []) if k != "TI" and k not in bekannt]
         falsch += sorted({i for i in ids if ids.count(i) > 1})
@@ -246,7 +250,7 @@ def main(a):
         return probe()
     jetzt = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     if len(a) == 2 and a[0] == "start" and a[1] in EIGEN:
-        sperren = {s: lies(s) for s in "AB"}
+        sperren = {s: lies(s) for s in SPUREN}
         spur = None
         if os.path.exists(pfad("SCHLUSS")):
             grund = "alles fertig (Datei SCHLUSS)"
@@ -254,7 +258,7 @@ def main(a):
             grund = "Pruefzeitraum vorbei"
         else:
             spur = spur_fuer(a[1], sperren, arbeit(jetzt), jetzt)
-            grund = "beide Spuren sind besetzt oder haben gerade nichts Freies"
+            grund = "alle Spuren sind besetzt oder haben gerade nichts Freies"
         if not spur:
             print("NICHTS TUN:", grund)
             return 3
@@ -278,7 +282,7 @@ def main(a):
     if a == ["meldung"]:
         d = lies(spur)
         alt = d.get("letzte_meldung")
-        if spur == "B" or alt and jetzt - zeit(alt) < dt.timedelta(hours=23):
+        if spur != "A" or alt and jetzt - zeit(alt) < dt.timedelta(hours=23):
             print("NEIN")
             return 0
         d["letzte_meldung"] = jetzt.isoformat()
@@ -295,7 +299,7 @@ def main(a):
             if x[0] == a[1]:
                 x[2], x[5] = "fertig", a[2].replace("\t", " ").replace("\n", " ")
                 setze(spur, z)
-                alle = z[1:] + tabelle(STAND["B" if spur == "A" else "A"])[1:]
+                alle = [y for s in SPUREN for y in tabelle(STAND[s])[1:]]
                 print(f"{sum(y[2] == 'fertig' for y in alle)}/{len(alle)} fertig")
                 return 0
     print(__doc__)

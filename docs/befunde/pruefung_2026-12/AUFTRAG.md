@@ -5,7 +5,7 @@ Vorwissen; der Stand steht nur auf dem Zweig `pruefung/2026-12`. Niemand sitzt a
 Unklares kommt nach `offen.md`, dann weiter.
 
 ## 1. Entscheide des Nutzers
-- Umfang in der Reihenfolge von `stand.txt` und `stand_b.txt`: alle Fragen und Fälle, Lehrtext und Katalog, App, Regeln und Werkzeuge.
+- Umfang in der Reihenfolge der drei Listen `stand.txt`, `stand_b.txt`, `stand_c.txt`: alle Fragen und Fälle, Lehrtext und Katalog, App, Regeln und Werkzeuge.
 - Selbst ändern erlaubt: Fragen neu fassen, neue Fragen schreiben, doppelte entfernen, Lehrtext berichtigen,
   App-Fehler beheben, Aussehen und Bedienung verbessern.
 - Alles nur auf dem Sammelzweig. Kein PR, kein Merge, kein Push auf main, kein Release, kein Version-Bump: live entscheidet der Nutzer am Ende.
@@ -14,15 +14,23 @@ Unklares kommt nach `offen.md`, dann weiter.
   wichtigen: geänderte Lösungen, neue und gelöschte Fragen, Uneiniges. Dafür muss die Spalte `Art` stimmen.
 - Opus prüft und schreibt, Sonnet prüft jeden Fund und jede Änderung gegen.
 - Das Wochenlimit beider Konten darf ganz verbraucht werden, und es soll so schnell wie möglich fertig werden, ohne Abstriche an der Qualität (22.12.2026).
-  Darum arbeiten zwei Spuren gleichzeitig (Abschnitt 2); fällt ein Konto aus, übernimmt das andere (regelt `lauf.py`).
+  Darum arbeiten drei Spuren gleichzeitig (Abschnitt 2); fällt ein Konto aus, übernimmt das andere (regelt `lauf.py`).
 - Eine Handy-Nachricht am Tag. Sind alle Pakete fertig: Zweitprüfung und Schluss (Abschnitt 6).
 
 ## 2. Ablauf eines Laufs
 `D=docs/befunde/pruefung_2026-12`, `<konto>` steht im Startauftrag.
-**Zwei Spuren:** A (`stand.txt`, `sperre.json`): Fragen, App, Code; zuerst web.de. B (`stand_b.txt`, `sperre_b.json`): Lehrtext, Recherche, Stichprobe, Tipps;
-zuerst gmail. `lauf.py start` weist die Spur zu, alle weiteren Befehle kennen sie. Wo unten „`stand.txt`“ steht, ist die Datei der eigenen Spur gemeint; die Stand- und
-Sperrdatei der anderen Spur nie ändern. Abhängigkeiten zwischen Paketen kennt `lauf.py` (`BRAUCHT`), darum kann es Pakete überspringen. `v2/` und `BERICHT.md` ändert nur Spur A.
-In Pool- und Kursdateien nur die Zeilen des eigenen Pakets ändern, nie eine Datei neu formatieren oder umsortieren.
+**Drei Spuren** laufen gleichzeitig, jede mit eigener Liste und Sperre:
+| Spur | Dateien | Inhalt | zuerst |
+|---|---|---|---|
+| A | `stand.txt`, `sperre.json` | Fragen, Rechenwege, neue Fragen, ein Teil der Tipps | web.de |
+| B | `stand_b.txt`, `sperre_b.json` | Lehrtext, Recherche, Stichprobe, Listen, Tipps | gmail |
+| C | `stand_c.txt`, `sperre_c.json` | Bewertung, App, Code, Sicherheit, alle Kontrollen | web.de |
+
+`lauf.py start` weist die Spur zu, alle weiteren Befehle kennen sie. Wo unten „`stand.txt`“ steht, ist die Datei der eigenen Spur gemeint; Stand- und Sperrdateien der
+anderen Spuren nie von Hand ändern. Abhängigkeiten kennt `lauf.py` (`BRAUCHT`), darum kann es Pakete überspringen. Meldet es „NICHTS FREI“, den Lauf sauber beenden.
+Damit sich die Spuren nicht stören: `v2/`, `BERICHT.md`, Sollwerte und alles unter `neu/src` ändert nur Spur C. Braucht ein Paket aus A oder B dort etwas, kommt es als
+Zeile nach `fuer_c.md`; jedes Kontroll-Paket arbeitet diese Liste ab. In Pool- und Kursdateien nur die Zeilen des eigenen Pakets ändern, nie eine Datei neu formatieren
+oder umsortieren. Bricht die eigene Prüfung an fremder Arbeit, nicht reparieren, sondern in `fuer_c.md` eintragen und weitermachen, solange `pruef_push.sh` grün ist.
 1. `git fetch origin && git switch pruefung/2026-12 && git pull --ff-only`. Dann `python3 $D/lauf.py start <konto>`.
    Rückgabewert 3 = Sitzung sofort beenden, ein Satz genügt, nichts lesen, nichts einrichten.
 2. `git config user.name Fisi2026`, `git config user.email 304312238+Fisi2026@users.noreply.github.com`. Dann `python3 $D/lauf.py naechstes`,
@@ -39,7 +47,7 @@ In Pool- und Kursdateien nur die Zeilen des eigenen Pakets ändern, nie eine Dat
 
 **Commit und Push:** Nur eigene Pfade adden,
 `bash tools/gitc.sh commit -F <datei>` (Nachricht endet mit `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`), dann
-`bash $D/hoch.sh`. Es fährt `pruef_push.sh` (Rot erst beheben), pusht und holt die Arbeit der anderen Spur dazu, wenn sie schneller war. „Pushen“ heißt überall
+`bash $D/hoch.sh`. Es fährt `pruef_push.sh` (Rot erst beheben), pusht und holt die Arbeit der anderen Spuren dazu, wenn sie schneller war. „Pushen“ heißt überall
 dieses Skript. rc 3: eigene Arbeit verwerfen, beenden. rc 4: `git rebase origin/pruefung/2026-12` von Hand, beide Änderungen erhalten, betroffene Fragen neu lesen, dann nochmal.
 `gitc.sh push` gilt hier nicht: Es verlangt den vollen Prüflauf und legt einen PR auf main an. Nie `--force`.
 Bricht ein Lauf am Limit ab, ist nur das laufende Paket verloren.
@@ -97,9 +105,9 @@ eine Prüfregel nie abschwächen, damit sie grün wird. Ergebnis und Commit in `
 
 ## 6. Zweitprüfung und Schluss (ganz am Ende, Nutzer-Entscheid 22.12.2026)
 `BERICHT.md` wird bei jedem Kontroll-Paket nachgezogen, damit nie ein Bericht fehlt.
-**Beginn:** wenn in beiden Spuren kein Paket mehr offen ist, spätestens aber am 25.12.2026 um 00:00 UTC. Dann setzt `lauf.py naechstes` offene Pakete selbst
+**Beginn:** wenn in keiner Spur mehr ein Paket offen ist, spätestens aber am 25.12.2026 um 00:00 UTC. Dann setzt `lauf.py naechstes` offene Pakete selbst
 auf `verschoben`; im Bericht nennen: Geprüfte Änderungen sind wichtiger als weitere.
-1. **`lauf.py naechstes` legt die Pakete selbst an**, aus `aenderungen.txt`: zuerst `KZ0` (voller Prüflauf, alle Z warten darauf), dann `Z001` …, verteilt auf beide Spuren,
+1. **`lauf.py naechstes` legt die Pakete selbst an**, aus `aenderungen.txt`: zuerst `KZ0` (voller Prüflauf, alle Z warten darauf), dann `Z001` …, verteilt auf alle Spuren,
    Art `loesung` und `neu` zuerst, je 15 Fragen, reine Tipps je 40, dazu je geänderter Kursdatei ein Paket und alle 40 Pakete ein `KZ`. Darum muss jede Änderung mit
    richtiger ID (`M01-001`, `FALL-01c`) und Art in `aenderungen.txt` stehen, Tipps mit Feld `tipp`, Kursdateien mit Dateiname in der Spalte ID und Art `kurs`.
    Geprüft wird jede Frage in ihrer letzten Fassung mit allen Feldern, auch Tipp, Rechenweg und Punkteliste. Der Prüfer sieht nur die Frage, nicht den alten Grund.
@@ -198,7 +206,7 @@ Grenze offen nennen: Testantworten und Prüferurteile stammen von einer KI, nich
 Gemessen am 22.12.: App 29.024, tools/ 25.288, Tests 36.958 Zeilen; wörtlich doppelt ist fast nichts (42, 48 und 34 gleiche Sechs-Zeilen-Fenster). Kürzer wird
 es durch einfacheren Aufbau, nicht durch Suchen nach Kopien. Keine Zielzahl: „nichts zu kürzen“ ist ein volles Ergebnis.
 - **KR0, EP0:** je mindestens 10 Quellen mit Adresse und Datum. KR0 trennt echte von scheinbarer Kürzung (verschachtelte Ausdrücke, zu frühe Verallgemeinerung).
-- **GV1 vor jedem CK:** Bewertung, Ziehung, Verbuchung, Generatoren, Freitext und alle 28 Typen mit festem Startwert, Eingaben richtig, teilweise, falsch, leer, kaputt.
+- **GV1 vor jedem CK** (Aufzeichnung und Vergleich auf demselben Pool-Stand, dazwischen nichts holen)**:** Bewertung, Ziehung, Verbuchung, Generatoren, Freitext und alle 28 Typen mit festem Startwert, Eingaben richtig, teilweise, falsch, leer, kaputt.
   Aufzeichnung klein halten (Prüfsummen je Gruppe), vor jedem CK-Paket frisch ziehen, danach vergleichen. Jede Abweichung ist ein Fehler, nie die Aufzeichnung anpassen.
 - **CK, WK1:** Ein Sonnet-Subagent, der das Ziel nicht kennt, beurteilt jede Änderung über 30 Zeilen: klarer, gleich oder schlechter. Nur „klarer“ bleibt. Kein neues Paket.
   CK3 beginnt mit zwei Typen; bringt das nichts, aufhören und berichten.
