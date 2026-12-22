@@ -89,3 +89,5 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Zahl mit Einheit ohne Leerzeichen** (P05: M06-545): „16TB“ trifft „16 TB“ und „16“ nicht. Beide Schreibweisen eintragen. Für P06 bis P08 ebenso bei „4h“ und „1h“.
 - **Ein Begriff, der bei der Gegenteil-Aussage auch trifft** (P06: „Zuständigkeit“ als Lösung trifft „Zuständigkeiten sind unklar“, „gilt nicht“ trifft „gilt nicht nur“, „Sorgen“ als Nutzen trifft „hat Sorgen“): Zu jedem Begriff einen falschen Satz mit demselben Wort bilden und durchschicken.
 - **Mehrwort-Begriff mit dem Fragewort** (P06): „nur vom Teamleiter“ und „nur zwei Platten“ treffen schon den Fragetext, weil „nur“ nicht zählt.
+- **„Zinsen“ als Begriff, „keine Zinsen“ als richtige Antwort** (P07: M08-309, M08-614): Ein Pflichtbegriff direkt nach „kein“ oder „nicht“ zählt nicht. Ist die Verneinung die Lösung, „keine Zinsen“ als eigenen Begriff eintragen und das nackte Wort streichen.
+- **„nichts“ trifft jedes „nicht“** (P07: M08-014), **„planbar“ trifft jedes „Plan…“** (M07-604): Wortanfang mit vier Zeichen. **„BetrVG“ trifft über die Synonymliste „Betriebsrat“** (M08-606).
