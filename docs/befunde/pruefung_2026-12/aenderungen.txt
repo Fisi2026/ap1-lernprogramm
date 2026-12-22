@@ -582,3 +582,4 @@ zeit	paket	id	art	feld	vorher	nachher	grund	beleg
 2026-12-22T06:32Z	F087	M06-623	text	frage	hängt am Spiegelport des Core-Switches. Nachts	hängt am Spiegelport des Switches in der DMZ. Nachts	Am Core-Switch im LAN sieht das IDS den Verkehr aus dem Internet in die DMZ nicht	Kursdatei 06, 6.4 „IDS und IPS“; M06-070, M06-073
 2026-12-22T06:32Z	F087	M06-624	tippfehler	schritt1	auf NAS1 erkennt	auf das NAS erkennt	„NAS1“ kommt in der Frage nicht vor	frage
 2026-12-22T06:32Z	F087	M06-624	tippfehler	schritt2	Er schützt NAS1 vor	Er schützt das NAS vor	„NAS1“ kommt in der Frage nicht vor	frage
+2026-12-22T06:33Z	F088	M06-703	tippfehler	frage	Schoenwalde Anwaltssozietaet	Schönwalder Anwaltssozietät	Umlaute auch in Firmennamen (Nutzer-Entscheid 27.07.)	regeln/pool.md Abschnitt 8
