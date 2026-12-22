@@ -53,7 +53,7 @@ Gelöschte oder neue Fragen, die in `neu/src` oder `pool/sets/` namentlich stehe
 `bash tools/gitc.sh commit -F <datei>` (Nachricht endet mit `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`), dann
 `bash $D/hoch.sh`. Es fährt `pruef_push.sh` (Rot erst beheben), pusht und holt die Arbeit der anderen Spuren dazu, wenn sie schneller war. „Pushen“ heißt überall
 dieses Skript. rc 3: eigene Arbeit verwerfen, beenden. rc 4: `git rebase origin/pruefung/2026-12` von Hand, beide Änderungen erhalten, betroffene Fragen neu lesen, dann nochmal.
-rc 5: Ist nur `naechstes` in den lokalen Commits, `git reset --hard origin/pruefung/2026-12` und neu aufrufen; steckt fertige Arbeit darin, wie rc 4 zusammenführen (steht das eigene Paket dort inzwischen auf `verschoben` oder `klemmt`: verwerfen). Darum `fertig` immer pushen, bevor `naechstes` läuft. rc 1 „nicht committet“: neue Berichte und Dateien
+rc 5: Ist nur `naechstes` in den lokalen Commits, `git reset --hard origin/pruefung/2026-12` und neu aufrufen (war es der erste Push, auch `lauf.py start <konto>` neu); steckt fertige Arbeit darin, wie rc 4 zusammenführen (steht das eigene Paket dort inzwischen auf `verschoben` oder `klemmt`: verwerfen). Darum `fertig` immer pushen, bevor `naechstes` läuft. rc 1 „nicht committet“: neue Berichte und Dateien
 mit adden, Hilfsdateien löschen. **Rot erst nach dem Zusammenführen** behebt der Lauf, der pushen will, auch wenn fremde Arbeit beteiligt ist (häufig: Obergrenzen in
 `tests/test_didaktik.js` auf den gemeinsamen Ist-Wert nachziehen, nie anheben).
 `gitc.sh push` gilt hier nicht: Es verlangt den vollen Prüflauf und legt einen PR auf main an. Nie `--force`.
@@ -83,13 +83,15 @@ Jede Frage vollständig lesen: `node tools/pool_query.js` bzw. den Block aus der
 
 - Nur ändern, was messbar besser wird: Der Fund nennt den Mangel, der Beleg Kursstelle, Rechnung oder Quelle. Eine gute Frage bleibt, wie sie ist;
   „geprüft, ohne Fund“ ist ein volles Ergebnis. Entscheide in `regeln/pool.md` Abschnitt 3, 7 und 8 gelten weiter.
-- **Frühere Entscheide gehen vor:** Vor jedem Paket, das etwas neu schreibt, umstellt oder umbaut, in `regeln/`, `docs/befunde/BEFUNDE_*.md`, `docs/plaene/` und am Code nach „Nutzer-Entscheid“ zum
+- **Frühere Entscheide gehen vor:** Vor jedem Paket, das etwas neu schreibt, umstellt oder umbaut, in `entscheide/`, `regeln/`, `docs/befunde/BEFUNDE_*.md`, `docs/plaene/` und am Code nach „Nutzer-Entscheid“ zum
   Thema suchen. Widerspricht die Paketzeile einem Entscheid oder dem, was der Code heute tut, gilt der Entscheid; Paket sinngemäß erfüllen, Abweichung in `funde/` und `offen.md` nennen.
 - **Nicht AP1 (Katalog 2025, Entscheide 17.12.2026 und FQ-1):** jedes Thema, dessen Fragen im Pool `wichtigkeit.ap1` 0 haben, dazu Struktogramm und PAP (Stand heute: RAID, SQL,
   ER-Modell und Datenbanken, Normalformen, Netzwerktopologien, IDS/IPS, Vertragsanbahnung, ganz M08). Dazu keine neue Frage, kein Fall, keine Aufgabe in PS1–PS3; Bestand und Stufe
-  bleiben. Texte, die etwas anderes sagen (`00_Themenuebersicht.md` Zeile 64, Kursdatei 04 Zeile 1500, Spickzettel beim ER-Modell), berichtigen L04 und L99.
+  bleiben. Texte, die etwas anderes sagen (`00_Themenuebersicht.md` Zeile 64, Kursdatei 04 Zeile 1500, Kursdatei 03 um Zeile 128 beim Stern, Spickzettel beim ER-Modell),
+  berichtigen L04, L03 und L99. Zu Netzwerktopologien zählen auch VLAN, NAT/PAT, STP und DHCPv6. Bei Entscheiden zum selben Thema gilt der jüngere.
 - **Neue Fragen** tragen `wichtigkeit` {ap1, ap2, grund}, ap1 mindestens 1, und `wissenspunkt` {id, naehe}; `tools/wichtigkeit.py --pruefe` und `tools/wissenspunkte_pruefen.py --pruefe`
-  müssen grün sein, PR1 baut beides in die Fragenwerkstatt ein. Abkürzung ohne Lexikoneintrag in der Frage ausschreiben, Eintrag nach `fuer_c.md`.
+  müssen grün sein, PR1 baut beides in die Fragenwerkstatt ein. `ap1` ab 1 nur, wenn der Katalog genau diesen Stoff nennt (E087): `grund` nennt die Katalogstelle einer vorhandenen Frage zum selben Stoff; gibt es keine, nach `offen.md` statt schreiben.
+  Fälle tragen beide Felder nicht; dort jede Teilaufgabe von Hand gegen „Nicht AP1“ prüfen. Abkürzung ohne Lexikoneintrag in der Frage ausschreiben, Eintrag nach `fuer_c.md`.
 - **Gegenprüfung vor dem Eintragen:** ein Subagent (`general-purpose`, `model: "sonnet"`) je Paket bekommt Fragen, Funde und neue Fassungen,
   löst jede geänderte Frage selbst und antwortet je Fund mit bestätigt/widerlegt samt Grund. Widerlegtes wird nicht umgesetzt. Bleiben beide
   uneins, kommt es mit beiden Gründen nach `offen.md`.
@@ -121,7 +123,11 @@ Kontroll-Pakete sind K, KX, KZ, KE und X19, alle in Spur C.
 **Zuerst** `python3 tools/build_kurs.py`, `python3 tools/build_spick.py`, `node tools/melde_ids.js` und alle offenen Punkte aus `fuer_c.md`, dann der Rest.
 Einrichten (auch für App- und Code-Pakete): `npm ci` in Wurzel, `neu/` und `.tooling/`; `pip install -r tools/requirements-werkzeuge.txt`; bei neu/ `cd neu && npx vite build`. Dann
 `env -u CLAUDECODE -u AI_AGENT bash check.sh` im Hintergrund. Sollwerte (Zahl der Fragen je Typ usw.) nachziehen, wenn die Änderung gewollt ist;
-eine Prüfregel nie abschwächen, damit sie grün wird. Ergebnis und Commit in `funde/K<n>.md`. Bleibt Rot übrig, die Ursache nach `offen.md`.
+eine Prüfregel nie abschwächen, damit sie grün wird.
+**KX7, KZ0, KE1, KE2, LG1 und X19** fahren zusätzlich, was sonst nur GitHub fährt (`.github/workflows/ci.yml`; auf dem Sammelzweig läuft es nie): `check.sh` mit `CI=true` davor
+(Testabdeckung), nach dem Bau `PW_KANAL=chrome node tools/sichtpruefung/rauch.js` und `PW_KANAL=chrome node tools/sichtpruefung/axe.js`, dazu `bash tools/semgrep/scan.sh` (Einrichtung wie im
+Job `semgrep`). Fehlt Chrome: `npx playwright-core install chrome`. Rot beheben; Schwellen und `axe_grenzen.json` nie lockern. Lässt sich eine davon nicht starten, steht sie mit Grund in
+`BERICHT.md` und `livegang.md` als „nicht gemessen“, und die Ampel ist dort höchstens Gelb. Ergebnis und Commit in `funde/K<n>.md`. Bleibt Rot übrig, die Ursache nach `offen.md`.
 
 ## 6. Zweitprüfung und Schluss (ganz am Ende, Nutzer-Entscheid 22.12.2026)
 `BERICHT.md` wird bei jedem Kontroll-Paket nachgezogen, damit nie ein Bericht fehlt.
@@ -136,7 +142,7 @@ auf `verschoben`; im Bericht nennen: Geprüfte Änderungen sind wichtiger als we
 2. Sind alle Z fertig, hängt `lauf.py naechstes` den Inhalt von `schluss.txt` an (dritter Blick, Endprüfung, Livegang-Probe, Freigabeseite, letzter Prüflauf; Abschnitt 11).
    Ab hier nur noch echte Fehler beheben. Jede Änderung prüft ein anderer Subagent im selben Paket gegen, danach laufen die betroffenen Suiten neu.
    Nach FS1 ändert sich keine Frage und kein Code mehr, außer X19 ist rot; dann Ampel und Freigabeseite nachziehen.
-   Ist am 27.12.2026 um 00:00 UTC noch etwas davon offen: `lauf.py` verschiebt den Rest und gibt nur noch LG1, FS1 und X19 aus. Wer dann noch an etwas anderem arbeitet: sofort sauber abschließen, Rest mit `teile` abtrennen. Die Ampel zeigt jedes Paket mit `verschoben` oder `klemmt` mindestens als Gelb;
+   Ist am 27.12.2026 um 00:00 UTC noch etwas davon offen: `lauf.py` verschiebt den Rest und gibt nur noch LG1, FS1 und X19 aus. Wer dann noch an etwas anderem arbeitet: sofort sauber abschließen, Rest mit `teile` abtrennen. Die Ampel zeigt jedes Paket mit `verschoben`, `klemmt` oder noch `offen` mindestens als Gelb;
    bei Z-Paketen nennt die Freigabeseite die betroffenen IDs als nicht zweitgeprüft.
 3. Erst wenn LG1, FS1 und X19 auf `fertig` stehen, oder wenn `lauf.py naechstes` „ALLES ERLEDIGT“ meldet (klemmt etwas, dann im Bericht nennen, was
    klemmt), eine leere Datei `SCHLUSS` anlegen und pushen. Danach beendet `lauf.py` jeden weiteren Lauf sofort.
@@ -247,7 +253,7 @@ Grenze offen nennen: Testantworten und Prüferurteile stammen von einer KI, nich
 - **PR1** steht vor allen neuen Fragen: N, RT, ZF, E, G und PS müssen das Werkzeug bestehen.
 - **LG1:** `origin/main` in einen Wegwerf-Zweig ohne Push einmischen, Konflikte beschreiben, vollen Prüflauf fahren, Lernstand der Live-Fassung laden, Rückweg proben.
   Auch umgekehrt: einen Lernstand der neuen Fassung mit der Live-Fassung laden; Fehlerdeck, Statistik, Markierungen und Verlauf bleiben, sonst steht der Verlust in `livegang.md` und in der Ampel.
-  Neue Datenbank-Migrationen (`ci.yml`) im Rückweg nennen.
+  Neue Datenbank-Migrationen (`ci.yml`) im Rückweg nennen. Ebenso: Mutationswert auf dem Zweig nicht gemessen, den ersten Nachtlauf nach dem Livegang lesen (Schwelle 91 %).
   `livegang.md`: Schritte für die Leitung samt Rückweg. Kein Merge auf den Sammelzweig, kein Livegang.
 - **Umfang:** Schafft ein Lauf ein großes Paket nicht: `lauf.py teile <paket> "<was noch fehlt>"`, dann `fertig` für den erledigten Teil. Stand-Dateien nie von Hand ändern.
   Einzige Ausnahme sind neue F-Pakete nach ST4; danach `lauf.py --probe`.
@@ -273,4 +279,5 @@ es durch einfacheren Aufbau, nicht durch Suchen nach Kopien. Keine Zielzahl: „
 - **EA1–EA4:** drei frische Prüfer mit getrenntem Kontext, sie bekommen weder Berichte noch Begründungen. Uneiniges nach `offen.md`.
   EA3 prüft zusätzlich jeden neuen oder geänderten Glossar- und Abkürzungseintrag fachlich.
 - **LG1 zusätzlich:** Einmischen von main nur in einem eigenen `git worktree` außerhalb des Baums, dort nie `hoch.sh`. Livegang in mehreren kleinen Schritten mit Rückweg je Schritt, dazu eine Checkliste für die ersten sieben Tage: was ansehen, ab wann zurück.
-- **FS1 zusätzlich:** oben Ampel je Bereich mit Beleg und eine Empfehlung: live, erst nachbessern oder nicht. Rot bei offenem Fachfehler, offener Lücke, rotem Test oder verlorenem Lernstand.
+- **FS1 zusätzlich:** oben Ampel je Bereich mit Beleg und eine Empfehlung: live, erst nachbessern oder nicht. Bis X19 steht oben „Letzter Prüflauf (X19) steht noch aus“
+  und die Gesamtampel höchstens auf Gelb; erst X19 setzt beides auf das gemessene Ergebnis. Rot bei offenem Fachfehler, offener Lücke, rotem Test oder verlorenem Lernstand.
