@@ -92,7 +92,7 @@ und im Bericht nennen: Geprüfte Änderungen sind wichtiger als weitere.
    Hier nur noch echte Fehler ändern (falsch, mehrdeutig, Lösung verraten, Bewertung lehnt Richtiges ab), nichts umformulieren. Jede Frage steht in
    höchstens einem Z-Paket; wird dabei etwas geändert, prüft es ein anderer Subagent im selben Paket gegen.
    Ergebnis je Frage in `zweitpruefung.txt`: ID, `bestaetigt` / `berichtigt` / `uneinig`, Grund.
-2. Sind alle Z fertig, den Inhalt von `schluss.txt` anhängen: dritter Blick auf geänderte Lösungen (DL1), Freigabeseite (FS1), letzter voller Prüflauf mit
+2. Sind alle Z fertig, den Inhalt von `schluss.txt` anhängen: dritter Blick auf geänderte Lösungen (DL1), Probe für den Livegang (LG1), Freigabeseite (FS1), letzter voller Prüflauf mit
    Abschlussbericht (X19). Danach keine Frage mehr ändern; ändert DL1 noch etwas, vor FS1 gegenprüfen lassen.
 3. Eine leere Datei `SCHLUSS` anlegen und pushen. Danach beendet `lauf.py` jeden weiteren Lauf sofort.
 
@@ -123,7 +123,9 @@ Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwar
   keine Frage verlangt einen genauen Wert, die Lösungen bleiben. Fundstelle vorher selbst nachschlagen. (c) OEM (M04-008, M04-021, M04-055, FALL-01c, Kurs 04):
   ein Satz, dass Prüfungen „an die Hardware gebunden“ erwarten, der Weiterverkauf nach BGH I ZR 244/97 aber erlaubt ist; Lösungen bleiben. (d) § 38 BDSG und
   72 Stunden: nur beobachten. Erledigte Zeilen in `offen.md` als entschieden kennzeichnen.
-- **Bauen erlaubt** sind genau diese Funktionen: Tipps, Handy-Navigation und Filter, Fehlerheft, Lernplan, Lernstand sichern. Zuerst nachsehen, was es davon
+- **Bauen erlaubt** sind genau diese Funktionen: Tipps, Handy-Navigation und Filter, Fehlerheft, ähnliche Aufgabe, Kurzübung, Abkürzungen trainieren,
+  Fehlererklärung je Antwort, Lernplan, Fortschritt, Suche, Notizen und Lesezeichen, Kurzseiten und Formelsammlung, Lernstand sichern.
+  Vorhanden und auszubauen statt neu zu bauen: `Fehlerdeck`, `Glossar`, `Statistik`, `Tagesserie`, `Klausurvorbereitung`, `Einzelfrage`, `Rechner` in `neu/src/schirme`. Zuerst nachsehen, was es davon
   schon gibt, und darauf aufbauen. Nur vorhandene Farben, Bausteine und Abhängigkeiten, alter Lernstand muss weiter ladbar sein (Test), Tastatur und
   390 px prüfen, Bild vorher und nachher ansehen, je Funktion Art `app` in `aenderungen.txt`.
 - **DL, ST:** Subagent bekommt nur Frage und Antwortmöglichkeiten, nicht Lösung und Erklärung. Abweichung: selbst klären, Ergebnis nach `zweitpruefung.txt`.
@@ -132,7 +134,7 @@ Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwar
   zurücknehmen und das Ergebnis berichten.
 - **TI:** Der Tipp nennt den Denkweg oder die Formel, nie die Lösung oder ein Wort, das nur in der richtigen Antwort steht. Höchstens 160 Zeichen.
   In Simulation und Prüfungssatz gibt es keine Tipps.
-- **KA, BSP:** nichts Richtiges kürzen, Überschriften und Verweisziele behalten, Beispiele nachrechnen.
+- **L, KS, BSP:** nichts Richtiges kürzen, Überschriften und Verweisziele behalten, Beispiele nachrechnen.
 - **PS:** vorhandene Fragen und Fälle zusammenstellen, höchstens ein Drittel neu; neue einzeln in `offen.md`, weil der Nutzer sie freigibt.
 - **FS1:** eine Datei ohne fremde Quellen: geänderte Lösungen, neue und gelöschte Fragen, neue Fälle und Prüfungssätze, Uneiniges, Typvorschläge; je Eintrag
   vorher, nachher, Grund, Beleg; Filter nach Art und Modul; reine Textkorrekturen nur als Zahl.
@@ -156,3 +158,20 @@ Frage des Nutzers: Wie können wir die Bewertung anders oder besser machen? Antw
   Abstand. Selbstbestätigung einmal ohne Eingriff und einmal ehrlich ausgefüllt messen.
 - **BR9:** eine Seite in einfacher Sprache: Was ist jetzt fair, was nicht, was brächte eine KI in Zahlen, was sollte der Nutzer entscheiden.
 Grenze offen nennen: Testantworten und Prüferurteile stammen von einer KI, nicht von echten Prüflingen und Prüfern.
+
+## 10. Code, Sicherheit und übrige Zusatzpakete (Nutzer-Auftrag 22.12.2026)
+- **CR0:** Websuche, mindestens 12 Quellen mit Adresse: typische Fehler in von KI geschriebenem Code (Studien, Sicherheitsberichte), OWASP Top 10 und ASVS,
+  React, Cloudflare Workers. Daraus `code_pruefliste.md`: Fehlerart, Suchweg in diesem Repo, Beleg. Mindestens: erfundene oder veraltete Schnittstellen,
+  verschluckte Fehler, Tests, die nur die Umsetzung nachsprechen, doppelte Hilfsfunktionen, tote Zweige, unnötige Schichten, falsche Kommentare, fehlende
+  Prüfung von Eingaben, Wettläufe, unnötige Pakete.
+- **CR1 vor CR2–CK2:** zuerst Tests, dann ändern. Ein neuer Test muss bei einem eingebauten Fehler rot werden.
+- **CR2, CR3, SI1, SI2:** je Fund Datei:Zeile, Auslöser, Wirkung; ein Sonnet-Subagent bestätigt durch Nachstellen. Klare Fehler mit rotem Test beheben.
+- **SI1, SI2:** nur gegen einen lokal gestarteten Stand testen, nie gegen die Live-Seite, Cloudflare oder die echte Datenbank. Keine Einstellungen, Rechte, Workflows
+  oder Geheimnisse ändern, nur vorschlagen. Offene Lücken nie öffentlich beschreiben (Abschnitt 2).
+- **CK1, CK2:** kürzer nur, wenn es zugleich klarer ist. Gleiche Funktion: alle Tests vorher und nachher grün, kein Test gelöscht oder abgeschwächt, Bündel nicht
+  größer. Schrittweise, je Schritt ein Commit. Kalibrierte Werte und Kommentare mit Begründung bleiben. Bericht: Zeilen vorher und nachher, was bewusst blieb.
+- **SE:** Subagent schätzt nur nach dem Fragetext, ohne die alte Stufe. TI überspringt Fragen, die danach unter Stufe 3 liegen, und nimmt neu hinzugekommene mit.
+- **PR1** steht vor allen neuen Fragen: N, RT, ZF, E, G und PS müssen das Werkzeug bestehen.
+- **LG1:** `origin/main` in einen Wegwerf-Zweig ohne Push einmischen, Konflikte beschreiben, vollen Prüflauf fahren, Lernstand der Live-Fassung laden, Rückweg proben.
+  `livegang.md`: Schritte für die Leitung samt Rückweg. Kein Merge auf den Sammelzweig, kein Livegang.
+- **Umfang:** Schafft ein Lauf ein großes Paket nicht, teilt er es: Rest als neue Zeile direkt darunter (Kennung mit `b`), Fertiges sichern.
