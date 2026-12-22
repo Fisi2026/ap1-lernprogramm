@@ -78,7 +78,7 @@ DNS/HTTP/SSH = Schicht 7, TCP/UDP = 4, IP/Router = 3, Switch/MAC = 2.
 
 **Dateisysteme:** FAT32 (max. 4-GB-Dateien, kompatibel), exFAT (Dateien über 4 GB, Windows, macOS und Linux, aber keine Zugriffsrechte), NTFS (Windows, Rechte/Journaling; unter macOS nur lesbar), APFS (macOS), ext4 (Linux).
 
-**WLAN:** 802.11n = Wi-Fi 4 (2,4 + 5 GHz), ac = Wi-Fi 5 (nur 5 GHz), ax = Wi-Fi 6 (2,4 + 5 GHz). **6 GHz erst mit Wi-Fi 6E**; alle drei Bänder gleichzeitig erst mit Wi-Fi 7 (802.11be, seit 2024), Kanalbreite bis 320 MHz.
+**WLAN:** 802.11n = Wi-Fi 4 (2,4 + 5 GHz), ac = Wi-Fi 5 (nur 5 GHz), ax = Wi-Fi 6 (2,4 + 5 GHz). **6 GHz erst mit Wi-Fi 6E**; eine Verbindung über mehrere Bänder gleichzeitig erst mit Wi-Fi 7 (802.11be, seit 2024), Kanalbreite bis 320 MHz.
 
 **Cloud:** **IaaS** (nur virtuelle Server, Speicher, Netz; Betriebssystem pflegt der Kunde) → **PaaS** (zusätzlich Betriebssystem und Laufzeitumgebung) → **SaaS** (fertige Anwendung). **DaaS** = ganzer Desktop aus der Cloud. Public (geteilt) · Private (nur ein Unternehmen) · Hybrid (beides).
 **Hardware:** Speicher nach Tempo: Cache → RAM → SSD → HDD; Cache und RAM verlieren den Inhalt ohne Strom. 8 Kerne mit 16 Threads sind **nicht** 16 Kerne.

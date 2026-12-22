@@ -633,7 +633,7 @@ wieder einen heilen Zustand. **Snapshot:** ein festgehaltener Stand, zu dem man 
 - **802.11ac (Wi-Fi 5):** bis 3,5 Gbit/s (nur 5 GHz)
 - **802.11ax (Wi-Fi 6):** bis 9.600 Mbit/s (≈ 10 Gbit/s), **2,4 GHz und 5 GHz**, OFDMA
 - **Wi-Fi 6E:** kein eigener Standard, sondern 802.11ax **im zusätzlichen 6-GHz-Band**
-- **802.11be (Wi-Fi 7, seit 2024):** alle drei Bänder **gleichzeitig** (Multi-Link Operation), 4096-QAM, Kanalbreite bis **320 MHz** (Wi-Fi 6: 160 MHz), Spitzenrate rund 46 Gbit/s
+- **802.11be (Wi-Fi 7, seit 2024):** 2,4, 5 und 6 GHz; **eine Verbindung** kann mehrere Bänder **gleichzeitig** nutzen (Multi-Link Operation), 4096-QAM, Kanalbreite bis **320 MHz** (Wi-Fi 6: 160 MHz), Spitzenrate rund 46 Gbit/s
 
 **WLAN-Planung in einem Gebäude — drei Größen entscheiden:**
 - **Reichweite:** 5 GHz trägt rund **15–30 m** und wird von Wänden und dicken Mauern stark
@@ -649,8 +649,8 @@ dann die Clientzahl gegen die Kapazität — und in beiden Fällen endet es bei 
 einer SSID**, nicht bei einem stärkeren Gerät.
 
 ⚠️ **Das 6-GHz-Band kam erst mit Wi-Fi 6E, nicht mit Wi-Fi 6.** Das ist die klassische
-Verwechslung: **Wi-Fi 6 = 2,4 + 5 GHz · Wi-Fi 6E = zusätzlich 6 GHz · Wi-Fi 7 = alle drei
-gleichzeitig.**
+Verwechslung: **Wi-Fi 6 = 2,4 + 5 GHz · Wi-Fi 6E = zusätzlich 6 GHz · Wi-Fi 7 = eine
+Verbindung über mehrere Bänder gleichzeitig.**
 
 ### Hardwareplanung: SATA vs. NVMe, Engpässe, Netzteil
 
@@ -746,7 +746,7 @@ Lautsprecher – dann zählen Text und Bild.
 Die **BITV** (Barrierefreie-Informationstechnik-Verordnung) bindet **öffentliche Stellen des Bundes** und verlangt für deren Websites und IT-Anwendungen Barrierefreiheit. Daneben stehen zwei weitere Rechtsgrundlagen – sie regeln **verschiedene Dinge** und ersetzen einander nicht:
 
 - **§ 164 Abs. 4 SGB IX – der Arbeitsplatz des Beschäftigten:** Der Arbeitgeber richtet den Arbeitsplatz eines schwerbehinderten Beschäftigten behinderungsgerecht ein. Das gilt in jedem Unternehmen.
-- **BFSG (Barrierefreiheitsstärkungsgesetz) – das Produkt für den Verbraucher:** Seit dem **28.06.2025** müssen auch **private** Unternehmen bestimmte Produkte und Dienstleistungen barrierefrei anbieten – unter anderem Online-Shops, E-Books, Bankdienstleistungen und Selbstbedienungsterminals. Kleinstunternehmen (unter 10 Beschäftigte und höchstens 2 Mio. € Jahresumsatz) sind bei Dienstleistungen ausgenommen. Das BFSG setzt den European Accessibility Act um.
+- **BFSG (Barrierefreiheitsstärkungsgesetz) – das Produkt für den Verbraucher:** Seit dem **28.06.2025** müssen auch **private** Unternehmen bestimmte Produkte und Dienstleistungen barrierefrei anbieten – unter anderem Online-Shops, E-Books, Bankdienstleistungen und Selbstbedienungsterminals. Kleinstunternehmen (unter 10 Beschäftigte und höchstens 2 Mio. € Jahresumsatz oder Jahresbilanzsumme) sind bei Dienstleistungen ausgenommen. Das BFSG setzt den European Accessibility Act um.
 
 ⚠️ **Merke die Zuordnung:** **BITV** = öffentliche Stellen des Bundes · **BFSG** = private Anbieter gegenüber Verbrauchern · **§ 164 SGB IX** = eigener Beschäftigter am Arbeitsplatz.
 
@@ -770,8 +770,8 @@ Die Richtwerte, die in Prüfungen abgefragt werden:
 
 ⚠️ **Der Bildschirm muss ENTSPIEGELT sein, nicht spiegelnd.** Spiegelungen blenden und ermüden
 die Augen — das ist die klassische Falschantwort in Prüfungsaufgaben.
-Weiter gefordert: **höhenverstellbarer Tisch** (Wechsel zwischen Sitzen und Stehen),
-blendfreie Beleuchtung und ausreichend Bewegungsfläche.
+Weiter gefordert: blendfreie Beleuchtung und ausreichend Bewegungsfläche.
+Empfohlen (ASR A6): **höhenverstellbarer Tisch** (Wechsel zwischen Sitzen und Stehen).
 
 Weitere Auswahlkriterien für Monitore: ausreichende **Größe und Auflösung** für die Arbeitsaufgabe (z. B. 24 Zoll, Full HD oder höher), **flimmerfrei**, Blaulichtfilter.
 Der Bildschirm steht **seitlich** (im rechten Winkel) zum Fenster, nicht mit Blick zum Fenster und nicht mit dem Fenster im Rücken, sonst blenden oder spiegeln die Lichtquellen.

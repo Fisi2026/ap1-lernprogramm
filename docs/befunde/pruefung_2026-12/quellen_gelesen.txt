@@ -23,3 +23,22 @@ QL1	Kurs 02, 2.4	Kostenanschlag im Zweifel nicht zu vergüten	https://dejure.org
 QL1	Kurs 02, 2.4	Angebot bindet, wenn die Bindung nicht ausgeschlossen ist	https://dejure.org/gesetze/BGB/145.html	stimmt
 QL1	Kurs 02, 2.4	Name und Adresse des BSI	https://www.bsi.bund.de/DE/Das-BSI/das-bsi_node.html	stimmt
 QL1	Kurs 02, 2.5	HP verkauft über Distributoren, Fachhändler und Systemhäuser	https://www.channelpartner.de/article/3900180/hp-fuehrt-partnerprogramme-zusammen.html	stimmt
+QL2	Kurs 03, 3.1	Container sind ohne gesetzte Grenzen nicht beschränkt und bremsen sich	https://docs.docker.com/engine/containers/resource_constraints/	stimmt
+QL2	Kurs 03, 3.1	RAM-Tempo in MT/s, im Handel oft als MHz angegeben; DDR5 passt nicht in DDR4-Steckplätze	https://en.wikipedia.org/wiki/DDR5_SDRAM	stimmt
+QL2	Kurs 03, 3.1	MTBF ist die mittlere Zeit zwischen zwei Ausfällen	https://en.wikipedia.org/wiki/Mean_time_between_failures	stimmt
+QL2	Kurs 03, 3.1	PoE-Stufen 15,4/12,95, 30/25,5, 90/71,3 Watt	https://en.wikipedia.org/wiki/Power_over_Ethernet	stimmt
+QL2	Kurs 03, 3.1	USB4: 20 Gbit/s Pflicht, mehr freiwillig; Thunderbolt 40 Gbit/s über USB-C	https://en.wikipedia.org/wiki/USB4	stimmt
+QL2	Kurs 03, 3.2	Domäne: zentrale Anmeldung, mehrere Domain Controller gleichen sich ab	https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview	stimmt
+QL2	Kurs 03, 3.2	Videokonferenz: etwa 2,5 Mbit/s für HD	https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0060748	stimmt
+QL2	Kurs 03, 3.2	Verzögerung unter 150 ms	https://www.cs.columbia.edu/%7Eandreaf/new/documents/other/T-REC-G.114-200305.pdf	stimmt
+QL2	Kurs 03, 3.3	Höchste Dateigröße FAT32 4 GB, exFAT und NTFS 16 EB; exFAT ohne Journaling und Rechte	https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison	stimmt
+QL2	Kurs 03, 3.3	APFS 8 EB, Snapshots, für SSD ausgelegt	https://en.wikipedia.org/wiki/Apple_File_System	stimmt
+QL2	Kurs 03, 3.3	ext4 16 TB bei üblicher Blockgröße	https://en.wikipedia.org/wiki/Ext4	stimmt
+QL2	Kurs 03, 3.3	Wi-Fi 7: alle drei Bänder gleichzeitig	https://www.mathworks.com/help/wlan/ug/overview-of-wifi-7-or-ieee-802-11-be.html	berichtigt
+QL2	Kurs 03, 3.3	Wi-Fi 7: Kanalbreite bis 320 MHz, rund 46 Gbit/s	https://www.mathworks.com/help/wlan/ug/overview-of-wifi-7-or-ieee-802-11-be.html	stimmt
+QL2	Kurs 03, 3.4	PCIe 5.0 x4 etwa 14.000 MB/s (Schnittstelle bis 15.754 MB/s)	https://en.wikipedia.org/wiki/PCI_Express	stimmt
+QL2	Kurs 03, 3.3	80 PLUS Ruby liegt über Titanium und zielt auf Rechenzentren	https://www.pcgameshardware.de/Netzteil-Hardware-219902/News/80-Plus-Ruby-Rubinrotes-Effizienzsiegel-Computer-Netzteile-1473681/	stimmt
+QL2	Kurs 03, 3.3	80 PLUS Bronze ab 82 %, Titanium über 92 %, Gold bei halber Last 90 %	https://en.wikipedia.org/wiki/80_Plus	stimmt
+QL2	Kurs 03, 3.3	BFSG, Kleinstunternehmen: nur Jahresumsatz genannt	https://www.gesetze-im-internet.de/bfsg/__2.html	berichtigt
+QL2	Kurs 03, 3.3	Höhenverstellbarer Tisch ist gefordert	https://vorschriften.bgn-branchenwissen.de/daten/tr/asr_a6/6.htm	berichtigt
+QL2	Kurs 03, 3.3	Energy Star ist international anerkannt (Siegel besteht weiter, das Abkommen der EU endete 2018)	https://www.umweltbundesamt.de/themen/wirtschaft-konsum/umweltfreundliche-beschaffung/gute-praxisbeispiele/multifunktionsgeraete/landkreis-verden-beschaffung-drucker	stimmt

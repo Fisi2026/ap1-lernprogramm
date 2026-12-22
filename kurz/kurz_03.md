@@ -83,7 +83,7 @@ Acht Themen, je etwa 5 Minuten, am Ende ein Teil nur für die AP2. Hier steht da
 | Wi-Fi 5 | 802.11ac | nur 5 GHz |
 | Wi-Fi 6 | 802.11ax | 2,4 und 5 GHz |
 | Wi-Fi 6E | 802.11ax | zusätzlich 6 GHz |
-| Wi-Fi 7 | 802.11be | 2,4, 5 und 6 GHz, auch gleichzeitig |
+| Wi-Fi 7 | 802.11be | 2,4, 5 und 6 GHz, eine Verbindung auch über mehrere Bänder gleichzeitig |
 
 **2,4 GHz** reicht weiter, ist aber langsamer. Ohne Überlappung gibt es nur die Kanäle 1, 6 und 11. **5 GHz** ist schneller, Wände dämpfen es stärker. Mehrere Access Points mit **derselben SSID** erlauben den Wechsel beim Gehen (**Roaming**).
 
@@ -270,7 +270,7 @@ Acht Themen, je etwa 5 Minuten, am Ende ein Teil nur für die AP2. Hier steht da
 | Oberkante Bildschirm | in Augenhöhe oder leicht darunter |
 | Fenster | seitlich vom Bildschirm |
 
-Dazu gehören ein **entspiegelter**, flimmerfreier Bildschirm, blendfreies Licht und ein Tisch, der sich in der Höhe verstellen lässt.
+Dazu gehören ein **entspiegelter**, flimmerfreier Bildschirm und blendfreies Licht. Empfohlen ist ein Tisch, der sich in der Höhe verstellen lässt.
 
 **Hilfsmittel nach Bedarf**
 

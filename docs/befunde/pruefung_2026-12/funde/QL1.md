@@ -12,4 +12,4 @@
 Keine Lösung geändert. Kurzseiten und Spickzettel enthalten keinen der drei Sätze.
 
 ## Grenzen
-- Kein Normtext gelesen, nur Wiedergaben (DIN 69901, ANSI Z535). gesetze-im-internet.de war nicht erreichbar, Gesetze darum auf dejure.org.
+- Kein Normtext gelesen, nur Wiedergaben (DIN 69901, ANSI Z535). Gesetze auf dejure.org gelesen.
