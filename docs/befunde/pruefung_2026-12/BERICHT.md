@@ -1,12 +1,13 @@
-# Zwischenbericht der großen Prüfung (Stand nach K2, 22.12.2026)
+# Zwischenbericht der großen Prüfung (Stand nach F062, 22.12.2026)
 
-53 von 170 Paketen fertig. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. `check.sh` voll grün (`funde/K2.md`).
+68 von 170 Paketen fertig. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. `check.sh` voll grün (`funde/K3.md`).
 
 | Thema | Geprüft | Geändert |
 |---|---|---|
 | Fragen Modul 01 (F001–F012) | 169, alle | 56 |
 | Fragen Modul 02 (F013–F021) | 128, alle | 27 |
 | Fragen Modul 03 (F022–F048) | 391, alle | 74 |
+| Fragen Modul 04 (F049–F062) | 210 bisher | 39 |
 | Bewertung offener Antworten (B1–B3) | 40 Testfragen | 40 Fragen, dazu Wortsalat-Sperre und neue Anzeige |
 
 Eine Zeile je Änderung steht in `aenderungen.txt`, der Mangel je Frage in `funde/<Paket>.md`. Keine Frage gelöscht, keine neue geschrieben.
@@ -14,6 +15,8 @@ Eine Zeile je Änderung steht in `aenderungen.txt`, der Mangel je Frage in `fund
 ## Wichtigste Funde
 - **Fachfehler:** M01-022, M01-051, M01-106, M01-109 und M01-115 (Lauf 1). M02-009: Empfehlungen des BSI galten als verbindlich. M02-206: falsche Aussage zur gesetzlichen Bindefrist.
 - **Falsche Lösung in Modul 03:** M03-903 (USB4-Docks müssen 40 Gbit/s können, die Frage behauptete das Gegenteil), M03-203 (NTFS am Mac), M03-104 (zwei passende Netzteile).
+- **Fachfehler in Modul 04:** M04-044 (ohne Kabel zeigt Windows „Medium getrennt“, keine 169.254-Adresse), M04-119 (falsche Zeichen für Start und Ende im Aktivitätsdiagramm), M04-005 (Lease wird vor Ablauf erneuert), M04-009 (GPL: Quellcode für die Empfänger, nicht für alle).
+- **Falsche Antwort stimmte:** M04-019, M04-205. **Lücken vertauschbar:** M04-121.
 - **Zwei vertretbare Lösungen:** M01-953, M01-998, M02-308, M02-951, M02-952, M02-990.
 - **Lösung stand schon da:** M01-960, M02-309, M03-747, M03-961, M01-603 (Artikel oder Bildtext verriet sie).
 - **Maßstab fehlte in der Frage:** M01-965 (5 % Abweichung standen nur in der Lösung).
@@ -25,9 +28,10 @@ Eine Zeile je Änderung steht in `aenderungen.txt`, der Mangel je Frage in `fund
 - Idee „KI bewertet Freitext“ besprechen, wenn alles durch ist; erst mit dem Testsatz messen, nichts gebaut (`offen.md`).
 - Zwei fast gleiche Fragenpaare: M03-003/M03-025 und M03-716/M03-741. Je eine löschen? (`offen.md`)
 - Blickwinkel am Bildschirm: 15–20° lassen oder auf die neue Regel (30–35°) umstellen? (`offen.md`)
+- OEM-Lizenz: Prüfungen erwarten „nicht übertragbar“, der BGH erlaubt den Weiterverkauf. Hinweis ergänzen? (`offen.md`)
 - Ob der Zweig am Ende live geht.
 
 ## Noch ungeprüft
-- 117 Pakete: Module 04 bis 08, Fälle, Lehrtext, Katalog, App, Regeln und Werkzeuge.
+- 102 Pakete: Rest von Modul 04, Module 05 bis 08, Fälle, Lehrtext, Katalog, App, Regeln und Werkzeuge.
 - Punktelisten der offenen Fragen (P-Pakete). Bekannt: M01-733 wertet zwei verschiedene Risiken teils nur einmal, M01-774 wertet nur ganze Paare.
 - Die Zweitprüfung aller geänderten Fragen steht noch aus.
