@@ -28,7 +28,7 @@ KS2	Lehrtext	fertig	1	In 5 Minuten: je Thema eine Kurzseite, Kurs 03 und 04	Kurz
 KS3	Lehrtext	fertig	1	In 5 Minuten: je Thema eine Kurzseite, Kurs 05 und 06	Kurzseiten 05 (4 Themen) und 06 (9 Themen, AP2-Teil getrennt) neu geschrieben; Zahlen nachgerechnet; Gegenprüfung: 7 Fehler, 18 Kleinigkeiten und 8 fehlende Punkte eingearbeitet
 KS4	Lehrtext	fertig	1	In 5 Minuten: je Thema eine Kurzseite, Kurs 07 und 08	Kurzseiten 07 (10 Themen) und 08 (10 Themen, ganz AP2) neu geschrieben; Zahlen nachgerechnet; Gegenprüfung: 6 Fehler, 13 Kleinigkeiten und 7 fehlende Punkte bearbeitet; 1 Beispiel in Kurs 08 berichtigt; 1 Zeile in offen.md
 SI4	Sicherheit	fertig	1	Ganze Git-Historie nach Schluesseln und privaten Daten durchsuchen, nur berichten (Abschnitt 11)	Ganzer Verlauf (437 Commits, dazu 224 aus Pull Requests) durchsucht: 0 Schlüssel, 2 geringe Funde bei privaten Daten, Einzelheiten in der Sitzung; nichts geändert
-WK2	Code	offen	1	tools/archiv (26 Dateien) und Ungenutztes in tools/: Loeschliste fuer den Nutzer, nichts loeschen	-
+WK2	Code	fertig	1	tools/archiv (26 Dateien) und Ungenutztes in tools/: Loeschliste fuer den Nutzer, nichts loeschen	Löschliste: 51 ungenutzte Dateien (6.472 Zeilen) empfohlen, 2 weitere nur gegen Entscheid E043; Probe ohne sie bringt keine neuen Fehler; nichts gelöscht, 2 Zeilen in offen.md
 R1	Regeln	offen	0	A171 Plan und Fallliste der Probe-Sammlung (20-50 echte Faelle aus BUILD_LOG und regeln/belege)	-
 R2	Regeln	offen	0	A170 Mutationswert des juengsten Nachtlaufs lesen (nichts starten, Issue nicht schliessen)	-
 R3	Werkzeuge	offen	0	Regeln, Doku, docs/: Veraltetes, Widersprueche, Ungenutztes; nur Liste (tools/ siehe WK2)	-
