@@ -34,7 +34,7 @@ sagen nichts über die Fehlerzahl in dieser App.
 | K8 | Doppelte Hilfsfunktion, nur leicht anders | wörtliche Kopien misst `jscpd` (`tools/qualitaet_ratsche.json`); gleiche Aufgabe mit anderem Namen: Exporte in `kern/` nach Runden, Normalisieren, Mischen, Datum gruppieren | 13 (Ratsche) | Q6, Q7 |
 | K9 | Toter Zweig, nutzlose Anweisung | `npx knip`; Bedingungen, die der Typ schon ausschließt; Zweige ohne Testabdeckung | 0 (Ratsche) | Q3 |
 | K10 | Unnötige Schicht, zu frühe Verallgemeinerung | Funktion mit nur einem Aufrufer, die nur weiterreicht; Parameter, der immer denselben Wert hat | – | Q6, dazu `kuerzen_regeln.md` |
-| K11 | Kommentar stimmt nicht mehr | Zahlen, Dateinamen und Datumsangaben in Kommentaren gegen den Code halten; bekannt: `simtypen.ts` Zeile 21 (`fuer_c.md`) | – | Q3 |
+| K11 | Kommentar stimmt nicht mehr | Zahlen, Dateinamen und Datumsangaben in Kommentaren gegen den Code halten; bekannt: `kern/tabellen/simtypen.ts` Zeile 21 (`fuer_c.md`) | – | Q3 |
 | K12 | Abgeschaltete Prüfregel | `$G 'oxlint-disable\|eslint-disable' neu/src`: Steht der Grund daneben, stimmt er noch? | 89 | angenommen |
 | K13 | Falscher Eingabetyp | jedes `JSON.parse` und jeder Import eines Lernstands: Wird die Form geprüft, bevor sie benutzt wird? | 10 | Q2 |
 
