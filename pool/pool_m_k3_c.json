@@ -964,7 +964,7 @@
     "gebiet": "B2",
     "typ": "szenario2",
     "schwierigkeit": 3,
-    "frage": "Das IDS der Hollmann Gerätebau GmbH hängt am Spiegelport des Core-Switches. Nachts meldet es einen Portscan aus dem Internet auf den Webserver in der DMZ, danach Anmeldeversuche mit vielen Passwörtern.",
+    "frage": "Das IDS der Hollmann Gerätebau GmbH hängt am Spiegelport des Switches in der DMZ. Nachts meldet es einen Portscan aus dem Internet auf den Webserver in der DMZ, danach Anmeldeversuche mit vielen Passwörtern.",
     "schritt1": {
       "frage": "Was hat das IDS in dieser Situation getan?",
       "optionen": [
@@ -1015,7 +1015,7 @@
       "optionen": [
         "Ein VPN-Zugang (Remote Access) auf der Firewall; die Freigabe ist nur noch durch den Tunnel erreichbar",
         "Die Freigabe bleibt im Internet erreichbar, bekommt aber ein längeres Passwort und einen anderen TCP-Port",
-        "Ein IDS am Spiegelport, das jeden Zugriff aus dem Internet auf NAS1 erkennt und an die IT meldet"
+        "Ein IDS am Spiegelport, das jeden Zugriff aus dem Internet auf das NAS erkennt und an die IT meldet"
       ],
       "loesungIndex": 0
     },
@@ -1024,7 +1024,7 @@
       "optionen": [
         "Er verschlüsselt sie und prüft die Gegenstelle, sodass Dritte nichts mitlesen oder verändern",
         "Er beschleunigt die Übertragung, weil der Tunnel einen eigenen, deutlich kürzeren Weg durchs Netz nimmt",
-        "Er schützt NAS1 vor Schadsoftware, weil im Tunnel jede Datei auf Viren geprüft wird"
+        "Er schützt das NAS vor Schadsoftware, weil im Tunnel jede Datei auf Viren geprüft wird"
       ],
       "loesungIndex": 0
     },
