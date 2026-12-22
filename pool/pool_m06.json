@@ -4945,7 +4945,7 @@
     "distraktorErklaerungen": [
       "",
       "Das ist das unsichere „Blacklist“-Modell (Allow by Default): Geblockt wird nur, was ausdrücklich als gefährlich benannt ist - und diese Liste ist immer unvollständig.",
-      "Das ist unpräzise; „Deny by Default“ ist eine klare Regel, nicht ein Sicherheits-Audit.",
+      "Das wäre eine Angriffserkennung mit Blockade (IPS); „Deny by Default“ entscheidet allein nach festen Regeln.",
       "Eine Firewall sollte nie standardmäßig deaktiviert sein."
     ],
     "erklaerungKurz": "Deny by Default: Firewall blockiert alles per Standard, nur explizit Erlaubtes wird durchgelassen. Dies ist das sicherere Modell.",
@@ -5236,7 +5236,7 @@
       ],
       [
         "Shoulder Surfing",
-        "Angreifer schaut sich über die Schulter Geheimnisse an (z.B. PIN-Eingabe, Passwort, Ausweis-Daten) — physisches Abhören"
+        "Angreifer schaut sich über die Schulter Geheimnisse an (z.B. PIN-Eingabe, Passwort, Ausweis-Daten) – Ausspähen vor Ort"
       ],
       [
         "Tailgating / Piggybacking",
@@ -5347,7 +5347,7 @@
       ]
     },
     "erklaerungKurz": "Social Engineering: Manipulation von Menschen zur Sicherheitsverletzung durch psychologische Tricks statt technische Exploits.",
-    "erklaerungLang": "Social Engineering ist einer der erfolgreichsten Angriffsvektoren, weil Menschen die schwächste Stelle sind.\n• Der weitaus größte Teil erfolgreicher Angriffe beginnt nicht mit einer technischen Lücke, sondern mit einem Menschen: Der Verizon Data Breach Investigations Report führt seit Jahren rund zwei Drittel aller Vorfälle auf den Faktor Mensch zurück.\n• Technische Sicherheit ist umsonst, wenn ein Mitarbeiter aus Gutgläubigkeit sein Passwort an einen Fake-Support gibt.\n• Abwehr 1 – Awareness-Training: Mitarbeiter lernen, verdächtige E-Mails und Anrufe zu erkennen.\n• Abwehr 2 – Zwei-Faktor-Authentifizierung: Selbst wenn das Passwort gestohlen ist, kommt der Angreifer ohne 2FA nicht rein.\n• Abwehr 3 – klare Regeln: „IT-Support wird niemals Passwörter fragen“ (IT = Informationstechnik).\n• Abwehr 4 – Melden-Kultur: Mitarbeiter trauen sich, verdächtige E-Mails dem IT-Team zu melden.\nMerke: Regelmäßiges Phishing-Simulations-Training ist sehr wirksam – wer auf Trainings-Phishing anbeißt, erhält zusätzliche Schulung.",
+    "erklaerungLang": "Social Engineering ist einer der erfolgreichsten Angriffsvektoren, weil Menschen die schwächste Stelle sind.\n• An einem großen Teil der Datenpannen ist ein Mensch beteiligt, durch Täuschung oder durch einen Fehler: Der Verizon Data Breach Investigations Report nennt den Faktor Mensch zuletzt bei rund 60 Prozent der Datenpannen.\n• Technische Sicherheit ist umsonst, wenn ein Mitarbeiter aus Gutgläubigkeit sein Passwort an einen Fake-Support gibt.\n• Abwehr 1 – Awareness-Training: Mitarbeiter lernen, verdächtige E-Mails und Anrufe zu erkennen.\n• Abwehr 2 – Zwei-Faktor-Authentifizierung: Selbst wenn das Passwort gestohlen ist, kommt der Angreifer ohne den zweiten Faktor nicht hinein.\n• Abwehr 3 – klare Regeln: „Der IT-Support fragt niemals nach Passwörtern“ (IT = Informationstechnik).\n• Abwehr 4 – Meldekultur: Mitarbeiter trauen sich, verdächtige E-Mails dem IT-Team zu melden.\nMerke: Regelmäßiges Phishing-Simulations-Training ist sehr wirksam – wer auf Trainings-Phishing anbeißt, erhält zusätzliche Schulung.",
     "verweis": "Modul 06, Abschnitt 6.1 — Social Engineering und Awareness-Training",
     "schluesselbegriffe": {
       "pflicht": [
@@ -5393,9 +5393,9 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Warum verlangt Artikel 32 DSGVO „angemessene“ technische und organisatorische Maßnahmen, statt eine feste Liste vorzuschreiben?",
+    "frage": "Warum verlangt Artikel 32 DSGVO ein „angemessenes Schutzniveau“, statt eine feste Liste von Maßnahmen vorzuschreiben?",
     "optionen": [
-      "Weil der Schutzbedarf je nach Datenart und Geschäftskontext unterschiedlich ist. „Angemessenheit“ ist risikobasiert: Die Maßnahmen müssen zum Schutzbedarf und zur Betriebsgröße passen. Stand der Technik und Kosten spielen eine Rolle.",
+      "Weil der Schutzbedarf je nach Datenart und Geschäftskontext unterschiedlich ist. „Angemessenheit“ ist risikobasiert: Die Maßnahmen müssen zum Schutzbedarf und zur Verarbeitung passen. Stand der Technik und Kosten spielen eine Rolle.",
       "Weil den Aufsichtsbehörden die Mittel fehlen, eine verbindliche Maßnahmenliste zu pflegen und deren Einhaltung bei jedem einzelnen Unternehmen nachzuhalten; die Verordnung überlässt die Auswahl der Maßnahmen deshalb ausdrücklich dem Markt und den Herstellern.",
       "Weil ohnehin alle Unternehmen dieselben Maßnahmen ergreifen müssen und eine Aufzählung deshalb überflüssig wäre; die Angemessenheit ergibt sich von selbst aus der Branche, sodass die Aufsichtsbehörden keine weiteren Vorgaben machen müssen.",
       "Weil technische Maßnahmen erfahrungsgemäß wirkungslos bleiben und allein organisatorische Regeln über das Schutzniveau eines Unternehmens entscheiden."
@@ -5407,7 +5407,7 @@
       "Unterschiedliche Unternehmen haben unterschiedliche Risikolagen — gleiche Maßnahmen sind nicht gerecht.",
       "Technische Maßnahmen sind zentral (Verschlüsselung, Härtung); organisatorische Maßnahmen allein reichen nicht."
     ],
-    "erklaerungKurz": "Art. 32 DSGVO: „Angemessenheit“ bedeutet Risikobasierung. Ein Startup mit 10 Mitarbeitern kann nicht dieselben Maßnahmen wie eine Bank durchführen — aber beide müssen proportional schützen.",
+    "erklaerungKurz": "Art. 32 DSGVO: „Angemessenheit“ bedeutet Risikobasierung. Wer Gesundheitsdaten vieler Patienten verarbeitet, muss mehr tun als ein Verein mit einer einfachen Mitgliederliste.",
     "erklaerungLang": "„Angemessen“ heißt: Die Maßnahme muss zum Risiko passen – eine feste Liste könnte das nicht leisten.\n• Art. 32 Abs. 1 DSGVO ist bewusst flexibel geschrieben: „Unter Berücksichtigung des Stands der Technik, der Implementierungskosten und der Art, des Umfangs, der Umstände und der Zwecke der Verarbeitung sowie der unterschiedlichen Eintrittswahrscheinlichkeit und Schwere des Risikos für die Rechte und Freiheiten natürlicher Personen treffen der Verantwortliche und der Auftragsverarbeiter geeignete technische und organisatorische Maßnahmen, um ein dem Risiko angemessenes Schutzniveau zu gewährleisten.“ (DSGVO = Datenschutz-Grundverordnung)\n• Risikobasiert: Eine Krankenhaus-IT mit Patientendaten braucht andere Maßnahmen als ein Einzelhandels-Geschäft (IT = Informationstechnik).\n• Kostenbetrachtung: Ein KMU muss keine Cloud-Infrastruktur mit redundanten Datacentern haben (KMU = kleines oder mittleres Unternehmen).\n• Stand der Technik: Maßnahmen müssen aktuell sein, nicht beliebig veraltet.\n• Kontext: Remote-Arbeit erfordert VPN und Verschlüsselung, Büroarbeit braucht physische Zutrittskontrolle (VPN = Virtual Private Network).\nMerke: Die Aufsichtsbehörde prüft „War die Maßnahme unter den Umständen angemessen?“ – nicht „War sie auf dieser exakten Checkliste?“",
     "verweis": "Modul 06, Abschnitt 6.1 — DSGVO Art. 32 und TOM-Angemessenheit"
   },
