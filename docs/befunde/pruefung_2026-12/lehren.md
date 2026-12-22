@@ -63,3 +63,4 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Für L02, Kurs 2.3** (E1: M02-903 bis M02-907): In der Wortliste fehlen must not (darf nicht), should, not required, minimum gegen recommended, unless mit Kündigung in writing, once, not until und falsche Freunde (actual, eventually, billion, sensitive).
 - **Englisch im Fragetext wie Deutsch prüfen** (M02-954, M02-955, M02-957): Verbform, Absender und Platzhalter in eckigen Klammern. Zitate in den Erklärungen müssen wörtlich im Text stehen.
 - **Eine Teilaufgabe verrät die vorige** (FALL-11d): In der Simulation gibt es zwischen den Teilen keine Auflösung. Im Vorspann von b bis e nie das Ergebnis eines früheren Teils nennen.
+- erledigt (L02): Wortliste für Kurs 2.3 aus E1 ist ergänzt (must not, should, falsche Freunde, unless, once, not until).

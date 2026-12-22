@@ -33,3 +33,5 @@
 | G2 | FALL-13 | Neuer Fall „Tablets für das Lager“: Widerstände, Einweisung und Übergabe. Freigeben? | 5 Teilaufgaben, gegengeprüft, `funde/G2.md` |
 | G3 | FALL-14 | Neuer Fall „Neue Geschäftsstelle“: Geräte, Stromkosten, Ergonomie und Barrierefreiheit. Freigeben? | 5 Teilaufgaben, gegengeprüft, `funde/G3.md` |
 | G3 | FALL-15 | Neuer Fall „Auftrag abschließen“: Nachkalkulation, Lehren, Vollmacht und Folgeauftrag. Freigeben? | 5 Teilaufgaben, gegengeprüft, `funde/G3.md` |
+| L02 | Kursdatei 02 (2.1), M02-435 | „Handelsrabatt (z. B. 10 % für Großkunden)“: Für Großkunden heißt der Nachlass üblicherweise Mengenrabatt, Handelsrabatt bekommen Wiederverkäufer. Beide Stellen ändern? | Aus Fachwissen, keine Quelle gelesen, darum nichts geändert; die Reihenfolge in M02-435 bleibt in jedem Fall richtig |
+| L02 | Kursdatei 02 (2.3) | Zwei mögliche Ergänzungen: Die Rückmeldung kam zum Modell von Shannon und Weaver erst später dazu; DANGER als höchste Warnstufe fehlt neben WARNING, CAUTION, NOTICE. Ergänzen? | Nur Suchtreffer, nicht nachgelesen: https://www.wikipedia.org/wiki/Communication_model ; https://blog.ansi.org/?p=175843 |

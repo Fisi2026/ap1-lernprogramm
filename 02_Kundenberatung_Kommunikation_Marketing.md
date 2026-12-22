@@ -38,7 +38,7 @@ Marktformen beschreiben die Struktur und Wettbewerbsintensität eines Marktes au
 
 **Polypol (Polypoly)**
 - Viele Anbieter, viele Nachfrager
-- Vollständiger Wettbewerb, Anbieter nimmt Marktpreis
+- Vollständiger Wettbewerb: Kein einzelner Anbieter kann den Preis bestimmen, jeder muss sich am Marktpreis ausrichten
 - Beispiel IT: IT-Dienstleistungen, Softwareentwicklung, Systemintegration (regional fragmentiert)
 
 **Raster nach beiden Marktseiten** (Anbieter × Nachfrager):
@@ -62,16 +62,16 @@ Wenige Anbieter gegen viele Nachfrager sind das Oligopol (siehe oben). Das Monop
 
 **Abgrenzung:**
 - **Demografisch:** Alter, Geschlecht, Einkommen, Unternehmensgröße
-- **Psychografisch:** Werte, Lebensstil, Technikafinität
+- **Psychografisch:** Werte, Lebensstil, Technikaffinität (Interesse an Technik)
 - **Verhaltensbezogen:** Kaufverhalten, Loyalität, Nutzungshäufigkeit
 - **Geografisch:** Region, Standort, Einzugsgebiet (z. B. Betriebe im Umkreis von 50 km für Vor-Ort-Service)
 
-**Geschäftskunden und Privatkunden:** B2B-Kunden (Unternehmen, Behörden) kaufen nach Wirtschaftlichkeit, oft mit mehreren Entscheidern und festen Beschaffungswegen; B2C-Kunden (Privatpersonen) entscheiden meist allein und stärker nach Preis und Bedienkomfort.
+**Geschäftskunden und Privatkunden:** B2B-Kunden (*Business-to-Business*: Unternehmen, Behörden) kaufen nach Wirtschaftlichkeit, oft mit mehreren Entscheidern und festen Beschaffungswegen; B2C-Kunden (*Business-to-Consumer*: Privatpersonen) entscheiden meist allein und stärker nach Preis und Bedienkomfort.
 
-**Abgrenzung heißt auch: festlegen, wer NICHT zur Zielgruppe gehört.** Wer alle ansprechen will, erreicht keinen gezielt. Ein Systemhaus mit Vor-Ort-Service grenzt z. B. Großkonzerne mit eigener IT-Abteilung und Privatkunden aus und spricht KMU in der Region an – Werbung, Angebot und Sprache richten sich dann nach dieser Gruppe.
+**Abgrenzung heißt auch: festlegen, wer NICHT zur Zielgruppe gehört.** Wer alle ansprechen will, erreicht keinen gezielt. Ein Systemhaus mit Vor-Ort-Service grenzt z. B. Großkonzerne mit eigener IT-Abteilung und Privatkunden aus und spricht KMU (kleine und mittlere Unternehmen) in der Region an – Werbung, Angebot und Sprache richten sich dann nach dieser Gruppe.
 
 **Beispiel:** IT-Systemintegrator betreut
-- **Zielgruppe A:** KMUs (Kleine und Mittlere Unternehmen) mit 20–100 Mitarbeitern, Kaufkraft 5.000–20.000 EUR p.a. für IT
+- **Zielgruppe A:** KMUs (Kleine und Mittlere Unternehmen) mit 20–100 Mitarbeitern, Kaufkraft 5.000–20.000 EUR pro Jahr für IT
 - **Zielgruppe B:** Großunternehmen ab 500 Mitarbeitern, Kaufkraft 100.000+ EUR, Anforderung: SLAs (Service Level Agreements)
 
 ### Quantitative und qualitative Angebotsbewertung
@@ -82,9 +82,11 @@ Wenige Anbieter gegen viele Nachfrager sind das Oligopol (siehe oben). Das Monop
 - **TCO (Total Cost of Ownership):** Gesamtkostenbetrachtung über Lebenszyklus (Kauf + Betrieb + Wartung + Entsorgung)
 
 **Qualitativ (subjektiv, nicht direkt messbar):**
-- **Service:** Support-Qualität, Reaktionszeit, Erreichbarkeit
-- **Qualität:** Zuverlässigkeit, Fehlerrate, Haltbarkeit
+- **Service:** Qualität des Supports, Freundlichkeit und Kompetenz am Telefon
+- **Qualität:** Eindruck von Zuverlässigkeit, Verarbeitung und Bedienbarkeit
 - **Referenzen:** Kundenerfahrungen, Bewertungen, Fallstudien
+
+⚠️ **Typische Falle:** Entscheidend ist, ob eine Zahl dahintersteht, nicht das Thema. „Guter Support" ist qualitativ, „Reaktionszeit höchstens 4 Stunden" oder „3 Jahre Garantie" ist quantitativ.
 
 **Beispiel:** Vergleich zweier Netzwerk-Switches
 | Kriterium | Angebot A | Angebot B |
@@ -95,7 +97,7 @@ Wenige Anbieter gegen viele Nachfrager sind das Oligopol (siehe oben). Das Monop
 | Support | Mo–Fr 9–17 Uhr | 24/7 |
 | Referenzen | 2 bekannte Kunden | 15+ DAX-Unternehmen |
 
-**Bewertung:** Angebot B ist teurer, aber qualitativ höherwertig → bei kritischen Systemen vorteilhaft.
+**Bewertung:** Angebot B ist teurer, bietet aber mehr: längere Garantie, kürzere Lieferzeit, Support rund um die Uhr, mehr Referenzen → bei kritischen Systemen vorteilhaft.
 
 **Zusammenführen:** Quantitative Kriterien lassen sich direkt vergleichen (z. B. Bezugspreis nach Rabatt und Skonto), qualitative nicht. Damit beide in eine Entscheidung eingehen, werden sie in einer **Nutzwertanalyse** gewichtet und mit Punkten bewertet (Abschnitt 2.5). Wer nur den Preis vergleicht, übersieht Service und Zuverlässigkeit.
 
@@ -105,6 +107,9 @@ Zwei Angebote sind erst vergleichbar, wenn beide auf denselben Endbetrag herunte
 Der Listenpreis taugt dafür nicht — er sagt nichts über Rabatt, Skonto und Frachtkosten. Der
 vergleichbare Wert ist der **Bezugspreis** (auch **Einstandspreis**): der Betrag, mit dem die Ware
 am Ende im Lager liegt.
+
+Gerechnet wird **ohne Umsatzsteuer** (netto), denn ein Unternehmen bekommt sie in der Regel als Vorsteuer
+vom Finanzamt zurück. Steht im Angebot ein Bruttopreis, zuerst die Umsatzsteuer herausrechnen: bei 19 % durch 1,19 teilen.
 
 **Das Stufenschema — immer in dieser Reihenfolge:**
 
@@ -150,13 +155,21 @@ Zinssatz  =  --------------  ×  --------------------------------  ×  100
              100 − Skontosatz    Zahlungsziel − Skontofrist
 ```
 
+**Zahlungsziel** heißt: bis zu diesem Tag muss spätestens gezahlt sein. **Skontofrist** heißt: bis dahin gibt es den Abzug.
+
 **Beispiel:** 2 % Skonto in 10 Tagen, 50 Tage netto → Kreditdauer 50 − 10 = **40 Tage**.
-2 ÷ 98 × 360 ÷ 40 × 100 = **18,4 % p. a.**
+2 ÷ 98 × 360 ÷ 40 × 100 = **18,4 % p. a.** (*per annum*, pro Jahr)
 ⚠️ **Das ×100 nicht vergessen** — ohne es steht dort 0,18 statt 18,4.
 
 ⚠️ **Ein Bankkredit zu 7 % ist billiger als 18,4 %.** Deshalb lautet die IHK-Antwort in solchen
 Fällen fast immer: **Skonto ziehen, notfalls den Bankkredit dafür aufnehmen.** Nur wenn der
 Skontovorteil unter den Kreditzinsen liegt, lohnt sich das Zahlungsziel.
+
+**Derselbe Vergleich in Euro:** Rechnung 10.000,00 EUR, 3 % Skonto in 10 Tagen, sonst 30 Tage netto, Kredit zu 9 %.
+1. Skonto: 10.000,00 × 3 % = **300,00 EUR**
+2. Zahlbetrag, so hoch muss der Kredit sein: 10.000,00 − 300,00 = 9.700,00 EUR
+3. Kreditzinsen für 20 Tage: 9.700,00 × 9 % × 20 ÷ 360 = **48,50 EUR**
+4. Vorteil: 300,00 − 48,50 = **251,50 EUR**
 
 ### Vom Einstandspreis zum Verkaufspreis
 
@@ -171,7 +184,11 @@ Wer die Ware weiterverkauft, rechnet in dieselbe Richtung weiter:
 | = **Bruttoverkaufspreis** | **5.979,75** |
 
 ⚠️ **Der Gewinnzuschlag wird auf den Bezugspreis gerechnet, die Umsatzsteuer auf den
-Nettoverkaufspreis.** Wer die USt auf den Bezugspreis rechnet, verschenkt den Gewinn.
+Nettoverkaufspreis.** Wer die USt auf den Bezugspreis rechnet, weist zu wenig Umsatzsteuer aus.
+
+Das ist das verkürzte Schema. In der ausführlichen Handelskalkulation kommen vor dem Gewinn noch die
+**Handlungskosten** dazu (z. B. Miete, Löhne): Bezugspreis + Handlungskosten = **Selbstkosten**. Der Gewinnzuschlag
+wird dann auf die Selbstkosten gerechnet. Welches Schema gilt, steht in der Aufgabe.
 
 **Zusammenhang mit der Nachkalkulation:** Die Bezugskalkulation rechnet **vor** dem Kauf, die
 Nachkalkulation (Modul 07, Abschnitt 7.7) rechnet **nach** dem Auftrag nach, ob die Annahmen
@@ -195,22 +212,23 @@ erst dort — im Kostenerreichungsgrad (Ist ÷ Soll × 100 %).
 - **Käufermarkt:** Angebot > Nachfrage → Preise sinken, Käufer hat die Macht. **Verkäufermarkt:** Nachfrage > Angebot → Preise steigen, Verkäufer hat die Macht.
 - **Li-Ra-Zi-Sk-Ba-Be-Be:** **Li**stenpreis − **Ra**batt = **Zi**eleinkaufspreis − **Sk**onto = **Ba**reinkaufspreis + **Be**zugskosten = **Be**zugspreis
 - **Rabatt = Menge, Skonto = Schnelligkeit.** Der Rabatt hängt an der Bestellung, das Skonto am Zahlungstag.
-- **Skonto immer vom Zieleinkaufspreis**, nie vom Listenpreis — sonst rechnet man den Rabatt doppelt.
+- **Skonto immer vom Zieleinkaufspreis**, nie vom Listenpreis — sonst rechnet man Skonto auch auf den Rabattbetrag, den man gar nicht bezahlt.
 
 ### Selbsttest
 
-**1. Ein Softwareunternehmen bietet ERP-Systeme an. Der Markt wird von 3–4 großen Herstellern beherrscht (SAP, Oracle, Infor, Workday). Welche Marktform liegt vor?**
+**1. Ein Softwareunternehmen bietet ERP-Systeme an (Programme, die alle Abläufe eines Unternehmens steuern). Der Markt wird von 3–4 großen Herstellern beherrscht (SAP, Oracle, Infor, Workday). Welche Marktform liegt vor?**
 
 <details>
 <summary>Lösung anzeigen</summary>
 **Oligopol** — wenige Anbieter (3–4) mit großer Marktmacht, beeinflussen sich gegenseitig strategisch. Standardantwort IHK.
 </details>
 
-**2. Ein Systemintegrator konkurriert mit 80 anderen regionalen Anbietern um IT-Dienstleistungen. Welche Marktform und welche Marktseite dominiert?**
+**2. Ein Systemintegrator konkurriert mit 80 anderen regionalen Anbietern um IT-Dienstleistungen. Zurzeit vergeben die Betriebe der Region nur wenige Aufträge. Welche Marktform liegt vor, und welche Marktseite ist im Vorteil?**
 
 <details>
 <summary>Lösung anzeigen</summary>
-**Polypol, Käufermarkt** — viele Anbieter führen zu intensivem Wettbewerb und niedriger Gewinnmarge; Kunde kann verhandeln.
+**Polypol, und die Käufer sind im Vorteil** — viele Anbieter werben um wenige Aufträge. Der Wettbewerb ist stark, die Gewinnmarge niedrig, der Kunde kann verhandeln.
+⚠️ Ein Polypol ist nicht automatisch ein Käufermarkt. Die Marktform zählt Anbieter und Nachfrager; Käufermarkt heißt, dass das **Angebot größer ist als die Nachfrage**.
 </details>
 
 **3. Nenne zwei Gründe, warum die Zielgruppendefinition für Kundenberatung wichtig ist.**
@@ -230,7 +248,7 @@ erst dort — im Kostenerreichungsgrad (Ist ÷ Soll × 100 %).
 ⚠️ Skonto von 1.800,00, nicht von 2.000,00.
 </details>
 
-**5. „3 % Skonto in 10 Tagen, 30 Tage netto." Lohnt sich der Skontoabzug, wenn der Kontokorrentkredit 9 % kostet?**
+**5. „3 % Skonto in 10 Tagen, 30 Tage netto." Lohnt sich der Skontoabzug, wenn der Kontokorrentkredit (Überziehung des Geschäftskontos) 9 % kostet?**
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -273,6 +291,12 @@ Primärdaten werden direkt beim Kunden erhoben — am häufigsten durch Befragun
 - Nutzung: Zufriedenheit, Wichtigkeit, Zustimmung messen
 - Beispiel: „Wie wichtig ist Ihnen lange Akkulaufzeit (1=unwichtig … 5=sehr wichtig)?"
 
+⚠️ **Typische Falle:** **Suggestivfragen** legen die Antwort schon in den Mund („Sie wollen doch sicher auch ein schnelleres Gerät?"). Sie verfälschen das Ergebnis und gehören nicht in eine Bedarfsanalyse.
+
+**Zwei Arten, Daten zu erheben:**
+- **Quantitativ:** Viele Teilnehmer beantworten dieselben geschlossenen Fragen, das Ergebnis lässt sich in Zahlen auswerten. Beispiel: Online-Fragebogen mit 1.000 Teilnehmern
+- **Qualitativ:** Wenige Teilnehmer werden ausführlich befragt oder beobachtet, um Gründe und Wünsche zu verstehen. Beispiele: Interview mit Fachleuten, Gruppendiskussion (Fokusgruppe), Beobachtung am Arbeitsplatz
+
 **Beispiel Befragungsleitfaden (Büroarbeitsplatz):**
 1. Wie viele und welche Anwendungen nutzen Sie täglich? (offen)
 2. Arbeiten Sie hauptsächlich mit Office, Design oder Programmierung? (Multiple-Choice)
@@ -280,7 +304,7 @@ Primärdaten werden direkt beim Kunden erhoben — am häufigsten durch Befragun
 
 ### Auswertung vorhandener Daten
 
-**Sekundärdaten:** bereits vorhandene Daten (z. B. aus früheren Projekten, Anforderungskataloge, Lastenheft)
+**Sekundärdaten:** bereits vorhandene Daten, die nur noch ausgewertet werden (z. B. aus früheren Projekten, Anforderungskataloge, Ticketdaten, Verkaufszahlen, Branchenstudien)
 
 **Auswertung von Anforderungen an Büroarbeitsplätze:**
 - Typische Anforderungen dokumentieren (z. B. „mind. 16 GB RAM", „Dual Monitor", „Videokonferenzen")
@@ -310,7 +334,7 @@ Primärdaten werden direkt beim Kunden erhoben — am häufigsten durch Befragun
 
 ### Selbsttest
 
-**1. Welche Fragetyp ist am schnellsten auszuwerten, und warum?**
+**1. Welcher Fragetyp ist am schnellsten auszuwerten, und warum?**
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -321,7 +345,7 @@ Primärdaten werden direkt beim Kunden erhoben — am häufigsten durch Befragun
 
 <details>
 <summary>Lösung anzeigen</summary>
-**Likert-Skala 1–5** (oder 1–10) — ermöglicht, Zufriedenheit oder Wichtigkeit abgestuft zu erfassen, nicht nur ja/nein.
+**Skala von 1 bis 5 (Likert-Skala)** oder von 1 bis 10 — ermöglicht, Zufriedenheit oder Wichtigkeit abgestuft zu erfassen, nicht nur ja/nein.
 </details>
 
 **3. Aus früheren Projekten liegt eine Übersicht vor: „95% aller Büroarbeitsplätze haben einen 2. Monitor". Handelt es sich um Primär- oder Sekundärdaten?**
@@ -340,13 +364,13 @@ Primärdaten werden direkt beim Kunden erhoben — am häufigsten durch Befragun
 ### Situationsgerechte Kundenkommunikation
 
 Die Kommunikation muss an den Kontext angepasst werden:
-- **Kommunikationskanal:** Face-to-Face, Telefon, E-Mail, Chat (Reichweite, Missverständnisrisiko unterschiedlich)
+- **Kommunikationskanal:** persönliches Gespräch, Telefon, E-Mail, Chat. Je weniger man vom anderen hört und sieht, desto leichter entstehen Missverständnisse
 - **Gesprächskontext:** Erste Kontaktaufnahme, Problemlösung, Verkauf, Reklamation
 - **Zielgruppe:** Technische vs. kaufmännische Entscheidungsträger, Expertise-Level
 
 **Beispiel:** Neue Software soll erklärt werden
-- **Techniker:** detaillierte Architektur, APIs, Schnittstellen
-- **Geschäftsführung:** ROI (Return on Investment), Effizienzgewinne, Kosten
+- **Techniker:** detaillierter Aufbau, Schnittstellen (APIs)
+- **Geschäftsführung:** ROI (Return on Investment: Gewinn im Verhältnis zum eingesetzten Geld), Effizienzgewinne, Kosten
 - **Endnutzer:** Bedienung, Schulung, Support
 
 ### Kommunikationsmodelle
@@ -358,8 +382,8 @@ entstehen vier Felder:
 
 | | **mir bekannt** | **mir unbekannt** |
 |---|---|---|
-| **anderen bekannt** | **Öffentlich** — was offen zutage liegt | **Blinder Fleck** — was alle sehen, nur ich nicht |
-| **anderen unbekannt** | **Geheim** — was ich für mich behalte | **Unbekannt** — was noch niemand kennt |
+| **anderen bekannt** | **Öffentlich** (Arena) — was offen zutage liegt | **Blinder Fleck** — was alle sehen, nur ich nicht |
+| **anderen unbekannt** | **Geheim** (Privatperson, Fassade) — was ich für mich behalte | **Unbekannt** — was noch niemand kennt |
 
 ⚠️ **Die Zuordnung hängt an den Signalwörtern, nicht am Gefühl.** „Ich war ehrlich überrascht,
 als es angesprochen wurde" heißt **mir unbekannt**; „darüber habe ich mit niemandem gesprochen"
@@ -382,7 +406,7 @@ Jede Nachricht wird vom Empfänger auf vier Ebenen interpretiert:
 
 *„Ihre neue Firewall ist leider offline gegangen. Ich kümmere mich sofort darum!"*
 
-1. **Sachebene:** Firewall ist Down; sofortige Abhilfe erfolgt
+1. **Sachebene:** Die Firewall ist ausgefallen; an der Behebung wird sofort gearbeitet
 2. **Selbstoffenbarung:** Sender ist engagiert, zeigt Verantwortung
 3. **Beziehung:** Sender signalisiert: „Du bist mir wichtig, ich kümmere mich um Dich"
 4. **Appell:** „Vertrau mir, bleib ruhig, entspann dich"
@@ -397,13 +421,21 @@ Sender → Nachricht → Kanal → Empfänger → Rückmeldung
                    Störquellen/Rauschen
 ```
 
+**Codieren** heißt: Der Sender fasst seinen Gedanken in Worte oder Zeichen. **Decodieren** heißt: Der Empfänger deutet sie.
+
 **Störquellen (Noise):**
-- **Technisch:** schlechte Telefonverbindung, unlesbar geschriebene E-Mail
-- **Semantisch:** Fachbegriffe, die der Empfänger nicht versteht
-- **Organisatorisch:** falsche Adressaten, Zeitverzug
+- **Technisch** (Übertragung): schlechte Telefonverbindung, E-Mail landet im Spam-Ordner
+- **Semantisch** (Bedeutung): Fachbegriffe, die der Empfänger nicht versteht
+- **Organisatorisch** (Ablauf): falscher Adressat, zugesagte Frist wird nicht eingehalten
 
 **Feedback (Rückkopplung):** Bestätigung, dass die Botschaft verstanden wurde
 - Beispiel: Kunde wiederholt das Angebot in eigenen Worten → Sender erkennt Missverständnis früh
+
+**Techniken des aktiven Zuhörens:**
+- **Paraphrasieren:** das Gesagte in eigenen Worten wiederholen („Wenn ich Sie richtig verstehe, …")
+- **Nachfragen:** gezielt eingrenzen („Wie oft passiert das, und auf welchen Rechnern?")
+- **Empathie zeigen:** Verständnis für die Lage ausdrücken („Das ist ärgerlich, wenn die Arbeit stockt.")
+- **Zusammenfassen:** am Ende die wichtigsten Punkte kurz nennen
 
 **Aktives Zuhören im Konflikt (Deeskalation):**
 - **Gefühl spiegeln** („Sie sind verärgert, weil …") und den Inhalt mit eigenen Worten wiederholen – das zeigt **Verständnis**, ohne dem Vorwurf zuzustimmen
@@ -417,6 +449,14 @@ Sender → Nachricht → Kanal → Empfänger → Rückmeldung
 1. **Offene Fragen stellen** (nicht: „Brauchen Sie einen Monitor?", sondern: „Welche Arbeiten führen Sie täglich durch?")
 2. **Aktiv zuhören** (Verständnisfragen stellen, Notizen machen)
 3. **Bedarf priorisieren** (Muss-Kriterien, Soll-Kriterien, Kann-Kriterien)
+
+**Von der Anfrage zum Angebot, in dieser Reihenfolge:**
+1. Anfrage aufnehmen, festhalten und den Eingang bestätigen
+2. Bedarf erheben
+3. Machbarkeit prüfen: eigene Kapazitäten und benötigte Fremdleistungen
+4. Kalkulieren
+5. Angebot schriftlich erstellen: Leistung, Preis, Lieferzeit, Bindefrist (bis wann das Angebot gilt)
+6. Intern freigeben und versenden
 
 **Angebote unterbreiten:**
 - **Mehrere Alternativen anbieten** (Budget, Leistung, Service-Level)
@@ -466,7 +506,30 @@ Englische Fachbegriffe sind in IT-Datenblättern, Fehlermeldungen und Dokumentat
 | | **CAUTION** | warnt vor leichten bis mittelschweren Verletzungen |
 | | **NOTICE** | warnt vor reinen Sachschäden |
 
-**Signalwörter für Bedingungen und Fristen:** *unless* (es sei denn), *no later than* (spätestens bis), *within* (innerhalb von), *before / after* (vor / nach), *only* (nur), *at least* (mindestens). Wer eine Frist oder Bedingung übersetzt, liest genau, **worauf** sie sich bezieht („immediately" in „notify you immediately once the shipment leaves" gilt für die Benachrichtigung, nicht für die Ankunft).
+**Pflicht, Rat oder Verbot** (kleine Wörter, große Wirkung):
+
+| Englisch | Deutsch |
+|---|---|
+| must | muss (Pflicht) |
+| **must not** | **darf nicht** (Verbot), nicht: „muss nicht" |
+| should | soll, wird empfohlen |
+| not required | nicht erforderlich |
+| minimum requirements | Mindestanforderungen: Darunter sichert der Hersteller den Betrieb nicht zu |
+| recommended | empfohlen: Damit läuft es gut, Pflicht ist es nicht |
+| in writing | schriftlich |
+
+**Falsche Freunde** (klingen deutsch, heißen aber etwas anderes):
+
+| Englisch | bedeutet | nicht |
+|---|---|---|
+| actual | tatsächlich | aktuell (= current) |
+| eventually | schließlich, nach einiger Zeit | eventuell (= possibly) |
+| billion | Milliarde | Billion (= trillion) |
+| sensitive | bei Daten: vertraulich, schutzbedürftig; bei Geräten: empfindlich | vernünftig (= sensible) |
+
+⚠️ **Typische Falle bei Zahlen:** Punkt und Komma sind im Englischen vertauscht. „2,000 units" sind zweitausend Stück, „2.5 kW" sind zweieinhalb Kilowatt.
+
+**Signalwörter für Bedingungen und Fristen:** *unless* (es sei denn), *no later than* (spätestens bis), *within* (innerhalb von), *before / after* (vor / nach), *only* (nur), *at least* (mindestens), *once* (sobald), *not … until* (erst wenn). Beispiel mit *unless*: „The contract renews unless cancelled in writing" heißt: Der Vertrag verlängert sich, **es sei denn**, er wird schriftlich gekündigt. Wer eine Frist oder Bedingung übersetzt, liest genau, **worauf** sie sich bezieht („immediately" in „notify you immediately once the shipment leaves" gilt für die Benachrichtigung, nicht für die Ankunft).
 
 **Beispiel Fehlermeldung:**
 *„Warning: Disk space low (< 5% free). Backup failed."*
@@ -522,11 +585,11 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 **Technische Texte (z. B. Datenblätter, Fehlerprotokolle)**
 - Merkmal: präzise, fachlich, Abkürzungen, formale Struktur
 - Ziel: exakte Spezifikationen vermitteln
-- Beispiel: „CPU: Intel Xeon Platinum 8480H, 60 Cores, 3.8 GHz, TDP 350W"
+- Beispiel: „CPU: Intel Xeon Platinum 8490H, 60 Cores, 1.9 GHz, TDP 350W" (60 Rechenkerne, Grundtakt 1,9 GHz, Wärmeabgabe bei Dauerlast, für die die Kühlung ausgelegt sein muss, 350 Watt)
 - Zielgruppe: Techniker, IT-Administratoren
 
-**Kaufmännische Texte (z. B. Kostenvoranschläge, Verträge)**
-- Merkmal: verbindlich, rechtlich präzise, Preise/Konditionen, Klauseln
+**Kaufmännische Texte (z. B. Angebote, Kostenvoranschläge, Verträge)**
+- Merkmal: rechtlich präzise, oft verbindlich (Vertrag ja, Angebot in der Regel, Kostenvoranschlag im Regelfall nicht), Preise/Konditionen, Klauseln
 - Ziel: Vereinbarungen festhalten
 - Beispiel: „Lieferfrist: 14 Tage ab Auftragsbestätigung, Zahlungsbedingungen: 30 Tage netto, 2% Skonto bei Zahlung innerhalb von 10 Tagen"
 - Zielgruppe: Einkauf, Geschäftsführung, Vertragspartner
@@ -558,8 +621,11 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 **Medienkompetenz (Folien, Grafiken):**
 - **Textmenge:** max. 5–7 Zeilen pro Folie (keine Fließtexte)
 - **Visualisierung:** Diagramme statt Tabellen (schneller zu erfassen)
-- **Farben/Design:** Einheitlich, Corporate Design, gute Kontrastierung
-- **Grafiken:** Qualität hochwertig, nicht verpixelt
+- **Farben/Design:** einheitlich, im Erscheinungsbild der Firma (*Corporate Design*), hoher Kontrast zwischen Text und Hintergrund
+- **Schrift:** so groß, dass auch die letzte Reihe sie lesen kann
+- **Ein Gedanke je Folie:** Das Publikum kann nicht gleichzeitig viel lesen und zuhören
+- **Grafiken:** scharf, nicht verpixelt
+- **Quellen angeben:** Fremde Texte und Bilder sind urheberrechtlich geschützt, und nur mit Quelle lässt sich eine Aussage nachprüfen. Zur Quellenangabe gehören Urheber, Titel, Fundstelle und bei Internetseiten das Abrufdatum. Sie ersetzt keine Erlaubnis, wenn für ein Bild eine Lizenz nötig ist
 
 ### Bewertung von Quellen: Seriosität, Aktualität, Urheber
 
@@ -568,7 +634,9 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 - **Autor:** Qualifikation, Vertrauenswürdigkeit (Hersteller > unbekannter Blogger)
 - **Reputation:** Bekanntes Fachmagazin vs. anonyme Seite
 
-**Kriterium:** Hersteller-Datenblatt hat höchste Reliabilität; anonyme Tipps im Forum sehr niedrig.
+**Kriterium:** Für technische Daten ist das Datenblatt des Herstellers die verlässlichste Quelle; anonyme Tipps im Forum sind es am wenigsten.
+
+⚠️ **Typische Falle:** Für Werturteile („das beste Gerät am Markt") gilt das nicht. Der Hersteller will verkaufen; dafür eine unabhängige Quelle nehmen, z. B. einen Testbericht.
 
 **Aktualität (Currency):**
 - **Veröffentlichungsdatum:** Ist es noch relevant? (Technologie ändert sich schnell)
@@ -578,17 +646,17 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 **Kriterium:** Ein Datenblatt aus dem laufenden oder vergangenen Jahr ist aktuell; ein Windows-XP-Guide aus der Zeit vor dem Support-Ende ist veraltet. ⚠️ **Feste Jahreszahlen taugen als Maßstab nicht** — sie altern mit. Gefragt ist der **Abstand zum heutigen Tag** und die Frage, ob sich die Sache seither geändert hat.
 
 **Urheber (Authority):**
-- **Organigramm / Kontaktangaben:** Vertrauenswürdig?
+- **Impressum / Kontaktangaben:** Ist erkennbar, wer die Seite verantwortet?
 - **Qualifikationen:** Zertifizierungen, Branchenerfahrung
 - **Interessenskonflikte:** Verkauft der Autor selbst das Produkt? (Bias)
 
 **Beispiel Bewertung: Vergleich zwei Quellen für „sichere Passwortrichtlinie"**
 
-| Kriterium | Quelle A: BSI.de (Bundesamt für Sicherheit) | Quelle B: RandomBlog.net (anonym) |
+| Kriterium | Quelle A: bsi.bund.de (Bundesamt für Sicherheit in der Informationstechnik) | Quelle B: RandomBlog.net (anonym) |
 |-----------|---------------------------------------------|----------------------------------|
 | Seriosität | Sehr hoch (Behörde) | Sehr niedrig (anonym, Hobby) |
 | Aktualität | im laufenden Jahr aktualisiert | letztes Update vor drei Jahren |
-| Urheber | Zertifizierte Sicherheitsexperten | Unbekannt |
+| Urheber | Fachleute einer Bundesbehörde | Unbekannt |
 | **Eignung für Kundenberatung** | **Empfohlen** | **Nicht empfohlen** |
 
 ### Typische IHK-Aufgabenstellungen
@@ -601,7 +669,7 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 ### Merksätze / Eselsbrücken
 
 - **SAU-Kriterien:** **S**eriosität (Quelle?), **A**ktualität (Datum?), **U**rheber (Wer schreibt?)
-- **Hersteller-Datenblatt > Magazin > Forum > Anonyme Blogs**
+- **Bei technischen Daten:** **Hersteller-Datenblatt > Magazin > Forum > Anonyme Blogs**
 
 ### Selbsttest
 
@@ -609,7 +677,8 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 
 <details>
 <summary>Lösung anzeigen</summary>
-**(A) Stiftung Warentest** — unabhängige, vertrauenswürdige Quelle mit hohem Ruf. Der Blog ist zwar aktueller, aber Hacker könnten wirtschaftliche Interessen haben (eigene Security-Tools verkaufen). Im B2B-Umfeld: Stiftung Warentest oder BSI vorziehen.
+**(A) Stiftung Warentest** — unabhängige, vertrauenswürdige Quelle mit hohem Ruf. Der Blog ist zwar aktueller, aber Hacker könnten wirtschaftliche Interessen haben (eigene Security-Tools verkaufen). 
+⚠️ Drei Jahre sind bei Sicherheitsthemen lang. Vor der Beratung prüfen, ob die Aussagen noch gelten, am besten auf der aktuellen Seite des BSI.
 </details>
 
 **2. Nenne zwei Unterschiede zwischen einem technischen Datenblatt und einem Kostenvoranschlag.**
@@ -635,13 +704,13 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 
 ### Nutzwertanalyse (Scoring-Modell / Scoring Matrix)
 
-**Definition:** Strukturiertes Verfahren zur Bewertung mehrerer Alternativen nach definierten Kriterien. Ermöglicht objektive, nachvollziehbare Entscheidungen.
+**Definition:** Strukturiertes Verfahren zur Bewertung mehrerer Alternativen nach definierten Kriterien. Es macht Entscheidungen nachvollziehbar. Gewichte und Punkte bleiben aber Einschätzungen, deshalb werden sie begründet.
 
 **Schritte:**
 
 1. **Alternativen/Angebote definieren:** mind. 2, üblich 3–4
 2. **Bewertungskriterien festlegen:** z. B. Preis, Leistung, Service, Lieferzeit (4–5 Kriterien)
-3. **Gewichtung festlegen:** wie wichtig ist jedes Kriterium? (in %)
+3. **Gewichtung festlegen:** wie wichtig ist jedes Kriterium? In Prozent mit der Summe 100 %, manchmal auch in ganzen Zahlen (z. B. 4, 3, 2, 1)
 4. **Punkte vergeben:** jede Alternative pro Kriterium bewerten (1–10 Punkte)
 5. **Gewichtete Summen berechnen:** Punkte × Gewichtung = Wertzahl
    ⚠️ Diese Wertzahl heißt **Teilnutzwert**: die gewichtete Bewertung **eines** Kriteriums für
@@ -651,6 +720,11 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
    ►► **Ohne Gewichtung wären alle Kriterien gleich wichtig** — dann entschiede die Zahl der
    Kriterien statt ihrer Bedeutung. Die Gewichtung bildet ab, worauf es dem Kunden ankommt.
 7. **Entscheidung treffen:** beste Alternative wählen
+
+⚠️ **Typische Fallen bei der Nutzwertanalyse:**
+- **Punkte und Preis verwechseln:** Viele Punkte heißen „gut". Das **billigste** Angebot bekommt beim Preis also die **meisten** Punkte.
+- **Prozent nicht umrechnen:** 35 % sind 0,35. Also 8 × 0,35 = 2,8 und nicht 280.
+- **Gewichte nicht prüfen:** Prozentgewichte müssen zusammen 100 % ergeben.
 
 **VOLLSTÄNDIGES RECHENBEISPIEL: IT-Systemintegrator muss Monitoring-Software wählen**
 
@@ -673,8 +747,8 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 **Entscheidung:** **Angebot C gewinnt mit 7,6 Punkten.** Knapp vor Angebot A und B.
 
 **Interpretation:**
-- Angebot C hat besten Gesamtwert trotz nicht höchstem Support-Score
-- Angebot A: besser bei Integrationsfähigkeit, aber teurer
+- Angebot C hat den höchsten Gesamtnutzwert, obwohl es beim Support nicht vorn liegt
+- Angebot A: beste Integrationsfähigkeit, aber teurer als C (8 statt 9 Punkte beim Preis)
 - Angebot B: beste Benutzerfreundlichkeit, aber insgesamt nicht das beste Verhältnis
 
 **Knappes Ergebnis: Sensitivitätsanalyse.** Liegen die Gesamtpunkte nah beieinander, verschiebt man die Gewichtung um einige Prozentpunkte und prüft, ob das Ergebnis kippt. Kippt es, ist die Entscheidung nicht robust: kritische Gewichtungen noch einmal mit dem Auftraggeber klären (ggf. neu verhandeln). Beispiel: Steigt „Preis" von 35 % auf 40 % und sinkt „Support" von 25 % auf 20 %, bleibt C vorn (7,7 gegen 7,5 und 7,3). Wird dagegen „Preis" auf 25 % gesenkt und „Support" auf 35 % erhöht, gewinnt B (7,6 gegen 7,4 und 7,2); bei 30 % / 30 % liegen B und C gleichauf (je 7,5) – die Entscheidung hängt dann an der Gewichtung.
@@ -688,14 +762,14 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 - **IT-Beispiel:** Microsoft verkauft direkt an Unternehmen; Apple-Stores (direkter Einzelhandel)
 
 **Indirekter Vertrieb (Indirect Sales / Channel Distribution)**
-- **Definition:** Hersteller nutzt Handelspartner (Distributoren, Wiederverkäufer, Reseller)
+- **Definition:** Hersteller nutzt Handelspartner, z. B. Großhändler (Distributoren) und Wiederverkäufer (Reseller)
 - **Vorteil:** niedrigere Vertriebskosten, breite Marktabdeckung, Partner kennt lokale Kunden
 - **Nachteil:** geringere Gewinnmarge, geringere Kontrolle über Kundenbeziehung, Abhängigkeit von Partnern
-- **IT-Beispiel:** Dell verkauft über Distributoren und lokale Systemintegratoren; HP über Fachhändler
+- **IT-Beispiel:** HP verkauft über Distributoren, Fachhändler und Systemhäuser
 
 **Hybridansatz (Multi-Channel):**
 - Kombination aus direktem und indirektem Vertrieb
-- Beispiel: Software als Online-SaaS (direkt) + lokale Implementierungs-Partner (indirekt)
+- Beispiel: Software als Mietangebot im Netz (SaaS, *Software as a Service*, direkt) + lokale Implementierungs-Partner (indirekt)
 - **Kanalkonflikt:** Verkauft der Hersteller zusätzlich selbst online, verdient der Distributor weniger an derselben Ware – Partner fürchten dann den eigenen Hersteller als Wettbewerber
 
 **Vertriebskette (indirekter Vertrieb):** Hersteller → **Distributor** (Großhändler: Logistik und hohes Volumen bei kleiner Gewinnmarge je Stück) → **Systemintegrator / Systemhaus** (Beratung, Lösung, Integration, Service; höhere Marge für seine Leistung) → Endkunde. Die „niedrigere Marge" in der Vergleichstabelle ist die des **Herstellers** gegenüber dem Direktvertrieb; die Margen der Händler in der Kette sind davon getrennt zu betrachten.
@@ -705,7 +779,7 @@ Maximaler Durchsatz: 1 Gigabit pro Sekunde, Verzögerung unter 5 Millisekunden. 
 | Aspekt | Direkter Vertrieb | Indirekter Vertrieb |
 |--------|------------------|---------------------|
 | Gewinnmarge | Höher (keine Mittler) | Niedriger (Partner-Marge) |
-| Marktabdeckung | Intensiv in Kernmärkte | Flächendeckend, schneller |
+| Marktabdeckung | Intensiv in Kernmärkten | Flächendeckend, schneller |
 | Kundenbeziehung | Eng, direkt | Vermittelt durch Partner |
 | Vertriebskosten | Hoch (Eigenpersonal) | Niedriger (Partner trägt mit) |
 
