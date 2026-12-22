@@ -64,3 +64,6 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - FE1: 35 Mehrfachfragen und 40 Dropdown-Fragen haben neue Erklärungen. Schnappschüsse und feste Zahlen nachziehen, falls rot.
 - PS1 bis PS3 (für PA1): `pool/sets/uebung_1.json` bis `uebung_3.json`, Format in `funde/PS1.md`. `FALL-11a` wird zu `FALL-11-t0`. Manche Fälle sind nicht vollständig dabei: Buchstaben am Anfang der Teilaufgaben („c) …“) im Satz neu vergeben, sonst fehlt einer. `pruef_saetze.mjs` prüft die Regeln, daraus den Test bauen.
 - PS1 bis PS3 (für das nächste Kontroll-Paket): FALL-01e, FALL-11d, FALL-13b und M04-111 geändert, Schnappschüsse nachziehen, falls rot.
+- BR7 (für HA1 oder A2): In der Simulation gibt „Abgeben“ sofort ab, auch bei 40 leeren Antworten, und steht am Handy direkt bei „Weiter“. Eine Rückfrage mit der Zahl offener Fragen fehlt. Ein zweites, dupliziertes Browserfenster kann dieselbe angefangene Prüfung ein zweites Mal buchen (Randfall, nicht behoben).
+- BR7: 9 Schnappschüsse in `schnappschuss.jsdom.test.tsx` (Einzelfrage) sind rot, auch ohne BR7 (geänderte Fragen). Für KX2.
+- BR7, für BR8: `mess_simulation.mjs` zieht Prüfung 4 bis 6 mit (papier, korrektur, werte); Ablauf in `funde/BR7.md`. Zwischen Papier und Auswertung kein `hoch.sh`, sonst ändert sich die Ziehung.

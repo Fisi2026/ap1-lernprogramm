@@ -24,7 +24,7 @@ function gespeichert(): Record<string, unknown> | null {
   return roh ? (JSON.parse(roh) as Record<string, unknown>) : null;
 }
 
-beforeEach(() => { localStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben");  /* N22: ohne Adresse öffnet die App die Startseite */ });
+beforeEach(() => { localStorage.clear(); sessionStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben");  /* N22: ohne Adresse öffnet die App die Startseite */ });
 
 async function zurSimulation(nutzer: ReturnType<typeof userEvent.setup>) {
   await nutzer.click(screen.getByRole("button", { name: "Prüfungssimulation" }));
@@ -297,6 +297,48 @@ describe("Die Abgabe und die Auswertung", () => {
     expect(screen.getByText(/Ergebnis je Aufgabe/)).toBeTruthy();
     expect((gespeichert()!.simHistorie as unknown[]).length).toBe(1);
     vi.useRealTimers();
+  });
+});
+
+describe("Neuladen und Bereichswechsel (BR7)", () => {
+  async function unterbrochen() {
+    const nutzer = userEvent.setup();
+    render(<App />);
+    await starte(nutzer);
+    await nutzer.click(navKnoepfe()[4]!);
+    cleanup();   // wie Neuladen: Der Schirm ist weg, die Ablage des Tabs bleibt
+    history.replaceState(null, "", "#sim");
+    render(<App />);
+    return nutzer;
+  }
+  it("bietet die angefangene Prüfung an und macht an derselben Frage weiter", async () => {
+    const nutzer = await unterbrochen();
+    expect(screen.queryByLabelText("Restzeit")).toBeNull();
+    await nutzer.click(screen.getByRole("button", { name: "Weitermachen" }));
+    expect(screen.getByText(/^Frage 5 \/ \d+$/)).toBeTruthy();
+    expect(screen.getByLabelText("Restzeit").textContent).toMatch(/^\d\d:\d\d$/);
+  });
+  it("zeigt sofort die echte Restzeit, nicht die volle Dauer", async () => {
+    const nutzer = await unterbrochen();
+    const l = JSON.parse(sessionStorage.getItem("fisi_ap1_simlauf")!) as { startTs: number; dauerMin: number };
+    sessionStorage.setItem("fisi_ap1_simlauf", JSON.stringify({ ...l, startTs: Date.now() - (l.dauerMin - 3) * 60_000 }));
+    await nutzer.click(screen.getByRole("button", { name: "Weitermachen" }));
+    expect(screen.getByLabelText("Restzeit").textContent).toMatch(/^(3:00|2:5\d)$/);
+  });
+  it("Verwerfen räumt sie weg und schreibt nichts in den Verlauf", async () => {
+    const nutzer = await unterbrochen();
+    await nutzer.click(screen.getByRole("button", { name: "Verwerfen" }));
+    expect(screen.queryByRole("button", { name: "Weitermachen" })).toBeNull();
+    expect(sessionStorage.length).toBe(0);
+    expect((gespeichert()?.simHistorie as unknown[] | undefined) ?? []).toHaveLength(0);
+  });
+  it("nach der Abgabe wird nichts mehr angeboten", async () => {
+    const nutzer = await unterbrochen();
+    await nutzer.click(screen.getByRole("button", { name: "Weitermachen" }));
+    await nutzer.click(screen.getByRole("button", { name: "Abgeben" }));
+    cleanup();
+    render(<App />);
+    expect(screen.queryByRole("button", { name: "Weitermachen" })).toBeNull();
   });
 });
 

@@ -12,7 +12,8 @@
    ⚠️ DIE UHR LAEUFT NACH DER WANDUHR, nicht nach gezaehlten Ticks: ein
       gedrosselter Hintergrund-Tab wuerde die Pruefungszeit sonst verlaengern.
       Dieselbe Begruendung steht in app_sim.js (R3).
-   ⚠️ Der Lauf lebt NUR im Schirm. Nur was bleiben soll, geht in den Lernstand:
+   ⚠️ Der Lauf lebt im Schirm; eine Kopie fuer Neuladen und Bereichswechsel haelt `kern/simmerker.ts` (nur dieser
+      Tab, BR7). Nur was bleiben soll, geht in den Lernstand:
       die gewaehlte Fragenzahl, das Wiederholungs-Gedaechtnis, die Historie und
       die falsch beantworteten Fragen (Fehler-Deck).
    ============================================================================ */
@@ -43,6 +44,7 @@ import {
 } from "@/kern/simablauf";
 import { uhrzeit } from "./uhrzeit";
 import { neuerMischer } from "@/kern/anzeige";
+import { beantwortet, liesLauf, merkeLauf, vergissLauf } from "@/kern/simmerker";
 import { MischKontext } from "@/fragetypen/mischung";
 
 export function Simulation({ lernstand, pool }: {
@@ -69,6 +71,16 @@ export function Simulation({ lernstand, pool }: {
   /* N47 A: EIN Mischer je Pruefung – die Eingabe wird je Blaettern neu eingehaengt
      (`key: lauf.idx`), die Reihenfolge der Optionen muss aber bleiben, auch in der Auswertung. */
   const [mischer, setzeMischer] = useState(() => neuerMischer());
+  /* BR7: Neuladen oder ein anderer Bereich warf die Pruefung ohne Rueckfrage weg. */
+  const [angefangen, setzeAngefangen] = useState(() => liesLauf(Date.now()));
+  useEffect(() => { if (lauf) merkeLauf(lauf); }, [lauf]);
+  function setzeFort() {
+    const l = liesLauf(Date.now());   // neu lesen: Die Zeit kann inzwischen um sein
+    setzeAngefangen(null);
+    if (!l) return;
+    schritt({ art: "gestartet", lauf: l });
+    schritt({ art: "tick", jetzt: Date.now() });   // sonst stuende bis zum ersten Tick die volle Zeit da
+  }
 
   /* ⛔ Die Abgabe haengt an der Uhr, und die Uhr laeuft in einem Effekt. Damit der
      Effekt nicht bei jeder Antwort neu aufgesetzt wird, liegt die Abgabe in einem
@@ -82,6 +94,7 @@ export function Simulation({ lernstand, pool }: {
     if (!b) return;
     lernstand.aendere((s) => ({ ...s, simAnzahl: b.n, simUsedIds: b.benutzt }));
     setzeMischer(neuerMischer());
+    setzeAngefangen(null);
     schritt({ art: "gestartet", lauf: b.lauf });
   }
 
@@ -89,6 +102,7 @@ export function Simulation({ lernstand, pool }: {
     if (!lauf) return;
     const a = werteAus(lauf, restSek);
     lernstand.aendere((s) => verbucheSimulation(s, a.fragen, a.teil, a.erg, a.zeitSek, Date.now(), {}, a.antworten));
+    vergissLauf();
     schritt({ art: "abgegeben", auswertung: a });
   }
   const abgabeDerUhr = useEffectEvent(abgeben);
@@ -148,19 +162,24 @@ export function Simulation({ lernstand, pool }: {
     <Startschirm
       stand={stand} anzahl={anzahl} setAnzahl={(n) => schritt({ art: "anzahl", anzahl: n })}
       vorschau={vorschau} aufStart={starte}
+      angefangen={angefangen} aufWeiter={setzeFort} aufVerwerfen={() => { vergissLauf(); setzeAngefangen(null); }}
     />
   );
 }
 
 /* ------------------------------------------------------------------ Start */
 function Startschirm({
-  stand, anzahl, setAnzahl, vorschau, aufStart,
+  stand, anzahl, setAnzahl, vorschau, aufStart, angefangen, aufWeiter, aufVerwerfen,
 }: {
   stand: Lernstand;
   anzahl: number;
   setAnzahl: (n: number) => void;
   vorschau: number[];
   aufStart: () => void;
+  /** BR7: eine Pruefung aus diesem Tab, die noch laeuft. */
+  angefangen: Lauf | null;
+  aufWeiter: () => void;
+  aufVerwerfen: () => void;
 }) {
   const historie = stand.simHistorie || [];
   const dauer = stand.simDauerMin > 0
@@ -169,6 +188,19 @@ function Startschirm({
   return (
     <div className="min-h-0 overflow-auto px-6 pt-4 pb-6">
       <div className="flex flex-col gap-4">
+        {angefangen && (
+          <Card className="gap-3 px-5 py-4">
+            <p className="text-[0.9375rem] leading-relaxed">
+              <b>Du hast eine Prüfung angefangen.</b> {beantwortet(angefangen)} von {angefangen.fragen.length} Fragen sind
+              beantwortet. Die Uhr läuft weiter bis {new Date(angefangen.startTs + angefangen.dauerMin * 60_000)
+                .toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Button onClick={aufWeiter}>Weitermachen</Button>
+              <Button variant="outline" onClick={aufVerwerfen}>Verwerfen</Button>
+            </div>
+          </Card>
+        )}
         <Card className="px-5 py-4">
           <p className="max-w-[80ch] text-[0.9375rem] leading-relaxed">
             Vier Aufgaben, 100 Punkte, eine Zeit. Die Fragen kommen einzeln aus dem Pool, dazu höchstens eine
