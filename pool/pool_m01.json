@@ -6751,6 +6751,877 @@
     }
   },
   {
+    "id": "M01-900",
+    "pruefungsteil": "AP1",
+    "modul": "M01",
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "netzplan",
+    "schwierigkeit": 3,
+    "frage": "Für eine neue Telefonanlage ist die Vorwärtsrechnung schon erledigt (Dauer in Tagen). Rechne rückwärts und ergänze SAZ und SEZ jedes Vorgangs.",
+    "vorgaenge": [
+      {
+        "id": "A",
+        "name": "Bestand aufnehmen",
+        "dauer": 2,
+        "vorgaenger": []
+      },
+      {
+        "id": "B",
+        "name": "Anlage auswählen",
+        "dauer": 3,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "C",
+        "name": "Netz vorbereiten",
+        "dauer": 5,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "D",
+        "name": "Anlage installieren",
+        "dauer": 2,
+        "vorgaenger": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": "E",
+        "name": "Testanrufe",
+        "dauer": 1,
+        "vorgaenger": [
+          "D"
+        ]
+      }
+    ],
+    "gegeben": {
+      "A": {
+        "faz": 0,
+        "fez": 2
+      },
+      "B": {
+        "faz": 2,
+        "fez": 5
+      },
+      "C": {
+        "faz": 2,
+        "fez": 7
+      },
+      "D": {
+        "faz": 7,
+        "fez": 9
+      },
+      "E": {
+        "faz": 9,
+        "fez": 10
+      }
+    },
+    "abfrage": {
+      "felder": [
+        "saz",
+        "sez"
+      ]
+    },
+    "gewichte": {
+      "vorgangSonst": 1
+    },
+    "erklaerungKurz": "Rückwärts gilt SAZ = SEZ − Dauer. B darf bis Tag 7 fertig werden und spätestens bei 4 beginnen, alle anderen Vorgänge haben keinen Spielraum.",
+    "erklaerungLang": "Die Rückwärtsrechnung beginnt beim letzten Vorgang mit der Projektdauer.\n• E: SEZ = 10, SAZ = 10 − 1 = 9. D: SEZ = 9, SAZ = 9 − 2 = 7.\n• B und C müssen fertig sein, wenn D spätestens beginnt: SEZ = 7. Daraus folgt für B: SAZ = 7 − 3 = 4, für C: SAZ = 7 − 5 = 2.\n• A hat zwei Nachfolger. Es zählt der kleinere SAZ, also 2 (C): SEZ = 2, SAZ = 0.\n• Typischer Fehler: bei A den größeren SAZ nehmen (4 von B). Dann käme C zu spät.\nMerke: Vorwärts zählt das größte FEZ, rückwärts das kleinste SAZ.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Netzplan"
+    },
+    "wissenspunkt": {
+      "id": "M01-netzplan-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-901",
+    "pruefungsteil": "AP1",
+    "modul": "M01",
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "netzplan",
+    "schwierigkeit": 4,
+    "frage": "Für den Start eines Webshops liegt der Netzplan vor (Dauer in Tagen). Berechne Gesamtpuffer und freien Puffer jedes Vorgangs.",
+    "vorgaenge": [
+      {
+        "id": "A",
+        "name": "Umfang festlegen",
+        "dauer": 2,
+        "vorgaenger": []
+      },
+      {
+        "id": "B",
+        "name": "Artikel fotografieren",
+        "dauer": 3,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "C",
+        "name": "Bilder bearbeiten",
+        "dauer": 2,
+        "vorgaenger": [
+          "B"
+        ]
+      },
+      {
+        "id": "D",
+        "name": "Shop programmieren",
+        "dauer": 8,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "E",
+        "name": "Rechtstexte prüfen",
+        "dauer": 4,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "F",
+        "name": "Shop freischalten",
+        "dauer": 1,
+        "vorgaenger": [
+          "C",
+          "D",
+          "E"
+        ]
+      }
+    ],
+    "gegeben": {
+      "A": {
+        "faz": 0,
+        "fez": 2,
+        "saz": 0,
+        "sez": 2
+      },
+      "B": {
+        "faz": 2,
+        "fez": 5,
+        "saz": 5,
+        "sez": 8
+      },
+      "C": {
+        "faz": 5,
+        "fez": 7,
+        "saz": 8,
+        "sez": 10
+      },
+      "D": {
+        "faz": 2,
+        "fez": 10,
+        "saz": 2,
+        "sez": 10
+      },
+      "E": {
+        "faz": 2,
+        "fez": 6,
+        "saz": 6,
+        "sez": 10
+      },
+      "F": {
+        "faz": 10,
+        "fez": 11,
+        "saz": 10,
+        "sez": 11
+      }
+    },
+    "abfrage": {
+      "felder": [
+        "gp",
+        "fp"
+      ]
+    },
+    "gewichte": {
+      "gesamt": 6
+    },
+    "erklaerungKurz": "B hat 3 Tage Gesamtpuffer, aber 0 Tage freien Puffer, weil C direkt anschließt. C hat 3 und 3, E hat 4 und 4, alle anderen haben 0.",
+    "erklaerungLang": "Gesamtpuffer (GP) und freier Puffer (FP) sind hier bei einem Vorgang verschieden.\n• GP = SAZ − FAZ: B 5 − 2 = 3, C 8 − 5 = 3, E 6 − 2 = 4; A, D und F haben 0.\n• FP = kleinstes FAZ der Nachfolger − eigenes FEZ: B 5 − 5 = 0, C 10 − 7 = 3, E 10 − 6 = 4.\n• B darf sich also um 3 Tage verschieben, ohne das Projektende zu gefährden, verschiebt dabei aber C.\n• B und C teilen sich diese 3 Tage: Verbraucht B sie, bleibt für C nichts übrig.\nMerke: Der Gesamtpuffer schützt das Projektende, der freie Puffer den nächsten Vorgang.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
+    },
+    "wissenspunkt": {
+      "id": "M01-puffer",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-902",
+    "pruefungsteil": "AP1",
+    "modul": "M01",
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "netzplan",
+    "schwierigkeit": 3,
+    "frage": "Eine Außenstelle bekommt einen Internetanschluss und neue Rechner (Dauer in Tagen). Drei Vorgänge können sofort beginnen. Berechne FAZ und FEZ, kreuze den kritischen Pfad an und nenne die Projektdauer.",
+    "vorgaenge": [
+      {
+        "id": "A",
+        "name": "Internet schalten",
+        "dauer": 10,
+        "vorgaenger": []
+      },
+      {
+        "id": "B",
+        "name": "Router konfigurieren",
+        "dauer": 2,
+        "vorgaenger": []
+      },
+      {
+        "id": "C",
+        "name": "Rechner vorbereiten",
+        "dauer": 4,
+        "vorgaenger": []
+      },
+      {
+        "id": "D",
+        "name": "Router anschließen",
+        "dauer": 1,
+        "vorgaenger": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": "E",
+        "name": "Rechner aufstellen",
+        "dauer": 2,
+        "vorgaenger": [
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": "F",
+        "name": "Abnahme",
+        "dauer": 1,
+        "vorgaenger": [
+          "E"
+        ]
+      }
+    ],
+    "abfrage": {
+      "felder": [
+        "faz",
+        "fez"
+      ],
+      "kritischerPfad": true,
+      "projektdauer": true
+    },
+    "gewichte": {
+      "vorgangSonst": 1,
+      "kritischerPfad": 1,
+      "projektdauer": 1
+    },
+    "erklaerungKurz": "A, B und C beginnen bei 0. D wartet auf A (10), E auf D (11). Kritisch ist A–D–E–F mit 14 Tagen.",
+    "erklaerungLang": "Ein Netzplan darf mehrere Startvorgänge haben; jeder beginnt mit FAZ = 0.\n• A 0–10, B 0–2, C 0–4.\n• D wartet auf A und B: größtes FEZ ist 10, also 10–11.\n• E wartet auf C (4) und D (11), also 11–13; F folgt 13–14.\n• Der längste Weg ist A–D–E–F: 10 + 1 + 2 + 1 = 14 Tage.\n• Typischer Fehler: B und C hintereinander nach A einplanen, obwohl sie keinen Vorgänger haben.\nMerke: Ohne Vorgänger beginnt ein Vorgang bei 0.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Netzplan"
+    },
+    "wissenspunkt": {
+      "id": "M01-netzplan-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-903",
+    "pruefungsteil": "AP1",
+    "modul": "M01",
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "netzplan",
+    "schwierigkeit": 4,
+    "frage": "In einem Kassenprojekt verzögert sich die Lieferung: Vorgang C dauert 6 statt 3 Tage. Die neue Dauer ist schon eingetragen, vorher war das Projekt mit 10 Tagen geplant. Berechne FAZ, FEZ und Gesamtpuffer, kreuze den neuen kritischen Pfad an und nenne die neue Projektdauer.",
+    "vorgaenge": [
+      {
+        "id": "A",
+        "name": "Planung",
+        "dauer": 2,
+        "vorgaenger": []
+      },
+      {
+        "id": "B",
+        "name": "Programm anpassen",
+        "dauer": 4,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "C",
+        "name": "Geräte beschaffen",
+        "dauer": 6,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "D",
+        "name": "Programm testen",
+        "dauer": 3,
+        "vorgaenger": [
+          "B"
+        ]
+      },
+      {
+        "id": "E",
+        "name": "Geräte einrichten",
+        "dauer": 2,
+        "vorgaenger": [
+          "C"
+        ]
+      },
+      {
+        "id": "F",
+        "name": "Übergabe",
+        "dauer": 1,
+        "vorgaenger": [
+          "D",
+          "E"
+        ]
+      }
+    ],
+    "abfrage": {
+      "felder": [
+        "faz",
+        "fez",
+        "gp"
+      ],
+      "kritischerPfad": true,
+      "projektdauer": true
+    },
+    "gewichte": {
+      "vorgangSonst": 1,
+      "kritischerPfad": 1,
+      "projektdauer": 1
+    },
+    "erklaerungKurz": "Neu ist A–C–E–F kritisch, die Projektdauer steigt von 10 auf 11 Tage. B und D haben jetzt 1 Tag Gesamtpuffer.",
+    "erklaerungLang": "Eine Verzögerung verlängert das Projekt nur um den Teil, den der Puffer nicht auffängt.\n• Vorwärts: A 0–2, B 2–6, D 6–9, C 2–8, E 8–10, F 10–11.\n• Vorher endete der Weg über C und E schon bei 7, der Weg über B und D bei 9. C hatte also 2 Tage Puffer.\n• Von 3 Tagen Verzögerung fängt der Puffer 2 auf, 1 Tag bleibt: 10 + 1 = 11 Tage.\n• Der kritische Pfad wechselt zu A–C–E–F; B und D haben nun 1 Tag Gesamtpuffer.\n• Typischer Fehler: die 3 Tage einfach addieren und 13 Tage nennen.\nMerke: Nach jeder Änderung den kritischen Pfad neu bestimmen.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Netzplan"
+    },
+    "wissenspunkt": {
+      "id": "M01-netzplan-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-904",
+    "pruefungsteil": "AP1",
+    "modul": "M01",
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "netzplan",
+    "schwierigkeit": 4,
+    "frage": "Ein Unternehmen zieht am Samstag auf einen neuen Mailserver um (Dauer in Stunden). Fülle alle Felder der Vorgangsknoten aus und kreuze den kritischen Pfad an.",
+    "vorgaenge": [
+      {
+        "id": "A",
+        "name": "Alten Server sperren",
+        "dauer": 1,
+        "vorgaenger": []
+      },
+      {
+        "id": "B",
+        "name": "Postfächer kopieren",
+        "dauer": 7,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "C",
+        "name": "Neue Konten anlegen",
+        "dauer": 2,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "D",
+        "name": "Handys umstellen",
+        "dauer": 3,
+        "vorgaenger": [
+          "C"
+        ]
+      },
+      {
+        "id": "E",
+        "name": "Funktionstest",
+        "dauer": 2,
+        "vorgaenger": [
+          "B",
+          "D"
+        ]
+      }
+    ],
+    "abfrage": {
+      "felder": [
+        "faz",
+        "fez",
+        "saz",
+        "sez",
+        "gp",
+        "fp"
+      ],
+      "kritischerPfad": true
+    },
+    "gewichte": {
+      "vorgangSonst": 2,
+      "kritischerPfad": 1
+    },
+    "erklaerungKurz": "Kritisch ist A–B–E mit 10 Stunden. C hat 2 Stunden Gesamtpuffer und 0 freien Puffer, D hat 2 und 2.",
+    "erklaerungLang": "Vollständiger Netzplan: vorwärts, rückwärts, dann die Puffer.\n• Vorwärts: A 0–1, B 1–8, C 1–3, D 3–6, E 8–10; E wartet auf B (8), nicht auf D (6).\n• Rückwärts: E 8–10, B 1–8, D 5–8, C 3–5, A 0–1; bei A zählt der kleinere SAZ, also 1 von B.\n• Gesamtpuffer: C 3 − 1 = 2, D 5 − 3 = 2, sonst 0.\n• Freier Puffer: C 3 − 3 = 0, weil D sofort folgt; D 8 − 6 = 2.\nMerke: Hängen zwei Vorgänge mit Puffer hintereinander, hat oft nur der letzte freien Puffer.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Netzplan"
+    },
+    "wissenspunkt": {
+      "id": "M01-netzplan-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-905",
+    "pruefungsteil": "AP1",
+    "modul": "M01",
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "gantt",
+    "schwierigkeit": 2,
+    "frage": "Ein Büro wird renoviert und neu eingerichtet. Das Streichen und die Möbelbestellung beginnen beide an Tag 1. Trage Start- und Endtag jedes Vorgangs in den Balkenplan ein (ein Nachfolger beginnt am Tag nach dem Ende seiner Vorgänger).",
+    "zeitachse": {
+      "von": 1,
+      "bis": 12,
+      "einheit": "Tag"
+    },
+    "vorgaenge": [
+      {
+        "id": "A",
+        "name": "Räume streichen",
+        "dauer": 3,
+        "vorgaenger": []
+      },
+      {
+        "id": "B",
+        "name": "Möbel bestellen und liefern",
+        "dauer": 6,
+        "vorgaenger": []
+      },
+      {
+        "id": "C",
+        "name": "Kabel verlegen",
+        "dauer": 2,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "D",
+        "name": "Möbel aufbauen",
+        "dauer": 2,
+        "vorgaenger": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": "E",
+        "name": "Rechner aufstellen",
+        "dauer": 1,
+        "vorgaenger": [
+          "D"
+        ]
+      }
+    ],
+    "abfrage": {
+      "balken": true
+    },
+    "gewichte": {
+      "balken": 1
+    },
+    "erklaerungKurz": "A: Tag 1 bis 3, B: 1 bis 6, C: 4 bis 5, D: 7 bis 8, E: 9. D wartet auf die Möbel (Ende Tag 6), nicht auf die Kabel (Ende Tag 5).",
+    "erklaerungLang": "Vorgänge ohne Vorgänger starten beide an Tag 1.\n• A läuft Tag 1–3, B Tag 1–6.\n• C folgt auf A: Tag 4–5.\n• D braucht Möbel und Kabel. Das spätere Ende ist Tag 6, also läuft D Tag 7–8.\n• E folgt an Tag 9.\n• Typischer Fehler: als Ende Start + Dauer rechnen. Richtig ist Start + Dauer − 1, weil der Starttag mitzählt.\nMerke: Was voneinander unabhängig ist, darf gleichzeitig laufen.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Netzplan"
+    },
+    "wissenspunkt": {
+      "id": "M01-netzplan-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-906",
+    "pruefungsteil": "AP1",
+    "modul": "M01",
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "gantt",
+    "schwierigkeit": 3,
+    "frage": "Ein neues Programm wird verteilt. Zuerst entsteht die Testumgebung. Danach werden gleichzeitig das Installationspaket erstellt und die Anleitung geschrieben. Mit dem fertigen Paket testet eine Pilotgruppe. Die Schulung braucht die Anleitung und den abgeschlossenen Pilottest, zuletzt wird das Programm an alle verteilt. Kreuze die direkten Vorgänger an und trage Start- und Endtag ein (Tag 1 = Projektbeginn, ein Nachfolger beginnt am Tag nach dem Ende seiner Vorgänger).",
+    "zeitachse": {
+      "von": 1,
+      "bis": 14,
+      "einheit": "Tag"
+    },
+    "vorgaenge": [
+      {
+        "id": "A",
+        "name": "Testumgebung aufbauen",
+        "dauer": 2,
+        "vorgaenger": []
+      },
+      {
+        "id": "B",
+        "name": "Paket erstellen",
+        "dauer": 3,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "C",
+        "name": "Anleitung schreiben",
+        "dauer": 4,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "D",
+        "name": "Pilotgruppe testet",
+        "dauer": 3,
+        "vorgaenger": [
+          "B"
+        ]
+      },
+      {
+        "id": "E",
+        "name": "Schulung",
+        "dauer": 2,
+        "vorgaenger": [
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": "F",
+        "name": "Programm verteilen",
+        "dauer": 1,
+        "vorgaenger": [
+          "E"
+        ]
+      }
+    ],
+    "abfrage": {
+      "balken": true,
+      "abhaengigkeiten": true
+    },
+    "gewichte": {
+      "balken": 1,
+      "abhaengigkeit": 0.5
+    },
+    "erklaerungKurz": "B und C folgen auf A, D auf B, E auf C und D, F auf E. Die Schulung beginnt an Tag 9, weil der Pilottest bis Tag 8 dauert.",
+    "erklaerungLang": "Die Signalwörter im Text nennen die Abhängigkeiten: „danach“, „mit dem fertigen Paket“, „braucht“, „zuletzt“.\n• A läuft Tag 1–2. B (Tag 3–5) und C (Tag 3–6) starten gleichzeitig.\n• D hängt nur am Paket: Tag 6–8.\n• E wartet auf C (Ende Tag 6) und D (Ende Tag 8), also Tag 9–10; F folgt an Tag 11.\n• Typischer Fehler: bei E auch B ankreuzen. B ist nur über D verbunden, also kein direkter Vorgänger.\nMerke: Direkter Vorgänger ist nur, worauf ein Vorgang unmittelbar wartet.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Netzplan"
+    },
+    "wissenspunkt": {
+      "id": "M01-netzplan-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-907",
+    "pruefungsteil": "AP1",
+    "modul": "M01",
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "gantt",
+    "schwierigkeit": 3,
+    "frage": "Beim Tausch der Kassen kommt die Lieferung später: Vorgang B dauert 6 statt 4 Tage, die neue Dauer ist schon eingetragen. Bisher sollte die Freigabe an Tag 11 stattfinden. Trage den neuen Balkenplan ein und erkenne daran, ob sich die Freigabe verschiebt (Tag 1 = Projektbeginn, ein Nachfolger beginnt am Tag nach dem Ende seiner Vorgänger).",
+    "zeitachse": {
+      "von": 1,
+      "bis": 14,
+      "einheit": "Tag"
+    },
+    "vorgaenge": [
+      {
+        "id": "A",
+        "name": "Bedarf klären",
+        "dauer": 2,
+        "vorgaenger": []
+      },
+      {
+        "id": "B",
+        "name": "Kassen liefern",
+        "dauer": 6,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "C",
+        "name": "Kassenprogramm anpassen",
+        "dauer": 5,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "D",
+        "name": "Kassen anschließen",
+        "dauer": 2,
+        "vorgaenger": [
+          "B"
+        ]
+      },
+      {
+        "id": "E",
+        "name": "Programm testen",
+        "dauer": 3,
+        "vorgaenger": [
+          "C"
+        ]
+      },
+      {
+        "id": "F",
+        "name": "Freigabe",
+        "dauer": 1,
+        "vorgaenger": [
+          "D",
+          "E"
+        ]
+      }
+    ],
+    "abfrage": {
+      "balken": true
+    },
+    "gewichte": {
+      "balken": 1
+    },
+    "erklaerungKurz": "B: Tag 3 bis 8, D: 9 bis 10, C: 3 bis 7, E: 8 bis 10. Die Freigabe bleibt an Tag 11, der Puffer von 2 Tagen ist aufgebraucht.",
+    "erklaerungLang": "Ob sich das Projektende verschiebt, zeigt erst der neu gezeichnete Plan.\n• A läuft Tag 1–2, danach starten B (Tag 3–8) und C (Tag 3–7).\n• D folgt auf B: Tag 9–10. E folgt auf C: Tag 8–10.\n• F wartet auf D und E, die beide an Tag 10 enden, und bleibt an Tag 11.\n• Vorher endete D schon an Tag 8. Diese 2 Tage Puffer sind jetzt verbraucht; jeder weitere Tag verschiebt die Freigabe.\n• Typischer Fehler: die 2 Tage einfach zum Ende addieren und Tag 13 nennen.\nMerke: Eine Verzögerung wirkt erst, wenn der Puffer aufgebraucht ist.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Netzplan"
+    },
+    "wissenspunkt": {
+      "id": "M01-netzplan-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-908",
+    "pruefungsteil": "AP1",
+    "modul": "M01",
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "gantt",
+    "schwierigkeit": 3,
+    "frage": "Eine Praxis bekommt eine neue Internetseite. Die Anforderungen sind schon eingezeichnet. Ergänze die übrigen Vorgänge mit Start- und Endwoche (Woche 1 = Projektbeginn, ein Nachfolger beginnt in der Woche nach dem Ende seiner Vorgänger).",
+    "zeitachse": {
+      "von": 1,
+      "bis": 16,
+      "einheit": "Woche"
+    },
+    "vorgaenge": [
+      {
+        "id": "A",
+        "name": "Anforderungen",
+        "dauer": 2,
+        "vorgaenger": []
+      },
+      {
+        "id": "B",
+        "name": "Texte schreiben",
+        "dauer": 4,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "C",
+        "name": "Gestaltung entwerfen",
+        "dauer": 3,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "id": "D",
+        "name": "Seite programmieren",
+        "dauer": 5,
+        "vorgaenger": [
+          "C"
+        ]
+      },
+      {
+        "id": "E",
+        "name": "Texte freigeben",
+        "dauer": 1,
+        "vorgaenger": [
+          "B"
+        ]
+      },
+      {
+        "id": "F",
+        "name": "Inhalte einbauen",
+        "dauer": 2,
+        "vorgaenger": [
+          "D",
+          "E"
+        ]
+      },
+      {
+        "id": "G",
+        "name": "Abnahme",
+        "dauer": 1,
+        "vorgaenger": [
+          "F"
+        ]
+      }
+    ],
+    "gegeben": [
+      "A"
+    ],
+    "abfrage": {
+      "balken": true
+    },
+    "gewichte": {
+      "balken": 1
+    },
+    "erklaerungKurz": "B: Woche 3 bis 6, C: 3 bis 5, D: 6 bis 10, E: 7, F: 11 bis 12, G: 13. F wartet auf die Programmierung, nicht auf die Texte.",
+    "erklaerungLang": "Zwei Zweige laufen nebeneinander und treffen sich bei F.\n• Zweig 1: B Woche 3–6, danach E in Woche 7.\n• Zweig 2: C Woche 3–5, danach D Woche 6–10.\n• F braucht beide Zweige: Das spätere Ende ist Woche 10, also läuft F Woche 11–12, G folgt in Woche 13.\n• Die Texte sind 3 Wochen früher fertig als nötig, dieser Zweig hat also Puffer.\n• Typischer Fehler: E erst nach D einplanen, obwohl E nur an B hängt.\nMerke: Jeden Zweig einzeln durchrechnen, dann das spätere Ende nehmen.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Netzplan"
+    },
+    "wissenspunkt": {
+      "id": "M01-netzplan-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-909",
+    "pruefungsteil": "AP1",
+    "modul": "M01",
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "gantt",
+    "schwierigkeit": 4,
+    "frage": "Ein Datenbankserver wird in einer Nacht ersetzt. Die Datensicherung und der Start des neuen Servers beginnen gleichzeitig. Die Daten werden übertragen, sobald beides erledigt ist. Die Benutzerrechte lassen sich einrichten, sobald der neue Server läuft. Nach Übertragung und Rechten folgt der Funktionstest, danach die Freigabe. Kreuze die direkten Vorgänger an und trage Start- und Endstunde ein (Stunde 1 = Beginn, ein Nachfolger beginnt in der Stunde nach dem Ende seiner Vorgänger).",
+    "zeitachse": {
+      "von": 1,
+      "bis": 12,
+      "einheit": "Stunde"
+    },
+    "vorgaenge": [
+      {
+        "id": "A",
+        "name": "Datensicherung",
+        "dauer": 3,
+        "vorgaenger": []
+      },
+      {
+        "id": "B",
+        "name": "Neuen Server starten",
+        "dauer": 1,
+        "vorgaenger": []
+      },
+      {
+        "id": "C",
+        "name": "Daten übertragen",
+        "dauer": 4,
+        "vorgaenger": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": "D",
+        "name": "Benutzerrechte einrichten",
+        "dauer": 2,
+        "vorgaenger": [
+          "B"
+        ]
+      },
+      {
+        "id": "E",
+        "name": "Funktionstest",
+        "dauer": 2,
+        "vorgaenger": [
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": "F",
+        "name": "Freigabe",
+        "dauer": 1,
+        "vorgaenger": [
+          "E"
+        ]
+      }
+    ],
+    "abfrage": {
+      "balken": true,
+      "abhaengigkeiten": true
+    },
+    "gewichte": {
+      "balken": 1,
+      "abhaengigkeit": 0.5
+    },
+    "erklaerungKurz": "C folgt auf A und B, D nur auf B, E auf C und D, F auf E. Der Funktionstest läuft in den Stunden 8 bis 9, die Freigabe in Stunde 10.",
+    "erklaerungLang": "Zuerst die Abhängigkeiten aus dem Text lesen, dann die Balken eintragen.\n• A (Stunde 1–3) und B (Stunde 1) haben keinen Vorgänger.\n• C braucht Sicherung und Server, also Stunde 4–7.\n• D braucht nur den Server und läuft schon in Stunde 2–3.\n• E wartet auf C (Ende Stunde 7) und D (Ende Stunde 3): Stunde 8–9; F folgt in Stunde 10.\n• Typischer Fehler: D erst nach A einplanen. Die Rechte hängen nicht an der Sicherung.\nMerke: Nicht jeder Vorgang wartet auf alle früheren.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Netzplan"
+    },
+    "wissenspunkt": {
+      "id": "M01-netzplan-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
     "id": "M01-950",
     "pruefungsteil": "AP1",
     "wichtigkeit": {

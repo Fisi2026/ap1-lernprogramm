@@ -11,3 +11,5 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - X08 für A3/HA1: Die Lupe (`fragetypen/Bildflaeche.tsx`) füllt nur 92 % der Bildschirmbreite, auf 390 px wächst ein Bild also kaum; 34 Bilder haben dort Schrift unter 8 px. Lösung etwa: Mindestbreite im Zoom und seitlich schieben.
 - N1: 10 neue Fragen: `verweis.bestand.test.ts` jetzt 1689 und 1750 (statt 1664 und 1725, ZF1 eingerechnet); erzeugte Dateien neu bauen (`fragen-ids.ts`), Pool-Sollwerte nachziehen.
 - ZF1 (gemessen in N1): `neu/src/daten/schema.deckung.test.ts` ist schon ohne N1 rot, 133 statt 129 bekannte Abweichungen; es sind 5 neue und 1 entfallener Eintrag „platzhalter aufloesbar“. Liste nach dem Lesen nachziehen.
+- RT2: `neu/src/fragetypen/GanttEingabe.tsx` Zeile 171: „Tag 1 = Projektstart“ steht fest im Text, auch wenn die Achse in Wochen oder Stunden läuft (M01-908, M01-909). Die `einheit` einsetzen, mit rotem Test.
+- RT1/RT2: 10 neue Fragen: `verweis.bestand.test.ts` jetzt 1699 und 1760 (vor dem Eintragen messen), erzeugte Dateien neu bauen, Pool-Sollwerte nachziehen.
