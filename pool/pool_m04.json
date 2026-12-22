@@ -88,7 +88,7 @@
     "thema": "Subnetting",
     "gebiet": "A3",
     "typ": "mc",
-    "schwierigkeit": 4,
+    "schwierigkeit": 2,
     "frage": "Sie haben das Netz 192.168.20.0/24 in vier /26-Subnetze aufgeteilt. Zu welchem Subnetz gehört der Host 192.168.20.135?",
     "optionen": [
       "192.168.20.128/26",
@@ -123,7 +123,7 @@
     "thema": "DHCP & Netzwerkdienste",
     "gebiet": "A3",
     "typ": "dropdown",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Der DHCP-DORA-Ablauf besteht aus vier Schritten: 1. ___ — Client sendet Broadcast-Anfrage. 2. ___ — Server antwortet mit IP-Angebot. 3. Request — Client bestätigt. 4. ___ — Server bestätigt endgültig.",
     "luecken": [
       {
@@ -290,7 +290,7 @@
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
     "typ": "zuordnung",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "paare": [
       [
         "ping 8.8.8.8",
@@ -674,7 +674,7 @@
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
     "typ": "mc",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Welche Schleife wird garantiert mindestens einmal durchlaufen, auch wenn die Bedingung zu Beginn falsch ist?",
     "optionen": [
       "do-while (fußgesteuert)",
@@ -1093,7 +1093,7 @@
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
     "typ": "mc",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Was ist der Unterschied zwischen einer PROZEDUR und einer FUNKTION?",
     "optionen": [
       "Prozedur: kein Rückgabewert (void); Funktion: gibt einen Wert zurück",
@@ -2223,7 +2223,7 @@
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
     "typ": "fehlersuche",
-    "schwierigkeit": 4,
+    "schwierigkeit": 3,
     "frage": "Die Funktion soll den Durchschnitt der Messwerte berechnen und bei leerer Liste 0 zurückgeben. Klicke die Zeile an, die den Fehler enthält.",
     "zeilen": [
       "FUNKTION durchschnitt(werte)",
@@ -2254,7 +2254,7 @@
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
     "typ": "konsole",
-    "schwierigkeit": 4,
+    "schwierigkeit": 3,
     "frage": "Ein Arbeitsplatz erreicht keine Webseiten. Andere Rechner im selben Netz arbeiten normal. Arbeite die Diagnose von innen nach außen ab (Windows).",
     "aufgaben": [
       {
@@ -2303,7 +2303,7 @@
     "thema": "Konsolenbefehle & Fehlersuche",
     "gebiet": "A3",
     "typ": "konsole",
-    "schwierigkeit": 4,
+    "schwierigkeit": 3,
     "frage": "Nach einem Standortwechsel bezieht ein Notebook keine gültige Adresse mehr und zeigt 169.254.x.x. Führe die Behebung durch (Windows).",
     "aufgaben": [
       {
@@ -2415,7 +2415,7 @@
     "thema": "Lizenzen & Urheberrecht",
     "gebiet": "A2",
     "typ": "baukasten",
-    "schwierigkeit": 4,
+    "schwierigkeit": 2,
     "frage": "Vervollständige die Prüflogik für den Lizenzbedarf eines Arbeitsplatzes. Ziehe die passenden Bausteine auf die Stellen 1 bis 3.",
     "geruest": [
       "WENN software.typ = \"OEM\" DANN",
@@ -2958,7 +2958,7 @@
     "thema": "IP-Adressierung",
     "gebiet": "A3",
     "typ": "dropdown",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "IPv6-Adressen sind ___ Bit lang und werden hexadezimal notiert. Eine Link-Local-Adresse beginnt mit ___ und wird automatisch konfiguriert ohne DHCP.",
     "luecken": [
       {
@@ -3000,7 +3000,7 @@
     "thema": "IP-Adressierung",
     "gebiet": "A3",
     "typ": "zuordnung",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "paare": [
       [
         "10.0.0.0/8",
@@ -3169,7 +3169,7 @@
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
     "typ": "mc",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "In einem UML-Klassendiagramm erbt die Klasse \"Notebook\" von der Klasse \"Computer\". Welches Symbol zeigt diese Vererbung?",
     "optionen": [
       "Leere Pfeilspitze (Dreieck) von Notebook zu Computer",
@@ -3204,7 +3204,7 @@
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
     "typ": "dropdown",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "In einem UML-Klassendiagramm gibt es folgende Multiplizitäten: (1) ___ bedeutet genau eine, (2) ___ bedeutet keine oder eine, (3) ___ bedeutet beliebig viele.",
     "luecken": [
       {
@@ -3902,7 +3902,7 @@
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
     "typ": "mc",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Welche Option nennt die vier klassischen Hauptaufgaben eines Betriebssystems korrekt?",
     "optionen": [
       "Prozessverwaltung (CPU), Speicherverwaltung (RAM), Dateiverwaltung (Festplatte), Geräteverwaltung (Drucker, USB)",
@@ -3937,7 +3937,7 @@
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
     "typ": "mc",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "frage": "Ein Windows-Betriebssystem soll auf einer neuen 500-GB-Festplatte installiert werden. In welcher Reihenfolge sind diese Schritte korrekt?",
     "optionen": [
       "1. Partitionieren (Festplatte in Bereiche aufteilen), 2. Formatieren (Dateisystem erstellen), 3. Betriebssystem installieren",
@@ -3972,7 +3972,7 @@
     "thema": "Praxisszenarien",
     "gebiet": "A3",
     "typ": "mc",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "frage": "Die Düvelsbeck Modehandel GmbH plant die Einführung eines neuen ERP-Systems. Der Geschäftsführer erstellt die Anforderungen und beauftragt einen IT-Dienstleister. Welche Dokumente sollten entstehen und in welcher Reihenfolge?",
     "optionen": [
       "1. Lastenheft (von Kunde), 2. Pflichtenheft (von Dienstleister), 3. Implementierung",
@@ -4309,7 +4309,7 @@
     "thema": "Praxisszenarien",
     "gebiet": "A3",
     "typ": "mc",
-    "schwierigkeit": 4,
+    "schwierigkeit": 3,
     "frage": "Die Tiedemann Druckerei GmbH teilt das Netz 172.20.0.0/16 in 8 gleich große Abteilungsnetze. Ein Azubi rechnet: „8 Subnetze, also /16 + 8 = /24.“ Wo liegt der Fehler?",
     "optionen": [
       "Es werden nicht 8, sondern 3 Bits geliehen (2^3 = 8); richtig ist daher /16 + 3 = /19.",
@@ -4414,7 +4414,7 @@
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
     "typ": "mc",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Auf einem Rechner laufen mehrere Programme gleichzeitig. Welche der vier klassischen Hauptaufgaben eines Betriebssystems legt fest, welcher Prozess welchen Bereich des Arbeitsspeichers (RAM, Random Access Memory) bekommt?",
     "optionen": [
       "Die Speicherverwaltung teilt jedem Prozess einen eigenen Bereich des Arbeitsspeichers (RAM) zu",
@@ -4737,7 +4737,7 @@
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
     "typ": "mc",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "frage": "Welches Dokument ist Vertragsbestandteil zwischen Auftraggeber und Auftragnehmer, und wer erstellt es?",
     "optionen": [
       "Das Lastenheft — erstellt vom Auftraggeber (Kunde). Es enthält die Anforderungen und dient als Grundlage für die Angebote der einzelnen Anbieter.",
@@ -4772,7 +4772,7 @@
     "thema": "Lastenheft & Pflichtenheft",
     "gebiet": "A1",
     "typ": "dropdown",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Das ___ beschreibt WAS gefordert ist (Ersteller: ___ ), das ___ beschreibt WIE umgesetzt wird (Ersteller: Auftragnehmer).",
     "luecken": [
       {
@@ -5061,7 +5061,7 @@
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
     "typ": "mc",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "In einem UML-Klassendiagramm steht der Klassenname kursiv und trägt den Zusatz {abstract}. Was folgt daraus für die Verwendung dieser Klasse?",
     "optionen": [
       "Von ihr lassen sich keine Objekte erzeugen; sie dient als Oberklasse",
@@ -5096,7 +5096,7 @@
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
     "typ": "dropdown",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "frage": "Ergänzen Sie die Notation eines UML-Klassendiagramms: Ein Attribut wird als (1) ___ geschrieben. Eine Methode wird als (2) ___ geschrieben. Angaben wie {static, final} heißen (3) ___.",
     "luecken": [
       {
