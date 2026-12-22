@@ -1557,7 +1557,7 @@
       "Falsch: Bei selten gelesenen Archivdaten zählt der Preis je Terabyte – hier ist SATA (oder HDD) wirtschaftlicher."
     ],
     "erklaerungKurz": "NVMe spielt seine Stärke bei vielen parallelen Zugriffen (viele Warteschlangen, hohe IOPS) aus – typisch für Virtualisierungs- und Datenbankserver sowie CAD.",
-    "erklaerungLang": "Der Vorteil von NVMe zeigt sich nur, wenn der Datenträger der Engpass ist.\n• Viele VMs greifen gleichzeitig zu – NVMe bedient sie über viele Warteschlangen mit hohen IOPS.\n• Büro-PC und Archiv lasten den Datenträger kaum aus bzw. zählen den Preis je Terabyte.\n• Ohne M.2- oder PCIe-Steckplatz ist NVMe gar nicht einsetzbar.\nMerke: NVMe dort, wo viele parallele Zugriffe oder große Dateien den Takt vorgeben.",
+    "erklaerungLang": "Der Vorteil von NVMe zeigt sich nur, wenn der Datenträger der Engpass ist.\n• Viele VMs greifen gleichzeitig zu – NVMe bedient sie über viele Warteschlangen mit hohen IOPS.\n• Beim Büro-PC ist der Datenträger kaum ausgelastet, beim Archiv zählt vor allem der Preis je Terabyte.\n• Ohne M.2- oder PCIe-Steckplatz ist NVMe gar nicht einsetzbar.\nMerke: NVMe dort, wo viele parallele Zugriffe oder große Dateien den Takt vorgeben.",
     "wissenspunkt": {
       "id": "M03-massenspeicher",
       "naehe": "kern"
@@ -1685,7 +1685,7 @@
       "Eine SSD ersetzt weder Arbeitsspeicher noch Grafikspeicher – Angebot 1 erfüllt die CAD-Anforderungen nicht."
     ],
     "erklaerungKurz": "Angebot 1 verfehlt die CAD-Anforderungen (RAM, VRAM, SATA), Angebot 2 liegt 250 Euro über dem Budget. Ohne Freigabe wird Angebot 1 gezielt bei RAM und VRAM aufgerüstet – mit Blick auf das Netzteil.",
-    "erklaerungLang": "Erst Anforderungen, dann Budget.\n• Angebot 1 ist bei Arbeitsspeicher, Grafikspeicher und Datenträger zu schwach; Angebot 2 erfüllt alles, kostet aber 250 Euro mehr – das wird begründet zur Freigabe vorgelegt.\n• Bleibt es bei 1.600 Euro, wird Angebot 1 dort aufgerüstet, wo die Engpässe liegen: RAM auf 32 GB und eine Grafikkarte mit mehr VRAM; die stärkere Grafikkarte verlangt ein größeres Netzteil.\n• Mehr Kerne oder ein dritter Monitor beheben keinen dieser Engpässe.\nMerke: Aufrüsten dort, wo der Engpass liegt – und das Netzteil mitdenken.",
+    "erklaerungLang": "Erst Anforderungen, dann Budget.\n• Angebot 1 ist bei Arbeitsspeicher, Grafikspeicher und Datenträger zu schwach; Angebot 2 erfüllt alles, kostet aber 250 Euro mehr – das wird begründet zur Freigabe vorgelegt.\n• Bleibt es bei 1.600 Euro, wird Angebot 1 dort aufgerüstet, wo die Engpässe liegen: RAM auf 32 GB und eine Grafikkarte mit mehr VRAM; die stärkere Grafikkarte verlangt ein größeres Netzteil.\n• Mehr Kerne oder nur eine schnellere SSD beheben diese beiden Engpässe nicht.\nMerke: Aufrüsten dort, wo der Engpass liegt – und das Netzteil mitdenken.",
     "wissenspunkt": {
       "id": "M03-leistungsbewertung",
       "naehe": "kern"
@@ -1809,7 +1809,7 @@
       }
     ],
     "erklaerungKurz": "Simultaneous Multithreading (Hyper-Threading) lässt jeden Kern zwei Threads bearbeiten: 12 Kerne → 24 Threads. Das nützt bei paralleler Arbeit, nicht bei einem Programm, das nur einen Kern nutzt.",
-    "erklaerungLang": "Kerne sind physische Recheneinheiten, Threads logische.\n• Mit Simultaneous Multithreading (Intel: Hyper-Threading) bearbeitet ein Kern zwei Threads abwechselnd und nutzt Wartezeiten.\n• Davon profitieren mehrere Anwendungen gleichzeitig oder Programme, die parallel rechnen (z. B. Rendern).\n• Ein Programm, das nur einen Kern nutzt, wird dadurch nicht schneller.\nMerke: Threads ≠ Kerne – ein Thread ist kein zweiter vollwertiger Kern.",
+    "erklaerungLang": "Kerne sind physische Recheneinheiten, Threads logische.\n• Mit Simultaneous Multithreading (Intel: Hyper-Threading) bearbeitet ein Kern zwei Threads gleichzeitig: Wartet der eine auf Daten, nutzt der andere die freien Rechenwerke.\n• Davon profitieren mehrere Anwendungen gleichzeitig oder Programme, die parallel rechnen (z. B. Rendern).\n• Ein Programm, das nur einen Kern nutzt, wird dadurch nicht schneller.\nMerke: Threads ≠ Kerne – ein Thread ist kein zweiter vollwertiger Kern.",
     "wissenspunkt": {
       "id": "M03-pc-komponenten",
       "naehe": "kern"

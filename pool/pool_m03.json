@@ -9482,6 +9482,14 @@
         "h": 22,
         "richtig": false,
         "label": "SATA-Ports"
+      },
+      {
+        "x": 330,
+        "y": 40,
+        "w": 40,
+        "h": 70,
+        "richtig": false,
+        "label": "ATX-Anschluss"
       }
     ],
     "erklaerungKurz": "Arbeitsspeicher-Riegel (DIMMs) werden in die DIMM-Steckplätze eingesetzt – die langen, schmalen Slots neben dem CPU-Sockel.",
@@ -9539,6 +9547,22 @@
         "h": 30,
         "richtig": false,
         "label": "PC 4"
+      },
+      {
+        "x": 310,
+        "y": 90,
+        "w": 60,
+        "h": 30,
+        "richtig": false,
+        "label": "PC 2"
+      },
+      {
+        "x": 90,
+        "y": 170,
+        "w": 60,
+        "h": 30,
+        "richtig": false,
+        "label": "PC 3"
       }
     ],
     "erklaerungKurz": "In der Stern-Topologie laufen alle Verbindungen über den zentralen Verteiler (Switch). Fällt er aus, ist keine Kommunikation mehr möglich.",
@@ -9596,6 +9620,30 @@
         "h": 38,
         "richtig": false,
         "label": "2 – Sicherungsschicht"
+      },
+      {
+        "x": 15,
+        "y": 5,
+        "w": 250,
+        "h": 38,
+        "richtig": false,
+        "label": "7 – Anwendungsschicht"
+      },
+      {
+        "x": 15,
+        "y": 45,
+        "w": 250,
+        "h": 38,
+        "richtig": false,
+        "label": "6 – Darstellungsschicht"
+      },
+      {
+        "x": 15,
+        "y": 245,
+        "w": 250,
+        "h": 38,
+        "richtig": false,
+        "label": "1 – Bitübertragungsschicht"
       }
     ],
     "erklaerungKurz": "TCP und UDP arbeiten auf Schicht 4 (Transportschicht). Dort werden Portnummern verwendet, um Datenströme den Anwendungen zuzuordnen.",
