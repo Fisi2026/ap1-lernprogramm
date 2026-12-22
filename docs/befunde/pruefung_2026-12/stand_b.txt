@@ -4,7 +4,7 @@ BR2	Bewertung	fertig	1	Ausfuehrliche Online-Recherche: wie Pruefer, Pruefungssof
 CR0	Code	fertig	1	Online-Recherche: typische Fehler von KI-Code und Web-Sicherheit (Abschnitt 10), Pruefliste schreiben	code_pruefliste.md: 24 Fehlerarten mit Suchweg und 10 OWASP-Kategorien, 15 Quellen; kein Code geändert
 KR0	Code	fertig	1	Online-Recherche: Code sicher kuerzen, typische Fehlgriffe; Regeln nach kuerzen_regeln.md (Abschnitt 11)	kuerzen_regeln.md: 9 Regeln, echte gegen scheinbare Kürzung, 10 Quellen; kein Code geändert
 EP0	Endpruefung	fertig	1	Online-Recherche: Pruefung vor einer grossen Veroeffentlichung; Checkliste endpruefung.md fuer diese App (Abschnitt 11)	endpruefung.md: Bereiche, 28 Fragetypen, Bedienung, Offline, alt gegen neu, Livegang; 12 Quellen; kein Code geändert
-ST1	Stichprobe	offen	1	Stichprobe 1 von 4: 50 Fragen ohne Fund blind loesen (Abschnitt 8)	-
+ST1	Stichprobe	fertig	1	Stichprobe 1 von 4: 50 Fragen ohne Fund blind loesen (Abschnitt 8)	50 von 50 blind gelöst wie hinterlegt; 1 echter Fehler (Bild M03-707), 2 kleine Mängel, 4 Änderungen; keine Lösung geändert
 ST2	Stichprobe	offen	0	Stichprobe 2 von 4: 50 Fragen ohne Fund blind loesen (Abschnitt 8)	-
 ST3	Stichprobe	offen	0	Stichprobe 3 von 4: 50 Fragen ohne Fund blind loesen (Abschnitt 8)	-
 ST4	Stichprobe	offen	0	Stichprobe 4 von 4: 50 Fragen ohne Fund blind loesen (Abschnitt 8)	-

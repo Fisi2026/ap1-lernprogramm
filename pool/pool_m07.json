@@ -435,7 +435,7 @@
     "gebiet": "A5",
     "typ": "rechenweg",
     "schwierigkeit": 3,
-    "frage": "Ein IT-Unternehmen hat Projektleistungen für 3.600 € angeboten (40 Stunden à 90 €/h). Tatsächlich fallen 48 Stunden à 90 €/h an. Berechne die tatsächlichen Kosten und den Kostenerreichungsgrad der Nachkalkulation in Prozent.",
+    "frage": "Ein IT-Unternehmen hat Projektleistungen für 3.600 € angeboten (40 Stunden à 90 €/h). Tatsächlich fallen 48 Stunden à 90 €/h an. Berechne die tatsächlichen Kosten und den Kostenerreichungsgrad der Nachkalkulation in Prozent (Ist-Kosten im Verhältnis zur Angebotssumme).",
     "einheit": "%",
     "zwischen": [
       {
@@ -6206,7 +6206,7 @@
     "gebiet": "A5",
     "typ": "rechenweg",
     "schwierigkeit": 4,
-    "frage": "Ein IT-Projekt der Windheim Projektbetreuung GmbH wurde mit 40.000 € Budget geplant. Die Hochrechnung ergab Gesamtkosten von 34.000 €. Davon entfallen 6.000 € Restarbeiten (durch Automatisierung überflüssig), dafür kommen 2.000 € Nacharbeiten hinzu. Berechne die tatsächlichen Gesamtkosten und den Kostenerreichungsgrad in Prozent.",
+    "frage": "Ein IT-Projekt der Windheim Projektbetreuung GmbH wurde mit 40.000 € Budget geplant. Die Hochrechnung ergab Gesamtkosten von 34.000 €. Davon entfallen 6.000 € Restarbeiten (durch Automatisierung überflüssig), dafür kommen 2.000 € Nacharbeiten hinzu. Berechne die tatsächlichen Gesamtkosten und den Kostenerreichungsgrad in Prozent (Ist-Kosten im Verhältnis zu den Plankosten).",
     "einheit": "%",
     "zwischen": [
       {
@@ -10089,7 +10089,7 @@
     "gebiet": "A5",
     "typ": "rechenweg",
     "schwierigkeit": 3,
-    "frage": "Ein Projekt war mit 45.000 € Kosten geplant. Tatsächlich entstanden 49.500 €. Berechne die Kostenabweichung in Euro und den Kostenerreichungsgrad der Nachkalkulation in Prozent.",
+    "frage": "Ein Projekt war mit 45.000 € Kosten geplant. Tatsächlich entstanden 49.500 €. Berechne die Kostenabweichung in Euro und den Kostenerreichungsgrad der Nachkalkulation in Prozent (Ist-Kosten im Verhältnis zu den Plankosten).",
     "einheit": "%",
     "zwischen": [
       {
