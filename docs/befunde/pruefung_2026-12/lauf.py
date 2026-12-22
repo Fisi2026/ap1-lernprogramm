@@ -17,6 +17,8 @@ import sys
 HIER = os.path.dirname(os.path.abspath(__file__))
 SPERRE, STAND = os.path.join(HIER, "sperre.json"), os.path.join(HIER, "stand.txt")
 ENDE = "2026-12-27T06:00:00+00:00"   # Wochenlimit web.de setzt dann zurueck
+ZWEIT = "2026-12-25T12:00:00+00:00"  # ab hier nur noch Zweitpruefung und Schluss
+SPAET = "2026-12-26T18:00:00+00:00"  # ab hier nur noch LG1, FS1, X19
 LAUF_MIN, KONTO_STD, VERSUCHE = 75, 7, 3
 
 
@@ -60,6 +62,24 @@ def setze(z):
         f.write("\n".join("\t".join(x) for x in z) + "\n")
 
 
+def fristen(z, schluss, jetzt):
+    """Setzt nach Ablauf der Fristen offene Pakete auf 'verschoben'; Schluss-Pakete kommen aus schluss.txt."""
+    ende = ("LG1", "FS1", "X19")
+    if jetzt >= zeit(SPAET):
+        da = {x[0] for x in z}
+        z = z + [x for x in schluss if x[0] in ende and x[0] not in da]
+        bleibt = lambda x: x[0] in ende
+    elif jetzt >= zeit(ZWEIT):
+        namen = {x[0] for x in schluss} | {"KZ0"}
+        bleibt = lambda x: x[0] in namen or x[0][:1] == "Z" and x[0][1:2].isdigit() or x[1] == "Kontrolle" and x[0][:2] == "KZ"
+    else:
+        return z
+    for x in z[1:]:
+        if x[2] == "offen" and not bleibt(x):
+            x[2] = "verschoben"
+    return z
+
+
 def probe():
     j = zeit("2026-12-22T12:00:00+00:00")
     def s(konto, std, laeuft):
@@ -71,6 +91,16 @@ def probe():
         (s("gmail", 2, False), "web.de", j, False), ({}, "web.de", zeit(ENDE), False),
     ]
     falsch = [f for f in faelle if (entscheide(f[0], f[1], f[2]) == "") != f[3]]
+    def fr(tag, *ids):
+        z = [["paket"] + ["x"] * 5] + [[i, "Kontrolle" if i[0] == "K" else "t", "offen", "0", "i", "-"] for i in ids]
+        s = [[i, "t", "offen", "0", "i", "-"] for i in ("DL1", "EP1", "LG1", "FS1", "X19")]
+        return [x[0] for x in fristen(z, s, zeit(tag))[1:] if x[2] == "offen"]
+    soll = [("2026-12-25T11:00:00+00:00", ["CK1", "ZT1"], ["CK1", "ZT1"]), ("2026-12-25T12:00:00+00:00", ["CK1", "ZT1", "ZF1", "KX7"], []),
+            ("2026-12-25T13:00:00+00:00", ["CK1", "KZ0", "Z001", "DL1"], ["KZ0", "Z001", "DL1"]),
+            ("2026-12-26T18:00:00+00:00", ["Z009", "DL1", "EP1"], ["LG1", "FS1", "X19"]),
+            ("2026-12-26T19:00:00+00:00", ["EP1", "LG1", "FS1", "X19"], ["LG1", "FS1", "X19"])]
+    falsch += [x for x in soll if fr(x[0], *x[1]) != x[2]]
+    faelle += soll
     print(f"PROBE {'OK' if not falsch else 'ROT'} {len(faelle) - len(falsch)}/{len(faelle)}")
     return 1 if falsch else 0
 
@@ -107,6 +137,8 @@ def main(a):
         return 0
     z = zeilen()
     if a == ["naechstes"]:
+        with open(os.path.join(HIER, "schluss.txt"), encoding="utf-8") as f:
+            z = fristen(z, [x.split("\t") for x in f.read().rstrip("\n").split("\n")], jetzt)
         for x in z[1:]:
             if x[2] != "offen":
                 continue

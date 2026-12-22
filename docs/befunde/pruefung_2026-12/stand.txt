@@ -233,20 +233,30 @@ RO1	App	offen	0	Robust: Lernstand sichern und umziehen, beschaedigter oder volle
 HA1	App	offen	0	Handy: Navigation unten, Filter einklappbar, alle Bereiche bei 390 px	-
 KX5	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	-
 CR0	Code	offen	0	Online-Recherche: typische Fehler von KI-Code und Web-Sicherheit (Abschnitt 10), Pruefliste schreiben	-
+KR0	Code	offen	0	Online-Recherche: Code sicher kuerzen, typische Fehlgriffe; Regeln nach kuerzen_regeln.md (Abschnitt 11)	-
+EP0	Endpruefung	offen	0	Online-Recherche: Pruefung vor einer grossen Veroeffentlichung; Checkliste endpruefung.md fuer diese App (Abschnitt 11)	-
 CR1	Code	offen	0	Fehlende Tests und ueberlebende Mutanten im Kern: Tests zuerst (Abschnitt 10)	-
 X06	Bewertung	offen	0	Netzplan, Gantt, Subnetz, Speicher und Nutzwert gegen eine eigene, unabhängig geschriebene Rechnung mit Zufallswerten prüfen	-
-CR2	Code	offen	0	Audit neu/src/kern nach Pruefliste	-
-CR3	Code	offen	0	Audit neu/src/schirme, fragetypen, huelle nach Pruefliste	-
-SI1	Sicherheit	offen	0	Audit Server, Eingaben, Kopfzeilen, Speicher, Datenschutz nach OWASP; nur lokal	-
-SI2	Sicherheit	offen	0	Audit Lieferkette: Pakete, Workflows, Rechte, Geheimnisse, Bau	-
-CK1	Code	offen	0	Kern kuerzer und klarer ohne andere Funktion (Abschnitt 10)	-
-CK2	Code	offen	0	Oberflaeche kuerzer und klarer ohne andere Funktion	-
+GV1	Code	offen	0	Vergleichsaufzeichnung: Ergebnisse tausender Eingaben vor dem Umbau festhalten, Vergleichslauf bauen (Abschnitt 11)	-
+CR2	Code	offen	0	Audit neu/src/kern nach Pruefliste, Kommentare gegen den Code pruefen	-
+CR3	Code	offen	0	Audit neu/src/schirme, fragetypen, huelle nach Pruefliste, Kommentare gegen den Code pruefen	-
+SI1	Sicherheit	offen	0	Audit Server, Eingaben, Kopfzeilen, Speicher nach OWASP; Datensparsamkeit: welche Daten, wie lange, noetig, Datenschutzhinweis; nur lokal	-
+SI3	Sicherheit	offen	0	Angriff auf lokale Kopie nachspielen, dazu Verwaltungsbereich: Anmeldung, Rechte, Fehlversuche, Protokoll (Abschnitt 11)	-
+SI2	Sicherheit	offen	0	Audit Lieferkette: Workflows, Rechte, Bau; jedes Fremdpaket noetig, gepflegt, Groesse; Unnoetiges ersetzen	-
+SI4	Sicherheit	offen	0	Ganze Git-Historie nach Schluesseln und privaten Daten durchsuchen, nur berichten (Abschnitt 11)	-
+CK1	Code	offen	0	Kern kuerzer und klarer: Aehnliches zusammenlegen, Vorhandenes nutzen, grosse Dateien teilen (Abschnitt 10, 11)	-
+CK3	Code	offen	0	28 Fragetypen: gemeinsamen Aufbau herausziehen (Abschnitt 11)	-
+CK2	Code	offen	0	schirme, huelle, components, daten ebenso (Abschnitt 10, 11)	-
+WK1	Code	offen	0	tools/ ausser archiv: Doppeltes zusammenlegen, kuerzen, Kommentare pruefen; Riegel nicht anfassen (Abschnitt 11)	-
+WK2	Code	offen	0	tools/archiv (26 Dateien) und Ungenutztes in tools/: Loeschliste fuer den Nutzer, nichts loeschen	-
+TA1	Code	offen	0	Tests aufraeumen: doppelt oder ohne Beweiskraft (Abschnitt 11)	-
+RG1	Code	offen	0	Funde aus Audit und Kuerzung als feste Pruefregeln, Gegenprobe rot und gruen, Laufzeit messen	-
 K8	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben	-
 A2	App	offen	0	Simulation und Lernlogik, 4 Wochen Lernen mit drei Lerntypen simulieren	-
 A3	App	offen	0	Aussehen hell/dunkel, 390/768/1280 px, alle Bereiche	-
 A4	App	offen	0	Aussehen und Bedienung je Fragetyp	-
 A5	App	offen	0	Barrierefreiheit: Tastatur, Kontrast, Namen (axe, WCAG 2.2 AA)	-
-A7	App	offen	0	Leistung und Offline auch auf gebremstem Handy und schlechtem Netz, groesste Bremsen beheben	-
+A7	App	offen	0	Leistung und Offline auch auf gebremstem Handy und schlechtem Netz; erste Uebertragung messen und verkleinern, Bremsen beheben	-
 A8	App	offen	0	Texte der Oberflaeche: Rechtschreibung, Verstaendlichkeit, Hilfen	-
 X13	App	offen	0	Andere Browser: Hauptwege in Firefox und WebKit (Playwright), falls installierbar	-
 ZT1	App	offen	0	Zufallstest: tausende zufaellige Klicks und Eingaben mit festem Startwert, Abstuerze beheben	-
@@ -255,7 +265,7 @@ V1	Neue Funktionen	offen	0	Nur Vorschlaege: 5 bis 8 Funktionen mit Nutzen, Aufwa
 KX6	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	-
 R1	Regeln	offen	0	A171 Plan und Fallliste der Probe-Sammlung (20-50 echte Faelle aus BUILD_LOG und regeln/belege)	-
 R2	Regeln	offen	0	A170 Mutationswert des juengsten Nachtlaufs lesen (nichts starten, Issue nicht schliessen)	-
-R3	Werkzeuge	offen	0	Regeln, Doku, tools/, docs/: Veraltetes, Widersprueche, Ungenutztes; nur Liste	-
+R3	Werkzeuge	offen	0	Regeln, Doku, docs/: Veraltetes, Widersprueche, Ungenutztes; nur Liste (tools/ siehe WK2)	-
 X17	Werkzeuge	offen	0	Laufzeit von check.sh, Tests und GitHub-Pruefungen: Zeitfresser und Doppeltes beheben, keine Pruefung verlieren	-
 PO1	Werkzeuge	offen	0	Ordnung der Pool-Dateien: nur Plan mit Nutzen und Risiko	-
 DO1	Doku	offen	0	Lehren der Pruefung in regeln/ und Anleitungen eintragen, damit neue Fragen gleich richtig entstehen	-

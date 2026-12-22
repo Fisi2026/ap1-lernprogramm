@@ -26,6 +26,8 @@ Unklares kommt nach `offen.md`, dann weiter.
    passende `.claude/rules/`; dazu `lehren.md` hier. Der Skill `fisi:fisi-lernapp` und `tools/start.sh` gelten für diese Läufe nicht.
 4. Paket bearbeiten (Abschnitt 3–5), Funde nach `$D/funde/<paket>.md`, jede Änderung als Zeile in `aenderungen.txt`,
    `python3 $D/lauf.py fertig <paket> "<Ergebnis mit Zahlen>"`, `python3 $D/lauf.py puls`, committen, pushen.
+   **Lebenszeichen:** Nach 75 Minuten ohne Puls hält der nächste Lauf diesen für tot und übernimmt. Bei jedem Paket über 30 Minuten (App, Code, Kontrolle,
+   Endprüfung) deshalb mindestens alle 30 Minuten einen lauffähigen Zwischenstand oder nur `lauf.py puls` committen und pushen.
 5. Nächstes Paket, solange der Kontext unter etwa der Hälfte liegt. Danach `python3 $D/lauf.py frei`, committen, pushen, Sitzung beenden;
    der nächste stündliche Lauf macht weiter. Keine Wartezeiten, keine eigenen Zeitpläne, keine weiteren Sitzungen.
 
@@ -39,7 +41,7 @@ arbeitet inzwischen ein anderer Lauf – eigene Arbeit verwerfen und beenden. Br
 gesamt, Funde und Änderungen, was klemmt. Ausnahme sofort: ein Paket steht neu auf `klemmt` oder Push/Einrichtung scheitert.
 
 **Öffentlich:** Das Repo ist öffentlich. Keine Namen, Adressen, Rechnerpfade, keine wörtlichen Prüfungs- oder Buchtexte. Eine ausnutzbare Lücke
-(Paket A6) wird behoben oder nur als „1 Fund, Einzelheiten in der Sitzung“ vermerkt; die Einzelheiten stehen in der letzten Nachricht des Laufs.
+(Pakete SI, CR, EA) wird behoben oder nur als „1 Fund, Einzelheiten in der Sitzung“ vermerkt; die Einzelheiten stehen in der letzten Nachricht des Laufs.
 
 ## 3. Fragen prüfen (F, C, D, N)
 Jede Frage vollständig lesen: `node tools/pool_query.js` bzw. den Block aus der Pool-Datei. Zuerst selbst lösen, dann mit der Lösung vergleichen.
@@ -64,7 +66,7 @@ Jede Frage vollständig lesen: `node tools/pool_query.js` bzw. den Block aus der
   Beleg schreiben. Findet sich keine, steht dort „angenommen“, und die Frage kommt zusätzlich nach `offen.md`.
 - Gleiche ID behalten, Typ nicht ändern. Löschen nur mit `tools/frage_loeschen.py` und nur, wenn eine bessere Frage dasselbe Lernziel deckt;
   im Zweifel stehen lassen und nach `offen.md`.
-- Neue Fragen: nur für Lücken aus L-KAT, höchstens 10 je Paket, Zahlen und Firma eigen, nach den Pool-Regeln.
+- Neue Fragen: für Lücken aus L-KAT und in den Paketen RT, ZF, E, G, PS, NEU, höchstens 10 je Paket, Zahlen und Firma eigen, nach den Pool-Regeln.
 - Nach Pool-Änderungen `node tools/validate_pool.js` und die betroffene Suite (`bash tools/suite.sh <name>`).
 - Eine Fehlerart, die mehr als einmal vorkommt, als Zeile in `lehren.md` und poolweit nachsuchen.
 
@@ -78,22 +80,25 @@ vorher und nachher (je höchstens 200 Zeichen), Grund, Beleg. Danach sieht der N
 - Mutationstest nie starten, Workflows nicht von Hand auslösen, GitHub-Issues und PRs nicht anlegen, ändern oder schließen.
 
 ## 5. Kontrolle (K)
-Einrichten: `npm ci` in Wurzel, `neu/` und `.tooling/`; `pip install -r tools/requirements-werkzeuge.txt`; bei neu/ `cd neu && npx vite build`. Dann
+Einrichten (auch für App- und Code-Pakete): `npm ci` in Wurzel, `neu/` und `.tooling/`; `pip install -r tools/requirements-werkzeuge.txt`; bei neu/ `cd neu && npx vite build`. Dann
 `env -u CLAUDECODE -u AI_AGENT bash check.sh` im Hintergrund. Sollwerte (Zahl der Fragen je Typ usw.) nachziehen, wenn die Änderung gewollt ist;
 eine Prüfregel nie abschwächen, damit sie grün wird. Ergebnis und Commit in `funde/K<n>.md`. Bleibt Rot übrig, die Ursache nach `offen.md`.
 
 ## 6. Zweitprüfung und Schluss (ganz am Ende, Nutzer-Entscheid 22.12.2026)
 `BERICHT.md` wird bei jedem Kontroll-Paket nachgezogen, damit nie ein Bericht fehlt.
-**Beginn:** wenn in `stand.txt` kein Paket mehr offen ist, spätestens aber am 25.12.2026 um 12:00 UTC. In diesem Fall offene Pakete auf `verschoben` setzen
-und im Bericht nennen: Geprüfte Änderungen sind wichtiger als weitere.
-1. **Z-Pakete** anhängen, je 15 IDs, Kennung `Z001` …: alle geänderten und neuen Fragen und Fälle aus `aenderungen.txt`, jede in ihrer letzten Fassung mit
+**Beginn:** wenn in `stand.txt` kein Paket mehr offen ist, spätestens aber am 25.12.2026 um 12:00 UTC. Dann setzt `lauf.py naechstes` offene Pakete selbst
+auf `verschoben`; im Bericht nennen: Geprüfte Änderungen sind wichtiger als weitere.
+0. Zuerst ein Kontroll-Paket `KZ0` (Abschnitt 5), damit die Zweitprüfung auf einem grünen Stand beginnt.
+1. **Z-Pakete** anhängen, je 15 IDs (Fragen, bei denen nur der Tipp neu ist: je 40, geprüft wird nur der Tipp), Kennung `Z001` …: alle geänderten und neuen Fragen und Fälle aus `aenderungen.txt`, jede in ihrer letzten Fassung mit
    allen Feldern, auch Tipp, Rechenweg und Punkteliste. Reihenfolge: Art `loesung` und `neu` zuerst, dann der Rest. Danach geänderte Kursabschnitte,
    je Kursdatei ein Paket. Alle 20 Pakete ein `K`-Paket. Der Prüfer sieht nur die Frage, nicht den alten Grund.
    Hier nur noch echte Fehler ändern (falsch, mehrdeutig, Lösung verraten, Bewertung lehnt Richtiges ab), nichts umformulieren. Jede Frage steht in
    höchstens einem Z-Paket; wird dabei etwas geändert, prüft es ein anderer Subagent im selben Paket gegen.
    Ergebnis je Frage in `zweitpruefung.txt`: ID, `bestaetigt` / `berichtigt` / `uneinig`, Grund.
-2. Sind alle Z fertig, den Inhalt von `schluss.txt` anhängen: dritter Blick auf geänderte Lösungen (DL1), Probe für den Livegang (LG1), Freigabeseite (FS1), letzter voller Prüflauf mit
-   Abschlussbericht (X19). Danach keine Frage mehr ändern; ändert DL1 noch etwas, vor FS1 gegenprüfen lassen.
+2. Sind alle Z fertig, den Inhalt von `schluss.txt` anhängen (dritter Blick, Endprüfung, Livegang-Probe, Freigabeseite, letzter Prüflauf; Abschnitt 11).
+   Ab hier nur noch echte Fehler beheben. Jede Änderung prüft ein anderer Subagent im selben Paket gegen, danach laufen die betroffenen Suiten neu.
+   Nach FS1 ändert sich keine Frage und kein Code mehr, außer X19 ist rot; dann Ampel und Freigabeseite nachziehen.
+   Ist am 26.12.2026 um 18:00 UTC noch etwas davon offen: `lauf.py` verschiebt den Rest und gibt nur noch LG1, FS1 und X19 aus. Die Ampel zeigt Verschobenes als Gelb.
 3. Eine leere Datei `SCHLUSS` anlegen und pushen. Danach beendet `lauf.py` jeden weiteren Lauf sofort.
 
 ## 7. Faire Bewertung offener Antworten (B, P; Nutzer-Auftrag 22.12.2026: „Bewertung zu streng“)
@@ -129,8 +134,10 @@ Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwar
   schon gibt, und darauf aufbauen. Nur vorhandene Farben, Bausteine und Abhängigkeiten, alter Lernstand muss weiter ladbar sein (Test), Tastatur und
   390 px prüfen, Bild vorher und nachher ansehen, je Funktion Art `app` in `aenderungen.txt`.
 - **DL, ST:** Subagent bekommt nur Frage und Antwortmöglichkeiten, nicht Lösung und Erklärung. Abweichung: selbst klären, Ergebnis nach `zweitpruefung.txt`.
-  ST zieht mit festem Startwert aus Fragen ohne Eintrag in `aenderungen.txt` und nennt die Fehlerquote; über 4 % kommen die übrigen als neue F-Pakete dazu.
-- **BW1, BR6:** Testsatz wie in B2 mit anderen Fragen. Eine Änderung an der Bewertung gilt nur, wenn auf beiden Testsätzen weniger Falsches und nicht mehr Richtiges verloren geht; sonst
+  ST zieht mit festem Startwert aus Fragen ohne Eintrag in `aenderungen.txt` und nennt die Fehlerquote; in jedem Modul über 4 % kommen dessen übrige Fragen als neue
+  F-Pakete zu je 30 IDs direkt nach KX1 dazu, andere Module nicht.
+- **BW1, BR6:** Testsatz wie in B2 mit anderen Fragen. Eine Änderung an der Bewertung gilt nur, wenn auf beiden Testsätzen
+  „zu Unrecht anerkannt“ oder „zu Unrecht abgelehnt“ sinkt und keiner der beiden Werte steigt; sonst
   zurücknehmen und das Ergebnis berichten.
 - **TI:** Der Tipp nennt den Denkweg oder die Formel, nie die Lösung oder ein Wort, das nur in der richtigen Antwort steht. Höchstens 160 Zeichen.
   In Simulation und Prüfungssatz gibt es keine Tipps.
@@ -168,10 +175,30 @@ Grenze offen nennen: Testantworten und Prüferurteile stammen von einer KI, nich
 - **CR2, CR3, SI1, SI2:** je Fund Datei:Zeile, Auslöser, Wirkung; ein Sonnet-Subagent bestätigt durch Nachstellen. Klare Fehler mit rotem Test beheben.
 - **SI1, SI2:** nur gegen einen lokal gestarteten Stand testen, nie gegen die Live-Seite, Cloudflare oder die echte Datenbank. Keine Einstellungen, Rechte, Workflows
   oder Geheimnisse ändern, nur vorschlagen. Offene Lücken nie öffentlich beschreiben (Abschnitt 2).
-- **CK1, CK2:** kürzer nur, wenn es zugleich klarer ist. Gleiche Funktion: alle Tests vorher und nachher grün, kein Test gelöscht oder abgeschwächt, Bündel nicht
+- **CK1–CK3, WK1:** kürzer nur, wenn es zugleich klarer ist. Gleiche Funktion: alle Tests vorher und nachher grün, kein Test gelöscht oder abgeschwächt (Ausnahme nur TA1), Bündel nicht
   größer. Schrittweise, je Schritt ein Commit. Kalibrierte Werte und Kommentare mit Begründung bleiben. Bericht: Zeilen vorher und nachher, was bewusst blieb.
 - **SE:** Subagent schätzt nur nach dem Fragetext, ohne die alte Stufe. TI überspringt Fragen, die danach unter Stufe 3 liegen, und nimmt neu hinzugekommene mit.
 - **PR1** steht vor allen neuen Fragen: N, RT, ZF, E, G und PS müssen das Werkzeug bestehen.
 - **LG1:** `origin/main` in einen Wegwerf-Zweig ohne Push einmischen, Konflikte beschreiben, vollen Prüflauf fahren, Lernstand der Live-Fassung laden, Rückweg proben.
   `livegang.md`: Schritte für die Leitung samt Rückweg. Kein Merge auf den Sammelzweig, kein Livegang.
 - **Umfang:** Schafft ein Lauf ein großes Paket nicht, teilt er es: Rest als neue Zeile direkt darunter (Kennung mit `b`), Fertiges sichern.
+
+## 11. Kürzen, Angriffsprobe und Endprüfung (Nutzer-Auftrag 22.12.2026)
+Gemessen am 22.12.: App 29.024, tools/ 25.288, Tests 36.958 Zeilen; wörtlich doppelt ist fast nichts (42, 48 und 34 gleiche Sechs-Zeilen-Fenster). Kürzer wird
+es durch einfacheren Aufbau, nicht durch Suchen nach Kopien. Keine Zielzahl: „nichts zu kürzen“ ist ein volles Ergebnis.
+- **KR0, EP0:** je mindestens 10 Quellen mit Adresse und Datum. KR0 trennt echte von scheinbarer Kürzung (verschachtelte Ausdrücke, zu frühe Verallgemeinerung).
+- **GV1 vor jedem CK:** Bewertung, Ziehung, Verbuchung, Generatoren, Freitext und alle 28 Typen mit festem Startwert, Eingaben richtig, teilweise, falsch, leer, kaputt.
+  Aufzeichnung klein halten (Prüfsummen je Gruppe), vor jedem CK-Paket frisch ziehen, danach vergleichen. Jede Abweichung ist ein Fehler, nie die Aufzeichnung anpassen.
+- **CK, WK1:** Ein Sonnet-Subagent, der das Ziel nicht kennt, beurteilt jede Änderung über 30 Zeilen: klarer, gleich oder schlechter. Nur „klarer“ bleibt. Kein neues Paket.
+  CK3 beginnt mit zwei Typen; bringt das nichts, aufhören und berichten.
+- **WK1:** nicht ändern: `tools/hooks/`, `tools/gitc.sh`, `check.sh`, `tools/stryker_lauf.sh`, `tools/plugin/`, `pruef_push.sh`, `lauf.py` und alles, was etwas sperrt.
+- **TA1:** Ein Test fällt nur weg, wenn ein anderer denselben eingebauten Fehler nachweislich fängt; je Test beide Läufe notieren. Riegel- und Sicherheitstests bleiben.
+- **SI3:** nur auf 127.0.0.1 mit Wegwerf-Datenbank und Testschlüssel: Schadcode in Meldung, Import und Suche, Umgehen der Grenzen, Verwaltungsbereich ohne und mit falscher Anmeldung.
+- **SI4:** vorher `git fetch --unshallow`, falls flach. Auf dem Zweig steht nur die Zahl der Funde; Commit und Art kommen in die letzte Nachricht des Laufs, der Wert nirgends.
+  Verlauf nicht umschreiben. Ein echter Schlüssel ist eine Sofortmeldung ohne Einzelheiten.
+- **EF1:** 15 Fehler in Fragen, 15 im Code, von einem Subagenten gewählt, den die Prüfer nicht kennen. Kopie außerhalb des Arbeitsbaums, nie committen oder pushen. Nicht Stryker.
+  Je Lücke eine Prüfregel ergänzen oder die Grenze im Bericht nennen.
+- **EP1, EP2, EV1:** nach `endpruefung.md`, je Punkt Ergebnis und Bild (Bilder nicht ins Repo). EV1 baut `origin/main` lokal; Abweichungen ohne Eintrag in `aenderungen.txt` klären.
+- **EA1–EA4:** drei frische Prüfer mit getrenntem Kontext, sie bekommen weder Berichte noch Begründungen. Uneiniges nach `offen.md`.
+- **LG1 zusätzlich:** Livegang in mehreren kleinen Schritten mit Rückweg je Schritt, dazu eine Checkliste für die ersten sieben Tage: was ansehen, ab wann zurück.
+- **FS1 zusätzlich:** oben Ampel je Bereich mit Beleg und eine Empfehlung: live, erst nachbessern oder nicht. Rot bei offenem Fachfehler, offener Lücke, rotem Test oder verlorenem Lernstand.
