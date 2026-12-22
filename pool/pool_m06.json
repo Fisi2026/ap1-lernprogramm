@@ -3526,7 +3526,7 @@
       "Jan ist im Gebäude berechtigt; nicht der Zutritt ist die Ursache, sondern die Berechtigung auf dem Ordner."
     ],
     "erklaerungKurz": "Jan darf sich anmelden (Zugang), aber der Ordner ist falsch berechtigt (Zugriff). Die Ursache liegt in den Berechtigungen, nicht in Login oder Gebäudezutritt.",
-    "erklaerungLang": "Zugang und Zugriff sind zwei verschiedene Kontrollen.\n• Zugang (Access Control): Wer kommt an das System? Ausweiskarte und Login sind hier in Ordnung.\n• Zugriff (Authorization): Wer darf welche Daten nutzen? Der Ordner „Gehälter“ ist für Jan zu offen.\n• Die Ursache behebt, wer die Berechtigungen (ACL, Rollen) nach dem Prinzip der minimalen Rechte anpasst.\nMerke: Zugang ist das Türschloss zum System, Zugriff der Schlüssel zum einzelnen Aktenschrank.",
+    "erklaerungLang": "Zugang und Zugriff sind zwei verschiedene Kontrollen.\n• Zugang (Access Control): Wer kommt an das System? Der Login ist hier in Ordnung, ebenso der Zutritt zum Gebäude mit der Ausweiskarte.\n• Zugriff (Authorization): Wer darf welche Daten nutzen? Der Ordner „Gehälter“ ist für Jan zu offen.\n• Die Ursache behebt, wer die Berechtigungen (ACL, Rollen) nach dem Prinzip der minimalen Rechte anpasst.\nMerke: Zugang ist das Türschloss zum System, Zugriff der Schlüssel zum einzelnen Aktenschrank.",
     "verweis": "Modul 06, Abschnitt 6.4 – Zugangs- vs. Zugriffskontrolle"
   },
   {
