@@ -1438,7 +1438,20 @@
               "verlorene Daten",
               "Daten verloren",
               "Zeitspanne",
-              "Sicherung"
+              "Daten weg",
+              "Daten verlieren",
+              "Daten verliert",
+              "Daten verlorengehen",
+              "Daten verloren gehen",
+              "Datenmenge",
+              "wie alt",
+              "letztes Backup",
+              "letzten Backup",
+              "letzte Backup",
+              "wie viele Daten",
+              "wie viel Daten",
+              "zuletzt gesichert",
+              "Datenstand"
             ]
           ]
         },
@@ -1456,7 +1469,25 @@
               "Wiederanlauf",
               "wieder verfügbar",
               "Wiederherstellungszeit",
-              "Stillstand"
+              "Stillstand",
+              "wieder läuft",
+              "wieder laufen",
+              "wieder laufen muss",
+              "wieder online",
+              "wie lange",
+              "wieder da",
+              "wieder funktioniert",
+              "wieder funktionieren",
+              "wieder in Betrieb",
+              "Wiederherstellung",
+              "wiederhergestellt",
+              "Dauer",
+              "Ausfall dauern",
+              "stillstehen",
+              "wieder hochgefahren",
+              "zum Laufen",
+              "wieder einsatzbereit",
+              "down"
             ]
           ]
         },
@@ -1474,7 +1505,14 @@
               "eine Stunde",
               "1 h",
               "einer Stunde",
-              "letzte Stunde"
+              "letzte Stunde",
+              "1h",
+              "60 Minuten",
+              "eine Std",
+              "1 Std",
+              "letzten Stunde",
+              "stündlich",
+              "erste Anforderung"
             ]
           ]
         },
@@ -1491,7 +1529,11 @@
               "4 Stunden",
               "vier Stunden",
               "4 h",
-              "4 Std"
+              "4 Std",
+              "4h",
+              "vier Std",
+              "240 Minuten",
+              "zweite Anforderung"
             ]
           ]
         }
@@ -1563,7 +1605,25 @@
               "Vollsicherung",
               "Vollbackup",
               "gesamten Datenbestand",
-              "gesamte Datenbestand"
+              "gesamte Datenbestand",
+              "Komplettsicherung",
+              "komplette Sicherung",
+              "Voll",
+              "Full Backup"
+            ],
+            [
+              "alles",
+              "alle Daten",
+              "gesamten",
+              "gesamte",
+              "komplett",
+              "kompletten",
+              "komplette",
+              "sämtliche",
+              "ganzen",
+              "ganze",
+              "jedes Mal",
+              "vollständig kopiert"
             ]
           ]
         },
@@ -1581,7 +1641,17 @@
             [
               "Änderungen",
               "geänderte",
-              "seit der letzten Sicherung"
+              "seit der letzten Sicherung",
+              "geändert",
+              "ändert",
+              "Neues",
+              "neue Daten",
+              "seit dem letzten",
+              "seit letztem",
+              "seit letzter",
+              "verändert",
+              "verändertes",
+              "dazugekommen"
             ]
           ]
         },
@@ -1594,13 +1664,22 @@
               "differenziell",
               "differenzielle",
               "differentiell",
-              "Differenz"
+              "Differenz",
+              "Diff",
+              "differentielle"
             ],
             [
-              "Vollsicherung",
-              "seit der letzten",
-              "Änderungen",
-              "geänderte"
+              "letztes Vollbackup",
+              "letzten Vollbackup",
+              "letzten kompletten",
+              "letzten Komplettsicherung",
+              "letzten Vollsicherung",
+              "letzte Vollsicherung",
+              "seit Vollsicherung",
+              "letzte Vollbackup",
+              "seit dem Vollbackup",
+              "immer seit Voll",
+              "seit Sonntag"
             ]
           ]
         },
@@ -1614,7 +1693,18 @@
               "stündliche",
               "stündlichen",
               "Snapshot",
-              "Snapshots"
+              "Snapshots",
+              "jede Stunde",
+              "alle Stunde",
+              "einmal pro Stunde",
+              "pro Stunde",
+              "alle 60 Minuten",
+              "alle 30 Minuten",
+              "Stundentakt",
+              "jede halbe Stunde",
+              "alle 15 Minuten",
+              "Replikation",
+              "stündliches"
             ]
           ]
         },
@@ -1624,28 +1714,64 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Restore",
               "Restore-Test",
               "getestet",
               "testen",
               "Test",
-              "Wiederherstellungstest"
+              "Wiederherstellungstest",
+              "schnell zurück",
+              "schnell wiederherstellen",
+              "schnell wiederhergestellt",
+              "zurückspielen",
+              "zurückgespielt",
+              "Rücksicherung",
+              "wieder einspielen",
+              "einspielen",
+              "lokales NAS",
+              "lokal NAS",
+              "vor Ort",
+              "Image",
+              "Ersatzserver",
+              "Ersatzhardware",
+              "schnelles Medium",
+              "virtuelle Maschine",
+              "Wiederherstellung schnell",
+              "Wiederherstellung testen",
+              "Restore testen",
+              "Restore-Ablauf",
+              "Restore proben",
+              "regelmäßig üben"
             ]
           ]
         },
         {
           "id": "p6",
-          "text": "Zusatz: 3-2-1-Regel und Großvater-Vater-Sohn (mehrere Generationen, eine Kopie außer Haus)",
+          "text": "Zusatz: 3-2-1-Regel (drei Kopien, zwei Medien, eine außer Haus) und Großvater-Vater-Sohn (mehrere Generationen, ältere Stände zurückholen)",
           "punkte": 1,
           "begriffe": [
             [
-              "3-2-1",
               "drei Kopien",
-              "Großvater",
               "Generationenprinzip",
               "Generationen",
               "außer Haus",
-              "offline"
+              "offline",
+              "3 Kopien",
+              "zwei Medien",
+              "2 Medien",
+              "verschiedene Medien",
+              "zwei verschiedenen Medien",
+              "anderer Ort",
+              "anderem Ort",
+              "anderen Ort",
+              "extern",
+              "ausgelagert",
+              "auswärts",
+              "täglich wöchentlich monatlich",
+              "alte Stände",
+              "ältere Stände",
+              "alten Stand",
+              "mehrere Stände",
+              "weit zurück"
             ]
           ]
         }
@@ -1712,15 +1838,25 @@
       "pflicht": [
         [
           "16 TB",
-          "16"
+          "16",
+          "16TB"
         ],
         [
           "12 TB",
-          "12"
+          "12",
+          "12TB"
         ],
         [
           "8 TB",
-          "8"
+          "8",
+          "8TB"
+        ],
+        [
+          "RAID 1 4 TB",
+          "RAID 1 4TB",
+          "RAID1 4 TB",
+          "RAID1 4TB",
+          "RAID 1 vier TB"
         ]
       ],
       "kuer": [
@@ -1757,29 +1893,86 @@
     "schluesselbegriffe": {
       "pflicht": [
         [
-          "Parität",
-          "Paritätsberechnung",
-          "Write Penalty"
+          "einen Ausfall",
+          "eine Platte",
+          "einen Plattenausfall",
+          "ein Plattenausfall",
+          "eine Festplatte",
+          "einer Platte",
+          "eine kaputte",
+          "eine defekte",
+          "verschiedenen Paaren",
+          "anderen Paar",
+          "Spiegelpaar",
+          "anderen Spiegelpaar",
+          "pro Spiegel",
+          "je Spiegel",
+          "pro Paar",
+          "je Paar",
+          "jedem Paar",
+          "jedem Spiegel",
+          "nur eine verkraftet",
+          "nur einer",
+          "höchstens eine",
+          "nur einen verkraftet",
+          "nur einen",
+          "1 Platte",
+          "1 Ausfall",
+          "2 Platten",
+          "2 Ausfälle",
+          "RAID 10 zwei Ausfälle",
+          "einen aushalten"
         ],
         [
-          "Spiegel",
-          "Spiegelung",
-          "gespiegelt",
-          "Spiegelpaar"
+          "Parität",
+          "Paritätsberechnung",
+          "Write Penalty",
+          "Paritäten",
+          "Prüfsumme",
+          "Prüfsummen",
+          "Prüfwerte",
+          "nur doppelt schreiben",
+          "schreibt nur doppelt",
+          "RAID 10 schneller schreiben",
+          "RAID 10 Schreibleistung besser",
+          "RAID 10 Schreibleistung höher",
+          "RAID 5 langsamer schreiben",
+          "RAID 5 Schreibleistung schlechter",
+          "RAID 10 schreibt schneller",
+          "RAID 5 schreibt langsamer"
         ],
         [
           "Rebuild",
-          "Wiederherstellung",
-          "wiederhergestellt",
-          "Wiederaufbau"
+          "Wiederaufbau",
+          "kopiert",
+          "kopieren",
+          "nur die Spiegelplatte",
+          "alle Platten lesen",
+          "alle anderen Platten",
+          "allen anderen Platten",
+          "alle übrigen",
+          "neu berechnen",
+          "neu berechnet",
+          "zurückrechnen",
+          "Stunden bis Tage",
+          "Rekonstruktion",
+          "nur kopiert",
+          "nur eine Platte kopieren",
+          "belastet alle",
+          "RAID 5 länger",
+          "Wiederherstellung dauert länger",
+          "Wiederherstellung länger",
+          "Wiederherstellen dauert",
+          "Rebuild länger",
+          "RAID 10 schneller fertig",
+          "RAID 10 schneller wiederhergestellt"
         ]
       ],
       "kuer": [
-        "einen Ausfall",
-        "Spiegelpaar",
-        "doppelt",
+        "Spiegelung",
         "Write Penalty",
-        "kopiert"
+        "Wiederherstellung",
+        "doppelt"
       ]
     },
     "erklaerungKurz": "Beide verkraften sicher einen Ausfall (RAID 10 mit Glück einen je Spiegelpaar); RAID 10 schreibt schneller (keine Parität) und ist nach einem Ausfall schneller wiederhergestellt (nur Spiegel kopieren).",

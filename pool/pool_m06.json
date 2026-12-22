@@ -784,11 +784,33 @@
           "punkte": 1,
           "begriffe": [
             [
-              "zwei Faktoren",
               "zwei unterschiedliche",
               "zwei verschiedene",
-              "zweiter Faktor",
-              "2 Faktoren"
+              "zusätzlich zum Passwort",
+              "neben dem Passwort",
+              "noch etwas zweites",
+              "noch ein zweiter",
+              "zwei Nachweise",
+              "zwei Beweise",
+              "zwei Dinge",
+              "zwei Sachen",
+              "zwei Schritte",
+              "zwei Arten",
+              "zwei getrennte",
+              "zwei voneinander",
+              "doppelt ausweisen",
+              "doppelt absichern",
+              "doppelte Absicherung",
+              "nicht nur Passwort",
+              "zweiten Nachweis",
+              "zwei Merkmale",
+              "zweite Bestätigung",
+              "zweites Merkmal",
+              "zwei Wege",
+              "unterschiedliche Faktoren",
+              "verschiedene Faktoren",
+              "zweites Ding",
+              "etwas zweites"
             ]
           ]
         },
@@ -800,7 +822,13 @@
             [
               "Wissen",
               "Passwort",
-              "PIN"
+              "PIN",
+              "Kennwort",
+              "was ich weiß",
+              "was man weiß",
+              "etwas weiß",
+              "Zugangsdaten",
+              "Benutzername"
             ]
           ]
         },
@@ -815,7 +843,24 @@
               "Token",
               "Smartcard",
               "SMS-Code",
-              "Authenticator"
+              "Authenticator",
+              "Handy",
+              "Mobiltelefon",
+              "SMS",
+              "App",
+              "Code aufs",
+              "Chipkarte",
+              "Karte",
+              "USB-Schlüssel",
+              "Sicherheitsschlüssel",
+              "TAN",
+              "was ich habe",
+              "was man hat",
+              "etwas hat",
+              "was man besitzt",
+              "Einmalcode",
+              "Bankkarte",
+              "Gerät bestätigen"
             ]
           ]
         },
@@ -829,7 +874,18 @@
               "biometrisch",
               "Fingerabdruck",
               "Iris",
-              "Gesicht"
+              "Gesicht",
+              "Finger",
+              "Fingerprint",
+              "Gesichtserkennung",
+              "Körpermerkmal",
+              "Körper",
+              "Augen",
+              "Face-ID",
+              "was man ist",
+              "etwas ist",
+              "Stimme",
+              "Gesichtsscan"
             ]
           ]
         },
@@ -840,11 +896,33 @@
           "begriffe": [
             [
               "Angreifer",
-              "Sicherheit",
-              "Risiko",
               "gehackt",
               "gestohlen",
-              "Missbrauch"
+              "Missbrauch",
+              "geklaut",
+              "geknackt",
+              "gestohlenes Passwort",
+              "Passwort klaut",
+              "Passwort verrät",
+              "trotzdem nicht rein",
+              "kommt nicht rein",
+              "kommt keiner rein",
+              "kommt niemand rein",
+              "reicht das nicht",
+              "reicht nicht aus",
+              "nicht ausreicht",
+              "Hacker",
+              "Dieb",
+              "Fremder",
+              "Unbefugte",
+              "schützt",
+              "geschützt",
+              "erraten",
+              "abgefangen",
+              "Passwort allein reicht",
+              "Passwort allein nützt",
+              "nützt nichts",
+              "bringt nichts"
             ]
           ]
         }
@@ -907,21 +985,59 @@
           "begriffe": [
             [
               "Vertraulichkeit",
-              "Geheimhaltung"
+              "Geheimhaltung",
+              "Unbefugte lesen",
+              "Fremde lesen",
+              "Fremde sehen",
+              "Unbefugte sehen",
+              "jeder lesen",
+              "Confidentiality",
+              "Geheimnis",
+              "geheim bleiben Daten"
             ]
           ]
         },
         {
           "id": "p2",
-          "text": "Technische Maßnahme: Verschlüsselung der Daten auf dem Datenträger",
+          "text": "Erste passende Maßnahme, am besten technisch: Verschlüsselung der Daten auf dem Datenträger",
           "punkte": 1,
           "begriffe": [
             [
               "Verschlüsselung",
               "verschlüsseln",
-              "verschlüsselt",
               "AES",
-              "BitLocker"
+              "BitLocker",
+              "Passwortschutz",
+              "passwortgeschützt",
+              "VeraCrypt",
+              "Kennwortschutz",
+              "mit Passwort",
+              "Hardwareverschlüsselung",
+              "sperren zentral",
+              "sperren Cloud",
+              "sperren Server",
+              "deaktivieren zentral",
+              "deaktivieren Cloud",
+              "deaktivieren Server",
+              "sperren verbieten",
+              "sperren Verbot",
+              "deaktivieren verbieten",
+              "deaktivieren Verbot",
+              "zentral verbieten",
+              "zentral Verbot",
+              "Cloud verbieten",
+              "Cloud Verbot",
+              "Server verbieten",
+              "Server Verbot",
+              "Schulungen sperren",
+              "Schulungen Cloud",
+              "Schulungen Verbot",
+              "Richtlinien sperren",
+              "Richtlinien Cloud",
+              "Richtlinien Schulungen",
+              "verboten Cloud",
+              "verboten sperren",
+              "verboten Schulungen"
             ]
           ]
         },
@@ -931,13 +1047,7 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Richtlinie",
-              "organisatorisch",
-              "Schulung",
-              "schulen",
               "Verbot",
-              "Regelung",
-              "Awareness",
               "USB-Ports sperren",
               "USB-Ports gesperrt",
               "USB-Anschlüsse sperren",
@@ -950,16 +1060,36 @@
               "statt auf USB",
               "zentral ablegen",
               "zentral speichern",
-              "zentral gespeichert"
+              "zentral gespeichert",
+              "verbieten",
+              "verboten",
+              "untersagt",
+              "untersagen",
+              "Anweisung",
+              "Dienstanweisung",
+              "Regel",
+              "Vorschrift",
+              "aufklären",
+              "sensibilisieren",
+              "Cloud",
+              "VPN",
+              "Netzlaufwerk",
+              "Server speichern",
+              "keine USB-Sticks",
+              "USB-Ports",
+              "Ports sperren",
+              "sperren",
+              "DLP",
+              "nur Firmen-Sticks",
+              "nur freigegebene",
+              "Fernlöschung",
+              "Remote-Zugriff",
+              "geschult",
+              "Schulungen",
+              "Richtlinien",
+              "Regelungen",
+              "Sicherheitsschulung"
             ]
-          ]
-        },
-        {
-          "id": "p4",
-          "text": "Ggf. auch die Verfügbarkeit betroffen, wenn keine Kopie existiert",
-          "punkte": 0.5,
-          "begriffe": [
-            "Verfügbarkeit"
           ]
         }
       ]
@@ -4293,7 +4423,16 @@
               "Absender",
               "Absenderadresse",
               "Adresse",
-              "gefälschte Adresse"
+              "gefälschte Adresse",
+              "Mailadresse",
+              "E-Mail-Adresse",
+              "Domain",
+              "Domäne",
+              "falsch geschrieben",
+              "Buchstabendreher",
+              "sieht aus wie",
+              "nicht vom echten",
+              "Absendername"
             ]
           ]
         },
@@ -4308,7 +4447,23 @@
               "dringende",
               "Zeitdruck",
               "sofort",
-              "Druck"
+              "Druck",
+              "schnell",
+              "Eile",
+              "eilig",
+              "Drohung",
+              "drohen",
+              "gedroht",
+              "gesperrt",
+              "Frist",
+              "unter Druck",
+              "innerhalb 24",
+              "24 Stunden",
+              "sonst Konto",
+              "Panik",
+              "Angst",
+              "Stress",
+              "Mahnung"
             ]
           ]
         },
@@ -4322,7 +4477,19 @@
               "Links",
               "Anhang",
               "Anhänge",
-              "Dateianhang"
+              "Dateianhang",
+              "URL",
+              "Webadresse",
+              "Datei öffnen",
+              "Dateien",
+              "anklicken",
+              "Klick",
+              "ZIP",
+              "exe",
+              "QR-Code",
+              "Webseite führt",
+              "gefälschte Seite",
+              "gefälschte Webseite"
             ]
           ]
         },
@@ -4337,7 +4504,21 @@
               "Rechtschreibung",
               "Rechtschreibfehler",
               "Satzstellung",
-              "Sprachfehler"
+              "Sprachfehler",
+              "Schreibfehler",
+              "Tippfehler",
+              "schlechtes Deutsch",
+              "komisches Deutsch",
+              "holpriges",
+              "holprig",
+              "Übersetzung",
+              "übersetzt",
+              "falsche Grammatik",
+              "Fehler im Text",
+              "merkwürdige Sprache",
+              "Zeichenfehler",
+              "schlechte Sprache",
+              "komische Sprache"
             ]
           ]
         },
@@ -4351,7 +4532,66 @@
               "generisch",
               "unpersönlich",
               "anonym",
-              "Sehr geehrter Kunde"
+              "Sehr geehrter Kunde",
+              "Sehr geehrte",
+              "Hallo Kunde",
+              "Lieber Kunde",
+              "ohne Namen",
+              "kein Name",
+              "nicht mit Namen",
+              "Namen nicht",
+              "allgemeine Begrüßung",
+              "kennt Namen",
+              "persönlich angesprochen",
+              "allgemein"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Abfrage vertraulicher Daten (Passwort, PIN, TAN): seriöse Absender fragen das nie per Mail ab",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "nach Passwort",
+              "Passwort fragt",
+              "Passwörter eingeben",
+              "Passwort eingeben",
+              "Zugangsdaten",
+              "vertrauliche Daten",
+              "persönliche Daten",
+              "Kontodaten",
+              "PIN",
+              "TAN",
+              "Kreditkarte",
+              "Kreditkartendaten",
+              "Daten bestätigen",
+              "Daten eingeben",
+              "Bankdaten",
+              "Login-Daten",
+              "sensible Daten",
+              "Anmeldedaten"
+            ]
+          ]
+        },
+        {
+          "id": "p7",
+          "text": "Unerwarteter oder unglaubwürdiger Inhalt (Gewinn, unbekannte Rechnung): soll neugierig machen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "zu gut um wahr",
+              "Gewinn",
+              "gewonnen",
+              "Gewinnspiel",
+              "Erbschaft",
+              "unerwartet",
+              "nicht erwartet",
+              "nichts bestellt",
+              "unerwartete Rechnung",
+              "kein Kunde",
+              "gar kein Konto",
+              "Geschenk"
             ]
           ]
         }
@@ -4596,34 +4836,83 @@
           "begriffe": [
             [
               "Zertifikat",
-              "Zertifikate"
+              "Zertifikate",
+              "digitaler Ausweis",
+              "digitale Ausweise",
+              "digitalen Ausweis",
+              "Ausweise",
+              "Ausweis",
+              "Bescheinigung",
+              "gibt Zertifikate",
+              "Zertifikate raus"
             ],
             [
-              "Stelle",
               "Instanz",
               "ausstellt",
               "stellt aus",
               "vertrauenswürdig",
-              "Vertrauen"
+              "Vertrauen",
+              "Firma",
+              "Behörde",
+              "Organisation",
+              "Amt",
+              "Einrichtung",
+              "vergibt",
+              "vergeben",
+              "erstellt",
+              "herausgibt",
+              "gibt aus",
+              "beglaubigt",
+              "Aussteller",
+              "Notar",
+              "vertraut",
+              "verlässlich",
+              "ausgestellt",
+              "gibt raus",
+              "rausgibt"
             ]
           ]
         },
         {
           "id": "p2",
-          "text": "Das Zertifikat verknüpft eine Identität (Person, Domain) mit einem öffentlichen Schlüssel",
+          "text": "Das Zertifikat bestätigt, dass ein öffentlicher Schlüssel wirklich zu einer Identität (Person, Domain) gehört",
           "punkte": 1,
           "begriffe": [
             [
               "öffentlicher Schlüssel",
               "öffentlichen Schlüssel",
               "öffentlichen Schlüssels",
-              "Public Key"
+              "Public Key",
+              "Schlüssel gehört",
+              "Schlüssel wirklich",
+              "Schlüssel dazugehört",
+              "Echtheit",
+              "wirklich gehört",
+              "wirklich ist",
+              "echt",
+              "zugehörig",
+              "gehört zu"
             ],
             [
               "Identität",
               "Inhaber",
               "Domain",
-              "Person"
+              "Person",
+              "Webseite",
+              "Website",
+              "Internetseite",
+              "Seite",
+              "Server",
+              "Firma",
+              "jemand",
+              "wer",
+              "Unternehmen",
+              "Domäne",
+              "Name",
+              "Adresse",
+              "Betreiber",
+              "Organisation",
+              "Antragsteller"
             ]
           ]
         },
@@ -4636,7 +4925,22 @@
               "signiert",
               "Signatur",
               "unterschreibt",
-              "digital signiert"
+              "digital signiert",
+              "unterschrieben",
+              "Unterschrift",
+              "unterzeichnet",
+              "unterzeichnen",
+              "Stempel",
+              "gestempelt",
+              "beglaubigt",
+              "beglaubigen",
+              "bestätigt",
+              "bürgt",
+              "garantiert",
+              "überprüft",
+              "prüft Identität",
+              "geprüft",
+              "signieren"
             ]
           ]
         },
@@ -4651,7 +4955,23 @@
               "SSL",
               "HTTPS",
               "Root",
-              "Vertrauen"
+              "Browsern",
+              "Internetseite sicher",
+              "Warnung",
+              "Betriebssystem",
+              "vertraut dem",
+              "vertraut der",
+              "vertrauen alle",
+              "vertrauen beide",
+              "Let's Encrypt",
+              "DigiCert",
+              "sichere Verbindung",
+              "verschlüsselte Verbindung",
+              "Webseite vertrauen",
+              "Website vertrauen",
+              "Internetseite echt",
+              "Webseite echt",
+              "Webserver echt"
             ]
           ]
         }
@@ -5059,9 +5379,23 @@
           "begriffe": [
             [
               "Verfügbarkeit",
-              "Ausfall"
+              "Ausfall",
+              "Verfügbar",
+              "Ersatzgerät",
+              "ausfällt",
+              "kaputt",
+              "Notebook weg",
+              "weiterarbeiten",
+              "Availability"
             ],
-            "Normal"
+            [
+              "Normal",
+              "mittel",
+              "gering",
+              "niedrig",
+              "nicht so schlimm",
+              "verkraftbar"
+            ]
           ]
         },
         {
@@ -5071,7 +5405,15 @@
           "begriffe": [
             [
               "Vertraulichkeit",
-              "Geheimhaltung"
+              "Geheimhaltung",
+              "vertraulich",
+              "Unbefugte",
+              "Fremde lesen",
+              "geheim",
+              "gestohlen",
+              "Diebstahl",
+              "Datenleck",
+              "Confidentiality"
             ],
             "Hoch"
           ]
@@ -5084,20 +5426,16 @@
             [
               "Integrität",
               "verfälscht",
-              "Korrektheit"
-            ],
-            "Hoch"
-          ]
-        },
-        {
-          "id": "p4",
-          "text": "Gesamtschutzbedarf nach dem Maximumprinzip: Hoch",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "Maximumprinzip",
-              "Maximum",
-              "höchste"
+              "Korrektheit",
+              "integer",
+              "verändert",
+              "falsche Daten",
+              "manipuliert",
+              "Manipulation",
+              "Richtigkeit",
+              "korrekt",
+              "unbemerkt",
+              "Integrity"
             ],
             "Hoch"
           ]
@@ -5282,7 +5620,44 @@
               "manipuliert",
               "manipulieren",
               "Täuschung",
-              "täuscht"
+              "täuscht",
+              "austricksen",
+              "ausgetrickst",
+              "trickst",
+              "Trick",
+              "Tricks",
+              "reinlegen",
+              "reingelegt",
+              "hereinlegen",
+              "täuschen",
+              "getäuscht",
+              "überlisten",
+              "überlistet",
+              "überredet",
+              "manipulativ",
+              "vorgaukeln",
+              "ausgeben als",
+              "gibt sich aus",
+              "gibt sich als",
+              "ausgibt",
+              "angelogen",
+              "belügt",
+              "Mensch statt Technik",
+              "Menschen statt",
+              "nicht Technik sondern Mensch",
+              "Mensch als Schwachstelle",
+              "Schwachstelle Mensch",
+              "Menschen hacken",
+              "hackt Menschen",
+              "beeinflusst",
+              "beeinflussen",
+              "tut so",
+              "als IT-Support ausgeben",
+              "so tun als",
+              "vorspielen",
+              "vorgespielt",
+              "vortäuschen",
+              "jemand anderes ausgibt"
             ]
           ]
         },
@@ -5293,12 +5668,42 @@
           "begriffe": [
             [
               "Psychologie",
-              "Vertrauen",
               "Hilfsbereitschaft",
               "Autorität",
               "Dringlichkeit",
               "Angst",
-              "Neugier"
+              "Neugier",
+              "gutgläubig",
+              "Gutgläubigkeit",
+              "leichtgläubig",
+              "hilfsbereit",
+              "Respekt",
+              "Zeitdruck",
+              "unter Druck",
+              "Druck",
+              "Neugierde",
+              "neugierig",
+              "Gefühle",
+              "Emotionen",
+              "psychologisch",
+              "psychologische",
+              "psychisch",
+              "Chef",
+              "Vorgesetzter",
+              "Freundlichkeit",
+              "Stress",
+              "menschliche Schwächen",
+              "Unwissenheit",
+              "Kollege ausgeben",
+              "falsche Identität",
+              "Schwächen von Menschen",
+              "Schwäche",
+              "Vertrauen ausnutzen",
+              "Vertrauen ausgenutzt",
+              "nutzt Vertrauen",
+              "Vertrauen gewinnen",
+              "Vertrauen erschleichen",
+              "Vertrauen missbrauchen"
             ]
           ]
         },
@@ -5313,35 +5718,26 @@
               "Zugangsdaten",
               "Geheimnisse",
               "unbefugte Zugriffe",
-              "unbefugten Zugriff"
-            ]
-          ]
-        },
-        {
-          "id": "p4",
-          "text": "Beispiele: Phishing, Pretexting, Baiting, Tailgating",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "Phishing",
-              "Pretexting",
-              "Baiting",
-              "Tailgating",
-              "falscher IT-Support"
-            ]
-          ]
-        },
-        {
-          "id": "p5",
-          "text": "Hauptverteidigung: Awareness-Training der Mitarbeiter",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "Awareness",
-              "Schulung",
-              "Training",
-              "sensibilisieren",
-              "Sensibilisierung"
+              "unbefugten Zugriff",
+              "Daten",
+              "Informationen",
+              "Infos",
+              "Zugang",
+              "Zugriff",
+              "Geld",
+              "Überweisung",
+              "ins Gebäude",
+              "ins System",
+              "in Systeme",
+              "reinkommen",
+              "Kennwort",
+              "Zutritt",
+              "herausgeben",
+              "preisgeben",
+              "verraten",
+              "Schadsoftware",
+              "vertrauliche Daten",
+              "vertrauliche Informationen"
             ]
           ]
         }
@@ -7165,7 +7561,35 @@
               "Updates",
               "Patch",
               "Patches",
-              "Sicherheitspatch"
+              "Sicherheitspatch",
+              "aktualisieren",
+              "aktuell halten",
+              "Windows Update",
+              "WSUS",
+              "patchen",
+              "Aktualisierungen",
+              "gepatcht",
+              "neueste Version"
+            ]
+          ]
+        },
+        {
+          "id": "p10",
+          "text": "Datensicherung oder Festplattenverschlüsselung einrichten (T)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Backup",
+              "Backups",
+              "Datensicherung",
+              "Sicherungskopie",
+              "BitLocker",
+              "Festplatte verschlüsseln",
+              "Festplattenverschlüsselung",
+              "Verschlüsselung",
+              "Daten sichern",
+              "regelmäßige Sicherungen",
+              "Sicherungen"
             ]
           ]
         },
@@ -7178,7 +7602,11 @@
               "Firewall",
               "Ports",
               "Port",
-              "Angriffsfläche"
+              "Angriffsfläche",
+              "Netzwerksegment",
+              "Portfreigabe",
+              "Portfreigaben",
+              "schließen"
             ]
           ]
         },
@@ -7189,10 +7617,18 @@
           "begriffe": [
             [
               "Dienste",
-              "Dienst",
-              "deaktivieren",
               "Services",
-              "abschalten"
+              "abschalten",
+              "Rollen Features",
+              "unnötige Programme",
+              "unnötige Software",
+              "unnötige Rollen",
+              "nicht benötigte",
+              "unnötige",
+              "deinstallieren",
+              "überflüssige",
+              "SMBv1",
+              "entfernen"
             ]
           ]
         },
@@ -7207,7 +7643,31 @@
               "minimale Rechte",
               "Benutzerrechte",
               "Administratorrechte",
-              "Berechtigungen"
+              "Berechtigungen",
+              "nur nötige Rechte",
+              "wenig Rechte",
+              "minimalen Rechten",
+              "Berechtigung",
+              "Rechtevergabe",
+              "Zugriffsrechte",
+              "Standardkonto",
+              "Administrator umbenennen",
+              "Gastkonto",
+              "Admin-Konto",
+              "Adminkonto",
+              "Rollen vergeben",
+              "NTFS-Rechte",
+              "LAPS",
+              "Rechte vergeben",
+              "Rechte einschränken",
+              "Rechte begrenzen",
+              "Rechte bekommen",
+              "Rechte brauchen",
+              "nur Rechte die",
+              "Rechten arbeiten",
+              "Rechte Nutzer",
+              "Admin-Rechte",
+              "Adminrechte"
             ]
           ]
         },
@@ -7220,20 +7680,53 @@
               "Logging",
               "Protokollierung",
               "Audit",
-              "Protokolle"
+              "Protokolle",
+              "Log",
+              "Logs",
+              "protokollieren",
+              "protokolliert",
+              "Monitoring",
+              "Überwachung",
+              "überwachen",
+              "Ereignisanzeige",
+              "Ereignisprotokoll",
+              "SIEM",
+              "Alarm",
+              "mitloggen"
             ]
           ]
         },
         {
           "id": "p6",
-          "text": "Richtlinie: nur autorisierte Administratoren erhalten Admin-Zugang (O)",
+          "text": "Organisatorische Regelung: wer Admin-Zugang hat, Zuständigkeiten, Dokumentation, Schulung, Zutritt (O)",
           "punkte": 1,
           "begriffe": [
             [
               "Richtlinie",
               "Administrationsrichtlinie",
               "autorisierte Administratoren",
-              "Admin-Zugang"
+              "Admin-Zugang",
+              "festlegen wer",
+              "schriftlich wer",
+              "wer darf",
+              "wer Zugriff",
+              "wer Adminrechte",
+              "wer zuständig",
+              "zuständig",
+              "Zuständigkeiten",
+              "Dokumentation",
+              "dokumentieren",
+              "Vorgabe",
+              "Anweisung",
+              "Schulung",
+              "schulen",
+              "Admins schulen",
+              "Verantwortliche",
+              "Notfallplan",
+              "Zutritt",
+              "Serverraum abgeschlossen",
+              "Vier-Augen",
+              "nur Admins"
             ]
           ]
         },
@@ -7248,20 +7741,54 @@
               "Audit",
               "Audits",
               "Penetrationstest",
-              "regelmäßig"
+              "regelmäßig prüfen",
+              "regelmäßig kontrollieren",
+              "regelmäßige Kontrolle",
+              "Kontrollen",
+              "Schwachstellenscan",
+              "Schwachstellen-Scan",
+              "Pentest",
+              "überprüfen",
+              "jährlich",
+              "monatlich",
+              "vierteljährlich"
             ]
           ]
         },
         {
           "id": "p8",
-          "text": "Weitere Härtung: Virenschutz, Backup, Passwortrichtlinie",
+          "text": "Virenschutz einrichten und aktuell halten (T)",
           "punkte": 1,
           "begriffe": [
             [
               "Virenschutz",
-              "Backup",
+              "Antivirus",
+              "Virenscanner",
+              "Defender",
+              "Antivirenprogramm",
+              "Endpoint",
+              "Malwareschutz",
+              "Virenprogramm"
+            ]
+          ]
+        },
+        {
+          "id": "p9",
+          "text": "Starke Passwörter bzw. Mehr-Faktor-Anmeldung vorgeben (T/O)",
+          "punkte": 1,
+          "begriffe": [
+            [
               "Passwort",
-              "Antivirus"
+              "Passwörter",
+              "Kennwort",
+              "Kennwörter",
+              "Passwortrichtlinie",
+              "2FA",
+              "MFA",
+              "Zwei-Faktor",
+              "Mehrfaktor",
+              "Kontosperrung",
+              "starke Passwörter"
             ]
           ]
         }
@@ -8272,11 +8799,33 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Security by Design",
               "von Anfang an",
               "Entwicklungsprozess",
               "von Beginn an",
-              "Entwurf"
+              "von Anfang",
+              "gleich mitgedacht",
+              "mitgedacht",
+              "mitgeplant",
+              "mit eingeplant",
+              "schon beim Planen",
+              "schon beim Entwickeln",
+              "schon bei der Planung",
+              "schon bei der Entwicklung",
+              "bei der Entwicklung",
+              "während der Entwicklung",
+              "von vornherein",
+              "ab der Planung",
+              "nicht erst am Ende",
+              "nicht nachträglich",
+              "nicht erst hinterher",
+              "nicht im Nachhinein",
+              "eingebaut",
+              "direkt eingeplant",
+              "erste Planung",
+              "gleich am Anfang",
+              "am Anfang",
+              "eingeplant",
+              "von der ersten"
             ]
           ]
         },
@@ -8292,7 +8841,37 @@
               "Bedrohungsanalyse",
               "Threat Modeling",
               "Code-Review",
-              "Verschlüsselung"
+              "Verschlüsselung",
+              "verschlüsselt",
+              "verschlüsselte",
+              "Rechte festgelegt",
+              "wer was sehen",
+              "wer darf was",
+              "Rollen",
+              "Rollen und Rechte",
+              "Rechtesystem",
+              "Zugriffsrechte",
+              "Zugriffskonzept",
+              "Rechteverwaltung",
+              "Eingaben prüfen",
+              "Eingaben geprüft",
+              "Eingabeprüfung",
+              "Eingabevalidierung",
+              "SQL-Injection",
+              "Penetrationstest",
+              "Sicherheitstests",
+              "Sicherheitstest",
+              "gehasht",
+              "Passwort-Hash",
+              "Hashing",
+              "Architektur",
+              "nur eigene Zeiten",
+              "Zugriffsschutz",
+              "Login geplant",
+              "Codeprüfung",
+              "Schwachstellen",
+              "Risikoanalyse",
+              "verschlüsseln"
             ]
           ]
         },
@@ -8302,12 +8881,36 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Security by Default",
               "Voreinstellung",
               "Voreinstellungen",
               "Standardeinstellung",
               "Standardeinstellungen",
-              "Auslieferung"
+              "Auslieferung",
+              "ab Werk",
+              "von Haus aus",
+              "Grundeinstellung",
+              "Grundeinstellungen",
+              "Werkseinstellung",
+              "Werkseinstellungen",
+              "standardmäßig",
+              "von Beginn sicher eingestellt",
+              "vorkonfiguriert",
+              "voreingestellt",
+              "sicher eingestellt",
+              "direkt nach der Installation",
+              "nach der Installation",
+              "nach Installation",
+              "ohne etwas einzustellen",
+              "ohne dass man etwas",
+              "ausgeliefert",
+              "schon sicher",
+              "Standard sicher",
+              "ohne Konfiguration",
+              "im Auslieferungszustand",
+              "bei Lieferung",
+              "Voreingestellte",
+              "sofort sicher",
+              "Standardmäßige"
             ]
           ]
         },
@@ -8322,7 +8925,44 @@
               "Erstanmeldung",
               "minimale Rechte",
               "deaktiviert",
-              "minimal"
+              "minimal",
+              "Passwort ändern",
+              "Passwort geändert",
+              "eigenes Passwort",
+              "Passwort setzen",
+              "neues Passwort",
+              "beim ersten Login",
+              "beim ersten Anmelden",
+              "erster Anmeldung",
+              "erste Anmeldung",
+              "ersten Anmeldung",
+              "ausgeschaltet",
+              "abgeschaltet",
+              "aus sein",
+              "nur eigene Zeiten",
+              "nur seine eigenen",
+              "nur die eigenen",
+              "eigene Zeiten",
+              "eigenen Zeiten",
+              "keine Rechte",
+              "wenigsten Rechte",
+              "geringste Rechte",
+              "geringsten Rechte",
+              "wenig Rechte",
+              "automatisch abgemeldet",
+              "automatische Abmeldung",
+              "automatisch abmelden",
+              "automatischer Logout",
+              "2FA aktiv",
+              "2FA an",
+              "HTTPS aktiv",
+              "gesperrt",
+              "muss freigeschaltet",
+              "freischalten",
+              "erst freigeben",
+              "Zwei-Faktor aktiv",
+              "nur HTTPS",
+              "standardmäßig aus"
             ]
           ]
         }
