@@ -39,8 +39,8 @@ SCHLUSS_SPUR = {"DL1": "A", "EA3": "A", "EP2": "B"}   # uebrige Schluss-Pakete: 
 BRAUCHT = {
     "BR5": ["BR1", "BW1"], "BR6": ["BR2", "BR5"], "BR7": ["P08", "GW1"], "BR8": ["BR7"], "BR9": ["BR8"], "GW1": ["G3", "RT4", "E1"], "NEU1": ["PR1"], "NEU2": ["PR1"], "AB1": ["L99", "PT1"],
     "N1": ["L-KAT"], "N2": ["L-KAT"], "N3": ["L-KAT"], "N4": ["L-KAT"], "G1": ["L-KAT"], "G2": ["L-KAT"], "G3": ["L-KAT"],
-    "PS1": ["GW1", "G3", "RT4"], "PS2": ["GW1", "G3", "RT4"], "PS3": ["GW1", "G3", "RT4"], "MU1": ["RT4", "E1", "G3"],
-    "KS5": ["KS4", "BSP2", "PT1"], "CR1": ["CR0"], "CR2": ["CR0"], "CR3": ["CR0"], "SI1": ["CR0"], "SI3": ["SI1"], "V1": ["KX5"], "PA1": ["PS3"],
+    "PS1": ["GW1", "G3", "RT4"], "PS2": ["PS1"], "PS3": ["PS1"], "MU1": ["RT4", "E1", "G3"],
+    "KS5": ["KS4", "BSP2", "PT1"], "CR1": ["CR0"], "CR2": ["CR0"], "CR3": ["CR0"], "SI1": ["CR0"], "SI3": ["SI1"], "V1": ["KX5"], "PA1": ["PS1", "PS2", "PS3"],
     "RG1": ["CR2", "CR3", "SI1", "CK1", "CK2", "CK3"],
     "KX2": ["PT1", "SE4"], "K7": ["T05", "P08"], "KX3": ["G3", "E1"], "KX4": ["TI"], "DO1": ["TI", "PS3"], "KX7": ["TI", "R3", "V1", "PS3", "FE1", "AB1", "DO1", "PA1", "BR9"],
     "EF1": ["KE1"], "EA1": ["EF1"], "EA2": ["EF1"], "EA3": ["EF1"], "EA4": ["EF1"], "DL1": ["EA3"], "EP1": ["EA1", "EA2", "EA3", "EA4", "DL1"],
