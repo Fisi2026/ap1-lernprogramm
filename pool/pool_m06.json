@@ -6725,13 +6725,13 @@
       ],
       [
         "SMS-Code oder Authenticator-App",
-        "Faktor Besitz (Telefon); praktisch für 2FA, aber nicht perfekt sicher (SIM-Swap)"
+        "Faktor Besitz (Telefon); praktisch für 2FA, aber nicht perfekt sicher (SMS: SIM-Swap)"
       ]
     ],
     "extra": [
       "Faktor Ort; Anmeldung nur aus dem Firmennetz"
     ],
-    "erklaerungKurz": "Authentifizierungsmittel haben unterschiedliche Stärken und Schwächen: Passwort bequem aber anfällig, Biometrie stark aber nicht reversibel, Token physisch aber verlierbar, App praktisch aber SIM-Swap-Risiko.",
+    "erklaerungKurz": "Authentifizierungsmittel haben unterschiedliche Stärken und Schwächen: Passwort bequem aber anfällig, Biometrie stark aber nicht reversibel, Token physisch aber verlierbar, SMS-Code praktisch, aber mit SIM-Swap-Risiko.",
     "erklaerungLang": "Bei der Wahl der Authentifizierungsmittel muss man Sicherheit und Usability (Bedienbarkeit) abwägen.\n• Passwörter sind weit verbreitet, aber anfällig für Phishing, Wörterbuchattacken und Brute-Force.\n• Biometrische Verfahren (Fingerabdruck) sind sehr sicher, können aber nicht wie ein Passwort zurückgesetzt werden – ein einmal kompromittiertes Merkmal bleibt es lebenslang.\n• Smartcards und Hardware-Token (z. B. YubiKey) sind sehr sicher und aus der Ferne kaum angreifbar, sind aber physisch verlierbar.\n• SMS und Authenticator-Apps sind praktisch für 2FA, aber SMS ist anfällig für SIM-Swap-Attacken (SMS = Short Message Service; SIM = Subscriber Identity Module).\nMerke: Best Practice ist eine Kombination: starkes Passwort + Biometrie oder Hardware-Token für höchste Sicherheit.",
     "verweis": "Modul 06, Abschnitt 6.4 Authentifizierungsmittel und deren Eigenschaften",
     "frage": "Ordnen Sie jedes Authentifizierungsmittel dem Faktor und seiner Charakteristik zu."
@@ -7079,7 +7079,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "In der Diephaus Klinikapotheke GmbH wird eine Zugriffskontrolle mit Rollen implementiert: „Sachbearbeiter“, „Finanzbuchhalter“, „Admin“. Welches Prinzip wird hier umgesetzt?",
+    "frage": "In der Diephaus Klinikapotheke GmbH hängen die Berechtigungen nicht an einzelnen Personen, sondern an Funktionen wie „Sachbearbeiter“, „Finanzbuchhalter“ und „Admin“. Wer neu als Sachbearbeiter anfängt, bekommt automatisch dieselben Rechte wie die anderen Sachbearbeiter. Welches Modell der Zugriffskontrolle wird hier umgesetzt?",
     "optionen": [
       "Role-Based Access Control (RBAC)",
       "Attribute-Based Access Control (ABAC)",
@@ -7150,7 +7150,7 @@
     "typ": "freitext",
     "schwierigkeit": 4,
     "frage": "Ein neuer Windows-Server wird in der Kastorf Winterdienst GmbH aufgesetzt. Erstellen Sie einen kurzen Härtungsplan (mind. 4 Maßnahmen) für den Server und kategorisieren Sie jede als Technisch (T) oder Organisatorisch (O).",
-    "musterloesung": "Härtungsplan für Windows-Server: (1) (T) Betriebssystem-Update: Windows auf neueste Version und alle Security Patches einspielen. Begründung: Alte Schwachstellen sind Einstiegspunkt Nummer 1. (2) (T) Firewall aktivieren: Windows Defender Firewall mit „Deny by Default“-Regeln. Nur erforderliche Ports freigeben (z. B. Port 3389 für RDP nur vom Admin-Netzwerk). Begründung: Minimale Angriffsfläche. (3) (T) Unnötige Dienste deaktivieren: Services wie „Remote Assistance“, „Print Spooler“ deaktivieren wenn nicht nötig. Begründung: Jeder Dienst ist potenzielle Schwachstelle. (4) (T) Benutzerrechte einschränken (Least Privilege): Anwendungen mit minimalen Rechten laufen lassen (nicht als Admin). Dateifreigaben mit restrictiven Berechtigungen. Begründung: Begrenzt Schaden bei Kompromittierung. (5) (T) Logging aktivieren: Audit Policy für Anmeldungen, Dateizugriffe, Privilegien-Änderungen aktivieren. Begründung: Forensik und Früherkennung. (6) (O) Administrations-Richtlinie: Nur autorisierte Administratoren haben Admin-Zugang. RDP nur vom Admin-Netzwerk. Begründung: Risiko von unbefugtem Admin-Zugriff minimieren. (7) (O) Regelmäßige Sicherheitschecks: Monatliche Patches, vierteljährliche Audits, jährliche Penetrationstests. Begründung: Kontinuierliche Verbesserung.",
+    "musterloesung": "Härtungsplan für Windows-Server: (1) (T) Betriebssystem-Update: Windows auf neueste Version und alle Security Patches einspielen. Begründung: Alte Schwachstellen sind Einstiegspunkt Nummer 1. (2) (T) Firewall aktivieren: Windows Defender Firewall mit „Deny by Default“-Regeln. Nur erforderliche Ports freigeben (z. B. Port 3389 für RDP nur vom Admin-Netzwerk). Begründung: Minimale Angriffsfläche. (3) (T) Unnötige Dienste deaktivieren: Services wie „Remote Assistance“, „Print Spooler“ deaktivieren wenn nicht nötig. Begründung: Jeder Dienst ist potenzielle Schwachstelle. (4) (T) Benutzerrechte einschränken (Least Privilege): Anwendungen mit minimalen Rechten laufen lassen (nicht als Admin). Dateifreigaben mit restriktiven Berechtigungen. Begründung: Begrenzt Schaden bei Kompromittierung. (5) (T) Logging aktivieren: Audit Policy für Anmeldungen, Dateizugriffe, Privilegien-Änderungen aktivieren. Begründung: Forensik und Früherkennung. (6) (O) Administrations-Richtlinie: Nur autorisierte Administratoren haben Admin-Zugang. RDP nur vom Admin-Netzwerk. Begründung: Risiko von unbefugtem Admin-Zugriff minimieren. (7) (O) Regelmäßige Sicherheitschecks: Monatliche Patches, vierteljährliche Audits, jährliche Penetrationstests. Begründung: Kontinuierliche Verbesserung.",
     "punkteliste": {
       "nennungen": 4,
       "punkte": [
@@ -7267,7 +7267,7 @@
       ]
     },
     "erklaerungKurz": "Härtungsplan: Patches, Firewall, minimale Dienste, minimale Rechte, Logging, Admin-Policy, regelmäßige Kontrollen.",
-    "erklaerungLang": "Ein Härtungsplan deckt technische Härtung, Zugriffskontrolle und Organisation ab.\n• Technische Härtung: Patches, Firewall, Deaktivierung nicht benötigter Dienste, Verschlüsselung.\n• Zugriffskontrolle: Least Privilege (minimale Rechte), Audit-Logging.\n• Organisatorische Härtung: Richtlinien, Schulungen, regelmäßige Überprüfungen.\n• Die Reihenfolge ist wichtig: erst die Konfiguration nach der Installation, dann Patches, dann die Firewall, dann die spezifische Anwendungs-Härtung.\nMerke: System-Härtung ist kein einmaliger Prozess, sondern kontinuierlich – ein gut gehärteter Server widersetzt sich den meisten automatischen Angriffen.",
+    "erklaerungLang": "Ein Härtungsplan deckt technische Härtung, Zugriffskontrolle und Organisation ab.\n• Technische Härtung: Patches, Firewall, Deaktivierung nicht benötigter Dienste, Verschlüsselung.\n• Zugriffskontrolle: Least Privilege (minimale Rechte), Audit-Logging.\n• Organisatorische Härtung: Richtlinien, Schulungen, regelmäßige Überprüfungen.\nMerke: System-Härtung ist kein einmaliger Prozess, sondern kontinuierlich – ein gut gehärteter Server widersetzt sich den meisten automatischen Angriffen.",
     "verweis": "Modul 06, Abschnitt 6.4 Härtung von Serversystemen und Best Practices",
     "schluesselbegriffe": {
       "pflicht": [
@@ -7355,7 +7355,7 @@
     "gebiet": "A3",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "Bei einem ___ -Angriff täuscht der Angreifer einem Opfer vor, er sei jemand anderes (z. B. IT-Support, Chef, Lieferant) und sammelt so Informationen oder veranlasst Handlungen ohne echte Legitimation.",
+    "frage": "Beim ___ erfindet der Angreifer eine glaubwürdige Geschichte als Vorwand, meist am Telefon: Er gibt sich z. B. als IT-Support oder Lieferant aus und fragt das Opfer im Gespräch nach Informationen.",
     "luecken": [
       {
         "optionen": [
@@ -7368,7 +7368,7 @@
       }
     ],
     "erklaerungKurz": "Pretexting: Angreifer erfindet falschen Grund/Kontext, um Informationen zu bekommen oder Verhalten zu beeinflussen.",
-    "erklaerungLang": "Pretexting heißt: Der Angreifer schafft einen falschen Kontext (Pretext = Vorwand).\n• IT-Support-Anruf: „Wir aktualisieren die Systeme, bitte Passwort sagen“ (IT = Informationstechnik).\n• Falscher Handwerker: „Ich bin vom Schlosser“.\n• Falsche Lieferung: „Ich habe ein Paket für Sie“.\n• Der Angreifer recherchiert vorher oft und wirkt dadurch glaubwürdig.\nMerke: Ein echter IT-Support wird niemals das Passwort am Telefon fragen.",
+    "erklaerungLang": "Pretexting heißt: Der Angreifer schafft einen falschen Kontext (Pretext = Vorwand).\n• IT-Support-Anruf: „Wir aktualisieren die Systeme, bitte Passwort sagen“ (IT = Informationstechnik).\n• Falscher Handwerker: „Ich bin vom Schlüsseldienst“.\n• Falsche Lieferung: „Ich habe ein Paket für Sie“.\n• Der Angreifer recherchiert vorher oft und wirkt dadurch glaubwürdig.\nMerke: Ein echter IT-Support fragt niemals am Telefon nach dem Passwort.",
     "verweis": "Modul 06, Abschnitt 6.1 Social Engineering und Pretexting"
   },
   {
@@ -7403,7 +7403,7 @@
       ],
       [
         "Baiting",
-        "Angebot mit Köder wie USB-Stick im Parkplatz"
+        "Angebot mit Köder wie USB-Stick auf dem Parkplatz"
       ],
       [
         "CEO-Fraud",
@@ -7452,7 +7452,7 @@
       ]
     ],
     "erklaerungKurz": "Art. 32 DSGVO verlangt TOM: technische Maßnahmen wirken am System, organisatorische an Regeln und Menschen.",
-    "erklaerungLang": "Die Trennung fragt danach, woran die Maßnahme ansetzt – am System oder an der Organisation.\n• Technisch sind Verschlüsselung, Virenschutz, Firewall, Backup und Netzwerk-Segmentierung: sie wirken auch dann, wenn niemand hinsieht.\n• Organisatorisch sind Richtlinien, Schulungen, Berechtigungskonzepte sowie Zutritts- und Zugriffskontrolle: sie wirken über Regeln und über das Verhalten der Beschäftigten.\n• Beide Gruppen ersetzen einander nicht – eine Passwort-Policy ohne technische Durchsetzung bleibt eine Bitte, und Verschlüsselung ohne Schlüsselverwaltung ist ein Risiko.\nMerke: Art. 32 verlangt beides, weil jede Gruppe allein eine offene Flanke lässt.",
+    "erklaerungLang": "Die Trennung fragt danach, woran die Maßnahme ansetzt – am System oder an der Organisation.\n• Technisch sind Verschlüsselung, Virenschutz, Firewall, Backup und Netzwerk-Segmentierung: sie wirken auch dann, wenn niemand hinsieht.\n• Organisatorisch sind Richtlinien, Schulungen, Berechtigungskonzepte sowie Regeln für Zutritt und Zugriff: Sie wirken über Regeln und über das Verhalten der Beschäftigten.\n• Beide Gruppen ersetzen einander nicht – eine Passwort-Policy ohne technische Durchsetzung bleibt eine Bitte, und Verschlüsselung ohne Schlüsselverwaltung ist ein Risiko.\nMerke: Art. 32 verlangt beides, weil jede Gruppe allein eine offene Flanke lässt.",
     "verweis": "Modul 06, Abschnitt 6.1 – Technische und organisatorische Maßnahmen (TOM)"
   },
   {
@@ -7610,7 +7610,7 @@
       4
     ],
     "erklaerungKurz": "TOM sind technische Maßnahmen (Verschlüsselung, Zugriffskontrolle, Backups) und organisatorische Maßnahmen (Schulung).",
-    "erklaerungLang": "Art. 32 DSGVO verpflichtet zu „angemessenen“ technischen und organisatorischen Maßnahmen (DSGVO = Datenschutz-Grundverordnung).\n• Technische Maßnahmen: Verschlüsselung, Firewalls, Authentifizierung, Backup, Logging.\n• Organisatorische Maßnahmen: Richtlinien, Schulung, Incident Response, Zugriffskontrolle.\n• Die Datenschutz-Folgenabschätzung ist keine TOM nach Art. 32, sondern eine eigene Pflicht nach Art. 35 DSGVO (bei voraussichtlich hohem Risiko).\n• Angemessenheit bedeutet: risikoadäquat und proportional zur Art und zum Umfang der Datenverarbeitung.\nMerke: Eine Versicherung mildert Folgen, schützt aber keine Daten.",
+    "erklaerungLang": "Art. 32 DSGVO verpflichtet zu „angemessenen“ technischen und organisatorischen Maßnahmen (DSGVO = Datenschutz-Grundverordnung).\n• Technische Maßnahmen: Verschlüsselung, Firewalls, Authentifizierung, Backup, Logging.\n• Organisatorische Maßnahmen: Richtlinien, Schulung, Incident Response, Berechtigungskonzept.\n• Die Datenschutz-Folgenabschätzung ist keine TOM nach Art. 32, sondern eine eigene Pflicht nach Art. 35 DSGVO (bei voraussichtlich hohem Risiko).\n• Angemessenheit bedeutet: risikoadäquat und proportional zur Art und zum Umfang der Datenverarbeitung.\nMerke: Eine Versicherung mildert Folgen, schützt aber keine Daten.",
     "verweis": "Modul 06, Abschnitt 6.1 – Technische und organisatorische Maßnahmen (TOM)",
     "distraktorErklaerungen": [
       "",
@@ -7652,7 +7652,7 @@
       {
         "optionen": [
           "Timing-Attacken",
-          "Schlüsselaustausch-Problemen",
+          "dem Schlüsselaustausch",
           "Bitfehlern",
           "hohem Rechenaufwand"
         ],
@@ -7668,7 +7668,7 @@
         "loesung": 1
       }
     ],
-    "erklaerungKurz": "Symmetrische Verschlüsselung: ein Schlüssel (schnell, aber Schlüssel-Austausch-Problem). Asymmetrische Verschlüsselung: öffentlich + privat (sicherer, langsamer).",
+    "erklaerungKurz": "Symmetrische Verschlüsselung: ein Schlüssel (schnell, aber Schlüssel-Austausch-Problem). Asymmetrische Verschlüsselung: öffentlich + privat (kein geheimer Schlüssel muss ausgetauscht werden, dafür langsamer).",
     "erklaerungLang": "Symmetrisch heißt ein Schlüssel für beide Richtungen, asymmetrisch heißt ein Schlüsselpaar.\n• Symmetrische Verschlüsselung (z. B. AES) nutzt denselben Schlüssel zum Verschlüsseln und Entschlüsseln (AES = Advanced Encryption Standard).\n• Vorteil: sehr schnell. Nachteil: Der Schlüssel muss sicher ausgetauscht werden, was bei vielen Partnern komplex ist.\n• Asymmetrische Verschlüsselung (z. B. RSA) nutzt einen öffentlichen und einen privaten Schlüssel (RSA = Rivest-Shamir-Adleman).\n• Der öffentliche Schlüssel kann frei verteilt werden, der private bleibt geheim.\nMerke: In der Praxis kombiniert man beide (Hybrid): asymmetrisch für den Schlüsselaustausch, symmetrisch für die Datenverschlüsselung (TLS/SSL).",
     "verweis": "Modul 06, Abschnitt 6.4 – Verschlüsselung (symmetrisch und asymmetrisch)"
   },
