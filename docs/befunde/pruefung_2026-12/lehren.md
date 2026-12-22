@@ -33,3 +33,4 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Die Lösung ist eine Zahl aus der Aufgabe** (M06-010, M06-018): Das Ergebnis darf nicht schon als Angabe im Text stehen. Suchweg: richtige Option wörtlich in `frage` suchen.
 - **IDS am falschen Segment** (M06-623): Ein NIDS sieht nur das Segment, an dem es hängt; am Core-Switch im LAN keinen DMZ-Verkehr.
 - **Beauftragte „verantworten“ nicht** (M06-209): Datenschutzbeauftragte beraten und überwachen, verantwortlich bleibt das Unternehmen. Suchweg: `beauftragte.{0,40}verantwort`.
+- **Erklärungen zweier falscher Optionen vertauscht** (M07-203, M07-205): Jede Erklärung gegen ihre eigene Option lesen. Poolweit über gemeinsame Wörter gemessen (F096): M07-205 war der einzige klare Treffer; M07-203 fiel nur beim Lesen auf, die Messung findet also nicht alle.

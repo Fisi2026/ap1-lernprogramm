@@ -3594,7 +3594,7 @@
     "typ": "mc",
     "schwierigkeit": 4,
     "rechner": true,
-    "frage": "Ein Kunde beauftragt die Rothenmoor Infrastrukturservice GmbH mit einer Infrastruktur-Migration (Auftragswert 80.000 EUR, Lieferfrist 12 Wochen). Nach 16 Wochen ist das Projekt immer noch nicht abgeschlossen (4 Wochen Verzug). Der Kunde hat mit Konventionalstrafen von 500 EUR/Woche und maximaler Deckelung 5 % gerechnet, kündigt jetzt den Vertrag. Welche Rechte und Konsequenzen hat der Kunde?",
+    "frage": "Ein Kunde beauftragt die Rothenmoor Infrastrukturservice GmbH mit einer Infrastruktur-Migration (Auftragswert 80.000 EUR, Lieferfrist 12 Wochen). Nach 16 Wochen ist das Projekt immer noch nicht abgeschlossen (4 Wochen Verzug). Vereinbart ist eine Konventionalstrafe von 500 EUR je Woche Verzug, höchstens 5 % des Auftragswerts. Der Kunde will den Vertrag jetzt kündigen. Welche Rechte hat er?",
     "optionen": [
       "Rücktritt nach erfolgloser Nachfrist + Konventionalstrafe (2.000 EUR für 4 Wochen) + Schadensersatz bei Verschulden",
       "Nur die Konventionalstrafe von 2.000 EUR; ein Rücktritt ist wegen der vereinbarten Deckelung von 5 % ausgeschlossen",
@@ -3609,7 +3609,7 @@
       "Eine solche Branchenüblichkeit gibt es nicht. Der Verzug beträgt 4 Wochen – die Frist von 12 Wochen ist um vier Wochen überschritten, und damit greifen die vereinbarten Rechte."
     ],
     "erklaerungKurz": "Lieferverzug nach 16 Wochen (statt 12 geplant) = 4 Wochen zu spät. Der Kunde kann: (1) Konventionalstrafe (4 Wochen × 500 EUR = 2.000 EUR, unter der Deckelung von 5 % = 4.000 EUR); (2) Nachfrist zur Leistung setzen; (3) nach erfolglosem Fristablauf Rücktritt vom Vertrag; (4) ggf. Schadensersatz.",
-    "erklaerungLang": "Lieferverzug gibt dem Käufer mehrere Rechte – von der Konventionalstrafe bis zum Rücktritt.\n• KONVENTIONALSTRAFE: 500 EUR pro Woche × 4 Wochen = 2.000 EUR. Die Deckelung liegt bei 5 % von 80.000 EUR = 4.000 EUR und greift hier nicht.\n• ACHTUNG: Gezählt werden die Wochen NACH Ablauf der vereinbarten Frist – von Woche 13 bis Woche 16, also vier Wochen, nicht die 16 Wochen Gesamtdauer.\n• NACHFRIST: Der Kunde setzt eine angemessene Frist zur Leistung, z. B. 1 weitere Woche. Beim Verzug heißt das nicht Nacherfüllung – die gehört zu den Mängelrechten.\n• RÜCKTRITT: wenn die Nachfrist erfolglos abgelaufen ist.\n• SCHADENSERSATZ: über die Konventionalstrafe hinaus, wenn der Verzug fahrlässig bzw. schuldhaft verschuldet wurde.\n• Die „Kündigung“ des Kunden wirkt als Rücktritt erst, wenn die Nachfrist erfolglos abgelaufen ist.\nMerke: Der Auftragnehmer schuldet zusätzlich Schadensersatz, wenn der Verzug schuldhaft war – z. B. durch schlechte Planung oder Personalausfall ohne Backup.",
+    "erklaerungLang": "Lieferverzug gibt dem Käufer mehrere Rechte – von der Konventionalstrafe bis zum Rücktritt.\n• KONVENTIONALSTRAFE: 500 EUR pro Woche × 4 Wochen = 2.000 EUR. Die Deckelung liegt bei 5 % von 80.000 EUR = 4.000 EUR und greift hier nicht.\n• ACHTUNG: Gezählt werden die Wochen NACH Ablauf der vereinbarten Frist – von Woche 13 bis Woche 16, also vier Wochen, nicht die 16 Wochen Gesamtdauer.\n• NACHFRIST: Der Kunde setzt eine angemessene Frist zur Leistung, z. B. 1 weitere Woche. Beim Verzug heißt das nicht Nacherfüllung – die gehört zu den Mängelrechten.\n• RÜCKTRITT: wenn die Nachfrist erfolglos abgelaufen ist.\n• SCHADENSERSATZ: über die Konventionalstrafe hinaus, wenn der Auftragnehmer den Verzug verschuldet hat (vorsätzlich oder fahrlässig).\n• Die „Kündigung“ des Kunden wirkt als Rücktritt erst, wenn die Nachfrist erfolglos abgelaufen ist.\nMerke: Der Auftragnehmer schuldet zusätzlich Schadensersatz, wenn der Verzug schuldhaft war – z. B. durch schlechte Planung oder Personalausfall ohne Backup.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörung: Verzug und Rechte des Käufers"
   },
   {
@@ -3683,7 +3683,7 @@
     "distraktorErklaerungen": [
       "",
       "Konkludentes Handeln ist rechtlich bindend — stillschweigende Abnahme durch produktive Nutzung ist gültig.",
-      "Eine Abnahme kann auch konkludent erfolgen, nicht nur durch Unterschrift.",
+      "Wer produktiv nutzt, ohne zu rügen, nimmt damit ab. Außerdem gilt das fertige Werk als abgenommen, wenn der Kunde eine angemessene Frist verstreichen lässt, ohne einen Mangel zu nennen (§ 640 Abs. 2 BGB).",
       "Produktive Nutzung zeigt Akzeptanz, nicht Ablehnung."
     ],
     "erklaerungKurz": "Konkludente Abnahme nach § 640 BGB: Wenn der Kunde die Leistung nutzt, ohne Mängel zu rügen, gilt sie als abgenommen — auch ohne Unterschrift.",
@@ -3759,8 +3759,8 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Pilot-Phase ist wichtig, um Probleme zu erkennen, bevor alle betroffen sind.",
-      "Schulung muss mit oder vor Rollout stattfinden, nicht nach.",
+      "Die Schulung muss vor oder mit dem Rollout stattfinden, nicht danach.",
+      "Eine Pilotphase ist wichtig, um Probleme zu erkennen, bevor alle betroffen sind.",
       "Feedback wird NACH dem Rollout eingeholt, um Verbesserungen zu lernen."
     ],
     "erklaerungKurz": "Change-Management-Phasen: (1) Kommunikation/Kick-off (Vorbereitung); (2) Pilot (kleine Testgruppe); (3) Schulung+Rollout (großflächig); (4) Feedback (Verbesserungen).",
@@ -3838,8 +3838,8 @@
     "distraktorErklaerungen": [
       "",
       "Das ist genau umgekehrt.",
-      "Ein Upgrade zu besseren Switches ist Upselling (höherwertige Variante desselben Produkts), nicht Cross-Selling.",
-      "Backup ist ein anderes Produkt als Netzwerk — das ist Cross-Selling, nicht Upselling."
+      "Backup ist ein anderes Produkt als das Netzwerk – das ist Cross-Selling, nicht Upselling.",
+      "Ein Upgrade zu besseren Switches ist Upselling (höherwertige Variante desselben Produkts), nicht Cross-Selling."
     ],
     "erklaerungKurz": "Upselling: höherwertige Variante desselben Produkts („bessere Switches“). Cross-Selling: komplementäres anderes Produkt („Backup“). Beide nutzen bestehende Kundenbeziehung.",
     "erklaerungLang": "Upselling verkauft höherwertig, Cross-Selling verkauft ergänzend.\n• Upselling („nach oben verkaufen“): Der Kunde hat Netzwerk-Switches gekauft und nutzt sie. Der Verkäufer sagt: „Die neuen 10-Gigabit-Switches sind schneller und redundanter als eure aktuellen 1-Gigabit-Switches. Sollen wir upgraden?“\n• Der Kunde kauft eine höherwertige Version desselben Produkts. Vorteil: Der Verkäufer kann den Erfolg des ersten Projekts nutzen, um Vertrauen zu bauen.\n• Cross-Selling („quer verkaufen“): Nach erfolgreicher Netzwerk-Installation fragt der Verkäufer: „Wie sichert ihr eure geschäftskritischen Daten?“\n• Der Kunde hat das nicht geplant, erkennt aber: Backup ist notwendig. Der Verkäufer bietet eine komplementäre Dienstleistung an. Vorteil: Der Kunde wird ein „Gesamtkunde“, der Systemintegrator wird zum Trusted Advisor.\n• Beide Strategien sind ethisch, solange sie echte Kundenprobleme lösen und nicht manipulativ sind.\nMerke: Im IT-Kontext sind solche Nachfolgeaufträge oft profitabel, weil der Verkaufsprozess kürzer ist – der Kunde kennt den Anbieter schon (IT = Informationstechnik).",
