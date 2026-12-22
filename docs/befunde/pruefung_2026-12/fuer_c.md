@@ -26,3 +26,4 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - L04: Kursdatei 04 (4.5 „Weitere Befehle“, 15 Zeilen mit langen Befehlen; 4.7 Klassendiagramme als Textbild, bis 70 Zeichen breit) bei 390 px ansehen: Lassen sie sich seitlich schieben?
 - L05: Kursdatei 05 (5.2, Tabelle „Die vier Phasen im Überblick“, jetzt vier Spalten) bei 390 px ansehen.
 - L06: Kursdatei 06 bei 390 px ansehen: neue Tabellen in 6.1 (Schadsoftware), 6.4 (Security by Design und Default, inkrementelle Woche mit fünf Spalten, „Welcher Schlüssel wofür“).
+- L07: Kursdatei 07 bei 390 px ansehen: neues Bild zum Mehrliniensystem (7.4), Tabelle zur Matrixorganisation (7.4), Unterabsätze in der SLA-Liste (7.1), Muster-Abnahmeprotokoll (7.6).
