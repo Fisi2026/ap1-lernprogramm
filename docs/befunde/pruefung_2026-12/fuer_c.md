@@ -28,3 +28,4 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - L06: Kursdatei 06 bei 390 px ansehen: neue Tabellen in 6.1 (Schadsoftware), 6.4 (Security by Design und Default, inkrementelle Woche mit fünf Spalten, „Welcher Schlüssel wofür“).
 - L07: Kursdatei 07 bei 390 px ansehen: neues Bild zum Mehrliniensystem (7.4), Tabelle zur Matrixorganisation (7.4), Unterabsätze in der SLA-Liste (7.1), Muster-Abnahmeprotokoll (7.6).
 - L08: Kursdatei 08 bei 390 px ansehen: Tabelle JArbSchG (8.3), Komplementär und Kommanditist sowie Einzelunternehmen und GmbH (8.8), Warnkasten im Listenpunkt (8.3 Urlaub).
+- L99: `99_Spickzettel.md` geändert: `python3 tools/build_spick.py` nötig; der Kommentar im Kopf von `neu/src/kern/spickzettel.ts` („neun Abschnitten“) stimmt weiter. Bei 390 px ansehen: neue Tabelle zum Subnetting (Modul 04, fünf Spalten) und der Abschnitt „Nur AP2“.
