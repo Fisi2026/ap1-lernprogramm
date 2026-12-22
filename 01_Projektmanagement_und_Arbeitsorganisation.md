@@ -326,7 +326,7 @@ zwei plausible Ursachen, dann die Lehre für die nächste Vorkalkulation.**
 Implementierung waren aufwändiger, die Schulung effizienter als erwartet.
 ⚠️ **11 % sind keine Kleinigkeit:** Als Faustregel gilt eine Abweichung bis etwa **5 %** als
 tolerierbar (siehe Modul 07, Abschnitt 7.7). Hier gehören die Ursachen in die Lessons Learned und
-in die nächste Vorkalkulation — die Ist-Stunden für die Implementierung lagen 25 % über der Schätzung (75 h statt 60 h).
+in die nächste Vorkalkulation — die Iststunden für die Implementierung lagen 25 % über der Schätzung (75 h statt 60 h).
 ⚠️ **Nachrechnen ist der Sinn der Übung:** Die Gesamtkosten sind die **Summe der Positionen**
 (3.825 + 2.400 + 6.375 + 1.500), die Abweichung ihre Differenz zur Vorkalkulation
 (14.100 − 12.700). Wer die Summenzeile nicht nachrechnet, übernimmt jeden Fehler darin.

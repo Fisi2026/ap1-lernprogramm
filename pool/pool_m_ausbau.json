@@ -92,19 +92,19 @@
     "frage": "Ein neuer Facharbeitsplatz bei Melsunger Facharztzentrum wird ausgestattet. Welche Komponente gehört zu einer modernen Arbeitsplatz-Ausstattung standardmäßig dazu?",
     "optionen": [
       "Eine Docking-Station oder ein USB-Hub zur Verbindung von externen Geräten (Monitor, Drucker, Netzwerk)",
-      "Ein eigener lokaler File-Server im Schrank neben dem jeweiligen Arbeitsplatz",
+      "Ein eigener lokaler Dateiserver im Schrank neben dem jeweiligen Arbeitsplatz",
       "Ein dedizierter Internetrouter unter dem Schreibtisch jedes einzelnen Arbeitsplatzes",
       "Eine eigene USV (unterbrechungsfreie Stromversorgung) für jeden einzelnen Arbeitsplatzrechner im Büro und im Lager"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Lokale File-Server sind nicht Standard; zentrale Serversysteme sind üblich.",
+      "Lokale Dateiserver sind nicht Standard; zentrale Serversysteme sind üblich.",
       "Ein Router unter dem Schreibtisch ist nicht notwendig; zentrale Netzwerk-Infrastruktur ist Standard.",
       "USV ist nur für kritische Systeme (Server, Switche) sinnvoll, nicht für jeden Arbeitsplatz."
     ],
     "erklaerungKurz": "Docking-Stationen verbinden Laptops oder Thin Clients mit Peripherie (Monitor, Tastatur, Drucker, Netzwerk) und sind in modernen Büros Standard.",
-    "erklaerungLang": "Bei der Ausstattung von Facharbeitsplätzen ist die Docking-Station eine Standardkomponente. Sie ermöglicht es, einen Laptop oder Thin Client schnell an mehrere Peripheriegeräte anzuschließen: externen Monitor (HDMI/DisplayPort), Tastatur, Maus, Drucker, und vor allem auch Netzwerkanbindung (RJ45). Dies verbessert Ergonomie und Produktivität. File-Server lokal zu installieren ist unwirtschaftlich und nicht skalierbar. Router gehören zur zentralen Infrastruktur. Eine USV ist eine Schutzmaßnahme für kritische Serversysteme, nicht für einzelne Arbeitsplätze.",
+    "erklaerungLang": "Bei der Ausstattung von Facharbeitsplätzen ist die Docking-Station eine Standardkomponente. Sie ermöglicht es, einen Laptop oder Thin Client schnell an mehrere Peripheriegeräte anzuschließen: externen Monitor (HDMI/DisplayPort), Tastatur, Maus, Drucker, und vor allem auch Netzwerkanbindung (RJ45). Dies verbessert Ergonomie und Produktivität. Dateiserver lokal zu installieren ist unwirtschaftlich und nicht skalierbar. Router gehören zur zentralen Infrastruktur. Eine USV ist eine Schutzmaßnahme für kritische Serversysteme, nicht für einzelne Arbeitsplätze.",
     "verweis": "Modul 03, Abschnitt 3.1 Netzwerk- und Arbeitsplatz-Ausstattung",
     "wissenspunkt": {
       "id": "M03-arbeitsplatz-ausstattung",
@@ -237,7 +237,7 @@
       "Privacy by Default verlangt datenschutzfreundliche Voreinstellungen; optionale Felder bleiben aus."
     ],
     "erklaerungKurz": "Security/Privacy by Design bedeutet: Datensparsamkeit, sichere Algorithmen und Eingabevalidierung von Anfang an – nicht nachträglich dokumentiert.",
-    "erklaerungLang": "Security by Design und Privacy by Design sind zwei komplementäre Konzepte aus der modernen Softwareentwicklung: (1) Datensparsamkeit (Privacy by Design): Die Anwendung erhebt und verarbeitet nur die Personendaten, die für den Zweck absolut notwendig sind. Beispiel: Ein Kontaktformular braucht nicht Geburtsdatum, nur Name und E-Mail. (2) Sichere Algorithmen: Bereits in der initialen Architektur werden Verschlüsselung (z.B. AES-256 für Datenspeicherung, TLS für Übertragung) und sichere Hash-Funktionen festgelegt – nicht als optionale Ergänzung. (3) Eingabevalidierung: Jedes Eingabefeld ist designt und implementiert mit Validierungsregeln und Sanitizing, um SQL-Injection, XSS und andere Injection-Angriffe zu verhindern. Ein nachträgliches Dokument ist nicht by Design; by Design heißt: Sicherheit und Datenschutz sind von Anfang an fester Teil von Anforderungen und Architektur.",
+    "erklaerungLang": "Security by Design und Privacy by Design sind zwei komplementäre Konzepte aus der modernen Softwareentwicklung: (1) Datensparsamkeit (Privacy by Design): Die Anwendung erhebt und verarbeitet nur die Personendaten, die für den Zweck absolut notwendig sind. Beispiel: Ein Kontaktformular braucht nicht Geburtsdatum, nur Name und E-Mail. (2) Sichere Algorithmen: Bereits in der initialen Architektur werden Verschlüsselung (z.B. AES-256 für Datenspeicherung, TLS für Übertragung) und sichere Hashfunktionen festgelegt – nicht als optionale Ergänzung. (3) Eingabevalidierung: Jedes Eingabefeld ist designt und implementiert mit Validierungsregeln und Sanitizing, um SQL-Injection, XSS und andere Injection-Angriffe zu verhindern. Ein nachträgliches Dokument ist nicht by Design; by Design heißt: Sicherheit und Datenschutz sind von Anfang an fester Teil von Anforderungen und Architektur.",
     "verweis": "Modul 06, Abschnitt 6.4 – Security by Design und Security by Default"
   },
   {
@@ -954,12 +954,12 @@
     "gebiet": "A3",
     "typ": "mehrfach",
     "schwierigkeit": 4,
-    "frage": "Bei der Treysaer Steuerkanzlei PartG öffnet ein Mitarbeiter einen Phishing-Anhang. In der Folge werden (1) vertrauliche Mandantenakten und Kundendaten unbemerkt auf einen externen Server kopiert (Exfiltration), (2) sämtliche Dateien auf dem Fileserver durch Ransomware verschlüsselt, und (3) zusätzlich wurden vor der Verschlüsselung einige Rechnungsdatensätze durch den Angreifer unbemerkt manipuliert (Beträge verändert), um Spuren zu verwischen.\n\nWelche der folgenden Aussagen zur Betroffenheit und Priorisierung der Schutzziele sind zutreffend? (Mehrere Antworten richtig)",
+    "frage": "Bei der Treysaer Steuerkanzlei PartG öffnet ein Mitarbeiter einen Phishing-Anhang. In der Folge werden (1) vertrauliche Mandantenakten und Kundendaten unbemerkt auf einen externen Server kopiert (Exfiltration), (2) sämtliche Dateien auf dem Dateiserver durch Ransomware verschlüsselt, und (3) zusätzlich wurden vor der Verschlüsselung einige Rechnungsdatensätze durch den Angreifer unbemerkt manipuliert (Beträge verändert), um Spuren zu verwischen.\n\nWelche der folgenden Aussagen zur Betroffenheit und Priorisierung der Schutzziele sind zutreffend? (Mehrere Antworten richtig)",
     "optionen": [
       "Durch die Exfiltration der Mandantenakten und Kundendaten ist die Vertraulichkeit verletzt, da Unbefugte Kenntnis von schützenswerten Informationen erlangt haben.",
       "Durch die Manipulation der Rechnungsdatensätze ist die Integrität verletzt, da Daten unbemerkt und unautorisiert verändert wurden.",
-      "Durch die Verschlüsselung des Fileservers ist die Verfügbarkeit verletzt, da autorisierte Nutzer nicht mehr in angemessener Zeit auf ihre Daten zugreifen können.",
-      "Da alle drei Schutzziele betroffen sind, sollte die schnellstmögliche Wiederherstellung der Verfügbarkeit (Fileserver aus dem letzten Backup zurückspielen) automatisch oberste Priorität vor der Analyse der Vertraulichkeits- und Integritätsverletzung haben.",
+      "Durch die Verschlüsselung des Dateiservers ist die Verfügbarkeit verletzt, da autorisierte Nutzer nicht mehr in angemessener Zeit auf ihre Daten zugreifen können.",
+      "Da alle drei Schutzziele betroffen sind, sollte die schnellstmögliche Wiederherstellung der Verfügbarkeit (Dateiserver aus dem letzten Backup zurückspielen) automatisch oberste Priorität vor der Analyse der Vertraulichkeits- und Integritätsverletzung haben.",
       "Da die Manipulation der Rechnungsdaten vor der Verschlüsselung erfolgte, ist unabhängig vom Backup-Zeitpunkt sichergestellt, dass ein Restore aus dem letzten Backup automatisch auch unveränderte, korrekte Rechnungsdaten liefert."
     ],
     "loesungIndizes": [
@@ -1276,7 +1276,7 @@
       "Getrennte Definition von Reaktionszeit (Zeit bis zur ersten Rückmeldung/Bearbeitung durch den Dienstleister) und Wiederherstellungszeit (Zeit bis zur vollständigen Behebung der Störung), da beide unterschiedliche Prozessphasen abbilden.",
       "Gestaffelte Eskalationsstufen (z. B. Kategorisierung nach Kritikalität wie kritisch/hoch/mittel/niedrig) mit jeweils eigenen Reaktions- und Wiederherstellungszeiten, damit produktionskritische Störungen priorisiert behandelt werden.",
       "Vertraglich vereinbarte Wartungsfenster außerhalb der Produktionszeiten, die klar von ungeplanten Ausfallzeiten abgegrenzt werden, damit geplante Wartung nicht in die Verfügbarkeitsberechnung einfließt.",
-      "Vertragsstrafen (Service Credits) bei Nichteinhaltung der vereinbarten Zeiten, um einen wirtschaftlichen Anreiz für den Dienstleister zur Einhaltung der SLA-Werte zu schaffen.",
+      "Vertragsstrafen (Service-Credits) bei Nichteinhaltung der vereinbarten Zeiten, um einen wirtschaftlichen Anreiz für den Dienstleister zur Einhaltung der SLA-Werte zu schaffen.",
       "Eine einzige pauschale Verfügbarkeitskennzahl von „99% im Jahresmittel“ ohne Unterscheidung nach Störungsschwere oder Tageszeit reicht für ein geschäftskritisches Produktionssystem aus, da der Prozentwert bereits ausreichend Aussagekraft über die tatsächliche Betriebssicherheit besitzt."
     ],
     "loesungIndizes": [
@@ -1292,8 +1292,8 @@
       "",
       "Eine reine Jahres-Durchschnittsverfügbarkeit von 99% würde theoretisch einen einzelnen, sehr langen Ausfall von bis zu ca. 3,65 Tagen im Jahr zulassen, ohne dass dies zeitlich oder nach Kritikalität eingegrenzt wird. Für ein produktionskritisches System sind zusätzlich klare Reaktions-/Wiederherstellungszeiten je Störungsklasse sowie idealerweise eine Kernzeit-Verfügbarkeit nötig, da ein einzelner tagelanger Ausfall während der Produktionszeit weitaus schädlicher ist als viele kurze Unterbrechungen außerhalb davon."
     ],
-    "erklaerungKurz": "Ein SLA für geschäftskritische Systeme braucht mehr als eine pauschale Jahres-Verfügbarkeit: getrennte Reaktions-/Wiederherstellungszeiten, nach Kritikalität gestaffelte Eskalationsstufen, klar abgegrenzte Wartungsfenster und Service Credits als wirtschaftlicher Anreiz. Eine einzelne 99%-Jahreskennzahl ohne weitere Differenzierung ist dafür NICHT ausreichend.",
-    "erklaerungLang": "Die Bewertung einer SLA-Gestaltung erfordert, über die reine Prozentrechnung hinauszudenken und zu beurteilen, welche vertraglichen Instrumente ein Ausfallrisiko für ein geschäftskritisches System wirksam begrenzen. Reaktionszeit und Wiederherstellungszeit sind bewusst zu trennen, da „schnell reagieren“ (z. B. Ticket wird in 15 Minuten bearbeitet) nicht gleichbedeutend mit „schnell behoben“ ist. Eskalationsstufen nach Kritikalität stellen sicher, dass ein Totalausfall der Fertigungssteuerung nicht in derselben Warteschlange wie eine kleine Komfortstörung landet. Wartungsfenster müssen vertraglich klar von ungeplanten Ausfällen abgegrenzt sein, damit die Verfügbarkeitsberechnung nicht durch geplante Arbeiten verfälscht wird. Service Credits schaffen einen wirtschaftlichen Anreiz, die vereinbarten Zeiten tatsächlich einzuhalten. Der Distraktor zur pauschalen 99%-Jahresverfügbarkeit prüft ein verbreitetes Missverständnis: Eine hohe Durchschnittskennzahl kann einen einzelnen, sehr langen zusammenhängenden Ausfall verdecken, der für ein geschäftskritisches Produktionssystem besonders schädlich wäre – ein SLA muss deshalb zusätzlich zeitliche und kritikalitätsbezogene Differenzierungen enthalten, keine reine Jahresdurchschnittsangabe.",
+    "erklaerungKurz": "Ein SLA für geschäftskritische Systeme braucht mehr als eine pauschale Jahres-Verfügbarkeit: getrennte Reaktions-/Wiederherstellungszeiten, nach Kritikalität gestaffelte Eskalationsstufen, klar abgegrenzte Wartungsfenster und Service-Credits als wirtschaftlicher Anreiz. Eine einzelne 99%-Jahreskennzahl ohne weitere Differenzierung ist dafür NICHT ausreichend.",
+    "erklaerungLang": "Die Bewertung einer SLA-Gestaltung erfordert, über die reine Prozentrechnung hinauszudenken und zu beurteilen, welche vertraglichen Instrumente ein Ausfallrisiko für ein geschäftskritisches System wirksam begrenzen. Reaktionszeit und Wiederherstellungszeit sind bewusst zu trennen, da „schnell reagieren“ (z. B. Ticket wird in 15 Minuten bearbeitet) nicht gleichbedeutend mit „schnell behoben“ ist. Eskalationsstufen nach Kritikalität stellen sicher, dass ein Totalausfall der Fertigungssteuerung nicht in derselben Warteschlange wie eine kleine Komfortstörung landet. Wartungsfenster müssen vertraglich klar von ungeplanten Ausfällen abgegrenzt sein, damit die Verfügbarkeitsberechnung nicht durch geplante Arbeiten verfälscht wird. Service-Credits schaffen einen wirtschaftlichen Anreiz, die vereinbarten Zeiten tatsächlich einzuhalten. Der Distraktor zur pauschalen 99%-Jahresverfügbarkeit prüft ein verbreitetes Missverständnis: Eine hohe Durchschnittskennzahl kann einen einzelnen, sehr langen zusammenhängenden Ausfall verdecken, der für ein geschäftskritisches Produktionssystem besonders schädlich wäre – ein SLA muss deshalb zusätzlich zeitliche und kritikalitätsbezogene Differenzierungen enthalten, keine reine Jahresdurchschnittsangabe.",
     "verweis": "Modul 07, Abschnitt 7.1 – Gestaltung und Bewertung von SLA-Klauseln"
   },
   {

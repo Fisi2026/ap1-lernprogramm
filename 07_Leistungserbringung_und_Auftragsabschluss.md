@@ -1043,7 +1043,7 @@ Die Nachkalkulation bewertet, wie wirtschaftlich das Projekt war:
 
 ⛔ **Wer nach „der prozentualen Abweichung" gefragt wird, meint die zweite Zeile.** Beide Werte
 beschreiben dieselbe Lage, aber nur einer heißt Abweichung. Für Stunden gilt beides genauso
-(Ist-Stunden gegen Angebots-Stunden).
+(Iststunden gegen Angebotsstunden).
 ⚠️ **Die Abweichung darf negativ sein** — ein Minus ist eine Kosten**unter**schreitung, kein
 Rechenfehler.
 
@@ -1160,7 +1160,7 @@ Ohne positive Erfahrung keine Nachfolgeaufträge. Daher:
 ### Merksätze
 
 - **Soll-Ist-Vergleich = Transparenz über die Projektleistung** → Basis für kontinuierliche Verbesserung
-- **Nachkalkulation > 100 % = Mehrkosten, Gewinn sinkt** → Verlust erst, wenn die Ist-Kosten den Angebots-/Festpreis übersteigen; Kalkulationen überprüfen und anpassen
+- **Nachkalkulation > 100 % = Mehrkosten, Gewinn sinkt** → Verlust erst, wenn die Istkosten den Angebots-/Festpreis übersteigen; Kalkulationen überprüfen und anpassen
 - **Lessons Learned vermeiden Wiederholungsfehler** → Systematisch dokumentieren
 - **Zufriedener Kunde = beste Quelle für neue Aufträge** → In Nachbetreuung investieren
 
@@ -1168,7 +1168,7 @@ Ohne positive Erfahrung keine Nachfolgeaufträge. Daher:
 
 <details>
 <summary>Frage 1: Ihre Vorkalkulation für ein Projekt ergibt Kosten von 10.000 EUR. Die Nachkalkulation ergibt 11.200 EUR. War das Projekt wirtschaftlich?</summary>
-Nein. Kostenerreichungsgrad (11.200 / 10.000) × 100 % = 112 %: Das Projekt hat 1.200 EUR (12 %) mehr gekostet als kalkuliert → Mehrkosten, der Gewinn sinkt. Ein Verlust entsteht erst, wenn die Ist-Kosten den Angebots- bzw. Festpreis übersteigen. Ursache ermitteln und in nächsten Angeboten berücksichtigen.
+Nein. Kostenerreichungsgrad (11.200 / 10.000) × 100 % = 112 %: Das Projekt hat 1.200 EUR (12 %) mehr gekostet als kalkuliert → Mehrkosten, der Gewinn sinkt. Ein Verlust entsteht erst, wenn die Istkosten den Angebots- bzw. Festpreis übersteigen. Ursache ermitteln und in nächsten Angeboten berücksichtigen.
 </details>
 
 <details>

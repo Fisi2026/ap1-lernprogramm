@@ -435,7 +435,7 @@
     "gebiet": "A5",
     "typ": "rechenweg",
     "schwierigkeit": 3,
-    "frage": "Ein IT-Unternehmen hat Projektleistungen für 3.600 € angeboten (40 Stunden à 90 €/h). Tatsächlich fallen 48 Stunden à 90 €/h an. Berechne die tatsächlichen Kosten und den Kostenerreichungsgrad der Nachkalkulation in Prozent (Ist-Kosten im Verhältnis zur Angebotssumme).",
+    "frage": "Ein IT-Unternehmen hat Projektleistungen für 3.600 € angeboten (40 Stunden à 90 €/h). Tatsächlich fallen 48 Stunden à 90 €/h an. Berechne die tatsächlichen Kosten und den Kostenerreichungsgrad der Nachkalkulation in Prozent (Istkosten im Verhältnis zur Angebotssumme).",
     "einheit": "%",
     "zwischen": [
       {
@@ -453,11 +453,11 @@
       "folge": "ist/3600*100"
     },
     "musterweg": [
-      "Ist-Kosten: 48 h · 90 €/h = 4.320 €",
+      "Istkosten: 48 h · 90 €/h = 4.320 €",
       "Kostenerreichungsgrad: 4.320 € / 3.600 € · 100 = 120 %"
     ],
-    "erklaerungKurz": "Ist-Kosten 4.320 € gegen Plan 3.600 €: Kostenerreichungsgrad 120 %, also 20 % über Plan.",
-    "erklaerungLang": "Der Kostenerreichungsgrad setzt die tatsächlichen Kosten ins Verhältnis zu den geplanten.\n• Ist-Kosten: 48 h · 90 €/h = 4.320 €\n• Kostenerreichungsgrad: 4.320 € / 3.600 € · 100 = 120 %\n• Typischer Fehler: Wer Plan durch Ist teilt, erhält 83,33 % statt 120 %.\nMerke: Über 100 % heißt: teurer als geplant; unter 100 %: günstiger.",
+    "erklaerungKurz": "Istkosten 4.320 € gegen Plan 3.600 €: Kostenerreichungsgrad 120 %, also 20 % über Plan.",
+    "erklaerungLang": "Der Kostenerreichungsgrad setzt die tatsächlichen Kosten ins Verhältnis zu den geplanten.\n• Istkosten: 48 h · 90 €/h = 4.320 €\n• Kostenerreichungsgrad: 4.320 € / 3.600 € · 100 = 120 %\n• Typischer Fehler: Wer Plan durch Ist teilt, erhält 83,33 % statt 120 %.\nMerke: Über 100 % heißt: teurer als geplant; unter 100 %: günstiger.",
     "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
     "wissenspunkt": {
       "id": "M07-nachkalkulation",
@@ -1667,7 +1667,7 @@
       "Unverschlüsselte E-Mail ist für Zugangsdaten kein geeigneter Weg; sie liegt auf mehreren Servern lesbar vor."
     ],
     "erklaerungKurz": "Im Übergabeprotokoll wird nur vermerkt, DASS Zugangsdaten übergeben wurden. Die Kennwörter selbst gehen getrennt über einen sicheren Weg.",
-    "erklaerungLang": "Zugangsdaten gehören zur Übergabe, aber nicht in das Übergabedokument.\n• Das Protokoll hält fest, dass und wann die Zugänge übergeben wurden, und wer sie entgegengenommen hat.\n• Die Kennwörter gehen getrennt: persönlich, über einen Passwortmanager oder über einen verschlüsselten Kanal.\n• Der Kunde muss administrativ handlungsfähig sein – Zugänge dauerhaft zurückzuhalten macht ihn unnötig abhängig.\n• Empfehlenswert ist, den Kunden das Kennwort direkt nach der Übergabe ändern zu lassen; dann kennt es nur noch er.\nMerke: Im Protokoll steht, DASS übergeben wurde – nicht, WIE das Kennwort lautet.",
+    "erklaerungLang": "Zugangsdaten gehören zur Übergabe, aber nicht in das Übergabedokument.\n• Das Protokoll hält fest, dass und wann die Zugänge übergeben wurden, und wer sie entgegengenommen hat.\n• Die Kennwörter gehen getrennt: persönlich, über einen Passwort-Manager oder über einen verschlüsselten Kanal.\n• Der Kunde muss administrativ handlungsfähig sein – Zugänge dauerhaft zurückzuhalten macht ihn unnötig abhängig.\n• Empfehlenswert ist, den Kunden das Kennwort direkt nach der Übergabe ändern zu lassen; dann kennt es nur noch er.\nMerke: Im Protokoll steht, DASS übergeben wurde – nicht, WIE das Kennwort lautet.",
     "verweis": "Modul 07, Abschnitt 7.6 – Übergabe von Zugangsdaten"
   },
   {
@@ -3366,19 +3366,19 @@
     "frage": "Die Brechtenbeck Netzwerkservice GmbH hat gerade ein modernes Netzwerk-Projekt abgeschlossen (Switch-Migration, VLAN-Segmentierung, redundante Strecken). Der Vertrieb will jetzt dem Kunden ein zusätzliches Angebot machen: „Sicherheits-Audit mit Penetrationtest und anschließend WAF-Implementierung“. Welche Strategie ist das?",
     "optionen": [
       "Cross-Selling – ein neues, aber komplementäres Problem lösen",
-      "Upselling – eine höhere Version des bestehenden Produkts anbieten",
+      "Up-Selling – eine höhere Version des bestehenden Produkts anbieten",
       "Wartungsvertrag – laufende Betreuung des bestehenden Systems",
       "Churn-Prevention – den Kunden vor Wechsel zu Konkurrenten bewahren"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Upselling ist, wenn man sagt „Jetzt auch 10 Gigabit-Switches statt 1 Gigabit“. Hier ist es ein neues, anderes Thema.",
+      "Up-Selling ist, wenn man sagt „Jetzt auch 10 Gigabit-Switches statt 1 Gigabit“. Hier ist es ein neues, anderes Thema.",
       "Wartungsvertrag wäre „Wir übernehmen Ihr Netzwerk-Monitoring“. Das ist nicht das Angebot.",
       "Churn-Prevention ist Retentions-Strategie, nicht konkrete neue Leistung."
     ],
     "erklaerungKurz": "Cross-Selling ist, dem Kunden ein NEUES Problem zu zeigen, das mit einer NEUEN LÖSUNG gelöst wird, die aber zum bestehenden Service passt. Security zu Networking = klassisches Cross-Sell.",
-    "erklaerungLang": "Ein Security-Angebot nach dem Netzwerk-Projekt ist Cross-Selling – eine ergänzende Leistung.\n• Cross-Selling nutzt das Vertrauen eines zufriedenen Kunden.\n• Nach der Netzwerk-Lösung ist „Sie haben ein modernes Netzwerk. Wie steht es mit Ihrer Cybersecurity?“ eine natürliche Folgefrage.\n• Es ist relevant: Wer ein gutes Netzwerk hat, will es auch schützen.\n• Der Anbieter hat bereits Vertrauen, weil das Projekt gut lief, und der Kostenaufwand ist klar (Audit plus WAF-Implementierung) (WAF = Web Application Firewall).\n• Das ist deutlich einfacher zu verkaufen als Kaltakquise.\n• Upselling wäre dagegen, dieselbe Lösung zu „upgraden“: „Jetzt auch mit 40-Port-Switches statt 24-Port“.\nMerke: Beide sind Strategien zur Steigerung von Kundenwert (Customer Lifetime Value).",
+    "erklaerungLang": "Ein Security-Angebot nach dem Netzwerk-Projekt ist Cross-Selling – eine ergänzende Leistung.\n• Cross-Selling nutzt das Vertrauen eines zufriedenen Kunden.\n• Nach der Netzwerk-Lösung ist „Sie haben ein modernes Netzwerk. Wie steht es mit Ihrer Cybersecurity?“ eine natürliche Folgefrage.\n• Es ist relevant: Wer ein gutes Netzwerk hat, will es auch schützen.\n• Der Anbieter hat bereits Vertrauen, weil das Projekt gut lief, und der Kostenaufwand ist klar (Audit plus WAF-Implementierung) (WAF = Web Application Firewall).\n• Das ist deutlich einfacher zu verkaufen als Kaltakquise.\n• Up-Selling wäre dagegen, dieselbe Lösung zu „upgraden“: „Jetzt auch mit 40-Port-Switches statt 24-Port“.\nMerke: Beide sind Strategien zur Steigerung von Kundenwert (Customer Lifetime Value).",
     "verweis": "Modul 07, Abschnitt 7.7 – Generierung von Nachfolgeaufträgen Cross-Selling"
   },
   {
@@ -3829,20 +3829,20 @@
     "schwierigkeit": 3,
     "frage": "Ein IT-Systemintegrator hat einem Kunden gerade ein Netzwerk-Projekt abgeschlossen. Der Vertrieb möchte jetzt zwei neue Geschäftschancen erschließen: (1) „Ein Upgrade zu neueren Switches mit höherer Bandbreite“ (2) „Eine Backup-Lösung für die Geschäftsdaten“. Welche Strategien sind das?",
     "optionen": [
-      "(1) ist Upselling (höherwertige Variante desselben Produkts), (2) ist Cross-Selling (komplementäres neues Produkt)",
-      "(1) ist Cross-Selling (ergänzendes Produkt aus anderem Bereich), (2) ist Upselling (höherwertige Variante desselben Produkts)",
-      "Beide sind Upselling, weil in beiden Fällen dieselbe bestehende Kundenbeziehung genutzt wird",
+      "(1) ist Up-Selling (höherwertige Variante desselben Produkts), (2) ist Cross-Selling (komplementäres neues Produkt)",
+      "(1) ist Cross-Selling (ergänzendes Produkt aus anderem Bereich), (2) ist Up-Selling (höherwertige Variante desselben Produkts)",
+      "Beide sind Up-Selling, weil in beiden Fällen dieselbe bestehende Kundenbeziehung genutzt wird",
       "Beide sind Cross-Selling, weil beide Angebote über den ursprünglichen Projektauftrag hinausgehen"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "Das ist genau umgekehrt.",
-      "Backup ist ein anderes Produkt als das Netzwerk – das ist Cross-Selling, nicht Upselling.",
-      "Ein Upgrade zu besseren Switches ist Upselling (höherwertige Variante desselben Produkts), nicht Cross-Selling."
+      "Backup ist ein anderes Produkt als das Netzwerk – das ist Cross-Selling, nicht Up-Selling.",
+      "Ein Upgrade zu besseren Switches ist Up-Selling (höherwertige Variante desselben Produkts), nicht Cross-Selling."
     ],
-    "erklaerungKurz": "Upselling: höherwertige Variante desselben Produkts („bessere Switches“). Cross-Selling: komplementäres anderes Produkt („Backup“). Beide nutzen bestehende Kundenbeziehung.",
-    "erklaerungLang": "Upselling verkauft höherwertig, Cross-Selling verkauft ergänzend.\n• Upselling („nach oben verkaufen“): Der Kunde hat Netzwerk-Switches gekauft und nutzt sie. Der Verkäufer sagt: „Die neuen 10-Gigabit-Switches sind schneller und redundanter als eure aktuellen 1-Gigabit-Switches. Sollen wir upgraden?“\n• Der Kunde kauft eine höherwertige Version desselben Produkts. Vorteil: Der Verkäufer kann den Erfolg des ersten Projekts nutzen, um Vertrauen zu bauen.\n• Cross-Selling („quer verkaufen“): Nach erfolgreicher Netzwerk-Installation fragt der Verkäufer: „Wie sichert ihr eure geschäftskritischen Daten?“\n• Der Kunde hat das nicht geplant, erkennt aber: Backup ist notwendig. Der Verkäufer bietet eine komplementäre Dienstleistung an. Vorteil: Der Kunde wird ein „Gesamtkunde“, der Systemintegrator wird zum Trusted Advisor.\n• Beide Strategien sind ethisch, solange sie echte Kundenprobleme lösen und nicht manipulativ sind.\nMerke: Im IT-Kontext sind solche Nachfolgeaufträge oft profitabel, weil der Verkaufsprozess kürzer ist – der Kunde kennt den Anbieter schon (IT = Informationstechnik).",
+    "erklaerungKurz": "Up-Selling: höherwertige Variante desselben Produkts („bessere Switches“). Cross-Selling: komplementäres anderes Produkt („Backup“). Beide nutzen bestehende Kundenbeziehung.",
+    "erklaerungLang": "Up-Selling verkauft höherwertig, Cross-Selling verkauft ergänzend.\n• Up-Selling („nach oben verkaufen“): Der Kunde hat Netzwerk-Switches gekauft und nutzt sie. Der Verkäufer sagt: „Die neuen 10-Gigabit-Switches sind schneller und redundanter als eure aktuellen 1-Gigabit-Switches. Sollen wir upgraden?“\n• Der Kunde kauft eine höherwertige Version desselben Produkts. Vorteil: Der Verkäufer kann den Erfolg des ersten Projekts nutzen, um Vertrauen zu bauen.\n• Cross-Selling („quer verkaufen“): Nach erfolgreicher Netzwerk-Installation fragt der Verkäufer: „Wie sichert ihr eure geschäftskritischen Daten?“\n• Der Kunde hat das nicht geplant, erkennt aber: Backup ist notwendig. Der Verkäufer bietet eine komplementäre Dienstleistung an. Vorteil: Der Kunde wird ein „Gesamtkunde“, der Systemintegrator wird zum Trusted Advisor.\n• Beide Strategien sind ethisch, solange sie echte Kundenprobleme lösen und nicht manipulativ sind.\nMerke: Im IT-Kontext sind solche Nachfolgeaufträge oft profitabel, weil der Verkaufsprozess kürzer ist – der Kunde kennt den Anbieter schon (IT = Informationstechnik).",
     "verweis": "Modul 07, Abschnitt 7.7 — Nachfolgeaufträge: Upselling und Cross-Selling"
   },
   {
@@ -6190,7 +6190,7 @@
       "97 % würde eine Ersparnis bedeuten, hier entstanden aber Mehrkosten."
     ],
     "erklaerungKurz": "Nachkalkulation: 63.000 EUR (Ist) / 60.000 EUR (Soll) × 100 % = 105 %. Das Projekt hat 5 % über Plan gekostet.",
-    "erklaerungLang": "Die Nachkalkulations-Formel setzt Ist- und Soll-Kosten ins Verhältnis.\n• Sie ist zentral im Projekt-Controlling.\n• Berechnung: (Ist-Kosten / Soll-Kosten) × 100 %. Ein Wert über 100 % bedeutet Mehrkosten.\n• Hier: (63.000 / 60.000) × 100 = 105 %. Das Projekt hat also 5 % über dem Budget gekostet.\n• Ausgedrückt in EUR: 63.000 - 60.000 = 3.000 EUR Mehrkosten.\n• 5 % liegen an der Grenze dessen, was als tolerierbar gilt (Faustregel bis etwa 5 %, Abschnitt 7.7).\nMerke: Der Kostenerreichungsgrad setzt Ist und Soll ins Verhältnis; die absolute Abweichung beträgt 3.000 EUR. Der Zeitaspekt (13 statt 12 Wochen) wird separat analysiert.",
+    "erklaerungLang": "Die Nachkalkulations-Formel setzt Ist- und Sollkosten ins Verhältnis.\n• Sie ist zentral im Projekt-Controlling.\n• Berechnung: (Istkosten / Sollkosten) × 100 %. Ein Wert über 100 % bedeutet Mehrkosten.\n• Hier: (63.000 / 60.000) × 100 = 105 %. Das Projekt hat also 5 % über dem Budget gekostet.\n• Ausgedrückt in EUR: 63.000 - 60.000 = 3.000 EUR Mehrkosten.\n• 5 % liegen an der Grenze dessen, was als tolerierbar gilt (Faustregel bis etwa 5 %, Abschnitt 7.7).\nMerke: Der Kostenerreichungsgrad setzt Ist und Soll ins Verhältnis; die absolute Abweichung beträgt 3.000 EUR. Der Zeitaspekt (13 statt 12 Wochen) wird separat analysiert.",
     "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation und Kostenerreichungsgrad"
   },
   {
@@ -6206,7 +6206,7 @@
     "gebiet": "A5",
     "typ": "rechenweg",
     "schwierigkeit": 4,
-    "frage": "Ein IT-Projekt der Windheim Projektbetreuung GmbH wurde mit 40.000 € Budget geplant. Die Hochrechnung ergab Gesamtkosten von 34.000 €. Davon entfallen 6.000 € Restarbeiten (durch Automatisierung überflüssig), dafür kommen 2.000 € Nacharbeiten hinzu. Berechne die tatsächlichen Gesamtkosten und den Kostenerreichungsgrad in Prozent (Ist-Kosten im Verhältnis zu den Plankosten).",
+    "frage": "Ein IT-Projekt der Windheim Projektbetreuung GmbH wurde mit 40.000 € Budget geplant. Die Hochrechnung ergab Gesamtkosten von 34.000 €. Davon entfallen 6.000 € Restarbeiten (durch Automatisierung überflüssig), dafür kommen 2.000 € Nacharbeiten hinzu. Berechne die tatsächlichen Gesamtkosten und den Kostenerreichungsgrad in Prozent (Istkosten im Verhältnis zu den Plankosten).",
     "einheit": "%",
     "zwischen": [
       {
@@ -6254,7 +6254,7 @@
     "schwierigkeit": 3,
     "frage": "Welche der folgenden Punkte gehören in einen IT-Service-Vertrag samt Leistungsbeschreibung? (Mehrere Antworten richtig)",
     "optionen": [
-      "Konkrete Beschreibung der zu erbringenden Services (z. B. Help-Desk, Wartung, Schulung)",
+      "Konkrete Beschreibung der zu erbringenden Services (z. B. Helpdesk, Wartung, Schulung)",
       "Service-Level-Agreement (SLA) mit Verfügbarkeitsgarantien (z. B. 99,5 % Uptime)",
       "Die vollständige Offenlegung der internen Kalkulation des Dienstleisters (z. B. Gehälter und Gewinnmarge)",
       "Definitionen und Messgrößen für Leistungsgüte (z. B. Response-Time, Resolution-Time)",
@@ -7862,7 +7862,7 @@
     "gebiet": "A5",
     "typ": "rechenassistent",
     "schwierigkeit": 3,
-    "frage": "Ein Systemintegrator arbeitet an einer Kundenanlage. Geplant waren {soll} Arbeitsstunden à {satz} EUR/Stunde. Tatsächlich benötigte er {ist} Stunden. Laut Vertrag werden Stunden über dem Angebot mit dem 1,5-fachen Stundensatz abgerechnet. Berechne die Gesamtabrechnung (Soll-Stunden zu Normalsatz + Überstunden zu 1,5-fach Satz).",
+    "frage": "Ein Systemintegrator arbeitet an einer Kundenanlage. Geplant waren {soll} Arbeitsstunden à {satz} EUR/Stunde. Tatsächlich benötigte er {ist} Stunden. Laut Vertrag werden Stunden über dem Angebot mit dem 1,5-fachen Stundensatz abgerechnet. Berechne die Gesamtabrechnung (Sollstunden zu Normalsatz + Überstunden zu 1,5-fach Satz).",
     "schritte": [
       {
         "text": "Berechne die Kosten für die geplanten Sollstunden ({soll} h × {satz} EUR/h).",
@@ -8070,7 +8070,7 @@
       },
       {
         "optionen": [
-          "Service Credits",
+          "Service-Credits",
           "Bonuszahlungen",
           "Rabattstaffeln",
           "Mahngebühren"
@@ -8088,7 +8088,7 @@
       }
     ],
     "erklaerungKurz": "Wartungsvertrag = SLA (Ziele) + Plan (Termine) + Credits (Entschädigung) + Kündigung (Laufzeit).",
-    "erklaerungLang": "Ein Wartungsvertrag hat vier Kernelemente: SLA, Wartungsplan, Service Credits und Laufzeit.\n• Service Level Agreement: messbare Ziele wie Verfügbarkeit, Reaktionszeit und Lösungszeit, um Qualität objektiv zu messen (SLA = Service Level Agreement).\n• Wartungsplan: vereinbarte regelmäßige Wartungstermine (präventiv) zur Vermeidung von Fehlern.\n• Service Credits: finanzielle Kompensation (Gutschrift), wenn das SLA verfehlt wird – das motiviert den Anbieter.\n• Laufzeit und Kündigungsbedingungen: meist 1-3 Jahre mit automatischer Verlängerung, Kündigungsfrist 3 Monate.\nMerke: Das ist für beide Seiten bindend.",
+    "erklaerungLang": "Ein Wartungsvertrag hat vier Kernelemente: SLA, Wartungsplan, Service-Credits und Laufzeit.\n• Service Level Agreement: messbare Ziele wie Verfügbarkeit, Reaktionszeit und Lösungszeit, um Qualität objektiv zu messen (SLA = Service Level Agreement).\n• Wartungsplan: vereinbarte regelmäßige Wartungstermine (präventiv) zur Vermeidung von Fehlern.\n• Service-Credits: finanzielle Kompensation (Gutschrift), wenn das SLA verfehlt wird – das motiviert den Anbieter.\n• Laufzeit und Kündigungsbedingungen: meist 1-3 Jahre mit automatischer Verlängerung, Kündigungsfrist 3 Monate.\nMerke: Das ist für beide Seiten bindend.",
     "verweis": "Modul 07, Abschnitt 7.1 – Servicevertrag mit SLA: Struktur eines Wartungsvertrags"
   },
   {
@@ -9399,7 +9399,7 @@
     "zeilen": [
       [
         {
-          "v": "Soll-Kosten (EUR)"
+          "v": "Sollkosten (EUR)"
         },
         {
           "v": "50.000"
@@ -9407,7 +9407,7 @@
       ],
       [
         {
-          "v": "Ist-Kosten (EUR)"
+          "v": "Istkosten (EUR)"
         },
         {
           "v": "55.000"
@@ -9465,7 +9465,7 @@
     "zeilen": [
       [
         {
-          "v": "Soll-Kosten (EUR)"
+          "v": "Sollkosten (EUR)"
         },
         {
           "v": "60.000"
@@ -9473,7 +9473,7 @@
       ],
       [
         {
-          "v": "Ist-Kosten (EUR)"
+          "v": "Istkosten (EUR)"
         },
         {
           "v": "63.000"
@@ -10232,7 +10232,7 @@
     "gebiet": "A5",
     "typ": "rechenweg",
     "schwierigkeit": 3,
-    "frage": "Ein Projekt war mit 45.000 € Kosten geplant. Tatsächlich entstanden 49.500 €. Berechne die Kostenabweichung in Euro und den Kostenerreichungsgrad der Nachkalkulation in Prozent (Ist-Kosten im Verhältnis zu den Plankosten).",
+    "frage": "Ein Projekt war mit 45.000 € Kosten geplant. Tatsächlich entstanden 49.500 €. Berechne die Kostenabweichung in Euro und den Kostenerreichungsgrad der Nachkalkulation in Prozent (Istkosten im Verhältnis zu den Plankosten).",
     "einheit": "%",
     "zwischen": [
       {
@@ -10254,7 +10254,7 @@
       "Kostenerreichungsgrad: 49.500 € / 45.000 € · 100 = 110 %"
     ],
     "erklaerungKurz": "49.500 € gegen 45.000 € Plan: 110 % Kostenerreichungsgrad, also 10 % über Plan.",
-    "erklaerungLang": "Der Kostenerreichungsgrad setzt die Ist-Kosten ins Verhältnis zu den geplanten Kosten.\n• Abweichung: 49.500 € − 45.000 € = 4.500 €\n• Kostenerreichungsgrad: 49.500 € / 45.000 € · 100 = 110 %\n• Typischer Fehler: Wer Plan durch Ist teilt, erhält 90,91 % statt 110 %.\nMerke: Über 100 % heißt teurer als geplant; Bezugsgröße ist immer der Plan.",
+    "erklaerungLang": "Der Kostenerreichungsgrad setzt die Istkosten ins Verhältnis zu den geplanten Kosten.\n• Abweichung: 49.500 € − 45.000 € = 4.500 €\n• Kostenerreichungsgrad: 49.500 € / 45.000 € · 100 = 110 %\n• Typischer Fehler: Wer Plan durch Ist teilt, erhält 90,91 % statt 110 %.\nMerke: Über 100 % heißt teurer als geplant; Bezugsgröße ist immer der Plan.",
     "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
     "wissenspunkt": {
       "id": "M07-nachkalkulation",

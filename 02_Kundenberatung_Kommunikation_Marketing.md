@@ -448,7 +448,7 @@ Sender → Nachricht → Kanal → Empfänger → Rückmeldung
 **Bedarfsermittlung:**
 1. **Offene Fragen stellen** (nicht: „Brauchen Sie einen Monitor?", sondern: „Welche Arbeiten führen Sie täglich durch?")
 2. **Aktiv zuhören** (Verständnisfragen stellen, Notizen machen)
-3. **Bedarf priorisieren** (Muss-Kriterien, Soll-Kriterien, Kann-Kriterien)
+3. **Bedarf priorisieren** (Musskriterien, Sollkriterien, Kannkriterien)
 
 **Von der Anfrage zum Angebot, in dieser Reihenfolge:**
 1. Anfrage aufnehmen, festhalten und den Eingang bestätigen

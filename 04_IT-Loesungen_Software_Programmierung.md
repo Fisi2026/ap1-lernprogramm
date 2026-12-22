@@ -227,7 +227,7 @@ Kurzform des Beispiels: `2001:db8::ff00:42:8329`
 **Szenario:** Ein Mittelständler möchte sein Büronetzwerk modernisieren.
 - **Bedarfsanalyse-Ergebnisse:** 25 Mitarbeiter, diverse Betriebssysteme, zentrale Datenverwaltung erforderlich
 - **Lastenheft:** „Bereitstellung von aktuellen Windows-11-Arbeitsplätzen mit Netzwerkanbindung, zentrale Datenspeicherung mit Backuplösung, Remote-Zugriff für mobile Mitarbeiter"
-- **Pflichtenheft (Auszug):** „Installation von 25 Windows-11-Systemen mit IPv4-Adressen aus dem Bereich 192.168.1.0/24, Fileserver mit täglicher Datensicherung, VPN-Zugang via OpenVPN"
+- **Pflichtenheft (Auszug):** „Installation von 25 Windows-11-Systemen mit IPv4-Adressen aus dem Bereich 192.168.1.0/24, Dateiserver mit täglicher Datensicherung, VPN-Zugang via OpenVPN"
 
 ### Praxisbeispiel 2: IPv6-Konfiguration
 
@@ -750,7 +750,7 @@ Site-to-Site kein einziger Arbeitsplatz eine VPN-Software.
 | **DNS-Abfrage** | `nslookup example.com` | `nslookup example.com` oder `dig` |
 | **DNS-Zwischenspeicher leeren** | `ipconfig /flushdns` | `resolvectl flush-caches` |
 | **Aktive Verbindungen und offene Ports** | `netstat -an` | `netstat -an` oder `ss -tuln` (mit `-p` zusätzlich der Prozess: `ss -tulpn`) |
-| **Routing-Tabelle anzeigen** | `route print` | `ip route` oder `route -n` |
+| **Routingtabelle anzeigen** | `route print` | `ip route` oder `route -n` |
 | **MAC-Adressen der Adapter** | `getmac` | `ip link` |
 | **NetBIOS-Namen eines Zielrechners** | `nbtstat -a name` | – (Windows-eigen) |
 | **Laufende Prozesse anzeigen** | `tasklist` | `ps aux` |
@@ -813,7 +813,7 @@ C:\> ping 192.168.1.1
 → keine Antwort vom Router (er liegt in einem anderen Netz als die APIPA-Adresse, und ein Gateway fehlt)
 ```
 
-**Diagnose:** Der PC hat keine DHCP-Adresse erhalten – ein DHCP-Fehler, kein DNS-Problem. Ein gezogenes Kabel scheidet aus, dann stünde bei `ipconfig` „Medium getrennt“. Prüfen: Switch-Port, ob der DHCP-Dienst läuft und ob sein Adresspool erschöpft ist; danach `ipconfig /renew`. Erst mit gültiger IP-Adresse lohnen `ping 8.8.8.8` und `nslookup`.
+**Diagnose:** Der PC hat keine DHCP-Adresse erhalten – ein DHCP-Fehler, kein DNS-Problem. Ein gezogenes Kabel scheidet aus, dann stünde bei `ipconfig` „Medium getrennt“. Prüfen: Switchport, ob der DHCP-Dienst läuft und ob sein Adresspool erschöpft ist; danach `ipconfig /renew`. Erst mit gültiger IP-Adresse lohnen `ping 8.8.8.8` und `nslookup`.
 
 ### Die DNS-Zonendatei
 
@@ -868,7 +868,7 @@ Außerdem: Klappt `ping 8.8.8.8`, aber keine Webseite über ihren Namen, liegt e
 ### Typische IHK-Aufgabenstellungen
 
 - Erklären Sie den DHCP-DORA-Ablauf Schritt für Schritt.
-- Unterscheiden Sie WPA2 PSK und WPA2 Enterprise. Wann setzen Sie welches ein?
+- Unterscheiden Sie WPA2-PSK und WPA2-Enterprise. Wann setzen Sie welches ein?
 - Sie können kein Internet trotz LAN-Anschluss. Welche Befehle nutzen Sie zur Diagnose?
 - Ordnen Sie Konsolenbefehle ihrem Zweck zu, z. B. `ipconfig` (Windows) und `ip addr` (Linux) zur Anzeige der IP-Konfiguration.
 
@@ -1387,7 +1387,7 @@ anderen Ende: Wie viele Products gehören zu **einer** Order? Die Antwort (1..*)
 **Zweck:** Visualisierung von Benutzeroberflächen vor Implementierung
 
 **Prinzipien:**
-- **Softwareergonomie:** Einfach, intuitiv, keine Überladung
+- **Software-Ergonomie:** Einfach, intuitiv, keine Überladung
 - **Corporate Identity:** Farben, Logos, Schriftzüge des Unternehmens
 - **Barrierefreiheit:** Große Schriften, hoher Kontrast, Tastaturzugriff
 

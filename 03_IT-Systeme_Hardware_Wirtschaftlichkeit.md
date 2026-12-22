@@ -523,8 +523,8 @@ Schicht erledigt eine davon und nutzt dafür die Schicht darunter. So lässt sic
 | 3 Vermittlung | **Router**, Layer-3-Switch | **IP-Adresse** – das Paket wird zwischen Netzen weitergeleitet |
 | 4–7 | **Gateway** im engeren Sinn, Proxy, Application-Firewall | Inhalt bis hinauf zur Anwendung |
 
-⚠️ **„Gateway" wird doppelt benutzt:** im Alltag heißt der Router am Netzübergang „Standard-Gateway"
-(Schicht 3); im engeren Sinn ist ein Gateway ein Gerät, das **unterschiedliche Protokollwelten**
+⚠️ **„Gateway" wird doppelt benutzt:** im Alltag heißt der Router am Netzübergang „Standardgateway"
+(englisch Default Gateway, Schicht 3); im engeren Sinn ist ein Gateway ein Gerät, das **unterschiedliche Protokollwelten**
 verbindet und dafür bis Schicht 7 hinaufreicht.
 
 **Die Dateneinheit heißt auf jeder Schicht anders (PDU):**
@@ -655,7 +655,7 @@ gleichzeitig.**
 ### Hardwareplanung: SATA vs. NVMe, Engpässe, Netzteil
 
 Typische Klausuraufgabe: zwei Systeme gegen **Anforderungen und Budget** bewerten und eine **begründete** Kaufentscheidung
-treffen. Erst die Muss-Anforderungen prüfen (große CAD-Modelle, mehrere Anwendungen, 3D-Darstellung, Ladezeiten, Monitore),
+treffen. Erst die Mussanforderungen prüfen (große CAD-Modelle, mehrere Anwendungen, 3D-Darstellung, Ladezeiten, Monitore),
 dann das Budget. Ein System im Budget, das die Mindestanforderungen nicht erfüllt, ist eine **Fehlinvestition**; ein System
 darüber braucht eine begründete Freigabe der Mehrkosten – oder ein angepasstes Angebot.
 
@@ -663,7 +663,7 @@ darüber braucht eine begründete Freigabe der Mehrkosten – oder ein angepasst
 
 | Komponente | Kenngröße | Wofür entscheidend |
 |---|---|---|
-| CPU | Kerne / Threads (z. B. 12 / 24 durch Simultaneous Multithreading, bei Intel Hyper-Threading), Takt | mehrere Anwendungen und Berechnungen **parallel**; ein Programm, das nur einen Kern nutzt, profitiert kaum von mehr Kernen |
+| CPU | Kerne / Threads (z. B. 12 / 24 durch Simultaneous Multithreading, bei Intel Hyperthreading), Takt | mehrere Anwendungen und Berechnungen **parallel**; ein Programm, das nur einen Kern nutzt, profitiert kaum von mehr Kernen |
 | RAM | Kapazität (GB), DDR4 / DDR5 | große Modelle, Multitasking; DDR5 ist schneller, aber **nicht steckkompatibel** mit DDR4-Steckplätzen |
 | Grafikkarte (GPU) | VRAM (GB) | 3D-Darstellung, mehrere hochauflösende Monitore – Modelle und Texturen liegen im Grafikspeicher (VRAM); die integrierte Grafik teilt sich den Arbeitsspeicher mit der CPU, eine dedizierte Karte hat eigenen VRAM |
 | SSD | Schnittstelle SATA oder NVMe | Ladezeiten großer Dateien, Auslagerung, viele parallele Zugriffe |

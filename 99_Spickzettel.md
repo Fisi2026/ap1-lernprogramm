@@ -229,7 +229,7 @@ Auch TOM: **Pseudonymisierung** (Art. 32). **DSGVO ↔ BDSG:** BDSG ergänzt die
 
 **Change Management:** Promotoren einbinden · Skeptiker (fragt nach, ist offen) informieren · Bremser (zieht nur zögerlich mit) mit Argumenten gewinnen · Widerständler (lehnt offen ab) im Einzelgespräch nach Ursachen fragen. Widerstandsursachen: Angst vor Kompetenzverlust, Wissenslücken, persönliche Historie. Werkzeuge: Blended Learning, Multiplikatoren.
 
-**Nachkalkulation:** Kostenerreichungsgrad = Ist-Kosten ÷ Soll-Kosten × 100 % — über 100 % = teurer als geplant. *11.200 € ÷ 10.000 € = 112 %.* Danach: Soll-Ist-Vergleich, Abweichungsanalyse, Lessons Learned, Nachfolgeaufträge (Cross-Selling, Wartungsvertrag).
+**Nachkalkulation:** Kostenerreichungsgrad = Istkosten ÷ Sollkosten × 100 % — über 100 % = teurer als geplant. *11.200 € ÷ 10.000 € = 112 %.* Danach: Soll-Ist-Vergleich, Abweichungsanalyse, Lessons Learned, Nachfolgeaufträge (Cross-Selling, Wartungsvertrag).
 
 ---
 

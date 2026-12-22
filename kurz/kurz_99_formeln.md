@@ -268,7 +268,7 @@ Erster Host = Netzadresse + 1. Broadcast = nächste Netzadresse − 1. Letzter H
 ⚠️ **Typische Fallen**
 - Die Zahl der Subnetze zum Präfix addieren (24 + 6). Addiert werden die geliehenen **Bits**.
 - Das „− 2“ vergessen. Netzadresse und Broadcastadresse bekommt kein Gerät.
-- Das Standardgateway braucht auch eine Hostadresse. Ist es bei den Geräten nicht mitgezählt, eins dazurechnen.
+- Das Standardgateway braucht auch eine Host-Adresse. Ist es bei den Geräten nicht mitgezählt, eins dazurechnen.
 
 **Merkhilfe:** Ein Bit mehr im Präfix: doppelt so viele Netze, halb so große Blöcke.
 

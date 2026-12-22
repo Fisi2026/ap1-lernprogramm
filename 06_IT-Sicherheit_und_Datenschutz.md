@@ -365,6 +365,8 @@ Jeder Baustein enthält:
 
 ### ISMS – Informations-Sicherheitsmanagementsystem
 
+**Langform:** Informationssicherheits-Managementsystem.
+
 **Zweck:** Ein geplanter, gesteuerter, kontinuierlicher Prozess zur Etablierung und Aufrechterhaltung der Informationssicherheit im Unternehmen.
 
 **Merkmale:**
@@ -676,7 +678,7 @@ Netzfreigaben gibt man nie ins Internet frei. Außendienst und Homeoffice greife
 |---|---|---|---|
 | **Hashwert** | Ergebnis einer Einwegfunktion, wie ein Fingerabdruck der Datei: gleiche Eingabe → gleicher Hashwert, schon eine kleine Änderung → völlig anderer Hashwert; nicht umkehrbar | Integritätsprüfung; Passwort-Speicherung nur mit langsamem Verfahren und Salt | SHA-256 (Integrität), bcrypt/scrypt/Argon2 (Passwörter) |
 | **Zertifikat** | bestätigt, dass ein öffentlicher Schlüssel zu einer Person oder einem Server gehört; ausgestellt und signiert von einer Zertifizierungsstelle (CA = Certificate Authority) | Webseiten-Authentizität, Vertrauen | SSL/TLS-Zertifikat |
-| **Digitale Signatur** | Hash wird mit privatem Schlüssel signiert → Authentizität + Integrität (Nicht-Abstreitbarkeit; rechtlich der Unterschrift gleichgestellt nur als qualifizierte Signatur nach eIDAS) | E-Mail-Authentizität, Vertragsunterzeichnung | Signierung mit privatem RSA-Schlüssel |
+| **Digitale Signatur** | Hash wird mit privatem Schlüssel signiert → Authentizität + Integrität (Nichtabstreitbarkeit; rechtlich der Unterschrift gleichgestellt nur als qualifizierte Signatur nach eIDAS) | E-Mail-Authentizität, Vertragsunterzeichnung | Signierung mit privatem RSA-Schlüssel |
 
 **Digitale Signatur Schritt für Schritt:**
 1. Der Absender bildet den Hashwert des Dokuments.

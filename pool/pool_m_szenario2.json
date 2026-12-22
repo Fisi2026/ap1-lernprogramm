@@ -59,7 +59,7 @@
     "schwierigkeit": 2,
     "frage": "Ein Arbeitsplatz bei Gemündener Handelsbetriebe hat keinen Internetzugang. Andere PCs im selben Netz funktionieren normal.",
     "erklaerungKurz": "Mit ipconfig /all die IP-Konfiguration prüfen. Eine Adresse aus 169.254.x.x (APIPA) bedeutet: Der Client hat keine Antwort vom DHCP-Server erhalten – Kabel, Switch und DHCP prüfen.",
-    "erklaerungLang": "169.254.0.0/16 ist der APIPA-Bereich (Automatic Private IP Addressing). Windows vergibt ihn selbst, wenn kein DHCP-Server erreichbar ist. Folge: keine Standard-Gateway-Verbindung, kein Internet. Zu prüfen sind Netzwerkkabel/Port, Switch und der DHCP-Dienst. netstat und tracert helfen hier noch nicht: Ohne gültige IP-Konfiguration gibt es weder Verbindungen noch einen Weg zum Ziel.",
+    "erklaerungLang": "169.254.0.0/16 ist der APIPA-Bereich (Automatic Private IP Addressing). Windows vergibt ihn selbst, wenn kein DHCP-Server erreichbar ist. Folge: keine Verbindung zum Standardgateway, kein Internet. Zu prüfen sind Netzwerkkabel/Port, Switch und der DHCP-Dienst. netstat und tracert helfen hier noch nicht: Ohne gültige IP-Konfiguration gibt es weder Verbindungen noch einen Weg zum Ziel.",
     "verweis": "Modul 04, Abschnitt 4.5 – Konsolenbefehle",
     "schritt1": {
       "frage": "Womit prüfst du zuerst die IP-Konfiguration des betroffenen PCs?",

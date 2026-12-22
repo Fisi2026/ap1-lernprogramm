@@ -853,7 +853,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 3,
     "frage": "Aufgabe 4 – Hardwareplanung und Leistungsbewertung (12 Punkte)\nEin Unternehmen möchte einen neuen Arbeitsplatz für einen Mitarbeiter der CAD- und 3D-Konstruktionsabteilung beschaffen. Das Budget beträgt 1.600 Euro.\nMindestanforderungen:\n• Verarbeitung großer CAD-Modelle\n• gleichzeitiger Betrieb mehrerer Anwendungen\n• flüssige 3D-Darstellung\n• schnelle Ladezeiten\n• Nutzung von zwei hochauflösenden Monitoren\n\nKomponente: System A | System B\nCPU: 6 Kerne / 12 Threads | 12 Kerne / 24 Threads\nRAM: 16 GB DDR4 | 32 GB DDR5\nSSD: 1 TB SATA | 1 TB NVMe\nGPU: 4 GB VRAM | 12 GB VRAM\nNetzteil: 400 Watt | 750 Watt\nPreis: 950 Euro | 1.850 Euro\n\n4.1 (4 Punkte: Bewertung A, Bewertung B, Entscheidung und Begründung je 1 Punkt)\nBewerten Sie beide Systeme anhand der Anforderungen und des Budgets. Treffen Sie eine begründete Kaufentscheidung.",
-    "musterloesung": "Erwartete Aussagen (je 1 Punkt):\n• Bewertung System A: liegt mit 950 Euro im Budget, erfüllt die Mindestanforderungen aber nicht – 16 GB RAM reichen für große CAD-Modelle und mehrere Anwendungen gleichzeitig kaum (Auslagerung), 4 GB VRAM sind für flüssige 3D-Darstellung auf zwei hochauflösenden Monitoren zu knapp, die SATA-SSD bremst die Ladezeiten.\n• Bewertung System B: erfüllt alle Anforderungen – 12 Kerne / 24 Threads für parallele Anwendungen, 32 GB DDR5 für große Modelle, NVMe-SSD für kurze Ladezeiten, 12 GB VRAM für 3D und zwei Monitore, 750-Watt-Netzteil mit Reserve –, überschreitet das Budget aber um 250 Euro (1.850 statt 1.600 Euro).\n• Entscheidung: System B, die Mehrkosten von 250 Euro bei der Geschäftsführung begründet freigeben lassen (Budgeterhöhung).\n• Begründung: Mindestanforderungen sind Muss-Kriterien. System A wäre eine Fehlinvestition (Engpässe bei RAM, VRAM und Datenträger, baldige Aufrüstung oder Ersatz); 250 Euro (rund 16 %) sind gering gegenüber dem Produktivitätsverlust eines langsamen CAD-Arbeitsplatzes.\nEbenfalls vertretbar, wenn begründet: kein System unverändert kaufen, sondern ein angepasstes Angebot im Budget (z. B. 32 GB RAM, NVMe, Grafikkarte mit mehr VRAM). Gewertet wird die Begründung mit Anforderungen UND Budget.",
+    "musterloesung": "Erwartete Aussagen (je 1 Punkt):\n• Bewertung System A: liegt mit 950 Euro im Budget, erfüllt die Mindestanforderungen aber nicht – 16 GB RAM reichen für große CAD-Modelle und mehrere Anwendungen gleichzeitig kaum (Auslagerung), 4 GB VRAM sind für flüssige 3D-Darstellung auf zwei hochauflösenden Monitoren zu knapp, die SATA-SSD bremst die Ladezeiten.\n• Bewertung System B: erfüllt alle Anforderungen – 12 Kerne / 24 Threads für parallele Anwendungen, 32 GB DDR5 für große Modelle, NVMe-SSD für kurze Ladezeiten, 12 GB VRAM für 3D und zwei Monitore, 750-Watt-Netzteil mit Reserve –, überschreitet das Budget aber um 250 Euro (1.850 statt 1.600 Euro).\n• Entscheidung: System B, die Mehrkosten von 250 Euro bei der Geschäftsführung begründet freigeben lassen (Budgeterhöhung).\n• Begründung: Mindestanforderungen sind Musskriterien. System A wäre eine Fehlinvestition (Engpässe bei RAM, VRAM und Datenträger, baldige Aufrüstung oder Ersatz); 250 Euro (rund 16 %) sind gering gegenüber dem Produktivitätsverlust eines langsamen CAD-Arbeitsplatzes.\nEbenfalls vertretbar, wenn begründet: kein System unverändert kaufen, sondern ein angepasstes Angebot im Budget (z. B. 32 GB RAM, NVMe, Grafikkarte mit mehr VRAM). Gewertet wird die Begründung mit Anforderungen UND Budget.",
     "punkteliste": {
       "punkte": [
         {
@@ -1680,7 +1680,7 @@
       "loesungIndex": 0
     },
     "feedback1": [
-      "Richtig: Mindestanforderungen sind Muss-Kriterien; Mehrkosten werden begründet freigegeben.",
+      "Richtig: Mindestanforderungen sind Musskriterien; Mehrkosten werden begründet freigegeben.",
       "Ein System im Budget, das die Anforderungen verfehlt, ist eine Fehlinvestition.",
       "Eine SSD ersetzt weder Arbeitsspeicher noch Grafikspeicher – Angebot 1 erfüllt die CAD-Anforderungen nicht."
     ],
@@ -1791,7 +1791,7 @@
     "luecken": [
       {
         "optionen": [
-          "Simultaneous Multithreading (bei Intel: Hyper-Threading)",
+          "Simultaneous Multithreading (bei Intel: Hyperthreading)",
           "eine höhere Taktfrequenz",
           "einen größeren L3-Cache",
           "DDR5-Arbeitsspeicher"
@@ -1808,8 +1808,8 @@
         "loesung": 0
       }
     ],
-    "erklaerungKurz": "Simultaneous Multithreading (Hyper-Threading) lässt jeden Kern zwei Threads bearbeiten: 12 Kerne → 24 Threads. Das nützt bei paralleler Arbeit, nicht bei einem Programm, das nur einen Kern nutzt.",
-    "erklaerungLang": "Kerne sind physische Recheneinheiten, Threads logische.\n• Mit Simultaneous Multithreading (Intel: Hyper-Threading) bearbeitet ein Kern zwei Threads gleichzeitig: Wartet der eine auf Daten, nutzt der andere die freien Rechenwerke.\n• Davon profitieren mehrere Anwendungen gleichzeitig oder Programme, die parallel rechnen (z. B. Rendern).\n• Ein Programm, das nur einen Kern nutzt, wird dadurch nicht schneller.\nMerke: Threads ≠ Kerne – ein Thread ist kein zweiter vollwertiger Kern.",
+    "erklaerungKurz": "Simultaneous Multithreading (Hyperthreading) lässt jeden Kern zwei Threads bearbeiten: 12 Kerne → 24 Threads. Das nützt bei paralleler Arbeit, nicht bei einem Programm, das nur einen Kern nutzt.",
+    "erklaerungLang": "Kerne sind physische Recheneinheiten, Threads logische.\n• Mit Simultaneous Multithreading (Intel: Hyperthreading) bearbeitet ein Kern zwei Threads gleichzeitig: Wartet der eine auf Daten, nutzt der andere die freien Rechenwerke.\n• Davon profitieren mehrere Anwendungen gleichzeitig oder Programme, die parallel rechnen (z. B. Rendern).\n• Ein Programm, das nur einen Kern nutzt, wird dadurch nicht schneller.\nMerke: Threads ≠ Kerne – ein Thread ist kein zweiter vollwertiger Kern.",
     "wissenspunkt": {
       "id": "M03-pc-komponenten",
       "naehe": "kern"

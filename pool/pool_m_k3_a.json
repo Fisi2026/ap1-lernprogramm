@@ -405,8 +405,8 @@
         }
       ]
     },
-    "erklaerungKurz": "Ein fremder DHCP-Server (Rogue-DHCP) beantwortet Discover schneller als der echte. DHCP-Snooping lässt DHCP-Antworten nur über vertrauenswürdige Switch-Ports zu.",
-    "erklaerungLang": "Zwei DHCP-Server in einer Broadcast-Domäne konkurrieren – der Client fragt nicht nach, wer berechtigt ist.\n• Der Discover-Broadcast erreicht jeden DHCP-Server im VLAN, auch den privaten Router.\n• Der Client nimmt in der Regel das zuerst eintreffende Offer.\n• Falsches Gateway oder falscher DNS-Server leiten den Verkehr um – Ausfall oder Mitlesen.\n• DHCP-Snooping unterscheidet trusted (Uplink, Serverport) und untrusted (Arbeitsplatzdosen) und führt eine Bindungstabelle aus MAC, IP, Port und VLAN.\nMerke: Gegen Rogue-DHCP hilft DHCP-Snooping am Switch: Antworten nur von trusted Ports.",
+    "erklaerungKurz": "Ein fremder DHCP-Server (Rogue-DHCP) beantwortet Discover schneller als der echte. DHCP-Snooping lässt DHCP-Antworten nur über vertrauenswürdige Switchports zu.",
+    "erklaerungLang": "Zwei DHCP-Server in einer Broadcastdomäne konkurrieren – der Client fragt nicht nach, wer berechtigt ist.\n• Der Discover-Broadcast erreicht jeden DHCP-Server im VLAN, auch den privaten Router.\n• Der Client nimmt in der Regel das zuerst eintreffende Offer.\n• Falsches Gateway oder falscher DNS-Server leiten den Verkehr um – Ausfall oder Mitlesen.\n• DHCP-Snooping unterscheidet trusted (Uplink, Serverport) und untrusted (Arbeitsplatzdosen) und führt eine Bindungstabelle aus MAC, IP, Port und VLAN.\nMerke: Gegen Rogue-DHCP hilft DHCP-Snooping am Switch: Antworten nur von trusted Ports.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",
     "schluesselbegriffe": {
       "pflicht": [
@@ -860,8 +860,8 @@
       "Ein Switch filtert DHCP nicht über DNS-Einträge; Port 67 ist nicht gesperrt.",
       "Der Client braucht keine Server-MAC – er sendet an die Broadcast-MAC FF:FF:FF:FF:FF:FF."
     ],
-    "erklaerungKurz": "Discover geht als Broadcast hinaus; Router und Layer-3-Switch begrenzen die Broadcast-Domäne. Abhilfe: DHCP-Relay (ip helper-address).",
-    "erklaerungLang": "Ein VLAN ist eine eigene Broadcast-Domäne.\n• Der Client hat noch keine Adresse und kennt keinen Server – also Broadcast an 255.255.255.255.\n• Layer-3-Schnittstellen routen Unicasts zwischen VLANs, Broadcasts aber nicht.\n• Der Relay-Agent auf der VLAN-Schnittstelle leitet die Anfrage als Unicast an den Server.\nMerke: Broadcast endet an der Layer-3-Grenze – deshalb Relay oder ein DHCP-Server je VLAN.",
+    "erklaerungKurz": "Discover geht als Broadcast hinaus; Router und Layer-3-Switch begrenzen die Broadcastdomäne. Abhilfe: DHCP-Relay (ip helper-address).",
+    "erklaerungLang": "Ein VLAN ist eine eigene Broadcastdomäne.\n• Der Client hat noch keine Adresse und kennt keinen Server – also Broadcast an 255.255.255.255.\n• Layer-3-Schnittstellen routen Unicasts zwischen VLANs, Broadcasts aber nicht.\n• Der Relay-Agent auf der VLAN-Schnittstelle leitet die Anfrage als Unicast an den Server.\nMerke: Broadcast endet an der Layer-3-Grenze – deshalb Relay oder ein DHCP-Server je VLAN.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",
     "wissenspunkt": {
       "id": "M04-dhcp-relay",
@@ -1504,7 +1504,7 @@
         "wahr": true
       },
       {
-        "text": "Ein IPv6-Client nutzt wie bei IPv4 eine Broadcast-Adresse, um den DHCPv6-Server zu finden.",
+        "text": "Ein IPv6-Client nutzt wie bei IPv4 eine Broadcastadresse, um den DHCPv6-Server zu finden.",
         "wahr": false
       },
       {

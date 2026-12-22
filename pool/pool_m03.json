@@ -2930,7 +2930,7 @@
     "distraktorErklaerungen": [
       "",
       "Der Router trennt Broadcastdomänen; er gibt Broadcasts nicht an andere Schnittstellen weiter.",
-      "Die Ziel-MAC-Adresse ist ja gerade unbekannt; ein ARP-Request geht an die Broadcast-Adresse und wird an alle Ports geflutet.",
+      "Die Ziel-MAC-Adresse ist ja gerade unbekannt; ein ARP-Request geht an die Broadcastadresse und wird an alle Ports geflutet.",
       "Eine Anfrage für ein Gerät im eigenen Netz geht an alle Geräte dieses Netzes, nicht nur an das Standardgateway."
     ],
     "erklaerungKurz": "Ein Broadcast bleibt in seiner Broadcastdomäne: Der Switch flutet ihn an alle Ports, der Router hält ihn an eth1 zurück.",
@@ -3402,13 +3402,13 @@
     "id": "M03-079",
     "typ": "mehrfach",
     "schwierigkeit": 4,
-    "frage": "Das Büronetz der Frankenberger Stahlbau GmbH ist als Stern aufgebaut: 25 Arbeitsplätze, Fileserver und Drucker hängen an einem zentralen Switch. Ein Router verbindet das Netz mit dem Internet und arbeitet zugleich als DHCP-Server mit einer Lease-Time von 24 Stunden. Der Router fällt aus; Switch, Fileserver und Drucker laufen weiter. Welche Beobachtungen sind kurz nach dem Ausfall zu erwarten? (Mehrere Antworten richtig)",
+    "frage": "Das Büronetz der Frankenberger Stahlbau GmbH ist als Stern aufgebaut: 25 Arbeitsplätze, Dateiserver und Drucker hängen an einem zentralen Switch. Ein Router verbindet das Netz mit dem Internet und arbeitet zugleich als DHCP-Server mit einer Lease-Time von 24 Stunden. Der Router fällt aus; Switch, Dateiserver und Drucker laufen weiter. Welche Beobachtungen sind kurz nach dem Ausfall zu erwarten? (Mehrere Antworten richtig)",
     "optionen": [
-      "Rechner, die ihre Adresse schon bezogen haben, erreichen weiterhin Fileserver und Drucker im Büronetz",
+      "Rechner, die ihre Adresse schon bezogen haben, erreichen weiterhin Dateiserver und Drucker im Büronetz",
       "Webseiten im Internet sind von keinem Arbeitsplatz mehr erreichbar",
       "Ein neu angeschlossenes Notebook erhält keine Adresse und zeigt eine Adresse aus 169.254.0.0/16",
       "Alle Arbeitsplätze erreichen sich untereinander nicht mehr, weil der Router den Verkehr im Büronetz weiterleitet",
-      "Fileserver und Drucker sind nicht erreichbar, weil der Switch ohne Router keine Frames weiterleitet",
+      "Dateiserver und Drucker sind nicht erreichbar, weil der Switch ohne Router keine Frames weiterleitet",
       "Nur ein einzelnes Gerät ist betroffen, weil im Stern immer nur das Gerät mit dem defekten Kabel ausfällt"
     ],
     "loesungIndizes": [
@@ -3417,7 +3417,7 @@
       2
     ],
     "erklaerungKurz": "Fällt der Router eines Sterns aus, arbeitet das Büronetz über den Switch weiter, das Internet fehlt, und neue Geräte erhalten ohne DHCP-Server eine 169.254-Adresse.",
-    "erklaerungLang": "Gesucht sind die Folgen eines Routerausfalls im Stern.\n• Der Switch bildet den Stern und leitet Frames zwischen den Geräten im Büronetz weiter; Fileserver, Drucker und Arbeitsplätze mit gültiger Adresse arbeiten intern weiter.\n• Der Router verbindet mit dem Internet: Ohne ihn fehlt das Internet für alle Arbeitsplätze.\n• Läuft DHCP auf dem Router, bekommen neue Geräte keine Adresse und weichen auf eine APIPA-Adresse aus 169.254.0.0/16 aus; bereits vergebene Adressen gelten bis zum Ende der Lease-Time weiter.\nMerke: Router weg heißt im Stern: Büronetz läuft intern weiter, das Internet fehlt, und wo DHCP auf dem Router liegt, auch neue Adressen.",
+    "erklaerungLang": "Gesucht sind die Folgen eines Routerausfalls im Stern.\n• Der Switch bildet den Stern und leitet Frames zwischen den Geräten im Büronetz weiter; Dateiserver, Drucker und Arbeitsplätze mit gültiger Adresse arbeiten intern weiter.\n• Der Router verbindet mit dem Internet: Ohne ihn fehlt das Internet für alle Arbeitsplätze.\n• Läuft DHCP auf dem Router, bekommen neue Geräte keine Adresse und weichen auf eine APIPA-Adresse aus 169.254.0.0/16 aus; bereits vergebene Adressen gelten bis zum Ende der Lease-Time weiter.\nMerke: Router weg heißt im Stern: Büronetz läuft intern weiter, das Internet fehlt, und wo DHCP auf dem Router liegt, auch neue Adressen.",
     "verweis": "Modul 03, Abschnitt 3.1 – Topologie bewerten (Ausfälle im Stern); DHCP und APIPA siehe Modul 04, Abschnitt 4.5",
     "gebiet": "A2",
     "wissenspunkt": {
@@ -5485,14 +5485,14 @@
       "Der Domain Controller mit dem Active Directory",
       "Der DHCP-Server, der jedem PC die IP-Adresse gibt",
       "Jeder PC selbst mit seinen lokalen Benutzerkonten",
-      "Der Fileserver, der die Benutzerprofile speichert"
+      "Der Dateiserver, der die Benutzerprofile speichert"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "Der DHCP-Server vergibt Adressen, er prüft keine Anmeldungen.",
       "Lokale Konten müssten an jedem PC einzeln gepflegt werden – das Gegenteil der zentralen Verwaltung.",
-      "Der Fileserver stellt Dateien bereit; die Anmeldung prüft er nicht."
+      "Der Dateiserver stellt Dateien bereit; die Anmeldung prüft er nicht."
     ],
     "erklaerungKurz": "In einer Windows-Domäne meldet sich jeder Benutzer beim Domain Controller an; das Active Directory verwaltet Benutzer, Gruppen und Rechte zentral.",
     "erklaerungLang": "In einer Domäne registrieren sich alle Benutzer und Computer beim Domain Controller (DC).\n• Active Directory (AD) verwaltet Benutzer, Gruppen, Richtlinien und Berechtigungen zentral.\n• Vorteil: ein Konto für alle PCs, einheitliche Anmeldung.\nMerke: Zentrale Anmeldung = Domain Controller.",
@@ -5748,18 +5748,18 @@
     "optionen": [
       "Schicht 2 (Sicherungsschicht) mit MAC-Adressen; das Routing zwischen Netzen ist Aufgabe der Sicherungsschicht.",
       "Schicht 3 (Vermittlungsschicht) mit IP-Adressen (IPv4/IPv6); der Router liest die IP-Zieladresse und trifft Routingentscheidungen.",
-      "Schicht 4 (Transportschicht) mit Port-Nummern; der Router entscheidet anhand des Anwendungs-Ports über den weiteren Weg des Pakets.",
+      "Schicht 4 (Transportschicht) mit Portnummern; der Router entscheidet anhand des Anwendungs-Ports über den weiteren Weg des Pakets.",
       "Schicht 2 (Sicherungsschicht) mit IP-Adressen; der Router trägt die Ziel-IP in den Ethernet-Header ein und leitet das Frame weiter."
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
       "Schicht 2 macht Switching (MAC-basiert), nicht Routing (IP-basiert).",
       "",
-      "Schicht 4 ist für Endgeräte; Router sehen Port-Nummern nicht (normalerweise).",
+      "Schicht 4 ist für Endgeräte; Router sehen Portnummern nicht (normalerweise).",
       "IP-Adressen gehören zu Schicht 3; im Ethernet-Header stehen MAC-Adressen."
     ],
-    "erklaerungKurz": "Router arbeitet auf Schicht 3 (IP-Ebene). Er liest die IP-Zieladresse, konsultiert die Routing-Tabelle und entscheidet: Über welchen Port geht das Paket raus?",
-    "erklaerungLang": "Aufgaben der OSI-Schichten beim Weiterleiten eines Pakets.\n• Schicht 1–2: physikalische Übertragung und lokale Frames (MAC-Adressen, Switches).\n• Schicht 3: IP-Routing über Netzgrenzen (IP-Adressen, Subnetz-Entscheidungen).\n• Schicht 4: Ende-zu-Ende-Verbindungen (TCP/UDP, Ports).\n• Ein Router prüft die Ziel-IP (z. B. 192.168.2.50) gegen die Routing-Tabelle: passt die Route „über eth2, Gateway 192.168.1.1“, packt der Router das Paket in einen neuen Frame mit der MAC-Adresse des nächsten Geräts und leitet es weiter; die Ziel-IP bleibt gleich.\nMerke: Der Router entscheidet auf Schicht 3 anhand der Ziel-IP.",
+    "erklaerungKurz": "Router arbeitet auf Schicht 3 (IP-Ebene). Er liest die IP-Zieladresse, konsultiert die Routingtabelle und entscheidet: Über welchen Port geht das Paket raus?",
+    "erklaerungLang": "Aufgaben der OSI-Schichten beim Weiterleiten eines Pakets.\n• Schicht 1–2: physikalische Übertragung und lokale Frames (MAC-Adressen, Switches).\n• Schicht 3: IP-Routing über Netzgrenzen (IP-Adressen, Subnetz-Entscheidungen).\n• Schicht 4: Ende-zu-Ende-Verbindungen (TCP/UDP, Ports).\n• Ein Router prüft die Ziel-IP (z. B. 192.168.2.50) gegen die Routingtabelle: passt die Route „über eth2, Gateway 192.168.1.1“, packt der Router das Paket in einen neuen Frame mit der MAC-Adresse des nächsten Geräts und leitet es weiter; die Ziel-IP bleibt gleich.\nMerke: Der Router entscheidet auf Schicht 3 anhand der Ziel-IP.",
     "verweis": "Modul 03, Abschnitt 3.2 – OSI-Modell und Router",
     "wissenspunkt": {
       "id": "M03-osi-schichten",
@@ -8138,7 +8138,7 @@
       "Schicht 1: Glasfaser, Kupferkabel, Funk (physikalische Medien)",
       "Schicht 2: Ethernet, MAC-Adressen, Switch, ARP",
       "Schicht 3: IP, Router, ICMP, TCP",
-      "Schicht 4: TCP, UDP, Port-Nummern, Datagram"
+      "Schicht 4: TCP, UDP, Portnummern, Datagram"
     ],
     "fehlerZeile": 2,
     "erklaerungKurz": "TCP gehört zur Schicht 4 (Transport), nicht zur Schicht 3 (Vermittlung). Schicht 3 befasst sich nur mit IP-Adressierung und Routing, nicht mit Transport-Protokollen.",
@@ -8556,7 +8556,7 @@
     "gebiet": "A2",
     "typ": "rechenassistent",
     "schwierigkeit": 3,
-    "frage": "Die Aschenbrenner Rechenzentrum GmbH betreibt einen File-Server mit einer Leistungsaufnahme von {watt} Watt. Der Server läuft täglich {stunden} Stunden. Der Strompreis beträgt {preisCent/100|2} EUR pro kWh. Berechne die jährlichen Stromkosten des Servers (Rechnung mit 365 Tagen pro Jahr).",
+    "frage": "Die Aschenbrenner Rechenzentrum GmbH betreibt einen Dateiserver mit einer Leistungsaufnahme von {watt} Watt. Der Server läuft täglich {stunden} Stunden. Der Strompreis beträgt {preisCent/100|2} EUR pro kWh. Berechne die jährlichen Stromkosten des Servers (Rechnung mit 365 Tagen pro Jahr).",
     "schritte": [
       {
         "text": "Wandle die Leistung des Servers von Watt in Kilowatt um.",
@@ -11312,7 +11312,7 @@
       "Eine Cat-6a-Verkabelung ermöglicht bis zu 10 Gbit/s über maximal 100 m.",
       "Über PoE (Power over Ethernet) kann das IP-Telefon direkt über das Netzwerkkabel mit Strom versorgt werden.",
       "Ein Switch verbindet die Arbeitsplätze im lokalen Netzwerk auf Schicht 2 des OSI-Modells.",
-      "Ein Repeater trennt Broadcast-Domänen voneinander.",
+      "Ein Repeater trennt Broadcastdomänen voneinander.",
       "Der Arbeitsplatz-PC benötigt zwingend eine öffentliche IP-Adresse."
     ],
     "loesungIndizes": [
@@ -11320,14 +11320,14 @@
       1,
       2
     ],
-    "erklaerungKurz": "Richtig: Cat 6a schafft 10 Gbit/s bis 100 m, PoE versorgt Endgeräte wie IP-Telefone über das Datenkabel, der Switch verbindet Geräte auf Schicht 2. Falsch: Broadcast-Domänen trennt ein Router (bzw. VLANs), und intern genügen private IP-Adressen (mit NAT am Gateway).",
-    "erklaerungLang": "Standard-Anbindung eines Arbeitsplatzes.\n• Strukturierte Verkabelung (Cat 6a für 10GBASE-T bis 100 m), Anschluss an einen Etagen-Switch (Schicht 2, MAC-basiert).\n• Optional PoE nach IEEE 802.3af/at für IP-Telefone, Access Points oder Kameras.\n• Ein Repeater verstärkt nur das Signal (Schicht 1) und trennt keine Broadcast-Domänen – das tun Router oder VLANs.\n• Interne Clients nutzen private IP-Adressen (RFC 1918); den Internetzugang stellt das Gateway per NAT bereit.\nMerke: Switch (Schicht 2) verbindet lokal, Router/VLAN trennen Broadcast-Domänen.",
+    "erklaerungKurz": "Richtig: Cat 6a schafft 10 Gbit/s bis 100 m, PoE versorgt Endgeräte wie IP-Telefone über das Datenkabel, der Switch verbindet Geräte auf Schicht 2. Falsch: Broadcastdomänen trennt ein Router (bzw. VLANs), und intern genügen private IP-Adressen (mit NAT am Gateway).",
+    "erklaerungLang": "Standard-Anbindung eines Arbeitsplatzes.\n• Strukturierte Verkabelung (Cat 6a für 10GBASE-T bis 100 m), Anschluss an einen Etagen-Switch (Schicht 2, MAC-basiert).\n• Optional PoE nach IEEE 802.3af/at für IP-Telefone, Access Points oder Kameras.\n• Ein Repeater verstärkt nur das Signal (Schicht 1) und trennt keine Broadcastdomänen – das tun Router oder VLANs.\n• Interne Clients nutzen private IP-Adressen (RFC 1918); den Internetzugang stellt das Gateway per NAT bereit.\nMerke: Switch (Schicht 2) verbindet lokal, Router/VLAN trennen Broadcastdomänen.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerk- und Arbeitsplatz-Ausstattung",
     "distraktorErklaerungen": [
       "",
       "",
       "",
-      "Ein Repeater verstärkt nur das Signal auf Schicht 1; Broadcast-Domänen trennt ein Router bzw. VLANs.",
+      "Ein Repeater verstärkt nur das Signal auf Schicht 1; Broadcastdomänen trennt ein Router bzw. VLANs.",
       "Interne PCs benötigen nur eine private IP-Adresse; ins Internet geht es per NAT über den Router."
     ],
     "wissenspunkt": {
@@ -13674,7 +13674,7 @@
     "gebiet": "A2",
     "typ": "rechenweg",
     "schwierigkeit": 3,
-    "frage": "Die Rodekamp Datenservice GmbH betreibt einen File-Server mit 750 W Leistungsaufnahme, 16 Stunden täglich an 365 Tagen. Der Strompreis beträgt 0,31 €/kWh. Berechne schrittweise den Tagesverbrauch in kWh, den Jahresverbrauch in kWh und die jährlichen Stromkosten.",
+    "frage": "Die Rodekamp Datenservice GmbH betreibt einen Dateiserver mit 750 W Leistungsaufnahme, 16 Stunden täglich an 365 Tagen. Der Strompreis beträgt 0,31 €/kWh. Berechne schrittweise den Tagesverbrauch in kWh, den Jahresverbrauch in kWh und die jährlichen Stromkosten.",
     "einheit": "€",
     "zwischen": [
       {

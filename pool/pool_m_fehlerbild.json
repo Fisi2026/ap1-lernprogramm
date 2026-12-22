@@ -186,8 +186,8 @@
         "label": "DNS-Server"
       }
     ],
-    "erklaerungKurz": "Bei Netz 192.168.40.0/24 ist 192.168.40.255 die Broadcast-Adresse des Netzes – sie kann keinem Host, also auch keinem DNS-Server, zugewiesen werden.",
-    "erklaerungLang": "Im Netz 192.168.40.0/24 (Maske 255.255.255.0) ist 192.168.40.0 die Netzadresse und 192.168.40.255 die Broadcast-Adresse dieses Segments. Broadcast-Adressen sind reserviert, um alle Hosts im Netz gleichzeitig zu adressieren, und dürfen keinem einzelnen Gerät wie einem DNS-Server zugewiesen werden. Ein als DNS-Server eingetragener Wert 192.168.40.255 ist daher nicht erreichbar, wodurch Namensauflösung fehlschlägt, während IP-basierte Verbindungen (z. B. per IP-Adresse) weiterhin funktionieren. Korrekt wäre ein regulärer Host aus dem Bereich 192.168.40.1–192.168.40.254, z. B. 192.168.40.5. IPv4-Adresse, Maske, Gateway und DNS-Suffix sind korrekt.",
+    "erklaerungKurz": "Bei Netz 192.168.40.0/24 ist 192.168.40.255 die Broadcastadresse des Netzes – sie kann keinem Host, also auch keinem DNS-Server, zugewiesen werden.",
+    "erklaerungLang": "Im Netz 192.168.40.0/24 (Maske 255.255.255.0) ist 192.168.40.0 die Netzadresse und 192.168.40.255 die Broadcastadresse dieses Segments. Broadcastadressen sind reserviert, um alle Hosts im Netz gleichzeitig zu adressieren, und dürfen keinem einzelnen Gerät wie einem DNS-Server zugewiesen werden. Ein als DNS-Server eingetragener Wert 192.168.40.255 ist daher nicht erreichbar, wodurch Namensauflösung fehlschlägt, während IP-basierte Verbindungen (z. B. per IP-Adresse) weiterhin funktionieren. Korrekt wäre ein regulärer Host aus dem Bereich 192.168.40.1–192.168.40.254, z. B. 192.168.40.5. IPv4-Adresse, Maske, Gateway und DNS-Suffix sind korrekt.",
     "verweis": "Modul 03, Abschnitt 3.1, Netzwerkkomponenten",
     "wissenspunkt": {
       "id": "M03-ip-adressierung",

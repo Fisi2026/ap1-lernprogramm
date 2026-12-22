@@ -343,7 +343,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Unterscheiden Sie WPA2 Pre-Shared Key (PSK) und WPA2 Enterprise (802.1X/RADIUS). Wann nutzen Sie welche Lösung?",
+    "frage": "Unterscheiden Sie WPA2 Pre-Shared Key (PSK) und WPA2-Enterprise (802.1X/RADIUS). Wann nutzen Sie welche Lösung?",
     "optionen": [
       "PSK für kleine Netze/Homeoffice mit einem gemeinsamen Passwort; Enterprise für professionelle Umgebungen mit Benutzername/Passwort pro Nutzer",
       "WPA2-Enterprise eignet sich für kleine Netze und das Homeoffice, WPA2-PSK dagegen für große Unternehmen mit vielen Standorten",
@@ -357,7 +357,7 @@
       "Sie unterscheiden sich deutlich in Sicherheit und Verwaltungsaufwand.",
       "PSK ist immer noch verbreitet und praktisch für kleine Umgebungen."
     ],
-    "erklaerungKurz": "WPA2 PSK ist einfach (ein gemeinsames Passwort), aber weniger sicher für große Netze. WPA2 Enterprise nutzt 802.1X/RADIUS und erlaubt Authentifizierung pro Benutzer — sicherer und zentraler verwaltet, aber komplexer.",
+    "erklaerungKurz": "WPA2-PSK ist einfach (ein gemeinsames Passwort), aber weniger sicher für große Netze. WPA2-Enterprise nutzt 802.1X/RADIUS und erlaubt Authentifizierung pro Benutzer — sicherer und zentraler verwaltet, aber komplexer.",
     "erklaerungLang": "WPA2 gibt es in zwei Varianten – PSK für kleine Netze, Enterprise für Organisationen (WPA2 = Wi-Fi Protected Access 2).\n• WPA2-PSK (Pre-Shared Key): ein gemeinsames Passwort für alle Geräte; geeignet für Homeoffice und kleine Büros.\n• WPA2-Enterprise (802.1X/RADIUS): erfordert einen RADIUS-Server und authentifiziert jeden Benutzer einzeln mit Benutzername/Passwort (RADIUS = Remote Authentication Dial-In User Service).\n• Enterprise ist zentral verwaltbar und sicherer – deshalb in Unternehmen, Schulen und Hochschulen bevorzugt.\nMerke: PSK = ein gemeinsames Passwort (klein), Enterprise = Login pro Benutzer über RADIUS (groß).",
     "verweis": "Modul 04, Abschnitt 4.5: WLAN-Zugang und Sicherheit",
     "wissenspunkt": {
@@ -404,7 +404,7 @@
       "Darf befristet kostenlos getestet werden, danach ist eine Lizenz nötig"
     ],
     "erklaerungKurz": "Jedes Lizenzmodell hat unterschiedliche Bedingungen: EULA regelt Nutzung, OEM bindet an Hardware, GPL verpflichtet bei Weitergabe zur Offenlegung, die Subskription läuft auf Zeit, Freeware ist kostenlos.",
-    "erklaerungLang": "Die Lizenzmodelle unterscheiden sich darin, wer den Quellcode sieht, wie bezahlt wird und ob man weitergeben darf.\n• EULA (End User License Agreement, Endnutzer-Lizenzvertrag): der Vertrag zwischen Hersteller und Endnutzer – regelt z. B. die Zahl der Rechner und die Weitergabe an Dritte.\n• OEM-Lizenzen sind an ein bestimmtes Gerät gebunden (z. B. Windows auf einem Laptop) und günstiger, aber nicht transferierbar (OEM = Original Equipment Manufacturer, Erstausrüster). Prüfungen erwarten „an die Hardware gebunden“; rechtlich ist der Weiterverkauf ohne Gerät in Deutschland aber erlaubt (BGH, I ZR 244/97).\n• GPL (General Public License) ist die Copyleft-Lizenz: Der Quellcode ist öffentlich, jeder darf ändern und nutzen – wer aber eine geänderte Fassung weitergibt, muss deren Quellcode offenlegen.\n• Subskription (Abo- oder Mietlizenz): Man zahlt eine laufende Gebühr für die Nutzungsdauer, meist monatlich oder jährlich (Microsoft 365, Salesforce) – flexibel und skalierbar, langfristig aber teuer. Häufig wird sie als SaaS bereitgestellt (SaaS = Software as a Service, Software als Mietdienst). Nicht zu verwechseln mit Pay-per-Use: dort richtet sich der Betrag nach der tatsächlichen Nutzung, etwa nach Rechenzeit oder Zahl der Transaktionen.\n• Freeware ist kostenlos (Adobe Reader), aber der Quellcode bleibt privat.\nMerke: Kostenlos heißt nicht quelloffen – Freeware und Open Source sind zwei verschiedene Dinge.",
+    "erklaerungLang": "Die Lizenzmodelle unterscheiden sich darin, wer den Quellcode sieht, wie bezahlt wird und ob man weitergeben darf.\n• EULA (End User License Agreement, Endnutzer-Lizenzvertrag): der Vertrag zwischen Hersteller und Endnutzer – regelt z. B. die Zahl der Rechner und die Weitergabe an Dritte.\n• OEM-Lizenzen sind an ein bestimmtes Gerät gebunden (z. B. Windows auf einem Laptop) und günstiger, aber nicht transferierbar (OEM = Original Equipment Manufacturer, Erstausrüster). Prüfungen erwarten „an die Hardware gebunden“; rechtlich ist der Weiterverkauf ohne Gerät in Deutschland aber erlaubt (BGH, I ZR 244/97).\n• GPL (GNU General Public License) ist die Copyleft-Lizenz: Der Quellcode ist öffentlich, jeder darf ändern und nutzen – wer aber eine geänderte Fassung weitergibt, muss deren Quellcode offenlegen.\n• Subskription (Abo- oder Mietlizenz): Man zahlt eine laufende Gebühr für die Nutzungsdauer, meist monatlich oder jährlich (Microsoft 365, Salesforce) – flexibel und skalierbar, langfristig aber teuer. Häufig wird sie als SaaS bereitgestellt (SaaS = Software as a Service, Software als Mietdienst). Nicht zu verwechseln mit Pay-per-Use: dort richtet sich der Betrag nach der tatsächlichen Nutzung, etwa nach Rechenzeit oder Zahl der Transaktionen.\n• Freeware ist kostenlos (Adobe Reader), aber der Quellcode bleibt privat.\nMerke: Kostenlos heißt nicht quelloffen – Freeware und Open Source sind zwei verschiedene Dinge.",
     "verweis": "Modul 04, Abschnitt 4.4: Lizenzmodelle und Urheberrecht",
     "frage": "Ordnen Sie die Lizenzmodelle ihrem Merkmal zu.",
     "wissenspunkt": {
@@ -1004,7 +1004,7 @@
       "Die Geschäftsführung macht das Lastenheft; das Pflichtenheft ist vom Dienstleister."
     ],
     "erklaerungKurz": "Das Pflichtenheft ist die LÖSUNGSSPEZIFIKATION des IT-Dienstleisters. Es enthält technische Architektur, Installationsschritte, Konfigurationsdetails, Netzwerk-Planung, Termine und Kosten — alles was der Dienstleister implementiert.",
-    "erklaerungLang": "Das Lastenheft nennt die Anforderungen, das Pflichtenheft die konkrete Umsetzung mit Technik, Terminen und Kosten.\n• Lastenheft (von der Geschäftsführung der Lauenstein): \"Wir brauchen Windows 11, zentrale Datenspeicherung, Sicherung.\"\n• Pflichtenheft (vom IT-Dienstleister): \"Wir installieren Windows 11 auf 25 Workstations, konfigurieren IP 192.168.20.0/24, setzen einen Fileserver auf, implementieren tägliche Backups auf ext. Festplatte, Termine Woche 1–3, Kosten 15.000 EUR.\" (IP = Internet Protocol)\n• Das Pflichtenheft nennt also Technik, Mengen, Termine und Preise – das Lastenheft nur den Bedarf.\nMerke: Das Pflichtenheft ist Vertragsbestandteil und verbindlich.",
+    "erklaerungLang": "Das Lastenheft nennt die Anforderungen, das Pflichtenheft die konkrete Umsetzung mit Technik, Terminen und Kosten.\n• Lastenheft (von der Geschäftsführung der Lauenstein): \"Wir brauchen Windows 11, zentrale Datenspeicherung, Sicherung.\"\n• Pflichtenheft (vom IT-Dienstleister): \"Wir installieren Windows 11 auf 25 Workstations, konfigurieren IP 192.168.20.0/24, setzen einen Dateiserver auf, implementieren tägliche Backups auf ext. Festplatte, Termine Woche 1–3, Kosten 15.000 EUR.\" (IP = Internet Protocol)\n• Das Pflichtenheft nennt also Technik, Mengen, Termine und Preise – das Lastenheft nur den Bedarf.\nMerke: Das Pflichtenheft ist Vertragsbestandteil und verbindlich.",
     "verweis": "Modul 04, Abschnitt 4.1: Lastenheft vs. Pflichtenheft",
     "wissenspunkt": {
       "id": "M04-lasten-pflichtenheft",
@@ -1363,7 +1363,7 @@
     "frage": "Die Krämer Logistik GmbH erstellt ein Lastenheft für ein neues Lagerverwaltungssystem. Welche Inhalte gehören typischerweise in dieses Lastenheft? (Mehrere Antworten richtig)",
     "optionen": [
       "Beschreibung des Ist-Zustands und der Ziele des Vorhabens",
-      "Muss- und Kann-Anforderungen an die künftige Lösung",
+      "Muss- und Kannanforderungen an die künftige Lösung",
       "Rahmenbedingungen wie Terminvorgaben und Budgetgrenzen",
       "Konkrete Servermodelle und deren technische Konfiguration",
       "Kalkulation und Stundensätze des Auftragnehmers",
@@ -1713,7 +1713,7 @@
       "Das ist die Broadcastadresse des Subnetzes .64 bis .95, nicht seine Netzadresse."
     ],
     "erklaerungKurz": "/27 → Blockgröße 32. 77 ÷ 32 = 2 Rest 13 → der Block beginnt bei 2 × 32 = 64. Netzadresse 10.20.30.64, Broadcastadresse 10.20.30.95.",
-    "erklaerungLang": "Die Netzadresse findet man über die Blockgröße.\n• /27 → Maske 255.255.255.224 → Blockgröße 32.\n• Die Subnetze beginnen bei .0, .32, .64, .96 und so weiter.\n• 77 liegt zwischen 64 und 95 → Netzadresse 10.20.30.64, Broadcastadresse 10.20.30.95.\nMerke: Netzadresse = Hostadresse abwärts auf ein Vielfaches der Blockgröße gerundet.",
+    "erklaerungLang": "Die Netzadresse findet man über die Blockgröße.\n• /27 → Maske 255.255.255.224 → Blockgröße 32.\n• Die Subnetze beginnen bei .0, .32, .64, .96 und so weiter.\n• 77 liegt zwischen 64 und 95 → Netzadresse 10.20.30.64, Broadcastadresse 10.20.30.95.\nMerke: Netzadresse = Host-Adresse abwärts auf ein Vielfaches der Blockgröße gerundet.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting: ein Netz in mehrere Netze teilen",
     "wissenspunkt": {
       "id": "M04-subnetz-zuordnen",
@@ -2055,7 +2055,7 @@
     "id": "M04-046",
     "typ": "mehrfach",
     "schwierigkeit": 4,
-    "frage": "Mitarbeiter der Kleinsassener Elektrotechnik GmbH melden, der Zugriff auf den Fileserver breche „manchmal“ für einige Minuten ab, meist am Vormittag. Ein einzelner ping auf den Server um 14 Uhr antwortet ohne Verlust. Auf dem Server laufen nachts ein Backup und tagsüber geplante Aufgaben. Welche Schritte sind begründet? (Mehrere Antworten richtig)",
+    "frage": "Mitarbeiter der Kleinsassener Elektrotechnik GmbH melden, der Zugriff auf den Dateiserver breche „manchmal“ für einige Minuten ab, meist am Vormittag. Ein einzelner ping auf den Server um 14 Uhr antwortet ohne Verlust. Auf dem Server laufen nachts ein Backup und tagsüber geplante Aufgaben. Welche Schritte sind begründet? (Mehrere Antworten richtig)",
     "optionen": [
       "Einen Dauer-Ping mit Zeitstempel über mehrere Tage mitprotokollieren und Paketverluste sowie Ausreißer in der Antwortzeit auswerten",
       "Logfiles und Auslastung des Servers zu den Aussetzerzeiten prüfen: Läuft dort ein Cronjob, ein Backup oder ein Virenscan?",
@@ -2847,7 +2847,7 @@
     "gebiet": "A3",
     "typ": "dropdown",
     "schwierigkeit": 3,
-    "frage": "Die Bösenberg Stadtwerke AG will für ihre 8 Abteilungen jeweils ein eigenes Subnetz aus dem Firmennetz 172.16.8.0/24 bilden. Geben Sie das dafür nötige Präfix an: ___ . Wie viele Geräte lassen sich in jedem Abteilungsnetz maximal adressieren (nutzbare Hostadressen)? ___",
+    "frage": "Die Bösenberg Stadtwerke AG will für ihre 8 Abteilungen jeweils ein eigenes Subnetz aus dem Firmennetz 172.16.8.0/24 bilden. Geben Sie das dafür nötige Präfix an: ___ . Wie viele Geräte lassen sich in jedem Abteilungsnetz maximal adressieren (nutzbare Host-Adressen)? ___",
     "luecken": [
       {
         "optionen": [
@@ -2939,7 +2939,7 @@
       ".255 wäre die Broadcastadresse des gesamten /24-Netzes."
     ],
     "erklaerungKurz": "Bei /26 ist die Blockgröße 64. Das Subnetz 192.168.5.64/26 umfasst die Adressen .64–.127. Die Broadcastadresse ist die letzte Adresse des Blocks: .127.",
-    "erklaerungLang": "Für ein /26-Subnetz ergeben sich Netz-, Broadcast- und Hostadressen aus der Blockgröße 64.\n• /26 bedeutet Blockgröße = 2^(32-26) = 2^6 = 64.\n• Das Subnetz 192.168.5.64/26 läuft von .64 bis .64+64-1 = .127.\n• Netzadresse: .64 (erste Adresse), Broadcastadresse: .127 (letzte Adresse).\n• Nutzbare Host-Adressen: .65 bis .126 (62 insgesamt).\nMerke: Erste Adresse = Netz, letzte = Broadcast, dazwischen liegen die nutzbaren Hosts.",
+    "erklaerungLang": "Für ein /26-Subnetz ergeben sich Netz-, Broadcast- und Host-Adressen aus der Blockgröße 64.\n• /26 bedeutet Blockgröße = 2^(32-26) = 2^6 = 64.\n• Das Subnetz 192.168.5.64/26 läuft von .64 bis .64+64-1 = .127.\n• Netzadresse: .64 (erste Adresse), Broadcastadresse: .127 (letzte Adresse).\n• Nutzbare Host-Adressen: .65 bis .126 (62 insgesamt).\nMerke: Erste Adresse = Netz, letzte = Broadcast, dazwischen liegen die nutzbaren Hosts.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting und Broadcastadresse",
     "wissenspunkt": {
       "id": "M04-subnetz-zuordnen",
@@ -4008,7 +4008,7 @@
     "gebiet": "A3",
     "typ": "freitext",
     "schwierigkeit": 4,
-    "frage": "Die Wenninghoff Kunststoffspritzguss GmbH betreibt einen Maschinenpark mit 50 Maschinen. Ein neuer Maschinencontroller wird mit IP-Adresse aus dem Netz 192.168.100.0/24 verwaltet. IT-Abteilung plant die Infrastruktur: Das Netz soll in 4 Subnetze aufgeteilt werden — eines für den Maschinenpark, eines für Büro-PCs, eines für Drucker, eines als Reserve. Berechnen Sie: (1) Das neue Präfix, (2) die Anzahl nutzbarer Hosts pro Subnetz, (3) die vier Subnetzadressen und deren Broadcast-Adressen.",
+    "frage": "Die Wenninghoff Kunststoffspritzguss GmbH betreibt einen Maschinenpark mit 50 Maschinen. Ein neuer Maschinencontroller wird mit IP-Adresse aus dem Netz 192.168.100.0/24 verwaltet. IT-Abteilung plant die Infrastruktur: Das Netz soll in 4 Subnetze aufgeteilt werden — eines für den Maschinenpark, eines für Büro-PCs, eines für Drucker, eines als Reserve. Berechnen Sie: (1) Das neue Präfix, (2) die Anzahl nutzbarer Hosts pro Subnetz, (3) die vier Subnetzadressen und deren Broadcastadressen.",
     "musterloesung": "BERECHNUNG:\n192.168.100.0/24 in 4 Subnetze:\n\n(1) PRÄFIX:\n256 Adressen ÷ 4 = 64 Adressen pro Subnetz.\n2^6 = 64, also 6 Bits für Hosts.\nPräfix: 32 - 6 = /26\n→ Neues Präfix: /26\n\n(2) NUTZBARE HOSTS PRO SUBNETZ:\n64 Adressen - 2 (Netz + Broadcast) = 62 nutzbare Host-Adressen\n→ 62 Hosts pro Subnetz\n\n(3) VIER SUBNETZADRESSEN UND BROADCAST:\nBlockgröße: 64, Startpunkt: .0\n\nSubnetz 1 (Maschinenpark):\n  Netzadresse: 192.168.100.0/26\n  Broadcast: 192.168.100.63\n  Nutzbare Hosts: 192.168.100.1 – 192.168.100.62\n\nSubnetz 2 (Büro-PCs):\n  Netzadresse: 192.168.100.64/26\n  Broadcast: 192.168.100.127\n  Nutzbare Hosts: 192.168.100.65 – 192.168.100.126\n\nSubnetz 3 (Drucker):\n  Netzadresse: 192.168.100.128/26\n  Broadcast: 192.168.100.191\n  Nutzbare Hosts: 192.168.100.129 – 192.168.100.190\n\nSubnetz 4 (Reserve):\n  Netzadresse: 192.168.100.192/26\n  Broadcast: 192.168.100.255\n  Nutzbare Hosts: 192.168.100.193 – 192.168.100.254",
     "punkteliste": {
       "punkte": [
@@ -4025,7 +4025,7 @@
         },
         {
           "id": "p2",
-          "text": "62 nutzbare Hosts je Subnetz (64 − Netz- und Broadcast-Adresse)",
+          "text": "62 nutzbare Hosts je Subnetz (64 − Netz- und Broadcastadresse)",
           "punkte": 2,
           "begriffe": [
             "62"
@@ -4052,7 +4052,7 @@
         },
         {
           "id": "p4",
-          "text": "Broadcast-Adressen 192.168.100.63, .127, .191 und .255",
+          "text": "Broadcastadressen 192.168.100.63, .127, .191 und .255",
           "punkte": 2,
           "begriffe": [
             [
@@ -4168,7 +4168,7 @@
       "Die Migration ist rechtlich zulässig; Kompatibilität ist die praktische Herausforderung."
     ],
     "erklaerungKurz": "Microsoft 365-Lizenzen laufen monatlich oder jährlich und enden mit der Kündigung. LibreOffice steht unter MPL 2.0 / LGPLv3: Eine Offenlegungspflicht entsteht erst beim Weitergeben veränderter Software – reines Nutzen im Betrieb löst sie nicht aus. Rechtlich unproblematisch.",
-    "erklaerungLang": "Bei der Migration sind drei Dinge zu klären: die Kündbarkeit des Abos, die Open-Source-Lizenz und die Dateikompatibilität.\n• EULA/Lizenzaspekt: Microsoft 365 Enterprise ist eine Subskription (Abo-Lizenz). Sie endet mit dem Ablauf der vereinbarten Laufzeit – bei einem Jahresvertrag zum Laufzeitende, bei monatlicher Laufzeit zum Monatsende. Der Wechsel ist zulässig, die vereinbarte Kündigungsfrist ist aber einzuhalten (EULA = End User License Agreement, Endnutzer-Lizenzvertrag). Ein Abo ist etwas anderes als Pay-per-Use: Beim Abo steht der Betrag je Zeitraum fest, bei Pay-per-Use richtet er sich nach der tatsächlichen Nutzung, etwa nach Rechenzeit oder Zahl der Transaktionen.\n• LibreOffice-Lizenz: MPL 2.0 (Mozilla Public License) / LGPLv3 (Lesser General Public License) – der Quellcode ist offen, die Lizenzen sind aber weniger restriktiv als die GPL (General Public License). Sassenhagen darf LibreOffice frei nutzen und sogar anpassen, ohne Änderungen zu veröffentlichen.\n• Datenaspekt: Die vorhandenen Visio-Zeichnungen müssen konvertiert werden (*.vsdx bzw. *.vsd zu *.odg) und nach der Umwandlung geprüft werden.\n• LibreOffice Draw bietet einen Visio-Importfilter, aber keine 100% Kompatibilität – Tests sind erforderlich.\nMerke: Rechtlich ist die Migration unproblematisch, praktisch braucht es Konvertierung und Schulung.",
+    "erklaerungLang": "Bei der Migration sind drei Dinge zu klären: die Kündbarkeit des Abos, die Open-Source-Lizenz und die Dateikompatibilität.\n• EULA/Lizenzaspekt: Microsoft 365 Enterprise ist eine Subskription (Abo-Lizenz). Sie endet mit dem Ablauf der vereinbarten Laufzeit – bei einem Jahresvertrag zum Laufzeitende, bei monatlicher Laufzeit zum Monatsende. Der Wechsel ist zulässig, die vereinbarte Kündigungsfrist ist aber einzuhalten (EULA = End User License Agreement, Endnutzer-Lizenzvertrag). Ein Abo ist etwas anderes als Pay-per-Use: Beim Abo steht der Betrag je Zeitraum fest, bei Pay-per-Use richtet er sich nach der tatsächlichen Nutzung, etwa nach Rechenzeit oder Zahl der Transaktionen.\n• LibreOffice-Lizenz: MPL 2.0 (Mozilla Public License) / LGPLv3 (Lesser General Public License) – der Quellcode ist offen, die Lizenzen sind aber weniger restriktiv als die GPL (GNU General Public License). Sassenhagen darf LibreOffice frei nutzen und sogar anpassen, ohne Änderungen zu veröffentlichen.\n• Datenaspekt: Die vorhandenen Visio-Zeichnungen müssen konvertiert werden (*.vsdx bzw. *.vsd zu *.odg) und nach der Umwandlung geprüft werden.\n• LibreOffice Draw bietet einen Visio-Importfilter, aber keine 100% Kompatibilität – Tests sind erforderlich.\nMerke: Rechtlich ist die Migration unproblematisch, praktisch braucht es Konvertierung und Schulung.",
     "verweis": "Modul 04, Abschnitt 4.4: Lizenzmodelle und EULA",
     "wissenspunkt": {
       "id": "M04-gpl-open-source",
@@ -4275,7 +4275,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Die Feldkamp Spedition GmbH setzt eine unter der General Public License (GPL) stehende Tourenplanung ein und passt sie nur für den eigenen Betrieb an. Später soll die geänderte Fassung auch an einen Kunden weitergegeben werden. Was gilt nach der GPL?",
+    "frage": "Die Feldkamp Spedition GmbH setzt eine unter der GNU General Public License (GPL) stehende Tourenplanung ein und passt sie nur für den eigenen Betrieb an. Später soll die geänderte Fassung auch an einen Kunden weitergegeben werden. Was gilt nach der GPL?",
     "optionen": [
       "Für den internen Einsatz besteht keine Pflicht; bei Weitergabe an den Kunden muss der geänderte Quellcode unter der GPL offengelegt werden",
       "Schon die interne Anpassung verpflichtet dazu, den gesamten Quellcode öffentlich ins Internet zu stellen, auch ohne Weitergabe an Dritte",
@@ -4380,7 +4380,7 @@
     "gebiet": "A2",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Ein Systemhaus möchte ein unter der General Public License (GPL) stehendes Programm gegen Entgelt an Kunden verkaufen. Welche Aussage ist korrekt?",
+    "frage": "Ein Systemhaus möchte ein unter der GNU General Public License (GPL) stehendes Programm gegen Entgelt an Kunden verkaufen. Welche Aussage ist korrekt?",
     "optionen": [
       "Es darf verkauft werden, denn frei ist der Quellcode und nicht der Preis; bei Weitergabe geänderter Fassungen gilt weiterhin die GPL",
       "GPL-Software darf nie verkauft werden, weil die GPL jede Form von Bezahlung ausschließt und nur Spenden zulässt",
@@ -4871,7 +4871,7 @@
       ],
       [
         "ping <Gateway-IP>",
-        "Prüft, ob das Default-Gateway (Router) erreichbar ist — Zugang zum LAN"
+        "Prüft, ob das Standardgateway (Router) erreichbar ist — Zugang zum LAN"
       ],
       [
         "ping 8.8.8.8",
@@ -4994,7 +4994,7 @@
     "schwierigkeit": 2,
     "frage": "Ein DHCP-Server (Dynamic Host Configuration Protocol) verteilt automatisch Konfigurationsinformationen an Netzwerk-Clients. Welche vier Informationen gehören typischerweise dazu?",
     "optionen": [
-      "IP-Adresse, Subnetzmaske, Default-Gateway, DNS-Server",
+      "IP-Adresse, Subnetzmaske, Standardgateway, DNS-Server",
       "IP-Adresse, MAC-Adresse, Benutzerpasswort, Hostname",
       "IP-Adresse, Subnetzmaske, MAC-Adresse, Servername",
       "IP-Adresse, Gateway, Druckerport, Betriebssystem"
@@ -5804,7 +5804,7 @@
     "schwierigkeit": 3,
     "frage": "Die Nordwalde Pflegedienst gGmbH lässt eine Eingabemaske für die Tourenplanung entwerfen. Der erste Entwurf zeigt 28 Eingabefelder in vier Spalten ohne sichtbare Gliederung. Welches Entwurfsprinzip ist verletzt?",
     "optionen": [
-      "Die Softwareergonomie: die Maske ist überladen und nicht intuitiv",
+      "Die Software-Ergonomie: die Maske ist überladen und nicht intuitiv",
       "Die Corporate Identity: Farben und Logo des Trägers fehlen bisher",
       "Die Barrierefreiheit: die Schrift ist für den Ausdruck viel zu klein",
       "Die Datensparsamkeit: es werden zu viele Angaben gespeichert"
@@ -5816,8 +5816,8 @@
       "Barrierefreiheit meint große Schriften, hohen Kontrast und Tastaturzugriff am Bildschirm – nicht den Ausdruck.",
       "Datensparsamkeit ist ein Grundsatz des Datenschutzes. Beanstandet ist hier die Darstellung, nicht der Umfang."
     ],
-    "erklaerungKurz": "Softwareergonomie heißt: einfach, intuitiv, nicht überladen. 28 ungegliederte Felder verletzen genau das.",
-    "erklaerungLang": "Beim Entwurf von Bildschirmausgabemasken nennt der Prüfungskatalog drei Prinzipien, und sie betreffen verschiedene Dinge.\n• Softwareergonomie: einfach, intuitiv, keine Überladung. Viele Felder werden gruppiert, beschriftet und bei Bedarf auf mehrere Schritte verteilt.\n• Corporate Identity: Farben, Logos und Schriftzüge des Unternehmens – die Maske soll erkennbar zum Träger gehören.\n• Barrierefreiheit: große Schriften, hoher Kontrast, Bedienbarkeit über die Tastatur.\n• Im geschilderten Entwurf ist nur das erste Prinzip erkennbar verletzt; über die beiden anderen sagt die Beschreibung nichts.\nMerke: Ergonomie betrifft die Bedienbarkeit, Corporate Identity das Aussehen, Barrierefreiheit den Zugang.",
+    "erklaerungKurz": "Software-Ergonomie heißt: einfach, intuitiv, nicht überladen. 28 ungegliederte Felder verletzen genau das.",
+    "erklaerungLang": "Beim Entwurf von Bildschirmausgabemasken nennt der Prüfungskatalog drei Prinzipien, und sie betreffen verschiedene Dinge.\n• Software-Ergonomie: einfach, intuitiv, keine Überladung. Viele Felder werden gruppiert, beschriftet und bei Bedarf auf mehrere Schritte verteilt.\n• Corporate Identity: Farben, Logos und Schriftzüge des Unternehmens – die Maske soll erkennbar zum Träger gehören.\n• Barrierefreiheit: große Schriften, hoher Kontrast, Bedienbarkeit über die Tastatur.\n• Im geschilderten Entwurf ist nur das erste Prinzip erkennbar verletzt; über die beiden anderen sagt die Beschreibung nichts.\nMerke: Ergonomie betrifft die Bedienbarkeit, Corporate Identity das Aussehen, Barrierefreiheit den Zugang.",
     "verweis": "Modul 04, Abschnitt 4.7: Bildschirmausgabemasken und Entwurfsprinzipien",
     "wissenspunkt": {
       "id": "M04-gui-ergonomie",
@@ -7555,7 +7555,7 @@
     "gebiet": "A2",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Welche Aussage zur GPL (General Public License) ist korrekt?",
+    "frage": "Welche Aussage zur GPL (GNU General Public License) ist korrekt?",
     "optionen": [
       "GPL ist eine Copyleft-Lizenz; wer abgeleitete Werke weitergibt, muss sie ebenfalls unter die GPL stellen",
       "Die GPL erlaubt kommerzielle Nutzung und Verkauf, ohne dass der Quellcode weitergegeben werden muss",
@@ -7735,7 +7735,7 @@
       }
     ],
     "erklaerungKurz": "VPN = Virtual Private Network. Tunnel = verschlüsselter Datenpfad. Der Client wird Netzwerk-Mitglied. Site-to-Site = zwei Netzstandorte werden verbunden.",
-    "erklaerungLang": "Ein VPN schafft einen verschlüsselten Tunnel durch ein unsicheres Netz (z. B. das Internet); es gibt zwei Grundformen.\n• Der Tunnel wird verschlüsselt (z. B. IPSec, TLS). Der Client erhält eine IP-Adresse im VPN-Netz und kann auf interne Ressourcen zugreifen, als wäre er lokal im LAN.\n• Remote-Access-VPN (Client–Server): ein einzelner Nutzer/Rechner verbindet sich.\n• Site-to-Site-VPN: zwei ganze Netzwerk-Standorte sind dauerhaft verbunden (z. B. Standort Berlin zu Standort Hamburg über einen IPSec-Tunnel).\nMerke: Remote-Access = einzelner Nutzer, Site-to-Site = zwei Standorte dauerhaft verbunden.",
+    "erklaerungLang": "Ein VPN schafft einen verschlüsselten Tunnel durch ein unsicheres Netz (z. B. das Internet); es gibt zwei Grundformen.\n• Der Tunnel wird verschlüsselt (z. B. IPsec, TLS). Der Client erhält eine IP-Adresse im VPN-Netz und kann auf interne Ressourcen zugreifen, als wäre er lokal im LAN.\n• Remote-Access-VPN (Client–Server): ein einzelner Nutzer/Rechner verbindet sich.\n• Site-to-Site-VPN: zwei ganze Netzwerk-Standorte sind dauerhaft verbunden (z. B. Standort Berlin zu Standort Hamburg über einen IPsec-Tunnel).\nMerke: Remote-Access = einzelner Nutzer, Site-to-Site = zwei Standorte dauerhaft verbunden.",
     "verweis": "Modul 04, Abschnitt 4.5: VPN-Architektur",
     "wissenspunkt": {
       "id": "M04-vpn",
@@ -7755,7 +7755,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Welche Verschlüsselungstechnologie ist typisch für ein IPSec-VPN?",
+    "frage": "Welche Verschlüsselungstechnologie ist typisch für ein IPsec-VPN?",
     "optionen": [
       "AES (Advanced Encryption Standard) für Datenverschlüsselung und Diffie-Hellman für Schlüsselaustausch",
       "Eine Base64-Codierung der übertragenen Nutzdaten ohne weitere Verschlüsselung",
@@ -7769,8 +7769,8 @@
       "DES ist veraltet und ein Klartextpasswort ist kein Schlüsselaustausch; typisch sind AES und Diffie-Hellman.",
       "Die Rollen sind vertauscht; Diffie-Hellman ist ein Schlüsselaustausch."
     ],
-    "erklaerungKurz": "IPSec nutzt AES für symmetrische Verschlüsselung und Diffie-Hellman für den sicheren Schlüsselaustausch.",
-    "erklaerungLang": "IPSec baut eine sichere Verbindung in mehreren Phasen auf – vom Schlüsselaustausch bis zur Datenverschlüsselung.\n• Phase 1 (IKE): Diffie-Hellman-Schlüsselaustausch, um über ein unsicheres Netz einen gemeinsamen Schlüssel zu vereinbaren (IKE = Internet Key Exchange).\n• Phase 2: Mit dem gemeinsamen Schlüssel wird eine symmetrische Verschlüsselung aufgebaut (z. B. AES-256).\n• Datenverschlüsselung: Die IPSec-Pakete werden mit AES verschlüsselt (AES = Advanced Encryption Standard).\n• Integrität: SHA-256 oder Ähnliches authentifiziert die Pakete (SHA = Secure Hash Algorithm).\nMerke: IPSec – erst Schlüssel aushandeln (IKE/Diffie-Hellman), dann symmetrisch verschlüsseln (AES) und die Integrität sichern (SHA).",
+    "erklaerungKurz": "IPsec nutzt AES für symmetrische Verschlüsselung und Diffie-Hellman für den sicheren Schlüsselaustausch.",
+    "erklaerungLang": "IPsec baut eine sichere Verbindung in mehreren Phasen auf – vom Schlüsselaustausch bis zur Datenverschlüsselung.\n• Phase 1 (IKE): Diffie-Hellman-Schlüsselaustausch, um über ein unsicheres Netz einen gemeinsamen Schlüssel zu vereinbaren (IKE = Internet Key Exchange).\n• Phase 2: Mit dem gemeinsamen Schlüssel wird eine symmetrische Verschlüsselung aufgebaut (z. B. AES-256).\n• Datenverschlüsselung: Die IPsec-Pakete werden mit AES verschlüsselt (AES = Advanced Encryption Standard).\n• Integrität: SHA-256 oder Ähnliches authentifiziert die Pakete (SHA = Secure Hash Algorithm).\nMerke: IPsec – erst Schlüssel aushandeln (IKE/Diffie-Hellman), dann symmetrisch verschlüsseln (AES) und die Integrität sichern (SHA).",
     "verweis": "Modul 04, Abschnitt 4.5: VPN-Verschlüsselung und IPSec",
     "wissenspunkt": {
       "id": "M04-vpn",
@@ -8042,7 +8042,7 @@
     "distraktorErklaerungen": [
       "",
       "ping testet nur die Erreichbarkeit (Konnektivität).",
-      "route print zeigt die Routing-Tabelle, nicht die IP-Konfiguration.",
+      "route print zeigt die Routingtabelle, nicht die IP-Konfiguration.",
       "arp -a zeigt die ARP-Tabelle (MAC-Adress-Zuordnung), nicht die eigene IP."
     ],
     "erklaerungKurz": "ipconfig (Windows) und ifconfig (Linux) zeigen für jeden Netzwerk-Adapter: IP-Adresse und Subnetzmaske; ipconfig zusätzlich das Gateway, ifconfig die MAC-Adresse. Unter Windows zeigt erst ipconfig /all MAC-Adresse, DHCP-Status, DNS-Server und Lease-Zeit.",
@@ -8849,8 +8849,8 @@
       "DNS-Server: 8.8.8.8, 8.8.4.4"
     ],
     "fehlerZeile": 2,
-    "erklaerungKurz": "Die Broadcast-Adresse (255) sollte NICHT als Gateway verwendet werden. Das Gateway muss eine normale Host-Adresse sein, z. B. die Router-Schnittstelle 192.168.10.1.",
-    "erklaerungLang": "Der Fehler ist eine unbrauchbare Gateway-Adresse: Netz- und Broadcast-Adresse dürfen nicht als Gateway dienen.\n• Im Netzwerk 192.168.10.0/24 ist 192.168.10.0 die Netzwerkadresse (nur die Netz-ID) und 192.168.10.255 die Broadcast-Adresse (für Broadcasts an alle Hosts).\n• Das Gateway muss eine reguläre Host-Adresse im Netzwerk sein, typischerweise 192.168.10.1 (die Router-Schnittstelle).\n• Korrekt ist: 'Gateway: 192.168.10.1'.\nMerke: Das Gateway ist eine normale Host-Adresse – nie die Netz- oder Broadcast-Adresse.",
+    "erklaerungKurz": "Die Broadcastadresse (255) sollte NICHT als Gateway verwendet werden. Das Gateway muss eine normale Host-Adresse sein, z. B. die Router-Schnittstelle 192.168.10.1.",
+    "erklaerungLang": "Der Fehler ist eine unbrauchbare Gateway-Adresse: Netz- und Broadcastadresse dürfen nicht als Gateway dienen.\n• Im Netzwerk 192.168.10.0/24 ist 192.168.10.0 die Netzadresse und 192.168.10.255 die Broadcastadresse (für Broadcasts an alle Hosts).\n• Das Gateway muss eine reguläre Host-Adresse im Netzwerk sein, typischerweise 192.168.10.1 (die Router-Schnittstelle).\n• Korrekt ist: 'Gateway: 192.168.10.1'.\nMerke: Das Gateway ist eine normale Host-Adresse – nie die Netz- oder Broadcastadresse.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP-Konfiguration und Netzwerk-Architektur",
     "wissenspunkt": {
       "id": "M04-dhcp-bereich",
@@ -8872,15 +8872,15 @@
     "schwierigkeit": 3,
     "frage": "Das Subnetz 10.0.5.0/25 wird analysiert. Folgende Informationen werden dokumentiert. Klicke die fehlerhafte Zeile an.",
     "zeilen": [
-      "Netzwerkadresse: 10.0.5.0",
+      "Netzadresse: 10.0.5.0",
       "Subnetzmaske: 255.255.255.128",
       "Broadcastadresse: 10.0.5.127",
       "Erste verwertbare Host-Adresse: 10.0.5.0",
       "Letzte verwertbare Host-Adresse: 10.0.5.126"
     ],
     "fehlerZeile": 3,
-    "erklaerungKurz": "Die Netzwerkadresse 10.0.5.0 ist NICHT eine verwertbare Host-Adresse. Die erste verwertbare Host-Adresse ist 10.0.5.1 (die Netzwerkadresse ist reserviert).",
-    "erklaerungLang": "Der Fehler betrifft die erste Host-Adresse: Sie ist immer Netzwerkadresse + 1.\n• Reserviert (nicht für Hosts nutzbar) sind die Netzwerkadresse (z. B. 10.0.5.0) und die Broadcast-Adresse (z. B. 10.0.5.127).\n• Die verwertbaren Host-Adressen beginnen immer bei Netzwerkadresse + 1.\n• Beim /25-Subnetz 10.0.5.0/25 reichen die verwertbaren Adressen von 10.0.5.1 bis 10.0.5.126.\n• Korrekt ist: 'Erste verwertbare Host-Adresse: 10.0.5.1'.\nMerke: Erste Host-Adresse = Netzadresse + 1, letzte = Broadcast − 1.",
+    "erklaerungKurz": "Die Netzadresse 10.0.5.0 ist NICHT eine verwertbare Host-Adresse. Die erste verwertbare Host-Adresse ist 10.0.5.1 (die Netzadresse ist reserviert).",
+    "erklaerungLang": "Der Fehler betrifft die erste Host-Adresse: Sie ist immer Netzadresse + 1.\n• Reserviert (nicht für Hosts nutzbar) sind die Netzadresse (z. B. 10.0.5.0) und die Broadcastadresse (z. B. 10.0.5.127).\n• Die verwertbaren Host-Adressen beginnen immer bei Netzadresse + 1.\n• Beim /25-Subnetz 10.0.5.0/25 reichen die verwertbaren Adressen von 10.0.5.1 bis 10.0.5.126.\n• Korrekt ist: 'Erste verwertbare Host-Adresse: 10.0.5.1'.\nMerke: Erste Host-Adresse = Netzadresse + 1, letzte = Broadcast − 1.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting und verwertbare Host-Adressen",
     "wissenspunkt": {
       "id": "M04-subnetz-zuordnen",
@@ -8950,7 +8950,7 @@
         "einheit": ""
       },
       {
-        "text": "Berechne die Anzahl der nutzbaren Hosts pro Subnet (2^(32-neues Präfix) - 2 für Netz- und Broadcast-Adresse).",
+        "text": "Berechne die Anzahl der nutzbaren Hosts pro Subnet (2^(32-neues Präfix) - 2 für Netz- und Broadcastadresse).",
         "loesung": [
           "30",
           "30,0",
@@ -8961,7 +8961,7 @@
         "einheit": "Adressen"
       },
       {
-        "text": "Gib die Netzwerk-Adressen der ersten 4 Subnets an.",
+        "text": "Gib die Netzadressen der ersten 4 Subnets an.",
         "loesung": [
           "192.168.10.0, 192.168.10.32, 192.168.10.64, 192.168.10.96",
           "192.168.10.0/27, 192.168.10.32/27, 192.168.10.64/27, 192.168.10.96/27",
@@ -8973,7 +8973,7 @@
       }
     ],
     "erklaerungKurz": "Subnetting teilt ein Netzwerk in kleinere Subnetze. Für 8 Subnets benötigt man 3 Bits (2^3=8). Das neue Präfix ist /27, pro Subnet stehen 30 nutzbare Adressen zur Verfügung.",
-    "erklaerungLang": "Um 8 Subnetze zu bilden, braucht man 3 zusätzliche Bits – das ergibt /27 mit je 30 nutzbaren Host-Adressen.\n• Schritt 1: Für 8 Subnetze gilt 2^n = 8, also n = 3 Bits.\n• Schritt 2: Neues Präfix: /24 + 3 = /27.\n• Schritt 3: Pro Subnetz 2^(32-27) = 2^5 = 32 Adressen insgesamt, minus 2 (Netz- und Broadcast-Adresse) = 30 nutzbare Host-Adressen.\n• Schritt 4: Die 8 Subnetze beginnen bei 192.168.10.0/27 (0), 192.168.10.32/27 (32), 192.168.10.64/27 (64), 192.168.10.96/27 (96), 192.168.10.128/27, 192.168.10.160/27, 192.168.10.192/27, 192.168.10.224/27. Jedes Subnetz hat einen Adressbereich von 32 Adressen (Differenz 32).\n• Typischer Fehler: Wer Netz- und Broadcast-Adresse nicht abzieht, erhält 32 statt 30 nutzbare Adressen.\nMerke: Subnetting segmentiert ein Netz sauberer und sicherer; jedes zusätzliche Bit verdoppelt die Zahl der Subnetze.",
+    "erklaerungLang": "Um 8 Subnetze zu bilden, braucht man 3 zusätzliche Bits – das ergibt /27 mit je 30 nutzbaren Host-Adressen.\n• Schritt 1: Für 8 Subnetze gilt 2^n = 8, also n = 3 Bits.\n• Schritt 2: Neues Präfix: /24 + 3 = /27.\n• Schritt 3: Pro Subnetz 2^(32-27) = 2^5 = 32 Adressen insgesamt, minus 2 (Netz- und Broadcastadresse) = 30 nutzbare Host-Adressen.\n• Schritt 4: Die 8 Subnetze beginnen bei 192.168.10.0/27 (0), 192.168.10.32/27 (32), 192.168.10.64/27 (64), 192.168.10.96/27 (96), 192.168.10.128/27, 192.168.10.160/27, 192.168.10.192/27, 192.168.10.224/27. Jedes Subnetz hat einen Adressbereich von 32 Adressen (Differenz 32).\n• Typischer Fehler: Wer Netz- und Broadcastadresse nicht abzieht, erhält 32 statt 30 nutzbare Adressen.\nMerke: Subnetting segmentiert ein Netz sauberer und sicherer; jedes zusätzliche Bit verdoppelt die Zahl der Subnetze.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting: ein Netz in mehrere Netze teilen",
     "varianten": [
       {
@@ -8998,7 +8998,7 @@
             "einheit": ""
           },
           {
-            "text": "Berechne die Anzahl der nutzbaren Hosts pro Subnet (2^(32-neues Präfix) - 2 für Netz- und Broadcast-Adresse).",
+            "text": "Berechne die Anzahl der nutzbaren Hosts pro Subnet (2^(32-neues Präfix) - 2 für Netz- und Broadcastadresse).",
             "loesung": [
               "62",
               "62,0",
@@ -9009,7 +9009,7 @@
             "einheit": "Adressen"
           },
           {
-            "text": "Gib die Netzwerk-Adressen der ersten 4 Subnets an.",
+            "text": "Gib die Netzadressen der ersten 4 Subnets an.",
             "loesung": [
               "192.168.20.0, 192.168.20.64, 192.168.20.128, 192.168.20.192",
               "192.168.20.0/26, 192.168.20.64/26, 192.168.20.128/26, 192.168.20.192/26",
@@ -9021,7 +9021,7 @@
           }
         ],
         "erklaerungKurz": "Subnetting teilt ein Netzwerk in kleinere Subnetze. Für 4 Subnets benötigt man 2 Bits (2^2=4). Das neue Präfix ist /26, pro Subnet stehen 62 nutzbare Adressen zur Verfügung.",
-        "erklaerungLang": "Um 4 Subnetze zu bilden, braucht man 2 zusätzliche Bits – das ergibt /26 mit je 62 nutzbaren Host-Adressen.\n• Schritt 1: Für 4 Subnetze gilt 2^n = 4, also n = 2 Bits.\n• Schritt 2: Neues Präfix: /24 + 2 = /26.\n• Schritt 3: Pro Subnetz 2^(32-26) = 2^6 = 64 Adressen insgesamt, minus 2 (Netz- und Broadcast-Adresse) = 62 nutzbare Host-Adressen.\n• Schritt 4: Die Subnetze beginnen im Abstand von 64 Adressen: 192.168.20.0/26, 192.168.20.64/26, 192.168.20.128/26, 192.168.20.192/26.\n• Typischer Fehler: Wer Netz- und Broadcast-Adresse nicht abzieht, erhält 64 statt 62 nutzbare Adressen.\nMerke: Subnetting segmentiert ein Netz sauberer und sicherer; jedes zusätzliche Bit verdoppelt die Zahl der Subnetze."
+        "erklaerungLang": "Um 4 Subnetze zu bilden, braucht man 2 zusätzliche Bits – das ergibt /26 mit je 62 nutzbaren Host-Adressen.\n• Schritt 1: Für 4 Subnetze gilt 2^n = 4, also n = 2 Bits.\n• Schritt 2: Neues Präfix: /24 + 2 = /26.\n• Schritt 3: Pro Subnetz 2^(32-26) = 2^6 = 64 Adressen insgesamt, minus 2 (Netz- und Broadcastadresse) = 62 nutzbare Host-Adressen.\n• Schritt 4: Die Subnetze beginnen im Abstand von 64 Adressen: 192.168.20.0/26, 192.168.20.64/26, 192.168.20.128/26, 192.168.20.192/26.\n• Typischer Fehler: Wer Netz- und Broadcastadresse nicht abzieht, erhält 64 statt 62 nutzbare Adressen.\nMerke: Subnetting segmentiert ein Netz sauberer und sicherer; jedes zusätzliche Bit verdoppelt die Zahl der Subnetze."
       },
       {
         "frage": "Ein Unternehmen nutzt das Netzwerk 172.16.5.0/24. Dieses soll in 16 gleich große Subnets für verschiedene Abteilungen aufgeteilt werden. Berechne die neue Subnetzmaske, die Anzahl der nutzbaren Adressen pro Subnet und gib die ersten vier Subnets an.",
@@ -9045,7 +9045,7 @@
             "einheit": ""
           },
           {
-            "text": "Berechne die Anzahl der nutzbaren Hosts pro Subnet (2^(32-neues Präfix) - 2 für Netz- und Broadcast-Adresse).",
+            "text": "Berechne die Anzahl der nutzbaren Hosts pro Subnet (2^(32-neues Präfix) - 2 für Netz- und Broadcastadresse).",
             "loesung": [
               "14",
               "14,0",
@@ -9056,7 +9056,7 @@
             "einheit": "Adressen"
           },
           {
-            "text": "Gib die Netzwerk-Adressen der ersten 4 Subnets an.",
+            "text": "Gib die Netzadressen der ersten 4 Subnets an.",
             "loesung": [
               "172.16.5.0, 172.16.5.16, 172.16.5.32, 172.16.5.48",
               "172.16.5.0/28, 172.16.5.16/28, 172.16.5.32/28, 172.16.5.48/28",
@@ -9068,7 +9068,7 @@
           }
         ],
         "erklaerungKurz": "Subnetting teilt ein Netzwerk in kleinere Subnetze. Für 16 Subnets benötigt man 4 Bits (2^4=16). Das neue Präfix ist /28, pro Subnet stehen 14 nutzbare Adressen zur Verfügung.",
-        "erklaerungLang": "Um 16 Subnetze zu bilden, braucht man 4 zusätzliche Bits – das ergibt /28 mit je 14 nutzbaren Host-Adressen.\n• Schritt 1: Für 16 Subnetze gilt 2^n = 16, also n = 4 Bits.\n• Schritt 2: Neues Präfix: /24 + 4 = /28.\n• Schritt 3: Pro Subnetz 2^(32-28) = 2^4 = 16 Adressen insgesamt, minus 2 (Netz- und Broadcast-Adresse) = 14 nutzbare Host-Adressen.\n• Schritt 4: Die Subnetze beginnen im Abstand von 16 Adressen: 172.16.5.0/28, 172.16.5.16/28, 172.16.5.32/28, 172.16.5.48/28 und so weiter bis 172.16.5.240/28.\n• Typischer Fehler: Wer Netz- und Broadcast-Adresse nicht abzieht, erhält 16 statt 14 nutzbare Adressen.\nMerke: Subnetting segmentiert ein Netz sauberer und sicherer; jedes zusätzliche Bit verdoppelt die Zahl der Subnetze."
+        "erklaerungLang": "Um 16 Subnetze zu bilden, braucht man 4 zusätzliche Bits – das ergibt /28 mit je 14 nutzbaren Host-Adressen.\n• Schritt 1: Für 16 Subnetze gilt 2^n = 16, also n = 4 Bits.\n• Schritt 2: Neues Präfix: /24 + 4 = /28.\n• Schritt 3: Pro Subnetz 2^(32-28) = 2^4 = 16 Adressen insgesamt, minus 2 (Netz- und Broadcastadresse) = 14 nutzbare Host-Adressen.\n• Schritt 4: Die Subnetze beginnen im Abstand von 16 Adressen: 172.16.5.0/28, 172.16.5.16/28, 172.16.5.32/28, 172.16.5.48/28 und so weiter bis 172.16.5.240/28.\n• Typischer Fehler: Wer Netz- und Broadcastadresse nicht abzieht, erhält 16 statt 14 nutzbare Adressen.\nMerke: Subnetting segmentiert ein Netz sauberer und sicherer; jedes zusätzliche Bit verdoppelt die Zahl der Subnetze."
       }
     ],
     "wissenspunkt": {
@@ -11335,7 +11335,7 @@
     "frage": "Diagnose an einem Windows-Rechner der Lindhorst Kfz-Sachverständige GmbH. Gib die passenden Konsolenbefehle ein.",
     "aufgaben": [
       {
-        "prompt": "Zeige die Routing-Tabelle des Windows-Rechners an.",
+        "prompt": "Zeige die Routingtabelle des Windows-Rechners an.",
         "akzeptiert": [
           "route print",
           "netstat -r"
@@ -11356,8 +11356,8 @@
         ]
       }
     ],
-    "erklaerungKurz": "route print zeigt die Routing-Tabelle, netstat -an aktive Verbindungen/Ports numerisch, ipconfig /flushdns leert den DNS-Cache.",
-    "erklaerungLang": "Diese Windows-Befehle zeigen Routing, Verbindungen und den DNS-Cache.\n• 'route print' (oder 'netstat -r'): zeigt die Routing-Tabelle mit Standardgateway.\n• 'netstat -an': listet alle Verbindungen und offenen Ports numerisch (ohne Namensauflösung, dadurch schneller).\n• 'ipconfig /flushdns': leert den DNS-Auflösungscache – hilfreich, wenn ein Name auf eine veraltete IP zeigt.\nMerke: route print = Routing, netstat -an = Verbindungen/Ports, ipconfig /flushdns = DNS-Cache leeren.",
+    "erklaerungKurz": "route print zeigt die Routingtabelle, netstat -an aktive Verbindungen/Ports numerisch, ipconfig /flushdns leert den DNS-Cache.",
+    "erklaerungLang": "Diese Windows-Befehle zeigen Routing, Verbindungen und den DNS-Cache.\n• 'route print' (oder 'netstat -r'): zeigt die Routingtabelle mit Standardgateway.\n• 'netstat -an': listet alle Verbindungen und offenen Ports numerisch (ohne Namensauflösung, dadurch schneller).\n• 'ipconfig /flushdns': leert den DNS-Auflösungscache – hilfreich, wenn ein Name auf eine veraltete IP zeigt.\nMerke: route print = Routing, netstat -an = Verbindungen/Ports, ipconfig /flushdns = DNS-Cache leeren.",
     "verweis": "Modul 04, Abschnitt 4.5 – Windows-Konsolenbefehle (route, netstat, ipconfig)",
     "wissenspunkt": {
       "id": "M04-netzbefehle",
@@ -11399,7 +11399,7 @@
         ]
       },
       {
-        "prompt": "Zeige die Routing-Tabelle unter Linux (iproute2).",
+        "prompt": "Zeige die Routingtabelle unter Linux (iproute2).",
         "akzeptiert": [
           "ip r",
           "ip route",
@@ -11409,8 +11409,8 @@
         ]
       }
     ],
-    "erklaerungKurz": "ip a zeigt Schnittstellen/IPs, ping -c 4 sendet 4 Pakete, ip r zeigt die Routing-Tabelle.",
-    "erklaerungLang": "Unter modernem Linux ersetzt das Paket iproute2 die alten net-tools.\n• 'ip a' (ip address): zeigt alle Schnittstellen mit IP-Adressen statt 'ifconfig'.\n• 'ping -c 4 8.8.8.8': begrenzt den Dauerping auf 4 Pakete (unter Linux läuft ping sonst endlos).\n• 'ip r' (ip route): zeigt die Routing-Tabelle statt 'route'.\nMerke: iproute2 – ip a statt ifconfig, ip r statt route; -c begrenzt die Paketzahl bei ping.",
+    "erklaerungKurz": "ip a zeigt Schnittstellen/IPs, ping -c 4 sendet 4 Pakete, ip r zeigt die Routingtabelle.",
+    "erklaerungLang": "Unter modernem Linux ersetzt das Paket iproute2 die alten net-tools.\n• 'ip a' (ip address): zeigt alle Schnittstellen mit IP-Adressen statt 'ifconfig'.\n• 'ping -c 4 8.8.8.8': begrenzt den Dauerping auf 4 Pakete (unter Linux läuft ping sonst endlos).\n• 'ip r' (ip route): zeigt die Routingtabelle statt 'route'.\nMerke: iproute2 – ip a statt ifconfig, ip r statt route; -c begrenzt die Paketzahl bei ping.",
     "verweis": "Modul 04, Abschnitt 4.5 – Linux-Konsolenbefehle (ip, ping)",
     "wissenspunkt": {
       "id": "M04-netzbefehle",
@@ -14637,7 +14637,7 @@
     "frage": "Bei der Fehlersuche im Serverraum sollen die Routing-Informationen und Hardware-Kennungen eines Windows-Rechners ausgelesen werden.",
     "aufgaben": [
       {
-        "prompt": "Zeige die vollständige lokale Routing-Tabelle des Windows-Rechners an.",
+        "prompt": "Zeige die vollständige lokale Routingtabelle des Windows-Rechners an.",
         "akzeptiert": [
           "route print",
           "netstat -r"
@@ -14658,7 +14658,7 @@
         ]
       }
     ],
-    "erklaerungKurz": "route print zeigt die Routing-Tabelle, getmac die MAC-Adressen, nbtstat -a die NetBIOS-Namen eines Zielrechners.",
+    "erklaerungKurz": "route print zeigt die Routingtabelle, getmac die MAC-Adressen, nbtstat -a die NetBIOS-Namen eines Zielrechners.",
     "erklaerungLang": "Diese Windows-Befehle liefern Routing-Informationen, MAC-Adressen und NetBIOS-Namen.\n• route print: zeigt alle bekannten Netzwerkziele, Gateways und Metriken des lokalen Rechners.\n• getmac: liefert die physischen MAC-Adressen der Netzwerkadapter, z. B. für DHCP-Reservierungen.\n• nbtstat -a <Name>: fragt per NetBIOS-Namen die Namenstabelle eines Remote-Systems ab und zeigt dessen registrierte NetBIOS-Namen und Dienste (nbtstat -A würde stattdessen eine IP-Adresse verwenden).\nMerke: Bei nbtstat gilt – -a fragt per Name ab, -A per IP-Adresse.",
     "verweis": "Modul 04, Abschnitt 4.5 – Konsolenbefehle",
     "wissenspunkt": {
@@ -14781,7 +14781,7 @@
         ]
       },
       {
-        "prompt": "Zeige die aktuelle Routing-Tabelle des Linux-Servers an (Linux, iproute2).",
+        "prompt": "Zeige die aktuelle Routingtabelle des Linux-Servers an (Linux, iproute2).",
         "akzeptiert": [
           "ip r",
           "ip route",
@@ -14798,8 +14798,8 @@
         ]
       }
     ],
-    "erklaerungKurz": "ip a zeigt IP-Adressen, ip r die Routing-Tabelle, ping -c 4 begrenzt die Anzahl der ICMP-Pakete unter Linux.",
-    "erklaerungLang": "Diese iproute2-Befehle zeigen unter Linux Schnittstellen und Routing und begrenzen den Ping.\n• ip a (Kurzform von ip address show): zeigt alle Netzwerkschnittstellen inkl. IPv4-/IPv6-Adressen.\n• ip r (ip route show): listet die Kernel-Routing-Tabelle mit Default-Gateway und bekannten Netzen.\n• ping: läuft unter Linux standardmäßig endlos, daher begrenzt der Parameter -c die Anzahl gesendeter Pakete, z. B. -c 4 für vier Anfragen.\nMerke: ip a = Adressen, ip r = Routen; -c begrenzt bei ping die Paketzahl.",
+    "erklaerungKurz": "ip a zeigt IP-Adressen, ip r die Routingtabelle, ping -c 4 begrenzt die Anzahl der ICMP-Pakete unter Linux.",
+    "erklaerungLang": "Diese iproute2-Befehle zeigen unter Linux Schnittstellen und Routing und begrenzen den Ping.\n• ip a (Kurzform von ip address show): zeigt alle Netzwerkschnittstellen inkl. IPv4-/IPv6-Adressen.\n• ip r (ip route show): listet die Kernel-Routingtabelle mit Standardgateway und bekannten Netzen.\n• ping: läuft unter Linux standardmäßig endlos, daher begrenzt der Parameter -c die Anzahl gesendeter Pakete, z. B. -c 4 für vier Anfragen.\nMerke: ip a = Adressen, ip r = Routen; -c begrenzt bei ping die Paketzahl.",
     "verweis": "Modul 04, Abschnitt 4.5 – Konsolenbefehle",
     "wissenspunkt": {
       "id": "M04-netzbefehle",
@@ -15521,7 +15521,7 @@
       ],
       [
         {
-          "fest": "Broadcast-Adresse"
+          "fest": "Broadcastadresse"
         },
         {
           "id": "b",
@@ -15563,7 +15563,7 @@
       ]
     ],
     "erklaerungKurz": "/22 fasst vier /24-Netze zusammen: 172.16.8.0 bis 172.16.11.255; das Gateway ist die Router-Adresse, DNS nutzt Port 53.",
-    "erklaerungLang": "Aus Adresse und Präfix lassen sich Netz, Broadcast und Gateway ableiten.\n• /22 fasst vier /24-Netze zusammen: Blockgröße 4 im dritten Oktett (Netzgrenzen 0, 4, 8, 12 …): 8 ist ein Vielfaches von 4, das Netz ist 172.16.8.0/22 und umfasst 172.16.8.0 bis 172.16.11.255.\n• Die Broadcast-Adresse ist die letzte Adresse: 172.16.11.255.\n• Standardgateway ist die Router-Adresse am LAN, 172.16.8.1; DNS-Anfragen nutzen Port 53.\n• Typischer Fehler: Wer wie bei /24 rechnet, erhält als Broadcast 172.16.8.255 statt 172.16.11.255.\nMerke: Blockgröße im Oktett bestimmen, Broadcast ist die letzte Adresse des Blocks.",
+    "erklaerungLang": "Aus Adresse und Präfix lassen sich Netz, Broadcast und Gateway ableiten.\n• /22 fasst vier /24-Netze zusammen: Blockgröße 4 im dritten Oktett (Netzgrenzen 0, 4, 8, 12 …): 8 ist ein Vielfaches von 4, das Netz ist 172.16.8.0/22 und umfasst 172.16.8.0 bis 172.16.11.255.\n• Die Broadcastadresse ist die letzte Adresse: 172.16.11.255.\n• Standardgateway ist die Router-Adresse am LAN, 172.16.8.1; DNS-Anfragen nutzen Port 53.\n• Typischer Fehler: Wer wie bei /24 rechnet, erhält als Broadcast 172.16.8.255 statt 172.16.11.255.\nMerke: Blockgröße im Oktett bestimmen, Broadcast ist die letzte Adresse des Blocks.",
     "verweis": "Modul 04, Abschnitt 4.1 – IP-Adressierung",
     "wichtigkeit": {
       "ap1": 3,

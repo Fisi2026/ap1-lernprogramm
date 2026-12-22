@@ -371,7 +371,7 @@
       "Auf den PCs ist ein falsches Standardgateway eingetragen",
       "Die SVI für VLAN 20 auf dem Core-Switch ist abgeschaltet",
       "VLAN 20 ist auf dem Trunk zum Core-Switch nicht erlaubt",
-      "Der Switch-Port eines der beiden PCs ist auf 100 Mbit/s statt 1 Gbit/s ausgehandelt",
+      "Der Switchport eines der beiden PCs ist auf 100 Mbit/s statt 1 Gbit/s ausgehandelt",
       "Auf den PCs ist ein falscher DNS-Server eingetragen"
     ],
     "loesungIndizes": [
@@ -1100,7 +1100,7 @@
     "frage": "Auf welcher OSI-Schicht setzt die jeweilige Sicherheitsmaßnahme an? Kreuze an (eine Maßnahme kann mehrere Schichten betreffen).",
     "zeilen": [
       "VLAN-Trennung",
-      "Port-Security (MAC-Filter am Switch-Port)",
+      "Port-Security (MAC-Filter am Switchport)",
       "Paketfilter-Firewall (Adressen und Ports)",
       "IPsec-VPN",
       "TLS (bei HTTPS)",
