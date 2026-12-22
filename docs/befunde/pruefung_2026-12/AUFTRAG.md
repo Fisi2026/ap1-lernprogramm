@@ -27,10 +27,11 @@ Unklares kommt nach `offen.md`, dann weiter.
 | C | `stand_c.txt`, `sperre_c.json` | Bewertung, App, Code, Sicherheit, alle Kontrollen | web.de |
 
 `lauf.py start` weist die Spur zu, alle weiteren Befehle kennen sie. Wo unten „`stand.txt`“ steht, ist die Datei der eigenen Spur gemeint; Stand- und Sperrdateien der
-anderen Spuren nie von Hand ändern. Abhängigkeiten kennt `lauf.py` (`BRAUCHT`), darum kann es Pakete überspringen. Meldet es „NICHTS FREI“, den Lauf sauber beenden.
+anderen Spuren nie von Hand ändern. Abhängigkeiten kennt `lauf.py` (`BRAUCHT`), darum kann es Pakete überspringen. Druckt es „MITCOMMITTEN“, alle drei Stand-Dateien zusammen committen. Meldet es „NICHTS FREI“, den Lauf sauber beenden.
 Damit sich die Spuren nicht stören: `v2/`, `BERICHT.md`, Sollwerte und alles unter `neu/src` ändert nur Spur C. Braucht ein Paket aus A oder B dort etwas, kommt es als
 Zeile nach `fuer_c.md`; jedes Kontroll-Paket arbeitet diese Liste ab. In Pool- und Kursdateien nur die Zeilen des eigenen Pakets ändern, nie eine Datei neu formatieren
-oder umsortieren. Bricht die eigene Prüfung an fremder Arbeit, nicht reparieren, sondern in `fuer_c.md` eintragen und weitermachen, solange `pruef_push.sh` grün ist.
+oder umsortieren. **Erzeugte Dateien** (`neu/src/kern/tabellen/`, `neu/src/server/fragen-ids.ts`) erzeugen A und B nie; das macht jedes Kontroll-Paket (Abschnitt 5).
+Gelöschte oder neue Fragen, die in `neu/src` oder `pool/sets/` namentlich stehen, nach `fuer_c.md`. Bricht die eigene Prüfung an fremder Arbeit, nicht reparieren, sondern in `fuer_c.md` eintragen und weitermachen, solange `pruef_push.sh` grün ist.
 1. `git fetch origin && git switch pruefung/2026-12 && git pull --ff-only`. Dann `python3 $D/lauf.py start <konto>`.
    Rückgabewert 3 = Sitzung sofort beenden, ein Satz genügt, nichts lesen, nichts einrichten.
 2. `git config user.name Fisi2026`, `git config user.email 304312238+Fisi2026@users.noreply.github.com`. Dann `python3 $D/lauf.py naechstes`,
@@ -40,7 +41,8 @@ oder umsortieren. Bricht die eigene Prüfung an fremder Arbeit, nicht reparieren
 4. Paket bearbeiten (Abschnitt 3–5), Funde nach `$D/funde/<paket>.md`, jede Änderung als Zeile in `aenderungen.txt`,
    `python3 $D/lauf.py fertig <paket> "<Ergebnis mit Zahlen>"`, `python3 $D/lauf.py puls`, committen, pushen.
    **Lebenszeichen:** Nach 75 Minuten ohne Puls hält der nächste Lauf diesen für tot und übernimmt. Bei jedem Paket über 30 Minuten (App, Code, Kontrolle,
-   Endprüfung) deshalb mindestens alle 30 Minuten einen lauffähigen Zwischenstand oder nur `lauf.py puls` committen und pushen.
+   Endprüfung) deshalb mindestens alle 30 Minuten `lauf.py puls` und, wenn lauffähig, den Zwischenstand committen und pushen. `puls` gehört in jeden Commit.
+   **Sammellisten** (`offen.md`, `fuer_c.md`, `lehren.md` …): nie bestehende Zeilen ändern, sondern unten anhängen, auch „erledigt: …“; mehrere Spuren schreiben hinein.
 5. Nächstes Paket, solange der Kontext unter etwa der Hälfte liegt. Danach erst `lauf.py meldung`, dann `python3 $D/lauf.py frei`,
    beides zusammen committen, pushen, Sitzung beenden;
    der nächste stündliche Lauf macht weiter. Keine Wartezeiten, keine eigenen Zeitpläne, keine weiteren Sitzungen.
@@ -87,8 +89,9 @@ Jede Frage vollständig lesen: `node tools/pool_query.js` bzw. den Block aus der
 - Nach Pool-Änderungen `node tools/validate_pool.js` und die betroffene Suite (`bash tools/suite.sh <name>`).
 - Eine Fehlerart, die mehr als einmal vorkommt, als Zeile in `lehren.md` und poolweit nachsuchen.
 
-`aenderungen.txt` (Tabulator-getrennt): Zeit, Paket, ID, Art (`loesung` `text` `neu` `geloescht` `verweis` `tippfehler` `kurs` `app` `aussehen`), Feld,
-vorher und nachher (je höchstens 200 Zeichen), Grund, Beleg. Danach sieht der Nutzer durch – ohne Zeile keine Änderung.
+`aenderungen.txt` (Tabulator-getrennt): Zeit, Paket, ID, Art (`loesung` `bewertung` `text` `neu` `geloescht` `verweis` `tippfehler` `tipp` `stufe` `kurs` `app` `aussehen` `regel`), Feld,
+vorher und nachher (je höchstens 200 Zeichen), Grund, Beleg. `bewertung` = Punkteliste, Pflichtbegriffe, akzeptierte Antworten; `regel` = Prüfregel oder Test; bei `kurs` steht in ID der Dateiname
+(`03_….md`, auch Kurzseiten mit ihrer Kursnummer). Danach sieht der Nutzer durch – ohne Zeile keine Änderung.
 
 ## 4. Lehrtext und App
 - Lehrtext: abschnittsweise lesen; Fachfehler, Veraltetes und Widersprüche zu den Fragen mit Beleg berichtigen, sonst nichts umschreiben.
@@ -99,6 +102,7 @@ vorher und nachher (je höchstens 200 Zeichen), Grund, Beleg. Danach sieht der N
 - Mutationstest nie starten, Workflows nicht von Hand auslösen, GitHub-Issues und PRs nicht anlegen, ändern oder schließen.
 
 ## 5. Kontrolle (K)
+**Zuerst** `python3 tools/build_kurs.py`, `python3 tools/build_spick.py`, `node tools/melde_ids.js` und alle offenen Punkte aus `fuer_c.md`, dann der Rest.
 Einrichten (auch für App- und Code-Pakete): `npm ci` in Wurzel, `neu/` und `.tooling/`; `pip install -r tools/requirements-werkzeuge.txt`; bei neu/ `cd neu && npx vite build`. Dann
 `env -u CLAUDECODE -u AI_AGENT bash check.sh` im Hintergrund. Sollwerte (Zahl der Fragen je Typ usw.) nachziehen, wenn die Änderung gewollt ist;
 eine Prüfregel nie abschwächen, damit sie grün wird. Ergebnis und Commit in `funde/K<n>.md`. Bleibt Rot übrig, die Ursache nach `offen.md`.
@@ -146,12 +150,13 @@ Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwar
   M03-854/933) bleiben. (b) Blickwinkel (M03-206, M03-609, M03-610, Kurs 03): beide Werte nennen, 30–35° nach ASR A6 und 15–20° als verbreiteten älteren Wert;
   keine Frage verlangt einen genauen Wert, die Lösungen bleiben. Fundstelle vorher selbst nachschlagen. (c) OEM (M04-008, M04-021, M04-055, FALL-01c, Kurs 04):
   ein Satz, dass Prüfungen „an die Hardware gebunden“ erwarten, der Weiterverkauf nach BGH I ZR 244/97 aber erlaubt ist; Lösungen bleiben. (d) § 38 BDSG und
-  72 Stunden: nur beobachten. Erledigte Zeilen in `offen.md` als entschieden kennzeichnen.
+  72 Stunden: nur beobachten. In `offen.md` je Punkt eine Zeile „entschieden: …“ anhängen.
 - **Bauen erlaubt** sind genau diese Funktionen: Tipps, Handy-Navigation und Filter, Fehlerheft, ähnliche Aufgabe, Kurzübung, Abkürzungen trainieren,
-  Fehlererklärung je Antwort, Lernplan, Fortschritt, Suche, Notizen und Lesezeichen, Kurzseiten und Formelsammlung, Lernstand sichern.
+  Fehlererklärung je Antwort, Lernplan, Fortschritt, Suche, Notizen und Lesezeichen, Kurzseiten und Formelsammlung, Übungsprüfung auswählen, Lernstand sichern.
   Vorhanden und auszubauen statt neu zu bauen: `Fehlerdeck`, `Glossar`, `Statistik`, `Tagesserie`, `Klausurvorbereitung`, `Einzelfrage`, `Rechner` in `neu/src/schirme`. Zuerst nachsehen, was es davon
   schon gibt, und darauf aufbauen. Nur vorhandene Farben, Bausteine und Abhängigkeiten, alter Lernstand muss weiter ladbar sein (Test), Tastatur und
   390 px prüfen, Bild vorher und nachher ansehen, je Funktion Art `app` in `aenderungen.txt`.
+- **DL1** umfasst auch die Bewertung (Feld `punkteliste*`, `schluesselbegriffe*`, `akzeptiert`): eine richtige Antwort in eigenen Worten muss Punkte bekommen.
 - **DL, ST:** Subagent bekommt nur Frage und Antwortmöglichkeiten, nicht Lösung und Erklärung. Abweichung: selbst klären, Ergebnis nach `zweitpruefung.txt`.
   ST zieht mit festem Startwert aus Fragen ohne Eintrag in `aenderungen.txt` und nennt die Fehlerquote; erst nach ST4 über alle 200 Fragen auswerten.
   Nur Module mit mindestens 3 echten Fehlern und über 4 % kommen als neue F-Pakete (ab `F113`, je 30 IDs) in die eigene Stand-Datei direkt nach ST4.
@@ -163,7 +168,8 @@ Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwar
 - **L, KS, BSP:** nichts Richtiges kürzen, Überschriften und Verweisziele behalten, Beispiele nachrechnen.
 - **PS:** vorhandene Fragen und Fälle zusammenstellen, höchstens ein Drittel neu; neue einzeln in `offen.md`, weil der Nutzer sie freigibt.
 - **FS1:** eine Datei ohne fremde Quellen: geänderte Lösungen, neue und gelöschte Fragen, neue Fälle und Prüfungssätze, Uneiniges, Typvorschläge; je Eintrag
-  vorher, nachher, Grund, Beleg; Filter nach Art und Modul; reine Textkorrekturen nur als Zahl.
+  vorher, nachher, Grund, Beleg; Filter nach Art und Modul. Dazu je ein eigener Teil: Kurs, App und Aussehen (mit Bild), Bewertung (Art `bewertung` sowie alte Zeilen mit Feld `punkteliste*`,
+  `schluesselbegriffe*`, `akzeptiert`), Prüfregeln. Tipps, Stufen und reine Textkorrekturen als Zahl mit aufklappbarer Liste.
 
 ## 9. Vollprüfung der Bewertung (BR; Nutzer-Auftrag 22.12.2026)
 Frage des Nutzers: Wie können wir die Bewertung anders oder besser machen? Antwort mit Recherche, Messung und Testprüfungen, nicht aus dem Gedächtnis.
@@ -200,13 +206,14 @@ Grenze offen nennen: Testantworten und Prüferurteile stammen von einer KI, nich
 - **PR1** steht vor allen neuen Fragen: N, RT, ZF, E, G und PS müssen das Werkzeug bestehen.
 - **LG1:** `origin/main` in einen Wegwerf-Zweig ohne Push einmischen, Konflikte beschreiben, vollen Prüflauf fahren, Lernstand der Live-Fassung laden, Rückweg proben.
   `livegang.md`: Schritte für die Leitung samt Rückweg. Kein Merge auf den Sammelzweig, kein Livegang.
-- **Umfang:** Schafft ein Lauf ein großes Paket nicht, teilt er es: Rest als neue Zeile direkt darunter (Kennung mit angehängtem `b`, Thema gleich), Fertiges sichern.
+- **Umfang:** Schafft ein Lauf ein großes Paket nicht: `lauf.py teile <paket> "<was noch fehlt>"`, dann `fertig` für den erledigten Teil. Stand-Dateien nie von Hand ändern.
+  Einzige Ausnahme sind neue F-Pakete nach ST4; danach `lauf.py --probe`.
 
 ## 11. Kürzen, Angriffsprobe und Endprüfung (Nutzer-Auftrag 22.12.2026)
 Gemessen am 22.12.: App 29.024, tools/ 25.288, Tests 36.958 Zeilen; wörtlich doppelt ist fast nichts (42, 48 und 34 gleiche Sechs-Zeilen-Fenster). Kürzer wird
 es durch einfacheren Aufbau, nicht durch Suchen nach Kopien. Keine Zielzahl: „nichts zu kürzen“ ist ein volles Ergebnis.
 - **KR0, EP0:** je mindestens 10 Quellen mit Adresse und Datum. KR0 trennt echte von scheinbarer Kürzung (verschachtelte Ausdrücke, zu frühe Verallgemeinerung).
-- **GV1 vor jedem CK** (Aufzeichnung und Vergleich auf demselben Pool-Stand, dazwischen nichts holen)**:** Bewertung, Ziehung, Verbuchung, Generatoren, Freitext und alle 28 Typen mit festem Startwert, Eingaben richtig, teilweise, falsch, leer, kaputt.
+- **GV1 vor jedem CK** (Aufzeichnung und Vergleich gegen eine Kopie des Pools aus einem festen Commit, Kennung notieren; `hoch.sh` holt laufend fremde Pool-Änderungen)**:** Bewertung, Ziehung, Verbuchung, Generatoren, Freitext und alle 28 Typen mit festem Startwert, Eingaben richtig, teilweise, falsch, leer, kaputt.
   Aufzeichnung klein halten (Prüfsummen je Gruppe), vor jedem CK-Paket frisch ziehen, danach vergleichen. Jede Abweichung ist ein Fehler, nie die Aufzeichnung anpassen.
 - **CK, WK1:** Ein Sonnet-Subagent, der das Ziel nicht kennt, beurteilt jede Änderung über 30 Zeilen: klarer, gleich oder schlechter. Nur „klarer“ bleibt. Kein neues Paket.
   CK3 beginnt mit zwei Typen; bringt das nichts, aufhören und berichten.

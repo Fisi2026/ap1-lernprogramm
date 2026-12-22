@@ -3,6 +3,7 @@
 #   bash docs/befunde/pruefung_2026-12/pruef_push.sh
 set -u
 cd "$(dirname "$0")/../../.." || exit 1
+python3 docs/befunde/pruefung_2026-12/lauf.py --probe || { echo "[FEHLER] Stand-Dateien oder aenderungen.txt fehlerhaft (lauf.py --probe)"; exit 1; }
 FEHLER=0
 ok() { echo "[ok] $*"; }
 melde() { echo "[FEHLER] $*"; FEHLER=1; }

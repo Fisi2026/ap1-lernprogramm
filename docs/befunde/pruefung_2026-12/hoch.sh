@@ -5,6 +5,7 @@
 D=docs/befunde/pruefung_2026-12; Z=pruefung/2026-12
 [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "ROT: Arbeitsbaum nicht sauber, erst committen"; exit 1; }
 for i in 1 2 3 4 5; do
+  python3 $D/lauf.py meins || { echo "ANDERER LAUF hat diese Spur uebernommen"; exit 3; }
   bash $D/pruef_push.sh || exit 1
   git push origin HEAD:$Z && exit 0
   git fetch -q origin $Z || { sleep 5; continue; }
