@@ -541,7 +541,7 @@
     "gebiet": "A5",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Habichtswalder Betriebsservice beauftragt einen IT-Dienstleister mit dem laufenden Betrieb und Support der Server (dauerhaftes Tätigwerden, vereinbarte Reaktionszeiten). Welche Vertragsart passt, und welches SLA-Element gehört typischerweise dazu?",
+    "frage": "Habichtswalder Betriebsservice beauftragt einen IT-Dienstleister mit dem laufenden Betrieb und Support der Server (mit vereinbarten Reaktionszeiten). Welche Vertragsart passt, und welches SLA-Element gehört typischerweise dazu?",
     "optionen": [
       "Dienstvertrag (geschuldet ist das Tätigwerden, kein Werk-Erfolg); im SLA werden Reaktions- und Verfügbarkeitszeiten (z. B. 99,5 %) vereinbart.",
       "Werkvertrag, weil beim laufenden Support ein einmaliger, abnahmefähiger Erfolg geschuldet ist, den der Kunde am Ende der Laufzeit förmlich abnimmt.",
