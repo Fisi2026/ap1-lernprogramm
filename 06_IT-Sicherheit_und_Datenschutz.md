@@ -162,7 +162,7 @@ Die DSGVO gilt als EU-Verordnung unmittelbar; das BDSG ergänzt sie dort, wo sie
 für Anbieter außerhalb der EU, sobald sie Personen in der EU Waren oder Dienste anbieten oder ihr Verhalten beobachten.
 
 **Rechte der Betroffenen:**
-- **Auskunftspflicht:** Unternehmen muss offenlegen, welche Daten es speichert, **wozu** (Zwecke), **woher** sie stammen, **an wen** sie gehen (Empfänger) und **wie lange** sie gespeichert werden (Art. 15) – Antwort **binnen eines Monats**
+- **Auskunft:** Das Unternehmen muss offenlegen, welche Daten es speichert, **wozu** (Zwecke), **woher** sie stammen, **an wen** sie gehen (Empfänger) und **wie lange** sie gespeichert werden (Art. 15) – Antwort **binnen eines Monats**
   (Art. 12 Abs. 3), bei komplexen oder vielen Anträgen um zwei Monate verlängerbar
 - **Berichtigung:** Fehlerhafte Daten müssen korrigiert werden
 - **Löschung (Recht auf Vergessenwerden):** Daten müssen gelöscht werden, wenn Grund entfällt
@@ -529,10 +529,11 @@ eine **USV**, nicht das RAID.
 
 | Kontrollart | Frage | Beispiel | Maßnahme |
 |---|---|---|---|
-| **Zugang** (Access Control) | Wer kommt an das System? | Gebäudezutritt, Login am PC | Ausweiskarten, Passwort, Biometrie |
+| **Zutritt** (physisch) | Wer kommt in Gebäude und Räume? | Eingang, Serverraum | Ausweiskarte, Schlüssel, Pförtner |
+| **Zugang** (Access Control) | Wer kommt an das System? | Login am PC | Passwort, PIN, Biometrie, 2FA |
 | **Zugriff** (Authorization) | Wer darf welche Daten nutzen? | Dateiberechtigungen, DB-Rollen | ACL (Access Control List), RBAC (Role-Based) |
 
-**Merksatz:** Zugang ist das Türschloss zum Gebäude/System, Zugriff ist der Schlüssel zum einzelnen Aktenschrank (den Daten)!
+**Merksatz:** Zutritt ist die Tür zum Gebäude, Zugang die Anmeldung am System, Zugriff der Schlüssel zum einzelnen Aktenschrank (den Daten)!
 
 **Beispiel Dateiserver (Freigabe und NTFS):** Eine Netzfreigabe hat zwei Ebenen: die **Freigabeberechtigung** (wer über das Netz mit welcher Stufe zugreifen darf) und die **NTFS-Berechtigung** (wer darf im Dateisystem was). Beim Zugriff über das Netz gilt die **jeweils restriktivere**. Nach dem Prinzip der minimalen Rechte trägt auch die Freigabeebene nur die tatsächlich benötigte Gruppe ein; **Jeder – Vollzugriff** ist zu weit gefasst, weil der Schutz dann allein an den NTFS-Rechten hängt.
 
@@ -769,7 +770,7 @@ Beide Varianten durchrechnen (Vollsicherung Mo: 500 GB Datenbestand, danach täg
 <details>
 <summary>Lösung anzeigen</summary>
 
-- **Zugang:** Wer kommt ins Gebäude/zum PC? → Ausweiskarte, Login + Passwort.
+- **Zugang:** Wer kommt an das System? → Login mit Benutzername und Passwort. (Ins Gebäude zu kommen, z. B. mit Ausweiskarte, ist **Zutritt**.)
 - **Zugriff:** Wer darf welche Daten sehen? → Dateirechte: Max (Entwickler) hat Zugriff auf Quellcode, Maria (HR) nicht.
 - **Praxis:** Max kann sich am PC anmelden (Zugang), aber nicht die Personaldatenbank öffnen (Zugriff blockiert).
 
@@ -795,7 +796,7 @@ Beide Varianten durchrechnen (Vollsicherung Mo: 500 GB Datenbestand, danach täg
 **Eselsbrücken:**
 - **CIA:** Vertraulichkeit (C), Integrität (I), Verfügbarkeit (A) — drei Säulen, keine Verzichte!
 - **TOM:** Technische + Organisatorische Maßnahmen = Doppelschlag gegen Risiken
-- **Zugang vs. Zugriff:** Zugang = Tür (Wer?), Zugriff = Akte (Was darf?).
+- **Zutritt, Zugang, Zugriff:** Zutritt = Tür zum Gebäude, Zugang = Anmeldung am System, Zugriff = Akte (Was darf?).
 - **Anonymisierung:** Weg für immer; Pseudonymisierung: Wiederherstellbar mit Schlüssel.
 - **3-2-1:** Drei Kopien, zwei Medien, eine offsite.
 

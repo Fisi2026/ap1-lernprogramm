@@ -156,7 +156,7 @@ Auch TOM: **Pseudonymisierung** (Art. 32). **DSGVO ↔ BDSG:** BDSG ergänzt die
 
 **BSI IT-Grundschutz:** Schutzbedarf je Objekt (Anwendung, System, Raum, Verbindung) und Schutzziel bewerten. Kategorien: **normal / hoch / sehr hoch**. Vererbung: **Maximumprinzip** (höchster Bedarf gewinnt), Kumulationseffekt (viele normale → hoch), Verteilungseffekt (Redundanz senkt).
 
-**Zugangskontrolle** = Wer kommt rein (Login, Tür)? **Zugriffskontrolle** = Wer darf welche Daten (Berechtigungen)?
+**Zutrittskontrolle** = Wer kommt ins Gebäude (Tür)? **Zugangskontrolle** = Wer kommt an das System (Login)? **Zugriffskontrolle** = Wer darf welche Daten (Berechtigungen)?
 
 **Backup:**
 - **Voll** = alles (Restore: 1 Satz)

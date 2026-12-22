@@ -516,14 +516,14 @@
     "gebiet": "A3",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "Die ___ Regel besagt: Mindestens 3 Kopien, auf 2 verschiedenen Medientypen, 1 Kopie ___ .",
+    "frage": "Die 3-2-1-Regel besagt: mindestens 3 Kopien, gespeichert auf 2 verschiedenen ___, davon 1 Kopie ___ .",
     "luecken": [
       {
         "optionen": [
-          "2-1-1",
-          "3-2-1",
-          "4-3-2",
-          "1-2-3"
+          "Partitionen",
+          "Medientypen",
+          "Benutzerkonten",
+          "Dateiformaten"
         ],
         "loesung": 1
       },
@@ -568,12 +568,12 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Zugangskontrolle betrifft den Zutritt zum System selbst (Login, Gebäude) – der war hier erfolgreich.",
+      "Zugangskontrolle betrifft die Anmeldung am System selbst (Login) – die war hier erfolgreich.",
       "Authentifizierung prüft Identität, nicht Berechtigungen.",
       "Verschlüsselung schützt Vertraulichkeit, nicht Zugriff."
     ],
     "erklaerungKurz": "Zugriffskontrolle (Authorization) bestimmt, welche Daten ein bereits angemeldeter Nutzer verwenden darf. Die Zugangskontrolle wäre der Login selbst.",
-    "erklaerungLang": "Der Login gelingt (Zugangskontrolle), die Dateien bleiben gesperrt – hier greift die Zugriffskontrolle.\n• Zugangskontrolle (Access Control) beantwortet: „Wer kommt zum System?“ – z. B. Login mit Passwort oder Gebäudezutritt.\n• Zugriffskontrolle (Authorization) beantwortet: „Wer darf welche Daten sehen und nutzen?“\n• In diesem Szenario ist der Login erfolgreich, die Zugangskontrolle also bestanden.\n• Die Dateiberechtigungen – also die Zugriffskontrolle – verhindern jedoch den Zugriff auf die Personaldaten.\nMerke: Umgesetzt wird das z. B. über ACL (Access Control List, Zugriffssteuerungsliste) oder RBAC (Role-Based Access Control, rollenbasierte Zugriffskontrolle).",
+    "erklaerungLang": "Der Login gelingt (Zugangskontrolle), die Dateien bleiben gesperrt – hier greift die Zugriffskontrolle.\n• Zugangskontrolle (Access Control) beantwortet: „Wer kommt zum System?“ – z. B. Login mit Passwort. Das Betreten von Gebäuden und Räumen regelt die Zutrittskontrolle.\n• Zugriffskontrolle (Authorization) beantwortet: „Wer darf welche Daten sehen und nutzen?“\n• In diesem Szenario ist der Login erfolgreich, die Zugangskontrolle also bestanden.\n• Die Dateiberechtigungen – also die Zugriffskontrolle – verhindern jedoch den Zugriff auf die Personaldaten.\nMerke: Umgesetzt wird das z. B. über ACL (Access Control List, Zugriffssteuerungsliste) oder RBAC (Role-Based Access Control, rollenbasierte Zugriffskontrolle).",
     "verweis": "Modul 06, Abschnitt 6.4 Zugangs- vs. Zugriffskontrolle"
   },
   {
@@ -635,7 +635,7 @@
     "schwierigkeit": 2,
     "paare": [
       [
-        "Auskunftspflicht",
+        "Auskunft",
         "Unternehmen muss offenlegen, welche Daten es speichert"
       ],
       [
@@ -658,8 +658,8 @@
     "extra": [
       "Unternehmen muss eine Datenpanne binnen 72 Stunden der Aufsichtsbehörde melden"
     ],
-    "erklaerungKurz": "DSGVO räumt Betroffenen fünf Kernrechte ein: Auskunft, Berichtigung, Löschung, Datenübertragbarkeit, Widerspruch.",
-    "erklaerungLang": "Die DSGVO (Art. 12-22) definiert Rechte für Personen, deren Daten verarbeitet werden (DSGVO = Datenschutz-Grundverordnung).\n• Auskunftspflicht: das Recht zu erfahren, was über einen gespeichert ist, z. B. Kundendaten bei einem Online-Shop.\n• Berichtigung: das Recht, falsche Angaben zu korrigieren.\n• Löschung: das „Recht auf Vergessenwerden“.\n• Datenübertragbarkeit: Daten exportieren und zu einem anderen Anbieter wechseln, z. B. eine E-Mail-Adress-Liste.\n• Widerspruch: sich gegen bestimmte Nutzungen wehren, z. B. gegen Marketing-Emails.\nMerke: Diese Rechte sind zentral für Datenschutz und Transparenz.",
+    "erklaerungKurz": "Die DSGVO gibt Betroffenen unter anderem die Rechte auf Auskunft, Berichtigung, Löschung, Datenübertragbarkeit und Widerspruch. Dazu kommt die Einschränkung der Verarbeitung (Art. 18).",
+    "erklaerungLang": "Die DSGVO (Art. 12-22) definiert Rechte für Personen, deren Daten verarbeitet werden (DSGVO = Datenschutz-Grundverordnung).\n• Auskunft: das Recht zu erfahren, was über einen gespeichert ist, z. B. Kundendaten bei einem Online-Shop.\n• Berichtigung: das Recht, falsche Angaben zu korrigieren.\n• Löschung: das „Recht auf Vergessenwerden“.\n• Datenübertragbarkeit: Daten exportieren und zu einem anderen Anbieter wechseln, z. B. eine E-Mail-Adress-Liste.\n• Widerspruch: sich gegen bestimmte Nutzungen wehren, z. B. gegen Marketing-E-Mails.\nMerke: Diese Rechte sind zentral für Datenschutz und Transparenz.",
     "verweis": "Modul 06, Abschnitt 6.1 Rechte der Betroffenen DSGVO",
     "frage": "Ordnen Sie die DSGVO-Betroffenenrechte der passenden Beschreibung zu."
   },
