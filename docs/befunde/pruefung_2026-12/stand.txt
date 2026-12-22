@@ -135,6 +135,10 @@ BR6	Bewertung	offen	0	Bestes Verfahren ohne Netz und Kosten einbauen, auch falsc
 BR7	Bewertung	offen	0	Testpruefungen 1 bis 3: schwacher, mittlerer, starker Pruefling; App gegen Pruefer (Abschnitt 9)	-
 BR8	Bewertung	offen	0	Testpruefungen 4 bis 6, ebenso; Abweichungen beheben und nachmessen	-
 BR9	Bewertung	offen	0	Bericht bewertung_bericht.md: Ergebnis, Rangliste, Empfehlung; voller check.sh	-
+ST1	Kontrolle	offen	0	Stichprobe 1 von 4: 50 Fragen ohne Fund blind loesen (Abschnitt 8)	-
+ST2	Kontrolle	offen	0	Stichprobe 2 von 4: 50 Fragen ohne Fund blind loesen (Abschnitt 8)	-
+ST3	Kontrolle	offen	0	Stichprobe 3 von 4: 50 Fragen ohne Fund blind loesen (Abschnitt 8)	-
+ST4	Kontrolle	offen	0	Stichprobe 4 von 4: 50 Fragen ohne Fund blind loesen (Abschnitt 8)	-
 L01	Lehrtext	offen	0	01_Projektmanagement_und_Arbeitsorganisation.md: Fachfehler, Veraltetes (Gesetz, Norm, Zahl), Widerspruch zu Fragen	-
 L02	Lehrtext	offen	0	02_Kundenberatung_Kommunikation_Marketing.md: Fachfehler, Veraltetes (Gesetz, Norm, Zahl), Widerspruch zu Fragen	-
 L03	Lehrtext	offen	0	03_IT-Systeme_Hardware_Wirtschaftlichkeit.md: Fachfehler, Veraltetes (Gesetz, Norm, Zahl), Widerspruch zu Fragen	-
@@ -145,10 +149,28 @@ L07	Lehrtext	offen	0	07_Leistungserbringung_und_Auftragsabschluss.md: Fachfehler
 L08	Lehrtext	offen	0	08_Wirtschafts_und_Sozialkunde.md: Fachfehler, Veraltetes (Gesetz, Norm, Zahl), Widerspruch zu Fragen	-
 L99	Lehrtext	offen	0	99_Spickzettel.md: Fachfehler, Veraltetes (Gesetz, Norm, Zahl), Widerspruch zu Fragen	-
 L-KAT	Lehrtext	offen	0	Luecken gegen den Pruefungskatalog (docs/befunde/BEFUNDE_BUCH_KATALOG.md, COVERAGE.md, DUENNSTELLEN_2026-12-06.md): Liste mit Rang	-
+NEU1	Neuheiten	offen	0	Websuche: Recht und Normen, die 2027 zaehlen; Kurs, Spickzettel und Fragen mit Quelle ergaenzen	-
+NEU2	Neuheiten	offen	0	Websuche: Technik und Pruefungskatalog fuer 2027, ebenso	-
+KA1	Lehrtext	offen	0	Kursdatei 01 aus Sicht eines Anfaengers: Fachwoerter, lange Saetze, fehlende Zwischenschritte	-
+KA2	Lehrtext	offen	0	Kursdatei 02 aus Sicht eines Anfaengers: Fachwoerter, lange Saetze, fehlende Zwischenschritte	-
+KA3	Lehrtext	offen	0	Kursdatei 03 aus Sicht eines Anfaengers: Fachwoerter, lange Saetze, fehlende Zwischenschritte	-
+KA4	Lehrtext	offen	0	Kursdatei 04 aus Sicht eines Anfaengers: Fachwoerter, lange Saetze, fehlende Zwischenschritte	-
+KA5	Lehrtext	offen	0	Kursdatei 05 aus Sicht eines Anfaengers: Fachwoerter, lange Saetze, fehlende Zwischenschritte	-
+KA6	Lehrtext	offen	0	Kursdatei 06 aus Sicht eines Anfaengers: Fachwoerter, lange Saetze, fehlende Zwischenschritte	-
+KA7	Lehrtext	offen	0	Kursdatei 07 aus Sicht eines Anfaengers: Fachwoerter, lange Saetze, fehlende Zwischenschritte	-
+KA8	Lehrtext	offen	0	Kursdatei 08 aus Sicht eines Anfaengers: Fachwoerter, lange Saetze, fehlende Zwischenschritte	-
+BSP1	Lehrtext	offen	0	Durchgerechnete Beispiele und Merkhilfen: Netzplan, Gantt, Nutzwertanalyse, Kalkulation	-
+BSP2	Lehrtext	offen	0	Durchgerechnete Beispiele und Merkhilfen: Subnetz, Speicher, Uebertragung, Strom, RAID, Zahlensysteme	-
+KX1	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	-
 N1	Neue Fragen	offen	0	bis zu 10 neue Fragen zu den hoechsten Luecken aus L-KAT	-
 N2	Neue Fragen	offen	0	bis zu 10 neue Fragen zu den hoechsten Luecken aus L-KAT	-
 N3	Neue Fragen	offen	0	bis zu 10 neue Fragen zu den hoechsten Luecken aus L-KAT	-
 N4	Neue Fragen	offen	0	bis zu 10 neue Fragen zu den hoechsten Luecken aus L-KAT	-
+E1	Englisch	offen	0	Alle englischen Fragen und Texte: sprachlich richtig, pruefungsnah, genug? Luecken mit bis zu 8 neuen fuellen	-
+G1	Neue Faelle	offen	0	2 neue grosse Faelle im Aufbau der bestehenden 9, je mit eigener Firma, durchgerechnet; Themen aus L-KAT, keine Doppelung	-
+G2	Neue Faelle	offen	0	2 neue grosse Faelle im Aufbau der bestehenden 9, je mit eigener Firma, durchgerechnet; Themen aus L-KAT, keine Doppelung	-
+G3	Neue Faelle	offen	0	2 neue grosse Faelle im Aufbau der bestehenden 9, je mit eigener Firma, durchgerechnet; Themen aus L-KAT, keine Doppelung	-
+K7	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben	-
 P01	Bewertung	offen	0	Punkteliste nach BEWERTUNG.md: M01-007,M01-012,M01-013,M01-052,M01-106,M01-111,M01-114,M01-115,M01-204,M01-506,M01-604,M01-733,M01-773,M01-774,M01-787,M01-788,M01-956,M01-965,M01-996,M02-011,M02-012,M02-016,M02-114,M02-115,M02-202	-
 P02	Bewertung	offen	0	Punkteliste nach BEWERTUNG.md: M02-205,M02-305,M02-314,M02-750,M02-926,M03-010,M03-011,M03-012,M03-111,M03-115,M03-116,M03-117,M03-603,M03-608,M03-612,M03-616,M03-617,M03-618,M03-619,M03-620,M03-627,M03-628,M03-743,M03-750,M03-776	-
 P03	Bewertung	offen	0	Punkteliste nach BEWERTUNG.md: M03-777,M03-779,M03-780,M03-781,M03-793,M03-794,M03-840,M03-841,M03-842,M03-843,M03-849,M03-850,M03-909,M03-910,M03-965,M04-005,M04-009,M04-012,M04-015,M04-106,M04-112,M04-113,M04-114,M04-118,M04-206	-
@@ -162,11 +184,42 @@ T02	Rechenwege	offen	0	Loesungsweg Schritt fuer Schritt, Tipp, Erklaerung typisc
 T03	Rechenwege	offen	0	Loesungsweg Schritt fuer Schritt, Tipp, Erklaerung typischer Fehler: M03-915,M03-916,M03-917,M03-918,M03-919,M03-920,M03-921,M03-922,M03-923,M03-924,M03-925,M03-926,M03-927,M03-928,M03-929,M03-935,M03-936,M03-937,M03-938,M03-939,M03-940,M03-941,M03-942,M03-943,M03-944,M03-945,M03-946,M03-947,M03-948,M03-949	-
 T04	Rechenwege	offen	0	Loesungsweg Schritt fuer Schritt, Tipp, Erklaerung typischer Fehler: M03-950,M03-951,M03-952,M03-953,M03-954,M03-955,M03-956,M03-957,M03-958,M03-959,M03-978,M03-979,M03-983,M03-984,M03-985,M03-986,M03-987,M03-994,M03-995,M03-996,M03-997,M03-998,M04-538,M04-938,M04-939,M04-992,M04-995,M06-542,M06-989,M06-990	-
 T05	Rechenwege	offen	0	Loesungsweg Schritt fuer Schritt, Tipp, Erklaerung typischer Fehler: M06-994,M06-997,M06-998,M06-999,M07-010,M07-104,M07-314,M07-536,M07-537,M07-543,M07-760,M07-921,M07-922,M07-940,M07-941,M07-942,M07-981,M07-982,M07-983,M07-984,M07-985,M07-986,M07-987,M07-988,M07-989,M07-990,M07-997,M07-998	-
-E1	Englisch	offen	0	Alle englischen Fragen und Texte: sprachlich richtig, pruefungsnah, genug? Luecken mit bis zu 8 neuen fuellen	-
-G1	Neue Faelle	offen	0	2 neue grosse Faelle im Aufbau der bestehenden 9, je mit eigener Firma, durchgerechnet; Themen aus L-KAT, keine Doppelung	-
-G2	Neue Faelle	offen	0	2 neue grosse Faelle im Aufbau der bestehenden 9, je mit eigener Firma, durchgerechnet; Themen aus L-KAT, keine Doppelung	-
-G3	Neue Faelle	offen	0	2 neue grosse Faelle im Aufbau der bestehenden 9, je mit eigener Firma, durchgerechnet; Themen aus L-KAT, keine Doppelung	-
-K7	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben	-
+X08	Bilder	offen	0	Alle Bildfragen: stimmt das gezeichnete Bild mit Frage, Lösung und Alternativtext überein, hell und dunkel lesbar?	-
+X09	Begriffe	offen	0	Ein Begriff je Sache über Fragen, Kurs, Spickzettel und App; Abweichungen angleichen	-
+X10	Lehrtext	offen	0	Spickzettel gegen Kurs und Katalog: fehlt Prüfungswichtiges, steht Überflüssiges darin?	-
+KX2	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	-
+TI0	Tipps	offen	0	Tippfunktion bauen: Feld im Pool, Pruefer, Anzeige, Tests	-
+TI1	Tipps	offen	0	Tipp schreiben: M01-002,M01-003,M01-005,M01-006,M01-007,M01-008,M01-009,M01-015,M01-050,M01-051,M01-052,M01-053,M01-054,M01-101,M01-102,M01-104,M01-105,M01-106,M01-107,M01-108,M01-109,M01-111,M01-112,M01-113,M01-116,M01-117,M01-118,M01-120,M01-201,M01-202,M01-203,M01-205,M01-207,M01-212,M01-216,M01-400,M01-402,M01-403,M01-433,M01-461,M01-462,M01-471,M01-481,M01-501,M01-502	-
+TI2	Tipps	offen	0	Tipp schreiben: M01-503,M01-504,M01-506,M01-507,M01-514,M01-520,M01-539,M01-551,M01-552,M01-553,M01-601,M01-602,M01-604,M01-702,M01-703,M01-732,M01-733,M01-735,M01-770,M01-771,M01-772,M01-773,M01-777,M01-780,M01-783,M01-787,M01-788,M01-950,M01-951,M01-953,M01-955,M01-965,M01-980,M01-981,M01-982,M01-983,M01-984,M01-988,M01-990,M01-991,M01-992,M02-001,M02-002,M02-004,M02-005	-
+TI3	Tipps	offen	0	Tipp schreiben: M02-006,M02-007,M02-008,M02-009,M02-013,M02-014,M02-016,M02-018,M02-029,M02-030,M02-050,M02-101,M02-103,M02-104,M02-106,M02-107,M02-108,M02-110,M02-111,M02-112,M02-115,M02-116,M02-117,M02-118,M02-120,M02-200,M02-201,M02-204,M02-205,M02-212,M02-301,M02-302,M02-303,M02-304,M02-305,M02-306,M02-308,M02-309,M02-312,M02-313,M02-401,M02-435,M02-462,M02-535,M02-701	-
+TI4	Tipps	offen	0	Tipp schreiben: M02-702,M02-704,M02-732,M02-734,M02-750,M02-760,M02-770,M02-771,M02-900,M02-921,M02-922,M02-924,M02-926,M02-940,M02-942,M02-943,M02-944,M02-951,M02-953,M02-956,M02-959,M02-961,M02-962,M02-982,M02-983,M02-984,M02-985,M02-986,M02-987,M02-988,M02-989,M03-002,M03-004,M03-005,M03-006,M03-007,M03-009,M03-010,M03-014,M03-016,M03-017,M03-019,M03-033,M03-034,M03-035	-
+TI5	Tipps	offen	0	Tipp schreiben: M03-036,M03-038,M03-040,M03-041,M03-044,M03-045,M03-046,M03-048,M03-050,M03-051,M03-052,M03-053,M03-054,M03-055,M03-056,M03-057,M03-059,M03-060,M03-061,M03-063,M03-066,M03-067,M03-068,M03-069,M03-070,M03-071,M03-072,M03-073,M03-074,M03-075,M03-076,M03-077,M03-078,M03-079,M03-080,M03-081,M03-082,M03-083,M03-084,M03-085,M03-086,M03-087,M03-088,M03-089,M03-090	-
+TI6	Tipps	offen	0	Tipp schreiben: M03-091,M03-092,M03-093,M03-101,M03-102,M03-104,M03-105,M03-106,M03-108,M03-109,M03-110,M03-111,M03-112,M03-113,M03-117,M03-119,M03-120,M03-201,M03-202,M03-203,M03-204,M03-205,M03-207,M03-208,M03-209,M03-211,M03-212,M03-214,M03-226,M03-302,M03-303,M03-304,M03-305,M03-306,M03-308,M03-310,M03-317,M03-401,M03-484,M03-502,M03-531,M03-532,M03-533,M03-541,M03-544	-
+TI7	Tipps	offen	0	Tipp schreiben: M03-601,M03-602,M03-603,M03-604,M03-606,M03-607,M03-608,M03-609,M03-610,M03-611,M03-612,M03-613,M03-615,M03-616,M03-617,M03-619,M03-621,M03-624,M03-625,M03-627,M03-628,M03-629,M03-704,M03-709,M03-715,M03-717,M03-723,M03-725,M03-726,M03-727,M03-742,M03-743,M03-744,M03-747,M03-750,M03-761,M03-770,M03-771,M03-772,M03-773,M03-774,M03-775,M03-776,M03-777,M03-778	-
+TI8	Tipps	offen	0	Tipp schreiben: M03-779,M03-781,M03-783,M03-785,M03-786,M03-787,M03-790,M03-791,M03-793,M03-794,M03-842,M03-843,M03-844,M03-846,M03-847,M03-848,M03-849,M03-850,M03-851,M03-852,M03-853,M03-854,M03-856,M03-902,M03-903,M03-904,M03-905,M03-906,M03-907,M03-908,M03-910,M03-911,M03-912,M03-913,M03-915,M03-916,M03-917,M03-918,M03-919,M03-920,M03-921,M03-923,M03-924,M03-925,M03-926	-
+TI9	Tipps	offen	0	Tipp schreiben: M03-927,M03-928,M03-929,M03-935,M03-936,M03-937,M03-938,M03-939,M03-940,M03-941,M03-945,M03-946,M03-947,M03-948,M03-949,M03-950,M03-953,M03-954,M03-957,M03-959,M03-963,M03-964,M03-965,M03-970,M03-978,M03-979,M03-981,M03-983,M03-984,M03-986,M03-987,M03-994,M03-995,M03-996,M04-002,M04-003,M04-004,M04-006,M04-007,M04-008,M04-011,M04-012,M04-013,M04-014,M04-015	-
+TI10	Tipps	offen	0	Tipp schreiben: M04-016,M04-017,M04-019,M04-020,M04-031,M04-032,M04-033,M04-034,M04-037,M04-039,M04-040,M04-041,M04-042,M04-043,M04-044,M04-045,M04-046,M04-047,M04-048,M04-050,M04-051,M04-052,M04-053,M04-054,M04-055,M04-056,M04-057,M04-058,M04-059,M04-060,M04-061,M04-062,M04-063,M04-064,M04-065,M04-101,M04-102,M04-103,M04-104,M04-105,M04-106,M04-107,M04-109,M04-110,M04-111	-
+TI11	Tipps	offen	0	Tipp schreiben: M04-114,M04-115,M04-116,M04-117,M04-118,M04-120,M04-122,M04-123,M04-124,M04-125,M04-127,M04-134,M04-201,M04-202,M04-203,M04-204,M04-206,M04-208,M04-209,M04-210,M04-211,M04-212,M04-214,M04-215,M04-218,M04-219,M04-221,M04-223,M04-229,M04-300,M04-302,M04-303,M04-304,M04-305,M04-307,M04-308,M04-309,M04-311,M04-312,M04-314,M04-315,M04-316,M04-318,M04-319,M04-321	-
+TI12	Tipps	offen	0	Tipp schreiben: M04-322,M04-438,M04-439,M04-461,M04-462,M04-485,M04-486,M04-503,M04-505,M04-506,M04-507,M04-514,M04-515,M04-516,M04-538,M04-562,M04-564,M04-565,M04-566,M04-567,M04-573,M04-574,M04-575,M04-577,M04-578,M04-580,M04-582,M04-583,M04-586,M04-587,M04-591,M04-592,M04-593,M04-594,M04-703,M04-732,M04-733,M04-735,M04-750,M04-751,M04-752,M04-872,M04-901,M04-902,M04-907	-
+TI13	Tipps	offen	0	Tipp schreiben: M04-926,M04-928,M04-935,M04-936,M04-938,M04-939,M04-943,M04-944,M04-945,M04-947,M04-948,M04-950,M04-951,M04-952,M04-953,M04-955,M04-958,M04-959,M04-964,M04-965,M04-970,M04-972,M04-977,M04-979,M04-981,M04-982,M04-985,M04-987,M04-989,M04-993,M04-994,M04-998,M04-999,M05-005,M05-105,M05-106,M05-109,M05-111,M05-112,M05-114,M05-121,M05-123,M05-204,M05-300,M05-306	-
+TI14	Tipps	offen	0	Tipp schreiben: M05-312,M05-601,M05-604,M05-702,M05-770,M05-962,M05-963,M05-973,M06-004,M06-008,M06-017,M06-018,M06-019,M06-020,M06-029,M06-031,M06-032,M06-033,M06-034,M06-039,M06-040,M06-042,M06-043,M06-045,M06-046,M06-048,M06-050,M06-051,M06-052,M06-053,M06-054,M06-055,M06-058,M06-059,M06-062,M06-063,M06-064,M06-067,M06-069,M06-073,M06-075,M06-076,M06-077,M06-078,M06-079	-
+TI15	Tipps	offen	0	Tipp schreiben: M06-080,M06-081,M06-082,M06-083,M06-084,M06-085,M06-086,M06-087,M06-088,M06-089,M06-090,M06-091,M06-092,M06-093,M06-105,M06-106,M06-107,M06-109,M06-118,M06-119,M06-200,M06-203,M06-205,M06-206,M06-208,M06-220,M06-225,M06-227,M06-229,M06-230,M06-231,M06-232,M06-234,M06-301,M06-303,M06-304,M06-305,M06-308,M06-313,M06-501,M06-502,M06-503,M06-542,M06-543,M06-544	-
+TI16	Tipps	offen	0	Tipp schreiben: M06-546,M06-547,M06-549,M06-550,M06-552,M06-553,M06-554,M06-555,M06-556,M06-557,M06-559,M06-622,M06-623,M06-624,M06-626,M06-627,M06-628,M06-630,M06-702,M06-703,M06-704,M06-705,M06-706,M06-733,M06-734,M06-736,M06-738,M06-740,M06-745,M06-747,M06-750,M06-751,M06-752,M06-770,M06-771,M06-772,M06-774,M06-940,M06-945,M06-950,M06-951,M06-952,M06-960,M06-971,M06-973	-
+TI17	Tipps	offen	0	Tipp schreiben: M06-989,M06-990,M06-994,M07-005,M07-010,M07-011,M07-015,M07-017,M07-018,M07-032,M07-033,M07-034,M07-035,M07-036,M07-038,M07-043,M07-044,M07-046,M07-050,M07-051,M07-052,M07-053,M07-101,M07-102,M07-103,M07-104,M07-107,M07-111,M07-114,M07-115,M07-118,M07-201,M07-202,M07-203,M07-204,M07-205,M07-213,M07-215,M07-216,M07-218,M07-219,M07-220,M07-221,M07-222,M07-223	-
+TI18	Tipps	offen	0	Tipp schreiben: M07-233,M07-302,M07-304,M07-305,M07-306,M07-308,M07-311,M07-313,M07-314,M07-401,M07-402,M07-403,M07-405,M07-406,M07-408,M07-409,M07-414,M07-417,M07-441,M07-442,M07-536,M07-537,M07-543,M07-601,M07-603,M07-604,M07-605,M07-608,M07-701,M07-702,M07-709,M07-714,M07-715,M07-750,M07-770,M07-771,M07-930,M07-931,M07-942,M07-965,M07-966,M07-967,M07-982,M07-983,M07-984	-
+TI19	Tipps	offen	0	Tipp schreiben: M07-985,M07-986,M07-987,M07-988,M07-989,M07-990,M07-997,M08-013,M08-014,M08-030,M08-110,M08-111,M08-114,M08-203,M08-306,M08-308,M08-309,M08-310,M08-311,M08-312,M08-328,M08-338,M08-339,M08-345,M08-347,M08-350,M08-354,M08-364,M08-365,M08-601,M08-602,M08-603,M08-604,M08-605,M08-606,M08-607,M08-609,M08-610,M08-613,M08-614	-
+KX3	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	-
+GW1	Simulation	offen	0	Themen-Gewichtung in Uebung und Simulation gegen Katalog und Termine messen, Ziehung anpassen	-
+PS1	Pruefungssatz	offen	0	Uebungspruefung 1 von 3: 90 Minuten, 100 Punkte, nach Katalog	-
+PS2	Pruefungssatz	offen	0	Uebungspruefung 2 von 3: 90 Minuten, 100 Punkte, nach Katalog	-
+PS3	Pruefungssatz	offen	0	Uebungspruefung 3 von 3: 90 Minuten, 100 Punkte, nach Katalog	-
+HA1	App	offen	0	Handy: Navigation unten statt Icon-Leiste	-
+HA2	App	offen	0	Handy: Filter einklappbar, alle Bereiche bei 390 px	-
+FH1	App	offen	0	Fehlerheft: falsch beantwortete Fragen nach Thema, nochmal ueben	-
+LP1	App	offen	0	Lernplan: Pruefungstermin, Tagesvorschlag, groesste Luecken (Rechnung und Tests)	-
+LP2	App	offen	0	Lernplan: Oberflaeche, Sichtpruefung	-
+LS1	App	offen	0	Lernstand sichern: Erinnerung, Umzug auf anderes Geraet, Hilfe	-
+KX4	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	-
 A1	App	offen	0	Bewertung: je Typ echte Schuelerantworten (richtig anders formuliert, halb richtig, falsch), Teilpunkte	-
 A2	App	offen	0	Simulation und Lernlogik: Ziehung, Zeit, Punkte, Lernstand, Bereitschaft	-
 A3	App	offen	0	Aussehen hell/dunkel, 390/768/1280 px, alle Bereiche	-
@@ -177,6 +230,21 @@ A7	App	offen	0	Leistung und Offline: Buendel, Startzeit, PWA	-
 A8	App	offen	0	Texte der Oberflaeche: Rechtschreibung, Verstaendlichkeit, Hilfen	-
 V1	Neue Funktionen	offen	0	Nur Vorschlaege: 5 bis 8 Funktionen mit Nutzen, Aufwand, Skizze, Rang nach funktionen.md; nichts bauen	-
 K8	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben	-
+X01	Simulation	offen	0	3 Prüfungssimulationen Teil 1 komplett durchspielen wie ein mittlerer Prüfling: Zeit, Punkte, Mischung, Auswertung mit eigenem Urteil vergleichen	-
+X02	Simulation	offen	0	3 weitere mit schwachem und starkem Prüfling; Abbruch, Neuladen und Zeitablauf mittendrin	-
+X05	Bewertung	offen	0	Zahleneingaben aller Rechentypen: Komma, Punkt, Einheit, Leerzeichen, Rundung, Tausenderpunkt	-
+X06	Bewertung	offen	0	Netzplan, Gantt, Subnetz, Speicher und Nutzwert gegen eine eigene, unabhängig geschriebene Rechnung mit Zufallswerten prüfen	-
+X07	Lernweg	offen	0	4 Wochen Lernen simulieren (schwach, mittel, stark): Wiederholungen, liegengebliebene Themen, Anzeige der Prüfungsreife	-
+X11	App	offen	0	Robustheit: beschädigter, voller oder alter Lernstand, Import und Export, Offline mitten in der Prüfung, zwei offene Fenster	-
+X12	App	offen	0	Neuer Nutzer: die ersten 10 Minuten am Handy (390 px) und am PC durchgehen, Stolperstellen beheben	-
+X13	App	offen	0	Andere Browser: Hauptwege in Firefox und WebKit (Playwright), falls installierbar	-
+X14	Code	offen	0	neu/src: doppelter, toter und unnötig verwickelter Code; nur verhaltensgleiche Verbesserungen mit vorhandenen oder neuen Tests	-
+X15	Code	offen	0	Fehlende Tests: wichtige Wege in neu/src/kern ohne Test finden und Tests schreiben, die bei einem eingebauten Fehler rot werden	-
+X16	Code	offen	0	Überlebende Mutanten aus dem jüngsten Bericht lesen (nichts starten) und sinnvolle Tests ergänzen	-
+X17	Werkzeuge	offen	0	Laufzeit von check.sh und Tests messen, Zeitfresser finden, Beschleunigung ohne Verlust einer Prüfung	-
 R1	Regeln	offen	0	A171 Plan und Fallliste der Probe-Sammlung (20-50 echte Faelle aus BUILD_LOG und regeln/belege)	-
 R2	Regeln	offen	0	A170 Mutationswert des juengsten Nachtlaufs lesen (nichts starten, Issue nicht schliessen)	-
 R3	Regeln	offen	0	Regeln, Doku und Werkzeuge: Veraltetes, Widersprueche, tote Verweise; nur berichten	-
+X18	Werkzeuge	offen	0	tools/ und docs/: ungenutzte Skripte, tote Verweise, Doppeltes; nur Liste, nichts löschen	-
+PR1	Werkzeuge	offen	0	Automatische Pruefregeln aus lehren.md, je Regel Gegenprobe rot und gruen, Laufzeit messen	-
+KX5	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	-

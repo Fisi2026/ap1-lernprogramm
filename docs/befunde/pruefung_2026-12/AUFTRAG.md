@@ -14,7 +14,7 @@ Unklares kommt nach `offen.md`, dann weiter.
   wichtigen: geänderte Lösungen, neue und gelöschte Fragen, Uneiniges. Dafür muss die Spalte `Art` stimmen.
 - Opus prüft und schreibt, Sonnet prüft jeden Fund und jede Änderung gegen.
 - Das Wochenlimit darf ganz verbraucht werden: erst web.de, danach übernimmt gmail (regelt `lauf.py`).
-- Eine Handy-Nachricht am Tag. Sind alle Pakete fertig: zweiter Durchgang (Abschnitt 6).
+- Eine Handy-Nachricht am Tag. Sind alle Pakete fertig: Zweitprüfung und Schluss (Abschnitt 6).
 
 ## 2. Ablauf eines Laufs
 `D=docs/befunde/pruefung_2026-12`, `<konto>` steht im Startauftrag.
@@ -82,18 +82,19 @@ Einrichten: `npm ci` in Wurzel, `neu/` und `.tooling/`; `pip install -r tools/re
 `env -u CLAUDECODE -u AI_AGENT bash check.sh` im Hintergrund. Sollwerte (Zahl der Fragen je Typ usw.) nachziehen, wenn die Änderung gewollt ist;
 eine Prüfregel nie abschwächen, damit sie grün wird. Ergebnis und Commit in `funde/K<n>.md`. Bleibt Rot übrig, die Ursache nach `offen.md`.
 
-## 6. Wenn kein Paket offen ist
-Zuerst `BERICHT.md` schreiben (auch jedes Mal, wenn ein Kontroll-Paket fertig wird, damit nie ein Bericht fehlt): Zahlen je Thema, die wichtigsten Funde,
-was der Nutzer entscheiden muss, was ungeprüft blieb. Danach neue Zeilen an `stand.txt` hängen, je 15 IDs, Kennung `Z001` …: zuerst alle geänderten und neuen
-Fragen aus `aenderungen.txt`, dann Stufe 4 und 3, Rechenfragen und Freitext. Alle 20 Pakete ein `K`-Paket. Prüfer in Z sieht nur die Frage, nicht den alten Grund.
-Im zweiten Durchgang nur noch echte Fehler ändern (falsch, mehrdeutig, Lösung verraten, Bewertung lehnt Richtiges ab), nichts mehr umformulieren.
-Je Frage höchstens ein zweiter Durchgang; eine Frage, die schon in einem Z-Paket stand, kommt in kein weiteres.
-Ergebnis je Frage in `zweitpruefung.txt`: ID, `bestaetigt` / `berichtigt` / `uneinig`, Grund.
-
-**Dritte Phase:** Sind alle Z-Pakete fertig, den Inhalt von `phase3.txt` einmal an `stand.txt` hängen und abarbeiten. Dort gefundene neue oder
-geänderte Fragen bekommen danach noch ein Z-Paket.
-
-**Schluss:** Ist auch das fertig, `BERICHT.md` abschließen, eine leere Datei `SCHLUSS` anlegen und pushen. Danach beendet `lauf.py` jeden weiteren Lauf sofort.
+## 6. Zweitprüfung und Schluss (ganz am Ende, Nutzer-Entscheid 22.12.2026)
+`BERICHT.md` wird bei jedem Kontroll-Paket nachgezogen, damit nie ein Bericht fehlt.
+**Beginn:** wenn in `stand.txt` kein Paket mehr offen ist, spätestens aber am 25.12.2026 um 12:00 UTC. In diesem Fall offene Pakete auf `verschoben` setzen
+und im Bericht nennen: Geprüfte Änderungen sind wichtiger als weitere.
+1. **Z-Pakete** anhängen, je 15 IDs, Kennung `Z001` …: alle geänderten und neuen Fragen und Fälle aus `aenderungen.txt`, jede in ihrer letzten Fassung mit
+   allen Feldern, auch Tipp, Rechenweg und Punkteliste. Reihenfolge: Art `loesung` und `neu` zuerst, dann der Rest. Danach geänderte Kursabschnitte,
+   je Kursdatei ein Paket. Alle 20 Pakete ein `K`-Paket. Der Prüfer sieht nur die Frage, nicht den alten Grund.
+   Hier nur noch echte Fehler ändern (falsch, mehrdeutig, Lösung verraten, Bewertung lehnt Richtiges ab), nichts umformulieren. Jede Frage steht in
+   höchstens einem Z-Paket; wird dabei etwas geändert, prüft es ein anderer Subagent im selben Paket gegen.
+   Ergebnis je Frage in `zweitpruefung.txt`: ID, `bestaetigt` / `berichtigt` / `uneinig`, Grund.
+2. Sind alle Z fertig, den Inhalt von `schluss.txt` anhängen: dritter Blick auf geänderte Lösungen (DL1), Freigabeseite (FS1), letzter voller Prüflauf mit
+   Abschlussbericht (X19). Danach keine Frage mehr ändern; ändert DL1 noch etwas, vor FS1 gegenprüfen lassen.
+3. Eine leere Datei `SCHLUSS` anlegen und pushen. Danach beendet `lauf.py` jeden weiteren Lauf sofort.
 
 ## 7. Faire Bewertung offener Antworten (B, P; Nutzer-Auftrag 22.12.2026: „Bewertung zu streng“)
 Ziel: Eine sinngemäß richtige Antwort bekommt ihre Punkte, auch wenn das erwartete Schlagwort fehlt. Eine falsche bekommt sie weiterhin nicht.

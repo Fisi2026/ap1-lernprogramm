@@ -118,7 +118,7 @@ def main(a):
             print("\t".join(x))
             return 0
         setze(z)
-        print("KEIN PAKET OFFEN - weiter mit dem zweiten Durchgang (AUFTRAG.md Abschnitt 6)")
+        print("KEIN PAKET OFFEN - weiter mit AUFTRAG.md Abschnitt 6 (Zweitpruefung, dann schluss.txt)")
         return 0
     if len(a) == 3 and a[0] == "fertig":
         for x in z[1:]:
