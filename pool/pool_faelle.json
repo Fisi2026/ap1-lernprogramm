@@ -1848,5 +1848,312 @@
         "verweis": "Modul 07, Abschnitt 7.6 – Erfolgskontrolle und Nachschulung"
       }
     ]
+  },
+  {
+    "id": "FALL-14",
+    "modul": "M03",
+    "thema": "Arbeitsplätze ausstatten: Geräteklasse, Ergonomie, Energie",
+    "pruefungsteil": "AP1",
+    "titel": "Neue Geschäftsstelle – Arbeitsplätze passend ausstatten",
+    "szenario": "Die Hilders Reiseservice GmbH eröffnet eine Geschäftsstelle und lässt sich von Ihnen beraten. Am Empfang ist auf dem Tresen kaum Platz, Kabel sollen nicht zu sehen sein. Im Servicecenter arbeiten zwölf Personen mit denselben Programmen, die zentral auf einem vorhandenen Terminalserver laufen. Vier Beschäftigte beraten Kunden vor Ort und arbeiten auch unterwegs an Angeboten. Eine Person erstellt Kataloge und Videos mit rechenintensiver Software. Gearbeitet wird an 220 Tagen im Jahr je 8 Stunden, der Strompreis beträgt 0,35 € je kWh.",
+    "teilaufgaben": [
+      {
+        "typ": "zuordnung",
+        "schwierigkeit": 2,
+        "frage": "a) Ordnen Sie jedem Arbeitsbereich die Geräteklasse zu, die am besten passt.",
+        "paare": [
+          [
+            "Empfang",
+            "All-in-One-PC"
+          ],
+          [
+            "Servicecenter",
+            "Thin Client"
+          ],
+          [
+            "Beratung vor Ort",
+            "Notebook"
+          ],
+          [
+            "Kataloge und Videos",
+            "Desktop-PC mit starker Grafikkarte"
+          ]
+        ],
+        "extra": [
+          "Smartphone",
+          "Rack-Server"
+        ],
+        "erklaerungKurz": "Wenig Platz: All-in-One. Programme auf dem Terminalserver: Thin Client. Arbeiten unterwegs: Notebook. Rechenintensive Software: Desktop-PC mit starker Grafikkarte.",
+        "erklaerungLang": "Entscheidend ist, was der Arbeitsbereich verlangt.\n• Empfang: Beim All-in-One stecken Rechner und Bildschirm in einem Gehäuse, es bleiben wenige Kabel.\n• Servicecenter: Die Programme laufen zentral. Am Platz genügt ein Thin Client, der Bild und Eingaben überträgt.\n• Beratung vor Ort: Das Notebook hat Akku und Tastatur für die Arbeit an Angeboten. Ein Smartphone ist dafür zu klein.\n• Kataloge und Videos: Der Desktop-PC bietet die meiste Leistung für das Geld und lässt sich aufrüsten.\nMerke: Erst die Aufgabe klären, dann das Gerät wählen.",
+        "verweis": "Modul 04, Abschnitt 4.2 – Geräteklassen und Einsatzszenarien"
+      },
+      {
+        "typ": "mc",
+        "schwierigkeit": 3,
+        "frage": "b) Für das Servicecenter waren zuerst zwölf Desktop-PCs mit je 90 W Leistungsaufnahme geplant. Die stattdessen gewählten Geräte nehmen je 10 W auf. Wie viel Stromkosten spart das im Jahr am Arbeitsplatz? Monitore und Server bleiben außer Betracht.",
+        "optionen": [
+          "591,36 €",
+          "49,28 €",
+          "665,28 €",
+          "1.689,60 €"
+        ],
+        "loesungIndex": 0,
+        "distraktorErklaerungen": [
+          "",
+          "Das ist die Ersparnis eines einzigen Arbeitsplatzes. Es sind zwölf.",
+          "Das sind die Stromkosten der zwölf Desktop-PCs. Der Verbrauch der Thin Clients muss noch abgezogen werden.",
+          "1.689,6 ist die gesparte Energie in kWh. Sie muss noch mit 0,35 € je kWh multipliziert werden."
+        ],
+        "erklaerungKurz": "Unterschied je Platz: 80 W. Zwölf Plätze: 960 W. Im Jahr: 0,96 kW · 1.760 h = 1.689,6 kWh. Mal 0,35 € je kWh ergibt 591,36 €.",
+        "erklaerungLang": "Am schnellsten geht es über den Unterschied der Leistungsaufnahme.\n• Unterschied je Platz: 90 W − 10 W = 80 W.\n• Zwölf Plätze: 12 · 80 W = 960 W, das sind 0,96 kW.\n• Betriebszeit: 220 · 8 h = 1.760 h.\n• Gesparte Energie: 0,96 kW · 1.760 h = 1.689,6 kWh.\n• Gesparte Kosten: 1.689,6 kWh · 0,35 €/kWh = 591,36 €.\n• Vorsicht beim Ergebnis: Der Terminalserver braucht selbst Strom. Hier war er schon vorhanden.\nMerke: Watt durch 1.000 teilen, bevor mit Stunden und Preis gerechnet wird.",
+        "verweis": "Modul 03, Abschnitt 3.3 – Strom, Spannung, Leistung und Energiekosten"
+      },
+      {
+        "typ": "mehrfach",
+        "schwierigkeit": 3,
+        "frage": "c) Das Servicecenter hat eine Fensterfront. Welche Maßnahmen sind bei der Einrichtung der Bildschirmarbeitsplätze ergonomisch richtig? (Mehrere Antworten richtig)",
+        "optionen": [
+          "Bildschirme seitlich zum Fenster aufstellen, die Blickrichtung verläuft parallel zur Fensterfront",
+          "Einen Sehabstand von 50 bis 70 cm einrichten",
+          "Die Oberkante des Bildschirms auf Augenhöhe oder leicht darunter einstellen",
+          "Höhenverstellbare Tische beschaffen, damit die Haltung gewechselt werden kann",
+          "Bildschirme mit spiegelnder Oberfläche wählen, weil Farben darauf kräftiger wirken und Texte besser lesbar sind",
+          "Die Plätze mit dem Rücken zum Fenster anordnen"
+        ],
+        "loesungIndizes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "distraktorErklaerungen": [
+          "",
+          "",
+          "",
+          "",
+          "Spiegelungen blenden und ermüden die Augen. Verlangt ist eine entspiegelte Oberfläche.",
+          "Dann spiegelt sich das Fenster im Bildschirm. Richtig ist die seitliche Aufstellung."
+        ],
+        "erklaerungKurz": "Seitlich zum Fenster, 50 bis 70 cm Abstand, Oberkante höchstens auf Augenhöhe, höhenverstellbarer Tisch. Der Bildschirm muss entspiegelt sein.",
+        "erklaerungLang": "Grundlage ist die Arbeitsstättenverordnung, Anhang Nummer 6.\n• Fenster: Beim Blick zum Fenster blendet das Licht, mit dem Rücken zum Fenster spiegelt es sich im Bildschirm. Deshalb seitlich aufstellen.\n• Sehabstand: 50 bis 70 cm sind der übliche Richtwert.\n• Höhe: Der Blick geht leicht nach unten, das entlastet den Nacken.\n• Tisch: Der Wechsel zwischen Sitzen und Stehen entlastet den Rücken.\nMerke: Erst den Platz zum Licht ausrichten, dann Abstand und Höhe einstellen.",
+        "verweis": "Modul 03, Abschnitt 3.3 – Ergonomie am Bildschirmarbeitsplatz"
+      },
+      {
+        "typ": "mtf",
+        "schwierigkeit": 3,
+        "frage": "d) Eine Mitarbeiterin im Servicecenter ist schwerbehindert, ihre Sehschärfe ist stark herabgesetzt. Bewerten Sie die folgenden Aussagen zu ihrem Arbeitsplatz jeweils als wahr oder falsch.",
+        "aussagen": [
+          {
+            "text": "Der Arbeitgeber muss ihren Arbeitsplatz behinderungsgerecht einrichten, solange das zumutbar ist.",
+            "wahr": true
+          },
+          {
+            "text": "Vor dem Kauf eines Screenreaders wird geprüft, ob er mit den Programmen auf dem Terminalserver funktioniert.",
+            "wahr": true
+          },
+          {
+            "text": "Mit einem größeren Monitor ist der Arbeitsplatz in jedem Fall barrierefrei.",
+            "wahr": false
+          },
+          {
+            "text": "Bildschirmlupe und hoher Kontrast sind in gängigen Betriebssystemen bereits enthalten.",
+            "wahr": true
+          },
+          {
+            "text": "Rechtsgrundlage für ihren Arbeitsplatz ist die BITV, die für alle privaten Unternehmen gilt.",
+            "wahr": false
+          }
+        ],
+        "erklaerungKurz": "Grundlage ist § 164 Abs. 4 SGB IX, nicht die BITV. Hilfsmittel wirken nur, wenn Ausgabe, Eingabe und Software zusammenpassen.",
+        "erklaerungLang": "Geprüft wird die ganze Kette, nicht nur ein Gerät.\n• Pflicht des Arbeitgebers: § 164 Abs. 4 SGB IX verlangt eine behinderungsgerechte Einrichtung, begrenzt durch die Zumutbarkeit.\n• Screenreader: Er liest nur vor, was die Programme ihm liefern. Bei Programmen auf einem Terminalserver muss die Sprachausgabe auch am Thin Client ankommen.\n• Monitor: Er hilft, ersetzt aber weder Kontrast noch Vergrößerung noch passende Software.\n• BITV: Sie bindet öffentliche Stellen des Bundes und regelt deren Websites und Anwendungen.\nMerke: Zuerst die Person fragen, was sie braucht, dann testen und erst danach kaufen.",
+        "verweis": "Modul 03, Abschnitt 3.3 – Barrierefreier Zugriff"
+      },
+      {
+        "typ": "dropdown",
+        "schwierigkeit": 3,
+        "frage": "e) Der Rechner für Kataloge und Videos nimmt unter Last 200 W aus dem Stromnetz auf. Sein Netzteil hat dabei einen Wirkungsgrad von 90 %. An die Bauteile gehen ___, als Wärme verloren gehen ___. Achtet der Betrieb zusätzlich auf ein deutsches Umweltzeichen, sucht er nach dem Siegel ___.",
+        "luecken": [
+          {
+            "optionen": [
+              "180 W",
+              "190 W",
+              "200 W",
+              "222 W"
+            ],
+            "loesung": 0
+          },
+          {
+            "optionen": [
+              "10 W",
+              "20 W",
+              "22 W",
+              "90 W"
+            ],
+            "loesung": 1
+          },
+          {
+            "optionen": [
+              "80 PLUS",
+              "CE-Kennzeichnung",
+              "Blauer Engel",
+              "Energy Star"
+            ],
+            "loesung": 2
+          }
+        ],
+        "erklaerungKurz": "200 W · 0,90 = 180 W kommen an, 20 W werden zu Wärme. Das deutsche Umweltzeichen ist der Blaue Engel.",
+        "erklaerungLang": "Der Wirkungsgrad vergleicht, was ankommt, mit dem, was aus der Steckdose kommt.\n• Nutzbare Leistung: 200 W · 0,90 = 180 W.\n• Verlust: 200 W − 180 W = 20 W Wärme, die der Lüfter abführen muss.\n• Blauer Engel: deutsches Umweltzeichen, achtet auch auf Langlebigkeit.\n• 80 PLUS bewertet nur Netzteile, Energy Star den Stromverbrauch.\n• Die CE-Kennzeichnung ist kein Umweltzeichen. Der Hersteller erklärt damit, dass das Produkt den Vorschriften der EU entspricht.\n• Typischer Fehler: 200 W durch 0,90 zu teilen. Das wäre richtig, wenn 200 W die nutzbare Leistung wären.\nMerke: Aufnahme mal Wirkungsgrad ergibt die nutzbare Leistung.",
+        "verweis": "Modul 03, Abschnitt 3.3 – Gütesiegel für Energieeffizienz"
+      }
+    ]
+  },
+  {
+    "id": "FALL-15",
+    "modul": "M07",
+    "thema": "Nachkalkulation & Auftragsabschluss",
+    "pruefungsteil": "AP1",
+    "titel": "Auftrag abschließen – nachrechnen, auswerten und Folgeauftrag anbieten",
+    "szenario": "Ihr Systemhaus hat bei der Tanner Möbelwerke GmbH 24 Arbeitsplätze erneuert und abgenommen bekommen. Vereinbart war ein Festpreis von 5.400,00 € netto.\nGeplant: 40 Stunden Technik zu 80,00 €, 10 Stunden Projektleitung zu 110,00 €, Fahrtkosten 200,00 €.\nTatsächlich: 46 Stunden Technik, 9 Stunden Projektleitung zu denselben Stundensätzen, Fahrtkosten 280,00 €.\nSie bereiten die Abschlussbesprechung vor.",
+    "teilaufgaben": [
+      {
+        "typ": "dropdown",
+        "schwierigkeit": 3,
+        "frage": "a) Führen Sie die Nachkalkulation durch. Die tatsächlichen Kosten betragen ___. Sie weichen von den geplanten Kosten um ___ ab. Bezogen auf die geplanten Kosten sind das ___.",
+        "luecken": [
+          {
+            "optionen": [
+              "4.500,00 €",
+              "4.670,00 €",
+              "4.950,00 €",
+              "5.400,00 €"
+            ],
+            "loesung": 2
+          },
+          {
+            "optionen": [
+              "−450,00 €",
+              "+450,00 €",
+              "+900,00 €",
+              "+80,00 €"
+            ],
+            "loesung": 1
+          },
+          {
+            "optionen": [
+              "+9,1 %",
+              "+10,0 %",
+              "+110,0 %",
+              "+8,3 %"
+            ],
+            "loesung": 1
+          }
+        ],
+        "erklaerungKurz": "Geplant: 3.200 € + 1.100 € + 200 € = 4.500 €. Tatsächlich: 3.680 € + 990 € + 280 € = 4.950 €. Abweichung: +450 €, das sind 450 ÷ 4.500 = 10 %.",
+        "erklaerungLang": "Zuerst beide Summen bilden, dann vergleichen.\n• Geplant: 40 · 80,00 € = 3.200,00 €, dazu 10 · 110,00 € = 1.100,00 € und 200,00 € Fahrt, zusammen 4.500,00 €.\n• Tatsächlich: 46 · 80,00 € = 3.680,00 €, dazu 9 · 110,00 € = 990,00 € und 280,00 € Fahrt, zusammen 4.950,00 €.\n• Abweichung: 4.950,00 € − 4.500,00 € = +450,00 €.\n• In Prozent: 450,00 € ÷ 4.500,00 € · 100 = 10,0 %.\n• 110 % ist der Kostenerreichungsgrad (Ist ÷ Soll), nicht die Abweichung.\n• 9,1 % entsteht, wenn durch die tatsächlichen statt durch die geplanten Kosten geteilt wird.\nMerke: Die Abweichung bezieht sich auf den Plan.",
+        "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation"
+      },
+      {
+        "typ": "mc",
+        "schwierigkeit": 3,
+        "frage": "b) Welche Folge hat das Ergebnis der Nachkalkulation für den Gewinn aus diesem Auftrag?",
+        "optionen": [
+          "Der Gewinn sinkt von 900,00 € auf 450,00 €, der Preis steht fest.",
+          "Der Gewinn bleibt bei 900,00 €, denn der Kunde zahlt die Mehrkosten.",
+          "Aus dem Gewinn von 900,00 € wird ein Verlust von 450,00 €.",
+          "Der Gewinn steigt um 450,00 €, weil mehr Stunden geleistet wurden."
+        ],
+        "loesungIndex": 0,
+        "distraktorErklaerungen": [
+          "",
+          "Bei einem Festpreis zahlt der Kunde den vereinbarten Betrag. Mehrkosten trägt das Systemhaus.",
+          "5.400,00 € liegen noch über den tatsächlichen Kosten. Es bleibt also ein Gewinn.",
+          "Mehr Stunden bringen beim Festpreis nicht mehr Geld, sie kosten nur mehr."
+        ],
+        "erklaerungKurz": "Geplant: 5.400 € − 4.500 € = 900 €. Tatsächlich: 5.400 € − 4.950 € = 450 €. Der Gewinn halbiert sich.",
+        "erklaerungLang": "Beim Festpreis steht der Erlös fest, nur die Kosten bewegen sich.\n• Geplanter Gewinn: 5.400,00 € − 4.500,00 € = 900,00 €.\n• Tatsächlicher Gewinn: 5.400,00 € − 4.950,00 € = 450,00 €.\n• Schon 10 % höhere Kosten kosten hier die Hälfte des Gewinns.\n• Anders wäre es bei einer Abrechnung nach Aufwand: Dann würden die zusätzlichen Stunden bezahlt.\nMerke: Beim Festpreis trägt der Auftragnehmer das Risiko der Kalkulation.",
+        "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation"
+      },
+      {
+        "typ": "zuordnung",
+        "schwierigkeit": 3,
+        "frage": "c) In der Abschlussbesprechung sammeln Sie Beobachtungen. Ordnen Sie jeder Beobachtung die Maßnahme für den nächsten Auftrag zu.",
+        "paare": [
+          [
+            "An sechs Plätzen fehlten Netzwerkdosen, das kostete sechs Stunden.",
+            "Räume vor dem Angebot besichtigen"
+          ],
+          [
+            "Zwei Monitore fehlten im Wagen, eine zweite Fahrt war nötig.",
+            "Material vor der Abfahrt mit der Stückliste abgleichen"
+          ],
+          [
+            "Niemand beim Kunden konnte die Freigabe erteilen, ein halber Tag ging verloren.",
+            "Ansprechpartner und Vertretung vorab benennen lassen"
+          ],
+          [
+            "Mit einer Checkliste brauchte die Projektleitung eine Stunde weniger.",
+            "Als Vorlage für alle Aufträge übernehmen"
+          ]
+        ],
+        "extra": [
+          "Stundensatz der Technik senken",
+          "Abnahme künftig weglassen"
+        ],
+        "erklaerungKurz": "Zu jeder Beobachtung gehört die Ursache und daraus eine Maßnahme: Räume besichtigen, Material prüfen, Ansprechpartner klären und Bewährtes als Vorlage übernehmen.",
+        "erklaerungLang": "Lessons Learned hält fest, was sich beim nächsten Mal ändern soll, auch das Gute.\n• Fehlende Dosen: Eine Besichtigung vor dem Angebot hätte die Arbeit sichtbar gemacht, sie wäre im Preis enthalten gewesen.\n• Fehlende Monitore: Ein Abgleich mit der Stückliste dauert Minuten, eine zweite Fahrt kostet Stunden.\n• Fehlende Freigabe: Wer entscheiden darf und wer vertritt, wird vor dem Start geklärt.\n• Checkliste: Was Zeit spart, wird zum Standard.\n• Ein niedrigerer Stundensatz beseitigt keine dieser Ursachen.\nMerke: Beobachtung, Ursache, Maßnahme, verantwortliche Person.",
+        "verweis": "Modul 07, Abschnitt 7.7 – Lessons Learned"
+      },
+      {
+        "typ": "mc",
+        "schwierigkeit": 3,
+        "frage": "d) Der Kunde möchte sofort eine Erweiterung für 3.800,00 € beauftragen. Ihre Kollegin Frau Kern hat eine schriftliche Vollmacht, Aufträge bis 2.500,00 € anzunehmen. Die Geschäftsführung ist erst morgen erreichbar. Wie geht Frau Kern richtig vor?",
+        "optionen": [
+          "Das Angebot vorbereiten und morgen von der Geschäftsführung freigeben lassen",
+          "Den Auftrag annehmen und mit „ppa.“ unterschreiben, weil der Kunde nicht warten möchte",
+          "Den Auftrag in zwei Teile zu je 1.900,00 € aufteilen und beide sofort selbst annehmen",
+          "Den Auftrag mit „i. A.“ unterschreiben, denn damit entfällt die vereinbarte Wertgrenze"
+        ],
+        "loesungIndex": 0,
+        "distraktorErklaerungen": [
+          "",
+          "„ppa.“ steht für Prokura. Frau Kern hat keine und darf den Zusatz nicht verwenden.",
+          "Das Aufteilen umgeht die Wertgrenze. Sie gilt für den Auftrag als Ganzes.",
+          "„i. A.“ ändert nichts an der Vollmacht. Die Grenze von 2.500,00 € bleibt bestehen."
+        ],
+        "erklaerungKurz": "3.800,00 € liegen über der Grenze von 2.500,00 €. Frau Kern bereitet alles vor, die Geschäftsführung entscheidet.",
+        "erklaerungLang": "Eine Vollmacht hat Grenzen, und die gelten auch, wenn es eilt.\n• Artvollmacht mit Wertgrenze: Frau Kern darf Aufträge nur bis 2.500,00 € annehmen.\n• Richtiger Weg: Bedarf aufnehmen, Angebot vorbereiten, dem Kunden sagen, bis wann er Antwort bekommt, und die Freigabe einholen.\n• Unterschriften: „ppa.“ zeichnet nur, wer Prokura hat. „i. V.“ steht für eine Handlungsvollmacht, „i. A.“ für einen Auftrag ohne eigene Vollmacht.\n• Wer seine Grenze überschreitet, bringt den Betrieb und sich selbst in Schwierigkeiten.\nMerke: Dem Kunden einen Termin für die Antwort nennen, statt etwas zuzusagen, das man nicht darf.",
+        "verweis": "Modul 07, Abschnitt 7.4 – Handlungs- und Entscheidungsspielräume"
+      },
+      {
+        "typ": "mtf",
+        "schwierigkeit": 2,
+        "frage": "e) Der Kunde ist zufrieden und fragt nach weiteren Leistungen. Bewerten Sie die folgenden Aussagen jeweils als wahr oder falsch.",
+        "aussagen": [
+          {
+            "text": "Ein Wartungsvertrag für die neuen Arbeitsplätze ist ein Nachfolgeauftrag.",
+            "wahr": true
+          },
+          {
+            "text": "Bietet das Systemhaus zusätzlich eine Datensicherung an, ist das Cross-Selling.",
+            "wahr": true
+          },
+          {
+            "text": "Up-Selling bedeutet, dieselbe Leistung noch einmal teurer zu berechnen.",
+            "wahr": false
+          },
+          {
+            "text": "Für den Nachfolgeauftrag gelten die Preise des ersten Angebots automatisch weiter.",
+            "wahr": false
+          },
+          {
+            "text": "Mit Zustimmung des Kunden darf der Auftrag als Referenz genannt werden.",
+            "wahr": true
+          }
+        ],
+        "erklaerungKurz": "Nachfolgeaufträge entstehen aus Wartung, ergänzenden Leistungen (Cross-Selling) oder höherwertigen Varianten (Up-Selling). Jeder braucht ein eigenes Angebot.",
+        "erklaerungLang": "Nach einem guten Abschluss ist der Kunde offen für weitere Leistungen.\n• Wartungsvertrag: laufende Betreuung nach dem Auftrag, meist mit vereinbarten Reaktionszeiten.\n• Cross-Selling: eine andere, ergänzende Leistung, hier die Datensicherung.\n• Up-Selling: eine höherwertige Variante, zum Beispiel Geräte mit mehr Leistung.\n• Preise: Für jeden neuen Auftrag gibt es ein neues Angebot. Die Nachkalkulation hilft, es besser zu rechnen.\n• Referenz: Den Namen des Kunden nur mit seiner Zustimmung verwenden.\nMerke: Cross heißt etwas anderes dazu, Up heißt eine bessere Ausführung.",
+        "verweis": "Modul 07, Abschnitt 7.7 – Generierung von Nachfolgeaufträgen"
+      }
+    ]
   }
 ]
