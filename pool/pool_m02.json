@@ -230,7 +230,7 @@
       "Monitor B gewinnt: 7,5 − 7,1 = 0,4"
     ],
     "erklaerungKurz": "Je Monitor Punkte · Gewichtung summieren: A = 7,1, B = 7,5. Monitor B gewinnt mit 0,4 Punkten.",
-    "erklaerungLang": "Nutzwertanalyse: je Kriterium Punkte · Gewichtung, die Summe ist der Gesamtnutzwert; der höhere Wert gewinnt.\n• Monitor A: 7 · 0,30 + 8 · 0,40 + 6 · 0,30 = 2,1 + 3,2 + 1,8 = 7,1\n• Monitor B: 9 · 0,30 + 6 · 0,40 + 8 · 0,30 = 2,7 + 2,4 + 2,4 = 7,5\n• Monitor B gewinnt: 7,5 − 7,1 = 0,4\nMerke: Die Gewichtungen ergeben zusammen 100 % (30 + 40 + 30); das Ergebnis ist nur so gut wie Gewichtung und Bewertung.",
+    "erklaerungLang": "Nutzwertanalyse: je Kriterium Punkte · Gewichtung, die Summe ist der Gesamtnutzwert; der höhere Wert gewinnt.\n• Monitor A: 7 · 0,30 + 8 · 0,40 + 6 · 0,30 = 2,1 + 3,2 + 1,8 = 7,1\n• Monitor B: 9 · 0,30 + 6 · 0,40 + 8 · 0,30 = 2,7 + 2,4 + 2,4 = 7,5\n• Monitor B gewinnt: 7,5 − 7,1 = 0,4\n• Typischer Fehler: Wer die Punkte ohne Gewichtung addiert, erhält 21 zu 23 und damit 2 statt 0,4 Punkte Vorsprung.\nMerke: Die Gewichtungen ergeben zusammen 100 % (30 + 40 + 30); das Ergebnis ist nur so gut wie Gewichtung und Bewertung.",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
     "wissenspunkt": {
       "id": "M02-nutzwert-rechnen",
@@ -1543,13 +1543,13 @@
       "folge": "bar+45"
     },
     "musterweg": [
-      "10 · 180 € = 1.800 €",
-      "1.800 € · 0,85 = 1.530 € (Rabatt 15 %: 270 €)",
-      "1.530 € · 0,97 = 1.484,10 € (Skonto 3 %: 45,90 €)",
-      "1.484,10 € + 45 € = 1.529,10 €"
+      "Listenpreis gesamt: 10 · 180 € = 1.800 €",
+      "Zieleinkaufspreis: 1.800 € · 0,85 = 1.530 € (Rabatt 15 %: 270 €)",
+      "Bareinkaufspreis: 1.530 € · 0,97 = 1.484,10 € (Skonto 3 %: 45,90 €)",
+      "Bezugspreis: 1.484,10 € + 45 € = 1.529,10 €"
     ],
     "erklaerungKurz": "Rabatt und Skonto werden nacheinander abgezogen, die Lieferkosten kommen zum Schluss dazu: 1.529,10 €.",
-    "erklaerungLang": "Bezugskalkulation: Listenpreis − Rabatt = Zieleinkaufspreis, − Skonto = Bareinkaufspreis, + Bezugskosten = Bezugspreis.\n• 10 · 180 € = 1.800 €\n• 1.800 € · 0,85 = 1.530 € (Rabatt 15 %: 270 €)\n• 1.530 € · 0,97 = 1.484,10 € (Skonto 3 %: 45,90 €)\n• 1.484,10 € + 45 € = 1.529,10 €\nMerke: Rabatt und Skonto werden kaskadiert abgezogen (nicht 15 % + 3 % addiert); Bezugskosten zählen erst am Ende.",
+    "erklaerungLang": "Bezugskalkulation: Listenpreis − Rabatt = Zieleinkaufspreis, − Skonto = Bareinkaufspreis, + Bezugskosten = Bezugspreis.\n• Listenpreis gesamt: 10 · 180 € = 1.800 €\n• Zieleinkaufspreis: 1.800 € · 0,85 = 1.530 € (Rabatt 15 %: 270 €)\n• Bareinkaufspreis: 1.530 € · 0,97 = 1.484,10 € (Skonto 3 %: 45,90 €)\n• Bezugspreis: 1.484,10 € + 45 € = 1.529,10 €\n• Typischer Fehler: Wer 15 % und 3 % zu 18 % zusammenzählt, erhält 1.521 € statt 1.529,10 €.\nMerke: Rabatt und Skonto werden kaskadiert abgezogen (nicht 15 % + 3 % addiert); Bezugskosten zählen erst am Ende.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
@@ -4173,7 +4173,7 @@
       }
     ],
     "erklaerungKurz": "A = 7,15; B = 7,60; B gewinnt mit 0,45 Punkten Vorsprung.",
-    "erklaerungLang": "So rechnest du den Nutzwert = Summe(Punkte × Gewichtung):\n• A: 7 × 0,35 + 8 × 0,40 + 6 × 0,25 = 2,45 + 3,20 + 1,50 = 7,15.\n• B: 8 × 0,35 + 7 × 0,40 + 8 × 0,25 = 2,80 + 2,80 + 2,00 = 7,60.\n• Vorsprung: B − A = 7,60 − 7,15 = 0,45 Punkte.\nMerke: Dienstleister B gewinnt.",
+    "erklaerungLang": "So rechnest du den Nutzwert = Summe(Punkte × Gewichtung):\n• A: 7 × 0,35 + 8 × 0,40 + 6 × 0,25 = 2,45 + 3,20 + 1,50 = 7,15.\n• B: 8 × 0,35 + 7 × 0,40 + 8 × 0,25 = 2,80 + 2,80 + 2,00 = 7,60.\n• Vorsprung: B − A = 7,60 − 7,15 = 0,45 Punkte.\n• Typischer Fehler: Wer die Punkte ohne Gewichtung addiert, erhält 21 zu 23 und damit 2 statt 0,45 Punkte Vorsprung.\nMerke: Erst gewichten, dann addieren; der höhere Nutzwert gewinnt.",
     "verweis": "Modul 02, Abschnitt 2.5 Nutzwertanalyse durchführen",
     "varianten": [
       {
@@ -4213,13 +4213,25 @@
               "Dienstleister B mit 0,60 Punkten",
               "B mit 0,60",
               "B mit 0,60 Punkten",
-              "Dienstleister B mit 0,60"
+              "Dienstleister B mit 0,60",
+              "Dienstleister B, 0,6",
+              "Dienstleister B, 0,6 Punkte",
+              "B, 0,6",
+              "B, 0,6 Punkte",
+              "Dienstleister B 0,6",
+              "Dienstleister B 0,6 Punkte",
+              "B 0,6",
+              "B 0,6 Punkte",
+              "B mit 0,6",
+              "B mit 0,6 Punkten",
+              "Dienstleister B mit 0,6",
+              "Dienstleister B mit 0,6 Punkten"
             ],
             "einheit": ""
           }
         ],
         "erklaerungKurz": "A = 7,20; B = 7,80; B gewinnt mit 0,60 Punkten Vorsprung.",
-        "erklaerungLang": "Nutzwert = Summe(Punkte × Gewichtung). A: 6 × 0,30 + 8 × 0,50 + 7 × 0,20 = 1,80 + 4 + 1,40 = 7,20. B: 9 × 0,30 + 7 × 0,50 + 8 × 0,20 = 2,70 + 3,50 + 1,60 = 7,80. Vorsprung B − A = 7,80 − 7,20 = 0,60 Punkte. Dienstleister B gewinnt."
+        "erklaerungLang": "Nutzwert = Summe aus Punkte × Gewichtung.\n• A: 6 × 0,30 + 8 × 0,50 + 7 × 0,20 = 1,80 + 4,00 + 1,40 = 7,20.\n• B: 9 × 0,30 + 7 × 0,50 + 8 × 0,20 = 2,70 + 3,50 + 1,60 = 7,80.\n• Vorsprung: B − A = 7,80 − 7,20 = 0,60 Punkte.\n• Typischer Fehler: Wer die Punkte ohne Gewichtung addiert, erhält 21 zu 24 und damit 3 statt 0,60 Punkte Vorsprung.\nMerke: Erst gewichten, dann addieren; der höhere Nutzwert gewinnt."
       },
       {
         "frage": "Die Sonnenmoser Seniorenresidenz GmbH wählt zwischen zwei IT-Dienstleistern. Bewertungskriterien: Kosten (Gewichtung 40%), Verfügbarkeit (Gewichtung 35%), Support-Qualität (Gewichtung 25%). Dienstleister A: Kosten 7 Punkte, Verfügbarkeit 6 Punkte, Support 8 Punkte. Dienstleister B: Kosten 8 Punkte, Verfügbarkeit 7 Punkte, Support 7 Punkte. Führe die Nutzwertanalyse durch und bestimme den Gewinner.",
@@ -4258,13 +4270,25 @@
               "Dienstleister B mit 0,50 Punkten",
               "B mit 0,50",
               "B mit 0,50 Punkten",
-              "Dienstleister B mit 0,50"
+              "Dienstleister B mit 0,50",
+              "Dienstleister B, 0,5",
+              "Dienstleister B, 0,5 Punkte",
+              "B, 0,5",
+              "B, 0,5 Punkte",
+              "Dienstleister B 0,5",
+              "Dienstleister B 0,5 Punkte",
+              "B 0,5",
+              "B 0,5 Punkte",
+              "B mit 0,5",
+              "B mit 0,5 Punkten",
+              "Dienstleister B mit 0,5",
+              "Dienstleister B mit 0,5 Punkten"
             ],
             "einheit": ""
           }
         ],
         "erklaerungKurz": "A = 6,90; B = 7,40; B gewinnt mit 0,50 Punkten Vorsprung.",
-        "erklaerungLang": "Nutzwert = Summe(Punkte × Gewichtung). A: 7 × 0,40 + 6 × 0,35 + 8 × 0,25 = 2,80 + 2,10 + 2 = 6,90. B: 8 × 0,40 + 7 × 0,35 + 7 × 0,25 = 3,20 + 2,45 + 1,75 = 7,40. Vorsprung B − A = 7,40 − 6,90 = 0,50 Punkte. Dienstleister B gewinnt."
+        "erklaerungLang": "Nutzwert = Summe aus Punkte × Gewichtung.\n• A: 7 × 0,40 + 6 × 0,35 + 8 × 0,25 = 2,80 + 2,10 + 2,00 = 6,90.\n• B: 8 × 0,40 + 7 × 0,35 + 7 × 0,25 = 3,20 + 2,45 + 1,75 = 7,40.\n• Vorsprung: B − A = 7,40 − 6,90 = 0,50 Punkte.\n• Typischer Fehler: Wer die Punkte ohne Gewichtung addiert, erhält 21 zu 22 und damit 1 statt 0,50 Punkte Vorsprung.\nMerke: Erst gewichten, dann addieren; der höhere Nutzwert gewinnt."
       }
     ],
     "wissenspunkt": {
@@ -4780,7 +4804,7 @@
       ]
     ],
     "erklaerungKurz": "Teilnutzwert = Punkte × Gewichtung: 8×0,30=2,4; 7×0,50=3,5; 6×0,20=1,2. Gesamtnutzwert = 2,4+3,5+1,2 = 7,1.",
-    "erklaerungLang": "In der Nutzwertanalyse wird jedes Kriterium mit seiner Gewichtung multipliziert.\n• Preis: 8 × 0,30 = 2,4.\n• Leistung: 7 × 0,50 = 3,5.\n• Service: 6 × 0,20 = 1,2.\n• Gesamtnutzwert = Summe der Teilnutzwerte = 7,1.\nMerke: Die Gewichtungen ergeben in Summe 1,00 (100 %); die höchste Gesamtsumme gewinnt.",
+    "erklaerungLang": "In der Nutzwertanalyse wird jedes Kriterium mit seiner Gewichtung multipliziert.\n• Preis: 8 × 0,30 = 2,4.\n• Leistung: 7 × 0,50 = 3,5.\n• Service: 6 × 0,20 = 1,2.\n• Gesamtnutzwert = Summe der Teilnutzwerte = 7,1.\n• Typischer Fehler: Wer die Punkte ohne Gewichtung addiert, erhält 21 statt 7,1.\nMerke: Die Gewichtungen ergeben in Summe 1,00 (100 %); die höchste Gesamtsumme gewinnt.",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
     "wissenspunkt": {
       "id": "M02-nutzwert-rechnen",
@@ -4882,7 +4906,7 @@
       ]
     ],
     "erklaerungKurz": "Rabatt = 15 % von 2.000 = 300 → Ziel 1.700. Skonto = 2 % von 1.700 = 34 → bar 1.666. + Bezugskosten 84 = Bezugspreis 1.750.",
-    "erklaerungLang": "Die Bezugskalkulation führt vom Listeneinkaufspreis zum Bezugspreis.\n• Lieferrabatt: 2.000 × 15 % = 300 → Zieleinkaufspreis 1.700.\n• Skonto vom Zieleinkaufspreis: 1.700 × 2 % = 34 → Bareinkaufspreis 1.666.\n• Bezugskosten (Fracht, Verpackung): 1.666 + 84 = 1.750 EUR.\nMerke: Rabatt und Skonto immer nacheinander vom jeweils reduzierten Wert abziehen.",
+    "erklaerungLang": "Die Bezugskalkulation führt vom Listeneinkaufspreis zum Bezugspreis.\n• Lieferrabatt: 2.000 × 15 % = 300 → Zieleinkaufspreis 1.700.\n• Skonto vom Zieleinkaufspreis: 1.700 × 2 % = 34 → Bareinkaufspreis 1.666.\n• Bezugskosten (Fracht, Verpackung): 1.666 + 84 = 1.750 EUR.\n• Typischer Fehler: Wer das Skonto vom Listenpreis rechnet, zieht 40 EUR statt 34 EUR ab und erhält 1.744 statt 1.750 EUR.\nMerke: Rabatt und Skonto immer nacheinander vom jeweils reduzierten Wert abziehen.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation (Rabatt, Skonto, Bezugskosten)",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
@@ -4949,7 +4973,7 @@
       ]
     ],
     "erklaerungKurz": "Skonto = 3 % von 5.000 = 150. Zahlbetrag = 5.000 − 150 = 4.850 EUR.",
-    "erklaerungLang": "Skonto ist ein Preisnachlass für schnelle Zahlung.\n• Skontobetrag = Rechnungsbetrag × Skontosatz = 5.000 × 3 % = 150 EUR.\n• Zahlbetrag = Rechnungsbetrag − Skontobetrag = 5.000 − 150 = 4.850 EUR.\nMerke: Skonto lohnt sich fast immer – der auf das Jahr hochgerechnete Zinsvorteil ist sehr hoch.",
+    "erklaerungLang": "Skonto ist ein Preisnachlass für schnelle Zahlung.\n• Skontobetrag = Rechnungsbetrag × Skontosatz = 5.000 × 3 % = 150 EUR.\n• Zahlbetrag = Rechnungsbetrag − Skontobetrag = 5.000 − 150 = 4.850 EUR.\n• Typischer Fehler: Wer 3 % als 0,3 statt 0,03 rechnet, erhält 1.500 statt 150 EUR Skonto.\nMerke: Skonto lohnt sich fast immer – der auf das Jahr hochgerechnete Zinsvorteil ist sehr hoch.",
     "verweis": "Modul 02, Abschnitt 2.1 – Skontobetrag und Zahlbetrag",
     "wissenspunkt": {
       "id": "M02-skonto",
@@ -5047,7 +5071,7 @@
       ]
     ],
     "erklaerungKurz": "8×0,40=3,2; 6×0,35=2,1; 9×0,25=2,25; Gesamtnutzwert = 7,55.",
-    "erklaerungLang": "Gewichteter Wert = Bewertung × Gewichtung.\n• Bedienbarkeit: 8 × 0,40 = 3,2.\n• Funktionsumfang: 6 × 0,35 = 2,1.\n• Wartbarkeit: 9 × 0,25 = 2,25.\n• Gesamtnutzwert = 3,2 + 2,1 + 2,25 = 7,55.\nMerke: Die Gewichtungen ergeben 1,00 (100 %); das Werkzeug mit dem höchsten Gesamtnutzwert gewinnt.",
+    "erklaerungLang": "Gewichteter Wert = Bewertung × Gewichtung.\n• Bedienbarkeit: 8 × 0,40 = 3,2.\n• Funktionsumfang: 6 × 0,35 = 2,1.\n• Wartbarkeit: 9 × 0,25 = 2,25.\n• Gesamtnutzwert = 3,2 + 2,1 + 2,25 = 7,55.\n• Typischer Fehler: Wer die Bewertungen ohne Gewichtung addiert, erhält 23 statt 7,55.\nMerke: Die Gewichtungen ergeben 1,00 (100 %); das Werkzeug mit dem höchsten Gesamtnutzwert gewinnt.",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse (Werkzeugauswahl)",
     "wissenspunkt": {
       "id": "M02-nutzwert-rechnen",
@@ -5124,7 +5148,7 @@
       ]
     ],
     "erklaerungKurz": "Bezugspreis/Stück = 1.750 ÷ 250 = 7,00. + 20 % Aufschlag: 7,00 × 1,20 = 8,40 EUR.",
-    "erklaerungLang": "Vom Bezugspreis zum Verkaufspreis je Stück.\n• Bezugspreis je Stück = Gesamt-Bezugspreis ÷ Bestellmenge = 1.750 ÷ 250 = 7,00 EUR.\n• Verkaufspreis mit Gewinn-/Handlungskostenaufschlag: 7,00 × (1 + 20 %) = 7,00 × 1,20 = 8,40 EUR netto.\nMerke: Auf den Nettopreis kommt im Verkauf noch die Umsatzsteuer.",
+    "erklaerungLang": "Vom Bezugspreis zum Verkaufspreis je Stück.\n• Bezugspreis je Stück = Gesamt-Bezugspreis ÷ Bestellmenge = 1.750 ÷ 250 = 7,00 EUR.\n• Verkaufspreis mit Gewinn-/Handlungskostenaufschlag: 7,00 × (1 + 20 %) = 7,00 × 1,20 = 8,40 EUR netto.\n• Typischer Fehler: Wer 7,00 durch 0,80 teilt, rechnet 20 % vom Verkaufspreis und erhält 8,75 statt 8,40 EUR.\nMerke: Auf den Nettopreis kommt im Verkauf noch die Umsatzsteuer.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugspreis je Stück und Verkaufspreis",
     "wissenspunkt": {
       "id": "M02-verkaufspreis",
@@ -5227,7 +5251,7 @@
       ]
     ],
     "erklaerungKurz": "Vom Listeneinkaufspreis werden Rabatt und Skonto nacheinander abgezogen; anschließend werden die Bezugskosten addiert, um den Bezugspreis zu erhalten.",
-    "erklaerungLang": "Bezugspreis in drei Stufen.\n• Rabatt: 5.000,00 × 20 % = 1.000,00 → Zieleinkaufspreis = 5.000,00 − 1.000,00 = 4.000,00 EUR.\n• Skonto: 4.000,00 × 2 % = 80,00 → Bareinkaufspreis = 4.000,00 − 80,00 = 3.920,00 EUR.\n• Bezugspreis = Bareinkaufspreis + Bezugskosten = 3.920,00 + 120,00 = 4.040,00 EUR.\nMerke: Rabatt, dann Skonto, dann Bezugskosten – in dieser Reihenfolge.",
+    "erklaerungLang": "Bezugspreis in drei Stufen.\n• Rabatt: 5.000,00 × 20 % = 1.000,00 → Zieleinkaufspreis = 5.000,00 − 1.000,00 = 4.000,00 EUR.\n• Skonto: 4.000,00 × 2 % = 80,00 → Bareinkaufspreis = 4.000,00 − 80,00 = 3.920,00 EUR.\n• Bezugspreis = Bareinkaufspreis + Bezugskosten = 3.920,00 + 120,00 = 4.040,00 EUR.\n• Typischer Fehler: Wer das Skonto vom Listenpreis rechnet, zieht 100 statt 80 EUR ab und erhält 4.020 statt 4.040 EUR.\nMerke: Rabatt, dann Skonto, dann Bezugskosten – in dieser Reihenfolge.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
@@ -5310,7 +5334,7 @@
       ]
     ],
     "erklaerungKurz": "Auf den Bezugspreis wird zunächst der Gewinnzuschlag aufgeschlagen; auf den so entstandenen Nettoverkaufspreis wird abschließend die Umsatzsteuer aufgeschlagen.",
-    "erklaerungLang": "Vom Nettoverkaufspreis zum Bruttopreis.\n• Gewinnzuschlag = 4.000,00 × 25 % = 1.000,00 → Nettoverkaufspreis = 4.000,00 + 1.000,00 = 5.000,00 EUR.\n• Umsatzsteuer = 5.000,00 × 19 % = 950,00 → Bruttoverkaufspreis = 5.000,00 + 950,00 = 5.950,00 EUR.\nMerke: Erst den Gewinn aufschlagen (netto), dann 19 % USt für den Bruttopreis.",
+    "erklaerungLang": "Vom Nettoverkaufspreis zum Bruttopreis.\n• Gewinnzuschlag = 4.000,00 × 25 % = 1.000,00 → Nettoverkaufspreis = 4.000,00 + 1.000,00 = 5.000,00 EUR.\n• Umsatzsteuer = 5.000,00 × 19 % = 950,00 → Bruttoverkaufspreis = 5.000,00 + 950,00 = 5.950,00 EUR.\n• Typischer Fehler: Wer 25 % und 19 % zu 44 % zusammenzählt, erhält 5.760 statt 5.950 EUR.\nMerke: Erst den Gewinn aufschlagen (netto), dann 19 % USt für den Bruttopreis.",
     "verweis": "Modul 02, Abschnitt 2.1 – Verkaufspreiskalkulation: Gewinnzuschlag und Umsatzsteuer",
     "wissenspunkt": {
       "id": "M02-verkaufspreis",
@@ -5428,7 +5452,7 @@
       ]
     ],
     "erklaerungKurz": "Jedes Kriterium wird mit Gewicht × Punkte bewertet; die gewichteten Punkte und die Gewichte werden anschließend summiert.",
-    "erklaerungLang": "Gewichtete Punkte je Kriterium (Gewicht × Punkte):\n• Anschaffungskosten: 3 × 4 = 12.\n• Leistung: 4 × 3 = 12.\n• Wartungsfreundlichkeit: 2 × 5 = 10.\n• Energieeffizienz: 1 × 4 = 4.\n• Summe Gewichte = 3 + 4 + 2 + 1 = 10; Summe gewichtete Punkte = 12 + 12 + 10 + 4 = 38.\nMerke: Erst je Kriterium multiplizieren, dann alles aufsummieren.",
+    "erklaerungLang": "Gewichtete Punkte je Kriterium (Gewicht × Punkte):\n• Anschaffungskosten: 3 × 4 = 12.\n• Leistung: 4 × 3 = 12.\n• Wartungsfreundlichkeit: 2 × 5 = 10.\n• Energieeffizienz: 1 × 4 = 4.\n• Summe Gewichte = 3 + 4 + 2 + 1 = 10; Summe gewichtete Punkte = 12 + 12 + 10 + 4 = 38.\n• Typischer Fehler: Wer nur die Punkte addiert, erhält 16 statt 38. Die Gewichte fehlen dann.\nMerke: Erst je Kriterium multiplizieren, dann alles aufsummieren.",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
     "wissenspunkt": {
       "id": "M02-nutzwert-rechnen",
@@ -5549,7 +5573,7 @@
       ]
     ],
     "erklaerungKurz": "Jeder Punktwert wird mit der zugehörigen Gewichtung (als Dezimalzahl) multipliziert; die Summe der gewichteten Werte ergibt den Gesamtnutzwert.",
-    "erklaerungLang": "Gewichteter Wert = Gewichtung × Punkte.\n• Benutzerfreundlichkeit: 0,30 × 8 = 2,40.\n• Kosten: 0,25 × 6 = 1,50.\n• Support: 0,20 × 9 = 1,80.\n• Funktionsumfang: 0,25 × 7 = 1,75.\n• Summe = 2,40 + 1,50 + 1,80 + 1,75 = 7,45.\nMerke: Die Summe der gewichteten Werte ist der Gesamtnutzwert.",
+    "erklaerungLang": "Gewichteter Wert = Gewichtung × Punkte.\n• Benutzerfreundlichkeit: 0,30 × 8 = 2,40.\n• Kosten: 0,25 × 6 = 1,50.\n• Support: 0,20 × 9 = 1,80.\n• Funktionsumfang: 0,25 × 7 = 1,75.\n• Summe = 2,40 + 1,50 + 1,80 + 1,75 = 7,45.\n• Typischer Fehler: Wer die Punkte ohne Gewichtung addiert, erhält 30 statt 7,45.\nMerke: Die Summe der gewichteten Werte ist der Gesamtnutzwert.",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
     "wissenspunkt": {
       "id": "M02-nutzwert-rechnen",
@@ -6012,7 +6036,7 @@
       "B gewinnt: 7,6 − 6,85 = 0,75"
     ],
     "erklaerungKurz": "A erreicht 6,85, B 7,6 Punkte – B gewinnt mit 0,75 Punkten Vorsprung.",
-    "erklaerungLang": "Nutzwertanalyse: Punkte · Gewichtung je Kriterium, summiert zum Gesamtnutzwert.\n• A: 8 · 0,30 + 6 · 0,45 + 7 · 0,25 = 2,4 + 2,7 + 1,75 = 6,85\n• B: 6 · 0,30 + 9 · 0,45 + 7 · 0,25 = 1,8 + 4,05 + 1,75 = 7,6\n• B gewinnt: 7,6 − 6,85 = 0,75\nMerke: Der höchste Gesamtnutzwert gewinnt; die Gewichtungen müssen zusammen 100 % ergeben (30 + 45 + 25).",
+    "erklaerungLang": "Nutzwertanalyse: Punkte · Gewichtung je Kriterium, summiert zum Gesamtnutzwert.\n• A: 8 · 0,30 + 6 · 0,45 + 7 · 0,25 = 2,4 + 2,7 + 1,75 = 6,85\n• B: 6 · 0,30 + 9 · 0,45 + 7 · 0,25 = 1,8 + 4,05 + 1,75 = 7,6\n• B gewinnt: 7,6 − 6,85 = 0,75\n• Typischer Fehler: Wer die Punkte ohne Gewichtung addiert, erhält 21 zu 22 und damit 1 statt 0,75 Punkte Vorsprung.\nMerke: Der höchste Gesamtnutzwert gewinnt; die Gewichtungen müssen zusammen 100 % ergeben (30 + 45 + 25).",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
     "wissenspunkt": {
       "id": "M02-nutzwert-rechnen",
@@ -6077,7 +6101,7 @@
       "Unterschied: 5.324,40 € − 5.265,92 € = 58,48 € (B ist günstiger)"
     ],
     "erklaerungKurz": "A 5.324,40 €, B 5.265,92 € – B ist um 58,48 € günstiger.",
-    "erklaerungLang": "Verglichen wird der Bezugspreis: Listenpreis − Rabatt − Skonto + Bezugskosten.\n• A: 6.000 € · 0,88 = 5.280 €; · 0,98 = 5.174,40 €\n• B: 5.800 € · 0,92 = 5.336 €; · 0,97 = 5.175,92 €\n• Bezugspreis A: 5.174,40 € + 150 € = 5.324,40 €\n• Bezugspreis B: 5.175,92 € + 90 € = 5.265,92 €\n• Unterschied: 5.324,40 € − 5.265,92 € = 58,48 € (B ist günstiger)\nMerke: Je Angebot alle Stufen rechnen; die Reihenfolge Rabatt, Skonto, Fracht ist festgelegt.",
+    "erklaerungLang": "Verglichen wird der Bezugspreis: Listenpreis − Rabatt − Skonto + Bezugskosten.\n• A: 6.000 € · 0,88 = 5.280 €; · 0,98 = 5.174,40 €\n• B: 5.800 € · 0,92 = 5.336 €; · 0,97 = 5.175,92 €\n• Bezugspreis A: 5.174,40 € + 150 € = 5.324,40 €\n• Bezugspreis B: 5.175,92 € + 90 € = 5.265,92 €\n• Unterschied: 5.324,40 € − 5.265,92 € = 58,48 € (B ist günstiger)\n• Typischer Fehler: Wer die Fracht vergisst, hält A für 1,52 € günstiger und wählt das falsche Angebot.\nMerke: Je Angebot alle Stufen rechnen; die Reihenfolge Rabatt, Skonto, Fracht ist festgelegt.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
@@ -6122,12 +6146,12 @@
       "folge": "bar+240"
     },
     "musterweg": [
-      "12.500 € · 0,88 = 11.000 €",
-      "11.000 € · 0,98 = 10.780 €",
-      "10.780 € + 240 € = 11.020 €"
+      "Zieleinkaufspreis (Rabatt 12 %): 12.500 € · 0,88 = 11.000 €",
+      "Bareinkaufspreis (Skonto 2 %): 11.000 € · 0,98 = 10.780 €",
+      "Bezugspreis: 10.780 € + 240 € = 11.020 €"
     ],
     "erklaerungKurz": "Zielpreis 11.000 €, Barpreis 10.780 €, Bezugspreis 11.020 €.",
-    "erklaerungLang": "Bezugskalkulation: Liste − Rabatt = Ziel, − Skonto = Bar, + Bezugskosten = Bezugspreis.\n• 12.500 € · 0,88 = 11.000 €\n• 11.000 € · 0,98 = 10.780 €\n• 10.780 € + 240 € = 11.020 €\nMerke: Die Bezugskosten (Fracht, Versicherung) werden erst nach dem Skonto addiert.",
+    "erklaerungLang": "Bezugskalkulation: Liste − Rabatt = Ziel, − Skonto = Bar, + Bezugskosten = Bezugspreis.\n• Zieleinkaufspreis (Rabatt 12 %): 12.500 € · 0,88 = 11.000 €\n• Bareinkaufspreis (Skonto 2 %): 11.000 € · 0,98 = 10.780 €\n• Bezugspreis: 10.780 € + 240 € = 11.020 €\n• Typischer Fehler: Wer 12 % und 2 % zu 14 % zusammenzählt, erhält 10.990 € statt 11.020 €.\nMerke: Die Bezugskosten (Fracht, Versicherung) werden erst nach dem Skonto addiert.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
@@ -6172,12 +6196,12 @@
       "folge": "bar+80"
     },
     "musterweg": [
-      "2.400 € · 0,85 = 2.040 €",
-      "2.040 € · 0,97 = 1.978,80 €",
-      "1.978,80 € + 80 € = 2.058,80 €"
+      "Zieleinkaufspreis (Rabatt 15 %): 2.400 € · 0,85 = 2.040 €",
+      "Bareinkaufspreis (Skonto 3 %): 2.040 € · 0,97 = 1.978,80 €",
+      "Bezugspreis: 1.978,80 € + 80 € = 2.058,80 €"
     ],
     "erklaerungKurz": "2.040 € nach Rabatt, 1.978,80 € nach Skonto, mit Bezugskosten 2.058,80 €.",
-    "erklaerungLang": "Der Bezugspreis (Einstandspreis) ist der tatsächliche Preis frei Lager.\n• 2.400 € · 0,85 = 2.040 €\n• 2.040 € · 0,97 = 1.978,80 €\n• 1.978,80 € + 80 € = 2.058,80 €\nMerke: Rabatt vor Skonto, Bezugskosten zum Schluss – nicht alles vom Listenpreis abziehen.",
+    "erklaerungLang": "Der Bezugspreis (Einstandspreis) ist der tatsächliche Preis frei Lager.\n• Zieleinkaufspreis (Rabatt 15 %): 2.400 € · 0,85 = 2.040 €\n• Bareinkaufspreis (Skonto 3 %): 2.040 € · 0,97 = 1.978,80 €\n• Bezugspreis: 1.978,80 € + 80 € = 2.058,80 €\n• Typischer Fehler: Wer 15 % und 3 % zu 18 % zusammenzählt, erhält 2.048 € statt 2.058,80 €.\nMerke: Rabatt vor Skonto, Bezugskosten zum Schluss – nicht alles vom Listenpreis abziehen.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",

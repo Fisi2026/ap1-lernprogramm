@@ -1435,7 +1435,7 @@
       }
     ],
     "erklaerungKurz": "{liste} × {1-rabatt/100|2} = {s1}; × {1-skonto/100|2} = {s2|2}; + {bezug} = {s3|2} EUR.",
-    "erklaerungLang": "Schritt 1: {liste} EUR × (1 − {rabatt/100|2}) = {liste} × {1-rabatt/100|2} = {s1} EUR Zieleinkaufspreis. Schritt 2: {s1} EUR × (1 − {skonto/100|2}) = {s1} × {1-skonto/100|2} = {s2|2} EUR Bareinkaufspreis. Schritt 3: {s2|2} EUR + {bezug} EUR Bezugskosten = {s3|2} EUR Bezugspreis.",
+    "erklaerungLang": "Bezugskalkulation: Listenpreis − Rabatt = Zieleinkaufspreis, − Skonto = Bareinkaufspreis, + Bezugskosten = Bezugspreis.\n• Zieleinkaufspreis: {liste} EUR × {1-rabatt/100|2} = {s1|2} EUR ({rabatt} % Rabatt abgezogen).\n• Bareinkaufspreis: {s1|2} EUR × {1-skonto/100|2} = {s2|2} EUR ({skonto} % Skonto abgezogen).\n• Bezugspreis: {s2|2} EUR + {bezug} EUR = {s3|2} EUR.\n• Typischer Fehler: Wer {rabatt} % und {skonto} % zu {rabatt+skonto} % zusammenzählt, erhält {liste*(1-(rabatt+skonto)/100)+bezug|2} statt {s3|2} EUR.\nMerke: Rabatt und Skonto nacheinander abziehen, Bezugskosten zum Schluss addieren.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation und Skonto",
     "variablen": {
       "liste": {

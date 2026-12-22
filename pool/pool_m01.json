@@ -380,13 +380,13 @@
       "folge": "abw/vor*100"
     },
     "musterweg": [
-      "120 · 80 € = 9.600 €",
-      "130 · 80 € = 10.400 €",
-      "10.400 € − 9.600 € = 800 €",
-      "800 € / 9.600 € · 100 = 8,33 %"
+      "Vorkalkulation: 120 Std. · 80 €/Std. = 9.600 €",
+      "Nachkalkulation: 130 Std. · 80 €/Std. = 10.400 €",
+      "Abweichung: 10.400 € − 9.600 € = 800 €",
+      "In Prozent des Plans: 800 € / 9.600 € · 100 = 8,33 %"
     ],
     "erklaerungKurz": "Beide Kalkulationen ausrechnen, die Differenz (800 €) auf die Vorkalkulation beziehen: 8,33 % über Plan.",
-    "erklaerungLang": "Die Abweichung der Nachkalkulation wird in Prozent der Vorkalkulation (dem Plan) angegeben.\n• 120 · 80 € = 9.600 €\n• 130 · 80 € = 10.400 €\n• 10.400 € − 9.600 € = 800 €\n• 800 € / 9.600 € · 100 = 8,33 %\nMerke: Prozentuale Abweichung = (Ist − Plan) / Plan · 100 – der Plan ist die Bezugsgröße.",
+    "erklaerungLang": "Die Abweichung der Nachkalkulation wird in Prozent der Vorkalkulation (dem Plan) angegeben.\n• Vorkalkulation: 120 Std. · 80 €/Std. = 9.600 €\n• Nachkalkulation: 130 Std. · 80 €/Std. = 10.400 €\n• Abweichung: 10.400 € − 9.600 € = 800 €\n• In Prozent des Plans: 800 € / 9.600 € · 100 = 8,33 %\n• Typischer Fehler: Wer die 800 € auf die Nachkalkulation bezieht, erhält 7,69 % statt 8,33 %.\nMerke: Prozentuale Abweichung = (Ist − Plan) / Plan · 100 – der Plan ist die Bezugsgröße.",
     "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
     "wissenspunkt": {
       "id": "M01-kalkulation",
@@ -2051,12 +2051,12 @@
       "folge": "p1+1200+p3"
     },
     "musterweg": [
-      "24 · 85 € = 2.040 €",
-      "3 · 40 € = 120 €",
-      "2.040 € + 1.200 € + 120 € = 3.360 €"
+      "Techniker: 24 h · 85 €/h = 2.040 €",
+      "Anfahrten: 3 · 40 € = 120 €",
+      "Angebotssumme mit Material: 2.040 € + 1.200 € + 120 € = 3.360 €"
     ],
     "erklaerungKurz": "Jede Position einzeln ausrechnen (Stunden · Satz, Anzahl · Anfahrt), dann alle drei addieren: 3.360 € netto.",
-    "erklaerungLang": "Die Vorkalkulation addiert Personal, Material und Nebenkosten zur Angebotssumme.\n• 24 · 85 € = 2.040 €\n• 3 · 40 € = 120 €\n• 2.040 € + 1.200 € + 120 € = 3.360 €\nMerke: Erst die Positionen mit Menge und Preis ausrechnen, dann alles zur Summe addieren; die Umsatzsteuer kommt erst danach.",
+    "erklaerungLang": "Die Vorkalkulation addiert Personal, Material und Nebenkosten zur Angebotssumme.\n• Techniker: 24 h · 85 €/h = 2.040 €\n• Anfahrten: 3 · 40 € = 120 €\n• Angebotssumme mit Material: 2.040 € + 1.200 € + 120 € = 3.360 €\n• Typischer Fehler: Wer nur eine der drei Anfahrten rechnet, erhält 3.280 € statt 3.360 €.\nMerke: Erst die Positionen mit Menge und Preis ausrechnen, dann alles zur Summe addieren; die Umsatzsteuer kommt erst danach.",
     "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
     "wissenspunkt": {
       "id": "M01-kalkulation",
@@ -4551,7 +4551,7 @@
       }
     ],
     "erklaerungKurz": "Bei einer reinen Kettenfolge A->B->C ergibt sich FEZ jedes Vorgangs aus FEZ des Vorgängers plus eigener Dauer; FAZ eines Vorgangs entspricht FEZ des Vorgängers.",
-    "erklaerungLang": "FAZ von A ist 0, daher FEZ_A = 0 + {dauerA} = {s1} Tage. FAZ von B entspricht FEZ_A, also FEZ_B = {s1} + {dauerB} = {s2} Tage. FAZ von C entspricht FEZ_B, also FEZ_C = {s2} + {dauerC} = {s3} Tage. Da A, B und C nacheinander liegen, ist FEZ_C zugleich die Projektdauer von {s3} Tagen, und der gesamte Netzplan bildet einen einzigen kritischen Pfad (GP = 0 bei allen Vorgängen).",
+    "erklaerungLang": "In einer Kette beginnt jeder Vorgang, wenn der vorige endet: FEZ = FAZ + Dauer, und FAZ = FEZ des Vorgängers.\n• A: 0 + {dauerA} = {s1} Tage.\n• B: {s1} + {dauerB} = {s2} Tage.\n• C: {s2} + {dauerC} = {s3} Tage. Das ist zugleich die Projektdauer.\n• Alle drei Vorgänge liegen auf dem kritischen Pfad, ihr Gesamtpuffer ist 0.\n• Typischer Fehler: Wer bei C nur die eigene Dauer einträgt, erhält {dauerC} statt {s3} Tage.\nMerke: In einer Kette addieren sich alle Dauern zur Projektdauer.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärts- und Rückwärtsrechnung",
     "variablen": {
       "dauerA": {
@@ -4612,7 +4612,7 @@
       }
     ],
     "erklaerungKurz": "Da B und C beide direkt nach A beginnen und erst später zusammengeführt werden, bestimmt der längere Pfad (hier C) die späteste zulässige Endzeit von B; die Differenz FEZ_C minus FEZ_B ergibt den Gesamtpuffer von B.",
-    "erklaerungLang": "FEZ_A = {dauerA} = {s1} Tage. FEZ_B = {s1} + {dauerB} = {s2} Tage, FEZ_C = {s1} + {dauerC} = {s3} Tage. Da {dauerC} größer als {dauerB} ist, ist C der kritische (längere) Pfad - B muss spätestens zum Zeitpunkt FEZ_C fertig sein, damit der nachfolgende Vorgang nicht verzögert wird. Der Gesamtpuffer von B beträgt daher GP_B = SAZ_B - FAZ_B = FEZ_C - FEZ_B = {s3} - {s2} = {s4} Tage. Vorgang C selbst liegt auf dem kritischen Pfad und hat GP = 0.",
+    "erklaerungLang": "B und C starten beide nach A. Der längere der beiden Zweige bestimmt, wann es weitergeht.\n• A: FEZ = 0 + {dauerA} = {s1} Tage.\n• B: FEZ = {s1} + {dauerB} = {s2} Tage.\n• C: FEZ = {s1} + {dauerC} = {s3} Tage. C ist länger und damit kritisch, sein Gesamtpuffer ist 0.\n• B muss spätestens mit C fertig sein, also SEZ von B = {s3}. GP = SEZ − FEZ = {s3} − {s2} = {s4} Tage.\n• Typischer Fehler: Wer SEZ − FAZ rechnet, erhält {s3} − {s1} = {dauerC} Tage. Darin steckt noch die Dauer von B.\nMerke: GP = SEZ − FEZ; der längere parallele Zweig gibt das späteste Ende vor.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärts- und Rückwärtsrechnung",
     "variablen": {
       "dauerA": {
@@ -4673,7 +4673,7 @@
       }
     ],
     "erklaerungKurz": "Die Projektdauer entspricht der Summe des längeren Pfades (kritischer Pfad); der kürzere Pfad hat einen Puffer in Höhe der Differenz beider Pfadsummen.",
-    "erklaerungLang": "Pfad 1 dauert {a1} + {a2} = {s1} Tage, Pfad 2 dauert {b1} + {b2} = {s2} Tage. Mit den vorgegebenen Wertebereichen ist Pfad 1 immer mindestens so lang wie Pfad 2, also ist Pfad 1 der kritische Pfad und bestimmt mit {s3} Tagen die Gesamtprojektdauer (Gesamtdauer = Maximum der Pfadsummen). Pfad 2 hat dadurch einen Puffer von {s1} - {s2} = {s4} Tagen, den er ausschöpfen kann, ohne das Projektende zu verzögern. Pfad 1 selbst hat GP = 0.",
+    "erklaerungLang": "Bei parallelen Pfaden bestimmt der längere die Projektdauer, er ist der kritische Pfad.\n• Pfad 1: {a1} + {a2} = {s1} Tage.\n• Pfad 2: {b1} + {b2} = {s2} Tage.\n• Projektdauer: der größere Wert, also {s3} Tage. Pfad 1 ist kritisch und hat keinen Puffer.\n• Puffer von Pfad 2: {s1} − {s2} = {s4} Tage.\n• Typischer Fehler: Wer beide Pfade addiert, erhält {s1+s2} statt {s3} Tage. Die Pfade laufen aber gleichzeitig.\nMerke: Projektdauer = längster Pfad; Puffer des kürzeren Pfads = Differenz der Pfadsummen.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärts- und Rückwärtsrechnung",
     "variablen": {
       "a1": {
@@ -4860,7 +4860,7 @@
       ]
     ],
     "erklaerungKurz": "Vorwärtsrechnung: FEZ = FAZ + Dauer, FAZ des Nachfolgers = größter FEZ der Vorgänger. Rückwärtsrechnung: SAZ = SEZ - Dauer, SEZ des Vorgängers = kleinste SAZ der Nachfolger. GP = SAZ - FAZ; kritischer Pfad hat GP = 0.",
-    "erklaerungLang": "Vorwärts: FAZ_A=0, FEZ_A=0+3=3. FAZ_B=FAZ_C=3 (beide nach A). FEZ_B=3+4=7, FEZ_C=3+6=9. FAZ_D=max(7,9)=9, FEZ_D=9+2=11 (Projektdauer). Rückwärts: SEZ_D=11 (Projektende), SAZ_D=11-2=9. SEZ_C=SAZ_D=9, SAZ_C=9-6=3, GP_C=3-3=0 (kritisch). SEZ_B=SAZ_D=9, SAZ_B=9-4=5, GP_B=5-3=2 (Puffer). SEZ_A=min(SAZ_B,SAZ_C)=min(5,3)=3, SAZ_A=3-3=0, GP_A=0. Der kritische Pfad ist A-C-D mit GP=0 durchgehend; B hat einen Puffer von 2 Tagen.",
+    "erklaerungLang": "Erst vorwärts rechnen (FAZ, FEZ), dann rückwärts (SEZ, SAZ), zum Schluss den Puffer.\n• Vorwärts, FEZ = FAZ + Dauer: A 0 + 3 = 3; B 3 + 4 = 7; C 3 + 6 = 9.\n• D wartet auf B und C, zählt also ab dem größeren FEZ: FAZ = 9, FEZ = 9 + 2 = 11. Das ist die Projektdauer.\n• Rückwärts, SAZ = SEZ − Dauer: D 11 − 2 = 9; C 9 − 6 = 3; B 9 − 4 = 5.\n• A muss vor dem früheren SAZ von B und C enden: SEZ = 3, SAZ = 3 − 3 = 0.\n• GP = SAZ − FAZ: A 0, B 5 − 3 = 2, C 0, D 0. Der kritische Pfad ist A–C–D.\n• Typischer Fehler: Wer D schon nach B beginnen lässt (FAZ = 7), erhält 9 statt 11 Tage.\nMerke: Vorwärts zählt der größte FEZ der Vorgänger, rückwärts der kleinste SAZ der Nachfolger.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärts- und Rückwärtsrechnung"
   },
   {
@@ -5211,7 +5211,7 @@
       }
     ],
     "erklaerungKurz": "Bei überlappenden Vorgängen wird die Überlappung von der Summe der Einzeldauern abgezogen; nachfolgende, nicht überlappende Vorgänge werden addiert.",
-    "erklaerungLang": "Vorgang 2 beginnt nicht erst nach Vorgang 1, sondern schon {ueberlappung} Tage vor dessen Ende - der Start liegt also bei {dauer1} - {ueberlappung} = {s1} Tagen. Vorgang 2 dauert {dauer2} Tage und endet daher bei {s1} + {dauer2} = {s2} Tagen. Vorgang 3 beginnt erst, wenn Vorgang 2 fertig ist, und dauert {dauer3} Tage, sodass sich die Gesamtprojektdauer auf {s2} + {dauer3} = {s3} Tage beläuft. Überlappungen im Gantt-Diagramm verkürzen die Gesamtdauer gegenüber einer rein sequenziellen Planung.",
+    "erklaerungLang": "Vorgang 2 startet vor dem Ende von Vorgang 1, darum wird die Überlappung abgezogen.\n• Start von Vorgang 2: {dauer1} − {ueberlappung} = {s1} Tage nach Projektbeginn.\n• Ende von Vorgang 2: {s1} + {dauer2} = {s2} Tage.\n• Ende von Vorgang 3 und damit Projektdauer: {s2} + {dauer3} = {s3} Tage.\n• Typischer Fehler: Wer die Überlappung vergisst, erhält {dauer1+dauer2+dauer3} statt {s3} Tage.\nMerke: Gesamtdauer = Summe der Dauern − Überlappung.",
     "verweis": "Modul 01, Abschnitt 1.1 – Gantt-Diagramm",
     "variablen": {
       "dauer1": {
@@ -5462,7 +5462,7 @@
       }
     ],
     "erklaerungKurz": "Angebotskalkulation = Personalkosten + Material + Anfahrt + Gewinnzuschlag. Der Zuschlag wird auf die Gesamtkosten gerechnet — nicht auf den Verkaufspreis (das wäre eine Marge).",
-    "erklaerungLang": "So rechnest du den Angebotspreis Schritt für Schritt:\n• Schritt 1: {stunden} h × {satz} EUR/h = {s1} EUR Personalkosten.\n• Schritt 2: {s1} EUR + {material} EUR + {anfahrt} EUR = {s2} EUR Gesamtkosten.\n• Schritt 3: {s2} EUR × {marge/100|2} = {s3} EUR Gewinn.\n• Schritt 4: {s2} EUR + {s3} EUR = {s4} EUR Angebotspreis.\nMerke: Erst alle Kosten summieren, dann den Gewinnzuschlag aufschlagen.",
+    "erklaerungLang": "So rechnest du den Angebotspreis Schritt für Schritt:\n• Schritt 1: {stunden} h × {satz} EUR/h = {s1} EUR Personalkosten.\n• Schritt 2: {s1} EUR + {material} EUR + {anfahrt} EUR = {s2} EUR Gesamtkosten.\n• Schritt 3: {s2} EUR × {marge/100|2} = {s3} EUR Gewinn.\n• Schritt 4: {s2} EUR + {s3} EUR = {s4} EUR Angebotspreis.\n• Typischer Fehler: Wer den Zuschlag nur auf die Personalkosten rechnet, erhält {s2+s1*marge/100|2} statt {s4|2} EUR.\nMerke: Erst alle Kosten summieren, dann den Gewinnzuschlag aufschlagen.",
     "verweis": "Modul 01, Abschnitt 1.2 Machbarkeit & Kalkulation",
     "variablen": {
       "stunden": {
@@ -7624,7 +7624,7 @@
       "3.600 € + 5.400 € + 1.800 € = 10.800 €"
     ],
     "erklaerungKurz": "Erst die Schulung je Standort, dann für drei Standorte, dann Lizenz und Einrichtung dazu.",
-    "erklaerungLang": "Mehrstufige Kostenrechnung: erst die Teilbeträge, dann die Summe.\n• Schulung je Standort: 6 · 300 € = 1.800 €.\n• Für drei Standorte: 1.800 € · 3 = 5.400 €.\n• Dazu Lizenz und Einrichtung: 3.600 € + 5.400 € + 1.800 € = 10.800 €.\nMerke: Erst die Teilposten ausrechnen, dann alles zur Gesamtsumme addieren.",
+    "erklaerungLang": "Mehrstufige Kostenrechnung: erst die Teilbeträge, dann die Summe.\n• Schulung je Standort: 6 · 300 € = 1.800 €.\n• Für drei Standorte: 1.800 € · 3 = 5.400 €.\n• Dazu Lizenz und Einrichtung: 3.600 € + 5.400 € + 1.800 € = 10.800 €.\n• Typischer Fehler: Wer nur einen Standort rechnet, erhält 7.200 € statt 10.800 €.\nMerke: Erst die Teilposten ausrechnen, dann alles zur Gesamtsumme addieren.",
     "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
     "wichtigkeit": {
       "ap1": 3,
@@ -7671,7 +7671,7 @@
       "Angebotssumme: 4.200 € + 3.312 € + 1.800 € = 9.312 €"
     ],
     "erklaerungKurz": "Techniker 36 · 92 = 3.312 €; mit Material und Pauschale ergibt sich 9.312 € netto.",
-    "erklaerungLang": "Die Vorkalkulation addiert Material, Personal (Stunden · Satz) und Pauschalen zur Angebotssumme.\n• Techniker: 36 h · 92 €/h = 3.312 €\n• Angebotssumme: 4.200 € + 3.312 € + 1.800 € = 9.312 €\nMerke: Stunden und Stundensatz werden multipliziert, nie addiert; die Umsatzsteuer kommt erst nach der Nettosumme.",
+    "erklaerungLang": "Die Vorkalkulation addiert Material, Personal (Stunden · Satz) und Pauschalen zur Angebotssumme.\n• Techniker: 36 h · 92 €/h = 3.312 €\n• Angebotssumme: 4.200 € + 3.312 € + 1.800 € = 9.312 €\n• Typischer Fehler: Wer den Stundensatz nur einmal ansetzt, erhält 6.092 € statt 9.312 €.\nMerke: Stunden und Stundensatz werden multipliziert, nie addiert; die Umsatzsteuer kommt erst nach der Nettosumme.",
     "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
     "wissenspunkt": {
       "id": "M01-kalkulation",
@@ -7729,7 +7729,7 @@
       "Angebotspreis: 3.920 € + 588 € = 4.508 €"
     ],
     "erklaerungKurz": "Gesamtkosten 3.920 € plus 15 % Gewinn (588 €) ergibt 4.508 € Angebotspreis.",
-    "erklaerungLang": "Angebotskalkulation: Personal + Material + Anfahrt = Gesamtkosten, darauf der Gewinnzuschlag.\n• Personal: 40 · 75 € = 3.000 €\n• Gesamtkosten: 3.000 € + 800 € + 120 € = 3.920 €\n• Gewinn: 3.920 € · 15 % = 588 €\n• Angebotspreis: 3.920 € + 588 € = 4.508 €\nMerke: Der Zuschlag wird auf die Gesamtkosten gerechnet, nicht auf den Verkaufspreis.",
+    "erklaerungLang": "Angebotskalkulation: Personal + Material + Anfahrt = Gesamtkosten, darauf der Gewinnzuschlag.\n• Personal: 40 · 75 € = 3.000 €\n• Gesamtkosten: 3.000 € + 800 € + 120 € = 3.920 €\n• Gewinn: 3.920 € · 15 % = 588 €\n• Angebotspreis: 3.920 € + 588 € = 4.508 €\n• Typischer Fehler: Wer die 15 % nur auf die Personalkosten rechnet, erhält 4.370 € statt 4.508 €.\nMerke: Der Zuschlag wird auf die Gesamtkosten gerechnet, nicht auf den Verkaufspreis.",
     "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
     "wissenspunkt": {
       "id": "M01-kalkulation",
@@ -7778,7 +7778,7 @@
       "GP = SEZ − FEZ = 15 − 11 = 4 Tage"
     ],
     "erklaerungKurz": "FEZ 11, SEZ 15, daraus GP = 15 − 11 = 4 Tage (gleich SAZ − FAZ = 10 − 6).",
-    "erklaerungLang": "Der Gesamtpuffer ist die Zeit, um die ein Vorgang sich verschieben darf, ohne den Endtermin zu gefährden.\n• FEZ = FAZ + Dauer = 6 + 5 = 11\n• SEZ = SAZ + Dauer = 10 + 5 = 15\n• GP = SEZ − FEZ = 15 − 11 = 4 Tage\nMerke: GP = SAZ − FAZ = SEZ − FEZ; beide Wege liefern denselben Wert.",
+    "erklaerungLang": "Der Gesamtpuffer ist die Zeit, um die ein Vorgang sich verschieben darf, ohne den Endtermin zu gefährden.\n• FEZ = FAZ + Dauer = 6 + 5 = 11\n• SEZ = SAZ + Dauer = 10 + 5 = 15\n• GP = SEZ − FEZ = 15 − 11 = 4 Tage\n• Typischer Fehler: Wer SEZ − FAZ rechnet, erhält 9 statt 4 Tage. Darin steckt noch die Dauer des Vorgangs.\nMerke: GP = SAZ − FAZ = SEZ − FEZ; beide Wege liefern denselben Wert.",
     "verweis": "Modul 01, Abschnitt 1.1 – Rechenbeispiel: Netzplan mit Zeitpunkt-Methode",
     "wissenspunkt": {
       "id": "M01-puffer",
@@ -7820,7 +7820,7 @@
       "SEZ (SAZ + Dauer): 14 + 4 = 18"
     ],
     "erklaerungKurz": "SAZ = 9 + 5 = 14; SEZ = 14 + 4 = 18 Tage.",
-    "erklaerungLang": "Der späteste Anfang liegt um den Gesamtpuffer hinter dem frühesten Anfang.\n• SAZ = FAZ + GP = 9 + 5 = 14\n• SEZ = SAZ + Dauer = 14 + 4 = 18\nMerke: SAZ = FAZ + GP; das späteste Ende erhält man, indem man die Dauer auf den SAZ addiert.",
+    "erklaerungLang": "Der späteste Anfang liegt um den Gesamtpuffer hinter dem frühesten Anfang.\n• SAZ = FAZ + GP = 9 + 5 = 14\n• SEZ = SAZ + Dauer = 14 + 4 = 18\n• Typischer Fehler: Wer die Dauer auf den FAZ statt auf den SAZ addiert, erhält 13. Das ist das früheste Ende (FEZ), nicht das späteste.\nMerke: SAZ = FAZ + GP; das späteste Ende erhält man, indem man die Dauer auf den SAZ addiert.",
     "verweis": "Modul 01, Abschnitt 1.1 – Rechenbeispiel: Netzplan mit Zeitpunkt-Methode",
     "wissenspunkt": {
       "id": "M01-puffer",
