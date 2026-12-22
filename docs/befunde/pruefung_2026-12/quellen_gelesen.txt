@@ -61,3 +61,27 @@ QL3	Kurs 04, 4.6	switch ohne break läuft in die folgenden Fälle weiter	https:/
 QL3	Kurs 04, 4.6	float und double taugen nicht für Geldbeträge	https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html	stimmt
 QL3	Kurs 04, 4.7	Komposition: volle Raute beim Ganzen, Teile hängen am Ganzen	https://www.uml-diagrams.org/composition.html	stimmt
 QL3	Kurs 04, 4.7	ISO 9241-110: Namen der sieben Grundsätze ohne Hinweis auf die Fassung	https://www.din.de/de/mitwirken/normenausschuesse/naerg/veroeffentlichungen/wdc-beuth:din21:320862700/toc-3147467/download	berichtigt
+QL4	Kurs 05, 5.1	ISO 9001:2026 ist erschienen, Übergangszeit für Zertifikate	https://dgq.de/aktuelles/iso-90012026-uebergangsforderungen-veroeffentlicht/	stimmt
+QL4	Kurs 05, 5.1	Zertifikat 3 Jahre gültig, jährliche Überwachung, danach Rezertifizierung	https://www.secjur.com/blog/ueberwachungsaudit	stimmt
+QL4	Kurs 05, 5.1	Der Kunde kann seinen Lieferanten auditieren	https://www.tuev-nord.de/de/unternehmen/zertifizierung/lieferantenaudits	stimmt
+QL4	Kurs 06, 6.1	Mindestens 12 Zeichen als BSI-Empfehlung	https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Accountschutz/Sichere-Passwoerter-erstellen/sichere-passwoerter-erstellen_node.html	berichtigt
+QL4	Kurs 06, 6.1	Passkeys: Schlüsselpaar, privater Schlüssel bleibt beim Nutzer, Schutz vor Phishing	https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Accountschutz/Passkeys/passkeys-anmelden-ohne-passwort_node.html	stimmt
+QL4	Kurs 06, 6.1	DSB ab 20 Personen mit automatisierter Verarbeitung	https://www.gesetze-im-internet.de/bdsg_2018/__38.html	stimmt
+QL4	Kurs 06, 6.1	DSB bei umfangreicher Verarbeitung besonderer Kategorien	https://dsgvo-gesetz.de/art-37-dsgvo/	stimmt
+QL4	Kurs 06, 6.1	DSB berät und überwacht	https://dsgvo-gesetz.de/art-39-dsgvo/	stimmt
+QL4	Kurs 06, 6.1	Besondere Kategorien: Verarbeitung verboten, Ausnahme etwa Einwilligung	https://dsgvo-gesetz.de/art-9-dsgvo/	stimmt
+QL4	Kurs 06, 6.1	Löschung, gesetzliche Aufbewahrung geht vor	https://dsgvo-gesetz.de/art-17-dsgvo/	stimmt
+QL4	Kurs 06, 6.1	Datenübertragbarkeit: selbst bereitgestellte Daten, strukturiert	https://dsgvo-gesetz.de/art-20-dsgvo/	stimmt
+QL4	Kurs 06, 6.1	Meldung möglichst binnen 72 Stunden, entfällt nur bei unwahrscheinlichem Risiko	https://dsgvo-gesetz.de/art-33-dsgvo/	stimmt
+QL4	Kurs 06, 6.1	Verschlüsselung kann die Benachrichtigung der Betroffenen ersparen	https://dsgvo-gesetz.de/art-34-dsgvo/	stimmt
+QL4	Kurs 06, 6.1	AVV: Weisung, Vertraulichkeit, TOM, Unterauftragnehmer	https://dsgvo-gesetz.de/art-28-dsgvo/	stimmt
+QL4	Kurs 06, 6.1	Drittland: Standardvertragsklauseln als geeignete Garantie	https://dsgvo-gesetz.de/art-46-dsgvo/	stimmt
+QL4	Kurs 06, 6.1	Data Privacy Framework gilt (Rechtsmittel beim EuGH läuft; letzter gelesener Stand Dezember 2025)	https://www.wilmerhale.com/en/insights/blogs/wilmerhale-privacy-and-cybersecurity-law-blog/20251201-european-court-of-justice-to-review-challenge-to-eu-us-data-privacy-framework	stimmt
+QL4	Kurs 06, 6.1	Bei Ransomware nicht zahlen, keine Garantie für die Daten	https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Schadprogramme/Ransomware/ransomware_node.html	stimmt
+QL4	Kurs 06, 6.3	Reihenfolge im IT-Grundschutz, Begriff Informationsverbund	https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/BSI_Standards/standard_200_2.pdf	stimmt
+QL4	Kurs 06, 6.3	Grundschutz++ löst den bisherigen Grundschutz schrittweise ab	https://www.cmt.de/it-security/it-grundschutz-plus-plus/	stimmt
+QL4	Kurs 06, 6.4	Privacy by Design und by Default	https://dsgvo-gesetz.de/art-25-dsgvo/	stimmt
+QL4	Kurs 06, 6.4	BSI empfiehlt für RSA mindestens 3.000 Bit	https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR02102/BSI-TR-02102.pdf	stimmt
+QL4	Kurs 06, 6.4	TLS 1.3 hat den RSA-Schlüsseltransport gestrichen	https://www.rfc-editor.org/rfc/rfc8446	stimmt
+QL4	Kurs 06, 6.4	POP3S Port 995, IMAPS Port 993	https://www.rfc-editor.org/rfc/rfc8314	stimmt
+QL4	Kurs 06, 6.4	Windows-Firewall: Blockieren geht vor Erlauben, keine Reihenfolge	https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/rules	stimmt

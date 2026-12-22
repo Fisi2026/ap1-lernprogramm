@@ -107,7 +107,7 @@ Ein Virenschutzprogramm erkennt Schadsoftware auf drei Wegen:
 ### IT-Sicherheitsrichtlinien – Passwort-Policy
 
 Moderne BSI-Empfehlungen (Stand 2024):
-- **Länge statt Komplexität:** Mindestens 12 Zeichen, lieber lange Passphrasen (z. B. „Blauer!Elefant-tanzt7x")
+- **Länge statt Komplexität:** Mindestens 12 Zeichen sind ein verbreiteter Richtwert, lieber lange Passphrasen (z. B. „Blauer!Elefant-tanzt7x"). Das BSI selbst nennt zwei Wege: **kurz und komplex** (mindestens 8 Zeichen, vier Zeichenarten) oder **lang und einfacher** (mindestens 25 Zeichen, z. B. eine Wortfolge)
 - **Keine erzwungenen regelmäßigen Wechsel** ohne Anlass (führt zu schwachen Passwörtern)
 - **Passwort-Historie:** die letzten 5 Passwörter nicht erneut verwenden
 - **Pro Dienst ein eigenes Passwort** – sonst öffnet ein Leak bei einem Dienst alle Konten (Credential-Stuffing: Angreifer probieren gestohlene Zugangsdaten bei vielen anderen Diensten aus)
