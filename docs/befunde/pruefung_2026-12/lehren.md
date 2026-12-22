@@ -28,3 +28,8 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Gleichwertiger Befehl gilt als falsch** (M04-913, M04-977, M04-983, M04-987): Der Bewerter kennt Reihenfolge und Bündel der Schalter, aber keine zusätzlichen Schalter (`netstat -ano`, `ls -la`) und keine zweiten Befehle (`netstat -r`). Suchweg: typ `konsole`, übliche Varianten durch `konsoleZeilen` schicken. Für M04-911 bis M04-987 erledigt.
 - **Schreibtischtest ohne Schreibweise oder Startindex** (M04-944, M04-948, M04-953): Steht mehr als ein Wert in der Zelle, muss die Form in der Frage stehen; bei Listen der Index des ersten Elements. Poolweit gemessen (F066): sonst kein Fall.
 - **Zwei Prüfungen nacheinander statt verschachtelt** (M04-974): Beim Struktogramm jeden Weg mit den vorhandenen Bausteinen suchen und unter `alternativ` ergänzen.
+- **Spickzettel geändert:** danach `python3 tools/build_spick.py`, sonst ist `daten.gleichheit.test.ts` rot (K4).
+- **Zutritt, Zugang, Zugriff vermischt** (M06-011, M06-079): Gebäude und Räume = Zutritt, Anmeldung am System = Zugang, Daten = Zugriff. Suchweg: `Zugang|Zutritt` mit `Gebäude|Ausweis`. Poolweit durchgesehen (F075).
+- **Die Lösung ist eine Zahl aus der Aufgabe** (M06-010, M06-018): Das Ergebnis darf nicht schon als Angabe im Text stehen. Suchweg: richtige Option wörtlich in `frage` suchen.
+- **IDS am falschen Segment** (M06-623): Ein NIDS sieht nur das Segment, an dem es hängt; am Core-Switch im LAN keinen DMZ-Verkehr.
+- **Beauftragte „verantworten“ nicht** (M06-209): Datenschutzbeauftragte beraten und überwachen, verantwortlich bleibt das Unternehmen. Suchweg: `beauftragte.{0,40}verantwort`.

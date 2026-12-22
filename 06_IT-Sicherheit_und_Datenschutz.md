@@ -45,7 +45,7 @@ Häufig wird als viertes Ziel die **Authentizität** genannt (Echtheit des Absen
 - IT-Sicherheitsrichtlinien und Policies (z. B. Passwort-Policy)
 - Schulungen und Awareness-Programme (Phishing-Simulation, Sensibilisierung)
 - Berechtigungskonzepte (Prinzip der minimalen Rechte)
-- Zutritts- und Zugriffskontrolle
+- Regeln für Zutritt und Zugriff (wer darf wohin, wer darf was); die Durchsetzung mit Zutrittskarte oder Dateirechten ist technisch
 - Berichtswesen und Incident Management
 
 **Wirkungszeitpunkt:** Jede TOM wirkt entweder **präventiv** (vorbeugend, bevor etwas passiert – Firewall, Verschlüsselung,

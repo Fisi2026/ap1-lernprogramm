@@ -4091,7 +4091,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Eine Rechnung mit Kundendaten und Zahlbetrag wird während der Datenübertragung von einem Angreifer abgefangen und der Zahlbetrag von EUR 1.000 auf EUR 10.000 geändert. Welches Schutzziel ist verletzt?",
+    "frage": "Ein Angreifer ändert während der Datenübertragung den Zahlbetrag einer Rechnung von 1.000 EUR auf 10.000 EUR. Welches Schutzziel ist dadurch verletzt?",
     "optionen": [
       "Integrität",
       "Verfügbarkeit",
@@ -4103,10 +4103,10 @@
       "",
       "Verfügbarkeit betrifft die Erreichbarkeit, nicht die Richtigkeit.",
       "Vertraulichkeit schützt vor Einsicht, nicht vor Veränderung.",
-      "Authentizität prüft die Echtheit der Quelle, erkennt aber Änderungen im Nachgang nicht."
+      "Authentizität betrifft die Echtheit des Absenders; hier geht es um den veränderten Inhalt."
     ],
     "erklaerungKurz": "Manipulation von Daten während der Übertragung verletzt Integrität. Maßnahme: digitale Signatur oder Hashwert-Prüfung.",
-    "erklaerungLang": "Wird der Zahlbetrag unterwegs manipuliert, ist die Integrität verletzt.\n• Integrität stellt sicher, dass Daten vollständig und unverändert bleiben.\n• Verhindern lässt sich das mit Hashwerten (SHA-256), digitalen Signaturen oder einem MAC (SHA = Secure Hash Algorithm; MAC = Message Authentication Code, Nachrichten-Authentifizierungscode).\n• Im realen Szenario würde der Empfänger bemerken, dass Hashwert und Signatur nicht übereinstimmen.\n• Er würde die geänderte Rechnung dann ablehnen.\nMerke: Integrität heißt nicht „geheim“, sondern „unverfälscht“.",
+    "erklaerungLang": "Wird der Zahlbetrag unterwegs manipuliert, ist die Integrität verletzt.\n• Integrität stellt sicher, dass Daten vollständig und unverändert bleiben.\n• Erkennen lässt sich das mit Hashwerten (SHA-256), digitalen Signaturen oder einem MAC (SHA = Secure Hash Algorithm; MAC = Message Authentication Code, Nachrichten-Authentifizierungscode).\n• Im realen Szenario würde der Empfänger bemerken, dass Hashwert und Signatur nicht übereinstimmen.\n• Er würde die geänderte Rechnung dann ablehnen.\nMerke: Integrität heißt nicht „geheim“, sondern „unverfälscht“.",
     "verweis": "Modul 06, Abschnitt 6.1 und 6.4 – CIA-Schutzziele, Hashwerte und digitale Signaturen"
   },
   {
@@ -4131,17 +4131,17 @@
       "Vertraulichkeit",
       "Integrität",
       "Verfügbarkeit",
-      "Repudiation"
+      "Authentizität"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "Integrität betrifft Veränderung, die Gehaltsliste wurde nicht geändert.",
       "Verfügbarkeit ist nicht beeinträchtigt, die Datei ist erreichbar.",
-      "Repudiation ist kein CIA-Schutzziel."
+      "Authentizität betrifft die Echtheit von Absender oder Daten; daran hat sich hier nichts geändert."
     ],
     "erklaerungKurz": "Unbefugte Einsicht in sensible Daten verletzt die Vertraulichkeit. Maßnahmen: Zugriffskontrolle, Verschlüsselung, Audit-Logging.",
-    "erklaerungLang": "Das unbefugte Lesen der Gehaltsliste verletzt die Vertraulichkeit.\n• Vertraulichkeit schützt vor unbefugtem Zugriff.\n• Die Gehaltsliste ist Geschäftsgeheimnis und darf für Unbefugte nicht zugänglich sein.\n• Technische Maßnahmen: Zugriffskontrolle (ACL = Access Control List, Zugriffssteuerungsliste), Verschlüsselung, Audit-Logging.\n• Organisatorische Maßnahmen: Zugriffsrichtlinien und Schulung.\nMerke: Dieser Fall kann auch zu Disziplinarmaßnahmen und Anzeige führen.",
+    "erklaerungLang": "Das unbefugte Lesen der Gehaltsliste verletzt die Vertraulichkeit.\n• Vertraulichkeit schützt vor unbefugtem Zugriff.\n• Die Gehaltsliste enthält personenbezogene Daten und darf für Unbefugte nicht zugänglich sein.\n• Technische Maßnahmen: Zugriffskontrolle (ACL = Access Control List, Zugriffssteuerungsliste), Verschlüsselung, Audit-Logging.\n• Organisatorische Maßnahmen: Zugriffsrichtlinien und Schulung.\nMerke: Dieser Fall kann auch zu Disziplinarmaßnahmen und Anzeige führen.",
     "verweis": "Modul 06, Abschnitt 6.1 und 6.4 – CIA und Zugriffskontrolle"
   },
   {
@@ -4172,7 +4172,7 @@
       ],
       [
         "Schulungen und Awareness-Trainings",
-        "Organisatorische/Personelle Maßnahme"
+        "Organisatorische Maßnahme"
       ],
       [
         "Verschlüsselung von Festplatten",
@@ -4187,10 +4187,10 @@
         "Technische Maßnahme"
       ]
     ],
-    "erklaerungKurz": "TOM-Einteilung: Technisch (Hardware/Software), Organisatorisch (Regeln/Richtlinien), Personell (Training/Bewusstsein).",
-    "erklaerungLang": "Die TOM lassen sich in technische, organisatorische und personelle Maßnahmen einteilen (TOM = technische und organisatorische Maßnahmen).\n• Art. 32 DSGVO fordert angemessene technische und organisatorische Maßnahmen (DSGVO = Datenschutz-Grundverordnung).\n• Technische Maßnahmen sind hardware- oder softwarebasiert: Firewall, Verschlüsselung, Smartcard.\n• Organisatorische Maßnahmen sind Prozesse und Richtlinien: Passwort-Policy, Geheimhaltungsvereinbarung, Zugriffskonzept.\n• Personelle Maßnahmen sind Schulungen und Awareness.\nMerke: Die Einteilung nach Typ hilft, Lücken zu identifizieren – ein gutes ISMS hat alle drei Säulen (ISMS = Informationssicherheits-Managementsystem).",
+    "erklaerungKurz": "Technisch wirkt durch Hardware oder Software, organisatorisch durch Regeln, Abläufe und Schulung.",
+    "erklaerungLang": "Die TOM lassen sich in technische und organisatorische Maßnahmen einteilen (TOM = technische und organisatorische Maßnahmen).\n• Art. 32 DSGVO fordert angemessene technische und organisatorische Maßnahmen (DSGVO = Datenschutz-Grundverordnung).\n• Technische Maßnahmen sind hardware- oder softwarebasiert: Firewall, Verschlüsselung, Smartcard.\n• Organisatorische Maßnahmen sind Prozesse und Richtlinien: Passwort-Policy, Geheimhaltungsvereinbarung, Zugriffskonzept.\n• Auch Schulungen und Awareness zählen dazu; manche Quellen führen sie als eigene, personelle Gruppe.\nMerke: Die Einteilung nach Typ hilft, Lücken zu identifizieren – ein gutes ISMS hat beide Säulen (ISMS = Informationssicherheits-Managementsystem).",
     "verweis": "Modul 06, Abschnitt 6.1 Technische und organisatorische Maßnahmen",
-    "frage": "Ordnen Sie die Sicherheitsmaßnahme ihrer TOM-Kategorie (Technisch, Organisatorisch, Personell) zu."
+    "frage": "Ordnen Sie die Sicherheitsmaßnahme der passenden Gruppe der TOM zu: technisch oder organisatorisch."
   },
   {
     "id": "M06-105",
@@ -4450,12 +4450,12 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Datenschutzrichtlinie informiert die Öffentlichkeit, ersetzt aber nicht den Vertrag.",
-      "NDA schützt Geschäftsgeheimnis, nicht personenbezogene Daten.",
+      "Die Datenschutzerklärung informiert die Öffentlichkeit, ersetzt aber nicht den Vertrag.",
+      "Ein NDA verpflichtet zur Verschwiegenheit, enthält aber nicht die Pflichtinhalte nach Art. 28.",
       "SLA regelt Service-Verfügbarkeit, nicht Datenschutz."
     ],
     "erklaerungKurz": "Externe Auftragsverarbeiter benötigen einen Auftragsverarbeitungsvertrag nach Art. 28 DSGVO mit spezifischen Datenschutz-Anforderungen.",
-    "erklaerungLang": "Erforderlich ist ein Auftragsverarbeitungsvertrag (DSGVO = Datenschutz-Grundverordnung).\n• Art. 28 DSGVO schreibt vor, dass bei der Auftragsverarbeitung ein Vertrag besteht, der sicherstellt, dass der Auftragsverarbeiter die Datenschutzanforderungen einhält.\n• Er muss Verarbeitungszweck, Umfang und Dauer enthalten.\n• Ebenso Natur und Zweck der Verarbeitung.\n• Ebenso Garantien für die Sicherheit, also technische und organisatorische Maßnahmen.\n• Ebenso Kündigungsrechte und die Rückgabe von Daten.\nMerke: Das ist eine häufige Prüfungsfrage in der AP1 (AP1 = Abschlussprüfung Teil 1).",
+    "erklaerungLang": "Erforderlich ist ein Auftragsverarbeitungsvertrag (DSGVO = Datenschutz-Grundverordnung).\n• Art. 28 DSGVO schreibt vor, dass bei der Auftragsverarbeitung ein Vertrag besteht, der sicherstellt, dass der Auftragsverarbeiter die Datenschutzanforderungen einhält.\n• Er muss Gegenstand und Dauer sowie Art und Zweck der Verarbeitung nennen.\n• Ebenso die Art der Daten, die Gruppen der betroffenen Personen und die Bindung an die Weisungen des Auftraggebers.\n• Ebenso Garantien für die Sicherheit, also technische und organisatorische Maßnahmen.\n• Ebenso die Löschung oder Rückgabe der Daten nach dem Ende des Auftrags.\nMerke: Das ist eine häufige Prüfungsfrage in der AP1 (AP1 = Abschlussprüfung Teil 1).",
     "verweis": "Modul 06, Abschnitt 6.1 DSGVO Auftragsverarbeitung Art. 28"
   },
   {
@@ -4529,8 +4529,8 @@
         "loesung": 3
       }
     ],
-    "erklaerungKurz": "Hashwerte sind deterministisch (gleiches Input = gleicher Hash) und sehr sensibel gegenüber Änderungen (eine Bit-Änderung = anderer Hash).",
-    "erklaerungLang": "Ein Hashwert wird mit einer Einwegfunktion berechnet, z. B. SHA-256 (SHA = Secure Hash Algorithm).\n• Deterministisch: Die gleiche Eingabe erzeugt immer den gleichen Hashwert – das ermöglicht die Integritätsprüfung.\n• Sensibel: Auch die kleinste Änderung der Eingabe (ein Bit) erzeugt einen völlig anderen Hash (Lawineneffekt).\n• Einweg: Aus dem Hash kann die Eingabe nicht rekonstruiert werden.\n• Das ist ideal für die Passwort-Speicherung (mit Salt) und für die Integritätsprüfung.\nMerke: Hashwerte sind keine Verschlüsselung, sondern Fingerabdrücke.",
+    "erklaerungKurz": "Hashwerte sind deterministisch (gleiche Eingabe = gleicher Hash) und sehr sensibel gegenüber Änderungen (eine Bit-Änderung = anderer Hash).",
+    "erklaerungLang": "Ein Hashwert wird mit einer Einwegfunktion berechnet, z. B. SHA-256 (SHA = Secure Hash Algorithm).\n• Deterministisch: Die gleiche Eingabe erzeugt immer den gleichen Hashwert – das ermöglicht die Integritätsprüfung.\n• Sensibel: Auch die kleinste Änderung der Eingabe (ein Bit) erzeugt einen völlig anderen Hash (Lawineneffekt).\n• Einweg: Aus dem Hash kann die Eingabe nicht rekonstruiert werden.\n• Das ist ideal für die Integritätsprüfung. Passwörter speichert man dagegen mit Salt und einem bewusst langsamen Verfahren wie bcrypt oder Argon2; SHA-256 allein genügt nicht.\nMerke: Hashwerte sind keine Verschlüsselung, sondern Fingerabdrücke.",
     "verweis": "Modul 06, Abschnitt 6.4 Hashwerte und Integritätsprüfung"
   },
   {
