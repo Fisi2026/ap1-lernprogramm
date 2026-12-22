@@ -10,6 +10,7 @@ const fs = require("fs"), path = require("path");
 const OUT = path.join(__dirname, "schema", "frage.schema.json");
 /* Gebiets-Codes aus der Single Source L.GEBIETE (logik.js) statt als vierte Kopie hier. */
 const L = require(path.join(__dirname, "kern.js"));   // N34 T6a (E56): Rechenkern aus neu/src/kern/*.ts, nicht mehr logik.js
+const TIPP_MAX = require("./tipp_regeln.js").MAX;
 const GEBIET_CODES = L.GEBIETE.map(/** @param {any} g */ g => Array.isArray(g) ? g[0] : g);
 if (GEBIET_CODES.length < 5) { throw new Error("L.GEBIETE liefert zu wenige Codes: " + GEBIET_CODES); }
 
@@ -65,6 +66,8 @@ const base = {
     erklaerungKurz: S(1),
     erklaerungLang: { type: "string" },
     verweis: { type: "string" },
+    /* TI0 (22.12.2026): Tipp auf der Karteikarte, nur auf Klick. Was er sagen darf, prueft tools/tipp_regeln.js. */
+    tipp: { type: "string", minLength: 1, maxLength: TIPP_MAX },
     /* E3 (08.12.2026, PLAN_E3_DECK_WISSENSPUNKTE §1): Wissenspunkt der Frage. Die Kennung muss in
        pool/wissenspunkte/<Modul>.json stehen – das prueft tools/wissenspunkte_pruefen.py (mehr als das Schema). */
     wissenspunkt: {

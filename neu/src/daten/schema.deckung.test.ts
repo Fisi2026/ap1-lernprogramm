@@ -41,7 +41,7 @@ function kernFehler(q: Q, s: number): string {
     die Art des Werts (`liste`/`objekt`/`zahl`/`text`). Erst diese Feinheit macht die Menge scharf: ein Schema,
     das `gebiet` nur noch als Pflicht, nicht mehr als Enum prueft, verliert `*.gebiet:"x"`, nicht `*.gebiet:weg`. */
 /** Grundfelder, die bei JEDEM Typ gleich geprueft werden – in der Menge als `*.` zusammengefasst. */
-const GRUND = ["erklaerungLang", "gebiet", "id", "modul", "thema", "verweis", "rechner", "wichtigkeit", "wissenspunkt"];   // rechner: K3-E65 / P7, 24.11.2026; wichtigkeit: A27; wissenspunkt: E3 08.12.2026
+const GRUND = ["erklaerungLang", "gebiet", "id", "modul", "thema", "verweis", "rechner", "wichtigkeit", "wissenspunkt", "tipp"];   // tipp: TI0 22.12.2026; rechner: K3-E65 / P7, 24.11.2026; wichtigkeit: A27; wissenspunkt: E3 08.12.2026
 
 function wertArt(w: unknown): string {
   if (w === undefined) return "weg";
@@ -58,6 +58,8 @@ const NUR_SCHEMA = [
   /* E3 (08.12.2026): `wissenspunkt` prueft nur das Schema (und tools/wissenspunkte_pruefen.py), der Kern liest es nur. */
   "*.wissenspunkt:\"\"", "*.wissenspunkt:\"x\"", "*.wissenspunkt:-1", "*.wissenspunkt:0", "*.wissenspunkt:[]",
   "*.wissenspunkt:null", "*.wissenspunkt:objekt", "*.wissenspunkt:true", "*.wissenspunkt:{}",
+  /* TI0 (22.12.2026): `tipp` prueft das Schema (und tools/tipp_regeln.js), der Kern liest ihn nicht. */
+  "*.tipp:\"\"", "*.tipp:-1", "*.tipp:0", "*.tipp:[]", "*.tipp:null", "*.tipp:true", "*.tipp:{}",
   "bild.distraktorErklaerungen:\"\"", "bild.distraktorErklaerungen:\"x\"", "bild.distraktorErklaerungen:-1",
   "bild.distraktorErklaerungen:0", "bild.distraktorErklaerungen:[]", "bild.distraktorErklaerungen:liste",
   "bild.distraktorErklaerungen:null", "bild.distraktorErklaerungen:true", "bild.distraktorErklaerungen:{}",
@@ -234,7 +236,8 @@ it("der ganze Pool ist fuer BEIDE gueltig", () => {
 
 it("Schema und Kern weichen GENAU in den bekannten Faellen ab – nicht mehr, nicht weniger", () => {
   const jeTyp = new Map<string, Q[]>();
-  for (const f of FRAGEN as unknown as Q[]) { const l = jeTyp.get(String(f.typ)) ?? []; if (l.length < 12) l.push(f); jeTyp.set(String(f.typ), l); }
+  /* Der Tipp kommt hier dazu, damit die Menge nicht davon abhaengt, welche Fragen schon einen haben (TI0). */
+  for (const f of FRAGEN as unknown as Q[]) { const l = jeTyp.get(String(f.typ)) ?? []; if (l.length < 12) l.push({ ...f, tipp: "Gehe Schritt für Schritt vor." }); jeTyp.set(String(f.typ), l); }
   expect(jeTyp.size).toBeGreaterThan(18);
   const nurSchema = new Set<string>(); const nurKern = new Set<string>(); let n = 0; let s = 0;
   for (const l of jeTyp.values()) for (const f of l) for (const v0 of varianten(f)) {

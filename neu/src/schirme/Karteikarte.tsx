@@ -19,6 +19,7 @@ import { Bildflaeche } from "@/fragetypen/Bildflaeche";
 import { Fragetext } from "./Fragetext";
 import { Rueckseite } from "./Rueckseite";
 import { Melden } from "./Melden";
+import { Tipp } from "./Tipp";
 import { Merkmalzeile } from "./Merkmalzeile";
 import { useKartenbuchung } from "./useKartenbuchung";
 import type { MerkHaken } from "./Melden";
@@ -125,6 +126,7 @@ export function Karteikarte({
 
         <div className={cn("flex flex-col gap-4 p-6", breit && "max-lg:px-4", !breit && "md:min-h-0 md:overflow-auto")}>
           <TypHilfeFalls frage={frage} merk={merk} />
+          {!geprueft && <Tipp frage={frage} />}
           <Antwortbereich frage={frage} poolId={roh.id} zustand={zustand} verdeckt={verdeckt} bildtext={bildtext}
                           ausVerlauf={ausVerlauf} antwortAusVerlauf={antwortAusVerlauf} automatisch={automatisch}
                           richtig={richtig} merk={merk} tu={tu}

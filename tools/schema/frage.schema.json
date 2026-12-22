@@ -100,6 +100,11 @@
     "verweis": {
       "type": "string"
     },
+    "tipp": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
     "wissenspunkt": {
       "type": "object",
       "required": [

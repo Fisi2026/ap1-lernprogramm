@@ -87,3 +87,4 @@
 | L07 | Kursdatei 07 (7.1, 7.4, 7.6) | geklärt (QL5): Verzug, Selbstvornahme, Zurückbehalten des doppelten Betrags, Abschlagszahlung, versteckte Mängel und Widerruf der Prokura stimmen mit dem Gesetzestext überein | Liste in `quellen_gelesen.txt` |
 | NEU1 | Kursdatei 07 (7.1) | geklärt (QL5): Die 12 Monate nach einer Reparatur gelten nur für Kaufverträge, die ab dem 31.07.2026 geschlossen sind. Im Kurs berichtigt | https://lxgesetze.de/egbgb/229-72 |
 | L07 | Kursdatei 07 (7.1 Vertragsbestandteile) | geklärt (QL5): Die Vertragsstrafe muss man sich bei der Annahme vorbehalten, das steht so in § 341 Abs. 3 BGB. Satz ergänzen? | https://dejure.org/gesetze/BGB/341.html ; keine Frage verlangt es, nichts ergänzt |
+| TI0 | Tippfunktion | Soll eine Antwort nach geöffnetem Tipp weniger zählen? | Gebaut ist: Der Tipp ändert nichts an Bewertung und Fehlerdeck. Dafür: Niemand meidet den Tipp aus Sorge um die Statistik. Dagegen: Die Statistik wirkt dann etwas zu gut |

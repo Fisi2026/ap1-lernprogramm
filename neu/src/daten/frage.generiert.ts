@@ -13,6 +13,7 @@ frage: string
 erklaerungKurz: string
 erklaerungLang?: string
 verweis?: string
+tipp?: string
 wissenspunkt?: {
 id: string
 naehe: ("kern" | "rand")

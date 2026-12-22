@@ -58,7 +58,8 @@ in `.tooling/` (gitignored, wie jsdom). Bei Schema-Regeländerung: build_schema.
 
 ## Optionale Felder (alle Typen)
 `erklaerungKurz`, `erklaerungLang`, `verweis` (Quelle/Theorie-Fundstelle), `antwort2` (Zahlen-Varianten für
-parametrisierte Fragen), `hinweisFD`/`hinweisSerie` (Laufzeit-Badges, nicht im Pool setzen).
+parametrisierte Fragen), `hinweisFD`/`hinweisSerie` (Laufzeit-Badges, nicht im Pool setzen),
+`tipp` (höchstens 160 Zeichen, Denkweg oder Formel, nie die Lösung; Regeln und Prüfer: `tools/tipp_regeln.js`; nicht in Fällen).
 
 ## Invarianten
 - Kein `el("<tr>/<td>")` im Renderer (HTML-Parser verwirft Tabellenzeilen ohne `<table>`).

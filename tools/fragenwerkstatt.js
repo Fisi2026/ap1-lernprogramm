@@ -25,6 +25,7 @@ const { spawn } = require("child_process");
 const L = require("./kern.js");
 const { PUNKTELISTE } = require(path.join(__dirname, "..", "neu", "src", "kern", "neutypen", "punkteliste.ts"));
 const { istWortsalat } = require(path.join(__dirname, "..", "neu", "src", "kern", "wortsalat.ts"));
+const TIPP = require("./tipp_regeln.js");
 const WURZEL = path.join(__dirname, "..");
 
 /** @typedef {any} Frage */
@@ -232,6 +233,10 @@ const REGELN = [
       const nr = [...String(f.verweis || "").matchAll(/Abschnitte? ((?:\d\.\d{1,2}(?:, | und |\/| & )?)+)/g)].flatMap((m) => (m[1] || "").match(/\d\.\d{1,2}/g) || []);
       return nr.filter((x) => !abschnitte("0" + x[0]).has(x)).join(", "); },
     ja: { verweis: "Modul 01, Abschnitt 1.77 – Gibt es nicht" }, nein: { verweis: "Modul 01, Abschnitt 1.1 – Meilensteine" } },
+  { id: "W32", art: "F", titel: "Tipp verrät die Lösung oder ist zu lang (tools/tipp_regeln.js)", pruefe: (f) => TIPP.fehler(f).join(" | "),
+    ja: { typ: "mc", frage: "x", optionen: ["Router", "Switch"], loesungIndex: 0, tipp: "Denke an den Router." }, nein: { typ: "mc", frage: "x", optionen: ["Router", "Switch"], loesungIndex: 0, tipp: "Wer verbindet Netze?" } },
+  { id: "W33", art: "L", titel: "Tipp nennt einen Begriff der Bewertung", pruefe: (f) => TIPP.verdacht(f),
+    ja: { frage: "Warum?", schluesselbegriffe: { pflicht: [["Redundanz"]] }, tipp: "Denke an Redundanz." }, nein: { frage: "Warum?", schluesselbegriffe: { pflicht: [["Redundanz"]] }, tipp: "Was passiert beim Ausfall?" } },
   /* ---- nur fuer neue Fragen ---- */
   { id: "N01", art: "F", nurNeu: true, titel: "ap1 mindestens 1 und Katalogstelle im Grund", pruefe: (f) => (f.szenarioTeil ? "" : !f.wichtigkeit || !(f.wichtigkeit.ap1 >= 1) ? "wichtigkeit.ap1 fehlt oder ist 0" : /^ZPA 2024: T\d-\d\d/.test(f.wichtigkeit.grund || "") ? "" : "grund ohne Katalogstelle „ZPA 2024: T1-…“"),
     ja: { wichtigkeit: { ap1: 0, ap2: 1, grund: "ZPA 2024: T1-01.01 x" } }, nein: { wichtigkeit: { ap1: 2, ap2: 1, grund: "ZPA 2024: T1-01.01 x" } } },
