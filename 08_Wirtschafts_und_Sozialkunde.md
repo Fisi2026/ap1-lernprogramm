@@ -841,7 +841,7 @@ bürgerlichen Namen.
 | Firmenart | Bildung | Beispiel |
 |---|---|---|
 | **Personenfirma** | Name eines oder mehrerer Inhaber | Hilde Brandt e.K. |
-| **Sachfirma** | Gegenstand des Unternehmens | Nordlicht Netzwerktechnik GmbH |
+| **Sachfirma** | Gegenstand des Unternehmens | Kieler Netzwerktechnik GmbH |
 | **Fantasiefirma** | frei erfundener Name | Lumavio GmbH |
 | **Mischfirma** | Kombination daraus | Brandt Systemhaus GmbH (Name + Gegenstand) |
 
