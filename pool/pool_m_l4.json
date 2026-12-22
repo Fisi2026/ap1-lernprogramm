@@ -539,10 +539,10 @@
       "",
       "Die SLA ist bewusst auf Montag bis Freitag und 6 bis 18 Uhr begrenzt (\"Monday through Friday\", \"6:00 AM and 6:00 PM\").",
       "Richtig ist, dass Wartungen ausgenommen sind, aber die Verfügbarkeit ist auf die genannten Zeiten begrenzt.",
-      "Die SLA ist explizit NICHT rund um die Uhr gültig."
+      "„per calendar month“ nennt nur den Bezugszeitraum. Gemessen wird darin allein montags bis freitags von 6 bis 18 Uhr."
     ],
     "erklaerungKurz": "\"99.9% uptime... measured between 6:00 AM and 6:00 PM Monday through Friday\" – die Garantie gilt nur montags bis freitags von 6 bis 18 Uhr.",
-    "erklaerungLang": "Cloud-SLAs (Service Level Agreements) definieren Verfügbarkeitszusagen oft differenziert nach Zeit und Ausnahmefällen. \"Monday through Friday\" schließt Wochenenden aus, \"6:00 AM to 6:00 PM\" schließt Nächte aus. \"Excluded from this guarantee\" sind Wartungen und höhere Gewalt – das sind Ausnahmen von der 99,9%-Zusage, nicht Bedingungen dafür. Ein häufiger Fehler: SLAs als rund-um-die-Uhr zu interpretieren, wenn sie zeitlich begrenzt sind.",
+    "erklaerungLang": "Cloud-SLAs (Service Level Agreements) definieren Verfügbarkeitszusagen oft differenziert nach Zeit und Ausnahmefällen. \"Monday through Friday\" schließt Wochenenden aus, \"between 6:00 AM and 6:00 PM\" schließt Nächte aus. \"Excluded from this guarantee\" sind Wartungen und höhere Gewalt – das sind Ausnahmen von der 99,9%-Zusage, nicht Bedingungen dafür. Ein häufiger Fehler: SLAs als rund-um-die-Uhr zu interpretieren, wenn sie zeitlich begrenzt sind.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
     "wissenspunkt": {
       "id": "M02-englisch-geschaeft",
@@ -562,7 +562,7 @@
     "gebiet": "A1",
     "typ": "mehrfach",
     "schwierigkeit": 2,
-    "frage": "Die Stadtallendorfer Anwendungsbetreuung GmbH erhält einen Changelog: \"Version 3.2.1 (Released June 2026): Fixed critical bug in invoice module causing data corruption. Updated payment gateway integration. Improved error logging. Known issues: Reports export may timeout with large datasets. UI responsiveness on mobile devices needs optimization. Download: [link]\" – Welche Aussagen stimmen? (Mehrfachauswahl)",
+    "frage": "Die Stadtallendorfer Anwendungsbetreuung GmbH erhält einen Changelog: \"Version 3.2.1 (Released June 2026): Fixed critical bug in invoice module causing data corruption. Updated payment gateway integration. Improved error logging. Known issues: Report export may time out with large datasets. UI responsiveness on mobile devices needs optimization. Download: [link]\" – Welche Aussagen stimmen? (Mehrfachauswahl)",
     "optionen": [
       "Version 3.2.1 wurde im Juni 2026 veröffentlicht.",
       "Ein kritischer Fehler im Rechnungsmodul wurde behoben.",
@@ -580,11 +580,11 @@
       "",
       "",
       "",
-      "Der Changelog nennt unter \"Known issues\": \"Reports export may timeout with large datasets\" – bei großen Datenmengen kann es Timeouts geben.",
+      "Der Changelog nennt unter \"Known issues\": \"Report export may time out with large datasets\" – bei großen Datenmengen kann es Timeouts geben.",
       ""
     ],
-    "erklaerungKurz": "Die ersten drei Punkte sind direkt im Text genannt. \"Known issues\" listet Optimierungsbedarf für mobil auf; Timeouts beim Report-Export sind ein bekanntes Problem.",
-    "erklaerungLang": "Changelogs folgen typischen Mustern: Versionsnummer, Release-Datum, Bugfixes, Updates, Known Issues. \"May timeout\" = bekanntes Problem, das auftreten kann, aber nicht jedes Mal auftritt. \"Needs optimization\" = noch nicht optimiert. Das Verständnis solcher technischen Ankündigungen ist zentral für IT-Profis.",
+    "erklaerungKurz": "Veröffentlichung im Juni 2026, behobener Fehler im Rechnungsmodul und aktualisierte Payment-Gateway-Integration stehen direkt im Text. \"Known issues\" nennt Optimierungsbedarf auf mobilen Geräten; Timeouts beim Report-Export sind ein bekanntes Problem.",
+    "erklaerungLang": "Changelogs folgen typischen Mustern: Versionsnummer, Release-Datum, Bugfixes, Updates, Known Issues. \"May time out\" = bekanntes Problem, das auftreten kann, aber nicht jedes Mal auftritt. \"Needs optimization\" = noch nicht optimiert. Das Verständnis solcher technischen Ankündigungen ist zentral für IT-Profis.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
     "wissenspunkt": {
       "id": "M02-englisch-technik",
@@ -604,7 +604,7 @@
     "gebiet": "A1",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Ein Support-Ticket zu einem Druckersystem bei Neustädter Druckservice GmbH enthält: \"Customer escalated the issue due to unresolved problem for 5 days. Printer offline, no error log available. Suggested action: Power cycle the device for 30 seconds and check if firmware is current. If issue persists after restart, we will escalate to level 3 support.\" – Wie soll der Kunde zunächst reagieren?",
+    "frage": "Ein Support-Ticket zu einem Druckersystem bei Neustädter Druckservice GmbH enthält: \"Customer escalated the ticket because the problem has been unresolved for 5 days. Printer offline, no error log available. Suggested action: Power cycle the device (unplug it for 30 seconds) and check whether the firmware is up to date. If the issue persists after the restart, we will escalate to level 3 support.\" – Wie soll der Kunde zunächst reagieren?",
     "optionen": [
       "Den Drucker 30 Sekunden vom Strom trennen, neu starten und die Firmware prüfen",
       "Sofort den Level-3-Support des Herstellers kontaktieren",
@@ -614,12 +614,12 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Level 3 Support wird nur kontaktiert, wenn das Problem nach dem Neustart weiterbesteht (\"if issue persists after restart\").",
+      "Level 3 Support wird nur kontaktiert, wenn das Problem nach dem Neustart weiterbesteht (\"if the issue persists after the restart\").",
       "Das Ticket sagt explizit: \"no error log available\" – es gibt kein Fehlerprotokoll.",
       "Ein Austausch ist nicht erwähnt; der Support schlägt erst einfache Maßnahmen vor."
     ],
-    "erklaerungKurz": "\"Suggested action: Power cycle the device for 30 seconds and check if firmware is current\" – das ist der erste Schritt.",
-    "erklaerungLang": "Support-Tickets folgen Eskalationsstufen: Level 1 = einfache Maßnahmen (Neustart, Firmware-Check), Level 2/3 = tiefere Diagnose. \"If issue persists after restart, we will escalate\" = erst testen, dann eskalieren. Das ist die übliche Logik im IT-Support.",
+    "erklaerungKurz": "\"Power cycle the device (unplug it for 30 seconds) and check whether the firmware is up to date\" – das ist der erste Schritt.",
+    "erklaerungLang": "Support-Tickets folgen Eskalationsstufen: Level 1 = einfache Maßnahmen (Neustart, Firmware-Check), Level 2/3 = tiefere Diagnose. \"If the issue persists after the restart, we will escalate\" = erst testen, dann eskalieren. Das ist die übliche Logik im IT-Support.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
     "wissenspunkt": {
       "id": "M02-englisch-meldungen",
@@ -681,10 +681,10 @@
     "gebiet": "A1",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Kirtorfer Sicherheitsberatung GmbH erhält folgende E-Mail von einem Sicherheitsdienstleister: \"URGENT: Employees in your organization have been targeted by phishing emails claiming to be from our IT department. Do NOT open attachments or click links from unexpected emails. If you have already opened a suspicious email, please report it immediately to [email] and change your password. These emails are fake and may contain malware.\" – Was sollen die Mitarbeiter NICHT tun?",
+    "frage": "Kirtorfer Sicherheitsberatung GmbH erhält folgende E-Mail von einem Sicherheitsdienstleister: \"URGENT: Employees in your organization have been targeted by phishing emails claiming to be from your IT department. Do NOT open attachments or click links from unexpected emails. If you have already opened a suspicious email, please report it immediately to your help desk and change your password. These emails are fake and may contain malware.\" – Was sollen die Mitarbeiter NICHT tun?",
     "optionen": [
       "Anhänge öffnen oder auf Links in unerwarteten E-Mails klicken",
-      "Verdächtige E-Mails dem IT-Department melden",
+      "Verdächtige E-Mails sofort dem Helpdesk melden",
       "Ihr Passwort ändern, falls sie eine verdächtige E-Mail geöffnet haben",
       "Mit dem Sicherheitsdienstleister kommunizieren"
     ],

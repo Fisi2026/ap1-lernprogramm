@@ -16,3 +16,6 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - RT3: `neu/src/kern/neutypen/diagramm_vergleich.ts` `normKard`: Im Klassendiagramm gilt „*“ nicht als „0..*“, obwohl UML beides gleich setzt (M04-873, M04-804). Nur für die Palette `klasse` gleichsetzen, mit rotem Test.
 - RT3: Aggregation und Komposition erwarten die Richtung „vom Teil zum Ganzen“ (`diagramm_paletten.ts` Zeile 92), die Eingabe sagt das nirgends. Hinweis neben „von“ und „nach“ prüfen.
 - RT3/RT4: 10 neue Fragen: `verweis.bestand.test.ts` um weitere 10 erhöhen (vor dem Eintragen messen), erzeugte Dateien neu bauen, Pool-Sollwerte nachziehen.
+- E1: 8 neue Fragen: `verweis.bestand.test.ts` jetzt 1717 und 1778 (gemessen), erzeugte Dateien neu bauen, Pool-Sollwerte nachziehen.
+- RT1 (gemessen in E1): `schema.deckung.test.ts` meldet jetzt 136 statt 129 bekannte Abweichungen, darunter neue Zeilen „netzplan.gewichte“ und „netzplan.vorgaenge“ durch die neuen Netzpläne. Nach dem Lesen nachziehen.
+- E1: M02-901, M02-906 und M02-907 bei 390 px ansehen (lange Texte, acht Schritte).
