@@ -68,3 +68,4 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **✗ vor einer Verneinung** (L06, Kurs 06): „✗ Keine Sonderzeichen erzwingen“ sagt das Gegenteil. Suchweg: `✗ Kein|❌ Kein|✗ Nicht` in Kursdateien und Spickzettel.
 - erledigt (L07): Der Begriff „Kostenerreichungsgrad“ steht in Kurs 7.7 in der Tabelle und ist jetzt in einem Satz erklärt.
 - **„Mit Unterschrift“ statt „mit Abnahme“** (L07, Kurs 07 an vier Stellen): Die Abnahme wirkt auch ohne Unterschrift. Suchweg: `Unterschrift|Unterzeichnung` mit `Gewährleistung|Gefahr|fällig`, auch in Spickzettel und Kurzseiten.
+- **Eine Seite genügt nicht für die Tarifbindung** (L08, Kurs 8.6): „Betrieb ist im Verband, also gilt der Tarif“ stimmt nur für Gewerkschaftsmitglieder. Suchweg: `Verband` mit `müsste|gilt|muss`, auch in Spickzettel und Kurzseiten.
