@@ -34,3 +34,4 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **IDS am falschen Segment** (M06-623): Ein NIDS sieht nur das Segment, an dem es hängt; am Core-Switch im LAN keinen DMZ-Verkehr.
 - **Beauftragte „verantworten“ nicht** (M06-209): Datenschutzbeauftragte beraten und überwachen, verantwortlich bleibt das Unternehmen. Suchweg: `beauftragte.{0,40}verantwort`.
 - **Erklärungen zweier falscher Optionen vertauscht** (M07-203, M07-205): Jede Erklärung gegen ihre eigene Option lesen. Poolweit über gemeinsame Wörter gemessen (F096): M07-205 war der einzige klare Treffer; M07-203 fiel nur beim Lesen auf, die Messung findet also nicht alle.
+- **Das Verb nennt die Vertragsart** (M07-301, M07-302): „kauft“ oder „vermietet“ verrät die Lösung, wenn nach der Vertragsart gefragt wird. Neutral: „bezieht“, „stellt bereit“. Poolweit gesucht (F099): sonst kein Fall.

@@ -5137,7 +5137,7 @@
       "Monatliche Betreuung mit 24/7-Monitoring, Patches und zugesicherter Reaktionszeit",
       "Kostenlose Beseitigung eines bei der Abnahme festgestellten Mangels am neuen Server",
       "Die Schlussrechnung über das abgeschlossene Projekt samt Abnahmeprotokoll und Dokumentation",
-      "Einmaliger Verkauf einer Firewall für ein anderes Problem, ohne Laufzeit und ohne Kennzahlen"
+      "Einmaliger Verkauf einer Firewall für die neue Außenstelle samt Einbau und Inbetriebnahme"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -5377,7 +5377,7 @@
     "gebiet": "A5",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Ein Kunde kauft beim Systemhaus 20 Monitore für seine Arbeitsplätze. Die Geräte werden sofort übergeben, das Eigentum geht auf den Käufer über, die Gewährleistung beträgt 2 Jahre. Um welche Vertragsart handelt es sich?",
+    "frage": "Ein Kunde bezieht vom Systemhaus 20 Monitore für seine Arbeitsplätze. Die Geräte werden sofort übergeben und bezahlt, das Eigentum geht auf den Kunden über, die Gewährleistung beträgt 2 Jahre. Um welche Vertragsart handelt es sich?",
     "optionen": [
       "Kaufvertrag",
       "Werkvertrag",
@@ -5412,7 +5412,7 @@
     "gebiet": "A5",
     "typ": "freitext",
     "schwierigkeit": 3,
-    "frage": "Ein Cloud-Service-Anbieter vermietet an die Hehlingen Cloudservice GmbH drei virtuelle Maschinen gegen eine monatliche Gebühr von 2.000 EUR. Die VMs sind konfiguriert und laufen rund um die Uhr. Der Anbieter schuldet eine Verfügbarkeit von 99,5 %. Um welche Vertragsart handelt es sich? Begründen Sie.",
+    "frage": "Ein Cloud-Anbieter stellt der Hehlingen Cloudservice GmbH drei virtuelle Maschinen bereit, gegen eine monatliche Gebühr von 2.000 EUR. Die VMs sind konfiguriert und laufen rund um die Uhr. Der Anbieter schuldet eine Verfügbarkeit von 99,5 %. Um welche Vertragsart handelt es sich? Begründen Sie.",
     "musterloesung": "Dies ist ein Servicevertrag (mit SLA) oder – aus vertragsrechtlicher Perspektive – ein Mietvertrag mit Servicevereinbarung. Es ist NICHT: (1) Werkvertrag – es wird kein Werk erstellt, sondern eine laufende Leistung (Betrieb); (2) Kaufvertrag – es gibt keinen Eigentumsübergang; (3) Dienstvertrag im klassischen Sinne – es ist eine Dauerleistung mit definierten Qualitätsstandards. Begründung: Der Anbieter schuldet die VERFÜGBARKEIT einer Leistung (99,5 %), nicht nur Bemühen (wie beim Dienstvertrag). Die monatliche Gebühr ist wiederkehrend (Miet-Struktur). Das SLA mit Verfügbarkeitszusage ist typisch für moderne IT-Service-Verträge und konkretisiert die messbare Servicegüte, ohne die Vertragsart zu ersetzen.",
     "punkteliste": {
       "punkte": [
@@ -5618,7 +5618,7 @@
       "",
       "Schlechtleistung wäre, wenn alle 5 PCs Windows 11 hätten, aber z. B. nur 8 GB statt 16 GB RAM.",
       "Minderlieferung wäre, wenn insgesamt nur 3 statt 5 PCs geliefert würden (quantitativ).",
-      "Garantiemangel ist nicht die Bezeichnung – dies wäre Qualitätsmangel/Schlechtleistung."
+      "Den Fachbegriff gibt es nicht: Eine Garantie ist eine freiwillige Zusage. Hier weicht die gelieferte Ware vom Vertrag ab."
     ],
     "erklaerungKurz": "Es wurde etwas anderes geliefert als vereinbart (Windows 10 statt Windows 11). Das ist Falschlieferung oder „aliud“ (lat. „etwas anderes“).",
     "erklaerungLang": "Hier liegt eine Falschlieferung (aliud) vor – geliefert wurde ein anderes Produkt als vereinbart.\n• Falschlieferung (aliud) bedeutet: Ein anderes Produkt bzw. eine andere Art wird geliefert als vereinbart.\n• Hier wurden 2 PCs mit einem anderen Betriebssystem ausgeliefert.\n• Es ist nicht nur mangelhaft in der Qualität, sondern grundsätzlich falsch (Windows 10 ≠ Windows 11).\n• Der Kunde verlangt zuerst Nacherfüllung – also die korrekte Windows-11-Einrichtung; erst nach erfolgloser Nachfrist kommen Rücktritt oder Minderung in Betracht.\nMerke: Die Rechtsfolgen sind dieselben wie bei der Schlechtleistung – die Nacherfüllung geht vor.",
@@ -5641,7 +5641,7 @@
     "gebiet": "A5",
     "typ": "dropdown",
     "schwierigkeit": 3,
-    "frage": "Die Nussbaumer Systemintegration GmbH liefert eine IT-Lösung. Bei der Übergabe prüft der Auftraggeber die Anlage und stellt mehrere Mängel fest. Nach schriftlicher Mängelrüge hat er das Recht auf ___. Wird dieser nicht erfüllt, kann er die Vergütung ___ (um den Minderwert) oder vom Vertrag ___ . Die Mängelgewährleistung beginnt mit ___ und dauert typisch ___ Jahre.",
+    "frage": "Die Nussbaumer Systemintegration GmbH liefert eine IT-Lösung. Bei der Übergabe prüft der Auftraggeber die Anlage und stellt mehrere Mängel fest. Nach schriftlicher Mängelrüge hat er das Recht auf ___. Bleibt das ohne Erfolg, kann er die Vergütung ___ (um den Minderwert) oder vom Vertrag ___ . Die Mängelgewährleistung beginnt mit ___ und dauert typisch ___ Jahre.",
     "luecken": [
       {
         "optionen": [
