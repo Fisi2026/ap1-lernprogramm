@@ -25,20 +25,29 @@ Die drei Schutzziele bilden das Fundament jeder IT-Sicherheitsstrategie:
 | **Vertraulichkeit** (Confidentiality) | Nur berechtigte Personen können auf Daten zugreifen | Kundendaten bleiben privat, keine unbefugte Einsicht | Verschlüsselung, Zugriffsrechte, Authentifizierung |
 | **Integrität** (Integrity) | Daten sind vollständig und unverändert | Datenbank wurde nicht manipuliert | Hashwerte, digitale Signaturen, Änderungsprotokolle |
 
-**Merksatz:** CIA = Drei Säulen der Sicherheit – keiner darf wegfallen!
+**Merksatz:** CIA = drei Säulen der Sicherheit – keine darf wegfallen!
 
-Häufig wird als viertes Ziel die **Authentizität** genannt (Echtheit des Absenders; Maßnahmen: digitale Signatur, Zertifikat). Erweitert kommt die **Zurechenbarkeit (Verbindlichkeit)** hinzu – Protokolle, persönliche Konten und Zeitstempel weisen nach, WER gehandelt hat.
+**So finden Sie das verletzte Schutzziel:** Fragen Sie, was mit den Daten passiert ist.
+- Jemand **liest** sie unbefugt → **Vertraulichkeit**
+- Jemand **ändert** sie unbefugt → **Integrität**
+- Berechtigte **kommen nicht mehr heran** (Ausfall, Verschlüsselung durch Ransomware) → **Verfügbarkeit**
+
+⚠️ **Typische Fallen:** Ein Vorfall kann mehrere Ziele zugleich verletzen, z. B. wenn Ransomware Daten vor dem Verschlüsseln kopiert. Und: Authentizität gehört **nicht** zu den drei CIA-Zielen, auch wenn sie oft daneben genannt wird.
+
+Häufig wird als viertes Ziel die **Authentizität** genannt (Echtheit des Absenders; Maßnahmen: digitale Signatur, Zertifikat). Erweitert kommt die **Zurechenbarkeit (Verbindlichkeit)** hinzu: Protokolle, persönliche Konten und Zeitstempel weisen nach, WER gehandelt hat. Damit soll niemand seine Handlung später abstreiten können (Nichtabstreitbarkeit).
 
 ### Technische und organisatorische Maßnahmen (TOM)
 
-**Rechtliche Grundlage:** Art. 32 DSGVO (Datenschutz-Grundverordnung) verpflichtet zur Implementierung angemessener technischer und organisatorischer Maßnahmen.
+**Rechtliche Grundlage:** Art. 32 DSGVO (Datenschutz-Grundverordnung) verpflichtet zur Implementierung angemessener technischer und organisatorischer Maßnahmen. **Angemessen** heißt: Die Maßnahmen passen zum Risiko. Dabei zählen auch der Stand der Technik und die Kosten. Darum gibt es keine feste Liste: Wer Gesundheitsdaten vieler Patienten verarbeitet, muss mehr tun als ein Verein mit einer einfachen Mitgliederliste.
+
+**So unterscheiden Sie die beiden Gruppen:** **Technisch** ist, was ein Gerät, ein Programm oder eine Vorrichtung (z. B. ein Türschloss) selbst durchsetzt. **Organisatorisch** ist, was Regeln, Abläufe und Schulung bei Menschen bewirken.
 
 **Technische Maßnahmen (T):**
 - **Verschlüsselung:** Symmetrisch (schnell, ein Schlüssel, z. B. AES), asymmetrisch (langsam, Schlüsselpaar öffentlich/privat, z. B. RSA), hybrid (Sitzungsschlüssel symmetrisch, Austausch asymmetrisch, z. B. TLS)
 - Virenschutz und Malware-Protection
 - Personal Firewall (Softwarezugriff auf Netzwerk limitieren)
 - Backup und Notfallwiederherstellung (Verfügbarkeit)
-- Netzwerk-Segmentierung und DMZ (Demilitarisierte Zone)
+- Netzwerk-Segmentierung (das Netz in getrennte Bereiche teilen) und DMZ (Demilitarisierte Zone; eigener Bereich für Server, die aus dem Internet erreichbar sind – Aufbau: AP2, siehe 6.4)
 - **Pseudonymisierung** personenbezogener Daten, wo möglich (Art. 32 Abs. 1 lit. a DSGVO; Erklärung siehe unten)
 
 **Organisatorische Maßnahmen (O):**
@@ -46,7 +55,9 @@ Häufig wird als viertes Ziel die **Authentizität** genannt (Echtheit des Absen
 - Schulungen und Awareness-Programme (Phishing-Simulation, Sensibilisierung)
 - Berechtigungskonzepte (Prinzip der minimalen Rechte)
 - Regeln für Zutritt und Zugriff (wer darf wohin, wer darf was); die Durchsetzung mit Zutrittskarte oder Dateirechten ist technisch
-- Berichtswesen und Incident Management
+- Berichtswesen und Incident Management (Umgang mit Sicherheitsvorfällen)
+
+⚠️ **Typische Falle:** Die Passwort-**Richtlinie** ist organisatorisch, die technische **Prüfung** der Passwortlänge bei der Anmeldung ist technisch. Schulungen zählen zu den organisatorischen Maßnahmen; manche Quellen führen sie als eigene, personelle Gruppe.
 
 **Wirkungszeitpunkt:** Jede TOM wirkt entweder **präventiv** (vorbeugend, bevor etwas passiert – Firewall, Verschlüsselung,
 Schulung) oder **reaktiv** (nach dem Vorfall, um den Schaden zu begrenzen – Backup zurückspielen, Notfallplan aktivieren).
@@ -56,7 +67,16 @@ Art (technisch/organisatorisch) und Zeitpunkt sind unabhängig: Ein gutes Sicher
 
 ### Virenschutz (Malware-Schutz)
 
-Virenschutz ist eine **technische Maßnahme** (TOM) gegen Schadsoftware (Malware: Viren, Würmer, Trojaner, Ransomware). Ein Virenschutzprogramm erkennt Schadsoftware auf drei Wegen:
+Virenschutz ist eine **technische Maßnahme** (TOM) gegen Schadsoftware (Malware). Die wichtigsten Arten:
+
+| Art | Kennzeichen |
+|---|---|
+| **Virus** | hängt sich an eine Datei und verbreitet sich, wenn sie geöffnet oder weitergegeben wird |
+| **Wurm** | verbreitet sich selbstständig über das Netz, ohne dass jemand eine Datei öffnet |
+| **Trojaner** | tarnt sich als nützliches Programm und führt heimlich Schadfunktionen aus |
+| **Ransomware** | verschlüsselt Daten und fordert Lösegeld |
+
+Ein Virenschutzprogramm erkennt Schadsoftware auf drei Wegen:
 
 | Verfahren | Wie es erkennt | Stärke / Grenze |
 |---|---|---|
@@ -80,7 +100,9 @@ Virenschutz ist eine **technische Maßnahme** (TOM) gegen Schadsoftware (Malware
 | Rolle | Aufgabe | Rechtsgrundlage | Pflicht? |
 |---|---|---|---|
 | **IT-Sicherheitsbeauftragter** | Informationssicherheit im Unternehmen generell (Schutzziele, Maßnahmen) | Unternehmensverantwortung, BSI-Empfehlungen | Meist freiwillig |
-| **Datenschutzbeauftragter (DSB)** | Schutz personenbezogener Daten, Compliance mit DSGVO/BDSG | Art. 37 DSGVO, § 38 BDSG | Pflicht (meist ab ~20 Personen mit ständiger automatisierter Verarbeitung) |
+| **Datenschutzbeauftragter (DSB)** | berät beim Schutz personenbezogener Daten und überwacht, ob DSGVO und BDSG eingehalten werden | Art. 37 bis 39 DSGVO, § 38 BDSG | Pflicht in der Regel ab 20 Personen, die ständig mit der automatisierten Verarbeitung beschäftigt sind |
+
+⚠️ **Typische Falle:** Beauftragte beraten und überwachen. **Verantwortlich bleibt das Unternehmen.**
 
 ### IT-Sicherheitsrichtlinien – Passwort-Policy
 
@@ -89,9 +111,9 @@ Moderne BSI-Empfehlungen (Stand 2024):
 - **Keine erzwungenen regelmäßigen Wechsel** ohne Anlass (führt zu schwachen Passwörtern)
 - **Passwort-Historie:** die letzten 5 Passwörter nicht erneut verwenden
 - **Pro Dienst ein eigenes Passwort** – sonst öffnet ein Leak bei einem Dienst alle Konten (Credential-Stuffing: Angreifer probieren gestohlene Zugangsdaten bei vielen anderen Diensten aus)
-- **Speicherung nur gehasht mit Salt** – mit einem bewusst langsamen Verfahren wie **bcrypt, scrypt oder Argon2**;
+- **Speicherung nur gehasht mit Salt** – gehasht heißt: Statt des Passworts wird ein nicht umkehrbarer Prüfwert gespeichert. Das **Salt** ist ein Zufallswert je Benutzer, der vor dem Hashen an das Passwort angehängt und mit dem Prüfwert gespeichert wird; dadurch nützen vorberechnete Hash-Tabellen (Rainbow Tables) nichts. Nötig ist ein bewusst langsames Verfahren wie **bcrypt, scrypt oder Argon2**;
   ein schneller Hash wie SHA-256 allein genügt für Passwörter nicht
-- **Multi-Faktor-Authentifizierung (MFA)** bevorzugt (2. Faktor: SMS, Authenticator-App, Hardware-Token)
+- **Multi-Faktor-Authentifizierung (MFA)** bevorzugt (2. Faktor: SMS, Authenticator-App, Hardware-Token) – die SMS ist der schwächste davon, weil Angreifer eine Rufnummer auf eine eigene SIM-Karte übertragen lassen können (SIM-Swapping)
 - **Passkeys** als Alternative: Anmeldung ohne Passwort. Der private Schlüssel bleibt beim Nutzer (z. B. auf dem Smartphone, freigegeben per PIN oder Fingerabdruck),
   der Dienst speichert nur den öffentlichen Schlüssel. Auf einer gefälschten Anmeldeseite funktioniert er nicht, weil er an die echte Webadresse gebunden ist; das schützt vor Phishing
 - **Passwort-Manager** empfohlen: erzeugt für jeden Dienst ein eigenes zufälliges Passwort und legt alle in einem Tresor ab,
@@ -99,13 +121,13 @@ Moderne BSI-Empfehlungen (Stand 2024):
 
 ### Social Engineering: der Angriff auf den Menschen
 
-Die meisten erfolgreichen Angriffe brechen keine Verschlüsselung — sie **umgehen die Technik
+Viele erfolgreiche Angriffe brechen keine Verschlüsselung — sie **umgehen die Technik
 und sprechen den Menschen an**. Beim **Social Engineering** bringt der Angreifer ein Opfer dazu,
-freiwillig Daten herauszugeben oder eine Handlung auszuführen. Ausgenutzt werden dabei immer
-dieselben vier Hebel: **Autorität, Zeitdruck, Hilfsbereitschaft und Neugier.**
+freiwillig Daten herauszugeben oder eine Handlung auszuführen. Ausgenutzt werden dabei vor allem
+diese Hebel: **Autorität, Zeitdruck, Vertrauen, Hilfsbereitschaft und Neugier.**
 
-⚠️ **Deshalb hilft gegen Social Engineering keine Firewall.** Die Gegenmaßnahme ist
-organisatorisch: Schulung, klare Meldewege und feste Regeln für Ausnahmen.
+⚠️ **Deshalb genügt gegen Social Engineering keine Firewall.** Am wichtigsten sind organisatorische
+Maßnahmen: Schulung, klare Meldewege und feste Regeln für Ausnahmen. Technik wie Mailfilter, zweiter Faktor und Passkeys ergänzt sie.
 
 **Die Angriffsarten, die man unterscheiden können muss:**
 
@@ -113,7 +135,7 @@ organisatorisch: Schulung, klare Meldewege und feste Regeln für Ausnahmen.
 |---|---|---|
 | **Phishing** | Massenhafte gefälschte E-Mails oder Webseiten, die zur Eingabe sensibler Daten verleiten | unpersönliche Anrede, generischer Text, an viele gleichzeitig |
 | **Spear-Phishing** | **Gezielter** Angriff auf eine bestimmte Person, mit echtem Namen, Abteilung und Vorgang | wirkt persönlich und plausibel — deshalb gefährlicher |
-| **CEO-Fraud / BEC** | Angeblicher Chef oder Geschäftspartner fordert eine **sofortige Überweisung** oder Daten | Autorität + extremer Zeitdruck, „streng vertraulich, keine Rückfragen" |
+| **CEO-Fraud / BEC** (Business Email Compromise) | Angeblicher Chef oder Geschäftspartner fordert eine **sofortige Überweisung** oder Daten | Autorität + extremer Zeitdruck, „streng vertraulich, keine Rückfragen" |
 | **Pretexting** | Der Angreifer erfindet einen **Vorwand** und gibt sich als jemand anderes aus („Ich bin der IT-Support") | eine Rolle, die Vertrauen schafft, meist am Telefon |
 | **Baiting** | Ein **Köder** wird ausgelegt, z. B. ein USB-Stick auf dem Parkplatz | „Gefundene" Datenträger, verlockende Downloads |
 | **Shoulder Surfing** | Der Angreifer schaut **über die Schulter** mit — PIN, Passwort, Ausweis | physische Nähe, offene Bildschirme |
@@ -148,17 +170,26 @@ Fünf Merkmale, von denen in einer Prüfungsaufgabe meist drei genannt werden so
   **Verschweigen ist der teuerste Fehler** — je später die Meldung, desto größer der Schaden.
 
 **Organisatorische Gegenmaßnahmen im Unternehmen:**
-- **Awareness-Schulungen und Phishing-Simulationen** (siehe TOM, organisatorische Maßnahmen)
-- **Vier-Augen-Prinzip bei Zahlungen** — die wirksamste Einzelmaßnahme gegen CEO-Fraud
+- **Awareness-Schulungen und Phishing-Simulationen** (Awareness = Sicherheitsbewusstsein; siehe TOM, organisatorische Maßnahmen).
+  Nach einer Simulation folgen Auswertung, gezielte Schulung und eine **neue Simulation**. Niemand wird bloßgestellt, sonst meldet keiner mehr etwas.
+- **Vier-Augen-Prinzip bei Zahlungen** (zwei Personen müssen zustimmen) — besonders wirksam gegen CEO-Fraud
 - **Feste Rückrufregel** bei Zahlungs- oder Datenanfragen per Mail
-- **Besucherausweise und Zutrittsregeln** gegen Tailgating, **Clean Desk** und Blickschutzfilter
+- **Besucherausweise und Zutrittsregeln** gegen Tailgating, **Clean Desk** (leerer Schreibtisch beim Verlassen des Platzes) und Blickschutzfilter
   gegen Shoulder Surfing
 
 ### Datenschutzgesetze: DSGVO und BDSG
 
 Die DSGVO gilt als EU-Verordnung unmittelbar; das BDSG ergänzt sie dort, wo sie den Mitgliedstaaten Spielraum lässt (Öffnungsklauseln, z. B. Art. 37 Abs. 4 DSGVO → § 38 BDSG). Bei Widerspruch geht das Unionsrecht vor.
 
-**Personenbezogene Daten (Art. 4 DSGVO):** Alle Informationen, die sich auf eine natürliche Person beziehen (Name, Adresse, IP-Adresse, Cookies, Metadaten).
+**Personenbezogene Daten (Art. 4 DSGVO):** Alle Informationen, die sich auf eine **identifizierte oder identifizierbare natürliche Person** (einen Menschen, keine Firma) beziehen. Identifizierbar heißt: Mit weiteren Angaben lässt sich herausfinden, wer es ist. Beispiele: Name, Adresse, dienstliche E-Mail-Adresse mit Namen, Kfz-Kennzeichen, IP-Adresse, Cookie-Kennung.
+
+**Besondere Kategorien (Art. 9 DSGVO):** besonders schutzwürdige Daten, z. B. zu Gesundheit, Religion, Gewerkschaft oder biometrische Daten zur Identifizierung. Ihre Verarbeitung ist grundsätzlich verboten, außer eine Ausnahme erlaubt sie, z. B. eine ausdrückliche Einwilligung.
+
+**Grundsätze (Art. 5 DSGVO):** Diese Regeln gelten für jede Verarbeitung, unter anderem:
+- **Rechtmäßigkeit:** Es gibt eine Rechtsgrundlage (Art. 6), z. B. Vertrag, Gesetz, Einwilligung oder berechtigtes Interesse.
+- **Zweckbindung:** Daten nur für den festgelegten Zweck nutzen.
+- **Datenminimierung:** nur erheben, was für den Zweck nötig ist (früher „Datensparsamkeit“).
+- **Speicherbegrenzung:** löschen, sobald der Zweck entfällt und keine Aufbewahrungspflicht besteht.
 
 **Geltungsbereich – Marktortprinzip (Art. 3 DSGVO):** Die DSGVO gilt nicht nur für Stellen mit Sitz in der EU, sondern auch
 für Anbieter außerhalb der EU, sobald sie Personen in der EU Waren oder Dienste anbieten oder ihr Verhalten beobachten.
@@ -167,9 +198,9 @@ für Anbieter außerhalb der EU, sobald sie Personen in der EU Waren oder Dienst
 - **Auskunft:** Das Unternehmen muss offenlegen, welche Daten es speichert, **wozu** (Zwecke), **woher** sie stammen, **an wen** sie gehen (Empfänger) und **wie lange** sie gespeichert werden (Art. 15) – Antwort **binnen eines Monats**
   (Art. 12 Abs. 3), bei komplexen oder vielen Anträgen um zwei Monate verlängerbar
 - **Berichtigung:** Fehlerhafte Daten müssen korrigiert werden
-- **Löschung (Recht auf Vergessenwerden):** Daten müssen gelöscht werden, wenn Grund entfällt
+- **Löschung (Recht auf Vergessenwerden):** Daten müssen gelöscht werden, wenn der Grund für die Speicherung entfällt. ⚠️ Ausnahme: Gesetzliche Aufbewahrungspflichten gehen vor, z. B. für Rechnungen
 - **Einschränkung der Verarbeitung:** Keine Nutzung, aber Speicherung
-- **Datenübertragbarkeit:** Daten in strukturierter Form exportieren
+- **Datenübertragbarkeit:** die selbst bereitgestellten Daten in strukturierter Form erhalten und an eine andere Stelle übertragen lassen
 - **Widerspruch:** Gegen bestimmte Verarbeitungen Widerspruch einlegen (z. B. Direktwerbung)
 
 **Einwilligung (Art. 6 Abs. 1 lit. a und Art. 7 DSGVO):** eine von mehreren Rechtsgrundlagen – neben Vertragserfüllung, rechtlicher Verpflichtung und berechtigtem Interesse. Wirksam ist sie nur, wenn sie
@@ -189,14 +220,16 @@ für Anbieter außerhalb der EU, sobald sie Personen in der EU Waren oder Dienst
 | **Anonymisierung** | Personenbezug ist unmöglich herzustellen | Nein | Statistik: „5 Kunden kauften Produkt X" |
 | **Pseudonymisierung** | Zuordnung nur mit separatem Schlüssel möglich | Ja | Kundennr. 12345 statt Name + separates ID-Mapping |
 
-**Merksatz:** Anonymisiert = für immer weg; pseudonymisiert = nur gesperrt, aber wiederherstellbar.
+**Merksatz:** Anonymisiert = für immer weg; pseudonymisiert = Name ersetzt, mit dem Schlüssel wieder zuzuordnen.
+
+⚠️ **Typische Falle:** Pseudonymisierte Daten **bleiben personenbezogen**, die DSGVO gilt weiter. Nur für wirklich anonyme Daten gilt sie nicht. Eine Liste mit Kundennummern statt Namen ist pseudonymisiert, solange es im Unternehmen die Zuordnung gibt.
 
 ### Datenschutzverletzung, Auftragsverarbeitung und Drittlandtransfer
 
 **Meldepflicht bei einer Datenschutzverletzung (Art. 33 und 34 DSGVO)**
 
 Geht ein unverschlüsseltes Notebook oder ein USB-Stick mit personenbezogenen Daten verloren, ist
-das eine **meldepflichtige Verletzung des Schutzes personenbezogener Daten**.
+das eine **Verletzung des Schutzes personenbezogener Daten**. Sie ist in der Regel meldepflichtig.
 
 | Wem | Frist | Grundlage |
 |---|---|---|
@@ -206,13 +239,19 @@ das eine **meldepflichtige Verletzung des Schutzes personenbezogener Daten**.
 ⚠️ **Die 72 Stunden laufen ab Bekanntwerden, nicht ab dem Vorfall.** Eine Meldung entfällt nur,
 wenn ein Risiko für die Betroffenen **unwahrscheinlich** ist. Wer nach 72 Stunden meldet, muss die Verzögerung begründen.
 ⚠️ **Verschlüsselung ist der Ausweg:** War das Gerät vollständig verschlüsselt, sind die Daten
-für den Finder unzugänglich — das Risiko sinkt, und die Benachrichtigung der Betroffenen kann
-entfallen. **Deshalb ist Geräteverschlüsselung keine Kür.**
+für den Finder unzugänglich — das Risiko sinkt. Dann kann die Benachrichtigung der Betroffenen
+entfallen, oft auch die Meldung an die Behörde. **Deshalb ist Geräteverschlüsselung keine Kür.**
+Ein Anmeldekennwort allein genügt nicht: Wer die Festplatte ausbaut, liest sie an einem anderen Rechner aus.
+
+**Ablauf bei einer Datenpanne:** (1) intern melden (Vorgesetzte, DSB) → (2) eindämmen, z. B. Zugänge sperren →
+(3) Risiko für die Betroffenen bewerten → (4) bei Risiko Meldung an die Aufsichtsbehörde → (5) bei hohem Risiko
+Betroffene benachrichtigen → (6) dokumentieren und Wiederholung verhindern. **Dokumentiert wird jede Verletzung**, auch
+eine, die nicht gemeldet werden muss (Art. 33 Abs. 5 DSGVO).
 
 **Erste Schritte bei einem Sicherheitsvorfall:** **melden und eindämmen** — betroffenes System
 vom Netz trennen, Zuständige informieren, **Beweise sichern statt vernichten**.
-⛔ **Nicht sofort neu aufsetzen** — das löscht die Spuren, die man für die Ursachenanalyse und
-die Meldung braucht.
+⛔ **Nicht sofort neu aufsetzen und nicht neu starten** — das löscht die Spuren, die man für die Ursachenanalyse und
+die Meldung braucht. Bei Ransomware **kein Lösegeld zahlen**: Niemand garantiert, dass die Daten zurückkommen.
 
 **Incident Response in fünf Phasen:** (1) **Erkennen und Melden** → (2) **Eindämmen** (Containment, System isolieren) →
 (3) **Beseitigen** (Eradication, Ursache entfernen) → (4) **Wiederherstellen** (Recovery, aus sauberem Backup zurück in den
@@ -222,20 +261,24 @@ Normalbetrieb) → (5) **Nachbereiten** (Lessons Learned: dokumentieren, Maßnah
 
 Verarbeitet ein Dienstleister personenbezogene Daten **im Auftrag** — Cloud-Hosting,
 Newsletter-Versand, externe Lohnbuchhaltung —, braucht es einen **Auftragsverarbeitungsvertrag
-(AVV)**. ⚠️ **Die Verantwortung bleibt beim Auftraggeber**; der Dienstleister ist weisungsgebunden.
+(AVV)**. ⚠️ **Die Verantwortung bleibt beim Auftraggeber**; der Dienstleister ist weisungsgebunden. Im AVV
+stehen unter anderem Gegenstand und Dauer der Verarbeitung, die Weisungsbindung, die Vertraulichkeit, die TOM des
+Dienstleisters und Regeln für Unterauftragnehmer. Eine Geheimhaltungsvereinbarung oder ein SLA ersetzt den AVV nicht.
 
 **Drittlandtransfer**
 
 Ein **Drittland** ist jedes Land außerhalb der EU/des EWR. Werden Daten dorthin übermittelt,
-reicht der AVV nicht — es braucht **zusätzliche Garantien**: einen Angemessenheitsbeschluss der
-EU-Kommission, **Standardvertragsklauseln (SCC)** oder eine entsprechende Zertifizierung.
+reicht der AVV nicht — es braucht **zusätzlich** eine dieser Grundlagen:
+- einen **Angemessenheitsbeschluss** der EU-Kommission: Sie stellt fest, dass das Datenschutzniveau dort vergleichbar ist (Art. 45 DSGVO). Für die USA
+  gilt er nur bei Anbietern, die nach dem **EU-US Data Privacy Framework** zertifiziert sind.
+- oder **geeignete Garantien**, vor allem **Standardvertragsklauseln (SCC)**: von der EU-Kommission vorgegebene Vertragstexte (Art. 46 DSGVO).
+
 ⚠️ **Ein US-Cloud-Anbieter ist deshalb nicht automatisch unzulässig, aber nie ohne Prüfung.**
 
 ### Beispiel: Datenschutz in der Praxis
 Ein Unternehmen speichert Kundendaten (Name, E-Mail, Kaufhistorie). Maßnahmen:
 - **Technisch:** Verschlüsselte Datenbank, regelmäßige Backups
-- **Organisatorisch:** Zugriff nur für Sales-Team, Datenschutzrichtlinie, Schulung
-- **Personell:** DSB benannt, Incident-Response definiert
+- **Organisatorisch:** Berechtigungskonzept (Zugriff nur für den Vertrieb), Datenschutzrichtlinie, Schulung, DSB benannt, Ablauf für Sicherheitsvorfälle festgelegt
 
 ---
 
@@ -255,6 +298,13 @@ Ein Unternehmen speichert Kundendaten (Name, E-Mail, Kaufhistorie). Maßnahmen:
    - **Kumulationseffekt:** Viele Anwendungen mit normalem Bedarf auf einem System können in Summe einen höheren Schutzbedarf ergeben
    - **Verteilungseffekt:** Redundanz (z. B. gespiegelte Systeme) kann den Schutzbedarf eines einzelnen Systems senken
 
+**Beispiel zur Vererbung:** Auf einem Server laufen Zeiterfassung (normal), E-Mail (hoch) und Kantinenplan (normal). Nach dem **Maximumprinzip** bekommt der Server **hoch**. Laufen dort 30 Anwendungen, die alle nur **normal** sind, fällt mit dem Server alles zugleich aus. Durch den **Kumulationseffekt** kann er trotzdem **hoch** bekommen.
+
+⚠️ **Typische Fallen:**
+- Der Schutzbedarf fragt nur: **Wie schlimm wäre der Schaden?** Die Eintrittswahrscheinlichkeit gehört erst zur Risikoanalyse (6.3).
+- Zuerst kommt die Bestandsaufnahme (Anwendungen und Daten), nicht die Auswahl von Maßnahmen.
+- Bewertet wird **jedes Schutzziel einzeln**, immer mit Begründung.
+
 ### Schutzbedarfskategorien
 
 | Kategorie | Schadensausmaß | Beispiel |
@@ -267,13 +317,13 @@ Ein Unternehmen speichert Kundendaten (Name, E-Mail, Kaufhistorie). Maßnahmen:
 
 | Objekt | Schutzziel | Kategorie | Begründung |
 |---|---|---|---|
-| **PC** | Verfügbarkeit | Normal | Lokal-Backup, 1–2h Ausfall verkraftbar |
+| **PC** | Verfügbarkeit | Normal | Ersatzgerät steht bereit, Daten liegen zentral; 1–2 Stunden Ausfall verkraftbar |
 | **PC** | Vertraulichkeit | Hoch | Kundendaten (DSGVO), Geschäftsdaten |
 | **PC** | Integrität | Hoch | Falsche Kundendaten → Geschäftsschaden |
 | **Netzwerk** | Verfügbarkeit | Hoch | Kundenzugriff zentral abhängig |
 | **Netzwerk** | Vertraulichkeit | Hoch | Kundendaten laufen über das Netz; Verschlüsselung nötig |
 
-**Gesamtschutz: Hoch** (gewählt nach Maximumprinzip)
+**Gesamtschutzbedarf: Hoch** (Maximumprinzip: Der höchste Einzelwert zählt)
 
 ---
 
@@ -305,7 +355,11 @@ Jeder Baustein enthält:
 - die **Gefährdungslage** (typische Gefährdungen für das Zielobjekt),
 - die **Anforderungen**, gegliedert in **Basis-Anforderungen** (vorrangig umzusetzen), **Standard-Anforderungen** (für normalen Schutzbedarf; zusammen mit den Basis-Anforderungen der Stand der Technik) und **Anforderungen bei erhöhtem Schutzbedarf**.
 
-**Modellierung:** Jedem Zielobjekt des Informationsverbunds (Anwendung, IT-System, Raum, Verbindung) werden die passenden Bausteine zugeordnet – nach der Schutzbedarfsfeststellung.
+**Modellierung:** Jedem Zielobjekt des Informationsverbunds (Anwendung, IT-System, Raum, Verbindung) werden die passenden Bausteine zugeordnet – nach der Schutzbedarfsfeststellung. **Zielobjekt** heißt jedes Teil, das geschützt werden soll. Der **Informationsverbund** ist die Gesamtheit aller betrachteten Zielobjekte, z. B. eine Abteilung mit ihrer IT.
+
+**Die Reihenfolge im Überblick:** Strukturanalyse (Was haben wir?) → Schutzbedarfsfeststellung (Wie wichtig ist es?) → Modellierung (Welche Bausteine passen?) → Grundschutz-Check (Welche Anforderungen sind schon erfüllt, welche fehlen?) → bei erhöhtem Schutzbedarf Risikoanalyse → fehlende Maßnahmen umsetzen.
+
+**Beispiel Büro-Arbeitsplatz:** Der Rechner bekommt SYS.2.1 (Allgemeiner Client), der Browser einen Baustein aus APP, die Datensicherung einen aus CON.
 
 ⚠️ **Nicht verwechseln:** Basis-, Kern- und Standard-Absicherung sind die drei **Vorgehensweisen** nach BSI-Standard 200-2 – sie legen fest, wie umfassend eine Institution den IT-Grundschutz umsetzt. Anforderungsstufen eines Bausteins sind sie nicht.
 
@@ -316,12 +370,18 @@ Jeder Baustein enthält:
 **Merkmale:**
 - Risikobasiert (Schutzbedarf analysieren, Restrisiken akzeptieren)
 - Dokumentiert (Richtlinien, Verfahren, Maßnahmen)
-- Regelmäßig überprüft und angepasst (PDCA-Zyklus: Plan, Do, Check, Act)
-- **Norm:** ISO 27001 (internationale Norm für ISMS)
+- Regelmäßig überprüft und angepasst im PDCA-Zyklus: **Plan** (Risiken analysieren, Maßnahmen festlegen) → **Do** (umsetzen, schulen) → **Check** (mit Audits und Kennzahlen prüfen) → **Act** (Abweichungen beheben, verbessern)
+- **Norm:** ISO/IEC 27001 (internationale Norm für ISMS)
+
+⚠️ **Typische Falle:** Ein ISMS ist **keine Software** und keine einmalige Zertifizierung, sondern ein dauerhafter Prozess. Es ersetzt Firewall, Virenschutz und Backup nicht, sondern steuert sie.
 
 ### Risiko-Klassifikation
 
 **Risiko = Eintrittswahrscheinlichkeit × Schadenshöhe**
+
+**Rechenbeispiel:** Ein Serverausfall tritt mit 10 % Wahrscheinlichkeit im Jahr ein und kostet 20.000 €. Risiko = 0,10 × 20.000 € = **2.000 € pro Jahr**. Eine Schutzmaßnahme für 500 € im Jahr lohnt sich, wenn sie das Risiko um mehr als 500 € im Jahr senkt, hier also um mehr als ein Viertel.
+
+Meist schätzt man nur in Stufen. Die Prozentgrenzen in der Tabelle sind Beispielwerte, jedes Unternehmen legt eigene fest:
 
 | Wahrscheinlichkeit | Schaden: normal | Schaden: hoch | Schaden: sehr hoch |
 |---|---|---|---|
@@ -333,6 +393,8 @@ Jeder Baustein enthält:
 - **Kritisch:** Sofort beheben oder System abschalten
 - **Hoch:** Priorisiert umsetzen
 - **Mittel/Niedrig:** Überwachen, bei Gelegenheit beheben
+
+⚠️ Seltene Ereignisse mit sehr hohem Schaden (z. B. Brand im Serverraum) landen hier nur bei „Mittel“. Abgesichert werden sollten sie trotzdem, z. B. durch eine Kopie außer Haus und eine Versicherung; siehe die Matrix im nächsten Abschnitt.
 
 ---
 
@@ -373,12 +435,25 @@ unterschiedlich dringend sein — die Einordnung ist der Anfang der Diskussion, 
 - **Security by Design:** Sicherheit von Anfang an in Entwicklung und Planung einbeziehen (nicht nachträglich)
 - **Security by Default:** Sichere Voreinstellungen ab Werk (z. B. Firewall aktiv, unnötige Ports geschlossen)
 
+| | Security by **Design** | Security by **Default** |
+|---|---|---|
+| Wann? | während Planung und Entwicklung | im Auslieferungszustand |
+| Beispiele | Rechtekonzept und Verschlüsselung schon im Pflichtenheft, Bedrohungsanalyse (Threat Modeling) im Entwurf, Prüfung aller Eingaben, Code-Reviews | eigenes Gerätepasswort statt „admin“, Fernzugriff aus, optionale Dienste aus |
+
+Für den Datenschutz gilt dasselbe Paar als **Privacy by Design** und **Privacy by Default** (Art. 25 DSGVO): von Anfang an nur nötige Daten erheben, datenschutzfreundlich voreinstellen.
+
+⚠️ **Typische Falle:** Ein Sicherheitstest (Penetrationstest) erst **nach** der Fertigstellung ist nützlich, aber kein Security by Design.
+
 ### Härtung des Betriebssystems
 
-- Unnötige Dienste deaktivieren (Angriffsfläche minimieren)
-- Updates und Patches zeitnah einspielen (Schwachstellen schließen)
-- Minimale Rechte vergeben (Least Privilege Principle)
-- Audit-Logging aktivieren (Änderungen protokollieren)
+**Härten** heißt: ein System auf das Nötige reduzieren und den Rest absichern.
+
+- Unnötige Dienste und Ports deaktivieren (Angriffsfläche minimieren, also die Zahl der Stellen, an denen man angreifen kann)
+- Updates und Patches zeitnah einspielen (bekannte Schwachstellen schließen)
+- **Standardpasswörter ersetzen** (sie sind allgemein bekannt)
+- Minimale Rechte vergeben (**Least Privilege:** so viele Rechte wie nötig, so wenige wie möglich). Das gilt auch für Programme: Ein Webserver läuft unter einem eigenen Benutzer, nicht als Administrator oder root
+- Fernwartung nur verschlüsselt (SSH statt Telnet) und nur aus dem Admin-Netz erlauben
+- Audit-Logging aktivieren (Ereignisse protokollieren) **und die Protokolle auswerten**
 
 ### Datensicherung und Backup-Verfahren
 
@@ -406,11 +481,29 @@ man zum **Wiederherstellen** braucht — bei differenzieller Sicherung immer **V
 eine letzte Differenz**, nie mehr. „Belegter Speicher" ist die **Summe aller geschriebenen
 Sicherungen** und wächst über die Woche. **Prüfungsaufgaben fragen mal das eine, mal das andere —
 lies genau, wonach gefragt ist.**
-⚠️ **Bei inkrementeller Sicherung fallen die zwei Spalten auseinander:** der belegte Speicher ist
-kleiner (je 10 GB statt wachsend), der Restore braucht dafür **Vollsicherung + ALLE**
-inkrementellen Sätze in der richtigen Reihenfolge.
 
-**3-2-1-Regel:** Mindestens 3 Kopien (Original + 2 Backups), auf 2 verschiedenen Medientypen (z. B. Festplatte + Tape), 1 Kopie offsite (räumlich getrennt).
+**Dieselbe Woche mit inkrementeller Sicherung:** Jeder Tag kostet nur 10 GB.
+
+| Tag | Verfahren | Größe | **Für den Restore nötig** | **Belegter Speicher (kumuliert)** |
+|---|---|---|---|---|
+| Mo | Vollsicherung | 100 GB | 100 GB (Voll) | 100 GB |
+| Di | Inkrement (seit Mo) | 10 GB | 110 GB (Voll + Di) | 110 GB |
+| Mi | Inkrement (seit Di) | 10 GB | 120 GB (Voll + Di + Mi) | 120 GB |
+| Do | Inkrement (seit Mi) | 10 GB | 130 GB (Voll + Di + Mi + Do) | 130 GB |
+| Fr | Inkrement (seit Do) | 10 GB | 140 GB (Voll + Di + Mi + Do + Fr) | 140 GB |
+
+Hier sind beide Spalten bis zur nächsten Vollsicherung **gleich**, weil der Restore **alle** Sätze braucht. Der
+Vergleich am Freitag: differenziell 200 GB belegt, aber nur 2 Sätze einzuspielen; inkrementell 140 GB belegt, dafür
+5 Sätze in der richtigen Reihenfolge. **Fehlt ein Inkrement oder ist es defekt, gehen alle Änderungen ab diesem Tag verloren.**
+
+**Rechenweg mit Aufbewahrung** (häufige Aufgabe): sonntags Vollsicherung 100 GB, Montag bis Samstag je 10 GB inkrementell, Aufbewahrung 28 Tage.
+1. Speicher je Woche: 100 GB + 6 × 10 GB = 160 GB
+2. Zahl der Wochen: 28 Tage ÷ 7 = 4
+3. Gesamt: 4 × 160 GB = **640 GB** = 0,64 TB (1 TB = 1.000 GB)
+
+⚠️ **Typische Fallen:** bei „differenziell“ das tägliche Wachsen vergessen (Di–Fr sind 10 + 20 + 30 + 40 = 100 GB, nicht 4 × 10 GB) und die Vollsicherung mitzählen, obwohl nur nach den Tagessicherungen gefragt ist.
+
+**3-2-1-Regel:** Mindestens 3 Kopien (Original + 2 Backups), auf 2 verschiedenen Medientypen (z. B. Festplatte + Tape), 1 Kopie offsite (räumlich getrennt, außer Haus). Brand, Wasser oder Diebstahl treffen sonst Original und Sicherung zugleich. Was das Haus verlässt, wird **verschlüsselt**.
 
 **Ein Backup, das nie zurückgespielt wurde, ist kein Backup — es ist eine Hoffnung.**
 
@@ -420,8 +513,9 @@ inkrementellen Sätze in der richtigen Reihenfolge.
   im Ernstfall:** ein Sicherungsjob, der seit Wochen mit Fehler endet, ein defektes Band, eine
   Sicherung ohne die entscheidende Datenbank.
 - **Offline-Kopie (Air-Gap):** Mindestens eine Sicherung liegt **physisch getrennt vom Netz** —
-  ausgeworfenes Band, abgestecktes Laufwerk, unveränderbarer Cloud-Speicher. ⛔ **Ransomware
-  verschlüsselt alles, was erreichbar ist**, und das schließt ein online eingebundenes NAS ein.
+  ausgeworfenes Band oder abgestecktes Laufwerk. Einen ähnlichen Schutz bietet unveränderbarer Cloud-Speicher (immutable):
+  Er ist zwar online, die Sicherung lässt sich aber bis zum Ablauf einer Frist nicht ändern oder löschen. ⛔ **Ransomware
+  verschlüsselt alles, was sie erreichen und beschreiben kann**, und das schließt ein online eingebundenes NAS ein.
 - **Aufbewahrungsdauer** (Retention) und **Sicherungsfenster** gehören ins Konzept: Wie viele
   Generationen werden aufbewahrt, und wann darf gesichert werden, ohne den Betrieb zu stören?
 
@@ -535,21 +629,32 @@ eine **USV**, nicht das RAID.
 |---|---|---|---|
 | **Zutritt** (physisch) | Wer kommt in Gebäude und Räume? | Eingang, Serverraum | Ausweiskarte, Schlüssel, Pförtner |
 | **Zugang** (Access Control) | Wer kommt an das System? | Login am PC | Passwort, PIN, Biometrie, 2FA |
-| **Zugriff** (Authorization) | Wer darf welche Daten nutzen? | Dateiberechtigungen, DB-Rollen | ACL (Access Control List), RBAC (Role-Based) |
+| **Zugriff** (Authorization) | Wer darf welche Daten nutzen? | Dateiberechtigungen, DB-Rollen | ACL (Access Control List: Liste am Ordner, wer was darf), RBAC (Role-Based Access Control: Rechte hängen an Rollen wie „Buchhaltung“, Personen bekommen nur die Rolle) |
 
 **Merksatz:** Zutritt ist die Tür zum Gebäude, Zugang die Anmeldung am System, Zugriff der Schlüssel zum einzelnen Aktenschrank (den Daten)!
+
+⚠️ **Typische Falle:** Kann sich jemand anmelden, aber einen Ordner nicht öffnen, wirkt die **Zugriffs**kontrolle, nicht die Zugangskontrolle.
 
 **Beispiel Dateiserver (Freigabe und NTFS):** Eine Netzfreigabe hat zwei Ebenen: die **Freigabeberechtigung** (wer über das Netz mit welcher Stufe zugreifen darf) und die **NTFS-Berechtigung** (wer darf im Dateisystem was). Beim Zugriff über das Netz gilt die **jeweils restriktivere**. Nach dem Prinzip der minimalen Rechte trägt auch die Freigabeebene nur die tatsächlich benötigte Gruppe ein; **Jeder – Vollzugriff** ist zu weit gefasst, weil der Schutz dann allein an den NTFS-Rechten hängt.
 
 ### Verschlüsselungstechniken (Wiederholung + Vertiefung)
 
-- **Symmetrisch:** AES-256 (schnell, sicher), für Daten in Ruhe (At-Rest)
-- **Asymmetrisch:** RSA-2048 (langsam), für Schlüsselaustausch
+- **Symmetrisch:** ein gemeinsamer Schlüssel, z. B. AES-256 (schnell, sicher). Geeignet für große Datenmengen und gespeicherte Daten („in Ruhe“, At-Rest). Problem: Der geheime Schlüssel muss sicher zum Empfänger kommen (Schlüsselaustausch)
+- **Asymmetrisch:** Schlüsselpaar aus öffentlichem und privatem Schlüssel, z. B. RSA (langsam), für Schlüsselaustausch und Signaturen. Es löst das Austauschproblem, weil der öffentliche Schlüssel jedem bekannt sein darf. Das BSI empfiehlt für RSA seit 2024 mindestens 3.000 Bit; 2.048 Bit gelten als überholt
 - **Hybrid:** TLS mit temporären Sessionkeys (praktischer Standard) – asymmetrisch für Authentifizierung und
   Schlüsselaustausch, symmetrisch (AES) für die Nutzdaten, weil asymmetrische Verfahren für große Datenmengen zu langsam sind
 - **Schlüsselaustausch seit TLS 1.3:** Client und Server **berechnen** den Sitzungsschlüssel gemeinsam per **ECDHE** (Elliptic
   Curve Diffie-Hellman Ephemeral); er wird nie übertragen. Daraus folgt **Forward Secrecy (PFS):** Wer später den privaten
   Serverschlüssel stiehlt, kann alte Mitschnitte nicht entschlüsseln. Den früheren RSA-Schlüsseltransport hat TLS 1.3 gestrichen.
+
+⚠️ **Typische Falle: Welcher Schlüssel wofür?** (asymmetrisch)
+
+| Ziel | Absender benutzt | Empfänger benutzt |
+|---|---|---|
+| **Verschlüsseln** (nur der Empfänger soll lesen) | **öffentlichen** Schlüssel des **Empfängers** | eigenen **privaten** Schlüssel |
+| **Signieren** (Herkunft und Unverändertheit belegen) | eigenen **privaten** Schlüssel | **öffentlichen** Schlüssel des **Absenders** |
+
+Der private Schlüssel wird **nie** verschickt.
 
 **Unsichere Protokolle und ihr sicherer Ersatz:** Telnet, HTTP, FTP und POP3 übertragen alles im Klartext – auch Passwörter.
 
@@ -560,6 +665,8 @@ eine **USV**, nicht das RAID.
 | FTP | **SFTP** (Dateiübertragung über SSH) oder FTPS (FTP über TLS) |
 | POP3 / IMAP | **POP3S** (Port 995) / **IMAPS** (Port 993) |
 
+Netzfreigaben gibt man nie ins Internet frei. Außendienst und Homeoffice greifen über ein **VPN** zu (siehe Modul 04, Abschnitt „VPN“).
+
 **Sicherheitsmaßnahme und OSI-Schicht:** VLAN-Trennung und Port-Security → Schicht 2 · Paketfilter → Schicht 3 und 4
 (IP-Adresse, Port) · IPsec-VPN → Schicht 3 · TLS → Schicht 6 (Prüfungszuordnung) · Proxy-Firewall → Schicht 7.
 
@@ -567,35 +674,51 @@ eine **USV**, nicht das RAID.
 
 | Konzept | Definition | Einsatz | Beispiel |
 |---|---|---|---|
-| **Hashwert** | Einwegfunktion; gleicher Input → gleicher Hashwert | Integritätsprüfung; Passwort-Speicherung nur mit langsamem Verfahren und Salt | SHA-256 (Integrität), bcrypt/scrypt/Argon2 (Passwörter) |
-| **Zertifikat** | Digitale Identität (ausgestellt von CA = Certificate Authority) | Webseiten-Authentizität, Vertrauen | SSL/TLS-Zertifikat |
+| **Hashwert** | Ergebnis einer Einwegfunktion, wie ein Fingerabdruck der Datei: gleiche Eingabe → gleicher Hashwert, schon eine kleine Änderung → völlig anderer Hashwert; nicht umkehrbar | Integritätsprüfung; Passwort-Speicherung nur mit langsamem Verfahren und Salt | SHA-256 (Integrität), bcrypt/scrypt/Argon2 (Passwörter) |
+| **Zertifikat** | bestätigt, dass ein öffentlicher Schlüssel zu einer Person oder einem Server gehört; ausgestellt und signiert von einer Zertifizierungsstelle (CA = Certificate Authority) | Webseiten-Authentizität, Vertrauen | SSL/TLS-Zertifikat |
 | **Digitale Signatur** | Hash wird mit privatem Schlüssel signiert → Authentizität + Integrität (Nicht-Abstreitbarkeit; rechtlich der Unterschrift gleichgestellt nur als qualifizierte Signatur nach eIDAS) | E-Mail-Authentizität, Vertragsunterzeichnung | Signierung mit privatem RSA-Schlüssel |
+
+**Digitale Signatur Schritt für Schritt:**
+1. Der Absender bildet den Hashwert des Dokuments.
+2. Er verschlüsselt den Hashwert mit seinem **privaten** Schlüssel. Das Ergebnis ist die Signatur.
+3. Dokument und Signatur gehen zusammen an den Empfänger.
+4. Der Empfänger entschlüsselt die Signatur mit dem **öffentlichen** Schlüssel des Absenders und erhält den ursprünglichen Hashwert.
+5. Er bildet den Hashwert des Dokuments selbst und vergleicht. Sind beide gleich, ist das Dokument unverändert und stammt vom Absender.
+
+⚠️ **Typische Fallen:**
+- Eine Signatur macht den Inhalt **nicht geheim**, dafür braucht es zusätzlich Verschlüsselung.
+- Ein **selbstsigniertes Zertifikat** passt nur für Tests. Browser warnen davor, weil keine Zertifizierungsstelle die Identität bestätigt.
+- Ein Zertifikat sagt nichts darüber, ob der Server frei von Schadsoftware ist.
 
 ### Authentifizierung und Autorisierung
 
-**Authentifizierungs-Faktoren (Was/Wer bin ich?):**
-1. **Wissen:** Passwort, PIN, Geheimfrage
-2. **Besitz:** Hardware-Token, Smartphone, Smartcard
-3. **Biometrie:** Fingerabdruck, Iris-Scan, Gesichtserkennung
+**Authentifizierung** prüft, **wer** jemand ist (z. B. Anmeldung mit Passwort). **Autorisierung** legt danach fest, **was** er darf (z. B. Ordner lesen, aber nicht ändern).
 
-**Zwei-Faktor-Authentifizierung (2FA):** Kombination von mindestens 2 Faktoren (z. B. Passwort + SMS-Code oder Yubikey).
+**Authentifizierungs-Faktoren:**
+1. **Wissen** (was ich weiß): Passwort, PIN, Geheimfrage. Schwäche: lässt sich erraten oder per Phishing abfangen
+2. **Besitz** (was ich habe): Hardware-Token, Smartphone, Smartcard. Schwäche: kann verloren gehen
+3. **Biometrie** (was ich bin): Fingerabdruck, Iris-Scan, Gesichtserkennung. Schwäche: lässt sich nach einem Diebstahl nicht zurücksetzen
+
+**Zwei-Faktor-Authentifizierung (2FA):** Kombination von zwei **verschiedenen** Faktoren (z. B. Passwort + Authenticator-App oder Hardware-Token). Der Oberbegriff für zwei oder mehr Faktoren ist MFA.
+
+⚠️ **Typische Falle:** Passwort + PIN ist **keine** Zwei-Faktor-Authentifizierung, denn beides ist Wissen.
 
 **Passwort-Policy bewerten:**
 - ✓ Mindestens 12 Zeichen, Passphrasen bevorzugt
 - ✓ Keine erzwungenen Wechsel ohne Anlass
-- ✓ Sichere Speicherung (gehashed mit Salt)
-- ✗ Keine unnötigen Sonderzeichen erzwingen (führt zu Schwachstellen)
-- ✗ Keine regelmäßigen Rotationen (BSI empfiehlt dagegen)
+- ✓ Sichere Speicherung (gehasht mit Salt, langsames Verfahren)
+- ✗ Viele Zeichenarten erzwingen statt Länge (führt zu Mustern wie „Sommer2026!“)
+- ✗ Regelmäßiger Wechsel ohne Anlass (das BSI rät davon ab)
 
 ### Personal Firewall konfigurieren
 
 Eine **Personal Firewall** (Host-Firewall, z. B. die Windows-Firewall) läuft **auf dem einzelnen Rechner** und schützt nur ihn. Anders als die Netzwerk-Firewall am Übergang zum Internet kennt sie die **Programme**: Ihre Regeln können für eine bestimmte Anwendung gelten.
 
 - **Ein-/Ausgangsregeln definieren:** Welche Anwendung darf nach draußen, welche Verbindung darf herein?
-- **Beispiel:** Webbrowser erlaubt, aber P2P-Software blockiert
+- **Beispiel:** Webbrowser erlaubt, aber P2P-Software (Peer-to-Peer, z. B. Tauschbörsen) blockiert
 - **Softwarezugriff auf das Internet sperren:** eine **ausgehende** Regel für das Programm (Programmpfad) mit der Aktion **Blockieren** – das Programm läuft weiter, kommt aber nicht mehr ins Netz. In der Werkseinstellung blockiert die Windows-Firewall eingehende und erlaubt ausgehende Verbindungen; darum braucht das Sperren eine ausgehende Regel.
 - **Standardrichtung:** Deny by default (erst zulassen, was nötig ist)
-- **Regelreihenfolge:** Ein Firewall-Regelwerk wird **von oben nach unten** geprüft; die **erste passende Regel** entscheidet, spätere werden nicht mehr gelesen. Ein breites Verbot vor einer engen Erlaubnis macht diese wirkungslos – darum stehen spezielle Regeln oben und die Standardregel (alles verbieten) ganz unten. Das gilt für die Personal Firewall wie für die Netzwerk-Firewall.
+- **Regelreihenfolge:** Ein Firewall-Regelwerk wird **von oben nach unten** geprüft; die **erste passende Regel** entscheidet, spätere werden nicht mehr gelesen. Ein breites Verbot vor einer engen Erlaubnis macht diese wirkungslos – darum stehen spezielle Regeln oben und die Standardregel (alles verbieten) ganz unten. So arbeiten die meisten Netzwerk-Firewalls und Paketfilter, und so rechnen Prüfungsaufgaben mit nummerierten Regeln. ⚠️ **Ausnahme Windows-Firewall:** Dort zählt nicht die Reihenfolge. Eine Blockieren-Regel hat Vorrang vor einer Zulassen-Regel.
 - **Netzwerkprofile:** Windows unterscheidet Domäne, Privat und Öffentlich; im öffentlichen WLAN gelten die strengsten Regeln.
 - **Zentral statt am Einzelplatz:** Im Unternehmen setzt die IT die Regeln per Gruppenrichtlinie, damit Benutzer sie nicht abschalten oder aufweichen.
 
@@ -702,7 +825,7 @@ flüchtige Spuren im Arbeitsspeicher (RAM) (4) Schwachstelle beheben, System ber
 1. **Schutzbedarfsanalyse für ein konkretes Szenario durchführen** (Tabelle ausfüllen, Begründungen geben)
 2. **Unterschied zwischen Anonymisierung und Pseudonymisierung erklären** und DSGVO-Konsequenzen benennen
 3. **Backup-Verfahren vergleichen** (Speicherbedarf, Wiederherstellung, Wochenplan berechnen)
-4. **Sicherheitsmaßnahmen für einen Arbeitsplatz mit sensiblen Daten empfehlen** (technisch, organisatorisch, personell)
+4. **Sicherheitsmaßnahmen für einen Arbeitsplatz mit sensiblen Daten empfehlen** (technisch und organisatorisch)
 5. **BSI IT-Grundschutz-Bausteine einem Szenario zuordnen** und Maßnahmen ableiten
 6. **Social-Engineering-Angriffe unterscheiden und Gegenmaßnahmen ableiten** (Phishing, Spear-Phishing, CEO-Fraud, Pretexting, Baiting, Tailgating)
 7. **Drei Erkennungsmerkmale einer Phishing-Mail nennen und begründen**, warum sie ein Warnsignal sind
@@ -716,9 +839,9 @@ flüchtige Spuren im Arbeitsspeicher (RAM) (4) Schwachstelle beheben, System ber
 <details>
 <summary>Lösung anzeigen</summary>
 
-- **Verfügbarkeit:** System ist verfügbar, wenn es angefordert wird (z. B. Webserver erreichbar). Gegenmaßnahme: Redundante Server, Backups.
-- **Vertraulichkeit:** Nur berechtigte können Daten einsehen (z. B. Gehälter). Gegenmaßnahme: Verschlüsselung, Zugriffskontrolle.
-- **Integrität:** Daten sind unverfälscht (z. B. Rechnungsbetrag nicht manipuliert). Gegenmaßnahme: Hashwerte, digitale Signaturen.
+- **Verfügbarkeit:** System ist verfügbar, wenn es angefordert wird (z. B. Webserver erreichbar). Maßnahme: Redundante Server, Backups.
+- **Vertraulichkeit:** Nur Berechtigte können Daten einsehen (z. B. Gehälter). Maßnahme: Verschlüsselung, Zugriffskontrolle.
+- **Integrität:** Daten sind unverfälscht (z. B. Rechnungsbetrag nicht manipuliert). Maßnahme: Hashwerte, digitale Signaturen.
 
 </details>
 
@@ -729,7 +852,7 @@ flüchtige Spuren im Arbeitsspeicher (RAM) (4) Schwachstelle beheben, System ber
 
 - **IT-Sicherheitsbeauftragter:** Generelle Informationssicherheit (Schutzziele, Richtlinien), i. d. R. freiwillig.
 - **Datenschutzbeauftragter:** Speziell personenbezogene Daten, DSGVO/BDSG-Compliance.
-- **Pflicht:** Ja — nach § 38 BDSG i. d. R. ab 20 Personen, die ständig mit automatisierter Verarbeitung personenbezogener Daten beschäftigt sind; unabhängig davon nach Art. 37 DSGVO u. a. bei umfangreicher Verarbeitung besonderer Datenkategorien.
+- **Pflicht:** Nicht für jeden Betrieb, sondern unter Bedingungen — nach § 38 BDSG i. d. R. ab 20 Personen, die ständig mit automatisierter Verarbeitung personenbezogener Daten beschäftigt sind; unabhängig davon nach Art. 37 DSGVO u. a. bei umfangreicher Verarbeitung besonderer Datenkategorien.
 
 </details>
 
@@ -760,12 +883,12 @@ Beide Varianten durchrechnen (Vollsicherung Mo: 500 GB Datenbestand, danach täg
 **3-2-1-Regel:**
 - **3 Kopien:** Original + 2 Backups (Original + Backup1 vor Ort + Backup2 offsite)
 - **2 Medientypen:** z. B. Festplatte (NAS) + Tape oder Cloud
-- **1 Kopie offsite:** Schutz vor Gebäudezerfall, Brand, Diebstahl
+- **1 Kopie offsite:** Schutz vor Brand, Wasserschaden, Diebstahl
 
 **Beispiel für Mittelstand:**
 - Backup1: NAS im Serverraum (täglich)
-- Backup2: externe HDD oder Tape Vault (wöchentlich)
-- Backup3: Cloud-Speicher oder externes Rechenzentrum (monatlich)
+- Backup2: externe Festplatte oder Band, vom Netz getrennt und außer Haus gelagert (wöchentlich)
+- Zusätzlich möglich, Backup3: Cloud-Speicher oder externes Rechenzentrum (monatlich)
 
 </details>
 
@@ -798,7 +921,7 @@ Beide Varianten durchrechnen (Vollsicherung Mo: 500 GB Datenbestand, danach täg
 ## Zusammenfassung & Lernhilfen
 
 **Eselsbrücken:**
-- **CIA:** Vertraulichkeit (C), Integrität (I), Verfügbarkeit (A) — drei Säulen, keine Verzichte!
+- **CIA:** Vertraulichkeit (C), Integrität (I), Verfügbarkeit (A) — drei Säulen, auf keine kann man verzichten!
 - **TOM:** Technische + Organisatorische Maßnahmen = Doppelschlag gegen Risiken
 - **Zutritt, Zugang, Zugriff:** Zutritt = Tür zum Gebäude, Zugang = Anmeldung am System, Zugriff = Akte (Was darf?).
 - **Anonymisierung:** Weg für immer; Pseudonymisierung: Wiederherstellbar mit Schlüssel.

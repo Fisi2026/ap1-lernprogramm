@@ -25,3 +25,4 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - G3: 2 weitere Fälle (FALL-14, FALL-15), insgesamt jetzt 15 Fälle und 75 Teilaufgaben; feste Zahlen wie bei G1 nachziehen, beide bei 390 px ansehen. Für GW1/BR7: Die Simulation zieht jetzt aus mehr Fällen, die Ziehung danach neu messen.
 - L04: Kursdatei 04 (4.5 „Weitere Befehle“, 15 Zeilen mit langen Befehlen; 4.7 Klassendiagramme als Textbild, bis 70 Zeichen breit) bei 390 px ansehen: Lassen sie sich seitlich schieben?
 - L05: Kursdatei 05 (5.2, Tabelle „Die vier Phasen im Überblick“, jetzt vier Spalten) bei 390 px ansehen.
+- L06: Kursdatei 06 bei 390 px ansehen: neue Tabellen in 6.1 (Schadsoftware), 6.4 (Security by Design und Default, inkrementelle Woche mit fünf Spalten, „Welcher Schlüssel wofür“).

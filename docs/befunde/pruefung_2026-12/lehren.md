@@ -65,3 +65,4 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Eine Teilaufgabe verrät die vorige** (FALL-11d): In der Simulation gibt es zwischen den Teilen keine Auflösung. Im Vorspann von b bis e nie das Ergebnis eines früheren Teils nennen.
 - erledigt (L02): Wortliste für Kurs 2.3 aus E1 ist ergänzt (must not, should, falsche Freunde, unless, once, not until).
 - erledigt (L04): Ergänzungen für Kurs 4.3 aus N1 sind drin (Folgekosten, Support, Bedienbarkeit, Android, iOS, Windows 11 Pro gegen Home).
+- **✗ vor einer Verneinung** (L06, Kurs 06): „✗ Keine Sonderzeichen erzwingen“ sagt das Gegenteil. Suchweg: `✗ Kein|❌ Kein|✗ Nicht` in Kursdateien und Spickzettel.
