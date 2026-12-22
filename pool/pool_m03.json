@@ -7995,6 +7995,68 @@
     }
   },
   {
+    "id": "M03-500",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Übertragungsraten"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Daten & Übertragung",
+    "gebiet": "A2",
+    "typ": "rechenassistent",
+    "schwierigkeit": 3,
+    "frage": "Die Ravensteiner Holzhandel GmbH sichert jede Nacht {gb} GB über eine Leitung mit {bw} Mbit/s in ein zweites Rechenzentrum. Wegen Protokolldaten und anderer Dienste stehen der Sicherung nur {nutz} % der Datenrate zur Verfügung. Berechne die Dauer der Sicherung in Stunden (dezimale Präfixe).",
+    "schritte": [
+      {
+        "text": "Rechne die Datenmenge in Megabit um (1 GB = 1.000 MB, 1 Byte = 8 Bit).",
+        "einheit": "Mbit",
+        "formel": "gb*8000"
+      },
+      {
+        "text": "Berechne die nutzbare Datenrate ({nutz} % von {bw} Mbit/s).",
+        "einheit": "Mbit/s",
+        "formel": "bw*nutz/100"
+      },
+      {
+        "text": "Berechne die Dauer in Sekunden (auf ganze Sekunden runden).",
+        "einheit": "Sekunden",
+        "formel": "s1/s2",
+        "dezimalen": 0
+      },
+      {
+        "text": "Rechne die Dauer in Stunden um (auf 2 Dezimalstellen runden).",
+        "einheit": "Stunden",
+        "formel": "s3/3600"
+      }
+    ],
+    "erklaerungKurz": "{s1} Mbit ÷ {s2} Mbit/s ≈ {s3} s ≈ {s4|2} Stunden.",
+    "erklaerungLang": "Die Dauer ist Datenmenge ÷ Datenrate. Es zählt die nutzbare Rate, nicht die Angabe im Vertrag.\n• Schritt 1: {gb} GB × 1.000 × 8 = {s1} Mbit.\n• Schritt 2: {bw} Mbit/s × {nutz/100|2} = {s2} Mbit/s nutzbar.\n• Schritt 3: {s1} Mbit ÷ {s2} Mbit/s ≈ {s3} s.\n• Schritt 4: {s3} s ÷ 3.600 ≈ {s4|2} Stunden.\n• Typischer Fehler: Wer mit den vollen {bw} Mbit/s rechnet, erhält {s1/bw/3600|2} statt {s4|2} Stunden und plant das Zeitfenster zu knapp.\nMerke: Erst die nutzbare Datenrate bestimmen, dann Megabit durch Mbit/s teilen.",
+    "verweis": "Modul 03, Abschnitt 3.3 – Berechnungen: Daten & Übertragung",
+    "variablen": {
+      "gb": {
+        "min": 400,
+        "max": 1200,
+        "schritt": 100
+      },
+      "bw": {
+        "min": 400,
+        "max": 1000,
+        "schritt": 100
+      },
+      "nutz": {
+        "min": 70,
+        "max": 90,
+        "schritt": 10
+      }
+    },
+    "wissenspunkt": {
+      "id": "M03-uebertragung",
+      "naehe": "kern"
+    }
+  },
+  {
     "id": "M03-501",
     "pruefungsteil": "AP1",
     "wichtigkeit": {
@@ -8049,6 +8111,400 @@
     "verweis": "Modul 03, Abschnitt 3.2: Das OSI-Modell und die Schichten 3 und 4",
     "wissenspunkt": {
       "id": "M03-osi-schichten",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-503",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Übertragungsraten"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Daten & Übertragung",
+    "gebiet": "A2",
+    "typ": "rechenassistent",
+    "schwierigkeit": 3,
+    "frage": "Die Boxberger Filmwerkstatt GmbH muss jeden Abend {gb} GB Rohmaterial an ein Schnittstudio übertragen. Dafür stehen {h} Stunden zur Verfügung. Berechne, welche Datenrate dafür mindestens nötig ist (dezimale Präfixe, ohne Protokolldaten).",
+    "schritte": [
+      {
+        "text": "Rechne die Datenmenge in Megabit um (1 GB = 1.000 MB, 1 Byte = 8 Bit).",
+        "einheit": "Mbit",
+        "formel": "gb*8000"
+      },
+      {
+        "text": "Rechne das Zeitfenster in Sekunden um.",
+        "einheit": "Sekunden",
+        "formel": "h*3600"
+      },
+      {
+        "text": "Berechne die nötige Datenrate (Megabit ÷ Sekunden, auf 2 Dezimalstellen runden).",
+        "einheit": "Mbit/s",
+        "formel": "s1/s2"
+      }
+    ],
+    "erklaerungKurz": "{gb} GB = {s1} Mbit; {h} h = {s2} s; {s1} ÷ {s2} ≈ {s3|2} Mbit/s.",
+    "erklaerungLang": "Die nötige Datenrate ist Datenmenge ÷ Zeit. Datenraten stehen in Bit pro Sekunde, Dateigrößen in Byte.\n• Schritt 1: {gb} GB × 1.000 × 8 = {s1} Mbit.\n• Schritt 2: {h} h × 3.600 = {s2} s.\n• Schritt 3: {s1} Mbit ÷ {s2} s ≈ {s3|2} Mbit/s.\n• Bei der Auswahl des Anschlusses zählt die Senderate (Upload), denn die Firma verschickt die Daten.\n• Typischer Fehler: Wer den Faktor 8 vergisst, erhält {gb*1000/s2|2} statt {s3|2}. Das wären Megabyte pro Sekunde.\nMerke: Datenrate = Datenmenge in Megabit ÷ Zeit in Sekunden.",
+    "verweis": "Modul 03, Abschnitt 3.3 – Berechnungen: Daten & Übertragung",
+    "variablen": {
+      "gb": {
+        "min": 90,
+        "max": 360,
+        "schritt": 30
+      },
+      "h": {
+        "min": 2,
+        "max": 8,
+        "schritt": 1
+      }
+    },
+    "wissenspunkt": {
+      "id": "M03-uebertragung",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-504",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Datenmengen"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Daten & Übertragung",
+    "gebiet": "A2",
+    "typ": "rechenassistent",
+    "schwierigkeit": 3,
+    "frage": "Die Krautheimer Versicherungsmakler GmbH scannt an jedem Arbeitstag {seiten} Seiten mit durchschnittlich {kb} kB je Seite. Ein Jahr hat 250 Arbeitstage, die Dateien bleiben {jahre} Jahre gespeichert. Für Wachstum kommt eine Reserve von {res} % hinzu. Berechne den nötigen Speicherplatz in GB (dezimale Präfixe).",
+    "schritte": [
+      {
+        "text": "Berechne die Datenmenge je Arbeitstag in MB (1 MB = 1.000 kB).",
+        "einheit": "MB",
+        "formel": "seiten*kb/1000"
+      },
+      {
+        "text": "Berechne die Datenmenge je Jahr in GB (1 GB = 1.000 MB).",
+        "einheit": "GB",
+        "formel": "s1*250/1000"
+      },
+      {
+        "text": "Berechne die Datenmenge für {jahre} Jahre.",
+        "einheit": "GB",
+        "formel": "s2*jahre"
+      },
+      {
+        "text": "Berechne den nötigen Speicherplatz mit {res} % Reserve (auf 2 Dezimalstellen runden).",
+        "einheit": "GB",
+        "formel": "s3*(1+res/100)"
+      }
+    ],
+    "erklaerungKurz": "{s1} MB je Tag, {s2} GB je Jahr, {s3} GB in {jahre} Jahren; mit {res} % Reserve {s4|2} GB.",
+    "erklaerungLang": "Vom einzelnen Scan geht es über Tag und Jahr zur Datenmenge für die ganze Speicherdauer, die Reserve kommt zuletzt.\n• Schritt 1: {seiten} Seiten × {kb} kB = {seiten*kb} kB = {s1} MB je Arbeitstag.\n• Schritt 2: {s1} MB × 250 = {s1*250} MB = {s2} GB je Jahr.\n• Schritt 3: {s2} GB × {jahre} = {s3} GB.\n• Schritt 4: {s3} GB × {1+res/100|2} ≈ {s4|2} GB.\n• Typischer Fehler: Wer mit 365 Kalendertagen statt 250 Arbeitstagen rechnet, erhält {s1*365/1000*jahre*(1+res/100)|2} statt {s4|2} GB.\nMerke: Menge je Tag × Tage × Jahre, zum Schluss die Reserve aufschlagen.",
+    "verweis": "Modul 03, Abschnitt 3.3, Speicherplanung und Datenmengen",
+    "variablen": {
+      "seiten": {
+        "min": 400,
+        "max": 1200,
+        "schritt": 100
+      },
+      "kb": {
+        "min": 100,
+        "max": 300,
+        "schritt": 50
+      },
+      "jahre": {
+        "min": 6,
+        "max": 10,
+        "schritt": 1
+      },
+      "res": {
+        "min": 20,
+        "max": 30,
+        "schritt": 10
+      }
+    },
+    "wissenspunkt": {
+      "id": "M03-speicherbedarf",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-505",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Datenmengen"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Daten & Übertragung",
+    "gebiet": "A2",
+    "typ": "rechenassistent",
+    "schwierigkeit": 3,
+    "frage": "In der Produktion der Lauda Präzisionsteile GmbH filmen {n} Prüfkameras rund um die Uhr das Fließband. Jede Kamera liefert einen Datenstrom von {br} Mbit/s. Die Aufnahmen werden {tage} Tage gespeichert und dann überschrieben. Berechne den nötigen Speicherplatz in TB (dezimale Präfixe).",
+    "schritte": [
+      {
+        "text": "Berechne die gesamte Datenrate aller Kameras.",
+        "einheit": "Mbit/s",
+        "formel": "n*br"
+      },
+      {
+        "text": "Berechne die Datenmenge je Tag in Megabit (1 Tag = 86.400 Sekunden).",
+        "einheit": "Mbit",
+        "formel": "s1*86400"
+      },
+      {
+        "text": "Rechne die Datenmenge je Tag in GB um (8 Bit = 1 Byte, 1 GB = 1.000 MB).",
+        "einheit": "GB",
+        "formel": "s2/8000"
+      },
+      {
+        "text": "Berechne den Speicherplatz für {tage} Tage in TB (1 TB = 1.000 GB, auf 2 Dezimalstellen runden).",
+        "einheit": "TB",
+        "formel": "s3*tage/1000"
+      }
+    ],
+    "erklaerungKurz": "{s1} Mbit/s × 86.400 s = {s2} Mbit = {s3} GB je Tag; × {tage} Tage ≈ {s4|2} TB.",
+    "erklaerungLang": "Datenmenge = Datenrate × Zeit. Danach von Bit in Byte und in die passende Größe umrechnen.\n• Schritt 1: {n} × {br} Mbit/s = {s1} Mbit/s.\n• Schritt 2: {s1} Mbit/s × 86.400 s = {s2} Mbit je Tag.\n• Schritt 3: {s2} Mbit ÷ 8 ÷ 1.000 = {s3} GB je Tag.\n• Schritt 4: {s3} GB × {tage} ÷ 1.000 ≈ {s4|2} TB.\n• Typischer Fehler: Wer nicht durch 8 teilt, erhält {s2*tage/1000000|2} statt {s4|2} TB. Das wären Terabit.\nMerke: Datenraten stehen in Bit, Speichergrößen in Byte, dazwischen liegt der Faktor 8.",
+    "verweis": "Modul 03, Abschnitt 3.3, Speicherplanung und Datenmengen",
+    "variablen": {
+      "n": {
+        "min": 4,
+        "max": 12,
+        "schritt": 2
+      },
+      "br": {
+        "min": 2,
+        "max": 6,
+        "schritt": 1
+      },
+      "tage": {
+        "min": 5,
+        "max": 14,
+        "schritt": 1
+      }
+    },
+    "wissenspunkt": {
+      "id": "M03-speicherbedarf",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-506",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.04 Kauf/Leasing"
+    },
+    "modul": "M03",
+    "thema": "Wirtschaftlichkeit & TCO",
+    "gebiet": "A2",
+    "typ": "rechenassistent",
+    "schwierigkeit": 4,
+    "frage": "Die Weikersheimer Gartenbau GmbH vergleicht zwei Wege zu einem Dateiserver. Kauf: einmalig {k} EUR und {w} EUR Betriebskosten im Monat. Cloudspeicher: {c} EUR im Monat ohne einmalige Kosten. Berechne, nach wie vielen Monaten beide Wege gleich viel kosten und wie viel der Kauf nach 48 Monaten spart.",
+    "schritte": [
+      {
+        "text": "Berechne, wie viel der Kauf jeden Monat gegenüber der Cloud spart.",
+        "einheit": "EUR",
+        "formel": "c-w"
+      },
+      {
+        "text": "Berechne, nach wie vielen Monaten beide Wege gleich viel kosten (auf 1 Dezimalstelle runden).",
+        "einheit": "Monate",
+        "formel": "k/s1",
+        "dezimalen": 1
+      },
+      {
+        "text": "Berechne die Gesamtkosten des Kaufs nach 48 Monaten.",
+        "einheit": "EUR",
+        "formel": "k+48*w"
+      },
+      {
+        "text": "Berechne die Gesamtkosten der Cloud nach 48 Monaten.",
+        "einheit": "EUR",
+        "formel": "48*c"
+      },
+      {
+        "text": "Berechne die Ersparnis durch den Kauf nach 48 Monaten.",
+        "einheit": "EUR",
+        "formel": "s4-s3"
+      }
+    ],
+    "erklaerungKurz": "Gleich teuer nach {k} ÷ {s1} ≈ {s2|1} Monaten; nach 48 Monaten spart der Kauf {s5} EUR.",
+    "erklaerungLang": "Der Break-even-Punkt ist erreicht, wenn die Summe der monatlichen Ersparnisse die einmaligen Kosten deckt.\n• Schritt 1: {c} EUR − {w} EUR = {s1} EUR Ersparnis je Monat.\n• Schritt 2: {k} EUR ÷ {s1} EUR ≈ {s2|1} Monate.\n• Schritt 3: {k} EUR + 48 × {w} EUR = {s3} EUR für den Kauf.\n• Schritt 4: 48 × {c} EUR = {s4} EUR für die Cloud.\n• Schritt 5: {s4} EUR − {s3} EUR = {s5} EUR Ersparnis. Bei kürzerer Nutzung als {s2|1} Monaten wäre die Cloud günstiger.\n• Typischer Fehler: Wer die Betriebskosten des gekauften Servers vergisst, erhält {k/c|1} statt {s2|1} Monate.\nMerke: Break-even = Unterschied der einmaligen Kosten ÷ Unterschied der laufenden Kosten.",
+    "verweis": "Modul 03, Abschnitt 3.4 – Erwerbsmodelle im Vergleich und Break-even-Punkt",
+    "variablen": {
+      "k": {
+        "min": 4800,
+        "max": 9600,
+        "schritt": 600
+      },
+      "w": {
+        "min": 60,
+        "max": 120,
+        "schritt": 20
+      },
+      "c": {
+        "min": 350,
+        "max": 500,
+        "schritt": 50
+      }
+    },
+    "wissenspunkt": {
+      "id": "M03-kauf-leasing",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-507",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.01 USV"
+    },
+    "modul": "M03",
+    "thema": "Hardware-Komponenten",
+    "gebiet": "A2",
+    "typ": "rechenassistent",
+    "schwierigkeit": 3,
+    "frage": "Die Niederstettener Klinikservice GmbH will {n} Server mit je {ws} W und {sw} Switches mit je {wsw} W an eine unterbrechungsfreie Stromversorgung (USV) anschließen. Geplant wird mit {res} % Reserve und einem Leistungsfaktor von {lf/10|1}. Angeboten ist eine USV mit 3.000 VA. Berechne, wie viel Scheinleistung (VA) bei dieser USV über den Bedarf hinaus frei bleibt.",
+    "schritte": [
+      {
+        "text": "Berechne die gesamte Leistungsaufnahme der Geräte.",
+        "einheit": "W",
+        "formel": "n*ws+sw*wsw"
+      },
+      {
+        "text": "Berechne die nötige Wirkleistung mit {res} % Reserve.",
+        "einheit": "W",
+        "formel": "s1*(1+res/100)"
+      },
+      {
+        "text": "Rechne in Scheinleistung um (Wirkleistung ÷ Leistungsfaktor, auf ganze VA runden).",
+        "einheit": "VA",
+        "formel": "s2/(lf/10)",
+        "dezimalen": 0
+      },
+      {
+        "text": "Berechne, wie viel VA bei der angebotenen USV frei bleiben.",
+        "einheit": "VA",
+        "formel": "3000-s3"
+      }
+    ],
+    "erklaerungKurz": "{s1} W, mit Reserve {s2} W; ÷ {lf/10|1} ≈ {s3} VA; 3.000 VA − {s3} VA = {s4} VA frei.",
+    "erklaerungLang": "Geräte haben eine Wirkleistung in Watt, USVs werden meist nach Scheinleistung in VA verkauft. Der Leistungsfaktor verbindet beide.\n• Schritt 1: {n} × {ws} W + {sw} × {wsw} W = {s1} W.\n• Schritt 2: {s1} W × {1+res/100|2} = {s2} W mit Reserve.\n• Schritt 3: {s2} W ÷ {lf/10|1} ≈ {s3} VA.\n• Schritt 4: 3.000 VA − {s3} VA = {s4} VA. Die angebotene USV reicht aus.\n• Typischer Fehler: Wer mit dem Leistungsfaktor malnimmt statt zu teilen, erhält {s2*lf/10|0} statt {s3} VA und wählt die USV zu klein.\nMerke: VA = W ÷ Leistungsfaktor, die VA-Zahl ist also größer als die Wattzahl.",
+    "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "variablen": {
+      "n": {
+        "min": 2,
+        "max": 3,
+        "schritt": 1
+      },
+      "ws": {
+        "min": 300,
+        "max": 400,
+        "schritt": 50
+      },
+      "sw": {
+        "min": 2,
+        "max": 3,
+        "schritt": 1
+      },
+      "wsw": {
+        "min": 40,
+        "max": 60,
+        "schritt": 10
+      },
+      "res": {
+        "min": 20,
+        "max": 30,
+        "schritt": 10
+      },
+      "lf": {
+        "min": 7,
+        "max": 9,
+        "schritt": 1
+      }
+    },
+    "wissenspunkt": {
+      "id": "M03-usv",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M03-508",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-03.03 Energie"
+    },
+    "modul": "M03",
+    "thema": "Berechnungen: Energie",
+    "gebiet": "A2",
+    "typ": "rechenassistent",
+    "schwierigkeit": 3,
+    "frage": "In der Verwaltung der Igersheimer Tierfutter GmbH laufen {n} Arbeitsplatz-PCs auch außerhalb der Arbeitszeit im Leerlauf weiter, jeder PC {std} Stunden im Jahr. Ein PC nimmt dabei {w} W auf. Der Strompreis beträgt {ct/100|2} EUR/kWh, je kWh entstehen {co} g CO₂. Berechne, wie viel Geld und wie viel CO₂ das Abschalten der PCs im Jahr spart.",
+    "schritte": [
+      {
+        "text": "Berechne die Leistungsaufnahme aller PCs im Leerlauf.",
+        "einheit": "W",
+        "formel": "n*w"
+      },
+      {
+        "text": "Berechne die Energie, die außerhalb der Arbeitszeit im Jahr verbraucht wird.",
+        "einheit": "kWh",
+        "formel": "s1/1000*std"
+      },
+      {
+        "text": "Berechne die eingesparten Stromkosten im Jahr (auf 2 Dezimalstellen runden).",
+        "einheit": "EUR",
+        "formel": "s2*ct/100"
+      },
+      {
+        "text": "Berechne die eingesparte Menge CO₂ im Jahr (1 kg = 1.000 g, auf ganze kg runden).",
+        "einheit": "kg",
+        "formel": "s2*co/1000",
+        "dezimalen": 0
+      }
+    ],
+    "erklaerungKurz": "{s1} W × {std} h = {s2} kWh; das spart {s3|2} EUR und rund {s4} kg CO₂ im Jahr.",
+    "erklaerungLang": "Energie = Leistung × Zeit. Aus den Kilowattstunden folgen Kosten und CO₂-Menge.\n• Schritt 1: {n} × {w} W = {s1} W = {s1/1000|3} kW.\n• Schritt 2: {s1/1000|3} kW × {std} h = {s2} kWh.\n• Schritt 3: {s2} kWh × {ct/100|2} EUR/kWh ≈ {s3|2} EUR.\n• Schritt 4: {s2} kWh × {co} g ÷ 1.000 ≈ {s4} kg CO₂.\n• Typischer Fehler: Wer mit allen 8.760 Stunden des Jahres rechnet, erhält {s1/1000*8760*ct/100|2} statt {s3|2} EUR. Während der Arbeit werden die PCs aber gebraucht.\nMerke: Watt durch 1.000 teilen, mal Stunden ergibt kWh; erst dann mit dem Preis multiplizieren.",
+    "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung, Leistung und Energiekosten",
+    "variablen": {
+      "n": {
+        "min": 20,
+        "max": 60,
+        "schritt": 5
+      },
+      "w": {
+        "min": 30,
+        "max": 60,
+        "schritt": 5
+      },
+      "std": {
+        "min": 5000,
+        "max": 6500,
+        "schritt": 250
+      },
+      "ct": {
+        "min": 24,
+        "max": 34,
+        "schritt": 1
+      },
+      "co": {
+        "min": 350,
+        "max": 400,
+        "schritt": 10
+      }
+    },
+    "wissenspunkt": {
+      "id": "M03-energiekosten",
       "naehe": "kern"
     }
   },

@@ -54,3 +54,4 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Rundung im Schritt nicht genannt** (M03-532, M03-761, M03-950, M03-952): in T01 bis T05 behoben. Neue Rechenassistenten: Kann ein Schritt mehr als zwei Nachkommastellen haben, gehört die Rundung in den Schritttext.
 - **Kilobyte ohne Umrechnung** (M03-103): Steht das Ergebnis mit 1.024 als Option da, muss die Frage sagen, was gilt. Poolweit gesucht (ST3): sonst kein Fall.
 - **Eine Lücke verrät die andere** (M04-210): Lösungswort einer Lücke in den Optionen einer anderen suchen. Poolweit gesucht (ST4): sonst kein klarer Fall.
+- **`apply_batch.py --write` formatiert die Pool-Datei um** (ZF1): Es schreibt die ganze Datei neu (über 9.000 Zeilen Unterschied bei 15 Fragen). Mit `--batch` ohne `--write` prüfen, dann den Block als Text an der sortierten Stelle einfügen; `git diff --stat` darf nur Einfügungen zeigen.

@@ -5027,6 +5027,148 @@
     "verweis": "Modul 01, Abschnitt 1.1 – Strukturplan und Arbeitspakete"
   },
   {
+    "id": "M01-508",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
+    },
+    "modul": "M01",
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "rechenassistent",
+    "schwierigkeit": 3,
+    "frage": "Im Netzplan der Adelsheimer Gebäudetechnik GmbH hat der Vorgang „Server einrichten“ den frühesten Anfangszeitpunkt FAZ = {faz} und eine Dauer von {d} Tagen. Sein einziger Nachfolger ist der Vorgang „Abnahmetest“ mit FAZ = {faz+d+fp} und dem spätesten Anfangszeitpunkt SAZ = {faz+d+fp+x}. Berechne den Gesamtpuffer und den freien Puffer von „Server einrichten“.",
+    "schritte": [
+      {
+        "text": "Berechne den frühesten Endzeitpunkt FEZ von „Server einrichten“ (FAZ + Dauer).",
+        "einheit": "Tag",
+        "formel": "faz+d"
+      },
+      {
+        "text": "Bestimme den spätesten Endzeitpunkt SEZ von „Server einrichten“ (SAZ des einzigen Nachfolgers).",
+        "einheit": "Tag",
+        "formel": "faz+d+fp+x"
+      },
+      {
+        "text": "Berechne den Gesamtpuffer GP (SEZ − FEZ).",
+        "einheit": "Tage",
+        "formel": "s2-s1"
+      },
+      {
+        "text": "Berechne den freien Puffer FP (FAZ des Nachfolgers − FEZ).",
+        "einheit": "Tage",
+        "formel": "faz+d+fp-s1"
+      }
+    ],
+    "erklaerungKurz": "GP = SEZ − FEZ = {s2} − {s1} = {s3} Tage; FP = FAZ des Nachfolgers − FEZ = {faz+d+fp} − {s1} = {s4} Tage.",
+    "erklaerungLang": "Beide Puffer gehen vom FEZ aus. Der Gesamtpuffer misst bis zum spätesten, der freie Puffer bis zum frühesten Anfang des Nachfolgers.\n• Schritt 1: FEZ = {faz} + {d} = {s1}.\n• Schritt 2: Der Nachfolger muss spätestens an Tag {s2} anfangen, also SEZ = {s2}.\n• Schritt 3: GP = {s2} − {s1} = {s3} Tage. So weit darf sich der Vorgang verschieben, ohne das Projektende zu gefährden.\n• Schritt 4: FP = {faz+d+fp} − {s1} = {s4} Tage. So weit darf er sich verschieben, ohne den frühesten Anfang des Nachfolgers zu stören.\n• Typischer Fehler: Wer auch beim freien Puffer den SAZ des Nachfolgers nimmt, erhält {s3} statt {s4} Tage.\nMerke: Gesamtpuffer schützt das Projektende, freier Puffer den Nachfolger.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Zeitpunkt-Methode, IHK-Standard)",
+    "variablen": {
+      "faz": {
+        "min": 2,
+        "max": 8,
+        "schritt": 1
+      },
+      "d": {
+        "min": 3,
+        "max": 7,
+        "schritt": 1
+      },
+      "fp": {
+        "min": 1,
+        "max": 4,
+        "schritt": 1
+      },
+      "x": {
+        "min": 1,
+        "max": 4,
+        "schritt": 1
+      }
+    },
+    "wissenspunkt": {
+      "id": "M01-puffer",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-509",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.02 Machbarkeit mit Budgetvorgabe"
+    },
+    "modul": "M01",
+    "thema": "Machbarkeit & Kalkulation",
+    "gebiet": "A1",
+    "typ": "rechenassistent",
+    "schwierigkeit": 3,
+    "frage": "Die Buchener Wohnbau eG plant eine Netzwerkmodernisierung mit einem Budget von {budget} EUR. Ein Systemhaus schätzt {pt} Personentage zu je 8 Stunden, einen Stundensatz von {satz} EUR und {material} EUR Materialkosten. Auf die Summe aus Personal- und Materialkosten kommt ein Risikozuschlag von {risiko} %. Berechne, wie viel vom Budget übrig bleibt.",
+    "schritte": [
+      {
+        "text": "Berechne die Arbeitsstunden (Personentage × 8 Stunden).",
+        "einheit": "Stunden",
+        "formel": "pt*8"
+      },
+      {
+        "text": "Berechne die Personalkosten (Arbeitsstunden × Stundensatz).",
+        "einheit": "EUR",
+        "formel": "s1*satz"
+      },
+      {
+        "text": "Berechne die Summe aus Personal- und Materialkosten.",
+        "einheit": "EUR",
+        "formel": "s2+material"
+      },
+      {
+        "text": "Berechne die geplanten Gesamtkosten einschließlich Risikozuschlag von {risiko} %.",
+        "einheit": "EUR",
+        "formel": "s3*(1+risiko/100)"
+      },
+      {
+        "text": "Berechne das verbleibende Budget (Budget − geplante Gesamtkosten).",
+        "einheit": "EUR",
+        "formel": "budget-s4"
+      }
+    ],
+    "erklaerungKurz": "{pt} × 8 h × {satz} EUR/h = {s2} EUR; + {material} EUR = {s3} EUR; mit {risiko} % Zuschlag {s4} EUR; Rest {s5} EUR.",
+    "erklaerungLang": "Ein Vorhaben ist finanziell machbar, wenn die geplanten Gesamtkosten samt Risikozuschlag ins Budget passen.\n• Schritt 1: {pt} Personentage × 8 h = {s1} h.\n• Schritt 2: {s1} h × {satz} EUR/h = {s2} EUR Personalkosten.\n• Schritt 3: {s2} EUR + {material} EUR = {s3} EUR.\n• Schritt 4: {s3} EUR × {1+risiko/100|2} = {s4} EUR mit Risikozuschlag.\n• Schritt 5: {budget} EUR − {s4} EUR = {s5} EUR bleiben übrig, das Vorhaben passt ins Budget.\n• Typischer Fehler: Wer Personentage direkt mit dem Stundensatz malnimmt, erhält {pt*satz} statt {s2} EUR Personalkosten.\nMerke: Erst Personentage in Stunden umrechnen, dann mit dem Stundensatz multiplizieren.",
+    "verweis": "Modul 01, Abschnitt 1.2 Machbarkeit & Kalkulation",
+    "variablen": {
+      "budget": {
+        "min": 24000,
+        "max": 30000,
+        "schritt": 1000
+      },
+      "pt": {
+        "min": 10,
+        "max": 20,
+        "schritt": 1
+      },
+      "satz": {
+        "min": 60,
+        "max": 90,
+        "schritt": 5
+      },
+      "material": {
+        "min": 2000,
+        "max": 6000,
+        "schritt": 500
+      },
+      "risiko": {
+        "min": 5,
+        "max": 15,
+        "schritt": 5
+      }
+    },
+    "wissenspunkt": {
+      "id": "M01-kalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
     "id": "M01-510",
     "pruefungsteil": "AP1",
     "wichtigkeit": {

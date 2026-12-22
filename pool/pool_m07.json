@@ -7651,6 +7651,149 @@
     "verweis": "Modul 07, Abschnitt 7.4 – Organigramme und Aufbauorganisation"
   },
   {
+    "id": "M07-500",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Nachkalkulation"
+    },
+    "modul": "M07",
+    "thema": "Soll-Ist & Nachkalkulation",
+    "gebiet": "A5",
+    "typ": "rechenassistent",
+    "schwierigkeit": 4,
+    "frage": "Die Assamstädter Netzservice GmbH hat eine Serverumstellung zum Festpreis von {fp} EUR (netto) übernommen. Geplant waren {so} Stunden zu {satz} EUR Selbstkosten je Stunde und {mat} EUR Material. Gebraucht wurden {so+d} Stunden, das Material kostete so viel wie geplant. Berechne den geplanten und den tatsächlichen Gewinn und um wie viel Prozent der Gewinn gegenüber dem Plan gesunken ist.",
+    "schritte": [
+      {
+        "text": "Berechne die geplanten Kosten (Sollkosten).",
+        "einheit": "EUR",
+        "formel": "so*satz+mat"
+      },
+      {
+        "text": "Berechne den geplanten Gewinn (Festpreis − Sollkosten).",
+        "einheit": "EUR",
+        "formel": "fp-s1"
+      },
+      {
+        "text": "Berechne die tatsächlichen Kosten (Istkosten).",
+        "einheit": "EUR",
+        "formel": "(so+d)*satz+mat"
+      },
+      {
+        "text": "Berechne den tatsächlichen Gewinn (Festpreis − Istkosten).",
+        "einheit": "EUR",
+        "formel": "fp-s3"
+      },
+      {
+        "text": "Berechne den Rückgang des Gewinns in Prozent des geplanten Gewinns (auf 1 Dezimalstelle runden).",
+        "einheit": "%",
+        "formel": "(s2-s4)/s2*100",
+        "dezimalen": 1
+      }
+    ],
+    "erklaerungKurz": "Geplant {s2} EUR, erzielt {s4} EUR Gewinn: ein Rückgang um {s2-s4} EUR oder {s5|1} %.",
+    "erklaerungLang": "Beim Festpreis trägt der Auftragnehmer jede Mehrstunde selbst, sie geht direkt vom Gewinn ab.\n• Schritt 1: {so} h × {satz} EUR/h + {mat} EUR = {s1} EUR Sollkosten.\n• Schritt 2: {fp} EUR − {s1} EUR = {s2} EUR geplanter Gewinn.\n• Schritt 3: {so+d} h × {satz} EUR/h + {mat} EUR = {s3} EUR Istkosten.\n• Schritt 4: {fp} EUR − {s3} EUR = {s4} EUR tatsächlicher Gewinn.\n• Schritt 5: ({s2} EUR − {s4} EUR) ÷ {s2} EUR × 100 ≈ {s5|1} % weniger Gewinn.\n• Typischer Fehler: Wer den Rückgang durch den tatsächlichen statt den geplanten Gewinn teilt, erhält {(s2-s4)/s4*100|1} statt {s5|1} %.\nMerke: Der Planwert ist die Bezugsgröße, also 100 %.",
+    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
+    "variablen": {
+      "fp": {
+        "min": 5500,
+        "max": 6500,
+        "schritt": 250
+      },
+      "so": {
+        "min": 40,
+        "max": 60,
+        "schritt": 5
+      },
+      "satz": {
+        "min": 50,
+        "max": 60,
+        "schritt": 5
+      },
+      "mat": {
+        "min": 500,
+        "max": 1000,
+        "schritt": 100
+      },
+      "d": {
+        "min": 4,
+        "max": 12,
+        "schritt": 2
+      }
+    },
+    "wissenspunkt": {
+      "id": "M07-nachkalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M07-501",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.01 SLA-Rechnung"
+    },
+    "modul": "M07",
+    "thema": "SLA & Servicevertrag",
+    "gebiet": "A5",
+    "typ": "rechenassistent",
+    "schwierigkeit": 3,
+    "frage": "Ein Rechenzentrum sichert der Külsheimer Onlinedruck GmbH im Service Level Agreement (SLA) eine Verfügbarkeit von 99,5 % im Monat zu, Betrieb rund um die Uhr. Angekündigte Wartung zählt laut Vertrag nicht als Ausfall, die Bezugszeit bleibt der volle Monat. In einem Monat mit 30 Tagen gab es zwei Störungen von {a} und {b} Minuten sowie {wart} Minuten angekündigte Wartung. Berechne die erreichte Verfügbarkeit und um wie viele Minuten die zulässige Ausfallzeit überschritten wurde.",
+    "schritte": [
+      {
+        "text": "Berechne die Minuten des Monats (30 Tage).",
+        "einheit": "Minuten",
+        "formel": "30*24*60"
+      },
+      {
+        "text": "Berechne die Ausfallzeit, die laut Vertrag zählt.",
+        "einheit": "Minuten",
+        "formel": "a+b"
+      },
+      {
+        "text": "Berechne die erreichte Verfügbarkeit (auf 2 Dezimalstellen runden).",
+        "einheit": "%",
+        "formel": "(s1-s2)/s1*100"
+      },
+      {
+        "text": "Berechne die zulässige Ausfallzeit bei 99,5 % Verfügbarkeit.",
+        "einheit": "Minuten",
+        "formel": "s1*0.5/100"
+      },
+      {
+        "text": "Berechne, um wie viele Minuten die zulässige Ausfallzeit überschritten wurde.",
+        "einheit": "Minuten",
+        "formel": "s2-s4"
+      }
+    ],
+    "erklaerungKurz": "{s2} von {s1} Minuten Ausfall ergeben {s3|2} % Verfügbarkeit; erlaubt sind {s4} Minuten, also {s5} Minuten zu viel.",
+    "erklaerungLang": "Verfügbarkeit = (Gesamtzeit − Ausfallzeit) ÷ Gesamtzeit × 100. Was als Ausfall zählt, regelt der Vertrag.\n• Schritt 1: 30 × 24 × 60 = {s1} Minuten.\n• Schritt 2: {a} + {b} = {s2} Minuten. Die angekündigte Wartung bleibt außen vor.\n• Schritt 3: ({s1} − {s2}) ÷ {s1} × 100 ≈ {s3|2} %.\n• Schritt 4: {s1} × 0,005 = {s4} Minuten sind erlaubt.\n• Schritt 5: {s2} − {s4} = {s5} Minuten zu viel, das SLA ist verletzt.\n• Typischer Fehler: Wer die Wartung mitzählt, erhält {a+b+wart} statt {s2} Minuten Ausfall und eine zu große Überschreitung.\nMerke: Erst im Vertrag nachsehen, welche Zeiten als Ausfall zählen, dann rechnen.",
+    "verweis": "Modul 07, Abschnitt 7.1 SLA & Servicevertrag",
+    "variablen": {
+      "a": {
+        "min": 90,
+        "max": 180,
+        "schritt": 15
+      },
+      "b": {
+        "min": 140,
+        "max": 240,
+        "schritt": 10
+      },
+      "wart": {
+        "min": 60,
+        "max": 120,
+        "schritt": 30
+      }
+    },
+    "wissenspunkt": {
+      "id": "M07-sla-verfuegbarkeit",
+      "naehe": "kern"
+    }
+  },
+  {
     "id": "M07-536",
     "pruefungsteil": "AP1",
     "wichtigkeit": {
