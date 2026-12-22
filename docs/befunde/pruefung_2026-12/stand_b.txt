@@ -30,7 +30,7 @@ KS4	Lehrtext	fertig	1	In 5 Minuten: je Thema eine Kurzseite, Kurs 07 und 08	Kurz
 SI4	Sicherheit	fertig	1	Ganze Git-Historie nach Schluesseln und privaten Daten durchsuchen, nur berichten (Abschnitt 11)	Ganzer Verlauf (437 Commits, dazu 224 aus Pull Requests) durchsucht: 0 Schlüssel, 2 geringe Funde bei privaten Daten, Einzelheiten in der Sitzung; nichts geändert
 WK2	Code	fertig	1	tools/archiv (26 Dateien) und Ungenutztes in tools/: Loeschliste fuer den Nutzer, nichts loeschen	Löschliste: 51 ungenutzte Dateien (6.472 Zeilen) empfohlen, 2 weitere nur gegen Entscheid E043; Probe ohne sie bringt keine neuen Fehler; nichts gelöscht, 2 Zeilen in offen.md
 R1	Regeln	fertig	1	A171 Plan und Fallliste der Probe-Sammlung (20-50 echte Faelle aus BUILD_LOG und regeln/belege)	Plan mit 40 Fällen aus Belegen und BUILD_LOG (docs/plaene/PLAN_PROBE_SAMMLUNG.md), 36 davon gegengeprüft, 12 berichtigt; nichts gebaut, 2 Zeilen in offen.md
-R2	Regeln	offen	0	A170 Mutationswert des juengsten Nachtlaufs lesen (nichts starten, Issue nicht schliessen)	-
+R2	Regeln	offen	1	A170 Mutationswert des juengsten Nachtlaufs lesen (nichts starten, Issue nicht schliessen)	-
 R3	Werkzeuge	offen	0	Regeln, Doku, docs/: Veraltetes, Widersprueche, Ungenutztes; nur Liste (tools/ siehe WK2)	-
 PO1	Werkzeuge	offen	0	Ordnung der Pool-Dateien: nur Plan mit Nutzen und Risiko	-
 X17	Werkzeuge	offen	0	Laufzeit von check.sh, Tests und GitHub-Pruefungen messen; nur vorschlagen, Vorschlaege nach fuer_c.md (umgesetzt wird in TA1 nach dessen Regeln)	-
