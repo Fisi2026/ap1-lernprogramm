@@ -4382,7 +4382,7 @@
     "schwierigkeit": 2,
     "frage": "Ein Systemhaus möchte ein unter der General Public License (GPL) stehendes Programm gegen Entgelt an Kunden verkaufen. Welche Aussage ist korrekt?",
     "optionen": [
-      "Sie darf verkauft werden, denn frei ist der Quellcode und nicht der Preis; bei Weitergabe geänderter Fassungen gilt weiterhin die GPL",
+      "Es darf verkauft werden, denn frei ist der Quellcode und nicht der Preis; bei Weitergabe geänderter Fassungen gilt weiterhin die GPL",
       "GPL-Software darf nie verkauft werden, weil die GPL jede Form von Bezahlung ausschließt und nur Spenden zulässt",
       "Der Verkauf ist erlaubt, aber nur wenn der Käufer ausdrücklich auf sein Recht verzichtet, den Quellcode jemals einzusehen",
       "Der Verkäufer darf Quellcode und Änderungen zurückhalten, sobald er für die Software einen Preis verlangt und den Käufer bindet"
@@ -5101,7 +5101,7 @@
     "luecken": [
       {
         "optionen": [
-          "Sichtbarkeit Attributname : Typ {Eigenschaften}",
+          "Sichtbarkeit Attributname : Typ {…}",
           "Attributname : Sichtbarkeit {Typ}",
           "Typ Attributname = Sichtbarkeit",
           "Attributname ( Typ ) : Sichtbarkeit"

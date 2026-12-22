@@ -1774,7 +1774,7 @@
     "schwierigkeit": 3,
     "frage": "Im Ticketsystem der Hollmann Gerätebau GmbH gehen morgens mehrere Meldungen aus der Verwaltung (VLAN 20) ein: „Kein Zugriff auf das NAS.“ Andere Kollegen im selben Raum arbeiten normal.",
     "schritt1": {
-      "frage": "ipconfig /all zeigt bei den Betroffenen: Gateway 192.168.0.1, DHCP-Server 192.168.0.1. Was liegt vor?",
+      "frage": "ipconfig /all zeigt bei den Betroffenen: Gateway 192.168.0.1, DHCP-Server 192.168.0.1. Der DHCP-Server der Firma ist 192.168.30.10. Was liegt vor?",
       "optionen": [
         "Ein fremdes Gerät vergibt als Rogue-DHCP Adressen",
         "Der Relay hat für VLAN 20 den falschen Bereich gewählt",
