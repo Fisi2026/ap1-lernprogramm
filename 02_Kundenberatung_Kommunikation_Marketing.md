@@ -461,7 +461,7 @@ Englische Fachbegriffe sind in IT-Datenblättern, Fehlermeldungen und Dokumentat
 | | excluded from this guarantee | von der Zusage ausgenommen (z. B. scheduled maintenance = geplante Wartung, force majeure = höhere Gewalt) |
 | Datenblatt | throughput | Durchsatz, Leistung je Zeiteinheit |
 | | operating temperature range | Betriebstemperaturbereich |
-| | power consumption | Stromverbrauch (2.5 kW = 2,5 Kilowatt) |
+| | power consumption | Leistungsaufnahme (2.5 kW = 2,5 Kilowatt) |
 | Sicherheitshinweise | **WARNING** | warnt vor Gefahren für Personen (schwere Verletzung, Tod) |
 | | **CAUTION** | warnt vor leichten bis mittelschweren Verletzungen |
 | | **NOTICE** | warnt vor reinen Sachschäden |

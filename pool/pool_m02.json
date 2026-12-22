@@ -4079,7 +4079,7 @@
     "gebiet": "A1",
     "typ": "dropdown",
     "schwierigkeit": 3,
-    "frage": "Das 4-Ohren-Modell nach Schulz von Thun unterscheidet vier Ebenen: Die ___ beinhaltet reine Informationen, die ___ zeigt persönliche Gefühle, und die ___ wirkt als versteckter Wunsch des Senders.",
+    "frage": "Das 4-Ohren-Modell nach Schulz von Thun unterscheidet vier Ebenen: Die ___ beinhaltet reine Informationen, die ___ verrät persönliche Gefühle, und die ___ zeigt, wozu der Sender den Empfänger bewegen möchte.",
     "luecken": [
       {
         "optionen": [
@@ -4109,7 +4109,7 @@
         "loesung": 2
       }
     ],
-    "erklaerungKurz": "Sachebene = Fakten, Selbstoffenbarungsebene = Gefühle/Zustand des Senders, Appellebene = versteckter Wunsch/Forderung.",
+    "erklaerungKurz": "Sachebene = Fakten, Selbstoffenbarungsebene = Gefühle/Zustand des Senders, Appellebene = Wunsch oder Aufforderung, offen oder versteckt.",
     "erklaerungLang": "Nach Schulz von Thun hat jede Nachricht vier Ebenen.\n• Der Empfänger kann jede Ebene anders interpretieren – so entstehen Missverständnisse.\n• Professionelle Kommunikation ist sich aller vier Ebenen bewusst und drückt sich klar und zielgerichtet aus.\nMerke: Besonders wichtig in IT-Kundengesprächen.",
     "verweis": "Modul 02, Abschnitt 2.3 – Zielgerichtete Methoden zur Kundenberatung",
     "wissenspunkt": {
@@ -4136,7 +4136,8 @@
         "text": "Berechne den Gesamtnutzwert von Dienstleister A (7 × 0,35 + 8 × 0,40 + 6 × 0,25).",
         "loesung": [
           "7,15",
-          "7.15"
+          "7.15",
+          "7,15 Punkte"
         ],
         "einheit": "Punkte"
       },
@@ -4145,7 +4146,9 @@
         "loesung": [
           "7,6",
           "7.6",
-          "7,60"
+          "7,60",
+          "7,6 Punkte",
+          "7,60 Punkte"
         ],
         "einheit": "Punkte"
       },
@@ -4162,7 +4165,10 @@
           "B 0,45 Punkte",
           "Dienstleister B, 0,45 Punkte",
           "Dienstleister B mit 0,45 Punkten",
-          "0.45"
+          "0.45",
+          "B mit 0,45",
+          "B mit 0,45 Punkten",
+          "Dienstleister B mit 0,45"
         ]
       }
     ],
@@ -4177,7 +4183,8 @@
             "text": "Berechne den Gesamtnutzwert von Dienstleister A (6 × 0,30 + 8 × 0,50 + 7 × 0,20).",
             "loesung": [
               "7,20",
-              "7.20"
+              "7.20",
+              "7,20 Punkte"
             ],
             "einheit": "Punkte"
           },
@@ -4185,7 +4192,8 @@
             "text": "Berechne den Gesamtnutzwert von Dienstleister B (9 × 0,30 + 7 × 0,50 + 8 × 0,20).",
             "loesung": [
               "7,80",
-              "7.80"
+              "7.80",
+              "7,80 Punkte"
             ],
             "einheit": "Punkte"
           },
@@ -4202,7 +4210,10 @@
               "B, 0,60 Punkte",
               "B 0,60 Punkte",
               "Dienstleister B, 0,60 Punkte",
-              "Dienstleister B mit 0,60 Punkten"
+              "Dienstleister B mit 0,60 Punkten",
+              "B mit 0,60",
+              "B mit 0,60 Punkten",
+              "Dienstleister B mit 0,60"
             ],
             "einheit": ""
           }
@@ -4217,7 +4228,8 @@
             "text": "Berechne den Gesamtnutzwert von Dienstleister A (7 × 0,40 + 6 × 0,35 + 8 × 0,25).",
             "loesung": [
               "6,90",
-              "6.90"
+              "6.90",
+              "6,90 Punkte"
             ],
             "einheit": "Punkte"
           },
@@ -4225,7 +4237,8 @@
             "text": "Berechne den Gesamtnutzwert von Dienstleister B (8 × 0,40 + 7 × 0,35 + 7 × 0,25).",
             "loesung": [
               "7,40",
-              "7.40"
+              "7.40",
+              "7,40 Punkte"
             ],
             "einheit": "Punkte"
           },
@@ -4242,7 +4255,10 @@
               "B, 0,50 Punkte",
               "B 0,50 Punkte",
               "Dienstleister B, 0,50 Punkte",
-              "Dienstleister B mit 0,50 Punkten"
+              "Dienstleister B mit 0,50 Punkten",
+              "B mit 0,50",
+              "B mit 0,50 Punkten",
+              "Dienstleister B mit 0,50"
             ],
             "einheit": ""
           }
@@ -5548,7 +5564,7 @@
     "gebiet": "A1",
     "typ": "felder",
     "schwierigkeit": 2,
-    "frage": "Zwei Drucker werden bewertet. Berechne die gewichteten Punkte und entscheide je Gerät.",
+    "frage": "Zwei Drucker werden bewertet, angeschafft wird nur einer. Berechne die gewichteten Punkte und entscheide je Gerät.",
     "spalten": [
       "Gerät",
       "Kosten (40 %)",
@@ -5947,7 +5963,7 @@
       "Jahreszins: 2 / 98 · 360 / 30 · 100 = 24,49 %"
     ],
     "erklaerungKurz": "Skontoverzicht ist ein Kredit über 30 Tage mit 2,04 % Zins, hochgerechnet rund 24,49 % p. a.",
-    "erklaerungLang": "Wer das Skonto nicht nutzt, nimmt vom Lieferanten einen teuren Kredit auf.\n• Kreditzeitraum: 40 − 10 = 30 Tage\n• Zinssatz für den Zeitraum: 2 / 98 · 100 = 2,04 %\n• Jahreszins: 2,04 % · 360 / 30 = 24,49 %\nMerke: Der Zins wird auf den Zahlbetrag nach Skonto (98 %) bezogen und auf 360 Tage hochgerechnet.",
+    "erklaerungLang": "Wer das Skonto nicht nutzt, nimmt vom Lieferanten einen teuren Kredit auf.\n• Kreditzeitraum: 40 − 10 = 30 Tage\n• Zinssatz für den Zeitraum: 2 / 98 · 100 = 2,04 %\n• Jahreszins: 2 / 98 · 100 · 360 / 30 = 24,49 % (mit den gerundeten 2,04 % kommt 24,48 % heraus, das zählt auch)\nMerke: Der Zins wird auf den Zahlbetrag nach Skonto (98 %) bezogen und auf 360 Tage hochgerechnet.",
     "verweis": "Modul 02, Abschnitt 2.1 – Zahlungsbedingungen lesen und Skonto bewerten",
     "wissenspunkt": {
       "id": "M02-skonto",
