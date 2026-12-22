@@ -395,7 +395,36 @@
               "Auflösung",
               "Zoll",
               "Pixel",
-              "Bilddiagonale"
+              "Bilddiagonale",
+              "groß genug",
+              "großer Bildschirm",
+              "großes Display",
+              "großer Monitor",
+              "Bildschirmgröße",
+              "Diagonale",
+              "Bildschirmdiagonale",
+              "Full HD",
+              "WQHD",
+              "4K",
+              "UHD",
+              "HD",
+              "1920",
+              "2560",
+              "Inch",
+              "scharfes Bild",
+              "scharfe Darstellung",
+              "gestochen scharf",
+              "Schrift gut lesbar",
+              "gut lesen",
+              "klein lesen",
+              "Displaygröße",
+              "27\"",
+              "Bildschärfe",
+              "Seitenverhältnis",
+              "scharfe Schrift",
+              "Schärfe",
+              "24\"",
+              "gut lesbar"
             ]
           ]
         },
@@ -411,7 +440,35 @@
               "mattiert",
               "Blendung",
               "Reflexion",
-              "Reflexionen"
+              "Reflexionen",
+              "Spiegelungen",
+              "nicht spiegeln",
+              "spiegelt nicht",
+              "spiegelfrei",
+              "nicht glänzen",
+              "nicht glänzend",
+              "blendfrei",
+              "nicht blenden",
+              "blendet nicht",
+              "blendarm",
+              "Blendschutz",
+              "Antireflex",
+              "Anti-Glare",
+              "reflektieren",
+              "reflexionsarm",
+              "Sonnenlicht lesbar",
+              "Lichteinfall",
+              "Mattes Display",
+              "matter Bildschirm",
+              "keine Reflexion",
+              "keine Spiegelung",
+              "keine Blendung",
+              "kein Blenden",
+              "matte",
+              "Sonne Fenster",
+              "Licht vom Fenster",
+              "Sonneneinstrahlung",
+              "Licht spiegelt"
             ]
           ]
         },
@@ -426,7 +483,32 @@
               "neigbar",
               "Höhenverstellung",
               "Blickrichtung",
-              "Neigung"
+              "Neigung",
+              "hoch und runter",
+              "hoch runter",
+              "höher tiefer",
+              "höher stellen",
+              "Höhe einstellen",
+              "Höhe einstellbar",
+              "Höhe anpassen",
+              "Höhe ändern",
+              "höheneinstellbar",
+              "kippen",
+              "kippbar",
+              "neigen",
+              "schwenkbar",
+              "drehbar",
+              "drehen",
+              "einstellbarer Ständer",
+              "flexibler Ständer",
+              "Körpergröße",
+              "auf Augenhöhe",
+              "Pivot",
+              "Sitzposition anpassen",
+              "ergonomischer Standfuß",
+              "beweglich",
+              "ergonomisch einstellbar",
+              "Höhe verstellen"
             ]
           ]
         },
@@ -440,7 +522,52 @@
               "flimmerfrei",
               "Flicker",
               "Blaulicht",
-              "Blaulichtfilter"
+              "Blaulichtfilter",
+              "nicht flackern",
+              "flackert nicht",
+              "flackerfrei",
+              "flackern",
+              "flackerndes Bild",
+              "nicht flimmern",
+              "flimmert nicht",
+              "flimmern",
+              "flimmerarm",
+              "blaues Licht",
+              "Blaufilter",
+              "Blue Light",
+              "Hertz",
+              "Bildwiederholrate",
+              "Bildwiederholfrequenz",
+              "flimmerfreies Bild",
+              "kein Flimmern"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Helligkeit und Kontrast einstellbar",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Helligkeit",
+              "Kontrast",
+              "hell genug",
+              "heller dunkler"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Blickwinkelstabilität (z. B. IPS-Panel)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Blickwinkelstabilität",
+              "blickwinkelstabil",
+              "IPS",
+              "IPS-Panel",
+              "von der Seite",
+              "von allen Seiten"
             ]
           ]
         }
@@ -518,7 +645,18 @@
               "Verhältnis",
               "Quotient",
               "geteilt durch",
-              "P_out / P_in"
+              "P_out / P_in",
+              "Anteil",
+              "wie viel von",
+              "wieviel von",
+              "geteilt",
+              "dividiert",
+              "teilt man",
+              "im Vergleich zu",
+              "wie viel Prozent",
+              "nutzbare zugeführte",
+              "Nutzleistung zugeführte",
+              "abgegebene zugeführte"
             ]
           ]
         },
@@ -531,9 +669,58 @@
               "Ausgangsleistung",
               "Nutzleistung",
               "nutzbare Leistung",
+              "abgegebene Leistung",
+              "rauskommt",
+              "rausgeht",
+              "herauskommt",
+              "raus kommt",
+              "tatsächlich genutzt",
+              "wirklich genutzt",
+              "nutzbar",
+              "nutzbare Energie",
+              "genutzte Energie",
+              "abgegebene Energie",
+              "Nutzenergie",
+              "Output",
+              "sinnvoll genutzt",
+              "genutzt",
+              "ankommt",
+              "rausgeholt",
+              "gibt ab",
+              "abgegeben",
+              "abgibt",
+              "weitergibt",
+              "für den PC"
+            ],
+            [
               "Eingangsleistung",
               "zugeführte Leistung",
-              "abgegebene Leistung"
+              "zugeführte Energie",
+              "zugeführten",
+              "aufgenommene Leistung",
+              "aufgenommene Energie",
+              "eingesetzte Energie",
+              "reingeht",
+              "reinkommt",
+              "reingesteckt",
+              "reinsteckt",
+              "reinstecke",
+              "hineingesteckt",
+              "hineinsteckt",
+              "hineingeht",
+              "rein geht",
+              "Input",
+              "zugeführt",
+              "aus der Steckdose",
+              "verbraucht",
+              "aufnimmt",
+              "hineinfließt",
+              "reinfließt",
+              "aufgewendet",
+              "gesamte Leistung",
+              "gesamte Energie",
+              "gesamten Energie",
+              "bezahlt"
             ]
           ]
         },
@@ -547,7 +734,14 @@
               "Formel",
               "P_out",
               "Pout",
-              "eta"
+              "zwischen 0 und 1",
+              "unter 100",
+              "90 %",
+              "80 %",
+              "85 %",
+              "0,9",
+              "0,8",
+              "prozentual"
             ]
           ]
         },
@@ -561,23 +755,14 @@
               "Verlust",
               "Verluste",
               "Verlustleistung",
-              "Abwärme"
-            ]
-          ]
-        },
-        {
-          "id": "p5",
-          "text": "hoher Wirkungsgrad spart Energie und Betriebskosten",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "Betriebskosten",
-              "Energieverschwendung",
-              "effizient",
-              "Energie sparen",
-              "weniger Verlust",
-              "Stromkosten",
-              "effizienter"
+              "Abwärme",
+              "verpufft",
+              "verloren",
+              "warm",
+              "Hitze",
+              "Wärmeverlust",
+              "verschwendet",
+              "flöten"
             ]
           ]
         }
@@ -642,7 +827,25 @@
               "Nutzungsdauer",
               "Lebensdauer",
               "Gesamtkosten",
-              "Gesamtbetriebskosten"
+              "alle Kosten",
+              "sämtliche Kosten",
+              "gesamte Kosten",
+              "gesamten Kosten",
+              "ganze Laufzeit",
+              "ganzen Zeit",
+              "gesamte Laufzeit",
+              "komplette Kosten",
+              "Kauf bis Entsorgung",
+              "Anschaffung bis Entsorgung",
+              "insgesamt kostet",
+              "über die Jahre",
+              "mehrere Jahre",
+              "Laufzeit",
+              "direkte und indirekte Kosten",
+              "versteckte Kosten",
+              "gesamte Nutzung",
+              "gesamten Nutzungszeit",
+              "Lebenszeit"
             ]
           ]
         },
@@ -655,7 +858,13 @@
               "Anschaffungskosten",
               "Kaufpreis",
               "Anschaffung",
-              "Anschaffungspreis"
+              "Anschaffungspreis",
+              "Kauf",
+              "Einkaufspreis",
+              "kaufen",
+              "gekauft",
+              "einmalige Kosten",
+              "Einstandspreis"
             ]
           ]
         },
@@ -670,7 +879,18 @@
               "Folgekosten",
               "Wartung",
               "Strom",
-              "Support"
+              "Support",
+              "Reparatur",
+              "Reparaturen",
+              "Stromkosten",
+              "Energiekosten",
+              "Lizenzen",
+              "Lizenzkosten",
+              "Schulung",
+              "Instandhaltung",
+              "laufenden Kosten",
+              "Updates",
+              "Administration"
             ]
           ]
         },
@@ -682,22 +902,20 @@
             [
               "Entsorgung",
               "Entsorgungskosten",
-              "Restwert"
-            ]
-          ]
-        },
-        {
-          "id": "p5",
-          "text": "direkte und indirekte Kosten, Vergleich von Alternativen",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "indirekt",
-              "indirekte",
-              "Vergleich",
-              "vergleichen",
-              "Kauf oder Leasing",
-              "Leasing"
+              "Restwert",
+              "entsorgen",
+              "entsorgt",
+              "Verschrottung",
+              "verschrotten",
+              "Wiederverkauf",
+              "Ausmusterung",
+              "ausmustern",
+              "ausgemustert",
+              "Rückbau",
+              "loswerden",
+              "Aussonderung",
+              "wegschmeißen",
+              "wegwerfen"
             ]
           ]
         }
@@ -4366,7 +4584,37 @@
               "Energieeffizienz",
               "Strombedarf",
               "80 PLUS",
-              "SSD"
+              "SSD",
+              "Leistungsaufnahme",
+              "wenig Strom",
+              "weniger Strom",
+              "Strom sparen",
+              "stromsparend",
+              "Stromfresser",
+              "energiesparend",
+              "Energie sparen",
+              "Energiebedarf",
+              "Energiekosten",
+              "Energieklasse",
+              "Energieeffizienzklasse",
+              "sparsam Verbrauch",
+              "geringer Verbrauch",
+              "niedriger Verbrauch",
+              "kWh",
+              "kaum Strom",
+              "sparsame Geräte",
+              "effiziente Hardware",
+              "effiziente Geräte",
+              "energieeffizient",
+              "PUE",
+              "effiziente Kühlung",
+              "ausschalten",
+              "Standby",
+              "Energiesparmodus",
+              "Energiemanagement",
+              "Strom verbraucht",
+              "wie viel Strom",
+              "Verbrauch Rechenzentrum"
             ]
           ]
         },
@@ -4380,7 +4628,28 @@
               "Recyclingfähigkeit",
               "Materialwahl",
               "Rücknahme",
-              "Demontage"
+              "Demontage",
+              "recycelt",
+              "recyceln",
+              "recycelbar",
+              "wiederverwerten",
+              "Wiederverwertung",
+              "wiederverwertbar",
+              "fachgerecht entsorgt",
+              "fachgerecht entsorgen",
+              "Entsorgung",
+              "entsorgt",
+              "Altgeräte",
+              "Elektroschrott",
+              "Elektromüll",
+              "zurückgeben",
+              "zurücknehmen",
+              "Rohstoffe",
+              "Kreislaufwirtschaft",
+              "Materialien",
+              "Schadstoffe",
+              "ElektroG",
+              "Verpackung"
             ]
           ]
         },
@@ -4395,22 +4664,126 @@
               "Ersatzteile",
               "modular",
               "Updates",
-              "Lebensdauer"
+              "Lebensdauer",
+              "lange nutzen",
+              "länger nutzen",
+              "lange genutzt",
+              "länger genutzt",
+              "lange halten",
+              "länger halten",
+              "haltbar",
+              "reparieren",
+              "repariert",
+              "reparierbar",
+              "Nutzungsdauer",
+              "länger verwenden",
+              "länger verwendet",
+              "lange verwendet",
+              "aufrüsten",
+              "aufrüstbar",
+              "nachrüsten",
+              "Refurbished",
+              "generalüberholt",
+              "gebrauchte Geräte",
+              "aufbereitete Geräte",
+              "wiederaufbereitet",
+              "langlebig",
+              "austauschbar",
+              "Weiterverwendung",
+              "weiterverwendet",
+              "Austauschzyklen"
             ]
           ]
         },
         {
           "id": "p4",
-          "text": "Gütesiegel, erneuerbare Energien oder Virtualisierung",
+          "text": "Gütesiegel bzw. Umweltzertifikate",
           "punkte": 1,
           "begriffe": [
             [
               "Gütesiegel",
               "Energy Star",
               "Blauer Engel",
+              "EPEAT",
+              "TCO Certified",
+              "Umweltzeichen",
+              "Umweltsiegel",
+              "Zertifikat",
+              "Zertifikate",
+              "Zertifizierung",
+              "zertifiziert",
+              "ISO 14001",
+              "EMAS",
+              "Prüfsiegel",
+              "Siegel",
+              "Label"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "erneuerbare Energien bzw. Ökostrom",
+          "punkte": 1,
+          "begriffe": [
+            [
               "erneuerbare Energien",
+              "Ökostrom",
+              "erneuerbar",
+              "erneuerbaren",
+              "grüner Strom",
+              "grünen Strom",
+              "Solar",
+              "Photovoltaik",
+              "Windkraft",
+              "Windenergie",
+              "Solaranlage",
+              "regenerativ",
+              "klimaneutral",
+              "CO2-neutral"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Virtualisierung bzw. weniger Geräte",
+          "punkte": 1,
+          "begriffe": [
+            [
               "Virtualisierung",
-              "Ökostrom"
+              "virtualisiert",
+              "virtuelle",
+              "virtualisieren",
+              "weniger Geräte",
+              "weniger Server",
+              "weniger Hardware",
+              "Server zusammenlegen",
+              "Konsolidierung",
+              "Auslastung",
+              "ausgelastet",
+              "Thin Client",
+              "Thin Clients"
+            ]
+          ]
+        },
+        {
+          "id": "p7",
+          "text": "papierarm arbeiten bzw. Reisen durch Videokonferenzen ersetzen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "papierlos",
+              "papierloses",
+              "weniger Papier",
+              "weniger drucken",
+              "Papierverbrauch",
+              "doppelseitig",
+              "Duplexdruck",
+              "digitale Akten",
+              "digital statt",
+              "Videokonferenzen",
+              "Videokonferenz",
+              "Homeoffice",
+              "weniger Dienstreisen"
             ]
           ]
         }
@@ -4805,14 +5178,29 @@
               "Schreibvorgänge",
               "Operationen",
               "Zugriffe",
-              "Input/Output",
-              "Ein- und Ausgabe"
+              "Ein- und Ausgabe",
+              "Lesen und Schreiben",
+              "liest und schreibt",
+              "lesen schreiben",
+              "Lese- und Schreibzugriffe",
+              "Schreibzugriffe",
+              "Lesezugriffe",
+              "Vorgänge",
+              "Ein- und Ausgaben",
+              "Eingabe Ausgabe",
+              "Ausgabeoperationen",
+              "gelesen geschrieben",
+              "Lese Schreibbefehle",
+              "Lese- und Schreiboperationen",
+              "holen speichern",
+              "lesen oder schreiben",
+              "liest oder schreibt"
             ]
           ]
         },
         {
           "id": "p2",
-          "text": "pro Sekunde",
+          "text": "Vorgänge pro Sekunde (nicht Datenmenge pro Sekunde)",
           "punkte": 1,
           "begriffe": [
             [
@@ -4820,25 +5208,27 @@
               "je Sekunde",
               "in der Sekunde",
               "Sekunde"
-            ]
-          ]
-        },
-        {
-          "id": "p3",
-          "text": "Vergleich der Speichermedien (HDD, SSD, NVMe)",
-          "punkte": 1,
-          "begriffe": [
+            ],
             [
-              "SSD",
-              "HDD",
-              "NVMe",
-              "Festplatte"
+              "Lesen",
+              "Schreiben",
+              "Lesevorgänge",
+              "Schreibvorgänge",
+              "Zugriffe",
+              "Zugriff",
+              "Operationen",
+              "Vorgänge",
+              "Anfragen",
+              "Ein- und Ausgaben",
+              "Befehle",
+              "holen",
+              "speichern"
             ]
           ]
         },
         {
           "id": "p4",
-          "text": "hohe IOPS bedeuten schnellere Zugriffe",
+          "text": "Maß dafür, wie schnell ein Speichermedium arbeitet (hohe IOPS = schnellere Zugriffe)",
           "punkte": 1,
           "begriffe": [
             [
@@ -4846,21 +5236,15 @@
               "Performance",
               "Geschwindigkeit",
               "Leistung",
-              "schnelleren"
-            ]
-          ]
-        },
-        {
-          "id": "p5",
-          "text": "wichtig bei Datenbanken und Servern, sonst Engpass",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "Datenbank",
-              "Datenbanken",
-              "Server",
-              "Engpass",
-              "viele gleichzeitige Zugriffe"
+              "schnelleren",
+              "schnell",
+              "Leistungsfähigkeit",
+              "zügig",
+              "flott",
+              "performant",
+              "Tempo",
+              "Kennzahl Speicher",
+              "je höher desto"
             ]
           ]
         }
@@ -9045,7 +9429,29 @@
               "abgeschottet",
               "eigenes Betriebssystem",
               "eigener Kernel",
-              "eigenes OS"
+              "eigenes OS",
+              "voneinander getrennt",
+              "komplett getrennt",
+              "stärker getrennt",
+              "besser getrennt",
+              "strikte Trennung",
+              "Trennung",
+              "Abschottung",
+              "abgetrennt",
+              "eigenes Windows",
+              "eigenes Linux",
+              "eigenen Kernel",
+              "gemeinsamer Kernel",
+              "gemeinsamen Kernel",
+              "gleichen Kernel",
+              "denselben Kernel",
+              "selben Kernel",
+              "Sicherheit",
+              "sicherer",
+              "isolieren",
+              "eigenem Betriebssystem",
+              "übergreifen",
+              "eigenständiges Betriebssystem"
             ]
           ]
         },
@@ -9061,7 +9467,25 @@
               "ältere Software",
               "Altsystem",
               "Altsysteme",
-              "älteres Betriebssystem"
+              "älteres Betriebssystem",
+              "anderes Betriebssystem",
+              "andere Betriebssysteme",
+              "verschiedene Betriebssysteme",
+              "unterschiedliche Betriebssysteme",
+              "alte Software",
+              "alte Programme",
+              "alte Anwendungen",
+              "ältere Anwendungen",
+              "ältere Programme",
+              "nicht containerfähig",
+              "nicht im Container",
+              "bestimmtes Betriebssystem",
+              "bestimmten Kernel",
+              "bestimmte Kernel",
+              "Kernel-Module",
+              "Windows und Linux",
+              "Windows Server",
+              "kompatibel"
             ]
           ]
         },
@@ -9071,12 +9495,65 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Ressourcen",
               "fest zugewiesen",
               "zugewiesen",
               "garantiert",
-              "CPU-Kerne",
-              "Arbeitsspeicher"
+              "Ressourcen fest",
+              "Ressourcen reservieren",
+              "Ressourcen reserviert",
+              "Ressourcen zuteilen",
+              "Ressourcen zuweisen",
+              "Ressourcen garantiert",
+              "fest zugeteilt",
+              "fest zuteilen",
+              "fest zuweisen",
+              "RAM fest",
+              "CPU fest",
+              "eigene CPU",
+              "eigenen RAM",
+              "eigenen Arbeitsspeicher",
+              "reserviert",
+              "reservieren",
+              "gleichbleibende Leistung",
+              "planbare Leistung",
+              "vorhersehbare Leistung",
+              "konstante Leistung",
+              "garantierte Leistung",
+              "stabile Leistung",
+              "nehmen sich gegenseitig",
+              "gegenseitig wegnehmen",
+              "zugeteilt",
+              "dedizierte",
+              "wegnehmen",
+              "fest zuordnen",
+              "feste Zuteilung",
+              "feste CPU",
+              "feste CPU-Kerne",
+              "CPU-Kerne fest",
+              "gegenseitig ausbremsen",
+              "bremsen sich gegenseitig"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "stabiler, bewährter Betrieb (z. B. Snapshots, Live-Migration)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Snapshot",
+              "Snapshots",
+              "Live-Migration",
+              "anderen Host verschieben",
+              "anderen Server verschieben",
+              "komplett sichern",
+              "ganze Maschine sichern",
+              "Hochverfügbarkeit",
+              "hochverfügbar",
+              "ausgereift",
+              "bewährt",
+              "stabiler",
+              "Stabilität"
             ]
           ]
         }
@@ -9287,7 +9764,33 @@
               "Aufteilung",
               "logische Laufwerke",
               "logische Bereiche",
-              "unterteilt"
+              "unterteilt",
+              "in Bereiche",
+              "in Abschnitte",
+              "in Teile",
+              "in Stücke",
+              "mehrere Bereiche",
+              "mehrere Teile",
+              "mehrere Abschnitte",
+              "einteilen",
+              "eingeteilt",
+              "Einteilung",
+              "unterteilen",
+              "Unterteilung",
+              "getrennte Bereiche",
+              "einzelne Bereiche",
+              "abgetrennte Bereiche",
+              "mehrere Laufwerke",
+              "mehrere Partitionen",
+              "in Partitionen",
+              "C und D",
+              "einzelne Abschnitte",
+              "teilt auf",
+              "teile auf",
+              "teilt man auf",
+              "zerlegt",
+              "separate Bereiche",
+              "teilt Festplatte"
             ]
           ]
         },
@@ -9301,7 +9804,17 @@
               "NTFS",
               "ext4",
               "FAT32",
-              "exFAT"
+              "exFAT",
+              "Ordnungssystem",
+              "Dateien speichern",
+              "Dateien ablegen",
+              "Dateien abgelegt",
+              "Daten ablegen",
+              "Daten speichern",
+              "beschreibbar",
+              "beschrieben werden",
+              "benutzbar",
+              "Dateisysteme"
             ]
           ]
         },
@@ -9312,12 +9825,19 @@
           "begriffe": [
             [
               "zuerst",
-              "dann",
               "danach",
               "anschließend",
               "Schritt 1",
               "Schritt 2",
-              "Reihenfolge"
+              "Reihenfolge",
+              "erst dann",
+              "erst partitionieren",
+              "erst danach",
+              "zuerst partitioniert",
+              "bevor",
+              "vor dem Formatieren",
+              "als nächstes",
+              "im Anschluss"
             ]
           ]
         },
@@ -9332,7 +9852,42 @@
               "neue SSD",
               "Neuinstallation",
               "Installation",
-              "Betriebssystem installieren"
+              "Betriebssystem installieren",
+              "neuen Festplatte",
+              "neuen Platte",
+              "neuen SSD",
+              "neuen Server",
+              "neuer Server",
+              "neuer Rechner",
+              "neuen Rechner",
+              "neuer PC",
+              "neuen PC",
+              "neues Laufwerk",
+              "neuen Laufwerk",
+              "neuer Datenträger",
+              "zusätzliche Festplatte",
+              "zweite Festplatte",
+              "zweiten Festplatte",
+              "leere Festplatte",
+              "fabrikneue",
+              "Festplatte eingebaut",
+              "SSD eingebaut",
+              "Platte eingebaut",
+              "Windows installieren",
+              "Linux installieren",
+              "Windows neu",
+              "neu aufsetzen",
+              "Betriebssystem aufspielen",
+              "Dual-Boot",
+              "Dualboot",
+              "zwei Betriebssysteme",
+              "Betriebssystem installiert",
+              "Windows installiert",
+              "neue 2-TB",
+              "neue HDD",
+              "System und Daten trennen",
+              "getrennt für Daten",
+              "eigene Partition für Daten"
             ]
           ]
         }
@@ -9529,7 +10084,28 @@
               "NVDA",
               "JAWS",
               "Vorlesesoftware",
-              "Sprachausgabe"
+              "Sprachausgabe",
+              "vorlesen",
+              "vorgelesen",
+              "liest vor",
+              "vorliest",
+              "liest Bildschirm",
+              "VoiceOver",
+              "Vorleseprogramm",
+              "Vorlesefunktion",
+              "Narrator"
+            ]
+          ]
+        },
+        {
+          "id": "p10",
+          "text": "Braillezeile",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Braillezeile",
+              "Braille",
+              "Blindenschrift"
             ]
           ]
         },
@@ -9543,7 +10119,15 @@
               "Zoom",
               "Vergrößerung",
               "vergrößern",
-              "Bildschirmlupe"
+              "Bildschirmlupe",
+              "vergrößert",
+              "größer darstellen",
+              "Zoomfunktion",
+              "heranzoomen",
+              "Vergrößerungssoftware",
+              "Vergrößerungsprogramm",
+              "Bildschirmvergrößerung",
+              "alles größer"
             ]
           ]
         },
@@ -9557,13 +10141,22 @@
               "hoher Kontrast",
               "dunkle",
               "Dark Mode",
-              "High Contrast"
+              "High Contrast",
+              "Kontrastmodus",
+              "kontrastreich",
+              "schwarz weiß",
+              "helle Schrift",
+              "dunkler Hintergrund",
+              "dunklem Hintergrund",
+              "weiße Schrift",
+              "gelbe Schrift",
+              "dunkles Design"
             ]
           ]
         },
         {
           "id": "p4",
-          "text": "Tastaturnavigation statt Maus",
+          "text": "Tastaturbedienung statt Maus bzw. angepasste Tastatur",
           "punkte": 1,
           "begriffe": [
             [
@@ -9571,27 +10164,58 @@
               "Tastatur-Navigation",
               "Tastaturbedienung",
               "Tastenkürzel",
-              "Shortcuts"
+              "Shortcuts",
+              "große Tasten",
+              "großen Tasten",
+              "größere Tasten",
+              "größeren Tasten",
+              "Großtasten",
+              "ohne Maus",
+              "statt der Maus",
+              "statt mit der Maus",
+              "Tastenkombination",
+              "Tastenkombinationen",
+              "Lochplatte",
+              "Fingerführung",
+              "Fingerführraster",
+              "Anschlagverzögerung",
+              "Einrastfunktion"
             ]
           ]
         },
         {
           "id": "p5",
-          "text": "Trackball, Spracherkennung oder Armstütze gegen den Tremor",
+          "text": "Trackball bzw. angepasste Maus gegen den Tremor",
           "punkte": 1,
           "begriffe": [
             [
               "Trackball",
-              "Spracherkennung",
-              "Sprachsteuerung",
-              "Armstütze",
-              "Handballenauflage"
+              "ergonomische Maus",
+              "spezielle Maus",
+              "große Maus",
+              "Spezialmaus",
+              "Rollkugel",
+              "Kugelmaus",
+              "Joystick",
+              "Mausgeschwindigkeit",
+              "Mausempfindlichkeit",
+              "Zeigergeschwindigkeit",
+              "Maus langsamer",
+              "Mauszeiger langsamer",
+              "Maus Empfindlichkeit",
+              "Vertikalmaus",
+              "vertikale Maus",
+              "Tremorfilter",
+              "Zitterfilter",
+              "Eingabehilfe",
+              "Doppelklick",
+              "Tastenwiederholung"
             ]
           ]
         },
         {
           "id": "p6",
-          "text": "größerer Bildschirm bzw. große Schrift",
+          "text": "größerer Bildschirm bzw. große Schrift und Schaltflächen",
           "punkte": 1,
           "begriffe": [
             [
@@ -9600,7 +10224,92 @@
               "Schriftgröße",
               "Skalierung",
               "große Schrift",
-              "Auflösung"
+              "Schrift größer",
+              "größere Schrift",
+              "größeren Schrift",
+              "große Buchstaben",
+              "große Schriften",
+              "großer Bildschirm",
+              "großer Monitor",
+              "großen Monitor",
+              "großen Bildschirm",
+              "großes Display",
+              "Zoll",
+              "Text größer",
+              "größere Symbole",
+              "größere Icons",
+              "große Icons",
+              "große Symbole",
+              "große Schaltflächen",
+              "größere Schaltflächen",
+              "große Buttons",
+              "große Knöpfe",
+              "Monitorarm",
+              "näher heran",
+              "nah heran"
+            ]
+          ]
+        },
+        {
+          "id": "p7",
+          "text": "Spracherkennung bzw. Sprachsteuerung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Spracherkennung",
+              "Sprachsteuerung",
+              "Spracheingabe",
+              "diktieren",
+              "Diktat",
+              "Diktierfunktion",
+              "Diktiersoftware",
+              "Diktierprogramm",
+              "per Sprache",
+              "mit der Stimme",
+              "Sprachbedienung",
+              "einsprechen",
+              "Sprachbefehle"
+            ]
+          ]
+        },
+        {
+          "id": "p8",
+          "text": "Armstütze bzw. Handballenauflage gegen das Zittern",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Armstütze",
+              "Armstützen",
+              "Handballenauflage",
+              "Armlehne",
+              "Armlehnen",
+              "Armauflage",
+              "Unterarmauflage",
+              "Handauflage",
+              "Handgelenkauflage",
+              "abstützen",
+              "abgestützt",
+              "Auflage für Arme",
+              "Auflagefläche Arme"
+            ]
+          ]
+        },
+        {
+          "id": "p9",
+          "text": "blendfreie Beleuchtung, entspiegelter Monitor, angepasste Helligkeit",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "entspiegelt",
+              "blendfrei",
+              "blendfreie",
+              "Blendung",
+              "bessere Beleuchtung",
+              "gute Beleuchtung",
+              "Beleuchtung",
+              "Arbeitsplatzleuchte",
+              "gutes Licht",
+              "Helligkeit"
             ]
           ]
         }
@@ -9796,7 +10505,28 @@
               "Dämpfung",
               "Wände",
               "Mauern",
-              "Abdeckung"
+              "Abdeckung",
+              "reicht nicht weit",
+              "nicht überall",
+              "nicht überall hin",
+              "kommt nicht durch",
+              "Signal schwach",
+              "Signal schwächer",
+              "Signal zu schwach",
+              "schlechter Empfang",
+              "schlechten Empfang",
+              "kein Empfang",
+              "dämpfen",
+              "gedämpft",
+              "abgeschwächt",
+              "schwächen",
+              "Funkloch",
+              "Funklöcher",
+              "schirmen ab",
+              "abgeschirmt",
+              "blockieren",
+              "Fläche zu groß",
+              "zu weit weg"
             ]
           ]
         },
@@ -9810,7 +10540,20 @@
               "Durchsatz",
               "Datenrate",
               "viele Clients",
-              "Clients"
+              "Clients",
+              "viele Nutzer",
+              "viele Geräte",
+              "viele Benutzer",
+              "viele Leute",
+              "viele Mitarbeiter",
+              "überlastet",
+              "Überlastung",
+              "Bandbreite",
+              "teilen sich",
+              "ausgelastet",
+              "Lastverteilung",
+              "Last verteilen",
+              "alle Geräte gleichzeitig"
             ]
           ]
         },
@@ -9825,7 +10568,28 @@
               "zwei Access Points",
               "mehrere APs",
               "Gebäudehälfte",
-              "mittig"
+              "mittig",
+              "Access Points verteilen",
+              "APs verteilen",
+              "verteilt",
+              "verteilen",
+              "verteile",
+              "mehrere AP",
+              "pro Etage",
+              "jeder Hälfte",
+              "jede Hälfte",
+              "je Hälfte",
+              "zwei bis drei",
+              "drei Access Points",
+              "3 APs",
+              "2 APs",
+              "vier Access Points",
+              "zwei AP",
+              "verschiedenen Stellen",
+              "gleichmäßig verteilen",
+              "einer links",
+              "einen links",
+              "platzieren"
             ]
           ]
         },
@@ -9837,7 +10601,30 @@
             [
               "SSID",
               "Roaming",
-              "nahtlos"
+              "nahtlos",
+              "gleicher Name",
+              "gleichen Namen",
+              "gleicher WLAN-Name",
+              "gleichen WLAN-Namen",
+              "selben Namen",
+              "derselbe Name",
+              "demselben Namen",
+              "selber Name",
+              "automatisch wechseln",
+              "wechselt automatisch",
+              "automatisch umschalten",
+              "automatisch verbinden",
+              "automatisch zum",
+              "ohne Abbruch",
+              "ohne Unterbrechung",
+              "ohne neu anmelden",
+              "ohne Verbindungsabbruch",
+              "Mesh",
+              "Übergabe",
+              "Verbindung nicht abbricht",
+              "Netzname",
+              "Netzwerkname",
+              "gleicher WLAN Name"
             ]
           ]
         },
@@ -9852,7 +10639,19 @@
               "überlappungsfrei",
               "nicht überlappend",
               "Interferenz",
-              "Kanalplanung"
+              "Kanalplanung",
+              "gegenseitig stören",
+              "nicht stören",
+              "stören sich",
+              "gegenseitig nicht stören",
+              "Störungen",
+              "andere Frequenz",
+              "unterschiedliche Frequenzen",
+              "verschiedene Frequenzen",
+              "Überlappung",
+              "überschneiden",
+              "überlappen",
+              "in die Quere"
             ]
           ]
         }
@@ -11140,7 +11939,20 @@
               "Wert hinzugefügt",
               "Wertzuwachs",
               "Rohstoff",
-              "Wert"
+              "Schritte",
+              "Schritt für Schritt",
+              "Arbeitsschritte",
+              "Stationen",
+              "wertvoller",
+              "Wertsteigerung",
+              "Aktivitäten",
+              "Wert dazu",
+              "Wert dazukommt",
+              "Wert hinzukommt",
+              "Wert steigt",
+              "Wert entsteht",
+              "an Wert",
+              "mehr wert"
             ]
           ]
         },
@@ -11163,7 +11975,17 @@
               "Einkauf Verkauf",
               "Rohstoff Kunde",
               "Rohstoff Endprodukt",
-              "Lieferant Kunde"
+              "Lieferant Kunde",
+              "bis zum Kunden",
+              "bis zum Endkunden",
+              "bis zum Verkauf",
+              "fertigen Produkt",
+              "fertiges Produkt",
+              "Endprodukt",
+              "Herstellung Verkauf",
+              "Produktion Verkauf",
+              "Produktion Vertrieb",
+              "Einkauf Vertrieb"
             ]
           ]
         },
@@ -11207,7 +12029,23 @@
               "Abhängigkeit Verfügbarkeit",
               "Datenschutz Kapazität",
               "Datenschutz Verfügbarkeit",
-              "Kapazität Verfügbarkeit"
+              "Kapazität Verfügbarkeit",
+              "billiger",
+              "teurer",
+              "Preis",
+              "Wirtschaftlichkeit",
+              "kostengünstiger",
+              "Fachwissen Sicherheit",
+              "Fachwissen Datenschutz",
+              "Fachwissen Qualität",
+              "Fachwissen Kapazität",
+              "Fachwissen Abhängigkeit",
+              "Know-how Sicherheit",
+              "Kernkompetenz Sicherheit",
+              "Kerngeschäft Personal",
+              "Kernkompetenz Personal",
+              "Fachwissen Personal",
+              "Kerngeschäft Fachkräfte"
             ]
           ]
         },
@@ -11225,7 +12063,26 @@
               "Abhängigkeit",
               "Datenschutz",
               "Kapazität",
-              "Verfügbarkeit"
+              "Verfügbarkeit",
+              "Fachwissen",
+              "eigenes Personal",
+              "Fachpersonal",
+              "genug Personal",
+              "Fachkräfte",
+              "genug Leute",
+              "Sicherheit",
+              "sensible Daten",
+              "Kontrolle",
+              "Kernaufgabe",
+              "Kernaufgaben",
+              "Erfahrung",
+              "Kompetenz",
+              "Expertise",
+              "Flexibilität",
+              "Kapazitäten",
+              "abhängig",
+              "Wissen im Haus",
+              "selbst können"
             ]
           ]
         }

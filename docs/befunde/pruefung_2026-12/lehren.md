@@ -77,3 +77,6 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Mehrere Wörter dürfen verstreut stehen** (P01: „weniger Nachfrage“, „keine Zeit“, „Ticket zu“): Der Bewerter verlangt keine Reihenfolge. Nur eintragen, wenn die Wörter auch getrennt kein Gegenteil ergeben.
 - **Kernpunkt, den die Frage nicht verlangt** (P01: Raute, Start-Stop-Continue, Kanalkonflikte): streichen, nicht den Fragetext verlängern. Aus „Erkläre den Begriff: X“ baut das Lexikon seine Einträge.
 - **Gleich viele Chancen und Grenzen** (P01: M01-111, M01-733): Bei „zwei Chancen und zwei Grenzen“ zählt die App nur die Zahl der Nennungen. Nie vier Kernpunkte einer Art anlegen, sonst gibt es volle Punkte ohne die andere Seite.
+- **Die Frage gibt die Begriffe vor, die Punkteliste verlangt nur sie** (P02: M03-776, M02-305, M02-750): Abschreiben gibt volle Punkte. Jedes Wort in `begriffe` gegen den Fragetext halten; steht es dort, eine zweite Gruppe mit der Aussage verlangen oder den Begriff streichen.
+- **Sammelpunkt mit „oder“ bei „Nennen Sie n“** (P02: M03-111, M03-612): Zwei richtige Nennungen aus demselben Punkt zählen nur einmal. Je Nennung einen eigenen Kernpunkt anlegen.
+- **Dasselbe Wort in Ursache und Maßnahme** (P02: M03-619 „SSD“): Ein einziges Wort erfüllt beide Gruppen. Die Gruppen dürfen kein Wort teilen.

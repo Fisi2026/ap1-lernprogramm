@@ -1281,8 +1281,15 @@
               "PCIe",
               "PCI Express",
               "M.2",
-              "SATA III",
-              "SATA-III"
+              "direkt auf Mainboard",
+              "direkt aufs Mainboard",
+              "direkt am Mainboard",
+              "direkt ins Mainboard",
+              "direkt aufs Board",
+              "M2-Steckplatz",
+              "M2-Slot",
+              "direkt mit der CPU",
+              "direkt an die CPU"
             ]
           ]
         },
@@ -1298,7 +1305,18 @@
               "Latenz",
               "IOPS",
               "Geschwindigkeit",
-              "Durchsatz"
+              "Durchsatz",
+              "langsamer",
+              "Tempo",
+              "Übertragungsrate",
+              "Datenrate",
+              "Übertragungsraten",
+              "Lesegeschwindigkeit",
+              "bremst",
+              "ausgebremst",
+              "Ladezeiten",
+              "flotter",
+              "schafft mehr"
             ]
           ]
         },
@@ -1311,13 +1329,27 @@
               "AHCI",
               "Warteschlange",
               "Warteschlangen",
-              "Protokoll"
+              "Befehle gleichzeitig",
+              "viele Befehle",
+              "mehrere Befehle",
+              "Queues",
+              "Queue",
+              "Befehlswarteschlangen",
+              "für Festplatten entwickelt",
+              "für Festplatten gemacht",
+              "für Flash entwickelt",
+              "für Flashspeicher",
+              "für SSDs entwickelt",
+              "für SSDs gemacht",
+              "speziell für SSDs",
+              "NVMe-Protokoll",
+              "Protokoll NVMe"
             ]
           ]
         },
         {
           "id": "p4",
-          "text": "Anwendungsfälle",
+          "text": "Anwendungsfälle, z. B. NVMe für CAD und Videoschnitt, SATA für den Büro-PC",
           "punkte": 1,
           "begriffe": [
             [
@@ -1326,8 +1358,29 @@
               "Datenbank",
               "Virtualisierung",
               "Büro",
-              "Anwendungsfall",
-              "Server"
+              "Server",
+              "Gaming",
+              "Spiele",
+              "Videobearbeitung",
+              "Videos schneiden",
+              "Videos bearbeiten",
+              "Rendern",
+              "Rendering",
+              "große Dateien",
+              "Office",
+              "Bürorechner",
+              "Büro-PC",
+              "virtuelle Maschinen",
+              "VMs",
+              "Datenspeicher",
+              "Backup",
+              "Backups",
+              "Archiv",
+              "ältere PCs",
+              "ältere Rechner",
+              "alte Rechner",
+              "alte PCs",
+              "Bildbearbeitung"
             ]
           ]
         }
@@ -1389,16 +1442,36 @@
             [
               "RAM",
               "Arbeitsspeicher",
-              "Speicher",
               "Auslagerung",
-              "Swapping"
+              "Swapping",
+              "Hauptspeicher",
+              "Auslagerungsdatei",
+              "lagert aus",
+              "ausgelagert"
             ],
             [
               "aufrüsten",
               "erweitern",
               "mehr RAM",
               "mehr Arbeitsspeicher",
-              "Aufrüstung"
+              "Aufrüstung",
+              "nachrüsten",
+              "vergrößern",
+              "erhöhen",
+              "verdoppeln",
+              "Riegel",
+              "größeren RAM",
+              "32 GB",
+              "64 GB",
+              "mehr Speicher",
+              "einbauen",
+              "nachkaufen",
+              "ergänzen",
+              "Projekte schließen",
+              "Programme schließen",
+              "dazustecken",
+              "reinstecken",
+              "einbaut"
             ]
           ]
         },
@@ -1411,7 +1484,9 @@
               "VRAM",
               "Grafikspeicher",
               "Grafikkarte",
-              "GPU"
+              "GPU",
+              "Grafik",
+              "Grafikleistung"
             ],
             [
               "mehr VRAM",
@@ -1419,7 +1494,22 @@
               "aufrüsten",
               "größere Grafikkarte",
               "ersetzen",
-              "tauschen"
+              "tauschen",
+              "bessere Grafikkarte",
+              "stärkere Grafikkarte",
+              "neue Grafikkarte",
+              "leistungsstärkere",
+              "leistungsfähigere",
+              "schnellere Grafikkarte",
+              "mehr Grafikspeicher",
+              "einbauen",
+              "einbaut",
+              "austauschen",
+              "stärkere GPU",
+              "bessere GPU",
+              "nachrüsten",
+              "größerem Grafikspeicher",
+              "größerem VRAM"
             ]
           ]
         },
@@ -1434,15 +1524,27 @@
               "HDD",
               "SATA",
               "Datenträger",
-              "SSD"
+              "SSD",
+              "Laufwerk",
+              "Platte"
             ],
             [
               "NVMe",
               "schnellere SSD",
-              "SSD",
               "ersetzen",
               "tauschen",
-              "aufrüsten"
+              "aufrüsten",
+              "austauschen",
+              "wechseln",
+              "schnellere Festplatte",
+              "umsteigen",
+              "M.2",
+              "umziehen",
+              "SSD einbauen",
+              "auf SSD",
+              "SSD nachrüsten",
+              "durch SSD",
+              "durch eine SSD"
             ]
           ]
         },
@@ -1456,7 +1558,16 @@
               "überhitzt",
               "zu heiß",
               "drosselt",
-              "Throttling"
+              "Throttling",
+              "heiß",
+              "Hitze",
+              "Temperatur",
+              "zu warm",
+              "taktet runter",
+              "taktet herunter",
+              "überhitzen",
+              "schlechte Kühlung",
+              "Thermal"
             ],
             [
               "Kühlung",
@@ -1464,7 +1575,40 @@
               "Lüfter",
               "Wärmeleitpaste",
               "reinigen",
-              "Staub"
+              "Staub",
+              "säubern",
+              "kühlen",
+              "Kühlsystem",
+              "Gehäuselüfter",
+              "Wasserkühlung",
+              "Luftstrom",
+              "sauber machen",
+              "entstauben",
+              "sauber"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Ursache Hintergrundprogramme belegen Leistung, Maßnahme unnötige Programme beenden",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Hintergrundprogramme",
+              "Hintergrundprozesse",
+              "im Hintergrund",
+              "Virenscanner",
+              "Autostart",
+              "andere Programme",
+              "unnötige Programme"
+            ],
+            [
+              "schließen",
+              "beenden",
+              "deaktivieren",
+              "abschalten",
+              "ausschalten",
+              "reduzieren"
             ]
           ]
         }
@@ -1525,7 +1669,7 @@
       "punkte": [
         {
           "id": "p1",
-          "text": "Problem: Instabilität (Abstürze, Neustarts, Abschalten unter Last)",
+          "text": "erstes Problem, z. B. Instabilität (Abstürze, Neustarts, Abschalten unter Last)",
           "punkte": 1,
           "begriffe": [
             [
@@ -1537,13 +1681,63 @@
               "schaltet ab",
               "instabil",
               "Instabilität",
-              "Bluescreen"
+              "Bluescreen",
+              "stürzt ab",
+              "stürzt einfach ab",
+              "abstürzen",
+              "abstürzt",
+              "geht aus",
+              "geht einfach aus",
+              "schaltet sich aus",
+              "schaltet sich ab",
+              "ausgehen",
+              "plötzlich aus",
+              "startet neu",
+              "neu startet",
+              "hängt sich auf",
+              "friert ein",
+              "einfrieren",
+              "startet nicht",
+              "startet gar nicht",
+              "fährt nicht hoch",
+              "bootet nicht",
+              "Ausfall",
+              "Ausfälle",
+              "ausschalten",
+              "schaltet aus",
+              "unerwartet aus",
+              "von selbst aus",
+              "einfach ausgeht",
+              "Überhitzung nachrüsten",
+              "Überhitzung aufrüsten",
+              "überhitzt nachrüsten",
+              "überhitzt aufrüsten",
+              "Überhitzung drosselt",
+              "Überhitzung langsamer",
+              "überhitzt drosselt",
+              "überhitzt langsamer",
+              "Lebensdauer nachrüsten",
+              "Lebensdauer aufrüsten",
+              "Datenverlust nachrüsten",
+              "Datenverlust aufrüsten",
+              "defekt nachrüsten",
+              "defekt aufrüsten",
+              "Lebensdauer drosselt",
+              "Lebensdauer langsamer",
+              "Datenverlust drosselt",
+              "Datenverlust langsamer",
+              "defekt drosselt",
+              "defekt langsamer",
+              "nachrüsten drosselt",
+              "nachrüsten langsamer",
+              "aufrüsten drosselt",
+              "aufrüsten langsamer"
             ]
           ]
         },
         {
           "id": "p2",
-          "text": "Problem: Überhitzung, Verschleiß, Datenverlust oder keine Nachrüstung möglich",
+          "text": "zweites Problem, z. B. Überhitzung, Verschleiß, Datenverlust, gedrosselte Leistung oder keine Nachrüstung möglich",
           "punkte": 1,
           "begriffe": [
             [
@@ -1554,7 +1748,36 @@
               "heiß",
               "Datenverlust",
               "gedrosselt",
-              "Lüfter"
+              "Lüfter",
+              "Überhitzung",
+              "überhitzen",
+              "überhitzt",
+              "zu warm",
+              "kaputt",
+              "kaputtgehen",
+              "Verschleiß",
+              "Defekt",
+              "Defekte",
+              "Schaden",
+              "Schäden",
+              "beschädigt",
+              "beschädigen",
+              "Daten verloren",
+              "Daten weg",
+              "Daten kaputt",
+              "langsamer",
+              "weniger Leistung",
+              "volle Leistung",
+              "drosselt",
+              "aufrüsten",
+              "erweitern",
+              "Erweiterung",
+              "altert",
+              "Brandgefahr",
+              "nicht aufrüsten",
+              "keine Nachrüstung",
+              "nicht nachrüsten",
+              "nicht erweitern"
             ]
           ]
         }
