@@ -190,12 +190,34 @@
               "Laufzeit",
               "zeitlich begrenzt",
               "befristet",
-              "Dauer",
               "Zeitraum",
               "Mietzeit",
               "Leihdauer",
               "Lease-Time",
-              "Leasetime"
+              "Leasetime",
+              "auf Zeit",
+              "bestimmte Zeit",
+              "begrenzte Zeit",
+              "gewisse Zeit",
+              "geliehen",
+              "leiht",
+              "ausgeliehen",
+              "Leihe",
+              "Leihzeit",
+              "gemietet",
+              "mietet",
+              "Miete",
+              "vorübergehend",
+              "Ablaufdatum",
+              "läuft ab",
+              "zeitweise",
+              "Stunden",
+              "wie lange",
+              "gültig",
+              "zeitlich befristet",
+              "Zeitdauer",
+              "gewisse Dauer",
+              "für die Dauer"
             ],
             [
               "IP-Adresse",
@@ -214,34 +236,57 @@
               "erneuern",
               "Erneuerung",
               "Renewal",
-              "verlängern"
+              "verlängern",
+              "verlängert",
+              "Verlängerung",
+              "erneuert",
+              "neu anfragen",
+              "neu beantragen",
+              "neu anfordern",
+              "nochmal anfragen",
+              "erneut anfragen",
+              "fragt nach",
+              "wieder anfragen",
+              "nachfragen",
+              "Hälfte der Zeit",
+              "halber Zeit",
+              "nicht verlängert",
+              "nicht erneuert"
             ]
           ]
         },
         {
           "id": "p3",
-          "text": "Ohne Erneuerung verliert der Client die IP und erhält eine Link-Local-Adresse (169.254.x.x)",
+          "text": "Ohne Erneuerung verliert der Client die Adresse, sie wird wieder frei für andere Geräte",
           "punkte": 1,
           "begriffe": [
             [
               "169.254",
               "Link-Local",
               "APIPA",
-              "verliert"
-            ]
-          ]
-        },
-        {
-          "id": "p4",
-          "text": "Die Lease verhindert verwaiste Adressen im Netz",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "verwaiste",
-              "verwaist",
+              "verliert",
               "wieder frei",
               "freigegeben",
-              "nicht verschwendet"
+              "frei geben",
+              "freigeben",
+              "weitergeben",
+              "neu vergeben",
+              "wieder vergeben",
+              "jemand anderem",
+              "andere Geräte",
+              "anderes Gerät",
+              "anderen Gerät",
+              "anderen Geräten",
+              "anderer Rechner",
+              "anderen Rechner",
+              "zurück in den Pool",
+              "zurück an Server",
+              "verfällt",
+              "läuft aus",
+              "verwaiste",
+              "verwaist",
+              "nicht verschwendet",
+              "blockiert"
             ]
           ]
         }
@@ -871,7 +916,21 @@
               "Netzwerkkabel",
               "Stecker",
               "LED",
-              "Netzwerkport"
+              "Netzwerkport",
+              "eingesteckt",
+              "steckt",
+              "Lämpchen",
+              "Lampe",
+              "Lampen",
+              "leuchtet",
+              "blinkt",
+              "Verkabelung",
+              "Switch",
+              "Netzwerkdose",
+              "Netzwerkbuchse",
+              "physisch",
+              "Anschluss",
+              "Steckverbindung"
             ]
           ]
         },
@@ -885,7 +944,22 @@
               "ifconfig",
               "ip addr",
               "IP-Adresse",
-              "169.254"
+              "169.254",
+              "IP Konfiguration",
+              "IP-Einstellungen",
+              "Netzwerkeinstellungen",
+              "IP vom PC",
+              "gültige IP",
+              "hat eine IP",
+              "IP bekommen",
+              "richtige IP",
+              "IP hat",
+              "APIPA",
+              "DHCP",
+              "Netzwerkadapter",
+              "Adresse bekommen",
+              "Adresse hat",
+              "Adresse vom PC"
             ]
           ]
         },
@@ -900,7 +974,43 @@
               "ping",
               "DNS",
               "nslookup",
-              "Namensauflösung"
+              "Namensauflösung",
+              "anpingen",
+              "Ping-Test",
+              "Server erreichbar",
+              "Drucker erreichbar",
+              "DNS-Server",
+              "Namen aufgelöst",
+              "Router erreichbar",
+              "traceroute",
+              "tracert"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Umfang eingrenzen: Sind auch andere Geräte oder Kollegen betroffen?",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "andere Kollegen",
+              "anderen Kollegen",
+              "Kollegen auch",
+              "andere auch",
+              "andere Geräte",
+              "anderen Geräten",
+              "andere Rechner",
+              "anderen Rechnern",
+              "andere PCs",
+              "anderer PC",
+              "anderen PC",
+              "andere Mitarbeiter",
+              "nur dieser PC",
+              "nur ein Gerät",
+              "nur er betroffen",
+              "betroffen",
+              "alle betroffen",
+              "mehrere betroffen"
             ]
           ]
         }
@@ -3053,18 +3163,25 @@
     "schluesselbegriffe": {
       "pflicht": [
         [
-          "Schreibtischtest",
-          "Trockentest"
+          "7",
+          "sieben"
         ],
         [
-          "x > 2",
-          "x>2"
+          "4",
+          "vier"
         ],
-        "7",
-        "1"
+        [
+          "1",
+          "eins"
+        ],
+        [
+          "Finaler Wert",
+          "finale Wert",
+          "Endwert",
+          "Ausgabe 7 4"
+        ]
       ],
       "kuer": [
-        "Finaler Wert",
         "Iteration",
         "Schleife",
         "Ausgabe"
@@ -3302,12 +3419,34 @@
           "begriffe": [
             [
               "Tunnel",
-              "verschlüsselter Kanal"
+              "verschlüsselter Kanal",
+              "verschlüsselte Verbindung",
+              "verschlüsselten Verbindung",
+              "verschlüsselt Verbindung",
+              "sichere Verbindung",
+              "gesicherte Verbindung",
+              "geschützte Verbindung",
+              "abgesicherte Verbindung",
+              "Verbindung übers Internet",
+              "Verbindung über das Internet",
+              "über fremde Leitungen",
+              "öffentliche Leitungen",
+              "abgeschottete Verbindung",
+              "abgeschottet"
             ],
             [
               "verschlüsselt",
               "Verschlüsselung",
-              "verschlüsselte"
+              "verschlüsselte",
+              "verschlüsseln",
+              "unlesbar",
+              "codiert",
+              "kodiert",
+              "geheim",
+              "abgesichert",
+              "gesichert",
+              "geschützt",
+              "Verschluesselt"
             ]
           ]
         },
@@ -3321,7 +3460,30 @@
               "Sicherheit",
               "abgefangen",
               "Abhören",
-              "mitlesen"
+              "mitlesen",
+              "mitliest",
+              "mitlesen kann",
+              "abhören",
+              "abhört",
+              "ausspionieren",
+              "ausspähen",
+              "abfangen",
+              "abgreifen",
+              "abgehört",
+              "niemand mitbekommt",
+              "nicht reinschauen",
+              "reingucken",
+              "keiner sieht",
+              "Unbefugte",
+              "Fremde",
+              "geschützt",
+              "Datenschutz",
+              "ausgespäht",
+              "belauschen",
+              "niemand mitlesen",
+              "sicher zugreifen",
+              "sicher verbinden",
+              "sicher übertragen"
             ]
           ]
         },
@@ -3335,19 +3497,30 @@
               "Remote",
               "Außendienst",
               "Unternehmensnetz",
-              "Firmennetz"
-            ]
-          ]
-        },
-        {
-          "id": "p4",
-          "text": "Umsetzung über Protokolle wie OpenVPN, WireGuard oder IPsec",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "OpenVPN",
-              "WireGuard",
-              "IPsec"
+              "Firmennetz",
+              "von zu Hause",
+              "von Zuhause",
+              "zuhause",
+              "daheim",
+              "von unterwegs",
+              "unterwegs",
+              "Hotel",
+              "Firmennetzwerk",
+              "Firma verbinden",
+              "Netz der Firma",
+              "Netzwerk der Firma",
+              "im Büro",
+              "Zugriff auf Firma",
+              "interne Server",
+              "Firmenserver",
+              "Standorte verbinden",
+              "Standorte",
+              "Filialen",
+              "entfernte",
+              "im Firmennetz",
+              "aus der Ferne",
+              "Unternehmensnetzwerk",
+              "externe Mitarbeiter"
             ]
           ]
         }
@@ -3403,18 +3576,47 @@
       "punkte": [
         {
           "id": "p1",
-          "text": "Eine IDE ist eine integrierte Entwicklungsumgebung, die alle Werkzeuge der Softwareentwicklung in einer Umgebung bündelt",
+          "text": "Eine IDE bündelt alle Werkzeuge der Softwareentwicklung in einem Programm (integrierte Entwicklungsumgebung)",
           "punkte": 1,
           "begriffe": [
             [
               "Entwicklungsumgebung",
-              "IDE"
+              "IDE",
+              "Programm Programmieren",
+              "Programm zum Programmieren",
+              "Software zum Programmieren",
+              "Software Programmieren",
+              "Werkzeug Programmieren",
+              "Programmierumgebung",
+              "Programm Entwickler",
+              "Software Entwickler",
+              "Tool Programmieren",
+              "Programm Entwickeln",
+              "Software entwickeln"
             ],
             [
-              "integriert",
               "bündelt",
               "vereint",
-              "in einer Umgebung"
+              "alles in einem",
+              "alles drin",
+              "alles zusammen",
+              "in einem Programm",
+              "zusammen",
+              "in einem Fenster",
+              "ein Programm für alles",
+              "gesammelt",
+              "alles was man",
+              "mehrere Werkzeuge",
+              "verschiedene Werkzeuge",
+              "alle Werkzeuge",
+              "an einem Ort",
+              "unter einer Oberfläche",
+              "kombiniert",
+              "zusammenfasst",
+              "enthält",
+              "mitbringt",
+              "All-in-One",
+              "einer Oberfläche"
             ]
           ]
         },
@@ -3425,7 +3627,20 @@
           "begriffe": [
             [
               "Editor",
-              "Syntax-Highlighting"
+              "Syntax-Highlighting",
+              "Code schreiben",
+              "Code schreibt",
+              "Quellcode schreiben",
+              "Texteditor",
+              "Autovervollständigung",
+              "farbig",
+              "Farben",
+              "Code-Vervollständigung",
+              "Code bearbeiten",
+              "Codevorschläge",
+              "Vorschläge beim Tippen",
+              "Quelltext schreiben",
+              "Syntax Highlighting"
             ]
           ]
         },
@@ -3436,7 +3651,19 @@
           "begriffe": [
             [
               "Compiler",
-              "Interpreter"
+              "Interpreter",
+              "kompilieren",
+              "kompiliert",
+              "ausführen",
+              "übersetzen",
+              "übersetzt",
+              "Code starten",
+              "Programm starten",
+              "laufen lassen",
+              "direkt starten",
+              "Übersetzer",
+              "ausprobieren",
+              "Start-Knopf"
             ]
           ]
         },
@@ -3448,19 +3675,21 @@
             [
               "Debugger",
               "Breakpoints",
-              "Fehlersuche"
-            ]
-          ]
-        },
-        {
-          "id": "p5",
-          "text": "Versionskontrolle (Git) und Build-Tools",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "Versionskontrolle",
-              "Git",
-              "Build-Tools"
+              "Fehlersuche",
+              "Fehler suchen",
+              "Fehler finden",
+              "Fehler findet",
+              "Fehler anzeigen",
+              "Fehler zeigt",
+              "debuggen",
+              "Debugging",
+              "Fehler beheben",
+              "Fehlersucher",
+              "Haltepunkte",
+              "Haltepunkt",
+              "Schritt für Schritt",
+              "zeigt Fehler",
+              "Fehler markiert"
             ]
           ]
         }
@@ -4019,7 +4248,10 @@
           "begriffe": [
             [
               "/26",
-              "Präfix 26"
+              "Präfix 26",
+              "255.255.255.192",
+              "Präfix ist 26",
+              "Suffix 26"
             ]
           ]
         },
@@ -4043,10 +4275,6 @@
             [
               "192.168.100.128",
               ".128"
-            ],
-            [
-              "192.168.100.192",
-              ".192"
             ]
           ]
         },
@@ -4066,10 +4294,6 @@
             [
               "192.168.100.191",
               ".191"
-            ],
-            [
-              "192.168.100.255",
-              ".255"
             ]
           ]
         }
@@ -4953,18 +5177,41 @@
     "schluesselbegriffe": {
       "pflicht": [
         [
-          "Entität",
-          "Entitäten"
+          "Mitarbeiter Gerät",
+          "Mitarbeiter Geräte",
+          "Mitarbeiter Device",
+          "Angestellter Gerät"
         ],
         [
-          "Attribute",
-          "Merkmale",
-          "Eigenschaften"
+          "Name",
+          "Vorname",
+          "Personalnummer",
+          "Seriennummer",
+          "Inventarnummer",
+          "Hersteller",
+          "Abteilung",
+          "Bezeichnung",
+          "Gerätetyp",
+          "ID",
+          "MitarbeiterID",
+          "Mitarbeiter-ID",
+          "GeräteID",
+          "Geräte-ID",
+          "Typ",
+          "Modellbezeichnung",
+          "Anschaffungsdatum",
+          "Kaufdatum"
         ],
         [
-          "Kardinalität",
           "1:n",
-          "1 zu n"
+          "1 zu n",
+          "1:m",
+          "eins zu n",
+          "eins zu viele",
+          "eins zu viel",
+          "1 zu viele",
+          "n:1",
+          "n zu 1"
         ]
       ],
       "kuer": [

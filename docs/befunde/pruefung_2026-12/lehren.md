@@ -80,3 +80,6 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Die Frage gibt die Begriffe vor, die Punkteliste verlangt nur sie** (P02: M03-776, M02-305, M02-750): Abschreiben gibt volle Punkte. Jedes Wort in `begriffe` gegen den Fragetext halten; steht es dort, eine zweite Gruppe mit der Aussage verlangen oder den Begriff streichen.
 - **Sammelpunkt mit „oder“ bei „Nennen Sie n“** (P02: M03-111, M03-612): Zwei richtige Nennungen aus demselben Punkt zählen nur einmal. Je Nennung einen eigenen Kernpunkt anlegen.
 - **Dasselbe Wort in Ursache und Maßnahme** (P02: M03-619 „SSD“): Ein einziges Wort erfüllt beide Gruppen. Die Gruppen dürfen kein Wort teilen.
+- **Oktette allein trennen nichts** (P03: M04-118): Punkte werden zu Leerzeichen. „.192“ trifft jede 192.168-Adresse, „.255“ jede Maske, „.64“ auch „64 Adressen“. Nur Oktette verlangen, die sonst nirgends vorkommen.
+- **Überschrift statt Inhalt** (P03: M04-206, M04-106): „Entität“, „Attribute“ oder „Schreibtischtest“ als Pflichtbegriff lobt das Etikett und straft die richtige Lösung ohne Etikett. Den Inhalt verlangen.
+- **Pflichtbegriffe nach dem Ändern gegen fremde Musterlösungen prüfen** (P03): `bash tools/suite.sh freitext`. Einzelne Ziffern und Wörter wie „anderes Netz“ treffen dort schnell.
