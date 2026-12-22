@@ -13,4 +13,5 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **„nicht“ zählt in Mehrwort-Begriffen nicht mit** (B3): „erfüllt nicht“ trifft auch „erfüllt“. Verneinte Gedanken als feste Wortfolge oder mit eigenem Wort fassen („kein Angebot“).
 - **Etikett oder Zuordnung trägt das Wort der Lösung** (M01-960, M02-309): Klammerzusätze und Nachsätze in Etiketten, Paaren und Bildtexten gegeneinander lesen.
 - **„Bewerten Sie“ ohne Maßstab** (M01-965): Steht der Grenzwert nur in der Lösung, gehört er in die Frage.
-- **Einheit neben dem Feld, aber „7,15 Punkte“ gilt als falsch** (M02-535): Beim Rechenassistenten mit fester Lösungsliste zählt nur, was in der Liste steht. Für X05: M04-538 („Adressen“, „Bits“) ebenso prüfen.
+- **Einheit neben dem Feld, aber „7,15 Punkte“ gilt als falsch** (M02-535): Beim Rechenassistenten mit fester Lösungsliste zählt nur, was in der Liste steht. Für X05: Die übrigen Fälle stehen in `ALTLAST.einheit` (`bewertung.pool.test.ts`).
+- **Kursdatei geändert:** danach `python3 tools/build_kurs.py`, sonst ist `kurs.gleichheit.test.ts` rot (K1).
