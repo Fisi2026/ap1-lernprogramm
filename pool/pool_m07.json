@@ -11602,6 +11602,7 @@
     "erklaerungKurz": "0,5 % von 720 Stunden sind 3,6 Stunden = 216 Minuten erlaubt; 300 Minuten Ausfall überschreiten das um 84 Minuten.",
     "erklaerungLang": "Erlaubte Ausfallzeit = Gesamtzeit · (1 − Verfügbarkeit).\n• Gesamtzeit: 30 Tage · 24 h = 720 h.\n• Erlaubter Ausfall: 720 h · 0,5 % = 3,6 h = 216 min.\n• Tatsächlicher Ausfall: 5 h = 300 min.\n• Überschreitung: 300 min − 216 min = 84 min.\n• Typischer Fehler: Wer 3,6 h als 3 Stunden 6 Minuten liest, erhält 114 statt 84 Minuten.\nMerke: 99,5 % Verfügbarkeit heißt 0,5 % erlaubte Ausfallzeit; erst alles in Minuten umrechnen, dann abziehen.",
     "verweis": "Modul 07, Abschnitt 7.1 SLA & Servicevertrag",
+    "tipp": "Rechne zuerst aus, wie viel Ausfall erlaubt war. Ziehe das vom tatsächlichen Ausfall ab und achte darauf, dass beide dieselbe Einheit haben.",
     "wissenspunkt": {
       "id": "M07-sla-verfuegbarkeit",
       "naehe": "kern"
@@ -11702,6 +11703,7 @@
     "erklaerungKurz": "720 h · 0,2 % = 1,44 h = 86,4 Minuten erlaubte Ausfallzeit je Monat.",
     "erklaerungLang": "Erlaubte Ausfallzeit = Gesamtzeit · (1 − Verfügbarkeit).\n• Gesamtzeit: 30 · 24 h = 720 h\n• Ausfallanteil 0,2 %: 720 h · 0,002 = 1,44 h\n• In Minuten: 1,44 h · 60 = 86,4 min\n• Typischer Fehler: Wer 1,44 h als 1 Stunde 44 Minuten liest, erhält 104 statt 86,4 Minuten.\nMerke: Der Ausfallanteil ist 100 % minus Verfügbarkeit (hier 0,2 % = 0,002).",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
+    "tipp": "Drei Schritte: Stunden im Monat, davon der Anteil, der bis 100 % fehlt, dann mal 60. Runde nicht zwischendurch.",
     "wissenspunkt": {
       "id": "M07-sla-verfuegbarkeit",
       "naehe": "kern"
@@ -11744,6 +11746,7 @@
     "erklaerungKurz": "43.200 min · 0,05 % = 21,6 Minuten Ausfallzeit je Monat.",
     "erklaerungLang": "Die erlaubte Ausfallzeit ergibt sich aus dem Anteil, der an der Verfügbarkeit fehlt.\n• Gesamtzeit: 30 · 24 · 60 = 43.200 min\n• Ausfallanteil 0,05 % = 0,0005: 43.200 min · 0,0005 = 21,6 min\n• Typischer Fehler: Wer 0,05 % als Faktor 0,005 schreibt, erhält 216 statt 21,6 Minuten.\nMerke: 100 % − 99,95 % = 0,05 % = 0,0005 als Faktor.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
+    "tipp": "Minuten im Monat = Tage mal 24 mal 60. Erlaubt ist nur der Rest bis 100 %; achte beim Umwandeln in eine Dezimalzahl auf die Nullen.",
     "wissenspunkt": {
       "id": "M07-sla-verfuegbarkeit",
       "naehe": "kern"
@@ -11793,6 +11796,7 @@
     "erklaerungKurz": "Die errechnete Strafe (3.360 €) übersteigt die Obergrenze – fällig sind 3.000 €.",
     "erklaerungLang": "Die Konventionalstrafe wird je Werktag berechnet und durch die vereinbarte Obergrenze gedeckelt.\n• Strafe: 60.000 € · 0,4 % · 14 = 3.360 €\n• Obergrenze: 60.000 € · 5 % = 3.000 €\n• 3.360 € übersteigt 3.000 €, die Deckelung greift: fällig sind 3.000 €\n• Typischer Fehler: Wer die Obergrenze vergisst, erhält 3.360 € statt 3.000 €.\nMerke: Fällig ist immer der kleinere Betrag aus Strafe und Obergrenze.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörungen",
+    "tipp": "Strafe = Auftragswert mal Tagessatz mal Tage. Die Obergrenze hängt nur vom Auftragswert ab. Fällig ist der kleinere der beiden Beträge.",
     "wissenspunkt": {
       "id": "M07-konventionalstrafe",
       "naehe": "kern"
@@ -11842,6 +11846,7 @@
     "erklaerungKurz": "2.400 € Strafe liegen unter der Obergrenze von 3.500 € – 2.400 € sind fällig.",
     "erklaerungLang": "Bei Verzug fällt die vereinbarte Strafe je Woche an, begrenzt durch die Obergrenze.\n• Strafe: 6 · 400 € = 2.400 €\n• Obergrenze: 70.000 € · 5 % = 3.500 €\n• 2.400 € liegt unter 3.500 €, die Deckelung greift nicht: fällig sind 2.400 €\n• Typischer Fehler: Wer die 10 Wochen Lieferfrist statt der 6 Wochen Verzug nimmt, erhält 4.000 € und landet fälschlich bei der Obergrenze von 3.500 €.\nMerke: Beide Werte ausrechnen und vergleichen – nur wenn die Strafe die Obergrenze übersteigt, greift die Deckelung.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörungen",
+    "tipp": "Rechne Strafe und Obergrenze getrennt aus. Vergleiche dann beide: Fällig ist immer der kleinere Betrag.",
     "wissenspunkt": {
       "id": "M07-konventionalstrafe",
       "naehe": "kern"
@@ -11884,6 +11889,7 @@
     "erklaerungKurz": "8.760 h · 0,1 % = 8,76 Stunden Ausfallzeit je Jahr.",
     "erklaerungLang": "Erlaubte Ausfallzeit = Gesamtzeit · (1 − Verfügbarkeit).\n• Gesamtzeit: 365 · 24 = 8.760 h\n• Ausfallanteil 0,1 % = 0,001: 8.760 h · 0,001 = 8,76 h\n• Typischer Fehler: Wer 0,1 % als Faktor 0,01 schreibt, erhält 87,6 statt 8,76 Stunden.\nMerke: 99,9 % Verfügbarkeit erlauben 0,1 % Ausfall – im Jahr knapp 9 Stunden.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
+    "tipp": "Rechne mit dem Rest bis 100 %, nicht mit der Verfügbarkeit. Schreibe ihn als Dezimalzahl, bevor du ihn mit den Jahresstunden malnimmst.",
     "wissenspunkt": {
       "id": "M07-sla-verfuegbarkeit",
       "naehe": "kern"
@@ -11926,6 +11932,7 @@
     "erklaerungKurz": "49.500 € gegen 45.000 € Plan: 110 % Kostenerreichungsgrad, also 10 % über Plan.",
     "erklaerungLang": "Der Kostenerreichungsgrad setzt die Istkosten ins Verhältnis zu den geplanten Kosten.\n• Abweichung: 49.500 € − 45.000 € = 4.500 €\n• Kostenerreichungsgrad: 49.500 € / 45.000 € · 100 = 110 %\n• Typischer Fehler: Wer Plan durch Ist teilt, erhält 90,91 % statt 110 %.\nMerke: Über 100 % heißt teurer als geplant; Bezugsgröße ist immer der Plan.",
     "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
+    "tipp": "Abweichung = Ist minus Plan. Für den Grad teilst du die Istkosten durch die Plankosten, nicht umgekehrt, und nimmst mal 100.",
     "wissenspunkt": {
       "id": "M07-nachkalkulation",
       "naehe": "kern"
