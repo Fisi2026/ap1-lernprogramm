@@ -32,7 +32,24 @@
               "erfassen",
               "Stop-Code",
               "Fehlerbild",
-              "letzte Änderungen"
+              "letzte Änderungen",
+              "aufschreiben und nachfragen",
+              "Ticket erstellen",
+              "Ticket eröffnen",
+              "Ticket aufmachen",
+              "Ticket schreiben",
+              "Störung aufnehmen",
+              "nehme auf",
+              "aufgenommen",
+              "nachfragen",
+              "erfragen",
+              "erfrage",
+              "seit wann",
+              "Fehlermeldung",
+              "Fehlercode",
+              "was geändert",
+              "was Neues installiert",
+              "was wurde verändert"
             ]
           ]
         },
@@ -47,7 +64,19 @@
               "Ereignisanzeige",
               "Dump",
               "Speicherabbild",
-              "Hypothese"
+              "Hypothese",
+              "Protokolle",
+              "Ereignisprotokoll",
+              "Ereignisprotokolle",
+              "Logs",
+              "Logdateien",
+              "Logfiles",
+              "Eventlog",
+              "Speicherabbilder",
+              "einzugrenzen",
+              "nachstellen",
+              "Hardware oder Software",
+              "Muster erkennen"
             ]
           ]
         },
@@ -62,7 +91,21 @@
               "Rollback",
               "SMART",
               "Arbeitsspeicher",
-              "RAM"
+              "RAM",
+              "Hypothesen",
+              "Vermutungen",
+              "einzeln testen",
+              "eins nach dem anderen",
+              "nacheinander prüfen",
+              "ausprobieren",
+              "durchprobieren",
+              "Speichertest",
+              "Festplattentest",
+              "Festplatte prüfen",
+              "SSD prüfen",
+              "Temperatur",
+              "Ausschlussverfahren",
+              "durchtesten"
             ]
           ]
         },
@@ -77,7 +120,28 @@
               "Funktionsprüfung",
               "getestet",
               "Lösung umsetzen",
-              "beseitigen"
+              "beseitigen",
+              "umsetzen",
+              "setze um",
+              "umgesetzt",
+              "behoben",
+              "behebe",
+              "repariert",
+              "reparieren",
+              "austauschen",
+              "Lösung testen",
+              "gemeinsam testen",
+              "läuft wieder",
+              "wieder läuft",
+              "stabil",
+              "ob es läuft",
+              "Nutzer bestätigt",
+              "bestätigt",
+              "Kollegen fragen",
+              "Nutzer fragen",
+              "Fehler weg",
+              "geht wieder",
+              "beobachten"
             ]
           ]
         },
@@ -92,7 +156,15 @@
               "Wissensdatenbank",
               "Ticket schließen",
               "schließen",
-              "festhalten"
+              "festhalten",
+              "aufschreiben was es war",
+              "Ticket zumachen",
+              "Ticket abschließen",
+              "Ticket abgeschlossen",
+              "Lösung aufschreiben",
+              "Ursache aufschreiben",
+              "Lösung eintragen",
+              "Lösung notieren"
             ]
           ]
         }
@@ -156,7 +228,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 2,
     "frage": "Hollmann Gerätebau GmbH: Beim Einschalten von Arbeitsplatz-PCs treten unterschiedliche Fehler auf.\n(6 Punkte, je Fehlerbild und je Prüfmaßnahme 1 Punkt)\nNennen Sie drei typische Fehlerbilder beim Start eines PCs und je eine passende Prüfmaßnahme.",
-    "musterloesung": "Erwartete Aussagen (drei Paare):\n• Keine Reaktion (keine LED, kein Lüfter) → Stromversorgung prüfen: Kabel, Steckdose, Schalter, Netzteil testen oder tauschen.\n• Pieptöne und kein Bild, der POST (Power-On Self-Test) bricht ab → Piepcode im Mainboard-Handbuch nachschlagen; meist Arbeitsspeicher oder Grafik: RAM neu stecken, Riegel einzeln testen.\n• Meldung „No bootable device“ → Bootreihenfolge im UEFI prüfen, SMART-Werte des Datenträgers auslesen, Kabel/Steckplatz prüfen.\n• Bluescreen beim Start nach einem Treiber-Update → im abgesicherten Modus starten, Treiber zurücksetzen (Rollback), Stop-Code auswerten.\n• PC schaltet nach kurzer Zeit wieder ab → Überhitzung oder Netzteil: Temperaturen auslesen, Kühler und Lüfter reinigen, Netzteil prüfen.",
+    "musterloesung": "Erwartete Aussagen (drei Paare):\n• Keine Reaktion (keine LED, kein Lüfter) → Stromversorgung prüfen: Kabel, Steckdose, Schalter, Netzteil testen oder tauschen.\n• Pieptöne und kein Bild, der POST (Power-On Self-Test) bricht ab → Piepcode im Mainboard-Handbuch nachschlagen; meist Arbeitsspeicher oder Grafik: RAM neu stecken, Riegel einzeln testen.\n• Meldung „No bootable device“ → Bootreihenfolge im UEFI prüfen, SMART-Werte des Datenträgers auslesen, Kabel/Steckplatz prüfen.\n• Bluescreen beim Start nach einem Treiber-Update → im abgesicherten Modus starten, Treiber zurücksetzen (Rollback), Stop-Code auswerten.\n• PC schaltet nach kurzer Zeit wieder ab → Überhitzung oder Netzteil: Temperaturen auslesen, Kühler und Lüfter reinigen, Netzteil prüfen.\n• Uhrzeit falsch oder BIOS-Einstellungen nach jedem Ausschalten weg → BIOS-Batterie (CMOS-Batterie) tauschen.",
     "punkteliste": {
       "nennungen": 3,
       "punkte": [
@@ -171,13 +243,37 @@
               "keine LED",
               "geht nicht an",
               "startet nicht",
-              "tot"
+              "tot",
+              "tut sich nichts",
+              "tut sich nix",
+              "tut sich gar nichts",
+              "tut sich gar nix",
+              "passiert nichts",
+              "passiert gar nichts",
+              "nichts passiert",
+              "bleibt aus",
+              "bleibt tot",
+              "geht gar nicht an",
+              "kein Strom",
+              "reagiert nicht",
+              "keine Lampe",
+              "kein Lebenszeichen",
+              "springt nicht an",
+              "lässt sich nicht einschalten"
             ],
             [
               "Netzteil",
               "Stromversorgung",
               "Kabel",
-              "Steckdose"
+              "Steckdose",
+              "Stromkabel",
+              "Stecker",
+              "Netzschalter",
+              "Strom ankommt",
+              "Strom prüfen",
+              "Strom da",
+              "Steckerleiste",
+              "Stromzufuhr"
             ]
           ]
         },
@@ -191,7 +287,20 @@
               "Pieptöne",
               "Piepcode",
               "POST",
-              "kein Bild"
+              "kein Bild",
+              "piept",
+              "piepen",
+              "piepst",
+              "Piepsen",
+              "Beep",
+              "Beepcode",
+              "Bildschirm schwarz",
+              "schwarzer Bildschirm",
+              "Monitor schwarz",
+              "bleibt schwarz",
+              "bleibt dunkel",
+              "kein Signal",
+              "zeigt nichts an"
             ],
             [
               "RAM",
@@ -200,7 +309,18 @@
               "neu stecken",
               "Riegel",
               "Grafikkarte",
-              "Monitorkabel"
+              "Monitorkabel",
+              "Speicherriegel",
+              "Speichermodul",
+              "anderen Monitor",
+              "anderen Bildschirm",
+              "Monitor prüfen",
+              "Bildschirmkabel",
+              "Videokabel",
+              "Beepcode nachschlagen",
+              "Piepcode nachschlagen",
+              "nachschlagen",
+              "Grafik prüfen"
             ]
           ]
         },
@@ -214,15 +334,36 @@
               "Bootmedium",
               "kein Bootgerät",
               "bootet nicht",
-              "Betriebssystem nicht gefunden"
+              "Betriebssystem nicht gefunden",
+              "kein Betriebssystem",
+              "Betriebssystem fehlt",
+              "kein Betriebssystem gefunden",
+              "Operating System not found",
+              "findet keine Festplatte",
+              "Festplatte nicht erkannt",
+              "nicht erkannt",
+              "Windows startet nicht",
+              "fährt nicht hoch",
+              "Windows lädt nicht",
+              "boot device",
+              "kein Startlaufwerk"
             ],
             [
               "Bootreihenfolge",
               "UEFI",
               "BIOS",
               "SMART",
-              "Kabel",
-              "Datenträger"
+              "Datenträger",
+              "Festplatte prüfen",
+              "Festplatte",
+              "SSD",
+              "Laufwerk",
+              "Datenkabel",
+              "SATA",
+              "Kabel der Festplatte",
+              "Bootmenü",
+              "Startreihenfolge",
+              "USB-Stick"
             ]
           ]
         },
@@ -234,14 +375,29 @@
             [
               "Bluescreen",
               "BSOD",
-              "Absturz"
+              "Absturz",
+              "blauer Bildschirm",
+              "blauen Bildschirm",
+              "Stopfehler",
+              "stürzt ab",
+              "Windows hängt"
             ],
             [
               "abgesicherter Modus",
               "abgesicherten Modus",
               "Treiber",
               "Rollback",
-              "Stop-Code"
+              "Stop-Code",
+              "Fehlercode",
+              "Safe Mode",
+              "Wiederherstellungspunkt",
+              "Systemwiederherstellung",
+              "letztes Update",
+              "Update deinstallieren",
+              "Startreparatur",
+              "Memtest",
+              "Speichertest",
+              "RAM testen"
             ]
           ]
         },
@@ -255,14 +411,52 @@
               "Überhitzung",
               "heiß",
               "schaltet sich aus",
-              "Abschaltung"
+              "Abschaltung",
+              "geht wieder aus",
+              "geht aus",
+              "von selbst aus",
+              "von alleine aus",
+              "schaltet sich wieder aus",
+              "schaltet sich kurz",
+              "schaltet sich ab",
+              "schaltet aus",
+              "zu warm",
+              "überhitzt",
+              "wird warm"
             ],
             [
               "Temperatur",
               "Lüfter",
               "Kühler",
               "reinigen",
-              "Netzteil"
+              "Netzteil",
+              "Kühlung",
+              "Staub",
+              "entstauben",
+              "Wärmeleitpaste",
+              "CPU-Kühler",
+              "säubern",
+              "sauber machen"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Uhrzeit falsch oder BIOS-Einstellungen weg, BIOS-Batterie tauschen",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Uhrzeit",
+              "Datum falsch",
+              "CMOS",
+              "BIOS-Einstellungen weg",
+              "BIOS-Einstellungen verloren",
+              "BIOS vergisst"
+            ],
+            [
+              "Batterie",
+              "Knopfzelle",
+              "CR2032"
             ]
           ]
         }

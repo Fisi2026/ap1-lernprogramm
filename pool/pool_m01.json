@@ -273,7 +273,23 @@
               "Stellvertretung",
               "einarbeiten",
               "Schulung",
-              "Ersatzkraft"
+              "Ersatzkraft",
+              "Wissen weitergeben",
+              "Wissen teilen",
+              "Wissen verteilen",
+              "Wissen sichern",
+              "aufschreiben",
+              "aufgeschrieben",
+              "über die Schulter",
+              "anlernen",
+              "angelernt",
+              "zweite Person einarbeiten",
+              "Kollegen einweisen",
+              "Kollegen einarbeiten",
+              "Nachfolger",
+              "Springer",
+              "Handbuch",
+              "Know-how weitergeben"
             ]
           ]
         },
@@ -290,20 +306,42 @@
               "Ausweichlieferant",
               "rechtzeitig bestellen",
               "Zeitpuffer",
-              "Pufferzeit"
+              "Pufferzeit",
+              "Händler",
+              "anderer Anbieter",
+              "zweiter Anbieter",
+              "zweite Firma",
+              "Vertragsstrafe",
+              "Konventionalstrafe",
+              "früh bestellen",
+              "früher ordern",
+              "eher bestellen",
+              "vorher bestellen",
+              "bald bestellen",
+              "auf Lager",
+              "Lagerbestand",
+              "Leihgeräte",
+              "Expresslieferung",
+              "Zeitreserve",
+              "Puffer einplanen",
+              "Reserve einplanen",
+              "Liefertermin absichern"
             ]
           ]
         },
         {
           "id": "p3",
-          "text": "Maßnahmentyp Vermindern (für beide Risiken)",
+          "text": "Maßnahmentyp passt zur Maßnahme, hier Vermindern für beide Risiken",
           "punkte": 2,
           "begriffe": [
             [
               "Vermindern",
               "Verminderung",
               "vermindert",
-              "Risikoverminderung"
+              "Risikoverminderung",
+              "verringern",
+              "Risikominderung",
+              "Minderung"
             ]
           ]
         }
@@ -528,7 +566,11 @@
               "längste",
               "längster",
               "längsten",
-              "Länge"
+              "Länge",
+              "am längsten",
+              "längster Pfad",
+              "längste Kette",
+              "dauert am meisten"
             ]
           ]
         },
@@ -546,7 +588,22 @@
               "Puffer 0",
               "Puffer null",
               "Puffer von 0",
-              "Puffer gleich null"
+              "Puffer gleich null",
+              "keine Pufferzeit",
+              "ohne Pufferzeit",
+              "keinen Spielraum",
+              "ohne Spielraum",
+              "keine Reserve",
+              "ohne Reserve",
+              "keine Zeitreserve",
+              "ohne Zeitreserve",
+              "keine Luft",
+              "null Puffer",
+              "nichts trödeln",
+              "darf nichts schiefgehen",
+              "null Spielraum",
+              "null Reserve",
+              "nicht ein Tag"
             ]
           ]
         },
@@ -559,7 +616,20 @@
               "Projektdauer",
               "Gesamtdauer",
               "Gesamtprojektdauer",
-              "Dauer des Projekts"
+              "Dauer des Projekts",
+              "wie lange das Projekt dauert",
+              "wie lange Projekt",
+              "wie lange alles",
+              "Mindestdauer",
+              "Projektlaufzeit",
+              "Gesamtlaufzeit",
+              "bestimmt das Ende",
+              "bestimmt das Projektende",
+              "Endtermin bestimmt",
+              "bestimmt den Endtermin",
+              "frühestes Ende",
+              "frühester Endtermin",
+              "Dauer vom ganzen"
             ]
           ]
         },
@@ -573,7 +643,19 @@
               "verzögert",
               "verschiebt",
               "verlängert",
-              "Verzug"
+              "Verzug",
+              "verzögern",
+              "Verspätung",
+              "verspätet",
+              "später fertig",
+              "alles später",
+              "kommt später",
+              "zu spät",
+              "hinauszögern",
+              "nach hinten",
+              "Projektende verschiebt",
+              "dauert länger",
+              "in Verzug"
             ]
           ]
         }
@@ -636,7 +718,22 @@
               "Projektende",
               "nach dem Projekt",
               "nach Abschluss",
-              "abgeschlossen"
+              "abgeschlossen",
+              "am Ende",
+              "nach einem Projekt",
+              "nach dem Abschluss",
+              "abschließend",
+              "hinterher",
+              "im Nachhinein",
+              "zum Schluss",
+              "Nachbesprechung",
+              "Rückblick",
+              "Rückschau",
+              "rückblickend",
+              "Projekt vorbei",
+              "Projekt fertig",
+              "Projekt zu Ende",
+              "danach zusammen"
             ]
           ]
         },
@@ -650,7 +747,23 @@
               "schlecht",
               "Fehler",
               "besser",
-              "Probleme"
+              "Probleme",
+              "geklappt",
+              "klappte",
+              "schiefgelaufen",
+              "schief gelaufen",
+              "schiefging",
+              "schief ging",
+              "in die Hose",
+              "positiv",
+              "positive Erfahrungen",
+              "negativ",
+              "negative Erfahrungen",
+              "Stärken und Schwächen",
+              "falsch gemacht",
+              "funktioniert hat",
+              "Erfolge und Misserfolge",
+              "Patzer"
             ]
           ]
         },
@@ -665,7 +778,21 @@
               "festgehalten",
               "festhalten",
               "schriftlich",
-              "Datenbank"
+              "Datenbank",
+              "aufschreiben",
+              "aufgeschrieben",
+              "schreibt auf",
+              "schreibt man auf",
+              "schreibt das auf",
+              "schreibt es auf",
+              "notiert",
+              "notieren",
+              "niedergeschrieben",
+              "Wissensdatenbank",
+              "Bericht",
+              "Wiki",
+              "Erfahrungen gesammelt",
+              "Erfahrungen sammeln"
             ]
           ]
         },
@@ -680,7 +807,22 @@
               "andere Projekte",
               "Folgeprojekte",
               "Wissenssicherung",
-              "Verbesserung"
+              "Verbesserung",
+              "spätere Projekte",
+              "späteren Projekten",
+              "spätere Vorhaben",
+              "zukünftig",
+              "zukünftige",
+              "beim nächsten Mal",
+              "nächstes Mal",
+              "weitere Projekte",
+              "kommende",
+              "nicht wieder",
+              "nicht noch einmal",
+              "nicht nochmal",
+              "daraus lernen",
+              "daraus gelernt",
+              "neue Projekte"
             ]
           ]
         }
@@ -1921,7 +2063,19 @@
               "Spezifisch",
               "Specific",
               "konkret",
-              "eindeutig"
+              "eindeutig",
+              "genau beschrieben",
+              "genau festgelegt",
+              "genau benannt",
+              "klar benannt",
+              "klar formuliert",
+              "klar ist worum",
+              "klar ist was",
+              "worum es geht",
+              "präzise",
+              "genaue Angabe",
+              "exakt",
+              "unmissverständlich"
             ]
           ]
         },
@@ -1936,7 +2090,17 @@
               "Zielwert",
               "quantifizierbar",
               "messen",
-              "gemessen"
+              "gemessen",
+              "nachmessen",
+              "Messwert",
+              "Kennzahl",
+              "in Zahlen",
+              "Mbit",
+              "Gbit",
+              "Prozent",
+              "Monitoring",
+              "überprüfbar",
+              "Zahlenwert"
             ]
           ]
         },
@@ -1950,7 +2114,23 @@
               "Akzeptiert",
               "Akzeptanz",
               "Attractive",
-              "nützt"
+              "nützt",
+              "abgestimmt",
+              "einverstanden",
+              "gewollt",
+              "finden es gut",
+              "akzeptieren",
+              "nützlich",
+              "bringt Nutzen",
+              "Nutzen für",
+              "profitieren",
+              "lohnt sich",
+              "lohnenswert",
+              "motivierend",
+              "vereinbart",
+              "zugestimmt",
+              "haben etwas davon",
+              "mittragen"
             ]
           ]
         },
@@ -1963,7 +2143,18 @@
               "Realistisch",
               "Realistic",
               "erreichbar",
-              "machbar"
+              "machbar",
+              "umsetzbar",
+              "technisch möglich",
+              "schaffbar",
+              "zu schaffen",
+              "kriegt man hin",
+              "kriegt man das hin",
+              "hinbekommen",
+              "umzusetzen",
+              "realisierbar",
+              "durchführbar",
+              "leistbar"
             ]
           ]
         },
@@ -1979,7 +2170,16 @@
               "Termin",
               "Frist",
               "Deadline",
-              "zeitgebunden"
+              "zeitgebunden",
+              "bis zum",
+              "bis Ende",
+              "bis spätestens",
+              "Datum",
+              "innerhalb",
+              "Monatsende",
+              "Quartalsende",
+              "Jahresende",
+              "zeitlich festgelegt"
             ]
           ]
         }
@@ -2229,7 +2429,7 @@
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Ein IT-Helpdesk plant, einen Chatbot (KI-basiert) zur automatischen Ticket-Klassifizierung und FAQ-Beantwortung einzuführen. Nennen Sie zwei Chancen und zwei Grenzen dieser KI-Anwendung.",
-    "musterloesung": "Chancen: (1) Schnellere Ticket-Bearbeitung: Chatbot klassifiziert häufige Anfragen sofort, leitet richtig weiter, reduziert manuelle Eingabe. (2) 24/7-Verfügbarkeit: Chatbot antwortet nachts/am Wochenende, verbessert Kundenerlebnis. Grenzen: (1) Mehrdeutige oder komplexe Anfragen werden fehlinterpretiert, echte Techniker sind nötig. (2) Emotionale/kritische Tickets brauchen Empathie und Verständnis – KI erkennt Kundenfrust nicht zuverlässig (Stimmungsanalyse hilft nur begrenzt), Empathie fehlt. Ebenfalls richtig als Grenze: Datenschutz – personenbezogene Daten dürfen nur sparsam und mit Auftragsverarbeitungsvertrag an einen externen KI-Dienst gehen.",
+    "musterloesung": "Chancen: (1) Schnellere Ticket-Bearbeitung: Chatbot klassifiziert häufige Anfragen sofort, leitet richtig weiter, reduziert manuelle Eingabe. (2) 24/7-Verfügbarkeit: Chatbot antwortet nachts/am Wochenende, verbessert Kundenerlebnis. Grenzen: (1) Mehrdeutige oder komplexe Anfragen werden fehlinterpretiert, echte Techniker sind nötig. (2) Emotionale/kritische Tickets brauchen Empathie und Verständnis – KI erkennt Kundenfrust nicht zuverlässig (Stimmungsanalyse hilft nur begrenzt), Empathie fehlt. Ebenfalls richtig als Grenze: Datenschutz – personenbezogene Daten dürfen nur sparsam und mit Auftragsverarbeitungsvertrag an einen externen KI-Dienst gehen. Auch falsche, erfundene oder veraltete Antworten zählen als Grenze. Ebenfalls richtig als Chance: Der Chatbot bedient viele Anfragen gleichzeitig und antwortet einheitlich.",
     "punkteliste": {
       "nennungen": 4,
       "punkte": [
@@ -2244,7 +2444,27 @@
               "klassifiziert",
               "automatisch",
               "Entlastung",
-              "weiterleiten"
+              "weiterleiten",
+              "klassifizieren",
+              "Standardfragen",
+              "Standardanfragen",
+              "sofort",
+              "spart Zeit",
+              "Zeit sparen",
+              "Zeitersparnis",
+              "weniger Arbeit",
+              "entlasten",
+              "entlastet",
+              "Routine",
+              "immer dasselbe",
+              "gleiche Fragen",
+              "dasselbe erklären",
+              "vorsortieren",
+              "vorsortiert",
+              "einsortiert",
+              "richtige Team",
+              "schnellere Bearbeitung",
+              "schnellere Hilfe"
             ]
           ]
         },
@@ -2257,14 +2477,31 @@
               "24/7",
               "rund um die Uhr",
               "Verfügbarkeit",
-              "nachts",
-              "Wochenende"
+              "Wochenende",
+              "jederzeit",
+              "immer erreichbar",
+              "immer verfügbar",
+              "immer da",
+              "24 Stunden",
+              "durchgehend",
+              "ständig erreichbar",
+              "nach Feierabend",
+              "außerhalb der Arbeitszeit",
+              "außerhalb der Geschäftszeiten",
+              "Feiertag",
+              "Feiertage",
+              "Uhrzeit egal",
+              "mitten in der Nacht",
+              "in der Nacht",
+              "auch nachts",
+              "nachts um",
+              "nachts erreichbar"
             ]
           ]
         },
         {
           "id": "p3",
-          "text": "Grenze: komplexe oder mehrdeutige Anfragen",
+          "text": "Grenze: komplexe oder mehrdeutige Anfragen, falsche oder erfundene Antworten",
           "punkte": 1,
           "begriffe": [
             [
@@ -2274,7 +2511,49 @@
               "fehlinterpretiert",
               "falsch eingeordnet",
               "Fehlklassifizierung",
-              "Techniker"
+              "Techniker",
+              "kompliziert",
+              "schwierig",
+              "knifflig",
+              "ungewöhnlich",
+              "nicht eindeutig",
+              "unklar formuliert",
+              "missverstehen",
+              "missversteht",
+              "falsch verstehen",
+              "falsch verstanden",
+              "falsch versteht",
+              "versteht nicht",
+              "nicht versteht",
+              "Sonderfälle",
+              "Spezialfälle",
+              "falsche Einordnung",
+              "falsch zugeordnet",
+              "falsch einsortiert",
+              "neue Probleme",
+              "unbekannte Probleme",
+              "überfordert",
+              "schwere Fälle",
+              "verzwickt",
+              "falsche Antworten",
+              "falsche Antwort",
+              "falsche Auskunft",
+              "falsche Informationen",
+              "falsche Infos",
+              "erfunden",
+              "erfundene",
+              "erfindet",
+              "ausgedacht",
+              "denkt sich aus",
+              "Halluzination",
+              "halluziniert",
+              "Quatsch",
+              "Unsinn",
+              "Blödsinn",
+              "veraltet",
+              "veraltete",
+              "Trainingsdaten",
+              "unzuverlässig"
             ]
           ]
         },
@@ -2289,7 +2568,22 @@
               "Frust",
               "Kundenfrust",
               "Mensch",
-              "Kundenzufriedenheit"
+              "Kundenzufriedenheit",
+              "genervt",
+              "verärgert",
+              "wütend",
+              "sauer",
+              "Gefühl",
+              "Gefühle",
+              "menschlich",
+              "unpersönlich",
+              "Mitgefühl",
+              "einfühlsam",
+              "Einfühlungsvermögen",
+              "persönlicher Kontakt",
+              "Stimmung",
+              "trösten",
+              "Verständnis fehlt"
             ]
           ]
         },
@@ -2301,7 +2595,36 @@
             [
               "Datenschutz",
               "DSGVO",
-              "personenbezogen"
+              "personenbezogen",
+              "vertrauliche Daten",
+              "persönliche Daten",
+              "sensible Daten",
+              "Kundendaten",
+              "personenbezogene",
+              "Daten schützen",
+              "private Daten"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Chance: viele Anfragen gleichzeitig, einheitliche Antworten",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "viele gleichzeitig",
+              "mehrere gleichzeitig",
+              "viele Anfragen gleichzeitig",
+              "viele auf einmal",
+              "keine Warteschlange",
+              "keine Warteschlangen",
+              "keine Warteschleife",
+              "keine Wartezeit",
+              "kürzere Wartezeiten",
+              "weniger Wartezeit",
+              "einheitlich",
+              "gleichbleibend",
+              "konstante Qualität"
             ]
           ]
         }
@@ -2441,7 +2764,12 @@
             [
               "Zeitpunkt",
               "Ereignis",
-              "Punkt in der Zeit"
+              "Punkt in der Zeit",
+              "Termin",
+              "Stichtag",
+              "bestimmter Tag",
+              "bis zu dem Tag",
+              "Datum"
             ]
           ]
         },
@@ -2455,7 +2783,19 @@
               "Dauer null",
               "keine Dauer",
               "Dauer von 0",
-              "Dauer von null"
+              "Dauer von null",
+              "keine eigene Dauer",
+              "ohne Dauer",
+              "ohne eigene Dauer",
+              "kostet keine Zeit",
+              "braucht keine Zeit",
+              "verbraucht keine Zeit",
+              "dauert nicht",
+              "null Tage",
+              "0 Tage",
+              "kein Vorgang",
+              "keine Arbeitszeit",
+              "keinen Aufwand"
             ]
           ]
         },
@@ -2465,11 +2805,28 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Zwischenziel",
-              "Etappe",
               "Checkpoint",
               "Meilenstein markiert",
-              "Teilergebnis"
+              "Teilergebnis",
+              "wichtiges Zwischenziel",
+              "ein Zwischenziel",
+              "Zwischenziele",
+              "Etappenziel",
+              "Etappe im Projekt",
+              "eine Etappe",
+              "Zwischenergebnis",
+              "Zwischenstand",
+              "Zwischenschritt",
+              "Teilziel",
+              "Teil fertig",
+              "wichtiger Punkt",
+              "wichtiges Ereignis",
+              "wichtiger Schritt",
+              "bedeutendes Ereignis",
+              "Phase abgeschlossen",
+              "Abschnitt abgeschlossen",
+              "Abschluss einer Phase",
+              "etwas Wichtiges"
             ]
           ]
         },
@@ -2483,20 +2840,22 @@
               "Statusüberprüfung",
               "Status",
               "Stakeholder",
-              "Projektkontrolle"
-            ]
-          ]
-        },
-        {
-          "id": "p5",
-          "text": "im Gantt-Diagramm als Raute dargestellt",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "Raute",
-              "Diamant",
-              "Rauten",
-              "Diamanten"
+              "Projektkontrolle",
+              "überprüft",
+              "überprüfen",
+              "Überprüfung",
+              "Fortschritt",
+              "in der Zeit liegt",
+              "im Zeitplan",
+              "im Plan",
+              "kontrollieren",
+              "kontrolliert",
+              "Überblick",
+              "guckt man",
+              "schaut man",
+              "prüft man",
+              "auf Kurs",
+              "steuern"
             ]
           ]
         }
@@ -3204,7 +3563,25 @@
               "zurückschaut",
               "überprüft",
               "Meeting",
-              "reflektiert"
+              "reflektiert",
+              "Team trifft sich",
+              "regelmäßiges Treffen",
+              "Treffen am Ende",
+              "Treffen nach dem",
+              "Besprechung",
+              "setzt sich zusammen",
+              "hockt sich zusammen",
+              "Ende des Sprints",
+              "Ende vom Sprint",
+              "Ende eines Sprints",
+              "nach dem Sprint",
+              "nach jedem Sprint",
+              "Sprintende",
+              "rückblickend",
+              "zurückblicken",
+              "zurückblickt",
+              "Rückschau",
+              "reflektieren"
             ]
           ]
         },
@@ -3218,22 +3595,17 @@
               "besser",
               "anders",
               "Verbesserungen",
-              "Probleme"
-            ]
-          ]
-        },
-        {
-          "id": "p3",
-          "text": "Format Start-Stop-Continue",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "Start-Stop-Continue",
-              "Start Stop Continue",
-              "starten",
-              "stoppen",
-              "fortsetzen",
-              "Start/Stop/Continue"
+              "Probleme",
+              "schlecht",
+              "geklappt",
+              "klappt",
+              "nervt",
+              "lief schief",
+              "positiv",
+              "negativ",
+              "wie es lief",
+              "wie lief",
+              "funktioniert hat"
             ]
           ]
         },
@@ -3246,7 +3618,16 @@
               "Verbesserung",
               "verbessern",
               "Prozess",
-              "Zusammenarbeit"
+              "Zusammenarbeit",
+              "anders machen",
+              "anders macht",
+              "beim nächsten Mal",
+              "nächstes Mal",
+              "optimieren",
+              "besser werden",
+              "besser machen",
+              "Maßnahmen",
+              "Arbeitsweise"
             ]
           ]
         }
@@ -6650,22 +7031,33 @@
     "typ": "erklaeren",
     "schwierigkeit": 3,
     "frage": "Die Geschäftsleitung der Barenberg Hotelbetriebe GmbH möchte einen KI-Chatbot im First-Level-Support einführen. Nennen und erläutern Sie zwei Chancen und zwei Grenzen bzw. Risiken dieses Vorhabens.",
-    "musterloesung": "Chancen (zwei genügen): 1. Entlastung und Verfügbarkeit: Der Chatbot beantwortet Standardanfragen (z. B. Passwort zurücksetzen, bekannte Störungen) automatisch und rund um die Uhr; die Mitarbeiter im First-Level gewinnen Zeit für komplexere Fälle. 2. Schnellere und konsistente Erstreaktion: Anfragen werden sofort beantwortet oder vorqualifiziert (Kategorie, Priorität), Antworten stammen einheitlich aus der gepflegten Wissensdatenbank – das verkürzt Reaktionszeiten und unterstützt die SLA-Einhaltung. Grenzen/Risiken (zwei genügen): 1. Fehlerhafte Antworten: KI-Systeme können falsche oder erfundene Antworten liefern (Halluzinationen) und neue, untypische Störungsbilder falsch einordnen; komplexe Fälle müssen zuverlässig an menschliche Mitarbeiter eskaliert werden (Human in the Loop). 2. Datenschutz und Pflegeaufwand: Ticketinhalte können personenbezogene Daten enthalten (DSGVO beachten, insbesondere bei externen Cloud-KI-Diensten: Auftragsverarbeitung, Datenminimierung); außerdem müssen Wissensbasis und Modell laufend gepflegt und die Antwortqualität überwacht werden. Weitere mögliche Punkte: Akzeptanz bei Nutzern, fehlende Empathie bei verärgerten Anwendern, Kosten der Einführung.",
+    "musterloesung": "Chancen (zwei genügen): 1. Entlastung und Verfügbarkeit: Der Chatbot beantwortet Standardanfragen (z. B. Passwort zurücksetzen, bekannte Störungen) automatisch und rund um die Uhr; die Mitarbeiter im First-Level gewinnen Zeit für komplexere Fälle. 2. Schnellere und konsistente Erstreaktion: Anfragen werden sofort beantwortet oder vorqualifiziert (Kategorie, Priorität), Antworten stammen einheitlich aus der gepflegten Wissensdatenbank – das verkürzt Reaktionszeiten und unterstützt die SLA-Einhaltung. Grenzen/Risiken (zwei genügen): 1. Fehlerhafte Antworten: KI-Systeme können falsche oder erfundene Antworten liefern (Halluzinationen) und neue, untypische Störungsbilder falsch einordnen; komplexe Fälle müssen zuverlässig an menschliche Mitarbeiter eskaliert werden (Human in the Loop). 2. Datenschutz und Pflegeaufwand: Ticketinhalte können personenbezogene Daten enthalten (DSGVO beachten, insbesondere bei externen Cloud-KI-Diensten: Auftragsverarbeitung, Datenminimierung); außerdem müssen Wissensbasis und Modell laufend gepflegt und die Antwortqualität überwacht werden. Entlastung und Verfügbarkeit zählen auch als zwei getrennte Chancen. Weitere mögliche Punkte: Akzeptanz bei Nutzern, fehlende Empathie bei verärgerten Anwendern, Kosten der Einführung.",
     "punkteliste": {
       "nennungen": 4,
       "punkte": [
         {
           "id": "p1",
-          "text": "Chance: Entlastung und Verfügbarkeit rund um die Uhr, erläutert",
+          "text": "Chance: Entlastung bei Standardanfragen, erläutert",
           "punkte": 2,
           "begriffe": [
             [
               "Entlastung",
               "entlastet",
-              "rund um die Uhr",
-              "24/7",
               "Standardanfragen",
-              "Verfügbarkeit"
+              "entlasten",
+              "Standardfragen",
+              "einfache Fragen",
+              "immer gleichen Fragen",
+              "gleiche Fragen",
+              "Routine",
+              "Zeit für",
+              "spart Geld",
+              "Geld sparen",
+              "weniger Personal",
+              "spart Personal",
+              "weniger zu tun",
+              "Arbeit abnehmen",
+              "nimmt Arbeit ab"
             ]
           ]
         },
@@ -6681,7 +7073,25 @@
               "SLA",
               "vorqualifiziert",
               "Wissensdatenbank",
-              "einheitlich"
+              "einheitlich",
+              "sofort",
+              "schneller",
+              "schnelle Antwort",
+              "schnelle Antworten",
+              "keine Wartezeit",
+              "kürzere Wartezeiten",
+              "weniger Wartezeit",
+              "nicht mehr in der Warteschleife",
+              "keine Warteschleife",
+              "keine Warteschlange",
+              "gleichbleibend",
+              "gleichbleibende Qualität",
+              "gleiche Qualität",
+              "gleiche Antwort",
+              "konstante Qualität",
+              "viele gleichzeitig",
+              "viele auf einmal",
+              "vorsortiert"
             ]
           ]
         },
@@ -6698,13 +7108,38 @@
               "erfundene",
               "eskaliert",
               "Eskalation",
-              "Human in the Loop"
+              "Human in the Loop",
+              "macht Fehler",
+              "Fehler machen",
+              "Fehler passieren",
+              "falsch",
+              "falsche Auskunft",
+              "versteht nicht",
+              "nicht versteht",
+              "missversteht",
+              "knifflig",
+              "schwierige Fragen",
+              "schwierige Fälle",
+              "komplizierte Fragen",
+              "komplizierte Fälle",
+              "bei komplexen",
+              "bei komplexeren",
+              "komplexe Anfragen",
+              "komplexe Fälle",
+              "komplexe Probleme",
+              "kapiert",
+              "überfordert",
+              "erfindet",
+              "ausgedacht",
+              "Quatsch",
+              "Unsinn",
+              "veraltete Auskünfte"
             ]
           ]
         },
         {
           "id": "p4",
-          "text": "Grenze: Datenschutz, Pflegeaufwand oder Akzeptanz, erläutert",
+          "text": "Grenze: Datenschutz, Pflegeaufwand oder Kosten, erläutert",
           "punkte": 2,
           "begriffe": [
             [
@@ -6713,9 +7148,71 @@
               "Pflegeaufwand",
               "Pflege",
               "Wissensbasis",
+              "Kosten",
+              "gepflegt",
+              "pflegen",
+              "aktuell halten",
+              "aktualisieren",
+              "aktualisiert",
+              "Wartung",
+              "Anschaffung",
+              "persönliche Daten",
+              "personenbezogen",
+              "personenbezogene",
+              "sensible Daten",
+              "vertrauliche Daten",
+              "Kundendaten",
+              "Gästedaten",
+              "Daten schützen",
+              "private Daten"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Chance: rund um die Uhr erreichbar, erläutert",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "rund um die Uhr",
+              "24/7",
+              "Verfügbarkeit",
+              "jederzeit",
+              "auch nachts",
+              "nachts um",
+              "nachts erreichbar",
+              "in der Nacht",
+              "Wochenende",
+              "24 Stunden",
+              "immer erreichbar",
+              "immer verfügbar",
+              "durchgehend",
+              "außerhalb der Arbeitszeit",
+              "außerhalb der Geschäftszeiten"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Grenze: fehlende Akzeptanz oder Empathie, erläutert",
+          "punkte": 2,
+          "begriffe": [
+            [
               "Akzeptanz",
+              "akzeptieren",
               "Empathie",
-              "Kosten"
+              "Einfühlungsvermögen",
+              "unpersönlich",
+              "lieber mit einem Menschen",
+              "mit einem Menschen",
+              "menschlicher Kontakt",
+              "ablehnen",
+              "Ablehnung",
+              "Misstrauen",
+              "genervt",
+              "verärgert",
+              "abgewimmelt",
+              "Angst um"
             ]
           ]
         }
@@ -8858,7 +9355,7 @@
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Die Kalkreuth Buchhandel KG hat ein Datenmigrationsprojekt mit 120 Std. à 80 €/Std. = 9.600 € vorkalkuliert. Die Nachkalkulation ergibt 130 Std. à 80 €/Std. = 10.400 €, also 800 € oder 8,33 % mehr. Intern gelten bis zu 5 % Abweichung als tolerierbar. Bewerten Sie diese Abweichung und nennen Sie zwei mögliche Ursachen.",
-    "musterloesung": "Bewertung: 8,33 % Mehrkosten liegen über der tolerierbaren Abweichung von 5 % – die Schätzung war zu optimistisch, die Ursache gehört in die Lessons Learned. Mögliche Ursachen: (1) Die Datenqualität der Altdaten war schlechter als erwartet, die Bereinigung dauerte länger. (2) Unvorhergesehene Kompatibilitätsprobleme machten zusätzliche Tests nötig. (3) Die Anforderungen waren unklar oder haben sich geändert. (4) Personalausfall oder die Einarbeitung neuer Mitarbeiter kosteten Zeit. Lehre: Daten vorab analysieren und einen Puffer für Altlasten einplanen.",
+    "musterloesung": "Bewertung: 8,33 % Mehrkosten liegen über der tolerierbaren Abweichung von 5 % – die Schätzung war zu optimistisch, die Ursache gehört in die Lessons Learned. Mögliche Ursachen: (1) Die Datenqualität der Altdaten war schlechter als erwartet, die Bereinigung dauerte länger. (2) Unvorhergesehene Kompatibilitätsprobleme machten zusätzliche Tests nötig. (3) Die Anforderungen waren unklar oder haben sich geändert. (4) Personalausfall oder die Einarbeitung neuer Mitarbeiter kosteten Zeit. (5) Der Aufwand oder die Datenmenge wurde unterschätzt. Lehre: Daten vorab analysieren und einen Puffer für Altlasten einplanen.",
     "punkteliste": {
       "nennungen": 3,
       "punkte": [
@@ -8870,7 +9367,6 @@
             [
               "zu optimistisch",
               "optimistisch",
-              "unterschätzt",
               "zu niedrig geschätzt",
               "zu niedrig kalkuliert",
               "Schätzfehler",
@@ -8880,9 +9376,24 @@
               "über 5",
               "über den 5",
               "über den internen 5",
-              "über den tolerierbaren 5",
               "nicht tolerierbar",
-              "zu hoch"
+              "zu hoch",
+              "überschritten",
+              "überschreitet",
+              "nicht akzeptabel",
+              "nicht in Ordnung",
+              "außerhalb der Toleranz",
+              "Toleranz überschritten",
+              "über der Grenze",
+              "über der Toleranzgrenze",
+              "zu viel",
+              "höher als 5",
+              "höher als erlaubt",
+              "mehr als erlaubt",
+              "sind nur 5",
+              "liegt darüber",
+              "kritisch",
+              "zu teuer"
             ]
           ]
         },
@@ -8898,7 +9409,21 @@
               "Datenbereinigung",
               "Bereinigung",
               "inkonsistent",
-              "Inkonsistenzen"
+              "Inkonsistenzen",
+              "alte Daten",
+              "alten Daten",
+              "fehlerhafte Daten",
+              "schlechte Daten",
+              "Doppelte",
+              "Duplikate",
+              "Dubletten",
+              "Daten unvollständig",
+              "Daten chaotisch",
+              "Daten durcheinander",
+              "Daten aufräumen",
+              "Daten bereinigen",
+              "Datensätze fehlerhaft",
+              "Daten unsauber"
             ]
           ]
         },
@@ -8914,7 +9439,19 @@
               "zusätzliche Tests",
               "Testaufwand",
               "technische Probleme",
-              "Schnittstellen"
+              "Schnittstellen",
+              "nicht kompatibel",
+              "technische Schwierigkeiten",
+              "technische Störung",
+              "Datenformat",
+              "Dateiformat",
+              "Formate passten nicht",
+              "passten nicht zusammen",
+              "Softwarefehler",
+              "Fehler im Skript",
+              "Serverausfall",
+              "Probleme bei der Übertragung",
+              "mehr Tests"
             ]
           ]
         },
@@ -8928,7 +9465,19 @@
               "Anforderung",
               "Änderungswünsche",
               "Änderungen",
-              "Scope"
+              "Scope",
+              "Extrasachen",
+              "Extrawünsche",
+              "Zusatzwünsche",
+              "Sonderwünsche",
+              "Kunde wollte",
+              "Kunde mehr wollte",
+              "Wünsche",
+              "nachträglich",
+              "Umfang gewachsen",
+              "mehr Umfang",
+              "unklare Vorgaben",
+              "Missverständnis"
             ]
           ]
         },
@@ -8944,7 +9493,35 @@
               "krank",
               "Urlaub",
               "Einarbeitung",
-              "unerfahren"
+              "unerfahren",
+              "ausgefallen",
+              "krankheitsbedingt",
+              "Ausfall eines Mitarbeiters",
+              "neuer Kollege",
+              "neuer Mitarbeiter",
+              "neue Mitarbeiter",
+              "wenig Erfahrung",
+              "einarbeiten",
+              "zu wenig Personal",
+              "langsamer gearbeitet"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Ursache: Aufwand oder Datenmenge wurde unterschätzt",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Aufwand unterschätzt",
+              "Datenmenge",
+              "mehr Daten als",
+              "unterschätzt",
+              "zu wenig Stunden",
+              "zu knapp geplant",
+              "zu knapp geschätzt",
+              "kein Puffer",
+              "Puffer vergessen"
             ]
           ]
         }

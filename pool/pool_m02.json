@@ -602,7 +602,16 @@
               "Angebot > Nachfrage",
               "Angebot>Nachfrage",
               "Angebot höher",
-              "mehr Angebot"
+              "mehr Angebot",
+              "mehr Zeug als",
+              "mehr Produkte als",
+              "mehr angeboten als",
+              "mehr Anbieter als",
+              "mehr da als",
+              "zu viel Ware",
+              "Nachfrage kleiner",
+              "Nachfrage geringer",
+              "Nachfrage niedriger"
             ]
           ]
         },
@@ -617,7 +626,21 @@
               "Verhandlungsmacht",
               "Macht",
               "verhandeln",
-              "Käufer bestimmt"
+              "Käufer bestimmt",
+              "stärkeren Position",
+              "stärkere Position",
+              "besseren Position",
+              "bessere Position",
+              "längeren Hebel",
+              "aussuchen",
+              "auswählen",
+              "Käufer im Vorteil",
+              "Käufer hat das Sagen",
+              "Kunde ist König",
+              "Kunde entscheidet",
+              "feilschen",
+              "wählerisch",
+              "Bedingungen bestimmen"
             ]
           ]
         },
@@ -632,7 +655,17 @@
               "günstiger",
               "Preise fallen",
               "niedrigere Preise",
-              "Preissenkung"
+              "Preissenkung",
+              "billiger",
+              "billig",
+              "Preise runter",
+              "Preise gehen runter",
+              "Preis senken",
+              "Preise senken",
+              "Preise drücken",
+              "niedriger Preis",
+              "niedrige Preise",
+              "günstige Preise"
             ]
           ]
         },
@@ -646,7 +679,20 @@
               "Konditionen",
               "Rabatte",
               "Konkurrenz",
-              "Wettbewerbsdruck"
+              "Wettbewerbsdruck",
+              "Anbieter konkurrieren",
+              "Verkäufer konkurrieren",
+              "Anbieter kämpfen",
+              "Verkäufer kämpfen",
+              "um Kunden werben",
+              "um Kunden kämpfen",
+              "um Kunden bemühen",
+              "ins Zeug legen",
+              "Service",
+              "bessere Bedingungen",
+              "Verkäufer anstrengen",
+              "Anbieter anstrengen",
+              "Zugaben"
             ]
           ]
         }
@@ -789,7 +835,17 @@
               "Preisnachlass",
               "Nachlass",
               "Rabatt",
-              "Abzug"
+              "Abzug",
+              "weniger zahlen",
+              "zahlt weniger",
+              "weniger bezahlen",
+              "bezahlt weniger",
+              "Ersparnis",
+              "Geld sparen",
+              "geschenkt",
+              "Belohnung",
+              "belohnt",
+              "Prozent weniger"
             ]
           ]
         },
@@ -804,7 +860,14 @@
               "teuer",
               "Kredit",
               "früher",
-              "schnell"
+              "schnell",
+              "früh",
+              "eher Geld",
+              "Geld eher",
+              "zahlungsfähig",
+              "Zahlungseingang",
+              "lohnt sich nicht zu warten",
+              "Lieferantenkredit"
             ]
           ]
         },
@@ -818,7 +881,10 @@
               "30 Tagen",
               "40 - 10",
               "40-10",
-              "40 − 10"
+              "40 − 10",
+              "30 weitere",
+              "30 zusätzliche",
+              "dreißig Tage"
             ]
           ]
         },
@@ -831,7 +897,11 @@
               "2,04",
               "2.04",
               "2/98",
-              "2 / 98"
+              "2 / 98",
+              "2,041",
+              "2,0408",
+              "0,0204",
+              "2/(100-2)"
             ]
           ]
         },
@@ -845,7 +915,9 @@
               "360/30",
               "360 / 30",
               "360 : 30",
-              "360 ÷ 30"
+              "360 ÷ 30",
+              "zwölfmal",
+              "zwölf Mal"
             ]
           ]
         },
@@ -859,7 +931,12 @@
               "24.5",
               "24,49",
               "24,50",
-              "24,4"
+              "24,4",
+              "24,48",
+              "rund 24",
+              "etwa 24",
+              "ungefähr 24",
+              "knapp 25"
             ]
           ]
         }
@@ -1915,7 +1992,23 @@
               "verschiedene Kanäle",
               "unterschiedliche Kanäle",
               "mehrere Vertriebskanäle",
-              "parallel"
+              "parallel",
+              "mehrere Wege",
+              "verschiedene Wege",
+              "unterschiedliche Wege",
+              "nicht nur auf einem Weg",
+              "nicht nur einen Weg",
+              "verschiedene Vertriebswege",
+              "unterschiedliche Vertriebswege",
+              "verschiedene Vertriebskanäle",
+              "mehrere Verkaufswege",
+              "verschiedene Verkaufswege",
+              "mehrere Verkaufskanäle",
+              "auf mehreren Wegen",
+              "online und im Laden",
+              "online und stationär",
+              "im Laden und online",
+              "im Laden und im Internet"
             ]
           ]
         },
@@ -1931,7 +2024,22 @@
               "Fachhändler",
               "Marktplatz",
               "Online-Marktplätze",
-              "Onlineshop"
+              "Onlineshop",
+              "Laden",
+              "Filiale",
+              "Filialen",
+              "Internet",
+              "online",
+              "Katalog",
+              "Telefon",
+              "Außendienst",
+              "stationär",
+              "Webshop",
+              "Website",
+              "Webseite",
+              "Händler",
+              "Vertreter",
+              "Amazon"
             ]
           ]
         },
@@ -1946,22 +2054,21 @@
               "Kunden wählen",
               "Absatz",
               "Verkaufsvolumen",
-              "Kundenwahl"
-            ]
-          ]
-        },
-        {
-          "id": "p4",
-          "text": "Herausforderung: Kanalkonflikte bzw. Preiskonsistenz",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "Kanalkonflikt",
-              "Kanalkonflikte",
-              "Konflikt",
-              "Preiskonsistenz",
-              "Preis-Konsistenz",
-              "Kannibalismus"
+              "Kundenwahl",
+              "mehr Kunden",
+              "mehr Leute",
+              "Kunden erreichen",
+              "Leute erreichen",
+              "Zielgruppen",
+              "Kundengruppen",
+              "jeder so kaufen",
+              "jeder kaufen wie",
+              "kaufen wie er",
+              "kaufen wo er",
+              "selbst aussuchen",
+              "mehr Umsatz",
+              "mehr verkaufen",
+              "bequem"
             ]
           ]
         }
@@ -2027,7 +2134,22 @@
               "wer nutzt",
               "Personen",
               "Abteilung",
-              "Abteilungen"
+              "Abteilungen",
+              "Anwender",
+              "Benutzer",
+              "Mitarbeitende",
+              "Mitarbeitenden",
+              "Kollegen",
+              "wer soll",
+              "wer alles",
+              "wer arbeitet",
+              "wer druckt",
+              "wer benutzt",
+              "wie viele Leute",
+              "von wem",
+              "Team",
+              "Arbeitsplätze",
+              "Personenkreis"
             ]
           ]
         },
@@ -2042,7 +2164,19 @@
               "Dokumente",
               "Häufigkeit",
               "wie oft",
-              "wie viel"
+              "wie viel",
+              "Druckaufkommen",
+              "Druckmenge",
+              "Papier",
+              "Ausdrucke",
+              "im Monat",
+              "pro Monat",
+              "monatlich",
+              "pro Tag",
+              "am Tag",
+              "täglich",
+              "pro Woche",
+              "Auslastung"
             ]
           ]
         },
@@ -2059,7 +2193,20 @@
               "Duplex",
               "beidseitig",
               "Farbe",
-              "Sicherheit"
+              "Sicherheit",
+              "alles können",
+              "was muss",
+              "was sollte",
+              "Ausstattung",
+              "Erwartungen",
+              "erwarten Sie",
+              "Wünsche",
+              "stört",
+              "nervt",
+              "Wert legen",
+              "Geschwindigkeit",
+              "Vertraulichkeit",
+              "vertraulich"
             ]
           ]
         }
