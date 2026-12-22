@@ -571,7 +571,8 @@
     ],
     "erklaerungKurz": "Laufender Betrieb/Support = Dienstvertrag (Tätigwerden geschuldet). Das SLA konkretisiert messbare Servicegüte wie Reaktionszeit und Verfügbarkeit.",
     "erklaerungLang": "Diese Aufgabe koppelt die Vertragsart mit dem Service Level Agreement. Beim Dienstvertrag (§ 611 BGB) wird das Tätigwerden geschuldet, nicht ein bestimmter Erfolg – typisch für laufenden Betrieb/Support. Beim Werkvertrag (§ 631 BGB) ist dagegen ein abnahmefähiger Erfolg geschuldet (z. B. eine fertig installierte Lösung). Ein SLA ergänzt den Dienstvertrag um messbare Servicegüte: Reaktions- und Wiederherstellzeiten, Verfügbarkeit (z. B. 99,5 %), ggf. Pönalen. Ein Kaufvertrag beträfe die Übereignung einer Sache; SLAs entstehen vertraglich, nicht per Gesetz.",
-    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten (Dienst-/Werkvertrag) gekoppelt mit SLA/Servicevertrag"
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten (Dienst-/Werkvertrag) gekoppelt mit SLA/Servicevertrag",
+    "tipp": "Frage dich, was der Dienstleister schuldet: ein fertiges Ergebnis, eine Ware oder laufende Arbeit?"
   },
   {
     "id": "M07-771",
@@ -615,7 +616,8 @@
     ],
     "erklaerungKurz": "Werkvertrag = Erfolg, Dienstvertrag = Tätigwerden; das SLA ergänzt messbare Servicegüte und kann Pönalen enthalten – ersetzt aber nicht die Vertragsart.",
     "erklaerungLang": "Die Kopplung von Vertragsart und SLA ist ein häufiges AP1-Transferthema: Der Werkvertrag (§ 631 BGB) schuldet einen abnahmefähigen Erfolg. Der Dienstvertrag (§ 611 BGB) schuldet das sorgfältige Tätigwerden. Ein SLA legt messbare Servicegüte fest (Verfügbarkeit, Reaktions-/Wiederherstellzeit). Für Verstöße können Vertragsstrafen/Pönalen vereinbart werden. Falsch ist, dass ein SLA die Vertragsart ersetzt oder das BGB außer Kraft setzt – es ist eine vertragliche Ergänzung innerhalb des geltenden Rechtsrahmens.",
-    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten + SLA (Servicegüte, Pönalen)"
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten + SLA (Servicegüte, Pönalen)",
+    "tipp": "Halte die zwei Vertragsarten auseinander: Was wird jeweils geschuldet? Überlege dann, in welchem Verhältnis ein SLA zum Vertrag steht."
   },
   {
     "id": "M05-770",

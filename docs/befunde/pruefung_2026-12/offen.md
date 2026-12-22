@@ -115,3 +115,5 @@
 - **Fälle, die sich selbst verraten** (PS2, PS3): FALL-09c nennt, was a und b fragen; FALL-05c den Rechenweg von b; FALL-03e und FALL-08d die Lösung von a. In den Übungsprüfungen fehlen diese Teile, in der normalen Simulation stehen sie noch. Umschreiben?
 - BR7: Wer nach der Simulation nichts bestätigt, bekommt für offene Aufgaben 0 Punkte: bei Prüfung 3 (10 solche Fragen) fehlten 12 bis 15 Punkte, aus Note 1 wurde 3. Soll die App bis zur Bestätigung die vorgeschlagenen Punkte als vorläufig zeigen? Gemessener Abstand der Vorschläge zum Prüfer: höchstens 2 Punkte.
 - BR7, M03-115 (Domäne): Kernpunkt „Nachteil: Abhängigkeit vom Domain Controller“ wird in „Erkläre den Begriff“ nicht verlangt. Kernpunkt streichen oder als Zusatz werten? Nicht geändert, für die Zweitprüfung.
+- TI18, M07-702: „Nacherfüllung verlangen“ und „Frist setzen“ stehen als zwei feste Schritte, geschehen aber meist in einem Schreiben. Zusammenfassen? Nicht geändert, für die Zweitprüfung.
+- TI18, M07-536: Die Frage verlangt die Ausfallzeit in Stunden, der letzte Schritt rechnet zusätzlich in Minuten um. Fragetext ergänzen? Nicht geändert, die Rechnung stimmt.

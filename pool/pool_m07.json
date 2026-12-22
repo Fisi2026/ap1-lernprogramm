@@ -5960,7 +5960,8 @@
     ],
     "erklaerungKurz": "Erst die Störungsmeldungen auswerten und den Fehlertyp bestimmen: Liegt es an der Software, ist es ein Mangel; liegt es an der Bedienung und war die Einweisung vertragsgemäß, ist die Nachschulung ein neuer Auftrag.",
     "erklaerungLang": "Bevor über Kosten entschieden wird, muss die Ursache feststehen.\n• Störungsmeldungen auswerten und den Fehlertyp bestimmen.\n• Ursache in der Software: Mangel der erbrachten Leistung, Gewährleistung greift.\n• Ursache in der Bedienung, Einweisung war vertragsgemäß erbracht: Die Nachschulung ist eine neue, zu beauftragende Leistung.\nMerke: Erbrachte Einweisung ist kein Mangel – erst den Fehlertyp bestimmen, dann entscheiden.",
-    "verweis": "Modul 07, Abschnitt 7.6 – Einweisung der Anwender (Abgrenzung: erbrachte Einweisung ist kein Mangel)"
+    "verweis": "Modul 07, Abschnitt 7.6 – Einweisung der Anwender (Abgrenzung: erbrachte Einweisung ist kein Mangel)",
+    "tipp": "Kannst du jetzt schon sagen, ob die Software, die Bedienung oder die Schulung schuld ist? Was brauchst du, um das zu entscheiden?"
   },
   {
     "id": "M07-234",
@@ -6516,6 +6517,7 @@
     "erklaerungKurz": "Cloud-Miete mit SLA ist ein moderner Servicevertrag – eine Dauerleistung mit definierten Verfügbarkeitskennzahlen.",
     "erklaerungLang": "Ein Cloud-Service-Vertrag mit SLA ist ein Servicevertrag – vertragsrechtlich ein Mietvertrag mit Servicevereinbarung.\n• Das SLA ersetzt die Vertragsart nicht, es konkretisiert die messbare Servicegüte.\n• Miete: monatliche Gebühr, keine Eigentums-Übertragung.\n• Zusage: SLA mit 99,5 % Verfügbarkeit (SLA = Service Level Agreement).\n• Kein Werkvertrag (kein Werk) und kein Kaufvertrag (kein Eigentumsübergang).\n• Wichtig: Der Anbieter schuldet eine Leistung – die Verfügbarkeit –, nicht nur Bemühen.\nMerke: Fällt die Verfügbarkeit unter 99,5 %, hat der Kunde Anspruch auf Service-Credits oder eine Gutschrift – sofern eine Pönale vereinbart ist.",
     "verweis": "Modul 07, Abschnitt 7.1 – Moderner Servicevertrag (Cloud, SaaS, Hosting)",
+    "tipp": "Gehe die Vertragsarten durch: Wechselt das Eigentum? Entsteht ein Werk? Oder wird etwas auf Zeit bereitgestellt, und was sagt die Zusage dazu?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -6643,7 +6645,8 @@
     ],
     "erklaerungKurz": "Nach Mangelfeststellung: (1) Nachbesserungsrecht; (2) bei Nichterfüllung: Minderung oder Rücktritt; (3) Gewährleistung beginnt mit Abnahme und läuft typisch 2 Jahre.",
     "erklaerungLang": "Nach Mängelfeststellung und -mitteilung hat der Auftraggeber zuerst das Recht auf Nachbesserung.\n• Der Auftragnehmer beseitigt den Mangel kostenlos.\n• Wird die Nachbesserung nicht durchgeführt oder schlägt sie fehl, kommt die MINDERUNG in Betracht – die Vergütung wird um den Wert des Mangels reduziert.\n• Oder der RÜCKTRITT vom gesamten Vertrag.\n• Parallel kann der Auftraggeber Schadensersatz verlangen.\n• Die Gewährleistungsdauer beginnt mit der Abnahme, nicht mit der Lieferung, und läuft typisch 2 Jahre (bei Werkverträgen § 634a BGB = Bürgerliches Gesetzbuch).\nMerke: Erst Nachbesserung, dann Minderung oder Rücktritt.",
-    "verweis": "Modul 07, Abschnitt 7.1 – Mängelrechte und Verjährungsfrist für Mängelansprüche"
+    "verweis": "Modul 07, Abschnitt 7.1 – Mängelrechte und Verjährungsfrist für Mängelansprüche",
+    "tipp": "Die Rechte folgen einer festen Reihenfolge: erst die mildere, dann die härteren. Überlege auch, welches Ereignis beim Werk Fristen auslöst."
   },
   {
     "id": "M07-305",
@@ -6678,7 +6681,8 @@
     ],
     "erklaerungKurz": "Konkludente Abnahme ist die stillschweigende Abnahme durch Verhalten – z. B. produktive Nutzung ohne Mängelrüge. Dies ist rechtlich genauso wirksam wie schriftliches Abnahmeprotokoll.",
     "erklaerungLang": "Die Abnahme muss nicht schriftlich erfolgen – sie kann auch konkludent, also stillschweigend, sein.\n• Sie liegt vor, wenn der Auftraggeber das Werk annimmt und produktiv nutzt, ohne Mängel zu rügen.\n• Merkmal: Die Übergabe wurde akzeptiert.\n• Merkmal: produktive Nutzung über mindestens mehrere Wochen.\n• Merkmal: keine Mängelrüge.\n• Sobald das erfolgt ist, gelten die GLEICHEN WIRKUNGEN wie beim Abnahmeprotokoll: Gefahrenübergang, Beginn der Gewährleistung, Fälligkeit der Rechnung.\n• Allerdings ist die konkludente Abnahme RISKANT für den Auftragnehmer: Im Streitfall ist schwer zu beweisen, WANN die Abnahme erfolgte.\nMerke: Immer ein SCHRIFTLICHES Abnahmeprotokoll fordern – das ist rechtssicherer.",
-    "verweis": "Modul 07, Abschnitt 7.6 – Konkludente Abnahme (§ 640 BGB)"
+    "verweis": "Modul 07, Abschnitt 7.6 – Konkludente Abnahme (§ 640 BGB)",
+    "tipp": "Kläre, was eine Abnahme rechtlich ist, wer sie erklärt und ob das Verhalten des Kunden dafür eine Bedeutung hat."
   },
   {
     "id": "M07-306",
@@ -6725,7 +6729,8 @@
     ],
     "erklaerungKurz": "Mit der Abnahme wechselt die Gefahrtragung, die Vergütung wird fällig, die Verjährungsfrist beginnt und die Beweislast geht auf den Auftraggeber über. Für einen bekannten Mangel ohne Vorbehalt entfallen Nacherfüllung, Minderung und Rücktritt.",
     "erklaerungLang": "Die Abnahme ist kein Formalakt, sondern der Zeitpunkt, an dem sich fünf Dinge gleichzeitig ändern.\n• GEFAHRTRAGUNG: Geht danach etwas kaputt, ohne dass es jemand zu vertreten hat, trägt das der Auftraggeber. Vorher war es das Risiko des Auftragnehmers.\n• VERGÜTUNG: Der Zahlungsanspruch wird fällig. Vor der Abnahme kann der Auftraggeber die Zahlung zurückhalten – das ist sein wirksamstes Druckmittel.\n• VERJÄHRUNG: Die Frist für Mängelansprüche beginnt zu laufen, beim Werkvertrag typisch zwei Jahre. Erst ab hier tickt die Uhr.\n• BEWEISLAST: Vor der Abnahme muss der Auftragnehmer belegen, dass er mangelfrei geleistet hat; danach muss der Auftraggeber den Mangel beweisen. Diese Umkehr wird in der Praxis oft unterschätzt.\n• BEKANNTER MANGEL: Wer abnimmt, obwohl er den Mangel kennt, verliert dafür Nacherfüllung, Minderung und Rücktritt (§ 640 Abs. 3 BGB) – es sei denn, er behält sie sich im Protokoll ausdrücklich vor.\nMerke: Vor der Abnahme ist der Auftragnehmer in der Pflicht, danach der Auftraggeber im Zugzwang.",
-    "verweis": "Modul 07, Abschnitt 7.6 – Rechtsfolgen der Abnahme"
+    "verweis": "Modul 07, Abschnitt 7.6 – Rechtsfolgen der Abnahme",
+    "tipp": "Die Abnahme trennt ein Vorher und ein Nachher. Frage bei jedem Begriff: Wer steht vorher dafür ein, und was läuft oder wechselt danach?"
   },
   {
     "id": "M07-307",
@@ -6963,7 +6968,8 @@
     ],
     "erklaerungKurz": "99% Verfügbarkeit erlaubt 1% Ausfallzeit. 31 Tage × 24 h/Tag = 744 Stunden. 744 × 0,01 = 7,44 Stunden.",
     "erklaerungLang": "Die maximale Ausfallzeit ergibt sich aus den Gesamtstunden mal dem Anteil, der ausfallen darf.\n• Formel: Gesamtstunden × (1 - Verfügbarkeit %) = Ausfallzeit.\n• Hier: 31 Tage × 24 Stunden/Tag = 744 Stunden.\n• 1% Ausfallzeit (da 99% Verfügbarkeit) × 744 h = 7,44 Stunden pro Monat.\n• Das sind etwa 7 Stunden 26 Minuten.\n• Ein Service mit 99% Verfügbarkeit ist eher standardmäßig – gute Betriebsverfügbarkeit, aber nicht hochverfügbar.\nMerke: Kritische Systeme fordern 99,9% oder höher.",
-    "verweis": "Modul 07, Abschnitt 7.1 – SLA-Berechnung: Verfügbarkeit und Ausfallzeit"
+    "verweis": "Modul 07, Abschnitt 7.1 – SLA-Berechnung: Verfügbarkeit und Ausfallzeit",
+    "tipp": "Rechne zuerst die Stunden des Monats aus, hier mit 31 Tagen. Erlaubter Ausfall = Stunden mal (100 % minus Verfügbarkeit)."
   },
   {
     "id": "M07-309",
@@ -7238,7 +7244,8 @@
     ],
     "erklaerungKurz": "In der Mehrlinienorganisation ist eine Stelle mehreren FACHvorgesetzten unterstellt. Widersprechen sich deren Weisungen, fehlt eine Vorrangregel – das ist der strukturelle Preis für die kurzen Wege.",
     "erklaerungLang": "Die Mehrlinienorganisation geht auf das Funktionsmeisterprinzip zurück: mehrere Spezialisten statt eines Allzuständigen.\n• Jeder Spezialist ist in seinem Sachgebiet weisungsbefugt.\n• WAS DAFÜR SPRICHT: kurze Wege und hohe Fachkompetenz. Wer ein Netzproblem hat, geht direkt zum Leiter Netzbetrieb, statt eine Hierarchie hinauf- und wieder hinunterzulaufen.\n• WAS DAGEGEN SPRICHT: Das Prinzip der Einheit der Auftragserteilung ist durchbrochen. Verlangt der Leiter Serverbetrieb, zuerst ein Update einzuspielen, und der Leiter Anwenderbetreuung, zuerst ein Ticket zu lösen, entscheidet im Zweifel die Mitarbeiterin selbst – also genau die Stelle, die es nicht entscheiden sollte. Abhilfe schafft nur eine vorab festgelegte Vorrangregel.\n• ⚠️ NICHT VERWECHSELN MIT DER MATRIXORGANISATION: Auch dort gibt es mehrere Vorgesetzte. Der Unterschied liegt nicht in der ZAHL, sondern in der HERKUNFT der Weisungen.\n• Mehrlinie: mehrere Fachvorgesetzte aus DERSELBEN Dimension. Matrix: zwei VERSCHIEDENE Gliederungsdimensionen überlagern sich, klassisch Funktion und Projekt – etwa wenn dieselbe Administratorin fachlich der IT-Leitung und zugleich befristet einer Projektleitung untersteht.\nMerke: Nicht die Zahl der Vorgesetzten entscheidet, sondern die Zahl der Gliederungsdimensionen.",
-    "verweis": "Modul 07, Abschnitt 7.4 – Mehrlinienorganisation und Konflikte"
+    "verweis": "Modul 07, Abschnitt 7.4 – Mehrlinienorganisation und Konflikte",
+    "tipp": "Stelle dir vor, alle drei Leiter wollen am selben Vormittag etwas anderes von ihr. Was fehlt dann in dieser Organisation?"
   },
   {
     "id": "M07-312",
@@ -7321,7 +7328,8 @@
     ],
     "erklaerungKurz": "Nachkalkulation: 63.000 EUR (Ist) / 60.000 EUR (Soll) × 100 % = 105 %. Das Projekt hat 5 % über Plan gekostet.",
     "erklaerungLang": "Die Nachkalkulations-Formel setzt Ist- und Sollkosten ins Verhältnis.\n• Sie ist zentral im Projekt-Controlling.\n• Berechnung: (Istkosten / Sollkosten) × 100 %. Ein Wert über 100 % bedeutet Mehrkosten.\n• Hier: (63.000 / 60.000) × 100 = 105 %. Das Projekt hat also 5 % über dem Budget gekostet.\n• Ausgedrückt in EUR: 63.000 - 60.000 = 3.000 EUR Mehrkosten.\n• 5 % liegen an der Grenze dessen, was als tolerierbar gilt (Faustregel bis etwa 5 %, Abschnitt 7.7).\nMerke: Der Kostenerreichungsgrad setzt Ist und Soll ins Verhältnis; die absolute Abweichung beträgt 3.000 EUR. Der Zeitaspekt (13 statt 12 Wochen) wird separat analysiert.",
-    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation und Kostenerreichungsgrad"
+    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation und Kostenerreichungsgrad",
+    "tipp": "Teile die tatsächlichen Kosten durch die geplanten und nimm mal 100. Prüfe, ob die Wochen dafür überhaupt gebraucht werden."
   },
   {
     "id": "M07-314",
@@ -7360,6 +7368,7 @@
     "erklaerungKurz": "30.000 € tatsächlich bei 40.000 € Budget: Kostenerreichungsgrad 75 %, also 25 % unter Plan.",
     "erklaerungLang": "Erst die tatsächlichen Gesamtkosten korrigieren, dann ins Verhältnis zum Budget setzen.\n• Tatsächliche Kosten: 34.000 € − 6.000 € + 2.000 € = 30.000 €\n• Kostenerreichungsgrad: 30.000 € / 40.000 € · 100 = 75 %\n• Typischer Fehler: Wer mit den hochgerechneten 34.000 € weiterrechnet, erhält 85 % statt 75 %.\nMerke: Entfallene Kosten werden abgezogen, zusätzliche addiert; Bezugsgröße ist das geplante Budget.",
     "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
+    "tipp": "Hochrechnung heißt: geschätzt bis zum Ende. Was entfällt, wird abgezogen, was hinzukommt, addiert. Dann durch die Plankosten teilen.",
     "wissenspunkt": {
       "id": "M07-nachkalkulation",
       "naehe": "kern"
@@ -7400,6 +7409,7 @@
     "erklaerungKurz": "IT-Verträge definieren Leistungen, SLA, KPIs und Preise. Die interne Kalkulation des Dienstleisters gehört nicht hinein.",
     "erklaerungLang": "Ein professioneller IT-Service-Vertrag regelt die Erbringung von IT-Leistungen schriftlich (IT = Informationstechnik).\n• Leistungsbeschreibung: was wird gemacht?\n• SLA: Verfügbarkeitsgarantien (SLA = Service Level Agreement).\n• KPIs: wie wird gemessen? (KPI = Key Performance Indicator, Leistungskennzahl)\n• Preise und Zahlungsbedingungen.\n• Laufzeit und Kündigung.\n• Auch Eskalationsverfahren, Datenschutz, angemessene Geheimhaltung und Haftung gehören dazu.\nMerke: Ein guter Vertrag ist ausgewogen und schützt beide Seiten.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten und IT-Service-Verträge",
+    "tipp": "Frage bei jedem Punkt: Müssen beide Seiten das wissen, um Leistung und Preis später prüfen zu können?",
     "distraktorErklaerungen": [
       "",
       "",
@@ -7462,6 +7472,7 @@
       ]
     ],
     "verweis": "Modul 07, Abschnitt 7.4 – Handlungsvollmacht und Prokura",
+    "tipp": "Lies § 54 Abs. 2 und § 49 HGB gedanklich nebeneinander. Je tiefer ein Geschäft in das Unternehmen eingreift, desto weniger ist erlaubt.",
     "erklaerungLang": "Die Generalhandlungsvollmacht (§ 54 HGB) deckt nur die gewöhnlichen, branchenüblichen Geschäfte ab; für Kredite, Wechsel, Prozesse sowie das Veräußern oder Belasten von Grundstücken braucht der Handlungsbevollmächtigte eine besondere Befugnis (§ 54 II). Die Prokura (§§ 48–49 HGB) umfasst auch außergewöhnliche Geschäfte einschließlich Kreditaufnahme. Grundstücke veräußern oder belasten darf auch der Prokurist nur mit Sondervollmacht (§ 49 II); Grundlagengeschäfte wie die Veräußerung der Firma sind beiden Vollmachten entzogen."
   },
   {
@@ -7657,6 +7668,7 @@
     "erklaerungKurz": "Die Prokura deckt gewöhnliche und außergewöhnliche Geschäfte (§ 49 Abs. 1 HGB), aber Grundstücksgeschäfte sind nach § 49 Abs. 2 HGB ausgenommen; ohne Sondervollmacht ist der Verkauf unwirksam.",
     "erklaerungLang": "§ 49 Abs. 1 HGB gibt dem Prokuristen eine sehr weitreichende Vertretungsmacht für alle Geschäfte, die der Betrieb eines Handelsgewerbes mit sich bringt. § 49 Abs. 2 HGB schränkt diese Macht jedoch bei besonders bedeutsamen Geschäften ein: Die Veräußerung und Belastung von Grundstücken ist nur mit einer ausdrücklich erteilten Sondervollmacht möglich. Da Baumann keine solche Sondervollmacht besitzt, überschreitet er mit dem Grundstücksverkauf seine Vertretungsmacht. Das Geschäft ist deshalb schwebend unwirksam und wird nur wirksam, wenn die Geschäftsleitung der Volkacher Obstverwertung eG es nachträglich genehmigt.",
     "verweis": "Modul 07, Abschnitt 7.4 – Handlungsvollmacht und Prokura",
+    "tipp": "§ 49 HGB hat zwei Absätze: Der erste sagt, was grundsätzlich erlaubt ist, der zweite nennt eine Ausnahme. Prüfe beide am Fall.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -7758,7 +7770,8 @@
     ],
     "erklaerungKurz": "Eine (General-)Handlungsvollmacht deckt nur gewöhnliche Geschäfte ab; für Kredite, Wechsel, Prozesse sowie das Veräußern oder Belasten von Grundstücken ist nach § 54 II HGB eine ausdrückliche besondere Befugnis erforderlich.",
     "erklaerungLang": "Die Handlungsvollmacht nach § 54 HGB berechtigt – je nach Art (General-, Art-, Einzelvollmacht) – zu den gewöhnlichen Geschäften des jeweiligen Handelsgewerbes. § 54 II HGB nimmt jedoch Kredite, Wechsel, Prozesse sowie das Veräußern oder Belasten von Grundstücken aus; dafür braucht es eine besondere Befugnis. Herr Thoma durfte den Kreditvertrag daher nicht allein aufgrund seiner Generalhandlungsvollmacht unterschreiben. Der Vertrag ist schwebend unwirksam; die Geschäftsführung kann ihn genehmigen (§ 177 BGB), auch durch schlüssiges Verhalten – bloßes Schweigen genügt nicht. Zusätzlich gilt: Die Handlungsvollmacht ist – anders als die Prokura – nicht ins Handelsregister eintragungsfähig, sie wird nur durch Zeichnung „i.V.“ nach außen erkennbar.",
-    "verweis": "Modul 07, Abschnitt 7.4 – Handlungsvollmacht und Prokura"
+    "verweis": "Modul 07, Abschnitt 7.4 – Handlungsvollmacht und Prokura",
+    "tipp": "Schritt 1: Behandelt § 54 HGB diese Geschäftsart wie jede andere? Schritt 2: Wer kann eine fehlende Erlaubnis geben, und zu welchem Zeitpunkt?"
   },
   {
     "id": "M07-406",
@@ -7803,7 +7816,8 @@
     ],
     "erklaerungKurz": "Der Widerruf ist formfrei und sofort wirksam. Nach außen gilt aber § 15 Abs. 1 HGB: Solange das Erlöschen nicht eingetragen ist, kann die Gesellschaft es dem gutgläubigen Dritten nicht entgegenhalten – der Vertrag bindet sie.",
     "erklaerungLang": "Der Fall trennt sauber zwischen Innen- und Außenverhältnis – genau darauf zielt die Aufgabe.\n• Innenverhältnis: Die Prokura ist jederzeit widerruflich und der Widerruf formfrei. Der Prokurist darf ab sofort nicht mehr handeln.\n• Außenverhältnis: Das Erlöschen ist eine eintragungspflichtige Tatsache und zur Eintragung anzumelden (§ 53 Abs. 2 HGB).\n• Solange die Eintragung und Bekanntmachung fehlt, greift die negative Publizität des § 15 Abs. 1 HGB: Der Kaufmann kann die nicht eingetragene Tatsache einem Dritten nur entgegenhalten, wenn dieser sie kannte.\n• Folge hier: Der Liefervertrag bindet die Gesellschaft. Sie kann sich beim früheren Prokuristen schadlos halten, nicht beim Kunden.\n• Gutgläubigkeit wird vermutet – nicht der Kunde muss seine Unkenntnis beweisen, sondern die Gesellschaft seine Kenntnis.\nMerke: Wer das Register nicht pflegt, trägt das Risiko – nicht der Dritte, der sich darauf verlässt.",
-    "verweis": "Modul 07, Abschnitt 7.4 – Handlungsvollmacht und Prokura"
+    "verweis": "Modul 07, Abschnitt 7.4 – Handlungsvollmacht und Prokura",
+    "tipp": "Trenne zwei Verhältnisse: innen zwischen Firma und Prokurist, außen gegenüber dem Kunden. Was kann der Kunde wissen, was nicht?"
   },
   {
     "id": "M07-407",
@@ -8040,6 +8054,7 @@
     "erklaerungKurz": "Formal richtig: Firma + Vertretungszusatz ‚ppa.‘ + eigener Name. ‚ppa.‘ steht für per procura und ist der Zusatz des Prokuristen; der Handlungsbevollmächtigte zeichnet mit ‚i. V.‘ oder ‚i. A.‘.",
     "erklaerungLang": "Die Zeichnungszusätze sind ein beliebter Prüfungsstoff, weil sie den Umfang der Vertretungsmacht sichtbar machen.\n• ‚ppa.‘ – per procura, zeichnet der Prokurist. Vertretungsmacht gesetzlich festgelegt und nach außen nicht beschränkbar.\n• ‚i. V.‘ – in Vollmacht, zeichnet der Handlungsbevollmächtigte mit weiterreichender Befugnis.\n• ‚i. A.‘ – im Auftrag, zeichnet, wer nur eine Erklärung überbringt oder eng begrenzt bevollmächtigt ist.\n• Ohne Zusatz zeichnen die gesetzlichen Vertreter: Geschäftsführer der GmbH, Vorstand der AG, der Einzelkaufmann selbst.\n• Der Zusatz schützt auch den Unterzeichner: Wer ohne Firma und ohne Zusatz unterschreibt, riskiert die persönliche Inanspruchnahme.\nMerke: Die Firma sagt, WER verpflichtet wird, der Zusatz sagt, WIE WEIT die Vollmacht reicht.",
     "verweis": "Modul 07, Abschnitt 7.4 – Handlungsvollmacht und Prokura",
+    "tipp": "Prüfe die Bestandteile einzeln: Für wen wird unterschrieben, in welcher Rolle und von wem? Was bedeutet die Abkürzung?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -8176,6 +8191,7 @@
     "erklaerungKurz": "Eine Handlungsvollmacht (Artvollmacht) für Einkäufe, mit interner Betragsgrenze. Erteilen kann sie der Inhaber oder Geschäftsführer – anders als die Prokura auch ein Bevollmächtigter. Keine Form, keine Eintragung.",
     "erklaerungLang": "Die Aufgabe prüft die Wahl der richtigen Vollmachtsart und den Unterschied bei der Erteilung.\n• Arten der Handlungsvollmacht: allgemeine (gesamter Betrieb) · Artvollmacht (bestimmte Geschäftsart, hier Einkauf) · Einzelvollmacht (ein einzelnes Geschäft).\n• Warum keine Prokura: Ihr Umfang ist gesetzlich festgelegt und nach außen nicht beschränkbar. Eine 500-EUR-Grenze ließe sich Dritten gegenüber nicht durchsetzen.\n• Erteilung: Prokura nur durch den Inhaber oder gesetzlichen Vertreter, ausdrücklich. Handlungsvollmacht auch durch Bevollmächtigte und auch stillschweigend.\n• Register: Prokura eintragungsfähig, Handlungsvollmacht nicht.\n• Innen und außen trennen: Die Betragsgrenze ist eine Weisung im Innenverhältnis. Gegenüber einem Dritten wirkt sie nur bei dessen Kenntnis oder Kennenmüssen.\nMerke: Je kleiner der Auftrag, desto enger die Vollmacht – die Prokura ist kein Ausweis, sondern eine sehr weitreichende Befugnis.",
     "verweis": "Modul 07, Abschnitt 7.4 – Handlungsvollmacht und Prokura",
+    "tipp": "Wie weit soll die Befugnis reichen: alles, eine Art von Geschäften oder ein einziges Geschäft? Denke auch daran, wer im Betrieb Befugnisse hat.",
     "schluesselbegriffe": {
       "pflicht": [
         "Handlungsvollmacht",
@@ -8616,6 +8632,7 @@
     "erklaerungKurz": "Widersprüchliche Weisungen aus zwei Richtungen sind das Kennzeichen des Mehrliniensystems. Lösung: Fachabteilung zur beratenden Stabsstelle machen (Stablinie) oder die Weisungsbereiche klar abgrenzen.",
     "erklaerungLang": "Die Aufgabe verlangt zwei Schritte: erkennen, welches System vorliegt, und einen Vorschlag machen.\n• Diagnose: Weisungen von zwei Vorgesetzten gleichzeitig gibt es nur bei Mehrfachunterstellung, also im Mehrlinien- oder im Matrixsystem. Kompetenzkonflikte sind dort strukturell angelegt, kein Zufall.\n• Der Unterschied: Im Mehrliniensystem stammen beide Linien aus der Fachdimension, in der Matrix aus zwei Dimensionen (Funktion und Projekt).\n• Lösung A – Stablinie: Die Fachabteilung berät, weist aber nicht mehr an. Die Weisungsbefugnis liegt eindeutig in der Linie.\n• Lösung B – Kompetenzabgrenzung: Doppelunterstellung bleibt, aber jede Linie bekommt einen eigenen, klar beschriebenen Weisungsbereich plus Eskalationsweg.\n• Was NICHT hilft: mehr Personal oder ein Ticketsystem. Der Fehler steckt in der Aufbauorganisation, nicht in der Kapazität.\nMerke: Widersprüchliche Anweisungen sind ein Strukturproblem – wer sie mit Kommunikation lösen will, behandelt das Symptom.",
     "verweis": "Modul 07, Abschnitt 7.4 – Leitungssysteme der Aufbauorganisation",
+    "tipp": "Zähle, wie viele Personen dem Mitarbeiter etwas anweisen dürfen. Wie müsste man die Rollen ändern, damit das nicht mehr vorkommt?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -8919,6 +8936,7 @@
     "erklaerungKurz": "Hebel der Aufbauorganisation sind flachere Hierarchien mit verlagerter Entscheidungsbefugnis und eindeutige Weisungswege. Beide senken Warte- und Abstimmungszeiten, ohne Vorleistungen zu erhöhen.",
     "erklaerungLang": "Die Aufgabe verlangt ausdrücklich Hebel der Aufbauorganisation – also an der Struktur, nicht am Ablauf oder am Personalbestand.\n• Entscheidungsbefugnis verlagern: Jede Rückfrage nach oben ist Wartezeit ohne Wertzuwachs. Eine Wertgrenze, bis zu der die Stelle selbst entscheidet, wirkt sofort.\n• Weisungswege eindeutig machen: Widersprüchliche Anweisungen aus Linie und Fachabteilung sind das Kennzeichen des Mehrliniensystems und erzeugen Doppelarbeit.\n• Stellen nach Kundengruppen statt nach Verrichtungen bilden: Jede Übergabe zwischen Stellen kostet Zeit und erzeugt Fehlerrisiko.\n• Der Bezug zur Wertschöpfung: Sie ist der Unterschied zwischen Leistungswert und Vorleistungen. Strukturhebel senken die unproduktive Zeit, ohne die Vorleistungen zu erhöhen.\nMerke: Wer bei einer Organisationsaufgabe mehr Personal fordert, hat die Frage nach der Struktur nicht beantwortet.",
     "verweis": "Modul 07, Abschnitt 7.4 – Handlungs- und Entscheidungsspielräume (Aufbauorganisation als Hebel)",
+    "tipp": "Verfolge einen Auftrag durch den Support: An welchen Stellen bleibt er liegen, und was davon liegt am Aufbau der Organisation?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -9008,7 +9026,8 @@
     ],
     "erklaerungKurz": "Abnahme ist ein formaler Prozess: Übergabe → Prüfung → Protokoll → ggf. Nachbesserung → Nachprüfung.",
     "erklaerungLang": "Der formale Abnahmeprozess läuft von der Übergabe über die Prüfung zum Protokoll und zur Nachbesserung.\n• Die Übergabe bestätigt, dass die Leistung erbracht ist.\n• Die Prüfung überprüft Qualität und Erfüllung – Checkliste, funktionale Tests.\n• Das Abnahmeprotokoll ist die rechtliche Bestätigung: Bei Unterschrift gehen die Gefahren über (der Auftraggeber trägt das Risiko), die Verjährungsfrist für Mängelansprüche beginnt (2 Jahre typisch) und der Zahlungsanspruch wird fällig.\n• Mängel können auch nach dem Abnahmeprotokoll noch reklamiert werden, aber die Beweislast liegt dann beim Auftraggeber.\n• Die Nachbesserung behebt die Mängel; die Nachprüfung bestätigt das im Protokoll und schließt den Prozess.\nMerke: Das ist zentral für Werkverträge und Compliance.",
-    "verweis": "Modul 07, Abschnitt 7.6 – Abnahmeprozess und Mängelmanagement"
+    "verweis": "Modul 07, Abschnitt 7.6 – Abnahmeprozess und Mängelmanagement",
+    "tipp": "Überlege bei jedem Schritt, was davor geschehen sein muss: Was kann man prüfen, was beheben und was erst danach bestätigen?"
   },
   {
     "id": "M07-442",
@@ -9037,7 +9056,8 @@
     ],
     "erklaerungKurz": "Change-Management strukturiert Änderungen: Antrag → Genehmigung → Umsetzung → Monitoring → Dokumentation. Dies verhindert unkontrollierte Risiken.",
     "erklaerungLang": "Ein Change muss begründet, genehmigt, geplant und getestet sein, bevor er ausgerollt wird.\n• Unstrukturierte Änderungen in IT-Systemen führen zu Ausfällen und Compliance-Problemen (IT = Informationstechnik).\n• Begründet: warum ist die Änderung nötig?\n• Genehmigt: durch wen?\n• Geplant: wie, wann, und wie sieht der Rollback aus?\n• Getestet: in Sandbox und Staging.\n• Nach dem Rollout wird überwacht – Logs und Performance. Das CAB (Change Advisory Board) bewertet Risiken und priorisiert.\nMerke: Das ist zentral für ITIL, PRINCE2 und ISO/IEC 20000 (ITIL = IT Infrastructure Library; ISO = International Organization for Standardization; IEC = International Electrotechnical Commission).",
-    "verweis": "Modul 07, Abschnitt 7.5 – Change-Management-Prozess und ITIL-Frameworks"
+    "verweis": "Modul 07, Abschnitt 7.5 – Change-Management-Prozess und ITIL-Frameworks",
+    "tipp": "Frage bei jeder Phase: Darf man damit beginnen, bevor die andere fertig ist? Eine Erlaubnis braucht vorher eine Begründung."
   },
   {
     "id": "M07-461",
@@ -9314,6 +9334,7 @@
     "erklaerungKurz": "SLA-Ausfallzeit = Jahresstunden × (100 % - Verfügbarkeitsprozentsatz) ÷ 100. Eine {100-ausfallH/100|2} %-Verfügbarkeit erlaubt nur kurze Ausfallzeiten.",
     "erklaerungLang": "Die maximal zulässige Ausfallzeit ergibt sich aus den Jahresstunden mal dem zulässigen Ausfallanteil.\n• Schritt 1: 365 × 24 = {s1} Stunden pro Jahr.\n• Schritt 2: 100 % - {100-ausfallH/100|2} % = {s2|2} % zulässige Ausfallzeit.\n• Schritt 3: {s1} × {s2|2} % = {s1} × {s2/100|4} = {s3|2} Stunden pro Jahr.\n• Schritt 4: {s3|2} × 60 = {s4|1} Minuten.\n• Dies bedeutet: Der Service darf höchstens {s3|2} Stunden (= {s4|1} Minuten) pro Jahr ausfallen.\n• SLAs mit hohen Verfügbarkeitszusagen (99,9 %, 99,95 %) sind teuer, da sie redundante Systeme und ständige Überwachung erfordern (SLA = Service Level Agreement).\n• Typischer Fehler: Wer die Prozentzahl nicht durch 100 teilt, erhält {s1*s2|2} statt {s3|2} Stunden.\nMerke: Vor dem Abschluss ist abzuwägen, ob die höhere Verfügbarkeit ihren Preis wert ist.",
     "verweis": "Modul 07, Abschnitt 7.1 SLA & Servicevertrag",
+    "tipp": "Arbeite mit dem erlaubten Ausfall, nicht mit der Verfügbarkeit. Achte auf die Einheit: Prozent durch 100 teilen, Stunden mal 60 für Minuten.",
     "variablen": {
       "ausfallH": {
         "min": 5,
@@ -9365,6 +9386,7 @@
     "erklaerungKurz": "Die Abrechnung an den Kunden folgt dem Vertrag: Mehrstunden werden hier vereinbarungsgemäß mit dem 1,5-fachen Satz berechnet. Die Nachkalkulation ist davon getrennt – sie vergleicht intern Soll- und Iststunden.",
     "erklaerungLang": "Die Gesamtabrechnung ergibt sich aus den Sollstunden plus den Überstunden mit Zuschlag.\n• Schritt 1: {soll} × {satz} = {s1} EUR für Sollstunden.\n• Schritt 2: {ist} - {soll} = {s2} Überstunden.\n• Schritt 3: {s2} × {satz} × 1,5 = {s2} × {satz*1.5|2} = {s3} EUR.\n• Schritt 4: {s1} + {s3} = {s4} EUR Gesamtabrechnung.\n• Die Nachkalkulation zeigt, dass der Systemintegrator {(ist-soll)/soll*100|1} % über Plan hinausgegangen ist.\n• Ein Systemintegrator muss solche Abweichungen dokumentieren und Kunden rechtzeitig informieren, um Konflikte zu vermeiden.\n• Typischer Fehler: Wer alle {ist} Stunden mit dem 1,5-fachen Satz rechnet, erhält {ist*satz*1.5|2} statt {s4|2} EUR.\nMerke: Für die nächste ähnliche Aufgabe können diese Daten zur Verbesserung der Planung genutzt werden.",
     "verweis": "Modul 07, Abschnitt 7.7 – Soll-Ist-Vergleich und Nachkalkulation",
+    "tipp": "Teile die Stunden in zwei Gruppen: bis zum Angebot und darüber. Nur für die zweite Gruppe gilt der höhere Satz.",
     "variablen": {
       "soll": {
         "min": 30,
@@ -9422,6 +9444,7 @@
     "erklaerungKurz": "{100-ausfallH/100|1} % Verfügbarkeit = max. {s2|1} % Ausfallzeit. Bei {s1} Minuten pro Monat = {s3|1} Minuten maximale Ausfallzeit.",
     "erklaerungLang": "Die maximal zulässige Ausfallzeit pro Monat ergibt sich aus den Monatsminuten mal dem zulässigen Ausfallanteil.\n• Schritt 1: 30 × 24 × 60 = {s1} Minuten pro Monat.\n• Schritt 2: 100 % - {100-ausfallH/100|1} % = {s2|1} % zulässige Ausfallzeit.\n• Schritt 3: {s1} Minuten × {s2|1} % = {s1} × {s2/100|4} = {s3|1} Minuten.\n• Das bedeutet: Der Service darf pro Monat maximal {s3|1} Minuten ausfallen.\n• Ein {100-ausfallH/100|1} % SLA ist ein hohes Verfügbarkeitsziel, das redundante Systeme, Notfall-Recovery und kontinuierliche Überwachung erfordert (SLA = Service Level Agreement).\n• Typischer Fehler: Wer mit 365 Tagen rechnet, erhält {365*24*60*s2/100|1} Minuten. Das gilt für ein Jahr, nicht für einen Monat.\nMerke: Die Wangerland Serverhosting GmbH muss prüfen, ob dieses Level für ihre Geschäftskritikalität nötig ist und ob der Preis gerechtfertigt ist.",
     "verweis": "Modul 07, Abschnitt 7.1 SLA & Servicevertrag",
+    "tipp": "Rechne den Monat zuerst in Minuten um. Erlaubter Ausfall in Prozent = 100 minus Verfügbarkeit. Beim letzten Schritt durch 100 teilen.",
     "variablen": {
       "ausfallH": {
         "min": 10,
@@ -9463,7 +9486,8 @@
     ],
     "erklaerungKurz": "Remote-Support ist kosteneffizienter für Konfigurationen. Onsite nur wenn Zugang fehlt oder Hardware-Austausch nötig.",
     "erklaerungLang": "Eine Netzwerk-Konfiguration lässt sich remote beheben – das ist schneller und kostengünstiger.\n• Remote-Support spart Anfahrtszeit und Fahrtkosten.\n• Für Netzwerk- und Software-Konfigurationen ist Onsite nicht nötig, wenn ein Remote-Zugang besteht.\n• Onsite wird notwendig, wenn der Netzwerk-Zugang fehlt oder eingeschränkt ist, z. B. bei einem nicht verbundenen Rechner.\n• Onsite wird notwendig bei einem Hardware-Tausch: Stromversorgung, Netzwerk-Karte.\n• Onsite wird notwendig bei physischer Diagnose, z. B. LED-Blinkmuster oder Kabel-Fehler (LED = Light Emitting Diode, Leuchtdiode).\nMerke: Fernwartung reduziert CO2 und Kosten, braucht aber ein gutes Support-Skript und Telefon- oder Video-Unterstützung für die Anleitung des Nutzers.",
-    "verweis": "Modul 07, Abschnitt 7.3 – Vor-Ort vs. Fernwartung"
+    "verweis": "Modul 07, Abschnitt 7.3 – Vor-Ort vs. Fernwartung",
+    "tipp": "Trenne: Was lässt sich über das Netz einstellen, und wofür muss jemand etwas in die Hand nehmen?"
   },
   {
     "id": "M07-602",
@@ -9566,7 +9590,8 @@
     ],
     "erklaerungKurz": "Wartungsvertrag = SLA (Ziele) + Plan (Termine) + Credits (Entschädigung) + Kündigung (Laufzeit).",
     "erklaerungLang": "Ein Wartungsvertrag hat vier Kernelemente: SLA, Wartungsplan, Service-Credits und Laufzeit.\n• Service Level Agreement: messbare Ziele wie Verfügbarkeit, Reaktionszeit und Lösungszeit, um Qualität objektiv zu messen (SLA = Service Level Agreement).\n• Wartungsplan: vereinbarte regelmäßige Wartungstermine (präventiv) zur Vermeidung von Fehlern.\n• Service-Credits: finanzielle Kompensation (Gutschrift), wenn das SLA verfehlt wird – das motiviert den Anbieter.\n• Laufzeit und Kündigungsbedingungen: meist 1-3 Jahre mit automatischer Verlängerung, Kündigungsfrist 3 Monate.\nMerke: Das ist für beide Seiten bindend.",
-    "verweis": "Modul 07, Abschnitt 7.1 – Servicevertrag mit SLA: Struktur eines Wartungsvertrags"
+    "verweis": "Modul 07, Abschnitt 7.1 – Servicevertrag mit SLA: Struktur eines Wartungsvertrags",
+    "tipp": "Lies die Beispiele in den Klammern: Sie zeigen, ob es um Messwerte, Termine, Geld oder das Ende des Vertrags geht."
   },
   {
     "id": "M07-604",
@@ -9858,6 +9883,7 @@
     "erklaerungKurz": "Wartungsvertrag = wiederholbare Einnahmen + Kundenbindung + Fehler-Prävention + Effizienz.",
     "erklaerungLang": "Nach einem großen Projekt ist der optimale Moment für einen Wartungsvertrag.\n• Wartungsverträge sind wirtschaftlich attraktiv, weil sie Einnahmen stabilisieren – unabhängig von Projekten – und die Kundenbeziehung vertiefen.\n• Nach einer Migration hat der Kunde gerade massiv in IT investiert und braucht Kontinuität (IT = Informationstechnik).\n• Ein Supportvertrag für 50 PCs kann 2.000–3.000 €/Monat generieren.\n• Über 5 Jahre sind das 120.000–180.000 € Zusatzumsatz – deutlich effizienter, als ständig neue Projekte zu akquirieren.\nMerke: Präventive Wartung (monatliche Checks, Updates) reduziert außerdem ad-hoc-Notfallkosten und Ausfallzeiten für den Kunden.",
     "verweis": "Modul 07, Abschnitt 7.7 – Service und Wartungsverträge als Geschäftsmodell",
+    "tipp": "Zwei Teile: Was braucht der Kunde nach dem Projekt Monat für Monat? Und was ist für dich besser als ein einzelner Auftrag?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -10242,6 +10268,7 @@
     "erklaerungKurz": "Mission, Vision und Leitbild sind drei Ebenen: was wir tun, wohin wir wollen, nach welchen Grundsätzen. Messbare Nachhaltigkeitsziele machen sie prüfbar.",
     "erklaerungLang": "Mission, Vision und Leitbild sind drei Ebenen, die zusammenpassen müssen: Mission konkret, Vision inspirierend, Leitbild mit gelebten Werten.\n• Mission beantwortet, was wir für wen tun – und ist konkret.\n• Vision beantwortet, wohin wir gehen – und ist inspirierend.\n• Das Leitbild nennt Werte und Grundsätze – sie müssen gelebt werden, nicht nur aufgeschrieben.\n• Nachhaltigkeitsziele sollten alle drei Säulen abdecken; hier ökologisch (Energie und Wasser) und sozial (Ausbildung und Weiterbildung).\n• Der ökologische Aspekt muss zum Betrieb passen: In der Lebensmittelverarbeitung sind das Energie, Wasser und Herkunft der Rohware – nicht allgemeine Digitalisierungsziele.\n• Der soziale Aspekt zeigt den Mitarbeiter-Fokus: Bindung und Kompetenz.\nMerke: Ein Leitbild ist nicht nur Marketing, sondern Verhaltenskompass für Entscheidungen.",
     "verweis": "Modul 07, Abschnitt 7.2 – Leitbild und Nachhaltigkeitsziele",
+    "tipp": "Trenne die drei Begriffe nach Zeitbezug und Zweck, dann je ein Satz passend zur Fischverarbeitung. Ziele müssen messbar und terminiert sein.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -10360,7 +10387,8 @@
     ],
     "erklaerungKurz": "Oben steht die Geschäftsleitung, seitlich (gestrichelt) die beratende Stabsstelle ohne Weisungsbefugnis, darunter die Instanzen (Abteilungsleitungen) und ganz unten die ausführenden Stellen.",
     "erklaerungLang": "Das Organigramm bildet die Aufbauorganisation ab: Instanzen mit Weisungsrecht, Stabsstellen ohne.\n• Die Geschäftsleitung ist die oberste Instanz mit umfassender Leitungs- und Weisungsbefugnis.\n• Stabsstellen (z. B. Datenschutzbeauftragter, Recht) sind einer Instanz zugeordnet, beraten und entlasten sie, haben aber keine Weisungsbefugnis – sie werden meist gestrichelt oder seitlich dargestellt.\n• Instanzen wie die Abteilungsleitung IT haben Leitungsbefugnis gegenüber den ihnen unterstellten ausführenden Stellen, z. B. dem IT-Administrator (IT = Informationstechnik).\n• Die ausführenden Stellen besitzen keine Weisungsrechte.\nMerke: Externe Dienstleister und Kunden gehören nicht zur innerbetrieblichen Aufbauorganisation.",
-    "verweis": "Modul 07, Abschnitt 7.4 – Aufbauorganisation (Instanz, Stelle, Stabsstelle)"
+    "verweis": "Modul 07, Abschnitt 7.4 – Aufbauorganisation (Instanz, Stelle, Stabsstelle)",
+    "tipp": "Lies das Bild von oben nach unten. Wer entscheidet, wer führt aus, und was bedeutet ein Kasten, der seitlich angehängt ist?"
   },
   {
     "id": "M07-702",
@@ -10389,7 +10417,8 @@
     ],
     "erklaerungKurz": "Beim Handelskauf gilt: sofort prüfen und rügen, dann Nacherfüllung mit Fristsetzung verlangen – erst danach Rücktritt, Minderung oder Schadensersatz.",
     "erklaerungLang": "Beim beidseitigen Handelskauf verlangt § 377 HGB die unverzügliche Untersuchung der Ware und die sofortige Rüge erkennbarer Mängel (HGB = Handelsgesetzbuch).\n• Wird die Rüge versäumt, gilt die Ware als genehmigt und die Gewährleistungsrechte gehen verloren.\n• Danach hat der Verkäufer zunächst das Recht zur Nacherfüllung – Nachbesserung oder Ersatzlieferung.\n• Der Käufer setzt hierfür eine angemessene Frist.\n• Erst wenn diese erfolglos verstreicht, kann der Käufer vom Vertrag zurücktreten, den Kaufpreis mindern oder Schadensersatz verlangen.\nMerke: Erst prüfen und rügen, dann Nacherfüllung, erst dann Rücktritt oder Minderung.",
-    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörungen & Mängelrüge (§ 377 HGB)"
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörungen & Mängelrüge (§ 377 HGB)",
+    "tipp": "Beim Handelskauf ist Eile geboten. Überlege, was man wissen muss, bevor man sich beschwert, und was der Lieferant zuerst tun darf."
   },
   {
     "id": "M07-703",
@@ -10673,7 +10702,8 @@
     ],
     "erklaerungKurz": "Zwei Weisungsstränge aus zwei verschiedenen Dimensionen – Fachabteilung und Projekt – kennzeichnen die Matrixorganisation.",
     "erklaerungLang": "Die Aufgabe verlangt, vier ähnliche Formen sauber auseinanderzuhalten.\n• EINLINIE: ein Vorgesetzter, ein Dienstweg. Eindeutig, aber lange Wege.\n• MEHRLINIE: mehrere Vorgesetzte, die aber alle FACHlich zuständig sind – einer für Betrieb, einer für Sicherheit, einer für Beschaffung. Alle stehen in derselben Dimension.\n• MATRIX: zwei verschiedene Dimensionen überlagern sich, klassisch Funktion und Projekt. Genau das steht im Fall: fachlich IT-Leitung, projektbezogen Projektleitung, und zwar befristet auf die Dauer des Rollouts (IT = Informationstechnik).\n• STABLINIE: Einlinie plus beratende Stabsstellen ohne Weisungsrecht.\nMerke: Das Unterscheidungsmerkmal zwischen Mehrlinie und Matrix ist nicht die Zahl der Vorgesetzten, sondern ob sie aus derselben oder aus zwei verschiedenen Gliederungsdimensionen kommen.",
-    "verweis": "Modul 07, Abschnitt 7.4 – Aufbauorganisation (Abgrenzung der Organisationsformen)"
+    "verweis": "Modul 07, Abschnitt 7.4 – Aufbauorganisation (Abgrenzung der Organisationsformen)",
+    "tipp": "Die beiden Vorgesetzten kommen aus verschiedenen Richtungen: einer für das Fach, einer für ein Vorhaben auf Zeit. Wie sähe das gezeichnet aus?"
   },
   {
     "id": "M07-710",
@@ -10863,7 +10893,8 @@
     ],
     "erklaerungKurz": "§ 54 Abs. 2 HGB nennt vier Geschäfte, die eine besondere Befugnis erfordern: Grundstücke veräußern oder belasten, Wechselverbindlichkeiten eingehen, Darlehen aufnehmen und Prozesse führen.",
     "erklaerungLang": "§ 54 Abs. 2 HGB listet abschließend vier Geschäftsarten auf, die aus der allgemeinen Handlungsvollmacht herausgenommen sind (HGB = Handelsgesetzbuch).\n• Grundstücke veräußern oder belasten.\n• Wechselverbindlichkeiten eingehen.\n• Darlehen aufnehmen.\n• Prozesse führen.\n• WAS DIESE VIER GEMEINSAM HABEN: Sie greifen besonders tief in die Vermögenslage des Unternehmens ein oder binden es langfristig. Der Gesetzgeber verlangt deshalb eine bewusste, gesonderte Entscheidung des Vollmachtgebers.\n• VERGLEICH ZUR PROKURA: Dort ist nur EIN Geschäft ausgenommen – die Veräußerung und Belastung von Grundstücken (§ 49 Abs. 2 HGB). Darlehen aufnehmen und Prozesse führen darf der Prokurist ohne besondere Befugnis.\n• SCHUTZ DES GESCHÄFTSVERKEHRS (§ 54 Abs. 3 HGB): Sonstige Beschränkungen der Handlungsvollmacht muss ein Dritter nur gegen sich gelten lassen, wenn er sie kannte oder kennen musste. Eine intern vereinbarte Wertgrenze wirkt gegenüber einem gutgläubigen Lieferanten also nicht.\nMerke: Das zeigt noch einmal, wie viel weiter die Prokura reicht.",
-    "verweis": "Modul 07, Abschnitt 7.4 – Vollmachten (Umfang der Handlungsvollmacht, § 54 Abs. 2 HGB)"
+    "verweis": "Modul 07, Abschnitt 7.4 – Vollmachten (Umfang der Handlungsvollmacht, § 54 Abs. 2 HGB)",
+    "tipp": "Unterscheide Alltag und Ausnahme: Welche Geschäfte könnten das Unternehmen lange binden oder viel Geld kosten?"
   },
   {
     "id": "M07-715",
@@ -10898,7 +10929,8 @@
     ],
     "erklaerungKurz": "Die Prokura ist im Umfang gesetzlich bestimmt, verlangt ausdrückliche Erteilung durch den Inhaber und ist zum Handelsregister anzumelden. Die Handlungsvollmacht ist enger, formfrei und nicht eintragungspflichtig.",
     "erklaerungLang": "Prokura und Handlungsvollmacht unterscheiden sich in Umfang, Erteilung, Eintragung und Zeichnung.\n• UMFANG Prokura: alle Geschäfte, die der Betrieb EINES Handelsgewerbes mit sich bringt (§ 49 Abs. 1 HGB); ausgenommen nur Grundstücke veräußern/belasten (§ 49 Abs. 2 HGB) (HGB = Handelsgesetzbuch).\n• UMFANG Handlungsvollmacht: nur die GEWÖHNLICHEN Geschäfte eines DERARTIGEN Betriebs (§ 54 Abs. 1 HGB); ausgenommen Grundstücke, Wechselverbindlichkeiten, Darlehen, Prozesse (§ 54 Abs. 2 HGB).\n• ERTEILUNG Prokura: nur durch den Inhaber oder seinen gesetzlichen Vertreter, ausdrücklich (§ 48 Abs. 1 HGB). Handlungsvollmacht: formfrei, auch stillschweigend, und auch durch einen Prokuristen im Rahmen seiner Befugnisse.\n• HANDELSREGISTER Prokura: anzumelden (§ 53 Abs. 1 HGB), Eintragung wirkt deklaratorisch. Handlungsvollmacht: keine Anmeldung, keine Eintragung.\n• ZEICHNUNG Prokura: „ppa.“ (per procura). Handlungsvollmacht: „i. V.“ (in Vollmacht).\n• PRAKTISCHE FOLGE: Wer als Lieferant wissen will, ob sein Gegenüber wirksam vertreten darf, kann die Prokura im Handelsregister nachschlagen. Bei einer Handlungsvollmacht geht das nicht – dort schützt ihn § 54 Abs. 3 HGB, wonach interne Beschränkungen nur bei Kenntnis oder Kennenmüssen gegen ihn wirken.\nMerke: Prokura = weit und öffentlich, Handlungsvollmacht = eng und intern.",
-    "verweis": "Modul 07, Abschnitt 7.4 – Vollmachten (Abgrenzung Prokura / Handlungsvollmacht)"
+    "verweis": "Modul 07, Abschnitt 7.4 – Vollmachten (Abgrenzung Prokura / Handlungsvollmacht)",
+    "tipp": "Vergleiche beide nach drei Fragen: Wer legt fest, wie weit sie reicht? Wie wird sie erteilt? Erfährt die Öffentlichkeit davon?"
   },
   {
     "id": "M07-716",
@@ -11400,7 +11432,8 @@
     ],
     "erklaerungKurz": "Die Istkosten ergeben sich aus der Summe aller tatsächlich angefallenen Kostenarten; der Ist-Gewinn ist die Differenz zwischen Angebotspreis und Istkosten.",
     "erklaerungLang": "Der Ist-Gewinn ist der Erlös abzüglich der gesamten Istkosten.\n• Istkosten gesamt = 7.500,00 + 3.200,00 + 1.300,00 = 12.000,00 EUR.\n• Ist-Gewinn = 15.000,00 − 12.000,00 = 3.000,00 EUR.\n• Typischer Fehler: Wer die Fremdleistungen vergisst, erhält 4.300,00 EUR statt 3.000,00 EUR Gewinn.\nMerke: Erst alle Istkosten summieren, dann vom Erlös abziehen.",
-    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation"
+    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
+    "tipp": "Zähle nur zusammen, was tatsächlich ausgegeben wurde; der Angebotspreis gehört nicht dazu. Gewinn = Erlös minus Kosten."
   },
   {
     "id": "M07-950",
@@ -11945,6 +11978,7 @@
     "erklaerungKurz": "8.760 h · 0,3 % = 26,28 h = 1.576,8 Minuten Ausfallzeit pro Jahr.",
     "erklaerungLang": "Die zulässige Ausfallzeit ist der Anteil der Gesamtzeit, der an 100 % Verfügbarkeit fehlt.\n• Gesamtzeit: 365 · 24 = 8.760 h\n• Ausfallanteil 0,3 %: 8.760 h · 0,003 = 26,28 h\n• In Minuten: 26,28 h · 60 = 1.576,8 min\n• Typischer Fehler: Wer mit 99,7 % statt mit 0,3 % rechnet, erhält 8.733,72 h. Das ist die garantierte Laufzeit, nicht der Ausfall.\nMerke: Für Minuten die Stunden mit 60 multiplizieren.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
+    "tipp": "Rechne mit dem erlaubten Ausfall, also 100 % minus Verfügbarkeit. Erst die Jahresstunden, dann der Anteil, dann mal 60.",
     "wissenspunkt": {
       "id": "M07-sla-verfuegbarkeit",
       "naehe": "kern"
@@ -12002,6 +12036,7 @@
     "erklaerungKurz": "3.400 € Sollstunden plus 1.530 € Mehrstunden (1,5-facher Satz) ergibt 4.930 €.",
     "erklaerungLang": "Die Abrechnung folgt dem Vertrag: Sollstunden zum Normalsatz, Mehrstunden zum erhöhten Satz.\n• Sollstunden: 40 · 85 € = 3.400 €\n• Mehrstunden: 52 − 40 = 12 h\n• Mehrstunden-Kosten: 12 · 85 € · 1,5 = 1.530 €\n• Gesamt: 3.400 € + 1.530 € = 4.930 €\n• Typischer Fehler: Wer alle 52 Stunden mit dem 1,5-fachen Satz rechnet, erhält 6.630 € statt 4.930 €.\nMerke: Erst die Mehrstunden bestimmen, dann nur diese mit 1,5 multiplizieren.",
     "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
+    "tipp": "Trenne die Stunden: bis zum Angebot zum normalen Satz, darüber zum 1,5-fachen. Nur die Mehrstunden sind teurer.",
     "wissenspunkt": {
       "id": "M07-nachkalkulation",
       "naehe": "kern"
@@ -12045,6 +12080,7 @@
     "erklaerungKurz": "43.200 Minuten · 0,3 % = 129,6 Minuten zulässige Ausfallzeit je Monat.",
     "erklaerungLang": "Die zulässige Ausfallzeit ist der Anteil, der an 100 % Verfügbarkeit fehlt.\n• Gesamtzeit: 30 · 24 · 60 = 43.200 min\n• Ausfallanteil 0,3 %: 43.200 min · 0,003 = 129,6 min\n• Typischer Fehler: Wer 0,3 % als Faktor 0,03 schreibt, erhält 1.296 statt 129,6 Minuten.\nMerke: 100 % − 99,7 % = 0,3 % = 0,003 als Faktor.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
+    "tipp": "Minuten im Monat = Tage mal Stunden mal 60. Erlaubt ist nur der Rest bis 100 %, als Dezimalzahl geschrieben.",
     "wissenspunkt": {
       "id": "M07-sla-verfuegbarkeit",
       "naehe": "kern"
@@ -12357,7 +12393,8 @@
     },
     "erklaerungKurz": "120 % heißt 720 € Mehrkosten – beim Festpreis schmälern sie direkt den Gewinn. Folgen: nachberechnen, wenn möglich, Ursachen klären, künftig Puffer einplanen.",
     "erklaerungLang": "Ein Kostenerreichungsgrad über 100 % bedeutet Mehrkosten gegenüber der Kalkulation.\n• Beim Festpreis trägt der Auftragnehmer die 720 € selbst – der Gewinn sinkt.\n• Die 90 €/h sind ein Verrechnungssatz mit Gewinnanteil: Die 8 unbezahlten Mehrstunden zehren diesen Gewinn auf; übersteigen sie ihn, entsteht ein Verlust.\n• Hat der Kunde den Mehraufwand verursacht (geänderte Anforderungen), lässt er sich über einen Change Request nachberechnen.\n• Die Ursachen fließen in künftige Kalkulationen ein (Puffer, bessere Schätzung).\nMerke: Bewerten heißt, die Zahl in ihre Folge für das Unternehmen zu übersetzen.",
-    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation"
+    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
+    "tipp": "Wer trägt beim Festpreis Mehrstunden, wenn der Umfang gleich bleibt, und wann wäre das anders? Denke an dieses Projekt und an das nächste."
   },
   {
     "id": "M07-966",
@@ -12536,7 +12573,8 @@
     },
     "erklaerungKurz": "480 € liegen unter 1.000 € – die Deckelung greift nicht. Bei 60 € je Werktag wäre sie ab dem 17. Werktag erreicht.",
     "erklaerungLang": "Die Konventionalstrafe wächst je Werktag, bis die vereinbarte Obergrenze erreicht ist.\n• Je Werktag: 20.000 € · 0,3 % = 60 €.\n• Nach 8 Werktagen: 480 € – unter der Obergrenze von 1.000 €, also voll fällig.\n• Grenze: 1.000 € / 60 € = 16,67 → ab dem 17. Werktag (1.020 €) greift die Deckelung, fällig blieben 1.000 €.\n• Für den Auftragnehmer ist das Risiko damit kalkulierbar.\nMerke: Strafe und Obergrenze vergleichen; fällig ist immer der kleinere Betrag.",
-    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörungen"
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörungen",
+    "tipp": "Rechne die Strafe für einen Tag aus und teile die Obergrenze dadurch. Bei einer Kommazahl zählt erst der nächste volle Tag."
   },
   {
     "id": "M07-967",
@@ -12752,6 +12790,7 @@
     },
     "erklaerungKurz": "75 % heißt 25 % unter Budget – wirtschaftlich gut, aber zu prüfen: Effizienz oder zu großzügig kalkuliert?",
     "erklaerungLang": "Auch eine Unterschreitung des Budgets wird bewertet, nicht nur gefeiert.\n• 30.000 € von 40.000 € sind 75 % – 10.000 € weniger als geplant.\n• Die Hochrechnung lag schon 6.000 € unter Plan; die Automatisierung sparte weitere 6.000 €, die Nacharbeiten kosteten 2.000 € – das spricht teils für Effizienz.\n• Eine so große Abweichung kann aber auch heißen, dass die Vorkalkulation zu großzügig war.\n• Nacharbeiten wegen Kundenverzögerungen sind üblich – künftig mit Puffer einplanen.\nMerke: Jede deutliche Abweichung, ob nach oben oder unten, gehört in die Lessons Learned.",
-    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation"
+    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
+    "tipp": "Prüfe, woran die Abweichung lag und ob eine so große Unterschreitung nur gut ist. Was würdest du beim nächsten Mal anders planen?"
   }
 ]
