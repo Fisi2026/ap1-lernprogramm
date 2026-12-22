@@ -1547,7 +1547,7 @@
     "gebiet": "A4",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein Systemhaus stellt bei einem Kunden mit 120 Beschäftigten an fünf Standorten eine neue Warenwirtschaft ein. Alle Anwender sollen geschult werden. Welches Vorgehen ist hier fachlich angemessen?",
+    "frage": "Ein Systemhaus führt bei einem Kunden mit 120 Beschäftigten an fünf Standorten eine neue Warenwirtschaft ein. Alle Anwender sollen geschult werden. Welches Vorgehen ist hier fachlich angemessen?",
     "optionen": [
       "Je Standort werden Multiplikatoren geschult, die anschließend ihre Kollegen vor Ort einweisen",
       "Alle 120 Anwender werden nacheinander in Kleingruppen vom Systemhaus persönlich geschult",
@@ -1596,8 +1596,8 @@
       1,
       2
     ],
-    "erklaerungKurz": "Fernwartung braucht Zustimmung und Verschlüsselung, kleinere Gruppen und aktive Teilnehmer. Sie ersetzt nicht jeden Vor-Ort-Termin, und Echtdaten oder heimliche Aufzeichnungen sind unzulässig.",
-    "erklaerungLang": "Eine Einweisung aus der Ferne spart Fahrtzeit, verlangt aber mehr Sorgfalt.\n• Die Zustimmung zur Bildschirmübertragung und eine verschlüsselte Verbindung sind Pflicht („Der Kunde muss der Bildschirmübertragung vorher …“) – auf dem Bildschirm können fremde Daten sichtbar werden.\n• Kleinere Gruppen sind nötig („Die Gruppe sollte kleiner sein als …“): Ratlose Gesichter sieht man über eine Freigabe kaum, und wer nicht mitkommt, meldet sich seltener als im Raum.\n• Die Teilnehmer sollten selbst steuern („Die Teilnehmer sollten selbst die Steuerung …“) – sonst wird aus der Einweisung eine Vorführung.\n• Warum „Eine Fernwartungssitzung ersetzt jede Einweisung vor …“ nicht stimmt: Bei Hardware, Peripherie oder Arbeitsplatzergonomie führt an einem Termin vor Ort nichts vorbei.\n• Warum „Personenbezogene Echtdaten sind ideal geeignet, weil …“ nicht stimmt: Für Übungen werden Testdaten verwendet; personenbezogene Echtdaten dürfen nicht zu Schulungszwecken verarbeitet werden.\n• Warum „Eine Aufzeichnung der Sitzung darf ohne …“ nicht stimmt: Eine Aufzeichnung ohne Wissen der Teilnehmer ist unzulässig – sie bedarf der Information und der Zustimmung.\nMerke: Fernwartung verschiebt den Ort, nicht die Sorgfaltspflichten.",
+    "erklaerungKurz": "Fernwartung braucht Zustimmung und Verschlüsselung, kleinere Gruppen und aktive Teilnehmer. Sie ersetzt nicht jeden Vor-Ort-Termin, Echtdaten gehören nicht in die Übung, und heimliche Aufzeichnungen sind unzulässig.",
+    "erklaerungLang": "Eine Einweisung aus der Ferne spart Fahrtzeit, verlangt aber mehr Sorgfalt.\n• Die Zustimmung zur Bildschirmübertragung und eine verschlüsselte Verbindung sind Pflicht („Der Kunde muss der Bildschirmübertragung vorher …“) – auf dem Bildschirm können fremde Daten sichtbar werden.\n• Kleinere Gruppen sind nötig („Die Gruppe sollte kleiner sein als …“): Ratlose Gesichter sieht man über eine Freigabe kaum, und wer nicht mitkommt, meldet sich seltener als im Raum.\n• Die Teilnehmer sollten selbst steuern („Die Teilnehmer sollten selbst die Steuerung …“) – sonst wird aus der Einweisung eine Vorführung.\n• Warum „Eine Fernwartungssitzung ersetzt jede Einweisung vor …“ nicht stimmt: Bei Hardware, Peripherie oder Arbeitsplatzergonomie führt an einem Termin vor Ort nichts vorbei.\n• Warum „Personenbezogene Echtdaten sind ideal geeignet, weil …“ nicht stimmt: Für Übungen werden Testdaten verwendet; personenbezogene Echtdaten gehören wegen Zweckbindung und Datenminimierung (Art. 5 DSGVO) nicht in eine Übung.\n• Warum „Eine Aufzeichnung der Sitzung darf ohne …“ nicht stimmt: Eine Aufzeichnung ohne Wissen der Teilnehmer ist unzulässig – sie bedarf der Information und der Zustimmung.\nMerke: Fernwartung verschiebt den Ort, nicht die Sorgfaltspflichten.",
     "verweis": "Modul 07, Abschnitt 7.6 – Einweisung per Fernwartung"
   },
   {
@@ -1620,7 +1620,7 @@
     "frage": "Woran lässt sich nach einer Einweisung am ehesten ablesen, ob sie tatsächlich erfolgreich war?",
     "optionen": [
       "Die Teilnehmer erledigen die eingeübten Aufgaben danach im Alltag ohne Rückfrage zur Bedienung",
-      "Alle Teilnehmer haben die Teilnehmerliste unterschrieben und den Termin vollständig anwesend verbracht",
+      "Alle Teilnehmer haben die Teilnehmerliste unterschrieben und waren während des ganzen Termins anwesend",
       "Die Teilnehmer bewerten die Einweisung auf dem Rückmeldebogen überwiegend als angenehm und gut verständlich",
       "Der Systemintegrator hat alle geplanten Themen der Schulungsunterlage in der vorgesehenen Zeit behandelt"
     ],
