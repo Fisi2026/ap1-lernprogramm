@@ -9,6 +9,7 @@ navigation "Bereiche"
   button "Rechen-Generator"
   button "Netzplan"
   button "Gantt"
+  button "Suche"
   button "Glossar"
   button "Spickzettel"
   button "Kurs"
@@ -20,6 +21,7 @@ main
   heading "Einzelne Frage" [Ebene 2]
   img "Schwierigkeit 2 von 4"
   button "Zum gezielten Wiederholen markieren"
+  button "Eigene Notiz"
   button "⚑ Frage melden"
   checkbox "Diese Bedienhilfe nicht mehr zeigen" [checked=false]
   table

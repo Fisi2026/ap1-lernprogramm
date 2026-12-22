@@ -55,3 +55,6 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - X17 (für TA1): `freitext.gleichheit.test.ts` Zeile 94 stellt `schalteVerneinung(false)` nie zurück; am Ende zurückstellen. Dann die Dateien ohne jsdom mit `npx vitest run <Dateien> --no-isolate --sequence.shuffle.files --sequence.seed=<n>` in mehreren Reihenfolgen fahren und weitere Reste aufräumen (`simablauf`, `uebenablauf`). `vitest.config.ts` nicht umstellen, das entscheidet der Nutzer. Einzelheiten: `funde/X17.md`.
 - X17 (für das nächste Kontroll-Paket): `neu/src/kern/freitext.ts` Zeilen 249 bis 251 und 293 bis 297 stellen den Schalter ohne `try`/`finally` um; bei einem Fehler dazwischen bliebe die Verneinung aus. Mit rotem Test absichern.
 - LP2 (für KX2): 21 neue Tests in `neu/` (`lp2.jsdom.test.tsx`), Sollwert der Testzahl nachziehen. Zwei Schnappschüsse (start, stat) sind erneuert. `v2/` ist nicht neu gebaut.
+- SN1 (für KX2): neue Tests in `neu/`, gemessen 4192 bestanden und 2 übersprungen; Sollwert der Testzahl nachziehen. 43 Schnappschüsse sind erneuert (nur „Suche“ und „Eigene Notiz“), einer ist neu. `v2/` ist nicht neu gebaut.
+- SN1 (für KS5): Kurzseiten und Formelsammlung in die Suche aufnehmen (`kern/suche.ts`, eine Quelle dazu wie `spickzettelEintraege`).
+- SN1 (für HA1): „Suche“ steht am Handy nur unter „Mehr“; prüfen, ob sie dort gut genug zu finden ist.

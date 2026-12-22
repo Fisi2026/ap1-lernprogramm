@@ -16,6 +16,7 @@ import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle }
 import { frageMitId } from "@/daten/laden";
 import { markierteIds, verwaisteMarkierungen, entferneMarkierung, modulName } from "@/kern/markiert";
 import { teilAus } from "@/kern/wichtigkeit";
+import { notizFuer, notizIds, setzeNotiz } from "@/kern/notiz";
 
 const TEIL_NAME = { ap1: "AP1", ap2: "AP2", beide: "AP1 + AP2" } as const;
 import { gekonnteIds, gekonnteArten, genSchluessel, verwaisteGekonnte, holeZurueck, holeAlleZurueck } from "@/kern/gekonnt";
@@ -104,6 +105,8 @@ export function Markiert({ lernstand, oeffneFrage }: { lernstand: StandHaken; oe
 
       {ids.length > 0 && <Uebersicht ids={ids} aendere={aendere} oeffneFrage={oeffneFrage} />}
 
+      <Notizen lernstand={lernstand} oeffneFrage={oeffneFrage} />
+
       <Uebersprungen lernstand={lernstand} oeffneFrage={oeffneFrage} />
 
       {verwaist.length > 0 && (
@@ -119,6 +122,45 @@ export function Markiert({ lernstand, oeffneFrage }: { lernstand: StandHaken; oe
         </Card>
       )}
     </div>
+  );
+}
+
+/** SN1: alle Fragen mit eigener Notiz, unabhängig vom Prüfungsteil. Ohne Notiz bleibt der Abschnitt weg. */
+function Notizen({ lernstand, oeffneFrage }: { lernstand: StandHaken; oeffneFrage?: ((id: string) => void) | undefined }) {
+  const { stand, aendere } = lernstand;
+  const ids = notizIds(stand);
+  if (ids.length === 0) return null;
+  return (
+    <Card className="gap-3 p-5" data-teil="notizen">
+      <h2 className="text-[0.9375rem] font-semibold">Eigene Notizen ({ids.length})</h2>
+      <ItemGroup className="gap-2">
+        {ids.map((id) => {
+          const f = frageMitId(id);
+          return (
+            <Item key={id} asChild variant="outline" size="sm">
+              <li>
+                <ItemContent className="min-w-0">
+                  <ItemTitle className="w-full min-w-0">
+                    <Kennung id={id} oeffne={f ? oeffneFrage : undefined} className="text-[0.8125rem] text-muted-foreground" />
+                    <span className="truncate">{f ? `${modulName(f.modul)} · ${f.thema}` : "Ohne Frage im Bestand"}</span>
+                  </ItemTitle>
+                  <p className="text-[0.8125rem] leading-relaxed whitespace-pre-line [overflow-wrap:anywhere]">{notizFuer(stand, id)}</p>
+                </ItemContent>
+                {/* Nur ohne Frage: sonst löscht man die Notiz an der Karte selbst. */}
+                {!f && (
+                  <ItemActions>
+                    <Button size="sm" variant="secondary" aria-label={`Notiz zu ${id} löschen`}
+                            onClick={() => aendere((s) => setzeNotiz(s, id, ""))}>
+                      Löschen
+                    </Button>
+                  </ItemActions>
+                )}
+              </li>
+            </Item>
+          );
+        })}
+      </ItemGroup>
+    </Card>
   );
 }
 

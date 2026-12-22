@@ -21,7 +21,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { SearchIcon } from "lucide-react";
 import {
-  begriffe, abkuerzungen, abkuerzungenFrei, nochBisFrei, passendeBegriffe, passendeAbk,
+  begriffe, abkuerzungen, abkuerzungenFrei, torHinweis, passendeBegriffe, passendeAbk,
 } from "@/kern/glossar";
 import type { Lernstand } from "@/kern/stand";
 import type { StandHaken } from "@/huelle/useLernstand";
@@ -130,8 +130,7 @@ function ReiterWahl({
         /* ⚠️ Das Tor sagt die ZAHL. "Noch nicht freigeschaltet" allein waere
            eine Wand ohne Klinke. */
         <span className="text-[0.8125rem] text-muted-foreground">
-          Abkürzungen: noch {nochBisFrei(stand)}{" "}
-          {nochBisFrei(stand) === 1 ? "Frage" : "Fragen"} bis zur Freischaltung
+          {torHinweis(stand)}
         </span>
       )}
     </fieldset>

@@ -9,7 +9,7 @@
       Haus aus, aber den Klappzustand haelt jetzt dieser Schirm (`offen`), nicht der
       Browser. ⛔ Damit haengt der Inhalt eines zugeklappten Abschnitts AUS dem DOM.
    ============================================================================ */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
@@ -99,14 +99,21 @@ function Bloecke({ liste }: { liste: Block[] }) {
   );
 }
 
-export function Spickzettel() {
+/** `ziel` (SN1, Adresse `#spickzettel=<Titel>`): dieser Abschnitt ist offen, im Bild und hat den Fokus. */
+export function Spickzettel({ ziel = null }: { ziel?: string | null }) {
   const alle = useMemo(() => sektionen(), []);
+  const zielDa = ziel !== null && alle.some((s) => s.titel === ziel);
+  const zielRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    zielRef.current?.scrollIntoView?.({ block: "start" });
+    zielRef.current?.querySelector("button")?.focus({ preventScroll: true });
+  }, []);
   const [suche, setSuche] = useState("");
   const treffer = useMemo(() => gefiltert(alle, suche), [alle, suche]);
   /* Die Regel der alten App: mit Suchtext alle Treffer offen, ohne nur der erste.
      ⛔ Nicht im Render erzwingen, sonst liesse sich waehrend einer Suche keiner
      mehr zuklappen - das ging mit `<details>`. Gesetzt wird beim Tippen. */
-  const [offen, setOffen] = useState<string[]>(() => (alle.length ? [alle[0]!.titel] : []));
+  const [offen, setOffen] = useState<string[]>(() => (zielDa ? [ziel] : alle.length ? [alle[0]!.titel] : []));
 
   function sucheAendern(wert: string) {
     setSuche(wert);
@@ -128,6 +135,11 @@ export function Spickzettel() {
       </InputGroup>
 
       <div className="min-h-0 overflow-y-auto">
+        {ziel !== null && !zielDa && (
+          <p role="alert" className="mb-2.5 rounded-lg border border-destructive/50 bg-destructive/10 px-3 py-2 text-sm text-foreground">
+            Den Abschnitt „{ziel}“ gibt es nicht.
+          </p>
+        )}
         {treffer.length === 0 ? (
           <Card className="grid place-items-center px-8 py-10 text-center text-sm text-muted-foreground">
             Dazu steht nichts im Spickzettel.
@@ -144,7 +156,7 @@ export function Spickzettel() {
                  Schluessel. **Das ist eine Ordnungsfrage, keine Zusicherung**; wer
                  den Zustand ueber die Suche retten will, muss ihn in den Stand
                  nehmen, und das ist ein eigener Entscheid. */
-              <AccordionItem key={s.titel} value={s.titel}
+              <AccordionItem key={s.titel} value={s.titel} ref={s.titel === ziel ? zielRef : undefined}
                              className="rounded-lg border bg-card px-4 py-1">
                 <AccordionTrigger className="font-semibold text-foreground">
                   <span>{s.titel}</span>

@@ -19,6 +19,7 @@ import { Bildflaeche } from "@/fragetypen/Bildflaeche";
 import { Fragetext } from "./Fragetext";
 import { Rueckseite } from "./Rueckseite";
 import { Melden } from "./Melden";
+import { Notiz } from "./Notiz";
 import { Tipp } from "./Tipp";
 import { Merkmalzeile } from "./Merkmalzeile";
 import { useKartenbuchung } from "./useKartenbuchung";
@@ -296,6 +297,7 @@ function Fragenseite({ frage, poolId, herkunft, hinweis, merk, bildtext, gepruef
       )}
       <div>
         <Rueckseite frage={frage} geprueft={geprueft} aufklappen={aufklappen} />
+        {merk && <Notiz key={poolId} id={poolId} merk={merk} />}
         {merk && <Melden id={poolId} merk={merk} />}
       </div>
     </div>

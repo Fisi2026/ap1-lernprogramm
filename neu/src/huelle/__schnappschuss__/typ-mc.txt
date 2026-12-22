@@ -9,6 +9,7 @@ navigation "Bereiche"
   button "Rechen-Generator"
   button "Netzplan"
   button "Gantt"
+  button "Suche"
   button "Glossar"
   button "Spickzettel"
   button "Kurs"
@@ -20,6 +21,7 @@ main
   heading "Einzelne Frage" [Ebene 2]
   img "Schwierigkeit 1 von 4"
   button "Markierung entfernen" [pressed=true]
+  button "Eigene Notiz"
   button "⚑ Frage melden"
   radiogroup "Antwortmöglichkeiten"
     radio "Ein Projekt ist eine Routineaufgabe mit klarem, wiederkehrendem Ablau…" [checked=false]

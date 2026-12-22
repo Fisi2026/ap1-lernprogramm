@@ -120,6 +120,12 @@ export function nochBisFrei(stand: Lernstand): number {
   return fehlt > 0 ? fehlt : 0;
 }
 
+/** Der Satz am geschlossenen Tor – Glossar und Suche zeigen denselben. */
+export function torHinweis(stand: Lernstand): string {
+  const n = nochBisFrei(stand);
+  return `Abkürzungen: noch ${n} ${n === 1 ? "Frage" : "Fragen"} bis zur Freischaltung`;
+}
+
 function enthaelt(text: string, such: string): boolean {
   return text.toLowerCase().indexOf(such) >= 0;
 }

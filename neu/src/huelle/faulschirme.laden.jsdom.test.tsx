@@ -16,14 +16,14 @@ describe("faule Schirme", () => {
     expect(await screen.findByRole("button", { name: /^Begriffe \(/ }, { timeout: 15000 })).toBeTruthy()
     expect(screen.queryByText("Wird geladen …")).toBeNull()
   }, 20000)
-  it("ladeFauleSchirme laedt alle elf Schirme vorab, jeder ist danach eine Komponente", async () => {
+  it("ladeFauleSchirme laedt alle zwölf Schirme vorab, jeder ist danach eine Komponente", async () => {
     vi.resetModules()
     const m = await import("./faulschirme")
     const geladen = await m.ladeFauleSchirme()
-    expect(geladen).toHaveLength(11)
+    expect(geladen).toHaveLength(12)
     for (const k of geladen) expect(typeof k).toBe("function")
-    expect(new Set(geladen).size).toBe(11)
+    expect(new Set(geladen).size).toBe(12)
     const namen = geladen.map((k) => (k as { name: string }).name)
-    expect(namen).toEqual(["Simulation", "Gantt", "Netzplan", "RechenGenerator", "Einstellungen", "Meldungsliste", "Spickzettel", "Kurs", "KursAbschnitte", "Glossar", "Fehlerdeck"])
+    expect(namen).toEqual(["Simulation", "Gantt", "Netzplan", "RechenGenerator", "Einstellungen", "Meldungsliste", "Spickzettel", "Kurs", "KursAbschnitte", "Glossar", "Suche", "Fehlerdeck"])
   }, 60000)
 })

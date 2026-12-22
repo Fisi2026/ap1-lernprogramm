@@ -1,0 +1,22 @@
+navigation "Bereiche"
+  button "Startseite"
+  button "Üben"
+  button "Klausurvorbereitung"
+  button "Tagesserie"
+  button "Fehler-Deck"
+  button "Markierte Fragen"
+  button "Prüfungssimulation"
+  button "Rechen-Generator"
+  button "Netzplan"
+  button "Gantt"
+  button "Suche" [current=page]
+  button "Glossar"
+  button "Spickzettel"
+  button "Kurs"
+  button "Statistik"
+  button "Einstellungen"
+main
+  banner
+    heading "Suche" [Ebene 1]
+  searchbox "Überall suchen"
+  status

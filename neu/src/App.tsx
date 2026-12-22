@@ -26,7 +26,7 @@ import { Markiert } from "@/schirme/Markiert";
 import { sendeAusstehende } from "@/kern/meldeversand";
 import { Tagesserie } from "@/schirme/Tagesserie";
 /* N38 P3: diese erst beim Betreten (`huelle/faulschirme.tsx`). */
-import { Einstellungen, Meldungsliste, Spickzettel, RechenGenerator, Glossar, Gantt, Netzplan, Simulation, Kurs, Fehlerdeck } from "@/huelle/faulschirme";
+import { Einstellungen, Meldungsliste, Spickzettel, RechenGenerator, Glossar, Gantt, Netzplan, Simulation, Kurs, Fehlerdeck, Suche } from "@/huelle/faulschirme";
 import { Klausurvorbereitung } from "@/schirme/Klausurvorbereitung";
 import type { SerienLauf } from "@/schirme/serienlauf";
 import { useLernstand } from "@/huelle/useLernstand";
@@ -52,6 +52,7 @@ const TITEL: Partial<Record<Bereich, { titel: string; untertitel: string }>> = {
   fd: { titel: "Fehler-Deck", untertitel: "Was ansteht — hier nach Thema üben oder nebenbei im Karteikasten" },
   markiert: { titel: "Markierte Fragen", untertitel: "Per ★ gemerkt — gezielt wiederholen" },
   meldungen: { titel: "Meldungen aller Lerner", untertitel: "Geschützt — nur mit Schlüssel" },
+  suche: { titel: "Suche", untertitel: "Glossar, Kurs, Spickzettel und Fragen auf einmal" },
   spickzettel: { titel: "Spickzettel", untertitel: "Die wichtigsten Fakten, Formeln und Merksätze" },
   kurs: { titel: "Kurs", untertitel: "Der Lehrtext zu den acht Modulen" },
   gen: { titel: "Rechen-Generator", untertitel: "Aufgabenart wählen — Werte frisch gewürfelt" },
@@ -93,7 +94,8 @@ const SCHIRME: Record<Bereich, (k: SchirmKontext) => ReactNode> = {
   fd: ({ lernstand, geheZu }) => <Fehlerdeck lernstand={lernstand} oeffneFrage={(id) => geheZu("frage", id)} />,
   meldungen: ({ geheZu }) => <Meldungsliste oeffneFrage={(id) => geheZu("frage", id)} />,
   markiert: ({ lernstand, geheZu }) => <Markiert lernstand={lernstand} oeffneFrage={(id) => geheZu("frage", id)} />,
-  spickzettel: () => <Spickzettel />,
+  spickzettel: ({ route }) => <Spickzettel key={route.ziel ?? ""} ziel={route.ziel ?? null} />,
+  suche: ({ lernstand, geheZu }) => <Suche lernstand={lernstand} geheZu={geheZu} />,
   kurs: ({ route, geheZu }) => <Kurs ziel={route.ziel ?? null} geheZu={geheZu} />,
   gen: ({ lernstand }) => <RechenGenerator lernstand={lernstand} />,
   glossar: ({ lernstand }) => <Glossar lernstand={lernstand} />,
@@ -133,7 +135,7 @@ function useTitelUndFokus(bereich: Bereich, titel: string, ohneFokus: boolean) {
   useEffect(() => {
     if (vorher.current === bereich) return;
     vorher.current = bereich;
-    /* A67: `kurs` mit Ziel fokussiert die Zielueberschrift selbst (`schirme/Kurs.tsx`). */
+    /* A67, SN1: `kurs` und `spickzettel` mit Ziel fokussieren den Abschnitt selbst. */
     if (!ohneFokus) titelRef.current?.focus();
   }, [bereich, ohneFokus]);
   return titelRef;
@@ -191,7 +193,7 @@ export default function App() {
   const messwerte = messwerteAus(k);
 
   const kopf = TITEL[bereich] ?? { titel: bereich, untertitel: "" };
-  const titelRef = useTitelUndFokus(bereich, kopf.titel, bereich === "kurs" && !!route.ziel);
+  const titelRef = useTitelUndFokus(bereich, kopf.titel, !!route.ziel);
   /* A68: unter 768 px die untere Leiste statt der Schiene (Nutzer-Entscheid 18.12.2026). */
   const schmal = useSchmal();
 

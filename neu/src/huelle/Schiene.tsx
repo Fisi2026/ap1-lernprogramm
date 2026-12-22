@@ -1,5 +1,5 @@
-/* Werkzeugschiene links. FÜNFZEHN Bereiche (A67: dazu „Kurs“) (dreizehn ab dem Tag nach der Klausur, K3-E41): die Startseite oben (seit N22), sechs im nächsten Block
-   (seit N21 mit „Tagesserie", seit N28 mit „Klausurvorbereitung"), zwei Bloecke zu je drei, dazu Einstellungen unten (nachgezaehlt 17.09.2026 am Typ `Bereich`).
+/* Werkzeugschiene links. SECHZEHN Bereiche (A67: dazu „Kurs“, SN1: „Suche“) (fünfzehn ab dem Tag nach der Klausur, K3-E41): die Startseite oben (seit N22), sechs im nächsten Block
+   (seit N21 mit „Tagesserie", seit N28 mit „Klausurvorbereitung"), ein Block zu drei, einer zu fünf, dazu Einstellungen unten (nachgezaehlt 17.09.2026 am Typ `Bereich`).
    Symbole aus lucide-react — gezeichnete SVG in einheitlicher Strichstaerke, keine Emoji. */
 import { BookOpenCheck, Settings } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
