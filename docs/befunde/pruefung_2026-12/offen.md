@@ -124,3 +124,5 @@
 - BR8, Reihenfolge-Fragen: Die App gibt mehr Teilpunkte als der Prüfer (0,8 gegen 0,4 bis 0,6), weil sie anders zählt als „Plätze richtig“. Ermessen, siehe BR3; nicht geändert.
 - BR8, M05-306: Der Grund „hält Mängel und offene Punkte für die Nachbesserung fest“ steht nur teilweise in Kernpunkt p5. Für die Zweitprüfung.
 - TI4, M03-010 (Monitorauswahl): Die Musterlösung begründet Größe und Auflösung mit „längere Lesedistanzen ohne Kopfschmerzen“. Verständlicher wäre „gut lesbare Schrift bei passendem Sehabstand“. Nicht geändert, für die Zweitprüfung.
+- TI5, M03-086 (zweiter Switch): Die richtige Option sagt, der zweite Switch „beseitigt den Single Point of Failure“. Im Stern hängt jeder Rechner nur an einem Switch; ein zweiter hilft als Ersatz oder begrenzt den Ausfall. Kurs 03 nennt ihn ebenfalls als Gegenmittel, darum nicht geändert. Vorschlag: „Der zweite Switch steht als Ersatz bereit und verkürzt den Ausfall“.
+- TI5, M03-083 (zweiter Kern-Switch): Der Zugriff auf den Server ist erst dann ausfallsicher, wenn auch der Server an beiden Kern-Switches hängt. Die Aussage „an der Wurzel“ ist vertretbar, nicht geändert, für die Zweitprüfung.

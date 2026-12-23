@@ -1919,6 +1919,7 @@
     "erklaerungKurz": "Physisch hängen alle Geräte sternförmig am Hub. Logisch teilen sie sich ein Medium wie beim Bus – jeder sieht jedes Signal.",
     "erklaerungLang": "Physische und logische Topologie können auseinanderfallen.\n• Physisch: jedes Gerät hat ein eigenes Kabel zum Hub – ein Stern.\n• Logisch: der Hub verteilt jedes Signal an alle – wie eine gemeinsame Busleitung.\n• Ein Switch macht daraus auch logisch einen Stern, weil er gezielt weiterleitet.\nMerke: Hub = physisch Stern, logisch Bus.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerktopologien vertieft (AP2)",
+    "tipp": "Trenne zwei Fragen: Wie liegen die Kabel? Und welche Geräte bekommen ein gesendetes Signal zu sehen?",
     "wissenspunkt": {
       "id": "M03-topologien",
       "naehe": "kern"
@@ -1997,6 +1998,7 @@
     "erklaerungKurz": "Beim WLAN-Mesh sind die Zugangspunkte (Knoten) per Funk über mehrere Wege verbunden. Fällt ein Knoten aus, suchen die anderen einen neuen Weg.",
     "erklaerungLang": "Mesh ist die vermaschte Topologie im Funknetz.\n• Mehrere Knoten verbinden sich selbstständig untereinander.\n• Daten nehmen den besten verfügbaren Weg.\n• Fällt ein Knoten aus, wird um ihn herum geleitet.\n• Preis: Funkstrecken zwischen Knoten kosten Bandbreite.\nMerke: Mesh = Masche per Funk.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerktopologien vertieft (AP2)",
+    "tipp": "Zeichne die Zugangspunkte und alle Funkverbindungen auf. Überlege, was beim Ausfall eines Zugangspunkts passiert.",
     "wissenspunkt": {
       "id": "M03-topologien",
       "naehe": "kern"
@@ -2040,6 +2042,7 @@
     "erklaerungKurz": "Im Stern bleiben Fehler an Endgeräten und Kabeln lokal. Der zentrale Switch legt alles lahm; der Router trennt nur die Verbindung nach außen.",
     "erklaerungLang": "Wer das Ausfallverhalten kennt, findet Fehler schneller.\n• Endgerät oder Kabel: nur dieses Gerät betroffen.\n• Zentraler Switch: das ganze LAN steht.\n• Router: intern geht alles, nur der Weg ins Internet fehlt.\nMerke: Was zentral sitzt, fällt für alle aus.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerktopologien vertieft (AP2)",
+    "tipp": "Zeichne das Netz auf, streiche je Zeile das ausgefallene Teil und verfolge, welche Wege danach noch frei sind.",
     "wissenspunkt": {
       "id": "M03-topologien",
       "naehe": "kern"
@@ -2153,6 +2156,7 @@
     "erklaerungKurz": "Mit der Maske /24 liegt 192.168.20.5 in einem fremden Netz. Der PC schickt den Frame an das Standardgateway; das Paket behält die Ziel-IP-Adresse des Servers.",
     "erklaerungLang": "Der Client entscheidet mit seiner Subnetzmaske.\n• Eigenes Netz 192.168.10.0/24, Ziel 192.168.20.5 → fremdes Netz.\n• Der Frame geht an die MAC-Adresse des Standardgateways 192.168.10.1.\n• Im Paket bleibt die Ziel-IP-Adresse 192.168.20.5; der Router leitet weiter.\nMerke: MAC-Adresse = nächster Halt, IP-Adresse = Endziel.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Prüfe mit der Subnetzmaske, ob Absender und Ziel im selben Netz liegen. Trenne dann, was im Frame und was im Paket steht.",
     "gebiet": "A2",
     "wissenspunkt": {
       "id": "M03-ip-adressierung",
@@ -2208,6 +2212,7 @@
     "erklaerungKurz": "Hub: eine Kollisionsdomäne für alle. Switch: eine Kollisionsdomäne je Port, aber eine Broadcastdomäne. Router: trennt Broadcastdomänen.",
     "erklaerungLang": "Kollisions- und Broadcastdomänen je Gerät.\n• Hub: alle Ports teilen sich eine Kollisionsdomäne.\n• Switch: jeder Port ist eine eigene Kollisionsdomäne; Broadcasts gehen an alle Ports.\n• Router: Broadcasts werden nicht in andere Netze weitergeleitet.\nMerke: Switch trennt Kollisionen, Router trennt Broadcasts.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Frage bei jedem Gerät zweimal: Wer bekommt einen Broadcast mit? Und wer kann mit wem beim Senden zusammenstoßen?",
     "gebiet": "A2",
     "wissenspunkt": {
       "id": "M03-kopplungselemente",
@@ -2243,6 +2248,7 @@
     "erklaerungKurz": "Es passen 10.0.0.0/8 und 10.20.0.0/16. Der Router nimmt den spezifischsten Eintrag (/16) und schickt das Paket an 192.168.10.253.",
     "erklaerungLang": "Ein Router wählt die Route nach dem längsten passenden Präfix.\n• 10.20.30.40 passt zu 10.0.0.0/8 und zu 10.20.0.0/16.\n• /16 ist genauer als /8 → Next Hop 192.168.10.253.\n• 0.0.0.0/0 ist die Standardroute und greift nur ohne anderen Treffer.\nMerke: Der genaueste Eintrag gewinnt, nicht der erste.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Prüfe jeden Eintrag einzeln: Liegt die Zieladresse in diesem Netz? Passen mehrere, brauchst du die Regel, welcher Vorrang hat.",
     "gebiet": "A2",
     "wissenspunkt": {
       "id": "M03-routing",
@@ -2321,6 +2327,7 @@
     "erklaerungKurz": "Jedes VLAN ist eine eigene Broadcastdomäne. Verbindung zwischen VLANs gibt es nur über Routing – Router oder Layer-3-Switch.",
     "erklaerungLang": "VLANs teilen einen physischen Switch logisch auf.\n• Jedes VLAN ist ein eigenes Netz mit eigener Broadcastdomäne.\n• Zwischen VLANs vermittelt nur ein Router oder ein Layer-3-Switch.\n• So lassen sich Abteilungen trennen und gezielt verbinden.\nMerke: Ein VLAN ist ein Netz – zwischen Netzen wird geroutet.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Was ändert ein VLAN daran, wen ein Gerät am selben Switch direkt erreicht? Zeichne beide Abteilungen als eigene Kästen.",
     "gebiet": "B2",
     "wissenspunkt": {
       "id": "M03-vlan",
@@ -2450,6 +2457,7 @@
     "erklaerungKurz": "480.000 Mbit ÷ 100 Mbit/s = 4.800 s = 1,33 h; ÷ 250 Mbit/s = 1.920 s = 0,53 h. Beide Leitungen schaffen die Tagesmenge im Nachtfenster deutlich.",
     "erklaerungLang": "Erst die Datenmenge in Mbit umrechnen, dann durch die Geschwindigkeit der Leitung teilen.\n• Tagesmenge: 60.000 MByte · 8 = 480.000 Mbit, für beide Leitungen gleich.\n• Dauer A: 480.000 Mbit ÷ 100 Mbit/s = 4.800 s. Dauer B: 480.000 Mbit ÷ 250 Mbit/s = 1.920 s.\n• In Stunden: 4.800 ÷ 3.600 = 1,33 h und 1.920 ÷ 3.600 = 0,53 h.\n• Achtung bei der Einheit: 1,33 Stunden sind 1 Stunde 20 Minuten, nicht 1 Stunde 33 Minuten.\n• Präfixe: Hier wird dezimal gerechnet, also 1 GByte = 1000 MByte. Das ist bei Übertragungsraten üblich.\n• Beide Leitungen genügen dem Nachtfenster. Die Entscheidung fällt dann über Kosten, Verfügbarkeit und Reserve für künftiges Wachstum.\n• Typischer Fehler: Wer den Faktor 8 zwischen Byte und Bit vergisst, erhält 600 s und 240 s statt 4.800 s und 1.920 s.\nMerke: Erst alles in eine Einheit bringen, dann rechnen.",
     "verweis": "Modul 03, Abschnitt 3.3 – Datenmengen und Übertragungsdauer",
+    "tipp": "Rechne MByte mit 8 in Mbit um, teile durch die Datenrate und am Ende durch 3.600. Vergleiche dann mit dem Nachtfenster.",
     "wissenspunkt": {
       "id": "M03-uebertragung",
       "naehe": "kern"
@@ -2531,6 +2539,7 @@
     "erklaerungKurz": "DNS ist ein Anwendungsprotokoll und liegt auf Schicht 7. Dass die IP-Adresse funktioniert, beweist, dass die Schichten 1 bis 4 in Ordnung sind.",
     "erklaerungLang": "Die Aufgabe verlangt einen Rückschluss aus dem, was noch FUNKTIONIERT – das ist die eigentliche Denkleistung.\n• Der Zugriff über die IP-Adresse gelingt. Damit sind Kabel und Signal (1), MAC-Adressierung (2), Routing (3) und der Verbindungsaufbau (4) nachweislich in Ordnung.\n• Übrig bleibt die Namensauflösung. DNS ist ein Anwendungsprotokoll und sitzt auf Schicht 7.\n• Typische Ursachen dort: falscher oder nicht erreichbarer DNS-Server, veralteter Zwischenspeicher, falsches Suffix.\n• Wer hier auf Schicht 3 tippt, verwechselt „Adresse“ im Sinne von IP mit „Name“ – Schicht 3 kennt nur Adressen, keine Namen.\nMerke: Was noch geht, grenzt den Fehler stärker ein als das, was nicht geht.",
     "verweis": "Modul 03, Abschnitt 3.2 – OSI-Modell und Fehlereingrenzung",
+    "tipp": "Was funktioniert hier noch und was nicht? Überlege, welcher Dienst dazwischen steckt und wo er im OSI-Modell arbeitet.",
     "wissenspunkt": {
       "id": "M03-fehlersuche-schichten",
       "naehe": "kern"
@@ -2588,6 +2597,7 @@
     "erklaerungKurz": "Die Trennung erfolgt am Switch über VLANs. Beide Abteilungen hängen am selben Switch – nur dort lassen sich ihre Ports in getrennte Netze legen.",
     "erklaerungLang": "Die Frage zielt darauf, wo eine Trennung technisch überhaupt greifen kann.\n• Beide Abteilungen sind am selben Switch angeschlossen. Ihr Verkehr untereinander erreicht die Firewall gar nicht – er wird vom Switch direkt weitergereicht.\n• Eine Regel auf der Firewall bliebe deshalb wirkungslos: Sie sieht diesen Verkehr nie.\n• Am Switch werden die Ports in getrennte VLANs gelegt. Damit liegen die Abteilungen in verschiedenen Netzen und erreichen sich nicht mehr direkt.\n• Soll später doch ein gezielter Zugriff möglich sein, führt der Weg über einen Router oder die Firewall – dann sieht sie den Verkehr und kann filtern.\n• Die Endgeräte selbst sind der falsche Ort: Eine Trennung, die auf jedem Rechner einzeln eingestellt wird, hält keiner Prüfung stand.\nMerke: Eine Firewall filtert nur, was durch sie hindurchgeht – Verkehr innerhalb eines Switches gehört nicht dazu.",
     "verweis": "Modul 03, Abschnitt 3.1 – VLAN, Switch und Netztrennung",
+    "tipp": "Überlege, mit welcher Technik man Abteilungen ohne neue Kabel trennt und welches Gerät diese Technik beherrscht.",
     "wissenspunkt": {
       "id": "M03-vlan",
       "naehe": "kern"
@@ -2686,6 +2696,7 @@
     "erklaerungKurz": "Ladezeiten hängen am Laufwerk, Auslagern am Arbeitsspeicher, ruckelnde 3D-Ansicht an der Grafikkarte, lange Berechnungen bei einem ausgelasteten Kern am Prozessor.",
     "erklaerungLang": "Die Aufgabe verlangt, von einem BEOBACHTETEN Verhalten auf die Ursache zu schließen – nicht, Bauteile aufzuzählen.\n• Langsames Laden großer Dateien ist ein Durchsatzproblem des Laufwerks; eine NVMe-SSD ist hier um ein Vielfaches schneller als eine SATA-Platte.\n• „Das System lagert aus“ ist das Kennzeichen von zu wenig Arbeitsspeicher: Fehlt RAM, weicht das Betriebssystem auf das Laufwerk aus, und alles wird zäh.\n• Ruckeln beim Drehen der Ansicht ist reine Darstellungsleistung und Sache der Grafikkarte.\n• Ein einzelner voll ausgelasteter Kern zeigt eine Berechnung, die nicht parallelisiert – hier hilft ein Prozessor mit höherer Einzelkernleistung, nicht mehr Kerne.\n• Netzteil und Netzwerkkarte sind Distraktoren: Sie erklären keines der vier Symptome.\nMerke: Erst das Symptom lesen, dann das Bauteil wählen – „mehr Kerne“ hilft nicht, wenn nur einer arbeitet.",
     "verweis": "Modul 03, Abschnitt 3.3 – Engstellen erkennen und gezielt aufrüsten",
+    "tipp": "Frage an jeder Engstelle: Welche Arbeit stockt gerade, und welches Bauteil erledigt diese Arbeit? Zwei Bauteile bleiben übrig.",
     "wissenspunkt": {
       "id": "M03-leistungsbewertung",
       "naehe": "kern"
@@ -2779,6 +2790,7 @@
     "erklaerungKurz": "Kauf: 18.000 Anschaffung + 4.800 Wartung = 22.800 EUR. Miete: 20 × 30 × 48 = 28.800 EUR. Der Kauf ist über vier Jahre um 6.000 EUR günstiger.",
     "erklaerungLang": "Der Anschaffungspreis allein sagt nichts aus, verglichen werden die Gesamtkosten über vier Jahre.\n• Kauf, Anschaffung: 20 Plätze × 900 EUR = 18.000 EUR.\n• Kauf, Wartung: 20 Plätze × 60 EUR × 4 Jahre = 4.800 EUR.\n• Kauf, Gesamtkosten: 18.000 EUR + 4.800 EUR = 22.800 EUR.\n• Miete: 20 Plätze × 30 EUR × 48 Monate = 28.800 EUR, die Wartung ist enthalten.\n• Unterschied: 28.800 EUR − 22.800 EUR = 6.000 EUR, der Kauf ist rechnerisch günstiger.\n• Die Entscheidung fällt damit trotzdem nicht: Bei Miete bindet der Betrieb kein Kapital, tauscht regelmäßig gegen aktuelle Geräte und trägt kein Restwertrisiko. Beim Kauf gehören die Geräte nach vier Jahren dem Betrieb, sind dann aber vier Jahre alt.\n• Typischer Fehler: Wer die Wartung nur für ein Jahr ansetzt, erhält beim Kauf 19.200 EUR statt 22.800 EUR.\nMerke: Gesamtkosten heißt Anschaffung PLUS Betrieb über die geplante Nutzungsdauer – und die Zahl ist ein Argument, keine Entscheidung.",
     "verweis": "Modul 03, Abschnitt 3.4 – Gesamtkostenvergleich (TCO)",
+    "tipp": "Überlege je Zeile, was einmalig, jährlich oder monatlich anfällt, und rechne alles auf 20 Plätze und vier Jahre hoch.",
     "wissenspunkt": {
       "id": "M03-tco",
       "naehe": "kern"
@@ -2816,6 +2828,7 @@
     "erklaerungKurz": "Die maximale Länge einer Twisted-Pair-Strecke beträgt 100 m einschließlich der Anschlusskabel. Die 120 m zum Lager überschreiten diese Grenze – dort ist ein Zwischenverteiler oder Lichtwellenleiter nötig.",
     "erklaerungLang": "Der Fehler steckt in einer einzigen Zahl, und sie ist eine der wenigen harten Grenzen der Netzwerktechnik.\n• Eine Twisted-Pair-Strecke darf höchstens 100 m lang sein – und zwar einschließlich der Patchkabel an beiden Enden, nicht nur die feste Verlegung.\n• Praktisch bleiben für die Festverkabelung daher rund 90 m; die geplanten 120 m sind deutlich darüber.\n• Die Folgen zeigen sich nicht sofort als Totalausfall, sondern als sporadische Paketverluste und eingebrochener Durchsatz – ein Fehlerbild, das schwer zu finden ist, wenn niemand die Länge nachmisst.\n• Zwei Lösungen sind üblich: ein Zwischenverteiler mit eigenem Switch etwa auf halber Strecke, oder eine Anbindung über Lichtwellenleiter, der diese Längenbegrenzung nicht kennt.\n• Die übrigen Strecken mit 45 m und 30 m sind unauffällig, und Cat 6 ist für die Aufgabe reichlich bemessen.\nMerke: 100 m gelten INKLUSIVE Patchkabel – wer nur die Verlegung misst, plant schon zu knapp.",
     "verweis": "Modul 03, Abschnitt 3.1 – Strukturierte Verkabelung und Längenbegrenzung",
+    "tipp": "Gehe das Bild Angabe für Angabe durch und frage jedes Mal: Welchen Grenzwert gibt es dafür, und wird er eingehalten?",
     "wissenspunkt": {
       "id": "M03-arbeitsplatz-ausstattung",
       "naehe": "kern"
@@ -2850,6 +2863,7 @@
     "erklaerungKurz": "Bei PAT teilen sich alle PCs eine öffentliche Adresse. Unterschieden werden die Verbindungen über die Portnummer in der Übersetzungstabelle.",
     "erklaerungLang": "PAT (auch NAT-Overload, Masquerading) übersetzt Adressen und Ports.\n• Der Router ersetzt die private Absenderadresse durch seine öffentliche Adresse.\n• Er merkt sich Zuordnung und Portnummer in der Übersetzungstabelle.\n• Antworten übersetzt er anhand dieser Tabelle zurück.\nMerke: Viele private Adressen, eine öffentliche – die Portnummer unterscheidet.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Aus Sicht des Internets haben alle PCs dieselbe Adresse. Überlege, worin sich zwei gleichzeitige Anfragen trotzdem unterscheiden.",
     "gebiet": "B2",
     "wissenspunkt": {
       "id": "M03-ip-adressierung",
@@ -2928,6 +2942,7 @@
     "erklaerungKurz": "Amortisationszeit = Investitionskosten ÷ jährliche Rückflüsse. Sie muss unter der Nutzungsdauer liegen, und je kürzer sie ist, desto geringer das Risiko. Über den Gewinn nach der Amortisation sagt sie nichts, und sie ist keine Kostensumme wie die TCO.",
     "erklaerungLang": "Was die Amortisationszeit leistet – und was nicht:\n• Formel: Investitionskosten ÷ jährliche Rückflüsse (Einsparungen oder Mehrerlöse).\n• Maßstab: Sie muss kürzer sein als die Nutzungsdauer – sonst ist das System ersetzt, bevor es sich bezahlt gemacht hat.\n• Risiko: Je schneller das Geld zurückfließt, desto weniger hängt von unsicheren Zukunftszahlen ab. Bei IT mit oft nur rund drei Jahren Nutzungsdauer ist das besonders wichtig.\n• Grenze: Sie sagt nichts über die Rückflüsse nach der Amortisation und damit nichts über den Gesamtgewinn.\n• Abgrenzung: Sie ist keine TCO – die TCO summiert nur Kosten in Euro.\nMerke: Die Amortisationszeit misst das Risiko, nicht die Rentabilität.",
     "verweis": "Modul 03, Abschnitt 3.4 – ROI und Amortisationszeit",
+    "tipp": "Rechne ein Beispiel durch, einmal mit kurzer und einmal mit langer Nutzungsdauer. Was folgt daraus, und was zeigt das Ergebnis nicht?",
     "wissenspunkt": {
       "id": "M03-amortisation",
       "naehe": "kern"
@@ -2963,6 +2978,7 @@
     "erklaerungKurz": "Der PC erkennt mit seiner Subnetzmaske, dass 10.0.5.8 nicht in 192.168.10.0/24 liegt. Er schickt den Frame an das Standardgateway und fragt darum per ARP nach dessen MAC-Adresse.",
     "erklaerungLang": "ARP arbeitet nur im eigenen Netz.\n• Zuerst prüft der PC mit der Subnetzmaske, ob das Ziel im eigenen Netz liegt.\n• Liegt es in einem fremden Netz, geht der Frame an das Standardgateway (den Router).\n• Darum fragt der PC per ARP nach der MAC-Adresse des Gateways, nicht nach der des Ziels.\n• Die Ziel-IP-Adresse im Paket bleibt die des Servers.\nMerke: Fremdes Netz → ARP fragt nach dem Standardgateway.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Rechne zuerst mit der Maske aus, ob das Ziel zum eigenen Netz gehört. Überlege dann, wer den Frame als Nächstes bekommt.",
     "wissenspunkt": {
       "id": "M03-ip-adressierung",
       "naehe": "kern"
@@ -2998,6 +3014,7 @@
     "erklaerungKurz": "Bei PAT ist von außen nur der Router sichtbar. Eine Anfrage, die im Internet beginnt, hat keinen Eintrag in der Übersetzungstabelle. Erst eine Portweiterleitung sagt dem Router, dass Port 443 an 192.168.1.20 geht.",
     "erklaerungLang": "Bei NAT/PAT ist von außen nur der Router sichtbar.\n• Ausgehende Verbindungen trägt der Router in seine Übersetzungstabelle ein und findet die Antworten darüber zurück.\n• Eine Anfrage, die von außen beginnt, hat keinen Eintrag – der Router weiß nicht, wohin damit.\n• Eine Portweiterleitung legt fest: Anfragen an Port 443 der öffentlichen Adresse gehen an 192.168.1.20.\nMerke: Ein interner Server wird von außen erst durch eine Portweiterleitung erreichbar.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Verfolge eine Kundenanfrage von außen bis zum Router. Was weiß der Router an dieser Stelle und was nicht?",
     "wissenspunkt": {
       "id": "M03-ip-adressierung",
       "naehe": "kern"
@@ -3068,6 +3085,7 @@
     "erklaerungKurz": "Auf dem Trunk laufen mehrere VLANs, darum fügt der Switch jedem Frame ein 4-Byte-Tag mit der 12-Bit-VLAN-ID ein (IEEE 802.1Q). Zum Endgerät am Access-Port geht der Frame ohne Tag; das VLAN legt der Port fest.",
     "erklaerungLang": "Beim VLAN-Tagging kennzeichnet der Switch, zu welchem VLAN ein Frame gehört.\n• Access-Port: gehört zu genau einem VLAN, die Frames zum Endgerät sind ungetaggt (untagged).\n• Trunk-Port: überträgt mehrere VLANs über ein Kabel, jeder Frame trägt ein Tag nach IEEE 802.1Q (tagged).\n• Das Tag ist 4 Byte lang und enthält eine 12-Bit-VLAN-ID.\nMerke: Trunk = tagged, Access-Port zum PC = untagged.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Überlege für jede Leitung: Wie viele VLANs laufen darüber, und muss der Empfänger sie auseinanderhalten?",
     "wissenspunkt": {
       "id": "M03-vlan",
       "naehe": "kern"
@@ -3180,6 +3198,7 @@
     "erklaerungKurz": "Ein Broadcast bleibt in seiner Broadcastdomäne: Der Switch flutet ihn an alle Ports, der Router hält ihn an eth1 zurück.",
     "erklaerungLang": "Entscheidend ist, wo die Broadcastdomäne endet.\n• Der ARP-Request ist ein Broadcast; der Switch flutet ihn an alle Ports außer dem Eingangsport.\n• Dort hängen die 15 übrigen PCs von Switch A und der Router-Anschluss eth1.\n• Der Router trennt Broadcastdomänen: Switch B liegt hinter eth2 in einem anderen Netz und erhält nichts.\nMerke: Der Switch flutet Broadcasts, der Router hält sie zurück.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Zeichne Router und beide Switches auf. Verfolge den Broadcast und frage an jedem Gerät: Gibt es ihn weiter oder nicht?",
     "gebiet": "A2",
     "wissenspunkt": {
       "id": "M03-routing",
@@ -3221,6 +3240,7 @@
     "erklaerungKurz": "Drei VLANs ergeben drei Broadcastdomänen; zwischen den VLANs vermittelt nur ein Router oder Layer-3-Switch, an Access-Ports läuft ungetaggt.",
     "erklaerungLang": "Ein VLAN teilt einen Switch logisch in getrennte Broadcastdomänen.\n• Drei VLANs, drei Broadcastdomänen; ein Broadcast von Port 3 bleibt in VLAN 10 (Ports 1–2 und 4–8).\n• Geräte verschiedener VLANs erreichen sich nur über einen Router oder Layer-3-Switch.\n• Ein Access-Port gehört zu genau einem VLAN, die Frames zum Endgerät sind ungetaggt.\nMerke: Das VLAN trennt Broadcastdomänen, nicht Kollisionsdomänen.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Zeichne die Ports nach VLAN getrennt auf. Frage dann: Was trennt ein VLAN, und was trennt schon jeder einzelne Port?",
     "gebiet": "B2",
     "wissenspunkt": {
       "id": "M03-vlan",
@@ -3256,6 +3276,7 @@
     "erklaerungKurz": "Das Kabel zwischen den Switches muss mehrere VLANs tragen: Trunk-Port mit 802.1Q-Tag statt Access-Port.",
     "erklaerungLang": "Ein Access-Port ist die falsche Portart für die Verbindung zweier Switches.\n• Ein Access-Port gehört zu genau einem VLAN, hier VLAN 10; Frames des VLAN 20 kommen nicht hindurch.\n• Ein Trunk-Port überträgt mehrere VLANs über ein Kabel; jeder Frame trägt das 802.1Q-Tag mit der VLAN-ID.\n• Beide Enden des Kabels müssen als Trunk eingerichtet sein.\nMerke: Endgerät = Access-Port, Switch-zu-Switch = Trunk-Port.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Verfolge einen Frame aus VLAN 20 bis zum Kabel. Was macht der Port dort mit ihm, und was braucht VLAN 10 zugleich?",
     "gebiet": "B2",
     "wissenspunkt": {
       "id": "M03-vlan",
@@ -3291,6 +3312,7 @@
     "erklaerungKurz": "Für jede Adresse gilt der spezifischste passende Eintrag: .200 liegt im /25-Netz, .50 nur im /24-Netz.",
     "erklaerungLang": "Der Router wählt je Paket den Eintrag mit dem längsten passenden Präfix.\n• 172.16.5.200 liegt in 172.16.5.128/25 (Adressen .128 bis .255) → Next Hop 10.0.0.4.\n• 172.16.5.50 liegt nicht im /25, aber in 172.16.5.0/24 → Next Hop 10.0.0.3.\n• 172.16.0.0/16 und die Standardroute passen zwar, sind aber weniger spezifisch.\nMerke: Der genaueste Eintrag gewinnt, nicht der erste.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Bestimme zu jedem Eintrag den Adressbereich. Prüfe dann beide Ziele getrennt: Welche Einträge passen, und welcher hat Vorrang?",
     "gebiet": "A2",
     "wissenspunkt": {
       "id": "M03-routing",
@@ -3326,6 +3348,7 @@
     "erklaerungKurz": "Mit /25 liegt der PC in 192.168.10.128/25: Drucker direkt erreichbar, Gateway 192.168.10.1 nicht – also kein Weg ins Internet.",
     "erklaerungLang": "Der Client prüft mit seiner Subnetzmaske, ob ein Ziel im eigenen Netz liegt.\n• 255.255.255.128 entspricht /25: Der PC liegt im Netz 192.168.10.128/25 (Adressen .128 bis .255).\n• Der Drucker .140 liegt darin und wird direkt angesprochen.\n• Das Gateway .1 gehört zu 192.168.10.0/25; der PC kann es nicht direkt erreichen, daher gibt es keinen Weg in fremde Netze.\nMerke: Das Standardgateway muss im eigenen Netz des Clients liegen.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Bestimme aus der Maske, welche Adressen zum Netz des PCs gehören. Prüfe dann Drucker und Gateway getrennt.",
     "gebiet": "B2",
     "wissenspunkt": {
       "id": "M03-ip-adressierung",
@@ -3361,6 +3384,7 @@
     "erklaerungKurz": "Zwischen VLANs vermittelt nur ein Gerät der Schicht 3: Router oder Layer-3-Switch.",
     "erklaerungLang": "Die VLAN-Grenze ist eine Netzgrenze.\n• Jedes VLAN ist eine eigene Broadcastdomäne; ein Layer-2-Switch kann zwischen ihnen nicht vermitteln.\n• Ein Router oder Layer-3-Switch leitet die Pakete anhand der IP-Adresse zwischen den VLANs weiter.\n• Die Broadcastdomänen bleiben dabei getrennt, denn Broadcasts gehen nicht in andere Netze.\nMerke: Gleiches VLAN = Switch, anderes VLAN = Router oder Layer-3-Switch.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Frage bei jedem Vorschlag: Auf welcher Schicht arbeitet er, und reicht das, um eine VLAN-Grenze zu überwinden?",
     "gebiet": "B2",
     "wissenspunkt": {
       "id": "M03-vlan",
@@ -3396,6 +3420,7 @@
     "erklaerungKurz": "Der Switch lernt die Quelle beim Eintreffen und flutet nur bei unbekanntem Ziel: (1) Port 1, (2) Port 3, (3) Ports 1, 2, 3.",
     "erklaerungLang": "Der Switch lernt aus der Quelle und entscheidet nach dem Ziel.\n• Frame (1): Ziel MAC-A ist bekannt → nur Port 1; zugleich lernt der Switch MAC-C an Port 3.\n• Frame (2): MAC-C ist jetzt bekannt → nur Port 3.\n• Frame (3): MAC-E ist unbekannt → Fluten an alle Ports außer Port 4; MAC-D wird an Port 4 gelernt.\nMerke: Quelle lernen, Ziel nachschlagen, bei unbekanntem Ziel fluten.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Führe die Tabelle nach jedem Frame weiter. Der Switch liest zwei Adressen, Quelle und Ziel. Wofür nutzt er welche?",
     "gebiet": "A2",
     "wissenspunkt": {
       "id": "M03-kopplungselemente",
@@ -3437,6 +3462,7 @@
     "erklaerungKurz": "Fremdes Ziel: ARP gilt dem Standardgateway, im Frame steht dessen MAC-Adresse, im Paket bleibt die IP-Adresse des Servers.",
     "erklaerungLang": "Der PC prüft zuerst mit seiner Maske, ob das Ziel im eigenen Netz liegt.\n• 192.168.20.5 liegt nicht in 192.168.10.0/24 → der PC schickt den Frame an das Standardgateway.\n• Dessen MAC-Adresse erfragt er per ARP-Request als Broadcast; Ziel-MAC im Frame = MAC-R.\n• Im Paket bleibt die Ziel-IP-Adresse 192.168.20.5.\nMerke: MAC-Adresse zum Router, IP-Adresse zum Ziel.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Kläre zuerst: eigenes oder fremdes Netz? Auf Schicht 2 und Schicht 3 gibt es je eine eigene Zieladresse. Für wen gilt welche?",
     "gebiet": "A2",
     "wissenspunkt": {
       "id": "M03-ip-adressierung",
@@ -3468,11 +3494,12 @@
       "",
       "Die TCO umfasst den ganzen Lebenszyklus: Anschaffung, Betrieb und das Ende der Nutzung mit Entsorgung abzüglich Restwert.",
       "Ein niedriger Kaufpreis ist nicht der Preis: Gerät A verbraucht fast doppelt so viel Strom, und das summiert sich über fünf Jahre.",
-      "Die Entsorgung gehört zur TCO, auch wenn sie bei beiden gleich hoch ist; sie steht nur in der Kurzform nicht, wenn sie 0 EUR beträgt."
+      "Die Entsorgung gehört zur TCO, auch wenn sie bei beiden gleich hoch ist."
     ],
     "erklaerungKurz": "TCO = Anschaffung + Betriebskosten × Jahre + Entsorgung − Restwert: A 1.292,92 EUR, B 1.198,04 EUR – B ist günstiger.",
     "erklaerungLang": "Die TCO rechnet alle Kosten über die Nutzungsdauer zusammen.\n• Strom je Jahr: A 120 W × 8 h × 220 Tage = 211,2 kWh × 0,32 = 67,58 EUR; B 65 W → 114,4 kWh = 36,61 EUR.\n• A: 780 + (67,58 + 30) × 5 + 25 − 0 = 1.292,92 EUR; B: 940 + (36,61 + 30) × 5 + 25 − 100 = 1.198,04 EUR.\n• Ohne Entsorgung und Restwert läge A scheinbar vorn (1.267,92 gegenüber 1.273,04 EUR).\nMerke: Der Kaufpreis ist nicht der Preis – über die ganze Nutzung entscheidet die TCO.",
     "verweis": "Modul 03, Abschnitt 3.4 – Total Cost of Ownership (TCO)",
+    "tipp": "TCO = Anschaffung + Betriebskosten × Jahre + Entsorgung − Restwert. Für den Strom: Watt in Kilowatt umrechnen, mal Stunden, mal Preis.",
     "gebiet": "A2",
     "wissenspunkt": {
       "id": "M03-tco",
@@ -3515,6 +3542,7 @@
     "erklaerungKurz": "Rückfluss 21.000 − 3.000 = 18.000 EUR; Amortisationszeit 36.000 ÷ 18.000 = 2 Jahre, kürzer als die Nutzungsdauer von 4 Jahren.",
     "erklaerungLang": "Die Amortisationszeit ist Investitionskosten geteilt durch den jährlichen Rückfluss.\n• Rückfluss: 21.000 − 3.000 = 18.000 EUR; 36.000 ÷ 18.000 = 2 Jahre = 24 Monate.\n• Sie muss kürzer sein als die Nutzungsdauer (hier 4 Jahre); je kürzer, desto geringer das Risiko.\n• Grenze: Die statische Rechnung sagt nichts über den Gesamtgewinn nach der Amortisation und ignoriert Zinsen.\nMerke: Amortisationszeit misst das Risiko, nicht die Rentabilität.",
     "verweis": "Modul 03, Abschnitt 3.4 – ROI und Amortisationszeit",
+    "tipp": "Amortisationszeit = Investition ÷ jährlicher Rückfluss. Lies genau nach, was hier als Rückfluss gilt.",
     "gebiet": "A2",
     "wissenspunkt": {
       "id": "M03-amortisation",
@@ -3551,6 +3579,7 @@
     "erklaerungKurz": "Kauf 14.400 EUR < Operating-Leasing 15.840 EUR < Finanzierungsleasing 17.280 EUR; die Rate allein sagt nichts über die Gesamtkosten.",
     "erklaerungLang": "Entscheidend ist, wer die Betriebskosten trägt – und dass der Restwert beim Kauf abgezogen wird.\n• Kauf: 12.000 + 3 × 1.800 − 3.000 = 14.400 EUR.\n• L1: 36 × 390 = 14.040 + 3 × 600 (nur Strom) = 15.840 EUR; L2: 36 × 330 = 11.880 + 3 × 1.800 = 17.280 EUR.\n• Operating-Leasing: Wartung beim Leasinggeber; Finanzierungsleasing: beim Leasingnehmer.\nMerke: In Rechenaufgaben steht in der Angabe, ob die Betriebskosten in der Rate enthalten sind.",
     "verweis": "Modul 03, Abschnitt 3.4 – Erwerbsmodelle im Vergleich",
+    "tipp": "Rechne für jeden Weg alles über 36 Monate zusammen. Lies genau, was in der Rate steckt und was am Ende zurückkommt.",
     "gebiet": "A2",
     "wissenspunkt": {
       "id": "M03-kauf-leasing",
@@ -3592,6 +3621,7 @@
     "erklaerungKurz": "Empfang: All-in-One (Platz), Konstruktion: Desktop (Leistung, aufrüstbar), Schulungsraum: Thin Client (zentral, keine Daten am Platz).",
     "erklaerungLang": "Jede Geräteklasse passt zu einer Anforderung.\n• All-in-One: Rechner und Bildschirm in einem Gehäuse, platzsparend, aber kaum aufrüstbar.\n• Desktop: Leistung am Platz, gut aufrüst- und reparierbar, braucht Platz.\n• Thin Client: zeigt nur das Bild, Anwendungen und Daten liegen auf dem Terminalserver, zentrale Verwaltung.\nMerke: Desktop = Leistung am Platz, All-in-One = Platz sparen, Thin Client = alles zentral.",
     "verweis": "Modul 03, Abschnitt 3.2 – Stationäre Geräteklassen",
+    "tipp": "Notiere je Bereich die Anforderungen aus dem Text. Prüfe bei jeder Zuordnung Gerät und Begründung einzeln dagegen.",
     "gebiet": "A2",
     "wissenspunkt": {
       "id": "M03-geraeteklassen",
@@ -3628,6 +3658,7 @@
     "erklaerungKurz": "P_ein = P_aus ÷ η: A 529,4 W, B 500 W; 29,4 W × 8.760 h = 257,6 kWh = 77,29 EUR im Jahr; 90 ÷ 77,29 ≈ 1,16 Jahre ≈ 14 Monate.",
     "erklaerungLang": "Der Wirkungsgrad ist das Verhältnis von Ausgangs- zu Eingangsleistung; der Rest geht als Wärme verloren.\n• Eingangsleistung: A = 450 ÷ 0,85 ≈ 529,4 W; B = 450 ÷ 0,90 = 500 W; Differenz ≈ 29,4 W.\n• Energie: 29,4 W ÷ 1000 × 8.760 h ≈ 257,6 kWh im Jahr × 0,30 EUR ≈ 77,29 EUR.\n• Amortisationszeit = Mehrpreis ÷ jährliche Ersparnis = 90 ÷ 77,29 ≈ 1,16 Jahre ≈ 14 Monate.\nMerke: Erst die Eingangsleistung über den Wirkungsgrad bestimmen, dann Kilowattstunden und Kosten.",
     "verweis": "Modul 03, Abschnitt 3.3 – Strom, Spannung, Leistung und Energiekosten",
+    "tipp": "Wirkungsgrad = Ausgangsleistung ÷ Eingangsleistung. Bezahlt wird, was das Netzteil aus der Steckdose aufnimmt.",
     "gebiet": "A2",
     "wissenspunkt": {
       "id": "M03-amortisation",
@@ -3671,6 +3702,7 @@
     "erklaerungKurz": "Fällt der Router eines Sterns aus, arbeitet das Büronetz über den Switch weiter, das Internet fehlt, und neue Geräte erhalten ohne DHCP-Server eine 169.254-Adresse.",
     "erklaerungLang": "Gesucht sind die Folgen eines Routerausfalls im Stern.\n• Der Switch bildet den Stern und leitet Frames zwischen den Geräten im Büronetz weiter; Dateiserver, Drucker und Arbeitsplätze mit gültiger Adresse arbeiten intern weiter.\n• Der Router verbindet mit dem Internet: Ohne ihn fehlt das Internet für alle Arbeitsplätze.\n• Läuft DHCP auf dem Router, bekommen neue Geräte keine Adresse und weichen auf eine APIPA-Adresse aus 169.254.0.0/16 aus; bereits vergebene Adressen gelten bis zum Ende der Lease-Time weiter.\nMerke: Router weg heißt im Stern: Büronetz läuft intern weiter, das Internet fehlt, und wo DHCP auf dem Router liegt, auch neue Adressen.",
     "verweis": "Modul 03, Abschnitt 3.1 – Topologie bewerten (Ausfälle im Stern); DHCP und APIPA siehe Modul 04, Abschnitt 4.5",
+    "tipp": "Zeichne das Netz ohne Router. Welche Aufgaben hatte er, und welche Wege laufen gar nicht über ihn?",
     "gebiet": "A2",
     "wissenspunkt": {
       "id": "M03-redundanz",
@@ -3706,6 +3738,7 @@
     "erklaerungKurz": "Reichweite und Kapazität lösen mehrere Access Points, der nahtlose Übergang braucht dieselbe SSID – ein stärkeres Einzelgerät oder das 2,4-GHz-Band behebt nicht alle Fehlerbilder.",
     "erklaerungLang": "Gesucht ist die Maßnahme, die Reichweite, Kapazität und nahtlosen Übergang zugleich erfüllt.\n• Reichweite: 5 GHz trägt rund 15–30 m und wird von Wänden stark gedämpft; 35 m und zwei Wände liegen darüber – der hintere Trakt braucht einen eigenen Access Point.\n• Kapazität: Ein einzelner Access Point begrenzt den Gesamtdurchsatz; je mehr Clients, desto weniger Datenrate je Gerät – im Besprechungsraum hilft ein weiterer Access Point.\n• Nahtloser Übergang: Mehrere Access Points mit derselben SSID (WLAN-Name) ermöglichen Roaming; bei getrennten SSIDs bleibt das Gerät am schwachen Access Point hängen.\nMerke: Mehrere Access Points mit einer SSID, nicht ein stärkeres Gerät.",
     "verweis": "Modul 03, Abschnitt 3.3 – WLAN-Planung in einem Gebäude (Reichweite, Kapazität, Roaming)",
+    "tipp": "Schreibe die drei Probleme auf: schwacher Empfang hinten, viele Geräte vorn, unterwegs verbunden bleiben. Prüfe jede Maßnahme gegen alle drei.",
     "gebiet": "A2",
     "wissenspunkt": {
       "id": "M03-wlan-baender",
@@ -3741,6 +3774,7 @@
     "erklaerungKurz": "Der Port liegt in VLAN 30, das Gateway in VLAN 20: Der ARP-Broadcast erreicht es nicht – den Port dem richtigen VLAN zuordnen.",
     "erklaerungLang": "Gesucht ist die Ursache, wenn Link-LED, Adresse und Maske stimmen.\n• Link-LED an, Adresse, Maske und Gateway wie bei den Nachbarn: Schicht 1 und die IP-Konfiguration sind in Ordnung.\n• Für das Gateway braucht der Rechner dessen MAC-Adresse; der ARP-Request ist ein Broadcast und bleibt im eigenen VLAN. Der Port liegt in VLAN 30, das Gateway in VLAN 20: Es antwortet nicht, arp -a zeigt keinen Eintrag.\n• Geräte verschiedener VLANs erreichen sich nur über einen Router oder Layer-3-Switch; der Access-Port des neuen Arbeitsplatzes gehört in VLAN 20.\nMerke: Bleibt der ARP-Eintrag für das Gateway aus, obwohl Link und Adressen stimmen, prüfe die VLAN-Zugehörigkeit des Ports.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail (VLAN, ARP); Konsolenbefehl arp -a siehe Modul 04, Abschnitt 4.5",
+    "tipp": "Vergleiche den neuen Platz mit den Nachbarplätzen: Was ist gleich, was anders? Frage dann, wie weit ein ARP-Request kommt.",
     "gebiet": "B2",
     "wissenspunkt": {
       "id": "M03-ip-adressierung",
@@ -3777,6 +3811,7 @@
     "erklaerungKurz": "Vollvermaschung: n × (n − 1) ÷ 2 = 8 × 7 ÷ 2 = 28 Verbindungen, also 28 × 1.500 EUR = 42.000 EUR im Jahr. Deshalb wird meist teilvermascht.",
     "erklaerungLang": "Der Aufwand einer Vollvermaschung wächst quadratisch mit der Zahl der Knoten.\n• Formel: n × (n − 1) ÷ 2. Bei 8 Routern: 8 × 7 ÷ 2 = 28 Verbindungen.\n• Kosten: 28 × 1.500 EUR = 42.000 EUR im Jahr.\n• Ein Stern käme mit 7 Leitungen (10.500 EUR) aus, hätte aber einen Single Point of Failure.\n• Teilvermaschung: nur wichtige Knoten bekommen redundante Wege, die Kosten bleiben überschaubar.\nMerke: Der Faktor ÷ 2 ist Pflicht, sonst wird jede Leitung doppelt gezählt.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerktopologien vertieft (AP2)",
+    "tipp": "Zeichne es klein auf, etwa mit vier Standorten, und zähle die Leitungen. Leite daraus die Formel für acht Standorte ab.",
     "wissenspunkt": {
       "id": "M03-topologien",
       "naehe": "kern"
@@ -3821,6 +3856,7 @@
     "erklaerungKurz": "Im Baum wirkt ein Ausfall nur auf den Ast darunter: Endgerät → ein Gerät, Etagen-Switch → eine Etage, Kern-Switch → das ganze Netz. Ohne zweite Verkabelung gibt es keinen Ersatzweg.",
     "erklaerungLang": "Die Wirkung eines Ausfalls hängt von der Ebene im Baum ab.\n• Patchkabel oder Endgerät: nur dieses Gerät.\n• Etagen-Switch: die 24 Arbeitsplätze dieser Etage; die anderen Etagen bleiben mit dem Kern-Switch und dem Server verbunden.\n• Kern-Switch (Wurzel): kein Weg zum Server, kein Weg zwischen den Etagen.\n• Ohne zweite Verkabelung gibt es keinen automatischen Ersatzweg.\n• Gegenmittel: zweiter Kern-Switch und redundante Uplinks.\nMerke: Je höher im Baum, desto größer der Schaden.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerktopologien vertieft (AP2)",
+    "tipp": "Zeichne den Baum, streiche je Aussage das genannte Teil und prüfe, welche Wege übrig bleiben.",
     "wissenspunkt": {
       "id": "M03-topologien",
       "naehe": "kern"
@@ -3856,6 +3892,7 @@
     "erklaerungKurz": "Der Hub macht aus dem physischen Stern logisch einen Bus (alle teilen sich ein Medium). Der Switch lässt die physische Topologie unverändert, leitet aber gezielt weiter.",
     "erklaerungLang": "Physische und logische Topologie sind zwei Sichten.\n• Physisch: Jeder Rechner hat ein eigenes Kabel zur Mitte – das ist ein Stern, vorher wie nachher.\n• Logisch (Hub): Jedes Signal geht an alle Ports, alle teilen sich ein Medium – wie ein Bus, daher die Kollisionen.\n• Logisch (Switch): Frames gehen anhand der MAC-Adresse nur an den Zielport.\n• Die Verkabelung muss für den Austausch nicht geändert werden.\nMerke: Der Hub ist physisch Stern, logisch Bus.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerktopologien vertieft (AP2)",
+    "tipp": "Trenne zwei Fragen: Was geschieht mit den Kabeln? Und wer bekommt die Daten eines Rechners vorher und nachher zu sehen?",
     "wissenspunkt": {
       "id": "M03-topologien",
       "naehe": "kern"
@@ -3899,6 +3936,7 @@
     "erklaerungKurz": "Primär = Gebäude untereinander (Standortverteiler, meist Glasfaser), sekundär = Etagen im Gebäude (Gebäudeverteiler), tertiär = Etage bis Arbeitsplatz (Etagenverteiler). Das Patchpanel ist passiv.",
     "erklaerungLang": "Die Gliederung geht von außen nach innen.\n• Primärbereich: Gelände, Gebäude untereinander, Standortverteiler, in der Regel Glasfaser.\n• Sekundärbereich: Steigbereich zwischen den Etagen, Gebäudeverteiler.\n• Tertiärbereich: vom Etagenverteiler zur Anschlussdose (TO) am Arbeitsplatz.\n• Das Patchpanel rangiert nur Kabel und ist passiv; aktiv ist erst der Switch.\nMerke: Primär ist das Größte, Tertiär das Kleinste.",
     "verweis": "Modul 03, Abschnitt 3.1 – Strukturierte Verkabelung",
+    "tipp": "Skizziere das Gelände mit allen Strecken und Verteilern und beschrifte sie. Prüfe danach auch jede Begründung.",
     "wissenspunkt": {
       "id": "M03-strukturierte-verkabelung",
       "naehe": "kern"
@@ -3935,6 +3973,7 @@
     "erklaerungKurz": "Schaden je Ausfall: 30 × 3 h × 45 EUR = 4.050 EUR; bei zwei Ausfällen 8.100 EUR im Jahr. Dagegen stehen einmalig 1.050 EUR für zweiten Switch und USV – der Switch ist der Single Point of Failure des Sterns.",
     "erklaerungLang": "Eine Maßnahme gegen einen Single Point of Failure wird mit dem Schaden verglichen.\n• Schaden je Ausfall: 30 Mitarbeiter × 3 Stunden × 45 EUR = 4.050 EUR.\n• Zwei Ausfälle im Jahr: 8.100 EUR.\n• Investition: 600 EUR + 450 EUR = 1.050 EUR einmalig.\n• Fachlich: Der zentrale Switch ist der Schwachpunkt des Sterns. Gegenmittel sind ein zweiter Switch (Redundanz) und eine USV für den Verteilerschrank.\n• Ein zweiter Router hilft nicht: Fällt der Router aus, arbeitet das LAN intern weiter; er ist nicht der Single Point of Failure im LAN.\nMerke: Erst den Schaden rechnen, dann die Redundanz begründen.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerktopologien vertieft (AP2)",
+    "tipp": "Berechne zuerst den Schaden eines Ausfalls: Wer kann alles nicht arbeiten? Prüfe dann, was die beiden Ausfälle ausgelöst hat.",
     "wissenspunkt": {
       "id": "M03-redundanz",
       "naehe": "kern"
@@ -3970,6 +4009,7 @@
     "erklaerungKurz": "Ein einfacher Ring ist nach einer Unterbrechung offen und trennt das Netz. Der Doppelring (zweiter Ring in Gegenrichtung) leitet den Verkehr an der Bruchstelle um.",
     "erklaerungLang": "Der Ring ist ausfallempfindlich, solange es nur einen Ring gibt.\n• Einfacher Ring: Die Daten laufen nur in eine Richtung; eine Unterbrechung trennt das Netz.\n• Doppelring: Ein zweiter Ring läuft in Gegenrichtung; an der Bruchstelle wird der Verkehr umgeleitet, alle Gebäude bleiben erreichbar.\n• Mesh bietet mehrere Wege, der Ring nicht von selbst.\n• Beim Bus legt ein Kabelbruch das ganze Segment lahm.\nMerke: Ring + Kabelbruch = Doppelring als Gegenmittel.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerktopologien vertieft (AP2)",
+    "tipp": "Zeichne den Ring mit Pfeilen in Laufrichtung und trenne die Leitung B–C. Verfolge dann ein Paket von A nach D.",
     "wissenspunkt": {
       "id": "M03-topologien",
       "naehe": "kern"
@@ -4005,6 +4045,7 @@
     "erklaerungKurz": "Von unten nach oben: LED (Schicht 1), IP-Konfiguration und ping (Schicht 3) sind in Ordnung, Port 80 klappt. Nur der TCP-Port 443 ist nicht erreichbar – Ursache auf Schicht 4 (z. B. gesperrter oder nicht geöffneter Port).",
     "erklaerungLang": "Die Fehlersuche folgt dem Schichtenmodell von unten nach oben.\n• Schicht 1: Die Link-LED leuchtet, das Kabel ist in Ordnung.\n• Schicht 3: Die IP-Konfiguration stimmt, ping auf Gateway und Server wird beantwortet.\n• Schicht 4: TCP mit Port 80 funktioniert, nur Port 443 (HTTPS) kommt nicht zustande – der Port ist gesperrt oder der Dienst lauscht dort nicht.\n• Schicht 6 (TLS) käme erst danach: Ein Zertifikatsfehler setzt voraus, dass die Verbindung steht.\nMerke: Die unterste Schicht, die nicht mehr funktioniert, grenzt den Fehler ein.",
     "verweis": "Modul 03, Abschnitt 3.2 – OSI-Modell und Fehlereingrenzung",
+    "tipp": "Gehe von unten nach oben: Welche Beobachtung zeigt, dass eine Schicht arbeitet? Wo reißt die Reihe ab?",
     "wissenspunkt": {
       "id": "M03-fehlersuche-schichten",
       "naehe": "kern"
@@ -4048,6 +4089,7 @@
     "erklaerungKurz": "Switch: Schicht 2 (Frame, MAC). Router: Schicht 3 (Paket, IP). Der Port steht im Segment (Schicht 4). Kapselung von außen nach innen: Frame → Paket → Segment → Nutzdaten.",
     "erklaerungLang": "Jedes Gerät wertet nur die Schichten aus, auf denen es arbeitet.\n• Switch (Schicht 2): liest den Ethernet-Frame und entscheidet nach der Ziel-MAC-Adresse.\n• Router (Schicht 3): liest das IP-Paket und entscheidet nach der Ziel-IP-Adresse; für das andere Netz entsteht ein neuer Frame mit neuen MAC-Adressen.\n• Die Portnummer gehört zum TCP-Segment (Schicht 4) und wird für die Weiterleitung nicht gebraucht.\n• Kapselung: von außen nach innen Ethernet-Frame, IP-Paket, TCP-Segment, Nutzdaten.\nMerke: Switch = MAC, Router = IP, Port = Dienst auf dem Zielrechner.",
     "verweis": "Modul 03, Abschnitt 3.2 – Kapselung im OSI- und TCP/IP-Modell",
+    "tipp": "Frage bei jedem Gerät: Welche Adresse liest es, und was packt es dafür aus? Zeichne die Verpackung der Daten dazu.",
     "wissenspunkt": {
       "id": "M03-protokollablauf",
       "naehe": "kern"
@@ -4092,6 +4134,7 @@
     "erklaerungKurz": "Kabel/LED = Schicht 1, MAC-Adresse = 2, IP-Konfiguration/Gateway = 3, TCP-Verbindung/Port = 4, TLS/Verschlüsselung = 6.",
     "erklaerungLang": "Jede Beobachtung zeigt auf die Schicht, deren Aufgabe gestört ist.\n• Schicht 1 überträgt Signale über Kabel und Funk – keine LED, kein Signal.\n• Schicht 2 adressiert mit MAC-Adressen im lokalen Netz.\n• Schicht 3 adressiert mit IP-Adressen und leitet zwischen Netzen weiter (Subnetzmaske, Gateway).\n• Schicht 4 baut mit TCP die Verbindung auf und unterscheidet Dienste über Portnummern.\n• Schicht 6 verantwortet Darstellung und Verschlüsselung (TLS).\nMerke: Von unten nach oben prüfen – die unterste gestörte Schicht ist der Fehlerort.",
     "verweis": "Modul 03, Abschnitt 3.2 – OSI-Modell und Fehlereingrenzung",
+    "tipp": "Gehe das OSI-Modell von unten durch und nenne je Schicht ihre Aufgabe. Ordne dann jede Ursache der Aufgabe zu, die sie stört.",
     "wissenspunkt": {
       "id": "M03-fehlersuche-schichten",
       "naehe": "kern"
