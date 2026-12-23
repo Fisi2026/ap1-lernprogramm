@@ -443,3 +443,18 @@ M04-235	bestaetigt	Z010: Kein Marktprogramm und zwölf Monate Zeit sprechen für
 M04-236	bestaetigt	Z010: Jedes Problem passt zu genau einem Kriterium nach Kurs 4.3, Mehrsprachigkeit bleibt übrig.
 M04-237	bestaetigt	Z010: Nur Schnittstelle und Updatezusage prüfen Abgleich und zehn Jahre sichere Nutzung.
 M04-238	bestaetigt	Z010: Drei Nennungen zu je 2 Punkten ergeben 6; auch Datenschutz, Support und Bedienung erreichen 6 von 6.
+M04-802	bestaetigt	Z012: Teilung, zwei parallele Aktionen, Synchronisation, Einweisung, Ende; Musterantwort erreicht im Bewerter 7,5 von 7,5 Punkten.
+M04-803	bestaetigt	Z012: Raute mit [richtig]/[falsch], Fehlerweg zurück zur Zusammenführung; Musterantwort erreicht 6 von 6 Punkten.
+M04-804	bestaetigt	Z012: Komposition mit 1..* bei Position und 1 bei Rechnung, Assoziation 1 zu 0..*; Löschen mit dem Ganzen passt dazu.
+M04-805	bestaetigt	Z012: Durchgespielt mit −5, −2, −9: korrigierter Code gibt −2 aus; w[n - 1] als Startwert ist ebenfalls richtig.
+M04-806	bestaetigt	Z012: 600 · 0,1 = 60, Endbetrag 540 €; „ab 500 €“ verlangt >=, der alte Code ergäbe 6.000 € Rabatt.
+M04-807	bestaetigt	Z012: Durchgespielt, Lösung stimmt; Bewerter prüft die Stelle der Zeile nicht, steht in fuer_c.md
+M04-808	bestaetigt	Z012: 42 / 2 = 21 nachgerechnet, Lösung stimmt; Bewerter prüft die Stelle nicht, steht in fuer_c.md
+M04-809	bestaetigt	Z012: Durchgespielt: ohne Treffer endet i bei 3 mit −1, Treffer an Stelle 1 gibt 1; nr[n] gibt es nicht.
+M04-913	bestaetigt	Z012: route print, netstat -an und ipconfig /flushdns stimmen mit der Kurstabelle in 4.5 überein; Schalterfolge ist egal.
+M04-914	bestaetigt	Z012: ip a, ping -c 4 und ip r sind richtig; ping ohne Anzahl oder mit -n 4 lehnt der Bewerter zu Recht ab.
+M04-976	bestaetigt	Z012: nslookup, netstat -an und arp -a lösen die drei Aufgaben; alle drei stehen in der Kurstabelle 4.5.
+M04-977	bestaetigt	Z012: Befehle richtig; Bewerter unterscheidet -a und -A nicht, steht in fuer_c.md
+M04-979	bestaetigt	Z012: sfc /scannow, chkdsk c: /f und gpupdate /force sind richtig; /r schließt /f ein und wird zu Recht angenommen.
+M04-980	bestaetigt	Z012: ip a, ip r und ping -c 4 sind richtig; „ping 8.8.8.8 -c 4“ wird ebenfalls angenommen.
+M04-981	bestaetigt	Z012: ss mit t, u, l, p, n in jeder Reihenfolge angenommen, ohne -p abgelehnt; traceroute und dig sind richtig.
