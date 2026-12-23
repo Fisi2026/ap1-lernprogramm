@@ -681,7 +681,6 @@ M07-221	bestaetigt	Z072: Lösung stimmt, Tipp nennt den Weg und nicht die Lösun
 M07-222	bestaetigt	Z072: Lösung stimmt, Tipp nennt den Weg und nicht die Lösung
 01_Projektmanagement_und_Arbeitsorganisation.md	bestaetigt	Z075: Alle geänderten Stellen fachlich richtig; Netzplan 10 Tage, Abweichung 11,0 %
 kurz_01.md	bestaetigt	Z075: Stimmt mit Kurs 01 überein; 7,5 % und −4 % richtig
-
 FALL-06c	bestaetigt	Z020: Schulung, Testfälle, Planung verhüten, Funktionstest prüft; Nacharbeit und Gutschrift sind Fehlerkosten
 FALL-06e	bestaetigt	Z020: Ursache beheben und Checkliste verbindlich machen ist KVP; die drei anderen Wege eindeutig nicht
 FALL-07a	bestaetigt	Z020: Installation schuldet Erfolg (§ 631 BGB), Betreuung nach Stunden nur Tätigkeit (§ 611 BGB)
@@ -697,3 +696,18 @@ FALL-09d	bestaetigt	Z020: Vier Punkte sauber, kurze Namen und fehlende Dokumenta
 M01-001	bestaetigt	Z020: Zeitlich begrenzt, einmalig, Ziel und Ressourcen; Komplexität richtig als nicht in der Norm benannt
 M01-002	bestaetigt	Z020: 3 + 4 + 2 + 1 = 10 Tage, B hat 1 Tag Puffer; Bild und Tipp passen
 M01-003	bestaetigt	Z020: GP = SAZ − FAZ, GP 0 liegt auf dem kritischen Weg; je Lücke nur eine Antwort richtig
+M01-120	bestaetigt	Z022: Ein Nutzer betroffen, Ausweichdrucker da: Dringlichkeit mittel, Auswirkung niedrig, Priorität niedrig
+M01-201	bestaetigt	Z022: Nur ein Satz hat Wert, Messung und Datum; 1 % von 8.760 h = 87,6 h
+M01-205	bestaetigt	Z022: Reihenfolge zeigt Netzplan oder Gantt; Gliederung, Kosten und Verantwortung gehören zum PSP
+M01-206	bestaetigt	Z022: Zeit waagerecht, Vorgänge senkrecht, Balkenlänge = Dauer; je Lücke eindeutig
+M01-207	bestaetigt	Z022: Unklare, wechselnde Anforderungen sprechen für Scrum; drei andere Modelle richtig abgegrenzt
+M01-210	bestaetigt	Z022: 360° aus mehreren Richtungen, zuhören, selbst entscheiden; drei falsche Aussagen eindeutig
+M01-215	bestaetigt	Z022: Unterste Ebene mit Ergebnis, Verantwortung, Termin, Aufwand; Reihenfolge gehört in den Netzplan
+M01-217	bestaetigt	Z022: Parallel = Risiko, Personal = Kosten, Umfang nur mit Auftraggeber; je Lücke eindeutig
+M01-400	bestaetigt	Z022: Ziel, Termin, Budget, Einmaligkeit stehen im Text, nur die Projektorganisation fehlt
+M01-401	bestaetigt	Z022: Vier Merkmale richtig, unbegrenzt und „einfach, eine Person“ eindeutig falsch
+M01-431	bestaetigt	Z022: Anforderung, Entwurf, Umsetzung, Test, Betrieb: einzig mögliche Reihenfolge
+M01-461	bestaetigt	Z022: Einmalig, zeitlich begrenzt, eindeutig; je Lücke nur eine Antwort möglich
+M01-481	bestaetigt	Z022: Balken nachgerechnet: Tag 6 bis 15 = 10 Tage; 5, 15 und 20 Tage sind die erklärten Fehler
+M01-482	bestaetigt	Z022: Balken nachgerechnet: Tag 11 bis 15; alle genannten Überlappungen stimmen
+M01-483	bestaetigt	Z022: Balken nachgerechnet: nur Software-Paketierung (Tag 7 bis 14) deckt Tag 9 bis 12
