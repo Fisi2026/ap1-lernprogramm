@@ -776,7 +776,7 @@
     "gebiet": "A3",
     "typ": "erklaeren",
     "schwierigkeit": 1,
-    "frage": "Erkläre den Begriff: Zwei-Faktor-Authentifizierung (2FA)",
+    "frage": "Erkläre den Begriff: Zwei-Faktor-Authentifizierung (2FA). Nenne dabei die drei üblichen Faktorkategorien und den Nutzen.",
     "musterloesung": "Zwei-Faktor-Authentifizierung (2FA) ist ein Authentifizierungsverfahren, das zwei unterschiedliche Faktoren kombiniert, um die Identität zu prüfen. Die gängigen Faktoren sind: Wissen (z. B. Passwort), Besitz (z. B. Smartphone, Hardware-Token) und Biometrie (z. B. Fingerabdruck). Ein praktisches Beispiel: Der Nutzer gibt sein Passwort ein (Faktor 1: Wissen) und erhält dann einen SMS-Code auf sein Smartphone (Faktor 2: Besitz), den er eingeben muss. Dadurch wird das Risiko deutlich minimiert: Selbst wenn das Passwort gehackt wird, kann der Angreifer ohne das Smartphone nicht eindringen.",
     "punkteliste": {
       "punkte": [
@@ -862,7 +862,9 @@
               "was man besitzt",
               "Einmalcode",
               "Bankkarte",
-              "Gerät bestätigen"
+              "Gerät bestätigen",
+              "YubiKey",
+              "Hardwareschlüssel"
             ]
           ]
         },
@@ -887,7 +889,9 @@
               "was man ist",
               "etwas ist",
               "Stimme",
-              "Gesichtsscan"
+              "Gesichtsscan",
+              "Inhärenz",
+              "Netzhaut"
             ]
           ]
         },
@@ -924,7 +928,9 @@
               "Passwort allein reicht",
               "Passwort allein nützt",
               "nützt nichts",
-              "bringt nichts"
+              "bringt nichts",
+              "Passwortdiebstahl",
+              "Kontoübernahme"
             ]
           ]
         }

@@ -986,9 +986,9 @@
     "gebiet": "B3",
     "typ": "freitext",
     "schwierigkeit": 3,
-    "frage": "Welche Regelungen gelten für Überstunden bei Auszubildenden in der Wedeler Elektrotechnik GmbH? Wie müssen Überstunden vergütet oder ausgeglichen werden? Gehe auch auf Auszubildende unter 18 Jahren ein.",
+    "frage": "Wann sind Überstunden bei Auszubildenden der Wedeler Elektrotechnik GmbH überhaupt zulässig? Wie müssen sie vergütet oder ausgeglichen werden? Gehe auch auf Auszubildende unter 18 Jahren ein.",
     "musterloesung": "Überstunden bei Auszubildenden sind unüblich und grundsätzlich nur im Ausnahmefall zulässig, wenn sie dem Ausbildungszweck dienen. Wenn Überstunden anfallen, muss eine Vergütung oder ein Freizeitausgleich stattfinden nach § 17 Abs. 7 BBiG. Dies bedeutet: (1) Besondere Vergütung — der Azubi erhält zusätzliches Entgelt für die Stunden über die reguläre Ausbildungszeit hinaus, ODER (2) Freizeitausgleich — dem Auszubildenden werden entsprechende freie Tage eingeräumt. Bei Jugendlichen unter 18 Jahren greifen zusätzlich die Grenzen des JArbSchG: max. 8 h täglich, 40 h wöchentlich. Überstunden über diese Grenzen sind unzulässig; nur Mehrarbeit in Notfällen ist erlaubt und innerhalb der folgenden drei Wochen auszugleichen (§ 21 JArbSchG).",
-    "erklaerungKurz": "BBiG § 17 Abs. 7: Überstunden nur im Ausnahmefall. Vergütung oder Freizeitausgleich obligatorisch. Jugendliche: JArbSchG-Grenzen bindend.",
+    "erklaerungKurz": "Überstunden nur im Ausnahmefall. Vergütung oder Freizeitausgleich ist Pflicht (§ 17 Abs. 7 BBiG). Jugendliche: JArbSchG-Grenzen bindend.",
     "erklaerungLang": "Überstunden von Auszubildenden müssen besonders vergütet oder durch Freizeit ausgeglichen werden.\n• Grundprinzip: Überstunden dürfen nur anfallen, wenn sie dem Ausbildungszweck dienen und die Ausbildungsqualität nicht gefährdet wird – ein Azubi ist keine preiswerte Fachkraft.\n• Vergütung (§ 17 Abs. 7 BBiG): Mehrarbeit ist entweder besonders zu vergüten oder durch Freizeit auszugleichen – einen festen Zuschlagssatz nennt das Gesetz nicht (BBiG = Berufsbildungsgesetz).\n• Eine reine Pflicht zu Überstunden ohne Ausgleich verstößt gegen das Gesetz.\n• Schutz Jugendlicher (JArbSchG): Für Azubis unter 18 Jahren gelten die Grenzen von max. 8 h täglich und 40 h wöchentlich. Mehrarbeit ist nur in Notfällen zulässig und innerhalb der folgenden drei Wochen auszugleichen (§ 21 JArbSchG = Jugendarbeitsschutzgesetz).\nMerke: Im Beispiel Wedeler Elektrotechnik gilt: Bleibt ein Azubi wegen dringender Kundenaufträge 2 Stunden länger, müssen diese 2 Stunden besonders vergütet oder durch 2 Stunden Freizeit ausgeglichen werden.",
     "verweis": "Modul 08, Abschnitt 8.2 – Überstunden und Mehrarbeit (BBiG § 17 Abs. 7; JArbSchG §§ 8, 21)",
     "tipp": "Drei Fragen: Wann sind Überstunden überhaupt erlaubt, was bekommt man dafür, und welches Gesetz gilt zusätzlich für Minderjährige?",
@@ -1022,7 +1022,8 @@
           "muss er nicht",
           "müssen sie nicht",
           "müssen eigentlich",
-          "freiwillig"
+          "Einzelfall",
+          "Einzelfällen"
         ],
         [
           "besondere Vergütung",
@@ -1048,7 +1049,9 @@
           "Überstundenausgleich",
           "Zeitausgleich",
           "mit Ausgleich",
-          "als Ausgleich"
+          "als Ausgleich",
+          "entlohnen",
+          "mehr Lohn"
         ],
         [
           "§ 8 JArbSchG",

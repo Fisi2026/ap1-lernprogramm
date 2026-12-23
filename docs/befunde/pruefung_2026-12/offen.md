@@ -164,3 +164,16 @@
 - Z301, M01-111 (Chatbot): Drei Chancen und eine Grenze bekommen volle Punkte, „Kosten sparen“ und „hoher Pflegeaufwand“ bekommen keine. Bekannte Grenze: Die App zählt Nennungen, nicht die Seite. Ein eigener Kernpunkt „Kosten“ wäre die vierte Chance und ließe vier Chancen ohne Grenze voll zählen.
 - Z301, M01-996 (Projektmerkmale): „Risiko“ zählt jetzt als Merkmal. Beleg angenommen, im Kurs 1.1 stehen nur Komplexität und eigene Organisation.
 - Z301, bekannte Grenzen: M01-007 (Text der Frage bringt 0,75, weil sie alle Maßnahmentypen nennt), M01-012, M01-013, M01-106 und M01-996 (falsche Aussage mit richtigen Fachwörtern bekommt 0,5 bis 0,67).
+- entschieden: M01-702 – Textstelle nach Empfehlung berichtigt (Z318, Nutzer 23.12.2026).
+- entschieden: M03-010 – Textstelle nach Empfehlung berichtigt (Z318, Nutzer 23.12.2026).
+- entschieden: M03-085 – Textstelle nach Empfehlung berichtigt (Z318, Nutzer 23.12.2026).
+- entschieden: M03-086 – Textstelle nach Empfehlung berichtigt (Z318, Nutzer 23.12.2026).
+- entschieden: M07-002 – Textstelle nach Empfehlung berichtigt (Z318, Nutzer 23.12.2026).
+- entschieden: M07-536 – Textstelle nach Empfehlung berichtigt (Z318, Nutzer 23.12.2026).
+- entschieden: M07-604 – Textstelle nach Empfehlung berichtigt (Z318, Nutzer 23.12.2026).
+- entschieden: M01-985 – Textstelle nach Empfehlung berichtigt (Z318, Nutzer 23.12.2026).
+- entschieden: M02-202 – Frage ergänzt, Kernpunkt bleibt (Z318, Nutzer 23.12.2026).
+- entschieden: M03-115 – Frage ergänzt, Kernpunkt bleibt (Z318, Nutzer 23.12.2026).
+- entschieden: M04-212 – Frage ergänzt, Kernpunkt bleibt (Z318, Nutzer 23.12.2026).
+- entschieden: M06-016 – Frage ergänzt, Kernpunkt bleibt (Z318, Nutzer 23.12.2026).
+- entschieden: M08-111 – Frage ergänzt, Kernpunkt bleibt (Z318, Nutzer 23.12.2026).

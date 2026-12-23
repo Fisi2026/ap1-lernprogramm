@@ -2555,7 +2555,7 @@
     "gebiet": "A1",
     "typ": "erklaeren",
     "schwierigkeit": 1,
-    "frage": "Erkläre den Begriff: Direktvertrieb",
+    "frage": "Erkläre den Begriff: Direktvertrieb. Nenne auch ein Beispiel, einen Vorteil und einen Nachteil.",
     "musterloesung": "Direktvertrieb ist ein Vertriebskanal, bei dem der Hersteller oder Produzent seine Produkte oder Dienstleistungen DIREKT an den Endkunden verkauft, ohne Zwischenhändler (Distributoren, Einzelhandelsketten, Systemintegratoren). Der Kontakt zwischen Hersteller und Kunde ist unmittelbar. Beispiele für Direktvertrieb: (1) Hersteller-eigene Website mit E-Commerce (z. B. Dell.com, Microsoft Store), (2) Unternehmenseigene Vertriebsteams im Außendienst, die Geschäftskunden vor Ort besuchen, (3) Showrooms und Flagship Stores von Herstellern. Vorteile des Direktvertriebs: (a) Höhere Gewinnmarge — keine Intermediär-Provisionen; (b) Direkter Kundenkontakt — unmittelbares Feedback und Anforderungsverständnis; (c) Vollständige Kontrolle über Produktpräsentation und Kundenerlebnis; (d) Schnellere Marktreaktion auf Nachfrageänderungen. Nachteile: (a) Höhere Vertriebskosten — Aufbau von Verkaufsteams und IT-Infrastruktur; (b) Begrenzte geografische Abdeckung — nicht alle Regionen erreichbar; (c) Schwierigkeit bei Massenprodukten mit großer Vertriebsbreite. Im IT-Kontext: Microsoft verkauft Office-Lizenzen teilweise direkt über microsoft.com, hat aber auch Distributoren und Systemintegratoren, um Marktabdeckung zu sichern.",
     "punkteliste": {
       "punkte": [
@@ -2596,15 +2596,11 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Zwischenhändler",
               "ohne Zwischenhändler",
               "ohne Händler",
               "kein Händler",
-              "Distributor",
-              "Vermittler",
               "ohne Zwischenhandel",
               "kein Zwischenhandel",
-              "Zwischenhandel",
               "ohne dass ein Laden",
               "kein Laden",
               "kein Geschäft dazwischen",
@@ -2628,7 +2624,18 @@
               "Zwischenstation",
               "Händler umgangen",
               "Händler übersprungen",
-              "ohne Umwege"
+              "ohne Umwege",
+              "ohne einen Zwischenhändler",
+              "ohne den Zwischenhändler",
+              "ohne den Zwischenhandel",
+              "keine Zwischenhändler",
+              "keinen Zwischenhändler",
+              "Zwischenhändler entfallen",
+              "Zwischenhändler fallen weg",
+              "Zwischenhändler wegfallen",
+              "spart Zwischenhändler",
+              "spart Zwischenhandel",
+              "Zwischenhandel umgangen"
             ]
           ]
         },
@@ -2667,7 +2674,13 @@
               "Outlet",
               "Verkaufsstelle",
               "Webseite",
-              "E-Commerce"
+              "E-Commerce",
+              "Hofladen",
+              "Wochenmarkt",
+              "ab Hof",
+              "Vertreterbesuch",
+              "Internetversand",
+              "Teleshopping"
             ]
           ]
         },
@@ -2707,7 +2720,10 @@
               "persönliche Beratung",
               "kein anderer mitverdient",
               "kennt Kunden",
-              "Kunden gut kennen"
+              "Kunden gut kennen",
+              "Handelsspanne",
+              "Kundendaten",
+              "Unabhängigkeit vom Handel"
             ]
           ]
         },
@@ -2741,7 +2757,11 @@
               "selbst um alles kümmern",
               "alles selbst machen",
               "mehr Arbeit",
-              "nicht alle"
+              "nicht alle",
+              "Personalbedarf",
+              "eigene Logistik",
+              "kleiner Kundenkreis",
+              "Absatzrisiko"
             ]
           ]
         }

@@ -6861,7 +6861,7 @@
         "quadrant": 0
       },
       {
-        "text": "Der einzige Fachadministrator für das Warenwirtschaftssystem hat in der Einführungswoche Urlaub beantragt und keine Vertretung eingearbeitet; ohne ihn kann keine Buchung korrigiert werden.",
+        "text": "Der einzige Fachadministrator für das Warenwirtschaftssystem hat in der Einführungswoche bereits genehmigten Urlaub und keine Vertretung eingearbeitet; ohne ihn kann keine Buchung korrigiert werden.",
         "quadrant": 1
       },
       {
@@ -6873,8 +6873,8 @@
         "quadrant": 3
       }
     ],
-    "erklaerungKurz": "Ein Fall in 2.000 Betriebsjahren bei sechs Wochen Stillstand gehört oben links: übertragen. Ein beantragter Urlaub ohne Vertretung ist dagegen so gut wie sicher – und projektkritisch: vermeiden.",
-    "erklaerungLang": "Aus nackten Angaben wird eine Risiko-Einstufung abgeleitet.\n• „Ein Fall in 2.000 Betriebsjahren“ (sehr geringe Wahrscheinlichkeit) + „sechs Wochen Stillstand“ (sehr hoher Schaden) → ÜBERTRAGEN (Versicherung).\n• Urlaub des einzigen Fachadministrators, bereits beantragt (Wahrscheinlichkeit praktisch 1, ohne ihn steht die Einführung) → VERMEIDEN (Urlaub in der Einführungswoche verschieben; eine Vertretung einzuarbeiten wäre Vermindern).\n• Geräteausfall alle zwei Jahre bei zwei Ersatzgeräten (kostet nichts Nennenswertes) → AKZEPTIEREN.\n• 60 Tippfehler, sicher auftretend, je zwei Minuten → VERMINDERN (Importlauf mit Prüfregeln statt manueller Erfassung).\nMerke: Vermeiden = Ursache beseitigen, Vermindern = Eintritt/Schaden verkleinern, Übertragen = finanzielle Folgen abgeben, Akzeptieren = Risiko bewusst tragen.",
+    "erklaerungKurz": "Ein Fall in 2.000 Betriebsjahren bei sechs Wochen Stillstand gehört oben links: übertragen. Ein genehmigter Urlaub ohne Vertretung ist dagegen so gut wie sicher – und projektkritisch: vermeiden.",
+    "erklaerungLang": "Aus nackten Angaben wird eine Risiko-Einstufung abgeleitet.\n• „Ein Fall in 2.000 Betriebsjahren“ (sehr geringe Wahrscheinlichkeit) + „sechs Wochen Stillstand“ (sehr hoher Schaden) → ÜBERTRAGEN (Versicherung).\n• Urlaub des einzigen Fachadministrators, bereits genehmigt (Wahrscheinlichkeit praktisch 1, ohne ihn steht die Einführung) → VERMEIDEN (die Einführung in eine andere Woche legen; eine Vertretung einzuarbeiten wäre Vermindern).\n• Geräteausfall alle zwei Jahre bei zwei Ersatzgeräten (kostet nichts Nennenswertes) → AKZEPTIEREN.\n• 60 Tippfehler, sicher auftretend, je zwei Minuten → VERMINDERN (Importlauf mit Prüfregeln statt manueller Erfassung).\nMerke: Vermeiden = Ursache beseitigen, Vermindern = Eintritt/Schaden verkleinern, Übertragen = finanzielle Folgen abgeben, Akzeptieren = Risiko bewusst tragen.",
     "verweis": "Modul 01, Abschnitt 1.2 – Risikoanalyse & Risikostrategien",
     "tipp": "Suche in jedem Text zwei Angaben: Wie wahrscheinlich ist der Fall? Wie schlimm wäre er für das Projekt?"
   },
@@ -8705,7 +8705,7 @@
     "gebiet": "A5",
     "typ": "gantt",
     "schwierigkeit": 4,
-    "frage": "Ein Serverraum wird neu eingerichtet. Nach der Planung können Stromversorgung und Verkabelung gleichzeitig beginnen. Die Server werden erst eingebaut, wenn beides fertig ist; danach folgt der Funktionstest. Kreuze zu jedem Vorgang die direkten Vorgänger an und trage Start- und Endtag ein (Tag 1 = Projektbeginn).",
+    "frage": "Ein Serverraum wird neu eingerichtet. Nach der Planung können Stromversorgung und Verkabelung gleichzeitig beginnen. Die Server werden erst eingebaut, wenn beides fertig ist; danach folgt der Funktionstest. Kreuze zu jedem Vorgang die direkten Vorgänger an und trage Start- und Endtag ein (Tag 1 = Projektbeginn, ein Vorgang beginnt am Tag nach dem Ende seiner Vorgänger).",
     "zeitachse": {
       "von": 1,
       "bis": 12,

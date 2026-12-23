@@ -65,7 +65,7 @@
       "Ein Servicevertrag mit SLA braucht messbare Kennzahlen wie Verfügbarkeit oder Reaktionszeit, nicht Beratung.",
       "Ein Lizenzvertrag ist für Nutzungsrechte an Software oder immateriellen Gütern, nicht für Beratungsdienstleistungen."
     ],
-    "erklaerungKurz": "Dies ist ein Dienstvertrag. Der Consultant schuldet nur die Durchführung der Beratung (Tätigkeit/Bemühen), nicht einen konkreten Erfolg. Die Qualität wird subjektiv beurteilt.",
+    "erklaerungKurz": "Dies ist ein Dienstvertrag. Der Consultant schuldet nur die Durchführung der Beratung (Tätigkeit/Bemühen), nicht einen konkreten Erfolg. Geschuldet ist sorgfältige Arbeit.",
     "erklaerungLang": "Beim Dienstvertrag schuldet der Dienstleister eine Tätigkeit oder ein Bemühen, keinen garantierten Erfolg.\n• Der IT-Consultant führt 20 Stunden pro Monat Beratung durch (IT = Informationstechnik).\n• Ob die Beratung zu besseren Infrastruktur-Entscheidungen führt, ist nicht Gegenstand der Haftung.\n• Es gibt keine Gewährleistung wie beim Werkvertrag.\n• Es gibt auch keine zwingende Abnahme.\nMerke: Dienstvertrag = Bemühen geschuldet, kein Erfolg.",
     "verweis": "Modul 07, Abschnitt 7.1 – Dienstvertrag: Bemühen, nicht Erfolg"
   },
@@ -9223,7 +9223,7 @@
     "gebiet": "A5",
     "typ": "rechenassistent",
     "schwierigkeit": 3,
-    "frage": "Ein Cloud-Service-Provider verspricht eine Verfügbarkeit von {100-ausfallH/100|2} % pro Jahr (SLA-Garantie). Berechne die maximal zulässige Ausfallzeit in Stunden pro Jahr (Rechnung mit 365 Tagen × 24 Stunden).",
+    "frage": "Ein Cloud-Service-Provider verspricht eine Verfügbarkeit von {100-ausfallH/100|2} % pro Jahr (SLA-Garantie). Berechne die maximal zulässige Ausfallzeit pro Jahr in Stunden und in Minuten (Rechnung mit 365 Tagen × 24 Stunden).",
     "schritte": [
       {
         "text": "Berechne die Gesamtstundenzahl pro Jahr (365 Tage × 24 Stunden).",
@@ -9526,7 +9526,7 @@
     "gebiet": "A5",
     "typ": "freitext",
     "schwierigkeit": 4,
-    "frage": "Nach einem erfolgreichen 3-Monats-Projekt (Migration von 50 Arbeitsplätzen auf Windows 11) bieten Sie dem Kunden einen Wartungsvertrag an. Beschreiben Sie, welche Leistungen dieser Vertrag enthalten sollte und welche wirtschaftlichen Vorteile er für Ihr Unternehmen hat.",
+    "frage": "Nach einem erfolgreichen 3-Monats-Projekt (Migration von 50 Arbeitsplätzen auf Windows 11) bieten Sie dem Kunden einen Wartungsvertrag an. Beschreiben Sie vier Leistungen, die dieser Vertrag enthalten sollte, und drei wirtschaftliche Vorteile für Ihr Unternehmen.",
     "musterloesung": "Leistungen: (1) Laufende Sicherheits-Updates: Monatliche Patches, Treiber-Updates, regelmäßige Vulnerability-Scans. (2) Benutzer-Support und Monitoring: Helpdesk (Mo-Fr 8-17:00) für Anfragen, Probleme, Schulung neuer User; Überwachung der Systeme mit Notfall-Support. (3) Präventive Wartung: quartalsweise Kontrollen vor Ort (Hardware-Zustand, Festplattenbelegung, Backup-Funktion). (4) Hardware-Erneuerung: Budget für Austausch ausgefallener Komponenten (z. B. RAM, HDD). (5) Dokumentation: Aktualisierung der IT-Bestandsliste und Sicherheitsdokumentation. Wirtschaftliche Vorteile: (1) Planbare Einnahmen: Monatlich 2.000–3.000 € (z. B. 50 mal 40–60 €/Monat/PC). (2) Customer Lifetime Value: Wartung über 5 Jahre = 120.000–180.000 € Zusatzerlös. (3) Langzeitbindung: Kunde ist durch Wartung gebunden, Up- und Cross-Selling fallen leichter. (4) Fehler-Minimierung: Präventive Wartung reduziert teure Notfall-Einsätze. (5) Ressourcen-Effizienz: Geplante Arbeit vs. ad-hoc Support ist planbar und kosteneffizient.",
     "punkteliste": {
       "punkte": [
@@ -9563,7 +9563,11 @@
               "Anwenderbetreuung",
               "Fragen der Mitarbeiter",
               "Entstörung",
-              "Ticketsystem"
+              "Ticketsystem",
+              "Anwenderschulung",
+              "Schulung Mitarbeiter",
+              "Anwender schulen",
+              "Schulungen"
             ]
           ]
         },
@@ -9657,7 +9661,8 @@
               "reparieren",
               "repariert",
               "Inventar",
-              "Inventarliste"
+              "Inventarliste",
+              "Leihgeräte"
             ]
           ]
         },
@@ -9695,7 +9700,10 @@
               "planbares Geld",
               "wiederkehrender",
               "verdient dauerhaft",
-              "verdienen dauerhaft"
+              "verdienen dauerhaft",
+              "Cashflow",
+              "monatliche Pauschale",
+              "Liquidität"
             ]
           ]
         },
@@ -9744,7 +9752,9 @@
               "Konkurrenz wechselt",
               "nicht zur Konkurrenz",
               "Konkurrenz schwerer",
-              "Konkurrenz kommt"
+              "Konkurrenz kommt",
+              "Anschlussprojekte",
+              "Upselling"
             ]
           ]
         },

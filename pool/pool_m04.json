@@ -5524,7 +5524,7 @@
     "gebiet": "A3",
     "typ": "erklaeren",
     "schwierigkeit": 3,
-    "frage": "Erklären Sie den Unterschied zwischen Aggregation und Komposition im UML-Klassendiagramm und nennen Sie je ein Beispiel.",
+    "frage": "Erklären Sie Aggregation und Komposition im UML-Klassendiagramm: Was haben beide gemeinsam, worin unterscheiden sie sich, und wie werden sie gezeichnet? Nennen Sie je ein Beispiel.",
     "musterloesung": "Beides sind Teil-Ganzes-Beziehungen, die sich in der Stärke der Abhängigkeit unterscheiden. Die Aggregation wird mit einer leeren Raute am Ende des Ganzen gezeichnet: Der Teil existiert unabhängig weiter, wenn das Ganze wegfällt (Beispiel: Team ◇ Spieler – der Spieler bleibt, wenn das Team aufgelöst wird). Die Komposition wird mit einer ausgefüllten Raute gezeichnet und beschreibt eine starke Abhängigkeit: Der Teil wird mit dem Ganzen zerstört (Beispiel: Haus ◆ Zimmer – ohne Haus kein Zimmer). Die Raute steht in beiden Fällen am Ende des Ganzen.",
     "punkteliste": {
       "punkte": [
@@ -5581,7 +5581,9 @@
               "nicht ausgefüllt",
               "nicht ausgemalt",
               "nicht gefüllt",
-              "ohne Füllung"
+              "ohne Füllung",
+              "Raute innen weiß",
+              "weißes Karo"
             ],
             [
               "unabhängig",
@@ -5614,7 +5616,9 @@
               "bleibt übrig",
               "bleibt erhalten",
               "bleibt bestehen",
-              "existieren selbstständig"
+              "existieren selbstständig",
+              "keine Existenzabhängigkeit",
+              "weiterverwendet"
             ]
           ]
         },
@@ -5709,7 +5713,11 @@
               "geht mit kaputt",
               "geht mit verloren",
               "wird mit entfernt",
-              "mit entfernt"
+              "mit entfernt",
+              "Lebensdauer",
+              "ohne Ganzes kein Teil",
+              "ohne Ganzes nicht existieren",
+              "vernichtet"
             ]
           ]
         },

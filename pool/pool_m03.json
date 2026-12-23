@@ -385,7 +385,7 @@
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Die Sonnleitner Krankenkasse KdöR richtet 12 neue Bildschirmarbeitsplätze ein. Nennen Sie 3 ergonomische Kriterien für die Monitorauswahl und begründen Sie kurz, warum diese wichtig sind.",
-    "musterloesung": "1. Größe/Auflösung: Mindestens 24\" und 1920×1200 Pixel für längere Lesedistanzen ohne Kopfschmerzen. 2. Entspiegelt/mattierte Oberfläche: Reduziert Blendung und Reflexionen, schont die Augen. 3. Höhenverstellbar/neigbar: Ermöglicht optimale Blickrichtung (leicht nach unten), vermeidet Nacken- und Rückenschmerzen. Zusatzpunkte: Flimmerfreiheit (Flicker-Free), Blaulichtfilter, ergonomischer Ständer.",
+    "musterloesung": "1. Größe/Auflösung: Mindestens 24\" und 1920×1200 Pixel für gut lesbare Schrift bei passendem Sehabstand. 2. Entspiegelt/mattierte Oberfläche: Reduziert Blendung und Reflexionen, schont die Augen. 3. Höhenverstellbar/neigbar: Ermöglicht optimale Blickrichtung (leicht nach unten), vermeidet Nacken- und Rückenschmerzen. Zusatzpunkte: Flimmerfreiheit (Flicker-Free), Blaulichtfilter, ergonomischer Ständer.",
     "punkteliste": {
       "nennungen": 3,
       "punkte": [
@@ -428,7 +428,8 @@
               "scharfe Schrift",
               "Schärfe",
               "24\"",
-              "gut lesbar"
+              "gut lesbar",
+              "Zeichen erkennbar"
             ]
           ]
         },
@@ -472,7 +473,9 @@
               "Sonne Fenster",
               "Licht vom Fenster",
               "Sonneneinstrahlung",
-              "Licht spiegelt"
+              "Licht spiegelt",
+              "Lichtreflexe",
+              "keine Lichtreflexe"
             ]
           ]
         },
@@ -512,7 +515,8 @@
               "ergonomischer Standfuß",
               "beweglich",
               "ergonomisch einstellbar",
-              "Höhe verstellen"
+              "Höhe verstellen",
+              "justierbar"
             ]
           ]
         },
@@ -571,7 +575,8 @@
               "IPS",
               "IPS-Panel",
               "von der Seite",
-              "von allen Seiten"
+              "von allen Seiten",
+              "Betrachtungswinkel"
             ]
           ]
         }
@@ -3913,12 +3918,12 @@
     "schwierigkeit": 3,
     "frage": "Die Werner Logistik GmbH plant die strukturierte Verkabelung ihres Geländes mit einer Lagerhalle und einem Verwaltungsgebäude mit drei Etagen. Welche Zuordnungen sind richtig? (Mehrere Antworten richtig)",
     "optionen": [
-      "Die Strecke zwischen Lagerhalle und Verwaltungsgebäude gehört zum Primärbereich; sie endet im Standortverteiler und wird in der Regel mit Glasfaser verlegt.",
+      "Die Strecke zwischen Lagerhalle und Verwaltungsgebäude gehört zum Primärbereich; sie geht vom Standortverteiler aus und wird in der Regel mit Glasfaser verlegt.",
       "Die Verbindung zwischen den drei Etagen im Verwaltungsgebäude ist der Sekundärbereich, auch Steigbereich genannt, und läuft über den Gebäudeverteiler.",
       "Die Strecke vom Etagenverteiler bis zur Anschlussdose am Arbeitsplatz gehört zum Tertiärbereich.",
-      "Das Patchpanel im Etagenverteiler ist ein aktives Gerät, weil es jedes Kabel einem Switchport zuordnet und so den Weg der Daten bestimmt.",
-      "Die Geländeverkabelung zwischen den Gebäuden ist der Tertiärbereich, weil dort die kleinsten Strecken der Verkabelung liegen.",
-      "Der Gebäudeverteiler gehört zum Primärbereich, weil er das größte Gebäude des Geländes versorgt und deshalb alle Etagen anbindet."
+      "Das Patchpanel im Etagenverteiler ist ein aktives Gerät, das jedes Kabel einem Switchport zuordnet und so den Weg der Daten bestimmt.",
+      "Die Geländeverkabelung zwischen den Gebäuden ist der Tertiärbereich mit den kleinsten Strecken der gesamten Verkabelung.",
+      "Der Gebäudeverteiler versorgt das größte Gebäude des Geländes und bindet dessen Etagen deshalb über den Primärbereich an."
     ],
     "loesungIndizes": [
       0,
@@ -3936,7 +3941,7 @@
     "erklaerungKurz": "Primär = Gebäude untereinander (Standortverteiler, meist Glasfaser), sekundär = Etagen im Gebäude (Gebäudeverteiler), tertiär = Etage bis Arbeitsplatz (Etagenverteiler). Das Patchpanel ist passiv.",
     "erklaerungLang": "Die Gliederung geht von außen nach innen.\n• Primärbereich: Gelände, Gebäude untereinander, Standortverteiler, in der Regel Glasfaser.\n• Sekundärbereich: Steigbereich zwischen den Etagen, Gebäudeverteiler.\n• Tertiärbereich: vom Etagenverteiler zur Anschlussdose (TO) am Arbeitsplatz.\n• Das Patchpanel rangiert nur Kabel und ist passiv; aktiv ist erst der Switch.\nMerke: Primär ist das Größte, Tertiär das Kleinste.",
     "verweis": "Modul 03, Abschnitt 3.1 – Strukturierte Verkabelung",
-    "tipp": "Skizziere das Gelände mit allen Strecken und Verteilern und beschrifte sie. Prüfe danach auch jede Begründung.",
+    "tipp": "Skizziere das Gelände mit allen Strecken und Verteilern und beschrifte sie. Prüfe danach jede Aussage Teil für Teil.",
     "wissenspunkt": {
       "id": "M03-strukturierte-verkabelung",
       "naehe": "kern"
@@ -3961,17 +3966,17 @@
       "Der Ausfallschaden beträgt nur 135 EUR je Ausfall (3 Stunden × 45 EUR), die Investition von 1.050 EUR lohnt sich deshalb nicht; der Switch bleibt, wie er ist, und das Risiko wird akzeptiert, bis ein Gerät endgültig defekt ist.",
       "Ein zweiter Router für 500 EUR genügt, weil der Router das LAN mit dem Internet verbindet und deshalb auch den Ausfall des zentralen Switches im LAN abfängt, ohne dass etwas anderes nötig wäre; eine USV braucht es dann auch nicht.",
       "Zusätzliche Patchkabel für 300 EUR genügen, weil bei einem Switch-Ausfall jeder Rechner dann über das zweite Kabel einen weiteren Weg zu den anderen Rechnern hätte, ohne dass ein zweiter Switch oder eine USV gebraucht werden.",
-      "Die Maßnahmen lohnen sich, denn der Ausfallschaden beträgt 30 × 3 h × 45 EUR = 4.050 EUR je Ausfall, 8.100 EUR im Jahr, gegen einmalig 1.050 EUR. Der zweite Switch beseitigt den Single Point of Failure, die USV überbrückt den Stromausfall."
+      "Die Maßnahmen lohnen sich, denn der Ausfallschaden beträgt 30 × 3 h × 45 EUR = 4.050 EUR je Ausfall, 8.100 EUR im Jahr, gegen einmalig 1.050 EUR. Der zweite Switch steht als Ersatz bereit und verkürzt den Ausfall, die USV überbrückt den Stromausfall."
     ],
     "loesungIndex": 3,
     "distraktorErklaerungen": [
-      "Gerechnet wurde nur eine Arbeitsstunde eines Mitarbeiters; ausgefallen sind aber alle 30 Mitarbeiter. Der Schaden ist 30-mal so hoch.",
+      "Gerechnet wurden nur die drei Stunden eines einzigen Mitarbeiters; ausgefallen sind aber alle 30 Mitarbeiter. Der Schaden ist 30-mal so hoch.",
       "Der Router verbindet das LAN mit dem Internet. Fällt der Switch aus, erreichen sich auch intakte Rechner nicht mehr; ein zweiter Router ändert daran nichts.",
       "Alle Patchkabel enden am selben Switch. Fällt er aus, hilft ein zweites Kabel an denselben Switch nicht.",
       ""
     ],
     "erklaerungKurz": "Schaden je Ausfall: 30 × 3 h × 45 EUR = 4.050 EUR; bei zwei Ausfällen 8.100 EUR im Jahr. Dagegen stehen einmalig 1.050 EUR für zweiten Switch und USV – der Switch ist der Single Point of Failure des Sterns.",
-    "erklaerungLang": "Eine Maßnahme gegen einen Single Point of Failure wird mit dem Schaden verglichen.\n• Schaden je Ausfall: 30 Mitarbeiter × 3 Stunden × 45 EUR = 4.050 EUR.\n• Zwei Ausfälle im Jahr: 8.100 EUR.\n• Investition: 600 EUR + 450 EUR = 1.050 EUR einmalig.\n• Fachlich: Der zentrale Switch ist der Schwachpunkt des Sterns. Gegenmittel sind ein zweiter Switch (Redundanz) und eine USV für den Verteilerschrank.\n• Ein zweiter Router hilft nicht: Fällt der Router aus, arbeitet das LAN intern weiter; er ist nicht der Single Point of Failure im LAN.\nMerke: Erst den Schaden rechnen, dann die Redundanz begründen.",
+    "erklaerungLang": "Eine Maßnahme gegen einen Single Point of Failure wird mit dem Schaden verglichen.\n• Schaden je Ausfall: 30 Mitarbeiter × 3 Stunden × 45 EUR = 4.050 EUR.\n• Zwei Ausfälle im Jahr: 8.100 EUR.\n• Investition: 600 EUR + 450 EUR = 1.050 EUR einmalig.\n• Fachlich: Der zentrale Switch ist der Schwachpunkt des Sterns. Gegenmittel sind ein zweiter Switch, der als Ersatz bereitsteht, und eine USV für den Verteilerschrank.\n• Ein zweiter Router hilft nicht: Fällt der Router aus, arbeitet das LAN intern weiter; er ist nicht der Single Point of Failure im LAN.\nMerke: Erst den Schaden rechnen, dann die Redundanz begründen.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerktopologien vertieft (AP2)",
     "tipp": "Berechne zuerst den Schaden eines Ausfalls: Wer kann alles nicht arbeiten? Prüfe dann, was die beiden Ausfälle ausgelöst hat.",
     "wissenspunkt": {
@@ -5055,7 +5060,7 @@
     "gebiet": "A2",
     "typ": "erklaeren",
     "schwierigkeit": 2,
-    "frage": "Erkläre den Begriff: Domäne (im Kontext von Windows und Active Directory).",
+    "frage": "Erkläre den Begriff: Domäne (im Kontext von Windows und Active Directory). Nenne auch einen Vorteil und einen Nachteil.",
     "musterloesung": "Eine Domäne ist ein logischer Netzwerk-Verband, in dem Benutzer, Computer und Ressourcen zentral von einem Domain Controller (Windows Server mit Active Directory) verwaltet werden. Alle Mitglieder-Computer registrieren sich in der Domäne und unterliegen zentralen Sicherheitsrichtlinien (Group Policies). Beispiel: 'tiefenbrunn.local' könnte die Domäne der Tiefenbrunn Steuerkanzlei PartG sein. Benutzer melden sich mit Domänenkonto an (z. B. tiefenbrunn\\jmartinez), nicht mit lokalen Konten. Vorteil: Einheitliche Authentisierung, Single Sign-On (SSO), zentrale Rechteverwaltung. Nachteil: Abhängigkeit vom Domain Controller; fällt er aus, können sich Benutzer ohne zwischengespeicherte Anmeldung nicht anmelden, zentrale Ressourcen sind nicht erreichbar – daher mindestens zwei Domain Controller.",
     "punkteliste": {
       "punkte": [
@@ -5187,7 +5192,9 @@
               "zentrales Benutzerkonto",
               "zentrale Authentifizierung",
               "Zugriff zentral geregelt",
-              "Zugriffe zentral"
+              "Zugriffe zentral",
+              "zentrale Rechtevergabe",
+              "überall demselben Namen"
             ]
           ]
         },
@@ -5225,7 +5232,12 @@
               "Backup-Server",
               "braucht einen zweiten",
               "zwei Server",
-              "mindestens zwei Server"
+              "mindestens zwei Server",
+              "Lizenzkosten",
+              "Fachpersonal",
+              "komplexe Einrichtung",
+              "Administrationsaufwand",
+              "teure Server"
             ]
           ]
         }
