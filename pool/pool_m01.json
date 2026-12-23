@@ -1253,7 +1253,7 @@
     "paare": [
       [
         "„Wir verbessern bis zum 31.03. einen Kennwert des Helpdesks um 15 %.“",
-        "Spezifisch – es ist nicht benannt, WELCHER Kennwert verbessert werden soll"
+        "Spezifisch – es ist nicht benannt, was genau verbessert werden soll"
       ],
       [
         "„Die Zufriedenheit der Anwender mit dem Helpdesk soll bis zum 30.06. spürbar steigen.“",
@@ -1514,7 +1514,7 @@
     "gebiet": "A5",
     "typ": "trace",
     "schwierigkeit": 4,
-    "frage": "Führe für den folgenden Netzplan die Vorwärtsrechnung durch und trage den frühesten Anfangszeitpunkt und den frühesten Endzeitpunkt je Vorgang ein.",
+    "frage": "Führe für den folgenden Netzplan die Vorwärtsrechnung durch (Projektbeginn zum Zeitpunkt 0) und trage den frühesten Anfangszeitpunkt und den frühesten Endzeitpunkt je Vorgang ein.",
     "code": [
       "Vorgang A: Dauer 3, kein Vorgänger",
       "Vorgang B: Dauer 4, Vorgänger A",
@@ -2204,7 +2204,7 @@
         "Entwicklungsteam"
       ],
       [
-        "Täglich 15 Min: Was heute? Blockers? (Standmeeting)",
+        "Täglich 15 Min: Was heute? Blockers?",
         "Daily Standup"
       ],
       [
@@ -2574,7 +2574,7 @@
     "gebiet": "A5",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "Ein Support-Ticket durchläuft folgende Zustände: ___ (gerade eingegangen) → ___ (bestätigt, wartet auf einen Bearbeiter) → ___ (Techniker arbeitet dran) → ___ (Lösung umgesetzt, wartet auf Kundenbestätigung) → ___ (Kunde bestätigt, archiviert).",
+    "frage": "Ein Support-Ticket durchläuft folgende Zustände: ___ (gerade eingegangen) → ___ (bestätigt, wartet auf einen Bearbeiter) → ___ (Techniker untersucht die Störung) → ___ (Störung behoben, wartet auf Kundenbestätigung) → ___ (Kunde bestätigt, archiviert).",
     "luecken": [
       {
         "optionen": [
@@ -5199,7 +5199,7 @@
     "typ": "bild",
     "unterTyp": "lueckentext",
     "schwierigkeit": 2,
-    "frage": "Im Balkenplan der Nienhaus Schulungszentrum GmbH laufen nach der Planung zwei Zweige parallel: Zweig A ist Serverinstallation plus Netzwerkanschluss, Zweig B ist Softwarepaketierung plus Lizenzprüfung. Die Client-Verteilung kann erst beginnen, wenn BEIDE Zweige fertig sind. Zweig A hat dadurch einen Puffer von ___ Tagen. Verzögert sich die Lizenzprüfung um zwei Tage, endet das Projekt mit Ablauf von Tag ___ .",
+    "frage": "Im Balkenplan der Nienhaus Schulungszentrum GmbH laufen nach der Planung zwei Zweige parallel: Zweig A ist Serverinstallation plus Netzwerkanschluss, Zweig B ist Softwarepaketierung plus Lizenzprüfung. Die Client-Verteilung kann erst beginnen, wenn BEIDE Zweige fertig sind; unmittelbar nach ihr folgt der Funktionstest, unmittelbar danach die Abnahme. Zweig A hat dadurch einen Puffer von ___ Tagen. Verzögert sich die Lizenzprüfung um zwei Tage, endet das Projekt mit Ablauf von Tag ___ .",
     "svg": "<svg viewBox='0 0 500 502' xmlns='http://www.w3.org/2000/svg' font-family=\"sans-serif\"><text x='250' y='26' text-anchor='middle' font-size='15' font-weight='bold' fill='#1a1a1a'>Aufbau Schulungsraum (Gantt)</text><text x='183.8' y='44' text-anchor='middle' font-size='12' fill='#4a5262'>Woche 1</text><rect x='227.5' y='72' width='87.5' height='396' fill='#f2f5f9'/><text x='271.3' y='44' text-anchor='middle' font-size='12' fill='#4a5262'>Woche 2</text><text x='358.8' y='44' text-anchor='middle' font-size='12' fill='#4a5262'>Woche 3</text><rect x='402.5' y='72' width='87.5' height='396' fill='#f2f5f9'/><text x='446.3' y='44' text-anchor='middle' font-size='12' fill='#4a5262'>Woche 4</text><line x1='140' y1='72' x2='140' y2='468' stroke='#9aa3ad' stroke-width='1'/><text x='148.8' y='64' text-anchor='middle' font-size='11' fill='#555'>1</text><line x1='157.5' y1='72' x2='157.5' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='166.3' y='64' text-anchor='middle' font-size='11' fill='#555'>2</text><line x1='175' y1='72' x2='175' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='183.8' y='64' text-anchor='middle' font-size='11' fill='#555'>3</text><line x1='192.5' y1='72' x2='192.5' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='201.3' y='64' text-anchor='middle' font-size='11' fill='#555'>4</text><line x1='210' y1='72' x2='210' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='218.8' y='64' text-anchor='middle' font-size='11' fill='#555'>5</text><line x1='227.5' y1='72' x2='227.5' y2='468' stroke='#9aa3ad' stroke-width='1'/><text x='236.3' y='64' text-anchor='middle' font-size='11' fill='#555'>6</text><line x1='245' y1='72' x2='245' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='253.8' y='64' text-anchor='middle' font-size='11' fill='#555'>7</text><line x1='262.5' y1='72' x2='262.5' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='271.3' y='64' text-anchor='middle' font-size='11' fill='#555'>8</text><line x1='280' y1='72' x2='280' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='288.8' y='64' text-anchor='middle' font-size='11' fill='#555'>9</text><line x1='297.5' y1='72' x2='297.5' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='306.3' y='64' text-anchor='middle' font-size='11' fill='#555'>10</text><line x1='315' y1='72' x2='315' y2='468' stroke='#9aa3ad' stroke-width='1'/><text x='323.8' y='64' text-anchor='middle' font-size='11' fill='#555'>11</text><line x1='332.5' y1='72' x2='332.5' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='341.3' y='64' text-anchor='middle' font-size='11' fill='#555'>12</text><line x1='350' y1='72' x2='350' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='358.8' y='64' text-anchor='middle' font-size='11' fill='#555'>13</text><line x1='367.5' y1='72' x2='367.5' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='376.3' y='64' text-anchor='middle' font-size='11' fill='#555'>14</text><line x1='385' y1='72' x2='385' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='393.8' y='64' text-anchor='middle' font-size='11' fill='#555'>15</text><line x1='402.5' y1='72' x2='402.5' y2='468' stroke='#9aa3ad' stroke-width='1'/><text x='411.3' y='64' text-anchor='middle' font-size='11' fill='#555'>16</text><line x1='420' y1='72' x2='420' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='428.8' y='64' text-anchor='middle' font-size='11' fill='#555'>17</text><line x1='437.5' y1='72' x2='437.5' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='446.3' y='64' text-anchor='middle' font-size='11' fill='#555'>18</text><line x1='455' y1='72' x2='455' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='463.8' y='64' text-anchor='middle' font-size='11' fill='#555'>19</text><line x1='472.5' y1='72' x2='472.5' y2='468' stroke='#d8dce2' stroke-width='1'/><text x='481.3' y='64' text-anchor='middle' font-size='11' fill='#555'>20</text><line x1='490' y1='72' x2='490' y2='468' stroke='#9aa3ad' stroke-width='1'/><line x1='140' y1='72' x2='490' y2='72' stroke='#888' stroke-width='1'/><text x='132' y='64' text-anchor='end' font-size='11' fill='#4a5262'>Arbeitstag</text><text x='132' y='109' text-anchor='end' font-size='11' fill='#2A2F39'>Planung</text><rect x='140' y='92' width='35' height='26' fill='#cfe3ff' stroke='#2A4B8D' stroke-width='2' /><text x='132' y='149' text-anchor='end' font-size='11' fill='#2A2F39'>Serverinstallation</text><rect x='175' y='132' width='70' height='26' fill='#cfe3ff' stroke='#2A4B8D' stroke-width='2' /><text x='132' y='189' text-anchor='end' font-size='11' fill='#2A2F39'>Netzwerkanschluss</text><rect x='245' y='172' width='35' height='26' fill='#cfe3ff' stroke='#2A4B8D' stroke-width='2' /><text x='132' y='229' text-anchor='end' font-size='11' fill='#2A2F39'>Softwarepaketierung</text><rect x='175' y='212' width='122.5' height='26' fill='#cfe3ff' stroke='#2A4B8D' stroke-width='2' /><text x='132' y='269' text-anchor='end' font-size='11' fill='#2A2F39'>Lizenzprüfung</text><rect x='297.5' y='252' width='70' height='26' fill='#cfe3ff' stroke='#2A4B8D' stroke-width='2' /><text x='132' y='309' text-anchor='end' font-size='11' fill='#2A2F39'>Client-Verteilung</text><rect x='367.5' y='292' width='52.5' height='26' fill='#cfe3ff' stroke='#2A4B8D' stroke-width='2' /><text x='132' y='349' text-anchor='end' font-size='11' fill='#2A2F39'>Schulungsunterlagen</text><rect x='367.5' y='332' width='35' height='26' fill='#cfe3ff' stroke='#2A4B8D' stroke-width='2' /><text x='132' y='389' text-anchor='end' font-size='11' fill='#2A2F39'>Funktionstest</text><rect x='420' y='372' width='35' height='26' fill='#cfe3ff' stroke='#2A4B8D' stroke-width='2' /><text x='132' y='429' text-anchor='end' font-size='11' fill='#2A2F39'>Abnahme</text><rect x='455' y='412' width='35' height='26' fill='#cfe3ff' stroke='#2A4B8D' stroke-width='2' /></svg>",
     "luecken": [
       [
@@ -5369,7 +5369,7 @@
         "formel": "s1"
       },
       {
-        "text": "Berechne den Puffer des nicht-kritischen Pfades (Pfad 1 minus Pfad 2).",
+        "text": "Berechne den Puffer des nicht-kritischen Pfades (Gesamtprojektdauer minus Dauer dieses Pfades).",
         "einheit": "Tage",
         "formel": "s1-s2"
       }
@@ -5418,7 +5418,7 @@
     "gebiet": "A5",
     "typ": "kalkulation",
     "schwierigkeit": 3,
-    "frage": "Ein Netzplan der Cadolzburger Werkzeugtechnik GmbH besteht aus vier Vorgängen: A ist der Startvorgang. B und C folgen beide direkt auf A (parallel). D folgt erst, wenn sowohl B als auch C abgeschlossen sind. Vervollständige die Tabelle mit FAZ, FEZ, SAZ, SEZ und GP je Vorgang.",
+    "frage": "Ein Netzplan der Cadolzburger Werkzeugtechnik GmbH besteht aus vier Vorgängen: A ist der Startvorgang und beginnt zum Zeitpunkt 0. B und C folgen beide direkt auf A (parallel). D folgt erst, wenn sowohl B als auch C abgeschlossen sind. Vervollständige die Tabelle mit FAZ, FEZ, SAZ, SEZ und GP je Vorgang.",
     "kopf": [
       "Vorgang",
       "Dauer",

@@ -546,7 +546,7 @@
     "frage": "Ordne jedem Fehlerbild zu, was zuerst zu prüfen ist.",
     "paare": [
       [
-        "Piepcode laut Mainboard-Handbuch: Speicherfehler, kein Bild",
+        "Mehrere Pieptöne beim Start, kein Bild; gestern wurde ein weiterer Riegel eingesetzt",
         "Arbeitsspeicher (RAM)"
       ],
       [
@@ -570,8 +570,8 @@
         "Arbeitsspeicher (RAM)"
       ]
     ],
-    "erklaerungKurz": "Piepcode und Memtest-Fehler → RAM, SMART-Warnung → Datenträger, Abschalten unter Last → Kühlung, Bluescreen nach Update → Treiber, keine Reaktion → Netzteil.",
-    "erklaerungLang": "Jedes Fehlerbild hat einen typischen ersten Verdacht.\n• RAM: Speicher-Piepcode im POST, Fehler im Speichertest.\n• Datenträger: SMART-Warnungen wie neu zugewiesene Sektoren.\n• Kühlung: Abschalten unter Last, laute Lüfter.\n• Treiber: Bluescreen direkt nach einem Update; Netzteil: gar keine Reaktion.\nMerke: erst die wahrscheinlichste Baugruppe prüfen, dann die nächste."
+    "erklaerungKurz": "Pieptöne nach dem Einbau eines Riegels und Memtest-Fehler → RAM, SMART-Warnung → Datenträger, Abschalten unter Last → Kühlung, Bluescreen nach Update → Treiber, keine Reaktion → Netzteil.",
+    "erklaerungLang": "Jedes Fehlerbild hat einen typischen ersten Verdacht.\n• RAM: Pieptöne beim Selbsttest (POST) nach einem RAM-Einbau, Fehler im Speichertest.\n• Datenträger: SMART-Warnungen wie neu zugewiesene Sektoren.\n• Kühlung: Abschalten unter Last, laute Lüfter.\n• Treiber: Bluescreen direkt nach einem Update; Netzteil: gar keine Reaktion.\nMerke: erst die wahrscheinlichste Baugruppe prüfen, dann die nächste."
   },
   {
     "pruefungsteil": "AP1",

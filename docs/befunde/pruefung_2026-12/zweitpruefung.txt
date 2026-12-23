@@ -2109,3 +2109,41 @@ M03-985	bestaetigt	Z416: 610 W, 60 W, 732 W blind getroffen; Reserve als 122 W d
 M03-986	bestaetigt	Z416: 390 W, 507 W, 43 W blind getroffen; Reserve als 117 W dazugezählt zählt voll
 M03-987	bestaetigt	Z416: 571 W und 713,75 W blind getroffen; ein Viertel (142,75 W) dazugezählt zählt voll
 M03-994	berichtigt	Z416: 11 HE belegt, 31 HE frei blind getroffen; „31 Höheneinheiten“ ausgeschrieben zählt jetzt (0,5 auf 1)
+M01-004	bestaetigt	Z422: „Verbessern“ ohne Zielwert verletzt nur Messbar; Gegenstand und Termin stehen im Ziel.
+M01-005	bestaetigt	Z422: Sechs Merkmale eindeutig auf Wasserfall und Scrum verteilt, Sprint höchstens ein Monat stimmt.
+M01-009	bestaetigt	Z422: Einfluss und Interesse hoch, damit nur „Eng managen“ haltbar; die drei anderen Felder passen nicht zu beiden Werten.
+M01-017	bestaetigt	Z422: Helpdesk ist Linienarbeit; die zweite Nein-Option scheidet aus, weil Einfachheit kein Projektmerkmal ist.
+M01-020	berichtigt	Z422: Etikett „Spezifisch“ wiederholte das Wort Kennwert aus der Aussage, jetzt neutral; Zuordnung bleibt.
+M01-021	bestaetigt	Z422: Definition umfasst Betroffene und Einflussnehmer; Shareholder-Ablenker ist klar falsch.
+M01-022	bestaetigt	Z422: Achsen der Risikomatrix geprüft, Beispiel 2 mal 5 gegen 3 mal 4 stimmt.
+M01-050	berichtigt	Z422: Startpunkt fehlte, ab Tag 1 gezählt wären alle FAZ anders; Zeitpunkt 0 steht jetzt in der Frage.
+M01-051	bestaetigt	Z422: Vier Beteiligte je Achse einzeln eingeordnet, jede Zeile nennt Einfluss und Interesse.
+M01-102	bestaetigt	Z422: FP 2 schützt den Nachfolger, GP 5 das Projektende; alle Grenzen in der Erklärung stimmen.
+M01-104	bestaetigt	Z422: PSP gliedert, Netzplan rechnet, Gantt zeigt; Netzplan und Gantt kommen gewollt je zweimal vor.
+M01-105	berichtigt	Z422: „Standmeeting“ verriet „Standup“ und fällt weg; Sprint Planning bleibt der einzige Ablenker.
+M01-109	bestaetigt	Z422: Blockieren können bei wenig Interesse ergibt „Zufriedenstellen“; die Vorgaben in der Klammer machen es eindeutig.
+M01-110	berichtigt	Z422: „Lösung umgesetzt“ und „arbeitet dran“ nannten die Status Gelöst und In Bearbeitung, neu beschrieben.
+M01-113	bestaetigt	Z422: Im Bild endet nur die Freigabe an Tag 20; Implementierung ist mit fünf Tagen der längste Balken.
+M01-117	bestaetigt	Z422: 3.000 + 3.800 + 2.500 = 9.300 € nachgerechnet, auch die Fehlwege 5.635, 6.800 und 6.545 €.
+M01-119	bestaetigt	Z422: Pfad 1 mit 10 Tagen und GP 0 ist kritisch, Pfad 2 hat genau einen Tag Puffer.
+M01-206	bestaetigt	Z422: Achsen und Balkenlänge des Gantt-Diagramms, je Lücke passt nur eine Auswahl.
+M01-207	bestaetigt	Z422: Unklare, wechselnde Anforderungen sprechen für Scrum; die Hybrid-Option ließe die Steuerung im Wasserfall.
+M01-462	bestaetigt	Z422: FP = FAZ Nachfolger − FEZ Vorgang; das Beispiel 11 − 8 = 3 stimmt.
+M01-483	bestaetigt	Z422: Im Bild deckt nur die Software-Paketierung (Tag 7 bis 14) die Tage 9 bis 12 ganz ab.
+M01-484	bestaetigt	Z422: Lücke Tag 14 bis 16 sind 3 Tage, Laufzeit 20; Balkensumme 17 nachgezählt.
+M01-485	bestaetigt	Z422: Testbetrieb beginnt an Tag 13, Programmierung endet erst nach Tag 14; die drei anderen Aussagen stimmen im Bild.
+M01-486	bestaetigt	Z422: Lückenloser Plan: 16 + 4 = 20 und 20 + 4 = 24; der Text nennt die direkte Folge ausdrücklich.
+M01-487	berichtigt	Z422: Dass Funktionstest und Abnahme direkt folgen, stand nirgends; ergänzt, 5 und 22 bleiben.
+M01-500	bestaetigt	Z422: Kette A, B, C mit FAZ 0; Formeln für alle Zufallswerte richtig.
+M01-501	bestaetigt	Z422: C ist mit mindestens 7 Tagen immer länger als B mit höchstens 5, der Puffer bleibt positiv.
+M01-502	berichtigt	Z422: Schritt 4 verriet mit „Pfad 1 minus Pfad 2“ den kritischen Pfad aus Schritt 3, neu gefasst.
+M01-503	berichtigt	Z422: Alle 20 Zellen nachgerechnet; der Startzeitpunkt 0 fehlte und steht jetzt in der Frage.
+M01-507	bestaetigt	Z422: Strukturplan schafft Vollständigkeit, Balkenplan ordnet nur; Puffer ersetzen keine fehlenden Arbeitspakete.
+M01-511	bestaetigt	Z422: Vier Markierungen im Bild geprüft, „Kritischer Pfad“ kommt nicht vor.
+M01-513	bestaetigt	Z422: Ende von Vorgang 2 liegt bei allen Zufallswerten nach Vorgang 1, die Formel gilt immer.
+M01-514	bestaetigt	Z422: Wochentabelle nachvollzogen; auch der einfache Bindestrich zählt für „keiner“ (gemessen).
+M01-521	bestaetigt	Z422: Sechs Aufgaben nach Termin und Tragweite geprüft, zwei Felder sind gewollt doppelt belegt.
+M01-539	bestaetigt	Z422: Zuschlag auf die Gesamtkosten, vier Formeln und der gezeigte Fehlweg stimmen.
+M01-603	bestaetigt	Z422: Retrospektive betrifft Zusammenarbeit, Review das Produkt, Lessons Learned abgeschlossene Projekte.
+M01-734	bestaetigt	Z422: Halluzination ist die einzige echte Grenze; 50-Prozent-Marke, DSGVO-Verbot und Wortlautzwang sind falsch.
+M01-775	berichtigt	Z422: „Speicherfehler“ nannte den Arbeitsspeicher; jetzt Pieptöne nach Einbau eines Riegels, Erklärung angepasst.
