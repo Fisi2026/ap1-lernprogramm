@@ -9,7 +9,7 @@
    ⛔ Node laedt beide Dateien NATIV (E49) – eigener Prozess im letzten Block.
    ============================================================================ */
 import { BESTAETIGUNG } from "./typdaten";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
@@ -22,7 +22,13 @@ import { richtigeAntwort, falscheAntwort } from "./antwortform";
 import * as bewertung from "./bewertung.ts";
 import { normBefehl } from "./befehl.ts";
 import * as zahlen from "./zahlen.ts";
+import { schalteSchreibregel } from "./tippfehler.ts";
 import { TYPEN } from "./tabellen/fragetypen.ts";
+
+/* Z480: Tippfehler-Regeln kennt das Original nicht; hier aus, geprueft in tippfehler.test.ts. */
+let vorher = true;
+beforeAll(() => { vorher = schalteSchreibregel(false); });
+afterAll(() => { schalteSchreibregel(vorher); });
 
 const hier = path.dirname(fileURLToPath(import.meta.url));
 const WURZEL = path.resolve(hier, "../../..");

@@ -21,6 +21,7 @@ import { TIPP_MINLAENGE } from "./tabellen/konfig.ts";
 import { distanzEins } from "./bewertung.ts";
 import { SYN_MAP } from "./freitext-synonyme.ts";
 import { ohneUmlaute } from "./umlaute.ts";
+import { enthaeltTippfehler, istAnderesFachwort, istTippfehler, istVerneinungstippfehler, schreibregel } from "./tippfehler.ts";
 import { istWortsalat } from "./wortsalat.ts";
 
 /** Schwellen aus app_state.js APP_CONFIG. Gemessen, nicht gesetzt. */
@@ -72,6 +73,11 @@ const VERNEINUNG: Record<string, 1> = { kein:1, keine:1, keinen:1, keinem:1, kei
 let verneinungAn = true;
 export function schalteVerneinung(an: boolean): boolean { const vorher = verneinungAn; verneinungAn = an; return vorher; }
 
+/* Z480 (23.12.2026): Buchstabendreher, Fehler in Beugung und Zusammensetzung und in Wortgruppen kosten nichts mehr; echte andere
+   Woerter („Wartung“/„Warnung“) und verschriebene Verneinungen („nciht“) zaehlen dafuer nicht mehr mit. Regeln: `tippfehler.ts`.
+   Bewusste Abweichung vom Original, darum im Gleichheitstest AUS – wie die Verneinung.
+   Schalter: `schalteSchreibregel` in tippfehler.ts. */
+
 /** Fuehrt `f` ohne Verneinungsregel aus; der Schalter steht danach auch bei einem Fehler wieder wie vorher. */
 function ohneVerneinung<T>(f: () => T): T {
   const vorher = schalteVerneinung(false);
@@ -84,30 +90,69 @@ function unverneint(text: string, idx: number): boolean {
   const s = text.lastIndexOf(" ", idx);          /* Leerzeichen vor dem Wort, das den Treffer enthaelt */
   if (s <= 0) return true;
   const p = text.lastIndexOf(" ", s - 1);
-  return !VERNEINUNG[text.slice(p + 1, s)];
+  const davor = text.slice(p + 1, s);
+  return !VERNEINUNG[davor] && !(schreibregel.an && istVerneinungstippfehler(davor));
+}
+
+/** Steht an dieser Stelle ein Wort, das nur aehnlich beginnt oder endet („HTTP“ fuer „HTTPS“)? */
+function istAnderesWort(begriff: string, text: string, idx: number): boolean {
+  const ende = text.indexOf(" ", idx);
+  return istAnderesFachwort(begriff, text.slice(text.lastIndexOf(" ", idx) + 1, ende < 0 ? undefined : ende));
 }
 
 /** Kommt `nadel` irgendwo vor, ohne dass das Wort davor verneint? `versatz` = Zeichen der Nadel bis zum ersten Buchstaben. */
-function kommtVor(text: string, nadel: string, versatz: number): boolean {
+function kommtVor(text: string, nadel: string, versatz: number, begriff: string): boolean {
   for (let i = text.indexOf(nadel); i >= 0; i = text.indexOf(nadel, i + 1)) {
-    if (unverneint(text, i + versatz)) return true;
+    if (unverneint(text, i + versatz) && !(schreibregel.an && istAnderesWort(begriff, text, i + versatz))) return true;
   }
   return false;
 }
 
+/** Steht die Wortgruppe `v` da, mit hoechstens einem Schreibfehler je Wort? */
+function gruppeMitTippfehler(woerter: readonly string[], v: string, antTextNorm: string): boolean {
+  const soll = v.split(" ");
+  if (!soll.some((s) => s.length >= 5)) return false;
+  let pos = 0;
+  return woerter.some((w, i) => {
+    const hier = pos;
+    pos += w.length + 1;
+    return soll.every((s, k) => woerter[i + k] === s || istTippfehler(s, woerter[i + k] ?? "")) && unverneint(antTextNorm, hier);
+  });
+}
+
+/** Dieselbe Antwort wird gegen Hunderte Begriffe gelesen: nur einmal zerlegen. */
+let zerlegt: { text: string; woerter: string[] } = { text: "", woerter: [""] };
+function woerterVon(text: string): readonly string[] {
+  if (zerlegt.text !== text) zerlegt = { text, woerter: text.split(" ") };
+  return zerlegt.woerter;
+}
+
+function mitTippfehler(antTextNorm: string, v: string, tol: Toleranz): boolean {
+  if (!tol) return false;
+  const woerter = woerterVon(antTextNorm);
+  if (v.includes(" ")) return gruppeMitTippfehler(woerter, v, antTextNorm);
+  let pos = 0;
+  return woerter.some((w) => {
+    const hier = pos;
+    pos += w.length + 1;
+    return enthaeltTippfehler(v, w) && unverneint(antTextNorm, hier);
+  });
+}
+
 function variantenTreffer(antTextNorm: string, v: string, tol: Toleranz): boolean {
   if (!v) return false;
-  if (v.length <= KURZ_MAX) return kommtVor(antTextNorm, " " + v + " ", 1);
-  if (kommtVor(antTextNorm, v, 0)) return true;
+  if (v.length <= KURZ_MAX) return kommtVor(antTextNorm, " " + v + " ", 1, v);
+  if (kommtVor(antTextNorm, v, 0, v)) return true;
+  if (schreibregel.an && mitTippfehler(antTextNorm, v, tol)) return true;
   /* Flexions-/Schreibvarianten-Toleranz NUR bei Einwort-Varianten. Auf einer
      Mehrwort-Phrase wuerde der Stem den letzten Bestandteil abschneiden und genau
      die Unterscheidung tilgen, auf die es ankommt ("monitor b" -> "monito"). */
   if (v.indexOf(" ") >= 0) return false;
   const stem = v.slice(0, Math.max(4, v.length - 3));
-  if (stem.length >= 4 && kommtVor(antTextNorm, " " + stem, 1)) return true;
+  if (stem.length >= 4 && kommtVor(antTextNorm, " " + stem, 1, v)) return true;
   /* Der Stem faengt den Tippfehler am WORTENDE; die Distanz-1-Pruefung den am Anfang
      (gemeldeter Fall: "ufgabenanalyse"). */
-  if (!tippbar(v, tol)) return false;
+  if (schreibregel.an || !tippbar(v, tol)) return false;
   let pos = 0;
   for (const w of antTextNorm.split(" ")) {
     if (w.length >= 4 && distanzEins(v, w) && unverneint(antTextNorm, pos)) return true;

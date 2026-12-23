@@ -149,3 +149,5 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - Z414 (Rechenweg, Ergebnisfeld): „Tag 18“ und „SEZ = Tag 18“ gelten bei M01-980 als falsch, „18 Tage“ zählt. Wort direkt vor der Zahl zum Bestätigen vorschlagen, wie bei „GP = 4 Tage“.
 - Z414 (Rechenzeile): „0,02/0,98 = 2,04 %“ zählt, „0,02/0,98 = 2,04 Prozent“ nicht (M02-986). „Prozent“ wie „%“ lesen.
 - Z414: Die Standardtoleranz 0,01 gilt weiter für glatte Werte und für Werte mit einer Nachkommastelle, z. B. 17,99 statt 18 Tage (M01-980) oder 1.529,11 statt 1.529,10 € (M02-101). Vorschlag: `vorgabe` in `rechenweg.ts` allgemein auf 0,005 setzen, statt jede Frage einzeln zu ändern; vorher die Suiten und die Musterantworten messen. Felder (`felder.ts`) ebenso.
+- erledigt (Z480): Artikel vor der Lösung im Lückentext (Z421: M07-404, M06-060).
+- Z480 (für alle, die Begriffe ergänzen): `verwechslung.pool.test.ts` wird rot, wenn ein neuer Begriff ein echtes Nachbarwort im Pool hat („Kasse“ neben „Klasse“). Bedeutet das gemeldete Wort etwas anderes, in `neu/src/kern/verwechslung.ts` ergänzen (Spur C).

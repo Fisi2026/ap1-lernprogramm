@@ -154,3 +154,4 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Umschreibung des kooperativen Stils trifft Laissez-faire** (Z405: M08-345 „Weg selbst bestimmen“): Bei Auswahlfragen den Namen der Wahl verlangen, keine Beschreibung.
 - **„kollegial“ trifft „Kollege“** (Z405: M08-345): Drei fremde Musterlösungen galten dadurch als richtig, `suite.sh freitext` fing es. Mit „Stil“ oder „Führungsstil“ zusammen eintragen.
 - **Nutzwert mit einer Nachkommastelle** (Z414: M02-006, M02-985, M02-990, M02-997): Ohne eigene `toleranz` zählt 0,41 statt 0,4 voll. Bei exakten Punktwerten `toleranz` 0,005 setzen. Poolweit noch nicht nachgesucht.
+- **Tippfehler-Toleranz nie am Wortende** (Z480): Sie macht aus „inkompetent“ eine „Kompetenz“ und aus „Serverschlüssel“ „verschlüsselt“. Und immer gegen eine Liste echter Nachbarwörter prüfen, sonst zählt „Warnung“ als „Wartung“.

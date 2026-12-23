@@ -16,6 +16,7 @@ import { TIPP_MINLAENGE } from "./tabellen/konfig.ts";
 import { da } from "./da.ts";
 import { befehlSchluessel } from "./befehl.ts";
 import { istEndlich } from "./pruefe.ts";
+import { lueckeMitTippfehler, ohneArtikel, schreibregel } from "./tippfehler.ts";
 import { ohneUmlaute } from "./umlaute.ts";
 import { TYP_DATEN, type TypDaten } from "./tabellen/fragetypen.ts";
 import { toleranzFuer, zahlAusText, zahlFuerSoll } from "./zahlen.ts";
@@ -235,6 +236,12 @@ export function distanzEins(a: string, b: string): boolean {
 export function gradeLueckeTolerant(akzeptiert: readonly unknown[], eingabe: unknown): boolean {
   if (gradeLuecke(akzeptiert, eingabe)) return true;
   const e = normAntwort(eingabe);
+  /* Z480 (Nutzer-Auftrag 23.12.2026): auch Buchstabendreher und 5 Buchstaben, dafuer nie mehr ein anderes echtes Wort
+     („Warnung“ fuer „Wartung“); Artikel davor stoert nicht. Die Zeilen darunter sind die Regel des Originals (Gleichheitstest). */
+  if (schreibregel.an) {
+    const ohne = ohneArtikel(e);
+    return (ohne !== e && gradeLuecke(akzeptiert, ohne)) || akzeptiert.some((a) => lueckeMitTippfehler(ohneArtikel(normAntwort(a)), ohne));
+  }
   if (e.length < TIPP_MINLAENGE || /[0-9]/.test(e)) return false;
   /* Z400: „nie Analyse“ ist kein Tippfehler von „die Analyse“ (M08-351). */
   if (/^(?:nie|kein)\s/.test(e)) return false;
@@ -285,10 +292,20 @@ export function dropdownAkzeptiert(l: unknown): unknown[] {   // N38 Q1: jede Lu
   const x = feld(l);
   return [feld(x.optionen)[String(x.loesung)]].concat(Array.isArray(x.akzeptiert) ? x.akzeptiert : []);
 }
+/* Z480 (Nutzer-Auftrag 23.12.2026 „kleiner Tippfehler soll keine Punkte kosten“) loest fuer diese Stelle den Entscheid vom 04.08. ab.
+   Schutz: gleicht die Eingabe einer FALSCHEN Option (auch mit Tippfehler), gibt es keine Toleranz. */
+function dropdownTextTrifft(l: unknown, eingabe: unknown): boolean {
+  const richtig = dropdownAkzeptiert(l);
+  if (gradeLuecke(richtig, eingabe)) return true;
+  if (!schreibregel.an) return false;
+  const optionen = feld(l).optionen, loesung = feld(l).loesung;
+  const falsch = Array.isArray(optionen) ? optionen.filter((_, i) => i !== loesung) : [];
+  return !gradeLueckeTolerant(falsch, eingabe) && gradeLueckeTolerant(richtig, eingabe);
+}
 export function gradeDropdownText(frage: BewertbareFrage, eingaben: unknown): boolean { // Freitext je Lücke
   const luecken = frage.luecken!;
   if (!Array.isArray(eingaben) || eingaben.length !== luecken.length) return false;
-  return luecken.every((l, i) => gradeLuecke(dropdownAkzeptiert(l), eingaben[i]));
+  return luecken.every((l, i) => dropdownTextTrifft(l, eingaben[i]));
 }
 export function gradeHotspot(frage: BewertbareFrage, index: unknown): boolean { // angeklickte Zone
   const z = frage.zonen ? feld(frage.zonen)[String(index)] : undefined;

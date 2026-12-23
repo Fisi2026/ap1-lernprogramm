@@ -28,6 +28,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { autoCheckText, gradeTeilpunkte, schalteVerneinung } from "./freitext";
+import { schalteSchreibregel } from "./tippfehler";
 import { SYN_MAP } from "./freitext-synonyme";
 import { altQuelle } from "../testhilfe/altquelle";
 
@@ -91,9 +92,9 @@ const FREITEXTE = FRAGEN_ALT.filter((f) => f.typ === "freitext" || f.typ === "er
    nach „kein/keine/nicht/ohne" nicht als Treffer. Das Original kennt das nicht. Damit der Rest der Kalibrierung
    weiter gegen das Original gemessen wird, ist die Verneinung in diesem Test AUS (schalteVerneinung);
    sie selbst prueft freitext.faelle.test.ts. Danach steht der Schalter wieder wie vorher: er gilt fuer das ganze Modul (X17). */
-let vorher = true;
-beforeAll(() => { vorher = schalteVerneinung(false); });
-afterAll(() => { schalteVerneinung(vorher); });
+let vorher = true, vorherSchreibregel = true;
+beforeAll(() => { vorher = schalteVerneinung(false); vorherSchreibregel = schalteSchreibregel(false); });   /* Z480: ebenso die Tippfehler-Regeln, geprueft in tippfehler.test.ts */
+afterAll(() => { schalteVerneinung(vorher); schalteSchreibregel(vorherSchreibregel); });
 
 function vergleiche(
   bezeichnung: string,
