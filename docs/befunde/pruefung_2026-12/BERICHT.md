@@ -1,6 +1,6 @@
-# Zwischenbericht der großen Prüfung (Stand nach KZ1, 23.12.2026)
+# Zwischenbericht der großen Prüfung (Stand nach KZ2, 23.12.2026)
 
-375 von 391 Paketen fertig, die Endprüfung kommt noch dazu. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. Der volle Prüflauf (`check.sh`) ist grün, `v2/` neu gebaut (`funde/KZ1.md`).
+376 von 391 Paketen fertig, die Endprüfung kommt noch dazu. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. Der volle Prüflauf (`check.sh`) ist grün, `v2/` neu gebaut (`funde/KZ1.md`, `funde/KZ2.md`).
 
 | Thema | Geprüft | Geändert |
 |---|---|---|
@@ -69,5 +69,5 @@ Alle Punkte mit Belegen stehen in `offen.md`. Die wichtigsten:
 - Ob der Zweig am Ende live geht.
 
 ## Noch ungeprüft
-- Der Rest der Zweitprüfung und der dritten Prüfung, danach eine Kontrolle, die Endprüfung und die Freigabeseite.
+- Der Rest der Zweitprüfung und der dritten Prüfung, danach die Endprüfung mit eigener Kontrolle (KE1) und die Freigabeseite.
 - Mutationstest: auf dem Zweig nicht gemessen, das macht erst der Nachtlauf nach dem Livegang.
