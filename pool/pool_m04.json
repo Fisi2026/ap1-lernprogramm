@@ -4788,10 +4788,10 @@
     "schwierigkeit": 2,
     "frage": "In einem Messprogramm soll eine Temperatur mit Nachkommastellen (z. B. 21,75 °C) gespeichert werden; mit dem Wert soll anschließend gerechnet werden. Welcher Datentyp passt am besten?",
     "optionen": [
-      "float oder double, denn sie speichern Dezimalzahlen mit Nachkommastellen",
-      "integer, denn er speichert nur ganze Zahlen ohne Nachkommastellen",
-      "boolean, denn er speichert ausschließlich die beiden Werte true und false",
-      "string, denn er speichert Zeichenketten und damit auch jeden Messwert als Text"
+      "float oder double (Gleitkommazahl)",
+      "integer (Ganzzahl mit Vorzeichen)",
+      "boolean (Wahrheitswert)",
+      "string (Zeichenkette aus Text)"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
