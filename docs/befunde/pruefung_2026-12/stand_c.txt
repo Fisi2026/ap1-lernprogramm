@@ -23,7 +23,7 @@ PA1	App	fertig	1	Uebungspruefungen PS1 bis PS3 in der Pruefungssimulation auswae
 KX2	Kontrolle	fertig	1	voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	check.sh voll grün, v2/ neu gebaut, 3 rote Stellen behoben, Verneinungsregel gegen Fehler gesichert, Untergrenze der Testzahl 2409 auf 4293
 KX5	Kontrolle	fertig	1	voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	check.sh voll grün im ersten Lauf, v2/ mit den Tipps aus TI6 neu gebaut, nichts zu beheben
 CR2	Code	fertig	1	Audit neu/src/kern nach Pruefliste, Kommentare gegen den Code pruefen	Kern ganz gelesen, 15 Mängel in Bewertung, Ziehung, Lernstand, Tooltips, Kurs, Suche und Melden behoben (23 Tests, vorher rot), rund 25 Kommentare berichtigt, 2 Fragen offen; check.sh voll grün
-CR3	Code	offen	0	Audit neu/src/schirme, fragetypen, huelle nach Pruefliste, Kommentare gegen den Code pruefen	-
+CR3	Code	offen	1	Audit neu/src/schirme, fragetypen, huelle nach Pruefliste, Kommentare gegen den Code pruefen	-
 SI1	Sicherheit	offen	0	Audit Server, Eingaben, Kopfzeilen, Speicher nach OWASP; Datensparsamkeit: welche Daten, wie lange, noetig, Datenschutzhinweis; nur lokal	-
 SI3	Sicherheit	offen	0	Angriff auf lokale Kopie nachspielen, dazu Verwaltungsbereich: Anmeldung, Rechte, Fehlversuche, Protokoll (Abschnitt 11)	-
 SI2	Sicherheit	offen	0	Audit Lieferkette: Workflows, Rechte, Bau; jedes Fremdpaket noetig, gepflegt, Groesse; Unnoetiges ersetzen	-
