@@ -89,3 +89,4 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - CR1: `kern/herkunfthinweis.ts`, `vorWann` zählt 24-Stunden-Schritte: gestern 23 Uhr, heute 10 Uhr gelesen ergibt „heute“. `wannWieder` in `fehlerdeck.ts` rechnet seit CR2 in Kalendertagen; hier genauso.
 - CR1 (für das nächste Kontroll-Paket): 93 neue Tests in `neu/` (`cr1.test.ts`, `kursmd.mutanten.test.ts`), Sollwert der Testzahl nachziehen. `v2/` ist unverändert.
 - SI3 (für RG1): Kein Test hält fest, dass eine Meldung mit HTML in der Verwaltungsansicht als Text erscheint (`Meldungsliste.tsx`), und dass `dangerouslySetInnerHTML` nur mit `svgInhalt` vorkommt (heute 3 Stellen). Beides als feste Regel prüfen, falls noch nicht abgedeckt.
+- GV1 (für CK1 bis CK3): Vergleichslauf `vergleich.mjs`, Ablauf in `funde/GV1.md`. Vor jedem Paket nach `hoch.sh` neu `aufzeichnen`, denn auch fremde Code-Änderungen der letzten Stunden stehen sonst als Abweichung da.
