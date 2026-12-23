@@ -55,5 +55,5 @@ Z305	Dritte Pruefung	fertig	1	offene Fragen, blind loesen und messen: M05-109,M0
 Z307	Dritte Pruefung	offen	0	offene Fragen, blind loesen und messen: M08-011,M08-012,M08-014,M08-110,M08-112,M08-309,M08-311,M08-312,M08-325,M08-328,M08-336,M06-543	-
 Z317	Dritte Pruefung	fertig	1	Konsole: sudo ueberlesen und nbtstat, neu/src/kern/befehl.ts (Abschnitt 13)	2 Funde behoben: sudo wird überlesen (mit Ausnahmen), nbtstat -a/-A getrennt; 33 neue Tests, Gegenprüfung 16.110 Paare
 KX7	Kontrolle	fertig	1	uebernimmt KX4 und KX6 (auch deren Zeilen in fuer_c.md) und KZ0: voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	check.sh mit CI=true grün, 4669 Tests; Rauchtest, axe, Semgrep, Offline-Test grün; 2 Punkte aus fuer_c.md behoben (Code-Reihenfolge, Lexikon), 3 begründet gelassen
-KZ1	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben	-
+KZ1	Kontrolle	offen	1	voller check.sh samt Bau v2/, Rot beheben	-
 KZ2	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben	-
