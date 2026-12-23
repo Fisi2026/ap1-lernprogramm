@@ -5,7 +5,8 @@
    ⛔ `kern/netzplan.ts` (Lern-Netzplan) bleibt unberuehrt.
    Zaehlung ab 0 (FAZ des ersten Vorgangs = 0), anders als Gantt – nicht angleichen.
    ============================================================================ */
-import { netzplanBerechne, type NetzplanKnoten } from "../generatoren.ts";
+import { netzplanBerechne, type NetzplanKnoten } from "../terminplan.ts";
+import { mitKomma } from "../zahlform.ts";
 import { jsonKopie } from "../kopie.ts";
 import { istObjekt, istText, istZahl } from "../pruefe.ts";
 import { saubereZahl } from "./zahlfeld.ts";
@@ -167,7 +168,7 @@ export const gleicheMenge = (a: readonly string[], b: readonly string[]): boolea
   new Set(a).size === new Set(b).size && a.every((x) => b.includes(x));
 
 /* ---- Elemente und Punkte (Entscheid 16) ---- */
-export const zahlText = (n: number): string => String(Math.round(n * 1e6) / 1e6).replace(".", ",");
+export const zahlText = (n: number): string => mitKomma(Math.round(n * 1e6) / 1e6);
 
 const gewichte = (frage: NeuFrage): Record<string, unknown> => (istObjekt(frage.gewichte) ? frage.gewichte : {});
 const zahlOder0 = (x: unknown): number => (istZahl(x) && Number.isFinite(x) ? x : 0);

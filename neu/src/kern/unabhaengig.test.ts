@@ -4,7 +4,7 @@
 import { describe, it, expect } from "vitest";
 import { FRAGEN } from "@/daten/laden";
 import { FAELLE } from "@/daten/faelle";
-import { ganttBerechne, netzplanBerechne, type NetzplanEingang } from "./generatoren.ts";
+import { ganttBerechne, netzplanBerechne, type NetzplanEingang } from "./terminplan.ts";
 import { aufgabeDerArt, bewerteZufall, type Zufallsaufgabe } from "./generator";
 import { leererStand } from "./stand";
 import { neuUrteile, neuLoesung } from "./neutypen/register.ts";

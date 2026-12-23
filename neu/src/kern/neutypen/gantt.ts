@@ -6,7 +6,7 @@
    Ueberzaehlig angekreuzte Vorgaenger heben in ihrer Zeile je ein richtiges Paar auf – sonst braechte „alles ankreuzen“ volle Punkte.
    Antwort: `werte = { zeiten: { [id]: { start, ende } }, vorgaenger: { [id]: id[] } }`.
    ============================================================================ */
-import { ganttBerechne } from "../generatoren.ts";
+import { ganttBerechne } from "../terminplan.ts";
 import { istObjekt, istText, istZahl } from "../pruefe.ts";
 import { fehlerDerVorgaenge, vorgaenge, type Vorgang } from "./netzplan_rechnen.ts";
 import { istHalbePunkte } from "./punkteliste.ts";

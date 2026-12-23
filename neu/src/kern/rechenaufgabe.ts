@@ -10,6 +10,7 @@
    ⛔ Importiert wird relativ mit Endung `.ts`, nie ueber `@/` (E49).
    ============================================================================ */
 import { da } from "./da.ts";
+import { mitKomma } from "./zahlform.ts";
 import { rundeAuf, runde2 } from "./zahlen.ts";
 import { pick, type Zufall } from "./zufall.ts";
 
@@ -109,7 +110,7 @@ export function formatZahl(v: unknown, dezimalen?: unknown): string {
   }
   const r = runde2(v);
   const ganz = Math.abs(r % 1) < 1e-9;
-  return tausender(ganz ? String(Math.round(r)) : String(r).replace(".", ","));
+  return tausender(ganz ? String(Math.round(r)) : mitKomma(r));
 }
 /* Platzhalter: {name}, {ausdruck} (voller Formelsyntax) und {ausdruck|2} für feste
    Nachkommastellen – z. B. "{preisCent/100|2} EUR" bei ganzzahlig gezogenen Cent-Werten.

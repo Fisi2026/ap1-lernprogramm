@@ -232,16 +232,15 @@ function bewerte(frage: NeuFrage, werte: unknown): ElementUrteil[] {
 }
 
 const maximum = (f: NeuFrage): number => alle(f).reduce((n, s) => n + s.punkte, 0);
-const alsText = (n: number): string => zahlText(n);
 
 function loesung(f: NeuFrage): unknown {
   const e = ergebnis(f);
-  const muster = Array.isArray(f.musterweg) && f.musterweg.every(istText) ? f.musterweg : zwischen(f).map((s) => alsText(s.wert));
-  return { zeilen: [...muster], ergebnis: e ? alsText(e.wert) + (einheit(f) ? " " + einheit(f) : "") : "" };
+  const muster = Array.isArray(f.musterweg) && f.musterweg.every(istText) ? f.musterweg : zwischen(f).map((s) => zahlText(s.wert));
+  return { zeilen: [...muster], ergebnis: e ? zahlText(e.wert) + (einheit(f) ? " " + einheit(f) : "") : "" };
 }
 function falsch(f: NeuFrage): unknown {
   const e = ergebnis(f);
-  return { zeilen: [], ergebnis: e ? alsText(Math.ceil(Math.abs(e.wert) + e.tol) + 7) : "" };
+  return { zeilen: [], ergebnis: e ? zahlText(Math.ceil(Math.abs(e.wert) + e.tol) + 7) : "" };
 }
 
 function pruefeSchritte(frage: NeuFrage, need: Need): void {

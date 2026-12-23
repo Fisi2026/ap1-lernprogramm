@@ -5,6 +5,7 @@
    bekommt die Soll-Zeile mit den meisten Trefferpunkten, jede Soll-Zeile hoechstens einmal (`felder_zuordnung.ts`).
    ============================================================================ */
 import { istObjekt, istText, istZahl, listeAus } from "../pruefe.ts";
+import { mitKomma } from "../zahlform.ts";
 import { toleranzFuer } from "../zahlen.ts";
 import { istBegriffe, trifftBegriffe } from "./begriffe.ts";
 import { istAdressformat, normAdresse } from "./felder_adresse.ts";
@@ -29,7 +30,6 @@ const zahlen = (z: Zelle): number[] => (Array.isArray(z.loesung) ? z.loesung.fil
 const toleranz = (z: Zelle): number => (istZahl(z.toleranz) ? z.toleranz : toleranzFuer());
 const einheit = (z: Zelle): string => (istText(z.einheit) ? z.einheit : "");
 const muster = (z: Zelle): string => (istText(z.muster) ? z.muster : "");
-const alsText = (n: number): string => String(n).replace(".", ",");
 
 const optionenOk = (o: unknown): o is string[] =>
   Array.isArray(o) && o.length >= 2 && listeAus(istText)(o) && !o.some(leererText) && new Set(o).size === o.length;
@@ -62,8 +62,8 @@ const ARTEN: ReadonlyMap<unknown, Art> = new Map<unknown, Art>([
       (z.toleranz === undefined || (istZahl(z.toleranz) && z.toleranz >= 0)) &&
       /* ±0,01 liesse „0,01“ fuer 0,02 gelten: bei so kleinen Loesungen nennt die Frage ihre Toleranz selbst. */
       (z.toleranz !== undefined || zahlen(z).every((x) => x === 0 || Math.abs(x) >= 0.1)) && (z.einheit === undefined || !leererText(z.einheit)),
-    loesung: (z) => alsText(zahlen(z)[0] ?? 0),
-    falsch: (z) => alsText(Math.ceil(Math.max(0, ...zahlen(z)) + toleranz(z)) + 7),
+    loesung: (z) => mitKomma(zahlen(z)[0] ?? 0),
+    falsch: (z) => mitKomma(Math.ceil(Math.max(0, ...zahlen(z)) + toleranz(z)) + 7),
   }],
   ["auswahl", {
     leer: (w) => !istZahl(w),

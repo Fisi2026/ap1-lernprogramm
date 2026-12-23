@@ -23,3 +23,5 @@ export function istIp(t: string): boolean {
   const g = /^([0-9]{1,3})\.([0-9]{3})\.([0-9]{3})\.([0-9]{3})$/.exec(t);
   return g !== null && Number(g[1]) <= 255 && [g[2], g[3], g[4]].every((x) => Number(x) >= 100 && Number(x) <= 255);
 }
+/** Dezimalpunkt als Komma: 1.5 → „1,5“. Rundet nicht und setzt keine Tausenderpunkte. */
+export const mitKomma = (n: number): string => String(n).replace(".", ",");

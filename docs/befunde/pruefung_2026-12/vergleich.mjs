@@ -177,11 +177,12 @@ async function rechne(quelle, pool) {
       }
     });
     await gruppe("generator gantt", () => { for (let i = 0; i < 400; i++) { const r = mb(i * 31 + 5); kurz(`gantt ${i}`, () => [G.genGantt(r), r()]); } });
-    await gruppe("netzplan und gantt rechnen", () => {
+    await gruppe("netzplan und gantt rechnen", async () => {
+      const TP = G.netzplanBerechne ? G : await K("terminplan");   // CK1: aus generatoren.ts gezogen
       for (let i = 0; i < 1500; i++) {
         const n = 1 + Math.floor(rng() * 9), v = Array.from({ length: n }, (_x, j) => ({ id: String.fromCharCode(65 + j), name: "V" + j, dauer: Math.floor(rng() * 9), vorgaenger: Array.from({ length: j }, (_y, k) => String.fromCharCode(65 + k)).filter(() => rng() < 0.35) }));
         if (i % 25 === 0) v[0].vorgaenger = [String.fromCharCode(64 + n)]; if (i % 40 === 0) v.reverse();
-        ruf("netzplanBerechne", G.netzplanBerechne, structuredClone(v)); ruf("ganttBerechne", G.ganttBerechne, structuredClone(v));
+        ruf("netzplanBerechne", TP.netzplanBerechne, structuredClone(v)); ruf("ganttBerechne", TP.ganttBerechne, structuredClone(v));
       }
     });
 
