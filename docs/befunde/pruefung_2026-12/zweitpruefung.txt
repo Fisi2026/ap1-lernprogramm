@@ -83,3 +83,18 @@ M04-005	bestaetigt	Z009: Lease, T1 bei 50 % und T2 bei 87,5 % richtig
 M04-009	bestaetigt	Z009: Quellcode für die Empfänger bei Weitergabe, eigene Nutzung frei
 M04-012	berichtigt	Z009: Ergebnis 12 stimmt; Bewertung lehnte richtige Tabellen ab und nahm den Fragetext an
 M04-015	bestaetigt	Z009: Kabel, eigene Adresse, Erreichbarkeit in sinnvoller Reihenfolge, Eingrenzen zählt ebenfalls
+M04-239	bestaetigt	Z011: Programm, vorhandene PCs und Gruppenrichtlinien sprechen nur für Windows
+M04-240	bestaetigt	Z011: Vier eindeutige Zuordnungen, iOS passt nirgends (verschiedene Hersteller, Xcode nur auf macOS)
+M04-241	bestaetigt	Z011: Programme, Treiber und Aufwand sind zu prüfen, die drei anderen Punkte hängen nicht am Betriebssystem
+M04-303	bestaetigt	Z011: Ersteller, Inhalt und Verbindlichkeit richtig, drei Kernpunkte zu drei Unterschieden
+M04-309	bestaetigt	Z011: m:n in beide Richtungen, Zwischentabelle mit zwei Fremdschlüsseln
+M04-316	bestaetigt	Z011: Kein Vertrauen allein durch WLAN oder VPN, jeder Zugriff wird geprüft
+M04-322	bestaetigt	Z011: Reihenfolge eigene Adresse, Gateway, Server, Weg, Name, Firewall ist fachlich richtig
+M04-564	bestaetigt	Z011: Broadcast endet an der VLAN-Grenze, Relay schickt Unicast und trägt giaddr ein
+M04-565	bestaetigt	Z011: T1 nach 4 h, T2 nach 7 h, Beispiel 11:30 plus 8 h = 19:30 nachgerechnet
+M04-566	bestaetigt	Z011: Fremder DHCP-Server und DHCP-Snooping richtig beschrieben
+M04-567	bestaetigt	Z011: APIPA, fehlendes Gateway, release und renew richtig gedeutet
+M04-735	bestaetigt	Z011: Vier Mängel, je Prinzip und Vorschlag ein Kernpunkt, Grundsätze nach ISO 9241-110 richtig
+M04-750	bestaetigt	Z011: Reihenfolge begründet, Deutung der Ergebnisse stimmt
+M04-800	bestaetigt	Z011: Zwei Akteure, drei Anwendungsfälle, vier Assoziationen folgen aus dem Text
+M04-801	bestaetigt	Z011: include vom Basisfall weg, extend zum Basisfall hin, beide Signalwörter stehen im Text
