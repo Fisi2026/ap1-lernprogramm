@@ -17,7 +17,6 @@ import { istMarkiert, markierteIds, verwaisteMarkierungen, entferneMarkierung, m
 import { teilAus } from "@/kern/wichtigkeit";
 import { notizFuer, notizIds, setzeNotiz } from "@/kern/notiz";
 
-const TEIL_NAME = { ap1: "AP1", ap2: "AP2", beide: "AP1 + AP2" } as const;
 import { gekonnteIds, gekonnteArten, genSchluessel, verwaisteGekonnte, holeZurueck, holeAlleZurueck } from "@/kern/gekonnt";
 import { artName } from "@/kern/generator";
 import type { StandHaken } from "@/huelle/useLernstand";
@@ -26,39 +25,58 @@ import { Kennung } from "./Kennung";
 import { VerwaisteKennungen } from "./VerwaisteKennungen";
 import { shuffle } from "@/kern/zufall";
 
+const TEIL_NAME = { ap1: "AP1", ap2: "AP2", beide: "AP1 + AP2" } as const;
 const nachId = (id: string) => frageMitId(id);
 const mische = shuffle as (a: string[]) => string[];
 
+type Oeffne = ((id: string) => void) | undefined;
+
+/** Kennung, Modul und Thema einer Frage als Titel einer Zeile. */
+function Fragentitel({ id, oeffneFrage }: { id: string; oeffneFrage: Oeffne }) {
+  const f = frageMitId(id);
+  return (
+    <>
+      <Kennung id={id} oeffne={f ? oeffneFrage : undefined} className="text-[0.8125rem] text-muted-foreground" />
+      <span className="truncate">{f ? `${modulName(f.modul)} · ${f.thema}` : "Ohne Frage im Bestand"}</span>
+    </>
+  );
+}
+const fragenanfang = (id: string): string => (frageMitId(id)?.frage ?? "").slice(0, 80);
+
+/** Eine Zeile der Listen „Übersicht“ und „Übersprungen“ mit einem Knopf rechts; `art` nur bei einer Rechenart. */
+function Zeile({ art, titel, beschreibung, knopf, label, aufKlick }: {
+  art?: string; titel: ReactNode; beschreibung: string; knopf: string; label: string; aufKlick: () => void;
+}) {
+  return (
+    <Item asChild variant="outline" size="sm">
+      <li data-art={art}>
+      <ItemContent className="min-w-0">
+        <ItemTitle className="w-full min-w-0">{titel}</ItemTitle>
+        <ItemDescription className="truncate">{beschreibung}</ItemDescription>
+      </ItemContent>
+      <ItemActions>
+        <Button size="sm" variant="secondary" aria-label={label} onClick={aufKlick}>
+          {knopf}
+        </Button>
+      </ItemActions>
+      </li>
+    </Item>
+  );
+}
+
 function Uebersicht({ ids, aendere, oeffneFrage }: {
-  ids: string[]; aendere: StandHaken["aendere"]; oeffneFrage?: ((id: string) => void) | undefined;
+  ids: string[]; aendere: StandHaken["aendere"]; oeffneFrage: Oeffne;
 }) {
   return (
     <Card className="gap-2 p-5">
       <h2 className="text-[0.9375rem] font-semibold">Übersicht</h2>
       {/* Item-Liste (N25 P5): ItemGroup traegt `list`, jedes Item `listitem`. */}
       <ItemGroup className="gap-2" data-teil="markiert-liste">
-        {ids.map((id) => {
-          const f = frageMitId(id)!; // markierteIds laesst nur Fragen aus dem Pool durch
-          return (
-            <Item key={id} asChild variant="outline" size="sm">
-              <li>
-              <ItemContent className="min-w-0">
-                <ItemTitle className="w-full min-w-0">
-                  <Kennung id={id} oeffne={oeffneFrage} className="text-[0.8125rem] text-muted-foreground" />
-                  <span className="truncate">{modulName(f.modul)} · {f.thema}</span>
-                </ItemTitle>
-                <ItemDescription className="truncate">{(f.frage ?? "").slice(0, 80)}</ItemDescription>
-              </ItemContent>
-              <ItemActions>
-                <Button size="sm" variant="secondary" aria-label={`Markierung ${id} entfernen`}
-                        onClick={() => aendere((s) => entferneMarkierung(s, id))}>
-                  Entfernen
-                </Button>
-              </ItemActions>
-              </li>
-            </Item>
-          );
-        })}
+        {ids.map((id) => (
+          <Zeile key={id} titel={<Fragentitel id={id} oeffneFrage={oeffneFrage} />} beschreibung={fragenanfang(id)}
+                 knopf="Entfernen" label={`Markierung ${id} entfernen`}
+                 aufKlick={() => aendere((s) => entferneMarkierung(s, id))} />
+        ))}
       </ItemGroup>
     </Card>
   );
@@ -126,7 +144,7 @@ export function Markiert({ lernstand, oeffneFrage }: { lernstand: StandHaken; oe
 }
 
 /** SN1: alle Fragen mit eigener Notiz, unabhängig vom Prüfungsteil. Ohne Notiz bleibt der Abschnitt weg. */
-function Notizen({ lernstand, oeffneFrage }: { lernstand: StandHaken; oeffneFrage?: ((id: string) => void) | undefined }) {
+function Notizen({ lernstand, oeffneFrage }: { lernstand: StandHaken; oeffneFrage: Oeffne }) {
   const { stand, aendere } = lernstand;
   const ids = notizIds(stand);
   if (ids.length === 0) return null;
@@ -141,8 +159,7 @@ function Notizen({ lernstand, oeffneFrage }: { lernstand: StandHaken; oeffneFrag
               <li>
                 <ItemContent className="min-w-0">
                   <ItemTitle className="w-full min-w-0">
-                    <Kennung id={id} oeffne={f ? oeffneFrage : undefined} className="text-[0.8125rem] text-muted-foreground" />
-                    <span className="truncate">{f ? `${modulName(f.modul)} · ${f.thema}` : "Ohne Frage im Bestand"}</span>
+                    <Fragentitel id={id} oeffneFrage={oeffneFrage} />
                   </ItemTitle>
                   <p className="text-[0.8125rem] leading-relaxed whitespace-pre-line [overflow-wrap:anywhere]">{notizFuer(stand, id)}</p>
                 </ItemContent>
@@ -164,60 +181,31 @@ function Notizen({ lernstand, oeffneFrage }: { lernstand: StandHaken; oeffneFrag
   );
 }
 
-/** Eine Zeile unter „Übersprungen“ – für eine Rechenart (`art`) wie für eine einzelne Frage. */
-function UebersprungenZeile({ art, titel, beschreibung, label, zurueck }: {
-  art?: string; titel: ReactNode; beschreibung: string; label: string; zurueck: () => void;
-}) {
-  return (
-    <Item asChild variant="outline" size="sm">
-      <li data-art={art}>
-      <ItemContent className="min-w-0">
-        <ItemTitle className="w-full min-w-0">{titel}</ItemTitle>
-        <ItemDescription className="truncate">{beschreibung}</ItemDescription>
-      </ItemContent>
-      <ItemActions>
-        <Button size="sm" variant="secondary" aria-label={label} onClick={zurueck}>
-          Zurückholen
-        </Button>
-      </ItemActions>
-      </li>
-    </Item>
-  );
-}
-
 /** Erst die ausgeblendeten Rechenarten, dann die einzelnen Fragen. */
 function UebersprungenListe({ ids, artenAus, aendere, oeffneFrage }: {
   ids: string[]; artenAus: ReturnType<typeof gekonnteArten>;
-  aendere: StandHaken["aendere"]; oeffneFrage?: ((id: string) => void) | undefined;
+  aendere: StandHaken["aendere"]; oeffneFrage: Oeffne;
 }) {
   return (
     <ItemGroup className="gap-2" data-teil="uebersprungen-liste">
       {artenAus.map((art) => (
-        <UebersprungenZeile key={"art-" + art} art={art}
-          titel={<span className="truncate">Rechenaufgabe: {artName(art)}</span>}
-          beschreibung="Mit Zufallswerten – die ganze Art ist ausgeblendet."
-          label={`Rechenaufgabe ${artName(art)} zurückholen`}
-          zurueck={() => aendere((s) => holeZurueck(s, genSchluessel(art)))} />
+        <Zeile key={"art-" + art} art={art}
+               titel={<span className="truncate">Rechenaufgabe: {artName(art)}</span>}
+               beschreibung="Mit Zufallswerten – die ganze Art ist ausgeblendet."
+               knopf="Zurückholen" label={`Rechenaufgabe ${artName(art)} zurückholen`}
+               aufKlick={() => aendere((s) => holeZurueck(s, genSchluessel(art)))} />
       ))}
-      {ids.map((id) => {
-        const f = frageMitId(id)!; // gekonnteIds laesst nur Fragen aus dem Pool durch
-        return (
-          <UebersprungenZeile key={id}
-            titel={<>
-              <Kennung id={id} oeffne={oeffneFrage} className="text-[0.8125rem] text-muted-foreground" />
-              <span className="truncate">{modulName(f.modul)} · {f.thema}</span>
-            </>}
-            beschreibung={(f.frage ?? "").slice(0, 80)}
-            label={`${id} zurückholen`}
-            zurueck={() => aendere((s) => holeZurueck(s, id))} />
-        );
-      })}
+      {ids.map((id) => (
+        <Zeile key={id} titel={<Fragentitel id={id} oeffneFrage={oeffneFrage} />} beschreibung={fragenanfang(id)}
+               knopf="Zurückholen" label={`${id} zurückholen`}
+               aufKlick={() => aendere((s) => holeZurueck(s, id))} />
+      ))}
     </ItemGroup>
   );
 }
 
 /** Die per „Kann ich schon“ ausgeblendeten Fragen (25.11.2026). */
-function Uebersprungen({ lernstand, oeffneFrage }: { lernstand: StandHaken; oeffneFrage?: ((id: string) => void) | undefined }) {
+function Uebersprungen({ lernstand, oeffneFrage }: { lernstand: StandHaken; oeffneFrage: Oeffne }) {
   const { stand, aendere } = lernstand;
   const ids = gekonnteIds(stand, nachId);
   const ohne = verwaisteGekonnte(stand, nachId);
