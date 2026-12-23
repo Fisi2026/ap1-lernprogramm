@@ -13,7 +13,6 @@
 import { useMemo, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { ChevronRight } from "lucide-react";
@@ -23,6 +22,7 @@ import {
 } from "@/kern/netzplan";
 import type { NetzplanAufgabe, NetzplanVorgang, Eingaben, Feld } from "@/kern/netzplan";
 import type { StandHaken } from "@/huelle/useLernstand";
+import { Szenariokarte } from "./Szenariokarte";
 
 /* Maszе des Knotens und der Luecken — hier, weil die Pfeile damit rechnen. */
 const BREIT = 180;
@@ -61,7 +61,7 @@ export function Netzplan({ lernstand }: { lernstand: StandHaken }) {
   return (
     <div className="min-h-0 overflow-auto px-6 pt-4 pb-6">
       <div className="flex flex-col gap-4">
-        <Szenario aufgabe={aufgabe} />
+        <Szenariokarte szenario={aufgabe.szenario} lesehilfe="FAZ | Dauer | FEZ oben · SAZ | GP | SEZ unten · Zählung ab 0" />
 
         <Plan daten={daten} eingaben={eingaben} geprueft={geprueft} setze={setze} />
 
@@ -79,22 +79,6 @@ export function Netzplan({ lernstand }: { lernstand: StandHaken }) {
         )}
       </div>
     </div>
-  );
-}
-
-function Szenario({ aufgabe }: { aufgabe: NetzplanAufgabe }) {
-  return (
-    <Card className="px-5 py-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <Badge className="font-normal">{aufgabe.szenario.titel}</Badge>
-        <span className="text-[0.8125rem] text-muted-foreground">
-          FAZ | Dauer | FEZ oben · SAZ | GP | SEZ unten · Zählung ab 0
-        </span>
-      </div>
-      <p className="mt-2 max-w-[80ch] text-[0.9375rem] leading-relaxed">
-        {aufgabe.szenario.text}
-      </p>
-    </Card>
   );
 }
 

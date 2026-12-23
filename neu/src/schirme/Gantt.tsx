@@ -12,7 +12,6 @@
 import { useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -23,6 +22,7 @@ import {
 } from "@/kern/gantt";
 import type { GanttAufgabe, Eingaben, Feld } from "@/kern/gantt";
 import type { StandHaken } from "@/huelle/useLernstand";
+import { Szenariokarte } from "./Szenariokarte";
 
 /* N25 P6b: das Feld ist shadcn `Input`; hier steht nur, was davon abweicht (schmal,
    zentriert, Monoschrift). ⚠️ `md:text-…` mit, sonst gewinnt ab md das `md:text-sm` des Bausteins. */
@@ -70,7 +70,7 @@ export function Gantt({ lernstand }: { lernstand: StandHaken }) {
   return (
     <div ref={seite} tabIndex={-1} className="min-h-0 overflow-auto px-6 pt-4 pb-6 outline-none">
       <div className="flex flex-col gap-4">
-        <Szenario aufgabe={aufgabe} />
+        <Szenariokarte szenario={aufgabe.szenario} lesehilfe="Ende-Start-Beziehung · Tag 1 = Projektstart" />
 
         {/* N25 P6b: `Table` bringt den Rollbereich selbst mit (table-container). */}
         <Planungstabelle daten={daten} eingaben={eingaben} geprueft={geprueft} setze={setze} />
@@ -84,22 +84,6 @@ export function Gantt({ lernstand }: { lernstand: StandHaken }) {
         )}
       </div>
     </div>
-  );
-}
-
-function Szenario({ aufgabe }: { aufgabe: GanttAufgabe }) {
-  return (
-    <Card className="px-5 py-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <Badge className="font-normal">{aufgabe.szenario.titel}</Badge>
-        <span className="text-[0.8125rem] text-muted-foreground">
-          Ende-Start-Beziehung · Tag 1 = Projektstart
-        </span>
-      </div>
-      <p className="mt-2 max-w-[80ch] text-[0.9375rem] leading-relaxed">
-        {aufgabe.szenario.text}
-      </p>
-    </Card>
   );
 }
 
