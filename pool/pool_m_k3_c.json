@@ -103,10 +103,6 @@
     "schluesselbegriffe": {
       "pflicht": [
         [
-          "Access-Port",
-          "Access Port",
-          "Accessport",
-          "Zugangsport",
           "nur ein VLAN",
           "nur einem VLAN",
           "genau ein VLAN",
@@ -115,22 +111,50 @@
           "einzelnes VLAN",
           "Endgerät VLAN",
           "Port für Endgeräte",
-          "Endgeräteport"
+          "Endgeräteport",
+          "ein VLAN",
+          "einem VLAN",
+          "einem einzigen VLAN",
+          "einem bestimmten VLAN",
+          "ungetaggt",
+          "untagged",
+          "PC angeschlossen",
+          "PC anschließen",
+          "einzelner PC",
+          "einzelne Rechner",
+          "einer Abteilung",
+          "steckt PC",
+          "PC dran",
+          "Access Endgerät",
+          "ein Endgerät",
+          "einem Endgerät"
         ],
         [
-          "Trunk-Port",
-          "Trunk Port",
-          "Trunk",
           "mehrere VLANs",
           "mehreren VLANs",
-          "alle VLANs",
           "viele VLANs",
           "verschiedene VLANs",
           "mehrere VLANs Leitung",
           "VLANs ein Kabel",
           "zwischen zwei Switchen VLANs",
           "Uplink VLANs",
-          "Switche VLANs"
+          "mehrerer VLANs",
+          "mehrere Netze",
+          "alle VLANs gleichzeitig",
+          "alle VLANs Leitung",
+          "alle VLANs gemeinsam",
+          "verschiedener VLANs",
+          "unterschiedliche VLANs",
+          "verbindet Switche",
+          "Switche verbinden",
+          "Verbindung zwischen Switchen",
+          "von Switch zu Switch",
+          "VLANs transportiert",
+          "VLANs überträgt",
+          "VLANs weiterleitet",
+          "Sammelleitung",
+          "Trunk alle VLANs",
+          "überträgt alle VLANs"
         ],
         [
           "tagged",
@@ -154,7 +178,11 @@
           "Zusatzinfo VLAN",
           "Aufkleber",
           "ohne Tag",
-          "kein Tag"
+          "kein Tag",
+          "Tag",
+          "auseinanderhalten",
+          "Gruppennummer",
+          "Tags"
         ]
       ],
       "kuer": [
@@ -314,7 +342,14 @@
           "Firewall Subnetzmaske",
           "ACL Subnetzmaske",
           "Zugriffsregel Subnetzmaske",
-          "Zugriffsliste Subnetzmaske"
+          "Zugriffsliste Subnetzmaske",
+          "Gateway Sperrregel",
+          "Routing Sperrregel",
+          "SVI Sperrregel",
+          "Schnittstelle Sperrregel",
+          "Trunk Sperrregel",
+          "Uplink Sperrregel",
+          "Sperrregel Subnetzmaske"
         ],
         [
           "Gateway Routing Trunk",
@@ -401,7 +436,24 @@
           "Uplink Firewall Subnetzmaske",
           "Uplink ACL Subnetzmaske",
           "Uplink Zugriffsregel Subnetzmaske",
-          "Uplink Zugriffsliste Subnetzmaske"
+          "Uplink Zugriffsliste Subnetzmaske",
+          "Gateway Routing Sperrregel",
+          "Gateway SVI Sperrregel",
+          "Gateway Schnittstelle Sperrregel",
+          "Gateway Trunk Sperrregel",
+          "Gateway Uplink Sperrregel",
+          "Gateway Sperrregel Subnetzmaske",
+          "Routing Trunk Sperrregel",
+          "Routing Uplink Sperrregel",
+          "SVI Trunk Sperrregel",
+          "SVI Uplink Sperrregel",
+          "Schnittstelle Trunk Sperrregel",
+          "Schnittstelle Uplink Sperrregel",
+          "Routing Sperrregel Subnetzmaske",
+          "SVI Sperrregel Subnetzmaske",
+          "Schnittstelle Sperrregel Subnetzmaske",
+          "Trunk Sperrregel Subnetzmaske",
+          "Uplink Sperrregel Subnetzmaske"
         ],
         [
           "ipconfig",
@@ -421,7 +473,12 @@
           "kontrollieren",
           "überprüfen",
           "Konfig anschauen",
-          "vergleichen"
+          "vergleichen",
+          "anzeigen lassen",
+          "schauen",
+          "anschauen",
+          "ansehen",
+          "testen"
         ]
       ],
       "kuer": [

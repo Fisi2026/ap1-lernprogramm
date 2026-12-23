@@ -655,7 +655,6 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Ping",
               "Schicht 1",
               "Vermittlungsschicht",
               "Netzwerkschicht",
@@ -681,10 +680,18 @@
               "Routing ok",
               "über die Nummer erreicht",
               "Leitung in Ordnung",
-              "IP erreichbar",
               "physikalisch in Ordnung",
               "Bitübertragungsschicht",
-              "Vermittlung funktioniert"
+              "Vermittlung funktioniert",
+              "Verbindung steht",
+              "Verbindung in Ordnung",
+              "Verbindung funktioniert",
+              "Verbindung ist da",
+              "Netz ist in Ordnung",
+              "unterste Schichten",
+              "Schichten 1, 2 und 3",
+              "Netzwerkverbindung steht",
+              "Netz ok"
             ]
           ]
         },
@@ -704,12 +711,9 @@
               "Schichten 1 bis 4",
               "Schichten 1-4",
               "Schicht 1-4",
-              "Seite über die IP",
-              "Seite IP öffnet",
               "Seite IP aufrufen",
               "Webseite IP",
               "Website IP",
-              "Wiki IP öffnet",
               "Wiki IP aufrufen",
               "IP Seite geht auf",
               "Verbindung Webserver",
@@ -718,8 +722,11 @@
               "Webserver antwortet",
               "Webserver erreichbar",
               "Webdienst läuft",
-              "HTTP funktioniert",
-              "Seite lädt IP"
+              "Seite lädt IP",
+              "HTTP in Ordnung",
+              "HTTP ok",
+              "Verbindung zum Server steht",
+              "vier Schichten"
             ]
           ]
         },
@@ -825,7 +832,14 @@
               "anderer PC betroffen",
               "andere Clients testen",
               "A-Record",
-              "Wiki Eintrag vorhanden"
+              "Wiki Eintrag vorhanden",
+              "Wiki Eintrag",
+              "Eintrag fehlt",
+              "Eintrag falsch",
+              "zweiten PC testen",
+              "anderen PC testen",
+              "andere Rechner testen",
+              "Zwischenspeicher leeren"
             ]
           ]
         }

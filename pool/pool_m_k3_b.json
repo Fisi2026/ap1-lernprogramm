@@ -25,7 +25,6 @@
               "Redundanz",
               "redundant",
               "doppelt",
-              "Ausfall eines Switches",
               "zweite übernimmt",
               "zweiter übernimmt",
               "andere übernimmt",
@@ -42,9 +41,6 @@
               "ein Switch kaputt"
             ],
             [
-              "ausfällt",
-              "Ausfall eines Switches",
-              "Ausfall eines",
               "übernimmt",
               "bringt nichts",
               "hilft nicht",
@@ -54,13 +50,34 @@
               "springt ein",
               "kaputt",
               "defekt",
-              "nur gegen"
+              "nur gegen",
+              "einspringen",
+              "einspringt",
+              "einer ausfällt",
+              "ein Switch ausfällt",
+              "wenn einer",
+              "eines einzelnen",
+              "einzelner Switch",
+              "nur bei Switches",
+              "nur bei den Switches",
+              "nur die Switches",
+              "nur vor",
+              "Geräteebene",
+              "nicht beim Strom",
+              "nicht für den Strom",
+              "wirkt nicht",
+              "nutzlos",
+              "sinnlos",
+              "aufgehoben",
+              "unwirksam",
+              "schützt Ausfall Switches",
+              "schützt Ausfall eines"
             ]
           ]
         },
         {
           "id": "p2",
-          "text": "gemeinsame Stromversorgung: beide an derselben USV",
+          "text": "gemeinsame Stromversorgung: beide an derselben USV – ist deren Akku leer, fallen beide aus",
           "punkte": 1,
           "begriffe": [
             [
@@ -90,15 +107,30 @@
               "selben Strom"
             ],
             [
-              "USV",
-              "Notstrom",
-              "Stromquelle",
-              "Stromausfall",
-              "kein Strom",
-              "ohne Strom",
+              "Akku leer",
+              "USV leer",
+              "USV ausfällt",
+              "fällt die USV aus",
+              "USV defekt",
+              "USV kaputt",
+              "USV versagt",
+              "Strom ausfällt",
               "Strom weg",
-              "Akku",
-              "Strom"
+              "ohne Strom",
+              "verlieren Strom",
+              "beide weg",
+              "beide betroffen",
+              "beide aus",
+              "gemeinsam aus",
+              "betrifft beide",
+              "trifft beide",
+              "Licht aus",
+              "Stromversorgung ausfällt",
+              "reißt beide",
+              "hilft nicht",
+              "hilft nichts",
+              "nützt nichts",
+              "bringt nichts"
             ]
           ]
         },
@@ -315,12 +347,16 @@
               "kontrolliert abschalten",
               "beendet ausschaltet",
               "ordentlich ausschaltet",
-              "ordentlich beendet"
+              "ordentlich beendet",
+              "von selbst ausschalten",
+              "von selbst aus",
+              "automatisch aus",
+              "Server ausgeschaltet",
+              "Rechner ausgeschaltet",
+              "Server ausschalten"
             ],
             [
               "Datenverlust",
-              "Daten",
-              "Dateien",
               "Software",
               "Programm",
               "Signal",
@@ -329,7 +365,28 @@
               "beschädigt",
               "vor Ort",
               "Restlaufzeit",
-              "kaputt"
+              "kaputt",
+              "Daten verloren",
+              "keine Daten verloren",
+              "Daten beschädigt",
+              "Daten heil",
+              "Dateisystem",
+              "Datenbanken",
+              "offene Dateien",
+              "Dateien gespeichert",
+              "niemand da",
+              "ohne Personal",
+              "ohne Admin",
+              "bevor der Akku",
+              "bevor die Batterie",
+              "Akku leer",
+              "Akkustand",
+              "nachts niemand",
+              "schützt Daten",
+              "Daten erhalten",
+              "Dateien erhalten",
+              "Daten retten",
+              "Daten speichern"
             ]
           ]
         },
@@ -371,6 +428,32 @@
               "verschiedene USVs",
               "verschiedenen USVs",
               "unterschiedliche USVs"
+            ],
+            [
+              "Single Point of Failure",
+              "SPOF",
+              "Netzteil",
+              "Netzteile",
+              "Stromkreis",
+              "Stromkreise",
+              "Stromquelle",
+              "Stromquellen",
+              "getrennt",
+              "unabhängig",
+              "andere weiter",
+              "andere übernimmt",
+              "eine ausfällt",
+              "einer ausfällt",
+              "eine kaputt",
+              "USV ausfällt",
+              "USV defekt",
+              "USV kaputt",
+              "falls eine",
+              "wenn eine",
+              "Ausfall einer",
+              "Ausfallsicherheit",
+              "A/B",
+              "einzelne Schwachstelle"
             ]
           ]
         }
@@ -605,7 +688,6 @@
               "Single Point of Failure",
               "SPOF",
               "nicht gut",
-              "schlecht",
               "nicht sicher",
               "unsicher",
               "nicht optimal",
@@ -647,7 +729,15 @@
               "Totalausfall",
               "komplett ausfallen",
               "hängen gleichen Strom",
-              "abhängig vom gleichen Strom"
+              "abhängig vom gleichen Strom",
+              "ist schlecht",
+              "schlechte Lösung",
+              "schlecht gelöst",
+              "schlecht umgesetzt",
+              "unzureichend",
+              "Redundanz fehlt",
+              "beide aus",
+              "Bewertung schlecht"
             ]
           ]
         },
@@ -692,8 +782,6 @@
               "zwei Stromkreise",
               "zwei Stromquellen",
               "zwei Stromanschlüsse",
-              "zwei Stromversorgungen",
-              "zweite Stromversorgung",
               "zweiter Stromkreis",
               "zweite Stromquelle",
               "zweites Netzteil",
@@ -710,7 +798,22 @@
               "jeder seine USV",
               "jeden Switch eigene",
               "getrennt absichern",
-              "einzeln absichern"
+              "einzeln absichern",
+              "zwei getrennte Stromversorgungen",
+              "zwei unabhängige Stromversorgungen",
+              "unabhängige Stromversorgung",
+              "zweite Stromversorgung einbauen",
+              "zweite Stromversorgung anschließen",
+              "zweite Stromversorgung installieren",
+              "zweite Stromversorgung nutzen",
+              "zweite unabhängige Stromversorgung",
+              "zusätzliche Stromversorgung",
+              "verschiedene Stromversorgungen",
+              "unterschiedliche Stromversorgungen",
+              "andere Stromversorgung",
+              "USV für jeden",
+              "pro Switch eine USV",
+              "Stromversorgung verwenden"
             ]
           ]
         }
@@ -835,7 +938,14 @@
           "macht zu",
           "schaltet aus",
           "abgeschaltet",
-          "schleifenfrei"
+          "schleifenfrei",
+          "geblockt",
+          "blocken",
+          "blockt",
+          "verhindert Loops",
+          "verhindert Schleifen",
+          "Ersatzweg",
+          "Ersatzverbindung"
         ]
       ],
       "kuer": [

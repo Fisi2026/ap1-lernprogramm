@@ -16087,7 +16087,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 3,
     "frage": "Aufgabe 1A: Ein mittelständisches Unternehmen betreibt einen zentralen Serverraum. Dort befinden sich: zwei Core-Switches, vier Access-Switches, zwei physische Server, ein zentrales NAS-System, eine Firewall, eine zentrale USV. Die beiden Core-Switches sind redundant miteinander verbunden. Beide hängen aber an derselben USV. Nach einem Stromausfall von etwa 15 Minuten treten folgende Probleme auf: Beide Core-Switches fallen gleichzeitig aus. Die Server sind nicht mehr erreichbar. Die USV hat die Systeme nicht ordnungsgemäß heruntergefahren. Ein Mitarbeiter berichtet, dass die letzte Datensicherung fünf Tage zurückliegt. 1A.3 Dimensionierung einer USV, c: Für die Geräte im Serverraum wurde eine Mindestleistung der USV von 1.950 W (1.560 W plus 25 % Reserve) berechnet. Begründen Sie, warum diese Leistung allein noch nicht ausreicht, um eine USV auszuwählen. Nennen Sie dazu drei weitere Auswahlkriterien.",
-    "musterloesung": "Die Watt-Angabe allein reicht nicht: (1) USVs werden in Voltampere (VA, Scheinleistung) angegeben – die Wirkleistung muss über den Leistungsfaktor umgerechnet werden (bei 0,9: 1.950 W / 0,9 ≈ 2.167 VA). (2) Die geforderte Überbrückungszeit bestimmt die nötige Akkukapazität. (3) Für Server ist die Bauart wichtig: eine Online-USV (VFI, Doppelwandler) liefert unterbrechungsfrei saubere Spannung. (4) Eine Schnittstelle (USB/Netzwerk) muss das automatische Herunterfahren der Server auslösen.",
+    "musterloesung": "Die Watt-Angabe allein reicht nicht: (1) USVs werden in Voltampere (VA, Scheinleistung) angegeben – die Wirkleistung muss über den Leistungsfaktor umgerechnet werden (bei 0,9: 1.950 W / 0,9 ≈ 2.167 VA). (2) Die geforderte Überbrückungszeit bestimmt die nötige Akkukapazität. (3) Für Server ist die Bauart wichtig: eine Online-USV (VFI, Doppelwandler) liefert unterbrechungsfrei saubere Spannung. (4) Eine Schnittstelle (USB/Netzwerk) muss das automatische Herunterfahren der Server auslösen. Ebenfalls möglich: (5) Anzahl der Ausgänge, Einbau im 19-Zoll-Schrank, Erweiterbarkeit, Anschaffungs- und Wartungskosten.",
     "punkteliste": {
       "nennungen": 3,
       "punkte": [
@@ -16207,6 +16207,63 @@
               "Kommunikation Server",
               "Managementkarte",
               "Netzwerkmodul"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Anschlüsse: genug und passende Ausgänge für alle Geräte",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Steckdosen",
+              "Steckplätze",
+              "Anzahl Ausgänge",
+              "Anzahl Anschlüsse",
+              "genug Anschlüsse",
+              "Ausgangsbuchsen",
+              "Kaltgerätebuchsen",
+              "wie viele Anschlüsse",
+              "genügend Anschlüsse",
+              "genügend Ausgänge",
+              "genug Ausgänge",
+              "ausreichend Anschlüsse"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Einbau und Erweiterbarkeit: passt in den 19-Zoll-Schrank, Akkus nachrüstbar",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "19 Zoll",
+              "Rackeinbau",
+              "Rack",
+              "Größe und Gewicht",
+              "Platzbedarf",
+              "erweiterbar",
+              "Erweiterbarkeit",
+              "Zukunftssicherheit",
+              "Skalierbarkeit",
+              "nachrüstbar",
+              "Höheneinheiten"
+            ]
+          ]
+        },
+        {
+          "id": "p7",
+          "text": "Kosten und Wartung: Anschaffung, Wirkungsgrad, Akkutausch",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Anschaffungskosten",
+              "Preis",
+              "Kosten",
+              "Wirkungsgrad",
+              "Wartung",
+              "Akkutausch",
+              "austauschbare Akkus"
             ]
           ]
         }
