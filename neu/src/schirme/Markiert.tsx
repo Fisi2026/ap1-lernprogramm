@@ -10,7 +10,6 @@
 import { useState, type ReactNode } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item";
 import { frageMitId } from "@/daten/laden";
@@ -24,6 +23,7 @@ import { artName } from "@/kern/generator";
 import type { StandHaken } from "@/huelle/useLernstand";
 import { Rundenlauf } from "./Rundenlauf";
 import { Kennung } from "./Kennung";
+import { VerwaisteKennungen } from "./VerwaisteKennungen";
 import { shuffle } from "@/kern/zufall";
 
 const nachId = (id: string) => frageMitId(id);
@@ -117,24 +117,11 @@ export function Markiert({ lernstand, oeffneFrage }: { lernstand: StandHaken; oe
 
       <Uebersprungen lernstand={lernstand} oeffneFrage={oeffneFrage} />
 
-      {verwaist.length > 0 && <Verwaist verwaist={verwaist} aendere={aendere} />}
+      {verwaist.length > 0 && (
+        <VerwaisteKennungen ids={verwaist}
+                            entferne={() => aendere((s) => verwaist.reduce((acc, id) => entferneMarkierung(acc, id), s))} />
+      )}
     </div>
-  );
-}
-
-/** Markierungen ohne Frage im Bestand: zeigen, auf Klick entfernen. */
-function Verwaist({ verwaist, aendere }: { verwaist: string[]; aendere: StandHaken["aendere"] }) {
-  return (
-    <Card className="gap-3 border-destructive/50 p-5">
-      <h2 className="text-[0.9375rem] font-semibold text-destructive">Ohne Frage im Bestand ({verwaist.length})</h2>
-      <div className="flex flex-wrap gap-1.5 font-mono text-[0.8125rem]">
-        {verwaist.map((id) => <Badge key={id} variant="outline">{id}</Badge>)}
-      </div>
-      <Button variant="secondary" size="sm" className="self-start"
-              onClick={() => aendere((s) => verwaist.reduce((acc, id) => entferneMarkierung(acc, id), s))}>
-        {verwaist.length === 1 ? "Diese Kennung entfernen" : `Diese ${verwaist.length} Kennungen entfernen`}
-      </Button>
-    </Card>
   );
 }
 

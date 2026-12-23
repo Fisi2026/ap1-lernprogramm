@@ -8,7 +8,6 @@
 import { useState } from "react";
 import { Kennung } from "./Kennung";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { Item, ItemActions, ItemContent, ItemGroup, ItemTitle } from "@/components/ui/item";
 import { cn } from "cn";
@@ -21,6 +20,7 @@ import type { StandHaken } from "@/huelle/useLernstand";
 import { modulName } from "@/kern/markiert";
 import { deckNachThema, themenRunde, type DeckThema, type RundenKarte } from "@/kern/uebungsrunde";
 import { Rundenlauf } from "./Rundenlauf";
+import { VerwaisteKennungen } from "./VerwaisteKennungen";
 
 export function Fehlerdeck({ lernstand, oeffneFrage }: { lernstand: StandHaken; oeffneFrage?: (id: string) => void }) {
   const { stand } = lernstand;
@@ -164,27 +164,15 @@ function Nachpruefungen({ n }: { n: { faellig: number; spaeter: number } }) {
 
 function Verwaist({ d, lernstand }: { d: ReturnType<typeof deckStand>; lernstand: StandHaken }) {
   return (
-    /* ⛔ Nicht verschweigen: eine Kennung ohne Frage im Bestand. Aufgeraeumt
-       wird erst auf Klick (`raeumeVerwaiste`), nie still beim Laden. */
-    <Card className="gap-3 border-destructive/50 p-5">
-      <h2 className="text-[0.9375rem] font-semibold text-destructive">
-        Ohne Frage im Bestand ({d.verwaist.length})
-      </h2>
+    /* ⛔ Loeschen ist der einzige Schritt, der Lernstand vernichtet — er passiert auf Klick, nicht nebenbei beim Laden
+       (anders als in der alten App, die das still in `sanitizeState` tut). */
+    <VerwaisteKennungen ids={d.verwaist.map((e) => e.id)}
+                        entferne={() => lernstand.aendere((s) => raeumeVerwaiste(s, (id) => frageMitId(id)))}>
       <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">
         Zu diesen Kennungen gibt es keine Frage mehr — vermutlich aus dem Bestand entfernt.
         Sie werden beim Üben übersprungen.
       </p>
-      <div className="flex flex-wrap gap-1.5 font-mono text-[0.8125rem]">
-        {d.verwaist.map((e) => <Badge key={e.id} variant="outline">{e.id}</Badge>)}
-      </div>
-      {/* ⛔ Loeschen ist der einzige Schritt, der Lernstand vernichtet — er
-          passiert auf Klick, nicht nebenbei beim Laden (anders als in der
-          alten App, die das still in `sanitizeState` tut). */}
-      <Button variant="secondary" size="sm" className="self-start"
-              onClick={() => lernstand.aendere((s) => raeumeVerwaiste(s, (id) => frageMitId(id)))}>
-        {d.verwaist.length === 1 ? "Diese Kennung entfernen" : `Diese ${d.verwaist.length} Kennungen entfernen`}
-      </Button>
-    </Card>
+    </VerwaisteKennungen>
   );
 }
 
