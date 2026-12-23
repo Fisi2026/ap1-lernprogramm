@@ -970,3 +970,43 @@ M08-613	bestaetigt	Z064: Keine Tarifbindung, 2.240 EUR als 80 % von 2.800 EUR na
 M08-700	bestaetigt	Z064: Drei Aussagen richtig, drei eindeutig falsch
 M08-701	bestaetigt	Z064: Drei Aussagen richtig, Günstigkeitsprinzip richtig erklärt
 M08-703	bestaetigt	Z064: Drei Aussagen richtig, JAV wird gewählt und schließt keine Vereinbarungen
+M03-057	bestaetigt	Z067: PAT unterscheidet über Portnummern, andere Wege falsch
+M03-059	bestaetigt	Z067: Drei Aussagen richtig; Gewinn und TCO misst sie nicht
+M03-060	bestaetigt	Z067: Fremdes Netz, also ARP nach dem Gateway
+M03-061	bestaetigt	Z067: Anfrage von außen braucht Portweiterleitung auf 443
+M03-063	bestaetigt	Z067: Trunk mit Tag, Access-Port ohne Tag
+M03-067	bestaetigt	Z067: Drei Broadcastdomänen, Kollisionsdomäne hängt am Port
+M03-068	bestaetigt	Z067: Nur ein Trunk an beiden Enden trägt beide VLANs
+M03-069	bestaetigt	Z067: .200 im /25, .50 nur im /24, nachgerechnet
+M03-070	bestaetigt	Z067: Drucker im eigenen /25, Gateway außerhalb
+M03-071	bestaetigt	Z067: Zwischen VLANs vermittelt nur ein Gerät der Schicht 3
+M03-072	bestaetigt	Z067: Alle drei Frames an der Tabelle durchgespielt
+M03-073	bestaetigt	Z067: MAC des Routers, IP des Servers, ARP nach dem Gateway
+M03-075	bestaetigt	Z067: 24 Monate und Fehlerwert 20,6 Monate nachgerechnet
+M03-076	bestaetigt	Z067: 14.400, 15.840, 17.280 und alle falschen Beträge nachgerechnet
+M03-077	bestaetigt	Z067: Drei Zuordnungen erfüllen die Vorgaben, zwei widersprechen ihnen
+M03-078	bestaetigt	Z067: 77,29 EUR und 14 Monate, Fehlerwerte 18, 16 und 7 nachgerechnet
+M03-082	bestaetigt	Z067: 28 Verbindungen und 42.000 EUR nachgerechnet
+M03-084	bestaetigt	Z067: Hub physisch Stern, logisch Bus; Verkabelung bleibt
+M03-090	bestaetigt	Z067: Fünf Beobachtungen eindeutig je einer Schicht zugeordnet
+M03-093	bestaetigt	Z067: Jeder Schritt braucht das Ergebnis des vorigen
+M03-102	bestaetigt	Z067: 100 Mbit/s und Fehlerwerte nachgerechnet
+M03-105	bestaetigt	Z067: 16 Kerne mal 2 sind 32 Threads
+M03-108	bestaetigt	Z067: Kenngrößen eindeutig, überzählige gehört zu Lautsprechern
+M03-109	bestaetigt	Z067: Vier Medien eindeutig, Reichweiten plausibel
+M03-112	bestaetigt	Z067: Nur der Vergleich mit TCO und Service ist richtig
+M03-113	bestaetigt	Z067: Zentrale Verwaltung ist der Vorteil, andere Aussagen falsch
+M03-204	bestaetigt	Z067: Journaling und 4 GB richtig
+M03-208	bestaetigt	Z067: Kundenkontakte gehören ins CRM
+M03-209	bestaetigt	Z067: ERP führt die Betriebsbereiche zusammen
+M03-212	bestaetigt	Z067: 400 ms Laufzeit weit über 150 ms, Bandbreite reicht
+M03-401	bestaetigt	Z067: Vier Einträge auf Schicht 2 oder 3, HTTP und Kabel nicht
+M03-601	bestaetigt	Z067: IaaS, PaaS, SaaS eindeutig
+M03-602	bestaetigt	Z067: Vier Paare durch Beispiele und Einsatzzweck eindeutig
+M03-604	bestaetigt	Z067: CapEx privat, OpEx öffentlich, sensible Daten lokal
+M03-611	bestaetigt	Z067: Je Lücke nur eine brauchbare Maßnahme
+M03-613	bestaetigt	Z067: n, ac, ax gehören zu Wi-Fi 4, 5, 6
+M03-621	bestaetigt	Z067: System X deckt RAM, Grafikspeicher und Budget
+M03-622	bestaetigt	Z067: 250 Euro über Budget nachgerechnet, Wahrheitswerte stimmen
+M03-629	bestaetigt	Z067: 551 W, mit Reserve 689 W, also 750 W
+M03-704	bestaetigt	Z067: Laserdrucker gehört nicht an die USV, Fläche passt zum Bild
