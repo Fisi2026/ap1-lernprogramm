@@ -260,38 +260,34 @@ def interne_verweise():
         eigen = name[:2]
         with open(pfad, encoding="utf-8") as fh:
             text = fh.read()
-        if True:
-            for m in VERWEISSATZ.finditer(text):
-                zeilennr = text.count("\n", 0, m.start()) + 1
-                satz = " ".join(m.group(0).split())
-                if not satz:
-                    continue
-                ziel = m.group(1)
-                vorlauf = m.group(0)[:m.group(0).find("Abschnitt")]
-                mods = MODULVOR.findall(vorlauf)
-                zielmodul = mods[-1] if mods else eigen
-                # Ein Verweis auf den eigenen Abschnitt ist eine Ueberschrift, kein Verweis.
-                if zielmodul == eigen and ziel.split(".")[0] != eigen.lstrip("0"):
-                    pass
-                zpfad = kursdatei("M" + zielmodul)
-                if not zpfad:
-                    treffer.append((name, zeilennr, ziel, "MODUL HAT KEINE KURSDATEI", satz))
-                    continue
-                praefix = zielmodul.lstrip("0") or "0"
-                if zielmodul not in cache:
-                    cache[zielmodul] = abschnitte(zpfad, praefix)
-                inhalt = cache[zielmodul].get(ziel)
-                if inhalt is None:
-                    treffer.append((name, zeilennr, ziel, "ABSCHNITT EXISTIERT NICHT", satz))
-                    continue
-                # Die Verweis-Formel selbst darf nicht mitzaehlen.
-                rumpf = re.sub(r"(Modul\s+\d\d[,.]?\s*)?Abschnitt\s+\d\.\d", " ", satz)
-                ws = [w for w in worte(rumpf) if w not in ("steht", "siehe", "modul")]
-                if not ws:
-                    continue
-                if not [w for w in ws if trifft(w, inhalt)]:
-                    treffer.append((name, zeilennr, ziel,
-                                    f"0 von {len(ws):d} Stichworten", satz))
+        for m in VERWEISSATZ.finditer(text):
+            zeilennr = text.count("\n", 0, m.start()) + 1
+            satz = " ".join(m.group(0).split())
+            if not satz:
+                continue
+            ziel = m.group(1)
+            vorlauf = m.group(0)[:m.group(0).find("Abschnitt")]
+            mods = MODULVOR.findall(vorlauf)
+            zielmodul = mods[-1] if mods else eigen
+            zpfad = kursdatei("M" + zielmodul)
+            if not zpfad:
+                treffer.append((name, zeilennr, ziel, "MODUL HAT KEINE KURSDATEI", satz))
+                continue
+            praefix = zielmodul.lstrip("0") or "0"
+            if zielmodul not in cache:
+                cache[zielmodul] = abschnitte(zpfad, praefix)
+            inhalt = cache[zielmodul].get(ziel)
+            if inhalt is None:
+                treffer.append((name, zeilennr, ziel, "ABSCHNITT EXISTIERT NICHT", satz))
+                continue
+            # Die Verweis-Formel selbst darf nicht mitzaehlen.
+            rumpf = re.sub(r"(Modul\s+\d\d[,.]?\s*)?Abschnitt\s+\d\.\d", " ", satz)
+            ws = [w for w in worte(rumpf) if w not in ("steht", "siehe", "modul")]
+            if not ws:
+                continue
+            if not [w for w in ws if trifft(w, inhalt)]:
+                treffer.append((name, zeilennr, ziel,
+                                f"0 von {len(ws):d} Stichworten", satz))
     gesamt = 0
     for pfad in dateien:
         gesamt += len(VERWEISSATZ.findall(Path(pfad).read_text(encoding="utf-8")))

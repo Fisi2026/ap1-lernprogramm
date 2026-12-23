@@ -212,12 +212,10 @@ def rohfragen():
 
 def pool():
     aus = []
-    for pfad in sorted(glob.glob(os.path.join(WURZEL, "pool", "pool_*.json"))):
-        d = json.loads(Path(pfad).read_text(encoding="utf-8"))
-        for f in (d if isinstance(d, list) else d.get("fragen", [])):
-            sub, neb = substanz_und_nebentext(f)
-            aus.append({"id": f.get("id"), "modul": f.get("modul"), "thema": f.get("thema"),
-                        "gebiet": f.get("gebiet"), "sub": sub, "neb": neb})
+    for f in rohfragen():
+        sub, neb = substanz_und_nebentext(f)
+        aus.append({"id": f.get("id"), "modul": f.get("modul"), "thema": f.get("thema"),
+                    "gebiet": f.get("gebiet"), "sub": sub, "neb": neb})
     return aus
 
 
