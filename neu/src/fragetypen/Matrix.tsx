@@ -10,6 +10,7 @@
       wird dann ohne Achsen gezeichnet, nicht mit erfundenen. */
 import { cn } from "cn";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { Loesungskasten } from "./Loesungskasten";
 import type { EingabeProps } from "./vertrag";
 import { istZahl, tabelleVon } from "@/kern/pruefe";
 import { inReihenfolge } from "@/kern/anzeige";
@@ -53,14 +54,11 @@ export function Matrix({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"m
       <Zuordnen quadranten={quadranten} anzeige={anzeige} stand={stand} gesperrt={gesperrt} setze={setze} />
 
       {gesperrt && (
-        <div className="rounded-md border border-input px-4 py-3 text-[0.8125rem]">
-          <b className="mb-1 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
-            Richtig wäre
-          </b>
+        <Loesungskasten titel="Richtig wäre">
           <span className="text-foreground">
             {anzeige.map(({ wert: e }) => `${e.text} → ${quadranten[e.quadrant]}`).join(" · ")}
           </span>
-        </div>
+        </Loesungskasten>
       )}
     </div>
   );

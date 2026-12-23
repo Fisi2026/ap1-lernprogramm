@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FieldDescription } from "@/components/ui/field";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Loesungskasten } from "./Loesungskasten";
 import type { EingabeProps } from "./vertrag";
 import { istText, istWahrheit, listeAus, listeVon } from "@/kern/pruefe";
 
@@ -95,14 +96,11 @@ export function Trace({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"tr
       </Table>
 
       {gesperrt && (
-        <div className="rounded-md border border-input px-4 py-3 text-[0.8125rem]">
-          <b className="mb-1 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
-            Richtige Werte, zeilenweise
-          </b>
+        <Loesungskasten titel="Richtige Werte, zeilenweise">
           <span className="font-mono text-foreground">
             {zeilen.map((row) => row.join(" | ")).join("   ·   ")}
           </span>
-        </div>
+        </Loesungskasten>
       )}
     </div>
   );
@@ -176,10 +174,7 @@ export function Kreuztabelle({ frage, antwort, aufAntwort, gesperrt }: EingabePr
       </Table>
 
       {gesperrt && (
-        <div className="rounded-md border border-input px-4 py-3 text-[0.8125rem]">
-          <b className="mb-1 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
-            Richtig angekreuzt wäre
-          </b>
+        <Loesungskasten titel="Richtig angekreuzt wäre">
           <span className="text-foreground">
             {zeilen
               .map((z, r) => {
@@ -188,7 +183,7 @@ export function Kreuztabelle({ frage, antwort, aufAntwort, gesperrt }: EingabePr
               })
               .join(" · ")}
           </span>
-        </div>
+        </Loesungskasten>
       )}
     </div>
   );

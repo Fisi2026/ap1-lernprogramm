@@ -9,6 +9,7 @@
       der Luecken ueberein. `lueckentext.bestand.test.ts` haelt das fest — sonst zeichnet
       ein spaeterer Pool-Eintrag stillschweigend eine Luecke zu wenig. */
 import { useId } from "react";
+import { Loesungskasten } from "./Loesungskasten";
 import type { EingabeProps } from "./vertrag";
 import { zerlegen } from "./luecken";
 import { istText, listeVon } from "@/kern/pruefe";
@@ -94,14 +95,11 @@ export function Lueckentext({ frage, antwort, aufAntwort, gesperrt }: EingabePro
       )}
 
       {gesperrt && (
-        <div className="rounded-md border border-input px-4 py-3 text-[0.8125rem]">
-          <b className="mb-1 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
-            Erwartet war
-          </b>
+        <Loesungskasten titel="Erwartet war">
           <span className="text-foreground">
             {luecken.map((l, i) => `${i + 1}. ${l[0]}`).join(" · ")}
           </span>
-        </div>
+        </Loesungskasten>
       )}
     </div>
   );

@@ -19,6 +19,7 @@ import { Input } from "@/components/ui/input";
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/input-group";
 import { Field, FieldDescription } from "@/components/ui/field";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Loesungskasten } from "./Loesungskasten";
 import type { EingabeProps } from "./vertrag";
 import { istObjekt, istText, istZahl, listeAus, listeVon, optional, tabelleVon } from "@/kern/pruefe";
 
@@ -194,10 +195,7 @@ export function Kalkulation({ frage, antwort, aufAntwort, gesperrt }: EingabePro
       </Table>
 
       {gesperrt && (
-        <div className="rounded-md border border-input px-4 py-3 text-[0.8125rem]">
-          <b className="mb-1 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
-            Richtige Werte
-          </b>
+        <Loesungskasten titel="Richtige Werte">
           <span className="font-mono text-foreground">
             {zeilen
               .flatMap((row, r) =>
@@ -209,7 +207,7 @@ export function Kalkulation({ frage, antwort, aufAntwort, gesperrt }: EingabePro
               )
               .join("  ·  ")}
           </span>
-        </div>
+        </Loesungskasten>
       )}
     </div>
   );
