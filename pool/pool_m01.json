@@ -2360,7 +2360,7 @@
         "Übertragen"
       ],
       [
-        "Ein möglicher Ausfall des Internetanbieters wird akzeptiert, mit Notfall-Plan (mobiler Hotspot).",
+        "Ein Ausfall des Internetanbieters ist möglich. Das Team unternimmt vorab nichts dagegen und hat nur einen Plan für den Ernstfall (mobiler Hotspot).",
         "Akzeptieren"
       ],
       [
@@ -3314,7 +3314,7 @@
     "gebiet": "A1",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Eine Cloud-Migration wird geplant. Technisch: möglich (AWS verfügbar). Wirtschaftlich: ROI 25 % p.a. (gut). Organisatorisch: Key-Person (Systemadmin) wird die Firma in 2 Monaten verlassen. Welche Dimension der Machbarkeit ist gefährdet?",
+    "frage": "Eine Cloud-Migration wird geplant. Die benötigten Dienste sind bei AWS verfügbar, der ROI liegt bei 25 % pro Jahr. Der einzige Systemadministrator mit Cloud-Erfahrung verlässt die Firma in 2 Monaten. Welche Dimension der Machbarkeit ist gefährdet?",
     "optionen": [
       "Technische Machbarkeit – die benötigte AWS-Plattform ist für diesen Anwendungsfall noch nicht ausgereift.",
       "Organisatorische Machbarkeit – Know-how geht verloren, das Team verliert seine Schlüsselperson.",
