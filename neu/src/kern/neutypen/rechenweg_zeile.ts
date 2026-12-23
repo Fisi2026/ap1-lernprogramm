@@ -7,6 +7,7 @@
    ============================================================================ */
 import { rechne } from "../rechner.ts";
 import { zahlAusText } from "../zahlen.ts";
+import { gleicheEinheit } from "./zahlfeld.ts";
 
 /** Eine Gleichung „links = rechts“ der Zeile; `null` = dieser Teil ist nicht auswertbar. */
 interface Paar { links: number | null; rechts: number | null; text: string }
@@ -19,6 +20,8 @@ export interface Zeile {
   paare: Paar[];
   /** Benennt die Zeile eine Groesse („Schulung = …“, „Schulung: …“, „9.000 € Schulung“)? klein geschrieben. */
   namen: string[];
+  /** Alle Zahlen der Zeile, auch Zwischenwerte vor dem letzten „=“ (BR8). */
+  zahlen: number[];
 }
 
 const BUCHSTABE = "A-Za-zÄÖÜäöüß";
@@ -38,6 +41,8 @@ function zahl(roh: string): number {
   return zahlAusText(roh.replace(/^[−–]/, "-").replace(/^\+/, ""));
 }
 const glatt = (s: string): string => s.replace(/ /g, " ").replace(/\s+/g, " ").trim();
+/** BR8: „38 400 000“ – Dreiergruppen mit Leerzeichen sind EINE Zahl. */
+const ohneLuecken = (s: string): string => s.replace(/(?<![\d.,])\d{1,3}(?: \d{3})+(?![\d.]| \d)/g, (z) => z.replace(/ /g, ""));
 const ohneEnde = (s: string): string => s.replace(/[.;:!?]+$/, "").trim();
 /* Ein Name ist ein oder mehrere Woerter ohne Rechenzeichen; ein einzelnes „x“ ist ein Malzeichen, keine Benennung. */
 const NAME = new RegExp(`^[${BUCHSTABE}][${BUCHSTABE}0-9_]*(?: [${BUCHSTABE}][${BUCHSTABE}0-9_]*)*$`);
@@ -121,7 +126,7 @@ function nameHinten(letzter: string, m: RegExpExecArray): string {
 
 /** Zerlegt die Zeile; Namen anderer Zeilen loest erst `liesZeilen` auf. */
 function zerlege(roh: string): { wert: number | null; ketten: string[][]; namen: string[]; ohneEtikett: string[][] | null } {
-  let t = glatt(roh);
+  let t = ohneLuecken(glatt(roh));
   const namen: string[] = [];
   /* „Schulung: 6 · 300 = 1.800“ */
   const doppel = /^([^:=]+):\s*(.*)$/.exec(t);
@@ -141,6 +146,14 @@ function zerlege(roh: string): { wert: number | null; ketten: string[][]; namen:
   return { wert: wert !== null && Number.isFinite(wert) ? wert : null, ketten: kette, namen, ohneEtikett };
 }
 
+/* BR8: „38400 Mbit = 38.400.000.000 Bit“ rechnet um, es ist keine Rechnung mit falschem Ergebnis. */
+const NUR_MENGE = new RegExp(`^\\d[\\d.]*(?:,\\d+)?\\s*(${EINHEIT})$`);
+function umgerechnet(links: string, rechts: string): boolean {
+  const a = NUR_MENGE.exec(ohneEnde(links))?.[1], b = NUR_MENGE.exec(ohneEnde(rechts))?.[1];
+  const euro = (e: string) => /^(?:€|euro?)$/i.test(e);
+  return a !== undefined && b !== undefined && !gleicheEinheit(a, b) && !(euro(a) && euro(b));
+}
+
 /** Die Gleichungen einer Kettenliste; rechts vom letzten „=“ jeder Kette steht deren erste Zahl. */
 function paareAus(liste: readonly string[][], namen: ReadonlyMap<string, number>): Paar[] {
   const paare: Paar[] = [];
@@ -148,7 +161,8 @@ function paareAus(liste: readonly string[][], namen: ReadonlyMap<string, number>
     for (let k = 0; k + 1 < t.length; k++) {
       const m = k + 2 === t.length ? ZAHL.exec(t[k + 1]!) : null;
       const rechts = k + 2 === t.length ? (m ? zahl(m[0]) : null) : termWert(t[k + 1]!, namen);
-      paare.push({ links: termWert(t[k]!, namen), rechts: rechts !== null && Number.isFinite(rechts) ? rechts : null, text: t[k]! });
+      const links = termWert(t[k]!, namen);
+      paare.push({ links: links !== rechts && umgerechnet(t[k]!, t[k + 1]!) ? null : links, rechts: rechts !== null && Number.isFinite(rechts) ? rechts : null, text: t[k]! });
     }
   }
   return paare;
@@ -170,7 +184,8 @@ export function liesZeilen(roh: readonly string[]): Zeile[] {
       const alt = paareAus(zeile.ohneEtikett, namen);
       if (stimmig(alt)) paare = alt;
     }
-    return [{ nr: zeile.nr, wert: zeile.wert, paare, namen: zeile.namen }];
+    const zahlen = (ohneLuecken(glatt(roh[i]!)).match(/\d[\d.]*(?:,\d+)?/g) ?? []).map((x) => zahl(x.replace(/\.$/, ""))).filter(Number.isFinite);
+    return [{ nr: zeile.nr, wert: zeile.wert, paare, namen: zeile.namen, zahlen }];
   });
 }
 

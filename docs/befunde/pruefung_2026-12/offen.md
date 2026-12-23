@@ -118,3 +118,8 @@
 - TI18, M07-702: „Nacherfüllung verlangen“ und „Frist setzen“ stehen als zwei feste Schritte, geschehen aber meist in einem Schreiben. Zusammenfassen? Nicht geändert, für die Zweitprüfung.
 - TI18, M07-536: Die Frage verlangt die Ausfallzeit in Stunden, der letzte Schritt rechnet zusätzlich in Minuten um. Fragetext ergänzen? Nicht geändert, die Rechnung stimmt.
 - TI20, M01-985: Anders als die übrigen Balkenplan-Fragen sagt der Text nicht, dass ein Nachfolger am Tag nach dem Ende seiner Vorgänger beginnt. Satz ergänzen? Nicht geändert, für die Zweitprüfung.
+- BR8, M01-111 (Chatbot): Chancen „Helpdesk wird entlastet“ und „schneller sortiert“ sowie Grenzen „versteht Kompliziertes nicht“ und „antwortet falsch“ stecken je in einem Kernpunkt. Wer beide nennt, bekommt nur einen Punkt. Aufteilen? Nicht geändert: Bei vier Kernpunkten einer Art gäbe es volle Punkte ohne die andere Seite (Lehre aus P01).
+- BR8, M06-016 (Zwei-Faktor-Anmeldung): Wer das Verfahren mit Passwort und Handy-Code richtig erklärt, bekommt höchstens 4 von 5 Punkten, weil Biometrie ein eigener Kernpunkt ist, den die Frage nicht verlangt. Höchstwert auf 4 setzen? Empfohlen: ja, für die Zweitprüfung.
+- BR8, M04-012 (Schreibtischtest): „Die finale Summe ist 12“ ohne die verlangte Tabelle bekommt beim ehrlichen Lerner die Hälfte, als Vorschlag aber volle Punkte. Auch die falsche Summe 6 wurde voll vorgeschlagen. Ohne Umbau der Bewertung nicht lösbar, nicht geändert.
+- BR8, Reihenfolge-Fragen: Die App gibt mehr Teilpunkte als der Prüfer (0,8 gegen 0,4 bis 0,6), weil sie anders zählt als „Plätze richtig“. Ermessen, siehe BR3; nicht geändert.
+- BR8, M05-306: Der Grund „hält Mängel und offene Punkte für die Nachbesserung fest“ steht nur teilweise in Kernpunkt p5. Für die Zweitprüfung.

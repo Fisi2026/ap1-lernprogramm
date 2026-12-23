@@ -4536,7 +4536,7 @@
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Nennen Sie 3 Erkennungsmerkmale einer typischen Phishing-Mail und erklären Sie kurz, warum jedes ein Warnsignal ist.",
-    "musterloesung": "(1) Absender-E-Mail wirkt ähnlich, ist aber nicht identisch (z. B. chef@aschhorn.de vs. chef@aschhom.de): Angreifer fälschen Adressen leicht ab. (2) Dringende Aufforderung („Bitte sofort antworten!“, „Ihr Konto wird gesperrt“): Social Engineering erzeugt Handlungsdruck und zerstört rationales Denken. (3) Verdächtige Links oder Dateianhänge mit unerwarteten Dateitypen (.zip, .exe): Malware-Installation möglich. (4) Grammatikfehler und komische Satzstellung (bes. bei gefälschten Bank-E-Mails): Oft schlechte Übersetzung oder Automatismus. (5) Generische Anrede („Sehr geehrter Kunde“ statt Name): Echte Mails von der Bank enthalten Personalisierung.",
+    "musterloesung": "(1) Absender-E-Mail wirkt ähnlich, ist aber nicht identisch (z. B. chef@aschhorn.de vs. chef@aschhom.de): Angreifer fälschen Adressen leicht ab. (2) Dringende Aufforderung („Bitte sofort antworten!“, „Ihr Konto wird gesperrt“): Social Engineering erzeugt Handlungsdruck und zerstört rationales Denken. (3) Verdächtige Links oder Dateianhänge mit unerwarteten Dateitypen (.zip, .exe): Der Link führt zu einer gefälschten Anmeldeseite, die Zugangsdaten abgreift, der Anhang installiert Schadsoftware. (4) Grammatikfehler und komische Satzstellung (bes. bei gefälschten Bank-E-Mails): Oft schlechte Übersetzung oder Automatismus. (5) Generische Anrede („Sehr geehrter Kunde“ statt Name): Echte Mails von der Bank enthalten Personalisierung.",
     "punkteliste": {
       "nennungen": 3,
       "punkte": [
@@ -4595,7 +4595,7 @@
         },
         {
           "id": "p3",
-          "text": "Verdächtige Links oder unerwartete Anhänge: Malware-Installation möglich",
+          "text": "Verdächtige Links oder unerwartete Anhänge: führen zu gefälschten Anmeldeseiten oder installieren Schadsoftware",
           "punkte": 1,
           "begriffe": [
             [

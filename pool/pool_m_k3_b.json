@@ -1755,13 +1755,11 @@
         },
         {
           "id": "p6",
-          "text": "Zusatz: 3-2-1-Regel (drei Kopien, zwei Medien, eine außer Haus) und Großvater-Vater-Sohn (mehrere Generationen, ältere Stände zurückholen)",
-          "punkte": 1,
+          "text": "Zusatz: 3-2-1-Regel (drei Kopien, zwei Medien, eine außer Haus)",
+          "punkte": 0.5,
           "begriffe": [
             [
               "drei Kopien",
-              "Generationenprinzip",
-              "Generationen",
               "außer Haus",
               "offline",
               "3 Kopien",
@@ -1774,7 +1772,18 @@
               "anderen Ort",
               "extern",
               "ausgelagert",
-              "auswärts",
+              "auswärts"
+            ]
+          ]
+        },
+        {
+          "id": "p7",
+          "text": "Zusatz: Großvater-Vater-Sohn (mehrere Generationen, ältere Stände zurückholen)",
+          "punkte": 0.5,
+          "begriffe": [
+            [
+              "Generationenprinzip",
+              "Generationen",
               "täglich wöchentlich monatlich",
               "alte Stände",
               "ältere Stände",

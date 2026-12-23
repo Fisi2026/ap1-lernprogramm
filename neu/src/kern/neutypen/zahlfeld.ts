@@ -16,7 +16,7 @@ const GLEICHE: ReadonlyArray<readonly string[]> = [
 ];
 /** „Mb“ (Bit) ist nicht „MB“, „mW“ nicht „MW“: bei kurzen Einheiten zaehlt die Schreibung von b und einem m am Anfang –
     ausser der Lerner tippt alles klein („100 mb“). „MBit“ = „Mbit“ = „Mb“. */
-function gleicheEinheit(ist: string, soll: string): boolean {
+export function gleicheEinheit(ist: string, soll: string): boolean {
   const i = ist.toLowerCase(), s = soll.toLowerCase();
   if (GLEICHE.some((g) => g.includes(i) && g.includes(s))) return true;
   const kurz = (e: string) => e.replace(/bytes?/gi, "B").replace(/bits?/gi, "b");
