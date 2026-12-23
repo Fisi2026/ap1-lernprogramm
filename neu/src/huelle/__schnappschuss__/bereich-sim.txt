@@ -21,3 +21,10 @@ main
     heading "Prüfungssimulation" [Ebene 1]
   spinbutton "Aufgaben insgesamt"
   button "Prüfung starten"
+  list
+    listitem
+      button "Übungsprüfung 1 starten"
+    listitem
+      button "Übungsprüfung 2 starten"
+    listitem
+      button "Übungsprüfung 3 starten"

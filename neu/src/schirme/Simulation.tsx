@@ -45,6 +45,7 @@ import { bestaetigbar, istOffen, offenNeu, selbstFuerEingabe, type SelbstWert } 
 import {
   simSchritt, simStart, bereiteLauf, restZeit, werteAus, mitSelbst, mitBestaetigt, type Lauf, type Auswertung, type SimAktion,
 } from "@/kern/simablauf";
+import { satzLauf, startbareSaetze, type Satzpruefung } from "@/kern/uebungssatz";
 import { Abgabe } from "./Abgabe";
 import { uhrzeit } from "./uhrzeit";
 import { neuerMischer } from "@/kern/anzeige";
@@ -73,6 +74,21 @@ function useUhr(lauf: Lauf | null, schritt: Dispatch<SimAktion>, abgeben: () => 
   }, [lauf, schritt]);
 }
 
+/** BR7: Neuladen oder ein anderer Bereich warf die Pruefung ohne Rueckfrage weg. Hier haengt die Kopie (`simmerker.ts`) am Lauf. */
+function useAngefangen(lauf: Lauf | null, schritt: Dispatch<SimAktion>) {
+  const [angefangen, setzeAngefangen] = useState(() => liesLauf(Date.now()));
+  useEffect(() => { if (lauf) merkeLauf(lauf); }, [lauf]);
+  const vergiss = () => setzeAngefangen(null);
+  function setzeFort() {
+    const l = liesLauf(Date.now());   // neu lesen: Die Zeit kann inzwischen um sein
+    vergiss();
+    if (!l) return;
+    schritt({ art: "gestartet", lauf: l });
+    schritt({ art: "tick", jetzt: Date.now() });   // sonst stuende bis zum ersten Tick die volle Zeit da
+  }
+  return { angefangen, setzeFort, vergiss };
+}
+
 export function Simulation({ lernstand, pool }: {
   lernstand: StandHaken;
   /** ⚠️ Nur fuer Tests: ein gebauter Bestand. Ohne ihn zieht die Pruefung aus
@@ -92,16 +108,7 @@ export function Simulation({ lernstand, pool }: {
   /* N47 A: EIN Mischer je Pruefung – die Eingabe wird je Blaettern neu eingehaengt
      (`key: lauf.idx`), die Reihenfolge der Optionen muss aber bleiben, auch in der Auswertung. */
   const [mischer, setzeMischer] = useState(() => neuerMischer());
-  /* BR7: Neuladen oder ein anderer Bereich warf die Pruefung ohne Rueckfrage weg. */
-  const [angefangen, setzeAngefangen] = useState(() => liesLauf(Date.now()));
-  useEffect(() => { if (lauf) merkeLauf(lauf); }, [lauf]);
-  function setzeFort() {
-    const l = liesLauf(Date.now());   // neu lesen: Die Zeit kann inzwischen um sein
-    setzeAngefangen(null);
-    if (!l) return;
-    schritt({ art: "gestartet", lauf: l });
-    schritt({ art: "tick", jetzt: Date.now() });   // sonst stuende bis zum ersten Tick die volle Zeit da
-  }
+  const { angefangen, setzeFort, vergiss } = useAngefangen(lauf, schritt);
 
   /* ⛔ Die Abgabe haengt an der Uhr, und die Uhr laeuft in einem Effekt. Damit der
      Effekt nicht bei jeder Antwort neu aufgesetzt wird, liegt die Abgabe in einem
@@ -115,8 +122,15 @@ export function Simulation({ lernstand, pool }: {
     if (!b) return;
     lernstand.aendere((s) => ({ ...s, simAnzahl: b.n, simUsedIds: b.benutzt }));
     setzeMischer(neuerMischer());
-    setzeAngefangen(null);
+    vergiss();
     schritt({ art: "gestartet", lauf: b.lauf });
+  }
+
+  /* PA1: eine feste Uebungspruefung. Weder die gewaehlte Fragenzahl noch das Gedaechtnis der gezogenen Pruefungen aendern sich. */
+  function starteSatz(s: Satzpruefung) {
+    setzeMischer(neuerMischer());
+    vergiss();
+    schritt({ art: "gestartet", lauf: satzLauf(s, Date.now()) });
   }
 
   function abgeben() {
@@ -170,21 +184,23 @@ export function Simulation({ lernstand, pool }: {
   return (
     <Startschirm
       stand={stand} anzahl={anzahl} setAnzahl={(n) => schritt({ art: "anzahl", anzahl: n })}
-      vorschau={vorschau} aufStart={starte}
-      angefangen={angefangen} aufWeiter={setzeFort} aufVerwerfen={() => { vergissLauf(); setzeAngefangen(null); }}
+      vorschau={vorschau} aufStart={starte} pool={pool ?? FRAGEN} aufSatz={starteSatz}
+      angefangen={angefangen} aufWeiter={setzeFort} aufVerwerfen={() => { vergissLauf(); vergiss(); }}
     />
   );
 }
 
 /* ------------------------------------------------------------------ Start */
 function Startschirm({
-  stand, anzahl, setAnzahl, vorschau, aufStart, angefangen, aufWeiter, aufVerwerfen,
+  stand, anzahl, setAnzahl, vorschau, aufStart, pool, aufSatz, angefangen, aufWeiter, aufVerwerfen,
 }: {
   stand: Lernstand;
   anzahl: number;
   setAnzahl: (n: number) => void;
   vorschau: number[];
   aufStart: () => void;
+  pool: readonly Frage[];
+  aufSatz: (s: Satzpruefung) => void;
   /** BR7: eine Pruefung aus diesem Tab, die noch laeuft. */
   angefangen: Lauf | null;
   aufWeiter: () => void;
@@ -251,9 +267,34 @@ function Startschirm({
           <Button onClick={aufStart}>Prüfung starten</Button>
         </Card>
 
+        <Uebungspruefungen pool={pool} aufSatz={aufSatz} />
+
         {historie.length > 0 && <Historie historie={historie} />}
       </div>
     </div>
+  );
+}
+
+/** PA1: die festen Pruefungen aus `pool/sets/uebung_*.json`. */
+function Uebungspruefungen({ pool, aufSatz }: { pool: readonly Frage[]; aufSatz: (s: Satzpruefung) => void }) {
+  const saetze = useMemo(() => startbareSaetze(pool, FAELLE), [pool]);
+  if (!saetze.length) return null;
+  return (
+    <Card className="gap-3 px-5 py-4">
+      <b className="block text-xs font-medium tracking-wider text-muted-foreground uppercase">Übungsprüfungen</b>
+      <p className="max-w-[80ch] text-[0.8125rem] leading-relaxed">
+        Fertig zusammengestellte Prüfungen: immer dieselben Fragen, jede Aufgabe beginnt mit einer Ausgangssituation.
+        Die Zeit beträgt immer 90 Minuten. Wer eine wiederholt, kennt die Fragen schon – das Ergebnis fällt dann besser aus.
+      </p>
+      <ul className="flex flex-col gap-2">
+        {saetze.map((s) => (
+          <li key={s.name} className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <Button variant="outline" onClick={() => aufSatz(s)}>{s.name} starten</Button>
+            <span className="text-[0.8125rem] text-muted-foreground tabular-nums">{s.fragen.length} Fragen, 100 Punkte</span>
+          </li>
+        ))}
+      </ul>
+    </Card>
   );
 }
 

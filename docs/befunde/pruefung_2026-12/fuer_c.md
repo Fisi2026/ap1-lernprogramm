@@ -77,3 +77,5 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - KS5 (für KX2): 24 neue Tests in `neu/`, gemessen 4272 bestanden und 2 übersprungen; Sollwert der Testzahl nachziehen, `v2/` bauen. 44 Schnappschüsse sind erneuert (nur der Knopf „Kurzseiten“). `python3 tools/qualitaet_ratsche.py --setze` kann zwei gesunkene Grenzen nachziehen. Wer `kurz/*.md` ändert, muss nur `v2/` neu bauen.
 - KS5 (für A3): In Kurs und Kurzseiten brechen Tabellenzellen am Handy nicht um. Sie lassen sich schieben, aber ganze Sätze („Was du schreibst“, Prüfungstag) liest man so schlecht. Umbruch für lange Zellen prüfen.
 - KS5 (für A5): Nach „Alle Kurzseiten“ und „Alle Module“ (Kurs) liegt der Fokus auf der ganzen Seite statt auf der Übersicht.
+- erledigt (PA1): Die Sätze PS1 bis PS3 sind in der Simulation startbar, Teilaufgaben neu gezählt, Test aus den Regeln von `pruef_saetze.mjs`.
+- PA1 (für KX2): 20 neue Tests in `neu/`, gemessen 4292 bestanden und 2 übersprungen; Sollwert der Testzahl nachziehen, `v2/` bauen. Ein Schnappschuss (sim) ist erneuert.
