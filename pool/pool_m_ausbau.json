@@ -592,6 +592,7 @@
     "erklaerungKurz": "Der Kunde sendet vier Botschaften: Sache (Maschine steht), Selbstoffenbarung (Stress), Beziehung (kein Verlass auf die IT) und Appell (sofort beheben). Der Techniker hört mit dem Beziehungsohr nur den Vorwurf und kontert mit einem Gegenvorwurf. Deeskalation: aktiv zuhören, Gefühl und Appell aufgreifen, Ich-Botschaft statt Schuldzuweisung, dann die Sache klären.",
     "erklaerungLang": "Konflikte im Kundengespräch eskalieren selten wegen der Sachfrage, sondern weil eine Seite eine andere Botschaft heraushört, als gemeint war. Das Vier-Ohren-Modell zeigt, welche: Wer „Typisch IT“ mit dem Beziehungsohr hört, fühlt sich angegriffen und verteidigt sich – und sendet mit der Schuldzuweisung selbst eine Beziehungsbotschaft. Das Sender-Empfänger-Modell ergänzt den Blick auf den Ablauf: Die Störung liegt in der Decodierung beim Empfänger, nicht im Kanal, und es fehlt die Rückkopplung durch Nachfragen. Aktives Zuhören setzt genau dort an: Gefühle spiegeln, den Inhalt mit eigenen Worten wiederholen, nachfragen. Erst wenn der Kunde sich ernst genommen fühlt, ist das Gespräch wieder auf der Sachebene möglich.\nMerke: Erst die Beziehung klären, dann die Sache – und Vorwürfe nie mit Gegenvorwürfen beantworten.",
     "verweis": "Modul 02, Abschnitt 2.3 – Kommunikationsmodelle in Kundengesprächen",
+    "tipp": "Deute den Kundensatz Seite für Seite und schließe aus der Antwort auf das Ohr. Dann: Wo im Sender-Empfänger-Modell hakt es, was hätte beruhigt?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -1695,6 +1696,7 @@
     "erklaerungKurz": "{liste} × {1-rabatt/100|2} = {s1}; × {1-skonto/100|2} = {s2|2}; + {bezug} = {s3|2} EUR.",
     "erklaerungLang": "Bezugskalkulation: Listenpreis − Rabatt = Zieleinkaufspreis, − Skonto = Bareinkaufspreis, + Bezugskosten = Bezugspreis.\n• Zieleinkaufspreis: {liste} EUR × {1-rabatt/100|2} = {s1|2} EUR ({rabatt} % Rabatt abgezogen).\n• Bareinkaufspreis: {s1|2} EUR × {1-skonto/100|2} = {s2|2} EUR ({skonto} % Skonto abgezogen).\n• Bezugspreis: {s2|2} EUR + {bezug} EUR = {s3|2} EUR.\n• Typischer Fehler: Wer {rabatt} % und {skonto} % zu {rabatt+skonto} % zusammenzählt, erhält {liste*(1-(rabatt+skonto)/100)+bezug|2} statt {s3|2} EUR.\nMerke: Rabatt und Skonto nacheinander abziehen, Bezugskosten zum Schluss addieren.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation und Skonto",
+    "tipp": "Rechne von oben nach unten: Jeder Prozentsatz gilt für das Ergebnis des vorigen Schritts. Die Bezugskosten kommen am Schluss dazu.",
     "variablen": {
       "liste": {
         "min": 8000,

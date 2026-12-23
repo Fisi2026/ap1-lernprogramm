@@ -686,6 +686,7 @@
     "erklaerungKurz": "1.000 EUR − 10 % = 900 EUR; 900 EUR − 2 % = 882 EUR; + 50 EUR Bezugskosten = 932 EUR Bezugspreis.",
     "erklaerungLang": "Rechenweg der Bezugskalkulation (Reihenfolge beachten): Listeneinkaufspreis 1.000 EUR, minus 10 % Rabatt = 900 EUR Zieleinkaufspreis; davon 2 % Skonto (18 EUR) abziehen = 882 EUR Bareinkaufspreis; plus 50 EUR Bezugskosten (Fracht/Verpackung) = 932 EUR Bezugspreis (Einstandspreis). Wichtig ist die Reihenfolge: erst Rabatt, dann Skonto – Skonto wird nie vom vollen Listenpreis gerechnet. Diese Aufgabe bereitet die spätere Soll-Ist-/Nachkalkulation vor, in der der kalkulierte Bezugspreis (Soll) mit den tatsächlichen Kosten (Ist) verglichen wird.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation (Rabatt→Skonto→Bezugskosten) als Basis der Nachkalkulation",
+    "tipp": "Rechne Stufe für Stufe selbst: Listenpreis, Rabatt, Skonto, Bezugskosten. Prüfe bei jedem Prozentsatz, auf welchen Betrag er sich bezieht.",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
       "naehe": "kern"
@@ -730,6 +731,7 @@
     "erklaerungKurz": "Soll-Bezugspreis wird mit Ist verglichen; Ist < Soll = günstiger als geplant; Skonto ist ein Zahlungsabzug; Bezugskosten erhöhen den Einstandspreis. Rabatt kommt vor Skonto.",
     "erklaerungLang": "Diese Aufgabe koppelt die Bezugskalkulation mit der Nachkalkulation. Der in der Bezugskalkulation ermittelte Bezugspreis ist der Soll-Wert, der später gegen die tatsächlichen Beschaffungskosten (Ist) gestellt wird. Ist < Soll ist dabei eine günstige Abweichung, die Beschaffung war also billiger als geplant. Skonto ist ein Preisnachlass für die Zahlung innerhalb der Skontofrist. Bezugskosten wie Fracht, Verpackung und Zoll erhöhen den Einstandspreis. Falsch ist die umgekehrte Reihenfolge beim Rabatt: In der Handelskalkulation wird zuerst der Rabatt vom Listenpreis abgezogen (Zieleinkaufspreis), erst danach das Skonto (Bareinkaufspreis).",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation gekoppelt mit Soll-Ist-/Nachkalkulation",
+    "tipp": "Gehe das Kalkulationsschema in Gedanken durch und überlege dann, wozu ein Betrieb Plan und Wirklichkeit vergleicht.",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
       "naehe": "rand"

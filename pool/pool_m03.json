@@ -134,6 +134,7 @@
     "erklaerungKurz": "SSDs arbeiten ohne bewegliche Teile und erzielen daher deutlich kürzere Zugriffszeiten und höhere IOPS (Ein-/Ausgabeoperationen pro Sekunde) als HDDs.",
     "erklaerungLang": "SSDs (Solid State Drives) haben keine rotierenden Platten und keinen Schreib-/Lesekopf.\n• Zugriffszeiten im Mikrosekundenbereich; HDDs brauchen allein fürs Positionieren des Kopfes mehrere Millisekunden.\n• IOPS (Input/Output Operations Per Second) = Ein-/Ausgabeoperationen pro Sekunde: 100.000 IOPS einer SSD gegen wenige Hundert einer HDD.\nMerke: U/min und Zugriffszeit sind HDD-Kenngrößen, IOPS zeigt die SSD-Stärke.",
     "verweis": "Modul 03, Abschnitt 3.1, Hardwareprodukte (Datenspeicher)",
+    "tipp": "Überlege, wie jede der beiden Festplatten auf ihre Daten zugreift und was die Angaben U/min und IOPS jeweils messen.",
     "wissenspunkt": {
       "id": "M03-massenspeicher",
       "naehe": "kern"
@@ -216,6 +217,7 @@
     "erklaerungKurz": "Umrechnung: 2,5 GB = 2,5 × 8.000 Megabit; geteilt durch 100 Mbit/s = 200 Sekunden.",
     "erklaerungLang": "Übertragungszeit einer 2,5-GB-Datei über 100 Mbit/s.\n• Schritt 1: 2,5 GB = 2,5 × 1.000 × 1.000 × 1.000 Byte (dezimal) = 2.500.000.000 Byte.\n• Schritt 2: 2.500.000.000 Byte × 8 Bit/Byte = 20.000.000.000 Bit = 20.000 Megabit.\n• Schritt 3: 20.000 Mbit ÷ 100 Mbit/s = 200 Sekunden.\n• Typischer Fehler: Byte und Bit verwechseln. 2.500 MB ÷ 100 = 25 Sekunden lässt den Faktor 8 weg.\nMerke: Das entspricht etwa 3 Minuten 20 Sekunden.",
     "verweis": "Modul 03, Abschnitt 3.3, Übertragungsraten und Rechenbeispiele",
+    "tipp": "Bringe beide Angaben auf dieselbe Einheit: 1 Byte sind 8 Bit, 1 GB sind 1.000 MB. Dauer = Datenmenge geteilt durch Übertragungsrate.",
     "wissenspunkt": {
       "id": "M03-uebertragung",
       "naehe": "kern"
@@ -250,6 +252,7 @@
     "erklaerungKurz": "200 W × 10 h × 100 Tage = 200.000 Wh = 200 kWh; 200 kWh × 0,30 €/kWh = 60 €.",
     "erklaerungLang": "Energiekosten eines Monitors berechnen.\n• Schritt 1: Gesamtstunden = 10 h/Tag × 100 Tage = 1.000 Stunden.\n• Schritt 2: Energieverbrauch = 200 W × 1.000 h = 200.000 Wh = 200 kWh.\n• Schritt 3: Kosten = 200 kWh × 0,30 €/kWh = 60 € pro Jahr.\nMerke: Ein typisches Rechenbeispiel zur energieeffizienten Monitorbewertung.",
     "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung, Leistung und Energiekosten",
+    "tipp": "Leistung mal Stunden mal Tage ergibt Wattstunden. Teile durch 1.000, um kWh zu erhalten, und multipliziere dann mit dem Strompreis.",
     "wissenspunkt": {
       "id": "M03-energiekosten",
       "naehe": "kern"
@@ -362,6 +365,7 @@
     "erklaerungKurz": "Kauf 23.000 €, Leasing 24.000 € über 4 Jahre – der Kauf ist um 1.000 € günstiger.",
     "erklaerungLang": "Kauf und Leasing werden nur vergleichbar, wenn beide über denselben Zeitraum und dieselben Posten gerechnet sind.\n• Kauf je Workstation: 1.500 € + 200 € · 4 = 2.300 €\n• Kauf gesamt: 2.300 € · 10 = 23.000 €\n• Leasing je Workstation: 50 € · 48 Monate = 2.400 €\n• Leasing gesamt: 2.400 € · 10 = 24.000 €\n• Differenz: 24.000 € − 23.000 € = 1.000 €\n• Typischer Fehler: Wer die Betriebskosten beim Kauf nur für ein Jahr ansetzt, erhält 7.000 € statt 1.000 € Unterschied.\nMerke: Beim Kauf Anschaffung plus Betrieb über die Laufzeit, beim Leasing Monatsrate · Monate; erst dann die Differenz bilden.",
     "verweis": "Modul 03, Abschnitt 3.4 – Erwerbsmodelle im Vergleich",
+    "tipp": "Rechne je Workstation über die ganze Laufzeit: Kauf einmalig plus Betrieb je Jahr, Leasing je Monat (4 Jahre in Monate umrechnen). Dann mal 10.",
     "wissenspunkt": {
       "id": "M03-kauf-leasing",
       "naehe": "kern"
@@ -576,6 +580,7 @@
     "erklaerungKurz": "Ergonomische Monitore reduzieren körperliche Belastungen bei täglicher 8-Stunden-Nutzung.",
     "erklaerungLang": "Bildschirmarbeitsplätze müssen ergonomisch ausgestattet sein (ArbSchG und ArbStättV, Anhang Nr. 6 – Arbeiten an Bildschirmgeräten).\n• Elementar sind Größe, Displayoberfläche und Verstellbarkeit.\n• Sie schützen Augengesundheit und Haltung bei langer Nutzung.\nMerke: Ergonomie ist gesetzlich gefordert und beugt Beschwerden vor.",
     "verweis": "Modul 03, Abschnitt 3.3, Barrierefreier Zugang und Ergonomie",
+    "tipp": "Denke an einen langen Arbeitstag am Bildschirm: Was strengt den Körper an, und welche Eigenschaft des Monitors hilft dagegen?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -1087,9 +1092,10 @@
         "loesung": 2
       }
     ],
-    "erklaerungKurz": "150 W × 16 h × 250 Tage = 600.000 Wh = 600 kWh/Jahr (vor Wirkungsgradbetrachtung).",
+    "erklaerungKurz": "150 W × 16 h × 250 Tage = 600.000 Wh = 600 kWh/Jahr (die 150 W sind bereits die Eingangsleistung).",
     "erklaerungLang": "So rechnest du den Energieverbrauch.\n• Schritt 1: Betriebsstunden pro Jahr = 16 h/Tag × 250 Tage = 4.000 Stunden.\n• Schritt 2: Energieverbrauch = 150 W × 4.000 h = 600.000 Wh = 600 kWh.\n• Der Wirkungsgrad von 90 % senkt die Wärmeverluste, ändert aber nicht die aufgenommene Leistung (150 W).\nMerke: Gefragt ist die Eingangsleistung, nicht die Nutzleistung.",
     "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung, Leistung und Energiekosten",
+    "tipp": "Kläre, ob die 150 W vor oder hinter dem Netzteil anliegen und was das für η bedeutet. kWh = Watt × Stunden × Tage ÷ 1.000.",
     "wissenspunkt": {
       "id": "M03-leistung-wirkungsgrad",
       "naehe": "kern"
@@ -1138,6 +1144,7 @@
     "erklaerungKurz": "Jedes Protokoll und Gerät arbeitet auf einer spezifischen OSI-Schicht mit klaren Verantwortlichkeiten.",
     "erklaerungLang": "Die OSI-Schichtenordnung ist die Grundlage des Netzwerkverständnisses.\n• Schicht 7 (Anwendung): Dienste.\n• Schicht 4 (Transport): Zuverlässigkeit.\n• Schicht 3 (Netzwerk): Routing.\n• Schicht 2 (Data Link): lokale Frames.\n• Schicht 1 (Physikalisch): Kabel/Signale.\nMerke: Eine häufige Prüfungsfrage – die Schichten mit ihren Aufgaben kennen.",
     "verweis": "Modul 03, Abschnitt 3.2, Netzwerkprotokolle und OSI-Modell",
+    "tipp": "Frage bei jedem Eintrag, welche Aufgabe er im Netz übernimmt, und zähle die Schichten von unten nach oben durch.",
     "wissenspunkt": {
       "id": "M03-osi-schichten",
       "naehe": "kern"
@@ -1723,6 +1730,7 @@
     "erklaerungKurz": "Vollvermaschung: n × (n − 1) ÷ 2 = 5 × 4 ÷ 2 = 10 Verbindungen.",
     "erklaerungLang": "Die Zahl der Leitungen wächst bei Vollvermaschung schnell.\n• Jeder der n Knoten braucht n − 1 Verbindungen.\n• Jede Leitung verbindet zwei Knoten, wird also halbiert: n × (n − 1) ÷ 2.\n• 5 Knoten → 10, 10 Knoten → 45 Verbindungen.\n• Darum wird in der Praxis oft nur teilvermascht.\nMerke: n × (n − 1) ÷ 2.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerktopologien vertieft (AP2)",
+    "tipp": "Jeder Router braucht eine Leitung zu allen anderen. Bedenke, dass eine Leitung immer zwei Router verbindet und nicht doppelt zählt.",
     "wissenspunkt": {
       "id": "M03-topologien",
       "naehe": "kern"
@@ -1758,6 +1766,7 @@
     "erklaerungKurz": "Im Baum fällt beim Ausfall eines Verteilers nur der Ast darunter aus. Fällt die Wurzel (Kern-Switch) aus, ist das ganze Netz betroffen.",
     "erklaerungLang": "Im Baum hängt die Wirkung eines Ausfalls von der Ebene ab.\n• Endgerät oder Kabel: nur dieses Gerät.\n• Etagen-Switch: die ganze Etage.\n• Kern-Switch (Wurzel): das gesamte Netz.\n• Gegenmittel: redundante Uplinks und ein zweiter Kern-Switch.\nMerke: Je höher im Baum, desto größer der Schaden.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerktopologien vertieft (AP2)",
+    "tipp": "Zeichne den Baum auf und streiche den ausgefallenen Switch. Welche Wege führen über ihn, welche nicht?",
     "wissenspunkt": {
       "id": "M03-topologien",
       "naehe": "kern"
@@ -1797,6 +1806,7 @@
     "erklaerungKurz": "Primär = Gelände (zwischen Gebäuden), Sekundär = Gebäude (Steigbereich zu den Etagen), Tertiär = Etage (bis zur Dose).",
     "erklaerungLang": "Die strukturierte Verkabelung ordnet ein Gebäudenetz hierarchisch – als Baum.\n• Primär (Campus): zwischen Gebäuden, meist Lichtwellenleiter.\n• Sekundär (Steigbereich): Hauptverteiler zu Etagenverteilern, oft LWL.\n• Tertiär (Horizontal): Etagenverteiler zur Anschlussdose, meist Kupfer (Twisted Pair).\nMerke: Gelände – Gebäude – Etage.",
     "verweis": "Modul 03, Abschnitt 3.1 – Strukturierte Verkabelung",
+    "tipp": "Skizziere ein Firmengelände mit allen Kabelwegen und überlege, was primär, sekundär und tertiär über die Reihenfolge sagen.",
     "wissenspunkt": {
       "id": "M03-strukturierte-verkabelung",
       "naehe": "kern"

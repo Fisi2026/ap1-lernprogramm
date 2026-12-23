@@ -5130,6 +5130,7 @@
     "erklaerungKurz": "Das Johari-Fenster kreuzt zwei Fragen: Weiß ICH davon, und wissen es die ANDEREN? Wenn 6 von 8 Kolleginnen etwas ankreuzen, das mich überrascht, ist es der blinde Fleck. Aus „bin ehrlich überrascht“ folgt: mir unbekannt. Aus „mit niemandem gesprochen“ folgt: anderen unbekannt.",
     "erklaerungLang": "Das Johari-Fenster (Joseph Luft, Harry Ingham) ordnet Persönlichkeitsanteile nach zwei Fragen: Ist mir das bewusst, und ist es anderen bekannt?\n• ARENA (beiden bekannt, öffentliche Person): hier die anerkannte Präsentationsfähigkeit, die ich selbst so einschätze.\n• BLINDER FLECK (andere sehen es, ich nicht): die Überraschung beim Feedbackbogen – verkleinert sich nur durch Rückmeldung.\n• FASSADE (ich weiß es, halte es zurück): die interne Bewerbung, über die ich nicht spreche – schrumpft durch freiwillige Selbstöffnung.\n• UNBEKANNTES (niemandem bekannt): zeigt sich erst in neuen Situationen.\nMerke: Gute Zusammenarbeit vergrößert die Arena – Feedback geben UND sich öffnen.",
     "verweis": "Modul 02, Abschnitt 2.3 – Kommunikationsmodelle (Johari-Fenster)",
+    "tipp": "Stelle bei jeder Situation zwei Fragen: Weiß ich es selbst, und wissen es die anderen? Die erste gibt die Spalte, die zweite die Zeile.",
     "wissenspunkt": {
       "id": "M02-johari",
       "naehe": "kern"
@@ -5195,6 +5196,7 @@
     "erklaerungKurz": "Das Vier-Seiten-Modell gilt für jede Nachricht: Sachinhalt (Drucker leer), Appell (nachfüllen), Selbstoffenbarung und Beziehung. Missverständnisse entstehen durch unterschiedlich betonte bzw. gehörte Seiten.",
     "erklaerungLang": "Nach Schulz von Thun hat jede Nachricht vier Seiten.\n• Sachinhalt: die Fakten (der Drucker hat kein Papier/Toner mehr).\n• Selbstoffenbarung: etwas über den Sender („Ich bin genervt“).\n• Beziehungsseite: wie er zum Empfänger steht („Du bist dafür zuständig“).\n• Appell: die Forderung („Füll nach!“).\n• Der Empfänger hört mit vier Ohren – betont er ein anderes als der Sender, entsteht ein Missverständnis.\nMerke: Gilt mündlich wie schriftlich; Zahlen und Fakten gehören zum Sachohr, nicht zum Beziehungsohr.",
     "verweis": "Modul 02, Abschnitt 2.3 – Vier-Seiten-Modell (Schulz von Thun)",
+    "tipp": "Zerlege den Satz in alle Ebenen, die das Modell kennt, und prüfe dann jede Aussage einzeln an diesem Beispiel.",
     "distraktorErklaerungen": [
       "",
       "",
@@ -5273,6 +5275,7 @@
     "erklaerungKurz": "\"Access is denied\" plus der Hinweis \"verify that the service account has write permissions\" deutet klar auf fehlende Schreibrechte des Dienstkontos auf der Freigabe hin.",
     "erklaerungLang": "Englische Fehlermeldungen enthalten die Diagnose oft schon im Text.\n• „Access is denied“ (Zugriff verweigert) ist ein Berechtigungsfehler.\n• Die Handlungsempfehlung nennt zwei Prüfpunkte: Schreibrechte des Dienstkontos („write permissions“) und Erreichbarkeit der Freigabe („share is reachable“).\nMerke: Ein voller Datenträger oder ein Hardwaredefekt würde einen anderen Fehlertext erzeugen.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Übersetze zuerst den Satz direkt nach der Fehlernummer und dann, was nach \"Please verify\" überprüft werden soll.",
     "wissenspunkt": {
       "id": "M02-englisch-meldungen",
       "naehe": "kern"
@@ -5358,6 +5361,7 @@
     "erklaerungKurz": "Richtig sind die Aussagen zu Remote-Code-Ausführung ohne Authentifizierung, zum Workaround (Port 443 deaktivieren) und zur nicht betroffenen Firmware 8.x. Der Patch soll \"immediately\" (sofort) eingespielt werden, und betroffen sind VG-200 UND VG-300.",
     "erklaerungLang": "Schlüsselstellen im englischen Security Advisory.\n• „execute arbitrary code without authentication“ = Codeausführung ohne Anmeldung.\n• „temporary workaround, disable the web portal on port 443“ = Übergangslösung.\n• „firmware 8.x are not affected“ = nicht betroffen.\n• Falsch: „Apply patch immediately“ widerspricht einer Testphase von 30 Tagen; betroffen sind beide Modelle VG-200 und VG-300.\nMerke: Bei Security Advisories auf Dringlichkeitswörter („immediately“) und Einschränkungen („not affected“) besonders achten.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Suche zu jeder Aussage die passende Stelle im englischen Text und prüfe, ob sie dort dem Sinn nach genau so steht.",
     "distraktorErklaerungen": [
       "",
       "",
@@ -5451,6 +5455,7 @@
     "erklaerungKurz": "Die Meldung enthält zwei Aussagen: knapper Speicherplatz (Ursache) und fehlgeschlagenes Backup (Folge). Wer nur die Platte tauscht, behebt die Ursache und lässt die Sicherungslücke stehen.",
     "erklaerungLang": "Englische Meldungen bündeln oft Ursache und Folge in zwei knappen Sätzen — beide sind zu lesen.\n• \"Disk space low (< 5% free)\" nennt die Ursache: weniger als fünf Prozent freier Speicher.\n• \"Backup failed\" nennt die Folge: Der Sicherungslauf ist abgebrochen. Von dieser Nacht existiert keine Sicherung.\n• Die größere Platte beseitigt die Ursache für die Zukunft. Die entstandene Lücke schließt sie nicht.\n• Richtig ist beides: Platz schaffen ODER erweitern, den Lauf nachholen und den Ausfall dokumentieren.\nMerke: Zwei Sätze, zwei Sachverhalte — wer nur den ersten behandelt, hat die Hälfte des Tickets erledigt.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Übersetze beide Sätze der Meldung getrennt. Halte dann dagegen, was der Azubi getan hat.",
     "wissenspunkt": {
       "id": "M02-englisch-meldungen",
       "naehe": "kern"
@@ -5549,6 +5554,7 @@
     "erklaerungKurz": "Teilnutzwert = Punkte × Gewichtung: 8×0,30=2,4; 7×0,50=3,5; 6×0,20=1,2. Gesamtnutzwert = 2,4+3,5+1,2 = 7,1.",
     "erklaerungLang": "In der Nutzwertanalyse wird jedes Kriterium mit seiner Gewichtung multipliziert.\n• Preis: 8 × 0,30 = 2,4.\n• Leistung: 7 × 0,50 = 3,5.\n• Service: 6 × 0,20 = 1,2.\n• Gesamtnutzwert = Summe der Teilnutzwerte = 7,1.\n• Typischer Fehler: Wer die Punkte ohne Gewichtung addiert, erhält 21 statt 7,1.\nMerke: Die Gewichtungen ergeben in Summe 1,00 (100 %); die höchste Gesamtsumme gewinnt.",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
+    "tipp": "Rechne jede Zeile waagerecht: Punkte mal Gewichtung. Die Summenzeile entsteht senkrecht aus der letzten Spalte.",
     "wissenspunkt": {
       "id": "M02-nutzwert-rechnen",
       "naehe": "kern"
@@ -5651,6 +5657,7 @@
     "erklaerungKurz": "Rabatt = 15 % von 2.000 = 300 → Ziel 1.700. Skonto = 2 % von 1.700 = 34 → bar 1.666. + Bezugskosten 84 = Bezugspreis 1.750.",
     "erklaerungLang": "Die Bezugskalkulation führt vom Listeneinkaufspreis zum Bezugspreis.\n• Lieferrabatt: 2.000 × 15 % = 300 → Zieleinkaufspreis 1.700.\n• Skonto vom Zieleinkaufspreis: 1.700 × 2 % = 34 → Bareinkaufspreis 1.666.\n• Bezugskosten (Fracht, Verpackung): 1.666 + 84 = 1.750 EUR.\n• Typischer Fehler: Wer das Skonto vom Listenpreis rechnet, zieht 40 EUR statt 34 EUR ab und erhält 1.744 statt 1.750 EUR.\nMerke: Rabatt und Skonto immer nacheinander vom jeweils reduzierten Wert abziehen.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation (Rabatt, Skonto, Bezugskosten)",
+    "tipp": "Der Rabatt bezieht sich auf den Listenpreis, das Skonto auf den Zieleinkaufspreis. Bezugskosten werden addiert, nicht abgezogen.",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
       "naehe": "kern"
@@ -5817,6 +5824,7 @@
     "erklaerungKurz": "8×0,40=3,2; 6×0,35=2,1; 9×0,25=2,25; Gesamtnutzwert = 7,55.",
     "erklaerungLang": "Gewichteter Wert = Bewertung × Gewichtung.\n• Bedienbarkeit: 8 × 0,40 = 3,2.\n• Funktionsumfang: 6 × 0,35 = 2,1.\n• Wartbarkeit: 9 × 0,25 = 2,25.\n• Gesamtnutzwert = 3,2 + 2,1 + 2,25 = 7,55.\n• Typischer Fehler: Wer die Bewertungen ohne Gewichtung addiert, erhält 23 statt 7,55.\nMerke: Die Gewichtungen ergeben 1,00 (100 %); das Werkzeug mit dem höchsten Gesamtnutzwert gewinnt.",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse (Werkzeugauswahl)",
+    "tipp": "Jede Zeile waagerecht multiplizieren, dann die letzte Spalte addieren. Kontrolle: Das Ergebnis liegt zwischen kleinster und größter Bewertung.",
     "wissenspunkt": {
       "id": "M02-nutzwert-rechnen",
       "naehe": "kern"
@@ -5998,6 +6006,7 @@
     "erklaerungKurz": "Vom Listeneinkaufspreis werden Rabatt und Skonto nacheinander abgezogen; anschließend werden die Bezugskosten addiert, um den Bezugspreis zu erhalten.",
     "erklaerungLang": "Bezugspreis in drei Stufen.\n• Rabatt: 5.000,00 × 20 % = 1.000,00 → Zieleinkaufspreis = 5.000,00 − 1.000,00 = 4.000,00 EUR.\n• Skonto: 4.000,00 × 2 % = 80,00 → Bareinkaufspreis = 4.000,00 − 80,00 = 3.920,00 EUR.\n• Bezugspreis = Bareinkaufspreis + Bezugskosten = 3.920,00 + 120,00 = 4.040,00 EUR.\n• Typischer Fehler: Wer das Skonto vom Listenpreis rechnet, zieht 100 statt 80 EUR ab und erhält 4.020 statt 4.040 EUR.\nMerke: Rabatt, dann Skonto, dann Bezugskosten – in dieser Reihenfolge.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation",
+    "tipp": "Gehe Zeile für Zeile nach unten. Das Skonto wird von dem Betrag berechnet, der direkt darüber steht, nicht vom Listeneinkaufspreis.",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
       "naehe": "kern"
@@ -6081,6 +6090,7 @@
     "erklaerungKurz": "Auf den Bezugspreis wird zunächst der Gewinnzuschlag aufgeschlagen; auf den so entstandenen Nettoverkaufspreis wird abschließend die Umsatzsteuer aufgeschlagen.",
     "erklaerungLang": "Vom Nettoverkaufspreis zum Bruttopreis.\n• Gewinnzuschlag = 4.000,00 × 25 % = 1.000,00 → Nettoverkaufspreis = 4.000,00 + 1.000,00 = 5.000,00 EUR.\n• Umsatzsteuer = 5.000,00 × 19 % = 950,00 → Bruttoverkaufspreis = 5.000,00 + 950,00 = 5.950,00 EUR.\n• Typischer Fehler: Wer 25 % und 19 % zu 44 % zusammenzählt, erhält 5.760 statt 5.950 EUR.\nMerke: Erst den Gewinn aufschlagen (netto), dann 19 % USt für den Bruttopreis.",
     "verweis": "Modul 02, Abschnitt 2.1 – Verkaufspreiskalkulation: Gewinnzuschlag und Umsatzsteuer",
+    "tipp": "Der Zuschlag wird vom Bezugspreis berechnet, die Umsatzsteuer erst vom Nettoverkaufspreis. Beide werden jeweils addiert.",
     "wissenspunkt": {
       "id": "M02-verkaufspreis",
       "naehe": "kern"
@@ -6199,6 +6209,7 @@
     "erklaerungKurz": "Jedes Kriterium wird mit Gewicht × Punkte bewertet; die gewichteten Punkte und die Gewichte werden anschließend summiert.",
     "erklaerungLang": "Gewichtete Punkte je Kriterium (Gewicht × Punkte):\n• Anschaffungskosten: 3 × 4 = 12.\n• Leistung: 4 × 3 = 12.\n• Wartungsfreundlichkeit: 2 × 5 = 10.\n• Energieeffizienz: 1 × 4 = 4.\n• Summe Gewichte = 3 + 4 + 2 + 1 = 10; Summe gewichtete Punkte = 12 + 12 + 10 + 4 = 38.\n• Typischer Fehler: Wer nur die Punkte addiert, erhält 16 statt 38. Die Gewichte fehlen dann.\nMerke: Erst je Kriterium multiplizieren, dann alles aufsummieren.",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
+    "tipp": "Hier sind die Gewichte ganze Zahlen, keine Prozente. Rechne jede Zeile waagerecht und addiere dann beide leeren Spalten der Summenzeile.",
     "wissenspunkt": {
       "id": "M02-nutzwert-rechnen",
       "naehe": "kern"
@@ -6320,6 +6331,7 @@
     "erklaerungKurz": "Jeder Punktwert wird mit der zugehörigen Gewichtung (als Dezimalzahl) multipliziert; die Summe der gewichteten Werte ergibt den Gesamtnutzwert.",
     "erklaerungLang": "Gewichteter Wert = Gewichtung × Punkte.\n• Benutzerfreundlichkeit: 0,30 × 8 = 2,40.\n• Kosten: 0,25 × 6 = 1,50.\n• Support: 0,20 × 9 = 1,80.\n• Funktionsumfang: 0,25 × 7 = 1,75.\n• Summe = 2,40 + 1,50 + 1,80 + 1,75 = 7,45.\n• Typischer Fehler: Wer die Punkte ohne Gewichtung addiert, erhält 30 statt 7,45.\nMerke: Die Summe der gewichteten Werte ist der Gesamtnutzwert.",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
+    "tipp": "Wandle den Prozentwert in eine Dezimalzahl um und multipliziere ihn mit den Punkten. Die Summe entsteht aus der letzten Spalte.",
     "wissenspunkt": {
       "id": "M02-nutzwert-rechnen",
       "naehe": "kern"
@@ -6591,6 +6603,7 @@
     "erklaerungKurz": "Erst Rabatt, dann Skonto, zuletzt die Lieferkosten: 3.193,40 €.",
     "erklaerungLang": "Bezugspreis = Listenpreis · (1 − Rabatt) · (1 − Skonto) + Lieferkosten.\n• Zieleinkaufspreis: 3.500 € · 0,92 = 3.220 € (Rabatt 280 €)\n• Bareinkaufspreis: 3.220 € · 0,97 = 3.123,40 € (Skonto 96,60 €)\n• Bezugspreis: 3.123,40 € + 70 € = 3.193,40 €\n• Typischer Fehler: Wer Rabatt und Skonto zu 11 % addiert, erhält 3.185 € statt 3.193,40 €.\nMerke: Rabatt und Skonto werden nacheinander abgezogen, jeweils vom verminderten Preis.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
+    "tipp": "Rechne in drei Schritten: Rabatt vom Listenpreis, Skonto vom verbliebenen Betrag, Lieferkosten addieren.",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
       "naehe": "kern"
@@ -6656,6 +6669,7 @@
     "erklaerungKurz": "X kostet 3.265,20 €, Y 3.275,55 € – X ist trotz kleinerem Rabatt um 10,35 € günstiger.",
     "erklaerungLang": "Angebote werden über den Bezugspreis verglichen, nicht über Listenpreis oder Rabatt allein.\n• X: 30 · 120 € = 3.600 €; · 0,90 = 3.240 €; · 0,98 = 3.175,20 €\n• Y: 30 · 130 € = 3.900 €; · 0,85 = 3.315 €; · 0,97 = 3.215,55 €\n• Bezugspreis X: 3.175,20 € + 90 € = 3.265,20 €\n• Bezugspreis Y: 3.215,55 € + 60 € = 3.275,55 €\n• Unterschied: 3.275,55 € − 3.265,20 € = 10,35 € (X ist günstiger)\n• Typischer Fehler: Wer Rabatt und Skonto addiert (12 % und 18 %), erhält für beide Angebote 3.258 € und sieht keinen Unterschied.\nMerke: Beide Angebote vollständig bis zum Bezugspreis rechnen (Rabatt, Skonto, Fracht), dann erst vergleichen.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
+    "tipp": "Zuerst Stückzahl mal Listenpreis. Dann je Angebot Rabatt, Skonto vom Rest und einmal Fracht. Zuletzt die Bezugspreise voneinander abziehen.",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
       "naehe": "kern"
@@ -6706,6 +6720,7 @@
     "erklaerungKurz": "8.000 · 0,85 · 0,98 + 200 = 6.864 €.",
     "erklaerungLang": "Kaskadierende Berechnung: Rabatt und Skonto nacheinander, dann die Lieferkosten.\n• Zieleinkaufspreis (nach Rabatt): 8.000 € · 0,85 = 6.800 €\n• Bareinkaufspreis (nach Skonto): 6.800 € · 0,98 = 6.664 €\n• Bezugspreis (mit Lieferkosten): 6.664 € + 200 € = 6.864 €\n• Typischer Fehler: Wer Rabatt und Skonto zu 17 % addiert, erhält 6.840 € statt 6.864 €.\nMerke: Das Skonto wird vom bereits rabattierten Preis berechnet, nicht vom Listenpreis.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
+    "tipp": "Rabatt und Skonto nacheinander abziehen, nie zusammenzählen. Die Lieferkosten kommen erst danach dazu.",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
       "naehe": "kern"
@@ -6757,6 +6772,7 @@
     "erklaerungKurz": "Skontoverzicht ist ein Kredit über 30 Tage mit 2,04 % Zins, hochgerechnet rund 24,49 % p. a.",
     "erklaerungLang": "Wer das Skonto nicht nutzt, nimmt vom Lieferanten einen teuren Kredit auf.\n• Kreditzeitraum: 40 − 10 = 30 Tage\n• Zinssatz für den Zeitraum: 2 / 98 · 100 = 2,04 %\n• Jahreszins: 2 / 98 · 100 · 360 / 30 = 24,49 % (mit den gerundeten 2,04 % kommt 24,48 % heraus, das zählt auch)\n• Typischer Fehler: Wer mit 40 statt 30 Tagen rechnet, erhält 18,37 % statt 24,49 %. Die ersten 10 Tage sind auch mit Skonto frei.\nMerke: Der Zins wird auf den Zahlbetrag nach Skonto (98 %) bezogen und auf 360 Tage hochgerechnet.",
     "verweis": "Modul 02, Abschnitt 2.1 – Zahlungsbedingungen lesen und Skonto bewerten",
+    "tipp": "Kreditzeit = Zahlungsziel − Skontofrist. Zins in % = Skonto ÷ (100 − Skonto) × 100. Jahreszins = Zins × 360 ÷ Kreditzeit.",
     "wissenspunkt": {
       "id": "M02-skonto",
       "naehe": "kern"
@@ -6824,6 +6840,7 @@
     "erklaerungKurz": "A erreicht 6,85, B 7,6 Punkte – B gewinnt mit 0,75 Punkten Vorsprung.",
     "erklaerungLang": "Nutzwertanalyse: Punkte · Gewichtung je Kriterium, summiert zum Gesamtnutzwert.\n• A: 8 · 0,30 + 6 · 0,45 + 7 · 0,25 = 2,4 + 2,7 + 1,75 = 6,85\n• B: 6 · 0,30 + 9 · 0,45 + 7 · 0,25 = 1,8 + 4,05 + 1,75 = 7,6\n• B gewinnt: 7,6 − 6,85 = 0,75\n• Typischer Fehler: Wer die Punkte ohne Gewichtung addiert, erhält 21 zu 22 und damit 1 statt 0,75 Punkte Vorsprung.\nMerke: Der höchste Gesamtnutzwert gewinnt; die Gewichtungen müssen zusammen 100 % ergeben (30 + 45 + 25).",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
+    "tipp": "Je Dienstleister Punkte mal Gewichtung rechnen und addieren. Der Vorsprung ist die Differenz der beiden Gesamtnutzwerte.",
     "wissenspunkt": {
       "id": "M02-nutzwert-rechnen",
       "naehe": "kern"
@@ -6889,6 +6906,7 @@
     "erklaerungKurz": "A 5.324,40 €, B 5.265,92 € – B ist um 58,48 € günstiger.",
     "erklaerungLang": "Verglichen wird der Bezugspreis: Listenpreis − Rabatt − Skonto + Bezugskosten.\n• A: 6.000 € · 0,88 = 5.280 €; · 0,98 = 5.174,40 €\n• B: 5.800 € · 0,92 = 5.336 €; · 0,97 = 5.175,92 €\n• Bezugspreis A: 5.174,40 € + 150 € = 5.324,40 €\n• Bezugspreis B: 5.175,92 € + 90 € = 5.265,92 €\n• Unterschied: 5.324,40 € − 5.265,92 € = 58,48 € (B ist günstiger)\n• Typischer Fehler: Wer die Fracht vergisst, hält A für 1,52 € günstiger und wählt das falsche Angebot.\nMerke: Je Angebot alle Stufen rechnen; die Reihenfolge Rabatt, Skonto, Fracht ist festgelegt.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
+    "tipp": "Rechne A und B getrennt mit demselben Schema: Rabatt, Skonto vom Rest, dann Fracht dazu. Runde erst am Ende.",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
       "naehe": "kern"
@@ -6939,6 +6957,7 @@
     "erklaerungKurz": "Zielpreis 11.000 €, Barpreis 10.780 €, Bezugspreis 11.020 €.",
     "erklaerungLang": "Bezugskalkulation: Liste − Rabatt = Ziel, − Skonto = Bar, + Bezugskosten = Bezugspreis.\n• Zieleinkaufspreis (Rabatt 12 %): 12.500 € · 0,88 = 11.000 €\n• Bareinkaufspreis (Skonto 2 %): 11.000 € · 0,98 = 10.780 €\n• Bezugspreis: 10.780 € + 240 € = 11.020 €\n• Typischer Fehler: Wer 12 % und 2 % zu 14 % zusammenzählt, erhält 10.990 € statt 11.020 €.\nMerke: Die Bezugskosten (Fracht, Versicherung) werden erst nach dem Skonto addiert.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
+    "tipp": "Jede Stufe baut auf der vorigen auf: erst der Rabatt vom Listenpreis, dann das Skonto vom Zieleinkaufspreis, dann die Bezugskosten dazu.",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
       "naehe": "kern"
@@ -6989,6 +7008,7 @@
     "erklaerungKurz": "2.040 € nach Rabatt, 1.978,80 € nach Skonto, mit Bezugskosten 2.058,80 €.",
     "erklaerungLang": "Der Bezugspreis (Einstandspreis) ist der tatsächliche Preis frei Lager.\n• Zieleinkaufspreis (Rabatt 15 %): 2.400 € · 0,85 = 2.040 €\n• Bareinkaufspreis (Skonto 3 %): 2.040 € · 0,97 = 1.978,80 €\n• Bezugspreis: 1.978,80 € + 80 € = 2.058,80 €\n• Typischer Fehler: Wer 15 % und 3 % zu 18 % zusammenzählt, erhält 2.048 € statt 2.058,80 €.\nMerke: Rabatt vor Skonto, Bezugskosten zum Schluss – nicht alles vom Listenpreis abziehen.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
+    "tipp": "Listenpreis minus Rabatt, vom Rest das Skonto abziehen, zuletzt die Bezugskosten addieren. 15 % Rabatt heißt: mal 0,85.",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
       "naehe": "kern"

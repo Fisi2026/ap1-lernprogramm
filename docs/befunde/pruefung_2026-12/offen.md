@@ -123,3 +123,4 @@
 - BR8, M04-012 (Schreibtischtest): „Die finale Summe ist 12“ ohne die verlangte Tabelle bekommt beim ehrlichen Lerner die Hälfte, als Vorschlag aber volle Punkte. Auch die falsche Summe 6 wurde voll vorgeschlagen. Ohne Umbau der Bewertung nicht lösbar, nicht geändert.
 - BR8, Reihenfolge-Fragen: Die App gibt mehr Teilpunkte als der Prüfer (0,8 gegen 0,4 bis 0,6), weil sie anders zählt als „Plätze richtig“. Ermessen, siehe BR3; nicht geändert.
 - BR8, M05-306: Der Grund „hält Mängel und offene Punkte für die Nachbesserung fest“ steht nur teilweise in Kernpunkt p5. Für die Zweitprüfung.
+- TI4, M03-010 (Monitorauswahl): Die Musterlösung begründet Größe und Auflösung mit „längere Lesedistanzen ohne Kopfschmerzen“. Verständlicher wäre „gut lesbare Schrift bei passendem Sehabstand“. Nicht geändert, für die Zweitprüfung.

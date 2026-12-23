@@ -477,6 +477,7 @@
     "erklaerungKurz": "Das System ist ab Samstag 22:00 Uhr nicht erreichbar (\"unavailable... 10:00 PM\"), empfohlen wird Bestellabschluss bis 21:00 Uhr (\"by 9:00 PM\"), Backups laufen automatisch jeden Freitag.",
     "erklaerungLang": "Wartungsfenster-Ankündigungen verlangen genaues Lesen der Uhrzeiten. \"10:00 PM\" ist 22:00 Uhr, \"2:00 AM\" ist 2:00 Uhr nachts – das Fenster dauert also genau vier Stunden und reicht über Mitternacht in den Sonntag hinein. Davon zu trennen ist die Empfehlung \"by 9:00 PM Saturday\": Empfohlen wird, bis 21:00 Uhr zu bestellen, eine Stunde vor der Abschaltung. Wer \"10:00 PM\" mit 21:00 Uhr verwechselt, verschiebt beide Zeiten. Die automatischen Backups (\"every Friday\") sind davon unabhängig und laufen weiter.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Suche zu jeder Aussage die passende Stelle und vergleiche genau. PM meint die Zeit nach 12 Uhr mittags, AM die Zeit davor.",
     "wissenspunkt": {
       "id": "M02-englisch-meldungen",
       "naehe": "kern"
@@ -547,6 +548,7 @@
     "erklaerungKurz": "\"99.9% uptime... measured between 6:00 AM and 6:00 PM Monday through Friday\" – die Garantie gilt nur montags bis freitags von 6 bis 18 Uhr.",
     "erklaerungLang": "Cloud-SLAs (Service Level Agreements) definieren Verfügbarkeitszusagen oft differenziert nach Zeit und Ausnahmefällen. \"Monday through Friday\" schließt Wochenenden aus, \"between 6:00 AM and 6:00 PM\" schließt Nächte aus. \"Excluded from this guarantee\" sind Wartungen und höhere Gewalt – das sind Ausnahmen von der 99,9%-Zusage, nicht Bedingungen dafür. Ein häufiger Fehler: SLAs als rund-um-die-Uhr zu interpretieren, wenn sie zeitlich begrenzt sind.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Trenne, was der Vertrag verspricht, unter welchen Bedingungen er misst und was nicht zählt. Was davon beantwortet die Frage?",
     "wissenspunkt": {
       "id": "M02-englisch-geschaeft",
       "naehe": "kern"
@@ -670,6 +672,7 @@
     "erklaerungKurz": "\"150 picks per hour\", \"Operating temperature range -5°C to 45°C\", \"24 months parts and labor\", \"Ready for shipment within 4 weeks\" (= innerhalb von 4 Wochen) – alles korrekt. Falsch sind die Leistungsaufnahme (2,5 kW, nicht unter 2 kW) und die Kapazität (2.000 Einheiten, nicht 20.000).",
     "erklaerungLang": "Datenblätter (Datasheets) sind technische Spezifikationen. \"Throughput\" = Leistung pro Stunde, \"Operating temperature range\" = Betriebstemperaturbereich, \"Warranty ... parts and labor\" = Garantie für Teile und Arbeit, \"within 4 weeks\" = innerhalb von 4 Wochen (spätestens). \"2.5 kW\" ist nicht \"unter 2 kW\".",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Suche zu jeder Aussage den Wert im Datenblatt. Im Englischen trennt das Komma die Tausender und der Punkt die Nachkommastellen.",
     "wissenspunkt": {
       "id": "M02-englisch-technik",
       "naehe": "kern"
