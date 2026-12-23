@@ -910,3 +910,18 @@ M06-084	bestaetigt	Z052: Server A passt zum Update, Server B ist Verdachtsfall
 M06-085	bestaetigt	Z052: Aufgaben von Firewall, IDS und Virenscanner richtig getrennt
 M06-086	bestaetigt	Z052: Drei Aussagen zur NGFW richtig, drei eindeutig falsch
 M06-089	bestaetigt	Z052: 24 TB nachgerechnet, Hot Spare ohne zweite Redundanz
+M06-462	bestaetigt	Z055: Drei Sicherungsarten je Lücke eindeutig
+M06-501	bestaetigt	Z055: Nur die Speicherung im Klartext ist falsch
+M06-542	bestaetigt	Z055: Formeln, Umrechnung und Rundung passen für alle Zufallswerte
+M06-550	bestaetigt	Z055: Drei Bausteine erfüllen RPO und RTO, drei verfehlen sie
+M06-555	bestaetigt	Z055: Aufbau, Kapazität und zweiter Ausfall an vier Platten nachvollzogen
+M06-556	bestaetigt	Z055: Ohne Redundanz bis zum Rebuild, Hot Spare verkürzt am meisten
+M06-622	bestaetigt	Z055: Nur VLANs mit Regeln am Übergang unterbinden den Zugriff
+M06-623	bestaetigt	Z055: IDS meldet, IPS inline stoppt; Sensor sitzt im richtigen Segment
+M06-624	bestaetigt	Z055: Nur VPN verschlüsselt und nimmt die Freigabe aus dem Internet
+M06-626	bestaetigt	Z055: Alle sechs Maßnahmen richtig den Schichten zugeordnet
+M06-701	bestaetigt	Z055: Bild passt; täglich entsteht der Sohn
+M06-703	bestaetigt	Z055: Bild passt; Schlüssel des Empfängers und Geheimtext eindeutig
+M06-736	bestaetigt	Z055: Trennen und melden kommt zuerst, andere Antworten schaden
+M06-738	bestaetigt	Z055: Drei Maßnahmen wirken von Anfang an, drei nachträglich oder gegenteilig
+M06-739	bestaetigt	Z055: 72 Stunden an die Aufsichtsbehörde bei Risiko, Art. 33 DSGVO
