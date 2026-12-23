@@ -411,7 +411,7 @@
     "gebiet": "A1",
     "typ": "rechenweg",
     "schwierigkeit": 3,
-    "frage": "Die Tannbergs Buchhandel KG kalkuliert ein Datenmigrationsprojekt. Vorkalkulation: 120 Std. à 80 €/Std. Nachkalkulation: tatsächlich 130 Std. à 80 €/Std. Berechne die Kosten beider Kalkulationen und die Abweichung der Nachkalkulation von der Vorkalkulation in Prozent (auf zwei Nachkommastellen gerundet).",
+    "frage": "Die Tannbergs Buchhandel KG kalkuliert ein Datenmigrationsprojekt. Vorkalkulation: 120 Std. à 80 €/Std. Nachkalkulation: tatsächlich 130 Std. à 80 €/Std. Berechne die Kosten beider Kalkulationen sowie die Abweichung der Nachkalkulation von der Vorkalkulation in Euro und in Prozent (auf zwei Nachkommastellen gerundet).",
     "einheit": "%",
     "zwischen": [
       {
@@ -2291,7 +2291,7 @@
     "gebiet": "A1",
     "typ": "rechenweg",
     "schwierigkeit": 3,
-    "frage": "Die Kolbeck Getränkevertrieb GmbH kalkuliert ein Hardwaremigrationsprojekt. Position 1: Techniker-Stunden, 24 h à 85 €/h. Position 2: Material pauschal 1.200 €. Position 3: Anfahrten, 3 × 40 €. Berechne die Angebotssumme (netto, ohne Umsatzsteuer).",
+    "frage": "Die Kolbeck Getränkevertrieb GmbH kalkuliert ein Hardwaremigrationsprojekt. Position 1: Techniker-Stunden, 24 h à 85 €/h. Position 2: Material pauschal 1.200 €. Position 3: Anfahrten, 3 × 40 €. Berechne den Betrag für die Techniker, den Betrag für die Anfahrten und die Angebotssumme (netto, ohne Umsatzsteuer).",
     "einheit": "€",
     "zwischen": [
       {
@@ -9370,7 +9370,7 @@
     "gebiet": "A1",
     "typ": "rechenweg",
     "schwierigkeit": 2,
-    "frage": "Ein Betrieb schult an drei Standorten je sechs Beschäftigte; die Schulung kostet 300 € je Person. Dazu kommen 3.600 € Lizenzkosten und 1.800 € für die Einrichtung. Berechne die Gesamtkosten.",
+    "frage": "Ein Betrieb schult an drei Standorten je sechs Beschäftigte; die Schulung kostet 300 € je Person. Dazu kommen 3.600 € Lizenzkosten und 1.800 € für die Einrichtung. Berechne die Schulungskosten je Standort, die Schulungskosten für alle Standorte und die Gesamtkosten.",
     "einheit": "€",
     "zwischen": [
       {
@@ -9426,7 +9426,7 @@
     "gebiet": "A1",
     "typ": "rechenweg",
     "schwierigkeit": 3,
-    "frage": "Die Hellmers Pflegedienst gGmbH erstellt eine Vorkalkulation für ein Server-Upgrade. Material: 4.200 €, IT-Techniker 36 h à 92 €/h, Konfiguration und Test pauschal 1.800 €. Berechne die Angebotssumme (netto).",
+    "frage": "Die Hellmers Pflegedienst gGmbH erstellt eine Vorkalkulation für ein Server-Upgrade. Material: 4.200 €, IT-Techniker 36 h à 92 €/h, Konfiguration und Test pauschal 1.800 €. Berechne den Betrag für den Techniker und die Angebotssumme (netto).",
     "einheit": "€",
     "zwischen": [
       {
@@ -9469,7 +9469,7 @@
     "gebiet": "A1",
     "typ": "rechenweg",
     "schwierigkeit": 3,
-    "frage": "Die Brunner Systemhaus GmbH kalkuliert ein Angebot: 40 Arbeitsstunden à 75 €/Stunde, Material 800 €, Anfahrt 120 €. Auf die Gesamtkosten wird ein Gewinnzuschlag von 15 % gerechnet. Berechne den Angebotspreis.",
+    "frage": "Die Brunner Systemhaus GmbH kalkuliert ein Angebot: 40 Arbeitsstunden à 75 €/Stunde, Material 800 €, Anfahrt 120 €. Auf die Gesamtkosten wird ein Gewinnzuschlag von 15 % gerechnet. Berechne die Personalkosten, die Gesamtkosten ohne Gewinn, den Gewinnzuschlag in Euro und den Angebotspreis.",
     "einheit": "€",
     "zwischen": [
       {

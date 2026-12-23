@@ -4718,7 +4718,8 @@
               "Bankdaten",
               "Login-Daten",
               "sensible Daten",
-              "Anmeldedaten"
+              "Anmeldedaten",
+              "Kennwort"
             ]
           ]
         },
@@ -4746,7 +4747,7 @@
       ]
     },
     "erklaerungKurz": "Phishing-Merkmale: falsche Absender, Dringlichkeit, verdächtige Links/Anhänge, Fehler, generische Anrede.",
-    "erklaerungLang": "Phishing ist eine häufige Angriffsform, die nur mit Benutzer-Bewusstsein zu stoppen ist.\n• Organisationen sollten Awareness-Trainings durchführen.\n• Sie sollten auch interne Phishing-Simulationen starten.\n• Die Erkennungsmerkmale sind gute Indikatoren, aber kein 100%iger Schutz.\nMerke: Technische Maßnahmen wie E-Mail-Filter und Zwei-Faktor-Authentifizierung ergänzen das Training.",
+    "erklaerungLang": "Phishing ist eine häufige Angriffsform, die sich allein mit Technik nicht stoppen lässt.\n• Organisationen sollten Awareness-Trainings durchführen.\n• Sie sollten auch interne Phishing-Simulationen starten.\n• Die Erkennungsmerkmale sind gute Indikatoren, aber kein 100%iger Schutz.\nMerke: Technische Maßnahmen wie E-Mail-Filter und Zwei-Faktor-Authentifizierung ergänzen das Training.",
     "verweis": "Modul 06, Abschnitt 6.1 – Eine Phishing-Mail erkennen",
     "tipp": "Gehe eine Mail gedanklich von oben nach unten durch. Was ist jeweils anders als bei einer echten Mail, und was soll das bei dir auslösen?",
     "schluesselbegriffe": {
@@ -5574,7 +5575,8 @@
               "gestohlen",
               "Diebstahl",
               "Datenleck",
-              "Confidentiality"
+              "Confidentiality",
+              "Offenlegung"
             ],
             "Hoch"
           ]
@@ -5776,7 +5778,7 @@
     "gebiet": "A3",
     "typ": "erklaeren",
     "schwierigkeit": 1,
-    "frage": "Erkläre den Begriff: Social Engineering",
+    "frage": "Erkläre den Begriff: Social Engineering. Nenne auch, welche Eigenschaften von Menschen dabei benutzt werden und welches Ziel die Angreifer haben.",
     "musterloesung": "Social Engineering ist eine Angriffsmethode der IT-Sicherheit, die menschliche Psychologie und Manipulation nutzt, um Geheimnisse zu erhalten oder unbefugte Zugriffe zu ermöglichen — anstatt technische Schwachstellen auszunutzen. Der Angreifer nutzt Techniken wie: (1) Vortäuschung von Autorität („Ich bin der IT-Support, bitte gib mir dein Passwort“); (2) Erzeugen von Dringlichkeit („Dein Konto wird in 1 Stunde gesperrt“); (3) Ausnutzen von Vertrauen („Ich bin dein Kollege vom Projekt XYZ“); (4) Neugier/Ködern („Du hast gewonnen! Klick hier“); (5) Angst („Dein Computer ist infiziert!“); (6) Dankbarkeit („Ich helfe dir gratis, gib mir nur...“). Beispiele: Phishing-E-Mails, Pretexting (Lügen-Szenario), Baiting (USB-Stick mit Malware am Parkplatz), Tailgating (Hinterher-Schleichen). Social Engineering ist nicht technisch, sondern psychologisch — daher ist Mitarbeiter-Awareness-Training die Hauptverteidigung.",
     "punkteliste": {
       "punkte": [
@@ -5827,7 +5829,9 @@
               "vorspielen",
               "vorgespielt",
               "vortäuschen",
-              "jemand anderes ausgibt"
+              "jemand anderes ausgibt",
+              "sondern der Mensch",
+              "sondern den Menschen"
             ]
           ]
         },
@@ -5873,7 +5877,9 @@
               "nutzt Vertrauen",
               "Vertrauen gewinnen",
               "Vertrauen erschleichen",
-              "Vertrauen missbrauchen"
+              "Vertrauen missbrauchen",
+              "als wäre man",
+              "tut als wäre"
             ]
           ]
         },
@@ -7806,7 +7812,11 @@
               "Netzwerksegment",
               "Portfreigabe",
               "Portfreigaben",
-              "schließen"
+              "schließen",
+              "RDP einschränken",
+              "über VPN",
+              "RDP nur",
+              "Fernzugriff einschränken"
             ]
           ]
         },
@@ -7926,7 +7936,9 @@
               "Zutritt",
               "Serverraum abgeschlossen",
               "Vier-Augen",
-              "nur Admins"
+              "nur Admins",
+              "Zugang zum Serverraum",
+              "Serverraum nur"
             ]
           ]
         },
@@ -7988,7 +8000,8 @@
               "Zwei-Faktor",
               "Mehrfaktor",
               "Kontosperrung",
-              "starke Passwörter"
+              "starke Passwörter",
+              "Bildschirmsperre"
             ]
           ]
         }

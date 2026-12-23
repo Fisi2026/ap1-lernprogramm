@@ -5286,7 +5286,10 @@
           "Mitarbeiter Gerät",
           "Mitarbeiter Geräte",
           "Mitarbeiter Device",
-          "Angestellter Gerät"
+          "Angestellter Gerät",
+          "Person Gerät",
+          "Person Hardware",
+          "Mitarbeiter Hardware"
         ],
         [
           "Name",
@@ -5297,16 +5300,17 @@
           "Hersteller",
           "Abteilung",
           "Bezeichnung",
-          "Gerätetyp",
           "ID",
-          "MitarbeiterID",
-          "Mitarbeiter-ID",
-          "GeräteID",
-          "Geräte-ID",
           "Typ",
           "Modellbezeichnung",
           "Anschaffungsdatum",
-          "Kaufdatum"
+          "Kaufdatum",
+          "Nummer",
+          "Personalnr",
+          "Nachname",
+          "E-Mail",
+          "Standorte",
+          "Datum"
         ],
         [
           "1:n",
@@ -6972,7 +6976,8 @@
               "nach Maß",
               "eigene Lösung",
               "programmieren lassen",
-              "entwickeln lassen"
+              "entwickeln lassen",
+              "maßgeschneiderte Lösung"
             ]
           ]
         },
@@ -6998,7 +7003,13 @@
               "kein Anbieter",
               "kein Hersteller",
               "niemand verkauft",
-              "nicht auswerten"
+              "nicht auswerten",
+              "kein Marktprodukt",
+              "kein Produkt",
+              "kein Tool",
+              "keine Software am Markt",
+              "keine Lösung am Markt",
+              "nicht verarbeiten"
             ]
           ]
         },
@@ -7070,7 +7081,9 @@
               "Wartungskosten",
               "mehr Fehler",
               "anfangs Fehler",
-              "noch Fehler"
+              "noch Fehler",
+              "hoher Aufwand",
+              "hohe Aufwand"
             ]
           ]
         }
@@ -7236,7 +7249,9 @@
               "Dienstplan",
               "Integration",
               "kompatibel",
-              "Kompatibilität"
+              "Kompatibilität",
+              "Gehaltsabrechnung",
+              "Abrechnungssystem"
             ]
           ]
         },
@@ -7297,7 +7312,9 @@
               "Betriebskosten",
               "jährliche Kosten",
               "monatliche Kosten",
-              "Lizenzkosten"
+              "Lizenzkosten",
+              "jährlichen Gebühren",
+              "jährliche Gebühren"
             ]
           ]
         },
@@ -7320,7 +7337,10 @@
               "übersichtlich",
               "Einarbeitung",
               "Schulungsaufwand",
-              "Barrierefreiheit"
+              "Barrierefreiheit",
+              "intuitiv",
+              "Intuitivität",
+              "Ergonomie"
             ]
           ]
         },
@@ -7336,7 +7356,8 @@
               "Kundendienst",
               "Reaktionszeit",
               "Hilfe vom Hersteller",
-              "Hilfe bei Störungen"
+              "Hilfe bei Störungen",
+              "Kundenservice"
             ]
           ]
         },
@@ -7354,7 +7375,8 @@
               "Zugriffsrechte",
               "Datensicherheit",
               "Verschlüsselung",
-              "Unbefugte"
+              "Unbefugte",
+              "Zeiten einsehen"
             ]
           ]
         },
@@ -7370,7 +7392,8 @@
               "mitwächst",
               "mehr Mitarbeiter",
               "weitere Standorte",
-              "mehr Benutzer"
+              "mehr Benutzer",
+              "Erweiterbarkeit"
             ]
           ]
         },
@@ -7386,7 +7409,8 @@
               "vorhandenen Computern",
               "vorhandenen PCs",
               "Betriebssystem",
-              "neue Hardware"
+              "neue Hardware",
+              "Smartphone"
             ]
           ]
         },

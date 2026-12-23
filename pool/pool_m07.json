@@ -5165,7 +5165,9 @@
               "andere als die bestellte",
               "andere als die vereinbarte",
               "nicht was bestellt",
-              "verwechselt"
+              "verwechselt",
+              "Vertauschung der Ware",
+              "passt nicht zum Vertrag"
             ]
           ]
         },
@@ -5210,7 +5212,9 @@
               "geht nicht richtig",
               "schlecht gemacht",
               "schlecht ausgeführt",
-              "minderwertig"
+              "minderwertig",
+              "vertragsgemäße Sache",
+              "Zugesagten zurückbleiben"
             ]
           ]
         }
@@ -6793,7 +6797,10 @@
               "abgenommen",
               "abnimmt",
               "abgenommen hat",
-              "644"
+              "644",
+              "Abnahme wechselt",
+              "Abnahme Risiko",
+              "Abnahme Gefahr geht"
             ],
             [
               "Risiko",
@@ -6843,7 +6850,12 @@
               "auf den Besteller",
               "zum Kunden",
               "zum Auftraggeber",
-              "zum Besteller"
+              "zum Besteller",
+              "noch nicht abgenommen",
+              "Solange",
+              "vom Auftragnehmer auf",
+              "wechselt Auftragnehmer",
+              "zuvor"
             ],
             [
               "Auftragnehmer",
@@ -7007,7 +7019,7 @@
     "gebiet": "A5",
     "typ": "erklaeren",
     "schwierigkeit": 1,
-    "frage": "Erkläre den Begriff: Service-Credits im Kontext von Service Level Agreements.",
+    "frage": "Erkläre den Begriff: Service-Credits im Kontext von Service Level Agreements. Nenne auch, welchen Zweck sie haben oder wie sie festgelegt werden.",
     "musterloesung": "Service-Credits sind im SLA vereinbarte, pauschale Kompensationen, die automatisch fällig werden, wenn ein Dienstleister die zugesicherten Werte nicht einhält. Beispiel: Ein Cloud-Anbieter garantiert 99,5% Verfügbarkeit. Fällt der Service auf 98,5% (1 Prozentpunkt zu wenig), schuldet der Anbieter automatisch einen Service-Credit, z. B. „2% der monatlichen Gebühr als Gutschrift“ oder „50 EUR Rabatt nächste Rechnung“. Service-Credits sind ein Anreiz für den Dienstleister, die SLA einzuhalten, und eine Kompensation für den Kunden ohne komplizierte Schadensersatz-Prozesse. WICHTIG: Service-Credits ersetzen nicht immer den tatsächlichen Schaden – sie sind oft deutlich günstiger. Ob der Kunde darüber hinaus Schadensersatz verlangen kann, hängt vom Vertrag ab – oft sind die Service-Credits als abschließende Regelung vereinbart. Service-Credits sind aber leichter zu berechnen und schneller auszuzahlen.",
     "punkteliste": {
       "punkte": [
@@ -7051,7 +7063,10 @@
               "Ausgleich",
               "Wiedergutmachung",
               "Freimonat",
-              "kostenlose Monate"
+              "kostenlose Monate",
+              "angerechnet",
+              "Vertragsstrafe",
+              "Monatsgebühr zurück"
             ]
           ]
         },
@@ -7103,7 +7118,9 @@
               "ausfällt",
               "zu lange dauert",
               "zu spät reagiert",
-              "zu langsam"
+              "zu langsam",
+              "Nichteinhaltung",
+              "überschritten"
             ]
           ]
         },
@@ -7154,7 +7171,14 @@
               "ganzen Schaden",
               "gesamten Schaden",
               "kein Schadensersatz",
-              "statt Schadensersatz"
+              "statt Schadensersatz",
+              "verrechnet",
+              "nächste Rechnung",
+              "nächsten Rechnung",
+              "nächsten Monatsrechnung",
+              "anspornen",
+              "nach Stufen",
+              "künftige Rechnungen"
             ]
           ]
         }
@@ -7512,7 +7536,9 @@
               "vieles",
               "alles was zum",
               "Betrieb eines Handelsgewerbes",
-              "Handelsgewerbe mit sich"
+              "Handelsgewerbe mit sich",
+              "gerichtlichen und außergerichtlichen",
+              "gerichtlichen Geschäfte"
             ]
           ]
         },
@@ -7566,7 +7592,8 @@
               "aber nicht",
               "jedoch nicht",
               "49 Abs. 2",
-              "Absatz 2"
+              "Absatz 2",
+              "nur verkaufen"
             ]
           ]
         },
@@ -7611,7 +7638,11 @@
               "ausdrückliche Erlaubnis",
               "ausdrückliche Befugnis",
               "ausdrücklich bevollmächtigt",
-              "ausdrücklich dazu"
+              "ausdrücklich dazu",
+              "ohne besondere Befugnis",
+              "ohne besondere Vollmacht",
+              "ohne Sondervollmacht",
+              "besonders erteilt"
             ]
           ]
         },
@@ -8103,7 +8134,7 @@
       ]
     },
     "erklaerungKurz": "Eine Handlungsvollmacht (Artvollmacht) für Einkäufe, mit interner Betragsgrenze. Erteilen kann sie der Inhaber oder Geschäftsführer – anders als die Prokura auch ein Bevollmächtigter. Keine Form, keine Eintragung.",
-    "erklaerungLang": "Die Aufgabe prüft die Wahl der richtigen Vollmachtsart und den Unterschied bei der Erteilung.\n• Arten der Handlungsvollmacht: allgemeine (gesamter Betrieb) · Artvollmacht (bestimmte Geschäftsart, hier Einkauf) · Einzelvollmacht (ein einzelnes Geschäft).\n• Warum keine Prokura: Ihr Umfang ist gesetzlich festgelegt und nach außen nicht beschränkbar. Eine 500-EUR-Grenze ließe sich Dritten gegenüber nicht durchsetzen.\n• Erteilung: Prokura nur durch den Inhaber oder gesetzlichen Vertreter, ausdrücklich. Handlungsvollmacht auch durch Bevollmächtigte und auch stillschweigend.\n• Register: Prokura eintragungsfähig, Handlungsvollmacht nicht.\n• Innen und außen trennen: Die Betragsgrenze ist eine Weisung im Innenverhältnis. Gegenüber einem Dritten wirkt sie nur bei dessen Kenntnis oder Kennenmüssen.\nMerke: Je kleiner der Auftrag, desto enger die Vollmacht – die Prokura ist kein Ausweis, sondern eine sehr weitreichende Befugnis.",
+    "erklaerungLang": "Die Aufgabe prüft die Wahl der richtigen Vollmachtsart und den Unterschied bei der Erteilung.\n• Arten der Handlungsvollmacht: allgemeine (gesamter Betrieb) · Artvollmacht (bestimmte Geschäftsart, hier Einkauf) · Einzelvollmacht (ein einzelnes Geschäft).\n• Warum keine Prokura: Ihr Umfang ist gesetzlich festgelegt und nach außen nicht beschränkbar. Eine 500-EUR-Grenze ließe sich Dritten gegenüber nicht durchsetzen.\n• Erteilung: Prokura nur durch den Inhaber oder gesetzlichen Vertreter, ausdrücklich. Handlungsvollmacht auch durch Bevollmächtigte und auch stillschweigend.\n• Register: Prokura muss eingetragen werden, Handlungsvollmacht wird nicht eingetragen.\n• Innen und außen trennen: Die Betragsgrenze ist eine Weisung im Innenverhältnis. Gegenüber einem Dritten wirkt sie nur bei dessen Kenntnis oder Kennenmüssen.\nMerke: Je kleiner der Auftrag, desto enger die Vollmacht – die Prokura ist kein Ausweis, sondern eine sehr weitreichende Befugnis.",
     "verweis": "Modul 07, Abschnitt 7.4 – Handlungsvollmacht und Prokura",
     "tipp": "Wie weit soll die Befugnis reichen: alles, eine Art von Geschäften oder ein einziges Geschäft? Denke auch daran, wer im Betrieb Befugnisse hat.",
     "schluesselbegriffe": {
@@ -8465,7 +8496,8 @@
               "Zuständigkeitskonflikt",
               "Zuständigkeiten unklar",
               "unklare Zuständigkeiten",
-              "unklare Zuständigkeit"
+              "unklare Zuständigkeit",
+              "Kompetenzen überschneiden"
             ]
           ]
         },
@@ -8537,7 +8569,8 @@
               "Absprache",
               "berät nur",
               "nur beraten",
-              "beratend"
+              "beratend",
+              "ausschließlich vom Teamleiter"
             ]
           ]
         }
@@ -8675,7 +8708,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 3,
     "frage": "Im Support der Wallendorfer Systemhaus GmbH werden Kundenaufträge stark verzögert. Skizzieren Sie zwei Hebel innerhalb der Aufbauorganisation, mit denen sich die Wertschöpfung verbessern lässt, und begründen Sie jeweils.",
-    "musterloesung": "Ein erster Hebel ist die Verringerung der Hierarchiestufen zwischen Support und Entscheidung. Muss ein Mitarbeitender für jede Ersatzteilbestellung oder Kulanzentscheidung eine Instanz höher fragen, entstehen Liege- und Wartezeiten, die keinen Wert schaffen; werden Entscheidungsbefugnisse bis zu einer festen Wertgrenze auf die Sachbearbeiterstelle verlagert, sinkt die Durchlaufzeit, ohne dass zusätzliche Vorleistungen eingekauft werden müssen – die Wertschöpfung je Auftrag steigt. Ein zweiter Hebel ist die eindeutige Zuordnung der Weisungswege. Erhält der Support Anweisungen sowohl vom Teamleiter als auch aus den Fachabteilungen, entstehen Kompetenzkonflikte und Doppelarbeit; die Umstellung auf eindeutige Zuständigkeiten, etwa durch ein Stabliniensystem mit klar beratender statt weisungsbefugter Fachabteilung, beseitigt widersprüchliche Aufträge. Ergänzend lässt sich die Aufgabensynthese neu ausrichten: Werden Stellen nach Kundengruppen statt nach Verrichtungen gebildet, entfallen Übergaben zwischen Stellen, die jeweils Wartezeit und Fehlerrisiko erzeugen. Alle drei Ansätze setzen an der Struktur an und nicht an zusätzlichem Personal, senken also die unproduktiven Anteile der Durchlaufzeit.",
+    "musterloesung": "Ein erster Hebel ist die Verringerung der Hierarchiestufen zwischen Support und Entscheidung. Muss ein Mitarbeitender für jede Ersatzteilbestellung oder Kulanzentscheidung eine Instanz höher fragen, entstehen Liege- und Wartezeiten, die keinen Wert schaffen; werden Entscheidungsbefugnisse bis zu einer festen Wertgrenze auf die Sachbearbeiterstelle verlagert, sinkt die Durchlaufzeit, ohne dass zusätzliche Vorleistungen eingekauft werden müssen – die Wertschöpfung je Arbeitsstunde steigt. Ein zweiter Hebel ist die eindeutige Zuordnung der Weisungswege. Erhält der Support Anweisungen sowohl vom Teamleiter als auch aus den Fachabteilungen, entstehen Kompetenzkonflikte und Doppelarbeit; die Umstellung auf eindeutige Zuständigkeiten, etwa durch ein Stabliniensystem mit klar beratender statt weisungsbefugter Fachabteilung, beseitigt widersprüchliche Aufträge. Ergänzend lässt sich die Aufgabensynthese neu ausrichten: Werden Stellen nach Kundengruppen statt nach Verrichtungen gebildet, entfallen Übergaben zwischen Stellen, die jeweils Wartezeit und Fehlerrisiko erzeugen. Alle drei Ansätze setzen an der Struktur an und nicht an zusätzlichem Personal, senken also die unproduktiven Anteile der Durchlaufzeit.",
     "punkteliste": {
       "nennungen": 2,
       "punkte": [
@@ -8741,7 +8774,12 @@
               "Genehmigung Chef",
               "Delegation",
               "delegieren",
-              "delegiert"
+              "delegiert",
+              "nicht auf Freigaben",
+              "Leitungsebene streichen",
+              "Rückfragen entfallen",
+              "flachen Strukturen",
+              "Dienstwege"
             ]
           ]
         },
@@ -8841,7 +8879,8 @@
               "Stellen neu",
               "aus einer Hand",
               "fester Ansprechpartner",
-              "feste Ansprechpartner"
+              "feste Ansprechpartner",
+              "weniger Schnittstellen"
             ]
           ]
         }

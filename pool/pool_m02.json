@@ -1628,7 +1628,7 @@
     "gebiet": "A2",
     "typ": "rechenweg",
     "schwierigkeit": 4,
-    "frage": "Die Greifenhagen Immobilien GmbH kauft 10 Docking-Stationen. Listenpreis pro Stück: 180 €, Mengenrabatt 15 %, Skonto 3 %, Lieferkosten insgesamt 45 €. Berechne den Bezugspreis für alle 10 Stationen.",
+    "frage": "Die Greifenhagen Immobilien GmbH kauft 10 Docking-Stationen. Listenpreis pro Stück: 180 €, Mengenrabatt 15 %, Skonto 3 %, Lieferkosten insgesamt 45 €. Berechne für alle 10 Stationen den Gesamtlistenpreis, den Zieleinkaufspreis, den Bareinkaufspreis und den Bezugspreis.",
     "einheit": "€",
     "zwischen": [
       {
@@ -6509,6 +6509,7 @@
         {
           "id": "na",
           "art": "zahl",
+          "einheit": "Punkte",
           "punkte": 2,
           "loesung": [
             7.6
@@ -6538,6 +6539,7 @@
         {
           "id": "nb",
           "art": "zahl",
+          "einheit": "Punkte",
           "punkte": 2,
           "loesung": [
             6.6
@@ -6583,6 +6585,7 @@
     "typ": "rechenweg",
     "schwierigkeit": 2,
     "frage": "Ein Angebot erhält in der Nutzwertanalyse beim Preis (Gewichtung 40 %) 7 Punkte, bei der Leistung (Gewichtung 35 %) 9 Punkte und beim Service (Gewichtung 25 %) 6 Punkte. Berechne die Teilnutzwerte und den Gesamtnutzwert.",
+    "einheit": "Punkte",
     "zwischen": [
       {
         "id": "preis",
@@ -6653,7 +6656,7 @@
     "gebiet": "A2",
     "typ": "rechenweg",
     "schwierigkeit": 2,
-    "frage": "Ein Drucker kostet 2.000 €. Der Händler gewährt 10 % Rabatt und auf den rabattierten Preis 2 % Skonto. Berechne den Überweisungsbetrag.",
+    "frage": "Ein Drucker kostet 2.000 €. Der Händler gewährt 10 % Rabatt und auf den rabattierten Preis 2 % Skonto. Berechne den Preis nach Rabatt und den Überweisungsbetrag.",
     "einheit": "€",
     "zwischen": [
       {
@@ -6713,7 +6716,7 @@
     "gebiet": "A2",
     "typ": "rechenweg",
     "schwierigkeit": 3,
-    "frage": "Die Brandes Logistik GmbH erhält ein Angebot für Switches: Listenpreis 3.500 €, 8 % Mengenrabatt, 3 % Skonto, 70 € Lieferkosten. Berechne den Bezugspreis.",
+    "frage": "Die Brandes Logistik GmbH erhält ein Angebot für Switches: Listenpreis 3.500 €, 8 % Mengenrabatt, 3 % Skonto, 70 € Lieferkosten. Berechne den Zieleinkaufspreis, den Bareinkaufspreis und den Bezugspreis.",
     "einheit": "€",
     "zwischen": [
       {
@@ -6764,7 +6767,7 @@
     "gebiet": "A2",
     "typ": "rechenweg",
     "schwierigkeit": 4,
-    "frage": "Die Lindlar Bauträger GmbH braucht 30 Router und vergleicht zwei Angebote. Lieferant X: 120 € je Stück, 10 % Rabatt, 2 % Skonto, Fracht 90 €. Lieferant Y: 130 € je Stück, 15 % Rabatt, 3 % Skonto, Fracht 60 €. Die Skontofrist wird eingehalten. Berechne den Bezugspreis beider Angebote und den Unterschied in Euro (auf zwei Nachkommastellen gerundet).",
+    "frage": "Die Lindlar Bauträger GmbH braucht 30 Router und vergleicht zwei Angebote. Lieferant X: 120 € je Stück, 10 % Rabatt, 2 % Skonto, Fracht 90 €. Lieferant Y: 130 € je Stück, 15 % Rabatt, 3 % Skonto, Fracht 60 €. Die Skontofrist wird eingehalten. Berechne für beide Angebote den Bareinkaufspreis und den Bezugspreis sowie den Unterschied in Euro (auf zwei Nachkommastellen gerundet).",
     "einheit": "€",
     "zwischen": [
       {
@@ -6830,7 +6833,7 @@
     "gebiet": "A2",
     "typ": "rechenweg",
     "schwierigkeit": 3,
-    "frage": "Die Ostermann Metallbau GmbH erhält ein Angebot: Listenpreis 8.000 €, Mengenrabatt 15 %, Skonto 2 % bei Zahlung innerhalb von 14 Tagen, Lieferkosten 200 €. Berechne den Bezugspreis (Skonto wird genutzt).",
+    "frage": "Die Ostermann Metallbau GmbH erhält ein Angebot: Listenpreis 8.000 €, Mengenrabatt 15 %, Skonto 2 % bei Zahlung innerhalb von 14 Tagen, Lieferkosten 200 €. Skonto wird genutzt. Berechne den Zieleinkaufspreis, den Bareinkaufspreis und den Bezugspreis.",
     "einheit": "€",
     "zwischen": [
       {
@@ -6881,7 +6884,7 @@
     "gebiet": "A2",
     "typ": "rechenweg",
     "schwierigkeit": 4,
-    "frage": "Ein Lieferant bietet: „40 Tage netto, 2 % Skonto bei Zahlung innerhalb von 10 Tagen.“ Berechne den Zinssatz des Skontoverzichts für den Zeitraum, den man länger zahlt (in Prozent, zwei Nachkommastellen), und den effektiven Jahreszins (360 Tage, in Prozent, zwei Nachkommastellen).",
+    "frage": "Ein Lieferant bietet: „40 Tage netto, 2 % Skonto bei Zahlung innerhalb von 10 Tagen.“ Berechne den Kreditzeitraum in Tagen, also wie viele Tage man ohne Skonto länger Zeit hat, den Zinssatz des Skontoverzichts für diesen Zeitraum (in Prozent, zwei Nachkommastellen), und den effektiven Jahreszins (360 Tage, in Prozent, zwei Nachkommastellen).",
     "einheit": "%",
     "zwischen": [
       {
@@ -7001,7 +7004,7 @@
     "gebiet": "A2",
     "typ": "rechenweg",
     "schwierigkeit": 3,
-    "frage": "Die Dorsten Steuerberatung GmbH holt für neue Switches zwei Angebote ein. A: Listenpreis 6.000 € netto, 12 % Rabatt, 2 % Skonto, Fracht 150 €. B: Listenpreis 5.800 € netto, 8 % Rabatt, 3 % Skonto, Fracht 90 €. Skonto wird in beiden Fällen genutzt. Berechne beide Bezugspreise und den Unterschied (auf zwei Nachkommastellen gerundet).",
+    "frage": "Die Dorsten Steuerberatung GmbH holt für neue Switches zwei Angebote ein. A: Listenpreis 6.000 € netto, 12 % Rabatt, 2 % Skonto, Fracht 150 €. B: Listenpreis 5.800 € netto, 8 % Rabatt, 3 % Skonto, Fracht 90 €. Skonto wird in beiden Fällen genutzt. Berechne für beide Angebote den Bareinkaufspreis und den Bezugspreis sowie den Unterschied (auf zwei Nachkommastellen gerundet).",
     "einheit": "€",
     "zwischen": [
       {
@@ -7118,7 +7121,7 @@
     "gebiet": "A2",
     "typ": "rechenweg",
     "schwierigkeit": 3,
-    "frage": "Ein Lieferant nennt für Material einen Listenpreis von 2.400 €. Die Wedel Haustechnik GmbH erhält 15 % Rabatt und nutzt 3 % Skonto; hinzu kommen 80 € Bezugskosten. Berechne den Bezugspreis.",
+    "frage": "Ein Lieferant nennt für Material einen Listenpreis von 2.400 €. Die Wedel Haustechnik GmbH erhält 15 % Rabatt und nutzt 3 % Skonto; hinzu kommen 80 € Bezugskosten. Berechne den Zieleinkaufspreis, den Bareinkaufspreis und den Bezugspreis.",
     "einheit": "€",
     "zwischen": [
       {
