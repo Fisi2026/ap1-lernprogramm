@@ -2415,20 +2415,23 @@
       {
         "prompt": "Prüfe, ob das Standardgateway 192.168.10.1 erreichbar ist.",
         "akzeptiert": [
-          "ping 192.168.10.1"
+          "ping 192.168.10.1",
+          "ping -t 192.168.10.1"
         ]
       },
       {
         "prompt": "Prüfe, ob die Namensauflösung für www.example.com funktioniert.",
         "akzeptiert": [
-          "nslookup www.example.com"
+          "nslookup www.example.com",
+          "ping www.example.com"
         ]
       },
       {
         "prompt": "Zeige den Weg der Pakete zum Ziel 8.8.8.8, um die Stelle des Abbruchs zu finden.",
         "akzeptiert": [
           "tracert 8.8.8.8",
-          "tracert -d 8.8.8.8"
+          "tracert -d 8.8.8.8",
+          "pathping 8.8.8.8"
         ]
       }
     ],

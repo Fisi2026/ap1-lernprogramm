@@ -986,7 +986,7 @@
     "gebiet": "A2",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein Paket läuft vom Rechner über zwei Router zu einem Webserver in einem anderen Netz. Welche Angaben bleiben auf dem ganzen Weg gleich?",
+    "frage": "Ein Paket läuft vom Rechner über zwei Router zu einem Webserver in einem anderen Netz (ohne NAT). Welche Angaben bleiben auf dem ganzen Weg gleich?",
     "optionen": [
       "Quell- und Ziel-IP-Adresse; die MAC-Adressen setzt jeder Router für den nächsten Abschnitt neu",
       "Quell- und Ziel-MAC-Adresse; die IP-Adressen tauscht jeder Router gegen die des nächsten Routers",
