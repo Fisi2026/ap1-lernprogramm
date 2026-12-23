@@ -368,3 +368,18 @@ M04-205	bestaetigt	Z045: Eindeutig und nie leer
 M04-207	bestaetigt	Z045: Adresse, Maske, Gateway, DNS
 M04-210	bestaetigt	Z045: Reihenfolge der Bestandteile stimmt, Zusatz heißt Eigenschaft
 M04-219	bestaetigt	Z045: Framework gibt Aufbau und Ablauf vor
+M04-733	bestaetigt	Z048: Kontrast, Tastatur, Alternativtexte; übrige schaden
+M04-751	bestaetigt	Z048: 11 Durchläufe, Zugriff auf A[10] außerhalb
+M04-752	bestaetigt	Z048: Komposition 1 zu 1..*, Teile gehen mit dem Ganzen
+M04-872	bestaetigt	Z048: Zehn Beschriftungen durch die Bewertung geschickt, keine richtige abgelehnt
+M04-907	bestaetigt	Z048: Änderungsantrag, 5 mal 2 mal 80 = 800 €
+M04-924	bestaetigt	Z048: ipconfig /all, danach APIPA erkannt
+M04-926	bestaetigt	Z048: /64, fe80::/10 und beide Kürzungsregeln richtig, Broadcast und 64 Bit falsch
+M04-928	bestaetigt	Z048: Dokumentieren, bewerten, Änderung vereinbaren
+M04-931	bestaetigt	Z048: FÜR und Aufsummieren ergeben 55
+M04-932	bestaetigt	Z048: WENN, SONST, ENDE WENN eindeutig
+M04-933	bestaetigt	Z048: SOLANGE und ENDE SOLANGE eindeutig
+M04-934	bestaetigt	Z048: FÜR und ENDE FÜR, Schritt -1 passt nur dort
+M04-935	bestaetigt	Z048: SONST WENN und SONST, bloßes WENN ließe ein Ende offen
+M04-936	bestaetigt	Z048: WIEDERHOLE und BIS, SOLANGE hätte die Bedingung umgekehrt
+M04-937	bestaetigt	Z048: FUNKTION und RÜCKGABE eindeutig
