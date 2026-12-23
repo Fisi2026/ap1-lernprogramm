@@ -37,11 +37,17 @@ const WINDOWS_BEFEHLE: ReadonlySet<string> = new Set([
 ]);
 /** Linux-Befehle mit ganzen Woertern hinter einem `-` (`find -name`, `kill -kill`). */
 const WORT_BEFEHLE: ReadonlySet<string> = new Set(["find", "kill"]);
+/* Z317 (23.12.2026, Nutzer-Entscheid „alle gleichwertigen Schreibweisen“): ein `sudo` davor zaehlt nicht mit. */
+/** Hier ist `sudo` nicht gleichwertig: Shell-eigene Befehle, `whoami` (zeigt dann root) und Befehle, die es nur unter Windows gibt. */
+const NICHT_MIT_SUDO: ReadonlySet<string> = new Set([
+  "alias", "cd", "unalias", "whoami",
+  "chkdsk", "getmac", "gpresult", "gpupdate", "ipconfig", "nbtstat", "pathping", "sfc", "systeminfo", "taskkill", "tasklist", "tracert",
+]);
 export function befehlSchluessel(s: unknown, mitAnzahl = false): string {
-  const roh = String(s ?? "").trim().toLowerCase().replace(/\s+/g, " ").replace(/'/g, '"')
+  const roh = nbtstatSchalter(String(s ?? "")).trim().toLowerCase().replace(/\s+/g, " ").replace(/'/g, '"')
     .replace(/((?:[0-9]+\.){3}[0-9]+) ?\/ ?([0-9]+)(?= |$)/g, "$1/$2");   /* Netzmaske: `192.168.1.5 / 24` = `192.168.1.5/24` */
   return roh.split("|").map((teil) => {
-    const [kopf, ...t] = trenneSchalter(teil.trim()).split(" ").filter(Boolean);
+    const [kopf, ...t] = trenneSchalter(ohneSudo(teil.trim())).split(" ").filter(Boolean);
     if (kopf === undefined) return "";
     const befehl = kopf.replace(/\.exe$/, "");
     const schalter: string[] = [];
@@ -57,6 +63,15 @@ export function befehlSchluessel(s: unknown, mitAnzahl = false): string {
     }
     return [befehl, ...schalter.sort(), ...rest].join(" ");
   }).join("|");
+}
+/** `sudo rm …` = `rm …`; `sudo` allein oder mit eigenen Schaltern (`sudo -u gast …`) bleibt stehen. */
+function ohneSudo(teil: string): string {
+  const befehl = /^sudo ([a-z][a-z0-9]*)/.exec(teil)?.[1];
+  return befehl === undefined || befehl === "sudo" || NICHT_MIT_SUDO.has(befehl) ? teil : teil.slice(5);
+}
+/** `nbtstat -A` (IP-Adresse) ist ein anderer Schalter als `-a` (Name), ebenso `-R`/`-r`: grosse Schalter vor dem Kleinschreiben kennzeichnen. */
+function nbtstatSchalter(s: string): string {
+  return s.replace(/(^|\|)\s*nbtstat\b[^|]*/gi, (teil) => teil.replace(/(^\|?\s*\S*?|\s)([-/])([A-Z]+)(?=\s|$)/g, "$1$2gross-$3"));
 }
 /** Ohne Leerzeichen getippter Schalter, wie Windows ihn annimmt: `ipconfig/all`, `cd/`, `chkdsk c:/f/r` (nur chkdsk trennt
     auch dahinter, `taskkill /f/pid 1` lehnt Windows ab). Ein Pfad klebt nie (`cat/etc/hosts` sucht die Shell als Programm). */

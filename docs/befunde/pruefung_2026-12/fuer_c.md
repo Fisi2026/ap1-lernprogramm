@@ -121,3 +121,5 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - FB1b (für KX7): 15 neue Tests in `neu/`; Untergrenze in `4f_umbau.sh` nachziehen. `v2/` ist gebaut.
 - FB1b (für alle App-Tests): Nach „Aufgeben“ oder „Antwort prüfen“ einer offenen Frage fragt „Nächste Frage“ einmal nach („Trotzdem weiter“); Tests mit gewürfelter Frage müssen das zulassen.
 - Z318: `begriffAus` in `neu/src/kern/glossar.ts` soll nur bis zum ersten Satzende lesen (Punkt, Leerzeichen, Großbuchstabe). Nach dem Entscheid „Frage ergänzen“ heißen M02-202, M03-115 und M06-016 jetzt „Erkläre den Begriff: X. Nenne auch …“; ohne die Änderung wird der Begriff länger als 52 Zeichen und fehlt im Lexikon. Test zuerst rot: Direktvertrieb, „Domäne (im Kontext von Windows und Active Directory)“ und „Zwei-Faktor-Authentifizierung (2FA)“ stehen im Lexikon.
+- erledigt (Z317): `nbtstat -A` ist nicht mehr dasselbe wie `-a`, `sudo` davor wird überlesen, `v2/` gebaut.
+- Z317 (für KX7): 33 neue Tests in `neu/`; Untergrenze in `4f_umbau.sh` nachziehen.
