@@ -141,3 +141,4 @@
 - **SI2, Fund**: 1 Fund, Einzelheiten in der Sitzung. Bitte die Leitung fragen.
 - **Zeitgrenze in `ci.yml`** (SI2): Kein Job hat `timeout-minutes`, ein hängender Lauf endet erst nach der Vorgabe von GitHub (6 Stunden). Empfohlen: je Job eine Grenze von 30 Minuten setzen, `.github/` darf hier nicht geändert werden.
 - **Kleine Paket-Updates** (SI2): Für 25 Pakete in `neu/` gibt es neuere Fassungen, keine schließt eine bekannte Lücke. Empfohlen: erst nach dem Livegang heben, damit die Prüfung nicht auf wechselndem Boden steht. Vor `jscpd` 5.4.4 die offene Frage aus UP1 klären.
+- **Tests schneller laufen lassen** (TA1, zu X17): Die Bedingung ist erfüllt, 179 Testdateien waren zehnmal in verschiedener Reihenfolge grün. Vier Dateien müssten getrennt bleiben. Empfohlen: erst nach dem Livegang umstellen, denn ein neuer Test, der nicht aufräumt, kann danach andere rot machen.

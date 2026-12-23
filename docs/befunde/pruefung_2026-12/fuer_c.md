@@ -94,3 +94,6 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - erledigt (K7): Umbruch am Zeilenende in `kursmd.ts` und Kalendertage in `herkunfthinweis.ts` (CR1), Untergrenze der Testzahl nachgezogen (CR1, CR2, CR3, X06), `v2/` gebaut.
 - K7: Steht ein solcher Umbruch künftig mitten in Code, Link oder `<strong>`, erschiene `<br>` als Text. Im heutigen Kurs kommt das nicht vor (gemessen).
 - CK1 (für CK1b, CK3): Umgezogen sind `befehlSchluessel` (`befehl.ts`), `netzplanBerechne` und `ganttBerechne` (`terminplan.ts`). Vor dem nächsten Umbau neu aufzeichnen (GV1).
+- erledigt (TA1): Schalter in `freitext.gleichheit.test.ts` (X17). 179 Testdateien ohne Browser-Umgebung laufen zehnmal in verschiedener Reihenfolge grün; nur vier mit `vi.mock` brauchen getrennten Speicher.
+- TA1 (für K8): 9 Tests mehr in `neu/`, gemessen 4494; die Untergrenze 4485 in `4f_umbau.sh` nachziehen. `v2/` ist unverändert.
+- TA1 (für RG1 oder das nächste Code-Paket): `EIGENES_URTEIL` steht zweimal, in `kern/verbuchen.ts` und `fragetypen/register.ts`. Die Oberfläche könnte die Menge aus dem Kern nehmen; vorher Startbündel messen.
