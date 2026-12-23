@@ -2123,7 +2123,7 @@
       "Falsch: Die Nennleistung ist die Obergrenze der Ausgangsleistung; darüber schaltet der Schutz ab oder die Spannung bricht ein."
     ],
     "erklaerungKurz": "Bedarf rund 500 W gegen 450 W Nennleistung: unter Last Abschalten, Neustarts und Abstürze, dazu Hitze und schnellere Alterung des Netzteils.",
-    "erklaerungLang": "Rechnung: 300 W + 200 W = 500 W Bedarf, das Netzteil liefert höchstens 450 W.\n• In Lastspitzen bricht die Spannung ein oder der Überlastschutz schaltet ab.\n• Betrieb an der Grenze erzeugt Hitze und verkürzt die Lebensdauer.\n• Richtig wäre: 500 W + 20–30 % Reserve → mindestens ein 650-W-Netzteil.\nMerke: Das Netzteil muss den Lastfall tragen, nicht den Leerlauf.",
+    "erklaerungLang": "Rechnung: 300 W + 200 W = 500 W Bedarf, das Netzteil liefert höchstens 450 W.\n• In Lastspitzen bricht die Spannung ein oder der Überlastschutz schaltet ab.\n• Betrieb an der Grenze erzeugt Hitze und verkürzt die Lebensdauer.\n• Richtig wäre: 500 W + 20–30 % Reserve → ein Netzteil mit etwa 600 bis 650 W, z. B. 650 W.\nMerke: Das Netzteil muss den Lastfall tragen, nicht den Leerlauf.",
     "wissenspunkt": {
       "id": "M03-leistungsbewertung",
       "naehe": "kern"
@@ -2370,7 +2370,7 @@
     "distraktorErklaerungen": [
       "",
       "Falsch: Der Preis sagt nichts darüber, welche Komponente das System bremst.",
-      "Falsch: Eine hohe Taktfrequenz macht eine Komponente schnell; sie bremst das System gerade nicht.",
+      "Falsch: Die Taktfrequenz allein sagt nicht, welche Komponente zuerst an ihre Grenze kommt; auch eine hoch getaktete kann der Engpass sein.",
       "Falsch: Engpässe gibt es auch im PC selbst – etwa RAM, VRAM oder Datenträger."
     ],
     "erklaerungKurz": "Der Engpass ist die Komponente, die als erste voll ausgelastet ist; sie bestimmt die Leistung des ganzen Systems, egal wie stark die übrigen Teile sind.",

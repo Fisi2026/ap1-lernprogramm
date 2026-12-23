@@ -1,0 +1,310 @@
+{
+ "M03-081": {
+  "blind": "Option 1: Port in VLAN 30 statt 20, ARP-Broadcast erreicht Gateway nicht; Port VLAN 20 zuordnen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der ARP-Broadcast aus VLAN 30 erreicht das Gateway in VLAN 20 nicht, die Zuordnung des Access-Ports zu VLAN 20 behebt genau das.",
+   "Falsch: Der Switch lernt die Quell-MAC schon mit dem ersten Frame, ein Neustart des Ports lässt ihn weiterhin in VLAN 30.",
+   "Falsch: Ein ping auf eine IP-Adresse braucht keine Namensauflösung, ein fehlender DNS-Server erklärt den leeren ARP-Eintrag nicht.",
+   "Falsch: Router leiten ARP-Broadcasts nicht weiter, eine Standardroute zum Arbeitsplatz verbindet die beiden VLANs auf Schicht 2 nicht."
+  ],
+  "grund": ""
+ },
+ "M03-119": {
+  "blind": "577,50: 0,25 kW*10 h*220*3 = 1650 kWh, *0,35 = 577,50 EUR",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-126": {
+  "blind": "Option 1 Domain Controller mit AD",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Domain Controller authentifiziert Domänenkonten gegen das Active Directory, in dem Gruppen und Rechte zentral liegen.",
+   "Falsch: DHCP verteilt nur IP-Konfigurationen wie Adresse, Maske und Gateway und kennt weder Konten noch Kennwörter.",
+   "Falsch: Lokale Konten liegen in der SAM jedes einzelnen Rechners und müssten dort getrennt gepflegt werden.",
+   "Falsch: Der Dateiserver speichert die Profile nur und verlässt sich beim Zugriff auf die Anmeldung durch den Domain Controller."
+  ],
+  "grund": ""
+ },
+ "M03-127": {
+  "blind": "Option 1 Single Point of Failure",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Mit nur einem DC hängt die Authentifizierung an einem einzigen Gerät, ohne Replikat fällt die zentrale Anmeldung mit ihm aus.",
+   "Falsch: Das Domänenkonto gilt an jedem Mitgliedsrechner, zusätzliche lokale Benutzerkonten sind dafür nicht erforderlich.",
+   "Falsch: Kennwörter und Rechte werden im Active Directory gepflegt, auch wenn es nur einen Domain Controller gibt.",
+   "Falsch: Gruppenrichtlinien wirken auf Benutzer- und Computerobjekte in Standorten, Domänen und OUs, nicht nur auf Administratoren."
+  ],
+  "grund": ""
+ },
+ "M03-201": {
+  "blind": "Option 1",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Im 2,4-GHz-Band funken auch Mikrowellenherde und Bluetooth, 5 GHz ist weniger belegt, wird aber durch Wände stärker gedämpft.",
+   "Falsch: Die Störungen kommen von der gemeinsamen Nutzung des Bandes, auch neue Bluetooth-Geräte und Mikrowellen arbeiten bei 2,4 GHz.",
+   "Falsch: Reichweite und Störquellen sind vertauscht, die höhere Frequenz 5 GHz durchdringt Wände schlechter.",
+   "Falsch: Mikrowellenherde arbeiten bei rund 2,45 GHz und stören deshalb das 5-GHz-Band nicht in gleichem Maß."
+  ],
+  "grund": ""
+ },
+ "M03-202": {
+  "blind": "11n=2,4/5 GHz 600; 11ac=5 GHz 3,5G; 11ax=2,4/5/6 GHz 9,6G; Kabel=kein WLAN; 54-Mbit-Zeile bleibt übrig",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-205": {
+  "blind": "Option 2 Schicht 3 IP",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: MAC-Adressen gelten nur innerhalb eines Netzsegments, die Wegwahl zwischen Netzen ist Aufgabe der Vermittlungsschicht.",
+   "Richtig: Der Router wertet auf Schicht 3 die Ziel-IP-Adresse aus und wählt anhand der Routingtabelle den nächsten Hop.",
+   "Falsch: Portnummern adressieren Dienste auf den Endgeräten und bestimmen beim gewöhnlichen Routing nicht den Weg.",
+   "Falsch: IP-Adressen stehen im IP-Header der Schicht 3, der Ethernet-Header enthält ausschließlich MAC-Adressen als Ziel und Quelle."
+  ],
+  "grund": ""
+ },
+ "M03-206": {
+  "blind": "Option 2",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Die Aufstellung des Monitors bestimmt Blendung, Sehabstand und Haltung, eine passende Tischhöhe allein genügt nicht.",
+   "Richtig: Oberkante höchstens auf Augenhöhe, Blickrichtung parallel zum Fenster und etwa 50 bis 70 cm Abstand entsprechen der Ergonomieempfehlung.",
+   "Falsch: Ein zu hoher Monitor überstreckt den Nacken, der Blick ins Fenster blendet und 20 bis 30 cm sind viel zu nah.",
+   "Falsch: Ein Fenster im Rücken spiegelt sich im Bildschirm und mindert den Kontrast, statt Blendung sicher zu vermeiden."
+  ],
+  "grund": ""
+ },
+ "M03-207": {
+  "blind": "Option 3 SaaS",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Bei IaaS müsste Lengerich Betriebssystem, Exchange und Office auf den gemieteten Servern selbst betreiben.",
+   "Falsch: PaaS liefert eine Laufzeit- und Entwicklungsumgebung für eigene Anwendungen, keine fertigen E-Mail- und Office-Programme.",
+   "Richtig: Microsoft 365 oder Google Workspace sind fertige Anwendungen, die der Anbieter betreibt und die von überall nutzbar sind.",
+   "Falsch: DaaS stellt ganze virtuelle Desktops bereit, gefragt sind aber nur die Anwendungen E-Mail und Office als Dienst."
+  ],
+  "grund": ""
+ },
+ "M03-211": {
+  "blind": "Optionen 1,2,3",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Bild und Ton in HD brauchen dauerhaft einige Mbit/s im Upload und Download, 2,5 Mbit/s liegt in dieser Größenordnung.",
+   "Richtig: Für flüssige Gespräche gilt nach ITU-T G.114 eine Einweg-Verzögerung bis etwa 150 Millisekunden als gut.",
+   "Richtig: Mandantengespräche unterliegen der Verschwiegenheit, eine Ende-zu-Ende-Verschlüsselung schützt sie auch vor dem Anbieter.",
+   "Falsch: Journaling sichert die Konsistenz des Dateisystems nach Abstürzen und wirkt sich nicht auf die Übertragung der Konferenz aus.",
+   "Falsch: Eine USV an jedem Endgerät erhöht die Verfügbarkeit bei Stromausfall, ist aber keine Voraussetzung für Videokonferenzen."
+  ],
+  "grund": ""
+ },
+ "M03-214": {
+  "blind": "Option 1: exFAT ohne ACL/Journaling, Verschlüsselung nötig",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: exFAT ist unter Windows und macOS beschreibbar, führt aber keine Zugriffsrechte und kein Journaling, daher braucht es Verschlüsselung.",
+   "Falsch: NTFS oder ext4 speichern Rechte auf dem Datenträger, ein fremder Rechner kann sie umgehen, setzt sie aber nicht zurück.",
+   "Falsch: Sprechende Ordnernamen verhindern keinen Zugriff, jeder mit der Platte in der Hand kann die Personalakten öffnen.",
+   "Falsch: exFAT ist auch auf externen Festplatten nutzbar, und macOS kann NTFS ohne Zusatzsoftware nur lesen."
+  ],
+  "grund": ""
+ },
+ "M03-218": {
+  "blind": "Optionen 1,2,3: Funkstandard, Genauigkeit, Batterielaufzeit",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Fühler muss denselben Funkstandard wie die Zentrale sprechen und die Halle überbrücken, sonst kommen keine Werte an.",
+   "Richtig: Die Messgenauigkeit entscheidet, ob die gemeldete Temperatur für Lager und Ware überhaupt brauchbar ist.",
+   "Richtig: Bei 40 batteriebetriebenen Fühlern bestimmt die Laufzeit, wie oft Personal Batterien wechseln muss.",
+   "Falsch: PCIe-Steckplätze sind eine Eigenschaft von Mainboards, ein Funksensor nimmt keine Erweiterungskarten auf.",
+   "Falsch: Takt und Cache kennzeichnen PC-Prozessoren, ein Fühler braucht für Messen und Senden nur sehr wenig Rechenleistung."
+  ],
+  "grund": ""
+ },
+ "M03-224": {
+  "blind": "10000*0,05*2=1000 Euro Zinsen; insgesamt 11000 Euro",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-227": {
+  "blind": "Thin Client",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Thin Client stellt nur die Sitzung des Terminalservers dar, Anwendungen, Updates und Kundendaten bleiben zentral.",
+   "Falsch: Ein All-in-One-PC ist ein vollständiger Rechner im Monitorgehäuse mit eigenem Betriebssystem, das einzeln gepflegt werden muss.",
+   "Falsch: Lokal installierte Anwendungen verlegen Programme, Updates und Daten an alle 40 Plätze statt auf den Server.",
+   "Falsch: Ein Notebook mit eigenem Speicher legt Kundendaten auf dem Gerät ab und widerspricht damit der Vorgabe."
+  ],
+  "grund": ""
+ },
+ "M03-233": {
+  "blind": "DaaS für Projektdauer (Option 1)",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: DaaS liefert vollständige Desktops zur Miete, ohne eigene Server und kündbar nach den fünf Monaten Projektlaufzeit.",
+   "Falsch: Eine eigene VDI setzt gekaufte Server, Lizenzen und Betreuung voraus, die ausdrücklich nicht angeschafft werden sollen.",
+   "Falsch: Eine einzelne SaaS-Anwendung deckt nur ein Programm ab und ersetzt keinen vollständigen Büro-Desktop.",
+   "Falsch: 25 gekaufte PCs sind eine Investition, die nach fünf Monaten ungenutzt im Lager an Wert verliert."
+  ],
+  "grund": ""
+ },
+ "M03-484": {
+  "blind": "L1 Cache, RAM, Festplatte (laut SVG 1 oben KB/MB, 2 GB, 3 TB)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-500": {
+  "blind": "Mbit=gb*8000; Rate=bw*nutz/100; s=gerundet; h=s/3600 auf 2 Stellen",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-502": {
+  "blind": "Zeile 3: TCP gehört auf Schicht 4",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-503": {
+  "blind": "Rate=gb*8000/(h*3600) Mbit/s, 2 Stellen",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-505": {
+  "blind": "TB=n*br*86400/8/1000*tage/1000",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-506": {
+  "blind": "Ersparnis/Monat c-w; Monate k/(c-w); Kauf48=k+48w; Cloud48=48c; Differenz",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-508": {
+  "blind": "W=n*w; kWh=W*std/1000; EUR=kWh*ct/100; kg=kWh*co/1000",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-531": {
+  "blind": "kW=W/1000; kWh/Tag=kW*h; Jahr=*365; EUR=*Preis",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-532": {
+  "blind": "MB=mb; Mbit=mb*8; s=Mbit/bw; min=s/60",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-533": {
+  "blind": "MB=tagesMB*redundanz*tage; GB=/1000",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-541": {
+  "blind": "TCO=anschaffung+jahreskosten*jahre-restwert",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-544": {
+  "blind": "Pab=last*eta; Verlust=last-Pab; %=100-eta",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-561": {
+  "blind": "7 Anwendung, 6 Darstellung, 5 Sitzung, 4 Transport, 3 Vermittlung, 2 Sicherung, 1 Bitübertragung",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-605": {
+  "blind": "4 (genauer 4 GiB minus 1 Byte)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-606": {
+  "blind": "NTFS: erfüllt Rechte, Journaling, >4 GB; Mac nur lesend (3 nur teilweise)",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: FAT32 bietet weder Zugriffsrechte noch Journaling und begrenzt Dateien auf 4 GB, erfüllt also nur die Kompatibilität.",
+   "Richtig: NTFS erfüllt Rechte, Journaling und große Dateien, die Einschränkung ist der fehlende Schreibzugriff unter macOS ohne Zusatzsoftware.",
+   "Falsch: exFAT ist auf beiden Systemen beschreibbar und fasst große Dateien, verfehlt aber Rechteverwaltung und Journaling, also nur zwei von vier.",
+   "Falsch: APFS verschlüsselt und ist absturzsicher, Windows kann es aber von Haus aus weder lesen noch beschreiben."
+  ],
+  "grund": ""
+ },
+ "M03-609": {
+  "blind": "Option 3 (spiegelnd) ist nicht korrekt",
+  "stimmt": true,
+  "optionen": [
+   "Nicht gesucht, die Aussage stimmt: Mindestens 50 cm und je nach Bildschirmgröße bis etwa 70 cm Sehabstand sind üblich.",
+   "Nicht gesucht, die Aussage stimmt: Eine abgesenkte Blicklinie entspricht der natürlichen Kopfhaltung und entlastet den Nacken.",
+   "Gesucht, weil falsch: Eine spiegelnde Oberfläche erzeugt Reflexionen und Blendung, verlangt wird eine entspiegelte Anzeige.",
+   "Nicht gesucht, die Aussage stimmt: Ein höhenverstellbarer Tisch ermöglicht den Wechsel der Haltung zwischen Sitzen und Stehen."
+  ],
+  "grund": ""
+ },
+ "M03-610": {
+  "blind": "Sehabstand-Akkommodation; Blick unten-Nacken; matt-Blendung/Augenmüdigkeit; höhenverstellbar-Rücken; indirekt-seitliches Licht; 'Helligkeit' bleibt übrig",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-614": {
+  "blind": "größere; mehr",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-615": {
+  "blind": "Optionen 1 bis 4; 80 MHz und kleinere Reichweite sind falsch",
+  "stimmt": true,
+  "optionen": [
+   "Richtig nach der gängigen Lehrbuchregel: Mit 25 MHz Raster überlappen sich nur die Kanäle 1, 6 und 11 nicht.",
+   "Richtig: Von Kanal 1 zu 6 sind es fünf Schritte zu je 5 MHz, engere Belegung führt zu Nachbarkanalstörungen.",
+   "Richtig: Das Band kennt die Kanäle 1 bis 14, wobei Kanal 14 ausschließlich in Japan und nur für 802.11b zugelassen ist.",
+   "Richtig: Bluetooth und Mikrowellenherde arbeiten um 2,45 GHz und belegen damit dasselbe Band wie das WLAN.",
+   "Falsch: 802.11n kennt höchstens 40 MHz breite Kanäle, 80 MHz gibt es erst bei 802.11ac im 5-GHz-Band.",
+   "Falsch: Die niedrigere Frequenz 2,4 GHz wird weniger gedämpft und reicht bei gleicher Leistung weiter als 5 GHz."
+  ],
+  "grund": ""
+ },
+ "M04-111": {
+  "blind": "Option 1: include immer, extend optional",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: include bindet PIN prüfen bei jeder Abhebung ein, extend ergänzt den Ausdruck nur unter einer Bedingung.",
+   "Falsch: Die beiden Beziehungen sind vertauscht, das mit include angebundene PIN prüfen läuft immer ab.",
+   "Falsch: Ein mit include eingebundener Anwendungsfall ist fester Bestandteil des Basisfalls und nicht abwählbar.",
+   "Falsch: Der Kontoauszug hängt über extend am Basisfall und wird deshalb nicht bei jeder Abhebung gedruckt."
+  ],
+  "grund": ""
+ },
+ "M04-233": {
+  "blind": "Kosten: ein Auftraggeber zahlt; Zeit: erst nach Analyse/Test; Anpassung: nach Vorgaben; Weiterentwicklung: nur auf Auftrag",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-234": {
+  "blind": "Option 2",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Hersteller von Standardsoftware bauen Sonderwünsche nicht kostenlos ein, Anpassungen kosten extra oder entfallen.",
+   "Richtig: Ein fertiges Programm deckt branchenübliche Rechnungs- und Buchhaltungsabläufe ab und ist in sechs Wochen einführbar.",
+   "Falsch: Individualsoftware muss erst analysiert, programmiert und getestet werden und ist nicht sofort einsetzbar.",
+   "Falsch: Die Entwicklungskosten einer Individualsoftware trägt ein Auftraggeber allein, geteilt werden sie nur bei Standardsoftware."
+  ],
+  "grund": ""
+ },
+ "M04-236": {
+  "blind": "Schnittstellen; Anpassbarkeit; Wartbarkeit; Folgekosten",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-237": {
+  "blind": "Optionen 1 und 3",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Ohne passende Schnittstelle lassen sich Artikel und Bestellungen nicht automatisch mit dem Webshop abgleichen.",
+   "Falsch: Die Zahl regionaler Anwender sagt nichts darüber, ob der Webshop angebunden werden kann oder wie lange Updates kommen.",
+   "Richtig: Eine zehnjährige sichere Nutzung setzt voraus, dass Updates und Fehlerbehebungen entsprechend lange zugesagt sind.",
+   "Falsch: Farben und Schriftgröße betreffen Ergonomie und Bedienung, nicht den Datenabgleich oder die Sicherheit über die Jahre.",
+   "Falsch: Aus der Programmiersprache folgt weder eine nutzbare Schnittstelle noch eine Zusage über die Dauer der Pflege."
+  ],
+  "grund": ""
+ }
+}

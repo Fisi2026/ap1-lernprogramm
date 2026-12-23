@@ -4457,7 +4457,7 @@
       "Authentizität betrifft die Echtheit des Absenders; hier geht es um den veränderten Inhalt."
     ],
     "erklaerungKurz": "Manipulation von Daten während der Übertragung verletzt Integrität. Maßnahme: digitale Signatur oder Hashwert-Prüfung.",
-    "erklaerungLang": "Wird der Zahlbetrag unterwegs manipuliert, ist die Integrität verletzt.\n• Integrität stellt sicher, dass Daten vollständig und unverändert bleiben.\n• Erkennen lässt sich das mit Hashwerten (SHA-256), digitalen Signaturen oder einem MAC (SHA = Secure Hash Algorithm; MAC = Message Authentication Code, Nachrichten-Authentifizierungscode).\n• Im realen Szenario würde der Empfänger bemerken, dass Hashwert und Signatur nicht übereinstimmen.\n• Er würde die geänderte Rechnung dann ablehnen.\nMerke: Integrität heißt nicht „geheim“, sondern „unverfälscht“.",
+    "erklaerungLang": "Wird der Zahlbetrag unterwegs manipuliert, ist die Integrität verletzt.\n• Integrität stellt sicher, dass Daten vollständig und unverändert bleiben.\n• Erkennen lässt sich das mit Hashwerten (SHA-256), digitalen Signaturen oder einem MAC (SHA = Secure Hash Algorithm; MAC = Message Authentication Code, Nachrichten-Authentifizierungscode).\n• Wäre die Rechnung digital signiert, würde der Empfänger bemerken, dass die Signatur nicht mehr passt.\n• Er würde die geänderte Rechnung dann ablehnen.\nMerke: Integrität heißt nicht „geheim“, sondern „unverfälscht“.",
     "verweis": "Modul 06, Abschnitt 6.1 und 6.4 – CIA-Schutzziele, Hashwerte und digitale Signaturen"
   },
   {

@@ -2120,7 +2120,7 @@
     },
     "feedback1": [
       "Richtig: 192.168.0.1 ist kein Server der Firma – ein eingesteckter Router beantwortet die Discover-Broadcasts.",
-      "Der Relay meldet sich mit 192.168.20.1; Antworten aus 192.168.0.0/24 kann er nicht erzeugen.",
+      "Der Relay fragt den Firmenserver 192.168.30.10; dann stünde dessen Adresse als DHCP-Server da, nicht 192.168.0.1.",
       "Nach Ablauf der Lease ohne Server stünde 169.254.x.x da, kein Gateway 192.168.0.1."
     ],
     "erklaerungKurz": "Fremder DHCP-Server = Rogue-DHCP. Dauerhafter Schutz: DHCP-Snooping am Access-Switch, Antworten nur über den trusted Uplink.",

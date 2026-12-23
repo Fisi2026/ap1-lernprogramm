@@ -33,7 +33,7 @@ def blind(q):
     if t=='mtf': b['aussagen']=[x['text'] for x in q['aussagen']]
     if t=='trace': b['spalten']=q['spalten']; b['zeilen_anzahl']=len(q['zeilen'])
     if t=='diagramm': b['palette']=q.get('palette')
-    if t=='kreuztabelle': b['zu_melden']='Zeilen/Spalten siehe voll_N nach dem Loesen'
+    if t=='kreuztabelle': b['zeilen']=q['zeilen']; b['spalten']=q['spalten']
     if t=='kalkulation': b['zeilen']=[[c.get('v','?') for c in z] for z in q['zeilen']]
     if (q.get('punkteliste')): b['punkte_gesamt']='siehe Fragetext'
     return b

@@ -1849,3 +1849,161 @@ M03-056	bestaetigt	Z444: SVG-Längen 45, 120 und 30 m ausgewertet; nur die 120 m
 M03-066	bestaetigt	Z444: 15 übrige PCs plus eth1 empfangen den ARP-Broadcast, die 12 Geräte hinter eth2 nicht; Zahlen geprüft.
 M03-079	bestaetigt	Z444: Routerausfall mit 24-Stunden-Lease geprüft: interner Verkehr läuft, Internet fehlt, neue Geräte erhalten 169.254.
 M03-080	bestaetigt	Z444: 35 m, zwei Wände, 25 Notebooks und Roaming gegen vier Maßnahmen geprüft; nur mehrere APs mit gleicher SSID erfüllen alles.
+M03-081	bestaetigt	Z445: VLAN 30 am neuen Port gegen VLAN 20 des Gateways 192.168.20.1 geprüft: ARP-Broadcast erreicht es nicht, Option 1 ist eindeutig.
+M03-119	berichtigt	Z445: 1.650 kWh in drei Jahren ergeben bei 0,35 €/kWh 577,50 €; die Hochrechnung auf 50 PCs wurde nachgerechnet (8.662,50 €).
+M03-126	bestaetigt	Z445: Zentrale Anmeldung mit einem Konto an jedem Rechner führt eindeutig zum Domain Controller; DHCP- und Dateiserver scheiden aus.
+M03-127	bestaetigt	Z445: Beim einzigen Domain Controller bleibt nach Ausfall nur die zwischengespeicherte Anmeldung; der Single Point of Failure stimmt.
+M03-201	bestaetigt	Z445: Die 2,4-GHz-Störer (Mikrowelle, Bluetooth) und die höhere Dämpfung bei 5 GHz wurden geprüft; Option 3 vertauscht beides.
+M03-202	bestaetigt	Z445: 600 Mbit/s für 802.11n und 9.600 Mbit/s für 802.11ax passen; die übrige Zeile mit 54 Mbit/s bleibt als 802.11g ohne Partner.
+M03-205	berichtigt	Z445: Die Wegwahl per Ziel-IP auf Schicht 3 stimmt; der Satz zu Portnummern wurde gegen NAT/PAT gehalten.
+M03-206	bestaetigt	Z445: Oberkante auf Augenhöhe, Blick parallel zum Fenster und 50 bis 70 cm Abstand sind nur in Option 2 zusammen richtig.
+M03-207	bestaetigt	Z445: E-Mail plus Word und Excel als fertiger Dienst ist SaaS; DaaS wäre ein ganzer Desktop und damit nicht gefragt.
+M03-211	bestaetigt	Z445: Geprüft wurden 2,5 Mbit/s, 150 ms Latenz und Verschlüsselung als richtig gegen Journaling und USV als falsch.
+M03-214	bestaetigt	Z445: exFAT ohne Rechte und Journaling erfüllt nur die Windows/Mac-Vorgabe; für die Personalakten bleibt Verschlüsselung nötig.
+M03-218	bestaetigt	Z445: Funkstandard wie LoRaWAN, Messgenauigkeit und Batterielaufzeit bei 40 Fühlern tragen; PCIe und Cache scheiden aus.
+M03-224	bestaetigt	Z445: 10.000 € zu 5 % über 2 Jahre ergeben 1.000 € Zinsen und 11.000 € Gesamtkosten, nachgerechnet.
+M03-227	bestaetigt	Z445: Die Vorgabe 'keine Kundendaten am Platz' bei 40 Arbeitsplätzen erfüllt nur der Thin Client.
+M03-233	bestaetigt	Z445: Fünf Monate, 25 Kräfte, keine eigenen Server: nur der gemietete Cloud-Desktop erfüllt alle drei Angaben.
+M03-484	bestaetigt	Z445: Im SVG wurden die Stufen 1 bis 3 mit KB/MB, GB und TB gelesen; L1 Cache, RAM, Festplatte sind eindeutig.
+M03-500	bestaetigt	Z445: Alle 243 Belegungen von gb, bw und nutz gerechnet: Runden auf ganze Sekunden ändert die Stunden mit 2 Stellen nie.
+M03-502	bestaetigt	Z445: TCP in der Zeile 'Schicht 3: IP, Router, ICMP, TCP' ist der einzige klare Fehler; ARP auf Schicht 2 ist lehrbuchüblich.
+M03-503	bestaetigt	Z445: gb×8000/(h×3600) über alle Belegungen geprüft, etwa 90 GB in 6 h = 33,33 Mbit/s.
+M03-505	bestaetigt	Z445: Grenzfälle 4 Kameras/2 Mbit/s/5 Tage = 0,43 TB und 12/6/14 = 10,89 TB nachgerechnet; Faktor 8 stimmt.
+M03-506	bestaetigt	Z445: Über alle Grenzen gerechnet: Break-even höchstens 41,7 Monate, die Ersparnis nach 48 Monaten bleibt mit mindestens 1.440 € positiv.
+M03-508	bestaetigt	Z445: n×W×Stunden/1000 an drei Belegungen geprüft, etwa 40 PCs × 35 W × 6.250 h = 8.750 kWh.
+M03-531	bestaetigt	Z445: kW, kWh je Tag, 365 Tage und Centpreis ergeben stets höchstens 2 Nachkommastellen; keine Rundungsfrage.
+M03-532	bestaetigt	Z445: Faktor 8 und Division durch 60 nachgerechnet, etwa 2,6 GB bei 95 Mbit/s = 218,95 s = 3,65 min.
+M03-533	bestaetigt	Z445: Tagesmenge × Kopien × Tage / 1000 stimmt, z. B. 75 MB × 4 × 30 = 9 GB.
+M03-541	bestaetigt	Z445: TCO = Anschaffung + Jahre × Jahreskosten − Restwert; Restwert bis 12.000 € bleibt stets unter den Ausgaben.
+M03-544	bestaetigt	Z445: Ausgang, Verlust und 100 − η Prozent stimmen; die 80-PLUS-Richtwerte 85/90/94 % passen zu 115 V bei halber Last.
+M03-561	bestaetigt	Z445: Die sieben Namen und der Merksatz mit den Anfangsbuchstaben A-P-S-T-N-D-P passen zu den Nummern 7 bis 1 im SVG.
+M03-605	berichtigt	Z445: 4 GB als Dateigrenze von FAT32 stimmt; der Satz zu den Systemdateien wurde gegen EFI-Partition und NTFS-Anforderung geprüft.
+M03-606	bestaetigt	Z445: Trefferzählung der vier Anforderungen: NTFS 3 (Mac nur lesend), exFAT 2, APFS wegen Windows ungeeignet.
+M03-609	bestaetigt	Z445: Gefragt ist die falsche Aussage: 'spiegelnd' widerspricht der Pflicht zur entspiegelten Anzeige; 50 bis 70 cm stimmen.
+M03-610	berichtigt	Z445: Fünf Anforderungen und die Zusatzzeile zur Bildschirmhelligkeit zugeordnet; die Beleuchtungszeile wiederholt 'seitlich' und 'indirekt'.
+M03-614	berichtigt	Z445: Die Lücken 'größere' und 'mehr' stimmen; der Satz '802.11a/n/ac/ax ... bis 1.300 Mbit/s' wurde geprüft.
+M03-615	berichtigt	Z445: Kanäle 1/6/11, 25 MHz, Kanal 14 und 40-MHz-Grenze geprüft; die Kanalbreite von 802.11b stimmt nicht.
+M04-111	bestaetigt	Z445: include für PIN prüfen als Pflicht und extend für den Kontoauszug als Kann stimmen.
+M04-233	bestaetigt	Z445: Alle vier Vergleichspunkte passen eindeutig; die Zeile mit den vielen Käufern gehört zur Standardsoftware.
+M04-234	bestaetigt	Z445: Sechs Wochen, knappes Budget und übliche Abläufe führen eindeutig zu Option 2 mit passender Begründung.
+M04-236	bestaetigt	Z445: Schnittstellen, Anpassbarkeit, Wartbarkeit und Folgekosten passen; Mehrsprachigkeit bleibt übrig.
+M04-237	bestaetigt	Z445: Schnittstelle für den Webshop-Abgleich und Update-Zusage für zehn Jahre sind die einzigen passenden Fragen.
+M04-503	bestaetigt	Z446: Durchlauf nachvollzogen: ergebnis bleibt nach der Zuweisung dauerhaft 5, die Bedingung != 10 wird nie falsch.
+M04-504	bestaetigt	Z446: ping -n 4 ist Windows-Syntax; unter Linux zählt -c 4, die übrigen Befehle in /etc/network sind gültig.
+M04-506	bestaetigt	Z446: Acht Subnetze ergeben /27 mit Maske 255.255.255.224; nur die Zeile mit .128 (= /25) weicht ab.
+M04-514	bestaetigt	Z446: 192.168.10.255 ist im /24 der Broadcast und damit kein Gateway; Pool .50 bis .200 ist unauffällig.
+M04-515	bestaetigt	Z446: Für 10.0.5.0/25 wurden Broadcast .127 und Hostbereich .1 bis .126 nachgerechnet; .0 als erster Host ist falsch.
+M04-538	bestaetigt	Z446: Alle drei Belegungen (/27 mit 30, /26 mit 62, /28 mit 14 Hosts) samt Netzadressen nachgerechnet.
+M04-562	bestaetigt	Z446: Im SVG ist 1 ein Rechteck, 2 eine Ellipse, 3 eine Raute; Zuordnung Entität, Attribut, Beziehung passt.
+M04-570	bestaetigt	Z446: Discover als Broadcast an 255.255.255.255 endet an der VLAN-Grenze; Relay-Hinweis in der Erklärung stimmt.
+M04-579	bestaetigt	Z446: Trusted gehört an den Uplink Richtung Relay; die Endgeräte-Ports von Drucker und Messrechner bleiben untrusted.
+M04-585	bestaetigt	Z446: DHCP als Schicht-7-Protokoll über UDP 67/68 bestätigt; die Schichten 2 bis 4 sind als Ablenker eindeutig falsch.
+M04-587	bestaetigt	Z446: Alle fünf Aussagen geprüft: Ports 546/547 und Multicast ff02::1:2 stimmen, die zwei falschen Aussagen sind eindeutig falsch.
+M04-588	bestaetigt	Z446: Feste Server- gegen DHCP-Arbeitsplatzadresse: nur die Erreichbarkeits-Begründung trägt, Geschwindigkeit und Windows-Bindung nicht.
+M04-594	berichtigt	Z446: Rogue-DHCP am Eintrag 192.168.0.1 statt 192.168.30.10 bestätigt; die Relay-Begründung im feedback1 ist schief.
+M04-701	bestaetigt	Z446: SVG ausgewertet: Ellipse, Parallelogramm, Rechteck, Raute passen zu Nummer 1 bis 4; zwei Ablenker bleiben übrig.
+M04-731	berichtigt	Z446: Aufgabenangemessenheit ist richtig gelöst; die Aufzählung der sieben Grundsätze gibt den Stand von 2006 als geltend aus.
+M04-802	bestaetigt	Z446: Sollmodell mit Teilung, zwei parallelen Aktionen und Synchronisation entspricht dem Text; Kanten f1 bis f7 vollständig.
+M04-803	bestaetigt	Z446: Schleife über die vorgegebene Zusammenführung nachgebaut; [richtig] führt zum Ende, [falsch] über die Fehlermeldung zurück.
+M04-804	bestaetigt	Z446: Komposition Position zu Rechnung mit 1..* und 1 sowie Assoziation Kunde 1 zu 0..* gegen den Aufgabentext geprüft.
+M06-018	bestaetigt	Z446: 20+40+60+80 = 200 GB nachgerechnet; auch die Herleitungen von 380, 80 und 500 GB stimmen.
+M06-102	berichtigt	Z446: Änderung von 1.000 auf 10.000 EUR verletzt die Integrität; ein Satz der Erklärung setzt eine nirgends erwähnte Signatur voraus.
+M06-104	bestaetigt	Z446: Sechs Maßnahmen zugeordnet: Firewall, Plattenverschlüsselung, RFID-Karte technisch; Richtlinie, Schulung, Vertretung organisatorisch.
+M06-306	bestaetigt	Z446: Funktionsgebundene Rechte für neue Sachbearbeiter sind eindeutig RBAC; ABAC, DAC, MAC passen nicht zum Fall.
+M06-310	bestaetigt	Z446: Lücke mit Vorwand-Geschichte am Telefon: Pretexting; Phishing, Baiting, Tailgating treffen die Beschreibung nicht.
+M07-500	bestaetigt	Z446: Alle Belegungen gerechnet: Gewinn bleibt positiv, Rückgang zwischen 5,0 und 80,0 %.
+M07-501	bestaetigt	Z446: 43.200 Minuten, erlaubt 216; Überschreitung liegt je Belegung zwischen 14 und 204 Minuten, nie negativ.
+M07-760	bestaetigt	Z446: Negative Abweichung und Null (istk = sollk) geprüft; Bezug auf Sollkosten stimmt in allen Sätzen.
+M08-607	bestaetigt	Z446: JAV-Altersgrenze (2021 gestrichen), §§ 70, 87, 102 BetrVG und Freistellung beider Gremien geprüft.
+M01-010	bestaetigt	Z446: Eskalation nach 10 Minuten wegen SSO-Spezialwissen; die 15-30-Minuten-Regel ist als Richtwert bezeichnet.
+M01-011	bestaetigt	Z446: Gantt für die Zeitdarstellung, Netzplan für Puffer: Ablenker und Erklärung sind damit vereinbar.
+M01-014	bestaetigt	Z446: Richtwert 60-70 % für L1; keine zweite der vier Spannen ist vertretbar.
+M01-018	bestaetigt	Z446: Vier Lücken gelöst: Einmaligkeit, zeitliche Begrenzung, begrenzte Ressourcen, Komplexität passen zu den Klammerhinweisen.
+M01-019	bestaetigt	Z446: SMART mit A = Attraktiv/Akzeptiert bestätigt; die drei Alternativreihen sind eindeutig falsch.
+M01-023	bestaetigt	Z446: Vorkalkulation vor Auftrag, Nachkalkulation mit Istwerten; Netto/Brutto- und Personalkosten-Ablenker widerlegt.
+M01-024	bestaetigt	Z446: Fünf Leitfragen eindeutig zugeordnet, die Vermarktungsfrage bleibt als Extra übrig.
+M01-025	bestaetigt	Z446: Einordnen nach Kategorie und Dringlichkeit ist die einzige vertretbare KI-Unterstützung unter vier Optionen.
+M01-026	bestaetigt	Z446: Überzeugend formulierte Falschangaben als Prüfgrund bestätigt; DSGVO-Freigabepflicht als Ablenker trifft nicht zu.
+M01-103	bestaetigt	Z446: Meilenstein mit Dauer null und festem Termin; Raute im Gantt-Diagramm in der Erklärung korrekt.
+M01-121	bestaetigt	Z446: Abnahme am 15. März ist der einzige Eintrag ohne Dauer; Migration (10 Tage) und Aprilschulung sind Vorgänge.
+M01-122	bestaetigt	Z446: Meilenstein 30. Juni als Prüfpunkt vor der nächsten Phase; Puffer- und Arbeitspaket-Deutung widerlegt.
+M01-123	bestaetigt	Z446: Sechs Aussagen geprüft: Kategorisieren, Artikelvorschlag und AVV (Art. 28 DSGVO) wahr, drei Absolutaussagen falsch.
+M02-731	bestaetigt	Z448: Die Release Notes wurden Satz für Satz gegen die vier Optionen gehalten; vor der Installation steht nur das Konfigurations-Backup, die fünf Minuten sind die Ausfallzeit.
+M02-733	bestaetigt	Z448: Die drei Lücken warranty, invoice und business days ergeben eindeutig Garantie, Rechnung und Arbeitstage; keine Nachbaroption passt.
+M02-735	bestaetigt	Z448: DHCP, Standardpasswort und 'vom Strom getrennt' decken sich mit dem Quick-Start-Text, keine der Ablenkoptionen wie ARP oder RAID-Level ist vertretbar.
+M02-950	bestaetigt	Z448: Geprüft wurde, dass 'delayed by two weeks' die einzige Zeitangabe zur Ankunft ist und 'immediately' nur die Versandmeldung betrifft.
+M02-958	berichtigt	Z448: Die Stichtage 31.03.2027 (End of Sale) und 31.03.2030 (End of Support) sind richtig zugeordnet, ein Satz der Ablenker-Erklärung ist aber schief.
+M02-960	bestaetigt	Z448: Frist 15.08.2026 12:00, Bindefrist 90 Tage, Nettopreise und spätester Liefertermin 30.09.2026 stimmen mit der RFQ überein.
+M03-001	bestaetigt	Z448: DNS auf Schicht 7 ist Lehrbuchstand; die Nutzung von UDP/TCP Port 53 macht Schicht 4 nicht vertretbar.
+M03-003	berichtigt	Z448: Die MAC-basierte Weiterleitung im LAN ist die einzig passende Option; Router, Access Point und Gateway sind korrekt abgegrenzt.
+M03-008	berichtigt	Z448: Alle fünf Paare samt CE-Distraktor geprüft, 80 PLUS Gold mit rund 90 % Wirkungsgrad und BITV für Stellen des Bundes sind vertretbar.
+M03-015	berichtigt	Z448: Die SaaS-Option ist eindeutig, das Beispiel Microsoft 365 passt aber nicht zu 'ohne lokale Installation'.
+M03-018	bestaetigt	Z448: Rechenwerk und Steuerwerk zusammen mit GHz, Kernen und Cache passen nur zur CPU; die drei anderen Bewertungsmerkmale in den Fehlertexten stimmen.
+M03-021	bestaetigt	Z448: IaaS, PaaS und SaaS wurden an der Grenze Betriebssystem/Laufzeit/Anwendung geprüft, der Distraktor 'Räume, Strom, Kühlung' ist Colocation und passt zu keinem.
+M03-022	bestaetigt	Z448: Nur die Option mit dem softwarenachgebildeten Rechner beschreibt eine VM; Hypervisor und Host/Gast in der Langerklärung stimmen.
+M03-023	bestaetigt	Z448: Die 4-GB-Grenze von FAT32, exFAT für Wechselmedien, ext4 mit Journaling und der APFS-Distraktor sind eindeutig zugeordnet.
+M03-024	bestaetigt	Z448: Die vertauschte Option und das Preisargument sind klar falsch; die Grenzfälle Packprogramm und Virenscanner benennt die Erklärung selbst.
+M03-026	bestaetigt	Z448: Patchkabel gegen Patchfeld und Netzwerkkarte (MAC) gegen den Router-Distraktor wurden auf Doppelzuordnung geprüft, keine gefunden.
+M03-027	bestaetigt	Z448: Sieben Schichten mit Bitübertragung unten; die Optionen mit vier (TCP/IP) und fünf Schichten sind korrekt ausgeschlossen.
+M03-028	bestaetigt	Z448: FTP und IMAP als Zusatzaussagen lassen sich keinem der fünf Protokolle zuordnen; 169.254.x.x und ping/ICMP stimmen.
+M03-029	bestaetigt	Z448: Ein Ring stünde ebenfalls zur Debatte, ist aber nicht unter den vier Optionen, daher bleibt Bus die einzige Lösung.
+M03-030	bestaetigt	Z448: Stern und Baum wurden auf Verwechslung geprüft: 'mehrere Sterne hierarchisch' trennt sie sauber, der Punkt-zu-Punkt-Satz bleibt übrig.
+M03-031	bestaetigt	Z448: Geprüft wurde die Abgrenzung physisch gegen logisch am Hub-Beispiel (physisch Stern, logisch Bus); nur der Datenweg ist richtig.
+M03-032	bestaetigt	Z448: PAN bis GAN lassen sich eindeutig zuordnen; WAN (Länder, Kontinente) und GAN (weltweit, Satellit) bleiben unterscheidbar.
+M03-037	bestaetigt	Z448: Der Doppelring mit Gegenrichtung ist die Lehrbuchlösung; der Hub-Stern verlässt die Ring-Topologie und ist deshalb nicht gleichwertig.
+M03-042	bestaetigt	Z448: Fluten an alle Ports außer dem Eingangsport entspricht dem Verhalten bei Unknown Unicast; Lernen aus der Quelladresse stimmt.
+M03-043	bestaetigt	Z448: Vier Paare und die Distraktoren Kollisionsdomäne und ARP-Auflösung wurden auf Doppelzuordnung geprüft, keine gefunden.
+M03-049	bestaetigt	Z448: ARP-Request als Broadcast und Reply als Unicast sind korrekt, die drei Gegenoptionen widersprechen dem Ablauf im eigenen Subnetz.
+M03-058	bestaetigt	Z448: 24000/9600 = 2,5 nachgerechnet, auch die Falschwerte 0,4 und 7,5 und die 4.800 EUR im letzten halben Jahr stimmen.
+M03-062	bestaetigt	Z448: Die Filterregel samt Fluten unbekannter Ziele stimmt; Repeater- und Router-Optionen sind klar ausgeschlossen.
+M03-064	bestaetigt	Z448: STP blockiert statt Last zu verteilen; VLAN- und Verschlüsselungsoption sind sicher falsch.
+M03-065	bestaetigt	Z448: Bit, Frame, Paket, Segment für Schicht 1 bis 4 (TCP) stimmen, 'Daten (Nachricht)' bleibt als Extra übrig.
+M03-114	bestaetigt	Z448: Die Server-Option ist eindeutig; die Aussagen zu Peer-to-Peer und zum Druckserver wurden gegen die Praxis gehalten.
+M03-121	bestaetigt	Z448: Gewicht der Akkus als Grund stimmt, IEC 60297 mit 1 HE = 44,45 mm ist korrekt als reine Maßnorm beschrieben.
+M03-122	bestaetigt	Z448: 240 W durch 0,8 ergibt 300 W, die 60 W Verlust passen zum Zählerwert und zu allen Fehlertexten.
+M03-123	bestaetigt	Z448: 45/50 = 90 % und 50/45 = 111 % nachgerechnet, die Verlustleistung von 5 W stimmt.
+M03-124	bestaetigt	Z448: Nur der Router verbindet LAN und Providernetz; Switch, Hub und Repeater sind richtig ausgeschlossen.
+M03-125	bestaetigt	Z448: Ziel-IP und Routingtabelle sind die Grundlage der Wegewahl; MAC-, Port- und Flut-Option beschreiben andere Geräte.
+M03-200	bestaetigt	Z448: ERP, SCM, CRM und Systemsoftware eindeutig zugeordnet; „Branchensoftware“ ist der Begriff von Katalog und Kurs, kein Fehler
+M03-210	bestaetigt	Z448: Drei ausgeschriebene Bezeichnungen stimmen; Einordnung als Branchensoftware folgt Katalog und Kurs 03
+M03-213	berichtigt	Z448: Die vier Paare sind durch die Beispiele Zoom, Mattermost und LinkedIn eindeutig, ein Satz zum Collaboration-Tool ist zu eng.
+M03-215	bestaetigt	Z449: Secure Boot als Schutz gegen Bootkits geprüft; die drei anderen Optionen (Hyperthreading, Energiesparmodus, Undervolting) schützen den Startvorgang nicht.
+M03-216	berichtigt	Z449: Die Indizes 0 bis 2 stimmen, aber die Langerklärung zählt Undervolting fälschlich zu den Taktfrequenzen.
+M03-217	bestaetigt	Z449: Alle 4 Paare eindeutig; die 2 Zusatzaussagen (Knopfzelle, mehrere Prozessoren) passen zu keinem Begriff besser als die Lösung.
+M03-219	bestaetigt	Z449: Bei der 27-°C-Lüftersteuerung ist der Fühler Sensor und Relais mit Lüfter Aktor; die drei anderen Zuordnungen sind falsch.
+M03-220	bestaetigt	Z449: Lücke 1 Sensor (Bewegungsmelder), Lücke 2 Aktor (Türöffner); Gateway, Switch, Router und Repeater sind eindeutig falsch.
+M03-221	bestaetigt	Z449: Tablet folgt eindeutig aus Stehen, Fingerbedienung, mehrseitigen Formularen und fehlendem Telefonie- und Tastaturbedarf.
+M03-222	bestaetigt	Z449: Akku, Betriebssystem und 5G/Bluetooth sind für 25 Techniker tragfähig, 80 PLUS und Laufwerksschächte sind PC-Merkmale.
+M03-223	bestaetigt	Z449: Die 4 Geräteklassen lassen sich eindeutig zuordnen, die Server-Aussage bleibt als Rest übrig.
+M03-225	bestaetigt	Z449: Beim Kreditkauf kommen Zinsen zu Kaufpreis und Betriebskosten; die 3 Gegenaussagen zu Wartung, Leasing und Kaufpreis sind falsch.
+M03-228	bestaetigt	Z449: Bei 60 Thin Clients sind Netz-/Serverabhängigkeit und schwache Eignung für Videoschnitt die Nachteile; Updates, Datenhaltung und Strom sind Vorteile.
+M03-229	bestaetigt	Z449: Die 4 Paare (Desktop, All-in-One, Thin Client, Tablet) sind eindeutig; Rack-Server und Tastaturgerät bleiben als Rest.
+M03-230	bestaetigt	Z449: Nur Untertitel helfen bei Schwerhörigkeit in Videokonferenzen; Monitor, Tastatur und Screenreader greifen andere Einschränkungen an.
+M03-231	bestaetigt	Z449: Optische Signale und Spracheingabe sind je die einzige passende der 4 Auswahlen.
+M03-232	bestaetigt	Z449: Headset, Untertitel und optische Hinweise passen bei starker Schwerhörigkeit, Braillezeile und 300-%-Lupe nicht.
+M03-301	bestaetigt	Z449: 24 V mal 0,5 A = 12 W nachgerechnet; 6, 24 und 48 W passen nicht.
+M03-307	bestaetigt	Z449: 1 Byte = 8 Bit (256 Werte); 4, 10 und 16 Bit sind eindeutig falsch.
+M03-313	bestaetigt	Z449: SVG mit 3 Kern- und 2 Unterstützungsfeldern geprüft: Beschaffung, Produktion, Absatz, IT, Personal; Verwaltung bleibt Distraktor.
+M03-315	bestaetigt	Z449: Wertschöpfung 15.000, 15.000 und 25.000 EUR nachgerechnet, Summe 55.000 = 100.000 minus 45.000 EUR.
+M03-316	bestaetigt	Z449: Beschaffung, Produktion, Absatz und IT sind eindeutig; Jahresabschluss und Betriebsausflug sind erkennbare Distraktoren.
+M03-436	bestaetigt	Z449: Reihenfolge SYN (n), SYN-ACK (bestätigt n, sendet m), ACK, Datenaustausch ist fachlich richtig.
+M03-483	bestaetigt	Z449: SVG geprüft: 5 Leitungen (PC 1-3, Server, Drucker) enden am Switch, daher fällt das ganze Netz aus.
+M03-501	bestaetigt	Z449: Zeile 2 nennt Port 80 für HTTPS, richtig ist 443; 80, 53/UDP und 22 stimmen.
+M03-562	bestaetigt	Z449: Symbole ausgewertet: 1 Switch, 2 Monitor = Client-PC, 3 Turm mit 3 Einschüben = Server, 4 Drucker.
+M03-623	bestaetigt	Z449: AHCI/32 Befehle, 600 MB/s und 2,5-Zoll zu SATA; PCIe, 65.535 Queues und 7.000 MB/s zu NVMe geprüft.
+M03-626	berichtigt	Z449: 300 W + 200 W = 500 W gegen 450 W bestätigt die 3 Folgen, aber die 650-W-Untergrenze passt nicht zur 20-%-Reserve.
+M03-631	bestaetigt	Z449: Die 5 Aussagen (M.2, DDR4/DDR5, VRAM, PCIe-Generation, Kerne) sind als wahr, falsch, wahr, wahr, falsch richtig.
+M03-632	berichtigt	Z449: Index 0 entspricht der Engpass-Definition; die Begründung zur Taktfrequenz-Option behauptet aber zu pauschal, sie bremse nie.
+M03-708	bestaetigt	Z449: Indizes 0, 1, 3, 5 bestätigt (50-70 cm, rechte Winkel); Fensterposition und starrer Stuhl sind falsch.
+M03-710	bestaetigt	Z449: Nur die monatliche Grundgebühr der Standleitung ist mengenunabhängig; Seiten, Gigabyte und Stunden sind variabel.
+M03-711	bestaetigt	Z449: Toner, Gigabyte-Abrechnung und Aufwandsstunden sind variabel, Raummiete und Wartungspauschale fix.
+M03-712	bestaetigt	Z449: Break-even-Beispiel nachgerechnet: 4.800 / 0,25 = 19.200 Auswertungen, Index 0 stimmt.
+M03-713	bestaetigt	Z449: Index 0 beschreibt Pay-per-Use; Kauf, Flatrate und Open Source sind sauber abgegrenzt.
+M03-714	bestaetigt	Z449: Indizes 0, 1, 3 stimmen; fester Monatsbetrag und Pflicht zur eigenen Hardware widersprechen dem Modell.
+M03-716	bestaetigt	Z449: Wertzuwachs über Vorleistungen ist richtig, das Beispiel 900.000 minus 540.000 = 360.000 EUR rechnet auf.
+M03-720	bestaetigt	Z449: 1 KiB = 1.024 Byte und 1 kB = 1.000 Byte bestätigt, die 3 Alternativen sind falsch.
+M03-724	bestaetigt	Z449: 2^10, 2^20, 2^30, 2^40 nachgerechnet; 10^6 ist der einzige Rest.
+M03-728	bestaetigt	Z449: 2^30 = 1.073.741.824 Bit, Abweichung zu 10^9 rund 7,4 %, passt zur Lösung.
+M03-789	bestaetigt	Z449: Bei abgeschaltetem STP erklärt der Broadcast-Sturm ohne TTL die Auslastung; die 3 Alternativen greifen nicht.
+M03-792	bestaetigt	Z449: USV mit Netzwerkkarte im VLAN 99 braucht einen Shutdown-Agenten; Akku, Überspannungsschutz und zweite USV lösen das nicht.
+M03-795	bestaetigt	Z449: LACP bündelt die 2 Leitungen; beim Ausfall einer läuft der Verkehr über die andere.

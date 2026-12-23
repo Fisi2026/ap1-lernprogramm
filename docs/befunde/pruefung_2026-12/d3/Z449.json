@@ -1,0 +1,361 @@
+{
+ "M03-215": {
+  "blind": "Option 1 (Secure Boot): prüft Signatur der Bootloader, verhindert Bootkits.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Secure Boot prüft im UEFI die Signatur der Startsoftware und startet ein eingeschleustes Bootkit nicht.",
+   "Falsch: Hyperthreading stellt je Kern zwei logische Prozessoren bereit und prüft keinen Startcode.",
+   "Falsch: Energiesparfunktionen regeln den Stromverbrauch und kontrollieren nicht die Herkunft des Bootloaders.",
+   "Falsch: Undervolting verändert die Versorgungsspannung der CPU und bietet keinen Schutz vor manipulierter Software."
+  ],
+  "grund": ""
+ },
+ "M03-216": {
+  "blind": "Optionen 1,2,3: Secure Boot, Hyperthreading, Energiesparmodi sind UEFI-Einstellungen; Konten und Druckertreiber sind Betriebssystemaufgaben.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Secure Boot ist eine Funktion der Firmware und wird im UEFI-Setup ein- oder ausgeschaltet.",
+   "Richtig: Ob der Prozessor zwei Threads je Kern bereitstellt, ist eine Hardware-Option im Firmware-Setup.",
+   "Richtig: Energiesparverhalten von CPU und Mainboard lässt sich in der Firmware konfigurieren.",
+   "Falsch: Benutzerkonten werden im Betriebssystem oder in einem Verzeichnisdienst angelegt, nicht in der Firmware.",
+   "Falsch: Druckertreiber sind Software des Betriebssystems, das zum Zeitpunkt des UEFI-Setups noch nicht läuft."
+  ],
+  "grund": ""
+ },
+ "M03-217": {
+  "blind": "BIOS-ältere Firmware; UEFI-Nachfolger; Secure Boot-Signatur; Hyperthreading-zwei Threads je Kern.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-219": {
+  "blind": "Option 1: Fühler misst (Sensor), Relais/Lüfter wirken (Aktor).",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Fühler erfasst die Temperatur, das Relais mit Lüfter führt daraufhin eine Handlung aus.",
+   "Falsch: Die Rollen sind vertauscht, denn der Fühler misst und das Relais setzt das Signal um.",
+   "Falsch: Das Relais erfasst keine physikalische Größe, sondern schaltet nur auf ein Steuersignal hin.",
+   "Falsch: Der Fühler liefert lediglich einen Messwert und bewirkt selbst nichts in der Umgebung."
+  ],
+  "grund": ""
+ },
+ "M03-220": {
+  "blind": "Sensor, Aktor: Melder erfasst, Türöffner wirkt.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-221": {
+  "blind": "Option 1: Tablet, großer Touchscreen, mobil, ohne Telefonie und Tastatur.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Ein Tablet ist im Stehen tragbar und bietet für mehrseitige Formulare eine große Touchfläche.",
+   "Falsch: Der kleine Bildschirm eines Smartphones ist für mehrseitige Formulare ungünstig und Telefonie wird nicht gebraucht.",
+   "Falsch: Ein Desktop-PC steht fest im Büro und kann nicht zur Lieferung mitgenommen werden.",
+   "Falsch: Ein Notebook muss zum Tippen abgestellt werden und bringt eine hier unnötige Tastatur mit."
+  ],
+  "grund": ""
+ },
+ "M03-222": {
+  "blind": "Optionen 1,2,3: Akku, Betriebssystem/Updates, Konnektivität; 80 PLUS und Schächte gehören zu PCs.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die Techniker sind den ganzen Tag unterwegs und können kaum nachladen, der Akku muss durchhalten.",
+   "Richtig: Die Auftrags-App muss auf dem System laufen und Sicherheitsupdates halten die Geräte nutzbar.",
+   "Richtig: Die App braucht unterwegs Datenverbindung, Bluetooth bindet Zubehör wie Headset oder Drucker an.",
+   "Falsch: 80 PLUS kennzeichnet den Wirkungsgrad von PC- und Server-Netzteilen, nicht von Smartphones.",
+   "Falsch: Smartphones besitzen keine Laufwerksschächte, ihr Speicher ist fest verbaut."
+  ],
+  "grund": ""
+ },
+ "M03-223": {
+  "blind": "Smartphone-Telefonie/GPS; Tablet-Touchformulare; Notebook-Tastatur mobil; Desktop-fester Arbeitsplatz.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-225": {
+  "blind": "Option 1: beim Kreditkauf kommen Zinsen zu Kaufpreis und Betriebskosten.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Kredit verursacht Zinsen, die zusätzlich zu Anschaffung und Betrieb anfallen.",
+   "Falsch: Ein Kreditgeber finanziert nur den Kauf, Wartungsleistungen schuldet er nicht.",
+   "Falsch: Auch ein Kredit kostet Zinsen, und diese sind Finanzierungskosten des Kaufs.",
+   "Falsch: Das Unternehmen tilgt das Darlehen, also den Kaufpreis, und zahlt zusätzlich Zinsen."
+  ],
+  "grund": ""
+ },
+ "M03-228": {
+  "blind": "Optionen 1,2: Abhängigkeit von Netz/Server, rechenintensive Lasten; Updates und Daten sind zentral.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die Desktops laufen im Rechenzentrum, ohne Netz oder Server erreicht kein Thin Client seine Sitzung.",
+   "Richtig: Thin Clients haben schwache Hardware und die Bildübertragung eignet sich schlecht für Videoschnitt.",
+   "Falsch: Anwendungen werden zentral in den virtuellen Desktops aktualisiert, nicht auf jedem Endgerät.",
+   "Falsch: Die Daten bleiben im Rechenzentrum, das gestohlene Endgerät enthält sie nicht.",
+   "Falsch: Thin Clients nehmen durch ihre sparsame Hardware am Arbeitsplatz weniger Leistung auf als PCs."
+  ],
+  "grund": ""
+ },
+ "M03-229": {
+  "blind": "Desktop-Gehäuse+Monitor; AiO-ein Gehäuse; Thin Client-Sitzungsbild; Tablet-Touch ohne feste Tastatur.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-230": {
+  "blind": "Option 1: Untertitel/Transkription ersetzen das Hören.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Untertitel und Transkription machen das Gesprochene lesbar und gleichen das schlechte Hören aus.",
+   "Falsch: Mehr Bildfläche und Auflösung nützen dem Sehen, übertragen aber keine Sprachinformation.",
+   "Falsch: Größere Tasten erleichtern die Eingabe bei motorischen oder Seh-Einschränkungen, nicht das Hören.",
+   "Falsch: Ein Screenreader wandelt Text in Sprache um und setzt damit gerade auf den eingeschränkten Sinn."
+  ],
+  "grund": ""
+ },
+ "M03-231": {
+  "blind": "optische Signale; Spracheingabe.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-232": {
+  "blind": "Optionen 1,2,3 (Headset laut, Untertitel, optische Hinweise).",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Bei Schwerhörigkeit ist ein Restgehör vorhanden, das eine lautere Wiedergabe am Ohr besser nutzt.",
+   "Richtig: Mitschrift in Echtzeit macht Gesprächsbeiträge in Konferenzen für ihn lesbar.",
+   "Richtig: Ein sichtbares Blinken oder eine Einblendung wird wahrgenommen, ein Signalton leicht überhört.",
+   "Falsch: Die Braillezeile stellt Text ertastbar dar und hilft blinden Menschen, nicht beim Hören.",
+   "Falsch: Eine Vergrößerung des Bildschirms gleicht eine Sehschwäche aus, aber keinen Hörverlust."
+  ],
+  "grund": ""
+ },
+ "M03-301": {
+  "blind": "12 W = 24 V * 0,5 A.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: 6 W wäre die Hälfte, denn 24 V mal 0,5 A ergibt bereits ohne weitere Teilung 12 W.",
+   "Richtig: P = U mal I, also 24 V mal 0,5 A, ergibt eine Leistung von 12 W.",
+   "Falsch: 24 W gälte erst bei 1 A Stromstärke, hier fließen nur 0,5 A.",
+   "Falsch: 48 entsteht aus der Division 24 durch 0,5, für die Leistung wird aber multipliziert."
+  ],
+  "grund": ""
+ },
+ "M03-307": {
+  "blind": "1 Byte = 8 Bit.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Vier Bit bilden ein Nibble, also nur ein halbes Byte.",
+   "Richtig: Ein Byte besteht nach heutiger Festlegung aus acht Bit und hat 256 mögliche Werte.",
+   "Falsch: Sechzehn Bit entsprechen zwei Byte und nicht einem einzelnen.",
+   "Falsch: Zehn Bit fallen etwa bei serieller Übertragung mit Start- und Stoppbit an, ein Byte hat aber acht."
+  ],
+  "grund": ""
+ },
+ "M03-313": {
+  "blind": "1 Beschaffung, 2 Produktion, 3 Absatz, 4 IT, 5 Personal.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-315": {
+  "blind": "Stufe | Verkaufswert | Vorleistungen gesamt | Wertschöpfung (EUR)\n1 | 35.000 | 20.000 | 15.000 (35.000 - 20.000)\n2 | 60.000 | 45.000 (35.000 + 10.000) | 15.000 (60.000 - 45.000)\n3 | 100.000 | 75.000 (60.000 + 15.000) | 25.000 (100.000 - 75.000)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-316": {
+  "blind": "Beschaffung, Produktion, Absatz, IT.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-436": {
+  "blind": "SYN, SYN-ACK, ACK, Datenaustausch.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-483": {
+  "blind": "Alle Geräte verlieren die Verbindung (Switch ist zentraler Punkt).",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Jede Verbindung läuft über den Switch in der Mitte, ohne ihn erreicht kein Gerät ein anderes.",
+   "Falsch: Nur ein PC fällt aus, wenn sein eigenes Kabel oder er selbst defekt ist, nicht der zentrale Switch.",
+   "Falsch: In der Stern-Topologie gibt es keinen Ersatzweg zwischen den Endgeräten am Switch vorbei.",
+   "Falsch: Der Switch verbindet die lokalen Geräte selbst, also bricht auch das LAN und nicht nur ein Internetzugang zusammen."
+  ],
+  "grund": ""
+ },
+ "M03-501": {
+  "blind": "Zeile 2: HTTPS nutzt Port 443, nicht 80.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-562": {
+  "blind": "1 Switch, 2 Client-PC (Monitor), 3 Server (Turm mit Einschüben), 4 Drucker.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-623": {
+  "blind": "AHCI SATA; PCIe NVMe; 600 MB/s SATA; 65535 Queues NVMe; 2,5 Zoll SATA; 7000 MB/s NVMe.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-626": {
+  "blind": "300+200=500 W > 450 W: Optionen 1,2,3.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Bedarf von 500 W übersteigt die 450 W Nennleistung, sodass der Überlastschutz abschalten kann.",
+   "Richtig: Bei Lastspitzen kann das überforderte Netzteil die Spannung nicht halten und das System stürzt ab.",
+   "Richtig: Dauerbetrieb am oder über dem Limit erhitzt die Bauteile und lässt sie schneller altern.",
+   "Falsch: Die Karte halbiert ihre Leistungsaufnahme nicht selbst, nur weil das Netzteil zu klein ist.",
+   "Falsch: Mehr Aufnahme aus der Steckdose hebt nicht die Ausgangsleistung, die das Netzteil bereitstellen kann."
+  ],
+  "grund": ""
+ },
+ "M03-631": {
+  "blind": "1 wahr: M.2 ist nur der Formfaktor/Steckplatz; SSDs darin nutzen je nach Modell SATA oder NVMe (PCIe).\n2 falsch: DDR5 und DDR4 sind durch andere Kerbenposition und Elektrik inkompatibel; das Modul passt nicht.\n3 wahr: VRAM sitzt auf der (dedizierten) Grafikkarte und hält Geometrie-, Textur- und Bilddaten.\n4 wahr: Die Datenrate je Lane verdoppelt sich etwa je Generation (3.0 ca. 1 GB/s, 4.0 ca. 2 GB/s).\n5 falsch: Ein Programm, das nur einen Kern nutzt, profitiert nicht von zusätzlichen Kernen.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-632": {
+  "blind": "Option 1: Komponente, die zuerst an die Grenze kommt.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die zuerst ausgelastete Komponente begrenzt die Gesamtleistung, auch wenn andere noch Reserven haben.",
+   "Falsch: Der Anschaffungspreis sagt nichts darüber aus, welche Komponente gerade ausgelastet ist.",
+   "Falsch: Eine hohe Taktfrequenz zieht andere Bauteile nicht mit; maßgeblich ist, welches Teil an der Grenze läuft.",
+   "Falsch: Engpässe entstehen auch innerhalb des PCs, etwa bei Arbeitsspeicher oder Datenträger."
+  ],
+  "grund": ""
+ },
+ "M03-708": {
+  "blind": "Optionen 1,2,4,6.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: So blickt man leicht nach unten und hält den Nacken entspannt.",
+   "Richtig: In etwa 50 bis 70 cm Abstand lässt sich Text ohne Vorbeugen und ohne starke Augenbelastung lesen.",
+   "Falsch: Ein Fenster hinter dem Monitor blendet die Augen, der Bildschirm gehört seitlich zur Fensterfront.",
+   "Richtig: Etwa rechte Winkel an Ellenbogen und Knien entlasten Muskeln und Gelenke.",
+   "Falsch: Ein starrer Stuhl passt nicht zu unterschiedlichen Körpermaßen und erzwingt ungünstige Haltungen.",
+   "Richtig: Wechselnde Sitzpositionen verteilen die Belastung und beugen Verspannungen vor."
+  ],
+  "grund": ""
+ },
+ "M03-710": {
+  "blind": "Option 1: Grundgebühr Standleitung.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die Grundgebühr fällt jeden Monat unabhängig von der übertragenen Datenmenge an.",
+   "Falsch: Die Druckkosten steigen mit jeder Seite und sind deshalb mengenabhängig, also variabel.",
+   "Falsch: Die Abrechnung nach belegten Gigabyte lässt die Gebühr mit der Nutzung schwanken.",
+   "Falsch: Nach Aufwand abgerechnete Stunden ändern sich mit der Inanspruchnahme und sind variabel."
+  ],
+  "grund": ""
+ },
+ "M03-711": {
+  "blind": "Optionen 1,2,4.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Tonerverbrauch wächst mit der Zahl gedruckter Seiten und ändert damit die Kosten.",
+   "Richtig: Die Rechnung richtet sich nach den belegten Gigabyte und damit nach der Nutzung.",
+   "Falsch: Die Jahresmiete bleibt gleich, egal wie stark die Server ausgelastet sind, sie ist fix.",
+   "Richtig: Die Zahl der abgerechneten Stunden hängt davon ab, wie viel Support gebraucht wird.",
+   "Falsch: Eine feste Monatspauschale ändert sich nicht mit dem tatsächlichen Aufwand und ist fix."
+  ],
+  "grund": ""
+ },
+ "M03-712": {
+  "blind": "Option 1: hohe Fix/niedrige variable Kosten lohnen erst ab Menge.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die höheren Fixkosten werden erst bei genügend großer Menge durch die niedrigeren Stückkosten aufgewogen.",
+   "Falsch: Variable Kosten zählen voll zu den Gesamtkosten und können den Vergleich bei hoher Nutzung entscheiden.",
+   "Falsch: Die Einteilung in fix und variabel legt keinen eigenen Steuersatz fest und ist eine Frage der Mengenabhängigkeit.",
+   "Falsch: Fixkosten fallen auch wiederkehrend an und gehören in jede Gesamtkostenrechnung."
+  ],
+  "grund": ""
+ },
+ "M03-713": {
+  "blind": "Option 1: Kosten nach Nutzung.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Beim Pay-per-Use wird eine gemessene Nutzungsgröße wie Rechenzeit oder Anzahl abgerechnet.",
+   "Falsch: Eine einmalige Zahlung mit dauerhaftem Nutzungsrecht ist der Lizenzkauf.",
+   "Falsch: Ein fester Monatsbetrag ohne Mengenbezug ist eine Flatrate bzw. ein Abonnement.",
+   "Falsch: Frei einsehbarer und änderbarer Quelltext kennzeichnet Open-Source-Software, kein Abrechnungsmodell."
+  ],
+  "grund": ""
+ },
+ "M03-714": {
+  "blind": "Optionen 1,2,4.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Weil nach Verbrauch abgerechnet wird, ändert sich der Betrag mit dem Umfang der Nutzung.",
+   "Richtig: Es muss nichts Teures vorab gekauft werden, bezahlt wird erst mit der Nutzung.",
+   "Falsch: Ein vorab feststehender Betrag passt zum Abo, hier ergibt er sich erst aus der Messung.",
+   "Richtig: Summieren sich die Nutzungsentgelte über lange Zeit, kann der Kauf günstiger sein.",
+   "Falsch: Pay-per-Use läuft typischerweise beim Cloud-Anbieter und verlangt keine eigene Hardware."
+  ],
+  "grund": ""
+ },
+ "M03-716": {
+  "blind": "Option 1: Wertzuwachs gegenüber Vorleistungen.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Wertschöpfung ist die Gesamtleistung abzüglich der von außen bezogenen Vorleistungen.",
+   "Falsch: Der Umsatz enthält noch die Vorleistungen und ist deshalb größer als die eigene Wertschöpfung.",
+   "Falsch: Investitionsausgaben für Anlagen messen nicht, welchen Wert das Unternehmen selbst hinzufügt.",
+   "Falsch: Der Gewinn nach Steuern ist nur ein Teil, die Wertschöpfung umfasst auch Löhne und Zinsen."
+  ],
+  "grund": ""
+ },
+ "M03-720": {
+  "blind": "Option 1: KiB 1024 Byte, kB 1000 Byte.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Ki ist der IEC-Präfix für 2 hoch 10, k der SI-Präfix für 10 hoch 3.",
+   "Falsch: Die Werte sind vertauscht, denn das i in Ki steht für die binäre Zählung mit 1.024.",
+   "Falsch: Nur KiB hat 1.024 Byte, kB sind nach SI genau 1.000 Byte.",
+   "Falsch: Das große B steht für Byte, eine Angabe in Bit würde mit kleinem b oder bit geschrieben."
+  ],
+  "grund": ""
+ },
+ "M03-724": {
+  "blind": "Ki 2^10, Mi 2^20, Gi 2^30, Ti 2^40, k 10^3.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-728": {
+  "blind": "Option 1: Gbit 10^9, Gibit 2^30 = 1,073741824 Mrd.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Giga ist dezimal mit 10 hoch 9, Gibi binär mit 2 hoch 30, rund 7,4 % mehr.",
+   "Falsch: Die Zuordnung ist vertauscht, das i kennzeichnet den binären Präfix Gibi.",
+   "Falsch: Gibit ist um 73.741.824 Bit größer, die Werte sind also nicht gleich.",
+   "Falsch: Beide Einheiten nennen ausdrücklich bit, eine Byte-Angabe wäre GB oder GiB."
+  ],
+  "grund": ""
+ },
+ "M03-789": {
+  "blind": "Option 1: Broadcast-Sturm, Frames ohne TTL.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Ohne STP bleibt die Schleife offen und Broadcasts werden mangels TTL unbegrenzt weitergeleitet.",
+   "Falsch: Ein zweites Kabel ändert nicht, wie viel die Endgeräte selbst senden.",
+   "Falsch: Switches arbeiten auf Schicht 2 und verteilen keine IP-Adressen an Geräte.",
+   "Falsch: Switch-Ports arbeiten im Vollduplex, sodass das Zusatzkabel keine Kollisionen auslöst."
+  ],
+  "grund": ""
+ },
+ "M03-792": {
+  "blind": "Option 1: USV-Software zum geordneten Herunterfahren.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Ohne Agent reagiert kein Server auf die Meldung der USV und fährt nicht geordnet herunter.",
+   "Falsch: Mehr Kapazität verlängert nur die Laufzeit, am Ende bleibt der harte Ausfall.",
+   "Falsch: Ein Überspannungsschutz fängt Spannungsspitzen ab, steuert aber kein Herunterfahren.",
+   "Falsch: Getrennte USVs ändern nichts, solange die Server das Ende des Akkus nicht erfahren."
+  ],
+  "grund": ""
+ },
+ "M03-795": {
+  "blind": "LACP; Verkehr läuft über verbleibende Leitung weiter.",
+  "stimmt": true,
+  "grund": ""
+ }
+}
