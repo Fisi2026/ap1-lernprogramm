@@ -1840,7 +1840,8 @@
         "9000",
         "DIN ISO 9000",
         "EN ISO 9000",
-        "DIN EN ISO 9000:2015"
+        "DIN EN ISO 9000:2015",
+        "ISO-9000"
       ],
       [
         "ISO 9001",
@@ -1848,14 +1849,21 @@
         "DIN EN ISO 9001",
         "9001",
         "DIN ISO 9001",
-        "EN ISO 9001"
+        "EN ISO 9001",
+        "ISO-9001"
       ],
       [
         "KVP",
         "kvp",
         "Kontinuierlicher Verbesserungsprozess",
         "kontinuierlicher Verbesserungsprozess",
-        "KVP-Prozess"
+        "KVP-Prozess",
+        "CIP",
+        "Continual Improvement Process",
+        "Continuous Improvement Process",
+        "KVP (Kaizen)",
+        "ständiger Verbesserungsprozess",
+        "kontinuierliche Verbesserung"
       ]
     ],
     "erklaerungKurz": "ISO 9000 = Grundlagen und Begriffe, ISO 9001 = zertifizierbare Anforderungen, KVP = laufende kleine Verbesserungen.",

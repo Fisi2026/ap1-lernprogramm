@@ -1731,3 +1731,121 @@ M02-305	berichtigt	Z401: blind gelöst, Rechenweg stimmt; „unwichtig“ und bl
 M02-314	berichtigt	Z401: blind gelöst; „Distributor verkauft an Endkunden“ bekommt keinen Punkt mehr für den Kundenkreis
 M02-750	berichtigt	Z401: blind gelöst, vier Botschaften stimmen; die Frage verlangt jetzt die Zusage, für die es einen Punkt gab
 M02-901	berichtigt	Z401: blind übersetzt, alle vier Aussagen stimmen; „erst nach 30 Tagen“, „höchstens 8 Stunden“ und „in den Hausmüll“ zählen nicht mehr
+M01-955	berichtigt	Z420: Wer den Gesamtpuffer Schlupf nennt oder von spätestem und frühestem Startpunkt spricht, verliert ohne Grund ein Drittel.
+M02-207	berichtigt	Z420: Für die erste Lücke ist Inhaltsübersicht genauso richtig wie Agenda und wird bisher nicht gezählt.
+M03-922	bestaetigt	Z420: 18.880 € ist centgenau, deshalb darf 18.880,01 € nicht voll zählen.
+M03-923	berichtigt	Z420: 10 W durch 24 V sind 0,4167 A, ein abgeschnittenes 0,41 darf nicht voll zählen.
+M03-924	berichtigt	Z420: 1.260 kWh mal 0,36 € hat keinen Rundungsspielraum um die 453,60 €.
+M03-945	berichtigt	Z420: Der Unterschied von genau 0,30 € je Auswertung darf nicht als 0,29 € durchgehen.
+M03-946	bestaetigt	Z420: 1.250.000 minus 700.000 ergibt glatt 550.000 € ohne Rundungsbedarf.
+M03-947	berichtigt	Z420: Bei 750 GB ist 698,50 GiB eine falsche Rundung und bekommt trotzdem volle Punkte.
+M03-948	berichtigt	Z420: Die auf eine Nachkommastelle verlangten 5.587,9 GiB lassen sich bisher auch mit 5.588 GiB erfüllen.
+M03-949	bestaetigt	Z420: 640 MB sind exakt 5.120 Mbit, 5.120,01 ist keine gültige Antwort.
+M03-954	bestaetigt	Z420: 3.600.000.000 Bit durch 40.000.000 Bit/s sind genau 90 s.
+M03-955	bestaetigt	Z420: 2.160.000 Byte durch 1.000 sind glatt 2.160 KB.
+M03-956	berichtigt	Z420: Die verlangten zwei Nachkommastellen ergeben 4,28 €, nicht 4,27 oder 4,29 €.
+M03-957	bestaetigt	Z420: 6 GiB ergeben über dreimal 1024 und einmal 8 genau 51.539.607.552 Bit.
+M04-938	bestaetigt	Z420: Sechs Plätze mal 3 h mal 85 € sind centgenau 1.530 €.
+M04-939	bestaetigt	Z420: 78.000 € Kosten minus 64.000 € Budget sind genau 14.000 € Einsparung.
+M04-992	berichtigt	Z420: Wer 00-1B-44-11-3A-B7 unverändert abtippt, erfüllt die verlangte Doppelpunkt-Schreibweise nicht und erhält dennoch den Punkt.
+M04-995	bestaetigt	Z420: Für DNS bei 172.16.8.1/22 ist „UDP 53“ fachlich sogar genauer als nur 53.
+M07-104	bestaetigt	Z420: 8 Werktage zu je 60 € ergeben genau 480 €, weit unter dem Deckel von 1.000 €.
+M07-981	bestaetigt	Z421: 3600 € auf 24000 € Soll sind 15 %; der Istkosten-Bezug (13,04 %) bekommt nur 0,33.
+M07-982	berichtigt	Z421: Bei exakt 43200 min mal 0,003 gibt es keine Rundung, trotzdem gelten 129,5 und 129,7.
+M07-983	bestaetigt	Z421: 12 Mehrstunden zu 127,50 € sind 1530 €, die Gesamtsumme 4930 €; Lösung, Folgefehlerwertung und der Vergleichswert 6630 € stimmen.
+M03-311	berichtigt	Z421: Die vierte Lücke zu den unterstützenden Prozessen lehnt den Lehrbuchausdruck Querschnittsfunktionen ab.
+M04-911	berichtigt	Z421: In einer Windows-Konsole gibt es dig nicht, die dritte Aufgabe wertet es trotzdem als richtig.
+M04-915	berichtigt	Z421: Für start.sh und pwd scheitern ./start.sh, pwd -P und ein Pfad in Anführungszeichen.
+M04-916	berichtigt	Z421: Beim Beenden von PID 4321 wird kill -s TERM als falsch gewertet, obwohl es SIGTERM sendet.
+M04-922	berichtigt	Z421: Wer bei der Bedingungssteuerung Fallunterscheidung schreibt, verliert den Punkt.
+M04-988	bestaetigt	Z421: Die Abfrage auf Raum R12 mit Tabellenalias g bekommt 0 Punkte.
+M05-113	berichtigt	Z421: Kaizen-Prozess: CIP, die englische Entsprechung von KVP, wird abgelehnt.
+M05-952	berichtigt	Z421: In der PDCA-Frage fallen Planung und Kontrollieren als Phasennamen durch.
+M06-028	berichtigt	Z421: Vier Platten zu 2 TB ergeben 6 TB (RAID 5) und 4 TB (RAID 10), die üblichen Zahlenformen zählen.
+M06-060	berichtigt	Z421: Die gängige Form 'Intrusion Detection System (IDS)' bringt beim Melde-System keinen Punkt.
+M06-551	berichtigt	Z421: 12 TB, 8 TB und 2 Ausfälle bei vier 4-TB-Platten sind richtig und werden in Zahl und Wort angenommen.
+M07-224	berichtigt	Z421: Die Abnahme per unterschriebenem Protokoll heißt förmliche Abnahme und wird abgelehnt.
+M07-404	bestaetigt	Z421: Nur Rohstahlbestellungen bedeuten Artvollmacht, Schreibweisen mit und ohne Handlungs- werden angenommen.
+M07-418	berichtigt	Z421: Für das Organigramm wird das Synonym Organisationsdiagramm nicht angenommen.
+M07-932	berichtigt	Z421: Bei der prozentualen Betriebsbereitschaft gilt Systemverfügbarkeit als falsch.
+M08-323	bestaetigt	Z421: Ist-, Kann- und Formkaufmann sind nach §§ 1, 2, 6 HGB eindeutig und in üblichen Schreibweisen akzeptiert.
+M08-351	berichtigt	Z421: Die Lücke am Satzanfang lehnt 'Die Aufgabenanalyse' mit Artikel ab.
+M01-001	bestaetigt	Z442: Projektdefinition nach DIN 69901 (Einmaligkeit, Begrenzung) gegen die drei Gegenoptionen geprüft, Option 2 ist einzig haltbar.
+M01-002	bestaetigt	Z442: Netzplan aus der SVG nachgerechnet: A-C-D-E = 10 Tage, B hat 1 Tag Puffer, die Fehlwege 9 und 12 Tage stimmen.
+M01-003	bestaetigt	Z442: Lücken SAZ und kritischer Weg bestätigt; mit FAZ als Subtrahend passt von den vier Zeitpunkten nur SAZ.
+M01-006	bestaetigt	Z442: Vier Tuckman-Paare plus Ablenker Adjourning geprüft; die Jahreszahlen 1965 und 1977 stimmen.
+M01-015	bestaetigt	Z442: Prioritätsmatrix aus Dringlichkeit und Auswirkung geprüft, höchste Priorität ist in allen drei Lücken eindeutig.
+M01-053	bestaetigt	Z442: Vier Störungen geprüft: Kennwortsperre 1st, fünf von 60 Laufwerken 2nd, Update-Absturz 3rd, SLA-Verstoß Vertragsthema.
+M01-054	bestaetigt	Z442: Wege 16 Tage über C gegen 14 über B nachgerechnet, Verzögerung von C um 3 Tage ergibt 19 Tage.
+M01-101	bestaetigt	Z442: Vor- und Rückwärtsrechnung bestätigt: Dauer 14, SEZ(C)=7, SAZ(C)=5, FAZ(C)=4, GP=1.
+M01-108	bestaetigt	Z442: Fünf Risikobeispiele zugeordnet; der Hotspot-Notfallplan ohne Vorsorge ist Akzeptieren, der Zweitlieferant Vermindern.
+M01-112	bestaetigt	Z442: Eskalation beim Connection timeout geprüft: L2 mit Log- und Verbindungsanalyse vor L3 ist einzig vertretbar.
+M01-116	berichtigt	Z442: Freier Puffer 11−8=3 Tage nachgerechnet; die Werte 0, 8 und 11 sind klare Fehlwege.
+M01-118	berichtigt	Z442: Weggang des einzigen Cloud-Admins als organisatorisches Risiko geprüft, ROI 25 % stützt die Wirtschaftlichkeit.
+M01-120	bestaetigt	Z442: Matrix Mittel/Niedrig zu Priorität Niedrig geprüft, der Ersatzdrucker schließt 'Hoch' aus.
+M01-201	bestaetigt	Z442: 99 % Verfügbarkeit als 87,6 h Ausfall von 8760 h nachgerechnet, nur Option 2 hat Datum und Messung.
+M01-202	bestaetigt	Z442: Fünf SMART-Leitfragen zugeordnet; der Ablenker zur verantwortlichen Person passt zu keinem Buchstaben dieser Variante.
+M01-203	bestaetigt	Z442: Streit um Verantwortlichkeiten in Woche 2 eindeutig Storming, die drei anderen Phasen passen nicht.
+M01-205	bestaetigt	Z442: PSP ohne zeitliche Reihenfolge geprüft; Budget und Owner lassen sich je Arbeitspaket am PSP vermerken.
+M01-210	bestaetigt	Z442: Sechs Aussagen zum 360°-Feedback geprüft, die ersten drei sind fachlich richtig, die anderen klar falsch.
+M01-212	bestaetigt	Z442: Täglicher Dienstneustart als Workaround geprüft, die Ursache bleibt offen.
+M01-215	bestaetigt	Z442: Arbeitspaket-Merkmale Ergebnis, Verantwortung, Aufwand geprüft; Reihenfolge gehört in den Netzplan.
+M01-216	bestaetigt	Z442: Kritische Kette A-B-D gegen C mit 3 Tagen Puffer geprüft; nur das Verkürzen von B wirkt auf die 2 Tage Rückstand.
+M01-217	bestaetigt	Z442: Drei Lücken zu Parallelisieren, Personalaufstockung und Umfangskürzung geprüft, je eine Option passt.
+M01-400	bestaetigt	Z442: Sechs Merkmale am Fall mit 60 Arbeitsplätzen geprüft, nur die projektspezifische Organisation fehlt.
+M01-401	berichtigt	Z442: Sechs Merkmalsaussagen gegen die DIN-69901-Definition geprüft; die Komplexitäts-Option widerspricht dem Fragebezug auf die Norm.
+M01-402	bestaetigt	Z442: SMART-Optionen geprüft: vier richtig, 'Subjektiv' und 'Vereinfacht' falsch, T fehlt bewusst.
+M01-403	berichtigt	Z442: Zusatzwunsch Telefonanlage gegen Zielvorgabe und Ressourcen geprüft, Option 1 ist einzig haltbar.
+M01-431	bestaetigt	Z442: Fünf Wasserfallphasen in Reihenfolge Analyse bis Betrieb bestätigt; Prozessgruppen im Merke-Satz sind die PMBOK-Gruppen.
+M01-433	bestaetigt	Z442: Reihenfolge Vorwärts, Rückwärts, Puffer, kritischer Pfad ist durch die Datenabhängigkeiten eindeutig.
+M01-461	bestaetigt	Z442: Dropdown einmalig, zeitlich begrenzte, eindeutig geprüft, je Lücke nur eine passende Wahl.
+M01-471	bestaetigt	Z442: Wege A-B-D 12 Tage und A-C-D 9 Tage nachgerechnet, Zone C deckt sich mit dem Rechteck.
+M01-481	bestaetigt	Z442: Balkenbreite 175 px bei 17,5 px je Tag ergibt 10 Tage (Tag 6 bis 15), alle Distraktortexte stimmen mit den Balken.
+M01-482	bestaetigt	Z442: Switch-Balken aus x=315 und Breite 87,5 nachgerechnet: Tage 11 bis 15; die genannten Überlappungen stimmen.
+M01-504	berichtigt	Z442: Vorwärtsrechnung 4, 10, 13 nachgerechnet; die 13 in Zeile 4 nimmt die Korrektur der 14 vorweg.
+M01-505	bestaetigt	Z442: Bausteine FAZ, Dauer, SAZ und 0 eingesetzt; die Ablenker FEZ und 1 passen in keine Lücke.
+M01-506	bestaetigt	Z442: Verzögerung von 2 Tagen auf dem kritischen Pfad geprüft, Parallelisieren oder Verkürzen ist die einzige wirksame Wahl.
+M01-508	bestaetigt	Z442: GP=fp+x und FP=fp an Grenzen (2,3,1,1) mit GP 2 und (8,7,4,4) mit GP 8 nachgerechnet.
+M01-509	bestaetigt	Z442: Alle Belegungen durchgerechnet: Rest liegt zwischen 540 und 23460 EUR, Zuschlag bleibt ganzzahlig.
+M01-520	bestaetigt	Z442: Fünf Zeilen gegen SMART geprüft, nur der offene Endtermin in Zeile 4 verletzt das T.
+M01-551	bestaetigt	Z442: Vier Stakeholder nach Macht und Interesse zugeordnet, Betriebsratsrecht nach § 87 Abs. 1 Nr. 6 BetrVG passt.
+M02-111	bestaetigt	Z444: Gbps als Gigabit statt Gigabyte, ms als Millisekunde und 5 years als fünf Jahre geprüft; nur Option 2 stimmt.
+M02-200	berichtigt	Z444: 60.000 Euro gegen 12.000 Euro IT-Budget bei 35 Beschäftigten geprüft: Faktor 5, nur Option 1 trägt Urteil und Begründung.
+M02-203	bestaetigt	Z444: Fünf Aussagen zur Kundenanfrage geprüft; Schnelligkeit, Verzicht auf Jargon und Nutzenerklärung sind die drei richtigen.
+M02-206	bestaetigt	Z444: Sechs Schritte von der Anfrage bis zum Versand des CRM-Angebots sind zwingend geordnet; § 147 BGB ohne Bindefrist stimmt.
+M02-210	bestaetigt	Z444: Buying Center, Ausschlussgruppe und die Einordnung von Alter/Einkommen als demografisch geprüft; drei von sechs sind richtig.
+M02-211	bestaetigt	Z444: Bezugspreis, Lieferzeit in Arbeitstagen und Fünfjahres-TCO als messbar geprüft, Hotline, Ruf und Eindruck als qualitativ.
+M02-302	bestaetigt	Z444: Effektivzins nachgerechnet: 2/98 × 360/40 = 18,37 %, also über 7 % Kredit; auch die 11,4 Prozentpunkte stimmen.
+M02-303	bestaetigt	Z444: Die Stufen Listenpreis, Zieleinkaufspreis, Bareinkaufspreis bis Bezugspreis geprüft; je Lücke passt genau eine Auswahl.
+M02-304	bestaetigt	Z444: Kippen von 7,2 zu 7,3 bei Preisgewicht 30 auf 35 % geprüft; die Deutung 'nicht robust' ist eindeutig.
+M02-306	berichtigt	Z444: 300 Beratungen gegen Zehntausende Nachfrager ergeben ein Polypol; Monopson-Definition ebenfalls geprüft.
+M02-308	bestaetigt	Z444: Die Antwort mit Rückfragen nach Fehlermeldung und Beginn gegen alle vier Ebenen geprüft; nur die Sachebene passt.
+M02-500	bestaetigt	Z444: A und B über alle Belegungen geprüft: B gewinnt stets (min. 6,8 gegen max. 6,4), Grenzfall Vorsprung ungewichtet 0 bleibt wahr.
+M02-501	bestaetigt	Z444: Alle Belegungen für r, k, z gerechnet: Vorteil bleibt positiv (80,80 bis 472,10 EUR), Jahreszins-Irrtum immer größer als Skonto.
+M02-503	bestaetigt	Z444: Alle Kombinationen gerechnet: A liegt 1,06 bis 32,06 EUR je Stück unter B, Rundung ohne Halbcent-Fälle.
+M02-535	berichtigt	Z444: 7,15 und 7,60 nachgerechnet, Vorsprung 0,45 stimmt; der Zusatz (B - A) nimmt aber den Gewinner vorweg.
+M02-942	bestaetigt	Z444: 4.000 EUR mit 25 % Zuschlag und 19 % USt zu 5.950 EUR nachgerechnet, auch der 44-%-Irrtum mit 5.760 EUR stimmt.
+M02-943	bestaetigt	Z444: Gewichtete Punkte 12, 12, 10, 4 und Summen 10 und 38 nachgerechnet; der Irrtumswert 16 stimmt.
+M02-944	bestaetigt	Z444: 2,40 + 1,50 + 1,80 + 1,75 = 7,45 nachgerechnet; die ungewichtete Summe 30 aus der Erklärung stimmt.
+M02-951	bestaetigt	Z444: Zeiten 22:00, 21:00 und 2:00 Uhr samt Freitags-Backup gegen den englischen Text geprüft; drei Aussagen richtig.
+M02-952	bestaetigt	Z444: Klausel mit 'without written consent' gegen vier Optionen geprüft; nur die Weitergabe ohne Genehmigung ist verboten.
+M02-953	bestaetigt	Z444: Messfenster Montag bis Freitag 6 bis 18 Uhr bei 99,9 % je Kalendermonat geprüft; nur Option 1 passt.
+M02-954	bestaetigt	Z444: Changelog 3.2.1 gegen sechs Aussagen geprüft; vier stimmen, Report-Export und Logging sind eindeutig falsch.
+M02-955	bestaetigt	Z444: Reihenfolge Neustart mit 30 Sekunden, Firmware, erst dann Level 3 gegen den Tickettext geprüft.
+M02-956	berichtigt	Z444: 2.000 Einheiten, 2,5 kW, 24 Monate und vier Wochen geprüft; Lösung stimmt, die Vokabel Throughput ist zu eng erklärt.
+M02-957	bestaetigt	Z444: Phishing-Mail mit 'Do NOT open attachments' gegen vier Handlungen geprüft; nur Option 1 ist untersagt.
+M02-962	bestaetigt	Z444: Netztrennung, fünf Minuten Entladung, 10 cm rundum und die Stufen WARNING/CAUTION/NOTICE geprüft.
+M02-963	berichtigt	Z444: Zehnjahresfrist, acht Jahre für Buchungsbelege und Art. 28 stimmen; der Satz zum Löschrecht ist verkehrt.
+M03-036	bestaetigt	Z444: Teilvermaschung gegen Stern, Bus und Baum bei fünfstelligen Stillstandskosten geprüft; nur sie vermeidet den Single Point of Failure.
+M03-039	bestaetigt	Z444: Sechs Aussagen zum Stern geprüft, darunter Kabelmenge gegenüber Bus und Ausfall des zentralen Switches.
+M03-040	bestaetigt	Z444: Per Funk verbundene Zugangspunkte als Mesh geprüft; Bus, Ring und Baum lassen sich nicht vertreten.
+M03-047	bestaetigt	Z444: Sechs Aussagen zu Switch, Router, Hub und Standardgateway geprüft; MAC-Lernen, Netzkopplung und Broadcastgrenze stimmen.
+M03-050	berichtigt	Z444: 480.000 Mbit, 4.800 s und 1.920 s bzw. 1,33 h und 0,53 h nachgerechnet; alle Tabellenwerte stimmen.
+M03-051	bestaetigt	Z444: Name geht nicht, IP geht: DNS auf Schicht 7 gegen Schicht 3 geprüft, Zone und Koordinaten y=26 passen.
+M03-053	berichtigt	Z444: Kapselung Ethernet, IP, TCP, HTTPS an den Rahmen 1 bis 4 geprüft; der Kurzsatz zu UDP und ARP ist überzogen.
+M03-054	bestaetigt	Z444: Vier CAD-Symptome den Bauteilen NVMe-SSD, RAM, Grafikkarte und Prozessor zugeordnet; SVG-Nummern passen.
+M03-055	bestaetigt	Z444: 18.000 + 4.800 = 22.800 EUR gegen 28.800 EUR Miete nachgerechnet, Differenz 6.000 und Irrtumswert 19.200 stimmen.
+M03-056	bestaetigt	Z444: SVG-Längen 45, 120 und 30 m ausgewertet; nur die 120 m zum Lager verletzen die 100-m-Grenze.
+M03-066	bestaetigt	Z444: 15 übrige PCs plus eth1 empfangen den ARP-Broadcast, die 12 Geräte hinter eth2 nicht; Zahlen geprüft.
+M03-079	bestaetigt	Z444: Routerausfall mit 24-Stunden-Lease geprüft: interner Verkehr läuft, Internet fehlt, neue Geräte erhalten 169.254.
+M03-080	bestaetigt	Z444: 35 m, zwei Wände, 25 Notebooks und Roaming gegen vier Maßnahmen geprüft; nur mehrere APs mit gleicher SSID erfüllen alles.

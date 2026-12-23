@@ -1823,12 +1823,14 @@
       [
         "6",
         "6 TB",
-        "6,0"
+        "6,0",
+        "sechs"
       ],
       [
         "4",
         "4 TB",
-        "4,0"
+        "4,0",
+        "vier"
       ]
     ],
     "erklaerungKurz": "RAID 5: (n − 1) × Kapazität = 3 × 2 TB = 6 TB. RAID 10: die Hälfte des Rohspeichers = 8 TB ÷ 2 = 4 TB.",
@@ -3075,12 +3077,21 @@
       [
         "IDS",
         "Intrusion Detection System",
-        "ids"
+        "ids",
+        "Intrusion Detection System (IDS)",
+        "IDS (Intrusion Detection System)",
+        "Intrusion Detection",
+        "NIDS"
       ],
       [
         "IPS",
         "Intrusion Prevention System",
-        "ips"
+        "ips",
+        "Intrusion Prevention System (IPS)",
+        "IPS (Intrusion Prevention System)",
+        "Intrusion Prevention",
+        "Intrusion Protection System",
+        "NIPS"
       ]
     ],
     "erklaerungKurz": "IDS = Intrusion Detection System (erkennen und melden). IPS = Intrusion Prevention System (erkennen und blockieren).",

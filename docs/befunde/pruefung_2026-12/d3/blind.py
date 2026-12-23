@@ -4,7 +4,7 @@ F=json.load(open(src))
 F=F.get('fragen',F)
 random.seed(7)
 def blind(q):
-    b={k:q[k] for k in ('typ','modul','thema','pruefungsteil','schwierigkeit','frage','optionen','bild','svg','einheit','tabelle','material','code') if k in q}
+    b={k:q[k] for k in ('typ','modul','thema','pruefungsteil','schwierigkeit','frage','optionen','bild','svg','einheit','tabelle','material','code','vorgabe','sprache','quadranten','xAchse','yAchse','geruest','bausteine','labels','kopf','variablen','extra_info') if k in q}
     t=q['typ']
     if t=='zuordnung':
         b['links']=[p[0] for p in q['paare']]; r=sorted({p[1] for p in q['paare']}); random.shuffle(r); b['rechts']=r
@@ -15,6 +15,26 @@ def blind(q):
         b['spalten']=q['spalten']; b['zeilen']=[[{k:c[k] for k in ('fest','id','art','optionen','punkte') if k in c} for c in z] for z in q['zeilen']]
     if t=='rechenweg': b['felder']=[{k:c[k] for k in ('id','name','punkte') if k in c} for c in q.get('zwischen',[])+[q['ergebnis']]]
     if t in('erklaeren','freitext') and (q.get('punkteliste') or {}).get('nennungen'): b['antwortfelder']=q['punkteliste']['nennungen']
+    if t=='bild':
+        b['unterTyp']=q.get('unterTyp')
+        if q.get('luecken'): b['luecken']=[l['optionen'] if isinstance(l,dict) else 'frei' for l in q['luecken']]
+        if q.get('paare'): b['links']=[p[0] for p in q['paare']]; b['rechts']=sorted(p[1] for p in q['paare'])
+    if t=='zuordnung' and q.get('extra'): b['rechts']=sorted(b['rechts']+q['extra'])
+    if t=='reihenfolge': r=[x if isinstance(x,str) else {k:v for k,v in x.items() if k=='text'} for x in q['schritte']]; random.shuffle(r); b['schritte_gemischt']=r
+    if t=='hotspot': b['zonen']=[z['label'] for z in q['zonen']]
+    if t=='fehlersuche': b['zeilen']=q['zeilen']
+    if t in('baukasten','beschriftung'): b['stellen']=[z.get('nr') for z in q['ziele']]
+    for k in('labels','bausteine'):
+        if k in b: b[k]=sorted(b[k])
+    if t=='szenario2':
+        for k in('schritt1','schritt2'): b[k]={'frage':q[k]['frage'],'optionen':q[k]['optionen']}
+    if t=='rechenassistent': b['schritte']=[{'text':x.get('text'),'einheit':x.get('einheit')} for x in q['schritte']]
+    if t=='matrix': b['elemente']=[x['text'] for x in q['elemente']]
+    if t=='mtf': b['aussagen']=[x['text'] for x in q['aussagen']]
+    if t=='trace': b['spalten']=q['spalten']; b['zeilen_anzahl']=len(q['zeilen'])
+    if t=='diagramm': b['palette']=q.get('palette')
+    if t=='kreuztabelle': b['zu_melden']='Zeilen/Spalten siehe voll_N nach dem Loesen'
+    if t=='kalkulation': b['zeilen']=[[c.get('v','?') for c in z] for z in q['zeilen']]
     if (q.get('punkteliste')): b['punkte_gesamt']='siehe Fragetext'
     return b
 K=list(F); 

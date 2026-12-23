@@ -5818,22 +5818,28 @@
       [
         "ausdrückliche",
         "ausdrueckliche",
-        "ausdrücklich"
+        "ausdrücklich",
+        "förmliche",
+        "förmlich",
+        "formelle",
+        "explizite"
       ],
       [
         "konkludente",
         "stillschweigende",
         "konkludent",
         "schlüssige",
-        "schlüssig"
+        "schlüssig",
+        "implizite"
       ],
       [
         "fiktive",
-        "fiktiv"
+        "fiktiv",
+        "fingierte"
       ]
     ],
     "erklaerungKurz": "Ausdrücklich = Erklärung durch Unterschrift, konkludent = schlüssiges Verhalten, fiktiv = Fristablauf ohne Mängelrüge (§ 640 Abs. 2 BGB).",
-    "erklaerungLang": "§ 640 BGB kennt drei Wege zur Abnahme, und alle drei lösen dieselben Rechtsfolgen aus.\n• Ausdrücklich: Der Auftraggeber erklärt die Billigung, üblicherweise mit der Unterschrift unter das Abnahmeprotokoll.\n• Konkludent, also stillschweigend: Er verhält sich schlüssig – er nimmt die Leistung in Betrieb, arbeitet damit und rügt nichts.\n• Fiktiv: Der Auftragnehmer setzt eine angemessene Frist zur Abnahme. Verweigert der Auftraggeber sie nicht unter Angabe mindestens eines Mangels, gilt das Werk nach Fristablauf als abgenommen.\n• Die Unterschrift ist nicht die Voraussetzung der Abnahme, sondern ihr bester Beweis.\nMerke: Erklärung, Verhalten, Fristablauf – drei Wege, dieselbe Rechtsfolge.",
+    "erklaerungLang": "Eine Abnahme nach § 640 BGB kann auf drei Wegen zustande kommen, und alle drei lösen dieselben Rechtsfolgen aus.\n• Ausdrücklich: Der Auftraggeber erklärt die Billigung, üblicherweise mit der Unterschrift unter das Abnahmeprotokoll.\n• Konkludent, also stillschweigend: Er verhält sich schlüssig – er nimmt die Leistung in Betrieb, arbeitet damit und rügt nichts.\n• Fiktiv: Der Auftragnehmer setzt eine angemessene Frist zur Abnahme. Verweigert der Auftraggeber sie nicht unter Angabe mindestens eines Mangels, gilt das Werk nach Fristablauf als abgenommen.\n• Die Unterschrift ist nicht die Voraussetzung der Abnahme, sondern ihr bester Beweis.\nMerke: Erklärung, Verhalten, Fristablauf – drei Wege, dieselbe Rechtsfolge.",
     "verweis": "Modul 07, Abschnitt 7.6 – Formen der Abnahme"
   },
   {
@@ -9144,11 +9150,14 @@
       [
         "Organigramm",
         "Stellenplan",
-        "Organisationsplan"
+        "Organisationsplan",
+        "Organisationsdiagramm",
+        "Organisationsschaubild"
       ],
       [
         "Ablauforganisation",
-        "Ablauf-Organisation"
+        "Ablauf-Organisation",
+        "Prozessorganisation"
       ]
     ],
     "erklaerungKurz": "Aufbauorganisation = Struktur, dargestellt im Organigramm. Ablauforganisation = zeitliche Folge der Arbeitsschritte, dargestellt in Gantt-Diagramm und Netzplan.",
@@ -12253,7 +12262,7 @@
       "name": "Zulässige Ausfallzeit in Minuten",
       "wert": 129.6,
       "punkte": 1,
-      "toleranz": 0.1,
+      "toleranz": 0.001,
       "folge": "ges*0.003"
     },
     "musterweg": [

@@ -3430,7 +3430,7 @@
       "FP ist die Differenz FAZ(D) − FEZ(C), nicht FAZ(D) allein."
     ],
     "erklaerungKurz": "Freier Puffer FP(C) = FAZ(D) − FEZ(C) = 11 − 8 = 3 Tage. C kann bis zu 3 Tage später enden, ohne D zu verzögern.",
-    "erklaerungLang": "Der Freie Puffer (FP) ist der Spielraum eines Vorgangs, der nicht auf Nachfolger übergreift.\n• Formel: FP = FAZ(nächster Vorgang) − FEZ(aktueller).\n• Beispiel: C endet Tag 8, D kann frühestens an Tag 11 starten → FP(C) = 11 − 8 = 3.\n• C darf sich um 1, 2 oder 3 Tage verzögern und endet immer noch vor dem D-Start; bei 4 Tagen verzögert es auch D.\nMerke: FP ≤ GP – der Freie Puffer ist der „sicherere“ Puffer.",
+    "erklaerungLang": "Der Freie Puffer (FP) ist der Spielraum eines Vorgangs, der nicht auf Nachfolger übergreift.\n• Formel: FP = FAZ(nächster Vorgang) − FEZ(aktueller).\n• Beispiel: C endet Tag 8, D kann frühestens an Tag 11 starten → FP(C) = 11 − 8 = 3.\n• C darf sich um 1, 2 oder 3 Tage verzögern und endet spätestens zum D-Start; bei 4 Tagen verzögert es auch D.\nMerke: FP ≤ GP – der Freie Puffer ist der „sicherere“ Puffer.",
     "verweis": "Modul 01, Abschnitt 1.1 – Freier Puffer",
     "tipp": "Freier Puffer = frühester Anfang des Nachfolgers minus frühestes Ende des Vorgangs."
   },
@@ -3503,7 +3503,7 @@
       "Cloud-Migration mit DSGVO ist unter Best-Practice möglich (z. B. AWS EU-Region)."
     ],
     "erklaerungKurz": "Organisatorische Machbarkeit prüft, ob Ressourcen (Personal, Know-how, Kapazität) vorhanden sind. Ein Systemadmin-Ausfall ist ein gravierendes organisatorisches Risiko.",
-    "erklaerungLang": "Die Machbarkeitsanalyse hat vier Dimensionen; hier ist die organisatorische der Knackpunkt.\n• Technisch: Gibt es die Technologien? Ja (AWS – Amazon Web Services, eine Cloud-Plattform).\n• Wirtschaftlich: Rentabel? Ja (ROI 25 %, Return on Investment).\n• Organisatorisch: Hat das Team Kapazität und Know-how? Nein – die Schlüsselperson geht verloren.\n• Rechtlich: DSGVO erfüllbar? Ja (EU-Region wählen).\nMerke: Ohne die Schlüsselperson fehlt die Expertise – Gegenmaßnahme: rechtzeitig Knowledge-Transfer starten und eine Backup-Person schulen.",
+    "erklaerungLang": "Die Machbarkeitsanalyse hat vier Dimensionen; hier ist die organisatorische der Knackpunkt.\n• Technisch: Gibt es die Technologien? Ja (AWS – Amazon Web Services, eine Cloud-Plattform).\n• Wirtschaftlich: Rentabel? Ja (ROI 25 %, Return on Investment).\n• Organisatorisch: Hat das Team Kapazität und Know-how? Nein – die Schlüsselperson geht verloren.\n• Rechtlich: DSGVO erfüllbar? Ja (z. B. EU-Region und Auftragsverarbeitungsvertrag).\nMerke: Ohne die Schlüsselperson fehlt die Expertise – Gegenmaßnahme: rechtzeitig Knowledge-Transfer starten und eine Backup-Person schulen.",
     "verweis": "Modul 01, Abschnitt 1.2 – Machbarkeitsanalyse",
     "tipp": "Zwei der drei Angaben sind positiv. Was fehlt dem Projekt, wenn die dritte eintritt: Gerät, Geld, Erlaubnis oder Können?"
   },
@@ -4544,7 +4544,7 @@
       "Ein Projekt ist zeitlich unbegrenzt und kann mehrere Jahre dauern",
       "Ein Projekt hat eine klare zeitliche Begrenzung mit definiertem Anfang und Ende",
       "Ein Projekt ist einfach und kann von einer Person allein durchgeführt werden",
-      "Ein Projekt ist komplex mit Abhängigkeiten zwischen verschiedenen Arbeitspaketen",
+      "Ein Projekt hat eine eigene, auf das Vorhaben zugeschnittene Organisation mit Leitung und Team",
       "Ein Projekt benötigt begrenzte Ressourcen wie Personal, Budget und Material"
     ],
     "loesungIndizes": [
@@ -4553,14 +4553,14 @@
       4,
       5
     ],
-    "erklaerungKurz": "Projekte sind einmalig, zeitlich begrenzt, komplex und ressourcengebunden. Das unterscheidet sie von Routine-Arbeit.",
+    "erklaerungKurz": "Projekte sind einmalig, zeitlich begrenzt, ressourcengebunden und eigens organisiert. Das unterscheidet sie von Routine-Arbeit.",
     "erklaerungLang": "Ein Projekt erfüllt sechs Merkmale:\n• Einmaligkeit (nicht wiederkehrend).\n• Zeitliche Begrenzung (Anfang und Ende definiert).\n• Klare Zielsetzung.\n• Begrenzte Ressourcen.\n• Innere Komplexität (Abhängigkeiten zwischen Aufgaben); sie steht nicht in der Definition der Norm, wird aber meist mitgenannt.\n• Projektspezifische Organisation.\nMerke: Routine wie tägliche Helpdesk-Anfragen hat diese Merkmale nicht – eine Software-Migration oder der Aufbau eines IT-Sicherheitssystems schon.",
     "verweis": "Modul 01, Abschnitt 1.1 – Merkmale eines Projektes",
     "distraktorErklaerungen": [
       "",
       "Projekte sind zeitlich begrenzt mit definiertem Anfang und Ende, nicht zeitlich unbegrenzt.",
       "",
-      "Projekte sind komplex und werden meist im Team umgesetzt, nicht von einer Person allein.",
+      "Projekte werden meist im Team umgesetzt, nicht von einer Person allein.",
       "",
       ""
     ]
@@ -4641,7 +4641,7 @@
       "Falsch: Beide Merkmale beschreiben das Projekt selbst. Zusätzliche Leistung verbraucht Zeit und Mittel, gleich wer sie wünscht."
     ],
     "erklaerungKurz": "Zielvorgabe und begrenzte Ressourcen sind Definitionsmerkmale eines Projektes. Eine zusätzliche Leistung verändert beide und muss vereinbart sowie in Ziel-, Termin- und Kostenplan aufgenommen werden.",
-    "erklaerungLang": "Der Wunsch klingt klein und trifft zwei der sechs Merkmale.\n• Zielvorgabe: Das Ziel war klar definiert. Die Telefonanlage gehörte nicht dazu — mit ihr ist es ein anderes Ziel.\n• Begrenzte Ressourcen: Budget, Personal und Material sind limitiert. Zusätzliche Arbeit verbraucht davon, auch wenn das Team ohnehin im Haus ist.\n• Zeitliche Begrenzung: Der Endtermin bleibt nur haltbar, wenn die Zusatzarbeit in den Plan passt — das ist zu rechnen, nicht zu hoffen.\n• Richtig ist deshalb: Aufwand schätzen, Auswirkung auf Termin und Kosten benennen, Änderung ausdrücklich vereinbaren und die Pläne fortschreiben.\nMerke: Ein Projekt hat seine Merkmale nicht am Anfang, sondern durchgehend — wer den Umfang stillschweigend erweitert, nimmt ihm den Maßstab, an dem es gemessen wird.",
+    "erklaerungLang": "Der Wunsch klingt klein und trifft zwei der sechs Merkmale.\n• Zielvorgabe: Das Ziel war klar definiert. Die Telefonanlage gehörte nicht dazu — mit ihr ist es ein anderes Ziel.\n• Begrenzte Ressourcen: Budget, Personal und Material sind limitiert. Zusätzliche Arbeit verbraucht davon, auch wenn das Team ohnehin im Haus ist.\n• Zeitliche Begrenzung: Der Endtermin bleibt nur haltbar, wenn die Zusatzarbeit in den Plan passt — das ist zu rechnen, nicht zu hoffen.\n• Richtig ist deshalb: Aufwand schätzen, Auswirkung auf Termin und Kosten benennen, Änderung ausdrücklich vereinbaren und die Pläne fortschreiben.\nMerke: Ein Projekt hat seine Merkmale nicht nur am Anfang, sondern durchgehend — wer den Umfang stillschweigend erweitert, nimmt ihm den Maßstab, an dem es gemessen wird.",
     "verweis": "Modul 01, Abschnitt 1.1 – Merkmale eines Projektes nach DIN 69901",
     "tipp": "Mehr Leistung bei gleichem Geld und gleicher Zeit: Was wird aus dem, was am Anfang festgelegt wurde?"
   },
@@ -5589,11 +5589,11 @@
       "Vorgang A: FAZ = 0, Dauer = 4 Tage, FEZ = 0 + 4 = 4",
       "Vorgang B: FAZ = 4 (Nachfolger von A), Dauer = 6 Tage, FEZ = 4 + 6 = 10",
       "Vorgang C: FAZ = 10 (Nachfolger von B), Dauer = 3 Tage, FEZ = 10 + 3 = 14",
-      "Die Gesamtprojektdauer (FEZ des letzten Vorgangs C) beträgt 13 Tage"
+      "Die Gesamtprojektdauer entspricht dem FEZ des letzten Vorgangs C"
     ],
     "fehlerZeile": 2,
     "erklaerungKurz": "FEZ = FAZ + Dauer: für Vorgang C ist 10 + 3 = 13, nicht 14 – die Zeile rechnet falsch.",
-    "erklaerungLang": "Nach der Vorwärtsrechnung gilt für jeden Vorgang FEZ = FAZ + Dauer, und die FAZ eines Nachfolgers entspricht der FEZ seines Vorgängers (bei nur einem Vorgänger). Vorgang A: FAZ 0 + Dauer 4 = FEZ 4 (korrekt). Vorgang B: FAZ 4 (= FEZ von A) + Dauer 6 = FEZ 10 (korrekt). Vorgang C: FAZ 10 (= FEZ von B) + Dauer 3 müsste FEZ 13 ergeben, die Zeile nennt aber fälschlich 14. Die letzte Zeile bestätigt mit 13 Tagen sogar die korrekte Gesamtprojektdauer, wodurch der Rechenfehler in Zeile 3 (10 + 3 = 14) offensichtlich wird.",
+    "erklaerungLang": "Nach der Vorwärtsrechnung gilt für jeden Vorgang FEZ = FAZ + Dauer, und die FAZ eines Nachfolgers entspricht der FEZ seines Vorgängers (bei nur einem Vorgänger). Vorgang A: FAZ 0 + Dauer 4 = FEZ 4 (korrekt). Vorgang B: FAZ 4 (= FEZ von A) + Dauer 6 = FEZ 10 (korrekt). Vorgang C: FAZ 10 (= FEZ von B) + Dauer 3 müsste FEZ 13 ergeben, die Zeile nennt aber fälschlich 14. Die Gesamtprojektdauer beträgt damit 13 Tage.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärts- und Rückwärtsrechnung",
     "tipp": "Rechne in jeder Zeile Anfang plus Dauer selbst nach und vergleiche erst dann mit dem angegebenen Ergebnis."
   },

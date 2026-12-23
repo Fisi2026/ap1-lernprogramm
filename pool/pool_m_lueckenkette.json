@@ -171,7 +171,13 @@
         ],
         "loesung": 0,
         "akzeptiert": [
-          "Wiederholung"
+          "Wiederholung",
+          "while-Schleife",
+          "kopfgesteuerte Schleife",
+          "Programmschleife",
+          "Wiederholungsschleife",
+          "Wiederholungsstruktur",
+          "Iteration"
         ]
       },
       {
@@ -181,7 +187,12 @@
           "do-while",
           "if"
         ],
-        "loesung": 0
+        "loesung": 0,
+        "akzeptiert": [
+          "for-Schleife",
+          "'for'",
+          "\"for\""
+        ]
       },
       {
         "optionen": [
@@ -193,7 +204,12 @@
         "loesung": 0,
         "akzeptiert": [
           "Selektion",
-          "if-Anweisung"
+          "if-Anweisung",
+          "Fallunterscheidung",
+          "bedingte Anweisung",
+          "bedingte Verzweigung",
+          "if-Verzweigung",
+          "Alternative"
         ]
       }
     ],
@@ -250,7 +266,11 @@
           "Zeitpuffer",
           "Pufferzeit",
           "Gesamtpufferzeit",
-          "GP"
+          "GP",
+          "Schlupf",
+          "Slack",
+          "Zeitreserve",
+          "gesamte Puffer"
         ]
       },
       {
@@ -279,7 +299,12 @@
           "Anfangstermin",
           "Endtermin",
           "Beginn",
-          "Start"
+          "Start",
+          "Startpunkt",
+          "Anfangspunkt",
+          "Endpunkt",
+          "Fertigstellung",
+          "Fertigstellungszeitpunkt"
         ]
       }
     ]
@@ -316,7 +341,11 @@
         ],
         "loesung": 0,
         "akzeptiert": [
-          "Service Level Agreement"
+          "Service Level Agreement",
+          "SLA (Service Level Agreement)",
+          "Service Level Agreement (SLA)",
+          "Service-Level-Vereinbarung",
+          "Dienstgütevereinbarung"
         ]
       },
       {
@@ -326,7 +355,12 @@
           "Betriebszeit",
           "Laufzeit"
         ],
-        "loesung": 0
+        "loesung": 0,
+        "akzeptiert": [
+          "Response Time",
+          "maximale Reaktionszeit",
+          "Reaktionsfrist"
+        ]
       },
       {
         "optionen": [
@@ -335,7 +369,12 @@
           "Auslastung",
           "Bandbreite"
         ],
-        "loesung": 0
+        "loesung": 0,
+        "akzeptiert": [
+          "Availability",
+          "Systemverfügbarkeit",
+          "Verfügbarkeitsquote"
+        ]
       }
     ]
   },
@@ -372,7 +411,9 @@
         ],
         "loesung": 0,
         "akzeptiert": [
-          "Planen"
+          "Planen",
+          "Planung",
+          "Planungsphase"
         ]
       },
       {
@@ -386,7 +427,11 @@
         "loesung": 0,
         "akzeptiert": [
           "Prüfen",
-          "Überprüfen"
+          "Überprüfen",
+          "Überprüfung",
+          "Kontrollieren",
+          "Kontrolle",
+          "Checken"
         ]
       },
       {
@@ -400,7 +445,10 @@
         "loesung": 0,
         "akzeptiert": [
           "kontinuierlicher Verbesserungsprozess",
-          "Kaizen"
+          "Kaizen",
+          "KVP (Kaizen)",
+          "CIP",
+          "kontinuierliche Verbesserung"
         ]
       }
     ]

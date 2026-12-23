@@ -2410,7 +2410,7 @@
     "gebiet": "A2",
     "typ": "kalkulation",
     "schwierigkeit": 4,
-    "frage": "Zwei Anbindungen für eine Zweigstelle werden verglichen. Übertragen werden täglich 60 GByte. Vervollständige die Tabelle und ermittle, welche Leitung die Tagesmenge im Nachtfenster von 8 Stunden schafft. (1 GByte = 1000 MByte, 1 MByte = 8 Mbit)",
+    "frage": "Zwei Anbindungen für eine Zweigstelle werden verglichen. Übertragen werden täglich 60 GByte. Vervollständige die Tabelle und ermittle, welche der Leitungen die Tagesmenge im Nachtfenster von 8 Stunden schaffen. (1 GByte = 1000 MByte, 1 MByte = 8 Mbit)",
     "kopf": [
       "Position",
       "Leitung A (100 Mbit/s)",
@@ -2672,7 +2672,7 @@
       "UDP",
       "ARP"
     ],
-    "erklaerungKurz": "Von außen nach innen: Ethernet umschließt IP, IP umschließt TCP, TCP umschließt die HTTPS-Nutzdaten. UDP und ARP kommen bei einem Webseitenaufruf über TCP nicht vor.",
+    "erklaerungKurz": "Von außen nach innen: Ethernet umschließt IP, IP umschließt TCP, TCP umschließt die HTTPS-Nutzdaten. UDP und ARP stecken nicht in diesen Paketen.",
     "erklaerungLang": "Die Kapselung liest sich von außen nach innen – und genau diese Richtung wird häufig verwechselt.\n• Ganz außen steht der Ethernet-Rahmen: Er trägt die MAC-Adressen und gilt nur bis zum nächsten Gerät im lokalen Netz.\n• Darin liegt das IP-Paket mit Absender- und Zieladresse; es überlebt den ganzen Weg bis zum Ziel.\n• Darin das TCP-Segment mit Portnummern, Reihenfolge und Bestätigungen – es sorgt für Vollständigkeit.\n• Ganz innen die eigentlichen Nutzdaten, hier HTTPS.\n• UDP wäre die Alternative zu TCP und tritt nicht gleichzeitig auf; ARP ist ein eigenes Protokoll zur MAC-Auflösung und keine Schicht dieser Kapselung.\nMerke: Jede Schicht packt die darüberliegende ein – wer außen anfängt, liest die Reihenfolge der Übertragung.",
     "verweis": "Modul 03, Abschnitt 3.2 – Kapselung im OSI- und TCP/IP-Modell",
     "wissenspunkt": {
@@ -7871,7 +7871,9 @@
       [
         "Beschaffung",
         "beschaffung",
-        "Einkauf"
+        "Einkauf",
+        "Materialwirtschaft",
+        "Materialbeschaffung"
       ],
       [
         "Produktion",
@@ -7884,14 +7886,23 @@
         "Absatz",
         "absatz",
         "Vertrieb",
-        "Verkauf"
+        "Verkauf",
+        "Distribution",
+        "Vermarktung"
       ],
       [
         "Unterstützungsprozesse",
         "Unterstützungsprozesse",
         "Unterstützungsprozess",
         "Supportprozesse",
-        "unterstützende Prozesse"
+        "unterstützende Prozesse",
+        "Querschnittsfunktionen",
+        "Querschnittsprozesse",
+        "Supportfunktionen",
+        "unterstützende Funktionen",
+        "unterstützende Aktivitäten",
+        "Unterstützungsaktivitäten",
+        "Hilfsprozesse"
       ]
     ],
     "erklaerungKurz": "Wertschöpfungskette: Beschaffung → Produktion → Absatz, unterstützt durch IT, Personal, Verwaltung.",
@@ -14611,15 +14622,16 @@
         "name": "Stromstärke bei 24 V in A",
         "wert": 0.42,
         "punkte": 1,
-        "toleranz": 0.01
+        "toleranz": 0.0045
       }
     ],
     "ergebnis": {
       "id": "e",
       "name": "Stromstärke bei 5 V in A",
-      "wert": 2.0,
+      "wert": 2,
       "punkte": 2,
-      "folge": "10/5"
+      "folge": "10/5",
+      "toleranz": 0.001
     },
     "musterweg": [
       "Bei 24 V: I = 10 W / 24 V = 0,42 A",
@@ -14662,7 +14674,8 @@
       "name": "Jährliche Energiekosten in €",
       "wert": 453.6,
       "punkte": 1,
-      "folge": "kwh*0.36"
+      "folge": "kwh*0.36",
+      "toleranz": 0.001
     },
     "musterweg": [
       "Verbrauch: 1.400 W · 4 h · 225 / 1.000 = 1.260 kWh",
@@ -15180,7 +15193,8 @@
         "id": "diff",
         "name": "Unterschied je Auswertung in €",
         "wert": 0.3,
-        "punkte": 1
+        "punkte": 1,
+        "toleranz": 0.001
       }
     ],
     "ergebnis": {
@@ -15188,7 +15202,8 @@
       "name": "Kostengleichheit in Auswertungen",
       "wert": 18000,
       "punkte": 2,
-      "folge": "5400/diff"
+      "folge": "5400/diff",
+      "toleranz": 0.001
     },
     "musterweg": [
       "Unterschied: 0,35 € − 0,05 € = 0,30 € je Auswertung",
@@ -15274,7 +15289,7 @@
       "name": "Anzeige in GiB",
       "wert": 698.49,
       "punkte": 2,
-      "toleranz": 0.01,
+      "toleranz": 0.005,
       "folge": "byte/1073741824"
     },
     "musterweg": [
@@ -15318,7 +15333,7 @@
       "name": "Anzeige in GiB",
       "wert": 5587.9,
       "punkte": 2,
-      "toleranz": 0.1,
+      "toleranz": 0.05,
       "folge": "byte/1073741824"
     },
     "musterweg": [
@@ -15531,7 +15546,7 @@
       "name": "Tägliche Stromkosten in €",
       "wert": 4.28,
       "punkte": 1,
-      "toleranz": 0.01,
+      "toleranz": 0.0045,
       "folge": "kwh*0.34"
     },
     "musterweg": [

@@ -671,7 +671,7 @@
       "Der Text nennt 2,000 units, also 2.000 Einheiten. Das Komma trennt im Englischen die Tausender."
     ],
     "erklaerungKurz": "\"150 picks per hour\", \"Operating temperature range -5°C to 45°C\", \"24 months parts and labor\", \"Ready for shipment within 4 weeks\" (= innerhalb von 4 Wochen) – alles korrekt. Falsch sind die Leistungsaufnahme (2,5 kW, nicht unter 2 kW) und die Kapazität (2.000 Einheiten, nicht 20.000).",
-    "erklaerungLang": "Datenblätter (Datasheets) sind technische Spezifikationen. \"Throughput\" = Leistung pro Stunde, \"Operating temperature range\" = Betriebstemperaturbereich, \"Warranty ... parts and labor\" = Garantie für Teile und Arbeit, \"within 4 weeks\" = innerhalb von 4 Wochen (spätestens). \"2.5 kW\" ist nicht \"unter 2 kW\".",
+    "erklaerungLang": "Datenblätter (Datasheets) sind technische Spezifikationen. \"Throughput\" = Durchsatz (Menge je Zeiteinheit, hier pro Stunde), \"Operating temperature range\" = Betriebstemperaturbereich, \"Warranty ... parts and labor\" = Garantie für Teile und Arbeit, \"within 4 weeks\" = innerhalb von 4 Wochen (spätestens). \"2.5 kW\" ist nicht \"unter 2 kW\".",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
     "tipp": "Suche zu jeder Aussage den Wert im Datenblatt. Im Englischen trennt das Komma die Tausender und der Punkt die Nachkommastellen.",
     "wissenspunkt": {

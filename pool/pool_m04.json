@@ -12372,13 +12372,18 @@
       {
         "prompt": "Zeige die vollständige IP-Konfiguration (inkl. Gateway und DNS) des Windows-Rechners an.",
         "akzeptiert": [
-          "ipconfig /all"
+          "ipconfig /all",
+          "Get-NetIPConfiguration -Detailed"
         ]
       },
       {
         "prompt": "Prüfe die Erreichbarkeit des DNS-Servers 8.8.8.8.",
         "akzeptiert": [
-          "ping 8.8.8.8"
+          "ping 8.8.8.8",
+          "ping -4 8.8.8.8",
+          "ping -t 8.8.8.8",
+          "Test-Connection 8.8.8.8",
+          "Test-NetConnection 8.8.8.8"
         ]
       },
       {
@@ -12386,7 +12391,10 @@
         "akzeptiert": [
           "nslookup www.google.de",
           "nslookup www.google.de.",
-          "dig www.google.de"
+          "nslookup www.google.de 8.8.8.8",
+          "nslookup -type=a www.google.de",
+          "Resolve-DnsName www.google.de",
+          "Resolve-DnsName -Name www.google.de"
         ]
       }
     ],
@@ -12582,19 +12590,27 @@
       {
         "prompt": "Wechsle in das Verzeichnis /var/log.",
         "akzeptiert": [
-          "cd /var/log"
+          "cd /var/log",
+          "cd \"/var/log\"",
+          "cd '/var/log'"
         ]
       },
       {
         "prompt": "Gib den vollständigen Pfad des aktuellen Arbeitsverzeichnisses aus.",
         "akzeptiert": [
-          "pwd"
+          "pwd",
+          "pwd -P",
+          "pwd -L",
+          "/bin/pwd",
+          "echo $PWD"
         ]
       },
       {
         "prompt": "Setze die Rechte der Datei start.sh auf rwxr-xr-x (oktale Schreibweise).",
         "akzeptiert": [
-          "chmod 755 start.sh"
+          "chmod 755 start.sh",
+          "chmod 755 ./start.sh",
+          "chmod -v 755 start.sh"
         ]
       }
     ],
@@ -12624,7 +12640,9 @@
       {
         "prompt": "Zeige an, als welcher Benutzer du aktuell angemeldet bist.",
         "akzeptiert": [
-          "whoami"
+          "whoami",
+          "id -un",
+          "echo $USER"
         ]
       },
       {
@@ -12632,7 +12650,12 @@
         "akzeptiert": [
           "ps aux",
           "ps -aux",
-          "ps axu"
+          "ps axu",
+          "ps auxf",
+          "ps auxww",
+          "ps ax u",
+          "ps aux | less",
+          "ps aux | more"
         ]
       },
       {
@@ -12641,7 +12664,10 @@
           "kill 4321",
           "kill -15 4321",
           "kill -TERM 4321",
-          "kill -SIGTERM 4321"
+          "kill -SIGTERM 4321",
+          "kill -s TERM 4321",
+          "kill -s 15 4321",
+          "kill -s SIGTERM 4321"
         ]
       }
     ],
@@ -16687,7 +16713,7 @@
     "gebiet": "A3",
     "typ": "felder",
     "schwierigkeit": 2,
-    "frage": "Ergänze die Tabelle. Schreibweise frei (gekürzt oder ausgeschrieben).",
+    "frage": "Ergänze die Tabelle.",
     "spalten": [
       "Angabe",
       "Wert",

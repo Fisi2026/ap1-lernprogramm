@@ -2641,7 +2641,7 @@
     "distraktorErklaerungen": [
       "",
       "Falsch: Die Bedarfsanalyse gehört zur Beratungsleistung. Wer sie dem Kunden überlässt, verkauft am Bedarf vorbei.",
-      "Falsch: Ratenzahlung ändert die Gesamtkosten nicht — der Bedarf bleibt derselbe.",
+      "Falsch: Ratenzahlung senkt die Gesamtkosten nicht — der Bedarf bleibt derselbe.",
       "Falsch: Es gibt kein Verbot. Die Zielgruppeneinteilung beschreibt typische Bedarfe, sie schreibt nichts vor."
     ],
     "erklaerungKurz": "Die Bedarfsanalyse ordnet den Kunden einer Zielgruppe zu: Größe, Kaufkraft und Anforderungen. Ein Angebot, das das Fünffache des Jahresbudgets kostet, verfehlt den Bedarf — unabhängig von seiner Qualität.",
@@ -3427,7 +3427,9 @@
         "Übersicht",
         "Gliederung",
         "Tagesordnung",
-        "Ablaufübersicht"
+        "Ablaufübersicht",
+        "Inhaltsübersicht",
+        "Themenübersicht"
       ],
       [
         "Lösungsvorschlag",
@@ -3436,7 +3438,8 @@
         "Lösung",
         "Lösungskonzept",
         "Lösungsansatz",
-        "Vorschlag"
+        "Vorschlag",
+        "Lösungsentwurf"
       ],
       [
         "Handlungsoptionen",
@@ -3451,7 +3454,14 @@
         "Angebotsvarianten",
         "Angebote",
         "Lösungen",
-        "Lösungsvorschläge"
+        "Lösungsvorschläge",
+        "Vorschläge",
+        "Angebotsoptionen",
+        "Angebotspakete",
+        "Pakete",
+        "Konzepte",
+        "Lösungskonzepte",
+        "Szenarien"
       ],
       [
         "nächsten Schritte",
@@ -3461,7 +3471,12 @@
         "Handlungsaufforderung",
         "Handlungsaufforderungen",
         "weiteren Schritte",
-        "weitere Schritte"
+        "weitere Schritte",
+        "konkreten nächsten Schritte",
+        "nächsten Handlungsschritte",
+        "Folgeschritte",
+        "Next Steps",
+        "Handlungsaufrufe"
       ]
     ],
     "erklaerungKurz": "Aufbau: Deckblatt, Agenda, Problemdarstellung, Lösungsvorschlag, Handlungsoptionen, nächste Schritte, Anhang.",
@@ -4149,7 +4164,7 @@
       "Monopson ist der Sonderfall eines einzigen Käufers bei vielen Anbietern – hier gibt es viele Käufer."
     ],
     "erklaerungKurz": "Polypol = viele Anbieter + viele Nachfrager = vollständiger Wettbewerb. Typisch für regionale IT-Services, Online-Handel, kleine Läden.",
-    "erklaerungLang": "Der IT-Consulting-Markt ist fragmentiert.\n• Zwar dominieren McKinsey, Accenture und IBM die Großprojekte, aber es gibt hunderte kleinere, regional oder fachlich spezialisierte Beratungen.\n• Das macht ihn zum Polypol – jeder Anbieter muss den Marktpreis akzeptieren.\n• Für regionale IT-Systemintegratoren typisch: viele Konkurrenten, leichter Kundenwechsel, niedrige Margen.\nMerke: Viele Anbieter und Nachfrager = Polypol mit starkem Wettbewerb.",
+    "erklaerungLang": "Der IT-Consulting-Markt ist fragmentiert.\n• Zwar dominieren McKinsey, Accenture und IBM die Großprojekte, aber es gibt hunderte kleinere, regional oder fachlich spezialisierte Beratungen.\n• Das macht ihn zum Polypol – kein Anbieter bestimmt den Marktpreis allein.\n• Für regionale IT-Systemintegratoren typisch: viele Konkurrenten, leichter Kundenwechsel, niedrige Margen.\nMerke: Viele Anbieter und Nachfrager = Polypol mit starkem Wettbewerb.",
     "verweis": "Modul 02, Abschnitt 2.1 Marktsituationen bewerten können",
     "tipp": "Zähle beide Seiten des Marktes getrennt: Anbieter und Nachfrager. Vergleiche die Größenordnung mit jeder Beschreibung.",
     "wissenspunkt": {
@@ -5126,7 +5141,7 @@
         "einheit": "Punkte"
       },
       {
-        "text": "Welcher Dienstleister gewinnt und mit welchem Punktevorsprung (B - A)?",
+        "text": "Welcher Dienstleister gewinnt und mit welchem Punktevorsprung?",
         "loesung": [
           "Dienstleister B, 0,45",
           "B, 0,45",
@@ -5172,7 +5187,7 @@
             "einheit": "Punkte"
           },
           {
-            "text": "Welcher Dienstleister gewinnt und mit welchem Punktevorsprung (B - A)?",
+            "text": "Welcher Dienstleister gewinnt und mit welchem Punktevorsprung?",
             "loesung": [
               "Dienstleister B, 0,60",
               "B, 0,60",
@@ -5229,7 +5244,7 @@
             "einheit": "Punkte"
           },
           {
-            "text": "Welcher Dienstleister gewinnt und mit welchem Punktevorsprung (B - A)?",
+            "text": "Welcher Dienstleister gewinnt und mit welchem Punktevorsprung?",
             "loesung": [
               "Dienstleister B, 0,50",
               "B, 0,50",
