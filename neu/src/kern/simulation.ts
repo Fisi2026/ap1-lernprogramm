@@ -173,6 +173,9 @@ function simFalsch(deck: Lernstand["fehlerDeck"], id: string, jetzt: number): vo
   deck[id]!.seit = seit;
 }
 
+/** Was der Verlauf (`simHistorie`) vom Ergebnis behaelt – beim Buchen und beim Nachziehen dasselbe. */
+const imVerlauf = (erg: Ergebnis) => ({ prozent: erg.prozent, note: erg.note.note, punkte: erg.punkte, gesamt: erg.gesamt });
+
 /** Bucht das Ende einer Simulation: falsche Fragen ins Fehler-Deck, ein Eintrag
     in die Historie. ⛔ KEIN Modul, KEIN Tageszaehler — so macht es `simAbgeben`. */
 export function verbucheSimulation(
@@ -197,14 +200,7 @@ export function verbucheSimulation(
     if (wartet(f, i, selbst, antworten)) return;
     simFalsch(s.fehlerDeck, f.id, jetzt);
   });
-  s.simHistorie.push({
-    datum: dayKey(jetzt),
-    prozent: erg.prozent,
-    note: erg.note.note,
-    punkte: erg.punkte,
-    gesamt: erg.gesamt,
-    zeitSek,
-  });
+  s.simHistorie.push({ datum: dayKey(jetzt), ...imVerlauf(erg), zeitSek });
   return s;
 }
 
@@ -236,12 +232,7 @@ export function verbucheSelbstbewertung(
     letzte Eintrag ein fremder. Passt die Zeit dort nicht (anderer Stand geladen), aendert sich nichts. */
 function historieNachziehen(s: Lernstand, erg: Ergebnis, eigener?: Eintragsort): void {
   const eintrag = s.simHistorie.at(eigener?.platz ?? -1);
-  if (eintrag && (!eigener || eintrag.zeitSek === eigener.zeitSek)) {
-    eintrag.prozent = erg.prozent;
-    eintrag.note = erg.note.note;
-    eintrag.punkte = erg.punkte;
-    eintrag.gesamt = erg.gesamt;
-  }
+  if (eintrag && (!eigener || eintrag.zeitSek === eigener.zeitSek)) Object.assign(eintrag, imVerlauf(erg));
 }
 
 /** G2 (PLAN 3): bucht den ABSCHLUSS einer Bestaetigung nach der Abgabe – einmal, beim Wechsel auf `fertig`. Liegt die Frage

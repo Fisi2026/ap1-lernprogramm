@@ -139,11 +139,16 @@ export function restZeit(lauf: Lauf, jetzt: number): number {
   return lauf.dauerMin * 60 - Math.floor((jetzt - lauf.startTs) / 1000);
 }
 
+/** Anteile und Ergebnis zu den gegebenen Antworten – nach der Abgabe, einer Selbstbewertung oder einer Bestaetigung. */
+function gerechnet(a: Pick<Auswertung, "fragen" | "antworten" | "punkte">, selbst: Selbst): Pick<Auswertung, "teil" | "erg"> {
+  const teil = bewerte(a.fragen, a.antworten, selbst);
+  return { teil, erg: ergebnis(a.fragen, teil, a.punkte) };
+}
+
 /** Rechnet die Auswertung mit einer neuen Selbstbewertung neu – Punkte, Prozent und Note ziehen mit. */
 export function mitSelbst(a: Auswertung, i: number, wert: SelbstWert): Auswertung {
   const selbst: Selbst = { ...a.selbst, [i]: wert };
-  const teil = bewerte(a.fragen, a.antworten, selbst);
-  return { ...a, selbst, teil, erg: ergebnis(a.fragen, teil, a.punkte) };
+  return { ...a, selbst, ...gerechnet(a, selbst) };
 }
 
 /** G2: uebernimmt aus `antwort` NUR `bestaetigt` und `fertig` in die gegebene Antwort von Frage `i` und rechnet neu.
@@ -155,14 +160,12 @@ export function mitBestaetigt(a: Auswertung, i: number, antwort: unknown): Auswe
   if (!f || !istObjekt(alt) || !offenNeu(f, alt)) return a;
   const n = leseAntwort(antwort);
   const antworten = { ...a.antworten, [i]: { ...alt, bestaetigt: n.bestaetigt, fertig: n.fertig } };
-  const teil = bewerte(a.fragen, antworten, a.selbst);
-  return { ...a, antworten, teil, erg: ergebnis(a.fragen, teil, a.punkte) };
+  return { ...a, antworten, ...gerechnet({ ...a, antworten }, a.selbst) };
 }
 
 /** Wertet den Lauf aus. Die benoetigte Zeit ist die Dauer minus die (nicht negative) Restzeit. */
 export function werteAus(lauf: Lauf, restSek: number): Auswertung {
-  const teil = bewerte(lauf.fragen, lauf.antworten);
-  const erg = ergebnis(lauf.fragen, teil, lauf.punkte);
+  const { teil, erg } = gerechnet(lauf, {});
   const zeitSek = Math.max(0, lauf.dauerMin * 60 - Math.max(0, restSek));
   return { fragen: lauf.fragen, teil, selbst: {}, erg, punkte: lauf.punkte, zeitSek, antworten: lauf.antworten };
 }
