@@ -192,3 +192,4 @@
 - M06-119 (Z310): Eine gut begründete andere Stufe (Verfügbarkeit „hoch“, Integrität „normal“) bekommt keinen Punkt. Empfehlung: lassen, der Lerner kann den Punkt selbst bestätigen.
 - Z311, bekannte Grenze, vertauschte oder verdrehte Aussagen: M07-307, M07-414, M07-417, M08-345, M08-353, M08-604, M08-614 (volle Punkte), M07-409 (0,67), M07-403 (0,5). Empfehlung: so lassen, auf der Freigabeseite nennen.
 - M08-604 (Z311): „Fehlt die Abmahnung, ist die Kündigung in der Regel unwirksam“ stützt sich auf die Musterlösung und Fachwissen (angenommen), der Gesetzestext war über WebFetch nicht erreichbar (503).
+| Z068 | M03-854 | ARP zählt im ganzen Bestand nur zu Schicht 2; zwei Subagenten lösten es so, einer nennt Schicht 2 und 3 ebenfalls vertretbar. In der Frage „ARP (nach Prüfungssicht)“ ergänzen? Empfehlung: lassen, Kurs 03 und die anderen Fragen sagen dasselbe | Dafür: eindeutiger. Dagegen: Kurs legt es fest |
