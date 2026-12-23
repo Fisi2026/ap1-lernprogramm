@@ -1403,7 +1403,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein Rechner der Verwaltung (VLAN 20) der Hollmann Gerätebau GmbH zeigt bei „ipconfig /all“: IPv4-Adresse 192.168.0.23 · Standardgateway 192.168.0.1 · DHCP-Server 192.168.0.1. Was ist die wahrscheinlichste Ursache?",
+    "frage": "Bei der Hollmann Gerätebau GmbH nutzt die Verwaltung (VLAN 20) das Netz 192.168.20.0/24; der DHCP-Server der Firma hat die Adresse 192.168.30.10. Ein Rechner der Verwaltung zeigt bei „ipconfig /all“: IPv4-Adresse 192.168.0.23 · Standardgateway 192.168.0.1 · DHCP-Server 192.168.0.1. Was ist die wahrscheinlichste Ursache?",
     "optionen": [
       "Ein fremdes Gerät im VLAN arbeitet als zusätzlicher, nicht autorisierter DHCP-Server",
       "Der DHCP-Server 192.168.30.10 ist ausgefallen und hat vorher eine Ersatzadresse vergeben",
