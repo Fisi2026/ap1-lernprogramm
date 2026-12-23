@@ -895,3 +895,18 @@ M04-995	bestaetigt	Z049: Netz 172.16.8.0/22, Broadcast .11.255, Gateway und Port
 M04-997	bestaetigt	Z049: Bild passt; nur /displaydns trägt zu keiner Aufgabe bei
 M04-998	bestaetigt	Z049: Bild passt; Schritt 4 pingt noch einmal das Gateway
 M04-999	bestaetigt	Z049: Bild passt; Gateway im Befehl liegt nicht im lokalen Netz
+M06-069	bestaetigt	Z052: Vier Regeln richtig, zwei öffnen das LAN eindeutig zu weit
+M06-071	bestaetigt	Z052: Vor der Firewall sieht das IDS auch Abgewiesenes, andere Gründe falsch
+M06-075	bestaetigt	Z052: Nur Stateful Inspection erfüllt beide Forderungen
+M06-076	bestaetigt	Z052: Regelwerk je Verbindung durchgegangen: drei erlaubt, drei gesperrt
+M06-077	bestaetigt	Z052: Alle Anforderungen erfüllt nur das Application-Level-Gateway
+M06-078	bestaetigt	Z052: Ausgehende Regel, Gruppenrichtlinie und öffentliches Profil richtig
+M06-079	bestaetigt	Z052: Ursache ist die Berechtigung am Ordner, nicht Zutritt oder Zugang
+M06-080	bestaetigt	Z052: 100 Fehlalarme nachgerechnet, nur eine Verteilung passt zu beiden Netzen
+M06-081	bestaetigt	Z052: 60 Alarme und 2 Stunden statt 40 nachgerechnet
+M06-082	bestaetigt	Z052: Drei Maßnahmen begründet, drei eindeutig falsch
+M06-083	bestaetigt	Z052: TLS verbirgt den Inhalt, nicht Adressen und Ports
+M06-084	bestaetigt	Z052: Server A passt zum Update, Server B ist Verdachtsfall
+M06-085	bestaetigt	Z052: Aufgaben von Firewall, IDS und Virenscanner richtig getrennt
+M06-086	bestaetigt	Z052: Drei Aussagen zur NGFW richtig, drei eindeutig falsch
+M06-089	bestaetigt	Z052: 24 TB nachgerechnet, Hot Spare ohne zweite Redundanz
