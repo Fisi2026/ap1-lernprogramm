@@ -22,7 +22,7 @@
       Tages geloescht, faellt er mit ihr — und in genau dem Moment endet die
       Doppelung, weil dann nur noch eine Fassung da ist.
    ============================================================================ */
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -90,8 +90,10 @@ const FREITEXTE = FRAGEN_ALT.filter((f) => f.typ === "freitext" || f.typ === "er
 /* A130 FT V1 (09.12.2026, bewusste Abweichung zum Original, Regel „je Fall"): die neue Fassung wertet einen Begriff
    nach „kein/keine/nicht/ohne" nicht als Treffer. Das Original kennt das nicht. Damit der Rest der Kalibrierung
    weiter gegen das Original gemessen wird, ist die Verneinung in diesem Test AUS (schalteVerneinung);
-   sie selbst prueft freitext.faelle.test.ts. */
-schalteVerneinung(false);
+   sie selbst prueft freitext.faelle.test.ts. Danach steht der Schalter wieder wie vorher: er gilt fuer das ganze Modul (X17). */
+let vorher = true;
+beforeAll(() => { vorher = schalteVerneinung(false); });
+afterAll(() => { schalteVerneinung(vorher); });
 
 function vergleiche(
   bezeichnung: string,
