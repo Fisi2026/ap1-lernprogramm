@@ -23,3 +23,18 @@ FALL-12b	bestaetigt	Z001: Vier Maßnahmen verkleinern die Angriffsfläche, die z
 FALL-12c	bestaetigt	Z001: 4 · (240 + 6 · 6) = 1.104 GB nachgerechnet, differenziell 1.464 GB stimmt ebenfalls
 FALL-12d	bestaetigt	Z001: Donnerstagmittag: Sonntag voll und drei inkrementelle; Datenverlust unter 24 Stunden
 FALL-12e	bestaetigt	Z001: Jedes Ereignis hat genau eine passendste Maßnahme, da jede nur einmal vergeben wird
+M01-007	bestaetigt	Z003: 2 · 5 = 10 und 3 · 4 = 12, Maßnahmen und Typ passen, Punkteliste nimmt übliche Umschreibungen
+M01-012	bestaetigt	Z003: Längste Kette, Gesamtpuffer 0, bestimmt die Projektdauer; Punkteliste deckt sich mit der Musterlösung
+M01-013	bestaetigt	Z003: Begriff und vier Kernpunkte richtig, Umschreibungen erfasst
+M01-022	bestaetigt	Z003: Eintrittswahrscheinlichkeit mal Schadenshöhe, falsche Optionen sind keine Achsen der Matrix
+M01-050	bestaetigt	Z003: Vorwärtsrechnung selbst durchgeführt: 0/3, 3/7, 3/10, 7/9, 10/15; der falsche Weg ergibt 14
+M01-051	bestaetigt	Z003: Alle vier Beteiligten eindeutig nach Einfluss und Interesse einzuordnen
+M01-052	bestaetigt	Z003: 60.000 € Material gegen 45.000 € Gesamtbudget, Musterlösung und Kernpunkte schlüssig
+M01-106	bestaetigt	Z003: Beispielziel erfüllt alle fünf Kriterien, 90 auf 700 Mbit/s mit Gigabit-Switches realistisch
+M01-109	bestaetigt	Z003: Hoher Einfluss und niedriges Interesse stehen in der Frage, also Zufriedenstellen
+M01-111	bestaetigt	Z003: Je drei Chancen und Grenzen als eigene Kernpunkte, Musterlösung fachlich richtig
+M01-114	bestaetigt	Z003: Zeitpunkt mit Dauer 0, Kernpunkte passen
+M01-115	bestaetigt	Z003: Höchstens ein Monat, Inkrement, Review und Retrospektive entsprechen dem Scrum Guide
+M01-204	bestaetigt	Z003: Reflexion über Prozess und Zusammenarbeit, Kernpunkte passen zur Frage
+M01-462	bestaetigt	Z003: FP = FAZ(Nachfolger) − FEZ, FP ≤ GP, alle drei Lücken eindeutig
+M01-484	bestaetigt	Z003: Bild gerendert: Tage 14 bis 16 frei = 3 Tage, Tag 1 bis 20 = 20 Tage
