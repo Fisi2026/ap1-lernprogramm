@@ -56,4 +56,4 @@ Z307	Dritte Pruefung	offen	0	offene Fragen, blind loesen und messen: M08-011,M08
 Z317	Dritte Pruefung	fertig	1	Konsole: sudo ueberlesen und nbtstat, neu/src/kern/befehl.ts (Abschnitt 13)	2 Funde behoben: sudo wird überlesen (mit Ausnahmen), nbtstat -a/-A getrennt; 33 neue Tests, Gegenprüfung 16.110 Paare
 KX7	Kontrolle	fertig	1	uebernimmt KX4 und KX6 (auch deren Zeilen in fuer_c.md) und KZ0: voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	check.sh mit CI=true grün, 4669 Tests; Rauchtest, axe, Semgrep, Offline-Test grün; 2 Punkte aus fuer_c.md behoben (Code-Reihenfolge, Lexikon), 3 begründet gelassen
 KZ1	Kontrolle	fertig	1	voller check.sh samt Bau v2/, Rot beheben	check.sh voll grün mit 4702 Tests, v2/ gebaut, Rauchtest grün; 2 rote Schnappschüsse geklärt (verlorener Lexikonbegriff behoben), Einheiten und Worte im Ergebnisfeld behoben (Z312, Z314)
-KZ2	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben	-
+KZ2	Kontrolle	offen	1	voller check.sh samt Bau v2/, Rot beheben	-
