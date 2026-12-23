@@ -10,7 +10,7 @@ import { mitKomma } from "../zahlform.ts";
 import { jsonKopie } from "../kopie.ts";
 import { istGefuellt, istObjekt, istText, istZahl, texteAus } from "../pruefe.ts";
 import { saubereZahl } from "./zahlfeld.ts";
-import type { NeuFrage } from "./vertrag.ts";
+import type { ElementUrteil, NeuFrage } from "./vertrag.ts";
 
 /** Die sechs Felder eines Vorgangskastens, in der Reihenfolge der Bewertung. */
 export const NETZ_FELDER = ["faz", "fez", "saz", "sez", "gp", "fp"] as const;
@@ -158,8 +158,14 @@ export function folgePfad(frage: NeuFrage, s: Soll, l: Lerner): string[] {
 
 /** Die Projektdauer nach den Werten des Lerners. */
 export function folgeDauer(frage: NeuFrage, s: Soll, l: Lerner): number {
-  const w = wirksam(frage, s, l);
-  return Math.max(...vorgaenge(frage).map((v) => w(v.id, "fez")));
+  return bezugsdauer(vorgaenge(frage), wirksam(frage, s, l));
+}
+
+/** Das Urteil ueber ein Element, das auch als Folgefehler zaehlt: richtig – oder aus den Vorwerten des Lerners richtig gerechnet
+    (`folgerichtig`, nur gefragt, wenn es nicht ohnehin richtig ist). Auch fuer Gantt. */
+export function urteilMitFolge(richtig: boolean, folgerichtig: () => boolean): Pick<ElementUrteil, "vorschlag" | "grund"> {
+  if (richtig) return { vorschlag: true };
+  return folgerichtig() ? { vorschlag: true, grund: "Folgefehler: aus deinen Vorwerten richtig gerechnet." } : { vorschlag: false };
 }
 
 export const gleich = (a: number, b: number): boolean => Math.abs(a - b) < 1e-9;

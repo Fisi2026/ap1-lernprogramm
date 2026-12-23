@@ -10,12 +10,11 @@
 import { istObjekt, istZahl } from "../pruefe.ts";
 import {
   elemente, fehlerDerVorgaenge, felderVon, folgeDauer, folgePfad, folgewerte, fragtDauer, fragtPfad, gleich, gleicheMenge,
-  istNetzFeld, dauerEinheit, lerner, soll, vorgaenge, zahlText, type NetzElement, type Soll,
+  istNetzFeld, dauerEinheit, lerner, soll, urteilMitFolge, vorgaenge, zahlText, type NetzElement, type Soll,
 } from "./netzplan_rechnen.ts";
 import { istHalbePunkte } from "./punkteliste.ts";
 import type { ElementUrteil, Need, NeuFrage, NeuTyp } from "./vertrag.ts";
 
-const FOLGE = "Folgefehler: aus deinen Vorwerten richtig gerechnet.";
 function maximum(frage: NeuFrage): number {
   /* Bruchteile (2 P. auf 3 Felder) summieren sich mit Rundungsrest; der Nenner ist eine Summe ganzer Bloecke. */
   return Math.round(elemente(frage).reduce((n, e) => n + e.punkte, 0) * 1e6) / 1e6;
@@ -23,21 +22,21 @@ function maximum(frage: NeuFrage): number {
 
 function urteil(frage: NeuFrage, s: Soll, werte: unknown, e: NetzElement): Pick<ElementUrteil, "vorschlag" | "grund"> {
   const l = lerner(werte, dauerEinheit(frage));
-  if (e.vorgang !== undefined && e.feld !== undefined) {
-    const ist = l.feld(e.vorgang, e.feld);
-    const recht = s.knoten.get(e.vorgang)?.[e.feld];
+  const { vorgang, feld } = e;
+  if (vorgang !== undefined && feld !== undefined) {
+    const ist = l.feld(vorgang, feld);
+    const recht = s.knoten.get(vorgang)?.[feld];
     if (ist === null || recht === undefined) return { vorschlag: false };
-    if (gleich(ist, recht)) return { vorschlag: true };
-    return folgewerte(frage, s, l, e.vorgang, e.feld).some((x) => gleich(ist, x)) ? { vorschlag: true, grund: FOLGE } : { vorschlag: false };
+    return urteilMitFolge(gleich(ist, recht), () => folgewerte(frage, s, l, vorgang, feld).some((x) => gleich(ist, x)));
   }
   if (e.id === "kritischerPfad") {
-    if (l.pfad === null) return { vorschlag: false };
-    if (gleicheMenge(l.pfad, s.kritisch)) return { vorschlag: true };
-    return gleicheMenge(l.pfad, folgePfad(frage, s, l)) ? { vorschlag: true, grund: FOLGE } : { vorschlag: false };
+    const { pfad } = l;
+    if (pfad === null) return { vorschlag: false };
+    return urteilMitFolge(gleicheMenge(pfad, s.kritisch), () => gleicheMenge(pfad, folgePfad(frage, s, l)));
   }
-  if (l.dauer === null) return { vorschlag: false };
-  if (gleich(l.dauer, s.projektdauer)) return { vorschlag: true };
-  return gleich(l.dauer, folgeDauer(frage, s, l)) ? { vorschlag: true, grund: FOLGE } : { vorschlag: false };
+  const { dauer } = l;
+  if (dauer === null) return { vorschlag: false };
+  return urteilMitFolge(gleich(dauer, s.projektdauer), () => gleich(dauer, folgeDauer(frage, s, l)));
 }
 
 interface Muster { felder: Record<string, Record<string, string>>; kritischerPfad?: string[]; projektdauer?: string }

@@ -8,7 +8,7 @@
    ============================================================================ */
 import { ganttBerechne } from "../terminplan.ts";
 import { istGanz, istGefuellt, istObjekt, istText, istZahl, texteAus } from "../pruefe.ts";
-import { fehlerDerVorgaenge, vorgaenge, type Vorgang } from "./netzplan_rechnen.ts";
+import { fehlerDerVorgaenge, urteilMitFolge, vorgaenge, type Vorgang } from "./netzplan_rechnen.ts";
 import { istHalbePunkte } from "./punkteliste.ts";
 import { saubereZahl } from "./zahlfeld.ts";
 import type { ElementUrteil, Need, NeuFrage, NeuTyp } from "./vertrag.ts";
@@ -16,7 +16,6 @@ import type { ElementUrteil, Need, NeuFrage, NeuTyp } from "./vertrag.ts";
 export interface Tage { start: number; ende: number }
 export interface Achse { von: number; bis: number; einheit: string }
 
-const FOLGE = "Folgefehler: aus deinen Vorwerten richtig gerechnet.";
 const ABZUG = "Abzug: in dieser Zeile ist ein Vorgänger zu viel angekreuzt.";
 /** So lang darf die Zeitachse hoechstens sein (die Vorschau zeichnet jeden Tag). */
 const MAX_TAGE = 366;
@@ -104,8 +103,7 @@ function urteil(frage: NeuFrage, s: ReadonlyMap<string, Tage>, l: Lerner, e: Gan
   }
   const start = l.start(v.id), ende = l.ende(v.id), recht = s.get(v.id);
   if (start === null || ende === null || !recht) return { vorschlag: false };
-  if (start === recht.start && ende === recht.ende) return { vorschlag: true };
-  return folgt(frage, s, l, v, { start, ende }) ? { vorschlag: true, grund: FOLGE } : { vorschlag: false };
+  return urteilMitFolge(start === recht.start && ende === recht.ende, () => folgt(frage, s, l, v, { start, ende }));
 }
 
 function maximum(frage: NeuFrage): number {
