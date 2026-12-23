@@ -1482,3 +1482,18 @@ M07-982	bestaetigt	Z315: blind gelöst, Bewertung gemessen
 M07-983	berichtigt	Z315: Lösung stimmt; Frage nennt jetzt alle bepunkteten Werte
 M04-992	bestaetigt	Z315: blind gelöst, Bewertung gemessen
 M04-995	bestaetigt	Z315: blind gelöst, Bewertung gemessen
+M04-503	bestaetigt	Z047: Zuweisung auf 5 statt Erhöhen, Endlosschleife
+M04-504	bestaetigt	Z047: Linux zählt mit -c, -n heißt dort nur numerische Ausgabe
+M04-506	bestaetigt	Z047: /27 gehört zu 255.255.255.224
+M04-514	bestaetigt	Z047: .255 ist die Broadcastadresse des /24
+M04-515	bestaetigt	Z047: Erste Hostadresse ist 10.0.5.1
+M04-538	bestaetigt	Z047: Grundfassung blind gelöst, beide Varianten nachgerechnet
+M04-562	bestaetigt	Z047: Rechteck, Oval und Raute eindeutig
+M04-570	bestaetigt	Z047: Broadcasts enden an der Layer-3-Grenze
+M04-579	bestaetigt	Z047: Nur der Uplink führt zum echten Server
+M04-585	bestaetigt	Z047: Anwendungsprotokoll über UDP
+M04-587	bestaetigt	Z047: Drei Aussagen wahr, zwei falsch, wie blind gelöst
+M04-588	bestaetigt	Z047: Dienste brauchen eine gleichbleibende Adresse
+M04-594	berichtigt	Z047: Lösung stimmt; Schritt 2 nannte das entfernte Gerät und verriet Schritt 1
+M04-701	bestaetigt	Z047: Vier Symbole eindeutig, zwei Begriffe überzählig
+M04-731	bestaetigt	Z047: Definition stimmt; ältere Namen der Norm sind schon entschieden (offen.md)
