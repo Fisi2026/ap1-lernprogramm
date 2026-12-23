@@ -3390,3 +3390,4 @@ zeit	paket	id	art	feld	vorher	nachher	grund	beleg
 2026-12-23T03:36Z	CR3	Meldungsliste.tsx	app	Statuswechsel, Ältere laden	alter Filter gewinnt, doppelte Zeilen	neuer Filter, einmal	Liste falsch	cr3.jsdom.test.tsx, vorher rot
 2026-12-23T03:36Z	CR3	aktualisierung.ts	app	Update-Hinweis	fehlt, wenn schon installiert wird	kommt	Neue Fassung blieb unbemerkt	aktualisierung.test.ts
 2026-12-23T03:36Z	CR3	Bereichsgrenze.tsx	app	Absturz der Startseite	„Zur Startseite“ tut nichts	nur „Neu laden“	Knopf ohne Wirkung	im Audit nachgestellt
+2026-12-23T03:56Z	CR1	cr1.test.ts, kursmd.mutanten.test.ts	regel	Tests	1.347 eingebaute Fehler im Kern sah kein Test	neue Tests fangen 224 davon	Stiller Fehler in Kurs, Fehler-Deck oder Suche fiele sonst nicht auf	Nachtlauf 51022223153, Einzelprobe in funde/CR1.md

@@ -85,3 +85,6 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - erledigt (CR3): `historieNachziehen` – der Verdacht traf zu (zweiter Tab), behoben mit Test.
 - CR3 (für KX3): neue Tests in `neu/`, voller `check.sh` nach CR3 grün, `v2/` gebaut, Qualitätsgrenze nachgezogen (jscpd 13 auf 11); die Untergrenze der Testzahl in `4f_umbau.sh` nachziehen.
 - CR3 (für A3): Kopf „heute x/20“ rechnet nach Mitternacht erst nach dem nächsten Zeichnen neu (`App.tsx`), klein.
+- CR1 (für das nächste App- oder Kontroll-Paket): `kern/kursmd.ts`, `leseAbsatz`: Zwei Leerzeichen am Zeilenende sind in Markdown ein Umbruch, der Leser klebt die Zeilen zusammen. Grob gezählt 88 Stellen in Kurs und Kurzseiten, etwa 03 Zeile 1087 („B) Speichermedium ohne bewegliche Teile C) Firmware …“) und 07 Zeile 242 („**Ökonomische Ziele** Gewinn-, …“). Erst roter Test, dann als `umbruch` ausgeben, auch in Listen und Zitaten prüfen; danach Bild bei 390 px.
+- CR1: `kern/herkunfthinweis.ts`, `vorWann` zählt 24-Stunden-Schritte: gestern 23 Uhr, heute 10 Uhr gelesen ergibt „heute“. `wannWieder` in `fehlerdeck.ts` rechnet seit CR2 in Kalendertagen; hier genauso.
+- CR1 (für das nächste Kontroll-Paket): 93 neue Tests in `neu/` (`cr1.test.ts`, `kursmd.mutanten.test.ts`), Sollwert der Testzahl nachziehen. `v2/` ist unverändert.
