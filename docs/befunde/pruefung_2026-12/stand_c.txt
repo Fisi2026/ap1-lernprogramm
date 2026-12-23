@@ -24,7 +24,7 @@ KX2	Kontrolle	fertig	1	voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nac
 KX5	Kontrolle	fertig	1	voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	check.sh voll grün im ersten Lauf, v2/ mit den Tipps aus TI6 neu gebaut, nichts zu beheben
 CR2	Code	fertig	1	Audit neu/src/kern nach Pruefliste, Kommentare gegen den Code pruefen	Kern ganz gelesen, 15 Mängel in Bewertung, Ziehung, Lernstand, Tooltips, Kurs, Suche und Melden behoben (23 Tests, vorher rot), rund 25 Kommentare berichtigt, 2 Fragen offen; check.sh voll grün
 CR3	Code	fertig	1	Audit neu/src/schirme, fragetypen, huelle nach Pruefliste, Kommentare gegen den Code pruefen	Rund 9.000 Zeilen Oberfläche geprüft, 33 Änderungen, wichtigste: doppelt gezählte Karten beim Üben und in der Tagesserie, überschriebene Prüfungsergebnisse, immer gleiche Zahlen; 18 neue Tests, rund 45 Kommentare berichtigt, check.sh voll grün
-SI1	Sicherheit	offen	0	Audit Server, Eingaben, Kopfzeilen, Speicher nach OWASP; Datensparsamkeit: welche Daten, wie lange, noetig, Datenschutzhinweis; nur lokal	-
+SI1	Sicherheit	offen	1	Audit Server, Eingaben, Kopfzeilen, Speicher nach OWASP; Datensparsamkeit: welche Daten, wie lange, noetig, Datenschutzhinweis; nur lokal	-
 SI3	Sicherheit	offen	0	Angriff auf lokale Kopie nachspielen, dazu Verwaltungsbereich: Anmeldung, Rechte, Fehlversuche, Protokoll (Abschnitt 11)	-
 SI2	Sicherheit	offen	0	Audit Lieferkette: Workflows, Rechte, Bau; jedes Fremdpaket noetig, gepflegt, Groesse; Unnoetiges ersetzen	-
 K7	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben	-
