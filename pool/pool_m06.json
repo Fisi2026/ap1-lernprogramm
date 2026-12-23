@@ -101,7 +101,7 @@
       "BSI IT-Grundschutz ist ein Katalog, aber keine Rechtsgrundlage."
     ],
     "erklaerungKurz": "Art. 32 DSGVO verpflichtet zur Implementierung angemessener technischer und organisatorischer Maßnahmen zur Sicherung personenbezogener Daten.",
-    "erklaerungLang": "Rechtsgrundlage für die TOM ist die DSGVO (TOM = technische und organisatorische Maßnahmen; DSGVO = Datenschutz-Grundverordnung).\n• Die Datenschutz-Grundverordnung (DSGVO) sieht in Art. 32 vor, dass angemessene technische und organisatorische Maßnahmen umgesetzt werden müssen.\n• Das ist eine Kernanforderung des Datenschutzes in der EU (EU = Europäische Union).\n• Unternehmen müssen beispielsweise Verschlüsselung und Backups einsetzen.\n• Ebenso Zugriffskontrolle und Schulungen durchführen.\nMerke: Das ist die Norm, nach der im Ernstfall gefragt wird.",
+    "erklaerungLang": "Rechtsgrundlage für die TOM ist die DSGVO (TOM = technische und organisatorische Maßnahmen; DSGVO = Datenschutz-Grundverordnung).\n• Die Datenschutz-Grundverordnung (DSGVO) sieht in Art. 32 vor, dass angemessene technische und organisatorische Maßnahmen umgesetzt werden müssen.\n• Das ist eine Kernanforderung des Datenschutzes in der EU (EU = Europäische Union).\n• Welche Maßnahmen nötig sind, hängt vom Risiko ab, zum Beispiel Verschlüsselung und Backups.\n• Ebenso gehören Zugriffskontrolle und Schulungen dazu.\nMerke: Das ist die Norm, nach der im Ernstfall gefragt wird.",
     "verweis": "Modul 06, Abschnitt 6.1 Technische und organisatorische Maßnahmen"
   },
   {
@@ -192,7 +192,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 1,
-    "frage": "Welche Frist hat ein Unternehmen, um auf ein Auskunftsersuchen eines Kunden zu antworten?",
+    "frage": "Welche Frist hat ein Unternehmen in der Regel, um auf ein Auskunftsersuchen eines Kunden zu antworten?",
     "optionen": [
       "1 Monat",
       "2 Wochen",
@@ -207,7 +207,7 @@
       "1 Jahr ist viel zu lang."
     ],
     "erklaerungKurz": "Nach Art. 12 DSGVO muss das Unternehmen binnen eines Monats auf das Auskunftsersuchen antworten.",
-    "erklaerungLang": "Ein Auskunftsersuchen muss innerhalb eines Kalendermonats beantwortet werden.\n• Die DSGVO sieht vor, dass Unternehmen Auskunftsersuchen von Betroffenen – Kunden, Mitarbeiter – innerhalb von einem Kalendermonat beantworten müssen (DSGVO = Datenschutz-Grundverordnung).\n• Diese Frist kann unter bestimmten Umständen um zwei Monate verlängert werden.\n• Das gilt etwa, wenn besonders viele Anfragen eingehen.\nMerke: Das Recht auf Auskunft ist zentral für die Transparenz in der Datenverarbeitung.",
+    "erklaerungLang": "Ein Auskunftsersuchen muss innerhalb eines Monats nach Eingang beantwortet werden.\n• Die DSGVO sieht vor, dass Unternehmen Auskunftsersuchen von Betroffenen – Kunden, Mitarbeiter – innerhalb von einem Monat beantworten müssen (DSGVO = Datenschutz-Grundverordnung).\n• Diese Frist kann unter bestimmten Umständen um zwei Monate verlängert werden.\n• Das gilt etwa, wenn besonders viele Anfragen eingehen.\nMerke: Das Recht auf Auskunft ist zentral für die Transparenz in der Datenverarbeitung.",
     "verweis": "Modul 06, Abschnitt 6.1 Datenschutzgesetze DSGVO"
   },
   {
@@ -1507,7 +1507,7 @@
       ]
     },
     "erklaerungKurz": "Auskunftspflicht: 1 Monat Frist, Offenlegung aller Daten und Verarbeitungszwecke.",
-    "erklaerungLang": "Die Frist beträgt einen Kalendermonat, verlängerbar um 2 Monate (DSGVO = Datenschutz-Grundverordnung).\n• Art. 15 DSGVO gibt Betroffenen das Recht auf Auskunft.\n• Das Unternehmen muss transparent mitteilen, was gespeichert wird und warum.\n• Ebenso, wie lange gespeichert wird und wer die Daten erhält.\n• Verlängert werden darf, wenn viele Anfragen eingehen oder die Anfrage besonders komplex ist.\nMerke: Das ist zentral für Transparenz und Vertrauen in der Datenverarbeitung.",
+    "erklaerungLang": "Die Frist beträgt einen Monat ab Eingang, verlängerbar um 2 Monate (DSGVO = Datenschutz-Grundverordnung).\n• Art. 15 DSGVO gibt Betroffenen das Recht auf Auskunft.\n• Das Unternehmen muss transparent mitteilen, was gespeichert wird und warum.\n• Ebenso, wie lange gespeichert wird und wer die Daten erhält.\n• Verlängert werden darf, wenn viele Anfragen eingehen oder die Anfrage besonders komplex ist.\nMerke: Das ist zentral für Transparenz und Vertrauen in der Datenverarbeitung.",
     "verweis": "Modul 06, Abschnitt 6.1 Rechte der Betroffenen und DSGVO Art. 15",
     "tipp": "Die Frist steht in Art. 12 DSGVO. Für die Angaben: Was würdest du als Kunde über deine Daten bei der Firma wissen wollen?",
     "schluesselbegriffe": {

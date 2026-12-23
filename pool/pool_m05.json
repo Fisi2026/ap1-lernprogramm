@@ -275,7 +275,7 @@
     "paare": [
       [
         "Plan",
-        "Ziel festlegen, Ist-Zustand analysieren, Maßnahmen planen"
+        "Ziel festlegen, Ist-Zustand analysieren, Maßnahmen auswählen"
       ],
       [
         "Do",
@@ -315,7 +315,7 @@
     "paare": [
       [
         "Qualitätsmanagementsystem (QM)",
-        "Ganzes System aus Planung, Umsetzung, Überprüfung und kontinuierlicher Verbesserung"
+        "Gesamter Rahmen aus Planung, Umsetzung, Überprüfung und laufender Weiterentwicklung"
       ],
       [
         "Qualitätssicherung (QS)",
@@ -323,7 +323,7 @@
       ],
       [
         "Kontinuierlicher Verbesserungsprozess (KVP)",
-        "Systematischer Prozess, bei dem Mitarbeiter regelmäßig kleine, nachhaltige Verbesserungen einbringen"
+        "Mitarbeiter bringen regelmäßig Vorschläge ein, die Abläufe in kleinen Schritten nachhaltig besser machen"
       ],
       [
         "Zertifizierung",
@@ -704,7 +704,7 @@
     "gebiet": "A3",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "Die DIN EN ___ definiert Grundbegriffe und Orientierungshilfen für Qualitätsmanagement, während die DIN EN ___ verbindliche Anforderungen für den Aufbau eines Qualitätsmanagementsystems festlegt. Nur sie ist zertifizierbar. Eine Zertifizierung nach dieser Norm ist i.d.R. ___ Jahre gültig und wird durch jährliche ___ eines unabhängigen Auditors überwacht.",
+    "frage": "Die DIN EN ___ definiert Grundbegriffe und Orientierungshilfen für Qualitätsmanagement, während die DIN EN ___ verbindliche Anforderungen für den Aufbau eines Qualitätsmanagementsystems festlegt. Nur sie ist zertifizierbar. Eine Zertifizierung nach dieser Norm ist i.d.R. ___ Jahre gültig und wird durch jährliche ___ eines unabhängigen Auditors bestätigt.",
     "luecken": [
       {
         "optionen": [
@@ -801,19 +801,19 @@
     "unterTyp": "mc",
     "schwierigkeit": 2,
     "svg": "<svg viewBox='0 0 550 300' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><text x='275' y='28' text-anchor='middle' font-size='17' font-weight='bold' fill='#22293a'>PDCA-Zyklus (Deming-Kreis)</text><rect x='205' y='45' width='140' height='50' rx='10' fill='#e8f0fe' stroke='#2A4B8D' stroke-width='2'/><text x='275' y='75' text-anchor='middle' font-size='16' font-weight='bold' fill='#22293a'>PLAN</text><rect x='400' y='125' width='140' height='50' rx='10' fill='#FFE066' stroke='#e08a00' stroke-width='3'/><text x='470' y='157' text-anchor='middle' font-size='22' font-weight='bold' fill='#22293a'>?</text><rect x='205' y='205' width='140' height='50' rx='10' fill='#e8f0fe' stroke='#2A4B8D' stroke-width='2'/><text x='275' y='235' text-anchor='middle' font-size='16' font-weight='bold' fill='#22293a'>CHECK</text><rect x='10' y='125' width='140' height='50' rx='10' fill='#e8f0fe' stroke='#2A4B8D' stroke-width='2'/><text x='80' y='157' text-anchor='middle' font-size='16' font-weight='bold' fill='#22293a'>ACT</text><path d='M 348.4 80 Q 445 90 465 120' fill='none' stroke='#2A4B8D' stroke-width='2.5'/><polygon points='465,120 453,113 461,107' fill='#2A4B8D'/><path d='M 465 180 Q 445 215 348.4 235' fill='none' stroke='#2A4B8D' stroke-width='2.5'/><polygon points='348.4,235 356,228 357.4,239' fill='#2A4B8D'/><path d='M 201.6 235 Q 105 215 85 180' fill='none' stroke='#2A4B8D' stroke-width='2.5'/><polygon points='85,180 82,193 93,188' fill='#2A4B8D'/><path d='M 85 120 Q 105 90 201.6 68' fill='none' stroke='#2A4B8D' stroke-width='2.5'/><polygon points='201.6,68 194,76 192.6,64' fill='#2A4B8D'/><text x='275' y='285' text-anchor='middle' font-size='12' fill='#555'>Ablaufrichtung: im Uhrzeigersinn, beginnend bei PLAN</text></svg>",
-    "frage": "Das Schaubild zeigt den PDCA-Zyklus (Ablauf im Uhrzeigersinn, Start bei PLAN). Welche Phase gehört an die mit '?' markierte Stelle?",
+    "frage": "Das Schaubild zeigt den PDCA-Zyklus (Ablauf im Uhrzeigersinn, Start bei PLAN). Welche Tätigkeit gehört in die mit '?' markierte Phase?",
     "optionen": [
-      "Check",
-      "Do",
-      "Act",
-      "Plan"
+      "Ergebnisse messen und mit dem Ziel vergleichen",
+      "Festgelegte Maßnahmen einführen und umsetzen",
+      "Wirksame Maßnahmen zum Standard machen",
+      "Ziele festlegen und Maßnahmen auswählen"
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
-      "Falsch: Check kommt nach Do, nicht an dieser Stelle im Kreis.",
+      "Falsch: Messen und Vergleichen gehört zu Check, eine Phase später.",
       "",
-      "Falsch: Act kommt nach Check, nicht an dieser Stelle.",
-      "Falsch: Plan ist der Anfang des Zyklus und kommt nicht an dieser Stelle."
+      "Falsch: Zum Standard machen gehört zu Act, das kommt erst nach Check.",
+      "Falsch: Ziele und Maßnahmen werden in Plan festgelegt, dem Anfang des Zyklus."
     ],
     "erklaerungKurz": "Im PDCA-Zyklus folgt nach Plan die Do-Phase. Die mit '?' markierte Stelle gehört zu Do (Umsetzung der geplanten Maßnahmen).",
     "erklaerungLang": "An der markierten Stelle steht die Do-Phase, weil sie logisch nach Plan und vor Check liegt.\n• Der PDCA-Zyklus folgt der Reihenfolge: Plan → Do → Check → Act → Plan (wiederholt).\n• Die mit '?' markierte Stelle in der Abbildung liegt zwischen Plan und Check – dort gehört die Do-Phase hin.\n• In der Do-Phase werden die im Plan festgelegten Maßnahmen konkret umgesetzt.\n• Beispiele: Checkliste einführen, Schulung durchführen, erste Durchläufe mit der neuen Arbeitsweise.\nMerke: Do ist die Phase des Machens – geplant wurde vorher, gemessen wird nachher.",
@@ -1249,11 +1249,11 @@
     "paare": [
       [
         "Qualitätsplanung",
-        "Ist-Zustand erfassen, Ziele definieren, Maßnahmen planen (Plan-Phase des PDCA)"
+        "Ist-Zustand erfassen, Ziele definieren, Maßnahmen auswählen"
       ],
       [
         "Qualitätslenkung",
-        "Maßnahmen umsetzen, Prozesse steuern und korrigieren (Do-Phase)"
+        "Maßnahmen umsetzen, Prozesse steuern und korrigieren"
       ],
       [
         "Qualitätssicherung",
@@ -1261,7 +1261,7 @@
       ],
       [
         "Qualitätsverbesserung",
-        "Erkenntnisse nutzen, Prozesse optimieren, standardisieren (Act-Phase und KVP)"
+        "Erkenntnisse nutzen, Prozesse optimieren, standardisieren"
       ]
     ],
     "erklaerungKurz": "QM-Prozesse folgen dem PDCA-Muster: Planung → Lenkung (Umsetzung) → Sicherung (Prüfung) → Verbesserung (Optimierung).",
@@ -2313,7 +2313,7 @@
     "paare": [
       [
         "Plan",
-        "Team trifft sich, analysiert aktuelle Fehlerquote (12 %), definiert Ziel (8 %) und plant Maßnahme (neue Prüfliste)"
+        "Team trifft sich, analysiert aktuelle Fehlerquote (12 %), definiert Ziel (8 %) und wählt eine Maßnahme aus (neue Prüfliste)"
       ],
       [
         "Do",
@@ -2593,7 +2593,7 @@
       "Falsch: Dies sind interne Fehlerkosten – der Fehler ist schon entstanden und wird vor der Übergabe im Haus behoben."
     ],
     "erklaerungKurz": "Fehlerverhütungskosten sind Investitionen zur Vermeidung von Fehlern: Schulung, Standards, Dokumentation, Prozessplanung.",
-    "erklaerungLang": "Fehlerverhütungskosten sind alle Ausgaben, die Fehler von vornherein vermeiden sollen.\n• Fehlerverhütungskosten (Prevention Costs): Schulung und Training, Prozessentwicklung, standardisierte Checklisten und Arbeitsanweisungen, Ausstattung mit guten Werkzeugen und Arbeitsmitteln, Qualitätszirkel und kontinuierliche Verbesserungsprogramme.\n• Prüfkosten (Appraisal Costs): Ausgaben für Tests und Kontrollen nach der Arbeit – Testmessungen, Qualitätsprüfer-Lohn, Prüf-Dokumentation.\n• Fehlerkosten (Failure Costs): Ausgaben nach einem erkannten Fehler – Reparaturen, Reklamationsbearbeitung, Garantie, Image-Schaden.\n• Die 10er-Regel besagt: 1 Euro Fehlerverhütung spart etwa 10 Euro Fehlerkosten.\nMerke: Deshalb ist es wirtschaftlich sinnvoll, in Prävention zu investieren.",
+    "erklaerungLang": "Fehlerverhütungskosten sind alle Ausgaben, die Fehler von vornherein vermeiden sollen.\n• Fehlerverhütungskosten (Prevention Costs): Schulung und Training, Prozessentwicklung, standardisierte Checklisten und Arbeitsanweisungen, Ausstattung mit guten Werkzeugen und Arbeitsmitteln, Qualitätszirkel und kontinuierliche Verbesserungsprogramme.\n• Prüfkosten (Appraisal Costs): Ausgaben für Tests und Kontrollen nach der Arbeit – Testmessungen, Qualitätsprüfer-Lohn, Prüf-Dokumentation.\n• Fehlerkosten (Failure Costs): Ausgaben nach einem erkannten Fehler – Reparaturen, Reklamationsbearbeitung, Garantie, Image-Schaden.\n• Die Zehnerregel besagt: Mit jeder Phase, in der ein Fehler unentdeckt bleibt, wird seine Behebung etwa zehnmal so teuer.\nMerke: Deshalb ist es wirtschaftlich sinnvoll, in Prävention zu investieren.",
     "verweis": "Modul 05, Abschnitt 5.1 — Qualitätskosten und ihre Kategorien"
   },
   {
@@ -2994,11 +2994,11 @@
       "Tester: Max Mustermann",
       "Datum: 08.07.2026",
       "Erwartetes Ergebnis: System startet fehlerfrei",
-      "Durchführung: System wird hochgefahren, kein Ergebnis dokumentiert"
+      "Tatsächliches Ergebnis: Test wurde durchgeführt"
     ],
     "fehlerZeile": 3,
-    "erklaerungKurz": "Das Testprotokoll muss das TATSÄCHLICHE ERGEBNIS dokumentieren. „Kein Ergebnis dokumentiert“ ist keine zulässige Eintragung und verletzt die Dokumentationspflicht.",
-    "erklaerungLang": "Ein Testprotokoll ohne dokumentiertes Testergebnis ist ungültig.\n• Ein Testprotokoll ist ein verbindliches Dokumentationsmittel und muss alle Pflichtangaben enthalten: Tester, Datum, erwartetes Ergebnis UND tatsächliches Ergebnis.\n• Die Zeile „Durchführung: System wird hochgefahren, kein Ergebnis dokumentiert“ ist unvollständig und nicht nachverfolgbar.\n• Korrekt müsste sie lauten: „Tatsächliches Ergebnis: System startete erfolgreich / System startete mit Fehlern [Fehlerdetails]“.\nMerke: Ohne dokumentiertes Ist-Ergebnis lässt sich nichts vergleichen – dann ist das Protokoll wertlos.",
+    "erklaerungKurz": "Das Testprotokoll muss das TATSÄCHLICHE ERGEBNIS dokumentieren. „Test wurde durchgeführt“ sagt nicht, was dabei herauskam.",
+    "erklaerungLang": "Ein Testprotokoll ohne dokumentiertes Testergebnis ist ungültig.\n• Ein Testprotokoll ist ein verbindliches Dokumentationsmittel und muss alle Pflichtangaben enthalten: Tester, Datum, erwartetes Ergebnis UND tatsächliches Ergebnis.\n• Die Zeile „Tatsächliches Ergebnis: Test wurde durchgeführt“ nennt kein Ergebnis und lässt sich nicht mit dem erwarteten vergleichen.\n• Korrekt müsste sie lauten: „Tatsächliches Ergebnis: System startete erfolgreich / System startete mit Fehlern [Fehlerdetails]“.\nMerke: Ohne dokumentiertes Ist-Ergebnis lässt sich nichts vergleichen – dann ist das Protokoll wertlos.",
     "verweis": "Modul 05, Abschnitt 5.2: Testprotokolle und Dokumentation von Testergebnissen"
   },
   {
@@ -3674,7 +3674,7 @@
     "schwierigkeit": 2,
     "frage": "Die Hellermann Laborservice GmbH bereitet ein internes Audit ihres Qualitätsmanagementsystems vor. Welche Aussagen dazu sind zutreffend? (Mehrere Antworten richtig)",
     "optionen": [
-      "Ein internes Audit wird von eigenen Mitarbeitenden durchgeführt, die den geprüften Bereich nicht selbst verantworten",
+      "Ein internes Audit wird meist von eigenen Mitarbeitenden durchgeführt, die den geprüften Bereich nicht selbst verantworten",
       "Abweichungen werden dokumentiert und mit Maßnahmen, Zuständigkeit und Termin hinterlegt",
       "Ein Audit prüft, ob die festgelegten Abläufe tatsächlich eingehalten werden",
       "Ein internes Audit ersetzt das externe Zertifizierungsaudit einer akkreditierten Stelle vollständig",

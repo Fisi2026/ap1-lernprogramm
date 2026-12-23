@@ -2225,3 +2225,42 @@ M04-226	bestaetigt	Z450: Beide Standardports stimmen; Telnet ist unverschlüssel
 M04-227	berichtigt	Z450: Nur die Lösung begann nicht mit „Ob“ und „möglichst“ passte nicht zu „zwingend“; beides angeglichen.
 M04-228	bestaetigt	Z450: Vier Kriterien und Prüffragen passen je einmal; die Lizenzzahl bleibt übrig.
 M04-230	bestaetigt	Z450: alias legt nur die Abkürzung ll fest; Umbenennen macht mv, eine leere Datei touch.
+M04-971	bestaetigt	Z452: Erst a sichern, dann a überschreiben; mit summe oder wert ginge b = temp ins Leere.
+M04-973	berichtigt	Z452: Aus „i < n“ und „summe := summe + n“ entstand ein zweiter richtiger Ablauf, der als falsch galt; ein Ablenker ersetzt.
+M04-996	bestaetigt	Z452: getName() mit Klammern steht unten, darüber Attribut und Klassenname.
+M05-002	berichtigt	Z452: Beim ersten Paar stand „planen“ neben Plan; jetzt „auswählen“.
+M05-003	berichtigt	Z452: Definitionen von QM und KVP wiederholten Teile des Begriffs; umformuliert, Norm bleibt übrig.
+M05-004	bestaetigt	Z452: Nur 9001 enthält Anforderungen; Laufzeit und jährliche Überwachung passen, 9000 liefert die Begriffe.
+M05-007	berichtigt	Z452: „überwacht“ am Satzende verriet die vierte Lücke; jetzt „bestätigt“.
+M05-009	berichtigt	Z452: Bild zeigt drei von vier Phasen, übrig blieb nur Do; gefragt ist jetzt die Tätigkeit.
+M05-011	bestaetigt	Z452: Über- und Unterordnung stimmt; Option 4 vertauscht beide, Option 2 leugnet den Unterschied.
+M05-012	bestaetigt	Z452: Drei Zwecke des Protokolls stimmen; die übrigen Antworten schränken es unzulässig ein.
+M05-013	bestaetigt	Z452: Zeitpunkt der Entdeckung trennt die vier Kostenarten; Vertriebskosten bleiben übrig.
+M05-014	bestaetigt	Z452: Faktor zehn je Phase trifft die Regel; Pareto, Fehlerzahl und Auftragswert sind andere Aussagen.
+M05-101	bestaetigt	Z452: Qualität misst sich an Anforderungen; Preis, Haltbarkeit und Geschmack allein genügen nicht.
+M05-108	berichtigt	Z452: Klammern mit Plan-Phase und KVP nannten den gesuchten Prozess; entfernt.
+M05-120	bestaetigt	Z452: Lastenheft erfüllt, Zweck verfehlt: Das fehlende Kartenterminal trennt beide Prüfungen sauber.
+M05-124	bestaetigt	Z452: Aus sechs von 20 Befunden wird ein fester Prüfpunkt, also ein neuer Standard; Plan scheitert an „immer“ und „nie“.
+M05-203	bestaetigt	Z452: Ziele festlegen und laufend steuern trennt die beiden Funktionen eindeutig.
+M05-301	bestaetigt	Z452: Soll-Ist-Vergleich ist Check; die übrigen Phasen legen fest, führen aus oder verankern.
+M05-302	berichtigt	Z452: Das Wort „plant“ stand im Text zu Plan; ersetzt, die Zahlen passen zusammen.
+M05-307	berichtigt	Z452: Lösung stimmt; die Erklärung gab die Zehnerregel als „1 Euro spart 10 Euro“ falsch wieder.
+M05-401	bestaetigt	Z452: Vier Tätigkeiten entsprechen Plan, Do, Check, Act; Archiv und Bericht sind keine Phasen.
+M05-440	bestaetigt	Z452: Jeder Schritt baut auf dem vorigen auf; der Anfang ist durch „Problem analysieren“ klar.
+M05-501	berichtigt	Z452: Die Zeile sagte selbst „kein Ergebnis dokumentiert“; jetzt steht dort nur, dass getestet wurde.
+M05-602	bestaetigt	Z452: Tägliches Eingreifen gegen halbjährliches Audit trennt Lenkung und Sicherung; Maßnahme aus dem Befund ist Verbesserung.
+M05-603	bestaetigt	Z452: Zuordnung folgt dem Lehrbuchmodell aus Kurs 05, die Erklärung nennt es so; jede Phase kommt einmal vor.
+M05-700	bestaetigt	Z452: System statt Produkt, Anforderungen statt Bestleistung, Nachweis statt Fehlerfreiheit.
+M05-703	bestaetigt	Z452: Die Testdaten hängen vom Testfall ab, darum steht dieser vor der Umgebung; der Rest folgt zwingend.
+M05-705	bestaetigt	Z452: Festlegen, Zuständigkeit und Kennzahlen gehören zum gesteuerten Prozess, die anderen drei verneinen das.
+M05-706	berichtigt	Z452: Interne Audits dürfen auch Beauftragte durchführen; „meist“ ergänzt, damit der Satz uneingeschränkt stimmt.
+M05-707	bestaetigt	Z452: Vergleich, Standard und Neubeginn stimmen; ohne messbares Ziel fehlt Check der Maßstab.
+M05-951	bestaetigt	Z452: Zahlen zu Zeit, Geld und Wirkung legen jede der vier Maßnahmen auf genau ein Feld fest.
+M06-001	bestaetigt	Z452: Einsehen nur durch Berechtigte meint Vertraulichkeit; Integrität beträfe das Verändern.
+M06-002	bestaetigt	Z452: Veränderung wird nur über Hash oder Signatur nachweisbar; „am besten“ deckt den Nebeneffekt der Zugriffskontrolle ab.
+M06-003	berichtigt	Z452: Lösung stimmt; die Erklärung machte aus Beispielen für Maßnahmen eine Pflicht zu jeder einzelnen.
+M06-006	berichtigt	Z452: Ohne „in der Regel“ wären mit Verlängerung drei Monate vertretbar; außerdem kein Kalendermonat, sondern ab Eingang.
+M06-009	bestaetigt	Z452: Bezugspunkt Vollsicherung und tägliches Wachsen schließen die inkrementelle Sicherung aus.
+M06-012	bestaetigt	Z452: Signatur stützt auch die Integrität, durch Hashwert und Zertifikat bleibt die Zuordnung eindeutig.
+M06-015	bestaetigt	Z452: Je Lücke steht genau eines der drei Ziele zur Wahl, also keine Vertauschung möglich.
+M06-021	bestaetigt	Z452: Minimal heißt aufgabenbezogen je Konto; gleiche Rechte für alle oder nachträgliches Entziehen widersprechen dem.
