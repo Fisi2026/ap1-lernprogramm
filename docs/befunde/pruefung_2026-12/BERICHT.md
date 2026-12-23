@@ -1,6 +1,6 @@
-# Zwischenbericht der großen Prüfung (Stand nach KX3, 23.12.2026)
+# Zwischenbericht der großen Prüfung (Stand nach KX7, 23.12.2026)
 
-272 von 284 Paketen fertig. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. Der volle Prüflauf (`check.sh`) ist grün, `v2/` neu gebaut (`funde/KX3.md`).
+359 von 391 Paketen fertig, die Endprüfung kommt noch dazu. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. Der volle Prüflauf (`check.sh`) ist grün, `v2/` neu gebaut (`funde/KX7.md`).
 
 | Thema | Geprüft | Geändert |
 |---|---|---|
@@ -18,6 +18,7 @@
 | Rechenwege (T01–T05) | 148 Rechenfragen | typischer Fehler in jeder Erklärung ergänzt |
 | Schwierigkeit (SE1–SE4) | 1.619 blind geschätzt | 109 Stufen |
 | Lehrtext (L01–L08, L99, QL1–QL7) | 8 Kursdateien und Spickzettel | siehe `funde/` |
+| Zweitprüfung und dritte Prüfung (läuft) | 1.130 Urteile | 98 berichtigt, 1.032 bestätigt |
 | Stichprobe (ST1–ST4) | 200 blind gelöst | 5 echte Mängel (2,5 %), keine falsche Lösung |
 
 Eine Zeile je Änderung steht in `aenderungen.txt`, der Mangel je Frage in `funde/<Paket>.md`. Vier doppelte Fragen gelöscht (dein Entscheid).
@@ -45,6 +46,12 @@ Eine Zeile je Änderung steht in `aenderungen.txt`, der Mangel je Frage in `fund
 - **Code klarer (CK1 bis CK3, WK1):** Gleiche Aufgaben stehen jetzt an einer Stelle, das Verhalten ist nachweislich gleich. „Nichts zu kürzen“ war oft das Ergebnis.
 - **Tests (TA1, RG1):** 14 von 28 eingebauten Fehlern in der Oberfläche fielen vorher niemandem auf, dafür gibt es neue Tests. Acht Fehlerarten aus dem Audit sind feste Prüfregeln.
 - **Kurstext (K7):** An 88 Stellen klebten Zeilen zusammen, sie stehen jetzt getrennt.
+- **Ein Lernmonat gespielt (A2):** vier gedachte Lerner, vier Wochen, kein Absturz und kein Verlust; 2 Fehler behoben.
+- **Aussehen und Bedienung (A3 bis A5, A8):** alle 28 Fragetypen am Handy und PC vermessen; 32 Verstöße gegen die Barrierefreiheit behoben, 31 Texte klarer gefasst.
+- **Langsames Handy, schlechtes Netz (A7):** Fragen nach 9,3 statt 10,4 Sekunden, bei Netzausfällen zuverlässig offline bereit.
+- **Andere Browser und Zufallstest (X13, ZT1):** Firefox und WebKit ohne Fehler, rund 116.000 zufällige Klicks ohne Absturz. Ein echtes iPhone ist nicht gemessen.
+- **Fremder Blick (FB1):** Azubi und Ausbilder (beide KI) nannten 15 klare Stolperstellen, 14 sind behoben.
+- **Konsole und Code-Aufgaben (Z317, KX7):** `sudo` vor einem Befehl zählt nicht mehr als Fehler; eine richtige Zeile an falscher Stelle gilt nicht mehr ungeprüft als richtig.
 - **Neu zum Lernen:** Tipp-Knopf, 80 Abkürzungen und 56 Fachbegriffe im Lexikon, Kurzseiten und Formelsammlung in der App.
 - **Neu in der App:** Tagesplan, Suche, eigene Notizen, Fehler-Deck nach Thema, Kurzübung, drei Übungsprüfungen in der Simulation, bessere Handy-Ansicht (`funde/UE2.md`, `LP2.md`, `SN1.md`, `HA1.md`, `KS5.md`, `PA1.md`).
 
@@ -61,5 +68,5 @@ Alle Punkte mit Belegen stehen in `offen.md`. Die wichtigsten:
 - Ob der Zweig am Ende live geht.
 
 ## Noch ungeprüft
-- 12 Pakete: Lernlogik über vier Wochen, Aussehen, Barrierefreiheit, Leistung, Texte, andere Browser, Zufallstest und fremder Blick, dazu drei Kontrollen; danach die Endprüfung.
-- Die Zweitprüfung aller geänderten Fragen steht noch aus.
+- Der Rest der Zweitprüfung und der dritten Prüfung, danach zwei Kontrollen, die Endprüfung und die Freigabeseite.
+- Mutationstest: auf dem Zweig nicht gemessen, das macht erst der Nachtlauf nach dem Livegang.

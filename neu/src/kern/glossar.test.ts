@@ -41,6 +41,8 @@ describe("Welcher Begriff aus einer Frage entsteht", () => {
   it("liest bei „Erkläre den Begriff: …“ nur bis zum ersten Satzende", () => {
     expect(begriffAus(frage({ frage: "Erkläre den Begriff: Direktvertrieb. Nenne auch ein Beispiel." }))).toBe("Direktvertrieb");
     expect(begriffAus(frage({ frage: "Erkläre den Begriff: Zugriff nach Art. 32 DSGVO." }))).toBe("Zugriff nach Art. 32 DSGVO");
+    expect(begriffAus(frage({ frage: "Erkläre den Begriff: Netz (z. B. LAN)." }))).toBe("Netz (z. B. LAN)");
+    expect(begriffAus(frage({ frage: "Erkläre den Begriff: Port lt. norm." }))).toBe("Port lt. norm");
     /* Ohne „den Begriff:“ ist der erste Satz kein Begriff, der zweite entscheidet weiter mit. */
     expect(begriffAus(frage({ frage: "Ein Kunde ruft an. Erkläre ihm in eigenen Worten, wie eine Datensicherung läuft." }))).toBeNull();
   });

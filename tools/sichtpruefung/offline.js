@@ -29,7 +29,7 @@ const cachesJetzt = (p) => p.evaluate(async () => {
   fs.cpSync(path.join(WURZEL, "v2"), DIENST, { recursive: true });
   /** @type {Record<string, any>} */
   const erg = { fehler: [] };
-  const b = await chromium.launch({ channel: "msedge", headless: true });
+  const b = await chromium.launch({ channel: process.env.PW_KANAL || "msedge", headless: true });
   const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
   const p = await ctx.newPage();
   p.on("pageerror", (e) => erg.fehler.push("pageerror: " + e.message));

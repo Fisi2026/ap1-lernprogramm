@@ -47,7 +47,7 @@ export interface Abkuerzung {
    Lexikon — und das Lexikon ist dann keines mehr. */
 const VORSPANN = /^Erkläre\s+(den Begriff|das Modell|das Prinzip|die)?:?\s*/i;
 /* KX7 (23.12.2026): hinter „Erkläre den Begriff: X.“ kann ein Auftrag stehen („Nenne auch …“); nur X ist der Begriff. */
-const AUFTRAG_DANACH = /^(Erkläre\s+den Begriff:[^?]*?)\.\s+[A-ZÄÖÜ][^?]*$/i;
+const AUFTRAG_DANACH = /^(Erkläre\s+den Begriff:[^?]*?)\.\s+[A-ZÄÖÜ][a-zäöüß][^?]*$/;
 const SCHLUSS = /[.:]\s*$/;
 /** Laenger als das ist kein Begriff mehr, sondern eine Frage (alte App: 52). */
 export const HOECHSTLAENGE = 52;
