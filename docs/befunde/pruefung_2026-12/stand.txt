@@ -238,3 +238,9 @@ Z041	Zweitpruefung	fertig	1	Zweitpruefung: M03-958,M03-959,M03-961,M03-962,M03-9
 Z059	Zweitpruefung	fertig	1	Zweitpruefung: M07-213,M07-223,M07-227,M07-230,M07-237,M07-301,M07-303,M07-304,M07-309,M07-311,M07-313,M07-314,M07-401,M07-402,M07-405	15 zweitgeprüft: 14 bestätigt, 1 berichtigt (M07-304), 0 uneinig
 Z077	Zweitpruefung	fertig	1	Zweitpruefung Kursdatei 03 samt kurz/kurz_03*: geaenderte Abschnitte	2 zweitgeprüft: 2 bestätigt, 0 berichtigt, 0 uneinig; Nachtrag Z059: M07-405 berichtigt
 Z201	Zweitpruefung	fertig	1	Zweitpruefung: M04-052	1 blind gelöst und gemessen: 1 berichtigt (33 gleichwertige Schreibweisen), Lösung unverändert, 0 uneinig
+EA3	Endpruefung	offen	0	Frischer Pruefer 2: Fachinhalt, Kurs, Pruefungssaetze (Abschnitt 11)	-
+DL1	Dritter Blick	offen	0	Dritter Blick: jede Frage mit Art loesung in aenderungen.txt blind loesen lassen (Abschnitt 8)	-
+EV1	Endpruefung	offen	0	Alt gegen neu: main und Zweig lokal nebeneinander, jede Abweichung gewollt? (Abschnitt 11)	-
+CG2	Werkzeugtest	offen	0	Fragen 1 bis 5: je 3 Laeufe mit und 3 ohne CodeGraph (30 Laeufe, Abschnitt 12)	-
+CG5	Werkzeugtest	offen	0	Fragen 16 bis 20: je 3 Laeufe mit und 3 ohne CodeGraph (30 Laeufe, Abschnitt 12)	-
+CG8	Werkzeugtest	offen	0	Aufgaben 1 bis 3: echte Codeaenderung, je 3 Laeufe mit und 3 ohne (18 Laeufe, Abschnitt 12)	-
