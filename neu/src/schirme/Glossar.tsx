@@ -31,27 +31,21 @@ export function Glossar({ lernstand }: { lernstand: StandHaken }) {
   /* Beide Listen entstehen einmal — der Bestand aendert sich im Betrieb nicht. */
   const BEGRIFFE = useMemo(() => begriffe(FRAGEN), []);
   const ABK = useMemo(() => abkuerzungen(), []);
-  const [reiter, setReiter] = useState<Reiter>("begriffe");
+  const [offen, setOffen] = useState<Reiter>("begriffe");
   const [suche, setSuche] = useState("");
   /* Welche Begriffe aufgeklappt sind. ⚠️ Beim `<details open={suche !== ""}>` von N14 hielt der
      Browser den Zustand; das Accordion braucht ihn hier. Gesetzt wird er an den zwei Stellen,
      die ihn frueher auch gesetzt haben: beim Tippen (alle Treffer auf) und beim Reiterwechsel. */
   const [offeneBegriffe, setOffeneBegriffe] = useState<string[]>([]);
 
-  /* ⛔ HIER STAND `reiter === "abk" && !frei ? "begriffe" : reiter` — EINE SPERRE
-     GEGEN EINEN ZUSTAND, DEN ES NICHT GIBT, und die Sabotage hat es gezeigt: sie
-     entfernen liess **null** Tests fallen. Bei geschlossenem Tor gibt es den
-     Abk-Knopf gar nicht, `reiter` kann also nie auf "abk" stehen — und das Tor
-     geht im Betrieb nur auf, nie zu (beantwortete Fragen werden nicht weniger).
-     ►► Was den versperrten Reiter verhindert, ist der fehlende Knopf, und DAS ist
-        gemessen ("bleibt zu und sagt, wie viele Fragen noch fehlen"). */
-  const offen: Reiter = reiter;
+  /* ⛔ Keine Sperre gegen „Abkürzungen ohne Tor“: bei geschlossenem Tor fehlen die Knöpfe, und das Tor geht im Betrieb nur
+     auf, nie zu. Eine Sperre hier stand schon einmal da; sie zu entfernen ließ keinen Test fallen. */
   /* N38 Q1: zwei Listen statt einer Union, die unten per Umwandlung wieder getrennt wurde. */
   const begriffTreffer = offen === "begriffe" ? passendeBegriffe(BEGRIFFE, suche) : [];
   const abkTreffer = offen === "abk" ? passendeAbk(ABK, suche) : [];
 
   function wechsle(r: Reiter) {
-    setReiter(r);
+    setOffen(r);
     setSuche("");
     setOffeneBegriffe([]);
   }

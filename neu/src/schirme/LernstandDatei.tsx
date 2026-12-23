@@ -2,7 +2,7 @@
    Aus `Einstellungen.tsx` herausgezogen und ergaenzt mit RO1 (22.12.2026): bis dahin nannte die App ihre
    Sicherungen (E26), gab sie aber nicht heraus, und ein Laden galt auch dann als „übernommen“, wenn der
    Speicher voll war. ⛔ Laden ERSETZT, es mischt nicht (Nutzer-Entscheid 26.09.). */
-import { useRef, useState, type ChangeEvent } from "react";
+import { useRef, useState, type ChangeEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldTitle } from "@/components/ui/field";
 import type { StandHaken } from "@/huelle/useLernstand";
@@ -56,6 +56,20 @@ function Rueckmeldung({ meldung }: { meldung: Meldung | null }) {
 
 /** Tastatur und Vorlesen: eine Rueckfrage bekommt beim Erscheinen den Fokus … */
 const fokussiere = (e: HTMLElement | null) => { e?.focus(); };
+
+function Rueckfrage({ frage, ja, bestaetige, abbrechen, children }: {
+  frage: string; ja: string; bestaetige: () => void; abbrechen: () => void; children: ReactNode;
+}) {
+  return (
+    <fieldset ref={fokussiere} tabIndex={-1} aria-label={frage} className="min-w-0 grid gap-2 rounded-md border border-destructive/40 p-3 text-sm">
+      <p>{children}</p>
+      <div className="flex gap-2">
+        <Button size="sm" variant="destructive" onClick={bestaetige}>{ja}</Button>
+        <Button size="sm" variant="secondary" onClick={abbrechen}>Abbrechen</Button>
+      </div>
+    </fieldset>
+  );
+}
 
 export function LernstandDatei({ lernstand, neuLesen }: { lernstand: StandHaken; neuLesen: () => void }) {
   const dateiWahl = useRef<HTMLInputElement>(null);
@@ -111,20 +125,14 @@ function ImportRueckfrage({ bereit, quelle, ersetze, abbrechen }: {
   bereit: Bereit; quelle: string; ersetze: () => void; abbrechen: () => void;
 }) {
   return (
-    <fieldset ref={fokussiere} tabIndex={-1} aria-label="Lernstand ersetzen?" className="min-w-0 grid gap-2 rounded-md border border-destructive/40 p-3 text-sm">
-      <p>
-        Den Lernstand auf diesem Gerät durch {quelle} ersetzen
-        {bereit.exportiert ? ` (gespeichert am ${new Date(bereit.exportiert).toLocaleString("de-DE")})` : ""}?
-        {sichererSpeicher()
-          ? " Der bisherige Stand wird vorher auf diesem Gerät gesichert."
-          : " Der bisherige Stand kann hier nicht gesichert werden, der Browser blockiert den Speicher. Speichere ihn vorher als Datei."}
-        {bereit.reparaturen.length > 0 && ` ${bereit.reparaturen.length === 1 ? "Eine Stelle wird" : `${bereit.reparaturen.length} Stellen werden`} dabei repariert.`}
-      </p>
-      <div className="flex gap-2">
-        <Button size="sm" variant="destructive" onClick={ersetze}>Ersetzen</Button>
-        <Button size="sm" variant="secondary" onClick={abbrechen}>Abbrechen</Button>
-      </div>
-    </fieldset>
+    <Rueckfrage frage="Lernstand ersetzen?" ja="Ersetzen" bestaetige={ersetze} abbrechen={abbrechen}>
+      Den Lernstand auf diesem Gerät durch {quelle} ersetzen
+      {bereit.exportiert ? ` (gespeichert am ${new Date(bereit.exportiert).toLocaleString("de-DE")})` : ""}?
+      {sichererSpeicher()
+        ? " Der bisherige Stand wird vorher auf diesem Gerät gesichert."
+        : " Der bisherige Stand kann hier nicht gesichert werden, der Browser blockiert den Speicher. Speichere ihn vorher als Datei."}
+      {bereit.reparaturen.length > 0 && ` ${bereit.reparaturen.length === 1 ? "Eine Stelle wird" : `${bereit.reparaturen.length} Stellen werden`} dabei repariert.`}
+    </Rueckfrage>
   );
 }
 
@@ -133,18 +141,6 @@ function bezeichnung(s: Sicherung): string {
   const ms = Date.parse(s.zeit);
   const zeit = Number.isNaN(ms) ? "ohne Datum" : new Date(ms).toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" });
   return `${zeit} · ${s.grund} · ${Math.max(1, Math.round(s.roh.length / 1024))} KB`;
-}
-
-function LoeschRueckfrage({ name, loesche, abbrechen }: { name: string; loesche: () => void; abbrechen: () => void }) {
-  return (
-    <fieldset ref={fokussiere} tabIndex={-1} aria-label="Sicherung löschen?" className="min-w-0 grid gap-2 rounded-md border border-destructive/40 p-3 text-sm">
-      <p>Die Sicherung „{name}“ endgültig löschen? Dein aktueller Lernstand bleibt.</p>
-      <div className="flex gap-2">
-        <Button size="sm" variant="destructive" onClick={loesche}>Endgültig löschen</Button>
-        <Button size="sm" variant="secondary" onClick={abbrechen}>Abbrechen</Button>
-      </div>
-    </fieldset>
-  );
 }
 
 export function Sicherungsliste({ lernstand, liste, neuLesen }: {
@@ -194,7 +190,12 @@ export function Sicherungsliste({ lernstand, liste, neuLesen }: {
         </ul>
       )}
       {bereit && <ImportRueckfrage bereit={bereit} quelle="diese Sicherung" ersetze={() => { ersetze(); zurueck(); }} abbrechen={() => { verwerfe(); zurueck(); }} />}
-      {loeschen && <LoeschRueckfrage name={bezeichnung(loeschen)} loesche={() => { loesche(loeschen); zurueck(); }} abbrechen={() => { setLoeschen(null); zurueck(); }} />}
+      {loeschen && (
+        <Rueckfrage frage="Sicherung löschen?" ja="Endgültig löschen"
+                    bestaetige={() => { loesche(loeschen); zurueck(); }} abbrechen={() => { setLoeschen(null); zurueck(); }}>
+          Die Sicherung „{bezeichnung(loeschen)}“ endgültig löschen? Dein aktueller Lernstand bleibt.
+        </Rueckfrage>
+      )}
       <Rueckmeldung meldung={meldung} />
     </Field>
   );
