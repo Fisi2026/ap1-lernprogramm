@@ -185,3 +185,5 @@
 - Z309, bekannte Grenze: vertauschte Seiten (M03-608 volle Punkte, M03-618 0,75), Maßnahmen in die falsche Richtung (M03-612 volle Punkte, M03-619 0,5), „unverschlüsselt“ zählt wie „verschlüsselt“ (M04-112 0,5). Empfehlung: so lassen, auf der Freigabeseite nennen.
 - M04-106 (Z309): Falsche Ausgaben mit den richtigen Zahlen bekommen volle Punkte. Typ auf Lückentext wechseln? Empfehlung: ja, fertige Fassung in `typvorschlaege.md`.
 - M02-902 (Z309): „nur für 4.000 Seiten“ mit Tausenderpunkt und ein bloßer Haken als Urteil werden nicht erkannt, sonst zählte der Fragetext. Empfehlung: lassen.
+- Z304, bekannte Grenze (falsche oder vertauschte Aussage mit allen Fachwörtern bekommt mindestens 0,5): M04-322 (auch die Reihenfolge der Befehle zählt nicht), M04-564, M04-565, M04-566, M04-735, M04-750, M05-001. Empfehlung: so lassen, auf der Freigabeseite nennen.
+- M05-005 (Z304): Die Bewertung hat jetzt 7 statt 5 Kernpunkte (Netzwerk getrennt von der Anmeldung, Schutz neu), verlangt bleiben 5 Nennungen. Ergonomie und Kabelführung zählen nicht, weil Kurs 05 sie nicht nennt. Empfehlung: so lassen.

@@ -38,13 +38,18 @@
               "schreit ins Netz",
               "weiß nicht wo der Server",
               "keine eigene IP",
-              "noch keine IP",
               "noch keine Adresse",
               "ein Rundruf",
               "als Rundruf",
               "der Rundruf",
               "einen Rundruf",
-              "den Rundruf"
+              "den Rundruf",
+              "hat noch keine IP",
+              "als Broadcast",
+              "per Broadcast",
+              "sendet Broadcast",
+              "schickt Broadcast",
+              "eigenes Netz rein"
             ]
           ]
         },
@@ -57,8 +62,6 @@
               "Broadcast-Domäne",
               "VLAN-Grenze",
               "nicht weitergeleitet",
-              "leiten",
-              "Router",
               "nicht über den Router",
               "bleibt im eigenen",
               "bleiben im eigenen",
@@ -78,7 +81,18 @@
               "blockiert Broadcast",
               "Layer-3-Grenze",
               "nicht geroutet",
-              "nicht verlassen"
+              "nicht verlassen",
+              "keine Broadcasts weiter",
+              "nicht weiter",
+              "Broadcasts nicht durch",
+              "am Router Schluss",
+              "endet am Router",
+              "enden am Router",
+              "Router blockt",
+              "Router blockiert",
+              "Router verwirft",
+              "nicht ins",
+              "nicht in ein"
             ]
           ]
         },
@@ -219,7 +233,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 4,
     "frage": "Bei der Hollmann Gerätebau GmbH vergibt bisher ein einziger DHCP-Server (192.168.30.10) alle Adressen, die Lease-Zeit beträgt 8 Stunden. Die Geschäftsleitung fragt: „Was passiert, wenn dieser Server am Freitagmittag ausfällt, und wie verhindern wir das künftig mit einem zweiten Server 192.168.30.11?“ Beantworten Sie die Frage in 5 Aussagen mit Begründung (je Aussage 1 Punkt).",
-    "musterloesung": "1. Neue oder neu gestartete Geräte erhalten sofort keine Adresse mehr – ihr Discover bleibt unbeantwortet, Windows setzt eine APIPA-Adresse 169.254.x.x und der Client ist praktisch offline.\n2. Laufende Geräte arbeiten zunächst weiter – ihre Lease ist noch gültig; sie versuchen bei 50 % (T1, nach 4 h) und bei 87,5 % (T2, nach 7 h) vergeblich zu verlängern und verlieren die Adresse spätestens 8 h nach der letzten Erneuerung.\n3. Die Lease-Zeit ist damit die Frist für die Reparatur – eine längere Lease verschafft mehr Zeit, verlängert aber auch die Zeit, bis geänderte Optionen bei allen Clients ankommen.\n4. Split-Scope 80/20: beide Server kennen denselben Bereich, Server 1 vergibt 80 %, Server 2 die übrigen 20 % (der Rest ist jeweils ausgeschlossen) – keine Doppelvergabe, aber ohne Abgleich der Leases.\n5. DHCP-Failover: beide Server teilen sich den Bereich und gleichen die Lease-Datenbank ab – im Lastenausgleich vergeben beide gleichzeitig, im Hot-Standby springt der zweite erst beim Ausfall ein.",
+    "musterloesung": "1. Neue oder neu gestartete Geräte erhalten sofort keine Adresse mehr – ihr Discover bleibt unbeantwortet, Windows setzt eine APIPA-Adresse 169.254.x.x und der Client ist praktisch offline.\n2. Laufende Geräte arbeiten zunächst weiter – ihre Lease ist noch gültig; sie versuchen bei 50 % (T1, nach 4 h) und bei 87,5 % (T2, nach 7 h) vergeblich zu verlängern und verlieren die Adresse spätestens 8 h nach der letzten Erneuerung.\n3. Die Lease-Zeit ist damit die Frist für die Reparatur – eine längere Lease verschafft mehr Zeit, verlängert aber auch die Zeit, bis geänderte Optionen bei allen Clients ankommen.\n4. Split-Scope 80/20: beide Server kennen denselben Bereich, Server 1 vergibt 80 %, Server 2 die übrigen 20 % (der Rest ist jeweils ausgeschlossen) – keine Doppelvergabe, aber ohne Abgleich der Leases.\n5. DHCP-Failover: beide Server teilen sich den Bereich und gleichen die Lease-Datenbank ab – im Lastenausgleich vergeben beide gleichzeitig, im Hot-Standby springt der zweite erst beim Ausfall ein.\nEbenfalls richtig: Am DHCP-Relay (IP-Helper) der Router auch 192.168.30.11 eintragen – sonst erreichen Anfragen aus anderen Netzen den zweiten Server nicht.",
     "punkteliste": {
       "nennungen": 5,
       "punkte": [
@@ -238,16 +252,20 @@
               "kriegen keine IP",
               "keine IP-Adresse",
               "kein Netz",
-              "neue Geräte",
-              "neuen Geräte",
               "neu gestartet",
               "neu gestartete",
               "wer neu",
-              "neue Clients",
               "neu dazukommen",
               "kommen nicht ins Netz",
               "nicht ins Netz",
-              "frisch gestartet"
+              "frisch gestartet",
+              "ohne Adresse",
+              "ohne IP",
+              "keine Verbindung",
+              "nicht verbinden",
+              "nicht anmelden",
+              "keine gültige",
+              "keine Konfiguration"
             ]
           ]
         },
@@ -303,7 +321,6 @@
               "längere Lease-Zeit",
               "höhere Lease",
               "Puffer",
-              "Wochenende",
               "am Montag",
               "Montag",
               "Lease-Zeit hochsetzen",
@@ -317,7 +334,16 @@
               "verlieren die Adresse",
               "Adresse verfällt",
               "abgelaufen",
-              "ist Schluss"
+              "ist Schluss",
+              "spätestens 8",
+              "nach max 8",
+              "maximal 8",
+              "höchstens 8",
+              "8 Stunden läuft ab",
+              "Adressen verfallen",
+              "Wochenende abgelaufen",
+              "Wochenende weg",
+              "Wochenende verlieren"
             ]
           ]
         },
@@ -646,7 +672,6 @@
           "begriffe": [
             [
               "APIPA",
-              "Autokonfiguration",
               "Link-Local",
               "selber eine IP",
               "selbst eine IP",
@@ -710,7 +735,6 @@
               "isoliert",
               "vom Netz getrennt",
               "keine anderen Netze",
-              "Standardgateway fehlt",
               "nicht ins",
               "die Server nicht",
               "Netze nicht",
@@ -721,7 +745,13 @@
               "kommt nirgends",
               "keinen anderen erreichen",
               "nicht mit anderen",
-              "nur eigenes Netz"
+              "nur eigenes Netz",
+              "lokalen Segment",
+              "lokales Segment",
+              "aus seinem Netz raus",
+              "aus dem Netz raus",
+              "nicht aus seinem",
+              "nicht aus dem"
             ]
           ]
         },
@@ -731,7 +761,6 @@
           "punkte": 1,
           "begriffe": [
             [
-              "release",
               "freigeben",
               "gibt frei",
               "alte Adresse zurück",
@@ -755,12 +784,19 @@
               "wirft Adresse weg",
               "Adresse weg",
               "gibt Adresse ab",
-              "alte Adresse gelöscht"
+              "alte Adresse gelöscht",
+              "gibt die Adresse",
+              "verwirft die",
+              "Freigabe",
+              "alte Konfiguration",
+              "alte Einstellung",
+              "altes löschen",
+              "alte IP löschen",
+              "meldet ab",
+              "Lease abgeben",
+              "zurückgegeben"
             ],
             [
-              "renew",
-              "erneuern",
-              "neu anfordern",
               "erneut anfordern",
               "neue Adresse holen",
               "holt neue",
@@ -782,7 +818,21 @@
               "fragt nochmal",
               "fragt erneut",
               "erneut anfragen",
-              "neu anfragen"
+              "neu anfragen",
+              "fordert neue an",
+              "fordert neu",
+              "neue Adresse anfordern",
+              "neue Adresse vom",
+              "Anfrage neu",
+              "startet die Anfrage",
+              "DORA",
+              "neuer Discover",
+              "sendet Discover",
+              "wird erneuert",
+              "wird sie erneuert",
+              "erneuert die",
+              "Lease erneuern",
+              "neue Konfiguration"
             ]
           ]
         },
@@ -819,7 +869,10 @@
               "falschen VLAN",
               "Verkabelung",
               "DHCP-Helper",
-              "nicht am"
+              "nicht am",
+              "Pool voll",
+              "Adresspool leer",
+              "Scope"
             ]
           ]
         }

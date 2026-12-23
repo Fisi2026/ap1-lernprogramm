@@ -8095,7 +8095,9 @@
           "viele Leute",
           "jeweils mehrere",
           "auf beiden",
-          "beidseitig"
+          "beidseitig",
+          "mehrere Projekte mehrere MA",
+          "viele Projekte viele MA"
         ],
         [
           "Zwischentabelle",
@@ -8117,13 +8119,17 @@
           "beiden Fremdschlüsseln",
           "beiden Fremdschlüssel",
           "beide Schlüssel",
-          "IDs von beiden"
+          "IDs von beiden",
+          "Zwischenrelation",
+          "Join-Tabelle",
+          "Verbindungsrelation",
+          "assoziative Relation",
+          "Auflösungstabelle"
         ]
       ],
       "kuer": [
-        "Kardinalität",
-        "Datenbank",
-        "Beziehung",
+        "Fremdschlüssel",
+        "zusammengesetzter Primärschlüssel",
         "unrealistisch"
       ]
     },
@@ -8493,10 +8499,18 @@
               "egal woher geprüft",
               "eingewählt trotzdem",
               "verbunden trotzdem",
-              "auch intern geprüft",
               "gelten nicht als sicher",
               "gelten nicht als sicherer",
-              "gilt nicht als sicher"
+              "gilt nicht als sicher",
+              "auch intern",
+              "auch wenn ein Nutzer",
+              "auch wenn man im",
+              "auch wenn jemand",
+              "innen wie außen",
+              "egal ob WLAN",
+              "egal ob VPN",
+              "unabhängig vom Standort",
+              "unabhängig vom Netz"
             ]
           ]
         },
@@ -8523,7 +8537,6 @@
               "nur das Nötigste",
               "nur was er braucht",
               "nur was man braucht",
-              "nur Zugriff",
               "geringste Rechte",
               "minimale Rechte",
               "nur auf das",
@@ -8533,7 +8546,8 @@
               "Uhrzeit",
               "freigeschaltet",
               "nur die Anwendungen",
-              "genau die Anwendungen"
+              "genau die Anwendungen",
+              "nur Zugriff auf"
             ]
           ]
         }
@@ -8797,7 +8811,7 @@
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Ein Mitarbeiter der Kappelrodeck Winzergenossenschaft eG kann den Server 192.168.20.50 nicht erreichen. Beschreiben Sie die Reihenfolge der Konsolenbefehle zur Fehlersuche.",
-    "musterloesung": "Fehlersuche-Reihenfolge: (1) ipconfig (Windows) oder ifconfig (Linux) – eigene IP prüfen. Hat der Client überhaupt eine IP? Wenn 169.254.x.x, dann DHCP-Problem. (2) ping 192.168.20.50 – kann der Server erreicht werden? Wenn Nein, Konnektivitätsproblem. (3) tracert 192.168.20.50 (Windows) oder traceroute 192.168.20.50 (Linux) – auf welchem Hop stockt es? (4) nslookup server.example.com (falls Hostname statt IP) – DNS-Auflösung prüfen. (5) Falls Firewall verdächtig: arp -a (MAC-Zuordnung prüfen) und die Firewall-Regeln am Server prüfen. Am Ende: Wenn IP-Adresse und Netzmaske korrekt, aber ping fehlschlägt = wahrscheinlich Firewall oder Routing-Problem.",
+    "musterloesung": "Fehlersuche-Reihenfolge: (1) ipconfig (Windows) oder ifconfig (Linux) – eigene IP prüfen. Hat der Client überhaupt eine IP? Wenn 169.254.x.x, dann DHCP-Problem. (2) ping auf den eigenen Router – kommt der Client überhaupt bis dorthin? (3) ping 192.168.20.50 – kann der Server erreicht werden? Wenn Nein, Konnektivitätsproblem. (4) tracert 192.168.20.50 (Windows) oder traceroute 192.168.20.50 (Linux) – auf welchem Hop stockt es? (5) nslookup server.example.com (falls Hostname statt IP) – DNS-Auflösung prüfen. (6) Falls Firewall verdächtig: arp -a (MAC-Zuordnung prüfen) und die Firewall-Regeln am Server prüfen. Am Ende: Wenn IP-Adresse und Netzmaske korrekt, aber ping fehlschlägt = wahrscheinlich Firewall oder Routing-Problem.",
     "punkteliste": {
       "punkte": [
         {
@@ -8899,7 +8913,7 @@
       ]
     },
     "erklaerungKurz": "Fehlersuche: ipconfig → ping → tracert/traceroute → nslookup. Schritt für Schritt, von lokal zu remote.",
-    "erklaerungLang": "Die systematische Fehlersuche für Kappelrodeck arbeitet sich Schicht für Schicht vom lokalen Rechner bis zum Server vor.\n• Lokal (ipconfig): Erst weitermachen, wenn der Client eine korrekte DHCP- oder statische IP hat. Eine Link-Local-Adresse (169.254) ist ein DHCP-Fehler, kein Server-Problem.\n• Erreichbarkeit (ping): Antwortet ping, ist der Server online und das Netz reicht hin. Bei Timeouts weitersuchen.\n• Pfad (tracert): zeigt jeden Hop bis zum Server; bricht die Kette ab Hop 5 (z. B. an einer Firewall) ab, liegt das Problem dort oder dahinter.\n• DNS (nslookup): nur nötig, wenn ein Hostname verwendet wird.\n• Optional: arp -a zeigt den lokalen ARP-Cache (ARP = Address Resolution Protocol) und deckt doppelte Adressen auf.\nMerke: Von lokal (ipconfig) über Erreichbarkeit (ping) und Pfad (tracert) bis DNS (nslookup) – das ist Best Practice.",
+    "erklaerungLang": "Die systematische Fehlersuche für Kappelrodeck arbeitet sich Schicht für Schicht vom lokalen Rechner bis zum Server vor.\n• Lokal (ipconfig): Erst weitermachen, wenn der Client eine korrekte DHCP- oder statische IP hat. Eine Link-Local-Adresse (169.254) ist ein DHCP-Fehler, kein Server-Problem.\n• Eigenes Netz (ping auf das Gateway): Antwortet schon das Gateway nicht, liegt der Fehler meist im eigenen Netz (Kabel, Switch, WLAN).\n• Erreichbarkeit (ping): Antwortet ping, ist der Server online und das Netz reicht hin. Bei Timeouts weitersuchen.\n• Pfad (tracert): zeigt jeden Hop bis zum Server; bricht die Kette ab Hop 5 (z. B. an einer Firewall) ab, liegt das Problem dort oder dahinter.\n• DNS (nslookup): nur nötig, wenn ein Hostname verwendet wird.\n• Optional: arp -a zeigt den lokalen ARP-Cache (ARP = Address Resolution Protocol) und deckt doppelte Adressen auf.\nMerke: Von lokal (ipconfig) über Erreichbarkeit (ping) und Pfad (tracert) bis DNS (nslookup) – das ist Best Practice.",
     "verweis": "Modul 04, Abschnitt 4.5: Strukturierte Netzwerk-Fehlersuche",
     "tipp": "Arbeite dich vom eigenen Rechner Schritt für Schritt zum Ziel vor. Welche Frage beantwortet jeder Befehl, und was folgt aus einem Fehler?",
     "schluesselbegriffe": {
@@ -10212,9 +10226,13 @@
               "Ergonomie markieren",
               "Ergonomie Pflicht dazuschreiben",
               "Ergonomie hervorheben",
-              "Ergonomie Pflichtfeld",
-              "Ergonomie Pflichtfelder",
-              "Ergonomie Mangel 1"
+              "Ergonomie Asterisk",
+              "Ergonomie Legende",
+              "Ergonomie umranden",
+              "Ergonomie Hinweis",
+              "Ergonomie beschriften",
+              "weiß nicht was",
+              "nicht weiß was"
             ]
           ]
         },
@@ -10244,7 +10262,9 @@
               "Pflichtfeld hinschreiben",
               "Pflicht dazuschreiben",
               "farbig markieren",
-              "rot markieren"
+              "rot markieren",
+              "Asterisk",
+              "Label Pflichtfeld"
             ]
           ]
         },
@@ -10339,9 +10359,12 @@
               "Ergonomie Dialog",
               "Ergonomie Rückgängig",
               "Ergonomie Popup",
-              "Ergonomie Abbrechen",
-              "Ergonomie Button",
-              "Ergonomie Mangel 3"
+              "Fehlklick",
+              "Ergonomie Abfrage",
+              "Ergonomie wirklich",
+              "Ergonomie Entwurf speichern",
+              "Ergonomie Wiederherstellen",
+              "Ergonomie zwischenspeichern"
             ]
           ]
         },

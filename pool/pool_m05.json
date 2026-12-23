@@ -46,7 +46,8 @@
               "Verbesserungsschleife",
               "besser werden",
               "immer besser",
-              "ständig verbessern"
+              "ständig verbessern",
+              "KVP"
             ]
           ]
         },
@@ -103,7 +104,8 @@
               "Do machen",
               "dann machen",
               "machen prüfen",
-              "machen kontrollieren"
+              "machen kontrollieren",
+              "planen testen"
             ]
           ]
         },
@@ -148,11 +150,8 @@
               "standardisieren",
               "standardisiert",
               "anpassen",
-              "optimieren",
               "angepasst",
               "nachbessern",
-              "verbessern",
-              "verbessert",
               "übernehmen",
               "übernommen",
               "zum Standard",
@@ -166,7 +165,25 @@
               "Konsequenzen",
               "anpasst",
               "daraus lernen",
-              "daraus gelernt"
+              "daraus gelernt",
+              "prüfen verbessern",
+              "kontrollieren verbessern",
+              "messen verbessern",
+              "prüfen optimieren",
+              "kontrollieren optimieren",
+              "man verbessert",
+              "man optimiert",
+              "verbessert man",
+              "optimiert man",
+              "und verbessern",
+              "und optimieren",
+              "wird verbessert",
+              "werden verbessert",
+              "ab jetzt immer",
+              "immer so machen",
+              "flächendeckend",
+              "zur Regel",
+              "fest einführen"
             ]
           ]
         },
@@ -374,7 +391,7 @@
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Die Großkreutz Gebäudetechnik GmbH richtet 12 neue Arbeitsplätze ein. Nennen Sie 5 sinnvolle Prüfpunkte für ein Testprotokoll zur Abnahme der Arbeitsplätze.",
-    "musterloesung": "1. Systemstart (Boot): Rechner startet, Windows lädt, Desktop erreichbar. 2. Netzwerkanmeldung/Domänenanmeldung: Anmeldung an Active Directory erfolgreich, Benutzerprofile geladen. 3. Peripherie: Monitor, Drucker, USB-Geräte werden erkannt und funktionieren. 4. Software-Installation/Lizenzierung: Notwendige Software (z.B. Microsoft 365) ist installiert und lizenziert. 5. Benutzerordner/Berechtigungen: Persönliche Ordner auf Dateiserver sind erreichbar, Zugriff ist korrekt konfiguriert.",
+    "musterloesung": "1. Systemstart (Boot): Rechner startet, Windows lädt, Desktop erreichbar. 2. Netzwerkanmeldung/Domänenanmeldung: Anmeldung an Active Directory erfolgreich, Benutzerprofile geladen. 3. Peripherie: Monitor, Drucker, USB-Geräte werden erkannt und funktionieren. 4. Software-Installation/Lizenzierung: Notwendige Software (z.B. Microsoft 365) ist installiert und lizenziert. 5. Benutzerordner/Berechtigungen: Persönliche Ordner auf Dateiserver sind erreichbar, Zugriff ist korrekt konfiguriert. Ebenfalls richtig: Netzwerkverbindung (IP-Adresse, Internet oder Server erreichbar) und Schutz (Virenschutz aktiv, Updates aktuell, Datensicherung eingerichtet).",
     "punkteliste": {
       "nennungen": 5,
       "punkte": [
@@ -418,7 +435,7 @@
         },
         {
           "id": "p2",
-          "text": "Netzwerk- bzw. Domänenanmeldung funktioniert (Active Directory)",
+          "text": "Anmeldung am Netzwerk bzw. an der Domäne funktioniert (Active Directory)",
           "punkte": 1,
           "begriffe": [
             [
@@ -426,29 +443,15 @@
               "Domänenanmeldung",
               "Active Directory",
               "Anmeldung",
-              "Netzwerk",
               "einloggen",
               "eingeloggt",
               "einwählen",
-              "Internet",
-              "Internetverbindung",
-              "Verbindung zum Netz",
-              "Netz da",
-              "Netzverbindung",
-              "LAN-Verbindung",
-              "WLAN",
-              "IP-Adresse",
-              "Ping",
               "anmelden",
               "anmeldet",
               "Benutzerkonto",
               "Benutzerlogin",
               "mit Passwort rein",
-              "Server erreichbar",
-              "ins Netz kommen",
-              "Firmenkonto",
-              "Server erreichen",
-              "VPN"
+              "Firmenkonto"
             ]
           ]
         },
@@ -494,8 +497,6 @@
               "Programm",
               "Anwendungen",
               "Apps",
-              "Virenschutz",
-              "Antivirus",
               "Outlook",
               "aktiviert",
               "Tools vorhanden"
@@ -532,6 +533,54 @@
               "Rechte stimmen",
               "richtige Rechte",
               "passende Rechte"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Netzwerkverbindung steht (LAN/WLAN, IP-Adresse, Internet oder Server erreichbar)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Netzwerk",
+              "Internet",
+              "Internetverbindung",
+              "Verbindung zum Netz",
+              "Netz da",
+              "Netzverbindung",
+              "LAN-Verbindung",
+              "WLAN",
+              "IP-Adresse",
+              "Ping",
+              "Server erreichbar",
+              "ins Netz kommen",
+              "Server erreichen",
+              "VPN",
+              "Gateway",
+              "DHCP"
+            ]
+          ]
+        },
+        {
+          "id": "p7",
+          "text": "Schutz ist aktiv: Virenschutz und Updates aktuell, Verschlüsselung, Datensicherung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Virenschutz",
+              "Antivirus",
+              "Virenscanner",
+              "Defender",
+              "Updates",
+              "Sicherheitspatches",
+              "die Patches",
+              "Patchstand",
+              "Verschlüsselung",
+              "BitLocker",
+              "Datensicherung",
+              "Backup",
+              "Firewall",
+              "Endpoint-Schutz"
             ]
           ]
         }
