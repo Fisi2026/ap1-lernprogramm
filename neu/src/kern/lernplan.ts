@@ -52,6 +52,11 @@ export function planThemen(stand: Lernstand, fragen: readonly SimFrage[]): PlanT
 const offenePunkte = (t: PlanThema): number =>
   t.punkte * (1 - ((t.quote ?? 0) / 100) * Math.min(1, t.antworten / MIN_ANTWORTEN));
 
+/** Die wichtigsten Themen zuerst: nach dem Gewicht … */
+const nachPunkten = (a: PlanThema, b: PlanThema): number => b.punkte - a.punkte || a.key.localeCompare(b.key, "de");
+/** … oder nach dem, was noch zu holen ist. */
+const nachOffenen = (a: PlanThema, b: PlanThema): number => offenePunkte(b) - offenePunkte(a) || a.key.localeCompare(b.key, "de");
+
 export interface Staerken {
   stark: PlanThema[];
   schwach: PlanThema[];
@@ -62,11 +67,9 @@ export interface Staerken {
 /** Staerken und Schwaechen mit den Grenzen der Bereitschafts-Ampel; die wichtigsten zuerst. */
 export function staerken(themen: readonly PlanThema[]): Staerken {
   const sicher = themen.filter((t) => t.quote !== null && t.antworten >= MIN_ANTWORTEN);
-  const nachPunkten = (a: PlanThema, b: PlanThema) => b.punkte - a.punkte || a.key.localeCompare(b.key, "de");
   return {
     stark: sicher.filter((t) => t.quote! > BEREITSCHAFT_AMPEL.gelb).sort(nachPunkten),
-    schwach: sicher.filter((t) => t.quote! < BEREITSCHAFT_AMPEL.rot)
-      .sort((a, b) => offenePunkte(b) - offenePunkte(a) || a.key.localeCompare(b.key, "de")),
+    schwach: sicher.filter((t) => t.quote! < BEREITSCHAFT_AMPEL.rot).sort(nachOffenen),
     duenn: themen.filter((t) => t.antworten < MIN_ANTWORTEN).sort(nachPunkten),
   };
 }
@@ -180,7 +183,6 @@ export function tagesvorschlag(stand: Lernstand, themen: readonly PlanThema[], k
   const wiederholen = nimm(Math.min(karten.faellig, Math.ceil(rest / 2), Math.max(rest - neu, Math.ceil(karten.imDeck / 7))));
   if (wiederholen > 0) schritte.push({ art: "wiederholen", n: wiederholen });
 
-  const nachOffenen = (a: PlanThema, b: PlanThema) => offenePunkte(b) - offenePunkte(a) || a.key.localeCompare(b.key, "de");
   let nochNeu = neu;
   for (const thema of themen.filter(istOffen).sort(nachOffenen)) {
     const n = nochNeu > 0 ? nimm(MIN_ANTWORTEN - thema.antworten) : 0;
