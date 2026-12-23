@@ -21,9 +21,11 @@ const ID = /^[A-Za-z_][A-Za-z0-9_]*$/;
 /* Notbremse je Weg (Knoten der Suche); erreicht nur bei vielen Schritten, mit denen andere rechnen, UND vielen Zeilen. */
 const GRENZE = 50_000;
 
+/** Ohne eigene `toleranz`: 1 Cent, bei Werten mit zwei Nachkommastellen nur die Rundung (7,46 ist nicht 7,45; Z400). */
+const vorgabe = (wert: number): number => (Number.isInteger(Math.round(wert * 1e7) / 1e6) ? toleranzFuer() : toleranzFuer() / 2);
 function schritt(roh: unknown): Schritt | null {
   if (!istObjekt(roh) || !istText(roh.id) || !istZahl(roh.wert) || !istZahl(roh.punkte)) return null;
-  return { id: roh.id, punkte: roh.punkte, wert: roh.wert, tol: istZahl(roh.toleranz) ? roh.toleranz : toleranzFuer(),
+  return { id: roh.id, punkte: roh.punkte, wert: roh.wert, tol: istZahl(roh.toleranz) ? roh.toleranz : vorgabe(roh.wert),
     ...(istText(roh.folge) ? { folge: roh.folge } : {}) };
 }
 const zwischen = (f: NeuFrage): Schritt[] => (Array.isArray(f.zwischen) ? f.zwischen.map(schritt).filter((s) => s !== null) : []);
@@ -90,6 +92,8 @@ const namen = (folge: string): string[] => folge.match(/\b[A-Za-z_][A-Za-z0-9_]*
 function folgefehler(s: Schritt, wert: number, ist: Record<string, number>, quelle: Map<string, Zeile>): { grund: string; aus: number[] } | null {
   const soll = s.folge === undefined ? null : folgeWert(s.folge, ist);
   if (s.folge === undefined || soll === null || nah(soll, s.wert, s.tol) || !nah(wert, soll, s.tol)) return null;
+  /* Z400: Ein winziger Folgewert (2,13 / 3.600) liesse jede „0“ gelten – die haette auffallen muessen (BEWERTUNG.md Regel 5). */
+  if (soll !== 0 && nah(soll, 0, s.tol)) return null;
   const refs = new Set(namen(s.folge));
   const aus = [...quelle.entries()].filter(([id]) => refs.has(id)).map(([, q]) => q.nr);
   return { grund: aus.length > 0 ? `Folgefehler aus Zeile ${aus.join(", ")}.` : "Folgefehler.", aus };

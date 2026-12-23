@@ -55,12 +55,12 @@ describe("Rechenweg", () => {
     expect(screen.getByRole("region", { name: "Musterweg" }).textContent).toContain("1.800 € · 3 = 5.400 €");
     expect(screen.getByLabelText("Rechenweg")).toHaveProperty("disabled", true);
   });
-  it("nicht nachrechenbare Zeile: Haken per Tastatur, dann abschliessen", async () => {
+  it("nicht nachrechenbare Zeile: Entscheidung per Tastatur, dann abschliessen", async () => {
     const n = userEvent.setup({ delay: null });
     const start = { werte: { zeilen: ["1.800", "Kurs · 3 = 5.400"], ergebnis: "10800" } };
     render(<Stand gesperrt start={start} />);
     expect(screen.getByRole("status").textContent).toBe("3 von 4 Punkten");
-    const haken = screen.getByRole("checkbox");
+    const haken = screen.getByRole("button", { name: /: trifft zu$/ });
     haken.focus();
     await n.keyboard(" ");
     expect(screen.getByRole("status").textContent).toBe("4 von 4 Punkten");

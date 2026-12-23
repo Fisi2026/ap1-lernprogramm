@@ -7003,7 +7003,7 @@
         "name": "Zinssatz für den Zeitraum in %",
         "wert": 2.04,
         "punkte": 1,
-        "toleranz": 0.01
+        "toleranz": 0.005
       }
     ],
     "ergebnis": {
@@ -7011,7 +7011,7 @@
       "name": "Effektiver Jahreszins",
       "wert": 24.49,
       "punkte": 1,
-      "toleranz": 0.05,
+      "toleranz": 0.01,
       "folge": "zins*360/tage"
     },
     "musterweg": [

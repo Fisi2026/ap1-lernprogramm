@@ -87,7 +87,7 @@ describe("GanttEingabe", () => {
   });
   it("nur Anzeige und aufgegeben: keine Haken in der Bewertung", () => {
     render(<Stand gesperrt nurAnzeige start={RICHTIG} />);
-    expect(screen.queryByRole("button", { name: "Vorschläge übernehmen" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /trifft/ })).toBeNull();
     cleanup();
     render(<Stand gesperrt aufgegeben start={RICHTIG} />);
     expect(screen.getByRole("status").textContent).toContain("Aufgegeben");

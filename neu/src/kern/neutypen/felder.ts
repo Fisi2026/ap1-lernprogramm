@@ -46,10 +46,21 @@ function trifftZahl(z: Zelle, wert: unknown): boolean {
   return ist !== null && zahlen(z).some((soll) => Math.abs(soll - ist) <= toleranz(z) + 1e-9);
 }
 
+/* Z400: „USV einsetzen nicht“, „nie USV“ – die Begriffsregel sieht nur das Wort direkt davor. Verneint ist die Antwort, wenn das
+   Nicht-Wort vorn direkt vor einem Wort der Musterantwort steht oder ganz am Ende (ohne Nebensatz davor). „Kein Stromausfall dank USV“,
+   „Keine einfache, sondern doppelte Parität“ und „damit nichts ausfällt“ bleiben. */
+const VERNEINT_VORN = /^\s*(?:nicht|nie|niemals|kein\p{L}*)\s+([\p{L}\p{N}-]+)/iu, VERNEINT_HINTEN = /^[^,;.:]*\s(?:nicht|nie|niemals)\s*[.!]?\s*$/iu;
+const worte = (t: string): string[] => t.toLowerCase().split(/[^\p{L}\p{N}-]+/u);
+function verneint(t: string, musterText: string): boolean {
+  const erstes = VERNEINT_VORN.exec(t)?.[1]?.toLowerCase();
+  return VERNEINT_HINTEN.test(t) || (erstes !== undefined && worte(musterText).includes(erstes));
+}
+
 const ARTEN: ReadonlyMap<unknown, Art> = new Map<unknown, Art>([
   ["text", {
     leer: leererText,
-    bewerte: (z, w) => ({ vorschlag: istBegriffe(z.begriffe) && trifftBegriffe(String(w), z.begriffe, muster(z)), sicher: false }),
+    bewerte: (z, w) => ({ sicher: false,
+      vorschlag: istBegriffe(z.begriffe) && trifftBegriffe(String(w), z.begriffe, muster(z)) && (!verneint(String(w), muster(z)) || verneint(muster(z), muster(z))) }),
     /* Die Musterantwort muss ihre eigenen Begriffe treffen, sonst kaeme niemand auf volle Punkte. */
     pruefe: (z) => istBegriffe(z.begriffe) && istGefuellt(z.muster) && trifftBegriffe(muster(z), z.begriffe, muster(z)),
     loesung: muster,

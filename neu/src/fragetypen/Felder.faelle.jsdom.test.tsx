@@ -47,9 +47,9 @@ describe("Felder", () => {
     expect(screen.getByRole("status").textContent).toBe("2 von 3 Punkten");
     const ende = screen.getByRole("button", { name: "Bewertung abschließen" });
     expect((ende as HTMLButtonElement).disabled).toBe(true);
-    await n.click(screen.getByRole("button", { name: "Vorschläge übernehmen" }));
+    await n.click(screen.getByRole("button", { name: "Zweck, Zeile 1: trifft zu" }));
     expect(screen.getByRole("status").textContent).toBe("3 von 3 Punkten");
-    await n.click(screen.getByRole("checkbox"));
+    await n.click(screen.getByRole("button", { name: /: trifft nicht zu$/ }));
     expect(screen.getByRole("status").textContent).toBe("2 von 3 Punkten");
     await n.click(ende);
     expect(letzte).toEqual({ ...RICHTIG, bestaetigt: { t: false }, fertig: true });

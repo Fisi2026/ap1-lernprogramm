@@ -144,3 +144,5 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - Z421: `befehlSchluessel` setzt ' gleich " und überliest Groß- und Kleinschreibung. Darum ist `echo "$PWD"` nicht aufgenommen (sonst zählte `echo '$PWD'`, das nur den Text ausgibt); `echo $pwd` zählt mit, obwohl es leer bleibt.
 - Z421: M04-988 (SQL) gibt einer richtigen Abfrage mit Tabellenalias (`FROM Geraet g … g.Raum`) 0 Punkte. Alias im SQL-Bewerter auflösen.
 - Z421: Lückentext mit Artikel davor („die Artvollmacht“, „ein IDS“) gilt als falsch (M07-404, M06-060). Artikel am Anfang überlesen.
+- erledigt (Z400): Ergebnis 0 bei M03-928, M03-947, M03-948; `falsch_probe.js` nimmt `.` als Pfad, meldet keine bloßen Schreibweisen mehr und deckt alle Typen ab.
+- Z400 (für KZ3): `falsch_probe.js` endet mit rc 1, sobald etwas Falsches voll zählt; Ausnahmen stehen mit Grund oben im Skript.

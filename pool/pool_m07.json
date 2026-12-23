@@ -12150,7 +12150,7 @@
         "name": "Zulässige Ausfallzeit in Stunden",
         "wert": 26.28,
         "punkte": 1,
-        "toleranz": 0.01,
+        "toleranz": 0.005,
         "folge": "ges*0.003"
       }
     ],
@@ -12159,7 +12159,7 @@
       "name": "Zulässige Ausfallzeit in Minuten",
       "wert": 1576.8,
       "punkte": 1,
-      "toleranz": 0.1,
+      "toleranz": 0.05,
       "folge": "h*60"
     },
     "musterweg": [

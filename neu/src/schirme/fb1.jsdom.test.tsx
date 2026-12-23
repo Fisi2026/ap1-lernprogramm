@@ -85,11 +85,37 @@ describe("Bestätigung", () => {
     render(<Bestaetigung urteile={[u("a", true, true), u("b", false)]} texte={texte} maximum={2} antwort={leer} aufAntwort={() => {}} />);
     expect(knopf("Sonst trifft nichts zu")).toBeTruthy();
   });
-  it("„Vorschläge übernehmen“ lässt eigene Entscheidungen stehen", async () => {
+  it("Z400: kein Sammelknopf bei Vorschlägen; abschließen erst, wenn jeder Vorschlag entschieden ist", async () => {
+    const n = userEvent.setup({ delay: null }), auf = vi.fn();
+    const zeige = (antwort: NeuAntwort) => <Bestaetigung urteile={[u("a", true), u("b", true), u("c", false)]} texte={texte} maximum={3} antwort={antwort} aufAntwort={auf} />;
+    const { rerender } = render(zeige(leer));
+    const ende = () => (knopf("Bewertung abschließen") as HTMLButtonElement).disabled;
+    expect(screen.queryByRole("button", { name: /übernehmen/ })).toBeNull();
+    expect(screen.queryByText(/Vorschlag: richtig/)).toBeNull();
+    expect(screen.getAllByText(/Wörter erkannt, prüfe selbst/)).toHaveLength(2);
+    expect(screen.getByText(/noch bei 2 Punkten/)).toBeTruthy();
+    /* Tastatur: der Knopf nimmt Fokus und Enter, der Name nennt den Punkt. */
+    knopf("A: trifft zu").focus();
+    await n.keyboard("{Enter}");
+    expect(auf).toHaveBeenLastCalledWith({ ...leer, bestaetigt: { a: true } });
+    rerender(zeige({ ...leer, bestaetigt: { a: true } }));
+    expect(knopf("A: trifft zu").getAttribute("aria-pressed")).toBe("true");
+    expect(knopf("A: trifft nicht zu").getAttribute("aria-pressed")).toBe("false");
+    expect(ende()).toBe(true);
+    await n.click(knopf("B: trifft nicht zu"));
+    expect(auf).toHaveBeenLastCalledWith({ ...leer, bestaetigt: { a: true, b: false } });
+    rerender(zeige({ ...leer, bestaetigt: { a: true, b: false } }));
+    expect(ende()).toBe(false);
+  });
+  it("Z400: „Sonst trifft nichts zu“ verneint nur, was noch offen ist", async () => {
     const auf = vi.fn();
-    render(<Bestaetigung urteile={[u("a", true), u("b", true)]} texte={texte} maximum={2} antwort={{ ...leer, bestaetigt: { a: false } }} aufAntwort={auf} />);
-    await userEvent.setup({ delay: null }).click(knopf("Vorschläge übernehmen"));
-    expect(auf).toHaveBeenCalledWith({ ...leer, bestaetigt: { a: false, b: true } });
+    render(<Bestaetigung urteile={[u("a", true), u("b", true)]} texte={texte} maximum={2} antwort={{ ...leer, bestaetigt: { a: true } }} aufAntwort={auf} />);
+    await userEvent.setup({ delay: null }).click(knopf("Sonst trifft nichts zu"));
+    expect(auf).toHaveBeenCalledWith({ ...leer, bestaetigt: { a: true, b: false } });
+  });
+  it("Z400: ein Haken bei einem nicht erkannten Punkt ersetzt die Entscheidung über Vorschläge nicht", () => {
+    render(<Bestaetigung urteile={[u("a", true), u("c", false)]} texte={texte} maximum={2} antwort={{ ...leer, bestaetigt: { c: true } }} aufAntwort={() => {}} />);
+    expect((knopf("Bewertung abschließen") as HTMLButtonElement).disabled).toBe(true);
   });
   it("volle Punktzahl erreicht: die übrige Lösung ist „auch möglich“, sonst „nicht richtig“", () => {
     const urteile = [u("a", true), u("b", true), u("c", false)];

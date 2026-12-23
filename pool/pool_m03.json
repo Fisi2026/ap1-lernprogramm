@@ -13915,7 +13915,7 @@
       "name": "Dateigröße in MiB",
       "wert": 68.66,
       "punkte": 1,
-      "toleranz": 0.01,
+      "toleranz": 0.005,
       "folge": "byte/1024/1024"
     },
     "musterweg": [
@@ -14373,14 +14373,14 @@
         "name": "Eingangsleistung B in W (gerundet)",
         "wert": 652.17,
         "punkte": 1,
-        "toleranz": 0.01
+        "toleranz": 0.005
       },
       {
         "id": "eur",
         "name": "Jährliche Stromersparnis in €",
         "wert": 299.95,
         "punkte": 1,
-        "toleranz": 0.05,
+        "toleranz": 0.02,
         "folge": "(pa-pb)*8760/1000*0.35"
       }
     ],
@@ -14389,7 +14389,7 @@
       "name": "Amortisationszeit in Monaten",
       "wert": 7.2,
       "punkte": 1,
-      "toleranz": 0.1,
+      "toleranz": 0.05,
       "folge": "180/eur*12"
     },
     "musterweg": [
@@ -14742,7 +14742,7 @@
         "name": "Eingangsleistung in W",
         "wert": 652.17,
         "punkte": 2,
-        "toleranz": 0.01
+        "toleranz": 0.005
       }
     ],
     "ergebnis": {
@@ -14750,7 +14750,7 @@
       "name": "Verlustleistung in W",
       "wert": 52.17,
       "punkte": 1,
-      "toleranz": 0.01,
+      "toleranz": 0.005,
       "folge": "pin-600"
     },
     "musterweg": [
@@ -14880,7 +14880,7 @@
       "name": "Durchschnittliche Auslastung in Mbit/s",
       "wert": 2.13,
       "punkte": 2,
-      "toleranz": 0.01,
+      "toleranz": 0.005,
       "folge": "mbit/3600"
     },
     "musterweg": [
@@ -15178,7 +15178,7 @@
         "name": "Gerät A in TiB",
         "wert": 10.91,
         "punkte": 1,
-        "toleranz": 0.01,
+        "toleranz": 0.005,
         "folge": "byte/1099511627776"
       }
     ],
@@ -15187,7 +15187,7 @@
       "name": "Vorsprung von B in TiB",
       "wert": 0.59,
       "punkte": 1,
-      "toleranz": 0.01,
+      "toleranz": 0.005,
       "folge": "11.5-tib"
     },
     "musterweg": [
@@ -15795,7 +15795,7 @@
         "name": "Ersparnis je Jahr in €",
         "wert": 5101.82,
         "punkte": 1,
-        "toleranz": 0.01,
+        "toleranz": 0.005,
         "folge": "kwh*0.28"
       }
     ],
@@ -15804,7 +15804,7 @@
       "name": "Amortisationszeit in Jahren",
       "wert": 1.2,
       "punkte": 1,
-      "toleranz": 0.1,
+      "toleranz": 0.05,
       "folge": "6000/eur"
     },
     "musterweg": [
@@ -15996,7 +15996,7 @@
       "name": "Bedarf mit Reserve in W",
       "wert": 713.75,
       "punkte": 2,
-      "toleranz": 0.01,
+      "toleranz": 0.005,
       "folge": "ges*1.25"
     },
     "musterweg": [

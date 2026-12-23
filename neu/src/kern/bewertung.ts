@@ -312,12 +312,15 @@ function andereEinheit(t: string, einheit: string): boolean {
 }
 /* CR2 (23.12.2026): „1.500 €/Monat“ und „1.500 € netto“ – der Zusatz hinter dem Euro sagt nichts ueber den Betrag. */
 const EURO_ZUSATZ = /(?<=[0-9])\s*(€|eur|euro)\s*(?:(?:\/|pro\b|je\b|im\b)\s*[a-zäöüß]+|netto|brutto)\.?\s*$/i;
+/** Z400: „13 nicht“ ist keine 13 – das Wort hinter der Zahl fiel sonst wie eine Einheit weg. */
+const VERNEINT = /\b(?:nicht|nie|niemals|kein\p{L}*|falsch)\s*[.!]?\s*$/iu;
 /** Die Zahl, die in einem Rechenschritt gemeint ist – NaN, wenn keine. BR4 (22.12.2026): „1.000 W“ galt als 1, weil `zahlAusText`
     den Tausenderpunkt nur ohne Einheit dahinter erkennt; darum faellt das Wort hinter der Zahl vorher weg. Eine ANDERE bekannte
     Einheit („5 GB“ im MB-Schritt) macht den Wert falsch wie in `zahlTrifft` und im Rechenweg. */
 export function schrittZahl(eingabe: unknown, soll: number, einheit: unknown): number {
   if (typeof eingabe !== "string") return zahlFuerSoll(eingabe, soll);
   const t = normVorzeichen(ohneGleich(eingabe)).replace(EURO_ZUSATZ, " $1");
+  if (VERNEINT.test(t)) return NaN;
   if (istAdressform(t) || andereEinheit(t, String(einheit ?? "").toLowerCase())) return NaN;   /* A140: „10.0.0.0“ ist keine 10000 */
   /* Zugprobe P3 (10.12.2026): ein Schritt mit Einheit „%“ fragt den Prozentsatz selbst (M07-536 s2, M07-543 s2: 0,05 %) –
      „0,05 %“ ist dann 0,05, nicht 0,0005. */
