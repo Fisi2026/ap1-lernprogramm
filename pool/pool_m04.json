@@ -4180,6 +4180,7 @@
     "erklaerungKurz": "Open Source: kostengünstig, flexibel, aber weniger Support. Proprietär: teuer, stabil, standardisiert.",
     "erklaerungLang": "Open Source lohnt sich mit eigenem technischem Personal, proprietäre Lösungen bei Standardprozessen und kritischem Support.\n• Open Source (Odoo, Dolibarr) ist ideal, wenn technisches Personal vorhanden ist – die Kostenersparnis ist beachtlich.\n• Proprietär (SAP, Oracle) ist besser, wenn Standardprozesse ausreichen und der Support kritisch ist (Produktionsausfallrisiko).\n• Kastenholz-Spezifika: Die Metallfertigungsprozesse sind komplex, aber oft standardisierbar.\n• Open Source könnte mit einer guten Implementierungspartnerschaft ausreichen; SAP böte schnellere Best Practices, aber hohe Kosten.\n• Auch eine Zwischenlösung ist denkbar: das quelloffene ERP als Basis, ergänzt um zugekaufte Zusatzmodule und einen Wartungsvertrag mit einem Implementierungspartner.\nMerke: Für ein KMU (kleines oder mittleres Unternehmen) wie Kastenholz ist die Wahl entscheidend – sie hängt vor allem am eigenen technischen Personal.",
     "verweis": "Modul 04, Abschnitt 4.3: Open Source vs. proprietäre Software",
+    "tipp": "Vergleiche beide Lösungen unter denselben Maßstäben. Denke dabei an die ganze Nutzungszeit, von der Anschaffung bis zum laufenden Betrieb.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -4394,6 +4395,7 @@
     "erklaerungKurz": "/24 mit 256 Adressen ÷ 4 = 64 Adressen pro Subnetz = /26. Pro Subnetz: 62 nutzbare Hosts. Vier Subnetze: .0–.63, .64–.127, .128–.191, .192–.255.",
     "erklaerungLang": "Die Subnetz-Aufteilung läuft immer über dieselben vier Schritte: Blockgröße, Bits, Netzadressen, Broadcast.\n• Blockgröße: 256 ÷ 4 = 64 Adressen je Subnetz.\n• Bits: 2^6=64, also Hostbits=6 und Netzpräfix=32-6=26.\n• Netzadressen mit Blockgröße 64: 0×64=0, 1×64=64, 2×64=128, 3×64=192.\n• Broadcast: Netzadr. + 63, das ist die letzte Adresse des Blocks.\nMerke: Zuerst die Blockgröße bestimmen – alles Weitere ergibt sich daraus. Das Vorgehen ist praxisnah für die Infrastrukturplanung.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting",
+    "tipp": "Adressen je Subnetz = Gesamtzahl geteilt durch Zahl der Subnetze. Das ist zugleich die Schrittweite, mit der die Blöcke beginnen.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -4486,6 +4488,7 @@
     "erklaerungKurz": "Microsoft 365-Lizenzen laufen monatlich oder jährlich und enden mit der Kündigung. LibreOffice steht unter MPL 2.0 / LGPLv3: Eine Offenlegungspflicht entsteht erst beim Weitergeben veränderter Software – reines Nutzen im Betrieb löst sie nicht aus. Rechtlich unproblematisch.",
     "erklaerungLang": "Bei der Migration sind drei Dinge zu klären: die Kündbarkeit des Abos, die Open-Source-Lizenz und die Dateikompatibilität.\n• EULA/Lizenzaspekt: Microsoft 365 Enterprise ist eine Subskription (Abo-Lizenz). Sie endet mit dem Ablauf der vereinbarten Laufzeit – bei einem Jahresvertrag zum Laufzeitende, bei monatlicher Laufzeit zum Monatsende. Der Wechsel ist zulässig, die vereinbarte Kündigungsfrist ist aber einzuhalten (EULA = End User License Agreement, Endnutzer-Lizenzvertrag). Ein Abo ist etwas anderes als Pay-per-Use: Beim Abo steht der Betrag je Zeitraum fest, bei Pay-per-Use richtet er sich nach der tatsächlichen Nutzung, etwa nach Rechenzeit oder Zahl der Transaktionen.\n• LibreOffice-Lizenz: MPL 2.0 (Mozilla Public License) / LGPLv3 (Lesser General Public License) – der Quellcode ist offen, die Lizenzen sind aber weniger restriktiv als die GPL (GNU General Public License). Sassenhagen darf LibreOffice frei nutzen und sogar anpassen, ohne Änderungen zu veröffentlichen.\n• Datenaspekt: Die vorhandenen Visio-Zeichnungen müssen konvertiert werden (*.vsdx bzw. *.vsd zu *.odg) und nach der Umwandlung geprüft werden.\n• LibreOffice Draw bietet einen Visio-Importfilter, aber keine 100% Kompatibilität – Tests sind erforderlich.\nMerke: Rechtlich ist die Migration unproblematisch, praktisch braucht es Konvertierung und Schulung.",
     "verweis": "Modul 04, Abschnitt 4.4: Lizenzmodelle und EULA",
+    "tipp": "Trenne zwei Fragen: Welcher Art ist die bisherige Lizenz und wie lange gilt sie? Und wann stellt eine freie Lizenz Bedingungen an dich?",
     "wissenspunkt": {
       "id": "M04-gpl-open-source",
       "naehe": "kern"
@@ -4573,6 +4576,7 @@
     "erklaerungKurz": "Lastenheft = WAS will der Auftraggeber? Pflichtenheft = WIE setzt der Auftragnehmer es um? Mit der Freigabe wird das Pflichtenheft verbindlicher Vertragsbestandteil.",
     "erklaerungLang": "Beide Dokumente haben unterschiedliche Ersteller und Leitfragen.\n• Lastenheft: vom Auftraggeber, Anforderungsspezifikation (WAS wird gefordert), Orientierungsvorgabe.\n• Pflichtenheft: vom Auftragnehmer, Lösungsspezifikation mit Architektur, Terminen und Kosten (WIE wird umgesetzt), nach der Freigabe verbindlich.\nMerke: Lastenheft = was? (Kunde), Pflichtenheft = wie? (Dienstleister).",
     "verweis": "Modul 04, Abschnitt 4.1 – Lastenheft vs. Pflichtenheft",
+    "tipp": "Kläre zu jedem Heft drei Dinge: Wer schreibt es, welche Leitfrage beantwortet es, und wie bindend ist es?",
     "wissenspunkt": {
       "id": "M04-lasten-pflichtenheft",
       "naehe": "kern"
@@ -4608,6 +4612,7 @@
     "erklaerungKurz": "Wer GPL-Software nur im eigenen Betrieb anpasst, muss nichts veröffentlichen; bei Weitergabe einer geänderten Fassung ist deren Quellcode unter der GPL offenzulegen (Copyleft).",
     "erklaerungLang": "Die GPL knüpft ihre Pflichten an die Weitergabe.\n• Interner Einsatz und interne Anpassung: keine Offenlegungspflicht.\n• Weitergabe einer geänderten Fassung (z. B. an einen Kunden): Der Quellcode dieser Fassung muss unter der GPL offengelegt werden.\n• Änderungen sind erlaubt; nicht nur Fehlerkorrekturen, sondern die gesamte geänderte Fassung fällt unter das Copyleft.\nMerke: Pflicht entsteht erst bei der Weitergabe, nicht bei der Nutzung.",
     "verweis": "Modul 04, Abschnitt 4.4 – GNU GPL (General Public License)",
+    "tipp": "Trenne die beiden Zeitpunkte im Text. Überlege für jeden, ob jemand anderes die Software erhält und was die GPL dann verlangt.",
     "wissenspunkt": {
       "id": "M04-gpl-open-source",
       "naehe": "kern"
@@ -4643,6 +4648,7 @@
     "erklaerungKurz": "Das Präfix steigt um die Zahl der geliehenen Bits, nicht um die der Subnetze: 2^3 = 8, also /16 + 3 = /19.",
     "erklaerungLang": "Der Azubi addiert die Zahl der Subnetze statt der geliehenen Bits.\n• Gesucht ist n mit 2^n ≥ 8, also n = 3.\n• Neues Präfix: /16 + 3 = /19 (Maske 255.255.224.0).\n• Zur Probe: 13 Hostbits bleiben, 2^13 − 2 = 8190 nutzbare Hosts je Abteilungsnetz.\nMerke: Das Präfix wächst um die geliehenen Bits; die Subnetzzahl ist 2^Bits.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting: ein Netz in mehrere Netze teilen",
+    "tipp": "Ein geliehenes Bit verdoppelt die Zahl der Subnetze. Wie oft musst du verdoppeln, bis du bei acht ankommst?",
     "wissenspunkt": {
       "id": "M04-subnetz-bilden",
       "naehe": "kern"
@@ -4678,6 +4684,7 @@
     "erklaerungKurz": "Maske .192 = /26, also 32 − 26 = 6 Hostbits: 2^6 − 2 = 62 nutzbare Adressen. Für 70 Geräte reicht das Netz nicht.",
     "erklaerungLang": "Hier wird rückwärts gerechnet: Aus der Maske folgt die Zahl der Hosts.\n• 255.255.255.192 = /26, also bleiben 32 − 26 = 6 Hostbits.\n• 2^6 = 64 Adressen, abzüglich Netz- und Broadcastadresse = 62 nutzbare Hosts.\n• 62 < 70: Das Netz reicht nicht; nötig wäre mindestens ein /25 (126 Hosts).\nMerke: Nutzbare Hosts = 2^Hostbits − 2, und die Hostbits ergeben sich aus 32 minus Präfix.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting: ein Netz in mehrere Netze teilen",
+    "tipp": "Rechne die Maske in Netzbits um, der Rest auf 32 sind Hostbits. Überlege, wie viele der Adressen ein Gerät wirklich bekommen darf.",
     "wissenspunkt": {
       "id": "M04-subnetz-bilden",
       "naehe": "kern"
@@ -4993,6 +5000,7 @@
     "erklaerungKurz": "SLAAC: Das Präfix kommt per Router Advertisement vom Router, die Interface-ID in den unteren 64 Bit bildet der Client selbst.",
     "erklaerungLang": "Bei SLAAC teilen sich Router und Client die Arbeit.\n• Router: nennt per Router Advertisement nur das Präfix (hier /64).\n• Client: bildet die Interface-ID (untere 64 Bit) selbst.\n• Stateful DHCPv6 dagegen vergibt und verwaltet die Adressen auf dem Server (UDP 546/547, Multicast).\nMerke: SLAAC = Präfix vom Router, Interface-ID vom Client.",
     "verweis": "Modul 04, Abschnitt 4.5 – DHCP im Betrieb: Relay, Bereich, Ausfallsicherheit",
+    "tipp": "Übersetze „Stateless Address Autoconfiguration“ Wort für Wort. Was steht laut Text in der Nachricht des Routers und was nicht?",
     "wissenspunkt": {
       "id": "M04-ipv6",
       "naehe": "kern"
@@ -5157,6 +5165,7 @@
     "erklaerungKurz": "ping 8.8.8.8 geht (Internet-Zugang OK) → ping www.seite.de findet den Host nicht: Der Name wird nicht aufgelöst. Das ist ein DNS-Problem. nslookup www.seite.de zeigt, ob der DNS-Server die Domain auflösen kann.",
     "erklaerungLang": "Bei „Webseite nicht erreichbar“ arbeitet man ein Diagnose-Flussdiagramm in fester Reihenfolge ab: erst Netzwerk, dann DNS, dann Zielserver.\n• ping 8.8.8.8 (Google DNS): Klappt es, ist die Internet-Anbindung grundsätzlich in Ordnung.\n• ping www.seite.de: Schlägt das fehl, ist entweder DNS schuld (Name nicht auflösbar) oder die Ziel-IP antwortet nicht.\n• nslookup www.seite.de: zeigt, ob DNS die Domain in eine IP übersetzt (z. B. 203.0.113.50). Schlägt nslookup fehl, ist der DNS-Server nicht erreichbar oder kennt die Domain nicht.\n• nslookup OK, aber ping weiterhin fehlgeschlagen: Dann antwortet die Ziel-IP nicht (Firewall der Zielseite oder Server down).\nMerke: Reihenfolge ist entscheidend – erst Netzwerk (ping), dann DNS (nslookup), dann Zielserver.",
     "verweis": "Modul 04, Abschnitt 4.5 – Netzwerk-Diagnostik und Konsolenbefehle",
+    "tipp": "Vergleiche die beiden Tests: Worin unterscheiden sie sich? Was muss beim zweiten zusätzlich gelingen, bevor überhaupt ein Paket losgeht?",
     "wissenspunkt": {
       "id": "M04-fehlersuche-vorgehen",
       "naehe": "kern"
@@ -5208,6 +5217,7 @@
     "erklaerungKurz": "Diagnose-Kommandos strukturiert: Eigene Config → lokales Gateway → Internet → DNS → Route.",
     "erklaerungLang": "Netzwerk-Troubleshooting folgt einer festen Hierarchie – von der eigenen Konfiguration nach außen.\n• ipconfig: Bin ich selbst korrekt konfiguriert?\n• ping 127.0.0.1: Funktioniert der eigene TCP/IP-Stack?\n• ping Gateway: Erreiche ich das LAN?\n• ping 8.8.8.8: Funktioniert das Internet?\n• nslookup: Kann der DNS-Server auflösen?\n• tracert: Wo genau stockt der Weg?\n• Diese Abfolge geht systematisch von Schicht 1 bis zur Namensauflösung (Schichten nach dem OSI-Modell; OSI = Open Systems Interconnection).\nMerke: Systematisch von innen nach außen prüfen spart Zeit gegenüber wildem Ausprobieren.",
     "verweis": "Modul 04, Abschnitt 4.5 – Netzwerk-Troubleshooting-Kommandos",
+    "tipp": "Überlege bei jedem Befehl, wie weit er reicht: nur im eigenen Rechner, bis zum Router oder darüber hinaus. Eine Aufgabe bleibt übrig.",
     "wissenspunkt": {
       "id": "M04-netzbefehle",
       "naehe": "kern"
@@ -5266,6 +5276,7 @@
     "erklaerungKurz": "Kardinalität 1:n modelliert: einer kann viele haben, aber jedes hat nur einen Besitzer.",
     "erklaerungLang": "Das ER-Modell (Entity-Relationship-Modell, Gegenstands-Beziehungs-Modell) ist die Grundlage für das Datenbank-Design.\n• Entitäten sind ‚Dinge‘ – hier Mitarbeiter und Geräte.\n• Attribute sind ‚Eigenschaften‘ – hier z. B. Name und Modell.\n• Beziehungen zeigen ‚Verbindungen‘ mit Kardinalitäten, sie beantworten die Frage „wie viele?“.\n• Im Beispiel 1:n steht die ‚1‘ bei Mitarbeiter (ein MA = ein Mitarbeiter), die ‚n‘ bei Gerät (viele Geräte).\n• In SQL (Structured Query Language, Datenbank-Abfragesprache) sieht das so aus: Tabelle Mitarbeiter(MitarbeiterID, Name, Abteilung); Tabelle Gerät(GeräteID, Modell, MitarbeiterID_FK, ...).\nMerke: Der Fremdschlüssel MitarbeiterID_FK (FK = Foreign Key, Fremdschlüssel) in der Tabelle Gerät erzwingt die Beziehung.",
     "verweis": "Modul 04, Abschnitt 4.8 – ER-Modell Kardinalität",
+    "tipp": "Suche die Hauptwörter, über die Daten gespeichert werden. Lies dann den Satz in beide Richtungen: Wie viele gehören jeweils dazu?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -5383,6 +5394,7 @@
     "erklaerungKurz": "Leere Raute = Aggregation: der Teil überlebt das Ganze. Ausgefüllte Raute = Komposition: der Teil verschwindet mit dem Ganzen.",
     "erklaerungLang": "Aggregation und Komposition sind beide Teil-Ganzes-Beziehungen; sie unterscheiden sich nur in der Stärke der Abhängigkeit.\n• Aggregation (leere Raute): schwache Abhängigkeit. Der Teil existiert unabhängig weiter, wenn das Ganze wegfällt – Team ◇ Spieler.\n• Komposition (ausgefüllte Raute): starke Abhängigkeit. Der Teil wird mit dem Ganzen zerstört – Haus ◆ Zimmer.\n• Die Raute steht immer am Ende des Ganzen, nicht am Ende des Teils.\n• Prüffrage: Überlebt der Teil das Ganze? Ja, dann Aggregation; nein, dann Komposition.\nMerke: Leere Raute = überlebt, ausgefüllte Raute = geht mit unter.",
     "verweis": "Modul 04, Abschnitt 4.7: UML-Klassendiagramm, Aggregation und Komposition",
+    "tipp": "Bestimme erst die Art der Beziehung zwischen Team und Spieler, dann wie stark eine Seite von der anderen abhängt. Welches UML-Zeichen passt dazu?",
     "wissenspunkt": {
       "id": "M04-uml-klassendiagramm",
       "naehe": "kern"
@@ -5504,6 +5516,7 @@
     "erklaerungKurz": "Implementierung einer Schnittstelle: gestrichelte Linie mit leerer Pfeilspitze. Vererbung: durchgezogene Linie mit leerer Pfeilspitze.",
     "erklaerungLang": "Beide Beziehungen zeigen von unten nach oben und tragen dieselbe leere Pfeilspitze; unterschieden werden sie allein an der Linienart.\n• Vererbung (Generalisierung): durchgezogene Linie, leere Pfeilspitze – Auto ist eine Art Fahrzeug.\n• Implementierung einer Schnittstelle: gestrichelte Linie, leere Pfeilspitze – Rechnung erfüllt <<Druckbar>>.\n• Die Schnittstelle trägt über ihrem Namen den Stereotyp <<interface>> und schreibt nur Methodenköpfe vor.\n• Eine Klasse hat in vielen Sprachen genau eine Oberklasse, kann aber mehrere Schnittstellen erfüllen.\nMerke: Durchgezogen heißt ist-eine-Art, gestrichelt heißt erfüllt-den-Vertrag.",
     "verweis": "Modul 04, Abschnitt 4.7: UML-Klassendiagramm, Schnittstelle und Vererbung",
+    "tipp": "Zeichne dir beide Beziehungen auf. Prüfe zwei Merkmale einzeln: die Art der Linie und das Aussehen der Spitze.",
     "wissenspunkt": {
       "id": "M04-uml-klassendiagramm",
       "naehe": "kern"
@@ -5769,6 +5782,7 @@
     "erklaerungKurz": "Aggregation = leere Raute, der Teil überlebt. Komposition = ausgefüllte Raute, der Teil geht mit dem Ganzen unter.",
     "erklaerungLang": "Aggregation und Komposition beantworten dieselbe Frage – gehört A zu B? – mit unterschiedlicher Verbindlichkeit.\n• Aggregation: leere Raute, schwache Abhängigkeit. Team ◇ Spieler: Wird das Team aufgelöst, bleibt der Spieler im System.\n• Komposition: ausgefüllte Raute, starke Abhängigkeit. Haus ◆ Zimmer: Wird das Haus abgerissen, verschwinden auch die Zimmer.\n• Die Raute steht immer am Ende des Ganzen; das Teil hängt am anderen Ende der Linie.\n• Prüffrage in der Klausur: Überlebt der Teil das Ganze? Ja, dann leere Raute; nein, dann ausgefüllte.\nMerke: Leere Raute = überlebt, ausgefüllte Raute = geht mit unter.",
     "verweis": "Modul 04, Abschnitt 4.7: UML-Klassendiagramm, Aggregation und Komposition",
+    "tipp": "Frage bei beiden: Wie wirkt es sich auf das eine Objekt aus, wenn man das andere entfernt? Beschreibe auch die Zeichnung.",
     "schluesselbegriffe": {
       "pflicht": [
         "Aggregation",
@@ -5873,6 +5887,7 @@
     "erklaerungKurz": "Skriptsprachen werden interpretiert, also zur Laufzeit zeilenweise ausgeführt. Kompilierte Sprachen werden vorher einmal in Maschinencode übersetzt.",
     "erklaerungLang": "Der Unterschied liegt im Zeitpunkt der Übersetzung, nicht im Sprachumfang.\n• Kompilierte Sprache (C, C++, Rust): Der Compiler übersetzt den Quellcode einmalig in Maschinencode. Das Ergebnis läuft schnell, ist aber an Betriebssystem und Prozessor gebunden.\n• Skriptsprache (Python, Bash, PowerShell, JavaScript): Ein Interpreter liest den Quellcode zur Laufzeit und führt ihn zeilenweise aus. Das ist langsamer, dafür läuft dasselbe Skript überall, wo der Interpreter vorhanden ist.\n• Praktische Folge: Fehler zeigen sich beim Skript erst beim Ausführen der betreffenden Zeile, beim Compiler dagegen schon beim Übersetzen.\nMerke: Compiler übersetzt einmal vorher, Interpreter liest jedes Mal mit.",
     "verweis": "Modul 04, Abschnitt 4.6: Skriptsprachen sowie Compiler und Interpreter",
+    "tipp": "Überlege, wer den Quellcode in Maschinenbefehle umsetzt und zu welchem Zeitpunkt das jeweils geschieht.",
     "wissenspunkt": {
       "id": "M04-sprachen",
       "naehe": "kern"
@@ -5908,6 +5923,7 @@
     "erklaerungKurz": "Wiederkehrende Wartungsaufgaben auf Windows automatisiert man mit PowerShell – das Windows-Gegenstück zum Shell-Skript unter Linux.",
     "erklaerungLang": "Die Wahl der Sprache folgt aus zwei Fragen: Welches Betriebssystem, und wird die Aufgabe wiederholt?\n• Wiederkehrende Wartung spricht für eine Skriptsprache: kein Übersetzungslauf, keine Verteilung einer ausführbaren Datei, Änderungen wirken sofort.\n• Windows spricht für PowerShell; unter Linux oder Unix wäre es ein Shell-Skript in Bash.\n• Python wäre ebenfalls möglich, setzt aber einen installierten Interpreter voraus – PowerShell bringt Windows mit.\n• Eine kompilierte Sprache wie C++ lohnt sich, wenn Geschwindigkeit oder systemnaher Zugriff zählen, nicht bei einem nächtlichen Aufräumlauf.\nMerke: Wiederkehrende Wartung heißt Skriptsprache – unter Windows PowerShell, unter Linux Bash.",
     "verweis": "Modul 04, Abschnitt 4.6: Skriptsprachen",
+    "tipp": "Kläre zwei Fragen: Auf welchem Betriebssystem läuft die Aufgabe, und um welche Art von Aufgabe geht es?",
     "wissenspunkt": {
       "id": "M04-sprachen",
       "naehe": "kern"
@@ -6037,6 +6053,7 @@
     "erklaerungKurz": "Der Compiler erzeugt je Quelldatei eine Objektdatei. Erst der Linker fügt sie mit den Bibliotheken zur ausführbaren Datei zusammen.",
     "erklaerungLang": "Der Fall trennt die beiden Schritte, die in der Prüfung gern zu einem verschmelzen.\n• Der Compiler arbeitet je Quelldatei: Aus drei Quelldateien werden drei Objektdateien, jede für sich fehlerfrei.\n• Der Linker löst danach die Verweise zwischen den Objektdateien auf und bindet die Bibliothek dazu. Erst sein Ergebnis ist ausführbar.\n• Typische Linker-Fehlermeldung: ein Symbol wird nicht gefunden, weil eine Objektdatei oder eine Bibliothek fehlt – der Compiler hatte davon nichts gemerkt.\n• Bei interpretierten Sprachen entfällt beides; dort liest der Interpreter den Quellcode zur Laufzeit.\nMerke: Compiler übersetzt Teile, Linker macht daraus ein Ganzes.",
     "verweis": "Modul 04, Abschnitt 4.6: Compiler, Linker und Interpreter",
+    "tipp": "Verfolge den Weg vom Quelltext zum fertigen Programm: Was entsteht nach dem Übersetzen, und was fehlt dann noch?",
     "wissenspunkt": {
       "id": "M04-entwicklungswerkzeuge",
       "naehe": "kern"
@@ -6072,6 +6089,7 @@
     "erklaerungKurz": "Die Bibliothek ist eine Sammlung vordefinierter Funktionen, die der eigene Code aufruft. Das Framework ist ein Rahmen, der den Aufbau vorgibt und den eigenen Code aufruft.",
     "erklaerungLang": "Der Unterschied liegt in der Richtung des Aufrufs – daran erkennt man beide sicher.\n• Bibliothek: eine Sammlung vordefinierter Funktionen, zum Beispiel math.h in C oder numpy in Python. Der eigene Code entscheidet, wann er sie aufruft.\n• Framework: ein strukturierter Rahmen für eine Anwendung, zum Beispiel Spring in Java, Django in Python oder Angular in TypeScript. Es gibt Aufbau und Ablauf vor und ruft den eigenen Code an den dafür vorgesehenen Stellen auf.\n• Praktische Folge: Eine Bibliothek lässt sich leicht austauschen, ein Framework prägt die ganze Anwendung.\n• Beide sparen Arbeit, weil man Bewährtes nicht neu schreibt.\nMerke: Die Bibliothek rufst du auf, das Framework ruft dich auf.",
     "verweis": "Modul 04, Abschnitt 4.6: Bibliotheken und Frameworks",
+    "tipp": "Überlege, wer wen aufruft: dein Code den fremden oder der fremde Code deinen?",
     "wissenspunkt": {
       "id": "M04-entwicklungswerkzeuge",
       "naehe": "kern"
@@ -6158,6 +6176,7 @@
     "erklaerungKurz": "Software-Ergonomie heißt: einfach, intuitiv, nicht überladen. 28 ungegliederte Felder verletzen genau das.",
     "erklaerungLang": "Beim Entwurf von Bildschirmausgabemasken nennt der Prüfungskatalog drei Prinzipien, und sie betreffen verschiedene Dinge.\n• Software-Ergonomie: einfach, intuitiv, keine Überladung. Viele Felder werden gruppiert, beschriftet und bei Bedarf auf mehrere Schritte verteilt.\n• Corporate Identity: Farben, Logos und Schriftzüge des Unternehmens – die Maske soll erkennbar zum Träger gehören.\n• Barrierefreiheit: große Schriften, hoher Kontrast, Bedienbarkeit über die Tastatur.\n• Im geschilderten Entwurf ist nur das erste Prinzip erkennbar verletzt; über die beiden anderen sagt die Beschreibung nichts.\nMerke: Ergonomie betrifft die Bedienbarkeit, Corporate Identity das Aussehen, Barrierefreiheit den Zugang.",
     "verweis": "Modul 04, Abschnitt 4.7: Bildschirmausgabemasken und Entwurfsprinzipien",
+    "tipp": "Beschreibe zuerst in eigenen Worten, was am Entwurf stört. Prüfe dann bei jedem Prinzip der Auswahl, was es erreichen soll.",
     "wissenspunkt": {
       "id": "M04-gui-ergonomie",
       "naehe": "kern"
@@ -6236,6 +6255,7 @@
     "erklaerungKurz": "Objektorientiert heißt: Klassen beschreiben Attribute und Methoden, Objekte sind ihre Instanzen. Der Fokus liegt auf dem WAS statt auf dem WIE; Modularität und Wiederverwendung machen große Projekte wartbar.",
     "erklaerungLang": "Die drei richtigen Aussagen sind genau die Merkmale, an denen die Prüfung die Herangehensweise erkennt.\n• Klasse und Objekt: Die Klasse ist der Bauplan mit Attributen (Daten) und Methoden (Verhalten), das Objekt die daraus erzeugte Instanz.\n• WAS statt WIE: Prozedural beschreibt den Ablauf, objektorientiert die Objekte – deshalb heißt es Herangehensweise und nicht Sprache.\n• Modularität und Wiederverwendung: Sie sind der Grund, warum große Projekte objektorientiert entwickelt werden – die prozedurale Code-Wiederholung entfällt.\n• Nicht zutreffend: der reine Schritt-für-Schritt-Ablauf (prozedural), die Sprachen C, Pascal und Bash (prozedural) und Daten in globalen Variablen statt gekapselt in Objekten.\nMerke: Klasse ist der Bauplan, Objekt die Instanz – und der Blick geht auf das WAS, nicht auf das WIE.",
     "verweis": "Modul 04, Abschnitt 4.6: Prozedurale und objektorientierte Programmierung",
+    "tipp": "Grenze die Herangehensweise gegen die prozedurale ab. Prüfe jede Aussage einzeln: Womit beginnt der Entwurf, und wie ist der Code gegliedert?",
     "wissenspunkt": {
       "id": "M04-sprachen",
       "naehe": "kern"
@@ -6683,6 +6703,7 @@
     "erklaerungKurz": "Cloud: schnell startklar, aber die Kalkulationen verlassen das Haus. Lokal: Die Daten bleiben drin, aber Hardware und Betrieb kosten. Bei Vertraulichem spricht viel für lokal.",
     "erklaerungLang": "Die Entscheidung hängt an den Daten, die hineingehen.\n• Der Cloud-Dienst ist sofort nutzbar und braucht keine eigene Hardware; dafür verlassen die Eingaben das Unternehmen, und die Nutzungsbedingungen zur Trainingsnutzung müssen passen.\n• Die lokale Lösung hält die Daten im Haus, verlangt aber leistungsfähige Hardware, meist mit Grafikprozessoren, und eigenen Betrieb.\nMerke: Je vertraulicher die Eingaben, desto mehr spricht für lokalen Betrieb oder einen Vertrag ohne Trainingsnutzung.",
     "verweis": "Modul 04, Abschnitt 4.3 – KI-Software auswählen",
+    "tipp": "Vergleiche beide Betriebsarten unter denselben Maßstäben, vom Start bis zum Alltag. Stütze deinen Rat auf eine Besonderheit aus der Aufgabe.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -7591,6 +7612,7 @@
     "erklaerungKurz": "Der Ablauf hat vier Schritte: Discover, Offer, Request, Acknowledge. Der Mitschnitt bricht nach dem zweiten ab — der Client hat also gerade keine gültige Adresse erhalten.",
     "erklaerungLang": "Der Mitschnitt zeigt nicht das Ende der Vergabe, sondern ihre Mitte.\n• Discover: Der Client sucht per Rundruf einen Server.\n• Offer: Ein Server bietet eine Adresse an — mehrere Server dürfen anbieten, entschieden ist damit nichts.\n• Request: Der Client fordert genau eines dieser Angebote an und teilt das den übrigen Servern mit.\n• Acknowledge: Der Server bestätigt endgültig; erst jetzt gilt die Adresse für die Dauer der Gültigkeitszeit.\n• Fehlen Request und Acknowledge, ist die Suche genau dort steckengeblieben — der nächste Blick gilt der Antwort des Clients, nicht dem Namensdienst.\nMerke: Ein Angebot ist keine Zuweisung — im Mitschnitt zählt der letzte Schritt, nicht der erste.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP-DORA-Ablauf und Lease-Management",
+    "tipp": "Schreibe die Nachrichten der DHCP-Vergabe der Reihe nach auf. An welcher Stelle endet der Mitschnitt, und was gilt zu diesem Zeitpunkt?",
     "wissenspunkt": {
       "id": "M04-dhcp-ablauf",
       "naehe": "kern"
@@ -7806,6 +7828,7 @@
     "erklaerungKurz": "Unterschiede: (1) Ersteller (Kunde vs. Dienstleister), (2) Inhalt (WAS vs. WIE), (3) Verbindlichkeit (informativ vs. vertraglich bindend).",
     "erklaerungLang": "Lastenheft und Pflichtenheft unterscheiden sich in Ersteller, Detailtiefe und Verbindlichkeit.\n• Ersteller: Das Lastenheft kommt vom Auftraggeber (Wolterding), das Pflichtenheft vom IT-Dienstleister.\n• Inhalt Lastenheft: Anforderungen, Ziele, Umfang – z. B. Schnittstellen zu bestehenden Systemen, Reporting, Multi-User-Unterstützung.\n• Inhalt Pflichtenheft: die technische Konkretisierung der Wolterding-Anforderungen – z. B. Datenbankschema, verwendete Technologien, Performance-Anforderungen.\n• Verbindlichkeit: Das Lastenheft ist eine Guideline (Leitlinie) und nicht bindend, das Pflichtenheft ist bindend und Vertragsbestandteil.\nMerke: Bei Abweichungen ist Wolterding zu informieren und muss zustimmen (Change-Management = Änderungsmanagement).",
     "verweis": "Modul 04, Abschnitt 4.1: Projektdokumentation und Verträge",
+    "tipp": "Stell dir den Ablauf eines Projekts vor, in dem beide Hefte entstehen. Vergleiche sie dann Punkt für Punkt unter denselben Gesichtspunkten.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -7877,6 +7900,7 @@
     "erklaerungKurz": "Lastenheft = WAS, Auftraggeber, Anforderungen. Pflichtenheft = WIE, Auftragnehmer, Umsetzung, vertraglich bindend.",
     "erklaerungLang": "Das Lastenheft ist die Kundensicht, das Pflichtenheft die Sicht der Fachleute.\n• Lastenheft: WAS wird benötigt – aufgeschrieben vom Kunden.\n• Pflichtenheft: WIE wird es gemacht – aufgeschrieben von den Fachleuten.\n• Merksatz: LH = Kundenwunsch, PH = Lösung (LH = Lastenheft, PH = Pflichtenheft).\n• Diese Unterscheidung ist zentral für die tägliche Arbeit im IT-Projektmanagement.\nMerke: Erst fragen „Wer hat das geschrieben?“ – dann ist die Zuordnung eindeutig.",
     "verweis": "Modul 04, Abschnitt 4.1: Lastenheft vs. Pflichtenheft",
+    "tipp": "Frage bei jedem Merkmal: Spricht hier der Kunde oder die Fachleute, die es umsetzen?",
     "wissenspunkt": {
       "id": "M04-lasten-pflichtenheft",
       "naehe": "kern"
@@ -7912,6 +7936,7 @@
     "erklaerungKurz": "Abweichungen zwischen Lastenheft und Pflichtenheft müssen dokumentiert, mit dem Auftraggeber geklärt und genehmigt sein (Change-Management). Dies ist best practice und schützt beide Seiten.",
     "erklaerungLang": "Ist eine Anforderung nicht umsetzbar, gilt: dokumentieren, mitteilen, Alternative anbieten, Genehmigung einholen.\n• Ausgangslage: Der IT-Dienstleister erstellt das Pflichtenheft und bemerkt, dass eine Anforderung aus dem Lastenheft technisch nicht oder nur mit großem Aufwand umsetzbar ist.\n• Die Abweichung im Pflichtenheft dokumentieren.\n• Bardenhagen mitteilen – mit Begründung.\n• Eine Alternative anbieten oder die Mehrkosten angeben.\n• Die Genehmigung des Auftraggebers einholen.\nMerke: Das ist Change-Management (Änderungsmanagement) und schützt beide Parteien vor späteren Konflikten – die Dokumentation ist dabei das Wichtigste.",
     "verweis": "Modul 04, Abschnitt 4.1: Change-Management und Vertragsmanagement",
+    "tipp": "Überlege, welche Rollen Auftraggeber und Dienstleister haben und welche Folgen eine Lücke im Pflichtenheft später bei der Abnahme haben kann.",
     "wissenspunkt": {
       "id": "M04-abnahme-aenderung",
       "naehe": "kern"
@@ -8056,6 +8081,7 @@
     "erklaerungKurz": "Mitarbeiter–Projekt ist m:n: viele Mitarbeiter arbeiten an vielen Projekten.",
     "erklaerungLang": "Mitarbeiter und Projekt stehen in einer m:n-Beziehung, die über eine Zwischentabelle abgebildet wird.\n• Realistisches Szenario bei Kettwig: Mitarbeiter Max arbeitet in Projekt A (CNC-Programmierung) und parallel in Projekt B (Qualitätskontrolle). CNC = Computerized Numerical Control, rechnergestützte Maschinensteuerung.\n• Gleichzeitig hat Projekt A die Mitarbeiter Max, Petra und Klaus.\n• Beides zusammen ist eindeutig m:n, keine 1:n.\n• Umsetzung: Tabelle MitarbeiterProjekt mit MitarbeiterID (FK = Foreign Key, Fremdschlüssel), ProjektID (FK), ggf. Rolle/Funktion, ggf. Stundenanzahl.\nMerke: Die Zwischentabelle erlaubt flexible Zuordnungen ohne Datenredundanz.",
     "verweis": "Modul 04, Abschnitt 4.8 – ER-Modell für komplexe Szenarien",
+    "tipp": "Lies die Beziehung von links nach rechts und zurück und notiere, wie viele jeweils möglich sind. Überlege dann, wo die Verweise gespeichert werden.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -8193,6 +8219,7 @@
     "erklaerungKurz": "GPL = streng (Copyleft), MIT = locker (permissiv), Proprietär = geheim, Freeware = kostenlos (aber nicht offen), Open Source = offen (aber nicht unbedingt kostenlos).",
     "erklaerungLang": "Die Lizenzen unterscheiden sich darin, ob der Quellcode offen ist und ob Änderungen veröffentlicht werden müssen.\n• GPL (Linux, GNU): Copyleft, Quellcode offen, bei Weitergabe wird die geänderte Fassung offengelegt (GPL = GNU General Public License).\n• MIT (jQuery, Rails): sehr permissiv, wenig Bedingungen – Änderungen können proprietär bleiben (MIT = Massachusetts Institute of Technology).\n• Proprietär (Windows, Adobe): Quellcode verschlossen, der Hersteller hat die Kontrolle.\n• Freeware (viele Spiele, Virenscanner): kostenlos zum Download, aber proprietär.\n• Open Source: Der Quellcode ist offen, aber nicht unbedingt kostenlos – manche Linux-Distributionen kosten Geld.\nMerke: Für IT-Profis ist die Unterscheidung GPL vs. MIT vs. Proprietär zentral.",
     "verweis": "Modul 04, Abschnitt 4.4 – Lizenzmodelle im Überblick",
+    "tipp": "Frage bei jeder Lizenz: Darf ich den Quellcode sehen, was kostet sie, und was verlangt sie, wenn ich etwas weitergebe?",
     "wissenspunkt": {
       "id": "M04-lizenzmodelle",
       "naehe": "kern"
@@ -8228,6 +8255,7 @@
     "erklaerungKurz": "Linux ist Open Source und kostenlos. GPL-Lizenzen sind Copyleft: Nur wenn Hohenlimburg Linux modifiziert und verteilt, muss es Änderungen offenlegen. Reine Nutzung ist unproblematisch.",
     "erklaerungLang": "Linux intern zu nutzen ist kostenlos und lizenzrechtlich unkritisch – das Copyleft greift erst beim Verteilen einer geänderten Version.\n• Download und Installation auf den 50 Workstations sind erlaubt und kostenlos.\n• Es fallen keine Lizenzgebühren an.\n• Das GPL-Copyleft greift nur, wenn Hohenlimburg Linux ändert UND die geänderte Version verteilt (GPL = GNU General Public License). Reine interne Nutzung ist unkritisch.\n• Professionelle Unterstützung ist optional, aber verfügbar (Red Hat, Canonical).\n• Sicherheitsupdates sind ständig verfügbar.\nMerke: Hier liegt eine häufige Missverständnis-Quelle – viele Unternehmen fürchten GPL-Probleme, die gar nicht zutreffen, solange sie nicht geändert weitergeben.",
     "verweis": "Modul 04, Abschnitt 4.4 – Praktische Bedeutung von Open-Source-Lizenzen für Unternehmen",
+    "tipp": "Unterscheide Nutzen, Ändern und Weitergeben. Bei welcher dieser Handlungen stellen freie Lizenzen Bedingungen?",
     "wissenspunkt": {
       "id": "M04-gpl-open-source",
       "naehe": "kern"
@@ -8349,6 +8377,7 @@
     "erklaerungKurz": "IPsec nutzt AES für symmetrische Verschlüsselung und Diffie-Hellman für den sicheren Schlüsselaustausch.",
     "erklaerungLang": "IPsec baut eine sichere Verbindung in mehreren Phasen auf – vom Schlüsselaustausch bis zur Datenverschlüsselung.\n• Phase 1 (IKE): Diffie-Hellman-Schlüsselaustausch, um über ein unsicheres Netz einen gemeinsamen Schlüssel zu vereinbaren (IKE = Internet Key Exchange).\n• Phase 2: Mit dem gemeinsamen Schlüssel wird eine symmetrische Verschlüsselung aufgebaut (z. B. AES-256).\n• Datenverschlüsselung: Die IPsec-Pakete werden mit AES verschlüsselt (AES = Advanced Encryption Standard).\n• Integrität: SHA-256 oder Ähnliches authentifiziert die Pakete (SHA = Secure Hash Algorithm).\nMerke: IPsec – erst Schlüssel aushandeln (IKE/Diffie-Hellman), dann symmetrisch verschlüsseln (AES) und die Integrität sichern (SHA).",
     "verweis": "Modul 04, Abschnitt 4.5: VPN-Verschlüsselung und IPSec",
+    "tipp": "Ein VPN muss zwei Aufgaben lösen: sich über ein unsicheres Netz auf ein Geheimnis einigen und danach viel Verkehr schützen. Prüfe beide Hälften.",
     "wissenspunkt": {
       "id": "M04-vpn",
       "naehe": "kern"
@@ -8526,6 +8555,7 @@
     "erklaerungKurz": "Zero-Trust = Keine implizite Vertrauenswürdigkeit. Jeder Zugriff wird authentifiziert und autorisiert, auch im VPN.",
     "erklaerungLang": "Zero-Trust ersetzt das alte Perimeter-Modell: Nicht wer im Netz ist, gilt als vertrauenswürdig, sondern jeder Zugriff wird einzeln geprüft.\n• Altes Modell (Perimeter Security): Wer über WLAN/VPN verbunden ist, darf auf alle Ressourcen zugreifen – wird das Passwort gehackt, hat der Angreifer Vollzugriff.\n• Zero-Trust: Jeder Zugriff wird überprüft (Multi-Faktor-Authentifizierung).\n• Gerätekonformität wird kontrolliert (ist das Gerät aktualisiert, nicht infiziert?); Zugriff wird nach Rolle und Kontext gewährt (Least Privilege); Audit-Protokollierung aller Zugriffe.\n• Bei Remote-Arbeit besonders wichtig: Eine WLAN-Verbindung bedeutet nicht automatisch Vertrauenswürdigkeit.\nMerke: Zero-Trust = „niemals vertrauen, immer prüfen“ – Zugriff nur nach Identität, Gerät und Rolle.",
     "verweis": "Modul 04, Abschnitt 4.5: Zero-Trust und moderne VPN-Architektur",
+    "tipp": "Übersetze den Namen wörtlich. Vergleiche dann mit dem älteren Modell: Was galt dort, sobald jemand im WLAN oder VPN angemeldet war?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -8674,6 +8704,7 @@
     "erklaerungKurz": "High Availability ohne Failover-Funktion: Jeder Server hat einen ANDEREN Pool-Bereich (Split-Scope), damit Doppelvergaben vermieden werden. Fällt Server 1 aus, antwortet Server 2 mit seinen Adressen.",
     "erklaerungLang": "Für Ausfallsicherheit (HA = High Availability) teilt man den Adress-Pool auf zwei DHCP-Server auf (Split-Scope).\n• Netz 192.168.1.0/24 wird aufgeteilt: DHCP-Server 1 vergibt 192.168.1.2–192.168.1.127 (die .1 ist meist das Gateway), DHCP-Server 2 vergibt 192.168.1.128–192.168.1.254.\n• Clients fragen per Broadcast; antwortet Server 1 nicht, bekommt der Client die Adresse von Server 2.\n• Beide Server sollten die gleiche Lease-Zeit konfigurieren.\n• Mit Failover-Funktion (Lease-Abgleich) dürfen beide auch aus einem gemeinsamen Bereich vergeben – die fehlt bei Silbermann, deshalb die Aufteilung.\nMerke: Ohne Lease-Abgleich nie zwei Server mit demselben Bereich – sonst Doppelvergabe.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP High Availability",
+    "tipp": "Überlege bei jeder Lösung zwei Dinge: Was passiert, wenn ein Server ausfällt, und kann eine Adresse zweimal vergeben werden?",
     "wissenspunkt": {
       "id": "M04-dhcp-ausfallsicherheit",
       "naehe": "kern"
