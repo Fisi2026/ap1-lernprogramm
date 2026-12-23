@@ -1,6 +1,6 @@
 # CK1bb – Fragetyp-Kern `neutypen/` klarer (23.12.2026)
 
-Alle 27 Dateien ganz gelesen, in elf davon und in `pruefe.ts` vier Umbauten, je ein Commit. Kein Verhalten geändert. Kürzer wurde es praktisch nicht. Damit ist der Kern durch.
+Alle 27 Dateien ganz gelesen, in zwölf davon und in `pruefe.ts` vier Umbauten, je ein Commit. Kein Verhalten geändert. Kürzer wurde es praktisch nicht. Damit ist der Kern durch.
 
 | Umbau | Vorher | Nachher |
 |---|---|---|

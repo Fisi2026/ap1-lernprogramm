@@ -10,11 +10,10 @@ import { Label } from "@/components/ui/label";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { anordnung, kanten, type NetzplanDaten } from "@/kern/netzplan";
 import { netzplanTexte, NETZ_FELDER, type NetzFeld } from "@/kern/neutypen/netzplan_rechnen";
-import { neuMaximum, neuUrteile } from "@/kern/neutypen/register";
 import { leseAntwort } from "@/kern/neutypen/vertrag";
 import { istObjekt, istText } from "@/kern/pruefe";
 import { cn } from "cn";
-import { Bestaetigung } from "./Bestaetigung";
+import { NeuBestaetigung } from "./Bestaetigung";
 import type { EingabeProps } from "./vertrag";
 
 /* Masse des Knotens und der Luecken – die Pfeile rechnen damit. */
@@ -54,7 +53,8 @@ function aufraeumen(w: Werte): { werte: Partial<Werte> } | undefined {
   return Object.keys(werte).length ? { werte } : undefined;
 }
 
-export function NetzplanEingabe({ frage, antwort, aufAntwort, gesperrt, aufgegeben, nurAnzeige }: EingabeProps<"netzplan">) {
+export function NetzplanEingabe(props: EingabeProps<"netzplan">) {
+  const { frage, antwort, aufAntwort, gesperrt } = props;
   const a = leseAntwort(antwort);
   const stand = leseWerte(a.werte);
   const abgefragt = new Set<NetzFeld>(frage.abfrage.felder);
@@ -96,8 +96,7 @@ export function NetzplanEingabe({ frage, antwort, aufAntwort, gesperrt, aufgegeb
         <Projektdauer wert={stand.projektdauer} gesperrt={gesperrt} aufWert={(w) => setze({ ...stand, projektdauer: w })} />
       )}
       {gesperrt && (
-        <Bestaetigung urteile={neuUrteile(frage, antwort)} texte={netzplanTexte(frage)} maximum={neuMaximum(frage)} antwort={a}
-                      aufAntwort={aufAntwort} aufgegeben={aufgegeben === true} nurAnzeige={nurAnzeige === true} />
+        <NeuBestaetigung {...props} texte={netzplanTexte(frage)} />
       )}
     </div>
   );

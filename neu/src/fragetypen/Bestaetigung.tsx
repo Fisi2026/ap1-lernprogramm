@@ -5,8 +5,10 @@ import { useId } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import type { ElementUrteil, NeuAntwort } from "@/kern/neutypen/vertrag";
+import { neuMaximum, neuUrteile } from "@/kern/neutypen/register";
+import { leseAntwort, type ElementUrteil, type NeuAntwort, type NeuFrage } from "@/kern/neutypen/vertrag";
 import { brauchtBestaetigung, erreicht, zaehlt } from "@/kern/neutypen/vorschlag";
+import type { EingabeProps } from "./vertrag";
 
 /** Was zu einem Element angezeigt wird. */
 export interface ElementText { name: string; loesung: string }
@@ -63,6 +65,15 @@ export function Bestaetigung({ urteile, texte, maximum, antwort, aufAntwort, auf
         </div>
       )}
     </section>
+  );
+}
+
+/** Die Bestaetigung eines Fragetyps aus dem Register: Urteile und Hoechstpunktzahl rechnet sein Bewerter. */
+export function NeuBestaetigung({ frage, antwort, aufAntwort, aufgegeben, nurAnzeige, texte }:
+  Pick<EingabeProps, "antwort" | "aufAntwort" | "aufgegeben" | "nurAnzeige"> & { frage: NeuFrage; texte: ReadonlyMap<string, ElementText> }) {
+  return (
+    <Bestaetigung urteile={neuUrteile(frage, antwort)} texte={texte} maximum={neuMaximum(frage)} antwort={leseAntwort(antwort)}
+                  aufAntwort={aufAntwort} aufgegeben={aufgegeben === true} nurAnzeige={nurAnzeige === true} />
   );
 }
 

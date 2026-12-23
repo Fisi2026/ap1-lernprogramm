@@ -4,10 +4,9 @@
    ⛔ Gerechnet wird im Kern (`kern/neutypen/gantt.ts`), gezeichnet mit `Feldzeilen` (nur benutzt).
    ⚠️ Die Vorschau zeigt nur, was der Lerner eingetragen hat (und die vorgegebenen Balken) – nie die Loesung. */
 import { achse, fragtBalken, fragtDeps, gegebene, lerner, soll, type Lerner, type Tage } from "@/kern/neutypen/gantt";
-import { neuMaximum, neuUrteile } from "@/kern/neutypen/register";
 import { leseAntwort } from "@/kern/neutypen/vertrag";
 import { istObjekt } from "@/kern/pruefe";
-import { Bestaetigung, type ElementText } from "./Bestaetigung";
+import { NeuBestaetigung, type ElementText } from "./Bestaetigung";
 import { Feldzeilen } from "./Feldzeilen";
 import type { FeldWert, Zelle } from "./feldzelle";
 import type { EingabeProps } from "./vertrag";
@@ -39,7 +38,8 @@ function aufraeumen(w: Werte): { werte: Partial<Werte> } | undefined {
   return Object.keys(werte).length ? { werte } : undefined;
 }
 
-export function GanttEingabe({ frage, antwort, aufAntwort, gesperrt, aufgegeben, nurAnzeige }: EingabeProps<"gantt">) {
+export function GanttEingabe(props: EingabeProps<"gantt">) {
+  const { frage, antwort, aufAntwort, gesperrt } = props;
   const a = leseAntwort(antwort);
   const stand = leseWerte(frage, a.werte);
   const fest = gegebene(frage);
@@ -51,8 +51,7 @@ export function GanttEingabe({ frage, antwort, aufAntwort, gesperrt, aufgegeben,
       <Zeiten frage={frage} stand={stand} soll={s} gesperrt={gesperrt} aufStand={(neu) => aufAntwort(aufraeumen(neu))} />
       {fragtDeps(frage) && <Abhaengigkeiten frage={frage} stand={stand} gesperrt={gesperrt} aufStand={(neu) => aufAntwort(aufraeumen(neu))} />}
       {gesperrt && (
-        <Bestaetigung urteile={neuUrteile(frage, antwort)} texte={texte(frage, s)} maximum={neuMaximum(frage)} antwort={a}
-                      aufAntwort={aufAntwort} aufgegeben={aufgegeben === true} nurAnzeige={nurAnzeige === true} />
+        <NeuBestaetigung {...props} texte={texte(frage, s)} />
       )}
     </div>
   );
