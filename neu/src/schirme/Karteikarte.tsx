@@ -297,7 +297,7 @@ function Fragenseite({ frage, herkunft, hinweis, merk, bildtext, fuss, breit = f
       <Merkmalzeile frage={frage} herkunft={herkunft} hinweis={hinweis} />
       {FRAGETEXT_IST_EINGABE.has(wirkTyp(frage)) ? (
         <p className="max-w-[62ch] text-[0.8125rem] text-muted-foreground">
-          Der Fragetext steht rechts — die Lücken sind Teil des Satzes.
+          Der Fragetext steht im Antwortfeld — die Lücken sind Teil des Satzes.
         </p>
       ) : (
         <Fragetext frage={frage} tooltips={!!merk?.stand.glossarTip}

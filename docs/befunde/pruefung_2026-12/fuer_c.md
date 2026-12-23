@@ -102,3 +102,6 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - A2 (für KX4): 2 neue Tests in `neu/`, gemessen 4548 bestanden und 2 übersprungen; Untergrenze nachziehen, `v2/` bauen (nicht gebaut).
 - A2 (für A8): Sind im Thema weniger als zwei Fragen frisch, kommen in „Mehr zu diesem Thema üben“ Fragen aus dem ganzen Modul, der Knopf nennt trotzdem nur das Thema (`Ueben.tsx`, `Serienzeile`). Galt schon bei dünnen Themen. Text anpassen?
 - A2 (für A8 oder KX4): Die Meldung „Dazu ist gerade keine Frage frei“ (`Lernplan.tsx`) hat keinen Test mehr, weil der einzige bekannte Weg dorthin wegfiel. Prüfen, ob sie noch erreichbar ist.
+- erledigt (A3): Kopf am Handy quer (HA1), Umbruch in Kurstabellen (KS5), Kopf nach Mitternacht (CR3), FALL-10 bis FALL-15 bei 390 px (KX1).
+- A3 (für KX4): 5 neue Tests in `neu/`, gemessen 4553 bestanden und 2 übersprungen; Untergrenze 4546 in `4f_umbau.sh` nachziehen. `v2/` ist gebaut.
+- A3 (für A5): `useFlach` und `useTageswechsel` sind neu. Aufklapper im Kurs (`summary`) sind 23 px hoch, die Bedienhilfen verlangen 24 px; bei „Themen in …“ am PC 19 px.

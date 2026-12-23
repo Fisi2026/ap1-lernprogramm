@@ -15,6 +15,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Schiene } from "@/huelle/Schiene";
 import { UntereLeiste } from "@/huelle/UntereLeiste";
 import { useSchmal } from "@/huelle/useSchmal";
+import { useTageswechsel } from "@/huelle/useTageswechsel";
 import { lies, type Bereich, type Route } from "@/kern/route";
 import { Einstieg } from "@/schirme/Einstieg";
 import { merkeAuswahlZeit, weiterUeben } from "@/kern/einstieg";
@@ -179,7 +180,7 @@ function useUebenLauf(
 
 const RAHMEN = {
   schmal: "grid h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] overflow-hidden",
-  breit: "grid h-screen grid-cols-[3.5rem_minmax(0,1fr)] overflow-hidden",
+  breit: "grid h-dvh grid-cols-[3.5rem_minmax(0,1fr)] overflow-hidden",
 };
 
 /** Was ueber allen Bereichen liegen kann. */
@@ -208,6 +209,7 @@ export default function App() {
   const { uebenLaeuft, geheZu, starteUeben, zumEinstieg } = useUebenLauf(route, lernstand, geheZuRoute);
 
   useMeldeNachschub();
+  useTageswechsel();
   /* Teilfilter-Audit 07.12.2026: die faellige Zahl im Kopf zaehlt, was Ueben ziehen kann – erst mit Pool. */
   const k = kennzahlen(lernstand.stand, undefined, poolDa ? frageMitId : null);
 

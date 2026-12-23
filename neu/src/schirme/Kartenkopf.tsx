@@ -18,7 +18,7 @@ export function Kartenkopf({ kennung, thema, schwierigkeit, nummer, children }: 
   return (
     <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b px-5 py-3 text-[0.8125rem] text-muted-foreground">
       <div className="flex min-w-0 items-center gap-3">
-        <span className="font-mono text-foreground">{kennung}</span>
+        <span className="flex-none font-mono text-foreground">{kennung}</span>
         <span className="truncate">{thema}</span>
       </div>
       <div className="flex flex-none items-center gap-3">

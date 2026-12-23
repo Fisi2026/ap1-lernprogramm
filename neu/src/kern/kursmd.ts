@@ -269,3 +269,12 @@ export function abschnitte(quelle: string): Abschnitt[] {
   schliesse();
   return raus;
 }
+
+/** Höchste Mindestbreite einer Spalte in Zeichen: darüber bricht der Text um (A3). */
+const SPALTE_ZEICHEN = 16;
+const laenge = (z: Fliess[] | undefined): number => (z ?? []).reduce((n, t) => n + ("text" in t ? t.text.length : 0), 0);
+
+/** Mindestbreite je Spalte: kurze Spalten bleiben einzeilig, lange brechen ab `SPALTE_ZEICHEN` um. */
+export function spaltenbreiten(kopf: Fliess[][], zeilen: Fliess[][][]): string[] {
+  return kopf.map((k, j) => `${Math.min(SPALTE_ZEICHEN, Math.max(laenge(k), ...zeilen.map((r) => laenge(r[j]))))}ch`);
+}

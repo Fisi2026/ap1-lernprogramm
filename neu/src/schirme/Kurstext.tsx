@@ -103,7 +103,7 @@ export function Kurstext({ text, abschnitte: auswahl, onSprung }: Props) {
       {teile
         ? teile.map((a) => (
             <section key={a.id} aria-labelledby={a.id} className="grid gap-2.5">
-              <h2 id={a.id} tabIndex={-1} className="text-base font-semibold text-foreground">
+              <h2 id={a.id} tabIndex={-1} className="scroll-mt-3 text-base font-semibold text-foreground">
                 {a.nummer} {a.titel}
               </h2>
               <Bloecke liste={kbloecke(a.koerper)} onSprung={onSprung} />

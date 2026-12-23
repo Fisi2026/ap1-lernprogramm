@@ -1,7 +1,7 @@
 /* Fliesstext und Tabelle aus Kurs-Markdown, gezeichnet fuer Kurs, Kurzseiten (`Kurstext.tsx`) und Spickzettel.
    Gelesen wird in `kern/kursmd.ts` und `kern/spickzettel.ts`. ⛔ Kein `dangerouslySetInnerHTML`: jeder Text geht durch React. */
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import type { Fliess } from "@/kern/kursmd";
+import { spaltenbreiten, type Fliess } from "@/kern/kursmd";
 
 /** Bekommt Klicks auf Kurs-interne Links wie `#31-…` als "3.1". */
 export type Sprung = ((abschnitt: string) => void) | undefined;
@@ -28,14 +28,16 @@ export function Fliesstext({ teile, onSprung }: { teile: Fliess[]; onSprung?: Sp
   return <>{teile.map((t, i) => <Stueck key={i} t={t} onSprung={onSprung} />)}</>;
 }
 
-/** Den eigenen Rollbereich bringt `Table` mit: Eine breite Tabelle darf die Seite nicht schieben. */
+/** A3 (23.12.2026, Fund KS5): Zellen brechen um. Vorher stand jede in einer Zeile, bis 1.767 px breit bei 350 px Platz.
+    Den eigenen Rollbereich bringt `Table` mit: Eine breite Tabelle darf die Seite nicht schieben. */
 export function Texttabelle({ kopf, zeilen, onSprung }: { kopf: Fliess[][]; zeilen: Fliess[][][]; onSprung?: Sprung }) {
+  const breiten = spaltenbreiten(kopf, zeilen);
   return (
     <Table className="border-collapse text-[0.8125rem]">
       <TableHeader>
         <TableRow>
           {kopf.map((z, j) => (
-            <TableHead key={j} className="h-auto px-2 py-1.5 font-semibold text-foreground">
+            <TableHead key={j} style={{ minWidth: `calc(min(${breiten[j]}, 25vw) + 1rem)` }} className="h-auto px-2 py-1.5 align-bottom font-semibold whitespace-normal text-foreground">
               <Fliesstext teile={z} onSprung={onSprung} />
             </TableHead>
           ))}
@@ -45,7 +47,7 @@ export function Texttabelle({ kopf, zeilen, onSprung }: { kopf: Fliess[][]; zeil
         {zeilen.map((r, j) => (
           <TableRow key={j}>
             {r.map((z, k) => (
-              <TableCell key={k} className="px-2 py-1.5 align-top">
+              <TableCell key={k} className="px-2 py-1.5 align-top whitespace-normal">
                 <Fliesstext teile={z} onSprung={onSprung} />
               </TableCell>
             ))}

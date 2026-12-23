@@ -60,7 +60,7 @@ export function Schiene({
       aria-label="Bereiche"
       /* Proben 18.12.2026 (Nutzer-Entscheid „Schiene scrollbar"): bei 844×390 (Handy quer) lagen 6 von 14 Knöpfen
          unter dem Rand, bei 1024×600 „Einstellungen" – jetzt rollt die Schiene senkrecht, Kinder schrumpfen nicht. */
-      className="flex h-screen w-14 flex-col items-center gap-0.5 overflow-x-hidden overflow-y-auto border-r bg-sidebar py-3 [scrollbar-width:none] *:shrink-0"
+      className="flex h-dvh w-14 flex-col items-center gap-0.5 overflow-x-hidden overflow-y-auto border-r bg-sidebar py-3 [scrollbar-width:none] *:shrink-0"
     >
       <div className="mb-4 grid size-8 place-items-center rounded-md bg-primary text-sm font-bold tracking-tight text-primary-foreground">
         A1

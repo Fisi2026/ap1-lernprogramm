@@ -154,7 +154,7 @@ function Naechstes({ n, a, los }: { n: ReturnType<typeof alsNaechstes>; a: Auswa
   if (teile.length === 0 && !n.gebiet) return null;
   return (
     <Card className="flex-row flex-wrap items-center gap-3 p-4" data-teil="naechstes">
-      <p className="min-w-0 flex-1 text-[0.875rem]"><strong>Als Nächstes:</strong> {teile.join(" · ")}</p>
+      <p className="min-w-0 flex-1 basis-64 text-[0.875rem]"><strong>Als Nächstes:</strong> {teile.join(" · ")}</p>
       {n.gebiet && (
         <Button type="button" size="sm" data-teil="naechstes-los"
                 onClick={() => los({ ...a, gebiete: [n.gebiet!.code], themen: [], wirtschaft: false })}>
@@ -169,7 +169,7 @@ function Naechstes({ n, a, los }: { n: ReturnType<typeof alsNaechstes>; a: Auswa
 function Kurzuebung({ moeglich, los }: { moeglich: boolean; los: () => void }) {
   return (
     <Card className="flex-row flex-wrap items-center gap-3 p-4" data-teil="kurzuebung">
-      <p className="min-w-0 flex-1 text-[0.875rem]"><strong>Wenig Zeit?</strong> Ein paar kurze Fragen quer durch den Prüfungsteil.</p>
+      <p className="min-w-0 flex-1 basis-64 text-[0.875rem]"><strong>Wenig Zeit?</strong> Ein paar kurze Fragen quer durch den Prüfungsteil.</p>
       <Button type="button" size="sm" variant="outline" disabled={!moeglich} onClick={los}>Kurzübung (5 Minuten)</Button>
     </Card>
   );

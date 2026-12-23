@@ -127,7 +127,7 @@ function NachThema({ themen, starte }: { themen: DeckThema[]; starte: (t: DeckTh
           <Item key={t.key} asChild variant="outline" size="sm">
             <li>
               <ItemContent className="min-w-0">
-                <ItemTitle className="w-full min-w-0"><span className="truncate">{t.thema}</span></ItemTitle>
+                <ItemTitle className="w-full min-w-0"><span className="min-w-0">{t.thema}</span></ItemTitle>
                 <span className="text-[0.8125rem] text-muted-foreground tabular-nums">
                   {modulName(t.modul)} · {t.faellig.length} fällig
                 </span>
@@ -210,7 +210,7 @@ function Abschnitt({
               <ItemContent className="min-w-0">
                 <ItemTitle className="w-full min-w-0">
                   <Kennung id={e.id} oeffne={oeffne} className="text-[0.8125rem] text-muted-foreground" />
-                  <span className="truncate">{e.punkt ? e.punkt.titel : e.frage?.thema}</span>
+                  <span className="min-w-0">{e.punkt ? e.punkt.titel : e.frage?.thema}</span>
                 </ItemTitle>
                 {e.punkt && (
                   /* ⚠️ Bei einer Punkt-Karte zaehlt die Gutschrift, nicht der Streak: raus erst, wenn der Punkt sicher ist

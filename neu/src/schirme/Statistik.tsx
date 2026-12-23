@@ -57,7 +57,7 @@ export function Statistik({ stand, fragen = KEINE }: { stand: Lernstand; fragen?
        ohne tabIndex kaeme die Tastatur nicht hinein (axe `scrollable-region-focusable`, 390 px). */
     // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollbarer Bereich muss per Tastatur erreichbar sein (axe scrollable-region-focusable)
     <section className="grid min-h-0 auto-rows-max gap-5 overflow-auto p-6" tabIndex={0} aria-label="Statistik">
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] gap-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] sm:gap-4">
         <BereitschaftKachel titel="Bereitschaft AP1" b={jeTeil.ap1} />
         <BereitschaftKachel titel="Bereitschaft AP2" b={jeTeil.ap2} />
         <Kachel titel="Heute" wert={`${k.heute} / ${k.tagesziel}`}

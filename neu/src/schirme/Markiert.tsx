@@ -42,7 +42,11 @@ function Fragentitel({ id, oeffneFrage }: { id: string; oeffneFrage: Oeffne }) {
     </>
   );
 }
-const fragenanfang = (id: string): string => (frageMitId(id)?.frage ?? "").slice(0, 80);
+/** Anfang der Frage; ein Schnitt endet sichtbar mit „…“ (A3: vorher brach der Satz mitten im Wort ab). */
+const fragenanfang = (id: string): string => {
+  const text = frageMitId(id)?.frage ?? "";
+  return text.length > 160 ? `${text.slice(0, 160).trimEnd()}…` : text;
+};
 
 /** Eine Zeile der Listen „Übersicht“ und „Übersprungen“ mit einem Knopf rechts; `art` nur bei einer Rechenart. */
 function Zeile({ art, titel, beschreibung, knopf, label, aufKlick }: {

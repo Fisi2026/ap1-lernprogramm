@@ -27,11 +27,11 @@ import { Szenariokarte } from "./Szenariokarte";
 /* N25 P6b: das Feld ist shadcn `Input`; hier steht nur, was davon abweicht (schmal,
    zentriert, Monoschrift). ⚠️ `md:text-…` mit, sonst gewinnt ab md das `md:text-sm` des Bausteins. */
 const FELD =
-  "h-8 w-16 rounded-md px-2 py-0 text-center font-mono text-[0.8125rem] md:text-[0.8125rem] " +
+  "h-8 w-12 rounded-md px-2 sm:w-16 py-0 text-center font-mono text-[0.8125rem] md:text-[0.8125rem] " +
   "disabled:opacity-80";
 /* Kopf und Zellen der Planungstabelle: die Abstaende von vorher, nicht die des Bausteins. */
-const KOPF = "h-auto py-2 pr-4 pl-0 font-medium text-muted-foreground";
-const ZELLE = "py-2 pr-4 pl-0";
+const KOPF = "h-auto py-2 pr-2 pl-0 sm:pr-4 font-medium text-muted-foreground";
+const ZELLE = "py-2 pr-2 pl-0 sm:pr-4";
 const AUSLOESER =
   "inline-flex cursor-pointer items-center gap-1 rounded-sm text-[0.9375rem] font-medium " +
   "focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none";
@@ -97,7 +97,7 @@ function Planungstabelle({
   setze: (id: string, feld: Feld, wert: string) => void;
 }) {
   return (
-    <Card className="px-5 py-4">
+    <Card className="px-3 py-4 sm:px-5">
       <Table className="text-[0.8125rem]">
         <TableHeader>
           <TableRow className="hover:bg-transparent">
@@ -111,14 +111,14 @@ function Planungstabelle({
         <TableBody>
           {daten.vorgaenge.map((v) => (
             <TableRow key={v.id} className="hover:bg-transparent">
-              <TableCell className={ZELLE}>{v.id} – {v.name}</TableCell>
+              <TableCell className={cn(ZELLE, "hyphens-auto wrap-anywhere whitespace-normal")}>{v.id} – {v.name}</TableCell>
               <TableCell className={cn(ZELLE, "tabular-nums")}>{v.dauer}</TableCell>
               <TableCell className={ZELLE}>{v.vorgaenger.join(", ") || "–"}</TableCell>
               {(["start", "ende"] as Feld[]).map((feld) => {
                 const ok = istRichtig(v, feld, eingaben[v.id]?.[feld]);
                 return (
                   <TableCell key={feld} className={ZELLE}>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                       <Input
                         type="text"
                         inputMode="numeric"
@@ -130,7 +130,7 @@ function Planungstabelle({
                         className={cn(FELD, geprueft && (ok ? "border-chart-1/60" : "border-destructive"))}
                       />
                       {geprueft && !ok && (
-                        <span className="font-mono text-[0.75rem] text-muted-foreground">
+                        <span className="font-mono text-[0.75rem] text-muted-foreground max-sm:w-12 max-sm:text-[0.6875rem] max-sm:whitespace-normal">
                           richtig: {feld === "start" ? v.start : v.ende}
                         </span>
                       )}

@@ -3622,3 +3622,14 @@ zeit	paket	id	art	feld	vorher	nachher	grund	beleg
 2026-12-23T07:24Z	K8	tools/waechter/4f_umbau.sh	regel	Untergrenze der Testzahl	4485	4546	Neue Tests aus TA1 und RG1	gemessen
 2026-12-23T07:48Z	A2	Tagesplan	app	Auswahl	Der Schritt „Karten wiederholen“ zählte auch Karten, die gerade warten müssen; die Runde war dann leer	Der Schritt nennt nur Karten, die wirklich drankommen	In der Simulation von vier Wochen fünfmal ein leerer Schritt, danach keiner	Test lernplan.test.ts und lp2.jsdom.test.tsx, vorher rot; funde/A2.md
 2026-12-23T07:48Z	A2	Themen-Serie	app	Auswahl	„Mehr zu diesem Thema“ brachte Fragen, die zwei oder drei Fragen vorher schon dran waren	Die letzten zehn Fragen bleiben draußen, solange im Thema oder sonst im Modul zwei andere frei sind	Wiederholung nach zwei Fragen prüft nur das Kurzzeitgedächtnis	Test serie.test.ts, vorher rot; funde/A2.md
+2026-12-23T08:27Z	A3	APP	aussehen	Kopf	Handy 117 px, quer 115 px	93 px und 59 px, Abzeichen neben dem Titel	Kopf nahm Platz für die Frage	funde/A3.md, Bild und Messung im Browser
+2026-12-23T08:27Z	A3	APP	aussehen	Tabellen im Lehrtext	Zellen in einer Zeile, bis 1.767 px breit	Zellen brechen um	Sätze waren nur durch Schieben lesbar (KS5)	funde/A3.md, Bild und Messung im Browser
+2026-12-23T08:27Z	A3	APP	aussehen	Gantt am Handy	Start- und End-Tag außerhalb des Bildes	alle Spalten sichtbar	Eingabefelder waren nicht zu sehen	funde/A3.md, Bild und Messung im Browser
+2026-12-23T08:27Z	A3	APP	aussehen	Startseite am Handy	Text neben dem Knopf gequetscht	Knopf darunter	Lesbarkeit	funde/A3.md, Bild und Messung im Browser
+2026-12-23T08:27Z	A3	APP	aussehen	Statistik am Handy	fünf Kacheln untereinander	zwei nebeneinander	langer Rollweg	funde/A3.md, Bild und Messung im Browser
+2026-12-23T08:27Z	A3	APP	aussehen	Fehler-Deck, Themen	abgeschnitten mit …	ganz lesbar	Thema war nicht erkennbar	funde/A3.md, Bild und Messung im Browser
+2026-12-23T08:27Z	A3	APP	aussehen	Kartenkopf, Fragennummer	bricht in zwei Zeilen	bleibt zusammen	Lesbarkeit	funde/A3.md, Bild und Messung im Browser
+2026-12-23T08:27Z	A3	APP	app	Lückentext, Hinweis	Der Fragetext steht rechts	Der Fragetext steht im Antwortfeld	am Handy steht er darunter	funde/A3.md, Bild und Messung im Browser
+2026-12-23T08:27Z	A3	APP	app	Markierte Fragen, Vorschau	80 Zeichen, mitten im Wort zu Ende	160 Zeichen mit …	Satz brach ohne Zeichen ab	funde/A3.md, Bild und Messung im Browser
+2026-12-23T08:27Z	A3	APP	app	Kopf nach Mitternacht	alter Tag bis zur nächsten Eingabe	zählt am neuen Tag neu	Fund CR3	funde/A3.md, Bild und Messung im Browser
+2026-12-23T08:27Z	A3	APP	aussehen	Hülle, Höhe	h-screen	h-dvh	Adressleiste am Handy quer	funde/A3.md, Bild und Messung im Browser
