@@ -11511,7 +11511,7 @@
     "gebiet": "A5",
     "typ": "rechenweg",
     "schwierigkeit": 3,
-    "frage": "Ein Servicevertrag sichert für einen Monat mit 30 Tagen bei Betrieb rund um die Uhr eine Verfügbarkeit von 99,5 % zu. In diesem Monat fiel der Dienst insgesamt 5 Stunden aus. Berechne, um wie viele Minuten die zulässige Ausfallzeit überschritten wurde.",
+    "frage": "Ein Servicevertrag sichert für einen Monat mit 30 Tagen bei Betrieb rund um die Uhr eine Verfügbarkeit von 99,5 % zu. In diesem Monat fiel der Dienst insgesamt 5 Stunden aus. Berechne die Gesamtstunden des Monats, die zulässige Ausfallzeit in Stunden und in Minuten und um wie viele Minuten sie überschritten wurde.",
     "einheit": "min",
     "zwischen": [
       {
@@ -11588,7 +11588,7 @@
     "gebiet": "A5",
     "typ": "rechenweg",
     "schwierigkeit": 2,
-    "frage": "Ein Techniker arbeitet an drei Tagen je 8 Stunden zu 60 € je Stunde (netto). Berechne den Bruttobetrag der Rechnung bei 19 % Umsatzsteuer.",
+    "frage": "Ein Techniker arbeitet an drei Tagen je 8 Stunden zu 60 € je Stunde (netto). Berechne die Arbeitsstunden, den Nettobetrag und den Bruttobetrag der Rechnung bei 19 % Umsatzsteuer.",
     "einheit": "€",
     "zwischen": [
       {
@@ -11924,7 +11924,7 @@
     "gebiet": "A5",
     "typ": "rechenweg",
     "schwierigkeit": 3,
-    "frage": "Ein Cloud-Service-Provider verspricht eine Verfügbarkeit von 99,7 % pro Jahr (365 Tage zu 24 Stunden). Berechne die höchstens zulässige Ausfallzeit in Stunden (zwei Nachkommastellen) und in Minuten (eine Nachkommastelle).",
+    "frage": "Ein Cloud-Service-Provider verspricht eine Verfügbarkeit von 99,7 % pro Jahr (365 Tage zu 24 Stunden). Berechne die Gesamtstunden des Jahres und die höchstens zulässige Ausfallzeit in Stunden (zwei Nachkommastellen) und in Minuten (eine Nachkommastelle).",
     "einheit": "min",
     "zwischen": [
       {
