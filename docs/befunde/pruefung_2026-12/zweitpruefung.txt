@@ -428,3 +428,18 @@ M03-616	bestaetigt	Z008: Diagonale 58,3 m stimmt, Kanäle 1 und 11 überlappen n
 M03-617	berichtigt	Z008: Entscheidung „Ich entscheide mich für System B“ wird jetzt erkannt; Lösung stimmt
 M03-618	bestaetigt	Z008: SATA III mit AHCI rund 600 MB/s, NVMe über PCIe 3.500 bis 7.000 MB/s; normale Antwort erhält 4 von 4
 M03-619	bestaetigt	Z008: RAM, VRAM, Datenträger und Überhitzung passen zu ihren Maßnahmen; zwei Paare geben 4 von 4
+M04-106	bestaetigt	Z010: Durchgespielt: x = 10, 7, 4, 1; Ausgabe 7, 4, 1 und „Finaler Wert: 1“; Bewerter gibt dafür 4 von 4.
+M04-111	bestaetigt	Z010: include läuft immer mit, extend ist optional; nur Option 1 stimmt, Kurs 4.7 sagt dasselbe.
+M04-112	bestaetigt	Z010: Verschlüsselter Tunnel, Zweck und Homeoffice stimmen; normale Antwort erreicht im Bewerter 4 von 4.
+M04-113	bestaetigt	Z010: Editor, Compiler und Debugger in einer Umgebung stimmt mit Kurs 4.3; normale Antwort erreicht 4 von 4.
+M04-114	berichtigt	Z010: Gewährleistung und Haftung (Kurs 4.3) zählen jetzt; Lösung stimmt
+M04-118	bestaetigt	Z010: 256 ÷ 4 = 64, also /26 und 62 Hosts; Netze .0/.64/.128/.192, Broadcast .63/.127/.191/.255 stimmen.
+M04-206	bestaetigt	Z010: Ein Mitarbeiter, mehrere Geräte ist 1:n mit Fremdschlüssel in Gerät; normale Antwort wird als richtig gewertet.
+M04-212	berichtigt	Z010: Kernpunkt „Raute am Ende des Ganzen“ war nicht gefragt und ist gestrichen; Lösung stimmt
+M04-229	berichtigt	Z010: Fragetext brachte drei Punkte, jetzt einen; Lösung stimmt
+M04-233	bestaetigt	Z010: Alle vier Merkmale gelten für Auftragsentwicklung, das Extra (viele Käufer) nur für Standardsoftware.
+M04-234	bestaetigt	Z010: Übliche Abläufe, sechs Wochen und knappes Budget sprechen für Standardsoftware; andere Begründungen sind falsch.
+M04-235	bestaetigt	Z010: Kein Marktprogramm und zwölf Monate Zeit sprechen für Individualsoftware; normale Antwort erreicht 4 von 4.
+M04-236	bestaetigt	Z010: Jedes Problem passt zu genau einem Kriterium nach Kurs 4.3, Mehrsprachigkeit bleibt übrig.
+M04-237	bestaetigt	Z010: Nur Schnittstelle und Updatezusage prüfen Abgleich und zehn Jahre sichere Nutzung.
+M04-238	bestaetigt	Z010: Drei Nennungen zu je 2 Punkten ergeben 6; auch Datenschutz, Support und Bedienung erreichen 6 von 6.
