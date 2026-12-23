@@ -3587,3 +3587,8 @@ zeit	paket	id	art	feld	vorher	nachher	grund	beleg
 2026-12-23T04:04Z	TI11	M04-315	tipp	tipp	-	Ein VPN muss zwei Aufgaben lösen: sich über ein unsicheres Netz auf ein Geheimnis einigen und danach viel Verkehr schützen. Prüfe beide Hälften.	Frage ab Stufe 3 hatte keinen Tipp	TI-Regeln Abschnitt 8; funde/TI11.md
 2026-12-23T04:04Z	TI11	M04-316	tipp	tipp	-	Übersetze den Namen wörtlich. Vergleiche dann mit dem älteren Modell: Was galt dort, sobald jemand im WLAN oder VPN angemeldet war?	Frage ab Stufe 3 hatte keinen Tipp	TI-Regeln Abschnitt 8; funde/TI11.md
 2026-12-23T04:04Z	TI11	M04-319	tipp	tipp	-	Überlege bei jeder Lösung zwei Dinge: Was passiert, wenn ein Server ausfällt, und kann eine Adresse zweimal vergeben werden?	Frage ab Stufe 3 hatte keinen Tipp	TI-Regeln Abschnitt 8; funde/TI11.md
+2026-12-23T04:25Z	DO1	regeln/pool.md	regel	Abschnitt 9	-	Regeln für neue Fragen: Ablauf, Antworten, Bewertung, Tipp, Fachfallen	Lehren standen nur im Prüfungsordner	lehren.md, Belege B-pool-29 bis 33
+2026-12-23T04:25Z	DO1	regeln/pool.md	regel	Abschnitt 1	Block von ID zu ID abgrenzen	Block mit raw_decode abgrenzen	Tipp landete bei der Nachbarfrage	lehren.md (TI-Pakete)
+2026-12-23T04:25Z	DO1	prompts/fragen_batch.md	regel	ganze Vorlage	prüft mit logik.js und fragen.js	sechs Schritte mit tools/fragenwerkstatt.js	beide Dateien gibt es nicht mehr	R3 Nr. 4
+2026-12-23T04:25Z	DO1	SCHEMA.md	regel	Typen, Pflichtfelder, AP1 oder AP2	18 Typen, Subnetting als AP2	28 Typen mit Feldern, Subnetting AP1, Liste „Nicht AP1“	veraltet	R3 Nr. 1 bis 3, tools/schema/frage.schema.json
+2026-12-23T04:25Z	DO1	README.md	regel	Eigene Fragen ergänzen	tools/validate_batch.js	tools/fragenwerkstatt.js und Abschnitt 9	ein Aufruf statt vieler	PR1

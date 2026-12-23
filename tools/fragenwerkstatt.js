@@ -16,7 +16,7 @@
 
    AUSGABE: FEHLER (muss weg, rc 1) und LESEN (Verdacht, von Hand beurteilen, rc bleibt 0).
    ABLAUF bei --batch: eine Wegwerf-Kopie des Repos bekommt den Pool samt neuen Fragen, darin laufen die vorhandenen
-   Waechter gleichzeitig. Der Arbeitsbaum wird nie beschrieben. Eintragen bleibt Sache von tools/apply_batch.py.
+   Waechter gleichzeitig. Der Arbeitsbaum wird nie beschrieben. Eintragen: als Textblock, regeln/pool.md Abschnitt 9.
    SOLLWERTE: feste Zahlen (z. B. verweis.bestand.test.ts, sollwerte.env) aendern sich mit jeder neuen Frage; die zieht das
    Kontroll-Paket nach, die Werkstatt prueft sie nicht.
    GRENZE: Ob eine Frage fachlich stimmt, sieht kein Werkzeug. Gegenpruefung bleibt Pflicht. */
