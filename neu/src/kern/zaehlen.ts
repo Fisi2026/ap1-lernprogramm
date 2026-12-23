@@ -1,6 +1,6 @@
 /* ============================================================================
    ZAEHLEN IM LERNSTAND (CK1, 23.12.2026): die Statistikzeile und der Tageszaehler.
-   Beides stand gleichlautend in `verbuchen`, `generator`, `gantt`, `netzplan` und `abktraining`.
+   Jeder Weg, der eine Antwort bucht, zaehlt hiermit.
    ⚠️ Beide aendern den Stand an Ort und Stelle: erst kopieren (`jsonKopie`), dann zaehlen.
    ============================================================================ */
 import type { Lernstand } from "./stand";

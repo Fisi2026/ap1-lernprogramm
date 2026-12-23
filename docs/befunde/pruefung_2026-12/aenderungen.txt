@@ -3603,3 +3603,5 @@ zeit	paket	id	art	feld	vorher	nachher	grund	beleg
 2026-12-23T05:06Z	WK1	tools/e3_gegenprobe.py	regel	interne_verweise	„if True“ und eine Bedingung ohne Wirkung	entfernt	toter Code	vier Aufrufarten vorher und nachher gleich
 2026-12-23T05:06Z	WK1	tools/katalog/abdeckung.py	regel	pool, daten_da	Pool-Lesen und Datenpfad doppelt	vorhandene Funktionen genutzt	gleiche Aufgabe	Prüfsumme über 1.687 Einträge gleich; Lauf mit Katalogdaten nicht gemessen
 2026-12-23T05:06Z	WK1	tools/validate_pool.js	regel	Kommentar	verweist auf logik.js, die es nur noch unter referenz/ gibt	nennt die heutige Datei; ebenso validate_batch.js und build_schema.js	veraltet	git grep M09_THEMEN, validateFragen
+2026-12-23T05:08Z	CK1	neu/src/kern	app	Aufbau	gleiche Zählung in 5 Dateien, Umlaute 3-mal, Befehle in bewertung.ts, Terminplan in generatoren.ts	zaehlen.ts, umlaute.ts, befehl.ts, terminplan.ts, istEndlich, mitKomma	Eine Stelle je Regel, kleinere Dateien; kein Verhalten geändert	190.160 Vergleichswerte gleich, 4485 Tests grün; funde/CK1.md
+2026-12-23T05:08Z	CK1	tools/qualitaet_ratsche.json	regel	jscpd_klone	11	10	Weniger doppelter Code, Grenze nachgezogen	qualitaet_ratsche.py --setze

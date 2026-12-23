@@ -1,0 +1,1 @@
+var e=e=>e.replace(/ä/g,`ae`).replace(/ö/g,`oe`).replace(/ü/g,`ue`).replace(/ß/g,`ss`);export{e as t};

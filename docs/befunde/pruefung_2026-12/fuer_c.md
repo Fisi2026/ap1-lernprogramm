@@ -93,3 +93,4 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - X06 (für das nächste Kontroll-Paket): 46 neue Tests in `neu/` (`unabhaengig.test.ts`), Sollwert der Testzahl nachziehen. `v2/` ist unverändert.
 - erledigt (K7): Umbruch am Zeilenende in `kursmd.ts` und Kalendertage in `herkunfthinweis.ts` (CR1), Untergrenze der Testzahl nachgezogen (CR1, CR2, CR3, X06), `v2/` gebaut.
 - K7: Steht ein solcher Umbruch künftig mitten in Code, Link oder `<strong>`, erschiene `<br>` als Text. Im heutigen Kurs kommt das nicht vor (gemessen).
+- CK1 (für CK1b, CK3): Umgezogen sind `befehlSchluessel` (`befehl.ts`), `netzplanBerechne` und `ganttBerechne` (`terminplan.ts`). Vor dem nächsten Umbau neu aufzeichnen (GV1).

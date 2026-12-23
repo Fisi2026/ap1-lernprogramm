@@ -1,7 +1,8 @@
 /* ============================================================================
    BEFEHLE VERGLEICHEN (Typ `konsole`): zwei Schreibweisen desselben Befehls bekommen denselben Schluessel.
-   Herausgeloest aus `bewertung.ts` (CK1, 23.12.2026), Regeln und Begruendungen unveraendert. Bewertet wird dort (`gradeKonsole`).
+   Der Einstieg ist `befehlSchluessel`; bewertet wird in `bewertung.ts` (`gradeKonsole`), woher diese Regeln stammen (CK1, 23.12.2026).
    ============================================================================ */
+/** Nur noch fuer den Vergleich mit `referenz/logik.js` (`bewertung.gleichheit.test.ts`), siehe A138 unten. */
 export function normBefehl(s: unknown): string {
   return String(s ?? "").trim().toLowerCase().replace(/\s+/g, " ").replace(/\s*([/|])\s*/g, "$1");
 }

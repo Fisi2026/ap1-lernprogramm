@@ -1,6 +1,7 @@
 /* ============================================================================
    G0 (16.12.2026, PLAN_IHK_TYPEN 4.2): ADRESSFORM ODER ZAHL – aus `bewertung.ts` hierher gezogen, damit auch das
    Zahlfeld der neuen Typen (`neutypen/zahlfeld.ts`) sie liest. Regeln und Kommentare wortgleich.
+   Ganz unten steht `mitKomma`, die deutsche Schreibweise einer Zahl.
    ⛔ Diese Datei importiert nichts: `bewertung.ts` liest sie, ein Import zurueck waere ein Zyklus.
    ============================================================================ */
 /* A140 (15.12.2026): ADRESSFORM – vier durch Punkte getrennte Zifferngruppen, auch mit „/nn“ („10.0.0.0/8“).

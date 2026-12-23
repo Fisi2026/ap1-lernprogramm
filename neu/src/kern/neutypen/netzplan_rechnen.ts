@@ -1,6 +1,6 @@
 /* ============================================================================
    T4 (16.12.2026, PLAN_IHK_TYPEN 4.4): Helfer des Bewerters `netzplan` – Daten lesen, Soll rechnen, Folgewerte.
-   ⛔ Gerechnet wird mit `netzplanBerechne` (`kern/generatoren.ts`), und nur auf einer KOPIE: die Funktion schreibt
+   ⛔ Gerechnet wird mit `netzplanBerechne` (`kern/terminplan.ts`), und nur auf einer KOPIE: die Funktion schreibt
       faz…fp und `nachfolger` in die uebergebenen Objekte (sonst stuende die Loesung in der Pool-Frage).
    ⛔ `kern/netzplan.ts` (Lern-Netzplan) bleibt unberuehrt.
    Zaehlung ab 0 (FAZ des ersten Vorgangs = 0), anders als Gantt – nicht angleichen.

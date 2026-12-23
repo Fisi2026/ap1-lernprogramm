@@ -28,7 +28,8 @@ SI1	Sicherheit	fertig	1	Audit Server, Eingaben, Kopfzeilen, Speicher nach OWASP;
 SI3	Sicherheit	fertig	1	Angriff auf lokale Kopie nachspielen, dazu Verwaltungsbereich: Anmeldung, Rechte, Fehlversuche, Protokoll (Abschnitt 11)	Angriff auf lokale Kopie ohne Lücke: Schadtext in Meldung, Import, Suche und Adresse nie ausgeführt, 225 kaputte Lernstände in allen Bereichen ohne Absturz; Verwaltung mit 17 Anfragen und 35 Rateversuchen dicht; nichts geändert
 SI2	Sicherheit	fertig	1	Audit Lieferkette: Workflows, Rechte, Bau; jedes Fremdpaket noetig, gepflegt, Groesse; Unnoetiges ersetzen	7 Workflows und 3 Paketlisten geprüft: Aktionen festgenagelt, Rechte knapp, 0 bekannte Lücken in npm, kein unnötiges Paket; wcmatch auf 13.0 gehoben; 1 Fund, Einzelheiten in der Sitzung
 K7	Kontrolle	fertig	1	voller check.sh samt Bau v2/, Rot beheben	check.sh voll grün mit 4485 Tests, v2/ neu gebaut; Umbrüche im Kurstext (88 Stellen) und „gestern“ nach Kalendertagen behoben, 1 Schnappschuss nachgezogen, Untergrenze der Testzahl 4293 auf 4485
-CK1	Code	offen	1	Kern kuerzer und klarer: Aehnliches zusammenlegen, Vorhandenes nutzen, grosse Dateien teilen (Abschnitt 10, 11)	-
+CK1	Code	fertig	1	Kern kuerzer und klarer: Aehnliches zusammenlegen, Vorhandenes nutzen, grosse Dateien teilen (Abschnitt 10, 11)	Vier Umbauten im Kern ohne Verhaltensänderung (190.160 Vergleichswerte gleich), blind viermal als klarer beurteilt; bewertung.ts 602 auf 512, generatoren.ts 631 auf 541 Zeilen, insgesamt nicht kürzer; Rest in CK1b
+CK1b	Code	offen	0	Kern, Rest: freitext, lernstandort, validierung, lernplan, lernen, auswahl, simulation, simablauf, klausur, uebenablauf, suche, rechner, neutypen/ (funde/CK1.md, Abschnitt 10, 11)	-
 CK3	Code	offen	0	28 Fragetypen: gemeinsamen Aufbau herausziehen (Abschnitt 11)	-
 CK2	Code	offen	0	schirme, huelle, components, daten ebenso (Abschnitt 10, 11)	-
 TA1	Code	offen	0	Tests aufraeumen: doppelt oder ohne Beweiskraft (Abschnitt 11)	-

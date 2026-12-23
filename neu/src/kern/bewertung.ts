@@ -15,6 +15,7 @@
 import { TIPP_MINLAENGE } from "./tabellen/konfig.ts";
 import { da } from "./da.ts";
 import { befehlSchluessel } from "./befehl.ts";
+import { istEndlich } from "./pruefe.ts";
 import { ohneUmlaute } from "./umlaute.ts";
 import { TYP_DATEN, type TypDaten } from "./tabellen/fragetypen.ts";
 import { toleranzFuer, zahlAusText, zahlFuerSoll } from "./zahlen.ts";
@@ -334,7 +335,7 @@ export function gradeRechenassistent(frage: BewertbareFrage, eingaben: unknown):
     /* #35: berechnete Schritte werden NUMERISCH mit Toleranz geprüft (Nutzer-Entscheid:
        2 Dezimalen, 1 Cent). Das fängt abweichende Schreibweisen und Zwischenrundungen ab.
        Schritte ohne berechneten Wert bleiben beim bisherigen Schreibweisen-Vergleich.   */
-    if (typeof s.wert === "number" && isFinite(s.wert)) {
+    if (istEndlich(s.wert)) {
       const e = schrittZahl(eingaben[i], s.wert, s.einheit);
       if (!isFinite(e)) return false;
       return Math.abs(e - s.wert) <= toleranzFuer(s.dezimalen) + 1e-9;
