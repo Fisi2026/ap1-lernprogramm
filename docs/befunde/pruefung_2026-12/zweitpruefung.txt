@@ -760,3 +760,18 @@ M02-963	bestaetigt	Z028: Drei Aussagen belegt; Fristen (zehn und acht Jahre) ric
 M02-982	bestaetigt	Z028: 2.040, 1.978,80 und 2.058,80 €, falscher Weg 2.048 € stimmt
 M02-983	bestaetigt	Z028: 11.000, 10.780 und 11.020 €, falscher Weg 10.990 € stimmt
 M02-984	bestaetigt	Z028: 5.324,40 und 5.265,92 €, Unterschied 58,48 €; ohne Fracht 1,52 € nachgerechnet
+M03-036	bestaetigt	Z030: Nur die teilvermaschte Struktur hat Ausweichwege, drei andere haben eine einzelne Schwachstelle
+M03-039	bestaetigt	Z030: Kabelfehler bleibt lokal, leicht erweiterbar, gut zu prüfen; drei Gegenaussagen eindeutig falsch
+M03-040	bestaetigt	Z030: Zugangspunkte per Funk über mehrere Wege verbunden ergibt ein Mesh
+M03-047	bestaetigt	Z030: MAC-Lernen, Netze verbinden, Broadcast-Grenze richtig; drei falsche Aussagen eindeutig
+M03-050	bestaetigt	Z030: 480.000 Mbit, 4.800 und 1.920 s, 1,33 und 0,53 h nachgerechnet; auch 1,333 zählt
+M03-051	bestaetigt	Z030: Bild passt; Zugriff per IP-Adresse klappt, Namensauflösung liegt auf Schicht 7
+M03-053	bestaetigt	Z030: Bild passt; Ethernet, IP, TCP, HTTPS von außen nach innen, UDP und ARP übrig
+M03-054	bestaetigt	Z030: Bild passt; je Engstelle nur ein Bauteil möglich
+M03-055	bestaetigt	Z030: 22.800 und 28.800 EUR nachgerechnet, falscher Weg 19.200 EUR stimmt
+M03-056	bestaetigt	Z030: Bild passt; nur die 120 m überschreiten die Grenze von 100 m
+M03-066	bestaetigt	Z030: Broadcast erreicht 15 Rechner und eth1, der Router leitet ihn nicht weiter
+M03-074	bestaetigt	Z030: 1.292,92 und 1.198,04 EUR sowie alle falschen Werte nachgerechnet
+M03-079	bestaetigt	Z030: Büronetz läuft über den Switch weiter, Internet und neue Adressen fehlen
+M03-080	bestaetigt	Z030: Nur mehrere Access Points mit gleicher SSID lösen alle drei Probleme
+M03-081	bestaetigt	Z030: Port in VLAN 30, Gateway in VLAN 20; ARP-Anfrage bleibt im eigenen VLAN
