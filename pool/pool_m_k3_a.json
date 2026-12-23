@@ -955,7 +955,8 @@
               "vergeben kann",
               "verleihen darf",
               "von wo bis wo",
-              "darf verteilen"
+              "darf verteilen",
+              "Adressbereich"
             ]
           ]
         },
@@ -996,7 +997,12 @@
               "davon raus",
               "nimmt raus",
               "einzelne raus",
-              "keine Doppelten"
+              "keine Doppelten",
+              "nimmt heraus",
+              "nie herausgibt",
+              "nie rausgibt",
+              "nie vergibt",
+              "nie vergeben"
             ]
           ]
         },
@@ -1016,7 +1022,9 @@
               "gleiche Adresse",
               "gleiche IP",
               "dieselbe IP",
-              "dieselbe Adresse"
+              "dieselbe Adresse",
+              "dieselbe Nummer",
+              "gleiche Nummer"
             ],
             [
               "MAC",
@@ -1026,7 +1034,9 @@
               "per DHCP",
               "trotz DHCP",
               "über DHCP",
-              "im DHCP-Server"
+              "im DHCP-Server",
+              "Hardwarekennung",
+              "Gerätekennung"
             ]
           ]
         },
@@ -1056,7 +1066,12 @@
               "DNS-Server",
               "Standardgateway",
               "zusätzlich mitgeteilt",
-              "Gateway mitgeteilt"
+              "Gateway mitgeteilt",
+              "zusätzliche Information",
+              "zusätzliche Informationen",
+              "Extras",
+              "Beigaben",
+              "Beigabe"
             ]
           ]
         }

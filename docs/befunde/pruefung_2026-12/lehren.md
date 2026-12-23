@@ -150,3 +150,5 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Rechts steht das Kürzel ausgeschrieben oder das Wort von links** (Z448: M03-008; Z445: M03-610): Zuordnungen lassen sich dann an den Buchstaben lösen. Poolweit noch nicht nachgesucht.
 - **Vierte Runde, `d3/blind.py`** (web.de): schreibt jetzt auch Schritte, Zeilen, Aussagen, Bausteine, Zonen und Elemente in die Blind-Datei, ohne die Lösung; `reihenfolge` wird gemischt.
 - **„allein“ trifft „alle“** (Z402: M03-779): „alles allein“ und „allein übernehmen“ trafen „alle Leitungen … übernehmen“. Solche Wendungen nur mit einem dritten, seltenen Wort eintragen.
+- **„braucht die Zustimmung“ und „Ja sagen“** (Z405: M08-606): Steht „nicht“ erst danach („braucht die Zustimmung nicht“), zählt der Begriff trotzdem. Satz mit nachgestellter Verneinung immer mitmessen.
+- **Umschreibung des kooperativen Stils trifft Laissez-faire** (Z405: M08-345 „Weg selbst bestimmen“): Bei Auswahlfragen den Namen der Wahl verlangen, keine Beschreibung.
