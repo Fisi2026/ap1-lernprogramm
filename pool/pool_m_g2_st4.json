@@ -38,6 +38,7 @@
     "erklaerungKurz": "CAD ist gleichzeitig grafik-, speicher- und I/O-intensiv: dedizierte GPU mit eigenem Grafikspeicher, mehr RAM, NVMe statt SATA – und ein Netzteil, das die höhere Leistungsaufnahme trägt.",
     "erklaerungLang": "Eine integrierte Grafikeinheit nutzt einen Teil des Systemarbeitsspeichers als Grafikspeicher und konkurriert dabei mit der CPU um Speicherbandbreite; für große 3D-Baugruppen reicht das nicht. Zu wenig Arbeitsspeicher führt zum Auslagern auf den Massenspeicher, was um Größenordnungen langsamer ist als RAM-Zugriffe. SATA III begrenzt auf 6 Gbit/s brutto (etwa 600 MB/s), während NVMe-SSDs über PCIe ein Vielfaches erreichen – beim Laden großer Modelldateien spürbar. Wer eine dedizierte Grafikkarte nachrüstet, muss die zusätzliche Leistungsaufnahme beim Netzteil einplanen (Reserve, passende Anschlüsse). Das Übertakten des Prozessors verschafft der integrierten Grafikeinheit keinen eigenen Grafikspeicher.",
     "verweis": "Modul 03, Abschnitt 3.3 – Hardwareplanung: SATA vs. NVMe, Engpässe, Netzteil",
+    "tipp": "Prüfe bei jeder Maßnahme beide Teile: Hilft sie bei großer 3D-Last, und stimmt die Begründung nach dem Wort „weil“ fachlich?",
     "wissenspunkt": {
       "id": "M03-leistungsbewertung",
       "naehe": "kern"
@@ -88,6 +89,7 @@
     "erklaerungKurz": "Leistungsdifferenz × Betriebsstunden = eingesparte Energie; mal Strompreis = jährliche Ersparnis; Investition geteilt durch die jährliche Ersparnis = Amortisationszeit.",
     "erklaerungLang": "So rechnest du, wann sich der Austausch bezahlt macht:\n• Schritt 1: {anzahlAlt} × {wattAlt} W = {s1} W im Altbestand.\n• Schritt 2: {anzahlNeu} × {wattNeu} W = {s2} W mit den neuen Servern.\n• Schritt 3: {s1} W − {s2} W = {s1-s2} W = {(s1-s2)/1000|2} kW; × 8.760 h = {s3} kWh Ersparnis pro Jahr.\n• Schritt 4: {s3} kWh × {preisCent/100|2} EUR/kWh = {s4|2} EUR Ersparnis pro Jahr.\n• Schritt 5: {invest} EUR ÷ {s4|2} EUR/Jahr = {s5|1} Jahre.\n• Kühlbedarf, Wartung und Lizenzkosten sind nicht berücksichtigt. In der Praxis verschieben sie die Rechnung meist zugunsten der Modernisierung.\n• Typischer Fehler: Wer nur je ein altes und ein neues Gerät vergleicht ({wattAlt-wattNeu} W), erhält {invest/((wattAlt-wattNeu)/1000*8760*preisCent/100)|1} statt {s5|1} Jahre.\nMerke: Amortisationszeit = Investition ÷ jährliche Ersparnis.",
     "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung, Leistung und Energiekosten",
+    "tipp": "Rechne erst die Leistung vorher und nachher, dann die Ersparnis an Energie und an Geld pro Jahr. Zuletzt: Investition durch jährliche Ersparnis.",
     "variablen": {
       "anzahlAlt": {
         "min": 8,
