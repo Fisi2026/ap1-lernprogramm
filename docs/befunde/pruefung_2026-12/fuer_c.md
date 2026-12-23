@@ -129,3 +129,4 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - erledigt (KZ1): Einheiten „Prozent“, „sec“, „Mon.“, „Pkt.“ und Worte neben dem Ergebnis (Z312, Z314), Untergrenze der Testzahl 4702, `v2/` gebaut.
 - KZ1 (für Z-Pakete): Wer „Erkläre den Begriff: X“ ergänzt, schreibt den Zusatz als eigenen Satz („Erkläre den Begriff: X. Nenne auch …“), sonst fehlt X im Lexikon.
 - KZ2 (für KE1): KZ2 lief direkt nach KZ1. Alle Änderungen der danach fertigen Z-Pakete hat noch kein voller `check.sh` gesehen; Schnappschüsse und Lexikon beachten, `v2/` bauen.
+- Z059 (Vorschlag, nicht dringend): `Szenario2` in `neu/src/fragetypen/Einfach.tsx` zeigt beide Schritte zugleich; Schritt 2 verrät dadurch oft Schritt 1, z. B. M03-628 („zwei 650-W-Netzteile“), M04-924 („ipconfig zeigt …“), M04-594 („Das Gerät ist entfernt“). Erst nach einer Wahl in Schritt 1 Schritt 2 zeigen? Das ändert die Bedienung und auch die Simulation, darum steht es in `offen.md`.
