@@ -367,7 +367,7 @@
     "gebiet": "B3",
     "typ": "erklaeren",
     "schwierigkeit": 1,
-    "frage": "Erkläre den Begriff: Duales System",
+    "frage": "Erkläre den Begriff: Duales System (Berufsausbildung)",
     "musterloesung": "Das duale System ist das Ausbildungssystem in Deutschland, bei dem die berufliche Ausbildung an zwei Lernorten stattfindet: im Ausbildungsbetrieb und in der Berufsschule. Der Betrieb vermittelt praktische Fertigkeiten und betriebliche Abläufe, die Berufsschule vermittelt theoretisches Wissen und allgemeinbildende Inhalte. Diese Kombination sorgt dafür, dass Auszubildende sowohl praktisch als auch theoretisch qualifiziert werden. Das duale System ist eine Besonderheit des deutschen Ausbildungswesens und wird international als Vorbild angesehen. Es verbindet Ausbildung mit Praxis.",
     "erklaerungKurz": "Das duale System ist die Kombination aus betrieblicher Praxis und schulischem Unterricht. Auszubildende lernen im Betrieb und in der Berufsschule.",
     "erklaerungLang": "Das duale System teilt die Ausbildung zwischen Betrieb und Berufsschule auf.\n• Im Ausbildungsbetrieb findet die praktische Ausbildung statt.\n• In der Berufsschule findet die theoretische und allgemeinbildende Ausbildung statt.\n• Das ist im BBiG verankert (BBiG = Berufsbildungsgesetz).\n• Die Kammern (IHK, HwK) überwachen dieses System und sichern die Ausbildungsqualität durch Prüfungen (IHK = Industrie- und Handelskammer; HwK = Handwerkskammer).\nMerke: Das duale System gilt als ein Erfolgsmodell der deutschen Berufsbildung und bietet Betrieben und Auszubildenden große Vorteile.",
@@ -396,7 +396,13 @@
           "Tage Firma",
           "Tage Betrieb",
           "praxisnah",
-          "Praxiserfahrung"
+          "Praxiserfahrung",
+          "praktische Arbeit",
+          "praktische Erfahrung",
+          "praktische Ausbildung",
+          "praktischen Teil",
+          "praktisch und theoretisch",
+          "praktisch aus"
         ],
         [
           "Berufsschule",
@@ -408,7 +414,10 @@
           "Blockunterricht",
           "theoretisch",
           "Berufsbildende Schule",
-          "Lehrer"
+          "Lehrer",
+          "Schule Wissen",
+          "Schulunterricht",
+          "zur Schule"
         ],
         [
           "Lernorte",
@@ -538,7 +547,9 @@
           "Verstoß",
           "verstößt",
           "muss das nicht machen",
-          "muss das nicht tun"
+          "muss das nicht tun",
+          "geht nicht",
+          "geht das nicht"
         ],
         [
           "§ 14",
@@ -586,7 +597,11 @@
           "Gewerkschaft",
           "Ausbildungsleitung",
           "Ausbildungsleiter",
-          "Berufsschullehrer"
+          "Berufsschullehrer",
+          "Klassenlehrer",
+          "Lehrkraft",
+          "Schlichtungsausschuss",
+          "Azubivertretung"
         ]
       ],
       "kuer": [
@@ -920,8 +935,6 @@
         [
           "kein Anspruch",
           "keinen Anspruch",
-          "Lerntage",
-          "zweiten Lerntag",
           "nur einen Tag",
           "nur ein Tag",
           "nur für einen Tag",
@@ -932,15 +945,11 @@
           "nur direkt davor",
           "nur für den",
           "keine zwei Tage",
-          "nicht zwei Tage",
           "nicht für zwei",
           "nicht für 2",
           "nicht beide",
           "nicht gleich zwei",
           "nicht gleich 2",
-          "nicht mehrere Tage",
-          "zwei Tage vorher nicht",
-          "2 Tage vorher nicht",
           "kein Recht auf",
           "kein Gesetz",
           "kein gesetzlicher",
@@ -957,8 +966,16 @@
           "mehr aber nicht",
           "mehr nicht",
           "aber nicht mehr",
-          "zwei Tage vorher muss",
-          "zwei Tage vorher keinen"
+          "zwei Tage vorher keinen",
+          "nicht zwei",
+          "nicht mehrere",
+          "keine Lerntage",
+          "keine zusätzlichen",
+          "keine weiteren",
+          "Lerntag vereinbart",
+          "vorher muss",
+          "vorher nicht",
+          "gesetzlich nicht"
         ]
       ],
       "kuer": [
@@ -1105,13 +1122,6 @@
     "schluesselbegriffe": {
       "pflicht": [
         [
-          "Günstigkeitsprinzip",
-          "Günstigkeitsprinzips",
-          "Günstigkeitsregel",
-          "Günstigkeit",
-          "Prinzip Günstigkeit"
-        ],
-        [
           "zum Vorteil",
           "nicht nachteilig",
           "besser Arbeitnehmer",
@@ -1133,8 +1143,6 @@
           "Vorteil Arbeitnehmer",
           "Vorteil Mitarbeiter",
           "Vorteile Arbeitnehmer",
-          "günstiger Arbeitnehmer",
-          "günstigste Arbeitnehmer",
           "mehr aber nicht weniger",
           "nicht zum Nachteil",
           "kein Nachteil",
@@ -1146,7 +1154,27 @@
           "positiv Arbeitnehmer",
           "von beiden das Beste",
           "mehr Geld bringt",
-          "aber nicht weniger"
+          "aber nicht weniger",
+          "zugunsten",
+          "die günstigere",
+          "das günstigere",
+          "der günstigere",
+          "jeweils günstigere",
+          "günstiger ist",
+          "günstiger für",
+          "etwas Besseres",
+          "das Bessere",
+          "bessere Bedingungen",
+          "bessere Regelung",
+          "übertariflich",
+          "über Tarif",
+          "zu Gunsten des Arbeitnehmers",
+          "zu Gunsten der Arbeitnehmer",
+          "Arbeitnehmer günstigere Regelung",
+          "Abweichung nach oben",
+          "das günstigste",
+          "der günstigste",
+          "Mitarbeiter günstigere Regelung"
         ],
         [
           "Tarifvertrag",
@@ -1159,14 +1187,15 @@
           "vom Tarif",
           "der Tarif",
           "im Tarif",
-          "als Tarif"
+          "als Tarif",
+          "Tarif Mindeststandard"
         ]
       ],
       "kuer": [
         "Arbeitnehmer",
         "Urlaub",
         "abweichen",
-        "Tarifrecht"
+        "Mindeststandard"
       ]
     }
   },
@@ -3128,7 +3157,11 @@
          "Eigenkapitalquote",
          "Bonität",
          "Kreditwürdigkeit",
-         "Liquidität"
+         "Liquidität",
+         "unbefristet",
+         "unbegrenzt zur Verfügung",
+         "dauerhaft zur Verfügung",
+         "Dividende Gewinn"
        ]
      ],
      "kuer": [
@@ -3256,13 +3289,15 @@
          "höchstens das Geld",
          "nur das Geld",
          "Teilhafter",
-         "bestimmten Betrag"
+         "bestimmten Betrag",
+         "Haftsumme",
+         "eingesetztes Kapital",
+         "eingesetzten Kapital"
        ],
        [
          "von der Geschäftsführung ausgeschlossen",
          "keine Vertretungsmacht",
          "Vertretungsmacht",
-         "ausgeschlossen",
          "nicht mitentscheiden",
          "nichts zu sagen",
          "nichts zu entscheiden",
@@ -3309,7 +3344,10 @@
          "Geschäftsführung beim",
          "ist Geschäftsführer",
          "ist der Geschäftsführer",
-         "Geschäftsführer ist"
+         "Geschäftsführer ist",
+         "davon ausgeschlossen",
+         "Geschäftsführung ausgeschlossen",
+         "das Sagen"
        ]
      ],
      "kuer": [
@@ -3361,7 +3399,9 @@
          "ganzen Vermögen",
          "volle Haftung",
          "haftet voll",
-         "voll haftet"
+         "voll haftet",
+         "eigener Tasche",
+         "Eigenheim"
        ],
        [
          "25.000",
@@ -3370,7 +3410,8 @@
          "25 Tausend",
          "Stammkapital",
          "12.500",
-         "12500"
+         "12500",
+         "25 TEUR"
        ],
        [
          "Offenlegung",
@@ -3393,7 +3434,10 @@
          "Bilanz",
          "Zahlen sehen",
          "Zahlen zeigen",
-         "Zahlen publik"
+         "Zahlen publik",
+         "nachlesen",
+         "Jahreszahlen",
+         "publizieren"
        ]
      ],
      "kuer": [
@@ -3570,7 +3614,7 @@
     "gebiet": "B3",
     "typ": "freitext",
     "schwierigkeit": 2,
-    "frage": "Metallbau-Handwerker Hoffmann betreibt seit Jahren einen kleinen Ein-Mann-Betrieb ohne kaufmännische Buchführung, ohne Lager und ohne Mitarbeiter. Prüfe, ob Hoffmann Kaufmann im Sinne des HGB ist, und begründe dein Ergebnis.",
+    "frage": "Metallbau-Handwerker Hoffmann betreibt seit Jahren einen kleinen Ein-Mann-Betrieb ohne kaufmännische Buchführung, ohne Lager und ohne Mitarbeiter. Im Handelsregister steht er nicht. Prüfe, ob Hoffmann Kaufmann im Sinne des HGB ist, und begründe dein Ergebnis. Erläutere auch, ob und wie er Kaufmann werden könnte.",
     "musterloesung": "Hoffmann ist grundsätzlich kein Istkaufmann nach § 1 HGB, weil sein Betrieb nach Art und Umfang keinen in kaufmännischer Weise eingerichteten Geschäftsbetrieb erfordert. Dass Lager und Mitarbeiter fehlen und er ohne kaufmännische Buchführung auskommt, spricht dafür, dass keine kaufmännische Einrichtung erforderlich ist; sein Betrieb ist deshalb ein Kleingewerbe. Er könnte sich jedoch freiwillig als Kannkaufmann nach § 2 HGB ins Handelsregister eintragen lassen; diese Eintragung wirkt konstitutiv, das heißt, er wird erst durch die Eintragung zum Kaufmann. Solange Hoffmann keine Eintragung vornimmt, bleibt er Nichtkaufmann und unterliegt nicht den Sonderregeln des HGB.",
     "erklaerungKurz": "Sein Betrieb erfordert keine kaufmännische Organisation: Hoffmann ist kein Istkaufmann, sondern Kleingewerbetreibender; erst eine freiwillige Eintragung als Kannkaufmann (§ 2 HGB) würde ihn zum Kaufmann machen.",
     "erklaerungLang": "§ 1 HGB macht die Kaufmannseigenschaft eines Gewerbetreibenden davon abhängig, ob sein Betrieb nach Art und Umfang eine kaufmännische Einrichtung erfordert, etwa Buchführung, Lagerhaltung oder Personal. Fehlen diese Merkmale wie hier, spricht die Gesamtbetrachtung für ein Kleingewerbe; Hoffmann ist damit kein Istkaufmann. Nach § 2 HGB kann sich ein Kleingewerbetreibender aber freiwillig ins Handelsregister eintragen lassen und wird dadurch Kannkaufmann. Diese Eintragung wirkt konstitutiv, das heißt rechtsbegründend – ohne Eintragung bleibt Hoffmann Nichtkaufmann.",
@@ -3616,7 +3660,9 @@
           "geringer Umfang",
           "Umfang zu gering",
           "nur Kleingewerbe",
-          "keine Angestellten Gewerbe"
+          "keine Angestellten Gewerbe",
+          "überschaubar",
+          "geringen Umfang"
         ],
         [
           "Kannkaufmann",
@@ -3644,7 +3690,7 @@
         ]
       ],
       "kuer": [
-        "Handelsregister",
+        "Gewerbebetrieb",
         "konstitutiv",
         "kaufmännische Organisation",
         "freiwillig"
@@ -3698,7 +3744,7 @@
    "gebiet": "B3",
    "typ": "freitext",
    "schwierigkeit": 3,
-   "frage": "Frau Meyer betreibt einen Online-Shop für Softwarelizenzen mit 8 Mitarbeitenden und rund 600.000 EUR Jahresumsatz. Prüfen Sie, ob sie Istkauffrau nach § 1 HGB ist, und begründen Sie. Gehen Sie auch auf die Wirkung der Handelsregistereintragung ein.",
+   "frage": "Frau Meyer betreibt einen Online-Shop für Softwarelizenzen mit 8 Mitarbeitenden und rund 600.000 EUR Jahresumsatz. Prüfen Sie nacheinander beide Voraussetzungen des § 1 HGB und begründen Sie, ob sie Istkauffrau ist. Gehen Sie auch auf die Wirkung der Handelsregistereintragung ein.",
    "musterloesung": "Nach § 1 Abs. 1 HGB ist Kaufmann, wer ein Handelsgewerbe betreibt. Nach § 1 Abs. 2 HGB gilt jeder Gewerbebetrieb als Handelsgewerbe, es sei denn, das Unternehmen erfordert nach Art oder Umfang keinen in kaufmännischer Weise eingerichteten Geschäftsbetrieb. Der Online-Shop von Frau Meyer ist ein Gewerbebetrieb: eine selbstständige, planmäßige, nach außen gerichtete Tätigkeit mit Gewinnerzielungsabsicht, die kein freier Beruf ist. Entscheidend ist damit allein, ob ein kaufmännisch eingerichteter Geschäftsbetrieb erforderlich ist. Dafür sprechen hier deutlich der Jahresumsatz von rund 600.000 EUR, acht Mitarbeitende und ein Online-Handel mit laufend vielen Einzelgeschäften, Lizenzverwaltung, Debitorenverwaltung und entsprechendem Buchführungsbedarf. Ein Betrieb dieser Größe lässt sich ohne geordnete Buchführung, Organisation und kaufmännische Abläufe nicht führen. Frau Meyer ist damit Istkauffrau nach § 1 HGB, und zwar kraft Gesetzes, ohne dass es auf ihren Willen ankommt. Sie ist verpflichtet, sich ins Handelsregister eintragen zu lassen; diese Eintragung wirkt bei ihr nur deklaratorisch, sie stellt die bereits bestehende Kaufmannseigenschaft lediglich fest. Wichtig ist die Abgrenzung: Feste Schwellenwerte nennt das HGB nicht, maßgeblich ist eine Gesamtbetrachtung von Art und Umfang.",
    "erklaerungKurz": "Ja, Istkauffrau nach § 1 HGB. 600.000 EUR Umsatz, 8 Mitarbeitende und laufender Online-Handel erfordern einen kaufmännisch eingerichteten Geschäftsbetrieb. Die Eintragung ist nur deklaratorisch.",
    "erklaerungLang": "Der Prüfungsaufbau ist immer derselbe und sollte in der Klausur auch so hingeschrieben werden.\n• Schritt 1 – Gewerbebetrieb? Selbstständig, planmäßig, nach außen gerichtet, Gewinnerzielungsabsicht, kein freier Beruf. Hier ja.\n• Schritt 2 – Kaufmännisch eingerichteter Geschäftsbetrieb erforderlich? Indizien sind Umsatz, Zahl der Mitarbeitenden, Zahl und Vielfalt der Geschäftsvorfälle, Lagerhaltung, Kreditvolumen, Buchführungsbedarf.\n• Schritt 3 – Ergebnis: § 1 HGB greift, die Kaufmannseigenschaft entsteht kraft Gesetzes, nicht durch Eintragung.\n• Schritt 4 – Wirkung der Eintragung: beim Istkaufmann DEKLARATORISCH. Nur beim Kannkaufmann nach § 2 HGB ist sie konstitutiv.\n• ⚠️ Feste Grenzwerte gibt es nicht. Wer in der Klausur eine Umsatzschwelle nennt, verliert Punkte – gefordert ist die Gesamtbetrachtung.\nMerke: Erst Gewerbebetrieb, dann kaufmännische Einrichtung, dann die Wirkung der Eintragung.",
@@ -3716,7 +3762,11 @@
          "Gewinnerzielungsabsicht",
          "handelt mit",
          "verkauft regelmäßig",
-         "Handelsgeschäft"
+         "Handelsgeschäft",
+         "selbstständige Tätigkeit",
+         "verkauft Lizenzen",
+         "verkauft Softwarelizenzen",
+         "Handel mit"
        ],
        [
          "kaufmännisch eingerichtet",
@@ -3766,7 +3816,14 @@
          "von Gesetzes wegen",
          "Istkaufmann",
          "automatisch Kauffrau",
-         "Ja sie ist"
+         "Ja sie ist",
+         "damit Istkauffrau",
+         "also Istkauffrau",
+         "somit Istkauffrau",
+         "daher Istkauffrau",
+         "deshalb Istkauffrau",
+         "Ergebnis Istkauffrau",
+         "ja Istkauffrau"
        ],
        [
          "deklaratorisch",
