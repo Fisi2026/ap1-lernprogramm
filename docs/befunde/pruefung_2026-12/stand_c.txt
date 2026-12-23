@@ -54,6 +54,6 @@ Z303	Dritte Pruefung	offen	0	offene Fragen, blind loesen und messen: M03-750,M03
 Z305	Dritte Pruefung	offen	0	offene Fragen, blind loesen und messen: M05-109,M05-110,M05-306,M05-311,M05-604,M06-007,M06-545,M06-546,M06-547,M06-734,M06-751,M06-995	-
 Z307	Dritte Pruefung	offen	0	offene Fragen, blind loesen und messen: M08-011,M08-012,M08-014,M08-110,M08-112,M08-309,M08-311,M08-312,M08-325,M08-328,M08-336,M06-543	-
 Z317	Dritte Pruefung	fertig	1	Konsole: sudo ueberlesen und nbtstat, neu/src/kern/befehl.ts (Abschnitt 13)	2 Funde behoben: sudo wird überlesen (mit Ausnahmen), nbtstat -a/-A getrennt; 33 neue Tests, Gegenprüfung 16.110 Paare
-KX7	Kontrolle	offen	0	uebernimmt KX4 und KX6 (auch deren Zeilen in fuer_c.md) und KZ0: voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	-
+KX7	Kontrolle	offen	1	uebernimmt KX4 und KX6 (auch deren Zeilen in fuer_c.md) und KZ0: voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	-
 KZ1	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben	-
 KZ2	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben	-
