@@ -2497,3 +2497,5 @@ FALL-15b	bestaetigt	Z457: Blind gleich gelöst (Gewinn sinkt von 900 € auf 450
 FALL-15c	bestaetigt	Z457: Blind gleich gelöst (Besichtigen, Stückliste abgleichen, Ansprechpartner benennen, Vorlage übernehmen); Eine Besichtigung vorab deckt fehlende Netzwerkdosen auf.
 FALL-15d	bestaetigt	Z457: Blind gleich gelöst (Angebot vorbereiten und durch die Geschäftsführung freigeben lassen); Richtig: 3.800 € übersteigen die Vollmacht, daher muss die Geschäftsführung freigeben.
 FALL-15e	bestaetigt	Z457: Blind gleich gelöst (wahr, wahr, falsch, falsch, wahr); Wahr: Der Wartungsvertrag schließt als Folgeleistung an den Auftrag an.
+M01-007	berichtigt	Z481: Schreibfehler in „Stellvertreter“ kostet keinen Punkt mehr; vertauschte Maßnahmentypen bleiben eine Grenze.
+M01-115	berichtigt	Z481: „Iteration“ mit Buchstabendreher zählt jetzt; die übrigen Antworten verhalten sich wie vorher.
