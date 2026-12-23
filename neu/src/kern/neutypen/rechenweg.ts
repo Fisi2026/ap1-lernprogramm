@@ -36,15 +36,22 @@ function wegAus(basis: readonly Schritt[], ab: unknown): Schritt[] {
   const a = istObjekt(ab) ? ab : {};
   return basis.map((s) => {
     const x = Object.hasOwn(a, s.id) ? a[s.id] : undefined;
-    if (istZahl(x)) return { id: s.id, punkte: s.punkte, wert: x, tol: s.tol };
-    if (istText(x)) return { id: s.id, punkte: s.punkte, wert: s.wert, tol: s.tol, gleich: x };
-    if (istObjekt(x) && istZahl(x.wert)) return { id: s.id, punkte: s.punkte, wert: x.wert, tol: s.tol, ...(istText(x.folge) ? { folge: x.folge } : {}) };
+    const { id, punkte, wert, tol } = s;   // ohne `folge`: die gehoert zum urspruenglichen Wert
+    if (istZahl(x)) return { id, punkte, wert: x, tol };
+    if (istText(x)) return { id, punkte, wert, tol, gleich: x };
+    if (istObjekt(x) && istZahl(x.wert)) return { id, punkte, wert: x.wert, tol, ...(istText(x.folge) ? { folge: x.folge } : {}) };
     return s;
   });
 }
 function wege(f: NeuFrage): Schritt[][] {
   const basis = alle(f);
   return [basis, ...(Array.isArray(f.wege) ? f.wege.map((w) => wegAus(basis, w)) : [])];
+}
+/** Schritt-Name → Soll-Wert. */
+const sollWerte = (weg: readonly Schritt[]): Record<string, number> => Object.fromEntries(weg.map((s) => [s.id, s.wert]));
+/** Schritte, die mit einem anderen zusammenfallen (`gleich`), bekommen in `werte` dessen Wert. */
+function setzeGleiche(weg: readonly Schritt[], werte: Record<string, number>): void {
+  for (const s of weg) if (s.gleich !== undefined && Object.hasOwn(werte, s.gleich)) werte[s.id] = werte[s.gleich]!;
 }
 /** Die Schritte, deren Soll-Wert der Weg aendert – erst wenn einer davon getroffen ist, ist der Lerner diesen Weg gegangen.
     Sonst braechte das Zusammenfallen („z2“ = „z1“) Punkte ohne Beleg fuer den Weg. */
@@ -91,11 +98,10 @@ function folgefehler(s: Schritt, wert: number, ist: Record<string, number>, quel
 function urteile(s: Schritt, wert: number | null, z: Zeile | null, ist: Record<string, number>, quelle: Map<string, Zeile>): Urteil {
   if (wert === null) return { vorschlag: false, sicher: true };
   const l: Lage = z ? lage(z, s.tol) : { art: "ok" };
-  const ff = nah(wert, s.wert, s.tol) ? null : folgefehler(s, wert, ist, quelle);
-  const trifft = ff !== null || nah(wert, s.wert, s.tol);
-  const grund = ff?.grund, aus = ff?.aus ?? [];
   if (l.art === "abweichend") return { vorschlag: false, sicher: true, grund: l.grund };
-  if (!trifft) return { vorschlag: false, sicher: true };
+  const treffer: { grund?: string; aus: number[] } | null = nah(wert, s.wert, s.tol) ? { aus: [] } : folgefehler(s, wert, ist, quelle);
+  if (!treffer) return { vorschlag: false, sicher: true };
+  const { grund, aus } = treffer;
   if (l.art === "unklar") return { vorschlag: true, sicher: false, grund: `${grund ? grund + " " : ""}Die Rechnung in Zeile ${String(z?.nr)} kann die App nicht nachrechnen – prüfe sie selbst.`, aus };
   return { vorschlag: true, sicher: true, aus, ...(grund ? { grund } : {}) };
 }
@@ -106,10 +112,9 @@ const besser = (a: Wertung, b: Wertung | null): boolean => !b || a.summe > b.sum
   (nah(a.summe, b.summe, 0) && (a.sicher > b.sicher || (a.sicher === b.sicher && a.belegt > b.belegt)));
 /** Die Wertung EINER Zuordnung: `wahl[i]` ist die Zeile zum Zwischenschritt `zw[i]`. */
 function wertungVon(weg: readonly Schritt[], zw: readonly Schritt[], wahl: ReadonlyArray<Zeile | null>, erg: number | null, ergId: string | undefined): Wertung {
-  const ist: Record<string, number> = {}, quelle = new Map<string, Zeile>();
-  for (const s of weg) ist[s.id] = s.wert;
+  const ist = sollWerte(weg), quelle = new Map<string, Zeile>();
   zw.forEach((s, i) => { const z = wahl[i]; if (z) { ist[s.id] = z.wert!; if (!nah(z.wert!, s.wert, s.tol)) quelle.set(s.id, z); } });
-  for (const s of weg) if (s.gleich !== undefined && Object.hasOwn(ist, s.gleich)) ist[s.id] = ist[s.gleich]!;
+  setzeGleiche(weg, ist);
   const u = new Map<string, Urteil>();
   zw.forEach((s, i) => { const z = wahl[i] ?? null; u.set(s.id, urteile(s, z?.wert ?? null, z, ist, quelle)); });
   for (const s of weg) {
@@ -157,9 +162,7 @@ function werteWeg(weg: readonly Schritt[], zeilen: readonly Zeile[], erg: number
     }
     wahl[i] = null;
   };
-  const start: Record<string, number> = {};
-  for (const s of weg) start[s.id] = s.wert;
-  tiefe(0, new Set(mitWert.map((z) => z.nr)), start);
+  tiefe(0, new Set(mitWert.map((z) => z.nr)), sollWerte(weg));
   return beste!;
 }
 
@@ -265,9 +268,8 @@ function pruefeWege(frage: NeuFrage, need: Need): void {
 function pruefeFolge(frage: NeuFrage, need: Need): void {
   /* Jede `folge` muss mit den Soll-Werten ihres Weges den Soll-Wert ergeben (Plan 4.3). */
   for (const weg of wege(frage)) {
-    const soll: Record<string, number> = {};
-    for (const x of weg) soll[x.id] = x.wert;
-    for (const x of weg) if (x.gleich !== undefined && Object.hasOwn(soll, x.gleich)) soll[x.id] = soll[x.gleich]!;
+    const soll = sollWerte(weg);
+    setzeGleiche(weg, soll);
     for (const [i, x] of weg.entries()) if (x.folge !== undefined) {
       /* Nur fruehere Schritte: eine `folge` auf sich selbst oder im Kreis gaebe jedem falschen Wert einen „Folgefehler“. */
       const frueher = new Set(weg.slice(0, i).map((y) => y.id));
