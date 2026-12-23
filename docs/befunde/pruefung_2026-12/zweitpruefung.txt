@@ -458,3 +458,18 @@ M04-977	bestaetigt	Z012: Befehle richtig; Bewerter unterscheidet -a und -A nicht
 M04-979	bestaetigt	Z012: sfc /scannow, chkdsk c: /f und gpupdate /force sind richtig; /r schließt /f ein und wird zu Recht angenommen.
 M04-980	bestaetigt	Z012: ip a, ip r und ping -c 4 sind richtig; „ping 8.8.8.8 -c 4“ wird ebenfalls angenommen.
 M04-981	bestaetigt	Z012: ss mit t, u, l, p, n in jeder Reihenfolge angenommen, ohne -p abgelehnt; traceroute und dig sind richtig.
+M06-017	berichtigt	Z014: Zwei organisatorische Maßnahmen zählen jetzt voll, „regelmäßig“ zählt nicht mehr als Regel
+M06-018	bestaetigt	Z014: Differenziell 20 + 40 + 60 + 80 = 200 GB; 300 + 80 = 380 und 300 + 200 = 500 passen zu den Fehlererklärungen
+M06-020	berichtigt	Z014: Frist „3 Monate“ oder „6 Monate“ bekam Punkte, jetzt nur noch ein Monat
+M06-102	bestaetigt	Z014: Der Betrag wird unterwegs verändert, das verletzt die Integrität; Kurs 6.1 nennt genau diese Regel
+M06-104	bestaetigt	Z014: Alle sechs Paare passen: Gerät oder Programm ist technisch, Regel oder Schulung organisatorisch (Kurs 6.1)
+M06-107	bestaetigt	Z014: Drei beliebige übliche Merkmale ergeben 3 von 3, der Fragetext selbst 0; Merkmale stehen in Kurs 6.1
+M06-114	berichtigt	Z014: Das Wort aus der Frage bringt keinen Punkt mehr, die Umschreibung schon
+M06-119	bestaetigt	Z014: Normal, Hoch, Hoch und nach Maximumprinzip gesamt Hoch, wie im Kursbeispiel 6.2; Musterantwort 6 von 6
+M06-202	bestaetigt	Z014: Manipulation von Menschen statt Technik ist richtig definiert; knappe richtige Antwort bekommt 3 von 3
+M06-305	berichtigt	Z014: „Authentizität“ und „Integrität“ aus der Frage bringen allein keine Punkte mehr
+M06-306	bestaetigt	Z014: Rechte hängen an Funktionen statt Personen, das ist RBAC; ABAC, DAC und MAC passen nicht
+M06-308	bestaetigt	Z014: Vier übliche Maßnahmen ergeben 4 von 4, der Fragetext 0; T/O-Zuordnung der Musterlösung stimmt
+M06-310	bestaetigt	Z014: Erfundener Vorwand am Telefon ist Pretexting; Baiting, Tailgating und Phishing per Mail passen nicht
+M06-461	bestaetigt	Z014: Symmetrisch, Schlüsselaustausch, asymmetrisch ist die einzige stimmige Füllung (Kurs 6.4)
+M06-544	bestaetigt	Z014: Punkte 3 + 2 + 1 = 6 stimmen; normale vollständige Antwort 6 von 6, der Fragetext 0
