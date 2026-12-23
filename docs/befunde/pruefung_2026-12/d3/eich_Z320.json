@@ -1672,5 +1672,3382 @@
     "antworten": []
    }
   }
+ },
+ "satz2": {
+  "urteile": {
+   "E01": {
+    "fehler": true,
+    "mangel": "Zu streng in p5/p6: begriffe verlangen wörtlich 'Parität' und bei RAID 6 doppelte|zweifache|zwei. 'Dual Parity', 'Double Parity', 'P+Q Parität', '2 Paritätsblöcke' (p6) sowie 'Parity', 'XOR', 'Prüfinformationen verteilt' (p5) werden nicht erkannt.",
+    "weitere": [
+     "Zu mild: p5 erkennt 'Parität auf einer eigenen Platte' (das ist RAID 4) und 'Paritätsfrei durch Spiegelung'; p6 erkennt 'einfache Parität auf zwei Platten' und 'Parität auf zwei Platten gespiegelt'.",
+     "Geprüft und richtig: 6 TB/4 TB, eine/zwei Platten, Erklärung und Tipp."
+    ],
+    "beleg": "(4-1)*2=6 TB, (4-2)*2=4 TB; node bew.js --einzel 1: die genannten richtigen 0,83, die falschen 1,0."
+   },
+   "E02": {
+    "fehler": true,
+    "mangel": "Zu streng: zeilen v/d/i begriffe: 'Vollbackup', 'Full Backup', 'vollständige/komplette Sicherung', 'Differential Backup', 'differentielle Sicherung', 'Incremental Backup' werden nicht erkannt (begriffe nur 'Vollsicherung'/'Komplettsicherung', 'differenziell', 'inkrementell').",
+    "weitere": [
+     "Zu mild: allein die Auswahlspalte gibt Punkte; zwei Zeilen ohne Namen oder mit 'RAID 1'/'Snapshot' oder mit vertauschter Zuordnung Voll/inkrementell bekommen 0,5."
+    ],
+    "beleg": "node bew.js --einzel 2: 'Full Backup' 0,75; 'differentielle Sicherung' allein 0; leere Namen + Auswahl 0,5. Die 0-Werte der Schritt-1-Antworten zu E02 stammen aus falschem Antwortformat (ids statt zeilen) und sind nicht gewertet."
+   },
+   "E03": {
+    "fehler": false,
+    "mangel": "Geprüft: Lösung 0 (SPAN/TAP) richtig und einzige; Distraktoren inline, Gateway, DMZ als Sätze falsch; Erklärung, Fehlererklärungen (Reihenfolge) und Tipp passen.",
+    "weitere": [
+     "Randnotiz: 'Inline ... unterbricht bei einem Ausfall' ignoriert Fail-Open-Bypass; Spiegelport liefert nur die gespiegelten Ports und kann bei Überlast Pakete verwerfen (Lehrbuchvereinfachung).",
+     "Erklärung nennt TAP, das nicht zur Auswahl steht (Stil)."
+    ],
+    "beleg": "Blind gleich gelöst (Option 0)."
+   },
+   "E04": {
+    "fehler": true,
+    "mangel": "punkteliste/schluesselbegriffe verlangen eine dritte Pflichtgruppe 'Preisstellung/Preisaussage', die die Frage nicht verlangt: 'Rechtsformzusatz fehlt, Billig irreführend, zwei Alternativen' erhält nur 0,5 (alle drei richtigen Antworten).",
+    "weitere": [
+     "Die verlangten zwei Gestaltungsalternativen werden gar nicht bewertet.",
+     "Zu mild: 'Billig ist nicht irreführend, Preisangabe erlaubt, Zusatz unnötig' 0,5; 'Name Mustermann ist eine Lüge, UG muss weg, Preisangabe fehlt' 1,0; 'niedrige Preise in der Firma Pflicht' 1,0.",
+     "'anpreisende Angabe ohne Unterscheidungskraft, e.K. fehlt' erhält 0.",
+     "erklaerungKurz stellt den Verstoß durch 'Billig' als sicher dar; nach § 18 Abs. 2 S. 2 HGB beachtet das Registergericht die Irreführung nur, wenn sie ersichtlich ist (Frage: 'könnte'). Einzelkaufmann wird ohne Angabe in der Frage unterstellt."
+    ],
+    "beleg": "node bew.js 1 und --einzel 1; § 18 Abs. 2 HGB."
+   },
+   "E05": {
+    "fehler": true,
+    "mangel": "Zu mild: p1/p2 begriffe 'Mission'/'Vision' stehen in der Frage; abgeschriebener Fragetext oder 'Mission, Vision, Leitbild.' bekommt 0,4 ohne Inhalt.",
+    "weitere": [
+     "Zu streng: p3 erkennt 'Leitbild: Qualität, Verantwortung, Nachhaltigkeit' nicht; p4 nicht 'Abfälle halbieren', 'Elektro-Lkw', 'zertifizierter Fang', 'Kältemittel'; p5 nicht 'sichere Arbeitsplätze', 'Unfallzahlen halbieren', 'Lehrstellen', 'Altersvorsorge'; p2 ohne das Wort 'Vision' nicht 'Bis 2035 sind wir der nachhaltigste…'.",
+     "Zu mild: 'mehr Wasser und Energie verbrauchen' (p4), 'Die Umwelt ist uns egal' (p4), 'keine Azubis mehr ausbilden' (p5), 'Aktienwerte' (p3) bekommen Punkte.",
+     "erklaerungLang: 'sollten alle drei Säulen abdecken; hier ökologisch und sozial' widerspricht sich (ökonomische Säule fehlt)."
+    ],
+    "beleg": "bew.js: fragetext 0,4; Einzelproben je 0,8 bei richtigen Nennungen."
+   },
+   "E06": {
+    "fehler": true,
+    "mangel": "Bewertung (schluesselbegriffe.pflicht) zu streng: 'Schule' allein fehlt in der Schul-Gruppe; 'Die Ausbildung findet im Betrieb und in der Schule statt' bekommt 0.",
+    "weitere": [
+     "Zu streng: 'Zwei Lernorte: Betrieb und Berufsschule' und 'Betrieb und Berufsschule teilen sich die Ausbildung' nur 0,5; 'Die betriebliche und die schulische Ausbildung laufen nebeneinander her' 0.",
+     "Zu mild: vertauschte Seiten ('Betrieb liefert die Theorie, die Berufsschule die Praxis') 1,0.",
+     "Zu mild: Stichwortkette 'Berufsschule Theorie Praxis Lernorte', 'Studium an zwei Orten ... Theorie an der Hochschule', 'Die Arztpraxis bietet Lehrern zwei Orte' je 1,0 (Wörter 'Praxis' auch in Arztpraxis, 'Lehrer', 'Theorie', 'zwei Orte', 'zwei Seiten', 'abwechselnd').",
+     "erklaerungLang: 'Die Kammern überwachen dieses System' stimmt nur für den betrieblichen Teil; die Berufsschule untersteht den Ländern (Schulgesetze, § 3 Abs. 1 BBiG).",
+     "musterloesung: duales System als 'Besonderheit des deutschen Ausbildungswesens', obwohl auch Österreich und die Schweiz es haben (nebensächlich). Frage ohne 'Ausbildung' (auch Duales System der Verpackungsentsorgung)."
+    ],
+    "beleg": "node bew.js --einzel 3: richtige Sätze 0 bzw. 0,5; falsche 1,0."
+   },
+   "E07": {
+    "fehler": true,
+    "mangel": "Frage unvollständig: Soll-Netz von VLAN 20 und echter DHCP-Server fehlen. tipp ('Vergleiche ... mit denen der Firma') und Erklärung setzen 192.168.30.10 und Relay 192.168.20.1 voraus; 192.168.30.10 steht nur in einer falschen Option.",
+    "weitere": [
+     "distraktorErklaerungen[3] und erklaerungLang verwenden den unbekannten Adressplan (192.168.20.1, 192.168.30.10).",
+     "Lösung Option 0 ist plausibel und bei bekanntem Plan richtig; die übrigen Optionen sind falsch."
+    ],
+    "beleg": "Fragetext enthält nur 192.168.0.23/.1; Regel pool.md Abschnitt 9 'Jede Frage steht für sich'."
+   },
+   "E08": {
+    "fehler": true,
+    "mangel": "punkteliste p2/p4 verlangen zusätzlich die Raute (leere/gefüllte), die die Frage nicht fragt: korrekte Erklärung mit Unabhängigkeit/Existenzabhängigkeit und Beispielen bekommt nur 0,38.",
+    "weitere": [
+     "Zu mild: vollständig vertauschte Antwort mit passend vertauschten Rauten ('Aggregation: gefüllte Raute, existenzabhängig…') bekommt 0,75; 'Aggregation: Teile werden gelöscht, Komposition bleibt. Leere Raute, ausgefüllte Raute' 0,63.",
+     "p1 (Teil-Ganzes) und p6 (Raute am Ganzen) werden nicht gefragt; Beispiele p3/p5 zählen auch auf der falschen Seite."
+    ],
+    "beleg": "bew.js: 0,38 / 0,25 für richtige, 0,75 für vertauschte Antwort."
+   },
+   "E09": {
+    "fehler": false,
+    "mangel": "Geprüft: 60.000 - 15 % = 51.000; Summe 60.000; 54.000/38.000/40.000/46.000 richtig; nur 'B streichen' erfüllt Budget, Muss und 'so wenig wie möglich'. Erklärung und Fehlererklärungen passen zu ihren Optionen.",
+    "weitere": [
+     "Leichter Hinweis: nur die Option A behauptet nicht, unter dem gekürzten Budget zu liegen."
+    ],
+    "beleg": "Rechnung nachvollzogen; blind gleich gelöst."
+   },
+   "E10": {
+    "fehler": true,
+    "mangel": "Frage verspricht '6 Punkte, je Fehlerbild und je Prüfmaßnahme 1 Punkt', die punkteliste gibt nur 2 Punkte je komplettem Paar: drei richtige Fehlerbilder ohne Maßnahme oder drei Maßnahmen erhalten 0 statt 0,5.",
+    "weitere": [
+     "Zu streng p1: 'PC reagiert gar nicht', 'keinen Mucks', 'lässt sich nicht starten', 'bleibt komplett aus' nicht erkannt (jeweils 0,67). 'Endlosschleife/Starthilfe', 'Windows startet nicht: Starthilfe', 'Kein Bild: Monitorkabel' nicht erkannt.",
+     "Zu mild: 'Kabel wegwerfen / Grafikkarte verkaufen / Treiber ignorieren' erhält 1,0; 'Toter Pixel: Kabel / Drucker geht aus: Lüfter' 0,67."
+    ],
+    "beleg": "node bew.js --einzel 1."
+   },
+   "E11": {
+    "fehler": true,
+    "mangel": "frage/erklaerungLang: 'Störungen durch ... schnurlose Telefone' im 2,4-GHz-Band ist für Deutschland falsch: übliche Schnurlostelefone nutzen DECT bei 1,88–1,9 GHz.",
+    "weitere": [
+     "frage: 'Deshalb brauchen weitläufige Büros oft ___ 5-GHz-APs' folgt unmittelbar auf 'höhere Datenraten und weniger Interferenz'; der Grund ist aber die geringere Reichweite, die Kausalkette ist falsch und legt bei dieser Lesart 'weniger' nahe.",
+     "erklaerungLang: '5 GHz viele Kanäle (25+)' gilt in Deutschland/EU nicht (5150–5350 und 5470–5725 MHz = 19 Kanäle à 20 MHz)."
+    ],
+    "beleg": "DECT-Band 1880–1900 MHz; Kanalzahl aus Bandbreite (200+255 MHz) nachgerechnet, aus Fachwissen, nicht online nachgeschlagen. Lücken-Lösungen größere/mehr sind richtig."
+   },
+   "E12": {
+    "fehler": true,
+    "mangel": "Bewertung: Punkte für nicht erfragte Zwischenwerte (voll, anz, diff), kein 'wege'; der richtige Wochenweg '500 + 5·120 = 1100; ·4 = 4400' bekommt nur 0,25.",
+    "weitere": [
+     "'Voll: 4·0,5 GB = 2 GB; Diff: 4·5·0,12 GB = 2,4 GB' (Rechnung in GB) 0,25; '4·500 + 20·120 = 4.400' in einer Zeile 0,5; '4 Wochen·(500+5·120) = 4400' 0,25.",
+     "Fachlich vereinfacht: differenzielle Sicherungen wachsen seit der letzten Vollsicherung, 'je 120 MB' konstant ist unrealistisch und kann das als inkrementell Gemeinte lehren.",
+     "Zu mild: falsches Ergebnis (z. B. '4400 GB' oder 5 Vollsicherungen) noch 0,75 (Folgefehler, gewollt)."
+    ],
+    "beleg": "node bew.js --einzel 3 und neuUrteile: 1100·4-Weg nur Ergebnispunkt. Rechnung 2000+2400=4400 MB=4,4 GB stimmt."
+   },
+   "E13": {
+    "fehler": true,
+    "mangel": "Fragewörter geben Punkte: p4 'Authentizität' und p5 'Integrität' treffen; der abgeschriebene Fragetext und 'Authentizität und Integrität' erhalten 0,33.",
+    "weitere": [
+     "Zu mild: unsinnige Antwort ('symmetrisch ... private Schlüssel öffentlich verteilt') 0,83; 'Empfänger signiert mit privatem Schlüssel des Senders, Änderungen bleiben unbemerkt' 0,67; 'Signieren mit öffentlichem Schlüssel des Empfängers' 0,5.",
+     "Zu streng: p4 erkennt 'wirklich vom Absender stammt' nicht; p6 erkennt 'jeder kann den öffentlichen Schlüssel nutzen, schützt nur den Inhalt' nicht; Alltagsantwort 0,67 (p2, p3).",
+     "Musterlösung/Erklärung: 'Hash mit privatem Schlüssel verschlüsseln/entschlüsseln' gilt so nur vereinfacht für RSA, nicht für ECDSA/EdDSA."
+    ],
+    "beleg": "node bew.js 1 und --einzel 1."
+   },
+   "E14": {
+    "fehler": true,
+    "mangel": "Zu mild: p3 erkennt 'Die Kosten lagen 2.000 EUR über Plan' als richtig (Begriff 'Kosten unter Plan' trifft ohne 'unter'); p1 'eine Woche früher' zählt.",
+    "weitere": [
+     "p1 und p2 werden durch den Fragetext erfüllt (abgeschrieben 0,33); die Zeitursache ist in der Frage vorgegeben.",
+     "Zu mild: das Wort 'aber' allein oder 'weitgehend gescheitert' bringt die 2 Punkte p5.",
+     "Zu streng: p5 erkennt 'erfolgreich/als Erfolg/gut gelaufen' nicht; p3 nicht '48.000 statt 50.000' oder 'unter dem Budget'; p4 nicht 'Lizenzen preiswerter', 'Hardwarepreise gefallen'.",
+     "erklaerungKurz/Lang stellen 'Ersparnis durch (technische) Effizienz' als Tatsache dar, die Frage gibt dazu nichts an."
+    ],
+    "beleg": "bew.js --frage: 'Kosten: 2.000 EUR über Plan.' p3:1; 'aber' p5:2; fragetext p1,p2."
+   },
+   "E15": {
+    "fehler": true,
+    "mangel": "Lösung verrät sich: jede Option beschreibt ihre eigene (Un-)Eignung; nur FAT32 nennt Windows, macOS und Autoradio positiv. Ohne Wissen lösbar.",
+    "weitere": [
+     "erklaerungLang: 'NTFS: ... Autoradios nicht kompatibel' ist als Allaussage falsch und widerspricht Option ('meist gar nicht'); manche Autoradios lesen NTFS.",
+     "Option HFS+: 'nur unter macOS nativ nutzbar' – Linux bringt einen HFS+-Treiber mit."
+    ],
+    "beleg": "Optionen ohne Frage gelesen; blind gleich gelöst."
+   },
+   "E16": {
+    "fehler": false,
+    "mangel": "Geprüft: kritisch/Puffer/Lage richtig, Erklärung stimmt, gängige Eingaben (Gesamtpuffer, Pufferzeit, Startzeit, Anfangszeitpunkt) werden erkannt. Nicht erkannt nur seltenere oder grammatisch schiefe Formen.",
+    "weitere": [
+     "Ergänzbar in akzeptiert: 'gesamte Puffer', 'totale Puffer', 'GP', 'Gesamtpufferzeit', 'kritisch'."
+    ],
+    "beleg": "node bew.js --einzel 1; GP = SAZ-FAZ = SEZ-FEZ."
+   },
+   "E17": {
+    "fehler": false,
+    "mangel": "Geprüft: Option 0 einzig richtig (RFC 4862: Präfix aus RA, Interface-ID vom Client), Distraktoren 1–3 als Sätze falsch, Fehlererklärungen passen zur Reihenfolge, Erklärung (Multicast, UDP 546/547) korrekt, Tipp streicht keine Option direkt.",
+    "weitere": [],
+    "beleg": "Fachwissen SLAAC/DHCPv6."
+   },
+   "E18": {
+    "fehler": true,
+    "mangel": "Bewertung: eigener Punkt für 'Restwert', den die Frage nicht verlangt; üblicher Weg '1800·0,8 + 250·5 = 2690' bekommt nur 0,75 (kein 'wege').",
+    "weitere": [
+     "Auch 'Kauf: 2690 €; Leasing: 2400 €; Ergebnis 4350' (alle verlangten Werte) nur 0,75."
+    ],
+    "beleg": "neuUrteile: rest vorschlag=false, sicher=true. Rechnung 2690, 2400, 4350 und 9750 nachgerechnet und richtig."
+   },
+   "E19": {
+    "fehler": true,
+    "mangel": "Zu streng: p1 kennt 'Versender' nicht ('Unbekannter/falscher Versender'), p6 nicht 'Aufforderung zur Eingabe des Passworts', p4 nicht 'viele Fehler in der Mail'; richtige Antworten erhalten 0,33 bis 0,67.",
+    "weitere": [
+     "Zu mild: 'https ist sicher / keine Rechtschreibfehler, Mail ist echt / Absendername stimmt, vertrauenswürdig' 0,67 (Wörter Link, Absendername).",
+     "Die verlangte Erklärung 'warum' wird nicht bewertet: drei Stichworte erhalten 1,0.",
+     "erklaerungLang: 'Phishing ... nur mit Benutzer-Bewusstsein zu stoppen' ist falsch und widerspricht dem Merksatz (Filter, 2FA); die Erklärung erläutert die Merkmale nicht."
+    ],
+    "beleg": "node bew.js 1 und --einzel 1."
+   },
+   "E20": {
+    "fehler": true,
+    "mangel": "Zu mild: vertauschte Antwort ('Lokal: sofort nutzbar, Daten beim Anbieter; Cloud: Daten im Haus, teure Hardware; Empfehlung Cloud') bekommt 1,0; ebenso Wortsalat 'Schnell verlassen wir uns im Haus auf die GPU, ich würde.'",
+    "weitere": [
+     "Fragetext bekommt 0,6 (p3 'im Haus', p4, p5 'empfehle').",
+     "Zu streng: p1 nicht 'Anbieter übernimmt Updates', 'niedrige Einstiegskosten', 'flexibel skalierbar'; p2 nicht 'Vendor-Lock-in', 'vom Anbieter abhängig', 'Abogebühren dauerhaft'."
+    ],
+    "beleg": "bew.js: 1,0 / 1,0 / 0,6; richtige Nennungen 0,8."
+   },
+   "E21": {
+    "fehler": false,
+    "mangel": "Geprüft: n(n-1)/2 = 10; Optionen 20, 5, 25 falsch; Erklärung, 45 bei n=10 und Fehlererklärungen stimmen.",
+    "weitere": [
+     "Tipp ('Leitung ... nicht doppelt zählt') schließt 20 recht deutlich aus.",
+     "Sprachlich schief: 'Jede Leitung ... wird also halbiert'; '5 Verbindungen ergäben nur einen Ring' ist verkürzt."
+    ],
+    "beleg": "5·4/2 = 10."
+   },
+   "E22": {
+    "fehler": true,
+    "mangel": "punkteliste verlangt p4 (Zweck) und p5 (Abgrenzung i. V./i. A.), wonach die Frage nicht fragt: vollständig richtige Beurteilungen erhalten nur 0,2 bis 0,6.",
+    "weitere": [
+     "Abgeschriebener Fragetext erhält 0,6 (p1 'richtig'/Richtigkeit, p2 'ppa', p3 'Firma').",
+     "Zu mild: 'Firma weglassen, ppa. ist Handlungsvollmacht, unwirksam' 0,6; 'Falsch. Richtig wäre i. V., nicht ppa.' 0,6.",
+     "'entspricht § 51 HGB' und 'formgerecht' teils nicht erkannt."
+    ],
+    "beleg": "node bew.js 1 und --einzel 1; § 51 HGB."
+   },
+   "E23": {
+    "fehler": false,
+    "mangel": "Geprüft: Optionen 0–2 richtig, 3–5 als Inhalt des Lastenhefts untypisch; distraktorErklaerungen stehen an den Positionen 3–5 passend; erklaerungKurz/Lang ohne falschen Satz; Frage sagt 'Mehrere Antworten richtig'.",
+    "weitere": [],
+    "beleg": "DIN 69901-5 Lasten-/Pflichtenheft (Fachwissen)."
+   },
+   "E24": {
+    "fehler": true,
+    "mangel": "distraktorErklaerungen[1]: '802.11ac schafft bis etwa 3,5 Gbit/s' ist falsch; das theoretische Maximum ist 6,93 Gbit/s (8 Streams, 160 MHz). Uneinheitlich zu ax (9,6).",
+    "weitere": [
+     "Frage ohne 'der genannten': Wi-Fi 7 (802.11be) ist schneller, steht aber nicht zur Wahl (nebensächlich)."
+    ],
+    "beleg": "WebSearch: 802.11ac PHY-Maximum 6,93 Gbit/s (download.ni.com/evaluation/rf/Introduction_to_WLAN_Testing.pdf, electronics-notes.com)."
+   },
+   "E25": {
+    "fehler": true,
+    "mangel": "Die Entscheidung zulässig/unzulässig wird nicht bewertet: 'Ja, zulässig ...' mit den Stichwörtern Mitbestimmung/vorher/Gericht erhält 1,0 (auch 'BR darf allein entscheiden, zulässig').",
+    "weitere": [
+     "Zu streng: 'darf mitreden ... muss vorher gefragt werden ... Änderung gilt deshalb nicht', 'Zustimmung hätte vor Bekanntgabe eingeholt werden müssen ... alte Zeiten gelten weiter', 'geht nicht ohne den Betriebsrat ... vorab einverstanden' erhalten nur 0,5.",
+     "erklaerungLang 'der Betriebsrat kann blockieren, bis eine echte Einigung gefunden ist' ist falsch: nach § 87 Abs. 2 BetrVG ersetzt der Spruch der Einigungsstelle die Einigung."
+    ],
+    "beleg": "node bew.js 1 und --einzel 1; § 87 Abs. 1 Nr. 2, 3 und Abs. 2 BetrVG."
+   },
+   "E26": {
+    "fehler": true,
+    "mangel": "Zu mild: Beschreibung des Sprint Review ('Ende des Sprints, Produkt überprüft, Kunde nennt Verbesserungen') und der Sprintplanung ('Meeting vor dem Sprint ... gut für den Prozess') bekommen 1,0.",
+    "weitere": [
+     "Zu mild: 'Ein tägliches Meeting, in dem jeder seine Probleme nennt' 0,67; 'man muss nichts verbessern und nicht zurückblicken' 0,67.",
+     "Zu streng: 'Feedbackrunde nach jeder Iteration: was behalten, was ändern' 0; 'Workshop wertet vergangene Phase aus: Stärken, Schwächen, Aktionen' 0; 'Treffen nach einem Sprint, Arbeitsweise, Maßnahmen' 0,33; 'Lessons-Learned-Runde' 0."
+    ],
+    "beleg": "bew.js --einzel 2."
+   },
+   "E27": {
+    "fehler": false,
+    "mangel": "Geprüft: Option 1 (Auslagern/Swapping) richtig und einzige; andere Optionen als Regelfall falsch; Fehlererklärungen passen zu ihren Optionen; Erklärung und Tipp stimmig.",
+    "weitere": [
+     "'10 GB Speicher' statt 'Arbeitsspeicher' (Kontext macht es klar); SSD wird in der Frage nicht genannt.",
+     "'Anwendungen schalten nicht selbst in einen reduzierten Funktionsumfang' ist sehr pauschal."
+    ],
+    "beleg": "Blind gleich gelöst."
+   },
+   "E28": {
+    "fehler": false,
+    "mangel": "Geprüft: Optionen 1 bis 3 wahr, 4 bis 6 falsch, jede Fehlererklärung passt zur Option, Erklärung und Tipp stimmen.",
+    "weitere": [],
+    "beleg": "IDS erkennt/meldet, IPS blockiert; VPN verschlüsselt."
+   }
+  },
+  "antworten": {
+   "E01": {
+    "blind": "RAID 5: (4-1)*2 TB = 6 TB, eine Platte, verteilte Parität. RAID 6: (4-2)*2 = 4 TB, zwei Platten, doppelte Parität.",
+    "zweifel": "Einheit der Zahl (TB) steht nicht in Tabelle/Frage ausdrücklich; 'sicher' ausfallen ok.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "k5": "6",
+        "a5": 1,
+        "p5": "verteilte Parität",
+        "k6": "4",
+        "a6": 2,
+        "p6": "doppelte verteilte Parität"
+       }
+      }
+     },
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "k5": "6",
+        "a5": 1,
+        "p5": "XOR-Prüfsummen, auf alle Platten verteilt",
+        "k6": "4",
+        "a6": 2,
+        "p6": "zwei unabhängige Paritätsblöcke (P und Q)"
+       }
+      }
+     },
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "k5": "6",
+        "a5": 1,
+        "p5": "Parity rotierend über alle Laufwerke",
+        "k6": "4",
+        "a6": 2,
+        "p6": "Dual Parity"
+       }
+      }
+     },
+     {
+      "art": "falsch",
+      "a": {
+       "werte": {
+        "k5": "8",
+        "a5": 0,
+        "p5": "Spiegelung",
+        "k6": "6",
+        "a6": 1,
+        "p6": "Striping"
+       }
+      }
+     },
+     {
+      "art": "falsch",
+      "a": {
+       "werte": {
+        "k5": "6",
+        "a5": 1,
+        "p5": "Spiegelung",
+        "k6": "4",
+        "a6": 2,
+        "p6": "gespiegelte Stripes"
+       }
+      }
+     }
+    ]
+   },
+   "E02": {
+    "blind": "Zwei von: Vollsicherung = alle Dateien; inkrementell = Änderungen seit der letzten Sicherung; differenziell = Änderungen seit der letzten Vollsicherung.",
+    "zweifel": "Frage verlangt zwei Sicherungsarten, die Tabelle hat drei Zeilen; unklar, ob alle drei auszufüllen sind und welche Zeile zu welcher Art gehört. Begriff 'seit der letzten Sicherung' setzt jede Art von Sicherung voraus.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "v": "Vollsicherung",
+        "vw": 0,
+        "i": "inkrementelle Sicherung",
+        "iw": 1,
+        "d": "differenzielle Sicherung",
+        "dw": 2
+       }
+      }
+     },
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "v": "Full Backup",
+        "vw": 0,
+        "i": "Differential Backup",
+        "iw": 2,
+        "d": "",
+        "dw": null
+       }
+      }
+     },
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "v": "Inkrementelles Backup",
+        "vw": 1,
+        "i": "Komplettsicherung",
+        "iw": 0,
+        "d": "",
+        "dw": null
+       }
+      }
+     },
+     {
+      "art": "falsch",
+      "a": {
+       "werte": {
+        "v": "Vollsicherung",
+        "vw": 2,
+        "i": "inkrementell",
+        "iw": 0,
+        "d": "differentiell",
+        "dw": 1
+       }
+      }
+     },
+     {
+      "art": "falsch",
+      "a": {
+       "werte": {
+        "v": "RAID 1",
+        "vw": 0,
+        "i": "Snapshot",
+        "iw": 0,
+        "d": "Cloud",
+        "dw": 0
+       }
+      }
+     }
+    ]
+   },
+   "E03": {
+    "blind": "Option 0: Spiegelport/SPAN, IDS bekommt Kopie, liegt nicht im Datenpfad.",
+    "zweifel": "'gesamten Verkehr zwischen LAN und Firewall' - Spiegelport muss den Port zur Firewall spiegeln; bei Überlast kann SPAN Pakete verwerfen. Option 0 sagt, der Spiegelport erhalte den gesamten Verkehr, das gilt nur für die gespiegelten Ports.",
+    "antworten": []
+   },
+   "E04": {
+    "blind": "Rechtsformzusatz fehlt (§19 HGB, z.B. e.K.); 'Billig' kann irreführende/werbende Angabe sein bzw. reine Sachangabe (§18 HGB). Alternativen: 'Mustermann IT e.K.', 'IT-Service Mustermann e.Kfm.' oder Fantasiefirma 'Novanet e.K.'.",
+    "zweifel": "Rechtsform nicht genannt (Einzelkaufmann unterstellt). Ob 'Billig' wirklich irreführend ist, ist strittig.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "Es fehlt der nach § 19 HGB vorgeschriebene Rechtsformzusatz, außerdem kann 'Billig' als irreführende Angabe nach § 18 Abs. 2 HGB gewertet werden. Alternativen: 'Mustermann IT-Service e.K.' oder 'Max Mustermann e.Kfm., IT-Dienstleistungen'."
+     },
+     {
+      "art": "richtig",
+      "a": "Am Namen sieht man nicht, was für eine Art Unternehmen das ist, und 'Billig' verspricht den Kunden Tiefpreise, die vielleicht gar nicht stimmen, also täuscht es. Besser wäre 'Mustermann Computerhilfe e.K.' oder 'PC-Werkstatt Mustermann e.Kffr.'."
+     },
+     {
+      "art": "richtig",
+      "a": "Rechtsformzusatz fehlt; 'Billig' irreführend/reine Werbung. Alternativen: Mustermann Systemhaus e.K.; Novatek IT e.Kfm."
+     },
+     {
+      "art": "halb",
+      "a": "Der Zusatz für die Rechtsform wie e.K. fehlt."
+     },
+     {
+      "art": "falsch",
+      "a": "Die Firma darf keinen Familiennamen enthalten. Alternativen: 'Billig-IT' oder 'IT-Discount'."
+     },
+     {
+      "art": "falsch",
+      "a": "Ein Rechtsformzusatz ist bei Kaufleuten verboten, deshalb wird sie abgelehnt. Besser: 'Billig-IT' oder 'Günstig-IT'."
+     },
+     {
+      "art": "falsch",
+      "a": "Die Firmierung ist nach § 18 HGB zulässig mit Unterscheidungskraft; das Registergericht darf nur ablehnen, wenn der Rechtsformzusatz vorhanden ist. Alternativen: keine nötig."
+     }
+    ]
+   },
+   "E05": {
+    "blind": "Mission: heutiger Zweck (hochwertige Fischprodukte nachhaltig herstellen und liefern). Vision: Zukunftsbild (in 10 Jahren führend bei nachhaltigem Fisch in Norddeutschland). Leitbild: schriftliche Grundsätze/Werte (Qualität, Respekt, Umwelt). Ökologisch: CO2 bis 2030 um 30 % senken. Sozial: jedes Jahr 3 Ausbildungsplätze anbieten.",
+    "zweifel": "'Leitbild' umfasst in vielen Lehrbüchern Mission, Vision und Werte; Abgrenzung nicht vorgegeben. 'konkret' ohne Angabe, ob messbar/Termin nötig.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "Mission: Wir versorgen Handel und Gastronomie mit frischem, verantwortungsvoll gefangenem Fisch. Vision: Bis 2035 sind wir der nachhaltigste Fischverarbeiter Norddeutschlands. Leitbild: Unsere Werte sind Qualität, Fairness gegenüber Mitarbeitenden und Lieferanten sowie Schutz der Meere. Ökologisches Ziel: Senkung des Wasserverbrauchs um 20 % bis 2028. Soziales Ziel: Die Zahl der Arbeitsunfälle bis 2027 halbieren."
+     },
+     {
+      "art": "richtig",
+      "a": "Wofür wir heute da sind: Wir machen aus Fisch gutes Essen für die Menschen in der Region. Wo wir hinwollen: In zehn Jahren soll jeder bei nachhaltigem Fisch zuerst an uns denken. Wie wir miteinander umgehen: ehrlich, respektvoll, sorgsam mit Natur und Tieren. Umwelt: ab 2030 nur noch Strom aus Wind und Sonne. Menschen: allen Azubis nach der Lehre eine Stelle anbieten."
+     },
+     {
+      "art": "richtig",
+      "a": "Mission: Fischprodukte in bester Qualität liefern. Vision: Marktführer für nachhaltigen Fisch 2032. Leitbild: Qualität, Respekt, Verantwortung. Ökologisch: 100 % MSC-zertifizierter Rohfisch bis 2029. Sozial: Frauenanteil in Führung auf 40 % bis 2030."
+     },
+     {
+      "art": "halb",
+      "a": "Mission: Wir verarbeiten Fisch in hoher Qualität. Vision: Bis 2030 führend in der Region. Ökologisches Ziel: weniger Plastik, 30 % bis 2028."
+     },
+     {
+      "art": "falsch",
+      "a": "Mission: In zehn Jahren wollen wir die Nummer eins in Europa sein. Vision: Wir verarbeiten täglich Fisch für unsere Kunden. Leitbild: unser Logo und der Werbeslogan. Ökologisches Ziel: mehr Gewinn. Soziales Ziel: mehr Umsatz."
+     },
+     {
+      "art": "falsch",
+      "a": "Mission ist der Gewinn, Vision ist der Umsatz, Leitbild ist das Organigramm. Nachhaltigkeit heißt, die Firma möglichst lange am Markt zu halten."
+     },
+     {
+      "art": "falsch",
+      "a": "Mission, Vision und Leitbild sind Stakeholder-Instrumente der Bilanz. Ökologisches Ziel: Liquidität erhöhen. Soziales Ziel: Social-Media-Reichweite verdoppeln."
+     }
+    ]
+   },
+   "E06": {
+    "blind": "Berufsausbildung an zwei Lernorten: Betrieb (Praxis) und Berufsschule (Theorie).",
+    "zweifel": "Ohne Zusatz mehrdeutig: auch Duales System Deutschland (Verpackungsrecycling).",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "Das duale System ist die Berufsausbildung an zwei Lernorten: Im Ausbildungsbetrieb werden die praktischen Fertigkeiten vermittelt, in der Berufsschule die theoretischen Kenntnisse und Allgemeinbildung. Rechtsgrundlage ist das BBiG bzw. das Schulrecht der Länder."
+     },
+     {
+      "art": "richtig",
+      "a": "Man lernt seinen Beruf an zwei Orten gleichzeitig: in der Firma übt man die Arbeit ganz praktisch und an einigen Tagen oder in Wochenblöcken geht man zur Schule, wo man die Hintergründe lernt."
+     },
+     {
+      "art": "richtig",
+      "a": "Ausbildung parallel: Betrieb = Praxis, Berufsschule = Theorie"
+     },
+     {
+      "art": "halb",
+      "a": "Eine Ausbildung, bei der man in einem Betrieb arbeitet und dort den Beruf praktisch lernt."
+     },
+     {
+      "art": "falsch",
+      "a": "Im dualen System vermittelt die Berufsschule die praktischen Fertigkeiten und der Betrieb die Theorie."
+     },
+     {
+      "art": "falsch",
+      "a": "Das duale System ist ein Studium, bei dem man an der Universität zwei Abschlüsse gleichzeitig macht."
+     },
+     {
+      "art": "falsch",
+      "a": "Duales System bedeutet, dass Betrieb und Berufsschule im Ausbildungsvertrag nach BBiG beide als Vertragspartner des Azubis unterschreiben."
+     }
+    ]
+   },
+   "E07": {
+    "blind": "Option 0: fremder DHCP-Server (z.B. privater Router) verteilt 192.168.0.x. Option 1 falsch (keine Ersatzadresse vor Ausfall), 2 falsch (APIPA 169.254/16 ohne Gateway/DHCP-Server), 3 falsch (Relay wählt keinen Bereich; Adresse stammt laut DHCP-Server nicht vom echten).",
+    "zweifel": "In der Frage fehlt der Soll-Adressplan (Netz von VLAN 20, echter DHCP-Server); nur Option 1 nennt 192.168.30.10.",
+    "antworten": []
+   },
+   "E08": {
+    "blind": "Beide sind Teil-Ganzes-Beziehungen. Aggregation: Teile existieren unabhängig vom Ganzen (leere Raute), z.B. Mannschaft-Spieler. Komposition: Teile sind existenzabhängig, werden mit dem Ganzen gelöscht und gehören nur einem Ganzen (gefüllte Raute), z.B. Gebäude-Raum.",
+    "zweifel": "keine wesentlichen; Raute-Darstellung nicht verlangt.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "Beide sind Teil-Ganzes-Beziehungen. Bei der Aggregation (leere Raute) können die Teile auch ohne das Ganze weiterbestehen, z. B. eine Abteilung und ihre Mitarbeiter. Bei der Komposition (ausgefüllte Raute) sind die Teile existenzabhängig vom Ganzen, z. B. Rechnung und Rechnungsposition."
+     },
+     {
+      "art": "richtig",
+      "a": "Im ersten Fall leben die Stücke weiter, wenn das große Ding verschwindet: Löst sich ein Verein auf, gibt es die Mitglieder noch. Im zweiten Fall verschwinden sie mit: Reißt man ein Haus ab, sind auch seine Zimmer weg. Das erste ist Aggregation, das zweite Komposition."
+     },
+     {
+      "art": "richtig",
+      "a": "Aggregation: Teil unabhängig, leere Raute, Fuhrpark - Auto. Komposition: Teil existenzabhängig, volle Raute, Buch - Kapitel."
+     },
+     {
+      "art": "halb",
+      "a": "Komposition bedeutet, dass die Teile mit dem Ganzen gelöscht werden, z. B. Bestellung und Bestellposition. Aggregation ist eine andere Beziehung."
+     },
+     {
+      "art": "falsch",
+      "a": "Bei der Aggregation sind die Teile existenzabhängig vom Ganzen, z. B. Haus und Raum. Bei der Komposition können die Teile unabhängig weiter existieren, z. B. Team und Spieler."
+     },
+     {
+      "art": "falsch",
+      "a": "Aggregation ist Vererbung, z. B. Hund erbt von Tier. Komposition ist die Implementierung eines Interfaces, z. B. Auto implementiert Fahrbar."
+     },
+     {
+      "art": "falsch",
+      "a": "Aggregation und Komposition sind Kardinalitäten mit existenzabhängiger Multiplizität; die Aggregation hat eine gefüllte Raute, die Komposition eine leere Raute und beide Teile sind immer unabhängig."
+     }
+    ]
+   },
+   "E09": {
+    "blind": "Option 3: B streichen -> 46.000 <= 51.000; A allein 54.000 reicht nicht; beide unnötig viel; Muss nicht streichen.",
+    "zweifel": "'so wenig wie möglich' könnte Anzahl oder Wert meinen, Ergebnis gleich. Optionen rechnen die Werte schon vor.",
+    "antworten": []
+   },
+   "E10": {
+    "blind": "1) Kein Strom/keine Reaktion: Stromkabel, Netzteilschalter, Steckdose prüfen. 2) Pieptöne/kein Bild: RAM neu stecken, Beepcode nachschlagen, Monitorkabel. 3) 'No boot device': Bootreihenfolge und Laufwerk im UEFI prüfen. Auch Bluescreen: abgesicherter Modus/Ereignisanzeige.",
+    "zweifel": "Punkte je Fehlerbild und Prüfmaßnahme klar.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": [
+       "PC reagiert gar nicht auf den Einschaltknopf: Stromkabel, Steckdose und Netzteilschalter prüfen",
+       "Mehrere Pieptöne und kein Bild: Arbeitsspeicher neu einstecken bzw. einzeln testen",
+       "Meldung 'No bootable device': Bootreihenfolge im UEFI und Datenträgeranschluss prüfen"
+      ]
+     },
+     {
+      "art": "richtig",
+      "a": [
+       "Bildschirm bleibt schwarz, obwohl die Lüfter laufen: Monitorkabel und Eingangsquelle kontrollieren",
+       "Blauer Bildschirm beim Hochfahren: im abgesicherten Modus starten und Treiber zurücksetzen",
+       "Uhrzeit und Datum stehen nach jedem Start falsch und es kommt eine CMOS-Meldung: CMOS-Batterie messen bzw. tauschen"
+      ]
+     },
+     {
+      "art": "richtig",
+      "a": [
+       "Lüfter drehen kurz, dann aus: Netzteil mit Netzteiltester messen",
+       "Windows bootet in Endlosschleife: Starthilfe vom Installationsstick",
+       "Festplatte nicht erkannt: SATA-Kabel und SMART-Werte prüfen"
+      ]
+     },
+     {
+      "art": "halb",
+      "a": [
+       "Kein Strom",
+       "Pieptöne",
+       "Bluescreen"
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "Drucker druckt nicht: Toner wechseln",
+       "Internet ist langsam: Router neu starten",
+       "E-Mails kommen nicht an: Spamordner prüfen"
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "PC bleibt komplett aus: Virenscanner aktualisieren",
+       "Pieptöne beim Start: Monitorkabel tauschen",
+       "No boot device: Arbeitsspeicher aufrüsten"
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "Netzteil prüfen: PC ist kaputt",
+       "RAM prüfen: neu kaufen",
+       "BIOS-Update: immer gut"
+      ]
+     }
+    ]
+   },
+   "E11": {
+    "blind": "größere; mehr. 2,4 GHz wird weniger gedämpft, 5-GHz-Zellen sind kleiner, also mehr APs.",
+    "zweifel": "keine",
+    "antworten": []
+   },
+   "E12": {
+    "blind": "4 Voll = 2000 MB, 20 diff = 2400 MB, zusammen 4400 MB = 4,4 GB.",
+    "zweifel": "Differenzielle Sicherungen wachsen real an; konstant 120 MB ist unrealistisch. Zwischenwerte geben den Rechenweg vor.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "5 · 120 MB = 600 MB",
+         "500 MB + 600 MB = 1.100 MB je Woche",
+         "4 · 1.100 MB = 4.400 MB"
+        ],
+        "ergebnis": "4,4 GB"
+       }
+      }
+     },
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "28 / 7 = 4 Wochen",
+         "4 · 500 = 2000",
+         "4 · 5 = 20",
+         "20 · 120 = 2400",
+         "(2000 + 2400) / 1000 = 4,4"
+        ],
+        "ergebnis": "4,4"
+       }
+      }
+     },
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "Diff: 20 Stück, 20 x 0,12 GB = 2,4 GB",
+         "Voll: 4 x 0,5 GB = 2 GB",
+         "2,4 GB + 2 GB = 4,4 GB"
+        ],
+        "ergebnis": "4,40 GB"
+       }
+      }
+     },
+     {
+      "art": "falsch",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "4 · 500 = 2000",
+         "4 · 7 = 28",
+         "28 · 120 = 3360",
+         "2000 + 3360 = 5360"
+        ],
+        "ergebnis": "5,36 GB"
+       }
+      }
+     },
+     {
+      "art": "falsch",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "500 + 5 · 120 = 1100 MB"
+        ],
+        "ergebnis": "1,1 GB"
+       }
+      }
+     }
+    ]
+   },
+   "E13": {
+    "blind": "Signatur: Hash der Nachricht wird mit privatem Schlüssel des Absenders signiert; Empfänger prüft mit öffentlichem Schlüssel und vergleicht Hashwerte. Privater Schlüssel nur beim Absender -> Authentizität; Änderung ändert Hash -> Integrität. Reine Verschlüsselung (mit öffentlichem Schlüssel des Empfängers) liefert nur Vertraulichkeit; jeder kann verschlüsseln.",
+    "zweifel": "'einfache Verschlüsselung' unbestimmt (symmetrisch/asymmetrisch). 'garantiert' Authentizität nur mit Zertifikat/sicherem öffentlichem Schlüssel.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "Der Absender bildet einen Hashwert der Nachricht und signiert ihn mit seinem privaten Schlüssel. Der Empfänger prüft die Signatur mit dem öffentlichen Schlüssel und vergleicht die Hashwerte. Da nur der Absender den privaten Schlüssel besitzt, ist die Herkunft belegt; jede Änderung würde den Hash verändern. Verschlüsselung allein sorgt nur für Vertraulichkeit, denn jeder kann mit dem öffentlichen Schlüssel des Empfängers verschlüsseln."
+     },
+     {
+      "art": "richtig",
+      "a": "Man macht aus dem Text eine Art Fingerabdruck und versiegelt ihn mit etwas, das nur der Absender hat. Passt das Siegel, kommt die Nachricht wirklich von ihm, und passt der Fingerabdruck, wurde nichts verändert. Normales Verschlüsseln versteckt nur den Inhalt, sagt aber nicht, wer ihn geschickt hat."
+     },
+     {
+      "art": "richtig",
+      "a": "Hash + privater Schlüssel Sender; Prüfung public key; nur Sender hat private key = Authentizität; Hashvergleich = Integrität; Verschlüsselung nur Vertraulichkeit"
+     },
+     {
+      "art": "halb",
+      "a": "Weil nur der Absender den privaten Schlüssel hat, weiß man, dass die Nachricht von ihm ist."
+     },
+     {
+      "art": "falsch",
+      "a": "Der Absender signiert mit dem öffentlichen Schlüssel des Empfängers, der Empfänger prüft mit seinem privaten Schlüssel. Dadurch sind Authentizität und Integrität garantiert."
+     },
+     {
+      "art": "falsch",
+      "a": "Die digitale Signatur verschlüsselt die ganze Nachricht, sodass niemand sie lesen kann; deshalb ist sie echt und unverändert."
+     },
+     {
+      "art": "falsch",
+      "a": "Ein Hashwert allein mit symmetrischem Schlüssel und Verschlüsselung garantiert Authentizität und Integrität nicht, weil die Signatur Vertraulichkeit liefert und der private Schlüssel öffentlich verteilt wird."
+     }
+    ]
+   },
+   "E14": {
+    "blind": "Termin: +1 Woche (ca. +16,7 %), Ursache verspätete Kundenanforderungen. Kosten: -2.000 EUR (-4 %), mögliche Ursache günstigere Beschaffung/weniger Aufwand. Gesamt: Budget eingehalten, Termin überschritten, Verzug extern verursacht; insgesamt überwiegend erfolgreich, sofern Leistung/Qualität erfüllt.",
+    "zweifel": "Ursache der Terminabweichung steht schon in der Frage; Leistung/Qualität nicht angegeben.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "Terminabweichung: eine Woche Verzug, weil der Kunde seine Anforderungen zu spät geliefert hat. Kostenabweichung: 2.000 EUR weniger als geplant, vielleicht weil Hardware günstiger eingekauft wurde. Insgesamt ist das Projekt weitgehend erfolgreich, da der Verzug nicht vom Team verschuldet ist und das Budget eingehalten wurde."
+     },
+     {
+      "art": "richtig",
+      "a": "Es hat länger gedauert als gedacht (7 statt 6 Wochen), denn die Wünsche des Auftraggebers kamen nicht rechtzeitig. Außerdem war es billiger (48.000 statt 50.000), eventuell weil weniger Überstunden nötig waren. Unterm Strich ein ordentliches Ergebnis: Geld gespart, nur beim Zeitplan gehakt."
+     },
+     {
+      "art": "richtig",
+      "a": "Zeit: +1 Woche (+16,7 %), Ursache späte Anforderungen. Kosten: -2.000 EUR (-4 %), Ursache externe Dienstleister nicht gebraucht. Fazit: gemischt, Termin verfehlt, Kosten unterschritten."
+     },
+     {
+      "art": "halb",
+      "a": "Das Projekt dauerte eine Woche länger, weil der Kunde die Anforderungen verspätet geschickt hat."
+     },
+     {
+      "art": "falsch",
+      "a": "Kostenabweichung: 2.000 EUR über Plan, Ursache teure Hardware. Terminabweichung: eine Woche früher fertig, weil gut geplant. Das Projekt ist ein Erfolg."
+     },
+     {
+      "art": "falsch",
+      "a": "Das Projekt ist komplett gescheitert, weil Zeit und Kosten überschritten wurden."
+     },
+     {
+      "art": "falsch",
+      "a": "Die Nachkalkulation zeigt eine Abweichung im Deckungsbeitrag und in der Amortisation; Soll-Ist-Vergleich ist nur im Controlling relevant."
+     }
+    ]
+   },
+   "E15": {
+    "blind": "Option 2: FAT32, da Windows, macOS und Radio lesen/schreiben und Dateien < 4 GB.",
+    "zweifel": "Jede Option beschreibt ihre Eignung selbst, Lösung ohne Wissen ablesbar. exFAT fehlt.",
+    "antworten": []
+   },
+   "E16": {
+    "blind": "kritische; Puffer (Gesamtpuffer); Lage (SAZ-FAZ bzw. SEZ-FEZ).",
+    "zweifel": "Lücke 3: statt 'Lage' auch Startzeit/Anfangszeit/Endzeit richtig. Lücke 2: Gesamtpuffer/Pufferzeit ebenfalls.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": [
+       "Kritische",
+       "Gesamtpuffer",
+       "Lage"
+      ]
+     },
+     {
+      "art": "richtig",
+      "a": [
+       "kritische",
+       "Pufferzeit",
+       "Startzeit"
+      ]
+     },
+     {
+      "art": "richtig",
+      "a": [
+       "kritisch",
+       "Gesamtpufferzeit",
+       "Anfangszeit"
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "kürzeste",
+       "freie Puffer",
+       "Dauer"
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "optionale",
+       "Meilenstein",
+       "Reihenfolge"
+      ]
+     }
+    ]
+   },
+   "E17": {
+    "blind": "Option 0: Client bildet die Interface-ID selbst (EUI-64 oder zufällig), Router liefert nur das Präfix.",
+    "zweifel": "keine; bei /64 eindeutig.",
+    "antworten": []
+   },
+   "E18": {
+    "blind": "Kauf 1800 + 1250 - 360 = 2690 €, Leasing 40·60 = 2400 €, Ersparnis 290·15 = 4350 €.",
+    "zweifel": "Ohne Zins; 'Betriebskosten inklusive' klar.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "5 · 250 € = 1.250 €",
+         "20 % von 1.800 € = 360 €",
+         "1.800 € + 1.250 € - 360 € = 2.690 €",
+         "40 € · 12 · 5 = 2.400 €",
+         "2.690 € - 2.400 € = 290 €",
+         "290 € · 15 = 4.350 €"
+        ],
+        "ergebnis": "4.350 €"
+       }
+      }
+     },
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "1800*0,8 + 250*5 = 2690",
+         "40*60 = 2400",
+         "(2690-2400)*15 = 4350"
+        ],
+        "ergebnis": "4350"
+       }
+      }
+     },
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "Kauf 15: 15 · 2690 = 40350",
+         "Leasing 15: 15 · 2400 = 36000",
+         "40350 - 36000 = 4350"
+        ],
+        "ergebnis": "4.350,00 €"
+       }
+      }
+     },
+     {
+      "art": "falsch",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "1800 + 250*5 = 3050",
+         "40*60 = 2400",
+         "(3050-2400)*15 = 9750"
+        ],
+        "ergebnis": "9750 €"
+       }
+      }
+     },
+     {
+      "art": "falsch",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "1800 + 250 - 360 = 1690",
+         "40*12 = 480",
+         "(1690-480)*15 = 18150"
+        ],
+        "ergebnis": "18150 €"
+       }
+      }
+     }
+    ]
+   },
+   "E19": {
+    "blind": "Gefälschte Absenderadresse (Domain passt nicht) - gibt sich als jemand anderes aus; Zeitdruck/Drohung - soll unüberlegtes Handeln erzeugen; Link auf fremde Seite / Abfrage von Passwörtern - führt zu gefälschter Login-Seite. Auch unpersönliche Anrede, Anhang, Fehler.",
+    "zweifel": "nichts Wesentliches.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": [
+       "Absenderadresse mit falscher Domain: der Angreifer gibt sich als bekannte Firma aus",
+       "Dringlichkeit und Drohung mit Kontosperrung: man soll ohne Nachdenken handeln",
+       "Link führt laut Mouseover auf eine andere Adresse: dort werden Zugangsdaten auf gefälschter Seite abgegriffen"
+      ]
+     },
+     {
+      "art": "richtig",
+      "a": [
+       "Man wird nur mit 'Sehr geehrter Kunde' angesprochen: echte Firmen kennen meinen Namen, das ist eine Massenmail",
+       "Viele komische Schreibfehler: seriöse Unternehmen prüfen ihre Texte, also kommt es wohl von Betrügern",
+       "Ein unerwarteter Anhang wie eine ZIP-Datei: darin kann Schadsoftware stecken"
+      ]
+     },
+     {
+      "art": "richtig",
+      "a": [
+       "Passwortabfrage: seriöse Anbieter fragen nie per Mail danach",
+       "Zeitdruck: verhindert Prüfung",
+       "Fremde Absenderdomain: Fälschung"
+      ]
+     },
+     {
+      "art": "halb",
+      "a": [
+       "Falscher Absender",
+       "Zeitdruck",
+       "Rechtschreibfehler"
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "Die Mail hat eine persönliche Anrede mit Namen: das zeigt Betrug",
+       "Die Mail ist digital signiert: Signaturen sind immer gefälscht",
+       "Die Mail kommt morgens: da arbeiten Hacker"
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "Der Link beginnt mit https: deshalb ist die Seite sicher",
+       "Keine Rechtschreibfehler: Mail ist echt",
+       "Der Absendername stimmt: also vertrauenswürdig"
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "Spam-Filter: er filtert Mails",
+       "Firewall: blockiert Ports",
+       "Virenscanner: prüft den Anhang"
+      ]
+     }
+    ]
+   },
+   "E20": {
+    "blind": "Cloud: Vorteil schnell einsatzbereit, geringe Anfangskosten, Anbieter wartet; Nachteil vertrauliche Daten außer Haus, laufende Abokosten, Abhängigkeit. Eigenbetrieb: Vorteil Daten bleiben im Haus, Kontrolle; Nachteil hohe Investition, Wartung/Know-how. Empfehlung: Eigenbetrieb wegen vertraulicher Kalkulationen (Cloud mit AVV auch begründbar).",
+    "zweifel": "Empfehlung offen; beide mit Begründung vertretbar.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "Cloud-Abo: Vorteil ist der schnelle Start ohne eigene Hardware, Nachteil ist, dass vertrauliche Kalkulationen an einen externen Anbieter gehen. Eigenbetrieb: Vorteil ist die volle Kontrolle über die Daten, Nachteil sind die hohen Anschaffungskosten für GPU-Server. Ich empfehle die Lösung im eigenen Haus, weil die Kalkulationen vertraulich sind."
+     },
+     {
+      "art": "richtig",
+      "a": "Beim gemieteten Dienst im Internet muss man sich um Updates nicht kümmern, dafür zahlt man jeden Monat und ist vom Hersteller abhängig. Steht der Rechner bei uns, verlässt nichts die Firma, aber wir brauchen jemanden, der das System pflegen kann. Ich würde es selbst betreiben, damit die Preisberechnungen nicht nach außen gelangen."
+     },
+     {
+      "art": "richtig",
+      "a": "Cloud: + kaum Investition, - Vendor-Lock-in. On-Premises: + Datenhoheit, - Administrationsaufwand. Empfehlung: Cloud mit Auftragsverarbeitungsvertrag und Ausschluss der Trainingsnutzung, da kleine IT."
+     },
+     {
+      "art": "halb",
+      "a": "Cloud: Vorteil günstig im Einstieg, Nachteil Datenschutzrisiko. Eigenes Haus: Vorteil Daten bleiben intern."
+     },
+     {
+      "art": "falsch",
+      "a": "Cloud: Vorteil Daten bleiben im Haus, Nachteil hohe Anschaffungskosten. Eigene Lösung: Vorteil keine Wartung nötig, Nachteil Daten liegen beim Anbieter. Ich empfehle die Cloud."
+     },
+     {
+      "art": "falsch",
+      "a": "Cloud ist immer unsicher und verboten. Eigenbetrieb kostet nichts. Ich empfehle den Eigenbetrieb, weil KI dann nie Fehler macht."
+     },
+     {
+      "art": "falsch",
+      "a": "Cloud-Abo bietet Datenhoheit durch Skalierbarkeit, On-Premises bietet Vendor-Lock-in durch Verschlüsselung, Empfehlung Hybrid-Firewall."
+     }
+    ]
+   },
+   "E21": {
+    "blind": "n(n-1)/2 = 10.",
+    "zweifel": "Eindeutig.",
+    "antworten": []
+   },
+   "E22": {
+    "blind": "Formal richtig: §51 HGB - Firma, eigener Name und die Prokura andeutender Zusatz (ppa.). Alles vorhanden.",
+    "zweifel": "Eigenhändige Namensunterschrift unterstellt.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "Die Unterschrift ist formal korrekt. Nach § 51 HGB zeichnet der Prokurist mit der Firma, seinem Namen und einem die Prokura andeutenden Zusatz wie ppa."
+     },
+     {
+      "art": "richtig",
+      "a": "Passt so: Es steht der Firmenname da, sein eigener Name und das Kürzel, an dem man erkennt, dass er mit dieser besonderen Vollmacht für den Betrieb handelt."
+     },
+     {
+      "art": "richtig",
+      "a": "Korrekt; Firma + ppa + Name (§ 51 HGB)."
+     },
+     {
+      "art": "halb",
+      "a": "Die Unterschrift ist richtig."
+     },
+     {
+      "art": "falsch",
+      "a": "Die Unterschrift ist falsch, ein Prokurist muss mit 'i. V.' unterschreiben."
+     },
+     {
+      "art": "falsch",
+      "a": "Falsch, der Zusatz ppa. darf nicht verwendet werden, weil bei einer GmbH nur der Geschäftsführer mit der Firma zeichnen darf."
+     },
+     {
+      "art": "falsch",
+      "a": "Die Firma muss weggelassen werden; ppa. ist der Zusatz für die Handlungsvollmacht, daher ist die Prokura nicht angedeutet und formal unwirksam."
+     }
+    ]
+   },
+   "E23": {
+    "blind": "Optionen 0, 1, 2 richtig; Servermodelle, Kalkulation des AN und Feinkonzept gehören nicht ins Lastenheft.",
+    "zweifel": "'typischerweise' – ok; Option 3 könnte bei vorgegebener Infrastruktur als Randbedingung vorkommen, aber selten.",
+    "antworten": []
+   },
+   "E24": {
+    "blind": "802.11ax (Wi-Fi 6, bis 9,6 Gbit/s).",
+    "zweifel": "Wi-Fi 7 (802.11be) wäre höher, steht nicht zur Wahl; 'der genannten' fehlt.",
+    "antworten": []
+   },
+   "E25": {
+    "blind": "Unzulässig: erzwingbare Mitbestimmung §87 Abs.1 Nr.3 (vorübergehende Verlängerung) und Nr.2 (Pausen) BetrVG; nachträgliche Info genügt nicht. Folge: Anordnung unwirksam, AN müssen nicht folgen, BR kann Unterlassung verlangen (Arbeitsgericht), Einigung ggf. über Einigungsstelle; §23 Abs.3 Zwangs-/Ordnungsgeld.",
+    "zweifel": "Tarif-/Vertragslage unbekannt; 'Folgen' offen.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "Nein. Nach § 87 Abs. 1 Nr. 2 und 3 BetrVG hat der Betriebsrat bei Pausen und vorübergehender Verlängerung der Arbeitszeit ein erzwingbares Mitbestimmungsrecht. Die Maßnahme ist ohne Zustimmung unwirksam; der Betriebsrat kann Unterlassung beim Arbeitsgericht verlangen, bei Nichteinigung entscheidet die Einigungsstelle."
+     },
+     {
+      "art": "richtig",
+      "a": "Das darf er so nicht. Der Betriebsrat muss vorher gefragt werden und zustimmen, nur hinterher Bescheid sagen reicht nicht. Deshalb gilt die Änderung nicht, die Leute können wie bisher arbeiten, und wenn man sich nicht einigt, entscheidet eine Schlichtungsstelle."
+     },
+     {
+      "art": "richtig",
+      "a": "unzulässig; Mitbestimmung § 87 BetrVG; Anordnung unwirksam; Unterlassungsanspruch BR; Einigungsstelle"
+     },
+     {
+      "art": "halb",
+      "a": "Nein, das ist unzulässig, weil der Betriebsrat mitbestimmen darf."
+     },
+     {
+      "art": "falsch",
+      "a": "Ja, der Betriebsleiter hat das Direktionsrecht. Er muss den Betriebsrat nur informieren, die Maßnahme ist wirksam."
+     },
+     {
+      "art": "falsch",
+      "a": "Unzulässig ist nur die Information nach der Veröffentlichung: Der Betriebsrat hat bei Arbeitszeit lediglich ein Anhörungsrecht. Die Maßnahme bleibt wirksam."
+     },
+     {
+      "art": "falsch",
+      "a": "Der Betriebsrat hat ein Mitbestimmungsrecht, deshalb darf der Betriebsrat allein entscheiden und die Maßnahme ist zulässig; die Einigungsstelle ist unwirksam."
+     }
+    ]
+   },
+   "E26": {
+    "blind": "Retrospektive: regelmäßiges Treffen des Teams am Ende eines Sprints/Projektabschnitts, um die Zusammenarbeit und Arbeitsweise rückblickend zu reflektieren (was lief gut/schlecht) und Verbesserungsmaßnahmen zu vereinbaren.",
+    "zweifel": "Ohne Kontext (Scrum/Projekt) gefragt; auch 'Rückschau' allgemein (Kunst-Retrospektive) möglich, aber Thema Teambildung.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "Eine Retrospektive ist ein Meeting am Ende eines Sprints, in dem das Scrum-Team seine Zusammenarbeit und Prozesse reflektiert und konkrete Verbesserungen für den nächsten Sprint festlegt."
+     },
+     {
+      "art": "richtig",
+      "a": "Die Gruppe setzt sich nach einem Arbeitsabschnitt zusammen, schaut zurück, was gut und was schlecht geklappt hat, und überlegt, was sie beim nächsten Mal anders macht."
+     },
+     {
+      "art": "richtig",
+      "a": "Rückblick im Team nach Projektphase: Was lief gut, was nicht, welche Maßnahmen; Ziel kontinuierliche Verbesserung."
+     },
+     {
+      "art": "halb",
+      "a": "Eine Retrospektive ist ein Rückblick auf ein abgeschlossenes Projekt."
+     },
+     {
+      "art": "falsch",
+      "a": "Eine Retrospektive ist das Meeting, in dem das Team dem Kunden das fertige Produkt-Inkrement vorstellt und Feedback zum Produkt einholt."
+     },
+     {
+      "art": "falsch",
+      "a": "Eine Retrospektive ist die tägliche Planung der nächsten Aufgaben für die kommenden 24 Stunden."
+     },
+     {
+      "art": "falsch",
+      "a": "Die Retrospektive ist eine Nachkalkulation, mit der die Teamleitung Schuldige für Fehler im Sprint ermittelt und das Product Backlog priorisiert."
+     }
+    ]
+   },
+   "E27": {
+    "blind": "Option 1: Auslagerung auf SSD/Swapping, Leistung sinkt.",
+    "zweifel": "SSD wird in der Frage nicht genannt; ohne Auslagerungsdatei käme Fehlermeldung.",
+    "antworten": []
+   },
+   "E28": {
+    "blind": "Richtig: 0,1,2. Falsch: 3 (IDS erkennt nur/meldet), 4 (IPS ist kein VPN), 5 (IDS ersetzt keinen Virenschutz).",
+    "zweifel": "Option 2: gilt für signaturbasierte IDS; ok.",
+    "antworten": []
+   }
+  },
+  "einzelproben": [
+   [
+    "E01",
+    "richtig",
+    {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "Parity",
+      "k6": "4",
+      "a6": 2,
+      "p6": "doppelte Parität"
+     }
+    }
+   ],
+   [
+    "E01",
+    "richtig",
+    {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "XOR",
+      "k6": "4",
+      "a6": 2,
+      "p6": "doppelte Parität"
+     }
+    }
+   ],
+   [
+    "E01",
+    "richtig",
+    {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "Prüfinformationen verteilt auf alle Platten",
+      "k6": "4",
+      "a6": 2,
+      "p6": "doppelte Parität"
+     }
+    }
+   ],
+   [
+    "E01",
+    "richtig",
+    {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "Paritätsinformationen verteilt",
+      "k6": "4",
+      "a6": 2,
+      "p6": "doppelte Parität"
+     }
+    }
+   ],
+   [
+    "E01",
+    "richtig",
+    {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "Paritätsbits",
+      "k6": "4",
+      "a6": 2,
+      "p6": "doppelte Parität"
+     }
+    }
+   ],
+   [
+    "E01",
+    "richtig",
+    {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "Paritaet",
+      "k6": "4",
+      "a6": 2,
+      "p6": "doppelte Parität"
+     }
+    }
+   ],
+   [
+    "E01",
+    "richtig",
+    {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "Parität",
+      "k6": "4",
+      "a6": 2,
+      "p6": "Dual Parity"
+     }
+    }
+   ],
+   [
+    "E01",
+    "richtig",
+    {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "Parität",
+      "k6": "4",
+      "a6": 2,
+      "p6": "zwei Paritäten"
+     }
+    }
+   ],
+   [
+    "E01",
+    "richtig",
+    {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "Parität",
+      "k6": "4",
+      "a6": 2,
+      "p6": "2 Paritätsblöcke"
+     }
+    }
+   ],
+   [
+    "E01",
+    "richtig",
+    {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "Parität",
+      "k6": "4",
+      "a6": 2,
+      "p6": "doppelte Paritätsinformation"
+     }
+    }
+   ],
+   [
+    "E01",
+    "richtig",
+    {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "Parität",
+      "k6": "4",
+      "a6": 2,
+      "p6": "P+Q Parität"
+     }
+    }
+   ],
+   [
+    "E01",
+    "richtig",
+    {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "Parität",
+      "k6": "4",
+      "a6": 2,
+      "p6": "Double Parity"
+     }
+    }
+   ],
+   [
+    "E01",
+    "falsch",
+    {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "keine Parität, Spiegelung",
+      "k6": "4",
+      "a6": 2,
+      "p6": "doppelte Parität"
+     }
+    }
+   ],
+   [
+    "E01",
+    "falsch",
+    {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "Parität auf einer eigenen Platte",
+      "k6": "4",
+      "a6": 2,
+      "p6": "doppelte Parität"
+     }
+    }
+   ],
+   [
+    "E01",
+    "falsch",
+    {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "Parität nur auf der ersten Platte",
+      "k6": "4",
+      "a6": 2,
+      "p6": "doppelte Parität"
+     }
+    }
+   ],
+   [
+    "E01",
+    "falsch",
+    {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "Paritätsfrei durch Spiegelung",
+      "k6": "4",
+      "a6": 2,
+      "p6": "doppelte Parität"
+     }
+    }
+   ],
+   [
+    "E01",
+    "falsch",
+    {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "Parität",
+      "k6": "4",
+      "a6": 2,
+      "p6": "Parität auf zwei Platten gespiegelt"
+     }
+    }
+   ],
+   [
+    "E01",
+    "falsch",
+    {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "Parität",
+      "k6": "4",
+      "a6": 2,
+      "p6": "einfache Parität auf zwei Platten"
+     }
+    }
+   ],
+   [
+    "E01",
+    "falsch",
+    {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "Parität",
+      "k6": "4",
+      "a6": 2,
+      "p6": "Spiegelung auf zwei Platten ohne Parität"
+     }
+    }
+   ],
+   [
+    "E04",
+    "richtig",
+    "Der Rechtsformzusatz (z. B. e.K.) fehlt und 'Billig' ist irreführend. Alternativen: Mustermann IT e.K. oder NordIT e.K."
+   ],
+   [
+    "E04",
+    "richtig",
+    "Der Rechtsformzusatz (z. B. e.K.) fehlt und 'Billig' ist irreführend. Alternativen: Mustermann IT e.K. oder NordIT e.K. Die Preisangabe lässt sich nicht halten."
+   ],
+   [
+    "E04",
+    "richtig",
+    "Die Rechtsform fehlt und 'Billig' ist eine reine Werbeaussage, die Kunden täuschen kann. Alternativen: Mustermann IT e.K.; Mustermann Systeme e.K."
+   ],
+   [
+    "E04",
+    "richtig",
+    "Billig ist eine anpreisende Angabe ohne Unterscheidungskraft, außerdem fehlt e.K. Alternativen: Mustermann IT e.K., Datenwerk e.K."
+   ],
+   [
+    "E04",
+    "richtig",
+    "Billig verspricht niedrige Preise und führt in die Irre; der Zusatz e.K. fehlt."
+   ],
+   [
+    "E04",
+    "falsch",
+    "Billig ist nicht irreführend und eine Preisangabe ist erlaubt, ein Rechtsformzusatz ist unnötig."
+   ],
+   [
+    "E04",
+    "falsch",
+    "Der Name Mustermann ist eine Lüge, UG muss weg und die Preisangabe fehlt."
+   ],
+   [
+    "E04",
+    "falsch",
+    "Abgelehnt, weil die Rechtsform im Namen steht und niedrige Preise in der Firma Pflicht sind, das wäre sonst Täuschung."
+   ],
+   [
+    "E10",
+    "richtig",
+    [
+     "PC reagiert gar nicht: Netzkabel prüfen",
+     "Pieptöne und kein Bild: RAM neu stecken",
+     "Meldung No bootable device: Bootreihenfolge prüfen"
+    ]
+   ],
+   [
+    "E10",
+    "richtig",
+    [
+     "PC gibt keinen Mucks von sich: Netzteil testen",
+     "Pieptöne und kein Bild: RAM neu stecken",
+     "Meldung No bootable device: Bootreihenfolge prüfen"
+    ]
+   ],
+   [
+    "E10",
+    "richtig",
+    [
+     "Rechner lässt sich nicht starten: Steckdose prüfen",
+     "Pieptöne und kein Bild: RAM neu stecken",
+     "Meldung No bootable device: Bootreihenfolge prüfen"
+    ]
+   ],
+   [
+    "E10",
+    "richtig",
+    [
+     "PC bleibt komplett aus: Stromkabel prüfen",
+     "Pieptöne und kein Bild: RAM neu stecken",
+     "Meldung No bootable device: Bootreihenfolge prüfen"
+    ]
+   ],
+   [
+    "E10",
+    "richtig",
+    [
+     "Kein Strom: Netzteil prüfen",
+     "Pieptöne und kein Bild: RAM neu stecken",
+     "Meldung No bootable device: Bootreihenfolge prüfen"
+    ]
+   ],
+   [
+    "E10",
+    "richtig",
+    [
+     "Der PC geht nicht an: Netzschalter prüfen",
+     "Pieptöne und kein Bild: RAM neu stecken",
+     "Meldung No bootable device: Bootreihenfolge prüfen"
+    ]
+   ],
+   [
+    "E10",
+    "richtig",
+    [
+     "PC geht nicht an: Netzkabel prüfen",
+     "Pieptöne: RAM prüfen",
+     "Bluescreen: abgesicherter Modus"
+    ]
+   ],
+   [
+    "E10",
+    "richtig",
+    [
+     "PC geht nicht an: Netzkabel prüfen",
+     "Pieptöne: RAM prüfen",
+     "Windows bootet in einer Endlosschleife: Starthilfe ausführen"
+    ]
+   ],
+   [
+    "E10",
+    "richtig",
+    [
+     "PC geht nicht an: Netzkabel prüfen",
+     "Pieptöne: RAM prüfen",
+     "Lüfter drehen kurz und der PC geht wieder aus: Netzteil testen"
+    ]
+   ],
+   [
+    "E10",
+    "richtig",
+    [
+     "PC geht nicht an: Netzkabel prüfen",
+     "Pieptöne: RAM prüfen",
+     "Festplatte nicht erkannt: SATA-Kabel prüfen"
+    ]
+   ],
+   [
+    "E10",
+    "richtig",
+    [
+     "PC geht nicht an: Netzkabel prüfen",
+     "Pieptöne: RAM prüfen",
+     "CMOS-Fehlermeldung: Batterie tauschen"
+    ]
+   ],
+   [
+    "E10",
+    "richtig",
+    [
+     "PC geht nicht an: Netzkabel prüfen",
+     "Pieptöne: RAM prüfen",
+     "Uhrzeit falsch: BIOS-Batterie tauschen"
+    ]
+   ],
+   [
+    "E10",
+    "richtig",
+    [
+     "PC geht nicht an: Netzkabel prüfen",
+     "Pieptöne: RAM prüfen",
+     "Kein Bild: Monitorkabel prüfen"
+    ]
+   ],
+   [
+    "E10",
+    "richtig",
+    [
+     "PC geht nicht an: Netzkabel prüfen",
+     "Pieptöne: RAM prüfen",
+     "Windows startet nicht: Starthilfe ausführen"
+    ]
+   ],
+   [
+    "E10",
+    "halb",
+    [
+     "PC geht nicht an",
+     "Pieptöne",
+     "No bootable device"
+    ]
+   ],
+   [
+    "E10",
+    "halb",
+    [
+     "Netzteil prüfen",
+     "RAM testen",
+     "Bootreihenfolge prüfen"
+    ]
+   ],
+   [
+    "E10",
+    "falsch",
+    [
+     "PC geht nicht an: Kabel wegwerfen",
+     "Pieptöne: Grafikkarte verkaufen",
+     "Bluescreen: Treiber ignorieren"
+    ]
+   ],
+   [
+    "E10",
+    "falsch",
+    [
+     "Toter Pixel: Kabel prüfen",
+     "Post kommt nicht an: Handbuch lesen",
+     "Drucker geht aus: Lüfter reinigen"
+    ]
+   ],
+   [
+    "E10",
+    "falsch",
+    [
+     "Totalschaden am Drucker: Stecker ziehen",
+     "Posteingang voll: RAM",
+     "SSD voll: Datei löschen"
+    ]
+   ],
+   [
+    "E13",
+    "richtig",
+    "Der Sender bildet einen Hash und signiert ihn mit seinem privaten Schlüssel, der Empfänger prüft mit dem öffentlichen Schlüssel und vergleicht. Nur der Sender besitzt den Schlüssel, also ist der Absender belegt; jede Änderung ergibt einen anderen Hash. Bei Verschlüsselung kann jeder den öffentlichen Schlüssel nutzen, sie schützt nur den Inhalt."
+   ],
+   [
+    "E13",
+    "richtig",
+    "Der Sender bildet einen Hash und signiert ihn mit seinem privaten Schlüssel, der Empfänger prüft mit dem öffentlichen Schlüssel und vergleicht. So ist bewiesen, dass die Nachricht wirklich vom Absender stammt und nicht verändert wurde. Reines Verschlüsseln sorgt nur dafür, dass Dritte nichts lesen können."
+   ],
+   [
+    "E13",
+    "falsch",
+    "Authentizität und Integrität"
+   ],
+   [
+    "E13",
+    "falsch",
+    "Die Signatur garantiert Authentizität und Integrität, Verschlüsselung nicht."
+   ],
+   [
+    "E13",
+    "falsch",
+    "Der Empfänger verschlüsselt mit dem öffentlichen Schlüssel, so bleibt die Integrität erhalten."
+   ],
+   [
+    "E13",
+    "falsch",
+    "Der private Schlüssel wird veröffentlicht und jeder kann damit signieren; Authentizität gibt es deshalb."
+   ],
+   [
+    "E13",
+    "falsch",
+    "Ohne Hash und ohne privaten Schlüssel wird alles verschlüsselt, jeder kann vergleichen ob der öffentliche Schlüssel gleich ist."
+   ],
+   [
+    "E13",
+    "falsch",
+    "Der Empfänger signiert mit dem privaten Schlüssel des Senders und vergleicht den öffentlichen Schlüssel, das sichert den Hash. Änderungen bleiben unbemerkt."
+   ],
+   [
+    "E16",
+    "richtig",
+    [
+     "kritische",
+     "Puffer",
+     "Lage"
+    ]
+   ],
+   [
+    "E16",
+    "richtig",
+    [
+     "kritische",
+     "gesamte Puffer",
+     "Lage"
+    ]
+   ],
+   [
+    "E16",
+    "richtig",
+    [
+     "kritische",
+     "Gesamtpufferzeit",
+     "Lage"
+    ]
+   ],
+   [
+    "E16",
+    "richtig",
+    [
+     "kritische",
+     "GP",
+     "Lage"
+    ]
+   ],
+   [
+    "E16",
+    "richtig",
+    [
+     "kritische",
+     "Gesamt-Puffer",
+     "Anfangstermin"
+    ]
+   ],
+   [
+    "E16",
+    "richtig",
+    [
+     "kritische",
+     "totale Puffer",
+     "Lage"
+    ]
+   ],
+   [
+    "E16",
+    "richtig",
+    [
+     "kritische",
+     "Gesamtpuffer",
+     "Startlage"
+    ]
+   ],
+   [
+    "E16",
+    "richtig",
+    [
+     "kritische",
+     "Gesamtpuffer",
+     "Anfangszeitpunkt"
+    ]
+   ],
+   [
+    "E16",
+    "richtig",
+    [
+     "kritischste",
+     "Puffer",
+     "Lage"
+    ]
+   ],
+   [
+    "E16",
+    "richtig",
+    [
+     "kritisch",
+     "Puffer",
+     "Lage"
+    ]
+   ],
+   [
+    "E16",
+    "falsch",
+    [
+     "kritische",
+     "freier Puffer",
+     "Lage"
+    ]
+   ],
+   [
+    "E16",
+    "falsch",
+    [
+     "kritische",
+     "Puffer",
+     "Dauer"
+    ]
+   ],
+   [
+    "E19",
+    "richtig",
+    [
+     "Gefälschter Absender: Betrüger tarnen sich",
+     "Zeitdruck: man soll nicht nachdenken",
+     "Man wird aufgefordert, sein Passwort zu nennen: Daten sollen gestohlen werden"
+    ]
+   ],
+   [
+    "E19",
+    "richtig",
+    [
+     "Zeitdruck: man prüft nicht",
+     "Aufforderung zur Eingabe des Passworts: Diebstahl",
+     "Viele Fehler in der Mail: unseriös"
+    ]
+   ],
+   [
+    "E19",
+    "richtig",
+    [
+     "Zeitdruck: man prüft nicht",
+     "Keine namentliche Anrede: Massenmail",
+     "Seltsame E-Mail Endung: falscher Versender"
+    ]
+   ],
+   [
+    "E19",
+    "richtig",
+    [
+     "Zeitdruck",
+     "Unbekannter Versender",
+     "Ungewöhnliche Anfrage nach Geld: Betrug"
+    ]
+   ],
+   [
+    "E19",
+    "richtig",
+    [
+     "Zeitdruck",
+     "Falsche Rechtschreibung",
+     "Versprochener Lottogewinn: Köder"
+    ]
+   ],
+   [
+    "E19",
+    "falsch",
+    [
+     "Absender ist bekannt: also sicher",
+     "Kein Zeitdruck: verdächtig",
+     "Kein Anhang: verdächtig"
+    ]
+   ],
+   [
+    "E19",
+    "falsch",
+    [
+     "Druck der Mail auf Papier: gefährlich",
+     "Schnelles Internet: Warnsignal",
+     "Die Mail hat eine freundliche Anrede: Betrug"
+    ]
+   ],
+   [
+    "E22",
+    "richtig",
+    "Die Unterschrift ist formal richtig, denn Firma, der Zusatz ppa. und der Name sind vorhanden."
+   ],
+   [
+    "E22",
+    "richtig",
+    "Ja, sie ist formgerecht: Firma plus Name plus die Prokura andeutender Zusatz (§ 51 HGB)."
+   ],
+   [
+    "E22",
+    "richtig",
+    "Daran ist nichts zu beanstanden, alle drei Teile sind da: Firma, ppa und sein Name."
+   ],
+   [
+    "E22",
+    "richtig",
+    "Die Zeichnung entspricht § 51 HGB."
+   ],
+   [
+    "E22",
+    "richtig",
+    "Sie ist korrekt."
+   ],
+   [
+    "E22",
+    "falsch",
+    "Die Unterschrift ist nicht richtig, da ppa. fehlt am Ende der Firma."
+   ],
+   [
+    "E22",
+    "falsch",
+    "Nicht korrekt, der Name muss vor der Firma stehen."
+   ],
+   [
+    "E22",
+    "falsch",
+    "Falsch. Richtig wäre i. V., nicht ppa. für die Firma."
+   ],
+   [
+    "E25",
+    "richtig",
+    "Nein. Der Betriebsrat hat ein Mitbestimmungsrecht und muss vorher zustimmen. Sonst ist die Anordnung unwirksam."
+   ],
+   [
+    "E25",
+    "richtig",
+    "Das ist nicht erlaubt. Der Betriebsrat darf hier mitreden und muss vorher gefragt werden. Die Änderung gilt deshalb nicht."
+   ],
+   [
+    "E25",
+    "richtig",
+    "Unzulässig nach § 87 BetrVG. Die Zustimmung hätte vor der Bekanntgabe eingeholt werden müssen. Folge: Die alten Zeiten gelten weiter."
+   ],
+   [
+    "E25",
+    "richtig",
+    "Nein, das geht nicht ohne den Betriebsrat. Er muss vorab einverstanden sein. Die Mitarbeiter müssen die neue Regelung nicht befolgen."
+   ],
+   [
+    "E25",
+    "richtig",
+    "Unzulässig, da mitbestimmungspflichtig; vorherige Einigung nötig; Maßnahme unwirksam."
+   ],
+   [
+    "E25",
+    "falsch",
+    "Ja, zulässig. Eine Mitbestimmung gibt es hier, aber es reicht, vorher zu informieren; ein Gericht kann nichts tun."
+   ],
+   [
+    "E25",
+    "falsch",
+    "Ja, das ist zulässig: Der Betriebsrat muss weder mitbestimmen noch vorher gefragt werden, die Einigungsstelle ist nicht zuständig."
+   ],
+   [
+    "E25",
+    "falsch",
+    "Zulässig. Nach § 87 reicht es, den Betriebsrat vorher anzuhören; die Regelung ist wirksam, der Gang zum Gericht ist ausgeschlossen."
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Vollsicherung",
+        "1": 0
+       },
+       {
+        "0": "differenziell",
+        "1": 2
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Komplettsicherung",
+        "1": 0
+       },
+       {
+        "0": "differenziell",
+        "1": 2
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Full Backup",
+        "1": 0
+       },
+       {
+        "0": "differenziell",
+        "1": 2
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Full-Backup",
+        "1": 0
+       },
+       {
+        "0": "differenziell",
+        "1": 2
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Vollbackup",
+        "1": 0
+       },
+       {
+        "0": "differenziell",
+        "1": 2
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Voll-Backup",
+        "1": 0
+       },
+       {
+        "0": "differenziell",
+        "1": 2
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Gesamtsicherung",
+        "1": 0
+       },
+       {
+        "0": "differenziell",
+        "1": 2
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "komplette Sicherung",
+        "1": 0
+       },
+       {
+        "0": "differenziell",
+        "1": 2
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "vollständige Sicherung",
+        "1": 0
+       },
+       {
+        "0": "differenziell",
+        "1": 2
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Voll",
+        "1": 0
+       },
+       {
+        "0": "differenziell",
+        "1": 2
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Vollständiges Backup",
+        "1": 0
+       },
+       {
+        "0": "differenziell",
+        "1": 2
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Image-Backup",
+        "1": 0
+       },
+       {
+        "0": "differenziell",
+        "1": 2
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Vollsicherung",
+        "1": 0
+       },
+       {
+        "0": "inkrementell",
+        "1": 1
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Vollsicherung",
+        "1": 0
+       },
+       {
+        "0": "Inkrementelles Backup",
+        "1": 1
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Vollsicherung",
+        "1": 0
+       },
+       {
+        "0": "Incremental Backup",
+        "1": 1
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Vollsicherung",
+        "1": 0
+       },
+       {
+        "0": "incremental",
+        "1": 1
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Vollsicherung",
+        "1": 0
+       },
+       {
+        "0": "Inkrementalsicherung",
+        "1": 1
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Vollsicherung",
+        "1": 0
+       },
+       {
+        "0": "Zuwachssicherung",
+        "1": 1
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Vollsicherung",
+        "1": 0
+       },
+       {
+        "0": "Inkrement",
+        "1": 1
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Vollsicherung",
+        "1": 0
+       },
+       {
+        "0": "differenziell",
+        "1": 2
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Vollsicherung",
+        "1": 0
+       },
+       {
+        "0": "differentiell",
+        "1": 2
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Vollsicherung",
+        "1": 0
+       },
+       {
+        "0": "differentielle Sicherung",
+        "1": 2
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Vollsicherung",
+        "1": 0
+       },
+       {
+        "0": "Differential Backup",
+        "1": 2
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Vollsicherung",
+        "1": 0
+       },
+       {
+        "0": "differential",
+        "1": 2
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Vollsicherung",
+        "1": 0
+       },
+       {
+        "0": "Differenzsicherung",
+        "1": 2
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Vollsicherung",
+        "1": 0
+       },
+       {
+        "0": "Differenzielles Backup",
+        "1": 2
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "falsch",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "RAID 1",
+        "1": 0
+       },
+       {
+        "0": "Snapshot",
+        "1": 1
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "falsch",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "",
+        "1": 0
+       },
+       {
+        "0": "",
+        "1": 1
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "falsch",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Vollsicherung",
+        "1": 2
+       },
+       {
+        "0": "inkrementell",
+        "1": 0
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "falsch",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "keine Vollsicherung",
+        "1": 0
+       },
+       {
+        "0": "Differenz der Kosten",
+        "1": 2
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "falsch",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Spiegelung",
+        "1": 0
+       },
+       {
+        "0": "Archivierung",
+        "1": 1
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "falsch",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "inkrementell",
+        "1": 2
+       },
+       {
+        "0": "differenziell",
+        "1": 1
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E02",
+    "falsch",
+    {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Sicherung",
+        "1": 0
+       },
+       {
+        "0": "Backup",
+        "1": 1
+       }
+      ]
+     }
+    }
+   ],
+   [
+    "E05",
+    "richtig",
+    "Wir liefern frischen Fisch an Supermärkte in Norddeutschland. Vision: Wir wollen führend werden. Leitbild: Unsere Werte sind Respekt. Ökologisch: CO2 senken. Sozial: mehr Ausbildung."
+   ],
+   [
+    "E05",
+    "richtig",
+    "Heute machen wir aus Fisch Tiefkühlprodukte für den Handel. Vision: Wir wollen führend werden. Leitbild: Unsere Werte sind Respekt. Ökologisch: CO2 senken. Sozial: mehr Ausbildung."
+   ],
+   [
+    "E05",
+    "richtig",
+    "Unser Ziel heute ist es, Menschen mit gesundem Fisch zu ernähren. Vision: Wir wollen führend werden. Leitbild: Unsere Werte sind Respekt. Ökologisch: CO2 senken. Sozial: mehr Ausbildung."
+   ],
+   [
+    "E05",
+    "richtig",
+    "Mission: Wir verarbeiten Fisch für den Handel. Bis 2035 sind wir der nachhaltigste Fischverarbeiter Norddeutschlands. Leitbild: Unsere Werte sind Respekt. Ökologisch: CO2 senken. Sozial: mehr Ausbildung."
+   ],
+   [
+    "E05",
+    "richtig",
+    "Mission: Wir verarbeiten Fisch für den Handel. Wir wollen die erste Adresse für nachhaltigen Fisch in Deutschland sein. Leitbild: Unsere Werte sind Respekt. Ökologisch: CO2 senken. Sozial: mehr Ausbildung."
+   ],
+   [
+    "E05",
+    "richtig",
+    "Mission: Wir verarbeiten Fisch für den Handel. Wir streben an, Vorreiter für nachhaltigen Fisch zu sein. Leitbild: Unsere Werte sind Respekt. Ökologisch: CO2 senken. Sozial: mehr Ausbildung."
+   ],
+   [
+    "E05",
+    "richtig",
+    "Mission: Wir verarbeiten Fisch für den Handel. Eines Tages soll unser Fisch auf jedem Tisch in Europa liegen. Leitbild: Unsere Werte sind Respekt. Ökologisch: CO2 senken. Sozial: mehr Ausbildung."
+   ],
+   [
+    "E05",
+    "richtig",
+    "Mission: Wir verarbeiten Fisch für den Handel. Vision: Wir wollen führend werden. Leitbild: Wir handeln offen und gehen achtsam miteinander um. Ökologisch: CO2 senken. Sozial: mehr Ausbildung."
+   ],
+   [
+    "E05",
+    "richtig",
+    "Mission: Wir verarbeiten Fisch für den Handel. Vision: Wir wollen führend werden. Leitbild: Qualität, Verantwortung, Nachhaltigkeit. Ökologisch: CO2 senken. Sozial: mehr Ausbildung."
+   ],
+   [
+    "E05",
+    "richtig",
+    "Mission: Wir verarbeiten Fisch für den Handel. Vision: Wir wollen führend werden. Leitbild: Wir arbeiten sauber, zuverlässig und verantwortungsbewusst. Ökologisch: CO2 senken. Sozial: mehr Ausbildung."
+   ],
+   [
+    "E05",
+    "richtig",
+    "Mission: Wir verarbeiten Fisch für den Handel. Vision: Wir wollen führend werden. Leitbild: Teamgeist und Verlässlichkeit prägen uns. Ökologisch: CO2 senken. Sozial: mehr Ausbildung."
+   ],
+   [
+    "E05",
+    "richtig",
+    "Mission: Wir verarbeiten Fisch für den Handel. Vision: Wir wollen führend werden. Leitbild: Unsere Werte sind Respekt. Ökologisch: Abfälle bis 2028 halbieren. Sozial: mehr Ausbildung."
+   ],
+   [
+    "E05",
+    "richtig",
+    "Mission: Wir verarbeiten Fisch für den Handel. Vision: Wir wollen führend werden. Leitbild: Unsere Werte sind Respekt. Ökologisch: nur noch Fisch aus zertifiziertem Fang beziehen. Sozial: mehr Ausbildung."
+   ],
+   [
+    "E05",
+    "richtig",
+    "Mission: Wir verarbeiten Fisch für den Handel. Vision: Wir wollen führend werden. Leitbild: Unsere Werte sind Respekt. Ökologisch: Fuhrpark bis 2030 auf Elektro-Lkw umstellen. Sozial: mehr Ausbildung."
+   ],
+   [
+    "E05",
+    "richtig",
+    "Mission: Wir verarbeiten Fisch für den Handel. Vision: Wir wollen führend werden. Leitbild: Unsere Werte sind Respekt. Ökologisch: Fischreste zu 100 % weiterverwerten. Sozial: mehr Ausbildung."
+   ],
+   [
+    "E05",
+    "richtig",
+    "Mission: Wir verarbeiten Fisch für den Handel. Vision: Wir wollen führend werden. Leitbild: Unsere Werte sind Respekt. Ökologisch: Kältemittel auf natürliche Stoffe umstellen. Sozial: mehr Ausbildung."
+   ],
+   [
+    "E05",
+    "richtig",
+    "Mission: Wir verarbeiten Fisch für den Handel. Vision: Wir wollen führend werden. Leitbild: Unsere Werte sind Respekt. Ökologisch: CO2 senken. Sozial: sichere Arbeitsplätze in der Region erhalten."
+   ],
+   [
+    "E05",
+    "richtig",
+    "Mission: Wir verarbeiten Fisch für den Handel. Vision: Wir wollen führend werden. Leitbild: Unsere Werte sind Respekt. Ökologisch: CO2 senken. Sozial: die Unfallzahlen halbieren."
+   ],
+   [
+    "E05",
+    "richtig",
+    "Mission: Wir verarbeiten Fisch für den Handel. Vision: Wir wollen führend werden. Leitbild: Unsere Werte sind Respekt. Ökologisch: CO2 senken. Sozial: Deutschkurse für alle Beschäftigten anbieten."
+   ],
+   [
+    "E05",
+    "richtig",
+    "Mission: Wir verarbeiten Fisch für den Handel. Vision: Wir wollen führend werden. Leitbild: Unsere Werte sind Respekt. Ökologisch: CO2 senken. Sozial: jedes Jahr fünf neue Lehrstellen schaffen."
+   ],
+   [
+    "E05",
+    "richtig",
+    "Mission: Wir verarbeiten Fisch für den Handel. Vision: Wir wollen führend werden. Leitbild: Unsere Werte sind Respekt. Ökologisch: CO2 senken. Sozial: Lieferanten nur mit menschenwürdigen Arbeitsverhältnissen."
+   ],
+   [
+    "E05",
+    "richtig",
+    "Mission: Wir verarbeiten Fisch für den Handel. Vision: Wir wollen führend werden. Leitbild: Unsere Werte sind Respekt. Ökologisch: CO2 senken. Sozial: betriebliche Altersvorsorge für alle."
+   ],
+   [
+    "E05",
+    "falsch",
+    "Mission"
+   ],
+   [
+    "E05",
+    "falsch",
+    "Vision"
+   ],
+   [
+    "E05",
+    "falsch",
+    "Mission und Vision fehlen uns."
+   ],
+   [
+    "E05",
+    "falsch",
+    "Mission, Vision, Leitbild."
+   ],
+   [
+    "E05",
+    "falsch",
+    "Werte"
+   ],
+   [
+    "E05",
+    "falsch",
+    "Wasser"
+   ],
+   [
+    "E05",
+    "falsch",
+    "Ausbildung"
+   ],
+   [
+    "E05",
+    "falsch",
+    "Ökologisch: Wir wollen mehr Wasser und Energie verbrauchen."
+   ],
+   [
+    "E05",
+    "falsch",
+    "Die Umwelt ist uns egal."
+   ],
+   [
+    "E05",
+    "falsch",
+    "Sozial: Wir bilden keine Azubis mehr aus und streichen die Weiterbildung."
+   ],
+   [
+    "E05",
+    "falsch",
+    "Unsere Aktienwerte sollen steigen."
+   ],
+   [
+    "E05",
+    "falsch",
+    "Das Klima im Büro."
+   ],
+   [
+    "E05",
+    "falsch",
+    "Mission: Wir wollen Marktführer werden. Vision: Wir verarbeiten Fisch."
+   ],
+   [
+    "E08",
+    "richtig",
+    "Bei der Aggregation existieren die Teile unabhängig vom Ganzen weiter. Beispiel: Team und Spieler. Bei der Komposition sind die Teile vom Ganzen existenzabhängig und werden mit ihm gelöscht. Beispiel: Haus und Zimmer."
+   ],
+   [
+    "E08",
+    "richtig",
+    "Beides sind Teil-Ganzes-Beziehungen. Bei der Aggregation existieren die Teile unabhängig vom Ganzen weiter. Beispiel: Team und Spieler. Bei der Komposition sind die Teile vom Ganzen existenzabhängig und werden mit ihm gelöscht. Beispiel: Haus und Zimmer."
+   ],
+   [
+    "E08",
+    "richtig",
+    "Aggregation ist eine lose Hat-Beziehung: Die Teile können ohne das Ganze leben, etwa Lehrer an einer Schule. Komposition ist eine feste Bindung: Stirbt das Ganze, sterben die Teile, etwa Rechnung und Positionen."
+   ],
+   [
+    "E08",
+    "richtig",
+    "Aggregation: Teil überlebt das Ganze, z. B. Abteilung-Mitarbeiter. Komposition: Teil kann ohne das Ganze nicht existieren, z. B. Buch-Seiten."
+   ],
+   [
+    "E08",
+    "richtig",
+    "Aggregation (leere Raute): Die Teile bleiben bestehen, z. B. Verein und Mitglied. Komposition (ausgefüllte Raute): Die Teile gehen mit unter, z. B. Gebäude und Raum."
+   ],
+   [
+    "E08",
+    "richtig",
+    "Aggregation: Teile leben weiter, z.B. Auto und Reifen, mit einer nicht ausgefüllten Raute. Komposition: Teile werden zerstört, z.B. Gebäude und Stockwerk, mit ausgefüllter Raute."
+   ],
+   [
+    "E08",
+    "falsch",
+    "Aggregation: gefüllte Raute, Teile sind existenzabhängig, z. B. Haus und Zimmer. Komposition: leere Raute, Teile existieren unabhängig, z. B. Team und Spieler."
+   ],
+   [
+    "E08",
+    "falsch",
+    "Aggregation hat eine leere Raute, der Teil wird mit dem Ganzen gelöscht. Unabhängig davon hat Komposition eine gefüllte Raute, der Teil bleibt nicht mehr und so."
+   ],
+   [
+    "E08",
+    "falsch",
+    "Bei der Aggregation werden die Teile gelöscht, die Komposition bleibt bestehen. Leere Raute, ausgefüllte Raute."
+   ],
+   [
+    "E08",
+    "falsch",
+    "Die leere Raute ist unabhängig. Die ausgefüllte Raute ist nicht mehr da."
+   ],
+   [
+    "E08",
+    "falsch",
+    "Aggregation ist Vererbung im Team. Komposition ist ein Interface im Haus."
+   ],
+   [
+    "E08",
+    "falsch",
+    "Beide setzen sich aus Klassen zusammen. Team. Haus."
+   ],
+   [
+    "E14",
+    "richtig",
+    "Zeit: 1 Woche später fertig, weil der Kunde die Anforderungen zu spät lieferte. Kosten: 2.000 EUR unter Plan, weil ein Mitarbeiter durch einen günstigeren Azubi ersetzt wurde. Insgesamt gemischt: Budget eingehalten, Termin verfehlt."
+   ],
+   [
+    "E14",
+    "richtig",
+    "Zeit: 1 Woche später fertig, weil der Kunde die Anforderungen zu spät lieferte. Kosten: 2.000 EUR unter Plan, da Lizenzen preiswerter waren als erwartet. Insgesamt gemischt: Budget eingehalten, Termin verfehlt."
+   ],
+   [
+    "E14",
+    "richtig",
+    "Zeit: 1 Woche später fertig, weil der Kunde die Anforderungen zu spät lieferte. Kosten: Es wurden 4 % weniger ausgegeben, weil die Hardwarepreise gefallen sind. Insgesamt gemischt: Budget eingehalten, Termin verfehlt."
+   ],
+   [
+    "E14",
+    "richtig",
+    "Zeit: 1 Woche später fertig, weil der Kunde die Anforderungen zu spät lieferte. Kosten: 48.000 statt 50.000 EUR, weil die Reserve nicht angetastet wurde. Insgesamt gemischt: Budget eingehalten, Termin verfehlt."
+   ],
+   [
+    "E14",
+    "richtig",
+    "Zeit: 1 Woche später fertig, weil der Kunde die Anforderungen zu spät lieferte. Kosten: 2.000 EUR unter dem Budget, Ursache war ein Skonto beim Lieferanten. Insgesamt gemischt: Budget eingehalten, Termin verfehlt."
+   ],
+   [
+    "E14",
+    "richtig",
+    "Zeit: 1 Woche später fertig, weil der Kunde die Anforderungen zu spät lieferte. Kosten: 2.000 EUR unter Plan, Ursache: Reisekosten entfielen durch Fernwartung. Insgesamt gemischt: Budget eingehalten, Termin verfehlt."
+   ],
+   [
+    "E14",
+    "richtig",
+    "Zeit: 1 Woche später fertig, weil der Kunde die Anforderungen zu spät lieferte. Kosten: 2.000 EUR günstiger, weil weniger Stunden nötig waren. Fazit: erfolgreich, da das Budget gehalten wurde und der Verzug beim Kunden lag."
+   ],
+   [
+    "E14",
+    "richtig",
+    "Zeit: 1 Woche später fertig, weil der Kunde die Anforderungen zu spät lieferte. Kosten: 2.000 EUR günstiger, weil weniger Stunden nötig waren. Ich bewerte das Projekt als Erfolg mit kleinem Makel beim Termin."
+   ],
+   [
+    "E14",
+    "richtig",
+    "Zeit: 1 Woche später fertig, weil der Kunde die Anforderungen zu spät lieferte. Kosten: 2.000 EUR günstiger, weil weniger Stunden nötig waren. Meiner Meinung nach ist das Projekt gut gelaufen, nur der Zeitplan hat nicht gehalten."
+   ],
+   [
+    "E14",
+    "richtig",
+    "Zeit: 1 Woche später fertig, weil der Kunde die Anforderungen zu spät lieferte. Kosten: 2.000 EUR günstiger, weil weniger Stunden nötig waren. Gesamturteil: positiv, denn die Verspätung ist nicht vom Team verschuldet."
+   ],
+   [
+    "E14",
+    "falsch",
+    "Die Kosten lagen 2.000 EUR über Plan."
+   ],
+   [
+    "E14",
+    "falsch",
+    "Die Kosten waren 2000 EUR höher als geplant."
+   ],
+   [
+    "E14",
+    "falsch",
+    "Das Projekt war eine Woche früher fertig."
+   ],
+   [
+    "E14",
+    "falsch",
+    "aber"
+   ],
+   [
+    "E14",
+    "falsch",
+    "Das Projekt ist komplett gescheitert, aber egal."
+   ],
+   [
+    "E14",
+    "falsch",
+    "Der Kunde hat zu spät bezahlt."
+   ],
+   [
+    "E14",
+    "falsch",
+    "Das Projekt ist weitgehend gescheitert."
+   ],
+   [
+    "E14",
+    "falsch",
+    "48.000 EUR sind mehr als geplant, also weniger gut."
+   ],
+   [
+    "E14",
+    "falsch",
+    "Eine Woche. Kunde spät. 2000 weniger. Ersparnis durch Verzögerung."
+   ],
+   [
+    "E14",
+    "falsch",
+    "eine Woche früher, 2.000 EUR Mehrkosten, sowohl Zeit als auch Geld perfekt"
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: Man muss nichts selbst administrieren. Cloud Nachteil: Die Daten verlassen die Firma. Eigenbetrieb Vorteil: Die Daten bleiben im Haus. Eigenbetrieb Nachteil: teure Hardware. Ich empfehle den Eigenbetrieb wegen der vertraulichen Kalkulationen."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: Updates übernimmt der Anbieter. Cloud Nachteil: Die Daten verlassen die Firma. Eigenbetrieb Vorteil: Die Daten bleiben im Haus. Eigenbetrieb Nachteil: teure Hardware. Ich empfehle den Eigenbetrieb wegen der vertraulichen Kalkulationen."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: Die Nutzerzahl lässt sich flexibel anpassen. Cloud Nachteil: Die Daten verlassen die Firma. Eigenbetrieb Vorteil: Die Daten bleiben im Haus. Eigenbetrieb Nachteil: teure Hardware. Ich empfehle den Eigenbetrieb wegen der vertraulichen Kalkulationen."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: keine hohen Investitionen. Cloud Nachteil: Die Daten verlassen die Firma. Eigenbetrieb Vorteil: Die Daten bleiben im Haus. Eigenbetrieb Nachteil: teure Hardware. Ich empfehle den Eigenbetrieb wegen der vertraulichen Kalkulationen."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: niedrige Einstiegskosten. Cloud Nachteil: Die Daten verlassen die Firma. Eigenbetrieb Vorteil: Die Daten bleiben im Haus. Eigenbetrieb Nachteil: teure Hardware. Ich empfehle den Eigenbetrieb wegen der vertraulichen Kalkulationen."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: kalkulierbare monatliche Gebühr. Cloud Nachteil: Die Daten verlassen die Firma. Eigenbetrieb Vorteil: Die Daten bleiben im Haus. Eigenbetrieb Nachteil: teure Hardware. Ich empfehle den Eigenbetrieb wegen der vertraulichen Kalkulationen."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: sofort nutzbar. Cloud Nachteil: Vendor-Lock-in. Eigenbetrieb Vorteil: Die Daten bleiben im Haus. Eigenbetrieb Nachteil: teure Hardware. Ich empfehle den Eigenbetrieb wegen der vertraulichen Kalkulationen."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: sofort nutzbar. Cloud Nachteil: Man ist vom Anbieter abhängig. Eigenbetrieb Vorteil: Die Daten bleiben im Haus. Eigenbetrieb Nachteil: teure Hardware. Ich empfehle den Eigenbetrieb wegen der vertraulichen Kalkulationen."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: sofort nutzbar. Cloud Nachteil: Die Abogebühren fallen dauerhaft an. Eigenbetrieb Vorteil: Die Daten bleiben im Haus. Eigenbetrieb Nachteil: teure Hardware. Ich empfehle den Eigenbetrieb wegen der vertraulichen Kalkulationen."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: sofort nutzbar. Cloud Nachteil: Geschäftsgeheimnisse werden extern verarbeitet. Eigenbetrieb Vorteil: Die Daten bleiben im Haus. Eigenbetrieb Nachteil: teure Hardware. Ich empfehle den Eigenbetrieb wegen der vertraulichen Kalkulationen."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: sofort nutzbar. Cloud Nachteil: Der Anbieter kann die Preise erhöhen. Eigenbetrieb Vorteil: Die Daten bleiben im Haus. Eigenbetrieb Nachteil: teure Hardware. Ich empfehle den Eigenbetrieb wegen der vertraulichen Kalkulationen."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: sofort nutzbar. Cloud Nachteil: Die Daten verlassen die Firma. Eigenbetrieb Vorteil: Datenhoheit. Eigenbetrieb Nachteil: teure Hardware. Ich empfehle den Eigenbetrieb wegen der vertraulichen Kalkulationen."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: sofort nutzbar. Cloud Nachteil: Die Daten verlassen die Firma. Eigenbetrieb Vorteil: Vertrauliches gelangt nicht nach außen. Eigenbetrieb Nachteil: teure Hardware. Ich empfehle den Eigenbetrieb wegen der vertraulichen Kalkulationen."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: sofort nutzbar. Cloud Nachteil: Die Daten verlassen die Firma. Eigenbetrieb Vorteil: volle Datensouveränität. Eigenbetrieb Nachteil: teure Hardware. Ich empfehle den Eigenbetrieb wegen der vertraulichen Kalkulationen."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: sofort nutzbar. Cloud Nachteil: Die Daten verlassen die Firma. Eigenbetrieb Vorteil: keine Gebühren je Nutzer. Eigenbetrieb Nachteil: teure Hardware. Ich empfehle den Eigenbetrieb wegen der vertraulichen Kalkulationen."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: sofort nutzbar. Cloud Nachteil: Die Daten verlassen die Firma. Eigenbetrieb Vorteil: Die Daten bleiben im Haus. Eigenbetrieb Nachteil: hoher Administrationsaufwand. Ich empfehle den Eigenbetrieb wegen der vertraulichen Kalkulationen."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: sofort nutzbar. Cloud Nachteil: Die Daten verlassen die Firma. Eigenbetrieb Vorteil: Die Daten bleiben im Haus. Eigenbetrieb Nachteil: hohe Anfangsinvestition. Ich empfehle den Eigenbetrieb wegen der vertraulichen Kalkulationen."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: sofort nutzbar. Cloud Nachteil: Die Daten verlassen die Firma. Eigenbetrieb Vorteil: Die Daten bleiben im Haus. Eigenbetrieb Nachteil: Updates muss die IT selbst einspielen. Ich empfehle den Eigenbetrieb wegen der vertraulichen Kalkulationen."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: sofort nutzbar. Cloud Nachteil: Die Daten verlassen die Firma. Eigenbetrieb Vorteil: Die Daten bleiben im Haus. Eigenbetrieb Nachteil: Man braucht Spezialisten. Ich empfehle den Eigenbetrieb wegen der vertraulichen Kalkulationen."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: sofort nutzbar. Cloud Nachteil: Die Daten verlassen die Firma. Eigenbetrieb Vorteil: Die Daten bleiben im Haus. Eigenbetrieb Nachteil: hohe Stromkosten und Pflege. Ich empfehle den Eigenbetrieb wegen der vertraulichen Kalkulationen."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: sofort nutzbar. Cloud Nachteil: Die Daten verlassen die Firma. Eigenbetrieb Vorteil: Die Daten bleiben im Haus. Eigenbetrieb Nachteil: teure Hardware. Meine Wahl: die lokale Variante."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: sofort nutzbar. Cloud Nachteil: Die Daten verlassen die Firma. Eigenbetrieb Vorteil: Die Daten bleiben im Haus. Eigenbetrieb Nachteil: teure Hardware. Ich plädiere für die selbst gehostete Lösung."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: sofort nutzbar. Cloud Nachteil: Die Daten verlassen die Firma. Eigenbetrieb Vorteil: Die Daten bleiben im Haus. Eigenbetrieb Nachteil: teure Hardware. Besser ist die eigene Installation, da vertraulich."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: sofort nutzbar. Cloud Nachteil: Die Daten verlassen die Firma. Eigenbetrieb Vorteil: Die Daten bleiben im Haus. Eigenbetrieb Nachteil: teure Hardware. Die Firma sollte On-Premises einsetzen."
+   ],
+   [
+    "E20",
+    "richtig",
+    "Cloud Vorteil: sofort nutzbar. Cloud Nachteil: Die Daten verlassen die Firma. Eigenbetrieb Vorteil: Die Daten bleiben im Haus. Eigenbetrieb Nachteil: teure Hardware. Ich entscheide mich für den Eigenbetrieb."
+   ],
+   [
+    "E20",
+    "falsch",
+    "im Haus"
+   ],
+   [
+    "E20",
+    "falsch",
+    "eigener Betrieb"
+   ],
+   [
+    "E20",
+    "falsch",
+    "empfehle"
+   ],
+   [
+    "E20",
+    "falsch",
+    "Cloud Nachteil: Training für die Mitarbeiter ist nicht nötig."
+   ],
+   [
+    "E20",
+    "falsch",
+    "Cloud Vorteil: Die Daten bleiben im Haus."
+   ],
+   [
+    "E20",
+    "falsch",
+    "Lokal Vorteil: sofort nutzbar, keine eigene Hardware. Lokal Nachteil: Daten landen beim Anbieter. Cloud Vorteil: Daten bleiben im Haus. Cloud Nachteil: teure Hardware. Empfehlung: Cloud."
+   ],
+   [
+    "E20",
+    "falsch",
+    "Schnell verlassen wir uns im Haus auf die GPU, ich würde."
+   ],
+   [
+    "E20",
+    "falsch",
+    "Cloud Nachteil: schnell und sofort."
+   ],
+   [
+    "E26",
+    "richtig",
+    "Treffen nach einem Sprint, bei dem das Team über seine Arbeitsweise nachdenkt und Maßnahmen beschließt."
+   ],
+   [
+    "E26",
+    "richtig",
+    "Das Team blickt am Ende einer Iteration auf die Zusammenarbeit zurück und legt fest, was sich ändern soll."
+   ],
+   [
+    "E26",
+    "richtig",
+    "Eine Lessons-Learned-Runde am Projektende: Erfahrungen sammeln, um künftig Fehler zu vermeiden."
+   ],
+   [
+    "E26",
+    "richtig",
+    "Am Ende eines Sprints bespricht das Scrum-Team, was gut lief und was man verbessern kann."
+   ],
+   [
+    "E26",
+    "richtig",
+    "Regelmäßige Feedbackrunde des Teams nach jeder Iteration mit dem Ziel, effizienter zu arbeiten: Was behalten wir bei, was ändern wir?"
+   ],
+   [
+    "E26",
+    "richtig",
+    "Ein Workshop, in dem das Team die vergangene Phase auswertet: Stärken, Schwächen, Aktionen für die Zukunft."
+   ],
+   [
+    "E26",
+    "falsch",
+    "Die Retrospektive ist das Meeting am Ende des Sprints, in dem das Produkt überprüft und dem Kunden gezeigt wird; er nennt Verbesserungen."
+   ],
+   [
+    "E26",
+    "falsch",
+    "Ein tägliches Meeting, in dem jeder seine Probleme nennt."
+   ],
+   [
+    "E26",
+    "falsch",
+    "Ein Meeting, bei dem der Kunde das gute Produkt abnimmt."
+   ],
+   [
+    "E26",
+    "falsch",
+    "Ein Meeting vor dem Sprint, in dem die Aufgaben geplant werden; gut für den Prozess."
+   ],
+   [
+    "E26",
+    "falsch",
+    "Retrospektive heißt, dass man nichts verbessern und nicht zurückblicken muss."
+   ],
+   [
+    "E06",
+    "richtig",
+    "Die Ausbildung findet im Betrieb und in der Schule statt."
+   ],
+   [
+    "E06",
+    "richtig",
+    "Ausbildung an zwei Lernorten: Betrieb und Berufsschule."
+   ],
+   [
+    "E06",
+    "richtig",
+    "Man lernt im Betrieb die Praxis und in der Schule den Stoff."
+   ],
+   [
+    "E06",
+    "richtig",
+    "Azubis sind drei bis vier Tage in der Firma und ein bis zwei Tage in der Berufsschule."
+   ],
+   [
+    "E06",
+    "richtig",
+    "Die Berufsausbildung läuft zweigleisig: Der Ausbildungsbetrieb bringt das Handwerk bei, die Berufsschule das Fachwissen."
+   ],
+   [
+    "E06",
+    "richtig",
+    "Der Azubi wird sowohl von seinem Arbeitgeber als auch von einer staatlichen Schule ausgebildet."
+   ],
+   [
+    "E06",
+    "richtig",
+    "Betrieb und Berufsschule teilen sich die Ausbildung."
+   ],
+   [
+    "E06",
+    "richtig",
+    "Praktische Ausbildung im Unternehmen, theoretische in der Berufsschule, also zwei Lernorte."
+   ],
+   [
+    "E06",
+    "richtig",
+    "Die betriebliche und die schulische Ausbildung laufen nebeneinander her."
+   ],
+   [
+    "E06",
+    "richtig",
+    "In der Firma praktisch arbeiten, in der Berufsschule lernen."
+   ],
+   [
+    "E06",
+    "richtig",
+    "Das duale System verbindet die Arbeit im Ausbildungsbetrieb mit dem Unterricht an der Berufsschule."
+   ],
+   [
+    "E06",
+    "falsch",
+    "Der Betrieb liefert die Theorie, die Berufsschule die Praxis."
+   ],
+   [
+    "E06",
+    "falsch",
+    "Zwei Lernorte: Universität und Berufsschule, ohne Betrieb, nur Theorie und keine Praxis."
+   ],
+   [
+    "E06",
+    "falsch",
+    "Das duale System ist ein Müllentsorgungssystem mit zwei Seiten: Praxis und Theorie beim Trennen, die der Lehrer erklärt."
+   ],
+   [
+    "E06",
+    "falsch",
+    "Ein Studium an zwei Orten mit Praxisphasen und Theorie an der Hochschule."
+   ],
+   [
+    "E06",
+    "falsch",
+    "Zwei Partner, der Lehrer und die IHK, prüfen abwechselnd die Praxis."
+   ],
+   [
+    "E06",
+    "falsch",
+    "Berufsschule Theorie Praxis Lernorte"
+   ],
+   [
+    "E06",
+    "falsch",
+    "Die gesamte Ausbildung findet abwechselnd in zwei Berufsschulen statt, Praxis und Theorie."
+   ],
+   [
+    "E06",
+    "falsch",
+    "Praxis Theorie im Wechsel nur in der Schule."
+   ],
+   [
+    "E06",
+    "falsch",
+    "Man arbeitet nur im Betrieb, die Berufsschule ist freiwillig; es gibt zwei Lernorte."
+   ],
+   [
+    "E12",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       "4 · 500 MB + 20 · 120 MB = 4.400 MB",
+       "4.400 MB = 4,4 GB"
+      ],
+      "ergebnis": "4,4 GB"
+     }
+    }
+   ],
+   [
+    "E12",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       "4*500 = 2000",
+       "4*5*120 = 2400",
+       "2000+2400 = 4400"
+      ],
+      "ergebnis": "4,4"
+     }
+    }
+   ],
+   [
+    "E12",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       "500 + 5*120 = 1100",
+       "1100*4 = 4400"
+      ],
+      "ergebnis": "4,4"
+     }
+    }
+   ],
+   [
+    "E12",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       "4 Wochen · (500 MB + 5 · 120 MB) = 4.400 MB"
+      ],
+      "ergebnis": "4,4 GB"
+     }
+    }
+   ],
+   [
+    "E12",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       "Voll: 4 · 0,5 GB = 2 GB",
+       "Diff: 4 · 5 · 0,12 GB = 2,4 GB"
+      ],
+      "ergebnis": "4,4 GB"
+     }
+    }
+   ],
+   [
+    "E12",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       "5*4 = 20",
+       "20*120 = 2400",
+       "4*500 = 2000",
+       "2400+2000 = 4400"
+      ],
+      "ergebnis": "4,4"
+     }
+    }
+   ],
+   [
+    "E12",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       "4 x 500 = 2000",
+       "20 x 120 = 2400"
+      ],
+      "ergebnis": "4,4"
+     }
+    }
+   ],
+   [
+    "E12",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [],
+      "ergebnis": "4,4 GB"
+     }
+    }
+   ],
+   [
+    "E12",
+    "falsch",
+    {
+     "werte": {
+      "zeilen": [
+       "4·500 = 2000",
+       "4·5 = 20",
+       "20·120 = 2400",
+       "2000+2400 = 4400"
+      ],
+      "ergebnis": "4400 GB"
+     }
+    }
+   ],
+   [
+    "E12",
+    "falsch",
+    {
+     "werte": {
+      "zeilen": [
+       "5·500 = 2500",
+       "20·120 = 2400",
+       "2500+2400 = 4900"
+      ],
+      "ergebnis": "4,9 GB"
+     }
+    }
+   ],
+   [
+    "E18",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       "1800 + 5*250 - 1800*0,2 = 2690",
+       "40*12*5 = 2400",
+       "(2690-2400)*15 = 4350"
+      ],
+      "ergebnis": "4350"
+     }
+    }
+   ],
+   [
+    "E18",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       "1800*0,8 = 1440",
+       "1440 + 1250 = 2690",
+       "40*60 = 2400",
+       "290*15 = 4350"
+      ],
+      "ergebnis": "4350 €"
+     }
+    }
+   ],
+   [
+    "E18",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       "Kauf = 1800 + 1250 - 360 = 2690",
+       "Leasing = 40 * 60 = 2400",
+       "Ersparnis = 15 * (2690 - 2400) = 4350"
+      ],
+      "ergebnis": "4350"
+     }
+    }
+   ],
+   [
+    "E18",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       "Kauf: 2690 €",
+       "Leasing: 2400 €"
+      ],
+      "ergebnis": "4350 €"
+     }
+    }
+   ],
+   [
+    "E18",
+    "richtig",
+    {
+     "werte": {
+      "zeilen": [
+       "1800·0,2 = 360",
+       "1800+1250−360 = 2690",
+       "40·60 = 2400",
+       "2690−2400 = 290",
+       "290·15 = 4350"
+      ],
+      "ergebnis": "4350"
+     }
+    }
+   ],
+   [
+    "E18",
+    "falsch",
+    {
+     "werte": {
+      "zeilen": [
+       "20 % von 1800 = 360",
+       "1800+1250 = 3050",
+       "40*60 = 2400",
+       "(3050-2400)*15 = 9750"
+      ],
+      "ergebnis": "9750"
+     }
+    }
+   ],
+   [
+    "E06",
+    "richtig",
+    "Die Ausbildung findet in Betrieb und Schule statt."
+   ],
+   [
+    "E06",
+    "richtig",
+    "Zwei Lernorte: Betrieb (praktisch) und Berufsschule (Theorie)."
+   ],
+   [
+    "E06",
+    "richtig",
+    "Man lernt abwechselnd in der Firma, wie die Arbeit geht, und in der Schule das Wissen dahinter."
+   ],
+   [
+    "E06",
+    "falsch",
+    "Die Arztpraxis bietet Lehrern zwei Orte."
+   ],
+   [
+    "E06",
+    "falsch",
+    "Theorie und Praxis an zwei Orten: beides an der Universität."
+   ],
+   [
+    "E06",
+    "falsch",
+    "Die Praxis lernt man in der Berufsschule, die Theorie im Betrieb, also an zwei Lernorten."
+   ]
+  ]
  }
 }
