@@ -5,7 +5,8 @@ Prueft die Live-Seite gegen den ausgecheckten Stand von main und meldet je URSAC
   1. erreichbar   - GET / liefert 200
   2. header       - jeder Kopf aus v2/_headers (Block /*) kommt live mit gleichem Wert an
   3. version      - der Cache-Name in app-sw.js live == v2/app-sw.js im Repo (Live-Stand = main)
-  4. fehler       - neue Fehlerberichte der letzten 26 h aus D1 (Tabelle `fehler`), gruppiert nach bereich+meldung
+  4. fehler       - neue Fehlerberichte der letzten 26 h aus D1 (Tabelle `fehler`), gruppiert nach bereich+meldung;
+                    der Befund nennt nur Bereich, Anzahl, Version und Pruefsumme, den Wortlaut liest man in D1 (`nr`)
                     (nur mit Lesezugang: CLOUDFLARE_D1_LESEN + CLOUDFLARE_ACCOUNT_ID; ohne: Hinweis, kein Befund)
 Ausgabe: JSON-Liste [{"schluessel", "titel", "text"}] nach --aus (Standard stdout); der Workflow live.yml macht daraus
 GitHub-Issues, EINES je Schluessel (ein offenes Issue mit gleichem Titel wird nicht doppelt angelegt).
@@ -19,6 +20,7 @@ der Deploy-Job gibt die Version nur bei rc 0 frei. Ein Fehler beim D1-Lesen ist 
   python3 tools/live_waechter.py --rauchtest --url https://<id8>-ap1-lernprogramm.fisi2026lernapp.workers.dev
   python3 tools/live_waechter.py --probe     # Faelle mit bekannter Antwort, ohne Netz
 """
+import hashlib
 import http.client
 import json
 import os
@@ -68,14 +70,27 @@ def vergleiche_header(soll, ist):
     return b
 
 
+def bereiche(ts=None):
+    """Die feste Bereichsliste der App (BEREICHE in neu/src/kern/route.ts)."""
+    m = re.search(r"export const BEREICHE = \[(.*?)\]", lies("neu/src/kern/route.ts") if ts is None else ts, re.DOTALL)
+    return set(re.findall(r'"([a-z0-9]+)"', m.group(1))) if m else set()
+
+
 def fehler_befunde(zeilen):
-    """D1-Zeilen (bereich, meldung, version, n) -> ein Befund je bereich+meldung."""
-    b = []
+    """D1-Zeilen (bereich, meldung, version, n, nr) -> ein Befund je bereich+meldung.
+    Kein Freitext im Befund: der Wortlaut bleibt in D1, die Pruefsumme haelt den Titel je Ursache gleich."""
+    b, bekannt = [], bereiche()
     for r in zeilen:
-        kurz = re.sub(r"\s+", " ", str(r.get("meldung", "")))[:80]
-        b.append(befund("fehler-" + str(r.get("bereich", "?")) + "-" + kurz,
-                        f"Fehlerbericht {r.get('bereich', '?')}: {kurz}",
-                        f"{r.get('n', '?')}x in den letzten 26 h, Version {r.get('version', '?')}"))
+        bereich = r.get("bereich") if r.get("bereich") in bekannt else "unbekannt"
+        kurz = re.sub(r"\s+", " ", str(r.get("meldung", "")))
+        summe = hashlib.sha256(kurz.encode("utf-8", "replace")).hexdigest()[:10]
+        version = str(r.get("version", ""))
+        if not re.fullmatch(r"[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}", version):
+            version = "unbekannt"
+        n, nr = (r.get(k) if isinstance(r.get(k), int) else "?" for k in ("n", "nr"))
+        b.append(befund(f"fehler-{bereich}-{summe}", f"Fehlerbericht {bereich}: Pruefsumme {summe}",
+                        f"{n}x in den letzten 26 h, Version {version}\n\n"
+                        f"Wortlaut: D1, Tabelle `fehler`, nr {nr} (DEPLOY.md)"))
     return b
 
 
@@ -120,7 +135,7 @@ def d1_lesen():
         print("[live] D1: kein Lesezugang (CLOUDFLARE_D1_LESEN/CLOUDFLARE_ACCOUNT_ID) - Fehlerberichte NICHT geprueft", file=sys.stderr)
         return None
     db = re.search(r'"database_id"\s*:\s*"([^"]+)"', lies("wrangler.jsonc")).group(1)
-    sql = ("SELECT bereich, meldung, MAX(version) AS version, COUNT(*) AS n FROM fehler "
+    sql = ("SELECT bereich, meldung, MAX(version) AS version, COUNT(*) AS n, MAX(nr) AS nr FROM fehler "
            "WHERE erstellt > ? GROUP BY bereich, meldung ORDER BY n DESC LIMIT 20")
     daten = json.dumps({"sql": sql, "params": [int(time.time() * 1000) - FENSTER_MS]}).encode()
     _, _, text = anfrage(f"https://api.cloudflare.com/client/v4/accounts/{acc}/d1/database/{db}/query", "POST", daten,
@@ -178,8 +193,16 @@ def probe():
         ("header gleich", len(vergleiche_header({"a": "1"}, {"a": " 1 "})), 0),
         ("header fehlt", [x["schluessel"] for x in vergleiche_header({"a": "1"}, {})], ["header-a"]),
         ("header anders", [x["titel"] for x in vergleiche_header({"a": "1"}, {"a": "2"})], ["[Live] Kopf a weicht ab"]),
-        ("fehler je Ursache", [x["schluessel"] for x in fehler_befunde([{"bereich": "ueben", "meldung": "x  y", "n": 3}])],
-         ["fehler-ueben-x y"]),
+        ("fehler je Ursache", [x["schluessel"] for x in fehler_befunde([{"bereich": "ueben", "meldung": m, "n": 3}
+                                                                        for m in ("x  y", "x y", "z")])],
+         ["fehler-ueben-887fcea6a8", "fehler-ueben-887fcea6a8", "fehler-ueben-594e519ae4"]),
+        ("fehler: Anzahl, Version, nr", fehler_befunde([{"bereich": "sim", "meldung": "x y", "version": "2.14.34", "n": 2, "nr": 7}])[0]["text"],
+         "2x in den letzten 26 h, Version 2.14.34\n\nWortlaut: D1, Tabelle `fehler`, nr 7 (DEPLOY.md)"),
+        ("fehler ohne Freitext", [w for w in ("@name", "example", "http", "Text") if w in json.dumps(fehler_befunde(
+            [{"bereich": "@name Text", "meldung": "@name Text http://example.org", "version": "@name http://a.example", "n": "@name", "nr": "@name"},
+             {"bereich": "sim", "meldung": "m", "version": "1.2.3\n@name", "n": 1, "nr": 1}]))], []),
+        ("Bereichsliste lesbar", {"ueben", "sim", "frage"} <= bereiche(), True),
+        ("Bereichsliste fehlt", bereiche("nichts"), set()),
         ("echte _headers lesbar", "strict-transport-security" in soll_header(lies("v2/_headers")), True),
         ("GET an App erlaubt", erlaubt(URL + "/app-sw.js", "GET"), True),
         ("POST an App gesperrt", erlaubt(URL + "/api/meldung", "POST"), False),
