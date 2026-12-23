@@ -6,7 +6,7 @@ import { Component, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { BERICHT_TEXT, sendeFehlerbericht, type Berichtstand } from "@/kern/fehlerbericht";
 import { rohAlsDatei } from "@/kern/lernstanddatei";
-import { browserAblage } from "@/kern/meldeversand";
+import { browserAblage, netz } from "@/kern/meldeversand";
 import { lies } from "@/kern/route";
 import { LS_SCHLUESSEL, sichererSpeicher } from "@/kern/stand";
 import { bieteDateiAn } from "@/lib/download";
@@ -26,7 +26,7 @@ export class Wurzelgrenze extends Component<{ children: ReactNode; neuLaden?: ()
   override componentDidCatch(wurf: unknown): void {
     if (this.gemeldet) return;
     this.gemeldet = true;
-    void sendeFehlerbericht(lies(window.location.hash).bereich, wurf, browserAblage(), (u, i) => fetch(u, i), __APP_VERSION__)
+    void sendeFehlerbericht(lies(window.location.hash).bereich, wurf, browserAblage(), netz, __APP_VERSION__)
       .then((bericht) => this.setState({ bericht }));
   }
 

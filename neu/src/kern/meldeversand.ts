@@ -87,6 +87,8 @@ export function versandstand(ablage: Ablage, frageId: string, datum: number): Ve
 }
 
 export type Sende = (url: string, init: RequestInit) => Promise<Response>;
+/** Das echte Netz; Tests reichen ihre eigene Funktion herein oder ersetzen `fetch` (darum erst beim Aufruf gelesen). */
+export const netz: Sende = (url, init) => fetch(url, init);
 
 const laufend = new WeakMap<Ablage, Promise<number>>();
 

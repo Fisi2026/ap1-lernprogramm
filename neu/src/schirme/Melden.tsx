@@ -15,7 +15,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Textarea } from "@/components/ui/textarea";
 import { MELDE_GRUENDE, meldungFuer, setzeMeldung, entferneMeldung } from "@/kern/markiert";
-import { browserAblage, vormerken, zuruecknehmen, versandstand, sendeAusstehende } from "@/kern/meldeversand";
+import { browserAblage, netz, vormerken, zuruecknehmen, versandstand, sendeAusstehende } from "@/kern/meldeversand";
 import type { Ablage, Sende } from "@/kern/meldeversand";
 import type { Lernstand } from "@/kern/stand";
 import type { StandHaken } from "@/huelle/useLernstand";
@@ -30,8 +30,6 @@ const VERSAND_TEXT = {
   wartet: "wartet auf Verbindung – wird automatisch nachgeschickt",
   abgewiesen: "vom Server abgewiesen – bitte über den Export melden",
 } as const;
-
-const netz: Sende = (url, init) => fetch(url, init);
 
 /** Zustand und Versand einer Meldung; gezeichnet wird in `Melden`. */
 function useMeldung(id: string, merk: MerkHaken, ablage: Ablage, sende: Sende) {

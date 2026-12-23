@@ -24,7 +24,7 @@ import { Speicherwarnung } from "@/huelle/Speicherwarnung";
 import { Ueben } from "@/schirme/Ueben";
 import { Statistik } from "@/schirme/Statistik";
 import { Markiert } from "@/schirme/Markiert";
-import { browserAblage, sendeAusstehende } from "@/kern/meldeversand";
+import { browserAblage, netz, sendeAusstehende } from "@/kern/meldeversand";
 import { Tagesserie } from "@/schirme/Tagesserie";
 /* N38 P3: diese erst beim Betreten (`huelle/faulschirme.ts`). */
 import { Einstellungen, Meldungsliste, Spickzettel, RechenGenerator, Glossar, Gantt, Netzplan, Simulation, Kurs, Kurzseiten, Fehlerdeck, Suche } from "@/huelle/faulschirme";
@@ -122,7 +122,7 @@ export const OHNE_POOL: ReadonlySet<Bereich> = new Set<Bereich>(["stat", "gen", 
    Verbindung nachschicken. ⚠️ Fehler bleiben still – die Meldung wartet weiter. */
 function useMeldeNachschub() {
   useEffect(() => {
-    const nach = () => { void sendeAusstehende(browserAblage(), (u, i) => fetch(u, i), __APP_VERSION__).catch(() => 0); };
+    const nach = () => { void sendeAusstehende(browserAblage(), netz, __APP_VERSION__).catch(() => 0); };
     nach();
     window.addEventListener("online", nach);
     return () => window.removeEventListener("online", nach);

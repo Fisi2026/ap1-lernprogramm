@@ -15,7 +15,7 @@ import { Component, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import type { Bereich } from "@/kern/route";
 import { BERICHT_TEXT, sendeFehlerbericht, type Berichtstand } from "@/kern/fehlerbericht";
-import { browserAblage } from "@/kern/meldeversand";
+import { browserAblage, netz } from "@/kern/meldeversand";
 import { istLadefehler, selbstNeuLaden } from "@/kern/ladefehler";
 
 interface Props {
@@ -52,7 +52,7 @@ export class Bereichsgrenze extends Component<Props, Zustand> {
       if (selbstNeuLaden(sitzungsSpeicher(), __APP_VERSION__, this.props.laeuft ?? false)) this.laden();
       return;
     }
-    void sendeFehlerbericht(this.props.bereich, wurf, browserAblage(), (u, i) => fetch(u, i), __APP_VERSION__)
+    void sendeFehlerbericht(this.props.bereich, wurf, browserAblage(), netz, __APP_VERSION__)
       .then((bericht) => this.setState({ bericht }));
   }
 

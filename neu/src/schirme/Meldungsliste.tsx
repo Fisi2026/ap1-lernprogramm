@@ -15,7 +15,7 @@ import { Empty, EmptyDescription, EmptyHeader } from "@/components/ui/empty";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item";
 import { FRAGEN } from "@/daten/laden";
 import { entferneAltschluessel } from "@/kern/meldeschluessel";
-import type { Sende } from "@/kern/meldeversand";
+import { netz, type Sende } from "@/kern/meldeversand";
 import { istObjekt, istText, istZahl, listeVon, oderNull } from "@/kern/pruefe";
 
 interface Zeile {
@@ -29,8 +29,6 @@ const istZeile = (x: unknown): x is Zeile =>
   istObjekt(x) && istZahl(x.nr) && istText(x.frage_id) && istText(x.grund) && istText(x.text)
   && istZahl(x.erstellt) && istText(x.fassung) && istText(x.version)
   && (x.status === "offen" || x.status === "erledigt") && oderNull(istZahl)(x.erledigt);
-
-const netz: Sende = (url, init) => fetch(url, init);
 
 const FEHLERTEXT: Record<number, string> = {
   401: "Der Schlüssel ist falsch.",
