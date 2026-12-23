@@ -184,7 +184,7 @@
     "schwierigkeit": 2,
     "frage": "Welche Maßnahme ist ein gutes Beispiel für \"Security by Design\" bei der Entwicklung einer Webanwendung?",
     "optionen": [
-      "Eingabevalidierung und Sanitizing von Benutzerdaten werden bereits im Design vorgegeben und in jedes Eingabefeld integriert",
+      "Eingabevalidierung und Sanitizing von Benutzerdaten werden bereits im Entwurf vorgegeben und in jedes Eingabefeld integriert",
       "Nach Fertigstellung der Webanwendung wird eine Penetrationsprüfung beauftragt und die dabei gefundenen Lücken werden behoben",
       "Die Anwendung wird mit Administratorrechten betrieben, damit sie ohne Einschränkungen auf alle Ressourcen zugreifen kann",
       "Sicherheitsmaßnahmen werden als optionale Module ausgeliefert, die der Betreiber bei Bedarf nachträglich hinzufügen kann"

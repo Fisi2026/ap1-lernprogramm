@@ -30,7 +30,7 @@
       "Ein Mietvertrag ist nur für die Überlassung einer Sache zur Nutzung, nicht für eine konkrete Fertigstellung.",
       "Ein Lizenzvertrag räumt Nutzungsrechte ein, keine materielle Leistung wie eine Arbeitsplatz-Einrichtung."
     ],
-    "erklaerungKurz": "Das ist ein Werkvertrag, da der Erfolg geschuldet wird: Die 12 Arbeitsplätze müssen funktionsfähig eingerichtet sein. Mit Abnahmeprotokoll gehen Gefahrenübergang und Gewährleistung über.",
+    "erklaerungKurz": "Das ist ein Werkvertrag, da der Erfolg geschuldet wird: Die 12 Arbeitsplätze müssen funktionsfähig eingerichtet sein. Mit der Abnahme geht die Gefahr auf den Auftraggeber über, und die Verjährungsfrist für Mängelansprüche beginnt.",
     "erklaerungLang": "Ein Werkvertrag liegt vor, wenn der Auftragnehmer ein konkretes Werk – also einen Erfolg – schuldet.\n• Die Einrichtung von 12 Arbeitsplätzen ist eine definierte Leistung mit klarem Zielzustand.\n• Der Auftragnehmer haftet für die vollständige Fertigstellung.\n• Das Abnahmeprotokoll ist die rechtliche Bestätigung, dass die Leistung ordnungsgemäß erbracht wurde.\n• Danach beginnt die Verjährungsfrist für Mängelansprüche (typisch 2 Jahre), und die Rechnung wird fällig.\nMerke: Werkvertrag = Erfolg geschuldet, Abnahme nötig.",
     "verweis": "Modul 07, Abschnitt 7.1 – Werkvertrag vs. Dienstvertrag"
   },
@@ -94,19 +94,19 @@
       ],
       [
         "Dienstvertrag",
-        "Tätigkeit/Bemühen geschuldet; Dienstleister haftet nicht für Erfolg"
+        "Tätigkeit/Bemühen geschuldet; kein Einstehen für einen Erfolg"
       ],
       [
         "Kaufvertrag",
-        "Eigentumsübergang auf Käufer; Gewährleistung 2 Jahre"
+        "Eigentum geht auf den Kunden über; Gewährleistung 2 Jahre"
       ],
       [
         "Leasing",
-        "Nutzung auf Zeit gegen Rate; Eigentum beim Leasinggeber, Instandhaltung je nach Vertragsart"
+        "Nutzung auf Zeit gegen Rate; Eigentum bleibt beim Anbieter, Instandhaltung je nach Vertragsart"
       ],
       [
         "Lizenzvertrag",
-        "Nutzungsrecht an Software/immateriellen Gütern; Eigentum beim Lizenzgeber"
+        "Nutzungsrecht an Software/immateriellen Gütern; die Rechte selbst bleiben beim Rechteinhaber"
       ]
     ],
     "extra": [
@@ -514,7 +514,7 @@
     "gebiet": "A5",
     "typ": "bild",
     "schwierigkeit": 2,
-    "frage": "Welche Organisationsform zeigt das Schaubild? Wie heißt die dargestellte Struktur?",
+    "frage": "Welche Bezeichnung trifft die im Schaubild dargestellte Organisationsform am genauesten?",
     "svg": "<svg viewBox='0 0 500 300' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><text x='316.6' y='16' text-anchor='middle' font-size='14' font-weight='bold' fill='#22293a'>Organigramm (Ausschnitt)</text><rect x='255.5' y='24' width='122.1' height='36' rx='8' fill='#e8f0fe' stroke='#2A4B8D' stroke-width='2'/><text x='316.6' y='47' text-anchor='middle' font-size='13' fill='#22293a'>Geschäftsführung</text><line x1='316.6' y1='60' x2='316.6' y2='76' stroke='#2A4B8D' stroke-width='1.5'/><line x1='14' y1='76' x2='406.1' y2='76' stroke='#2A4B8D' stroke-width='1.5'/><line x1='14' y1='76' x2='14' y2='232' stroke='#2A4B8D' stroke-width='1.5'/><line x1='14' y1='167' x2='30' y2='167' stroke='#2A4B8D' stroke-width='1.5'/><line x1='14' y1='232' x2='30' y2='232' stroke='#2A4B8D' stroke-width='1.5'/><rect x='30' y='150' width='140' height='34' rx='8' fill='#fff' stroke='#2A4B8D' stroke-width='2'/><text x='100' y='172' text-anchor='middle' font-size='12' fill='#22293a'>Leiter Administration</text><rect x='30' y='215' width='140' height='34' rx='8' fill='#fff' stroke='#2A4B8D' stroke-width='2'/><text x='100' y='237' text-anchor='middle' font-size='12' fill='#22293a'>Leiter Netzwerk</text><line x1='267.7' y1='76' x2='267.7' y2='90' stroke='#e08a00' stroke-width='1.5'/><line x1='406.1' y1='76' x2='406.1' y2='90' stroke='#e08a00' stroke-width='1.5'/><rect x='218.9' y='90' width='97.7' height='32' rx='6' fill='#FFE066' stroke='#e08a00' stroke-width='2'/><text x='267.7' y='111' text-anchor='middle' font-size='12' fill='#22293a'>Projekt A</text><rect x='357.3' y='90' width='97.7' height='32' rx='6' fill='#FFE066' stroke='#e08a00' stroke-width='2'/><text x='406.1' y='111' text-anchor='middle' font-size='12' fill='#22293a'>Projekt B</text><line x1='170' y1='167' x2='420' y2='167' stroke='#2A4B8D' stroke-width='1.5'/><line x1='170' y1='232' x2='420' y2='232' stroke='#2A4B8D' stroke-width='1.5'/><line x1='267.7' y1='122' x2='267.7' y2='249' stroke='#e08a00' stroke-width='1.5' stroke-dasharray='5,4'/><line x1='406.1' y1='122' x2='406.1' y2='249' stroke='#e08a00' stroke-width='1.5' stroke-dasharray='5,4'/><circle cx='267.7' cy='167' r='17' fill='#fff' stroke='#2A4B8D' stroke-width='2'/><text x='267.7' y='172' text-anchor='middle' font-size='11'>MA</text><circle cx='406.1' cy='167' r='17' fill='#fff' stroke='#2A4B8D' stroke-width='2'/><text x='406.1' y='172' text-anchor='middle' font-size='11'>MA</text><circle cx='267.7' cy='232' r='17' fill='#fff' stroke='#2A4B8D' stroke-width='2'/><text x='267.7' y='237' text-anchor='middle' font-size='11'>MA</text><circle cx='406.1' cy='232' r='17' fill='#fff' stroke='#2A4B8D' stroke-width='2'/><text x='406.1' y='237' text-anchor='middle' font-size='11'>MA</text><text x='250' y='275' text-anchor='middle' font-size='12' fill='#555'>durchgezogen = Weisung der Fachbereichsleitung ·</text><text x='250' y='292' text-anchor='middle' font-size='12' fill='#555'>gestrichelt = Weisung der Projektleitung</text></svg>",
     "unterTyp": "mc",
     "optionen": [
@@ -950,7 +950,7 @@
       }
     ],
     "erklaerungKurz": "Die drei Mängelarten sind Schlechtleistung (Qualität), Falschlieferung/aliud (falscher Typ), Minderlieferung (zu wenig). Dies sind zentrale Begriffe im Abnahmerecht.",
-    "erklaerungLang": "Bei der Abnahme festgestellte Mängel werden im Protokoll dokumentiert und in drei Arten unterschieden.\n• Schlechtleistung ist eine qualitative Abweichung – das System funktioniert, erfüllt aber nicht die vereinbarten Anforderungen, z. B. 95 % statt 99,5 % Verfügbarkeit.\n• Falschlieferung oder aliud (lat. = etwas anderes) bedeutet, dass der falsche Typ bzw. das falsche Produkt geliefert wurde – z. B. Switches von Hersteller B statt von Hersteller A.\n• Minderlieferung ist eine quantitative Unterlieferung – 80 Lizenzen statt 100.\nMerke: Alle drei berechtigen zu Nachbesserung, Minderung, Rücktritt oder Schadensersatz.",
+    "erklaerungLang": "Bei der Abnahme festgestellte Mängel werden im Protokoll dokumentiert und in drei Arten unterschieden.\n• Schlechtleistung ist eine qualitative Abweichung – das System funktioniert, erfüllt aber nicht die vereinbarten Anforderungen, z. B. 95 % statt 99,5 % Verfügbarkeit.\n• Falschlieferung oder aliud (lat. = etwas anderes) bedeutet, dass der falsche Typ bzw. das falsche Produkt geliefert wurde – z. B. Switches von Hersteller B statt von Hersteller A.\n• Minderlieferung ist eine quantitative Unterlieferung – 80 Lizenzen statt 100.\nMerke: Alle drei berechtigen zu Nacherfüllung, Minderung, Rücktritt oder Schadensersatz.",
     "verweis": "Modul 07, Abschnitt 7.6 – Mängel und Mängelarten"
   },
   {
@@ -970,7 +970,7 @@
     "gebiet": "A5",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Welche Umsetzungsvariante ist sinnvoll, wenn bei einem Server ein Festplattentausch durchgeführt werden muss?",
+    "frage": "Welche Umsetzungsvariante ist sinnvoll, wenn beim Server eines Kunden ohne eigenes IT-Personal eine Festplatte getauscht werden muss?",
     "optionen": [
       "Onsite – vor Ort beim Kunden",
       "Remote – Fernwartung übers Netz",
@@ -1626,11 +1626,11 @@
     "paare": [
       [
         "Übergabeprotokoll",
-        "Hält fest, welche Geräte, Zugänge und Unterlagen wann an wen übergeben wurden"
+        "Hält fest, welche Geräte, Zugänge und Unterlagen wann an wen gingen"
       ],
       [
         "Anwenderdokumentation",
-        "Erklärt dem Endanwender Schritt für Schritt die Bedienung im Arbeitsalltag"
+        "Erklärt den Mitarbeitenden Schritt für Schritt die Bedienung im Arbeitsalltag"
       ],
       [
         "Systemdokumentation",
@@ -1780,7 +1780,7 @@
     "schwierigkeit": 2,
     "frage": "Woran erkennt man eine gute Anwenderdokumentation für Endanwender?",
     "optionen": [
-      "Sie beschreibt die Arbeitsabläufe in der Sprache des Anwenders und ist gezielt durchsuchbar",
+      "Sie beschreibt die Arbeitsabläufe in verständlicher Alltagssprache und ist gezielt durchsuchbar",
       "Sie listet zu jedem einzelnen Menüpunkt der Anwendung sämtliche verfügbaren Einstellmöglichkeiten auf",
       "Sie gibt die Herstellerhandbücher der eingesetzten Komponenten unverändert wieder",
       "Sie dokumentiert IP-Bereiche, Berechtigungsstruktur und Konfiguration des Gesamtsystems"
