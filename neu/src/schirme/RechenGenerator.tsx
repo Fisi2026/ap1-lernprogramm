@@ -24,7 +24,12 @@ import { pick } from "@/kern/zufall";
 import { istText, listeVon } from "@/kern/pruefe";
 import { Rechenkarte } from "./Rechenkarte";
 
-export function RechenGenerator({ lernstand }: { lernstand: StandHaken }) {
+export function RechenGenerator({ lernstand, zurAuswahl, zuEinstellungen }: {
+  lernstand: StandHaken;
+  /** FB1: der Weg aus dem leeren Schirm. */
+  zurAuswahl?: () => void;
+  zuEinstellungen?: () => void;
+}) {
   const moeglich = arten(lernstand.stand);
   const [aufgabe, setAufgabe] = useState<Zufallsaufgabe | null>(null);
   const [antwort, setAntwort] = useState<unknown>(undefined);
@@ -78,7 +83,15 @@ export function RechenGenerator({ lernstand }: { lernstand: StandHaken }) {
         <Card className="grid place-items-center px-8 text-center text-sm text-muted-foreground">
           {moeglich.length
             ? "Wähle eine Aufgabenart — die Werte werden bei jedem Klick frisch gewürfelt."
-            : "Zu deiner Auswahl (Prüfungsteil, Gebiete) passt keine Aufgabenart. Ändere den Prüfungsteil in den Einstellungen oder die Gebiete unter „Üben“."}
+            : (
+              <div className="grid justify-items-center gap-3">
+                <p>Zu deiner Auswahl (Prüfungsteil, Gebiete) passt keine Aufgabenart. Ändere den Prüfungsteil in den Einstellungen oder die Gebiete auf der Startseite.</p>
+                <div className="flex flex-wrap justify-center gap-2">
+                  {zurAuswahl && <Button size="sm" variant="secondary" onClick={zurAuswahl}>Gebiete ändern</Button>}
+                  {zuEinstellungen && <Button size="sm" variant="outline" onClick={zuEinstellungen}>Prüfungsteil ändern</Button>}
+                </div>
+              </div>
+            )}
         </Card>
       ) : (
         <Rechenkarte

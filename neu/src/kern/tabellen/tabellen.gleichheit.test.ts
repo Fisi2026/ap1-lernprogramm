@@ -54,7 +54,10 @@ const NEU_K2: Record<string, Record<string, unknown>> = {
 const GEAENDERT_426: Record<string, Record<string, [unknown, unknown]>> = {
   THEMA_GEBIET: { "M04|Subnetting": ["B2", "A3"] },
 };
+/* FB1 (23.12.2026): Das ER-Modell gehoert nicht zur AP1 (Nutzer-Entscheid 17.12.2026), der Titel der 2. Aufgabe nennt es nicht mehr. */
+const TITEL_FB1 = { neu: "UML & Programmierung", alt: "UML, Datenmodell & Programmierung" };
 function ohneK2(n: string, w: unknown): unknown {
+  if (n === "AP1_AUFGABEN") return pruefung.AP1_AUFGABEN.map((a) => ({ ...a, titel: a.titel.replace(TITEL_FB1.neu, TITEL_FB1.alt) }));
   const neu = NEU_K2[n];
   const geaendert = GEAENDERT_426[n];
   if (!neu && !geaendert) return w;
@@ -92,6 +95,11 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
       expect(k in alt).toBe(false);
     }
     expect(Object.keys(wert).length).toBe(Object.keys(alt).length + Object.keys(NEU_K2[n]).length);
+  });
+
+  it("FB1: genau ein Titel nennt das Datenmodell nicht mehr", () => {
+    const alt = L.AP1_AUFGABEN as Array<{ titel: string }>;
+    expect(pruefung.AP1_AUFGABEN.map((a, i) => (a.titel === alt[i]!.titel ? "" : a.titel)).join("")).toMatch(/UML & Programmierung$/);
   });
 
   it("Runde 426: M04|Subnetting alt B2, neu A3 (nach aktuellem Katalog)", () => {

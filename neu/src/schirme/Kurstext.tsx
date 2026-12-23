@@ -47,7 +47,9 @@ function Liste({ b, onSprung }: { b: Art<"liste">; onSprung: Sprung }) {
   return (
     <Punkte start={b.geordnet ? b.start : undefined} className={b.geordnet ? "ml-5 list-decimal space-y-1" : "ml-5 list-disc space-y-1"}>
       {b.punkte.map((p, j) => (
-        <li key={j} data-ebene={p.ebene} style={p.ebene ? { marginLeft: `${p.ebene * 1.25}rem` } : undefined}>
+        <li key={j} data-ebene={p.ebene} style={p.ebene ? { marginLeft: `${p.ebene * 1.25}rem` } : undefined}
+            /* FB1: Striche unter einer Nummer zaehlten mit („1. 2. 3. 4. 5.“ statt „1. • • • 2.“). */
+            {...(p.nummer === null ? { className: "list-disc" } : p.nummer === undefined ? {} : { className: "list-decimal", value: p.nummer })}>
           <Fliesstext teile={p.teile} onSprung={onSprung} />
         </li>
       ))}

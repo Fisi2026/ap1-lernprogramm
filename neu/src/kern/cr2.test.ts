@@ -116,7 +116,7 @@ describe("Ziehung", () => {
 describe("Datum", () => {
   const um = (tag: number, h: number) => new Date(2026, 11, tag, h).getTime();
   it("wannWieder zaehlt Kalendertage", () => {
-    expect(wannWieder(um(23, 20), um(23, 8))).toBe("heute");
+    expect(wannWieder(um(23, 20), um(23, 8))).toBe("heute, 20:00");
     expect(wannWieder(um(24, 9), um(23, 8))).toBe("morgen");
     expect(wannWieder(um(26, 9), um(23, 8))).toBe("in 3 Tagen");
     expect(wannWieder(um(23, 8), um(23, 8))).toBe("jetzt");

@@ -158,6 +158,11 @@ export function istLive(z: UebenZustand): boolean {
   return !z.zufall && z.poolLive && z.idx === z.verlauf.length - 1;
 }
 
+/** FB1: geprueft, aber noch nicht gebucht (Bestaetigung oder Selbsteinschaetzung fehlt). */
+export function wartetAufBewertung(z: UebenZustand): boolean {
+  return istLive(z) && !z.beantwortet && !z.leer && aktuellerEintrag(z)?.geprueft === true;
+}
+
 /** "Zurueck" ist frei – bei einer Zufallsaufgabe nur, wenn es eine echte Frage davor gibt (N20a). */
 export function kannZurueck(z: UebenZustand): boolean {
   return z.zufall || z.leer ? z.verlauf.length > 0 : z.idx > 0;

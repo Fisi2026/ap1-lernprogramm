@@ -32,7 +32,7 @@ async function zurSimulation(nutzer: ReturnType<typeof userEvent.setup>) {
 /** Startet eine kurze Pruefung (12 Fragen) und gibt den Nutzer zurueck. */
 async function starte(nutzer: ReturnType<typeof userEvent.setup>) {
   await zurSimulation(nutzer);
-  const feld = screen.getByLabelText("Aufgaben insgesamt");
+  const feld = screen.getByLabelText("Fragen insgesamt");
   await nutzer.clear(feld);
   await nutzer.type(feld, "12");
   await nutzer.click(screen.getByRole("button", { name: "Prüfung starten" }));
@@ -112,7 +112,7 @@ describe("Der Lauf", () => {
       return Number(text.split("(")[1].split(" Punkte")[0]);
     });
 
-    const feld = screen.getByLabelText("Aufgaben insgesamt");
+    const feld = screen.getByLabelText("Fragen insgesamt");
     await nutzer.clear(feld);
     await nutzer.type(feld, "12");
     await nutzer.click(screen.getByRole("button", { name: "Prüfung starten" }));
@@ -223,7 +223,7 @@ describe("Die Abgabe und die Auswertung", () => {
     expect(screen.getByText("Nicht bestanden")).toBeTruthy();
     expect(screen.getByText(/Ergebnis je Aufgabe/)).toBeTruthy();
     expect(screen.getByText(/Alle Fragen im Überblick/)).toBeTruthy();
-    expect(screen.queryAllByText("falsch").length + screen.queryAllByText("offen – bewerten").length).toBe(anzahl);
+    expect(screen.queryAllByText("nicht beantwortet").length + screen.queryAllByText("offen – bewerten").length).toBe(anzahl);
   });
 
   it("schreibt Historie und Fehler-Deck in den Lernstand", async () => {

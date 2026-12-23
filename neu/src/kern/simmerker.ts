@@ -6,7 +6,9 @@
    ⚠️ Die Uhr laeuft weiter (Wanduhr, `startTs`). Ist die Zeit um, gilt die Kopie als weg: Eine vergessene Pruefung soll
       weder eine Note 6 noch 40 Karten im Fehler-Deck hinterlassen.
    ============================================================================ */
-import { restZeit, type Lauf } from "./simablauf";
+import { restZeit, type Auswertung, type Lauf } from "./simablauf";
+import type { Mischer } from "./anzeige";
+import type { Lernstand } from "./stand";
 import { istSimKarte } from "./simulation";
 import { istObjekt, istText, istWahrheit, istZahl, listeVon, tabelleVon } from "./pruefe.ts";
 
@@ -43,6 +45,20 @@ export function liesLauf(jetzt: number, sp: Ablage | null = sitzung()): Lauf | n
   } catch {
     return null;
   }
+}
+
+/** FB1: die letzte Auswertung. Wer den Schirm verliess, verlor die offenen Bestaetigungen, und die vorlaeufige Note blieb stehen.
+    Sie haengt an der Quelle des Lernstands und lebt nur, solange die Seite offen ist. `mischer`: dieselbe Reihenfolge der Optionen. */
+export interface LetzteAuswertung { auswertung: Auswertung; mischer: Mischer }
+const letzte = new WeakMap<object, LetzteAuswertung>();
+export function merkeAuswertung(quelle: object, l: LetzteAuswertung): void { letzte.set(quelle, l); }
+
+/** `null`, wenn der Verlauf diese Pruefung nicht (mehr) an ihrem Platz hat, etwa nach dem Laden eines anderen Lernstands:
+    Nachbuchen traefe sonst einen fremden Stand. */
+export function liesAuswertung(quelle: object, stand: Pick<Lernstand, "simHistorie">): LetzteAuswertung | null {
+  const l = letzte.get(quelle);
+  const eintrag = l?.auswertung.platz === undefined ? undefined : stand.simHistorie[l.auswertung.platz];
+  return l && eintrag && eintrag.zeitSek === l.auswertung.zeitSek && eintrag.prozent === l.auswertung.erg.prozent ? l : null;
 }
 
 /** Wie viele Fragen des Laufs eine Antwort haben. */

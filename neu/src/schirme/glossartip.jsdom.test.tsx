@@ -115,7 +115,7 @@ describe("In der Prüfungssimulation", () => {
   it("zeigt die Zeichnung, aber keine Tooltips", async () => {
     const nutzer = userEvent.setup({ delay: null });
     render(<Buehne />);
-    const feld = screen.getByLabelText("Aufgaben insgesamt");
+    const feld = screen.getByLabelText("Fragen insgesamt");
     await nutzer.clear(feld);
     await nutzer.type(feld, "8");
     await nutzer.click(screen.getByRole("button", { name: "Prüfung starten" }));

@@ -25,7 +25,7 @@ import { Input } from "@/components/ui/input";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Flag } from "lucide-react";
 import { cn } from "cn";
 import { istSchmal, useSchmal } from "@/huelle/useSchmal";
 import type { Frage, SimKarte } from "@/daten/typen";
@@ -43,14 +43,15 @@ import {
 } from "@/kern/simulation";
 import { bestaetigbar, istOffen, offenNeu, selbstFuerEingabe, type SelbstWert } from "@/kern/teilpunkte";
 import {
-  simSchritt, simStart, bereiteLauf, restZeit, werteAus, mitSelbst, mitBestaetigt, type Lauf, type Auswertung, type SimAktion,
+  simSchritt, simStart, startAnzahl, bereiteLauf, restZeit, werteAus, mitSelbst, mitBestaetigt, type Lauf, type Auswertung, type SimAktion, type SimZustand,
 } from "@/kern/simablauf";
 import { satzLauf, startbareSaetze, type Satzpruefung } from "@/kern/uebungssatz";
 import { Abgabe } from "./Abgabe";
 import { uhrzeit } from "./uhrzeit";
 import { punkteText } from "@/lib/punktetext";
-import { neuerMischer } from "@/kern/anzeige";
-import { beantwortet, liesLauf, merkeLauf, vergissLauf } from "@/kern/simmerker";
+import { neuerMischer, type Mischer } from "@/kern/anzeige";
+import { hatEtwasEingetragen } from "@/fragetypen/vertrag";
+import { beantwortet, liesAuswertung, liesLauf, merkeAuswertung, merkeLauf, vergissLauf } from "@/kern/simmerker";
 import { MischKontext } from "@/fragetypen/mischung";
 
 const ortVon = (a: Auswertung) => (a.platz === undefined ? undefined : { platz: a.platz, zeitSek: a.zeitSek });
@@ -92,6 +93,12 @@ function useAngefangen(lauf: Lauf | null, schritt: Dispatch<SimAktion>) {
   return { angefangen, setzeFort, vergiss };
 }
 
+/** FB1: merkt die Auswertung beim Zeigen und bietet sie auf dem Startschirm wieder an (`liesAuswertung`). */
+function useLetzteAuswertung({ quelle, stand }: StandHaken, { lauf, fertig }: SimZustand, mischer: Mischer) {
+  useEffect(() => { if (fertig) merkeAuswertung(quelle, { auswertung: fertig, mischer }); }, [fertig, mischer, quelle]);
+  return lauf || fertig ? null : liesAuswertung(quelle, stand);
+}
+
 export function Simulation({ lernstand, pool }: {
   lernstand: StandHaken;
   /** ⚠️ Nur fuer Tests: ein gebauter Bestand. Ohne ihn zieht die Pruefung aus
@@ -112,6 +119,7 @@ export function Simulation({ lernstand, pool }: {
      (`key: lauf.idx`), die Reihenfolge der Optionen muss aber bleiben, auch in der Auswertung. */
   const [mischer, setzeMischer] = useState(() => neuerMischer());
   const { angefangen, setzeFort, vergiss } = useAngefangen(lauf, schritt);
+  const letzte = useLetzteAuswertung(lernstand, ablauf, mischer);
 
   /* Die Abgabe ist eine gewoehnliche Funktion fuer den Knopf; die Uhr ruft sie ueber ein Effekt-Ereignis
      (`useUhr`, React 19.2) - es sieht immer den neuesten Lauf und ist keine Abhaengigkeit. */
@@ -185,13 +193,15 @@ export function Simulation({ lernstand, pool }: {
       stand={stand} anzahl={anzahl} setAnzahl={(n) => schritt({ art: "anzahl", anzahl: n })}
       vorschau={vorschau} aufStart={starte} pool={pool ?? FRAGEN} aufSatz={starteSatz}
       angefangen={angefangen} aufWeiter={setzeFort} aufVerwerfen={() => { vergissLauf(); vergiss(); }}
+      letzte={letzte?.auswertung ?? null}
+      aufLetzte={() => { if (letzte) { setzeMischer(letzte.mischer); schritt({ art: "abgegeben", auswertung: letzte.auswertung }); } }}
     />
   );
 }
 
 /* ------------------------------------------------------------------ Start */
 function Startschirm({
-  stand, anzahl, setAnzahl, vorschau, aufStart, pool, aufSatz, angefangen, aufWeiter, aufVerwerfen,
+  stand, anzahl, setAnzahl, vorschau, aufStart, pool, aufSatz, angefangen, aufWeiter, aufVerwerfen, letzte, aufLetzte,
 }: {
   stand: Lernstand;
   anzahl: number;
@@ -204,6 +214,9 @@ function Startschirm({
   angefangen: Lauf | null;
   aufWeiter: () => void;
   aufVerwerfen: () => void;
+  /** FB1: die zuletzt abgegebene Pruefung dieser Sitzung. */
+  letzte: Auswertung | null;
+  aufLetzte: () => void;
 }) {
   const historie = stand.simHistorie || [];
   const dauer = stand.simDauerMin > 0
@@ -225,6 +238,7 @@ function Startschirm({
             </div>
           </Card>
         )}
+        {letzte && <LetztesErgebnis a={letzte} oeffne={aufLetzte} />}
         <Card className="px-5 py-4">
           <p className="max-w-[80ch] text-[0.9375rem] leading-relaxed">
             Vier Aufgaben, 100 Punkte, eine Zeit. Die Fragen kommen einzeln aus der Fragensammlung, dazu höchstens eine
@@ -247,30 +261,54 @@ function Startschirm({
           </p>
         </Card>
 
-        <Card className="flex flex-wrap items-center gap-3 px-5 py-4">
-          {/* N25 P6b: `Field` waagerecht mit `FieldLabel` + `Input`. */}
-          <Field orientation="horizontal" className="w-auto">
-          <FieldLabel htmlFor="sim-anzahl" className="text-[0.8125rem] font-normal">Aufgaben insgesamt:</FieldLabel>
-          <Input
-            id="sim-anzahl"
-            type="number"
-            min={12}
-            max={80}
-            step={4}
-            value={anzahl}
-            onChange={(e) => setAnzahl(Number(e.target.value))}
-            aria-label="Aufgaben insgesamt"
-            className="h-9 w-24 px-3 text-[0.875rem] md:text-[0.875rem]"
-          />
-          </Field>
-          <Button onClick={aufStart}>Prüfung starten</Button>
-        </Card>
+        <Anzahlwahl anzahl={anzahl} setAnzahl={setAnzahl} aufStart={aufStart} />
 
         <Uebungspruefungen pool={pool} aufSatz={aufSatz} />
 
         {historie.length > 0 && <Historie historie={historie} />}
       </div>
     </div>
+  );
+}
+
+function Anzahlwahl({ anzahl, setAnzahl, aufStart }: { anzahl: number; setAnzahl: (n: number) => void; aufStart: () => void }) {
+  return (
+    <Card className="flex flex-wrap items-center gap-3 px-5 py-4">
+      {/* N25 P6b: `Field` waagerecht mit `FieldLabel` + `Input`. */}
+      <Field orientation="horizontal" className="w-auto">
+      <FieldLabel htmlFor="sim-anzahl" className="text-[0.8125rem] font-normal">Fragen insgesamt:</FieldLabel>
+      <Input
+        id="sim-anzahl"
+        type="number"
+        min={12}
+        max={80}
+        step={4}
+        value={anzahl}
+        onChange={(e) => setAnzahl(Number(e.target.value))}
+        aria-label="Fragen insgesamt"
+        className="h-9 w-24 px-3 text-[0.875rem] md:text-[0.875rem]"
+      />
+      </Field>
+      <Button onClick={aufStart}>Prüfung starten</Button>
+      {startAnzahl(anzahl) !== anzahl && (
+        <output className="basis-full text-[0.8125rem] text-muted-foreground">
+          Möglich sind 12 bis 80 Fragen. Die Prüfung startet mit etwa {startAnzahl(anzahl)} Fragen.
+        </output>
+      )}
+    </Card>
+  );
+}
+
+function LetztesErgebnis({ a, oeffne }: { a: Auswertung; oeffne: () => void }) {
+  const offen = offeneFragen(a.fragen, a.selbst, a.antworten).length;
+  return (
+    <Card className="gap-3 px-5 py-4" data-teil="letztes-ergebnis">
+      <p className="text-[0.9375rem] leading-relaxed">
+        <b>Deine letzte Prüfung:</b> {punkteText(a.erg.punkte)} von {punkteText(a.erg.gesamt)} Punkten{offen > 0 && ` (vorläufig, ${offen} ${offen === 1 ? "Aufgabe ist" : "Aufgaben sind"} noch nicht bewertet)`}.
+        Die Auswertung bleibt, bis du die Seite schließt oder neu lädst.
+      </p>
+      <div><Button variant="secondary" onClick={oeffne}>Auswertung öffnen</Button></div>
+    </Card>
   );
 }
 
@@ -474,14 +512,17 @@ function Fragenknoepfe({ lauf, aufSprung }: { lauf: Lauf; aufSprung: (i: number)
                   aria-label={"Frage " + (i + 1)}
                   data-beantwortet={lauf.antworten[i] != null ? "ja" : "nein"}
                   data-markiert={lauf.markiert[i] ? "ja" : "nein"}
+                  title={lauf.markiert[i] ? "Später prüfen" : undefined}
                   className={cn(
-                    "rounded-md text-[0.75rem] font-normal tabular-nums",
+                    "relative rounded-md text-[0.75rem] font-normal tabular-nums",
                     lauf.antworten[i] != null && "bg-chart-1/20 dark:bg-chart-1/20",
                     lauf.markiert[i] && "border-chart-4 dark:border-chart-4",
                     i === lauf.idx && "ring-2 ring-ring",
                   )}
                 >
                   {i + 1}
+                  {/* FB1: der dunkle Rand allein war kaum zu sehen. */}
+                  {lauf.markiert[i] && <Flag className="absolute -top-1.5 -right-1.5 size-3.5 fill-current text-foreground" aria-hidden />}
                 </Button>
               ))}
             </div>
@@ -523,6 +564,7 @@ function Fragekarte({
           frage,
           antwort: lauf.antworten[lauf.idx],
           gesperrt: false,
+          teilpunkte: true,
           bildtext,
           aufAntwort: (a: unknown) => aufAntwort(lauf.idx, a),
         })
@@ -563,7 +605,7 @@ function Auswertungsschirm({ a, ariaAltTexte, aufNeu, aufSelbst, aufBestaetigt }
 
         <Card className="px-5 py-4 text-[0.8125rem] text-muted-foreground">
           Benötigte Zeit: <b className="text-foreground">{uhrzeit(a.zeitSek)}</b> Minuten.
-          Fragen mit weniger als der Hälfte der Punkte liegen jetzt im Fehler-Deck.
+          Fragen mit weniger als der Hälfte der Punkte liegen jetzt im Fehler-Deck, Teilaufgaben einer Fallaufgabe nicht.
           {selbstOffen > 0 && (
             <b className="mt-1 block text-foreground" data-teil="offene-hinweis">
               {selbstOffen} offene {selbstOffen === 1 ? "Aufgabe wartet" : "Aufgaben warten"} auf deine Selbstbewertung —
@@ -632,7 +674,7 @@ function FragenUeberblick({ a, ariaAltTexte, aufSelbst, aufBestaetigt }: {
               <span>
               <Badge variant={(a.teil[i] ?? 0) >= 1 ? "secondary" : (a.teil[i] ?? 0) >= 0.5 ? "outline" : "destructive"}
                      className="mr-2 font-normal">
-                {abzeichen(f, a.teil[i] ?? 0, wartet(f, i, a.selbst, a.antworten))}
+                {abzeichen(f, a.teil[i] ?? 0, wartet(f, i, a.selbst, a.antworten), a.selbst[i] !== undefined || hatEtwasEingetragen(a.antworten[i]))}
               </Badge>
               Frage {i + 1} — {f.thema}
               </span>
@@ -686,7 +728,7 @@ function AuswertungsEingabe({ roh, antwort, ariaAltTexte, selbst, aufSelbst, auf
         antwort: offen
           ? { ...(antwort && typeof antwort === "object" ? antwort : { text: "" }), selbst: selbstFuerEingabe(selbst) }
           : antwort,
-        gesperrt: true, nurAnzeige: !offen && !offenNeu(roh, antwort), bildtext: bildBeschriftung(frage, ariaAltTexte),
+        gesperrt: true, teilpunkte: true, nurAnzeige: !offen && !offenNeu(roh, antwort), bildtext: bildBeschriftung(frage, ariaAltTexte),
         aufAntwort: offen
           ? (neu: unknown) => { const w = selbstAnteil(neu); if (w !== undefined) aufSelbst(w); }
           : bestaetigen ? aufBestaetigt : () => {},
@@ -696,11 +738,11 @@ function AuswertungsEingabe({ roh, antwort, ariaAltTexte, selbst, aufSelbst, auf
 }
 
 /** Das Abzeichen einer Frage in der Auswertung: ganz, teilweise, nicht oder (offen) noch zu bewerten bzw. zu bestaetigen. */
-function abzeichen(f: SimKarte, teil: number, wartend: boolean): string {
+function abzeichen(f: SimKarte, teil: number, wartend: boolean, gegeben: boolean): string {
   if (wartend) return bestaetigbar(f) ? "offen – bestätigen" : "offen – bewerten";
   if (teil >= 1) return "richtig";
   if (teil > 0) return "teilweise (" + Math.round(teil * 100) + " %)";
-  return "falsch";
+  return gegeben ? "falsch" : "nicht beantwortet";
 }
 
 function Kennzahl({ gross, klein, gut }: { gross: string; klein: string; gut?: boolean }) {

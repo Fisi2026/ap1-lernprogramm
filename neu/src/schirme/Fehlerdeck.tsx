@@ -62,7 +62,7 @@ export function Fehlerdeck({ lernstand, oeffneFrage }: { lernstand: StandHaken; 
       )}
       <Abschnitt titel="Jetzt fällig" eintraege={d.faellig} raus={d.raus} betont
                  oeffne={oeffneFrage} leerText={d.ausserhalb.length > 0
-                   ? "Nichts fällig, was beim Üben drankommt." : "Nichts fällig — alles liegt in der Zukunft."} />
+                   ? "Nichts fällig, was beim Üben drankommt." : naechsteText(d.spaeter)} />
       {d.ausserhalb.length > 0 && (
         /* Teilfilter-Audit 07.12.2026: faellig, aber beim Ueben nicht ziehbar (anderer Pruefungsteil,
            „Kann ich schon“, Klausurvorbereitung M09). Nicht verschweigen, aber auch nicht als „jetzt faellig“
@@ -75,6 +75,12 @@ export function Fehlerdeck({ lernstand, oeffneFrage }: { lernstand: StandHaken; 
       {d.verwaist.length > 0 && <Verwaist d={d} lernstand={lernstand} />}
     </div>
   );
+}
+
+/** Ohne faellige Karte: kommt heute noch eine, steht die Uhrzeit dabei. */
+function naechsteText(spaeter: readonly DeckEintrag[]): string {
+  const wann = spaeter.length ? wannWieder(Math.min(...spaeter.map((e) => e.faelligAb))) : "";
+  return wann.startsWith("heute") ? `Nichts fällig — die nächste Karte kommt ${wann} Uhr.` : "Nichts fällig — alles liegt in der Zukunft.";
 }
 
 /** WP V6: ein Satz, wie das Deck zurueckkommt (Quote aus `kern/ziehen.ts` `deckQuote`). */

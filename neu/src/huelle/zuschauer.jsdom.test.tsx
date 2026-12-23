@@ -116,7 +116,7 @@ describe("Laufende Durchgaenge melden sich im Kanal (echte App, echter Broadcast
     render(<App />);
     await nutzer.click(screen.getByRole("button", { name: "Prüfungssimulation" }));
     expect(await frage()).toBeNull();
-    const feld = screen.getByLabelText("Aufgaben insgesamt");
+    const feld = screen.getByLabelText("Fragen insgesamt");
     await nutzer.clear(feld);
     await nutzer.type(feld, "12");
     await nutzer.click(screen.getByRole("button", { name: "Prüfung starten" }));

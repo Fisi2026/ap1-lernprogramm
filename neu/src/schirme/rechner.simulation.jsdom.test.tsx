@@ -41,7 +41,7 @@ describe("Prüfungssimulation", () => {
     const nutzer = userEvent.setup({ delay: null });
     render(<App />);
     await nutzer.click(screen.getByRole("button", { name: "Prüfungssimulation" }));
-    const feld = screen.getByLabelText("Aufgaben insgesamt");
+    const feld = screen.getByLabelText("Fragen insgesamt");
     await nutzer.clear(feld);
     await nutzer.type(feld, "12");
     await nutzer.click(screen.getByRole("button", { name: "Prüfung starten" }));

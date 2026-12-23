@@ -138,7 +138,9 @@ export function Freitext({ frage, antwort, aufAntwort, gesperrt, nurAnzeige }: P
 
       {typeof frage.musterloesung === "string" && <Musterloesung text={frage.musterloesung} />}
 
-      <Selbsteinschaetzung stand={stand} vorschlag={VORSCHLAG[befund.stufe]} aufAntwort={aufAntwort} fest={nurAnzeige === true} />
+      <div data-teil="bewertung" tabIndex={-1}>
+        <Selbsteinschaetzung stand={stand} vorschlag={VORSCHLAG[befund.stufe]} aufAntwort={aufAntwort} fest={nurAnzeige === true} />
+      </div>
     </div>
   );
 }

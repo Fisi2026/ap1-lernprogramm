@@ -33,7 +33,7 @@ describe("Simulation: Bestaetigung neuer Typen nach der Abgabe", () => {
   it("Hinweis, Abzeichen „offen – bestätigen“, Abschluss hebt die Punkte; kein Deck vor dem Abschluss", async () => {
     const n = userEvent.setup({ delay: null });
     render(<Buehne pool={pool()} />);
-    const feld = screen.getByLabelText("Aufgaben insgesamt");
+    const feld = screen.getByLabelText("Fragen insgesamt");
     await n.clear(feld);
     await n.type(feld, "12");
     await n.click(screen.getByRole("button", { name: "Prüfung starten" }));

@@ -172,11 +172,11 @@ export function kalenderTage(von: number, bis: number): number {
   return tagNr(bis) - tagNr(von);
 }
 
-/** "jetzt", "heute", "morgen", "in 3 Tagen" — in Kalendertagen, nicht in 24-Stunden-Schritten (CR2, 23.12.2026). */
+/** "jetzt", "heute, 14:30" (FB1: am Morgen stand dort nur „heute“, faellig war nichts), "morgen", "in 3 Tagen" — in Kalendertagen, nicht in 24-Stunden-Schritten (CR2, 23.12.2026). */
 export function wannWieder(faelligAb: number, jetzt: number = Date.now()): string {
   if (faelligAb <= jetzt) return "jetzt";
   const tage = kalenderTage(jetzt, faelligAb);
-  if (tage === 0) return "heute";
+  if (tage === 0) return `heute, ${new Date(faelligAb).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}`;
   if (tage === 1) return "morgen";
   return `in ${tage} Tagen`;
 }

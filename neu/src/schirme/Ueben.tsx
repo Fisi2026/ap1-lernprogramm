@@ -12,7 +12,7 @@ import { istFehlerKarte } from "@/kern/fehlerdeck";
 import { uebenUndAuswahl, leerWegenTeil } from "@/kern/auswahl";
 import { zufallsaufgabe, verbucheZufall, ueberspringeZufall, type Zufallsaufgabe } from "@/kern/generator";
 import {
-  zieheFuerUeben, aktuellerEintrag, istLive, kannZurueck, amEnde, type UebenAktion, type UebenZustand,
+  zieheFuerUeben, aktuellerEintrag, istLive, kannZurueck, wartetAufBewertung, amEnde, type UebenAktion, type UebenZustand,
 } from "@/kern/uebenablauf";
 import { serienKandidaten, starteSerie } from "@/kern/serie";
 import { aehnlicheAufgabe } from "@/kern/uebungsrunde";
@@ -266,6 +266,12 @@ export function Unterleiste(p: { ablauf: UebenZustand; stand: Lernstand; schritt
   );
 }
 
+function zurBewertung() {
+  const el = document.querySelector<HTMLElement>('[data-teil="bewertung"]');
+  el?.scrollIntoView?.({ block: "start" });
+  el?.focus({ preventScroll: true });
+}
+
 /** Zurueck, Zaehler und der Weg vorwaerts. */
 export function Fussleiste({ ablauf, stand, schritt, naechste }: {
   ablauf: UebenZustand;
@@ -275,6 +281,20 @@ export function Fussleiste({ ablauf, stand, schritt, naechste }: {
 }) {
   /* A130 (E096 F2): nur Fehler-Karten zaehlen, Nachpruefungen nicht. */
   const imDeck = Object.values(stand.fehlerDeck).filter((e) => istFehlerKarte(e)).length;
+  /* FB1: Eine geschriebene Antwort zaehlt erst nach der Bewertung. Wer vorher weiterklickt, wird einmal gefragt – vorher ging sie
+     still verloren. Gemerkt ist die Stelle im Verlauf, damit die naechste Karte wieder fragt. */
+  const [gefragt, setGefragt] = useState("");
+  const wartet = wartetAufBewertung(ablauf);
+  const stelle = `${ablauf.idx}:${aktuellerEintrag(ablauf)?.id ?? ""}`;
+  if (wartet && gefragt === stelle) {
+    return (
+      <div role="alert" className="flex flex-wrap items-center gap-2 pt-3.5 text-[0.8125rem]">
+        <span className="min-w-0 grow basis-60">Diese Antwort ist noch nicht bewertet und zählt so nicht.</span>
+        <Button size="sm" onClick={() => { setGefragt(""); zurBewertung(); }}>Zur Bewertung</Button>
+        <Button size="sm" variant="outline" onClick={() => { setGefragt(""); naechste(); }}>Trotzdem weiter</Button>
+      </div>
+    );
+  }
   return (
     <div className="flex items-center justify-between gap-4 pt-3.5 text-[0.8125rem] text-muted-foreground">
       {/* ⛔⛔ GEFUNDEN AM 17.09.2026 IM RAUCHTEST (N20a): war die ERSTE Karte einer
@@ -301,7 +321,7 @@ export function Fussleiste({ ablauf, stand, schritt, naechste }: {
           ►► Maszgeblich ist, ob man AM ENDE steht — und das ist man bei einer
              Zufallsaufgabe immer. */}
       {amEnde(ablauf) ? (
-        <Button size="sm" onClick={naechste}>Nächste Frage →</Button>
+        <Button size="sm" onClick={wartet ? () => setGefragt(stelle) : naechste}>Nächste Frage →</Button>
       ) : (
         <Button variant="outline" size="sm"
                 onClick={() => schritt({ art: "zurAktuellen" })}>

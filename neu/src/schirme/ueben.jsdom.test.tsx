@@ -364,6 +364,9 @@ describe("Zufallsaufgaben auf dem Schirm", () => {
     const erste = screen.getByText(/^M\d\d-\d+$/).textContent;
     await nutzer.click(screen.getByRole("button", { name: "Aufgeben" }));
     await nutzer.click(screen.getByRole("button", { name: /Nächste Frage/ }));
+    /* FB1: Ist die gewuerfelte Frage offen (Freitext), fragt die App vor dem Weitergehen einmal nach. */
+    const trotzdem = screen.queryByRole("button", { name: "Trotzdem weiter" });
+    if (trotzdem) await nutzer.click(trotzdem);
     expect(screen.getByText("Zufallsaufgabe")).toBeTruthy();
     const zurueck = screen.getByRole("button", { name: "← Zurück" }) as HTMLButtonElement;
     expect(zurueck.disabled).toBe(false);

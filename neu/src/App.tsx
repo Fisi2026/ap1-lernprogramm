@@ -101,7 +101,7 @@ const SCHIRME: Record<Bereich, (k: SchirmKontext) => ReactNode> = {
   suche: ({ lernstand, geheZu }) => <Suche lernstand={lernstand} geheZu={geheZu} />,
   kurz: ({ route, geheZu }) => <Kurzseiten ziel={route.ziel ?? null} geheZu={geheZu} />,
   kurs: ({ route, geheZu }) => <Kurs ziel={route.ziel ?? null} geheZu={geheZu} />,
-  gen: ({ lernstand }) => <RechenGenerator lernstand={lernstand} />,
+  gen: ({ lernstand, geheZu }) => <RechenGenerator lernstand={lernstand} zurAuswahl={() => geheZu("start")} zuEinstellungen={() => geheZu("einst")} />,
   glossar: ({ lernstand }) => <Glossar lernstand={lernstand} />,
   gantt: ({ lernstand }) => <Gantt lernstand={lernstand} />,
   netzplan: ({ lernstand }) => <Netzplan lernstand={lernstand} />,

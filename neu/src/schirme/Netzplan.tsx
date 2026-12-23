@@ -28,6 +28,8 @@ import { useRollbar } from "@/lib/useRollbar";
 /* Masze des Knotens und der Luecken — hier, weil die Pfeile damit rechnen. */
 const BREIT = 180;
 const HOCH = 122;
+/* FB1: nach dem Pruefen steht unter jedem falschen Feld der richtige Wert – der Kasten waechst mit, sonst ragt er heraus. */
+const HOCH_GEPRUEFT = 158;
 const LUECKE_X = 56;
 const LUECKE_Y = 28;
 
@@ -39,7 +41,7 @@ const FELD =
 
 /* Linke obere Ecke eines Knotens aus Spalte bzw. Zeile. */
 const xVon = (spalte: number) => spalte * (BREIT + LUECKE_X);
-const yVon = (zeile: number) => zeile * (HOCH + LUECKE_Y);
+const yVon = (zeile: number, hoch: number) => zeile * (hoch + LUECKE_Y);
 
 export function Netzplan({ lernstand }: { lernstand: StandHaken }) {
   const [aufgabe, setAufgabe] = useState<NetzplanAufgabe>(() => neueAufgabe());
@@ -98,16 +100,17 @@ function Plan({
   const spalten = Math.max(...plaetze.map((p) => p.spalte)) + 1;
   const zeilen = Math.max(...plaetze.map((p) => p.zeile)) + 1;
   const breite = spalten * BREIT + (spalten - 1) * LUECKE_X;
-  const hoehe = zeilen * HOCH + (zeilen - 1) * LUECKE_Y;
+  const hoch = geprueft ? HOCH_GEPRUEFT : HOCH;
+  const hoehe = zeilen * hoch + (zeilen - 1) * LUECKE_Y;
 
   return (
     <Card ref={ref} {...attribute} className="overflow-x-auto px-5 py-5 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none focus-visible:ring-inset">
       <div className="relative" style={{ width: breite, height: hoehe }}>
         {/* Die Pfeile liegen HINTER den Knoten. */}
-        <Pfeile daten={daten} platzVon={platzVon} breite={breite} hoehe={hoehe} />
+        <Pfeile daten={daten} platzVon={platzVon} breite={breite} hoehe={hoehe} hoch={hoch} />
 
         {daten.vorgaenge.map((v) => (
-          <Knoten key={v.id} v={v} platz={platzVon.get(v.id)!}
+          <Knoten key={v.id} v={v} platz={platzVon.get(v.id)!} hoch={hoch}
                   kritisch={geprueft && daten.kritisch.indexOf(v.id) >= 0}
                   eingaben={eingaben} geprueft={geprueft} setze={setze} />
         ))}
@@ -125,12 +128,13 @@ function Plan({
 type Platz = ReturnType<typeof anordnung>[number];
 
 function Pfeile({
-  daten, platzVon, breite, hoehe,
+  daten, platzVon, breite, hoehe, hoch,
 }: {
   daten: NetzplanAufgabe["daten"];
   platzVon: Map<string, Platz>;
   breite: number;
   hoehe: number;
+  hoch: number;
 }) {
   return (
     <svg className="absolute inset-0" width={breite} height={hoehe} aria-hidden="true">
@@ -138,9 +142,9 @@ function Pfeile({
         const a = platzVon.get(k.von)!;
         const b = platzVon.get(k.nach)!;
         const x1 = xVon(a.spalte) + BREIT;
-        const y1 = yVon(a.zeile) + HOCH / 2;
+        const y1 = yVon(a.zeile, hoch) + hoch / 2;
         const x2 = xVon(b.spalte);
-        const y2 = yVon(b.zeile) + HOCH / 2;
+        const y2 = yVon(b.zeile, hoch) + hoch / 2;
         return (
           <g key={k.von + "-" + k.nach}>
             <line x1={x1} y1={y1} x2={x2} y2={y2}
@@ -155,10 +159,11 @@ function Pfeile({
 }
 
 function Knoten({
-  v, platz, kritisch, eingaben, geprueft, setze,
+  v, platz, hoch, kritisch, eingaben, geprueft, setze,
 }: {
   v: NetzplanVorgang;
   platz: Platz;
+  hoch: number;
   kritisch: boolean;
   eingaben: Eingaben;
   geprueft: boolean;
@@ -169,7 +174,7 @@ function Knoten({
       data-kritisch={kritisch ? "ja" : "nein"}
       className={cn("absolute rounded-lg border bg-card px-2 py-1.5",
         kritisch && "border-destructive")}
-      style={{ left: xVon(platz.spalte), top: yVon(platz.zeile), width: BREIT, height: HOCH }}
+      style={{ left: xVon(platz.spalte), top: yVon(platz.zeile, hoch), width: BREIT, height: hoch }}
     >
       <div className="mb-1 text-center text-[0.75rem] font-medium text-muted-foreground">
         {v.id}

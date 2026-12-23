@@ -32,10 +32,10 @@ export const TYP_HILFE: Readonly<Record<string, string>> = {
   /* G0 (16.12.2026, PLAN_IHK_TYPEN 5): die neuen Typen – nicht aus der alten App. */
   felder: "Fülle die leeren Felder der Tabelle aus. Textantworten bestätigst du nach dem Prüfen selbst.",
   rechenweg: "Schreibe deinen Rechenweg Zeile für Zeile auf, wie auf dem Papier. Die Reihenfolge der Zwischenschritte ist frei.",
-  netzplan: "Trage die fehlenden Werte in die Vorgangskästen ein und gib den kritischen Weg an.",
+  netzplan: "Trage die fehlenden Werte in die Vorgangskästen ein. Fragt die Aufgabe nach dem kritischen Weg, gibst du ihn darunter an.",
   code: "Schreibe oder korrigiere den Code im Feld. Tab rückt ein; mit Esc und dann Tab verlässt du das Feld.",
   struktogramm: "Baue das Struktogramm aus Anweisung, Verzweigung und Schleife auf.",
-  gantt: "Trage zu jedem Vorgang Vorgänger, Beginn und Ende ein. Die Balken zeichnen sich mit.",
+  gantt: "Trage zu jedem Vorgang die fehlenden Angaben ein, zum Beispiel Beginn und Ende. Die Balken zeichnen sich mit.",
   diagramm: "Lege die Elemente des Diagramms und ihre Verbindungen als Zeilen an. Die Zeichnung entsteht daraus.",
 };
 

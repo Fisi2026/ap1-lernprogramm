@@ -56,11 +56,12 @@ describe("Felder", () => {
     expect(screen.queryByRole("checkbox")).toBeNull();
     expect(screen.getByText("Lösung: 1,5 Std.")).toBeTruthy();
   });
-  it("Vorschlaege uebernehmen laesst eigene Entscheidungen stehen", async () => {
+  it("nichts erkannt, selbst angehakt: der Haken zaehlt, „Nichts davon“ faellt weg (FB1), der Abschluss ist frei", async () => {
     const n = userEvent.setup({ delay: null });
     render(<Stand gesperrt start={{ werte: { ...RICHTIG.werte, t: "druckt" } }} />);
     await n.click(screen.getByRole("checkbox"));
-    await n.click(screen.getByRole("button", { name: "Vorschläge übernehmen" }));
+    expect(screen.queryByRole("button", { name: /trifft (nichts )?zu|Vorschläge/ })).toBeNull();
+    expect(screen.getByRole<HTMLButtonElement>("button", { name: "Bewertung abschließen" }).disabled).toBe(false);
     expect(screen.getByRole("status").textContent).toBe("3 von 3 Punkten");
   });
   it("aufgegeben: Loesung ja, Haken und Punkte nein", () => {

@@ -19,7 +19,7 @@ navigation "Bereiche"
 main
   banner
     heading "Prüfungssimulation" [Ebene 1]
-  spinbutton "Aufgaben insgesamt"
+  spinbutton "Fragen insgesamt"
   button "Prüfung starten"
   list
     listitem

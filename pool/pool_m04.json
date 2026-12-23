@@ -2408,7 +2408,8 @@
         "prompt": "Prüfe zuerst, ob der TCP/IP-Stack des eigenen Rechners überhaupt antwortet (Loopback).",
         "akzeptiert": [
           "ping 127.0.0.1",
-          "ping localhost"
+          "ping localhost",
+          "ping ::1"
         ]
       },
       {
@@ -2426,7 +2427,8 @@
       {
         "prompt": "Zeige den Weg der Pakete zum Ziel 8.8.8.8, um die Stelle des Abbruchs zu finden.",
         "akzeptiert": [
-          "tracert 8.8.8.8"
+          "tracert 8.8.8.8",
+          "tracert -d 8.8.8.8"
         ]
       }
     ],

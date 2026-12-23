@@ -52,7 +52,7 @@ export function Fehlersuche({ frage, antwort, aufAntwort, gesperrt }: EingabePro
 }
 
 /* ----------------------------------------------------------------------- mtf */
-export function Mtf({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"mtf">) {
+export function Mtf({ frage, antwort, aufAntwort, gesperrt, teilpunkte }: EingabeProps<"mtf">) {
   const aussagen = (Array.isArray(frage.aussagen) ? frage.aussagen : []) as Array<{ text: string; wahr?: boolean }>;
   const stand: Array<boolean | null> = listeVon(antwort, oderNull(istWahrheit)) ?? aussagen.map(() => null);
 
@@ -66,7 +66,7 @@ export function Mtf({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"mtf"
 
   return (
     <div className="flex flex-col gap-2">
-      <FieldDescription>Wahr oder falsch? Nur alles richtig zählt.</FieldDescription>
+      <FieldDescription>Wahr oder falsch? {teilpunkte ? "Jede richtige Antwort gibt Teilpunkte." : "Nur alles richtig zählt."}</FieldDescription>
       {anzeige.map(({ wert: a, index: i }, k) => (
         <div key={i} data-urteil={gesperrt ? (stand[i] === a.wahr ? "richtig" : "falsch") : undefined}
              className={cn("flex flex-wrap items-start gap-x-3 gap-y-2 rounded-lg border px-4 py-3",
@@ -105,7 +105,7 @@ interface Schritt {
   loesungIndex: number;
 }
 
-export function Szenario2({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"szenario2">) {
+export function Szenario2({ frage, antwort, aufAntwort, gesperrt, teilpunkte }: EingabeProps<"szenario2">) {
   const basis = useId();
   const s1 = frage.schritt1 as Schritt | undefined;
   const s2 = frage.schritt2 as Schritt | undefined;
@@ -143,7 +143,7 @@ export function Szenario2({ frage, antwort, aufAntwort, gesperrt }: EingabeProps
       {block("s2", s2, "Schritt 2")}
       {/* ⚠️ gradeSzenario2 wertet nur als richtig, wenn BEIDE Schritte stimmen.
           Das gehoert auf den Schirm, sonst raet man beim zweiten Schritt. */}
-      <FieldDescription>Beide Schritte müssen stimmen.</FieldDescription>
+      <FieldDescription>{teilpunkte ? "Jeder richtige Schritt gibt Teilpunkte." : "Beide Schritte müssen stimmen."}</FieldDescription>
     </div>
   );
 }

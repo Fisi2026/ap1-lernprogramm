@@ -22,6 +22,8 @@ interface Punkt {
   /** 0 = oberste Ebene. */
   ebene: number;
   teile: Fliess[];
+  /** FB1: nur in gemischten Listen (Striche unter Nummern oder umgekehrt) – die eigene Nummer, `null` = Strich. */
+  nummer?: number | null;
 }
 
 export type KBlock =
@@ -172,7 +174,7 @@ function leseListe(zeilen: readonly string[], start0: number): Lauf {
   if (!istPunkt && !NUMMER.test(z)) return null;
   const muster = istPunkt ? PUNKT : NUMMER;
   const wurzel = einzug(z);
-  const punkte: { ebene: number; zeilen: string[] }[] = [];   // erst sammeln: Fett darf ueber die Zeile gehen (CR2)
+  const punkte: { ebene: number; nummer: number | null; zeilen: string[] }[] = [];   // erst sammeln: Fett darf ueber die Zeile gehen (CR2)
   const start = istPunkt ? 1 : Number(/^\s*(\d+)\./.exec(z)![1]);
   let i = start0;
   while (i < zeilen.length) {
@@ -184,7 +186,8 @@ function leseListe(zeilen: readonly string[], start0: number): Lauf {
     }
     if (PUNKT.test(x) || NUMMER.test(x)) {
       const e = Math.max(0, Math.round((einzug(x) - wurzel) / 2));
-      punkte.push({ ebene: e, zeilen: [x.replace(/^\s*(?:[-*]|\d+\.)\s+/, "")] });
+      const nummer = /^\s*(\d+)\./.exec(x)?.[1];
+      punkte.push({ ebene: e, nummer: nummer === undefined ? null : Number(nummer), zeilen: [x.replace(/^\s*(?:[-*]|\d+\.)\s+/, "")] });
       i++; continue;
     }
     // eingerueckte Fortsetzungszeile gehoert zum letzten Punkt
@@ -194,7 +197,12 @@ function leseListe(zeilen: readonly string[], start0: number): Lauf {
     }
     break;
   }
-  return { block: { art: "liste", geordnet: !istPunkt, start, punkte: punkte.map((p) => ({ ebene: p.ebene, teile: fliess(verbinde(p.zeilen)) })) }, weiter: i };
+  const gemischt = punkte.some((p) => (p.nummer === null) !== istPunkt);
+  return { block: { art: "liste", geordnet: !istPunkt, start, punkte: punkte.map((p) => {
+    const punkt: Punkt = { ebene: p.ebene, teile: fliess(verbinde(p.zeilen)) };
+    if (gemischt) punkt.nummer = p.nummer;
+    return punkt;
+  }) }, weiter: i };
 }
 
 /* Absatz: aufeinanderfolgende Textzeilen, die kein anderer Block eroeffnet.

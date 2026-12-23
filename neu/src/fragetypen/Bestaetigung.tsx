@@ -34,11 +34,14 @@ export function Bestaetigung({ urteile, texte, maximum, antwort, aufAntwort, auf
   /* Was der Lerner schon selbst entschieden hat, bleibt. */
   const vorschlaege = () => setze(Object.fromEntries(urteile.flatMap((u) => (u.sicher || Object.hasOwn(bestaetigt, u.id) ? [] : [[u.id, u.vorschlag]]))));
 
+  const punkte = erreicht(urteile, bestaetigt, maximum, hoechstens);
+  /* FB1: „Nennen Sie zwei“ ist mit zwei Treffern voll – weitere Loesungen sind dann nicht falsch, sondern auch moeglich. */
+  const voll = hoechstens !== undefined && punkte >= maximum - 1e-9;
   return (
-    <section aria-label="Bewertung" className="flex flex-col gap-3 rounded-md border border-input px-4 py-3 text-[0.8125rem]">
+    <section aria-label="Bewertung" data-teil="bewertung" tabIndex={-1} className="flex flex-col gap-3 rounded-md border border-input px-4 py-3 text-[0.8125rem]">
       <output className="block font-medium">
         {aufgegeben ? "Aufgegeben – zählt als nicht gelöst."
-                    : `${punkteText(erreicht(urteile, bestaetigt, maximum, hoechstens))} von ${punkteText(maximum)} Punkten`}
+                    : `${punkteText(punkte)} von ${punkteText(maximum)} Punkten`}
       </output>
       {offen && (
         <p className="text-muted-foreground">
@@ -50,21 +53,44 @@ export function Bestaetigung({ urteile, texte, maximum, antwort, aufAntwort, auf
       {unfertig && nurAnzeige && <p className="text-muted-foreground">Die Bewertung wurde nicht abgeschlossen.</p>}
       <ul className="flex flex-col gap-2">
         {urteile.map((u) => (
-          <Element key={u.id} u={u} text={texte.get(u.id)} an={zaehlt(u, bestaetigt)} offen={offen} aufgegeben={aufgegeben} unfertig={unfertig}
+          <Element key={u.id} u={u} text={texte.get(u.id)} an={zaehlt(u, bestaetigt)} offen={offen} aufgegeben={aufgegeben} unfertig={unfertig} voll={voll}
                    aufHaken={(an) => setze({ [u.id]: an })} />
         ))}
       </ul>
       {offen && (
-        <div className="flex flex-wrap gap-2">
-          <Button type="button" variant="secondary" onClick={vorschlaege}>Vorschläge übernehmen</Button>
-          {/* Erst nach einer Entscheidung – sonst waere ein Fehlklick eine Null-Punkte-Antwort. */}
-          <Button type="button" disabled={Object.keys(bestaetigt).length === 0} onClick={() => aufAntwort({ ...antwort, fertig: true })}>
-            Bewertung abschließen
-          </Button>
-        </div>
+        <Abschluss urteile={urteile} bestaetigt={bestaetigt} vorschlaege={vorschlaege} abschliessen={() => aufAntwort({ ...antwort, fertig: true })} />
       )}
     </section>
   );
+}
+
+/** Vorschlaege uebernehmen und abschliessen. FB1: Ohne erkannten Treffer blieb der Abschluss grau, und nichts sagte, warum. */
+function Abschluss({ urteile, bestaetigt, vorschlaege, abschliessen }: {
+  urteile: readonly ElementUrteil[]; bestaetigt: NeuAntwort["bestaetigt"]; vorschlaege: () => void; abschliessen: () => void;
+}) {
+  const nichtsErkannt = urteile.every((u) => u.sicher || !u.vorschlag);
+  const keinsText = urteile.some((u) => u.sicher && zaehlt(u, bestaetigt)) ? "Sonst trifft nichts zu" : "Nichts davon trifft zu";
+  const text = nichtsErkannt ? keinsText : "Vorschläge übernehmen";
+  const entschieden = Object.keys(bestaetigt).length > 0;
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      {!(nichtsErkannt && entschieden) && <Button type="button" variant="secondary" onClick={vorschlaege}>{text}</Button>}
+      {/* Erst nach einer Entscheidung – sonst waere ein Fehlklick eine Null-Punkte-Antwort. */}
+      <Button type="button" disabled={!entschieden} onClick={abschliessen}>Bewertung abschließen</Button>
+      {!entschieden && (
+        <p className="basis-full text-muted-foreground">
+          {`Abschließen kannst du, sobald du etwas angehakt oder „${text}“ gewählt hast.`}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** Zeichen und Wort zu einem Element, das nicht mehr angehakt werden kann. */
+function ergebnisText(an: boolean, wartet: boolean, voll: boolean): [string, string] {
+  if (an) return ["✓", "richtig"];
+  if (wartet) return ["✗", "nicht bestätigt"];
+  return voll ? ["○", "auch möglich"] : ["✗", "nicht richtig"];
 }
 
 /** Die Bestaetigung der Typen aus `kern/neutypen/` („neu“ wie in `neuUrteile`): Urteile und Hoechstpunktzahl rechnet sein Bewerter. */
@@ -76,7 +102,7 @@ export function NeuBestaetigung({ frage, antwort, aufAntwort, aufgegeben, nurAnz
   );
 }
 
-function Element({ u, text, an, offen, aufgegeben, unfertig, aufHaken }: {
+function Element({ u, text, an, offen, aufgegeben, unfertig, voll, aufHaken }: {
   u: ElementUrteil;
   text: ElementText | undefined;
   an: boolean;
@@ -84,12 +110,14 @@ function Element({ u, text, an, offen, aufgegeben, unfertig, aufHaken }: {
   aufgegeben: boolean;
   /** Die Bestaetigung fehlt noch: ein unsicheres Element ist dann weder richtig noch falsch. */
   unfertig: boolean;
+  /** Die Hoechstzahl der Nennungen ist schon erreicht. */
+  voll: boolean;
   aufHaken: (an: boolean) => void;
 }) {
   const id = useId();
   const name = text?.name ?? u.id;
   const punkte = `(${punkteText(u.punkte)} P.)`;
-  const ergebnis = an ? "richtig" : unfertig && !u.sicher ? "nicht bestätigt" : "nicht richtig";
+  const [zeichen, ergebnis] = ergebnisText(an, unfertig && !u.sicher, voll);
   return (
     <li className="flex flex-col gap-0.5">
       {offen && !u.sicher ? (
@@ -100,7 +128,7 @@ function Element({ u, text, an, offen, aufgegeben, unfertig, aufHaken }: {
           </Label>
         </div>
       ) : (
-        <span>{aufgegeben ? `${name} ${punkte}` : `${an ? "✓" : "✗"} ${name} ${punkte} – ${ergebnis}`}</span>
+        <span>{aufgegeben ? `${name} ${punkte}` : `${zeichen} ${name} ${punkte} – ${ergebnis}`}</span>
       )}
       {u.grund && <span className="text-muted-foreground">{u.grund}</span>}
       {text && <span className="text-muted-foreground">{`Lösung: ${text.loesung}`}</span>}

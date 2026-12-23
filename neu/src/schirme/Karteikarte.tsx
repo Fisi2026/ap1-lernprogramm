@@ -4,7 +4,7 @@
    N38 Q2 (30.09.2026): der ABLAUF (wann gebucht wird, genau einmal) steht als reiner Reducer in
    `kern/kartenablauf.ts` (DOM-frei getestet); die Teile der Karte sind Unterkomponenten. Die
    Gruende der Regeln stehen dort, die Fehler, die sie beheben, hier am Zeichnen. */
-import { createElement, useMemo, useState, type ReactNode } from "react";
+import { createElement, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -404,6 +404,9 @@ function OhneEingabe({ typ }: { typ: string }) {
 }
 
 function Urteilszeile({ automatisch, richtig }: { automatisch: boolean; richtig: boolean }) {
+  /* FB1: Bei langen Eingaben schob die Loesung das Urteil aus dem Bild. `nearest` rollt nur, wenn es nicht zu sehen ist. */
+  const zeile = useRef<HTMLDivElement>(null);
+  useEffect(() => { zeile.current?.scrollIntoView?.({ block: "nearest" }); }, []);
   if (!automatisch) {
     /* ⛔ freitext und erklaeren haben in TYP keinen Bewerter. Hier so zu tun,
        als sei etwas gewertet worden, waere gelogen. */
@@ -418,7 +421,7 @@ function Urteilszeile({ automatisch, richtig }: { automatisch: boolean; richtig:
   /* N25 P4: shadcn `Alert` – das Urteil ist die EINE Stelle der Karte mit
      role="alert" (Nutzer-Entscheid 21.09.2026): es wird nach dem Pruefen vorgelesen. */
   return (
-    <Alert variant={richtig ? "default" : "destructive"}
+    <Alert ref={zeile} variant={richtig ? "default" : "destructive"}
            className={cn("px-4 py-3", richtig ? "border-chart-1/40" : "border-destructive/50")}>
       <AlertTitle className="text-[0.9375rem]">{richtig ? "Richtig." : "Nicht richtig."}</AlertTitle>
     </Alert>

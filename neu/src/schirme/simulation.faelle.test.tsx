@@ -24,7 +24,7 @@ const hat = (e: Element, k: string) => e.classList.contains(k);
 const nav = () => screen.getAllByRole("button", { name: /^Frage \d+$/ });
 const frageZeile = () => screen.getByText(/^Frage \d+ \/ \d+$/).textContent;
 async function starte(n: ReturnType<typeof nutzer>, anzahl = "12") {
-  const feld = screen.getByLabelText("Aufgaben insgesamt");
+  const feld = screen.getByLabelText("Fragen insgesamt");
   await n.clear(feld);
   await n.type(feld, anzahl);
   await n.click(screen.getByRole("button", { name: "Prüfung starten" }));
@@ -198,12 +198,12 @@ describe("Auswertung (nichts beantwortet)", () => {
     }
   });
 
-  it("Ueberblick: jede Frage 'falsch' mit Nummer und Thema", async () => {
+  it("Ueberblick: jede Frage 'nicht beantwortet' (FB1, vorher 'falsch') mit Nummer und Thema", async () => {
     const { anzahl } = await gebeAb();
     const punkte = [...document.querySelectorAll('[data-slot="accordion-trigger"]')] as HTMLElement[];
     expect(punkte).toHaveLength(anzahl);
     punkte.forEach((p, i) => {
-      expect(p.textContent).toMatch(new RegExp(`^(falsch|offen – bewerten)Frage ${i + 1} — `));
+      expect(p.textContent).toMatch(new RegExp(`^(nicht beantwortet|offen – bewerten)Frage ${i + 1} — `));
       expect(p.querySelector('[data-slot="badge"]')!.getAttribute("data-variant")).toBe("destructive");
     });
   });

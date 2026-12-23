@@ -27,12 +27,21 @@ export interface EingabeProps<T extends Fragetyp = Fragetyp> {
   /** Die Bestaetigung nur zeigen, ohne Haken und Knopf (Nutzer-Entscheid 16.12.2026 „Ja, nur Anzeige“): Karte aus dem
       Verlauf, und in der Simulation, wenn nichts (mehr) zu bestaetigen ist. */
   nurAnzeige?: boolean;
+  /** FB1: in der Pruefung zaehlt jeder richtige Teil (`teilPunkte`), beim Ueben nur alles richtig. */
+  teilpunkte?: boolean;
   /** N24: die Beschriftung der Zeichnung (`kern/schalter.ts` bildBeschriftung) —
       nur für Typen, deren Zeichnung die Eingabe IST (hotspot). */
   bildtext?: string;
 }
 
 export type Eingabe<T extends Fragetyp = Fragetyp> = ComponentType<EingabeProps<T>>;
+
+/** FB1: Steht irgendwo etwas? Fuer „nicht beantwortet“ in der Auswertung zaehlt auch eine halb ausgefuellte Aufgabe als Antwort. */
+export function hatEtwasEingetragen(antwort: unknown): boolean {
+  if (typeof antwort === "string") return antwort.trim() !== "";
+  if (typeof antwort === "object" && antwort !== null) return Object.values(antwort).some(hatEtwasEingetragen);
+  return antwort !== undefined && antwort !== null;
+}
 
 /** Wird eine Antwort als "abgegeben" gewertet? Ein leeres Feld ist keine Antwort.
     ⚠️ Bewusst ohne den Fragetyp: die Frage "ist ueberhaupt etwas eingetragen" laesst
