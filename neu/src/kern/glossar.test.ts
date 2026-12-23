@@ -37,6 +37,16 @@ describe("Welcher Begriff aus einer Frage entsteht", () => {
     expect(begriffAus(frage({ frage: "Erkläre Hashwert" }))).toBe("Hashwert");
   });
 
+  /* KX7 (23.12.2026): Seit Z318 haengt manche Frage einen Auftrag an („Nenne auch …“); er gehoert nicht zum Begriff. */
+  it("liest bei „Erkläre den Begriff: …“ nur bis zum ersten Satzende", () => {
+    expect(begriffAus(frage({ frage: "Erkläre den Begriff: Direktvertrieb. Nenne auch ein Beispiel." }))).toBe("Direktvertrieb");
+    expect(begriffAus(frage({ frage: "Erkläre den Begriff: Zugriff nach Art. 32 DSGVO." }))).toBe("Zugriff nach Art. 32 DSGVO");
+    /* Ohne „den Begriff:“ ist der erste Satz kein Begriff, der zweite entscheidet weiter mit. */
+    expect(begriffAus(frage({ frage: "Ein Kunde ruft an. Erkläre ihm in eigenen Worten, wie eine Datensicherung läuft." }))).toBeNull();
+  });
+  it.each(["Direktvertrieb", "Domäne (im Kontext von Windows und Active Directory)", "Zwei-Faktor-Authentifizierung (2FA)"])(
+    "„%s“ steht im Lexikon", (term) => { expect(ALLE.some((b) => b.term === term)).toBe(true); });
+
   it("nimmt nur erklaeren-Fragen MIT Musterloesung", () => {
     expect(begriffAus(frage({ typ: "mc", frage: "Erkläre X" }))).toBeNull();
     expect(begriffAus(frage({ frage: "Erkläre X", musterloesung: undefined }))).toBeNull();

@@ -149,6 +149,26 @@ describe("code: Beispielfragen", () => {
   });
 });
 
+/* KX7 (Fund Z012, M04-807/808): eine richtige Zeile an der falschen Stelle ist nicht sicher – der Ablauf ist ein anderer. */
+describe("code: Stelle der ergaenzten Zeile", () => {
+  const ablauf = { typ: "code", sprache: "pseudocode",
+    vorgabe: "v = 0\nwhile v < 3\n  read p\n  if p == g then\n    ok = true\n  end if\nend while",
+    musterloesung: "v = 0\nwhile v < 3\n  read p\n  v = v + 1\n  if p == g then\n    ok = true\n  end if\nend while",
+    zeilen: [{ id: "z", soll: ["v = v + 1", "v++"], punkte: 2 }] };
+  const mit = (zeile: string, nach: string) => ablauf.vorgabe.replace(nach, nach + "\n" + zeile);
+  const urteil = (werte: string) => neuUrteile(ablauf, { werte })[0]!;
+  it.each(["v = v + 1", "v++"])("„%s“ an der Stelle der Musterloesung: sicher", (z) => {
+    expect(urteil(mit(z, "read p"))).toMatchObject({ vorschlag: true, sicher: true });
+  });
+  it.each([["v = v + 1", "ok = true"], ["v++", "ok = true"], ["v = v + 1", "end if"], ["v = v + 1", "end while"]])(
+    "„%s“ hinter „%s“: erkannt, aber unsicher und mit Hinweis auf die Reihenfolge", (z, nach) => {
+      expect(urteil(mit(z, nach))).toMatchObject({ vorschlag: true, sicher: false, grund: expect.stringContaining("Stelle") });
+    });
+  it("eine Zeile zu viel nennt weiter die Menge als Grund", () => {
+    expect(urteil(mit("v = v + 1\nprint v", "read p")).grund).toContain("mehr oder weniger");
+  });
+});
+
 /* Funde der Gegenpruefung: ein Treffer darf nur sicher sein, wenn auch der Rest der Antwort passt. */
 describe("code: kein sicherer Treffer, wenn die Antwort anderes enthaelt", () => {
   const [, zaehlen, schleife] = beispiele as unknown as Array<Record<string, unknown> & { vorgabe: string; musterloesung: string }>;

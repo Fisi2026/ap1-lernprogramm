@@ -23,8 +23,11 @@ function elemente(frage: NeuFrage): Array<{ id: string; punkte: number; e: Eleme
   return roh(frage).flatMap((e) => (istText(e.id) ? [{ id: e.id, punkte: istZahl(e.punkte) ? e.punkte : 0, e }] : []));
 }
 
-/** `trifft` je Element; `passt` danach: steht in der Antwort nichts, was die Treffer in Frage stellt? */
-interface Sucher { trifft(e: Element): boolean; passt(): boolean }
+/** `trifft` je Element; `zweifel` danach: was in der Antwort die Treffer in Frage stellt, "" = nichts. */
+interface Sucher { trifft(e: Element): boolean; zweifel(): string }
+
+const UNKLAR = "Erkannt, aber deine Antwort enthält mehr oder weniger als erwartet – prüfe sie als Ganzes.";
+const ANDERE_STELLE = "Erkannt, aber eine Zeile steht an einer anderen Stelle als in der Musterlösung – prüfe den Ablauf.";
 
 /** Steht `a` in dieser Reihenfolge in `b` (mit Luecken)? */
 function teilfolge(a: readonly string[], b: readonly string[]): boolean {
@@ -46,7 +49,8 @@ function sqlSucher(frage: NeuFrage, text: string): Sucher {
       if (i >= 0) frei.splice(i, 1);
       return i >= 0;
     },
-    passt: () => klauseln.every((k) => anzahl(klauseln, k) <= anzahl(erlaubt, k)) && teilfolge(klauseln, zerlegeSql(muster(frage)).map((a) => a.klausel)),
+    zweifel: () => (klauseln.every((k) => anzahl(klauseln, k) <= anzahl(erlaubt, k)) &&
+      teilfolge(klauseln, zerlegeSql(muster(frage)).map((a) => a.klausel)) ? "" : UNKLAR),
   };
 }
 
@@ -62,21 +66,30 @@ function ohne(a: readonly string[], b: readonly string[]): string[] {
 }
 
 /** Punkte bringen nur Zeilen, die ueber die Vorgabe HINAUS dastehen. Die Antwort passt, wenn die richtigen Zeilen der
-    Vorgabe noch da sind und nichts dasteht, was weder die Musterloesung kennt noch ein Element getroffen hat. */
+    Vorgabe noch da sind, nichts dasteht, was weder die Musterloesung kennt noch ein Element getroffen hat, und die Zeilen
+    in der Folge der Musterloesung stehen (KX7: der Zaehler im falschen Block ist ein anderer Ablauf). */
 function zeilenSucher(frage: NeuFrage, text: string): Sucher {
   const antwort = zeilenweise(text), vorgabe = zeilenweise(frage.vorgabe), muster = zeilenweise(frage.musterloesung);
   const behalten = ohne(vorgabe, ohne(vorgabe, muster));
   const frei = ohne(antwort, vorgabe);
   const getroffen: string[] = [];
+  const alsMuster = new Map<string, string>();   /* getroffene Schreibweise → dieselbe Zeile in der Musterloesung */
   return {
     trifft(e) {
       const soll = texteAus(e.soll).map(codeZeile);
       const i = frei.findIndex((z) => soll.includes(z));
-      if (i >= 0) getroffen.push(...frei.splice(i, 1));
+      for (const z of i >= 0 ? frei.splice(i, 1) : []) {
+        getroffen.push(z);
+        alsMuster.set(z, muster.find((m) => soll.includes(m)) ?? z);
+      }
       return i >= 0;
     },
-    passt: () => ohne(behalten, antwort).length === 0 && antwort.length <= muster.length &&
-      antwort.every((z) => anzahl(antwort, z) <= Math.max(anzahl(muster, z), anzahl(getroffen, z))),
+    zweifel() {
+      const vollstaendig = ohne(behalten, antwort).length === 0 && antwort.length <= muster.length &&
+        antwort.every((z) => anzahl(antwort, z) <= Math.max(anzahl(muster, z), anzahl(getroffen, z)));
+      if (!vollstaendig) return UNKLAR;
+      return teilfolge(antwort.map((z) => alsMuster.get(z) ?? z), muster) ? "" : ANDERE_STELLE;
+    },
   };
 }
 
@@ -85,18 +98,16 @@ function unbearbeitet(frage: NeuFrage, text: string): boolean {
   return !istSql(frage) && zeilenweise(text).join("\n") === zeilenweise(frage.vorgabe).join("\n");
 }
 
-const UNKLAR = "Erkannt, aber deine Antwort enthält mehr oder weniger als erwartet – prüfe sie als Ganzes.";
-
 function bewerte(frage: NeuFrage, werte: unknown): ElementUrteil[] {
   const text = istText(werte) ? werte : "";
   const leer = unbearbeitet(frage, text);
   const sucher = istSql(frage) ? sqlSucher(frage, text) : zeilenSucher(frage, text);
   const treffer = elemente(frage).map(({ id, punkte, e }) => ({ id, punkte, vorschlag: !leer && sucher.trifft(e) }));
   /* Erst jetzt: welche Zeilen getroffen wurden, steht nach allen Elementen fest. */
-  const passt = sucher.passt();
+  const zweifel = sucher.zweifel();
   return treffer.map(({ id, punkte, vorschlag }) => {
-    const urteil: ElementUrteil = { id, punkte, vorschlag, sicher: leer || (vorschlag && passt) };
-    if (vorschlag && !passt) urteil.grund = UNKLAR;
+    const urteil: ElementUrteil = { id, punkte, vorschlag, sicher: leer || (vorschlag && !zweifel) };
+    if (vorschlag && zweifel) urteil.grund = zweifel;
     return urteil;
   });
 }
