@@ -12,20 +12,7 @@
       Tests weiter synchron zeichnen (wie `ladePool()`). Ist ein Schirm geladen,
       zeichnet `faul()` ihn DIREKT, ohne Suspense-Runde.
    ============================================================================ */
-import { createElement, lazy, type ComponentType, type ReactElement } from "react";
-
-const laeufe: (() => Promise<unknown>)[] = [];
-
-function faul<P extends object>(laden: () => Promise<ComponentType<P>>): (props: P) => ReactElement {
-  let fertig: ComponentType<P> | null = null;
-  const hole = (): Promise<ComponentType<P>> => laden().then((k) => (fertig = k));
-  laeufe.push(hole);
-  const Faul = lazy(() => hole().then((k) => ({ default: k })));
-  return function Geladen(props: P): ReactElement {
-    const K = fertig ?? Faul;
-    return createElement(K, props);
-  };
-}
+import { faul, ladeAlle } from "./faul";
 
 export const Simulation = faul(() => import("@/schirme/Simulation").then((m) => m.Simulation));
 export const Gantt = faul(() => import("@/schirme/Gantt").then((m) => m.Gantt));
@@ -36,7 +23,6 @@ export const Meldungsliste = faul(() => import("@/schirme/Meldungsliste").then((
 export const Spickzettel = faul(() => import("@/schirme/Spickzettel").then((m) => m.Spickzettel));
 /* A67: der Kurs-Chunk traegt `tabellen/kurs.ts` (0,5 MB) – nur hier, nie im Start-Buendel. */
 export const Kurs = faul(() => import("@/schirme/Kurs").then((m) => m.Kurs));
-export const KursAbschnitte = faul(() => import("@/schirme/KursAbschnitte").then((m) => m.KursAbschnitte));
 export const Glossar = faul(() => import("@/schirme/Glossar").then((m) => m.Glossar));
 
 /* SN1: liest den Kurs mit. */
@@ -47,5 +33,5 @@ export const Fehlerdeck = faul(() => import("@/schirme/Fehlerdeck").then((m) => 
 
 /** Laedt alle faulen Schirme (Pruefstand). */
 export function ladeFauleSchirme(): Promise<unknown[]> {
-  return Promise.all(laeufe.map((l) => l()));
+  return ladeAlle();
 }

@@ -23,6 +23,8 @@ main
   button "Zum gezielten Wiederholen markieren"
   button "Eigene Notiz"
   button "⚑ Frage melden"
+  button "Tipp zeigen"
+  status
   textbox "Deine Antwort"
   button "Antwort prüfen" [gesperrt]
   button "Aufgeben"

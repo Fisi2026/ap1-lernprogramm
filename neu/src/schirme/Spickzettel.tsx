@@ -99,6 +99,21 @@ function Bloecke({ liste }: { liste: Block[] }) {
   );
 }
 
+function Suchfeld({ wert, setze }: { wert: string; setze: (wert: string) => void }) {
+  return (
+    <InputGroup className="h-9 bg-card">
+      <InputGroupAddon><SearchIcon aria-hidden="true" /></InputGroupAddon>
+      <InputGroupInput
+        type="search"
+        value={wert}
+        onChange={(e) => setze(e.target.value)}
+        aria-label="Im Spickzettel suchen"
+        placeholder="Suchen — Formel, Begriff, Modul …"
+      />
+    </InputGroup>
+  );
+}
+
 /** `ziel` (SN1, Adresse `#spickzettel=<Titel>`): dieser Abschnitt ist offen, im Bild und hat den Fokus. */
 export function Spickzettel({ ziel = null }: { ziel?: string | null }) {
   const alle = useMemo(() => sektionen(), []);
@@ -123,16 +138,7 @@ export function Spickzettel({ ziel = null }: { ziel?: string | null }) {
 
   return (
     <div className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-3 px-6 pt-3.5 pb-6">
-      <InputGroup className="h-9 bg-card">
-        <InputGroupAddon><SearchIcon aria-hidden="true" /></InputGroupAddon>
-        <InputGroupInput
-          type="search"
-          value={suche}
-          onChange={(e) => sucheAendern(e.target.value)}
-          aria-label="Im Spickzettel suchen"
-          placeholder="Suchen — Formel, Begriff, Modul …"
-        />
-      </InputGroup>
+      <Suchfeld wert={suche} setze={sucheAendern} />
 
       <div className="min-h-0 overflow-y-auto">
         {ziel !== null && !zielDa && (

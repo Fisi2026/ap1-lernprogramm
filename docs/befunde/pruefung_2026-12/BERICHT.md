@@ -1,6 +1,6 @@
-# Zwischenbericht der großen Prüfung (Stand nach KX1, 22.12.2026)
+# Zwischenbericht der großen Prüfung (Stand nach BR9, 23.12.2026)
 
-198 von 281 Paketen fertig. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. Der volle Prüflauf (`check.sh`) ist grün, `v2/` neu gebaut (`funde/KX1.md`).
+236 von 281 Paketen fertig. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. Der volle Prüflauf (`check.sh`) ist grün, `v2/` neu gebaut (`funde/BR9.md`).
 
 | Thema | Geprüft | Geändert |
 |---|---|---|
@@ -36,8 +36,8 @@ Eine Zeile je Änderung steht in `aenderungen.txt`, der Mangel je Frage in `fund
 - **Maßstab fehlte in der Frage:** M01-965 (5 % Abweichung standen nur in der Lösung).
 - **Richtige Antworten abgelehnt:** M01-774, M01-955, M01-965, M02-207, M02-535, M03-743, M06-017, M06-998, M07-760 (352 von 585 richtig gerundeten Eingaben).
 - **Rechnungen:** In den Paketen F009–F048 stimmten alle Ergebnisse bis auf eine Prozentangabe (M03-119).
-- **Bewertung offener Antworten:** zu Unrecht abgelehnt 5 statt 41 von 120. Falsche Aussagen mit den richtigen Fachwörtern erkennt die App weiter nicht besser (23 von 94).
-- **Bewertung auf neuen Fragen (BW1):** Der Gewinn oben gilt nur für die 40 ergänzten Fragen. Auf 40 anderen ist die App weiter in 36 % der Fälle zu streng und erkennt 40 % der falschen Aussagen an. Von elf Verfahren half ohne Netz keines deutlich; eine KI lag im Test bei 0 bis 2 % (BR5).
+- **Bewertung offener Antworten (80 Testfragen):** zu streng 25 statt 85 von 241. Falsche Aussagen mit den richtigen Fachwörtern kommen weiter oft durch (47 statt 53 von 169). Alles auf einer Seite: `bewertung_bericht.md`.
+- **Prüfungssimulation:** In 18 Testprüfungen höchstens 2,1 Punkte Abstand zum Prüfer, wenn der Lerner ehrlich bestätigt; ohne Bestätigung fehlen bis zu 17,5 Punkte (BR7, BR8).
 - **Geschlossene Fragetypen (BR3, BR4):** 28 Typen gemessen, 8 Fehler behoben, etwa „1.000 W“, das als 1 gelesen wurde.
 - **Lehrtext:** falsche Subnetz-Regel, falsche Backup-Tabelle, Abnahme ohne Unterschrift, ISO 9001 als Pflicht, AP2-Stoff ohne Kennzeichnung; berichtigt.
 - **Neu zum Lernen:** Tipp-Knopf, 80 Abkürzungen und 56 Fachbegriffe im Lexikon, Kurzseiten und Formelsammlung (noch nicht in der App).
@@ -45,7 +45,8 @@ Eine Zeile je Änderung steht in `aenderungen.txt`, der Mangel je Frage in `fund
 ## Was du entscheiden musst
 Alle Punkte mit Belegen stehen in `offen.md`. Die wichtigsten:
 - 53 neue Fragen und sechs neue Fälle (FALL-10 bis FALL-15) freigeben?
-- KI als Prüfer für offene Antworten: deutlich genauer, braucht aber Netz und Geld. Nichts gebaut.
+- KI als Prüfer für offene Antworten: deutlich genauer, braucht aber Netz und Geld. Nichts gebaut. Empfehlung: erst mit 50 bis 100 echten Antworten messen.
+- Offene Aufgaben in der Simulation bis zur Bestätigung mit vorläufigen Punkten zeigen? Empfehlung: ja.
 - Soll eine Antwort nach geöffnetem Tipp weniger zählen? Heute zählt sie voll.
 - Pseudocode-Fragen in die Prüfungssimulation aufnehmen?
 - 51 ungenutzte Dateien löschen (WK2)?
@@ -54,5 +55,5 @@ Alle Punkte mit Belegen stehen in `offen.md`. Die wichtigsten:
 - Ob der Zweig am Ende live geht.
 
 ## Noch ungeprüft
-- 83 Pakete: Punktelisten der offenen Fragen (P01–P08), Tipps, Prüfungssätze, App-Ausbau, Code, Sicherheit, Endprüfung.
+- 45 Pakete: vor allem Rest der App, Code, Sicherheit und Endprüfung.
 - Die Zweitprüfung aller geänderten Fragen steht noch aus.

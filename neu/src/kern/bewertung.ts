@@ -526,7 +526,7 @@ export function kreuztabelleTreffer(frage: BewertbareFrage, antwort: unknown): n
   frage.loesung!.forEach((row, r) => {
     row.forEach((soll, c) => {
       const zeile: unknown = Array.isArray(antwort) ? antwort[r] : undefined;
-      const v = Array.isArray(zeile) ? zeile[c] : undefined;
+      const v: unknown = Array.isArray(zeile) ? zeile[c] : undefined;
       if ((v === true) === !!soll) n++;   // richtig gesetzt ODER richtig leer gelassen
     });
   });

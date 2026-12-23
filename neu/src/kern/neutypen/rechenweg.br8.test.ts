@@ -32,7 +32,7 @@ describe("BR8: genannter Zwischenwert ohne eigenes Ergebnis", () => {
     expect(u.bar).toMatchObject({ vorschlag: true, sicher: false });
   });
   it("eine Zahl aus der Aufgabe belegt keinen Schritt", () => {
-    const f = { ...bezug, frage: bezug.frage + " Vergleichsangebot: 1.530 €." } as NeuFrage;
+    const f = { ...bezug, frage: String(bezug.frage) + " Vergleichsangebot: 1.530 €." } as NeuFrage;
     expect(urteil(f, ["10 * 180 = 1800", "Angebot 2 kostet, 1.530 €"], "")).toMatchObject({ ziel: { vorschlag: false } });
   });
   it("eine falsch gerechnete Zeile belegt nichts", () => {

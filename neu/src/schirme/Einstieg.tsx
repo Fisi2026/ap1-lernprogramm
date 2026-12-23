@@ -88,16 +88,7 @@ export function Einstieg({ lernstand, starte, zurSimulation, jetzt = Date.now }:
       }).karten })} />
       <Lernplan stand={stand} nurAp2={a.teil === "ap2"} jetzt={planZeit} zurSimulation={zurSimulation}
                 starte={(karten) => setRunde({ art: "plan", karten })} />
-      <Card className="gap-3 p-5">
-        <h2 className="text-[0.9375rem] font-semibold">1. Welcher Prüfungsteil?</h2>
-        <fieldset aria-label="Prüfungsteil" className={cn(GRUPPE, "flex flex-wrap gap-2")}>
-          {TEILE.map((t) => (
-            <Button key={t.wert} type="button" size="sm" aria-pressed={a.teil === t.wert}
-                    variant={a.teil === t.wert ? "default" : "outline"}
-                    onClick={() => setA({ ...a, teil: t.wert })}>{t.name}</Button>
-          ))}
-        </fieldset>
-      </Card>
+      <Teilwahl a={a} setA={setA} />
 
       <Card className="gap-4 p-5">
         <h2 className="text-[0.9375rem] font-semibold">2. Was willst du heute lernen?</h2>
@@ -106,6 +97,21 @@ export function Einstieg({ lernstand, starte, zurSimulation, jetzt = Date.now }:
 
       <Startleiste a={a} summe={summe} gesamt={bestand.gesamt} los={los} />
     </div>
+  );
+}
+
+function Teilwahl({ a, setA }: { a: Auswahl; setA: Setze }) {
+  return (
+    <Card className="gap-3 p-5">
+      <h2 className="text-[0.9375rem] font-semibold">1. Welcher Prüfungsteil?</h2>
+      <fieldset aria-label="Prüfungsteil" className={cn(GRUPPE, "flex flex-wrap gap-2")}>
+        {TEILE.map((t) => (
+          <Button key={t.wert} type="button" size="sm" aria-pressed={a.teil === t.wert}
+                  variant={a.teil === t.wert ? "default" : "outline"}
+                  onClick={() => setA({ ...a, teil: t.wert })}>{t.name}</Button>
+        ))}
+      </fieldset>
+    </Card>
   );
 }
 

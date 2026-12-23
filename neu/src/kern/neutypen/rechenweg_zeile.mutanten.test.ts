@@ -85,7 +85,7 @@ describe("liesZeilen: Gleichungen", () => {
 
 describe("zahlText und lage", () => {
   it("deutsche Schreibweise", () => { expect(zahlText(5400)).toBe("5.400"); expect(zahlText(1234.567)).toBe("1.234,57"); });
-  const z = (links: number | null, rechts: number | null): Zeile => ({ nr: 3, wert: 1, namen: [], paare: [{ links, rechts, text: "t" }] });
+  const z = (links: number | null, rechts: number | null): Zeile => ({ nr: 3, wert: 1, namen: [], zahlen: [], paare: [{ links, rechts, text: "t" }] });
   it("Toleranz: mindestens 0,01, sonst die groessere", () => {
     expect(lage(z(1, 1.009), 0).art).toBe("ok");
     expect(lage(z(1, 1.05), 0).art).toBe("abweichend");
@@ -97,7 +97,7 @@ describe("zahlText und lage", () => {
     expect(lage(z(1800, 1900), 0)).toEqual({ art: "abweichend", grund: "Zeile 3: t ergibt 1.800, nicht 1.900." });
     expect(lage(z(null, 5), 0)).toEqual({ art: "unklar" });
     expect(lage(z(5, null), 0)).toEqual({ art: "unklar" });
-    expect(lage({ nr: 1, wert: 1, namen: [], paare: [] }, 0)).toEqual({ art: "ok" });
+    expect(lage({ nr: 1, wert: 1, namen: [], zahlen: [], paare: [] }, 0)).toEqual({ art: "ok" });
   });
 });
 

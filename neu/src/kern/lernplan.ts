@@ -74,7 +74,7 @@ export function staerken(themen: readonly PlanThema[]): Staerken {
 /* ---------------------------------------------------------------- Termin und Tempo */
 
 /** In den letzten Tagen kommen die Simulationen oefter. */
-export const ENDSPURT_TAGE = 14;
+const ENDSPURT_TAGE = 14;
 
 export type Phase = "ohne-termin" | "aufbau" | "endspurt" | "pruefungstag" | "vorbei";
 
@@ -156,12 +156,21 @@ function simAlter(datum: unknown, jetzt: number): number | null {
   return t === null || t > 0 ? null : -t;
 }
 
+/** Was vom Tagesziel noch fehlt. */
+const restHeute = (stand: Lernstand, jetzt: number): number => Math.max(0, stand.tagesziel - (stand.dailyCounts[dayKey(jetzt)] ?? 0));
+
+/** Die erste Simulation lohnt erst mit Stoff, danach zaehlt der Abstand in Tagen. */
+function simulationDran(stand: Lernstand, themen: readonly PlanThema[], abstand: number, jetzt: number): boolean {
+  const seit = tageSeitSimulation(stand, jetzt);
+  return seit === null ? abdeckung(themen) >= MIN_ABDECKUNG : seit >= abstand;
+}
+
 /** Was heute noch dran ist, in dieser Reihenfolge. Wer das jeden Tag abarbeitet und bei dem `tempo().reicht` steht, schafft das
     Ziel von `tempo`: Die faelligen Karten lassen den offenen Themen ihren Tagesanteil und nehmen sonst hoechstens die Haelfte. */
 export function tagesvorschlag(stand: Lernstand, themen: readonly PlanThema[], karten: PlanKarten, jetzt: number): Tagesvorschlag {
   const tage = tageBis(stand.pruefungsdatum, jetzt);
   const ph = phase(tage);
-  const rest = Math.max(0, stand.tagesziel - (stand.dailyCounts[dayKey(jetzt)] ?? 0));
+  const rest = restHeute(stand, jetzt);
   if (ph === "pruefungstag" || ph === "vorbei") return { phase: ph, tage, rest, schritte: [] };
   const schritte: Schritt[] = [];
   let frei = rest;
@@ -186,10 +195,8 @@ export function tagesvorschlag(stand: Lernstand, themen: readonly PlanThema[], k
   }
   if (frei > 0) schritte.push({ art: "gemischt", n: frei });
 
-  const seit = tageSeitSimulation(stand, jetzt);
-  const abstand = ph === "endspurt" ? SIM_ABSTAND.endspurt : SIM_ABSTAND.aufbau;
-  /* Der Tag vor der Pruefung bleibt frei davon; die erste Simulation lohnt erst mit Stoff. */
-  if (tage !== 1 && (seit === null ? abdeckung(themen) >= MIN_ABDECKUNG : seit >= abstand)) schritte.push({ art: "simulation" });
+  /* Der Tag vor der Pruefung bleibt frei davon. */
+  if (tage !== 1 && simulationDran(stand, themen, ph === "endspurt" ? SIM_ABSTAND.endspurt : SIM_ABSTAND.aufbau, jetzt)) schritte.push({ art: "simulation" });
   return { phase: ph, tage, rest, schritte };
 }
 

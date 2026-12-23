@@ -132,6 +132,18 @@ function bezeichnung(s: Sicherung): string {
   return `${zeit} · ${s.grund} · ${Math.max(1, Math.round(s.roh.length / 1024))} KB`;
 }
 
+function LoeschRueckfrage({ name, loesche, abbrechen }: { name: string; loesche: () => void; abbrechen: () => void }) {
+  return (
+    <fieldset ref={fokussiere} tabIndex={-1} aria-label="Sicherung löschen?" className="min-w-0 grid gap-2 rounded-md border border-destructive/40 p-3 text-sm">
+      <p>Die Sicherung „{name}“ endgültig löschen? Dein aktueller Lernstand bleibt.</p>
+      <div className="flex gap-2">
+        <Button size="sm" variant="destructive" onClick={loesche}>Endgültig löschen</Button>
+        <Button size="sm" variant="secondary" onClick={abbrechen}>Abbrechen</Button>
+      </div>
+    </fieldset>
+  );
+}
+
 export function Sicherungsliste({ lernstand, liste, neuLesen }: {
   lernstand: StandHaken; liste: Sicherung[]; neuLesen: () => void;
 }) {
@@ -179,15 +191,7 @@ export function Sicherungsliste({ lernstand, liste, neuLesen }: {
         </ul>
       )}
       {bereit && <ImportRueckfrage bereit={bereit} quelle="diese Sicherung" ersetze={() => { ersetze(); zurueck(); }} abbrechen={() => { verwerfe(); zurueck(); }} />}
-      {loeschen && (
-        <fieldset ref={fokussiere} tabIndex={-1} aria-label="Sicherung löschen?" className="min-w-0 grid gap-2 rounded-md border border-destructive/40 p-3 text-sm">
-          <p>Die Sicherung „{bezeichnung(loeschen)}“ endgültig löschen? Dein aktueller Lernstand bleibt.</p>
-          <div className="flex gap-2">
-            <Button size="sm" variant="destructive" onClick={() => { loesche(loeschen); zurueck(); }}>Endgültig löschen</Button>
-            <Button size="sm" variant="secondary" onClick={() => { setLoeschen(null); zurueck(); }}>Abbrechen</Button>
-          </div>
-        </fieldset>
-      )}
+      {loeschen && <LoeschRueckfrage name={bezeichnung(loeschen)} loesche={() => { loesche(loeschen); zurueck(); }} abbrechen={() => { setLoeschen(null); zurueck(); }} />}
       <Rueckmeldung meldung={meldung} />
     </Field>
   );

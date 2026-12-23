@@ -32,8 +32,8 @@ describe("faule Schirme (N38 P3)", () => {
     expect(MUSTER.test('import { Gantt } from "@/schirme/Gantt";')).toBe(true);
     expect(MUSTER.test('import("@/schirme/Gantt")')).toBe(false);
   });
-  it("faulschirme.ts nennt jeden davon dynamisch", () => {
-    const q = readFileSync(path.join(SRC, "huelle/faulschirme.ts"), "utf8");
+  it("faulschirme.ts und faul.ts nennen jeden davon dynamisch", () => {
+    const q = ["huelle/faulschirme.ts", "huelle/faul.ts"].map((d) => readFileSync(path.join(SRC, d), "utf8")).join("\n");
     for (const n of FAUL) expect(q).toContain(`import("@/schirme/${n}")`);
   });
 });

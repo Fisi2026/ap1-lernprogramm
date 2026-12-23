@@ -23,6 +23,8 @@ main
   button "Zum gezielten Wiederholen markieren"
   button "Eigene Notiz"
   button "⚑ Frage melden"
+  button "Tipp zeigen"
+  status
   radiogroup "Aussage 1"
     radio "Aussage 1: wahr" [checked=false]
     radio "Aussage 1: falsch" [checked=false]

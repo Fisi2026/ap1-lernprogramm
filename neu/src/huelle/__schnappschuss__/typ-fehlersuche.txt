@@ -24,6 +24,8 @@ main
   button "Begriff: Netzplan"
   button "Eigene Notiz"
   button "⚑ Frage melden"
+  button "Tipp zeigen"
+  status
   radiogroup "Zeilen"
     radio "Vorgang A: FAZ = 0, Dauer = 4 Tage, FEZ = 0 + 4 = 4" [checked=false]
     radio "Vorgang B: FAZ = 4 (Nachfolger von A), Dauer = 6 Tage, FEZ = 4 + 6 = …" [checked=false]

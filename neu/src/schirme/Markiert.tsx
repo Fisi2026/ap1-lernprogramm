@@ -109,19 +109,24 @@ export function Markiert({ lernstand, oeffneFrage }: { lernstand: StandHaken; oe
 
       <Uebersprungen lernstand={lernstand} oeffneFrage={oeffneFrage} />
 
-      {verwaist.length > 0 && (
-        <Card className="gap-3 border-destructive/50 p-5">
-          <h2 className="text-[0.9375rem] font-semibold text-destructive">Ohne Frage im Bestand ({verwaist.length})</h2>
-          <div className="flex flex-wrap gap-1.5 font-mono text-[0.8125rem]">
-            {verwaist.map((id) => <Badge key={id} variant="outline">{id}</Badge>)}
-          </div>
-          <Button variant="secondary" size="sm" className="self-start"
-                  onClick={() => aendere((s) => verwaist.reduce((acc, id) => entferneMarkierung(acc, id), s))}>
-            {verwaist.length === 1 ? "Diese Kennung entfernen" : `Diese ${verwaist.length} Kennungen entfernen`}
-          </Button>
-        </Card>
-      )}
+      {verwaist.length > 0 && <Verwaist verwaist={verwaist} aendere={aendere} />}
     </div>
+  );
+}
+
+/** Markierungen ohne Frage im Bestand: zeigen, auf Klick entfernen. */
+function Verwaist({ verwaist, aendere }: { verwaist: string[]; aendere: StandHaken["aendere"] }) {
+  return (
+    <Card className="gap-3 border-destructive/50 p-5">
+      <h2 className="text-[0.9375rem] font-semibold text-destructive">Ohne Frage im Bestand ({verwaist.length})</h2>
+      <div className="flex flex-wrap gap-1.5 font-mono text-[0.8125rem]">
+        {verwaist.map((id) => <Badge key={id} variant="outline">{id}</Badge>)}
+      </div>
+      <Button variant="secondary" size="sm" className="self-start"
+              onClick={() => aendere((s) => verwaist.reduce((acc, id) => entferneMarkierung(acc, id), s))}>
+        {verwaist.length === 1 ? "Diese Kennung entfernen" : `Diese ${verwaist.length} Kennungen entfernen`}
+      </Button>
+    </Card>
   );
 }
 

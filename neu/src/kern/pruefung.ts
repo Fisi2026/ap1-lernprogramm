@@ -222,7 +222,7 @@ const inSimulation = (f: SimFrage): boolean =>
 /** Wie viele der 100 Punkte die Simulation im Mittel je Thema (`<modul>|<thema>`) vergibt: die Punkte der Aufgabe,
     verteilt nach `THEMA_RELEVANZ` wie in `nachThema`. Naeherung: ohne Fallaufgabe und ohne Themen, denen die Fragen ausgehen. */
 export function themenPunkte(pool: readonly SimFrage[]): Map<string, number> {
-  const jeAufgabe: Map<string, number>[] = AP1_AUFGABEN.map(() => new Map());
+  const jeAufgabe: Map<string, number>[] = AP1_AUFGABEN.map(() => new Map<string, number>());
   for (const f of pool) if (inSimulation(f)) jeAufgabe[aufgabeVon(f)]!.set(f.modul + "|" + f.thema, THEMA_RELEVANZ[String(f.thema)] || 2);
   const out = new Map<string, number>();
   jeAufgabe.forEach((themen, a) => {

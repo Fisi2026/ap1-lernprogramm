@@ -175,6 +175,24 @@ function useUebenLauf(
   return { uebenLaeuft, geheZu, starteUeben, zumEinstieg };
 }
 
+const RAHMEN = {
+  schmal: "grid h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] overflow-hidden",
+  breit: "grid h-screen grid-cols-[3.5rem_minmax(0,1fr)] overflow-hidden",
+};
+
+/** Was ueber allen Bereichen liegen kann. */
+function Hinweise({ lernstand }: { lernstand: ReturnType<typeof useLernstand> }) {
+  return (
+    <>
+      <Zuschauer lernstand={lernstand} />
+      {/* N33: nie waehrend einer Simulation oder Tagesserie dieses Tabs. */}
+      <Updatehinweis lauf={lernstand.lauf} />
+      {/* A130 F3: einmalig, wenn die Wanderung auf Fassung 4 etwas umgestellt hat. */}
+      <Umstellungshinweis saetze={lernstand.umgestellt} />
+    </>
+  );
+}
+
 export default function App() {
   const lernstand = useLernstand();
   const pool = usePoolStatus();
@@ -191,8 +209,6 @@ export default function App() {
   /* Teilfilter-Audit 07.12.2026: die faellige Zahl im Kopf zaehlt, was Ueben ziehen kann – erst mit Pool. */
   const k = kennzahlen(lernstand.stand, undefined, poolDa ? frageMitId : null);
 
-  const messwerte = messwerteAus(k);
-
   const kopf = TITEL[bereich] ?? { titel: bereich, untertitel: "" };
   const titelRef = useTitelUndFokus(bereich, kopf.titel, !!route.ziel);
   /* A68: unter 768 px die untere Leiste statt der Schiene (Nutzer-Entscheid 18.12.2026). */
@@ -201,9 +217,7 @@ export default function App() {
   return (
     <TooltipProvider delayDuration={300}>
       {/* N31/E27: ein Zuschauer-Tab zeigt nur an - alles darunter ist dann `inert`. */}
-      <div className={schmal
-             ? "grid h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] overflow-hidden"
-             : "grid h-screen grid-cols-[3.5rem_minmax(0,1fr)] overflow-hidden"}
+      <div className={schmal ? RAHMEN.schmal : RAHMEN.breit}
            inert={lernstand.rolle === "zuschauer"}>
         {!schmal && <Schiene aktiv={bereich} aufBereich={geheZu} />}
         <main className="grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)]">
@@ -214,7 +228,7 @@ export default function App() {
               titel={kopf.titel}
               untertitel={kopf.untertitel}
               {...(k.faellig !== null ? { faelligeKarten: k.faellig } : {})}
-              messwerte={messwerte}
+              messwerte={messwerteAus(k)}
             />
             <Speicherwarnung lernstand={lernstand} />
           </div>
@@ -229,11 +243,7 @@ export default function App() {
         </main>
         {schmal && <UntereLeiste aktiv={bereich} aufBereich={geheZu} />}
       </div>
-      <Zuschauer lernstand={lernstand} />
-      {/* N33: nie waehrend einer Simulation oder Tagesserie dieses Tabs. */}
-      <Updatehinweis lauf={lernstand.lauf} />
-      {/* A130 F3: einmalig, wenn die Wanderung auf Fassung 4 etwas umgestellt hat. */}
-      <Umstellungshinweis saetze={lernstand.umgestellt} />
+      <Hinweise lernstand={lernstand} />
     </TooltipProvider>
   );
 }

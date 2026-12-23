@@ -36,22 +36,7 @@ export function Fehlerdeck({ lernstand, oeffneFrage }: { lernstand: StandHaken; 
                        fertigText={(r, n) => `Fertig – ${r} von ${n} richtig.`} />;
   }
 
-  if (gesamt === 0) {
-    return (
-      <div className="grid place-items-center p-10">
-        <Empty className="max-w-md">
-          <EmptyHeader>
-            <EmptyTitle>Das Fehler-Deck ist leer.</EmptyTitle>
-            <EmptyDescription>
-              Falsch beantwortete Fragen kommen hier hinein und beim Üben von selbst wieder —{" "}
-              {UEBER_UEBEN}
-            </EmptyDescription>
-            <Nachpruefungen n={d.nachpruefung} />
-          </EmptyHeader>
-        </Empty>
-      </div>
-    );
-  }
+  if (gesamt === 0) return <LeeresDeck nachpruefung={d.nachpruefung} />;
 
   return (
     <div className="grid min-h-0 auto-rows-max gap-5 overflow-auto p-6">
@@ -85,13 +70,7 @@ export function Fehlerdeck({ lernstand, oeffneFrage }: { lernstand: StandHaken; 
                    oeffne={oeffneFrage} leerText=""
                    hinweis="Diese Karten kommen beim Üben nicht: anderer Prüfungsteil (Einstellungen), „Kann ich schon“ oder Klausurvorbereitung." />
       )}
-      <Abschnitt titel="Kommt später" eintraege={d.spaeter} raus={d.raus}
-                 oeffne={oeffneFrage}
-                 leerText={d.spaeterFremd > 0 ? "Nichts Ziehbares liegt auf Wiedervorlage." : "Nichts liegt auf Wiedervorlage."}
-                 {...(d.spaeterFremd > 0 && {
-                   hinweis: `${d.spaeterFremd} weitere ${d.spaeterFremd === 1 ? "Karte liegt" : "Karten liegen"} auf Wiedervorlage, ` +
-                     "kommen beim Üben aber nicht: anderer Prüfungsteil (Einstellungen), „Kann ich schon“ oder Klausurvorbereitung.",
-                 })} />
+      <Spaeter d={d} oeffne={oeffneFrage} />
       {d.verwaist.length > 0 && <Verwaist d={d} lernstand={lernstand} />}
     </div>
   );
@@ -105,6 +84,36 @@ function wartenText(n: number): string {
   return n === 1
     ? "Eine fällige Karte dieses Themas wartet noch: Die Fragen dazu waren eben erst dran."
     : `${n} fällige Karten dieses Themas warten noch: Die Fragen dazu waren eben erst dran.`;
+}
+
+function LeeresDeck({ nachpruefung }: { nachpruefung: ReturnType<typeof deckStand>["nachpruefung"] }) {
+  return (
+    <div className="grid place-items-center p-10">
+      <Empty className="max-w-md">
+        <EmptyHeader>
+          <EmptyTitle>Das Fehler-Deck ist leer.</EmptyTitle>
+          <EmptyDescription>
+            Falsch beantwortete Fragen kommen hier hinein und beim Üben von selbst wieder —{" "}
+            {UEBER_UEBEN}
+          </EmptyDescription>
+          <Nachpruefungen n={nachpruefung} />
+        </EmptyHeader>
+      </Empty>
+    </div>
+  );
+}
+
+/** Was erst spaeter faellig ist; was der Lerner beim Ueben nie zieht, steht nur als Zahl da. */
+function Spaeter({ d, oeffne }: { d: ReturnType<typeof deckStand>; oeffne: ((id: string) => void) | undefined }) {
+  return (
+    <Abschnitt titel="Kommt später" eintraege={d.spaeter} raus={d.raus}
+               oeffne={oeffne}
+               leerText={d.spaeterFremd > 0 ? "Nichts Ziehbares liegt auf Wiedervorlage." : "Nichts liegt auf Wiedervorlage."}
+               {...(d.spaeterFremd > 0 && {
+                 hinweis: `${d.spaeterFremd} weitere ${d.spaeterFremd === 1 ? "Karte liegt" : "Karten liegen"} auf Wiedervorlage, ` +
+                   "kommen beim Üben aber nicht: anderer Prüfungsteil (Einstellungen), „Kann ich schon“ oder Klausurvorbereitung.",
+               })} />
+  );
 }
 
 /** UE2: fällige Karten nach Thema, je Thema eine Runde. `starte` sagt `false`, wenn gerade nichts zu ziehen ist. */

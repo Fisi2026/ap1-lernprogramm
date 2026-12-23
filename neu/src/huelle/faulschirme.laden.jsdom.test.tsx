@@ -24,6 +24,6 @@ describe("faule Schirme", () => {
     for (const k of geladen) expect(typeof k).toBe("function")
     expect(new Set(geladen).size).toBe(12)
     const namen = geladen.map((k) => (k as { name: string }).name)
-    expect(namen).toEqual(["Simulation", "Gantt", "Netzplan", "RechenGenerator", "Einstellungen", "Meldungsliste", "Spickzettel", "Kurs", "KursAbschnitte", "Glossar", "Suche", "Fehlerdeck"])
+    expect(namen).toEqual(["KursAbschnitte", "Simulation", "Gantt", "Netzplan", "RechenGenerator", "Einstellungen", "Meldungsliste", "Spickzettel", "Kurs", "Glossar", "Suche", "Fehlerdeck"])
   }, 60000)
 })

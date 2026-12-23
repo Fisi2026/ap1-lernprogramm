@@ -178,36 +178,52 @@ function genannt(frage: NeuFrage, s: Schritt, zeilen: readonly Zeile[]): Zeile |
   return zeilen.find((z) => !(z.wert !== null && nah(z.wert, s.wert, s.tol)) && lage(z, s.tol).art !== "abweichend" && z.zahlen.some((x) => nah(x, s.wert, s.tol)));
 }
 
-function bewerte(frage: NeuFrage, werte: unknown): ElementUrteil[] {
-  const ziel = alle(frage), ergId = ergebnis(frage)?.id;
-  const w = leseWerte(werte);
-  const zeilen = liesZeilen(w.zeilen.slice(0, 40));
-  /* BR8: „0,4 Punkte (B gewinnt)“ – die Erlaeuterung in Klammern kann richtig oder falsch sein, der Lerner bestaetigt. */
-  const ergText = w.ergebnis.replace(/\s*\([^()]*\)\s*$/, "");
-  const erg = ergText.trim() === "" ? null : saubereZahl(ergText, einheit(frage));
+/** Der Weg, der dem Lerner am meisten bringt; ein eigener Weg zaehlt nur, wenn einer seiner Schritte getroffen ist. */
+function besterWeg(frage: NeuFrage, zeilen: readonly Zeile[], erg: number | null, ergId: string | undefined): Wertung | null {
+  const ziel = alle(frage);
   let beste: Wertung | null = null;
   for (const [i, weg] of wege(frage).entries()) {
     const x = werteWeg(weg, zeilen, erg, ergId);
     if (i > 0 && !eigene(weg, ziel).some((id) => x.urteile.get(id)?.vorschlag === true)) continue;
     if (!beste || x.summe > beste.summe + 1e-9 || (nah(x.summe, beste.summe, 0) && x.sicher > beste.sicher)) beste = x;
   }
-  const u = beste?.urteile ?? new Map<string, Urteil>();
-  for (const s of ziel) {
-    const x = s.id === ergId ? undefined : u.get(s.id);
+  return beste;
+}
+
+/** BR8: offene Zwischenschritte, deren Wert irgendwo dasteht, werden zum Bestaetigen vorgeschlagen. */
+function schlageGenannteVor(frage: NeuFrage, u: Map<string, Urteil>, zeilen: readonly Zeile[]): void {
+  for (const s of zwischen(frage)) {
+    const x = u.get(s.id);
     const z = x && !x.vorschlag && x.sicher && x.grund === undefined ? genannt(frage, s, zeilen) : undefined;
     if (z) u.set(s.id, { vorschlag: true, sicher: false, grund: `${zahlText(s.wert)} steht in Zeile ${String(z.nr)}, aber nicht als Ergebnis – prüfe, ob es dieser Schritt ist.` });
   }
+}
+
+/** F5: eine weitere, in sich richtige Zeile ohne Zuordnung macht den ersten offenen Zwischenschritt unsicher. */
+function merkeAnderenSchritt(frage: NeuFrage, u: Map<string, Urteil>, zeilen: readonly Zeile[], benutzt: ReadonlySet<number> | undefined, erg: number | null): void {
+  const ergWerte = [erg, ...wege(frage).flat().map((s) => s.wert)].filter((x) => x !== null);
+  const weitere = zeilen.find((z) => !benutzt?.has(z.nr) && z.wert !== null && z.paare.length > 0 &&
+    lage(z, toleranzFuer()).art === "ok" && !ergWerte.some((e) => nah(z.wert!, e, toleranzFuer())));
+  const offen = zwischen(frage).find((s) => !(u.get(s.id)?.vorschlag ?? false) && u.get(s.id)?.grund === undefined);
+  if (weitere && offen) u.set(offen.id, { vorschlag: false, sicher: false,
+    grund: `Zeile ${String(weitere.nr)} ist ein anderer, in sich richtiger Rechenschritt – hake an, wenn er diesen Schritt ersetzt.` });
+}
+
+function bewerte(frage: NeuFrage, werte: unknown): ElementUrteil[] {
+  const ergId = ergebnis(frage)?.id;
+  const w = leseWerte(werte);
+  const zeilen = liesZeilen(w.zeilen.slice(0, 40));
+  /* BR8: „0,4 Punkte (B gewinnt)“ – die Erlaeuterung in Klammern kann richtig oder falsch sein, der Lerner bestaetigt. */
+  const ergText = w.ergebnis.replace(/\s*\([^()]*\)\s*$/, "");
+  const erg = ergText.trim() === "" ? null : saubereZahl(ergText, einheit(frage));
+  const beste = besterWeg(frage, zeilen, erg, ergId);
+  const u = beste?.urteile ?? new Map<string, Urteil>();
+  schlageGenannteVor(frage, u, zeilen);
   const uErg = ergId === undefined ? undefined : u.get(ergId);
   if (uErg?.vorschlag && ergText !== w.ergebnis && ergId !== undefined)
     u.set(ergId, { ...uErg, sicher: false, grund: `${uErg.grund ? uErg.grund + " " : ""}Die Erläuterung in Klammern kann die App nicht lesen – prüfe sie selbst.` });
-  /* F5: eine weitere, in sich richtige Zeile ohne Zuordnung macht den ersten offenen Zwischenschritt unsicher. */
-  const ergWerte = [erg, ...wege(frage).flat().map((s) => s.wert)].filter((x) => x !== null);
-  const weitere = zeilen.find((z) => !beste?.benutzt.has(z.nr) && z.wert !== null && z.paare.length > 0 &&
-    lage(z, toleranzFuer()).art === "ok" && !ergWerte.some((e) => nah(z.wert!, e, toleranzFuer())));
-  const offen = ziel.find((s) => s.id !== ergId && !(u.get(s.id)?.vorschlag ?? false) && u.get(s.id)?.grund === undefined);
-  if (weitere && offen) u.set(offen.id, { vorschlag: false, sicher: false,
-    grund: `Zeile ${String(weitere.nr)} ist ein anderer, in sich richtiger Rechenschritt – hake an, wenn er diesen Schritt ersetzt.` });
-  return ziel.map((s) => {
+  merkeAnderenSchritt(frage, u, zeilen, beste?.benutzt, erg);
+  return alle(frage).map((s) => {
     const x = u.get(s.id) ?? { vorschlag: false, sicher: true };
     const r: ElementUrteil = { id: s.id, punkte: s.punkte, vorschlag: x.vorschlag, sicher: x.sicher };
     if (x.grund) r.grund = x.grund;

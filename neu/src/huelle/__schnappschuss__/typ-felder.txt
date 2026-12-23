@@ -24,6 +24,8 @@ main
   button "Eigene Notiz"
   button "⚑ Frage melden"
   checkbox "Diese Bedienhilfe nicht mehr zeigen" [checked=false]
+  button "Tipp zeigen"
+  status
   table
     row "Gerät Kosten (40 %) Qualität (60 %) Gesamtnutzwert Empfehlung"
       columnheader "Gerät"

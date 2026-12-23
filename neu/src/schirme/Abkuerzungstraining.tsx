@@ -82,26 +82,33 @@ function Aufgabe({ aufgabe, fokus, buche, weiter, letzte }: {
       <output className="grid gap-3">
         {stufe !== "offen" && (
           <>
-            <span className="text-[0.875rem] font-medium">
-              {stufe === "richtig" ? "Richtig." : stufe === "falsch"
-                ? (gewaehlt ? `Nicht richtig, du hast ${gewaehlt} gewählt.` : "Noch nicht gewusst.")
-                : "Das steht so nicht im Lexikon. Vergleiche selbst: Meint deine Antwort dasselbe?"}
-            </span>
+            <span className="text-[0.875rem] font-medium">{rueckmeldung(stufe, gewaehlt)}</span>
             <Loesung a={a} />
           </>
         )}
       </output>
-      {stufe === "unklar" && (
-        <div className="flex flex-wrap gap-2">
-          {/* Kein Fokus hierher: ein zweites Enter bestätigte sonst, bevor die Lösung gelesen ist. */}
-          <Button onClick={() => urteile(true)}>Ja, dasselbe</Button>
-          <Button variant="secondary" onClick={() => urteile(false)}>Nein, etwas anderes</Button>
-        </div>
-      )}
+      {stufe === "unklar" && <Selbsturteil urteile={urteile} />}
       {(stufe === "richtig" || stufe === "falsch") && (
         <div><FokusKnopf onClick={weiter}>{letzte ? "Runde abschließen" : "Nächste Abkürzung"}</FokusKnopf></div>
       )}
     </>
+  );
+}
+
+/** Der Satz zum Ergebnis; `gewaehlt` ist leer, wenn die Langform gefragt war. */
+function rueckmeldung(stufe: Stufe, gewaehlt: string): string {
+  if (stufe === "richtig") return "Richtig.";
+  if (stufe === "falsch") return gewaehlt ? `Nicht richtig, du hast ${gewaehlt} gewählt.` : "Noch nicht gewusst.";
+  return "Das steht so nicht im Lexikon. Vergleiche selbst: Meint deine Antwort dasselbe?";
+}
+
+function Selbsturteil({ urteile }: { urteile: (richtig: boolean) => void }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {/* Kein Fokus hierher: ein zweites Enter bestätigte sonst, bevor die Lösung gelesen ist. */}
+      <Button onClick={() => urteile(true)}>Ja, dasselbe</Button>
+      <Button variant="secondary" onClick={() => urteile(false)}>Nein, etwas anderes</Button>
+    </div>
   );
 }
 

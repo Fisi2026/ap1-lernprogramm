@@ -25,14 +25,16 @@ export function vergissLauf(sp: Ablage | null = sitzung()): void {
   try { sp?.removeItem(SIM_LAUF_SCHLUESSEL); } catch { /* gesperrt: dann liegt dort auch nichts */ }
 }
 
+const istKarte = (f: unknown): f is Lauf["fragen"][number] => istObjekt(f) && istText(f.id) && istSimKarte({ ...f, id: f.id });
+
 /** Die angefangene Pruefung – `null`, wenn es keine gibt, die Zeit um ist oder die Kopie unbrauchbar ist. Wirft nie. */
 export function liesLauf(jetzt: number, sp: Ablage | null = sitzung()): Lauf | null {
   try {
     const roh: unknown = JSON.parse(sp?.getItem(SIM_LAUF_SCHLUESSEL) ?? "null");
     if (!istObjekt(roh) || !istObjekt(roh.antworten) || !istZahl(roh.idx) || !istZahl(roh.dauerMin) || !istZahl(roh.startTs)) return null;
     const punkte = listeVon(roh.punkte, istZahl);
-    const karten = (Array.isArray(roh.fragen) ? roh.fragen : []).filter((f: unknown) => istObjekt(f) && istText(f.id) && istSimKarte({ ...f, id: f.id }));
-    if (!punkte || !karten.length || karten.length !== (roh.fragen as unknown[]).length || !(roh.idx in karten)) return null;
+    const karten = listeVon(roh.fragen, istKarte);   // eine unbrauchbare Karte verwirft den ganzen Lauf
+    if (!punkte || !karten || !(roh.idx in karten)) return null;
     const lauf: Lauf = {
       fragen: karten, antworten: { ...roh.antworten }, markiert: tabelleVon(roh.markiert, istWahrheit),
       idx: roh.idx, dauerMin: roh.dauerMin, startTs: roh.startTs, punkte,

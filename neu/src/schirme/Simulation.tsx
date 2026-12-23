@@ -17,7 +17,7 @@
       die gewaehlte Fragenzahl, das Wiederholungs-Gedaechtnis, die Historie und
       die falsch beantworteten Fragen (Fehler-Deck).
    ============================================================================ */
-import { createElement, useEffect, useEffectEvent, useMemo, useReducer, useState } from "react";
+import { createElement, useEffect, useEffectEvent, useMemo, useReducer, useState, type Dispatch } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -40,12 +40,34 @@ import {
 } from "@/kern/simulation";
 import { bestaetigbar, istOffen, offenNeu, selbstFuerEingabe, type SelbstWert } from "@/kern/teilpunkte";
 import {
-  simSchritt, simStart, bereiteLauf, restZeit, werteAus, mitSelbst, mitBestaetigt, type Lauf, type Auswertung,
+  simSchritt, simStart, bereiteLauf, restZeit, werteAus, mitSelbst, mitBestaetigt, type Lauf, type Auswertung, type SimAktion,
 } from "@/kern/simablauf";
 import { uhrzeit } from "./uhrzeit";
 import { neuerMischer } from "@/kern/anzeige";
 import { beantwortet, liesLauf, merkeLauf, vergissLauf } from "@/kern/simmerker";
 import { MischKontext } from "@/fragetypen/mischung";
+
+/** Meldet den anderen Tabs, dass hier eine Pruefung laeuft. */
+function useLaufmeldung(quelle: StandHaken["quelle"], laeuft: boolean) {
+  useEffect(() => {
+    quelle.setzeLauf("simulation", laeuft);
+    return () => quelle.setzeLauf("simulation", false);
+  }, [quelle, laeuft]);
+}
+
+/** Die Uhr. ⚠️ Haengt NUR am Lauf, nicht an der Restzeit – sonst baute sich der Intervall jede Sekunde neu auf. */
+function useUhr(lauf: Lauf | null, schritt: Dispatch<SimAktion>, abgeben: () => void) {
+  const abgabeDerUhr = useEffectEvent(abgeben);
+  useEffect(() => {
+    if (!lauf) return undefined;
+    const t = setInterval(() => {
+      const jetzt = Date.now();
+      schritt({ art: "tick", jetzt });
+      if (restZeit(lauf, jetzt) <= 0) abgabeDerUhr();
+    }, 1000);
+    return () => clearInterval(t);
+  }, [lauf, schritt]);
+}
 
 export function Simulation({ lernstand, pool }: {
   lernstand: StandHaken;
@@ -59,12 +81,7 @@ export function Simulation({ lernstand, pool }: {
   const [ablauf, schritt] = useReducer(simSchritt, stand, simStart);
   const { lauf, fertig, anzahl, restSek } = ablauf;
   /* N31/E27: eine laufende Pruefung ist ein Grund fuer die Rueckfrage im anderen Tab. */
-  const laeuft = lauf !== null;
-  const quelle = lernstand.quelle;
-  useEffect(() => {
-    quelle.setzeLauf("simulation", laeuft);
-    return () => quelle.setzeLauf("simulation", false);
-  }, [quelle, laeuft]);
+  useLaufmeldung(lernstand.quelle, lauf !== null);
   /* Die Punkteverteilung wird beim Betreten gewuerfelt und beim Start
      EINGEFROREN — Vorschau und Pruefung zeigen garantiert dieselben Werte. */
   const vorschau = useMemo(() => punkteVerteilung(), []);
@@ -105,7 +122,7 @@ export function Simulation({ lernstand, pool }: {
     vergissLauf();
     schritt({ art: "abgegeben", auswertung: a });
   }
-  const abgabeDerUhr = useEffectEvent(abgeben);
+  useUhr(lauf, schritt, abgeben);
 
   /* V4: die Selbstbewertung einer offenen Aufgabe NACH der Abgabe – Punkte, Note und Historie ziehen mit. */
   function bewerteSelbst(i: number, wert: SelbstWert) {
@@ -123,18 +140,6 @@ export function Simulation({ lernstand, pool }: {
     if (!offenNeu(neu.fragen[i]!, neu.antworten[i])) lernstand.aendere((s) => verbucheBestaetigung(s, neu.fragen[i]!, fertig.antworten[i], neu.antworten[i], neu.teil[i] ?? 0, neu.erg));
     schritt({ art: "bestaetigt", i, antwort });
   }
-
-  /* Die Uhr. ⚠️ Haengt NUR am Start des Laufs — nicht an der Restzeit, sonst
-     baute sich der Intervall jede Sekunde neu auf. */
-  useEffect(() => {
-    if (!lauf) return undefined;
-    const t = setInterval(() => {
-      const jetzt = Date.now();
-      schritt({ art: "tick", jetzt });
-      if (restZeit(lauf, jetzt) <= 0) abgabeDerUhr();
-    }, 1000);
-    return () => clearInterval(t);
-  }, [lauf]);
 
   if (fertig) {
     return (

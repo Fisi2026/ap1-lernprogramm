@@ -23,6 +23,8 @@ main
   button "Zum gezielten Wiederholen markieren"
   button "Eigene Notiz"
   button "⚑ Frage melden"
+  button "Tipp zeigen"
+  status
   group "Schritt 1: Welche Auswirkung hat die Verzögerung zunächst auf das Pro…"
     radiogroup "Schritt 1"
       radio "Das Projektende verschiebt sich nur, wenn zusätzlich ein zweiter Vorg…" [checked=false]
