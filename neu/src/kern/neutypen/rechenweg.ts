@@ -36,7 +36,7 @@ function wegAus(basis: readonly Schritt[], ab: unknown): Schritt[] {
   const a = istObjekt(ab) ? ab : {};
   return basis.map((s) => {
     const x = Object.hasOwn(a, s.id) ? a[s.id] : undefined;
-    const { id, punkte, wert, tol } = s;   // ohne `folge`: die gehoert zum urspruenglichen Wert
+    const { id, punkte, wert, tol } = s;   // ein geaenderter Schritt behaelt die alte `folge` nicht
     if (istZahl(x)) return { id, punkte, wert: x, tol };
     if (istText(x)) return { id, punkte, wert, tol, gleich: x };
     if (istObjekt(x) && istZahl(x.wert)) return { id, punkte, wert: x.wert, tol, ...(istText(x.folge) ? { folge: x.folge } : {}) };
@@ -47,7 +47,7 @@ function wege(f: NeuFrage): Schritt[][] {
   const basis = alle(f);
   return [basis, ...(Array.isArray(f.wege) ? f.wege.map((w) => wegAus(basis, w)) : [])];
 }
-/** Schritt-Name → Soll-Wert. */
+/** `id` des Schritts → Soll-Wert. */
 const sollWerte = (weg: readonly Schritt[]): Record<string, number> => Object.fromEntries(weg.map((s) => [s.id, s.wert]));
 /** Schritte, die mit einem anderen zusammenfallen (`gleich`), bekommen in `werte` dessen Wert. */
 function setzeGleiche(weg: readonly Schritt[], werte: Record<string, number>): void {
