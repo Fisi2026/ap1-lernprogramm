@@ -166,6 +166,7 @@ describe("Auswertung (nichts beantwortet)", () => {
     await starte(n);
     const anzahl = nav().length;
     await n.click(screen.getByRole("button", { name: "Abgeben" }));
+    await n.click(screen.getByRole("button", { name: "Jetzt abgeben" }));
     return { n, anzahl };
   }
 
@@ -222,6 +223,7 @@ describe("Auswertung (nichts beantwortet)", () => {
     render(<Buehne pool={pool} />);
     await starte(n);
     await n.click(screen.getByRole("button", { name: "Abgeben" }));
+    await n.click(screen.getByRole("button", { name: "Jetzt abgeben" }));
     for (const t of [...document.querySelectorAll('[data-slot="accordion-trigger"]')]) await n.click(t);
     const inhalte = [...document.querySelectorAll('[data-slot="accordion-content"]')].filter((e) => (e.textContent ?? "").trim() !== "");
     const nachText = new Map(pool.map((f) => [f.frage as string, f]));
@@ -258,6 +260,7 @@ describe("Offene Aufgaben (Selbstbewertung)", () => {
     render(<Buehne pool={offenPool()} />);
     await starte(n);
     await n.click(screen.getByRole("button", { name: "Abgeben" }));
+    await n.click(screen.getByRole("button", { name: "Jetzt abgeben" }));
     expect(screen.getByText(/offene Aufgaben warten auf deine Selbstbewertung/)).toBeTruthy();
     expect(screen.getByText("Punkte (vorläufig)")).toBeTruthy();
     /* Zugprobe P3-Rest2: auch Note und „bestanden“ sind bis zur Selbstbewertung vorläufig. */

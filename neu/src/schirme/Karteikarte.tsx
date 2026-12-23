@@ -4,7 +4,7 @@
    N38 Q2 (30.09.2026): der ABLAUF (wann gebucht wird, genau einmal) steht als reiner Reducer in
    `kern/kartenablauf.ts` (DOM-frei getestet); die Teile der Karte sind Unterkomponenten. Die
    Gruende der Regeln stehen dort, die Fehler, die sie beheben, hier am Zeichnen. */
-import { createElement, useMemo } from "react";
+import { createElement, useMemo, useState, type ReactNode } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -26,6 +26,7 @@ import { useKartenbuchung } from "./useKartenbuchung";
 import type { MerkHaken } from "./Melden";
 import { Kartenkopf } from "./Kartenkopf";
 import { Star } from "lucide-react";
+import { istSchmal } from "@/huelle/useSchmal";
 import { istMarkiert, schalteMarkierung } from "@/kern/markiert";
 import { istGekonnt, holeZurueck, setzeGekonnt } from "@/kern/gekonnt";
 import { hatGeantwortet } from "@/fragetypen/vertrag";
@@ -112,6 +113,11 @@ export function Karteikarte({
   /* Meldung 23 (A117): breite Tabellen ueber die volle Kartenbreite - Frage oben, Eingabe darunter,
      beides rollt gemeinsam (wie die schmale Ansicht unter md). */
   const breit = VOLLE_BREITE.has(wirkTyp(frage));
+  /* HA1: einmal je Karte bestimmt. Beim Drehen des Handys wanderte der Fuss sonst an eine andere Stelle im Baum und verlor
+     den angefangenen Meldetext und den Fokus (Gegenpruefung 23.12.2026). */
+  const [fussUnten] = useState(istSchmal);
+  const fuss = <Kartenfuss frage={frage} poolId={roh.id} merk={merk} geprueft={geprueft} aufklappen={aufklappen} />;
+  const [fussFrage, fussAntwort] = fussUnten ? [null, fuss] : [fuss, null];
 
   return (
     <Card className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-0 overflow-hidden py-0">
@@ -121,9 +127,10 @@ export function Karteikarte({
 
       <div className={cn("grid min-h-0 grid-cols-1",
                          breit ? "overflow-auto" : "max-md:overflow-auto md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]")}>
-        <Fragenseite frage={frage} poolId={roh.id} herkunft={herkunft} hinweis={hinweis} merk={merk}
+        <Fragenseite frage={frage} herkunft={herkunft} hinweis={hinweis} merk={merk}
                      bildtext={bildtext}
-                     geprueft={geprueft} aufklappen={aufklappen} breit={breit} />
+                     breit={breit}
+                     fuss={fussFrage} />
 
         <div className={cn("flex flex-col gap-4 p-6", breit && "max-lg:px-4", !breit && "md:min-h-0 md:overflow-auto")}>
           <TypHilfeFalls frage={frage} merk={merk} />
@@ -132,6 +139,7 @@ export function Karteikarte({
                           ausVerlauf={ausVerlauf} antwortAusVerlauf={antwortAusVerlauf} automatisch={automatisch}
                           richtig={richtig} merk={merk} tu={tu}
                           kannIchSchon={kannIchSchon} />
+          {fussAntwort}
         </div>
       </div>
     </Card>
@@ -261,16 +269,14 @@ function NichtMehrZeigen({ id, merk }: { id: string; merk: MerkHaken }) {
   );
 }
 
-/** Die linke Seite: Merkmale, Fragetext, Bild, Rueckseite und Melden. */
-function Fragenseite({ frage, poolId, herkunft, hinweis, merk, bildtext, geprueft, aufklappen, breit = false }: {
+/** Die linke Seite: Merkmale, Fragetext, Bild und (breit) der Kartenfuss. */
+function Fragenseite({ frage, herkunft, hinweis, merk, bildtext, fuss, breit = false }: {
   frage: Frage;
-  poolId: string;
   herkunft?: Herkunft | "verlauf" | undefined;
   hinweis?: HerkunftHinweis | undefined;
   merk?: MerkHaken | undefined;
   bildtext: string;
-  geprueft: boolean;
-  aufklappen: boolean;
+  fuss: ReactNode;
   /** Meldung 23: volle Kartenbreite - dann bleibt die Fragenseite oben (Rand unten), wie unter md. */
   breit?: boolean;
 }) {
@@ -295,11 +301,21 @@ function Fragenseite({ frage, poolId, herkunft, hinweis, merk, bildtext, gepruef
       ) : (
         <div />
       )}
-      <div>
-        <Rueckseite frage={frage} geprueft={geprueft} aufklappen={aufklappen} />
-        {merk && <Notiz key={poolId} id={poolId} merk={merk} />}
-        {merk && <Melden id={poolId} merk={merk} />}
-      </div>
+      {fuss}
+    </div>
+  );
+}
+
+/** Rueckseite, eigene Notiz und Melden. HA1: am Handy (unter 768 px) steht das UNTER den Antworten – dazwischen schob es sie
+    um 131 px aus dem Bild, bevor es etwas zu zeigen hatte. Breit steht es weiter unter der Frage. */
+function Kartenfuss({ frage, poolId, merk, geprueft, aufklappen }: {
+  frage: Frage; poolId: string; merk?: MerkHaken | undefined; geprueft: boolean; aufklappen: boolean;
+}) {
+  return (
+    <div>
+      <Rueckseite frage={frage} geprueft={geprueft} aufklappen={aufklappen} />
+      {merk && <Notiz key={poolId} id={poolId} merk={merk} />}
+      {merk && <Melden id={poolId} merk={merk} />}
     </div>
   );
 }

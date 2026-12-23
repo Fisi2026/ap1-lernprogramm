@@ -45,7 +45,9 @@ export function UntereLeiste({ aktiv, aufBereich }: { aktiv: Bereich; aufBereich
   const gewechselt = useRef(false);
   const alle = BLOECKE.flat().filter((e) => !(ohneKlausur && e.id === "unterricht"));
   const haupt = HAUPT.map((id) => alle.find((e) => e.id === id)).filter((e): e is Eintrag => !!e);
-  const rest = alle.filter((e) => !HAUPT.includes(e.id));
+  /* HA1: „Suche“ zuerst – sie führt in alle übrigen Bereiche und stand in der dritten Zeile (Fund SN1). */
+  const uebrig = alle.filter((e) => !HAUPT.includes(e.id));
+  const rest = [...uebrig.filter((e) => e.id === "suche"), ...uebrig.filter((e) => e.id !== "suche")];
   const imRest = !HAUPT.includes(aktiv);
   const geh = (b: Bereich) => { gewechselt.current = offen; setOffen(false); aufBereich(b); };
   return (

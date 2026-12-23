@@ -233,7 +233,7 @@ function AbschnittMeldungen({ lernstand: { stand }, oeffneMeldungen }: {
               Meldungen gehen außerdem online an den Betreiber – ohne deinen Namen, die IP-Adresse wird nicht gespeichert. Mit dem Schlüssel sind sie hier einsehbar.
             </FieldDescription>
           </FieldContent>
-          <Button size="sm" variant="outline" onClick={oeffneMeldungen}>Meldungen aller Lerner öffnen</Button>
+          <Button size="sm" variant="outline" className="h-auto min-h-8 shrink py-1 whitespace-normal" onClick={oeffneMeldungen}>Meldungen aller Lerner öffnen</Button>
         </Field>
       )}
     </Abschnitt>

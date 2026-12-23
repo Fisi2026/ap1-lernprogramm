@@ -17,14 +17,17 @@
       die gewaehlte Fragenzahl, das Wiederholungs-Gedaechtnis, die Historie und
       die falsch beantworteten Fragen (Fehler-Deck).
    ============================================================================ */
-import { createElement, useEffect, useEffectEvent, useMemo, useReducer, useState, type Dispatch } from "react";
+import { createElement, useEffect, useEffectEvent, useMemo, useReducer, useRef, useState, type Dispatch } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { ChevronRight } from "lucide-react";
 import { cn } from "cn";
+import { istSchmal, useSchmal } from "@/huelle/useSchmal";
 import type { Frage, SimKarte } from "@/daten/typen";
 import { FRAGEN } from "@/daten/laden";
 import { FAELLE } from "@/daten/faelle";
@@ -42,6 +45,7 @@ import { bestaetigbar, istOffen, offenNeu, selbstFuerEingabe, type SelbstWert } 
 import {
   simSchritt, simStart, bereiteLauf, restZeit, werteAus, mitSelbst, mitBestaetigt, type Lauf, type Auswertung, type SimAktion,
 } from "@/kern/simablauf";
+import { Abgabe } from "./Abgabe";
 import { uhrzeit } from "./uhrzeit";
 import { neuerMischer } from "@/kern/anzeige";
 import { beantwortet, liesLauf, merkeLauf, vergissLauf } from "@/kern/simmerker";
@@ -302,9 +306,10 @@ function Laufschirm({
      Der Schluessel ist die Frage selbst, damit sie nicht unter der Eingabe neu
      wuerfelt, wenn man blaettert. */
   const frage = useMemo(() => instanziiere(roh), [roh]);
+  const rollbereich = useAnfangJeFrage(lauf.idx);
 
   return (
-    <div className="min-h-0 overflow-auto px-6 pt-4 pb-6">
+    <div ref={rollbereich} className="min-h-0 overflow-auto px-6 pt-4 pb-6">
       <div className="flex flex-col gap-4">
         <Laufkopf lauf={lauf} frage={frage} restSek={restSek} />
 
@@ -334,11 +339,20 @@ function Laufschirm({
           </Button>
           <Button variant="outline" size="sm" disabled={lauf.idx === lauf.fragen.length - 1}
                   onClick={() => aufSprung(lauf.idx + 1)}>Weiter →</Button>
-          <Button size="sm" className="ml-auto" onClick={aufAbgabe}>Abgeben</Button>
+          <Abgabe lauf={lauf} aufAbgabe={aufAbgabe} />
         </div>
       </div>
     </div>
   );
+}
+
+/** HA1: am Handy beginnt jede Frage oben. „Weiter“ steht unter der Antwort – ohne das Rollen stand man nach dem Blättern
+    mitten in der nächsten Frage. Breit bleibt die Stelle, dort sieht man Übersicht und Frage zugleich. */
+function useAnfangJeFrage(idx: number) {
+  const ref = useRef<HTMLDivElement>(null);
+  // oxlint-disable-next-line react/exhaustive-effect-dependencies -- `idx` ist der Ausloeser: gerollt wird je Frage
+  useEffect(() => { if (istSchmal() && ref.current) ref.current.scrollTop = 0; }, [idx]);
+  return ref;
 }
 
 /** Uhr, Fragenzaehler und die laufende Aufgabe. */
@@ -368,10 +382,36 @@ function Laufkopf({ lauf, frage, restSek }: { lauf: Lauf; frage: SimKarte; restS
   );
 }
 
-/* Die Navigation zeigt je Aufgabe, was beantwortet und was markiert ist. */
+/** HA1: am Handy ist die Übersicht zugeklappt. Gemessen bei 390 px: 40 Knöpfe nahmen 417 px, jede Frage begann erst am
+    unteren Bildrand. Breit bleibt sie offen wie bisher. */
 function Navigation({ lauf, aufSprung }: { lauf: Lauf; aufSprung: (i: number) => void }) {
+  const schmal = useSchmal();
+  const [offen, setOffen] = useState(false);
+  const schalter = useRef<HTMLButtonElement>(null);
+  if (!schmal) return <Card className="px-5 py-4"><Fragenknoepfe lauf={lauf} aufSprung={aufSprung} /></Card>;
+  const markiert = lauf.fragen.filter((_, i) => lauf.markiert[i]).length;
   return (
-    <Card className="px-5 py-4">
+    <Card className="gap-0 px-5 py-1.5">
+      <Collapsible open={offen} onOpenChange={setOffen} className="group/uebersicht">
+        <CollapsibleTrigger ref={schalter} className="flex min-h-9 w-full cursor-pointer items-center gap-2 rounded-sm text-left text-[0.8125rem] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none">
+          <span className="min-w-0 flex-1">
+            Alle Fragen
+            <span className="text-muted-foreground"> · {beantwortet(lauf)} von {lauf.fragen.length} beantwortet{markiert > 0 && `, ${markiert} markiert`}</span>
+          </span>
+          <ChevronRight className="size-3.5 shrink-0 transition-transform group-data-[state=open]/uebersicht:rotate-90" aria-hidden />
+        </CollapsibleTrigger>
+        <CollapsibleContent className="pt-2 pb-2.5">
+          <Fragenknoepfe lauf={lauf} aufSprung={(i) => { setOffen(false); schalter.current?.focus(); aufSprung(i); }} />
+        </CollapsibleContent>
+      </Collapsible>
+    </Card>
+  );
+}
+
+/* Zeigt je Aufgabe, was beantwortet und was markiert ist. */
+function Fragenknoepfe({ lauf, aufSprung }: { lauf: Lauf; aufSprung: (i: number) => void }) {
+  return (
+    <>
       {AP1_AUFGABEN.map((a, b) => {
         const idxs = lauf.fragen
           .map((f, i) => (aufgabeVon(f) === b ? i : -1))
@@ -408,7 +448,7 @@ function Navigation({ lauf, aufSprung }: { lauf: Lauf; aufSprung: (i: number) =>
           </div>
         );
       })}
-    </Card>
+    </>
   );
 }
 

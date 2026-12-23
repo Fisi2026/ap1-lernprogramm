@@ -43,6 +43,7 @@ describe("Simulation: Bestaetigung neuer Typen nach der Abgabe", () => {
       if (screen.queryByText(/^Tabelle Nr/)) { await n.type(await screen.findByRole("textbox", {}, { timeout: 5000 }), "Spiegelung"); break; }
     }
     await n.click(screen.getByRole("button", { name: "Abgeben" }));
+    await n.click(screen.getByRole("button", { name: "Jetzt abgeben" }));
     expect(screen.getByText(/1 Aufgabe wartet auf deine Bestätigung/)).toBeTruthy();
     expect(deck().some((id) => id.includes("-fe"))).toBe(true);   // unbeantwortete Tabellen: sicher ✗, sofort gebucht
     const vorher = deck();

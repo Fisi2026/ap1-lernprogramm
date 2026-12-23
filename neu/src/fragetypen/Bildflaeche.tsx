@@ -64,9 +64,10 @@ export function Lupe({ svg, beschriftung, tap = true }: { svg: string; beschrift
             (Kaestchen 24x24 = nur das Polster, SVG 0x0). ►► Der Kasten bekommt
             eine FESTE Breite, das SVG fuellt sie: `w-full`, Hoehe nach Seitenverhaeltnis.
             ⚠️ Der Fehler war seit N23 drin und von keinem Test bemerkt — der Test
-            fragte, OB der Dialog aufgeht, nicht, ob etwas darin steht. */}
+            fragte, OB der Dialog aufgeht, nicht, ob etwas darin steht.
+            HA1 (X08): am Handy mindestens 40rem breit, seitlich schiebbar – 92 % von 390 px vergroesserten kaum. */}
         <div style={{ background: BILDGRUND }}
-             className="max-h-[92vh] w-[92vw] max-w-[92vw] overflow-auto rounded-md p-3 [&_svg]:h-auto [&_svg]:w-full"
+             className="max-h-[92vh] w-[92vw] max-w-[92vw] overflow-auto rounded-md p-3 [&_svg]:h-auto [&_svg]:w-full max-md:[&_svg]:min-w-[40rem]"
              dangerouslySetInnerHTML={svgInhalt(svg)} />
         <DialogClose asChild>
           <Button type="button" variant="outline" size="icon-lg" aria-label="Schließen"

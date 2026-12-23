@@ -3235,3 +3235,9 @@ zeit	paket	id	art	feld	vorher	nachher	grund	beleg
 2026-12-23T00:40Z	BR9	rohe_elemente.json	regel	Ausnahme	Einstellungen.tsx <input>	LernstandDatei.tsx <input>	Die Dateiauswahl zog mit RO1 in eine andere Datei um; gleiche Ausnahme, neuer Ort	tools/waechter, check.sh
 2026-12-23T00:40Z	BR9	Ladezeit	app	huelle/faul.ts	Importkreis Fehler-Deck, Karteikarte, Kursabschnitt	KursAbschnitte liegt in eigener Datei, kein Kreis	Prüfregel „keine Zyklen“ war rot; ohne sichtbare Wirkung	tools/architektur.py, 4237 Tests
 2026-12-23T00:40Z	BR9	Code	app	Aufbau	12 zu lange oder zu verzweigte Funktionen	aufgeteilt, gleiches Verhalten	Qualitätsgrenzen waren überschritten	alter gegen neuen Code: 13.800 Rechenwege, 100.000 Suchtexte, 20.000 Tagespläne gleich
+2026-12-23T01:11Z	HA1	Simulation	app	Fragenübersicht am Handy	immer offen, rund 420 px hoch	zugeklappt mit Zahl der beantworteten Fragen, jede Frage beginnt oben	Frage begann erst am unteren Bildrand	Browser 390 px, ha1.jsdom.test.tsx
+2026-12-23T01:11Z	HA1	Simulation	app	Abgeben	beendet die Prüfung sofort	Rückfrage mit Zahl offener und markierter Fragen	Fehltipp war endgültig (BR7)	ha1.jsdom.test.tsx
+2026-12-23T01:11Z	HA1	Karteikarte	app	Rückseite, Notiz, Melden am Handy	zwischen Frage und Antworten	unter den Antworten	131 px Leeres schob die Antworten aus dem Bild	Browser 390 px, ha1.jsdom.test.tsx
+2026-12-23T01:11Z	HA1	Lupe	app	Bildbreite am Handy	335 px	mindestens 640 px, seitlich schiebbar	Schrift im Bild war kaum größer als in der Karte (X08)	Browser 390 px
+2026-12-23T01:11Z	HA1	Mehr Bereiche	app	Reihenfolge	Suche in der dritten Zeile	Suche zuerst	schlecht zu finden (SN1)	ha1.jsdom.test.tsx
+2026-12-23T01:11Z	HA1	Klausurvorbereitung, Einstellungen	aussehen	Breite bei 320 px	ragte 7 bis 8 px heraus	passt	Rand abgeschnitten	Browser 320 px

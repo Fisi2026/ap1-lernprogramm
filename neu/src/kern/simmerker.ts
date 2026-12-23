@@ -46,4 +46,4 @@ export function liesLauf(jetzt: number, sp: Ablage | null = sitzung()): Lauf | n
 }
 
 /** Wie viele Fragen des Laufs eine Antwort haben. */
-export const beantwortet = (lauf: Lauf): number => lauf.fragen.filter((_f, i) => lauf.antworten[i] !== undefined).length;
+export const beantwortet = (lauf: Lauf): number => lauf.fragen.filter((_f, i) => lauf.antworten[i] != null).length;

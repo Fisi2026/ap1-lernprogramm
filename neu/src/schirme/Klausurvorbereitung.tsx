@@ -120,13 +120,13 @@ export function Klausurvorbereitung({ lernstand, set = KLAUSUR_SET }: {
   const allesUebersprungen = auswahl.length > 0 && auswahl.every((id) => istGekonnt(stand, id));
 
   return (
-    <div className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-0">
+    <div className="grid min-h-0 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] gap-0">
       <div>
         <Klausurkopf set={set} stand={stand} bestand={bestand} themen={themen} gesamt={gesamt}
                      alle={alle} umschalten={umschalten} />
       </div>
 
-      <div className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto_auto] px-6 pt-3.5 pb-6 text-base">
+      <div className="grid min-h-0 grid-cols-1 grid-rows-[minmax(0,1fr)_auto_auto] px-6 pt-3.5 pb-6 text-base">
         {gesamt === 0 ? (
           <Card className="grid place-items-center px-8 text-center text-sm text-muted-foreground">
             Gerade kein Klausurstoff.

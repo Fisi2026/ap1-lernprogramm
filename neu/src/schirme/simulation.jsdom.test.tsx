@@ -214,6 +214,7 @@ describe("Die Abgabe und die Auswertung", () => {
     await starte(nutzer);
     const anzahl = navKnoepfe().length;
     await nutzer.click(screen.getByRole("button", { name: "Abgeben" }));
+    await nutzer.click(screen.getByRole("button", { name: "Jetzt abgeben" }));
 
     /* Nichts beantwortet: null Punkte, nicht bestanden — und das steht da. */
     expect(anzahl).toBeGreaterThan(0);
@@ -231,6 +232,7 @@ describe("Die Abgabe und die Auswertung", () => {
     await starte(nutzer);
     const anzahl = navKnoepfe().length;
     await nutzer.click(screen.getByRole("button", { name: "Abgeben" }));
+    await nutzer.click(screen.getByRole("button", { name: "Jetzt abgeben" }));
 
     const s = gespeichert()!;
     const h = s.simHistorie as Array<Record<string, unknown>>;
@@ -260,6 +262,7 @@ describe("Die Abgabe und die Auswertung", () => {
     const klappen = () => document.querySelectorAll('[data-slot="accordion-item"]').length;
     expect(klappen()).toBe(0);
     await nutzer.click(screen.getByRole("button", { name: "Abgeben" }));
+    await nutzer.click(screen.getByRole("button", { name: "Jetzt abgeben" }));
     expect(klappen()).toBeGreaterThan(0);
     /* Zu steht die Erklaerung NICHT im DOM; ein Klick auf EINE Frage zeigt genau ihre.
        ⚠️ Gemessen: Radix laesst die HUELLE `accordion-content` zu stehen und haengt nur ihre
@@ -277,6 +280,7 @@ describe("Die Abgabe und die Auswertung", () => {
     render(<App />);
     await starte(nutzer);
     await nutzer.click(screen.getByRole("button", { name: "Abgeben" }));
+    await nutzer.click(screen.getByRole("button", { name: "Jetzt abgeben" }));
     await nutzer.click(screen.getByRole("button", { name: "Zurück zum Start" }));
 
     expect(screen.getByRole("button", { name: "Prüfung starten" })).toBeTruthy();
@@ -336,6 +340,7 @@ describe("Neuladen und Bereichswechsel (BR7)", () => {
     const nutzer = await unterbrochen();
     await nutzer.click(screen.getByRole("button", { name: "Weitermachen" }));
     await nutzer.click(screen.getByRole("button", { name: "Abgeben" }));
+    await nutzer.click(screen.getByRole("button", { name: "Jetzt abgeben" }));
     cleanup();
     render(<App />);
     expect(screen.queryByRole("button", { name: "Weitermachen" })).toBeNull();

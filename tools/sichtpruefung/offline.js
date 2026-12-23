@@ -71,6 +71,7 @@ const cachesJetzt = (p) => p.evaluate(async () => {
   await p.waitForTimeout(800);
   erg.hinweisInSimulation = await p.getByText("Neue Fassung verfügbar").count();
   await p.getByRole("button", { name: "Abgeben" }).click();
+  await p.getByRole("button", { name: "Jetzt abgeben" }).click();   // HA1: Rueckfrage
   await p.waitForTimeout(800);
   erg.hinweisNachAbgabe = await p.getByText("Neue Fassung verfügbar").count();
   await p.screenshot({ path: path.join(AUS, "offline-update-hinweis.png") });

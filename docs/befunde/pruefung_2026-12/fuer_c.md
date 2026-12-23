@@ -69,3 +69,7 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - BR7, für BR8: `mess_simulation.mjs` zieht Prüfung 4 bis 6 mit (papier, korrektur, werte); Ablauf in `funde/BR7.md`. Zwischen Papier und Auswertung kein `hoch.sh`, sonst ändert sich die Ziehung.
 - BR8 (für KX2): `rechenweg.br8.test.ts` ist neu, Sollwert der Testzahl nachziehen; `v2/` ist nicht neu gebaut. In `neu/` sind 14 Schnappschüsse (`schnappschuss.jsdom.test.tsx`, Einzelfrage) rot, auch ohne BR8 (vermutlich die neuen Tipps, angenommen): Unterschied lesen, dann erneuern.
 - erledigt (BR9): Schnappschüsse aus BR7 und BR8 (14, nur „Tipp zeigen“), `v2/` gebaut, `check.sh` voll grün. KX2 muss nur noch prüfen, was nach BR9 kommt. Seit UE2 liefen Qualitätsgrenzen und Architektur rot, ohne dass es auffiel: Nach App-Paketen auch `python3 tools/qualitaet_ratsche.py` und `python3 tools/architektur.py` fahren.
+- erledigt (HA1): Lupe am Handy (X08), Suche vorn unter „Mehr“ (SN1), Rückfrage vor der Abgabe (BR7).
+- HA1 (für KX2): 9 neue Tests in `neu/`, gemessen 4246 bestanden und 2 übersprungen; Sollwert der Testzahl nachziehen, `v2/` bauen. `tools/sichtpruefung/offline.js` klickt jetzt „Jetzt abgeben“, noch nicht gefahren.
+- HA1 (für A3): Handy quer (844 × 390) lässt der Karteikarte nur rund 130 px Höhe; der Kopf könnte dort kompakt sein wie im Hochformat.
+- HA1 (für A5): Der Schließknopf der übrigen Dialoge (`components/ui/dialog.tsx`) heißt für Vorleseprogramme „Close“ statt „Schließen“.
