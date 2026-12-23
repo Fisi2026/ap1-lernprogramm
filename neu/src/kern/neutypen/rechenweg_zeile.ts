@@ -192,20 +192,32 @@ function fortlaufend(links: number | null, rechts: number | null, term: string):
   return Math.abs(erste - links) <= Math.min(0.01, 0.0005 * Math.abs(links)) + 1e-9 ? erste : rechts;
 }
 
+/** Links steht dieselbe Menge in anderer Einheit oder ein benannter Anteil, keine Rechnung mit falschem Ergebnis. */
+function nurUmgerechnet(linksText: string, rechtsText: string, links: number | null, rechts: number | null): boolean {
+  if (links === null || links === rechts) return false;
+  const erste = ZAHL.exec(rechtsText);
+  return umgerechnet(linksText, rechtsText) || (erste?.index === 0 && benanntOderUmgerechnet(linksText, rechtsText, links, zahl(erste[0])));
+}
+
+/** Eine Gleichung aus zwei Nachbarn der Kette; `letzte` = rechts steht das Ergebnis, sonst ein Zwischenterm. */
+function paarAus(linksText: string, rechtsText: string, letzte: boolean, namen: ReadonlyMap<string, number>): Paar {
+  const term = termWert(linksText, namen);
+  const m = letzte ? ZAHL.exec(rechtsText) : null;
+  const ergebnis = m ? zahl(m[0]) : null;
+  const rechts = letzte ? ergebnis : fortlaufend(term, termWert(rechtsText, namen), rechtsText);
+  const links = alsProzent(term, rechts, m ? rechtsText.slice(m.index + m[0].length) : "");
+  const gerundet = m !== null && /,\d$/.test(m[0]) && Math.abs(rechts ?? 0) >= 100;
+  return {
+    links: nurUmgerechnet(linksText, rechtsText, links, rechts) ? null : links,
+    rechts: rechts !== null && Number.isFinite(rechts) ? rechts : null,
+    text: linksText,
+    ...(gerundet ? { rundung: 0.05 } : {}),
+  };
+}
+
 /** Die Gleichungen einer Kettenliste; rechts vom letzten „=“ jeder Kette steht deren erste Zahl. */
 function paareAus(liste: readonly string[][], namen: ReadonlyMap<string, number>): Paar[] {
-  const paare: Paar[] = [];
-  for (const t of liste) {
-    for (let k = 0; k + 1 < t.length; k++) {
-      const m = k + 2 === t.length ? ZAHL.exec(t[k + 1]!) : null;
-      const rechts = k + 2 === t.length ? (m ? zahl(m[0]) : null) : fortlaufend(termWert(t[k]!, namen), termWert(t[k + 1]!, namen), t[k + 1]!);
-      const links = alsProzent(termWert(t[k]!, namen), rechts, m ? t[k + 1]!.slice(m.index + m[0].length) : "");
-      const erste = ZAHL.exec(t[k + 1]!);
-      const nurUmgerechnet = links !== null && links !== rechts && (umgerechnet(t[k]!, t[k + 1]!) || (erste?.index === 0 && benanntOderUmgerechnet(t[k]!, t[k + 1]!, links, zahl(erste[0]))));
-      paare.push({ links: nurUmgerechnet ? null : links, rechts: rechts !== null && Number.isFinite(rechts) ? rechts : null, text: t[k]!, ...(m && /,\d$/.test(m[0]) && Math.abs(rechts ?? 0) >= 100 ? { rundung: 0.05 } : {}) });
-    }
-  }
-  return paare;
+  return liste.flatMap((t) => t.slice(1).map((rechts, k) => paarAus(t[k]!, rechts, k + 2 === t.length, namen)));
 }
 const stimmig = (p: readonly Paar[]): boolean => p.length > 0 &&
   p.every((x) => x.links !== null && x.rechts !== null && Math.abs(x.links - x.rechts) <= Math.max(0.01, 0.005 * Math.abs(x.rechts)));

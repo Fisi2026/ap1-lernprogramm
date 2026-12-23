@@ -134,13 +134,14 @@ function useMeldeNachschub() {
    N46-19 (WCAG 2.4.3): beim Bereichswechsel geht der Fokus auf die h1 – nicht beim ersten Laden. */
 function useTitelUndFokus(bereich: Bereich, titel: string, ohneFokus: boolean) {
   const titelRef = useRef<HTMLHeadingElement>(null);
-  const vorher = useRef(bereich);
+  const vorher = useRef({ bereich, ohneFokus });
   useEffect(() => { document.title = `${titel} – AP1-Lernprogramm`; }, [titel]);
   useEffect(() => {
-    if (vorher.current === bereich) return;
-    vorher.current = bereich;
-    /* A67, SN1: `kurs`, `kurz` und `spickzettel` mit Ziel fokussieren den Abschnitt selbst. */
-    if (!ohneFokus) titelRef.current?.focus();
+    const alt = vorher.current;
+    vorher.current = { bereich, ohneFokus };
+    /* A67, SN1: `kurs`, `kurz` und `spickzettel` mit Ziel fokussieren den Abschnitt selbst.
+       KE1: Fällt das Ziel weg („Alle Module“), verschwindet der gedrückte Knopf – dann auch auf die h1. */
+    if (!ohneFokus && (alt.bereich !== bereich || alt.ohneFokus)) titelRef.current?.focus();
   }, [bereich, ohneFokus]);
   return titelRef;
 }

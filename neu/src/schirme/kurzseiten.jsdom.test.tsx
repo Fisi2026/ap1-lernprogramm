@@ -23,6 +23,16 @@ describe("Kurzseiten", () => {
     expect(screen.queryByRole("alert")).toBeNull();
     await n.click(screen.getByRole("button", { name: "Alle Kurzseiten" }));
     expect(screen.getByRole("navigation", { name: "Kurzseiten" })).toBeTruthy();
+    expect(document.activeElement, "KE1: Fokus auf der Überschrift, nicht verloren").toBe(screen.getByRole("heading", { level: 1 }));
+  });
+
+  it("KE1: auch „Alle Module“ im Kurs setzt den Fokus auf die Überschrift, das erste Laden nicht", async () => {
+    const n = start("#kurs=3.1");
+    await n.click(screen.getByRole("button", { name: "Alle Module" }));
+    expect(document.activeElement).toBe(screen.getByRole("heading", { level: 1 }));
+    cleanup();
+    start("#kurz");
+    expect(document.activeElement).toBe(document.body);
   });
 
   it("zwei Themen mit derselben Kursnummer: der Knopf springt auf das richtige", async () => {

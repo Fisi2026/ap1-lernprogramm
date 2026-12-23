@@ -26,6 +26,8 @@ export const FEHLER_GRENZEN = {
 } as const;
 
 const GERAET = /^[A-Za-z0-9-]{16,64}$/;
+/** Leer oder 1.2.3, wie `appversion.config.ts` sie setzt: Freitext gehört nicht in dieses Feld (E30). */
+const VERSION = /^(?:\d+\.\d+\.\d+)?$/;
 
 /** Entfernt, was eine Route oder eine Frage verrät: Frage-Kennungen (`M03-907`, `FALL-01c`)
     und Query/Hash in Adressen (`…/v2/#frage=…`). */
@@ -70,13 +72,17 @@ function pruefeKopf(f: Gelesen): string | { bereich: string; meldung: string } {
   return { bereich, meldung };
 }
 
+function pruefeVersion(version: string): string | null {
+  if (version.length > FEHLER_GRENZEN.version) return "Version zu lang";
+  return VERSION.test(version) ? null : "Version ungültig";
+}
+
 function pruefeRest(f: Gelesen, o: Felder): string | { geraet: string } {
   const { stack, geraet, version } = f;
   if (typeof o.stack !== "undefined" && typeof o.stack !== "string") return "Stack ist kein Text";
   if (stack.length > FEHLER_GRENZEN.stack) return "Stack zu lang";
   if (!geraet || !GERAET.test(geraet)) return "Gerätekennung ungültig";
-  if (version.length > FEHLER_GRENZEN.version) return "Version zu lang";
-  return { geraet };
+  return pruefeVersion(version) ?? { geraet };
 }
 
 export function pruefeFehler(roh: unknown): FehlerPruefung {

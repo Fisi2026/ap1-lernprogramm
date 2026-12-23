@@ -139,7 +139,9 @@ describe("Untere Leiste", () => {
     breite(true);
     oeffne("#start");
     await userEvent.click(screen.getByRole("button", { name: "Mehr Bereiche" }));
-    const namen = within(screen.getByRole("dialog")).getAllByRole("button").map((b) => b.textContent!).filter((t) => t !== "Close");
+    const alle = within(screen.getByRole("dialog")).getAllByRole("button").map((b) => b.textContent!);
+    expect(alle, "KE1: Schließknopf auf Deutsch").toContain("Schließen");
+    const namen = alle.filter((t) => t !== "Schließen");
     expect(namen[0]).toBe("Suche");
     expect(new Set(namen).size).toBe(namen.length);
     expect(namen).toContain("Kurs");

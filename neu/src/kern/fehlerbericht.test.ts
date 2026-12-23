@@ -26,7 +26,7 @@ describe("baueBericht", () => {
   it("verträgt Würfe, die kein Error sind, und überlange Meldungen", () => {
     expect(baueBericht("stat", "nur Text", GERAET, "1").meldung).toBe("nur Text");
     expect(baueBericht("stat", undefined, GERAET, "1").stack).toBe("");
-    const lang = baueBericht("stat", new Error("x".repeat(999)), GERAET, "1");
+    const lang = baueBericht("stat", new Error("x".repeat(999)), GERAET, "1.39.0");
     expect(lang.meldung).toHaveLength(FEHLER_GRENZEN.meldung);
     expect(pruefeFehler(lang).ok).toBe(true);
   });

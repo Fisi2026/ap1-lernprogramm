@@ -141,9 +141,9 @@ if [ -d neu ]; then
     elif [ -n "${VITEST_SHARD:-}" ]; then
       # N42: ein Shard faehrt nur einen Teil (Summe + Schwellen prueft `teil tests-merge`) - hier gilt nur: alle Tests des Shards gruen.
       ok "Umbau neu/ Tests Shard $VITEST_SHARD ($NEU_N gruen)"
-    # Grosse Pruefung (23.12.2026): KX2 4293, K7 4485, K8 4546, KX7 4669, KZ1 4702 gruen gemessen, Sollwert von 2409 nachgezogen.
-    elif [ "$NEU_N" -lt 4702 ]; then
-      melde "Umbau neu/ Tests: nur $NEU_N Tests gefahren (erwartet mindestens 4702) - faehrt der Lauf ins Leere?"
+    # Grosse Pruefung (23.12.2026): KX2 4293, K7 4485, K8 4546, KX7 4669, KZ1 4702, KE1 4752 gruen gemessen, Sollwert von 2409 nachgezogen.
+    elif [ "$NEU_N" -lt 4752 ]; then
+      melde "Umbau neu/ Tests: nur $NEU_N Tests gefahren (erwartet mindestens 4752) - faehrt der Lauf ins Leere?"
     else
       ok "Umbau neu/ Tests ($NEU_N gruen)"
     fi

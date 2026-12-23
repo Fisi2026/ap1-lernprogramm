@@ -35,7 +35,7 @@ export const BILDGRUND = "#eef1f5";
       von dort, statt sie — wie die alte App — von Hand nachzubauen.
    N25 P4: seit dem shadcn-Baustein `Dialog` (statt Radix direkt). Sein Inhalt ist
       ein zentriertes Kästchen; hier wird er zur Vollfläche mit dunklem Grund, und
-      der eingebaute Schließknopf („Close") weicht dem deutschen „Schließen". */
+      der eingebaute Schließknopf weicht dem eigenen auf heller Fläche. */
 export function Lupe({ svg, beschriftung, tap = true }: { svg: string; beschriftung: string; tap?: boolean }) {
   const [offen, setOffen] = useState(false);
   return (

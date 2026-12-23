@@ -1,6 +1,6 @@
-# Zwischenbericht der großen Prüfung (Stand nach KZ2, 23.12.2026)
+# Zwischenbericht der großen Prüfung (Stand nach KE1, 23.12.2026)
 
-376 von 391 Paketen fertig, die Endprüfung kommt noch dazu. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. Der volle Prüflauf (`check.sh`) ist grün, `v2/` neu gebaut (`funde/KZ1.md`, `funde/KZ2.md`).
+394 von 420 Paketen fertig. Offen sind die Endprüfung und danach der Werkzeugtest. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. Der volle Prüflauf (`check.sh`) ist grün, `v2/` neu gebaut (`funde/KE1.md`).
 
 | Thema | Geprüft | Geändert |
 |---|---|---|
@@ -18,7 +18,7 @@
 | Rechenwege (T01–T05) | 148 Rechenfragen | typischer Fehler in jeder Erklärung ergänzt |
 | Schwierigkeit (SE1–SE4) | 1.619 blind geschätzt | 109 Stufen |
 | Lehrtext (L01–L08, L99, QL1–QL7) | 8 Kursdateien und Spickzettel | siehe `funde/` |
-| Zweitprüfung und dritte Prüfung (läuft) | 1.387 Urteile | 174 berichtigt, 1.213 bestätigt |
+| Zweitprüfung und dritte Prüfung (fertig) | 1.649 Urteile zu 1.321 Fragen und Teilaufgaben | 237 davon berichtigt, keine uneinig |
 | Stichprobe (ST1–ST4) | 200 blind gelöst | 5 echte Mängel (2,5 %), keine falsche Lösung |
 
 Eine Zeile je Änderung steht in `aenderungen.txt`, der Mangel je Frage in `funde/<Paket>.md`. Vier doppelte Fragen gelöscht (dein Entscheid).
@@ -53,6 +53,9 @@ Eine Zeile je Änderung steht in `aenderungen.txt`, der Mangel je Frage in `fund
 - **Fremder Blick (FB1):** Azubi und Ausbilder (beide KI) nannten 15 klare Stolperstellen, 14 sind behoben.
 - **Konsole und Code-Aufgaben (Z317, KX7):** `sudo` vor einem Befehl zählt nicht mehr als Fehler; eine richtige Zeile an falscher Stelle gilt nicht mehr ungeprüft als richtig.
 - **Rechenfragen (KZ1):** „8,33 Prozent“ oder „GP = 4 Tage“ gelten im Ergebnisfeld nicht mehr als falsch.
+- **Dritte Prüfung (Z301 bis Z322):** Alle blind gelösten Lösungen stimmten, darunter 60 von 60 zufälligen geschlossenen Fragen. Berichtigt wurde vor allem die Bewertung: Richtige Antworten in eigenen Worten bekamen zu wenig Punkte.
+- **Wie gut die Prüfer sind (Eichung Z300, Z320):** Beide Konten fanden im ersten Satz 14 von 20 versteckten Fehlern (nötig 16), nach geschärftem Auftrag im zweiten 12 von 14 (nötig 11). Einzelne Fehler können also noch im Pool stecken.
+- **Bedienung ohne Maus (KE1):** Nach „Alle Module“ ging die Stelle verloren, und der Schließknopf wurde englisch vorgelesen; beides behoben.
 - **Neu zum Lernen:** Tipp-Knopf, 80 Abkürzungen und 56 Fachbegriffe im Lexikon, Kurzseiten und Formelsammlung in der App.
 - **Neu in der App:** Tagesplan, Suche, eigene Notizen, Fehler-Deck nach Thema, Kurzübung, drei Übungsprüfungen in der Simulation, bessere Handy-Ansicht (`funde/UE2.md`, `LP2.md`, `SN1.md`, `HA1.md`, `KS5.md`, `PA1.md`).
 
@@ -69,5 +72,5 @@ Alle Punkte mit Belegen stehen in `offen.md`. Die wichtigsten:
 - Ob der Zweig am Ende live geht.
 
 ## Noch ungeprüft
-- Der Rest der Zweitprüfung und der dritten Prüfung, danach die Endprüfung mit eigener Kontrolle (KE1) und die Freigabeseite.
+- Die Endprüfung mit frischen Prüfern, die Probe für den Livegang, die Freigabeseite und der letzte Prüflauf (X19).
 - Mutationstest: auf dem Zweig nicht gemessen, das macht erst der Nachtlauf nach dem Livegang.
