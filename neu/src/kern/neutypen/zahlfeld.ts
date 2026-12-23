@@ -11,9 +11,11 @@ const ohnePunkt = (s: string): string => s.replace(/\.$/, "");
 /* Schreibweisen DERSELBEN Einheit, die `EINHEITEN` nicht kennt: ein Zahlfeld ist sicher, der Lerner koennte sich
    „12 Stunden“ im Std.-Feld also nicht selbst gutschreiben (pruefer 16.12.2026). */
 const GLEICHE: ReadonlyArray<readonly string[]> = [
-  ["s", "sek", "sekunde", "sekunden"], ["min", "minute", "minuten"], ["h", "std", "stunde", "stunden"], ["d", "tag", "tage", "tagen"],
-  ["woche", "wochen"], ["monat", "monate", "monaten"], ["jahr", "jahre", "jahren"], ["stk", "stück"],
+  ["s", "sek", "sec", "sekunde", "sekunden"], ["min", "minute", "minuten"], ["h", "std", "stunde", "stunden"], ["d", "tag", "tage", "tagen"],
+  ["woche", "wochen"], ["mon", "monat", "monate", "monaten"], ["jahr", "jahre", "jahren"], ["stk", "stück"],
+  ["%", "prozent"], ["pkt", "punkt", "punkte", "punkten"],
 ];
+const istEinheit = (w: string): boolean => GLEICHE.some((g) => g.includes(w.toLowerCase())) || (zahlMitEinheit("1 " + w)?.einheit ?? "") !== "";
 /** „Mb“ (Bit) ist nicht „MB“, „mW“ nicht „MW“: bei kurzen Einheiten zaehlt die Schreibung von b und einem m am Anfang –
     ausser der Lerner tippt alles klein („100 mb“). „MBit“ = „Mbit“ = „Mb“. */
 export function gleicheEinheit(ist: string, soll: string): boolean {
@@ -50,4 +52,16 @@ export function saubereZahl(eingabe: unknown, einheit = ""): number | null {
   /* Feld ohne Einheit: jede bekannte Einheit zaehlt wie in der Kalkulation (Nutzer-Entscheid 10). */
   if (z.einheit === "" || soll === "") return z.wert;
   return z.einheit === zahlMitEinheit("1 " + soll)?.einheit ? z.wert : null;   // „5 Euro“ im €-Feld
+}
+
+/* Worte und Zeichen, die das Ergebnis umkehren, einschraenken oder einen zweiten Wert bzw. eine andere Einheit nennen. */
+const VERDREHT = /[!<>≤≥≠≈]|(?:^|[^\p{L}])(?:nicht|nie|ohne|kein\p{L}*|falsch|minus|statt|anstatt|oder|und|bzw|bis|weniger|mehr|mindestens|höchstens|maximal|minimal|unter|über|pro|je|mal|cent|ct|tausend|tsd|mio|mrd|million\p{L}*|milliard\p{L}*)(?![\p{L}])/iu;
+/** KZ1: Worte um das Ergebnis („GP = 4 Tage“, „620 € teurer“) fallen weg – nur ohne weitere Ziffer, hinten nur nach einer Einheit,
+    nie bei `VERDREHT` oder einer Einheit im Vorspann. Den Rest der Worte kann die App nicht lesen: der Aufrufer laesst den Lerner bestaetigen. */
+export function ohneWorte(eingabe: string): string {
+  const t = glatt(eingabe), vor = /^([^0-9=:]+)[=:]\s*/.exec(t);
+  if (VERDREHT.test(t) || (vor && vor[1]!.split(/[^\p{L}%€]+/u).some((w) => w !== "" && istEinheit(w)))) return t;
+  const rest = vor ? t.slice(vor[0].length) : t;
+  const nach = /^([^\p{L}€%]*[0-9]\s*[^\s0-9]+)\s+([^0-9=]+)$/u.exec(rest);
+  return nach && !nach[2]!.split(/[^\p{L}%€]+/u).some((w) => w !== "" && istEinheit(w)) ? nach[1]! : rest;
 }

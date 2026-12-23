@@ -14,7 +14,7 @@ import { toleranzFuer } from "../zahlen.ts";
 import { istHalbePunkte } from "./punkteliste.ts";
 import { lage, liesZeilen, zahlText, type Lage, type Zeile } from "./rechenweg_zeile.ts";
 import type { Need, ElementUrteil, NeuFrage, NeuTyp } from "./vertrag.ts";
-import { saubereZahl } from "./zahlfeld.ts";
+import { ohneWorte, saubereZahl } from "./zahlfeld.ts";
 
 interface Schritt { id: string; punkte: number; wert: number; tol: number; folge?: string; gleich?: string }
 const ID = /^[A-Za-z_][A-Za-z0-9_]*$/;
@@ -217,14 +217,18 @@ function bewerte(frage: NeuFrage, werte: unknown): ElementUrteil[] {
   const w = leseWerte(werte);
   const zeilen = liesZeilen(w.zeilen.slice(0, 40));
   /* BR8: „0,4 Punkte (B gewinnt)“ – die Erlaeuterung in Klammern kann richtig oder falsch sein, der Lerner bestaetigt. */
-  const ergText = w.ergebnis.replace(/\s*\([^()]*\)\s*$/, "");
-  const erg = ergText.trim() === "" ? null : saubereZahl(ergText, einheit(frage));
+  const ohneKlammer = w.ergebnis.replace(/\s*\([^()]*\)\s*$/, "");
+  const lies = (t: string): number | null => (t.trim() === "" ? null : saubereZahl(t, einheit(frage)));
+  const glatt = lies(ohneKlammer);
+  /* KZ1: „GP = 4 Tage“, „620 € teurer“ – ebenso nur zum Bestaetigen. */
+  const erg = glatt ?? lies(ohneWorte(ohneKlammer));
+  const zusatz = ohneKlammer !== w.ergebnis ? "Die Erläuterung in Klammern" : glatt === null ? "Die Worte neben der Zahl" : "";
   const beste = besterWeg(frage, zeilen, erg, ergId);
   const u = beste?.urteile ?? new Map<string, Urteil>();
   schlageGenannteVor(frage, u, zeilen);
   const uErg = ergId === undefined ? undefined : u.get(ergId);
-  if (uErg?.vorschlag && ergText !== w.ergebnis && ergId !== undefined)
-    u.set(ergId, { ...uErg, sicher: false, grund: `${uErg.grund ? uErg.grund + " " : ""}Die Erläuterung in Klammern kann die App nicht lesen – prüfe sie selbst.` });
+  if (uErg?.vorschlag && zusatz && ergId !== undefined)
+    u.set(ergId, { ...uErg, sicher: false, grund: `${uErg.grund ? uErg.grund + " " : ""}${zusatz} kann die App nicht lesen – prüfe sie selbst.` });
   merkeAnderenSchritt(frage, u, zeilen, beste?.benutzt, erg);
   return alle(frage).map((s) => {
     const x = u.get(s.id) ?? { vorschlag: false, sicher: true };

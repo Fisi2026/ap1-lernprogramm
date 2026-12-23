@@ -227,7 +227,7 @@
     "gebiet": "A3",
     "typ": "erklaeren",
     "schwierigkeit": 1,
-    "frage": "Erkläre den Begriff: Pseudonymisierung und grenze sie von der Anonymisierung ab.",
+    "frage": "Erkläre den Begriff: Pseudonymisierung. Grenze sie auch von der Anonymisierung ab.",
     "musterloesung": "Pseudonymisierung ist ein Verfahren, bei dem personenbezogene Daten so verarbeitet werden, dass sie ohne den Einsatz zusätzlicher Informationen nicht mehr einer bestimmten Person zugeordnet werden können. Dies erfordert einen separaten Schlüssel oder ein ID-Mapping. Im Gegensatz zur Anonymisierung ist Pseudonymisierung rückgängig zu machen: Mit dem Schlüssel kann die Person wieder identifiziert werden. Bei der Anonymisierung ist der Personenbezug dagegen endgültig entfernt. Beispiel: Kundendaten werden unter der Nummer '12345' gespeichert, der zugehörige Name + die Zuordnung befinden sich in einer separaten, geschützten Datei.",
     "punkteliste": {
       "punkte": [

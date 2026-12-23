@@ -66,3 +66,15 @@ describe("BR8: Erlaeuterung in Klammern hinter dem Ergebnis", () => {
   it("ohne Klammer bleibt es sicher", () => expect(urteil(bezug, [], "1.529,10 €").e).toMatchObject({ vorschlag: true, sicher: true }));
   it("ein zweiter Wert ohne Klammer zaehlt weiter nicht", () => expect(urteil(bezug, [], "1.529,10 € oder 1.600 €").e).toMatchObject({ vorschlag: false }));
 });
+
+describe("KZ1: Worte vor oder nach dem Ergebnis", () => {
+  it.each(["Bezugspreis = 1.529,10 €", "1.529,10 € insgesamt", "BP = 1529,1", "Bezugspreis: 1.529,10 €", "Preis = 1.529,10 € für alle"])("„%s“ wird vorgeschlagen, der Lerner bestaetigt", (t) => {
+    const e = urteil(bezug, [], t).e;
+    expect(e).toMatchObject({ vorschlag: true, sicher: false });
+    expect(e?.grund).toContain("prüfe");
+  });
+  it.each(["BP = 1.600 €", "1.600 € insgesamt", "1.529,10 GB insgesamt", "1.529,10 insgesamt", "Preis = 1.529,10 GB", "3 * 5 = 1.529,10 €", "1.529,10 € statt 1.600 €",
+    "nicht: 1.529,10 €", "Preis != 1.529,10 €", "x <= 1.529,10 €", "1.529,10 € nicht", "1.529,10 € oder mehr", "Cent: 1.529,10", "1.529,10 € pro Jahr", "Minuten: 1.529,10", "1.529,10 € Euro"])("„%s“ zaehlt nicht", (t) =>
+    expect(urteil(bezug, [], t).e).toMatchObject({ vorschlag: false }));
+  it("„=“ allein davor bleibt sicher", () => expect(urteil(bezug, [], "= 1.529,10 €").e).toMatchObject({ vorschlag: true, sicher: true }));
+});
