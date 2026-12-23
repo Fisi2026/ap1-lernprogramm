@@ -8,12 +8,11 @@ import { Label } from "@/components/ui/label";
 import { neuMaximum, neuUrteile } from "@/kern/neutypen/register";
 import { leseAntwort, type ElementUrteil, type NeuAntwort, type NeuFrage } from "@/kern/neutypen/vertrag";
 import { brauchtBestaetigung, erreicht, zaehlt } from "@/kern/neutypen/vorschlag";
+import { punkteText } from "@/lib/punktetext";
 import type { EingabeProps } from "./vertrag";
 
 /** Was zu einem Element angezeigt wird. */
 export interface ElementText { name: string; loesung: string }
-
-const punkteText = (n: number): string => String(Math.round(n * 100) / 100).replace(".", ",");
 
 export function Bestaetigung({ urteile, texte, maximum, antwort, aufAntwort, aufgegeben = false, nurAnzeige = false, hoechstens }: {
   urteile: readonly ElementUrteil[];

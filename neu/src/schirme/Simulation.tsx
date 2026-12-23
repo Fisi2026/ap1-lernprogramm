@@ -48,6 +48,7 @@ import {
 import { satzLauf, startbareSaetze, type Satzpruefung } from "@/kern/uebungssatz";
 import { Abgabe } from "./Abgabe";
 import { uhrzeit } from "./uhrzeit";
+import { punkteText } from "@/lib/punktetext";
 import { neuerMischer } from "@/kern/anzeige";
 import { beantwortet, liesLauf, merkeLauf, vergissLauf } from "@/kern/simmerker";
 import { MischKontext } from "@/fragetypen/mischung";
@@ -313,14 +314,14 @@ function Historie({ historie }: { historie: NonNullable<Lernstand["simHistorie"]
             <div
               className="w-full rounded-t-[2px] bg-chart-1"
               style={{ height: Math.max(3, e.prozent * 0.7) }}
-              title={String(e.datum) + ": " + e.prozent + " %"}
+              title={String(e.datum) + ": " + punkteText(e.prozent) + " %"}
             />
           </div>
         ))}
       </div>
       <p className="mt-3 text-[0.8125rem] text-muted-foreground">
         {historie.slice(-5).reverse()
-          .map((e) => String(e.datum) + ": " + e.prozent + " % (Note " + String(e.note) + ")")
+          .map((e) => String(e.datum) + ": " + punkteText(e.prozent) + " % (Note " + String(e.note) + ")")
           .join(" · ")}
       </p>
     </Card>
@@ -548,8 +549,8 @@ function Auswertungsschirm({ a, ariaAltTexte, aufNeu, aufSelbst, aufBestaetigt }
     <div className="min-h-0 overflow-auto px-6 pt-4 pb-6">
       <div className="flex flex-col gap-4">
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          <Kennzahl gross={a.erg.punkte + " / " + a.erg.gesamt} klein={offen ? "Punkte (vorläufig)" : "Punkte"} />
-          <Kennzahl gross={a.erg.prozent + " %"} klein="Ergebnis" />
+          <Kennzahl gross={punkteText(a.erg.punkte) + " / " + punkteText(a.erg.gesamt)} klein={offen ? "Punkte (vorläufig)" : "Punkte"} />
+          <Kennzahl gross={punkteText(a.erg.prozent) + " %"} klein="Ergebnis" />
           {/* Zugprobe P3-Rest2 (10.12.2026): solange Selbstbewertungen fehlen, zaehlen offene Aufgaben 0 – Note und
               „bestanden“ koennen noch kippen (gemessen 11 von 300 Laeufen bei 70 % richtig). Also auch hier „vorläufig“. */}
           <Kennzahl gross={"Note " + a.erg.note.note} klein={offen ? a.erg.note.text + " (vorläufig)" : a.erg.note.text} />
@@ -601,7 +602,7 @@ function JeAufgabe({ je }: { je: ReturnType<typeof jeAufgabe> }) {
             <b>{e.aufgabe.nr}. Aufgabe</b> — {e.aufgabe.titel}
           </div>
           <div className="text-[0.8125rem] text-muted-foreground tabular-nums">
-            {e.richtig} von {e.gesamt} Fragen voll richtig · {e.punkte} / {e.maxPunkte} Punkte ({e.quote} %)
+            {e.richtig} von {e.gesamt} Fragen voll richtig · {punkteText(e.punkte)} / {punkteText(e.maxPunkte)} Punkte ({e.quote} %)
           </div>
           <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-muted">
             <div className="h-full rounded-full bg-chart-1" style={{ width: e.quote + "%" }} />
