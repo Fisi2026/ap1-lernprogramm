@@ -2147,3 +2147,42 @@ M01-539	bestaetigt	Z422: Zuschlag auf die Gesamtkosten, vier Formeln und der gez
 M01-603	bestaetigt	Z422: Retrospektive betrifft Zusammenarbeit, Review das Produkt, Lessons Learned abgeschlossene Projekte.
 M01-734	bestaetigt	Z422: Halluzination ist die einzige echte Grenze; 50-Prozent-Marke, DSGVO-Verbot und Wortlautzwang sind falsch.
 M01-775	berichtigt	Z422: „Speicherfehler“ nannte den Arbeitsspeicher; jetzt Pieptöne nach Einbau eines Riegels, Erklärung angepasst.
+M03-089	bestaetigt	Z426: Private Netze ohne NAT, daher braucht der Router Port 443 nicht; drei Aussagen richtig, MAC-Wechsel und Kapselung richtig verneint.
+M03-090	bestaetigt	Z426: Fünf Störungen, je eine Schicht; TLS auf Schicht 6 folgt der Lehrbuchkonvention und bleibt durch Ausschluss eindeutig.
+M03-091	bestaetigt	Z426: DNS, TLS, TCP, Router und MAC-Adresse; in keiner Lücke ist eine zweite Auswahl haltbar.
+M03-092	bestaetigt	Z426: Lücke in den Sequenznummern löst erneutes Senden aus; weder Router noch neuer Handshake heilen den Verlust.
+M03-093	bestaetigt	Z426: Fremde Netze für DNS- und Webserver stehen in der Frage, darum ARP zum Gateway vor DNS.
+M03-101	bestaetigt	Z426: 12 Mio. Pixel mal 3 Byte sind 36 MB; auch binär (34,3) passt keine andere Auswahl.
+M03-102	bestaetigt	Z426: 10.000 Mbit in 100 s sind 100 Mbit/s; 12,5 wären Megabyte, Fehlerwerte nachgerechnet.
+M03-103	bestaetigt	Z426: 600.000 Zeichen sind bei der genannten Umrechnung 600 KB, 586 gehört zu 1.024.
+M03-104	berichtigt	Z426: „20 % Reserve“ ließ auch 700 ÷ 0,8 = 875 W zu, dann wäre 900 W richtig; Bezug auf die Summe steht jetzt da.
+M03-105	bestaetigt	Z426: Hyperthreading macht aus 16 Kernen 32 logische; 56 entsteht nur durch Malnehmen mit dem Takt.
+M03-106	bestaetigt	Z426: Fehlende 2 GB werden ausgelagert; Umwidmen von Grafikspeicher oder Selbstabschaltung gibt es nicht.
+M03-107	bestaetigt	Z426: Batterie überbrückt Ausfall und Schwankung; Blitzschutz und Spannungsanhebung sind keine Aufgabe der USV.
+M03-108	berichtigt	Z426: CPU und Netzteil sind keine Peripherie; die Frage spricht jetzt von Hardware-Komponenten, Paare unverändert.
+M03-109	berichtigt	Z426: „günstiger als Singlemode“ nannte rechts die andere Glasfaser und verriet Multimode; jetzt ohne den Namen.
+M03-110	berichtigt	Z426: Desktop und Plattform standen auf beiden Seiten; DaaS und PaaS sind jetzt mit anderen Worten beschrieben.
+M03-112	berichtigt	Z426: Nur die falschen Antworten waren absolut formuliert; drei neue nennen einen scheinbaren Grund, TCO bleibt richtig.
+M03-113	berichtigt	Z426: Mehraufwand war vertretbar und Internet im eigenen Haus wirklich entbehrlich; beide Antworten jetzt eindeutig falsch.
+M03-118	bestaetigt	Z426: 20 W und 22 W sind im Bild die kleinsten Werte, das ergibt 12 € und 13,20 €; Balkenbeschriftung stimmt.
+M03-203	bestaetigt	Z426: FAT32 lesen alle drei Geräte; NTFS scheitert am Mac beim Schreiben, HFS+ und Ext4 an Windows.
+M03-204	bestaetigt	Z426: Journaling und 4 GB; Nebensatz zur Partitionsgröße in der Erklärung ist zweifelhaft und steht in offen.md.
+M03-208	bestaetigt	Z426: Kontakte, Angebote und Verlauf sind Vertriebsaufgaben; ein DBMS wäre nur der Speicher darunter.
+M03-209	bestaetigt	Z426: Nur die Zusammenführung aller Bereiche trifft zu; Benutzerkonten verwaltet ein Verzeichnisdienst.
+M03-212	bestaetigt	Z426: 400 ms gegen 150 ms Richtwert; 50 Mbit/s und scharfes Bild schließen die Bandbreite aus.
+M03-302	bestaetigt	Z426: 12 W durch 5 V sind 2,4 A; 0,5 gehört zu 24 V, 0,42 ist der Kehrwert.
+M03-303	bestaetigt	Z426: 1.440 kWh mal 0,32 € sind 460,80 €; 1.440 ist der Verbrauch und kein Betrag.
+M03-304	bestaetigt	Z426: 500 durch 0,9 sind 555,6 W, einzig 556 passt; 450 läge unter der Ausgangsleistung.
+M03-305	bestaetigt	Z426: 24.000 Mbit durch 100 sind 240 s; 30 s vergisst den Faktor 8, binär 258 steht nicht zur Wahl.
+M03-306	bestaetigt	Z426: Ohne Löschen liegen am Ende 45 Sicherungen zu 8 GB, also 360 GB; die anderen Werte setzen falsche Tage an.
+M03-308	bestaetigt	Z426: 750 MB je Stunde sind 6.000 Mbit in 3.600 s, also 1,67; 0,21 sind Megabyte je Sekunde.
+M03-309	bestaetigt	Z426: Router, Switch, Access Point und Hub je an einem eigenen Merkmal erkennbar; Medienkonverter bleibt übrig.
+M03-310	bestaetigt	Z426: 55 m bei 10 Gbit/s trennt Cat 6 von Cat 7, 1.000 Mbit/s Cat 5e; die 100-Mbit/s-Zeile wäre Cat 5.
+M03-312	bestaetigt	Z426: Einkauf, Lager, Fertigung, Prüfung, Verkauf; „Fertige Teile prüfen“ legt die Stelle der Kontrolle fest.
+M03-314	bestaetigt	Z426: Sechs Zellen nachgerechnet, 520.000 minus 320.000 ergibt quer wie senkrecht 200.000 EUR.
+M03-401	bestaetigt	Z426: Ethernet und Switch auf 2, IP und Router auf 3; HTTP liegt auf 7, Kabel und Stecker auf 1.
+M03-461	bestaetigt	Z426: Anwendungs-, Vermittlungs- und Bitübertragungsschicht über Nummer und Aufgabe eindeutig.
+M03-462	bestaetigt	Z426: CPU, Cache, SSD; je Lücke bleiben auch grammatisch passende falsche Wörter übrig.
+M03-471	bestaetigt	Z426: Nur der Router-Kasten hängt am Internet, Switch und PCs liegen in falschen Zonen.
+M03-472	bestaetigt	Z426: Zonen liegen auf den beschrifteten Kästen, IP und Routing gehören zu Kasten 3.
+M03-504	bestaetigt	Z426: Formeln je Schritt nachgerechnet; auf der Rundungsgrenze (170,625) zählen 170,62 und 170,63.

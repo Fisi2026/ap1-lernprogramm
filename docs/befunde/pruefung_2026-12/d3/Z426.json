@@ -1,0 +1,303 @@
+{
+ "M03-089": {
+  "blind": "Richtig sind 1 (beide Switches werten nur den Ethernet-Frame aus, Ziel-MAC), 2 (Router entscheidet anhand der Ziel-IP) und 3 (Portnummer 443 im TCP-Segment, für die Weiterleitung nicht nötig).",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Ein Layer-2-Switch leitet Frames anhand der Ziel-MAC-Adresse über seine MAC-Tabelle weiter.",
+   "Richtig: Der Router trifft die Wegewahl auf Schicht 3 anhand der Ziel-IP-Adresse und seiner Routingtabelle.",
+   "Richtig: Ports gehören zum TCP-Header auf Schicht 4, reines Switching und Routing werten sie nicht aus.",
+   "Falsch: Ein Layer-2-Switch wertet keine IP-Adressen aus, er leitet den Frame allein anhand der MAC-Adresse weiter.",
+   "Falsch: Der Router entfernt den Frame und baut einen neuen; Quell- und Ziel-MAC ändern sich an jedem Router-Hop.",
+   "Falsch: Die Kapselung ist umgekehrt, der Frame enthält das IP-Paket und dieses wiederum das TCP-Segment."
+  ],
+  "grund": ""
+ },
+ "M03-090": {
+  "blind": "Link-LED leuchtet nicht -> Schicht 1 (Bitübertragung); doppelte MAC-Adresse -> Schicht 2 (Sicherung); falsche Subnetzmaske, Gateway nicht erreichbar -> Schicht 3 (Vermittlung); TCP-Verbindungsaufbau unbeantwortet wegen gesperrtem Port -> Schicht 4 (Transport); ungültiges TLS-Zertifikat -> Schicht 6 (Darstellung).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-091": {
+  "blind": "Lücke 1: DNS; Lücke 2: TLS; Lücke 3: TCP; Lücke 4: Router; Lücke 5: MAC-Adresse.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-092": {
+  "blind": "Option 2: Der Empfänger erkennt die Lücke an den Sequenznummern und bestätigt Segment 2 nicht; der Sender sendet erneut, die Reihenfolge wird wiederhergestellt.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: TCP nummeriert die Daten mit Sequenznummern und bemerkt Lücken, die Anwendung erhält keine unvollständigen Daten.",
+   "Richtig: Sequenznummern, Bestätigungen und erneutes Senden sichern bei TCP Vollständigkeit und Reihenfolge.",
+   "Falsch: Ein einzelner Segmentverlust löst nur eine Neuübertragung aus, die Verbindung bleibt ohne neuen Handshake bestehen.",
+   "Falsch: Router arbeiten auf Schicht 3 und speichern oder fordern keine TCP-Segmente an, das machen die Endsysteme."
+  ],
+  "grund": ""
+ },
+ "M03-093": {
+  "blind": "Option 3: DHCP, ARP (Gateway-MAC), DNS, TCP-Handshake, TLS-Aufbau, HTTP-Anfrage.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Ohne per DHCP erhaltene IP-Konfiguration kann der Rechner noch keine DNS-Anfrage an einen Server senden.",
+   "Falsch: Der TCP-SYN braucht die Ziel-IP des Webservers, die erst die DNS-Auflösung liefert.",
+   "Richtig: Erst IP-Konfiguration, dann Gateway-MAC, Namensauflösung, TCP-Verbindung, TLS und HTTP.",
+   "Falsch: TLS läuft bei HTTPS über TCP auf, der TCP-Handshake muss daher vor dem TLS-Aufbau abgeschlossen sein."
+  ],
+  "grund": ""
+ },
+ "M03-101": {
+  "blind": "36 MB (4000 x 3000 x 3 Byte = 36.000.000 Byte).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-102": {
+  "blind": "Option 2: 100 Mbit/s (1,25 GB = 10.000 Mbit; / 100 s).",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: 12,5 MB/s ist die Rate in Megabyte, es fehlt die Umrechnung mal 8 in Megabit.",
+   "Richtig: 1,25 GB sind 10.000 Mbit, geteilt durch 100 Sekunden ergeben 100 Mbit/s.",
+   "Falsch: 125 Mbit/s entsteht aus keiner korrekten Rechnung, richtig sind 10.000 Mbit je 100 Sekunden.",
+   "Falsch: 1.250 Mbit/s ist um den Faktor 12,5 zu hoch, die Zeit oder Umrechnung wurde falsch angesetzt."
+  ],
+  "grund": ""
+ },
+ "M03-103": {
+  "blind": "600 KB (200 x 3.000 x 1 Byte = 600.000 Byte).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-104": {
+  "blind": "Option 2: 840 W (700 W x 1,2).",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: 700 W ist nur die Summe der Verbraucher ohne die geforderten 20 Prozent Reserve.",
+   "Richtig: 700 W Bedarf plus 20 Prozent Aufschlag (140 W) ergeben 840 W Nennleistung.",
+   "Falsch: 900 W ist mehr als die geforderte Mindestleistung von 840 W bei 20 Prozent Aufschlag.",
+   "Falsch: 1.200 W entspräche rund 71 Prozent Reserve und ist weit über dem geforderten Mindestwert."
+  ],
+  "grund": ""
+ },
+ "M03-105": {
+  "blind": "Option 2: 32 Threads (16 Kerne x 2).",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: 16 ist die Zahl der physischen Kerne, Hyperthreading stellt je Kern zwei Threads bereit.",
+   "Richtig: Mit Hyperthreading erscheint jeder der 16 Kerne dem Betriebssystem als zwei logische Prozessoren.",
+   "Falsch: 56 ergibt sich aus 16 mal 3,5 GHz, die Taktfrequenz hat mit der Threadzahl nichts zu tun.",
+   "Falsch: 8 wäre eine Halbierung, Hyperthreading verdoppelt die logischen Kerne gegenüber den physischen."
+  ],
+  "grund": ""
+ },
+ "M03-106": {
+  "blind": "Option 2: Das Betriebssystem lagert Teile auf die SSD aus; durch das Swapping sinkt die Leistung deutlich.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Dank virtuellem Speicher startet die Anwendung in der Regel trotzdem, obwohl der RAM nicht ausreicht.",
+   "Richtig: Das Betriebssystem lagert Speicherseiten in die Auslagerungsdatei aus, deren Zugriff viel langsamer als RAM ist.",
+   "Falsch: Die Speicherauslagerung steuert das Betriebssystem, die Anwendung reduziert dabei nicht ihren Funktionsumfang.",
+   "Falsch: Grafikspeicher wird nicht als zusätzlicher Arbeitsspeicher für Anwendungen bereitgestellt."
+  ],
+  "grund": ""
+ },
+ "M03-107": {
+  "blind": "Option 2: Überbrückung von Stromausfällen und Spannungsschwankungen, um Verfügbarkeit zu gewährleisten.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Eine USV dient der Versorgungssicherheit und speichert keine günstige Energie zur Kostensenkung.",
+   "Richtig: Die USV überbrückt Ausfälle und gleicht je nach Bauart Spannungsstörungen aus, so bleiben Systeme verfügbar.",
+   "Falsch: Eine USV hebt die Netzspannung nicht dauerhaft an, Server würden dadurch auch nicht leistungsfähiger.",
+   "Falsch: Eine USV ersetzt keinen Blitzschutz, direkte Einschläge kann sie nicht sicher ableiten."
+  ],
+  "grund": ""
+ },
+ "M03-108": {
+  "blind": "Monitor -> Auflösung in Pixel und Bildwiederholrate (Hz); SSD -> IOPS; Netzteil -> Wirkungsgrad / 80 PLUS; CPU -> Taktfrequenz, Kerne, Cache; Drucker -> Seiten pro Minute. Übrig bleibt Frequenzgang/Lautstärke (Distraktor).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-109": {
+  "blind": "Cat 6 TP -> Kupferleitung bis 100 m (10GbE bis ca. 55 m), EMV-empfindlich; Singlemode -> LWL sehr hohe Reichweite bis 100+ km; Multimode -> LWL einige hundert Meter bis ca. 2 km, günstiger; WLAN -> Funksignal 2,4/5/6 GHz. Übrig bleibt das Kupfer-Direktkabel (Distraktor).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-110": {
+  "blind": "SaaS -> fertige Anwendung im Browser; DaaS -> virtueller Desktop in der Cloud; IaaS -> Server, Speicher, Netzwerk als Dienst; PaaS -> Entwicklungsplattform, Kunde liefert Code. Übrig bleibt der Stellplatz im Rechenzentrum (Distraktor).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-112": {
+  "blind": "Option 2: Ein reiner Preisvergleich ist unzureichend; TCO und qualitative Faktoren müssen berücksichtigt werden.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Ein niedriger Preis und irgendeine Garantie belegen noch keine günstigeren Gesamtkosten über die Nutzungsdauer.",
+   "Richtig: Die Beschaffungsentscheidung braucht TCO und qualitative Kriterien wie Support und Lebensdauer.",
+   "Falsch: Mehr CPU-Leistung allein entscheidet nicht, Preis und Service gehören ebenfalls in den Vergleich.",
+   "Falsch: Gerade Reparaturen nach dem Kauf verursachen Folgekosten und zählen deshalb zur TCO."
+  ],
+  "grund": ""
+ },
+ "M03-113": {
+  "blind": "Option 2: Zentrale Verwaltung, Sicherheit und schnelle Updates aller Desktops; Endgeräte können sparsam ausgestattet sein.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Bei VDI werden Desktops zentral im Rechenzentrum aktualisiert, nicht einzeln vor Ort.",
+   "Richtig: Die Desktops liegen zentral auf Servern, dadurch sind Pflege, Absicherung und Updates einheitlich möglich.",
+   "Falsch: VDI braucht Server, Speicher und Lizenzen und ist weder automatisch günstiger noch automatisch schneller.",
+   "Falsch: Der Desktop läuft auf dem Server, ohne Netzwerkverbindung ist er nicht erreichbar."
+  ],
+  "grund": ""
+ },
+ "M03-118": {
+  "blind": "Option 2: Monitor A und D (A 12,00 €, D 13,20 €, B 16,80 €, C 21,00 € pro Jahr).",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Monitor B kostet mit 16,80 Euro im Jahr mehr als Monitor D mit 13,20 Euro.",
+   "Richtig: A (20 W, 12,00 Euro) und D (22 W, 13,20 Euro) haben die niedrigsten Jahreskosten.",
+   "Falsch: Monitor C hat mit 35 W und 21,00 Euro im Jahr die höchsten Kosten aller Modelle.",
+   "Falsch: B und C sind mit 16,80 und 21,00 Euro die beiden teuersten Monitore im Betrieb."
+  ],
+  "grund": ""
+ },
+ "M03-203": {
+  "blind": "Option 3: FAT32.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: macOS kann NTFS ohne Zusatzsoftware nur lesen, und viele Autoradios unterstützen es nicht.",
+   "Falsch: HFS+ wird von Windows ohne Zusatztreiber nicht unterstützt und von Autoradios meist nicht gelesen.",
+   "Richtig: FAT32 lesen und schreiben Windows, macOS und praktisch alle Autoradios; die 4-GB-Grenze stört hier nicht.",
+   "Falsch: Ext4 wird von Windows und macOS ohne Zusatzsoftware nicht unterstützt, von Autoradios meist auch nicht."
+  ],
+  "grund": ""
+ },
+ "M03-204": {
+  "blind": "Lücke 1: Journaling; Lücke 2: 4 (GB).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-208": {
+  "blind": "1: CRM – Software für die Verwaltung von Kundenbeziehungen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: CRM führt Kontakte, Angebote, Vertriebschancen und deren Verlauf zentral für alle Mitarbeitenden.",
+   "Falsch: SCM steuert Material- und Lieferkettenflüsse zwischen Lieferanten und Abnehmern, nicht die Kundenhistorie.",
+   "Falsch: Ein DBMS ist nur die Datenhaltungsschicht und bringt keine Vertriebsfunktionen oder Kontakthistorie mit.",
+   "Falsch: VDI stellt Desktops zentral bereit und schafft allein keinen gemeinsamen Kundendatenbestand."
+  ],
+  "grund": ""
+ },
+ "M03-209": {
+  "blind": "1: Es führt Vertrieb, Produktion, Lager und Finanzen zusammen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: ERP integriert die betrieblichen Kernbereiche auf einer gemeinsamen Datenbasis.",
+   "Falsch: Benutzerkonten und Berechtigungen verwaltet ein Verzeichnisdienst wie Active Directory.",
+   "Falsch: Die Beschränkung auf die Lieferkette beschreibt SCM, ERP deckt das gesamte Unternehmen ab.",
+   "Falsch: Die reine Pflege von Kundenkontakten und Angeboten ist Aufgabe eines CRM-Systems."
+  ],
+  "grund": ""
+ },
+ "M03-212": {
+  "blind": "1: An der zu hohen Latenz; der Richtwert liegt unter 150 ms",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: 400 ms liegen deutlich über dem Richtwert von 150 ms Einwegverzögerung (ITU-T G.114), deshalb fällt man sich ins Wort.",
+   "Falsch: 50 Mbit/s übersteigen den Bedarf für HD-Video bei Weitem, und Bild und Ton kommen scharf an.",
+   "Falsch: Fehlende Ende-zu-Ende-Verschlüsselung betrifft die Vertraulichkeit und verursacht keine Gesprächsüberschneidungen.",
+   "Falsch: RAM-Mangel würde eher Ruckeln oder Abstürze zeigen und erklärt die gemessene Netzlaufzeit von 400 ms nicht."
+  ],
+  "grund": ""
+ },
+ "M03-302": {
+  "blind": "2,4 A (I = 12 W / 5 V)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-303": {
+  "blind": "460,80 Euro (1 kW x 6 h x 240 d = 1440 kWh; x 0,32 €)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-304": {
+  "blind": "556 W (500 W / 0,9 = 555,6 W)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-305": {
+  "blind": "240 Sekunden (3 x 8000 Mbit / 100 Mbit/s)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-306": {
+  "blind": "3: 360 GB (45 x 8 GB)",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: 240 GB entsprächen nur 30 Sicherungen zu je 8 GB, gefragt sind 45 Tage.",
+   "Falsch: 320 GB entsprächen 40 Sicherungen zu je 8 GB, gefragt sind 45 Tage.",
+   "Richtig: 45 tägliche Sicherungen mal 8 GB ergeben ohne Löschung 360 GB.",
+   "Falsch: 480 GB entsprächen 60 Sicherungen zu je 8 GB, gefragt sind 45 Tage."
+  ],
+  "grund": ""
+ },
+ "M03-308": {
+  "blind": "1,67 Mbit/s (50 x 15 MB x 8 / 3600 s)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-309": {
+  "blind": "Router = Verbindet lokales Netzwerk mit dem Internet, leitet Pakete zwischen Netzwerkdomänen weiter; Ethernet-Switch = Verbindet Geräte lokal via MAC-Adressen, Schicht 2; Access Point = Bietet drahtlose WLAN-Verbindungen für mobile Geräte; Hub = Verteilt jedes Signal an alle Ports, Kollisionen. Übrig: Wandelt Kupfer/Glasfaser (Medienkonverter).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-310": {
+  "blind": "Cat 5e = Kupfer bis 1.000 Mbit/s, 100 m, günstiger, älterer Standard; Cat 6 = 100 m für Gigabit, 10 Gbit/s bis etwa 55 m, 250 MHz; Cat 7 = bis 10 Gbit/s, 100 m, vollständige Schirmung, teurer; Glasfaser = Licht, 100+ km, EMV-immun, teuer, lange Strecken. Übrig: Kupfer bis 100 Mbit/s.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-312": {
+  "blind": "1. Beschaffung (Rohstoffe einkaufen); 2. Lagerung; 3. Produktion; 4. Qualitätskontrolle; 5. Vertrieb und Absatz",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-314": {
+  "blind": "Stahlbau 100.000; Metallverarbeitung 60.000; Service 40.000; Summe Umsatz 520.000; Summe Vorleistungen 320.000; Summe Wertschöpfung 200.000 (EUR)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-401": {
+  "blind": "1: Ethernet und MAC-Adressierung; 2: IP-Protokoll und IPv4-Adressen; 4: Switch; 5: Router",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Ethernet-Rahmen und MAC-Adressen gehören zur Sicherungsschicht, Schicht 2.",
+   "Richtig: IP und IPv4-Adressen sind das Kernprotokoll der Vermittlungsschicht, Schicht 3.",
+   "Falsch: HTTP und HTTPS sind Protokolle der Anwendungsschicht, Schicht 7.",
+   "Richtig: Ein Switch leitet Rahmen anhand der MAC-Adresse weiter und arbeitet auf Schicht 2.",
+   "Richtig: Ein Router leitet Pakete anhand der IP-Adresse weiter und arbeitet auf Schicht 3.",
+   "Falsch: Kabel und Stecker sind passive Bestandteile der Bitübertragungsschicht, Schicht 1."
+  ],
+  "grund": ""
+ },
+ "M03-461": {
+  "blind": "Lücke 1: Anwendungsschicht; Lücke 2: Vermittlungsschicht; Lücke 3: Bitübertragungsschicht",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-462": {
+  "blind": "Lücke 1: CPU; Lücke 2: Cache; Lücke 3: SSD",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-471": {
+  "blind": "Router",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-472": {
+  "blind": "Schicht 3 (Vermittlungsschicht)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-504": {
+  "blind": "MB je Tag = seiten*kb/1000; GB je Jahr = MB_Tag*250/1000; GB gesamt = GB_Jahr*jahre; Speicher = GB_gesamt*(1+res/100), 2 Dezimalen. Beispiel seiten=500, kb=150, jahre=7, res=30: 75 MB; 18,75 GB; 131,25 GB; 170,625 GB, kaufmännisch 170,63 GB.",
+  "stimmt": true,
+  "grund": ""
+ }
+}

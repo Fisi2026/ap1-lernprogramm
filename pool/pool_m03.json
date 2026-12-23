@@ -4428,7 +4428,7 @@
     "typ": "mc",
     "schwierigkeit": 3,
     "rechner": true,
-    "frage": "Für einen Gaming-PC werden folgende Komponenten eingeplant: CPU 250 W, GPU 350 W, Speicher und weitere Geräte 100 W. Das Netzteil sollte mit 20 % Reserve dimensioniert werden. Welche Nennleistung braucht es mindestens?",
+    "frage": "Für einen Gaming-PC werden folgende Komponenten eingeplant: CPU 250 W, GPU 350 W, Speicher und weitere Geräte 100 W. Auf die Summe werden 20 % Reserve aufgeschlagen. Welche Nennleistung braucht es mindestens?",
     "optionen": [
       "700 W",
       "840 W",
@@ -4571,7 +4571,7 @@
     "gebiet": "A2",
     "typ": "zuordnung",
     "schwierigkeit": 1,
-    "frage": "Ordnen Sie die Peripherie-Komponenten ihrer charakteristischen Kenngröße zu.",
+    "frage": "Ordnen Sie die Hardware-Komponenten ihrer charakteristischen Kenngröße zu.",
     "paare": [
       [
         "Monitor",
@@ -4630,7 +4630,7 @@
       ],
       [
         "Glasfaser Multimode (LWL)",
-        "Lichtwellenleiter, einige hundert Meter bis ca. 2 km (je nach Datenrate), günstiger als Singlemode"
+        "Lichtwellenleiter, einige hundert Meter bis ca. 2 km (je nach Datenrate), günstigere Sende- und Empfangstechnik"
       ],
       [
         "WLAN (drahtlos)",
@@ -4670,7 +4670,7 @@
       ],
       [
         "DaaS (Desktop as a Service)",
-        "Virtueller Desktop in der Cloud, der Benutzer erhält einen kompletten Arbeitsplatz als Dienst"
+        "Kompletter Arbeitsplatz samt Betriebssystem und Programmen, auf den der Benutzer aus der Ferne zugreift"
       ],
       [
         "IaaS (Infrastructure as a Service)",
@@ -4678,7 +4678,7 @@
       ],
       [
         "PaaS (Platform as a Service)",
-        "Entwicklungsplattform in der Cloud, der Kunde liefert nur seinen Code, der Anbieter verwaltet den Rest"
+        "Fertige Umgebung zum Entwickeln und Betreiben eigener Anwendungen, der Kunde liefert nur seinen Code, der Anbieter verwaltet den Rest"
       ]
     ],
     "extra": [
@@ -5020,17 +5020,17 @@
     "schwierigkeit": 3,
     "frage": "Die Ollenhauer Buchbinderei GmbH erhält zwei Angebote für Notebooks (A: billiger, nur ein Jahr Garantie; B: teurer, 5 Jahre Vor-Ort-Service, höhere CPU-Leistung). Welche Aussage ist richtig?",
     "optionen": [
-      "Der niedrigere Anschaffungspreis von Angebot A ist in jedem Fall die beste Wahl für das Unternehmen.",
+      "Angebot A ist die wirtschaftlichere Wahl, weil es den niedrigeren Anschaffungspreis hat und auch bei A eine Garantie besteht.",
       "Ein reiner Preisvergleich ist unzureichend; TCO und qualitative Faktoren (Support, Lebensdauer) müssen berücksichtigt werden.",
-      "Die technischen Daten allein (CPU, RAM, Massenspeicher) sind das einzige sachgerechte Entscheidungskriterium.",
-      "Der Service-Umfang ist für die Beschaffung ohne Bedeutung, solange die angebotene Hardware technisch nicht veraltet ist."
+      "Angebot B ist wegen der höheren CPU-Leistung vorzuziehen; Preis und Service müssen nicht verglichen werden.",
+      "Der Service-Umfang gehört nicht in den Vergleich, weil Reparaturen erst nach dem Kauf anfallen und nicht planbar sind."
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
       "Ein niedrigerer Preis bedeutet nicht automatisch den besseren Wert; dafür ist die TCO-Betrachtung nötig.",
       "",
-      "Technische Daten sind wichtig, aber nicht ausreichend ohne Support, Langlebigkeit und Wartbarkeit.",
-      "Service ist zentral: Eine gute Ausfallbehandlung spart Zeit und Produktivität."
+      "Mehr CPU-Leistung allein entscheidet nicht; Preis, Support und Lebensdauer gehören in den Vergleich.",
+      "Gerade Kosten nach dem Kauf gehören zur TCO. Guter Service verkürzt Ausfälle und spart Arbeitszeit."
     ],
     "erklaerungKurz": "TCO-Analyse berücksichtigt Anschaffung, Betrieb, Wartung und Support über die gesamte Laufzeit.",
     "erklaerungLang": "In einem Unternehmen genügt ein reiner Preisvergleich nicht.\n• Das teurere Notebook B mit 5 Jahren Vor-Ort-Service kann in der TCO günstiger sein: bei A sind Ausfall-, Reparatur- und Stillstandskosten höher.\n• Qualitative Faktoren: Hersteller-Zuverlässigkeit, Ersatzteil-Verfügbarkeit, Kompatibilität mit der bestehenden IT.\n• Quantitative Faktoren: Benchmark-Punkte, MTBF (mittlere Zeit zwischen Ausfällen), Garantie.\nMerke: Eine Nutzwertanalyse (NWA) gewichtet diese Faktoren rational.",
@@ -5056,14 +5056,14 @@
     "schwierigkeit": 3,
     "frage": "Welcher Vorteil spricht für den Einsatz von VDI (Virtual Desktop Infrastructure) in einem Unternehmen?",
     "optionen": [
-      "Teurere Arbeitsplatz-Hardware ist nicht mehr nötig; dafür steigt der Verwaltungsaufwand deutlich an.",
+      "Teure Arbeitsplatz-Hardware ist nicht mehr nötig; dafür muss jeder Desktop einzeln vor Ort aktualisiert werden.",
       "Zentrale Verwaltung, Sicherheit und schnelle Updates auf alle Desktops gleichzeitig; einzelne PCs können sehr sparsam ausgestattet sein.",
       "VDI ist in der Anschaffung günstiger als lokale PCs und führt zugleich automatisch zu besserer Leistung.",
-      "Die Internetverbindung ist bei VDI optional; der virtuelle Desktop läuft bei einem Netzausfall offline auf dem Endgerät weiter."
+      "Die Netzwerkverbindung ist bei VDI optional; der virtuelle Desktop läuft bei einem Netzausfall offline auf dem Endgerät weiter."
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
-      "VDI verringert tatsächlich den Verwaltungsaufwand (zentralisierte Verwaltung).",
+      "Bei VDI werden die Desktops zentral im Rechenzentrum aktualisiert, nicht einzeln vor Ort.",
       "",
       "VDI braucht Server und Lizenzen und ist in der Anschaffung oft teurer; bessere Leistung folgt daraus nicht automatisch.",
       "VDI ist netzwerkabhängig und funktioniert offline nicht."
