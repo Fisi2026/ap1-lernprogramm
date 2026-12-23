@@ -294,7 +294,12 @@
               "Know-how weitergeben",
               "Versicherung abschließen",
               "externer Dienstleister",
-              "Ersatzperson"
+              "Ersatzperson",
+              "Job-Rotation",
+              "Tandem",
+              "Cross-Training",
+              "cross-trainieren",
+              "Pair-Working"
             ]
           ]
         },
@@ -304,7 +309,6 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Backup",
               "früher bestellen",
               "frühzeitig bestellen",
               "Ausweichlieferant",
@@ -326,7 +330,6 @@
               "Lagerbestand",
               "Leihgeräte",
               "Expresslieferung",
-              "Zeitreserve",
               "Puffer einplanen",
               "Reserve einplanen",
               "Liefertermin absichern",
@@ -343,7 +346,18 @@
               "zusätzlichen Lieferanten",
               "Ersatzlieferant",
               "Zweitlieferant",
-              "zwei Lieferanten"
+              "zwei Lieferanten",
+              "rechtzeitig ordern",
+              "vorrätig halten",
+              "Ersatzgeräte",
+              "Pönale",
+              "Zweitanbieter",
+              "lagernde",
+              "Backup-Lieferanten",
+              "Lieferanten suchen",
+              "zweite Quelle",
+              "Backup-Quelle",
+              "Backup-Lieferant"
             ]
           ]
         },
@@ -366,6 +380,93 @@
               "Übertragen Dienstleister",
               "Übertragung Versicherung",
               "Übertragung Vertragsstrafe"
+            ],
+            [
+              "Wissenstransfer",
+              "Dokumentation",
+              "Vertretung",
+              "Vertretungsregelung",
+              "Stellvertretung",
+              "einarbeiten",
+              "Schulung",
+              "Ersatzkraft",
+              "Wissen weitergeben",
+              "Wissen teilen",
+              "Wissen verteilen",
+              "Wissen sichern",
+              "aufschreiben",
+              "aufgeschrieben",
+              "über die Schulter",
+              "anlernen",
+              "angelernt",
+              "zweite Person einarbeiten",
+              "Kollegen einweisen",
+              "Kollegen einarbeiten",
+              "Nachfolger",
+              "Springer",
+              "Handbuch",
+              "Know-how weitergeben",
+              "Versicherung abschließen",
+              "externer Dienstleister",
+              "Ersatzperson",
+              "Job-Rotation",
+              "Tandem",
+              "Cross-Training",
+              "cross-trainieren",
+              "Pair-Working",
+              "früher bestellen",
+              "frühzeitig bestellen",
+              "Ausweichlieferant",
+              "rechtzeitig bestellen",
+              "Zeitpuffer",
+              "Pufferzeit",
+              "Händler",
+              "anderer Anbieter",
+              "zweiter Anbieter",
+              "zweite Firma",
+              "Vertragsstrafe",
+              "Konventionalstrafe",
+              "früh bestellen",
+              "früher ordern",
+              "eher bestellen",
+              "vorher bestellen",
+              "bald bestellen",
+              "auf Lager",
+              "Lagerbestand",
+              "Leihgeräte",
+              "Expresslieferung",
+              "Puffer einplanen",
+              "Reserve einplanen",
+              "Liefertermin absichern",
+              "zweiter Lieferant",
+              "zweiten Lieferanten",
+              "anderer Lieferant",
+              "anderen Lieferanten",
+              "weiterer Lieferant",
+              "Lieferant wechseln",
+              "mehrere Lieferanten",
+              "alternativer Lieferant",
+              "alternativen Lieferanten",
+              "weiteren Lieferanten",
+              "zusätzlichen Lieferanten",
+              "Ersatzlieferant",
+              "Zweitlieferant",
+              "zwei Lieferanten",
+              "rechtzeitig ordern",
+              "vorrätig halten",
+              "Ersatzgeräte",
+              "Pönale",
+              "Zweitanbieter",
+              "lagernde",
+              "bestellen",
+              "ordern",
+              "Lieferanten",
+              "Versicherung",
+              "Vertragsstrafe",
+              "Doku",
+              "Backup-Lieferanten",
+              "Lieferanten suchen",
+              "zweite Quelle"
             ]
           ]
         }
@@ -606,7 +707,8 @@
               "Weg maximale Dauer",
               "Pfad maximale Dauer",
               "Pfad maximalen Dauer",
-              "Kette maximale Dauer"
+              "Kette maximale Dauer",
+              "höchste Summe Dauern"
             ]
           ]
         },
@@ -665,7 +767,10 @@
               "bestimmt den Endtermin",
               "frühestes Ende",
               "frühester Endtermin",
-              "Dauer vom ganzen"
+              "Dauer vom ganzen",
+              "frühestens fertig",
+              "minimale Projektzeit",
+              "wie lange das Ganze"
             ]
           ]
         },
@@ -771,7 +876,9 @@
               "Projekt zu Ende",
               "danach zusammen",
               "nach jeder Phase",
-              "Phasenende"
+              "Phasenende",
+              "am Schluss",
+              "Beendigung"
             ]
           ]
         },
@@ -801,7 +908,9 @@
               "falsch gemacht",
               "funktioniert hat",
               "Erfolge und Misserfolge",
-              "Patzer"
+              "Patzer",
+              "Best Practices",
+              "Stolpersteine"
             ]
           ]
         },
@@ -865,7 +974,8 @@
               "daraus gelernt",
               "neue Projekte",
               "in Zukunft",
-              "für die Zukunft"
+              "für die Zukunft",
+              "Fehler zu wiederholen"
             ]
           ]
         }
@@ -1516,7 +1626,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 4,
     "frage": "Ein Kunde möchte eine Netzwerkmodernisierung, die nach Ihrer Schätzung 40 Personentage und 60.000 Euro Material kostet. Sein Budget beträgt 45.000 Euro insgesamt, der Termin ist in acht Wochen gesetzt. Erläutern Sie, wie Sie mit dieser Lage umgehen: Prüfen Sie die Zahlen, begründen Sie, warum nicht jede Vorgabe des Kunden bestehen bleiben kann, schlagen Sie einen Ausweg vor, nennen Sie eine Folge einer vorschnellen Zusage und sagen Sie, wie Sie die Einigung absichern.",
-    "musterloesung": "Ausgangspunkt: Budget und Umfang passen nicht zusammen – allein das Material übersteigt das Gesamtbudget. Das ist kein Verhandlungsspielraum, sondern ein Widerspruch, der vor Vertragsschluss aufzulösen ist. Vorgehen: (1) Zahlen prüfen und belegen: Schätzung nachvollziehbar aufschlüsseln (Material, Personentage, Puffer), damit die Aussage nicht als Verhandlungstaktik erscheint. (2) Das magische Dreieck offenlegen: Umfang, Zeit und Kosten lassen sich nicht gleichzeitig festhalten. Bleibt das Budget fest, muss der Umfang sinken oder die Zahlung gestreckt werden; ein späterer Termin allein macht das Material nicht billiger. (3) Handlungsoptionen anbieten statt nur abzulehnen: Umfang reduzieren (nur kritische Bereiche modernisieren, Rest später), stufenweise Umsetzung über zwei Haushaltsjahre, günstigere Komponenten mit dokumentierten Einbußen, Miet- oder Leasingmodell zur Verteilung der Zahlungen. (4) Risiken benennen: Ein Projekt, das mit unrealistischem Budget begonnen wird, endet in Nachforderungen, Streit über den Leistungsumfang oder einer halbfertigen Anlage – das schadet beiden Seiten mehr als eine unbequeme Absage. (5) Ergebnis schriftlich festhalten: Welche Variante der Kunde wählt und welche Leistungen dadurch entfallen, gehört ins Angebot beziehungsweise in eine Änderungsvereinbarung. Fachlich falsch wäre: den Auftrag zum Wunschpreis annehmen und auf Nachträge hoffen; die Schätzung ohne sachlichen Grund kleinrechnen; oder pauschal ablehnen, ohne dem Kunden eine gangbare Alternative zu zeigen.",
+    "musterloesung": "Ausgangspunkt: Budget und Umfang passen nicht zusammen – allein das Material übersteigt das Gesamtbudget. Das ist kein Verhandlungsspielraum, sondern ein Widerspruch, der vor Vertragsschluss aufzulösen ist. Vorgehen: (1) Zahlen prüfen und belegen: Schätzung nachvollziehbar aufschlüsseln (Material, Personentage, Puffer), damit die Aussage nicht als Verhandlungstaktik erscheint. (2) Das magische Dreieck offenlegen: Umfang, Zeit und Kosten lassen sich nicht gleichzeitig festhalten. Bleibt das Budget fest, muss der Umfang sinken; Zahlungen zu strecken hilft nur, wenn der Kunde dafür später zusätzliches Geld bereitstellt; ein späterer Termin allein macht das Material nicht billiger. (3) Handlungsoptionen anbieten statt nur abzulehnen: Umfang reduzieren (nur kritische Bereiche modernisieren, Rest später), stufenweise Umsetzung über zwei Haushaltsjahre, günstigere Komponenten mit dokumentierten Einbußen, Miet- oder Leasingmodell zur Verteilung der Zahlungen. (4) Risiken benennen: Ein Projekt, das mit unrealistischem Budget begonnen wird, endet in Nachforderungen, Streit über den Leistungsumfang oder einer halbfertigen Anlage – das schadet beiden Seiten mehr als eine unbequeme Absage. (5) Ergebnis schriftlich festhalten: Welche Variante der Kunde wählt und welche Leistungen dadurch entfallen, gehört ins Angebot beziehungsweise in eine Änderungsvereinbarung. Fachlich falsch wäre: den Auftrag zum Wunschpreis annehmen und auf Nachträge hoffen; die Schätzung ohne sachlichen Grund kleinrechnen; oder pauschal ablehnen, ohne dem Kunden eine gangbare Alternative zu zeigen.",
     "punkteliste": {
       "punkte": [
         {
@@ -1555,7 +1665,12 @@
               "reichen nicht",
               "nicht genug",
               "passen nicht",
-              "nicht zusammen"
+              "nicht zusammen",
+              "mehr als das Budget",
+              "sprengt",
+              "nicht einmal Material bezahlt",
+              "über dem Budget",
+              "über dem Gesamtbudget"
             ]
           ]
         },
@@ -1581,7 +1696,11 @@
               "mehr zahlen oder weniger",
               "entweder mehr Geld weniger",
               "weniger Leistung oder mehr Geld",
-              "nicht alles"
+              "nicht alles",
+              "beeinflussen gegenseitig",
+              "Geld oder Umfang",
+              "Zielkonflikt",
+              "billig schnell vollständig"
             ]
           ]
         },
@@ -1656,7 +1775,11 @@
               "kritischen Komponenten",
               "Budget erhöhen",
               "Budget aufstocken",
-              "legt Geld drauf"
+              "legt Geld drauf",
+              "Muss-Anforderungen",
+              "Muss-Wünsche",
+              "Folgejahr",
+              "Stufen"
             ]
           ]
         },
@@ -1695,7 +1818,15 @@
               "den Bach runter",
               "geht schief",
               "vorzeitig abbrechen",
-              "Geld ausgeht"
+              "Geld ausgeht",
+              "Budgetüberschreitung",
+              "Verlustgeschäft",
+              "Vertrauensverlust",
+              "Vertrauen verlieren",
+              "verliert Vertrauen",
+              "Qualität leidet",
+              "Qualitätsverlust",
+              "Qualitätsmangel"
             ]
           ]
         },
@@ -1727,7 +1858,12 @@
               "kommt Vertrag",
               "Vertrag aufnehmen",
               "Vereinbarung treffen",
-              "Vertrag festhalten"
+              "Vertrag festhalten",
+              "gegenzeichnen",
+              "gegenzeichnet",
+              "Protokoll",
+              "Änderungsvertrag",
+              "Änderungsauftrag"
             ]
           ]
         }
@@ -1762,7 +1898,7 @@
         "Risiko"
       ]
     },
-    "erklaerungKurz": "Budget und Umfang widersprechen sich. Die Schätzung belegen, das magische Dreieck offenlegen und echte Alternativen anbieten – Umfang kürzen, stufenweise umsetzen oder Zahlung strecken. Das Ergebnis gehört schriftlich ins Angebot.",
+    "erklaerungKurz": "Budget und Umfang widersprechen sich. Die Schätzung belegen, das magische Dreieck offenlegen und echte Alternativen anbieten – Umfang kürzen, stufenweise umsetzen oder zusätzliches Geld für das Folgejahr klären. Das Ergebnis gehört schriftlich ins Angebot.",
     "erklaerungLang": "Der Fall prüft, ob eine unangenehme Zahl sachlich vertreten werden kann.\n• Der Widerspruch ist eindeutig: 60.000 Euro Material bei 45.000 Euro Gesamtbudget – das lässt sich nicht durch Verhandlungsgeschick auflösen.\n• Das magische Dreieck ist hier kein Schlagwort, sondern das Argument: Wenn die Kosten feststehen, muss der Umfang nachgeben – ein späterer Termin allein macht das Material nicht billiger.\n• Wer den Auftrag trotzdem annimmt und auf Nachträge hofft, verlagert den Streit nur nach hinten – und steht dann schlechter da.\n• Eine bloße Absage ist ebenfalls schwach: Der Kunde hat ein echtes Problem und braucht einen Weg, nicht nur ein Nein.\n• Was vereinbart wird, gehört ins Angebot oder eine Änderungsvereinbarung; mündliche Zusagen zum Leistungsumfang sind die Wurzel der meisten Projektstreitigkeiten.\nMerke: Unrealistische Zusagen kosten mehr als unbequeme Wahrheiten – und ein Nein ohne Alternative ist auch keine Beratung.",
     "verweis": "Modul 01, Abschnitt 1.2 – Machbarkeitsanalyse und magisches Dreieck",
     "tipp": "Vergleiche zuerst nur die Materialkosten mit dem Budget. Überlege dann, welche Vorgabe des Kunden nachgeben könnte."
@@ -2134,7 +2270,9 @@
               "präzise",
               "genaue Angabe",
               "exakt",
-              "unmissverständlich"
+              "unmissverständlich",
+              "geht genau um",
+              "klar abgegrenzt"
             ]
           ]
         },
@@ -2159,7 +2297,9 @@
               "Prozent",
               "Monitoring",
               "überprüfbar",
-              "Zahlenwert"
+              "Zahlenwert",
+              "Millisekunden",
+              "Ping unter"
             ]
           ]
         },
@@ -2192,7 +2332,9 @@
               "mittragen",
               "Angemessen",
               "Achievable",
-              "Appropriate"
+              "Appropriate",
+              "Anwender wollen",
+              "Team wollen"
             ]
           ]
         },
@@ -2243,7 +2385,13 @@
               "Monatsende",
               "Quartalsende",
               "Jahresende",
-              "zeitlich festgelegt"
+              "zeitlich festgelegt",
+              "spätestens",
+              "drei Monaten",
+              "sechs Monaten",
+              "zwei Monaten",
+              "sechs Wochen",
+              "acht Wochen"
             ]
           ]
         }
@@ -2510,22 +2658,12 @@
               "Klassifizierung",
               "klassifiziert",
               "automatisch",
-              "Entlastung",
               "weiterleiten",
               "klassifizieren",
-              "Standardfragen",
-              "Standardanfragen",
               "sofort",
               "spart Zeit",
               "Zeit sparen",
               "Zeitersparnis",
-              "weniger Arbeit",
-              "entlasten",
-              "entlastet",
-              "Routine",
-              "immer dasselbe",
-              "gleiche Fragen",
-              "dasselbe erklären",
               "vorsortieren",
               "vorsortiert",
               "einsortiert",
@@ -2626,7 +2764,9 @@
               "veraltet",
               "veraltete",
               "Trainingsdaten",
-              "unzuverlässig"
+              "unzuverlässig",
+              "ordnet falsch ein",
+              "veraltetes"
             ]
           ]
         },
@@ -2662,7 +2802,11 @@
               "kein Mitgefühl",
               "keine Gefühle",
               "fehlende Akzeptanz",
-              "Akzeptanz fehlt"
+              "Akzeptanz fehlt",
+              "lehnen ab",
+              "keine Akzeptanz",
+              "wenig Akzeptanz",
+              "geringe Akzeptanz"
             ]
           ]
         },
@@ -2681,13 +2825,14 @@
               "Kundendaten",
               "personenbezogene",
               "Daten schützen",
-              "private Daten"
+              "private Daten",
+              "vertrauliche Informationen"
             ]
           ]
         },
         {
           "id": "p6",
-          "text": "Chance: viele Anfragen gleichzeitig, einheitliche Antworten",
+          "text": "Chance: viele Anfragen gleichzeitig, einheitliche Antworten, Entlastung des Supports",
           "punkte": 1,
           "begriffe": [
             [
@@ -2703,7 +2848,23 @@
               "weniger Wartezeit",
               "einheitlich",
               "gleichbleibend",
-              "konstante Qualität"
+              "konstante Qualität",
+              "skaliert",
+              "Entlastung",
+              "Standardfragen",
+              "Standardanfragen",
+              "weniger Arbeit",
+              "entlasten",
+              "entlastet",
+              "Routine",
+              "immer dasselbe",
+              "gleiche Fragen",
+              "dasselbe erklären",
+              "Kosten sparen",
+              "spart Kosten",
+              "weniger Kosten",
+              "weniger Personal",
+              "mehr Zeit für"
             ]
           ]
         }
@@ -2915,7 +3076,8 @@
               "Ergebnis abgenommen",
               "Ergebnis freigegeben",
               "Freigabe der nächsten Phase",
-              "besonderes Ereignis"
+              "besonderes Ereignis",
+              "wichtige Etappe"
             ]
           ]
         },
@@ -2949,7 +3111,8 @@
               "Controlling",
               "Überwachung",
               "überwachen",
-              "Steuerung"
+              "Steuerung",
+              "Soll-Ist"
             ]
           ]
         }
@@ -3034,7 +3197,11 @@
               "time box",
               "zeitlich fest",
               "einem Monat",
-              "Zeitblock"
+              "Zeitblock",
+              "feste Länge",
+              "fester Länge",
+              "höchstens Monat",
+              "maximal Monat"
             ]
           ]
         },
@@ -3071,7 +3238,10 @@
               "vom Product Owner",
               "Sprintziel",
               "Sprint-Ziel",
-              "Sprint Goal"
+              "Sprint Goal",
+              "Aufgaben vornimmt",
+              "Päckchen Aufgaben",
+              "Anforderungen realisiert"
             ]
           ]
         },
@@ -3116,7 +3286,8 @@
               "benutzbares Ergebnis",
               "lieferbares Produkt",
               "Produktinkrement",
-              "nutzbares Produkt"
+              "nutzbares Produkt",
+              "lieferbare Software"
             ]
           ]
         },
@@ -3150,7 +3321,8 @@
               "Sprints hintereinander",
               "Kreislauf",
               "Schleifen",
-              "danach nächste"
+              "danach nächste",
+              "lückenlos"
             ]
           ]
         },
@@ -3182,7 +3354,9 @@
               "Ende bespricht das Team",
               "Ende Feedback",
               "Team reflektiert",
-              "Abschlussbesprechung"
+              "Abschlussbesprechung",
+              "blickt zurück",
+              "Demo"
             ]
           ]
         }
@@ -3692,7 +3866,12 @@
               "Abschluss des Sprints",
               "nach einer Iteration",
               "Ende der Iteration",
-              "hinterfragt"
+              "hinterfragt",
+              "guckt zurück",
+              "zurückguckt",
+              "schaut zurück",
+              "blickt zurück",
+              "guckt gemeinsam zurück"
             ]
           ]
         },
@@ -9234,7 +9413,9 @@
               "individuelles Vorhaben",
               "gab es noch nicht",
               "gab es noch nie",
-              "kein zweites Mal"
+              "kein zweites Mal",
+              "Unikat",
+              "noch nie da gewesen"
             ]
           ]
         },
@@ -9267,7 +9448,9 @@
               "klare Ziele",
               "bestimmte Ziele",
               "Ziele erreichen",
-              "feste Ziele"
+              "feste Ziele",
+              "konkreter Auftrag",
+              "erreicht sein soll"
             ]
           ]
         },
@@ -9296,7 +9479,8 @@
               "Etat",
               "festes Team",
               "gedeckelt",
-              "nicht unbegrenzt"
+              "nicht unbegrenzt",
+              "Geldrahmen"
             ]
           ]
         },
@@ -9309,7 +9493,10 @@
               "Komplexität",
               "komplexe Aufgabe",
               "komplexes Vorhaben",
-              "komplex"
+              "komplex",
+              "vielschichtig",
+              "Abhängigkeiten",
+              "umfangreich"
             ]
           ]
         },
@@ -9658,11 +9845,15 @@
               "mehr als erlaubt",
               "sind nur 5",
               "liegt darüber",
-              "kritisch",
               "zu teuer",
               "nicht mehr tolerierbar",
               "nicht tolerabel",
-              "nicht mehr tolerabel"
+              "nicht mehr tolerabel",
+              "nicht mehr im Rahmen",
+              "Grenze gerissen",
+              "ist kritisch",
+              "Abweichung zu groß",
+              "als kritisch"
             ]
           ]
         },
@@ -9692,7 +9883,8 @@
               "Daten aufräumen",
               "Daten bereinigen",
               "Datensätze fehlerhaft",
-              "Daten unsauber"
+              "Daten unsauber",
+              "viele Fehler Datenbestände"
             ]
           ]
         },
@@ -9722,7 +9914,8 @@
               "Probleme bei der Übertragung",
               "mehr Tests",
               "Mapping",
-              "Feldmapping"
+              "Feldmapping",
+              "Testläufe"
             ]
           ]
         },
@@ -9774,7 +9967,9 @@
               "wenig Erfahrung",
               "einarbeiten",
               "zu wenig Personal",
-              "langsamer gearbeitet"
+              "langsamer gearbeitet",
+              "fiel aus",
+              "fehlte Erfahrung"
             ]
           ]
         },
@@ -9797,7 +9992,10 @@
               "zu niedrig geschätzt",
               "zu niedrig kalkuliert",
               "zu optimistisch",
-              "Schätzfehler"
+              "Schätzfehler",
+              "verschätzt",
+              "mehr Datensätze",
+              "zu knapp kalkuliert"
             ]
           ]
         }

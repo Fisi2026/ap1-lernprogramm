@@ -608,7 +608,14 @@
               "public machen",
               "Allgemeinheit",
               "Quellcode offen",
-              "Code offen"
+              "Code offen",
+              "offenzulegen",
+              "mitzuliefern",
+              "mitzugeben",
+              "bereitzustellen",
+              "zugänglich machen",
+              "mit Quellcode weitergeben",
+              "mit Quelltext weitergeben"
             ]
           ]
         },
@@ -3931,7 +3938,10 @@
               "frei nutzbar",
               "keine Lizenzen",
               "keine Lizenz",
-              "keine Gebühren"
+              "keine Gebühren",
+              "kostet nix",
+              "geringe Anschaffungskosten",
+              "niedrige Anschaffungskosten"
             ]
           ]
         },
@@ -3977,7 +3987,11 @@
               "nach Wunsch anpassen",
               "Freiheit anpassen",
               "veränderbar",
-              "anpassbar"
+              "anpassbar",
+              "kein Vendor Lock-in",
+              "keine Abhängigkeit",
+              "unabhängig vom Anbieter",
+              "unabhängig vom Hersteller"
             ]
           ]
         },
@@ -4027,7 +4041,11 @@
               "keine feste Unterstützung",
               "keine Gewährleistung",
               "ohne Gewährleistung",
-              "keine Haftung"
+              "keine Haftung",
+              "Gewährleistung eingeschränkt",
+              "Haftung eingeschränkt",
+              "eingeschränkte Gewährleistung",
+              "eingeschränkte Haftung"
             ]
           ]
         },
@@ -4125,7 +4143,10 @@
               "Marktführer",
               "Abläufe schon dabei",
               "Prozesse schon dabei",
-              "Prozesse vorhanden"
+              "Prozesse vorhanden",
+              "Branchenmodule",
+              "Branchenlösung",
+              "viele Schnittstellen"
             ]
           ]
         },
@@ -4197,7 +4218,8 @@
               "kostet mehr",
               "hoher Kaufpreis",
               "viel Geld für Lizenzen",
-              "teure Schulungen"
+              "teure Schulungen",
+              "hohe TCO"
             ]
           ]
         },
@@ -4241,7 +4263,8 @@
               "Umstieg schwer",
               "Umstieg teuer",
               "kaum anpassbar",
-              "nicht selbst"
+              "nicht selbst",
+              "nichts Code ändern"
             ]
           ]
         }
@@ -6583,7 +6606,11 @@
               "neueste Modell",
               "kümmert sich der Anbieter",
               "Fernzugriff",
-              "von überall"
+              "von überall",
+              "nichts aufbauen",
+              "nichts einrichten",
+              "automatische Updates",
+              "automatisch neue Versionen"
             ]
           ]
         },
@@ -6674,7 +6701,8 @@
               "selbst anpassen",
               "frei anpassbar",
               "nichts geht aus dem Haus",
-              "nichts verlässt das Haus"
+              "nichts verlässt das Haus",
+              "Datenhoheit"
             ]
           ]
         },
@@ -6723,7 +6751,10 @@
               "Betrieb selbst",
               "Hardware nötig",
               "Hardware braucht",
-              "Betrieb nötig"
+              "Betrieb nötig",
+              "Hardwarekosten",
+              "hoher Personalaufwand",
+              "eigener Personalaufwand"
             ]
           ]
         },

@@ -392,7 +392,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Nutzwertanalyse",
-    "musterloesung": "Nutzwertanalyse ist ein strukturiertes Entscheidungshilfeverfahren zur Bewertung mehrerer Alternativen (z. B. Angebote, Lösungen) anhand definierter Kriterien. Dabei werden Bewertungspunkte mit Gewichtungsfaktoren multipliziert, um die relative Wichtigkeit jedes Kriteriums abzubilden. Die Alternative mit der höchsten Gesamtpunktzahl wird als beste Lösung ausgewählt. Das Verfahren ermöglicht objektive, nachvollziehbare und transparente Entscheidungen, besonders wichtig bei komplexen Kaufentscheidungen in IT-Projekten.",
+    "musterloesung": "Nutzwertanalyse ist ein strukturiertes Entscheidungshilfeverfahren zur Bewertung mehrerer Alternativen (z. B. Angebote, Lösungen) anhand definierter Kriterien. Dabei werden Bewertungspunkte mit Gewichtungsfaktoren multipliziert, um die relative Wichtigkeit jedes Kriteriums abzubilden. Die Alternative mit der höchsten Gesamtpunktzahl wird als beste Lösung ausgewählt. Das Verfahren ermöglicht nachvollziehbare und transparente Entscheidungen, besonders wichtig bei komplexen Kaufentscheidungen in IT-Projekten.",
     "punkteliste": {
       "punkte": [
         {
@@ -431,7 +431,10 @@
               "was kaufen soll",
               "welches man nimmt",
               "welche Lösung besser",
-              "Lieferanten bewerten"
+              "Lieferanten bewerten",
+              "Auswahl",
+              "beste Variante",
+              "zwischen Optionen wählt"
             ]
           ]
         },
@@ -458,7 +461,9 @@
               "es ankommt",
               "vorher festgelegte Punkte",
               "Kategorien bewertet",
-              "Preis Qualität"
+              "Preis Qualität",
+              "was mir wichtig",
+              "mir wie wichtig"
             ]
           ]
         },
@@ -489,7 +494,9 @@
               "in Prozent gewichten",
               "Bedeutung Prozent",
               "Faktor wichtig",
-              "Priorität"
+              "Priorität",
+              "Prozentanteil",
+              "Bedeutung priorisiert"
             ]
           ]
         },
@@ -523,7 +530,10 @@
               "Gesamtzahl Punkte",
               "Gesamtergebnis Punkte",
               "Endpunktzahl",
-              "Punkte insgesamt"
+              "Punkte insgesamt",
+              "Gesamtpunktzahl",
+              "rechne zusammen",
+              "rechne alles zusammen"
             ]
           ]
         },
@@ -553,7 +563,8 @@
               "höhere Wert",
               "Punkte gewonnen",
               "meisten Punkte hat",
-              "höchster Punktzahl"
+              "höchster Punktzahl",
+              "größte Nutzwert"
             ]
           ]
         }
@@ -636,7 +647,9 @@
               "Nachfrage geringer",
               "Nachfrage niedriger",
               "Angebotsüberhang",
-              "Angebotsüberschuss"
+              "Angebotsüberschuss",
+              "mehr Ware als Käufer",
+              "mehr Ware als Nachfrage"
             ]
           ]
         },
@@ -649,7 +662,6 @@
               "Verhandlungsstärke",
               "Verhandlungsposition",
               "Verhandlungsmacht",
-              "Macht",
               "verhandeln",
               "Käufer bestimmt",
               "stärkeren Position",
@@ -671,7 +683,12 @@
               "Kunden können wählen",
               "Käufer können wählen",
               "Kunde kann Bedingungen stellen",
-              "Kunden können Bedingungen stellen"
+              "Kunden können Bedingungen stellen",
+              "die Macht",
+              "mehr Macht",
+              "Marktmacht",
+              "Käufer haben Macht",
+              "Kunden haben Macht"
             ]
           ]
         },
@@ -696,7 +713,8 @@
               "Preise drücken",
               "niedriger Preis",
               "niedrige Preise",
-              "günstige Preise"
+              "günstige Preise",
+              "nach unten"
             ]
           ]
         },
@@ -877,7 +895,10 @@
               "geschenkt",
               "Belohnung",
               "belohnt",
-              "Prozent weniger"
+              "Prozent weniger",
+              "Abschlag",
+              "abziehen",
+              "nur 98"
             ]
           ]
         },
@@ -2054,7 +2075,9 @@
               "online und im Laden",
               "online und stationär",
               "im Laden und online",
-              "im Laden und im Internet"
+              "im Laden und im Internet",
+              "verschiedenen Wegen",
+              "mehreren Wegen"
             ]
           ]
         },
@@ -2120,7 +2143,11 @@
               "Absatzchancen",
               "größerer Absatz",
               "Absatz erhöhen",
-              "Absatz steigt"
+              "Absatz steigt",
+              "Kundschaft erreicht",
+              "mehr Kundschaft",
+              "erwischt mehr",
+              "neue Käufer"
             ]
           ]
         }

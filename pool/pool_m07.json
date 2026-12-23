@@ -290,7 +290,8 @@
               "Kontrakt",
               "sichert zu",
               "halten fest",
-              "hält fest"
+              "hält fest",
+              "regelt"
             ],
             [
               "Anbieter",
@@ -315,7 +316,8 @@
               "IT-Abteilung",
               "Fachabteilung",
               "Abnehmer",
-              "Firma leisten"
+              "Firma leisten",
+              "Fachbereich"
             ]
           ]
         },
@@ -422,7 +424,8 @@
               "Ausfalldauer",
               "Hotline-Zeiten",
               "Response Time",
-              "Recovery Time"
+              "Recovery Time",
+              "Support Uhr"
             ]
           ]
         }
@@ -3876,7 +3879,10 @@
               "selbst Betroffener",
               "eigener Fachbereich",
               "eigenen Fachbereich",
-              "selben Fachbereich"
+              "selben Fachbereich",
+              "Fachabteilung",
+              "selbst Anwender",
+              "aus der betroffenen Abteilung"
             ]
           ]
         },
@@ -3960,7 +3966,13 @@
               "breite Wirkung",
               "weniger Angst",
               "jemanden fragen können",
-              "Rückmeldungen Projektteam"
+              "Rückmeldungen Projektteam",
+              "entlastet",
+              "Entlastung",
+              "kennt Arbeitsabläufe",
+              "kennt Abläufe",
+              "Sprache Kollegen",
+              "eher zu fragen"
             ]
           ]
         }
@@ -4129,7 +4141,9 @@
               "Backups",
               "Unterstützung Anwender",
               "defekte Komponenten",
-              "ausgefallene Komponenten"
+              "ausgefallene Komponenten",
+              "Leistungsumfang geregelt",
+              "Leistungsumfang festgelegt"
             ]
           ]
         },
@@ -4576,8 +4590,8 @@
         }
       ]
     },
-    "erklaerungKurz": "Zeitverzug durch Kunden-Abhängigkeit; Kostenersparnis durch Effizienz. Projekt war budgetär erfolgreich, zeitlich aber kritisch.",
-    "erklaerungLang": "Soll-Ist-Vergleiche müssen beide Abweichungen analysieren – Zeit und Kosten sind oft gegenläufig.\n• Die Verzögerung entstand extern, weil der Kunde seine Anforderungen verspätet geliefert hat → kein Verschulden des Dienstleisters, aber dennoch ein Zeitrisiko.\n• Die Kostenersparnis entstand durch technische Effizienz – das ist gut.\n• Die Nachkalkulation zeigt wirtschaftlichen Erfolg: 96 % liegt unter Plan.\n• ABER: Eine Woche Verspätung kann erhebliche Konsequenzen haben, z. B. ein verpasstes Deployment-Fenster oder ein verschobenes Folgeprojekt.\n• Die Bewertung muss kontextuell sein: Ist der Kunde zufrieden, unabhängig von der Zeit? Können Nachfolgearbeiten noch durchgeführt werden? War die Zeit-Überschreitung verschuldbar?\nMerke: Diese qualitative Bewertung ergänzt die Zahlen.",
+    "erklaerungKurz": "Zeitverzug durch Kunden-Abhängigkeit; Kostenersparnis z. B. durch Effizienz. Projekt war budgetär erfolgreich, zeitlich aber kritisch.",
+    "erklaerungLang": "Soll-Ist-Vergleiche müssen beide Abweichungen analysieren – Zeit und Kosten sind oft gegenläufig.\n• Die Verzögerung entstand extern, weil der Kunde seine Anforderungen verspätet geliefert hat → kein Verschulden des Dienstleisters, aber dennoch ein Zeitrisiko.\n• Die Kostenersparnis kann z. B. durch technische Effizienz entstanden sein; der Text nennt keine Ursache, darum ist jede plausible richtig.\n• Die Nachkalkulation zeigt wirtschaftlichen Erfolg: 96 % liegt unter Plan.\n• ABER: Eine Woche Verspätung kann erhebliche Konsequenzen haben, z. B. ein verpasstes Deployment-Fenster oder ein verschobenes Folgeprojekt.\n• Die Bewertung muss kontextuell sein: Ist der Kunde zufrieden, unabhängig von der Zeit? Können Nachfolgearbeiten noch durchgeführt werden? War die Zeit-Überschreitung verschuldbar?\nMerke: Diese qualitative Bewertung ergänzt die Zahlen.",
     "verweis": "Modul 07, Abschnitt 7.7 – Soll-Ist-Vergleich und Abweichungsanalyse",
     "tipp": "Vergleiche Soll und Ist getrennt nach Zeit und Geld. Eine Abweichung kann auch günstig sein. Für die Bewertung zählt beides zusammen.",
     "schluesselbegriffe": {
@@ -6571,7 +6585,7 @@
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Ein Cloud-Anbieter stellt der Hehlingen Cloudservice GmbH drei virtuelle Maschinen bereit, gegen eine monatliche Gebühr von 2.000 EUR. Die VMs sind konfiguriert und laufen rund um die Uhr. Der Anbieter schuldet eine Verfügbarkeit von 99,5 %. Um welche Vertragsart handelt es sich? Begründen Sie.",
-    "musterloesung": "Dies ist ein Servicevertrag (mit SLA) oder – aus vertragsrechtlicher Perspektive – ein Mietvertrag mit Servicevereinbarung. Es ist NICHT: (1) Werkvertrag – es wird kein Werk erstellt, sondern eine laufende Leistung (Betrieb); (2) Kaufvertrag – es gibt keinen Eigentumsübergang; (3) Dienstvertrag im klassischen Sinne – es ist eine Dauerleistung mit definierten Qualitätsstandards. Begründung: Der Anbieter schuldet die VERFÜGBARKEIT einer Leistung (99,5 %), nicht nur Bemühen (wie beim Dienstvertrag). Die monatliche Gebühr ist wiederkehrend (Miet-Struktur). Das SLA mit Verfügbarkeitszusage ist typisch für moderne IT-Service-Verträge und konkretisiert die messbare Servicegüte, ohne die Vertragsart zu ersetzen.",
+    "musterloesung": "Dies ist ein Servicevertrag (mit SLA) oder – aus vertragsrechtlicher Perspektive – ein Mietvertrag mit Servicevereinbarung. Es ist NICHT: (1) Werkvertrag – es wird kein Werk erstellt, sondern eine laufende Leistung (Betrieb); (2) Kaufvertrag – es gibt keinen Eigentumsübergang; (3) Dienstvertrag im klassischen Sinne – geschuldet ist nicht nur ein Tätigwerden, sondern die Bereitstellung der Maschinen mit zugesagter Verfügbarkeit. Begründung: Der Anbieter schuldet die VERFÜGBARKEIT einer Leistung (99,5 %), nicht nur Bemühen (wie beim Dienstvertrag). Die monatliche Gebühr ist wiederkehrend (Miet-Struktur). Das SLA mit Verfügbarkeitszusage ist typisch für moderne IT-Service-Verträge und konkretisiert die messbare Servicegüte, ohne die Vertragsart zu ersetzen.",
     "punkteliste": {
       "punkte": [
         {
@@ -8089,7 +8103,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 3,
     "frage": "Ein Prokurist unterschreibt für die Meyer GmbH mit dem Zusatz ‚Meyer GmbH, ppa. Schmidt‘. Beurteilen Sie die formale Richtigkeit dieser Unterschrift.",
-    "musterloesung": "Die Unterschrift ist formal richtig. Wer als Prokurist zeichnet, hat der Firma seinen Namen mit einem Zusatz beizufügen, der die Prokura andeutet; üblich und anerkannt ist die Abkürzung ‚ppa.‘ für per procura. Die Unterschrift besteht damit aus drei Bestandteilen, die hier alle vorhanden sind: der Firma des Unternehmens, dem Vertretungszusatz und dem eigenen Namen des Prokuristen. Der Zusatz erfüllt einen doppelten Zweck. Zum einen macht er dem Geschäftspartner erkennbar, dass nicht der Unterzeichner persönlich, sondern die Gesellschaft verpflichtet wird; zum anderen zeigt er den Umfang der Vertretungsmacht an, denn die Prokura ist gesetzlich festgelegt und im Umfang nicht wirksam beschränkbar. Zur Abgrenzung: Ein Handlungsbevollmächtigter zeichnet mit ‚i. V.‘ oder ‚i. A.‘, ein Geschäftsführer oder Vorstand als gesetzlicher Vertreter dagegen ohne Vertretungszusatz. Würde Schmidt nur mit seinem Namen ohne Firma und ohne Zusatz unterschreiben, bestünde die Gefahr, dass er persönlich in Anspruch genommen wird. Bei einer Gesamtprokura müsste zusätzlich ein zweiter Prokurist mitzeichnen; aus dem Sachverhalt ergibt sich dafür kein Anhaltspunkt.",
+    "musterloesung": "Die Unterschrift ist formal richtig. Wer als Prokurist zeichnet, hat der Firma seinen Namen mit einem Zusatz beizufügen, der die Prokura andeutet; üblich und anerkannt ist die Abkürzung ‚ppa.‘ für per procura. Die Unterschrift besteht damit aus drei Bestandteilen, die hier alle vorhanden sind: der Firma des Unternehmens, dem Vertretungszusatz und dem eigenen Namen des Prokuristen. Der Zusatz erfüllt einen doppelten Zweck. Zum einen macht er dem Geschäftspartner erkennbar, dass nicht der Unterzeichner persönlich, sondern die Gesellschaft verpflichtet wird; zum anderen zeigt er den Umfang der Vertretungsmacht an, denn die Prokura ist gesetzlich festgelegt und im Umfang nach außen nicht wirksam beschränkbar. Zur Abgrenzung: Ein Handlungsbevollmächtigter zeichnet mit ‚i. V.‘ oder ‚i. A.‘, ein Geschäftsführer oder Vorstand als gesetzlicher Vertreter dagegen ohne Vertretungszusatz. Würde Schmidt nur mit seinem Namen ohne Firma und ohne Zusatz unterschreiben, bestünde die Gefahr, dass er persönlich in Anspruch genommen wird. Bei einer Gesamtprokura müsste zusätzlich ein zweiter Prokurist mitzeichnen; aus dem Sachverhalt ergibt sich dafür kein Anhaltspunkt.",
     "punkteliste": {
       "punkte": [
         {
@@ -10217,7 +10231,7 @@
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Formulieren Sie für die Glückstadt Fischverarbeitung GmbH Mission, Vision und Leitbild sowie mindestens zwei konkrete Nachhaltigkeitsziele (ein ökologisches, ein soziales).",
-    "musterloesung": "Mission: „Die Glückstadt Fischverarbeitung GmbH verarbeitet Fisch aus regionaler und zertifizierter Fischerei zu Frischeprodukten für den Lebensmitteleinzelhandel im norddeutschen Raum.“ Vision: „Wir wollen ein Betrieb sein, der hochwertige Lebensmittel herstellt, ohne die Bestände zu übernutzen, von denen er lebt.“ Leitbild: „Wir arbeiten nach den Grundsätzen von Qualität, Rückverfolgbarkeit und Verantwortung gegenüber Mensch und Meer.“ Konkrete Nachhaltigkeitsziele: (1) Bis 2030 den Energie- und Wasserverbrauch je Tonne Fertigware um 30 % senken, durch Wärmerückgewinnung in der Kühlkette und geschlossene Wasserkreisläufe (ökologisches Ziel). (2) Die Ausbildungsquote auf 10 % erhöhen und jeder Beschäftigten mindestens 5 Weiterbildungstage im Jahr ermöglichen, auch in der Produktion (soziales Ziel).",
+    "musterloesung": "Mission: „Die Glückstadt Fischverarbeitung GmbH verarbeitet Fisch aus regionaler und zertifizierter Fischerei zu Frischeprodukten für den Lebensmitteleinzelhandel im norddeutschen Raum.“ Vision: „Wir wollen ein Betrieb sein, der hochwertige Lebensmittel herstellt, ohne die Bestände zu übernutzen, von denen er lebt.“ Leitbild: „Wir arbeiten nach den Grundsätzen von Qualität, Rückverfolgbarkeit und Verantwortung gegenüber Mensch und Meer.“ Konkrete Nachhaltigkeitsziele: (1) Bis 2030 den Energie- und Wasserverbrauch je Tonne Fertigware um 30 % senken, durch Wärmerückgewinnung in der Kühlkette und geschlossene Wasserkreisläufe (ökologisches Ziel). (2) Bis 2030 die Ausbildungsquote auf 10 % erhöhen und jeder Beschäftigten mindestens 5 Weiterbildungstage im Jahr ermöglichen, auch in der Produktion (soziales Ziel).",
     "punkteliste": {
       "punkte": [
         {
@@ -12803,7 +12817,8 @@
               "nach oben gedeckelt",
               "Risiko planbar",
               "Höhe angemessen",
-              "Strafe angemessen"
+              "Strafe angemessen",
+              "geht vom Gewinn ab"
             ]
           ]
         }
@@ -12907,7 +12922,11 @@
               "nicht ausgeschöpft",
               "zu hoch angesetzt",
               "zu pessimistisch",
-              "erfreulich"
+              "erfreulich",
+              "eigentlich super",
+              "super aber",
+              "Ergebnis super",
+              "Ergebnis top"
             ]
           ]
         },

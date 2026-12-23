@@ -38,7 +38,9 @@
               "einer kaputt",
               "einer defekt",
               "Switch ausfällt",
-              "ein Switch kaputt"
+              "ein Switch kaputt",
+              "zweite Switch übernehmen",
+              "Gerätedefekt"
             ],
             [
               "übernimmt",
@@ -71,7 +73,9 @@
               "aufgehoben",
               "unwirksam",
               "schützt Ausfall Switches",
-              "schützt Ausfall eines"
+              "schützt Ausfall eines",
+              "durchgängig",
+              "dort alles doppelt"
             ]
           ]
         },
@@ -130,7 +134,9 @@
               "hilft nicht",
               "hilft nichts",
               "nützt nichts",
-              "bringt nichts"
+              "bringt nichts",
+              "beide down",
+              "beide offline"
             ]
           ]
         },
@@ -157,7 +163,9 @@
               "alles fällt aus",
               "alles lahm",
               "alles ausfällt",
-              "alles aus"
+              "alles aus",
+              "einzige Fehlerquelle",
+              "Flaschenhals"
             ],
             [
               "USV",
@@ -906,7 +914,8 @@
           "Dauerschleife",
           "Loop",
           "MAC-Flattern",
-          "MAC-Tabelle"
+          "MAC-Tabelle",
+          "Broadcastflut"
         ],
         [
           "Spanning Tree",
@@ -944,7 +953,9 @@
           "verhindert Loops",
           "verhindert Schleifen",
           "Ersatzweg",
-          "Ersatzverbindung"
+          "Ersatzverbindung",
+          "macht dicht",
+          "Weg dicht"
         ]
       ],
       "kuer": [
@@ -2057,7 +2068,8 @@
           "begriffe": [
             [
               "RAID 1 4 TB",
-              "RAID 1 4TB"
+              "RAID 1 4TB",
+              "RAID 1 4000 GB"
             ]
           ]
         },
@@ -2133,13 +2145,16 @@
           "nur einen",
           "1 Platte",
           "1 Ausfall",
-          "2 Platten",
-          "2 Ausfälle",
-          "RAID 10 zwei Ausfälle",
           "einen aushalten",
           "eines beliebigen Laufwerks",
           "jeder zweite Ausfall",
-          "nur ein Laufwerk"
+          "nur ein Laufwerk",
+          "einem Laufwerk",
+          "eine HDD",
+          "einen Defekt",
+          "nur eine",
+          "mit Glück",
+          "mit etwas Glück"
         ],
         [
           "Parität",
@@ -2159,7 +2174,11 @@
           "RAID 10 schreibt schneller",
           "RAID 5 schreibt langsamer",
           "vier I/O-Operationen",
-          "Prüfdaten"
+          "Prüfdaten",
+          "Strafe vier Zugriffen",
+          "Schreibgeschwindigkeit höher",
+          "nichts ausgerechnet",
+          "nichts berechnet"
         ],
         [
           "Rebuild",
@@ -2187,7 +2206,9 @@
           "RAID 10 schneller fertig",
           "RAID 10 schneller wiederhergestellt",
           "Resync",
-          "Neuaufbau"
+          "Neuaufbau",
+          "Wiederherstellung schneller",
+          "synchronisiert nur Partner"
         ]
       ],
       "kuer": [
@@ -2320,7 +2341,9 @@
           "Spiegelsatz",
           "Spiegelsätze",
           "Spiegelverbünde",
-          "gespiegelte RAID 1"
+          "gespiegelte RAID 1",
+          "über Mirrors",
+          "RAID 1 per RAID 0"
         ]
       ],
       "kuer": [

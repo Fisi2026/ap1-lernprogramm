@@ -1,0 +1,539 @@
+{
+ "M06-546": {
+  "blind": "RAID 5 verkraftet genau einen Ausfall, RAID 10 einen je Spiegelpaar (bis zu zwei). RAID 10 schreibt schneller, weil keine Parität berechnet wird (Penalty 2 statt 4). Rebuild bei RAID 10 schneller, da nur der Spiegelpartner kopiert wird.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ausfallsicherheit: RAID 5 toleriert exakt einen Plattenausfall, RAID 10 mindestens einen und maximal zwei, sofern sie in verschiedenen Spiegelpaaren liegen. Schreibleistung: RAID 10 ist überlegen, weil RAID 5 bei jedem Schreibzugriff Parität lesen und neu berechnen muss (Write Penalty 4 gegenüber 2). Rebuild: RAID 10 kopiert lediglich den Spiegelpartner, RAID 5 muss aus allen verbliebenen Platten die Daten rekonstruieren und braucht deutlich länger.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Bei RAID 5 darf nur eine Platte kaputtgehen, bei der zweiten ist alles weg. Bei RAID 10 können auch mal zwei sterben, solange es nicht die zwei vom selben Spiegel sind. Speichern geht bei RAID 10 flotter, da nichts ausgerechnet werden muss. Nach einem Defekt ist RAID 10 auch schneller wieder heil, man kopiert einfach die Zwillingsplatte, während RAID 5 alles mühsam zurückrechnet.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ausfallsicherheit: RAID5 1 Platte, RAID10 1 pro Spiegelpaar. Schreiben: RAID5 langsam wegen Paritätsberechnung, RAID10 schnell. Wiederherstellung: RAID5 lange, hohe Last auf allen Platten; RAID10 kurz, nur Spiegel kopieren.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "RAID 5 übersteht den Ausfall einer Festplatte, RAID 10 kann je nach Lage auch zwei verkraften. Außerdem ist RAID 10 beim Schreiben schneller, weil keine Parität berechnet werden muss.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "RAID 10 verkraftet nur einen Plattenausfall, RAID 5 dagegen zwei beliebige. RAID 5 schreibt schneller als RAID 10, weil die Parität verteilt ist. Die Wiederherstellung ist bei RAID 5 kürzer, weil nur die Parität kopiert wird, während RAID 10 alles neu berechnen muss.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Beide sind bei der Ausfallsicherheit gleich, es darf immer nur eine Platte ausfallen. RAID 5 hat die höhere Schreibleistung, da es auf drei Platten Nutzdaten verteilt und die Parität nebenbei ohne Aufwand entsteht. Der Rebuild dauert bei beiden gleich lang.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "RAID 10 nutzt Parität und Spiegelung, deshalb ist die Schreibleistung durch die Write Penalty schlechter als bei RAID 5. Dafür hat RAID 5 eine höhere Ausfallsicherheit mit zwei Platten und der Rebuild ist bei RAID 10 viel langsamer, da alle Platten gelesen werden müssen.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: vertauschte Antworten mit allen Fachwörtern bekommen volle Punkte, weil die Wortgruppen keine Zuordnung zu RAID 5/10 prüfen; 'RAID 5 nur eine' ohne Substantiv wird nicht erkannt, der Begriff träfe auch 'RAID 5 hat eine Parität'.",
+  "fragetext": 0
+ },
+ "M06-547": {
+  "blind": "Nein. RAID 10 ist ein Stripe über Spiegelpaare (1+0), RAID 0+1 ein Spiegel aus zwei Stripes. Kapazität und Leistung gleich, aber RAID 10 ist ausfallsicherer und baut schneller wieder auf: bei 0+1 fällt durch eine Platte der ganze Stripe aus, nur 1 von 3 weiteren Ausfällen wird überlebt, bei 10 sind es 2 von 3.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Nein. Bei RAID 10 werden zuerst Spiegelpaare gebildet und darüber gestriped, bei RAID 0+1 werden erst zwei Stripesets erzeugt und diese gespiegelt. Fällt bei 0+1 eine Platte aus, ist der komplette Stripe unbrauchbar, ein weiterer Ausfall im anderen Stripe führt zum Totalverlust. RAID 10 übersteht einen zweiten Ausfall, solange er das andere Paar trifft, und der Rebuild betrifft nur eine Platte.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Nö, die sind nicht gleich, auch wenn beide gleich viel Platz haben. Die Reihenfolge ist anders: RAID 10 spiegelt erst und verteilt dann, 0+1 verteilt erst und spiegelt dann. Geht bei 0+1 eine Platte kaputt, fällt die ganze Hälfte weg, und dann darf in der anderen Hälfte nichts mehr passieren. Bei RAID 10 ist nur das eine Pärchen angeschlagen, deshalb ist es sicherer.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Nicht gleich. RAID 10 = Stripe über Mirrors; RAID 0+1 = Mirror über Stripes. 2. Ausfall: RAID 10 in 2 von 3 Fällen überlebt, RAID 0+1 nur in 1 von 3. Rebuild RAID 10 nur ein Partner, 0+1 ganzer Stripesatz.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Nein, sie sind verschieden aufgebaut: RAID 10 ist ein Striping über gespiegelte Paare, RAID 0+1 eine Spiegelung von Stripesets.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Nein. RAID 10 spiegelt zwei Stripesets, RAID 0+1 stripet über zwei Spiegelpaare. Deshalb ist RAID 0+1 beim Ausfall einer zweiten Platte sicherer und der Rebuild schneller.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Ja, das ist das Gleiche, nur anders benannt. Beide kombinieren Spiegelung und Striping mit vier Platten, haben 8 TB nutzbar und dieselbe Ausfallsicherheit, die Reihenfolge spielt keine Rolle.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Sie sind nicht gleich, weil RAID 10 mit Parität und Spiegelung arbeitet und RAID 0+1 nur Striping ohne Redundanz ist. Bei 0+1 führt daher schon der erste Plattenausfall zum Datenverlust, RAID 10 übersteht zwei beliebige.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Grenze: vertauschte Zuordnung mit beiden Fachwortgruppen bleibt bei 1,0 (Wortvergleich ohne Reihenfolge).",
+  "fragetext": 0
+ },
+ "M06-734": {
+  "blind": "Security by Design: Sicherheit wird von Beginn an in Planung/Architektur/Entwicklung eingeplant (z.B. Threat Modeling, rollenbasiertes Rechtekonzept, verschlüsselte Übertragung der Stempeldaten). Security by Default: Auslieferung in der sichersten Voreinstellung ohne Zutun (z.B. 2FA aktiv, keine Standardpasswörter, Mitarbeiter sehen nur eigene Zeiten).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Security by Design bedeutet, Sicherheitsanforderungen bereits in Entwurf und Architektur zu berücksichtigen und nicht nachträglich zu ergänzen; Beispiel: Vor der Programmierung wird eine Bedrohungsanalyse durchgeführt und die Verschlüsselung der Buchungsdaten festgelegt. Security by Default bedeutet, dass das Produkt in der sichersten Grundkonfiguration ausgeliefert wird; Beispiel: Jeder Benutzer hat zunächst nur Lesezugriff auf seine eigenen Arbeitszeiten.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Design heißt, man denkt von Anfang an beim Bauen der Software an die Sicherheit, z. B. plant man gleich ein, dass jede Änderung an einer Stempelzeit protokolliert wird. Default heißt, nach der Installation ist alles schon sicher eingestellt, ohne dass der Kunde was anklicken muss, z. B. muss man beim ersten Login das Startpasswort ändern.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "By Design: Sicherheit ab Planungsphase, ganzer Entwicklungszyklus, z. B. Rollen- und Rechtekonzept für Vorgesetzte und Personalabteilung. By Default: sichere Voreinstellungen ab Werk, z. B. Zwei-Faktor-Anmeldung standardmäßig eingeschaltet.",
+    "punkte": 0.75
+   },
+   {
+    "art": "halb",
+    "a": "Security by Design heißt, dass Sicherheit schon in der Planung berücksichtigt wird, etwa durch eine Verschlüsselung, die von Beginn an vorgesehen ist. Security by Default heißt, dass die Software sichere Einstellungen hat.",
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": "Security by Design bedeutet, dass die Software sicher voreingestellt ausgeliefert wird, z. B. mit aktivierter Zwei-Faktor-Anmeldung. Security by Default bedeutet, dass Sicherheit von Anfang an in der Entwicklung und Architektur geplant wird, z. B. durch eine Bedrohungsanalyse.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Security by Design heißt, nach Fertigstellung der Zeiterfassung wird ein Penetrationstest gemacht und Sicherheit per Patch ergänzt. Security by Default heißt, alle Funktionen sind zunächst freigeschaltet und der Administrator kann die Verschlüsselung später bei Bedarf aktivieren.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Security by Design ist die optisch sichere Gestaltung der Oberfläche, z. B. ein Schloss-Symbol beim Login. Security by Default ist das Standardpasswort admin, das ab Werk in der Konfiguration eingerichtet ist, damit sich jeder Benutzer sofort sicher anmelden kann.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: vertauschte Definitionen von Design und Default bleiben bei 1,0.",
+  "fragetext": 0
+ },
+ "M06-751": {
+  "blind": "(a) Auftragsverarbeitung, AVV nach Art. 28 DSGVO. (b) Drittlandübermittlung (Art. 44 ff.); Lösung über Angemessenheitsbeschluss EU-US Data Privacy Framework bei zertifiziertem Anbieter, sonst Standardvertragsklauseln plus TIA/zusätzliche Maßnahmen. (c) berechtigtes Interesse Art. 6 Abs. 1 f oder Einwilligung Art. 6 Abs. 1 a; Rechte: Widerspruch (Art. 21 Abs. 2) gegen Direktwerbung, Widerruf, Auskunft, Berichtigung, Löschung, Datenübertragbarkeit.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "(a) Es liegt eine Auftragsverarbeitung vor, da der Anbieter weisungsgebunden handelt; erforderlich ist ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO. (b) Die USA sind ein Drittland, die Übermittlung braucht eine Grundlage nach Art. 44 ff.: Angemessenheitsbeschluss (EU-US Data Privacy Framework) bei zertifiziertem Anbieter, andernfalls Standardvertragsklauseln mit Transfer Impact Assessment. (c) Berechtigtes Interesse nach Art. 6 Abs. 1 lit. f oder Einwilligung nach lit. a. Kunden haben Auskunfts-, Berichtigungs-, Löschungs- und Widerspruchsrecht.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "a) Das ist Auftragsverarbeitung, man muss also einen AV-Vertrag mit dem Anbieter schließen. b) Die Daten gehen aus der EU raus in ein Drittland, wo der Datenschutz nicht automatisch so streng ist. Lösen kann man das, indem man prüft, ob der Anbieter beim Data Privacy Framework mitmacht, oder man vereinbart die EU-Standardvertragsklauseln. c) Man fragt die Kunden am besten um Erlaubnis oder beruft sich auf ein berechtigtes Interesse. Die Kunden dürfen der Werbung jederzeit widersprechen, Auskunft verlangen und ihre Daten löschen lassen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Auftragsverarbeitung, AVV Art. 28. Drittlandtransfer USA: DPF-Zertifizierung oder SCC. Rechtsgrundlage: Einwilligung oder berechtigtes Interesse (Art. 6). Rechte: Widerspruch, Widerruf, Auskunft, Löschung.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "(a) Das ist eine Auftragsverarbeitung und man braucht einen Auftragsverarbeitungsvertrag. (b) Problematisch ist, dass die USA ein Drittland sind.",
+    "punkte": 0.43
+   },
+   {
+    "art": "falsch",
+    "a": "(a) Es handelt sich um eine gemeinsame Verantwortlichkeit, deshalb ist kein Auftragsverarbeitungsvertrag nötig, sondern nur ein Lizenzvertrag. (b) Da die USA zum Europäischen Wirtschaftsraum gleichgestellt sind, ist die Drittlandübermittlung ohne Standardvertragsklauseln erlaubt. (c) Rechtsgrundlage ist die Vertragserfüllung; ein Widerspruch gegen Direktwerbung ist nicht möglich und Löschung auch nicht.",
+    "punkte": 0.57
+   },
+   {
+    "art": "falsch",
+    "a": "Der Anbieter macht eine Funktionsübertragung und wird selbst Verantwortlicher, ein AVV nach Art. 28 ist verboten. Das Problem der USA ist nur die längere Latenz und wird durch ein CDN gelöst. Marketing ist immer ohne Rechtsgrundlage erlaubt, weil die Kunden schon bestellt haben.",
+    "punkte": 0.14
+   },
+   {
+    "art": "falsch",
+    "a": "Auftragsverarbeitung mit AVV, daher haftet allein der Anbieter. Das Data Privacy Framework verbietet jede Übertragung in die USA, Standardvertragsklauseln sind seit Schrems II ungültig. Eine Einwilligung kann der Kunde nach Erteilung nicht mehr widerrufen und Auskunft gibt es nur gegen Gebühr.",
+    "punkte": 0.57
+   }
+  ],
+  "grund": "Grenze: verdrehte oder vertauschte Aussage mit den richtigen Fachwörtern bekommt Teilpunkte, nie alle.",
+  "fragetext": 0
+ },
+ "M06-995": {
+  "blind": "Redundanz/Ausfallsicherheit: bei Ausfall einer Platte läuft Betrieb ohne Datenverlust weiter; höhere Lesegeschwindigkeit; einfacher, schneller Rebuild ohne Parität.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Ausfallsicherheit: Fällt eine der beiden Festplatten aus, stehen alle Daten weiterhin auf der zweiten zur Verfügung.",
+     "Höhere Leseleistung, weil Lesezugriffe parallel auf beide Platten verteilt werden können."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Man kann ohne Unterbrechung weiterarbeiten, wenn eine Platte den Geist aufgibt.",
+     "Nach dem Tausch muss nur alles rüberkopiert werden, das geht einfach und ohne kompliziertes Rechnen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Redundanz durch Spiegelung",
+     "schnelleres Lesen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Datenredundanz, eine Platte darf ausfallen.",
+     "Die nutzbare Kapazität verdoppelt sich."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die Speicherkapazität beider Platten addiert sich vollständig.",
+     "Die Schreibgeschwindigkeit verdoppelt sich durch Striping."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "RAID 1 ersetzt die Datensicherung, gelöschte Dateien bleiben auf dem Spiegel erhalten.",
+     "Schutz vor Ransomware durch Redundanz."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Paritätsinformationen erlauben den Ausfall beider Platten.",
+     "Die Leseleistung sinkt, dafür wird der Speicherplatz besser ausgenutzt."
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: verdrehte oder vertauschte Aussage mit den richtigen Fachwörtern bekommt Teilpunkte, nie alle.",
+  "fragetext": 0
+ },
+ "M06-996": {
+  "blind": "Schutz bei Standortschäden (Brand, Wasser, Einbruch, Diebstahl), 3-2-1. Beachten: Verschlüsselung, sicherer Transport, Zugriffsschutz, ausreichende Entfernung, regelmäßige Aktualisierung und Wiederherstellungstests, AVV bei Dienstleister.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Durch die externe Lagerung bleiben die Daten erhalten, wenn am Standort Brand, Hochwasser oder Einbruchdiebstahl Server und lokale Backups gleichzeitig zerstören. Zu beachten sind eine Verschlüsselung der Datenträger, ein gesicherter Transport, zutrittsgeschützte Lagerung, ausreichende räumliche Entfernung und regelmäßige Rücksicherungstests.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Wenn die Bude abbrennt, ist sonst auch die Sicherung weg, deshalb bringt man eine Kopie woandershin. Dabei sollte man sie verschlüsseln, damit niemand was lesen kann, falls das Band geklaut wird, sie an einem abschließbaren Ort weit genug weg aufheben und ab und zu ausprobieren, ob man sie wirklich zurückspielen kann.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Grund: Schutz vor Feuer, Wasser, Diebstahl am Standort (3-2-1-Regel). Beachten: Verschlüsselung, sicherer Transportweg, Zugriff nur für Befugte, Abstand, regelmäßig aktuell halten.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Damit die Sicherung bei einem Brand oder Einbruch in der Firma nicht zusammen mit den Originaldaten verloren geht.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Eine Auslagerung außer Haus schützt vor versehentlichem Löschen und beschleunigt die Wiederherstellung. Zu beachten ist, dass die Daten unverschlüsselt bleiben, damit man im Brandfall schnell drankommt.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Man lagert außer Haus, um die gesetzliche Aufbewahrungsfrist zu verkürzen und Speicherplatz zu sparen. Eine Verschlüsselung und Rücksicherungstests sind dann nicht mehr nötig.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Die Sicherung gehört in den Serverraum direkt neben den Server, damit bei Brand, Wasser oder Diebstahl der Zugriff schnell ist; außer Haus ist wegen des Datenschutzes verboten, auch mit Verschlüsselung und Transport.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: 'Sicherung neben den Server, außer Haus verboten' mit allen Wörtern bleibt bei 1,0.",
+  "fragetext": 0
+ },
+ "M07-007": {
+  "blind": "SLA ist eine vertragliche Vereinbarung zwischen Dienstleister und Kunde über messbare Leistungsqualität (Verfügbarkeit, Reaktions- und Lösungszeiten), Messung und Konsequenzen bei Nichteinhaltung.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein Service Level Agreement ist eine vertragliche Vereinbarung zwischen IT-Dienstleister und Auftraggeber, in der messbare Qualitätskennzahlen wie Verfügbarkeit, Reaktionszeit und Entstörzeit sowie Sanktionen bei Nichteinhaltung festgelegt werden.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist ein Vertrag, wo drinsteht, was der Anbieter dem Kunden verspricht, z. B. dass der Server zu 99,5 % läuft und dass man bei einer Störung innerhalb von vier Stunden reagiert. Hält er das nicht, muss er eine Strafe zahlen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Vereinbarung Anbieter/Kunde; definierte Dienstgüte; Kennzahlen: Verfügbarkeit, Reaktionszeit, Lösungszeit; Pönalen; Supportzeiten.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ein SLA ist ein Vertrag zwischen Kunde und Dienstleister über IT-Leistungen.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Ein SLA ist eine Softwarelizenz, mit der der Kunde das Nutzungsrecht an einem Programm erwirbt; Verfügbarkeit und Reaktionszeit legt der Hersteller unverbindlich nach Belieben fest.",
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Service Level Agreement ist ein internes Dokument des Dienstleisters mit unverbindlichen Zielen für die Verfügbarkeit, von dem der Kunde nichts weiß und aus dem keine Ansprüche entstehen.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "SLA bedeutet, dass der Kunde dem Dienstleister die Reaktionszeit und Verfügbarkeit seiner Mitarbeiter garantiert und bei Verstoß eine Pönale an den Anbieter zahlt.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Grenze: verdrehte oder vertauschte Aussage mit den richtigen Fachwörtern bekommt Teilpunkte, nie alle.",
+  "fragetext": 0
+ },
+ "M07-011": {
+  "blind": "Personentyp: Bedenkenträger/Skeptiker bzw. ängstlicher, veränderungsunsicherer Mitarbeiter (Widerstand aus Überforderung). Maßnahmen: Gespräch, Ängste ernst nehmen, Nutzen erklären, einbeziehen, bedarfsgerechte Schulung, Ansprechpartner/Key User, Zeit, Nachbetreuung.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Es handelt sich um einen Bedenkenträger bzw. Skeptiker, dessen Widerstand aus Unsicherheit entsteht. Ich führe ein persönliches Gespräch, höre aktiv zu und nehme seine Sorgen ernst, erkläre Gründe und Nutzen der Umstellung (Supportende von Windows 10), biete eine bedarfsgerechte Schulung an und stelle ihm einen Key User als Ansprechpartner zur Seite.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Der Kollege ist eher der ängstliche Typ, der am Gewohnten hängt. Ich würde erstmal mit ihm in Ruhe reden und fragen, wovor er Sorge hat. Dann zeige ich ihm, was gleich bleibt und was ihm Windows 11 bringt, lasse ihn früh in einer Testumgebung üben, gebe ihm eine kurze Anleitung und schaue nach der Umstellung öfter bei ihm vorbei.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Typ: Skeptiker / Bewahrer. Maßnahmen: Einzelgespräch, Ängste ernst nehmen, Nutzen aufzeigen, frühzeitig einbinden, Schulung in kleinen Schritten, Pate, Nachbetreuung.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Das ist ein Bedenkenträger. Ich würde ihm eine Schulung anbieten.",
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": "Das ist ein Saboteur, der nur nicht arbeiten will. Ich würde kein Gespräch führen, sondern die Migration ohne Ankündigung durchführen und bei Widerstand die Personalabteilung zur Abmahnung einschalten; eine Schulung ist unnötig.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Der Mitarbeiter ist ein Promotor, weil er viel Erfahrung mit Windows 10 hat. Deshalb bekommt er keine Unterstützung, sondern soll als Multiplikator sofort die anderen Kollegen auf Windows 11 schulen.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Der Personentyp ist der Early Adopter. Man nimmt seine Ängste nicht ernst, erklärt ihm, dass Überforderung sein Problem ist, und lässt ihn dauerhaft bei Windows 10 ohne Updates, damit das Gespräch entfällt.",
+    "punkte": 0.2
+   }
+  ],
+  "grund": "Grenze: verdrehte oder vertauschte Aussage mit den richtigen Fachwörtern bekommt Teilpunkte, nie alle.",
+  "fragetext": 0
+ },
+ "M07-016": {
+  "blind": "Lessons Learned: systematische Sammlung und Dokumentation der Projekterfahrungen (gut/schlecht) zum Abschluss, um Verbesserungen für künftige Projekte abzuleiten. Beim Kunden: zeigt Professionalität, offene Rückmeldung, stärkt Vertrauen und Kundenbindung.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Lessons Learned ist die strukturierte Auswertung am Projektende, bei der positive und negative Erfahrungen dokumentiert und Verbesserungsmaßnahmen für Folgeprojekte abgeleitet werden. Wird der Kunde eingebunden, fühlt er sich ernst genommen, was das Vertrauen und die Kundenbindung stärkt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Man setzt sich nach dem Projekt zusammen und überlegt, was gut lief und was schiefging, und schreibt das auf, damit man beim nächsten Mal nicht wieder in dieselbe Falle tappt. Der Kunde merkt, dass man sich verbessern will, und kommt eher wieder.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Erfahrungssicherung nach Projektabschluss: gut / schlecht / Verbesserungen, Wissensdatenbank für künftige Projekte. Kunde: offene Kommunikation, mehr Vertrauen, Folgeaufträge.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Lessons Learned bedeutet, dass man am Ende des Projekts aufschreibt, was gut und was schlecht lief, um es künftig besser zu machen.",
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": "Lessons Learned ist die Schulung des Kunden auf das neue System nach Projektabschluss; dadurch wird die Kundenbeziehung belastet, weil er selbst lernen muss.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Lessons Learned ist die Nachkalkulation, bei der Soll- und Ist-Kosten verglichen und dem Kunden die Mehrkosten nachberechnet werden, was sich nicht auf sein Vertrauen auswirkt.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Bei Lessons Learned werden die Schuldigen für Fehler im Projekt benannt und die Dokumentation anschließend vernichtet, damit der Kunde nichts von Erfahrungen erfährt und künftige Projekte unbelastet starten.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: verdrehte oder vertauschte Aussage mit den richtigen Fachwörtern bekommt Teilpunkte, nie alle.",
+  "fragetext": 0
+ },
+ "M07-044": {
+  "blind": "Selbstlernphase: Grundlagen, Bedienoberfläche, Standardabläufe per E-Learning/Videos, zeitlich flexibel, mit Test. Präsenz: praktische Übungen an realen Fällen, Fragen, Sonderfälle, in kleinen Gruppen je Standort/Schicht mehrfach. Multiplikatoren: vorab intensiv geschulte Kollegen je Standort/Schicht, Ansprechpartner, führen Schulungen durch, Feedback.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Selbstlernphase: E-Learning mit kurzen Videos und Quiz zu Oberfläche, Grundfunktionen und Standardvorgängen, jederzeit während der Schicht abrufbar. Präsenzphase: in kleinen Gruppen je Standort und Schicht praktische Übungen in einer Testumgebung mit echten Dispositionsfällen, Sonderfälle und Klärung offener Fragen. Multiplikatoren werden vorab vertieft geschult, leiten die Übungen, sind erste Ansprechpartner im Alltag und melden Probleme an das Projektteam zurück.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Zuerst schaut sich jeder alleine Erklärvideos an, wann es in die Schicht passt, da geht es um das Anmelden, die Masken und die normalen Abläufe. Danach trifft man sich in kleinen Runden und probiert am Rechner typische Aufträge aus und stellt Fragen. In jeder Schicht gibt es ein paar Kollegen, die vorher besser ausgebildet wurden, die helfen den anderen und geben Rückmeldung.",
+    "punkte": 0.83
+   },
+   {
+    "art": "richtig",
+    "a": "Selbstlernen: Theorie, Grundlagen, Videos, Handbuch, Selbsttest. Präsenz: Üben, Fallbeispiele, Fragen, Kleingruppen je Schicht. Multiplikatoren: Key User pro Standort, vorab geschult, Wissen weitergeben, Support vor Ort.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "In der Selbstlernphase lernen die Beschäftigten die Grundlagen per E-Learning, in der Präsenzphase wird praktisch geübt.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "In die Selbstlernphase gehören die praktischen Übungen an Sonderfällen ohne Anleitung, in die Präsenzphase die reine Theorie als Frontalvortrag für alle 300 gleichzeitig. Multiplikatoren sind externe Lautsprecheranlagen, die den Vortrag an die Standorte übertragen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Blended Learning bedeutet, alle Inhalte nur als E-Learning anzubieten; eine Präsenzphase entfällt wegen Schichtbetrieb. Multiplikatoren kontrollieren, wer die Videos nicht gesehen hat, und melden diese Beschäftigten der Geschäftsführung.",
+    "punkte": 0.17
+   },
+   {
+    "art": "falsch",
+    "a": "Selbstlernphase: komplexe Übungen und Fragen. Präsenzphase: Vorlesen des Handbuchs mit Grundlagen. Multiplikatoren dürfen selbst nicht geschult sein, damit sie unvoreingenommen die Software bewerten.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Grenze: verdrehte oder vertauschte Aussage mit den richtigen Fachwörtern bekommt Teilpunkte, nie alle.",
+  "fragetext": 0
+ },
+ "M07-051": {
+  "blind": "Bedienfehler nach drei Wochen sind normal/kein automatischer Beweis mangelhafter Schulung; prüfen: Vertrag (Leistungsumfang, Schulung), Dokumentation/Teilnahmeliste, Ursachenanalyse der Fehler. Vorgehen: Gespräch, Störungen auswerten, gezielte Nachschulung, Anleitung, Key User. Abgegolten nur, wenn vertraglich vereinbart; sonst gesondert vergütungspflichtig (Angebot), außer die Schulung war nachweislich mangelhaft bzw. Kulanz.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Bedienfehler allein belegen noch keine mangelhafte Schulung, da neu Gelerntes ohne Übung oft vergessen wird. Zuerst werte ich die Störungsmeldungen nach Häufungen aus und vergleiche den Vertrag mit dem dokumentierten Schulungsinhalt und der Teilnehmerliste. Danach biete ich eine gezielte Nachschulung, Kurzanleitungen und einen Key User an. Ob die Nachschulung abgegolten ist, richtet sich nach dem Vertrag; ist sie dort nicht enthalten, wird sie gesondert angeboten und vergütet, außer das Systemhaus hat die zugesagte Schulung nicht erbracht.",
+    "punkte": 0.83
+   },
+   {
+    "art": "richtig",
+    "a": "Ich würde nicht gleich sagen, dass wir schuld sind. Nach drei Wochen sind Fehler ganz normal. Man schaut, bei welchen Schritten die Leute hängen, und ob alle 40 überhaupt dabei waren. Dann redet man sachlich mit der Geschäftsführung und schlägt kurze Auffrischungen und Merkblätter vor. Ob das kostenlos ist, steht im Vertrag: Wenn nur eine Einweisung bestellt war, kostet die zweite Schulung extra, eventuell kommt man aus Kulanz entgegen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Kein automatischer Mangel; Vertrag/Pflichtenheft prüfen, Schulungsnachweis, Fehleranalyse, Gespräch mit Geschäftsführung, gezielte Nachschulung, Anleitung, Key User; weitere Schulung nur bei Vereinbarung im Preis, sonst kostenpflichtiges Angebot.",
+    "punkte": 0.83
+   },
+   {
+    "art": "halb",
+    "a": "Bedienfehler sind nach kurzer Zeit normal. Man sollte die Fehler analysieren und eine Nachschulung anbieten.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Die Geschäftsführung hat recht, denn Bedienfehler beweisen eine mangelhafte Schulung. Das Systemhaus muss deshalb ohne Prüfung des Vertrags eine komplette weitere Schulung kostenlos durchführen, sie ist durch die Gewährleistung immer abgegolten.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die Schulung ist mit der Abnahme erledigt, Bedienfehler sind allein Sache des Kunden. Das Systemhaus sollte weder die Störungsmeldungen analysieren noch mit der Geschäftsführung sprechen, und eine weitere Schulung wird grundsätzlich abgelehnt.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Die Störungen sind ein Softwaremangel, daher genügt ein Update. Eine weitere Schulung ist laut Vertrag immer im Kaufpreis enthalten, auch wenn sie dort nicht vereinbart wurde, eine Analyse der Bedienfehler ist unnötig.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Grenze: verdrehte oder vertauschte Aussage mit den richtigen Fachwörtern bekommt Teilpunkte, nie alle.",
+  "fragetext": 0
+ },
+ "M07-112": {
+  "blind": "Multiplikator: Person, die vorab geschult wird und Wissen und Akzeptanz an Kollegen weitergibt; kommt aus der betroffenen Fachabteilung; Nutzen: Ansprechpartner vor Ort, Sprache der Kollegen, Akzeptanz, entlastet Support.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein Multiplikator ist eine vorab geschulte Person, die Wissen über die Veränderung an ihre Kollegen weitergibt und für Akzeptanz wirbt. Sie stammt üblicherweise aus der betroffenen Fachabteilung selbst. Ihr Nutzen: Sie kennt die Arbeitsabläufe, genießt Vertrauen, baut Widerstände ab und entlastet den IT-Support.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist ein Kollege aus der Abteilung, der die neue Sache früher gezeigt bekommt und sie dann den anderen erklärt. Weil man ihn kennt, traut man sich eher zu fragen, und die Leute machen lieber mit. Außerdem muss nicht jedes Mal die IT ran.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Key User aus der Fachabteilung; gibt Wissen weiter; Ansprechpartner; erhöht Akzeptanz; entlastet Helpdesk.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ein Multiplikator gibt sein Wissen an andere Mitarbeiter weiter.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Multiplikator ist ein externer Berater aus der Geschäftsführung eines anderen Unternehmens, der die Veränderung anordnet; sein Nutzen ist, dass die Mitarbeiter keine Fragen stellen müssen.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Multiplikator kommt üblicherweise aus der IT-Abteilung des Softwareherstellers und vervielfältigt die Lizenzen und Installationen, damit alle Kollegen die Software nutzen können.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Multiplikator ist ein Gegner der Veränderung aus der Fachabteilung, der seinen Widerstand an die Kollegen weitergibt, dadurch sinkt die Akzeptanz und der Support wird stärker belastet.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: 'Gegner der Veränderung aus der Fachabteilung gibt Widerstand weiter' bleibt bei 1,0.",
+  "fragetext": 0
+ }
+}

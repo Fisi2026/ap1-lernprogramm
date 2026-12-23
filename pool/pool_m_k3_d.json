@@ -1071,9 +1071,6 @@
           "punkte": 1,
           "begriffe": [
             [
-              "16 GB",
-              "4 GB",
-              "VRAM",
               "zu knapp",
               "erfüllt nicht",
               "Engpass",
@@ -1108,7 +1105,9 @@
               "für CAD zu wenig",
               "zu lahm",
               "wird langsam CAD",
-              "Speicher schnell voll"
+              "Speicher schnell voll",
+              "GB zu wenig",
+              "VRAM zu wenig"
             ]
           ]
         },
@@ -1118,14 +1117,12 @@
           "punkte": 1,
           "begriffe": [
             [
-              "1.850",
               "250 Euro",
               "250 €",
               "Budget überschritten",
               "über dem Budget",
               "überschreitet",
               "Mehrkosten",
-              "32 GB",
               "B zu teuer",
               "aber zu teuer",
               "B kann alles",
@@ -1146,7 +1143,10 @@
               "B erfüllt alle",
               "B schafft alles",
               "kostet mehr als",
-              "außerhalb Budget"
+              "außerhalb Budget",
+              "1.850 statt",
+              "statt 1.600",
+              "1850 statt"
             ]
           ]
         },
@@ -1196,20 +1196,16 @@
         },
         {
           "id": "p4",
-          "text": "Begründung mit Anforderungen und Budget",
+          "text": "Begründung: Anforderungen erfüllt oder nicht, dazu das Budget",
           "punkte": 1,
           "begriffe": [
             [
-              "Mindestanforderungen",
-              "Anforderungen",
               "Fehlinvestition",
               "Produktivität",
               "Muss-Kriterien",
               "vernünftig arbeiten",
-              "flüssig arbeiten",
               "gut arbeiten",
               "ordentlich arbeiten",
-              "schneller arbeiten",
               "bald austauschen",
               "bald wieder austauschen",
               "bald ersetzen",
@@ -1217,7 +1213,6 @@
               "bald aufrüsten",
               "später aufrüsten",
               "bald veraltet",
-              "zweimal kaufen",
               "doppelt kaufen",
               "zukunftssicher",
               "langfristig günstiger",
@@ -1229,7 +1224,10 @@
               "verliert Arbeitszeit",
               "spart Arbeitszeit",
               "unproduktiv",
-              "nicht vernünftig"
+              "nicht vernünftig",
+              "Anforderungen erfüllt",
+              "Anforderungen nicht",
+              "damit flüssig gearbeitet"
             ]
           ]
         }
@@ -1768,7 +1766,8 @@
               "schwarzer Bildschirm",
               "Bildschirm schwarz",
               "Bildfehler",
-              "Systemfehler"
+              "Systemfehler",
+              "friert"
             ]
           ]
         },
@@ -1814,7 +1813,10 @@
               "nicht aufrüsten",
               "keine Nachrüstung",
               "nicht nachrüsten",
-              "nicht erweitern"
+              "nicht erweitern",
+              "stärkere Karte",
+              "keine Reserve",
+              "keine stärkere"
             ]
           ]
         }

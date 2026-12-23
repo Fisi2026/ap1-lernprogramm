@@ -664,13 +664,18 @@
               "teilt man",
               "im Vergleich zu",
               "wie viel Prozent",
-              "nutzbare zugeführte",
-              "Nutzleistung zugeführte",
-              "abgegebene zugeführte",
               "Pab/Pzu",
               "Pab / Pzu",
               "Eab/Ezu",
-              "Eab / Ezu"
+              "Eab / Ezu",
+              "wie viel vom",
+              "Nutzen Aufwand",
+              "durch Input",
+              "zu zugeführt",
+              "zur zugeführt",
+              "nutzbare zugeführte",
+              "Nutzleistung zugeführte",
+              "abgegebene zugeführte"
             ]
           ]
         },
@@ -742,7 +747,9 @@
               "Pzu",
               "Ezu",
               "P_zu",
-              "E_zu"
+              "E_zu",
+              "zieht",
+              "aus der Dose"
             ]
           ]
         },
@@ -784,7 +791,8 @@
               "Hitze",
               "Wärmeverlust",
               "verschwendet",
-              "flöten"
+              "flöten",
+              "heizt"
             ]
           ]
         }
@@ -3103,7 +3111,7 @@
       "Ein normales Endgerät erwartet ungetaggte Frames; sein VLAN legt der Access-Port fest."
     ],
     "erklaerungKurz": "Auf dem Trunk laufen mehrere VLANs, darum fügt der Switch jedem Frame ein 4-Byte-Tag mit der 12-Bit-VLAN-ID ein (IEEE 802.1Q). Zum Endgerät am Access-Port geht der Frame ohne Tag; das VLAN legt der Port fest.",
-    "erklaerungLang": "Beim VLAN-Tagging kennzeichnet der Switch, zu welchem VLAN ein Frame gehört.\n• Access-Port: gehört zu genau einem VLAN, die Frames zum Endgerät sind ungetaggt (untagged).\n• Trunk-Port: überträgt mehrere VLANs über ein Kabel, jeder Frame trägt ein Tag nach IEEE 802.1Q (tagged).\n• Das Tag ist 4 Byte lang und enthält eine 12-Bit-VLAN-ID.\nMerke: Trunk = tagged, Access-Port zum PC = untagged.",
+    "erklaerungLang": "Beim VLAN-Tagging kennzeichnet der Switch, zu welchem VLAN ein Frame gehört.\n• Access-Port: gehört zu genau einem VLAN, die Frames zum Endgerät sind ungetaggt (untagged).\n• Trunk-Port: überträgt mehrere VLANs über ein Kabel, die Frames tragen ein Tag nach IEEE 802.1Q (tagged); nur das native VLAN läuft ohne Tag.\n• Das Tag ist 4 Byte lang und enthält eine 12-Bit-VLAN-ID.\nMerke: Trunk = tagged, Access-Port zum PC = untagged.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
     "tipp": "Überlege für jede Leitung: Wie viele VLANs laufen darüber, und muss der Empfänger sie auseinanderhalten?",
     "wissenspunkt": {
@@ -3294,7 +3302,7 @@
       "Dann fielen die PCs des VLAN 10 aus: Ein Access-Port gehört zu genau einem VLAN."
     ],
     "erklaerungKurz": "Das Kabel zwischen den Switches muss mehrere VLANs tragen: Trunk-Port mit 802.1Q-Tag statt Access-Port.",
-    "erklaerungLang": "Ein Access-Port ist die falsche Portart für die Verbindung zweier Switches.\n• Ein Access-Port gehört zu genau einem VLAN, hier VLAN 10; Frames des VLAN 20 kommen nicht hindurch.\n• Ein Trunk-Port überträgt mehrere VLANs über ein Kabel; jeder Frame trägt das 802.1Q-Tag mit der VLAN-ID.\n• Beide Enden des Kabels müssen als Trunk eingerichtet sein.\nMerke: Endgerät = Access-Port, Switch-zu-Switch = Trunk-Port.",
+    "erklaerungLang": "Ein Access-Port ist die falsche Portart für die Verbindung zweier Switches.\n• Ein Access-Port gehört zu genau einem VLAN, hier VLAN 10; Frames des VLAN 20 kommen nicht hindurch.\n• Ein Trunk-Port überträgt mehrere VLANs über ein Kabel; die Frames tragen das 802.1Q-Tag mit der VLAN-ID (Ausnahme: das native VLAN).\n• Beide Enden des Kabels müssen als Trunk eingerichtet sein.\nMerke: Endgerät = Access-Port, Switch-zu-Switch = Trunk-Port.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
     "tipp": "Verfolge einen Frame aus VLAN 20 bis zum Kabel. Was macht der Port dort mit ihm, und was braucht VLAN 10 zugleich?",
     "gebiet": "B2",
@@ -4782,7 +4790,8 @@
               "Materialien",
               "Schadstoffe",
               "ElektroG",
-              "Verpackung"
+              "Verpackung",
+              "nimmt zurück"
             ]
           ]
         },
@@ -5345,7 +5354,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: IOPS (Input/Output Operations per Second).",
-    "musterloesung": "IOPS ist ein Maßstab für die Anzahl von Lese- und Schreibvorgängen, die ein Speichermedium pro Sekunde verarbeiten kann. Typisch: HDD 100−500 IOPS, SSD 10.000−100.000 IOPS, NVMe SSD 100.000−1.000.000 IOPS. Höhere IOPS bedeuten schnellere Dateizugriffe (z. B. schnellere Bootzeit, schnelleres Öffnen von Dateien). IOPS ist besonders wichtig bei Datenbanken und Servern, die viele gleichzeitige Zugriffe verarbeiten müssen. Eine Datenbank auf einem Speicher mit niedrigen IOPS wird zum Engpass und verlangsamt das ganze System.",
+    "musterloesung": "IOPS ist ein Maßstab für die Anzahl von Lese- und Schreibvorgängen, die ein Speichermedium pro Sekunde verarbeiten kann. Typisch: HDD etwa 80−200 IOPS, SSD 10.000−100.000 IOPS, NVMe SSD 100.000−1.000.000 IOPS. Höhere IOPS bedeuten schnellere Dateizugriffe (z. B. schnellere Bootzeit, schnelleres Öffnen von Dateien). IOPS ist besonders wichtig bei Datenbanken und Servern, die viele gleichzeitige Zugriffe verarbeiten müssen. Eine Datenbank auf einem Speicher mit niedrigen IOPS wird zum Engpass und verlangsamt das ganze System.",
     "punkteliste": {
       "punkte": [
         {
@@ -5391,8 +5400,6 @@
               "einer Sekunde"
             ],
             [
-              "Lesen",
-              "Schreiben",
               "Lesevorgänge",
               "Schreibvorgänge",
               "Zugriffe",
@@ -5402,8 +5409,14 @@
               "Anfragen",
               "Ein- und Ausgaben",
               "Befehle",
-              "holen",
-              "speichern"
+              "Anzahl Lesen Schreiben",
+              "Schreibaktionen",
+              "Leseaktionen",
+              "wie oft gelesen",
+              "wie oft lesen",
+              "wie oft schreiben",
+              "wie oft Zugriff",
+              "wie oft holen"
             ]
           ]
         },

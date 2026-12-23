@@ -1648,3 +1648,75 @@ M04-808	bestaetigt	Z202: Blind gelöst, gleiche Lösung; Zeilen gemessen (d3/Z20
 M04-809	berichtigt	Z202: Lösung stimmt; Bedingungen mit Klammern und vertauschten Seiten zählen jetzt
 M04-990	berichtigt	Z202: Lösung stimmt; Bedingungen mit Klammern und vertauschten Seiten zählen jetzt
 M04-052	berichtigt	Z201: Lösung stimmt; 33 weitere gleichwertige Schreibweisen (PowerShell, Schalter) zählen, gemessen (d3/Z201.json)
+M01-007	berichtigt	Z406: Abschreibprobe gemacht: allein die vier Typnamen der Frage plus ein Fehltreffer auf 'Sicherheit' ergeben 0.75; Rechenwerte 10 und 12 stimmen.
+M01-012	berichtigt	Z406: Definition mit längster Kette und GP 0 bestätigt; Lücken liegen nur bei Umschreibungen der Mindestprojektdauer.
+M01-013	berichtigt	Z406: Alltagssprachliche Zeitangaben zum Projektende durchprobiert; 'zum Schluss' zählt, 'am Schluss' nicht.
+M01-052	berichtigt	Z406: 60.000 gegen 45.000 nachgerechnet; der Ausweg 'Zahlung strecken' widerspricht dem Wort 'insgesamt', dazu zwei richtige Antworten unter 0.75.
+M01-106	berichtigt	Z406: Die Buchstabenschreibweise S/M/A/R/T samt 'in drei Monaten' geprüft; Terminiert kennt Monatsfristen nicht.
+M01-111	berichtigt	Z406: Vier Nennungen paarweise kombiniert: Musterlösung nennt falsche Antworten als eigene Grenze, die Punkteliste gibt dafür aber keinen eigenen Punkt.
+M01-114	berichtigt	Z406: Dauer 0, Raute im Gantt und Kontrollzweck stimmen; drei übliche Lehrbuchformulierungen fallen durch.
+M01-115	berichtigt	Z406: Timebox 1 bis 4 Wochen und Inkrement geprüft; die Alltagsantwort mit zwei Wochen Aufgabenpaket bekam nur 0.40.
+M01-204	berichtigt	Z406: Rückblick, Leitfragen und Verbesserungsziel passen zur Retro; nur die umgangssprachliche Rückschau fehlt.
+M01-965	berichtigt	Z406: 800/9600 = 8,33 % nachgerechnet und richtig; das Gegenurteil 'unkritisch' wird trotzdem als Bewertung anerkannt.
+M01-996	berichtigt	Z406: Merkmale nach DIN-69901-Logik verglichen; die Kernwörter zählen, einige gängige Umschreibungen nicht.
+M02-011	berichtigt	Z406: Gewicht mal Punkte und höchste Summe bestätigt; bemängelt sind die Ich-Form beim Addieren und der Satz zur Objektivität.
+M02-012	berichtigt	Z407: Beim Käufermarkt stimmen Definition und Gegenbegriff, aber 'macht' als Verb zählte als Verhandlungsmacht und die Alltagsantwort mit 'mehr Ware' fiel auf 0,6.
+M02-016	berichtigt	Z407: Den Jahreszins 2/98 x 360/30 = 24,49 % habe ich nachgerechnet und bestätigt; offen war nur, dass Abschlag und Abziehen nicht als Skontonachlass zählten.
+M02-114	berichtigt	Z407: Beim Mehrkanalvertrieb scheiterte ausgerechnet der Dativ 'auf verschiedenen Wegen' an der Kurzwortregel.
+M03-011	berichtigt	Z407: Am Wirkungsgrad habe ich Formel und 80-PLUS-Werte geprüft (stimmig), falsch war, dass eine Differenzdefinition 0,75 erreichte.
+M03-012	bestaetigt	Z407: Die TCO-Formel samt Restwert ist schlüssig und alle drei eigenen richtigen Antworten erreichten mindestens 0,75.
+M03-111	berichtigt	Z407: Bei Green IT trafen meine drei Kriteriensätze voll, nur die Trennform 'nimmt zurück' fehlte bei der Rücknahme.
+M03-116	berichtigt	Z407: Ausgerechnet der in der Langerklärung betonte Unterschied IOPS gegen MB/s wurde von Kernpunkt p2 nicht durchgesetzt.
+M03-117	bestaetigt	Z407: Die Stromrechnung 25 x 40 kWh x 6 Jahre und der 50-W-Vergleich stimmen; vier Kriterien wurden in allen drei Stilen erkannt.
+M03-617	berichtigt	Z407: Wer beim CAD-Arbeitsplatz nur die Aufgabe abschrieb, bekam 4 von 4 Punkten; der Mehrpreis 250 Euro stimmt.
+M03-620	berichtigt	Z407: Beim Netzteil fehlte für die ausgeschlossene Nachrüstung die verneinte Formulierung 'keine stärkere Karte'.
+M03-743	bestaetigt	Z407: Porters Kern- und Unterstützungsprozesse sind korrekt wiedergegeben und Make-or-Buy-Kriterien in Prüflingssprache wurden mit 0,75 bis 1,0 erkannt.
+M03-750	bestaetigt	Z407: Die Schichtenlogik (Ping 1-3, Seitenaufruf 4, DNS auf 7) und die nslookup-Schritte habe ich nachvollzogen; alle richtigen Antworten erreichten 1,0.
+M03-776	berichtigt	Z408: Bei der gemeinsamen USV stimmen Musterlösung, Erklärungen und Tipp, aber zwei vollständige Antworten verloren je einen Punkt, was neu_1.json behebt.
+M03-777	bestaetigt	Z408: Alle vier USV-Aspekte samt Begründungen in Musterlösung und Langerklärung geprüft, richtige Antworten kamen auf mindestens 0,75.
+M03-780	bestaetigt	Z408: Bewertung und Verbesserung zur gemeinsamen Stromversorgung sind sachlich richtig und auch in Alltagssprache mit voller Punktzahl erreichbar.
+M03-781	berichtigt	Z408: Schleifenproblem, fehlende TTL und STP-Aufgabe stimmen; nur die Wortliste war für Alltagssprache zu eng.
+M03-841	berichtigt	Z408: Access gegen Trunk ist richtig erklärt und gut bewertbar, nur die Absolutaussage zum Tag übergeht das Native VLAN.
+M03-843	bestaetigt	Z408: Ursachen und Prüfbefehle (Gateway, SVI/Routing, Trunk, ACL, Maske) sind fachlich stimmig; die lange Paar- und Tripelliste bewertet drei verschiedene Ursachen richtig.
+M03-965	bestaetigt	Z408: Die Rechnung 1.560 W x 1,25 = 1.950 W und 1.950/0,9 = 2.167 VA stimmt, die sieben Kriterien sind vertretbar und richtig bewertet.
+M04-005	bestaetigt	Z408: Lease, T1 bei 50 %, T2 bei 87,5 % und 169.254 sind korrekt dargestellt; richtige Antworten erreichen 0,75 bis 1.
+M04-009	berichtigt	Z408: Die GPL-Aussagen samt Weitergabefall stimmen, doch die Offenlegungsgruppe war für übliche Satzformen zu eng und für das Gegenteil zu weit.
+M04-015	bestaetigt	Z408: Die drei Schritte Kabel, IP-Konfiguration und Erreichbarkeit sind sinnvoll und alle richtigen Varianten einschließlich Kollegenfrage erhielten ihre Punkte.
+M04-114	berichtigt	Z408: Die Gegenüberstellung Odoo gegen SAP ist fachlich vertretbar, aber zwei vollständige Achterlisten wurden deutlich unterbewertet.
+M04-229	berichtigt	Z408: Bei den vertraulichen Kalkulationen ist die Empfehlung schlüssig, die Liste übersah jedoch gerade das Lehrbuchwort Datenhoheit.
+M05-109	berichtigt	Z410: Act und zwei Maßnahmen stimmen, aber die Plan-Phase erhielt über 'Phase A' den Phasenpunkt.
+M05-110	berichtigt	Z410: Definition, Durchführende und Nutzen des Audits sind stimmig, nur einige Umschreibungen der Definition fehlten.
+M05-306	berichtigt	Z410: Die Gründe für Testprotokolle sind fachlich richtig, die Referenzzustands-Formulierungen der Prüflinge fielen aber durch.
+M05-311	bestaetigt	Z410: Qualitätslenkung während der Ausführung samt Korrektur wird in allen Proben erkannt (mindestens 0,75), Falsches bleibt bei 0,25.
+M05-604	bestaetigt	Z410: Der Helpdesk-Zyklus von 12 auf 4 Stunden wird in sieben richtigen Varianten mit mindestens 0,83 erkannt.
+M06-007	berichtigt	Z410: Abgrenzung nach Art. 4 DSGVO ist richtig, die Alltagsformulierung der Umkehrbarkeit wurde nicht erkannt.
+M06-017	berichtigt	Z410: Vertraulichkeit stimmt, zwei nicht auf Verschlüsselung beruhende Maßnahmen bekamen nicht beide Punkte.
+M06-020	berichtigt	Z410: Die Monatsfrist ist richtig, aber zwei getrennte Pflichtangaben zählten nur als eine.
+M06-114	bestaetigt	Z410: Die ISMS-Beschreibung mit Risiko, Regeln und PDCA wird in allen richtigen Varianten mit mindestens 0,75 bewertet.
+M06-305	berichtigt	Z410: Signaturablauf und Gegensatz zur Verschlüsselung stimmen, nur die Verbform von Hash und zwei Umschreibungen fehlten.
+M06-543	bestaetigt	Z410: RPO 1 h und RTO 4 h sind richtig, die Auffälligkeiten beim Messen kommen allein aus der Stichwortzuordnung.
+M06-545	berichtigt	Z410: 16, 4, 12 und 8 TB sind nachgerechnet richtig, aber die Schreibweise ohne Leerzeichen fällt komplett durch.
+M06-546	berichtigt	Z411: Ausfall-, Schreib- und Rebuildvergleich samt Musterlösung stimmen; die Wortliste belohnt die falsche Ausfallzahl und übersah 'einen Defekt', 'Schreibgeschwindigkeit höher' und 'Wiederherstellung sc...
+M06-547	berichtigt	Z411: Reihenfolge, Ausfallfälle 2 von 3 gegen 1 von 3 und Rebuild sind nachgerechnet richtig; nur die Formulierungen für den Stripe über Spiegel fehlten.
+M06-734	berichtigt	Z411: Beide Definitionen und Beispiele werden in allen Proben erkannt; beanstandet ist nur die Rechtszuordnung zu Art. 25 DSGVO.
+M06-751	bestaetigt	Z411: Auftragsverarbeitung, Drittlandtransfer mit DPF oder SCC, Art. 6 und Widerspruch nach Art. 21 sind richtig; alle 28 Proben je Kernpunkt wurden voll erkannt.
+M06-995	berichtigt	Z411: Die Frage verlangt nur zwei Vorteile, die Gewichtung bestrafte aber jedes Paar ohne Ausfallsicherheit; nach p1=1 Punkt und zwei Wendungen zum Zurückkopieren sind alle Paare voll.
+M06-996	bestaetigt	Z411: Standortrisiken und Schutzmaßnahmen stimmen, alle Ersatzformulierungen wurden voll erkannt und der Fragetext bringt nichts.
+M07-007	berichtigt	Z411: Definition und Kennzahlen sind richtig, Pönale korrekt nur bei Vereinbarung; drei übliche Formulierungen fehlten in der Wortliste.
+M07-011	bestaetigt	Z411: Skeptiker/Bremser und Maßnahmen passen zur Überforderung; 25 Proben über alle fünf Punkte wurden voll erkannt.
+M07-016	bestaetigt	Z411: Inhalt, Verbesserungsziel und Kundenwirkung stimmen und alle Ersatzsätze zählen; 'gut für die Kosten' allein reicht nicht zum Bestehen.
+M07-044	bestaetigt	Z411: Aufteilung Selbstlernen, Präsenz und Multiplikatoren passt zum Schichtbetrieb; 31 Proben je Kernpunkt wurden voll erkannt.
+M07-051	bestaetigt	Z411: Beurteilung, Vorgehen und Vergütungsfrage sind schlüssig und alle Proben zählen; ein pauschales 'immer kostenlos' erreicht nicht die volle Punktzahl.
+M07-112	berichtigt	Z411: Die üblichsten Lehrbuchantworten zu Herkunft und Nutzen fehlten in der Wortliste, inhaltlich ist die Lösung richtig.
+M07-113	berichtigt	Z412: Beim Wartungsvertrag fehlte ausgerechnet das Wort Leistungsumfang in den Begriffen; Abgrenzung zum Einzelauftrag und Regelungsinhalte sind sachlich stimmig.
+M07-115	berichtigt	Z412: 16,7 % Termin- und 4 % Kostenabweichung nachgerechnet; richtige Antworten erreichen mindestens 0,83.
+M07-302	berichtigt	Z412: Mietrechtliche Einordnung der VM-Überlassung stimmt, die Abgrenzung zum Dienstvertrag ist aber falsch begründet.
+M07-408	berichtigt	Z412: Die Zeichnung nach § 51 HGB ist formal richtig, nur der Satz zur Beschränkbarkeit ist verkürzt.
+M07-608	berichtigt	Z412: Mission, Vision, Leitbild und beide Nachhaltigkeitsziele werden getrennt erkannt; verdrehte Antworten bleiben bei 0,4.
+M07-965	bestaetigt	Z412: 48 gegen 40 Stunden, 720 € und 120 % nachgerechnet; alle drei richtigen Antworten erreichen mindestens 0,75.
+M07-966	berichtigt	Z412: 60 € je Werktag, 960 € nach 16 und Kappung ab dem 17. Tag stimmen; nur die Alltagsbewertung der Strafe hatte eine Lücke.
+M07-967	berichtigt	Z412: 34.000 minus 6.000 plus 2.000 ergibt 30.000 und 75 %; die umgangssprachliche positive Bewertung fiel durch.
+M08-011	bestaetigt	Z412: §§ 60, 67, 70 BetrVG und der Wegfall der Altersgrenze passen; die nachgestellte Wortform von kümmern fehlte.
+M08-012	berichtigt	Z412: Zwei Lernorte sind richtig beschrieben, die Überwachung wird den Kammern aber für das ganze System zugeschrieben.
+M08-014	berichtigt	Z412: § 14 Abs. 3 BBiG und die Anlaufstellen stimmen, die gesprochene Verbotsform wurde jedoch nicht erkannt.
+M08-110	berichtigt	Z412: § 15 Abs. 1 Nr. 5 BBiG und § 10 JArbSchG tragen die Lösung; die knappe richtige 'nur'-Formulierung verlor den Anspruchspunkt.

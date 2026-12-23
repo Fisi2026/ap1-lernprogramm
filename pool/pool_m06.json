@@ -398,7 +398,8 @@
               "umkehrbar mit",
               "ist reversibel",
               "Rückzuordnung",
-              "Rückführung"
+              "Rückführung",
+              "zurückdrehen"
             ]
           ]
         },
@@ -428,7 +429,8 @@
               "weiterhin personenbezogen",
               "keiner mehr",
               "kein Personenbezug",
-              "nicht rückführbar"
+              "nicht rückführbar",
+              "nicht zurückdrehen"
             ]
           ]
         }
@@ -1088,7 +1090,8 @@
               "Richtlinie verbieten",
               "Richtlinie verboten",
               "Richtlinie schulen",
-              "Richtlinie geschult"
+              "Richtlinie geschult",
+              "kryptiert"
             ]
           ]
         },
@@ -1143,7 +1146,9 @@
               "Verschlüsselung schulen",
               "eine Regel",
               "klare Regeln",
-              "blockieren"
+              "blockieren",
+              "Belehrung",
+              "belehren"
             ]
           ]
         }
@@ -1279,7 +1284,7 @@
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Die Halverscheid Versandapotheke GmbH erhält ein Auskunftsersuchen von einem Kunden nach Art. 15 DSGVO. In welcher Frist muss das Unternehmen antworten? Nennen Sie zwei Angaben, die die Auskunft enthalten muss.",
-    "musterloesung": "Frist: 1 Monat ab Erhalt des Auskunftsersuchens (kann um 2 Monate verlängert werden bei komplexen Anfragen). Pflichtangaben der Auskunft, zwei davon genügen: (1) Herkunft der Daten, soweit sie nicht beim Kunden selbst erhoben wurden; (2) Gespeicherte personenbezogene Daten (z. B. Name, Adresse, E-Mail, Telefon, Kundennummer, Kaufhistorie); (3) Zweck der Verarbeitung (z. B. Vertragserfüllung, Marketing); (4) Empfänger der Daten (z. B. Logistik-Partner, Steuerberater); (5) Speicherdauer; (6) Betroffenenrechte (Berichtigung, Löschung, Widerspruch).",
+    "musterloesung": "Frist: 1 Monat ab Erhalt des Auskunftsersuchens (kann um 2 Monate verlängert werden bei komplexen Anfragen). Pflichtangaben der Auskunft, zwei davon genügen: (1) Herkunft der Daten, soweit sie nicht beim Kunden selbst erhoben wurden; (2) Gespeicherte personenbezogene Daten (z. B. Name, Adresse, E-Mail, Telefon, Kundennummer, Kaufhistorie); (3) Zweck der Verarbeitung (z. B. Vertragserfüllung, Marketing); (4) Empfänger der Daten (z. B. Logistik-Partner, Steuerberater); (5) Speicherdauer; (6) Betroffenenrechte (Berichtigung, Löschung, Widerspruch); (7) eine automatisierte Entscheidungsfindung einschließlich Profiling, falls es sie gibt.",
     "punkteliste": {
       "nennungen": 3,
       "punkte": [
@@ -1403,20 +1408,13 @@
         },
         {
           "id": "p5",
-          "text": "Pflichtangabe: Herkunft der Daten bzw. die gespeicherten personenbezogenen Daten selbst",
+          "text": "Pflichtangabe: die gespeicherten personenbezogenen Daten selbst (Kategorien, Kopie)",
           "punkte": 1,
           "begriffe": [
             [
-              "Herkunft",
               "gespeicherte personenbezogene Daten",
               "gespeicherten Daten",
               "Kategorien",
-              "woher Daten",
-              "woher die Daten",
-              "woher stammen",
-              "Datenquelle",
-              "Ursprung der Daten",
-              "wo Daten her",
               "welche Daten gespeichert",
               "welche Daten über",
               "welche Daten vorhanden",
@@ -1446,6 +1444,25 @@
           ]
         },
         {
+          "id": "p7",
+          "text": "Pflichtangabe: Herkunft der Daten, wenn sie nicht beim Kunden erhoben wurden",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Herkunft",
+              "woher Daten",
+              "woher die Daten",
+              "woher stammen",
+              "Datenquelle",
+              "Ursprung der Daten",
+              "wo Daten her",
+              "woher Infos",
+              "woher Informationen",
+              "von wem Daten"
+            ]
+          ]
+        },
+        {
           "id": "p6",
           "text": "Pflichtangabe: Betroffenenrechte (Berichtigung, Löschung, Einschränkung, Widerspruch)",
           "punkte": 1,
@@ -1471,6 +1488,19 @@
               "beschweren",
               "Beschwerde",
               "Korrektur falscher Daten"
+            ]
+          ]
+        },
+        {
+          "id": "p8",
+          "text": "Pflichtangabe: automatisierte Entscheidungsfindung einschließlich Profiling",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "automatisierte Entscheidung",
+              "automatisierten Entscheidung",
+              "automatisierte Entscheidungsfindung",
+              "Profiling"
             ]
           ]
         }
@@ -7438,7 +7468,8 @@
               "Kurzfassung Nachricht",
               "Fingerprint",
               "wird gehasht",
-              "gehasht wird"
+              "gehasht wird",
+              "hasht"
             ]
           ]
         },
@@ -7621,7 +7652,8 @@
               "Integrität Hashwert",
               "Integrität Prüfsumme",
               "nicht verfälscht",
-              "unversehrt"
+              "unversehrt",
+              "rumgefummelt"
             ]
           ]
         },
@@ -7653,7 +7685,8 @@
               "nur Empfänger lesen",
               "Inhalt versteckt",
               "nur geheim",
-              "Inhalt geheim"
+              "Inhalt geheim",
+              "Fremde nicht mitlesen"
             ],
             [
               "Verschlüsselung",
@@ -9054,7 +9087,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 3,
     "frage": "Die Norderstett Zeitwirtschaft GmbH lässt eine neue Zeiterfassungssoftware entwickeln. Erklären Sie die Prinzipien \"Security by Design\" und \"Security by Default\" und nennen Sie für jedes Prinzip ein konkretes Beispiel aus diesem Projekt.",
-    "musterloesung": "Security by Design: Sicherheit wird von Anfang an im gesamten Entwicklungsprozess berücksichtigt, statt nachträglich ergänzt zu werden. Beispiel: Bereits im Pflichtenheft der Zeiterfassungssoftware werden ein Rollen- und Rechtekonzept, die Verschlüsselung der Mitarbeiterdaten und eine Bedrohungsanalyse festgelegt; während der Entwicklung finden sicherheitsbezogene Code-Reviews und Tests statt. Security by Default: Die Software wird mit den sichersten sinnvollen Voreinstellungen ausgeliefert, sodass sie ohne weitere Konfiguration sicher nutzbar ist. Beispiel: Nach der Installation sind nur die minimal notwendigen Zugriffsrechte aktiv, es gibt kein Standardpasswort (Erstanmeldung erzwingt individuelles Passwort), und optionale Auswertungsfunktionen mit personenbezogenen Daten sind zunächst deaktiviert. Beide Prinzipien sind in Art. 25 DSGVO (Datenschutz durch Technikgestaltung und datenschutzfreundliche Voreinstellungen) verankert.",
+    "musterloesung": "Security by Design: Sicherheit wird von Anfang an im gesamten Entwicklungsprozess berücksichtigt, statt nachträglich ergänzt zu werden. Beispiel: Bereits im Pflichtenheft der Zeiterfassungssoftware werden ein Rollen- und Rechtekonzept, die Verschlüsselung der Mitarbeiterdaten und eine Bedrohungsanalyse festgelegt; während der Entwicklung finden sicherheitsbezogene Code-Reviews und Tests statt. Security by Default: Die Software wird mit den sichersten sinnvollen Voreinstellungen ausgeliefert, sodass sie ohne weitere Konfiguration sicher nutzbar ist. Beispiel: Nach der Installation sind nur die minimal notwendigen Zugriffsrechte aktiv, es gibt kein Standardpasswort (Erstanmeldung erzwingt individuelles Passwort), und optionale Auswertungsfunktionen mit personenbezogenen Daten sind zunächst deaktiviert. Verwandt damit ist Art. 25 DSGVO: Er verlangt dasselbe Vorgehen für den Datenschutz (Datenschutz durch Technikgestaltung und datenschutzfreundliche Voreinstellungen).",
     "punkteliste": {
       "punkte": [
         {
@@ -9249,7 +9282,7 @@
         }
       ]
     },
-    "erklaerungKurz": "Security by Design = Sicherheit von Beginn an im Entwicklungsprozess (Konzept, Architektur, Tests). Security by Default = sichere Werkseinstellungen bei Auslieferung. Rechtliche Verankerung: Art. 25 DSGVO.",
+    "erklaerungKurz": "Security by Design = Sicherheit von Beginn an im Entwicklungsprozess (Konzept, Architektur, Tests). Security by Default = sichere Werkseinstellungen bei Auslieferung. Verwandt für den Datenschutz: Art. 25 DSGVO.",
     "erklaerungLang": "Design betrifft den Prozess (WIE wird entwickelt), Default das Produkt im Auslieferungszustand (WIE ist es voreingestellt).\n• In der Prüfung wird oft beides zusammen gefragt.\n• Gute Antworten nennen konkrete Maßnahmen statt allgemeiner Formulierungen.\n• Security by Design: Rechtekonzept im Pflichtenheft, Threat Modeling (Bedrohungsmodellierung), sichere Programmierrichtlinien.\n• Security by Default: erzwungener Passwortwechsel bei der Erstanmeldung, deaktivierte Zusatzdienste, minimale Berechtigungen.\nMerke: Design = Prozess, Default = Voreinstellung.",
     "verweis": "Modul 06, Abschnitt 6.4 – Security by Design und Security by Default",
     "tipp": "Übersetze beide englischen Begriffe wörtlich. Frage dann, wer jeweils wann handelt, und suche je ein Beispiel zur Zeiterfassung.",
@@ -9900,7 +9933,7 @@
         {
           "id": "p1",
           "text": "Bei Ausfall einer Platte bleiben die Daten erhalten, der Betrieb läuft weiter",
-          "punkte": 2,
+          "punkte": 1,
           "begriffe": [
             [
               "Ausfall",
@@ -10073,7 +10106,10 @@
               "neue Platte einbauen",
               "Rebuild",
               "einfacher Wiederaufbau",
-              "schneller Wiederaufbau"
+              "schneller Wiederaufbau",
+              "Plattentausch einfach kopiert",
+              "Defekt einfach zurückkopiert",
+              "neuer Platte einfach kopiert"
             ]
           ]
         }

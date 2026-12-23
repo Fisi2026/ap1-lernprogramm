@@ -370,7 +370,7 @@
     "frage": "Erkläre den Begriff: Duales System (Berufsausbildung)",
     "musterloesung": "Das duale System ist das Ausbildungssystem in Deutschland, bei dem die berufliche Ausbildung an zwei Lernorten stattfindet: im Ausbildungsbetrieb und in der Berufsschule. Der Betrieb vermittelt praktische Fertigkeiten und betriebliche Abläufe, die Berufsschule vermittelt theoretisches Wissen und allgemeinbildende Inhalte. Diese Kombination sorgt dafür, dass Auszubildende sowohl praktisch als auch theoretisch qualifiziert werden. Das duale System ist eine Besonderheit des deutschen Ausbildungswesens und wird international als Vorbild angesehen. Es verbindet Ausbildung mit Praxis.",
     "erklaerungKurz": "Das duale System ist die Kombination aus betrieblicher Praxis und schulischem Unterricht. Auszubildende lernen im Betrieb und in der Berufsschule.",
-    "erklaerungLang": "Das duale System teilt die Ausbildung zwischen Betrieb und Berufsschule auf.\n• Im Ausbildungsbetrieb findet die praktische Ausbildung statt.\n• In der Berufsschule findet die theoretische und allgemeinbildende Ausbildung statt.\n• Das ist im BBiG verankert (BBiG = Berufsbildungsgesetz).\n• Die Kammern (IHK, HwK) überwachen dieses System und sichern die Ausbildungsqualität durch Prüfungen (IHK = Industrie- und Handelskammer; HwK = Handwerkskammer).\nMerke: Das duale System gilt als ein Erfolgsmodell der deutschen Berufsbildung und bietet Betrieben und Auszubildenden große Vorteile.",
+    "erklaerungLang": "Das duale System teilt die Ausbildung zwischen Betrieb und Berufsschule auf.\n• Im Ausbildungsbetrieb findet die praktische Ausbildung statt.\n• In der Berufsschule findet die theoretische und allgemeinbildende Ausbildung statt.\n• Das ist im BBiG verankert (BBiG = Berufsbildungsgesetz).\n• Die Kammern (IHK, HwK) überwachen die Ausbildung im Betrieb und nehmen die Prüfungen ab; für die Berufsschulen sind die Länder zuständig (IHK = Industrie- und Handelskammer; HwK = Handwerkskammer).\nMerke: Das duale System gilt als ein Erfolgsmodell der deutschen Berufsbildung und bietet Betrieben und Auszubildenden große Vorteile.",
     "verweis": "Modul 08, Abschnitt 8.1 – Das duale System (BBiG § 1 ff.)",
     "schluesselbegriffe": {
       "pflicht": [
@@ -549,7 +549,10 @@
           "muss das nicht machen",
           "muss das nicht tun",
           "geht nicht",
-          "geht das nicht"
+          "geht das nicht",
+          "dürfen die nicht",
+          "dürfen das so nicht",
+          "darf das so nicht"
         ],
         [
           "§ 14",
@@ -579,7 +582,8 @@
           "zur Ausbildung passt",
           "Ausbildung passen",
           "billige Arbeitskraft",
-          "keine Ausbildungsinhalte"
+          "keine Ausbildungsinhalte",
+          "der Ausbildung dient das nicht"
         ],
         [
           "IHK",
@@ -975,7 +979,11 @@
           "Lerntag vereinbart",
           "vorher muss",
           "vorher nicht",
-          "gesetzlich nicht"
+          "gesetzlich nicht",
+          "nur den unmittelbar",
+          "nur am Arbeitstag davor",
+          "nur am Arbeitstag vorher",
+          "nur am unmittelbar"
         ]
       ],
       "kuer": [
