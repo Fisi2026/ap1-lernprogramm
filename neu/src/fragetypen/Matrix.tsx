@@ -15,6 +15,7 @@ import type { EingabeProps } from "./vertrag";
 import { istZahl, tabelleVon } from "@/kern/pruefe";
 import { inReihenfolge } from "@/kern/anzeige";
 import { useMischer } from "./mischung";
+import { mitStelle } from "./stelle";
 
 /* N25 P3: NativeSelect (Grund wie in Dropdown.tsx). Der Name „Element i“ ist Vertrag.
    Die Klasse sitzt am Rahmen des Bausteins, der Rand am <select> darin. */
@@ -36,12 +37,7 @@ export function Matrix({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"m
      Die Felder selbst bleiben fest (Achsen, siehe Kopf). */
   const anzeige = inReihenfolge(elemente, useMischer().reihenfolge(frage.id + ":elemente", elemente.length));
 
-  function setze(i: number, q: string) {
-    const neu = { ...stand };
-    if (q === "") delete neu[i];
-    else neu[i] = Number(q);
-    aufAntwort(neu);
-  }
+  const setze = (i: number, q: string) => aufAntwort(mitStelle(stand, i, q === "" ? undefined : Number(q)));
 
   return (
     <div className="flex flex-col gap-4">

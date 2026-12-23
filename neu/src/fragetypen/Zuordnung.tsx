@@ -12,6 +12,7 @@ import { istText, istZahl, listeVon, tabelleVon } from "@/kern/pruefe";
 import { inReihenfolge } from "@/kern/anzeige";
 import { useMischer } from "./mischung";
 import { RichtigWaere } from "./RichtigWaere";
+import { mitStelle } from "./stelle";
 
 const istPaar = (x: unknown): x is [string, string] =>
   Array.isArray(x) && x.length === 2 && istText(x[0]) && istText(x[1]);
@@ -47,13 +48,6 @@ export function Zuordnung({ frage, antwort, aufAntwort, gesperrt }: EingabeProps
   const anzeigeFuer = (zeile: number) =>
     inReihenfolge(kategorien, mischer.reihenfolge(frage.id + ":kategorien:" + zeile, kategorien.length));
 
-  function setze(links: number, rechts: number | null) {
-    const neu = { ...stand };
-    if (rechts === null) delete neu[links];
-    else neu[links] = rechts;
-    aufAntwort(neu);
-  }
-
   return (
     <div className="flex flex-col gap-2.5">
       {paare.map(([links], i) => (
@@ -64,7 +58,7 @@ export function Zuordnung({ frage, antwort, aufAntwort, gesperrt }: EingabeProps
             aria-label={`Zuordnung ${i + 1}`}
             disabled={gesperrt}
             value={stand[i] ?? ""}
-            onChange={(e) => setze(i, e.target.value === "" ? null : Number(e.target.value))}
+            onChange={(e) => aufAntwort(mitStelle(stand, i, e.target.value === "" ? undefined : Number(e.target.value)))}
             className={cn("w-full", stand[i] == null && "text-muted-foreground")}
           >
             <NativeSelectOption value="">— zuordnen —</NativeSelectOption>

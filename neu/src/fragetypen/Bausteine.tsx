@@ -21,6 +21,7 @@ import type { EingabeProps } from "./vertrag";
 import { istText, tabelleVon } from "@/kern/pruefe";
 import { zerlegeZeile } from "./zeilen";
 import { RichtigWaere } from "./RichtigWaere";
+import { mitStelle } from "./stelle";
 import { inReihenfolge } from "@/kern/anzeige";
 import { useMischer } from "./mischung";
 
@@ -82,12 +83,8 @@ export function Beschriftung({ frage, antwort, aufAntwort, gesperrt }: EingabePr
   const labels = inReihenfolge(roh, useMischer().reihenfolge(frage.id + ":labels", roh.length)).map((x) => x.wert);
   const stand = ausStand(antwort);
 
-  function setze(i: number, text: string) {
-    const neu = { ...stand };
-    if (text === "") delete neu[i];
-    else neu[i] = text;
-    aufAntwort(neu);
-  }
+  /* Leerer Text = „— wählen —“: die Stelle ist wieder frei. */
+  const setze = (i: number, text: string) => aufAntwort(mitStelle(stand, i, text === "" ? undefined : text));
 
   return (
     <div className="flex flex-col gap-2.5">
@@ -134,12 +131,8 @@ export function Baukasten({ frage, antwort, aufAntwort, gesperrt }: EingabeProps
   }, [ziele]);
   const nummern = useMemo(() => new Set(nachIndex.keys()), [nachIndex]);
 
-  function setze(i: number, text: string) {
-    const neu = { ...stand };
-    if (text === "") delete neu[i];
-    else neu[i] = text;
-    aufAntwort(neu);
-  }
+  /* Leerer Text = „— wählen —“: die Stelle ist wieder frei. */
+  const setze = (i: number, text: string) => aufAntwort(mitStelle(stand, i, text === "" ? undefined : text));
 
   return (
     <div className="flex flex-col gap-3">
