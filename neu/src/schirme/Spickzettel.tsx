@@ -11,41 +11,20 @@
    ============================================================================ */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { sektionen, gefiltert, bloecke, type Block, type Teil } from "@/kern/spickzettel";
+import { sektionen, gefiltert, bloecke, type Block } from "@/kern/spickzettel";
+import { Fliesstext, Texttabelle } from "./Fliesstext";
 import { KeinTreffer, ZielFehlt } from "./Nichtgefunden";
 import { Suchfeld } from "./Suchfeld";
 
-function Fliesstext({ teile }: { teile: Teil[] }) {
-  return (
-    <>
-      {teile.map((t, i) =>
-        // oxlint-disable-next-line react/no-array-index-key -- fester Spickzettel-Text, nie umsortiert
-        t.art === "fett" ? <b key={i} className="font-semibold text-foreground">{t.text}</b>
-        // oxlint-disable-next-line react/no-array-index-key -- fester Spickzettel-Text, nie umsortiert
-        : t.art === "kursiv" ? <i key={i}>{t.text}</i>
-        : t.art === "code" ? (
-          // oxlint-disable-next-line react/no-array-index-key -- fester Spickzettel-Text, nie umsortiert
-          <code key={i} className="rounded bg-muted px-1 py-0.5 font-mono text-[0.8125rem]">{t.text}</code>
-        ) : (
-          // oxlint-disable-next-line react/no-array-index-key -- fester Spickzettel-Text, nie umsortiert
-          <span key={i}>{t.text}</span>
-        ),
-      )}
-    </>
-  );
-}
-
+/* oxlint-disable react/no-array-index-key -- fester Spickzettel-Text, nie umsortiert */
 function Bloecke({ liste }: { liste: Block[] }) {
   return (
     <div className="grid gap-2.5 text-[0.875rem] leading-relaxed text-muted-foreground">
       {liste.map((b, i) => {
         if (b.art === "ueberschrift")
-          // oxlint-disable-next-line react/no-array-index-key -- fester Spickzettel-Text, nie umsortiert
           return <h3 key={i} className="pt-1 font-semibold text-foreground"><Fliesstext teile={b.teile} /></h3>;
         if (b.art === "zitat")
           return (
-            // oxlint-disable-next-line react/no-array-index-key -- fester Spickzettel-Text, nie umsortiert
             <blockquote key={i} className="border-l-2 border-primary/60 bg-primary/5 px-3 py-2 text-foreground">
               <Fliesstext teile={b.teile} />
             </blockquote>
@@ -53,50 +32,18 @@ function Bloecke({ liste }: { liste: Block[] }) {
         if (b.art === "liste") {
           const Punkte = b.geordnet ? "ol" : "ul";
           return (
-            // oxlint-disable-next-line react/no-array-index-key -- fester Spickzettel-Text, nie umsortiert
             <Punkte key={i} className={b.geordnet ? "ml-5 list-decimal space-y-1" : "ml-5 list-disc space-y-1"}>
-              {/* oxlint-disable-next-line react/no-array-index-key -- fester Spickzettel-Text, nie umsortiert */}
               {b.punkte.map((p, j) => <li key={j}><Fliesstext teile={p} /></li>)}
             </Punkte>
           );
         }
-        if (b.art === "tabelle")
-          return (
-            /* ⚠️ Den eigenen Rollbereich bringt `Table` selbst mit (table-container),
-               und er ist weiter noetig: eine breite Tabelle darf die Seite nicht schieben. */
-            // oxlint-disable-next-line react/no-array-index-key -- fester Spickzettel-Text, nie umsortiert
-            <Table key={i} className="border-collapse text-[0.8125rem]">
-              <TableHeader>
-                <TableRow>
-                  {b.kopf.map((z, j) => (
-                    // oxlint-disable-next-line react/no-array-index-key -- fester Spickzettel-Text, nie umsortiert
-                    <TableHead key={j} className="h-auto px-2 py-1.5 font-semibold text-foreground">
-                      <Fliesstext teile={z} />
-                    </TableHead>
-                  ))}
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {b.zeilen.map((r, j) => (
-                  // oxlint-disable-next-line react/no-array-index-key -- fester Spickzettel-Text, nie umsortiert
-                  <TableRow key={j}>
-                    {r.map((z, k) => (
-                      // oxlint-disable-next-line react/no-array-index-key -- fester Spickzettel-Text, nie umsortiert
-                      <TableCell key={k} className="px-2 py-1.5 align-top">
-                        <Fliesstext teile={z} />
-                      </TableCell>
-                    ))}
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          );
-        // oxlint-disable-next-line react/no-array-index-key -- fester Spickzettel-Text, nie umsortiert
+        if (b.art === "tabelle") return <Texttabelle key={i} kopf={b.kopf} zeilen={b.zeilen} />;
         return <p key={i}><Fliesstext teile={b.teile} /></p>;
       })}
     </div>
   );
 }
+/* oxlint-enable react/no-array-index-key */
 
 /** `ziel` (SN1, Adresse `#spickzettel=<Titel>`): dieser Abschnitt ist offen, im Bild und hat den Fokus. */
 export function Spickzettel({ ziel = null }: { ziel?: string | null }) {
