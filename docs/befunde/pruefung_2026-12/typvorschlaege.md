@@ -15,3 +15,8 @@ Frage am Ende: „Ordnen Sie jedem Wiederherstellungsziel die Bedeutung und die 
 | Recovery Time Objective (RTO) | höchstens hinnehmbare Ausfallzeit bis zum Wiederanlauf | höchstens 4 Stunden |
 
 Weitere Auswahl bei „Bedeutung“: „Dauer eines einzelnen Sicherungslaufs“; bei „Vorgabe“: „höchstens 15 Minuten“. Erklärung wie bisher.
+
+## M04-106 (Z309): `freitext` zu `lueckentext`
+Grund: Die Begriffsliste prüft weder Reihenfolge noch überzählige Werte. „7, 4, 1, -2, Finaler Wert: -2“ bekommt volle Punkte.
+Neue Fassung, gleiches Pseudoprogramm: „Führen Sie einen Schreibtischtest durch. In der Schleife werden nacheinander die Werte ___ ausgegeben (mit Komma trennen). Der finale Wert ist ___.“
+Lücke 1: 7, 4, 1 · 7,4,1 · 7 4 1. Lücke 2: 1. Erklärung und Tipp wie bisher.

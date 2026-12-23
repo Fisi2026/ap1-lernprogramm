@@ -1,0 +1,509 @@
+{
+ "M02-902": {
+  "blind": "Menge 6000 Seiten über empfohlenem Volumen 750-4000: nicht erfüllt. Automatischer Duplex: erfüllt. Gigabit Ethernet: LAN erfüllt. Nicht geeignet wegen Volumen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Duplex ist erfüllt (automatic duplex printing). Netzwerkkabel ist erfüllt durch Gigabit Ethernet. Das Monatsvolumen ist nicht erfüllt: 6.000 Seiten liegen über den empfohlenen 750 bis 4.000 Seiten. Daher ist das Modell nicht geeignet.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "Beidseitig geht von selbst und man kann ihn mit dem Kabel ins Netz hängen, das passt beides. Aber er ist nur für höchstens 4000 Seiten im Monat gedacht und das Büro braucht 6000. Ich würde ihn nicht kaufen.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "Duplex: ja. LAN: ja, Gigabit Ethernet. Volumen: nein, 6000 > 4000. Fazit: ungeeignet.",
+    "punkte": 0.75
+   },
+   {
+    "art": "halb",
+    "a": "Das Modell kann automatisch beidseitig drucken und hat Gigabit Ethernet, also ist es geeignet.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Das Volumen passt, denn 40 ppm reichen für 6000 Seiten locker. Duplex und LAN sind auch vorhanden, also ist das Modell geeignet.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Das Modell ist nicht geeignet, weil es kein Netzwerkkabel unterstützt, das WLAN-Modul wird separat verkauft. Duplex ist vorhanden und das Volumen passt.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Gigabit Ethernet und Automatic duplex printing sind vorhanden. Das empfohlene Monatsvolumen von 4000 Seiten reicht für 6000 Seiten, weil beidseitig nur 3000 Blatt sind. Geeignet.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Falsche Antworten urteilen zu Duplex und LAN richtig und irren nur bei der Menge; das sind 2 von 4 Punkten.",
+  "fragetext": 0
+ },
+ "M03-603": {
+  "blind": "Stärkere Isolation (eigener Kernel), eigene/verschiedene Betriebssysteme, eigene Kernel-Einstellungen, garantierte Ressourcen, ausgereifte Verwaltung/Live-Migration.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Stärkere Isolation: Jede VM hat einen eigenen Kernel, ein Angriff oder Absturz betrifft die anderen nicht.",
+     "Eigenes Betriebssystem je VM: Kernel-Parameter wie Prozesslimits oder Netzwerkpuffer lassen sich passend einstellen oder ein anderes OS wie Windows nutzen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Jede virtuelle Maschine ist besser abgeschottet, wenn einer gehackt wird, kommen die Angreifer nicht so leicht an den Rest.",
+     "Man kann jeder Maschine fest Speicher und Prozessorkerne geben, damit kein Nachbar die Leistung wegnimmt."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Live-Migration: laufende VM ohne Ausfall auf anderen Host",
+     "Unabhängiger Kernel: Kernel-Panic legt nur eine VM lahm"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Stärkere Isolation, weil jede VM einen eigenen Kernel hat.",
+     "VMs starten schneller als Container."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "VMs haben weniger Overhead, weil sie sich den Kernel des Hosts teilen.",
+     "VMs starten in Millisekunden und brauchen weniger RAM als Container."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Container haben einen eigenen Kernel und sind deshalb zu schwer für Webserver.",
+     "VMs haben keine Isolation, dadurch ist der Datendurchsatz höher."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "VMs sind immer billiger als Container.",
+     "Container können keine Webserver betreiben und höchstens einen Prozess gleichzeitig ausführen."
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Verneinung in falschem Zusammenhang: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M03-608": {
+  "blind": "Partitionieren teilt einen Datenträger in logische Bereiche (Partitionstabelle MBR/GPT); Formatieren legt in einer Partition ein Dateisystem an. Szenario: neue Platte im Server, erst Partition(en), dann ext4/NTFS; oder Dual-Boot.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Partitionieren teilt die Festplatte in logische Bereiche und schreibt eine Partitionstabelle (GPT). Formatieren legt auf einer Partition ein Dateisystem wie NTFS oder ext4 an. Szenario: Eine neue Platte im Server wird erst in eine Daten- und eine Backup-Partition aufgeteilt und dann jeweils formatiert.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Beim Partitionieren schneidet man die Platte in mehrere Stücke. Beim Formatieren richtet man in so einem Stück die Ordnung ein, mit der das Betriebssystem Dateien ablegen und wiederfinden kann. Beispiel: Auf einem PC soll Linux neben Windows laufen; der Admin macht erst Platz als eigenen Bereich und richtet ihn dann ein.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Partitionieren: Aufteilen in logische Laufwerke. Formatieren: Dateisystem erstellen. Beispiel: neue SSD, System C: und Daten D: trennen, dann NTFS.",
+    "punkte": 0.8
+   },
+   {
+    "art": "halb",
+    "a": "Partitionieren teilt die Festplatte in Bereiche auf, Formatieren legt ein Dateisystem an.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Formatieren teilt die Festplatte in mehrere logische Bereiche, Partitionieren legt danach das Dateisystem an. Beispiel: neue Platte, erst partitionieren dann formatieren.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Partitionieren und Formatieren sind dasselbe: beides löscht alle Daten sicher. Ein Admin macht das beim Verschrotten.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Partitionieren erstellt das Dateisystem NTFS auf der Festplatte, Formatieren erstellt die Partitionstabelle GPT. Szenario: neuer Server.",
+    "punkte": 0.6
+   }
+  ],
+  "grund": "Seiten vertauscht: bekannte Grenze. Die Reihenfolge steht als Vorgabe in der Frage.",
+  "fragetext": 0.4
+ },
+ "M03-612": {
+  "blind": "Bildschirmlupe/Vergrößerung, großer Monitor, hoher Kontrast, große Schrift, Screenreader, Sprachsteuerung/Diktat, Großschrifttastatur, Tastaturanschlagverzögerung, Trackball/große Maus, Handballenauflage, blendfreie Beleuchtung.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Bildschirmlupe bzw. Vergrößerungssoftware",
+     "Großer Monitor mit 32 Zoll am Schwenkarm",
+     "Spracheingabe per Diktiersoftware",
+     "Anschlagverzögerung in den Tastatureinstellungen aktivieren"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Die Schrift im System viel größer stellen",
+     "Eine Vorlesefunktion, die den Bildschirminhalt spricht",
+     "Eine Kugel zum Zeigen statt der Maus, damit die Hand ruhig liegen kann",
+     "Eine Auflage, auf der die Unterarme abgestützt werden"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Kontrastreiches Farbschema",
+     "Großschrifttastatur mit Fingerführraster",
+     "Trackball",
+     "blendfreie, helle Arbeitsplatzleuchte"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Bildschirmlupe",
+     "Höherer Kontrast",
+     "Höhenverstellbarer Schreibtisch",
+     "Bürostuhl"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Kleinere Schrift, damit mehr auf den Bildschirm passt",
+     "Höhere Auflösung ohne Skalierung",
+     "Mausgeschwindigkeit erhöhen",
+     "Touchscreen mit kleinen Schaltflächen"
+    ],
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Gehörschutz",
+     "Untertitel für Videos",
+     "Lichtsignalanlage statt Klingelton",
+     "Rollstuhlrampe"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Bildschirmhelligkeit auf Minimum",
+     "Kontrast verringern",
+     "Tastenwiederholung beschleunigen",
+     "Kleine kompakte Tastatur ohne Ziffernblock"
+    ],
+    "punkte": 1
+   }
+  ],
+  "grund": "Maßnahmen in die falsche Richtung (Kontrast verringern): bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M03-616": {
+  "blind": "Reichweite begrenzt, Wände dämpfen (5 GHz stärker), viele Clients teilen Bandbreite; mehrere APs verteilt, per LAN angebunden, gleiche SSID, Roaming, überlappende Zellen ca. 10-20 %, Kanäle 1/6/11, 5 GHz unterschiedliche Kanäle, Ausleuchtung/Site Survey.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein AP reicht nicht, weil die dicken Wände das Signal stark dämpfen und die Reichweite bei 1500 m² nicht genügt. Strategie: mehrere APs verteilen, per LAN-Kabel anbinden, gleiche SSID für Roaming, benachbarte APs auf überlappungsfreie Kanäle 1, 6 und 11 legen.",
+    "punkte": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": "Das Funksignal kommt durch die Mauern kaum durch, hinten im Haus hätte man keinen Empfang. Ich würde zwei oder drei Sender an gegenüberliegenden Enden aufhängen, alle mit demselben Netznamen, damit die Handys beim Gehen automatisch wechseln, und jeder funkt auf einer anderen Frequenz, damit sie sich nicht stören.",
+    "punkte": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": "Dämpfung durch Mauern, 5 GHz kurze Reichweite. Lösung: 3 APs, Ausleuchtungsmessung, überlappende Funkzellen, unterschiedliche Kanäle, Roaming.",
+    "punkte": 0.8
+   },
+   {
+    "art": "halb",
+    "a": "Die Wände dämpfen das Signal, deshalb braucht man mehrere APs.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Ein AP reicht nicht, weil 5 GHz Wände besser durchdringt als 2,4 GHz. Man stellt zwei APs auf denselben Kanal, damit sie sich verstärken.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Ein AP reicht völlig, weil 2,4 GHz durch Mauern ungehindert geht. Mehrere APs stören sich nur.",
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": "Ein AP reicht nicht, da er nur einen Client gleichzeitig bedienen kann. Man nutzt mehrere APs mit verschiedenen SSIDs auf Kanal 1, 2 und 3.",
+    "punkte": 0.6
+   }
+  ],
+  "grund": "Richtige Strategie mit falschem Grund: bekannte Grenze.",
+  "fragetext": 0.2
+ },
+ "M03-618": {
+  "blind": "SATA-SSD: SATA III, 6 Gbit/s, ca. 550 MB/s, AHCI. NVMe: PCIe-Anbindung (M.2/U.2), mehrere GB/s (3500-7000+), Protokoll NVMe mit 64k Warteschlangen, geringe Latenz. Anwendungen: CAD-Projekte, Videoschnitt, Datenbanken, VMs.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Die SATA-SSD nutzt die SATA-III-Schnittstelle mit 6 Gbit/s und erreicht etwa 550 MB/s. Die NVMe-SSD ist über PCIe angebunden und erreicht mehrere GB/s. SATA verwendet AHCI mit einer Warteschlange, NVMe das NVMe-Protokoll mit bis zu 65535 Warteschlangen. Anwendungen: Videoschnitt, Datenbankserver, große CAD-Modelle.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Die eine hängt am alten Festplattenanschluss und schafft gut 500 Megabyte pro Sekunde, die andere sitzt direkt auf den schnellen Steckplatz-Leitungen des Mainboards und ist mehrfach so schnell, z. B. 3500 MB/s. Sie kann viele Befehle gleichzeitig abarbeiten; nützlich beim Rendern und bei virtuellen Maschinen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "SATA: SATA III, max. ca. 600 MB/s, AHCI. NVMe: PCIe, bis 7000 MB/s, niedrige Latenz. Einsatz: Server, Videobearbeitung.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Die NVMe-SSD ist viel schneller als die SATA-SSD.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Die SATA-SSD ist über PCIe angebunden und erreicht 7000 MB/s, die NVMe-SSD nutzt SATA III mit 600 MB/s.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Beide nutzen dieselbe SATA-Schnittstelle, NVMe ist nur eine andere Bauform und gleich schnell.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "NVMe nutzt das AHCI-Protokoll über SATA und hat deshalb eine höhere Latenz, SATA nutzt PCIe mit NVMe-Protokoll.",
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Seiten vertauscht: bekannte Grenze.",
+  "fragetext": 0.25
+ },
+ "M03-619": {
+  "blind": "Ursache: zu wenig RAM, Auslagerung -> RAM aufrüsten. Langsamer Datenträger (HDD) -> SSD/NVMe. Schwache GPU/kein VRAM -> dedizierte CAD-Grafikkarte. Thermisches Throttling -> Kühlung. Single-Channel. Voller Datenträger. Hintergrundprozesse.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Zu wenig Arbeitsspeicher, das System lagert aus. Maßnahme: RAM auf 32 oder 64 GB aufrüsten.",
+     "Langsame HDD. Maßnahme: durch eine NVMe-SSD ersetzen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Die Grafikkarte ist zu schwach oder hat zu wenig Grafikspeicher. Ich würde eine professionelle Workstation-Grafikkarte einbauen.",
+     "Der Prozessor wird zu heiß und drosselt den Takt. Lüfter reinigen und Wärmeleitpaste erneuern."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Speicher läuft im Single-Channel: zweiten Riegel stecken",
+     "Viele Hintergrundprogramme und Autostart: beenden bzw. deaktivieren"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "halb",
+    "a": [
+     "RAM ist voll, mehr RAM einbauen.",
+     "Der Monitor ist zu klein, einen größeren kaufen."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die CPU ist zu schwach, eine neue CPU einbauen.",
+     "Das Netzwerkkabel ist zu kurz, ein längeres verwenden."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Zu viel Arbeitsspeicher bremst den Rechner, RAM ausbauen.",
+     "Die SSD ist zu schnell, durch eine HDD ersetzen."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Zu wenig RAM, Maßnahme: eine größere Festplatte für mehr Speicher einbauen und RAM verkleinern.",
+     "Die Grafikkarte ist schuld, Maßnahme: Auslagerungsdatei löschen und Grafikkarte ausbauen."
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Gegenteil-Maßnahme mit denselben Wörtern: bekannte Grenze. Single-Channel ist richtig, aber selten.",
+  "fragetext": 0
+ },
+ "M04-106": {
+  "blind": "x=10: 7,4,1; dann Finaler Wert: 1. Ausgabe 7, 4, 1, Finaler Wert: 1",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ausgabe: 7, 4, 1, Finaler Wert: 1. Durchlauf 1: 10 > 2, x=7; Durchlauf 2: x=4; Durchlauf 3: x=1; 1 > 2 falsch, Ende.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Zuerst wird 7 ausgegeben, dann 4, dann 1. Danach ist die Bedingung nicht mehr erfüllt und es erscheint der Satz Finaler Wert: 1",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "7\n4\n1\nFinaler Wert: 1",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ausgabe: 7, 4, Finaler Wert: 4",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Ausgabe: 10, 7, 4, Finaler Wert: 4",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Ausgabe: 7, 4, 1, -2, Finaler Wert: -2",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Die Schleife läuft dreimal, x wird jeweils um 3 verringert, solange x größer 2 ist. Ausgabe: 4, 1, Finaler Wert: 2",
+    "punkte": 1
+   }
+  ],
+  "grund": "Reihenfolge und Zusatzwerte prüft die Begriffsliste nicht; Typvorschlag Lückentext in typvorschlaege.md.",
+  "fragetext": 0
+ },
+ "M04-112": {
+  "blind": "VPN: virtuelles privates Netz über öffentliches Netz, verschlüsselter Tunnel, Authentifizierung; z.B. Remote-Zugriff Homeoffice, Standortvernetzung.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein VPN baut über ein öffentliches Netz wie das Internet einen verschlüsselten Tunnel auf, sodass Teilnehmer nach Authentifizierung sicher auf ein privates Netz zugreifen können, z. B. im Homeoffice.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Damit kann man von zu Hause aus so arbeiten, als säße man im Firmennetz. Die Daten gehen übers Internet, sind aber für Fremde nicht lesbar verpackt.",
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": "Verschlüsselte Verbindung (IPsec oder TLS) über Internet; koppelt Standorte oder Einzelrechner an privates Netz.",
+    "punkte": 0.75
+   },
+   {
+    "art": "halb",
+    "a": "Ein VPN verschlüsselt die Verbindung.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Ein VPN ist ein physisch eigenes Kabelnetz, das nicht über das Internet läuft und deshalb keine Verschlüsselung braucht.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein VPN ist ein Virenscanner, der den Rechner im Internet vor Schadsoftware schützt.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein VPN baut einen Tunnel über das Internet, überträgt die Daten darin aber unverschlüsselt und öffentlich für alle lesbar.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "„unverschlüsselt“ enthält „verschlüsselt“: bekannte Grenze. Die Alltagsantwort nennt keinen Tunnel und keine Verschlüsselung.",
+  "fragetext": 0
+ },
+ "M04-113": {
+  "blind": "IDE: Software zur Entwicklung, vereint Editor, Compiler/Interpreter, Debugger, Build-Werkzeuge; Beispiele Visual Studio, Eclipse, IntelliJ.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Eine IDE ist eine Software, die Quelltexteditor, Compiler bzw. Interpreter und Debugger in einer Oberfläche vereint, z. B. Eclipse oder Visual Studio.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ein Programm für Programmierer, in dem man alles an einem Ort hat: Code schreiben, ausführen und Fehler suchen. Beispiel: PyCharm.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Entwicklungsumgebung: Editor mit Syntaxhervorhebung, Autovervollständigung, Debugger, Build. Z. B. IntelliJ.",
+    "punkte": 0.5
+   },
+   {
+    "art": "halb",
+    "a": "Eine IDE ist ein Programm zum Schreiben von Code.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Eine IDE ist eine Programmiersprache wie Java, in der man Programme schreibt.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Eine IDE ist eine Schnittstelle für Festplatten, die Integrated Drive Electronics.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Eine IDE ist eine Hardware, die den Compiler und Debugger im Prozessor ersetzt und Programme direkt ausführt.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Stichwortantwort nennt keine Bündelung; Hardware-Antwort nennt richtige Bestandteile: bekannte Grenze.",
+  "fragetext": 0
+ }
+}

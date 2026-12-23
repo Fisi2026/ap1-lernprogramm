@@ -3504,7 +3504,11 @@
               "über fremde Leitungen",
               "öffentliche Leitungen",
               "abgeschottete Verbindung",
-              "abgeschottet"
+              "abgeschottet",
+              "virtuelles privates Netz",
+              "logisches Netz",
+              "gesicherte Leitung",
+              "gekapselt"
             ],
             [
               "verschlüsselt",
@@ -3518,7 +3522,9 @@
               "abgesichert",
               "gesichert",
               "geschützt",
-              "Verschluesselt"
+              "Verschluesselt",
+              "chiffriert",
+              "kryptografisch"
             ]
           ]
         },
@@ -3555,7 +3561,9 @@
               "niemand mitlesen",
               "sicher zugreifen",
               "sicher verbinden",
-              "sicher übertragen"
+              "sicher übertragen",
+              "nichts lesen",
+              "nicht lesbar"
             ]
           ]
         },
@@ -3599,7 +3607,7 @@
       ]
     },
     "erklaerungKurz": "VPN verschlüsselt und tunnelt Daten über unsichere Netze für sichere Remote-Verbindungen.",
-    "erklaerungLang": "Ein VPN baut eine verschlüsselte Verbindung (Tunnel) über ein unsicheres Netz auf (VPN = Virtual Private Network).\n• Der Client (z. B. Laptop im Homeoffice) stellt eine verschlüsselte Verbindung zu einem VPN-Gateway (Router/Server im Unternehmen) her.\n• Alle Daten laufen verschlüsselt durch den Tunnel; für Außenstehende ist nicht erkennbar, welche Daten übertragen werden.\n• Das schützt vor Man-in-the-Middle-Angriffen in öffentlichen WLANs.\n• Standard-Protokolle: OpenVPN (offen, kostenlos), WireGuard (modern, schnell), IPsec (Unternehmensstandard).\nMerke: Ein VPN verschlüsselt die Daten auf dem Weg durch das unsichere Netz; hinter dem VPN-Gateway laufen sie wieder unverschlüsselt.",
+    "erklaerungLang": "Ein VPN baut eine verschlüsselte Verbindung (Tunnel) über ein unsicheres Netz auf (VPN = Virtual Private Network).\n• Der Client (z. B. Laptop im Homeoffice) stellt eine verschlüsselte Verbindung zu einem VPN-Gateway (Router/Server im Unternehmen) her.\n• Alle Daten laufen verschlüsselt durch den Tunnel; für Außenstehende ist nicht erkennbar, welche Daten übertragen werden.\n• Das schützt vor Man-in-the-Middle-Angriffen in öffentlichen WLANs.\n• Standard-Protokolle: OpenVPN (offen, kostenlos), WireGuard (modern, schnell), IPsec (Unternehmensstandard).\nMerke: Ein VPN verschlüsselt die Daten auf dem Weg durch das unsichere Netz; am VPN-Gateway endet diese Verschlüsselung.",
     "verweis": "Modul 04, Abschnitt 4.5: VPN und sichere Fernzugriffe",
     "schluesselbegriffe": {
       "pflicht": [
@@ -3688,7 +3696,9 @@
               "enthält",
               "mitbringt",
               "All-in-One",
-              "einer Oberfläche"
+              "einer Oberfläche",
+              "zusammenführt",
+              "aus einer Hand"
             ]
           ]
         },
@@ -3759,9 +3769,13 @@
               "Fehlersucher",
               "Haltepunkte",
               "Haltepunkt",
-              "Schritt für Schritt",
               "zeigt Fehler",
-              "Fehler markiert"
+              "Fehler markiert",
+              "schrittweise",
+              "Code Schritt",
+              "Schritt für Schritt durchgehen",
+              "Schritt für Schritt verfolgen",
+              "Schritt für Schritt ablaufen"
             ]
           ]
         }

@@ -9694,7 +9694,9 @@
               "isolieren",
               "eigenem Betriebssystem",
               "übergreifen",
-              "eigenständiges Betriebssystem"
+              "eigenständiges Betriebssystem",
+              "unabhängiger Kernel",
+              "Kernel-Panic"
             ]
           ]
         },
@@ -9803,7 +9805,7 @@
       ]
     },
     "erklaerungKurz": "VMs: vollständige OS-Isolation, höhere Sicherheit, Legacy-Kompatibilität. Container: leichter, schneller, aber geringere Isolation.",
-    "erklaerungLang": "VMs und Container sind beide Virtualisierung, unterscheiden sich aber grundlegend.\n• VM: bildet virtuelle Hardware nach, auf der ein komplettes Betriebssystem mit eigenem Kernel läuft → volle Isolation (eine kompromittierte VM betrifft andere nicht), aber mehr Speicher und Minuten Startzeit.\n• Container (z. B. Docker): teilen den Host-Kernel → leicht (~100 MB) und schnell (~Sekunden).\n• Container passen zu vielen leichten Services (Microservices, Cloud-native); VMs zu kritischen/Legacy-Workloads mit strenger Isolation.\nMerke: VM = eigenes OS, Container = geteilter Kernel.",
+    "erklaerungLang": "VMs und Container sind beide Virtualisierung, unterscheiden sich aber grundlegend.\n• VM: bildet virtuelle Hardware nach, auf der ein komplettes Betriebssystem mit eigenem Kernel läuft → volle Isolation (eine kompromittierte VM betrifft andere nicht), aber mehr Speicher und längere Startzeit.\n• Container (z. B. Docker): teilen den Host-Kernel → leicht (~100 MB) und schnell (~Sekunden).\n• Container passen zu vielen leichten Services (Microservices, Cloud-native); VMs zu kritischen/Legacy-Workloads mit strenger Isolation.\nMerke: VM = eigenes OS, Container = geteilter Kernel.",
     "verweis": "Modul 03, Abschnitt 3.1 – Virtualisierung: VM vs Container, Isolation, Performance",
     "tipp": "Vergleiche, was sich mehrere Container auf einem Host teilen und was jede VM für sich allein hat. Welche Folgen hat das im Betrieb?",
     "schluesselbegriffe": {
@@ -10061,7 +10063,8 @@
               "beschreibbar",
               "beschrieben werden",
               "benutzbar",
-              "Dateisysteme"
+              "Dateisysteme",
+              "Filesystem"
             ]
           ]
         },
@@ -10377,7 +10380,8 @@
               "Vergrößerungssoftware",
               "Vergrößerungsprogramm",
               "Bildschirmvergrößerung",
-              "alles größer"
+              "alles größer",
+              "Lesegerät"
             ]
           ]
         },
@@ -10459,7 +10463,9 @@
               "Zitterfilter",
               "Eingabehilfe",
               "Doppelklick",
-              "Tastenwiederholung"
+              "Tastenwiederholung",
+              "Augensteuerung",
+              "Klickverzögerung"
             ]
           ]
         },
@@ -10518,7 +10524,8 @@
               "mit der Stimme",
               "Sprachbedienung",
               "einsprechen",
-              "Sprachbefehle"
+              "Sprachbefehle",
+              "Sprachassistent"
             ]
           ]
         },
@@ -10744,7 +10751,7 @@
     "typ": "freitext",
     "schwierigkeit": 4,
     "frage": "Ein Unternehmen plant ein WLAN in einem 50 m × 30 m großen Bürogebäude (mehrere Wände, dicke Mauern). Jeder Access Point unterstützt 2,4 GHz und 5 GHz. Beschreiben Sie, warum ein einziger Access Point nicht ausreichen wird, und erläutern Sie eine sinnvolle Strategie mit mehreren APs (mindestens zwei).",
-    "musterloesung": "Ein einzelner AP reicht nicht aus, weil: (1) 5-GHz-Reichweite: 15−30 m; bei rund 58 m Diagonale (√(50² + 30²)) liegen entfernte Ecken außerhalb der 5-GHz-Reichweite. (2) Kapazität: Ein AP begrenzt Gesamtdurchsatz; mit vielen Clients sinkt Datenrate. Strategie mit zwei APs: (1) Je ein AP mittig in jeder Gebäudehälfte (ca. 25 m Abstand). (2) Beide APs auf GLEICHE SSID und Passphrase einstellen (Roaming-Setup). (3) 5-GHz-Reichweite wird damit auf ~15−30 m pro AP begrenzt, aber Coverage ist jetzt genug für die 50×30-m-Fläche. (4) 2,4-GHz: Gleiche SSID erlaubt Fallback-Roaming, wenn 5 GHz schwach wird. (5) Kanäle: Beide APs im 2,4-GHz auf nicht-überlappenden Kanälen (1 und 11), im 5-GHz auf DFS-freien Kanälen (36−48). Alternative: Sogar 3 APs für großes Gebäude.",
+    "musterloesung": "Ein einzelner AP reicht nicht aus, weil: (1) 5-GHz-Reichweite: 15−30 m, hinter dicken Mauern deutlich weniger. Selbst von der Gebäudemitte sind es bis in die Ecken rund 29 m (halbe Diagonale), dort kommt kaum noch Signal an. (2) Kapazität: Ein AP begrenzt Gesamtdurchsatz; mit vielen Clients sinkt Datenrate. Strategie mit zwei APs: (1) Je ein AP mittig in jeder Gebäudehälfte (ca. 25 m Abstand). (2) Beide APs auf GLEICHE SSID und Passphrase einstellen (Roaming-Setup). (3) Jeder AP muss nur noch eine Hälfte (25 × 30 m) abdecken, die Wege durch Mauern werden kürzer. (4) 2,4-GHz: Gleiche SSID erlaubt Fallback-Roaming, wenn 5 GHz schwach wird. (5) Kanäle: Beide APs im 2,4-GHz auf nicht-überlappenden Kanälen (1 und 11), im 5-GHz auf DFS-freien Kanälen (36−48). Alternative: Sogar 3 APs für großes Gebäude.",
     "punkteliste": {
       "punkte": [
         {
@@ -10755,8 +10762,6 @@
             [
               "Reichweite",
               "Dämpfung",
-              "Wände",
-              "Mauern",
               "Abdeckung",
               "reicht nicht weit",
               "nicht überall",
@@ -10778,7 +10783,16 @@
               "abgeschirmt",
               "blockieren",
               "Fläche zu groß",
-              "zu weit weg"
+              "zu weit weg",
+              "schwächen Wände",
+              "dicke Wände schwächen",
+              "durch die Mauern kaum",
+              "Mauern lassen",
+              "Mauern bremsen",
+              "Wände bremsen",
+              "Mauern stören",
+              "hinter den Mauern",
+              "durch die Wände"
             ]
           ]
         },
@@ -10841,7 +10855,10 @@
               "gleichmäßig verteilen",
               "einer links",
               "einen links",
-              "platzieren"
+              "platzieren",
+              "Gebäudeflügel",
+              "gegenüberliegenden",
+              "jedem Flügel"
             ]
           ]
         },
@@ -10910,7 +10927,7 @@
       ]
     },
     "erklaerungKurz": "5-GHz-Reichweite kurz (15−30 m); 50×30-m-Fläche braucht mehrere APs für Coverage. Roaming-Setup mit gleicher SSID.",
-    "erklaerungLang": "WLAN-Planung in großen Gebäuden braucht mehrere Access Points.\n• Reichweite: 5 GHz nur 15−30 m in Gebäuden; bei 50×30 m reicht ein AP nicht. 2,4 GHz theoretisch 30−50 m, mit dicken Mauern deutlich weniger.\n• Mehrpunkt-Strategie: APs räumlich verteilen, gleiche SSID + Passphrase (Roaming nach 802.11r/k/v).\n• Kanäle: 2,4 GHz nur 1, 6, 11; 5 GHz mit Abstand (z. B. 36−40−44−48).\n• Mehr APs erlauben Load-Balancing (mehr Gesamtkapazität) und Handover zu stärkeren APs (802.11r Fast Roaming).\nMerke: Mehrere APs mit gleicher SSID, sauberer Kanalplanung und Roaming abdecken.",
+    "erklaerungLang": "WLAN-Planung in großen Gebäuden braucht mehrere Access Points.\n• Reichweite: 5 GHz nur 15−30 m in Gebäuden; bei 50×30 m reicht ein AP nicht. 2,4 GHz theoretisch 30−50 m, mit dicken Mauern deutlich weniger.\n• Mehrpunkt-Strategie: APs räumlich verteilen, gleiche SSID + Passphrase (Roaming nach 802.11r/k/v).\n• Kanäle: 2,4 GHz nur 1, 6, 11; 5 GHz mit Abstand (z. B. 36−40−44−48).\n• Mehr APs erlauben Load-Balancing (mehr Gesamtkapazität) und Handover zu stärkeren APs (802.11r Fast Roaming).\nMerke: Mehrere APs verteilen, gleiche SSID vergeben und die Kanäle sauber planen.",
     "verweis": "Modul 03, Abschnitt 3.3 – WLAN-Planung: Multi-AP-Setups, Roaming, Kanalplanung",
     "tipp": "Überlege, was bei einem einzigen Access Point im Gebäude an Grenzen stößt. Plane dann, was mehrere aufeinander abstimmen müssen.",
     "schluesselbegriffe": {

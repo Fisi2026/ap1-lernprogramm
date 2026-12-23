@@ -1364,7 +1364,6 @@
               "für SSDs entwickelt",
               "für SSDs gemacht",
               "speziell für SSDs",
-              "NVMe-Protokoll",
               "Protokoll NVMe"
             ]
           ]
@@ -1375,7 +1374,6 @@
           "punkte": 1,
           "begriffe": [
             [
-              "CAD",
               "Videoschnitt",
               "Datenbank",
               "Virtualisierung",
@@ -1402,14 +1400,20 @@
               "ältere Rechner",
               "alte Rechner",
               "alte PCs",
-              "Bildbearbeitung"
+              "Bildbearbeitung",
+              "Videoproduktion",
+              "CAD-Workstation",
+              "CAD und Videoschnitt",
+              "für CAD",
+              "CAD-Programme",
+              "CAD-Rechner"
             ]
           ]
         }
       ]
     },
     "erklaerungKurz": "SATA-SSD: SATA III mit AHCI, höchstens ca. 600 MB/s. NVMe-SSD: PCIe mit NVMe, mehrere tausend MB/s.",
-    "erklaerungLang": "Der Unterschied liegt im Anschluss, nicht im Speicher.\n• SATA III + AHCI: für Festplatten gebaut, ca. 600 MB/s.\n• PCIe + NVMe: für Flash gebaut, mehrere tausend MB/s, mehr IOPS, weniger Latenz.\n• M.2 ist nur die Bauform: M.2-SSDs gibt es mit SATA und mit NVMe.\nMerke: SATA = Festplatten-Anschluss, NVMe = schnelles PCIe.",
+    "erklaerungLang": "Der Unterschied liegt im Anschluss, nicht im Speicher.\n• SATA III + AHCI: für Festplatten gebaut, ca. 600 MB/s.\n• PCIe + NVMe: für Flash gebaut, mehrere tausend MB/s, mehr IOPS, weniger Latenz.\n• M.2 ist nur die Bauform: M.2-SSDs gibt es mit SATA und mit NVMe.\nMerke: SATA = Anschluss für Festplatten, NVMe = Protokoll für Flash über PCIe.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -1470,7 +1474,8 @@
               "Hauptspeicher",
               "Auslagerungsdatei",
               "lagert aus",
-              "ausgelagert"
+              "ausgelagert",
+              "zu wenig Speicher"
             ],
             [
               "aufrüsten",
@@ -1567,7 +1572,9 @@
               "auf SSD",
               "SSD nachrüsten",
               "durch SSD",
-              "durch eine SSD"
+              "durch eine SSD",
+              "SSD verwenden",
+              "SSD nehmen"
             ]
           ]
         },

@@ -182,3 +182,6 @@
 - Z308, bekannte Grenze, vertauschte Seiten: M01-733 (Chancen und Risiken, volle Punkte), M02-305 (0,6), M02-314 (0,8). Dazu Aussagen im falschen Zusammenhang: M01-773, M02-750, M02-901. Empfehlung: so lassen, auf der Freigabeseite nennen.
 - M01-733 (Z308): Drei Chancen und nur ein Risiko ergeben volle Punkte, weil Entlastung und Verfügbarkeit laut Musterlösung getrennt zählen. Zusammenlegen? Empfehlung: lassen, das war so gewollt.
 - entschieden: `sudo` vor Konsolenbefehlen wird überlesen (Z317, Nutzer 23.12.2026: M04-981, M04-986, M04-987). Falsch bleibt es, wo es nicht gleichwertig ist: `cd`, `alias`, `unalias`, `whoami` und reine Windows-Befehle. `netstat -rn` und `netstat -an -p tcp` prüft Z322.
+- Z309, bekannte Grenze: vertauschte Seiten (M03-608 volle Punkte, M03-618 0,75), Maßnahmen in die falsche Richtung (M03-612 volle Punkte, M03-619 0,5), „unverschlüsselt“ zählt wie „verschlüsselt“ (M04-112 0,5). Empfehlung: so lassen, auf der Freigabeseite nennen.
+- M04-106 (Z309): Falsche Ausgaben mit den richtigen Zahlen bekommen volle Punkte. Typ auf Lückentext wechseln? Empfehlung: ja, fertige Fassung in `typvorschlaege.md`.
+- M02-902 (Z309): „nur für 4.000 Seiten“ mit Tausenderpunkt und ein bloßer Haken als Urteil werden nicht erkannt, sonst zählte der Fragetext. Empfehlung: lassen.
