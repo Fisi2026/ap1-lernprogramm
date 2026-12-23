@@ -147,9 +147,9 @@ auf `verschoben`; im Bericht nennen: Geprüfte Änderungen sind wichtiger als we
 2. Sind alle Z fertig, hängt `lauf.py naechstes` den Inhalt von `schluss.txt` an (dritter Blick, Endprüfung, Livegang-Probe, Freigabeseite, letzter Prüflauf; Abschnitt 11).
    Ab hier nur noch echte Fehler beheben. Jede Änderung prüft ein anderer Subagent im selben Paket gegen, danach laufen die betroffenen Suiten neu.
    Nach FS1 ändert sich keine Frage und kein Code mehr, außer X19 ist rot; dann Ampel und Freigabeseite nachziehen.
-   Ist am 27.12.2026 um 00:00 UTC noch etwas davon offen: `lauf.py` verschiebt den Rest und gibt nur noch LG1, FS1 und X19 aus. Wer dann noch an etwas anderem arbeitet: sofort sauber abschließen, Rest mit `teile` abtrennen. Die Ampel zeigt jedes Paket mit `verschoben`, `klemmt` oder noch `offen` mindestens als Gelb;
+   Ist am 27.12.2026 um 00:00 UTC noch etwas davon offen: `lauf.py` verschiebt den Rest und gibt nur noch LG1, FS1 und X19 aus, danach CG. Wer dann noch an etwas anderem arbeitet: sofort sauber abschließen, Rest mit `teile` abtrennen. Die Ampel zeigt jedes Paket (außer CG) mit `verschoben`, `klemmt` oder noch `offen` mindestens als Gelb;
    bei Z-Paketen nennt die Freigabeseite die betroffenen IDs als nicht zweitgeprüft.
-3. Erst wenn LG1, FS1 und X19 auf `fertig` stehen, oder wenn `lauf.py naechstes` „ALLES ERLEDIGT“ meldet (klemmt etwas, dann im Bericht nennen, was
+3. Erst wenn LG1, FS1, X19 und alle CG-Pakete auf `fertig` stehen, oder wenn `lauf.py naechstes` „ALLES ERLEDIGT“ meldet (klemmt etwas, dann im Bericht nennen, was
    klemmt), eine leere Datei `SCHLUSS` anlegen und pushen. Danach beendet `lauf.py` jeden weiteren Lauf sofort.
 
 ## 7. Faire Bewertung offener Antworten (B, P; Nutzer-Auftrag 22.12.2026: „Bewertung zu streng“)
@@ -295,3 +295,24 @@ es durch einfacheren Aufbau, nicht durch Suchen nach Kopien. Keine Zielzahl: „
 - **LG1 zusätzlich:** Einmischen von main nur in einem eigenen `git worktree` außerhalb des Baums, dort nie `hoch.sh`. Livegang in mehreren kleinen Schritten mit Rückweg je Schritt, dazu eine Checkliste für die ersten sieben Tage: was ansehen, ab wann zurück.
 - **FS1 zusätzlich:** oben Ampel je Bereich mit Beleg und eine Empfehlung: live, erst nachbessern oder nicht. Bis X19 steht oben „Letzter Prüflauf (X19) steht noch aus“
   und die Gesamtampel höchstens auf Gelb; erst X19 setzt beides auf das gemessene Ergebnis. Rot bei offenem Fachfehler, offener Lücke, rotem Test oder verlorenem Lernstand.
+
+## 12. Werkzeugtest nach dem Plan (CG1 bis CG11; Nutzer-Auftrag 23.12.2026: „den Test, nachdem der aktuelle Plan durch ist, als neues Paket“)
+Frage: Spart CodeGraph (`@colbymchenry/codegraph`, Landkarte des Codes, läuft lokal) bei uns Tokens, ohne dass Antworten und Änderungen schlechter werden? Beginnt erst, wenn X19 erledigt ist. 236 Läufe:
+30 Fragen × 2 Arten × 3, 6 Aufgaben × 2 × 3, dazu 5 Fragen × 2 × 2 mit Opus.
+Gehört nicht zur Freigabe: ändert weder Ampel noch `freigabe.html`, keine Frage, keinen Code, keine Einstellung. Geschrieben werden nur `cg/`, `funde/CG*.md`, eine Zeile in `offen.md` und der Stand.
+- **CG1, Aufbau:** `cg/aufbau.sh` legt außerhalb des Repos zwei Kopien des Zweigs auf einem festen Commit an (Kennung notieren). In die Kopie „mit“: `npm install --prefix <temp> @colbymchenry/codegraph@1.6.7`, `CODEGRAPH_TELEMETRY=0`,
+  `DO_NOT_TRACK=1`, dann `codegraph init --local-only`. Nie `codegraph install` (schreibt in Einstellungen und CLAUDE.md), nichts davon ins Repo. Lässt es sich nicht installieren: Grund nennen; alle CG-Pakete mit „nicht gemessen“ abschließen.
+- **CG1, Index:** Dauer, Größe, erkannte Dateien je Sprache (`.ts`, `.tsx`, `.js`, `.py`, `.sh`), ob der gebaute Ordner `v2/` stört. Eine Datei ändern und einen Zweig wechseln: Was antwortet CodeGraph vor und nach `codegraph sync`?
+- **CG1, Fragen:** 30 Stück mit Lösung nach `cg/fragen.json`, vor dem ersten Lauf festgelegt und danach nicht mehr geändert. 24 zum Code, je 6 der Arten: Wo steht es, wer ruft es auf, Ablauf von A nach B, was bricht bei einer Änderung.
+  Darunter mindestens 6 mit TSX, 5 mit Python oder JavaScript in `tools/`, 3 mit `neu/src/server`; leicht, mittel und schwer gemischt. 6 zu Pool, Regeln oder Shell als Gegenprobe, weil CodeGraph dort wenig beitragen dürfte.
+  Je Paket CG2 bis CG7 vier Code-Fragen und eine Gegenprobe. Lösungen mit `git grep` und Lesen belegen, nicht mit CodeGraph; ein Subagent prüft sie gegen.
+- **CG1, Aufgaben:** 6 kleine echte Änderungen nach `cg/aufgaben.json`: 3 eingebaute Fehler finden und beheben, 2 Umbauten über mehrere Dateien, 1 kleine Ergänzung. Je Aufgabe ein Test, der vorher rot und mit der richtigen Lösung grün ist; der Subagent kennt den Test nicht.
+- **Läufe (CG2 bis CG10):** jeder Lauf ein frischer Subagent (`general-purpose`, `model: "sonnet"`; CG10 `"opus"`), gleicher Wortlaut, Antwort höchstens 150 Wörter, Reihenfolge mit und ohne abwechselnd. „Mit“ arbeitet in der Kopie mit Index und bekommt
+  zusätzlich nur den Satz, dass `codegraph explore`, `node`, `callers` und `impact` bereitstehen; `grep` und Lesen bleiben erlaubt. „Ohne“ arbeitet in der anderen Kopie, ohne das Werkzeug. Keiner darf den Ordner `cg/` sehen.
+  Aufgaben: je Lauf eine frische Kopie, danach den verborgenen Test, `tsc` und die betroffenen Tests fahren. Alle Läufe einer Frage im selben Paket. Höchstens 6 Subagenten gleichzeitig.
+  Je Lauf eine Zeile in `cg/laeufe_CG<n>.jsonl`: Frage, Art, Tokens, Werkzeugaufrufe, Dauer, ob CodeGraph benutzt wurde, Antwort. Fehlt eine Zahl, „nicht gemessen“, nie schätzen. Ein abgebrochener Lauf (Limit, Fehler) wird wiederholt und gezählt.
+  Nach jeder Frage committen; reicht das Limit nicht, mit `teile` abtrennen.
+- **CG11, Auswertung:** Ein Subagent beurteilt jede Antwort gegen die Lösung (richtig, teilweise, falsch), ohne zu wissen, welche mit CodeGraph entstand; ein zweiter prüft 40 zufällige nach, Abweichungen nennen. Rechnen per Skript: je Frage Median mit
+  gegen ohne, dann Median und Spannweite über die Fragen, getrennt nach Art der Frage, Gegenprobe, Aufgaben und Opus. Nennen, bei wie vielen Fragen CodeGraph sparsamer war und wie stark die Läufe streuen.
+- **Empfehlung „einbauen“** nur, wenn alles zutrifft: bei den Code-Fragen mindestens 25 % weniger Tokens im Median, sparsamer bei mindestens 16 von 24 Code-Fragen, bei Fragen und Aufgaben nicht mehr Fehler, und bei Aufgaben und Gegenprobe nicht mehr als 10 % Mehrverbrauch.
+  Sonst „lassen“. Grenzen nennen (Linux statt Windows, eine Fassung des Werkzeugs). Ergebnis in einfacher Sprache nach `funde/CG11.md`, dazu in `offen.md` eine Zeile: Einbauen, ja oder nein, mit den Zahlen. Eingebaut wird nichts, das entscheidet der Nutzer.

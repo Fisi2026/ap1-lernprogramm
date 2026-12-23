@@ -31,10 +31,10 @@ STAND = {"A": "stand.txt", "B": "stand_b.txt", "C": "stand_c.txt"}
 EIGEN = {"web.de": "AC", "gmail": "CB"}   # eigene Spuren je Konto, die erste freie zuerst (C ist der Engpass, 22.12.2026)
 ENDE = "2026-12-27T06:00:00+00:00"   # Wochenlimit web.de setzt dann zurueck
 ZWEIT = "2026-12-25T00:00:00+00:00"  # ab hier nur noch Zweitpruefung und Schluss
-SPAET = "2026-12-27T00:00:00+00:00"  # ab hier nur noch LG1, FS1, X19
+SPAET = "2026-12-27T00:00:00+00:00"  # ab hier nur noch LG1, FS1, X19, danach CG
 LAUF_MIN, FREMD_STD, VERSUCHE = 75, 2, 5
 LETZTE = ("LG1", "FS1", "X19")
-SCHLUSS_SPUR = {"DL1": "A", "EA3": "A", "EP2": "B"}   # uebrige Schluss-Pakete: Spur C
+SCHLUSS_SPUR = {"DL1": "A", "EA3": "A", "EP2": "B", "CG2": "A", "CG5": "A", "CG8": "A", "CG3": "B", "CG6": "B", "CG9": "B"}   # uebrige Schluss-Pakete: Spur C
 # Paket: was vorher erledigt sein muss (auch aus der anderen Spur). 'TI' = alle Pakete, deren Kennung so beginnt.
 BRAUCHT = {
     "BR5": ["BR1", "BW1"], "BR6": ["BR2", "BR5"], "BR7": ["P08", "GW1"], "BR8": ["BR7"], "BR9": ["BR8"], "GW1": ["G3", "RT4", "E1"], "NEU1": ["PR1"], "NEU2": ["PR1"], "AB1": ["L99", "PT1"],
@@ -46,6 +46,10 @@ BRAUCHT = {
     "EF1": ["KE1"], "EA1": ["EF1"], "EA2": ["EF1"], "EA3": ["EF1"], "EA4": ["EF1"], "DL1": ["EA3"], "EP1": ["EA1", "EA2", "EA3", "EA4", "DL1"],
     "EP2": ["EA1", "EA2", "EA3", "EA4", "DL1"], "EV1": ["EA1", "EA2", "EA3", "EA4", "DL1"], "KE2": ["EP1", "EP2", "EV1"], "LG1": ["KE2"], "FE1": ["UE2"], "FS1": ["LG1"], "X19": ["FS1"],
 }
+# CG = Werkzeugtest nach dem Plan (Nutzer 23.12.2026): erst nach X19, zaehlt nicht zur Freigabe
+BRAUCHT["CG1"] = ["X19"]
+BRAUCHT.update({f"CG{i}": ["X19", "CG1"] for i in range(2, 11)})
+BRAUCHT["CG11"] = [f"CG{i}" for i in range(1, 11)]
 BRAUCHT["QL7"] = ["KS1", "KS2", "KS3", "KS4"]
 BRAUCHT.update({f"P{i:02d}": ["BR6"] for i in range(1, 9)})
 BRAUCHT.update({f"TI{i}": ["TI0", "SE4", "P08", "T05"] for i in range(1, 21)})
@@ -106,8 +110,8 @@ def fristen(z, schluss, jetzt, spur="C"):
     if jetzt >= zeit(SPAET):
         if spur == "C":
             da = {x[0] for x in z}
-            z = z + [x for x in schluss if x[0] in LETZTE and x[0] not in da]
-        bleibt = lambda x: stamm(x[0]) in LETZTE
+            z = z + [x for x in schluss if x[0] not in da and (x[0] in LETZTE or x[0].startswith("CG") and "X19" not in da)]
+        bleibt = lambda x: stamm(x[0]) in LETZTE or x[0].startswith("CG")
     elif jetzt >= zeit(ZWEIT):
         namen = {x[0] for x in schluss}
         bleibt = lambda x: stamm(x[0]) in namen or Z_NR.match(x[0]) or x[0].startswith("KZ")
@@ -221,7 +225,7 @@ def nimm(spur, jetzt):
         alle = [y for s in SPUREN for y in z[s][1:]]
         fremd = any(besetzt(lies(s), jetzt) for s in SPUREN if s != spur)
         x = waehle(z[spur], alle, lies(spur).get("konto", ""))
-        if x and jetzt >= zeit(SPAET) and fremd:
+        if x and jetzt >= zeit(SPAET) and fremd and not x[0].startswith("CG"):
             x = None   # Schluss erst auf ruhigem Stand
         if x:
             x[3] = str(int(x[3]) + 1)
@@ -260,7 +264,7 @@ def arbeit(jetzt):
     z, _ = lage(jetzt)
     alle = [y for s in SPUREN for y in z[s][1:]]
     leer = not any(x[2] == "offen" for x in alle)
-    ruhig = jetzt < zeit(SPAET) or not any(besetzt(lies(s), jetzt) for s in SPUREN)
+    ruhig = jetzt < zeit(SPAET) or not any(besetzt(lies(s), jetzt) for s in SPUREN) or all(x[0].startswith("CG") for x in alle if x[2] == "offen")
     return {s: ruhig and (waehle(z[s], alle) is not None or leer and s == "C") for s in SPUREN}
 
 
@@ -290,11 +294,11 @@ def probe():
         return [x[0] for x in fristen(z, sl, zeit(tag))[1:] if x[2] == "offen"]
     soll = [("2026-12-24T23:00:00+00:00", ["CK1", "ZT1"], ["CK1", "ZT1"]), (ZWEIT, ["CK1", "ZT1", "ZF1", "KX7"], []),
             ("2026-12-25T13:00:00+00:00", ["CK1", "KZ0b", "KZ1", "Z001", "Z001b", "DL1b"], ["KZ0b", "KZ1", "Z001", "Z001b", "DL1b"]),
-            (SPAET, ["Z009", "DL1", "EP1"], ["LG1", "FS1", "X19"]), (SPAET, ["EP1b", "LG1b", "FS1", "X19"], ["LG1b", "FS1", "X19", "LG1"])]
+            (SPAET, ["Z009", "DL1", "EP1"], ["LG1", "FS1", "X19"]), (SPAET, ["EP1b", "LG1b", "FS1", "X19"], ["LG1b", "FS1", "X19", "LG1"]), (SPAET, ["Z009", "X19", "CG2", "CG5b"], ["X19", "CG2", "CG5b", "LG1", "FS1"])]
     falsch += [x for x in soll if fr(x[0], *x[1]) != x[2]]
     o = lambda *ids: [[i, "t", "offen", "0", "i", "-"] for i in ids]
     vor = [("CR2", o("CR0"), False), ("CR2", o("CR0b"), False), ("CR2", o("CR1"), True), ("Z001", o("KZ0"), False), ("Z001", o("KZ1"), True),
-           ("DO1", o("TI7"), False), ("KZ0", o("KZ0"), True), ("X19", o("FS1"), False)]
+           ("DO1", o("TI7"), False), ("KZ0", o("KZ0"), True), ("X19", o("FS1"), False), ("CG1", o("X19"), False), ("CG2", o("CG1b"), False), ("CG2", o("CG3"), True), ("CG11", o("CG10"), False), ("CG11", o("CG11"), True)]
     falsch += [x for x in vor if frei_von(x[0], x[1]) != x[2]]
     ql = [["x"] * 6] + o("QL1", "CR1")
     falsch += [] if (waehle(ql, [], "gmail")[0], waehle(ql, [], "web.de")[0]) == ("CR1", "QL1") else ["QL"]
