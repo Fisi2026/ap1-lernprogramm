@@ -27,7 +27,7 @@ CR3	Code	fertig	1	Audit neu/src/schirme, fragetypen, huelle nach Pruefliste, Kom
 SI1	Sicherheit	fertig	1	Audit Server, Eingaben, Kopfzeilen, Speicher nach OWASP; Datensparsamkeit: welche Daten, wie lange, noetig, Datenschutzhinweis; nur lokal	Server mit 52 Anfragen lokal geprüft, keine ausnutzbare Lücke; 3 Mängel behoben (beschädigter Import, Fall-Kennungen im Absturzbericht, unvollständiger Datenschutzhinweis), 4 neue Tests; 3 Punkte in offen.md
 SI3	Sicherheit	fertig	1	Angriff auf lokale Kopie nachspielen, dazu Verwaltungsbereich: Anmeldung, Rechte, Fehlversuche, Protokoll (Abschnitt 11)	Angriff auf lokale Kopie ohne Lücke: Schadtext in Meldung, Import, Suche und Adresse nie ausgeführt, 225 kaputte Lernstände in allen Bereichen ohne Absturz; Verwaltung mit 17 Anfragen und 35 Rateversuchen dicht; nichts geändert
 SI2	Sicherheit	fertig	1	Audit Lieferkette: Workflows, Rechte, Bau; jedes Fremdpaket noetig, gepflegt, Groesse; Unnoetiges ersetzen	7 Workflows und 3 Paketlisten geprüft: Aktionen festgenagelt, Rechte knapp, 0 bekannte Lücken in npm, kein unnötiges Paket; wcmatch auf 13.0 gehoben; 1 Fund, Einzelheiten in der Sitzung
-K7	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben	-
+K7	Kontrolle	offen	1	voller check.sh samt Bau v2/, Rot beheben	-
 CK1	Code	offen	0	Kern kuerzer und klarer: Aehnliches zusammenlegen, Vorhandenes nutzen, grosse Dateien teilen (Abschnitt 10, 11)	-
 CK3	Code	offen	0	28 Fragetypen: gemeinsamen Aufbau herausziehen (Abschnitt 11)	-
 CK2	Code	offen	0	schirme, huelle, components, daten ebenso (Abschnitt 10, 11)	-
