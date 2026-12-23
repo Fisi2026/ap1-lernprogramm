@@ -7,11 +7,12 @@
 # mcp 1.29.0: CVE-2026-59951, Fix 1.30.0 (BUILD_LOG 18.10.2026).
 mcp==1.30.0
 # opentelemetry ~=1.37 / wcmatch ~=8.3: Dependabot-Alarme, gehoben 23.11.2026 (BUILD_LOG 233, CI semgrep gruen auf PR #31).
+# wcmatch 13.0: Dependabot-Hinweis, gehoben 23.12.2026 (SI2), scan.sh mit 12.0.4 und 13.0 gleich.
 opentelemetry-api==1.45.2
 opentelemetry-sdk==1.45.2
 opentelemetry-exporter-otlp-proto-http==1.45.2
 opentelemetry-instrumentation-requests==0.66b2
 opentelemetry-instrumentation-threading==0.66b2
-wcmatch==12.0.4
+wcmatch==13.0
 # certifi: Dependabot-Alarm kritisch (Fix >= 2026.10.18), 23.11.2026 auf 2026.11.20; semgrep 1.187.0 verlangt selbst >= 2026.10.19.
 certifi>=2026.11.20

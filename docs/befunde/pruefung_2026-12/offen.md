@@ -138,3 +138,6 @@
 - **Subnetz-Aufgaben im Rechen-Generator** (X06): „mindestens n Hosts“ nimmt nie eine Zahl, bei der das Vergessen von Netz- und Broadcastadresse auffällt. 15, 31, 63 und 127 aufnehmen? Empfohlen: ja. Nicht geändert, weil die Aufgabe laut Test wortgleich zur alten App bleibt.
 - **Wortlaut derselben Aufgabe** (X06): „Welche Subnetzmaske ist die KLEINSTE passende?“ meint das kleinste passende Netz. Vorschlag: „Welche Subnetzmaske ergibt das kleinste passende Subnetz?“ Empfohlen: ja, zusammen mit der Zeile darüber.
 - **Netzteil-Aufgabe im Rechen-Generator** (X06): „Welches Netzteil wählst du?“ nimmt nur das kleinste ausreichende an. Vorschlag: „Welches ist das kleinste ausreichende Netzteil?“ Empfohlen: ja.
+- **SI2, Fund**: 1 Fund, Einzelheiten in der Sitzung. Bitte die Leitung fragen.
+- **Zeitgrenze in `ci.yml`** (SI2): Kein Job hat `timeout-minutes`, ein hängender Lauf endet erst nach der Vorgabe von GitHub (6 Stunden). Empfohlen: je Job eine Grenze von 30 Minuten setzen, `.github/` darf hier nicht geändert werden.
+- **Kleine Paket-Updates** (SI2): Für 25 Pakete in `neu/` gibt es neuere Fassungen, keine schließt eine bekannte Lücke. Empfohlen: erst nach dem Livegang heben, damit die Prüfung nicht auf wechselndem Boden steht. Vor `jscpd` 5.4.4 die offene Frage aus UP1 klären.
