@@ -8211,7 +8211,10 @@
     "frage": "Art. ___ DSGVO verpflichtet dazu, angemessene Schutzmaßnahmen umzusetzen; sie zerfallen in zwei Gruppen. Eine Netzwerk-Segmentierung mit DMZ gehört zu den ___ Maßnahmen, ein Berechtigungskonzept nach dem Prinzip der minimalen Rechte dagegen zu den ___ Maßnahmen.",
     "luecken": [
       [
-        "32"
+        "32",
+        "32 Abs. 1",
+        "32 Absatz 1",
+        "32 (1)"
       ],
       [
         "technischen",
@@ -10573,7 +10576,7 @@
     "gebiet": "A3",
     "typ": "rechenweg",
     "schwierigkeit": 3,
-    "frage": "Ein Unternehmen hat 180 GB Datenbestand. Montag erfolgt eine Vollsicherung. Von Dienstag bis Freitag entstehen täglich 15 GB neue oder geänderte Daten. Berechne den Speicherplatz für die differenziellen Sicherungen von Dienstag bis Freitag insgesamt.",
+    "frage": "Ein Unternehmen hat 180 GB Datenbestand. Montag erfolgt eine Vollsicherung. Von Dienstag bis Freitag entstehen täglich 15 GB neue oder geänderte Daten. Berechne die Größe der differenziellen Sicherung für jeden Tag von Dienstag bis Freitag und den Speicherplatz für alle vier Sicherungen zusammen.",
     "einheit": "GB",
     "zwischen": [
       {

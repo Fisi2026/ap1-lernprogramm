@@ -13758,7 +13758,7 @@
     "gebiet": "A2",
     "typ": "rechenweg",
     "schwierigkeit": 3,
-    "frage": "Für 15 Arbeitsplätze werden zwei Wege über vier Jahre verglichen: Kauf zu 900 € je Gerät plus Wartung von 120 € je Gerät und Jahr, oder Miete zu 35 € je Gerät und Monat. Berechne, um wie viel Euro der Kauf über die vier Jahre günstiger ist.",
+    "frage": "Für 15 Arbeitsplätze werden zwei Wege über vier Jahre verglichen: Kauf zu 900 € je Gerät plus Wartung von 120 € je Gerät und Jahr, oder Miete zu 35 € je Gerät und Monat. Berechne für alle Geräte über die vier Jahre die Anschaffung, die Wartung, die Gesamtkosten beider Wege und um wie viel Euro der Kauf günstiger ist.",
     "einheit": "€",
     "zwischen": [
       {
@@ -13838,7 +13838,7 @@
     "gebiet": "A2",
     "typ": "rechenweg",
     "schwierigkeit": 3,
-    "frage": "Ein unkomprimiertes Foto hat 6.000 × 4.000 Bildpunkte bei einer Farbtiefe von 24 Bit. Berechne die Dateigröße in MiB (auf zwei Nachkommastellen gerundet).",
+    "frage": "Ein unkomprimiertes Foto hat 6.000 × 4.000 Bildpunkte bei einer Farbtiefe von 24 Bit. Berechne die Zahl der Bildpunkte, die Dateigröße in Byte und die Dateigröße in MiB (auf zwei Nachkommastellen gerundet).",
     "einheit": "MiB",
     "zwischen": [
       {
@@ -13890,7 +13890,7 @@
     "gebiet": "A2",
     "typ": "rechenweg",
     "schwierigkeit": 2,
-    "frage": "Ein Switch mit einer Leistungsaufnahme von 120 Watt läuft rund um die Uhr an 365 Tagen im Jahr. Die Kilowattstunde kostet 0,32 €. Berechne die Stromkosten pro Jahr.",
+    "frage": "Ein Switch mit einer Leistungsaufnahme von 120 Watt läuft rund um die Uhr an 365 Tagen im Jahr. Die Kilowattstunde kostet 0,32 €. Berechne die Betriebsstunden pro Jahr, die Energie pro Jahr in kWh und die Stromkosten pro Jahr.",
     "einheit": "€",
     "zwischen": [
       {
@@ -13953,7 +13953,7 @@
     "gebiet": "A2",
     "typ": "rechenweg",
     "schwierigkeit": 2,
-    "frage": "Eine Sicherungsdatei von 45 GByte soll über eine Leitung mit 100 Mbit/s übertragen werden (1 GByte = 1.000 MByte, 1 Byte = 8 Bit). Berechne die Übertragungsdauer in Minuten.",
+    "frage": "Eine Sicherungsdatei von 45 GByte soll über eine Leitung mit 100 Mbit/s übertragen werden (1 GByte = 1.000 MByte, 1 Byte = 8 Bit). Berechne die Datenmenge in Mbit und die Übertragungsdauer in Sekunden und in Minuten.",
     "einheit": "min",
     "zwischen": [
       {
