@@ -89,6 +89,17 @@ function einzug(z: string): number {
   return f.replace(/\t/g, "    ").length;
 }
 
+/** Zeilen eines Blocks verbinden: mit Leerzeichen, vor `<br>` ohne; zwei Leerzeichen am Zeilenende sind in Markdown ein Umbruch (CR1, K7). */
+function verbinde(zeilen: readonly string[]): string {
+  let text = "";
+  zeilen.forEach((z, k) => {
+    const x = z.trim();
+    const fuge = k === 0 || x.startsWith("<br") ? "" : / {2}$/.test(zeilen[k - 1]!) && zeilen[k - 1]!.trim() ? "<br>" : " ";
+    text += fuge + x;
+  });
+  return text;
+}
+
 /* Jeder Leser bekommt die Zeilen und die Startzeile `i`, liefert den Block und die naechste Zeile (oder null = passt nicht). */
 type Lauf = { block: KBlock; weiter: number } | null;
 
@@ -141,7 +152,7 @@ function leseUeberschrift(zeilen: readonly string[], i: number): Lauf {
 function leseZitat(zeilen: readonly string[], i: number): Lauf {
   if (!/^>/.test(zeilen[i]!)) return null;
   const l = folge(zeilen, i, /^>/);
-  return { block: { art: "zitat", zeilen: [fliess(l.map((x) => x.replace(/^>\s?/, "")).join(" "))] }, weiter: i + l.length };
+  return { block: { art: "zitat", zeilen: [fliess(verbinde(l.map((x) => x.replace(/^>\s?/, ""))))] }, weiter: i + l.length };
 }
 
 function leseTabelle(zeilen: readonly string[], i: number): Lauf {
@@ -161,7 +172,7 @@ function leseListe(zeilen: readonly string[], start0: number): Lauf {
   if (!istPunkt && !NUMMER.test(z)) return null;
   const muster = istPunkt ? PUNKT : NUMMER;
   const wurzel = einzug(z);
-  const punkte: { ebene: number; text: string }[] = [];   // erst sammeln: Fett darf ueber die Zeile gehen (CR2)
+  const punkte: { ebene: number; zeilen: string[] }[] = [];   // erst sammeln: Fett darf ueber die Zeile gehen (CR2)
   const start = istPunkt ? 1 : Number(/^\s*(\d+)\./.exec(z)![1]);
   let i = start0;
   while (i < zeilen.length) {
@@ -173,17 +184,17 @@ function leseListe(zeilen: readonly string[], start0: number): Lauf {
     }
     if (PUNKT.test(x) || NUMMER.test(x)) {
       const e = Math.max(0, Math.round((einzug(x) - wurzel) / 2));
-      punkte.push({ ebene: e, text: x.replace(/^\s*(?:[-*]|\d+\.)\s+/, "") });
+      punkte.push({ ebene: e, zeilen: [x.replace(/^\s*(?:[-*]|\d+\.)\s+/, "")] });
       i++; continue;
     }
     // eingerueckte Fortsetzungszeile gehoert zum letzten Punkt
     if (/^\s+\S/.test(x) && punkte.length) {
-      punkte[punkte.length - 1]!.text += " " + x.trim();
+      punkte[punkte.length - 1]!.zeilen.push(x);
       i++; continue;
     }
     break;
   }
-  return { block: { art: "liste", geordnet: !istPunkt, start, punkte: punkte.map((p) => ({ ebene: p.ebene, teile: fliess(p.text) })) }, weiter: i };
+  return { block: { art: "liste", geordnet: !istPunkt, start, punkte: punkte.map((p) => ({ ebene: p.ebene, teile: fliess(verbinde(p.zeilen)) })) }, weiter: i };
 }
 
 /* Absatz: aufeinanderfolgende Textzeilen, die kein anderer Block eroeffnet.
@@ -191,8 +202,7 @@ function leseListe(zeilen: readonly string[], start0: number): Lauf {
 function leseAbsatz(zeilen: readonly string[], i: number): Lauf {
   let j = i + 1;
   while (j < zeilen.length && !ABSATZ_STOPP.test(zeilen[j]!)) j++;
-  const text = zeilen.slice(i, j).map((x) => x.trim()).join(" ").replace(/ (?=<br)/g, "");
-  return { block: { art: "absatz", teile: fliess(text) }, weiter: j };
+  return { block: { art: "absatz", teile: fliess(verbinde(zeilen.slice(i, j))) }, weiter: j };
 }
 
 /** Reihenfolge wie im Original: Trenner, Code, Details, Ueberschrift, Zitat, Liste, Tabelle, sonst Absatz. */

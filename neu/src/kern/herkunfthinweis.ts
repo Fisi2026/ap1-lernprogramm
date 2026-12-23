@@ -15,7 +15,7 @@ import type { Frage } from "@/daten/typen";
 import type { Lernstand } from "./stand";
 import { CONFIG, TAG_MS } from "./tabellen/konfig.ts";
 import { NACHPRUEFUNG_TAGE } from "./deckpunkt.ts";
-import { punktZiel } from "./fehlerdeck.ts";
+import { kalenderTage, punktZiel } from "./fehlerdeck.ts";
 
 export type HerkunftHinweis =
   | {
@@ -80,9 +80,9 @@ function zahl(x: unknown): number | undefined {
   return typeof x === "number" && Number.isFinite(x) ? x : undefined;
 }
 
-/** „vor 3 Wochen“, „vor 5 Tagen“, „gestern“, „heute“ – fuer die Nachpruefung. */
+/** „vor 3 Wochen“, „vor 5 Tagen“, „gestern“, „heute“ – fuer die Nachpruefung, in Kalendertagen (K7). */
 export function vorWann(seit: number, jetzt: number): string {
-  const tage = Math.max(0, Math.floor((jetzt - seit) / TAG_MS));
+  const tage = Math.max(0, kalenderTage(seit, jetzt));
   if (tage === 0) return "heute";
   if (tage === 1) return "gestern";
   if (tage < 14) return `vor ${tage} Tagen`;

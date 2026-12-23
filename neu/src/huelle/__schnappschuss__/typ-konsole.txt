@@ -25,6 +25,8 @@ main
   button "Eigene Notiz"
   button "⚑ Frage melden"
   checkbox "Diese Bedienhilfe nicht mehr zeigen" [checked=false]
+  button "Tipp zeigen"
+  status
   textbox "Befehl 1: Prüfe zuerst, ob der TCP/IP-Stack des eigenen Rechners über…"
   textbox "Befehl 2: Prüfe, ob das Standardgateway 192.168.10.1 erreichbar ist."
   textbox "Befehl 3: Prüfe, ob die Namensauflösung für www.example.com funktioni…"

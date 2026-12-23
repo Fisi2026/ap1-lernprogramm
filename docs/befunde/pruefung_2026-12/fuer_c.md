@@ -91,3 +91,5 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - SI3 (für RG1): Kein Test hält fest, dass eine Meldung mit HTML in der Verwaltungsansicht als Text erscheint (`Meldungsliste.tsx`), und dass `dangerouslySetInnerHTML` nur mit `svgInhalt` vorkommt (heute 3 Stellen). Beides als feste Regel prüfen, falls noch nicht abgedeckt.
 - GV1 (für CK1 bis CK3): Vergleichslauf `vergleich.mjs`, Ablauf in `funde/GV1.md`. Vor jedem Paket nach `hoch.sh` neu `aufzeichnen`, denn auch fremde Code-Änderungen der letzten Stunden stehen sonst als Abweichung da.
 - X06 (für das nächste Kontroll-Paket): 46 neue Tests in `neu/` (`unabhaengig.test.ts`), Sollwert der Testzahl nachziehen. `v2/` ist unverändert.
+- erledigt (K7): Umbruch am Zeilenende in `kursmd.ts` und Kalendertage in `herkunfthinweis.ts` (CR1), Untergrenze der Testzahl nachgezogen (CR1, CR2, CR3, X06), `v2/` gebaut.
+- K7: Steht ein solcher Umbruch künftig mitten in Code, Link oder `<strong>`, erschiene `<br>` als Text. Im heutigen Kurs kommt das nicht vor (gemessen).

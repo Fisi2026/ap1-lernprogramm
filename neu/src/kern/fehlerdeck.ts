@@ -165,11 +165,16 @@ function zaehleNachpruefungen(
   return { faellig, spaeter };
 }
 
+/** Kalendertage von `von` bis `bis` nach Ortszeit (23 Uhr bis 10 Uhr = 1), auch über die Zeitumstellung. */
+export function kalenderTage(von: number, bis: number): number {
+  const tagNr = (ts: number) => { const d = new Date(ts); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000; };
+  return tagNr(bis) - tagNr(von);
+}
+
 /** "jetzt", "heute", "morgen", "in 3 Tagen" — in Kalendertagen, nicht in 24-Stunden-Schritten (CR2, 23.12.2026). */
 export function wannWieder(faelligAb: number, jetzt: number = Date.now()): string {
   if (faelligAb <= jetzt) return "jetzt";
-  const tagNr = (ts: number) => { const d = new Date(ts); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000; };
-  const tage = tagNr(faelligAb) - tagNr(jetzt);
+  const tage = kalenderTage(jetzt, faelligAb);
   if (tage === 0) return "heute";
   if (tage === 1) return "morgen";
   return `in ${tage} Tagen`;
