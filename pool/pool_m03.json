@@ -666,7 +666,11 @@
               "wie viel Prozent",
               "nutzbare zugeführte",
               "Nutzleistung zugeführte",
-              "abgegebene zugeführte"
+              "abgegebene zugeführte",
+              "Pab/Pzu",
+              "Pab / Pzu",
+              "Eab/Ezu",
+              "Eab / Ezu"
             ]
           ]
         },
@@ -700,7 +704,11 @@
               "abgegeben",
               "abgibt",
               "weitergibt",
-              "für den PC"
+              "für den PC",
+              "Pab",
+              "Eab",
+              "P_ab",
+              "E_ab"
             ],
             [
               "Eingangsleistung",
@@ -730,7 +738,11 @@
               "gesamte Leistung",
               "gesamte Energie",
               "gesamten Energie",
-              "bezahlt"
+              "bezahlt",
+              "Pzu",
+              "Ezu",
+              "P_zu",
+              "E_zu"
             ]
           ]
         },
@@ -874,7 +886,9 @@
               "kaufen",
               "gekauft",
               "einmalige Kosten",
-              "Einstandspreis"
+              "Einstandspreis",
+              "CAPEX",
+              "Investitionskosten"
             ]
           ]
         },
@@ -900,7 +914,8 @@
               "Instandhaltung",
               "laufenden Kosten",
               "Updates",
-              "Administration"
+              "Administration",
+              "OPEX"
             ]
           ]
         },
@@ -4729,7 +4744,10 @@
               "Energiemanagement",
               "Strom verbraucht",
               "wie viel Strom",
-              "Verbrauch Rechenzentrum"
+              "Verbrauch Rechenzentrum",
+              "heruntergefahren",
+              "herunterfahren",
+              "Ruhezustand"
             ]
           ]
         },
@@ -4806,7 +4824,12 @@
               "austauschbar",
               "Weiterverwendung",
               "weiterverwendet",
-              "Austauschzyklen"
+              "Austauschzyklen",
+              "Zweitnutzung",
+              "gebraucht weiterverkaufen",
+              "aufgerüstet",
+              "Geräte spenden",
+              "Geräte gespendet"
             ]
           ]
         },
@@ -4899,6 +4922,39 @@
               "Videokonferenz",
               "Homeoffice",
               "weniger Dienstreisen"
+            ]
+          ]
+        },
+        {
+          "id": "p8",
+          "text": "effiziente Kühlung bzw. Nutzung der Abwärme im Serverraum",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "effiziente Kühlung",
+              "Kühlung",
+              "Klimatisierung",
+              "Kaltgang",
+              "Warmgang",
+              "Abwärme",
+              "Abwärmenutzung",
+              "PUE"
+            ]
+          ]
+        },
+        {
+          "id": "p9",
+          "text": "nachhaltige Beschaffung bzw. Umweltrichtlinie für die Mitarbeiter",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Green-IT-Richtlinie",
+              "Umweltrichtlinie",
+              "Schulung Stromsparen",
+              "Transportwege",
+              "Umweltbericht",
+              "umweltfreundliche Beschaffung",
+              "nachhaltige Beschaffung"
             ]
           ]
         }
@@ -5331,8 +5387,8 @@
             [
               "pro Sekunde",
               "je Sekunde",
-              "in der Sekunde",
-              "Sekunde"
+              "der Sekunde",
+              "einer Sekunde"
             ],
             [
               "Lesen",
@@ -5461,7 +5517,13 @@
               "Displaygröße",
               "27\"",
               "Bildschärfe",
-              "Seitenverhältnis"
+              "Seitenverhältnis",
+              "IPS",
+              "Kontrast",
+              "Helligkeit",
+              "Leuchtdichte",
+              "cd/m²",
+              "IPS-Panel"
             ]
           ]
         },
@@ -5580,7 +5642,11 @@
               "TCO Certified",
               "Umweltsiegel",
               "Umweltzeichen",
-              "kaum Strom"
+              "kaum Strom",
+              "Eco-Modus",
+              "automatische Abschaltung",
+              "Standby",
+              "EU-Label"
             ]
           ]
         },
@@ -5620,7 +5686,14 @@
               "Wandmontage",
               "Schwenkarm",
               "an die Wand",
-              "Hertz"
+              "Hertz",
+              "Bildwiederholrate",
+              "Bildwiederholfrequenz",
+              "HDMI",
+              "DisplayPort",
+              "GS-Zeichen",
+              "Blickwinkel",
+              "blickwinkelstabil"
             ]
           ]
         }
@@ -12140,7 +12213,13 @@
               "Wert steigt",
               "Wert entsteht",
               "an Wert",
-              "mehr wert"
+              "mehr wert",
+              "Kundennutzen",
+              "Wertschöpfung entsteht",
+              "Mehrwert schaffen",
+              "Mehrwert schafft",
+              "Kette Prozesse",
+              "Abfolge Prozesse"
             ]
           ]
         },

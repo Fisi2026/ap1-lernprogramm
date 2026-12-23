@@ -1,0 +1,471 @@
+{
+ "M04-309": {
+  "blind": "n:m, weil je Mitarbeiter mehrere Projekte und je Projekt mehrere Mitarbeiter möglich sind. Umsetzung über eine Zwischentabelle mit den Primärschlüsseln beider Tabellen als Fremdschlüssel (zusammengesetzter Primärschlüssel), also zwei 1:n-Beziehungen.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Es liegt eine n:m-Kardinalität vor, da eine Entität Mitarbeiter mit beliebig vielen Projekt-Entitäten in Beziehung stehen kann und umgekehrt. Relational wird sie in eine assoziative Relation (z. B. Mitarbeit) aufgelöst, die PersonalNr und ProjektNr als Fremdschlüssel enthält, die gemeinsam den Primärschlüssel bilden; so entstehen zwei 1:n-Beziehungen."
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist viele-zu-viele, weil einer bei mehreren Projekten mitmachen kann und in einem Projekt auch mehrere Leute sind. In der Datenbank braucht man dafür eine dritte Tabelle dazwischen, wo immer drinsteht welcher Mitarbeiter in welchem Projekt ist, also mit der ID vom Mitarbeiter und der ID vom Projekt. Mitarbeiter und Projekt hängen dann jeweils 1 zu n an dieser Tabelle."
+   },
+   {
+    "art": "richtig",
+    "a": "M:N; Begründung: MA -> mehrere Projekte, Projekt -> mehrere MA. Umsetzung: Verknüpfungstabelle Einsatz(MA_ID FK, Projekt_ID FK, evtl. Stunden/Rolle), eigener Surrogatschlüssel möglich + UNIQUE(MA_ID, Projekt_ID), zweimal 1:n"
+   },
+   {
+    "art": "halb",
+    "a": "Die Kardinalität ist n:m, weil ein Mitarbeiter mehrere Projekte hat und ein Projekt mehrere Mitarbeiter. In der Datenbank wird das mit Fremdschlüsseln verbunden."
+   },
+   {
+    "art": "falsch",
+    "a": "1:n, weil ein Projekt mehrere Mitarbeiter hat. In der Datenbank kommt die ProjektNr als Fremdschlüssel in die Mitarbeitertabelle."
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist n:m. Man speichert in der Mitarbeitertabelle eine Spalte Projekte, in der alle Projektnummern mit Komma getrennt stehen, und in der Projekttabelle genauso alle Mitarbeiternummern."
+   },
+   {
+    "art": "falsch",
+    "a": "n:m-Beziehung. Sie wird durch referenzielle Integrität umgesetzt, indem der Primärschlüssel von Projekt als Fremdschlüssel in Mitarbeiter und der Primärschlüssel von Mitarbeiter als Fremdschlüssel in Projekt eingetragen wird, eine weitere Relation ist wegen der 3. Normalform verboten."
+   }
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-316": {
+  "blind": "Zero Trust: kein implizites Vertrauen aufgrund des Netzstandorts (auch WLAN im Haus oder VPN-Tunnel). Jeder Zugriff wird authentifiziert und autorisiert (Nutzer und Gerät), nach Least Privilege, mit Mikrosegmentierung und laufender Überwachung.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Zero Trust ist ein Sicherheitsmodell nach dem Prinzip 'never trust, always verify': Die Netzzugehörigkeit begründet kein implizites Vertrauen. Auch Clients im WLAN oder im VPN müssen sich samt Endgerät authentifizieren (z. B. 802.1X, MFA, Zertifikate), erhalten nur minimale Rechte auf einzelne Ressourcen (Least Privilege, Mikrosegmentierung) und werden fortlaufend geprüft."
+   },
+   {
+    "art": "richtig",
+    "a": "Also man traut erstmal keinem, egal ob er im Firmen-WLAN hängt oder per VPN von zu Hause kommt. Nur weil man das WLAN-Passwort kennt oder der Tunnel steht, darf man nicht überall hin. Jeder muss sich für jede Anwendung ausweisen, das Gerät wird gecheckt ob es aktuell ist, und man kommt nur an das ran, was man für die Arbeit braucht."
+   },
+   {
+    "art": "richtig",
+    "a": "- kein Vertrauen durch Standort (WLAN/VPN)\n- jeder Zugriff wird geprüft: Nutzer + Gerät\n- ZTNA statt Voll-VPN: nur einzelne Apps freigeben\n- minimale Rechte, Segmentierung\n- Protokollierung, Neubewertung während der Sitzung"
+   },
+   {
+    "art": "halb",
+    "a": "Zero Trust heißt, dass man niemandem vertraut und sich jeder im WLAN und VPN anmelden muss."
+   },
+   {
+    "art": "falsch",
+    "a": "Zero Trust bedeutet, dass das interne WLAN als vertrauenswürdig gilt und nur Zugriffe von außen über VPN streng geprüft werden."
+   },
+   {
+    "art": "falsch",
+    "a": "Zero-Trust-Netzwerk ist ein offenes Gast-WLAN ohne Verschlüsselung, dem man nicht vertraut. Deshalb muss man dort immer ein VPN benutzen, und dann ist alles sicher."
+   },
+   {
+    "art": "falsch",
+    "a": "Bei Zero Trust wird durch Ende-zu-Ende-Verschlüsselung mit WPA3 und IPsec eine einmalige Authentifizierung am Perimeter durchgeführt, danach darf der Client ohne weitere Autorisierung auf alle Ressourcen im Netz zugreifen."
+   }
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-322": {
+  "blind": "Von unten nach oben: ipconfig /all, ping 127.0.0.1, ping eigene IP, ping Gateway, ping 192.168.20.50, tracert, ggf. nslookup (Name) und Test-NetConnection auf den Dienstport.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "1. ipconfig /all (IP, Maske, Gateway, DNS prüfen) 2. ping 127.0.0.1 (TCP/IP-Stack) 3. ping eigene IP-Adresse 4. ping Default Gateway 5. ping 192.168.20.50 6. tracert 192.168.20.50 zur Lokalisierung des fehlerhaften Hops 7. bei Namensauflösung nslookup, beim Dienst Test-NetConnection -Port."
+   },
+   {
+    "art": "richtig",
+    "a": "Erst schau ich mit ipconfig ob der PC überhaupt eine vernünftige Adresse hat. Dann pinge ich mich selbst (127.0.0.1), danach den Router/das Gateway und dann den Server 192.168.20.50. Wenn der Server nicht antwortet, mach ich tracert um zu sehen wo es hängt. Und mit arp -a kann ich noch gucken ob im gleichen Netz die MAC ankommt."
+   },
+   {
+    "art": "richtig",
+    "a": "ipconfig -> ping localhost -> ping Gateway -> ping 192.168.20.50 -> tracert -> pathping / Test-NetConnection 192.168.20.50 -Port 445"
+   },
+   {
+    "art": "halb",
+    "a": "Zuerst ping 192.168.20.50 und dann tracert, um zu sehen wo die Verbindung abbricht."
+   },
+   {
+    "art": "falsch",
+    "a": "1. tracert 192.168.20.50 2. ping 192.168.20.50 3. ping Gateway 4. ping 127.0.0.1 5. ganz zum Schluss ipconfig, also von außen nach innen ohne Zwischenauswertung."
+   },
+   {
+    "art": "falsch",
+    "a": "Zuerst ipconfig /release und danach format bzw. netsh reset, dann den Server neu starten. Wenn ping nicht geht, ist der Server sicher kaputt."
+   },
+   {
+    "art": "falsch",
+    "a": "Mit nslookup prüft man die Route zum Server, mit tracert die DNS-Auflösung und mit ping 127.0.0.1 die Erreichbarkeit des Gateways."
+   }
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-564": {
+  "blind": "DHCP Discover ist ein Broadcast, den Router/L3-Switch nicht in andere VLANs weiterleiten; Server steht in VLAN 30. Die helper-address macht den Switch zum DHCP-Relay: er schickt die Anfrage als Unicast an 192.168.30.10, trägt 192.168.10.1 als giaddr ein, sodass der Server den passenden Scope wählt, und leitet die Antwort zurück.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Der DHCPDISCOVER wird als Layer-2/Limited-Broadcast (255.255.255.255) gesendet und endet an der Broadcastdomäne VLAN 10; der Server in VLAN 30 empfängt ihn nicht. Die helper-address aktiviert einen DHCP-Relay-Agent, der die Anfrage per Unicast an 192.168.30.10 weiterleitet. Er trägt die Schnittstellenadresse 192.168.10.1 ins Feld giaddr ein, woran der Server den Scope 192.168.10.0/24 wählt; die Antwort geht über den Relay an den Client zurück."
+   },
+   {
+    "art": "richtig",
+    "a": "Die PCs rufen am Anfang einfach in ihr eigenes Netz rein, und dieser Ruf kommt nicht über den Router in ein anderes VLAN. Der Server hört das also nie. Mit dem Befehl spielt der Switch den Boten: Er nimmt die Anfrage und schickt sie direkt an den DHCP-Server. Er sagt ihm dabei, dass sie aus dem 10er-Netz kommt, damit der die richtige Adresse aus dem richtigen Bereich gibt, und bringt die Antwort zum PC zurück."
+   },
+   {
+    "art": "richtig",
+    "a": "- Discover = Broadcast\n- Broadcast nicht über VLAN-/Subnetzgrenze\n- Switch = DHCP-Relay, leitet Unicast an .30.10\n- giaddr 192.168.10.1 -> Server nimmt Pool VLAN 10"
+   },
+   {
+    "art": "halb",
+    "a": "DHCP funktioniert mit Broadcasts und die kommen nicht ins andere VLAN. Die ip helper-address leitet die Anfragen an den Server weiter."
+   },
+   {
+    "art": "falsch",
+    "a": "Der Server sendet seine Adressen per Broadcast, die nicht aus VLAN 30 herauskommen. Die helper-address gehört zum Server und sorgt dafür, dass er das Discover an die Clients in VLAN 10 schickt."
+   },
+   {
+    "art": "falsch",
+    "a": "Die Clients bekommen keine Adresse, weil VLAN 10 und VLAN 30 nicht geroutet werden. Mit ip helper-address wird der DHCP-Server zum Standardgateway der Clients und das Routing zwischen den VLANs eingeschaltet."
+   },
+   {
+    "art": "falsch",
+    "a": "DHCP-Discover ist ein Unicast an den Server, den der Switch wegen VLAN-Tagging verwirft. Der Relay-Agent wandelt ihn in einen Broadcast um und flutet ihn in alle VLANs; die giaddr gibt dem Client die Serveradresse."
+   }
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-565": {
+  "blind": "Bestehende Leases gelten weiter; erneuern ab T1 (4 h) geht nicht, nach spätestens 8 h laufen sie ab (APIPA), neue Clients bekommen sofort nichts; bei Ausfall Freitagmittag sind bis Abend alle abgelaufen. Abhilfe: zweiter Server mit DHCP-Failover (Hot Standby/Load Balance) oder Split Scope (80/20) ohne Überschneidung; helper-address für 30.11 ergänzen; Lease-Zeit ggf. verlängern; testen.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Bereits vergebene Leases bleiben bis zum Ablauf gültig, da der Client die Konfiguration lokal hält; laufende Arbeitsplätze funktionieren zunächst weiter.",
+     "Ab T1 (50 %, nach 4 h) schlägt die Verlängerung fehl, ebenso das Rebinding bei T2; spätestens 8 h nach der letzten Erneuerung verfallen die Adressen und die Clients fallen auf APIPA 169.254.x.x zurück.",
+     "Neu gestartete oder neu angeschlossene Geräte ohne gültige Lease erhalten sofort keine Adresse, weil auf ihr DISCOVER niemand antwortet.",
+     "Server 192.168.30.11 wird als DHCP-Failover-Partner (Hot Standby) eingerichtet, der die Lease-Datenbank repliziert und beim Ausfall ohne Adresskonflikte übernimmt.",
+     "Auf den Gateway-Schnittstellen wird zusätzlich ip helper-address 192.168.30.11 eingetragen, sonst erreichen die Anfragen aus anderen VLANs den zweiten Server nicht."
+    ]
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Erstmal merkt keiner was, weil die PCs ihre Adresse noch behalten dürfen.",
+     "Nach höchstens 8 Stunden ist die Leihzeit rum, also spätestens Freitagabend haben alle keine gültige IP mehr und kommen nicht ins Netz, am Montag geht dann gar nix.",
+     "Wer in der Zeit seinen Laptop neu ansteckt, kriegt direkt keine Adresse, weil keiner antwortet.",
+     "Wir stellen einen zweiten Server hin und teilen den Bereich auf, z. B. 80 % macht der erste und 20 % der zweite, die dürfen sich nicht überschneiden, damit keine Adresse doppelt vergeben wird.",
+     "Dem Switch muss man auch die .11 als helper-address sagen, damit er die Anfragen an beide weiterschickt."
+    ]
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Ausfall: vorhandene Leases laufen weiter -> kein Soforteffekt",
+     "Renew bei 50 % scheitert -> Ablauf nach max. 8 h, dann APIPA",
+     "neue Clients: keine Adresse, da kein DHCP-Offer",
+     "Failover Load Balancing 30.10/30.11 -> synchrone Leases, einer reicht allein",
+     "Failover testen (30.10 abschalten) + Überwachung, damit Ausfall auffällt"
+    ]
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Die PCs behalten erstmal ihre Adresse bis die Lease abläuft.",
+     "Nach 8 Stunden haben sie keine Adresse mehr und kommen nicht ins Netzwerk.",
+     "Man stellt einen zweiten DHCP-Server mit der IP 192.168.30.11 auf.",
+     "Der zweite Server bekommt genau den gleichen Adressbereich, damit er übernehmen kann.",
+     "Dann ist man sicher, weil immer einer läuft."
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Beim Ausfall verlieren alle Clients sofort ihre IP-Adresse, weil sie ständig mit dem Server verbunden sein müssen.",
+     "Neue Geräte bekommen trotzdem eine Adresse vom Switch, weil der die Leases zwischenspeichert.",
+     "Die Lease-Zeit beginnt beim Ausfall neu und läuft dann nie ab.",
+     "Der zweite Server bekommt dieselbe IP 192.168.30.10, damit die Clients nichts merken.",
+     "Beide Server verteilen unabhängig denselben Adressbereich, das verhindert Konflikte."
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die Clients behalten ihre Adresse dauerhaft, weil eine einmal vergebene Adresse fest gespeichert wird.",
+     "Deshalb ist der Ausfall am Wochenende egal, erst wenn man ipconfig /flushdns macht ist die Adresse weg.",
+     "Neue Clients nehmen sich eine APIPA-Adresse und kommen damit normal ins Internet.",
+     "Der zweite Server wird als DNS-Server eingetragen, dann übernimmt er automatisch DHCP.",
+     "Die Lease-Zeit auf 5 Minuten setzen, dann ist man gegen Ausfälle besser geschützt."
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Nach Ablauf von T1 verfällt die Lease sofort, also nach 4 Stunden haben alle APIPA.",
+     "Bei T2 sendet der Client ein DHCPRELEASE an den Ersatzserver.",
+     "Neue Clients senden ein DHCPREQUEST als Unicast und erhalten vom Gateway ein ACK.",
+     "Ein Failover-Cluster arbeitet so, dass der Secondary eine Zonenübertragung der Scopes per DNS durchführt.",
+     "Beim Split Scope erhalten beide Server 100 % des Pools, die Konfliktvermeidung übernimmt die giaddr."
+    ]
+   }
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-566": {
+  "blind": "Der private Router arbeitet als zweiter (Rogue-)DHCP-Server; sein Offer konkurriert mit dem echten, der schnellere gewinnt. Die Clients bekommen falsches Gateway/DNS und erreichen das Firmennetz nicht bzw. sind angreifbar (MITM). Schutz: DHCP Snooping (nur Uplink zum Server trusted), ergänzend Port Security/802.1X.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Am Access-Port ist ein Rogue-DHCP-Server entstanden: Der WLAN-Router beantwortet DISCOVER-Broadcasts im VLAN 20, und der Client übernimmt das zuerst eintreffende Offer. Betroffene erhalten falsches Gateway und falschen DNS, verlieren den Zugriff auf Firmenressourcen und wären für Man-in-the-Middle anfällig. Abhilfe: DHCP Snooping, wobei nur der Port Richtung legitimem Server bzw. Relay als trusted gilt und Offers an untrusted Ports verworfen werden."
+   },
+   {
+    "art": "richtig",
+    "a": "Der mitgebrachte Router verteilt selber IP-Adressen. Wenn ein PC nach einer Adresse fragt, antworten jetzt zwei, und wer schneller ist, gewinnt. Darum haben manche die 192.168.0er Adressen und kommen nicht mehr richtig ins Firmennetz, weil ihr Gateway der private Router ist. Am Switch stellt man DHCP Snooping ein, dann dürfen nur vom richtigen Anschluss DHCP-Antworten kommen und alle anderen werden weggeworfen."
+   },
+   {
+    "art": "richtig",
+    "a": "- fremder DHCP (Router) im VLAN 20\n- schnellste Antwort zählt -> gemischte Adressen\n- falsches GW/DNS -> kein Zugriff, Mitlesen möglich\n- Schutz: 802.1X am Port, unbekanntes Gerät kommt gar nicht rein"
+   },
+   {
+    "art": "halb",
+    "a": "Der WLAN-Router verteilt auch Adressen per DHCP, deshalb haben manche falsche IPs. Man sollte den Router abstecken."
+   },
+   {
+    "art": "falsch",
+    "a": "Der Router hat per ARP die Adressen der PCs übernommen, weil der Firmen-DHCP-Server ihn als Client bevorzugt. Am Switch hilft ein weiteres VLAN-Tag an jedem Port."
+   },
+   {
+    "art": "falsch",
+    "a": "Das ist DHCP Starvation: Der Firmenserver ist abgeschaltet worden. Mit DHCP Snooping setzt man alle Benutzerports auf trusted und den Uplink zum Server auf untrusted."
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Rogue-DHCP-Server liegt vor, weil der Router per NAT die Leases des Firmenservers umschreibt. Schutzmaßnahme ist Spanning Tree (BPDU Guard), das DHCP-Offer-Pakete an Access-Ports filtert."
+   }
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-567": {
+  "blind": "169.254.x.x ist APIPA: Client hat keinen DHCP-Server erreicht, nur lokale Kommunikation, kein Gateway. Ursache prüfen (Kabel, Switchport/VLAN 40, Server, Scope, Relay), dann ipconfig /release gibt die aktuelle Konfiguration frei und /renew fordert neu an; danach mit ipconfig /all kontrollieren.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Die Adresse 169.254.71.12/16 stammt aus dem APIPA/Link-Local-Bereich; der Client hat auf sein DISCOVER kein OFFER erhalten. Ohne Standardgateway ist nur Kommunikation im lokalen Segment möglich. Nach Prüfung von Link, VLAN-Zuordnung, Relay und Scope verwirft ipconfig /release die bestehende DHCP-Konfiguration, ipconfig /renew stößt den DORA-Prozess neu an; Ergebnis mit ipconfig /all verifizieren."
+   },
+   {
+    "art": "richtig",
+    "a": "Der Rechner hat keine Antwort vom DHCP-Server bekommen und sich deshalb selbst eine Notadresse 169.254 gegeben. Damit kommt er nicht aus seinem Netz raus, Gateway ist ja leer. Ich würde erst Kabel und Port checken, dann ipconfig /release eingeben um die alte Einstellung wegzuwerfen und mit ipconfig /renew eine neue holen. Kommt wieder 169.254, liegt es am Netz oder am Server (z. B. Pool voll oder Relay fehlt)."
+   },
+   {
+    "art": "richtig",
+    "a": "- APIPA = kein DHCP erreichbar\n- kein GW -> nur lokal, kein Zugriff auf andere Netze\n- /release: Konfig freigeben\n- /renew: neu anfragen; danach 192.168.40.x + GW? sonst Server/Scope/Relay/VLAN prüfen"
+   },
+   {
+    "art": "halb",
+    "a": "Die 169.254-Adresse heißt APIPA, der DHCP ist nicht erreichbar. Dann ipconfig /renew machen."
+   },
+   {
+    "art": "falsch",
+    "a": "Der Rechner hat vom DHCP-Server die Adresse 169.254.71.12 bekommen, alles ist in Ordnung, nur das Gateway muss man nachtragen. /renew löscht die Adresse und /release holt eine neue."
+   },
+   {
+    "art": "falsch",
+    "a": "169.254 ist eine öffentliche Adresse, also wurde der Rechner gehackt. Mit ipconfig /release und /renew wird die Firewall neu gestartet."
+   },
+   {
+    "art": "falsch",
+    "a": "Die Autokonfiguration zeigt, dass SLAAC erfolgreich war. Mit ipconfig /release wird der DNS-Cache geleert und mit ipconfig /renew die MAC-Adresse beim DHCP-Server neu registriert, ein DHCP-Server ist dafür nicht nötig."
+   }
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-735": {
+  "blind": "(1) Ergonomie/Barrierefreiheit (Selbstbeschreibungsfähigkeit): Pflichtfelder mit * und Legende. (2) Barrierefreiheit (nicht nur Farbe): Text/Symbol ergänzen. (3) Ergonomie (Fehlertoleranz/Robustheit gegen Benutzungsfehler, Steuerbarkeit): Rückfrage/Undo. (4) Corporate Identity/Design: Firmenfarben und Logo.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "(1) Software-Ergonomie, Selbstbeschreibungsfähigkeit: Pflichtfelder mit Asterisk plus Legende kennzeichnen. (2) Barrierefreiheit, Wahrnehmbarkeit (Information nicht allein über Farbe): Statustext bzw. Icon ergänzen. (3) Software-Ergonomie, Robustheit gegen Benutzungsfehler: Bestätigungsdialog vor dem Verwerfen. (4) Corporate Identity: Styleguide mit Firmenfarben und eigenem Logo anwenden."
+   },
+   {
+    "art": "richtig",
+    "a": "1: Ergonomie, weil man nicht weiß was man ausfüllen muss - hinter die Pflichtfelder ein Sternchen machen und unten erklären. 2: Barrierefreiheit, Rot-Grün-Blinde sehen keinen Unterschied - neben den Punkt \"offen\" oder \"erledigt\" schreiben. 3: Ergonomie, ein Fehlklick und alles ist weg - erst fragen \"Wirklich verwerfen?\". 4: Corporate Identity - die eigenen Farben und das eigene Logo nehmen."
+   },
+   {
+    "art": "richtig",
+    "a": "1 Barrierefreiheit: Feld 'Pflichtfeld' im Label + für Screenreader required\n2 Barrierefreiheit: verschiedene Symbole (Haken/Kreuz) + Text\n3 Ergonomie (Fehlertoleranz): Entwurf automatisch speichern / Rückgängig\n4 CI: Designvorlage der Kranenberg verwenden"
+   },
+   {
+    "art": "halb",
+    "a": "1 Ergonomie: Sternchen an Pflichtfelder. 2 Barrierefreiheit: Text zum Punkt. 3 Ergonomie. 4 Corporate Identity."
+   },
+   {
+    "art": "falsch",
+    "a": "1 Corporate Identity: Logo an die Pflichtfelder. 2 Software-Ergonomie ist egal, hier CI: Punkt in Firmenfarbe. 3 Barrierefreiheit: Button größer. 4 Barrierefreiheit: Kontrast erhöhen."
+   },
+   {
+    "art": "falsch",
+    "a": "1 Ergonomie: alle Felder zu Pflichtfeldern machen. 2 Barrierefreiheit: kräftigeres Rot und Grün verwenden. 3 Ergonomie: den Abbrechen-Button entfernen. 4 CI: fremdes Logo behalten und verkleinern."
+   },
+   {
+    "art": "falsch",
+    "a": "1 Barrierefreiheit: Pflichtfelder nur rot einfärben. 2 Corporate Identity: Status nur farblich im Corporate Design darstellen. 3 Selbstbeschreibungsfähigkeit: ohne Rückfrage ist es effizienter und erwartungskonform, so lassen. 4 Software-Ergonomie: Steuerbarkeit, Nutzer wählt das Logo selbst."
+   }
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-750": {
+  "blind": "Zuerst eingrenzen (wer, wann, Muster, Logs), dann am Client ipconfig /all, Dauerping (ping -t) zu Gateway und Server parallel, nslookup, tracert/pathping, Port-Test, anschließend Switch-Zähler, Serverauslastung, Monitoring und ggf. Wireshark. Vergleich Gateway/Server lokalisiert den Verlust.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "1. Eingrenzung: betroffene Clients, Segmente, Zeitpunkte, Änderungen. 2. ipconfig /all (Konfiguration, Leases). 3. Parallel Dauerping mit Zeitstempel auf Gateway und ERP-Server: Verlust schon beim Gateway = lokales Netz/WLAN/Kabel, nur beim Server = Weg dahinter oder Server. 4. nslookup wiederholt: wechselnde oder ausbleibende Antworten = DNS. 5. pathping/tracert: Hop mit Paketverlust oder Latenzsprung. 6. arp -a: wechselnde MAC zur Server-IP = IP-Konflikt. 7. Test-NetConnection auf Dienstport: Ping ok, Port nicht = Dienst. 8. Switch-Port-Counter (CRC, Duplex-Mismatch), Server-Ressourcen/Eventlog, Wireshark für Retransmissions. Reihenfolge: erst billig und unten im Schichtenmodell, dann aufwendiger, Langzeitmessung wegen sporadischem Fehler."
+   },
+   {
+    "art": "richtig",
+    "a": "Weil das nur manchmal passiert, bringt ein einzelner Ping nix. Ich frage erst, wer das hat und wann. Dann lass ich auf ein paar betroffenen PCs ping -t zum Gateway und zum Server über den Tag laufen und speicher das in eine Datei. Fällt beides aus, ist es bei uns im Netz (Switch, Kabel), fällt nur der Server aus, liegt es am Server oder dazwischen. Danach pathping um die Stelle zu finden, nslookup ob der Name richtig aufgelöst wird, arp -a ob vielleicht zwei Geräte die gleiche IP haben, und zum Schluss auf dem Server Auslastung und Logs anschauen. Lange Antwortzeiten bei Stoßzeiten heißt Überlast."
+   },
+   {
+    "art": "richtig",
+    "a": "- Muster erfassen (Zeit, Nutzer, Ort)\n- Monitoring/SNMP auf Server + Switches zuerst, Historie ansehen\n- ping -t Gateway/Server: Verlust + Latenzschwankung\n- nslookup: DNS ausschließen; ping per IP vs. Name\n- pathping: Hop mit Loss\n- netstat / Test-NetConnection: Port offen, Verbindungsabbrüche\n- Wireshark: Retransmits -> Netz, lange Serverantwort -> Anwendung\n- Begründung: unten nach oben, sporadisch = über Zeit messen + korrelieren"
+   },
+   {
+    "art": "halb",
+    "a": "Zuerst ipconfig, dann ping auf den Server, dann tracert und nslookup. Wenn der Ping manchmal ausfällt, stimmt etwas mit der Verbindung nicht."
+   },
+   {
+    "art": "falsch",
+    "a": "Ich starte mit Wireshark auf dem Server, dann einmal ping. Antwortet der Ping, ist das Netzwerk bewiesen fehlerfrei und es liegt am Benutzer. Weitere Messungen sind nicht nötig."
+   },
+   {
+    "art": "falsch",
+    "a": "Zuerst den Server neu starten, dann ipconfig /flushdns auf allen Clients. Wenn es kurz wieder geht, ist die Ursache behoben."
+   },
+   {
+    "art": "falsch",
+    "a": "Mit nslookup misst man den Paketverlust je Hop, mit tracert prüft man offene Ports und mit netstat die Kabelqualität; ein TTL-Wert von 128 im Ping zeigt Überlast des Servers an."
+   }
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-001": {
+  "blind": "Plan-Do-Check-Act (Deming): planen (Ist-Analyse, Ziel, Maßnahme), im Kleinen umsetzen, Ergebnis gegen Ziel prüfen, bei Erfolg standardisieren sonst nachbessern; Kreislauf zur kontinuierlichen Verbesserung.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Der PDCA-Zyklus (Deming-Kreis) ist ein iteratives Vorgehensmodell der kontinuierlichen Verbesserung: Plan (Ist-Analyse, Ziele und Maßnahmen festlegen), Do (Umsetzung, meist als Pilot), Check (Soll-Ist-Vergleich), Act (bei Erfolg standardisieren, sonst korrigieren und neu beginnen)."
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist so ein Kreislauf, um Sachen besser zu machen. Erst überlegt man sich, was das Problem ist und was man ändern will, dann probiert man es aus, dann schaut man ob es was gebracht hat, und wenn ja macht man das ab jetzt immer so, sonst ändert man was. Danach fängt man wieder von vorne an."
+   },
+   {
+    "art": "richtig",
+    "a": "Plan-Do-Check-Act; planen, testen, kontrollieren, standardisieren/anpassen; Kreislauf; KVP; Deming"
+   },
+   {
+    "art": "halb",
+    "a": "PDCA steht für Plan, Do, Check, Act."
+   },
+   {
+    "art": "falsch",
+    "a": "Plan, Do, Check, Act: ein einmaliger linearer Projektablauf, der nach der Act-Phase abgeschlossen ist, so wie das Wasserfallmodell."
+   },
+   {
+    "art": "falsch",
+    "a": "PDCA: Zuerst wird in Do sofort umgesetzt, in Plan dokumentiert, in Check die Kosten bezahlt und in Act der Kunde informiert."
+   },
+   {
+    "art": "falsch",
+    "a": "Der PDCA-Zyklus ist ein kontinuierlicher Verbesserungsprozess, bei dem in der Check-Phase die Maßnahmen geplant, in der Act-Phase erstmals im Pilotversuch getestet und in der Plan-Phase standardisiert werden."
+   }
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-005": {
+  "blind": "z. B. Netzwerkverbindung/IP, Domänenanmeldung, Drucken, installierte Software/Lizenzen und Start, Updates/Virenschutz, Netzlaufwerke, Peripherie.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Netzwerkkonnektivität: Client bezieht per DHCP eine korrekte IP-Konfiguration und erreicht Gateway und Internet",
+     "Authentifizierung: Domänenanmeldung mit Benutzerkonto erfolgreich, Gruppenrichtlinien werden angewendet",
+     "Netzlaufwerke sind verbunden und Berechtigungen entsprechen dem Konzept",
+     "Endpoint-Schutz aktiv, Signaturen und Betriebssystem-Patches aktuell",
+     "Testdruck auf dem zugewiesenen Netzwerkdrucker erfolgreich"
+    ]
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Geht der PC an und zeigen beide Monitore ein Bild in der richtigen Auflösung",
+     "Funktionieren Maus, Tastatur und Headset",
+     "Starten Outlook, Office und die Fachprogramme und kann man Mails senden und empfangen",
+     "Ist der Stuhl und Tisch ergonomisch eingestellt, Monitor nicht spiegelnd zum Fenster",
+     "Sind die Kabel ordentlich verlegt und jeder Rechner mit Inventarnummer beschriftet"
+    ]
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "BIOS-Passwort gesetzt, Bootreihenfolge",
+     "BitLocker aktiv",
+     "lokale Adminrechte entzogen",
+     "Softwarelizenzen aktiviert",
+     "Datensicherung/Restore-Test des Benutzerprofils"
+    ]
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Internet funktioniert",
+     "Drucker druckt",
+     "Anmeldung klappt",
+     "Alles funktioniert",
+     "PC ist gut"
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Anschaffungskosten der PCs",
+     "Lieferant der Hardware",
+     "Gehalt des Administrators",
+     "Farbe des Gehäuses",
+     "Datum der Bestellung"
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Projektstrukturplan erstellen",
+     "Netzplan mit kritischem Pfad zeichnen",
+     "Lastenheft schreiben",
+     "Angebote vergleichen",
+     "Nutzwertanalyse durchführen"
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Quellcode-Review der Betriebssystem-Kernel",
+     "Unit-Tests mit Äquivalenzklassen für die Tastatur",
+     "Lasttest des DNS-Root-Servers",
+     "Whitebox-Test der Monitor-Firmware",
+     "Zweigüberdeckung des Office-Pakets"
+    ]
+   }
+  ],
+  "stimmt": true,
+  "grund": ""
+ }
+}

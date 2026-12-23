@@ -177,3 +177,5 @@
 - entschieden: M04-212 – Frage ergänzt, Kernpunkt bleibt (Z318, Nutzer 23.12.2026).
 - entschieden: M06-016 – Frage ergänzt, Kernpunkt bleibt (Z318, Nutzer 23.12.2026).
 - entschieden: M08-111 – Frage ergänzt, Kernpunkt bleibt (Z318, Nutzer 23.12.2026).
+- Z302, M03-116: Die Musterlösung nennt „HDD 100−500 IOPS“. Das ist nach Fachwissen eher hoch (üblich etwa 75 bis 200), angenommen. Der Suchtreffer https://www.tvtechnology.com/opinions/comparing-iops-for-ssds-and-hdds zeigte keine Zahl, darum nicht geändert. Lösung und Bewertung hängen nicht daran.
+- Z302, bekannte Grenze der Bewertung (vertauschte oder verdrehte Aussage mit allen Fachwörtern bekommt mindestens 0,5): M02-011, M02-012, M02-114, M03-011, M03-012, M03-111, M03-116, M03-117.
