@@ -98,3 +98,4 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - TA1 (für K8): 9 Tests mehr in `neu/`, gemessen 4494; die Untergrenze 4485 in `4f_umbau.sh` nachziehen. `v2/` ist unverändert.
 - TA1 (für RG1 oder das nächste Code-Paket): `EIGENES_URTEIL` steht zweimal, in `kern/verbuchen.ts` und `fragetypen/register.ts`. Die Oberfläche könnte die Menge aus dem Kern nehmen; vorher Startbündel messen.
 - erledigt (RG1): Schadtext in Meldungen und `dangerouslySetInnerHTML` nur mit `svgInhalt` sind feste Regeln (SI3).
+- erledigt (K8): `EIGENES_URTEIL` nur noch im Kern, Untergrenze der Testzahl 4546, `v2/` gebaut (TA1, RG1).

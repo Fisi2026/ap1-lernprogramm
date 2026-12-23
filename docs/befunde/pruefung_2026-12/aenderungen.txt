@@ -3618,3 +3618,5 @@ zeit	paket	id	art	feld	vorher	nachher	grund	beleg
 2026-12-23T07:14Z	TA1	urteil.test.ts, Meldungsliste.faelle, bewertung.a139	regel	Tests	fünf Prüfungen doppelt	entfernt	Derselbe eingebaute Fehler macht den anderen Test auch rot	beide Läufe je Test in funde/TA1.md
 2026-12-23T07:14Z	TA1	neu/src/kern/freitext.gleichheit.test.ts	regel	Schalter	Verneinung blieb nach dem Test aus	am Ende zurückgestellt	Tests hingen von der Reihenfolge ab	179 Dateien zehnmal in anderer Reihenfolge grün
 2026-12-23T07:17Z	RG1	neu/src/regeln.test.ts, schirme/rg1.jsdom.test.tsx	regel	Prüfregeln	keine feste Regel für die Fehlerarten aus dem Audit	acht Regeln am Quelltext, ein Test für Schadtext in Meldungen	Behobene Fehlerarten sollen nicht wiederkommen	neun Verstöße in den echten Code eingebaut, alle gemeldet; funde/RG1.md
+2026-12-23T07:24Z	K8	neu/src/fragetypen/register.ts	app	Aufbau	EIGENES_URTEIL zweimal im Code	eine Menge im Kern	Eine Regel an einer Stelle; Verhalten gleich	check.sh voll grün, 4546 Tests; funde/K8.md
+2026-12-23T07:24Z	K8	tools/waechter/4f_umbau.sh	regel	Untergrenze der Testzahl	4485	4546	Neue Tests aus TA1 und RG1	gemessen
