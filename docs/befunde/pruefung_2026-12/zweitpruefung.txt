@@ -805,3 +805,18 @@ M03-609	bestaetigt	Z034: Nur der spiegelnde Bildschirm ist falsch
 M03-610	bestaetigt	Z034: Fünf Begründungen eindeutig, die sechste passt zu keiner Anforderung
 M03-614	berichtigt	Z034: Lösung stimmt; falsche Antwort „doppelt so hohe“ war vertretbar, jetzt „halb so große“
 M03-615	bestaetigt	Z034: Kanäle, Abstand und Störquellen richtig, zwei Gegenaussagen eindeutig falsch
+M03-725	bestaetigt	Z036: Vier Aussagen richtig, 59,6 GiB nachgerechnet, zwei eindeutig falsch
+M03-726	bestaetigt	Z036: Umrechnung über Byte stimmt, 6,9 % und 9,1 % nachgerechnet
+M03-727	bestaetigt	Z036: Faktor 8 und typischer Fehler stimmen für alle Zufallswerte
+M03-745	bestaetigt	Z036: Cat 6a, PoE und Switch richtig, Repeater und öffentliche Adresse falsch
+M03-746	bestaetigt	Z036: Nur Docking-Station oder Hub gehört an jeden Arbeitsplatz
+M03-747	bestaetigt	Z036: USV, 44,45 mm und Klimaanlage je Lücke eindeutig
+M03-760	bestaetigt	Z036: Wh, kWh und Kosten stimmen, Ergebnis immer auf ganze Cent
+M03-761	bestaetigt	Z036: Präfixe und Rundung genannt, Rechenweg und typischer Fehler stimmen
+M03-772	bestaetigt	Z036: Vier Kostenarten richtig, Herstellermarketing und Gehalt eindeutig nicht
+M03-773	bestaetigt	Z036: Zugriff per IP, nicht per Name: nur DNS und nslookup passen
+M03-774	bestaetigt	Z036: 169.254 ist APIPA, Ursache und Befehl passen
+M03-775	bestaetigt	Z036: Vier Zuordnungen richtig, zwei eindeutig falsch
+M03-778	bestaetigt	Z036: 1.560 W und 1.950 W nachgerechnet, typischer Fehler 1.700 W stimmt
+M03-782	bestaetigt	Z036: Nur die USV ist einmal vorhanden und trifft beide Core-Switches
+M03-783	bestaetigt	Z036: 1.200 W, 1.500 W und 1.875 VA nachgerechnet
