@@ -95,8 +95,7 @@ export function zieheWert(def: VariablenDef, rng?: Zufall): number {
 }
 
 /* Platzhalter {name} im Text durch die gezogenen Werte ersetzen (deutsche Schreibweise). */
-/* Deutsche Schreibweise: Tausenderpunkte ab 5 Stellen vor dem Komma (1000 bleibt "1000",
-   10000 wird "10.000") – so schreiben es auch die Aufgabentexte. Komma als Dezimaltrenner. */
+/* Deutsche Schreibweise: Tausenderpunkte ab 4 Stellen vor dem Komma (1000 wird "1.000") – so schreiben es auch die Aufgabentexte. Komma als Dezimaltrenner. */
 export function tausender(s: string): string {
   const neg = s.charAt(0) === "-"; if (neg) s = s.slice(1);
   const teile = s.split(",");

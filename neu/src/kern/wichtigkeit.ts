@@ -1,9 +1,8 @@
 /* ============================================================================
    A27 (E083, E084, 30.11.2026): WICHTIGKEIT JE FRAGE UND JE PRUEFUNGSTEIL
    Pool-Feld `wichtigkeit: { ap1, ap2, grund }` nach der Ebel-Skala 0–3 (3 essenziell, 2 wichtig,
-   1 ergaenzend, 0 im Teil nicht relevant), Massstab Pruefungskatalog ZPA 2024. Bewertet ist bisher nur
-   M05 (QUALITAET_M05.md); alle uebrigen Fragen fallen auf die alte Regel zurueck (`pruefungsteil` +
-   `THEMA_RELEVANZ`), bis ihre Qualitaetsrunde (A28) sie bewertet.
+   1 ergaenzend, 0 im Teil nicht relevant), Massstab Pruefungskatalog ZPA 2024. Bewertet sind M01 bis M08;
+   ohne Wert (Teilaufgaben der Faelle) gilt die alte Regel (`pruefungsteil` + `THEMA_RELEVANZ`).
    Nutzer-Entscheide 30.11.2026 (AskUserQuestion, BUILD_LOG 326):
    * „Beide“ gewichtet mit dem hoeheren Wert, max(ap1, ap2).
    * „Nur AP2“ zieht bewertete Fragen mit ap2 >= 1 mit; Wert 0 im Teil = dort nie gezogen.

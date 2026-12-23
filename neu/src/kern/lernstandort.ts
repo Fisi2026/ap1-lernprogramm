@@ -18,7 +18,7 @@
       Ohne navigator.locks gilt nur (5) - Rolle „ohneSperre". Ebenso, wenn der Browser die Sperre
       verbietet (RO1, 22.12.2026: „alle Websitedaten blockieren" -> SecurityError).
    ============================================================================ */
-import { lade, speichere, sichererSpeicher, LS_SCHLUESSEL } from "./stand";
+import { lade, seheNach, speichere, sichererSpeicher, LS_SCHLUESSEL } from "./stand";
 import type { Lernstand, Ladebefund } from "./stand";
 import { istObjekt } from "./pruefe.ts";
 
@@ -139,9 +139,16 @@ function erzeugeAblage(u: Umgebung) {
   const setze = (teil: Partial<Zustand>) => { z = { ...z, ...teil }; for (const cb of [...abos]) cb(); };
   let dauerGefragt = false;
 
-  function uebernimmPlatte() {
-    const r = lade(u.speicher, u.jetzt());
-    if (r.befund === "gelesen") setze({ stand: r.stand });
+  /** `sichern` = false: der Zuschauer sieht nur nach. Er schreibt nie, auch keine Sicherung – sonst legte ein alter Tab bei
+      jeder Antwort des neuen eine an, bis der Speicher voll ist (CR2, 23.12.2026). */
+  function uebernimmPlatte(sichern: boolean) {
+    uebernimm((sichern ? lade : seheNach)(u.speicher, u.jetzt()), sichern);
+  }
+  /* CR2: Auch der spaeter gelesene Stand kann Unbekanntes tragen. Liess es sich nicht sichern, wird nicht geschrieben (E26). */
+  function uebernimm(r: ReturnType<typeof lade>, sichern: boolean, konflikte = z.konflikte) {
+    if (sichern) schreibenErlaubt = r.schreibenErlaubt;
+    const speicherFehler = z.speicherFehler || (sichern && !r.schreibenErlaubt);
+    setze(r.befund === "gelesen" ? { stand: r.stand, speicherFehler, konflikte } : { speicherFehler, konflikte });
   }
 
   function aendere(fn: (s: Lernstand) => Lernstand) {
@@ -152,8 +159,7 @@ function erzeugeAblage(u: Umgebung) {
     if (!schreibenErlaubt) { setze({ stand: neu, speicherFehler: true }); return; }
     const platte = liesRev(u.speicher);           /* (5) */
     if (platte !== null && platte > z.stand.rev) {
-      const r = lade(u.speicher, u.jetzt());
-      setze({ stand: r.stand, konflikte: z.konflikte + 1 });
+      uebernimm(lade(u.speicher, u.jetzt()), true, z.konflikte + 1);
       return;
     }
     neu.rev = z.stand.rev + 1;
@@ -185,7 +191,7 @@ function erzeugeTabSperre(u: Umgebung, ablage: Ablage) {
   let loslassen: (() => void) | null = null;
   let warten: AbortController | null = null;
 
-  function werdeAktiv() { ablage.uebernimmPlatte(); setze({ rolle: "aktiv" }); }
+  function werdeAktiv() { ablage.uebernimmPlatte(true); setze({ rolle: "aktiv" }); }
   function halte(): Promise<void> { return new Promise((res) => { loslassen = res; }); }
   /** Gestohlen (AbortError): zuschauen und anstellen. Jede andere Ablehnung heisst, dass es hier keine Sperre
       gibt - neu anstellen liefe dort endlos im Kreis und zeigte einen anderen Tab, den es nicht gibt (RO1). */
@@ -301,7 +307,7 @@ export function erzeugeQuelle(u: Umgebung = browserUmgebung()): QuelleMitDauer {
         if (!sperre.lebt()) return;
         const p = liesRev(u.speicher);
         const z = ablage.zustand();
-        if (z.rolle === "zuschauer" || (p !== null && p > z.stand.rev)) ablage.uebernimmPlatte();
+        if (z.rolle === "zuschauer" || (p !== null && p > z.stand.rev)) ablage.uebernimmPlatte(z.rolle !== "zuschauer");
       });
     }
     if (u.dauerhaft) {

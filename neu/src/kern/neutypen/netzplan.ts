@@ -10,7 +10,7 @@
 import { istObjekt, istZahl } from "../pruefe.ts";
 import {
   elemente, fehlerDerVorgaenge, felderVon, folgeDauer, folgePfad, folgewerte, fragtDauer, fragtPfad, gleich, gleicheMenge,
-  istNetzFeld, lerner, soll, vorgaenge, zahlText, type NetzElement, type Soll,
+  istNetzFeld, dauerEinheit, lerner, soll, vorgaenge, zahlText, type NetzElement, type Soll,
 } from "./netzplan_rechnen.ts";
 import { istHalbePunkte } from "./punkteliste.ts";
 import type { ElementUrteil, Need, NeuFrage, NeuTyp } from "./vertrag.ts";
@@ -22,7 +22,7 @@ function maximum(frage: NeuFrage): number {
 }
 
 function urteil(frage: NeuFrage, s: Soll, werte: unknown, e: NetzElement): Pick<ElementUrteil, "vorschlag" | "grund"> {
-  const l = lerner(werte);
+  const l = lerner(werte, dauerEinheit(frage));
   if (e.vorgang !== undefined && e.feld !== undefined) {
     const ist = l.feld(e.vorgang, e.feld);
     const recht = s.knoten.get(e.vorgang)?.[e.feld];

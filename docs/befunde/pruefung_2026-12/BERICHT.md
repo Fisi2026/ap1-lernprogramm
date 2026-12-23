@@ -1,6 +1,6 @@
-# Zwischenbericht der großen Prüfung (Stand nach KX5, 23.12.2026)
+# Zwischenbericht der großen Prüfung (Stand nach CR2, 23.12.2026)
 
-244 von 281 Paketen fertig. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. Der volle Prüflauf (`check.sh`) ist grün, `v2/` neu gebaut (`funde/KX5.md`).
+246 von 281 Paketen fertig. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. Der volle Prüflauf (`check.sh`) ist grün, `v2/` neu gebaut (`funde/CR2.md`).
 
 | Thema | Geprüft | Geändert |
 |---|---|---|
@@ -40,6 +40,7 @@ Eine Zeile je Änderung steht in `aenderungen.txt`, der Mangel je Frage in `fund
 - **Prüfungssimulation:** In 18 Testprüfungen höchstens 2,1 Punkte Abstand zum Prüfer, wenn der Lerner ehrlich bestätigt; ohne Bestätigung fehlen bis zu 17,5 Punkte (BR7, BR8).
 - **Geschlossene Fragetypen (BR3, BR4):** 28 Typen gemessen, 8 Fehler behoben, etwa „1.000 W“, das als 1 gelesen wurde.
 - **Lehrtext:** falsche Subnetz-Regel, falsche Backup-Tabelle, Abnahme ohne Unterschrift, ISO 9001 als Pflicht, AP2-Stoff ohne Kennzeichnung; berichtigt.
+- **Code-Audit des Kerns (CR2):** 15 Mängel behoben, etwa Tooltips, die Lösungen verrieten, „1.500 €/Monat“ als 1,5 und ein Lernstand, der überschrieben werden konnte.
 - **Neu zum Lernen:** Tipp-Knopf, 80 Abkürzungen und 56 Fachbegriffe im Lexikon, Kurzseiten und Formelsammlung in der App.
 - **Neu in der App:** Tagesplan, Suche, eigene Notizen, Fehler-Deck nach Thema, Kurzübung, drei Übungsprüfungen in der Simulation, bessere Handy-Ansicht (`funde/UE2.md`, `LP2.md`, `SN1.md`, `HA1.md`, `KS5.md`, `PA1.md`).
 
@@ -56,5 +57,5 @@ Alle Punkte mit Belegen stehen in `offen.md`. Die wichtigsten:
 - Ob der Zweig am Ende live geht.
 
 ## Noch ungeprüft
-- 37 Pakete: vor allem Rest der App, Code, Sicherheit und Endprüfung.
+- 35 Pakete: vor allem Rest der App, Code, Sicherheit und Endprüfung.
 - Die Zweitprüfung aller geänderten Fragen steht noch aus.

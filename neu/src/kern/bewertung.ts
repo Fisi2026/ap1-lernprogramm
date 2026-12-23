@@ -118,7 +118,7 @@ const EINHEITEN: Readonly<Record<string, string>> = {
   tb: "tb", terabyte: "tb", gb: "gb", gigabyte: "gb", mb: "mb", megabyte: "mb", kb: "kb", kilobyte: "kb",
   /* A140 (15.12.2026): Binaerpraefixe als EIGENE Einheit – „45 KiB“ = 45, aber „45 KB“ trifft „45 KiB“ nicht. */
   tib: "tib", tebibyte: "tib", gib: "gib", gibibyte: "gib", mib: "mib", mebibyte: "mib", kib: "kib", kibibyte: "kib",
-  bit: "bit", bits: "bit", byte: "byte", bytes: "byte", host: "host", hosts: "host", platte: "platte", platten: "platte", "%": "%",
+  bit: "bit", bits: "bit", byte: "byte", bytes: "byte", host: "host", hosts: "host", adresse: "host", adressen: "host", hostadresse: "host", hostadressen: "host", platte: "platte", platten: "platte", "%": "%",
 };
 /* pruefer 10.12.: Tausendergruppen beginnen nie mit 0 – „0.931“ (gbit2gibit, englisch) ist keine 931. */
 const ZAHL_TEXT = /^([+-]?)((?:[1-9][0-9]{0,2}(?:\.[0-9]{3})+|[1-9][0-9]{0,2}(?: [0-9]{3})+|[0-9]+)(?:,[0-9]+)?)$/;
@@ -178,13 +178,23 @@ function trennerKonflikt(a: unknown, e: unknown): boolean {
   const ke = (String(e ?? "").match(ZAHL_TOKEN) ?? []).map(zahlKanon);
   return ka.length === ke.length && ka.some((x, i) => x !== ke[i]);
 }
+/** CR2: „4.000 Sekunden“ trifft „4000 sekunden“ – Einheiten ausserhalb von `EINHEITEN` vergleicht nur der Text, hier ohne Tausenderpunkte. */
+function ohneTausenderpunkt(akzeptiert: readonly unknown[], eingabe: unknown): boolean {
+  const m = /^([1-9][0-9]{0,2}(?:\.[0-9]{3})+) ?([a-zäöü/]+)$/i.exec(String(eingabe ?? "").trim());
+  if (!m) return false;
+  const glatt = `${m[1]!.replace(/\./g, "")} ${m[2]!}`;
+  return akzeptiert.some((a) => normAntwort(a) === normAntwort(glatt));
+}
 function zahlTrifft(akzeptiert: readonly unknown[], eingabe: unknown): boolean {
   const ist = zahlMitEinheit(eingabe, true);
-  if (!ist) return false;
+  if (!ist) return ohneTausenderpunkt(akzeptiert, eingabe);
   const soll = akzeptiert.map((a) => zahlMitEinheit(a)).filter((x): x is { wert: number; einheit: string } => x !== null);
   const einheiten = new Set([...soll.map((x) => x.einheit).filter(Boolean), ...fremdeEinheiten(akzeptiert)]);
   /* Je Loesung Wert UND Einheit: „2000 TB“ trifft „2000“ nicht, wenn eine andere Loesung „2 TB“ heisst. */
-  return soll.some((x) => Math.abs(x.wert - ist.wert) < 1e-9 &&
+  /* CR2 (23.12.2026): Steht die gefragte Groesse ohne Einheit in der Liste („4000“, „4 tb“), zaehlt eine Zahl ohne Einheit nur in dieser –
+     sonst waere „4“ statt 4000 GB richtig. */
+  const nurOhne = ist.einheit === "" && soll.some((x) => x.einheit === "");
+  return soll.some((x) => Math.abs(x.wert - ist.wert) < 1e-9 && !(nurOhne && x.einheit !== "") &&
     (ist.einheit === "" || x.einheit === ist.einheit || (x.einheit === "" && einheiten.size === 0)));
 }
 const STRICHE = new Set(["-", "–", "—", "−", "kein", "keine"]);
@@ -298,12 +308,14 @@ function andereEinheit(t: string, einheit: string): boolean {
   const ist = EINHEITEN[wort];
   return ist === undefined ? MASSE.has(wort) : !ZAEHLWORT.has(ist) && ist !== EINHEITEN[einheit];
 }
+/* CR2 (23.12.2026): „1.500 €/Monat“ und „1.500 € netto“ – der Zusatz hinter dem Euro sagt nichts ueber den Betrag. */
+const EURO_ZUSATZ = /(?<=[0-9])\s*(€|eur|euro)\s*(?:(?:\/|pro\b|je\b|im\b)\s*[a-zäöüß]+|netto|brutto)\.?\s*$/i;
 /** Die Zahl, die in einem Rechenschritt gemeint ist – NaN, wenn keine. BR4 (22.12.2026): „1.000 W“ galt als 1, weil `zahlAusText`
     den Tausenderpunkt nur ohne Einheit dahinter erkennt; darum faellt das Wort hinter der Zahl vorher weg. Eine ANDERE bekannte
     Einheit („5 GB“ im MB-Schritt) macht den Wert falsch wie in `zahlTrifft` und im Rechenweg. */
 export function schrittZahl(eingabe: unknown, soll: number, einheit: unknown): number {
   if (typeof eingabe !== "string") return zahlFuerSoll(eingabe, soll);
-  const t = normVorzeichen(ohneGleich(eingabe));
+  const t = normVorzeichen(ohneGleich(eingabe)).replace(EURO_ZUSATZ, " $1");
   if (istAdressform(t) || andereEinheit(t, String(einheit ?? "").toLowerCase())) return NaN;   /* A140: „10.0.0.0“ ist keine 10000 */
   /* Zugprobe P3 (10.12.2026): ein Schritt mit Einheit „%“ fragt den Prozentsatz selbst (M07-536 s2, M07-543 s2: 0,05 %) –
      „0,05 %“ ist dann 0,05, nicht 0,0005. */

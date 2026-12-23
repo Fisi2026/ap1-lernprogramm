@@ -81,7 +81,10 @@ describe("Das Lexikon aus dem Bestand", () => {
     const drin = new Map(ALLE.map((b) => [b.term, b]));
     for (const b of FACHBEGRIFFE) {
       expect(b.modul, b.term).toMatch(/^M0[1-8]$/);
-      expect(drin.get(b.term), b.term).toEqual(b);
+      /* CR2: Diese zwei stehen schon mit Klammerzusatz aus dem Pool da („Bezugspreis“, „Kritischer Weg“). */
+      const doppelt = /^(Bezugspreis|Kritischer Weg)\b/.exec(b.term)?.[0];
+      if (doppelt) expect(ALLE.filter((x) => x.term.replace(/\s*\([^)]*\)/g, "") === doppelt), b.term).toHaveLength(1);
+      else expect(drin.get(b.term), b.term).toEqual(b);
     }
     /* Nur diese sieben waren schon vorher Tooltips; ein weiterer koennte Loesungen verraten. */
     expect(FACHBEGRIFFE.map((b) => b.term).filter((t) => t in GLOSSAR.GLOSSAR_TIPS).sort())

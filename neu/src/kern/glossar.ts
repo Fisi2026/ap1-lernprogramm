@@ -4,12 +4,12 @@
    ⛔⛔ DER HAUPTTEIL KOMMT AUS DEM POOL, NICHT AUS EINER LISTE. `glossarBegriffeView`
       in app_pages2.js baut das Lexikon aus den `erklaeren`-Fragen mit Musterloesung:
       der Begriff wird aus dem FRAGETEXT geschnitten, die Definition IST die
-      Musterloesung. Gemessen am Bestand: 57 erklaeren-Fragen, davon 33 Begriffe —
+      Musterloesung. Gemessen am Bestand (23.12.2026): 85 erklaeren-Fragen, davon 32 Begriffe —
       die uebrigen fallen durch den Kurzbegriff-Filter (Fragezeichen, ueber 52
       Zeichen). **Wer hier eine eigene Begriffsliste pflegte, haette eine zweite
       Fassung desselben Stoffs.**
-   ⚠️ DAZU 34 BEGRIFFE AUS DER KLAUSURVORBEREITUNG: die fuenf M09-Erklaerfragen sind
-      Fallfragen und fallen durch denselben Filter. Sie stehen namentlich in
+   ⚠️ DAZU 34 BEGRIFFE AUS DER KLAUSURVORBEREITUNG: der Pool hat dazu keine
+      Fragen mehr. Sie stehen namentlich in
       `GLOSSAR_M09_BEGRIFFE`, ihre Definition in `GLOSSAR_TIPS` — eine Quelle fuer
       Tooltip UND Lexikon, so haelt es die alte App ausdruecklich.
    ⚠️ UND 56 FACHBEGRIFFE aus Kurs und Pool ohne eigene Frage (`tabellen/fachbegriffe.ts`, 22.12.2026).
@@ -18,6 +18,7 @@
       `CONFIG.gate` beantworteten Fragen. Das ist keine Gaengelei, sondern die
       Regel der alten App (`sGlossar`), und sie gehoert hierher, nicht in den Schirm.
    ============================================================================ */
+import { kommtVor } from "./suchform.ts";
 import { CONFIG } from "./tabellen/konfig.ts";
 import type { Frage } from "@/daten/typen";
 import * as GLOSSAR from "./tabellen/glossar.ts";
@@ -94,9 +95,11 @@ export function begriffe(
     gesehen.add(k);
     liste.push({ term, def, modul: "M09" });
   }
+  /* CR2: „Kritischer Weg“ steht schon als „Kritischer Weg (kritischer Pfad)“ da – der Klammerzusatz zaehlt nicht. */
+  const ohneKlammer = new Set([...gesehen].map((k) => k.replace(/\s*\([^)]*\)/g, "")));
   for (const { term, def, modul } of fach) {
     const k = term.toLowerCase();
-    if (gesehen.has(k)) continue;
+    if (gesehen.has(k) || ohneKlammer.has(k.replace(/\s*\([^)]*\)/g, ""))) continue;
     gesehen.add(k);
     liste.push({ term, def, modul });
   }
@@ -126,22 +129,19 @@ export function torHinweis(stand: Lernstand): string {
   return `Abkürzungen: noch ${n} ${n === 1 ? "Frage" : "Fragen"} bis zur Freischaltung`;
 }
 
-function enthaelt(text: string, such: string): boolean {
-  return text.toLowerCase().indexOf(such) >= 0;
-}
 
 /** Sucht in Begriff UND Definition — leerer Suchtext: alles. */
 export function passendeBegriffe(liste: readonly Begriff[], suche: string): Begriff[] {
-  const s = suche.toLowerCase().trim();
+  const s = suche.trim();
   if (!s) return [...liste];
-  return liste.filter((b) => enthaelt(b.term, s) || enthaelt(b.def, s));
+  return liste.filter((b) => kommtVor(b.term, s) || kommtVor(b.def, s));
 }
 
 /** Sucht in Kuerzel, Langform, Definition UND Kategorie — wie die alte App. */
 export function passendeAbk(liste: readonly Abkuerzung[], suche: string): Abkuerzung[] {
-  const s = suche.toLowerCase().trim();
+  const s = suche.trim();
   if (!s) return [...liste];
   return liste.filter(
-    (a) => enthaelt(a.kurz, s) || enthaelt(a.lang, s) || enthaelt(a.def, s) || enthaelt(a.kat, s),
+    (a) => kommtVor(a.kurz, s) || kommtVor(a.lang, s) || kommtVor(a.def, s) || kommtVor(a.kat, s),
   );
 }

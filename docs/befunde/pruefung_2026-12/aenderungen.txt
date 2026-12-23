@@ -3339,3 +3339,21 @@ zeit	paket	id	art	feld	vorher	nachher	grund	beleg
 2026-12-23T02:19Z	TI6	M03-544	tipp	tipp	-	Ausgang = Eingang × Wirkungsgrad. Was nicht am Ausgang ankommt, ist Verlust; sein Anteil bezieht sich auf den Eingang.	Frage ab Stufe 3 hatte keinen Tipp	TI-Regeln Abschnitt 8; funde/TI6.md
 2026-12-23T02:23Z	KX2	freitext.ts	app	Verneinung	Schalter blieb nach einem Fehler aus	Schalter wird immer zurückgestellt	Sonst zählt „keine Verschlüsselung“ als richtig	freitext.schalter.test.ts, vorher rot
 2026-12-23T02:23Z	KX2	4f_umbau.sh	regel	Testzahl	mindestens 2409	mindestens 4293	Fehlende Testdateien fallen sonst nicht auf	check.sh, 4293 grün
+2026-12-23T03:15Z	CR2	M01-902	bewertung	Projektdauer	„14 Tage“ falsch	„14 Tage“ richtig	Einheit steht in der Frage	cr2.test.ts, vorher rot
+2026-12-23T03:15Z	CR2	M01-903	bewertung	Projektdauer	„11 Tage“ falsch	„11 Tage“ richtig	wie M01-902	cr2.test.ts, vorher rot
+2026-12-23T03:15Z	CR2	M01-989	bewertung	Projektdauer	„10 Tage“ falsch	„10 Tage“ richtig	wie M01-902	cr2.test.ts, vorher rot
+2026-12-23T03:15Z	CR2	M01-987	bewertung	Projektdauer	Zahl mit „Stunden“ falsch	Zahl mit „Stunden“ richtig	wie M01-902	cr2.test.ts, vorher rot
+2026-12-23T03:15Z	CR2	bewertung.ts	app	Rechenschritt	„1.500 €/Monat“ gelesen als 1,5	1500	Zusatz hinter dem Euro ändert den Betrag nicht	cr2.test.ts, vorher rot
+2026-12-23T03:15Z	CR2	bewertung.ts	app	Zahl und Einheit	„4“ galt für 4000 GB, „4.000 Sekunden“ und „120 Adressen“ nicht	umgekehrt	Faktor 1000 ist ein Fehler, die gefragte Einheit nicht	cr2.test.ts, vorher rot
+2026-12-23T03:15Z	CR2	rechenweg_zeile.ts	app	Prozent	„2 / 98 = 2,04 %“ galt als Rechenfehler	gilt als richtig	Prozentzeichen steht für geteilt durch 100	cr2.test.ts, vorher rot
+2026-12-23T03:15Z	CR2	ziehen.ts	app	Üben	kleines Thema setzte alle Fragen auf „noch nicht gesehen“; zu frühes Neumischen	nur die eigene Auswahl, erst wenn alles dran war	sonst kommen alte Fragen vor neuen	cr2.test.ts, vorher rot
+2026-12-23T03:15Z	CR2	auswahl.ts	app	Stufe	jede Zahl aus einer fremden Datei	auf 1 bis 4 begrenzt	Üben konnte hängen bleiben	cr2.test.ts, vorher rot
+2026-12-23T03:15Z	CR2	lernstandort.ts	app	Lernstand	Stand aus neuerer App konnte ungesichert überschrieben werden; Zuschauer-Tab legte Sicherungen an	wird nicht überschrieben, Zuschauer schreibt nie	Datenverlust, voller Speicher	cr2.test.ts, vorher rot
+2026-12-23T03:15Z	CR2	glossartip.ts	app	Tooltips	Erklärung nannte bei 48 Treffern Wörter der Lösung	kein Tooltip dort	Frage war ohne Wissen lösbar	cr2.test.ts, vorher rot
+2026-12-23T03:15Z	CR2	kursmd.ts	app	Kurs	67 Stellen mit sichtbaren Sternchen	Fettdruck	Zeilenumbruch oder Code im Fetten	cr2.test.ts, vorher rot
+2026-12-23T03:15Z	CR2	fehlerdeck.ts	app	Kommt später	24-Stunden-Schritte	Kalendertage, dazu „heute“	falscher Tag	cr2.test.ts, vorher rot
+2026-12-23T03:15Z	CR2	meldeversand.ts	app	Frage melden	doppelt gesendet, trotz Rücknahme gesendet, bei vollem Speicher nie	einmal, nie nach Rücknahme, auch bei vollem Speicher	RO1 und Audit	cr2.test.ts, vorher rot
+2026-12-23T03:15Z	CR2	suchform.ts	app	Suchfelder	„W-LAN“, „Kaeufermarkt“ ohne Treffer im Lexikon	gleiche Suche wie im Bereich Suche	unnötig „nichts gefunden“	cr2.test.ts, vorher rot
+2026-12-23T03:15Z	CR2	glossar.ts	app	Lexikon	„Kritischer Weg“ und „Bezugspreis“ doppelt	je einmal	Doppelung	cr2.test.ts, vorher rot
+2026-12-23T03:15Z	CR2	abktraining.ts	app	UG	„haftungsbeschränkt“ allein richtig	zählt nicht	ist nur ein Zusatz	cr2.test.ts, vorher rot
+2026-12-23T03:15Z	CR2	lernstanddatei.ts	app	Dateiname	UTC-Datum	Datum am Ort	nachts stand gestern da	cr2.test.ts, vorher rot

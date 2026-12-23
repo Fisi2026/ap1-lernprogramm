@@ -17,7 +17,7 @@
       `passtAP` mit `inklAP2` – das setzt keine Oberflaeche mehr, die Serie sah also nie AP2, auch nicht bei Teil
       „AP2“; und ein ganz gekonntes Gebiet wurde gewaehlt und die Serie blieb leer, obwohl die Kachel
       „5 Fragen“ versprach. Bei Teil AP1 ist die Menge auf dem Bestand gleich (gemessen: 0 Abweichungen).
-   * Ziehung: hoechstens ZWEI aus dem Fehler-Deck, dann frische (nicht in
+   * Ziehung: hoechstens ZWEI aus dem Fehler-Deck (bei mehr als 10 faelligen DREI), dann frische (nicht in
      `lastShown`), dann der Rest — zusammen FUENF, danach nach Typen gemischt.
 
    ⛔⛔ ABWEICHUNG VON DER ALTEN APP (Nutzer-Entscheid 17.09.2026, gemessen):

@@ -1,7 +1,7 @@
 /* ============================================================================
    N34 T6b (E50, E56, 26.09.2026): Das Abkuerzungslexikon
-   Uebernommen aus `referenz/abkuerzungen.js` (Z. 1-134) - Werte UND Kommentare wortgleich, per Skript
-   ausgeschnitten. Seit T6b ist DIESE Datei die Quelle (die Wurzel-Datei faellt mit T6c).
+   Uebernommen aus `referenz/abkuerzungen.js` (Z. 1-134) - per Skript ausgeschnitten,
+   seit KX1 (22.12.2026) berichtigt und um 80 Eintraege ergaenzt. Seit T6b ist DIESE Datei die Quelle (die Wurzel-Datei faellt mit T6c).
    ⛔ Diese Datei importiert nichts - Werkzeuge laden sie direkt (E49).
    ============================================================================ */
 

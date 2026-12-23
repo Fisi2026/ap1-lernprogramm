@@ -91,7 +91,10 @@ function woerter(s: string): string[] {
 function langformen(lang: string): string[][] {
   return lang.split(" · ").flatMap((t) => {
     const klammer = /\(([^)]*)\)/.exec(t);
-    return klammer ? [t, t.replace(/\([^)]*\)/, ""), klammer[1]!] : [t];
+    if (!klammer) return [t];
+    /* CR2: „(haftungsbeschränkt)“ ist nur ein Zusatz, keine eigene Langform. */
+    const ohne = t.replace(/\([^)]*\)/, "");
+    return /^[a-zäöüß]+$/.test(klammer[1]!) ? [t, ohne] : [t, ohne, klammer[1]!];
   }).map(woerter);
 }
 

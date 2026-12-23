@@ -3,7 +3,7 @@
 
    Vier Aufgaben, 100 Punkte, eine Zeit. ⛔ GERECHNET WIRD IN `kern/pruefung.ts` (seit N34 T4,
    26.09.2026, E55 – vorher in logik.js): `baueAP1Pruefung` zieht die Fragen, `aufgabeVon` ordnet
-   sie den vier Aufgaben zu, `gradeSim` bewertet, `simErgebnis` rechnet Punkte, Prozent und Note.
+   sie den vier Aufgaben zu, `teilPunkte` (`teilpunkte.ts`) bewertet, `simErgebnis` rechnet Punkte, Prozent und Note.
    Diese Datei reicht Pool, Faelle und Lernstand hinein und ordnet nur.
 
    ⛔⛔ DIESE REGELN STANDEN FRUEHER IN `app_seiten.js` UND `app_sim.js` — also in

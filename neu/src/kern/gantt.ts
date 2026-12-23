@@ -9,7 +9,7 @@
    ⚠️ VERBUCHT WIRD WIE AUF DEM GENERATOR-SCHIRM, mit einem Unterschied, der im
       Verhalten steckt: **richtig ist der Durchgang ab 80 % der Felder**, nicht
       erst bei allen. So macht es `sGantt` in app_pages2.js, und das ist auch
-      vernuenftig: 14 Zahlenfelder, ein Tippfehler soll nicht alles verwerfen.
+      vernuenftig: 10 Zahlenfelder, ein Tippfehler soll nicht alles verwerfen.
    ============================================================================ */
 import { genGantt } from "./generatoren.ts";
 import type { Lernstand } from "./stand";

@@ -2,8 +2,7 @@
    DIE ZUFALLSAUFGABEN
 
    `generatoren.ts` (seit N34 T5, vorher logik.js) baut sechs Arten (dazu seit K3 vier neue, `K3_ARTEN`) von Rechenaufgaben mit frischen Werten
-   (`GENERATOREN`). `check.sh` rechnet davon **27 Aufgaben mit 17429 Faellen**
-   deterministisch durch — die Rechnung ist also laengst belegt. Was fehlte, war
+   (`GENERATOREN`). Die Rechnung belegt `generatoren.gleichheit.test.ts`. Was fehlte, war
    nur: die neue Oberflaeche konnte sie nicht zeigen.
 
    ⛔ EINE ZUFALLSAUFGABE IST KEINE POOL-FRAGE:

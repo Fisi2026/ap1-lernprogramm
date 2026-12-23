@@ -93,7 +93,7 @@ describe("kursmd – Blöcke", () => {
   it("Zitat über mehrere Zeilen = ein Block", () => {
     const z = b.find((k) => k.art === "zitat");
     if (z?.art !== "zitat") throw new Error();
-    expect(z.zeilen).toHaveLength(2);
+    expect(z.zeilen).toHaveLength(1);   // seit CR2 verbunden, damit Fett ueber den Umbruch gehen darf
   });
 
   it("<br> und <strong> werden Umbruch / fett", () => {

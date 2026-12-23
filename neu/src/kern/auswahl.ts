@@ -6,8 +6,8 @@
 
      1. `uebenPasst`  — Pruefungsteil-Filter der UEBEN-Auswahl (AP1 / AP2 / beide).
         ⚠️ Seit dem Teilfilter-Audit (07.12.2026) richten sich ALLE Uebungswege nach `uebenPasst`
-           (Tagesserie, Markiert, faellige Fehler-Deck-Zahl); `passtAP` (`inklAP2`) ist nur noch
-           Gleichheits-Referenz. Die Simulation ist AP1-Format und nimmt fest `imTeil(f, "ap1")`
+           (Tagesserie, Markiert, faellige Fehler-Deck-Zahl); `passtAP` (`inklAP2`) gibt es nur noch
+           in `referenz/`. Die Simulation ist AP1-Format und nimmt fest `imTeil(f, "ap1")`
            (`pruefung.ts`). M09 ist ueberall ausgeschlossen.
      2. `themaGewaehlt` — ganze Gebiete ODER einzelne Feinthemen. Nichts gewaehlt
         heisst alles. Dazu der Schwerpunkt "Wirtschaft", der UND-verknuepft wirkt.
@@ -109,7 +109,7 @@ export function themaGewaehlt(stand: Lernstand, f: Frage): boolean {
 /** Die Stufe, auf der ein Thema gerade steht. Im Modus "manuell" uebersteuert
     der Lerner mit der globalen Stufe. */
 export function stufeFuer(stand: Lernstand, f: Frage): number {
-  if (stand.levelModus !== "auto") return stand.level;
+  if (stand.levelModus !== "auto") return Math.min(4, Math.max(1, stand.level));   // CR2: eine fremde Datei darf jede Zahl bringen
   return themaStufe(
     stand.themaLevel,
     themaKey(f.modul, f.thema),

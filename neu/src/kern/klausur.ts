@@ -196,8 +196,7 @@ export function zieheFuerKlausur(k: KlausurKontext): UebenZug {
   if (!zug.id) return { ergebnis: { art: "leer" }, serieVerbraucht, zug: null, frage: undefined };
   if (zug.deckNeu) {
     /* nur das Set (bzw. Thema) neu mischen, den Rest des Decks behalten (siehe Kopf) */
-    const behalten = Object.fromEntries(Object.entries(k.stand.seen).filter(([id]) => !deckIds.has(id)));
-    zug.seen = { ...behalten, ...zug.seen };
+    zug.seen = Object.fromEntries(Object.entries(k.stand.seen).filter(([id]) => !deckIds.has(id)));
   }
   const frage = k.nachId(zug.id);
   return {

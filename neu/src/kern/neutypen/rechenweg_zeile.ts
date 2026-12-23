@@ -154,6 +154,12 @@ function umgerechnet(links: string, rechts: string): boolean {
   return a !== undefined && b !== undefined && !gleicheEinheit(a, b) && !(euro(a) && euro(b));
 }
 
+/** CR2: „2 / 98 = 2,04 %“ – das Prozentzeichen hinter der rechten Zahl (`rest`) steht fuer die Division durch 100. */
+function alsProzent(links: number | null, rechts: number | null, rest: string): number | null {
+  if (links === null || rechts === null || !/^\s*%/.test(rest)) return links;
+  return Math.abs(links * 100 - rechts) <= 0.01 ? links * 100 : links;
+}
+
 /** Die Gleichungen einer Kettenliste; rechts vom letzten „=“ jeder Kette steht deren erste Zahl. */
 function paareAus(liste: readonly string[][], namen: ReadonlyMap<string, number>): Paar[] {
   const paare: Paar[] = [];
@@ -161,7 +167,7 @@ function paareAus(liste: readonly string[][], namen: ReadonlyMap<string, number>
     for (let k = 0; k + 1 < t.length; k++) {
       const m = k + 2 === t.length ? ZAHL.exec(t[k + 1]!) : null;
       const rechts = k + 2 === t.length ? (m ? zahl(m[0]) : null) : termWert(t[k + 1]!, namen);
-      const links = termWert(t[k]!, namen);
+      const links = alsProzent(termWert(t[k]!, namen), rechts, m ? t[k + 1]!.slice(m.index + m[0].length) : "");
       paare.push({ links: links !== rechts && umgerechnet(t[k]!, t[k + 1]!) ? null : links, rechts: rechts !== null && Number.isFinite(rechts) ? rechts : null, text: t[k]! });
     }
   }

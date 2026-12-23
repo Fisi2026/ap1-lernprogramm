@@ -72,7 +72,7 @@ describe("Abschnitte", () => {
   it("Zeile: Kennung, Thema, 'Streak / Grenze', wann wieder; faellig rot, spaeter gedaempft", () => {
     legeDeck({
       [F1!.id]: { streak: 1, due: Date.now() - TAG },
-      [F3!.id]: { streak: 2, due: Date.now() + 2.5 * TAG },
+      [F3!.id]: { streak: 2, due: Date.now() + 3 * TAG },
     });
     render(<Buehne />);
     const faellig = within(abschnitt("Jetzt fällig")).getAllByRole("listitem")[0]!;

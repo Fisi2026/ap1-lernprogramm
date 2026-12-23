@@ -9,6 +9,7 @@
 import { migriere, pruefe, STAND_VERSION } from "./stand";
 import type { Lernstand } from "./stand";
 import { istObjekt } from "./pruefe.ts";
+import { dayKey } from "./lernen.ts";
 
 export const DATEI_FORMAT = "fisi-ap1-lernstand";
 const DATEI_FASSUNG = 1;
@@ -16,7 +17,7 @@ const DATEI_FASSUNG = 1;
 export const DATEI_GRENZE = 5_000_000;
 
 export function dateiname(jetzt: number): string {
-  return `ap1-lernstand-${new Date(jetzt).toISOString().slice(0, 10)}.json`;
+  return `ap1-lernstand-${dayKey(jetzt)}.json`;
 }
 
 export function alsDatei(stand: Lernstand, jetzt: number, appVersion: string): string {

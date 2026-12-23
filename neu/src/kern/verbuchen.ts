@@ -66,7 +66,7 @@ export interface VerbuchOptionen {
   /** Wie in der alten App: manche Wege buchen bewusst NICHT ins Fehler-Deck. */
   keinFehlerDeck?: boolean;
   /** E3 (08.12.2026, PLAN_E3 §5): die Deck-Karte, fuer die diese Frage als Gegenstueck gezogen wurde
-      (`Zug.fuer`). Nur Üben gibt das weiter; alle anderen Wege buchen wie bisher. */
+      (`Zug.fuer`). Üben und die Übungsrunden (`Rundenlauf.tsx`) geben das weiter; alle anderen Wege buchen wie bisher. */
   deckFuer?: string | undefined;
   /** E3: schlaegt eine Pool-Frage nach (Wissenspunkt und Typ des Originals, `daten/laden.ts` `frageMitId`).
       Fehlt es, bucht das Deck wie vor E3 – der Kern bleibt ohne Pool rechenbar. Seit WP V5 (10.12.2026) geben es

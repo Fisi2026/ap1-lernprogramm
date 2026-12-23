@@ -13,38 +13,7 @@ import type { Abkuerzung, Begriff } from "./glossar";
 import { abschnitte } from "./kursmd.ts";
 import type { Kurzseite } from "./kurzseiten.ts";
 import { sektionen } from "./spickzettel.ts";
-
-const UMLAUT: Readonly<Record<string, string>> = { ä: "ae", ö: "oe", ü: "ue", ß: "ss" };
-const STRICH = /[-\u2010-\u2013]/;
-/** „C#“ und „C++“ blieben sonst als „c“ uebrig. */
-const ZEICHEN: Readonly<Record<string, string>> = { "#": "sharp", "+": "plus" };
-
-/** Was fuer das Zeichen an Stelle `i` in die Vergleichsform kommt; `raus` ist der bisherige Text. */
-function ersatz(text: string, i: number, strich: "" | " ", raus: string): string {
-  const z = text[i]!.toLowerCase();
-  if (z === "\u00ad") return "";   // weiches Trennzeichen
-  if (STRICH.test(z)) return strich;
-  const zeichen = ZEICHEN[z];
-  if (zeichen && !raus.endsWith(" ") && /[a-z+]/i.test(text[i - 1] ?? "")) return zeichen;
-  const umlaut = UMLAUT[z];
-  if (umlaut !== undefined || /[a-z0-9]/.test(z)) return umlaut ?? z;
-  return z.normalize("NFD").replace(/[^\p{L}\p{N}]/gu, "") || " ";
-}
-
-/** Vergleichsform: Kleinbuchstaben und Ziffern, alles andere ein einzelnes Leerzeichen, je eines aussen.
-    `strich` ersetzt Bindestriche. In `karte` steht je Zeichen die Stelle im Original. */
-function falte(text: string, strich: "" | " ", karte?: number[]): string {
-  let raus = " ";
-  karte?.push(0);
-  for (let i = 0; i < text.length; i++) {
-    const neu = ersatz(text, i, strich, raus);
-    if (neu === "" || (neu === " " && raus.endsWith(" "))) continue;
-    raus += neu;
-    if (karte) for (let k = 0; k < neu.length; k++) karte.push(i);
-  }
-  if (!raus.endsWith(" ")) { raus += " "; karte?.push(text.length); }
-  return raus;
-}
+import { falte } from "./suchform.ts";
 
 /** Beide Lesarten eines Bindestrichs: zusammen („wlan“) und getrennt („w lan“). */
 interface Form { eng: string; weit: string }

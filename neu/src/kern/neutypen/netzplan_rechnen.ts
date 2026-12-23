@@ -87,15 +87,17 @@ export const fragtPfad = (frage: NeuFrage): boolean => istObjekt(frage.abfrage) 
 export const fragtDauer = (frage: NeuFrage): boolean => istObjekt(frage.abfrage) && frage.abfrage.projektdauer === true;
 
 /** Die Eingabe als Zahl – `null`, wenn leer oder keine saubere Zahl. */
-function zahlAus(x: unknown): number | null {
+function zahlAus(x: unknown, einheit = ""): number | null {
   if (istZahl(x)) return Number.isFinite(x) ? x : null;
   if (!istText(x) || x.trim() === "") return null;
-  return saubereZahl(x);
+  return saubereZahl(x, einheit);
 }
+/** „(Dauer in Tagen)“ im Fragetext: Die Projektdauer darf diese Einheit tragen, eine andere bleibt falsch. */
+export const dauerEinheit = (frage: NeuFrage): string => /Dauer in (Stunden|Tagen|Wochen)/.exec(String(frage.frage ?? ""))?.[1] ?? "";
 
 /** Die Eingaben des Lerners: `werte = { felder: { [id]: { [feld]: Text|Zahl } }, kritischerPfad: id[], projektdauer }`. */
 export interface Lerner { feld(id: string, f: NetzFeld): number | null; pfad: string[] | null; dauer: number | null }
-export function lerner(werte: unknown): Lerner {
+export function lerner(werte: unknown, einheit = ""): Lerner {
   const w = istObjekt(werte) ? werte : {};
   const felder = istObjekt(w.felder) ? w.felder : {};
   const pfad = Array.isArray(w.kritischerPfad) ? w.kritischerPfad.filter(istText) : [];
@@ -105,7 +107,7 @@ export function lerner(werte: unknown): Lerner {
       return istObjekt(k) && Object.hasOwn(k, f) ? zahlAus(k[f]) : null;
     },
     pfad: pfad.length > 0 ? pfad : null,
-    dauer: zahlAus(w.projektdauer),
+    dauer: zahlAus(w.projektdauer, einheit),
   };
 }
 

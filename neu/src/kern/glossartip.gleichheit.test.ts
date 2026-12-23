@@ -17,7 +17,9 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { FRAGEN } from "@/daten/laden";
 import { leererStand } from "./stand";
-import { tipTreffer } from "./glossartip";
+import { leakText, tipTreffer } from "./glossartip";
+import { verraetLoesung } from "./tipverrat";
+import { GLOSSAR_TIPS } from "./tabellen/glossar";
 import { altQuelle } from "../testhilfe/altquelle";
 
 const hier = path.dirname(fileURLToPath(import.meta.url));
@@ -68,14 +70,21 @@ describe("Die alte App ist wirklich geladen", () => {
 
 describe("Dieselbe Auswahl an allen 1131 Fragen", () => {
   it("Begriffe und Reihenfolge stimmen überein", () => {
-    let gleich = 0;
+    let gleich = 0, abweichend = 0;
     for (const f of FRAGEN) {
       const alt = alteTerme(AN, f);
       const neu = tipTreffer(f, true).map((t) => t.term);
-      expect(neu, f.id).toEqual(alt);
-      if (alt.length) gleich++;
+      /* CR2 (23.12.2026), bewusste Abweichung: Nennt die Erklaerung die Loesung oder steht der Begriff in einer Luecke oder einem Paar,
+         faellt der Tooltip weg; ein anderer Begriff darf nachruecken. Alles Uebrige bleibt gleich. */
+      const weg = alt.filter((t) => !neu.includes(t));
+      for (const t of weg) expect(verraetLoesung(f, GLOSSAR_TIPS[t]!) || leakText(f).includes(t.toLowerCase()), `${f.id} ${t}`).toBe(true);
+      if (weg.length === 0) expect(neu, f.id).toEqual(alt);
+      else abweichend++;
+      if (alt.length && weg.length === 0) gleich++;
     }
     expect(gleich).toBeGreaterThan(50);
+    expect(abweichend, "so viele Fragen verlieren einen Tooltip").toBeLessThan(120);
+    expect(abweichend).toBeGreaterThan(10);
   });
   it("ohne die Einstellung wählt keine von beiden etwas", () => {
     for (const f of FRAGEN.slice(0, 100)) {

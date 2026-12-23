@@ -799,3 +799,24 @@ describe("Veraltete Antworten der Sperre nach Neustart (StrictMode) – von Hand
     expect(await c.fremderLauf()).toBeNull();
   });
 });
+
+describe("Stand aus einer neueren App (CR2, 23.12.2026)", () => {
+  const neuer = (rev: number) => JSON.stringify({ ...leererStand(), version: 999, rev, neuesFeld: rev });
+  it("der Zuschauer legt keine Sicherungen an", async () => {
+    /* Der aktive Tab hoert hier nicht zu: sonst sicherte er denselben Rohtext zuerst und der Test bewiese nichts. */
+    const w = welt(); const a = w.tab({ aufFremdes: () => () => undefined }); const b = w.tab();
+    a.starte(); await flush(); b.starte(); await flush();
+    for (let i = 1; i <= 5; i++) { w.fremd(neuer(50 + i)); await flush(); }
+    expect(b.zustand().rolle).toBe("zuschauer");
+    expect(w.schreibe.filter((s) => s.tab === 2)).toEqual([]);
+  });
+  it("laesst sich der uebernommene Stand nicht sichern, wird er nicht ueberschrieben", async () => {
+    const w = welt(); const a = w.tab({}, false);
+    a.aendere(setze(20));
+    w.sperreSchluessel([DEFEKT_SCHLUESSEL]);
+    w.fremd(neuer(50)); await flush();
+    a.aendere(setze(33));
+    expect(platte(w).neuesFeld).toBe(50);
+    expect(a.zustand().speicherFehler).toBe(true);
+  });
+});

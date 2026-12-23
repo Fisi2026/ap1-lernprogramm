@@ -56,7 +56,7 @@ interface DeckEintrag {
   seit?: number;
 }
 /** Ein Durchgang der Pruefungssimulation. Geschrieben wird er vollstaendig (`verbucheSimulation`:
-    datum, prozent, note, punkte, gesamt, zeitSek); GERECHNET wird nur mit `prozent` – der Rest wird
+    datum, prozent, note, punkte, gesamt, zeitSek); GERECHNET wird mit `prozent` und `datum` (Lernplan) – der Rest wird
     nur angezeigt und bleibt deshalb ungeprueft (`unknown`), statt einen Durchgang wegen einer
     Anzeigezeile zu verwerfen. */
 interface SimEintrag {
@@ -197,7 +197,7 @@ function passt(art: Art, v: unknown): boolean {
 }
 
 /* --------------------------------------------------------------- Inhalt */
-/* Seit dem Nutzer-Entscheid E62 (27.09.2026) prueft `pruefe` bei zwoelf Feldern auch den INHALT: jeder
+/* Seit dem Nutzer-Entscheid E62 (27.09.2026) prueft `pruefe` bei den Feldern in `INHALT` auch den INHALT: jeder
    Eintrag einer Liste bzw. jeder Wert eines Objekts muss die Form haben, in der die App ihn SCHREIBT
    (gemessen an allen Schreibstellen: verbuchen, merkeGezeigt, verbucheZufall/-Gantt/-Netzplan,
    verbucheSimulation, fdOnWrong/fdOnCorrect, adaptivBuchen, Ueben/Simulation).
@@ -457,10 +457,13 @@ function umstellHinweise(s: { uebenAP?: unknown; pruefungsdatum?: unknown }): st
 }
 
 /** Liest den Lernstand. Wirft nie. ⛔ Liest `ap1v2_state` nicht (E17). */
-export function lade(
-  speicher: Storage | undefined = sichererSpeicher(),
-  jetzt: number = Date.now(),
-): Ladeergebnis {
+export function lade(speicher: Storage | undefined = sichererSpeicher(), jetzt: number = Date.now()): Ladeergebnis {
+  return ladeMit(speicher, jetzt, sichere);
+}
+/** Nur ansehen, ohne Sicherung anzulegen (Zuschauer-Tab, `lernstandort.ts`); `schreibenErlaubt` ist bei Verlust false. */
+export const seheNach = (speicher: Storage | undefined, jetzt: number): Ladeergebnis => ladeMit(speicher, jetzt, () => false);
+
+function ladeMit(speicher: Storage | undefined, jetzt: number, sicherung: typeof sichere): Ladeergebnis {
   if (!speicher) return ergebnis(leererStand(), "unlesbar", { schreibenErlaubt: false });
   let roh: string | null;
   try {
@@ -477,7 +480,7 @@ export function lade(
     gelesen = undefined;
   }
   if (!istObjekt(gelesen)) {
-    const ok = sichere(speicher, roh, "unlesbar", jetzt);
+    const ok = sicherung(speicher, roh, "unlesbar", jetzt);
     return ergebnis(leererStand(), "unlesbar", { gesichert: ok, schreibenErlaubt: ok });
   }
 
@@ -502,7 +505,7 @@ export function lade(
   const p = pruefe(quelle);
   reparaturen.push(...p.reparaturen);
   if (reparaturen.length === 0) return ergebnis(p.stand, "gelesen", { gewandert, umgestellt });
-  const ok = sichere(speicher, roh, "repariert", jetzt);
+  const ok = sicherung(speicher, roh, "repariert", jetzt);
   return ergebnis(p.stand, "gelesen", { reparaturen, gewandert, umgestellt, gesichert: ok, schreibenErlaubt: ok });
 }
 

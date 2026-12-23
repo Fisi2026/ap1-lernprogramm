@@ -11,7 +11,7 @@
       FB-R2a-Korrektur wurden ueber Wochen an echten Antworten gemessen. Deshalb gilt
       hier: **nichts verbessern, nichts aufraeumen, nichts vereinfachen.** Die
       Gleichheit mit dem Original wird von `freitext.gleichheit.test.ts` erzwungen —
-      ueber alle 123 Freitext-Fragen und beide Messgleise aus tools/mess_freitext.js.
+      ueber alle Freitext-Fragen und beide Messgleise aus tools/mess_freitext.js.
 
    ⚠️ `normText` HIER IST NICHT `L.normText`. Diese Fassung schreibt Umlaute aus
       (ae/oe/ue/ss), die in logik.js behaelt sie. Gleicher Name, anderes Verhalten —

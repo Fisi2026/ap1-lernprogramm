@@ -36,8 +36,9 @@ export type KBlock =
 
 /* ---- Inline --------------------------------------------------------------- */
 
-/* Code-Spans zuerst (darin steht `<br>` o. ae. als Text), dann Link, <br>, <strong>. */
-const INLINE = /(`[^`]+`)|\[([^\]]+)\]\(([^)\s]*)\)|<br\s*\/?>|<strong>(.*?)<\/strong>/g;
+/* Code-Spans zuerst (darin steht `<br>` o. ae. als Text), dann Link, <br>, <strong>, <em>, zuletzt **fett** – das darf Code und
+   Links enthalten (CR2, 23.12.2026: „**`/64` ist …**“ zeigte Sternchen). */
+const INLINE = /(`[^`]+`)|\[([^\]]+)\]\(([^)\s]*)\)|<br\s*\/?>|<strong>(.*?)<\/strong>|<em>(.*?)<\/em>|\*\*((?:[^*`]|`[^`]+`|\*[^*]+\*)+)\*\*/g;
 
 /** Aus dem Anker `#31-marktgaengig` den Abschnitt "3.1"; sonst null. */
 export function ankerAbschnitt(href: string): string | null {
@@ -48,8 +49,7 @@ export function ankerAbschnitt(href: string): string | null {
 export function fliess(zeile: string): Fliess[] {
   const raus: Fliess[] = [];
   let pos = 0;
-  INLINE.lastIndex = 0;
-  for (let m = INLINE.exec(zeile); m; m = INLINE.exec(zeile)) {
+  for (const m of zeile.matchAll(INLINE)) {
     if (m.index > pos) raus.push(...teile(zeile.slice(pos, m.index)));
     pos = m.index + m[0].length;
     if (m[1] !== undefined) raus.push({ art: "code", text: m[1].slice(1, -1) });
@@ -59,6 +59,8 @@ export function fliess(zeile: string): Fliess[] {
       if (href.startsWith("#")) raus.push({ art: "link", text: m[2], href, abschnitt: ankerAbschnitt(href) });
       else raus.push({ art: "text", text: m[2] });
     } else if (m[4] !== undefined) raus.push({ art: "fett", text: m[4] });
+    else if (m[5] !== undefined) raus.push({ art: "kursiv", text: m[5] });
+    else if (m[6] !== undefined) raus.push(...fliess(m[6]).map((t): Fliess => (t.art === "link" || t.art === "umbruch" ? t : { art: "fett", text: t.text })));
     else raus.push({ art: "umbruch" });
   }
   if (pos < zeile.length) raus.push(...teile(zeile.slice(pos)));
@@ -139,7 +141,7 @@ function leseUeberschrift(zeilen: readonly string[], i: number): Lauf {
 function leseZitat(zeilen: readonly string[], i: number): Lauf {
   if (!/^>/.test(zeilen[i]!)) return null;
   const l = folge(zeilen, i, /^>/);
-  return { block: { art: "zitat", zeilen: l.map((x) => fliess(x.replace(/^>\s?/, ""))) }, weiter: i + l.length };
+  return { block: { art: "zitat", zeilen: [fliess(l.map((x) => x.replace(/^>\s?/, "")).join(" "))] }, weiter: i + l.length };
 }
 
 function leseTabelle(zeilen: readonly string[], i: number): Lauf {
@@ -159,7 +161,7 @@ function leseListe(zeilen: readonly string[], start0: number): Lauf {
   if (!istPunkt && !NUMMER.test(z)) return null;
   const muster = istPunkt ? PUNKT : NUMMER;
   const wurzel = einzug(z);
-  const punkte: Punkt[] = [];
+  const punkte: { ebene: number; text: string }[] = [];   // erst sammeln: Fett darf ueber die Zeile gehen (CR2)
   const start = istPunkt ? 1 : Number(/^\s*(\d+)\./.exec(z)![1]);
   let i = start0;
   while (i < zeilen.length) {
@@ -171,18 +173,17 @@ function leseListe(zeilen: readonly string[], start0: number): Lauf {
     }
     if (PUNKT.test(x) || NUMMER.test(x)) {
       const e = Math.max(0, Math.round((einzug(x) - wurzel) / 2));
-      punkte.push({ ebene: e, teile: fliess(x.replace(/^\s*(?:[-*]|\d+\.)\s+/, "")) });
+      punkte.push({ ebene: e, text: x.replace(/^\s*(?:[-*]|\d+\.)\s+/, "") });
       i++; continue;
     }
     // eingerueckte Fortsetzungszeile gehoert zum letzten Punkt
     if (/^\s+\S/.test(x) && punkte.length) {
-      const letzter = punkte[punkte.length - 1]!;
-      letzter.teile = [...letzter.teile, { art: "text", text: " " }, ...fliess(x.trim())];
+      punkte[punkte.length - 1]!.text += " " + x.trim();
       i++; continue;
     }
     break;
   }
-  return { block: { art: "liste", geordnet: !istPunkt, start, punkte }, weiter: i };
+  return { block: { art: "liste", geordnet: !istPunkt, start, punkte: punkte.map((p) => ({ ebene: p.ebene, teile: fliess(p.text) })) }, weiter: i };
 }
 
 /* Absatz: aufeinanderfolgende Textzeilen, die kein anderer Block eroeffnet.
@@ -190,12 +191,8 @@ function leseListe(zeilen: readonly string[], start0: number): Lauf {
 function leseAbsatz(zeilen: readonly string[], i: number): Lauf {
   let j = i + 1;
   while (j < zeilen.length && !ABSATZ_STOPP.test(zeilen[j]!)) j++;
-  const teileAbsatz: Fliess[] = [];
-  zeilen.slice(i, j).forEach((x, k) => {
-    if (k > 0 && !/^\s*<br/.test(x)) teileAbsatz.push({ art: "text", text: " " });
-    teileAbsatz.push(...fliess(x.trim()));
-  });
-  return { block: { art: "absatz", teile: teileAbsatz }, weiter: j };
+  const text = zeilen.slice(i, j).map((x) => x.trim()).join(" ").replace(/ (?=<br)/g, "");
+  return { block: { art: "absatz", teile: fliess(text) }, weiter: j };
 }
 
 /** Reihenfolge wie im Original: Trenner, Code, Details, Ueberschrift, Zitat, Liste, Tabelle, sonst Absatz. */

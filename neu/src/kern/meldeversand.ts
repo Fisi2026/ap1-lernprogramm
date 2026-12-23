@@ -35,9 +35,11 @@ interface Ergebnis { datum: number; stand: "gesendet" | "abgewiesen" }
 
 /* N38 Q1: liefert `unknown` – vorher `JSON.parse(roh) as T`, die Form war nur behauptet.
    Jeder Leser prueft selbst, was er braucht (`undefined` = nichts oder unlesbar). */
+/* CR2 (23.12.2026): Was der volle Speicher nicht nimmt, bleibt bis zum Schliessen des Tabs hier – die Meldung geht trotzdem hinaus. */
+const ungespeichert = new WeakMap<Ablage, Map<string, string>>();
 function lies(ablage: Ablage, k: string): unknown {
   try {
-    const roh = ablage.getItem(k);
+    const roh = ungespeichert.get(ablage)?.get(k) ?? ablage.getItem(k);
     return roh ? JSON.parse(roh) : undefined;
   } catch { return undefined; }
 }
@@ -48,7 +50,10 @@ function ergebnisse(ablage: Ablage): Record<string, unknown> {
   return istObjekt(e) ? e : {};
 }
 function schreib(ablage: Ablage, k: string, wert: unknown): void {
-  try { ablage.setItem(k, JSON.stringify(wert)); } catch { /* Speicher voll: Meldung bleibt lokal */ }
+  const text = JSON.stringify(wert);
+  const hier = ungespeichert.get(ablage) ?? new Map<string, string>();
+  try { ablage.setItem(k, text); hier.delete(k); } catch { hier.set(k, text); }
+  ungespeichert.set(ablage, hier);
 }
 
 /** Zufällige Kennung dieses Geräts – nur für die Mengenbremse des Servers. */
@@ -83,13 +88,26 @@ export function versandstand(ablage: Ablage, frageId: string, datum: number): Ve
 
 export type Sende = (url: string, init: RequestInit) => Promise<Response>;
 
-/** Schickt alles Ausstehende. Liefert, wie viele angekommen sind. */
-export async function sendeAusstehende(ablage: Ablage, sende: Sende, version: string): Promise<number> {
+const laufend = new WeakMap<Ablage, Promise<number>>();
+
+/** Schickt alles Ausstehende. Liefert, wie viele angekommen sind. Laeuft schon ein Versand (App-Start, `online`, Klick),
+    haengt sich der Aufruf daran: sonst ginge dieselbe Meldung zweimal hinaus (CR2). Zwei Tabs koennen das weiterhin. */
+export function sendeAusstehende(ablage: Ablage, sende: Sende, version: string): Promise<number> {
+  const da = laufend.get(ablage);
+  if (da) return da;
   /* ⚠️ Ohne Ausstehendes kein Netz und keine Gerätekennung – der App-Start ruft das bei jedem Laden. */
-  if (schlange(ablage).length === 0) return 0;
+  if (schlange(ablage).length === 0) return Promise.resolve(0);
+  const lauf = versende(ablage, sende, version).finally(() => { laufend.delete(ablage); });
+  laufend.set(ablage, lauf);
+  return lauf;
+}
+
+async function versende(ablage: Ablage, sende: Sende, version: string): Promise<number> {
   const geraet = geraetKennung(ablage);
   let angekommen = 0;
-  for (const m of schlange(ablage)) {
+  /* Vor jedem Senden neu nachsehen: Zurueckgenommenes faellt weg, Neues kommt noch mit. */
+  for (let m = schlange(ablage)[0]; m; m = schlange(ablage)[0]) {
+    const { frageId, datum } = m;
     let status: number;
     try {
       // oxlint-disable-next-line eslint/no-await-in-loop -- der Reihe nach: beim ersten Netzfehler bleibt der Rest liegen, und die Mengenbremse des Servers zaehlt je Anfrage
@@ -104,9 +122,10 @@ export async function sendeAusstehende(ablage: Ablage, sende: Sende, version: st
     }
     if (status === 201 || status === 400) {
       const stand: Ergebnis["stand"] = status === 201 ? "gesendet" : "abgewiesen";
-      schreib(ablage, S_ERGEBNIS, { ...ergebnisse(ablage), [m.frageId]: { datum: m.datum, stand } });
-      schreib(ablage, S_SCHLANGE, schlange(ablage).filter((x) => !(x.frageId === m.frageId && x.datum === m.datum)));
+      schreib(ablage, S_ERGEBNIS, { ...ergebnisse(ablage), [frageId]: { datum, stand } });
+      schreib(ablage, S_SCHLANGE, schlange(ablage).filter((x) => !(x.frageId === frageId && x.datum === datum)));
       if (status === 201) angekommen++;
+      if (schlange(ablage).some((x) => x.frageId === frageId && x.datum === datum)) return angekommen;   // bliebe sonst ohne Ende
     } else {
       return angekommen;            // 429/5xx/404: später erneut
     }

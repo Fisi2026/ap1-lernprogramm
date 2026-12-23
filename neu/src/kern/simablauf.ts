@@ -6,11 +6,11 @@
    getestet in `simablauf.test.ts`. Der Schirm zeichnet und haelt nur noch die Uhr (setInterval).
 
    ⛔ WORTGLEICH UEBERNOMMEN: Regeln und Zahlen wie vorher im Schirm (Fragenzahl 12..80, Vorgabe 40,
-      Mindestens 8 Fragen, Dauer aus `simDauerMin` oder aus den Richtwerten).
+      Mindestens 8 Fragen, Dauer aus `simDauerMin` oder anteilig zu 90 Minuten fuer 40 Fragen).
    ⚠️ DIE UHR LAEUFT NACH DER WANDUHR (`jetzt - startTs`), nicht nach gezaehlten Ticks: ein gedrosselter
       Hintergrund-Tab wuerde die Pruefungszeit sonst verlaengern (app_sim.js R3). Deshalb nimmt `tick`
       die Zeit als Wert entgegen, statt einen Zaehler hochzuzaehlen.
-   ⚠️ Der Lauf lebt NUR im Schirm; was bleiben soll (Anzahl, Gedaechtnis, Historie, Fehler-Deck), bucht
+   ⚠️ Der Lauf lebt im Schirm, dazu eine Kopie im `sessionStorage` fuer das Neuladen (`simmerker.ts`); was bleiben soll (Anzahl, Gedaechtnis, Historie, Fehler-Deck), bucht
       der Schirm AUSSERHALB des Reducers in den Lernstand.
    ============================================================================ */
 import type { Frage, SimKarte } from "@/daten/typen";
@@ -22,7 +22,7 @@ import { leseAntwort } from "./neutypen/vertrag.ts";
 import { istObjekt } from "./pruefe.ts";
 import { unerreichbar } from "./da.ts";
 
-/** Der laufende Versuch — bewusst nur im Schirm, nicht im Lernstand. */
+/** Der laufende Versuch — bewusst nicht im Lernstand. */
 export interface Lauf {
   fragen: SimKarte[];
   antworten: Record<number, unknown>;
