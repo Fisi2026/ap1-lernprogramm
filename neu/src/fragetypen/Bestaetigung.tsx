@@ -68,7 +68,7 @@ export function Bestaetigung({ urteile, texte, maximum, antwort, aufAntwort, auf
   );
 }
 
-/** Die Bestaetigung eines Fragetyps aus dem Register: Urteile und Hoechstpunktzahl rechnet sein Bewerter. */
+/** Die Bestaetigung der Typen aus `kern/neutypen/` („neu“ wie in `neuUrteile`): Urteile und Hoechstpunktzahl rechnet sein Bewerter. */
 export function NeuBestaetigung({ frage, antwort, aufAntwort, aufgegeben, nurAnzeige, texte }:
   Pick<EingabeProps, "antwort" | "aufAntwort" | "aufgegeben" | "nurAnzeige"> & { frage: NeuFrage; texte: ReadonlyMap<string, ElementText> }) {
   return (
