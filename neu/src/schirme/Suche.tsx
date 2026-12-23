@@ -107,14 +107,23 @@ function Gruppe({ name, zuerst, liste, ...rest }: {
   );
 }
 
-/** Alle Eintraege in Vergleichsform – einmal je Betreten. */
+const baueFest = () => ({
+  fuer: FRAGEN,
+  kurs: bereite(kursEintraege(KURS)), kurz: bereite(kurzEintraege(KURZSEITEN)), spickzettel: bereite(spickzettelEintraege()), frage: bereite(fragenEintraege(FRAGEN)),
+});
+/** A7: einmal je Sitzung – wer einen Treffer oeffnet und zurueckkommt, wartet nicht noch einmal. */
+let fest: ReturnType<typeof baueFest> | null = null;
+function festerBestand() {
+  if (fest?.fuer !== FRAGEN) fest = baueFest();
+  return fest;
+}
+
+/** Alle Eintraege in Vergleichsform. */
 function useBestand(stand: Lernstand) {
   const frei = abkuerzungenFrei(stand);
-  const fest = useMemo(() => ({
-    kurs: bereite(kursEintraege(KURS)), kurz: bereite(kurzEintraege(KURZSEITEN)), spickzettel: bereite(spickzettelEintraege()), frage: bereite(fragenEintraege(FRAGEN)),
-  }), []);
+  const rest = useMemo(() => festerBestand(), []);
   const glossar = useMemo(() => bereite(glossarEintraege(begriffe(FRAGEN), frei ? abkuerzungen() : [])), [frei]);
-  const bestand = useMemo(() => ({ ...fest, glossar }), [fest, glossar]);
+  const bestand = useMemo(() => ({ ...rest, glossar }), [rest, glossar]);
   return { frei, bestand };
 }
 

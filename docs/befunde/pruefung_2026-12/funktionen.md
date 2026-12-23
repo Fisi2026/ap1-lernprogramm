@@ -82,3 +82,9 @@ Alle sieben kommen ohne Netz, laufende Kosten und neue Pakete aus; die Daten ble
 - Q2 Sichere Irrtümer werden eher berichtigt: https://pmc.ncbi.nlm.nih.gov/articles/PMC3079415
 - Q3 Der Vorteil hält eine Woche, aber sichere Irrtümer kehren zurück: https://pubmed.ncbi.nlm.nih.gov/21989771/
 - Q4 Planen in Online-Kursen, vier Versuche, vorläufige Arbeit: https://rem.rc.iseg.ulisboa.pt/lese/5e3/files/Papers/planning-prompts_Rzepka.pdf
+
+## Fragen schneller da: lange Erklärungen getrennt laden (A7, 23.12.2026)
+- **Was:** Die langen Erklärungen in eine zweite Datei legen, die direkt nach den Fragen lädt. Offline liegt weiter alles auf dem Gerät.
+- **Messwert:** Sie machen 305 von 1.039 KB gepackt aus. Gerechnet wären die Fragen beim ersten Besuch bei langsamem 4G etwa 1,5 s und bei schwachem 3G etwa 6 s früher da. Spätere Besuche ändern sich nicht.
+- **Aufwand:** mittel. Bis die zweite Datei da ist, muss die Rückseite „Erklärung lädt …“ zeigen; Aufgaben mit gewürfelten Werten behalten ihre Erklärung in der ersten Datei.
+- **Warum nicht gebaut:** Der Pool liegt bewusst in einem Stück (E31, `vite.config.ts`), und kurz vor der Zweitprüfung lohnt das Risiko nicht. **Empfehlung:** nach dem Livegang, falls der erste Start am Handy stört.

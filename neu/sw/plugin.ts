@@ -93,6 +93,8 @@ export function sicherheitsKoepfe(): string {
     "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()",
     "  Cross-Origin-Opener-Policy: same-origin",
     "  Content-Security-Policy: " + CSP,
+    /* ⛔ A7 (23.12.2026): KEIN langes Cache-Control fuer /assets/*. Der Kopf gilt auch fuer 404 (mit `wrangler dev` gemessen): Fehlt
+       eine Datei nur waehrend eines Deploys, bliebe sie im Browser ein Jahr lang „nicht gefunden“. */
     /* N46-10 (A75, 04.12.2026): Zeichensatz auch im Kopf, nicht nur per <meta> (ASVS 4.1.1). */
     "/",
     "  Content-Type: text/html; charset=utf-8",

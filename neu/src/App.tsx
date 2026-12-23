@@ -37,7 +37,7 @@ import { Updatehinweis } from "@/huelle/Updatehinweis";
 import { Umstellungshinweis } from "@/huelle/Umstellungshinweis";
 import { Bereichsgrenze } from "@/huelle/Bereichsgrenze";
 import { PoolWartet, SchirmLaedt } from "@/huelle/Ladehuelle";
-import { usePoolStatus } from "@/huelle/usePool";
+import { usePoolNachschub, usePoolStatus } from "@/huelle/usePool";
 import { useRoute } from "@/huelle/useRoute";
 import { useSerienLauf } from "@/huelle/useSerienLauf";
 import { FRAGEN, frageMitId, nochmalPool } from "@/daten/laden";
@@ -209,6 +209,7 @@ export default function App() {
   const { uebenLaeuft, geheZu, starteUeben, zumEinstieg } = useUebenLauf(route, lernstand, geheZuRoute);
 
   useMeldeNachschub();
+  usePoolNachschub();
   useTageswechsel();
   /* Teilfilter-Audit 07.12.2026: die faellige Zahl im Kopf zaehlt, was Ueben ziehen kann – erst mit Pool. */
   const k = kennzahlen(lernstand.stand, undefined, poolDa ? frageMitId : null);

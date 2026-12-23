@@ -15,7 +15,7 @@ const HERKUNFT = "https://ap1.example"
 
 /* NP1: der Cache heisst nach Version UND Stempel der Dateiliste */
 const CACHE_T = cacheName("9.9.9", stempelFuer(["index.html", "assets/index-A.js", "assets/pooldaten-B.js", "sw.js"]))
-function sandbox(keys: string[] = []) {
+function sandbox(keys: string[] = [], vorhanden: Record<string, string[]> = {}, netz: (d: string) => Promise<void> = async () => undefined) {
   const h: Record<string, (e: unknown) => void> = {}
   const self = {
     location: { origin: HERKUNFT },
@@ -23,12 +23,13 @@ function sandbox(keys: string[] = []) {
     skipWaiting: vi.fn(),
     clients: { claim: vi.fn(async () => undefined), matchAll: vi.fn(async () => [{}]) },
   }
-  const cache = { addAll: vi.fn(async () => undefined) }
+  const cache = { add: vi.fn(netz), put: vi.fn(async () => undefined) }
   const caches = {
     open: vi.fn(async () => cache),
     keys: vi.fn(async () => keys),
     delete: vi.fn(async () => true),
-    match: vi.fn(async () => "TREFFER"),
+    match: vi.fn(async (d: unknown, o: { cacheName: string }) =>
+      typeof d === "string" && d !== "./" ? (vorhanden[o.cacheName]?.includes(d) ? "ALT:" + d : undefined) : "TREFFER"),
   }
   const quelle = swQuelltext(VORLAGE, "9.9.9", ["index.html", "assets/index-A.js", "assets/pooldaten-B.js", "sw.js"])
   new Function("self", "caches", "fetch", quelle)(self, caches, vi.fn(async () => "NETZ"))
@@ -70,6 +71,8 @@ describe("Bau-Plugin", () => {
     /* N46-10 (A75): Zeichensatz im Kopf fuer HTML und Skripte */
     expect(k.join("\n")).toContain("/*.js\n  Content-Type: text/javascript; charset=utf-8")
     expect(k.join("\n")).toContain("/index.html\n  Content-Type: text/html; charset=utf-8")
+    /* A7: ein langes Cache-Control gälte auch für 404 – eine beim Deploy kurz fehlende Datei bliebe es ein Jahr */
+    expect(k.join("\n")).not.toContain("Cache-Control")
     const text = k.join("\n")
     for (const kopf of ["Strict-Transport-Security", "X-Content-Type-Options: nosniff", "X-Frame-Options: DENY",
       "Referrer-Policy", "Content-Security-Policy: "]) expect(text).toContain(kopf)
@@ -114,11 +117,35 @@ describe("Die Vorlage im Betrieb", () => {
     const e = { waitUntil: vi.fn() }
     s.h.install!(e); await warte(e)
     expect(s.caches.open).toHaveBeenCalledWith(CACHE_T)
-    const liste = (s.cache.addAll.mock.calls[0] as unknown[])[0] as string[]
+    const liste = s.cache.add.mock.calls.map((a) => a[0])
     expect(liste[0]).toBe("./")
     expect(liste).toContain("assets/pooldaten-B.js")
     expect(liste).not.toContain("sw.js")
     expect(s.self.skipWaiting).not.toHaveBeenCalled()
+  })
+  /* A7: mit `addAll` verwarf EINE verlorene Anfrage alles. */
+  it("A7: eine verlorene Anfrage wird wiederholt, nach vier Versuchen scheitert die Installation", async () => {
+    vi.useFakeTimers()
+    try {
+      for (const [verloren, klappt] of [[3, true], [4, false]] as const) {
+        let n = 0
+        const s = sandbox([], {}, async (d) => { if (d === "assets/index-A.js" && n++ < verloren) throw new Error("Abriss") })
+        const e = { waitUntil: vi.fn() }
+        s.h.install!(e)
+        const urteil = warte(e).then(() => true, () => false)
+        await vi.runAllTimersAsync()
+        expect(await urteil).toBe(klappt)
+        expect(n).toBe(4)
+        expect(s.cache.add.mock.calls.filter((a) => a[0] === "./")).toHaveLength(1)
+      }
+    } finally { vi.useRealTimers() }
+  })
+  it("A7: Dateien mit Prüfsumme kommen aus eigenen Caches, Hülle und fremde Caches nie", async () => {
+    const s = sandbox(["ap1-app-9.9.8", "fremd"], { "ap1-app-9.9.8": ["assets/pooldaten-B.js", "index.html"], fremd: ["assets/index-A.js"] })
+    const e = { waitUntil: vi.fn() }
+    s.h.install!(e); await warte(e)
+    expect(s.cache.put.mock.calls).toEqual([["assets/pooldaten-B.js", "ALT:assets/pooldaten-B.js"]])
+    expect(s.cache.add.mock.calls.map((a) => a[0]).sort()).toEqual(["./", "assets/index-A.js", "index.html"])
   })
   it("umgeschaltet wird nur auf SKIP_WAITING", () => {
     const s = sandbox()

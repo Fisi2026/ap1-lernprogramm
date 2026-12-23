@@ -12,6 +12,9 @@
    * Beim START der Seite (Nutzer-Entscheid 25.11.2026, BUILD_LOG 277): SKIP_WAITING_ALLEIN schaltet nur um,
      wenn kein anderes Fenster der App offen ist (dort koennte ein Durchgang laufen); die Antwort geht
      ueber den mitgeschickten Port zurueck, VOR dem Umschalten.
+   * A7 (23.12.2026): `install` holt jede Datei einzeln und versucht es bis zu viermal. Mit `addAll` verwarf EINE
+     verlorene Anfrage von 80 alles (gemessen bei 5 % Verlust: 0 von 6 Besuchen offline bereit). Was schon da ist,
+     bleibt liegen; Dateien unter `assets/` tragen ihre Pruefsumme im Namen und kommen aus jedem eigenen Cache.
    * `activate` raeumt NUR eigene alte Caches (`ap1-app-*`). */
 "use strict";
 
@@ -31,8 +34,33 @@ self.addEventListener("message", function (e) {
   }
 });
 
+var VERSUCHE = 4;
+
+function hole(cache, datei, versuch) {
+  return cache.add(datei).catch(function (fehler) {
+    if (versuch >= VERSUCHE) throw fehler;
+    return new Promise(function (weiter) { setTimeout(weiter, versuch * 1000); })
+      .then(function () { return hole(cache, datei, versuch + 1); });
+  });
+}
+
+/* Sucht eine Datei mit Pruefsumme im Namen in den eigenen Caches (auch dem halb gefuellten eines abgebrochenen Laufs). */
+function schonDa(datei, namen) {
+  if (datei.indexOf("assets/") !== 0) return Promise.resolve(undefined);
+  return Promise.all(namen.map(function (k) { return caches.match(datei, { cacheName: k }); }))
+    .then(function (treffer) { return treffer.find(Boolean); });
+}
+
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(DATEIEN); }));
+  e.waitUntil(Promise.all([caches.keys(), caches.open(CACHE)]).then(function (l) {
+    var namen = l[0].filter(function (k) { return k.indexOf(VORSATZ) === 0; });
+    var cache = l[1];
+    return Promise.all(DATEIEN.map(function (datei) {
+      return schonDa(datei, namen).then(function (treffer) {
+        return treffer ? cache.put(datei, treffer) : hole(cache, datei, 1);
+      });
+    }));
+  }));
 });
 
 self.addEventListener("activate", function (e) {
