@@ -2177,7 +2177,7 @@
       "punkte": [
         {
           "id": "p1",
-          "text": "Frage nach Nutzern bzw. Nutzerzahl",
+          "text": "Frage nach den Nutzern, z. B. „Wer nutzt den Drucker?“",
           "punkte": 1,
           "begriffe": [
             [
@@ -2201,13 +2201,42 @@
               "von wem",
               "Team",
               "Arbeitsplätze",
-              "Personenkreis"
+              "Personenkreis",
+              "greift auf"
+            ],
+            [
+              "welche",
+              "welcher",
+              "welches",
+              "welchen",
+              "wie",
+              "was",
+              "wer",
+              "von wem",
+              "wofür",
+              "womit",
+              "worauf",
+              "wo",
+              "wann",
+              "warum",
+              "weshalb",
+              "erzählen Sie",
+              "beschreiben Sie",
+              "schildern Sie",
+              "wieviele",
+              "wessen",
+              "inwiefern",
+              "inwieweit",
+              "welchem",
+              "wem",
+              "nennen Sie",
+              "erklären Sie"
             ]
           ]
         },
         {
           "id": "p2",
-          "text": "Frage nach Druckvolumen und Häufigkeit",
+          "text": "Frage nach der Menge, z. B. „Wie viele Seiten drucken Sie im Monat?“",
           "punkte": 1,
           "begriffe": [
             [
@@ -2228,13 +2257,43 @@
               "am Tag",
               "täglich",
               "pro Woche",
-              "Auslastung"
+              "Auslastung",
+              "Druckaufträge",
+              "Blätter"
+            ],
+            [
+              "welche",
+              "welcher",
+              "welches",
+              "welchen",
+              "wie",
+              "was",
+              "wer",
+              "von wem",
+              "wofür",
+              "womit",
+              "worauf",
+              "wo",
+              "wann",
+              "warum",
+              "weshalb",
+              "erzählen Sie",
+              "beschreiben Sie",
+              "schildern Sie",
+              "wieviele",
+              "wessen",
+              "inwiefern",
+              "inwieweit",
+              "welchem",
+              "wem",
+              "nennen Sie",
+              "erklären Sie"
             ]
           ]
         },
         {
           "id": "p3",
-          "text": "Frage nach Anforderungen an den Drucker",
+          "text": "Frage nach Anforderungen, z. B. „Welche Funktionen sind Ihnen wichtig?“",
           "punkte": 1,
           "begriffe": [
             [
@@ -2258,7 +2317,40 @@
               "Wert legen",
               "Geschwindigkeit",
               "Vertraulichkeit",
-              "vertraulich"
+              "vertraulich",
+              "leisten",
+              "Aufgaben",
+              "Formate",
+              "alten Gerät",
+              "Arbeitstag"
+            ],
+            [
+              "welche",
+              "welcher",
+              "welches",
+              "welchen",
+              "wie",
+              "was",
+              "wer",
+              "von wem",
+              "wofür",
+              "womit",
+              "worauf",
+              "wo",
+              "wann",
+              "warum",
+              "weshalb",
+              "erzählen Sie",
+              "beschreiben Sie",
+              "schildern Sie",
+              "wieviele",
+              "wessen",
+              "inwiefern",
+              "inwieweit",
+              "welchem",
+              "wem",
+              "nennen Sie",
+              "erklären Sie"
             ]
           ]
         }
@@ -2927,8 +3019,8 @@
     "gebiet": "A1",
     "typ": "freitext",
     "schwierigkeit": 3,
-    "frage": "Begründen Sie, warum in der Anfragephase eine sorgfältige Bedarfserhebung für die spätere Wertschöpfung entscheidend ist, und nennen Sie drei mögliche Fragekategorien.",
-    "musterloesung": "Die Bedarfserhebung legt fest, welche Leistung überhaupt angeboten und später erbracht wird; jeder Fehler an dieser Stelle wirkt sich auf alle folgenden Schritte aus. Wird der Bedarf zu knapp erfasst, muss im Projekt nachgebessert werden: Es entstehen zusätzliche Arbeitsstunden und zugekaufte Vorleistungen, die im Angebotspreis nicht enthalten sind, sodass die Wertschöpfung als Differenz zwischen Leistungswert und Vorleistungen sinkt. Wird der Bedarf zu großzügig erfasst, wird das Angebot teurer als nötig und der Auftrag geht an den Wettbewerb. Eine sorgfältige Erhebung sichert damit sowohl die Kalkulationsgrundlage als auch die Kundenzufriedenheit und vermeidet Nachträge, Gewährleistungsfälle und Doppelarbeit. Drei mögliche Fragekategorien sind erstens funktionale Anforderungen, also welche Aufgaben die Lösung fachlich erfüllen soll, zweitens technische Rahmenbedingungen wie vorhandene Systeme, Schnittstellen, Datenmengen und Zahl der Nutzer, und drittens organisatorische Anforderungen wie Termine, Budget, Ansprechpartner, Schulungsbedarf sowie rechtliche Vorgaben zu Datenschutz und Verfügbarkeit.",
+    "frage": "Begründen Sie, warum in der Anfragephase eine sorgfältige Bedarfserhebung für die spätere Wertschöpfung entscheidend ist, und nennen Sie drei Themenbereiche, zu denen Sie den Kunden befragen.",
+    "musterloesung": "Die Bedarfserhebung legt fest, welche Leistung überhaupt angeboten und später erbracht wird; jeder Fehler an dieser Stelle wirkt sich auf alle folgenden Schritte aus. Wird der Bedarf zu knapp erfasst, muss im Projekt nachgebessert werden: Es entstehen zusätzliche Arbeitsstunden und zugekaufte Vorleistungen, die im Angebotspreis nicht enthalten sind. Die Arbeitsstunden schmälern den Gewinn, die Vorleistungen senken die Wertschöpfung (Leistungswert minus Vorleistungen). Wird der Bedarf zu großzügig erfasst, wird das Angebot teurer als nötig und der Auftrag geht an den Wettbewerb. Eine sorgfältige Erhebung sichert damit sowohl die Kalkulationsgrundlage als auch die Kundenzufriedenheit und vermeidet Nachträge, Gewährleistungsfälle und Doppelarbeit. Drei mögliche Themenbereiche sind erstens funktionale Anforderungen, also welche Aufgaben die Lösung fachlich erfüllen soll, zweitens technische Rahmenbedingungen wie vorhandene Systeme, Schnittstellen, Datenmengen und Zahl der Nutzer, und drittens organisatorische Anforderungen wie Termine, Budget, Ansprechpartner, Schulungsbedarf sowie rechtliche Vorgaben zu Datenschutz und Verfügbarkeit.",
     "punkteliste": {
       "punkte": [
         {
@@ -3063,7 +3155,7 @@
         },
         {
           "id": "p4",
-          "text": "Fragekategorie: funktionale Anforderungen",
+          "text": "Themenbereich: funktionale Anforderungen",
           "punkte": 1,
           "begriffe": [
             [
@@ -3094,7 +3186,7 @@
         },
         {
           "id": "p5",
-          "text": "Fragekategorie: technische Rahmenbedingungen",
+          "text": "Themenbereich: technische Rahmenbedingungen",
           "punkte": 1,
           "begriffe": [
             [
@@ -3130,7 +3222,7 @@
         },
         {
           "id": "p6",
-          "text": "Fragekategorie: organisatorische oder rechtliche Vorgaben",
+          "text": "Themenbereich: organisatorische oder rechtliche Vorgaben",
           "punkte": 1,
           "begriffe": [
             [
@@ -3155,7 +3247,6 @@
               "Zuständigkeiten",
               "wer zuständig",
               "wer entscheidet",
-              "Entscheider",
               "Gesetze",
               "gesetzlich",
               "DSGVO",
@@ -3166,16 +3257,19 @@
               "Preisvorstellung",
               "Sicherheitsanforderungen",
               "Sicherheitsvorgaben",
-              "wie viel Geld"
+              "wie viel Geld",
+              "Entscheidungsträger",
+              "der Entscheider",
+              "den Entscheider"
             ]
           ]
         }
       ]
     },
-    "erklaerungKurz": "Die Bedarfserhebung bestimmt Leistungsumfang und Kalkulation. Zu knapp erhoben entstehen unbezahlte Nacharbeiten und Vorleistungen, zu großzügig wird das Angebot unbezahlbar. Fragekategorien: funktional, technisch, organisatorisch.",
-    "erklaerungLang": "Die Anfragephase kostet wenig Zeit und entscheidet über die Marge des gesamten Auftrags.\n• Wertschöpfung ist die Differenz zwischen dem Wert der erbrachten Leistung und den eingesetzten Vorleistungen. Nacharbeit erhöht die Vorleistungen, ohne den vereinbarten Preis zu erhöhen.\n• Ein zu knapp erhobener Bedarf führt zu Nachträgen, die der Kunde oft nicht akzeptiert – die Kosten bleiben beim Dienstleister.\n• Ein zu großzügig erhobener Bedarf verteuert das Angebot; der Auftrag geht verloren, obwohl er machbar gewesen wäre.\n• Fragekategorien: funktional (was soll die Lösung fachlich können), technisch (Systeme, Schnittstellen, Datenmengen, Nutzerzahl), organisatorisch (Termine, Budget, Ansprechpartner, Schulung, Datenschutz).\nMerke: Was in der Anfrage nicht gefragt wurde, steht später als unbezahlte Zusatzleistung im Projektplan.",
+    "erklaerungKurz": "Die Bedarfserhebung bestimmt Leistungsumfang und Kalkulation. Zu knapp erhoben entstehen unbezahlte Nacharbeiten und Vorleistungen, zu großzügig wird das Angebot unbezahlbar. Themenbereiche: funktional, technisch, organisatorisch.",
+    "erklaerungLang": "Die Anfragephase kostet wenig Zeit und entscheidet über die Marge des gesamten Auftrags.\n• Wertschöpfung ist die Differenz zwischen dem Wert der erbrachten Leistung und den eingesetzten Vorleistungen. Nacharbeit kostet Arbeitszeit und oft zugekaufte Vorleistungen, ohne dass der vereinbarte Preis steigt.\n• Ein zu knapp erhobener Bedarf führt zu Nachträgen, die der Kunde oft nicht akzeptiert – die Kosten bleiben beim Dienstleister.\n• Ein zu großzügig erhobener Bedarf verteuert das Angebot; der Auftrag geht verloren, obwohl er machbar gewesen wäre.\n• Themenbereiche: funktional (was soll die Lösung fachlich können), technisch (Systeme, Schnittstellen, Datenmengen, Nutzerzahl), organisatorisch (Termine, Budget, Ansprechpartner, Schulung, Datenschutz).\nMerke: Was in der Anfrage nicht gefragt wurde, steht später als unbezahlte Zusatzleistung im Projektplan.",
     "verweis": "Modul 02, Abschnitt 2.2 – Zielgruppengerechte Bedarfsanalyse durchführen können",
-    "tipp": "Denke vom Ende her: Was passiert im Projekt, wenn anfangs etwas falsch verstanden wurde? Für die Kategorien: Was musst du vom Kunden wissen?",
+    "tipp": "Denke vom Ende her: Was passiert im Projekt, wenn anfangs etwas falsch verstanden wurde? Für die Themenbereiche: Was musst du vom Kunden wissen?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -3837,8 +3931,6 @@
               "wichtiger als",
               "wichtiger ist",
               "wichtiger sind",
-              "unwichtig",
-              "unwichtige",
               "unterschiedlich wichtig",
               "stärker zählen",
               "zählt mehr",
@@ -3852,7 +3944,10 @@
               "Stellenwert",
               "genauso viel zählen",
               "nebensächlich",
-              "genauso viel wert"
+              "genauso viel wert",
+              "am meisten zählt",
+              "unwichtig",
+              "unwichtige"
             ]
           ]
         },
@@ -4401,7 +4496,7 @@
       ]
     },
     "erklaerungKurz": "Distributor = Großhändler (Logistik, Bestände). Systemintegrator = Berater und Lösungsintegrator (Kundennähe, Service).",
-    "erklaerungLang": "Distributor und Systemintegrator sind komplementär, nicht konkurrierend.\n• Ein Distributor ohne Systemintegratoren verkauft nur Standard-Hardware – keine maßgeschneiderten Lösungen.\n• Ein Systemintegrator ohne Distributoren müsste direkt bei Herstellern beschaffen – ineffizient und teuer.\n• In modernen Märkten nutzen Systemintegratoren Distributoren, um die Kosten niedrig zu halten, und konzentrieren sich auf Beratung und Integration.\nMerke: Distributoren verdienen am Transaktionsvolumen, Systemintegratoren an Lösungskomplexität und Service.",
+    "erklaerungLang": "Distributor und Systemintegrator sind komplementär, nicht konkurrierend.\n• Ein Distributor liefert Hardware, Software und Lizenzen, passt sie aber in der Regel nicht beim Endkunden an.\n• Ein Systemintegrator ohne Distributoren müsste direkt bei Herstellern beschaffen – ineffizient und teuer.\n• In modernen Märkten nutzen Systemintegratoren Distributoren, um die Kosten niedrig zu halten, und konzentrieren sich auf Beratung und Integration.\nMerke: Distributoren verdienen am Transaktionsvolumen, Systemintegratoren an Lösungskomplexität und Service.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
     "schluesselbegriffe": {
       "pflicht": [

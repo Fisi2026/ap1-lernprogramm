@@ -6525,7 +6525,7 @@
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Ihr Projektteam befindet sich in der Storming-Phase mit Konflikten zwischen Entwicklung und Anforderungsmanagement. Nennen Sie drei konkrete Maßnahmen, um das Team wieder in die Norming-Phase zu führen.",
-    "musterloesung": "1. Moderation durch Projektleiter/Scrum Master: Strukturierte Moderation von Konflikten unter Regeln (aktives Zuhören, Ich-Aussagen). 2. Transparente Rollenklärung: Klar definieren, wer wofür zuständig ist, welche Schnittstellen es gibt, und gegenseitige Abhängigkeiten aufzeigen. 3. Gemeinsame Regeln aufstellen: Team entwickelt verbindliche Spielregeln (z. B. Daily Standup um 9:00, Entscheidungen müssen in 2 Tagen beantwortet sein). Optionale vierte Maßnahme: Team-Building-Aktivitäten außerhalb des Projekts (gemeinsames Mittagessen, Workshop) zur Beziehungsverbesserung.",
+    "musterloesung": "1. Moderation durch Projektleiter/Scrum Master: Strukturierte Moderation von Konflikten unter Regeln (aktives Zuhören, Ich-Aussagen). 2. Transparente Rollenklärung: Klar definieren, wer wofür zuständig ist, welche Schnittstellen es gibt, und gegenseitige Abhängigkeiten aufzeigen. 3. Gemeinsame Regeln aufstellen: Team entwickelt verbindliche Spielregeln (z. B. Daily Standup um 9:00, Entscheidungen müssen in 2 Tagen beantwortet sein). Optionale vierte Maßnahme: Team-Building-Aktivitäten außerhalb des Projekts (gemeinsames Mittagessen, Workshop) zur Beziehungsverbesserung. Ebenso richtig: gemeinsame Ziele vereinbaren oder in einer Retrospektive Rückmeldungen austauschen.",
     "punkteliste": {
       "nennungen": 3,
       "punkte": [
@@ -6702,6 +6702,40 @@
               "Team Ausflug",
               "Ausflug machen",
               "gemeinsamer Ausflug"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "gemeinsame Ziele vereinbaren",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "gemeinsame Ziele",
+              "gemeinsames Ziel",
+              "Ziele vereinbaren",
+              "Ziele festlegen",
+              "Ziele definieren",
+              "Teamziel setzen",
+              "Projektziele",
+              "gemeinsames Projektziel",
+              "gemeinsames Teamziel"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Retrospektive bzw. Rückmeldungen austauschen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Retrospektive",
+              "Feedback",
+              "Feedbackrunde",
+              "Rückmeldungen",
+              "aktives Zuhören",
+              "aktiv zuhören",
+              "Ich-Botschaften"
             ]
           ]
         }
@@ -7253,7 +7287,8 @@
               "konstante Qualität",
               "viele gleichzeitig",
               "viele auf einmal",
-              "vorsortiert"
+              "vorsortiert",
+              "Antwortzeiten"
             ]
           ]
         },
@@ -7295,7 +7330,8 @@
               "ausgedacht",
               "Quatsch",
               "Unsinn",
-              "veraltete Auskünfte"
+              "veraltete Auskünfte",
+              "nicht stimmen"
             ]
           ]
         },
@@ -7326,7 +7362,8 @@
               "Kundendaten",
               "Gästedaten",
               "Daten schützen",
-              "private Daten"
+              "private Daten",
+              "Abhängigkeit vom Anbieter"
             ]
           ]
         },
@@ -7374,7 +7411,8 @@
               "genervt",
               "verärgert",
               "abgewimmelt",
-              "Angst um"
+              "Angst um",
+              "Stellenabbau"
             ]
           ]
         }

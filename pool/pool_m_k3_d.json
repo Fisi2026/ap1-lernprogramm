@@ -38,7 +38,6 @@
               "Ticket erstellen",
               "Ticket eröffnen",
               "Ticket aufmachen",
-              "Ticket schreiben",
               "Störung aufnehmen",
               "nehme auf",
               "aufgenommen",
@@ -50,7 +49,8 @@
               "Fehlercode",
               "was geändert",
               "was Neues installiert",
-              "was wurde verändert"
+              "was wurde verändert",
+              "Vorgang anlegen"
             ]
           ]
         },
@@ -77,7 +77,9 @@
               "einzugrenzen",
               "nachstellen",
               "Hardware oder Software",
-              "Muster erkennen"
+              "Muster erkennen",
+              "Fehler grenze",
+              "Systemprotokoll"
             ]
           ]
         },
@@ -93,7 +95,6 @@
               "SMART",
               "Arbeitsspeicher",
               "RAM",
-              "Hypothesen",
               "Vermutungen",
               "einzeln testen",
               "eins nach dem anderen",
@@ -106,7 +107,9 @@
               "SSD prüfen",
               "Temperatur",
               "Ausschlussverfahren",
-              "durchtesten"
+              "durchtesten",
+              "ausschließen",
+              "nach der anderen"
             ]
           ]
         },
@@ -228,7 +231,7 @@
     "id": "M01-774",
     "typ": "erklaeren",
     "schwierigkeit": 2,
-    "frage": "Hollmann Gerätebau GmbH: Beim Einschalten von Arbeitsplatz-PCs treten unterschiedliche Fehler auf.\n(6 Punkte, je Fehlerbild und je Prüfmaßnahme 1 Punkt)\nNennen Sie drei typische Fehlerbilder beim Start eines PCs und je eine passende Prüfmaßnahme.",
+    "frage": "Hollmann Gerätebau GmbH: Beim Einschalten von Arbeitsplatz-PCs treten unterschiedliche Fehler auf.\n(6 Punkte, je Fehlerbild mit passender Prüfmaßnahme 2 Punkte)\nNennen Sie drei typische Fehlerbilder beim Start eines PCs und je eine passende Prüfmaßnahme.",
     "musterloesung": "Erwartete Aussagen (drei Paare):\n• Keine Reaktion (keine LED, kein Lüfter) → Stromversorgung prüfen: Kabel, Steckdose, Schalter, Netzteil testen oder tauschen.\n• Pieptöne und kein Bild, der POST (Power-On Self-Test) bricht ab → Piepcode im Mainboard-Handbuch nachschlagen; meist Arbeitsspeicher oder Grafik: RAM neu stecken, Riegel einzeln testen.\n• Meldung „No bootable device“ → Bootreihenfolge im UEFI prüfen, SMART-Werte des Datenträgers auslesen, Kabel/Steckplatz prüfen.\n• Bluescreen beim Start nach einem Treiber-Update → im abgesicherten Modus starten, Treiber zurücksetzen (Rollback), Stop-Code auswerten.\n• PC schaltet nach kurzer Zeit wieder ab → Überhitzung oder Netzteil: Temperaturen auslesen, Kühler und Lüfter reinigen, Netzteil prüfen.\n• Uhrzeit falsch oder BIOS-Einstellungen nach jedem Ausschalten weg → BIOS-Batterie (CMOS-Batterie) tauschen.",
     "punkteliste": {
       "nennungen": 3,
@@ -260,7 +263,9 @@
               "keine Lampe",
               "kein Lebenszeichen",
               "springt nicht an",
-              "lässt sich nicht einschalten"
+              "lässt sich nicht einschalten",
+              "reagiert gar nicht",
+              "ohne Lebenszeichen"
             ],
             [
               "Netzteil",
@@ -301,7 +306,9 @@
               "bleibt schwarz",
               "bleibt dunkel",
               "kein Signal",
-              "zeigt nichts an"
+              "zeigt nichts an",
+              "Signalton",
+              "Signaltöne"
             ],
             [
               "RAM",
@@ -347,7 +354,8 @@
               "fährt nicht hoch",
               "Windows lädt nicht",
               "boot device",
-              "kein Startlaufwerk"
+              "kein Startlaufwerk",
+              "Betriebssystem nicht geladen"
             ],
             [
               "Bootreihenfolge",
