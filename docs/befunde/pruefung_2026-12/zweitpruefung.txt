@@ -413,3 +413,18 @@ M02-750	bestaetigt	Z006: Vier Botschaften, Beziehungsohr, Decodierung und Reakti
 M02-901	bestaetigt	Z006: Vier Aussagen richtig übersetzt, „mains“ ist das Stromnetz
 M02-902	bestaetigt	Z006: Duplex und Ethernet erfüllt, 6.000 über 4.000 Seiten, also nicht geeignet
 M02-903	bestaetigt	Z006: Alle Mindestwerte erfüllt, Internet nur zur Aktivierung nötig
+M03-233	bestaetigt	Z008: Nur DaaS erfüllt fünf Monate, vollständigen Desktop und keine eigenen Server zugleich; Kurs 3.1 nennt DaaS
+M03-500	bestaetigt	Z008: 189 Kombinationen gerechnet: 0,99 bis 9,52 Stunden; Fehlerweg mit voller Leitung stimmt
+M03-503	bestaetigt	Z008: 70 Kombinationen gerechnet: 25 bis 400 Mbit/s; ohne Faktor 8 ergeben sich MB/s wie erklärt
+M03-504	bestaetigt	Z008: 450 Kombinationen gerechnet: 72 bis 1.170 GB; Fehlerweg mit 365 Tagen stimmt
+M03-505	bestaetigt	Z008: 250 Kombinationen gerechnet: 0,43 bis 10,89 TB; ohne Teilen durch 8 wären es Terabit
+M03-506	bestaetigt	Z008: Gleichstand nach 10,9 bis 41,7 Monaten, also stets vor 48; Ersparnis 1.440 bis 16.320 EUR
+M03-507	bestaetigt	Z008: Bedarf 907 bis 2.563 VA, 3.000 VA reichen immer; frei bleiben 437 bis 2.093 VA
+M03-508	bestaetigt	Z008: Energie 3.000 bis 23.400 kWh; Kosten, CO₂ und Fehlerweg mit 8.760 Stunden stimmen
+M03-603	bestaetigt	Z008: Eigener Kernel, Altsysteme und feste Ressourcen sind richtig; normale Antworten erhalten 2 von 2
+M03-608	bestaetigt	Z008: Aufteilen und Dateisystem anlegen richtig getrennt; normale Antworten erhalten 5 von 5, Kurs 4.1 passt
+M03-612	bestaetigt	Z008: Hilfen passen zu Sehschwäche und Tremor, § 164 Abs. 4 SGB IX trägt; vier übliche Hilfen geben 4 von 4
+M03-616	bestaetigt	Z008: Diagonale 58,3 m stimmt, Kanäle 1 und 11 überlappen nicht; normale Antwort erhält 5 von 5
+M03-617	berichtigt	Z008: Entscheidung „Ich entscheide mich für System B“ wird jetzt erkannt; Lösung stimmt
+M03-618	bestaetigt	Z008: SATA III mit AHCI rund 600 MB/s, NVMe über PCIe 3.500 bis 7.000 MB/s; normale Antwort erhält 4 von 4
+M03-619	bestaetigt	Z008: RAM, VRAM, Datenträger und Überhitzung passen zu ihren Maßnahmen; zwei Paare geben 4 von 4
