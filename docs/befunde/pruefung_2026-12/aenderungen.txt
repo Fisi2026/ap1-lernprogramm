@@ -3593,3 +3593,4 @@ zeit	paket	id	art	feld	vorher	nachher	grund	beleg
 2026-12-23T04:25Z	DO1	SCHEMA.md	regel	Typen, Pflichtfelder, AP1 oder AP2	18 Typen, Subnetting als AP2	28 Typen mit Feldern, Subnetting AP1, Liste „Nicht AP1“	veraltet	R3 Nr. 1 bis 3, tools/schema/frage.schema.json
 2026-12-23T04:25Z	DO1	README.md	regel	Eigene Fragen ergänzen	tools/validate_batch.js	tools/fragenwerkstatt.js und Abschnitt 9	ein Aufruf statt vieler	PR1
 2026-12-23T04:31Z	GV1	vergleich.mjs	regel	Vergleichslauf	kein Nachweis, dass ein Umbau nichts verändert	190.160 Ergebnisse in 60 Gruppen, Vergleich in 30 Sekunden	Umbauten CK1 bis CK3 brauchen ein Netz	vergleich.mjs --probe: 24 von 24 eingebauten Fehlern gefunden
+2026-12-23T04:31Z	X06	unabhaengig.test.ts	regel	Tests	Rechnung nur mit sich selbst und der alten App verglichen	zweite Rechnung auf anderem Weg, 46 Tests	Gleicher Fehler auf beiden Seiten wäre nie aufgefallen	16 von 17 eingebauten Rechenfehlern gefunden, der letzte ändert nichts
