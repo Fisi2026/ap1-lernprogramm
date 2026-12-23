@@ -2538,3 +2538,4 @@ M06-019	bestaetigt	Z434: X liegt in der Spalte über 50 % und der Zeile Sehr hoc
 M06-029	bestaetigt	Z434: Zwei Platten desselben Paars kosten die Daten, darum ist nur „je Paar eine“ richtig.
 M06-031	berichtigt	Z434: Gelöschte Daten werden nicht auf Platten übertragen; die Antwort beschreibt jetzt die Wirkung auf den Verbund.
 M06-032	bestaetigt	Z434: Drei von vier Platten nutzbar bei einem erlaubten Ausfall schafft nur RAID 5.
+M03-934	berichtigt	Z484: Ausgeschriebener Name mit Kürzel in Klammern zählt jetzt in allen drei Lücken; gemischte Namen zählen weiter nicht.
