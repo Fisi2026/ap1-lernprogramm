@@ -9783,6 +9783,12 @@
           "wert": 1160,
           "folge": "inkr+woche"
         }
+      },
+      {
+        "inkr": "woche",
+        "woche": {
+          "wert": 290
+        }
       }
     ],
     "musterweg": [
@@ -10154,7 +10160,13 @@
           "begriffe": [
             [
               "Vollsicherung",
-              "Komplettsicherung"
+              "Komplettsicherung",
+              "Vollbackup",
+              "Komplettbackup",
+              "vollständige Sicherung",
+              "volle Sicherung",
+              "Full Backup",
+              "komplette Sicherung"
             ]
           ],
           "muster": "Vollsicherung"
@@ -10177,7 +10189,10 @@
           "art": "text",
           "punkte": 1,
           "begriffe": [
-            "inkrementell"
+            [
+              "inkrementell",
+              "incremental"
+            ]
           ],
           "muster": "inkrementelle Sicherung"
         },
@@ -10199,7 +10214,11 @@
           "art": "text",
           "punkte": 1,
           "begriffe": [
-            "differenziell"
+            [
+              "differenziell",
+              "differentielle",
+              "differential"
+            ]
           ],
           "muster": "differenzielle Sicherung"
         },
@@ -10276,7 +10295,18 @@
               "Berechtigungskonzept",
               "Authentifizierung",
               "TLS",
-              "HTTPS"
+              "HTTPS",
+              "SSL",
+              "VPN",
+              "2FA",
+              "MFA",
+              "Zugriffsrecht",
+              "Zugangskontrolle",
+              "Passwortschutz",
+              "Rechtekonzept",
+              "Rechtevergabe",
+              "Zugriffe beschränken",
+              "Zwei-Faktor-Authentisierung"
             ]
           ],
           "muster": "Verschlüsselung der Daten"
@@ -10304,7 +10334,11 @@
           "begriffe": [
             [
               "USV",
-              "Notstrom"
+              "Notstrom",
+              "Stromgenerator",
+              "Dieselgenerator",
+              "Dieselaggregat",
+              "Ersatzstrom"
             ]
           ],
           "muster": "USV einsetzen"
@@ -10407,7 +10441,12 @@
             [
               "doppelte",
               "zweifache",
-              "zwei"
+              "zwei",
+              "2 Parität",
+              "2x",
+              "2 fache",
+              "dual",
+              "zweimal"
             ],
             "Parität"
           ],
@@ -10539,6 +10578,33 @@
       "punkte": 1,
       "folge": "(voll+diff)/1000"
     },
+    "wege": [
+      {
+        "voll": "anz",
+        "anz": {
+          "wert": 1100
+        },
+        "diff": {
+          "wert": 4400,
+          "folge": "anz*4"
+        },
+        "e": {
+          "wert": 4.4,
+          "folge": "diff/1000"
+        }
+      },
+      {
+        "voll": 2,
+        "diff": {
+          "wert": 2.4,
+          "folge": "anz*0.12"
+        },
+        "e": {
+          "wert": 4.4,
+          "folge": "voll+diff"
+        }
+      }
+    ],
     "musterweg": [
       "Vollsicherungen: 28 Tage sind 4 Wochen, 4 · 500 MB = 2.000 MB",
       "Anzahl: 5 Arbeitstage · 4 Wochen = 20 differenzielle Sicherungen",
