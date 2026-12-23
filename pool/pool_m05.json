@@ -1331,7 +1331,9 @@
               "Checkliste anpassen",
               "klarer formulieren",
               "Checkliste ergänzen",
-              "Checkliste erweitert"
+              "Checkliste erweitert",
+              "fehlenden Schritte",
+              "mit auf die Liste"
             ]
           ]
         },
@@ -1346,7 +1348,6 @@
               "Training",
               "Unterweisung",
               "Mitarbeiter schulen",
-              "geschult",
               "Workshop",
               "einweisen",
               "Einweisung",
@@ -1357,7 +1358,10 @@
               "Nachschulung",
               "unterwiesen",
               "Lehrgang",
-              "zeigen wie"
+              "zeigen wie",
+              "werden geschult",
+              "geschult werden",
+              "geschulte"
             ]
           ]
         },
@@ -1392,7 +1396,9 @@
               "Standard-Image",
               "Abläufe ändern",
               "Ablauf ändern",
-              "Abläufe verbessern"
+              "Abläufe verbessern",
+              "Rückmeldung einholen",
+              "Feedback einholen"
             ]
           ]
         },
@@ -1467,7 +1473,7 @@
     "gebiet": "A3",
     "typ": "erklaeren",
     "schwierigkeit": 1,
-    "frage": "Erkläre den Begriff: Audit",
+    "frage": "Erkläre den Begriff: Audit. Nenne auch, wer es durchführen kann und welchen Nutzen es hat.",
     "musterloesung": "Ein Audit ist eine systematische, objektive Überprüfung von Prozessen, Dokumenten und Arbeitsergebnissen, um festzustellen, ob diese den geltenden Standards, Richtlinien und Anforderungen entsprechen. Es gibt interne Audits, die von Mitarbeitern des Unternehmens durchgeführt werden, und externe Audits, die von unabhängigen, akkreditierten Stellen durchgeführt werden (z.B. im Rahmen einer ISO 9001-Zertifizierung). Audits dienen nicht nur der Kontrolle, sondern auch der Identifikation von Verbesserungspotenzialen. Sie sind ein wichtiges Werkzeug des Qualitätsmanagements und bieten Nachvollziehbarkeit sowie Vertrauensaufbau bei Kunden und Aufsichtsbehörden.",
     "punkteliste": {
       "punkte": [
@@ -1509,7 +1515,11 @@
               "gründlich",
               "offiziell",
               "planmäßige",
-              "Schritt für"
+              "Schritt für",
+              "Soll-Ist-Abgleich",
+              "regelkonform",
+              "Normkonformität",
+              "Vorgaben umgesetzt"
             ],
             [
               "Überprüfung",
@@ -1537,7 +1547,10 @@
               "Check",
               "checkt",
               "gecheckt",
-              "Soll-Ist-Vergleich"
+              "Soll-Ist-Vergleich",
+              "Soll-Ist-Abgleich",
+              "bewertet",
+              "Revision"
             ]
           ]
         },
@@ -2352,7 +2365,10 @@
               "gleich geprüft",
               "gleiche Weise",
               "vergleichbar",
-              "einheitlich"
+              "einheitlich",
+              "Ausgangszustand",
+              "Referenzzustand",
+              "nach demselben Schema"
             ]
           ]
         },
@@ -2392,7 +2408,8 @@
               "geradestehen",
               "nachträgliche Schäden",
               "Schaden",
-              "Schäden"
+              "Schäden",
+              "späteren Störungen nachsehen"
             ]
           ]
         },
@@ -2438,7 +2455,6 @@
               "unterschrieben",
               "Unterschrift",
               "Streitfall",
-              "Gericht",
               "unterschreibt",
               "unterschreiben",
               "unterschriebenes",
@@ -2454,7 +2470,10 @@
               "Zahlung",
               "Abnahme bestätigt",
               "Freigabe",
-              "offiziell abgenommen"
+              "offiziell abgenommen",
+              "Rechnungsstellung",
+              "Leistung erbracht",
+              "Leistungserbringung"
             ]
           ]
         },
@@ -2476,7 +2495,9 @@
               "nachbessern",
               "nachgebessert",
               "nichts vergessen",
-              "alles getestet"
+              "alles getestet",
+              "vergisst nichts",
+              "abhaken"
             ]
           ]
         }
@@ -2652,7 +2673,7 @@
     "gebiet": "A3",
     "typ": "erklaeren",
     "schwierigkeit": 1,
-    "frage": "Erkläre den Begriff: Qualitätslenkung (Quality Control)",
+    "frage": "Erkläre den Begriff: Qualitätslenkung (Quality Control). Sage auch, wann sie stattfindet und wie man dabei mit Abweichungen umgeht.",
     "musterloesung": "Qualitätslenkung ist der operative Prozess, bei dem geplante Maßnahmen umgesetzt und während der Umsetzung kontinuierlich überwacht werden. Im Gegensatz zur Qualitätsplanung (strategisch, am Anfang) und Qualitätssicherung (systematische Prüfung, ob Vorgaben eingehalten werden) ist Qualitätslenkung das „Lenken“ der laufenden Produktion. Qualitätslenkung beinhaltet: (1) Prozessüberwachung — werden die Standards eingehalten? (2) Sofortkorrektur — wenn Abweichungen auftreten, werden diese unmittelbar behoben. (3) Dokumentation von Abweichungen und Korrekturen. Qualitätslenkung ist „live“ — während der Arbeit, nicht nur nachher. Dies reduziert die Anzahl der Fehler insgesamt und erleichtert die Qualitätssicherung. Im PDCA-Zyklus entspricht Qualitätslenkung der Do-Phase, in der das geplante Verfahren durchgeführt wird, aber nicht unbeobachtet, sondern mit Steuerung.",
     "punkteliste": {
       "punkte": [
@@ -2729,7 +2750,12 @@
               "ständig prüfen",
               "laufend geprüft",
               "regelmäßig geprüft",
-              "währenddessen prüfen"
+              "währenddessen prüfen",
+              "schaut ständig",
+              "ständig schauen",
+              "laufend schauen",
+              "schaut laufend",
+              "ständig prüfen ob"
             ]
           ]
         },
@@ -3288,7 +3314,9 @@
               "bessere Verteilung",
               "Dokumentation erweitern",
               "Dokumentation verbessern",
-              "bessere Dokumentation"
+              "bessere Dokumentation",
+              "Sammlung Lösungen",
+              "Lösungssammlung"
             ]
           ]
         }

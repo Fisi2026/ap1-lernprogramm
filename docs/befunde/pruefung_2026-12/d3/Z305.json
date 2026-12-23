@@ -1,0 +1,630 @@
+{
+ "M05-109": {
+  "blind": "Es folgt die Act-Phase (Handeln): Ursachen der Restfehler analysieren und z. B. die Checkliste ergänzen/überarbeiten und die Mitarbeitenden schulen, danach beginnt ein neuer PDCA-Zyklus; das Bewährte wird zum Standard.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Act-Phase: Aus den Ergebnissen des Soll-Ist-Vergleichs werden Korrekturmaßnahmen abgeleitet und ein neuer Zyklus angestoßen.",
+     "Ursachenanalyse der verbliebenen Fehler, z. B. mit einem Ishikawa-Diagramm, und darauf basierend die Checkliste um fehlende Prüfpunkte ergänzen.",
+     "Mitarbeitende in der Anwendung der Checkliste schulen und die überarbeitete Version als verbindlichen Standard dokumentieren."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Jetzt kommt Act, also handeln und nachbessern, weil das Ziel noch nicht geschafft ist.",
+     "Man fragt die Kollegen, wo trotz Liste noch was schiefgeht, und schreibt die fehlenden Schritte mit auf die Liste.",
+     "Alle nochmal kurz einweisen, damit jeder die Liste auch wirklich benutzt und abhakt."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Act",
+     "Restfehler analysieren, Checkliste überarbeiten",
+     "Schulung der Techniker zur Checkliste"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Act-Phase",
+     "Die Checkliste so lassen und einfach abwarten.",
+     "Fehlerursachen auswerten und die Checkliste anpassen."
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Plan-Phase ist jetzt abgeschlossen, es folgt Do.",
+     "Die Checkliste in einer Abteilung testweise einführen.",
+     "Die Mitarbeiter über die Liste informieren."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Check, weil man jetzt prüfen muss, ob die 2 % erreicht sind.",
+     "Fehlerquote weiter messen.",
+     "Ergebnisse mit dem Vormonat vergleichen."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Act",
+     "Die Checkliste wieder abschaffen, weil sie das Ziel verfehlt hat und damit nichts bringt.",
+     "Das Ziel auf 4 % hochsetzen, damit der Zyklus als abgeschlossen gilt und nichts mehr getan werden muss."
+    ],
+    "punkte": 0.33
+   }
+  ],
+  "grund": "",
+  "fragetext": 0
+ },
+ "M05-110": {
+  "blind": "Ein Audit ist eine systematische, unabhängige und dokumentierte Prüfung, ob Prozesse/Systeme vorgegebene Anforderungen (Norm, Richtlinie) erfüllen. Durchführung intern durch eigene geschulte Auditoren oder extern durch Kunden bzw. Zertifizierungsstellen; Nutzen: Schwachstellen erkennen, verbessern, Nachweis/Zertifikat.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein Audit ist eine systematische, unabhängige und dokumentierte Überprüfung, ob Prozesse die Anforderungen einer Norm oder Richtlinie erfüllen. Durchgeführt wird es von internen Auditoren oder externen Prüfern (z. B. Zertifizierungsstelle). Nutzen: Schwachstellen aufdecken, kontinuierliche Verbesserung, Nachweis der Konformität.",
+    "punkte": 0.83
+   },
+   {
+    "art": "richtig",
+    "a": "Beim Audit schaut jemand nach ob in der Firma alles so gemacht wird wie es vorgeschrieben ist. Das können eigene Leute machen die dafür geschult sind oder Leute von außen wie der TÜV. Das bringt dass man Fehler findet und besser wird und Kunden mehr vertrauen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Audit = geplante Prüfung Soll/Ist gegen Norm; wer: interner Auditor, externer Auditor (TÜV, Kunde); Nutzen: Schwachstellen finden, Verbesserung, Zertifizierung",
+    "punkte": 0.83
+   },
+   {
+    "art": "halb",
+    "a": "Ein Audit ist eine Überprüfung ob die Vorgaben eingehalten werden.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Audit ist eine Schulung für Mitarbeiter, die der Hersteller durchführt, damit alle die neue Software bedienen können.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Audit ist die Abnahme eines Produkts durch den Kunden am Ende des Projekts, dabei wird die Rechnung freigegeben.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Audit ist eine systematische Prüfung bei der Auditoren die Mitarbeiter bewerten um zu entscheiden wer gekündigt wird. Der Nutzen ist Geld sparen.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": "",
+  "fragetext": 0
+ },
+ "M05-306": {
+  "blind": "Testprotokolle weisen nach, dass der Arbeitsplatz geprüft und abgenommen wurde (Haftung/Gewährleistung), machen Ergebnisse und Mängel nachvollziehbar zur Behebung und sichern die Qualität bzw. dienen als Referenz für spätere Fehlersuche.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Nachweisfunktion: Das unterzeichnete Protokoll belegt die ordnungsgemäße Leistungserbringung und ist im Gewährleistungs- oder Haftungsfall rechtlich relevant.",
+     "Nachvollziehbarkeit: Testschritte, Soll- und Ist-Ergebnisse sowie Prüfer und Datum sind dokumentiert, sodass Abweichungen reproduzierbar und gezielt behebbar sind.",
+     "Qualitätssicherung: Durch standardisierte Prüfpunkte wird sichergestellt, dass alle Arbeitsplätze vollständig und einheitlich nach den Anforderungen geprüft werden."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Man hat was Schriftliches in der Hand, falls der Kunde später sagt, der PC ging von Anfang an nicht.",
+     "Wenn später was kaputt ist, kann man nachschauen, wie es bei der Übergabe war, und findet den Fehler schneller.",
+     "Man vergisst beim Prüfen nichts, weil man Punkt für Punkt abhaken muss."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Beweis für die Abnahme, rechtliche Absicherung bei Streit",
+     "Mängel festhalten, damit sie nachverfolgt und behoben werden",
+     "Wissen für Kollegen, spätere Fehlersuche mit Ausgangszustand"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Als Nachweis, dass getestet wurde, damit man bei Reklamationen abgesichert ist.",
+     "Weil man das so macht.",
+     ""
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Testprotokolle ersetzen die Abnahme, der Kunde muss dann nichts mehr unterschreiben.",
+     "Mit dem Protokoll erlischt automatisch jede Gewährleistung, weil alles geprüft ist.",
+     "Es verhindert, dass später überhaupt Fehler auftreten."
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Das Protokoll ist die Rechnung für den Kunden.",
+     "Darin stehen alle Passwörter der Benutzer, damit der Support sich anmelden kann.",
+     "Es ist das Angebot, in dem die Anforderungen vor dem Kauf festgelegt werden."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Nachvollziehbarkeit: Es werden nur die Fehler gelöscht, damit man sie nicht nachverfolgen kann.",
+     "Rechtssicherheit: Das Protokoll ist ohne Datum und Unterschrift am besten gültig.",
+     "Qualitätssicherung: Durch das Protokoll muss nicht mehr getestet werden."
+    ],
+    "punkte": 1
+   }
+  ],
+  "grund": "Falsch 0,67 und 1,0: Gewährleistung, Unterschrift und Nachvollziehbarkeit mit verdrehter Aussage; bekannte Grenze der Stichwortbewertung.",
+  "fragetext": 0
+ },
+ "M05-311": {
+  "blind": "Qualitätslenkung umfasst die Überwachung und Steuerung während der Leistungserstellung, um die Qualitätsanforderungen zu erfüllen. Abweichungen (Soll-Ist) werden erkannt, Ursachen analysiert und durch Korrekturmaßnahmen behoben.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Qualitätslenkung ist die Überwachung und Steuerung der Prozesse, damit die Qualitätsanforderungen erfüllt werden. Sie findet während der Durchführung bzw. Produktion statt. Bei Abweichungen vom Soll wird die Ursache analysiert und es werden Korrekturmaßnahmen eingeleitet.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Man passt während man arbeitet auf ob die Qualität stimmt. Wenn was nicht so ist wie geplant schaut man warum und behebt das, damit es nicht nochmal passiert.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "QC: laufend während Umsetzung, Soll-Ist-Vergleich, Abweichung -> Ursache suchen, gegensteuern, korrigieren",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Qualitätslenkung bedeutet, dass man die Qualität kontrolliert.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Qualitätslenkung findet vor Projektbeginn statt, dort werden die Qualitätsziele festgelegt und geplant. Abweichungen gibt es da noch keine.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Qualitätslenkung passiert nach der Auslieferung, wenn der Kunde reklamiert. Abweichungen werden dann ignoriert, solange das Produkt läuft.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Bei der Qualitätslenkung werden während der Produktion die Soll-Werte bei Abweichungen einfach an die Ist-Werte angepasst, damit nichts korrigiert werden muss.",
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Falsch 0,75: „nichts korrigiert“ mit den richtigen Fachwörtern; bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M05-604": {
+  "blind": "Plan: Ist 12 h analysieren (Ticketdaten, Ursachen), Ziel 4 h bis Termin und Maßnahmen wie Wissensdatenbank, Priorisierung/Eskalationsregeln festlegen. Do: in einem Pilot testen und schulen. Check: Lösungszeit messen und mit 4 h vergleichen. Act: Erfolgreiches standardisieren, sonst nachbessern und neuen Zyklus starten.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Plan: Analyse der Ist-Lösungszeit von 12 h anhand der Ticketdaten nach Kategorien, Ursachenanalyse und Zieldefinition 4 h innerhalb von drei Monaten; geplant werden Wissensdatenbank, Priorisierung und Eskalationsmatrix. Do: Pilotbetrieb in einem Support-Team inklusive Schulung. Check: KPI wöchentlich auswerten und Soll-Ist-Vergleich. Act: Bei Erfolg als Standard ausrollen, sonst nachsteuern und neuen Zyklus beginnen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Erst schaue ich, warum die Tickets so lange dauern, und überlege mir was dagegen, zum Beispiel eine Sammlung mit Lösungen für häufige Probleme, damit wir von 12 auf 4 Stunden kommen. Das probieren wir ein paar Wochen mit einem kleinen Team aus. Danach messe ich nach, ob es schneller geht. Wenn ja, machen es alle so, wenn nicht, ändern wir was und fangen wieder von vorne an.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Plan: Ursachen für 12 h ermitteln, Ziel 4 h, FAQ + Ticketkategorien planen\nDo: im Testteam umsetzen, Mitarbeiter schulen\nCheck: Lösungszeit nach 4 Wochen messen, mit 4 h vergleichen\nAct: standardisieren oder anpassen, nächster Zyklus",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Plan: Ursachen analysieren und Ziel 4 Stunden setzen. Do: Wissensdatenbank einführen und die Leute schulen.",
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Plan: Wissensdatenbank sofort für alle einführen. Do: Danach überlegen, woran es liegt. Check: Mitarbeiter kontrollieren, ob sie pünktlich sind. Act: Ziel festlegen.",
+    "punkte": 0.83
+   },
+   {
+    "art": "falsch",
+    "a": "PDCA heißt Prepare, Delete, Copy, Archive. Man bereitet die Tickets vor, löscht alte, kopiert die Lösungen und archiviert alles, dann ist man bei 4 Stunden.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Plan: Ziel 4 h. Do: Tickets nach 4 Stunden automatisch schließen. Check: Im System steht dann überall höchstens 4 h. Act: Das als Standard beibehalten.",
+    "punkte": 0.17
+   }
+  ],
+  "grund": "Falsch 0,83: Phasen vertauscht (Do vor der Ursachensuche), alle Fachwörter stehen da; bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M06-007": {
+  "blind": "Pseudonymisierung ersetzt identifizierende Merkmale durch Kennzeichen; mit getrennt aufbewahrter Zusatzinformation (Schlüssel) ist die Zuordnung wieder möglich, daher weiter personenbezogen (DSGVO gilt). Anonymisierung entfernt den Personenbezug dauerhaft, DSGVO gilt nicht.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Bei der Pseudonymisierung werden identifizierende Merkmale durch ein Pseudonym ersetzt. Mit der getrennt aufbewahrten Zuordnungstabelle kann die Person wieder identifiziert werden, die DSGVO gilt weiter. Bei der Anonymisierung ist der Personenbezug dauerhaft entfernt und nicht wiederherstellbar, die DSGVO gilt dann nicht.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Pseudonym heißt man tauscht den Namen gegen eine Nummer, mit einer Liste kann man wieder rausfinden wer das ist. Bei anonym kann das keiner mehr, egal was man macht.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Pseudo: Name -> ID, Schlüssel getrennt, rückführbar; Anonym: kein Personenbezug, nicht rückführbar",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Bei der Pseudonymisierung werden Namen durch Nummern ersetzt.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Bei der Pseudonymisierung sind die Daten nicht mehr zurückführbar, bei der Anonymisierung kann man sie mit einem Schlüssel wieder zuordnen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Pseudonymisierung und Anonymisierung sind das gleiche, beide verschlüsseln die Daten damit die DSGVO nicht mehr gilt.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Pseudonymisierung ersetzt den Namen durch ein Kennzeichen, dadurch ist es kein personenbezogenes Datum mehr und eine Zuordnung mit Schlüssel ist unmöglich.",
+    "punkte": 0.25
+   }
+  ],
+  "grund": "Falsch 0,5: beide Verfahren vertauscht bzw. Folgerung falsch; bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M06-545": {
+  "blind": "RAID 0: 16 TB; RAID 1 (2 Platten): 4 TB; RAID 5: 12 TB; RAID 10: 8 TB.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "RAID 0: 16 TB",
+     "RAID 1: 4 TB",
+     "RAID 5: 12 TB",
+     "RAID 10: 8 TB"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "RAID 0: alle Platten zusammen, also 16TB",
+     "RAID 1: eine ist nur Kopie, also 4TB",
+     "RAID 5: eine Platte geht für Parität drauf, 12TB",
+     "RAID 10: die Hälfte, also 8TB"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "RAID 0 = 4x4 = 16 TB",
+     "RAID 1 = 4 TB",
+     "RAID 5 = (4-1)x4 = 12 TB",
+     "RAID 10 = 8 TB"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "RAID 0: 16 TB",
+     "RAID 1: 4 TB",
+     "RAID 5: 16 TB",
+     "RAID 10: 4 TB"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "RAID 0: 4 TB",
+     "RAID 1: 16 TB",
+     "RAID 5: 8 TB",
+     "RAID 10: 12 TB"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "RAID 0: 8 TB",
+     "RAID 1: 8 TB",
+     "RAID 5: 16 TB",
+     "RAID 10: 16 TB"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "RAID 0: 12 TB",
+     "RAID 1: 2 TB",
+     "RAID 5: 4 TB",
+     "RAID 10: 16 TB"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Zwei richtige Antworten auf die in der Frage jetzt genannte Schreibform gebracht („RAID0“ ohne Leerzeichen erkennt die App nicht sicher, der Lerner bestätigt dann selbst).",
+  "fragetext": 0
+ },
+ "M06-546": {
+  "blind": "Ausfallsicherheit: RAID 5 verkraftet genau eine Platte, RAID 10 sicher eine und bis zu zwei, wenn sie aus verschiedenen Spiegelpaaren stammen. Schreibleistung: RAID 10 ist höher, RAID 5 hat die Write Penalty durch Paritätsberechnung. Rebuild: RAID 10 ist schneller (nur Kopie des Spiegelpartners), RAID 5 muss alle Platten lesen und rechnen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ausfallsicherheit: RAID 5 toleriert exakt einen Plattenausfall, RAID 10 mindestens einen und bis zu zwei, sofern verschiedene Mirror-Sets betroffen sind. Schreibleistung: RAID 10 ist besser, da bei RAID 5 die Write Penalty durch Paritätsberechnung anfällt. Rebuild: RAID 10 ist deutlich schneller, weil nur der Spiegelpartner kopiert wird, während RAID 5 alle Platten lesen und die Daten neu berechnen muss.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Bei RAID 5 darf nur eine Platte kaputtgehen, bei RAID 10 können auch zwei ausfallen, wenn es nicht die beiden sind, die dasselbe gespeichert haben. Schreiben geht bei RAID 10 schneller, weil RAID 5 immer noch Prüfdaten ausrechnen muss. Nach einem Ausfall ist RAID 10 auch schneller wieder fertig, weil einfach die Kopie rübergezogen wird, bei RAID 5 muss alles aus den anderen Platten zusammengerechnet werden und das dauert lange.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "- Ausfallsicherheit: R5 = 1 Platte; R10 = 1, max. 2 (je Spiegel eine)\n- Schreiben: R10 schneller, R5 langsamer (Parität)\n- Rebuild: R10 kurz (nur Spiegel kopieren), R5 lang (alle Platten lesen + XOR)",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "RAID 5 kann eine Platte verlieren und RAID 10 bis zu zwei, wenn sie in verschiedenen Paaren sind. Beim Schreiben ist RAID 5 schneller, weil es auf mehr Platten verteilt. Die Wiederherstellung ist ungefähr gleich.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "RAID 5 ist ausfallsicherer, weil zwei Platten ausfallen dürfen, RAID 10 nur eine. RAID 5 schreibt schneller als RAID 10. Der Rebuild ist bei RAID 5 auch kürzer, weil die Parität schon da ist.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "RAID 10 verkraftet immer jede beliebige Kombination von zwei Ausfällen. RAID 5 gar keinen, weil die Parität nur für die Geschwindigkeit ist. Schreiben und Rebuild sind bei beiden identisch, da beide vier Platten haben.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "RAID 5 hat keine Write Penalty, die hat nur RAID 10 wegen der Parität. Deshalb dauert auch der Rebuild bei RAID 10 länger, weil die Parität vom Mirror neu berechnet werden muss. Bei der Ausfallsicherheit liegt RAID 5 vorn.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Falsch 0,5 bis 1,0: RAID 5 und RAID 10 vertauscht, alle Fachwörter stehen da; bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M06-547": {
+  "blind": "Nein. RAID 10 (1+0) stripet über Spiegelpaare, RAID 0+1 spiegelt zwei Stripe-Sets. Bei RAID 0+1 legt ein Ausfall das ganze Stripe-Set lahm, ein weiterer Ausfall im anderen Set bedeutet Datenverlust; RAID 10 verkraftet mehr Kombinationen und baut schneller wieder auf. Kapazität ist gleich.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Nein. RAID 10 ist ein Stripe über Mirror-Sets, RAID 0+1 ein Mirror aus zwei Stripe-Sets. Fällt bei 0+1 eine Platte aus, ist das gesamte Stripe-Set degradiert und ein Ausfall im zweiten Set führt zum Datenverlust. RAID 10 verliert nur Daten, wenn beide Platten desselben Spiegels ausfallen, und der Rebuild umfasst nur eine Platte.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Nein, die Reihenfolge ist anders. Bei RAID 10 werden erst immer zwei Platten als Kopie zusammengesteckt und dann die Daten auf die Paare verteilt. Bei 0+1 werden erst die Daten auf zwei Platten verteilt und das Ganze dann nochmal kopiert. Das ist schlechter, weil bei einer kaputten Platte gleich eine ganze Seite ausfällt und danach fast jede weitere kaputte Platte auf der anderen Seite alles zerstört.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "- Nein\n- 10: erst spiegeln, dann stripen\n- 0+1: erst stripen, dann spiegeln\n- 10 ausfallsicherer: 2. Ausfall nur bei Spiegelpartner kritisch (1 von 3), bei 0+1 2 von 3\n- Rebuild bei 10 schneller",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Nein, sie sind nicht gleich. RAID 10 spiegelt zuerst und stripet dann, RAID 0+1 macht es andersherum. Am Ende ist die Sicherheit aber dieselbe.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Ja, beide kombinieren Striping und Mirroring mit vier Platten und haben 8 TB, nur der Name ist anders geschrieben.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Nein. RAID 10 stripet zuerst und spiegelt dann die Stripe-Sets, RAID 0+1 spiegelt zuerst und stripet dann. Deshalb ist RAID 0+1 ausfallsicherer.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Nein, weil RAID 0+1 mit Parität arbeitet und RAID 10 mit Mirroring. Darum kann RAID 0+1 jede beliebige zweite Platte verlieren.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Falsch 0,5: „Nein“ und die Stripe-Sets stimmen, nur die Zuordnung ist vertauscht; bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M06-734": {
+  "blind": "Security by Design: Sicherheit wird von Anfang an in Anforderungen, Architektur und Entwicklung eingeplant (z. B. Rollen- und Berechtigungskonzept, verschlüsselte Übertragung in der Architektur, Threat Modeling). Security by Default: Die Voreinstellungen im Auslieferungszustand sind die sichersten, ohne Zutun des Nutzers (z. B. neue Konten nur mit Mindestrechten, MFA aktiviert, kein Standardpasswort, Mitarbeiter sehen nur eigene Zeiten).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Security by Design bedeutet, dass IT-Sicherheit bereits in Anforderungsanalyse und Architektur über den gesamten Entwicklungszyklus berücksichtigt wird; im Projekt z. B. ein Rollen- und Berechtigungskonzept im Pflichtenheft. Security by Default heißt, dass das System im Auslieferungszustand sicher konfiguriert ist; z. B. erhalten neue Benutzerkonten nur die minimalen Rechte.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Bei Security by Design denkt man von Anfang an an die Sicherheit und klebt sie nicht erst am Ende dran, z. B. wird schon beim Planen festgelegt, dass die Stempelzeiten nur verschlüsselt verschickt werden. Security by Default heißt, dass alles schon sicher eingestellt ist, wenn man es bekommt, z. B. muss jeder beim ersten Anmelden ein eigenes Passwort setzen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "- by Design: Sicherheit ab Planung, Teil der Architektur; Bsp.: Bedrohungsanalyse vor Programmierstart\n- by Default: sichere Voreinstellungen ohne Zutun; Bsp.: Mitarbeiter sieht standardmäßig nur eigene Zeiten",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Security by Design heißt, dass Sicherheit von Beginn an in die Entwicklung eingeplant wird, z. B. durch Verschlüsselung der Datenbank im Konzept. Security by Default ist, wenn die Sicherheit später per Update nachgeliefert wird.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Security by Design sind die sicheren Voreinstellungen, z. B. MFA ist ab Werk an. Security by Default heißt, dass Sicherheit schon in der Planung berücksichtigt wird, z. B. durch eine Bedrohungsanalyse.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Security by Design meint, dass die Oberfläche der Zeiterfassung sicher und übersichtlich gestaltet wird, z. B. mit großen Buttons. Security by Default heißt, dass standardmäßig alle Nutzer Adminrechte bekommen, damit niemand ausgesperrt wird.",
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": "Security by Design: Sicherheit wird nach der Abnahme durch einen Penetrationstest hinzugefügt. Security by Default: Der Kunde kann selbst alle Schutzfunktionen einschalten, die am Anfang deaktiviert sind, z. B. Verschlüsselung.",
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Falsch 0,75 bis 1,0: Design und Default vertauscht bzw. verdreht; bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M06-751": {
+  "blind": "(a) Auftragsverarbeitung, AV-Vertrag nach Art. 28 DSGVO. (b) Drittlandübermittlung (Art. 44 ff.): zulässig bei Angemessenheitsbeschluss (EU-US Data Privacy Framework, wenn der Anbieter zertifiziert ist), sonst Standardvertragsklauseln mit Transfer-Folgenabschätzung und ergänzenden Maßnahmen. (c) Einwilligung (Art. 6 Abs. 1 a) oder berechtigtes Interesse (f); Rechte: Information, Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch gegen Direktwerbung (Art. 21), Widerruf, Beschwerde.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "(a) Es liegt eine Auftragsverarbeitung vor, erforderlich ist ein AVV nach Art. 28 DSGVO. (b) Es handelt sich um eine Drittlandübermittlung; zulässig über den Angemessenheitsbeschluss zum EU-US Data Privacy Framework bei zertifiziertem Anbieter, andernfalls über Standardvertragsklauseln samt Transfer Impact Assessment. (c) Rechtsgrundlage kann Art. 6 Abs. 1 lit. a (Einwilligung) oder lit. f (berechtigtes Interesse) sein; Betroffene haben Auskunfts-, Berichtigungs-, Löschungs- und Widerspruchsrecht nach Art. 21.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "a) Die US-Firma arbeitet nur im Auftrag und nach Ansage, dafür braucht man einen Auftragsverarbeitungsvertrag. b) Die Daten verlassen die EU und in den USA gilt nicht derselbe Schutz. Das geht, wenn der Anbieter beim Datenschutzabkommen zwischen EU und USA mitmacht oder man die vorgefertigten EU-Vertragsklauseln unterschreibt. c) Entweder die Kunden sagen vorher ausdrücklich Ja, oder die Firma hat ein berechtigtes Interesse an Werbung. Die Kunden dürfen fragen, was gespeichert ist, Falsches ändern und löschen lassen und der Werbung jederzeit widersprechen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "a) Auftragsverarbeitung, AV-Vertrag (Art. 28)\nb) Drittland USA -> Data Privacy Framework (Zertifizierung prüfen) oder SCC\nc) Einwilligung oder berechtigtes Interesse; Rechte: Auskunft, Löschung, Berichtigung, Widerspruch, Widerruf, Datenübertragbarkeit",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Das ist eine Auftragsverarbeitung und man braucht einen AV-Vertrag. Weil die Server in den USA stehen, ist das ein Problem, aber mit dem AV-Vertrag ist das abgedeckt. Die Kunden müssen einwilligen und dürfen ihre Daten löschen lassen.",
+    "punkte": 0.57
+   },
+   {
+    "art": "falsch",
+    "a": "a) Das ist eine gemeinsame Verantwortlichkeit, dafür braucht man ein NDA. b) In den USA gilt die DSGVO automatisch, also gibt es kein Problem. c) Marketing ist immer erlaubt, weil die Kunden schon mal bestellt haben. Rechte haben sie dabei keine.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "a) Funktionsübertragung, man braucht nur ein SLA. b) Das Privacy Shield regelt das, da muss man nichts weiter tun. c) Rechtsgrundlage ist die Vertragserfüllung, weil Werbung zum Kauf gehört, ein Widerspruch ist deshalb nicht möglich.",
+    "punkte": 0.14
+   },
+   {
+    "art": "falsch",
+    "a": "a) Auftragsverarbeitung, deshalb ist allein der US-Anbieter verantwortlich und es braucht keinen Vertrag. b) Standardvertragsklauseln verbieten die Speicherung in den USA. c) Berechtigtes Interesse gilt, die Kunden können nur widersprechen, wenn sie vorher eingewilligt haben.",
+    "punkte": 0.71
+   }
+  ],
+  "grund": "Falsch 0,71: richtige Begriffe mit verdrehter Aussage; bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M06-995": {
+  "blind": "Ausfallsicherheit: Fällt eine Platte aus, bleiben die Daten auf der zweiten verfügbar und der Betrieb läuft weiter. Höhere Leseleistung durch paralleles Lesen von beiden Platten.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Redundanz durch Spiegelung: Ausfall einer Festplatte führt nicht zum Datenverlust.",
+     "Höhere Leseperformance, da parallel von beiden Datenträgern gelesen werden kann."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Wenn eine Platte kaputtgeht, sind alle Sachen noch auf der anderen da.",
+     "Man kann schneller lesen, weil beide Platten gleichzeitig Daten liefern können."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "weiterarbeiten trotz Plattenausfall",
+     "einfacher, schneller Rebuild (nur kopieren)"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Ausfallsicherheit, eine Platte darf ausfallen.",
+     "Doppelt so viel Speicherplatz."
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Doppelte Schreibgeschwindigkeit durch Striping.",
+     "Die volle Kapazität beider Platten ist nutzbar."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Ersetzt das Backup, weil gelöschte Dateien auf der zweiten Platte erhalten bleiben.",
+     "Schutz vor Ransomware durch die Spiegelung."
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die Parität wird auf beide Platten verteilt und spart Speicherplatz.",
+     "Beide Platten dürfen gleichzeitig ausfallen, ohne dass Daten verloren gehen."
+    ],
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Falsch 0,67: Spiegelung als Backup bzw. zwei Ausfälle zugleich, Fachwörter richtig; bekannte Grenze.",
+  "fragetext": 0
+ }
+}

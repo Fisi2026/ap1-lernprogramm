@@ -227,8 +227,8 @@
     "gebiet": "A3",
     "typ": "erklaeren",
     "schwierigkeit": 1,
-    "frage": "Erkläre den Begriff: Pseudonymisierung",
-    "musterloesung": "Pseudonymisierung ist ein Verfahren, bei dem personenbezogene Daten so verarbeitet werden, dass sie ohne den Einsatz zusätzlicher Informationen nicht mehr einer bestimmten Person zugeordnet werden können. Dies erfordert einen separaten Schlüssel oder ein ID-Mapping. Im Gegensatz zur Anonymisierung ist Pseudonymisierung rückgängig zu machen: Mit dem Schlüssel kann die Person wieder identifiziert werden. Beispiel: Kundendaten werden unter der Nummer '12345' gespeichert, der zugehörige Name + die Zuordnung befinden sich in einer separaten, geschützten Datei.",
+    "frage": "Erkläre den Begriff: Pseudonymisierung und grenze sie von der Anonymisierung ab.",
+    "musterloesung": "Pseudonymisierung ist ein Verfahren, bei dem personenbezogene Daten so verarbeitet werden, dass sie ohne den Einsatz zusätzlicher Informationen nicht mehr einer bestimmten Person zugeordnet werden können. Dies erfordert einen separaten Schlüssel oder ein ID-Mapping. Im Gegensatz zur Anonymisierung ist Pseudonymisierung rückgängig zu machen: Mit dem Schlüssel kann die Person wieder identifiziert werden. Bei der Anonymisierung ist der Personenbezug dagegen endgültig entfernt. Beispiel: Kundendaten werden unter der Nummer '12345' gespeichert, der zugehörige Name + die Zuordnung befinden sich in einer separaten, geschützten Datei.",
     "punkteliste": {
       "punkte": [
         {
@@ -256,7 +256,9 @@
               "Personenbezug",
               "Identität",
               "Klarnamen",
-              "Identifikationsmerkmale"
+              "Identifikationsmerkmale",
+              "Klarname",
+              "identifizierende Merkmale"
             ],
             [
               "zusätzliche Informationen",
@@ -294,7 +296,13 @@
               "nicht erkennen",
               "nicht mehr erkennen",
               "nicht erkennbar",
-              "nicht mehr erkennbar"
+              "nicht mehr erkennbar",
+              "durch ein Kennzeichen",
+              "durch Kennzeichen",
+              "Pseudonym ersetzt",
+              "Token",
+              "gegen eine Nummer",
+              "Name ID"
             ]
           ]
         },
@@ -339,7 +347,8 @@
               "zweite Liste",
               "Übersetzungstabelle",
               "Verknüpfungstabelle",
-              "Code-Liste"
+              "Code-Liste",
+              "mit einer Liste"
             ]
           ]
         },
@@ -350,8 +359,6 @@
           "begriffe": [
             [
               "rückgängig",
-              "umkehrbar",
-              "reversibel",
               "wieder identifiziert",
               "wieder bestimmbar",
               "wieder zugeordnet",
@@ -384,7 +391,14 @@
               "identifizieren Schlüssel",
               "wieder ermitteln",
               "umkehren",
-              "umgekehrt werden"
+              "umgekehrt werden",
+              "ist umkehrbar",
+              "umkehrbar ist",
+              "bleibt umkehrbar",
+              "umkehrbar mit",
+              "ist reversibel",
+              "Rückzuordnung",
+              "Rückführung"
             ]
           ]
         },
@@ -394,10 +408,27 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Anonymisierung",
-              "anonymisiert",
-              "anonymisieren",
-              "anonymisierte"
+              "endgültig",
+              "unwiderruflich",
+              "unumkehrbar",
+              "irreversibel",
+              "nicht umkehrbar",
+              "nicht reversibel",
+              "nicht mehr rückgängig",
+              "nicht rückgängig",
+              "für immer",
+              "dauerhaft entfernt",
+              "kein Personenbezug mehr",
+              "keinen Personenbezug mehr",
+              "nie wieder",
+              "niemand mehr",
+              "gar nicht mehr",
+              "überhaupt nicht mehr",
+              "bleiben personenbezogen",
+              "weiterhin personenbezogen",
+              "keiner mehr",
+              "kein Personenbezug",
+              "nicht rückführbar"
             ]
           ]
         }
@@ -9047,7 +9078,15 @@
               "gleich am Anfang",
               "am Anfang",
               "eingeplant",
-              "von der ersten"
+              "von der ersten",
+              "Anforderungsanalyse",
+              "Teil der Anforderungen",
+              "Softwareentwurf",
+              "vor dem Programmieren",
+              "bereits im Entwurf",
+              "gesamten Entwicklungszyklus",
+              "ganzen Entwicklungszyklus",
+              "gesamten Lebenszyklus"
             ]
           ]
         },
@@ -9093,7 +9132,9 @@
               "Codeprüfung",
               "Schwachstellen",
               "Risikoanalyse",
-              "verschlüsseln"
+              "verschlüsseln",
+              "Risiken analysiert",
+              "Angriffsszenarien"
             ]
           ]
         },
@@ -9132,7 +9173,11 @@
               "bei Lieferung",
               "Voreingestellte",
               "sofort sicher",
-              "Standardmäßige"
+              "Standardmäßige",
+              "out of the box",
+              "nichts umstellen",
+              "nichts einstellen",
+              "ohne Zutun"
             ]
           ]
         },
@@ -9184,7 +9229,10 @@
               "erst freigeben",
               "Zwei-Faktor aktiv",
               "nur HTTPS",
-              "standardmäßig aus"
+              "standardmäßig aus",
+              "Mindestrechte",
+              "Mindestrechten",
+              "MFA aktiv"
             ]
           ]
         }
@@ -9875,7 +9923,10 @@
               "stirbt",
               "den Geist aufgibt",
               "streikt",
-              "hinüber"
+              "hinüber",
+              "doppelt vor",
+              "Verfügbarkeit",
+              "Fehlertoleranz"
             ],
             [
               "erhalten",
@@ -9924,7 +9975,10 @@
               "im laufenden Betrieb",
               "weiterhin nutzbar",
               "weiter verfügbar",
-              "übernimmt"
+              "übernimmt",
+              "doppelt vor",
+              "Verfügbarkeit",
+              "Fehlertoleranz"
             ]
           ]
         },
@@ -9945,7 +9999,8 @@
               "Daten abrufen",
               "Daten laden",
               "Dateien öffnen",
-              "Dateien laden"
+              "Dateien laden",
+              "Leseraten"
             ],
             [
               "schneller",
@@ -9960,7 +10015,10 @@
               "gleichzeitig",
               "höhere Leistung",
               "bessere Performance",
-              "von beiden Platten"
+              "von beiden Platten",
+              "höhere Leserate",
+              "bessere Leseraten",
+              "höhere Leseraten"
             ]
           ]
         },
@@ -10002,7 +10060,9 @@
               "einfach ersetzen",
               "neue Platte rein",
               "neue Platte einbauen",
-              "Rebuild"
+              "Rebuild",
+              "einfacher Wiederaufbau",
+              "schneller Wiederaufbau"
             ]
           ]
         }

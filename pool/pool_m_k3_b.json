@@ -1981,7 +1981,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 2,
     "rechner": true,
-    "frage": "Aufgabe 5: Ein Unternehmen betreibt einen Dateiserver mit vier Festplatten zu je 4 TB. Die Geschäftsführung möchte die Ausfallsicherheit erhöhen. 5.1 (4 Punkte, je RAID-Level 1 Punkt): Berechnen Sie die nutzbare Speicherkapazität für die folgenden RAID-Konfigurationen: RAID 0 mit vier Festplatten, RAID 1 mit zwei der vier Festplatten, RAID 5 mit vier Festplatten, RAID 10 mit vier Festplatten.",
+    "frage": "Aufgabe 5: Ein Unternehmen betreibt einen Dateiserver mit vier Festplatten zu je 4 TB. Die Geschäftsführung möchte die Ausfallsicherheit erhöhen. 5.1 (4 Punkte, je RAID-Level 1 Punkt): Berechnen Sie die nutzbare Speicherkapazität für die folgenden RAID-Konfigurationen: RAID 0 mit vier Festplatten, RAID 1 mit zwei der vier Festplatten, RAID 5 mit vier Festplatten, RAID 10 mit vier Festplatten. Schreiben Sie in jedes Feld ein RAID-Level und sein Ergebnis, in der Form „RAID 6: 20 TB“.",
     "musterloesung": "Erwartete Aussagen (je 1 Punkt):\n• RAID 0 mit vier Platten: 4 × 4 TB = 16 TB – Striping ohne Redundanz, die volle Kapazität ist nutzbar.\n• RAID 1 mit zwei Platten: 4 TB – Spiegelung, die zweite Platte enthält eine identische Kopie.\n• RAID 5 mit vier Platten: (4 − 1) × 4 TB = 12 TB – die Kapazität einer Platte wird für die verteilte Parität gebraucht.\n• RAID 10 mit vier Platten: 16 TB ÷ 2 = 8 TB – zwei gespiegelte Paare, die Hälfte geht für die Spiegelung ab.",
     "schluesselbegriffe": {
       "pflicht": [
@@ -2018,7 +2018,56 @@
     },
     "erklaerungKurz": "RAID 0: 16 TB · RAID 1 (zwei Platten): 4 TB · RAID 5: 12 TB · RAID 10: 8 TB.",
     "erklaerungLang": "Die Nettokapazität ist der Rohspeicher minus dem, was die Redundanz kostet.\n• RAID 0: 4 × 4 TB = 16 TB – Striping, keine Redundanz.\n• RAID 1 aus zwei Platten: 4 TB – die zweite Platte ist die Spiegelkopie.\n• RAID 5: (4 − 1) × 4 TB = 12 TB – eine Plattenkapazität für die Parität.\n• RAID 10: 16 TB ÷ 2 = 8 TB – zwei gespiegelte Paare.\nMerke: RAID 0 = n, RAID 5 = n − 1, RAID 6 = n − 2, RAID 1/10 = die Hälfte.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "punkteliste": {
+      "nennungen": 4,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "RAID 0 mit vier Platten: 16 TB",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "RAID 0 16",
+              "RAID 0 16TB"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "RAID 1 mit zwei Platten: 4 TB",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "RAID 1 4 TB",
+              "RAID 1 4TB"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "RAID 5 mit vier Platten: 12 TB",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "RAID 5 12",
+              "RAID 5 12TB"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "RAID 10 mit vier Platten: 8 TB",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "RAID 10 8",
+              "RAID 10 8TB"
+            ]
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "M06-546",
@@ -2070,7 +2119,10 @@
           "2 Platten",
           "2 Ausfälle",
           "RAID 10 zwei Ausfälle",
-          "einen aushalten"
+          "einen aushalten",
+          "eines beliebigen Laufwerks",
+          "jeder zweite Ausfall",
+          "nur ein Laufwerk"
         ],
         [
           "Parität",
@@ -2088,7 +2140,9 @@
           "RAID 5 langsamer schreiben",
           "RAID 5 Schreibleistung schlechter",
           "RAID 10 schreibt schneller",
-          "RAID 5 schreibt langsamer"
+          "RAID 5 schreibt langsamer",
+          "vier I/O-Operationen",
+          "Prüfdaten"
         ],
         [
           "Rebuild",
@@ -2114,7 +2168,9 @@
           "Wiederherstellen dauert",
           "Rebuild länger",
           "RAID 10 schneller fertig",
-          "RAID 10 schneller wiederhergestellt"
+          "RAID 10 schneller wiederhergestellt",
+          "Resync",
+          "Neuaufbau"
         ]
       ],
       "kuer": [
