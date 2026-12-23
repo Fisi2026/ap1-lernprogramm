@@ -22,7 +22,7 @@ v.fehler.forEach(/** @param {any} e */ e => melde(e.id, e.meldung));
 // 2) Zusatzregeln über den ganzen Pool
 const themen = new Set(Object.keys(L.THEMA_RELEVANZ));
 /* M09 „Unser Unterricht" hat eine eigene kanonische Themenliste (L.M09_THEMEN, Single Source in
-   logik.js). Sie ist bewusst NICHT Teil von THEMA_RELEVANZ, weil das die Gewichtungstabelle der
+   neu/src/kern/tabellen/gebiete.ts). Sie ist bewusst NICHT Teil von THEMA_RELEVANZ, weil das die Gewichtungstabelle der
    AP1-Ziehung ist und M09 dort nicht vorkommen darf. Für die Validierung gilt je Modul die
    passende Liste. */
 const m09Themen = new Set(L.M09_THEMEN);

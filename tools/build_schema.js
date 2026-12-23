@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /* build_schema.js – #22 (Arbeitspaket 29 Ideen, G1.1)
    Erzeugt das deklarative JSON-Schema (Draft-07) des Fragenpools: tools/schema/frage.schema.json.
-   QUELLE der Wahrheit für die Feldregeln bleibt L.validateFragen in logik.js – dieses Schema ist der
+   QUELLE der Wahrheit für die Feldregeln bleibt L.validateFragen in neu/src/kern/validierung.ts – dieses Schema ist der
    maschinenlesbare, pro-Typ-strenge Spiegel davon (für validate_schema.js/CI/Editoren).
    Analog zu fragen.js: die .json ist GENERIERT – nicht von Hand editieren, sondern hier anpassen und
    `node tools/build_schema.js` neu bauen.  Aufruf im Training-Ordner. */
 "use strict";
 const fs = require("fs"), path = require("path");
 const OUT = path.join(__dirname, "schema", "frage.schema.json");
-/* Gebiets-Codes aus der Single Source L.GEBIETE (logik.js) statt als vierte Kopie hier. */
+/* Gebiets-Codes aus der Single Source L.GEBIETE (neu/src/kern/tabellen/gebiete.ts) statt als vierte Kopie hier. */
 const L = require(path.join(__dirname, "kern.js"));   // N34 T6a (E56): Rechenkern aus neu/src/kern/*.ts, nicht mehr logik.js
 const TIPP_MAX = require("./tipp_regeln.js").MAX;
 const GEBIET_CODES = L.GEBIETE.map(/** @param {any} g */ g => Array.isArray(g) ? g[0] : g);
@@ -56,7 +56,7 @@ const base = {
        keine einzige dazu) – und `validate_schema` blieb gruen, weil es genau das pruefte, was das
        Artefakt noch sagte. Wer ein GENERIERTES Artefakt von Hand ergaenzt, verliert die Ergaenzung
        beim naechsten Lauf, ohne dass etwas rot wird.
-       ►► Die Codes kommen aus L.GEBIETE (logik.js), damit es EINE Quelle bleibt. */
+       ►► Die Codes kommen aus L.GEBIETE (tabellen/gebiete.ts), damit es EINE Quelle bleibt. */
     gebiet: { enum: GEBIET_CODES },
     typ: { enum: ["mc", "freitext", "lueckentext", "zuordnung", "bild", "erklaeren", "mehrfach", "mtf",
       "kreuztabelle", "szenario2", "reihenfolge", "dropdown", "hotspot", "fehlersuche", "rechenassistent",

@@ -39,19 +39,10 @@ import re
 import sys
 from pathlib import Path
 
+from katalog_parse import DATEN, daten_da
+
 HIER = os.path.dirname(os.path.abspath(__file__))
 WURZEL = os.path.dirname(os.path.dirname(HIER))
-# N40 V2 (09.10.2026, E66): die Katalog-DATEN liegen privat in ../Buch/katalog (Repo Fisi2026/ap1-buch),
-# nicht im oeffentlichen Repo - die OCR traegt den ©-Vermerk des Katalog-Herausgebers. Fehlen sie: Meldung, rc 2.
-DATEN = os.path.normpath(os.path.join(os.path.dirname(os.path.dirname(HIER)), "..", "Buch", "katalog"))
-
-
-def daten_da():
-    if os.path.isdir(DATEN):
-        return
-    sys.stderr.write(f"Katalog-Daten fehlen: {DATEN!s} - sie liegen privat im Repo Fisi2026/ap1-buch "
-                     "(bash tools/einrichten.sh holt es nach ../Buch).\n")
-    sys.exit(2)
 KATALOG = os.path.join(DATEN, "katalog_teil1.json")
 
 # Woerter, die kein Fachbegriff sind. Bewusst kurz gehalten: lieber ein Kandidat zu viel als
