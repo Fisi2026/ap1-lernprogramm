@@ -7,7 +7,7 @@
    Antwort: `werte = { zeiten: { [id]: { start, ende } }, vorgaenger: { [id]: id[] } }`.
    ============================================================================ */
 import { ganttBerechne } from "../terminplan.ts";
-import { istObjekt, istText, istZahl } from "../pruefe.ts";
+import { istGanz, istGefuellt, istObjekt, istText, istZahl, texteAus } from "../pruefe.ts";
 import { fehlerDerVorgaenge, vorgaenge, type Vorgang } from "./netzplan_rechnen.ts";
 import { istHalbePunkte } from "./punkteliste.ts";
 import { saubereZahl } from "./zahlfeld.ts";
@@ -31,7 +31,7 @@ export function achse(frage: NeuFrage): Achse {
 export const fragtBalken = (frage: NeuFrage): boolean => istObjekt(frage.abfrage) && frage.abfrage.balken === true;
 export const fragtDeps = (frage: NeuFrage): boolean => istObjekt(frage.abfrage) && frage.abfrage.abhaengigkeiten === true;
 /** Die vorgezeichneten (nicht abgefragten) Vorgaenge. */
-export const gegebene = (frage: NeuFrage): ReadonlySet<string> => new Set(Array.isArray(frage.gegeben) ? frage.gegeben.filter(istText) : []);
+export const gegebene = (frage: NeuFrage): ReadonlySet<string> => new Set(texteAus(frage.gegeben));
 
 function fehler(frage: NeuFrage): string[] {
   const aus = fehlerDerVorgaenge(frage);
@@ -72,15 +72,12 @@ export function lerner(frage: NeuFrage, werte: unknown): Lerner {
     const z = Object.hasOwn(zeiten, id) ? zeiten[id] : undefined;
     const x = istObjekt(z) && Object.hasOwn(z, feld) ? z[feld] : undefined;
     if (istZahl(x)) return Number.isFinite(x) ? x : null;
-    return istText(x) && x.trim() !== "" ? saubereZahl(x, einheit) : null;
+    return istGefuellt(x) ? saubereZahl(x, einheit) : null;
   };
   return {
     start: (id) => tag(id, "start"),
     ende: (id) => tag(id, "ende"),
-    vorgaenger: (id) => {
-      const l = Object.hasOwn(deps, id) ? deps[id] : undefined;
-      return Array.isArray(l) ? [...new Set(l.filter(istText))].filter((p) => p !== id && ids.has(p)) : [];
-    },
+    vorgaenger: (id) => [...new Set(Object.hasOwn(deps, id) ? texteAus(deps[id]) : [])].filter((p) => p !== id && ids.has(p)),
   };
 }
 
@@ -170,9 +167,9 @@ function pruefeAchse(frage: NeuFrage, need: Need, s: ReadonlyMap<string, Tage> |
   need("zeitachse", z !== null);
   if (!z) return;
   need("zeitachse.von (0 oder 1)", z.von === 0 || z.von === 1);
-  const bis = istZahl(z.bis) && Number.isInteger(z.bis) ? z.bis : null;
+  const bis = istGanz(z.bis) ? z.bis : null;
   need("zeitachse.bis (ganze Zahl bis 366)", bis !== null && bis >= 1 && bis <= MAX_TAGE);
-  need("zeitachse.einheit (nicht leer)", istText(z.einheit) && z.einheit.trim() !== "");
+  need("zeitachse.einheit (nicht leer)", istGefuellt(z.einheit));
   if (s && bis !== null) need("zeitachse.bis (reicht bis zum Projektende)", [...s.values()].every((t) => t.ende <= bis));
 }
 

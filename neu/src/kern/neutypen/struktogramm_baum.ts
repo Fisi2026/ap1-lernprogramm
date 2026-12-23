@@ -1,7 +1,7 @@
 /* T6 (PLAN_IHK_TYPEN 4.6): das Struktogramm als Baum. Frage (`soll`, `vorgabe`, `alternativ`) und Antwort (`werte.baum`)
    werden auf EINE Form gebracht: jeder Block hat `art`, `text` und eine Liste von Zweigen (ein Fall ist selbst ein Block).
    ⛔ Importe relativ mit Endung `.ts` (E49). */
-import { istObjekt, istText, istZahl } from "../pruefe.ts";
+import { istGefuellt, istObjekt, istText, istZahl } from "../pruefe.ts";
 
 /** Je Art: Anzeigename, Schluessel des Textes in der Frage und die Zweige als [Schluessel, Anzeigename]. */
 export interface ArtInfo { titel: string; textFeld: string; zweige: ReadonlyArray<readonly [string, string]> }
@@ -43,7 +43,7 @@ function sollKnoten(x: unknown, inFaellen: boolean, tiefe: number): SollKnoten |
   if (!istText(art) || (art === "fall") !== inFaellen) return null;
   const info = ARTEN.get(art);
   const text = info ? x[info.textFeld] : undefined;
-  if (!info || !istText(text) || text.trim() === "") return null;
+  if (!info || !istGefuellt(text)) return null;
   const zweige: SollKnoten[][] = [];
   for (const [feld] of info.zweige) {
     const z = sollListe(x[feld], art === "auswahl", tiefe + 1);

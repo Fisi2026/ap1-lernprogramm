@@ -4,7 +4,7 @@
    Treffer in Normalform (`code_norm.ts`) = sicher; Nichttreffer = unsicher (es gibt gleichwertige andere Loesungen);
    leeres Feld bzw. unveraenderte Vorgabe = sicher falsch.
    ============================================================================ */
-import { istObjekt, istText, istZahl, listeAus } from "../pruefe.ts";
+import { istGefuellt, istObjekt, istText, istZahl, listeAus, texteAus } from "../pruefe.ts";
 import { codeZeile, sollForm, sqlForm, SQL_KLAUSELN, zerlegeSql } from "./code_norm.ts";
 import { istHalbePunkte } from "./punkteliste.ts";
 import type { ElementUrteil, Need, NeuFrage, NeuTyp } from "./vertrag.ts";
@@ -70,7 +70,7 @@ function zeilenSucher(frage: NeuFrage, text: string): Sucher {
   const getroffen: string[] = [];
   return {
     trifft(e) {
-      const soll = Array.isArray(e.soll) ? e.soll.filter(istText).map(codeZeile) : [];
+      const soll = texteAus(e.soll).map(codeZeile);
       const i = frei.findIndex((z) => soll.includes(z));
       if (i >= 0) getroffen.push(...frei.splice(i, 1));
       return i >= 0;
@@ -106,7 +106,6 @@ function maximum(frage: NeuFrage): number {
 }
 const muster = (frage: NeuFrage): string => (istText(frage.musterloesung) ? frage.musterloesung : "");
 
-const gefuellt = (x: unknown): x is string => istText(x) && x.trim() !== "";
 /** Eine nicht leere Liste, deren Eintraege alle `w` bestehen. */
 const istListe = (x: unknown, w: (e: unknown) => boolean): boolean => Array.isArray(x) && x.length > 0 && x.every(w);
 
@@ -121,12 +120,12 @@ function pruefeForm(frage: NeuFrage, need: Need): void {
 function pruefeElemente(frage: NeuFrage, need: Need): void {
   const alle = roh(frage);
   const ids = alle.map((e) => e.id);
-  need("id (eindeutig, nicht leer)", ids.every(gefuellt) && new Set(ids).size === ids.length);
+  need("id (eindeutig, nicht leer)", ids.every(istGefuellt) && new Set(ids).size === ids.length);
   need("punkte (> 0, Summe ein Vielfaches von 0,5)", alle.every((e) => istZahl(e.punkte) && e.punkte > 0) && istHalbePunkte(maximum(frage)));
   if (istSql(frage)) {
     need("klausel (" + [...SQL_KLAUSELN].join(", ") + ")", alle.every((e) => istText(e.klausel) && SQL_KLAUSELN.has(e.klausel)));
-    need("soll (Liste aus Listen von Teilen)", alle.every((e) => istListe(e.soll, (t) => istListe(t, gefuellt))));
-  } else need("soll (Liste von Zeilen)", alle.every((e) => istListe(e.soll, gefuellt)));
+    need("soll (Liste aus Listen von Teilen)", alle.every((e) => istListe(e.soll, (t) => istListe(t, istGefuellt))));
+  } else need("soll (Liste von Zeilen)", alle.every((e) => istListe(e.soll, istGefuellt)));
 }
 
 export const CODE: NeuTyp = {
@@ -135,7 +134,7 @@ export const CODE: NeuTyp = {
     pruefeForm(frage, need);
     pruefeElemente(frage, need);
     /* Die Musterloesung ist zugleich die Musterantwort: sie muss jedes Element treffen. */
-    need("musterloesung (muss jedes Element treffen und darf nichts ohne Element enthalten)", gefuellt(frage.musterloesung) && bewerte(frage, muster(frage)).every((u) => u.vorschlag && u.sicher));
+    need("musterloesung (muss jedes Element treffen und darf nichts ohne Element enthalten)", istGefuellt(frage.musterloesung) && bewerte(frage, muster(frage)).every((u) => u.vorschlag && u.sicher));
   },
   maximum,
   loesung: muster,

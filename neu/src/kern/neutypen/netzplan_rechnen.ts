@@ -8,7 +8,7 @@
 import { netzplanBerechne, type NetzplanKnoten } from "../terminplan.ts";
 import { mitKomma } from "../zahlform.ts";
 import { jsonKopie } from "../kopie.ts";
-import { istObjekt, istText, istZahl } from "../pruefe.ts";
+import { istGefuellt, istObjekt, istText, istZahl, texteAus } from "../pruefe.ts";
 import { saubereZahl } from "./zahlfeld.ts";
 import type { NeuFrage } from "./vertrag.ts";
 
@@ -25,7 +25,7 @@ export function vorgaenge(frage: NeuFrage): Vorgang[] {
   if (!Array.isArray(frage.vorgaenge)) return [];
   return frage.vorgaenge.flatMap((v: unknown) => {
     if (!istObjekt(v) || !istText(v.id) || !istZahl(v.dauer) || !Array.isArray(v.vorgaenger) || !v.vorgaenger.every(istText)) return [];
-    return [{ id: v.id, name: istText(v.name) && v.name.trim() !== "" ? v.name : v.id, dauer: v.dauer, vorgaenger: v.vorgaenger.slice() }];
+    return [{ id: v.id, name: istGefuellt(v.name) ? v.name : v.id, dauer: v.dauer, vorgaenger: v.vorgaenger.slice() }];
   });
 }
 
@@ -90,8 +90,7 @@ export const fragtDauer = (frage: NeuFrage): boolean => istObjekt(frage.abfrage)
 /** Die Eingabe als Zahl – `null`, wenn leer oder keine saubere Zahl. */
 function zahlAus(x: unknown, einheit = ""): number | null {
   if (istZahl(x)) return Number.isFinite(x) ? x : null;
-  if (!istText(x) || x.trim() === "") return null;
-  return saubereZahl(x, einheit);
+  return istGefuellt(x) ? saubereZahl(x, einheit) : null;
 }
 /** „(Dauer in Tagen)“ im Fragetext: Die Projektdauer darf diese Einheit tragen, eine andere bleibt falsch. */
 export const dauerEinheit = (frage: NeuFrage): string => /Dauer in (Stunden|Tagen|Wochen)/.exec(String(frage.frage ?? ""))?.[1] ?? "";
@@ -101,7 +100,7 @@ export interface Lerner { feld(id: string, f: NetzFeld): number | null; pfad: st
 export function lerner(werte: unknown, einheit = ""): Lerner {
   const w = istObjekt(werte) ? werte : {};
   const felder = istObjekt(w.felder) ? w.felder : {};
-  const pfad = Array.isArray(w.kritischerPfad) ? w.kritischerPfad.filter(istText) : [];
+  const pfad = texteAus(w.kritischerPfad);
   return {
     feld: (id, f) => {
       const k = Object.hasOwn(felder, id) ? felder[id] : undefined;

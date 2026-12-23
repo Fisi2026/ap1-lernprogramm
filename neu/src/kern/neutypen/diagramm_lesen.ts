@@ -1,5 +1,5 @@
 /* T8a (16.12.2026, PLAN_IHK_TYPEN 4.8): liest Frage und Antwort des Diagramms aus rohem JSON. Wirft nie; Kaputtes faellt weg. */
-import { istObjekt, istText, istZahl } from "../pruefe.ts";
+import { istObjekt, istText, istZahl, texteAus } from "../pruefe.ts";
 import { istNamenlos, kardTitel, paletteVon, type ListenName, type Palette } from "./diagramm_paletten.ts";
 import type { NeuFrage } from "./vertrag.ts";
 
@@ -21,7 +21,6 @@ export interface Soll { knoten: SollKnoten[]; kanten: SollKante[] }
 export const objekte = (x: unknown): Roh[] => (Array.isArray(x) ? x.filter((o: unknown) => istObjekt(o)) : []);
 const objekt = (x: unknown): Roh => (istObjekt(x) ? x : {});
 const text = (x: unknown): string => (istText(x) ? x : "");
-const texte = (x: unknown): string[] => (Array.isArray(x) ? x.filter((t: unknown) => istText(t)) : []);
 const kardAus = (x: unknown): Kard | null => (Array.isArray(x) && x.length === 2 ? [text(x[0]), text(x[1])] : null);
 
 function eintraege(x: unknown): Eintrag[] | undefined {
@@ -46,15 +45,15 @@ export function leseSoll(frage: NeuFrage, palette: Palette | undefined = palette
   const soll = objekt(frage.soll);
   return {
     knoten: objekte(soll.knoten).map((k) => ({
-      id: text(k.id), art: text(k.art), namen: texte(k.name), punkte: k.punkte,
+      id: text(k.id), art: text(k.art), namen: texteAus(k.name), punkte: k.punkte,
       listen: (palette?.knoten.get(text(k.art))?.listen ?? []).map((l) => ({
         feld: l.feld, titel: l.titel,
         eintraege: objekte(k[l.feld]).map((e, i) => ({
-          id: `${text(k.id)}.${l.kurz}${i}`, namen: texte(e.name), schluessel: e.schluessel === true, punkte: e.punkte })),
+          id: `${text(k.id)}.${l.kurz}${i}`, namen: texteAus(e.name), schluessel: e.schluessel === true, punkte: e.punkte })),
       })),
     })),
     kanten: objekte(soll.kanten).map((k) => ({
-      id: text(k.id), art: text(k.art), von: text(k.von), nach: text(k.nach), namen: texte(k.name), kard: kardAus(k.kard),
+      id: text(k.id), art: text(k.art), von: text(k.von), nach: text(k.nach), namen: texteAus(k.name), kard: kardAus(k.kard),
       punkte: k.punkte, kardPunkte: k.kardPunkte })),
   };
 }
@@ -69,7 +68,7 @@ export function elemente(frage: NeuFrage, palette: Palette | undefined = palette
   const soll = leseSoll(frage, palette);
   const bloecke = new Map<string, number>();
   for (const b of objekte(frage.sammel)) {
-    const ids = texte(b.elemente);
+    const ids = texteAus(b.elemente);
     for (const id of ids) bloecke.set(id, (istZahl(b.punkte) ? b.punkte : 0) / ids.length);
   }
   const element = (id: string, eigene: unknown, titel: string, loesung: string): Element =>

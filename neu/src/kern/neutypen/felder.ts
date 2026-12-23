@@ -4,7 +4,7 @@
    Antwort `zeilenFrei` („nennen Sie n …“): `werte = { zeilen: Array<{ [Spaltenindex]: Wert }> }` in Eingabe-Reihenfolge; jede Lerner-Zeile
    bekommt die Soll-Zeile mit den meisten Trefferpunkten, jede Soll-Zeile hoechstens einmal (`felder_zuordnung.ts`).
    ============================================================================ */
-import { istObjekt, istText, istZahl, listeAus } from "../pruefe.ts";
+import { istGanz, istGefuellt, istObjekt, istText, istZahl, listeAus } from "../pruefe.ts";
 import { mitKomma } from "../zahlform.ts";
 import { toleranzFuer } from "../zahlen.ts";
 import { istBegriffe, trifftBegriffe } from "./begriffe.ts";
@@ -25,7 +25,7 @@ interface Art {
   falsch(z: Zelle): unknown;
 }
 
-const leererText = (w: unknown): boolean => !istText(w) || w.trim() === "";
+const leererText = (w: unknown): boolean => !istGefuellt(w);
 const zahlen = (z: Zelle): number[] => (Array.isArray(z.loesung) ? z.loesung.filter((x) => istZahl(x)) : []);
 const toleranz = (z: Zelle): number => (istZahl(z.toleranz) ? z.toleranz : toleranzFuer());
 const einheit = (z: Zelle): string => (istText(z.einheit) ? z.einheit : "");
@@ -35,7 +35,7 @@ const optionenOk = (o: unknown): o is string[] =>
   Array.isArray(o) && o.length >= 2 && listeAus(istText)(o) && !o.some(leererText) && new Set(o).size === o.length;
 /** Die gewaehlten Indizes, sortiert und ohne Doppelte; Kaputtes faellt weg. */
 const indizes = (w: unknown): number[] =>
-  (Array.isArray(w) ? [...new Set(w.filter((i): i is number => istZahl(i) && Number.isInteger(i)))].sort((a, b) => a - b) : []);
+  (Array.isArray(w) ? [...new Set(w.filter(istGanz))].sort((a, b) => a - b) : []);
 const sollIndizes = (z: Zelle): number[] => indizes(z.loesungIndizes);
 const gleicheMenge = (a: number[], b: number[]): boolean => a.length === b.length && a.every((x, i) => x === b[i]);
 const adressen = (z: Zelle): string[] =>
@@ -51,7 +51,7 @@ const ARTEN: ReadonlyMap<unknown, Art> = new Map<unknown, Art>([
     leer: leererText,
     bewerte: (z, w) => ({ vorschlag: istBegriffe(z.begriffe) && trifftBegriffe(String(w), z.begriffe, muster(z)), sicher: false }),
     /* Die Musterantwort muss ihre eigenen Begriffe treffen, sonst kaeme niemand auf volle Punkte. */
-    pruefe: (z) => istBegriffe(z.begriffe) && muster(z).trim() !== "" && trifftBegriffe(muster(z), z.begriffe, muster(z)),
+    pruefe: (z) => istBegriffe(z.begriffe) && istGefuellt(z.muster) && trifftBegriffe(muster(z), z.begriffe, muster(z)),
     loesung: muster,
     falsch: () => "###falsch",
   }],
@@ -69,7 +69,7 @@ const ARTEN: ReadonlyMap<unknown, Art> = new Map<unknown, Art>([
     leer: (w) => !istZahl(w),
     bewerte: (z, w) => ({ vorschlag: w === z.loesungIndex, sicher: true }),
     pruefe: (z) => optionenOk(z.optionen) &&
-      istZahl(z.loesungIndex) && Number.isInteger(z.loesungIndex) && z.loesungIndex >= 0 && z.loesungIndex < z.optionen.length,
+      istGanz(z.loesungIndex) && z.loesungIndex >= 0 && z.loesungIndex < z.optionen.length,
     loesung: (z) => z.loesungIndex,
     falsch: (z) => (z.loesungIndex === 0 ? 1 : 0),
   }],
@@ -79,7 +79,7 @@ const ARTEN: ReadonlyMap<unknown, Art> = new Map<unknown, Art>([
     bewerte: (z, w) => ({ vorschlag: gleicheMenge(indizes(w), sollIndizes(z)), sicher: true }),
     pruefe: ({ optionen, loesungIndizes }) => optionenOk(optionen) && Array.isArray(loesungIndizes) && loesungIndizes.length > 0 &&
       new Set(loesungIndizes).size === loesungIndizes.length &&
-      loesungIndizes.every((i) => istZahl(i) && Number.isInteger(i) && i >= 0 && i < optionen.length),
+      loesungIndizes.every((i) => istGanz(i) && i >= 0 && i < optionen.length),
     loesung: sollIndizes,
     /* Ein Element weniger, sonst die erste fehlende Option dazu – nie leer (leer waere „nicht beantwortet“). */
     falsch: (z) => { const s = sollIndizes(z); return s.length > 1 ? s.slice(1) : [s[0] === 0 ? 1 : 0, ...s].sort((a, b) => a - b); },
@@ -119,7 +119,7 @@ const istLeer = (zelle: Zelle, wert: unknown): boolean => ARTEN.get(zelle.art)?.
 
 /** `zeilenFrei`: wie viele Zeilen der Lerner nennt (14 Nr. 1); kaputt = 0. */
 function nennungen(frage: NeuFrage): number {
-  return frage.zeilenFrei === true && istZahl(frage.nennungen) && Number.isInteger(frage.nennungen) && frage.nennungen > 0 ? frage.nennungen : 0;
+  return frage.zeilenFrei === true && istGanz(frage.nennungen) && frage.nennungen > 0 ? frage.nennungen : 0;
 }
 /** Alle Soll-Zeilen (Index), die punktstaerkste zuerst, bei Gleichstand die fruehere. */
 function nachStaerke(frage: NeuFrage): number[] {

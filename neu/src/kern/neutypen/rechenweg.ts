@@ -9,7 +9,7 @@
    Zeilen lesen: `rechenweg_zeile.ts`.
    ============================================================================ */
 import { evalFormel } from "../rechenaufgabe.ts";
-import { istObjekt, istText, istZahl } from "../pruefe.ts";
+import { istGefuellt, istObjekt, istText, istZahl } from "../pruefe.ts";
 import { toleranzFuer } from "../zahlen.ts";
 import { istHalbePunkte } from "./punkteliste.ts";
 import { lage, liesZeilen, zahlText, type Lage, type Zeile } from "./rechenweg_zeile.ts";
@@ -282,10 +282,10 @@ function pruefe(frage: NeuFrage, need: Need): void {
   const roh = Array.isArray(frage.zwischen) ? frage.zwischen : null;
   need("zwischen (Liste)", roh !== null);
   need("ergebnis", ergebnis(frage) !== null);
-  need("einheit", frage.einheit === undefined || (istText(frage.einheit) && frage.einheit.trim() !== ""));
+  need("einheit", frage.einheit === undefined || istGefuellt(frage.einheit));
   pruefeSchritte(frage, need);
   need("musterweg", frage.musterweg === undefined || (Array.isArray(frage.musterweg) && frage.musterweg.length > 0 &&
-    frage.musterweg.every((z) => istText(z) && z.trim() !== "")));
+    frage.musterweg.every(istGefuellt)));
   pruefeWege(frage, need);
   pruefeFolge(frage, need);
 }
