@@ -5125,7 +5125,7 @@
     "gebiet": "A2",
     "typ": "erklaeren",
     "schwierigkeit": 2,
-    "frage": "Erkläre den Begriff: Domäne (im Kontext von Windows und Active Directory). Nenne auch einen Vorteil und einen Nachteil.",
+    "frage": "Erkläre den Begriff: Domäne (im Kontext von Windows und Active Directory). Gehe auch darauf ein, worin die Konten gespeichert sind und womit der Administrator alle PCs einheitlich konfiguriert. Nenne außerdem einen Vorteil und einen Nachteil.",
     "musterloesung": "Eine Domäne ist ein logischer Netzwerk-Verband, in dem Benutzer, Computer und Ressourcen zentral von einem Domain Controller (Windows Server mit Active Directory) verwaltet werden. Alle Mitglieder-Computer registrieren sich in der Domäne und unterliegen zentralen Sicherheitsrichtlinien (Group Policies). Beispiel: 'tiefenbrunn.local' könnte die Domäne der Tiefenbrunn Steuerkanzlei PartG sein. Benutzer melden sich mit Domänenkonto an (z. B. tiefenbrunn\\jmartinez), nicht mit lokalen Konten. Vorteil: Einheitliche Authentisierung, Single Sign-On (SSO), zentrale Rechteverwaltung. Nachteil: Abhängigkeit vom Domain Controller; fällt er aus, können sich Benutzer ohne zwischengespeicherte Anmeldung nicht anmelden, zentrale Ressourcen sind nicht erreichbar – daher mindestens zwei Domain Controller.",
     "punkteliste": {
       "punkte": [
@@ -5259,7 +5259,10 @@
               "Zugriff zentral geregelt",
               "Zugriffe zentral",
               "zentrale Rechtevergabe",
-              "überall demselben Namen"
+              "überall demselben Namen",
+              "demselben Login",
+              "Konten an einer Stelle",
+              "Rechte an einer Stelle"
             ]
           ]
         },
@@ -5302,14 +5305,16 @@
               "Fachpersonal",
               "komplexe Einrichtung",
               "Administrationsaufwand",
-              "teure Server"
+              "teure Server",
+              "mit Lizenzen",
+              "Einrichtungsaufwand"
             ]
           ]
         }
       ]
     },
     "erklaerungKurz": "Domäne = zentralisierte Benutzer- und Ressourcenverwaltung durch Windows Server.",
-    "erklaerungLang": "Active Directory ist eine Datenbank für Benutzer, Computer, Drucker, Anwendungen und Richtlinien.\n• Sie läuft auf einem oder mehreren Domain Controllern (Windows Server).\n• Organisatorische Einheiten (OUs) gruppieren nach Abteilung (z. B. OU=Produktion, OU=Verwaltung).\n• Group Policies (GPOs) wenden Sicherheitsrichtlinien auf Gruppen an (z. B. Passwort-Komplexität, Firewall-Regeln).\nMerke: Für mittlere/große Unternehmen ist die Domäne Standard; kleine Büros können ohne (Workgroup) arbeiten, aber weniger sicher.",
+    "erklaerungLang": "Active Directory ist eine Datenbank für Benutzer, Computer, Drucker, Anwendungen und Richtlinien.\n• Sie läuft auf einem oder mehreren Domain Controllern (Windows Server).\n• Organisatorische Einheiten (OUs) gruppieren nach Abteilung (z. B. OU=Produktion, OU=Verwaltung).\n• Gruppenrichtlinien (Group Policies, GPOs) werden mit der Domäne oder einer OU verknüpft und geben den Benutzern und Computern darin Einstellungen vor (z. B. Passwort-Komplexität, Firewall-Regeln).\nMerke: Für mittlere/große Unternehmen ist die Domäne Standard; kleine Büros können ohne (Workgroup) arbeiten, aber weniger sicher.",
     "verweis": "Modul 03, Abschnitt 3.2, Client-Server-Systeme und Domänen",
     "schluesselbegriffe": {
       "pflicht": [
@@ -10457,7 +10462,9 @@
               "Fingerführung",
               "Fingerführraster",
               "Anschlagverzögerung",
-              "Einrastfunktion"
+              "Einrastfunktion",
+              "Tasten ignoriert",
+              "Anschlagfilter"
             ]
           ]
         },
@@ -10816,7 +10823,11 @@
               "Wände bremsen",
               "Mauern stören",
               "hinter den Mauern",
-              "durch die Wände"
+              "durch die Wände",
+              "nicht durch Wände",
+              "nicht durch Mauern",
+              "kaum Netz",
+              "kein Netz"
             ]
           ]
         },
@@ -10843,7 +10854,9 @@
               "ausgelastet",
               "Lastverteilung",
               "Last verteilen",
-              "alle Geräte gleichzeitig"
+              "alle Geräte gleichzeitig",
+              "alle am selben Gerät",
+              "alle am selben Access Point"
             ]
           ]
         },
@@ -10927,8 +10940,26 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Kanäle",
-              "Kanal",
+              "verschiedene Kanäle",
+              "unterschiedliche Kanäle",
+              "andere Kanäle",
+              "getrennte Kanäle",
+              "eigene Kanäle",
+              "Kanäle abstimmen",
+              "Kanäle planen",
+              "Kanäle versetzt",
+              "Kanalwahl",
+              "Kanal 36 40",
+              "Kanal 36 44",
+              "Gleichkanalstörung",
+              "nicht überschneiden",
+              "Kanäle aufteilen",
+              "Kanäle festlegen",
+              "Kanäle wählen",
+              "anderen Kanal",
+              "Kanal 1 11",
+              "Kanal 1 6",
+              "Kanal 6 11",
               "überlappungsfrei",
               "nicht überlappend",
               "Interferenz",

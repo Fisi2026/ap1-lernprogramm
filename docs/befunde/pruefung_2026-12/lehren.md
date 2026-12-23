@@ -149,3 +149,4 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Schritt- oder Zeilentext verrät das Ergebnis** (Z442: M01-504 nannte in Zeile 4 die richtige Dauer; Z444: M02-535 „Vorsprung (B - A)“): Bei Fehlersuche und Rechenschritten jede andere Zeile lesen, ob sie das Ergebnis schon enthält. Poolweit noch nicht nachgesucht.
 - **Rechts steht das Kürzel ausgeschrieben oder das Wort von links** (Z448: M03-008; Z445: M03-610): Zuordnungen lassen sich dann an den Buchstaben lösen. Poolweit noch nicht nachgesucht.
 - **Vierte Runde, `d3/blind.py`** (web.de): schreibt jetzt auch Schritte, Zeilen, Aussagen, Bausteine, Zonen und Elemente in die Blind-Datei, ohne die Lösung; `reihenfolge` wird gemischt.
+- **„allein“ trifft „alle“** (Z402: M03-779): „alles allein“ und „allein übernehmen“ trafen „alle Leitungen … übernehmen“. Solche Wendungen nur mit einem dritten, seltenen Wort eintragen.

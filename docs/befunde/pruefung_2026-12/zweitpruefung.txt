@@ -2007,3 +2007,14 @@ M03-728	bestaetigt	Z449: 2^30 = 1.073.741.824 Bit, Abweichung zu 10^9 rund 7,4 %
 M03-789	bestaetigt	Z449: Bei abgeschaltetem STP erklärt der Broadcast-Sturm ohne TTL die Auslastung; die 3 Alternativen greifen nicht.
 M03-792	bestaetigt	Z449: USV mit Netzwerkkarte im VLAN 99 braucht einen Shutdown-Agenten; Akku, Überspannungsschutz und zweite USV lösen das nicht.
 M03-795	bestaetigt	Z449: LACP bündelt die 2 Leitungen; beim Ausfall einer läuft der Verkehr über die andere.
+M02-902	berichtigt	Z402: 6.000 über 4.000, also ungeeignet; „überschreiten“ und „nicht ausgelegt“ galten nicht als Mengenurteil, ergänzt
+M03-010	bestaetigt	Z402: sechs mögliche Kriterien, alle drei blind geschriebenen Antworten erhalten 3 von 3
+M03-115	berichtigt	Z402: Frage nennt jetzt Speicherort der Konten und zentrale Konfiguration; Erklärung sagte fälschlich, GPOs würden auf Gruppen angewendet
+M03-603	bestaetigt	Z402: eigener Kernel, Altsoftware und feste Ressourcen tragen; die Lastangaben in der Klammer sind als Anlass schwach, siehe offen.md
+M03-608	bestaetigt	Z402: Aufteilen und Dateisystem richtig, drei blinde Antworten erhalten volle Punkte; vertauschte Seiten bleiben Grenze
+M03-612	berichtigt	Z402: Hilfen gegen Sehschwäche und Tremor stimmen; Anschlagfilter und ignorierte Doppeltasten zählen jetzt
+M03-616	berichtigt	Z402: zwei APs auf demselben Kanal bekamen den Kanalpunkt, jetzt nicht mehr; „nicht durch die Wände“ und „alle am selben Gerät“ zählen
+M03-618	berichtigt	Z402: AHCI gegen NVMe stimmt; Zusatzpunkte waren unklar („je 1 Punkt“ bei mehreren Anwendungsfällen), jetzt eindeutig
+M03-619	bestaetigt	Z402: RAM-, VRAM-, Datenträger- und Hitzepaare passen, alle richtigen Antworten erhalten 4 von 4
+M03-779	berichtigt	Z402: zwei Uplinks, gleichwertige Cores und RSTP/VRRP stimmen; „Hauptswitch kann alles alleine übernehmen“ zählt jetzt
+M03-842	bestaetigt	Z402: Ziel-MAC des Gateways, gleichbleibende IP und Routingtabelle stimmen; keine falsche Antwort erhält volle Punkte
