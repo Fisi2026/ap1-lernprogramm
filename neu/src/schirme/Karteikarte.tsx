@@ -293,7 +293,7 @@ function Fragenseite({ frage, herkunft, hinweis, merk, bildtext, fuss, breit = f
   return (
     <div className={breit
       ? "grid grid-rows-[auto_auto_auto_auto] border-b p-6"
-      : "grid md:min-h-0 grid-rows-[auto_auto_auto_auto] border-b p-6 md:grid-rows-[auto_auto_minmax(0,1fr)_auto] md:overflow-auto md:border-r md:border-b-0"}>
+      : "grid md:min-h-0 grid-rows-[auto_auto_auto_auto] border-b p-6 md:grid-rows-[auto_auto_minmax(min-content,1fr)_auto] md:overflow-auto md:border-r md:border-b-0"}>
       <Merkmalzeile frage={frage} herkunft={herkunft} hinweis={hinweis} />
       {FRAGETEXT_IST_EINGABE.has(wirkTyp(frage)) ? (
         <p className="max-w-[62ch] text-[0.8125rem] text-muted-foreground">

@@ -10,6 +10,7 @@
 import { Fragment, useMemo } from "react";
 import { abschnitte, kbloecke, type KBlock } from "@/kern/kursmd";
 import { Fliesstext, Texttabelle, type Sprung } from "./Fliesstext";
+import { useRollbar } from "@/lib/useRollbar";
 
 interface Props {
   text: string;
@@ -58,13 +59,22 @@ function Liste({ b, onSprung }: { b: Art<"liste">; onSprung: Sprung }) {
 function Aufklapper({ b, onSprung }: { b: Art<"details">; onSprung: Sprung }) {
   return (
     <details className="rounded-lg border bg-card px-3 py-2">
-      <summary className="cursor-pointer font-medium text-foreground">
+      <summary className="cursor-pointer py-0.5 font-medium text-foreground">
         <Fliesstext teile={b.titel} onSprung={onSprung} />
       </summary>
       <div className="mt-2 grid gap-2.5">
         <Bloecke liste={b.kinder} onSprung={onSprung} />
       </div>
     </details>
+  );
+}
+
+function Codeblock({ text }: { text: string }) {
+  const { ref, attribute } = useRollbar<HTMLPreElement>("Beispiel, seitlich rollbar");
+  return (
+    <pre ref={ref} {...attribute} className="overflow-x-auto rounded bg-muted p-3 font-mono text-[0.8125rem] text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none focus-visible:ring-inset">
+      <code>{text}</code>
+    </pre>
   );
 }
 
@@ -75,11 +85,7 @@ function Block({ b, onSprung }: { b: KBlock; onSprung: Sprung }) {
   if (b.art === "liste") return <Liste b={b} onSprung={onSprung} />;
   if (b.art === "tabelle") return <Texttabelle kopf={b.kopf} zeilen={b.zeilen} onSprung={onSprung} />;
   if (b.art === "code")
-    return (
-      <pre className="overflow-x-auto rounded bg-muted p-3 font-mono text-[0.8125rem] text-foreground">
-        <code>{b.text}</code>
-      </pre>
-    );
+    return <Codeblock text={b.text} />;
   if (b.art === "details") return <Aufklapper b={b} onSprung={onSprung} />;
   return <p><Fliesstext teile={b.teile} onSprung={onSprung} /></p>;
 }

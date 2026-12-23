@@ -76,7 +76,7 @@ function Codefeld({ name, text, gesperrt, aufText }: { name: string; text: strin
 
   return (
     <div className="flex flex-col gap-1.5">
-      <Textarea aria-label={name} aria-describedby={hinweis} disabled={gesperrt} value={text} rows={6}
+      <Textarea aria-label={name} aria-describedby={gesperrt ? undefined : hinweis} disabled={gesperrt} value={text} rows={6}
                 autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}
                 onChange={(e) => aufText(e.target.value)} onKeyDown={taste} onBlur={() => { frei.current = false; }}
                 className="min-h-36 px-3 font-mono text-[0.8125rem] leading-relaxed disabled:opacity-80" />

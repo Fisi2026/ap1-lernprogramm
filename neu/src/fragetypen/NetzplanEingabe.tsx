@@ -15,6 +15,7 @@ import { istObjekt, istText } from "@/kern/pruefe";
 import { cn } from "cn";
 import { NeuBestaetigung } from "./Bestaetigung";
 import type { EingabeProps } from "./vertrag";
+import { useRollbar } from "@/lib/useRollbar";
 
 /* Masse des Knotens und der Luecken – die Pfeile rechnen damit. */
 const BREIT = 168;
@@ -125,6 +126,7 @@ function Vorgangsliste({ frage }: { frage: EingabeProps<"netzplan">["frage"] }) 
 
 /** Das Netz: Pfeile hinter den Knoten. Breiter als der Schirm → nur die Zeichnung rollt (Plan 9, 375 px). */
 function Zeichnung({ daten, mitFp, zelle }: { daten: NetzplanDaten; mitFp: boolean; zelle: (id: string, f: NetzFeld) => React.ReactNode }) {
+  const { ref, attribute } = useRollbar<HTMLDivElement>("Netzplan, seitlich rollbar");
   const hoch = mitFp ? 150 : 118;
   const plaetze = useMemo(() => anordnung(daten), [daten]);
   const platzVon = new Map(plaetze.map((p) => [p.id, p]));
@@ -132,7 +134,7 @@ function Zeichnung({ daten, mitFp, zelle }: { daten: NetzplanDaten; mitFp: boole
   const breite = x(Math.max(0, ...plaetze.map((p) => p.spalte))) + BREIT;
   const hoehe = y(Math.max(0, ...plaetze.map((p) => p.zeile))) + hoch;
   return (
-    <div className="overflow-x-auto rounded-md border border-input p-3">
+    <div ref={ref} {...attribute} className="overflow-x-auto rounded-md border border-input p-3 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none focus-visible:ring-inset">
       <fieldset className="relative min-w-0" style={{ width: breite, height: hoehe }}>
         <legend className="sr-only">Netzplan</legend>
         <svg className="absolute inset-0" width={breite} height={hoehe} aria-hidden="true">

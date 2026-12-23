@@ -109,10 +109,10 @@ function SchrittFeld({
       </div>
       <div className="flex items-center gap-2 pl-6">
         {s.einheit ? (
-          <InputGroup className="h-8 max-w-56">
-            <InputGroupInput {...eingabe} className="px-2 font-mono text-[0.8125rem]" />
+          <InputGroup className="h-8 max-w-56 has-disabled:opacity-80">
+            <InputGroupInput {...eingabe} className="disabled:opacity-100 px-2 font-mono text-[0.8125rem]" />
             <InputGroupAddon align="inline-end" aria-hidden>
-              <InputGroupText className="text-[0.8125rem]">{s.einheit}</InputGroupText>
+              <InputGroupText className="text-[0.8125rem] group-has-disabled/input-group:text-foreground">{s.einheit}</InputGroupText>
             </InputGroupAddon>
           </InputGroup>
         ) : (

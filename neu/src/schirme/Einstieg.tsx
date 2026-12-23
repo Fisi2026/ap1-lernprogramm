@@ -245,7 +245,7 @@ function ThemenWahl({ a, setA, bestand }: { a: Auswahl; setA: Setze; bestand: Be
         {gebieteImTeil(a.teil).map((g) => (
           /* `Collapsible` statt `<details>` (Rohe-Elemente-Wächter); zugeklappt steht der Inhalt nicht im DOM. */
           <Collapsible key={g.id} className="group/thema text-[0.8125rem]">
-            <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1 rounded-sm text-left text-muted-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none">
+            <CollapsibleTrigger className="inline-flex min-h-6 cursor-pointer items-center gap-1 rounded-sm text-left text-muted-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none">
               <ChevronRight className="size-3.5 transition-transform group-data-[state=open]/thema:rotate-90" aria-hidden />
               Themen in {g.id} {g.name}
             </CollapsibleTrigger>

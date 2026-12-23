@@ -6,11 +6,13 @@
       ("Schaltflaeche, Schaltflaeche, Schaltflaeche"). Die alte App hat dafuer einen
       eigenen Befund (2026-07-27, axe: aria-command-name, serious). Jede Zone im
       Bestand traegt ein `label`; der Rueckfall greift nur bei kuenftigen Fragen. */
+import type { ReactNode } from "react";
 import { BILDGRUND, Lupe } from "./Bildflaeche";
 import { cn } from "cn";
 import type { EingabeProps } from "./vertrag";
 import { svgInhalt } from "@/lib/vertrauen";
 import { RichtigWaere } from "./RichtigWaere";
+import { useRollbar } from "@/lib/useRollbar";
 
 /* Mindestseite einer Klickflaeche in CSS-Pixeln – WCAG 2.2 SC 2.5.8 (Target Size, Minimum). */
 const ZIEL_PX = 24;
@@ -32,6 +34,17 @@ function mindestBreite(viewBox: string | undefined, zonen: readonly Zone[]): num
   return Number.isFinite(kleinsteSeite) ? Math.ceil((vbBreite * ZIEL_PX) / kleinsteSeite) : undefined;
 }
 
+/** Der helle Grund; schmaler als die Zeichnung rollt er, auch per Tastatur (A5). */
+function Zeichenkasten({ children }: { children: ReactNode }) {
+  const { ref, attribute } = useRollbar<HTMLDivElement>("Zeichnung, seitlich rollbar");
+  return (
+    <div ref={ref} {...attribute} style={{ background: BILDGRUND }}
+         className="focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none relative overflow-x-auto rounded-md border border-border p-2 max-sm:pt-10">
+      {children}
+    </div>
+  );
+}
+
 export function Hotspot({ frage, antwort, aufAntwort, gesperrt, bildtext }: EingabeProps<"hotspot">) {
   const svg = typeof frage.svg === "string" ? frage.svg : "";
   const zonen = (Array.isArray(frage.zonen) ? frage.zonen : []) as Zone[];
@@ -51,10 +64,7 @@ export function Hotspot({ frage, antwort, aufAntwort, gesperrt, bildtext }: Eing
       <p className="text-[0.8125rem] text-muted-foreground">
         Klick die richtige Stelle in der Zeichnung an.
       </p>
-      <div
-        style={{ background: BILDGRUND }}
-        className="relative overflow-x-auto rounded-md border border-border p-2 max-sm:pt-10"
-      >
+      <Zeichenkasten>
         <div className="relative" style={{ minWidth }}>
         {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- Inhalt ist eingebettetes SVG (dangerouslySetInnerHTML); <img> darf keinen Inhalt haben */}
         <div role="img" aria-label={beschriftung} dangerouslySetInnerHTML={svgInhalt(svg)} />
@@ -76,7 +86,7 @@ export function Hotspot({ frage, antwort, aufAntwort, gesperrt, bildtext }: Eing
         </div>
         {/* N23: nur der Knopf, kein Tap-Zoom — der Klick waehlt hier die Stelle (alte App FB-R1.4). */}
         <Lupe svg={svg} beschriftung={beschriftung} tap={false} />
-      </div>
+      </Zeichenkasten>
       {gewaehlt !== null && (
         <p className="text-[0.8125rem] text-muted-foreground">
           Gewählt: <b className="text-foreground">{zonen[gewaehlt]?.label ?? `Zone ${gewaehlt + 1}`}</b>

@@ -10,6 +10,7 @@ import { NeuBestaetigung, type ElementText } from "./Bestaetigung";
 import { Feldzeilen } from "./Feldzeilen";
 import type { FeldWert, Zelle } from "./feldzelle";
 import type { EingabeProps } from "./vertrag";
+import { useRollbar } from "@/lib/useRollbar";
 
 type Frage = EingabeProps<"gantt">["frage"];
 type Werte = { zeiten: Record<string, { start?: string; ende?: string }>; vorgaenger: Record<string, string[]> };
@@ -134,6 +135,7 @@ const NAMEN = 40;
 
 /** Die Balken nach den Feldern – breiter als der Schirm → nur die Zeichnung rollt (Plan 9, 375 px). */
 function Vorschau({ frage, lerner: l, fest, soll: s }: { frage: Frage; lerner: Lerner; fest: ReadonlySet<string>; soll: ReadonlyMap<string, Tage> | null }) {
+  const { ref, attribute } = useRollbar<HTMLDivElement>("Balkenplan, seitlich rollbar");
   const { von, bis, einheit } = achse(frage);
   const tage = Array.from({ length: bis - von + 1 }, (_, i) => von + i);
   const breite = NAMEN + tage.length * TAG;
@@ -146,27 +148,29 @@ function Vorschau({ frage, lerner: l, fest, soll: s }: { frage: Frage; lerner: L
     return { start: Math.max(start, von), ende: Math.min(ende, bis) };
   };
   return (
-    <figure className="overflow-x-auto rounded-md border border-input p-3">
-      <svg width={breite} height={hoehe} aria-hidden="true">
-        {tage.map((t, i) => (
-          <g key={t}>
-            <line x1={NAMEN + i * TAG} y1={ZEILE} x2={NAMEN + i * TAG} y2={hoehe} className="stroke-muted-foreground/20" />
-            <text x={NAMEN + i * TAG + TAG / 2} y={ZEILE - 8} textAnchor="middle" className="fill-muted-foreground text-[0.625rem]">{t}</text>
-          </g>
-        ))}
-        {frage.vorgaenge.map((v, r) => {
-          const b = balken(v.id);
-          return (
-            <g key={v.id}>
-              <text x={4} y={(r + 1) * ZEILE + 16} className="fill-foreground text-[0.75rem]">{v.id}</text>
-              {b && (
-                <rect data-vorgang={v.id} x={NAMEN + (b.start - von) * TAG + 1} y={(r + 1) * ZEILE + 4} rx={3}
-                      width={(b.ende - b.start + 1) * TAG - 2} height={ZEILE - 8} className={fest.has(v.id) ? "fill-muted-foreground/50" : "fill-primary"} />
-              )}
+    <figure className="rounded-md border border-input p-3">
+      <div ref={ref} {...attribute} className="overflow-x-auto focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none focus-visible:ring-inset">
+        <svg width={breite} height={hoehe} aria-hidden="true">
+          {tage.map((t, i) => (
+            <g key={t}>
+              <line x1={NAMEN + i * TAG} y1={ZEILE} x2={NAMEN + i * TAG} y2={hoehe} className="stroke-muted-foreground/20" />
+              <text x={NAMEN + i * TAG + TAG / 2} y={ZEILE - 8} textAnchor="middle" className="fill-muted-foreground text-[0.625rem]">{t}</text>
             </g>
-          );
-        })}
-      </svg>
+          ))}
+          {frage.vorgaenge.map((v, r) => {
+            const b = balken(v.id);
+            return (
+              <g key={v.id}>
+                <text x={4} y={(r + 1) * ZEILE + 16} className="fill-foreground text-[0.75rem]">{v.id}</text>
+                {b && (
+                  <rect data-vorgang={v.id} x={NAMEN + (b.start - von) * TAG + 1} y={(r + 1) * ZEILE + 4} rx={3}
+                        width={(b.ende - b.start + 1) * TAG - 2} height={ZEILE - 8} className={fest.has(v.id) ? "fill-muted-foreground/50" : "fill-primary"} />
+                )}
+              </g>
+            );
+          })}
+        </svg>
+      </div>
       <figcaption className="mt-2 text-[0.75rem] text-muted-foreground">{`Zeitachse in ${einheit} ${von} bis ${bis}. Ende-Start-Beziehung, ${einheit} 1 = Projektstart.`}</figcaption>
     </figure>
   );

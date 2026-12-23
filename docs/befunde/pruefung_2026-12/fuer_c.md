@@ -108,3 +108,6 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - A4 (für KX4): 6 neue Tests in `neu/`, gemessen 4559 bestanden; Untergrenze 4546 in `4f_umbau.sh` nachziehen. `v2/` ist gebaut.
 - A4 (für A5): Auswahlfelder zeigen eine zu lange Wahl als eigene Zeile darunter, für den Screenreader stumm (`VolleWahl.tsx`); Kontrast des Konsolen-Platzhalters mit axe nachmessen.
 - A4 (für A8): `check.sh` meldet als Hinweis zwei Lücken, deren Lösungswort im Aufgabentext steht (FALL-11, Teil 2 „gering“, FALL-12, Teil 1 „normal“). Einzeln lesen, der Filter meldet auch Harmloses.
+- A5 (für KX4): 5 neue Tests in `neu/`, gemessen 4564 bestanden; Untergrenze 4546 in `4f_umbau.sh` nachziehen (A2 bis A5 zusammen). `v2/` ist gebaut.
+- erledigt (A5): Aufklapper im Kurs und „Themen in …“ mindestens 24 px (A3), Konsolen-Platzhalter mit axe ohne Verstoß (A4).
+- A5 (für alle App-Pakete): Ein Kasten, der seitlich rollt, bekommt `useRollbar` (`lib/useRollbar.ts`); `Table` hat es schon.

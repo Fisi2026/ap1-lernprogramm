@@ -23,6 +23,7 @@ import {
 import type { NetzplanAufgabe, NetzplanVorgang, Eingaben, Feld } from "@/kern/netzplan";
 import type { StandHaken } from "@/huelle/useLernstand";
 import { Szenariokarte } from "./Szenariokarte";
+import { useRollbar } from "@/lib/useRollbar";
 
 /* Masze des Knotens und der Luecken — hier, weil die Pfeile damit rechnen. */
 const BREIT = 180;
@@ -91,6 +92,7 @@ function Plan({
   geprueft: boolean;
   setze: (id: string, feld: Feld, wert: string) => void;
 }) {
+  const { ref, attribute } = useRollbar<HTMLDivElement>("Netzplan, seitlich rollbar");
   const plaetze = useMemo(() => anordnung(daten), [daten]);
   const platzVon = new Map(plaetze.map((p) => [p.id, p]));
   const spalten = Math.max(...plaetze.map((p) => p.spalte)) + 1;
@@ -99,7 +101,7 @@ function Plan({
   const hoehe = zeilen * HOCH + (zeilen - 1) * LUECKE_Y;
 
   return (
-    <Card className="overflow-x-auto px-5 py-5">
+    <Card ref={ref} {...attribute} className="overflow-x-auto px-5 py-5 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none focus-visible:ring-inset">
       <div className="relative" style={{ width: breite, height: hoehe }}>
         {/* Die Pfeile liegen HINTER den Knoten. */}
         <Pfeile daten={daten} platzVon={platzVon} breite={breite} hoehe={hoehe} />

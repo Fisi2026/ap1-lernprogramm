@@ -40,8 +40,8 @@ K8	Kontrolle	fertig	1	voller check.sh samt Bau v2/, Rot beheben	check.sh voll gr
 KX3	Kontrolle	fertig	1	voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	check.sh voll grün im ersten Lauf mit 4546 Tests, v2/ unverändert, nichts zu beheben; BERICHT.md auf den Stand nach den Code-Paketen gebracht
 A2	App	fertig	1	Simulation und Lernlogik, 4 Wochen Lernen mit drei Lerntypen simulieren	Vier Wochen mit vier gedachten Lernern: kein Absturz, kein Verlust; 2 Fehler behoben (leerer Schritt im Tagesplan, eben gezeigte Fragen in der Themen-Serie), 1 Vorschlag zum Tempo
 A3	App	fertig	1	Aussehen bei 390/768/1280 px, alle Bereiche	19 Bereiche bei 390/768/1280 px und Handy quer, 11 Schwachstellen behoben, 5 neue Tests, check.sh voll gruen, v2 gebaut
-A4	App	fertig	1	Aussehen und Bedienung je Fragetyp	28 Fragetypen bei 390 und 1280 px vermessen, 16 Schwachstellen behoben (gequetschte Zuordnung, abgeschnittene Antworten, falsche Bedienhilfe, unsichtbarer Vergrößern-Knopf), 20 Fragetexte berichtigt; 6 Tests, check.sh voll grün, v2 gebaut
-A5	App	offen	1	Barrierefreiheit: Tastatur, Kontrast, Namen (axe, WCAG 2.2 AA)	-
+A4	App	fertig	1	Aussehen und Bedienung je Fragetyp	28 Fragetypen bei 390 und 1280 px vermessen, 14 Schwachstellen behoben (gequetschte Zuordnung, abgeschnittene Antworten, falsche Bedienhilfe, unsichtbarer Vergrößern-Knopf), 20 Fragetexte berichtigt; 6 Tests, check.sh voll grün, v2 gebaut
+A5	App	fertig	1	Barrierefreiheit: Tastatur, Kontrast, Namen (axe, WCAG 2.2 AA)	axe mit gefülltem Stand und nach dem Prüfen: 32 Verstöße behoben, jetzt 0; Bild verdeckte am PC die Erklärung in 56 von 57 Fragen, behoben; Tastatur, Fokus, Textabstand ohne Fund; 5 Tests, check.sh voll grün, v2 gebaut
 A7	App	offen	0	Leistung und Offline auch auf gebremstem Handy und schlechtem Netz; erste Uebertragung messen und verkleinern, Bremsen beheben	-
 A8	App	offen	0	Texte der Oberflaeche: Rechtschreibung, Verstaendlichkeit, Hilfen	-
 X13	App	offen	0	Andere Browser: Hauptwege in Firefox und WebKit (Playwright), falls installierbar	-

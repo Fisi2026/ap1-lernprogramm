@@ -116,7 +116,7 @@ function Gebietstabelle({ nachCode }: { nachCode: Map<string, Bereitschaft["gebi
             <TableCell className="truncate py-1.5 pr-4 pl-0 text-[0.875rem]" title={f.name}>{GEBIET_KURZ[f.id]}</TableCell>
             <TableCell className="py-1.5 pr-4 pl-0">
             {g ? (
-              <Progress value={g.score ?? 0} className="h-2" />
+              <Progress value={g.score ?? 0} className="h-2" aria-label={`Bereitschaft ${GEBIET_KURZ[f.id]}`} />
             ) : (
               /* ⛔ Kein Balken auf 0 — das saehe aus wie ein Ergebnis. */
               <span className="text-[0.8125rem] text-muted-foreground">noch nichts geübt</span>

@@ -3670,3 +3670,10 @@ zeit	paket	id	art	feld	vorher	nachher	grund	beleg
 2026-12-23T08:57Z	A4	APP	aussehen	Einzelfrage, Kennung	bricht in zwei Zeilen	bleibt zusammen	Lesbarkeit	funde/A4.md, Bild und Messung im Browser
 2026-12-23T09:18Z	A4	APP	aussehen	Matrix, Feldtitel am Handy	liefen in das Nachbarfeld	brechen um	Lesbarkeit	funde/A4.md, Bild und Messung im Browser
 2026-12-23T09:18Z	A4	APP	regel	typhilfe.gleichheit.test.ts	zehn Texte zeichengleich mit der alten App	sechs zeichengleich, vier benannte Abweichungen	die vier beschrieben eine Bedienung, die es nicht gibt	funde/A4.md
+2026-12-23T09:34Z	A5	APP	app	Karte mit Bild am PC	Bild verdeckte Rückseite, Notiz und Melden (56 von 57 Fragen bei 1280 x 720)	Kartenfuß steht unter dem Bild	Erklärung war nicht zu sehen	funde/A5.md, axe und Messung im Browser
+2026-12-23T09:34Z	A5	APP	app	Rollende Tabellen und Zeichnungen	nach dem Prüfen nicht per Tastatur erreichbar	Tab-Halt mit Namen, nur wenn sie rollen	WCAG 2.1.1	funde/A5.md, axe und Messung im Browser
+2026-12-23T09:34Z	A5	APP	app	Vergrößertes Bild am Handy	rollt nur mit dem Finger	auch mit der Tastatur	WCAG 2.1.1	funde/A5.md, axe und Messung im Browser
+2026-12-23T09:34Z	A5	APP	app	Statistik, Balken	ohne Namen	Bereitschaft und Gebiet	WCAG 1.1.1, 4.1.2	funde/A5.md, axe und Messung im Browser
+2026-12-23T09:34Z	A5	APP	aussehen	Gesperrte Rechenfelder und Listen	halb durchsichtig, Einheit 2,3 zu 1	heller, Einheit über 4,5 zu 1	WCAG 1.4.3	funde/A5.md, axe und Messung im Browser
+2026-12-23T09:34Z	A5	APP	app	Code-Feld nach dem Prüfen	Beschreibung verweist auf fehlendes Element	kein Verweis	WCAG 1.3.1	funde/A5.md, axe und Messung im Browser
+2026-12-23T09:34Z	A5	APP	aussehen	Aufklapper im Kurs und Themen in …	23 und 19 px hoch	mindestens 24 px	WCAG 2.5.8	funde/A5.md, axe und Messung im Browser
