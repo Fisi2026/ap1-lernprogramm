@@ -401,6 +401,7 @@
     "erklaerungKurz": "Belegt sind 2 + 1 + 1 + 4 + 3 = 11 HE, frei bleiben 42 − 11 = 31 HE.",
     "erklaerungLang": "Die freien Höheneinheiten sind die nutzbare Höhe minus der Summe aller verbauten Geräte.\n• Belegt: 2 + 2 · 1 + 4 + 3 = 11 HE\n• Frei: 42 − 11 = 31 HE\n• Typischer Fehler: Wer nur einen Switch zählt, erhält 10 belegte und 32 statt 31 freie HE.\nMerke: Geräte mit Anzahl · HE ansetzen (zwei Switches = 2 HE) und erst dann von 42 abziehen.",
     "verweis": "Modul 03, Abschnitt 3.1 – Serverraum und 19-Zoll-Rack",
+    "tipp": "Zähle jedes Gerät mit seiner Stückzahl. Ziehe die Summe der belegten Höheneinheiten von der nutzbaren Höhe ab.",
     "wissenspunkt": {
       "id": "M03-serverschrank",
       "naehe": "kern"

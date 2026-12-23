@@ -124,6 +124,7 @@
     "erklaerungKurz": "Die eingetragene Maske 255.255.0.0 (/16) widerspricht dem dokumentierten /24-Konzept und macht das gesamte 192.168.0.0/16 statt nur 192.168.30.0/24 zum lokalen Netz – dadurch stellt der PC Pakete an Nachbarabteilungen direkt zu, statt sie an das Gateway zu schicken, und erreicht sie nicht.",
     "erklaerungLang": "Laut Konzept soll jede Abteilung ein eigenes /24-Netz (255.255.255.0) bilden, sodass z. B. 192.168.30.0/24 und 192.168.40.0/24 getrennte Segmente sind, die nur über den Router/die Firewall kommunizieren. Der Client trägt jedoch die Maske 255.255.0.0 (/16) ein. Damit betrachtet der PC alle Adressen von 192.168.0.0 bis 192.168.255.255 als sein lokales Netz und versucht, Rechner anderer Abteilungen direkt per ARP anzusprechen, statt den Verkehr über das Gateway zu routen. Da diese Rechner in einem anderen Segment liegen, beantworten sie die ARP-Anfrage nicht – die Verbindung scheitert. Korrekt wäre 255.255.255.0. IPv4-Adresse, Gateway und DNS-Server passen zum dokumentierten Netz 192.168.30.0/24 und sind korrekt.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.2, Netzwerkkomponenten und Übertragungsmedien",
+    "tipp": "Vergleiche jeden Wert mit der Dokumentation und spiele durch, auf welchem Weg der Rechner damit ein Paket an den Server schickt.",
     "wissenspunkt": {
       "id": "M03-ip-adressierung",
       "naehe": "kern"

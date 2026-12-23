@@ -71,6 +71,7 @@
     "erklaerungKurz": "Ein /24-Netz mit 256 Adressen wird durch 4 geteilt: 256÷4 = 64 Adressen pro Subnetz. Das Präfix verschärft sich um 2 Bits (/24+2=/26). Nutzbar sind 64-2=62 Adressen (Netz und Broadcast).",
     "erklaerungLang": "Ein /24-Netz wird in 4 Subnetze aufgeteilt, indem 2 zusätzliche Bits für die Subnetznummer verwendet werden – das ergibt ein /26.\n• Ein /24-Netz bietet insgesamt 256 Adressen (2^(32-24)=2^8).\n• Für 4 Subnetze braucht man 2 weitere Bits (2^2=4); das Präfix wird also /24+2=/26.\n• Pro Subnetz: 256÷4=64 Adressen; davon sind 2 nicht nutzbar (Netzadresse und Broadcast), also 64-2=62 brauchbare Host-Adressen.\n• Die vier Subnetze sind: .0/26 (.0–.63), .64/26 (.64–.127), .128/26 (.128–.191), .192/26 (.192–.255).\nMerke: Jedes zusätzliche Subnetz-Bit verdoppelt die Netzzahl und halbiert die Hosts pro Netz; 2 Adressen (Netz + Broadcast) sind nie nutzbar.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting: ein Netz in mehrere Netze teilen",
+    "tipp": "Wie viele Bits brauchst du, um vier Subnetze zu unterscheiden? Sie kommen zum Präfix dazu. Bei den Hosts fallen je Netz zwei Adressen weg.",
     "wissenspunkt": {
       "id": "M04-subnetz-bilden",
       "naehe": "kern"
@@ -405,6 +406,7 @@
     "erklaerungKurz": "WPA2-PSK ist einfach (ein gemeinsames Passwort), aber weniger sicher für große Netze. WPA2-Enterprise nutzt 802.1X/RADIUS und erlaubt Authentifizierung pro Benutzer — sicherer und zentraler verwaltet, aber komplexer.",
     "erklaerungLang": "WPA2 gibt es in zwei Varianten – PSK für kleine Netze, Enterprise für Organisationen (WPA2 = Wi-Fi Protected Access 2).\n• WPA2-PSK (Pre-Shared Key): ein gemeinsames Passwort für alle Geräte; geeignet für Homeoffice und kleine Büros.\n• WPA2-Enterprise (802.1X/RADIUS): erfordert einen RADIUS-Server und authentifiziert jeden Benutzer einzeln mit Benutzername/Passwort (RADIUS = Remote Authentication Dial-In User Service).\n• Enterprise ist zentral verwaltbar und sicherer – deshalb in Unternehmen, Schulen und Hochschulen bevorzugt.\nMerke: PSK = ein gemeinsames Passwort (klein), Enterprise = Login pro Benutzer über RADIUS (groß).",
     "verweis": "Modul 04, Abschnitt 4.5: WLAN-Zugang und Sicherheit",
+    "tipp": "Überlege, was passiert, wenn ein Mitarbeiter geht: Was müsste man bei jeder Lösung ändern, und für welche Netzgröße ist das zumutbar?",
     "wissenspunkt": {
       "id": "M04-wlan-wpa",
       "naehe": "kern"
@@ -451,6 +453,7 @@
     "erklaerungKurz": "Jedes Lizenzmodell hat unterschiedliche Bedingungen: EULA regelt Nutzung, OEM bindet an Hardware, GPL verpflichtet bei Weitergabe zur Offenlegung, die Subskription läuft auf Zeit, Freeware ist kostenlos.",
     "erklaerungLang": "Die Lizenzmodelle unterscheiden sich darin, wer den Quellcode sieht, wie bezahlt wird und ob man weitergeben darf.\n• EULA (End User License Agreement, Endnutzer-Lizenzvertrag): der Vertrag zwischen Hersteller und Endnutzer – regelt z. B. die Zahl der Rechner und die Weitergabe an Dritte.\n• OEM-Lizenzen sind an ein bestimmtes Gerät gebunden (z. B. Windows auf einem Laptop) und günstiger, aber nicht transferierbar (OEM = Original Equipment Manufacturer, Erstausrüster). Prüfungen erwarten „an die Hardware gebunden“; rechtlich ist der Weiterverkauf ohne Gerät in Deutschland aber erlaubt (BGH, I ZR 244/97).\n• GPL (GNU General Public License) ist die Copyleft-Lizenz: Der Quellcode ist öffentlich, jeder darf ändern und nutzen – wer aber eine geänderte Fassung weitergibt, muss deren Quellcode offenlegen.\n• Subskription (Abo- oder Mietlizenz): Man zahlt eine laufende Gebühr für die Nutzungsdauer, meist monatlich oder jährlich (Microsoft 365, Salesforce) – flexibel und skalierbar, langfristig aber teuer. Häufig wird sie als SaaS bereitgestellt (SaaS = Software as a Service, Software als Mietdienst). Nicht zu verwechseln mit Pay-per-Use: dort richtet sich der Betrag nach der tatsächlichen Nutzung, etwa nach Rechenzeit oder Zahl der Transaktionen.\n• Freeware ist kostenlos (Adobe Reader), aber der Quellcode bleibt privat.\nMerke: Kostenlos heißt nicht quelloffen – Freeware und Open Source sind zwei verschiedene Dinge.",
     "verweis": "Modul 04, Abschnitt 4.4: Lizenzmodelle und Urheberrecht",
+    "tipp": "Frage bei jedem Modell: Was regelt es, was kostet es, und darf man Quellcode oder Programm weitergeben? Ein Merkmal bleibt übrig.",
     "frage": "Ordnen Sie die Lizenzmodelle ihrem Merkmal zu.",
     "wissenspunkt": {
       "id": "M04-lizenzmodelle",
@@ -760,6 +763,7 @@
     "erklaerungKurz": "Der Schreibtischtest verfolgt Variablen Schritt für Schritt. Die Schleife läuft 3x (i=1,2,3), addiert jeweils i*2 zur Summe: 0+2=2, 2+4=6, 6+6=12. Finale Summe: 12.",
     "erklaerungLang": "Der Schreibtischtest ist ein manuelles Verfahren, um einen Algorithmus zu überprüfen, indem man alle Variablen in einer Tabelle Schritt für Schritt mitführt.\n• Start: Summe = 0.\n• Iteration 1: i=1, Summe = 0+(1*2) = 2.\n• Iteration 2: i=2, Summe = 2+(2*2) = 6.\n• Iteration 3: i=3, Summe = 6+(3*2) = 12.\n• Nach Iteration 3 wird die Bedingung i <= 3 falsch, die Schleife endet – Endergebnis 12.\nMerke: Beim Schreibtischtest verfolgt man jede Variable Zeile für Zeile und liest am Ende das Ergebnis ab.",
     "verweis": "Modul 04, Abschnitt 4.7: Schreibtischtest und Debugging",
+    "tipp": "Lege eine Spalte je Variable an und schreibe pro Durchlauf eine Zeile. Prüfe genau, für welche i die Schleife läuft.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -846,6 +850,7 @@
     "erklaerungKurz": "Die vier Modelle zeigen unterschiedliche Sichten auf ein System (ER-Modell ist keine UML): Use-Case zeigt Interaktion, Klasse zeigt Struktur, Aktivität zeigt Prozess, ER-Modell zeigt Datenbankkonzepte.",
     "erklaerungLang": "Drei UML-Diagrammarten und das ER-Modell beantworten je eine andere Frage über ein System (UML = Unified Modeling Language).\n• Use-Case-Diagramm: zeigt Akteure (Strichmännchen) und ihre Interaktionen mit dem System (Ovale) – Frage: Wer macht was?\n• Klassendiagramm: zeigt Klassen (Rechtecke) mit Attributen und Methoden sowie ihre Beziehungen (Vererbung, Assoziation) – Frage: Wie ist die Struktur?\n• Aktivitätsdiagramm: zeigt den Ablauf von Prozessen mit Start (●), Aktionen, Entscheidungen (◇), parallelen Abläufen (Balken) und Ende (◉) – Frage: Wie läuft es ab?\n• ER-Modell (Entity-Relationship): zeigt Entitäten und ihre datenbankkonzeptionellen Beziehungen (1:1, 1:n, m:n) – Frage: Wie speichern wir die Daten? ⚠️ Das ER-Modell gehört NICHT zur UML; es ist eine eigene Notation (nach Chen). Das UML-Gegenstück für Struktur ist das Klassendiagramm.\nMerke: Use-Case = Wer/Was, Klassendiagramm = Struktur, Aktivitätsdiagramm = Ablauf, ER-Modell = Datenspeicherung.",
     "verweis": "Modul 04, Abschnitt 4.7: UML-Diagramme",
+    "tipp": "Überlege bei jedem Namen, welche Elemente darin gezeichnet werden und welche Frage man damit beantworten kann. Ein Zweck bleibt übrig.",
     "frage": "Ordnen Sie die Modellierungs- bzw. Diagrammarten ihrem Zweck zu.",
     "wissenspunkt": {
       "id": "M04-uml-diagrammarten",
@@ -882,6 +887,7 @@
     "erklaerungKurz": "1:n zwischen Kunde und Bestellung, weil ein Kunde viele Bestellungen hat. m:n zwischen Bestellung und Produkt, weil eine Bestellung viele Produkte enthält und ein Produkt in vielen Bestellungen vorkommt. m:n wird durch die Zwischentabelle Auftragsposition (BestellID, ProduktID, Menge) aufgelöst.",
     "erklaerungLang": "Im Online-Shop stecken zwei verschiedene Kardinalitäten – eine 1:n- und eine m:n-Beziehung.\n• Ein Kunde erstellt mehrere Bestellungen, aber jede Bestellung gehört nur einem Kunden → 1:n.\n• Eine Bestellung enthält mehrere Produkte, und ein Produkt kann in mehreren Bestellungen auftauchen → m:n.\n• Die m:n-Beziehung wird in relationalen Datenbanken durch eine Zwischentabelle aufgelöst: Auftragsposition(BestellID, ProduktID, Menge).\n• Dadurch entstehen zwei 1:n-Beziehungen: Bestellung—Auftragsposition (1:n) und Produkt—Auftragsposition (1:n).\nMerke: So wird die komplexe m:n-Struktur datenbankkonform gespeichert.",
     "verweis": "Modul 04, Abschnitt 4.8: ER-Modell und Kardinalitäten",
+    "tipp": "Lies jede Beziehung in beide Richtungen: Wie viele gehören zu einem? Und wie viele umgekehrt? Prüfe das auch beim Produkt.",
     "wissenspunkt": {
       "id": "M04-er-kardinalitaet",
       "naehe": "kern"
@@ -1019,6 +1025,7 @@
     "erklaerungKurz": "Strukturierte Fehlersuche: 1. Physik (Kabel, LED). 2. Eigene IP (ipconfig, DHCP-Status). 3. Erreichbarkeit (ping Gateway, ping Internet, nslookup DNS). Dies ist die Standardvorgehensweise von unten nach oben im OSI-Modell.",
     "erklaerungLang": "Eine geordnete Diagnose arbeitet sich von der untersten Schicht nach oben (OSI = Open Systems Interconnection, Referenzmodell mit sieben Schichten).\n• Physische Ebene (OSI Layer 1): Kabel, Stecker und LEDs prüfen (LED = Light Emitting Diode, Leuchtdiode).\n• IP-Konfiguration (OSI Layer 3): ipconfig zeigt die zugewiesene IP-Adresse (IP = Internet Protocol). Steht dort 169.254.x (Link-Local), hat der DHCP-Server nicht reagiert (DHCP = Dynamic Host Configuration Protocol, vergibt IP-Adressen automatisch).\n• Erreichbarkeit (ping: OSI Layer 3, DNS: Layer 7): ping schickt ICMP an das lokale Gateway, also den Router (ICMP = Internet Control Message Protocol). Antwortet der Router? Kommt man ins Internet (8.8.8.8)? Funktioniert DNS (DNS = Domain Name System, löst Namen in IP-Adressen auf)?\nMerke: Erst das Kabel, dann die Adresse, dann die Erreichbarkeit – diese Reihenfolge ist effizient und wird in der Industrie angewandt.",
     "verweis": "Modul 04, Abschnitt 4.5: Netzwerkdiagnose und Konsolenbefehle",
+    "tipp": "Arbeite dich im Schichtenmodell von unten nach oben. Überlege auch, was es bedeutet, dass zwei verschiedene Dinge zugleich nicht gehen.",
     "schluesselbegriffe": {
       "pflicht": [
         [
