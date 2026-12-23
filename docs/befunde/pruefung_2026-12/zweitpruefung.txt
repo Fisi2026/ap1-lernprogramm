@@ -8,3 +8,18 @@ M06-077	berichtigt	ST3: Lösung stimmt, nur Grammatik
 M04-594	berichtigt	ST4: Lösung stimmt, Adresse des echten Servers fehlte
 M04-210	berichtigt	ST4: Lösung stimmt, Option verriet eine andere Lücke
 M04-126	berichtigt	ST4: Lösung stimmt, nur Grammatik
+FALL-10a	bestaetigt	Z001: 20 · 28 · 48 + 1.800 = 28.680 € nachgerechnet, jeder falsche Wert ist ein erklärter Rechenfehler
+FALL-10b	bestaetigt	Z001: Termin, Abläufe und Kosten (28.680 gegen 48.000 €) folgen aus der Situation, die zwei falschen Gründe gelten bei SaaS nicht
+FALL-10c	bestaetigt	Z001: 8 · 45 · 8 = 2.880 € nachgerechnet, alle fünf Aussagen eindeutig
+FALL-10d	bestaetigt	Z001: Domänenbeitritt gibt es erst ab Windows 11 Pro
+FALL-10e	bestaetigt	Z001: Auftragsverarbeitung nach Art. 28 DSGVO, Verantwortlicher ist der Auftraggeber, Lücken eindeutig
+FALL-11a	bestaetigt	Z001: Nur eine Frage ist verständnisvoll, offen und ohne Fachsprache
+FALL-11b	bestaetigt	Z001: Termin heute = Dringlichkeit hoch, eine Person = Auswirkung gering, 8:40 + 30 Minuten = 9:10 Uhr
+FALL-11c	bestaetigt	Z001: DHCP aus und Adresse außerhalb von 10.20.30.0/24, die drei anderen Ursachen passen nicht zur Ausgabe
+FALL-11d	bestaetigt	Z001: Vier Befehle eindeutig zugeordnet, die zwei übrigen Texte gehören zu flushdns und tracert
+FALL-11e	bestaetigt	Z001: 8:40 bis 9:20 Uhr = 40 Minuten, alle fünf Aussagen eindeutig
+FALL-12a	bestaetigt	Z001: Beträchtlich = hoch, überschaubar = normal, Maximumprinzip richtig abgegrenzt
+FALL-12b	bestaetigt	Z001: Vier Maßnahmen verkleinern die Angriffsfläche, die zwei falschen vergrößern oder behalten das Risiko
+FALL-12c	bestaetigt	Z001: 4 · (240 + 6 · 6) = 1.104 GB nachgerechnet, differenziell 1.464 GB stimmt ebenfalls
+FALL-12d	bestaetigt	Z001: Donnerstagmittag: Sonntag voll und drei inkrementelle; Datenverlust unter 24 Stunden
+FALL-12e	bestaetigt	Z001: Jedes Ereignis hat genau eine passendste Maßnahme, da jede nur einmal vergeben wird
