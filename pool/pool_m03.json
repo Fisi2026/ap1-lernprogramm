@@ -6171,20 +6171,20 @@
     "schwierigkeit": 3,
     "frage": "Die Killwangen Fotostudio GmbH muss einen USB-Stick für Datenaustausch zwischen Windows-PCs, Mac-Computern und einem Autoradio mit USB-Port vorbereiten. Die Dateien sind alle < 4 GB. Welches Dateisystem ist optimal?",
     "optionen": [
-      "NTFS: von Windows voll nutzbar, von Macs ohne Zusatzsoftware nur lesbar, vom Autoradio meist gar nicht.",
-      "HFS+: nur unter macOS nativ nutzbar, mit Windows und dem Autoradio dagegen nicht kompatibel.",
-      "FAT32: von Windows und macOS les- und beschreibbar, vom Autoradio meist lesbar; höchstens 4 GB je Datei.",
-      "Ext4: der Linux-Standard; Windows und macOS benötigen dafür zusätzliche Treiber."
+      "NTFS, das Standard-Dateisystem von Windows",
+      "HFS+, das frühere Standard-Dateisystem von macOS",
+      "FAT32, ein älteres und einfaches Dateisystem von Microsoft",
+      "Ext4, das Standard-Dateisystem vieler Linux-Systeme"
     ],
     "loesungIndex": 2,
     "distraktorErklaerungen": [
-      "NTFS ist auf Windows ausgerichtet; viele Autoradios lesen nur FAT32.",
-      "HFS+ ist Apple-exklusiv.",
+      "macOS kann NTFS ohne Zusatzsoftware nur lesen, viele Autoradios erkennen es gar nicht.",
+      "HFS+ nutzt nur macOS ohne Zusatzsoftware. Windows und das Autoradio können den Stick damit nicht lesen.",
       "",
-      "Ext4 ist zu spezialisiert auf Linux."
+      "Windows und macOS brauchen für Ext4 zusätzliche Treiber oder Programme, ein Autoradio liest es in der Regel nicht."
     ],
     "erklaerungKurz": "FAT32 ist universell kompatibel (Windows, macOS, Linux, Autoradios), begrenzt auf 4 GB pro Datei. exFAT hebt diese Grenze auf, ist aber weniger weit verbreitet. Hier: FAT32 reicht, da alle Dateien < 4 GB.",
-    "erklaerungLang": "Dateisystem-Kompatibilität im Überblick.\n• NTFS: Windows nativ, macOS nur lesend, Linux mit Treiber, Autoradios nicht kompatibel.\n• HFS+: macOS nativ, Windows braucht Zusatz-Software.\n• FAT32: uralt, aber universell kompatibel – Problem: max. Dateigröße 4 GB.\n• exFAT: moderne FAT32-Variante ohne die 4-GB-Grenze, aber nicht überall automatisch unterstützt.\nMerke: Für Killwangen ist FAT32 die sichere Wahl (USB-Stick), exFAT nur wenn das Autoradio es versteht.",
+    "erklaerungLang": "Dateisystem-Kompatibilität im Überblick.\n• NTFS: Windows nativ, macOS nur lesend, Linux mit Treiber, Autoradios oft nicht kompatibel.\n• HFS+: macOS nativ, Windows braucht Zusatz-Software.\n• FAT32: uralt, aber universell kompatibel – Problem: max. Dateigröße 4 GB.\n• exFAT: moderne FAT32-Variante ohne die 4-GB-Grenze, aber nicht überall automatisch unterstützt.\nMerke: Für Killwangen ist FAT32 die sichere Wahl (USB-Stick), exFAT nur wenn das Autoradio es versteht.",
     "verweis": "Modul 03, Abschnitt 3.3 – Dateisysteme und Kompatibilität",
     "tipp": "Prüfe jedes Dateisystem gegen alle drei Geräte. Das Gerät mit den geringsten Fähigkeiten entscheidet.",
     "wissenspunkt": {
