@@ -1,6 +1,6 @@
-# Zwischenbericht der großen Prüfung (Stand nach KX2, 23.12.2026)
+# Zwischenbericht der großen Prüfung (Stand nach KX5, 23.12.2026)
 
-243 von 281 Paketen fertig. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. Der volle Prüflauf (`check.sh`) ist grün, `v2/` neu gebaut (`funde/KX2.md`).
+244 von 281 Paketen fertig. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. Der volle Prüflauf (`check.sh`) ist grün, `v2/` neu gebaut (`funde/KX5.md`).
 
 | Thema | Geprüft | Geändert |
 |---|---|---|
@@ -56,5 +56,5 @@ Alle Punkte mit Belegen stehen in `offen.md`. Die wichtigsten:
 - Ob der Zweig am Ende live geht.
 
 ## Noch ungeprüft
-- 38 Pakete: vor allem Rest der App, Code, Sicherheit und Endprüfung.
+- 37 Pakete: vor allem Rest der App, Code, Sicherheit und Endprüfung.
 - Die Zweitprüfung aller geänderten Fragen steht noch aus.
