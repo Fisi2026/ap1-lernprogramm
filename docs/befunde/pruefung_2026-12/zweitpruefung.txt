@@ -2422,3 +2422,78 @@ M04-115	bestaetigt	Z430: Nur eine Aufzählung enthält Prozesse, Speicher, Datei
 M04-116	bestaetigt	Z430: Jede Stufe baut auf der vorigen auf: Partition anlegen, Dateisystem erzeugen, System darauf kopieren.
 M04-117	bestaetigt	Z430: Das Pflichtenheft antwortet auf das Lastenheft, daher steht die Anforderung des Kunden zeitlich vorn.
 M04-119	bestaetigt	Z430: Ablauf mit Start, Aktionen, Verzweigung und Ende ist das Kennzeichen genau eines der vier Diagrammtypen.
+FALL-01a	bestaetigt	Z457: Blind gleich gelöst (Eigenes Dokument = Lastenheft, Antwort des Dienstleisters = Pflichtenheft.); Richtig: Der Auftraggeber beschreibt im Lastenheft, was geleistet werden soll, der Auftragnehmer im Pflichtenheft, wie er es …
+FALL-01b	bestaetigt	Z457: Blind gleich gelöst (Fremdschlüssel; 1:n); Lücke 1: GeraetNr in Ausleihe verweist auf den Primärschlüssel von Geraet und ist daher Fremdschlüssel.
+FALL-01c	berichtigt	Z457: Einzelplatzlizenz war als nicht übertragbar beschrieben, der Kurs sagt etwas anderes; Bedingung neu gefasst.
+FALL-01d	bestaetigt	Z457: Blind gleich gelöst (Nicht-funktional: Antwortzeit, Bedienbarkeit, Verschlüsselung, Lauffähigkeit ohne …); Richtig: Antwortzeit unter Last ist eine Leistungsanforderung.
+FALL-01e	bestaetigt	Z457: Blind gleich gelöst (wahr, wahr, falsch, falsch, wahr); Wahr: Umfang und Bereinigung der Datenmigration werden vorab geplant.
+FALL-02a	bestaetigt	Z457: Blind gleich gelöst (Switch: Schicht 2, Entscheidung anhand der MAC-Adresse.); Richtig: Ein Switch leitet Frames anhand der Ziel-MAC-Adresse gezielt an einen Port.
+FALL-02b	bestaetigt	Z457: Blind gleich gelöst (936 kWh; rund 300 € (299,52 €)); Lücke 1: 12 x 65 W x 6 h x 200 = 936 kWh.
+FALL-02c	bestaetigt	Z457: Blind gleich gelöst (wahr, wahr, wahr, falsch, falsch); Wahr: TCO umfasst Anschaffung, Betrieb und Entsorgung.
+FALL-02d	bestaetigt	Z457: Blind gleich gelöst (Planbare Rate, Liquiditätsschonung, Gerätewechsel ohne eigene Verwertung.); Richtig: Feste Raten machen die Belastung planbar.
+FALL-02e	berichtigt	Z457: 192.168.40.0/24 stimmt; der Verteilerschrank zählte als Gerät mit Adresse, jetzt das aktive Gerät darin.
+FALL-03a	bestaetigt	Z457: Blind gleich gelöst (Vollverschlüsselung des Datenträgers); Richtig, denn ohne Schlüssel bleiben die Daten auch nach Ausbau der Festplatte oder Start von einem Fremdsystem unlesbar.
+FALL-03b	bestaetigt	Z457: Blind gleich gelöst (Verschlüsselung: Vertraulichkeit (nicht lesen); Prüfsummen: Integrität; Sicherung: …); Verschlüsselung verhindert das Lesen durch Unbefugte und dient damit der Vertraulichkeit.
+FALL-03c	bestaetigt	Z457: Blind gleich gelöst (wahr, wahr, falsch, wahr, falsch); Wahr, denn Art. 4 Nr. 12 DSGVO erfasst den Verlust und den möglichen unbefugten Zugang zu personenbezogenen Daten.
+FALL-03d	bestaetigt	Z457: Blind gleich gelöst (AES; SHA-256); Lücke 1 ist AES, ein symmetrisches Blockverfahren für Datenträger, während RSA asymmetrisch ist und TLS und VPN keine solchen …
+FALL-03e	bestaetigt	Z457: Blind gleich gelöst (Verschlüsselung, Geräteliste, Unterweisung, Testdaten); Richtig, denn die Verschlüsselung schließt die Ursache der Offenlegung.
+FALL-04a	bestaetigt	Z457: Blind gleich gelöst (Einmalig, befristet, Ziel, begrenzte Ressourcen, fachübergreifend); Richtig, denn die genannten Merkmale entsprechen der üblichen Projektdefinition (DIN 69901).
+FALL-04b	bestaetigt	Z457: Blind gleich gelöst (Dauer; kritischen Weg); Lücke 1 ist die Dauer, denn FEZ = FAZ + Dauer, während SAZ und die Puffer nicht addiert werden.
+FALL-04c	bestaetigt	Z457: Blind gleich gelöst (Lieferverzug, Abnahmeverzug, ungeplante Lizenzkosten, Personalausfall); Richtig, denn ein Lieferverzug ist ein unsicheres Ereignis, das den Termin gefährdet.
+FALL-04d	bestaetigt	Z457: Blind gleich gelöst (wahr, wahr, wahr, falsch, falsch); Wahr, denn das beschreibt das klassische sequenzielle Wasserfallmodell.
+FALL-04e	bestaetigt	Z457: Blind gleich gelöst (Termin, messbares Ergebnis und Budget); Richtig, denn die Formulierung ist spezifisch, messbar, terminiert und mit dem Budget realistisch begrenzt.
+FALL-05a	bestaetigt	Z457: Blind gleich gelöst (Zieleinkaufspreis; Bareinkaufspreis); Lücke 1: Listeneinkaufspreis minus Rabatt ergibt den Zieleinkaufspreis; die anderen Begriffe stehen an späteren Stellen des …
+FALL-05b	bestaetigt	Z457: Blind gleich gelöst (1.019,60 € (1.200 - 15 % = 1.020; - 2 % = 999,60; + 20 = 1.019,60)); 1.019,60 € ist richtig, weil Rabatt, Skonto und Bezugskosten in der Reihenfolge des Schemas verrechnet sind.
+FALL-05c	bestaetigt	Z457: Blind gleich gelöst (wahr, wahr, wahr, falsch, falsch); Wahr, weil Skonto auf den Zieleinkaufspreis nach Rabatt gerechnet wird.
+FALL-05d	bestaetigt	Z457: Blind gleich gelöst (Optionen 1 bis 4); Richtig, weil Kriterien und Gewichte vorab festgelegt werden, damit die Bewertung nicht nachträglich gesteuert wird.
+FALL-05e	bestaetigt	Z457: Blind gleich gelöst (Mehrpreis 300 € den Ausfallkosten gegenüberstellen); Richtig, weil 12 x 25 € = 300 € gegen den Nutzen kürzerer Ausfallzeiten abgewogen wird.
+FALL-06a	bestaetigt	Z457: Blind gleich gelöst (Planen, im Kleinen umsetzen, Wirkung prüfen, als Standard festschreiben); Richtig, weil dies die übliche Bedeutung der vier PDCA-Phasen ist.
+FALL-06b	berichtigt	Z457: Aussage 2 verlangte das tatsächliche Ergebnis im Testfall, das war angreifbar und ist gestrichen.
+FALL-06c	bestaetigt	Z457: Blind gleich gelöst (Schulung, Testfallsammlung, Funktionstests, Qualitätsplanung); Richtig, weil Schulung zu den Fehlerverhütungskosten zählt.
+FALL-06d	bestaetigt	Z457: Blind gleich gelöst (KVP; Audit); Lücke 1: KVP ist die fortlaufende Verbesserung in kleinen Schritten mit den Mitarbeitenden, anders als Benchmarking, …
+FALL-06e	bestaetigt	Z457: Blind gleich gelöst (Ursache ermitteln, Image korrigieren, Testfall in verbindliche Checkliste aufnehmen); Richtig, weil die Ursache beseitigt und die Verbesserung als Standard verankert wird.
+FALL-07a	bestaetigt	Z457: Blind gleich gelöst (Installation Werkvertrag (§ 631 BGB), Betreuung Dienstvertrag (§ 611 BGB)); Richtig, weil bei der Installation ein funktionierendes Ergebnis und bei der Betreuung laut Frage nur die Tätigkeit in …
+FALL-07b	bestaetigt	Z457: Blind gleich gelöst (0,1 % von 8.760 h = 8,76 h, also rund 8,8 h pro Jahr); Richtig, weil 8.760 h mal 0,001 gleich 8,76 h ist.
+FALL-07c	bestaetigt	Z457: Blind gleich gelöst (wahr, wahr, wahr, falsch, falsch); Wahr, weil die Reaktionszeit die Frist von der Meldung bis zum Beginn der Bearbeitung ist.
+FALL-07d	bestaetigt	Z457: Blind gleich gelöst (Fälligkeit der Vergütung, Gefahrübergang, Verjährungsbeginn, Beweislastumkehr); Richtig, weil die Vergütung beim Werkvertrag nach § 641 BGB mit der Abnahme fällig wird.
+FALL-07e	bestaetigt	Z457: Blind gleich gelöst (Mangel anzeigen und Frist zur Nacherfüllung setzen); Richtig, weil die Nacherfüllung nach §§ 634, 635 BGB Vorrang hat und die weiteren Rechte in der Regel eine erfolglose Frist …
+FALL-08a	berichtigt	Z457: Kanäle 1, 6, 11 stimmen; die Erklärung behauptete „nur“, in Europa geht auch 1, 5, 9, 13.
+FALL-08b	bestaetigt	Z457: Blind gleich gelöst (IEEE 802.3at (PoE+)); Richtig, weil 802.3at am Endgerät 25,5 W bereitstellt und damit rund 25 W abdeckt.
+FALL-08c	bestaetigt	Z457: Blind gleich gelöst (wahr, wahr, wahr, falsch, falsch); Wahr, weil die niedrigere Frequenz weniger Freiraum- und Wanddämpfung erfährt.
+FALL-08d	berichtigt	Z457: PoE-Switches passten nicht zur Frage nach besserer Funkversorgung; gefragt ist jetzt die Planung samt Stromversorgung.
+FALL-08e	bestaetigt	Z457: Blind gleich gelöst (20.000 MB x 8 = 160.000 Mbit; /500 = 320 s, gut 5 Minuten); Richtig, weil 320 s etwa 5 min 20 s sind.
+FALL-09a	berichtigt	Z457: Summe 2 + 4 = 6 stimmt; das Wort Schreibtischtest im Text verriet die Lücke in Teil e.
+FALL-09b	bestaetigt	Z457: Blind gleich gelöst (Fußgesteuerte Schleife); Richtig, weil der Rumpf vor der ersten Prüfung der Bedingung ausgeführt wird.
+FALL-09c	bestaetigt	Z457: Blind gleich gelöst (wahr, wahr, wahr, falsch, falsch); Wahr, denn eine Verzweigung wählt je nach Bedingung den Anweisungsblock.
+FALL-09d	bestaetigt	Z457: Blind gleich gelöst (Sprechende Namen, Grenzfälle, Testfälle, Fehlerbehandlung); Richtig, weil sprechende Namen die Lesbarkeit und Wartbarkeit erhöhen.
+FALL-09e	bestaetigt	Z457: Blind gleich gelöst (Struktogramm; Schreibtischtest); Lücke 1 ist Struktogramm, weil nur das Nassi-Shneiderman-Diagramm den Ablauf in geschachtelten Blöcken darstellt.
+FALL-10a	bestaetigt	Z457: Blind gleich gelöst (28.680,00 €); Richtig, denn 28 € mal 20 Benutzer mal 48 Monate ergibt 26.880 €, plus 1.800 € Einrichtung 28.680 €.
+FALL-10b	bestaetigt	Z457: Blind gleich gelöst (Vor Saison bereit, branchenübliche Abläufe, geringere Kosten); Richtig, weil drei Wochen innerhalb der drei Monate liegen und neun Monate nicht.
+FALL-10c	bestaetigt	Z457: Blind gleich gelöst (wahr, wahr, falsch, wahr, falsch); Wahr, denn 45 € mal 8 Personen mal 8 Monate sind 2.880 €.
+FALL-10d	bestaetigt	Z457: Blind gleich gelöst (Upgrade auf Windows 11 Pro); Richtig, weil Windows 11 Home keinen Domänenbeitritt unterstützt und Pro ihn samt Gruppenrichtlinien bietet.
+FALL-10e	berichtigt	Z457: „Im Auftrag“ verriet „Auftragsverarbeitung“, jetzt steht dort die Weisung.
+FALL-11a	bestaetigt	Z457: Blind gleich gelöst (Verständnis zeigen und offen nach der letzten Änderung fragen.); Richtig: Die Frage nimmt den Ärger auf und erfragt offen und verständlich die wahrscheinlichste Spur.
+FALL-11b	bestaetigt	Z457: Blind gleich gelöst (Dringlichkeit hoch, Auswirkung gering, Beginn spätestens 9:10 Uhr.); Lücke 1: hoch, weil die Präsentation schon um 10:00 Uhr gebraucht wird.
+FALL-11c	bestaetigt	Z457: Blind gleich gelöst (Von Hand eingetragene Adresse aus einem fremden Netz (DHCP aus).); Richtig: DHCP ist deaktiviert und 192.168.178.50 mit Gateway 192.168.178.1 liegt außerhalb von 10.20.30.0/24.
+FALL-11d	bestaetigt	Z457: Blind gleich gelöst (renew fordert an, all zeigt, ping prüft das Gateway, nslookup prüft die Namensauflösung.); ipconfig /renew: fordert die Adresse bzw. Lease beim DHCP-Server an.
+FALL-11e	bestaetigt	Z457: Blind gleich gelöst (wahr, wahr, falsch, falsch, wahr.); Wahr: Die Anwenderin bestätigt vor dem Schließen, dass die Störung wirklich behoben ist.
+FALL-12a	bestaetigt	Z457: Blind gleich gelöst (Vertraulichkeit hoch, Verfügbarkeit normal, Maximumprinzip.); Lücke 1: hoch, weil der Schaden beim Bekanntwerden als beträchtlich eingeschätzt wird.
+FALL-12b	bestaetigt	Z457: Blind gleich gelöst (Eigene Konten ohne Adminrechte, Unnötiges entfernen, Bildschirmsperre, Updates.); Richtig: Persönliche Konten ohne Administratorrechte setzen minimale Rechte um.
+FALL-12c	bestaetigt	Z457: Blind gleich gelöst (4 x (240 + 6 x 6) GB = 1.104 GB.); Richtig: Eine Woche braucht 276 GB, vier Wochen 1.104 GB.
+FALL-12d	bestaetigt	Z457: Blind gleich gelöst (wahr, wahr, falsch, falsch, wahr.); Wahr: Nötig sind die Vollsicherung vom Sonntag und die Inkremente von Montag, Dienstag und Mittwoch.
+FALL-12e	bestaetigt	Z457: Blind gleich gelöst (Brand: externe Kopie; Stromausfall: USV; Diebstahl: Verschlüsselung; Anruf: Schulung.); Brand: Nur eine Kopie an einem anderen Ort übersteht das Ereignis.
+FALL-13a	bestaetigt	Z457: Blind gleich gelöst (Promotor, Unterstützer, Skeptiker, Widerständler); Wer aktiv testet und andere mitzieht, ist Promotor.
+FALL-13b	bestaetigt	Z457: Blind gleich gelöst (Termine aufgerundet je Standort: 3+2+2=7, mal 1,5 h = 10,5 h); Richtig: ceil(20/8)+ceil(15/8)+ceil(10/8)=7 Termine zu 90 Minuten ergeben 10,5 Stunden.
+FALL-13c	bestaetigt	Z457: Blind gleich gelöst (Key-User, Termine für beide Schichten, Übungen, Kurzanleitung); Richtig: Eine vertieft geschulte Person je Standort sichert Hilfe vor Ort.
+FALL-13d	bestaetigt	Z457: Blind gleich gelöst (Mängel mit Frist im Protokoll festhalten, beide unterschreiben); Richtig: Der Mangelvorbehalt mit Frist dokumentiert die Schäden und sichert die Ansprüche beider Seiten.
+FALL-13e	bestaetigt	Z457: Blind gleich gelöst (wahr, falsch, wahr, falsch, wahr); Wahr: Selbstständiges Buchen ist das Ziel der Einweisung.
+FALL-14a	bestaetigt	Z457: Blind gleich gelöst (AiO, Thin Client, Notebook, Grafik-PC); Der All-in-One-PC spart Platz und Kabel am Tresen.
+FALL-14b	bestaetigt	Z457: Blind gleich gelöst (12*80 W*1760 h = 1689,6 kWh *0,35 = 591,36 €); Richtig: 960 W Ersparnis mal 1760 h ergibt 1689,6 kWh und damit 591,36 €.
+FALL-14c	bestaetigt	Z457: Blind gleich gelöst (Blick parallel zum Fenster, 50-70 cm, Oberkante höchstens Augenhöhe, höhenverstellbare …); Richtig: Die seitliche Aufstellung vermeidet Blendung und Spiegelungen.
+FALL-14d	bestaetigt	Z457: Blind gleich gelöst (wahr, wahr, falsch, wahr, falsch); Wahr: § 164 Abs. 4 SGB IX verlangt die behinderungsgerechte Einrichtung, soweit zumutbar.
+FALL-14e	bestaetigt	Z457: Blind gleich gelöst (180 W, 20 W, Blauer Engel); Lücke 1: 90 % von 200 W Aufnahme sind 180 W an die Bauteile.
+FALL-15a	bestaetigt	Z457: Blind gleich gelöst (4.950,00 €, +450,00 €, +10,0 %); Lücke 1: 46*80 + 9*110 + 280 ergibt 4.950,00 € tatsächliche Kosten.
+FALL-15b	bestaetigt	Z457: Blind gleich gelöst (Gewinn sinkt von 900 € auf 450 €, der Festpreis bleibt); Richtig: 5.400-4.500=900 € geplant und 5.400-4.950=450 € tatsächlich.
+FALL-15c	bestaetigt	Z457: Blind gleich gelöst (Besichtigen, Stückliste abgleichen, Ansprechpartner benennen, Vorlage übernehmen); Eine Besichtigung vorab deckt fehlende Netzwerkdosen auf.
+FALL-15d	bestaetigt	Z457: Blind gleich gelöst (Angebot vorbereiten und durch die Geschäftsführung freigeben lassen); Richtig: 3.800 € übersteigen die Vollmacht, daher muss die Geschäftsführung freigeben.
+FALL-15e	bestaetigt	Z457: Blind gleich gelöst (wahr, wahr, falsch, falsch, wahr); Wahr: Der Wartungsvertrag schließt als Folgeleistung an den Auftrag an.
