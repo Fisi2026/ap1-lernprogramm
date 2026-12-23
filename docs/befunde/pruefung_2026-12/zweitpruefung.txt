@@ -68,3 +68,18 @@ M03-115	bestaetigt	Z007: Domäne, Verzeichnisdienst, Richtlinien und Ausfallfolg
 M03-116	bestaetigt	Z007: Vorgänge je Sekunde, richtig vom Durchsatz abgegrenzt
 M03-117	bestaetigt	Z007: 40 kWh je Gerät, 6.000 kWh und 1.800 € nachgerechnet, Vergleich 4.500 € stimmt
 M03-203	berichtigt	Z007: Lösung stimmt; Optionen nannten selbst, warum sie ausscheiden, jetzt neutral
+M03-620	bestaetigt	Z009: Lastspitzen und Überlastschutz richtig, zwei Probleme als eigene Kernpunkte
+M03-743	bestaetigt	Z009: Definition und Kriterien richtig, zwei Kriterien werden getrennt gezählt
+M03-750	bestaetigt	Z009: Ping und Seite per IP belegen Schicht 1 bis 4, Störung bei DNS
+M03-776	bestaetigt	Z009: Gemeinsame USV ist die einzelne Fehlerquelle, Kernpunkte passen zu den verlangten Begriffen
+M03-777	bestaetigt	Z009: Vier verlangte Aspekte, je ein Kernpunkt mit Begründung
+M03-780	bestaetigt	Z009: Bewertung und Verbesserung passen zur Punktzahl 2
+M03-781	bestaetigt	Z009: Broadcast-Sturm, STP nach 802.1D und Blockieren der Ports richtig
+M03-841	bestaetigt	Z009: Ein VLAN ohne Tag gegen mehrere mit Tag nach 802.1Q; Probeantwort gilt als richtig
+M03-843	bestaetigt	Z009: Gateway, Routing, Trunk und Regeln als Ursachen richtig; Probeantwort gilt als richtig
+M03-903	bestaetigt	Z009: USB4 verlangt vom Notebook 20 Gbit/s, von Docks und Hubs 40 Gbit/s
+M03-965	bestaetigt	Z009: 1.560 W plus 25 % = 1.950 W, durch 0,9 = 2.167 VA nachgerechnet
+M04-005	bestaetigt	Z009: Lease, T1 bei 50 % und T2 bei 87,5 % richtig
+M04-009	bestaetigt	Z009: Quellcode für die Empfänger bei Weitergabe, eigene Nutzung frei
+M04-012	berichtigt	Z009: Ergebnis 12 stimmt; Bewertung lehnte richtige Tabellen ab und nahm den Fragetext an
+M04-015	bestaetigt	Z009: Kabel, eigene Adresse, Erreichbarkeit in sinnvoller Reihenfolge, Eingrenzen zählt ebenfalls
