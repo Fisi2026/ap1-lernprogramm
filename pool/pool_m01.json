@@ -291,7 +291,10 @@
               "Nachfolger",
               "Springer",
               "Handbuch",
-              "Know-how weitergeben"
+              "Know-how weitergeben",
+              "Versicherung abschließen",
+              "externer Dienstleister",
+              "Ersatzperson"
             ]
           ]
         },
@@ -301,7 +304,6 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Lieferant",
               "Backup",
               "früher bestellen",
               "frühzeitig bestellen",
@@ -327,13 +329,27 @@
               "Zeitreserve",
               "Puffer einplanen",
               "Reserve einplanen",
-              "Liefertermin absichern"
+              "Liefertermin absichern",
+              "zweiter Lieferant",
+              "zweiten Lieferanten",
+              "anderer Lieferant",
+              "anderen Lieferanten",
+              "weiterer Lieferant",
+              "Lieferant wechseln",
+              "mehrere Lieferanten",
+              "alternativer Lieferant",
+              "alternativen Lieferanten",
+              "weiteren Lieferanten",
+              "zusätzlichen Lieferanten",
+              "Ersatzlieferant",
+              "Zweitlieferant",
+              "zwei Lieferanten"
             ]
           ]
         },
         {
           "id": "p3",
-          "text": "Maßnahmentyp passt zur Maßnahme, hier Vermindern für beide Risiken",
+          "text": "Maßnahmentyp passt zur Maßnahme, meist Vermindern; bei Versicherung oder Vertragsstrafe Übertragen",
           "punkte": 2,
           "begriffe": [
             [
@@ -343,7 +359,13 @@
               "Risikoverminderung",
               "verringern",
               "Risikominderung",
-              "Minderung"
+              "Minderung",
+              "Übertragen Versicherung",
+              "Übertragen Vertragsstrafe",
+              "Übertragen Konventionalstrafe",
+              "Übertragen Dienstleister",
+              "Übertragung Versicherung",
+              "Übertragung Vertragsstrafe"
             ]
           ]
         }
@@ -575,7 +597,16 @@
               "am längsten",
               "längster Pfad",
               "längste Kette",
-              "dauert am meisten"
+              "dauert am meisten",
+              "größte Gesamtdauer",
+              "größten Gesamtdauer",
+              "Weg größte Dauer",
+              "Pfad größte Dauer",
+              "Kette größte Dauer",
+              "Weg maximale Dauer",
+              "Pfad maximale Dauer",
+              "Pfad maximalen Dauer",
+              "Kette maximale Dauer"
             ]
           ]
         },
@@ -738,7 +769,9 @@
               "Projekt vorbei",
               "Projekt fertig",
               "Projekt zu Ende",
-              "danach zusammen"
+              "danach zusammen",
+              "nach jeder Phase",
+              "Phasenende"
             ]
           ]
         },
@@ -797,7 +830,10 @@
               "Bericht",
               "Wiki",
               "Erfahrungen gesammelt",
-              "Erfahrungen sammeln"
+              "Erfahrungen sammeln",
+              "protokolliert",
+              "protokollieren",
+              "Protokoll"
             ]
           ]
         },
@@ -827,7 +863,9 @@
               "nicht nochmal",
               "daraus lernen",
               "daraus gelernt",
-              "neue Projekte"
+              "neue Projekte",
+              "in Zukunft",
+              "für die Zukunft"
             ]
           ]
         }
@@ -1477,7 +1515,7 @@
     "gebiet": "A1",
     "typ": "erklaeren",
     "schwierigkeit": 4,
-    "frage": "Ein Kunde möchte eine Netzwerkmodernisierung, die nach Ihrer Schätzung 40 Personentage und 60.000 Euro Material kostet. Sein Budget beträgt 45.000 Euro insgesamt, der Termin ist in acht Wochen gesetzt. Erläutern Sie, wie Sie mit dieser Lage umgehen.",
+    "frage": "Ein Kunde möchte eine Netzwerkmodernisierung, die nach Ihrer Schätzung 40 Personentage und 60.000 Euro Material kostet. Sein Budget beträgt 45.000 Euro insgesamt, der Termin ist in acht Wochen gesetzt. Erläutern Sie, wie Sie mit dieser Lage umgehen: Prüfen Sie die Zahlen, begründen Sie, warum nicht jede Vorgabe des Kunden bestehen bleiben kann, schlagen Sie einen Ausweg vor, nennen Sie eine Folge einer vorschnellen Zusage und sagen Sie, wie Sie die Einigung absichern.",
     "musterloesung": "Ausgangspunkt: Budget und Umfang passen nicht zusammen – allein das Material übersteigt das Gesamtbudget. Das ist kein Verhandlungsspielraum, sondern ein Widerspruch, der vor Vertragsschluss aufzulösen ist. Vorgehen: (1) Zahlen prüfen und belegen: Schätzung nachvollziehbar aufschlüsseln (Material, Personentage, Puffer), damit die Aussage nicht als Verhandlungstaktik erscheint. (2) Das magische Dreieck offenlegen: Umfang, Zeit und Kosten lassen sich nicht gleichzeitig festhalten. Bleibt das Budget fest, muss der Umfang sinken oder die Zahlung gestreckt werden; ein späterer Termin allein macht das Material nicht billiger. (3) Handlungsoptionen anbieten statt nur abzulehnen: Umfang reduzieren (nur kritische Bereiche modernisieren, Rest später), stufenweise Umsetzung über zwei Haushaltsjahre, günstigere Komponenten mit dokumentierten Einbußen, Miet- oder Leasingmodell zur Verteilung der Zahlungen. (4) Risiken benennen: Ein Projekt, das mit unrealistischem Budget begonnen wird, endet in Nachforderungen, Streit über den Leistungsumfang oder einer halbfertigen Anlage – das schadet beiden Seiten mehr als eine unbequeme Absage. (5) Ergebnis schriftlich festhalten: Welche Variante der Kunde wählt und welche Leistungen dadurch entfallen, gehört ins Angebot beziehungsweise in eine Änderungsvereinbarung. Fachlich falsch wäre: den Auftrag zum Wunschpreis annehmen und auf Nachträge hoffen; die Schätzung ohne sachlichen Grund kleinrechnen; oder pauschal ablehnen, ohne dem Kunden eine gangbare Alternative zu zeigen.",
     "punkteliste": {
       "punkte": [
@@ -1549,7 +1587,7 @@
         },
         {
           "id": "p3",
-          "text": "Optionen anbieten: Umfang reduzieren oder stufenweise umsetzen",
+          "text": "Optionen anbieten: Umfang reduzieren, stufenweise umsetzen oder Budget anpassen",
           "punkte": 2,
           "begriffe": [
             [
@@ -1612,7 +1650,13 @@
               "billigere Komponenten",
               "erst mal nur",
               "Abstriche machen",
-              "Finanzierung anbieten"
+              "Finanzierung anbieten",
+              "kritische Bereiche",
+              "kritischen Bereiche",
+              "kritischen Komponenten",
+              "Budget erhöhen",
+              "Budget aufstocken",
+              "legt Geld drauf"
             ]
           ]
         },
@@ -2145,7 +2189,10 @@
               "vereinbart",
               "zugestimmt",
               "haben etwas davon",
-              "mittragen"
+              "mittragen",
+              "Angemessen",
+              "Achievable",
+              "Appropriate"
             ]
           ]
         },
@@ -2169,7 +2216,9 @@
               "umzusetzen",
               "realisierbar",
               "durchführbar",
-              "leistbar"
+              "leistbar",
+              "Relevant",
+              "Relevanz"
             ]
           ]
         },
@@ -2482,7 +2531,12 @@
               "einsortiert",
               "richtige Team",
               "schnellere Bearbeitung",
-              "schnellere Hilfe"
+              "schnellere Hilfe",
+              "schnelle Antwort",
+              "schnelle Antworten",
+              "Antworten in Sekunden",
+              "kurze Reaktionszeit",
+              "kürzere Reaktionszeit"
             ]
           ]
         },
@@ -2513,7 +2567,8 @@
               "in der Nacht",
               "auch nachts",
               "nachts um",
-              "nachts erreichbar"
+              "nachts erreichbar",
+              "auch am Sonntag"
             ]
           ]
         },
@@ -2577,7 +2632,7 @@
         },
         {
           "id": "p4",
-          "text": "Grenze: keine Empathie bei emotionalen Anfragen",
+          "text": "Grenze: keine Empathie bei emotionalen Anfragen, fehlende Akzeptanz",
           "punkte": 1,
           "begriffe": [
             [
@@ -2601,7 +2656,13 @@
               "persönlicher Kontakt",
               "Stimmung",
               "trösten",
-              "Verständnis fehlt"
+              "Verständnis fehlt",
+              "keine Empathie",
+              "fehlende Empathie",
+              "kein Mitgefühl",
+              "keine Gefühle",
+              "fehlende Akzeptanz",
+              "Akzeptanz fehlt"
             ]
           ]
         },
@@ -2816,7 +2877,10 @@
               "0 Tage",
               "kein Vorgang",
               "keine Arbeitszeit",
-              "keinen Aufwand"
+              "keinen Aufwand",
+              "ohne Zeitaufwand",
+              "kein Zeitaufwand",
+              "beansprucht keine Zeit"
             ]
           ]
         },
@@ -2847,7 +2911,11 @@
               "Phase abgeschlossen",
               "Abschnitt abgeschlossen",
               "Abschluss einer Phase",
-              "etwas Wichtiges"
+              "etwas Wichtiges",
+              "Ergebnis abgenommen",
+              "Ergebnis freigegeben",
+              "Freigabe der nächsten Phase",
+              "besonderes Ereignis"
             ]
           ]
         },
@@ -2876,7 +2944,12 @@
               "schaut man",
               "prüft man",
               "auf Kurs",
-              "steuern"
+              "steuern",
+              "Projektcontrolling",
+              "Controlling",
+              "Überwachung",
+              "überwachen",
+              "Steuerung"
             ]
           ]
         }
@@ -2995,7 +3068,10 @@
               "bestimmte Aufgaben Team",
               "Arbeitspakete abarbeiten",
               "Product Owner priorisiert",
-              "vom Product Owner"
+              "vom Product Owner",
+              "Sprintziel",
+              "Sprint-Ziel",
+              "Sprint Goal"
             ]
           ]
         },
@@ -3038,7 +3114,9 @@
               "benutzbares Produkt",
               "benutzbares Stück",
               "benutzbares Ergebnis",
-              "lieferbares Produkt"
+              "lieferbares Produkt",
+              "Produktinkrement",
+              "nutzbares Produkt"
             ]
           ]
         },
@@ -3589,7 +3667,6 @@
               "Rückblick",
               "zurückschaut",
               "überprüft",
-              "Meeting",
               "reflektiert",
               "Team trifft sich",
               "regelmäßiges Treffen",
@@ -3608,7 +3685,14 @@
               "zurückblicken",
               "zurückblickt",
               "Rückschau",
-              "reflektieren"
+              "reflektieren",
+              "Meeting am Ende",
+              "Meeting nach dem",
+              "Sprintabschluss",
+              "Abschluss des Sprints",
+              "nach einer Iteration",
+              "Ende der Iteration",
+              "hinterfragt"
             ]
           ]
         },
@@ -3621,7 +3705,6 @@
               "gut",
               "besser",
               "anders",
-              "Verbesserungen",
               "Probleme",
               "schlecht",
               "geklappt",
@@ -3632,7 +3715,9 @@
               "negativ",
               "wie es lief",
               "wie lief",
-              "funktioniert hat"
+              "funktioniert hat",
+              "hat funktioniert",
+              "was funktioniert"
             ]
           ]
         },
@@ -3654,7 +3739,9 @@
               "besser werden",
               "besser machen",
               "Maßnahmen",
-              "Arbeitsweise"
+              "Arbeitsweise",
+              "Kooperation",
+              "was ändern wir"
             ]
           ]
         }
@@ -9035,7 +9122,7 @@
     "typ": "freitext",
     "schwierigkeit": 1,
     "frage": "Nennen Sie drei Merkmale, an denen man ein Projekt erkennt.",
-    "musterloesung": "Ein Projekt ist zeitlich begrenzt, einmalig, hat ein festgelegtes Ziel und ein begrenztes Budget.",
+    "musterloesung": "Ein Projekt ist zeitlich begrenzt, einmalig, hat ein festgelegtes Ziel und ein begrenztes Budget. Ebenfalls richtig: Komplexität und Risiko sowie eine eigene Projektorganisation mit fachübergreifendem Team.",
     "punkteliste": {
       "nennungen": 3,
       "punkte": [
@@ -9174,11 +9261,58 @@
               "nicht unbegrenzt"
             ]
           ]
+        },
+        {
+          "id": "p5",
+          "text": "Komplexität",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Komplexität",
+              "komplexe Aufgabe",
+              "komplexes Vorhaben",
+              "komplex"
+            ]
+          ]
+        },
+        {
+          "id": "p7",
+          "text": "Risiko bzw. Unsicherheit",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Risiko",
+              "Risiken",
+              "risikoreich",
+              "Unsicherheit"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "eigene Projektorganisation bzw. fachübergreifendes Team",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Projektorganisation",
+              "eigene Organisation",
+              "interdisziplinär",
+              "interdisziplinäres Team",
+              "fachübergreifend",
+              "fächerübergreifend",
+              "bereichsübergreifend",
+              "abteilungsübergreifend",
+              "mehrere Abteilungen",
+              "verschiedene Abteilungen",
+              "Projektteam",
+              "Projektleiter"
+            ]
+          ]
         }
       ]
     },
     "erklaerungKurz": "Projekte sind einmalige, befristete Vorhaben mit klarem Ziel und begrenzten Mitteln.",
-    "erklaerungLang": "Ein Projekt erkennt man an Merkmalen, die es von der Routinearbeit unterscheiden.\n• Zeitlich begrenzt: es gibt einen Anfang und ein Ende.\n• Einmalig: das Vorhaben ist in dieser Form neuartig, nicht wiederkehrend.\n• Festgelegtes Ziel und begrenzte Mittel (Budget, Personal, Ressourcen) gehören ebenfalls dazu; drei davon genügen.\nMerke: Befristet, einmalig, zielgerichtet, begrenzte Mittel – das ist ein Projekt.",
+    "erklaerungLang": "Ein Projekt erkennt man an Merkmalen, die es von der Routinearbeit unterscheiden.\n• Zeitlich begrenzt: es gibt einen Anfang und ein Ende.\n• Einmalig: das Vorhaben ist in dieser Form neuartig, nicht wiederkehrend.\n• Festgelegtes Ziel und begrenzte Mittel (Budget, Personal, Ressourcen) gehören ebenfalls dazu, ebenso Komplexität und eine eigene Projektorganisation; drei davon genügen.\nMerke: Befristet, einmalig, zielgerichtet, begrenzte Mittel – das ist ein Projekt.",
     "verweis": "Modul 01, Abschnitt 1.1 – Merkmale eines Projektes",
     "wichtigkeit": {
       "ap1": 3,
@@ -9460,15 +9594,10 @@
       "punkte": [
         {
           "id": "p1",
-          "text": "Bewertung: 8,33 % liegen über den tolerierbaren 5 % – die Schätzung war zu optimistisch",
+          "text": "Bewertung: 8,33 % liegen über der Toleranz von 5 %",
           "punkte": 2,
           "begriffe": [
             [
-              "zu optimistisch",
-              "optimistisch",
-              "zu niedrig geschätzt",
-              "zu niedrig kalkuliert",
-              "Schätzfehler",
               "über der Toleranz",
               "oberhalb der Toleranz",
               "mehr als 5",
@@ -9492,7 +9621,10 @@
               "sind nur 5",
               "liegt darüber",
               "kritisch",
-              "zu teuer"
+              "zu teuer",
+              "nicht mehr tolerierbar",
+              "nicht tolerabel",
+              "nicht mehr tolerabel"
             ]
           ]
         },
@@ -9550,7 +9682,9 @@
               "Fehler im Skript",
               "Serverausfall",
               "Probleme bei der Übertragung",
-              "mehr Tests"
+              "mehr Tests",
+              "Mapping",
+              "Feldmapping"
             ]
           ]
         },
@@ -9620,7 +9754,12 @@
               "zu knapp geplant",
               "zu knapp geschätzt",
               "kein Puffer",
-              "Puffer vergessen"
+              "Puffer vergessen",
+              "Datenvolumen",
+              "zu niedrig geschätzt",
+              "zu niedrig kalkuliert",
+              "zu optimistisch",
+              "Schätzfehler"
             ]
           ]
         }
