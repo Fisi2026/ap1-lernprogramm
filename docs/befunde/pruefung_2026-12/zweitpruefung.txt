@@ -308,3 +308,18 @@ M03-709	bestaetigt	Z035: 8 TB = 7,28 TiB, reicht nicht für 7,4 TiB
 M03-715	bestaetigt	Z035: 4.800 durch 0,25 = 19.200, falsche Wege stimmen
 M03-721	bestaetigt	Z035: 10^12 durch 2^30 = 931,3 GiB
 M03-722	bestaetigt	Z035: 1.024, 1.000, Gibi, Tebi
+M03-784	bestaetigt	Z037: Shutdown-Software, passende Überbrückungszeit und zweite USV; übrige falsch
+M03-785	bestaetigt	Z037: 2.000 mal 0,8 = 1.600 W unter 1.950 W; nötig 2.438 VA
+M03-786	bestaetigt	Z037: VFD, VI, VFI und Aggregat eindeutig, überzählig der Überspannungsschutz
+M03-788	bestaetigt	Z037: Je ein Netzteil an zwei USVs, Reihenschaltung behält den Schwachpunkt
+M03-790	bestaetigt	Z037: Fünf Verfahren eindeutig, überzählig ist VLAN
+M03-794	bestaetigt	Z037: Schleife ohne Spanning Tree; Bündeln zu einem Core nimmt den zweiten Weg
+M03-847	bestaetigt	Z037: Gateway, SVI und Trunk erzeugen das Fehlerbild, Rate und DNS nicht
+M03-849	bestaetigt	Z037: Erster Frame an das Gateway, danach neue MAC bei gleicher IP
+M03-853	bestaetigt	Z037: Natives VLAN läuft ohne Tag
+M03-901	bestaetigt	Z037: Drei Aussagen wahr, Datenverantwortung bleibt beim Kunden
+M03-904	bestaetigt	Z037: 80 und 120 Gbit/s, Pflichtwerte, Basis USB4 Version 2.0, Stecker USB-C
+M03-905	bestaetigt	Z037: Neu ist Multi-Link Operation, 6 GHz kam mit Wi-Fi 6E
+M03-906	bestaetigt	Z037: 320 MHz, 4096-QAM, drei Bänder und MLO
+M03-907	bestaetigt	Z037: Vier Maßnahmen begründet, Netzteil und Übertakten falsch begründet
+M03-908	bestaetigt	Z037: Formeln nachvollzogen, Altbestand liegt in jeder Ziehung über dem neuen
