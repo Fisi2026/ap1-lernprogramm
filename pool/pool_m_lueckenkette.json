@@ -219,7 +219,9 @@
         "akzeptiert": [
           "Gesamtpuffer",
           "Zeitpuffer",
-          "Pufferzeit"
+          "Pufferzeit",
+          "Gesamtpufferzeit",
+          "GP"
         ]
       },
       {
@@ -241,7 +243,14 @@
           "Endzeit",
           "Endzeitpunkt",
           "Ende",
-          "Zeitpunkt"
+          "Zeitpunkt",
+          "Zeit",
+          "Termin",
+          "Starttermin",
+          "Anfangstermin",
+          "Endtermin",
+          "Beginn",
+          "Start"
         ]
       }
     ]

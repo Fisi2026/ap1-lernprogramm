@@ -711,3 +711,18 @@ M01-461	bestaetigt	Z022: Einmalig, zeitlich begrenzt, eindeutig; je Lücke nur e
 M01-481	bestaetigt	Z022: Balken nachgerechnet: Tag 6 bis 15 = 10 Tage; 5, 15 und 20 Tage sind die erklärten Fehler
 M01-482	bestaetigt	Z022: Balken nachgerechnet: Tag 11 bis 15; alle genannten Überlappungen stimmen
 M01-483	bestaetigt	Z022: Balken nachgerechnet: nur Software-Paketierung (Tag 7 bis 14) deckt Tag 9 bis 12
+M01-735	bestaetigt	Z024: Wissensbasis, Datenqualität, Eskalation, Datenschutz nötig; zwei Gegenaussagen eindeutig falsch
+M01-770	bestaetigt	Z024: Gesamtpuffer 0 verschiebt den Endtermin direkt, Lieferrisiko hat Vorrang
+M01-772	bestaetigt	Z024: Drei Aussagen zu Puffer, Risiko und Beteiligten richtig, zwei eindeutig falsch
+M01-775	bestaetigt	Z024: Jedes Fehlerbild hat einen klaren ersten Verdacht, RAM kommt gewollt zweimal vor
+M01-778	bestaetigt	Z024: Wechselnde Stop-Codes in verschiedenen Programmen: zuerst den RAM testen
+M01-779	bestaetigt	Z024: Messen, reinigen, Paste erneuern hilft; leiser Modus und offenes Gehäuse schaden
+M01-780	bestaetigt	Z024: Fehler seit Treiber-Update: abgesicherter Modus und Rollback zuerst; Tipp verrät nichts
+M01-784	bestaetigt	Z024: Ausfall = Incident, gemeinsame Ursache = Problem; Neustart ist ein Workaround
+M01-787	bestaetigt	Z024: Hohe Priorität, Piepcode festhalten, Speicherfehler an den 2nd Level; beide Schritte eindeutig
+M01-788	bestaetigt	Z024: Erst sichern, dann tauschen; vor der Rückgabe löschen oder einbehalten
+M01-952	bestaetigt	Z024: Vier Aufgaben eindeutig je einem Feld zugeordnet, Achsen und Felder passen
+M01-953	bestaetigt	Z024: Aufwand und Nutzen je Vorhaben mit Zahlen belegt, vier Felder eindeutig
+M01-954	bestaetigt	Z024: Zwei Merkmale Wasserfall, drei Scrum; Sprint höchstens ein Monat stimmt
+M01-955	berichtigt	Z024: Lösung stimmt; „Starttermin“, „Zeit“, „Beginn“ und „GP“ wurden abgelehnt, zählen jetzt
+M01-956	bestaetigt	Z024: Produktionsstillstand hat höchste Priorität, danach dokumentiert an den Second Level
