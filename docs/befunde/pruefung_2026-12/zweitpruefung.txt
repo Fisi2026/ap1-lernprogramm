@@ -2383,3 +2383,42 @@ M08-367	bestaetigt	Z456: Der Zusatz betrifft nur die Bindung, nicht Steuer, Anna
 M08-608	berichtigt	Z456: Zahlen stimmen mit §§ 60 bis 64 überein; „außerdem“ hing in der Luft, die Auszubildenden sind jetzt genannt.
 M08-615	berichtigt	Z456: Der Artikel vor der ersten Lücke schloss „Betriebsvereinbarung“ aus; Satzanfang geändert.
 M08-702	bestaetigt	Z456: Berufswechsel erlaubt vier Wochen Frist, der Betrieb braucht nach acht Monaten einen wichtigen Grund.
+M04-033	bestaetigt	Z430: Weil der Auftraggeber die wöchentliche Sicherung freigegeben hat, ist sie vereinbart und die tägliche wäre eine Änderung.
+M04-034	bestaetigt	Z430: Nur eine Anmeldung mit persönlichen Konten macht den Austritt einer Person zu einem einzigen Sperrvorgang.
+M04-036	bestaetigt	Z430: Die Maske /27 ergibt Blöcke zu 32 Adressen, und 77 fällt eindeutig in den Block, der bei 64 beginnt.
+M04-037	bestaetigt	Z430: Die Adressen .70 und .130 liegen bei /26 in verschiedenen Blöcken, daran ändert der gemeinsame Switch nichts.
+M04-039	bestaetigt	Z430: Nur die Angabe mit Nutzerzahl und Höchstzeit beschreibt eine Qualität, die sich bei der Abnahme messen lässt.
+M04-040	bestaetigt	Z430: Ein dauerhafter Standort gehört an die Router, drei mobile Geräte brauchen als Einzige einen eigenen Client.
+M04-041	bestaetigt	Z430: Zero-Trust ersetzt das einmalige Vertrauen am Eingang durch eine Prüfung jedes Zugriffs samt seinem Kontext.
+M04-042	berichtigt	Z430: WPA3-Enterprise ergänzt; Konten je Person und eigene Rechte leistet nur die RADIUS-Lösung.
+M04-043	berichtigt	Z430: Bedingung „beim Site-to-Site-VPN“ ergänzt, da die Frage zwei Vorschläge nennt.
+M04-044	bestaetigt	Z430: Ausgeschaltete Link-LED und getrenntes Medium an nur einem Platz führen zuerst zur physischen Verbindung.
+M04-045	berichtigt	Z430: Firewall- und Gateway-Antwort zeigen nicht mehr selbst auf den DNS-Eintrag.
+M04-046	berichtigt	Z430: Erklärung sagt jetzt, dass ping -t selbst keine Uhrzeit ausgibt.
+M04-047	berichtigt	Z430: Angabe zum DHCP-Server ergänzt, die seinen Ausfall ausschließt; verräterischer Nachsatz gestrichen.
+M04-048	berichtigt	Z430: Kabel- und DNS-Antwort nennen ihren Ausschlussgrund nicht mehr.
+M04-050	bestaetigt	Z430: DIV liefert je Münzwert die Stückzahl und MOD den Rest, wodurch sich für 27 genau vier Münzen ergeben.
+M04-051	bestaetigt	Z430: Nur die Rückgabezeile teilt durch die Listenlänge und kann deshalb bei leerer Liste durch null teilen.
+M04-054	bestaetigt	Z430: Nur mit Leerprüfung, Größer-Vergleich, Übernahme des Werts und dessen Rückgabe entsteht das Maximum.
+M04-055	berichtigt	Z430: Volumenlizenz und SONST-Zweig genauer erklärt; OEM-Wortlaut bleibt nach Nutzer-Entscheid.
+M04-056	berichtigt	Z430: Antworten zu /27 und /25 widerlegen sich nicht mehr selbst; „höchstens /26“ berichtigt.
+M04-057	bestaetigt	Z430: Der /28-Block ab .96 hat mit .97 bis .110 genau 14 Hostadressen, womit die drei ersten Aussagen gelten.
+M04-059	berichtigt	Z430: Präfix /27 stand in einer Angabe und nahm den ersten Lösungsschritt vorweg.
+M04-060	berichtigt	Z430: Alle vier Antworten gleich gebaut, Zeitpunkt „in drei Jahren“ steht jetzt in der Frage.
+M04-061	berichtigt	Z430: Fest eingetragene .37 lag im DHCP-Bereich der Lösung; der Rechner bezieht sie künftig per DHCP.
+M04-062	bestaetigt	Z430: Ein fehlendes Musskriterium schließt Anbieter B aus, weder Preis noch Wünsche ändern daran etwas.
+M04-063	berichtigt	Z430: Nicht mehr nur die drei richtigen Aussagen beginnen mit „Punkt“.
+M04-064	berichtigt	Z430: Abnahme gegen das freigegebene Pflichtenheft, gleicher Wortstamm im Änderungsantrag entfernt.
+M04-065	berichtigt	Z430: Gekürztes Budget steht nicht mehr als Zahl in den Antworten.
+M04-101	bestaetigt	Z430: Drei zusätzliche Bits trennen acht Netze, die fünf übrigen Hostbits lassen 30 nutzbare Adressen.
+M04-102	bestaetigt	Z430: Für 100 Hosts braucht es sieben Hostbits, sechs wären zu wenig und acht mehr als nötig.
+M04-103	bestaetigt	Z430: Die Broadcastadresse ist die letzte Adresse vor dem nächsten 64er-Block, der bei .128 beginnt.
+M04-104	bestaetigt	Z430: Die Adresslänge von 128 Bit und das Präfix fe80 für Link-Local sind fest genormt, keine andere Auswahl passt.
+M04-105	berichtigt	Z430: RFC und IANA richtig zugeordnet, Kürzel APIPA verriet die automatische Vergabe.
+M04-107	berichtigt	Z430: Falsche Aussage zu Kommazahlen im switch ersetzt; Bereiche prüft die if-Kette.
+M04-109	bestaetigt	Z430: Die UML zeichnet Vererbung als durchgezogene Linie mit leerem Dreieck, das auf die Oberklasse zeigt.
+M04-110	bestaetigt	Z430: Untergrenze und Obergrenze legen jede Angabe fest: genau eins, null bis eins oder unbegrenzt viele.
+M04-115	bestaetigt	Z430: Nur eine Aufzählung enthält Prozesse, Speicher, Dateien und Geräte vollständig und ohne Anwendungsprogramme.
+M04-116	bestaetigt	Z430: Jede Stufe baut auf der vorigen auf: Partition anlegen, Dateisystem erzeugen, System darauf kopieren.
+M04-117	bestaetigt	Z430: Das Pflichtenheft antwortet auf das Lastenheft, daher steht die Anforderung des Kunden zeitlich vorn.
+M04-119	bestaetigt	Z430: Ablauf mit Start, Aktionen, Verzweigung und Ende ist das Kennzeichen genau eines der vier Diagrammtypen.
