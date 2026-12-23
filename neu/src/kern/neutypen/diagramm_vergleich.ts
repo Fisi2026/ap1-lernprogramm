@@ -61,7 +61,6 @@ const kardGleich = (a: Kard, b: Kard, uml: boolean): boolean => {
   const norm = (s: string): string => (uml && normKard(s) === "n" ? "0..n" : normKard(s));
   return norm(a[0]) === norm(b[0]) && norm(a[1]) === norm(b[1]);
 };
-const istUml = (palette: Palette, art: string): boolean => palette.kanten.get(art)?.umlKard === true;
 const gedreht = (k: Kard): Kard => [k[1], k[0]];
 const kardLeer = (k: Kard | undefined): boolean => !k || (k[0].trim() === "" && k[1].trim() === "");
 
@@ -140,20 +139,20 @@ function ordneNamenlose(lage: Lage, soll: Soll): Set<Knoten> {
     gefundene.push({ s, k, nachbar });
     ort.set(k.id, { ziel: s.id, eindeutig: false });
   };
+  /* Was beide Seiten als Nachbarn kennen: Soll-Ziele, die schon ein Lerner-Knoten traegt (und die Vorgabe). */
+  const getrageneZiele = () => new Set([...ort.values()].map((o) => o.ziel));
+  const nachbarnSoll = (s: SollKnoten, getragen: ReadonlySet<string>) => nachbarn(palette, s.id, sollKanten, (id) => (getragen.has(id) ? id : undefined));
+  const nachbarnEigen = (k: Knoten) => nachbarn(palette, k.id, eigen.kanten, (id) => ort.get(id)?.ziel);
   for (let weiter = true; weiter;) {
-    /* Was beide Seiten als Nachbarn kennen: Soll-Ziele, die schon ein Lerner-Knoten traegt (und die Vorgabe). */
-    const getragen = new Set([...ort.values()].map((o) => o.ziel));
-    const sollSicht = new Map(offenSoll.map((s) => [s, nachbarn(palette, s.id, sollKanten, (id) => (getragen.has(id) ? id : undefined))]));
-    const eigenSicht = new Map(offenEigen.map((k) => [k, nachbarn(palette, k.id, eigen.kanten, (id) => ort.get(id)?.ziel)]));
+    /* Je Runde einmal gerechnet: was in dieser Runde dazukommt, zaehlt erst in der naechsten. */
+    const getragen = getrageneZiele();
+    const sollSicht = new Map(offenSoll.map((s) => [s, nachbarnSoll(s, getragen)]));
+    const eigenSicht = new Map(offenEigen.map((k) => [k, nachbarnEigen(k)]));
     const passt = (s: SollKnoten, k: Knoten) => s.art === k.art && [...(eigenSicht.get(k) ?? [])].some((x) => sollSicht.get(s)?.has(x));
     weiter = paareUeberNachbarn(offenSoll, offenEigen, passt, nimm) || einzigesPaarJeArt(palette.knoten.keys(), offenSoll, offenEigen, nimm);
   }
-  const getragen = new Set([...ort.values()].map((o) => o.ziel));
-  for (const { s, k, nachbar } of gefundene) {
-    const eindeutig = nachbar && gleich(nachbarn(palette, s.id, sollKanten, (id) => (getragen.has(id) ? id : undefined)),
-                                        nachbarn(palette, k.id, eigen.kanten, (id) => ort.get(id)?.ziel));
-    lage.treffer.set(s.id, gefunden(eindeutig));
-  }
+  const getragen = getrageneZiele();
+  for (const { s, k, nachbar } of gefundene) lage.treffer.set(s.id, gefunden(nachbar && gleich(nachbarnSoll(s, getragen), nachbarnEigen(k))));
   for (const { s, k, nachbar } of gefundene) if (nachbar && lage.treffer.get(s.id)?.sicher) ort.set(k.id, { ziel: s.id, eindeutig: true });
   return aus;
 }
@@ -258,10 +257,14 @@ function kantenHinweis({ palette, vorgabe, eigen }: Lage, k: Kante): string[] {
   return [`${palette.kanten.get(k.art)?.titel ?? k.art} ${name(k.von)} – ${name(k.nach)}${eigenerName && ` („${eigenerName}“)`}`];
 }
 
+/** Traegt die Soll-Kante genau diese Kardinalitaet (in ihrer Richtung)? */
+const trifftKard = (lage: Lage, s: SollKante, ist: Kard | undefined): boolean =>
+  !!s.kard && !!ist && kardGleich(s.kard, ist, lage.palette.kanten.get(s.art)?.umlKard === true);
+
 /** Die Kardinalitaet der Lerner-Kante in der Richtung der Soll-Kante. */
 function kardVon(lage: Lage, s: SollKante, k: Kante): Kard | undefined {
   if (!k.kard) return undefined;
-  const dreht = s.von === s.nach ? !(s.kard && kardGleich(s.kard, k.kard, istUml(lage.palette, s.art))) : lage.ort.get(k.von)?.ziel !== s.von;
+  const dreht = s.von === s.nach ? !trifftKard(lage, s, k.kard) : lage.ort.get(k.von)?.ziel !== s.von;
   return dreht ? gedreht(k.kard) : k.kard;
 }
 
@@ -280,7 +283,7 @@ function paare(lage: Lage, gesucht: readonly SollKante[], vorgegeben: readonly S
     /* Tippfehler im Namen: wie ein abweichender Name – zugeordnet ueber die Enden, der Name zu bestaetigen. */
     if (k) nimm(s, k, tipp.has(k) ? einzig : perName.get(s.id)?.length === 1, !tipp.has(k));
   }
-  const gleicheKard = (s: SollKante, k: Kante) => { const ist = kardVon(lage, s, k); return !!s.kard && !!ist && kardGleich(s.kard, ist, istUml(lage.palette, s.art)); };
+  const gleicheKard = (s: SollKante, k: Kante) => trifftKard(lage, s, kardVon(lage, s, k));
   for (const passt of [gleicheKard, () => true]) for (const s of alle) {
     if (paar.has(s)) continue;
     const k = [...frei].find((x) => passt(s, x));
@@ -300,7 +303,7 @@ function urteileKante(lage: Lage, s: SollKante, p: Paar): void {
   if (!s.kard || !p.kard || kardLeer(p.kard)) return;
   /* Ein anderer Name kann eine andere Beziehung meinen: dann ist auch ihre Kardinalitaet zu bestaetigen. */
   const gemeint = p.nameOk || !p.kante.name?.trim();
-  if (kardGleich(s.kard, p.kard, istUml(lage.palette, s.art))) { lage.treffer.set(`${s.id}.kard`, gefunden(p.eindeutig && gemeint)); return; }
+  if (trifftKard(lage, s, p.kard)) { lage.treffer.set(`${s.id}.kard`, gefunden(p.eindeutig && gemeint)); return; }
   lage.treffer.set(`${s.id}.kard`, { vorschlag: false, sicher: false, grund: `Du hast ${kardText(p.kard)} eingetragen.` });
   lage.ungeklaert = true;
 }
