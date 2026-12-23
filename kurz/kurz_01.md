@@ -2,7 +2,7 @@
 
 Drei Themen, je etwa 5 Minuten. Hier steht das Wichtigste. Ausführlich steht es in Kurs 01, alle Rechenwege stehen in der Formelsammlung.
 
-**So nutzt du die Seite:** Lies ein Thema. Decke dann die Antworten bei „Frag dich ab“ zu und antworte laut.
+**So nutzt du die Seite:** Lies ein Thema. Beantworte dann „Frag dich ab“ laut, bevor du die Antwort ansiehst.
 
 ## 1.1 Projekt planen (Kurs 1.1)
 

@@ -1,0 +1,44 @@
+navigation "Bereiche"
+  button "Startseite"
+  button "Üben"
+  button "Klausurvorbereitung"
+  button "Tagesserie"
+  button "Fehler-Deck"
+  button "Markierte Fragen"
+  button "Prüfungssimulation"
+  button "Rechen-Generator"
+  button "Netzplan"
+  button "Gantt"
+  button "Suche"
+  button "Glossar"
+  button "Spickzettel"
+  button "Kurzseiten" [current=page]
+  button "Kurs"
+  button "Statistik"
+  button "Einstellungen"
+main
+  banner
+    heading "Kurzseiten" [Ebene 1]
+  button "Zurück"
+  navigation "Kurzseiten"
+    list
+      listitem
+        button "Kurzseite 01 – Projekte und Arbeitsorganisation"
+      listitem
+        button "Kurzseite 02 – Kunden beraten, Kommunikation, Marketing"
+      listitem
+        button "Kurzseite 03 – IT-Systeme, Hardware, Wirtschaftlichkeit"
+      listitem
+        button "Kurzseite 04 – IT-Lösungen, Software, Programmierung"
+      listitem
+        button "Kurzseite 05 – Qualitätssicherung"
+      listitem
+        button "Kurzseite 06 – IT-Sicherheit und Datenschutz"
+      listitem
+        button "Kurzseite 07 – Leistungserbringung und Auftragsabschluss"
+      listitem
+        button "Kurzseite 08 – Wirtschafts- und Sozialkunde"
+      listitem
+        button "Formelsammlung mit durchgerechneten Beispielen"
+      listitem
+        button "Prüfungstag – Aufgabenwörter, Zeitplan, Ablauf"

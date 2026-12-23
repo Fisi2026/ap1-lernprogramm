@@ -3,7 +3,7 @@
    eine .tsx-Datei nur Komponenten ausführen soll (oxlint only-export-components). */
 import {
   BookOpenCheck, Layers, Timer, Calculator, Network, GanttChartSquare,
-  BookA, FileText, BookOpen, BarChart3, Star, CalendarCheck, House, GraduationCap, Search,
+  BookA, FileText, BookOpen, BarChart3, NotebookText, Star, CalendarCheck, House, GraduationCap, Search,
 } from "lucide-react";
 import type { Bereich } from "@/kern/route";
 import { KLAUSUR_SET, klausurVorbei } from "@/kern/klausur";
@@ -35,6 +35,7 @@ export const BLOECKE: Array<Array<{ id: Bereich; name: string; Symbol: typeof Bo
     { id: "suche", name: "Suche", Symbol: Search },
     { id: "glossar", name: "Glossar", Symbol: BookA },
     { id: "spickzettel", name: "Spickzettel", Symbol: FileText },
+    { id: "kurz", name: "Kurzseiten", Symbol: NotebookText },
     { id: "kurs", name: "Kurs", Symbol: BookOpen },
     { id: "stat", name: "Statistik", Symbol: BarChart3 },
   ],

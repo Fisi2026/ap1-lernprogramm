@@ -29,10 +29,10 @@ describe("Suche", () => {
     expect(screen.queryByRole("list", { name: /^Treffer/ })).toBeNull();
   });
 
-  it("findet in allen vier Quellen und nennt die Zahl; der Fund ist hervorgehoben", async () => {
+  it("findet in allen fünf Quellen und nennt die Zahl; der Fund ist hervorgehoben", async () => {
     lege({}); const n = start("#suche");
     await n.type(feld(), "Lastenheft");
-    for (const g of ["Glossar", "Kurs", "Spickzettel", "Fragen"]) expect(treffer(g).length, g).toBeGreaterThan(0);
+    for (const g of ["Glossar", "Kurs", "Kurzseiten", "Spickzettel", "Fragen"]) expect(treffer(g).length, g).toBeGreaterThan(0);
     const summe = screen.getAllByRole("heading", { level: 2 }).reduce((s, h) => s + Number(/\((\d+)\)$/.exec(h.textContent!)?.[1] ?? 0), 0);
     expect(screen.getByRole("status").textContent).toBe(`${summe} Treffer`);
     expect(document.querySelector("mark")!.textContent).toMatch(/^Lastenheft$/i);

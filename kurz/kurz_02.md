@@ -2,7 +2,7 @@
 
 Fünf Themen, je etwa 5 Minuten. Hier steht das Wichtigste. Ausführlich steht es in Kurs 02, alle Rechenwege stehen in der Formelsammlung.
 
-**So nutzt du die Seite:** Lies ein Thema. Decke dann die Antworten bei „Frag dich ab“ zu und antworte laut.
+**So nutzt du die Seite:** Lies ein Thema. Beantworte dann „Frag dich ab“ laut, bevor du die Antwort ansiehst.
 
 ## 2.1 Markt und Angebote (Kurs 2.1)
 

@@ -58,7 +58,7 @@ describe("Navigation", () => {
     const blatt = screen.getByRole("dialog", { name: "Mehr Bereiche" });
     const namen = within(blatt).getAllByRole("button").map((b) => b.textContent).filter((t) => t);
     for (const n of ["Tagesserie", "Fehler-Deck", "Markierte Fragen", "Rechen-Generator", "Netzplan", "Gantt",
-                     "Suche", "Glossar", "Spickzettel", "Kurs", "Statistik", "Einstellungen"].filter((n) => n !== "Statistik")) {
+                     "Suche", "Glossar", "Spickzettel", "Kurzseiten", "Kurs", "Statistik", "Einstellungen"].filter((n) => n !== "Statistik")) {
       expect(namen).toContain(n);
     }
     expect(namen).not.toContain("Üben");

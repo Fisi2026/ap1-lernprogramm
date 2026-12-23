@@ -17,7 +17,7 @@
 export const BEREICHE = [
   "start", "ueben", "unterricht", "serie", "fd", "markiert", "sim",
   "gen", "netzplan", "gantt",
-  "suche", "glossar", "spickzettel", "kurs", "stat",
+  "suche", "glossar", "spickzettel", "kurz", "kurs", "stat",
   "einst", "meldungen", "frage",
 ] as const;
 
@@ -27,14 +27,14 @@ export interface Route {
   bereich: Bereich;
   /** Nur bei `frage` gesetzt. */
   frageId: string | null;
-  /** Nur bei `kurs` (`#kurs=3.1`, A67, E094) und `spickzettel` (`#spickzettel=<Titel>`, SN1): der Rohwert – ob es den
+  /** Nur bei `kurs` (`#kurs=3.1`, A67, E094) `kurz` (`#kurz=03/<Thema>`, KS5) und `spickzettel` (`#spickzettel=<Titel>`, SN1): der Rohwert – ob es den
       Abschnitt gibt, sagt der Schirm. */
   ziel?: string;
 }
 
 /** Bereiche, deren Adresse einen Abschnitt nennen darf. */
 export function hatZiel(b: Bereich): boolean {
-  return b === "kurs" || b === "spickzettel";
+  return b === "kurs" || b === "kurz" || b === "spickzettel";
 }
 
 export const START: Route = { bereich: "start", frageId: null };

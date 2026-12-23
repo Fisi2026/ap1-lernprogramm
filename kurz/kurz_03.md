@@ -2,7 +2,7 @@
 
 Acht Themen, je etwa 5 Minuten, am Ende ein Teil nur für die AP2. Hier steht das Wichtigste. Ausführlich steht es in Kurs 03, die meisten Rechenwege stehen in der Formelsammlung.
 
-**So nutzt du die Seite:** Lies ein Thema. Decke dann die Antworten bei „Frag dich ab“ zu und antworte laut.
+**So nutzt du die Seite:** Lies ein Thema. Beantworte dann „Frag dich ab“ laut, bevor du die Antwort ansiehst.
 
 ## 3.1 Hardware im Rechner (Kurs 3.1 und 3.3)
 

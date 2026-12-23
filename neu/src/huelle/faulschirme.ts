@@ -23,9 +23,11 @@ export const Meldungsliste = faul(() => import("@/schirme/Meldungsliste").then((
 export const Spickzettel = faul(() => import("@/schirme/Spickzettel").then((m) => m.Spickzettel));
 /* A67: der Kurs-Chunk traegt `tabellen/kurs.ts` (0,5 MB) – nur hier, nie im Start-Buendel. */
 export const Kurs = faul(() => import("@/schirme/Kurs").then((m) => m.Kurs));
+/* KS5: traegt `kurz/kurz_*.md` (0,16 MB). */
+export const Kurzseiten = faul(() => import("@/schirme/Kurzseiten").then((m) => m.Kurzseiten));
 export const Glossar = faul(() => import("@/schirme/Glossar").then((m) => m.Glossar));
 
-/* SN1: liest den Kurs mit. */
+/* SN1: liest den Kurs und die Kurzseiten mit. */
 export const Suche = faul(() => import("@/schirme/Suche").then((m) => m.Suche));
 
 /* 16.12.2026: mit den Bewertern der sieben neuen Fragetypen lag der Einstieg ueber 190 KB gzip (E31). */

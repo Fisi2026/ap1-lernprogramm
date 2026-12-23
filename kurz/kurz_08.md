@@ -4,7 +4,7 @@
 
 Zehn Themen, je etwa 5 Minuten. Hier steht das Wichtigste. Ausführlich steht es in Kurs 08.
 
-**So nutzt du die Seite:** Lies ein Thema. Decke dann die Antworten bei „Frag dich ab“ zu und antworte laut.
+**So nutzt du die Seite:** Lies ein Thema. Beantworte dann „Frag dich ab“ laut, bevor du die Antwort ansiehst.
 
 ## 8.1 Ausbildungsvertrag und Berufsschule (Kurs 8.1)
 

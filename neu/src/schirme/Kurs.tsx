@@ -3,11 +3,11 @@
    ⛔ Ein Ziel, das es nicht gibt, sagt es selbst (Lehre N8) und faellt NICHT still auf die Startseite.
    ⚠️ Die Ueberschrift des Ziels bekommt den Fokus (Bildschirmleser); `App.tsx` laesst dafuer die h1 aus.
    ============================================================================ */
-import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { abschnitte } from "@/kern/kursmd";
 import { KursAbschnitte } from "./KursAbschnitte";
 import { KURS, modulText } from "./kursmodul";
+import { useSprung } from "./useSprung";
 import { zurueck } from "@/huelle/useRoute";
 
 type GeheZu = (b: "kurs" | "start", frageId?: string | null, ziel?: string) => void;
@@ -23,22 +23,6 @@ function modulTitel(md: string): string {
 function lese(ziel: string): { modul: string; id: string } | null {
   const m = /^(\d)\.(\d)$/.exec(ziel);
   return m ? { modul: `0${m[1]}`, id: `kurs-${m[1]}-${m[2]}` } : null;
-}
-
-/* Sprung: nach dem Zeichnen zur Ueberschrift, Fokus, Ring 2,5 s; ohne weiches Scrollen bei `prefers-reduced-motion`. */
-function useSprung(zid: string | null, da: boolean): void {
-  useEffect(() => {
-    if (!zid || !da) return undefined;
-    const el = document.getElementById(zid);
-    if (!el) return undefined;
-    const ruhig = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollIntoView?.({ behavior: ruhig ? "auto" : "smooth", block: "start" });
-    el.focus({ preventScroll: true });
-    const ring = ["ring-2", "ring-primary", "rounded", "outline-none"];
-    el.classList.add(...ring);
-    const t = window.setTimeout(() => el.classList.remove(...ring), 2500);
-    return () => { window.clearTimeout(t); el.classList.remove(...ring); };
-  }, [zid, da]);
 }
 
 function Uebersicht({ onSprung }: { onSprung: (a: string) => void }) {

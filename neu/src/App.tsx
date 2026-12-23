@@ -27,7 +27,7 @@ import { Markiert } from "@/schirme/Markiert";
 import { browserAblage, sendeAusstehende } from "@/kern/meldeversand";
 import { Tagesserie } from "@/schirme/Tagesserie";
 /* N38 P3: diese erst beim Betreten (`huelle/faulschirme.tsx`). */
-import { Einstellungen, Meldungsliste, Spickzettel, RechenGenerator, Glossar, Gantt, Netzplan, Simulation, Kurs, Fehlerdeck, Suche } from "@/huelle/faulschirme";
+import { Einstellungen, Meldungsliste, Spickzettel, RechenGenerator, Glossar, Gantt, Netzplan, Simulation, Kurs, Kurzseiten, Fehlerdeck, Suche } from "@/huelle/faulschirme";
 import { Klausurvorbereitung } from "@/schirme/Klausurvorbereitung";
 import type { SerienLauf } from "@/schirme/serienlauf";
 import { useLernstand } from "@/huelle/useLernstand";
@@ -53,8 +53,9 @@ const TITEL: Partial<Record<Bereich, { titel: string; untertitel: string }>> = {
   fd: { titel: "Fehler-Deck", untertitel: "Was ansteht — hier nach Thema üben oder nebenbei im Karteikasten" },
   markiert: { titel: "Markierte Fragen", untertitel: "Per ★ gemerkt — gezielt wiederholen" },
   meldungen: { titel: "Meldungen aller Lerner", untertitel: "Geschützt — nur mit Schlüssel" },
-  suche: { titel: "Suche", untertitel: "Glossar, Kurs, Spickzettel und Fragen auf einmal" },
+  suche: { titel: "Suche", untertitel: "Glossar, Kurs, Kurzseiten, Spickzettel und Fragen auf einmal" },
   spickzettel: { titel: "Spickzettel", untertitel: "Die wichtigsten Fakten, Formeln und Merksätze" },
+  kurz: { titel: "Kurzseiten", untertitel: "Das Wichtigste je Modul, Formelsammlung und Prüfungstag" },
   kurs: { titel: "Kurs", untertitel: "Der Lehrtext zu den acht Modulen" },
   gen: { titel: "Rechen-Generator", untertitel: "Aufgabenart wählen — Werte frisch gewürfelt" },
   glossar: { titel: "Glossar", untertitel: "Begriffslexikon und Abkürzungen" },
@@ -97,6 +98,7 @@ const SCHIRME: Record<Bereich, (k: SchirmKontext) => ReactNode> = {
   markiert: ({ lernstand, geheZu }) => <Markiert lernstand={lernstand} oeffneFrage={(id) => geheZu("frage", id)} />,
   spickzettel: ({ route }) => <Spickzettel key={route.ziel ?? ""} ziel={route.ziel ?? null} />,
   suche: ({ lernstand, geheZu }) => <Suche lernstand={lernstand} geheZu={geheZu} />,
+  kurz: ({ route, geheZu }) => <Kurzseiten ziel={route.ziel ?? null} geheZu={geheZu} />,
   kurs: ({ route, geheZu }) => <Kurs ziel={route.ziel ?? null} geheZu={geheZu} />,
   gen: ({ lernstand }) => <RechenGenerator lernstand={lernstand} />,
   glossar: ({ lernstand }) => <Glossar lernstand={lernstand} />,
@@ -114,7 +116,7 @@ const SCHIRME: Record<Bereich, (k: SchirmKontext) => ReactNode> = {
    Schirm) und zeichnen deshalb sofort. Die Startseite ist seit E1 (07.12.2026) der Einstieg;
    er zaehlt Fragen und wartet deshalb wie Ueben auf den Pool. ⛔ Wer einem dieser Schirme den Pool gibt, nimmt ihn hier heraus –
    `app.pool.jsdom.test.tsx` prueft die Liste gegen die Importe. */
-export const OHNE_POOL: ReadonlySet<Bereich> = new Set<Bereich>(["stat", "gen", "gantt", "netzplan", "spickzettel", "kurs"]);
+export const OHNE_POOL: ReadonlySet<Bereich> = new Set<Bereich>(["stat", "gen", "gantt", "netzplan", "spickzettel", "kurz", "kurs"]);
 
 /* N20b: liegengebliebene Meldungen beim Start und bei wiederhergestellter
    Verbindung nachschicken. ⚠️ Fehler bleiben still – die Meldung wartet weiter. */
@@ -136,7 +138,7 @@ function useTitelUndFokus(bereich: Bereich, titel: string, ohneFokus: boolean) {
   useEffect(() => {
     if (vorher.current === bereich) return;
     vorher.current = bereich;
-    /* A67, SN1: `kurs` und `spickzettel` mit Ziel fokussieren den Abschnitt selbst. */
+    /* A67, SN1: `kurs`, `kurz` und `spickzettel` mit Ziel fokussieren den Abschnitt selbst. */
     if (!ohneFokus) titelRef.current?.focus();
   }, [bereich, ohneFokus]);
   return titelRef;

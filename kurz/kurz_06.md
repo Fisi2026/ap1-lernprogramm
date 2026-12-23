@@ -2,7 +2,7 @@
 
 Neun Themen, je etwa 5 Minuten, am Ende ein Teil nur für die AP2. Hier steht das Wichtigste. Ausführlich steht es in Kurs 06.
 
-**So nutzt du die Seite:** Lies ein Thema. Decke dann die Antworten bei „Frag dich ab“ zu und antworte laut.
+**So nutzt du die Seite:** Lies ein Thema. Beantworte dann „Frag dich ab“ laut, bevor du die Antwort ansiehst.
 
 ## 6.1 Schutzziele und Maßnahmen (Kurs 6.1)
 

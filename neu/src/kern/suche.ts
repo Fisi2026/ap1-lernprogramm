@@ -1,5 +1,5 @@
 /* ============================================================================
-   SN1 (22.12.2026): DIE SUCHE ueber Glossar, Kurs, Spickzettel und Fragen
+   SN1 (22.12.2026): DIE SUCHE ueber Glossar, Kurs, Kurzseiten, Spickzettel und Fragen
 
    Alle Suchwoerter muessen vorkommen (in Titel oder Text). Gross und klein, Umlaute (ue = ü, ss = ß), Bindestriche und
    Satzzeichen sind gleichgueltig: „WLAN“ findet „W-LAN“, „uebergabe“ findet „Übergabe“.
@@ -11,6 +11,7 @@
 import type { Frage } from "@/daten/typen";
 import type { Abkuerzung, Begriff } from "./glossar";
 import { abschnitte } from "./kursmd.ts";
+import type { Kurzseite } from "./kurzseiten.ts";
 import { sektionen } from "./spickzettel.ts";
 
 const UMLAUT: Readonly<Record<string, string>> = { ä: "ae", ö: "oe", ü: "ue", ß: "ss" };
@@ -95,7 +96,7 @@ export function fundstellen(text: string, worte: readonly string[]): [number, nu
   return raus;
 }
 
-export type Quelle = "glossar" | "kurs" | "spickzettel" | "frage";
+export type Quelle = "glossar" | "kurs" | "kurz" | "spickzettel" | "frage";
 
 export interface Eintrag {
   quelle: Quelle;
@@ -103,9 +104,9 @@ export interface Eintrag {
   key: string;
   titel: string;
   text: string;
-  /** frage: Kennung · kurs: "3.1" · spickzettel: Titel des Abschnitts · glossar: "" */
+  /** frage: Kennung · kurs: "3.1" · kurz: "03/<Thema>" · spickzettel: Titel des Abschnitts · glossar: "" */
   ziel: string;
-  /** glossar: Modul bzw. Kategorie · frage: Thema */
+  /** glossar: Modul bzw. Kategorie · kurz: Name der Seite · frage: Thema */
   marke: string;
 }
 
@@ -148,9 +149,9 @@ function unterteile(koerper: string): { titel: string; koerper: string }[] {
   return raus.map((t) => ({ titel: t.titel, koerper: t.zeilen.join("\n") })).filter((t) => t.titel || t.koerper.trim());
 }
 
-function ausAbschnitt(quelle: Quelle, ziel: string, titel: string, koerper: string): Eintrag[] {
+function ausAbschnitt(quelle: Quelle, ziel: string, titel: string, koerper: string, marke = ""): Eintrag[] {
   return unterteile(koerper).map((t, i) => ({
-    quelle, key: `${ziel}#${i}`, ziel, marke: "",
+    quelle, key: `${ziel}#${i}`, ziel, marke,
     titel: t.titel ? `${titel} › ${t.titel}` : titel, text: klartext(t.koerper),
   }));
 }
@@ -158,6 +159,14 @@ function ausAbschnitt(quelle: Quelle, ziel: string, titel: string, koerper: stri
 export function kursEintraege(kurs: Readonly<Record<string, string>>): Eintrag[] {
   return Object.keys(kurs).sort().flatMap((m) => abschnitte(kurs[m]!)
     .flatMap((a) => ausAbschnitt("kurs", a.nummer, `${a.nummer} ${klartext(a.titel)}`, a.koerper)));
+}
+
+/** Die Seiten kommen als Parameter wie der Kurs. */
+export function kurzEintraege(seiten: readonly Kurzseite[]): Eintrag[] {
+  return seiten.flatMap((s) => [
+    ...ausAbschnitt("kurz", s.id, s.titel, s.kopf, s.name),
+    ...s.abschnitte.flatMap((a) => ausAbschnitt("kurz", `${s.id}/${a.id}`, klartext(a.titel), a.koerper, s.name)),
+  ]);
 }
 
 export function spickzettelEintraege(quelle?: string): Eintrag[] {

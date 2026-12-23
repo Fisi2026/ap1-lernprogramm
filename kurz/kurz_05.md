@@ -2,7 +2,7 @@
 
 Vier Themen, je etwa 5 Minuten. Hier steht das Wichtigste. Ausführlich steht es in Kurs 05.
 
-**So nutzt du die Seite:** Lies ein Thema. Decke dann die Antworten bei „Frag dich ab“ zu und antworte laut.
+**So nutzt du die Seite:** Lies ein Thema. Beantworte dann „Frag dich ab“ laut, bevor du die Antwort ansiehst.
 
 ## 5.1 Qualität, Normen und Zertifikat (Kurs 5.1)
 

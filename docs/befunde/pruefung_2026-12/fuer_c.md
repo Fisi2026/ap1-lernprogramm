@@ -73,3 +73,7 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - HA1 (für KX2): 9 neue Tests in `neu/`, gemessen 4246 bestanden und 2 übersprungen; Sollwert der Testzahl nachziehen, `v2/` bauen. `tools/sichtpruefung/offline.js` klickt jetzt „Jetzt abgeben“, noch nicht gefahren.
 - HA1 (für A3): Handy quer (844 × 390) lässt der Karteikarte nur rund 130 px Höhe; der Kopf könnte dort kompakt sein wie im Hochformat.
 - HA1 (für A5): Der Schließknopf der übrigen Dialoge (`components/ui/dialog.tsx`) heißt für Vorleseprogramme „Close“ statt „Schließen“.
+- erledigt (KS5): alle Dateien aus `kurz/` sind in der App und in der Suche; Aufklappen der Antworten, Kästchen, eindeutige Sprungziele, AP2-Hinweis auf Seite 08, alle Seiten bei 390 px gemessen (PT1, BSP1, BSP2, KS1, KS2, KS4, SN1).
+- KS5 (für KX2): 24 neue Tests in `neu/`, gemessen 4272 bestanden und 2 übersprungen; Sollwert der Testzahl nachziehen, `v2/` bauen. 44 Schnappschüsse sind erneuert (nur der Knopf „Kurzseiten“). `python3 tools/qualitaet_ratsche.py --setze` kann zwei gesunkene Grenzen nachziehen. Wer `kurz/*.md` ändert, muss nur `v2/` neu bauen.
+- KS5 (für A3): In Kurs und Kurzseiten brechen Tabellenzellen am Handy nicht um. Sie lassen sich schieben, aber ganze Sätze („Was du schreibst“, Prüfungstag) liest man so schlecht. Umbruch für lange Zellen prüfen.
+- KS5 (für A5): Nach „Alle Kurzseiten“ und „Alle Module“ (Kurs) liegt der Fokus auf der ganzen Seite statt auf der Übersicht.

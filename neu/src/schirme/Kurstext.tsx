@@ -27,7 +27,7 @@ function Stueck({ t, onSprung }: { t: Fliess; onSprung: Sprung }) {
   if (t.art === "umbruch") return <br />;
   if (t.art === "link")
     return (
-      <a href={t.href} className="text-primary underline underline-offset-2"
+      <a href={t.abschnitt ? `#kurs=${t.abschnitt}` : t.href} className="text-primary underline underline-offset-2"
          onClick={(e) => {
            if (t.abschnitt && onSprung) { e.preventDefault(); onSprung(t.abschnitt); }
          }}>

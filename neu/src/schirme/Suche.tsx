@@ -1,4 +1,4 @@
-/* SN1 (22.12.2026): eine Suche ueber Glossar, Kurs, Spickzettel und Fragen. Gesucht wird in `kern/suche.ts`.
+/* SN1 (22.12.2026): eine Suche ueber Glossar, Kurs, Kurzseiten, Spickzettel und Fragen. Gesucht wird in `kern/suche.ts`.
    ⚠️ Liest den Kurs (0,5 MB) und wird darum nur ueber `huelle/faulschirme.ts` geladen.
    Abkuerzungen bleiben vor dem Tor draussen, mit demselben Hinweis wie im Glossar (AUFTRAG 22.12.2026). */
 import { useDeferredValue, useMemo, useState, type ReactNode } from "react";
@@ -15,16 +15,18 @@ import { notizFuer } from "@/kern/notiz";
 import type { Bereich } from "@/kern/route";
 import type { Lernstand } from "@/kern/stand";
 import {
-  ausschnitt, bereite, finde, fragenEintraege, fundstellen, glossarEintraege, kursEintraege, spickzettelEintraege,
+  ausschnitt, bereite, finde, fragenEintraege, fundstellen, glossarEintraege, kursEintraege, kurzEintraege, spickzettelEintraege,
   suchworte, type Eintrag, type Quelle,
 } from "@/kern/suche";
 import { imTeil, teilAus } from "@/kern/wichtigkeit";
 import { KURS } from "./kursmodul";
+import { KURZSEITEN } from "./kurzmodul";
 import { letzterSuchtext, merkeSuchtext } from "./suchtext";
 
 const GRUPPEN: readonly { quelle: Quelle; name: string; zuerst: number }[] = [
   { quelle: "glossar", name: "Glossar", zuerst: 5 },
   { quelle: "kurs", name: "Kurs", zuerst: 5 },
+  { quelle: "kurz", name: "Kurzseiten", zuerst: 3 },
   { quelle: "spickzettel", name: "Spickzettel", zuerst: 3 },
   { quelle: "frage", name: "Fragen", zuerst: 10 },
 ];
@@ -68,7 +70,7 @@ function Treffer({ e, worte, stand, geheZu }: { e: Eintrag; worte: readonly stri
                     className="h-auto max-w-full min-w-0 shrink justify-start p-0 text-left text-[0.9375rem] font-medium whitespace-normal text-foreground underline decoration-dotted underline-offset-2 [overflow-wrap:anywhere]">
               <span className="min-w-0"><Markiertext text={e.titel} worte={worte} /></span>
             </Button>}
-        {e.quelle === "glossar" && <Badge variant="secondary" className="font-normal">{e.marke}</Badge>}
+        {(e.quelle === "glossar" || e.quelle === "kurz") && <Badge variant="secondary" className="font-normal">{e.marke}</Badge>}
         {e.quelle === "frage" && <Fragenmarken id={e.ziel} stand={stand} />}
       </div>
       {/* Der Glossareintrag steht ganz da: er ist die Antwort, dahinter kaeme nichts mehr. */}
@@ -109,7 +111,7 @@ function Gruppe({ name, zuerst, liste, ...rest }: {
 function useBestand(stand: Lernstand) {
   const frei = abkuerzungenFrei(stand);
   const fest = useMemo(() => ({
-    kurs: bereite(kursEintraege(KURS)), spickzettel: bereite(spickzettelEintraege()), frage: bereite(fragenEintraege(FRAGEN)),
+    kurs: bereite(kursEintraege(KURS)), kurz: bereite(kurzEintraege(KURZSEITEN)), spickzettel: bereite(spickzettelEintraege()), frage: bereite(fragenEintraege(FRAGEN)),
   }), []);
   const glossar = useMemo(() => bereite(glossarEintraege(begriffe(FRAGEN), frei ? abkuerzungen() : [])), [frei]);
   const bestand = useMemo(() => ({ ...fest, glossar }), [fest, glossar]);
@@ -150,7 +152,7 @@ export function Suche({ lernstand, geheZu }: { lernstand: StandHaken; geheZu: Ge
       </InputGroup>
       <div className="grid min-h-0 auto-rows-max content-start gap-5 overflow-y-auto">
         <output className="block text-[0.8125rem] text-muted-foreground">
-          {!aktiv ? "Sucht in Glossar, Kurs, Spickzettel, Fragen und deinen Notizen. Mehrere Wörter grenzen ein."
+          {!aktiv ? "Sucht in Glossar, Kurs, Kurzseiten, Spickzettel, Fragen und deinen Notizen. Mehrere Wörter grenzen ein."
             : summe === 0 ? "Nichts gefunden." : `${summe} Treffer`}
         </output>
         {!frei && <p className="text-[0.8125rem] text-muted-foreground">{torHinweis(stand)}</p>}

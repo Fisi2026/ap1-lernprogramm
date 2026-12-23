@@ -2,7 +2,7 @@
 
 Acht Themen, je etwa 5 Minuten, am Ende ein Teil, der für die AP1 nicht zählt. Hier steht das Wichtigste. Ausführlich steht es in Kurs 04, die meisten Rechenwege stehen in der Formelsammlung.
 
-**So nutzt du die Seite:** Lies ein Thema. Decke dann die Antworten bei „Frag dich ab“ zu und antworte laut.
+**So nutzt du die Seite:** Lies ein Thema. Beantworte dann „Frag dich ab“ laut, bevor du die Antwort ansiehst.
 
 ## 4.1 Lastenheft und Pflichtenheft (Kurs 4.1)
 
