@@ -50,7 +50,10 @@
               "was geändert",
               "was Neues installiert",
               "was wurde verändert",
-              "Vorgang anlegen"
+              "Vorgang anlegen",
+              "ins Ticket",
+              "registrieren",
+              "Störung erfassen"
             ]
           ]
         },
@@ -79,7 +82,10 @@
               "Hardware oder Software",
               "Muster erkennen",
               "Fehler grenze",
-              "Systemprotokoll"
+              "Systemprotokoll",
+              "Stopcode",
+              "Minidump",
+              "Absturzberichte"
             ]
           ]
         },
@@ -168,7 +174,11 @@
               "Lösung aufschreiben",
               "Ursache aufschreiben",
               "Lösung eintragen",
-              "Lösung notieren"
+              "Lösung notieren",
+              "mache Ticket zu",
+              "Lösung auf",
+              "Ticket erledigt",
+              "Ticketabschluss"
             ]
           ]
         }
@@ -265,7 +275,8 @@
               "springt nicht an",
               "lässt sich nicht einschalten",
               "reagiert gar nicht",
-              "ohne Lebenszeichen"
+              "ohne Lebenszeichen",
+              "bleibt stumm"
             ],
             [
               "Netzteil",
@@ -308,7 +319,9 @@
               "kein Signal",
               "zeigt nichts an",
               "Signalton",
-              "Signaltöne"
+              "Signaltöne",
+              "Black Screen",
+              "Blackscreen"
             ],
             [
               "RAM",
@@ -389,7 +402,11 @@
               "blauen Bildschirm",
               "Stopfehler",
               "stürzt ab",
-              "Windows hängt"
+              "Windows hängt",
+              "startet immer wieder neu",
+              "Boot-Loop",
+              "Bootschleife",
+              "Endlosschleife"
             ],
             [
               "abgesicherter Modus",
@@ -406,7 +423,11 @@
               "Startreparatur",
               "Memtest",
               "Speichertest",
-              "RAM testen"
+              "RAM testen",
+              "Minidump",
+              "Speicherabbild",
+              "Starthilfe",
+              "Dump"
             ]
           ]
         },
@@ -431,7 +452,8 @@
               "schaltet aus",
               "zu warm",
               "überhitzt",
-              "wird warm"
+              "wird warm",
+              "fährt wieder herunter"
             ],
             [
               "Temperatur",
@@ -445,7 +467,8 @@
               "Wärmeleitpaste",
               "CPU-Kühler",
               "säubern",
-              "sauber machen"
+              "sauber machen",
+              "CPU-Fan"
             ]
           ]
         },

@@ -22,13 +22,23 @@
           "punkte": 1,
           "begriffe": [
             [
-              "30 Tage",
-              "30 Tagen",
-              "dreißig Tagen",
-              "dreißig Tage",
-              "einem Monat",
-              "eines Monats",
-              "einen Monat"
+              "innerhalb 30",
+              "innerhalb dreißig",
+              "innerhalb Monat",
+              "binnen 30",
+              "binnen Monat",
+              "binnen dreißig",
+              "spätestens 30",
+              "spätestens dreißig",
+              "spätestens Monat",
+              "30 Tage Zeit",
+              "dreißig Tage Zeit",
+              "Monat Zeit",
+              "nächsten 30",
+              "maximal 30",
+              "höchstens 30",
+              "Frist 30",
+              "Frist dreißig"
             ]
           ]
         },
@@ -60,7 +70,11 @@
               "weiterhin versorgt",
               "bleiben versorgt",
               "bleiben am Netz",
-              "Hot-Swap"
+              "Hot-Swap",
+              "nicht heruntergefahren",
+              "im Betrieb",
+              "eingeschalteter USV",
+              "am Stromnetz"
             ]
           ]
         },
@@ -74,6 +88,30 @@
               "Restmüll",
               "Haushaltsmüll",
               "normalen Müll",
+              "fachgerecht entsorgen",
+              "Sammelstelle",
+              "Sondermüll",
+              "Wertstoffhof",
+              "richtig entsorgen",
+              "kein Hausmüll"
+            ],
+            [
+              "nicht in den",
+              "nicht im",
+              "nicht in die",
+              "nicht ins",
+              "nicht mit dem",
+              "nicht über den",
+              "nicht zum",
+              "nicht normal",
+              "nicht Hausmüll",
+              "keine Entsorgung",
+              "kein Hausmüll",
+              "keinen Hausmüll",
+              "darf nicht",
+              "dürfen nicht",
+              "verboten",
+              "getrennt",
               "fachgerecht entsorgen",
               "Sammelstelle",
               "Sondermüll",
@@ -94,6 +132,18 @@
               "8h",
               "8 Std",
               "acht Std"
+            ],
+            [
+              "mindestens",
+              "wenigstens",
+              "Minimum",
+              "min",
+              "erst acht",
+              "erst 8",
+              "laden vor dem",
+              "volle",
+              "oder länger",
+              "oder mehr"
             ]
           ]
         }

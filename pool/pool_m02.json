@@ -2229,7 +2229,10 @@
               "Team",
               "Arbeitsplätze",
               "Personenkreis",
-              "greift auf"
+              "greift auf",
+              "zugreift",
+              "zugreifen",
+              "greift darauf zu"
             ],
             [
               "welche",
@@ -2286,7 +2289,10 @@
               "pro Woche",
               "Auslastung",
               "Druckaufträge",
-              "Blätter"
+              "Blätter",
+              "Mengen",
+              "häufig",
+              "drucken Sie hauptsächlich"
             ],
             [
               "welche",
@@ -2349,7 +2355,11 @@
               "Aufgaben",
               "Formate",
               "alten Gerät",
-              "Arbeitstag"
+              "Arbeitstag",
+              "Drucker können",
+              "kommt es an",
+              "gefällt",
+              "Probleme"
             ],
             [
               "welche",
@@ -2771,7 +2781,8 @@
               "Zwischenhändler wegfallen",
               "spart Zwischenhändler",
               "spart Zwischenhandel",
-              "Zwischenhandel umgangen"
+              "Zwischenhandel umgangen",
+              "ohne Absatzmittler"
             ]
           ]
         },
@@ -2816,7 +2827,12 @@
               "ab Hof",
               "Vertreterbesuch",
               "Internetversand",
-              "Teleshopping"
+              "Teleshopping",
+              "Versicherungsvertreter",
+              "Vertretern",
+              "Dell",
+              "Bäcker",
+              "Winzer"
             ]
           ]
         },
@@ -2826,7 +2842,6 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Marge",
               "Gewinnmarge",
               "Kundenkontakt",
               "Kontrolle",
@@ -2859,7 +2874,20 @@
               "Kunden gut kennen",
               "Handelsspanne",
               "Kundendaten",
-              "Unabhängigkeit vom Handel"
+              "Unabhängigkeit vom Handel",
+              "höhere Marge",
+              "hohe Marge",
+              "mehr Marge",
+              "bessere Marge",
+              "größere Marge",
+              "Marge behalten",
+              "Marge bleibt",
+              "volle Marge",
+              "ganze Marge",
+              "Marge selbst",
+              "erfährt Kunden möchten",
+              "Unabhängigkeit von Händlern",
+              "ist die Marge"
             ]
           ]
         },
@@ -2872,7 +2900,6 @@
               "Vertriebskosten",
               "Kosten",
               "Abdeckung",
-              "Reichweite",
               "aufwendig",
               "Verkäufer bezahlen",
               "Personal bezahlen",
@@ -2897,7 +2924,20 @@
               "Personalbedarf",
               "eigene Logistik",
               "kleiner Kundenkreis",
-              "Absatzrisiko"
+              "Absatzrisiko",
+              "geringe Reichweite",
+              "geringere Reichweite",
+              "begrenzte Reichweite",
+              "kleine Reichweite",
+              "kleinere Reichweite",
+              "weniger Reichweite",
+              "eingeschränkte Reichweite",
+              "niedrige Reichweite",
+              "kaum Reichweite",
+              "Reichweite begrenzt",
+              "Reichweite geringer",
+              "zeitintensiv",
+              "Reichweite sinkt"
             ]
           ]
         }
@@ -3046,7 +3086,7 @@
     "gebiet": "A1",
     "typ": "freitext",
     "schwierigkeit": 3,
-    "frage": "Begründen Sie, warum in der Anfragephase eine sorgfältige Bedarfserhebung für die spätere Wertschöpfung entscheidend ist, und nennen Sie drei Themenbereiche, zu denen Sie den Kunden befragen.",
+    "frage": "Begründen Sie, warum in der Anfragephase eine sorgfältige Bedarfserhebung für die spätere Wertschöpfung entscheidend ist, und nennen Sie drei Themenbereiche, zu denen Sie den Kunden befragen: einen zu dem, was die Lösung tun soll, einen zur Ausgangslage im Betrieb und einen zu den Rahmenvorgaben des Projekts.",
     "musterloesung": "Die Bedarfserhebung legt fest, welche Leistung überhaupt angeboten und später erbracht wird; jeder Fehler an dieser Stelle wirkt sich auf alle folgenden Schritte aus. Wird der Bedarf zu knapp erfasst, muss im Projekt nachgebessert werden: Es entstehen zusätzliche Arbeitsstunden und zugekaufte Vorleistungen, die im Angebotspreis nicht enthalten sind. Die Arbeitsstunden schmälern den Gewinn, die Vorleistungen senken die Wertschöpfung (Leistungswert minus Vorleistungen). Wird der Bedarf zu großzügig erfasst, wird das Angebot teurer als nötig und der Auftrag geht an den Wettbewerb. Eine sorgfältige Erhebung sichert damit sowohl die Kalkulationsgrundlage als auch die Kundenzufriedenheit und vermeidet Nachträge, Gewährleistungsfälle und Doppelarbeit. Drei mögliche Themenbereiche sind erstens funktionale Anforderungen, also welche Aufgaben die Lösung fachlich erfüllen soll, zweitens technische Rahmenbedingungen wie vorhandene Systeme, Schnittstellen, Datenmengen und Zahl der Nutzer, und drittens organisatorische Anforderungen wie Termine, Budget, Ansprechpartner, Schulungsbedarf sowie rechtliche Vorgaben zu Datenschutz und Verfügbarkeit.",
     "punkteliste": {
       "punkte": [
@@ -3087,7 +3127,9 @@
               "spätere Schritte",
               "alle weiteren Schritte",
               "weiteren Schritte",
-              "falsche Anforderungen"
+              "falsche Anforderungen",
+              "passt Lösung nicht",
+              "gar nicht braucht"
             ]
           ]
         },
@@ -3138,7 +3180,11 @@
               "Extraarbeit",
               "Reklamationen",
               "Reklamation",
-              "doppelter Aufwand"
+              "doppelter Aufwand",
+              "nochmal machen",
+              "noch einmal machen",
+              "nachholen",
+              "zahlt drauf"
             ]
           ]
         },
@@ -3176,7 +3222,10 @@
               "Auftrag verlieren",
               "Auftrag weg",
               "Folgeaufträge",
-              "Wert Kunden"
+              "Wert Kunden",
+              "verärgert",
+              "sauer",
+              "unzufriedener Kunde"
             ]
           ]
         },
@@ -3867,17 +3916,20 @@
               "mal genommen",
               "multiplizieren",
               "gewichtete Bewertung",
-              "gewichteter Wert",
               "Punktzahl mal",
               "Produkt aus",
-              "Note x",
-              "Punkte x",
               "Punkte mal",
               "mal Gewichtungsfaktor",
               "mal das Gewicht",
               "mal dem Gewicht",
               "mit der Gewichtung multipliziert",
-              "mit Gewichtung verrechnet"
+              "mit Gewichtung verrechnet",
+              "Gewicht x Bewertung",
+              "Gewicht x Punkte",
+              "Gewicht x Note",
+              "Gewichtung mal",
+              "Gewicht mal",
+              "Note mal"
             ]
           ]
         },
@@ -3973,8 +4025,13 @@
               "nebensächlich",
               "genauso viel wert",
               "am meisten zählt",
-              "unwichtig",
-              "unwichtige"
+              "Unwichtiges",
+              "Unwichtigem",
+              "unwichtige Kriterien",
+              "weniger wichtig",
+              "gleich viel zählen",
+              "verzerrt",
+              "wie stark"
             ]
           ]
         },
@@ -4001,7 +4058,6 @@
               "falsche Anbieter",
               "anderes Produkt",
               "andere Reihenfolge",
-              "Rangfolge",
               "Reihenfolge ändert",
               "Ziele des Unternehmens",
               "Ziele der Firma",
@@ -4019,7 +4075,15 @@
               "anderes gewinnt",
               "am Ende gewinnt",
               "andere gewinnt",
-              "falsche gewinnt"
+              "falsche gewinnt",
+              "andere Rangfolge",
+              "Rangfolge ändert",
+              "Rangfolge verändern",
+              "Rangfolge ändern",
+              "Rangfolge beeinflusst",
+              "Rangfolge verschiebt",
+              "entscheidet Rangfolge",
+              "bestimmt Rangfolge"
             ]
           ]
         }
@@ -4496,12 +4560,9 @@
           "begriffe": [
             [
               "Reseller",
-              "Endkunde",
-              "Endkunden",
               "Fachhändler",
               "Wiederverkäufer",
               "weiterverkaufen",
-              "verkauft an Händler",
               "verkauft weiter Händler",
               "beliefert Händler",
               "verkauft Fachhandel",
@@ -4510,13 +4571,15 @@
               "nur an Firmen",
               "nur Geschäftskunden",
               "Wiederverkauf",
-              "Endverbraucher",
-              "Endanwender",
-              "Endnutzer",
               "andere Händler",
               "anderen Händlern",
               "andere Firmen weiter",
-              "verkauft an Firmen"
+              "verkauft an Firmen",
+              "verkauft an Systemhäuser",
+              "Händler weiter",
+              "Händler vor Ort",
+              "Händlern",
+              "für Händler"
             ]
           ]
         }
