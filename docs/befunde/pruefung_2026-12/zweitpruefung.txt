@@ -263,3 +263,18 @@ M01-900	bestaetigt	Z004: Rückwärts gerechnet: E 9/10, D 7/9, B 4/7, C 2/7, A 0
 M01-901	bestaetigt	Z004: GP B 3, C 3, E 4; FP B 0, C 3, E 4, sonst 0
 M01-902	bestaetigt	Z004: A–D–E–F mit 14 Tagen, B und C beginnen bei 0
 M01-903	bestaetigt	Z004: A–C–E–F mit 11 statt 10 Tagen, B und D haben 1 Tag Puffer
+M03-083	bestaetigt	Z031: Ausfall wirkt nur auf den Ast darunter, zweiter Kern-Switch behebt den Schwachpunkt
+M03-085	bestaetigt	Z031: Primär Gelände, sekundär Steigbereich, tertiär Etage; Patchpanel passiv
+M03-086	bestaetigt	Z031: 30 mal 3 mal 45 = 4.050 €, zweimal im Jahr 8.100 € gegen 1.050 €
+M03-087	bestaetigt	Z031: Einfacher Ring ist nach dem Bruch offen, Doppelring leitet um
+M03-088	bestaetigt	Z031: Ping und Port 80 gehen, nur TCP 443 nicht: Schicht 4
+M03-089	bestaetigt	Z031: Switch liest MAC, Router IP, Port wird zur Weiterleitung nicht gebraucht
+M03-091	bestaetigt	Z031: Fünf Lücken eindeutig: DNS, TLS, TCP, Router, MAC-Adresse
+M03-092	bestaetigt	Z031: Lücke über Sequenznummern erkannt, Sender sendet erneut
+M03-101	bestaetigt	Z031: 4000 mal 3000 mal 3 Byte = 36 MB, 288 sind Megabit
+M03-103	bestaetigt	Z031: 600.000 Byte = 600 KB, 586 wäre KiB
+M03-104	bestaetigt	Z031: 700 W mal 1,2 = 840 W
+M03-106	bestaetigt	Z031: Auslagern auf die SSD, deutlich langsamer
+M03-107	bestaetigt	Z031: Überbrückung von Ausfall und Schwankung, übrige Optionen falsch
+M03-110	bestaetigt	Z031: Vier Modelle eindeutig, überzählige Beschreibung ist Housing
+M03-118	bestaetigt	Z031: 12, 16,80, 21 und 13,20 €; Balkenhöhen passen zu den Werten, 1.260 € stimmt
