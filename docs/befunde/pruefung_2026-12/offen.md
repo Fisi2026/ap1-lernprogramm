@@ -237,3 +237,4 @@
 - erledigt (Z434): M06-004 – die Antwort „12 Zeichen ohne feste Zeichenklassen“ ist durch den BSI-Weg ab 25 Zeichen ersetzt; die Lösung bleibt.
 - Z484: Sechs Fragen (M01-955, M03-934, M04-922, M05-952, M06-943, M07-932) sind zum Eintippen gedacht, die App zeigt aber eine Auswahl. Empfehlung: so lassen, denn die Auswahl funktioniert und die Lösungen stimmen.
 - Z484, bekannte Grenze (keine Entscheidung nötig): Eine falsche Einheit in einer Rechenzeile („12.000 kWh“ statt Wh) erkennt die App nicht, gemessen bei M03-914, M03-921, M03-924 und M03-929.
+- Z487, bekannte Grenzen (keine Entscheidung nötig): M04-939 und M04-990 geben je einer fast richtigen, aber falschen Antwort volle Punkte als Vorschlag; der Lerner bestätigt den unsicheren Punkt selbst neben der Musterlösung.

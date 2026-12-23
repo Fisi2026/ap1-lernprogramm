@@ -12620,7 +12620,8 @@
         "prompt": "Sende genau 4 Ping-Pakete an 8.8.8.8.",
         "akzeptiert": [
           "ping -c 4 8.8.8.8",
-          "ping -c4 8.8.8.8"
+          "ping -c4 8.8.8.8",
+          "ping -n -c 4 8.8.8.8"
         ]
       },
       {
@@ -12638,7 +12639,9 @@
           "ip ro",
           "ip route ls",
           "ip -4 r",
-          "ip -4 route"
+          "ip -4 route",
+          "ip -4 route show",
+          "ip -4 route list"
         ]
       }
     ],
@@ -12688,7 +12691,8 @@
         "akzeptiert": [
           "chmod 755 start.sh",
           "chmod 755 ./start.sh",
-          "chmod -v 755 start.sh"
+          "chmod -v 755 start.sh",
+          "chmod -v 755 ./start.sh"
         ]
       }
     ],
@@ -12779,7 +12783,8 @@
           "getmac /fo list",
           "getmac /fo table",
           "getmac /fo csv",
-          "getmac /v /fo list"
+          "getmac /v /fo list",
+          "getmac /v"
         ]
       },
       {
@@ -12787,13 +12792,19 @@
         "akzeptiert": [
           "tasklist",
           "tasklist /v",
-          "tasklist /svc"
+          "tasklist /svc",
+          "tasklist /fo table",
+          "tasklist /fo list",
+          "tasklist /fo csv"
         ]
       },
       {
         "prompt": "Zeige ausführliche Systeminformationen (Betriebssystem, RAM, Patches) in der Windows-Konsole.",
         "akzeptiert": [
-          "systeminfo"
+          "systeminfo",
+          "systeminfo /fo list",
+          "systeminfo /fo table",
+          "systeminfo /fo csv"
         ]
       }
     ],
@@ -15975,7 +15986,10 @@
         "akzeptiert": [
           "tasklist",
           "tasklist /v",
-          "tasklist /svc"
+          "tasklist /svc",
+          "tasklist /fo table",
+          "tasklist /fo list",
+          "tasklist /fo csv"
         ]
       },
       {
@@ -15988,7 +16002,10 @@
       {
         "prompt": "Zeige eine detaillierte Übersicht der Systeminformationen (u. a. installierte Hotfixes, BIOS-Version) an (Windows).",
         "akzeptiert": [
-          "systeminfo"
+          "systeminfo",
+          "systeminfo /fo list",
+          "systeminfo /fo table",
+          "systeminfo /fo csv"
         ]
       }
     ],
@@ -16102,14 +16119,17 @@
           "ip ro",
           "ip route ls",
           "ip -4 r",
-          "ip -4 route"
+          "ip -4 route",
+          "ip -4 route show",
+          "ip -4 route list"
         ]
       },
       {
         "prompt": "Sende genau 4 ICMP-Anfragen an 8.8.8.8 (Linux).",
         "akzeptiert": [
           "ping -c 4 8.8.8.8",
-          "ping -c4 8.8.8.8"
+          "ping -c4 8.8.8.8",
+          "ping -n -c 4 8.8.8.8"
         ]
       }
     ],
@@ -16313,7 +16333,8 @@
         "akzeptiert": [
           "chmod 750 backup.sh",
           "chmod 750 ./backup.sh",
-          "chmod -v 750 backup.sh"
+          "chmod -v 750 backup.sh",
+          "chmod -v 750 ./backup.sh"
         ]
       },
       {
@@ -16364,14 +16385,20 @@
       {
         "prompt": "Lege das Verzeichnis /home/user/projekt inklusive aller fehlenden übergeordneten Verzeichnisse an (Linux).",
         "akzeptiert": [
-          "mkdir -p /home/user/projekt"
+          "mkdir -p /home/user/projekt",
+          "mkdir --parents /home/user/projekt",
+          "mkdir -pv /home/user/projekt"
         ]
       },
       {
         "prompt": "Verschiebe die Datei bericht.txt aus dem aktuellen Verzeichnis in /home/user/projekt/ (Linux).",
         "akzeptiert": [
           "mv bericht.txt /home/user/projekt/",
-          "mv bericht.txt /home/user/projekt"
+          "mv bericht.txt /home/user/projekt",
+          "mv ./bericht.txt /home/user/projekt/",
+          "mv bericht.txt /home/user/projekt/bericht.txt",
+          "mv ./bericht.txt /home/user/projekt/bericht.txt",
+          "mv -v bericht.txt /home/user/projekt/"
         ]
       },
       {
@@ -16384,7 +16411,9 @@
           "grep -n \"ERROR\" /var/log/syslog",
           "grep -n ERROR /var/log/syslog",
           "grep -i \"error\" /var/log/syslog",
-          "grep -i error /var/log/syslog"
+          "grep -i error /var/log/syslog",
+          "cat /var/log/syslog | grep ERROR",
+          "cat /var/log/syslog | grep \"ERROR\""
         ]
       }
     ],
@@ -16438,7 +16467,8 @@
           "rm -rf /tmp/altdaten",
           "rm --recursive /tmp/altdaten",
           "rm -rv /tmp/altdaten",
-          "rm -rfv /tmp/altdaten"
+          "rm -rfv /tmp/altdaten",
+          "rm --recursive --force /tmp/altdaten"
         ]
       }
     ],
@@ -16495,7 +16525,9 @@
           "systemctl status sshd",
           "systemctl status ssh",
           "systemctl status sshd -l",
-          "systemctl status ssh -l"
+          "systemctl status ssh -l",
+          "systemctl status sshd --no-pager",
+          "systemctl status ssh --no-pager"
         ]
       }
     ],

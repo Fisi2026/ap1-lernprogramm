@@ -2539,3 +2539,12 @@ M06-029	bestaetigt	Z434: Zwei Platten desselben Paars kosten die Daten, darum is
 M06-031	berichtigt	Z434: Gelöschte Daten werden nicht auf Platten übertragen; die Antwort beschreibt jetzt die Wirkung auf den Verbund.
 M06-032	bestaetigt	Z434: Drei von vier Platten nutzbar bei einem erlaubten Ausfall schafft nur RAID 5.
 M03-934	berichtigt	Z484: Ausgeschriebener Name mit Kürzel in Klammern zählt jetzt in allen drei Lücken; gemischte Namen zählen weiter nicht.
+M04-914	berichtigt	Z487: 3 gleichwertige Schreibweise(n) ergänzt, etwa „ping -n -c 4 8.8.8.8“; ähnliche falsche Befehle zählen weiter nicht.
+M04-980	berichtigt	Z487: 3 gleichwertige Schreibweise(n) ergänzt, etwa „ping -n -c 4 8.8.8.8“; ähnliche falsche Befehle zählen weiter nicht.
+M04-915	berichtigt	Z487: 1 gleichwertige Schreibweise(n) ergänzt, etwa „chmod -v 755 ./start.sh“; ähnliche falsche Befehle zählen weiter nicht.
+M04-984	berichtigt	Z487: 1 gleichwertige Schreibweise(n) ergänzt, etwa „chmod -v 750 ./backup.sh“; ähnliche falsche Befehle zählen weiter nicht.
+M04-917	berichtigt	Z487: 7 gleichwertige Schreibweise(n) ergänzt, etwa „getmac /v“; ähnliche falsche Befehle zählen weiter nicht.
+M04-978	berichtigt	Z487: 6 gleichwertige Schreibweise(n) ergänzt, etwa „tasklist /fo table“; ähnliche falsche Befehle zählen weiter nicht.
+M04-985	berichtigt	Z487: 8 gleichwertige Schreibweise(n) ergänzt, etwa „mkdir --parents /home/user/projekt“; ähnliche falsche Befehle zählen weiter nicht.
+M04-986	berichtigt	Z487: 1 gleichwertige Schreibweise(n) ergänzt, etwa „rm --recursive --force /tmp/altdaten“; ähnliche falsche Befehle zählen weiter nicht.
+M04-987	berichtigt	Z487: 2 gleichwertige Schreibweise(n) ergänzt, etwa „systemctl status sshd --no-pager“; ähnliche falsche Befehle zählen weiter nicht.

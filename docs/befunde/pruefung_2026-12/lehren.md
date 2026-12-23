@@ -174,3 +174,4 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Zahl oder Umstand steht nur in der Antwort** (Z434: M05-105 „wie 50 Arbeitsplätzen täglich“): Jede Angabe in der richtigen Antwort im Fragetext suchen. Poolweit noch nicht nachgesucht.
 - **Langname mit Kürzel dahinter** (Z484: M03-934 „Transmission Control Protocol (TCP)“): Bei Lücken mit Abkürzung beide Reihenfolgen eintragen, „Kürzel (Name)“ und „Name (Kürzel)“. Poolweit noch nicht nachgesucht.
 - **Rechenweg: Endergebnis einer vergessenen Stufe** (Z484: M03-921 Kosten nur für ein Jahr): Den typischen Fehler immer mit allen richtigen Zwischenwerten daneben messen, erst dann fällt der doppelte Vorschlag auf.
+- **Neuer Befehl in der Liste öffnet einen falschen** (Z487: `grep -F` ließ `grep -f` zählen, `find … -print` auch `-print` vor `-name`): Vor jedem Eintrag denselben Befehl mit anderer Groß- und Kleinschreibung und mit dem Schalter an anderer Stelle messen.
