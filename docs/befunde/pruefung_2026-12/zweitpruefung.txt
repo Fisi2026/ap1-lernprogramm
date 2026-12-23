@@ -2090,3 +2090,22 @@ M03-920	bestaetigt	Z415: 530 W und 689 W; Reserve als Zuschlag 159 W oder Faktor
 M03-921	berichtigt	Z415: 372,61 und 1.490,41 kWh zählten; Toleranz 0,005 bei beiden exakten Verbrauchswerten
 M03-925	bestaetigt	Z415: 652,17 W Aufnahme und 52,17 W Verlust; Dreisatz über 1 % zählt voll
 M03-926	bestaetigt	Z415: 56.000 Mbit und 140 s; Weg über 50 MB/s und über Gbit zählt voll
+M03-927	bestaetigt	Z416: 14 · 75 = 1.050 GB blind getroffen; der binäre Teiler bringt nur die Punkte für GB
+M03-928	bestaetigt	Z416: 7.680 Mbit und 2,13 Mbit/s blind getroffen; mal Platz, mal Bit oder über die Minute gerechnet zählt gleich
+M03-929	bestaetigt	Z416: 12 kWh, 4.380 kWh und 1.357,80 € blind getroffen; auch der Weg über 3,72 € am Tag zählt voll
+M03-934	bestaetigt	Z416: TCP, UDP, DHCP blind eingesetzt; vertauschtes TCP und UDP bringt nur noch die DHCP-Lücke
+M03-935	bestaetigt	Z416: 14.400 Mbit, 240 s, 4 min blind getroffen; der Umweg über 7,5 MB/s zählt voll
+M03-936	bestaetigt	Z416: 270 MB, 16.200 MB, 16,2 GB blind getroffen; erst Tage, dann Kopien zu rechnen zählt auch
+M03-937	bestaetigt	Z416: 83.500 € blind getroffen; auch der Weg über den Wertverlust von 46.000 € zählt voll
+M03-938	bestaetigt	Z416: 572 W, 78 W, 12 % blind getroffen; wer mit 100 − 88 beginnt, bekommt alle Punkte
+M03-939	berichtigt	Z416: 12 Billionen Byte, 10,91 TiB, 0,59 TiB blind getroffen; Schreibweise 1,2 · 10^13 Byte zählt jetzt (0,33 auf 1)
+M03-958	bestaetigt	Z416: 1.750.000 Wh, 1.750 kWh, 507,50 € blind getroffen; kWh vor Wh gerechnet zählt gleich
+M03-959	berichtigt	Z416: 38,4 Mrd. Bit, 4,8 Mrd. Byte, 4,8 GB blind getroffen; Zehnerpotenzen als Zeilenergebnis zählen jetzt (0,33 auf 1)
+M03-978	bestaetigt	Z416: 176 €, 80 €, 18.900 €, 18.500 €, 400 € blind getroffen; Strom nur für ein Gerät gerechnet bleibt unter voll
+M03-979	bestaetigt	Z416: 1.210 €, 1.050 €, 160 € blind getroffen; Mehrpreis gegen Stromersparnis (390 − 230) führt zum selben Vorteil
+M03-983	berichtigt	Z416: 2.600 W, 520 W, 18.220,8 kWh, 5.101,82 €, 1,2 Jahre blind getroffen; Satz endet jetzt mit Punkt
+M03-984	bestaetigt	Z416: 1.050 W und 50 W Fehlbetrag blind getroffen; VA wie Watt gelesen (400 W) bringt keinen Punkt
+M03-985	bestaetigt	Z416: 610 W, 60 W, 732 W blind getroffen; Reserve als 122 W dazugezählt zählt voll
+M03-986	bestaetigt	Z416: 390 W, 507 W, 43 W blind getroffen; Reserve als 117 W dazugezählt zählt voll
+M03-987	bestaetigt	Z416: 571 W und 713,75 W blind getroffen; ein Viertel (142,75 W) dazugezählt zählt voll
+M03-994	berichtigt	Z416: 11 HE belegt, 31 HE frei blind getroffen; „31 Höheneinheiten“ ausgeschrieben zählt jetzt (0,5 auf 1)

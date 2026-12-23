@@ -266,8 +266,8 @@ export const VERWECHSLUNG: ReadonlySet<string> = new Set((
   "verhaltens verhaltensanalyse verhaltensbasierte verhaltensbedingt verhaltensbedingte verhaltensbedingtem verhaltensbedingten verhaltensbedingter " +
   "verhaltensbezogen verhaltensdiagramme verhaltensgitter verhaltenskompass verhaltenskontrolle verhaltensregel verhandeln verhandelt verhindern " +
   "verhindert verhuetung verifizierungsmassnahmen verjaehrt verkabeln verkabelt verkabelungsstrecken verkaufsabschluesse verkaufspreis verkuendet " +
-  "verlaengerten verlaengerung verlassen verlauf verlaufen verleihen verleiht verletzen verletzt verletzte verletzten verletztes verliehen vermehrt " +
-  "vermessen vermieden vermiedene vermiedenes vermindert verminderten verminderung vermischt vermisst vermoegensverwaltung vernetzt vernuenftig verpassen " +
+  "verlaengerten verlaengerung verlassen verlauf verlaufen verleihen verleiht verletzen verletzt verletzte verletzten verletztes verliehen vermehrt vermeiden " +
+  "vermessen vermieden vermiedene vermiedenes vermindern vermindert verminderten verminderung vermischt vermisst vermoegensverwaltung vernetzt vernuenftig verpassen " +
   "verpasst verpasstes verpflichtung verpflichtungen verrichtung versandmeldung verschenkt verschieden verschleissen verschleisst verschlimmern " +
   "verschlimmert verschwenden verschwendet verschwindet verschwunden versehen versehentlich versehentlichem versehentlicher versenden versendet " +
   "versendungen versetze versetzt versetzung versetzungen versieht verspaetete verspaeteten versprechen versprechungen versprochen verstaendlich " +

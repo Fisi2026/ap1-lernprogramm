@@ -14,6 +14,7 @@ const GLEICHE: ReadonlyArray<readonly string[]> = [
   ["s", "sek", "sec", "sekunde", "sekunden"], ["min", "minute", "minuten"], ["h", "std", "stunde", "stunden"], ["d", "tag", "tage", "tagen"],
   ["woche", "wochen"], ["mon", "monat", "monate", "monaten"], ["jahr", "jahre", "jahren"], ["stk", "stück"],
   ["%", "prozent"], ["pkt", "punkt", "punkte", "punkten"],
+  ["he", "höheneinheit", "höheneinheiten"],
 ];
 const istEinheit = (w: string): boolean => GLEICHE.some((g) => g.includes(w.toLowerCase())) || (zahlMitEinheit("1 " + w)?.einheit ?? "") !== "";
 /** „Mb“ (Bit) ist nicht „MB“, „mW“ nicht „MW“: bei kurzen Einheiten zaehlt die Schreibung von b und einem m am Anfang –

@@ -228,3 +228,4 @@
 - Z480, Auswahl als Text (Dropdown): Dort waren Tippfehler nach deinem Entscheid vom 04.08. nie erlaubt. Nach dem Auftrag vom 23.12. sind sie es jetzt, außer die Eingabe passt auch zu einer falschen Option. Empfehlung: so lassen.
 - Z404, bekannte Grenze, vertauschte oder verdrehte Aussagen bekommen volle Punkte vorgeschlagen: M06-119, M06-308, M07-215, M07-307. M07-417 fiel dabei von 1 auf 0,5. Empfehlung: so lassen und auf der Freigabeseite nennen; seit Z400 wird jeder Punkt einzeln bestätigt.
 - Z404, M07-409: Wer nur „Artvollmacht“ schreibt, verliert den Punkt für den Oberbegriff „Handlungsvollmacht“. Empfehlung: so lassen, der Lerner kann ihn selbst anhaken.
+- Z416, bekannte Grenze (M03-978): Zwei Ergebnisse ohne Trennzeichen in einer Rechenzeile („GA=18900 GB=18500“) liest die App als eine Gleichung und schlägt sie nicht vor. Empfehlung: so lassen, in zwei Zeilen zählt es.

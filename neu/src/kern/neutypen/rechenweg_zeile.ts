@@ -45,6 +45,20 @@ function zahl(roh: string): number {
 const glatt = (s: string): string => s.replace(/ /g, " ").replace(/\s+/g, " ").trim();
 /** BR8: „38 400 000“ – Dreiergruppen mit Leerzeichen sind EINE Zahl. */
 const ohneLuecken = (s: string): string => s.replace(/(?<![\d.,])\d{1,3}(?: \d{3})+(?![\d.]| \d)/g, (z) => z.replace(/ /g, ""));
+/** Z416: „1,2 · 10^13 Byte“, „10¹³“ und „1,2e13“ sind EINE Zahl. Mal zehn hoch nur, wenn das Stueck zwischen den Gleichheitszeichen
+    sonst nichts enthaelt: „6 / 3 · 10^2“ ist 200, nicht 6 / 300. */
+const HOCH = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const E_ZAHL = new RegExp(`(?<![${BUCHSTABE}\\d.,])(\\d+(?:[.,]\\d+)?)e\\+?(\\d{1,2})(?![${BUCHSTABE}\\d])`, "gi");
+const MAL_ZEHN_HOCH = new RegExp(`(^|[=;]|[${BUCHSTABE}]:)(\\s*)(?:(\\d[\\d.]*(?:,\\d+)?)\\s*[·⋅∙•*xX×]\\s*)?10\\s*\\^\\s*(\\d{1,2})(?=\\s*(?:${EINHEIT})?\\s*(?:\\([^()=]*\\))?\\s*(?:[=;]|\\.?$))`, "g");
+function ausgeschrieben(mantisse: string, hoch: string): string {
+  const v = Number(`${String(zahlAusText(mantisse))}e${hoch}`);
+  return Number.isInteger(v) && v < 1e21 ? v.toFixed(0) : String(v).replace(".", ",");
+}
+function ohnePotenz(s: string): string {
+  return s.replace(new RegExp(`(?<=10)[${HOCH}]+`, "g"), (h) => "^" + [...h].map((c) => HOCH.indexOf(c)).join(""))
+    .replace(E_ZAHL, (_g, m: string, n: string) => ausgeschrieben(m, n))
+    .replace(MAL_ZEHN_HOCH, (_g, vor: string, luecke: string, m: string | undefined, n: string) => vor + luecke + ausgeschrieben(m ?? "1", n));
+}
 const ohneEnde = (s: string): string => s.replace(/[.;:!?]+$/, "").trim();
 /* Ein Name ist ein oder mehrere Woerter ohne Rechenzeichen; ein einzelnes „x“ ist ein Malzeichen, keine Benennung. */
 const NAME = new RegExp(`^[${BUCHSTABE}][${BUCHSTABE}0-9_]*(?: [${BUCHSTABE}][${BUCHSTABE}0-9_]*)*$`);
@@ -128,7 +142,7 @@ function nameHinten(letzter: string, m: RegExpExecArray): string {
 
 /** Zerlegt die Zeile; Namen anderer Zeilen loest erst `liesZeilen` auf. */
 function zerlege(roh: string): { wert: number | null; ketten: string[][]; namen: string[]; ohneEtikett: string[][] | null } {
-  let t = ohneLuecken(glatt(roh));
+  let t = ohnePotenz(ohneLuecken(glatt(roh)));
   const namen: string[] = [];
   /* „Schulung: 6 · 300 = 1.800“ */
   const doppel = /^([^:=]+):\s*(.*)$/.exec(t);
@@ -236,7 +250,7 @@ export function liesZeilen(roh: readonly string[]): Zeile[] {
       const alt = paareAus(zeile.ohneEtikett, namen);
       if (stimmig(alt)) paare = alt;
     }
-    const zahlen = (ohneLuecken(glatt(roh[i]!)).match(/\d[\d.]*(?:,\d+)?/g) ?? []).map((x) => zahl(x.replace(/\.$/, ""))).filter(Number.isFinite);
+    const zahlen = (ohnePotenz(ohneLuecken(glatt(roh[i]!))).match(/\d[\d.]*(?:,\d+)?/g) ?? []).map((x) => zahl(x.replace(/\.$/, ""))).filter(Number.isFinite);
     return [{ nr: zeile.nr, wert: zeile.wert, paare, namen: zeile.namen, zahlen }];
   });
 }
