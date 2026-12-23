@@ -34,16 +34,14 @@ import os
 import re
 import sys
 
+from frage_loeschen import Abbruch, elemente
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POOL = os.path.join(WURZEL, "pool")
 FELDER = ("ap1", "ap2", "grund")
-
-
-class Abbruch(Exception):
-    pass
 
 
 # ------------------------------------------------------------------ Pruefen
@@ -115,24 +113,6 @@ def stand(fragen):
 
 # ------------------------------------------------------------------ Setzen
 
-def _elemente(text):
-    """(start, ende, objekt) je Element des obersten Arrays (wie frage_loeschen.py)."""
-    dec = json.JSONDecoder()
-    i = text.index("[") + 1
-    raus = []
-    n = len(text)
-    while True:
-        while i < n and text[i] in " \t\r\n,":
-            i += 1
-        if i >= n:
-            raise Abbruch("Array nicht geschlossen")
-        if text[i] == "]":
-            return raus
-        obj, ende = dec.raw_decode(text, i)
-        raus.append((i, ende, obj))
-        i = ende
-
-
 ZEILE_TEIL = re.compile(r'(?m)^([ \t]*)"pruefungsteil": "AP[12]",[ \t]*(?=\r?$)')   # Zeilenende bleibt stehen
 
 
@@ -146,7 +126,7 @@ def block(einzug, w, nl):
 def setze_text(text, werte):
     """werte: {id: {ap1, ap2, grund}}. Gibt (neuer_text, gesetzt, uebersprungen) zurueck; prueft alles vor der Rueckgabe."""
     nl = "\r\n" if "\r\n" in text else "\n"
-    el = _elemente(text)
+    el = elemente(text)
     stuecke, pos, gesetzt, gleich = [], 0, [], []
     for (a, e, o) in el:
         fid = o.get("id") if isinstance(o, dict) else None
@@ -172,7 +152,7 @@ def setze_text(text, werte):
     neu = "".join(stuecke)
     # Gegenprobe ueber die geparsten Objekte: genau das alte plus `wichtigkeit`, Reihenfolge und Rest unveraendert.
     alt_obj = [o for (_, _, o) in el]
-    neu_obj = [o for (_, _, o) in _elemente(neu)]
+    neu_obj = [o for (_, _, o) in elemente(neu)]
     if len(alt_obj) != len(neu_obj):
         raise Abbruch("Gegenprobe: Elementzahl " + str(len(alt_obj)) + " -> " + str(len(neu_obj)))
     for ao, no in zip(alt_obj, neu_obj):

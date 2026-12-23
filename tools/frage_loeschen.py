@@ -33,7 +33,7 @@ class Abbruch(Exception):
     pass
 
 
-def _elemente(text):
+def elemente(text):
     """(start, ende, objekt) je Element des obersten Arrays."""
     dec = json.JSONDecoder()
     i = text.index("[") + 1
@@ -53,7 +53,7 @@ def _elemente(text):
 
 def schneide(text, ids):
     """Gibt (neuer_text, geloeschte_ids) zurueck. ids: Menge von IDs."""
-    el = _elemente(text)
+    el = elemente(text)
     weg = [k for k, (_, _, o) in enumerate(el) if isinstance(o, dict) and o.get("id") in ids]
     if not weg:
         return text, []
