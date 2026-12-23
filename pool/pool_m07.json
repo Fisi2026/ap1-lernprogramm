@@ -286,7 +286,11 @@
               "verpflichtet sich",
               "einigen sich",
               "geeinigt",
-              "Servicevereinbarung"
+              "Servicevereinbarung",
+              "Kontrakt",
+              "sichert zu",
+              "halten fest",
+              "hält fest"
             ],
             [
               "Anbieter",
@@ -307,7 +311,11 @@
               "Leistung",
               "Qualität",
               "wie gut",
-              "Lieferant"
+              "Lieferant",
+              "IT-Abteilung",
+              "Fachabteilung",
+              "Abnehmer",
+              "Firma leisten"
             ]
           ]
         },
@@ -356,7 +364,13 @@
               "innerhalb Minuten",
               "binnen Stunden",
               "KPI",
-              "KPIs"
+              "KPIs",
+              "quantifizierbar",
+              "quantifizierbare",
+              "feste Fristen",
+              "festen Fristen",
+              "wie oft das System laufen muss",
+              "wie lange das System laufen muss"
             ]
           ]
         },
@@ -403,7 +417,12 @@
               "Probleme beheben",
               "Störung behoben",
               "Störungen behoben",
-              "Störungen behebt"
+              "Störungen behebt",
+              "Störungsbeseitigung",
+              "Ausfalldauer",
+              "Hotline-Zeiten",
+              "Response Time",
+              "Recovery Time"
             ]
           ]
         }
@@ -599,7 +618,11 @@
               "Unsicherer",
               "verunsicherter",
               "ängstlicher Typ",
-              "Ängstlicher"
+              "Ängstlicher",
+              "Bewahrer",
+              "Zögerer",
+              "Verweigerer",
+              "Nachzügler"
             ]
           ]
         },
@@ -633,7 +656,11 @@
               "Gründe erfragen",
               "einbeziehen",
               "mit einbeziehen",
-              "abholen"
+              "abholen",
+              "Dialog",
+              "beteiligen",
+              "beteilige",
+              "frage ihn"
             ]
           ]
         },
@@ -669,7 +696,14 @@
               "Schritt für Schritt zeigen",
               "Schritt für Schritt erklären",
               "beibringen",
-              "Coaching"
+              "Coaching",
+              "qualifizieren",
+              "qualifiziere",
+              "Qualifizierung",
+              "Seminar",
+              "Tutorial",
+              "Funktionen erklären",
+              "erkläre Funktionen"
             ]
           ]
         },
@@ -706,7 +740,11 @@
               "Hilfe am Arbeitsplatz",
               "Support nach",
               "jemand hilft",
-              "jemanden fragen kann"
+              "jemanden fragen kann",
+              "Mitarbeiter unterstützt ihn",
+              "helfe ihm",
+              "Betreuer",
+              "Support steht ihm"
             ]
           ]
         },
@@ -769,7 +807,11 @@
               "vieles ähnlich",
               "positive Beispiele",
               "positive Erfahrungen",
-              "Erfolgserlebnisse"
+              "Erfolgserlebnisse",
+              "Testumgebung",
+              "Supportende",
+              "Support ausgelaufen",
+              "Support endet"
             ]
           ]
         }
@@ -996,7 +1038,7 @@
     "gebiet": "A5",
     "typ": "erklaeren",
     "schwierigkeit": 1,
-    "frage": "Erkläre den Begriff: Lessons Learned im Kontext eines IT-Projektabschlusses",
+    "frage": "Erkläre den Begriff: Lessons Learned im Kontext eines IT-Projektabschlusses. Nenne auch, wie sie sich auf die Beziehung zum Kunden auswirken.",
     "musterloesung": "Lessons Learned ist eine systematische Dokumentation von Erkenntnissen am Ende eines IT-Projekts. Es geht um: (1) Was lief gut? (z. B. Kommunikation mit dem Kunden war ausgezeichnet); (2) Was hätte besser sein können? (z. B. Testumgebung war zu knapp dimensioniert); (3) Konkrete Verbesserungsmaßnahmen für zukünftige Projekte (z. B. immer 1 Woche Testing in der Planung vorsehen). Lessons Learned verhindern, dass dieselben Fehler wiederholt werden. Sie stärken zudem die Kundenbeziehung: Wenn das Unternehmen kontinuierlich besser wird, steigt die Wahrscheinlichkeit von Nachfolgeaufträgen und Empfehlungen. Das ist nicht nur ein Projektmanagement-Prozess, sondern auch ein Instrument der Kundenbindung.",
     "punkteliste": {
       "punkte": [
@@ -1006,8 +1048,6 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Lessons Learned",
-              "Erkenntnisse",
               "Erfahrungen",
               "Auswertung",
               "Lernpunkte",
@@ -1043,7 +1083,10 @@
               "man gelernt",
               "wir gelernt",
               "daraus gelernt",
-              "dazugelernt"
+              "dazugelernt",
+              "Wissenssicherung",
+              "Wissen sichern",
+              "Erkenntnis"
             ]
           ]
         },
@@ -1081,7 +1124,14 @@
               "positive Dinge",
               "positive Erfahrungen",
               "negative Erfahrungen",
-              "wo gehakt"
+              "wo gehakt",
+              "Stärken",
+              "Verbesserungspotenzial",
+              "Verbesserungspotenziale",
+              "Erfolge Probleme",
+              "Erfolge Fehler",
+              "lief rund",
+              "rund lief"
             ]
           ]
         },
@@ -1128,7 +1178,11 @@
               "dieselbe Falle",
               "besser machen",
               "besser werden",
-              "Verbesserungsvorschläge"
+              "Verbesserungsvorschläge",
+              "erneut ereignen",
+              "nicht erneut",
+              "Folgeprojekte",
+              "Folgeprojekten"
             ]
           ]
         },
@@ -1170,7 +1224,17 @@
               "beauftragt uns wieder",
               "Verhältnis zum Kunden",
               "Kunden binden",
-              "Anschlussaufträge"
+              "Anschlussaufträge",
+              "Anschlussprojekte",
+              "Anschlussprojekt",
+              "Kunde beauftragt erneut",
+              "beauftragt uns erneut",
+              "Zusammenarbeit verbessern",
+              "stärkt Zusammenarbeit",
+              "bessere Qualität",
+              "höhere Qualität",
+              "Kunde profitiert",
+              "Kunden profitieren"
             ]
           ]
         }
@@ -2302,7 +2366,15 @@
               "für sich allein",
               "jeder für sich",
               "Quiz",
-              "Lern-App"
+              "Lern-App",
+              "WBT",
+              "CBT",
+              "Screencasts",
+              "digitaler Kurs",
+              "digitale Kurse",
+              "zeitlich frei",
+              "selbstständig Module",
+              "selbstständig am PC"
             ]
           ]
         },
@@ -2345,7 +2417,13 @@
               "Aufbau des Programms",
               "Masken",
               "allgemeine Inhalte",
-              "Handhabung"
+              "Handhabung",
+              "Auftrag anlegen",
+              "Auftrag anlegt",
+              "Aufbau Systems",
+              "Fachbegriffe",
+              "Klickwege",
+              "Routineaufgaben"
             ]
           ]
         },
@@ -2387,7 +2465,12 @@
               "am echten System",
               "am System",
               "direkt am Arbeitsplatz",
-              "vor Ort üben"
+              "vor Ort üben",
+              "hands-on",
+              "versetzt",
+              "Gelernte anwenden",
+              "Gelernte angewendet",
+              "Gelerntes anwenden"
             ]
           ]
         },
@@ -2446,7 +2529,13 @@
               "Fallbeispiele",
               "Aufträge disponieren",
               "Touren planen",
-              "Tour planen"
+              "Tour planen",
+              "Unklarheiten",
+              "Fehlerbehandlung",
+              "Notfälle",
+              "komplexe Vorgänge",
+              "komplexe Fälle",
+              "komplexen Fälle"
             ]
           ]
         },
@@ -2499,7 +2588,10 @@
               "führen Workshops",
               "Trainer vor Ort",
               "interne Trainer",
-              "skaliert"
+              "skaliert",
+              "Erste ausgebildet",
+              "unterrichten Kollegen",
+              "unterrichten Team"
             ]
           ]
         },
@@ -2541,7 +2633,12 @@
               "stehen zur Verfügung",
               "bei Problemen",
               "kann man fragen",
-              "fragen können"
+              "fragen können",
+              "leiten Probleme",
+              "Kollegen wenden",
+              "sammeln Fehler",
+              "sammeln Probleme",
+              "berichten Probleme"
             ]
           ]
         }
@@ -2723,7 +2820,7 @@
     "gebiet": "A4",
     "typ": "erklaeren",
     "schwierigkeit": 4,
-    "frage": "Ein Systemhaus hat bei einem Pflegedienst mit 40 Beschäftigten eine neue Tourenplanungs-Software eingeführt. Die Einweisung ist erfolgt, das System läuft. Nach drei Wochen häufen sich Störungsmeldungen, die sich als Bedienfehler herausstellen. Die Geschäftsführung wirft dem Systemhaus eine mangelhafte Schulung vor. Beurteilen Sie die Lage und beschreiben Sie ein angemessenes Vorgehen.",
+    "frage": "Ein Systemhaus hat bei einem Pflegedienst mit 40 Beschäftigten eine neue Tourenplanungs-Software eingeführt. Die Einweisung ist erfolgt, das System läuft. Nach drei Wochen häufen sich Störungsmeldungen, die sich als Bedienfehler herausstellen. Die Geschäftsführung wirft dem Systemhaus eine mangelhafte Schulung vor. Beurteilen Sie die Lage und beschreiben Sie ein angemessenes Vorgehen. Klären Sie dabei auch, ob eine weitere Schulung schon abgegolten ist.",
     "musterloesung": "Beurteilung: Gehäufte Bedienfehler nach drei Wochen sind ein Hinweis, aber noch kein Beweis für eine mangelhafte Schulung. Zu prüfen ist zunächst, WAS genau falsch bedient wird und WER betroffen ist. Typische Ursachen: (1) Die Einweisung deckte den tatsächlichen Arbeitsablauf nicht ab – geschult wurde am System, gearbeitet wird anders. (2) Es wurden nicht alle Anwender erreicht (Schichtdienst, Urlaub, Neueinstellungen nach dem Termin). (3) Die Anwenderdokumentation ist vorhanden, aber nicht auffindbar oder nicht auf den Arbeitsablauf bezogen. (4) Das System selbst führt zu Fehlbedienung (unklare Masken) – dann ist es kein Schulungs-, sondern ein Produktthema. Vorgehen: Zuerst die Störungsmeldungen auswerten und nach Bedienfehler-Typ und Person gruppieren – das zeigt, ob es ein flächiges oder ein punktuelles Problem ist. Danach das Gespräch mit der Geschäftsführung auf Fakten stellen, statt den Vorwurf pauschal zurückzuweisen oder pauschal anzuerkennen. Bei flächigen Fehlern eine kurze Nachschulung genau zu diesen Punkten anbieten und die Anwenderdokumentation an den betroffenen Stellen nachbessern; bei einzelnen Personen eine Einzelunterstützung. Für die Anwender, die beim Termin nicht dabei waren, ist eine Einweisung eine NEUE Leistung, die angeboten und beauftragt werden muss – das ist offen anzusprechen, aber nicht der erste Satz im Gespräch. Vertragliche Einordnung: Wurde die vereinbarte Einweisung nachweislich erbracht (Teilnehmerliste, Protokoll, Unterlagen), liegt kein Mangel der Leistung vor; Nachschulung ist dann eine kostenpflichtige Zusatzleistung. War die Einweisung dagegen nachweislich unzureichend – etwa weil ein vereinbarter Inhalt gar nicht behandelt wurde –, handelt es sich um eine mangelhafte Leistung mit Anspruch auf Nachbesserung.",
     "punkteliste": {
       "punkte": [
@@ -2774,7 +2871,11 @@
               "nicht eindeutig",
               "nicht automatisch",
               "heißt nicht dass",
-              "muss nicht heißen"
+              "muss nicht heißen",
+              "belegt noch keine",
+              "belegen noch keine",
+              "beweist noch keine",
+              "beweisen noch keine"
             ]
           ]
         },
@@ -2803,7 +2904,6 @@
               "nicht dabei",
               "nicht teilgenommen",
               "gefehlt",
-              "fehlten",
               "Urlaub",
               "Schichten",
               "neu eingestellt",
@@ -2828,7 +2928,10 @@
               "Gewöhnung",
               "Eingewöhnung",
               "normal nach",
-              "Lücken"
+              "Lücken",
+              "nach nur einer Einweisung",
+              "nicht ergonomisch",
+              "waren krank"
             ]
           ]
         },
@@ -2868,7 +2971,13 @@
               "Abnahmeprotokoll",
               "Pflicht erfüllt",
               "Leistung erbracht",
-              "kein Mangel"
+              "kein Mangel",
+              "Schulungsdoku",
+              "Schulungsumfang",
+              "Teilnahmeliste",
+              "Pflichtenheft",
+              "Teilnahme prüfen",
+              "Vertrag vergleichen"
             ]
           ]
         },
@@ -2916,7 +3025,13 @@
               "Kunden reden",
               "Kunden sprechen",
               "objektiv",
-              "weder zurückweisen"
+              "weder zurückweisen",
+              "Befunde Leitung",
+              "mit dem Auftraggeber",
+              "Auftraggeber abstimmen",
+              "transparent Ergebnisse",
+              "transparent informieren",
+              "Gespräch mit Geschäftsführung"
             ]
           ]
         },
@@ -2966,13 +3081,14 @@
               "Ansprechpartner",
               "Hilfe am Arbeitsplatz",
               "vor Ort unterstützen",
-              "Einzelunterstützung"
+              "Einzelunterstützung",
+              "gezielte Übungen"
             ]
           ]
         },
         {
           "id": "p6",
-          "text": "Einweisung für nicht erreichte Anwender ist eine neue, zu beauftragende Leistung",
+          "text": "Wurde die vereinbarte Einweisung erbracht, ist eine weitere Schulung (z. B. für nicht erreichte Anwender) eine neue Leistung, die beauftragt werden muss",
           "punkte": 1,
           "begriffe": [
             [
@@ -3006,7 +3122,17 @@
               "Kosten trägt",
               "bezahlte",
               "zahlungspflichtig",
-              "nicht kostenlos"
+              "nicht kostenlos",
+              "gesondert abgerechnet",
+              "gesondert berechnet",
+              "Folgeauftrag",
+              "nicht enthalten",
+              "nicht inklusive",
+              "nicht inbegriffen",
+              "Kulanz",
+              "nicht abgegolten",
+              "Nachtrag",
+              "zusätzlicher Auftrag"
             ]
           ]
         }
@@ -3619,7 +3745,7 @@
     "gebiet": "A4",
     "typ": "erklaeren",
     "schwierigkeit": 1,
-    "frage": "Erkläre den Begriff: Multiplikator im Kontext von Change Management.",
+    "frage": "Erkläre den Begriff: Multiplikator im Kontext von Change Management. Nenne auch, aus welchem Bereich diese Person üblicherweise kommt und welchen Nutzen sie bringt.",
     "musterloesung": "Ein Multiplikator ist ein geschulter Mitarbeiter, der als interner Trainer fungiert und andere Mitarbeiter bei der Einführung neuer Systeme/Prozesse schult. Im Gegensatz zu externen Trainern (teuer, anonym) sind Multiplikatoren Kolleginnen und Kollegen aus der gleichen Abteilung, die das neue System/die neue Lösung intensiv beherrschen und Fragen von „innen heraus“ beantworten können. Effekt: (1) Kostenersparnis – externe Trainer entfallen; (2) Schneller Wissenstransfer – Kollegen aus derselben Abteilung verstehen Probleme besser; (3) Reduzierter Widerstand – „Wenn die Kollegin am Nachbartisch das schafft, schaffe ich das auch“; (4) Nachhaltigkeit – Multiplikator ist auch nach dem Projekt als Anlaufstelle vor Ort. Klassisches Beispiel: Bei einer Windows-11-Migration werden 20 Power-User geschult, die anschließend je rund 15 Kolleginnen und Kollegen einweisen. So skaliert Schulung ohne externe Kosten.",
     "punkteliste": {
       "punkte": [
@@ -3692,7 +3818,18 @@
               "trägt weiter",
               "trägt ins Team",
               "Botschafter",
-              "Vorbild"
+              "Vorbild",
+              "informiert seine Kollegen",
+              "Meinungsführer",
+              "Change Agent",
+              "verbreitet Idee",
+              "steckt andere an",
+              "kommuniziert Belegschaft",
+              "informiert die anderen",
+              "wirbt Neuerung",
+              "wirbt Veränderung",
+              "treibt Veränderung voran",
+              "leitet Informationen weiter"
             ]
           ]
         },
@@ -3731,7 +3868,15 @@
               "interner",
               "Ansprechpartner",
               "Ansprechperson",
-              "Teammitglied"
+              "Teammitglied",
+              "gehört Belegschaft",
+              "Mitte der Mitarbeiter",
+              "einer von ihnen",
+              "selbst betroffen",
+              "selbst Betroffener",
+              "eigener Fachbereich",
+              "eigenen Fachbereich",
+              "selben Fachbereich"
             ]
           ]
         },
@@ -3803,7 +3948,19 @@
               "nicht jeden einzeln",
               "viele erreicht",
               "viele erreichen",
-              "mehr Leute erreicht"
+              "mehr Leute erreicht",
+              "Ängste abgebaut",
+              "Bedenken abgebaut",
+              "weniger Ablehnung",
+              "gelingt schneller",
+              "ziehen eher mit",
+              "reibungslos",
+              "reibungsloser",
+              "Schneeballeffekt",
+              "breite Wirkung",
+              "weniger Angst",
+              "jemanden fragen können",
+              "Rückmeldungen Projektteam"
             ]
           ]
         }
@@ -3855,8 +4012,8 @@
     "gebiet": "A5",
     "typ": "erklaeren",
     "schwierigkeit": 1,
-    "frage": "Erkläre den Begriff: Wartungsvertrag im Kontext von IT-Service.",
-    "musterloesung": "Ein Wartungsvertrag ist ein wiederkehrendes Dienstleistungs-Abkommen, das nach Projektabschluss die laufende Instandhaltung und Unterstützung eines Systems regelt. Kernelemente: (1) Umfang – z. B. „24/7-Monitoring, Patch-Management, Incident-Response“; (2) Reaktionszeiten – z. B. „1 Stunde für Critical, 8 Stunden für Standard“; (3) Verfügbarkeits-Garantie – SLA mit z. B. 99,5 % Uptime; (4) Preis – typisch monatlich oder jährlich, z. B. „500 EUR/Monat“. Wartungsverträge unterscheiden sich von Werkverträgen (einmalige Leistung) durch ihre Dauerhaftigkeit. Sie sind für den IT-Anbieter eine Quelle stabiler, wiederkehrender Einnahmen (Recurring Revenue). Beispiel: Nach Netzwerk-Installation wird ein Wartungsvertrag angeboten: „24h Supporthotline, Softwareupdate-Verwaltung, Austausch defekter Hardware bis 5.000 EUR pro Jahr, 600 EUR/Monat“.",
+    "frage": "Erkläre den Begriff: Wartungsvertrag im Kontext von IT-Service. Nenne auch, was darin üblicherweise geregelt ist und wodurch er sich von einem einzelnen Auftrag unterscheidet.",
+    "musterloesung": "Ein Wartungsvertrag ist ein wiederkehrendes Dienstleistungs-Abkommen, das nach Projektabschluss die laufende Instandhaltung und Unterstützung eines Systems regelt. Kernelemente: (1) Umfang – z. B. „24/7-Monitoring, Patch-Management, Incident-Response“; (2) Reaktionszeiten – z. B. „1 Stunde für Critical, 8 Stunden für Standard“; (3) Verfügbarkeits-Garantie – SLA mit z. B. 99,5 % Uptime; (4) Preis – typisch monatlich oder jährlich, z. B. „500 EUR/Monat“. Wartungsverträge unterscheiden sich von einem einzelnen Auftrag (einmalige Leistung) durch ihre Dauerhaftigkeit. Ob rechtlich ein Dienst- oder ein Werkvertrag vorliegt, hängt davon ab, was versprochen ist. Sie sind für den IT-Anbieter eine Quelle stabiler, wiederkehrender Einnahmen (Recurring Revenue). Beispiel: Nach Netzwerk-Installation wird ein Wartungsvertrag angeboten: „24h Supporthotline, Softwareupdate-Verwaltung, Austausch defekter Hardware bis 5.000 EUR pro Jahr, 600 EUR/Monat“.",
     "punkteliste": {
       "punkte": [
         {
@@ -3906,7 +4063,19 @@
               "in Ordnung gehalten",
               "funktionsfähig halten",
               "in Schuss halten",
-              "in Schuss hält"
+              "in Schuss hält",
+              "hält instand",
+              "halten instand",
+              "Instandsetzung",
+              "Inspektion",
+              "fortlaufend betreut",
+              "betreut fortlaufend",
+              "regelmäßig prüft",
+              "prüft regelmäßig",
+              "kümmert Computer",
+              "Wartung Abständen",
+              "vorbeugende Wartung",
+              "betriebsbereit"
             ]
           ]
         },
@@ -3954,7 +4123,13 @@
               "Helpdesk",
               "Hilfe Störungen",
               "Techniker kommt",
-              "Fehler behoben"
+              "Fehler behoben",
+              "Support",
+              "defekte Hardware",
+              "Backups",
+              "Unterstützung Anwender",
+              "defekte Komponenten",
+              "ausgefallene Komponenten"
             ]
           ]
         },
@@ -3999,7 +4174,14 @@
               "wann Techniker kommt",
               "Techniker schnell da",
               "garantierte Erreichbarkeit",
-              "Erreichbarkeit"
+              "Erreichbarkeit",
+              "binnen Stunden",
+              "wie rasch",
+              "Frist für",
+              "Frist Störungsbehebung",
+              "zeitnah reagieren",
+              "zeitnah reagiert",
+              "zeitnah Hilfe"
             ]
           ]
         },
@@ -4036,17 +4218,19 @@
               "Servicegebühr",
               "monatliche Rate",
               "kostet jeden",
-              "kostet im Monat"
+              "kostet im Monat",
+              "Entgelt",
+              "Fixbetrag",
+              "Kosten planbar"
             ]
           ]
         },
         {
           "id": "p5",
-          "text": "Abgrenzung: Dauerleistung statt einmaliger Werkleistung, für den Anbieter wiederkehrende Einnahmen",
+          "text": "Abgrenzung: Dauerleistung statt einmaliger Leistung, für den Anbieter wiederkehrende Einnahmen",
           "punkte": 1,
           "begriffe": [
             [
-              "Werkvertrag",
               "einmalig",
               "wiederkehrend",
               "Recurring",
@@ -4076,13 +4260,18 @@
               "regelmäßig statt",
               "jedes Jahr verlängert",
               "planbare Einnahmen",
-              "festes Einkommen"
+              "festes Einkommen",
+              "Dauerschuldverhältnis",
+              "Dauervertrag",
+              "fortlaufend",
+              "Kündigungsfrist",
+              "gilt dauerhaft"
             ]
           ]
         }
       ]
     },
-    "erklaerungKurz": "Ein Wartungsvertrag ist eine laufende Servicevereinbarung mit definierten Reaktionszeiten und Verfügbarkeitszielen (SLA), nicht eine einmalige Werkleistung.",
+    "erklaerungKurz": "Ein Wartungsvertrag ist eine laufende Servicevereinbarung mit definierten Reaktionszeiten und Verfügbarkeitszielen (SLA), nicht eine einmalige Leistung.",
     "erklaerungLang": "Ein Wartungsvertrag ist ein Pauschal-Modell für den laufenden Betrieb und sichert dem Anbieter wiederkehrende Umsätze.\n• Wartungsverträge garantieren dem IT-Anbieter stabile Umsätze (Recurring Revenue = wiederkehrende Einnahmen; IT = Informationstechnik).\n• Nach Abschluss eines Großprojekts wird dem Kunden ein Wartungsvertrag angeboten: „Für monatlich X EUR übernehmen wir die Betriebssicherung.“\n• Monitoring: Server und Netzwerk werden 24/7 überwacht.\n• Patch Management: Updates werden eingespielt.\n• Helpdesk: Support bei Benutzerfragen.\n• Hardware-Austausch: Ersatz defekter Komponenten.\n• SLA-Garantie: z. B. 99,9 % Verfügbarkeit (SLA = Service Level Agreement).\nMerke: Das unterscheidet sich vom ad-hoc-Support, bei dem der Kunde anruft und pro Stunde zahlt.",
     "verweis": "Modul 07, Abschnitt 7.7 – Generierung von Nachfolgeaufträgen (Wartungsverträge)",
     "schluesselbegriffe": {
@@ -12127,7 +12316,7 @@
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Die Bredenbek Softwareservice GmbH hat Projektleistungen zum Festpreis von 3.600 € angeboten (40 Stunden à 90 €/h). Tatsächlich sind 48 Stunden angefallen, zum selben Verrechnungssatz 4.320 €; der Kostenerreichungsgrad liegt bei 120 %. Bewerten Sie die Wirtschaftlichkeit des Projekts und nennen Sie zwei sinnvolle Konsequenzen.",
-    "musterloesung": "Bewertung: Das Projekt war unwirtschaftlich – 720 € Mehrkosten (20 % über Plan) gehen beim Festpreis voll zulasten des Gewinns. Konsequenzen: (1) Prüfen, ob der Mehraufwand vom Kunden verursacht wurde, und ihn dann per Change Request nachberechnen. (2) Die Ursachen analysieren (unklare Anforderungen, Fehlschätzung, ineffiziente Abläufe). (3) Künftig realistischer schätzen und einen Puffer einkalkulieren.",
+    "musterloesung": "Bewertung: Das Projekt war unwirtschaftlich – 720 € Mehrkosten zum Verrechnungssatz (20 % über Plan) gehen beim Festpreis zulasten des Gewinns. Konsequenzen: (1) Prüfen, ob der Mehraufwand vom Kunden verursacht wurde, und ihn dann per Change Request nachberechnen. (2) Die Ursachen analysieren (unklare Anforderungen, Fehlschätzung, ineffiziente Abläufe). (3) Künftig realistischer schätzen und einen Puffer einkalkulieren. (4) Die Stunden schon während des Projekts überwachen, um rechtzeitig gegenzusteuern.",
     "punkteliste": {
       "nennungen": 3,
       "punkte": [
@@ -12176,7 +12365,20 @@
               "auf den Kosten sitzen",
               "zahlt Firma selbst",
               "ineffizient",
-              "nicht gut"
+              "nicht gut",
+              "Marge gesunken",
+              "Marge sinkt",
+              "Marge geringer",
+              "Marge kleiner",
+              "drücken Ertrag",
+              "drückt Ertrag",
+              "schmälert Ertrag",
+              "Ertrag sinkt",
+              "Deckungsbeitrag geringer",
+              "Deckungsbeitrag sinkt",
+              "Profit schrumpft",
+              "Profit sinkt",
+              "nicht vergütet"
             ],
             [
               "720",
@@ -12208,7 +12410,12 @@
               "länger als geplant",
               "zu lange gedauert",
               "mehr Zeit gebraucht",
-              "mehr Aufwand"
+              "mehr Aufwand",
+              "Fünftel",
+              "zusätzlichen Stunden",
+              "zusätzliche Stunden",
+              "75 €",
+              "übersteigt"
             ]
           ]
         },
@@ -12254,7 +12461,16 @@
               "Kunde zahlt mehr",
               "Kunden beteiligen",
               "Kunde übernimmt Kosten",
-              "Kunde übernimmt"
+              "Kunde übernimmt",
+              "Aufpreis",
+              "Leistungsumfang abgrenzen",
+              "Leistungsumfang festlegen",
+              "Change-Management",
+              "nach Aufwand abrechnen",
+              "Vergütung Mehrstunden",
+              "Mehrstunden verhandeln",
+              "Zusatzwünsche abrechnen",
+              "extra abrechnen"
             ]
           ]
         },
@@ -12307,7 +12523,12 @@
               "wo Zeit geblieben",
               "wo Problem lag",
               "was nicht geklappt",
-              "auswerten"
+              "auswerten",
+              "weshalb Stunden",
+              "weshalb Mehraufwand",
+              "wodurch Mehraufwand",
+              "woher Abweichung",
+              "woher Mehraufwand"
             ]
           ]
         },
@@ -12347,7 +12568,44 @@
               "höheren Preis anbieten",
               "höheren Festpreis",
               "Aufwand besser einschätzen",
-              "besser einschätzen"
+              "besser einschätzen",
+              "Risikozuschlag",
+              "mehr Stunden ansetzen",
+              "Erfahrungswerte",
+              "höher veranschlagen",
+              "höher ansetzen"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Konsequenz: die Stunden während des Projekts laufend überwachen (Controlling, Zwischenstände)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Stunden überwachen",
+              "Stundenverbrauch überwachen",
+              "Aufwand überwachen",
+              "laufend überwachen",
+              "laufend prüfen",
+              "laufend kontrollieren",
+              "regelmäßig prüfen",
+              "regelmäßig kontrollieren",
+              "Zwischenstände",
+              "Zwischenstand",
+              "Soll-Ist-Kontrolle",
+              "Zeiterfassung",
+              "Meilensteine",
+              "früher gegensteuern",
+              "rechtzeitig gegensteuern",
+              "laufendes Controlling",
+              "Controlling einführen",
+              "Controlling einrichten",
+              "Controlling verbessern",
+              "besseres Controlling",
+              "mehr Controlling",
+              "regelmäßiges Controlling",
+              "Controlling während"
             ]
           ]
         }
@@ -12405,7 +12663,10 @@
           "begriffe": [
             [
               "480",
-              "2,4"
+              "2,4",
+              "greift nicht 480",
+              "nicht 480",
+              "nicht 2,4"
             ],
             [
               "1.000",
@@ -12419,7 +12680,9 @@
               "Maximalbetrag",
               "Maximum",
               "Grenze",
-              "Limit"
+              "Limit",
+              "keine 1.000",
+              "keine 1000"
             ],
             [
               "greift nicht",
@@ -12450,7 +12713,14 @@
               "liegen unter",
               "unter der",
               "unter dem",
-              "weit weg"
+              "weit weg",
+              "noch keine",
+              "nicht übersteigen",
+              "nicht übersteigt",
+              "keine Kappung",
+              "nicht zum Tragen",
+              "nicht zur Anwendung",
+              "Luft bis"
             ]
           ]
         },
@@ -12467,7 +12737,9 @@
               "17. Tag",
               "Tag 17",
               "siebzehn",
-              "siebzehnte"
+              "siebzehnte",
+              "17ten",
+              "16 vollen Tagen"
             ]
           ]
         },
@@ -12523,7 +12795,15 @@
               "schmälert",
               "mindert den Gewinn",
               "Gewinn sinkt",
-              "weniger Gewinn"
+              "weniger Gewinn",
+              "stemmen",
+              "kleiner Verlust",
+              "beherrschbar",
+              "unkritisch",
+              "nach oben gedeckelt",
+              "Risiko planbar",
+              "Höhe angemessen",
+              "Strafe angemessen"
             ]
           ]
         }
@@ -12621,7 +12901,13 @@
               "zu hoch geschätzt",
               "überschätzt",
               "Schätzfehler",
-              "zu viel Puffer"
+              "zu viel Puffer",
+              "unterhalb Planung",
+              "unterhalb Budget",
+              "nicht ausgeschöpft",
+              "zu hoch angesetzt",
+              "zu pessimistisch",
+              "erfreulich"
             ]
           ]
         },
@@ -12660,7 +12946,12 @@
               "Automatisierungspotenziale",
               "Automatisierung mitdenken",
               "Automatisierung Beginn",
-              "automatisiert abwickeln"
+              "automatisiert abwickeln",
+              "Automatisierung berücksichtigen",
+              "Automatisierungen berücksichtigen",
+              "Automatisierung wiederverwenden",
+              "auf Automatisierung setzen",
+              "Automatisierung Planungsphase"
             ]
           ]
         },
@@ -12703,7 +12994,12 @@
               "Kundenverzug",
               "Change Request",
               "Kommunikation Kunden",
-              "Zusammenarbeit Kunden"
+              "Zusammenarbeit Kunden",
+              "Auftraggeber einbeziehen",
+              "Auftraggeber einbinden",
+              "Auftraggeber abstimmen",
+              "Auftraggeber berechnen",
+              "Verzug berechnen"
             ]
           ]
         },
@@ -12713,10 +13009,7 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Vorkalkulation",
-              "Kalkulation",
               "realistischer",
-              "Schätzung",
               "schätzen",
               "genauere Planung",
               "bessere Planung",
@@ -12729,7 +13022,6 @@
               "besser planen",
               "genauer kalkulieren",
               "besser kalkulieren",
-              "kalkulieren",
               "Kostenschätzung",
               "Soll-Ist-Vergleich",
               "Soll-Ist",
@@ -12743,7 +13035,28 @@
               "Lessons Learned",
               "Erfahrungswerte",
               "dokumentieren",
-              "Nachkalkulation"
+              "Nachkalkulation",
+              "Kalkulation prüfen",
+              "Kalkulation überprüfen",
+              "Kalkulation verbessern",
+              "Kalkulation anpassen",
+              "Kalkulation abgleichen",
+              "Kalkulation überarbeiten",
+              "Kalkulation hinterfragen",
+              "Kalkulation genauer",
+              "bessere Kalkulation",
+              "Kalkulation besser",
+              "Kalkulation vorsichtiger",
+              "Kalkulation knapper",
+              "Kalkulation enger",
+              "genauere Kalkulation",
+              "weniger großzügig",
+              "realistisch kalkulieren",
+              "knapper kalkulieren",
+              "enger kalkulieren",
+              "vorsichtiger kalkulieren",
+              "Kostenstand überwachen",
+              "Kosten laufend überwachen"
             ]
           ]
         }
