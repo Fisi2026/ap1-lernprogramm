@@ -101,7 +101,7 @@ export function themaGewaehlt(stand: Lernstand, f: Frage): boolean {
   const g = stand.gebiete || [];
   const th = stand.themen || [];
   if (!g.length && !th.length) return true;
-  const gb = f.gebiet ?? (gebietFuer ? gebietFuer(f) : undefined);
+  const gb = f.gebiet ?? gebietFuer(f);
   if (gb && g.indexOf(gb) >= 0) return true;
   return th.indexOf(f.modul + "|" + f.thema) >= 0;
 }

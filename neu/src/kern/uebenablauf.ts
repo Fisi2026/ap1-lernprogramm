@@ -193,27 +193,19 @@ export function zieheFuerUeben(
   passt: (f: Frage) => boolean,
   baueZufall: () => Zufallsaufgabe | null,
 ): UebenZug {
-  const zug = ziehe({ ...k, generatorMoeglich: true }, passt);
+  let zug = ziehe({ ...k, generatorMoeglich: true }, passt);
   const serieVerbraucht = zug.herkunft === "serie";
   if (zug.herkunft === "generator") {
     const aufgabe = baueZufall();
     if (aufgabe) return { ergebnis: { art: "zufall", aufgabe }, serieVerbraucht, zug, frage: undefined };
-    const ersatz = ziehe({ ...k, generatorMoeglich: false }, passt);
-    if (!ersatz.id) return { ergebnis: { art: "leer" }, serieVerbraucht, zug: null, frage: undefined };
-    zug.id = ersatz.id;
-    zug.herkunft = ersatz.herkunft;
-    zug.deckNeu = ersatz.deckNeu;
-    zug.seen = ersatz.seen;
-    if (ersatz.fuer) zug.fuer = ersatz.fuer; else delete zug.fuer;
+    zug = ziehe({ ...k, generatorMoeglich: false }, passt);
   }
   if (!zug.id) return { ergebnis: { art: "leer" }, serieVerbraucht, zug: null, frage: undefined };
   const frage = k.nachId(zug.id);
   /* A130 R6: aus dem Stand VOR der Antwort (`herkunfthinweis.ts`). */
   const hinweis = herkunftHinweis(k.stand, zug.herkunft, zug.id, zug.fuer, k.nachId, k.heute);
   return {
-    ergebnis: zug.fuer
-      ? { art: "pool", id: zug.id, herkunft: zug.herkunft, thema: frage?.thema, fuer: zug.fuer, hinweis }
-      : { art: "pool", id: zug.id, herkunft: zug.herkunft, thema: frage?.thema, hinweis },
+    ergebnis: { art: "pool", id: zug.id, herkunft: zug.herkunft, thema: frage?.thema, ...(zug.fuer ? { fuer: zug.fuer } : {}), hinweis },
     serieVerbraucht,
     zug,
     frage,
