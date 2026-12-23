@@ -167,6 +167,7 @@
     "erklaerungKurz": "Die Core-Switches sind redundant, ihre gemeinsame USV aber nicht: Sie ist der Single Point of Failure, dessen Ausfall beide Switches gleichzeitig abschaltet.",
     "erklaerungLang": "Redundanz schützt nur gegen Ursachen, die nicht alle doppelten Komponenten zugleich treffen.\n• Redundanz: Zwei Core-Switches fangen den Defekt EINES Switches ab – der zweite übernimmt.\n• Gemeinsame Stromversorgung: Beide hängen an derselben USV; ist deren Akku leer, verlieren beide zugleich den Strom.\n• Single Point of Failure: Die eine USV ist die Komponente, deren Ausfall das ganze Netz stilllegt.\n• Abhilfe: zweite USV bzw. getrennte Stromkreise, Geräte mit zwei Netzteilen (A/B-Einspeisung).\nMerke: Redundanz ist nur so stark wie ihre gemeinsamen Abhängigkeiten.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "tipp": "Zeichne auf, wovon beide Core-Switches abhängen. Gegen welchen Ausfall hilft das zweite Gerät, gegen welchen nicht? Nutze alle drei Begriffe.",
     "wissenspunkt": {
       "id": "M03-redundanz",
       "naehe": "kern"
@@ -411,6 +412,7 @@
     "erklaerungKurz": "Ein USV-Konzept klärt Aufgabe (sofort aus Akku überbrücken), Überbrückungszeit (bis zum sicheren Herunterfahren), automatisches Herunterfahren per Signal an die Server und eine redundante Einspeisung ohne Single Point of Failure.",
     "erklaerungLang": "Im Szenario versagte die USV an drei Stellen: zu kurze Laufzeit, kein Herunterfahren, nur eine USV.\n• Aufgabe: Die USV überbrückt Ausfälle und Schwankungen sofort aus Akkus, sodass nichts abstürzt.\n• Überbrückungszeit: hängt von Last und Akkukapazität ab und muss das Herunterfahren mit Reserve abdecken.\n• Herunterfahren: Die USV meldet per Netzwerkkarte oder USB an eine Shutdown-Software auf den Servern.\n• Redundanz: zwei USVs oder Stromkreise, Geräte mit zwei Netzteilen – je eines an jeder Quelle.\nMerke: Eine USV schützt nur, wenn sie lange genug hält UND die Server rechtzeitig sauber herunterfährt.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "tipp": "Gehe die vier Aspekte der Reihe nach durch: Was soll geschehen, und welcher Schaden aus dem Szenario wäre damit ausgeblieben?",
     "wissenspunkt": {
       "id": "M03-usv",
       "naehe": "kern"
@@ -453,6 +455,7 @@
     "erklaerungKurz": "Erst alle Verbraucher addieren (1.560 W), dann mit 1,25 für die Reserve multiplizieren: 1.950 W.",
     "erklaerungLang": "Die USV wird nach der Summe aller angeschlossenen Verbraucher plus Reserve dimensioniert.\n• Summe: 450 + 550 + 2 · 80 + 4 · 40 + 60 + 180 = 1.560 W\n• Mit 25 % Reserve: 1.560 W · 1,25 = 1.950 W\n• Typischer Fehler: Wer die Switches nur je einmal zählt, erhält 1.360 W und damit 1.700 W statt 1.950 W.\nMerke: Gleiche Geräte als Anzahl · Leistung ansetzen; die Reserve von 25 % ist der Faktor 1,25.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "tipp": "Multipliziere zuerst die Leistung mit der Stückzahl, dann alles addieren. Die Reserve kommt zuletzt auf die gesamte Summe.",
     "wissenspunkt": {
       "id": "M03-usv",
       "naehe": "kern"

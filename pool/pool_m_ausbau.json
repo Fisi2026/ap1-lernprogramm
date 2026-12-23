@@ -834,6 +834,7 @@
     "erklaerungKurz": "Ping per IP und Laden der Seite per IP funktionieren – damit sind Schicht 1–4 (Physik, Sicherung, Vermittlung, Transport) nachweislich in Ordnung. Nur die Namensauflösung (DNS, Anwendungsschicht 7) schlägt fehl. Die Fehlersuche muss sich also gezielt auf DNS-Konfiguration und -Erreichbarkeit konzentrieren, nicht auf das Netzwerk selbst.",
     "erklaerungLang": "Diese Aufgabe verlangt die Fähigkeit, ein Störungsbild anhand des OSI-Schichtenmodells strukturiert einzugrenzen, statt wahllos zu testen. Grundprinzip: Jeder erfolgreiche Test auf einer höheren Schicht beweist implizit, dass alle darunterliegenden Schichten funktionieren. Da der Zugriff per IP-Adresse (inklusive Ping und vollständigem HTTP-Seitenaufbau) funktioniert, sind Schicht 1 bis 4 sowie sogar Teile der Anwendungsschicht (HTTP) bereits als fehlerfrei bewiesen. Der einzige Unterschied zwischen „per Name“ und „per IP“ ist der vorgeschaltete DNS-Auflösungsschritt – ein eigenständiges Anwendungsschicht-Protokoll (Port 53), das rein logisch getrennt von HTTP arbeitet. Die Fehlersuche muss daher zielgerichtet bei DNS ansetzen: Erreichbarkeit des DNS-Servers, Korrektheit der Client-Konfiguration und Vorhandensein/Korrektheit des DNS-Eintrags. Diese Vorgehensweise – vom Groben (funktioniert das Netz grundsätzlich) zum Feinen (welcher konkrete Dienst versagt) – ist die in der AP1 geprüfte systematische Fehlereingrenzung nach dem OSI-Modell, ohne dass eine Subnetz-Berechnung nötig wäre.",
     "verweis": "Modul 03, Abschnitt 3.2: OSI-Modell und schichtweise Fehlersuche",
+    "tipp": "Ordne jeden Test aus der Meldung einer Schicht zu. Was unterscheidet den Aufruf mit Namen vom Aufruf mit IP-Adresse? Dort setzt die Prüfung an.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -1645,6 +1646,7 @@
     "erklaerungKurz": "{bitrate} Mbit/s x {dauer} s = {s1} Bit = {s2} Byte = {s3|2} GB (dezimal).",
     "erklaerungLang": "So rechnest du von der Bitrate zur Dateigröße:\n• Bitrate in Bit/s: {bitrate} Mbit/s = {bitrate*1000000} Bit/s.\n• Schritt 1: {bitrate*1000000} Bit/s × {dauer} s = {s1} Bit.\n• Schritt 2: {s1} Bit ÷ 8 = {s2} Byte.\n• Schritt 3: {s2} Byte ÷ 1.000.000.000 ≈ {s3|2} GB (dezimale Präfixe, Basis 1000).\n• Typischer Fehler: Wer nicht durch 8 teilt, erhält {s1/1000000000|2} statt {s3|2} GB. Das wären Gigabit.\nMerke: Datenmenge = Bitrate × Dauer; durch 8 wird aus Bit Byte.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3 – Speichermedien und Kenngrößen",
+    "tipp": "Datenmenge = Bitrate mal Dauer. Danach erst von Bit auf Byte umrechnen, dann auf die große Einheit. Achte auf dezimale Schritte.",
     "variablen": {
       "bitrate": {
         "min": 4,

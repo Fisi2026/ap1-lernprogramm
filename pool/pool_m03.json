@@ -9508,6 +9508,7 @@
     "erklaerungKurz": "IaaS = Infrastruktur (Rechenressourcen), PaaS = Plattform (OS + Middleware), SaaS = Applikation (fertig).",
     "erklaerungLang": "Cloud-Modelle nach Kontrolle und Konfigurationstiefe.\n• IaaS (Infrastructure as a Service): rohe Ressourcen (VM, Speicher, Netzwerk), z. B. Amazon EC2, Azure VMs – der Kunde installiert OS, Middleware, Apps selbst.\n• PaaS (Platform as a Service): Runtime mit Middleware (Datenbank, Web-Server), z. B. Heroku, Google Cloud Run – der Kunde entwickelt nur die Anwendung.\n• SaaS (Software as a Service): fertige Anwendung, z. B. Microsoft 365, Salesforce, Slack – der Kunde nutzt sie über Browser/Client.\nMerke: IaaS = viel selbst, SaaS = fast nichts selbst.",
     "verweis": "Modul 03, Abschnitt 3.1 – Cloud Computing Modelle: IaaS, PaaS, SaaS",
+    "tipp": "Kläre bei jedem Service, wie viel der Anbieter übernimmt und was der Kunde selbst einrichten muss. Löse dann die drei Abkürzungen auf.",
     "wissenspunkt": {
       "id": "M03-cloud-modelle",
       "naehe": "kern"
@@ -9551,6 +9552,7 @@
     "erklaerungKurz": "Typ 1: direkt auf Hardware, Rechenzentren; Typ 2: auf Host-OS, Laptops/Test.",
     "erklaerungLang": "Hypervisoren virtualisieren Hardware – zwei Typen.\n• Typ 1 (Bare Metal): läuft direkt auf der Hardware ohne Zwischen-Betriebssystem → optimale Performance (VMware ESXi, Hyper-V, KVM). Für Rechenzentren, Server, Cloud.\n• Typ 2 (Hosted): läuft als normale Anwendung im Host-Betriebssystem (VirtualBox, VMware Workstation) → einfach zu installieren, aber geringere Performance durch Host-Overhead. Für Entwicklung, Test, Desktop.\nMerke: In Hochlast-Szenarien ist Typ 1 überlegen.",
     "verweis": "Modul 03, Abschnitt 3.1 – Virtualisierung: Hypervisor Typ 1 vs Typ 2",
+    "tipp": "Zeichne dir die Schichten von der Hardware bis zur VM auf: Wo sitzt der Hypervisor jeweils? Trenne dann Merkmal, Vorteil und Einsatzzweck.",
     "wissenspunkt": {
       "id": "M03-virtualisierung",
       "naehe": "kern"
@@ -9718,6 +9720,7 @@
     "erklaerungKurz": "VMs: vollständige OS-Isolation, höhere Sicherheit, Legacy-Kompatibilität. Container: leichter, schneller, aber geringere Isolation.",
     "erklaerungLang": "VMs und Container sind beide Virtualisierung, unterscheiden sich aber grundlegend.\n• VM: bildet virtuelle Hardware nach, auf der ein komplettes Betriebssystem mit eigenem Kernel läuft → volle Isolation (eine kompromittierte VM betrifft andere nicht), aber mehr Speicher und Minuten Startzeit.\n• Container (z. B. Docker): teilen den Host-Kernel → leicht (~100 MB) und schnell (~Sekunden).\n• Container passen zu vielen leichten Services (Microservices, Cloud-native); VMs zu kritischen/Legacy-Workloads mit strenger Isolation.\nMerke: VM = eigenes OS, Container = geteilter Kernel.",
     "verweis": "Modul 03, Abschnitt 3.1 – Virtualisierung: VM vs Container, Isolation, Performance",
+    "tipp": "Vergleiche, was sich mehrere Container auf einem Host teilen und was jede VM für sich allein hat. Welche Folgen hat das im Betrieb?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -9778,6 +9781,7 @@
     "erklaerungKurz": "Hybrid Cloud: Daten lokal (sicher) + unkritische Services in Public Cloud (kostengünstig), gemischte Finanzierung.",
     "erklaerungLang": "Cloud-Deployment-Modelle nach Kosten und Datenschutz.\n• Public Cloud (AWS, Azure): niedriges CapEx, hohe OpEx, skaliert mit Nutzung – aber Daten auf gemeinsamen Servern, weniger Kontrolle.\n• Private Cloud (eigenes RZ): hohes CapEx und OpEx, maximale Kontrolle und Sicherheit.\n• Hybrid Cloud: mittleres CapEx/OpEx – sensible Daten bleiben on-premises, unkritische Workloads laufen in der Public Cloud.\nMerke: Hybrid kombiniert Sicherheit (privates RZ) mit Kosteneffizienz (Public Cloud).",
     "verweis": "Modul 03, Abschnitt 3.1 – Cloud-Deployment: Public, Private, Hybrid; Kosten und Sicherheit",
+    "tipp": "Kläre zuerst: Was ist CapEx, was ist OpEx, und bei welchem Teil fällt was an? Prüfe danach, wo die sensiblen Daten laut Text liegen.",
     "wissenspunkt": {
       "id": "M03-cloud-modelle",
       "naehe": "kern"
@@ -9846,6 +9850,7 @@
     "erklaerungKurz": "NTFS bietet Rechte, Journaling und > 4 GB Dateien; Mac-Schreibzugriff via Third-Party-Tools möglich.",
     "erklaerungLang": "Dateisysteme im Feature-Vergleich.\n• FAT32: keine Zugriffsrechte, kein Journaling (Datenverlust bei Stromausfall), max. 4 GB je Datei – aber universell kompatibel.\n• NTFS: Dateirechte (Verschlüsselung via EFS), Journaling, Dateien bis 8 Petabyte in aktuellen Windows-Versionen (die Architektur erlaubt theoretisch 16 Exabyte) – auf macOS von Haus aus nur lesend.\n• exFAT: Kompromiss – keine Rechte, aber > 4 GB und gute Kompatibilität; ohne Journaling weniger robust.\n• APFS: modern (Verschlüsselung, Copy-on-Write statt Journaling), aber nur macOS/iOS.\nMerke: Für vertrauliche Firmendaten ist NTFS die beste Wahl (mit Tool-Unterstützung für Mac-Nutzer).",
     "verweis": "Modul 03, Abschnitt 3.3 – Dateisysteme: Vergleich NTFS, exFAT, FAT32, APFS",
+    "tipp": "Lege eine Tabelle an: vier Anforderungen gegen vier Dateisysteme. Zähle die Treffer und prüfe, wie schwer der jeweilige Nachteil wiegt.",
     "wissenspunkt": {
       "id": "M03-dateisysteme",
       "naehe": "kern"
@@ -9880,6 +9885,7 @@
     "erklaerungKurz": "NTFS: Rechte + ACL; ext4: Linux-Standard; FAT32: 4 GB Limit, USB-Sticks. Journaling gibt es auch in ext4 und XFS. Partitionieren ≠ Formatieren.",
     "erklaerungLang": "Richtig und falsch zu Dateisystemen.\n• NTFS bietet Dateirechte und Zugriffskontrolllisten (ACL).\n• ext4 ist bei vielen Linux-Distributionen Standard (z. B. Debian, Ubuntu); Red Hat Enterprise Linux nutzt XFS.\n• FAT32 begrenzt Dateien auf 4 GB, ist aber hochkompatibel (USB-Sticks, Kameras, Konsolen).\n• Falsch: Journaling gibt es auch in ext3 (seit 2001), ext4 (seit 2008) und XFS – nicht exklusiv NTFS. APFS schützt sich anders, mit Copy-on-Write.\n• Falsch: Partitionieren (logische Aufteilung in Laufwerke, z. B. C:, D:) ist nicht dasselbe wie Formatieren (Dateisystem auf einer Partition anlegen).\nMerke: Partitionieren ist logisch, Formatieren legt das Dateisystem an.",
     "verweis": "Modul 03, Abschnitt 3.3 – Dateisysteme: NTFS, ext4, FAT32, Journaling, Partitionieren vs Formatieren",
+    "tipp": "Prüfe jede Aussage für sich: Gilt sie nur für das genannte System oder Format, oder allgemein? Trenne dabei die Begriffe sauber.",
     "distraktorErklaerungen": [
       "",
       "",
@@ -10052,6 +10058,7 @@
     "erklaerungKurz": "Partitionieren = Unterteilung der Festplatte. Formatieren = Dateisystem-Erstellung auf einer Partition.",
     "erklaerungLang": "Partitionieren und Formatieren sind zwei aufeinanderfolgende Schritte.\n• Partitionieren: die Festplatte logisch in Partitionen aufteilen (fdisk, GParted, Datenträgerverwaltung) – danach noch ohne Dateisystem.\n• Formatieren: ein Dateisystem auf einer Partition anlegen (format, mkfs) – danach ist die Partition nutzbar.\n• Praxis: eine 1-TB-SSD in 500 GB (OS) + 500 GB (Daten) partitionieren, beide mit NTFS formatieren, Windows auf die erste installieren.\nMerke: Ohne Formatieren gibt es zwar Partitionen, aber kein Dateisystem, in dem man Dateien ablegen kann.",
     "verweis": "Modul 04, Abschnitt 4.1 – Installation und Einrichtung von Systemen",
+    "tipp": "Stell dir eine Platte frisch aus der Verpackung vor: Was fehlt noch, bis du die erste Datei speichern kannst? Beschreibe für jeden Schritt das Ergebnis.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -10156,6 +10163,7 @@
     "erklaerungKurz": "Ergonomie am Bildschirmplatz: Abstand, Blickwinkel, matte Oberfläche, höhenverstellbar, indirekte Beleuchtung.",
     "erklaerungLang": "Ergonomie am Bildschirmarbeitsplatz senkt die Belastung.\n• Sehabstand 50−70 cm: optimaler Fokus ohne Überanstrengung.\n• Blick nach unten geneigt (ASR A6: etwa 30−35°, älterer verbreiteter Wert: 15−20°): natürliche Kopfhaltung, entspannter Nacken.\n• Matte Oberflächen: vermeiden Spiegelungen und Blendung.\n• Höhenverstellbarkeit und Unterarmwinkel ~90°: schützen Rücken und Schultern. Die Beleuchtung wirkt indirekt und seitlich: Licht von vorn blendet, Licht von hinten spiegelt sich im Bildschirm.\nMerke: Der Anhang Nummer 6 der Arbeitsstättenverordnung (ArbStättV) nennt die Anforderungen, Richtwerte wie den Sehabstand von mindestens 50 cm stehen in ergänzenden Regeln wie der ASR A6.",
     "verweis": "Modul 03, Abschnitt 3.3 – Ergonomie am Bildschirmarbeitsplatz (ArbStättV Anhang 6)",
+    "tipp": "Überlege bei jeder Anforderung, welches Körperteil sie schont oder welche Störung sie abstellt. Eine Begründung bleibt übrig.",
     "wissenspunkt": {
       "id": "M03-ergonomie",
       "naehe": "kern"
@@ -10207,6 +10215,7 @@
     "erklaerungKurz": "Barrierefreiheit: Kontrast (Farbenblinde), Screenreader (Blinde), Tastatur-Navigation (Motor-Einschränkungen).",
     "erklaerungLang": "Barrierefreiheit (WCAG 2.1, BITV 2.0) ist essenziell für inklusive Software.\n• Farbsehschwäche: nicht nur Farbe nutzen, dazu Text/Symbol/Kontrast; mind. 4,5:1 Kontrast für Text.\n• Blinde: Screenreader-Kompatibilität über Alt-Text, semantisches HTML (H1, LABEL), ARIA-Labels; Bilder brauchen Beschreibungen.\n• Motorik: Tastatur-Navigation (Tab, Enter), große Klickflächen (mind. 44×44 px), keine reine Bewegungssteuerung.\n• Gehörlose: Untertitel/Transkripte; kognitive Beeinträchtigung: klare Sprache, konsistente Navigation, kurze Sätze.\nMerke: Wahrnehmbar, bedienbar, verständlich – für alle.",
     "verweis": "Modul 03, Abschnitt 3.3 – Barrierefreiheit: WCAG 2.1, BITV 2.0, Software-Anforderungen",
+    "tipp": "Versetze dich in die jeweilige Person: Welcher Sinn oder welche Bewegung fällt weg, und auf welchem anderen Weg kommt sie ans Ziel?",
     "wissenspunkt": {
       "id": "M03-barrierefreiheit",
       "naehe": "kern"
@@ -10474,6 +10483,7 @@
     "erklaerungKurz": "Sehbehinderung: Screenreader, Lupe, Kontrast. Tremor: Tastatur-Navigation, große Targets, Trackball.",
     "erklaerungLang": "Barrierefreiheit ist oft rechtlich verpflichtend: Der Arbeitgeber muss den Arbeitsplatz behinderungsgerecht einrichten (§ 164 Abs. 4 SGB IX), dazu kommen ArbSchG und ArbStättV. Die BITV bindet nur öffentliche Stellen des Bundes, die WCAG 2.1 sind der technische Maßstab dahinter. Für einen Mitarbeiter mit Sehbehinderung und Tremor:\n• Sehbehinderung: Screenreader (NVDA kostenlos, JAWS professionell), Bildschirmlupe (Windows Lupe, ZoomText) bis 300 %, hoher Kontrast/Dark Theme.\n• Tremor: Tastatur-Navigation (Tab/Enter/Pfeile), große Klickflächen (mind. 44×44 px), Trackball statt Maus, Spracherkennung (Dragon).\n• Ergonomie: Armstütze, stabile Sitzposition, ggf. spezielle Eingabegeräte.\n• Software: auf Keyboard-Accessibility, Alt-Texte und semantisches HTML testen.\nMerke: Technische Hilfen je nach Einschränkung gezielt kombinieren.",
     "verweis": "Modul 03, Abschnitt 3.3 – Barrierefreiheit und inklusive Arbeitsplatzgestaltung; § 164 Abs. 4 SGB IX, WCAG",
+    "tipp": "Gehe beide Einschränkungen getrennt durch: Wobei behindert jede die Arbeit? Suche zu jedem Hindernis passende Hilfen.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -10621,6 +10631,7 @@
     "erklaerungKurz": "2,4 GHz: 3 nicht-überlappende Kanäle (1,6,11), 14 Kanäle total, 25-MHz-Abstand, störanfällig, keine 80-MHz-Kanäle (802.11n: höchstens 40 MHz).",
     "erklaerungLang": "Das 2,4-GHz-ISM-Band (Industrial, Scientific, Medical) ist öffentlich und stark belegt.\n• Kanäle: insgesamt 14 (1−14); erlaubt sind USA/Kanada/Europa 1−11 bzw. 1−13, Japan 1−14.\n• Nicht-überlappend: Kanäle brauchen 25 MHz Abstand (802.11b/g/n nutzen 20 MHz) → nur 1, 6, 11.\n• Überlappende Kanäle (z. B. 1 & 2) verursachen massive Interferenz und Datenverluste.\n• Störquellen im Band: Mikrowellen (2,4 GHz), Bluetooth (2,4−2,485 GHz), ältere schnurlose Telefone und Funkkameras. DECT sendet dagegen bei 1,9 GHz und stört hier nicht.\n• 80-MHz-Kanäle gibt es erst ab 802.11ac und dort nur im 5-GHz-Band; 802.11n nutzt höchstens 40 MHz.\nMerke: Im 2,4-GHz-Band nur 1, 6, 11 nutzen; 80 MHz gehören ins 5-GHz-Band.",
     "verweis": "Modul 03, Abschnitt 3.3 – WLAN 2,4 GHz: Kanäle, Interferenz, Standards",
+    "tipp": "Zeichne die Kanäle als Streifen nebeneinander. Prüfe dann für das Band: Belegung, Störquellen und Reichweite im Vergleich zu 5 GHz.",
     "distraktorErklaerungen": [
       "",
       "",
@@ -10816,6 +10827,7 @@
     "erklaerungKurz": "5-GHz-Reichweite kurz (15−30 m); 50×30-m-Fläche braucht mehrere APs für Coverage. Roaming-Setup mit gleicher SSID.",
     "erklaerungLang": "WLAN-Planung in großen Gebäuden braucht mehrere Access Points.\n• Reichweite: 5 GHz nur 15−30 m in Gebäuden; bei 50×30 m reicht ein AP nicht. 2,4 GHz theoretisch 30−50 m, mit dicken Mauern deutlich weniger.\n• Mehrpunkt-Strategie: APs räumlich verteilen, gleiche SSID + Passphrase (Roaming nach 802.11r/k/v).\n• Kanäle: 2,4 GHz nur 1, 6, 11; 5 GHz mit Abstand (z. B. 36−40−44−48).\n• Mehr APs erlauben Load-Balancing (mehr Gesamtkapazität) und Handover zu stärkeren APs (802.11r Fast Roaming).\nMerke: Mehrere APs mit gleicher SSID, sauberer Kanalplanung und Roaming abdecken.",
     "verweis": "Modul 03, Abschnitt 3.3 – WLAN-Planung: Multi-AP-Setups, Roaming, Kanalplanung",
+    "tipp": "Überlege, was bei einem einzigen Access Point im Gebäude an Grenzen stößt. Plane dann, was mehrere aufeinander abstimmen müssen.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -11341,6 +11353,7 @@
     "erklaerungKurz": "8 TB sind 8 Billionen Byte und damit rund 7,28 TiB — weniger als die beworbenen 7,5 TiB von Gerät B. Für 7,4 TiB Archivdaten reicht nur B.",
     "erklaerungLang": "Zwei Angaben lassen sich erst vergleichen, wenn sie in derselben Einheit stehen.\n• Dezimale Präfixe rechnen in 1000er-Schritten: 8 TB = 8 000 000 000 000 Byte.\n• Binäre Präfixe rechnen in 1024er-Schritten: 1 TiB = 1024 mal 1024 mal 1024 mal 1024 Byte, rund 1,0995 Billionen Byte.\n• 8 TB geteilt durch 1,0995 ergibt rund 7,28 TiB — Gerät A liegt damit unter dem Archivbedarf von 7,4 TiB.\n• Gerät B nennt 7,5 TiB und ist bereits binär angegeben; es passt, wenn auch knapp.\nMerke: Die Zahl allein sagt nichts — erst die Einheit macht aus zwei Angeboten einen Vergleich.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen",
+    "tipp": "Rechne beide Angebote und den Bedarf in eine gemeinsame Einheit um. TB zählt in Tausenderschritten, TiB in Schritten von 1024.",
     "wissenspunkt": {
       "id": "M03-praefixe-rechnen",
       "naehe": "kern"
@@ -11564,6 +11577,7 @@
     "erklaerungKurz": "4.800,00 EUR / 0,25 EUR je Auswertung = 19.200 Auswertungen. Bei genau 19.200 kosten beide Angebote gleich viel; darüber ist der Kauf günstiger.",
     "erklaerungLang": "Break-even: die Menge x, bei der beide Angebote gleich teuer sind.\n• Angebot A: 4.800,00 EUR (unabhängig von x).\n• Angebot B: 0,25 EUR × x.\n• Gleichsetzen: 4.800,00 = 0,25 × x → x = 4.800,00 ÷ 0,25 = 19.200 Auswertungen.\n• Probe: 0,25 × 19.200 = 4.800,00 EUR.\nMerke: Unter 19.200 ist B günstiger, bei genau 19.200 kosten beide gleich viel, ab der 19.201. Auswertung ist A günstiger. Bei etwa 400 Auswertungen im Monat wird das erst nach vier Jahren erreicht – dann prüfen, ob die Software so lange läuft.",
     "verweis": "Modul 03, Abschnitt 3.4 – Wirtschaftlichkeit von IT-Systemen (Angebotsvergleich, Break-even)",
+    "tipp": "Setze beide Kosten gleich: fester Kaufpreis = Preis je Auswertung mal Anzahl. Löse nach der Anzahl auf und mach die Probe.",
     "wissenspunkt": {
       "id": "M03-kostenarten",
       "naehe": "kern"
@@ -11635,6 +11649,7 @@
     "erklaerungKurz": "900.000,00 EUR − 540.000,00 EUR = 360.000,00 EUR Wertschöpfung.",
     "erklaerungLang": "Wertschöpfung berechnen und einordnen.\n• Wertschöpfung = Gesamtleistung − Vorleistungen = 900.000,00 − 540.000,00 = 360.000,00 EUR.\n• Wertschöpfungsquote = 360.000 ÷ 900.000 = 40 % – von jedem Euro entfallen 40 Cent auf die eigene Leistung, 60 Cent auf Zugekauftes.\n• Aus den 360.000,00 EUR müssen Löhne, Zinsen, Steuern und Gewinn bestritten werden.\nMerke: Typischer Prüfungsfehler – Umsatz (900.000) und Wertschöpfung gleichsetzen; ein Hardwarehändler macht Millionenumsätze bei geringer Wertschöpfung.",
     "verweis": "Modul 03, Abschnitt 3.4 – Wirtschaftlichkeit von IT-Systemen (Wertschöpfung)",
+    "tipp": "Frage dich: Welchen Teil der Leistung hat der Betrieb selbst geschaffen, und welcher Teil kam fertig von anderen?",
     "wissenspunkt": {
       "id": "M03-wertschoepfung",
       "naehe": "kern"
@@ -11808,6 +11823,7 @@
     "erklaerungKurz": "500 GB = 500 × 10^9 Byte. Geteilt durch 2^30 Byte/GiB ergibt das ca. 465,7 GiB. 488 entstünde, wenn man nur einmal durch 1.024 teilt; richtig ist ÷ 2^30 = 1.073.741.824. Es fehlt kein Speicher – nur die Umrechnungsbasis unterscheidet sich.",
     "erklaerungLang": "Umrechnung Byte → GiB und die Abweichung zu GB.\n• 500.000.000.000 Byte ÷ 1.073.741.824 Byte/GiB ≈ 465,66 GiB.\n• Faustregel: pro Präfixstufe wächst die Abweichung um ca. 2,4 % – bei GB/GiB rund 6,9 %, bei TB/TiB rund 9,1 %.\nMerke: Der Hersteller handelt korrekt – SI-Präfixe werden normgerecht dezimal verwendet.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen",
+    "tipp": "Rechne die Angabe in Byte um und teile dreimal durch 1024. Vergleiche danach die Byte-Zahl vor und nach der Umrechnung.",
     "wissenspunkt": {
       "id": "M03-praefixe-rechnen",
       "naehe": "kern"
@@ -11891,6 +11907,7 @@
     "erklaerungKurz": "Richtig: Gibit = 2^30 Bit; Übertragungsraten sind dezimal; 64 × 10^9 Byte / 2^30 ≈ 59,6 GiB; 1 MB × 8 = 8 Mbit. Falsch: 1 GiB (2^30 Byte) > 1 GB (10^9 Byte) und 1 KiB (1.024) > 1 kB (1.000).",
     "erklaerungLang": "Richtig und falsch bei Präfixen.\n• 1 GiB = 1.073.741.824 Byte ist rund 7,4 % größer als 1 GB = 1.000.000.000 Byte – die Einheiten sind nicht identisch.\n• 1 KiB = 1.024 Byte ist größer, nicht kleiner als 1 kB = 1.000 Byte.\n• USB-Stick: 64.000.000.000 Byte ÷ 1.073.741.824 ≈ 59,6 GiB.\n• Byte in Bit: mal 8, der Präfix bleibt gleich (1 MB = 10^6 Byte = 8 × 10^6 Bit = 8 Mbit).\nMerke: „i“-Präfixe sind binär; die Byte→Bit-Umrechnung ändert nur den Faktor 8, nicht den Präfix.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen",
+    "tipp": "Merke: Präfixe mit i rechnen mit 1024, die ohne i mit 1000. Rechne jede Aussage damit nach und achte auf Bit und Byte.",
     "distraktorErklaerungen": [
       "",
       "",
@@ -11939,6 +11956,7 @@
     "erklaerungKurz": "Hersteller: {tb} TB = {tb} × 10^12 Byte. OS: Byte ÷ 2^30 ≈ {s3|1} GiB. Die Differenz zur Werbeangabe ist reiner Umrechnungseffekt.",
     "erklaerungLang": "So rechnest du TB in GiB um:\n• Schritt 1: {tb} TB = {s1} Byte (dezimal, SI).\n• Schritt 2: 1 GiB = 2^30 Byte = {s2} Byte (binär, IEC).\n• Schritt 3: {s1} / {s2} ≈ {s3|1} GiB.\n• Typischer Fehler: Wer auch beim Betriebssystem durch 10^9 teilt, erhält {tb*1000} statt {s3|1} GiB.\nMerke: Bei TB→GiB „schrumpft“ die Anzeige um rund 6,9 %, bei TB→TiB um ca. 9,1 %.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen",
+    "tipp": "Der Weg führt über Byte: Die Herstellerangabe ist dezimal, die Anzeige binär. Teile zum Schluss die größere durch die kleinere Byte-Zahl.",
     "variablen": {
       "tb": {
         "min": 1,
@@ -11985,6 +12003,7 @@
     "erklaerungKurz": "MB → Byte: × 10^6. Byte → Bit: × 8. Bit → Mbit: ÷ 10^6. Kurzform: MB × 8 = Mbit ({mb} MB = {s3} Mbit).",
     "erklaerungLang": "So rechnest du MB in Mbit um:\n• Schritt 1: {mb} MB = {s1} Byte.\n• Schritt 2: × 8 = {s2} Bit.\n• Schritt 3: ÷ 1.000.000 = {s3} Mbit.\n• Da beide Einheiten den dezimalen Präfix „Mega“ tragen, genügt der Faktor 8: MB × 8 = Mbit.\n• Typischer Fehler: Wer durch 8 teilt statt malzunehmen, erhält {mb/8|2} statt {s3} Mbit.\nMerke: Wichtig für Übertragungszeiten, da Bandbreiten in Mbit/s angegeben werden.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen",
+    "tipp": "Gehe über die kleinste Einheit: erst Byte, dann Bit, dann zurück zu Mega. Überlege vorher, ob die Zahl größer oder kleiner werden muss.",
     "variablen": {
       "mb": {
         "min": 100,
@@ -12062,6 +12081,7 @@
     "erklaerungKurz": "Beim Outsourcing (Buy statt Make) wird eine bisher selbst erbrachte Leistung als Fremdleistung eingekauft. Der Anteil der Eigenleistung an der Gesamtleistung – die Wertschöpfungstiefe – sinkt.",
     "erklaerungLang": "Make-or-Buy entscheidet über die Wertschöpfungstiefe.\n• Make (Eigenleistung): erhöht die Wertschöpfungstiefe, bindet aber Personal und Know-how im Haus.\n• Buy (Fremdleistung/Outsourcing): senkt die Wertschöpfungstiefe, kann Kosten senken und Kapazitäten freimachen.\n• Kriterien: Kostenvergleich, strategische Bedeutung (Kernkompetenz), Qualität und Abhängigkeit vom Dienstleister, Datenschutz und Know-how-Abfluss.\nMerke: Kernkompetenzen eher selbst machen, Randleistungen eher einkaufen.",
     "verweis": "Modul 03, Abschnitt 3.4 – Wirtschaftlichkeit & TCO",
+    "tipp": "Kläre zuerst, was Wertschöpfungstiefe misst. Überlege dann, wer den Support nach der Auslagerung erbringt und wie er in die Rechnung eingeht.",
     "wissenspunkt": {
       "id": "M03-wertschoepfung",
       "naehe": "kern"
@@ -12247,6 +12267,7 @@
     "erklaerungKurz": "Die Wertschöpfungskette beschreibt alle wertsteigernden Stufen von der Beschaffung bis zum Kunden (primäre und unterstützende Aktivitäten). Make-or-Buy-Kriterien: u. a. Kostenvergleich, Kernkompetenz, Qualität, Abhängigkeit, Datenschutz.",
     "erklaerungLang": "In der AP1 wird die Wertschöpfungskette meist kaufmännisch gefragt.\n• Welche Stufen durchläuft eine Leistung?\n• Wo entsteht der Mehrwert?\n• Welche Stufen lohnen sich als Eigenleistung?\nMerke: Eine gute Antwort definiert den Begriff, trennt Kern- und Unterstützungsprozesse und verbindet ihn mit der Make-or-Buy-Entscheidung.",
     "verweis": "Modul 03, Abschnitt 3.4 – Wirtschaftlichkeit & TCO",
+    "tipp": "Verfolge ein Produkt auf seinem Weg durch den Betrieb: Was geschieht dabei mit ihm? Für die Kriterien: Was fragst du dich vor jeder Auslagerung?",
     "schluesselbegriffe": {
       "pflicht": [
         "Wertschöpfungskette",
@@ -12304,6 +12325,7 @@
     "erklaerungKurz": "CAD-Anwendungen stellen hohe Anforderungen an die 3D-Grafikleistung (dedizierte Workstation-GPU), den Arbeitsspeicher (große Modelle) und die Datenträgergeschwindigkeit (SSD).",
     "erklaerungLang": "Die Anforderungen der Anwendung bestimmen die Hardware.\n• CAD/3D-Konstruktion: dedizierte GPU, viel RAM (32 GB und mehr), Mehrkern-CPU, SSD, großer bzw. doppelter Monitor mit hoher Auflösung.\n• Büro-Arbeitsplatz: integrierte Grafik und Standard-RAM genügen.\n• Dazu Ergonomie (Monitorposition, höhenverstellbarer Tisch) und Netzwerkanbindung (mind. 1 Gbit/s, Zugriff auf die zentrale Projektablage).\nMerke: Erst die Anwendung, dann die passende Hardware wählen.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerk- und Arbeitsplatz-Ausstattung",
+    "tipp": "Überlege, was ein Rechner leisten muss, wenn große 3D-Modelle geladen, gedreht und gespeichert werden. Prüfe jede Ausstattung daran.",
     "wissenspunkt": {
       "id": "M03-arbeitsplatz-ausstattung",
       "naehe": "kern"
