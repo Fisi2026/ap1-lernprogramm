@@ -1039,7 +1039,19 @@
               "Richtlinien Schulungen",
               "verboten Cloud",
               "verboten sperren",
-              "verboten Schulungen"
+              "verboten Schulungen",
+              "verbieten schulen",
+              "verbieten geschult",
+              "verbieten Schulungen",
+              "Verbot schulen",
+              "Verbot geschult",
+              "verboten schulen",
+              "verboten geschult",
+              "Richtlinie Verbot",
+              "Richtlinie verbieten",
+              "Richtlinie verboten",
+              "Richtlinie schulen",
+              "Richtlinie geschult"
             ]
           ]
         },
@@ -1069,7 +1081,6 @@
               "untersagen",
               "Anweisung",
               "Dienstanweisung",
-              "Regel",
               "Vorschrift",
               "aufklären",
               "sensibilisieren",
@@ -1090,7 +1101,12 @@
               "Schulungen",
               "Richtlinien",
               "Regelungen",
-              "Sicherheitsschulung"
+              "Sicherheitsschulung",
+              "verschlüsseln schulen",
+              "Verschlüsselung schulen",
+              "eine Regel",
+              "klare Regeln",
+              "blockieren"
             ]
           ]
         }
@@ -1236,7 +1252,6 @@
           "punkte": 2,
           "begriffe": [
             [
-              "Monat",
               "einen Monat",
               "ein Monat",
               "1 Monat",
@@ -1250,7 +1265,8 @@
               "dreißig Tage",
               "31 Tage",
               "einem Monat",
-              "one month"
+              "one month",
+              "Monatsfrist"
             ]
           ]
         },
@@ -5160,7 +5176,6 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Managementsystem",
               "plant steuert",
               "planen steuern",
               "plant und steuert",
@@ -5176,7 +5191,17 @@
               "Framework",
               "Konzept Unternehmen",
               "Zuständigkeiten Maßnahmen",
-              "geregelt Unternehmen"
+              "geregelt Unternehmen",
+              "Managementsystem Unternehmen",
+              "Managementsystem Firma",
+              "Managementsystem Organisation",
+              "systematisch",
+              "geplant",
+              "ganzheitlich",
+              "kontinuierlich",
+              "dauerhaft",
+              "Managementsystem für",
+              "System für"
             ],
             [
               "Informationssicherheit",
@@ -5188,7 +5213,8 @@
               "Schutz Daten",
               "Schutz von Informationen",
               "schützt Daten",
-              "Informationsschutz"
+              "Informationsschutz",
+              "IT-Sicherheit"
             ]
           ]
         },
@@ -7462,8 +7488,6 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Authentizität",
-              "authentisch",
               "von wem",
               "von wem es kommt",
               "wer es geschickt",
@@ -7491,7 +7515,19 @@
               "Identität bestätigt",
               "Identität prüfen",
               "nur der Absender",
-              "nur der Sender"
+              "nur der Sender",
+              "Authentizität privaten Schlüssel",
+              "Authentizität privater Schlüssel",
+              "Authentizität Absender",
+              "Authentizität Sender",
+              "wer der Absender",
+              "wer der Sender",
+              "nur der Besitzer",
+              "nur der Inhaber",
+              "Echtheit",
+              "wirklich vom",
+              "vom Absender",
+              "vom Sender"
             ]
           ]
         },
@@ -7501,7 +7537,6 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Integrität",
               "unverändert",
               "verändert",
               "Veränderung",
@@ -7536,7 +7571,12 @@
               "nicht verändert",
               "nicht manipuliert",
               "keine Veränderung",
-              "keine Manipulation"
+              "keine Manipulation",
+              "Integrität Hash",
+              "Integrität Hashwert",
+              "Integrität Prüfsumme",
+              "nicht verfälscht",
+              "unversehrt"
             ]
           ]
         },

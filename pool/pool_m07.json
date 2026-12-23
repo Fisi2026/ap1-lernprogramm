@@ -4263,7 +4263,12 @@
               "unterschritten",
               "unter dem Plan",
               "unter Budget",
-              "nicht ausgeschöpft"
+              "nicht ausgeschöpft",
+              "niedriger",
+              "geringer",
+              "48.000 statt",
+              "2.000 Euro unter",
+              "2000 Euro unter"
             ]
           ]
         },
@@ -4369,7 +4374,14 @@
               "zeitlich nicht",
               "zeitlich schlecht",
               "andererseits",
-              "auf der anderen Seite"
+              "auf der anderen Seite",
+              "Erfolg",
+              "war erfolgreich",
+              "ist erfolgreich",
+              "gut gelaufen",
+              "Zeitplan verfehlt",
+              "gutes Projekt",
+              "insgesamt gut"
             ]
           ]
         }
@@ -6476,41 +6488,6 @@
               "Betriebsbereitschaft"
             ]
           ]
-        },
-        {
-          "id": "p4",
-          "text": "Abgrenzung: kein Werkvertrag (kein Werk), kein Kaufvertrag (kein Eigentumsübergang)",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "kein Werk",
-              "Eigentumsübergang",
-              "nichts gekauft",
-              "gekauft hat man nichts",
-              "nicht gekauft",
-              "nicht verkauft",
-              "wird nichts verkauft",
-              "kein Kauf",
-              "gehören dem Anbieter",
-              "gehören weiter",
-              "gehört weiter",
-              "Eigentum bleibt",
-              "bleibt Eigentum",
-              "bleiben Eigentum",
-              "kein Eigentum",
-              "nicht Eigentümer",
-              "nicht der Besitzer",
-              "nichts hergestellt",
-              "nichts gebaut",
-              "nicht hergestellt",
-              "kein Produkt hergestellt",
-              "nichts erstellt",
-              "kein fertiges Werk",
-              "kein Ergebnis hergestellt",
-              "kein Eigentumswechsel",
-              "nichts in den Besitz"
-            ]
-          ]
         }
       ]
     },
@@ -7930,7 +7907,9 @@
               "alles dran",
               "in dieser Form gültig",
               "unterschrieben richtig",
-              "nichts auszusetzen"
+              "nichts auszusetzen",
+              "nichts zu beanstanden",
+              "Form eingehalten"
             ]
           ]
         },
@@ -7972,7 +7951,6 @@
               "Meyer GmbH"
             ],
             [
-              "Zusatz",
               "Vertretungszusatz",
               "Name",
               "Kürzel",
@@ -7980,72 +7958,8 @@
               "Nachname",
               "Nachnamen",
               "eigenen Namen",
-              "eigener Name"
-            ]
-          ]
-        },
-        {
-          "id": "p4",
-          "text": "Zweck: erkennbar machen, dass die Gesellschaft verpflichtet wird und wie weit die Vertretungsmacht reicht",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "Gesellschaft verpflichtet",
-              "Vertretungsmacht",
-              "Vertretung",
-              "Umfang",
-              "erkennbar",
-              "im Namen der Firma",
-              "im Namen der GmbH",
-              "im Namen des Unternehmens",
-              "in Namen Firma handelt",
-              "handelt für GmbH",
-              "nicht privat",
-              "nicht als Privatperson",
-              "nicht persönlich",
-              "nicht für sich selbst",
-              "nicht für sich",
-              "selbst haften",
-              "haftet Firma",
-              "haftet die GmbH",
-              "Firma gebunden",
-              "GmbH gebunden",
-              "GmbH verpflichtet",
-              "Firma verpflichtet",
-              "vertritt Firma",
-              "vertritt GmbH",
-              "vertreten darf",
-              "Vertreter der Firma",
-              "Geschäftspartner sieht",
-              "Geschäftspartner weiß",
-              "Vertragspartner weiß",
-              "für die Firma",
-              "für die GmbH",
-              "für das Unternehmen",
-              "für die Gesellschaft",
-              "im fremden Namen"
-            ]
-          ]
-        },
-        {
-          "id": "p5",
-          "text": "Abgrenzung: Handlungsbevollmächtigte zeichnen mit i. V. oder i. A.",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "i. V.",
-              "i.V.",
-              "i. A.",
-              "i.A.",
-              "Handlungsbevollmächtigter",
-              "in Vollmacht",
-              "in Vertretung",
-              "Handlungsvollmacht",
-              "Bevollmächtigter",
-              "Bevollmächtigte",
-              "iV",
-              "iA",
-              "Handlungsbevollmächtigte"
+              "eigener Name",
+              "Namen"
             ]
           ]
         }
@@ -10158,7 +10072,10 @@
               "Verhaltensregeln",
               "Miteinander",
               "Umgang miteinander",
-              "Wertvorstellungen"
+              "Wertvorstellungen",
+              "Qualität",
+              "Verantwortung",
+              "Rückverfolgbarkeit"
             ]
           ]
         },

@@ -3892,7 +3892,8 @@
               "frei veränderbar",
               "nach Wunsch anpassen",
               "Freiheit anpassen",
-              "veränderbar"
+              "veränderbar",
+              "anpassbar"
             ]
           ]
         },
@@ -3939,7 +3940,10 @@
               "keine Garantie",
               "keine Firma dahinter",
               "Hilfe suchen Internet",
-              "keine feste Unterstützung"
+              "keine feste Unterstützung",
+              "keine Gewährleistung",
+              "ohne Gewährleistung",
+              "keine Haftung"
             ]
           ]
         },
@@ -4072,7 +4076,12 @@
               "Kundendienst",
               "Kundenservice",
               "SLA",
-              "Wartung durch Hersteller"
+              "Wartung durch Hersteller",
+              "Gewährleistung Hersteller",
+              "Hersteller haftet",
+              "Haftung Hersteller",
+              "Hersteller kümmert",
+              "Wartungsvertrag"
             ]
           ]
         },
@@ -5635,7 +5644,9 @@
               "PC Monitor",
               "Flotte",
               "Orchester",
-              "Projektgruppe"
+              "Projektgruppe",
+              "Verein",
+              "Waggon"
             ]
           ]
         },
@@ -5727,31 +5738,6 @@
               "Formular Feld",
               "Fenster Schaltfläche",
               "Hotel"
-            ]
-          ]
-        },
-        {
-          "id": "p6",
-          "text": "Die Raute steht jeweils am Ende des Ganzen",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "Ende des Ganzen",
-              "am Ganzen",
-              "bei dem Ganzen",
-              "zum Ganzen",
-              "zeigt auf Ganze",
-              "Raute beim Großen",
-              "Raute Klasse das Große",
-              "Raute am Container",
-              "Raute Container Klasse",
-              "Raute übergeordnete Klasse",
-              "Raute bei der Klasse die besteht",
-              "Raute übergeordneten Element",
-              "Raute am Besitzer",
-              "Raute am Behälter",
-              "Raute beim Besitzer",
-              "Raute Hauptklasse"
             ]
           ]
         }
@@ -6555,7 +6541,6 @@
           "begriffe": [
             [
               "bleiben im Haus",
-              "im Haus",
               "Daten bleiben",
               "Daten im eigenen",
               "bleibt im Haus",
@@ -6587,7 +6572,9 @@
               "offline",
               "unabhängig vom Anbieter",
               "selbst anpassen",
-              "frei anpassbar"
+              "frei anpassbar",
+              "nichts geht aus dem Haus",
+              "nichts verlässt das Haus"
             ]
           ]
         },
@@ -6599,7 +6586,6 @@
             [
               "Grafikprozessor",
               "GPU",
-              "eigener Betrieb",
               "eigene Server",
               "eigenen Server",
               "starke Rechner",
@@ -6636,7 +6622,8 @@
               "eigener Hardware",
               "Betrieb selbst",
               "Hardware nötig",
-              "Hardware braucht"
+              "Hardware braucht",
+              "Betrieb nötig"
             ]
           ]
         },
@@ -6650,8 +6637,6 @@
               "empfehle",
               "lokale Lösung",
               "On-Premises",
-              "würde nehmen",
-              "nehme",
               "würde ich",
               "ich würde",
               "rate zu",
