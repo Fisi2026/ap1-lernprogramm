@@ -44,6 +44,10 @@ describe("pruefeFehler", () => {
 });
 
 describe("schwaerze", () => {
+  it("SI1: auch Kennungen von Fällen, als Teilaufgabe und wie in der Simulation (E30)", () => {
+    expect(schwaerze("Karte FALL-01-t2, FALL-12c und FALL-07 kaputt")).toBe("Karte FALL-??, FALL-?? und FALL-?? kaputt");
+    expect(schwaerze("FALLBACK-01 und Fall 3")).toBe("FALLBACK-01 und Fall 3");
+  });
   it("kappt Query und Hash an http und https, lässt den Rest stehen", () => {
     expect(schwaerze("at http://h/a.js?v=1 (x)")).toBe("at http://h/a.js (x)");
     expect(schwaerze("at https://h/a.js#x=1:2")).toBe("at https://h/a.js");

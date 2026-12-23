@@ -63,5 +63,7 @@ export function ausDatei(text: string): Import {
   const w = migriere(st);
   if (w.fehlt !== undefined) return { ok: false, fehler: `Der Lernstand (Fassung ${w.fehlt}) lässt sich nicht übernehmen.` };
   const p = pruefe(w.stand);
+  /* SI1: `notizen` u. a. werden ungeprueft uebernommen. Zu tief Verschachteltes liest der Browser, kann es aber nicht mehr schreiben. */
+  try { JSON.stringify(p.stand); } catch { return { ok: false, fehler: "Die Datei ist beschädigt: Der Lernstand darin lässt sich nicht speichern." }; }
   return { ok: true, stand: p.stand, reparaturen: p.reparaturen, exportiert: typeof o.exportiert === "string" && !Number.isNaN(Date.parse(o.exportiert)) ? o.exportiert : null };
 }

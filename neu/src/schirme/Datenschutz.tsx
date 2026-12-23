@@ -18,8 +18,8 @@ function AnDenServer() {
         Erledigung. Schreib nichts Persönliches in den Text.
       </FieldDescription>
       <FieldDescription>
-        Absturzbericht (automatisch, wenn ein Bereich abstürzt): Bereich, Fehlermeldung ohne Frage und
-        Adresse, App-Version, Zeitpunkt, Gerätekennung. Gelöscht nach {FRIST_TEXT.fehlerTage} Tagen.
+        Absturzbericht (automatisch, wenn ein Bereich abstürzt): Bereich, Fehlermeldung und Stelle im Programm
+        (ohne Kennung der Frage), App-Version, Zeitpunkt, Gerätekennung. Gelöscht nach {FRIST_TEXT.fehlerTage} Tagen.
       </FieldDescription>
       <FieldDescription>
         Gelöschte Daten lassen sich noch bis zu {WIEDERHERSTELLUNG_TAGE} Tage über die
@@ -42,7 +42,7 @@ export function DatenschutzHinweis() {
       <Field>
         <FieldTitle>Auf diesem Gerät</FieldTitle>
         <FieldDescription>
-          Lernstand und Einstellungen liegen nur im Speicher dieses Browsers – sie gehen an keinen Server.
+          Lernstand, eigene Notizen und Einstellungen liegen nur im Speicher dieses Browsers – sie gehen an keinen Server.
         </FieldDescription>
       </Field>
       <AnDenServer />

@@ -70,3 +70,17 @@ describe("Lernstand als Datei", () => {
     if (!b.ok) expect(b.fehler).toMatch(/neueren Fassung/);
   });
 });
+
+describe("SI1: Datei mit Schadinhalt", () => {
+  const datei = (stand: string) => `{"format":"${DATEI_FORMAT}","fassung":1,"stand":${stand}}`;
+  it("lehnt ab, was sich danach nicht mehr speichern liesse (zu tief verschachtelt)", () => {
+    const tief = "[".repeat(200_000) + "]".repeat(200_000);
+    expect(ausDatei(datei(`{"notizen":{"M01-001":${tief}}}`))).toEqual({ ok: false, fehler: "Die Datei ist beschädigt: Der Lernstand darin lässt sich nicht speichern." });
+  });
+  it("__proto__ und constructor veraendern nichts ausserhalb des Stands", () => {
+    const r = ausDatei(datei('{"version":5,"__proto__":{"boese":1},"constructor":{"prototype":{"boese":1}},"statistik":{"__proto__":{"richtig":1,"gesamt":1}}}'));
+    expect(r.ok).toBe(true);
+    expect(({} as Record<string, unknown>).boese).toBeUndefined();
+    expect(r.ok && Object.keys(r.stand.statistik)).toEqual([]);
+  });
+});

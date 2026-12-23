@@ -27,13 +27,14 @@ export const FEHLER_GRENZEN = {
 
 const GERAET = /^[A-Za-z0-9-]{16,64}$/;
 
-/** Entfernt, was eine Route oder eine Frage verrät: Frage-Kennungen (`M03-907`)
+/** Entfernt, was eine Route oder eine Frage verrät: Frage-Kennungen (`M03-907`, `FALL-01c`)
     und Query/Hash in Adressen (`…/v2/#frage=…`). */
 export function schwaerze(s: string): string {
   return s
     .replace(/(https?:\/\/[^\s?#)]*)[?#][^\s)]*/g, "$1")
     .replace(/#frage=[^\s)]*/g, "#frage=…")
-    .replace(/\bM\d{2}-\d{2,4}\b/g, "M??-???");
+    .replace(/\bM\d{2}-\d{2,4}\b/g, "M??-???")
+    .replace(/\bFALL-\d+(?:-t\d+|[a-z])?/g, "FALL-??");
 }
 
 /** Erste Zeilen des Stacks, geschwärzt und auf die Grenze gekürzt. */
