@@ -428,7 +428,7 @@
     "gebiet": "A3",
     "typ": "szenario2",
     "schwierigkeit": 2,
-    "frage": "Beim Testdurchlauf der neuen Arbeitsplatzumgebung schlägt der Testfall „Testseite drucken“ fehl. Bei der Untersuchung stellt sich heraus: Der Netzwerkdrucker war während des Tests ausgeschaltet – die in der Testfallbeschreibung geforderte Vorbedingung „Drucker betriebsbereit“ war also nicht erfüllt.",
+    "frage": "Beim Testdurchlauf der neuen Arbeitsplatzumgebung schlägt der Testfall „Testseite drucken“ fehl. Bei der Untersuchung stellt sich heraus: Der Netzwerkdrucker war während des Tests ausgeschaltet. Die Testfallbeschreibung nennt als Vorbedingung „Drucker betriebsbereit“.",
     "erklaerungKurz": "War eine Vorbedingung nicht erfüllt, ist der Durchlauf ungültig: Der Testfall wird nach Herstellung der Vorbedingung wiederholt. Beide Durchläufe – der abgebrochene mit Begründung und der Wiederholungslauf mit Ergebnis – gehören ins Protokoll.",
     "erklaerungLang": "Ein Testfall prüft eine Funktion unter definierten Vorbedingungen. Ist eine Vorbedingung nicht hergestellt, sagt das Ergebnis nichts über die getestete Funktion aus – der Durchlauf ist ungültig, nicht „nicht bestanden“. Eine Fehlermeldung an die Entwicklung wäre hier eine Falschmeldung und kostet Zeit auf beiden Seiten. Ebenso falsch wäre „bestanden“, denn die Funktion wurde ja gar nicht geprüft. Richtig ist: Vorbedingung herstellen, Testfall vollständig wiederholen, Ergebnis bewerten. Für die Nachvollziehbarkeit muss das Testprotokoll beide Durchläufe zeigen – mit Datum, Grund des Abbruchs und dem Ergebnis der Wiederholung. Ein Protokoll, das nur die gelungenen Läufe enthält, ist als Nachweis wertlos, weil sich nicht mehr erkennen lässt, unter welchen Umständen getestet wurde und wie oft nachgebessert werden musste.",
     "verweis": "Modul 05, Abschnitt 5.2 – Testprotokoll, Vorbedingungen und Wiederholungsläufe",
@@ -442,11 +442,11 @@
       "loesungIndex": 0
     },
     "schritt2": {
-      "frage": "Was gehört dazu ins Testprotokoll?",
+      "frage": "Was hält das Testprotokoll zu diesem Durchlauf fest?",
       "optionen": [
-        "Beide Durchläufe, also der abgebrochene mit Datum und Grund sowie der Wiederholungslauf mit seinem Ergebnis",
-        "Nur der Wiederholungslauf, damit das Protokoll übersichtlich bleibt",
-        "Gar nichts weiter, solange die Wiederholung bestanden wird"
+        "Datum, beobachtetes Ergebnis und den ausgeschalteten Drucker als Ursache",
+        "Nur das Ergebnis, weil der Zustand des Druckers nicht zum Testfall gehört",
+        "Nichts, weil nur bestandene Testfälle dokumentiert werden"
       ],
       "loesungIndex": 0
     },

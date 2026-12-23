@@ -171,3 +171,4 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Teil eines Falls nennt den Fachbegriff, den ein späterer Teil abfragt** (Z457: FALL-09a „Schreibtischtest“, FALL-10e „im Auftrag“): Fälle immer als Ganzes lesen, Lösungswörter jedes Teils in Szenario und den anderen Fragetexten suchen.
 - **Zahl mit Einheit als zweite Pflichtgruppe geht nicht** (Z481: M01-106): „35 %“ und „50ms“ lassen sich nicht allgemein eintragen, und ein Datum wie „30.06.“ trifft „30 %“. Richtige Antworten verlieren, falsche behalten den Punkt.
 - **„User wollen“, „Chef will“, „was Neues“** (Z481): Zwei-Wort-Begriffe mit häufigem Verb treffen auch „wollen wir für die User“ und „nie was Neues“. Nicht eintragen.
+- **Zahl oder Umstand steht nur in der Antwort** (Z434: M05-105 „wie 50 Arbeitsplätzen täglich“): Jede Angabe in der richtigen Antwort im Fragetext suchen. Poolweit noch nicht nachgesucht.

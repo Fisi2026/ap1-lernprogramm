@@ -2499,3 +2499,42 @@ FALL-15d	bestaetigt	Z457: Blind gleich gelöst (Angebot vorbereiten und durch di
 FALL-15e	bestaetigt	Z457: Blind gleich gelöst (wahr, wahr, falsch, falsch, wahr); Wahr: Der Wartungsvertrag schließt als Folgeleistung an den Auftrag an.
 M01-007	berichtigt	Z481: Schreibfehler in „Stellvertreter“ kostet keinen Punkt mehr; vertauschte Maßnahmentypen bleiben eine Grenze.
 M01-115	berichtigt	Z481: „Iteration“ mit Buchstabendreher zählt jetzt; die übrigen Antworten verhalten sich wie vorher.
+M05-006	berichtigt	Z434: Alle vier Phasen eindeutig; die Kurzerklärung sagte nichts zur Lösung und nennt jetzt jede Phase mit ihrer Aufgabe.
+M05-008	bestaetigt	Z434: Drei Jahre Gültigkeit und jährliche Überwachung durch eine akkreditierte Stelle grenzen alle drei Gegenaussagen klar ab.
+M05-010	bestaetigt	Z434: Nur die erste Aussage verbindet kleine Schritte, Regelmäßigkeit und Mitarbeiterbeteiligung.
+M05-102	berichtigt	Z434: Die Zehnerregel gilt je Stufe; „1 Euro spart 10 Euro“ widersprach Kurs 5.1 und wurde ersetzt.
+M05-104	bestaetigt	Z434: Spezifikation gegen Kundenbedarf ist sauber getrennt, der Zeitpunkt als Unterschied ist eindeutig falsch.
+M05-105	berichtigt	Z434: Dass es 50 gleichartige Plätze und einen besonderen gibt, stand erst in der Antwort und steht jetzt in der Frage.
+M05-106	berichtigt	Z434: Messen gegen das Ziel ist Check, der neue Standard ist Act; nur der Satzbau zur Fehlerquote war schief.
+M05-107	bestaetigt	Z434: Prüfer und Freigabe sind die einzigen Wörter, die zu Nachweis und Ja-Nein-Ergebnis passen.
+M05-111	berichtigt	Z434: Eine Rezertifizierung war nicht ausgeschlossen; jetzt gab es nach dem ersten Überwachungsaudit kein externes Audit mehr.
+M05-112	bestaetigt	Z434: 120 Dokumente messen Aufwand; Fehlerquote und Kundenerwartung messen Wirkung, das trennt die Antworten.
+M05-121	bestaetigt	Z434: Fünf Geräte dürfen nur für 80 stehen, wenn der Ablauf gleich bleibt; täglich neue 80 Geräte widerlegen die zweite Antwort.
+M05-122	bestaetigt	Z434: 71 % gegen Ziel 65 % und Ausgangswert 52 % ist die einzige Angabe zur Zielgröße.
+M05-123	bestaetigt	Z434: Formular als Vorlage festlegen und neuer Zyklus sind Act; die Messung mit 80 % liegt schon vor.
+M05-125	berichtigt	Z434: Die Antwort umschrieb den Begriff KVP wörtlich und nennt jetzt nur noch die Handlung.
+M05-204	berichtigt	Z434: Wer eingerichtet hat, ist bekannt; der Grund ist jetzt der fehlende Prüfnachweis der elf übrigen Plätze.
+M05-300	berichtigt	Z434: Lösung stimmt; in der Erklärung prüfte der Lieferant den Kunden, die Richtung ist berichtigt.
+M05-309	bestaetigt	Z434: Interne Audits verlangt die Norm in geplanten Abständen, das Zertifikat folgt erst dem externen Audit.
+M05-310	berichtigt	Z434: Der Artikel „Eine“ schloss Review und Audit aus; in Lücke 3 standen drei gleichbedeutende Mängelwörter.
+M05-312	bestaetigt	Z434: Mehr prüfen fängt Fehler ab, beseitigt aber keine Ursache; „ausreichend“ bleibt deshalb falsch.
+M05-601	bestaetigt	Z434: Ein Audit prüft die Einhaltung und notiert Abweichungen, Lenkung wäre der Eingriff im laufenden Betrieb.
+M05-701	bestaetigt	Z434: Das Feld Act liegt im Bild unten links und deckt sich mit der Klickzone.
+M05-702	bestaetigt	Z434: Vor dem Fehler, beim Prüfen, im Werk, beim Kunden: alle sechs Beispiele fallen in genau ein Feld.
+M05-704	bestaetigt	Z434: Umgebung mit Version macht den Test wiederholbar, Stundensätze und Lizenzschlüssel tun das nicht.
+M05-770	bestaetigt	Z434: Testen ist Check, die Reaktion auf die Häufung ist Act; keine andere Antwort hält diese Reihenfolge ein.
+M05-962	bestaetigt	Z434: Zwei falsche Aussagen (Act entfällt, Messung entfällt) widersprechen dem Kreislauf, die drei anderen stimmen.
+M05-963	bestaetigt	Z434: Soll ungleich Ist heißt nicht bestanden; nur diese Antwort hält Mangel und schriftliche Freigabe fest.
+M05-964	berichtigt	Z434: Schritt 2 sprach vom Wiederholungslauf und verriet Schritt 1; jetzt fragt er nur nach dem Eintrag zu diesem Durchlauf.
+M05-973	bestaetigt	Z434: Zähler vor der Schleife, Prüfung darin, Ausgabe danach; die umgekehrte Prüfung mit Nein-Zweig ist hinterlegt.
+M06-004	berichtigt	Z434: 12 Zeichen ohne Zeichenklassen ist kein BSI-Weg; die Antwort nennt jetzt den Weg ab 25 Zeichen.
+M06-005	bestaetigt	Z434: Schnellste Verschlüsselung ist die symmetrische; SHA-256 verschlüsselt nicht.
+M06-008	berichtigt	Z434: Einstufung folgt dem Schaden; die Erklärung leitete sie falsch aus der Art des Systems ab.
+M06-010	bestaetigt	Z434: Partitionen derselben Platte sind kein zweites Medium, und nur offsite beschreibt den anderen Ort.
+M06-011	bestaetigt	Z434: Anmeldung gelungen, Ordner gesperrt: Es fehlt das Recht auf die Daten, also Zugriff.
+M06-013	berichtigt	Z434: Drei Paare ließen sich über gleiche Wörter lösen (Löschung, Übertragbarkeit, Widerspruch) und sind neu gefasst.
+M06-014	berichtigt	Z434: „symmetrisch + asymmetrisch“ verriet Hybrid, „Einwegfunktion“ die Hashfunktion; beides neutral gefasst.
+M06-019	bestaetigt	Z434: X liegt in der Spalte über 50 % und der Zeile Sehr hoch, die übrigen Antworten nennen falsche Achsenwerte.
+M06-029	bestaetigt	Z434: Zwei Platten desselben Paars kosten die Daten, darum ist nur „je Paar eine“ richtig.
+M06-031	berichtigt	Z434: Gelöschte Daten werden nicht auf Platten übertragen; die Antwort beschreibt jetzt die Wirkung auf den Verbund.
+M06-032	bestaetigt	Z434: Drei von vier Platten nutzbar bei einem erlaubten Ausfall schafft nur RAID 5.

@@ -683,7 +683,7 @@
         "loesung": 0
       }
     ],
-    "erklaerungKurz": "Der Lückentext verdeutlicht die Reihenfolge und Bedeutung der vier PDCA-Phasen in der praktischen Anwendung von Qualitätsmanagementsystemen.",
+    "erklaerungKurz": "Plan legt Ziele fest, Do setzt um, Check vergleicht die Ergebnisse mit den Zielen, Act leitet daraus Maßnahmen ab und macht Bewährtes zum Standard.",
     "erklaerungLang": "Die vier Phasen des PDCA-Zyklus folgen einer logischen Abfolge.\n• Plan beschreibt die Vorbereitungsphase mit der Zielformulierung.\n• Do ist die Umsetzungsphase, in der geplante Maßnahmen durchgeführt werden.\n• Check ist die Kontrollphase, in der Messungen und Prüfungen durchgeführt werden.\n• Act ist die Handlungsphase, in der Verbesserungen abgeleitet und langfristig verankert werden.\n• Typischer Fehler: Do und Act verwechseln. Do setzt den Plan um, Act zieht nach der Prüfung die Folgen daraus.\nMerke: Der Zyklus ist kontinuierlich – nach Act folgt sofort wieder Plan für den nächsten Verbesserungszyklus.",
     "verweis": "Modul 05, Abschnitt 5.2"
   },
@@ -1056,7 +1056,7 @@
     "schwierigkeit": 2,
     "frage": "Die Vennekamp Elektromotoren GmbH führt eine Checkliste zur Qualitätskontrolle in der Montage ein. Welche Aussage zu den Qualitätskosten ist korrekt?",
     "optionen": [
-      "Qualitätskosten gliedern sich in Fehlerverhütungskosten (Prävention), Prüfkosten (Qualitätssicherung) und Fehlerkosten (Beseitigung von Fehlern). Die Investition in Prävention ist meist günstiger als die Behebung von Fehlern im Feld (etwa 1:10 Regel).",
+      "Qualitätskosten gliedern sich in Fehlerverhütungskosten (Prävention), Prüfkosten (Kontrollen und Tests) und Fehlerkosten (Beseitigung von Fehlern). Die Investition in Prävention ist meist günstiger als die Behebung von Fehlern im Feld (Zehnerregel: je Stufe etwa zehnmal so teuer).",
       "Fehlerkosten sind in der Praxis vernachlässigbar, weil bei ausreichender Fachkompetenz der Monteure gar keine Fehler entstehen. Eine gesonderte Prüfung ist deshalb unnötig und verursacht in der Montage nur zusätzliche Kosten, die den Auftrag verteuern.",
       "Qualitätskosten bestehen im Wesentlichen aus Prüfkosten. Wer die Zahl der Prüfungen senkt, senkt damit unmittelbar die Qualitätskosten; Schulungen und die Behebung von Fehlern fallen kaum ins Gewicht.",
       "Die Investition in Fehlerverhütung ist meist unwirtschaftlich, weil Schulungen und Prüfpläne sofort Geld kosten. Es ist günstiger, aufgetretene Fehler nachträglich beim Kunden zu reparieren, weil dann nur die tatsächlich fehlerhaften Geräte Aufwand verursachen."
@@ -1069,7 +1069,7 @@
       "Nach der 10er-Regel ist Fehlerbehebung im Feld deutlich teurer als Prävention."
     ],
     "erklaerungKurz": "Qualitätskosten setzen sich aus Fehlerverhütung (Prävention), Prüfung und Fehlerbehebung zusammen. Prävention ist wirtschaftlich vorteilhaft (10er-Regel).",
-    "erklaerungLang": "Das Qualitätskostenmodell in der Industrie teilt sich auf drei Säulen auf.\n• Fehlerverhütungskosten = Aufwendungen zur Vermeidung von Fehlern, z.B. Checklisten, Schulung, standardisierte Prozesse, Aufbau einer Testumgebung.\n• Prüfkosten = Kosten für Qualitätskontrolle und Tests.\n• Fehlerkosten = Kosten für die Behebung fehlerhafter Produkte oder Dienstleistungen.\n• Die 10er-Regel besagt: Ein Euro in Prävention spart etwa 10 Euro in Fehlerbehebung.\n• Das ist die ökonomische Grundlage für Investitionen in Qualitätsmanagementsysteme.\nMerke: Im Beispiel der Vennekamp Elektromotoren GmbH ist die Checkliste eine Fehlerverhütungsmaßnahme, die langfristig Geld spart.",
+    "erklaerungLang": "Das Qualitätskostenmodell in der Industrie teilt sich auf drei Säulen auf.\n• Fehlerverhütungskosten = Aufwendungen zur Vermeidung von Fehlern, z.B. Checklisten, Schulung, standardisierte Prozesse, Aufbau einer Testumgebung.\n• Prüfkosten = Kosten für Qualitätskontrolle und Tests.\n• Fehlerkosten = Kosten für die Behebung fehlerhafter Produkte oder Dienstleistungen.\n• Die Zehnerregel besagt: Mit jeder Stufe, die ein Fehler unentdeckt bleibt, wird seine Behebung etwa zehnmal so teuer.\n• Das ist die ökonomische Grundlage für Investitionen in Qualitätsmanagementsysteme.\nMerke: Im Beispiel der Vennekamp Elektromotoren GmbH ist die Checkliste eine Fehlerverhütungsmaßnahme, die langfristig Geld spart.",
     "verweis": "Modul 05, Abschnitt 5.1 — Qualitätskosten und Kostensparen durch Prävention"
   },
   {
@@ -1124,7 +1124,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "In der Rothenburg Pflegeheim gGmbH sollen täglich neue Arbeitsplätze in Betrieb genommen werden. Wann ist Stichprobenprüfung angebracht, wann eher Vollprüfung?",
+    "frage": "In der Rothenburg Pflegeheim gGmbH sollen täglich 50 gleichartige Arbeitsplätze in Betrieb genommen werden. Außerdem wird einmalig der Arbeitsplatz der Heimleitung eingerichtet. Wann ist Stichprobenprüfung angebracht, wann eher Vollprüfung?",
     "optionen": [
       "Bei vielen, ähnlichen Einheiten wie 50 Arbeitsplätzen täglich ist Stichprobenprüfung wirtschaftlich sinnvoll. Bei kritischen, einmaligen Objekten wie dem Arbeitsplatz der Heimleitung oder bei hohem Fehlerrisiko ist Vollprüfung erforderlich. Die Ergebnisse jeder einzelnen Prüfung hält das Testprotokoll fest.",
       "Die Stichprobenprüfung ist in der Regel ausreichend und spart Kosten, weil identisch aufgebaute Geräte meist identische Ergebnisse liefern. Eine Vollprüfung ist deshalb auch bei einzelnen, besonders kritischen Arbeitsplätzen nicht nötig.",
@@ -1160,7 +1160,7 @@
     "gebiet": "A3",
     "typ": "dropdown",
     "schwierigkeit": 3,
-    "frage": "Im PDCA-Zyklus der Aschendorf Kartonagenwerk GmbH: „Die Fehlerquote bei Arbeitsplatzbau wird täglich gemessen und mit dem Ziel (2 %) verglichen“ — dies ist die Phase ___. „Die etablierte Checkliste wird um fehlende Punkte ergänzt und als neuer Standard verankert“ — dies ist die Phase ___.",
+    "frage": "Im PDCA-Zyklus der Aschendorf Kartonagenwerk GmbH: „Die Fehlerquote beim Einrichten der Arbeitsplätze wird täglich gemessen und mit dem Ziel (2 %) verglichen“ — dies ist die Phase ___. „Die etablierte Checkliste wird um fehlende Punkte ergänzt und als neuer Standard verankert“ — dies ist die Phase ___.",
     "luecken": [
       {
         "optionen": [
@@ -1759,7 +1759,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Die Hörselberger Systemhaus GmbH wirbt auf ihrer Website mit einer Zertifizierung nach ISO 9001. Das Zertifikat wurde vor vier Jahren ausgestellt; nach dem ersten Überwachungsaudit hat der Betrieb keine weiteren mehr durchführen lassen. Wie ist die Werbeaussage zu bewerten?",
+    "frage": "Die Hörselberger Systemhaus GmbH wirbt auf ihrer Website mit einer Zertifizierung nach ISO 9001. Das Zertifikat wurde vor vier Jahren ausgestellt; nach dem ersten Überwachungsaudit hat der Betrieb keine weiteren externen Audits mehr durchführen lassen. Wie ist die Werbeaussage zu bewerten?",
     "optionen": [
       "Unzulässig, weil ein Zertifikat in der Regel drei Jahre gilt und jährliche Überwachungsaudits voraussetzt. Beides ist hier nicht erfüllt, der Betrieb müsste sich neu zertifizieren lassen.",
       "Zulässig, weil das Zertifikat einmal rechtmäßig erteilt wurde. Es gilt zeitlich unbefristet, solange der Betrieb sein Qualitätsmanagementsystem nicht vollständig abschafft.",
@@ -2127,7 +2127,7 @@
     "schwierigkeit": 2,
     "frage": "Ein Techniker bemerkt beim Ausfüllen der Testprotokolle, dass er den Prüfpunkt „Standarddrucker eingerichtet“ jedes Mal von Hand ergänzen muss, weil er in der Vorlage fehlt. Wie handelt er im Sinne des KVP?",
     "optionen": [
-      "Er reicht einen Verbesserungsvorschlag ein, den Prüfpunkt fest in die Protokollvorlage aufzunehmen – so wird die Vorlage laufend verbessert.",
+      "Er schlägt vor, den Prüfpunkt fest in die Protokollvorlage aufzunehmen, damit er künftig bei jedem Arbeitsplatz schon vorgedruckt ist.",
       "Er wartet auf das nächste externe Audit, weil ausschließlich die externen Auditoren eine Änderung an der Vorlage für Testprotokolle anstoßen dürfen.",
       "Er lässt den Prüfpunkt künftig weg und hält sich im Testprotokoll genau an die Prüfpunkte, die schon bei der Planung festgelegt wurden.",
       "Er sammelt die Fälle bis zur nächsten Zertifizierung, weil Verbesserungen am QM-System grundsätzlich nur im Abstand von drei Jahren zulässig sind."
@@ -2204,7 +2204,7 @@
     "schwierigkeit": 3,
     "frage": "Ein Techniker der Steinbrenner Bestattungen e.K. richtet 12 identische Arbeitsplätze ein und möchte Kosten sparen. Er erstellt ein Testprotokoll für den ersten Arbeitsplatz, unterschreibt es und sagt, dass die anderen 11 „identisch“ sind — keine Protokolle nötig. Warum ist diese Vorgehensweise falsch?",
     "optionen": [
-      "Weil es nicht nachvollziehbar ist, wer die Einrichtung durchgeführt hat, und im Garantiefall und bei Audits jeder Arbeitsplatz separat dokumentiert sein muss. Fehlende Protokolle gefährden die Qualitätsnachweise.",
+      "Weil für die elf übrigen Arbeitsplätze nicht nachvollziehbar ist, wann was mit welchem Ergebnis geprüft worden ist. Im Garantiefall und bei einem Audit fehlt damit für jeden dieser elf Plätze der Qualitätsnachweis.",
       "Weil sich dadurch keine Kosten sparen lassen: Das Ausfüllen eines Protokolls dauert nur wenige Minuten und verursacht keinen nennenswerten Aufwand. Der Techniker hätte die elf weiteren Protokolle also ohne Mehrkosten ausfüllen können.",
       "Weil ein Testprotokoll nur gültig ist, wenn es der Kunde und nicht der Techniker unterschreibt. Die Unterschrift des Technikers reicht deshalb schon beim ersten Arbeitsplatz nicht aus, sodass auch dieses Protokoll erneut erstellt werden muss.",
       "Weil der zuerst eingerichtete Arbeitsplatz automatisch als fehlerhaft gilt, sobald die übrigen elf nicht geprüft werden. Das erste Protokoll verliert dadurch rückwirkend seine Gültigkeit und muss vollständig wiederholt werden."
@@ -2216,8 +2216,8 @@
       "Techniker dürfen Testprotokolle unterschreiben; der Fehler ist die fehlende Dokumentation der übrigen Plätze.",
       "Die Konfiguration des ersten Arbeitsplatzes ist nicht automatisch fehlerhaft."
     ],
-    "erklaerungKurz": "Jeder Arbeitsplatz benötigt ein separates Testprotokoll mit Datum, Techniker-Name, Prüfergebnis und Freigabe. Das ist der Qualitätsnachweis für Audits und Gewährleistung.",
-    "erklaerungLang": "Ein gemeinsames Protokoll für alle Arbeitsplätze genügt nicht – jeder braucht sein eigenes.\n• Testprotokolle sind keine Formalie, sondern Rückverfolgbarkeits- und Haftungsdokumente.\n• Im Reklamationsfall muss nachweisbar sein: Wer hat den Arbeitsplatz eingerichtet? Wann? Was wurde geprüft? Wurden alle Kriterien erfüllt? Wer hat freigegeben?\n• Ein gemeinsames Protokoll für 12 Arbeitsplätze erfüllt diese Anforderungen nicht.\n• Auditoren – etwa von Kunden oder Zertifizierungsstellen – erwarten einen Nachweis für JEDEN Arbeitsplatz.\n• Nur so ist bei Qualitätsproblemen klar: Arbeitsplatz 5 war nicht akzeptabel, alle anderen waren es. Ohne Protokolle kann das Unternehmen nicht belegen, welche Arbeitsplätze einwandfrei übergeben wurden.\nMerke: Jeder Arbeitsplatz bekommt sein eigenes Protokoll – gern als Vorlage, aber mit individuellen Daten.",
+    "erklaerungKurz": "Ohne vorher festgelegte Stichprobe benötigt jeder Arbeitsplatz ein eigenes Testprotokoll mit Datum, Techniker-Name, Prüfergebnis und Freigabe. Das ist der Qualitätsnachweis für Audits und Gewährleistung.",
+    "erklaerungLang": "Ein Protokoll für alle Arbeitsplätze genügt nicht – ohne festgelegte Stichprobe braucht jeder sein eigenes.\n• Testprotokolle sind keine Formalie, sondern Rückverfolgbarkeits- und Haftungsdokumente.\n• Im Reklamationsfall muss nachweisbar sein: Wer hat den Arbeitsplatz eingerichtet? Wann? Was wurde geprüft? Wurden alle Kriterien erfüllt? Wer hat freigegeben?\n• Ein gemeinsames Protokoll für 12 Arbeitsplätze erfüllt diese Anforderungen nicht.\n• Mit einer Stichprobenprüfung lässt sich das nicht begründen: Deren Umfang wird vorher festgelegt und jedes geprüfte Gerät protokolliert. „Identisch“ ist hier nur eine Behauptung.\n• Auditoren – etwa von Kunden oder Zertifizierungsstellen – erwarten dann einen Nachweis für jeden Arbeitsplatz.\n• Nur so ist bei Qualitätsproblemen klar: Arbeitsplatz 5 war nicht akzeptabel, alle anderen waren es. Ohne Protokolle kann das Unternehmen nicht belegen, welche Arbeitsplätze einwandfrei übergeben wurden.\nMerke: Jeder Arbeitsplatz bekommt sein eigenes Protokoll – gern als Vorlage, aber mit individuellen Daten.",
     "verweis": "Modul 05, Abschnitt 5.2 — Testprotokoll und Dokumentation",
     "tipp": "Stelle dir vor, an Platz 7 tritt ein Jahr später ein Fehler auf. Was kann der Betrieb dann belegen?"
   },
@@ -2253,7 +2253,7 @@
       "Falsch: Die Unabhängigkeit ist ein Merkmal des Audits selbst und lässt sich nicht per Anordnung ersetzen."
     ],
     "erklaerungKurz": "Ein Audit ist eine systematische, unabhängige Untersuchung. Im internen Audit prüfen eigene, geschulte Mitarbeiter — aber nicht den eigenen Bereich, sonst prüft man die eigene Betriebsblindheit mit.",
-    "erklaerungLang": "Die Fachkunde spricht für ihn, die Unabhängigkeit gegen ihn — und die Unabhängigkeit ist Teil der Definition.\n• Ein Audit ist eine systematische, unabhängige Untersuchung gegen einen Maßstab (Norm, Richtlinie, Vertrag), nicht nach Gefühl.\n• Im internen Audit prüfen geschulte eigene Mitarbeiter, ausdrücklich nicht im eigenen Bereich; im externen Audit prüft eine Zertifizierungsstelle, ein Kunde oder ein Lieferant.\n• Zweck des internen Audits ist, Schwachstellen selbst zu finden, bevor es jemand anderes tut. Wer die eigene Arbeit prüft, übersieht genau das, was er beim Aufbau schon übersehen hat.\n• Die Lösung im Fall: Ein geschulter Kollege aus einem anderen Bereich auditiert das Netzwerk, der Administrator steht als Auskunftgeber bereit.\nMerke: Unabhängigkeit heißt nicht fremd, sondern nicht in eigener Sache.",
+    "erklaerungLang": "Die Fachkunde spricht für ihn, die Unabhängigkeit gegen ihn — und die Unabhängigkeit ist Teil der Definition.\n• Ein Audit ist eine systematische, unabhängige Untersuchung gegen einen Maßstab (Norm, Richtlinie, Vertrag), nicht nach Gefühl.\n• Im internen Audit prüfen geschulte eigene Mitarbeiter, ausdrücklich nicht im eigenen Bereich; im externen Audit prüft eine Zertifizierungsstelle oder ein Kunde, der seinen Lieferanten prüft.\n• Zweck des internen Audits ist, Schwachstellen selbst zu finden, bevor es jemand anderes tut. Wer die eigene Arbeit prüft, übersieht genau das, was er beim Aufbau schon übersehen hat.\n• Die Lösung im Fall: Ein geschulter Kollege aus einem anderen Bereich auditiert das Netzwerk, der Administrator steht als Auskunftgeber bereit.\nMerke: Unabhängigkeit heißt nicht fremd, sondern nicht in eigener Sache.",
     "verweis": "Modul 05, Abschnitt 5.1 – Audits: internes und externes Audit, Unabhängigkeit der Prüfenden",
     "tipp": "Was soll ein Audit leisten, das der Alltag nicht leistet? Prüfe daran, wer prüfen darf."
   },
@@ -2654,8 +2654,8 @@
         "optionen": [
           "Validierung",
           "Verifizierung",
-          "Review",
-          "Audit"
+          "Kalibrierung",
+          "Zertifizierung"
         ],
         "loesung": 1
       },
@@ -2671,9 +2671,9 @@
       {
         "optionen": [
           "fehlerhaftes",
-          "unbrauchbares",
+          "preiswertes",
           "technisch korrektes",
-          "mangelhaftes"
+          "schnell geliefertes"
         ],
         "loesung": 2
       }

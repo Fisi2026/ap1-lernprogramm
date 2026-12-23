@@ -124,14 +124,14 @@
     "frage": "Nach modernen BSI-Empfehlungen: Welche Anforderung ist NICHT mehr zeitgemäß für eine sichere Passwort-Policy?",
     "optionen": [
       "Erzwungener regelmäßiger Passwortwechsel alle 90 Tage ohne Anlass",
-      "Eine Mindestlänge von 12 Zeichen verlangen, ohne feste Zeichenklassen",
+      "Für lange Passwörter ab 25 Zeichen weniger Zeichenarten verlangen",
       "Die Wiederverwendung der letzten fünf Passwörter technisch unterbinden",
       "Passwörter nur als gesalzenen Hashwert speichern, nie im Klartext"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Eine Mindestlänge von 12 Zeichen ohne erzwungene Zeichenklassen ist zeitgemäß; das BSI nennt als Untergrenze acht Zeichen bei vier Zeichenarten oder 20 bis 25 Zeichen bei zweien.",
+      "Das ist zeitgemäß: Das BSI nennt zwei Wege, mindestens 8 Zeichen mit vier Zeichenarten oder mindestens 25 Zeichen, die dafür einfacher aufgebaut sein dürfen.",
       "Wiederverwendungsprävention ist weiterhin empfohlen.",
       "Sichere Speicherung mit Hash und Salt ist nach wie vor Standard."
     ],
@@ -492,12 +492,12 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Hoch wäre für finanzielle Schäden, aber nicht existenzbedrohend.",
-      "Normal ist für unkritische Systeme wie Standard-PCs.",
-      "Alle kritischen Systeme erfordern eine Einstufung."
+      "Hoch gilt für beträchtliche Schäden, die die Existenz noch nicht bedrohen.",
+      "Normal gilt, wenn die Schäden begrenzt und überschaubar sind.",
+      "Jedes System wird eingestuft, nicht nur ein kritisches."
     ],
-    "erklaerungKurz": "Produktionssteuerungssysteme sind existenzbedrohend bei Ausfall → Kategorie „Sehr hoch“ nach BSI-Grundschutz.",
-    "erklaerungLang": "Ein Produktionssteuerungssystem fällt eindeutig in die Kategorie „Sehr hoch“.\n• Der BSI IT-Grundschutz unterscheidet drei Schutzbedarf-Kategorien (BSI = Bundesamt für Sicherheit in der Informationstechnik; IT = Informationstechnik).\n• Normal: überschaubare Schäden.\n• Hoch: beträchtliche wirtschaftliche Schäden oder Reputationsschäden.\n• Sehr hoch: existenzbedrohende, katastrophale Schäden.\n• Produktionssteuerungssysteme sind kritisch: Ein Ausfall führt zu Produktionsstillstand, wirtschaftlichen Verlusten und möglicherweise zur Insolvenz.\nMerke: Wenn ein Ausfall die Existenz bedroht, ist die Kategorie „Sehr hoch“.",
+    "erklaerungKurz": "Die Folgen des Ausfalls bedrohen hier die Existenz des Unternehmens → Kategorie „Sehr hoch“ nach BSI IT-Grundschutz.",
+    "erklaerungLang": "Weil der Ausfall die Existenz des Unternehmens bedroht, gilt die Kategorie „Sehr hoch“.\n• Der BSI IT-Grundschutz unterscheidet drei Schutzbedarf-Kategorien (BSI = Bundesamt für Sicherheit in der Informationstechnik; IT = Informationstechnik).\n• Normal: überschaubare Schäden.\n• Hoch: beträchtliche wirtschaftliche Schäden oder Reputationsschäden.\n• Sehr hoch: existenzbedrohende, katastrophale Schäden.\n• Entscheidend ist der mögliche Schaden, nicht die Art des Systems: Könnte die Fabrik den Stillstand verkraften, wäre auch „Hoch“ oder „Normal“ möglich.\nMerke: Wenn ein Ausfall die Existenz bedroht, ist die Kategorie „Sehr hoch“.",
     "verweis": "Modul 06, Abschnitt 6.2 Schutzbedarfskategorien",
     "tipp": "Achte darauf, wie schwer die Folgen für das Unternehmen insgesamt sind. Vergleiche das mit den Grenzen zwischen den Kategorien."
   },
@@ -679,15 +679,15 @@
       ],
       [
         "Löschung (Recht auf Vergessenwerden)",
-        "Daten müssen gelöscht werden, wenn Grund entfällt"
+        "Daten sind zu entfernen, wenn der Zweck der Speicherung entfällt"
       ],
       [
         "Datenübertragbarkeit",
-        "Daten in strukturierter Form exportieren und an andere Stelle übertragen"
+        "Eigene Daten in gängigem Dateiformat erhalten, um den Anbieter zu wechseln"
       ],
       [
         "Widerspruch",
-        "Gegen bestimmte Verarbeitungen Widerspruch einlegen (z. B. Direktwerbung)"
+        "Sich gegen eine bestimmte Verarbeitung wehren, z. B. gegen Direktwerbung"
       ]
     ],
     "extra": [
@@ -726,20 +726,20 @@
       ],
       [
         "Hybrid-Verschlüsselung",
-        "Kombiniert symmetrisch + asymmetrisch, z. B. TLS"
+        "Langsames Verfahren für den Schlüsselaustausch, schnelles für die Daten, z. B. TLS"
       ],
       [
         "Hashfunktion",
-        "Einwegfunktion, erstellt Prüfsumme, z. B. SHA-256, nicht umkehrbar"
+        "Prüfsumme fester Länge, nicht umkehrbar, z. B. SHA-256"
       ]
     ],
     "extra": [
       "Kodierung ohne Schlüssel, wandelt Daten nur um, z. B. Base64"
     ],
-    "erklaerungKurz": "Verschlüsselungsverfahren haben unterschiedliche Merkmals- und Einsatzgebiete: symmetrisch schnell, asymmetrisch sicher für Austausch, hybrid kombiniert, Hash prüft Integrität.",
-    "erklaerungLang": "Die Verschlüsselungstechniken unterscheiden sich in Geschwindigkeit, Schlüsselzahl und Zweck.\n• Symmetrische Verschlüsselung (AES) ist schnell und sicher für große Datenmengen, erfordert aber einen Schlüsselaustausch (AES = Advanced Encryption Standard).\n• Asymmetrische Verschlüsselung (RSA) nutzt öffentliche und private Schlüssel, ist aber rechenintensiv (RSA = Rivest-Shamir-Adleman).\n• Hybrid-Verfahren (TLS) sind praktisch: asymmetrisch für den sicheren Schlüsselaustausch, symmetrisch für die Datenverschlüsselung (TLS = Transport Layer Security).\n• Hashfunktionen (SHA-256) sind keine Verschlüsselung, sondern Prüfsummen für Integrität – sie sind nicht umkehrbar (SHA = Secure Hash Algorithm).\nMerke: Hash ist keine Verschlüsselung – ein Hash lässt sich nicht zurückrechnen.",
+    "erklaerungKurz": "Die Verfahren haben unterschiedliche Merkmale und Einsatzgebiete: symmetrisch schnell, asymmetrisch sicher für Austausch, hybrid kombiniert, Hash prüft Integrität.",
+    "erklaerungLang": "Die Verfahren unterscheiden sich in Geschwindigkeit, Schlüsselzahl und Zweck.\n• Symmetrische Verschlüsselung (AES) ist schnell und sicher für große Datenmengen, erfordert aber einen Schlüsselaustausch (AES = Advanced Encryption Standard).\n• Asymmetrische Verschlüsselung (RSA) nutzt öffentliche und private Schlüssel, ist aber rechenintensiv (RSA = Rivest-Shamir-Adleman).\n• Hybrid-Verfahren (TLS) sind praktisch: asymmetrisch für den sicheren Schlüsselaustausch, symmetrisch für die Datenverschlüsselung (TLS = Transport Layer Security).\n• Hashfunktionen (SHA-256) sind keine Verschlüsselung, sondern Prüfsummen für Integrität – sie sind nicht umkehrbar (SHA = Secure Hash Algorithm).\nMerke: Hash ist keine Verschlüsselung – ein Hash lässt sich nicht zurückrechnen.",
     "verweis": "Modul 06, Abschnitt 6.4 Verschlüsselungstechniken",
-    "frage": "Ordnen Sie die Verschlüsselungsarten ihrem Merkmal zu."
+    "frage": "Ordnen Sie die kryptografischen Verfahren ihrem Merkmal zu."
   },
   {
     "id": "M06-015",
@@ -1935,7 +1935,7 @@
     "schwierigkeit": 3,
     "frage": "Der Geschäftsführer der Wölfle Druck GmbH meint: „Unser Server hat RAID 5, da brauchen wir kein Backup.“ Welcher Einwand trifft zu?",
     "optionen": [
-      "Versehentlich gelöschte oder verschlüsselte Daten überträgt das RAID sofort auf alle Platten",
+      "Versehentliches Löschen oder Verschlüsseln durch Schadsoftware wirkt sofort im ganzen Verbund",
       "RAID 5 schützt nur vor Stromausfällen, nicht vor dem Ausfall einer einzelnen Platte",
       "RAID 5 sichert die Daten nur einmal täglich, ein Backup dagegen ständig und automatisch",
       "Ein Backup ist nur dann nötig, wenn der Server mit RAID 0 statt RAID 5 betrieben wird"
@@ -1947,8 +1947,8 @@
       "RAID arbeitet in Echtzeit und hat keine Sicherungszeitpunkte; ein Backup hält dagegen ältere Stände fest.",
       "Auch mit RAID 5 ist ein Backup Pflicht – Redundanz ist keine Datensicherung."
     ],
-    "erklaerungKurz": "RAID schützt vor dem Ausfall von Hardware, nicht vor Datenverlust durch Löschen, Ransomware, Brand oder Diebstahl – diese Fehler landen sofort auf allen Platten. Nur ein Backup hält ältere Stände getrennt vor.",
-    "erklaerungLang": "Redundanz und Datensicherung lösen verschiedene Probleme.\n• RAID: hält den Betrieb aufrecht, wenn eine Platte ausfällt (Verfügbarkeit).\n• Löschen, Überschreiben oder Verschlüsseln durch Schadsoftware wird sofort auf alle Platten geschrieben.\n• Brand, Diebstahl oder Überspannung treffen alle Platten im selben Gehäuse.\n• Ein Backup speichert ältere Stände getrennt – idealerweise nach der 3-2-1-Regel.\nMerke: RAID ersetzt kein Backup.",
+    "erklaerungKurz": "RAID schützt vor dem Ausfall von Hardware, nicht vor Datenverlust durch Löschen, Ransomware, Brand oder Diebstahl – solche Schäden treffen den ganzen Verbund. Nur ein Backup hält ältere Stände getrennt vor.",
+    "erklaerungLang": "Redundanz und Datensicherung lösen verschiedene Probleme.\n• RAID: hält den Betrieb aufrecht, wenn eine Platte ausfällt (Verfügbarkeit).\n• Löschen, Überschreiben oder Verschlüsseln durch Schadsoftware wirkt sofort im ganzen Verbund.\n• Brand, Diebstahl oder Überspannung treffen alle Platten im selben Gehäuse.\n• Ein Backup speichert ältere Stände getrennt – idealerweise nach der 3-2-1-Regel.\nMerke: RAID ersetzt kein Backup.",
     "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
     "tipp": "Überlege, auf welche Arten Daten verloren gehen können und gegen welche davon ein RAID gebaut ist."
   },
