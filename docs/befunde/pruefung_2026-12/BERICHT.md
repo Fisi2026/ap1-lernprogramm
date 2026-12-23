@@ -1,6 +1,6 @@
 # Zwischenbericht der großen Prüfung (Stand nach KE1, 23.12.2026)
 
-394 von 420 Paketen fertig. Offen sind die Endprüfung und danach der Werkzeugtest. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. Der volle Prüflauf (`check.sh`) ist grün, `v2/` neu gebaut (`funde/KE1.md`).
+394 von 418 Paketen fertig. Offen sind die Endprüfung und danach der Werkzeugtest. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. Der volle Prüflauf (`check.sh`) ist grün, `v2/` neu gebaut (`funde/KE1.md`).
 
 | Thema | Geprüft | Geändert |
 |---|---|---|
