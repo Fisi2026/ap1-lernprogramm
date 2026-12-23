@@ -2426,7 +2426,20 @@
           "ping ::1",
           "ping -4 127.0.0.1",
           "Test-Connection 127.0.0.1",
-          "Test-Connection localhost"
+          "Test-Connection localhost",
+          "ping -t 127.0.0.1",
+          "ping -4 localhost",
+          "ping -6 localhost",
+          "ping -6 ::1",
+          "Test-Connection ::1",
+          "Test-Connection -ComputerName 127.0.0.1",
+          "Test-Connection -ComputerName localhost",
+          "Test-NetConnection 127.0.0.1",
+          "Test-NetConnection localhost",
+          "Test-NetConnection -ComputerName 127.0.0.1",
+          "Test-NetConnection -ComputerName localhost",
+          "tnc 127.0.0.1",
+          "tnc localhost"
         ]
       },
       {
@@ -2435,7 +2448,12 @@
           "ping 192.168.10.1",
           "ping -t 192.168.10.1",
           "ping -4 192.168.10.1",
-          "Test-Connection 192.168.10.1"
+          "Test-Connection 192.168.10.1",
+          "Test-Connection -ComputerName 192.168.10.1",
+          "Test-Connection -TargetName 192.168.10.1",
+          "Test-NetConnection 192.168.10.1",
+          "Test-NetConnection -ComputerName 192.168.10.1",
+          "tnc 192.168.10.1"
         ]
       },
       {
@@ -2443,7 +2461,13 @@
         "akzeptiert": [
           "nslookup www.example.com",
           "ping www.example.com",
-          "Resolve-DnsName www.example.com"
+          "Resolve-DnsName www.example.com",
+          "Resolve-DnsName -Name www.example.com",
+          "Resolve-DnsName www.example.com -Type A",
+          "Resolve-DnsName -Name www.example.com -Type A",
+          "nslookup www.example.com.",
+          "nslookup -type=A www.example.com",
+          "ping -4 www.example.com"
         ]
       },
       {
@@ -2452,7 +2476,16 @@
           "tracert 8.8.8.8",
           "tracert -d 8.8.8.8",
           "pathping 8.8.8.8",
-          "Test-NetConnection 8.8.8.8 -TraceRoute"
+          "Test-NetConnection 8.8.8.8 -TraceRoute",
+          "Test-NetConnection -ComputerName 8.8.8.8 -TraceRoute",
+          "tnc 8.8.8.8 -TraceRoute",
+          "tnc -ComputerName 8.8.8.8 -TraceRoute",
+          "Test-Connection 8.8.8.8 -Traceroute",
+          "Test-Connection -TargetName 8.8.8.8 -Traceroute",
+          "tracert -4 8.8.8.8",
+          "tracert -h 30 8.8.8.8",
+          "tracert -d -h 30 8.8.8.8",
+          "pathping -n 8.8.8.8"
         ]
       }
     ],
