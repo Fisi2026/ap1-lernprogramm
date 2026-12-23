@@ -14121,6 +14121,7 @@
         "id": "kwh",
         "name": "Jahresverbrauch in kWh",
         "wert": 496.8,
+        "toleranz": 0.005,
         "punkte": 2
       }
     ],
@@ -14170,6 +14171,7 @@
         "id": "nutz",
         "name": "Nutzbar abgegebene Energie in kWh",
         "wert": 788.4,
+        "toleranz": 0.005,
         "punkte": 1,
         "folge": "netz*0.9"
       }
@@ -14178,6 +14180,7 @@
       "id": "e",
       "name": "Verlustenergie in kWh",
       "wert": 87.6,
+      "toleranz": 0.005,
       "punkte": 1,
       "folge": "netz-nutz"
     },
@@ -14215,6 +14218,7 @@
         "id": "jahre",
         "name": "Amortisationszeit in Jahren",
         "wert": 3.5,
+        "toleranz": 0.005,
         "punkte": 2
       }
     ],
@@ -14264,6 +14268,7 @@
         "id": "jahre",
         "name": "Amortisationszeit in Jahren",
         "wert": 2.8,
+        "toleranz": 0.005,
         "punkte": 1,
         "folge": "42000/rueck"
       }
@@ -14272,6 +14277,7 @@
       "id": "e",
       "name": "Amortisationszeit in Monaten",
       "wert": 33.6,
+      "toleranz": 0.005,
       "punkte": 1,
       "folge": "jahre*12"
     },
@@ -14557,12 +14563,14 @@
         "id": "kwh",
         "name": "Jahresverbrauch in kWh",
         "wert": 372.6,
+        "toleranz": 0.005,
         "punkte": 1
       },
       {
         "id": "kwh4",
         "name": "Verbrauch über 4 Jahre in kWh",
         "wert": 1490.4,
+        "toleranz": 0.005,
         "punkte": 1,
         "folge": "kwh*4"
       }

@@ -1,0 +1,1325 @@
+{
+ "M02-998": {
+  "blind": "Preis nach Rabatt 1.800,00 €, Überweisungsbetrag nach 2 % Skonto 1.764,00 €.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "2000 - 10% = 1800",
+      "1800 - 2% = 1764"
+     ],
+     "ergebnis": "1764 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Rabatt: 2000*10/100 = 200, bleibt 1.800",
+      "Skonto: 1800*2/100 = 36",
+      "1800-36 = 1.764"
+     ],
+     "ergebnis": "1.764"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "1% sind 20 Euro, also 90% = 1800 Euro (Rabattpreis)",
+      "zu überweisen: 2000 x 0,9 x 0,98 = 1764 Euro"
+     ],
+     "ergebnis": "1764 Euro"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "10% + 2% = 12%",
+      "2000 * 0,88 = 1760",
+      "Rabattpreis 1800"
+     ],
+     "ergebnis": "1760 €"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "2000 * 0,9 = 1800",
+      "1800 - 2000*0,02 = 1760"
+     ],
+     "ergebnis": "1760"
+    },
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Die falschen Antworten bekommen nur Punkte für richtige Zwischenschritte oder Folgefehler; das Endergebnis zählt nicht."
+ },
+ "M03-009": {
+  "blind": "Kauf je WS 2.300 €, gesamt 23.000 €; Leasing je WS 2.400 €, gesamt 24.000 €; Leasing 1.000 € teurer.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Kauf/WS: 1500+4*200=2300",
+      "x10 = 23000",
+      "Leasing/WS: 50*12*4=2400",
+      "x10 = 24000",
+      "24000-23000=1000"
+     ],
+     "ergebnis": "1000 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Anschaffung 10*1500 = 15.000, Betrieb 10*200*4 = 8.000 -> Kauf 23.000 (pro Gerät 2.300)",
+      "Leasing alle: 10 · 50 € · 48 Monate = 24.000 (pro Gerät 2.400)",
+      "Differenz 1.000"
+     ],
+     "ergebnis": "1.000 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Leasing zuerst: 600 im Jahr, in 4 Jahren 2400, mal zehn 24 Tsd.",
+      "Kaufen: 800 Betrieb + 1500 = 2300, mal zehn 23 Tsd.",
+      "Unterschied je PC 100, mal 10 = 1000"
+     ],
+     "ergebnis": "1000€"
+    },
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "Kauf: 1500+200=1700, gesamt 17000",
+      "Leasing: 50*48=2400, gesamt 24000",
+      "24000-17000=7000"
+     ],
+     "ergebnis": "7000 €"
+    },
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "Kauf 2300 / 23000",
+      "Leasing 2400 / 24000",
+      "2400-2300=100"
+     ],
+     "ergebnis": "100 €"
+    },
+    "punkte": 0.8
+   }
+  ],
+  "grund": "Die falschen Antworten bekommen nur Punkte für richtige Zwischenschritte oder Folgefehler; das Endergebnis zählt nicht. „24 Tsd.“ liest der Bewerter nicht als 24.000 (fuer_c.md)."
+ },
+ "M03-120": {
+  "blind": "Restwert 360 €; Kauf je WS 2.690 € (1.800 + 1.250 − 360); Leasing je WS 2.400 €; Ersparnis für 15 WS 4.350 €.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "RW = 1800*0,2 = 360",
+      "Kauf = 1800 + 5*250 - 360 = 2690",
+      "Leasing = 40*60 = 2400",
+      "(2690-2400)*15 = 4350"
+     ],
+     "ergebnis": "4350 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "20 % von 1.800 € sind 360 € Restwert",
+      "Wertverlust 1.440 € + Betrieb 1.250 € = 2.690 € Kauf",
+      "Leasing 480 € pro Jahr * 5 = 2.400 €",
+      "alle 15: Kauf 40.350, Leasing 36.000, gespart 4.350"
+     ],
+     "ergebnis": "4.350 Euro"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "pro Monat 40, 5 Jahre = 60 Monate -> 2400",
+      "Betrieb 250x5=1250, plus Anschaffung 3050, abzgl. Rest (1800:5=360) = 2690",
+      "Ersparnis je Platz 290, x15 = 4350"
+     ],
+     "ergebnis": "4350"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "Restwert 360",
+      "Kauf 1800+1250=3050",
+      "Leasing 2400",
+      "(3050-2400)*15=9750"
+     ],
+     "ergebnis": "9750 €"
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "Restwert 1800*0,2=360",
+      "Kauf 1800+250-360=1690",
+      "Leasing 40*12=480",
+      "(1690-480)*15=18150"
+     ],
+     "ergebnis": "18150 €"
+    },
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Die falschen Antworten bekommen nur Punkte für richtige Zwischenschritte oder Folgefehler; das Endergebnis zählt nicht."
+ },
+ "M03-226": {
+  "blind": "Zinsen 1.500 €, Restwert 2.500 €, Kauf auf Kredit 14.500 €, Leasing 15.120 €, Leasing 620 € teurer.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Zinsen: 12500*0,04*3 = 1500",
+      "Restwert: 12500*0,2 = 2500",
+      "Kauf: 12500+1500+3000-2500 = 14500",
+      "Leasing: 420*36 = 15120",
+      "15120-14500 = 620"
+     ],
+     "ergebnis": "620 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "pro Jahr 500 € Zins -> 3 J. 1.500 €",
+      "ein Fünftel vom Preis = 2.500 € Restwert, Wertverlust 10.000",
+      "Kredit-Kauf: 10.000 + 1.500 + 3 x 1.000 = 14.500",
+      "Leasing: 5.040 im Jahr, mal 3 = 15.120"
+     ],
+     "ergebnis": "620"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Leasing 36 Raten à 420 = 15.120 EUR",
+      "Zinsen 4% v. 12500 = 500, *3 = 1500",
+      "Ausgaben Kauf 17000 (12500 Rückzahlung + 1500 + 3000), minus Verkaufserlös 2500 = 14500"
+     ],
+     "ergebnis": "620 EUR"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "Zins 1500, Restwert 2500",
+      "Kauf 12500+1500+3000=17000",
+      "Leasing 15120"
+     ],
+     "ergebnis": "-1880 €"
+    },
+    "punkte": 0.8
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "Zinsen 12500*0,04=500",
+      "Restwert 2500",
+      "Kauf 12500+500+3000-2500=13500",
+      "Leasing 420*36=15120"
+     ],
+     "ergebnis": "1620 €"
+    },
+    "punkte": 0.8
+   }
+  ],
+  "grund": "Die falschen Antworten bekommen nur Punkte für richtige Zwischenschritte oder Folgefehler; das Endergebnis zählt nicht."
+ },
+ "M03-317": {
+  "blind": "Vorleistungen 15.000 €, Wertschöpfung 7.000 €.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "12000 + 3000 = 15000",
+      "22000 - 15000 = 7000"
+     ],
+     "ergebnis": "7000 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Wertschöpfung = Umsatz - Vorleistungen = 22.000 - 12.000 - 3.000 = 7.000",
+      "Vorleistungen sind HW+SW, also 15.000"
+     ],
+     "ergebnis": "7.000"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Eingekauft wird für 12k Hardware u. 3k Lizenzen = 15k (das ist die Vorleistung)",
+      "Mehrwert: 22k - 15k = 7k"
+     ],
+     "ergebnis": "7 T€"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "Vorleistung nur Hardware: 12000",
+      "22000-12000 = 10000"
+     ],
+     "ergebnis": "10000 €"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "12000+3000=15000",
+      "22000+15000=37000"
+     ],
+     "ergebnis": "37000 €"
+    },
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Die falschen Antworten bekommen nur Punkte für richtige Zwischenschritte oder Folgefehler; das Endergebnis zählt nicht. „15k“ und „7 T€“ liest der Bewerter nicht (fuer_c.md)."
+ },
+ "M03-778": {
+  "blind": "Gesamtleistung 1.560 W, Mindestleistung der USV mit 25 % Reserve 1.950 W.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "450+550+2*80+4*40+60+180 = 1560 W",
+      "1560*1,25 = 1950 W"
+     ],
+     "ergebnis": "1950 W"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Server zusammen 1000, Switches 160+160=320, FW+NAS 240",
+      "Summe 1.560",
+      "25% davon = 390, 1.560+390 = 1.950"
+     ],
+     "ergebnis": "1.950 Watt"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "P ges = 0,45kW + 0,55kW + 0,16kW + 0,16kW + 0,06kW + 0,18kW = 1,56 kW",
+      "mit Reserve: 1,56 kW x 125 % = 1,95 kW"
+     ],
+     "ergebnis": "1950"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "1560 W gesamt",
+      "1560 / 0,75 = 2080"
+     ],
+     "ergebnis": "2080 W"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "450+550+80+40+60+180=1360",
+      "1360*1,25=1700"
+     ],
+     "ergebnis": "1700 W"
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Die falschen Antworten bekommen nur Punkte für richtige Zwischenschritte oder Folgefehler; das Endergebnis zählt nicht. „1,56 kW“ in einer Rechenzeile rechnet der Bewerter nicht in W um; er bietet den Schritt zum Selbstbestätigen an (fuer_c.md)."
+ },
+ "M03-783": {
+  "blind": "Leistungsaufnahme 1.200 W, mit 25 % Reserve 1.500 W, Scheinleistung 1.875 VA.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "2*350+2*75+4*30+50+180 = 1200 W",
+      "1200*1,25 = 1500 W",
+      "1500/0,8 = 1875 VA"
+     ],
+     "ergebnis": "1875 VA"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Server 700, Core 150, Access 120, FW 50, NAS 180 => 1.200",
+      "Reserve 300 obendrauf = 1.500",
+      "S = P / cos phi = 1.500 W / 0,8 = 1.875 VA"
+     ],
+     "ergebnis": "1.875"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "alles addiert: 1,2 kW",
+      "x 5/4 = 1,5 kW",
+      "80% entsprechen 1500, 100% sind 1875"
+     ],
+     "ergebnis": "1,875 kVA"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "1200 W",
+      "1500 W",
+      "1500*0,8 = 1200 VA"
+     ],
+     "ergebnis": "1200 VA"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "350+75+30+50+180=685",
+      "685*1,25=856,25",
+      "856,25/0,8=1070,31"
+     ],
+     "ergebnis": "1070 VA"
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Die falschen Antworten bekommen nur Punkte für richtige Zwischenschritte oder Folgefehler; das Endergebnis zählt nicht. „1,2 kW“ in der Zeile und „1,875 kVA“ im Ergebnis werden nicht umgerechnet (fuer_c.md)."
+ },
+ "M03-911": {
+  "blind": "Datenmenge 48.000 Mbit, Übertragungsdauer 192 s.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "6 GB = 6000 MB, *8 = 48000 Mbit",
+      "48000/250 = 192 s"
+     ],
+     "ergebnis": "192 s"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "6 * 10^9 Byte * 8 = 48 * 10^9 bit = 48.000 Mbit",
+      "t = 48.000 Mbit : 250 Mbit/s = 192 Sekunden"
+     ],
+     "ergebnis": "192"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "250 Mbit/s sind 31,25 MB/s",
+      "6000 MB / 31,25 = 192",
+      "in Mbit: 6*8*1000 = 48000"
+     ],
+     "ergebnis": "192 Sekunden"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "6*1024*8 = 49152 Mbit",
+      "49152/250 = 196,6"
+     ],
+     "ergebnis": "196,6 s"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "6 GB = 6000 Mbit",
+      "6000/250 = 24"
+     ],
+     "ergebnis": "24 s"
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Die falschen Antworten bekommen nur Punkte für richtige Zwischenschritte oder Folgefehler; das Endergebnis zählt nicht."
+ },
+ "M03-912": {
+  "blind": "Jahresverbrauch 496,8 kWh, Energiekosten 173,88 €.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "6*40W = 240 W",
+      "240*9*230 = 496800 Wh = 496,8 kWh",
+      "496,8*0,35 = 173,88 €"
+     ],
+     "ergebnis": "173,88 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "ein Monitor: 0,04 kW x 9 h x 230 = 82,8 kWh",
+      "mal 6 Stück = 496,8 kWh",
+      "Kosten 496,8 * 35 ct = 17388 ct"
+     ],
+     "ergebnis": "173,88 Euro"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Betriebsstunden 9*230=2070 h",
+      "0,24 kW * 2070 h = 496,8",
+      "Geld: 0,35 €/kWh · 496,8 kWh ≈ 173,9 €"
+     ],
+     "ergebnis": "173,88"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "40*9*230 = 82,8 kWh",
+      "82,8*0,35 = 28,98"
+     ],
+     "ergebnis": "28,98 €"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "6*40*9*365/1000 = 788,4 kWh",
+      "788,4*0,35=275,94"
+     ],
+     "ergebnis": "275,94 €"
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Die falschen Antworten bekommen nur Punkte für richtige Zwischenschritte oder Folgefehler; das Endergebnis zählt nicht."
+ },
+ "M03-913": {
+  "blind": "Verbrauch aus dem Netz 876 kWh, nutzbar 788,4 kWh, Verlust 87,6 kWh.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "120 W * 20 h * 365 = 876000 Wh = 876 kWh",
+      "876*0,9 = 788,4 kWh",
+      "876-788,4 = 87,6 kWh"
+     ],
+     "ergebnis": "87,6 kWh"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Stunden im Jahr: 20x365 = 7300",
+      "Netz: 0,12 kW x 7300 h = 876",
+      "Verlust 10 % = 87,6",
+      "nutzbar = 876 - 87,6 = 788,4"
+     ],
+     "ergebnis": "87,6"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "abgegeben werden 120*0,9 = 108 W, verheizt 12 W",
+      "108*7300/1000 = 788,4",
+      "12*7300/1000 = 87,6",
+      "zusammen 876 aus der Steckdose"
+     ],
+     "ergebnis": "87,6kWh"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "Netz = 120/0,9 = 133,33 W -> 973,33 kWh",
+      "nutz 876",
+      "Verlust 97,33"
+     ],
+     "ergebnis": "97,33 kWh"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "120*20*365 = 876000",
+      "*0,9 = 788400",
+      "Verlust 87600"
+     ],
+     "ergebnis": "87600 kWh"
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Die falschen Antworten bekommen nur Punkte für richtige Zwischenschritte oder Folgefehler; das Endergebnis zählt nicht."
+ },
+ "M03-914": {
+  "blind": "Amortisationszeit 35.000/10.000 = 3,5 Jahre = 42 Monate.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "35000 / 10000 = 3,5 J -> mal 12 sind 42 Mon."
+     ],
+     "ergebnis": "42 Monate"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "pro Monat spart man 10.000 : 12 = 833,33 €",
+      "35.000 : 833,33 = 42,0 Monate",
+      "42 / 12 = 3,5 Jahre"
+     ],
+     "ergebnis": "42"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "10000€ = 1 Jahr",
+      "30000€ = 3 Jahre, Rest 5000€ = ein halbes Jahr",
+      "also dreieinhalb Jahre, das sind 3*12+6 = 42 Monate"
+     ],
+     "ergebnis": "42 Monate"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "35.000/10.000 = 3,5 Jahre",
+      "3,5 Jahre = 3 Jahre 5 Monate = 41 Monate"
+     ],
+     "ergebnis": "41 Monate"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "10000/35000 = 0,2857 Jahre",
+      "0,2857*12 = 3,43 Monate"
+     ],
+     "ergebnis": "3,43 Monate"
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Die falschen Antworten bekommen nur Punkte für richtige Zwischenschritte oder Folgefehler; das Endergebnis zählt nicht. „dreieinhalb Jahre“ in Worten nennt 3,5 nicht als Zahl; Grenze der Zeilenerkennung."
+ },
+ "M03-915": {
+  "blind": "Rückfluss 19.500 - 4.500 = 15.000 € pro Jahr; Amortisation 42.000/15.000 = 2,8 Jahre = 33,6 Monate.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "42000/(19500-4500)=42000/15000=2,8 Jahre; x12 = 33,6 Monate (Rückfluss 15000€)"
+     ],
+     "ergebnis": "33,6 Monate"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "netto bleiben 19,5T - 4,5T = 15T € jährlich",
+      "macht 1250 € im Monat",
+      "42000 : 1250 = 33,6 Monate",
+      "33,6 : 12 = 2,8 J."
+     ],
+     "ergebnis": "33,6"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Rückfluss: 19.500 € − 4.500 € = 15.000 €",
+      "nach 2 Jahren sind 30.000 drin, fehlen 12.000, 12000/15000 = 0,8",
+      "Amortisation = 2,8 Jahre = 33,6 Mon. (liegt unter den 5 Jahren, lohnt sich)"
+     ],
+     "ergebnis": "33,6 Monate"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "42000 / 19500 = 2,15 Jahre",
+      "2,15 * 12 = 25,8 Monate",
+      "Rückfluss 19500 €"
+     ],
+     "ergebnis": "25,8 Monate"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "19500-4500 = 15000 €",
+      "42000/15000 = 2,8 Jahre",
+      "2,8 Jahre = 2 Jahre 8 Monate = 32 Monate"
+     ],
+     "ergebnis": "32 Monate"
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Die falschen Antworten bekommen nur Punkte für richtige Zwischenschritte oder Folgefehler; das Endergebnis zählt nicht. „15T €“ liest der Bewerter nicht als 15.000 (fuer_c.md)."
+ },
+ "M03-916": {
+  "blind": "Kauf 11.500 €, L1 11.880 €, L2 13.200 €; Unterschied teuerste (L2) zu günstigster (Kauf) 1.700 €.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Kauf: 9000 + 3*1500 - 2000 = 11500",
+      "L1: 36*290 + 3*480 = 11880",
+      "L2: 36*250 + 3*1400 = 13200",
+      "13200 - 11500 = 1700"
+     ],
+     "ergebnis": "1.700 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "L1 pro Jahr 12x290+480=3960, mal 3 = 11.880 EUR",
+      "L2 pro Jahr 12x250+1400=4400, mal 3 = 13.200 EUR",
+      "Kauf netto Anschaffung 7000 (9000 minus Restwert) plus 4500 Betrieb = 11.500 EUR",
+      "Differenz L2 zu Kauf: 1700 Euro"
+     ],
+     "ergebnis": "1700 Euro"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Monatswerte: L1 290+40=330 -> x36 = 11880",
+      "L2 250+116,666667 = 366,666667 -> x36 = 13200",
+      "Kauf 9.000+4.500=13.500; 13.500-2.000=11.500",
+      "teuerste L2, billigste Kauf, Unterschied 1.700"
+     ],
+     "ergebnis": "1.700"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "Kauf: 9000+4500 = 13500",
+      "L1: 10440+1440 = 11880",
+      "L2: 9000+4200 = 13200",
+      "13500-11880 = 1620"
+     ],
+     "ergebnis": "1.620 €"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "Kauf 9000+1500-2000 = 8500",
+      "L1 290*36+480 = 10920",
+      "L2 250*36+1400 = 10400",
+      "10920-8500 = 2420"
+     ],
+     "ergebnis": "2420 €"
+    },
+    "punkte": 0.25
+   }
+  ],
+  "grund": "Die falschen Antworten bekommen nur Punkte für richtige Zwischenschritte oder Folgefehler; das Endergebnis zählt nicht."
+ },
+ "M03-917": {
+  "blind": "Eingangsleistung A 750 W, B 652,17 W; Ersparnis 97,83 W = 856,99 kWh = 299,95 € pro Jahr; Amortisation 180/299,95*12 = 7,2 Monate.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "P_A = 600/0,8 = 750 W",
+      "P_B = 600/0,92 = 652,17 W",
+      "Δ = 97,83 W = 0,09783 kW",
+      "0,09783*8760 = 856,99 kWh, *0,35 = 299,95 €",
+      "180/299,95 = 0,60 J -> 180/(299,95/12) = 7,2 Mon."
+     ],
+     "ergebnis": "7,2 Monate"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "A zieht 600:80x100=750 W, B 600:92x100=652,17 W",
+      "Kosten A: 0,75 kW x 8760 h x 0,35 = 2299,50 €",
+      "Kosten B: 0,65217 x 8760 x 0,35 = 1999,55 €",
+      "gespart 299,95 € im Jahr, im Monat 25,00 €",
+      "180 / 25 = 7,2"
+     ],
+     "ergebnis": "7,2"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "(750W - 652,17W) * 8760h / 1000 * 0,35€ = 299,95€ Ersparnis/a (750 = Netzteil A, 652,17 = Netzteil B)",
+      "180*12/299,95 = 7,2013... also nach ca. 7,2 Monaten drin"
+     ],
+     "ergebnis": "ca. 7,2 Monate"
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "A: 600*1,2 = 720 W",
+      "B: 600*1,08 = 648 W",
+      "72 W*8760 = 630,72 kWh = 220,75 €",
+      "180/220,75*12 = 9,8"
+     ],
+     "ergebnis": "9,8 Monate"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "750 W und 652,17 W",
+      "97,83*8760/1000 = 856,99 kWh",
+      "856,99*0,35 = 299,95 €",
+      "180/299,95 = 0,6 Monate"
+     ],
+     "ergebnis": "0,6 Monate"
+    },
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Die falschen Antworten bekommen nur Punkte für richtige Zwischenschritte oder Folgefehler; das Endergebnis zählt nicht."
+ },
+ "M03-918": {
+  "blind": "Ein Foto 5.000*4.000*24 Bit = 60 MB; 200 Fotos = 12 GB.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "5000*4000*3 Byte = 60.000.000 B = 60 MB",
+      "200*60 MB = 12000 MB = 12 GB"
+     ],
+     "ergebnis": "12 GB"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "20 Megapixel x 24 bit = 480 Mbit pro Bild",
+      "480/8 = 60 MByte",
+      "alle: 480 x 200 = 96000 Mbit = 96 Gbit, durch 8 = 12 GByte"
+     ],
+     "ergebnis": "12"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "(5000·4000·24·200)/(8·10^9) = 12 Gigabyte",
+      "ein einzelnes Foto davon: 12 GB/200 = 0,06 GB = 60 MB"
+     ],
+     "ergebnis": "12 GB (je Foto 60 MB)"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "5000*4000*24 = 480000000 Bit",
+      "/8 = 60000000 Byte /1024/1024 = 57,22 MB",
+      "*200 = 11444 MB /1024 = 11,18 GB"
+     ],
+     "ergebnis": "11,18 GB"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "5000x4000x24 = 480 MB pro Foto",
+      "x200 = 96 GB"
+     ],
+     "ergebnis": "96 GB"
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Die falschen Antworten bekommen nur Punkte für richtige Zwischenschritte oder Folgefehler; das Endergebnis zählt nicht."
+ },
+ "M03-919": {
+  "blind": "3 GB = 24.000 Mbit; 24.000/120 = 200 Mbit/s.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "3 GB * 8 = 24 Gbit = 24000 Mbit",
+      "24000 / 120 s = 200 Mbit/s"
+     ],
+     "ergebnis": "200 Mbit/s"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "3000 MB in 120 s sind 25 MB/s",
+      "x8 = 200 Mbit/s",
+      "Menge: 3000x8 = 24.000 Mbit"
+     ],
+     "ergebnis": "200"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "120s -> 24.000Mbit",
+      "1s -> 200Mbit (Dreisatz)",
+      "24.000 kommt aus 3*1000*8"
+     ],
+     "ergebnis": "200 MBit pro Sekunde"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "3*1024*8 = 24576 Mbit",
+      "24576/120 = 204,8 Mbit/s"
+     ],
+     "ergebnis": "204,8 Mbit/s"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "3 GB = 3000 MB = 3000 Mbit",
+      "3000/120 = 25 Mbit/s"
+     ],
+     "ergebnis": "25 Mbit/s"
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Die falschen Antworten bekommen nur Punkte für richtige Zwischenschritte oder Folgefehler; das Endergebnis zählt nicht. „MBit pro Sekunde“ gilt nicht als Mbit/s (fuer_c.md)."
+ },
+ "M03-920": {
+  "blind": "Gesamtbedarf 180+270+80 = 530 W; mit 30 % Reserve 689 W.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "180+270+80=530 W",
+      "530*1,3=689 W"
+     ],
+     "ergebnis": "689 W"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Summe CPU+GPU+Rest: 530 Watt",
+      "10% sind 53, 30% also 159",
+      "530 + 159 = 689 Watt Minimum"
+     ],
+     "ergebnis": "689 Watt"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "P = 1,3 x (270 + 180 + 80) = 1,3 x 530 = 689",
+      "(Gesamtbedarf ohne Reserve = 530 W)"
+     ],
+     "ergebnis": "689"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "180+270+80 = 530",
+      "530/0,7 = 757,14 W"
+     ],
+     "ergebnis": "757,14 W"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "Gesamt 530 W",
+      "Reserve 530*0,3 = 159 W"
+     ],
+     "ergebnis": "159 W"
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Die falschen Antworten bekommen nur Punkte für richtige Zwischenschritte oder Folgefehler; das Endergebnis zählt nicht."
+ },
+ "M03-921": {
+  "blind": "Jahresverbrauch 372,6 kWh, 4 Jahre 1.490,4 kWh, Kosten 566,35 €.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "0,18 kW * 9 h * 230 = 372,6 kWh",
+      "372,6*4 = 1490,4 kWh",
+      "1490,4*0,38 = 566,352 -> 566,35 €"
+     ],
+     "ergebnis": "566,35 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Betriebsstunden in 4 J: 9x230x4 = 8280 h",
+      "8280 h x 180 W = 1.490.400 Wh = 1490,4 kWh",
+      "pro Jahr also 372,6 kWh",
+      "Kosten 1490,4 x 38 ct = 56635,2 ct = 566,35 Euro"
+     ],
+     "ergebnis": "566,35"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "E/Jahr=180*9*230/1000=372,6",
+      "Kosten/Jahr 372,6·0,38=141,588€",
+      "mal 4 = 566,35€ (kWh gesamt 1490,4)"
+     ],
+     "ergebnis": "566,35 EUR"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "180*9*230 = 372600 kWh",
+      "*4 = 1490400 kWh",
+      "*0,38 = 566352 €"
+     ],
+     "ergebnis": "566.352 €"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "0,18*9*230 = 372,6 kWh",
+      "4 Jahre: 1490,4 kWh",
+      "Kosten: 372,6*0,38 = 141,59 €"
+     ],
+     "ergebnis": "141,59 €"
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Die falschen Antworten bekommen nur Punkte für richtige Zwischenschritte oder Folgefehler; das Endergebnis zählt nicht."
+ },
+ "M03-925": {
+  "blind": "Eingangsleistung 600/0,92 = 652,17 W; Verlustleistung 52,17 W.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "600/0,92 = 652,17 W rein",
+      "652,17 - 600 = 52,17 W Verlust"
+     ],
+     "ergebnis": "52,17 W"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "92% = 600W",
+      "1% = 6,5217W",
+      "100% = 652,17W",
+      "8% = 52,17W gehen als Wärme verloren"
+     ],
+     "ergebnis": "52,17"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Pv = 600*(1/0,92 - 1) = 52,17 Watt",
+      "Pzu = 600 + 52,17 = 652,17 Watt"
+     ],
+     "ergebnis": "52,17 Watt"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "600*1,08 = 648 W",
+      "648-600 = 48 W"
+     ],
+     "ergebnis": "48 W"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "600*0,92 = 552 W",
+      "600-552 = 48 W Verlust, Eingang 552 W"
+     ],
+     "ergebnis": "48 W"
+    },
+    "punkte": 0
+   }
+  ],
+  "grund": "Die falschen Antworten bekommen nur Punkte für richtige Zwischenschritte oder Folgefehler; das Endergebnis zählt nicht."
+ },
+ "M03-926": {
+  "blind": "7 GB = 56.000 Mbit; Dauer 56.000/400 = 140 s.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "7 * 8 * 1000 = 56.000 Mbit",
+      "56000/400 = 140 s"
+     ],
+     "ergebnis": "140 s"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "400 Mbit/s : 8 = 50 MB/s",
+      "7000 MB : 50 = 140 Sekunden",
+      "in Mbit sind das 7000*8 = 56000"
+     ],
+     "ergebnis": "140 Sekunden"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "t = 56 Gbit / 0,4 Gbit/s = 140 sek (= 2 min 20)",
+      "56 Gbit sind 56000 Mbit"
+     ],
+     "ergebnis": "140"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "7*1024*8 = 57344 Mbit",
+      "57344/400 = 143,36 s"
+     ],
+     "ergebnis": "143,36 s"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "7 GB = 7000 MB",
+      "7000/400 = 17,5 s"
+     ],
+     "ergebnis": "17,5 s"
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Die falschen Antworten bekommen nur Punkte für richtige Zwischenschritte oder Folgefehler; das Endergebnis zählt nicht."
+ }
+}

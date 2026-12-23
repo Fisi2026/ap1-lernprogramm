@@ -2070,3 +2070,23 @@ M07-403	berichtigt	Z404: Schwebend unwirksam nach § 49 Abs. 2 HGB blind getroff
 M07-409	bestaetigt	Z404: Artvollmacht nach § 54 HGB durch Inhaber oder Bevollmächtigte blind getroffen; Prokura bis 500 € bekommt 0,33
 M07-414	bestaetigt	Z404: Mehrliniensystem und Lösung mit nur einem Weisungsweg blind getroffen; alle drei richtigen Antworten voll
 M07-417	berichtigt	Z404: Befugnisse verlagern und Teams nach Kunden blind getroffen; „Alle Entscheidungen bündeln“ und bloße „Kompetenzkonflikte“ zählen nicht mehr
+M02-998	bestaetigt	Z415: 1.800 und 1.764 €; addierte Prozente ergeben 1.760 € und verlieren das Endergebnis
+M03-009	bestaetigt	Z415: 2.300/23.000 gegen 2.400/24.000 €, 1.000 € Unterschied; Betrieb nur ein Jahr gibt 7.000 €
+M03-120	bestaetigt	Z415: Restwert 360 €, 2.690 gegen 2.400 €, für 15 Geräte 4.350 €; Weg über Wertverlust zählt voll
+M03-226	bestaetigt	Z415: Zinsen 1.500 €, Kreditkauf 14.500 €, Leasing 15.120 €; Weg über Wertverlust 10.000 € zählt voll
+M03-317	bestaetigt	Z415: Vorleistungen 15.000 €, Wertschöpfung 7.000 €; nur die Schreibweise mit k und T€ wird nicht gelesen
+M03-778	bestaetigt	Z415: 1.560 W und 1.950 W; Teilen durch 0,75 (2.080 W) wird abgelehnt
+M03-783	berichtigt	Z415: Scheinleistung bezog sich nicht klar auf den Wert mit Reserve, 1.500 VA war vertretbar; Frage ergänzt
+M03-911	bestaetigt	Z415: 48.000 Mbit und 192 s; Weg über 31,25 MB/s zählt, Rechnen mit 1.024 nicht
+M03-912	berichtigt	Z415: 496,81 kWh zählte als richtig; Toleranz 0,005 beim exakten Verbrauch
+M03-913	berichtigt	Z415: 87,61 kWh Verlust zählte voll; Toleranz 0,005 bei Nutzen und Verlust
+M03-914	berichtigt	Z415: 3,51 Jahre zählten als 3,5; Toleranz 0,005, Dreisatz über den Monatsbetrag zählt
+M03-915	berichtigt	Z415: 2,81 Jahre und 33,61 Monate zählten; Toleranz 0,005 bei beiden exakten Werten
+M03-916	bestaetigt	Z415: 11.500, 11.880 und 13.200 €, Abstand 1.700 €; auch die Rechnung je Monat und je Jahr zählt voll
+M03-917	bestaetigt	Z415: 750 und 652,17 W, 299,95 € im Jahr, 7,2 Monate; 7,1 und 7,3 werden abgelehnt
+M03-918	bestaetigt	Z415: 60 MB je Foto und 12 GB; Weg über Mbit und die Gesamtformel zählen voll
+M03-919	bestaetigt	Z415: 24.000 Mbit in 120 s sind 200 Mbit/s; Weg über 25 MB/s zählt
+M03-920	bestaetigt	Z415: 530 W und 689 W; Reserve als Zuschlag 159 W oder Faktor 1,3 zählt, 757 W nicht
+M03-921	berichtigt	Z415: 372,61 und 1.490,41 kWh zählten; Toleranz 0,005 bei beiden exakten Verbrauchswerten
+M03-925	bestaetigt	Z415: 652,17 W Aufnahme und 52,17 W Verlust; Dreisatz über 1 % zählt voll
+M03-926	bestaetigt	Z415: 56.000 Mbit und 140 s; Weg über 50 MB/s und über Gbit zählt voll
