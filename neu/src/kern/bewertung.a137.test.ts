@@ -3,7 +3,8 @@
    Pfade („/daten“) galten als Schalter. Dazu zwei Nebenfunde: `//` am Pfadende, Anzahl nur bei `ping` optional.
    Die erhaltenen Regeln (Kommentar an `befehlSchluessel`) stehen hier als Gegenprobe. */
 import { describe, it, expect } from "vitest";
-import { befehlSchluessel, gradeKonsole } from "./bewertung";
+import { befehlSchluessel } from "./befehl";
+import { gradeKonsole } from "./bewertung";
 
 const konsole = (loesung: string, eingabe: string) => gradeKonsole({ aufgaben: [{ akzeptiert: [loesung] }] }, [eingabe]);
 

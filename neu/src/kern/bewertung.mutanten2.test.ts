@@ -7,8 +7,9 @@
    Zerlegen, die Fallbacks `?? ""` hinter schon geprueften Werten, `w.length > 1`, `k === ""`.
    ============================================================================ */
 import { describe, it, expect } from "vitest";
+import { befehlSchluessel, normBefehl } from "./befehl";
 import {
-  befehlSchluessel, grade, gradeKalkulation, gradeKonsole, konsoleZeilen, normBefehl, szenario2Treffer,
+  grade, gradeKalkulation, gradeKonsole, konsoleZeilen, szenario2Treffer,
 } from "./bewertung";
 
 const konsole = (loesung: string, eingabe: string) => gradeKonsole({ aufgaben: [{ akzeptiert: [loesung] }] }, [eingabe]);

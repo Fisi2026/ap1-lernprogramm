@@ -143,8 +143,9 @@ async function rechne(quelle, pool) {
         const x = [zahl(), zahl(), zahl()], op = () => [" + ", " - ", " · ", " x ", " / ", " : ", "*"][Math.floor(rng() * 7)];
         ruf("liesZeilen", RZ.liesZeilen, [`Preis: ${x[0]}${op()}${x[1]} = ${x[2]}${einheit()}`, `Preis${op()}${x[1]}${einheit()} = ${x[0]}; ${op().trim()} 2 = ${x[1]}`, `${x[2]} € Schulung`]);
       }
+      const BE = B.befehlSchluessel ? B : await K("befehl");   // CK1: aus bewertung.ts nach befehl.ts gezogen, aeltere Staende haben beides dort
       const befehle = FRAGEN.filter((f) => f.typ === "konsole").flatMap((f) => f.aufgaben.flatMap((x) => x.akzeptiert));
-      for (const c of new Set(befehle)) for (const v of TEXTE(String(c))) { ruf("normBefehl", B.normBefehl, v); ruf("befehlSchluessel", B.befehlSchluessel, v, rng() < 0.5); }
+      for (const c of new Set(befehle)) for (const v of TEXTE(String(c))) { ruf("normBefehl", BE.normBefehl, v); ruf("befehlSchluessel", BE.befehlSchluessel, v, rng() < 0.5); }
     });
 
     await gruppe("freitext", () => {
