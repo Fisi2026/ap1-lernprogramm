@@ -85,7 +85,11 @@
         "akzeptiert": [
           "Mehr-Faktor",
           "Multi-Faktor",
-          "2FA"
+          "2FA",
+          "2-Faktor",
+          "2 Faktor",
+          "MFA",
+          "Multi-Factor"
         ]
       },
       {
@@ -97,7 +101,10 @@
         ],
         "loesung": 0,
         "akzeptiert": [
-          "Hash"
+          "Hash",
+          "Hashwerte",
+          "Hashes",
+          "gehashter Wert"
         ]
       },
       {
