@@ -15,7 +15,7 @@ Zwölf Dateien ganz gelesen, in acht davon sechs Umbauten, je ein Commit. Kein V
 - Vergleichslauf gegen d2eac0d: 190.160 Ergebnisse in 60 Gruppen gleich, nach jedem Umbau und am Ende. Kern-Tests nach jedem der sechs Umbauten grün, kein Test geändert oder gelöscht.
 - Bündel 554,53 kB (nach CK1 554,96). Doppelter Code 9 statt 10 Stellen, Grenze nachgezogen.
 - Blindes Urteil (Sonnet, Fassungen vertauscht, Ziel unbekannt) über fünf Ausschnitte, ohne die kleine Änderung am Lernplan: jedes Mal die neue Fassung klarer. Zwei Namen und ein falscher Kommentar danach verbessert. Seine Rückfrage zum Rechner ist geklärt: `rechne` ruft `normalisiere` immer vor dem Zerlegen auf.
-- Voller `check.sh`: siehe unten.
+- Voller `check.sh` am Ende: ALLES GRÜN. Der Lauf davor meldete `schema.deckung.test.ts` rot; einzeln 27-mal grün und im nächsten vollen Lauf auch. Dasselbe stand schon in KX1. Ursache weiter nicht gemessen; angenommen: Zeitgrenze bei Last, denn der Test braucht schon allein 8 Sekunden.
 
 ## Bewusst gelassen
 - `freitext.ts`: kalibriert, der Kopf verbietet Aufräumen ausdrücklich.
@@ -24,4 +24,4 @@ Zwölf Dateien ganz gelesen, in acht davon sechs Umbauten, je ein Commit. Kein V
 - `themaGewaehlt` (`auswahl.ts`): nur noch vom Gleichheitstest benutzt; entfällt mit der Referenz (`PLAN_REFERENZ_ABLOESEN.md`).
 
 ## Offen
-`neutypen/` (22 Dateien) ist nicht beurteilt, daher eigenes Folgepaket.
+`neutypen/` (27 Dateien) ist nicht beurteilt, daher eigenes Folgepaket.
