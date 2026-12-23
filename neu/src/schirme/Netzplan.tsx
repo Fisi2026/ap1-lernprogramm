@@ -24,7 +24,7 @@ import type { NetzplanAufgabe, NetzplanVorgang, Eingaben, Feld } from "@/kern/ne
 import type { StandHaken } from "@/huelle/useLernstand";
 import { Szenariokarte } from "./Szenariokarte";
 
-/* Maszе des Knotens und der Luecken — hier, weil die Pfeile damit rechnen. */
+/* Masze des Knotens und der Luecken — hier, weil die Pfeile damit rechnen. */
 const BREIT = 180;
 const HOCH = 122;
 const LUECKE_X = 56;

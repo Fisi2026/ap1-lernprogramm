@@ -31,7 +31,8 @@ const mische = shuffle as (a: string[]) => string[];
 
 type Oeffne = ((id: string) => void) | undefined;
 
-/** Kennung, Modul und Thema einer Frage als Titel einer Zeile. */
+/** Kennung, Modul und Thema einer Frage als Titel einer Zeile. Ohne Frage im Bestand kommt nur unter „Eigene Notizen“ vor:
+    `markierteIds` und `gekonnteIds` lassen nur Fragen aus dem Pool durch. */
 function Fragentitel({ id, oeffneFrage }: { id: string; oeffneFrage: Oeffne }) {
   const f = frageMitId(id);
   return (

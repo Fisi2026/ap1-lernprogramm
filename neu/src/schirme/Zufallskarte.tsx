@@ -5,7 +5,8 @@
    ⛔ Bewusst eine EIGENE Karte, keine Sonderfaelle in `Karteikarte`: eine
       Zufallsaufgabe hat keine Kennung im Bestand, keine Rueckseite, keinen
       Eintrag in `TYP` und kein Fehler-Deck. Sie in die Karteikarte zu pressen
-      haette dort fuenf `if`s hinterlassen, die nur fuer sie gelten. */
+      haette dort fuenf `if`s hinterlassen, die nur fuer sie gelten.
+      Den Aufbau teilt sie nur mit dem Rechen-Generator (`Rechenkarte`, CK2). */
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
