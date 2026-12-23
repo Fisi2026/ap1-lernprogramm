@@ -98,3 +98,18 @@ M04-735	bestaetigt	Z011: Vier Mängel, je Prinzip und Vorschlag ein Kernpunkt, G
 M04-750	bestaetigt	Z011: Reihenfolge begründet, Deutung der Ergebnisse stimmt
 M04-800	bestaetigt	Z011: Zwei Akteure, drei Anwendungsfälle, vier Assoziationen folgen aus dem Text
 M04-801	bestaetigt	Z011: include vom Basisfall weg, extend zum Basisfall hin, beide Signalwörter stehen im Text
+M04-983	bestaetigt	Z013: pwd, cd und ls -l richtig, übliche Schalter angenommen
+M04-984	bestaetigt	Z013: rwx r-x --- = 750, chown und cp -r richtig
+M04-985	berichtigt	Z013: Angezeigte Lösung suchte klein „error“ und hätte ERROR nicht gefunden; grep -i ergänzt
+M04-986	bestaetigt	Z013: cat, find -name mit Anführungszeichen und rm -r richtig
+M04-987	bestaetigt	Z013: ps aux, SIGKILL = 9 und systemctl status richtig
+M05-001	bestaetigt	Z013: Vier Phasen richtig, Kernpunkte passen, Fragetext bringt keinen Punkt
+M05-005	bestaetigt	Z013: Fünf Prüfpunkte, je ein Kernpunkt, übliche Wörter erfasst
+M05-109	bestaetigt	Z013: Gemessen wurde schon, also folgt Act; zwei aus vier Maßnahmen zählen
+M05-110	bestaetigt	Z013: Intern, extern und Zweck richtig beschrieben
+M05-306	bestaetigt	Z013: Fünf Kernpunkte für drei Gründe
+M05-311	bestaetigt	Z013: Lenkung während der Ausführung, richtig von Planung und Sicherung abgegrenzt
+M05-604	bestaetigt	Z013: Beispiel rechnerisch stimmig: 6,5 h minus 4 h = 2,5 h
+M06-007	bestaetigt	Z013: Entspricht Art. 4 DSGVO, Unterschied zur Anonymisierung richtig
+M06-010	bestaetigt	Z013: Zwei Medientypen, eine Kopie außer Haus, Optionen eindeutig
+M06-016	bestaetigt	Z013: Faktoren Wissen, Besitz und Biometrie richtig, Kernpunkte passen

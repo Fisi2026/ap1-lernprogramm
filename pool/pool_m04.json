@@ -15923,12 +15923,14 @@
       {
         "prompt": "Durchsuche die Datei /var/log/syslog nach der Zeichenkette \"ERROR\" (Linux).",
         "akzeptiert": [
-          "grep \"error\" /var/log/syslog",
-          "grep error /var/log/syslog",
-          "grep -r \"error\" /var/log/syslog",
-          "grep -r error /var/log/syslog",
-          "grep -n \"error\" /var/log/syslog",
-          "grep -n error /var/log/syslog"
+          "grep \"ERROR\" /var/log/syslog",
+          "grep ERROR /var/log/syslog",
+          "grep -r \"ERROR\" /var/log/syslog",
+          "grep -r ERROR /var/log/syslog",
+          "grep -n \"ERROR\" /var/log/syslog",
+          "grep -n ERROR /var/log/syslog",
+          "grep -i \"error\" /var/log/syslog",
+          "grep -i error /var/log/syslog"
         ]
       }
     ],
