@@ -22,14 +22,14 @@ Unklares kommt nach `offen.md`, dann weiter.
 **Drei Spuren** laufen gleichzeitig, jede mit eigener Liste und Sperre:
 | Spur | Dateien | Inhalt | zuerst |
 |---|---|---|---|
-| A | `stand.txt`, `sperre.json` | Fragen, Rechenwege, neue Fragen, ein Teil der Tipps | web.de |
-| B | `stand_b.txt`, `sperre_b.json` | Lehrtext, Recherche, Stichprobe, Listen, Tipps, Werkzeuge (WK1) | gmail, wenn C besetzt ist |
+| A | `stand.txt`, `sperre.json` | Fragen, Rechenwege, neue Fragen, ein Teil der Tipps, Tests und Vergleich (CR1, GV1, X06) | web.de |
+| B | `stand_b.txt`, `sperre_b.json` | Lehrtext, Recherche, Stichprobe, Listen, Tipps, Werkzeuge (WK1) | gmail oder web.de, wenn C besetzt ist |
 | C | `stand_c.txt`, `sperre_c.json` | Bewertung, App, Code, Sicherheit, alle Kontrollen | gmail, sonst web.de |
 
 `lauf.py start` weist die Spur zu, alle weiteren Befehle kennen sie. Wo unten „`stand.txt`“ steht, ist die Datei der eigenen Spur gemeint; Stand- und Sperrdateien der
 anderen Spuren nie von Hand ändern. Abhängigkeiten kennt `lauf.py` (`BRAUCHT`), darum kann es Pakete überspringen. Steht eine Voraussetzung auf `klemmt`, ihr Ergebnis nicht annehmen: im eigenen Paket kurz selbst messen, sonst
 ohne neue Inhalte abschließen und das nennen. Druckt es „MITCOMMITTEN“, alle drei Stand-Dateien zusammen committen. Meldet es „NICHTS FREI“, den Lauf sauber beenden.
-Damit sich die Spuren nicht stören: `v2/`, `BERICHT.md`, Sollwerte in `check.sh` und alles unter `neu/src` ändert nur Spur C. `sollwerte.env` zieht jede Spur nach, wenn eine gewollte Ergänzung die Testzahl erhöht. Braucht ein Paket aus A oder B dort etwas, kommt es als
+Damit sich die Spuren nicht stören: `v2/`, `BERICHT.md`, Sollwerte in `check.sh` und alles unter `neu/src` ändert nur Spur C (Ausnahme: CR1, GV1 und X06 legen aus Spur A dort Testdateien an, möglichst als neue Dateien; App-Code ändern sie nicht, Fehler darin kommen mit Beleg nach `fuer_c.md`). `sollwerte.env` zieht jede Spur nach, wenn eine gewollte Ergänzung die Testzahl erhöht. Braucht ein Paket aus A oder B dort etwas, kommt es als
 Zeile nach `fuer_c.md`; jedes Kontroll-Paket arbeitet diese Liste ab. In Pool- und Kursdateien nur die Zeilen des eigenen Pakets ändern, nie eine Datei neu formatieren
 oder umsortieren. **Erzeugte Dateien** (`neu/src/kern/tabellen/`, `neu/src/server/fragen-ids.ts`) erzeugen A und B nie; das macht jedes Kontroll-Paket (Abschnitt 5).
 Gelöschte oder neue Fragen, die in `neu/src` oder `pool/sets/` namentlich stehen, nach `fuer_c.md`. Bricht die eigene Prüfung an fremder Arbeit, nicht reparieren, sondern in `fuer_c.md` eintragen und weitermachen, solange `pruef_push.sh` grün ist.

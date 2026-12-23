@@ -2,7 +2,7 @@
 """lauf.py - Ablauf der grossen Pruefung (AUFTRAG.md): drei Spuren, Sperren, Kontenwechsel, naechstes Paket.
 
 Spur A (stand.txt, sperre.json): Fragen. Spur B (stand_b.txt, sperre_b.json): Lehrtext, Recherche, Tipps.
-Spur C (stand_c.txt, sperre_c.json): App, Code, alle Kontrollen. web.de arbeitet zuerst in A, dann C; gmail zuerst in C, dann B.
+Spur C (stand_c.txt, sperre_c.json): App, Code, alle Kontrollen. web.de arbeitet zuerst in A, dann C, dann B; gmail zuerst in C, dann B.
 Haben die eigenen Spuren nichts Freies oder ist eine fremde seit 2 h still, hilft ein Konto dort aus.
 
   python3 lauf.py start <web.de|gmail>   rc 0 = dieser Lauf arbeitet · rc 3 = nichts tun, Sitzung sofort beenden
@@ -28,7 +28,7 @@ MERKER = os.path.join(tempfile.gettempdir(), "pruefung_spur")   # welche Spur di
 SPUREN = "ABC"
 SPERRE = {"A": "sperre.json", "B": "sperre_b.json", "C": "sperre_c.json"}
 STAND = {"A": "stand.txt", "B": "stand_b.txt", "C": "stand_c.txt"}
-EIGEN = {"web.de": "AC", "gmail": "CB"}   # eigene Spuren je Konto, die erste freie zuerst (C ist der Engpass, 22.12.2026)
+EIGEN = {"web.de": "ACB", "gmail": "CB"}   # eigene Spuren je Konto, die erste freie zuerst (C ist der Engpass, 22.12.2026)
 ENDE = "2026-12-27T06:00:00+00:00"   # Wochenlimit web.de setzt dann zurueck
 ZWEIT = "2026-12-25T00:00:00+00:00"  # ab hier nur noch Zweitpruefung und Schluss
 SPAET = "2026-12-27T00:00:00+00:00"  # ab hier nur noch LG1, FS1, X19, danach CG
@@ -282,7 +282,7 @@ def probe():
     an, aus, tot = s(.5, True), s(.5, False), s(3, True)
     faelle = [
         ("web.de", sp({}, {}, {}), w("ABC"), "A"), ("gmail", sp({}, {}, {}), w("ABC"), "C"), ("gmail", sp(an, aus, an), w("ABC"), "B"), ("gmail", sp(aus, aus, aus), w("AB"), "B"),
-        ("web.de", sp(an, an, aus), w("ABC"), "C"), ("web.de", sp(an, aus, an), w("ABC"), None), ("web.de", sp(an, tot, an), w("ABC"), "B"),
+        ("web.de", sp(an, an, aus), w("ABC"), "C"), ("web.de", sp(an, aus, an), w("ABC"), "B"), ("web.de", sp(aus, aus, an), w("BC"), "B"), ("web.de", sp(an, an, an), w("ABC"), None), ("web.de", sp(an, tot, an), w("ABC"), "B"),
         ("web.de", sp(s(1.5, True), an, an), w("ABC"), "A"), ("web.de", sp(aus, aus, aus), w("BC"), "C"), ("web.de", sp(aus, aus, aus), w("B"), "B"),
         ("gmail", sp(aus, aus, aus), w("AC"), "C"), ("gmail", sp(aus, aus, an), w("A"), "A"), ("gmail", sp(an, aus, aus), w("AC"), "C"), ("gmail", sp(an, an, aus), w("ABC"), "C"), ("gmail", sp(an, an, an), w("ABC"), None), ("gmail", sp(aus, an, an), w("ABC"), None),
         ("gmail", sp(tot, an, an), w("ABC"), "A"), ("web.de", sp({}, {}, {}), w(""), None),
