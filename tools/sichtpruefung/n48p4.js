@@ -14,8 +14,8 @@
    Leiste (BUILD_LOG 435) meldete der Lauf 31x die Checkbox „So geht's“ unter dem Rand des Karten-Rollbereichs als `klein`.
    Ausgabe: _to_delete/helfer/sicht4/n48p4.json, Bilder je Befund ebendort (n48p4-<ID>-<zustand>.png). */
 const { chromium } = require("playwright-core");
-const { spawn } = require("child_process");
-const fs = require("fs"), os = require("os"), path = require("path");
+const fs = require("fs"), path = require("path");
+const { starteDienst, warteAufDienst } = require("./dienst_start.js");
 const { laden } = require("../pool_laden.js");
 
 const WURZEL = path.join(__dirname, "../..");
@@ -39,14 +39,6 @@ function auswahl() {
     else if (SONDER.test(text)) liste.push([f.id, "sonderzeichen"]);
   }
   return liste;
-}
-
-async function warteAufServer() {
-  for (let i = 0; i < 50; i++) {
-    try { const r = await fetch(URL); if (r.ok) return; } catch { /* noch nicht da */ } // nosemgrep -- lokaler Pruefserver
-    await new Promise((r) => setTimeout(r, 200));
-  }
-  throw new Error("dienst.py antwortet nicht");
 }
 
 /* Laeuft IM Browser: misst die Karte. */
@@ -190,15 +182,12 @@ async function probe() {
   if (process.argv.includes("--probe")) return probe();
   const liste = auswahl();
   fs.mkdirSync(AUS, { recursive: true });
-  const zeiger = path.join(os.tmpdir(), "n48p4.zeiger");
-  fs.writeFileSync(zeiger, path.join(WURZEL, "v2"));
-  const py = process.env.PYTHON || (process.platform === "win32" ? "python" : "python3");
-  const dienst = spawn(py, [path.join(__dirname, "dienst.py"), zeiger, String(PORT)], { stdio: "ignore" });
+  const dienst = starteDienst("n48p4", PORT);
   /** @type {Record<string, any>} */
   const erg = { breite: BREITE, klickMin: KLICK_MIN, anzahl: liste.length, fragen: {}, befunde: [] };
   let b;
   try {
-    await warteAufServer();
+    await warteAufDienst(URL);
     b = await chromium.launch({ channel: process.env.PW_KANAL || "msedge", headless: true });
     const ctx = await b.newContext({ viewport: { width: BREITE, height: HOEHE }, deviceScaleFactor: 2, hasTouch: true });
     const p = await ctx.newPage();

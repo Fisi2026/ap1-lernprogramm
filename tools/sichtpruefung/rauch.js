@@ -6,8 +6,8 @@
    Aufruf: node tools/sichtpruefung/rauch.js   (PW_KANAL=chrome in der CI, sonst msedge)
    Rueckgabewert 1 bei jedem Befund; Urteil als JSON auf stdout. */
 const { chromium } = require("playwright-core");
-const { spawn } = require("child_process");
-const fs = require("fs"), os = require("os"), path = require("path");
+const fs = require("fs"), path = require("path");
+const { starteDienst, warteAufDienst } = require("./dienst_start.js");
 
 const WURZEL = path.join(__dirname, "../..");
 const PORT = 8769;
@@ -20,26 +20,15 @@ function bereiche() {
   return block.split(",").map((s) => s.trim().replace(/"/g, "")).filter((s) => s && s !== "frage");
 }
 
-async function warteAufServer() {
-  for (let i = 0; i < 50; i++) {
-    try { const r = await fetch(URL); if (r.ok) return; } catch { /* noch nicht da */ } // nosemgrep -- lokaler Pruefserver (127.0.0.1, dienst.py), kein Netz: Fehlalarm react-insecure-request
-    await new Promise((r) => setTimeout(r, 200));
-  }
-  throw new Error("dienst.py antwortet nicht");
-}
-
 (async () => {
-  const zeiger = path.join(os.tmpdir(), "rauch.zeiger");
-  fs.writeFileSync(zeiger, path.join(WURZEL, "v2"));
-  const py = process.env.PYTHON || (process.platform === "win32" ? "python" : "python3");
-  const dienst = spawn(py, [path.join(__dirname, "dienst.py"), zeiger, String(PORT)], { stdio: "ignore" });
+  const dienst = starteDienst("rauch", PORT);
   /** @type {string[]} */
   const befunde = [];
   /** @type {Record<string, any>} */
   const erg = { bereiche: {}, bildfragen: {}, offline: null, csp: [], befunde };
   let b;
   try {
-    await warteAufServer();
+    await warteAufDienst(URL);
     const kopf = (await fetch(URL)).headers.get("content-security-policy"); // nosemgrep -- lokaler Pruefserver (127.0.0.1, dienst.py), kein Netz: Fehlalarm react-insecure-request
     if (!kopf) befunde.push("CSP-Kopf fehlt (dienst.py liest _headers nicht?)");
     b = await chromium.launch({ channel: process.env.PW_KANAL || "msedge", headless: true });

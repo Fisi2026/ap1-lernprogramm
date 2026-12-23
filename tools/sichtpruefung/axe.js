@@ -9,8 +9,8 @@
    Gegenprobe an der App: AXE_SABOTAGE=1 haengt auf `#start` ein Bild ohne alt ein -> muss ROT sein.
    Rueckgabewert: 0 gruen · 1 Zahl gestiegen · 2 STUMM (Werkzeug fehlt, Ansicht nicht gezeichnet,
    Selbsttest faellt, Grenzdatei fehlt). STUMM ist nie gruen. */
-const { spawn } = require("child_process");
 const fs = require("fs"), os = require("os"), path = require("path");
+const { starteDienst, warteAufDienst } = require("./dienst_start.js");
 
 const WURZEL = path.join(__dirname, "../..");
 const PORT = 8772;
@@ -207,14 +207,6 @@ async function messe(b, quelle) {
   return { summe, gemessen: ergebnisse.length };
 }
 
-async function warteAufServer() {
-  for (let i = 0; i < 50; i++) {
-    try { const r = await fetch(URL); if (r.ok) return; } catch { /* noch nicht da */ } // nosemgrep -- lokaler Pruefserver (127.0.0.1, dienst.py), kein Netz: Fehlalarm react-insecure-request
-    await new Promise((r) => setTimeout(r, 200));
-  }
-  throw new Error("dienst.py antwortet nicht");
-}
-
 /** @param {{ summe: Record<string, Befund>, gemessen: number }} m @param {boolean} einfrieren @returns {number} Rueckgabewert */
 function urteile({ summe, gemessen }, einfrieren) {
   const ist = Object.fromEntries(Object.keys(summe).sort().map((k) => [k, summe[k].zahl]));
@@ -247,7 +239,6 @@ function urteile({ summe, gemessen }, einfrieren) {
   const start = Date.now();
   const { chromium, quelle, version } = werkzeuge();
   const nurProbe = process.argv.includes("--probe");
-  const zeiger = path.join(os.tmpdir(), "axe.zeiger");
   let b, dienst, code = 2;
   try {
     b = await chromium.launch({ channel: process.env.PW_KANAL || "msedge", headless: true });
@@ -257,10 +248,8 @@ function urteile({ summe, gemessen }, einfrieren) {
     if (nurProbe) code = 0;
     else {
       if (!fs.existsSync(path.join(WURZEL, "v2/index.html"))) throw new Error("v2/index.html fehlt");
-      fs.writeFileSync(zeiger, path.join(WURZEL, "v2"));
-      const py = process.env.PYTHON || (process.platform === "win32" ? "python" : "python3");
-      dienst = spawn(py, [path.join(__dirname, "dienst.py"), zeiger, String(PORT)], { stdio: "ignore" });
-      await warteAufServer();
+      dienst = starteDienst("axe", PORT);
+      await warteAufDienst(URL);
       code = urteile(await messe(b, quelle), process.argv.includes("--einfrieren"));
     }
   } catch (e) {
