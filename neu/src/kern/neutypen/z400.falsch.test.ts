@@ -1,7 +1,7 @@
 /* Z400 (23.12.2026): Nichts sicher Falsches darf voll zaehlen – Rundung und Null im Rechenweg, Verneinung im Textfeld. */
 import { describe, expect, it } from "vitest";
 import { FRAGEN } from "@/daten/laden";
-import { gradeRechenassistent } from "../bewertung.ts";
+import { gradeLueckeTolerant, gradeRechenassistent } from "../bewertung.ts";
 import { FELDER } from "./felder.ts";
 import { neuLoesung, neuMaximum, neuUrteile } from "./register.ts";
 import { zahlText } from "./rechenweg_zeile.ts";
@@ -53,4 +53,9 @@ it("Rechenassistent: ein verneinter Wert zaehlt nicht, Worte hinter der Zahl sch
   const g = (t: string) => gradeRechenassistent({ schritte: [{ wert: 13, einheit: "Tage" }] }, [t]);
   expect(["13 nicht", "13 falsch", "13 Nie."].map(g)).toEqual([false, false, false]);
   expect(["13", "13 Tage", "13 Tage."].map(g)).toEqual([true, true, true]);
+});
+
+it("Lücke: „nie Analyse“ ist kein Tippfehler von „die Analyse“", () => {
+  const g = (t: string) => gradeLueckeTolerant(["Aufgabenanalyse", "die Aufgabenanalyse"], t);
+  expect(["nie Aufgabenanalyse", "die Aufgabenanalyse", "die Aufgabenanalise"].map(g)).toEqual([false, true, true]);
 });

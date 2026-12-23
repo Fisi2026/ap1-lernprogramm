@@ -4544,4 +4544,5 @@ zeit	paket	id	art	feld	vorher	nachher	grund	beleg
 2026-12-23T19:15Z	Z400	felder.ts	app	Verneinung im Textfeld	„USV einsetzen nicht“ wurde vorgeschlagen	kein Vorschlag, der Lerner kann selbst anhaken	Die Aussage ist das Gegenteil (M06-998, M06-999)	z400.falsch.test.ts
 2026-12-23T19:15Z	Z400	bewertung.ts	app	Verneinung im Rechenschritt	„13 nicht“ zählte als 13	zählt nicht	Das Wort hinter der Zahl fiel wie eine Einheit weg	z400.falsch.test.ts
 2026-12-23T19:15Z	Z400	falsch_probe.js	regel	Umfang	mc, mehrfach, Dropdown, getippte Fragen	alle 28 geprüften Typen samt Fällen, Rückgabewert 1 bei Vollzähler	Auftrag Abschnitt 14	rc 0, 2 Ausnahmen
-2026-12-23T19:42Z	Z400	4f_umbau.sh	regel	Untergrenze der Testzahl	4752	4783	neue Tests seit KE1	voller Prüflauf
+2026-12-23T19:42Z	Z400	4f_umbau.sh	regel	Untergrenze der Testzahl	4752	4784	neue Tests seit KE1	voller Prüflauf
+2026-12-23T20:00Z	Z400	bewertung.ts	app	Verneinung in der Lücke	„nie Aufgabenanalyse“ galt als Tippfehler von „die Aufgabenanalyse“ (M08-351)	zählt nicht	Gegenteil der Lösung	z400.falsch.test.ts

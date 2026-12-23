@@ -236,6 +236,8 @@ export function gradeLueckeTolerant(akzeptiert: readonly unknown[], eingabe: unk
   if (gradeLuecke(akzeptiert, eingabe)) return true;
   const e = normAntwort(eingabe);
   if (e.length < TIPP_MINLAENGE || /[0-9]/.test(e)) return false;
+  /* Z400: „nie Analyse“ ist kein Tippfehler von „die Analyse“ (M08-351). */
+  if (/^(?:nie|kein)\s/.test(e)) return false;
   return akzeptiert.some((a) => {
     const n = normAntwort(a);
     return n.length >= TIPP_MINLAENGE && !/[0-9]/.test(n) && distanzEins(n, e);

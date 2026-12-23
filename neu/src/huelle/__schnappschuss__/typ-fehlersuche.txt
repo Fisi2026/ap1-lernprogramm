@@ -31,7 +31,7 @@ main
     radio "Vorgang A: FAZ = 0, Dauer = 4 Tage, FEZ = 0 + 4 = 4" [checked=false]
     radio "Vorgang B: FAZ = 4 (Nachfolger von A), Dauer = 6 Tage, FEZ = 4 + 6 = …" [checked=false]
     radio "Vorgang C: FAZ = 10 (Nachfolger von B), Dauer = 3 Tage, FEZ = 10 + 3 …" [checked=false]
-    radio "Die Gesamtprojektdauer (FEZ des letzten Vorgangs C) beträgt 13 Tage" [checked=false]
+    radio "Die Gesamtprojektdauer entspricht dem FEZ des letzten Vorgangs C" [checked=false]
   button "Lösung prüfen" [gesperrt]
   button "Aufgeben"
   button "Zur Startseite"
