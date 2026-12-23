@@ -159,7 +159,8 @@ export function UebenKarte({ ablauf, schritt, lernstand, aufErgebnis, naechste, 
         nummer={idx + 1}
         herkunft={live ? herkunft : "verlauf"}
         hinweis={live ? ablauf.hinweis : undefined}
-        buche={live ? bucheFuer(lernstand, eintrag.fuer) : undefined}
+        /* E3 (PLAN_E3 §5): ein Gegenstueck bucht auf seine Deck-Karte (`fuer`). */
+        buche={live ? bucheMitPunkt(lernstand.buche, eintrag.fuer) : undefined}
         merk={lernstand}
         abruf={stand.abrufAn}
         /* CR3: auch an der live-Karte – wer zurueckblaettert und wiederkommt, findet seine Eingabe vor. */
@@ -181,12 +182,6 @@ export function UebenKarte({ ablauf, schritt, lernstand, aufErgebnis, naechste, 
       </Card>
     )
   );
-}
-
-/** E3 (PLAN_E3 §5): ein Gegenstueck bucht auf seine Deck-Karte – die Huelle gibt `deckFuer` mit. Seit WP V5
-    (10.12.2026) geht `frageZu` bei JEDER Ziehung mit (`bucheMitPunkt`), auch ohne `fuer`. */
-function bucheFuer(lernstand: StandHaken, fuer: string | undefined): StandHaken["buche"] {
-  return bucheMitPunkt(lernstand.buche, fuer);
 }
 
 /** Der Zufalls-Zweig der Karte: bucht die gewuerfelte Aufgabe bzw. ueberspringt ihre Art. */
@@ -261,7 +256,6 @@ export function Serienzeile({ ablauf, schritt, zusatz }: {
   return zusatz ? <div className="pt-3">{zusatz}</div> : <div />;
 }
 
-/** Zurueck, Zaehler und der Weg vorwaerts. */
 /** Serienzeile und Fussleiste – gemeinsam fuer Ueben und Klausurvorbereitung (jscpd-Ratsche: kein Doppel). */
 export function Unterleiste(p: { ablauf: UebenZustand; stand: Lernstand; schritt: (a: UebenAktion) => void; naechste: () => void; zusatz?: ReactNode | undefined }) {
   return (
@@ -272,6 +266,7 @@ export function Unterleiste(p: { ablauf: UebenZustand; stand: Lernstand; schritt
   );
 }
 
+/** Zurueck, Zaehler und der Weg vorwaerts. */
 export function Fussleiste({ ablauf, stand, schritt, naechste }: {
   ablauf: UebenZustand;
   stand: Lernstand;

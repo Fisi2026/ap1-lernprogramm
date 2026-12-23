@@ -33,7 +33,7 @@ export function useKartenbuchung({ frage, poolId, ausVerlauf, antwortAusVerlauf,
   /* ⚠️ Kein `!ausVerlauf` hier: eine Karte aus dem Verlauf zeichnet weder die Knopfzeile noch die
      Abruf-Uebung noch den Zweig nach dem Pruefen (Sabotage 25.11.: die Sperre sperrte nichts). */
   /* A130 R2 (WP V1): gebucht wird ueber `buche` mit `kannIchSchon` – Ueben haengt dort `deckFuer` an
-     (`bucheFuer`), so schreibt ein Gegenstueck seiner Deck-Karte gut und das Original tritt aus. Danach nur
+     (`bucheMitPunkt`), so schreibt ein Gegenstueck seiner Deck-Karte gut und das Original tritt aus. Danach nur
      noch ausblenden (zwei Schreibvorgaenge auf denselben Stand, nacheinander). */
   const kannIchSchon = ueberspringen && merk && buche
     ? () => {
