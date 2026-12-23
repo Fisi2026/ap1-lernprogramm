@@ -218,3 +218,18 @@ M02-924	bestaetigt	Z027: 3,2 + 2,1 + 2,25 = 7,55
 M02-925	bestaetigt	Z027: 7,00 und 8,40 €, falscher Weg 8,75 € stimmt
 M02-926	bestaetigt	Z027: 3.648,00 gegen 3.673,85 €, Unterschied 25,85 €
 M02-940	bestaetigt	Z027: 1.000, 4.000, 80, 3.920 und 4.040 €, falscher Weg 4.020 € stimmt
+M02-986	bestaetigt	Z029: 2 durch 98 mal 12 = 24,49 %, mit 40 Tagen 18,37 %
+M02-987	bestaetigt	Z029: 6.800, 6.664 und 6.864 €, falscher Weg 6.840 € stimmt
+M02-988	bestaetigt	Z029: 3.265,20 gegen 3.275,55 €, mit addierten Sätzen beide 3.258 €
+M02-989	bestaetigt	Z029: 3.220, 3.123,40 und 3.193,40 €
+M02-990	bestaetigt	Z029: 7,6 gegen 6,6, vertauschte Gewichte geben zweimal 7,4
+M02-998	bestaetigt	Z029: 1.800 und 1.764 €, Weg über den Skontobetrag ist hinterlegt
+M03-002	bestaetigt	Z029: Nur das Kabel gehört zu Schicht 1
+M03-004	bestaetigt	Z029: SSD ohne Drehzahl, kürzere Zugriffe und mehr IOPS
+M03-005	bestaetigt	Z029: Fünf Schnittstellen eindeutig zugeordnet
+M03-006	bestaetigt	Z029: 20.000 Mbit durch 100 = 200 Sekunden
+M03-007	bestaetigt	Z029: 200 kWh mal 0,30 € = 60 €
+M03-009	bestaetigt	Z029: 23.000 gegen 24.000 €, falscher Weg 7.000 € stimmt
+M03-013	bestaetigt	Z029: 802.11ax hat von den vier die höchste Rate
+M03-016	bestaetigt	Z029: 150 W sind schon die Eingangsleistung, also 600 kWh
+M03-020	bestaetigt	Z029: BITV für öffentliche Stellen des Bundes, BFSG und SGB IX richtig abgegrenzt
