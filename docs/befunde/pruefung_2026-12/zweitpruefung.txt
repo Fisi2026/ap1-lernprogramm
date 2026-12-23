@@ -173,3 +173,18 @@ M01-110	bestaetigt	Z021: Klammertexte legen jeden Zustand fest, fünf Lücken ei
 M01-113	bestaetigt	Z021: Bild gerendert: Freigabe Tag 19 bis 20 endet zuletzt
 M01-117	bestaetigt	Z021: 9.300 € nachgerechnet, alle falschen Werte sind echte Rechenfehler
 M01-119	bestaetigt	Z021: 10 gegen 9 Tage, Gesamtpuffer 0 nur auf Pfad 1
+M01-485	bestaetigt	Z023: Bild: Programmierung bis Tag 14, Testbetrieb ab Tag 13, nur Aussage 2 falsch
+M01-486	bestaetigt	Z023: Bild: keine Lücken, also Tag 16 + 4 = 20 und Ende Tag 24
+M01-487	bestaetigt	Z023: Bild: Zweige enden Tag 8 und 13, Puffer 5, Ende 20 + 2 = 22
+M01-500	bestaetigt	Z023: Kette addiert, Formeln und Erklärung passen zu allen Werten
+M01-501	bestaetigt	Z023: C mindestens 7, B höchstens 5 Tage, Puffer immer positiv
+M01-502	bestaetigt	Z023: Pfad 1 mindestens 12, Pfad 2 höchstens 8 Tage, Pfad 1 immer kritisch
+M01-503	bestaetigt	Z023: Alle 20 Zellen nachgerechnet, A–C–D mit 11 Tagen
+M01-507	bestaetigt	Z023: Strukturplan schafft Vollständigkeit, Balkenplan ordnet zeitlich
+M01-511	bestaetigt	Z023: Bild: vier Markierungen sitzen richtig, kritischer Pfad bleibt übrig
+M01-513	bestaetigt	Z023: Überlappung einmal abgezogen, Werte bleiben für alle Zufallszahlen positiv
+M01-514	bestaetigt	Z023: Sechs Zeilen nachgezählt, Strich in beiden Schreibweisen angenommen
+M01-521	bestaetigt	Z023: Sechs Aufgaben nach Termin und Wirkung eindeutig einzuordnen
+M01-539	bestaetigt	Z023: Zuschlag auf die Gesamtkosten, Formeln der vier Schritte richtig
+M01-603	bestaetigt	Z023: Retrospektive, Review und Lessons Learned eindeutig beschrieben
+M01-734	bestaetigt	Z023: Halluzination ist die einzige zutreffende Grenze
