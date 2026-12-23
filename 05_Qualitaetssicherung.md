@@ -116,7 +116,7 @@ Kunden.**
 ### Audits und Prüfverfahren
 
 Ein **Audit** ist eine **systematische, unabhängige Untersuchung**, ob Prozesse und Ergebnisse den
-festgelegten Anforderungen entsprechen — und ob diese Anforderungen wirksam sind. Geprüft wird
+festgelegten Anforderungen entsprechen — und ob die Anforderungen wirksam umgesetzt sind. Geprüft wird
 gegen einen Maßstab (Norm, Richtlinie, Vertrag), nicht nach Gefühl.
 
 | | **Internes Audit** | **Externes Audit** |
