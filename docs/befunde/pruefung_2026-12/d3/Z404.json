@@ -1,0 +1,531 @@
+{
+ "M06-119": {
+  "blind": "Vertraulichkeit: Hoch (Zugriff auf personenbezogene Kundendaten, DSGVO-Verstoß und Imageschaden bei Verlust/Diebstahl). Integrität: Hoch (verfälschte Kundendaten führen zu falschen Rechnungen/Aufträgen). Verfügbarkeit: Normal (Ausfall eines Notebooks ist durch Ersatzgerät überbrückbar, Daten liegen zentral).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Vertraulichkeit: hoch, da über das Gerät personenbezogene Kundendaten zugänglich sind und eine Offenlegung DSGVO-Bußgelder und Reputationsschäden mit beträchtlicher Auswirkung nach sich ziehen kann. Integrität: hoch, weil unbemerkte Manipulationen an Stammdaten zu fehlerhaften Aufträgen und Rechnungen führen. Verfügbarkeit: normal, da ein Ausfall durch ein Ersatzgerät kurzfristig kompensiert werden kann und die Daten zentral auf dem Server liegen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Also dass keiner Fremdes die Kundensachen sehen darf, ist echt wichtig, ich würd sehr hoch sagen, weil wenn das Ding im Zug geklaut wird und da vielleicht auch Bankdaten und Verträge drauf sind, kann das die Firma richtig kaputt machen. Dass die Daten stimmen und keiner was rumändert, ist hoch, sonst geht falsche Ware an den falschen Kunden und es gibt Ärger. Dass das Notebook immer läuft, ist nur normal, der kann ja solange an einem anderen Rechner arbeiten.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "C: Hoch - Kundendaten, DSGVO, Diebstahlrisiko mobil, Imageverlust. I: Normal - führende Daten auf zentralem Server mit Backup, lokale Fehler schnell korrigierbar, Schaden begrenzt. A: Normal - Ersatznotebook vorhanden, Ausfall von einem Tag verkraftbar.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Die Vertraulichkeit ist hoch, weil auf dem Notebook Kundendaten erreichbar sind und bei Diebstahl Strafen nach DSGVO drohen.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Vertraulichkeit: normal, weil das Notebook mit einem Passwort geschützt ist und deshalb nichts passieren kann. Integrität: normal, weil ein Virenscanner installiert ist. Verfügbarkeit: normal, weil es ein Backup gibt.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Schutzbedarf ist, wie wahrscheinlich ein Angriff ist. Vertraulichkeit: sehr hoch, weil Notebooks oft geklaut werden. Integrität: normal, weil selten jemand Daten ändert. Verfügbarkeit: sehr hoch, weil Akkus häufig ausfallen.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Vertraulichkeit: normal, da diese nur sicherstellt, dass das Gerät jederzeit erreichbar ist. Integrität: hoch, weil Unbefugte die Kundendaten nicht lesen dürfen. Verfügbarkeit: hoch, weil die Daten nicht verändert werden dürfen.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: Wer die Begründungen der Schutzziele vertauscht oder Stufen mit Wahrscheinlichkeit begründet, trifft trotzdem alle Wörter. Nähe von Schutzziel und Stufe prüft der Wortvergleich nicht.",
+  "fragetext": 0
+ },
+ "M06-202": {
+  "blind": "Social Engineering ist die gezielte Manipulation von Menschen, um an vertrauliche Informationen, Zugänge oder Geld zu kommen. Ausgenutzt werden z. B. Hilfsbereitschaft, Vertrauen, Respekt vor Autorität, Angst, Neugier und Zeitdruck.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Social Engineering bezeichnet Angriffe, bei denen nicht die Technik, sondern der Mensch manipuliert wird. Angreifer nutzen Hilfsbereitschaft, Vertrauen und Autoritätshörigkeit aus, um an vertrauliche Informationen oder Zugangsdaten zu gelangen und so in Systeme einzudringen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist, wenn jemand einen reinlegt, zum Beispiel am Telefon so tut, als wäre er der Chef, und Druck macht. Dabei wird ausgenutzt, dass man Schiss hat, nett sein will oder neugierig ist. Der will dann, dass man ihm das Passwort sagt oder Geld überweist.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Manipulation von Personen; ausgenutzt: Neugier, Angst, Gutgläubigkeit, Zeitdruck/Stress; Ziel: Passwörter, Daten, Zutritt, Geld, Einschleusen von Schadsoftware",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Social Engineering heißt, dass Angreifer Menschen manipulieren statt Technik zu knacken, zum Beispiel durch einen erfundenen Anruf vom IT-Support.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Social Engineering ist ein Virus, der sich über E-Mails verbreitet und Sicherheitslücken im Betriebssystem ausnutzt, um Daten zu verschlüsseln.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Social Engineering ist die sozialverträgliche Gestaltung von IT-Systemen, bei der die Hilfsbereitschaft und das Vertrauen der Mitarbeiter genutzt werden, um die Akzeptanz neuer Software zu erhöhen.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Social Engineering ist ein technischer Angriff, bei dem per Brute Force Passwörter durchprobiert werden. Ausgenutzt wird die Schwäche der Verschlüsselung, Ziel ist die Überlastung des Servers.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": "",
+  "fragetext": 0
+ },
+ "M06-308": {
+  "blind": "Z. B.: Updates/Patches einspielen und automatisieren (T), nicht benötigte Dienste/Rollen und Ports deaktivieren bzw. Firewall restriktiv (T), Rechtekonzept nach Least Privilege mit festgelegten Admin-Zuständigkeiten (O), Patch-/Passwortrichtlinie und Dokumentation (O).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Deaktivieren nicht benötigter Rollen, Features und Dienste zur Reduktion der Angriffsfläche (T)",
+     "Konfiguration der Windows Defender Firewall nach dem Whitelisting-Prinzip, nur erforderliche Ports offen (T)",
+     "Verbindliches Berechtigungskonzept nach dem Least-Privilege-Prinzip mit getrennten Administratorkonten (O)",
+     "Patchmanagement-Richtlinie mit Verantwortlichen, Wartungsfenstern und Dokumentation (O)"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Immer gleich die neuesten Updates draufmachen, am besten automatisch (T)",
+     "Das Standard-Adminkonto umbenennen und ein langes, schweres Passwort nehmen (T)",
+     "Aufschreiben, wer überhaupt Admin sein darf, und das vom Chef absegnen lassen (O)",
+     "Den Server in einen abgeschlossenen Raum stellen und festlegen, wer den Schlüssel bekommt (O)"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Virenschutz installieren, Echtzeitscan (T)",
+     "RDP nur über VPN mit MFA (T)",
+     "Mitarbeiterschulung Admins (O)",
+     "Backup- und Notfallkonzept, Restore-Test-Plan (O)"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Sicherheitsupdates regelmäßig installieren (T)",
+     "Nicht benötigte Dienste abschalten (T)",
+     "",
+     ""
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Updates installieren (O)",
+     "Firewall konfigurieren (O)",
+     "Admin-Schulung durchführen (T)",
+     "Berechtigungskonzept schriftlich festlegen (T)"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Alle Benutzer zu lokalen Administratoren machen, damit es keine Rechteprobleme gibt (O)",
+     "Windows-Firewall deaktivieren, weil es schon eine Hardware-Firewall gibt (T)",
+     "RAID 5 als Datensicherung einrichten (T)",
+     "Server regelmäßig neu starten (O)"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Least Privilege: jedem Dienstkonto Domänen-Admin-Rechte geben (T)",
+     "Angriffsfläche vergrößern, indem alle Rollen vorinstalliert werden (T)",
+     "Patchmanagement: Updates dauerhaft deaktivieren, um die Integrität zu wahren (O)",
+     "Hashing der Festplatte zur Sicherung der Vertraulichkeit (O)"
+    ],
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: Vertauschte Zuordnung T/O und Maßnahmen ins Gegenteil verdreht (Least Privilege mit Domänen-Admin) bekommen die Punkte, weil die Fachwörter stimmen; steht seit Z310 in offen.md.",
+  "fragetext": 0
+ },
+ "M06-544": {
+  "blind": "a) Voll: alle Daten; inkrementell: Änderungen seit der letzten Sicherung beliebiger Art (Restore: Voll plus alle Inkremente); differenziell: Änderungen seit der letzten Vollsicherung (Restore: Voll plus letztes Differential). b) Z. B. wöchentliche Voll-, tägliche differenzielle und mindestens stündliche inkrementelle Sicherung (RPO 1 h), schnelle Disk-Sicherung getrennt vom NAS, Images, Ersatzhardware und Restore-Tests (RTO 4 h). Zusatz: 3 Kopien, 2 Medien, 1 extern; GVS liefert lange Versionshistorie bei begrenztem Medienbedarf.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "a) Die Vollsicherung erfasst den gesamten Datenbestand. Die inkrementelle Sicherung speichert nur die Änderungen seit der letzten Sicherung (voll oder inkrementell), die differenzielle alle Änderungen seit der letzten Vollsicherung; zur Wiederherstellung braucht man entsprechend die Vollsicherung plus alle Inkremente bzw. plus das letzte Differential. b) Wöchentlich Voll, täglich differenziell, stündlich inkrementell bzw. Transaktionslog-Sicherung auf ein separates Backupsystem: damit ist das RPO von 1 h erfüllt, und mit Disk-basierten Images, Ersatzhardware und getesteten Wiederanlaufplänen das RTO von 4 h. Zusatz: 3-2-1 bedeutet drei Kopien auf zwei verschiedenen Medien, eine davon außer Haus; GVS (täglich, wöchentlich, monatlich) erlaubt weit zurückreichende Stände bei geringem Medienbedarf.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "a) Bei ganz wird immer alles kopiert. Bei inkrementell nur das, was seit dem letzten Mal dazugekommen ist, egal was das letzte Mal war, und beim Zurückholen braucht man alle Stücke. Bei differenziell alles, was sich seit der letzten ganzen Kopie geändert hat, da braucht man nur die ganze und die neueste. b) Ich würde sonntags alles sichern und dann jede Stunde nur die Änderungen, damit höchstens eine Stunde weg ist, und auf schnelle Festplatten plus ein Ersatzserver bereitstellen und das Zurückspielen üben, damit man in 4 Stunden wieder arbeiten kann. Zusatz: 3 mal die Daten, 2 verschiedene Speicherarten, 1 woanders; und mit Tages-, Wochen- und Monatsständen kann man auch auf ganz alte Versionen zurück, wenn ein Fehler erst spät auffällt, ohne ewig viele Bänder.",
+    "punkte": 0.83
+   },
+   {
+    "art": "richtig",
+    "a": "a) Voll = alles; inkrementell = Änderungen seit letzter Sicherung, Restore Voll + alle Inkremente; differenziell = Änderungen seit letzter Vollsicherung, Restore Voll + letzte Diff. b) Voll Sa, inkrementell stündlich (RPO 1 h); Replikation auf zweiten Server + Snapshots, Failover für kritische Systeme (RTO 4 h). Zusatz: 3 Kopien, 2 Medientypen, 1 offsite; GVS: Sohn täglich, Vater wöchentlich, Großvater monatlich, lange Historie, wenig Medien, Schutz vor spät erkannter Ransomware",
+    "punkte": 0.83
+   },
+   {
+    "art": "halb",
+    "a": "a) Vollsicherung sichert alles, inkrementell nur die Änderungen seit der letzten Sicherung, differenziell die Änderungen seit der letzten Vollsicherung. b) Keine weitere Angabe zur Strategie, außer dass man täglich sichern sollte.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "a) Inkrementell sichert alle Änderungen seit der letzten Vollsicherung, differenziell nur die Änderungen seit der letzten Sicherung. b) Stündlich differenziell und wöchentlich voll. Zusatz: 3-2-1 heißt drei Medien, zwei Standorte, eine Kopie.",
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": "a) Voll sichert alles, inkrementell und differenziell sind im Grunde dasselbe und sichern geänderte Dateien. b) Ein RAID 1 im NAS reicht, weil die Daten sofort gespiegelt werden und damit kein Backup mehr nötig ist. Zusatz: GVS heißt, dass drei Administratoren sichern.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "a) Die Vollsicherung ist die Basis, inkrementell und differenziell bauen darauf auf. b) Eine tägliche Vollsicherung um Mitternacht erfüllt das RPO von 4 Stunden und das RTO von 1 Stunde. Zusatz: Die 3-2-1-Regel verlangt 3 Vollsicherungen, 2 inkrementelle und 1 differenzielle; GVS spart Strom.",
+    "punkte": 0
+   }
+  ],
+  "grund": "0,75 für vertauschte inkrementelle und differenzielle Sicherung: beide Beschreibungen kommen vor, nur an der falschen Stelle. Bekannte Grenze, keine vollen Punkte.",
+  "fragetext": 0
+ },
+ "M07-215": {
+  "blind": "Bei der Falschlieferung (aliud) wird eine andere als die vereinbarte Sache geliefert; bei der Schlechtleistung ist es die richtige Sache, aber mit Mangel. Nach § 434 Abs. 5 BGB steht die Falschlieferung dem Sachmangel gleich.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein aliud liegt vor, wenn der Verkäufer eine andere als die vertraglich geschuldete Sache liefert. Bei der Schlechtleistung wird dagegen der richtige Leistungsgegenstand geliefert, er weist aber einen Sachmangel auf. Kaufrechtlich steht die Falschlieferung nach § 434 Abs. 5 BGB dem Sachmangel gleich.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Falsch geliefert heißt, ich hab einen Drucker bestellt und kriege einen Scanner, also was ganz anderes. Schlecht geliefert heißt, es kommt schon der Drucker, den ich wollte, aber der ist kaputt oder druckt Streifen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "aliud: andere Ware als bestellt (z. B. Switch 24 Port statt 48 Port), auch wenn selbst fehlerfrei; Schlechtleistung: richtige Ware, aber mangelhafte Qualität/Beschaffenheit (z. B. defekter Port)",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Eine Falschlieferung ist, wenn etwas anderes geliefert wird als bestellt war, zum Beispiel Monitore statt Notebooks.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Falschlieferung ist, wenn die bestellte Ware beschädigt ankommt. Schlechtleistung ist, wenn eine ganz andere Ware geliefert wird.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Ein aliud ist, wenn zu wenig Stück geliefert werden. Schlechtleistung ist, wenn zu spät geliefert wird.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die Falschlieferung (aliud) ist eine Form des Lieferverzugs nach § 286 BGB, während die Schlechtleistung einen Sachmangel darstellt; nur bei der Schlechtleistung hat der Käufer Gewährleistungsrechte.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: Genau vertauschte Begriffe (aliud = beschädigt, Schlechtleistung = andere Ware) enthalten dieselben Wörter wie die richtige Antwort.",
+  "fragetext": 0
+ },
+ "M07-307": {
+  "blind": "Gefahrenübergang: Zeitpunkt, ab dem das Risiko des zufälligen Untergangs oder der zufälligen Verschlechterung vom Auftragnehmer auf den Auftraggeber übergeht; beim Werkvertrag mit der Abnahme (§ 644 BGB).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Mit der Abnahme geht die Gefahr des zufälligen Untergangs und der zufälligen Verschlechterung des Werks vom Unternehmer auf den Besteller über (§ 644 BGB). Vorher trägt der Unternehmer das Risiko.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ab dem Moment, wo der Kunde sagt, passt so, ich nehme das, ist es sein Pech, wenn danach ohne Schuld von jemandem was kaputtgeht, zum Beispiel durch Blitz oder Wasser. Davor muss die Firma, die es gebaut hat, auf eigene Kosten nochmal ran.",
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": "Zeitpunkt: Abnahme; Risiko zufälliger Untergang/Verschlechterung: Auftragnehmer -> Auftraggeber; danach Vergütung auch bei zufälligem Schaden",
+    "punkte": 0.67
+   },
+   {
+    "art": "halb",
+    "a": "Beim Gefahrenübergang geht ein Risiko vom Auftragnehmer auf den Kunden über.",
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Beim Gefahrenübergang geht mit der Abnahme das Risiko vom Auftraggeber auf den Auftragnehmer über, der nun für alle Schäden haftet.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Gefahrenübergang heißt, dass mit der Abnahme die Gewährleistung endet und der Kunde keine Mängel mehr reklamieren kann.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Der Gefahrenübergang ist der Eigentumsübergang: Mit vollständiger Bezahlung geht die Gefahr des zufälligen Untergangs auf den Besteller über, unabhängig von der Abnahme.",
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Grenze: Risiko in die falsche Richtung verschoben (Auftraggeber auf Auftragnehmer) trifft dieselben Wörter. Die Alltagsantwort (0,67) nennt die Abnahme nicht beim Namen, die Stichwortantwort (0,67) nicht, was vor der Abnahme gilt.",
+  "fragetext": 0
+ },
+ "M07-310": {
+  "blind": "Service-Credits sind im SLA vereinbarte Gutschriften bzw. Preisnachlässe, wenn zugesagte Service Level nicht eingehalten werden. Sie dienen als Anreiz und pauschaler Ausgleich und werden meist gestaffelt als Prozentsatz der Gebühr mit Obergrenze festgelegt.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Service-Credits sind vertraglich vereinbarte Gutschriften, die der Provider bei Unterschreitung eines Service Levels gewährt. Sie schaffen einen finanziellen Anreiz zur Einhaltung der zugesagten Qualität und kompensieren den Kunden pauschal.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Wenn der Dienstleister nicht schafft, was er versprochen hat, also der Server zu lange steht, muss der Kunde beim nächsten Mal weniger zahlen. Wie viel, steht vorher im Vertrag, zum Beispiel je schlimmer, desto mehr Prozent vom Monatspreis.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Gutschrift bei SLA-Verstoß; gestaffelt nach Abweichung (z. B. Verfügbarkeit < 99,5 % = 10 %, < 99 % = 25 % Monatsentgelt); gedeckelt; mit Rechnung verrechnet",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Service-Credits sind Gutschriften, die der Kunde vom Anbieter bekommt, wenn das SLA nicht eingehalten wird.",
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Service-Credits sind Bonuszahlungen des Kunden an den Dienstleister, wenn dieser die vereinbarten Service Level übertrifft.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Mit Service-Credits kauft der Kunde im Voraus Punkte, die er am Telefon gegen eine bevorzugte Bearbeitung seiner Tickets eintauschen kann.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Service-Credits sind KPIs im SLA, mit denen die Verfügbarkeit gemessen wird; sie werden vom Provider nach Vertragsabschluss einseitig festgelegt, um die Reaktionszeit zu dokumentieren.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": "",
+  "fragetext": 0
+ },
+ "M07-403": {
+  "blind": "Nein: Nach § 49 Abs. 2 HGB darf ein Prokurist Grundstücke nur veräußern oder belasten, wenn ihm diese Befugnis besonders erteilt wurde. Ohne sie handelt er ohne Vertretungsmacht, das Geschäft ist schwebend unwirksam und wird nur durch Genehmigung der eG (Vorstand) wirksam (§ 177 BGB).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Das Geschäft ist nicht wirksam. Die Prokura umfasst nach § 49 Abs. 1 HGB zwar alle Geschäfte, die der Betrieb eines Handelsgewerbes mit sich bringt, nach Abs. 2 aber nicht die Veräußerung und Belastung von Grundstücken ohne besondere Befugnis. Der Vertrag ist schwebend unwirksam (§ 177 BGB) und bedarf der Genehmigung durch den Vorstand.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Nee, das darf der nicht einfach. Er kann zwar fast alles für die Firma machen, aber Grund und Boden verkaufen geht nur, wenn man ihm das extra erlaubt hat, so steht es in Paragraf 49. Der Verkauf hängt erstmal in der Luft und gilt nur, wenn der Vorstand nachträglich Ja sagt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "unwirksam (schwebend); § 49 II HGB: Grundstücksveräußerung/-belastung nur mit besonderer Befugnis; Grundstückskauf wäre erlaubt, Verkauf nicht; wirksam erst mit Genehmigung der eG",
+    "punkte": 0.75
+   },
+   {
+    "art": "halb",
+    "a": "Das Geschäft ist nicht wirksam, weil ein Prokurist dafür mehr Rechte bräuchte.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Ja, das Geschäft ist wirksam, weil die Prokura nach § 49 HGB zu allen Arten von Geschäften ermächtigt und eine Beschränkung im Außenverhältnis unwirksam ist.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Nein, denn ein Prokurist darf nach § 49 HGB Grundstücke weder kaufen noch verkaufen, auch nicht mit besonderer Befugnis; das dürfen nur die Genossenschaftsmitglieder.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Nach § 49 Abs. 2 HGB fehlt die besondere Befugnis, was aber nur das Innenverhältnis betrifft: Gegenüber dem Investor ist der Verkauf wirksam, Baumann macht sich lediglich schadensersatzpflichtig.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "0,5 für die Antwort „nur Innenverhältnis“: Sie nennt Absatz 2 und die besondere Befugnis richtig, das Ergebnis ist falsch und bekommt keinen Punkt.",
+  "fragetext": 0
+ },
+ "M07-409": {
+  "blind": "Handlungsvollmacht nach § 54 HGB in Form der Artvollmacht (wiederkehrende Einkäufe einer bestimmten Art, begrenzt auf 500 EUR). Erteilen dürfen sie der Kaufmann/Inhaber bzw. gesetzliche Vertreter, Prokuristen und im Rahmen der eigenen Vollmacht auch Handlungsbevollmächtigte.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Passend ist eine Artvollmacht als Form der Handlungsvollmacht (§ 54 HGB), begrenzt auf Einkäufe bis 500 EUR. Erteilen kann sie der Inhaber bzw. die Geschäftsführung als gesetzlicher Vertreter oder ein Prokurist, formlos möglich.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Er braucht so eine kleine Erlaubnis nur für eine bestimmte Sorte von Sachen, die immer wieder vorkommt, also Kleinkram einkaufen bis 500 Euro, das nennt man glaube ich Artvollmacht. Geben darf das der Chef selbst oder jemand mit Prokura, notfalls auch ein Abteilungsleiter, der selbst so eine Vollmacht hat, im Rahmen von dem, was er darf.",
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": "Art(handlungs)vollmacht, Limit 500 EUR; Erteilung: Inhaber / Geschäftsführer / Vorstand, Prokurist, Generalhandlungsbevollmächtigter; auch mündlich",
+    "punkte": 0.67
+   },
+   {
+    "art": "halb",
+    "a": "Passend ist eine Artvollmacht, also eine Handlungsvollmacht für eine bestimmte Art von Geschäften.",
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Passend ist die Prokura mit einer Begrenzung auf 500 EUR. Erteilen darf sie jeder Abteilungsleiter, sie muss nicht ins Handelsregister.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Azubi darf überhaupt keine Vollmacht bekommen; er kann nur nach dem Taschengeldparagrafen mit Zustimmung der Eltern einkaufen.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Rechtlich passend ist die Generalhandlungsvollmacht nach § 54 HGB, weil er damit nur einzelne Einkäufe tätigen kann; erteilen darf sie ausschließlich das Registergericht.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Zwei richtige Antworten bekommen 0,67, weil sie Artvollmacht ohne „Handlungsvollmacht“ nennen bzw. mit Klammer schreiben. „Artvollmacht“ auch im ersten Kernpunkt gab einer falschen Antwort volle Punkte und wurde zurückgenommen.",
+  "fragetext": 0
+ },
+ "M07-414": {
+  "blind": "Es dürfte ein Mehrliniensystem (bzw. eine Matrix) vorliegen, weil eine Stelle von mehreren Instanzen Weisungen erhält. Lösung: Einlinien- oder Stabliniensystem mit nur einem Weisungsbefugten, oder bei Beibehaltung klare Trennung fachlicher und disziplinarischer Kompetenzen mit Prioritäts- und Eskalationsregel.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Vermutlich liegt ein Mehrliniensystem vor, da die Stelle zwei weisungsbefugten Instanzen unterstellt ist, was Kompetenzkonflikte erzeugt. Lösung: Umstellung auf ein Stabliniensystem, in dem nur der Teamleiter Weisungsrecht hat und die Fachabteilung als beratende Stabsstelle fungiert.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Da hat er wohl zwei Chefs, die ihm beide was sagen dürfen, das heißt Mehrliniensystem. Man sollte klar aufschreiben, wer bei was das letzte Wort hat, zum Beispiel die Fachabteilung nur beim Inhalt und der Teamleiter bei Zeit und Reihenfolge, und wenn sie sich widersprechen, reden die zwei miteinander und nicht der Mitarbeiter muss das ausbaden.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Matrix-/Mehrliniensystem (Doppelunterstellung); Lösung: Einliniensystem, eindeutiger Vorgesetzter, Wünsche der Fachabteilung nur über Teamleiter",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Es liegt ein Mehrliniensystem vor, weil der Mitarbeiter von zwei Stellen Anweisungen bekommt.",
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": "Es liegt ein Einliniensystem vor, weil zwei Linien aufeinandertreffen. Lösung wäre ein Mehrliniensystem, damit die Zuständigkeiten eindeutig sind.",
+    "punkte": 0.8
+   },
+   {
+    "art": "falsch",
+    "a": "Es handelt sich um ein Stabliniensystem, weil die Stäbe Weisungen erteilen. Der Mitarbeiter sollte sich einfach aussuchen, welche Anweisung dringender ist.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Es liegt ein Mehrliniensystem mit eindeutiger Einheit der Auftragserteilung vor; die Widersprüche entstehen durch die zu kleine Leitungsspanne, daher sollte man eine weitere Hierarchieebene mit zusätzlichem Weisungsrecht einführen.",
+    "punkte": 0.6
+   }
+  ],
+  "grund": "0,8 und 0,6: Einlinien- und Mehrliniensystem vertauscht trifft beide Namen. Bekannte Grenze, keine vollen Punkte.",
+  "fragetext": 0
+ },
+ "M07-417": {
+  "blind": "Z. B. (1) Support in First-/Second-Level mit klaren Zuständigkeiten gliedern, damit Standardfälle schnell gelöst werden und Spezialisten entlastet sind; (2) Entscheidungsbefugnisse an die Support-Stellen delegieren bzw. kundenorientierte Teams bilden, um Rückfragen und Schnittstellen zu verringern.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Gliederung in First- und Second-Level-Support mit definierten Zuständigkeiten: Standardanfragen werden sofort erledigt, Spezialisten bearbeiten nur komplexe Fälle, wodurch die Durchlaufzeit sinkt.",
+     "Delegation von Entscheidungskompetenzen an die Supportmitarbeiter, etwa für Ersatzteilbestellungen bis zu einem Limit: Genehmigungsschleifen entfallen und Aufträge werden schneller abgeschlossen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Man macht kleine Teams, die immer dieselben Kunden haben. Dann kennen die deren Sachen schon und der Auftrag muss nicht dauernd an andere weitergegeben und neu erklärt werden.",
+     "Eine Ebene Chefs rausnehmen, damit man nicht über drei Leute fragen muss. So gehen Entscheidungen schneller und der Kunde wartet weniger."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Zentrale Dispositionsstelle: ein Verantwortlicher für Annahme, Priorisierung, Zuweisung; Grund: keine liegengebliebenen oder doppelt bearbeiteten Tickets",
+     "Zusätzliche Stellen bzw. Vertretungsregelung für Engpass-Spezialwissen; Grund: keine Wartezeiten bei Ausfall oder Überlast"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "halb",
+    "a": [
+     "First- und Second-Level-Support einführen, damit einfache Probleme schnell gelöst werden und Experten sich um schwierige kümmern können.",
+     ""
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Mehr Hierarchieebenen einführen, damit jeder Auftrag mehrfach genehmigt wird und dadurch schneller läuft.",
+     "Alle Entscheidungen bei der Geschäftsführung bündeln, weil diese den besten Überblick hat und so die Wartezeit sinkt."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Schnellere Rechner für den Support kaufen, weil dann die Tickets schneller bearbeitet werden.",
+     "Die Mitarbeiter zu Überstunden verpflichten, damit mehr Aufträge geschafft werden."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Lean Management der Aufbauorganisation: ein Mehrliniensystem mit mehreren Weisungsgebern je Mitarbeiter einführen, weil dadurch Schnittstellen und Kompetenzkonflikte vollständig verschwinden.",
+     "Die Leitungsspanne auf eine Person je Führungskraft senken, was die Hierarchie flacher macht und die Wertschöpfung erhöht."
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Die richtige Antwort mit 0,5 schlägt im zweiten Feld zusätzliche Stellen vor; das schließt die Erklärung als Hebel der Aufbauorganisation aus. 0,5 für die falsche Antwort kommt von „Hierarchie flacher“.",
+  "fragetext": 0
+ }
+}

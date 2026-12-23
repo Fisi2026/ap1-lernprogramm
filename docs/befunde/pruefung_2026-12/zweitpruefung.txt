@@ -2059,3 +2059,14 @@ M02-988	bestaetigt	Z414: Unterschied 10,35 € blind getroffen; Vergleich ohne F
 M02-989	bestaetigt	Z414: 3.220, 3.123,40 und 3.193,40 € blind getroffen; 11 % in einem Schritt gibt 0,33
 M02-990	berichtigt	Z414: Laser A 7,6 kaufen stimmt; 7,61 und 6,59 zählten voll, Toleranz jetzt 0,005
 M02-997	berichtigt	Z414: Gesamtnutzwert 7,45 stimmt; Teilnutzwert 2,81 statt 2,8 zählte voll, Toleranz jetzt 0,005
+M06-119	berichtigt	Z404: Normal, hoch, hoch blind getroffen; „wird geklaut“ zählt jetzt bei der Vertraulichkeit
+M06-202	berichtigt	Z404: Begriff blind erklärt wie hinterlegt; „ausgenutzt“ traf „ausgibt“, ein Brute-Force-Angriff bekam dadurch volle Punkte
+M06-308	bestaetigt	Z404: Vier Härtungsmaßnahmen blind passend, auch RDP über VPN zählt; vertauschtes T und O bleibt unerkannt
+M06-544	bestaetigt	Z404: Drei Sicherungsarten, Stundentakt und Restore-Test blind getroffen; tägliche Vollsicherung bekommt 0
+M07-215	bestaetigt	Z404: Andere Sache gegen mangelhafte Sache blind getroffen; genau vertauscht gibt es weiter volle Punkte
+M07-307	berichtigt	Z404: Übergang auf den Besteller nach § 644 BGB blind getroffen; „muss die Firma nochmal ran“ zählt jetzt
+M07-310	berichtigt	Z404: Gutschrift bei verfehltem SLA blind getroffen; „vorher im Vertrag“ und „Prozent vom Monatspreis“ zählen jetzt
+M07-403	berichtigt	Z404: Schwebend unwirksam nach § 49 Abs. 2 HGB blind getroffen; „Grund und Boden“ zählt jetzt als Grundstück
+M07-409	bestaetigt	Z404: Artvollmacht nach § 54 HGB durch Inhaber oder Bevollmächtigte blind getroffen; Prokura bis 500 € bekommt 0,33
+M07-414	bestaetigt	Z404: Mehrliniensystem und Lösung mit nur einem Weisungsweg blind getroffen; alle drei richtigen Antworten voll
+M07-417	berichtigt	Z404: Befugnisse verlagern und Teams nach Kunden blind getroffen; „Alle Entscheidungen bündeln“ und bloße „Kompetenzkonflikte“ zählen nicht mehr
