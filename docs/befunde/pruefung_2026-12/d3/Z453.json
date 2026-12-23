@@ -1,0 +1,337 @@
+{
+ "M06-022": {
+  "blind": "Angriffsfläche; Schwachstellen; bekannte Zugangsdaten; Auffälligkeiten",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-023": {
+  "blind": "Option 1: melden und vom Netz trennen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Trennen stoppt die Ausbreitung, Melden bringt die Zuständigen ins Spiel.",
+   "Falsch: Neu aufgesetzt wird erst nach dem Sichern der Spuren.",
+   "Falsch: Jede Stunde Warten vergrößert den möglichen Schaden.",
+   "Falsch: Ohne Protokolle lässt sich der Hergang nicht klären."
+  ],
+  "grund": ""
+ },
+ "M06-024": {
+  "blind": "Option 1: 72 Stunden",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: So steht die Frist gegenüber der Behörde im Gesetz.",
+   "Falsch: Ein Monat gilt für Auskünfte, nicht für Pannen.",
+   "Falsch: 14 Tage kommen dafür in der Verordnung nicht vor.",
+   "Falsch: Die Pflicht hängt nicht vom Wunsch eines Kunden ab."
+  ],
+  "grund": ""
+ },
+ "M06-025": {
+  "blind": "Option 1: RAID 1",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Beide Platten tragen denselben Inhalt.",
+   "Falsch: Hier wird verteilt und nichts doppelt gespeichert.",
+   "Falsch: Hier sichert verteilte Parität ab drei Platten.",
+   "Falsch: Hier sichert doppelte Parität ab vier Platten."
+  ],
+  "grund": ""
+ },
+ "M06-026": {
+  "blind": "0 Striping; 1 Spiegel; 5 Parität; 6 doppelte Parität; 10 gespiegelte Paare",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-027": {
+  "blind": "Option 1: 3",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Ab drei Platten lohnt sich verteilte Parität.",
+   "Falsch: Mit zwei Platten geht nur Verteilen oder Spiegeln.",
+   "Falsch: Vier ist die Untergrenze bei Level 6 und 10.",
+   "Falsch: Fünf geht, ist aber nicht das Mindeste."
+  ],
+  "grund": ""
+ },
+ "M06-030": {
+  "blind": "Option 1: Anwendungen und Daten erfassen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Schutzbedarf leitet sich aus den Anwendungen und Daten ab.",
+   "Falsch: Maßnahmen setzen voraus, dass der Bedarf bekannt ist.",
+   "Falsch: Bausteine werden erst nach der Bestandsaufnahme zugeordnet.",
+   "Falsch: Eine Risikoanalyse folgt erst bei erhöhtem Bedarf."
+  ],
+  "grund": ""
+ },
+ "M06-035": {
+  "blind": "Hot Spare; automatisch",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-036": {
+  "blind": "Option 1: Intrusion Detection System",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Intrusion heißt Eindringen, Detection heißt Erkennung.",
+   "Falsch: Speicher hat mit Angriffserkennung nichts zu tun.",
+   "Falsch: Dieser Ausdruck ist kein Fachbegriff.",
+   "Falsch: Ein solches Gerät gibt es unter dem Namen nicht."
+  ],
+  "grund": ""
+ },
+ "M06-037": {
+  "blind": "IDS: nur Alarm, passiv, Betrieb ungestört; IPS: verwirft, inline, kann blockieren",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-041": {
+  "blind": "False Positive; False Negative",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-044": {
+  "blind": "Option 1: alles verloren",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Ohne die zweite Hälfte der Blöcke ist der Verbund unbrauchbar.",
+   "Falsch: Verteilt werden Blöcke, nicht ganze Dateien.",
+   "Falsch: Die zweite Platte hält keine Kopie.",
+   "Falsch: Weiterlaufen im Notbetrieb setzt Redundanz voraus."
+  ],
+  "grund": ""
+ },
+ "M06-047": {
+  "blind": "Hardware: Controller, Puffer; Software: Betriebssystem, belastet CPU",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-049": {
+  "blind": "Option 1: Prüfsummenvergleich",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der gespeicherte Hash passt nicht mehr zur Datei.",
+   "Falsch: Am Spiegelport sieht man Pakete, keine Dateien.",
+   "Falsch: Portregeln merken nichts von Änderungen auf der Platte.",
+   "Falsch: Verschlüsselung meldet keine Änderungen."
+  ],
+  "grund": ""
+ },
+ "M06-056": {
+  "blind": "0 keinen; 1 einen; 5 einen; 6 zwei",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-057": {
+  "blind": "Option 1: Wiederherstellen auf Ersatzplatte",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Danach ist die Redundanz wieder vollständig.",
+   "Falsch: Neu einrichten löscht die Daten, das ist kein Rebuild.",
+   "Falsch: Das wäre ein Restore aus der Sicherung.",
+   "Falsch: Umverteilen ersetzt keine ausgefallene Platte."
+  ],
+  "grund": ""
+ },
+ "M06-061": {
+  "blind": "Option 1: Portscan",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: So sucht jemand nach erreichbaren Diensten.",
+   "Falsch: Ein Update nutzt wenige feste Ziele.",
+   "Falsch: Bei einem Ausfall käme gar kein Verkehr an.",
+   "Falsch: DHCP-Fehler betreffen die Adressvergabe der Clients."
+  ],
+  "grund": ""
+ },
+ "M06-065": {
+  "blind": "Option 2: einzeln nach Adresse, Protokoll, Port",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Inhalte bis Schicht 7 prüft ein Application-Level-Gateway.",
+   "Richtig: Jedes Paket wird für sich an den Regeln gemessen.",
+   "Falsch: Eine Verbindungstabelle hat nur die Stateful Inspection.",
+   "Falsch: Anwendungen erkennt erst eine Next-Generation Firewall."
+  ],
+  "grund": ""
+ },
+ "M06-066": {
+  "blind": "Paketfilter einzeln; Stateful Tabelle; Proxy eigene Verbindungen; NGFW Anwendungen",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-070": {
+  "blind": "Option 1: nur dieser Switch",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Spiegelport liefert Kopien dessen, was dieser Switch weiterleitet.",
+   "Falsch: Verkehr innerhalb der DMZ läuft nicht über diesen Switch.",
+   "Falsch: Logdateien eines Rechners prüft ein HIDS.",
+   "Falsch: Abgewiesenes kommt am Switch im LAN gar nicht an."
+  ],
+  "grund": ""
+ },
+ "M06-072": {
+  "blind": "vor Firewall alles; LAN nur Durchgelassenes; DMZ erreichbare Server; HIDS ein Server",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-074": {
+  "blind": "Option 1: 4",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Zwei Paare zu je zwei Platten.",
+   "Falsch: Ein einzelnes Paar ist nur RAID 1.",
+   "Falsch: Eine Platte hätte keinen Partner.",
+   "Falsch: Drei Paare gehen, sind aber mehr als nötig."
+  ],
+  "grund": ""
+ },
+ "M06-101": {
+  "blind": "Option 1: Verfügbarkeit",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Das System steht dem Betrieb nicht zur Verfügung.",
+   "Falsch: Von eingesehenen Daten ist nicht die Rede.",
+   "Falsch: Verändert sind die Daten zwar, im Vordergrund steht aber der Ausfall.",
+   "Falsch: Um die Echtheit eines Absenders geht es nicht."
+  ],
+  "grund": ""
+ },
+ "M06-115": {
+  "blind": "Angriffsfläche; Schwachstellen; Schaden begrenzen; erkennen",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-117": {
+  "blind": "Wissen: Passwort, PIN; Besitz: Smartphone, Token; Biometrie: Fingerabdruck",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-204": {
+  "blind": "technische; organisatorische; 32",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-207": {
+  "blind": "Lohnbuchhaltung; Dateiserver; Technikbereich; VPN",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-210": {
+  "blind": "Option 1: Heuristik",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Beurteilt wird, was der Code tun könnte.",
+   "Falsch: Ohne Eintrag in der Datenbank gibt es kein Muster zum Vergleichen.",
+   "Falsch: Das sagt nur, wann gesucht wird, nicht wie.",
+   "Falsch: Das geschieht erst nach dem Erkennen."
+  ],
+  "grund": ""
+ },
+ "M06-211": {
+  "blind": "Muster; laufende Programme; beim Zugriff; isolieren",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-212": {
+  "blind": "Optionen 1, 2, 3",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Neue Schadsoftware erkennt nur ein aktueller Stand.",
+   "Richtig: So wird jeder Dateizugriff geprüft.",
+   "Richtig: Bei 40 Rechnern behält man nur so den Überblick.",
+   "Falsch: Offene Lücken im System schließt kein Virenschutz.",
+   "Falsch: Ein Fehlalarm wäre dann nicht mehr rückgängig zu machen."
+  ],
+  "grund": ""
+ },
+ "M06-213": {
+  "blind": "Option 1: ausgehend blockieren",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die Regel trifft genau dieses Programm in der richtigen Richtung.",
+   "Falsch: Von außen kommt hier keine Verbindung.",
+   "Falsch: Damit wäre auch das Surfen über HTTPS gesperrt.",
+   "Falsch: Ohne Firewall ist nichts gesperrt."
+  ],
+  "grund": ""
+ },
+ "M06-215": {
+  "blind": "Optionen 1, 2, 3",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Andere Geräte im Netz schützt sie nicht.",
+   "Richtig: Sie weiß, welches Programm die Verbindung will.",
+   "Richtig: In einer Windows-Domäne geht das über Gruppenrichtlinien.",
+   "Falsch: Am Netzübergang braucht es weiter eine eigene Firewall.",
+   "Falsch: Ab Werk ist ausgehender Verkehr erlaubt."
+  ],
+  "grund": ""
+ },
+ "M06-216": {
+  "blind": "Organisation und Personal; Konzepte; Betrieb; Detektion; IT-Systeme; Infrastruktur",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-217": {
+  "blind": "Option 1: Basis, Standard, erhöht",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: So ist jeder Baustein aufgebaut.",
+   "Falsch: Zusatz-Maßnahmen kennt das heutige Kompendium nicht als Stufe.",
+   "Falsch: Das sind Wege der Absicherung für das ganze Unternehmen.",
+   "Falsch: Diese Einteilung stammt aus dem Datenschutz."
+  ],
+  "grund": ""
+ },
+ "M06-219": {
+  "blind": "Option 1: nur für die Zukunft",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Frühere Sendungen beruhten auf einer gültigen Einwilligung.",
+   "Falsch: Rückwirkend ändert der Widerruf nichts.",
+   "Falsch: Eine strengere Form als bei der Einwilligung ist nicht erlaubt.",
+   "Falsch: Eine Bindung auf Zeit gibt es bei der Einwilligung nicht."
+  ],
+  "grund": ""
+ },
+ "M06-222": {
+  "blind": "Option 1: gesteuerter Prozess",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Es bewertet Risiken und prüft regelmäßig nach.",
+   "Falsch: Eine Bedienoberfläche ist noch kein Managementsystem.",
+   "Falsch: Die Maßnahmen bleiben nötig, und ein Zertifikat läuft ab.",
+   "Falsch: Verantwortlich bleibt die Leitung des Unternehmens."
+  ],
+  "grund": ""
+ },
+ "M06-223": {
+  "blind": "Risiken und Festlegen; Umsetzen; Audits; Verbessern",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-224": {
+  "blind": "Option 1: pseudonymisiert",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Über die Liste kommt man wieder zum Namen.",
+   "Falsch: Weglassen des Namens allein macht Daten nicht anonym.",
+   "Falsch: Eine Nummer ist keine Verschlüsselung und ersetzt keine Rechtsgrundlage.",
+   "Falsch: Es zählt das Unternehmen als Ganzes, nicht die einzelne Abteilung."
+  ],
+  "grund": ""
+ },
+ "M06-226": {
+  "blind": "Option 1: Donnerstag 9 Uhr",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Gezählt wird ab der Kenntnis am Montag.",
+   "Falsch: Der Zeitpunkt des Diebstahls startet die Frist nicht.",
+   "Falsch: Ein Monat gilt für Auskünfte an Betroffene.",
+   "Falsch: Melden muss das Unternehmen selbst."
+  ],
+  "grund": ""
+ }
+}

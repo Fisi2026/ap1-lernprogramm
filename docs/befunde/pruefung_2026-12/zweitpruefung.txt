@@ -2264,3 +2264,42 @@ M06-009	bestaetigt	Z452: Bezugspunkt Vollsicherung und tägliches Wachsen schlie
 M06-012	bestaetigt	Z452: Signatur stützt auch die Integrität, durch Hashwert und Zertifikat bleibt die Zuordnung eindeutig.
 M06-015	bestaetigt	Z452: Je Lücke steht genau eines der drei Ziele zur Wahl, also keine Vertauschung möglich.
 M06-021	bestaetigt	Z452: Minimal heißt aufgabenbezogen je Konto; gleiche Rechte für alle oder nachträgliches Entziehen widersprechen dem.
+M06-022	bestaetigt	Z453: Vier Härtungsschritte und ihre Ziele passen je einmal; kürzere Antwortzeiten sind kein Ziel der Härtung.
+M06-023	bestaetigt	Z453: Eindämmen und melden kommt vor dem Aufräumen; Löschen und Neuaufsetzen zerstören Spuren.
+M06-024	bestaetigt	Z453: Art. 33 nennt 72 Stunden ab Bekanntwerden; Monat und 14 Tage gehören nicht hierher.
+M06-025	bestaetigt	Z453: Spiegelung auf zwei Platten ist nur Level 1; Level 5 und 6 rechnen mit Parität.
+M06-026	bestaetigt	Z453: Fünf Level eindeutig; feste Paritätsplatte wäre RAID 4, JBOD bleibt ebenfalls übrig.
+M06-027	bestaetigt	Z453: Zwei Datenanteile und ein Paritätsanteil brauchen drei Platten.
+M06-030	berichtigt	Z453: „Feststellen“ stand im Fragetext und nur in der Lösung; jetzt „Erfassen“, die Reihenfolge stimmt.
+M06-035	bestaetigt	Z453: Bereitstehende Platte und selbsttätiger Rebuild gehören zusammen; Parity Drive ist im Betrieb belegt.
+M06-036	bestaetigt	Z453: Abkürzung ist eindeutig, die anderen drei Langformen sind erfunden oder bedeuten anderes.
+M06-037	berichtigt	Z453: Alarm schlägt auch ein IPS; das Merkmal nennt jetzt „greift nicht ein“ und ist eindeutig.
+M06-041	bestaetigt	Z453: Fehlalarm und übersehener Angriff sind klar beschrieben, die True-Werte wären richtige Urteile.
+M06-044	bestaetigt	Z453: Blöcke jeder Datei liegen auf beiden Platten, Redundanz fehlt.
+M06-047	bestaetigt	Z453: Rechenarbeit im Controller gegen Rechenarbeit in der Server-CPU trennt alle vier Merkmale.
+M06-049	bestaetigt	Z453: Geänderte Dateien fallen am abweichenden Hashwert auf; Spiegelport gehört zum netzbasierten System.
+M06-056	berichtigt	Z453: Plattenzahl beim Spiegel fehlte, drei Platten verkraften zwei Ausfälle; „zwei Platten“ ergänzt.
+M06-057	bestaetigt	Z453: Quelle sind Spiegel oder Parität, nicht das Backup; Levelwechsel heißt Migration.
+M06-061	bestaetigt	Z453: Eine Quelle, viele Ports, kurze Zeit ist das typische Bild.
+M06-065	bestaetigt	Z453: Zustandslos heißt ohne Verbindungstabelle; Inhalte sieht erst ein Proxy oder eine NGFW.
+M06-066	bestaetigt	Z453: Vier Bauarten über je ein Alleinstellungsmerkmal; reine MAC-Prüfung bleibt übrig.
+M06-070	berichtigt	Z453: Lösung wiederholte den Fragetext, und am Spiegelport sieht man auch Pakete aus dem Segment hinaus; genauer gefasst.
+M06-072	berichtigt	Z453: „im LAN“ stand links und rechts; Beschreibung nennt jetzt das interne Netz.
+M06-074	bestaetigt	Z453: Zwei Spiegelpaare sind das Mindeste, also vier Platten.
+M06-101	bestaetigt	Z453: 48 Stunden Stillstand trifft zuerst die Verfügbarkeit; „primär“ grenzt die Nebenwirkung auf die Integrität ab.
+M06-115	bestaetigt	Z453: Least Privilege begrenzt den Schaden, Logging macht ihn sichtbar; mehr Leistung bleibt übrig.
+M06-117	bestaetigt	Z453: Fünf Beispiele verteilen sich klar auf drei Faktoren, die App zählt über das Gerät als Besitz.
+M06-204	berichtigt	Z453: Art. 25 nennt solche Maßnahmen auch; „Sicherheit der Verarbeitung“ ergänzt, und der Anfangsbuchstabe T verrät nichts mehr.
+M06-207	berichtigt	Z453: „Serverraum“ enthielt das Wort Raum; jetzt über Lage, Kühlung und Strom beschrieben.
+M06-210	bestaetigt	Z453: Keine Signatur und auffällige Befehle im Code führen zur Heuristik; ausgeführt wurde das Programm noch nicht.
+M06-211	bestaetigt	Z453: Vier Beschreibungen ohne Überschneidung; Festplattenverschlüsselung gehört nicht zum Virenschutz.
+M06-212	bestaetigt	Z453: Aktuell, eingeschaltet und zentral verwaltet ist sinnvoll; abgeschaltete Updates und sofortiges Löschen schaden.
+M06-213	bestaetigt	Z453: Die Verbindung geht vom Programm aus und nur dieses soll gesperrt sein.
+M06-215	berichtigt	Z453: Gruppenrichtlinien setzen Windows voraus, das im Fragetext fehlte; Windows-Firewall als Beispiel ergänzt.
+M06-216	bestaetigt	Z453: Sechs Schichten des Kompendiums stimmen; Anwendungen (APP) und Netze (NET) bleiben übrig.
+M06-217	bestaetigt	Z453: Anforderungsstufen im Baustein nicht mit den drei Vorgehensweisen der Absicherung verwechseln.
+M06-219	bestaetigt	Z453: Widerruf wirkt nach vorn und geht so einfach wie die Einwilligung, also auch per E-Mail.
+M06-222	bestaetigt	Z453: ISMS ist Führung und Ablauf, weder Software noch einmaliges Zertifikat.
+M06-223	bestaetigt	Z453: Vier Tätigkeiten im ISMS passen je zu einer Phase, kein Wort wiederholt den Phasennamen.
+M06-224	bestaetigt	Z453: Zuordnungsliste liegt im selben Unternehmen, der Bezug bleibt also herstellbar.
+M06-226	berichtigt	Z453: Montag 9 Uhr plus 72 Stunden stimmt; das Wort „möglichst“ im Fragetext verriet die Lösung.

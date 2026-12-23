@@ -1900,7 +1900,7 @@
     "schwierigkeit": 2,
     "frage": "Ein Systemintegrator soll für einen Dateiserver den Schutzbedarf feststellen. Was ist dabei der erste Arbeitsschritt?",
     "optionen": [
-      "Feststellen, welche Anwendungen und Daten auf dem Server liegen und was sie für den Betrieb bedeuten",
+      "Erfassen, welche Anwendungen und Daten auf dem Server liegen und was sie für den Betrieb bedeuten",
       "Die technischen Sicherheitsmaßnahmen auswählen, die für einen Dateiserver üblicherweise vorgesehen sind",
       "Den Server im IT-Grundschutz-Kompendium des BSI dem passenden Baustein zuordnen und diesen umsetzen",
       "Eine Risikoanalyse für alle denkbaren Bedrohungen erstellen und die Eintrittswahrscheinlichkeiten schätzen"
@@ -2156,7 +2156,7 @@
     "frage": "Ordnen Sie die Merkmale dem passenden System zu: IDS oder IPS.",
     "paare": [
       [
-        "Erkennt einen Angriff und löst einen Alarm aus",
+        "Löst bei einem Angriff nur einen Alarm aus, greift aber nicht ein",
         "IDS"
       ],
       [
@@ -2934,7 +2934,7 @@
         "keinen"
       ],
       [
-        "RAID 1",
+        "RAID 1 (zwei Platten)",
         "einen"
       ],
       [
@@ -3462,7 +3462,7 @@
     "schwierigkeit": 1,
     "frage": "Ein netzwerkbasiertes IDS (Intrusion Detection System) ist am Spiegelport des Switches im LAN-Segment (Local Area Network) angeschlossen. Welchen Verkehr kann es auswerten?",
     "optionen": [
-      "Nur den Verkehr des LAN-Segments, an dessen Switch es angeschlossen ist.",
+      "Nur die Kopien der Pakete, die über diesen einen Switch im LAN laufen.",
       "Den Verkehr aller Segmente einschließlich DMZ, weil alle Netze verbunden sind.",
       "Nur die Logdateien und Prozesse des Rechners, auf dem es installiert ist.",
       "Nur die Pakete, die die Firewall vorher abgewiesen und protokolliert hat."
@@ -3538,7 +3538,7 @@
       ],
       [
         "NIDS hinter der Firewall im LAN",
-        "Sieht im LAN nur den durchgelassenen Verkehr – wenige, aussagekräftige Alarme"
+        "Sieht von außen nur, was ins interne Netz durchgelassen wurde – wenige, aussagekräftige Alarme"
       ],
       [
         "NIDS in der DMZ",
@@ -6090,14 +6090,14 @@
     "gebiet": "A3",
     "typ": "dropdown",
     "schwierigkeit": 1,
-    "frage": "TOM steht für ___ und ___ Maßnahmen. Die Rechtsgrundlage für TOM in der DSGVO ist Artikel ___ . Beide Säulen sind notwendig für ein wirksames Datenschutz-Management-System.",
+    "frage": "TOM steht für ___ und ___ Maßnahmen. Die Rechtsgrundlage für TOM zur Sicherheit der Verarbeitung ist in der DSGVO Artikel ___ . Beide Säulen sind notwendig für ein wirksames Datenschutz-Management-System.",
     "luecken": [
       {
         "optionen": [
-          "physische",
+          "taktische",
           "technische",
-          "rechtliche",
-          "personelle"
+          "temporäre",
+          "tarifliche"
         ],
         "loesung": 1
       },
@@ -6225,7 +6225,7 @@
       ],
       [
         "Raum und Infrastruktur",
-        "Der Serverraum samt Klimatisierung und Stromversorgung"
+        "Der abgeschlossene Technikbereich im Keller samt Klimatisierung und Stromversorgung"
       ],
       [
         "Kommunikationsverbindung",
@@ -6532,7 +6532,7 @@
     "gebiet": "A3",
     "typ": "mehrfach",
     "schwierigkeit": 2,
-    "frage": "Welche Aussagen treffen auf eine Personal Firewall zu? (Mehrere Antworten richtig)",
+    "frage": "Welche Aussagen treffen auf eine Personal Firewall wie die Windows-Firewall zu? (Mehrere Antworten richtig)",
     "optionen": [
       "Sie schützt nur den Rechner, auf dem sie installiert ist",
       "Ihre Regeln können für ein bestimmtes Programm gelten",
@@ -6985,7 +6985,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Aus dem verschlossenen Büro der Wittener Immobilienverwaltung GmbH wird am Freitagabend ein unverschlüsseltes Notebook mit Mieterdaten gestohlen. Bemerkt wird der Diebstahl erst am Montag um 9 Uhr. Bis wann soll die Meldung an die Aufsichtsbehörde nach Art. 33 DSGVO möglichst erfolgen?",
+    "frage": "Aus dem verschlossenen Büro der Wittener Immobilienverwaltung GmbH wird am Freitagabend ein unverschlüsseltes Notebook mit Mieterdaten gestohlen. Bemerkt wird der Diebstahl erst am Montag um 9 Uhr. Bis wann soll die Meldung an die Aufsichtsbehörde nach Art. 33 DSGVO erfolgen?",
     "optionen": [
       "Unverzüglich, möglichst bis Donnerstag 9 Uhr – die 72 Stunden laufen ab dem Bekanntwerden am Montag.",
       "Bis spätestens Montagabend – die 72 Stunden laufen bereits ab dem Diebstahl am Freitagabend.",
