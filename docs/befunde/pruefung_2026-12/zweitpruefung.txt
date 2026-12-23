@@ -2040,3 +2040,22 @@ M03-840	berichtigt	Z405: Schicht 2 kennt nur MAC, zwischen Netzen wird geroutet;
 M04-568	berichtigt	Z405: Scope, Ausschluss, Reservierung und Optionen stimmen; Umschreibung mit „nie herausgibt“ und „Beigaben“ bekam 0,25, jetzt voll
 M06-113	bestaetigt	Z405: Aufgabe der CA stimmt, richtige Antworten 0,75 bis 1, Fragetext 0
 M06-620	berichtigt	Z405: Alle vier Maßnahmen stimmen; „niemand mitliest“ und „unsichtbare Wände“ zählen jetzt
+M01-008	bestaetigt	Z414: 9.600, 10.400, 800 € und 8,33 % blind getroffen; 8,34 % verliert den Ergebnispunkt
+M01-107	bestaetigt	Z414: 2.040 + 1.200 + 120 = 3.360 € blind getroffen; nur eine Anfahrt (3.280 €) gibt 0,75
+M01-980	bestaetigt	Z414: SAZ 14 und SEZ 18 blind getroffen; „Tag 18“ im Ergebnisfeld liest die App nicht (fuer_c.md)
+M01-981	bestaetigt	Z414: FEZ 11, SEZ 15, Puffer 4 blind getroffen; 9 (Dauer steckt noch darin) zählt nicht als Ergebnis
+M01-982	bestaetigt	Z414: Zuschlag 588 € auf 3.920 € blind getroffen; 15 % nur auf Personal ergibt 4.370 € und zählt nicht als Ergebnis
+M01-983	bestaetigt	Z414: 36 · 92 = 3.312 und Summe 9.312 € blind getroffen; Zahlendreher 9.321 gibt 0,33
+M01-998	bestaetigt	Z414: 1.800, 5.400 und 10.800 € blind getroffen; nur ein Standort (7.200 €) gibt 0,5
+M02-006	berichtigt	Z414: 7,1 zu 7,5 stimmt; Vorsprung 0,41 zählte voll, Toleranz jetzt 0,005
+M02-101	bestaetigt	Z414: 1.529,10 € blind getroffen; 18 % in einem Schritt (1.521 €) gibt 0,5
+M02-982	bestaetigt	Z414: 2.040, 1.978,80 und 2.058,80 € blind getroffen; abgeschnittene 80 Cent zählen nicht
+M02-983	bestaetigt	Z414: 11.000, 10.780 und 11.020 € blind getroffen; Additionsfehler 11.200 € zählt nicht
+M02-984	bestaetigt	Z414: Unterschied 58,48 € blind getroffen; ohne Fracht 1,52 € zählt nicht als Ergebnis
+M02-985	berichtigt	Z414: 6,85 zu 7,6 stimmt; 7,61 für Dienstleister B zählte voll, Toleranz jetzt 0,005
+M02-986	berichtigt	Z414: 30 Tage, 2,04 %, 24,49 % stimmt; Bezugsgröße fehlte, die Faustformel mit 24 % war vertretbar, steht jetzt in der Frage
+M02-987	bestaetigt	Z414: 6.800, 6.664 und 6.864 € blind getroffen; Rabatt plus Skonto als 17 % gibt 0,33
+M02-988	bestaetigt	Z414: Unterschied 10,35 € blind getroffen; Vergleich ohne Fracht (40,35 €) zählt nicht als Ergebnis
+M02-989	bestaetigt	Z414: 3.220, 3.123,40 und 3.193,40 € blind getroffen; 11 % in einem Schritt gibt 0,33
+M02-990	berichtigt	Z414: Laser A 7,6 kaufen stimmt; 7,61 und 6,59 zählten voll, Toleranz jetzt 0,005
+M02-997	berichtigt	Z414: Gesamtnutzwert 7,45 stimmt; Teilnutzwert 2,81 statt 2,8 zählte voll, Toleranz jetzt 0,005

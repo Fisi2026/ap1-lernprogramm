@@ -146,3 +146,6 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - Z421: Lückentext mit Artikel davor („die Artvollmacht“, „ein IDS“) gilt als falsch (M07-404, M06-060). Artikel am Anfang überlesen.
 - erledigt (Z400): Ergebnis 0 bei M03-928, M03-947, M03-948; `falsch_probe.js` nimmt `.` als Pfad, meldet keine bloßen Schreibweisen mehr und deckt alle Typen ab.
 - Z400 (für KZ3): `falsch_probe.js` endet mit rc 1, sobald etwas Falsches voll zählt; Ausnahmen stehen mit Grund oben im Skript.
+- Z414 (Rechenweg, Ergebnisfeld): „Tag 18“ und „SEZ = Tag 18“ gelten bei M01-980 als falsch, „18 Tage“ zählt. Wort direkt vor der Zahl zum Bestätigen vorschlagen, wie bei „GP = 4 Tage“.
+- Z414 (Rechenzeile): „0,02/0,98 = 2,04 %“ zählt, „0,02/0,98 = 2,04 Prozent“ nicht (M02-986). „Prozent“ wie „%“ lesen.
+- Z414: Die Standardtoleranz 0,01 gilt weiter für glatte Werte und für Werte mit einer Nachkommastelle, z. B. 17,99 statt 18 Tage (M01-980) oder 1.529,11 statt 1.529,10 € (M02-101). Vorschlag: `vorgabe` in `rechenweg.ts` allgemein auf 0,005 setzen, statt jede Frage einzeln zu ändern; vorher die Suiten und die Musterantworten messen. Felder (`felder.ts`) ebenso.

@@ -1,0 +1,1473 @@
+{
+ "M01-008": {
+  "blind": "Vor 9600 €, Nach 10400 €, Abw 800 €, 8,33 %",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Geplant waren 120 mal 80 Euro, macht 9.600 Euro",
+       "Gebraucht wurden 130 mal 80 Euro, macht 10.400 Euro",
+       "Unterschied: 10.400 - 9.600 = 800 Euro",
+       "800 : 9.600 x 100 = 8,33 %"
+      ],
+      "ergebnis": "8,33 %"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Vorkalkulation: 80 € * 120 h = 9600 €",
+       "Mehrstunden 10 h * 80 €/h = 800 € Abweichung",
+       "Nachkalkulation: 9600 € + 800 € = 10400 €",
+       "prozentual 10/120 = 8,33 Prozent"
+      ],
+      "ergebnis": "8,33"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "VK = 120·80 = 9600 EUR; NK = 130·80 = 10400 EUR",
+       "Δ = NK − VK = 800 EUR",
+       "Dreisatz: 9600 = 100 %, 96 = 1 %, 10400 = 108,33 %",
+       "108,33 % − 100 % = 8,33 %"
+      ],
+      "ergebnis": "+8,33%"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "120*80 = 9600",
+       "130*80 = 10400",
+       "10400 - 9600 = 800",
+       "800/10400*100 = 7,69 %"
+      ],
+      "ergebnis": "7,69"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "120 * 80 = 9600 €",
+       "130 * 80 = 10400 €",
+       "10400 - 9600 = 800 €",
+       "800 / 9600 = 8,34 %"
+      ],
+      "ergebnis": "8,34"
+     }
+    },
+    "punkte": 0.75
+   }
+  ],
+  "stimmt": true,
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M01-107": {
+  "blind": "Techniker 2040 €, Anfahrten 120 €, Summe 3360 €",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Techniker: vierundzwanzig Stunden je 85 € → 24 x 85 = 2.040 €",
+       "Anfahrten: 40 + 40 + 40 = 120 €",
+       "Angebot: 2.040 + 1.200 + 120 = 3.360 €"
+      ],
+      "ergebnis": "3.360 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "P3 = 3 · 40 EUR = 120 EUR",
+       "P1 = 20·85 + 4·85 = 1700 + 340 = 2040 EUR",
+       "netto: 1200 EUR + 120 EUR + 2040 EUR = 3360 EUR"
+      ],
+      "ergebnis": "3360 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Summe netto = (24*85) + 1200 + (3*40)",
+       "24*85=2040 Euro (Pos. 1), 3*40=120 Euro (Pos. 3)",
+       "zusammen 3360 Euro"
+      ],
+      "ergebnis": "3360,00"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "24*85 = 2040",
+       "Anfahrt 40 €",
+       "2040 + 1200 + 40 = 3280"
+      ],
+      "ergebnis": "3280"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "24 * 85 = 2040 €",
+       "3 * 40 = 120 €",
+       "2040 + 1200 + 120 = 3350 €"
+      ],
+      "ergebnis": "3350"
+     }
+    },
+    "punkte": 0.5
+   }
+  ],
+  "stimmt": true,
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M01-980": {
+  "blind": "SAZ 14, SEZ 18",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Spätester Start = frühester Start plus Puffer: 9 + 5 = 14",
+       "Spätestes Ende = 14 + 4 = 18"
+      ],
+      "ergebnis": "18 Tage"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "FEZ = 9 + 4 = 13",
+       "SEZ = 13 + 5 = 18",
+       "SAZ = 18 - 4 = 14"
+      ],
+      "ergebnis": "18"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "SAZ: FAZ+GP → Tag 14 (9+5)",
+       "SEZ: FAZ+Dauer+GP = 9+4+5 = 18"
+      ],
+      "ergebnis": "Tag 18"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "SAZ = 9 - 5 = 4",
+       "SEZ = 4 + 4 = 8"
+      ],
+      "ergebnis": "8"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "SAZ = 9 + 5 = 14",
+       "SEZ = 14 + 4 - 1 = 17"
+      ],
+      "ergebnis": "17"
+     }
+    },
+    "punkte": 0.5
+   }
+  ],
+  "stimmt": true,
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt. „Tag 18“ im Ergebnisfeld gilt nicht, weil das Wort vor der Zahl steht; steht in fuer_c.md."
+ },
+ "M01-981": {
+  "blind": "FEZ 11, SEZ 15, GP 4",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "frühestes Ende: 6 + 5 = 11",
+       "spätestes Ende: 10 + 5 = 15",
+       "Gesamtpuffer: 15 - 11 = 4 Tage"
+      ],
+      "ergebnis": "4 Tage"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "FEZ = FAZ + D = 11; SEZ = SAZ + D = 15",
+       "GP = SAZ - FAZ = 10 - 6 = 4 (Probe: SEZ - FEZ = 4)"
+      ],
+      "ergebnis": "4"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "SEZ: 10 Tage + 5 Tage = 15 Tage",
+       "FEZ: 6 Tage + 5 Tage = 11 Tage",
+       "Differenz 15 − 11 ergibt GP = 4"
+      ],
+      "ergebnis": "GP = 4"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "FEZ = 6+5 = 11",
+       "SEZ = 10+5 = 15",
+       "GP = 15 - 6 = 9"
+      ],
+      "ergebnis": "9"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "FEZ = 6+5 = 11",
+       "SEZ = 10+5 = 15",
+       "GP = 15 - 11 - 1 = 3"
+      ],
+      "ergebnis": "3"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "stimmt": true,
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M01-982": {
+  "blind": "Personal 3000 €, Kosten 3920 €, Gewinn 588 €, Preis 4508 €",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Lohn: 40 x 75 = 3.000 €",
+       "Selbstkosten: 3.000 + 800 + 120 = 3.920 €",
+       "Gewinn: 3.920 : 100 x 15 = 588 €",
+       "Preis: 3.920 + 588 = 4.508 €"
+      ],
+      "ergebnis": "4.508 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Personalkosten 75*40 = 3000",
+       "Gesamt ohne Gewinn 3000+920 = 3920",
+       "Angebotspreis 3920 * 1,15 = 4508",
+       "davon Zuschlag 4508 - 3920 = 588"
+      ],
+      "ergebnis": "4508"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "PK=40h·75€/h=3000€",
+       "K=800€+120€+PK=3920€",
+       "10 % = 392 €, 5 % = 196 €, Zuschlag 588 €",
+       "VK = 4508 €"
+      ],
+      "ergebnis": "4508,00 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "40*75=3000",
+       "3000+800+120=3920",
+       "3000*0,15=450",
+       "3920+450=4370"
+      ],
+      "ergebnis": "4370"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "40*75=3000",
+       "3000+800+120=3920",
+       "3920*0,15=588",
+       "3920+588=4518"
+      ],
+      "ergebnis": "4518"
+     }
+    },
+    "punkte": 0.75
+   }
+  ],
+  "stimmt": true,
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M01-983": {
+  "blind": "Techniker 3312 €, Summe 9312 €",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Techniker 36 x 92 = 3.312 €",
+       "Angebot = 4.200 + 3.312 + 1.800 = 9.312 €"
+      ],
+      "ergebnis": "9.312 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "36·90 = 3240, 36·2 = 72, also 3312 EUR Arbeit",
+       "Pauschale und Material: 1800 + 4200 = 6000 EUR",
+       "6000 + 3312 = 9312 EUR"
+      ],
+      "ergebnis": "9312 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "netto = 4200 + (36 * 92) + 1800",
+       "Klammer: 3312 (Technikerbetrag)",
+       "= 9312"
+      ],
+      "ergebnis": "9312,00"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "36*92 = 3312",
+       "4200 + 3312 = 7512"
+      ],
+      "ergebnis": "7512"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "36*92 = 3312",
+       "4200+3312+1800 = 9321"
+      ],
+      "ergebnis": "9321"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "stimmt": true,
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M01-998": {
+  "blind": "je Standort 1800 €, alle 5400 €, gesamt 10800 €",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Ein Standort: 6 Leute x 300 € = 1.800 €",
+       "Drei Standorte: 3 x 1.800 € = 5.400 €",
+       "Alles: 5.400 + 3.600 + 1.800 = 10.800 €"
+      ],
+      "ergebnis": "10.800 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Personen insgesamt 3*6 = 18; 18*300 = 5400 Euro",
+       "je Standort 5400 : 3 = 1800 Euro",
+       "Gesamtkosten 3600 + 1800 + 5400 = 10800 Euro"
+      ],
+      "ergebnis": "10800"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "je Ort: 300+300+300+300+300+300 = 1800",
+       "alle Orte: 1800+1800+1800 = 5400",
+       "Summe inkl. Lizenz und Einrichtung: 10800"
+      ],
+      "ergebnis": "10800 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6*300 = 1800",
+       "1800 + 3600 + 1800 = 7200"
+      ],
+      "ergebnis": "7200"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6*300=1800",
+       "3*1800=5400",
+       "5400+3600+1800=10080"
+      ],
+      "ergebnis": "10080"
+     }
+    },
+    "punkte": 0.5
+   }
+  ],
+  "stimmt": true,
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M02-006": {
+  "blind": "A 7,1; B 7,5; Vorsprung 0,4",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "A: 7*0,3 + 8*0,4 + 6*0,3 = 2,1+3,2+1,8 = 7,1",
+       "B: 9*0,3 + 6*0,4 + 8*0,3 = 2,7+2,4+2,4 = 7,5",
+       "B gewinnt mit 7,5 - 7,1 = 0,4 Punkten"
+      ],
+      "ergebnis": "0,4 Punkte"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Monitor A: (30·7 + 40·8 + 30·6) : 100 = 710 : 100 = 7,10",
+       "Monitor B: (30·9 + 40·6 + 30·8) : 100 = 750 : 100 = 7,50",
+       "Vorsprung B: 0,40"
+      ],
+      "ergebnis": "0,40"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Differenzen B−A: Preis +2·30 % = +0,6; Bild −2·40 % = −0,8; Ergo +2·30 % = +0,6",
+       "A = 2,1 + 3,2 + 1,8 = 7,1",
+       "B = A + 0,4 = 7,5"
+      ],
+      "ergebnis": "0,4"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "A: 7+8+6 = 21",
+       "B: 9+6+8 = 23",
+       "23 - 21 = 2"
+      ],
+      "ergebnis": "2"
+     }
+    },
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "A = 2,1+3,2+1,8 = 7,1",
+       "B = 2,7+2,4+2,4 = 7,5",
+       "7,5 - 7,1 = 0,5"
+      ],
+      "ergebnis": "0,5"
+     }
+    },
+    "punkte": 0.8
+   }
+  ],
+  "stimmt": true,
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M02-101": {
+  "blind": "Liste 1800, Ziel 1530, Bar 1484,10, Bezug 1529,10 €",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "10 x 180 = 1.800 € Liste",
+       "Rabatt 15 % = 270 €, also Ziel 1.530 €",
+       "Skonto 3 % = 45,90 €, also Bar 1.484,10 €",
+       "plus Fracht 45 € = 1.529,10 €"
+      ],
+      "ergebnis": "1.529,10 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "LEP 180*10=1800",
+       "ZEP 1800*0,85=1530",
+       "BEP 1530*0,97=1484,1",
+       "Bezugspreis 1484,1+45=1529,1"
+      ],
+      "ergebnis": "1529,1"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Stückweise: 180 · 0,85 = 153 €; ·0,97 = 148,41 €",
+       "Gesamtliste 1800 €, Zielpreis 153·10 = 1530 €",
+       "Barpreis 148,41·10 = 1484,10 €",
+       "Bezug: 1484,10 € + 45 € = 1529,10 €"
+      ],
+      "ergebnis": "1529,10 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1800 * 0,82 = 1476",
+       "1476 + 45 = 1521"
+      ],
+      "ergebnis": "1521"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1800*0,85=1530",
+       "1530*0,97=1484,10",
+       "1484,10+45=1529,00"
+      ],
+      "ergebnis": "1529,00"
+     }
+    },
+    "punkte": 0.5
+   }
+  ],
+  "stimmt": true,
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M02-982": {
+  "blind": "Ziel 2040, Bar 1978,80, Bezug 2058,80 €",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "15 % von 2400 = 360, Zieleinkaufspreis 2.040 €",
+       "3 % von 2040 = 61,20, Bareinkaufspreis 1.978,80 €",
+       "Bezugspreis 1.978,80 + 80 = 2.058,80 €"
+      ],
+      "ergebnis": "2.058,80 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "ZEP: 2400·85/100 = 2040",
+       "BEP: 2040·97/100 = 1978,8",
+       "BP: 1978,8+80 = 2058,8"
+      ],
+      "ergebnis": "2058,8"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "2400 * 0,85 * 0,97 + 80",
+       "Zwischenwerte: Ziel 2040 Euro, bar 1978,80 Euro",
+       "Ergebnis 2058,80 Euro"
+      ],
+      "ergebnis": "2058,80 Euro"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "2400*0,82 = 1968",
+       "1968 + 80 = 2048"
+      ],
+      "ergebnis": "2048"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "2400*0,85=2040",
+       "2040*0,97=1978,80",
+       "1978,80+80=2058,00"
+      ],
+      "ergebnis": "2058"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "stimmt": true,
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M02-983": {
+  "blind": "Ziel 11000, Bar 10780, Bezug 11020 €",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "12500 - 1500 (12 %) = 11.000 € Zieleinkaufspreis",
+       "11.000 - 220 (2 %) = 10.780 € Bareinkaufspreis",
+       "10.780 + 240 = 11.020 € Bezugspreis"
+      ],
+      "ergebnis": "11.020 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "ZEP=12500*0,88=11000",
+       "BEP=11000*0,98=10780",
+       "BZP=10780+240=11020"
+      ],
+      "ergebnis": "11020"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1 % = 125 €, 88 % = 11000 €",
+       "1 % davon = 110 €, 98 % = 10780 €",
+       "inklusive Bezugskosten: 11020 €"
+      ],
+      "ergebnis": "11020,00 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "12500*0,86 = 10750",
+       "10750+240 = 10990"
+      ],
+      "ergebnis": "10990"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "12500*0,88=11000",
+       "11000*0,98=10780",
+       "10780+240=11200"
+      ],
+      "ergebnis": "11200"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "stimmt": true,
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M02-984": {
+  "blind": "Bar A 5174,40; Bar B 5175,92; Bezug A 5324,40; Bezug B 5265,92; A−B 58,48 €",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "A: 6000*0,88=5280; 5280*0,98=5174,40; +150 = 5324,40",
+       "B: 5800*0,92=5336; 5336*0,97=5175,92; +90 = 5265,92",
+       "A - B = 5324,40 - 5265,92 = 58,48"
+      ],
+      "ergebnis": "58,48 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Angebot A: 6000-720-105,60 = 5174,40 € bar, Bezug 5324,40 €",
+       "Angebot B: 5800-464-160,08 = 5175,92 € bar, Bezug 5265,92 €",
+       "B ist um 58,48 € günstiger"
+      ],
+      "ergebnis": "58,48"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "barA 5174,4 ; barB 5175,92",
+       "bezA 5174,4+150=5324,4 ; bezB 5175,92+90=5265,92",
+       "Unterschied (5174,4-5175,92)+(150-90) = -1,52+60 = 58,48"
+      ],
+      "ergebnis": "58,48 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "A: 5174,40+150=5324,40",
+       "B: 5175,92+90=5265,92",
+       "Unterschied Bareinkauf 5175,92-5174,40=1,52"
+      ],
+      "ergebnis": "1,52"
+     }
+    },
+    "punkte": 0.8
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "A 5174,40 / 5324,40",
+       "B 5175,92 / 5265,92",
+       "5324,40-5265,92 = 58,84"
+      ],
+      "ergebnis": "58,84"
+     }
+    },
+    "punkte": 0.6
+   }
+  ],
+  "stimmt": true,
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M02-985": {
+  "blind": "A 6,85; B 7,60; Vorsprung 0,75",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "A = 8·0,30 + 6·0,45 + 7·0,25 = 2,4+2,7+1,75 = 6,85",
+       "B = 6·0,30 + 9·0,45 + 7·0,25 = 1,8+4,05+1,75 = 7,60",
+       "B liegt 0,75 Punkte vorn"
+      ],
+      "ergebnis": "0,75 Punkte"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "A: (240+270+175)/100 = 685/100 = 6,85",
+       "B: (180+405+175)/100 = 760/100 = 7,6",
+       "7,6 - 6,85 = 0,75"
+      ],
+      "ergebnis": "0,75"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Nur Unterschiede: Verf. 3*45% = 1,35; Kosten -2*30% = -0,6",
+       "Vorsprung B = 0,75",
+       "A 6,85 Punkte, B 6,85 + 0,75 = 7,60 Punkte"
+      ],
+      "ergebnis": "0,75"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "A: 8+6+7=21",
+       "B: 6+9+7=22",
+       "Vorsprung 1"
+      ],
+      "ergebnis": "1"
+     }
+    },
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "A = 6,85",
+       "B = 7,6",
+       "7,6 - 6,85 = 0,85"
+      ],
+      "ergebnis": "0,85"
+     }
+    },
+    "punkte": 0.8
+   }
+  ],
+  "stimmt": true,
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M02-986": {
+  "blind": "30 Tage; 2,04 % (2/98); 24,49 % (vereinfacht: 2,00 % / 24,00 %) Mit der jetzt genannten Basis (Zahlbetrag nach Skonto) nur noch 2,04 % und 24,49 %.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "40 - 10 = 30 Tage",
+       "2 : 98 x 100 = 2,04 % für 30 Tage",
+       "2,0408 x 360 : 30 = 24,49 %"
+      ],
+      "ergebnis": "24,49 %"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Kreditzeitraum 30 d",
+       "Skontosatz für den Zeitraum: 2,00 %",
+       "p.a.: 2 % * 360/30 = 24,00 %"
+      ],
+      "ergebnis": "24,00 %"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "t = 40 d − 10 d = 30 d",
+       "i = 0,02/0,98 = 2,04 Prozent",
+       "i_eff = 2/98 · 12 = 24,49 Prozent"
+      ],
+      "ergebnis": "24,49"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "40 Tage",
+       "2 %",
+       "2 * 360/40 = 18 %"
+      ],
+      "ergebnis": "18,00"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Tag 10 bis Tag 40: 40 - 10 = 30 Tage Kredit",
+       "100 - 2 = 98",
+       "2 : 98 * 100 = 2,04",
+       "2,04 : 30 * 360 = 24,48"
+      ],
+      "ergebnis": "24,48 %"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "40 - 10 = 30",
+       "0,02 / 0,98 = 2,04 %",
+       "360 / 30 = 12",
+       "2 / 98 * 12 * 100 = 24,49"
+      ],
+      "ergebnis": "24,49 % p. a."
+     }
+    },
+    "punkte": 1
+   }
+  ],
+  "stimmt": true,
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt. 24,48 (mit gerundetem Zwischenwert) ist laut Erklärung richtig. „0,02/0,98 = 2,04 Prozent“ verliert den Zinspunkt, weil die Zeile nur das Zeichen % liest; steht in fuer_c.md."
+ },
+ "M02-987": {
+  "blind": "Ziel 6800, Bar 6664, Bezug 6864 €",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Rabatt 8000*15% = 1200 → Ziel 6.800 €",
+       "Skonto 6800*2% = 136 → Bar 6.664 €",
+       "Bezug 6.664 + 200 = 6.864 €"
+      ],
+      "ergebnis": "6.864 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "8000 x 0,85 = 6800",
+       "6800 x 0,98 = 6664",
+       "6664 + 200 = 6864"
+      ],
+      "ergebnis": "6864"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Zieleinkaufspreis: 85 % von 8000 EUR = 6800 EUR",
+       "Bareinkaufspreis: 98 % von 6800 EUR = 6664 EUR",
+       "mit Lieferkosten 200 EUR: 6864 EUR"
+      ],
+      "ergebnis": "6864 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "8000*0,83=6640",
+       "6640+200=6840"
+      ],
+      "ergebnis": "6840"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6800",
+       "6664",
+       "6664+200=6846"
+      ],
+      "ergebnis": "6846"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "stimmt": true,
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M02-988": {
+  "blind": "Bar X 3175,20; Bar Y 3215,55; Bezug X 3265,20; Bezug Y 3275,55; Y−X 10,35 €",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "X: 30*120=3600; *0,9=3240; *0,98=3175,20; +90=3265,20",
+       "Y: 30*130=3900; *0,85=3315; *0,97=3215,55; +60=3275,55",
+       "Y - X = 10,35 €"
+      ],
+      "ergebnis": "10,35 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Stückpreis X bar 120·0,9·0,98 = 105,84 → 3175,20 €; Bezug 3265,20 €",
+       "Stückpreis Y bar 130·0,85·0,97 = 107,185 → 3215,55 €; Bezug 3275,55 €",
+       "Differenz 10,35 € zugunsten X"
+      ],
+      "ergebnis": "10,35"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "barX = 3175,2 EUR, barY = 3215,55 EUR",
+       "bezX = 3265,2 EUR, bezY = 3275,55 EUR",
+       "(3215,55-3175,2) - (90-60) = 40,35 - 30 = 10,35 EUR"
+      ],
+      "ergebnis": "10,35 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "X bar 3175,20 Bezug 3265,20",
+       "Y bar 3215,55 Bezug 3275,55",
+       "3215,55 - 3175,20 = 40,35"
+      ],
+      "ergebnis": "40,35"
+     }
+    },
+    "punkte": 0.8
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "X 3175,20 / 3265,20",
+       "Y 3215,55 / 3275,55",
+       "3275,55-3265,20 = 10,53"
+      ],
+      "ergebnis": "10,53"
+     }
+    },
+    "punkte": 0.6
+   }
+  ],
+  "stimmt": true,
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M02-989": {
+  "blind": "Ziel 3220, Bar 3123,40, Bezug 3193,40 €",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "3500 - 280 = 3.220 € (nach 8 % Rabatt)",
+       "3220 - 96,60 = 3.123,40 € (nach 3 % Skonto)",
+       "3123,40 + 70 = 3.193,40 €"
+      ],
+      "ergebnis": "3.193,40 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "ZEP 3500*0,92=3220",
+       "BarEP 3220*0,97=3123,4",
+       "BezP 3123,4+70=3193,4"
+      ],
+      "ergebnis": "3193,4"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "(3500 · 92 %) · 97 % + 70",
+       "Ziel: 3220 Euro; bar: 3123,40 Euro",
+       "Bezugspreis: 3193,40 Euro"
+      ],
+      "ergebnis": "3193,40 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "3500*0,89=3115",
+       "3115+70=3185"
+      ],
+      "ergebnis": "3185"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "3220",
+       "3123,40",
+       "3123,40+70=3193,00"
+      ],
+      "ergebnis": "3193"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "stimmt": true,
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M02-997": {
+  "blind": "2,8; 3,15; 1,5; Gesamt 7,45",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Preis: 7 x 0,40 = 2,8",
+       "Leistung: 9 x 0,35 = 3,15",
+       "Service: 6 x 0,25 = 1,5",
+       "Summe 2,8+3,15+1,5 = 7,45"
+      ],
+      "ergebnis": "7,45 Punkte"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "40·7 = 280 → 2,80",
+       "35·9 = 315 → 3,15",
+       "25·6 = 150 → 1,50",
+       "(280+315+150) : 100 = 7,45"
+      ],
+      "ergebnis": "7,45"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Service 6/4 = 1,5",
+       "Leistung 9*35/100 = 3,15",
+       "Preis 7*2/5 = 2,8",
+       "gesamt 7,45"
+      ],
+      "ergebnis": "7,45"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "7+9+6 = 22",
+       "22/3 = 7,33"
+      ],
+      "ergebnis": "7,33"
+     }
+    },
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "2,8",
+       "3,15",
+       "1,5",
+       "gesamt 7,5"
+      ],
+      "ergebnis": "7,5"
+     }
+    },
+    "punkte": 0.75
+   }
+  ],
+  "stimmt": true,
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M02-990": {
+  "blind": "Laser A 7,6 kaufen; Tinte B 6,6 nicht kaufen",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "na": "7.6",
+      "ea": 0,
+      "nb": "6.6",
+      "eb": 1
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "na": "7,6 Pkt.",
+      "ea": 0,
+      "nb": "6,6 Pkt.",
+      "eb": 1
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "na": "7,600",
+      "ea": 0,
+      "nb": "6,600",
+      "eb": 1
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "na": "7,61",
+      "ea": 0,
+      "nb": "6,59",
+      "eb": 1
+     }
+    },
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "na": "6,6",
+      "ea": 1,
+      "nb": "7,6",
+      "eb": 0
+     }
+    },
+    "punkte": 0
+   }
+  ],
+  "stimmt": true,
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ }
+}

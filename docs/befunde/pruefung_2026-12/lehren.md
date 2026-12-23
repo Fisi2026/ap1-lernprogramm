@@ -153,3 +153,4 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **„braucht die Zustimmung“ und „Ja sagen“** (Z405: M08-606): Steht „nicht“ erst danach („braucht die Zustimmung nicht“), zählt der Begriff trotzdem. Satz mit nachgestellter Verneinung immer mitmessen.
 - **Umschreibung des kooperativen Stils trifft Laissez-faire** (Z405: M08-345 „Weg selbst bestimmen“): Bei Auswahlfragen den Namen der Wahl verlangen, keine Beschreibung.
 - **„kollegial“ trifft „Kollege“** (Z405: M08-345): Drei fremde Musterlösungen galten dadurch als richtig, `suite.sh freitext` fing es. Mit „Stil“ oder „Führungsstil“ zusammen eintragen.
+- **Nutzwert mit einer Nachkommastelle** (Z414: M02-006, M02-985, M02-990, M02-997): Ohne eigene `toleranz` zählt 0,41 statt 0,4 voll. Bei exakten Punktwerten `toleranz` 0,005 setzen. Poolweit noch nicht nachgesucht.

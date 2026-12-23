@@ -210,13 +210,15 @@
         "id": "nwa",
         "name": "Gesamtnutzwert Monitor A",
         "wert": 7.1,
-        "punkte": 2
+        "punkte": 2,
+        "toleranz": 0.005
       },
       {
         "id": "nwb",
         "name": "Gesamtnutzwert Monitor B",
         "wert": 7.5,
-        "punkte": 2
+        "punkte": 2,
+        "toleranz": 0.005
       }
     ],
     "ergebnis": {
@@ -224,6 +226,7 @@
       "name": "Punktevorsprung des Gewinners",
       "wert": 0.4,
       "punkte": 1,
+      "toleranz": 0.005,
       "folge": "nwb-nwa"
     },
     "wege": [
@@ -6618,7 +6621,8 @@
           "punkte": 2,
           "loesung": [
             7.6
-          ]
+          ],
+          "toleranz": 0.005
         },
         {
           "id": "ea",
@@ -6648,7 +6652,8 @@
           "punkte": 2,
           "loesung": [
             6.6
-          ]
+          ],
+          "toleranz": 0.005
         },
         {
           "id": "eb",
@@ -6696,7 +6701,8 @@
         "id": "preis",
         "name": "Teilnutzwert Preis",
         "wert": 2.8,
-        "punkte": 1
+        "punkte": 1,
+        "toleranz": 0.005
       },
       {
         "id": "leistung",
@@ -6708,7 +6714,8 @@
         "id": "service",
         "name": "Teilnutzwert Service",
         "wert": 1.5,
-        "punkte": 1
+        "punkte": 1,
+        "toleranz": 0.005
       }
     ],
     "ergebnis": {
@@ -6989,7 +6996,7 @@
     "gebiet": "A2",
     "typ": "rechenweg",
     "schwierigkeit": 4,
-    "frage": "Ein Lieferant bietet: „40 Tage netto, 2 % Skonto bei Zahlung innerhalb von 10 Tagen.“ Berechne den Kreditzeitraum in Tagen, also wie viele Tage man ohne Skonto länger Zeit hat, den Zinssatz des Skontoverzichts für diesen Zeitraum (in Prozent, zwei Nachkommastellen), und den effektiven Jahreszins (360 Tage, in Prozent, zwei Nachkommastellen).",
+    "frage": "Ein Lieferant bietet: „40 Tage netto, 2 % Skonto bei Zahlung innerhalb von 10 Tagen.“ Berechne den Kreditzeitraum in Tagen, also wie viele Tage man ohne Skonto länger Zeit hat, den Zinssatz des Skontoverzichts für diesen Zeitraum (in Prozent, zwei Nachkommastellen), und den effektiven Jahreszins (360 Tage, in Prozent, zwei Nachkommastellen). Beziehe den Zinssatz auf den Zahlbetrag nach Abzug des Skontos.",
     "einheit": "%",
     "zwischen": [
       {
@@ -7054,7 +7061,8 @@
         "id": "nwb",
         "name": "Gesamtnutzwert B",
         "wert": 7.6,
-        "punkte": 2
+        "punkte": 2,
+        "toleranz": 0.005
       }
     ],
     "ergebnis": {
