@@ -166,3 +166,4 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Phasen im Bild und als Antwort** (Z452: M05-009): Stehen alle anderen Begriffe schon im Bild, bleibt die Lösung übrig. Nach der Tätigkeit statt nach dem Namen fragen.
 - **„Kalendermonat“ bei der DSGVO-Auskunft** (Z452: M06-006, M06-020): Die Frist läuft einen Monat ab Eingang. Poolweit gesucht; M06-020 führt das Wort weiter als erlaubte Antwort.
 - **Vertragspartner verrät den Vertrag** (Z454: M07-003; Z456: M07-716): „Leasinggeber“, „Käufer“, „Vermieter“ in der Beschreibung nennen die Vertragsart. Neutral schreiben („Anbieter“, „Kunde“). Poolweit noch nicht nachgesucht.
+- **Langerklärung zitiert die Antwort** (Z456: M07-706): Viele `mehrfach`-Fragen in M07 und M08 führen in der Langerklärung den Anfang der Antwort als Zitat. Wer eine Antwort ändert, zieht das Zitat mit.

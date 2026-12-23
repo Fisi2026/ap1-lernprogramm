@@ -171,7 +171,7 @@
         "Kammer (IHK/HwK)"
       ],
       [
-        "Abnahme der Zwischen- und Abschlussprüfungen",
+        "Gemeinsame Bewertung der Leistungen zur Mitte und am Ende der Ausbildung durch Vertreter von Arbeitgebern, Arbeitnehmern und Lehrkräften",
         "Prüfungsausschuss der Kammer"
       ]
     ],
@@ -221,10 +221,10 @@
       },
       {
         "optionen": [
-          "Ort",
+          "Benotung",
           "Art",
           "Kosten",
-          "Umfang"
+          "Förderung"
         ],
         "loesung": 1
       },
@@ -1945,7 +1945,7 @@
     "gebiet": "B3",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "Eine JAV ist in einem Betrieb zu bilden, wenn mindestens ___ Arbeitnehmer unter 18 Jahren oder Auszubildende (gleich welchen Alters) beschäftigt sind (nach § 60 BetrVG). Wählbar sind außerdem alle Arbeitnehmer unter ___ Jahren (§ 61 Abs. 2 BetrVG). Die JAV wird von den betroffenen Personen selbst ___ und nimmt ihre Mandate für ___ Jahre wahr.",
+    "frage": "Eine JAV ist in einem Betrieb zu bilden, wenn mindestens ___ Arbeitnehmer unter 18 Jahren oder Auszubildende (gleich welchen Alters) beschäftigt sind (nach § 60 BetrVG). Wählbar sind neben den Auszubildenden alle Arbeitnehmer unter ___ Jahren (§ 61 Abs. 2 BetrVG). Die JAV wird von den betroffenen Personen selbst ___ und nimmt ihre Mandate für ___ Jahre wahr.",
     "luecken": [
       {
         "optionen": [
@@ -2462,7 +2462,7 @@
     "gebiet": "B3",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "Ein ___ ist eine schriftliche Vereinbarung zwischen Gewerkschaft und Arbeitgeberverband oder einzelnem Arbeitgeber. Inhalt einer solchen Vereinbarung ist typischerweise die Regelung von ___, ___, Urlaub und ___. Ein ___ gilt für die tarifgebundenen Betriebe einer Branche in einer Region, während ein ___ nur für einen einzelnen Betrieb oder ein einzelnes Unternehmen gilt.",
+    "frage": "Als ___ bezeichnet man eine schriftliche Vereinbarung zwischen Gewerkschaft und Arbeitgeberverband oder einzelnem Arbeitgeber. Inhalt einer solchen Vereinbarung ist typischerweise die Regelung von ___, ___, Urlaub und ___. Ein ___ gilt für die tarifgebundenen Betriebe einer Branche in einer Region, während ein ___ nur für einen einzelnen Betrieb oder ein einzelnes Unternehmen gilt.",
     "luecken": [
       {
         "optionen": [
@@ -2850,7 +2850,7 @@
      "wahr": true
     },
     {
-     "text": "Ein Kommanditist in einer KG haftet nur bis zur Höhe seiner im Handelsregister eingetragenen Einlage.",
+     "text": "Ein Kommanditist in einer KG haftet nur bis zur Höhe seiner im Handelsregister eingetragenen Haftsumme (Einlage).",
      "wahr": true
     },
     {
@@ -5499,7 +5499,7 @@
      "Aufforderung zur Angebotsabgabe"
     ],
     [
-     "Der Dienstleister sendet ein verbindliches Angebot mit Preis und Frist",
+     "Der Dienstleister nennt dem Kunden verbindlich Leistung, Preis und Frist",
      "Angebot (Antrag)"
     ],
     [
