@@ -2,11 +2,10 @@
    Markiert, Fehler-Deck, Meldungsliste - je gefuellt und leer. Die Meldungsliste
    bekommt ihren Server ueber p.route (http.server kennt kein /api). Masse wie p4.js. */
 const { chromium } = require("playwright-core");
-const { LS_SCHLUESSEL } = require("./schluessel.js");
 const fs = require("fs"), path = require("path");
+const { STAENDE, neueSeite, oeffneMitStand } = require("./seite.js");
 const ids = JSON.parse(fs.readFileSync(path.join(__dirname, "ids.json"), "utf8"));
 const AUS = path.join(__dirname, "../../_to_delete/helfer/sicht5");
-const STAENDE = { alt: "http://127.0.0.1:8766/v2/", neu: "http://127.0.0.1:8765/v2/" };
 const TAG = 86400000, JETZT = Date.now();
 const LEER = { version: 5, abrufAn: false };
 const VOLL = { ...LEER, markiert: { [ids.mc]: 1, [ids.hotspot]: 1, "M99-999": 1 },
@@ -37,19 +36,9 @@ const ZUSTAENDE = [
   for (const w of [1280, 390]) {
     for (const [stand, url] of Object.entries(STAENDE)) {
       for (const [name, adresse, lern, zeilen] of ZUSTAENDE) {
-        const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
-        const p = await ctx.newPage();
-        /** @type {string[]} */
-        const fehler = [];
-        p.on("console", (m) => { if (m.type() === "error") fehler.push(m.text().slice(0, 120)); });
-        p.on("pageerror", (e) => fehler.push("PAGEERROR " + String(e).slice(0, 120)));
+        const { ctx, p, fehler } = await neueSeite(b, w);
         await p.route("**/api/meldungen**", (r) => r.fulfill({ json: { meldungen: zeilen ?? [] } }));
-        await p.goto(url, { waitUntil: "domcontentloaded" });
-        await p.evaluate(([s, k]) => {
-          localStorage.setItem(k, JSON.stringify(s));
-        }, [lern, LS_SCHLUESSEL]);
-        await p.goto(url + adresse, { waitUntil: "networkidle" });
-        await p.reload({ waitUntil: "networkidle" });   /* Falle 1: Hash-Wechsel laedt nicht neu */
+        await oeffneMitStand(p, url, adresse, lern);
         /* N46-11: der Schluessel wird nicht gespeichert – er wird je Aufbau eingetippt. */
         if (adresse === "#meldungen" && zeilen !== null) {
           await p.getByLabel("Schlüssel").fill("probe");

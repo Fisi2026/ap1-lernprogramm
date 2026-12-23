@@ -2,11 +2,10 @@
    Gemessen wird je Zustand: Bedienelemente in main, Elemente die rechts aus
    main herausragen, waagerechter Rollweg des Dokuments, Konsolenfehler. */
 const { chromium } = require("playwright-core");
-const { LS_SCHLUESSEL } = require("./schluessel.js");
 const fs = require("fs"), path = require("path");
+const { STAENDE, neueSeite, oeffneMitStand } = require("./seite.js");
 const ids = JSON.parse(fs.readFileSync(path.join(__dirname, "ids.json"), "utf8"));
 const AUS = path.join(__dirname, "../../_to_delete/helfer/sicht4");
-const STAENDE = { alt: "http://127.0.0.1:8766/v2/", neu: "http://127.0.0.1:8765/v2/" };
 const STAND = { version: 5, abrufAn: false, markiert: { [ids.mc]: 1 },
   meldungen: { [ids.mc]: { grund: "Tippfehler", text: "Komma fehlt", datum: Date.now() } } };
 
@@ -28,14 +27,8 @@ const ZUSTAENDE = [
   for (const w of [1280, 390]) {
     for (const [stand, url] of Object.entries(STAENDE)) {
       for (const [name, adresse, tun] of ZUSTAENDE) {
-        const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
-        const p = await ctx.newPage(); /** @type {string[]} */ const fehler = [];
-        p.on("console", (m) => { if (m.type() === "error") fehler.push(m.text().slice(0, 120)); });
-        p.on("pageerror", (e) => fehler.push("PAGEERROR " + String(e).slice(0, 120)));
-        await p.goto(url, { waitUntil: "domcontentloaded" });
-        await p.evaluate(([s, k]) => localStorage.setItem(k, s), [JSON.stringify(STAND), LS_SCHLUESSEL]);
-        await p.goto(url + adresse, { waitUntil: "networkidle" });
-        await p.reload({ waitUntil: "networkidle" });
+        const { ctx, p, fehler } = await neueSeite(b, w);
+        await oeffneMitStand(p, url, adresse, STAND);
         await p.waitForTimeout(500);
         try { await tun(p); } catch (e) { fehler.push("KLICK " + String(/** @type {Error} */ (e).message).slice(0, 90)); }
         await p.waitForTimeout(400);
