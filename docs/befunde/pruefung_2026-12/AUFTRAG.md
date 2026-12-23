@@ -136,10 +136,11 @@ Job `semgrep`). Fehlt Chrome: `npx playwright-core install chrome`. Rot beheben;
 
 ## 6. Zweitprüfung und Schluss (ganz am Ende, Nutzer-Entscheid 22.12.2026)
 `BERICHT.md` wird bei jedem Kontroll-Paket nachgezogen, damit nie ein Bericht fehlt; was in `offen.md` als entschieden steht, dort streichen.
-**Beginn:** wenn in keiner Spur mehr ein Paket offen ist, spätestens aber am 25.12.2026 um 00:00 UTC. Dann setzt `lauf.py naechstes` offene Pakete selbst
+**Beginn:** seit 23.12.2026 (Nutzer-Entscheid „Ja, umbauen“) laufen die Z-Pakete in A und B neben den letzten App-Paketen in C. Ab 25.12.2026 um 00:00 UTC setzt `lauf.py naechstes` offene Pakete selbst
 auf `verschoben`; im Bericht nennen: Geprüfte Änderungen sind wichtiger als weitere.
-1. **`lauf.py naechstes` legt die Pakete selbst an**, aus `aenderungen.txt`: zuerst `KZ0` (voller Prüflauf, alle Z warten darauf), dann `Z001` …, verteilt auf alle Spuren,
-   Art `loesung` und `neu` zuerst, je 15 Fragen, reine Tipps je 40, dazu je geänderter Kursdatei ein Paket und alle 40 Pakete ein `KZ`. Darum muss jede Änderung mit
+1. **Die Pakete `Z001` … stehen schon in den Listen**, erzeugt aus `aenderungen.txt` (Prüflauf davor: A8, voll grün; KX7 übernimmt KX4, KX6 und KZ0). Was X13, ZT1, FB1 und KX7 an Fragen oder Kursdateien ändern,
+   legt `lauf.py naechstes` am Ende selbst als Nachtrag `Z201` … an. Aufteilung:
+   Art `loesung` und `neu` zuerst, je 15 Fragen, reine Tipps je 40, dazu je geänderter Kursdatei ein Paket und zwei Prüfläufe `KZ1`, `KZ2` in Spur C. Darum muss jede Änderung mit
    richtiger ID (`M01-001`, `FALL-01c`) und Art in `aenderungen.txt` stehen, Tipps mit Feld `tipp`, Kursdateien mit Dateiname in der Spalte ID und Art `kurs`.
    Geprüft wird jede Frage in ihrer letzten Fassung mit allen Feldern, auch Tipp, Rechenweg und Punkteliste. Der Prüfer sieht nur die Frage, nicht den alten Grund.
    Hier nur noch echte Fehler ändern (falsch, mehrdeutig, Lösung verraten, Bewertung lehnt Richtiges ab), nichts umformulieren. Wird dabei etwas geändert, prüft es
@@ -289,7 +290,8 @@ es durch einfacheren Aufbau, nicht durch Suchen nach Kopien. Keine Zielzahl: „
 - **EF1:** 15 Fehler in Fragen, 15 im Code, von einem Subagenten gewählt, den die Prüfer nicht kennen. Kopie außerhalb des Arbeitsbaums, nie committen oder pushen. Nicht Stryker.
   Je Lücke eine Prüfregel ergänzen oder die Grenze im Bericht nennen.
 - **EP1, EP2** spielen mit leerem Lernstand und mit mehr als 30 Antworten.
-- **EP1, EP2, EV1:** vorher lokal `build_kurs.py`, `build_spick.py` und den Bau laufen lassen, in Spur B das Erzeugte nicht committen (verwerfen). Nach `endpruefung.md`, je Punkt Ergebnis und Bild (Bilder nicht ins Repo; Ausnahme: FS1 nimmt sie selbst neu auf und bettet sie verkleinert in `freigabe.html` ein). EV1 baut `origin/main` lokal; Abweichungen ohne Eintrag in `aenderungen.txt` klären.
+- **EP1, EP2, EV1:** vorher lokal `build_kurs.py`, `build_spick.py` und den Bau laufen lassen, in Spur A und B das Erzeugte nicht committen (verwerfen). Nach `endpruefung.md`, je Punkt Ergebnis und Bild (Bilder nicht ins Repo; Ausnahme: FS1 nimmt sie selbst neu auf und bettet sie verkleinert in `freigabe.html` ein). EV1 baut `origin/main` lokal; Abweichungen ohne Eintrag in `aenderungen.txt` klären.
+- **EA2, EA4 (Spur B), EV1 (Spur A):** Den Bau lokal machen und verwerfen, `neu/src` und `v2/` nicht ändern. App- und Code-Funde mit Beleg nach `fuer_c.md`, KE2 behebt sie.
 - **EA1–EA4:** drei frische Prüfer mit getrenntem Kontext, sie bekommen weder Berichte noch Begründungen. Uneiniges nach `offen.md`.
   EA3 prüft zusätzlich jeden neuen oder geänderten Glossar- und Abkürzungseintrag fachlich.
 - **LG1 zusätzlich:** Einmischen von main nur in einem eigenen `git worktree` außerhalb des Baums, dort nie `hoch.sh`. Livegang in mehreren kleinen Schritten mit Rückweg je Schritt, dazu eine Checkliste für die ersten sieben Tage: was ansehen, ab wann zurück.

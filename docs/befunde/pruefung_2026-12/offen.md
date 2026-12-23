@@ -146,3 +146,4 @@
 - A5: Der axe-Lauf der CI prüft 21 von 28 Fragetypen und nur leere Ansichten, darum fielen 32 Verstöße nicht auf. Vorschlag: sieben Beispiel-IDs in `tools/sichtpruefung/ids.json` ergänzen und je Typ auch den Zustand nach „Aufgeben“ messen (Lauf dann rund doppelt so lang, heute 50 s). Ohne Antwort bleibt es beim heutigen Umfang.
 - **Taschenrechner mit Punkt** (X13): Ergebnisse stehen als „0.5“ da, obwohl die Taste ein Komma hat. So war es in der alten App, ein Test hält es fest. Auf Komma umstellen? Empfohlen: ja, der Rechner liest beides. Ohne Antwort bleibt es, wie es ist.
 - **Safari auf dem iPhone** (X13): Die App lief in Firefox und WebKit unter Linux ohne Fehler, auf einem echten iPhone hat sie niemand geprüft. Empfohlen: einmal selbst öffnen, eine Frage beantworten und in den Einstellungen „Lernstand speichern“ tippen.
+- erledigt (Leitung): SI2, Fund – geklärt, Korrektur ist auf main; Rest steht in `fuer_c.md` für KE1. Kein Entscheid nötig.

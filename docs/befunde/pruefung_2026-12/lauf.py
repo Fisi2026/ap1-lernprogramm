@@ -34,7 +34,8 @@ ZWEIT = "2026-12-25T00:00:00+00:00"  # ab hier nur noch Zweitpruefung und Schlus
 SPAET = "2026-12-27T00:00:00+00:00"  # ab hier nur noch LG1, FS1, X19, danach CG
 LAUF_MIN, FREMD_STD, VERSUCHE = 75, 2, 5
 LETZTE = ("LG1", "FS1", "X19")
-SCHLUSS_SPUR = {"DL1": "A", "EA3": "A", "EP2": "B", "CG2": "A", "CG5": "A", "CG8": "A", "CG3": "B", "CG6": "B", "CG9": "B"}   # uebrige Schluss-Pakete: Spur C
+NACH = ("X13", "ZT1", "FB1", "KX7")   # liefen neben der Zweitpruefung (Nutzer 23.12.2026); ihre Fragen und Kursstellen prueft ein Nachtrag (Z201 ...)
+SCHLUSS_SPUR = {"DL1": "A", "EA3": "A", "EV1": "A", "EA2": "B", "EA4": "B", "EP2": "B", "CG2": "A", "CG5": "A", "CG8": "A", "CG3": "B", "CG6": "B", "CG9": "B"}   # uebrige Schluss-Pakete: Spur C
 # Paket: was vorher erledigt sein muss (auch aus der anderen Spur). 'TI' = alle Pakete, deren Kennung so beginnt.
 BRAUCHT = {
     "BR5": ["BR1", "BW1"], "BR6": ["BR2", "BR5"], "BR7": ["P08", "GW1"], "BR8": ["BR7"], "BR9": ["BR8"], "GW1": ["G3", "RT4", "E1"], "NEU1": ["PR1"], "NEU2": ["PR1"], "AB1": ["L99", "PT1"],
@@ -42,7 +43,7 @@ BRAUCHT = {
     "PS1": ["GW1", "G3", "RT4"], "PS2": ["PS1"], "PS3": ["PS1"], "MU1": ["RT4", "E1", "G3"],
     "KS5": ["KS4", "BSP2", "PT1"], "CR1": ["CR0"], "CR2": ["CR0"], "CR3": ["CR0"], "SI1": ["CR0"], "SI3": ["SI1"], "V1": ["KX5"], "PA1": ["PS1", "PS2", "PS3"],
     "RG1": ["CR2", "CR3", "SI1", "CK1", "CK2", "CK3"],
-    "KX2": ["PT1", "SE4"], "K7": ["T05", "P08"], "KX3": ["G3", "E1"], "KX4": ["TI"], "DO1": ["TI", "PS3"], "KX7": ["TI", "R3", "V1", "PS3", "FE1", "AB1", "DO1", "PA1", "BR9"],
+    "KX2": ["PT1", "SE4"], "K7": ["T05", "P08"], "KX3": ["G3", "E1"], "DO1": ["TI", "PS3"], "KX7": ["X13", "ZT1", "FB1", "TI", "R3", "V1", "PS3", "FE1", "AB1", "DO1", "PA1", "BR9"],
     "EF1": ["KE1"], "EA1": ["EF1"], "EA2": ["EF1"], "EA3": ["EF1"], "EA4": ["EF1"], "DL1": ["EA3"], "EP1": ["EA1", "EA2", "EA3", "EA4", "DL1"],
     "EP2": ["EA1", "EA2", "EA3", "EA4", "DL1"], "EV1": ["EA1", "EA2", "EA3", "EA4", "DL1"], "KE2": ["EP1", "EP2", "EV1"], "LG1": ["KE2"], "FE1": ["UE2"], "FS1": ["LG1"], "X19": ["FS1"],
 }
@@ -187,7 +188,7 @@ def zeile_unklar(x):
     return ""
 
 
-def zweitpakete(aend):
+def zweitpakete(aend, nachtrag=False):
     """Z-Pakete aus aenderungen.txt: Loesung, Bewertung und Neues zuerst, je 15; nur Tipp oder Stufe je 40; Kursdateien einzeln."""
     art, weg, kurs = {}, set(), []
     for x in aend[1:]:
@@ -208,6 +209,8 @@ def zweitpakete(aend):
     rest = [i for i in ids if i not in set(erst) | set(klein)]
     teile = [l[k:k + n] for l, n in ((erst, 15), (rest, 15), (klein, 40)) for k in range(0, len(l), n)]
     texte = ["Zweitpruefung: " + ",".join(t) for t in teile] + [f"Zweitpruefung Kursdatei {k} samt kurz/kurz_{k}*: geaenderte Abschnitte" for k in sorted(kurs)]
+    if nachtrag:
+        return {s: [[f"Z{201 + n}", "Zweitpruefung", "offen", "0", t, "-"] for n, t in enumerate(texte) if SPUREN[n % 3] == s] for s in SPUREN}
     neu = {"A": [], "B": [], "C": [["KZ0", "Kontrolle", "offen", "0", "voller check.sh samt Bau v2/, Rot beheben (Abschnitt 6)", "-"]]}
     for n, t in enumerate(texte):
         neu[SPUREN[n % 3]].append([f"Z{n + 1:03d}", "Zweitpruefung", "offen", "0", t, "-"])
@@ -239,8 +242,11 @@ def nimm(spur, jetzt):
         if any(y[2] == "offen" for y in alle):
             return None, "NICHTS FREI in dieser Spur - frei, committen, hoch.sh, Sitzung beenden" + angelegt
         namen = {y[0] for y in alle}
-        if "KZ0" not in namen and "X19" not in namen:
-            pakete = zweitpakete(tabelle("aenderungen.txt"))
+        pakete = {}
+        if "X19" not in namen and not any(n.startswith("Z2") for n in namen):
+            pakete = zweitpakete([[]] + [y for y in tabelle("aenderungen.txt")[1:] if len(y) > 1 and stamm(y[1]) in NACH], nachtrag=True)
+        if any(pakete.values()):
+            pass
         elif "X19" not in namen:
             pakete = {s: [y for y in tabelle("schluss.txt") if SCHLUSS_SPUR.get(y[0], "C") == s] for s in SPUREN}
         else:
@@ -307,6 +313,8 @@ def probe():
                        + [["t", "p", "M02-001", "loesung", "optionen"], ["t", "p", "M01-001", "geloescht", "-"], ["t", "p", "03_Netz.md", "kurs", "-"], ["t", "p", "Kursdatei 06", "kurs", "6.1"],
                           ["t", "p", "KURS-08", "kurs", "8.8"], ["t", "p", "Spickzettel", "kurs", "Modul 06"], ["t", "p", "M02-002", "text", "punkteliste.begriffe"], ["t", "p", "Kurs 01 und 02", "tippfehler", "1.1"], ["t", "p", "M02-002, Kursdatei 05", "kurs", "5.1"]])
     zz = [x for s in SPUREN for x in neu[s] if Z_NR.match(x[0])]
+    nt = zweitpakete(kopf + [["t", "FB1", f"M01-{i:03d}", "text", "frage"] for i in range(1, 17)] + [["t", "FB1", "x", "app", "-"]], nachtrag=True)
+    falsch += [] if [[x[0] for x in nt[s]] for s in SPUREN] == [["Z201"], ["Z202"], []] and not any(zweitpakete(kopf, nachtrag=True).values()) else ["nachtrag"]
     pruef = [neu["C"][0][0] == "KZ0", "M02-001" in neu["A"][0][4], "M02-002" in neu["A"][0][4], sum(x[4].count("M0") for x in zz) == 101,
              not any("M01-001" in x[4] for x in zz), sum("Kursdatei" in x[4] for x in zz) == 7,
              zeile_unklar(["t", "p", "M01-001", "gelöscht", "-"]) != "", zeile_unklar(["t", "p", "formel.md", "kurs", "-"]) != "", zeile_unklar(["t", "p", "M01-002 bis M01-054", "tipp", "-"]) != "",

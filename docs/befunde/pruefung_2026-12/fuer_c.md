@@ -114,3 +114,4 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - A7 (für KX4): 8 neue Tests in `neu/`, gemessen 4572 bestanden; Untergrenze in `4f_umbau.sh` zusammen mit A2 bis A5 nachziehen. `v2/` ist gebaut.
 - erledigt (A8): FALL-11 Teil 2 und FALL-12 Teil 1 gelesen, beide harmlos; der Text nennt nur die Skala.
 - A8 (für KX4): 29 neue Tests in `neu/`, gemessen 4601 bestanden; Untergrenze zusammen mit A7 nachziehen.
+- Leitung (für KE1): `pruefeFehler` (`neu/src/server/fehlerregeln.ts`) nimmt als Version nur noch leer oder die Form 1.2.3 an, sonst Fehler „Version ungültig“; Test zuerst rot, die Längentests in `annahmeregeln.test.ts` anpassen, danach prüfen, dass die App selbst immer diese Form sendet.
