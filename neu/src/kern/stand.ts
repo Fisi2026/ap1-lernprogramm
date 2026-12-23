@@ -21,6 +21,7 @@
          der endgueltige Verlust.
    ============================================================================ */
 import { unerreichbar } from "./da.ts";
+import { istEndlich, istObjekt, istText } from "./pruefe.ts";
 
 /** Der Schluessel des Neubaus. ⛔ Nicht `ap1v2_state` (E17). */
 export const LS_SCHLUESSEL = "fisi_ap1_stand";
@@ -185,12 +186,12 @@ export const SCHEMA: Record<keyof Lernstand, Art> = {
 function istGanz(v: unknown): v is number { return passt("ganz", v); }
 function passt(art: Art, v: unknown): boolean {
   switch (art) {
-    case "objekt": return typeof v === "object" && v !== null && !Array.isArray(v);
+    case "objekt": return istObjekt(v);
     case "liste": return Array.isArray(v);
-    case "zahl": return typeof v === "number" && Number.isFinite(v);
+    case "zahl": return istEndlich(v);
     case "ganz": return typeof v === "number" && Number.isInteger(v) && v >= 0;
-    case "text": return typeof v === "string";
-    case "textOderNull": return v === null || typeof v === "string";
+    case "text": return istText(v);
+    case "textOderNull": return v === null || istText(v);
     case "janein": return typeof v === "boolean";
     default: return unerreichbar(art, "passt");
   }
@@ -208,11 +209,7 @@ function passt(art: Art, v: unknown): boolean {
       ist Anzeige). Eine Regel, die echte Lerndaten wegen einer Nebensache verwirft, waere ein Verlust
       ohne Gewinn. */
 type Inhaltsregel = (v: unknown) => boolean;
-const istObjekt = (v: unknown): v is Record<string, unknown> =>
-  typeof v === "object" && v !== null && !Array.isArray(v);
-const istZahl = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
-const istZaehler = (v: unknown): v is number => istZahl(v) && v >= 0;
-const istText = (v: unknown): v is string => typeof v === "string";
+const istZaehler = (v: unknown): v is number => istEndlich(v) && v >= 0;
 
 export const INHALT: Partial<Record<keyof Lernstand, Inhaltsregel>> = {
   lastShown: istText,
@@ -223,18 +220,18 @@ export const INHALT: Partial<Record<keyof Lernstand, Inhaltsregel>> = {
   antworten: (v) => istObjekt(v) && typeof v.richtig === "boolean",
   statistik: (v) => istObjekt(v) && istZaehler(v.richtig) && istZaehler(v.gesamt),
   dailyCounts: istZaehler,
-  themaLevel: istZahl,
+  themaLevel: istEndlich,
   themaTrack: (v) => Array.isArray(v) && v.every((b) => typeof b === "boolean"),
-  fehlerDeck: (v) => istObjekt(v) && istZahl(v.streak) && istZahl(v.due) &&
-    (v.gut === undefined || istZahl(v.gut)) &&
+  fehlerDeck: (v) => istObjekt(v) && istEndlich(v.streak) && istEndlich(v.due) &&
+    (v.gut === undefined || istEndlich(v.gut)) &&
     (v.gez === undefined || (Array.isArray(v.gez) && v.gez.every(istText))) &&
     (v.art === undefined || v.art === "fehler" || v.art === "pruefung") &&
-    (v.seit === undefined || istZahl(v.seit)),
+    (v.seit === undefined || istEndlich(v.seit)),
   themaVerlauf: (v) => Array.isArray(v) && v.every((b) => b === 0 || b === 1),
-  geprueft: istZahl,
+  geprueft: istEndlich,
   genSerie: istZaehler,
-  simHistorie: (v) => istObjekt(v) && istZahl(v.prozent),
-  gekonnt: istZahl,
+  simHistorie: (v) => istObjekt(v) && istEndlich(v.prozent),
+  gekonnt: istEndlich,
 };
 
 /** Behaelt nur die Eintraege, die ihre Regel erfuellen; liefert den Wert und die Zahl der verworfenen.
@@ -271,7 +268,7 @@ export type Migration = (s: Record<string, unknown>) => Record<string, unknown>;
     4 -> 5 (Runde 426 Weg B): das Feld `pruefungsform` (Schalter „Prüfungsform“), Vorgabe aus. */
 export const MIGRATIONEN: Record<number, Migration> = {
   1: (s) => ({ ...s, gekonnt: istObjekt(s.gekonnt) ? s.gekonnt : {} }),
-  2: (s) => ({ ...s, auswahlZeit: istZahl(s.auswahlZeit) ? s.auswahlZeit : 0 }),
+  2: (s) => ({ ...s, auswahlZeit: istEndlich(s.auswahlZeit) ? s.auswahlZeit : 0 }),
   3: (s) => ({
     ...s,
     themaVerlauf: istObjekt(s.themaVerlauf) ? s.themaVerlauf : {},

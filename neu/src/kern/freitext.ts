@@ -20,6 +20,7 @@
 import { TIPP_MINLAENGE } from "./tabellen/konfig.ts";
 import { distanzEins } from "./bewertung.ts";
 import { SYN_MAP } from "./freitext-synonyme.ts";
+import { ohneUmlaute } from "./umlaute.ts";
 import { istWortsalat } from "./wortsalat.ts";
 
 /** Schwellen aus app_state.js APP_CONFIG. Gemessen, nicht gesetzt. */
@@ -45,9 +46,7 @@ const STOPWORTE: Record<string, 1> = {
     werden identisch behandelt. ⚠️ NICHT L.normText — siehe Kopf dieser Datei.
     @public – genutzt von tools/mess_freitext.js und tools/trennschaerfe.js ueber tools/kern.js (knip sieht tools/ nicht, N44 C2). */
 export function normFreitext(s: unknown): string {
-  return String(s ?? "")
-    .toLowerCase()
-    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+  return ohneUmlaute(String(s ?? "").toLowerCase())
     .replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
 }
 

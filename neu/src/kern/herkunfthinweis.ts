@@ -15,6 +15,7 @@ import type { Frage } from "@/daten/typen";
 import type { Lernstand } from "./stand";
 import { CONFIG, TAG_MS } from "./tabellen/konfig.ts";
 import { NACHPRUEFUNG_TAGE } from "./deckpunkt.ts";
+import { istEndlich } from "./pruefe.ts";
 import { kalenderTage, punktZiel } from "./fehlerdeck.ts";
 
 export type HerkunftHinweis =
@@ -77,7 +78,7 @@ function fehlerHinweis(e: Eintrag, original: Frage | undefined): HerkunftHinweis
 }
 
 function zahl(x: unknown): number | undefined {
-  return typeof x === "number" && Number.isFinite(x) ? x : undefined;
+  return istEndlich(x) ? x : undefined;
 }
 
 /** „vor 3 Wochen“, „vor 5 Tagen“, „gestern“, „heute“ – fuer die Nachpruefung, in Kalendertagen (K7). */

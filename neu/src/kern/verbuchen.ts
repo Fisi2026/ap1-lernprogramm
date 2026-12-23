@@ -19,7 +19,7 @@
 import { CONFIG } from "./tabellen/konfig.ts";
 import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
-import { istObjekt } from "./pruefe.ts";
+import { istEndlich, istObjekt } from "./pruefe.ts";
 import { adaptivBuchen, fdOnCorrect, fdOnWrong, themaKey } from "./lernen.ts";
 import { zaehleAntwort, zaehleHeute } from "./zaehlen.ts";
 import {
@@ -347,7 +347,7 @@ export interface NeuUrteil {
 }
 
 function istNeuUrteil(x: unknown): x is NeuUrteil {
-  return istObjekt(x) && typeof x.anteil === "number" && Number.isFinite(x.anteil) && typeof x.offen === "boolean";
+  return istObjekt(x) && istEndlich(x.anteil) && typeof x.offen === "boolean";
 }
 
 /** Buchungsregel 2.7 fuer die neuen Typen.

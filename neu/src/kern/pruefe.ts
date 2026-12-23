@@ -9,6 +9,8 @@ export type Waechter<T> = (x: unknown) => x is T;
 
 export const istText: Waechter<string> = (x): x is string => typeof x === "string";
 export const istZahl: Waechter<number> = (x): x is number => typeof x === "number";
+/** Anders als `istZahl` ohne NaN und Unendlich – fuer Werte, mit denen gerechnet wird. */
+export const istEndlich: Waechter<number> = (x): x is number => typeof x === "number" && Number.isFinite(x);
 /** Ein einfaches Objekt (kein `null`, keine Liste) – seine Felder sind noch ungeprueft. */
 export const istObjekt: Waechter<Record<string, unknown>> = (x): x is Record<string, unknown> =>
   typeof x === "object" && x !== null && !Array.isArray(x);

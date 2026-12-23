@@ -14,6 +14,7 @@ import type { Abkuerzung } from "./glossar.ts";
 import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
 import { zaehleAntwort, zaehleHeute } from "./zaehlen.ts";
+import { ohneUmlaute } from "./umlaute.ts";
 import { pickGewichtet, shuffle, type Zufall } from "./zufall.ts";
 
 export const ABK_RUNDE = 10;
@@ -83,8 +84,7 @@ export function abkRunde(
 
 /** Klein, Umlaute ausgeschrieben, ohne Satzzeichen – in Woerter zerlegt. */
 function woerter(s: string): string[] {
-  const t = s.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
-  return teile(t).filter(Boolean);
+  return teile(ohneUmlaute(s.toLowerCase())).filter(Boolean);
 }
 
 /** Die gueltigen Schreibweisen: je Bedeutung („ · “) mit und ohne Klammer, dazu der Inhalt der Klammer. */

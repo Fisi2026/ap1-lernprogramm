@@ -14,6 +14,7 @@
    ============================================================================ */
 import { TIPP_MINLAENGE } from "./tabellen/konfig.ts";
 import { da } from "./da.ts";
+import { ohneUmlaute } from "./umlaute.ts";
 import { TYP_DATEN, type TypDaten } from "./tabellen/fragetypen.ts";
 import { toleranzFuer, zahlAusText, zahlFuerSoll } from "./zahlen.ts";
 import { istAdressform, istIp } from "./zahlform.ts";
@@ -75,8 +76,7 @@ export function gradeMC(frage: BewertbareFrage, antwortIndex: unknown): boolean 
    Diese Zeile bleibt (sie bedient auch Text wie „7,1“/„7.1“); den Widerspruch faengt `trennerKonflikt` in `gradeLuecke` ab.
    „Zahlengleich zaehlt“: „577.5“ = „577,5“ = „577,50“, solange keine Tausendergruppe vorliegt (`zahlMitEinheit(…, true)`). */
 export function normAntwort(s: unknown): string {
-  return String(s ?? "").trim().toLowerCase()
-    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+  return ohneUmlaute(String(s ?? "").trim().toLowerCase())
     .replace(/,/g, ".").replace(/\s+/g, " ")
     // Leerraum VOR dem Schlusszeichen mit abschneiden (26.11.2026, BUILD_LOG 291, Nutzer-Entscheid):
     // „Router ." ergab „router " und galt als falsch – gefunden per fast-check (eigenschaften.test.ts).

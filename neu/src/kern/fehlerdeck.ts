@@ -11,6 +11,7 @@
 import { CONFIG } from "./tabellen/konfig.ts";
 import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
+import { istEndlich } from "./pruefe.ts";
 import type { Frage } from "@/daten/typen";
 import { fdDue } from "./lernen.ts";
 import { uebenPasst } from "./auswahl";
@@ -124,7 +125,7 @@ export function deckStand(
     const eintrag: DeckEintrag = { id, frage, streak: e.streak ?? 0, faelligAb: e.due ?? 0, faellig: faelligeIds.has(id) };
     /* `gut` ist optional im Eintrag (Plan Abschnitt 3): fehlt es, ist die Gutschrift 0. */
     if (p && frage) {
-      const gut = typeof e.gut === "number" && Number.isFinite(e.gut) ? e.gut : 0;
+      const gut = istEndlich(e.gut) ? e.gut : 0;
       eintrag.punkt = { id: p.id, titel: punktTitel(p.id) ?? p.id, gut, ziel: punktZiel(frage) };
     }
     return eintrag;
